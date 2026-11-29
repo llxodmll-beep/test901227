@@ -25,7 +25,7 @@ const TSEdit = (() => {
       h += `<div class="ed-sel${e.lock ? ' lock' : ''}${mode === 'crop' ? ' crop' : ''}" style="left:${e.x * k}px;top:${e.y * k}px;width:${e.w * k}px;height:${e.h * k}px;transform:rotate(${+e.rot || 0}deg)">`
         + (one && mode !== 'crop' ? (line ? lineHandles(e, k) : ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'].map(d => `<i class="ed-h h-${d}" data-h="${d}"></i>`).join('') + '<i class="ed-h h-rot" data-h="rot" title="돌리기"></i>') : '') + '</div>';
     });
-    if (list.length > 1) { const b = bbox(list); h += `<div class="ed-box" style="left:${b.x * k}px;top:${b.y * k}px;width:${b.w * k}px;height:${b.h * k}px"></div>`; }
+    if (list.length > 1) { const b = bbox(list); h += `<div class="ed-box" style="left:${b.x * k}px;top:${b.y * k}px;width:${b.w * k}px;height:${b.h * k}px">${list.some(e => e.lock) ? '' : ['nw', 'ne', 'se', 'sw'].map(d => `<i class="ed-h h-${d}" data-h="G${d}" title="고른 것을 함께 키우거나 줄이기"></i>`).join('')}</div>`; } // 묶음 모서리 = 함께 크기 조절
     (guides || []).forEach(g => { h += g.v != null ? `<div class="ed-guide v" style="left:${g.v * k}px"></div>` : `<div class="ed-guide h" style="top:${g.h * k}px"></div>`; });
     if (mode === 'crop') h += '<div class="ed-tip">끌어서 보여 줄 곳을 옮기고, 마우스 휠로 확대합니다 · 테두리 점으로 틀 크기 · Esc 로 끝</div>';
     if (tool) h += `<div class="ed-tip">넣을 자리를 클릭하거나 끌어서 크기를 정하세요 · Esc 취소</div>`;
@@ -59,7 +59,7 @@ const TSEdit = (() => {
     const p0 = pt(ev);
     if (tool) { ev.preventDefault(); return drawNew(ev, p0); }
     const hd = ev.target.closest('.ed-h'); const one = picked()[0];
-    if (hd && one) { ev.preventDefault(); return hd.dataset.h === 'rot' ? rotate(ev, one) : resize(ev, one, hd.dataset.h, p0); }
+    if (hd && one) { ev.preventDefault(); return hd.dataset.h[0] === 'G' ? gresize(ev, hd.dataset.h) : hd.dataset.h === 'rot' ? rotate(ev, one) : resize(ev, one, hd.dataset.h, p0); }
     const t = ev.target.closest('.ts-el'); const e = t && byId(t.dataset.el);
     if (mode === 'crop' && one && e === one) { ev.preventDefault(); return pan(ev, one, p0); }
     if (e && !e.lock) {
@@ -98,6 +98,12 @@ const TSEdit = (() => {
       if (w < 12) { if (h.includes('w')) x = o.x + o.w - 12; w = 12; } if (hh < 12) { if (h.includes('n')) y = o.y + o.h - 12; hh = 12; }
       Object.assign(e, { x: Math.round(x), y: Math.round(y), w: Math.round(w), h: Math.round(hh) }); paint(e); draw();
     }, () => { api.commit(); });
+  }
+  /* 여러 개를 한꺼번에: 반대쪽 모서리를 붙잡아 두고 같은 비율로 키우거나 줄인다 (글자 크기도 함께) */
+  function gresize(ev, h) {
+    const list = picked(); const b = bbox(list); const st = list.map(e => ({ e, x: e.x, y: e.y, w: e.w, h: e.h, fs: e.fs })); const ax = h.includes('w') ? b.x + b.w : b.x, ay = h.includes('n') ? b.y + b.h : b.y;
+    track(m => { const p = pt(m); const s = Math.max(.05, Math.min(20, Math.max(Math.abs(p.x - ax) / Math.max(1, b.w), Math.abs(p.y - ay) / Math.max(1, b.h))));
+      st.forEach(o => { const e = o.e; e.x = Math.round(ax + (o.x - ax) * s); e.y = Math.round(ay + (o.y - ay) * s); e.w = Math.max(e.type === 'line' ? 0 : 4, Math.round(o.w * s)); e.h = Math.max(e.type === 'line' ? 0 : 4, Math.round(o.h * s)); if (o.fs) e.fs = Math.max(8, Math.round(o.fs * s * 10) / 10); const d = dom(e.id); if (d) { d.style.cssText = TS.elStyle(e); d.innerHTML = TS.elInner(e); } }); draw(); }, () => api.commit(true));
   }
   function rotate(ev, e) {
     const r = host.getBoundingClientRect(); const cx = r.left + (e.x + e.w / 2) * K(), cy = r.top + (e.y + e.h / 2) * K();

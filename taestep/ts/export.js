@@ -3,7 +3,7 @@
 'use strict';
 const TSExport = (() => {
   const ITEMS = [
-    ['pptx', 'PowerPoint (PPTX)', '글 · 표 · 사각형/원/선은 PowerPoint 에서 고칠 수 있습니다. 배경 · 자른 그림 · 아이콘 · 차트는 그림으로 들어가고, 모션은 빠집니다.'],
+    ['pptx', 'PowerPoint (PPTX)', '글 · 표 · 사각형/원/선은 PowerPoint 에서 고칠 수 있습니다. 배경 · 자른 그림 · 아이콘 · 차트는 그림으로 들어갑니다. 클릭마다 나타나기 · 사라지기와 장 넘김도 들어갑니다(강조 효과 제외).'],
     ['pdf', 'PDF (슬라이드만)', '한 장이 한 쪽. 인쇄 창이 열리면 대상을 "PDF로 저장"으로 고릅니다.'],
     ['handout', 'PDF 유인물 (노트 포함)', 'A4 세로 한 쪽에 슬라이드와 발표 노트를 함께. 강의 준비 · 배포용.'],
     ['html', '단독 HTML (한 파일)', '그림 · 글꼴까지 한 파일에 담습니다. USB 로 옮겨 인터넷 없이 더블클릭으로 발표(모션 포함). 영상 배경은 담기지 않습니다.'],
@@ -16,9 +16,9 @@ const TSExport = (() => {
   const name = deck => TSStore.fileId(deck.id || deck.title);
   const clean = deck => { const d = JSON.parse(JSON.stringify(deck)); delete d._base; delete d._synced; return d; };
 
-  async function pptx(deck, say) { await loadScript('ts/vendor/pptxgen.bundle.js'); await loadScript('ts/pptx.js'); await TSPptx.save(clean(deck), say); }
+  async function pptx(deck, say) { await loadScript('ts/vendor/pptxgen.bundle.js'); await loadScript('ts/pptx.js'); return TSPptx.save(clean(deck), say); }
   /* 인쇄 화면은 이 기기의 작업본을 읽으므로, 먼저 지금 화면을 작업본으로 남긴 뒤에 연다 */
-  function print(deck, notes) { const w = window.open(`play.html?deck=${encodeURIComponent(deck.id)}&print=${notes ? 'notes' : '1'}`, '_blank'); if (!w) throw new Error('팝업이 막혀 인쇄 창을 열지 못했습니다 — 주소창의 팝업 차단을 풀어 주세요'); }
+  function print(deck, notes, win) { const url = `play.html?deck=${encodeURIComponent(deck.id)}&print=${notes ? 'notes' : '1'}`; if (win && !win.closed) { win.location.href = new URL(url, location.href).href; return; } const w = window.open(url, '_blank'); if (!w) throw new Error('팝업이 막혀 인쇄 창을 열지 못했습니다 — 주소창의 팝업 차단을 풀어 주세요'); }
   const json = deck => down(new Blob([JSON.stringify(clean(deck), null, 1)], { type: 'application/json' }), name(deck) + '.taestep.json');
   async function html(deck, say) {
     const d = clean(deck); const holders = []; if (d.bg) holders.push(d.bg);
@@ -33,9 +33,10 @@ const TSExport = (() => {
     down(new Blob([page], { type: 'text/html' }), name(deck) + '.html');
   }
   /* kind 하나를 실행. say = 진행 알림 */
-  async function run(kind, deck, say) {
+  /* win = 누르는 순간 미리 열어 둔 빈 창 (기다린 뒤에 창을 열면 사파리 등에서 팝업으로 막힌다) */
+  async function run(kind, deck, say, win) {
     if (kind === 'pptx') return pptx(deck, say); if (kind === 'html') return html(deck, say); if (kind === 'json') return json(deck);
-    if (kind === 'pdf' || kind === 'handout') return print(deck, kind === 'handout');
+    if (kind === 'pdf' || kind === 'handout') return print(deck, kind === 'handout', win);
   }
   const DONE = { pptx: 'PPTX 를 내려받았습니다', html: '단독 HTML 을 내려받았습니다 — 더블클릭하면 바로 발표 화면이 열립니다', json: '교안 파일을 내려받았습니다', pdf: '인쇄 창을 열었습니다 — 대상을 "PDF로 저장"으로 고르세요', handout: '유인물 인쇄 창을 열었습니다 — 대상을 "PDF로 저장"으로 고르세요' };
   return { ITEMS, run, DONE };

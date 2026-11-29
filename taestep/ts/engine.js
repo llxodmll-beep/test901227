@@ -6,7 +6,7 @@
 'use strict';
 const TS = (() => {
   const E = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const F = s => E(s).replace(/\*([^*\n]+)\*/g, '<em>$1</em>').replace(/\n/g, '<br>');
+  const F = s => E(s).replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/==([^=\n]+)==/g, '<mark>$1</mark>').replace(/\*([^*\n]+)\*/g, '<em>$1</em>').replace(/\n/g, '<br>'); // *강조* · **굵게** · ==형광==
   const pad = n => String(n).padStart(2, '0');
   const MARK = '<svg viewBox="0 0 34 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="1.5" y="14.5" width="9" height="6" rx="1.4"/><rect x="12.5" y="9" width="9" height="6" rx="1.4"/><rect x="23.5" y="3.5" width="9" height="6" rx="1.4" stroke="var(--accent, #4DEBFF)"/></svg>';
   const STAIRS = '<svg viewBox="0 0 520 360" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="6" y="236" width="150" height="100" rx="14"/><rect x="184" y="132" width="150" height="100" rx="14"/><rect x="362" y="28" width="150" height="100" rx="14" stroke="var(--accent)" stroke-width="5"/></svg>';
@@ -245,7 +245,7 @@ const TS = (() => {
     const el = document.createElement('section');
     const hasImg = !!((s.bg && s.bg.src) || (deck.bg && deck.bg.src && !(s.bg && s.bg.off)));
     el.className = `ts-slide L-${lay} T-${themeOf(deck)}${hasImg ? ' has-img' : ''}${lay === 'split' && s.side === 'left' ? ' side-left' : ''}`;
-    el.dataset.id = s.id || ''; el.dataset.index = i; el.dataset.tr = trOf(deck, s);
+    el.dataset.id = s.id || ''; el.dataset.index = i; el.dataset.tr = trOf(deck, s); if (ANIMS[s.itemAnim]) el.dataset.ia = s.itemAnim; // 장 유형 항목(클릭마다 나오는 것)의 등장 효과
     if (deck.accent) el.style.setProperty('--accent', deck.accent);
     const c = { i: 0 };
     el.innerHTML = bgHtml(s, L, deck) + `<div class="ts-body">${R[lay](s, c, deck, L)}</div>`
@@ -295,7 +295,7 @@ const TS = (() => {
       q(`[data-exit="${n}"]`).forEach(x => { x.classList.add('out'); if (quick || still()) x.classList.add('quick'); }); };
     const undo = n => { q(`[data-step="${n}"]`).forEach(x => x.classList.remove('on', 'quick', 'done', 'em')); q(`[data-emph-at="${n}"]`).forEach(x => x.classList.remove('em')); q(`[data-exit="${n}"]`).forEach(x => x.classList.remove('out', 'quick')); };
     return (el._live = { total, get step() { return step; },
-      reset(all) { q('[data-step]').forEach(x => x.classList.remove('on', 'quick')); q('.ts-el').forEach(x => x.classList.remove('done', 'em', 'out', 'quick')); q('[data-count]').forEach(x => { x._done = false; }); step = 0;
+      reset(all) { q('.mo').forEach(x => x.classList.remove('mo')); q('[data-step]').forEach(x => x.classList.remove('on', 'quick')); q('.ts-el').forEach(x => x.classList.remove('done', 'em', 'out', 'quick')); q('[data-count]').forEach(x => { x._done = false; }); step = 0;
         if (still()) q('.ts-el.in').forEach(x => x.classList.add('done')); if (all) { q('.ts-el.in').forEach(x => x.classList.add('done')); for (let n = 1; n <= total; n++) apply(n, true); step = total; } },
       next() { if (step >= total) return false; step++; apply(step); return true; }, prev() { if (step <= 0) return false; undo(step); step--; return true; } });
   }
@@ -306,7 +306,17 @@ const TS = (() => {
       if (!shown || !y.offsetWidth || !y.offsetHeight) return;
       const dx = (x.offsetLeft + x.offsetWidth / 2) - (y.offsetLeft + y.offsetWidth / 2), dy = (x.offsetTop + x.offsetHeight / 2) - (y.offsetTop + y.offsetHeight / 2);
       pairs.push({ y, from: { transform: `translate(${dx}px, ${dy}px) scale(${x.offsetWidth / y.offsetWidth}, ${x.offsetHeight / y.offsetHeight})`, rotate: x.style.rotate || '0deg' }, to: { transform: 'translate(0px, 0px) scale(1, 1)', rotate: y.style.rotate || '0deg' } }); });
-    return { count: pairs.length, run(ms) { pairs.forEach(p => { p.y.classList.add('done'); if (p.y.animate) p.y.animate([p.from, p.to], { duration: ms || 900, easing: 'cubic-bezier(.3, .7, .2, 1)' }); }); } };
+    /* 장 유형의 글(같은 칸: 제목 · 부제 · 항목 n …)과 카드(같은 순서)도 자리 · 크기를 잇는다 */
+    const k = (b.getBoundingClientRect().width || 1920) / 1920; const seen = new Set(); const lay = [];
+    const vis = x => { for (let n = x; n && n !== a && n !== b; n = n.parentElement) if (n.hasAttribute('data-step') && !n.classList.contains('on')) return false; return true; }; // 앞 장에서 보이던 것만 (아직 안 나온 클릭 항목은 뺀다). 장이 물러난 뒤라 투명도로는 알 수 없다
+    const host = n => (n.classList.contains('in') || n.hasAttribute('data-step')) ? n : (n.closest('.in, [data-step]') || n); // 움직일 것은 등장 모션이 걸린 덩어리
+    const link = (x, y) => { x = host(x); y = host(y); if (!x || !y || seen.has(y) || y.closest('.ts-el') || x.closest('.ts-el') || !vis(x)) return; if (y.hasAttribute('data-step') && !y.classList.contains('on')) return; const ra = x.getBoundingClientRect(), rb = y.getBoundingClientRect(); if (!rb.width || !rb.height || !ra.width) return; seen.add(y);
+      const s = Math.max(.2, Math.min(5, (parseFloat(getComputedStyle(x).fontSize) * (ra.width / (x.offsetWidth || 1))) / (parseFloat(getComputedStyle(y).fontSize) * (rb.width / (y.offsetWidth || 1))) || ra.height / rb.height));
+      const card = y.classList.contains('ts-card'); lay.push({ y, from: { transform: `translate(${(ra.left - rb.left) / k}px, ${(ra.top - rb.top) / k}px) scale(${card ? ra.width / rb.width : s}, ${card ? ra.height / rb.height : s})` } }); };
+    b.querySelectorAll('.ts-body [data-f]').forEach(y => { const x = a.querySelector(`.ts-body [data-f="${y.dataset.f}"]`); if (x) link(x, y); });
+    const ca = [...a.querySelectorAll('.ts-body .ts-card')], cb = [...b.querySelectorAll('.ts-body .ts-card')]; if (ca.length && ca.length === cb.length) cb.forEach((y, i) => link(ca[i], y));
+    return { count: pairs.length + lay.length, run(ms) { const o = { duration: ms || 900, easing: 'cubic-bezier(.3, .7, .2, 1)' }; pairs.forEach(p => { p.y.classList.add('done'); if (p.y.animate) p.y.animate([p.from, p.to], o); });
+      lay.forEach(p => { p.y.classList.add('mo'); p.y.style.transformOrigin = '0 0'; if (p.y.animate) { const an = p.y.animate([p.from, { transform: 'translate(0px, 0px) scale(1, 1)' }], o); an.onfinish = () => { p.y.style.transformOrigin = ''; }; } }); } };
   }
   const uid = () => Math.random().toString(36).slice(2, 10);
   const blank = (layout) => {
@@ -342,7 +352,7 @@ const TS = (() => {
     const INLINE = { EM: 1, B: 1, SPAN: 1, SMALL: 1, BR: 1, STRONG: 1, I: 1, U: 1 };
     const isLeaf = n => n.textContent.trim() && [...n.children].every(ch => INLINE[ch.tagName] && getComputedStyle(ch).display.startsWith('inline'));
     const ser = (n, base) => [...n.childNodes].map(ch => {
-      if (ch.nodeType === 3) return E(ch.textContent); if (ch.nodeType !== 1) return ''; if (ch.tagName === 'BR') return '<br>';
+      if (ch.nodeType === 3) return E(ch.textContent); if (ch.nodeType !== 1) return ''; if (ch.tagName === 'BR') return '<br>'; if (ch.tagName === 'MARK') return `<mark>${ser(ch, getComputedStyle(ch))}</mark>`;
       const cs = getComputedStyle(ch); const st = []; if (cs.color !== base.color) { const t = token(cs.color); st.push('color:' + (TOKENS[t] ? `var(${TOKENS[t]})` : t)); }
       const r = parseFloat(cs.fontSize) / parseFloat(base.fontSize); if (Math.abs(r - 1) > .04) st.push(`font-size:${Math.round(r * 100) / 100}em`);
       if (cs.fontWeight !== base.fontWeight) st.push('font-weight:' + cs.fontWeight);
@@ -355,7 +365,7 @@ const TS = (() => {
       if (n.classList.contains('ts-pic')) { const im = s.image || {}; if (im.src) out.push(Object.assign(newEl('image', b.x, b.y, b.w, b.h), { src: im.src, zoom: im.zoom, px: im.px, py: im.py, mask: 'round', radius: 26, shadow: true })); if (im.caption) out.push(Object.assign(newEl('text', b.x + 30, b.y + b.h - 56, b.w - 60, 40), { html: F(im.caption), fs: 22, color: '#FFFFFF' })); return; }
       if (n.tagName === 'TABLE') { out.push(Object.assign(newEl('table', b.x, b.y, b.w, b.h), { rows: [...n.rows].map(r => [...r.cells].map(c => c.textContent)), head: true, fs: Math.round(parseFloat(cs.fontSize) * z) })); return; }
       if (n.tagName === 'I') { if (b.w > 8 && alpha(cs.backgroundColor)) out.push(Object.assign(newEl('shape', b.x, b.y, b.w, b.h), { shape: 'rect', fill: token(cs.backgroundColor), html: '' })); return; }
-      if (card) out.push(Object.assign(newEl('shape', b.x, b.y, b.w, b.h), { shape: 'card', radius: Math.round(parseFloat(cs.borderTopLeftRadius) * z), html: '' }, n.matches('.last, .b') ? { stroke: 'accent', sw: 2 } : {}, n.closest('[data-step]') ? { step: +n.closest('[data-step]').dataset.step, anim: 'rise' } : {}));
+      if (card) out.push(Object.assign(newEl('shape', b.x, b.y, b.w, b.h), { shape: 'card', radius: Math.round(parseFloat(cs.borderTopLeftRadius) * z), html: '' }, n.matches('.last, .b') ? { stroke: 'accent', sw: 2 } : {}, n.closest('[data-step]') ? { step: +n.closest('[data-step]').dataset.step, anim: ANIMS[s.itemAnim] ? s.itemAnim : 'rise' } : {}));
       else {
         if (parseFloat(cs.borderTopWidth) >= 1 && b.w > 40) out.push(Object.assign(newEl('line', b.x, b.y, b.w, 0), { h: 0, stroke: 'line', sw: 2 }));
         if (parseFloat(cs.borderBottomWidth) >= 1 && b.w > 40) out.push(Object.assign(newEl('line', b.x, b.y + b.h, b.w, 0), { h: 0, stroke: 'line', sw: 2 }));
@@ -365,7 +375,7 @@ const TS = (() => {
         const outline = parseFloat(cs.webkitTextStrokeWidth) > 0; const pl = card ? parseFloat(cs.paddingLeft) * z : 0, pt = card ? parseFloat(cs.paddingTop) * z : 0;
         const e = Object.assign(newEl('text', b.x + pl, b.y + pt, b.w - pl * 2 + 12, b.h - pt * 2), { h: Math.max(10, Math.round(b.h - pt * 2)), html: (n.tagName === 'LI' ? '– ' : '') + ser(n, cs), fs: Math.round(fs * 10) / 10, color: outline ? 'accent' : token(cs.color), align: al, lh: Math.round(parseFloat(cs.lineHeight) / parseFloat(cs.fontSize) * 100) / 100 || 1.4, weight: +cs.fontWeight || 400 });
         if (/mono/i.test(cs.fontFamily.split(',')[0])) e.font = 'mono'; const ls = parseFloat(cs.letterSpacing) / parseFloat(cs.fontSize); if (ls && Math.abs(ls) > .005) e.ls = Math.round(ls * 1000) / 1000;
-        if (outline) e.outline = true; const sp = n.closest('[data-step]'); if (sp) { e.step = +sp.dataset.step; e.anim = 'rise'; }
+        if (outline) e.outline = true; const sp = n.closest('[data-step]'); if (sp) { e.step = +sp.dataset.step; e.anim = ANIMS[s.itemAnim] ? s.itemAnim : 'rise'; }
         if (cs.textTransform === 'uppercase') e.html = e.html.replace(/>[^<]+|^[^<]+/g, m => m.toUpperCase());
         if (!card && alpha(cs.backgroundColor) > .5) Object.assign(e, { fill: token(cs.backgroundColor), radius: Math.round(parseFloat(cs.borderTopLeftRadius) * z), valign: 'middle', align: 'center', x: b.x, w: b.w, lh: 1.2 });
         out.push(e); return;

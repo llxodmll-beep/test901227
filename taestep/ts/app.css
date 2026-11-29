@@ -278,3 +278,14 @@ body.play .toast, body.presenter .toast { background: #17325C; }
 .lay-item.diff { cursor: pointer; } .lay-item.sel { box-shadow: 0 0 0 3px var(--a-accent-soft); border-color: var(--a-accent); }
 .ov-sec { grid-column: 1 / -1; margin: 10px 0 -4px; padding: 6px 2px; font-size: 15px; font-weight: 700; color: #E6EDF7; border-bottom: 1px solid rgba(255, 255, 255, .16); } .ov-item.hid { opacity: .45; }
 @media (max-width: 760px) { .drow { grid-template-columns: 1fr; gap: 2px; } }
+
+/* ---------- 기기 호환: 주소창이 접히는 휴대폰(dvh) · 옛 브라우저 · 화면 가장자리(노치) ---------- */
+.ed-box .ed-h { pointer-events: auto; }
+@supports (height: 100dvh) { .pv { height: 100dvh; } .sheet { max-height: calc(100dvh - 40px); } .menu { max-height: calc(100dvh - 80px); } }
+@supports not (width: 1cqw) { .canvas-in { display: block; } .view { width: 100%; max-width: calc((100vh - 230px) * 16 / 9); margin: 0 auto; } }
+@media (max-width: 760px) { .view { width: 100%; } .title-in { font-size: 16px; } }
+.play-bar { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); } .toast { bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
+.dev { max-width: 760px; margin: 0 auto; padding: 24px 18px 60px; } .dev h1 { font-size: 24px; margin: 8px 0 6px; } .dev table { width: 100%; border-collapse: collapse; margin-top: 16px; background: var(--a-bg2); border-radius: 12px; overflow: hidden; box-shadow: var(--a-shadow); }
+.dev td { padding: 10px 12px; border-bottom: 1px solid var(--a-line); font-size: 14.5px; vertical-align: top; } .dev td:first-child { width: 64px; font-weight: 700; } .dev .ok td:first-child { color: #15803D; } .dev .no td:first-child { color: var(--a-danger); } .dev .warn td:first-child { color: var(--a-warn); } .dev small { display: block; color: var(--a-muted); }
+.dev .sum { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: var(--a-bg2); box-shadow: var(--a-shadow); font-size: 16px; } .dev textarea { width: 100%; margin-top: 14px; padding: 10px; border-radius: 10px; border: 1px solid var(--a-line); font-size: 13px; }
+.foot-link { display: block; margin: 44px 0 0; text-align: center; font-size: 13.5px; color: var(--a-muted); } .foot-link a { color: var(--a-accent); }
