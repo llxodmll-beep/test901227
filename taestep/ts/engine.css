@@ -326,6 +326,21 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 .ts-live .ts-slide.is-active .ts-el[data-anim="blur"].in, .ts-live .ts-slide.is-active .ts-el[data-anim="blur"].on { animation-name: a-blur; animation-timing-function: ease; }
 .ts-live .ts-slide.is-active .ts-el[data-anim="flip"].in, .ts-live .ts-slide.is-active .ts-el[data-anim="flip"].on { animation-name: a-flip; }
 .ts-live .ts-slide.is-active .ts-el[data-anim="none"].in, .ts-live .ts-slide.is-active .ts-el[data-anim="none"].on { animation-name: a-fade; animation-duration: 1ms; animation-delay: var(--delay, 0s); }
+/* 장 유형 항목의 등장 효과 (장의 itemAnim) */
+.ts-live .ts-slide.is-active[data-ia="rise"] [data-step]:not(.ts-el).on { animation-name: a-rise; animation-duration: .8s; }
+.ts-live .ts-slide.is-active[data-ia="fade"] [data-step]:not(.ts-el).on { animation-name: a-fade; animation-duration: .8s; }
+.ts-live .ts-slide.is-active[data-ia="drop"] [data-step]:not(.ts-el).on { animation-name: a-drop; animation-duration: .8s; }
+.ts-live .ts-slide.is-active[data-ia="left"] [data-step]:not(.ts-el).on { animation-name: a-left; animation-duration: .8s; }
+.ts-live .ts-slide.is-active[data-ia="right"] [data-step]:not(.ts-el).on { animation-name: a-right; animation-duration: .8s; }
+.ts-live .ts-slide.is-active[data-ia="zoom"] [data-step]:not(.ts-el).on { animation-name: a-zoom; animation-duration: .8s; }
+.ts-live .ts-slide.is-active[data-ia="pop"] [data-step]:not(.ts-el).on { animation-name: a-pop; animation-duration: .8s; }
+.ts-live .ts-slide.is-active[data-ia="wipe"] [data-step]:not(.ts-el).on { animation-name: a-wipe; animation-duration: .8s; }
+.ts-live .ts-slide.is-active[data-ia="blur"] [data-step]:not(.ts-el).on { animation-name: a-blur; animation-duration: .8s; }
+.ts-live .ts-slide.is-active[data-ia="flip"] [data-step]:not(.ts-el).on { animation-name: a-flip; animation-duration: .8s; }
+.ts-live .ts-slide.is-active[data-ia="none"] [data-step]:not(.ts-el).on { animation: none; opacity: 1; }
+/* 모핑으로 이어 움직이는 장 유형의 글 · 카드: 등장 모션 없이 바로 보인다 */
+.ts-live .ts-slide.is-active .mo, .ts-live .ts-slide.is-active .mo.in, .ts-live .ts-slide.is-active .mo[data-step] { animation: none !important; opacity: 1 !important; }
+.ts-slide b { font-weight: 700; } .ts-slide mark { background: var(--accent); color: var(--accent-ink); padding: 0 .12em; border-radius: .12em; }
 .ts-live .ts-slide .ts-el.done { opacity: 1; }
 .ts-live .ts-slide.is-active .ts-el.done { animation: none; }
 .ts-live .ts-slide.is-active .ts-el.done.em[data-emph="pulse"] { animation: e-pulse .7s ease-in-out 2; }

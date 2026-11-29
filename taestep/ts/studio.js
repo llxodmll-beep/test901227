@@ -201,6 +201,7 @@
     const s = S(); const a = TSEdit.els(); const n = layoutSteps(); const max = maxStep(); const one = picked[0];
     const row = (e, kind) => `<div class="tl-r k-${kind}${picked.includes(e) ? ' cur' : ''}" draggable="true" data-id="${e.id}" data-kind="${kind}"><b>${kind === 'in' ? '등장' : kind === 'em' ? '강조' : '사라짐'}</b><span>${elName(e)}</span><small>${kind === 'in' ? TS.ANIMS[TS.ANIMS[e.anim] ? e.anim : 'rise'] : kind === 'em' ? TS.EMPHS[e.emph] : TS.EXITS[TS.EXITS[e.exitAnim] ? e.exitAnim : 'fade']}</small></div>`;
     let h = `<label class="f"><span>이 장으로 넘어올 때 (장 넘김)</span><select id="mTr"><option value="">교안 기본값 — ${TS.TRANSITIONS[TS.trOf(deck, {})]}</option>${Object.entries(TS.TRANSITIONS).map(([k, v]) => `<option value="${k}"${s.tr === k ? ' selected' : ''}>${v}</option>`).join('')}</select><small>모핑: 장을 복제(Ctrl+Shift+D)한 뒤 요소를 옮기거나 크기를 바꾸면, 넘어올 때 같은 요소가 부드럽게 이동합니다. 발표(▶)에서 확인하세요.</small></label>
+      ${n ? `<label class="f"><span>장 유형 항목의 등장 효과 <small>클릭마다 나오는 카드 · 항목 · 숫자</small></span><select id="mIa"><option value="">기본 (튀어 오르듯)</option>${Object.entries(TS.ANIMS).map(([k, v]) => `<option value="${k}"${s.itemAnim === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>` : ''}
       <div class="bar"><button class="tb" data-mp="play">▶ 처음부터 재생</button><button class="tb" data-mp="step">한 단계 ▶</button><button class="tb" data-mp="stop">■ 멈춤</button><button class="tb" data-mp="tr" title="앞 장에서 이 장으로 넘어오는 모습을 그 자리에서 봅니다">장 넘김 보기</button></div>
       <div class="sub-h">등장 순서 <small>줄을 끌어 다른 클릭으로 옮깁니다 · 같은 클릭 안의 것은 함께 나옵니다</small></div><div id="tl" class="tl">`;
     for (let st = 0; st <= max; st++) {
@@ -272,6 +273,7 @@
     else if (t.id === 'fBuild') { s.build = t.checked; changed(); }
     else if (t.id === 'bgOff') { s.bg = s.bg || {}; if (t.checked) s.bg.off = true; else delete s.bg.off; changed(); }
     else if (t.id === 'mTr') { if (t.value) s.tr = t.value; else delete s.tr; changed(); }
+    else if (t.id === 'mIa') { if (t.value) s.itemAnim = t.value; else delete s.itemAnim; changed(); }
     else if (t.dataset.ps) { const k = t.dataset.ps; const num = /^(weight|step|emphAt|exit)$/.test(k); TSEdit.setProp({ [k]: t.value === '' ? undefined : num ? +t.value : t.value }); if (/^(step|emphAt|exit)$/.test(k)) { normSteps(); commit(true); } panel(); }
     else if (t.dataset.pb) { const k = t.dataset.pb; TSEdit.setProp({ [k]: ['head', 'values'].includes(k) ? t.checked : (t.checked ? true : undefined) }); panel(); }
     else if (t.dataset.cc) panel();
@@ -488,15 +490,16 @@
   /* 글을 고치는 중이면 그 글부터 확정 (나가기 · 저장 · 내보내기 전에) */
   const flushEdit = async () => { const a = document.activeElement; if (a && (a.isContentEditable || /^(INPUT|TEXTAREA)$/.test(a.tagName))) { a.blur(); await new Promise(r => setTimeout(r, 40)); } snapshot(); };
   let busyExport = false;
-  async function doExport(kind) {
-    if (busyExport) return; busyExport = true; await flushEdit();
+  async function doExport(kind, win) {
+    if (busyExport) { if (win) win.close(); return; } busyExport = true; await flushEdit();
     try { if (dirty || kind === 'pdf' || kind === 'handout') await putDraft(); // 인쇄 화면은 이 기기의 작업본을 읽는다 → 지금 화면 그대로
       toast(TSExport.ITEMS.find(x => x[0] === kind)[1] + ' 만드는 중…', false, 120000);
-      await TSExport.run(kind, deck, t => toast(t, false, 120000)); toast(TSExport.DONE[kind], false, 6000);
-    } catch (e) { console.error(e); toast('내보내지 못했습니다: ' + (e.message || e), true, 9000); }
+      const info = await TSExport.run(kind, deck, t => toast(t, false, 120000), win); toast(TSExport.DONE[kind] + (kind === 'pptx' && info ? ` · 장 넘김 ${info.transitions}장, 모션 ${info.animated}장${info.skipped ? ` (모션을 못 넣은 장 ${info.skipped})` : ''}` : ''), false, 8000);
+    } catch (e) { if (win) try { win.close(); } catch (x) { } console.error(e); toast('내보내지 못했습니다: ' + (e.message || e), true, 9000); }
     busyExport = false;
   }
-  const printPdf = () => doExport('pdf');
+  const preWin = k => (k === 'pdf' || k === 'handout') ? window.open('about:blank', '_blank') : null; // 누르는 순간 빈 창을 먼저 연다 (나중에 열면 팝업으로 막힘)
+  const printPdf = () => doExport('pdf', preWin('pdf'));
   function importFile() {
     const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
     inp.onchange = async () => { const f = inp.files[0]; if (!f) return; try { const d = JSON.parse(await f.text()); if (!Array.isArray(d.slides)) throw 0; await TSStore.keepPut(deck, '파일에서 가져오기 전 모습'); d.id = id; delete d._synced; deck = d; cur = 0; $('deckTitle').value = deck.title || ''; TSEdit.select([]); changed(true); panel(); toast('가져왔습니다 — 이 교안의 내용이 바뀌었습니다. 직전 모습은 보관함에 30일 남고, [되돌리기] 로도 돌아갑니다', false, 8000); } catch (err) { toast('TAESTEP 교안 파일이 아닙니다', true); } };
@@ -509,7 +512,7 @@
     m.innerHTML = TSExport.ITEMS.map(([k, t, d]) => `<button data-x="${k}"><b>${t}</b><small>${d}</small></button>`).join('') + `<hr><button data-x="import"><b>파일에서 가져오기</b><small>내려받아 둔 교안 파일(.taestep.json)로 이 교안의 내용을 바꿉니다. 지금 모습은 보관함에 남습니다.</small></button><button data-x="history"><b>저장 이력 · 보관된 작업본</b><small>저장할 때마다 남은 이전 판을 미리 보고 되돌리기 · 고르지 않은 작업본 되살리기(30일)</small></button>`;
     const r = $('btExport').getBoundingClientRect(); m.style.top = r.bottom + 6 + 'px'; m.style.right = Math.max(8, innerWidth - r.right) + 'px'; m.hidden = false;
   };
-  $('menu').onclick = e => { const b = e.target.closest('button'); if (!b) return; closeMenu(); const k = b.dataset.x; if (k === 'import') importFile(); else if (k === 'history') historyModal(); else doExport(k); };
+  $('menu').onclick = e => { const b = e.target.closest('button'); if (!b) return; closeMenu(); const k = b.dataset.x; if (k === 'import') importFile(); else if (k === 'history') historyModal(); else doExport(k, preWin(k)); };
   addEventListener('click', e => { if (!$('menu').hidden && !e.target.closest('#menu')) closeMenu(); });
 
   /* 저장 이력(판) · 보관된 작업본 */
@@ -622,6 +625,7 @@
   document.querySelectorAll('a.brand, #btHome').forEach(a => a.addEventListener('click', e => { e.preventDefault(); leave('./'); }));
   addEventListener('beforeunload', e => { if (dirty && !leaving) { putDraft(); e.preventDefault(); e.returnValue = ''; } }); // 창 닫기 · 새로고침 · 뒤로가기 · 주소 입력
   document.addEventListener('visibilitychange', () => { if (document.hidden && dirty) putDraft(); });
+  addEventListener('pagehide', () => { if (dirty) putDraft(); }); // 아이폰 사파리는 닫을 때 경고(beforeunload)를 띄우지 않으므로 작업본을 꼭 남긴다
   /* 같은 교안을 다른 탭에서도 열었는지 */
   if ('BroadcastChannel' in window) { const bc = new BroadcastChannel('taestep:edit:' + id); let told = false; const warn = () => { if (told) return; told = true; toast('이 교안이 다른 탭에서도 열려 있습니다 — 한쪽에서만 고쳐 주세요. 양쪽에서 저장하면 나중에 저장하는 쪽에서 덮어쓸지 묻습니다', true, 12000); $('state').classList.add('twin'); };
     bc.onmessage = e => { if (e.data === 'hello') { bc.postMessage('here'); warn(); } else if (e.data === 'here') warn(); }; bc.postMessage('hello'); }

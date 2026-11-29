@@ -20,6 +20,15 @@ const TSCheck = (() => {
     s.items = parts[0]; parts.slice(1).forEach((it, n) => { const c = clone(s); c.id = TS.uid(); c.title = tail(s.title); c.subtitle = ''; c.items = it; delete c.els; delete c.section; c.notes = ''; deck.slides.splice(at + 1 + n, 0, c); });
   }
 
+  /* 나눌 항목이 없는 긴 글: 가장 긴 칸을 가운데에 가까운 문장(없으면 낱말) 경계에서 둘로 나눠 다음 장으로 넘긴다 */
+  function cutAt(t) { const mid = t.length / 2; let best = -1; const re = /[.!?。…]["”’)]?\s+|\n+/g; let m; while ((m = re.exec(t))) { const at = m.index + m[0].length; if (best < 0 || Math.abs(at - mid) < Math.abs(best - mid)) best = at; }
+    if (best < t.length * .2 || best > t.length * .8) { best = -1; const sp = /\s+/g; while ((m = sp.exec(t))) { const at = m.index + m[0].length; if (best < 0 || Math.abs(at - mid) < Math.abs(best - mid)) best = at; } } return best > 0 && best < t.length ? best : -1; }
+  function longest(s) { const c = []; ['body', 'subtitle', 'title'].forEach(k => { if (typeof s[k] === 'string' && s[k].length > 40) c.push({ o: s, k, n: s[k].length * (k === 'title' ? 1.6 : 1) }); }); (s.items || []).forEach(it => { if (it && typeof it.d === 'string' && it.d.length > 60) c.push({ o: it, k: 'd', n: it.d.length, item: it }); }); c.sort((a, b) => b.n - a.n); return c[0] && cutAt(c[0].o[c[0].k]) > 0 ? c[0] : null; }
+  function splitText(deck, s) { const at = deck.slides.indexOf(s); const c = longest(s); if (at < 0 || !c) return; const t = c.o[c.k]; const cut = cutAt(t); const c2 = clone(s); c2.id = TS.uid(); delete c2.els; delete c2.section; c2.notes = '';
+    if (c.item) { const i = s.items.indexOf(c.item); const rest = s.items.slice(i + 1); c2.items = [Object.assign({}, c.item, { d: t.slice(cut).trim() }), ...rest]; c.item.d = t.slice(0, cut).trim(); s.items = s.items.slice(0, i + 1); c2.title = String(s.title || '').replace(/\s*\(계속\)$/, '') + ' (계속)'; }
+    else { c2[c.k] = t.slice(cut).trim(); s[c.k] = t.slice(0, cut).trim(); if (c.k !== 'title') { c2.title = String(s.title || '').replace(/\s*\(계속\)$/, '') + ' (계속)'; if (c.k === 'body') { c2.items = []; } else if (s.items) c2.items = []; } else { c2.subtitle = ''; c2.kicker = s.kicker; } }
+    deck.slides.splice(at + 1, 0, c2); }
+
   async function run(deck, say) {
     await load('ts/pptx.js'); const out = []; const N = deck.slides.length; const pal = TS.palette(deck);
     const host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-99999px;top:0;width:1920px;height:1080px;overflow:hidden'; document.body.appendChild(host);
@@ -31,7 +40,8 @@ const TSCheck = (() => {
       const box = el.querySelector('.ts-fit'), main = el.querySelector('.ts-main'); const z = box ? parseFloat(box.style.zoom) || 1 : 1;
       const filled0 = (s.items || []).filter(x => x && (x.t || x.d || x.v || x.k)).length; const rows0 = s.layout === 'table' ? String(s.body || '').split('\n').filter(l => l.trim()).length - 1 : 0;
       const half = filled0 >= 2 && filled0 <= (L.max || 99) && s.layout !== 'compare' ? () => split(deck, s, Math.ceil(filled0 / 2)) : rows0 >= 2 ? () => split(deck, s, Math.ceil(rows0 / 2)) : null; // 둘로 나누면 글자가 다시 커진다
-      if (box && box.scrollHeight * z > main.clientHeight + 8) add('넘침', `내용이 장 밖으로 넘칩니다${half ? ' — 두 장으로 나눌 수 있습니다' : ' — 글을 줄여 주세요'}`, half);
+      const cutFix = !half && longest(s) ? () => splitText(deck, s) : null; // 나눌 항목이 없으면 긴 글을 문장 경계에서 나눈다
+      if (box && box.scrollHeight * z > main.clientHeight + 8) add('넘침', `내용이 장 밖으로 넘칩니다${half ? ' — 두 장으로 나눌 수 있습니다' : cutFix ? ' — 긴 글을 문장 경계에서 두 장으로 나눌 수 있습니다' : ' — 글을 줄여 주세요'}`, half || cutFix);
       else if (z < .8) add('넘침', `내용이 많아 ${Math.round(z * 100)}% 크기로 줄여 넣었습니다 — 뒷자리에서 글자가 작게 보입니다${half ? ' (두 장으로 나눌 수 있음)' : ''}`, half);
       const body = el.querySelector('.ts-body'); const title = el.querySelector('.ts-body .ts-title');
       const lines = () => title ? Math.round(title.offsetHeight / parseFloat(getComputedStyle(title).lineHeight)) : 0; const spill = () => !box && body && body.scrollHeight > 1086;
@@ -40,7 +50,8 @@ const TSCheck = (() => {
         let zt = null; const cur0 = +s.titleScale > .3 && +s.titleScale < 1 ? +s.titleScale : 1;
         for (let v = Math.round((cur0 - .1) * 10) / 10; v >= .45; v = Math.round((v - .1) * 10) / 10) { title.style.setProperty('--tz', v); if (lines() <= 3 && !spill()) { zt = v; break; } }
         if (cur0 < 1) title.style.setProperty('--tz', cur0); else title.style.removeProperty('--tz');
-        add('넘침', sp0 ? '글이 길어 장 아래로 넘칩니다' + (zt ? ' — 제목 글자를 줄여 넣을 수 있습니다' : ' — 제목이나 설명을 줄여 주세요') : `제목이 ${n0}줄입니다 — 2줄 안쪽이 읽기 좋습니다${zt ? ' (글자를 줄여 3줄 안에 넣을 수 있음)' : ''}`, zt ? () => { s.titleScale = zt; } : null);
+        const cut2 = !zt && longest(s) ? () => { s.titleScale = Math.min(+s.titleScale || 1, .7); splitText(deck, s); } : null; // 줄여도 안 들어가면 긴 글을 둘로 나눈다
+        add('넘침', sp0 ? '글이 길어 장 아래로 넘칩니다' + (zt ? ' — 제목 글자를 줄여 넣을 수 있습니다' : cut2 ? ' — 긴 글을 두 장으로 나눌 수 있습니다' : ' — 제목이나 설명을 줄여 주세요') : `제목이 ${n0}줄입니다 — 2줄 안쪽이 읽기 좋습니다${zt ? ' (글자를 줄여 3줄 안에 넣을 수 있음)' : cut2 ? ' (두 장으로 나눌 수 있음)' : ''}`, zt ? () => { s.titleScale = zt; } : cut2);
       }
       const filled = filled0; if (L.max && filled > L.max) add('넘침', `항목 ${filled}개 가운데 ${L.max}개만 보입니다 — ${Math.ceil(filled / L.max)}장으로 나눌 수 있습니다`, () => split(deck, s, L.max));
       if (s.layout !== 'free' && L.f.includes('title') && !String(s.title || '').trim()) add('내용', '제목이 비어 있습니다');

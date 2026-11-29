@@ -84,7 +84,7 @@
   show(Math.max(1, parseInt(location.hash.slice(1), 10) || 1) - 1);
 
   /* 도구 · 목록 · 노트 */
-  const full = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => { }); };
+  const full = () => { const d = document, el = d.documentElement; try { if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else if (el.requestFullscreen) el.requestFullscreen().catch(() => { }); else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen(); else alert('이 기기의 브라우저는 전체 화면을 지원하지 않습니다.\n아이폰은 공유 → "홈 화면에 추가"로 앱처럼 열면 주소창 없이 볼 수 있습니다.'); } catch (e) { } };
   const overview = on => {
     const o = $('overview'); const want = on == null ? o.hidden : on; o.hidden = !want; if (!want) return;
     if (!o.dataset.ready) { o.dataset.ready = '1'; S.forEach((s, i) => { if (s.section) { const h = document.createElement('div'); h.className = 'ov-sec'; h.textContent = s.section; o.querySelector('.ov-grid').appendChild(h); } const b = document.createElement('button'); b.className = 'ov-item'; b.innerHTML = `<div class="ov-pic"></div><span>${i + 1}${s.hidden ? ' · 숨김' : ''}</span>`; if (s.hidden) b.classList.add('hid'); b.onclick = () => { overview(false); show(i); }; o.querySelector('.ov-grid').appendChild(b); TS.thumb(deck, s, i, N, b.firstChild); }); }

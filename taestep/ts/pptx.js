@@ -48,8 +48,9 @@ const TSPptx = (() => {
   async function rasterImage(e, pal) {
     const im = await img(e.src); if (!im) return null; const k = 2; const c = document.createElement('canvas'); c.width = Math.max(2, e.w * k); c.height = Math.max(2, e.h * k); const x = c.getContext('2d'); x.scale(k, k);
     const w = e.w, h = e.h, m = e.mask || 'none'; x.beginPath();
-    if (m === 'circle') x.ellipse(w / 2, h / 2, w / 2, h / 2, 0, 0, Math.PI * 2); else if (m === 'round') x.roundRect(0, 0, w, h, Math.min(e.radius == null ? 24 : +e.radius, w / 2, h / 2));
-    else if (m === 'arch') x.roundRect(0, 0, w, h, [Math.min(w, h * 2) / 2, Math.min(w, h * 2) / 2, 0, 0]); else if (m === 'hexagon') [[.25, 0], [.75, 0], [1, .5], [.75, 1], [.25, 1], [0, .5]].forEach((p, i) => i ? x.lineTo(p[0] * w, p[1] * h) : x.moveTo(p[0] * w, p[1] * h));
+    const rr = (r1, r2) => { x.moveTo(r1, 0); x.arcTo(w, 0, w, h, r1); x.arcTo(w, h, 0, h, r2); x.arcTo(0, h, 0, 0, r2); x.arcTo(0, 0, w, 0, r1); }; // roundRect 가 없는 브라우저(옛 사파리)에서도 되게
+    if (m === 'circle') x.ellipse(w / 2, h / 2, w / 2, h / 2, 0, 0, Math.PI * 2); else if (m === 'round') { const r = Math.min(e.radius == null ? 24 : +e.radius, w / 2, h / 2); rr(r, r); }
+    else if (m === 'arch') rr(Math.min(w, h * 2) / 2, 0); else if (m === 'hexagon') [[.25, 0], [.75, 0], [1, .5], [.75, 1], [.25, 1], [0, .5]].forEach((p, i) => i ? x.lineTo(p[0] * w, p[1] * h) : x.moveTo(p[0] * w, p[1] * h));
     else if (m === 'diamond') [[.5, 0], [1, .5], [.5, 1], [0, .5]].forEach((p, i) => i ? x.lineTo(p[0] * w, p[1] * h) : x.moveTo(p[0] * w, p[1] * h)); else x.rect(0, 0, w, h);
     x.closePath(); x.save(); x.clip();
     x.filter = [e.br != null ? `brightness(${e.br}%)` : '', e.ct != null ? `contrast(${e.ct}%)` : '', e.sat != null ? `saturate(${e.sat}%)` : '', e.gray ? 'grayscale(1)' : ''].filter(Boolean).join(' ') || 'none';
@@ -110,12 +111,14 @@ const TSPptx = (() => {
   }
   async function build(deck, say) {
     const p = new PptxGenJS(); p.defineLayout({ name: 'TAESTEP', width: 1920 / IN, height: 1080 / IN }); p.layout = 'TAESTEP'; p.title = deck.title || ''; p.company = deck.org || '';
-    const pal = TS.palette(deck); const N = deck.slides.length;
+    const pal = TS.palette(deck); const N = deck.slides.length; const meta = []; p._tsMeta = meta;
     for (let i = 0; i < N; i++) {
       const s = deck.slides[i]; if (say) say(`PPTX 를 만드는 중… ${i + 1} / ${N}`); const sl = p.addSlide();
+      let count = 0; ['addText', 'addShape', 'addImage', 'addTable'].forEach(m => { const f = sl[m].bind(sl); sl[m] = (...a) => { count++; return f(...a); }; }); const marks = []; // 요소가 PPTX 의 몇 번째 개체가 됐는지 적어 둔다 (모션을 걸 때 씀)
       sl.background = { data: b64(await background(deck, s, pal)) };
       const list = [...(s.layout === 'free' ? [] : TS.explode(deck, s, i, N)), ...(Array.isArray(s.els) ? s.els : [])];
-      for (const e of list) { try { await addEl(p, sl, e, pal); } catch (err) { console.warn('PPTX 요소 건너뜀', e.type, err); } }
+      for (const e of list) { const n0 = count; try { await addEl(p, sl, e, pal); } catch (err) { console.warn('PPTX 요소 건너뜀', e.type, err); } if (count > n0 && (+e.step > 0 || +e.exit > 0)) marks.push({ from: n0, to: count, step: Math.round(+e.step || 0), exit: Math.round(+e.exit || 0), anim: e.anim || 'rise', dur: +e.dur > 0 ? +e.dur : .8 }); }
+      const elCount = count;
       if (s.source) sl.addText(String(s.source).replace(/\*/g, ''), { x: 128 / IN, y: 978 / IN, w: 1664 / IN, h: 30 / IN, fontSize: 10.5, color: pal.muted.slice(1), fontFace: 'Pretendard', margin: 0 });
       if (s.layout !== 'cover') {
         sl.addText(deck.footer || deck.title || '', { x: 128 / IN, y: 1020 / IN, w: 1400 / IN, h: 30 / IN, fontSize: 9.5, color: pal.muted.slice(1), fontFace: 'Pretendard', margin: 0, valign: 'middle' });
@@ -124,8 +127,39 @@ const TSPptx = (() => {
       }
       if (s.notes) sl.addNotes(String(s.notes));
       if (s.hidden) sl.hidden = true;
+      meta.push({ marks, elCount, tr: i ? TS.trOf(deck, s) : 'none' });
     }
     return p;
   }
-  return { build, bgCanvas, async save(deck, say) { const p = await build(deck, say); await p.writeFile({ fileName: (deck.id || deck.title || 'TAESTEP') + '.pptx' }); }, async blob(deck) { return (await build(deck)).write({ outputType: 'blob' }); } };
+  /* ---------- 모션 · 장 넘김 ----------
+     PptxGenJS 는 애니메이션을 쓰지 못하므로, 만든 파일을 다시 열어 장마다 <p:transition> 과 <p:timing> 을 적어 넣는다.
+     · 클릭마다 나타나는 요소 → PowerPoint 의 "클릭할 때 나타내기(밝기 변화 · 닦아내기 · 나타내기)"
+     · 사라지는 요소 → "끝내기(밝기 변화)"   · 강조 효과와 세부 효과 종류는 옮기지 않는다(가장 가까운 것으로) */
+  const TR = { fade: '<p:fade/>', slide: '<p:push dir="l"/>', up: '<p:push dir="u"/>', cover: '<p:cover dir="l"/>', wipe: '<p:wipe dir="r"/>', zoom: '<p:zoom dir="in"/>', blur: '<p:fade/>', morph: '<p:fade/>' };
+  function timingXml(marks, ids) {
+    const steps = {}; marks.forEach(m => { const sp = ids.slice(m.from, m.to); if (!sp.length) return; if (m.step > 0) (steps[m.step] = steps[m.step] || []).push({ sp, kind: 'in', m }); if (m.exit > m.step) (steps[m.exit] = steps[m.exit] || []).push({ sp, kind: 'out', m }); });
+    const keys = Object.keys(steps).map(Number).sort((a, b) => a - b); if (!keys.length) return ''; let id = 2; const nid = () => ++id;
+    const eff = (spid, it, first) => { const node = first ? 'clickEffect' : 'withEffect'; const dur = Math.max(100, Math.round(it.m.dur * 1000)); const tgt = `<p:tgtEl><p:spTgt spid="${spid}"/></p:tgtEl>`;
+      const vis = (v, delay) => `<p:set><p:cBhvr><p:cTn id="${nid()}" dur="1" fill="hold"><p:stCondLst><p:cond delay="${delay}"/></p:stCondLst></p:cTn>${tgt}<p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr><p:to><p:strVal val="${v}"/></p:to></p:set>`;
+      if (it.kind === 'in') { const none = it.m.anim === 'none', wipe = it.m.anim === 'wipe';
+        return `<p:par><p:cTn id="${nid()}" presetID="${none ? 1 : wipe ? 22 : 10}" presetClass="entr" presetSubtype="${wipe ? 8 : 0}" fill="hold" nodeType="${node}"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>${vis('visible', 0)}${none ? '' : `<p:animEffect transition="in" filter="${wipe ? 'wipe(left)' : 'fade'}"><p:cBhvr><p:cTn id="${nid()}" dur="${dur}"/>${tgt}</p:cBhvr></p:animEffect>`}</p:childTnLst></p:cTn></p:par>`; }
+      return `<p:par><p:cTn id="${nid()}" presetID="10" presetClass="exit" presetSubtype="0" fill="hold" nodeType="${node}"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst><p:animEffect transition="out" filter="fade"><p:cBhvr><p:cTn id="${nid()}" dur="500"/>${tgt}</p:cBhvr></p:animEffect>${vis('hidden', 499)}</p:childTnLst></p:cTn></p:par>`; };
+    const clicks = keys.map(k => { let first = true; const inner = steps[k].map(it => it.sp.map(spid => { const x = eff(spid, it, first); first = false; return x; }).join('')).join('');
+      return `<p:par><p:cTn id="${nid()}" fill="hold"><p:stCondLst><p:cond delay="indefinite"/></p:stCondLst><p:childTnLst><p:par><p:cTn id="${nid()}" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>${inner}</p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par>`; }).join('');
+    return `<p:timing><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst><p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq"><p:childTnLst>${clicks}</p:childTnLst></p:cTn><p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst><p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq></p:childTnLst></p:cTn></p:par></p:tnLst></p:timing>`;
+  }
+  async function finish(p) {
+    const meta = p._tsMeta || []; const Zip = typeof JSZip !== 'undefined' ? JSZip : (typeof window !== 'undefined' && window.JSZip); const info = { transitions: 0, animated: 0, skipped: 0 };
+    const buf = await p.write({ outputType: 'arraybuffer' }); if (!Zip || !meta.some(m => m.marks.length || TR[m.tr])) return { blob: new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' }), info };
+    const zip = await Zip.loadAsync(buf);
+    for (let i = 0; i < meta.length; i++) { const f = zip.file(`ppt/slides/slide${i + 1}.xml`); if (!f) continue; let xml = await f.async('string'); const m = meta[i]; let add = '';
+      if (TR[m.tr]) { add += `<p:transition spd="med">${TR[m.tr]}</p:transition>`; info.transitions++; }
+      if (m.marks.length) { const ids = [...xml.matchAll(/<p:cNvPr id="(\d+)"/g)].map(x => x[1]).slice(1); // 첫 번째는 묶음 뿌리 — 그 뒤가 넣은 순서대로의 개체
+        if (ids.length >= m.elCount) { const t = timingXml(m.marks, ids); if (t) { add += t; info.animated++; } } else info.skipped++; }
+      if (add && xml.includes('</p:sld>')) zip.file(`ppt/slides/slide${i + 1}.xml`, xml.replace('</p:sld>', add + '</p:sld>'));
+    }
+    return { blob: await zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', compression: 'DEFLATE' }), info };
+  }
+  const down = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+  return { build, bgCanvas, async save(deck, say) { const p = await build(deck, say); if (say) say('PPTX 에 모션 · 장 넘김을 넣는 중…'); const r = await finish(p); down(r.blob, (deck.id || deck.title || 'TAESTEP') + '.pptx'); return r.info; }, async blob(deck) { return (await finish(await build(deck))).blob; }, async info(deck) { return (await finish(await build(deck))).info; } };
 })();

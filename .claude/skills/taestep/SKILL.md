@@ -20,7 +20,7 @@ DPV(`app/` · `decks/`)와는 따로 만든 앱이다. 코드를 서로 섞지 �
   "bg": { "src": "media/….jpg", "motion": "zoom-in", "dim": 0.86 },
   "slides": [ { "id": "", "layout": "", "kicker": "", "title": "", "subtitle": "", "body": "", "items": [], "image": {}, "bg": {}, "source": "", "notes": "", "time": "", "build": true } ] }
 ```
-- 글 안의 `*강조*` 는 강조색, 줄바꿈(`\n`)은 그대로 줄바꿈. HTML 은 쓰지 않는다.
+- 글 안의 `*강조*` 는 강조색, `**굵게**`, `==형광==`, 줄바꿈(`\n`)은 그대로 줄바꿈. HTML 은 쓰지 않는다.
 - `deck.bg` = 그림을 고르지 않은 장 전체에 어둡게 깔리는 기본 배경. 장의 `bg.off: true` 면 그 장에는 깔지 않는다.
 - 장의 `bg`: { src, motion(zoom-in · zoom-out · pan-left · pan-right · rise · none), tone(left · right · bottom · full · none), dim(0~0.95), pos }. src 가 `.mp4/.webm` 이면 영상 배경.
 
@@ -56,6 +56,7 @@ DPV(`app/` · `decks/`)와는 따로 만든 앱이다. 코드를 서로 섞지 �
 - 장 넘김: 교안 `transition` 이 기본, 장의 `tr` 이 그 장으로 넘어올 때의 효과(fade · slide · up · cover · wipe · zoom · blur · morph · none). morph 는 앞 장과 id 가 같은 요소를 이어 움직인다(장을 복제해서 만들면 id 가 같다).
 - 배경 움직임: 장의 `bg.motion`(zoom-in · zoom-out · pan-left · pan-right · rise · fall · none) + `bg.speed`(1 = 기본, 2 = 두 배 빠르게) + `bg.amt`(움직임 크기).
 - `titleScale`(0.5~1): 긴 제목의 글자 크기 배율. 디자인 점검이 3줄 안에 들어가게 정해 준다.
+- `itemAnim`: 장 유형 항목(클릭마다 나오는 카드 · 항목)의 등장 효과(요소의 anim 과 같은 이름).
 - 장에 붙는 표시: `hidden`(발표 · 인쇄에서 건너뜀), `section`(이 장에서 시작하는 구역 이름), `memo`(작성자만 보는 메모 — 발표 화면 · 유인물에 안 나옴).
 - 장 유형으로 만든 장을 요소로 풀 때는 `TS.explode(deck, slide, i, total)` (편집 화면의 [요소로 풀기], PPTX 내보내기가 같이 씀).
 - 배경 · 글+그림 장의 그림도 `zoom · px · py` 로 자른다.
@@ -77,6 +78,8 @@ DPV(`app/` · `decks/`)와는 따로 만든 앱이다. 코드를 서로 섞지 �
 - 교안 파일에는 `_base` · `_synced` 를 넣지 않는다(이 기기의 작업본에만 쓰는 표시).
 - 디자인 점검 = `ts/check.js`(넘침 · 대비 · 작은 글자 · 여백, 고칠 수 있는 것은 fix), 개요 → 장 = `ts/outline.js`. 교안을 만든 뒤에는 편집 화면의 [디자인 점검]을 돌려 0건인지 본다.
 - 편집 모듈에서 교안을 읽기만 하는 함수가 교안을 바꾸면 안 된다(되돌리기 기록이 어긋난다).
+- PPTX 의 모션 · 장 넘김은 `ts/pptx.js` 의 `finish` 가 만든 파일을 다시 열어 `<p:transition>` · `<p:timing>` 을 적어 넣는다(강조 효과는 옮기지 않음).
+- 실제 휴대폰 · 사파리는 검사 환경에 없다. `taestep/device.html`(기기 점검)이 사용자의 기기에서 주요 동작을 돌려 보므로, 기기 문제는 그 결과를 받아서 고친다.
 - 고친 뒤에는 편집 화면을 실제로 띄워 넣기 · 옮기기 · 되돌리기 · 발표 화면 · PPTX 까지 확인한다.
 - 장 유형을 더할 때: `LAYOUTS` 에 칸 정의 → `R` 에 그리는 함수 → `engine.css` 에 `.L-<이름>` → 이 표에 한 줄.
 - 화면 파일을 더하면 `taestep/sw.js` 의 `CORE` 와 `CACHE` 번호를 함께 고친다.
