@@ -58,13 +58,14 @@ const TS = (() => {
   function bgOf(s, L, deck) {
     const own = s.bg || {}; const base = (deck && deck.bg) || {}; const fall = !own.src && !!base.src && !own.off;
     const b = fall ? Object.assign({}, base, { tone: 'full', dim: Math.max(base.dim == null ? .86 : base.dim, L.dim) }) : own;
-    return { src: b.src || '', tone: b.src ? (b.tone || L.tone) : 'none', dim: b.dim == null ? L.dim : +b.dim, motion: b.motion || 'zoom-in', pos: bgPos(b), zoom: Math.max(1, +b.zoom || 1), speed: Math.max(.25, Math.min(4, +b.speed || 1)), amt: Math.max(.2, Math.min(2.5, +b.amt || 1)) };
+    const okFill = v => typeof v === 'string' && /^[\w\s#%.,()\-+/]+$/.test(v) && !/url|expression|image-set/i.test(v) ? v : '';
+    return { fill: okFill(own.fill), shade: /^\d{1,3},\s*\d{1,3},\s*\d{1,3}$/.test(b.shade || '') ? b.shade : '', fit: b.fit === 'contain' ? 'contain' : '', src: b.src || '', tone: b.src ? (b.tone || L.tone) : 'none', dim: b.dim == null ? L.dim : +b.dim, motion: b.motion || 'zoom-in', pos: bgPos(b), zoom: Math.max(1, +b.zoom || 1), speed: Math.max(.25, Math.min(4, +b.speed || 1)), amt: Math.max(.2, Math.min(2.5, +b.amt || 1)) };
   }
   function bgHtml(s, L, deck) {
     const g = bgOf(s, L, deck); let img = '';
     if (g.src && isVideo(g.src)) img = `<video class="ts-bg-img" src="${E(g.src)}" muted loop playsinline preload="metadata"></video>`;
-    else if (g.src) img = `<div class="ts-bg-zoom" style="transform:scale(${g.zoom});transform-origin:${g.pos}"><div class="ts-bg-img kb-${E(g.motion)}" style="background-image:url('${cssUrl(g.src)}');background-position:${g.pos};--kb-dur:${Math.round(300 / g.speed) / 10}s;--kb-amt:${g.amt}"></div></div>`;
-    return `<div class="ts-bg">${img}<div class="ts-bg-shade tone-${E(g.tone)}" style="--dim:${g.dim}"></div><div class="ts-bg-fx"></div></div>`;
+    else if (g.src) img = `<div class="ts-bg-zoom" style="transform:scale(${g.zoom});transform-origin:${g.pos}"><div class="ts-bg-img kb-${E(g.motion)}" style="background-image:url('${cssUrl(g.src)}');background-position:${g.pos};${g.fit ? 'background-size:contain;background-repeat:no-repeat;' : ''}--kb-dur:${Math.round(300 / g.speed) / 10}s;--kb-amt:${g.amt}"></div></div>`;
+    return `<div class="ts-bg"${g.fill ? ` style="background:${E(g.fill)}"` : ''}>${img}<div class="ts-bg-shade tone-${E(g.tone)}" style="--dim:${g.dim}${g.shade && g.src ? `;background:rgba(${g.shade},${g.dim})` : ''}"></div><div class="ts-bg-fx"></div></div>`;
   }
   /* data-f = 이 글이 교안의 어느 칸인지 (편집 화면에서 더블클릭하면 그 자리에서 고침) · data-fp = 오른쪽 칸에서 고치는 것 */
   const A = p => ` data-f="${p}"`;
@@ -150,6 +151,41 @@ const TS = (() => {
     };
     walk(t.content); return t.innerHTML;
   }
+  /* 옮겨 온 요소의 글: 실행될 수 있는 것만 걷어 낸다 (꾸밈은 그대로) */
+  function cleanRaw(html) {
+    html = String(html || ''); if (!/<\s*(script|iframe|object|embed|style|link|meta|base|form)\b|\son\w+\s*=|javascript:|vbscript:|data:text\/html/i.test(html)) return html;
+    const t = document.createElement('template'); t.innerHTML = html; t.content.querySelectorAll('script,iframe,object,embed,style,link,meta,base,form').forEach(x => x.remove());
+    t.content.querySelectorAll('*').forEach(x => { for (const a of [...x.attributes]) if (/^on/i.test(a.name) || (/^(href|src|xlink:href|action)$/i.test(a.name) && /^\s*(javascript|vbscript|data:text\/html)/i.test(a.value))) x.removeAttribute(a.name); });
+    return t.innerHTML;
+  }
+  /* 영상 · 웹: 주소의 종류 */
+  function embedKind(url) {
+    url = String(url || '').trim(); let m = url.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/);
+    if (m) { const t = url.match(/[?&#](?:t|start)=(\d+)/i); return { kind: 'youtube', id: m[1], start: t ? +t[1] : 0 }; }
+    m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/); if (m) return { kind: 'vimeo', id: m[1] };
+    if (/\.(mp4|webm|ogv|ogg|mov|m4v)(\?|#|$)/i.test(url)) return { kind: 'video', src: url };
+    if (/^https?:\/\//i.test(url)) return { kind: 'web', src: url };
+    return { kind: 'none' };
+  }
+  /* 큰 영상(100MB 넘어 조각으로 올린 것): bigvideo/소유자/저장소/꼬리표/조각수-조각크기-전체크기/이름.mp4
+     서비스 워커가 조각을 이어 보내 주고, 그것이 안 되면 조각을 모두 받아 붙여서 튼다 */
+  const bigRe = /(?:^|\/)bigvideo\/([^\/]+)\/([^\/]+)\/([^\/]+)\/(\d+)-(\d+)-(\d+)\/([^\/?#]+)/; const bigReady = {};
+  function bigWhole(v, m, frag, autoplay) {
+    if (v.dataset.big) return; v.dataset.big = '1'; const n = +m[4], total = +m[6]; let got = 0; const tip = document.createElement('div'); tip.className = 'ts-embed-wait'; if (v.parentNode) v.parentNode.appendChild(tip);
+    const say = () => { tip.textContent = `영상을 받는 중… ${Math.floor(Math.min(1, got / total) * 100)}%`; }; say();
+    const job = bigReady[m[3]] || (bigReady[m[3]] = (async () => { const parts = new Array(n); let next = 0; const w = async () => { while (next < n) { const i = next++; const r = await fetch(`https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3]}/p${String(i).padStart(4, '0')}`); if (!r.ok) throw new Error('part'); parts[i] = await r.blob(); got += parts[i].size; say(); } }; await Promise.all([w(), w(), w()]); return URL.createObjectURL(new Blob(parts, { type: /\.webm$/i.test(m[7]) ? 'video/webm' : 'video/mp4' })); })());
+    job.then(u => { tip.remove(); v.src = u + frag; if (autoplay) { const pl = v.play(); if (pl && pl.catch) pl.catch(() => { }); } }, () => { delete bigReady[m[3]]; tip.textContent = '영상을 불러오지 못했습니다 — 인터넷 연결을 확인해 주세요'; });
+  }
+  /* 실제 재생 화면 (발표 화면에서 장이 열릴 때 · 눌렀을 때) */
+  function embedPlayer(e, autoplay) {
+    const p = embedKind(e.url); const st = +e.start || p.start || 0, en = +e.end || 0;
+    if (p.kind === 'video') { const frag = st || en ? `#t=${st}${en ? ',' + en : ''}` : ''; const v = document.createElement('video'); v.controls = true; v.playsInline = true; v.preload = 'metadata'; if (e.poster && !autoplay) v.poster = e.poster; if (autoplay) v.autoplay = true; if (e.loop) v.loop = true; if (e.muted) v.muted = true;
+      const m = bigRe.exec(p.src); if (m && (!navigator.serviceWorker || !navigator.serviceWorker.controller || location.protocol === 'file:')) setTimeout(() => bigWhole(v, m, frag, autoplay), 0); else { if (m) v.addEventListener('error', () => bigWhole(v, m, frag, autoplay)); v.src = p.src + frag; }
+      if (en) v.addEventListener('timeupdate', () => { if (v.currentTime >= en) { if (e.loop) v.currentTime = st; else v.pause(); } }); return v; }
+    if (p.kind === 'none') return null; const f = document.createElement('iframe');
+    f.src = p.kind === 'youtube' ? `https://www.youtube-nocookie.com/embed/${p.id}?rel=0&modestbranding=1&playsinline=1${st ? '&start=' + st : ''}${en ? '&end=' + en : ''}${autoplay ? '&autoplay=1' : ''}${e.muted ? '&mute=1' : ''}${e.loop ? '&loop=1&playlist=' + p.id : ''}` : p.kind === 'vimeo' ? `https://player.vimeo.com/video/${p.id}${autoplay ? '?autoplay=1' : ''}` : p.src;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; return f;
+  }
   const SHAPES = { rect: '사각형', round: '둥근 사각형', ellipse: '원', card: '카드(유리)', triangle: '삼각형', diamond: '마름모', hexagon: '육각형', pentagon: '오각형', star: '별', arrow: '화살 블록', chevron: '갈매기', speech: '말풍선' };
   const POLY = {
     triangle: '50,0 100,100 0,100', diamond: '50,0 100,50 50,100 0,50', hexagon: '25,0 75,0 100,50 75,100 25,100 0,50', pentagon: '50,0 100,38 81,100 19,100 0,38',
@@ -161,8 +197,8 @@ const TS = (() => {
   /* 그림 자르기: 틀(요소 크기) 안에서 zoom 배 확대하고 (px, py)% 지점을 보여 준다 */
   function imgInner(im) {
     const z = Math.max(1, +im.zoom || 1), px = im.px == null ? 50 : +im.px, py = im.py == null ? 50 : +im.py;
-    const f = [im.br != null && +im.br !== 100 ? `brightness(${+im.br}%)` : '', im.ct != null && +im.ct !== 100 ? `contrast(${+im.ct}%)` : '', im.sat != null && +im.sat !== 100 ? `saturate(${+im.sat}%)` : '', im.gray ? 'grayscale(1)' : ''].filter(Boolean).join(' ');
-    return `<img class="ts-img" src="${E(im.src)}" alt="" draggable="false" style="object-position:${px}% ${py}%;transform:scale(${z});transform-origin:${px}% ${py}%;${f ? 'filter:' + f : ''}">`;
+    const f = [+im.sepia ? `sepia(${+im.sepia}%)` : '', +im.blur ? `blur(${+im.blur}px)` : '', im.br != null && +im.br !== 100 ? `brightness(${+im.br}%)` : '', im.ct != null && +im.ct !== 100 ? `contrast(${+im.ct}%)` : '', im.sat != null && +im.sat !== 100 ? `saturate(${+im.sat}%)` : '', im.gray ? 'grayscale(1)' : ''].filter(Boolean).join(' ');
+    return `<img class="ts-img" src="${E(im.src)}" alt="" draggable="false" style="object-position:${px}% ${py}%;transform:scale(${im.flip ? -z : z}, ${im.flipV ? -z : z});transform-origin:${px}% ${py}%;${im.fit === 'contain' ? 'object-fit:contain;' : im.fit === 'fill' ? 'object-fit:fill;' : ''}${f ? 'filter:' + f : ''}">`;
   }
   function chartSvg(e) {
     const W = Math.max(60, e.w), H = Math.max(60, e.h), fs = +e.fs || 24, kind = CHARTS[e.kind] ? e.kind : 'bar';
@@ -207,7 +243,7 @@ const TS = (() => {
     }
     if (e.type === 'image') {
       const m = e.mask || 'none'; const r = m === 'round' ? `border-radius:${e.radius == null ? 24 : +e.radius}px;` : MASK_CSS[m] || '';
-      return `<div class="ts-imgbox" style="${r}">${e.src ? imgInner(e) : '<span class="ts-ph">그림을 넣으세요</span>'}${e.stroke && +e.sw && !/clip-path/.test(r) ? `<i style="position:absolute;inset:0;border:${+e.sw}px solid ${col(e.stroke)};border-radius:inherit;pointer-events:none"></i>` : ''}</div>`;
+      return `<div class="ts-imgbox${e.fit === 'contain' || e.fit === 'fill' ? ' fit' : ''}" style="${r}">${e.src ? imgInner(e) : '<span class="ts-ph">그림을 넣으세요</span>'}${e.stroke && +e.sw && !/clip-path/.test(r) ? `<i style="position:absolute;inset:0;border:${+e.sw}px solid ${col(e.stroke)};border-radius:inherit;pointer-events:none"></i>` : ''}</div>`;
     }
     if (e.type === 'shape') {
       const sh = SHAPES[e.shape] ? e.shape : 'rect';
@@ -230,21 +266,32 @@ const TS = (() => {
       return `<table class="ts-tbl${e.head !== false ? ' head' : ''}${e.stripe ? ' stripe' : ''}${e.plain ? '' : ' ts-card'}" style="font-size:${+e.fs || 28}px"><tbody>${rows.map((r, ri) => `<tr>${r.map((v, ci) => `<td data-c="${ri},${ci}">${F(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
     }
     if (e.type === 'chart') return chartSvg(e);
+    if (e.type === 'dpv') { /* 다른 앱(DPV)에서 옮겨 온 요소: 그린 모습 그대로(꾸밈이 글에 박혀 있음). 크기를 바꾸면 통째로 늘고 준다 */
+      const bw = +e.bw || +e.w || 1, bh = +e.bh || +e.h || 1; let h = cleanRaw(e.html); if (e.pg) h = h.replace(/⟦n⟧/g, '<span data-pg="n"></span>').replace(/⟦N⟧/g, '<span data-pg="N"></span>');
+      return `<div class="dpv-box" style="width:${bw}px;height:${bh}px;transform:scale(${(+e.w || bw) / bw}, ${(+e.h || bh) / bh})">${h}</div>`; }
+    if (e.type === 'embed') { const p = embedKind(e.url); const poster = p.kind === 'youtube' ? `https://i.ytimg.com/vi/${p.id}/hqdefault.jpg` : e.poster || '';
+      return `<div class="ts-embed" style="border-radius:${+e.radius || 0}px;${poster ? `background-image:url('${cssUrl(poster)}')` : ''}" data-kind="${p.kind}"><div class="ts-embed-ph"><b>${p.kind === 'web' ? '◎' : '▶'}</b><span>${{ youtube: 'YouTube', vimeo: 'Vimeo', video: '동영상', web: '웹 페이지', none: '영상 · 웹 주소를 넣으세요' }[p.kind]}${p.kind === 'web' ? '<br><small>' + E(String(e.url).slice(0, 60)) + '</small>' : ''}</span></div></div>`; }
     return '';
   }
-  const elStyle = e => `left:${+e.x || 0}px;top:${+e.y || 0}px;width:${Math.max(0, +e.w || 0)}px;height:${Math.max(0, +e.h || 0)}px;${e.rot ? `rotate:${+e.rot}deg;` : ''}${e.shadow ? 'filter:drop-shadow(0 18px 34px rgba(0,0,0,.45));' : ''}`;
+  const elStyle = e => `${e.alpha != null && +e.alpha < 1 ? `--op:${+e.alpha};` : ''}left:${+e.x || 0}px;top:${+e.y || 0}px;width:${Math.max(0, +e.w || 0)}px;height:${Math.max(0, +e.h || 0)}px;${e.rot ? `rotate:${+e.rot}deg;` : ''}${e.shadow ? 'filter:drop-shadow(0 18px 34px rgba(0,0,0,.45));' : ''}`;
   function elHtml(e, c, opts) {
     if (e.hide && !(opts && opts.edit)) return '';
     const step = Math.max(0, Math.round(+e.step || 0)); const an = ANIMS[e.anim] ? e.anim : 'rise';
     const at = `${step ? ` data-step="${step}"` : ''} data-anim="${an}"${EMPHS[e.emph] ? ` data-emph="${e.emph}"${+e.emphAt > step ? ` data-emph-at="${Math.round(+e.emphAt)}"` : ''}` : ''}${+e.exit > step ? ` data-exit="${Math.round(+e.exit)}" data-exit-anim="${EXITS[e.exitAnim] ? e.exitAnim : 'fade'}"` : ''}`;
-    return `<div class="ts-el ts-el-${E(e.type)}${step ? '' : ' in'}${e.hide ? ' is-hidden' : ''}${e.lock ? ' is-locked' : ''}" data-el="${E(e.id)}"${at} style="${elStyle(e)}--dur:${+e.dur > 0 ? +e.dur : .8}s;--delay:${+e.delay > 0 ? +e.delay : 0}s;--i:${c.i++}">${elInner(e)}</div>`;
+    return `<div class="ts-el ts-el-${E(e.type)}${step ? '' : ' in'}${e.hide ? ' is-hidden' : ''}${e.lock ? ' is-locked' : ''}${e.link ? ' has-link' : ''}" data-el="${E(e.id)}"${e.link ? ` data-link="${E(e.link)}"` : ''}${at} style="${elStyle(e)}--dur:${+e.dur > 0 ? +e.dur : .8}s;--delay:${+e.delay > 0 ? +e.delay : 0}s;--i:${c.i++}">${elInner(e)}</div>`;
   }
 
+  /* 교안이 쓰는 웹 글꼴(deck.fonts: Google Fonts 이름)을 한 번만 불러온다 — 옮겨 온 교안의 명조 제목 등. 인터넷이 없으면 기기 글꼴로 보인다 */
+  const fontSeen = new Set();
+  function webFonts(deck) { (Array.isArray(deck && deck.fonts) ? deck.fonts : []).forEach(f => { f = String(f); if (fontSeen.has(f) || !/^[A-Za-z0-9 ]{2,40}$/.test(f) || typeof document === 'undefined') return; fontSeen.add(f);
+    const l = document.createElement('link'); l.rel = 'stylesheet'; if (f === 'KaTeX') { l.href = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css'; l.dataset.tsFont = f; document.head.appendChild(l); return; } const w = FONT_W[f]; l.href = 'https://fonts.googleapis.com/css2?family=' + f.replace(/ /g, '+') + (w ? ':wght@' + w : '') + '&display=swap'; l.dataset.tsFont = f; document.head.appendChild(l); }); }
+  const FONT_W = { 'Noto Serif KR': '400;700;900', 'Noto Sans KR': '300;400;500;700;900', 'Nanum Gothic': '400;700;800', 'Nanum Myeongjo': '400;700;800', 'IBM Plex Sans KR': '300;400;600;700', 'Gothic A1': '300;400;600;800', 'Gowun Batang': '400;700', 'Hahmlet': '300;400;600;800', 'Sunflower': '300;500;700', 'Dongle': '300;400;700', 'Gaegu': '300;400;700', 'Nanum Gothic Coding': '400;700' };
   function slideEl(deck, s, i, total, opts) {
     const lay = R[s.layout] ? s.layout : 'bullets'; const L = LAYOUTS[lay];
+    webFonts(deck);
     const el = document.createElement('section');
     const hasImg = !!((s.bg && s.bg.src) || (deck.bg && deck.bg.src && !(s.bg && s.bg.off)));
-    el.className = `ts-slide L-${lay} T-${themeOf(deck)}${hasImg ? ' has-img' : ''}${lay === 'split' && s.side === 'left' ? ' side-left' : ''}`;
+    el.className = `ts-slide L-${lay} T-${themeOf(deck)}${s.bare ? ' is-bare' : ''}${hasImg ? ' has-img' : ''}${lay === 'split' && s.side === 'left' ? ' side-left' : ''}`;
     el.dataset.id = s.id || ''; el.dataset.index = i; el.dataset.tr = trOf(deck, s); if (ANIMS[s.itemAnim]) el.dataset.ia = s.itemAnim; // 장 유형 항목(클릭마다 나오는 것)의 등장 효과
     if (deck.accent) el.style.setProperty('--accent', deck.accent);
     const c = { i: 0 };
@@ -252,6 +299,7 @@ const TS = (() => {
       + `<div class="ts-els">${(Array.isArray(s.els) ? s.els : []).map(e => elHtml(e, c, opts)).join('')}</div>`
       + (s.source ? `<div class="ts-source"${A('source')}>${F(s.source)}</div>` : '')
       + `<footer class="ts-foot"><span class="ts-mark">${MARK}</span><span class="ts-foot-t">${E(deck.footer || deck.title || '')}</span><span class="ts-foot-n">${pad(i + 1)}<b>/</b>${pad(total)}</span></footer><div class="ts-prog" style="width:${(i + 1) / total * 100}%"></div>`;
+    el.querySelectorAll('[data-pg]').forEach(n => { n.textContent = n.dataset.pg === 'n' ? i + 1 : total; });
     return el;
   }
   /* 내용이 넘치면 본문만 줄여서 한 장 안에 넣는다 (화면에 붙은 뒤에 불러야 함) */
@@ -333,6 +381,7 @@ const TS = (() => {
       line: { w: 400, h: 0, stroke: 'accent', sw: 5, arrow: 'none' }, icon: { w: 140, h: 140, name: '불', color: 'accent' },
       table: { w: 1000, h: 300, rows: [['구분', '내용', '비고'], ['', '', ''], ['', '', '']], head: true, fs: 28 },
       chart: { w: 860, h: 460, kind: 'bar', data: [['가', 12], ['나', 19], ['다', 27]], fs: 24, color: 'accent' },
+      embed: { w: 960, h: 540, url: '', radius: 16 },
     }[type] || {};
     const e = Object.assign({ id: uid(), type }, D, more || {}); if (w > 12 || h > 12) { e.w = Math.round(w); e.h = Math.round(h); }
     e.x = Math.round(x); e.y = Math.round(y); return e;
@@ -385,5 +434,5 @@ const TS = (() => {
     visit(el.querySelector('.ts-body')); host.remove();
     return out;
   }
-  return { E, F, pad, MARK, LAYOUTS, FIELD_LABEL, ITEM_LABEL, MOTIONS, TONES, THEMES, themeOf, ANIMS, EMPHS, EXITS, TRANSITIONS, trOf, live, morph, PALETTE, palette, TOKENS, col, SHAPES, MASKS, CHARTS, slideEl, fit, thumb, countUp, uid, blank, isVideo, newEl, elInner, elStyle, elHtml, clean, explode, bgOf, cssUrl };
+  return { cleanRaw, embedKind, embedPlayer, E, F, pad, MARK, LAYOUTS, FIELD_LABEL, ITEM_LABEL, MOTIONS, TONES, THEMES, themeOf, ANIMS, EMPHS, EXITS, TRANSITIONS, trOf, live, morph, PALETTE, palette, TOKENS, col, SHAPES, MASKS, CHARTS, slideEl, fit, thumb, countUp, uid, blank, isVideo, newEl, elInner, elStyle, elHtml, clean, explode, bgOf, cssUrl };
 })();

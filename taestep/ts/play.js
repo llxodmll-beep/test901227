@@ -69,13 +69,21 @@
     const c = TS.live(el); c.reset(!!fromBack); cur = n; step = c.step;
     const mo = tr === 'morph' && old ? TS.morph(old, el) : null; // 같은 요소의 자리를 재 둔다 (장을 바꾸기 전에)
     el.classList.toggle('morphing', !!mo); void el.offsetWidth; el.classList.add('is-active'); if (mo) mo.run();
-    const v = el.querySelector('video'); if (v) { try { v.currentTime = 0; v.play(); } catch (e) { } }
+    const v = el.querySelector('.ts-bg video'); if (v) { try { v.currentTime = 0; v.play(); } catch (e) { } }
+    embeds(old, false); embeds(el, true);
     setTimeout(() => { if (cur === n) TS.countUp(fromBack ? el : { querySelectorAll: q2 => [...el.querySelectorAll(q2)].filter(x => !x.closest('[data-step]')) }); }, 450);
     $('pgNow').textContent = n + 1; $('notesText').textContent = S[n].notes || '(노트 없음)';
     try { history.replaceState(null, '', '#' + (n + 1)); } catch (e) { }
     if (EMBED) parent.postMessage({ type: 'taestep-play-slide', slide: n + 1 }, location.origin);
     tell();
   }
+  /* 영상 · 웹: 장이 열리면 자동 재생으로 정한 것을 틀고, 나머지는 누르면 튼다. 장을 떠나면 멈추고 걷어 낸다 */
+  const elOf = (slideIdx, id) => ((S[slideIdx] || {}).els || []).find(x => x.id === id);
+  function mount(box, autoplay) { const host = box.closest('.ts-el'); if (!host || box.querySelector('video, iframe')) return; const e = elOf(+host.closest('.ts-slide').dataset.index, host.dataset.el); if (!e) return; const pl = TS.embedPlayer(e, autoplay); if (!pl) return; box.appendChild(pl); const ph = box.querySelector('.ts-embed-ph'); if (ph) ph.hidden = true; }
+  function embeds(el, on) { if (!el) return; el.querySelectorAll('.ts-embed').forEach(box => { if (on) { const host = box.closest('.ts-el'); const e = elOf(+el.dataset.index, host.dataset.el); if (e && e.autoplay && !stage.classList.contains('no-motion')) mount(box, true); } else { box.querySelectorAll('video, iframe').forEach(x => { try { if (x.pause) x.pause(); } catch (err) { } x.remove(); }); const ph = box.querySelector('.ts-embed-ph'); if (ph) ph.hidden = false; } }); }
+  /* 링크: slide:<장 id> · next · prev · first · last · url:<주소> */
+  function follow(l) { if (l.startsWith('slide:')) { const i = S.findIndex(s => s.id === l.slice(6)); if (i >= 0) show(i); return; } if (l === 'next') return next(); if (l === 'prev') return prev(); if (l === 'first') return show(0); if (l === 'last') return show(N - 1); const u = l.replace(/^url:/, ''); if (/^https?:\/\//i.test(u)) window.open(u, '_blank', 'noopener'); }
+  addEventListener('blur', () => setTimeout(() => { const a = document.activeElement; if (a && a.tagName === 'IFRAME') { a.blur(); window.focus(); } }, 0)); // 영상을 누른 뒤에도 키보드 · 리모컨이 발표를 넘기게
   /* 숨긴 장은 넘길 때 건너뛴다 (번호를 눌러 직접 갈 수는 있음) */
   const seek = (from, d) => { let n = from + d; while (n >= 0 && n < N && S[n].hidden) n += d; return n >= 0 && n < N ? n : -1; };
   function next() { const c = TS.live(els[cur]); if (c.next()) { step = c.step; tell(); } else { const n = seek(cur, 1); if (n >= 0) show(n); } }
@@ -112,7 +120,7 @@
     else if (k === 'p' || k === 'P') presenter(); else if (k === 'b' || k === 'B' || k === '.') document.body.classList.toggle('blackout');
     else if (k === 'Escape') { if (!$('notes').hidden) notes(); else if (!document.fullscreenElement || EMBED) back(); }
   });
-  wrap.addEventListener('click', e => { if (e.clientX < innerWidth * .22) prev(); else next(); });
+  wrap.addEventListener('click', e => { const act = stage.querySelector('.ts-slide.is-active'); const t = e.target.closest && e.target.closest('.ts-el'); if (t && act && act.contains(t)) { if (e.target.closest('video, iframe')) return; const box = t.querySelector('.ts-embed'); if (box) { mount(box, true); return; } if (t.dataset.link && getComputedStyle(t).opacity !== '0') { follow(t.dataset.link); return; } } if (e.clientX < innerWidth * .22) prev(); else next(); });
   let tx = 0, ty = 0;
   wrap.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
   wrap.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { if (dx < 0) next(); else prev(); } });

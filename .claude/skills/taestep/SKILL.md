@@ -52,6 +52,10 @@ DPV(`app/` · `decks/`)와는 따로 만든 앱이다. 코드를 서로 섞지 �
 - shape: { shape(rect·round·ellipse·card·triangle·diamond·hexagon·pentagon·star·arrow·chevron·speech), fill, stroke, sw, radius, dash, op, html(도형 안 글), fs, color }
 - line: { stroke, sw, arrow(none·end·both), dash, flip, rev } · icon: { name(`ts/icons.js` 의 이름), color, sw }
 - table: { rows[[칸]], head, stripe, plain, fs } · chart: { kind(bar·hbar·line·pie·donut), data[[항목, 값]], unit, values, pct, fs, color }
+- embed(영상 · 웹): { url(mp4 · YouTube · Vimeo · 웹 주소 · `../bigvideo/…` 큰 영상), poster, start, end, autoplay, muted, loop, radius } — 발표 화면에서 누르면 재생, `autoplay` 면 장이 열릴 때.
+- dpv(다른 앱에서 옮겨 온 요소): { kind, html(꾸밈이 글에 박힌 모습 그대로), bw, bh(원래 크기), pg?(쪽 번호 `⟦n⟧ · ⟦N⟧`) } — 크기를 바꾸면 통째로 늘고 준다. 글은 `[data-edit]` 안을 고친다. 새로 만드는 장에는 쓰지 않는다.
+- 요소 공통: `alpha`(0~1 투명도), `link`(`slide:<장 id>` · next · prev · first · last · `url:<주소>` — 발표 화면에서 누르면 이동). image 는 `fit`(cover · contain · fill) · `flip` · `flipV` · `sepia` · `blur` 도 받는다.
+- 장의 `bare: true` = 아래 띠 · 쪽 번호 · 진행 막대를 그리지 않는 빈 장(옮겨 온 장). `bg.fill`(바탕색 · 그라데이션) · `bg.shade`("r,g,b") · `bg.fit`("contain"). 교안의 `fonts`(Google Fonts 이름 목록)는 엔진이 불러온다.
 - 모션(요소마다): { step(0 = 장이 열릴 때, 1~ = 그 클릭에 등장), anim(rise · fade · drop · left · right · zoom · pop · wipe · blur · flip · none), dur(초), delay(초), emph(pulse · shake · glow · blink), emphAt(강조할 클릭 · 없으면 등장 직후), exit(사라질 클릭), exitAnim(fade · fall · zoom · none) }. 클릭 번호는 1부터 빈 번호 없이.
 - 장 넘김: 교안 `transition` 이 기본, 장의 `tr` 이 그 장으로 넘어올 때의 효과(fade · slide · up · cover · wipe · zoom · blur · morph · none). morph 는 앞 장과 id 가 같은 요소를 이어 움직인다(장을 복제해서 만들면 id 가 같다).
 - 배경 움직임: 장의 `bg.motion`(zoom-in · zoom-out · pan-left · pan-right · rise · fall · none) + `bg.speed`(1 = 기본, 2 = 두 배 빠르게) + `bg.amt`(움직임 크기).
@@ -83,4 +87,6 @@ DPV(`app/` · `decks/`)와는 따로 만든 앱이다. 코드를 서로 섞지 �
 - 고친 뒤에는 편집 화면을 실제로 띄워 넣기 · 옮기기 · 되돌리기 · 발표 화면 · PPTX 까지 확인한다.
 - 장 유형을 더할 때: `LAYOUTS` 에 칸 정의 → `R` 에 그리는 함수 → `engine.css` 에 `.L-<이름>` → 이 표에 한 줄.
 - 화면 파일을 더하면 `taestep/sw.js` 의 `CORE` 와 `CACHE` 번호를 함께 고친다.
+- DPV 교안 옮기기 = `tools/taestep-import/`(`python3 -m http.server 8765` 를 띄우고 `node tools/taestep-import/import.js [--force] [--out 폴더] [교안 이름…]`). DPV 로 그린 화면을 요소마다 굳혀 옮기고, 장마다 두 화면을 대조해 `report.json` 에 차이를 적는다. 이미 옮긴 교안은 `--force` 없이는 덮어쓰지 않는다(TAESTEP 에서 고친 내용 보호). DPV 파일은 읽기만 한다.
+- 옮겨 온 요소(dpv)의 PPTX: 꾸밈은 그림으로, 글은 그 위에 고칠 수 있는 글상자로(`pptx.js` 의 `addDpv`). 둥근 사진은 JPEG + PowerPoint 그림 도형으로 자른다.
 - 작업 규칙(CLAUDE.md): 최신 main 에서 worktree → 커밋 → `--no-ff` 병합 → 푸시 → Pages 배포 확인.

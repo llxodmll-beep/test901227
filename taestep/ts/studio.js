@@ -156,7 +156,7 @@
     }
   }
   /* 요소 칸 */
-  const TYPE = { text: '글상자', image: '그림', shape: '도형', line: '선', icon: '아이콘', table: '표', chart: '차트' };
+  const TYPE = { text: '글상자', image: '그림', shape: '도형', line: '선', icon: '아이콘', table: '표', chart: '차트', dpv: '옮겨 온 요소', embed: '영상 · 웹' };
   const pal = () => TS.palette(deck);
   const swatch = (key, label, val, none) => `<div class="f"><span>${label}</span><div class="sws" data-ck="${key}">${none ? `<button data-cv="" class="none${!val || val === 'none' ? ' on' : ''}" title="없음"></button>` : ''}${['title', 'fg', 'muted', 'accent', 'ink', 'bg2'].map(t => `<button data-cv="${t}" class="${val === t ? 'on' : ''}" style="background:${pal()[t]}" title="테마 색 (테마를 바꾸면 함께 바뀜)"></button>`).join('')}${['#FF5A5F', '#FFC56B', '#3DDC97'].map(c => `<button data-cv="${c}" class="${val === c ? 'on' : ''}" style="background:${c}"></button>`).join('')}<input type="color" data-cc="${key}" value="${/^#[0-9a-f]{6}$/i.test(val || '') ? val : '#4DEBFF'}" title="직접 고르기"></div></div>`;
   const numIn = (k, label, v, step) => `<label class="f"><span>${label}</span><input type="number" data-p="${k}" step="${step || 1}" value="${v}"></label>`;
@@ -180,7 +180,10 @@
     if (same && t === 'icon') h += `<div class="sub-h">아이콘</div><div class="row"><button class="btn ghost" data-op="iconPick">아이콘 바꾸기</button></div>${swatch('color', '색', e.color || 'accent')}${numIn('sw', '선 굵기', e.sw || 1.75, .25)}`;
     if (one && t === 'table') h += `<div class="sub-h">표</div><p class="muted small">칸을 더블클릭해 고치고 Tab 으로 다음 칸으로 갑니다. 엑셀 · 한글 표를 복사해 Ctrl+V 하면 표로 들어옵니다.</p>${btns([['rowAdd', '+ 줄'], ['rowDel', '− 줄'], ['colAdd', '+ 칸'], ['colDel', '− 칸']])}${numIn('fs', '글자 크기', e.fs || 28)}${chk('head', '첫 줄을 머리글로 강조', e.head !== false)}${chk('stripe', '줄무늬', e.stripe)}${chk('plain', '바탕(카드) 없애기', e.plain)}`;
     if (one && t === 'chart') h += `<div class="sub-h">차트</div>${sel('kind', '종류', TS.CHARTS, e.kind || 'bar')}<label class="f"><span>자료 <small>한 줄에 "항목, 값" · 엑셀에서 복사해 붙여도 됩니다</small></span><textarea data-chart rows="6">${E((e.data || []).map(r => r.join(', ')).join('\n'))}</textarea></label><div class="grid2"><label class="f"><span>단위</span><input data-pt="unit" value="${E(e.unit || '')}" placeholder="대 · % · 명"></label>${numIn('fs', '글자 크기', e.fs || 24)}</div>${swatch('color', '색', e.color || 'accent')}${chk('values', '값 표시', e.values !== false)}${/pie|donut/.test(e.kind) ? chk('pct', '비율(%) 함께 표시', e.pct) : ''}`;
-    h += `<div class="sub-h">자리 · 크기</div><div class="grid4">${numIn('x', '가로', e.x)}${numIn('y', '세로', e.y)}${numIn('w', '너비', e.w)}${numIn('h', '높이', e.h)}</div>${one && t !== 'line' ? numIn('rot', '회전(도)', e.rot || 0) : ''}
+    if (same && t === 'dpv') h += `<div class="sub-h">옮겨 온 요소</div><p class="muted small">DPV 에서 옮겨 온 그대로의 모습입니다. 글은 더블클릭해 그 자리에서 고치고(고르는 글자에 굵게 · 형광 · 강조 가능), 자리 · 크기 · 순서 · 모션은 아래에서 바꿉니다. 크기를 바꾸면 글자까지 함께 늘고 줍니다.</p>${one && /data-edit/.test(e.html || '') ? '<button class="btn ghost wide" data-op="editRaw" style="margin-bottom:8px">글 고치기</button><div class="bar fmt"><button class="tb" data-fmt="bold"><b>가</b></button><button class="tb" data-fmt="italic"><i>가</i></button><button class="tb" data-fmt="underline"><u>가</u></button><button class="tb" data-fmt="hilite">형광</button><button class="tb" data-fmt="accent">강조</button><button class="tb" data-fmt="removeFormat">지움</button></div>' : ''}${range('data-pn="alpha"', '불투명도', Math.round((e.alpha == null ? 1 : e.alpha) * 100), 10, 100, 5, '%')}`;
+    if (one && t === 'embed') h += `<div class="sub-h">영상 · 웹</div><label class="f"><span>주소 <small>YouTube · Vimeo · mp4 파일 · 웹 페이지</small></span><input data-pt="url" value="${E(e.url || '')}" placeholder="https://youtu.be/… 또는 media/영상.mp4"></label><div class="grid2">${numIn('start', '시작(초)', e.start || 0)}${numIn('end', '끝(초, 0 = 끝까지)', e.end || 0)}</div>${chk('autoplay', '장이 열리면 바로 재생', e.autoplay)}${chk('muted', '소리 끄기', e.muted)}${chk('loop', '되풀이', e.loop)}${numIn('radius', '모서리', e.radius || 0)}<p class="muted small">발표 화면에서 누르면 그 자리에서 재생됩니다. 편집 화면에서는 대표 그림만 보입니다.</p>`;
+    h += `<label class="f"><span>링크 <small>발표 중 누르면 이동</small></span><select data-ps="link"><option value="">없음</option>${[['next', '다음 장'], ['prev', '이전 장'], ['first', '첫 장'], ['last', '마지막 장']].map(([k, v]) => `<option value="${k}"${e.link === k ? ' selected' : ''}>${v}</option>`).join('')}${deck.slides.map((x, i) => `<option value="slide:${E(x.id)}"${e.link === 'slide:' + x.id ? ' selected' : ''}>${i + 1}장 · ${E(String(x.title || (TS.LAYOUTS[x.layout] || {}).name || '').replace(/\*/g, '').slice(0, 18))}</option>`).join('')}${/^(url:|https?:)/.test(e.link || '') ? `<option value="${E(e.link)}" selected>${E(e.link.replace(/^url:/, '').slice(0, 40))}</option>` : ''}</select></label>
+      <div class="sub-h">자리 · 크기</div><div class="grid4">${numIn('x', '가로', e.x)}${numIn('y', '세로', e.y)}${numIn('w', '너비', e.w)}${numIn('h', '높이', e.h)}</div>${one && t !== 'line' ? numIn('rot', '회전(도)', e.rot || 0) : ''}
       <div class="sub-h">정렬 <small>${one ? '화면 기준' : '고른 것끼리'}</small></div>${btns([['al:l', '왼쪽'], ['al:c', '가운데'], ['al:r', '오른쪽'], ['al:t', '위'], ['al:m', '중간'], ['al:b', '아래']])}
       ${list.length > 2 ? btns([['di:h', '가로 등간격'], ['di:v', '세로 등간격']]) : ''}${list.length > 1 ? btns([['sm:w', '같은 너비'], ['sm:h', '같은 높이'], ['group', '묶기', 'Ctrl+G'], ['ungroup', '풀기', 'Ctrl+Shift+G']]) : (e.g ? btns([['ungroup', '묶음 풀기']]) : '')}
       <div class="sub-h">순서 · 잠금</div>${btns([['front', '맨 앞'], ['forward', '앞으로'], ['backward', '뒤로'], ['back', '맨 뒤']])}${btns([['lock', list.every(x => x.lock) ? '잠금 풀기' : '잠금'], ['hide', list.every(x => x.hide) ? '보이기' : '숨기기']])}`;
@@ -262,7 +265,7 @@
     else if (t.dataset.bg) { s.bg = s.bg || {}; s.bg[t.dataset.bg] = t.value; changed(); if (t.dataset.bg === 'motion') setTimeout(panel, 0); }
     else if (t.dataset.bgn) { s.bg = s.bg || {}; const k = t.dataset.bgn; s.bg[k] = /^(dim|zoom|speed|amt)$/.test(k) ? t.value / 100 : +t.value; if (lab) lab.textContent = t.value + (k === 'px' || k === 'py' ? '' : '%'); changed(); }
     else if (t.dataset.p) { if (t.value === '' || isNaN(+t.value)) return; TSEdit.setProp({ [t.dataset.p]: +t.value }); }
-    else if (t.dataset.pn) { const k = t.dataset.pn; TSEdit.setProp({ [k]: k === 'zoom' || k === 'op' ? t.value / 100 : +t.value }); if (lab) lab.textContent = t.value + (k === 'px' || k === 'py' ? '' : '%'); }
+    else if (t.dataset.pn) { const k = t.dataset.pn; TSEdit.setProp({ [k]: k === 'zoom' || k === 'op' || k === 'alpha' ? t.value / 100 : +t.value }); if (lab) lab.textContent = t.value + (k === 'px' || k === 'py' ? '' : '%'); }
     else if (t.dataset.pt) TSEdit.setProp({ [t.dataset.pt]: t.value });
     else if (t.dataset.cc) { TSEdit.setProp({ [t.dataset.cc]: t.value }); }
     else if (t.dataset.chart != null) TSEdit.setProp({ data: t.value.split('\n').map(l => l.split(/\t|,(?=[^,]*$)/).map(x => x.trim())).filter(r => r[0] || r[1]).map(r => [r[0], +String(r[1] || 0).replace(/,/g, '') || 0]) });
@@ -276,6 +279,7 @@
     else if (t.id === 'mIa') { if (t.value) s.itemAnim = t.value; else delete s.itemAnim; changed(); }
     else if (t.dataset.ps) { const k = t.dataset.ps; const num = /^(weight|step|emphAt|exit)$/.test(k); TSEdit.setProp({ [k]: t.value === '' ? undefined : num ? +t.value : t.value }); if (/^(step|emphAt|exit)$/.test(k)) { normSteps(); commit(true); } panel(); }
     else if (t.dataset.pb) { const k = t.dataset.pb; TSEdit.setProp({ [k]: ['head', 'values'].includes(k) ? t.checked : (t.checked ? true : undefined) }); panel(); }
+    else if (t.dataset.pt === 'url') panel();
     else if (t.dataset.cc) panel();
   });
   P.addEventListener('click', e => {
@@ -298,6 +302,7 @@
       else if (op === 'imgPick') return pickImage(src => { TSEdit.setProp({ src }); panel(); });
       else if (op === 'crop') TSEdit.crop(!TSEdit.cropping());
       else if (op === 'editText' && one) { TSEdit.editText(one.id, true); return; }
+      else if (op === 'editRaw' && one) { TSEdit.editRaw(one.id); return; }
       else if (op === 'iconPick') return pickIcon(name => { TSEdit.setProp({ name }); panel(); });
       else if (/^(row|col)(Add|Del)$/.test(op) && one) { const r = one.rows; if (op === 'rowAdd') r.push(r[0].map(() => '')); if (op === 'rowDel' && r.length > 1) r.pop(); if (op === 'colAdd') r.forEach(x => x.push('')); if (op === 'colDel' && r[0].length > 1) r.forEach(x => x.pop()); commit(true); }
       else if (TSEdit.OPS[op]) TSEdit.OPS[op]();
@@ -336,7 +341,7 @@
   $('tools').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const t = b.dataset.tool;
     if (t === 'text') TSEdit.setTool('text'); else if (t === 'line') TSEdit.setTool('line'); else if (t === 'line:arrow') TSEdit.setTool('line', { arrow: 'end' });
-    else if (t === 'table') TSEdit.setTool('table'); else if (t === 'chart') TSEdit.setTool('chart');
+    else if (t === 'table') TSEdit.setTool('table'); else if (t === 'chart') TSEdit.setTool('chart'); else if (t === 'embed') TSEdit.setTool('embed');
     else if (t === 'shape') pickShape(shape => { TSEdit.setTool('shape', shape === 'card' ? { shape, fill: undefined, color: 'title' } : { shape }); markTools(); });
     else if (t === 'icon') pickIcon(name => { TSEdit.setTool('icon', { name }); markTools(); });
     else if (t === 'image') pickImage((src, size) => addImage(src, size));
