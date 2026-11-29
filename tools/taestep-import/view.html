@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><base href="../../taestep/">
+<title>TAESTEP 대조 무대</title>
+<link rel="stylesheet" href="ts/fonts.css"><link rel="stylesheet" href="ts/engine.css">
+<style>html, body { margin: 0; background: #777; } #stage { width: 1920px; height: 1080px; position: relative; overflow: hidden; }</style>
+</head><body><div id="stage"></div>
+<script src="ts/icons.js"></script><script src="ts/engine.js"></script>
+<script>
+/* 옮긴 장을 TAESTEP 엔진으로 그린다 · 두 그림의 차이를 잰다 */
+window.showT = (deck, i) => { const st = document.getElementById('stage'); st.innerHTML = ''; const el = TS.slideEl(deck, deck.slides[i], i, deck.slides.length); st.appendChild(el); TS.fit(el);
+  const w = [...el.querySelectorAll('img')].map(im => im.complete ? null : new Promise(r => { im.onload = im.onerror = r; setTimeout(r, 8000); })); const bg = (deck.slides[i].bg || {}).src; if (bg) w.push(new Promise(r => { const t = new Image(); t.onload = t.onerror = r; t.src = bg; setTimeout(r, 8000); }));
+  document.querySelectorAll('link[data-ts-font]').forEach(l => { if (!l.sheet && !l.dataset.w) { l.dataset.w = 1; w.push(new Promise(r => { l.onload = l.onerror = r; setTimeout(r, 8000); })); } });
+  return Promise.all(w).then(() => new Promise(r => setTimeout(r, 60))).then(() => document.fonts.ready).then(() => new Promise(r => setTimeout(r, 120))).then(() => document.fonts.ready).then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))); };
+window.diff = async (a, b) => { const load = u => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = u; }); const [x, y] = await Promise.all([load(a), load(b)]); const W = 480, H = 270; const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true });
+  g.drawImage(x, 0, 0, W, H); const p = g.getImageData(0, 0, W, H).data; g.drawImage(y, 0, 0, W, H); const q = g.getImageData(0, 0, W, H).data; let sum = 0, bad = 0; for (let k = 0; k < p.length; k += 4) { const d = Math.max(Math.abs(p[k] - q[k]), Math.abs(p[k + 1] - q[k + 1]), Math.abs(p[k + 2] - q[k + 2])); sum += d; if (d > 48) bad++; } return { mad: Math.round(sum / (W * H) * 100) / 100, bad: Math.round(bad / (W * H) * 10000) / 100 }; };
+</script></body></html>

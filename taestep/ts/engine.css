@@ -243,6 +243,24 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 .ts-tbl.stripe tr:nth-child(even) td { background: rgba(127, 127, 127, .09); }
 .ts-el.is-hidden { opacity: .25; }
 
+/* ---------- 옮겨 온 요소(dpv) · 영상/웹(embed) · 링크 · 꾸밈 없는 장(bare) ---------- */
+.ts-el > * { opacity: var(--op, 1); }
+.dpv-box { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.dpv-box li::marker { color: var(--mk, currentColor); font-weight: var(--mkw, inherit); font-size: var(--mks, 1em); } .dpv-box li[data-mk]::marker { content: attr(data-mk); }
+.dpv-box [data-edit] { outline: none; }
+/* 옮겨 온 요소 안에서는 TAESTEP 의 글 꾸밈(강조색 · 목록 점 지우기 · 여백 0)이 끼어들지 않게 브라우저 기본으로 되돌린다 */
+.ts-slide .dpv-box em { font-style: revert; color: revert; } .ts-slide .dpv-box b { font-weight: revert; } .ts-slide .dpv-box mark { background: revert; color: revert; padding: revert; border-radius: revert; }
+.ts-slide .dpv-box h1, .ts-slide .dpv-box h2, .ts-slide .dpv-box h3, .ts-slide .dpv-box p, .ts-slide .dpv-box ul, .ts-slide .dpv-box ol { margin: revert; padding: revert; } .ts-slide .dpv-box li { list-style: revert; }
+.ts-imgbox.fit { background: none; }
+.ts-embed { position: absolute; inset: 0; overflow: hidden; background: #0B1220 center / cover no-repeat; }
+.ts-embed-ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: rgba(0, 0, 0, .35); color: #fff; font-size: 30px; text-align: center; }
+.ts-embed-ph b { width: 110px; height: 110px; border-radius: 50%; background: #F03; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 46px; padding-left: 8px; }
+.ts-embed video, .ts-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; object-fit: contain; }
+.ts-embed-wait { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px; background: rgba(0, 0, 0, .7); color: #fff; font-size: 26px; text-align: center; }
+.ts-live .ts-el.has-link, .ts-live .ts-el-embed { cursor: pointer; }
+.ts-slide.is-bare > .ts-foot, .ts-slide.is-bare > .ts-prog, .ts-slide.is-bare .ts-bg-fx { display: none; }
+.ts-slide.is-bare:not(.has-img) .ts-bg { background: var(--bg); }
+
 /* ---------- 모션 ---------- */
 @keyframes ts-rise { from { opacity: 0; transform: translate3d(0, 34px, 0); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
 @keyframes ts-pop { from { opacity: 0; transform: translate3d(0, 26px, 0) scale(.97); } to { opacity: 1; transform: none; } }

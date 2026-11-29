@@ -34,7 +34,7 @@ const TSEdit = (() => {
   const ends = e => { const a = e.flip ? [[e.x, e.y + e.h], [e.x + e.w, e.y]] : [[e.x, e.y], [e.x + e.w, e.y + e.h]]; return e.rev ? [a[1], a[0]] : a; };
   const lineHandles = (e, k) => ends(e).map((p, i) => `<i class="ed-h" data-h="p${i}" style="left:${(p[0] - e.x) * k}px;top:${(p[1] - e.y) * k}px"></i>`).join('');
   function setLine(e, a, b) { e.x = Math.round(Math.min(a[0], b[0])); e.y = Math.round(Math.min(a[1], b[1])); e.w = Math.round(Math.abs(a[0] - b[0])); e.h = Math.round(Math.abs(a[1] - b[1])); const up = (b[1] - a[1]) * (b[0] - a[0]) < 0; e.flip = up; e.rev = up ? (a[0] > b[0]) : (a[0] > b[0] || (a[0] === b[0] && a[1] > b[1])); }
-  const paint = e => { const d = dom(e.id); if (!d) return; d.style.cssText = TS.elStyle(e); if (e.type === 'line' || e.type === 'chart') d.innerHTML = TS.elInner(e); };
+  const paint = e => { const d = dom(e.id); if (!d) return; d.style.cssText = TS.elStyle(e); if (e.type === 'line' || e.type === 'chart' || e.type === 'dpv') d.innerHTML = TS.elInner(e); };
   function select(ids, keep) { sel = withGroup(keep ? [...new Set([...sel, ...ids])] : ids).filter(byId); if (mode === 'crop') mode = null; draw(); api.onSelect(); }
   function refresh() { sel = sel.filter(byId); draw(); }
 
@@ -138,6 +138,7 @@ const TSEdit = (() => {
     if (e && !e.lock) {
       const td = ev.target.closest('td[data-c]'); if (e.type === 'table' && td) return editCell(e, td);
       if (e.type === 'text' || e.type === 'shape') return editText(e.id);
+      if (e.type === 'dpv') return editRaw(e.id, ev.target);
       if (e.type === 'image') { if (!e.src) return api.pickImage(src => { e.src = src; api.commit(true); }); select([e.id]); mode = 'crop'; draw(); return; }
       return;
     }
@@ -153,6 +154,13 @@ const TSEdit = (() => {
     n.addEventListener('blur', done);
     n.onkeydown = k => { if (k.key === 'Escape') { k.preventDefault(); n.blur(); } k.stopPropagation(); };
     api.onSelect();
+  }
+  /* 옮겨 온 요소: 더블클릭한 글 덩어리(data-edit)를 그 자리에서 고친다. 꾸밈은 그대로 두고 글만 바뀐다 */
+  function editRaw(id, target) {
+    const e = byId(id), d = dom(id); if (!e || !d) return; const all = [...d.querySelectorAll('[data-edit]')]; if (!all.length) return; const n = (target && target.closest && target.closest('[data-edit]')) || all[0]; const idx = all.indexOf(n);
+    select([id]); n.contentEditable = 'true'; d.classList.add('editing'); n.focus();
+    const done = () => { n.removeEventListener('blur', done); n.removeAttribute('contenteditable'); d.classList.remove('editing'); const t = document.createElement('template'); t.innerHTML = e.html; const m = t.content.querySelectorAll('[data-edit]')[idx]; if (m && m.innerHTML !== n.innerHTML) { m.innerHTML = n.innerHTML; e.html = TS.cleanRaw(t.innerHTML); api.commit(true); } else draw(); };
+    n.addEventListener('blur', done); n.onkeydown = k => { if (k.key === 'Escape') { k.preventDefault(); n.blur(); } k.stopPropagation(); };
   }
   const getPath = (o, p) => p.split('.').reduce((a, k) => (a == null ? a : a[k]), o);
   const setPath = (o, p, v) => { const ks = p.split('.'); const last = ks.pop(); const t = ks.reduce((a, k) => a[k], o); t[last] = v; };
@@ -173,6 +181,7 @@ const TSEdit = (() => {
   }
   /* 글 서식: 편집 중이면 고른 글자에, 아니면 글상자 전체에 */
   function fmt(cmd, val) {
+    if (editing()) { document.execCommand('styleWithCSS', false, true); document.execCommand(cmd, false, val); return; } // 고치는 중이면(옮겨 온 요소 포함) 고른 글자에
     const list = picked().filter(e => e.type === 'text' || e.type === 'shape'); if (!list.length) return;
     const run = () => { document.execCommand('styleWithCSS', false, true); document.execCommand(cmd, false, val); };
     if (editing()) return run();
@@ -231,7 +240,7 @@ const TSEdit = (() => {
     if (c && k === ']') { e.shiftKey ? OPS.front() : OPS.forward(); return true; }
     if (c && k === '[') { e.shiftKey ? OPS.back() : OPS.backward(); return true; }
     if (c && 'biu'.includes(k.toLowerCase()) && k.length === 1) { fmt({ b: 'bold', i: 'italic', u: 'underline' }[k.toLowerCase()]); return true; }
-    if (k === 'Enter' || k === 'F2') { const x = picked()[0]; if (x && (x.type === 'text' || x.type === 'shape')) { editText(x.id); return true; } return false; }
+    if (k === 'Enter' || k === 'F2') { const x = picked()[0]; if (x && (x.type === 'text' || x.type === 'shape')) { editText(x.id); return true; } if (x && x.type === 'dpv') { editRaw(x.id); return true; } return false; }
     const st = c ? 1 : e.shiftKey ? 50 : 10;
     if (k === 'ArrowLeft') return nudge(-st, 0); if (k === 'ArrowRight') return nudge(st, 0); if (k === 'ArrowUp') return nudge(0, -st); if (k === 'ArrowDown') return nudge(0, st);
     return false;
@@ -242,7 +251,7 @@ const TSEdit = (() => {
     host = h; api = a; ov = document.createElement('div'); ov.className = 'ed-ov'; host.appendChild(ov);
     host.addEventListener('pointerdown', down); host.addEventListener('dblclick', dbl); host.addEventListener('wheel', wheel, { passive: false }); host._onResize = () => draw();
   }
-  return { init, refresh, select, picked, setTool, tool: () => tool, add, fmt, setProp, OPS, align, distribute, same, key, editing, editText, byId, els,
+  return { editRaw, init, refresh, select, picked, setTool, tool: () => tool, add, fmt, setProp, OPS, align, distribute, same, key, editing, editText, byId, els,
     crop(on) { mode = on ? 'crop' : null; draw(); }, cropping: () => mode === 'crop',
     get grid() { return grid; }, set grid(v) { grid = v; draw(); }, get snap() { return snapOn; }, set snap(v) { snapOn = v; } };
 })();

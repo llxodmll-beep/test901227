@@ -27,9 +27,12 @@ const TSPptx = (() => {
     const pal = TS.palette(deck); const L = TS.LAYOUTS[s.layout] || TS.LAYOUTS.bullets; const g = TS.bgOf(s, L, deck); const k = scale || 1;
     const c = document.createElement('canvas'); c.width = Math.round(1920 * k); c.height = Math.round(1080 * k); const x = c.getContext('2d'); x.scale(k, k);
     const gr = x.createLinearGradient(0, 0, 1920, 1080); gr.addColorStop(0, pal.bg2); gr.addColorStop(.62, pal.bg); x.fillStyle = gr; x.fillRect(0, 0, 1920, 1080);
+    if (s.bare && !g.fill) { x.fillStyle = pal.bg; x.fillRect(0, 0, 1920, 1080); }
+    if (g.fill) { const f = await htmlImage(`<div style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:${String(g.fill).replace(/"/g, "'")}"></div>`, 1920, 1080); if (f) { try { x.drawImage(f, 0, 0, 1920, 1080); } catch (err) { } } }
     const im = g.src && !TS.isVideo(g.src) ? await img(g.src) : null;
-    if (im) {
-      const [px, py] = g.pos.split(' ').map(parseFloat); cover(x, im, 1920, 1080, g.zoom, px, py);
+    if (im && g.shade) { const [px, py] = g.pos.split(' ').map(parseFloat); if (g.fit === 'contain') { const k0 = Math.min(1920 / im.width, 1080 / im.height); x.drawImage(im, (1920 - im.width * k0) / 2, (1080 - im.height * k0) / 2, im.width * k0, im.height * k0); } else cover(x, im, 1920, 1080, g.zoom, px, py); x.fillStyle = `rgba(${g.shade},${Math.max(0, Math.min(1, g.dim))})`; x.fillRect(0, 0, 1920, 1080); }
+    else if (im) {
+      const [px, py] = g.pos.split(' ').map(parseFloat); if (g.fit === 'contain') { const k0 = Math.min(1920 / im.width, 1080 / im.height); x.drawImage(im, (1920 - im.width * k0) / 2, (1080 - im.height * k0) / 2, im.width * k0, im.height * k0); } else cover(x, im, 1920, 1080, g.zoom, px, py);
       const sh = a => `rgba(${pal.shade.join(',')},${Math.max(0, Math.min(1, a))})`; const d = g.dim; const paper = TS.themeOf(deck) === 'paper'; // engine.css 의 덮는 규칙과 같게
       if (g.tone === 'full') { x.fillStyle = sh(paper ? Math.max(d, .9) : d); x.fillRect(0, 0, 1920, 1080); }
       else if (g.tone !== 'none') {
@@ -45,8 +48,9 @@ const TSPptx = (() => {
     const s0 = Math.max(w / im.width, h / im.height); const bw = im.width * s0, bh = im.height * s0; const bx = (w - bw) * px / 100, by = (h - bh) * py / 100; const ox = w * px / 100, oy = h * py / 100;
     x.drawImage(im, ox + (bx - ox) * z, oy + (by - oy) * z, bw * z, bh * z);
   }
+  function opaque(c) { try { const t = document.createElement('canvas'); t.width = 48; t.height = 48; const x = t.getContext('2d'); x.drawImage(c, 0, 0, 48, 48); const d = x.getImageData(0, 0, 48, 48).data; for (let i = 3; i < d.length; i += 4) if (d[i] < 250) return false; return true; } catch (err) { return false; } }
   async function rasterImage(e, pal) {
-    const im = await img(e.src); if (!im) return null; const k = 2; const c = document.createElement('canvas'); c.width = Math.max(2, e.w * k); c.height = Math.max(2, e.h * k); const x = c.getContext('2d'); x.scale(k, k);
+    const im = await img(e.src); if (!im) return null; const k = Math.max(.5, Math.min(2, (e.mask && e.mask !== 'none' ? 1300 : 2400) / Math.max(e.w, e.h, 1))); const c = document.createElement('canvas'); c.width = Math.max(2, Math.round(e.w * k)); c.height = Math.max(2, Math.round(e.h * k)); const x = c.getContext('2d'); x.scale(k, k);
     const w = e.w, h = e.h, m = e.mask || 'none'; x.beginPath();
     const rr = (r1, r2) => { x.moveTo(r1, 0); x.arcTo(w, 0, w, h, r1); x.arcTo(w, h, 0, h, r2); x.arcTo(0, h, 0, 0, r2); x.arcTo(0, 0, w, 0, r1); }; // roundRect 가 없는 브라우저(옛 사파리)에서도 되게
     if (m === 'circle') x.ellipse(w / 2, h / 2, w / 2, h / 2, 0, 0, Math.PI * 2); else if (m === 'round') { const r = Math.min(e.radius == null ? 24 : +e.radius, w / 2, h / 2); rr(r, r); }
@@ -54,8 +58,12 @@ const TSPptx = (() => {
     else if (m === 'diamond') [[.5, 0], [1, .5], [.5, 1], [0, .5]].forEach((p, i) => i ? x.lineTo(p[0] * w, p[1] * h) : x.moveTo(p[0] * w, p[1] * h)); else x.rect(0, 0, w, h);
     x.closePath(); x.save(); x.clip();
     x.filter = [e.br != null ? `brightness(${e.br}%)` : '', e.ct != null ? `contrast(${e.ct}%)` : '', e.sat != null ? `saturate(${e.sat}%)` : '', e.gray ? 'grayscale(1)' : ''].filter(Boolean).join(' ') || 'none';
-    cover(x, im, w, h, Math.max(1, +e.zoom || 1), e.px == null ? 50 : +e.px, e.py == null ? 50 : +e.py); x.restore();
+    if (e.flip || e.flipV) { x.translate(e.flip ? w : 0, e.flipV ? h : 0); x.scale(e.flip ? -1 : 1, e.flipV ? -1 : 1); }
+    if (e.fit === 'fill') x.drawImage(im, 0, 0, w, h); else if (e.fit === 'contain') { const k0 = Math.min(w / im.width, h / im.height), z = Math.max(1, +e.zoom || 1); const px = e.px == null ? 50 : +e.px, py = e.py == null ? 50 : +e.py; const dw = im.width * k0, dh = im.height * k0, dx = (w - dw) * px / 100, dy = (h - dh) * py / 100, ox = w * px / 100, oy = h * py / 100; x.drawImage(im, ox + (dx - ox) * z, oy + (dy - oy) * z, dw * z, dh * z); }
+    else cover(x, im, w, h, Math.max(1, +e.zoom || 1), e.px == null ? 50 : +e.px, e.py == null ? 50 : +e.py); x.restore();
     if (e.stroke && +e.sw) { x.lineWidth = +e.sw * 2; x.strokeStyle = cssColor(e.stroke, pal); x.save(); x.clip(); x.stroke(); x.restore(); }
+    /* 비치는 곳이 없는 사진은 JPEG 로 (파일이 훨씬 작다) */
+    if ((m === 'none' || !e.mask) && opaque(c)) return c.toDataURL('image/jpeg', .86);
     return c.toDataURL('image/png');
   }
   async function rasterSvg(svg, w, h, pal) {
@@ -83,14 +91,76 @@ const TSPptx = (() => {
     walk(t.content, {}); if (out.length) delete out[out.length - 1].options.breakLine;
     return out.length ? out : [{ text: '', options: {} }];
   }
-  async function addEl(p, sl, e, pal) {
+  /* ---------- 다른 앱(DPV)에서 옮겨 온 요소 ----------
+     꾸밈(바탕 · 테두리 · 도형)은 그림으로 굽고, 글은 그 위에 고칠 수 있는 글상자로 얹는다. */
+  let fontCss = null;
+  const fontFace = () => fontCss || (fontCss = fetch('ts/fonts/PretendardVariable.woff2').then(r => r.ok ? r.blob() : Promise.reject()).then(b => new Promise(res => { const f = new FileReader(); f.onload = () => res(`@font-face{font-family:'Pretendard Variable';font-weight:45 920;src:url(${f.result}) format('woff2')}@font-face{font-family:Pretendard;font-weight:45 920;src:url(${f.result}) format('woff2')}`); f.readAsDataURL(b); })).catch(() => ''));
+  async function htmlImage(html, w, h, o) {
+    o = o || {}; const d = document.createElement('div'); d.innerHTML = html; d.querySelectorAll('script,iframe,video,audio,link,meta').forEach(n => n.remove());
+    const css = (o.font ? await fontFace() : '') + (o.hideText ? '*{-webkit-text-fill-color:transparent!important;text-shadow:none!important}svg *{-webkit-text-fill-color:currentcolor!important}' : '') + 'li::marker{color:var(--mk,currentColor);font-weight:var(--mkw,inherit);font-size:var(--mks,1em)}li[data-mk]::marker{content:attr(data-mk)}';
+    const body = new XMLSerializer().serializeToString(d).replace(/^<div xmlns="[^"]*">/, '').replace(/<\/div>$/, '');
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><foreignObject x="0" y="0" width="${w}" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:${w}px;height:${h}px;overflow:hidden"><style>${css}</style>${body}</div></foreignObject></svg>`;
+    return new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
+  }
+  async function rasterHtml(html, w, h, o) {
+    const im = await htmlImage(html, w, h, o); if (!im) return null; const k = Math.max(1, Math.min(2, Math.sqrt(900000 / Math.max(1, w * h)))), c = document.createElement('canvas'); c.width = Math.max(2, Math.round(w * k)); c.height = Math.max(2, Math.round(h * k));
+    try { c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); return c.toDataURL('image/png'); } catch (err) { return null; }
+  }
+  const rgbHex = v => { const m = String(v).match(/[\d.]+/g); return m && m.length >= 3 && (m[3] == null || +m[3] > .02) ? m.slice(0, 3).map(x => Math.round(+x).toString(16).padStart(2, '0')).join('').toUpperCase() : null; };
+  let bench = null;
+  /* 옮겨 온 요소 안의 글을 문단(칸)마다 재서 글상자로 */
+  function dpvTexts(e, html) {
+    const bw = +e.bw || e.w, bh = +e.bh || e.h, sx = e.w / bw, sy = e.h / bh;
+    if (!bench) { bench = document.createElement('div'); bench.style.cssText = 'position:fixed;left:-99999px;top:0;width:1920px;height:1080px;overflow:hidden;pointer-events:none;contain:strict'; document.body.appendChild(bench); }
+    bench.innerHTML = `<div class="dpv-box" style="width:${bw}px;height:${bh}px">${html}</div>`; const box = bench.firstChild; const o = box.getBoundingClientRect(); const out = [];
+    const blockOf = n => { let p = n.parentElement; while (p && p !== box) { const d = getComputedStyle(p).display; if (!/^inline/.test(d) && d !== 'contents') return p; p = p.parentElement; } return box; };
+    const groups = new Map(); const w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      if (n.nodeType === 1) { if (n.tagName === 'BR') { const b = blockOf(n); const g = groups.get(b); if (g && g.length) g[g.length - 1].br = true; } continue; }
+      if (n.parentElement.closest('svg')) continue; const pre = /pre/.test(getComputedStyle(n.parentElement).whiteSpace); const raw = pre ? n.textContent : n.textContent.replace(/\s+/g, ' '); if (!raw.trim() && !(pre && /\n/.test(raw))) continue;
+      const b = blockOf(n); if (!groups.has(b)) groups.set(b, []); groups.get(b).push({ n, text: raw });
+    }
+    groups.forEach((list, b) => {
+      const r = document.createRange(); r.setStartBefore(list[0].n); r.setEndAfter(list[list.length - 1].n); const tr = r.getBoundingClientRect(); if (tr.width < 1 || tr.height < 1) return;
+      const bs = getComputedStyle(b); if (bs.visibility === 'hidden' || +bs.opacity === 0) return; const br = b.getBoundingClientRect(); const pl = parseFloat(bs.paddingLeft) || 0, pr = parseFloat(bs.paddingRight) || 0;
+      const al = { center: 'center', right: 'right', end: 'right', justify: 'justify' }[bs.textAlign] || 'left'; const fs0 = parseFloat(bs.fontSize) || 24; const lh = parseFloat(bs.lineHeight) / fs0 || 1.4;
+      let x = br.left + pl, wd = br.width - pl - pr; if (wd < tr.width) { x = tr.left; wd = tr.width; } const lines = Math.max(1, Math.round(tr.height / (fs0 * lh))); const one = lines === 1;
+      if (al === 'left') wd = Math.max(wd, tr.width) * (one ? 1.25 : 1.05) + 6; else if (one && al === 'center') { x -= wd * .1; wd *= 1.2; }
+      const runs = []; list.forEach(it => { const cs = getComputedStyle(it.n.parentElement); const hi = rgbHex(cs.backgroundColor); const inl = /^inline/.test(cs.display);
+        String(it.text).split('\n').forEach((part, pi, arr) => { const op = { fontSize: Math.round(parseFloat(cs.fontSize) * sy * .5 * 10) / 10, color: rgbHex(cs.webkitTextFillColor || cs.color) || rgbHex(cs.color) || '000000', bold: (+cs.fontWeight || 400) >= 600, fontFace: /mono|Consolas|Cascadia/i.test(cs.fontFamily.split(',')[0]) ? 'Consolas' : 'Pretendard' };
+          if (cs.fontStyle === 'italic') op.italic = true; if (/underline/.test(cs.textDecorationLine)) op.underline = { style: 'sng' }; if (hi && inl) op.highlight = hi; const ls = parseFloat(cs.letterSpacing); if (ls) op.charSpacing = Math.round(ls * sy * .5 * 10) / 10;
+          if (pi < arr.length - 1 || it.br) op.breakLine = true; if (part || op.breakLine) runs.push({ text: part, options: op }); }); });
+      if (!runs.length) return; delete runs[runs.length - 1].options.breakLine;
+      out.push({ runs, x: e.x + (x - o.left) * sx, y: e.y + (tr.top - o.top) * sy, w: wd * sx, h: tr.height * sy, align: al, lh, one });
+    });
+    let paint = false; for (const n of box.querySelectorAll('*')) { if (n.closest('svg') || /^(HR|LI|IMG|CANVAS)$/.test(n.tagName)) { paint = true; break; } const c = getComputedStyle(n);
+      if (rgbHex(c.backgroundColor) || c.backgroundImage !== 'none' || c.boxShadow !== 'none' || ['Top', 'Right', 'Bottom', 'Left'].some(k => parseFloat(c['border' + k + 'Width']) > 0 && c['border' + k + 'Style'] !== 'none' && rgbHex(c['border' + k + 'Color'])) || /underline|line-through/.test(c.textDecorationLine)) { paint = true; break; } }
+    out.paint = paint; bench.innerHTML = ''; return out;
+  }
+  async function addDpv(sl, e, box, i, N) {
+    let html = TS.cleanRaw(e.html); if (e.pg) html = html.replace(/⟦n⟧/g, i + 1).replace(/⟦N⟧/g, N);
+    const bw = +e.bw || e.w, bh = +e.bh || e.h; const frame = h => `<div style="position:absolute;left:0;top:0;width:${bw}px;height:${bh}px;transform-origin:0 0;transform:scale(${e.w / bw},${e.h / bh})">${h}</div>`;
+    const whole = !!e.rot; const texts = dpvTexts(e, html); const tr = e.alpha != null ? { transparency: Math.round((1 - +e.alpha) * 100) } : {};
+    if (whole || texts.paint) { const d = await rasterHtml(frame(html), e.w, e.h, { hideText: !whole, font: whole || /<text[\s>]/.test(html) }); if (d) sl.addImage(Object.assign({ data: b64(d) }, box, tr)); }
+    if (whole) return;
+    texts.forEach(t => sl.addText(t.runs, { x: t.x / IN, y: t.y / IN, w: Math.max(.05, t.w / IN), h: Math.max(.05, t.h / IN), align: t.align, valign: 'top', margin: 0, fit: 'none', wrap: !t.one || t.align !== 'left', lineSpacingMultiple: Math.round(t.lh / 1.2 * 100) / 100, fontFace: 'Pretendard' }));
+  }
+  async function addEl(p, sl, e, pal, i, N) {
     if (e.hide) return; const box = { x: e.x / IN, y: e.y / IN, w: Math.max(.02, e.w / IN), h: Math.max(.02, e.h / IN) }; if (e.rot) box.rotate = +e.rot;
     const text = (html, o) => {
       const fs = Math.round((+o.fs || 32) * .5 * 10) / 10; const c = colorOf(o.color || 'fg', pal) || { c: 'FFFFFF' }; const al = o.align || 'left'; const oneLine = e.h <= (+o.fs || 32) * (+o.lh || 1.4) * 1.6 && al === 'left'; const grow = al === 'left' && !oneLine ? e.w * .06 : 0; // 한 줄짜리는 줄바꿈 없이 그대로
       sl.addText(runs(html, fs, pal), Object.assign({}, box, { w: (e.w + grow) / IN, fontSize: fs, color: c.c, fontFace: o.font === 'mono' ? 'Consolas' : 'Pretendard', bold: (+o.weight || 400) >= 600, align: al === 'justify' ? 'justify' : al, valign: { middle: 'middle', bottom: 'bottom' }[o.valign] || 'top', margin: o.pad ? (+o.pad * .5) : 0, lineSpacingMultiple: Math.round((+o.lh || 1.4) / 1.2 * 100) / 100, fit: 'none', wrap: !oneLine }, o.ls ? { charSpacing: Math.round(o.ls * fs * 10) / 10 } : {}, o.fillc ? { fill: { color: o.fillc.c, transparency: o.fillc.t } } : {}));
     };
     if (e.type === 'text') return text(e.html, Object.assign({}, e, { fillc: colorOf(e.fill, pal) }));
-    if (e.type === 'image') { if (!e.src) return; const d = await rasterImage(e, pal); if (d) sl.addImage(Object.assign({ data: b64(d) }, box)); return; }
+    if (e.type === 'dpv') return addDpv(sl, e, box, i, N);
+    if (e.type === 'embed') { const k = TS.embedKind(e.url); const poster = k.kind === 'youtube' ? '' : e.poster || ''; const d = poster ? await rasterImage({ src: poster, w: e.w, h: e.h }, pal) : null;
+      if (d) sl.addImage(Object.assign({ data: b64(d) }, box)); else sl.addShape(p.ShapeType.rect, Object.assign({}, box, { fill: { color: '0B1220' }, line: { type: 'none' } }));
+      const web = /^https?:/i.test(e.url || ''); sl.addText([{ text: (k.kind === 'web' ? '◎ 웹 페이지' : '▶ 영상') + (web ? '\n' + String(e.url).slice(0, 90) : ''), options: web ? { hyperlink: { url: e.url } } : {} }], Object.assign({}, box, { align: 'center', valign: 'middle', fontSize: 14, color: 'FFFFFF', fontFace: 'Pretendard', fit: 'none' })); return; }
+    if (e.type === 'image') { if (!e.src) return; const tr = e.alpha != null ? { transparency: Math.round((1 - +e.alpha) * 100) } : {}; const mk = e.mask || 'none';
+      /* 둥근 모서리 · 원으로 자른 사진: 사진은 JPEG 로 넣고 모양은 PowerPoint 의 그림 도형(둥근 사각형 · 타원)으로 자른다 — PNG 로 구우면 파일이 몇 배 커진다 */
+      if ((mk === 'round' || mk === 'circle') && !(e.stroke && +e.sw)) { const d0 = await rasterImage(Object.assign({}, e, { mask: 'none' }), pal);
+        if (d0 && /^data:image\/jpeg/.test(d0)) { const adj = Math.round(Math.min(.5, (e.radius == null ? 24 : +e.radius) / Math.max(1, Math.min(e.w, e.h))) * 100000); sl.addImage(Object.assign({ data: b64(d0), altText: mk === 'circle' ? 'tsgeom:ellipse' : 'tsgeom:round:' + adj }, box, tr)); p._tsGeom = true; return; } }
+      const d = await rasterImage(e, pal); if (d) sl.addImage(Object.assign({ data: b64(d) }, box, tr)); return; }
     if (e.type === 'shape') {
       const sh = e.shape || 'rect';
       if (/^(rect|round|ellipse|card)$/.test(sh)) {
@@ -117,10 +187,10 @@ const TSPptx = (() => {
       let count = 0; ['addText', 'addShape', 'addImage', 'addTable'].forEach(m => { const f = sl[m].bind(sl); sl[m] = (...a) => { count++; return f(...a); }; }); const marks = []; // 요소가 PPTX 의 몇 번째 개체가 됐는지 적어 둔다 (모션을 걸 때 씀)
       sl.background = { data: b64(await background(deck, s, pal)) };
       const list = [...(s.layout === 'free' ? [] : TS.explode(deck, s, i, N)), ...(Array.isArray(s.els) ? s.els : [])];
-      for (const e of list) { const n0 = count; try { await addEl(p, sl, e, pal); } catch (err) { console.warn('PPTX 요소 건너뜀', e.type, err); } if (count > n0 && (+e.step > 0 || +e.exit > 0)) marks.push({ from: n0, to: count, step: Math.round(+e.step || 0), exit: Math.round(+e.exit || 0), anim: e.anim || 'rise', dur: +e.dur > 0 ? +e.dur : .8 }); }
+      for (const e of list) { const n0 = count; try { await addEl(p, sl, e, pal, i, N); } catch (err) { console.warn('PPTX 요소 건너뜀', e.type, err); } if (count > n0 && (+e.step > 0 || +e.exit > 0)) marks.push({ from: n0, to: count, step: Math.round(+e.step || 0), exit: Math.round(+e.exit || 0), anim: e.anim || 'rise', dur: +e.dur > 0 ? +e.dur : .8 }); }
       const elCount = count;
-      if (s.source) sl.addText(String(s.source).replace(/\*/g, ''), { x: 128 / IN, y: 978 / IN, w: 1664 / IN, h: 30 / IN, fontSize: 10.5, color: pal.muted.slice(1), fontFace: 'Pretendard', margin: 0 });
-      if (s.layout !== 'cover') {
+      if (s.source && !s.bare) sl.addText(String(s.source).replace(/\*/g, ''), { x: 128 / IN, y: 978 / IN, w: 1664 / IN, h: 30 / IN, fontSize: 10.5, color: pal.muted.slice(1), fontFace: 'Pretendard', margin: 0 });
+      if (s.layout !== 'cover' && !s.bare) {
         sl.addText(deck.footer || deck.title || '', { x: 128 / IN, y: 1020 / IN, w: 1400 / IN, h: 30 / IN, fontSize: 9.5, color: pal.muted.slice(1), fontFace: 'Pretendard', margin: 0, valign: 'middle' });
         sl.addText(`${TS.pad(i + 1)} / ${TS.pad(N)}`, { x: 1592 / IN, y: 1020 / IN, w: 200 / IN, h: 30 / IN, fontSize: 9.5, bold: true, color: pal.fg.slice(1), fontFace: 'Consolas', align: 'right', margin: 0, valign: 'middle' });
         sl.addShape(p.ShapeType.rect, { x: 0, y: 1075 / IN, w: 1920 / IN * (i + 1) / N, h: 5 / IN, fill: { color: pal.accent.slice(1) }, line: { type: 'none' } });
@@ -150,13 +220,14 @@ const TSPptx = (() => {
   }
   async function finish(p) {
     const meta = p._tsMeta || []; const Zip = typeof JSZip !== 'undefined' ? JSZip : (typeof window !== 'undefined' && window.JSZip); const info = { transitions: 0, animated: 0, skipped: 0 };
-    const buf = await p.write({ outputType: 'arraybuffer' }); if (!Zip || !meta.some(m => m.marks.length || TR[m.tr])) return { blob: new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' }), info };
+    const buf = await p.write({ outputType: 'arraybuffer' }); if (!Zip || !(p._tsGeom || meta.some(m => m.marks.length || TR[m.tr]))) return { blob: new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' }), info };
     const zip = await Zip.loadAsync(buf);
     for (let i = 0; i < meta.length; i++) { const f = zip.file(`ppt/slides/slide${i + 1}.xml`); if (!f) continue; let xml = await f.async('string'); const m = meta[i]; let add = '';
       if (TR[m.tr]) { add += `<p:transition spd="med">${TR[m.tr]}</p:transition>`; info.transitions++; }
       if (m.marks.length) { const ids = [...xml.matchAll(/<p:cNvPr id="(\d+)"/g)].map(x => x[1]).slice(1); // 첫 번째는 묶음 뿌리 — 그 뒤가 넣은 순서대로의 개체
         if (ids.length >= m.elCount) { const t = timingXml(m.marks, ids); if (t) { add += t; info.animated++; } } else info.skipped++; }
-      if (add && xml.includes('</p:sld>')) zip.file(`ppt/slides/slide${i + 1}.xml`, xml.replace('</p:sld>', add + '</p:sld>'));
+      const x0 = xml; xml = xml.replace(/descr="tsgeom:(round|ellipse)(?::(\d+))?"([\s\S]*?)<a:prstGeom prst="rect"><a:avLst\/><\/a:prstGeom>/g, (all, kind, adj, mid) => `descr=""${mid}<a:prstGeom prst="${kind === 'ellipse' ? 'ellipse' : 'roundRect'}"><a:avLst>${kind === 'ellipse' ? '' : `<a:gd name="adj" fmla="val ${adj || 0}"/>`}</a:avLst></a:prstGeom>`);
+      if ((add || xml !== x0) && xml.includes('</p:sld>')) zip.file(`ppt/slides/slide${i + 1}.xml`, add ? xml.replace('</p:sld>', add + '</p:sld>') : xml);
     }
     return { blob: await zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', compression: 'DEFLATE' }), info };
   }

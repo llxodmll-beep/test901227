@@ -289,3 +289,7 @@ body.play .toast, body.presenter .toast { background: #17325C; }
 .dev td { padding: 10px 12px; border-bottom: 1px solid var(--a-line); font-size: 14.5px; vertical-align: top; } .dev td:first-child { width: 64px; font-weight: 700; } .dev .ok td:first-child { color: #15803D; } .dev .no td:first-child { color: var(--a-danger); } .dev .warn td:first-child { color: var(--a-warn); } .dev small { display: block; color: var(--a-muted); }
 .dev .sum { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: var(--a-bg2); box-shadow: var(--a-shadow); font-size: 16px; } .dev textarea { width: 100%; margin-top: 14px; padding: 10px; border-radius: 10px; border: 1px solid var(--a-line); font-size: 13px; }
 .foot-link { display: block; margin: 44px 0 0; text-align: center; font-size: 13.5px; color: var(--a-muted); } .foot-link a { color: var(--a-accent); }
+
+/* 옮겨 온 요소 · 영상 */
+.view .ts-el-dpv.editing [data-edit] { outline: 3px solid var(--ed); outline-offset: 4px; cursor: text; user-select: text; -webkit-user-select: text; }
+.view .ts-el-dpv .dpv-box * { pointer-events: none; } .view .ts-el-dpv.editing .dpv-box [data-edit], .view .ts-el-dpv.editing .dpv-box [data-edit] * { pointer-events: auto; }

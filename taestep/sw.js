@@ -1,10 +1,26 @@
 /* TAESTEP 서비스 워커 — 인터넷이 될 때는 늘 최신 화면, 끊겼을 때만 받아 둔 사본으로 연다 (교안·그림·GitHub 요청은 건드리지 않음) */
-const CACHE = 'taestep-v12';
+const CACHE = 'taestep-v14';
 const CORE = ['./', 'index.html', 'studio.html', 'play.html', 'device.html', 'ts/device.js', 'ts/engine.css', 'ts/app.css', 'ts/fonts.css', 'ts/icons.js', 'ts/engine.js', 'ts/store.js', 'ts/edit.js', 'ts/export.js', 'ts/outline.js', 'ts/check.js', 'ts/pptx.js', 'ts/home.js', 'ts/studio.js', 'ts/play.js', 'icon.svg', 'manifest.webmanifest'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => fetch(u, { cache: 'reload' }).then(r => r.ok ? c.put(u, r) : null).catch(() => null))))); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('taestep-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+/* 큰 영상: …/bigvideo/소유자/저장소/꼬리표/조각수-조각크기-전체크기/이름.mp4 → 요청한 구간이 든 조각을 저장소에서 받아 보낸다 (조각 = raw.githubusercontent.com/소유자/저장소/꼬리표/p0000 …) */
+const BIG = /\/bigvideo\/([^\/]+)\/([^\/]+)\/([^\/]+)\/(\d+)-(\d+)-(\d+)\/([^\/]+)$/;
+function bigVideo(req, m) {
+  const n = +m[4], cs = +m[5], total = +m[6]; if (!(n > 0 && cs > 0 && total > 0)) return Promise.resolve(new Response('', { status: 404 }));
+  const part = i => `https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3]}/p${String(i).padStart(4, '0')}`;
+  const head = { 'Content-Type': /\.webm$/i.test(m[7]) ? 'video/webm' : 'video/mp4', 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-store' };
+  const r = /^bytes=(\d*)-(\d*)$/.exec((req.headers.get('range') || '').trim());
+  if (!r || (r[1] === '' && r[2] === '')) { let i = 0, rd = null; // 통째로: 조각을 차례로 흘려보냄
+    const body = new ReadableStream({ async pull(c) { for (;;) { if (!rd) { if (i >= n) { c.close(); return; } const x = await fetch(part(i++)); if (!x.ok) throw new Error('part'); rd = x.body.getReader(); } const { done, value } = await rd.read(); if (done) { rd = null; continue; } c.enqueue(value); return; } }, cancel() { if (rd) rd.cancel().catch(() => { }); } });
+    return Promise.resolve(new Response(body, { status: 200, headers: Object.assign({ 'Content-Length': String(total) }, head) })); }
+  let start, end = total - 1; if (r[1] === '') start = Math.max(0, total - +r[2]); else { start = +r[1]; if (r[2] !== '') end = Math.min(end, +r[2]); }
+  if (start >= total || start > end) return Promise.resolve(new Response('', { status: 416, headers: { 'Content-Range': 'bytes */' + total } }));
+  const i = Math.floor(start / cs), off = start - i * cs, plen = Math.min(cs, total - i * cs), last = Math.min(end, i * cs + plen - 1), want = last - start + 1, whole = off === 0 && want === plen;
+  return fetch(part(i), whole ? {} : { headers: { Range: `bytes=${off}-${off + want - 1}` } }).then(async x => { if (!x.ok) return new Response('', { status: x.status === 404 ? 404 : 502 }); const body = whole || x.status === 206 ? x.body : (await x.blob()).slice(off, off + want); return new Response(body, { status: 206, headers: Object.assign({ 'Content-Range': `bytes ${start}-${last}/${total}`, 'Content-Length': String(want) }, head) }); });
+}
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
+  const big = e.request.method === 'GET' && u.origin === location.origin && BIG.exec(decodeURIComponent(u.pathname)); if (big) { e.respondWith(bigVideo(e.request, big)); return; }
   if (e.request.method !== 'GET' || u.origin !== location.origin || !/(\/|\.(html|js|css|svg|png|woff2|webmanifest))$/i.test(u.pathname)) return;
   e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(k => k.put(e.request, c)).catch(() => { }); } return r; }).catch(() => caches.match(e.request, { ignoreSearch: true }).then(m => m || Response.error())));
 });
