@@ -32,7 +32,7 @@ const TSStore = (() => {
 
   /* ---------- 읽기 ---------- */
   async function index() { try { const r = await fetch(bust('decks/index.json'), { cache: 'no-store' }); if (r.ok) return await r.json(); } catch (e) { } return { items: [] }; }
-  const meta = d => ({ id: d.id, title: d.title || d.id, subtitle: d.subtitle || '', audience: d.audience || '', minutes: d.minutes || 0, slides: (d.slides || []).length, theme: d.theme || 'midnight', modified: d.modified || '', folder: d.folder || '' });
+  const meta = d => ({ id: d.id, title: d.title || d.id, subtitle: d.subtitle || '', audience: d.audience || '', minutes: d.minutes || 0, slides: d.locked ? (d.n || 0) : (d.slides || []).length, theme: d.theme || 'midnight', modified: d.modified || '', folder: d.folder || '' });
   const pending = (d, r) => !!d && !d._synced && (!r || (d.modified || '') > (r.modified || '')); // 저장 안 한 변경이 있는 작업본
   async function list() {
     const [ix, drafts] = await Promise.all([index(), draftAll()]);
@@ -40,7 +40,11 @@ const TSStore = (() => {
     (drafts || []).forEach(d => { const r = map.get(d.id); if (!r) map.set(d.id, Object.assign(meta(d), { where: d._synced ? 'repo' : 'device' })); else if ((d.modified || '') > (r.modified || '')) map.set(d.id, Object.assign(meta(d), { where: d._synced ? 'repo' : 'both' })); });
     return [...map.values()].sort((a, b) => (b.modified || '').localeCompare(a.modified || ''));
   }
-  async function repoDeck(id) { try { const r = await fetch(bust('decks/' + encodeURIComponent(id) + '.json'), { cache: 'no-store' }); if (r.ok) { const d = await r.json(); d.id = id; return d; } } catch (e) { } return null; }
+  /* 잠근 폴더의 교안은 암호화되어 있다({ enc: 1, iv, ct } + 겉에 보이는 제목 · 폴더 · 장 수). 관리자(열쇠 있음)면 풀어서, 아니면 '잠김' 껍데기로 준다 */
+  async function unwrap(d, id) { if (!d) return d; d.id = id; if (!d.enc) return d; const A = typeof TSAccess !== 'undefined' ? TSAccess : null; if (A) await A.ready;
+    const o = A && A.hasKey ? await A.decryptJson(d) : null; if (o) { o.id = id; o.modified = d.modified || o.modified; return o; }
+    return { app: 'taestep', id, title: d.title || id, folder: d.folder || '', theme: d.theme, modified: d.modified || '', locked: true, n: d.n || 0, slides: [] }; }
+  async function repoDeck(id) { try { const r = await fetch(bust('decks/' + encodeURIComponent(id) + '.json'), { cache: 'no-store' }); if (r.ok) return await unwrap(await r.json(), id); } catch (e) { } return null; }
   /* 저장본과 작업본을 둘 다 준다 (편집 화면이 어느 쪽으로 열지 정함). 이미 배포된 사본은 치운다 */
   async function open(id) {
     let [repo, draft] = await Promise.all([repoDeck(id), draftGet(id)]);
@@ -83,7 +87,7 @@ const TSStore = (() => {
   /* 큰 파일(1MB 초과)은 contents 가 내용을 주지 않으므로 blob 으로 다시 읽는다 */
   async function fileText(f) { if (!f) return null; if (f.content) return unb64(f.content); const b = await api(`${base()}/git/blobs/${f.sha}`); return b ? unb64(b.content) : null; }
   /* 저장소에 지금 올라가 있는 교안 (배포를 기다리지 않고 바로 읽음) */
-  async function remote(id) { const f = await getFile(`${ROOT}decks/${id}.json`); if (!f) return null; try { const d = JSON.parse(await fileText(f)); d.id = id; return { deck: d, sha: f.sha }; } catch (e) { return { deck: null, sha: f.sha }; } }
+  async function remote(id) { const f = await getFile(`${ROOT}decks/${id}.json`); if (!f) return null; try { const d = await unwrap(JSON.parse(await fileText(f)), id); return { deck: d, sha: f.sha }; } catch (e) { return { deck: null, sha: f.sha }; } }
 
   /* 교안 저장: 다른 곳에서 먼저 저장했는지 확인 → 내 그림을 media/ 로 올림 → 교안 · 목록을 올림
      opt.force = 다른 곳의 저장본을 덮어씀 */
@@ -94,6 +98,7 @@ const TSStore = (() => {
     if (!repo().token) throw err('GitHub 연결이 필요합니다', { code: 'notoken' });
     say('저장소 확인 중…');
     const path = `${ROOT}decks/${deck.id}.json`; const cur = await remote(deck.id);
+    if (deck.locked || (cur && cur.deck && cur.deck.locked)) throw err('이 교안은 암호화되어 있는데 열쇠가 없어 저장할 수 없습니다 — 관리자로 다시 들어가거나 복구 키로 비밀번호를 다시 정해 주세요', { code: 'nokey' });
     if (cur && cur.deck && !(opt && opt.force) && (cur.deck.modified || '') !== (deck._base || '') && !same(cur.deck, deck)) throw err('이 교안이 다른 곳에서 먼저 저장되었습니다', { code: 'conflict', remote: cur.deck });
     let n = 0;
     const up = async holder => {
@@ -106,7 +111,10 @@ const TSStore = (() => {
     for (const s of deck.slides) { await up(s.bg); await up(s.image); for (const e of (s.els || [])) if (e.type === 'image') await up(e); }
     say('교안 올리는 중…');
     const out = JSON.parse(JSON.stringify(deck)); out.modified = new Date().toISOString(); delete out._base; delete out._synced;
-    await putFile(path, b64(JSON.stringify(out, null, 1)), `TAESTEP 교안 저장: ${deck.title}`, cur && cur.sha);
+    /* 잠근 폴더의 교안은 내용을 암호화해서 올린다 (겉에는 제목 · 폴더 · 장 수만) */
+    const A = typeof TSAccess !== 'undefined' ? TSAccess : null; let body = out;
+    if (A && A.isLocked(out.folder)) { const c = await A.encryptJson(out); body = { app: 'taestep', v: 1, enc: 1, id: out.id, title: out.title, folder: out.folder, theme: out.theme, modified: out.modified, n: out.slides.length, iv: c.iv, ct: c.ct }; }
+    await putFile(path, b64(JSON.stringify(body, null, 1)), `TAESTEP 교안 저장: ${deck.title}`, cur && cur.sha);
     deck.modified = out.modified; deck._base = out.modified;
     say('목록 고치는 중…');
     try { const ixf = await getFile(ROOT + 'decks/index.json'); let ix = { items: [] }; if (ixf) { try { ix = JSON.parse(await fileText(ixf)); } catch (e) { } }
@@ -116,11 +124,13 @@ const TSStore = (() => {
   }
   /* 저장 이력(판 목록) · 그때의 교안 */
   async function history(id) { const c = repo(); const a = await api(`${base()}/commits?sha=${encodeURIComponent(c.branch)}&path=${encodeURIComponent(`${ROOT}decks/${id}.json`)}&per_page=30&t=${Date.now()}`); return (a || []).map(x => ({ sha: x.sha, at: x.commit.committer.date, msg: x.commit.message.split('\n')[0] })); }
-  async function version(id, sha) { const f = await getFile(`${ROOT}decks/${id}.json`, sha); const d = JSON.parse(await fileText(f)); d.id = id; return d; }
+  async function version(id, sha) { const f = await getFile(`${ROOT}decks/${id}.json`, sha); return unwrap(JSON.parse(await fileText(f)), id); }
   async function media() { try { const r = await fetch(bust('media/index.json'), { cache: 'no-store' }); if (r.ok) return (await r.json()).items || []; } catch (e) { } return []; }
+  /* 폴더를 잠그거나 풀었을 때: 저장소의 그 교안을 지금 잠금 상태에 맞게(암호화 · 풀기) 다시 올린다 */
+  async function recrypt(id) { const cur = await remote(id); if (!cur || !cur.deck) return 'none'; if (cur.deck.locked) return 'nokey'; const d = cur.deck; d._base = d.modified; await save(d, null, { force: true }); const dr = await draftGet(id); if (dr && (dr._synced || same(dr, d))) await draftDel(id); return 'ok'; }
   /* 앱 설정 파일(taestep/<이름>)을 저장소에 쓴다 — 관리자 설정(admin.json) */
   const filePut = (name, text, message) => put(ROOT + name, b64(text), message);
   /* 보기 전용(게스트)에서는 저장소에 쓰지 않는다 (화면에서 단추를 감추는 것과 따로, 한 번 더 막는다) */
   const guard = () => { if (typeof TSAccess !== 'undefined' && TSAccess.isGuest) throw err('보기 전용(게스트)이라 저장할 수 없습니다 — 관리자로 들어가 주세요', { code: 'guest' }); };
-  return { filePut, fileId, list, load, open, repoDeck, draftGet, draftPut, draftDel, keepPut, keepList, keepDel, save, remote, history, version, repo, setToken, media, meta, same, diff, pending };
+  return { recrypt, filePut, fileId, list, load, open, repoDeck, draftGet, draftPut, draftDel, keepPut, keepList, keepDel, save, remote, history, version, repo, setToken, media, meta, same, diff, pending };
 })();

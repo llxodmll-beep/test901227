@@ -22,6 +22,8 @@ const WEB = ['Noto Sans KR', 'Nanum Gothic', 'Gowun Dodum', 'IBM Plex Sans KR', 
   const ixPath = path.join(root, 'taestep/decks/index.json'); const ix = JSON.parse(fs.readFileSync(ixPath, 'utf8')); const report = [];
   for (const name of names) {
     /* 이미 옮긴 교안은 TAESTEP 에서 고쳤을 수 있으므로 --force 없이는 덮어쓰지 않는다 */
+    /* 암호화된(잠근 폴더) 교안은 --force 로도 덮어쓰지 않는다 */
+    try { if (JSON.parse(fs.readFileSync(path.join(root, 'taestep/decks', name + '.json'), 'utf8')).enc) { console.log(`${name} — 암호화된 교안이라 건너뜀`); continue; } } catch (e) { }
     if (!force && fs.existsSync(path.join(root, 'taestep/decks', name + '.json'))) { console.log(`${name} — 이미 있어 건너뜀 (--force 로 다시 옮김)`); continue; }
     const src = JSON.parse(fs.readFileSync(path.join(root, 'decks', name + '.json'), 'utf8')); const N = src.slides.length; const slides = [], shots = []; let dark = false; const t0 = Date.now();
     await A.evaluate(d => { window.__deck = typeof normalizeDeck === 'function' ? (normalizeDeck(d) || d) : d; }, src);

@@ -9,12 +9,27 @@
 'use strict';
 const TSAccess = (() => {
   const FILE = 'admin.json', SK = 'taestep:admin', CK = 'taestep:adminfile', TK = 'taestep:tries', DAYS = 30, ITER = 600000, MAX = 5, WAIT = 60000, MINLEN = 8;
-  let cfg = null, state = 'guest', unknown = false;
+  let cfg = null, state = 'guest', unknown = false, dkRaw = null, dkKey = null;
   const ls = { get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }, set(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   const hex = u => Array.from(u, b => b.toString(16).padStart(2, '0')).join(''); const unhex = h => Uint8Array.from(String(h).match(/../g) || [], x => parseInt(x, 16));
   const can = () => !!(window.crypto && crypto.subtle);
+  const err = (m, o) => Object.assign(new Error(m), o);
   async function derive(pw, salt, iter) { const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(String(pw)), 'PBKDF2', false, ['deriveBits']); return new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: unhex(salt), iterations: iter }, k, 256)); }
   const sha = async u => hex(new Uint8Array(await crypto.subtle.digest('SHA-256', u)));
+  /* ---------- 내용 암호화 (잠근 폴더의 교안) ----------
+     자료 열쇠(DK, 무작위 256비트)로 교안을 AES-GCM 암호화한다. DK 는 비밀번호에서 나온 열쇠로 감싸 admin.json 에 둔다(dk).
+     비밀번호를 바꿔도 DK 는 그대로라 교안을 다시 암호화하지 않아도 된다. 비밀번호를 잊으면 복구 키(= DK)가 있어야 잠긴 교안을 연다. */
+  const b64 = u => { let t = ''; for (let i = 0; i < u.length; i += 0x8000) t += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(t); }; const unb64 = t => Uint8Array.from(atob(String(t).replace(/\s/g, '')), c => c.charCodeAt(0));
+  const aes = raw => crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);
+  const kek = async kHex => aes(new Uint8Array(await crypto.subtle.digest('SHA-256', new Uint8Array([...unhex(kHex), ...new TextEncoder().encode('taestep-kek')]))));
+  async function seal(key, bytes) { const iv = crypto.getRandomValues(new Uint8Array(12)); return { iv: hex(iv), ct: b64(new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, bytes))) }; }
+  const unseal = async (key, o) => new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unhex(o.iv) }, key, unb64(o.ct)));
+  async function useDk(raw) { dkRaw = raw; dkKey = raw ? await aes(raw) : null; }
+  async function openDk(kHex) { await useDk(null); if (cfg && cfg.dk && can()) { try { await useDk(await unseal(await kek(kHex), cfg.dk)); } catch (e) { } } }
+  const keyText = raw => 'TS1-' + b64(raw).replace(/=+$/, '').replace(/(.{6})/g, '$1-').replace(/-$/, '');
+  const keyRaw = t => { try { const u = unb64(String(t).trim().replace(/^TS1-/i, '').replace(/[-\s]/g, '')); return u.length === 32 ? u : null; } catch (e) { return null; } };
+  async function encryptJson(obj) { if (!dkKey) throw err('암호화 열쇠가 없습니다 — 관리자로 다시 들어가 주세요', { code: 'nokey' }); return seal(dkKey, new TextEncoder().encode(JSON.stringify(obj))); }
+  async function decryptJson(o) { if (!dkKey) return null; try { return JSON.parse(new TextDecoder().decode(await unseal(dkKey, o))); } catch (e) { return null; } }
   /* admin.json: 배포된 것을 읽되, 이 기기에서 방금 저장한 것이 더 새것이면(배포를 기다리는 동안) 그것을 쓴다. 인터넷이 없으면 받아 둔 것 */
   async function loadCfg() {
     const mine = ls.get(CK); let got;
@@ -28,31 +43,37 @@ const TSAccess = (() => {
   const ready = (async () => {
     cfg = await loadCfg();
     if (!cfg) state = unknown ? 'guest' : 'unset';
-    else { const s = ls.get(SK); state = 'guest'; if (s && s.k && s.h === cfg.hash && s.at && Date.now() - s.at < DAYS * 864e5 && can()) { try { if (await sha(unhex(s.k)) === cfg.hash) state = 'admin'; } catch (e) { } } if (state !== 'admin' && s) ls.set(SK, null); }
+    else { const s = ls.get(SK); state = 'guest'; if (s && s.k && s.h === cfg.hash && s.at && Date.now() - s.at < DAYS * 864e5 && can()) { try { if (await sha(unhex(s.k)) === cfg.hash) { state = 'admin'; await openDk(s.k); } } catch (e) { } } if (state !== 'admin' && s) ls.set(SK, null); }
     apply(); return state;
   })();
-  const err = (m, o) => Object.assign(new Error(m), o);
   function waitLeft() { const t = ls.get(TK); return t && t.until > Date.now() ? Math.ceil((t.until - Date.now()) / 1000) : 0; }
   async function login(pw) {
     await ready; if (!cfg) throw err(unknown ? '관리자 설정을 읽지 못했습니다 — 인터넷 연결을 확인하고 다시 열어 주세요' : '관리자 비밀번호가 아직 정해지지 않았습니다');
     if (!can()) throw err('이 주소(http)에서는 비밀번호를 확인할 수 없습니다 — https 주소에서 열어 주세요');
     const w = waitLeft(); if (w) throw err(`여러 번 틀려 잠시 막았습니다 — ${w}초 뒤에 다시 해 주세요`, { wait: w });
     const key = await derive(pw, cfg.salt, cfg.iter || ITER);
-    if (await sha(key) === cfg.hash) { ls.set(SK, { k: hex(key), h: cfg.hash, at: Date.now() }); ls.set(TK, null); state = 'admin'; apply(); return true; }
+    if (await sha(key) === cfg.hash) { ls.set(SK, { k: hex(key), h: cfg.hash, at: Date.now() }); ls.set(TK, null); state = 'admin'; await openDk(hex(key)); apply(); return true; }
     const t = ls.get(TK) || { n: 0 }; t.n = (t.n || 0) + 1; if (t.n >= MAX) { ls.set(TK, { n: 0, until: Date.now() + WAIT }); throw err(`${MAX}번 틀렸습니다 — 1분 뒤에 다시 해 주세요`, { wait: WAIT / 1000 }); }
     ls.set(TK, t); throw err(`비밀번호가 맞지 않습니다 (${t.n} / ${MAX})`, { wrong: true });
   }
   /* 저장소에 admin.json 을 쓴다. GitHub 토큰이 없거나 권한이 없으면 실패한다 — 그것이 '정할 자격'의 확인이다 */
   async function write(next) { next.modified = new Date().toISOString(); await TSStore.filePut(FILE, JSON.stringify(next, null, 1) + '\n', 'TAESTEP 관리자 설정'); cfg = next; ls.set(CK, Object.assign({ _saved: Date.now() }, next)); }
-  async function setPassword(pw) {
-    await ready; pw = String(pw || ''); if (pw.length < MINLEN) throw err(`비밀번호는 ${MINLEN}자 이상으로 정해 주세요`);
+  /* opt.recovery = 복구 키(비밀번호를 잊고 다시 정할 때 잠긴 교안을 계속 열려면), opt.drop = 복구 키 없이 진행(잠긴 교안은 열 수 없게 됨) */
+  async function setPassword(pw, opt) {
+    await ready; opt = opt || {}; pw = String(pw || ''); if (pw.length < MINLEN) throw err(`비밀번호는 ${MINLEN}자 이상으로 정해 주세요`);
     if (!can()) throw err('이 주소(http)에서는 비밀번호를 정할 수 없습니다 — https 주소에서 열어 주세요');
+    let raw = state === 'admin' ? dkRaw : null;
+    if (!raw && cfg && cfg.dk) { if (opt.recovery) { raw = keyRaw(opt.recovery); if (!raw || await sha(raw) !== cfg.dkCheck) throw err('복구 키가 맞지 않습니다', { code: 'badkey' }); } else if (!opt.drop) throw err('복구 키가 필요합니다', { code: 'needkey' }); }
+    if (!raw) raw = crypto.getRandomValues(new Uint8Array(32));
     const salt = hex(crypto.getRandomValues(new Uint8Array(16))); const key = await derive(pw, salt, ITER); const hash = await sha(key);
-    await write({ v: 1, about: 'TAESTEP 관리자 모드 — 비밀번호 원문은 없고, 소금 + PBKDF2-SHA256 으로 바꾼 값의 해시만 있습니다', salt, iter: ITER, hash, locked: (cfg && cfg.locked) || [] });
-    ls.set(SK, { k: hex(key), h: hash, at: Date.now() }); ls.set(TK, null); state = 'admin'; apply(); return true;
+    await write({ v: 2, about: 'TAESTEP 관리자 모드 — 비밀번호 원문은 없고, 소금 + PBKDF2-SHA256 으로 바꾼 값의 해시만 있습니다. dk 는 잠근 폴더의 교안을 암호화하는 열쇠를 비밀번호로 감싼 것입니다', salt, iter: ITER, hash, dk: await seal(await kek(hex(key)), raw), dkCheck: await sha(raw), locked: (cfg && cfg.locked) || [] });
+    await useDk(raw); ls.set(SK, { k: hex(key), h: hash, at: Date.now() }); ls.set(TK, null); state = 'admin'; apply(); return true;
   }
-  async function setLocked(list) { await ready; if (state !== 'admin' || !cfg) throw err('관리자만 폴더를 잠글 수 있습니다'); await write(Object.assign({}, cfg, { locked: [...new Set(list.map(String).filter(Boolean))] })); }
-  const lock = () => { ls.set(SK, null); if (cfg) state = 'guest'; apply(); };
+  /* 폴더 잠금 목록을 바꾼다. 암호화 열쇠가 아직 없으면(옛 설정) 이때 만든다 */
+  async function setLocked(list) { await ready; if (state !== 'admin' || !cfg) throw err('관리자만 폴더를 잠글 수 있습니다'); const next = Object.assign({}, cfg, { locked: [...new Set(list.map(String).filter(Boolean))] });
+    if (!dkRaw) { if (cfg.dk) throw err('암호화 열쇠를 열지 못했습니다 — 잠그고 다시 들어가 주세요', { code: 'nokey' }); const s0 = ls.get(SK); const raw = crypto.getRandomValues(new Uint8Array(32)); next.v = 2; next.dk = await seal(await kek(s0.k), raw); next.dkCheck = await sha(raw); await write(next); await useDk(raw); return; }
+    await write(next); }
+  const lock = () => { ls.set(SK, null); dkRaw = dkKey = null; if (cfg) state = 'guest'; apply(); };
   const locked = () => (cfg && Array.isArray(cfg.locked) ? cfg.locked : []);
   const E = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -63,7 +84,7 @@ const TSAccess = (() => {
   /* 비밀번호 정하기 · 바꾸기 · 잊었을 때 다시 정하기 (같은 창) */
   function askSet(kind, done) {
     const title = { first: '관리자 비밀번호 정하기', change: '관리자 비밀번호 바꾸기', reset: '비밀번호를 잊었을 때 — 다시 정하기' }[kind];
-    const sh = sheet(`<h3>${title}</h3>${kind === 'reset' ? '<p class="muted small">저장소 주인의 GitHub 토큰이 있으면 새 비밀번호로 바꿀 수 있습니다. 옛 비밀번호는 필요 없습니다.</p>' : ''}
+    const sh = sheet(`<h3>${title}</h3>${kind === 'reset' ? `<p class="muted small">저장소 주인의 GitHub 토큰이 있으면 새 비밀번호로 바꿀 수 있습니다. 옛 비밀번호는 필요 없습니다.</p>${cfg && cfg.dk ? '<label class="f"><span>복구 키 <small>잠근 폴더의 교안을 계속 열려면</small></span><input id="aRk" placeholder="TS1-…" autocomplete="off"></label><p class="muted small">복구 키 없이 진행하면 암호화해 둔 교안(잠근 폴더)은 <b>다시 열 수 없습니다</b>.</p>' : ''}` : ''}
       <label class="f"><span>새 비밀번호 <small>${MINLEN}자 이상</small></span><input id="aP1" type="password" autocomplete="new-password"></label>
       <label class="f"><span>한 번 더</span><input id="aP2" type="password" autocomplete="new-password"></label>${tokenRow()}
       <p class="muted small">비밀번호 원문은 저장하지 않습니다. 바꾼 값만 저장소의 taestep/admin.json 에 올라가고, 다른 기기에는 1~2분 뒤(배포 뒤)부터 적용됩니다.</p>
@@ -72,8 +93,20 @@ const TSAccess = (() => {
     sh.querySelector('#aNo').onclick = shut;
     sh.querySelector('#aOk').onclick = async () => { const a = sh.querySelector('#aP1').value, b = sh.querySelector('#aP2').value; if (a !== b) return msg('두 칸의 비밀번호가 다릅니다', true); const tk = sh.querySelector('#aTk'); if (tk && tk.value.trim()) TSStore.setToken(tk.value.trim());
       const bt = sh.querySelector('#aOk'); bt.disabled = true; msg('저장하는 중…');
-      try { await setPassword(a); shut(); if (done) done(); } catch (e) { bt.disabled = false; msg(e.code === 'notoken' ? 'GitHub 토큰을 넣어 주세요' : (e.message || String(e)), true); } };
+      const rk = sh.querySelector('#aRk'); const o = rk && rk.value.trim() ? { recovery: rk.value.trim() } : {};
+      const run = async () => { try { await setPassword(a, o); shut(); if (kind === 'change') { if (done) done(); } else showKey(done); } catch (e) {
+        if (e.code === 'needkey') { if (confirm('복구 키 없이 진행하면 잠근 폴더의 암호화된 교안은 다시 열 수 없습니다.\n그래도 새 비밀번호로 바꿀까요?')) { o.drop = true; return run(); } bt.disabled = false; return msg('복구 키를 넣어 주세요', true); }
+        bt.disabled = false; msg(e.code === 'notoken' ? 'GitHub 토큰을 넣어 주세요' : (e.message || String(e)), true); } };
+      run(); };
     sh.querySelector('#aP1').focus();
+  }
+  /* 복구 키: 비밀번호를 잊었을 때 잠긴 교안을 다시 여는 유일한 열쇠 — 화면에만 보여 주고 어디에도 따로 보내지 않는다 */
+  function showKey(done) {
+    if (!dkRaw) { if (done) done(); return; }
+    const sh = sheet(`<h3>복구 키를 적어 두세요</h3><p class="muted small">비밀번호를 잊어 다시 정할 때, 이 키가 있어야 잠근 폴더의 암호화된 교안을 계속 열 수 있습니다. <b>이 키를 잃고 비밀번호도 잊으면 그 교안은 되살릴 수 없습니다.</b> 종이에 적거나 본인만 보는 곳에 보관하세요.</p>
+      <p class="acc-key" id="aKey">${E(keyText(dkRaw))}</p><div class="row end"><button class="btn ghost" id="aCopy">복사</button><button class="btn pri" id="aOk">적어 두었습니다</button></div>`);
+    sh.querySelector('#aCopy').onclick = () => { try { navigator.clipboard.writeText(keyText(dkRaw)); sh.querySelector('#aCopy').textContent = '복사됨'; } catch (e) { } };
+    sh.querySelector('#aOk').onclick = () => { shut(); if (done) done(); };
   }
   function askLogin(done) {
     if (!cfg && !unknown) return askSet('first', done);
@@ -91,5 +124,5 @@ const TSAccess = (() => {
     document.getElementById('gIn').onclick = () => askLogin(() => location.reload());
     return false;
   }
-  return { ready, get state() { return state; }, get isAdmin() { return state !== 'guest'; }, get isGuest() { return state === 'guest'; }, get isSet() { return !!cfg; }, login, lock, setPassword, setLocked, locked, isLocked: f => !!f && locked().includes(f), askLogin, askSet, gate, waitLeft };
+  return { ready, get state() { return state; }, get isAdmin() { return state !== 'guest'; }, get isGuest() { return state === 'guest'; }, get isSet() { return !!cfg; }, login, lock, setPassword, setLocked, locked, encryptJson, decryptJson, showKey, get hasKey() { return !!dkKey; }, isLocked: f => !!f && locked().includes(f), askLogin, askSet, gate, waitLeft };
 })();
