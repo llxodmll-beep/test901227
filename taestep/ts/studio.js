@@ -19,6 +19,7 @@
 
   /* ---------- 열기: 저장 안 한 작업본이 남아 있으면 어느 쪽으로 열지 묻는다 (고르지 않은 쪽은 보관함에 30일) ---------- */
   const opened = id ? await TSStore.open(id) : { repo: null, draft: null };
+  if (id && (opened.repo || opened.draft)) { try { const r = JSON.parse(localStorage.getItem('taestep:recent') || '[]').filter(x => x !== id); r.unshift(id); localStorage.setItem('taestep:recent', JSON.stringify(r.slice(0, 12))); } catch (e) { } }
   if (opened.repo && opened.repo.locked && !opened.draft) { document.body.innerHTML = '<div class="empty-page"><h1>암호화된 교안을 열 수 없습니다</h1><p>이 교안은 잠근 폴더에 있어 암호화되어 있는데, 이 기기에 열쇠가 없습니다.</p><p>첫 화면에서 [관리자 ✓ → 잠그기] 뒤 다시 들어가거나, 비밀번호를 다시 정했다면 복구 키가 필요합니다.</p><p><a href="./">목록으로 돌아가기</a></p></div>'; return; }
   if (opened.repo && opened.repo.locked) opened.repo = null;
   if (!opened.repo && !opened.draft) { document.body.innerHTML = '<div class="empty-page"><h1>교안을 찾지 못했습니다</h1><p><a href="./">목록으로 돌아가기</a></p></div>'; return; }

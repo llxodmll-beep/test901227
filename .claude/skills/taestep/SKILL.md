@@ -87,6 +87,9 @@ DPV(`app/` · `decks/`)와는 따로 만든 앱이다. 코드를 서로 섞지 �
 - 고친 뒤에는 편집 화면을 실제로 띄워 넣기 · 옮기기 · 되돌리기 · 발표 화면 · PPTX 까지 확인한다.
 - 장 유형을 더할 때: `LAYOUTS` 에 칸 정의 → `R` 에 그리는 함수 → `engine.css` 에 `.L-<이름>` → 이 표에 한 줄.
 - 화면 파일을 더하면 `taestep/sw.js` 의 `CORE` 와 `CACHE` 번호를 함께 고친다.
+- 첫 화면(A안, 2026-11 사용자 확정): 왼쪽 메뉴(전체 · 최근 연 교안 · 저장 안 한 작업본 · 폴더) + 검색 · 정렬 · 카드/표 보기(기본 카드). 흰 바탕 · 남색(`--hm-navy`) 한 가지 강조 · 회색 단계, 이모지 대신 선 아이콘(`.hi`). 카드에는 [발표] · [편집] 만 두고 나머지는 [⋯](`data-more` → `.hm-pop` 의 `data-act`)에 넣는다. 스타일은 `app.css` 맨 아래 `body.home` 구획.
+- 앱 설치: `manifest.webmanifest` + `sw.js`. [앱 설치] 단추는 설치 창이 있으면 그것을, 없으면 기기별 방법(아이폰 = 사파리 공유 → 홈 화면에 추가)을 보여 준다. 이미 앱으로 열었으면 감춘다.
+- 인터넷 없이 발표: 서비스 워커가 교안(`decks/*.json`) · 그림(`media/` · `../assets/`)을 받을 때마다 `tsdata-v1` 에 보관하고 끊겼을 때만 꺼낸다. 카드의 [⋯ → 이 기기에 담기] 가 한 교안의 파일을 미리 모두 받는다. 영상(mp4 · 큰 영상 · 유튜브)은 담지 않는다.
 - 관리자 모드 = `ts/access.js`(`TSAccess`: ready · state(unset · guest · admin) · login · lock · setPassword · setLocked · gate). 설정은 저장소의 `taestep/admin.json`{ salt, iter, hash, locked[] }. 관리자만 쓰는 단추에는 `data-admin` 을 붙이고(게스트에서 CSS 로 감춤), 관리자만 쓰는 화면은 맨 앞에서 `await TSAccess.gate()` 로 막고, 저장은 `store.js` 의 `guard()` 가 한 번 더 막는다. 새 화면 · 새 단추를 만들 때 이 세 가지를 지킨다.
 - 잠근 폴더 교안의 암호화: 자료 열쇠(DK)는 비밀번호에서 나온 열쇠로 감싸 `admin.json` 의 `dk` 에(확인값 `dkCheck`), 교안은 `store.js` 의 `save` 가 암호화 · `unwrap` 이 풀기(열쇠 없으면 `locked: true` 껍데기). 폴더 잠금을 바꾸면 `TSStore.recrypt` 로 그 폴더 교안을 다시 올린다. 비밀번호를 바꿔도 DK 는 그대로, 잊었을 때는 복구 키(DK)가 있어야 이어서 열린다.
 - 로컬 검사 서버는 실제 `taestep/admin.json` 을 없는 것처럼 줘야 한다(그 파일이 보이면 검사 화면이 게스트로 막힌다).

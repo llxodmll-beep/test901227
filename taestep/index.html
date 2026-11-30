@@ -1,32 +1,35 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#FFFFFF"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="preload" href="ts/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="ts/fonts.css"><link rel="stylesheet" href="ts/engine.css"><link rel="stylesheet" href="ts/app.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#FFFFFF"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TAESTEP"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="manifest.webmanifest"><link rel="preload" href="ts/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="ts/fonts.css"><link rel="stylesheet" href="ts/engine.css"><link rel="stylesheet" href="ts/app.css">
 <title>TAESTEP</title>
 </head>
 <body class="home">
-<header class="top">
+<header class="top hm-top">
   <a class="brand" href="./"><img src="icon.svg" alt=""><b>TAESTEP</b></a>
+  <label class="hm-search"><svg class="hi" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="교안 제목 · 폴더 검색" autocomplete="off"><kbd>/</kbd></label>
   <span class="sp"></span>
-  <button id="btAdmin" class="btn ghost" hidden>관리자</button>
-  <button id="btGh" class="btn ghost" data-admin>GitHub 연결</button>
-  <button id="btInstall" class="btn ghost" hidden>앱으로 설치</button>
-  <button id="btNew" class="btn pri" data-admin>+ 새 교안</button>
+  <button id="btInstall" class="btn ghost hm-pill"><svg class="hi" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg><span>앱 설치</span></button>
+  <button id="btGh" class="btn ghost hm-pill" data-admin>GitHub 연결</button>
+  <button id="btAdmin" class="btn ghost hm-pill" hidden>관리자</button>
+  <button id="btNew" class="btn pri" data-admin><svg class="hi" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>새 교안</span></button>
 </header>
-<main class="home-main">
-  <section class="hero">
-    <p class="eyebrow">STEP BY STEP</p>
-    <h1>한 장씩, 한 계단씩.<br>내용만 넣으면 <em>완성된 교안</em>이 됩니다.</h1>
-    <p class="sub">장 유형 14가지 · 움직이는 전면 배경 · 차례로 등장하는 모션 · 발표자 화면 · PDF 출력</p>
-  </section>
-  <section>
-    <div class="sec-head"><h2>내 교안</h2><span id="count" class="muted"></span></div>
+<div class="hm-wrap">
+  <aside class="hm-side">
+    <div id="folders" class="hm-nav"></div>
+    <button id="btFolders" class="hm-row" data-admin><svg class="hi" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>폴더 잠금</span></button>
+    <div class="hm-foot"><a href="device.html">이 기기 점검</a> · <a href="#" id="lnInstall">앱 설치 안내</a></div>
+  </aside>
+  <main class="hm-main">
+    <div class="hm-head"><h1 id="viewTitle">전체 교안</h1><span id="count" class="muted"></span><span class="sp"></span>
+      <select id="sort" class="hm-sel" aria-label="정렬"><option value="new">최근 수정순</option><option value="name">이름순</option><option value="big">장 수 많은 순</option></select>
+      <span class="hm-seg" role="group" aria-label="보기"><button id="vCard" title="카드 보기"><svg class="hi" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button id="vTable" title="표 보기"><svg class="hi" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></span></div>
     <div id="accNote" class="acc-note" hidden></div>
-    <div id="folders" class="chips" hidden></div>
+    <div id="offNote" class="acc-note plain" hidden></div>
+    <div id="recent" hidden></div>
     <div id="decks" class="deck-grid"><p class="muted">불러오는 중…</p></div>
-  </section>
-  <p class="foot-link">휴대폰 · 태블릿에서 처음 쓸 때: <a href="device.html">이 기기에서 잘 되는지 점검하기</a></p>
-</main>
+  </main>
+</div>
 <div id="modal" class="modal" hidden></div>
 <div id="toast" class="toast" hidden></div>
 <script src="ts/icons.js"></script><script src="ts/engine.js"></script><script src="ts/store.js"></script><script src="ts/access.js"></script><script src="ts/export.js"></script><script src="ts/home.js"></script>
