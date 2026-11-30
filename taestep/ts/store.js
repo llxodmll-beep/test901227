@@ -32,7 +32,7 @@ const TSStore = (() => {
 
   /* ---------- 읽기 ---------- */
   async function index() { try { const r = await fetch(bust('decks/index.json'), { cache: 'no-store' }); if (r.ok) return await r.json(); } catch (e) { } return { items: [] }; }
-  const meta = d => ({ id: d.id, title: d.title || d.id, subtitle: d.subtitle || '', audience: d.audience || '', minutes: d.minutes || 0, slides: (d.slides || []).length, theme: d.theme || 'midnight', modified: d.modified || '' });
+  const meta = d => ({ id: d.id, title: d.title || d.id, subtitle: d.subtitle || '', audience: d.audience || '', minutes: d.minutes || 0, slides: (d.slides || []).length, theme: d.theme || 'midnight', modified: d.modified || '', folder: d.folder || '' });
   const pending = (d, r) => !!d && !d._synced && (!r || (d.modified || '') > (r.modified || '')); // 저장 안 한 변경이 있는 작업본
   async function list() {
     const [ix, drafts] = await Promise.all([index(), draftAll()]);

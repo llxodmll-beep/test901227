@@ -18,7 +18,8 @@
    "minutes": 0,
    "slides": 24,
    "theme": "paper",
-   "modified": "2026-11-29T22:55:46.736Z"
+   "modified": "2026-11-30T01:23:32.290Z",
+   "folder": "작업"
   },
   {
    "id": "2027년도 현장지휘관 자격인증제 운영계획(설문 슬라이드 추가본)",
@@ -28,7 +29,8 @@
    "minutes": 0,
    "slides": 42,
    "theme": "paper",
-   "modified": "2026-11-29T22:56:10.653Z"
+   "modified": "2026-11-30T01:23:56.169Z",
+   "folder": ""
   },
   {
    "id": "AI 로 앱 만들기 20장",
@@ -38,7 +40,8 @@
    "minutes": 0,
    "slides": 20,
    "theme": "midnight",
-   "modified": "2026-11-29T22:56:27.217Z"
+   "modified": "2026-11-30T01:24:12.665Z",
+   "folder": "AI"
   },
   {
    "id": "Follow Me",
@@ -48,7 +51,8 @@
    "minutes": 0,
    "slides": 24,
    "theme": "midnight",
-   "modified": "2026-11-29T22:56:37.946Z"
+   "modified": "2026-11-30T01:24:23.274Z",
+   "folder": ""
   },
   {
    "id": "SACHIL 지휘역량강화 플랫폼",
@@ -58,187 +62,8 @@
    "minutes": 0,
    "slides": 34,
    "theme": "midnight",
-   "modified": "2026-11-29T22:56:52.736Z"
-  },
-  {
-   "id": "소방 교육 훈련",
-   "title": "소방 교육 훈련",
-   "subtitle": "DPV 에서 옮김",
-   "audience": "",
-   "minutes": 0,
-   "slides": 35,
-   "theme": "paper",
-   "modified": "2026-11-29T22:58:02.090Z"
-  },
-  {
-   "id": "소방 교육 훈련 개선판",
-   "title": "소방 교육 훈련 (개선판)",
-   "subtitle": "DPV 에서 옮김",
-   "audience": "",
-   "minutes": 0,
-   "slides": 46,
-   "theme": "midnight",
-   "modified": "2026-11-29T22:58:24.485Z"
-  },
-  {
-   "id": "소방 교육 훈련 디자인 개선판",
-   "title": "소방 교육 훈련 (디자인 개선판)",
-   "subtitle": "DPV 에서 옮김",
-   "audience": "",
-   "minutes": 0,
-   "slides": 55,
-   "theme": "midnight",
-   "modified": "2026-11-29T22:58:51.636Z"
-  },
-  {
-   "id": "소방 용수",
-   "title": "소방 용수",
-   "subtitle": "DPV 에서 옮김",
-   "audience": "",
-   "minutes": 0,
-   "slides": 33,
-   "theme": "midnight",
-   "modified": "2026-11-29T22:59:22.553Z"
-  },
-  {
-   "id": "소방 용수 사본",
-   "title": "소방 용수 사본",
-   "subtitle": "DPV 에서 옮김",
-   "audience": "",
-   "minutes": 0,
-   "slides": 37,
-   "theme": "midnight",
-   "modified": "2026-11-29T22:59:47.596Z"
-  },
-  {
-   "id": "소방 용수의 이해",
-   "title": "소방 용수의 이해",
-   "subtitle": "DPV 에서 옮김",
-   "audience": "",
-   "minutes": 0,
-   "slides": 41,
-   "theme": "midnight",
-   "modified": "2026-11-29T23:00:18.910Z"
-  },
-  {
-   "id": "소방 용수의 이해 사본",
-   "title": "소방 용수의 이해 사본",
-   "subtitle": "DPV 에서 옮김",
-   "audience": "",
-   "minutes": 0,
-   "slides": 60,
-   "theme": "midnight",
-   "modified": "2026-11-29T23:01:01.614Z"
-  },
-  {
-   "id": "소방안전관리자 2급 - 소방계획수립",
-   "title": "소방안전관리자 2급 - 소방계획수립 (문제은행 100)",
-   "subtitle": "DPV 에서 옮김",
-   "audience": "",
-   "minutes": 0,
-   "slides": 118,
-   "theme": "midnight",
-   "modified": "2026-11-29T23:01:48.595Z"
-  },
-  {
-   "id": "소방안전관리자 2급 - 소방계획수립 (교재 6편 구성)",
-   "title": "소방안전관리자 2급 - 소방계획수립 (문제은행 100)",
-   "subtitle": "DPV 에서 옮김",
-   "audience": "",
-   "minutes": 0,
-   "slides": 115,
-   "theme": "midnight",
-   "modified": "2026-11-29T23:02:41.842Z"
-  },
-  {
-   "id": "심폐소생술 · AED 실습 60분 (소방안전관리자)",
-   "title": "심폐소생술 · AED 실습 60분 (소방안전관리자)",
-   "subtitle": "DPV 에서 옮김",
-   "audience": "",
-   "minutes": 0,
-   "slides": 45,
-   "theme": "midnight",
-   "modified": "2026-11-29T23:03:25.983Z"
-  },
-  {
-   "id": "심폐소생술_AED_60분_교안소방안전관리자",
-   "title": "심폐소생술_AED_60분_교안소방안전관리자",
-   "subtitle": "DPV 에서 옮김",
-   "audience": "",
-   "minutes": 0,
-   "slides": 27,
-   "theme": "paper",
-   "modified": "2026-11-29T23:03:47.816Z"
-  },
-  {
-   "id": "옥내소화전 방수압력과 소화수원 논문 목차판",
-   "title": "옥내소화전 방수압력과 소화수원 (논문 목차판)",
-   "subtitle": "DPV 에서 옮김",
-   "audience": "",
-   "minutes": 0,
-   "slides": 25,
-   "theme": "midnight",
-   "modified": "2026-11-29T23:04:05.493Z"
-  },
-  {
-   "id": "옥내외소화전설비",
-   "title": "옥내외소화전설비",
-   "subtitle": "DPV 에서 옮김",
-   "audience": "",
-   "minutes": 0,
-   "slides": 23,
-   "theme": "midnight",
-   "modified": "2026-11-29T23:04:22.959Z"
-  },
-  {
-   "id": "응급약물 · 정맥로 확보 (신임소방공무원)",
-   "title": "응급약물 · 정맥로 확보 (신임소방공무원)",
-   "subtitle": "DPV 에서 옮김",
-   "audience": "",
-   "minutes": 0,
-   "slides": 52,
-   "theme": "midnight",
-   "modified": "2026-11-29T23:04:40.061Z"
-  },
-  {
-   "id": "최근 10년 화재 통계 2016-2025",
-   "title": "최근 10년 화재 통계 (2016–2025)",
-   "subtitle": "DPV 에서 옮김",
-   "audience": "",
-   "minutes": 0,
-   "slides": 29,
-   "theme": "midnight",
-   "modified": "2026-11-29T23:05:22.712Z"
-  },
-  {
-   "id": "클로드코드 × GPT PT 만들기",
-   "title": "[ 클로드코드 × GPT ] PT 만들기",
-   "subtitle": "DPV 에서 옮김",
-   "audience": "",
-   "minutes": 0,
-   "slides": 20,
-   "theme": "paper",
-   "modified": "2026-11-29T23:05:34.990Z"
-  },
-  {
-   "id": "현장지휘관의 두 번째 눈 드론 활용 전략",
-   "title": "현장지휘관의 두 번째 눈, 드론 활용 전략",
-   "subtitle": "DPV 에서 옮김",
-   "audience": "",
-   "minutes": 0,
-   "slides": 64,
-   "theme": "midnight",
-   "modified": "2026-11-29T23:05:54.553Z"
-  },
-  {
-   "id": "We need PT Tool now",
-   "title": "We need PT Tool now",
-   "subtitle": "DPV 에서 옮김",
-   "audience": "",
-   "minutes": 0,
-   "slides": 20,
-   "theme": "midnight",
-   "modified": "2026-11-29T23:06:51.138Z"
+   "modified": "2026-11-30T01:24:38.105Z",
+   "folder": "AI"
   },
   {
    "id": "교안 작업장 만들기",
@@ -248,7 +73,206 @@
    "minutes": 0,
    "slides": 47,
    "theme": "midnight",
-   "modified": "2026-11-29T23:07:40.705Z"
+   "modified": "2026-11-30T01:25:13.810Z",
+   "folder": "작업"
+  },
+  {
+   "id": "소방 교육 훈련",
+   "title": "소방 교육 훈련",
+   "subtitle": "DPV 에서 옮김",
+   "audience": "",
+   "minutes": 0,
+   "slides": 35,
+   "theme": "paper",
+   "modified": "2026-11-30T01:25:36.986Z",
+   "folder": "작업"
+  },
+  {
+   "id": "소방 교육 훈련 개선판",
+   "title": "소방 교육 훈련 (개선판)",
+   "subtitle": "DPV 에서 옮김",
+   "audience": "",
+   "minutes": 0,
+   "slides": 46,
+   "theme": "midnight",
+   "modified": "2026-11-30T01:25:58.756Z",
+   "folder": "작업"
+  },
+  {
+   "id": "소방 교육 훈련 디자인 개선판",
+   "title": "소방 교육 훈련 (디자인 개선판)",
+   "subtitle": "DPV 에서 옮김",
+   "audience": "",
+   "minutes": 0,
+   "slides": 55,
+   "theme": "midnight",
+   "modified": "2026-11-30T01:26:25.084Z",
+   "folder": ""
+  },
+  {
+   "id": "소방 용수",
+   "title": "소방 용수",
+   "subtitle": "DPV 에서 옮김",
+   "audience": "",
+   "minutes": 0,
+   "slides": 33,
+   "theme": "midnight",
+   "modified": "2026-11-30T01:26:55.858Z",
+   "folder": "작업"
+  },
+  {
+   "id": "소방 용수 사본",
+   "title": "소방 용수 사본",
+   "subtitle": "DPV 에서 옮김",
+   "audience": "",
+   "minutes": 0,
+   "slides": 37,
+   "theme": "midnight",
+   "modified": "2026-11-30T01:27:20.765Z",
+   "folder": ""
+  },
+  {
+   "id": "소방 용수의 이해",
+   "title": "소방 용수의 이해",
+   "subtitle": "DPV 에서 옮김",
+   "audience": "",
+   "minutes": 0,
+   "slides": 41,
+   "theme": "midnight",
+   "modified": "2026-11-30T01:27:52.172Z",
+   "folder": "작업"
+  },
+  {
+   "id": "소방 용수의 이해 사본",
+   "title": "소방 용수의 이해 사본",
+   "subtitle": "DPV 에서 옮김",
+   "audience": "",
+   "minutes": 0,
+   "slides": 60,
+   "theme": "midnight",
+   "modified": "2026-11-30T01:28:34.486Z",
+   "folder": "작업"
+  },
+  {
+   "id": "소방안전관리자 2급 - 소방계획수립",
+   "title": "소방안전관리자 2급 - 소방계획수립 (문제은행 100)",
+   "subtitle": "DPV 에서 옮김",
+   "audience": "",
+   "minutes": 0,
+   "slides": 118,
+   "theme": "midnight",
+   "modified": "2026-11-30T01:29:20.291Z",
+   "folder": ""
+  },
+  {
+   "id": "소방안전관리자 2급 - 소방계획수립 (교재 6편 구성)",
+   "title": "소방안전관리자 2급 - 소방계획수립 (문제은행 100)",
+   "subtitle": "DPV 에서 옮김",
+   "audience": "",
+   "minutes": 0,
+   "slides": 115,
+   "theme": "midnight",
+   "modified": "2026-11-30T01:30:13.006Z",
+   "folder": "작업"
+  },
+  {
+   "id": "심폐소생술 · AED 실습 60분 (소방안전관리자)",
+   "title": "심폐소생술 · AED 실습 60분 (소방안전관리자)",
+   "subtitle": "DPV 에서 옮김",
+   "audience": "",
+   "minutes": 0,
+   "slides": 45,
+   "theme": "midnight",
+   "modified": "2026-11-30T01:30:55.809Z",
+   "folder": ""
+  },
+  {
+   "id": "심폐소생술_AED_60분_교안소방안전관리자",
+   "title": "심폐소생술_AED_60분_교안소방안전관리자",
+   "subtitle": "DPV 에서 옮김",
+   "audience": "",
+   "minutes": 0,
+   "slides": 27,
+   "theme": "paper",
+   "modified": "2026-11-30T01:31:16.933Z",
+   "folder": ""
+  },
+  {
+   "id": "옥내소화전 방수압력과 소화수원 논문 목차판",
+   "title": "옥내소화전 방수압력과 소화수원 (논문 목차판)",
+   "subtitle": "DPV 에서 옮김",
+   "audience": "",
+   "minutes": 0,
+   "slides": 25,
+   "theme": "midnight",
+   "modified": "2026-11-30T01:31:34.092Z",
+   "folder": "작업"
+  },
+  {
+   "id": "옥내외소화전설비",
+   "title": "옥내외소화전설비",
+   "subtitle": "DPV 에서 옮김",
+   "audience": "",
+   "minutes": 0,
+   "slides": 23,
+   "theme": "midnight",
+   "modified": "2026-11-30T01:31:50.292Z",
+   "folder": ""
+  },
+  {
+   "id": "최근 10년 화재 통계 2016-2025",
+   "title": "최근 10년 화재 통계 (2016–2025)",
+   "subtitle": "DPV 에서 옮김",
+   "audience": "",
+   "minutes": 0,
+   "slides": 29,
+   "theme": "midnight",
+   "modified": "2026-11-30T01:32:47.311Z",
+   "folder": ""
+  },
+  {
+   "id": "클로드코드 × GPT PT 만들기",
+   "title": "[ 클로드코드 × GPT ] PT 만들기",
+   "subtitle": "DPV 에서 옮김",
+   "audience": "",
+   "minutes": 0,
+   "slides": 20,
+   "theme": "paper",
+   "modified": "2026-11-30T01:32:59.099Z",
+   "folder": ""
+  },
+  {
+   "id": "현장지휘관의 두 번째 눈 드론 활용 전략",
+   "title": "현장지휘관의 두 번째 눈, 드론 활용 전략",
+   "subtitle": "DPV 에서 옮김",
+   "audience": "",
+   "minutes": 0,
+   "slides": 64,
+   "theme": "midnight",
+   "modified": "2026-11-30T01:33:17.850Z",
+   "folder": ""
+  },
+  {
+   "id": "We need PT Tool now",
+   "title": "We need PT Tool now",
+   "subtitle": "DPV 에서 옮김",
+   "audience": "",
+   "minutes": 0,
+   "slides": 20,
+   "theme": "midnight",
+   "modified": "2026-11-30T01:34:41.120Z",
+   "folder": "AI"
+  },
+  {
+   "id": "응급약물 · 정맥로 확보 (신임소방공무원)",
+   "title": "응급약물 · 정맥로 확보 (신임소방공무원)",
+   "subtitle": "DPV 에서 옮김",
+   "audience": "",
+   "minutes": 0,
+   "slides": 52,
+   "theme": "midnight",
+   "modified": "2026-11-30T01:35:01.164Z",
+   "folder": "응급처치"
   }
  ]
 }

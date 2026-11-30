@@ -36,6 +36,8 @@ const TSI = (() => {
     const svg = el.namespaceURI === 'http://www.w3.org/2000/svg'; const tag = svg ? el.localName : el.tagName.toLowerCase(); let attrs = '';
     for (const a of el.attributes) { if (SKIP_ATTR.test(a.name) && !(svg && a.name === 'id')) continue; let v = a.value; if ((a.name === 'src' || a.name === 'href' || a.name === 'xlink:href') && tag !== 'a') v = fixSrc(v); attrs += ` ${a.name}="${v.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"`; }
     if (el.classList.contains('el-text-inner') || tag === 'td' || tag === 'th') attrs += ' data-edit="1"';
+    /* 차트가 자라나는 움직임: 어떤 조각인지와 늦춤을 적어 둔다 (TAESTEP 이 발표 때 같은 움직임을 건다) */
+    if (svg) { const ca = ['cbar-h', 'cbar', 'cline', 'cslice', 'carea', 'cdot', 'cval'].find(c => el.classList.contains(c)); if (ca) { attrs += ` data-ca="${{ 'cbar-h': 'x', cbar: 'y', cline: 'draw', cslice: 'pop' }[ca] || 'fade'}"`; const dl = parseFloat(getComputedStyle(el).animationDelay) || 0; if (dl) attrs += ` data-cd="${dl}"`; } }
     if (tag === 'li') { const mk = getComputedStyle(el, '::marker'); if (mk.color && mk.color !== getComputedStyle(el).color) st.push('--mk:' + mk.color); if (mk.fontWeight && mk.fontWeight !== getComputedStyle(el).fontWeight) st.push('--mkw:' + mk.fontWeight);
       const c = mk.content; if (c && c !== 'normal' && c !== 'none' && /^["']/.test(c)) { attrs += ` data-mk="${c.slice(1, -1).replace(/"/g, '&quot;')}"`; const r = parseFloat(mk.fontSize) / parseFloat(getComputedStyle(el).fontSize); if (r && Math.abs(r - 1) > .02) st.push('--mks:' + Math.round(r * 100) / 100 + 'em'); } }
     const pseudo = which => { const cs = getComputedStyle(el, which); const c = cs.content; if (!c || c === 'none' || c === 'normal') return ''; const txt = /^["']/.test(c) ? c.slice(1, -1).replace(/\\a/gi, '\n').replace(/[&<>]/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[x])) : '';
@@ -71,7 +73,10 @@ const TSI = (() => {
         out.els.push(Object.assign(b, { type: 'image', src: fixSrc(API.resolveSrc(e.src)), fit: e.fit === 'cover' ? 'cover' : e.fit === 'fill' ? 'fill' : 'contain', px: e.cropX == null ? 50 : e.cropX, py: e.cropY == null ? 50 : e.cropY, zoom: e.zoom || 1, mask: e.mask ? MASK[e.mask] : e.radius ? 'round' : 'none', radius: +e.radius || 0 },
           e.border ? { stroke: themeColor(e.borderColor || '#ffffff', deckTheme(deck)), sw: +e.border } : {}, e.shadow ? { shadow: true } : {}, fx.b != null && fx.b !== 100 ? { br: fx.b } : {}, fx.c != null && fx.c !== 100 ? { ct: fx.c } : {}, fx.s != null && fx.s !== 100 ? { sat: fx.s } : {}, fx.sepia ? { sepia: fx.sepia } : {}, fx.blur ? { blur: fx.blur } : {}, e.flip ? { flip: true } : {}, e.flipV ? { flipV: true } : {})); return; }
       if (e.type === 'embed') { out.els.push(Object.assign(b, { type: 'embed', url: /^https?:/i.test(e.url || '') ? e.url : fixSrc(e.url || ''), radius: +e.radius || 0 }, e.poster && e.posterOf === e.url ? { poster: fixSrc(API.resolveSrc(e.poster)) } : {}, e.start ? { start: +e.start } : {}, e.end ? { end: +e.end } : {}, e.autoplay ? { autoplay: true } : {}, e.muted ? { muted: true } : {}, e.loop ? { loop: true } : {}, e.shadow ? { shadow: true } : {})); return; }
-      out.els.push(Object.assign(b, { type: 'dpv', kind: e.type, bw: b.w, bh: b.h, html: freeze(n, null, { w: b.w, h: b.h }) }));
+      let fz = freeze(n, null, { w: b.w, h: b.h });
+      /* 목록을 한 줄씩(listSteps): 맨 위 항목마다 나오는 클릭 번호를 적는다 */
+      if (e.type === 'text' && e.listSteps) { const t = document.createElement('template'); t.innerHTML = fz; const base = st > 0 ? st : 1; [...t.content.querySelectorAll('li')].filter(li => !li.parentElement.closest('li')).forEach((li, k) => li.setAttribute('data-step', base + k)); fz = t.innerHTML; }
+      out.els.push(Object.assign(b, { type: 'dpv', kind: e.type, bw: b.w, bh: b.h, html: fz }));
     });
     const ft = node.querySelector(':scope > .slide-footer'); if (ft) { const num = ft.querySelector('.ft-num'); const f = deck.footer || {}; if (num && f.num) num.textContent = '⟦n⟧' + (f.total ? ' / ⟦N⟧' : ''); out.els.push(raw(ft, 'footer', { lock: true, pg: true })); }
     return out;

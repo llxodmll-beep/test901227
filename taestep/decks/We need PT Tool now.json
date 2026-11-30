@@ -7,7 +7,7 @@
  "transition": "fade",
  "from": "dpv",
  "created": "2026-11-09T09:00:00.000Z",
- "modified": "2026-11-29T23:06:51.138Z",
+ "modified": "2026-11-30T01:34:41.120Z",
  "slides": [
   {
    "id": "pwcover",
@@ -16,7 +16,7 @@
    "notes": "(1분) PT 는 여기서 발표(Presentation)입니다. 오늘은 발표 도구를 말로 만들고, 실제로 고쳐 온 기록을 보고, 그 도구로 교안을 만들어 연구된 원칙으로 다듬습니다. 오른쪽은 실제 편집 화면입니다.",
    "els": [
     {
-     "id": "i01ehgzml",
+     "id": "ujc7ml3ya",
      "type": "dpv",
      "kind": "decor",
      "x": 36,
@@ -167,7 +167,7 @@
    "notes": "(2분) 문제 → 가능성 → 증거 순서로 엽니다(Duarte 의 지금↔가능, Minto 의 SCQA). 제목 “We need PT Tool now”의 근거가 이 장입니다. 리모컨 두 번: 오른쪽 “가능”, 아래 증거.",
    "els": [
     {
-     "id": "6zd00yzq8",
+     "id": "moh7nu4ch",
      "type": "dpv",
      "kind": "decor",
      "x": 36,
@@ -343,7 +343,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1680px;height:40px;color:rgb(107, 100, 88);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.5;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">참고 · Duarte, <i style=\"font-style:italic;box-sizing:border-box\">Resonate</i> — 지금(what is) ↔ 가능(what could be) · Minto, SCQA 도입</div></div>"
     },
     {
-     "id": "6dopiszr2",
+     "id": "b6e4x84ct",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -371,7 +371,7 @@
    "notes": "(1분) 1·2부는 도구를 만드는 사람, 3·4부는 그 도구로 교안을 만드는 사람의 관점입니다. 오른쪽 위 표시줄이 지금 위치입니다.",
    "els": [
     {
-     "id": "vqchfl04a",
+     "id": "pio1af4g2",
      "type": "dpv",
      "kind": "decor",
      "x": 36,
@@ -610,7 +610,7 @@
    "notes": "(2분) 세 화면은 지금 이 강의에서 쓰는 실제 화면입니다. 모든 요소가 1920×1080 좌표를 가지므로 PC·프로젝터·휴대폰에서 배치가 같습니다.",
    "els": [
     {
-     "id": "k140ha0bk",
+     "id": "1hvpmz4mz",
      "type": "dpv",
      "kind": "decor",
      "x": 36,
@@ -930,7 +930,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1592px;height:190px;color:rgb(243, 238, 226);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:32px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.55;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:32px;box-sizing:border-box\"><ul style=\"margin-top:0px;margin-bottom:0px;padding-left:38.4px;box-sizing:border-box\"><li style=\"margin-top:3.84px;margin-bottom:3.84px;padding-left:4.8px;box-sizing:border-box;--mk:rgb(180, 83, 9)\">파일이라 저장 = 기록(커밋) → <b style=\"color:rgb(245, 182, 106);font-weight:800;box-sizing:border-box\">업데이트 내역이 저절로 쌓인다</b> (2부)</li><li style=\"margin-top:3.84px;margin-bottom:3.84px;padding-left:4.8px;box-sizing:border-box;--mk:rgb(180, 83, 9)\">파일이라 AI 가 교안을 <b style=\"color:rgb(245, 182, 106);font-weight:800;box-sizing:border-box\">직접 쓸 수 있다</b> (3부)</li></ul></div></div>"
     },
     {
-     "id": "wbqvev0c2",
+     "id": "4ourey4na",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -958,7 +958,7 @@
    "notes": "(5분) 실습. “프로그래밍을 모른다”를 넣으면 설명 수준이 맞춰지고, [이번 범위]가 욕심을 자릅니다. [색]의 테마 색 참조 덕분에 4부에서 디자인을 한 번에 고칠 수 있습니다 — 실제로 이 교안의 색은 편집기에서 테마를 “종이 노트”로 바꾸는 것만으로 전체가 바뀌었습니다.",
    "els": [
     {
-     "id": "9ptp8e0il",
+     "id": "fqr2jn4ud",
      "type": "dpv",
      "kind": "decor",
      "x": 36,
@@ -1170,7 +1170,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:396px;height:236px;color:rgb(51, 48, 42);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:27px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.45;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:27px;box-sizing:border-box\"><ul style=\"margin-top:0px;margin-bottom:0px;padding-left:37.8px;box-sizing:border-box\"><li data-mk=\"✔  \" style=\"margin-top:3.24px;margin-bottom:3.24px;padding-left:4.05px;box-sizing:border-box;--mk:rgb(180, 83, 9)\">끌기 · 크기 조절</li><li data-mk=\"✔  \" style=\"margin-top:3.24px;margin-bottom:3.24px;padding-left:4.05px;box-sizing:border-box;--mk:rgb(180, 83, 9)\">Ctrl+V 이미지</li><li data-mk=\"✔  \" style=\"margin-top:3.24px;margin-bottom:3.24px;padding-left:4.05px;box-sizing:border-box;--mk:rgb(180, 83, 9)\">Ctrl+Z 되돌리기</li></ul></div></div>"
     },
     {
-     "id": "9w46v10is",
+     "id": "gajoy64ul",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -1198,7 +1198,7 @@
    "notes": "(5분) 리모컨은 결국 키보드 키 몇 개입니다. 키를 모르면 “누른 키 이름을 화면에 보여 주는 시험 모드”를 요청합니다. 배포하면 강의장 PC 에 설치할 것이 없습니다.",
    "els": [
     {
-     "id": "n7npp60ml",
+     "id": "kd8m094y9",
      "type": "dpv",
      "kind": "decor",
      "x": 36,
@@ -1410,7 +1410,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:396px;height:236px;color:rgb(51, 48, 42);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:27px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.45;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:27px;box-sizing:border-box\"><ul style=\"margin-top:0px;margin-bottom:0px;padding-left:37.8px;box-sizing:border-box\"><li data-mk=\"✔  \" style=\"margin-top:3.24px;margin-bottom:3.24px;padding-left:4.05px;box-sizing:border-box;--mk:rgb(180, 83, 9)\">공개 주소 열림</li><li data-mk=\"✔  \" style=\"margin-top:3.24px;margin-bottom:3.24px;padding-left:4.05px;box-sizing:border-box;--mk:rgb(180, 83, 9)\">휴대폰에서도 발표</li><li data-mk=\"✔  \" style=\"margin-top:3.24px;margin-bottom:3.24px;padding-left:4.05px;box-sizing:border-box;--mk:rgb(180, 83, 9)\">토큰이 코드에 없음</li></ul></div></div>"
     },
     {
-     "id": "sjb9ti0mt",
+     "id": "7wssct4yi",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -1438,7 +1438,7 @@
    "notes": "(2분) 강조색은 첫날 막대 하나뿐입니다(신호 원리). 첫날 이후의 34건, 그리고 기능보다 많은 23건의 “고치고 다듬기”가 이 도구가 자란 방식입니다. 11/02~03 은 커밋이 없습니다.",
    "els": [
     {
-     "id": "68n1xa1mv",
+     "id": "q1bgq25xv",
      "type": "dpv",
      "kind": "decor",
      "x": 36,
@@ -1553,7 +1553,7 @@
      "kind": "chart",
      "bw": 1000,
      "bh": 560,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:1000px;height:560px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"1000\" height=\"560\" viewBox=\"0 0 1000 560\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif\" font-size=\"28\" style=\"font-size:28px;display:block;width:1000px;height:560px;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><text x=\"80.6\" y=\"510.2\" text-anchor=\"end\" fill=\"#8a8377\" font-size=\"23.8\" style=\"font-size:23.8px;white-space:nowrap;fill:rgb(138, 131, 119);text-anchor:end;box-sizing:border-box\">0</text><text x=\"80.6\" y=\"418.9\" text-anchor=\"end\" fill=\"#8a8377\" font-size=\"23.8\" style=\"font-size:23.8px;white-space:nowrap;fill:rgb(138, 131, 119);text-anchor:end;box-sizing:border-box\">2.5</text><text x=\"80.6\" y=\"327.6\" text-anchor=\"end\" fill=\"#8a8377\" font-size=\"23.8\" style=\"font-size:23.8px;white-space:nowrap;fill:rgb(138, 131, 119);text-anchor:end;box-sizing:border-box\">5</text><text x=\"80.6\" y=\"236.3\" text-anchor=\"end\" fill=\"#8a8377\" font-size=\"23.8\" style=\"font-size:23.8px;white-space:nowrap;fill:rgb(138, 131, 119);text-anchor:end;box-sizing:border-box\">7.5</text><text x=\"80.6\" y=\"145.0\" text-anchor=\"end\" fill=\"#8a8377\" font-size=\"23.8\" style=\"font-size:23.8px;white-space:nowrap;fill:rgb(138, 131, 119);text-anchor:end;box-sizing:border-box\">10</text><text x=\"80.6\" y=\"53.8\" text-anchor=\"end\" fill=\"#8a8377\" font-size=\"23.8\" style=\"font-size:23.8px;white-space:nowrap;fill:rgb(138, 131, 119);text-anchor:end;box-sizing:border-box\">12.5</text><line x1=\"91.84\" y1=\"501.20000000000005\" x2=\"983.2\" y2=\"501.20000000000005\" stroke=\"#8a8377\" stroke-width=\"3\" style=\"stroke:rgb(138, 131, 119);stroke-width:3px;box-sizing:border-box\"/><text x=\"155.5\" y=\"540.4\" text-anchor=\"middle\" fill=\"#33302a\" style=\"white-space:nowrap;fill:rgb(51, 48, 42);text-anchor:middle;box-sizing:border-box\">10/31</text><text x=\"282.8\" y=\"540.4\" text-anchor=\"middle\" fill=\"#33302a\" style=\"white-space:nowrap;fill:rgb(51, 48, 42);text-anchor:middle;box-sizing:border-box\">11/01</text><text x=\"410.2\" y=\"540.4\" text-anchor=\"middle\" fill=\"#33302a\" style=\"white-space:nowrap;fill:rgb(51, 48, 42);text-anchor:middle;box-sizing:border-box\">11/04</text><text x=\"537.5\" y=\"540.4\" text-anchor=\"middle\" fill=\"#33302a\" style=\"white-space:nowrap;fill:rgb(51, 48, 42);text-anchor:middle;box-sizing:border-box\">11/05</text><text x=\"664.9\" y=\"540.4\" text-anchor=\"middle\" fill=\"#33302a\" style=\"white-space:nowrap;fill:rgb(51, 48, 42);text-anchor:middle;box-sizing:border-box\">11/06</text><text x=\"792.2\" y=\"540.4\" text-anchor=\"middle\" fill=\"#33302a\" style=\"white-space:nowrap;fill:rgb(51, 48, 42);text-anchor:middle;box-sizing:border-box\">11/07</text><text x=\"919.5\" y=\"540.4\" text-anchor=\"middle\" fill=\"#33302a\" style=\"white-space:nowrap;fill:rgb(51, 48, 42);text-anchor:middle;box-sizing:border-box\">11/08</text><rect x=\"109.7\" y=\"318.6\" width=\"84.3\" height=\"182.6\" rx=\"10\" fill=\"#b45309\" style=\"fill:rgb(180, 83, 9);width:84.3px;height:182.6px;box-sizing:border-box;transform:scale(1, 1);transform-origin:50% 100%\"/><text x=\"151.8\" y=\"307.4\" text-anchor=\"middle\" fill=\"#33302a\" font-weight=\"700\" font-size=\"23.8\" style=\"font-size:23.8px;font-weight:700;white-space:nowrap;fill:rgb(51, 48, 42);text-anchor:middle;box-sizing:border-box\">5</text><rect x=\"237.0\" y=\"245.6\" width=\"84.3\" height=\"255.6\" rx=\"10\" fill=\"#CFC8B8\" style=\"fill:rgb(207, 200, 184);width:84.3px;height:255.6px;box-sizing:border-box;transform:scale(1, 1);transform-origin:50% 100%\"/><text x=\"279.2\" y=\"234.4\" text-anchor=\"middle\" fill=\"#33302a\" font-weight=\"700\" font-size=\"23.8\" style=\"font-size:23.8px;font-weight:700;white-space:nowrap;fill:rgb(51, 48, 42);text-anchor:middle;box-sizing:border-box\">7</text><rect x=\"364.3\" y=\"464.7\" width=\"84.3\" height=\"36.5\" rx=\"10\" fill=\"#CFC8B8\" style=\"fill:rgb(207, 200, 184);width:84.3px;height:36.5px;box-sizing:border-box;transform:scale(1, 1);transform-origin:50% 100%\"/><text x=\"406.5\" y=\"453.5\" text-anchor=\"middle\" fill=\"#33302a\" font-weight=\"700\" font-size=\"23.8\" style=\"font-size:23.8px;font-weight:700;white-space:nowrap;fill:rgb(51, 48, 42);text-anchor:middle;box-sizing:border-box\">1</text><rect x=\"491.7\" y=\"282.1\" width=\"84.3\" height=\"219.1\" rx=\"10\" fill=\"#CFC8B8\" style=\"fill:rgb(207, 200, 184);width:84.3px;height:219.1px;box-sizing:border-box;transform:scale(1, 1);transform-origin:50% 100%\"/><text x=\"533.9\" y=\"270.9\" text-anchor=\"middle\" fill=\"#33302a\" font-weight=\"700\" font-size=\"23.8\" style=\"font-size:23.8px;font-weight:700;white-space:nowrap;fill:rgb(51, 48, 42);text-anchor:middle;box-sizing:border-box\">6</text><rect x=\"619.0\" y=\"99.6\" width=\"84.3\" height=\"401.6\" rx=\"10\" fill=\"#CFC8B8\" style=\"fill:rgb(207, 200, 184);width:84.3px;height:401.6px;box-sizing:border-box;transform:scale(1, 1);transform-origin:50% 100%\"/><text x=\"661.2\" y=\"88.4\" text-anchor=\"middle\" fill=\"#33302a\" font-weight=\"700\" font-size=\"23.8\" style=\"font-size:23.8px;font-weight:700;white-space:nowrap;fill:rgb(51, 48, 42);text-anchor:middle;box-sizing:border-box\">11</text><rect x=\"746.4\" y=\"245.6\" width=\"84.3\" height=\"255.6\" rx=\"10\" fill=\"#CFC8B8\" style=\"fill:rgb(207, 200, 184);width:84.3px;height:255.6px;box-sizing:border-box;transform:scale(1, 1);transform-origin:50% 100%\"/><text x=\"788.5\" y=\"234.4\" text-anchor=\"middle\" fill=\"#33302a\" font-weight=\"700\" font-size=\"23.8\" style=\"font-size:23.8px;font-weight:700;white-space:nowrap;fill:rgb(51, 48, 42);text-anchor:middle;box-sizing:border-box\">7</text><rect x=\"873.7\" y=\"428.2\" width=\"84.3\" height=\"73.0\" rx=\"10\" fill=\"#CFC8B8\" style=\"fill:rgb(207, 200, 184);width:84.3px;height:73px;box-sizing:border-box;transform:scale(1, 1);transform-origin:50% 100%\"/><text x=\"915.9\" y=\"417.0\" text-anchor=\"middle\" fill=\"#33302a\" font-weight=\"700\" font-size=\"23.8\" style=\"font-size:23.8px;font-weight:700;white-space:nowrap;fill:rgb(51, 48, 42);text-anchor:middle;box-sizing:border-box\">2</text></svg></div>"
+     "html": "<div style=\"position:absolute;left:0;top:0;width:1000px;height:560px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"1000\" height=\"560\" viewBox=\"0 0 1000 560\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif\" font-size=\"28\" style=\"font-size:28px;display:block;width:1000px;height:560px;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><text x=\"80.6\" y=\"510.2\" text-anchor=\"end\" fill=\"#8a8377\" font-size=\"23.8\" style=\"font-size:23.8px;white-space:nowrap;fill:rgb(138, 131, 119);text-anchor:end;box-sizing:border-box\">0</text><text x=\"80.6\" y=\"418.9\" text-anchor=\"end\" fill=\"#8a8377\" font-size=\"23.8\" style=\"font-size:23.8px;white-space:nowrap;fill:rgb(138, 131, 119);text-anchor:end;box-sizing:border-box\">2.5</text><text x=\"80.6\" y=\"327.6\" text-anchor=\"end\" fill=\"#8a8377\" font-size=\"23.8\" style=\"font-size:23.8px;white-space:nowrap;fill:rgb(138, 131, 119);text-anchor:end;box-sizing:border-box\">5</text><text x=\"80.6\" y=\"236.3\" text-anchor=\"end\" fill=\"#8a8377\" font-size=\"23.8\" style=\"font-size:23.8px;white-space:nowrap;fill:rgb(138, 131, 119);text-anchor:end;box-sizing:border-box\">7.5</text><text x=\"80.6\" y=\"145.0\" text-anchor=\"end\" fill=\"#8a8377\" font-size=\"23.8\" style=\"font-size:23.8px;white-space:nowrap;fill:rgb(138, 131, 119);text-anchor:end;box-sizing:border-box\">10</text><text x=\"80.6\" y=\"53.8\" text-anchor=\"end\" fill=\"#8a8377\" font-size=\"23.8\" style=\"font-size:23.8px;white-space:nowrap;fill:rgb(138, 131, 119);text-anchor:end;box-sizing:border-box\">12.5</text><line x1=\"91.84\" y1=\"501.20000000000005\" x2=\"983.2\" y2=\"501.20000000000005\" stroke=\"#8a8377\" stroke-width=\"3\" style=\"stroke:rgb(138, 131, 119);stroke-width:3px;box-sizing:border-box\"/><text x=\"155.5\" y=\"540.4\" text-anchor=\"middle\" fill=\"#33302a\" style=\"white-space:nowrap;fill:rgb(51, 48, 42);text-anchor:middle;box-sizing:border-box\">10/31</text><text x=\"282.8\" y=\"540.4\" text-anchor=\"middle\" fill=\"#33302a\" style=\"white-space:nowrap;fill:rgb(51, 48, 42);text-anchor:middle;box-sizing:border-box\">11/01</text><text x=\"410.2\" y=\"540.4\" text-anchor=\"middle\" fill=\"#33302a\" style=\"white-space:nowrap;fill:rgb(51, 48, 42);text-anchor:middle;box-sizing:border-box\">11/04</text><text x=\"537.5\" y=\"540.4\" text-anchor=\"middle\" fill=\"#33302a\" style=\"white-space:nowrap;fill:rgb(51, 48, 42);text-anchor:middle;box-sizing:border-box\">11/05</text><text x=\"664.9\" y=\"540.4\" text-anchor=\"middle\" fill=\"#33302a\" style=\"white-space:nowrap;fill:rgb(51, 48, 42);text-anchor:middle;box-sizing:border-box\">11/06</text><text x=\"792.2\" y=\"540.4\" text-anchor=\"middle\" fill=\"#33302a\" style=\"white-space:nowrap;fill:rgb(51, 48, 42);text-anchor:middle;box-sizing:border-box\">11/07</text><text x=\"919.5\" y=\"540.4\" text-anchor=\"middle\" fill=\"#33302a\" style=\"white-space:nowrap;fill:rgb(51, 48, 42);text-anchor:middle;box-sizing:border-box\">11/08</text><rect x=\"109.7\" y=\"318.6\" width=\"84.3\" height=\"182.6\" rx=\"10\" fill=\"#b45309\" data-ca=\"y\" style=\"fill:rgb(180, 83, 9);width:84.3px;height:182.6px;box-sizing:border-box;transform:scale(1, 1);transform-origin:50% 100%\"/><text x=\"151.8\" y=\"307.4\" text-anchor=\"middle\" fill=\"#33302a\" font-weight=\"700\" font-size=\"23.8\" data-ca=\"fade\" data-cd=\"0.6\" style=\"font-size:23.8px;font-weight:700;white-space:nowrap;fill:rgb(51, 48, 42);text-anchor:middle;box-sizing:border-box\">5</text><rect x=\"237.0\" y=\"245.6\" width=\"84.3\" height=\"255.6\" rx=\"10\" fill=\"#CFC8B8\" data-ca=\"y\" data-cd=\"0.06\" style=\"fill:rgb(207, 200, 184);width:84.3px;height:255.6px;box-sizing:border-box;transform:scale(1, 1);transform-origin:50% 100%\"/><text x=\"279.2\" y=\"234.4\" text-anchor=\"middle\" fill=\"#33302a\" font-weight=\"700\" font-size=\"23.8\" data-ca=\"fade\" data-cd=\"0.6\" style=\"font-size:23.8px;font-weight:700;white-space:nowrap;fill:rgb(51, 48, 42);text-anchor:middle;box-sizing:border-box\">7</text><rect x=\"364.3\" y=\"464.7\" width=\"84.3\" height=\"36.5\" rx=\"10\" fill=\"#CFC8B8\" data-ca=\"y\" data-cd=\"0.12\" style=\"fill:rgb(207, 200, 184);width:84.3px;height:36.5px;box-sizing:border-box;transform:scale(1, 1);transform-origin:50% 100%\"/><text x=\"406.5\" y=\"453.5\" text-anchor=\"middle\" fill=\"#33302a\" font-weight=\"700\" font-size=\"23.8\" data-ca=\"fade\" data-cd=\"0.6\" style=\"font-size:23.8px;font-weight:700;white-space:nowrap;fill:rgb(51, 48, 42);text-anchor:middle;box-sizing:border-box\">1</text><rect x=\"491.7\" y=\"282.1\" width=\"84.3\" height=\"219.1\" rx=\"10\" fill=\"#CFC8B8\" data-ca=\"y\" data-cd=\"0.18\" style=\"fill:rgb(207, 200, 184);width:84.3px;height:219.1px;box-sizing:border-box;transform:scale(1, 1);transform-origin:50% 100%\"/><text x=\"533.9\" y=\"270.9\" text-anchor=\"middle\" fill=\"#33302a\" font-weight=\"700\" font-size=\"23.8\" data-ca=\"fade\" data-cd=\"0.6\" style=\"font-size:23.8px;font-weight:700;white-space:nowrap;fill:rgb(51, 48, 42);text-anchor:middle;box-sizing:border-box\">6</text><rect x=\"619.0\" y=\"99.6\" width=\"84.3\" height=\"401.6\" rx=\"10\" fill=\"#CFC8B8\" data-ca=\"y\" data-cd=\"0.24\" style=\"fill:rgb(207, 200, 184);width:84.3px;height:401.6px;box-sizing:border-box;transform:scale(1, 1);transform-origin:50% 100%\"/><text x=\"661.2\" y=\"88.4\" text-anchor=\"middle\" fill=\"#33302a\" font-weight=\"700\" font-size=\"23.8\" data-ca=\"fade\" data-cd=\"0.6\" style=\"font-size:23.8px;font-weight:700;white-space:nowrap;fill:rgb(51, 48, 42);text-anchor:middle;box-sizing:border-box\">11</text><rect x=\"746.4\" y=\"245.6\" width=\"84.3\" height=\"255.6\" rx=\"10\" fill=\"#CFC8B8\" data-ca=\"y\" data-cd=\"0.3\" style=\"fill:rgb(207, 200, 184);width:84.3px;height:255.6px;box-sizing:border-box;transform:scale(1, 1);transform-origin:50% 100%\"/><text x=\"788.5\" y=\"234.4\" text-anchor=\"middle\" fill=\"#33302a\" font-weight=\"700\" font-size=\"23.8\" data-ca=\"fade\" data-cd=\"0.6\" style=\"font-size:23.8px;font-weight:700;white-space:nowrap;fill:rgb(51, 48, 42);text-anchor:middle;box-sizing:border-box\">7</text><rect x=\"873.7\" y=\"428.2\" width=\"84.3\" height=\"73.0\" rx=\"10\" fill=\"#CFC8B8\" data-ca=\"y\" data-cd=\"0.36\" style=\"fill:rgb(207, 200, 184);width:84.3px;height:73px;box-sizing:border-box;transform:scale(1, 1);transform-origin:50% 100%\"/><text x=\"915.9\" y=\"417.0\" text-anchor=\"middle\" fill=\"#33302a\" font-weight=\"700\" font-size=\"23.8\" data-ca=\"fade\" data-cd=\"0.6\" style=\"font-size:23.8px;font-weight:700;white-space:nowrap;fill:rgb(51, 48, 42);text-anchor:middle;box-sizing:border-box\">2</text></svg></div>"
     },
     {
      "id": "pw0095",
@@ -1581,7 +1581,7 @@
      "kind": "chart",
      "bw": 600,
      "bh": 420,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:600px;height:420px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"600\" height=\"420\" viewBox=\"0 0 600 420\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif\" font-size=\"26\" style=\"font-size:26px;display:block;width:600px;height:420px;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><path d=\"M 174.00,51.60 A 158.4,158.4 0 0,1 258.66,343.88 L 223.10,287.65 A 91.872,91.872 0 0,0 174.00,118.13 Z\" fill=\"#2563eb\" stroke=\"#fbfaf6\" stroke-width=\"3.12\" fill-rule=\"evenodd\" style=\"fill:rgb(37, 99, 235);stroke:rgb(251, 250, 246);stroke-width:3.12px;box-sizing:border-box;transform:scale(1, 1);transform-origin:174px 210px\"/><text x=\"294.2\" y=\"184.3\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\" style=\"font-weight:700;white-space:nowrap;fill:rgb(255, 255, 255);text-anchor:middle;box-sizing:border-box\">41%</text><path d=\"M 258.66,343.88 A 158.4,158.4 0 0,1 36.82,289.20 L 94.44,255.94 A 91.872,91.872 0 0,0 223.10,287.65 Z\" fill=\"#b45309\" stroke=\"#fbfaf6\" stroke-width=\"3.12\" fill-rule=\"evenodd\" style=\"fill:rgb(180, 83, 9);stroke:rgb(251, 250, 246);stroke-width:3.12px;box-sizing:border-box;transform:scale(1, 1);transform-origin:174px 210px\"/><text x=\"144.1\" y=\"340.6\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\" style=\"font-weight:700;white-space:nowrap;fill:rgb(255, 255, 255);text-anchor:middle;box-sizing:border-box\">26%</text><path d=\"M 36.82,289.20 A 158.4,158.4 0 0,1 43.64,120.02 L 98.39,157.81 A 91.872,91.872 0 0,0 94.44,255.94 Z\" fill=\"#d08a4a\" stroke=\"#fbfaf6\" stroke-width=\"3.12\" fill-rule=\"evenodd\" style=\"fill:rgb(208, 138, 74);stroke:rgb(251, 250, 246);stroke-width:3.12px;box-sizing:border-box;transform:scale(1, 1);transform-origin:174px 210px\"/><text x=\"49.0\" y=\"214.1\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\" style=\"font-weight:700;white-space:nowrap;fill:rgb(255, 255, 255);text-anchor:middle;box-sizing:border-box\">18%</text><path d=\"M 43.64,120.02 A 158.4,158.4 0 0,1 123.84,59.75 L 144.91,122.86 A 91.872,91.872 0 0,0 98.39,157.81 Z\" fill=\"#9c8f78\" stroke=\"#fbfaf6\" stroke-width=\"3.12\" fill-rule=\"evenodd\" style=\"fill:rgb(156, 143, 120);stroke:rgb(251, 250, 246);stroke-width:3.12px;box-sizing:border-box;transform:scale(1, 1);transform-origin:174px 210px\"/><text x=\"98.8\" y=\"119.1\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\" style=\"font-weight:700;white-space:nowrap;fill:rgb(255, 255, 255);text-anchor:middle;box-sizing:border-box\">10%</text><path d=\"M 123.84,59.75 A 158.4,158.4 0 0,1 174.00,51.60 L 174.00,118.13 A 91.872,91.872 0 0,0 144.91,122.86 Z\" fill=\"#CFC8B8\" stroke=\"#fbfaf6\" stroke-width=\"3.12\" fill-rule=\"evenodd\" style=\"fill:rgb(207, 200, 184);stroke:rgb(251, 250, 246);stroke-width:3.12px;box-sizing:border-box;transform:scale(1, 1);transform-origin:174px 210px\"/><text x=\"153.9\" y=\"95.6\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\" style=\"font-weight:700;white-space:nowrap;fill:rgb(255, 255, 255);text-anchor:middle;box-sizing:border-box\">5%</text><text x=\"174.0\" y=\"224.3\" text-anchor=\"middle\" fill=\"#33302a\" font-weight=\"800\" font-size=\"41.6\" style=\"font-size:41.6px;font-weight:800;white-space:nowrap;fill:rgb(51, 48, 42);text-anchor:middle;box-sizing:border-box\">39</text><rect x=\"361\" y=\"115.1\" width=\"20.8\" height=\"20.8\" rx=\"3.9\" fill=\"#2563eb\" style=\"fill:rgb(37, 99, 235);width:20.8px;height:20.8px;box-sizing:border-box\"/><text x=\"392.2\" y=\"135.1\" fill=\"#33302a\" style=\"white-space:nowrap;fill:rgb(51, 48, 42);box-sizing:border-box\">기능 추가  16</text><rect x=\"361\" y=\"156.7\" width=\"20.8\" height=\"20.8\" rx=\"3.9\" fill=\"#b45309\" style=\"fill:rgb(180, 83, 9);width:20.8px;height:20.8px;box-sizing:border-box\"/><text x=\"392.2\" y=\"176.7\" fill=\"#33302a\" style=\"white-space:nowrap;fill:rgb(51, 48, 42);box-sizing:border-box\">사용성·성능  10</text><rect x=\"361\" y=\"198.3\" width=\"20.8\" height=\"20.8\" rx=\"3.9\" fill=\"#d08a4a\" style=\"fill:rgb(208, 138, 74);width:20.8px;height:20.8px;box-sizing:border-box\"/><text x=\"392.2\" y=\"218.3\" fill=\"#33302a\" style=\"white-space:nowrap;fill:rgb(51, 48, 42);box-sizing:border-box\">오류 수정  7</text><rect x=\"361\" y=\"239.9\" width=\"20.8\" height=\"20.8\" rx=\"3.9\" fill=\"#9c8f78\" style=\"fill:rgb(156, 143, 120);width:20.8px;height:20.8px;box-sizing:border-box\"/><text x=\"392.2\" y=\"259.9\" fill=\"#33302a\" style=\"white-space:nowrap;fill:rgb(51, 48, 42);box-sizing:border-box\">점검 반영  4</text><rect x=\"361\" y=\"281.5\" width=\"20.8\" height=\"20.8\" rx=\"3.9\" fill=\"#CFC8B8\" style=\"fill:rgb(207, 200, 184);width:20.8px;height:20.8px;box-sizing:border-box\"/><text x=\"392.2\" y=\"301.5\" fill=\"#33302a\" style=\"white-space:nowrap;fill:rgb(51, 48, 42);box-sizing:border-box\">디자인  2</text></svg></div>"
+     "html": "<div style=\"position:absolute;left:0;top:0;width:600px;height:420px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"600\" height=\"420\" viewBox=\"0 0 600 420\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif\" font-size=\"26\" style=\"font-size:26px;display:block;width:600px;height:420px;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><path d=\"M 174.00,51.60 A 158.4,158.4 0 0,1 258.66,343.88 L 223.10,287.65 A 91.872,91.872 0 0,0 174.00,118.13 Z\" fill=\"#2563eb\" stroke=\"#fbfaf6\" stroke-width=\"3.12\" fill-rule=\"evenodd\" data-ca=\"pop\" style=\"fill:rgb(37, 99, 235);stroke:rgb(251, 250, 246);stroke-width:3.12px;box-sizing:border-box;transform:scale(1, 1);transform-origin:174px 210px\"/><text x=\"294.2\" y=\"184.3\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\" data-ca=\"fade\" data-cd=\"0.6\" style=\"font-weight:700;white-space:nowrap;fill:rgb(255, 255, 255);text-anchor:middle;box-sizing:border-box\">41%</text><path d=\"M 258.66,343.88 A 158.4,158.4 0 0,1 36.82,289.20 L 94.44,255.94 A 91.872,91.872 0 0,0 223.10,287.65 Z\" fill=\"#b45309\" stroke=\"#fbfaf6\" stroke-width=\"3.12\" fill-rule=\"evenodd\" data-ca=\"pop\" data-cd=\"0.08\" style=\"fill:rgb(180, 83, 9);stroke:rgb(251, 250, 246);stroke-width:3.12px;box-sizing:border-box;transform:scale(1, 1);transform-origin:174px 210px\"/><text x=\"144.1\" y=\"340.6\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\" data-ca=\"fade\" data-cd=\"0.6\" style=\"font-weight:700;white-space:nowrap;fill:rgb(255, 255, 255);text-anchor:middle;box-sizing:border-box\">26%</text><path d=\"M 36.82,289.20 A 158.4,158.4 0 0,1 43.64,120.02 L 98.39,157.81 A 91.872,91.872 0 0,0 94.44,255.94 Z\" fill=\"#d08a4a\" stroke=\"#fbfaf6\" stroke-width=\"3.12\" fill-rule=\"evenodd\" data-ca=\"pop\" data-cd=\"0.16\" style=\"fill:rgb(208, 138, 74);stroke:rgb(251, 250, 246);stroke-width:3.12px;box-sizing:border-box;transform:scale(1, 1);transform-origin:174px 210px\"/><text x=\"49.0\" y=\"214.1\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\" data-ca=\"fade\" data-cd=\"0.6\" style=\"font-weight:700;white-space:nowrap;fill:rgb(255, 255, 255);text-anchor:middle;box-sizing:border-box\">18%</text><path d=\"M 43.64,120.02 A 158.4,158.4 0 0,1 123.84,59.75 L 144.91,122.86 A 91.872,91.872 0 0,0 98.39,157.81 Z\" fill=\"#9c8f78\" stroke=\"#fbfaf6\" stroke-width=\"3.12\" fill-rule=\"evenodd\" data-ca=\"pop\" data-cd=\"0.24\" style=\"fill:rgb(156, 143, 120);stroke:rgb(251, 250, 246);stroke-width:3.12px;box-sizing:border-box;transform:scale(1, 1);transform-origin:174px 210px\"/><text x=\"98.8\" y=\"119.1\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\" data-ca=\"fade\" data-cd=\"0.6\" style=\"font-weight:700;white-space:nowrap;fill:rgb(255, 255, 255);text-anchor:middle;box-sizing:border-box\">10%</text><path d=\"M 123.84,59.75 A 158.4,158.4 0 0,1 174.00,51.60 L 174.00,118.13 A 91.872,91.872 0 0,0 144.91,122.86 Z\" fill=\"#CFC8B8\" stroke=\"#fbfaf6\" stroke-width=\"3.12\" fill-rule=\"evenodd\" data-ca=\"pop\" data-cd=\"0.32\" style=\"fill:rgb(207, 200, 184);stroke:rgb(251, 250, 246);stroke-width:3.12px;box-sizing:border-box;transform:scale(1, 1);transform-origin:174px 210px\"/><text x=\"153.9\" y=\"95.6\" text-anchor=\"middle\" fill=\"#fff\" font-weight=\"700\" data-ca=\"fade\" data-cd=\"0.6\" style=\"font-weight:700;white-space:nowrap;fill:rgb(255, 255, 255);text-anchor:middle;box-sizing:border-box\">5%</text><text x=\"174.0\" y=\"224.3\" text-anchor=\"middle\" fill=\"#33302a\" font-weight=\"800\" font-size=\"41.6\" style=\"font-size:41.6px;font-weight:800;white-space:nowrap;fill:rgb(51, 48, 42);text-anchor:middle;box-sizing:border-box\">39</text><rect x=\"361\" y=\"115.1\" width=\"20.8\" height=\"20.8\" rx=\"3.9\" fill=\"#2563eb\" style=\"fill:rgb(37, 99, 235);width:20.8px;height:20.8px;box-sizing:border-box\"/><text x=\"392.2\" y=\"135.1\" fill=\"#33302a\" style=\"white-space:nowrap;fill:rgb(51, 48, 42);box-sizing:border-box\">기능 추가  16</text><rect x=\"361\" y=\"156.7\" width=\"20.8\" height=\"20.8\" rx=\"3.9\" fill=\"#b45309\" style=\"fill:rgb(180, 83, 9);width:20.8px;height:20.8px;box-sizing:border-box\"/><text x=\"392.2\" y=\"176.7\" fill=\"#33302a\" style=\"white-space:nowrap;fill:rgb(51, 48, 42);box-sizing:border-box\">사용성·성능  10</text><rect x=\"361\" y=\"198.3\" width=\"20.8\" height=\"20.8\" rx=\"3.9\" fill=\"#d08a4a\" style=\"fill:rgb(208, 138, 74);width:20.8px;height:20.8px;box-sizing:border-box\"/><text x=\"392.2\" y=\"218.3\" fill=\"#33302a\" style=\"white-space:nowrap;fill:rgb(51, 48, 42);box-sizing:border-box\">오류 수정  7</text><rect x=\"361\" y=\"239.9\" width=\"20.8\" height=\"20.8\" rx=\"3.9\" fill=\"#9c8f78\" style=\"fill:rgb(156, 143, 120);width:20.8px;height:20.8px;box-sizing:border-box\"/><text x=\"392.2\" y=\"259.9\" fill=\"#33302a\" style=\"white-space:nowrap;fill:rgb(51, 48, 42);box-sizing:border-box\">점검 반영  4</text><rect x=\"361\" y=\"281.5\" width=\"20.8\" height=\"20.8\" rx=\"3.9\" fill=\"#CFC8B8\" style=\"fill:rgb(207, 200, 184);width:20.8px;height:20.8px;box-sizing:border-box\"/><text x=\"392.2\" y=\"301.5\" fill=\"#33302a\" style=\"white-space:nowrap;fill:rgb(51, 48, 42);box-sizing:border-box\">디자인  2</text></svg></div>"
     },
     {
      "id": "pw0097",
@@ -1625,7 +1625,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1680px;height:110px;color:rgb(107, 100, 88);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">출처: git log, 병합 커밋과 문서 · 영상 · SECRET 전용 변경 제외. 한 커밋에 여러 성격이 섞이면 제목의 첫 내용으로 분류</div></div>"
     },
     {
-     "id": "iynzzw1nc",
+     "id": "s97vqa5y5",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -1653,7 +1653,7 @@
    "notes": "(3분) 리모컨을 누를 때마다 하루씩 나타납니다(분할 원리). 첫날은 기능을 넓혔고, 다음 날부터 “잃어버리지 않게”가 먼저였습니다. 11/06~07 은 기존 PowerPoint 자료와 오가는 기능입니다.",
    "els": [
     {
-     "id": "jp39541rf",
+     "id": "13xf4061k",
      "type": "dpv",
      "kind": "decor",
      "x": 36,
@@ -2262,7 +2262,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1680px;height:150px;color:rgb(51, 48, 42);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:32px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.5;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:32px;box-sizing:border-box\">각 칸은 <b style=\"font-weight:800;box-sizing:border-box\">커밋 메시지 한 줄</b>을 줄인 것입니다.<br style=\"box-sizing:border-box\">메시지를 사용자가 알아볼 말로 남기면 그것이 그대로 업데이트 내역이 됩니다 → 실습 ⑧</div></div>"
     },
     {
-     "id": "eek6qu1rv",
+     "id": "2ymopx61y",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -2290,7 +2290,7 @@
    "notes": "(5분) 실습. 1부에서 만든 도구를 3분 써 보고, 불편 하나를 ⑤ 또는 ⑥ 틀로 적습니다. ⑦은 기능을 몇 개 추가할 때마다, ⑧은 매번. 건수는 2부 첫 장의 실제 커밋 유형입니다.",
    "els": [
     {
-     "id": "mxikex1vz",
+     "id": "abketo65c",
      "type": "dpv",
      "kind": "decor",
      "x": 36,
@@ -2550,7 +2550,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:820px;height:300px;color:rgb(243, 238, 226);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.42;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;padding-top:28px;padding-right:28px;padding-bottom:28px;padding-left:28px;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden;background-color:rgb(31, 28, 23);border-top-left-radius:18px;border-top-right-radius:18px;border-bottom-right-radius:18px;border-bottom-left-radius:18px\"><div data-edit=\"1\" style=\"white-space:pre-wrap;tab-size:4;width:100%;min-height:26px;box-sizing:border-box\">커밋 메시지는 사용자 말 한 줄로 써 주세요.\n<span style=\"color:rgb(245, 182, 106);font-weight:700;box-sizing:border-box\">[형식]</span> 화면 이름: 바뀐 점 · 바뀐 점\n<span style=\"color:rgb(245, 182, 106);font-weight:700;box-sizing:border-box\">[금지]</span> 파일 · 함수 이름 같은 개발 용어\n<span style=\"color:rgb(245, 182, 106);font-weight:700;box-sizing:border-box\">[예]</span> 교안 편집기: 표의 행·열 쉽게 넣고 지우기</div></div>"
     },
     {
-     "id": "0h2b5m1wa",
+     "id": "hu29z865l",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -2578,7 +2578,7 @@
    "notes": "(4분) 실습. 네 칸(주제·청중·시간·목표)만 자기 강의로 바꿉니다. 오른쪽 표는 출력 형태를 보여 주는 예시로, 내용은 실제 자료가 아닙니다. 기획에서 한 줄을 고치면 생성 뒤에 한 장을 고치지 않아도 됩니다.",
    "els": [
     {
-     "id": "p4w92320c",
+     "id": "qrqyqq692",
      "type": "dpv",
      "kind": "decor",
      "x": 36,
@@ -2766,7 +2766,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:684px;height:176px;color:rgb(51, 48, 42);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:30px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.5;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:30px;box-sizing:border-box\">표를 받으면 <b style=\"font-weight:800;box-sizing:border-box\">내가 고친 뒤</b> 생성으로.<br style=\"box-sizing:border-box\">“결론 한 줄” 칸이 그대로 슬라이드 제목이 됩니다 (4부).</div></div>"
     },
     {
-     "id": "cgtl0720k",
+     "id": "gvn04369b",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -2794,7 +2794,7 @@
    "notes": "(3분) PowerPoint 와 가장 큰 차이입니다. 교안이 JSON 파일이라 AI 가 직접 씁니다. 오른쪽은 이렇게 만든 이 교안을 편집기로 연 실제 화면입니다.",
    "els": [
     {
-     "id": "fbjvgg26y",
+     "id": "rvac3c6fm",
      "type": "dpv",
      "kind": "decor",
      "x": 36,
@@ -2947,7 +2947,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:740px;height:250px;color:rgb(51, 48, 42);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:30px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.5;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:30px;box-sizing:border-box\"><ul style=\"margin-top:0px;margin-bottom:0px;padding-left:42px;box-sizing:border-box\"><li data-mk=\"✔  \" style=\"margin-top:3.6px;margin-bottom:3.6px;padding-left:4.5px;box-sizing:border-box;--mk:rgb(180, 83, 9)\">형식을 설명하는 대신 <b style=\"font-weight:800;box-sizing:border-box\">예시 파일</b>을 읽힌다</li><li data-mk=\"✔  \" style=\"margin-top:3.6px;margin-bottom:3.6px;padding-left:4.5px;box-sizing:border-box;--mk:rgb(180, 83, 9)\">AI 가 파일을 쓰고, 사람은 편집기로 이어서 고친다</li></ul></div></div>"
     },
     {
-     "id": "bsos78274",
+     "id": "qc0mea6fs",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -2975,7 +2975,7 @@
    "notes": "(3분) 이 교안의 모든 노트도 맨 앞에 예상 시간을 적었습니다. 발표자 보기에서 그 시간을 보며 속도를 조절합니다.",
    "els": [
     {
-     "id": "l5tggd2d8",
+     "id": "s0zapi6lj",
      "type": "dpv",
      "kind": "decor",
      "x": 36,
@@ -3167,7 +3167,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:770px;height:236px;color:rgb(51, 48, 42);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:30px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.6;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:30px;box-sizing:border-box\"><ul style=\"margin-top:0px;margin-bottom:0px;padding-left:42px;box-sizing:border-box\"><li data-mk=\"➜  \" style=\"margin-top:3.6px;margin-bottom:3.6px;padding-left:4.5px;box-sizing:border-box;--mk:rgb(180, 83, 9)\">다음 슬라이드 · 경과 시간</li><li data-mk=\"➜  \" style=\"margin-top:3.6px;margin-bottom:3.6px;padding-left:4.5px;box-sizing:border-box;--mk:rgb(180, 83, 9)\"><b style=\"font-weight:800;box-sizing:border-box\">노트</b>와 그 장의 (시간)</li></ul></div></div>"
     },
     {
-     "id": "eximde2dh",
+     "id": "cd8j1u6lo",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -3195,7 +3195,7 @@
    "notes": "(3분) 표의 레이아웃 이름은 편집기 [새 슬라이드] 메뉴의 이름 그대로입니다. 이름을 프롬프트에 쓰면 AI 가 새 모양을 지어내지 않고 있는 틀을 고릅니다.",
    "els": [
     {
-     "id": "9nu4e42ha",
+     "id": "utxau56p6",
      "type": "dpv",
      "kind": "decor",
      "x": 36,
@@ -3327,7 +3327,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:850px;height:740px;color:rgb(51, 48, 42);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:28px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.3;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box;overflow-x:hidden;overflow-y:hidden\"><table style=\"border-collapse:collapse;border-spacing:2px;width:100%;height:100%;table-layout:fixed\"><colgroup style=\"box-sizing:border-box\"><col style=\"width:50%;box-sizing:border-box\"></col><col style=\"width:50%;box-sizing:border-box\"></col></colgroup><tbody style=\"box-sizing:border-box\"><tr style=\"height:14.286%;box-sizing:border-box;vertical-align:middle\"><th data-edit=\"1\" style=\"color:rgb(255, 255, 255);font-weight:700;word-break:keep-all;overflow-wrap:anywhere;padding-top:8.4px;padding-right:15.4px;padding-bottom:8.4px;padding-left:15.4px;box-sizing:border-box;vertical-align:middle;background-color:rgb(180, 83, 9);border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:2px;border-top-style:solid;border-right-style:solid;border-bottom-style:solid;border-left-style:solid;border-top-color:color(srgb 0.494118 0.227843 0.0247059);border-right-color:color(srgb 0.494118 0.227843 0.0247059);border-bottom-color:color(srgb 0.494118 0.227843 0.0247059);border-left-color:color(srgb 0.494118 0.227843 0.0247059)\">하고 싶은 말</th><th data-edit=\"1\" style=\"color:rgb(255, 255, 255);font-weight:700;word-break:keep-all;overflow-wrap:anywhere;padding-top:8.4px;padding-right:15.4px;padding-bottom:8.4px;padding-left:15.4px;box-sizing:border-box;vertical-align:middle;background-color:rgb(180, 83, 9);border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:2px;border-top-style:solid;border-right-style:solid;border-bottom-style:solid;border-left-style:solid;border-top-color:color(srgb 0.494118 0.227843 0.0247059);border-right-color:color(srgb 0.494118 0.227843 0.0247059);border-bottom-color:color(srgb 0.494118 0.227843 0.0247059);border-left-color:color(srgb 0.494118 0.227843 0.0247059)\">레이아웃 이름</th></tr><tr style=\"height:14.286%;box-sizing:border-box;vertical-align:middle\"><td data-edit=\"1\" style=\"word-break:keep-all;overflow-wrap:anywhere;padding-top:8.4px;padding-right:15.4px;padding-bottom:8.4px;padding-left:15.4px;box-sizing:border-box;vertical-align:middle;background-color:color(srgb 0.945098 0.929412 0.886274 / 0.85);border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:2px;border-top-style:solid;border-right-style:solid;border-bottom-style:solid;border-left-style:solid;border-top-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-right-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-bottom-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-left-color:color(srgb 0.541176 0.513726 0.466667 / 0.55)\">A 와 B 는 다르다</td><td data-edit=\"1\" style=\"word-break:keep-all;overflow-wrap:anywhere;padding-top:8.4px;padding-right:15.4px;padding-bottom:8.4px;padding-left:15.4px;box-sizing:border-box;vertical-align:middle;background-color:color(srgb 0.945098 0.929412 0.886274 / 0.85);border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:2px;border-top-style:solid;border-right-style:solid;border-bottom-style:solid;border-left-style:solid;border-top-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-right-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-bottom-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-left-color:color(srgb 0.541176 0.513726 0.466667 / 0.55)\">비교 (A vs B)</td></tr><tr style=\"height:14.286%;box-sizing:border-box;vertical-align:middle\"><td data-edit=\"1\" style=\"word-break:keep-all;overflow-wrap:anywhere;padding-top:8.4px;padding-right:15.4px;padding-bottom:8.4px;padding-left:15.4px;box-sizing:border-box;vertical-align:middle;background-color:rgb(251, 250, 246);border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:2px;border-top-style:solid;border-right-style:solid;border-bottom-style:solid;border-left-style:solid;border-top-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-right-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-bottom-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-left-color:color(srgb 0.541176 0.513726 0.466667 / 0.55)\">이 순서로 한다</td><td data-edit=\"1\" style=\"word-break:keep-all;overflow-wrap:anywhere;padding-top:8.4px;padding-right:15.4px;padding-bottom:8.4px;padding-left:15.4px;box-sizing:border-box;vertical-align:middle;background-color:rgb(251, 250, 246);border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:2px;border-top-style:solid;border-right-style:solid;border-bottom-style:solid;border-left-style:solid;border-top-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-right-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-bottom-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-left-color:color(srgb 0.541176 0.513726 0.466667 / 0.55)\">단계 · 타임라인</td></tr><tr style=\"height:14.286%;box-sizing:border-box;vertical-align:middle\"><td data-edit=\"1\" style=\"word-break:keep-all;overflow-wrap:anywhere;padding-top:8.4px;padding-right:15.4px;padding-bottom:8.4px;padding-left:15.4px;box-sizing:border-box;vertical-align:middle;background-color:color(srgb 0.945098 0.929412 0.886274 / 0.85);border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:2px;border-top-style:solid;border-right-style:solid;border-bottom-style:solid;border-left-style:solid;border-top-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-right-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-bottom-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-left-color:color(srgb 0.541176 0.513726 0.466667 / 0.55)\">이 숫자가 핵심이다</td><td data-edit=\"1\" style=\"word-break:keep-all;overflow-wrap:anywhere;padding-top:8.4px;padding-right:15.4px;padding-bottom:8.4px;padding-left:15.4px;box-sizing:border-box;vertical-align:middle;background-color:color(srgb 0.945098 0.929412 0.886274 / 0.85);border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:2px;border-top-style:solid;border-right-style:solid;border-bottom-style:solid;border-left-style:solid;border-top-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-right-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-bottom-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-left-color:color(srgb 0.541176 0.513726 0.466667 / 0.55)\">핵심 숫자 · 숫자 3개</td></tr><tr style=\"height:14.286%;box-sizing:border-box;vertical-align:middle\"><td data-edit=\"1\" style=\"word-break:keep-all;overflow-wrap:anywhere;padding-top:8.4px;padding-right:15.4px;padding-bottom:8.4px;padding-left:15.4px;box-sizing:border-box;vertical-align:middle;background-color:rgb(251, 250, 246);border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:2px;border-top-style:solid;border-right-style:solid;border-bottom-style:solid;border-left-style:solid;border-top-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-right-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-bottom-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-left-color:color(srgb 0.541176 0.513726 0.466667 / 0.55)\">변화를 보여 준다</td><td data-edit=\"1\" style=\"word-break:keep-all;overflow-wrap:anywhere;padding-top:8.4px;padding-right:15.4px;padding-bottom:8.4px;padding-left:15.4px;box-sizing:border-box;vertical-align:middle;background-color:rgb(251, 250, 246);border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:2px;border-top-style:solid;border-right-style:solid;border-bottom-style:solid;border-left-style:solid;border-top-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-right-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-bottom-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-left-color:color(srgb 0.541176 0.513726 0.466667 / 0.55)\">차트 + 설명</td></tr><tr style=\"height:14.286%;box-sizing:border-box;vertical-align:middle\"><td data-edit=\"1\" style=\"word-break:keep-all;overflow-wrap:anywhere;padding-top:8.4px;padding-right:15.4px;padding-bottom:8.4px;padding-left:15.4px;box-sizing:border-box;vertical-align:middle;background-color:color(srgb 0.945098 0.929412 0.886274 / 0.85);border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:2px;border-top-style:solid;border-right-style:solid;border-bottom-style:solid;border-left-style:solid;border-top-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-right-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-bottom-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-left-color:color(srgb 0.541176 0.513726 0.466667 / 0.55)\">세 가지로 정리한다</td><td data-edit=\"1\" style=\"word-break:keep-all;overflow-wrap:anywhere;padding-top:8.4px;padding-right:15.4px;padding-bottom:8.4px;padding-left:15.4px;box-sizing:border-box;vertical-align:middle;background-color:color(srgb 0.945098 0.929412 0.886274 / 0.85);border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:2px;border-top-style:solid;border-right-style:solid;border-bottom-style:solid;border-left-style:solid;border-top-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-right-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-bottom-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-left-color:color(srgb 0.541176 0.513726 0.466667 / 0.55)\">3단 카드</td></tr><tr style=\"height:14.286%;box-sizing:border-box;vertical-align:middle\"><td data-edit=\"1\" style=\"word-break:keep-all;overflow-wrap:anywhere;padding-top:8.4px;padding-right:15.4px;padding-bottom:8.4px;padding-left:15.4px;box-sizing:border-box;vertical-align:middle;background-color:rgb(251, 250, 246);border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:2px;border-top-style:solid;border-right-style:solid;border-bottom-style:solid;border-left-style:solid;border-top-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-right-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-bottom-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-left-color:color(srgb 0.541176 0.513726 0.466667 / 0.55)\">사진 한 장으로 말한다</td><td data-edit=\"1\" style=\"word-break:keep-all;overflow-wrap:anywhere;padding-top:8.4px;padding-right:15.4px;padding-bottom:8.4px;padding-left:15.4px;box-sizing:border-box;vertical-align:middle;background-color:rgb(251, 250, 246);border-top-width:2px;border-right-width:2px;border-bottom-width:2px;border-left-width:2px;border-top-style:solid;border-right-style:solid;border-bottom-style:solid;border-left-style:solid;border-top-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-right-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-bottom-color:color(srgb 0.541176 0.513726 0.466667 / 0.55);border-left-color:color(srgb 0.541176 0.513726 0.466667 / 0.55)\">전면 사진 + 제목</td></tr></tbody></table></div>"
     },
     {
-     "id": "0gcr8d2hj",
+     "id": "pl6n0u6pc",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -3355,7 +3355,7 @@
    "notes": "(3분) 위 셋은 실험 연구가 있는 원칙이고, 3초 테스트와 CRAP 는 실무 경험칙입니다. 이 차이를 구분해서 말합니다. 이어지는 프롬프트 ⑬~⑰은 이 표의 한 줄씩을 실행하는 문장입니다.",
    "els": [
     {
-     "id": "07dga42le",
+     "id": "8rtq7y6su",
      "type": "dpv",
      "kind": "decor",
      "x": 36,
@@ -3473,7 +3473,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1680px;height:44px;color:rgb(107, 100, 88);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.5;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">Garner &amp; Alley (2013): 공학 전공 학생 110명 실험에서 결론형 제목 + 시각 증거 슬라이드가 이해도와 오개념 감소에서 앞섰다</div></div>"
     },
     {
-     "id": "c99n542ll",
+     "id": "19jad76t1",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -3501,7 +3501,7 @@
    "notes": "(3분) 두 화면 모두 2부의 실제 커밋 데이터입니다. 왼쪽은 숫자를 다 보여 주지만 요점을 청중이 찾아야 합니다. 오른쪽은 3초 테스트를 통과합니다 — 제목이 결론이고, 차트는 증거, 강조색은 한 곳뿐(Knaflic: “눈이 어디로 가는가”).",
    "els": [
     {
-     "id": "volmwq2st",
+     "id": "w093ro6yx",
      "type": "dpv",
      "kind": "decor",
      "x": 36,
@@ -3714,7 +3714,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1680px;height:232px;color:rgb(243, 238, 226);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:27px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.42;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;padding-top:28px;padding-right:28px;padding-bottom:28px;padding-left:28px;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden;background-color:rgb(31, 28, 23);border-top-left-radius:18px;border-top-right-radius:18px;border-bottom-right-radius:18px;border-bottom-left-radius:18px\"><div data-edit=\"1\" style=\"white-space:pre-wrap;tab-size:4;width:100%;min-height:27px;box-sizing:border-box\">⑬ <span style=\"color:rgb(245, 182, 106);font-weight:700;box-sizing:border-box\">[대상]</span> 표지 · 마무리를 뺀 모든 슬라이드\n<span style=\"color:rgb(245, 182, 106);font-weight:700;box-sizing:border-box\">[바꾸기]</span> 제목을 '이 장의 결론' 한 문장(30자 안팎)으로 — 고치기 전 · 후 표를 먼저\n<span style=\"color:rgb(245, 182, 106);font-weight:700;box-sizing:border-box\">[확인]</span> 제목만 이어 읽어도 하나의 이야기가 되는지</div></div>"
     },
     {
-     "id": "4mpv7v2sz",
+     "id": "vyr7fa6z6",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -3742,7 +3742,7 @@
    "notes": "(4분) 실측 결과 이 테마의 연한 회색은 3.6:1 로 기준(4.5:1) 미달이었습니다. 그래서 이 교안의 보조 글자는 더 진한 회색(5.6:1)으로 바꿨습니다. 글자 크기도 1920 화면에서는 1pt=2px 이므로, 본문 28px 는 14pt 에 불과했습니다 — 지금은 32px 이상입니다.",
    "els": [
     {
-     "id": "xq39kv2yv",
+     "id": "frziu874x",
      "type": "dpv",
      "kind": "decor",
      "x": 36,
@@ -4043,7 +4043,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:780px;height:750px;color:rgb(243, 238, 226);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:27px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.42;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;padding-top:28px;padding-right:28px;padding-bottom:28px;padding-left:28px;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden;background-color:rgb(31, 28, 23);border-top-left-radius:18px;border-top-right-radius:18px;border-bottom-right-radius:18px;border-bottom-left-radius:18px\"><div data-edit=\"1\" style=\"white-space:pre-wrap;tab-size:4;width:100%;min-height:27px;box-sizing:border-box\">⑭ 이 교안의 디자인을 아래 규칙으로\n점검하고, 어긋난 곳을 표로 먼저 보여\n주세요.\n\n<span style=\"color:rgb(245, 182, 106);font-weight:700;box-sizing:border-box\">[글자]</span> 제목 54px · 본문 32px 이상 ·\n          최소 24px\n<span style=\"color:rgb(245, 182, 106);font-weight:700;box-sizing:border-box\">[대비]</span> 글자와 바탕 4.5 : 1 이상 —\n          모자라면 색을 바꿀 것\n<span style=\"color:rgb(245, 182, 106);font-weight:700;box-sizing:border-box\">[색]</span> 테마 색 참조만, 강조색은 한 장에\n          한 곳\n<span style=\"color:rgb(245, 182, 106);font-weight:700;box-sizing:border-box\">[배치]</span> 왼쪽 정렬선 하나, 같은 간격\n<span style=\"color:rgb(245, 182, 106);font-weight:700;box-sizing:border-box\">[양]</span> 본문 3줄 이내 — 넘치면 노트로\n<span style=\"color:rgb(245, 182, 106);font-weight:700;box-sizing:border-box\">[완료 기준]</span> 바뀐 장 번호를 알려 주세요.</div></div>"
     },
     {
-     "id": "78uedk2z7",
+     "id": "mwa5k7754",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -4071,7 +4071,7 @@
    "notes": "(3분) 그림과 설명 글은 가까이 붙입니다(공간 근접 원리). 차트는 “무엇을 말하려는가”로 고르고, 정리(declutter)한 뒤 한 곳에 집중(focus)합니다. 이 교안 2부 첫 장의 막대 차트가 그 예입니다.",
    "els": [
     {
-     "id": "2buppw33e",
+     "id": "6ocz1v78o",
      "type": "dpv",
      "kind": "decor",
      "x": 36,
@@ -4312,7 +4312,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1680px;height:308px;color:rgb(243, 238, 226);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.42;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;padding-top:28px;padding-right:28px;padding-bottom:28px;padding-left:28px;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden;background-color:rgb(31, 28, 23);border-top-left-radius:18px;border-top-right-radius:18px;border-bottom-right-radius:18px;border-bottom-left-radius:18px\"><div data-edit=\"1\" style=\"white-space:pre-wrap;tab-size:4;width:100%;min-height:26px;box-sizing:border-box\">⑮ <span style=\"color:rgb(245, 182, 106);font-weight:700;box-sizing:border-box\">[찾기]</span> 본문이 4줄 이상인 슬라이드 · 숫자가 글로만 적힌 슬라이드\n<span style=\"color:rgb(245, 182, 106);font-weight:700;box-sizing:border-box\">[고르기]</span> 순서 → 화살 블록 · 순환 → 원 + 화살표 · 비교 → 나란한 두 상자 · 숫자 → 위 표의 차트\n<span style=\"color:rgb(245, 182, 106);font-weight:700;box-sizing:border-box\">[정리]</span> 격자선 · 값 표시 · 색 가짓수를 줄이고, 강조할 막대 하나만 색 (Knaflic: 정리하고 집중)\n<span style=\"color:rgb(245, 182, 106);font-weight:700;box-sizing:border-box\">[규칙]</span> 빠진 글은 노트로 · <span style=\"color:rgb(245, 182, 106);font-weight:700;box-sizing:border-box\">[출력]</span> 장 번호 · 고른 틀 · 이유를 먼저 보여 주고 제가 고른 장만</div></div>"
     },
     {
-     "id": "9ki46z33o",
+     "id": "qw8a7b78y",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -4340,7 +4340,7 @@
    "notes": "(4분) “고치지 말고 목록만”이 핵심입니다. 발표 전날 큰 수정은 새 오류를 만듭니다. 이 교안도 마지막에 이 체크리스트로 검수했습니다. 노트의 시간을 더하면 약 62분입니다. 40분 강의라면 ⑯으로 뺄 장 후보를 받습니다.",
    "els": [
     {
-     "id": "yfuht5377",
+     "id": "086psz7cb",
      "type": "dpv",
      "kind": "decor",
      "x": 36,
@@ -4628,7 +4628,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:820px;height:364px;color:rgb(243, 238, 226);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.42;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;padding-top:28px;padding-right:28px;padding-bottom:28px;padding-left:28px;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden;background-color:rgb(31, 28, 23);border-top-left-radius:18px;border-top-right-radius:18px;border-bottom-right-radius:18px;border-bottom-left-radius:18px\"><div data-edit=\"1\" style=\"white-space:pre-wrap;tab-size:4;width:100%;min-height:26px;box-sizing:border-box\">⑰ 최종 검수 — 고치지 말고 목록만.\n<span style=\"color:rgb(245, 182, 106);font-weight:700;box-sizing:border-box\">[보기]</span> 왼쪽 여섯 항목 + 오탈자 ·\n          같은 용어를 다르게 쓴 곳\n<span style=\"color:rgb(245, 182, 106);font-weight:700;box-sizing:border-box\">[방법]</span> 발표 화면으로 전 장을 넘기며\n<span style=\"color:rgb(245, 182, 106);font-weight:700;box-sizing:border-box\">[출력]</span> 번호 · 문제 · 고칠 문장, 심각한 순\n→ 제가 고른 것만 고쳐 주세요.</div></div>"
     },
     {
-     "id": "kiakpu37j",
+     "id": "pavsx77ci",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -4656,7 +4656,7 @@
    "notes": "(1분) 근거의 수준을 구분해서 소개합니다. 왼쪽 열은 실험 연구, 가운데·오른쪽은 실무 지침과 경험칙입니다. Tufte 는 PowerPoint 기본 틀(글머리표 위주)이 추론을 흐린다는 비판으로, 이 강의가 결론형 제목과 시각 증거를 택한 배경입니다.",
    "els": [
     {
-     "id": "19pa2j3bh",
+     "id": "mfd23x7g0",
      "type": "dpv",
      "kind": "decor",
      "x": 36,
@@ -4787,7 +4787,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1680px;height:50px;color:rgb(107, 100, 88);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:28px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.5;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:28px;box-sizing:border-box\">※ 3초 · 30pt · 60-30-10 은 경험칙입니다. 연구 근거가 있는 것은 왼쪽 열뿐입니다.</div></div>"
     },
     {
-     "id": "qsa7gj3br",
+     "id": "4mho7h7g7",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -4815,7 +4815,7 @@
    "notes": "(5분) 휴대폰 카메라로 QR 을 찍으면 지금 본 도구가 열립니다. 과제는 교안 1개와 불편 한 문장입니다. 질문을 받습니다.",
    "els": [
     {
-     "id": "dxqgcm3gc",
+     "id": "6ntzvv7kp",
      "type": "dpv",
      "kind": "decor",
      "x": 36,
@@ -5026,6 +5026,7 @@
    "tr": "fade"
   }
  ],
+ "folder": "AI",
  "fonts": [
   "Noto Serif KR"
  ]

@@ -1,6 +1,6 @@
 /* TAESTEP 서비스 워커 — 인터넷이 될 때는 늘 최신 화면, 끊겼을 때만 받아 둔 사본으로 연다 (교안·그림·GitHub 요청은 건드리지 않음) */
-const CACHE = 'taestep-v14';
-const CORE = ['./', 'index.html', 'studio.html', 'play.html', 'device.html', 'ts/device.js', 'ts/engine.css', 'ts/app.css', 'ts/fonts.css', 'ts/icons.js', 'ts/engine.js', 'ts/store.js', 'ts/edit.js', 'ts/export.js', 'ts/outline.js', 'ts/check.js', 'ts/pptx.js', 'ts/home.js', 'ts/studio.js', 'ts/play.js', 'icon.svg', 'manifest.webmanifest'];
+const CACHE = 'taestep-v15';
+const CORE = ['./', 'index.html', 'studio.html', 'play.html', 'device.html', 'ts/device.js', 'ts/engine.css', 'ts/app.css', 'ts/fonts.css', 'ts/icons.js', 'ts/engine.js', 'ts/store.js', 'ts/edit.js', 'ts/export.js', 'ts/outline.js', 'ts/check.js', 'ts/pptx.js', 'ts/home.js', 'ts/studio.js', 'ts/play.js', 'icon.svg', 'manifest.webmanifest', 'ts/fonts/NotoSerifKR-700-subset.woff2', 'ts/vendor/katex/katex.min.css'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => fetch(u, { cache: 'reload' }).then(r => r.ok ? c.put(u, r) : null).catch(() => null))))); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('taestep-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 /* 큰 영상: …/bigvideo/소유자/저장소/꼬리표/조각수-조각크기-전체크기/이름.mp4 → 요청한 구간이 든 조각을 저장소에서 받아 보낸다 (조각 = raw.githubusercontent.com/소유자/저장소/꼬리표/p0000 …) */

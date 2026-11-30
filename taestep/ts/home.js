@@ -8,11 +8,17 @@
   const when = iso => { if (!iso) return ''; const d = new Date(iso); return isNaN(d) ? '' : `${d.getFullYear()}.${TS.pad(d.getMonth() + 1)}.${TS.pad(d.getDate())}`; };
 
   async function draw() {
-    const items = await TSStore.list(); const box = $('decks');
-    $('count').textContent = items.length ? `${items.length}개` : '';
+    const all = await TSStore.list(); const box = $('decks');
+    /* 폴더: 교안의 folder 이름으로 묶어 고른 폴더만 보여 준다 (고른 폴더는 이 기기에 기억) */
+    const names = [...new Set(all.map(x => x.folder || '').filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko')); let pick = ''; try { pick = localStorage.getItem('taestep:folder') || ''; } catch (e) { }
+    if (pick && pick !== '\u0000' && !names.includes(pick)) pick = ''; const none = all.filter(x => !x.folder).length;
+    const fb = $('folders'); if (fb) { fb.hidden = !names.length; fb.innerHTML = names.length ? [['', '전체', all.length], ...names.map(n => [n, n, all.filter(x => x.folder === n).length]), ...(none ? [['\u0000', '폴더 없음', none]] : [])].map(([k, t, c]) => `<button class="chip${pick === k ? ' on' : ''}" data-f="${E(k)}">${E(t)} <small>${c}</small></button>`).join('') : '';
+      fb.onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; try { localStorage.setItem('taestep:folder', b.dataset.f); } catch (err) { } draw(); }; }
+    const items = !pick ? all : pick === '\u0000' ? all.filter(x => !x.folder) : all.filter(x => x.folder === pick);
+    $('count').textContent = all.length ? (items.length === all.length ? `${all.length}개` : `${items.length}개 / 전체 ${all.length}개`) : '';
     if (!items.length) { box.innerHTML = '<p class="muted">아직 교안이 없습니다. [+ 새 교안] 으로 시작하세요.</p>'; return; }
     box.innerHTML = items.map(x => `<article class="deck" data-id="${E(x.id)}"><a class="pic" href="play.html?deck=${encodeURIComponent(x.id)}" title="발표"></a>
-      <div class="info"><h3>${E(x.title)}</h3><p>${[x.audience, x.minutes ? x.minutes + '분' : '', x.slides + '장', when(x.modified)].filter(Boolean).map(E).join(' · ')}${x.where !== 'repo' ? ` <span class="tag">${x.where === 'device' ? '저장 안 됨 · 이 기기에만 있음' : '저장 안 한 변경 있음'}</span>` : ''}</p>
+      <div class="info"><h3>${E(x.title)}</h3><p>${[x.audience, x.minutes ? x.minutes + '분' : '', x.slides + '장', when(x.modified), x.folder ? '📁 ' + x.folder : ''].filter(Boolean).map(E).join(' · ')}${x.where !== 'repo' ? ` <span class="tag">${x.where === 'device' ? '저장 안 됨 · 이 기기에만 있음' : '저장 안 한 변경 있음'}</span>` : ''}</p>
       <div class="row"><a class="btn pri" href="play.html?deck=${encodeURIComponent(x.id)}">▶ 발표</a><a class="btn ${x.where !== 'repo' ? 'pri' : 'ghost'}" href="studio.html?deck=${encodeURIComponent(x.id)}">${x.where !== 'repo' ? '이어서 편집' : '편집'}</a><button class="btn ghost" data-act="export">내보내기</button><button class="btn ghost" data-act="copy">복제</button>${x.where === 'device' ? '<button class="btn ghost danger" data-act="del">지우기</button>' : ''}</div></div></article>`).join('');
     for (const a of box.querySelectorAll('.deck')) { const d = await TSStore.load(a.dataset.id); if (d && d.slides && d.slides[0]) TS.thumb(d, d.slides[0], 0, d.slides.length, a.querySelector('.pic')); }
   }
