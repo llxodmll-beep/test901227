@@ -514,14 +514,18 @@
   const printPdf = () => doExport('pdf', preWin('pdf'));
   function importFile() {
     const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
-    inp.onchange = async () => { const f = inp.files[0]; if (!f) return; try { const d = JSON.parse(await f.text()); if (!Array.isArray(d.slides)) throw 0; await TSStore.keepPut(deck, '파일에서 가져오기 전 모습'); d.id = id; delete d._synced; deck = d; cur = 0; $('deckTitle').value = deck.title || ''; TSEdit.select([]); changed(true); panel(); toast('가져왔습니다 — 이 교안의 내용이 바뀌었습니다. 직전 모습은 보관함에 30일 남고, [되돌리기] 로도 돌아갑니다', false, 8000); } catch (err) { toast('TAESTEP 교안 파일이 아닙니다', true); } };
+    inp.onchange = async () => { const f = inp.files[0]; if (!f) return; try { const r = await TSExport.readFile(f); const d = r.deck, h = r.handoff;
+        if (h && h.id && h.id !== id && !confirm(`이 파일은 다른 교안(「${h.id}」)을 맡겼던 수정본입니다.\n그래도 지금 교안의 내용을 이 파일로 바꿀까요?`)) return;
+        if (h && h.base && deck._base && h.base !== deck._base && !confirm('Claude 에게 맡긴 뒤에 이 교안이 저장소에서 바뀌었습니다.\n수정본으로 바꾸면 그 사이에 고친 내용은 들어 있지 않습니다. 계속할까요?\n(지금 모습은 보관함에 30일 남습니다.)')) return;
+        const n = TSStore.diff(deck, d); await TSStore.keepPut(deck, h ? 'Claude 수정본을 가져오기 전 모습' : '파일에서 가져오기 전 모습'); const base = deck._base; d.id = id; if (deck.folder && !d.folder) d.folder = deck.folder; deck = d; if (base !== undefined) deck._base = base; cur = Math.min(cur, deck.slides.length - 1); $('deckTitle').value = deck.title || ''; TSEdit.select([]); changed(true); snapshot(); panel();
+        toast(`${h ? 'Claude 수정본을' : '파일을'} 가져왔습니다 — ${n}장이 달라졌습니다. 확인한 뒤 [저장] 을 눌러 주세요. 직전 모습은 보관함에 30일 남고 [되돌리기] 로도 돌아갑니다`, false, 10000); } catch (err) { toast(err && err.message ? err.message : 'TAESTEP 교안 파일이 아닙니다', true); } };
     inp.click();
   }
   /* [내보내기] 메뉴 */
   const closeMenu = () => { $('menu').hidden = true; };
   $('btExport').onclick = e => {
     e.stopPropagation(); const m = $('menu'); if (!m.hidden) return closeMenu();
-    m.innerHTML = TSExport.ITEMS.map(([k, t, d]) => `<button data-x="${k}"><b>${t}</b><small>${d}</small></button>`).join('') + `<hr><button data-x="import"><b>파일에서 가져오기</b><small>내려받아 둔 교안 파일(.taestep.json)로 이 교안의 내용을 바꿉니다. 지금 모습은 보관함에 남습니다.</small></button><button data-x="history"><b>저장 이력 · 보관된 작업본</b><small>저장할 때마다 남은 이전 판을 미리 보고 되돌리기 · 고르지 않은 작업본 되살리기(30일)</small></button>`;
+    m.innerHTML = TSExport.ITEMS.map(([k, t, d]) => `<button data-x="${k}"><b>${t}</b><small>${d}</small></button>`).join('') + `<hr><button data-x="import"><b>Claude 수정본 · 파일에서 가져오기</b><small>내려받아 둔 교안 파일(.taestep.json)로 이 교안의 내용을 바꿉니다. 지금 모습은 보관함에 남습니다.</small></button><button data-x="history"><b>저장 이력 · 보관된 작업본</b><small>저장할 때마다 남은 이전 판을 미리 보고 되돌리기 · 고르지 않은 작업본 되살리기(30일)</small></button>`;
     const r = $('btExport').getBoundingClientRect(); m.style.top = r.bottom + 6 + 'px'; m.style.right = Math.max(8, innerWidth - r.right) + 'px'; m.hidden = false;
   };
   $('menu').onclick = e => { const b = e.target.closest('button'); if (!b) return; closeMenu(); const k = b.dataset.x; if (k === 'import') importFile(); else if (k === 'history') historyModal(); else doExport(k, preWin(k)); };

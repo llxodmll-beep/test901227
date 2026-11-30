@@ -8,6 +8,7 @@ const TSExport = (() => {
     ['handout', 'PDF 유인물 (노트 포함)', 'A4 세로 한 쪽에 슬라이드와 발표 노트를 함께. 강의 준비 · 배포용.'],
     ['html', '단독 HTML (한 파일)', '그림 · 글꼴까지 한 파일에 담습니다. USB 로 옮겨 인터넷 없이 더블클릭으로 발표(모션 포함). 영상 배경은 담기지 않습니다.'],
     ['json', '교안 파일 (JSON)', 'TAESTEP 에서 다시 여는 원본. 보관 · 다른 기기로 옮길 때.'],
+    ['claude', 'Claude 에게 맡기기', '이 교안을 파일로 내려받습니다. Claude 채팅에 첨부하고 고칠 내용을 적으면 수정본 파일을 돌려받습니다. 잠근 폴더의 교안도 저장소에 평문을 남기지 않고 맡길 수 있습니다.'],
   ];
   const loadScript = src => new Promise((res, rej) => { if (document.querySelector(`script[src="${src}"]`)) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('필요한 파일을 받지 못했습니다 (' + src + ')')); document.head.appendChild(s); });
   const down = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
@@ -19,6 +20,8 @@ const TSExport = (() => {
   async function pptx(deck, say) { await loadScript('ts/vendor/pptxgen.bundle.js'); await loadScript('ts/pptx.js'); return TSPptx.save(clean(deck), say); }
   /* 인쇄 화면은 이 기기의 작업본을 읽으므로, 먼저 지금 화면을 작업본으로 남긴 뒤에 연다 */
   function print(deck, notes, win) { const url = `play.html?deck=${encodeURIComponent(deck.id)}&print=${notes ? 'notes' : '1'}`; if (win && !win.closed) { win.location.href = new URL(url, location.href).href; return; } const w = window.open(url, '_blank'); if (!w) throw new Error('팝업이 막혀 인쇄 창을 열지 못했습니다 — 주소창의 팝업 차단을 풀어 주세요'); }
+  /* Claude 에게 맡기는 파일: 어느 교안의 언제 모습인지 적어 둔다(수정본을 가져올 때 확인) */
+  const claude = deck => { const d = clean(deck); d.handoff = { id: deck.id, base: deck._base || deck.modified || '', at: new Date().toISOString() }; down(new Blob([JSON.stringify(d, null, 1)], { type: 'application/json' }), name(deck) + '.claude.taestep.json'); };
   const json = deck => down(new Blob([JSON.stringify(clean(deck), null, 1)], { type: 'application/json' }), name(deck) + '.taestep.json');
   async function html(deck, say) {
     const d = clean(deck); const holders = []; if (d.bg) holders.push(d.bg);
@@ -35,9 +38,11 @@ const TSExport = (() => {
   /* kind 하나를 실행. say = 진행 알림 */
   /* win = 누르는 순간 미리 열어 둔 빈 창 (기다린 뒤에 창을 열면 사파리 등에서 팝업으로 막힌다) */
   async function run(kind, deck, say, win) {
-    if (kind === 'pptx') return pptx(deck, say); if (kind === 'html') return html(deck, say); if (kind === 'json') return json(deck);
+    if (kind === 'pptx') return pptx(deck, say); if (kind === 'html') return html(deck, say); if (kind === 'json') return json(deck); if (kind === 'claude') return claude(deck);
     if (kind === 'pdf' || kind === 'handout') return print(deck, kind === 'handout', win);
   }
-  const DONE = { pptx: 'PPTX 를 내려받았습니다', html: '단독 HTML 을 내려받았습니다 — 더블클릭하면 바로 발표 화면이 열립니다', json: '교안 파일을 내려받았습니다', pdf: '인쇄 창을 열었습니다 — 대상을 "PDF로 저장"으로 고르세요', handout: '유인물 인쇄 창을 열었습니다 — 대상을 "PDF로 저장"으로 고르세요' };
-  return { ITEMS, run, DONE };
+  const DONE = { pptx: 'PPTX 를 내려받았습니다', html: '단독 HTML 을 내려받았습니다 — 더블클릭하면 바로 발표 화면이 열립니다', json: '교안 파일을 내려받았습니다', claude: '내려받았습니다 — 이 파일을 Claude 채팅에 첨부하고 고칠 내용을 적어 주세요. 돌려받은 파일은 [Claude 수정본 가져오기] 로 넣습니다', pdf: '인쇄 창을 열었습니다 — 대상을 "PDF로 저장"으로 고르세요', handout: '유인물 인쇄 창을 열었습니다 — 대상을 "PDF로 저장"으로 고르세요' };
+  /* Claude 가 돌려준 수정본(또는 교안 파일)을 읽는다 → { deck, handoff } */
+  async function readFile(file) { const d = JSON.parse(await file.text()); if (!d || !Array.isArray(d.slides) || !d.slides.length) throw new Error('TAESTEP 교안 파일이 아닙니다'); if (d.enc) throw new Error('암호화된 파일은 가져올 수 없습니다'); const h = d.handoff || null; delete d.handoff; delete d._synced; delete d._base; return { deck: d, handoff: h }; }
+  return { ITEMS, run, DONE, readFile };
 })();
