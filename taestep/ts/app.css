@@ -309,3 +309,4 @@ body.play .toast, body.presenter .toast { background: #17325C; }
 .acc-msg { margin: 6px 0 0; font-size: 14px; color: var(--a-muted, #667085); } .acc-msg.bad { color: #B42318; }
 .sheet.acc .f { margin-bottom: 12px; } .acc-gate h1 { font-size: 26px; margin: 0 0 6px; } .acc-gate p { margin: 4px 0; }
 .chip .lk { margin-right: 4px; } .lockrows { display: grid; gap: 8px; margin: 12px 0; } .lockrows label { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.acc-key { margin: 12px 0; padding: 14px 16px; border-radius: 10px; background: var(--a-sunken, #F2F4F7); font-family: Consolas, 'Cascadia Code', monospace; font-size: 15px; line-height: 1.7; word-break: break-all; user-select: all; }

@@ -17,17 +17,20 @@
   }
   if (A) $('btAdmin').onclick = () => {
     if (A.state === 'guest') return A.askLogin(() => location.reload()); if (A.state === 'unset') return A.askSet('first', () => location.reload());
-    const sh = modal(`<h3>관리자 모드</h3><p class="muted">이 기기는 관리자로 들어와 있습니다(들어온 날부터 30일 유지).</p><div class="xlist"><button id="amLock"><b>잠그기</b><small>이 기기를 바로 보기 전용으로 되돌립니다</small></button><button id="amPw"><b>비밀번호 바꾸기</b><small>새 비밀번호를 저장소에 저장합니다(GitHub 토큰 필요)</small></button><button id="amFold"><b>폴더 잠금</b><small>잠근 폴더의 교안은 게스트 목록에서 숨깁니다</small></button></div><div class="row end"><button class="btn ghost" id="mClose">닫기</button></div>`);
-    sh.querySelector('#mClose').onclick = close; sh.querySelector('#amLock').onclick = () => { A.lock(); location.reload(); }; sh.querySelector('#amPw').onclick = () => { close(); A.askSet('change', () => toast('관리자 비밀번호를 바꿨습니다 — 다른 기기에는 1~2분 뒤부터 적용됩니다', false, 7000)); }; sh.querySelector('#amFold').onclick = () => { close(); folderLock(); };
+    const sh = modal(`<h3>관리자 모드</h3><p class="muted">이 기기는 관리자로 들어와 있습니다(들어온 날부터 30일 유지).</p><div class="xlist"><button id="amLock"><b>잠그기</b><small>이 기기를 바로 보기 전용으로 되돌립니다</small></button><button id="amPw"><b>비밀번호 바꾸기</b><small>새 비밀번호를 저장소에 저장합니다(GitHub 토큰 필요)</small></button><button id="amFold"><b>폴더 잠금</b><small>잠근 폴더의 교안은 게스트 목록에서 숨기고, 내용을 암호화해서 저장합니다</small></button><button id="amKey"><b>복구 키 보기</b><small>비밀번호를 잊었을 때 암호화된 교안을 다시 여는 열쇠</small></button></div><div class="row end"><button class="btn ghost" id="mClose">닫기</button></div>`);
+    sh.querySelector('#mClose').onclick = close; sh.querySelector('#amLock').onclick = () => { A.lock(); location.reload(); }; sh.querySelector('#amPw').onclick = () => { close(); A.askSet('change', () => toast('관리자 비밀번호를 바꿨습니다 — 다른 기기에는 1~2분 뒤부터 적용됩니다', false, 7000)); }; sh.querySelector('#amFold').onclick = () => { close(); folderLock(); }; sh.querySelector('#amKey').onclick = () => { close(); if (A.hasKey) A.showKey(); else toast('아직 암호화 열쇠가 없습니다 — 폴더를 처음 잠글 때 만들어집니다', false, 6000); };
   };
   async function folderLock() {
     const names = [...new Set((await TSStore.list()).map(x => x.folder || '').filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko')); const cur = new Set(A.locked());
-    const sh = modal(`<h3>폴더 잠금</h3><p class="muted small">잠근 폴더의 교안은 게스트의 목록에 나오지 않고, 게스트가 발표 주소를 직접 쳐도 앱이 열어 주지 않습니다. <b>다만 저장소가 공개라 교안 파일 자체는 주소를 아는 사람이 받을 수 있습니다</b> — 내용을 숨기는 기능은 아닙니다.</p>
+    const sh = modal(`<h3>폴더 잠금</h3><p class="muted small">잠근 폴더의 교안은 게스트의 목록에 나오지 않고, <b>내용(글 · 노트 · 구성)을 암호화해서 저장</b>합니다. 파일을 받아도 비밀번호 없이는 읽을 수 없습니다.</p><p class="muted small">숨겨지지 않는 것: 교안 제목(파일 이름) · 장 수, 교안에 넣은 그림 · 영상 파일, <b>잠그기 전에 이미 올라갔던 내용(저장 이력)</b>, DPV 쪽에 남아 있는 같은 교안. 처음부터 숨겨야 하는 교안은 잠근 폴더에서 새로 만드세요.</p>
       ${names.length ? `<div class="lockrows">${names.map(n => `<label><input type="checkbox" value="${E(n)}"${cur.has(n) ? ' checked' : ''}> 🔒 ${E(n)}</label>`).join('')}</div>` : '<p class="muted">폴더가 없습니다. 편집 화면의 [교안 설정 → 폴더] 에서 폴더 이름을 먼저 정해 주세요.</p>'}
       <p class="acc-msg" id="lkMsg" hidden></p><div class="row end"><button class="btn ghost" id="mClose">닫기</button>${names.length ? '<button class="btn pri" id="mOk">저장</button>' : ''}</div>`);
     sh.querySelector('#mClose').onclick = close; const ok = sh.querySelector('#mOk'); if (!ok) return;
     ok.onclick = async () => { const m = sh.querySelector('#lkMsg'); ok.disabled = true; m.hidden = false; m.className = 'acc-msg'; m.textContent = '저장하는 중…';
-      try { await A.setLocked([...sh.querySelectorAll('input:checked')].map(i => i.value)); close(); toast('폴더 잠금을 저장했습니다 — 다른 기기에는 1~2분 뒤부터 적용됩니다', false, 7000); draw(); } catch (e) { ok.disabled = false; m.className = 'acc-msg bad'; m.textContent = e.code === 'notoken' ? 'GitHub 연결이 필요합니다 — 오른쪽 위 [GitHub 연결]' : (e.message || String(e)); } };
+      try { const next = [...sh.querySelectorAll('input:checked')].map(i => i.value); const diff = names.filter(n => cur.has(n) !== next.includes(n)); await A.setLocked(next);
+        /* 잠금이 바뀐 폴더의 교안을 지금 상태에 맞게 다시 올린다(잠금 = 암호화, 풀기 = 원래대로) */
+        const ids = (await TSStore.list()).filter(x => diff.includes(x.folder)).map(x => x.id); let bad = 0; for (let i = 0; i < ids.length; i++) { m.textContent = `교안을 ${next.length ? '암호화 · ' : ''}다시 저장하는 중… ${i + 1} / ${ids.length}`; try { if (await TSStore.recrypt(ids[i]) === 'nokey') bad++; } catch (e2) { bad++; } }
+        close(); toast(bad ? `폴더 잠금은 저장했지만 교안 ${bad}개는 다시 저장하지 못했습니다 — 인터넷 · GitHub 연결을 확인하고 다시 해 주세요. 암호화 열쇠를 잃은 교안이면 복구 키로 비밀번호를 다시 정해야 열립니다` : `폴더 잠금을 저장했습니다${ids.length ? ` (교안 ${ids.length}개 다시 저장)` : ''} — 다른 기기에는 1~2분 뒤부터 적용됩니다`, !!bad, 9000); if (!cur.size && next.length) A.showKey(); draw(); } catch (e) { ok.disabled = false; m.className = 'acc-msg bad'; m.textContent = e.code === 'notoken' ? 'GitHub 연결이 필요합니다 — 오른쪽 위 [GitHub 연결]' : (e.message || String(e)); } };
   }
   async function draw() {
     access();

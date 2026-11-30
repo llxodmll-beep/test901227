@@ -88,6 +88,8 @@ DPV(`app/` · `decks/`)와는 따로 만든 앱이다. 코드를 서로 섞지 �
 - 장 유형을 더할 때: `LAYOUTS` 에 칸 정의 → `R` 에 그리는 함수 → `engine.css` 에 `.L-<이름>` → 이 표에 한 줄.
 - 화면 파일을 더하면 `taestep/sw.js` 의 `CORE` 와 `CACHE` 번호를 함께 고친다.
 - 관리자 모드 = `ts/access.js`(`TSAccess`: ready · state(unset · guest · admin) · login · lock · setPassword · setLocked · gate). 설정은 저장소의 `taestep/admin.json`{ salt, iter, hash, locked[] }. 관리자만 쓰는 단추에는 `data-admin` 을 붙이고(게스트에서 CSS 로 감춤), 관리자만 쓰는 화면은 맨 앞에서 `await TSAccess.gate()` 로 막고, 저장은 `store.js` 의 `guard()` 가 한 번 더 막는다. 새 화면 · 새 단추를 만들 때 이 세 가지를 지킨다.
+- 잠근 폴더 교안의 암호화: 자료 열쇠(DK)는 비밀번호에서 나온 열쇠로 감싸 `admin.json` 의 `dk` 에(확인값 `dkCheck`), 교안은 `store.js` 의 `save` 가 암호화 · `unwrap` 이 풀기(열쇠 없으면 `locked: true` 껍데기). 폴더 잠금을 바꾸면 `TSStore.recrypt` 로 그 폴더 교안을 다시 올린다. 비밀번호를 바꿔도 DK 는 그대로, 잊었을 때는 복구 키(DK)가 있어야 이어서 열린다.
+- 로컬 검사 서버는 실제 `taestep/admin.json` 을 없는 것처럼 줘야 한다(그 파일이 보이면 검사 화면이 게스트로 막힌다).
 - 검사할 때는 `admin.json` 요청과 GitHub API 를 흉내 내어 본다(실제 저장소에 비밀번호 파일을 만들지 않는다). 설정 파일을 읽지 못하면 열어 주지 않고 게스트로 둔다.
 - 교안의 `folder`(이름) = 첫 화면의 폴더 묶음(목록 `index.json` 의 items 에도 같은 값). 편집 화면 [교안 설정] 에서 바꾼다.
 - 옮겨 온 요소 안의 표시: `data-ca`(차트 조각이 자라나는 움직임 y · x · draw · fade · pop, `data-cd` 늦춤), `li[data-step]`(목록 한 줄씩). 발표 화면에서만 움직인다(`engine.css` 맨 아래).
