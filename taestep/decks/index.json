@@ -249,7 +249,7 @@
    "minutes": 0,
    "slides": 64,
    "theme": "midnight",
-   "modified": "2026-11-30T01:33:17.850Z",
+   "modified": "2026-11-30T10:00:00.000Z",
    "folder": ""
   },
   {
@@ -273,6 +273,17 @@
    "theme": "midnight",
    "modified": "2026-11-30T01:35:01.164Z",
    "folder": "응급처치"
+  },
+  {
+   "id": "현장지휘관의 두 번째 눈 드론 활용 전략 (화이트)",
+   "title": "현장지휘관의 두 번째 눈, 드론 활용 전략 (화이트)",
+   "subtitle": "흰색 판 · 밝은 배경 · 차분한 모션",
+   "audience": "현장지휘관(소방령)",
+   "minutes": 0,
+   "slides": 64,
+   "theme": "paper",
+   "modified": "2026-11-30T10:00:00.000Z",
+   "folder": ""
   }
  ]
 }
