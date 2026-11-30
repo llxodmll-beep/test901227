@@ -552,6 +552,20 @@
     } catch (err) { if (vb.isConnected) vb.innerHTML = `<p class="muted small">저장 이력을 불러오지 못했습니다 (${E(err.message)}).</p>`; }
   }
   /* 옮겨 온 장(dpv)은 색이 글에 박혀 있어 테마가 닿지 않는다 → 교안에서 많이 쓰인 색을 골라 한꺼번에 바꾼다 */
+  /* 옮겨 온 장의 밝기 뒤집기: 무채색(바탕 · 글 · 선)은 밝기를 뒤집고, 색이 있는 강조색은 그대로 둔다(아주 밝거나 어두운 것만 뒤집음). 사진은 그대로 */
+  const hasDpv = () => deck.slides.some(s => (s.els || []).some(e => e.type === 'dpv'));
+  function flipTone(target) {
+    const RE = /rgba?\(\s*(\d{1,3}),\s*(\d{1,3}),\s*(\d{1,3})/g; const memo = {};
+    const flip = (r, g, b) => { const k = r + ',' + g + ',' + b; if (memo[k]) return memo[k]; const R = r / 255, G = g / 255, B = b / 255, mx = Math.max(R, G, B), mn = Math.min(R, G, B), d = mx - mn; let l = (mx + mn) / 2, h = 0; const sat = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+      if (d) h = mx === R ? ((G - B) / d + 6) % 6 : mx === G ? (B - R) / d + 2 : (R - G) / d + 4; if (sat < .35 || l > .82 || l < .18) l = 1 - l; else return (memo[k] = [r, g, b]);
+      const c = (1 - Math.abs(2 * l - 1)) * sat, x = c * (1 - Math.abs(h % 2 - 1)), m = l - c / 2; const [r1, g1, b1] = h < 1 ? [c, x, 0] : h < 2 ? [x, c, 0] : h < 3 ? [0, c, x] : h < 4 ? [0, x, c] : h < 5 ? [x, 0, c] : [c, 0, x]; return (memo[k] = [r1, g1, b1].map(v => Math.round((v + m) * 255))); };
+    const f = h => h.replace(RE, (m, r, g, b, at) => h.slice(Math.max(0, at - 9), at) === '0px;fill:' ? m : m.slice(0, m.indexOf('(') + 1) + flip(+r, +g, +b).join(', '));
+    /* 바꿀 쪽(light · dark)과 이미 같은 밝기인 장은 건드리지 않는다 — 표지만 어두운 교안처럼 섞여 있어도 한쪽으로 맞춰진다 */
+    const isDark = s => { const m = /rgba?\(\s*(\d{1,3}),\s*(\d{1,3}),\s*(\d{1,3})/.exec((s.bg && s.bg.fill) || ''); return m ? (.299 * m[1] + .587 * m[2] + .114 * m[3]) < 128 : TS.themeOf(deck) !== 'paper'; }; let n = 0;
+    deck.slides.forEach(s => { if (!(s.els || []).some(e => e.type === 'dpv')) return; if (target && isDark(s) === (target === 'dark')) return; n++;
+      (s.els || []).forEach(e => { if (e.type === 'dpv' && e.html) e.html = f(e.html); }); if (s.bg && s.bg.fill) s.bg.fill = f(s.bg.fill); if (s.bg && s.bg.shade) s.bg.shade = flip(...s.bg.shade.split(',').map(Number)).join(','); });
+    return n;
+  }
   function recolor() {
     /* 요소마다 따라붙는 기본값(그림 채움 검정)은 세지도 바꾸지도 않는다 */
     const RE = /rgba?\(\s*(\d{1,3}),\s*(\d{1,3}),\s*(\d{1,3})/g; const noise = (h, at) => h.slice(Math.max(0, at - 9), at) === '0px;fill:'; const cnt = new Map(); const each = f => deck.slides.forEach(s => { (s.els || []).forEach(e => { if (e.type === 'dpv' && e.html) e.html = f(e.html); }); if (s.bg && s.bg.fill) s.bg.fill = f(s.bg.fill); });
@@ -560,8 +574,9 @@
     if (!top.length) return toast('바꿀 색이 없습니다');
     const sh = modal(`<h3>색 한꺼번에 바꾸기</h3><p class="muted small">옮겨 온 장에서 많이 쓰인 색 ${top.length}가지입니다. 바꿀 색만 오른쪽에서 고르면 교안 전체에서 그 색이 바뀝니다(글 · 도형 · 바탕). 사진은 바뀌지 않습니다. 되돌리기(Ctrl+Z)로 되돌릴 수 있습니다.</p>
       <div class="crows">${top.map(([k, c]) => `<label><i style="background:rgb(${k})"></i><span>${hex(k).toUpperCase()} · ${c}곳</span><input type="color" data-k="${k}" value="${hex(k)}"></label>`).join('')}</div>
-      <div class="row end"><button class="btn ghost" id="mClose">취소</button><button class="btn pri" id="mOk">바꾸기</button></div>`);
+      <div class="row end"><span style="margin-right:auto;display:flex;gap:8px"><button class="btn ghost" data-tone="light">모두 밝은 바탕으로</button><button class="btn ghost" data-tone="dark">모두 어두운 바탕으로</button></span><button class="btn ghost" id="mClose">취소</button><button class="btn pri" id="mOk">바꾸기</button></div>`);
     sh.querySelector('#mClose').onclick = closeModal;
+    sh.querySelectorAll('[data-tone]').forEach(bt => { bt.onclick = () => { closeModal(); const n = flipTone(bt.dataset.tone); deck.theme = bt.dataset.tone === 'light' ? 'paper' : (TS.themeOf(deck) === 'paper' ? 'midnight' : TS.themeOf(deck)); changed(true); snapshot(); panel(); toast(n ? `${n}장의 밝기를 바꿨습니다 — 사진 위 글자는 확인해 주세요 · 되돌리려면 Ctrl+Z` : '이미 모두 그 밝기입니다'); }; });
     sh.querySelector('#mOk').onclick = () => { const map = {}; sh.querySelectorAll('input[type=color]').forEach(i => { if (i.value.toLowerCase() !== hex(i.dataset.k)) map[i.dataset.k] = [1, 3, 5].map(n => parseInt(i.value.slice(n, n + 2), 16)); }); const n = Object.keys(map).length; closeModal(); if (!n) return;
       each(h => h.replace(RE, (m, r, g, b, at) => { if (noise(h, at)) return m; const t = map[`${+r},${+g},${+b}`]; return t ? m.slice(0, m.indexOf('(') + 1) + t.join(', ') : m; })); changed(true); snapshot(); toast(`색 ${n}가지를 바꿨습니다 — 되돌리려면 Ctrl+Z`); };
   }
@@ -581,7 +596,9 @@
       <p class="muted small">내보내기(PPTX · PDF · 단독 HTML · 교안 파일)는 위쪽 [내보내기] 단추에 있습니다.</p>
       <div class="row end"><button class="btn pri" id="mOk">확인</button></div>`);
     const set = (k, v) => { if ((deck[k] || '') !== v) { if (v === '' || v === 0) delete deck[k]; else deck[k] = v; changed(true); } };
-    sh.querySelector('#sTheme').onchange = e => { set('theme', e.target.value); panel(); }; sh.querySelector('#sTr').onchange = e => set('transition', e.target.value);
+    sh.querySelector('#sTheme').onchange = e => { const now = e.target.value === 'paper';
+      if (hasDpv() && confirm(`옮겨 온 장은 색이 박혀 있어 테마만 바꾸면 그대로입니다.\n옮겨 온 장도 모두 ${now ? '밝은' : '어두운'} 바탕으로 맞출까요?\n(바탕 · 글자 · 선의 밝기를 뒤집습니다. 강조색과 사진은 그대로 둡니다. 사진 위에 놓인 글자는 바꾼 뒤 확인해 주세요. Ctrl+Z 로 되돌릴 수 있습니다.)`)) flipTone(now ? 'light' : 'dark');
+      set('theme', e.target.value); changed(true); snapshot(); panel(); }; sh.querySelector('#sTr').onchange = e => set('transition', e.target.value);
     sh.querySelector('#mOk').onclick = () => {
       const a = sh.querySelector('#sAccent').value.trim(); set('accent', /^#[0-9a-f]{3,8}$/i.test(a) ? a : '');
       set('org', sh.querySelector('#sOrg').value.trim()); set('audience', sh.querySelector('#sAud').value.trim()); set('minutes', +sh.querySelector('#sMin').value || 0); set('footer', sh.querySelector('#sFoot').value.trim()); set('folder', sh.querySelector('#sFolder').value.trim().slice(0, 30)); closeModal(); panel();

@@ -131,7 +131,8 @@ const TSPptx = (() => {
           if (cs.fontStyle === 'italic') op.italic = true; if (/underline/.test(cs.textDecorationLine)) op.underline = { style: 'sng' }; if (hi && inl) op.highlight = hi; const ls = parseFloat(cs.letterSpacing); if (ls) op.charSpacing = Math.round(ls * sy * .5 * 10) / 10;
           if (pi < arr.length - 1 || it.br) op.breakLine = true; if (part || op.breakLine) runs.push({ text: part, options: op }); }); });
       if (!runs.length) return; delete runs[runs.length - 1].options.breakLine;
-      out.push({ runs, x: e.x + (x - o.left) * sx, y: e.y + (tr.top - o.top) * sy, w: wd * sx, h: tr.height * sy, align: al, lh, one });
+      const li = b.closest('li[data-step]');
+      out.push({ ls: li ? +li.dataset.step || 0 : 0, runs, x: e.x + (x - o.left) * sx, y: e.y + (tr.top - o.top) * sy, w: wd * sx, h: tr.height * sy, align: al, lh, one });
     });
     let paint = false; for (const n of box.querySelectorAll('*')) { if (n.closest('svg') || /^(HR|LI|IMG|CANVAS)$/.test(n.tagName)) { paint = true; break; } const c = getComputedStyle(n);
       if (rgbHex(c.backgroundColor) || c.backgroundImage !== 'none' || c.boxShadow !== 'none' || ['Top', 'Right', 'Bottom', 'Left'].some(k => parseFloat(c['border' + k + 'Width']) > 0 && c['border' + k + 'Style'] !== 'none' && rgbHex(c['border' + k + 'Color'])) || /underline|line-through/.test(c.textDecorationLine)) { paint = true; break; } }
@@ -140,10 +141,13 @@ const TSPptx = (() => {
   async function addDpv(sl, e, box, i, N) {
     let html = TS.cleanRaw(e.html); if (e.pg) html = html.replace(/⟦n⟧/g, i + 1).replace(/⟦N⟧/g, N);
     const bw = +e.bw || e.w, bh = +e.bh || e.h; const frame = h => `<div style="position:absolute;left:0;top:0;width:${bw}px;height:${bh}px;transform-origin:0 0;transform:scale(${e.w / bw},${e.h / bh})">${h}</div>`;
-    const whole = !!e.rot; const texts = dpvTexts(e, html); const tr = e.alpha != null ? { transparency: Math.round((1 - +e.alpha) * 100) } : {};
-    if (whole || texts.paint) { const d = await rasterHtml(frame(html), e.w, e.h, { hideText: !whole, font: whole || /<text[\s>]/.test(html) }); if (d) sl.addImage(Object.assign({ data: b64(d) }, box, tr)); }
-    if (whole) return;
-    texts.forEach(t => sl.addText(t.runs, { x: t.x / IN, y: t.y / IN, w: Math.max(.05, t.w / IN), h: Math.max(.05, t.h / IN), align: t.align, valign: 'top', margin: 0, fit: 'none', wrap: !t.one || t.align !== 'left', lineSpacingMultiple: Math.round(t.lh / 1.2 * 100) / 100, fontFace: 'Pretendard' }));
+    const whole = !!e.rot; const texts = dpvTexts(e, html); const tr = e.alpha != null ? { transparency: Math.round((1 - +e.alpha) * 100) } : {}; let k = 0; const info = { li: [] };
+    /* 차트: PowerPoint 에서는 '닦아내기'로 자라나게 (세로 막대 = 아래에서, 가로 막대 · 선 = 왼쪽에서) */
+    if (e.kind === 'chart') info.chart = /data-ca="x"|data-ca="draw"/.test(html) ? 'left' : /data-ca="y"/.test(html) ? 'down' : 'fade';
+    if (whole || texts.paint) { const d = await rasterHtml(frame(html), e.w, e.h, { hideText: !whole, font: whole || /<text[\s>]/.test(html) }); if (d) { sl.addImage(Object.assign({ data: b64(d) }, box, tr)); k++; } }
+    if (whole) return info;
+    texts.forEach(t => { sl.addText(t.runs, { x: t.x / IN, y: t.y / IN, w: Math.max(.05, t.w / IN), h: Math.max(.05, t.h / IN), align: t.align, valign: 'top', margin: 0, fit: 'none', wrap: !t.one || t.align !== 'left', lineSpacingMultiple: Math.round(t.lh / 1.2 * 100) / 100, fontFace: 'Pretendard' }); if (t.ls > 0) info.li.push({ k, step: t.ls }); k++; });
+    return info;
   }
   async function addEl(p, sl, e, pal, i, N) {
     if (e.hide) return; const box = { x: e.x / IN, y: e.y / IN, w: Math.max(.02, e.w / IN), h: Math.max(.02, e.h / IN) }; if (e.rot) box.rotate = +e.rot;
@@ -187,7 +191,12 @@ const TSPptx = (() => {
       let count = 0; ['addText', 'addShape', 'addImage', 'addTable'].forEach(m => { const f = sl[m].bind(sl); sl[m] = (...a) => { count++; return f(...a); }; }); const marks = []; // 요소가 PPTX 의 몇 번째 개체가 됐는지 적어 둔다 (모션을 걸 때 씀)
       sl.background = { data: b64(await background(deck, s, pal)) };
       const list = [...(s.layout === 'free' ? [] : TS.explode(deck, s, i, N)), ...(Array.isArray(s.els) ? s.els : [])];
-      for (const e of list) { const n0 = count; try { await addEl(p, sl, e, pal, i, N); } catch (err) { console.warn('PPTX 요소 건너뜀', e.type, err); } if (count > n0 && (+e.step > 0 || +e.exit > 0)) marks.push({ from: n0, to: count, step: Math.round(+e.step || 0), exit: Math.round(+e.exit || 0), anim: e.anim || 'rise', dur: +e.dur > 0 ? +e.dur : .8 }); }
+      for (const e of list) { const n0 = count; let info = null; try { info = await addEl(p, sl, e, pal, i, N); } catch (err) { console.warn('PPTX 요소 건너뜀', e.type, err); } if (count <= n0) continue;
+        const st = Math.round(+e.step || 0), ex = Math.round(+e.exit || 0), dur = +e.dur > 0 ? +e.dur : .8; const li = (info && info.li) || []; const ch = info && info.chart;
+        /* 한 줄씩 나오는 목록: 줄마다 그 클릭에, 나머지 개체는 요소의 클릭에. 차트: 클릭 없이 열리는 것은 장이 열릴 때 저절로 자라난다 */
+        if (li.length) { const own = new Set(li.map(x => n0 + x.k)); for (let q = n0; q < count; q++) { if (own.has(q)) continue; if (st > 0 || ex > 0) marks.push({ from: q, to: q + 1, step: st, exit: ex, anim: e.anim || 'rise', dur }); } li.forEach(x => marks.push({ from: n0 + x.k, to: n0 + x.k + 1, step: x.step, exit: ex, anim: 'fade', dur: .5 })); }
+        else if (ch && ch !== 'fade') { marks.push({ from: n0, to: n0 + 1, step: st, exit: ex, anim: 'wipe', dir: ch, dur: .8, auto: st === 0 }); if (count > n0 + 1) marks.push({ from: n0 + 1, to: count, step: st, exit: ex, anim: 'fade', dur: .5, auto: st === 0, late: true }); }
+        else if (st > 0 || ex > 0) marks.push({ from: n0, to: count, step: st, exit: ex, anim: e.anim || 'rise', dur }); }
       const elCount = count;
       if (s.source && !s.bare) sl.addText(String(s.source).replace(/\*/g, ''), { x: 128 / IN, y: 978 / IN, w: 1664 / IN, h: 30 / IN, fontSize: 10.5, color: pal.muted.slice(1), fontFace: 'Pretendard', margin: 0 });
       if (s.layout !== 'cover' && !s.bare) {
@@ -207,15 +216,16 @@ const TSPptx = (() => {
      · 사라지는 요소 → "끝내기(밝기 변화)"   · 강조 효과와 세부 효과 종류는 옮기지 않는다(가장 가까운 것으로) */
   const TR = { fade: '<p:fade/>', slide: '<p:push dir="l"/>', up: '<p:push dir="u"/>', cover: '<p:cover dir="l"/>', wipe: '<p:wipe dir="r"/>', zoom: '<p:zoom dir="in"/>', blur: '<p:fade/>', morph: '<p:fade/>' };
   function timingXml(marks, ids) {
-    const steps = {}; marks.forEach(m => { const sp = ids.slice(m.from, m.to); if (!sp.length) return; if (m.step > 0) (steps[m.step] = steps[m.step] || []).push({ sp, kind: 'in', m }); if (m.exit > m.step) (steps[m.exit] = steps[m.exit] || []).push({ sp, kind: 'out', m }); });
+    const steps = {}; marks.forEach(m => { const sp = ids.slice(m.from, m.to); if (!sp.length) return; if (m.step > 0 || m.auto) (steps[m.step > 0 ? m.step : 0] = steps[m.step > 0 ? m.step : 0] || []).push({ sp, kind: 'in', m }); if (m.exit > m.step) (steps[m.exit] = steps[m.exit] || []).push({ sp, kind: 'out', m }); });
     const keys = Object.keys(steps).map(Number).sort((a, b) => a - b); if (!keys.length) return ''; let id = 2; const nid = () => ++id;
-    const eff = (spid, it, first) => { const node = first ? 'clickEffect' : 'withEffect'; const dur = Math.max(100, Math.round(it.m.dur * 1000)); const tgt = `<p:tgtEl><p:spTgt spid="${spid}"/></p:tgtEl>`;
+    const eff = (spid, it, first, auto) => { const node = first ? (auto ? 'afterEffect' : 'clickEffect') : 'withEffect'; const down = it.m.dir === 'down'; const late = it.m.late ? 600 : 0; const dur = Math.max(100, Math.round(it.m.dur * 1000)); const tgt = `<p:tgtEl><p:spTgt spid="${spid}"/></p:tgtEl>`;
       const vis = (v, delay) => `<p:set><p:cBhvr><p:cTn id="${nid()}" dur="1" fill="hold"><p:stCondLst><p:cond delay="${delay}"/></p:stCondLst></p:cTn>${tgt}<p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr><p:to><p:strVal val="${v}"/></p:to></p:set>`;
       if (it.kind === 'in') { const none = it.m.anim === 'none', wipe = it.m.anim === 'wipe';
-        return `<p:par><p:cTn id="${nid()}" presetID="${none ? 1 : wipe ? 22 : 10}" presetClass="entr" presetSubtype="${wipe ? 8 : 0}" fill="hold" nodeType="${node}"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>${vis('visible', 0)}${none ? '' : `<p:animEffect transition="in" filter="${wipe ? 'wipe(left)' : 'fade'}"><p:cBhvr><p:cTn id="${nid()}" dur="${dur}"/>${tgt}</p:cBhvr></p:animEffect>`}</p:childTnLst></p:cTn></p:par>`; }
+        return `<p:par><p:cTn id="${nid()}" presetID="${none ? 1 : wipe ? 22 : 10}" presetClass="entr" presetSubtype="${wipe ? (down ? 4 : 8) : 0}" fill="hold" nodeType="${node}"><p:stCondLst><p:cond delay="${late}"/></p:stCondLst><p:childTnLst>${vis('visible', 0)}${none ? '' : `<p:animEffect transition="in" filter="${wipe ? (down ? 'wipe(down)' : 'wipe(left)') : 'fade'}"><p:cBhvr><p:cTn id="${nid()}" dur="${dur}"/>${tgt}</p:cBhvr></p:animEffect>`}</p:childTnLst></p:cTn></p:par>`; }
       return `<p:par><p:cTn id="${nid()}" presetID="10" presetClass="exit" presetSubtype="0" fill="hold" nodeType="${node}"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst><p:animEffect transition="out" filter="fade"><p:cBhvr><p:cTn id="${nid()}" dur="500"/>${tgt}</p:cBhvr></p:animEffect>${vis('hidden', 499)}</p:childTnLst></p:cTn></p:par>`; };
-    const clicks = keys.map(k => { let first = true; const inner = steps[k].map(it => it.sp.map(spid => { const x = eff(spid, it, first); first = false; return x; }).join('')).join('');
-      return `<p:par><p:cTn id="${nid()}" fill="hold"><p:stCondLst><p:cond delay="indefinite"/></p:stCondLst><p:childTnLst><p:par><p:cTn id="${nid()}" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>${inner}</p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par>`; }).join('');
+    const clicks = keys.map(k => { let first = true; const inner = steps[k].map(it => it.sp.map(spid => { const x = eff(spid, it, first, k === 0); first = false; return x; }).join('')).join('');
+      /* 0 = 클릭 없이 장이 열릴 때 저절로 (PowerPoint 의 '이전 효과 다음에') */
+      return `<p:par><p:cTn id="${nid()}" fill="hold"><p:stCondLst><p:cond delay="indefinite"/>${k === 0 ? '<p:cond evt="onBegin" delay="0"><p:tn val="2"/></p:cond>' : ''}</p:stCondLst><p:childTnLst><p:par><p:cTn id="${nid()}" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>${inner}</p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par>`; }).join('');
     return `<p:timing><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst><p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq"><p:childTnLst>${clicks}</p:childTnLst></p:cTn><p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst><p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq></p:childTnLst></p:cTn></p:par></p:tnLst></p:timing>`;
   }
   async function finish(p) {
