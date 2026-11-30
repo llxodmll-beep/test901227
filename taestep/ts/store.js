@@ -88,6 +88,7 @@ const TSStore = (() => {
   /* 교안 저장: 다른 곳에서 먼저 저장했는지 확인 → 내 그림을 media/ 로 올림 → 교안 · 목록을 올림
      opt.force = 다른 곳의 저장본을 덮어씀 */
   async function save(deck, onStep, opt) {
+    guard();
     const say = t => { if (onStep) onStep(t); };
     deck.id = deck.id || fileId(deck.title); deck.app = 'taestep';
     if (!repo().token) throw err('GitHub 연결이 필요합니다', { code: 'notoken' });
@@ -117,5 +118,9 @@ const TSStore = (() => {
   async function history(id) { const c = repo(); const a = await api(`${base()}/commits?sha=${encodeURIComponent(c.branch)}&path=${encodeURIComponent(`${ROOT}decks/${id}.json`)}&per_page=30&t=${Date.now()}`); return (a || []).map(x => ({ sha: x.sha, at: x.commit.committer.date, msg: x.commit.message.split('\n')[0] })); }
   async function version(id, sha) { const f = await getFile(`${ROOT}decks/${id}.json`, sha); const d = JSON.parse(await fileText(f)); d.id = id; return d; }
   async function media() { try { const r = await fetch(bust('media/index.json'), { cache: 'no-store' }); if (r.ok) return (await r.json()).items || []; } catch (e) { } return []; }
-  return { fileId, list, load, open, repoDeck, draftGet, draftPut, draftDel, keepPut, keepList, keepDel, save, remote, history, version, repo, setToken, media, meta, same, diff, pending };
+  /* 앱 설정 파일(taestep/<이름>)을 저장소에 쓴다 — 관리자 설정(admin.json) */
+  const filePut = (name, text, message) => put(ROOT + name, b64(text), message);
+  /* 보기 전용(게스트)에서는 저장소에 쓰지 않는다 (화면에서 단추를 감추는 것과 따로, 한 번 더 막는다) */
+  const guard = () => { if (typeof TSAccess !== 'undefined' && TSAccess.isGuest) throw err('보기 전용(게스트)이라 저장할 수 없습니다 — 관리자로 들어가 주세요', { code: 'guest' }); };
+  return { filePut, fileId, list, load, open, repoDeck, draftGet, draftPut, draftDel, keepPut, keepList, keepDel, save, remote, history, version, repo, setToken, media, meta, same, diff, pending };
 })();

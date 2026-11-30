@@ -7,23 +7,46 @@
   let toastT = 0; const toast = (t, bad, ms) => { const o = $('toast'); o.textContent = t; o.className = 'toast' + (bad ? ' bad' : ''); o.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { o.hidden = true; }, ms || 3600); };
   const when = iso => { if (!iso) return ''; const d = new Date(iso); return isNaN(d) ? '' : `${d.getFullYear()}.${TS.pad(d.getMonth() + 1)}.${TS.pad(d.getDate())}`; };
 
+  const A = typeof TSAccess !== 'undefined' ? TSAccess : null; if (A) await A.ready; const guest = () => !!(A && A.isGuest);
+  /* 관리자 단추 · 안내 줄 */
+  function access() {
+    if (!A) return; const b = $('btAdmin'), n = $('accNote'); b.hidden = false; b.textContent = A.state === 'guest' ? '관리자' : A.state === 'admin' ? '관리자 ✓' : '관리자 비밀번호 정하기';
+    if (A.state === 'unset') { n.hidden = false; n.className = 'acc-note'; n.innerHTML = '<span><b>관리자 비밀번호가 아직 없습니다.</b> 지금은 누구나 편집 화면에 들어올 수 있습니다(저장은 GitHub 토큰이 있어야 됩니다).</span><button class="btn pri" id="anSet">비밀번호 정하기</button>'; n.querySelector('#anSet').onclick = () => A.askSet('first', () => location.reload()); }
+    else if (A.state === 'guest') { n.hidden = false; n.className = 'acc-note plain'; n.textContent = '보기 전용입니다 — 교안 보기와 발표만 할 수 있습니다. 편집은 오른쪽 위 [관리자] 로 들어가세요.'; }
+    else n.hidden = true;
+  }
+  if (A) $('btAdmin').onclick = () => {
+    if (A.state === 'guest') return A.askLogin(() => location.reload()); if (A.state === 'unset') return A.askSet('first', () => location.reload());
+    const sh = modal(`<h3>관리자 모드</h3><p class="muted">이 기기는 관리자로 들어와 있습니다(들어온 날부터 30일 유지).</p><div class="xlist"><button id="amLock"><b>잠그기</b><small>이 기기를 바로 보기 전용으로 되돌립니다</small></button><button id="amPw"><b>비밀번호 바꾸기</b><small>새 비밀번호를 저장소에 저장합니다(GitHub 토큰 필요)</small></button><button id="amFold"><b>폴더 잠금</b><small>잠근 폴더의 교안은 게스트 목록에서 숨깁니다</small></button></div><div class="row end"><button class="btn ghost" id="mClose">닫기</button></div>`);
+    sh.querySelector('#mClose').onclick = close; sh.querySelector('#amLock').onclick = () => { A.lock(); location.reload(); }; sh.querySelector('#amPw').onclick = () => { close(); A.askSet('change', () => toast('관리자 비밀번호를 바꿨습니다 — 다른 기기에는 1~2분 뒤부터 적용됩니다', false, 7000)); }; sh.querySelector('#amFold').onclick = () => { close(); folderLock(); };
+  };
+  async function folderLock() {
+    const names = [...new Set((await TSStore.list()).map(x => x.folder || '').filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko')); const cur = new Set(A.locked());
+    const sh = modal(`<h3>폴더 잠금</h3><p class="muted small">잠근 폴더의 교안은 게스트의 목록에 나오지 않고, 게스트가 발표 주소를 직접 쳐도 앱이 열어 주지 않습니다. <b>다만 저장소가 공개라 교안 파일 자체는 주소를 아는 사람이 받을 수 있습니다</b> — 내용을 숨기는 기능은 아닙니다.</p>
+      ${names.length ? `<div class="lockrows">${names.map(n => `<label><input type="checkbox" value="${E(n)}"${cur.has(n) ? ' checked' : ''}> 🔒 ${E(n)}</label>`).join('')}</div>` : '<p class="muted">폴더가 없습니다. 편집 화면의 [교안 설정 → 폴더] 에서 폴더 이름을 먼저 정해 주세요.</p>'}
+      <p class="acc-msg" id="lkMsg" hidden></p><div class="row end"><button class="btn ghost" id="mClose">닫기</button>${names.length ? '<button class="btn pri" id="mOk">저장</button>' : ''}</div>`);
+    sh.querySelector('#mClose').onclick = close; const ok = sh.querySelector('#mOk'); if (!ok) return;
+    ok.onclick = async () => { const m = sh.querySelector('#lkMsg'); ok.disabled = true; m.hidden = false; m.className = 'acc-msg'; m.textContent = '저장하는 중…';
+      try { await A.setLocked([...sh.querySelectorAll('input:checked')].map(i => i.value)); close(); toast('폴더 잠금을 저장했습니다 — 다른 기기에는 1~2분 뒤부터 적용됩니다', false, 7000); draw(); } catch (e) { ok.disabled = false; m.className = 'acc-msg bad'; m.textContent = e.code === 'notoken' ? 'GitHub 연결이 필요합니다 — 오른쪽 위 [GitHub 연결]' : (e.message || String(e)); } };
+  }
   async function draw() {
-    const all = await TSStore.list(); const box = $('decks');
+    access();
+    let all = await TSStore.list(); const box = $('decks'); if (guest()) all = all.filter(x => x.where === 'repo' && !A.isLocked(x.folder));
     /* 폴더: 교안의 folder 이름으로 묶어 고른 폴더만 보여 준다 (고른 폴더는 이 기기에 기억) */
     const names = [...new Set(all.map(x => x.folder || '').filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko')); let pick = ''; try { pick = localStorage.getItem('taestep:folder') || ''; } catch (e) { }
     if (pick && pick !== '\u0000' && !names.includes(pick)) pick = ''; const none = all.filter(x => !x.folder).length;
-    const fb = $('folders'); if (fb) { fb.hidden = !names.length; fb.innerHTML = names.length ? [['', '전체', all.length], ...names.map(n => [n, n, all.filter(x => x.folder === n).length]), ...(none ? [['\u0000', '폴더 없음', none]] : [])].map(([k, t, c]) => `<button class="chip${pick === k ? ' on' : ''}" data-f="${E(k)}">${E(t)} <small>${c}</small></button>`).join('') : '';
+    const fb = $('folders'); if (fb) { fb.hidden = !names.length; fb.innerHTML = names.length ? [['', '전체', all.length], ...names.map(n => [n, n, all.filter(x => x.folder === n).length]), ...(none ? [['\u0000', '폴더 없음', none]] : [])].map(([k, t, c]) => `<button class="chip${pick === k ? ' on' : ''}" data-f="${E(k)}">${A && A.isLocked(k) ? '<span class="lk">🔒</span>' : ''}${E(t)} <small>${c}</small></button>`).join('') : '';
       fb.onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; try { localStorage.setItem('taestep:folder', b.dataset.f); } catch (err) { } draw(); }; }
     const items = !pick ? all : pick === '\u0000' ? all.filter(x => !x.folder) : all.filter(x => x.folder === pick);
     $('count').textContent = all.length ? (items.length === all.length ? `${all.length}개` : `${items.length}개 / 전체 ${all.length}개`) : '';
     if (!items.length) { box.innerHTML = '<p class="muted">아직 교안이 없습니다. [+ 새 교안] 으로 시작하세요.</p>'; return; }
     box.innerHTML = items.map(x => `<article class="deck" data-id="${E(x.id)}"><a class="pic" href="play.html?deck=${encodeURIComponent(x.id)}" title="발표"></a>
       <div class="info"><h3>${E(x.title)}</h3><p>${[x.audience, x.minutes ? x.minutes + '분' : '', x.slides + '장', when(x.modified), x.folder ? '📁 ' + x.folder : ''].filter(Boolean).map(E).join(' · ')}${x.where !== 'repo' ? ` <span class="tag">${x.where === 'device' ? '저장 안 됨 · 이 기기에만 있음' : '저장 안 한 변경 있음'}</span>` : ''}</p>
-      <div class="row"><a class="btn pri" href="play.html?deck=${encodeURIComponent(x.id)}">▶ 발표</a><a class="btn ${x.where !== 'repo' ? 'pri' : 'ghost'}" href="studio.html?deck=${encodeURIComponent(x.id)}">${x.where !== 'repo' ? '이어서 편집' : '편집'}</a><button class="btn ghost" data-act="export">내보내기</button><button class="btn ghost" data-act="copy">복제</button>${x.where === 'device' ? '<button class="btn ghost danger" data-act="del">지우기</button>' : ''}</div></div></article>`).join('');
+      <div class="row"><a class="btn pri" href="play.html?deck=${encodeURIComponent(x.id)}">▶ 발표</a>${guest() ? '' : `<a class="btn ${x.where !== 'repo' ? 'pri' : 'ghost'}" href="studio.html?deck=${encodeURIComponent(x.id)}">${x.where !== 'repo' ? '이어서 편집' : '편집'}</a><button class="btn ghost" data-act="export">내보내기</button><button class="btn ghost" data-act="copy">복제</button>${x.where === 'device' ? '<button class="btn ghost danger" data-act="del">지우기</button>' : ''}`}</div></div></article>`).join('');
     for (const a of box.querySelectorAll('.deck')) { const d = await TSStore.load(a.dataset.id); if (d && d.slides && d.slides[0]) TS.thumb(d, d.slides[0], 0, d.slides.length, a.querySelector('.pic')); }
   }
   $('decks').addEventListener('click', async e => {
-    const b = e.target.closest('button[data-act]'); if (!b) return; const id = b.closest('.deck').dataset.id;
+    const b = e.target.closest('button[data-act]'); if (!b || guest()) return; const id = b.closest('.deck').dataset.id;
     if (b.dataset.act === 'export') { const d = await TSStore.load(id); if (!d) return;
       const sh = modal(`<h3>내보내기 — ${E(d.title || id)}</h3><div class="xlist">${TSExport.ITEMS.map(([k, t, s]) => `<button data-x="${k}"><b>${t}</b><small>${s}</small></button>`).join('')}</div><p class="muted small">이 기기에 저장 안 한 작업본이 있으면 그 내용으로 내보냅니다.</p><div class="row end"><button class="btn ghost" id="mClose">닫기</button></div>`);
       sh.querySelector('#mClose').onclick = close;

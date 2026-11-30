@@ -9,6 +9,9 @@
   const ALONE = !!window.TS_DECK, EMBED = !!q.get('embed') && window.parent !== window; // 단독 HTML · 편집 화면 안에서 띄운 발표
   const deck = window.TS_DECK || (id ? await TSStore.load(id) : null);
   if (!deck || !Array.isArray(deck.slides) || !deck.slides.length) { document.body.innerHTML = '<div class="empty-page"><h1>교안을 찾지 못했습니다</h1><p><a href="./">목록으로 돌아가기</a></p></div>'; return; }
+  /* 보기 전용(게스트): 발표만. 잠근 폴더의 교안과 인쇄(PDF · 유인물)는 관리자만 */
+  if (!ALONE && typeof TSAccess !== 'undefined') { await TSAccess.ready; if (TSAccess.isGuest && (TSAccess.isLocked(deck.folder) || q.get('print'))) { const why = TSAccess.isLocked(deck.folder) ? '잠긴 폴더의 교안입니다' : '인쇄 · PDF 내보내기는 관리자만 할 수 있습니다';
+    document.body.innerHTML = `<div class="empty-page"><h1>${why}</h1><p>지금은 보기 전용(게스트)입니다.</p><p class="row" style="justify-content:center;gap:10px"><button class="btn pri" id="gIn">관리자로 들어가기</button><a class="btn ghost" href="./">목록으로</a></p></div>`; document.getElementById('gIn').onclick = () => TSAccess.askLogin(() => location.reload()); return; } }
   document.title = deck.title + ' — TAESTEP';
   const S = deck.slides, N = S.length;
   const ch = 'BroadcastChannel' in window && !ALONE ? new BroadcastChannel('taestep:' + id) : null;
