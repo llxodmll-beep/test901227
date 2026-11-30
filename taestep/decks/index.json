@@ -1,6 +1,17 @@
 {
  "items": [
   {
+   "id": "심폐소생술 · AED 실습 60분 (소방안전관리자)",
+   "title": "심폐소생술 · AED 실습(한국소방안전원)",
+   "subtitle": "",
+   "audience": "",
+   "minutes": 0,
+   "slides": 45,
+   "theme": "midnight",
+   "modified": "2026-11-30T21:17:25.554Z",
+   "folder": ""
+  },
+  {
    "id": "드론 활용 전략 (TAESTEP 견본)",
    "title": "현장지휘관의 두 번째 눈, 드론 활용 전략",
    "subtitle": "TAESTEP 견본",
@@ -174,17 +185,6 @@
    "theme": "midnight",
    "modified": "2026-11-30T01:30:13.006Z",
    "folder": "작업"
-  },
-  {
-   "id": "심폐소생술 · AED 실습 60분 (소방안전관리자)",
-   "title": "심폐소생술 · AED 실습 60분 (소방안전관리자)",
-   "subtitle": "DPV 에서 옮김",
-   "audience": "",
-   "minutes": 0,
-   "slides": 45,
-   "theme": "midnight",
-   "modified": "2026-11-30T01:30:55.809Z",
-   "folder": ""
   },
   {
    "id": "심폐소생술_AED_60분_교안소방안전관리자",
