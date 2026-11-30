@@ -87,6 +87,8 @@ DPV(`app/` · `decks/`)와는 따로 만든 앱이다. 코드를 서로 섞지 �
 - 고친 뒤에는 편집 화면을 실제로 띄워 넣기 · 옮기기 · 되돌리기 · 발표 화면 · PPTX 까지 확인한다.
 - 장 유형을 더할 때: `LAYOUTS` 에 칸 정의 → `R` 에 그리는 함수 → `engine.css` 에 `.L-<이름>` → 이 표에 한 줄.
 - 화면 파일을 더하면 `taestep/sw.js` 의 `CORE` 와 `CACHE` 번호를 함께 고친다.
+- 관리자 모드 = `ts/access.js`(`TSAccess`: ready · state(unset · guest · admin) · login · lock · setPassword · setLocked · gate). 설정은 저장소의 `taestep/admin.json`{ salt, iter, hash, locked[] }. 관리자만 쓰는 단추에는 `data-admin` 을 붙이고(게스트에서 CSS 로 감춤), 관리자만 쓰는 화면은 맨 앞에서 `await TSAccess.gate()` 로 막고, 저장은 `store.js` 의 `guard()` 가 한 번 더 막는다. 새 화면 · 새 단추를 만들 때 이 세 가지를 지킨다.
+- 검사할 때는 `admin.json` 요청과 GitHub API 를 흉내 내어 본다(실제 저장소에 비밀번호 파일을 만들지 않는다). 설정 파일을 읽지 못하면 열어 주지 않고 게스트로 둔다.
 - 교안의 `folder`(이름) = 첫 화면의 폴더 묶음(목록 `index.json` 의 items 에도 같은 값). 편집 화면 [교안 설정] 에서 바꾼다.
 - 옮겨 온 요소 안의 표시: `data-ca`(차트 조각이 자라나는 움직임 y · x · draw · fade · pop, `data-cd` 늦춤), `li[data-step]`(목록 한 줄씩). 발표 화면에서만 움직인다(`engine.css` 맨 아래).
 - 글꼴: Pretendard · Noto Serif KR 굵게(전체, `ts/fonts/serif700/` 조각 + `ts/fonts-serif.css` — `deck.fonts` 에 있을 때만 불러옴) · KaTeX 글꼴은 앱에 들어 있다(`ts/vendor/katex/`). 그 밖의 `deck.fonts` 는 Google Fonts 에서 받는다.

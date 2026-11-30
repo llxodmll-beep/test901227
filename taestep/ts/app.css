@@ -301,3 +301,11 @@ body.play .toast, body.presenter .toast { background: #17325C; }
 /* 교안 설정: 색 한꺼번에 바꾸기 */
 .crows { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; max-height: 46vh; overflow: auto; margin: 10px 0; }
 .crows label { display: flex; align-items: center; gap: 10px; font-size: 14px; } .crows i { width: 26px; height: 26px; border-radius: 6px; border: 1px solid rgba(0, 0, 0, .18); flex: none; } .crows input[type=color] { width: 44px; height: 30px; padding: 0; border: 1px solid rgba(0, 0, 0, .18); border-radius: 6px; background: none; } .crows span { flex: 1; color: var(--a-muted, #667085); }
+
+/* 관리자 모드: 보기 전용(게스트)에서는 [data-admin] 을 감춘다 */
+.is-guest [data-admin] { display: none !important; }
+.acc-note { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: -4px 0 18px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--a-warn-soft, #F0D9B5); background: rgba(163, 90, 0, .05); font-size: 14px; }
+.acc-note.plain { border-color: var(--a-line, #D5DAE3); background: #fff; color: var(--a-muted, #667085); }
+.acc-msg { margin: 6px 0 0; font-size: 14px; color: var(--a-muted, #667085); } .acc-msg.bad { color: #B42318; }
+.sheet.acc .f { margin-bottom: 12px; } .acc-gate h1 { font-size: 26px; margin: 0 0 6px; } .acc-gate p { margin: 4px 0; }
+.chip .lk { margin-right: 4px; } .lockrows { display: grid; gap: 8px; margin: 12px 0; } .lockrows label { display: flex; align-items: center; gap: 10px; font-size: 15px; }

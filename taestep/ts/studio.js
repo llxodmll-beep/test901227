@@ -5,6 +5,8 @@
 (async () => {
   const $ = id => document.getElementById(id);
   const E = TS.E;
+  /* 편집 화면은 관리자만 (주소를 직접 쳐서 들어와도 막는다) */
+  if (typeof TSAccess !== 'undefined' && !(await TSAccess.gate('편집할'))) return;
   const q = new URLSearchParams(location.search); const id = q.get('deck') || '';
   /* ---------- 알림 · 창 ---------- */
   let toastT = 0;

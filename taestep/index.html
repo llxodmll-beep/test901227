@@ -8,9 +8,10 @@
 <header class="top">
   <a class="brand" href="./"><img src="icon.svg" alt=""><b>TAESTEP</b></a>
   <span class="sp"></span>
-  <button id="btGh" class="btn ghost">GitHub 연결</button>
+  <button id="btAdmin" class="btn ghost" hidden>관리자</button>
+  <button id="btGh" class="btn ghost" data-admin>GitHub 연결</button>
   <button id="btInstall" class="btn ghost" hidden>앱으로 설치</button>
-  <button id="btNew" class="btn pri">+ 새 교안</button>
+  <button id="btNew" class="btn pri" data-admin>+ 새 교안</button>
 </header>
 <main class="home-main">
   <section class="hero">
@@ -20,6 +21,7 @@
   </section>
   <section>
     <div class="sec-head"><h2>내 교안</h2><span id="count" class="muted"></span></div>
+    <div id="accNote" class="acc-note" hidden></div>
     <div id="folders" class="chips" hidden></div>
     <div id="decks" class="deck-grid"><p class="muted">불러오는 중…</p></div>
   </section>
@@ -27,6 +29,6 @@
 </main>
 <div id="modal" class="modal" hidden></div>
 <div id="toast" class="toast" hidden></div>
-<script src="ts/icons.js"></script><script src="ts/engine.js"></script><script src="ts/store.js"></script><script src="ts/export.js"></script><script src="ts/home.js"></script>
+<script src="ts/icons.js"></script><script src="ts/engine.js"></script><script src="ts/store.js"></script><script src="ts/access.js"></script><script src="ts/export.js"></script><script src="ts/home.js"></script>
 </body>
 </html>
