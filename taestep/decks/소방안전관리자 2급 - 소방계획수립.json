@@ -7,7 +7,7 @@
  "transition": "fade",
  "from": "dpv",
  "created": "2026-11-17T12:46:19.000Z",
- "modified": "2026-11-29T23:01:48.595Z",
+ "modified": "2026-11-30T01:29:20.291Z",
  "slides": [
   {
    "id": "kq-cover",
@@ -244,7 +244,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1600px;height:150px;color:rgb(55, 65, 81);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:28px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.6;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:28px;box-sizing:border-box\">· 기출 문제 문장을 옮기지 않고, 법령 원문과 공개된 공공 자료의 「사실」만 써서 새로 작성<br style=\"box-sizing:border-box\">· 현행 화재예방법(2022.12 시행) 조문 기준 · 자위소방대 유형은 현행 운영 매뉴얼 기준</div></div>"
     },
     {
-     "id": "6sm4yha0j",
+     "id": "rkcthm05p",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -491,7 +491,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1680px;height:60px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.5;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">※ 등급은 공식 기출 통계가 아닌 작성자 판단입니다. 기출 표시는 응시자 복원 자료로 확인한 것만 붙였습니다(공식 기출 비공개).</div></div>"
     },
     {
-     "id": "n3xxhsa46",
+     "id": "tk88o809f",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -1130,7 +1130,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1680px;height:2px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"1680\" height=\"2\" viewBox=\"0 0 1680 2\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"1680\" height=\"2\" rx=\"0\" fill=\"#E5E7EB\" stroke=\"none\" style=\"fill:rgb(229, 231, 235);width:1680px;height:2px;box-sizing:border-box\"/></svg></div>"
     },
     {
-     "id": "fu8o40a8v",
+     "id": "sgpbtk0da",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -1680,7 +1680,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 소방계획서 표준서식 목적</div></div>"
     },
     {
-     "id": "y1a5h5afw",
+     "id": "5lt8e20k5",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -2013,7 +2013,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률」 제24조 · 같은 법 시행령 제27조</div></div>"
     },
     {
-     "id": "drtbmmajs",
+     "id": "fps13b0o1",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -2386,7 +2386,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:76px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 소방계획서 작성매뉴얼</div></div>"
     },
     {
-     "id": "p9c0acand",
+     "id": "al3a810rj",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -2719,7 +2719,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 소방계획서 작성매뉴얼</div></div>"
     },
     {
-     "id": "yyamdmar4",
+     "id": "00rxp20v4",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -3052,7 +3052,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 소방계획서 작성매뉴얼</div></div>"
     },
     {
-     "id": "u7ia9uauu",
+     "id": "ui2xiy0yy",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -3398,7 +3398,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 소방계획서 작성매뉴얼</div></div>"
     },
     {
-     "id": "a2ktriayg",
+     "id": "5mxt5l12k",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -3731,7 +3731,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: PDCA 사이클</div></div>"
     },
     {
-     "id": "ud1791b22",
+     "id": "h1pf9l16a",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -4104,7 +4104,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:76px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 소방계획서 작성매뉴얼</div></div>"
     },
     {
-     "id": "p3rrisb5r",
+     "id": "fdspa61a5",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -4437,7 +4437,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 소방계획서 작성매뉴얼</div></div>"
     },
     {
-     "id": "23scp8b9l",
+     "id": "xndqkb1dt",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -4783,7 +4783,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 소방계획서 작성매뉴얼</div></div>"
     },
     {
-     "id": "4p97jcbd6",
+     "id": "q624xa1hh",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -5156,7 +5156,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:76px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 소방계획서 작성매뉴얼</div></div>"
     },
     {
-     "id": "qhf9wbbh1",
+     "id": "1z0fgi1l4",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -5489,7 +5489,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 소방계획서 작성매뉴얼</div></div>"
     },
     {
-     "id": "0fsq75bki",
+     "id": "r3c3oo1p0",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -6080,7 +6080,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 소방계획서 작성매뉴얼</div></div>"
     },
     {
-     "id": "0xlwqnbri",
+     "id": "wemuzn1w0",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -6453,7 +6453,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:76px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 소방계획서 작성매뉴얼</div></div>"
     },
     {
-     "id": "f2yvqhbv9",
+     "id": "bhv38h1zk",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -6786,7 +6786,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 소방계획서 작성매뉴얼</div></div>"
     },
     {
-     "id": "gmy5klbyx",
+     "id": "vsvzfy235",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -7119,7 +7119,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 소방계획서 작성매뉴얼</div></div>"
     },
     {
-     "id": "qdyqtec2j",
+     "id": "xngvaz26u",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -7465,7 +7465,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 소방계획서 작성매뉴얼</div></div>"
     },
     {
-     "id": "vokh52c6f",
+     "id": "fsj5j02al",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -7838,7 +7838,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:76px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 소방계획서 작성매뉴얼</div></div>"
     },
     {
-     "id": "8v85kwca1",
+     "id": "63rhh42ec",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -8171,7 +8171,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 소방계획서 작성매뉴얼</div></div>"
     },
     {
-     "id": "5sdedlcdq",
+     "id": "756jzu2hz",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -8504,7 +8504,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 소방계획서 작성매뉴얼</div></div>"
     },
     {
-     "id": "pbqcc8chg",
+     "id": "to1t2v2lu",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -8837,7 +8837,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 소방계획서 작성매뉴얼</div></div>"
     },
     {
-     "id": "g6x06hcl5",
+     "id": "y6bo1h2pf",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -9170,7 +9170,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 소방계획서 작성매뉴얼</div></div>"
     },
     {
-     "id": "f95o6acow",
+     "id": "yzfpo82uc",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -9761,7 +9761,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행령」 제27조 제1항</div></div>"
     },
     {
-     "id": "k4nagncvz",
+     "id": "vgcrof312",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -10094,7 +10094,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행령」 제27조 제1항 제1호</div></div>"
     },
     {
-     "id": "usvfczczr",
+     "id": "k3nnfh34p",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -10427,7 +10427,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행령」 제27조 제1항 제5호</div></div>"
     },
     {
-     "id": "erlylwd3b",
+     "id": "4x1wg438f",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -10773,7 +10773,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행령」 제27조 제1항 제9호</div></div>"
     },
     {
-     "id": "8weuavd6y",
+     "id": "uggbc43c3",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -11119,7 +11119,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행령」 제27조 제1항 제14호</div></div>"
     },
     {
-     "id": "n340vpdat",
+     "id": "f21n5d3fs",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -11452,7 +11452,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행령」 제27조 제1항 제6호</div></div>"
     },
     {
-     "id": "mkvadfdeb",
+     "id": "hlgy573jm",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -11785,7 +11785,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행령」 제27조 제1항 제10호</div></div>"
     },
     {
-     "id": "4y8jmbdi2",
+     "id": "y82o5f3n9",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -12118,7 +12118,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행령」 제27조 제1항 제12호</div></div>"
     },
     {
-     "id": "vcsp1wdls",
+     "id": "t1m7123qz",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -12451,7 +12451,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행령」 제27조 제1항 제7호</div></div>"
     },
     {
-     "id": "3bi1l0dpp",
+     "id": "kmpazl3ul",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -12797,7 +12797,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행령」 제27조 제2항</div></div>"
     },
     {
-     "id": "zv0wm2dtx",
+     "id": "nlyawd3yi",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -13130,7 +13130,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행령」 제27조 제1항 제15호</div></div>"
     },
     {
-     "id": "duimtrdy5",
+     "id": "1cf03b424",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -13490,7 +13490,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:76px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행령」 제27조 제1항</div></div>"
     },
     {
-     "id": "7m2ws2e20",
+     "id": "vtwp2j45s",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -13823,7 +13823,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행령」 제27조 제1항 제2호</div></div>"
     },
     {
-     "id": "aer8yse5o",
+     "id": "igs0w549e",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -14156,7 +14156,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률」 제24조 제5항</div></div>"
     },
     {
-     "id": "uqmnp1e99",
+     "id": "b1cviy4da",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -14719,7 +14719,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률」 제24조 제5항 · <span style=\"color:rgb(4, 120, 87);box-sizing:border-box\">기출 관련: 2024.5 복원</span></div></div>"
     },
     {
-     "id": "phgk4regc",
+     "id": "u1osee4k4",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -15105,7 +15105,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:76px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률」 제24조 제5항 단서 · <span style=\"color:rgb(4, 120, 87);box-sizing:border-box\">기출 관련: 2024.4 복원</span></div></div>"
     },
     {
-     "id": "fpfvmqek6",
+     "id": "1ctkxo4nw",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -15464,7 +15464,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률」 제24조 제5항 · <span style=\"color:rgb(4, 120, 87);box-sizing:border-box\">기출 유사: 2024.4 복원</span></div></div>"
     },
     {
-     "id": "2yiabdenp",
+     "id": "0p61pj4rm",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -15797,7 +15797,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률」 제24조 제5항 제7호</div></div>"
     },
     {
-     "id": "7kl6p8eri",
+     "id": "d76qa54vj",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -16130,7 +16130,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률」 제27조 제3항</div></div>"
     },
     {
-     "id": "9vz07fev8",
+     "id": "z9rjua4yy",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -16463,7 +16463,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률」 제27조 제4항 · 제50조</div></div>"
     },
     {
-     "id": "bdmks7eyx",
+     "id": "1u7b9t52q",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -16796,7 +16796,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률」 제27조 제2항</div></div>"
     },
     {
-     "id": "eg3kxcf2k",
+     "id": "4g13he56f",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -17155,7 +17155,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률」 제25조 제1항 · 같은 법 시행령 제28조 · <span style=\"color:rgb(4, 120, 87);box-sizing:border-box\">기출 유사: 2024.4 복원</span></div></div>"
     },
     {
-     "id": "yv3w8nf6b",
+     "id": "kf5mig5a4",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -17514,7 +17514,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제29조 · <span style=\"color:rgb(4, 120, 87);box-sizing:border-box\">기출 유사: 2024.4 복원</span></div></div>"
     },
     {
-     "id": "4sm5o7fa2",
+     "id": "91ks585du",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -17847,7 +17847,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률」 제24조 제6항</div></div>"
     },
     {
-     "id": "1uuc2bfdk",
+     "id": "45tf2c5hj",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -18180,7 +18180,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률」 제24조 제5항 제1호</div></div>"
     },
     {
-     "id": "5442u6fhd",
+     "id": "k2eu4r5l6",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -18526,7 +18526,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률」 제24조 제3항 · <span style=\"color:rgb(4, 120, 87);box-sizing:border-box\">기출 관련: 2024.5 복원</span></div></div>"
     },
     {
-     "id": "vt084mfl9",
+     "id": "2nueol5ou",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -19089,7 +19089,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제11조 제1항</div></div>"
     },
     {
-     "id": "5iesogfrx",
+     "id": "g9okru5wd",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -19462,7 +19462,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:76px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제11조 제1항</div></div>"
     },
     {
-     "id": "buikzrfvr",
+     "id": "fb3mh4604",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -19835,7 +19835,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:76px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제11조 제2항</div></div>"
     },
     {
-     "id": "yg7noufzg",
+     "id": "qxznuz63p",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -20168,7 +20168,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제11조 제2항</div></div>"
     },
     {
-     "id": "tmdc89g3w",
+     "id": "pr886s67f",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -20501,7 +20501,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제11조 제2항</div></div>"
     },
     {
-     "id": "1qinoxg7n",
+     "id": "ycymlh6b0",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -20834,7 +20834,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제11조 제2항</div></div>"
     },
     {
-     "id": "n61uligbf",
+     "id": "0ynvo06en",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -21167,7 +21167,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제11조 제2항</div></div>"
     },
     {
-     "id": "4b1hcwgf4",
+     "id": "jmaj786ie",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -21500,7 +21500,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제11조 제2항</div></div>"
     },
     {
-     "id": "ix7y2ggir",
+     "id": "igaq046m2",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -21846,7 +21846,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제11조 제5항</div></div>"
     },
     {
-     "id": "oxopmygmk",
+     "id": "01urgg6pt",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -22192,7 +22192,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제11조 제7항</div></div>"
     },
     {
-     "id": "qvalntgq9",
+     "id": "l6k3rx6tk",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -22525,7 +22525,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제11조 제6항</div></div>"
     },
     {
-     "id": "8zkwwlgu4",
+     "id": "y0qhld6xa",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -22858,7 +22858,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제11조 제8항</div></div>"
     },
     {
-     "id": "syj683gxm",
+     "id": "vb391p713",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -23231,7 +23231,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:76px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 자위소방대 운영 매뉴얼</div></div>"
     },
     {
-     "id": "3509vvh1e",
+     "id": "v3exza74q",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -23604,7 +23604,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:76px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 자위소방대 운영 매뉴얼</div></div>"
     },
     {
-     "id": "wip6reh54",
+     "id": "rf5mfx78c",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -23977,7 +23977,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:76px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 자위소방대 운영 매뉴얼</div></div>"
     },
     {
-     "id": "bson5eh8s",
+     "id": "e6yrjz7c2",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -24310,7 +24310,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 자위소방대 운영 매뉴얼</div></div>"
     },
     {
-     "id": "xq4x3qhcg",
+     "id": "74pvmc7fu",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -24643,7 +24643,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 자위소방대 운영 매뉴얼</div></div>"
     },
     {
-     "id": "h23dflhgc",
+     "id": "42oo0n7jg",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -24976,7 +24976,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 자위소방대 운영 매뉴얼</div></div>"
     },
     {
-     "id": "ru0v5ghju",
+     "id": "thja9i7n4",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -25566,7 +25566,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:76px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제11조 제3항</div></div>"
     },
     {
-     "id": "c6b95hhrr",
+     "id": "q8r3cj7ub",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -25899,7 +25899,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제11조 제3항</div></div>"
     },
     {
-     "id": "n03drwhvd",
+     "id": "h1hgzw7y2",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -26272,7 +26272,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:76px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제11조 제4항</div></div>"
     },
     {
-     "id": "sf4fjehz4",
+     "id": "uzfghj81m",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -26605,7 +26605,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제11조 제5항</div></div>"
     },
     {
-     "id": "j8qirli2y",
+     "id": "43q965857",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -26938,7 +26938,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제11조 · 운영 매뉴얼</div></div>"
     },
     {
-     "id": "om6dwhi6j",
+     "id": "cqm0cu88w",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -27271,7 +27271,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행령」 제27조 제1항 제14호 · 소방청 행동요령</div></div>"
     },
     {
-     "id": "a7p7j6ia7",
+     "id": "tvhuad8cl",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -27821,7 +27821,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률」 제36조 제1항</div></div>"
     },
     {
-     "id": "d04rehih7",
+     "id": "b67y4b8ji",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -28154,7 +28154,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률」 제36조 제2항</div></div>"
     },
     {
-     "id": "by8hc6iky",
+     "id": "g71qpi8nb",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -28487,7 +28487,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제34조 제1항</div></div>"
     },
     {
-     "id": "qr53myiom",
+     "id": "8i6al58qy",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -28820,7 +28820,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제34조 제1항 제4호</div></div>"
     },
     {
-     "id": "nzrv1uisd",
+     "id": "1c25cf8un",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -29153,7 +29153,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제34조 제1항 제5호</div></div>"
     },
     {
-     "id": "lqqohgivz",
+     "id": "ikplo48yd",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -29486,7 +29486,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제34조 제3항</div></div>"
     },
     {
-     "id": "6gcqa5izs",
+     "id": "z0veck924",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -29819,7 +29819,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제34조 제4항</div></div>"
     },
     {
-     "id": "a8el8bj3l",
+     "id": "en4xnj95u",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -30152,7 +30152,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률」 제36조 제3항</div></div>"
     },
     {
-     "id": "bm4qolj74",
+     "id": "vxa8gt99i",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -30525,7 +30525,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:76px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제35조 제1항</div></div>"
     },
     {
-     "id": "p5ofxjjas",
+     "id": "udaqgs9db",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -30898,7 +30898,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:76px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제35조 제1항</div></div>"
     },
     {
-     "id": "ssxnc3jf4",
+     "id": "kt4feb9h0",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -31231,7 +31231,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제35조 제1항</div></div>"
     },
     {
-     "id": "z4yob4jj8",
+     "id": "stkifz9ko",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -31564,7 +31564,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행령」 별표 9</div></div>"
     },
     {
-     "id": "2rpw4qjmu",
+     "id": "9klsrz9oa",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -32127,7 +32127,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제36조 제1항</div></div>"
     },
     {
-     "id": "pvs14ujtw",
+     "id": "gzrv209vb",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -32473,7 +32473,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제36조 제1항</div></div>"
     },
     {
-     "id": "hfqxqxjxj",
+     "id": "wsv3vc9yy",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -32819,7 +32819,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제36조 제4항</div></div>"
     },
     {
-     "id": "wrd5wkk17",
+     "id": "iseh5ha2o",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -33192,7 +33192,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:76px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률」 제37조 제2항 · 같은 법 시행령 제38조 · 같은 법 시행규칙 제37조</div></div>"
     },
     {
-     "id": "ojqfavk55",
+     "id": "rjos7ua6l",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -33525,7 +33525,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제36조 제2항</div></div>"
     },
     {
-     "id": "h4j7z7k8w",
+     "id": "21m725aa5",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -33858,7 +33858,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행령」 제39조</div></div>"
     },
     {
-     "id": "99ng5wkcr",
+     "id": "li9p2tadt",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -34218,7 +34218,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:76px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제38조</div></div>"
     },
     {
-     "id": "fjutlvkgo",
+     "id": "u13wrqahp",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -34551,7 +34551,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제39조</div></div>"
     },
     {
-     "id": "w151n2kki",
+     "id": "bwvkpcalc",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -34897,7 +34897,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제10조 제1항</div></div>"
     },
     {
-     "id": "7hsg3ykok",
+     "id": "zad8nuap5",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -35270,7 +35270,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:76px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제10조 제3항</div></div>"
     },
     {
-     "id": "i1566gks9",
+     "id": "nripkaasu",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -35603,7 +35603,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률」 제37조 제1항</div></div>"
     },
     {
-     "id": "jm91wpkvx",
+     "id": "tqgww0awd",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -36206,7 +36206,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:76px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제14조 제1항 · <span style=\"color:rgb(4, 120, 87);box-sizing:border-box\">기출 유사: 2024.4 복원</span></div></div>"
     },
     {
-     "id": "fw015bl2p",
+     "id": "je4xjlb3e",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -36592,7 +36592,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:76px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률」 제26조 제1항 · <span style=\"color:rgb(4, 120, 87);box-sizing:border-box\">기출 유사: 2024.4 복원</span></div></div>"
     },
     {
-     "id": "7jv227l6h",
+     "id": "zstxgvb72",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -36951,7 +36951,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행규칙」 제15조 · <span style=\"color:rgb(4, 120, 87);box-sizing:border-box\">기출 유사: 2024.4 복원</span></div></div>"
     },
     {
-     "id": "2wy7kela8",
+     "id": "6em73wbao",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -37284,7 +37284,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:80px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률 시행령」 별표 4</div></div>"
     },
     {
-     "id": "7bx9r4ldt",
+     "id": "2ig1k1bec",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -37644,7 +37644,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:76px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거: 「화재의 예방 및 안전관리에 관한 법률」 제50조 제3항</div></div>"
     },
     {
-     "id": "rjisuzlho",
+     "id": "xrsnpbbib",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -38477,7 +38477,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:116px;height:54px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"116\" height=\"54\" viewBox=\"0 0 116 54\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"116\" height=\"54\" rx=\"27\" fill=\"#047857\" stroke=\"none\" style=\"fill:rgb(4, 120, 87);width:116px;height:54px;box-sizing:border-box\"/></svg><div style=\"color:rgb(255, 255, 255);font-size:26px;font-weight:700;line-height:1.3;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:flex;position:absolute;left:0px;top:0px;right:0px;bottom:0px;padding-top:2px;padding-right:2px;padding-bottom:2px;padding-left:2px;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">098</div></div></div>"
     },
     {
-     "id": "vobmdhllo",
+     "id": "mcfvkgbm9",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -38917,7 +38917,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1680px;height:40px;color:rgb(75, 85, 99);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.5;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">유사 = 같은 포인트를 묻는 복원 문제 있음 · 관련 = 같은 개념, 다른 포인트 · 번호를 누르면 그 문제로</div></div>"
     },
     {
-     "id": "hlg1wmlpi",
+     "id": "vqrx4nbq1",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -39283,7 +39283,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:520px;height:104px;color:rgb(17, 24, 39);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:28px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:28px;box-sizing:border-box\">소방계획서 포함 사항 15 · 소방안전관리자 업무 9</div></div>"
     },
     {
-     "id": "x9rik9lt7",
+     "id": "sidejwbtq",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -39363,7 +39363,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1680px;height:40px;color:rgb(185, 28, 28);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.5;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">빨간 칸 = ★★★ 핵심 문항</div></div>"
     },
     {
-     "id": "ru8hqclx0",
+     "id": "fm8drhbxk",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -39430,7 +39430,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1680px;height:740px;color:rgb(55, 65, 81);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:30px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.75;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:30px;box-sizing:border-box\"><b style=\"font-weight:800;box-sizing:border-box\">법령(국가법령정보센터 원문)</b> 화재의 예방 및 안전관리에 관한 법률 제24 · 26 · 27 · 36 · 37 · 50 · 52조 / 시행령 제27 · 28 · 38 · 39조 · 별표 4 · 9 / 시행규칙 제10 · 11 · 14 · 15 · 29 · 34~39조<br style=\"box-sizing:border-box\"><b style=\"font-weight:800;box-sizing:border-box\">소방청</b> 「소방계획서 작성매뉴얼」 · 소방계획서 표준서식 · 자위소방대 운영 매뉴얼(시 · 도 소방본부 게시본)<br style=\"box-sizing:border-box\"><b style=\"font-weight:800;box-sizing:border-box\">한국소방안전원</b> 2급 소방안전관리자 강습교재 목차 · 시험 안내 · 공동주택 소방계획서 권장서식<br style=\"box-sizing:border-box\"><b style=\"font-weight:800;box-sizing:border-box\">참고한 공개 강의</b> 유튜브 2급 기출 · 요약 강의(주제 확인용, 다수가 비공개 전환)<br style=\"box-sizing:border-box\"><b style=\"font-weight:800;box-sizing:border-box\">복원 기출 대조</b> 2024년 4월 시험 복원(headliner.bujaworld.com) · 2024년 5월 시험 복원(c · d.self-prophecy.com) — 본문 확인, 문장 미사용<br style=\"box-sizing:border-box\"><b style=\"font-weight:800;box-sizing:border-box\">주의</b> 자위소방대 TYPE 번호는 옛 자료에서 반대로 쓰인 경우가 있음 → 현행 매뉴얼 기준. 법령 개정 시 숫자 재확인</div></div>"
     },
     {
-     "id": "mme5jqm0h",
+     "id": "98c4o1c0y",
      "type": "dpv",
      "kind": "footer",
      "x": 70,

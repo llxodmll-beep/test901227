@@ -188,6 +188,16 @@ const TSEdit = (() => {
     list.forEach(e => { const d = dom(e.id); const n = d && d.querySelector('.tx-in'); if (!n) return; n.contentEditable = 'true'; n.focus(); caretAll(n); run(); e.html = TS.clean(n.innerHTML); n.contentEditable = 'false'; });
     getSelection().removeAllRanges(); api.commit(true);
   }
+  /* 옮겨 온 요소(dpv)의 글 전체: 글자 크기 배율 · 글자 색 (꾸밈이 글에 박혀 있어 그 값을 직접 고친다) */
+  function dpvText(op, val) {
+    const list = picked().filter(e => e.type === 'dpv' && /data-edit/.test(e.html || '')); if (!list.length) return;
+    list.forEach(e => { const t = document.createElement('template'); t.innerHTML = e.html;
+      if (op === 'size') { const k = +val || 1; const fix = n => { const st = n.getAttribute && n.getAttribute('style'); if (st && /font-size:|line-height:/.test(st)) n.setAttribute('style', st.replace(/(font-size|line-height):\s*([\d.]+)px/g, (m, p, v) => `${p}:${Math.round(v * k * 100) / 100}px`)); };
+        const root = t.content.firstElementChild; if (root) { const st = root.getAttribute('style') || ''; if (!/font-size:/.test(st)) root.setAttribute('style', st); fix(root); root.querySelectorAll('[style]').forEach(fix); } }
+      else if (op === 'color' && /^#[0-9a-f]{6}$/i.test(val)) t.content.querySelectorAll('[data-edit]').forEach(n => { n.style.color = val; n.querySelectorAll('[style]').forEach(c => { if (c.style.color && !c.style.backgroundColor) c.style.color = ''; }); });
+      e.html = TS.cleanRaw(t.innerHTML); });
+    api.commit(true);
+  }
   const setProp = (o, types) => { picked().filter(e => !types || types.includes(e.type)).forEach(e => Object.keys(o).forEach(k => { if (o[k] === undefined) delete e[k]; else e[k] = o[k]; })); api.commit(true, true); };
 
   /* ---------- 정렬 · 순서 · 묶기 · 복사 ---------- */
@@ -251,7 +261,7 @@ const TSEdit = (() => {
     host = h; api = a; ov = document.createElement('div'); ov.className = 'ed-ov'; host.appendChild(ov);
     host.addEventListener('pointerdown', down); host.addEventListener('dblclick', dbl); host.addEventListener('wheel', wheel, { passive: false }); host._onResize = () => draw();
   }
-  return { editRaw, init, refresh, select, picked, setTool, tool: () => tool, add, fmt, setProp, OPS, align, distribute, same, key, editing, editText, byId, els,
+  return { dpvText, editRaw, init, refresh, select, picked, setTool, tool: () => tool, add, fmt, setProp, OPS, align, distribute, same, key, editing, editText, byId, els,
     crop(on) { mode = on ? 'crop' : null; draw(); }, cropping: () => mode === 'crop',
     get grid() { return grid; }, set grid(v) { grid = v; draw(); }, get snap() { return snapOn; }, set snap(v) { snapOn = v; } };
 })();

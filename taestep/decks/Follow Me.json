@@ -7,7 +7,7 @@
  "transition": "fade",
  "from": "dpv",
  "created": "2026-11-11T03:00:00.000Z",
- "modified": "2026-11-29T22:56:37.946Z",
+ "modified": "2026-11-30T01:24:23.274Z",
  "slides": [
   {
    "id": "fmcover",
@@ -1197,7 +1197,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:420px;height:50px;color:rgb(95, 99, 107);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:28px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.5;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:28px;box-sizing:border-box\">cloudflare.com</div></div>"
     },
     {
-     "id": "kdqowqw16",
+     "id": "a6xl0iwo2",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -1329,7 +1329,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1680px;height:50px;color:rgb(95, 99, 107);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.5;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">2026년 11월 기준 · 달러, 부가세 별도 · 가격은 자주 바뀌니 가입 직전에 각 공식 요금 페이지에서 확인하세요</div></div>"
     },
     {
-     "id": "s3vdzkw5a",
+     "id": "h8bgmfwro",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -1728,7 +1728,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1500px;height:140px;color:rgb(20, 22, 27);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:34px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.5;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:34px;box-sizing:border-box\"><b style=\"font-weight:800;box-sizing:border-box\">막히는 곳 1위</b> — 3번 GitHub 창에서 <b style=\"font-weight:800;box-sizing:border-box\">저장소 접근을 허용</b>하세요</div></div>"
     },
     {
-     "id": "97pa9zw9a",
+     "id": "x780q3wvh",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -2341,7 +2341,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:480px;height:220px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:34px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.45;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:34px;box-sizing:border-box\">AI 가 「다 됐다」에서 멈추지 않고, 직접 열어 보고 고치게 만드는 잣대</div></div>"
     },
     {
-     "id": "g1q5qqwhp",
+     "id": "uz7xwax3l",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -2670,7 +2670,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:960px;height:50px;color:rgb(95, 99, 107);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.5;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">PC 에서는 주소로: <b style=\"font-weight:800;box-sizing:border-box\">kwonyujin119.github.io/test0/copy.html?p=pt-tool</b></div></div>"
     },
     {
-     "id": "cf3okfwmh",
+     "id": "qla471x7z",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -3083,7 +3083,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:340px;height:70px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"340\" height=\"70\" viewBox=\"0 0 340 70\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"340\" height=\"70\" rx=\"35\" fill=\"#14161B\" stroke=\"none\" style=\"fill:rgb(20, 22, 27);width:340px;height:70px;box-sizing:border-box\"/></svg><div style=\"color:rgb(255, 255, 255);font-size:32px;font-weight:700;line-height:1.3;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:flex;position:absolute;left:0px;top:0px;right:0px;bottom:0px;padding-top:4%;padding-right:8%;padding-bottom:4%;padding-left:8%;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:32px;box-sizing:border-box\">보통 3~5바퀴</div></div></div>"
     },
     {
-     "id": "7hs1drwu9",
+     "id": "ms4ynrxf4",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -3294,7 +3294,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:300px;height:60px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"300\" height=\"60\" viewBox=\"0 0 300 60\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"300\" height=\"60\" rx=\"30\" fill=\"#C2410C\" stroke=\"none\" style=\"fill:rgb(194, 65, 12);width:300px;height:60px;box-sizing:border-box\"/></svg><div style=\"color:rgb(255, 255, 255);font-size:28px;font-weight:700;line-height:1.3;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:flex;position:absolute;left:0px;top:0px;right:0px;bottom:0px;padding-top:4%;padding-right:8%;padding-bottom:4%;padding-left:8%;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:28px;box-sizing:border-box\">③ 발표자 보기</div></div></div>"
     },
     {
-     "id": "zkv6nxwyg",
+     "id": "bqjcp6xj7",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -3613,7 +3613,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:940px;height:340px;color:rgb(20, 22, 27);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:38px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.55;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:38px;box-sizing:border-box\"><span style=\"color:rgb(37, 99, 235);font-weight:700;box-sizing:border-box\">발표 화면에서</span> <span style=\"color:rgb(124, 58, 237);font-weight:700;box-sizing:border-box\">B 를 눌렀더니</span> <span style=\"color:rgb(185, 28, 28);font-weight:700;box-sizing:border-box\">아무 변화가 없습니다.</span> <span style=\"color:rgb(21, 128, 61);font-weight:700;box-sizing:border-box\">누르면 화면 전체가 검게, 한 번 더 누르면 원래대로</span> 돌아오게 해 주세요.</div></div>"
     },
     {
-     "id": "jyqvhsx2r",
+     "id": "ykfq8mxn3",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -3972,7 +3972,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:420px;height:124px;color:rgb(20, 22, 27);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:28px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.45;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:28px;box-sizing:border-box\"><b style=\"color:rgb(194, 65, 12);font-weight:800;box-sizing:border-box\">네 조각이 다 있으면</b><br style=\"box-sizing:border-box\">문장은 저절로 나온다</div></div>"
     },
     {
-     "id": "hvgopyx7w",
+     "id": "7cn3jexrf",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -4357,7 +4357,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1600px;height:110px;color:rgb(20, 22, 27);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:32px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.5;letter-spacing:normal;word-spacing:0px;text-align:center;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:32px;box-sizing:border-box\">여러 개를 한꺼번에 시키면 하나 고치다 다른 것이 망가집니다 — <b style=\"font-weight:800;box-sizing:border-box\">한 바퀴에 한 문제</b></div></div>"
     },
     {
-     "id": "j64etzxbn",
+     "id": "k2euwjxvm",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -4955,7 +4955,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:580px;height:440px;color:rgb(20, 22, 27);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:32px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.5;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:32px;box-sizing:border-box\">제목 : 소방용수의 이해<br style=\"box-sizing:border-box\"><br style=\"box-sizing:border-box\">목차 : 1. 왜 용수인가<br style=\"box-sizing:border-box\">  2. 우선 방수  3. 사례<br style=\"box-sizing:border-box\"><br style=\"box-sizing:border-box\">1 화재 통계는 큰 숫자 하나로<br style=\"box-sizing:border-box\">3 사례마다 교훈 1줄</div></div>"
     },
     {
-     "id": "amr41hxoo",
+     "id": "ftrlmpy7x",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -5182,7 +5182,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1600px;height:90px;color:rgb(20, 22, 27);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:30px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.5;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:30px;box-sizing:border-box\">보낸 피드백 — “<b style=\"font-weight:800;box-sizing:border-box\">3장 제목을 결론 문장으로 바꾸고, 강조색은 가장 중요한 숫자 하나에만</b> 써 주세요.”</div></div>"
     },
     {
-     "id": "1mfqabxsv",
+     "id": "3eqqgvyc8",
      "type": "dpv",
      "kind": "footer",
      "x": 70,
@@ -5512,7 +5512,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:350px;height:140px;color:rgb(95, 99, 107);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:28px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.5;letter-spacing:normal;word-spacing:0px;text-align:right;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:28px;box-sizing:border-box\">S → 목표 → 장별 시간</div></div>"
     },
     {
-     "id": "1bvb2xxwn",
+     "id": "lfak0ryg7",
      "type": "dpv",
      "kind": "footer",
      "x": 70,

@@ -408,3 +408,17 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .ho-pic .ts-card { -webkit-backdrop-filter: none; backdrop-filter: none; }
 .ho-page > h4 { margin: 7mm 0 2mm; font-size: 10pt; letter-spacing: .08em; color: #0E5FD8; }
 .ho-notes { flex: 1; overflow: hidden; white-space: pre-wrap; font-size: 11pt; line-height: 1.65; }
+
+/* 옮겨 온 차트가 자라나는 움직임 (발표 화면에서 그 요소가 나올 때) · 한 줄씩 나오는 목록 */
+.ts-live .ts-slide.is-active .ts-el:not([data-step]) .dpv-box [data-ca], .ts-live .ts-slide.is-active .ts-el[data-step].on .dpv-box [data-ca] { animation-delay: calc(var(--cd, 0s) + .25s); animation-fill-mode: both; }
+.ts-live .ts-slide.is-active .ts-el:not([data-step]) .dpv-box [data-ca="y"], .ts-live .ts-slide.is-active .ts-el[data-step].on .dpv-box [data-ca="y"] { transform-box: fill-box; transform-origin: 50% 100% !important; animation-name: c-grow-y; animation-duration: .8s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+.ts-live .ts-slide.is-active .ts-el:not([data-step]) .dpv-box [data-ca="x"], .ts-live .ts-slide.is-active .ts-el[data-step].on .dpv-box [data-ca="x"] { transform-box: fill-box; transform-origin: 0 50% !important; animation-name: c-grow-x; animation-duration: .8s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+.ts-live .ts-slide.is-active .ts-el:not([data-step]) .dpv-box [data-ca="draw"], .ts-live .ts-slide.is-active .ts-el[data-step].on .dpv-box [data-ca="draw"] { animation-name: c-draw; animation-duration: 1.1s; animation-timing-function: ease-out; }
+.ts-live .ts-slide.is-active .ts-el:not([data-step]) .dpv-box [data-ca="fade"], .ts-live .ts-slide.is-active .ts-el[data-step].on .dpv-box [data-ca="fade"] { animation-name: a-fade; animation-duration: .5s; animation-delay: calc(var(--cd, 0s) + .85s); }
+.ts-live .ts-slide.is-active .ts-el:not([data-step]) .dpv-box [data-ca="pop"], .ts-live .ts-slide.is-active .ts-el[data-step].on .dpv-box [data-ca="pop"] { transform-box: fill-box; transform-origin: 50% 50% !important; animation-name: c-pop; animation-duration: .6s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+.no-motion .dpv-box [data-ca] { animation: none !important; }
+@keyframes c-grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes c-grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes c-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes c-pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
+.ts-live .ts-slide.is-active .dpv-box [data-step].on { animation: a-fade .5s ease both; }

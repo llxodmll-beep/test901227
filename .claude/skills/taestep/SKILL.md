@@ -87,6 +87,10 @@ DPV(`app/` · `decks/`)와는 따로 만든 앱이다. 코드를 서로 섞지 �
 - 고친 뒤에는 편집 화면을 실제로 띄워 넣기 · 옮기기 · 되돌리기 · 발표 화면 · PPTX 까지 확인한다.
 - 장 유형을 더할 때: `LAYOUTS` 에 칸 정의 → `R` 에 그리는 함수 → `engine.css` 에 `.L-<이름>` → 이 표에 한 줄.
 - 화면 파일을 더하면 `taestep/sw.js` 의 `CORE` 와 `CACHE` 번호를 함께 고친다.
+- 교안의 `folder`(이름) = 첫 화면의 폴더 묶음(목록 `index.json` 의 items 에도 같은 값). 편집 화면 [교안 설정] 에서 바꾼다.
+- 옮겨 온 요소 안의 표시: `data-ca`(차트 조각이 자라나는 움직임 y · x · draw · fade · pop, `data-cd` 늦춤), `li[data-step]`(목록 한 줄씩). 발표 화면에서만 움직인다(`engine.css` 맨 아래).
+- 글꼴: Pretendard · Noto Serif KR 굵게(쓰인 글자만) · KaTeX 글꼴은 앱에 들어 있다(`ts/fonts/` · `ts/vendor/katex/`). 그 밖의 `deck.fonts` 는 Google Fonts 에서 받는다.
+- 옮기는 곳에서 수식 도구(jsdelivr)를 못 받으면 `--katex <katex/dist 폴더>` 를 준다(없으면 수식이 원문 글자로 굳는다).
 - DPV 교안 옮기기 = `tools/taestep-import/`(`python3 -m http.server 8765` 를 띄우고 `node tools/taestep-import/import.js [--force] [--out 폴더] [교안 이름…]`). DPV 로 그린 화면을 요소마다 굳혀 옮기고, 장마다 두 화면을 대조해 `report.json` 에 차이를 적는다. 이미 옮긴 교안은 `--force` 없이는 덮어쓰지 않는다(TAESTEP 에서 고친 내용 보호). DPV 파일은 읽기만 한다.
 - 옮겨 온 요소(dpv)의 PPTX: 꾸밈은 그림으로, 글은 그 위에 고칠 수 있는 글상자로(`pptx.js` 의 `addDpv`). 둥근 사진은 JPEG + PowerPoint 그림 도형으로 자른다.
 - 작업 규칙(CLAUDE.md): 최신 main 에서 worktree → 커밋 → `--no-ff` 병합 → 푸시 → Pages 배포 확인.

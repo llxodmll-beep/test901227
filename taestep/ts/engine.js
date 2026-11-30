@@ -267,7 +267,7 @@ const TS = (() => {
     }
     if (e.type === 'chart') return chartSvg(e);
     if (e.type === 'dpv') { /* 다른 앱(DPV)에서 옮겨 온 요소: 그린 모습 그대로(꾸밈이 글에 박혀 있음). 크기를 바꾸면 통째로 늘고 준다 */
-      const bw = +e.bw || +e.w || 1, bh = +e.bh || +e.h || 1; let h = cleanRaw(e.html); if (e.pg) h = h.replace(/⟦n⟧/g, '<span data-pg="n"></span>').replace(/⟦N⟧/g, '<span data-pg="N"></span>');
+      const bw = +e.bw || +e.w || 1, bh = +e.bh || +e.h || 1; let h = cleanRaw(e.html); if (h.indexOf('data-cd=') >= 0) h = h.replace(/ data-cd="([\d.]+)"( style=")?/g, (m, d, st) => st ? ` style="--cd:${d}s;` : ` style="--cd:${d}s"`); if (e.pg) h = h.replace(/⟦n⟧/g, '<span data-pg="n"></span>').replace(/⟦N⟧/g, '<span data-pg="N"></span>');
       return `<div class="dpv-box" style="width:${bw}px;height:${bh}px;transform:scale(${(+e.w || bw) / bw}, ${(+e.h || bh) / bh})">${h}</div>`; }
     if (e.type === 'embed') { const p = embedKind(e.url); const poster = p.kind === 'youtube' ? `https://i.ytimg.com/vi/${p.id}/hqdefault.jpg` : e.poster || '';
       return `<div class="ts-embed" style="border-radius:${+e.radius || 0}px;${poster ? `background-image:url('${cssUrl(poster)}')` : ''}" data-kind="${p.kind}"><div class="ts-embed-ph"><b>${p.kind === 'web' ? '◎' : '▶'}</b><span>${{ youtube: 'YouTube', vimeo: 'Vimeo', video: '동영상', web: '웹 페이지', none: '영상 · 웹 주소를 넣으세요' }[p.kind]}${p.kind === 'web' ? '<br><small>' + E(String(e.url).slice(0, 60)) + '</small>' : ''}</span></div></div>`; }
@@ -284,7 +284,7 @@ const TS = (() => {
   /* 교안이 쓰는 웹 글꼴(deck.fonts: Google Fonts 이름)을 한 번만 불러온다 — 옮겨 온 교안의 명조 제목 등. 인터넷이 없으면 기기 글꼴로 보인다 */
   const fontSeen = new Set();
   function webFonts(deck) { (Array.isArray(deck && deck.fonts) ? deck.fonts : []).forEach(f => { f = String(f); if (fontSeen.has(f) || !/^[A-Za-z0-9 ]{2,40}$/.test(f) || typeof document === 'undefined') return; fontSeen.add(f);
-    const l = document.createElement('link'); l.rel = 'stylesheet'; if (f === 'KaTeX') { l.href = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css'; l.dataset.tsFont = f; document.head.appendChild(l); return; } const w = FONT_W[f]; l.href = 'https://fonts.googleapis.com/css2?family=' + f.replace(/ /g, '+') + (w ? ':wght@' + w : '') + '&display=swap'; l.dataset.tsFont = f; document.head.appendChild(l); }); }
+    const l = document.createElement('link'); l.rel = 'stylesheet'; if (f === 'KaTeX') { l.href = 'ts/vendor/katex/katex.min.css'; /* 수식 글꼴은 앱에 넣어 둠 (KaTeX, MIT) */ l.dataset.tsFont = f; document.head.appendChild(l); return; } const w = FONT_W[f]; l.href = 'https://fonts.googleapis.com/css2?family=' + f.replace(/ /g, '+') + (w ? ':wght@' + w : '') + '&display=swap'; l.dataset.tsFont = f; document.head.appendChild(l); }); }
   const FONT_W = { 'Noto Serif KR': '400;700;900', 'Noto Sans KR': '300;400;500;700;900', 'Nanum Gothic': '400;700;800', 'Nanum Myeongjo': '400;700;800', 'IBM Plex Sans KR': '300;400;600;700', 'Gothic A1': '300;400;600;800', 'Gowun Batang': '400;700', 'Hahmlet': '300;400;600;800', 'Sunflower': '300;500;700', 'Dongle': '300;400;700', 'Gaegu': '300;400;700', 'Nanum Gothic Coding': '400;700' };
   function slideEl(deck, s, i, total, opts) {
     const lay = R[s.layout] ? s.layout : 'bullets'; const L = LAYOUTS[lay];

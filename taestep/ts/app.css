@@ -293,3 +293,11 @@ body.play .toast, body.presenter .toast { background: #17325C; }
 /* 옮겨 온 요소 · 영상 */
 .view .ts-el-dpv.editing [data-edit] { outline: 3px solid var(--ed); outline-offset: 4px; cursor: text; user-select: text; -webkit-user-select: text; }
 .view .ts-el-dpv .dpv-box * { pointer-events: none; } .view .ts-el-dpv.editing .dpv-box [data-edit], .view .ts-el-dpv.editing .dpv-box [data-edit] * { pointer-events: auto; }
+
+/* 첫 화면: 폴더 고르기 */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: -6px 0 18px; }
+.chip { font: inherit; font-size: 14px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--a-line, #D5DAE3); background: #fff; color: inherit; cursor: pointer; }
+.chip small { opacity: .6; margin-left: 2px; } .chip.on { background: var(--a-pri, #1D4ED8); border-color: var(--a-pri, #1D4ED8); color: #fff; }
+/* 교안 설정: 색 한꺼번에 바꾸기 */
+.crows { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; max-height: 46vh; overflow: auto; margin: 10px 0; }
+.crows label { display: flex; align-items: center; gap: 10px; font-size: 14px; } .crows i { width: 26px; height: 26px; border-radius: 6px; border: 1px solid rgba(0, 0, 0, .18); flex: none; } .crows input[type=color] { width: 44px; height: 30px; padding: 0; border: 1px solid rgba(0, 0, 0, .18); border-radius: 6px; background: none; } .crows span { flex: 1; color: var(--a-muted, #667085); }

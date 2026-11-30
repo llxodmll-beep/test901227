@@ -180,7 +180,7 @@
     if (same && t === 'icon') h += `<div class="sub-h">아이콘</div><div class="row"><button class="btn ghost" data-op="iconPick">아이콘 바꾸기</button></div>${swatch('color', '색', e.color || 'accent')}${numIn('sw', '선 굵기', e.sw || 1.75, .25)}`;
     if (one && t === 'table') h += `<div class="sub-h">표</div><p class="muted small">칸을 더블클릭해 고치고 Tab 으로 다음 칸으로 갑니다. 엑셀 · 한글 표를 복사해 Ctrl+V 하면 표로 들어옵니다.</p>${btns([['rowAdd', '+ 줄'], ['rowDel', '− 줄'], ['colAdd', '+ 칸'], ['colDel', '− 칸']])}${numIn('fs', '글자 크기', e.fs || 28)}${chk('head', '첫 줄을 머리글로 강조', e.head !== false)}${chk('stripe', '줄무늬', e.stripe)}${chk('plain', '바탕(카드) 없애기', e.plain)}`;
     if (one && t === 'chart') h += `<div class="sub-h">차트</div>${sel('kind', '종류', TS.CHARTS, e.kind || 'bar')}<label class="f"><span>자료 <small>한 줄에 "항목, 값" · 엑셀에서 복사해 붙여도 됩니다</small></span><textarea data-chart rows="6">${E((e.data || []).map(r => r.join(', ')).join('\n'))}</textarea></label><div class="grid2"><label class="f"><span>단위</span><input data-pt="unit" value="${E(e.unit || '')}" placeholder="대 · % · 명"></label>${numIn('fs', '글자 크기', e.fs || 24)}</div>${swatch('color', '색', e.color || 'accent')}${chk('values', '값 표시', e.values !== false)}${/pie|donut/.test(e.kind) ? chk('pct', '비율(%) 함께 표시', e.pct) : ''}`;
-    if (same && t === 'dpv') h += `<div class="sub-h">옮겨 온 요소</div><p class="muted small">DPV 에서 옮겨 온 그대로의 모습입니다. 글은 더블클릭해 그 자리에서 고치고(고르는 글자에 굵게 · 형광 · 강조 가능), 자리 · 크기 · 순서 · 모션은 아래에서 바꿉니다. 크기를 바꾸면 글자까지 함께 늘고 줍니다.</p>${one && /data-edit/.test(e.html || '') ? '<button class="btn ghost wide" data-op="editRaw" style="margin-bottom:8px">글 고치기</button><div class="bar fmt"><button class="tb" data-fmt="bold"><b>가</b></button><button class="tb" data-fmt="italic"><i>가</i></button><button class="tb" data-fmt="underline"><u>가</u></button><button class="tb" data-fmt="hilite">형광</button><button class="tb" data-fmt="accent">강조</button><button class="tb" data-fmt="removeFormat">지움</button></div>' : ''}${range('data-pn="alpha"', '불투명도', Math.round((e.alpha == null ? 1 : e.alpha) * 100), 10, 100, 5, '%')}`;
+    if (same && t === 'dpv') h += `<div class="sub-h">옮겨 온 요소</div><p class="muted small">DPV 에서 옮겨 온 그대로의 모습입니다. 글은 더블클릭해 그 자리에서 고치고(고르는 글자에 굵게 · 형광 · 강조 가능), 자리 · 크기 · 순서 · 모션은 아래에서 바꿉니다. 크기를 바꾸면 글자까지 함께 늘고 줍니다.</p>${one && /data-edit/.test(e.html || '') ? '<button class="btn ghost wide" data-op="editRaw" style="margin-bottom:8px">글 고치기</button><div class="bar fmt"><button class="tb" data-fmt="bold"><b>가</b></button><button class="tb" data-fmt="italic"><i>가</i></button><button class="tb" data-fmt="underline"><u>가</u></button><button class="tb" data-fmt="hilite">형광</button><button class="tb" data-fmt="accent">강조</button><button class="tb" data-fmt="removeFormat">지움</button></div>' : ''}${/data-edit/.test(e.html || '') ? '<div class="bar fmt" style="margin-top:6px"><span class="muted small" style="margin-right:6px">글 전체</span><button class="tb" data-dpv="down" title="글자 작게">가−</button><button class="tb" data-dpv="up" title="글자 크게">가+</button><label class="tb" title="글자 색" style="display:inline-flex;align-items:center;gap:6px">색 <input type="color" data-dpvc value="#000000" style="width:28px;height:22px;padding:0;border:0;background:none"></label></div>' : ''}${range('data-pn="alpha"', '불투명도', Math.round((e.alpha == null ? 1 : e.alpha) * 100), 10, 100, 5, '%')}`;
     if (one && t === 'embed') h += `<div class="sub-h">영상 · 웹</div><label class="f"><span>주소 <small>YouTube · Vimeo · mp4 파일 · 웹 페이지</small></span><input data-pt="url" value="${E(e.url || '')}" placeholder="https://youtu.be/… 또는 media/영상.mp4"></label><div class="grid2">${numIn('start', '시작(초)', e.start || 0)}${numIn('end', '끝(초, 0 = 끝까지)', e.end || 0)}</div>${chk('autoplay', '장이 열리면 바로 재생', e.autoplay)}${chk('muted', '소리 끄기', e.muted)}${chk('loop', '되풀이', e.loop)}${numIn('radius', '모서리', e.radius || 0)}<p class="muted small">발표 화면에서 누르면 그 자리에서 재생됩니다. 편집 화면에서는 대표 그림만 보입니다.</p>`;
     h += `<label class="f"><span>링크 <small>발표 중 누르면 이동</small></span><select data-ps="link"><option value="">없음</option>${[['next', '다음 장'], ['prev', '이전 장'], ['first', '첫 장'], ['last', '마지막 장']].map(([k, v]) => `<option value="${k}"${e.link === k ? ' selected' : ''}>${v}</option>`).join('')}${deck.slides.map((x, i) => `<option value="slide:${E(x.id)}"${e.link === 'slide:' + x.id ? ' selected' : ''}>${i + 1}장 · ${E(String(x.title || (TS.LAYOUTS[x.layout] || {}).name || '').replace(/\*/g, '').slice(0, 18))}</option>`).join('')}${/^(url:|https?:)/.test(e.link || '') ? `<option value="${E(e.link)}" selected>${E(e.link.replace(/^url:/, '').slice(0, 40))}</option>` : ''}</select></label>
       <div class="sub-h">자리 · 크기</div><div class="grid4">${numIn('x', '가로', e.x)}${numIn('y', '세로', e.y)}${numIn('w', '너비', e.w)}${numIn('h', '높이', e.h)}</div>${one && t !== 'line' ? numIn('rot', '회전(도)', e.rot || 0) : ''}
@@ -256,6 +256,7 @@
   const P = $('panel');
   P.addEventListener('mousedown', e => { if (e.target.closest('[data-fmt]')) e.preventDefault(); }); // 글 고치는 중에 누르면 고른 글자가 풀리지 않게
   P.addEventListener('input', e => {
+    if (e.target.matches && e.target.matches('[data-dpvc]')) return;
     const t = e.target, s = S(); const lab = t.closest('.f') && t.closest('.f').querySelector('span small');
     if (t.dataset.ksz) { const v = t.value / 100; if (v >= 1) delete s[t.dataset.ksz]; else s[t.dataset.ksz] = v; if (lab) lab.textContent = t.value + '%'; changed(); }
     else if (t.dataset.k) { s[t.dataset.k] = t.value; changed(); }
@@ -271,6 +272,7 @@
     else if (t.dataset.chart != null) TSEdit.setProp({ data: t.value.split('\n').map(l => l.split(/\t|,(?=[^,]*$)/).map(x => x.trim())).filter(r => r[0] || r[1]).map(r => [r[0], +String(r[1] || 0).replace(/,/g, '') || 0]) });
   });
   P.addEventListener('change', e => {
+    if (e.target.matches && e.target.matches('[data-dpvc]')) { TSEdit.dpvText('color', e.target.value); return; }
     const t = e.target, s = S();
     if (t.id === 'fLayout') { s.layout = t.value; const L = TS.LAYOUTS[s.layout]; if (L.it && !(s.items || []).length) s.items = TS.blank(s.layout).items; if (s.layout !== 'free' && !s.title && L.f.includes('title')) s.title = '제목을 입력하세요'; if (L.max && (s.items || []).length > L.max) toast(`이 유형은 항목을 ${L.max}개까지만 보여 줍니다 (나머지는 그대로 보관)`); if (s.bg) { delete s.bg.tone; delete s.bg.dim; } changed(true); panel(); }
     else if (t.id === 'fBuild') { s.build = t.checked; changed(); }
@@ -293,6 +295,7 @@
     else if (t.dataset.pick) pickImage(src => { const k = t.dataset.pick; s[k] = Object.assign({}, s[k], { src }); changed(); panel(); });
     else if (t.dataset.clear) { const k = t.dataset.clear; if (s[k]) delete s[k].src; changed(); panel(); }
     else if (t.dataset.cv != null) { TSEdit.setProp({ [t.closest('.sws').dataset.ck]: t.dataset.cv || undefined }); panel(); }
+    else if (t.dataset.dpv) TSEdit.dpvText('size', t.dataset.dpv === 'up' ? 1.1 : 1 / 1.1);
     else if (t.dataset.fmt) { const f = t.dataset.fmt; if (f === 'hilite') { TSEdit.fmt('hiliteColor', pal().accent); TSEdit.fmt('foreColor', pal().ink); } else if (f === 'accent') TSEdit.fmt('foreColor', pal().accent); else TSEdit.fmt(f); }
     else if (t.dataset.o) { const x = TSEdit.byId(t.closest('.orow').dataset.id); if (!x) return; if (x[t.dataset.o]) delete x[t.dataset.o]; else x[t.dataset.o] = true; commit(true); panel(); }
     else if (t.classList.contains('oname')) { const x = TSEdit.byId(t.closest('.orow').dataset.id); if (x) { delete x.lock; delete x.hide; view(); TSEdit.select([x.id]); } }
@@ -548,6 +551,20 @@
         try { const d = await TSStore.version(id, v.sha); if (b.dataset.a === 'pv') preview(d, label, () => useDeck(d, label)); else useDeck(d, label); } catch (err) { b.disabled = false; toast('그 판을 불러오지 못했습니다: ' + err.message, true); } };
     } catch (err) { if (vb.isConnected) vb.innerHTML = `<p class="muted small">저장 이력을 불러오지 못했습니다 (${E(err.message)}).</p>`; }
   }
+  /* 옮겨 온 장(dpv)은 색이 글에 박혀 있어 테마가 닿지 않는다 → 교안에서 많이 쓰인 색을 골라 한꺼번에 바꾼다 */
+  function recolor() {
+    /* 요소마다 따라붙는 기본값(그림 채움 검정)은 세지도 바꾸지도 않는다 */
+    const RE = /rgba?\(\s*(\d{1,3}),\s*(\d{1,3}),\s*(\d{1,3})/g; const noise = (h, at) => h.slice(Math.max(0, at - 9), at) === '0px;fill:'; const cnt = new Map(); const each = f => deck.slides.forEach(s => { (s.els || []).forEach(e => { if (e.type === 'dpv' && e.html) e.html = f(e.html); }); if (s.bg && s.bg.fill) s.bg.fill = f(s.bg.fill); });
+    each(h => { let m; RE.lastIndex = 0; while ((m = RE.exec(h))) { if (noise(h, m.index)) continue; const k = `${+m[1]},${+m[2]},${+m[3]}`; cnt.set(k, (cnt.get(k) || 0) + 1); } return h; });
+    const hex = k => '#' + k.split(',').map(v => (+v).toString(16).padStart(2, '0')).join(''); const top = [...cnt.entries()].sort((a, b) => b[1] - a[1]).slice(0, 16);
+    if (!top.length) return toast('바꿀 색이 없습니다');
+    const sh = modal(`<h3>색 한꺼번에 바꾸기</h3><p class="muted small">옮겨 온 장에서 많이 쓰인 색 ${top.length}가지입니다. 바꿀 색만 오른쪽에서 고르면 교안 전체에서 그 색이 바뀝니다(글 · 도형 · 바탕). 사진은 바뀌지 않습니다. 되돌리기(Ctrl+Z)로 되돌릴 수 있습니다.</p>
+      <div class="crows">${top.map(([k, c]) => `<label><i style="background:rgb(${k})"></i><span>${hex(k).toUpperCase()} · ${c}곳</span><input type="color" data-k="${k}" value="${hex(k)}"></label>`).join('')}</div>
+      <div class="row end"><button class="btn ghost" id="mClose">취소</button><button class="btn pri" id="mOk">바꾸기</button></div>`);
+    sh.querySelector('#mClose').onclick = closeModal;
+    sh.querySelector('#mOk').onclick = () => { const map = {}; sh.querySelectorAll('input[type=color]').forEach(i => { if (i.value.toLowerCase() !== hex(i.dataset.k)) map[i.dataset.k] = [1, 3, 5].map(n => parseInt(i.value.slice(n, n + 2), 16)); }); const n = Object.keys(map).length; closeModal(); if (!n) return;
+      each(h => h.replace(RE, (m, r, g, b, at) => { if (noise(h, at)) return m; const t = map[`${+r},${+g},${+b}`]; return t ? m.slice(0, m.indexOf('(') + 1) + t.join(', ') : m; })); changed(true); snapshot(); toast(`색 ${n}가지를 바꿨습니다 — 되돌리려면 Ctrl+Z`); };
+  }
   $('btMore').onclick = () => {
     const sh = modal(`<h3>교안 설정</h3>
       <div class="grid2"><label class="f"><span>테마</span><select id="sTheme">${Object.entries(TS.THEMES).map(([k, v]) => `<option value="${k}"${TS.themeOf(deck) === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
@@ -555,7 +572,9 @@
       <label class="f"><span>강조색 <small>비우면 테마 색</small></span><input id="sAccent" value="${E(deck.accent || '')}" placeholder="#4DEBFF"></label>
       <label class="f"><span>기관 이름 (표지 왼쪽 위)</span><input id="sOrg" value="${E(deck.org || '')}"></label>
       <label class="f"><span>대상</span><input id="sAud" value="${E(deck.audience || '')}" placeholder="예: 현장지휘관(소방령)"></label>
-      <label class="f"><span>강의 시간(분)</span><input id="sMin" type="number" min="0" value="${+deck.minutes || ''}"></label></div>
+      <label class="f"><span>강의 시간(분)</span><input id="sMin" type="number" min="0" value="${+deck.minutes || ''}"></label>
+      <label class="f"><span>폴더 <small>첫 화면에서 묶어 보는 이름</small></span><input id="sFolder" value="${E(deck.folder || '')}" placeholder="예: 응급처치"></label></div>
+      ${deck.slides.some(s => (s.els || []).some(e => e.type === 'dpv')) ? '<div class="f"><span>옮겨 온 장의 색 <small>테마가 적용되지 않는 장의 색을 한꺼번에 바꿉니다</small></span><div><button class="btn ghost" id="sColors">색 한꺼번에 바꾸기</button></div></div>' : ''}
       <label class="f"><span>아래 줄 문구 <small>비우면 교안 제목</small></span><input id="sFoot" value="${E(deck.footer || '')}"></label>
       <div class="f"><span>기본 배경 <small>그림을 고르지 않은 장 전체에 어둡게 깔립니다</small></span><div class="pick"><div class="pick-pic" style="${deck.bg && deck.bg.src ? `background-image:url('${deck.bg.src.replace(/'/g, '%27')}')` : ''}"></div><div class="pick-btn"><button class="btn ghost" id="sBg">그림 고르기</button>${deck.bg && deck.bg.src ? '<button class="btn ghost" id="sBgX">없애기</button>' : ''}</div></div></div>
       <label class="chk"><input type="checkbox" id="sAuto"${autoOn() ? ' checked' : ''}> 자동 저장 — 손을 멈추고 30초 뒤 GitHub 저장소에 저장 (이 기기 설정)</label>
@@ -565,8 +584,9 @@
     sh.querySelector('#sTheme').onchange = e => { set('theme', e.target.value); panel(); }; sh.querySelector('#sTr').onchange = e => set('transition', e.target.value);
     sh.querySelector('#mOk').onclick = () => {
       const a = sh.querySelector('#sAccent').value.trim(); set('accent', /^#[0-9a-f]{3,8}$/i.test(a) ? a : '');
-      set('org', sh.querySelector('#sOrg').value.trim()); set('audience', sh.querySelector('#sAud').value.trim()); set('minutes', +sh.querySelector('#sMin').value || 0); set('footer', sh.querySelector('#sFoot').value.trim()); closeModal(); panel();
+      set('org', sh.querySelector('#sOrg').value.trim()); set('audience', sh.querySelector('#sAud').value.trim()); set('minutes', +sh.querySelector('#sMin').value || 0); set('footer', sh.querySelector('#sFoot').value.trim()); set('folder', sh.querySelector('#sFolder').value.trim().slice(0, 30)); closeModal(); panel();
     };
+    if (sh.querySelector('#sColors')) sh.querySelector('#sColors').onclick = () => { closeModal(); recolor(); };
     sh.querySelector('#sBg').onclick = () => pickImage(src => { deck.bg = Object.assign({ motion: 'zoom-in', dim: .86 }, deck.bg, { src }); changed(true); panel(); toast('기본 배경을 바꿨습니다'); });
     const bx = sh.querySelector('#sBgX'); if (bx) bx.onclick = () => { delete deck.bg; closeModal(); changed(true); panel(); };
     sh.querySelector('#sAuto').onchange = e => { try { localStorage.setItem('taestep:autosave', e.target.checked ? '1' : '0'); } catch (err) { } toast(e.target.checked ? '자동 저장을 켰습니다 — 고친 뒤 30초 동안 손을 멈추면 저장소에 저장합니다' : '자동 저장을 껐습니다'); };
