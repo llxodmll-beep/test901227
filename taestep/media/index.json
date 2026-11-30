@@ -51,6 +51,10 @@
   {
    "src": "media/drone-inside.jpg",
    "name": "inside"
+  },
+  {
+   "src": "media/drone2nd-white-bg.jpg",
+   "name": "white-bg"
   }
  ]
 }
