@@ -1,7 +1,9 @@
 {
   "name": "TAESTEP",
   "short_name": "TAESTEP",
-  "description": "김태의 전용 교안 제작 · 발표 앱",
+  "id": "./",
+  "description": "교안 제작 · 발표 앱",
+  "categories": ["education", "productivity"],
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

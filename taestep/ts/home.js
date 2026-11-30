@@ -10,7 +10,7 @@
   const A = typeof TSAccess !== 'undefined' ? TSAccess : null; if (A) await A.ready; const guest = () => !!(A && A.isGuest);
   /* 관리자 단추 · 안내 줄 */
   function access() {
-    if (!A) return; const b = $('btAdmin'), n = $('accNote'); b.hidden = false; b.textContent = A.state === 'guest' ? '관리자' : A.state === 'admin' ? '관리자 ✓' : '관리자 비밀번호 정하기';
+    if (!A) return; const b = $('btAdmin'), n = $('accNote'); b.hidden = false; b.innerHTML = (A.state === 'admin' ? '<svg class="hi" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>' : '<svg class="hi" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>') + '<span>' + (A.state === 'guest' ? '관리자' : A.state === 'admin' ? '관리자 ✓' : '관리자 비밀번호 정하기') + '</span>';
     if (A.state === 'unset') { n.hidden = false; n.className = 'acc-note'; n.innerHTML = '<span><b>관리자 비밀번호가 아직 없습니다.</b> 지금은 누구나 편집 화면에 들어올 수 있습니다(저장은 GitHub 토큰이 있어야 됩니다).</span><button class="btn pri" id="anSet">비밀번호 정하기</button>'; n.querySelector('#anSet').onclick = () => A.askSet('first', () => location.reload()); }
     else if (A.state === 'guest') { n.hidden = false; n.className = 'acc-note plain'; n.textContent = '보기 전용입니다 — 교안 보기와 발표만 할 수 있습니다. 편집은 오른쪽 위 [관리자] 로 들어가세요.'; }
     else n.hidden = true;
@@ -32,24 +32,60 @@
         const ids = (await TSStore.list()).filter(x => diff.includes(x.folder)).map(x => x.id); let bad = 0; for (let i = 0; i < ids.length; i++) { m.textContent = `교안을 ${next.length ? '암호화 · ' : ''}다시 저장하는 중… ${i + 1} / ${ids.length}`; try { if (await TSStore.recrypt(ids[i]) === 'nokey') bad++; } catch (e2) { bad++; } }
         close(); toast(bad ? `폴더 잠금은 저장했지만 교안 ${bad}개는 다시 저장하지 못했습니다 — 인터넷 · GitHub 연결을 확인하고 다시 해 주세요. 암호화 열쇠를 잃은 교안이면 복구 키로 비밀번호를 다시 정해야 열립니다` : `폴더 잠금을 저장했습니다${ids.length ? ` (교안 ${ids.length}개 다시 저장)` : ''} — 다른 기기에는 1~2분 뒤부터 적용됩니다`, !!bad, 9000); if (!cur.size && next.length) A.showKey(); draw(); } catch (e) { ok.disabled = false; m.className = 'acc-msg bad'; m.textContent = e.code === 'notoken' ? 'GitHub 연결이 필요합니다 — 오른쪽 위 [GitHub 연결]' : (e.message || String(e)); } };
   }
+  /* ---------- 목록: 왼쪽 메뉴(전체 · 최근 · 작업본 · 폴더) + 검색 · 정렬 · 카드/표 ---------- */
+  const I = { fold: '<svg class="hi" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>', lock: '<svg class="hi lk" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>', all: '<svg class="hi" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>', clock: '<svg class="hi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>', pen: '<svg class="hi" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>', play: '<svg class="hi" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M8 5.5v13l11-6.5Z"/></svg>', more: '<svg class="hi" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>' };
+  const lsj = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }; const lss = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+  const st = Object.assign({ view: 'card', sort: 'new' }, lsj('taestep:home', {})); let nav = 'all', query = '';
+  const NONE = '\u0000'; const pickGet = () => { try { return localStorage.getItem('taestep:folder') || ''; } catch (e) { return ''; } }; const pickSet = v => { try { localStorage.setItem('taestep:folder', v); } catch (e) { } };
   async function draw() {
     access();
     let all = await TSStore.list(); const box = $('decks'); if (guest()) all = all.filter(x => x.where === 'repo' && !A.isLocked(x.folder));
-    /* 폴더: 교안의 folder 이름으로 묶어 고른 폴더만 보여 준다 (고른 폴더는 이 기기에 기억) */
-    const names = [...new Set(all.map(x => x.folder || '').filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko')); let pick = ''; try { pick = localStorage.getItem('taestep:folder') || ''; } catch (e) { }
-    if (pick && pick !== '\u0000' && !names.includes(pick)) pick = ''; const none = all.filter(x => !x.folder).length;
-    const fb = $('folders'); if (fb) { fb.hidden = !names.length; fb.innerHTML = names.length ? [['', '전체', all.length], ...names.map(n => [n, n, all.filter(x => x.folder === n).length]), ...(none ? [['\u0000', '폴더 없음', none]] : [])].map(([k, t, c]) => `<button class="chip${pick === k ? ' on' : ''}" data-f="${E(k)}">${A && A.isLocked(k) ? '<span class="lk">🔒</span>' : ''}${E(t)} <small>${c}</small></button>`).join('') : '';
-      fb.onclick = e => { const b = e.target.closest('[data-f]'); if (!b) return; try { localStorage.setItem('taestep:folder', b.dataset.f); } catch (err) { } draw(); }; }
-    const items = !pick ? all : pick === '\u0000' ? all.filter(x => !x.folder) : all.filter(x => x.folder === pick);
+    const names = [...new Set(all.map(x => x.folder || '').filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko')); let pick = pickGet(); if (pick && pick !== NONE && !names.includes(pick)) pick = '';
+    const none = all.filter(x => !x.folder).length, drafts = all.filter(x => x.where !== 'repo'), off = lsj('taestep:offline', {}), rec = lsj('taestep:recent', []).map(id => all.find(x => x.id === id)).filter(Boolean);
+    if (nav !== 'all') pick = '';
+    /* 왼쪽 메뉴 — 전체 · 폴더는 .chip (고른 폴더는 이 기기에 기억) */
+    const chip = (k, t, c, ic) => `<button class="chip hm-row${nav === 'all' && pick === k ? ' on' : ''}" data-f="${E(k)}">${ic}<span>${E(t)}</span>${A && k && k !== NONE && A.isLocked(k) ? I.lock : ''}<small>${c}</small></button>`;
+    $('folders').innerHTML = `<h6>교안</h6>${chip('', '전체 교안', all.length, I.all)}<button class="hm-row${nav === 'recent' ? ' on' : ''}" data-nav="recent">${I.clock}<span>최근 연 교안</span><small>${rec.length}</small></button>${guest() ? '' : `<button class="hm-row${nav === 'draft' ? ' on' : ''}" data-nav="draft">${I.pen}<span>저장 안 한 작업본</span><small>${drafts.length}</small></button>`}${names.length ? `<h6>폴더</h6>${names.map(n => chip(n, n, all.filter(x => x.folder === n).length, I.fold)).join('')}${none ? chip(NONE, '폴더 없음', none, I.fold) : ''}` : ''}`;
+    $('btFolders').hidden = !names.length;
+    let items = nav === 'recent' ? rec : nav === 'draft' ? drafts : !pick ? all : pick === NONE ? all.filter(x => !x.folder) : all.filter(x => x.folder === pick);
+    const qq = query.trim().toLowerCase(); if (qq) items = items.filter(x => (x.title + ' ' + (x.folder || '') + ' ' + (x.audience || '')).toLowerCase().includes(qq));
+    if (nav !== 'recent') items = items.slice().sort(st.sort === 'name' ? (a, b) => a.title.localeCompare(b.title, 'ko') : st.sort === 'big' ? (a, b) => b.slides - a.slides : (a, b) => (b.modified || '').localeCompare(a.modified || ''));
+    $('viewTitle').textContent = nav === 'recent' ? '최근 연 교안' : nav === 'draft' ? '저장 안 한 작업본' : !pick ? '전체 교안' : pick === NONE ? '폴더 없음' : pick;
     $('count').textContent = all.length ? (items.length === all.length ? `${all.length}개` : `${items.length}개 / 전체 ${all.length}개`) : '';
-    if (!items.length) { box.innerHTML = '<p class="muted">아직 교안이 없습니다. [+ 새 교안] 으로 시작하세요.</p>'; return; }
-    box.innerHTML = items.map(x => `<article class="deck" data-id="${E(x.id)}"><a class="pic" href="play.html?deck=${encodeURIComponent(x.id)}" title="발표"></a>
-      <div class="info"><h3>${E(x.title)}</h3><p>${[x.audience, x.minutes ? x.minutes + '분' : '', x.slides + '장', when(x.modified), x.folder ? '📁 ' + x.folder : ''].filter(Boolean).map(E).join(' · ')}${x.where !== 'repo' ? ` <span class="tag">${x.where === 'device' ? '저장 안 됨 · 이 기기에만 있음' : '저장 안 한 변경 있음'}</span>` : ''}</p>
-      <div class="row"><a class="btn pri" href="play.html?deck=${encodeURIComponent(x.id)}">▶ 발표</a>${guest() ? '' : `<a class="btn ${x.where !== 'repo' ? 'pri' : 'ghost'}" href="studio.html?deck=${encodeURIComponent(x.id)}">${x.where !== 'repo' ? '이어서 편집' : '편집'}</a><button class="btn ghost" data-act="export">내보내기</button><button class="btn ghost" data-act="copy">복제</button>${x.where === 'device' ? '<button class="btn ghost danger" data-act="del">지우기</button>' : ''}`}</div></div></article>`).join('');
-    for (const a of box.querySelectorAll('.deck')) { const d = await TSStore.load(a.dataset.id); if (d && d.slides && d.slides[0]) TS.thumb(d, d.slides[0], 0, d.slides.length, a.querySelector('.pic')); }
+    $('sort').value = st.sort; $('vCard').classList.toggle('on', st.view !== 'table'); $('vTable').classList.toggle('on', st.view === 'table'); box.className = st.view === 'table' ? 'deck-table' : 'deck-grid';
+    const tagOf = x => x.where !== 'repo' ? `<span class="tag">${x.where === 'device' ? '저장 안 됨 · 이 기기에만 있음' : '저장 안 한 변경 있음'}</span>` : '';
+    const acts = x => `<a class="btn pri" href="play.html?deck=${encodeURIComponent(x.id)}">${I.play}발표</a>${guest() ? '' : `<a class="btn ${x.where !== 'repo' ? 'ok' : 'ghost'}" href="studio.html?deck=${encodeURIComponent(x.id)}">${x.where !== 'repo' ? '이어서 편집' : '편집'}</a>`}<span class="hm-more"><button class="btn ghost more" data-more title="더 보기" aria-label="더 보기">${I.more}</button><span class="hm-pop" hidden>${guest() ? '' : '<button data-act="export">내보내기 · Claude 에게 맡기기</button><button data-act="copy">복제</button>'}<button data-act="offline">${off[x.id] ? '오프라인용으로 다시 담기' : '이 기기에 담기 (인터넷 없이 발표)'}</button>${!guest() && x.where === 'device' ? '<button data-act="del" class="danger">지우기</button>' : ''}</span></span>`;
+    const meta = x => [x.audience, x.minutes ? x.minutes + '분' : '', x.slides + '장', when(x.modified)].filter(Boolean).map(E).join(' · ');
+    /* 최근 연 교안 한 줄 (전체를 볼 때만) */
+    const rb = $('recent'); const showRec = nav === 'all' && !pick && !qq && rec.length > 0 && st.view !== 'table'; rb.hidden = !showRec;
+    rb.innerHTML = showRec ? `<p class="hm-sub">최근 연 교안</p><div class="hm-recent">${rec.slice(0, 4).map(x => `<a class="hm-rc" href="play.html?deck=${encodeURIComponent(x.id)}" data-rid="${E(x.id)}"><span class="pic"></span><span><b>${E(x.title)}</b><small>${x.slides}장 · ${when(x.modified)}</small></span></a>`).join('')}</div><p class="hm-sub">전체</p>` : '';
+    if (!items.length) { box.innerHTML = `<p class="muted hm-empty">${qq ? '찾는 교안이 없습니다.' : nav === 'draft' ? '저장 안 한 작업본이 없습니다.' : nav === 'recent' ? '아직 연 교안이 없습니다.' : '아직 교안이 없습니다. [새 교안] 으로 시작하세요.'}</p>`; return; }
+    box.innerHTML = (st.view === 'table' ? '<div class="hm-th"><span>교안</span><span>폴더</span><span>장 수</span><span>수정일</span><span>상태</span><span></span></div>' : '') + items.map(x => st.view === 'table'
+      ? `<article class="deck" data-id="${E(x.id)}"><div class="t"><a class="pic" href="play.html?deck=${encodeURIComponent(x.id)}" title="발표"></a><h3>${E(x.title)}</h3></div><span class="m">${x.folder ? E(x.folder) : '—'}</span><span class="m">${x.slides}</span><span class="m">${when(x.modified)}</span><span>${tagOf(x) || `<span class="hm-tag">${off[x.id] ? '저장됨 · 오프라인' : '저장됨'}</span>`}</span><div class="row">${acts(x)}</div></article>`
+      : `<article class="deck" data-id="${E(x.id)}"><a class="pic" href="play.html?deck=${encodeURIComponent(x.id)}" title="발표"></a>
+      <div class="info"><h3>${E(x.title)}</h3><p>${x.folder ? `<span class="hm-tag">${I.fold}${E(x.folder)}</span>` : ''}<span>${meta(x)}</span>${off[x.id] ? '<span class="hm-tag">오프라인</span>' : ''}${tagOf(x)}</p><div class="row">${acts(x)}</div></div></article>`).join('');
+    const token = draw.token = {}; const pics = [...rb.querySelectorAll('.hm-rc'), ...box.querySelectorAll('.deck')];
+    for (const a of pics) { if (draw.token !== token) return; const d = await TSStore.load(a.dataset.id || a.dataset.rid); const host = a.querySelector('.pic'); if (d && d.slides && d.slides[0] && host && host.isConnected) TS.thumb(d, d.slides[0], 0, d.slides.length, host); }
   }
+  $('folders').addEventListener('click', e => { const b = e.target.closest('[data-f],[data-nav]'); if (!b) return; if (b.dataset.nav) nav = b.dataset.nav; else { nav = 'all'; pickSet(b.dataset.f); } draw(); });
+  let qT = 0; $('q').addEventListener('input', e => { query = e.target.value; clearTimeout(qT); qT = setTimeout(draw, 140); });
+  addEventListener('keydown', e => { if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '') && $('modal').hidden) { e.preventDefault(); $('q').focus(); } });
+  $('sort').onchange = e => { st.sort = e.target.value; lss('taestep:home', st); draw(); }; $('vCard').onclick = () => { st.view = 'card'; lss('taestep:home', st); draw(); }; $('vTable').onclick = () => { st.view = 'table'; lss('taestep:home', st); draw(); };
+  if (A) $('btFolders').onclick = () => folderLock();
+  /* 이 기기에 담기: 교안과 그 안의 그림을 한 번씩 받아 둔다(서비스 워커가 보관) → 인터넷 없이 발표. 영상은 담지 않는다 */
+  async function offline(id) {
+    if (!('serviceWorker' in navigator) || !navigator.serviceWorker.controller) return toast('이 주소에서는 담아 둘 수 없습니다 — https 주소에서, 한 번 새로 고친 뒤에 해 주세요', true, 7000);
+    const d = await TSStore.load(id); if (!d || d.locked) return toast('이 교안은 열 수 없어 담지 못했습니다', true); const urls = new Set(['decks/' + encodeURIComponent(id) + '.json', 'decks/index.json']); let video = 0;
+    const add = u => { if (!u || /^(data:|blob:|https?:)/i.test(u)) return; if (TS.isVideo(u) || /bigvideo\//.test(u)) { video++; return; } urls.add(u); };
+    if (d.bg) add(d.bg.src); d.slides.forEach(s => { if (s.bg) add(s.bg.src); if (s.image) add(s.image.src); (s.els || []).forEach(e => { if (e.type === 'image') add(e.src); if (e.type === 'embed') { add(e.poster); if (e.url) video++; } }); });
+    (d.fonts || []).forEach(f => { if (f === 'Noto Serif KR') urls.add('ts/fonts-serif.css'); if (f === 'KaTeX') urls.add('ts/vendor/katex/katex.min.css'); });
+    const list = [...urls]; let ok = 0, bad = 0, k = 0; const work = async () => { while (k < list.length) { const u = list[k++]; try { const r = await fetch(u, { cache: 'reload' }); if (r.ok) { await r.blob(); ok++; } else bad++; } catch (e) { bad++; } toast(`이 기기에 담는 중… ${ok + bad} / ${list.length}`, false, 60000); } };
+    await Promise.all([work(), work(), work(), work()]); const off = lsj('taestep:offline', {}); if (!bad) { off[id] = new Date().toISOString(); lss('taestep:offline', off); }
+    toast(bad ? `${bad}개를 받지 못했습니다 — 인터넷을 확인하고 다시 담아 주세요` : `담았습니다 (파일 ${ok}개) — 이 기기에서는 인터넷 없이도 발표할 수 있습니다${video ? ` · 영상 ${video}개는 인터넷이 있어야 나옵니다` : ''}`, !!bad, 9000); draw();
+  }
+  document.addEventListener('click', e => { const m = e.target.closest('[data-more]'); document.querySelectorAll('.hm-pop').forEach(p => { if (!m || p !== m.nextElementSibling) p.hidden = true; }); if (m) { const p = m.nextElementSibling; p.hidden = !p.hidden; } });
   $('decks').addEventListener('click', async e => {
-    const b = e.target.closest('button[data-act]'); if (!b || guest()) return; const id = b.closest('.deck').dataset.id;
+    const b = e.target.closest('button[data-act]'); if (!b) return; const id = b.closest('.deck').dataset.id; if (b.dataset.act === 'offline') return offline(id); if (guest()) return;
     if (b.dataset.act === 'export') { const d = await TSStore.load(id); if (!d) return;
       const sh = modal(`<h3>내보내기 — ${E(d.title || id)}</h3><div class="xlist">${TSExport.ITEMS.map(([k, t, s]) => `<button data-x="${k}"><b>${t}</b><small>${s}</small></button>`).join('')}</div><div class="xlist" style="margin-top:8px"><button id="xImport"><b>Claude 수정본 가져오기</b><small>Claude 가 돌려준 파일로 이 교안의 내용을 바꿉니다. 편집 화면에서 확인한 뒤 저장합니다(지금 모습은 보관함에 30일).</small></button></div><p class="muted small">이 기기에 저장 안 한 작업본이 있으면 그 내용으로 내보냅니다.</p><div class="row end"><button class="btn ghost" id="mClose">닫기</button></div>`);
       sh.querySelector('#mClose').onclick = close;
@@ -106,12 +142,23 @@
     sh.querySelector('#mOk').onclick = () => { const v = sh.querySelector('#tk').value.trim(); if (v) TSStore.setToken(v); close(); mark(); };
     const o = sh.querySelector('#mOut'); if (o) o.onclick = () => { TSStore.setToken(''); close(); mark(); };
   };
-  const mark = () => { const on = !!TSStore.repo().token; $('btGh').textContent = on ? 'GitHub 연결됨' : 'GitHub 연결'; $('btGh').classList.toggle('ok', on); };
+  const mark = () => { const on = !!TSStore.repo().token; $('btGh').textContent = on ? '저장소 연결됨' : 'GitHub 연결'; $('btGh').classList.toggle('ok', on); };
   mark(); draw();
 
   /* 앱으로 설치 */
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
-  let prompt = null;
-  addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; $('btInstall').hidden = false; });
-  $('btInstall').onclick = async () => { if (!prompt) return; prompt.prompt(); await prompt.userChoice.catch(() => { }); prompt = null; $('btInstall').hidden = true; };
+  /* 앱으로 설치: 브라우저가 설치 창을 주면 그것을, 아니면 기기별 방법을 안내한다. 이미 앱으로 열었으면 단추를 감춘다 */
+  let prompt = null; const standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  $('btInstall').hidden = standalone; $('lnInstall').hidden = standalone;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; });
+  addEventListener('appinstalled', () => { prompt = null; $('btInstall').hidden = true; toast('앱으로 설치했습니다 — 홈 화면 · 시작 메뉴의 TAESTEP 아이콘으로 엽니다', false, 7000); });
+  const install = async ev => { if (ev) ev.preventDefault(); if (prompt) { prompt.prompt(); await prompt.userChoice.catch(() => { }); prompt = null; return; }
+    const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/.test(ua); const li = a => `<ol class="hm-steps">${a.map(x => `<li>${x}</li>`).join('')}</ol>`;
+    const sh = modal(`<h3>앱으로 설치하기</h3><p class="muted small">설치하면 홈 화면 · 바탕 화면의 아이콘으로 바로 열리고, 주소창 없이 앱처럼 보입니다. 따로 내려받는 파일은 없습니다.</p>
+      ${ios ? `<h4>아이폰 · 아이패드</h4>${li(['<b>사파리(Safari)</b>로 이 주소를 엽니다 (카카오톡 · 네이버 앱 안의 화면에서는 설치되지 않습니다)', '아래쪽(또는 위쪽)의 <b>공유</b> 단추 ⬆︎ 를 누릅니다', '<b>홈 화면에 추가</b> → <b>추가</b>'])}` : android ? `<h4>안드로이드</h4>${li(['<b>크롬</b> 또는 <b>삼성 인터넷</b>으로 이 주소를 엽니다', '오른쪽 위 <b>⋮</b>(삼성 인터넷은 아래 <b>≡</b>) 를 누릅니다', '<b>앱 설치</b> 또는 <b>홈 화면에 추가</b>'])}` : `<h4>컴퓨터 (크롬 · 엣지)</h4>${li(['주소창 오른쪽 끝의 <b>설치</b> 아이콘(모니터에 ↓ 모양)을 누릅니다', '보이지 않으면 오른쪽 위 <b>⋮</b> → <b>캐스트, 저장, 공유</b> → <b>페이지를 앱으로 설치</b> (엣지: <b>앱</b> → <b>이 사이트를 앱으로 설치</b>)', '설치 뒤에는 시작 메뉴 · 작업 표시줄에 고정해 두면 편합니다'])}<h4>휴대폰</h4><p class="muted small">아이폰은 사파리의 공유 → 홈 화면에 추가, 안드로이드는 크롬의 ⋮ → 앱 설치 입니다. 휴대폰에서 이 화면을 열면 그 기기에 맞는 방법이 나옵니다.</p>`}
+      <h4>알아 둘 것</h4><ul class="hm-notes"><li>설치한 앱은 기기마다 따로입니다. <b>관리자 비밀번호와 GitHub 연결은 그 기기에서 한 번씩 다시</b> 넣어야 합니다(아이폰은 사파리와 설치한 앱도 서로 따로입니다).</li><li>인터넷이 없는 곳에서 발표하려면, 미리 교안의 <b>⋯ → 이 기기에 담기</b> 를 눌러 두세요. 영상은 인터넷이 있어야 나옵니다.</li><li>앱은 열 때마다 최신으로 바뀝니다. 따로 업데이트하지 않아도 됩니다.</li></ul>
+      <div class="row end"><button class="btn pri" id="mClose">확인</button></div>`); sh.querySelector('#mClose').onclick = close; };
+  $('btInstall').onclick = install; $('lnInstall').onclick = install;
+  /* 인터넷이 끊겼을 때의 안내 */
+  const net = () => { const o = $('offNote'); o.hidden = navigator.onLine !== false; o.textContent = '인터넷에 연결되어 있지 않습니다 — 이 기기에 담아 둔 교안만 발표할 수 있고, 저장은 연결된 뒤에 됩니다.'; }; addEventListener('online', net); addEventListener('offline', net); net();
 })();

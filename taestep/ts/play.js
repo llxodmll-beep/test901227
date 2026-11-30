@@ -14,6 +14,8 @@
   if (!ALONE && typeof TSAccess !== 'undefined') { await TSAccess.ready; if (TSAccess.isGuest && (TSAccess.isLocked(deck.folder) || q.get('print'))) { const why = TSAccess.isLocked(deck.folder) ? '잠긴 폴더의 교안입니다' : '인쇄 · PDF 내보내기는 관리자만 할 수 있습니다';
     document.body.innerHTML = `<div class="empty-page"><h1>${why}</h1><p>지금은 보기 전용(게스트)입니다.</p><p class="row" style="justify-content:center;gap:10px"><button class="btn pri" id="gIn">관리자로 들어가기</button><a class="btn ghost" href="./">목록으로</a></p></div>`; document.getElementById('gIn').onclick = () => TSAccess.askLogin(() => location.reload()); return; } }
   document.title = deck.title + ' — TAESTEP';
+  /* 첫 화면의 '최근 연 교안' */
+  if (!ALONE && !EMBED && id) { try { const r = JSON.parse(localStorage.getItem('taestep:recent') || '[]').filter(x => x !== id); r.unshift(id); localStorage.setItem('taestep:recent', JSON.stringify(r.slice(0, 12))); } catch (e) { } }
   const S = deck.slides, N = S.length;
   const ch = 'BroadcastChannel' in window && !ALONE ? new BroadcastChannel('taestep:' + id) : null;
   const back = () => { if (ALONE) return; if (EMBED) return parent.postMessage({ type: 'taestep-play-close', slide: cur + 1 }, location.origin); location.href = q.get('from') === 'studio' ? `studio.html?deck=${encodeURIComponent(id)}${location.hash}` : './'; };
