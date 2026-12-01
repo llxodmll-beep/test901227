@@ -1,9 +1,9 @@
 /* TAESTEP 메인 화면의 움직임 — 빛 입자 · 불티, 마우스를 따라 살짝 움직이는 배경(깊이감)
    · 그림 파일은 그대로 두고 그 위에 얹는다. 메인 화면이 보일 때만 돈다.
-   · 기기에서 "움직임 줄이기"를 켰으면 아무것도 하지 않는다. */
+   · 기기에서 "움직임 줄이기"를 켰으면 배경이 따라 움직이는 것만 끄고, 입자는 느리게 둔다. */
 'use strict';
 (() => {
-  const g = document.getElementById('gate'); if (!g || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const g = document.getElementById('gate'); if (!g) return; const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const bg = g.querySelector('.gate-bg'), art = g.querySelector('.gate-art'), veil = g.querySelector('.gate-veil'); if (!bg || !art || !veil) return;
   const cv = document.createElement('canvas'); cv.className = 'gate-fx'; bg.insertBefore(cv, veil); const cx = cv.getContext('2d'); if (!cx) return;
   let W = 0, H = 0, R = { x: 0, y: 0, w: 1, h: 1 }, dpr = 1, raf = 0, last = 0; const P = [];
@@ -17,12 +17,12 @@
     if (seed) o.age = rnd(0, o.life); return o;
   }
   function frame(t) {
-    raf = requestAnimationFrame(frame); const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; const want = small() ? 16 : 34;
+    raf = requestAnimationFrame(frame); const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; const want = small() ? 24 : 34, sp = calm ? .5 : 1;
     while (P.length < want) P.push(spawn(!P.length)); cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H); cx.globalCompositeOperation = 'lighter';
     for (let i = P.length - 1; i >= 0; i--) {
       const p = P[i]; p.age += dt; if (p.f !== fire()) p.life = Math.min(p.life, p.age + .6); // 장면이 바뀌면 앞 장면의 입자는 곧 사라진다
       if (p.age > p.life) { P[i] = spawn(); continue; }
-      p.x += (p.vx + Math.sin((t / 1000 + i) * p.wob) * 9) * dt; p.y += p.vy * dt;
+      p.x += (p.vx + Math.sin((t / 1000 + i) * p.wob) * 9) * dt * sp; p.y += p.vy * dt * sp;
       const k = p.age / p.life, a = Math.sin(Math.PI * Math.min(1, k)) * (p.f ? .95 : .7) * (p.f ? .75 + .25 * Math.sin(t / 90 + i) : 1);
       cx.fillStyle = `rgba(${p.c},${(a * .22).toFixed(3)})`; cx.beginPath(); cx.arc(p.x, p.y, p.r * 4, 0, 6.3); cx.fill();
       cx.fillStyle = `rgba(${p.c},${a.toFixed(3)})`; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.3); cx.fill();
@@ -30,6 +30,11 @@
   }
   const run = () => { const on = !g.hidden && !document.hidden; if (on && !raf) { size(); last = performance.now(); raf = requestAnimationFrame(frame); } else if (!on && raf) { cancelAnimationFrame(raf); raf = 0; } };
   addEventListener('resize', () => { if (raf) size(); }); addEventListener('hashchange', run); addEventListener('pageshow', run); document.addEventListener('visibilitychange', run); run();
-  /* 깊이감: 마우스 반대쪽으로 배경이 조금 움직인다(터치 기기는 하지 않음) */
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) g.addEventListener('pointermove', e => { const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5; bg.style.setProperty('--px', x.toFixed(3)); bg.style.setProperty('--py', y.toFixed(3)); });
+  /* 깊이감: 마우스 반대쪽으로 배경이 조금 움직인다. 터치 기기(휴대전화)는 마우스가 없으니 저절로 느리게 흔들리고, 손가락을 대면 그쪽을 따른다 */
+  if (calm) return; let touchAt = 0; const put = (x, y) => { bg.style.setProperty('--px', x.toFixed(3)); bg.style.setProperty('--py', y.toFixed(3)); };
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) g.addEventListener('pointermove', e => put(e.clientX / innerWidth - .5, e.clientY / innerHeight - .5));
+  else {
+    g.addEventListener('touchmove', e => { const t = e.touches[0]; if (!t) return; touchAt = performance.now(); put(t.clientX / innerWidth - .5, t.clientY / innerHeight - .5); }, { passive: true });
+    setInterval(() => { if (g.hidden || document.hidden || performance.now() - touchAt < 2500) return; const s = performance.now() / 1000; put(Math.sin(s / 3.1) * .3, Math.cos(s / 4.3) * .3); }, 700);
+  }
 })();
