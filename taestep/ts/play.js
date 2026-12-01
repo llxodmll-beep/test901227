@@ -11,7 +11,7 @@
   if (deck && deck.locked) { document.body.innerHTML = '<div class="empty-page"><h1>잠긴 폴더의 교안입니다</h1><p>내용이 암호화되어 있어 관리자만 열 수 있습니다.</p><p class="row" style="justify-content:center;gap:10px"><button class="btn pri" id="gIn">관리자로 들어가기</button><a class="btn ghost" href="./#slides">목록으로</a></p></div>'; document.getElementById('gIn').onclick = () => TSAccess.askLogin(() => location.reload()); return; }
   if (!deck || !Array.isArray(deck.slides) || !deck.slides.length) { document.body.innerHTML = '<div class="empty-page"><h1>교안을 찾지 못했습니다</h1><p><a href="./#slides">목록으로 돌아가기</a></p></div>'; return; }
   /* 보기 전용(게스트): 발표만. 잠근 폴더의 교안과 인쇄(PDF · 유인물)는 관리자만 */
-  if (!ALONE && typeof TSAccess !== 'undefined') { await TSAccess.ready; if (TSAccess.isGuest && (TSAccess.isLocked(deck.folder) || q.get('print'))) { const why = TSAccess.isLocked(deck.folder) ? '잠긴 폴더의 교안입니다' : '인쇄 · PDF 내보내기는 관리자만 할 수 있습니다';
+  if (!ALONE && typeof TSAccess !== 'undefined') { await TSAccess.ready; if (TSAccess.isGuest && (!TSAccess.guestCan(deck.folder) || q.get('print'))) { const why = TSAccess.isLocked(deck.folder) ? '잠긴 폴더의 교안입니다' : !TSAccess.guestCan(deck.folder) ? '게스트에게 공유되지 않은 교안입니다' : '인쇄 · PDF 내보내기는 관리자만 할 수 있습니다';
     document.body.innerHTML = `<div class="empty-page"><h1>${why}</h1><p>지금은 보기 전용(게스트)입니다.</p><p class="row" style="justify-content:center;gap:10px"><button class="btn pri" id="gIn">관리자로 들어가기</button><a class="btn ghost" href="./#slides">목록으로</a></p></div>`; document.getElementById('gIn').onclick = () => TSAccess.askLogin(() => location.reload()); return; } }
   document.title = deck.title + ' — TAESTEP';
   /* 첫 화면의 '최근 연 교안' */
@@ -137,7 +137,7 @@
   const presenter = () => window.open(`play.html?deck=${encodeURIComponent(id)}&view=presenter`, 'taestep-presenter', 'width=1100,height=720');
   /* 모드 스위치: 발표 화면에서는 그 자리에서 바뀐다(잠긴 폴더의 교안이면 게스트로 바꿀 때 다시 연다) */
   let toastT = 0; const toast = t => { let o = document.getElementById('toast'); if (!o) { o = document.createElement('div'); o.id = 'toast'; o.className = 'toast'; document.body.appendChild(o); } o.textContent = t; o.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { o.hidden = true; }, 2600); };
-  if (!ALONE && !EMBED && typeof TSAccess !== 'undefined') { const paint = TSAccess.modeSwitch($('modeSw'), { cls: 'dark', say: t => toast(t), changed: () => { if (TSAccess.isGuest && TSAccess.isLocked(deck.folder)) return location.reload(); toast(TSAccess.isGuest ? '게스트(보기 전용)로 바꿨습니다' : '관리자로 바꿨습니다'); } }); TSAccess.ready.then(() => { paint(); $('modeSep').hidden = $('modeSw').hidden; }); }
+  if (!ALONE && !EMBED && typeof TSAccess !== 'undefined') { const paint = TSAccess.modeSwitch($('modeSw'), { cls: 'dark', say: t => toast(t), changed: () => { if (TSAccess.isGuest && !TSAccess.guestCan(deck.folder)) return location.reload(); toast(TSAccess.isGuest ? '게스트(보기 전용)로 바꿨습니다' : '관리자로 바꿨습니다'); } }); TSAccess.ready.then(() => { paint(); $('modeSep').hidden = $('modeSw').hidden; }); }
   $('btPrev').onclick = prev; $('btNext').onclick = next; $('btGrid').onclick = () => overview(); $('btNotes').onclick = notes; $('btPres').onclick = presenter; $('btFull').onclick = full; $('btExit').onclick = back;
   $('ovClose').onclick = () => overview(false);
   if (ch) ch.onmessage = e => { const m = e.data || {}; if (m.type === 'hello') tell(); else if (m.type === 'cmd') { if (m.cmd === 'next') next(); else if (m.cmd === 'prev') prev(); } };

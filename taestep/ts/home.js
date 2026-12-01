@@ -20,7 +20,7 @@
     const adm = A.state === 'admin'; b.hidden = true;
     A.modeSwitch(sw, { say: t => toast(t, false, 2500), menu: adminMenu });
     n.hidden = false; n.className = 'acc-note mode ' + (adm ? 'adm' : 'gst');
-    n.innerHTML = adm ? `<b class="md-tag">${IC_PEN}관리자 모드</b><span>편집 · 저장할 수 있습니다. 위의 <b>[게스트]</b> 를 누르면 바로 보기 전용으로 바뀝니다.</span>` : `<b class="md-tag">${IC_EYE}게스트 모드</b><span>교안 보기와 발표만 할 수 있습니다. 편집하려면 위의 <b>[관리자]</b> 를 누르세요.</span>`;
+    n.innerHTML = adm ? `<b class="md-tag">${IC_PEN}관리자 모드</b><span>편집 · 저장할 수 있습니다. 위의 <b>[게스트]</b> 를 누르면 바로 보기 전용으로 바뀝니다.</span>` : `<b class="md-tag">${IC_EYE}게스트 모드</b><span>공유된 교안의 보기와 발표만 할 수 있습니다. 편집하려면 위의 <b>[관리자]</b> 를 누르세요.</span>`;
   }
   function adminMenu() {
     const sh = modal(`<h3>관리자 설정</h3><p class="muted">이 기기는 관리자로 들어와 있습니다(들어온 날부터 30일 유지).</p><div class="xlist"><button id="amLock"><b>게스트로 바꾸기</b><small>이 기기를 바로 보기 전용으로 되돌립니다</small></button><button id="amPw"><b>비밀번호 바꾸기</b><small>새 비밀번호를 저장소에 저장합니다(GitHub 토큰 필요)</small></button><button id="amFold"><b>폴더 잠금</b><small>잠근 폴더의 교안은 게스트 목록에서 숨기고, 내용을 암호화해서 저장합니다</small></button><button id="amKey"><b>복구 키 보기</b><small>비밀번호를 잊었을 때 암호화된 교안을 다시 여는 열쇠</small></button></div><div class="row end"><button class="btn ghost" id="mClose">닫기</button></div>`);
@@ -28,7 +28,7 @@
   }
   if (A) $('btAdmin').onclick = () => A.askSet('first', () => location.reload());
   async function folderLock() {
-    const names = [...new Set((await TSStore.list()).map(x => x.folder || '').filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko')); const cur = new Set(A.locked());
+    const names = [...new Set((await TSStore.list()).map(x => x.folder || '').filter(n => n && n !== A.GUEST))].sort((a, b) => a.localeCompare(b, 'ko')); const cur = new Set(A.locked());
     const sh = modal(`<h3>폴더 잠금</h3><p class="muted small">잠근 폴더의 교안은 게스트의 목록에 나오지 않고, <b>내용(글 · 노트 · 구성)을 암호화해서 저장</b>합니다. 파일을 받아도 비밀번호 없이는 읽을 수 없습니다.</p><p class="muted small">숨겨지지 않는 것: 교안 제목(파일 이름) · 장 수, 교안에 넣은 그림 · 영상 파일, <b>잠그기 전에 이미 올라갔던 내용(저장 이력)</b>, DPV 쪽에 남아 있는 같은 교안. 처음부터 숨겨야 하는 교안은 잠근 폴더에서 새로 만드세요.</p>
       ${names.length ? `<div class="lockrows">${names.map(n => `<label><input type="checkbox" value="${E(n)}"${cur.has(n) ? ' checked' : ''}> 🔒 ${E(n)}</label>`).join('')}</div>` : '<p class="muted">폴더가 없습니다. 편집 화면의 [교안 설정 → 폴더] 에서 폴더 이름을 먼저 정해 주세요.</p>'}
       <p class="acc-msg" id="lkMsg" hidden></p><div class="row end"><button class="btn ghost" id="mClose">닫기</button>${names.length ? '<button class="btn pri" id="mOk">저장</button>' : ''}</div>`);
@@ -40,19 +40,19 @@
         close(); toast(bad ? `폴더 잠금은 저장했지만 교안 ${bad}개는 다시 저장하지 못했습니다 — 인터넷 · GitHub 연결을 확인하고 다시 해 주세요. 암호화 열쇠를 잃은 교안이면 복구 키로 비밀번호를 다시 정해야 열립니다` : `폴더 잠금을 저장했습니다${ids.length ? ` (교안 ${ids.length}개 다시 저장)` : ''} — 다른 기기에는 1~2분 뒤부터 적용됩니다`, !!bad, 9000); if (!cur.size && next.length) A.showKey(); draw(); } catch (e) { ok.disabled = false; m.className = 'acc-msg bad'; m.textContent = e.code === 'notoken' ? 'GitHub 연결이 필요합니다 — 오른쪽 위 [GitHub 연결]' : (e.message || String(e)); } };
   }
   /* ---------- 목록: 왼쪽 메뉴(전체 · 최근 · 작업본 · 폴더) + 검색 · 정렬 · 카드/표 ---------- */
-  const I = { fold: '<svg class="hi" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>', lock: '<svg class="hi lk" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>', all: '<svg class="hi" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>', clock: '<svg class="hi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>', pen: '<svg class="hi" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>', play: '<svg class="hi" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M8 5.5v13l11-6.5Z"/></svg>', more: '<svg class="hi" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>' };
+  const I = { eye: '<svg class="hi" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>', fold: '<svg class="hi" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>', lock: '<svg class="hi lk" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>', all: '<svg class="hi" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>', clock: '<svg class="hi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>', pen: '<svg class="hi" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>', play: '<svg class="hi" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M8 5.5v13l11-6.5Z"/></svg>', more: '<svg class="hi" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>' };
   const lsj = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }; const lss = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
   const st = Object.assign({ view: 'card', sort: 'new' }, lsj('taestep:home', {})); let nav = 'all', query = '';
   const NONE = '\u0000'; const pickGet = () => { try { return localStorage.getItem('taestep:folder') || ''; } catch (e) { return ''; } }; const pickSet = v => { try { localStorage.setItem('taestep:folder', v); } catch (e) { } };
   async function draw() {
     access();
-    let all = await TSStore.list(); const box = $('decks'); if (guest()) all = all.filter(x => x.where === 'repo' && !A.isLocked(x.folder));
-    const names = [...new Set(all.map(x => x.folder || '').filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko')); let pick = pickGet(); if (pick && pick !== NONE && !names.includes(pick)) pick = '';
+    let all = await TSStore.list(); const box = $('decks'); const GF = A ? A.GUEST : ''; if (guest()) all = all.filter(x => x.where === 'repo' && A.guestCan(x.folder)); // 게스트는 「게스트 공유」 폴더만
+    const names = [...new Set(all.map(x => x.folder || '').filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko')); if (GF && !guest()) { const i = names.indexOf(GF); if (i >= 0) names.splice(i, 1); names.unshift(GF); } let pick = pickGet(); if (pick && pick !== NONE && !names.includes(pick)) pick = '';
     const none = all.filter(x => !x.folder).length, drafts = all.filter(x => x.where !== 'repo'), off = lsj('taestep:offline', {}), rec = lsj('taestep:recent', []).map(id => all.find(x => x.id === id)).filter(Boolean);
     if (nav !== 'all') pick = '';
     /* 왼쪽 메뉴 — 전체 · 폴더는 .chip (고른 폴더는 이 기기에 기억) */
     const chip = (k, t, c, ic) => `<button class="chip hm-row${nav === 'all' && pick === k ? ' on' : ''}" data-f="${E(k)}">${ic}<span>${E(t)}</span>${A && k && k !== NONE && A.isLocked(k) ? I.lock : ''}<small>${c}</small></button>`;
-    $('folders').innerHTML = `<h6>교안</h6>${chip('', '전체 교안', all.length, I.all)}<button class="hm-row${nav === 'recent' ? ' on' : ''}" data-nav="recent">${I.clock}<span>최근 연 교안</span><small>${rec.length}</small></button>${guest() ? '' : `<button class="hm-row${nav === 'draft' ? ' on' : ''}" data-nav="draft">${I.pen}<span>저장 안 한 작업본</span><small>${drafts.length}</small></button>`}${names.length ? `<h6>폴더</h6>${names.map(n => chip(n, n, all.filter(x => x.folder === n).length, I.fold)).join('')}${none ? chip(NONE, '폴더 없음', none, I.fold) : ''}` : ''}`;
+    $('folders').innerHTML = `<h6>교안</h6>${chip('', '전체 교안', all.length, I.all)}<button class="hm-row${nav === 'recent' ? ' on' : ''}" data-nav="recent">${I.clock}<span>최근 연 교안</span><small>${rec.length}</small></button>${guest() ? '' : `<button class="hm-row${nav === 'draft' ? ' on' : ''}" data-nav="draft">${I.pen}<span>저장 안 한 작업본</span><small>${drafts.length}</small></button>`}${names.length ? `<h6>폴더</h6>${names.map(n => chip(n, n, all.filter(x => x.folder === n).length, n === GF ? I.eye : I.fold)).join('')}${none ? chip(NONE, '폴더 없음', none, I.fold) : ''}` : ''}`;
     $('btFolders').hidden = !names.length;
     let items = nav === 'recent' ? rec : nav === 'draft' ? drafts : !pick ? all : pick === NONE ? all.filter(x => !x.folder) : all.filter(x => x.folder === pick);
     const qq = query.trim().toLowerCase(); if (qq) items = items.filter(x => (x.title + ' ' + (x.folder || '') + ' ' + (x.audience || '')).toLowerCase().includes(qq));
@@ -60,13 +60,13 @@
     $('viewTitle').textContent = nav === 'recent' ? '최근 연 교안' : nav === 'draft' ? '저장 안 한 작업본' : !pick ? '전체 교안' : pick === NONE ? '폴더 없음' : pick;
     $('count').textContent = all.length ? (items.length === all.length ? `${all.length}개` : `${items.length}개 / 전체 ${all.length}개`) : '';
     $('sort').value = st.sort; $('vCard').classList.toggle('on', st.view !== 'table'); $('vTable').classList.toggle('on', st.view === 'table'); box.className = st.view === 'table' ? 'deck-table' : 'deck-grid';
-    const tagOf = x => x.where !== 'repo' ? `<span class="tag">${x.where === 'device' ? '저장 안 됨 · 이 기기에만 있음' : '저장 안 한 변경 있음'}</span>` : '';
-    const acts = x => `<a class="btn pri" href="play.html?deck=${encodeURIComponent(x.id)}">${I.play}발표</a>${guest() ? '' : `<a class="btn ${x.where !== 'repo' ? 'ok' : 'ghost'}" href="studio.html?deck=${encodeURIComponent(x.id)}">${x.where !== 'repo' ? '이어서 편집' : '편집'}</a>`}${guest() ? '' : `<span class="hm-more"><button class="btn ghost more" data-more title="더 보기" aria-label="더 보기">${I.more}</button><span class="hm-pop" hidden>${guest() ? '' : '<button data-act="export">내보내기 · Claude 에게 맡기기</button><button data-act="copy">복제</button>'}<button data-act="offline">${off[x.id] ? '오프라인용으로 다시 담기' : '이 기기에 담기 (인터넷 없이 발표)'}</button>${!guest() && x.where === 'device' ? '<button data-act="del" class="danger">지우기</button>' : ''}</span></span>`}`;
+    const tagOf = x => (x.where !== 'repo' ? `<span class="tag">${x.where === 'device' ? '저장 안 됨 · 이 기기에만 있음' : '저장 안 한 변경 있음'}</span>` : '') + (!guest() && GF && x.folder === GF ? '<span class="tag gst">게스트 공개</span>' : '');
+    const acts = x => `<a class="btn pri" href="play.html?deck=${encodeURIComponent(x.id)}">${I.play}발표</a>${guest() ? '' : `<a class="btn ${x.where !== 'repo' ? 'ok' : 'ghost'}" href="studio.html?deck=${encodeURIComponent(x.id)}">${x.where !== 'repo' ? '이어서 편집' : '편집'}</a>`}${guest() ? '' : `<span class="hm-more"><button class="btn ghost more" data-more title="더 보기" aria-label="더 보기">${I.more}</button><span class="hm-pop" hidden>${guest() ? '' : '<button data-act="export">내보내기 · Claude 에게 맡기기</button><button data-act="copy">복제</button>'}${GF && x.where !== 'device' ? (x.folder === GF ? '<button data-act="unguest">게스트 폴더에서 빼기</button>' : '<button data-act="guest">게스트 폴더로 옮기기 (게스트에게 공개)</button>') : ''}<button data-act="offline">${off[x.id] ? '오프라인용으로 다시 담기' : '이 기기에 담기 (인터넷 없이 발표)'}</button>${!guest() && x.where === 'device' ? '<button data-act="del" class="danger">지우기</button>' : ''}</span></span>`}`;
     const meta = x => [x.audience, x.minutes ? x.minutes + '분' : '', x.slides + '장', when(x.modified)].filter(Boolean).map(E).join(' · ');
     /* 최근 연 교안 한 줄 (전체를 볼 때만) */
     const rb = $('recent'); const showRec = nav === 'all' && !pick && !qq && rec.length > 0 && st.view !== 'table'; rb.hidden = !showRec;
     rb.innerHTML = showRec ? `<p class="hm-sub">최근 연 교안</p><div class="hm-recent">${rec.slice(0, 4).map(x => `<a class="hm-rc" href="play.html?deck=${encodeURIComponent(x.id)}" data-rid="${E(x.id)}"><span class="pic"></span><span><b>${E(x.title)}</b><small>${x.slides}장 · ${when(x.modified)}</small></span></a>`).join('')}</div><p class="hm-sub">전체</p>` : '';
-    if (!items.length) { box.innerHTML = `<p class="muted hm-empty">${qq ? '찾는 교안이 없습니다.' : nav === 'draft' ? '저장 안 한 작업본이 없습니다.' : nav === 'recent' ? '아직 연 교안이 없습니다.' : '아직 교안이 없습니다. [새 교안] 으로 시작하세요.'}</p>`; return; }
+    if (!items.length) { box.innerHTML = `<p class="muted hm-empty">${qq ? '찾는 교안이 없습니다.' : nav === 'draft' ? '저장 안 한 작업본이 없습니다.' : nav === 'recent' ? '아직 연 교안이 없습니다.' : guest() ? '아직 공유된 교안이 없습니다.' : pick === GF ? '게스트에게 공개한 교안이 없습니다. 교안 카드의 [⋯ → 게스트 폴더로 옮기기] 로 넣으세요.' : '아직 교안이 없습니다. [새 교안] 으로 시작하세요.'}</p>`; return; }
     box.innerHTML = (st.view === 'table' ? '<div class="hm-th"><span>교안</span><span>폴더</span><span>장 수</span><span>수정일</span><span>상태</span><span></span></div>' : '') + items.map(x => st.view === 'table'
       ? `<article class="deck" data-id="${E(x.id)}"><div class="t"><a class="pic" href="play.html?deck=${encodeURIComponent(x.id)}" title="발표"></a><h3>${E(x.title)}</h3></div><span class="m">${x.folder ? E(x.folder) : '—'}</span><span class="m">${x.slides}</span><span class="m">${when(x.modified)}</span><span>${tagOf(x) || `<span class="hm-tag">${off[x.id] ? '저장됨 · 오프라인' : '저장됨'}</span>`}</span><div class="row">${acts(x)}</div></article>`
       : `<article class="deck" data-id="${E(x.id)}"><a class="pic" href="play.html?deck=${encodeURIComponent(x.id)}" title="발표"></a>
@@ -102,9 +102,24 @@
           await TSStore.keepPut(d, 'Claude 수정본을 가져오기 전 모습'); const n = r.deck; n.id = id; if (d.folder && !n.folder) n.folder = d.folder; n._base = d._base !== undefined ? d._base : d.modified; n.modified = new Date().toISOString(); await TSStore.draftPut(n); location.href = 'studio.html?deck=' + encodeURIComponent(id); } catch (err) { toast(err.message || '가져오지 못했습니다', true, 7000); } }; inp.click(); };
       sh.querySelector('.xlist').onclick = async ev => { const x = ev.target.closest('[data-x]'); if (!x) return; close(); const k = x.dataset.x; try { toast(TSExport.ITEMS.find(i => i[0] === k)[1] + ' 만드는 중…', false, 120000); await TSExport.run(k, d, t => toast(t, false, 120000)); toast(TSExport.DONE[k], false, 6000); } catch (err) { toast('내보내지 못했습니다: ' + (err.message || err), true, 9000); } };
       return; }
+    if (b.dataset.act === 'guest' || b.dataset.act === 'unguest') return guestMove(id, b.dataset.act === 'guest');
     if (b.dataset.act === 'copy') { const d = await TSStore.load(id); if (!d) return; const c = JSON.parse(JSON.stringify(d)); c.title = d.title + ' 사본'; c.id = await freeId(c.title); c.modified = new Date().toISOString(); delete c._synced; delete c._base; await TSStore.draftPut(c); location.href = 'studio.html?deck=' + encodeURIComponent(c.id); }
     else if (b.dataset.act === 'del') { if (!confirm('이 기기에만 있는 교안입니다. 지우면 되살릴 수 없습니다. 지울까요?')) return; await TSStore.draftDel(id); draw(); }
   });
+  /* 게스트 폴더로 옮기기 · 빼기 — 저장소의 교안의 폴더를 바꿔 다시 올린다(원래 폴더는 guestFrom 에 적어 두었다가 뺄 때 되돌린다) */
+  async function guestMove(id, into) {
+    const GF = A.GUEST; const it = (await TSStore.list()).find(x => x.id === id); if (!it) return;
+    if (it.where !== 'repo') return toast('저장 안 한 변경이 있는 교안입니다 — 편집 화면에서 먼저 저장한 뒤 옮겨 주세요', true, 7000);
+    if (!TSStore.repo().token) return toast('GitHub 연결이 필요합니다 — 오른쪽 위 [GitHub 연결]', true, 6000);
+    if (into) { const lockedNow = A.isLocked(it.folder);
+      if (!confirm(`「${it.title}」을(를) 게스트 폴더로 옮길까요?\n\n· 비밀번호 없이 들어온 사람(게스트)도 이 교안을 보고 발표할 수 있게 됩니다.${it.folder ? `\n· 지금 폴더 「${it.folder}」에서는 빠집니다(뺄 때 되돌아갑니다).` : ''}${lockedNow ? '\n· 잠근 폴더의 교안이라, 옮기면 암호화가 풀린 내용으로 저장됩니다.' : ''}`)) return; }
+    try { toast(into ? '게스트 폴더로 옮기는 중…' : '게스트 폴더에서 빼는 중…', false, 60000);
+      const cur = await TSStore.remote(id); if (!cur || !cur.deck) throw new Error('저장소에서 교안을 읽지 못했습니다'); if (cur.deck.locked) throw new Error('암호화된 교안이라 열 수 없습니다 — 관리자로 다시 들어가 주세요');
+      const d = cur.deck; if (into) { if (d.folder !== GF) d.guestFrom = d.folder || ''; d.folder = GF; } else { d.folder = d.guestFrom || ''; delete d.guestFrom; }
+      d._base = d.modified; await TSStore.save(d, null, { force: true });
+      toast(into ? '게스트 폴더로 옮겼습니다 — 게스트 화면에는 1~2분 뒤부터 보입니다' : `게스트 폴더에서 뺐습니다${d.folder ? ` (폴더 「${d.folder}」로)` : ''} — 게스트 화면에서는 1~2분 뒤 사라집니다`, false, 8000); draw();
+    } catch (e) { toast('옮기지 못했습니다: ' + (e.message || e), true, 9000); }
+  }
   async function freeId(title) { const have = new Set((await TSStore.list()).map(x => x.id)); let id = TSStore.fileId(title), n = 2; while (have.has(id)) id = TSStore.fileId(title) + ' ' + n++; return id; }
 
   /* 새 교안: 강의 한 편의 기본 뼈대(표지 → 순서 → 장 구분 → 내용 → 정리)를 깔아 준다 */
