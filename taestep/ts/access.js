@@ -78,7 +78,7 @@ const TSAccess = (() => {
   const E = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   /* ---------- 창 (어느 화면에서나 쓰게 스스로 그린다) ---------- */
-  function sheet(html) { let m = document.getElementById('accModal'); if (m) m.remove(); m = document.createElement('div'); m.id = 'accModal'; m.className = 'modal'; m.innerHTML = `<div class="sheet acc">${html}</div>`; document.body.appendChild(m); return m.firstChild; }
+  function sheet(html) { let m = document.getElementById('accModal'); if (m) m.remove(); m = document.createElement('div'); m.id = 'accModal'; m.className = 'modal'; m.innerHTML = `<div class="sheet acc">${html}</div>`; m.addEventListener('keydown', e => e.stopPropagation()); /* 발표 화면의 단축키가 비밀번호 글자를 가로채지 않게 */ document.body.appendChild(m); return m.firstChild; }
   const shut = () => { const m = document.getElementById('accModal'); if (m) m.remove(); };
   const tokenRow = () => { const c = TSStore.repo(); return c.token ? `<p class="muted small">저장소 <b>${E(c.owner)}/${E(c.repo)}</b> 에 연결된 이 기기의 GitHub 토큰으로 저장합니다.</p>` : `<label class="f"><span>GitHub 토큰 <small>이 기기에만 보관</small></span><input id="aTk" type="password" placeholder="github_pat_…" autocomplete="off"></label><p class="muted small">비밀번호를 정하려면 저장소에 저장할 수 있어야 합니다(저장소 주인 확인). 만드는 곳: github.com/settings/personal-access-tokens/new → 저장소 선택 → Contents: Read and write.</p>`; };
   /* 비밀번호 정하기 · 바꾸기 · 잊었을 때 다시 정하기 (같은 창) */
@@ -124,5 +124,19 @@ const TSAccess = (() => {
     document.getElementById('gIn').onclick = () => askLogin(() => location.reload());
     return false;
   }
-  return { ready, get state() { return state; }, get isAdmin() { return state !== 'guest'; }, get isGuest() { return state === 'guest'; }, get isSet() { return !!cfg; }, login, lock, setPassword, setLocked, locked, encryptJson, decryptJson, showKey, get hasKey() { return !!dkKey; }, isLocked: f => !!f && locked().includes(f), askLogin, askSet, gate, waitLeft };
+  /* 모드 스위치 [게스트 | 관리자] — 지금 모드가 칠해져 보이고, 반대쪽을 누르면 바뀐다(관리자 쪽은 비밀번호 확인). 첫 화면 · 편집 · 발표가 함께 쓴다
+     o: { cls, say(글), menu() = 관리자일 때 관리자 쪽을 누름, toGuest() = 게스트로 바꾸는 일을 화면이 맡음, changed() = 바뀐 뒤(없으면 새로 고침) } */
+  const IC_EYE = '<svg class="hi" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>', IC_PEN = '<svg class="hi" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>';
+  function modeSwitch(box, o) {
+    o = o || {}; const after = () => o.changed ? (paint(), o.changed()) : location.reload();
+    const paint = () => {
+      if (!box) return; if (!cfg || state === 'unset') { box.hidden = true; return; }
+      const adm = state === 'admin'; box.hidden = false; box.className = 'hm-mode ' + (adm ? 'is-adm' : 'is-gst') + (o.cls ? ' ' + o.cls : ''); box.setAttribute('role', 'group'); box.setAttribute('aria-label', '지금 모드');
+      box.innerHTML = `<button data-md="guest" class="${adm ? '' : 'on'}" aria-pressed="${!adm}" title="${adm ? '누르면 바로 게스트(보기 전용)로 바뀝니다' : '지금 게스트(보기 전용)입니다'}">${IC_EYE}<span>게스트</span></button><button data-md="admin" class="${adm ? 'on' : ''}" aria-pressed="${adm}" title="${adm ? '지금 관리자입니다' : '누르면 비밀번호를 넣고 관리자로 바뀝니다'}">${IC_PEN}<span>관리자</span></button>`;
+      box.querySelector('[data-md="guest"]').onclick = () => { if (!adm) return o.say && o.say('지금 게스트(보기 전용)입니다'); if (o.toGuest) return o.toGuest(); lock(); after(); };
+      box.querySelector('[data-md="admin"]').onclick = () => { if (adm) return o.menu ? o.menu() : o.say && o.say('지금 관리자 모드입니다'); askLogin(after); };
+    };
+    ready.then(paint); return paint;
+  }
+  return { ready, get state() { return state; }, get isAdmin() { return state !== 'guest'; }, get isGuest() { return state === 'guest'; }, get isSet() { return !!cfg; }, login, lock, setPassword, setLocked, locked, encryptJson, decryptJson, showKey, get hasKey() { return !!dkKey; }, isLocked: f => !!f && locked().includes(f), askLogin, askSet, gate, waitLeft, modeSwitch, IC_EYE, IC_PEN };
 })();

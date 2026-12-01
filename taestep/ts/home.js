@@ -9,18 +9,16 @@
 
   const A = typeof TSAccess !== 'undefined' ? TSAccess : null; if (A) await A.ready; const guest = () => !!(A && A.isGuest);
   /* 관리자 단추 · 안내 줄 */
-  /* 모드 스위치 [게스트 | 관리자] — 지금 모드가 칠해져 보이고, 반대쪽을 누르면 바로 바뀐다(관리자 쪽은 비밀번호 확인) */
-  const IC_EYE = '<svg class="hi" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>', IC_PEN = '<svg class="hi" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>';
+  /* 모드 스위치 [게스트 | 관리자] 는 access.js 의 modeSwitch (첫 화면 · 편집 · 발표가 함께 쓴다) */
+  const IC_EYE = A ? A.IC_EYE : '', IC_PEN = A ? A.IC_PEN : '';
   function access() {
     if (!A) return; const b = $('btAdmin'), n = $('accNote'), sw = $('modeSw');
     if (A.state === 'unset') {
       sw.hidden = true; b.hidden = false; b.innerHTML = '<svg class="hi" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>관리자 비밀번호 정하기</span>';
       n.hidden = false; n.className = 'acc-note'; n.innerHTML = '<span><b>관리자 비밀번호가 아직 없습니다.</b> 지금은 누구나 편집 화면에 들어올 수 있습니다(저장은 GitHub 토큰이 있어야 됩니다).</span><button class="btn pri" id="anSet">비밀번호 정하기</button>'; n.querySelector('#anSet').onclick = () => A.askSet('first', () => location.reload()); return;
     }
-    const adm = A.state === 'admin'; b.hidden = true; sw.hidden = false; sw.className = 'hm-mode ' + (adm ? 'is-adm' : 'is-gst');
-    sw.innerHTML = `<button id="mdGuest" class="${adm ? '' : 'on'}" aria-pressed="${!adm}" title="${adm ? '누르면 바로 게스트(보기 전용)로 바뀝니다' : '지금 게스트(보기 전용)입니다'}">${IC_EYE}<span>게스트</span></button><button id="mdAdmin" class="${adm ? 'on' : ''}" aria-pressed="${adm}" title="${adm ? '지금 관리자입니다 — 누르면 관리자 설정' : '누르면 비밀번호를 넣고 관리자로 바뀝니다'}">${IC_PEN}<span>관리자</span></button>`;
-    $('mdGuest').onclick = () => { if (!adm) return toast('지금 게스트(보기 전용)입니다', false, 2500); A.lock(); location.reload(); };
-    $('mdAdmin').onclick = () => adm ? adminMenu() : A.askLogin(() => location.reload());
+    const adm = A.state === 'admin'; b.hidden = true;
+    A.modeSwitch(sw, { say: t => toast(t, false, 2500), menu: adminMenu });
     n.hidden = false; n.className = 'acc-note mode ' + (adm ? 'adm' : 'gst');
     n.innerHTML = adm ? `<b class="md-tag">${IC_PEN}관리자 모드</b><span>편집 · 저장할 수 있습니다. 위의 <b>[게스트]</b> 를 누르면 바로 보기 전용으로 바뀝니다.</span>` : `<b class="md-tag">${IC_EYE}게스트 모드</b><span>교안 보기와 발표만 할 수 있습니다. 편집하려면 위의 <b>[관리자]</b> 를 누르세요.</span>`;
   }

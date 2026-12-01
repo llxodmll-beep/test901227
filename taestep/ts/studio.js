@@ -186,7 +186,7 @@
     if (one && t === 'table') h += `<div class="sub-h">표</div><p class="muted small">칸을 더블클릭해 고치고 Tab 으로 다음 칸으로 갑니다. 엑셀 · 한글 표를 복사해 Ctrl+V 하면 표로 들어옵니다.</p>${btns([['rowAdd', '+ 줄'], ['rowDel', '− 줄'], ['colAdd', '+ 칸'], ['colDel', '− 칸']])}${numIn('fs', '글자 크기', e.fs || 28)}${chk('head', '첫 줄을 머리글로 강조', e.head !== false)}${chk('stripe', '줄무늬', e.stripe)}${chk('plain', '바탕(카드) 없애기', e.plain)}`;
     if (one && t === 'chart') h += `<div class="sub-h">차트</div>${sel('kind', '종류', TS.CHARTS, e.kind || 'bar')}<label class="f"><span>자료 <small>한 줄에 "항목, 값" · 엑셀에서 복사해 붙여도 됩니다</small></span><textarea data-chart rows="6">${E((e.data || []).map(r => r.join(', ')).join('\n'))}</textarea></label><div class="grid2"><label class="f"><span>단위</span><input data-pt="unit" value="${E(e.unit || '')}" placeholder="대 · % · 명"></label>${numIn('fs', '글자 크기', e.fs || 24)}</div>${swatch('color', '색', e.color || 'accent')}${chk('values', '값 표시', e.values !== false)}${/pie|donut/.test(e.kind) ? chk('pct', '비율(%) 함께 표시', e.pct) : ''}`;
     if (same && t === 'dpv') h += `<div class="sub-h">옮겨 온 요소</div><p class="muted small">DPV 에서 옮겨 온 그대로의 모습입니다. 글은 더블클릭해 그 자리에서 고치고(고르는 글자에 굵게 · 형광 · 강조 가능), 자리 · 크기 · 순서 · 모션은 아래에서 바꿉니다. 크기를 바꾸면 글자까지 함께 늘고 줍니다.</p>${one && /data-edit/.test(e.html || '') ? '<button class="btn ghost wide" data-op="editRaw" style="margin-bottom:8px">글 고치기</button><div class="bar fmt"><button class="tb" data-fmt="bold"><b>가</b></button><button class="tb" data-fmt="italic"><i>가</i></button><button class="tb" data-fmt="underline"><u>가</u></button><button class="tb" data-fmt="hilite">형광</button><button class="tb" data-fmt="accent">강조</button><button class="tb" data-fmt="removeFormat">지움</button></div>' : ''}${/data-edit/.test(e.html || '') ? '<div class="bar fmt" style="margin-top:6px"><span class="muted small" style="margin-right:6px">글 전체</span><button class="tb" data-dpv="down" title="글자 작게">가−</button><button class="tb" data-dpv="up" title="글자 크게">가+</button><label class="tb" title="글자 색" style="display:inline-flex;align-items:center;gap:6px">색 <input type="color" data-dpvc value="#000000" style="width:28px;height:22px;padding:0;border:0;background:none"></label></div>' : ''}${range('data-pn="alpha"', '불투명도', Math.round((e.alpha == null ? 1 : e.alpha) * 100), 10, 100, 5, '%')}`;
-    if (one && t === 'embed') h += `<div class="sub-h">영상 · 웹</div><label class="f"><span>주소 <small>YouTube · Vimeo · mp4 파일 · 웹 페이지</small></span><input data-pt="url" value="${E(e.url || '')}" placeholder="https://youtu.be/… 또는 media/영상.mp4"></label><div class="grid2">${numIn('start', '시작(초)', e.start || 0)}${numIn('end', '끝(초, 0 = 끝까지)', e.end || 0)}</div>${chk('autoplay', '장이 열리면 바로 재생', e.autoplay)}${chk('muted', '소리 끄기', e.muted)}${chk('loop', '되풀이', e.loop)}${numIn('radius', '모서리', e.radius || 0)}<p class="muted small">발표 화면에서 누르면 그 자리에서 재생됩니다. 편집 화면에서는 대표 그림만 보입니다.</p>`;
+    if (one && t === 'embed') h += `<div class="sub-h">영상 · 웹</div><label class="f"><span>주소 <small>YouTube · Vimeo · mp4 파일 · 웹 페이지</small></span><input data-pt="url" value="${E(e.url || '')}" placeholder="https://youtu.be/… 또는 media/영상.mp4"></label><div class="grid2">${numIn('start', '시작(초)', e.start || 0)}${numIn('end', '끝(초, 0 = 끝까지)', e.end || 0)}</div>${chk('autoplay', '장이 열리면 바로 재생', e.autoplay)}${chk('muted', '소리 끄기', e.muted)}${chk('loop', '되풀이', e.loop)}${numIn('radius', '모서리', e.radius || 0)}<button class="btn ghost wide" data-op="playEmbed" style="margin:4px 0 8px">▶ 여기서 재생해 보기</button><p class="muted small">편집 화면에서도 <b>▶ 를 누르거나 두 번 누르면</b> 그 자리에서 재생됩니다(멈추려면 Esc 또는 다른 곳 누르기). 발표 화면에서는 누르면 재생됩니다.</p>`;
     h += `<label class="f"><span>링크 <small>발표 중 누르면 이동</small></span><select data-ps="link"><option value="">없음</option>${[['next', '다음 장'], ['prev', '이전 장'], ['first', '첫 장'], ['last', '마지막 장']].map(([k, v]) => `<option value="${k}"${e.link === k ? ' selected' : ''}>${v}</option>`).join('')}${deck.slides.map((x, i) => `<option value="slide:${E(x.id)}"${e.link === 'slide:' + x.id ? ' selected' : ''}>${i + 1}장 · ${E(String(x.title || (TS.LAYOUTS[x.layout] || {}).name || '').replace(/\*/g, '').slice(0, 18))}</option>`).join('')}${/^(url:|https?:)/.test(e.link || '') ? `<option value="${E(e.link)}" selected>${E(e.link.replace(/^url:/, '').slice(0, 40))}</option>` : ''}</select></label>
       <div class="sub-h">자리 · 크기</div><div class="grid4">${numIn('x', '가로', e.x)}${numIn('y', '세로', e.y)}${numIn('w', '너비', e.w)}${numIn('h', '높이', e.h)}</div>${one && t !== 'line' ? numIn('rot', '회전(도)', e.rot || 0) : ''}
       <div class="sub-h">정렬 <small>${one ? '화면 기준' : '고른 것끼리'}</small></div>${btns([['al:l', '왼쪽'], ['al:c', '가운데'], ['al:r', '오른쪽'], ['al:t', '위'], ['al:m', '중간'], ['al:b', '아래']])}
@@ -309,6 +309,7 @@
       if (a === 'al') TSEdit.align(b); else if (a === 'di') TSEdit.distribute(b); else if (a === 'sm') TSEdit.same(b);
       else if (op === 'imgPick') return pickImage(src => { TSEdit.setProp({ src }); panel(); });
       else if (op === 'crop') TSEdit.crop(!TSEdit.cropping());
+      else if (op === 'playEmbed' && one) { if (!TSEdit.playEmbed(one.id)) toast('재생할 주소가 없습니다 — 먼저 주소를 넣어 주세요', true); return; }
       else if (op === 'editText' && one) { TSEdit.editText(one.id, true); return; }
       else if (op === 'editRaw' && one) { TSEdit.editRaw(one.id); return; }
       else if (op === 'iconPick') return pickIcon(name => { TSEdit.setProp({ name }); panel(); });
@@ -661,7 +662,7 @@
   $('btSave').onclick = () => save(); $('btUndo').onclick = undo; $('btRedo').onclick = redo;
 
   /* ---------- 나갈 때: 저장 안 한 변경이 있으면 묻는다 ---------- */
-  const go = url => { leaving = true; location.href = url; };
+  let lockOnGo = false; const go = url => { leaving = true; if (lockOnGo && typeof TSAccess !== 'undefined') TSAccess.lock(); location.href = url; };
   async function leave(url) {
     await flushEdit(); if (!dirty) return go(url); await putDraft();
     const has = !!TSStore.repo().token;
@@ -673,6 +674,8 @@
       else if (k === 'file') { await TSExport.run('json', deck); setTimeout(() => go(url), 600); }
       else if (k === 'go') go(url); };
   }
+  /* 모드 스위치: 편집 화면은 관리자만 쓰므로, 게스트로 바꾸면 (저장 여부를 물은 뒤) 목록으로 나간다 */
+  if (typeof TSAccess !== 'undefined') TSAccess.modeSwitch($('modeSw'), { say: t => toast(t, false, 2500), toGuest: async () => { if (!confirm('게스트(보기 전용)로 바꾸면 편집 화면을 닫고 목록으로 돌아갑니다.\n바꿀까요?')) return; lockOnGo = true; await leave('./'); if (!leaving) { const m = $('modal'); const off = () => { if (m.hidden && !leaving) lockOnGo = false; else if (!leaving) setTimeout(off, 400); }; setTimeout(off, 400); } } });
   document.querySelectorAll('a.brand, #btHome').forEach(a => a.addEventListener('click', e => { e.preventDefault(); leave('./'); }));
   addEventListener('beforeunload', e => { if (dirty && !leaving) { putDraft(); e.preventDefault(); e.returnValue = ''; } }); // 창 닫기 · 새로고침 · 뒤로가기 · 주소 입력
   document.addEventListener('visibilitychange', () => { if (document.hidden && dirty) putDraft(); });
