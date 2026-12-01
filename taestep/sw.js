@@ -1,9 +1,9 @@
 /* TAESTEP 서비스 워커 — 인터넷이 될 때는 늘 최신 화면, 끊겼을 때만 받아 둔 사본으로 연다 (교안·그림·GitHub 요청은 건드리지 않음) */
-const CACHE = 'taestep-v36';
+const CACHE = 'taestep-v37';
 const safe = p => { try { return decodeURIComponent(p); } catch (e) { return p; } };
 const DCACHE = 'tsdata-v1'; // 교안 · 그림 보관 (앱 판이 바뀌어도 지우지 않는다)
 const DATA = /\/taestep\/(decks\/[^/]+\.json|media\/.+\.(json|png|jpe?g|webp|gif|svg))$|\/assets\/.+\.(png|jpe?g|webp|gif|svg)$/i;
-const CORE = ['./', 'index.html', 'studio.html', 'play.html', 'device.html', 'ts/device.js', 'ts/engine.css', 'ts/app.css', 'ts/art/gate-hero.jpg', 'ts/art/gate-hero2.jpg', 'ts/art/emblem-ifa.png', 'ts/art/emblem-center.png', 'ts/fonts.css', 'ts/icons.js', 'ts/engine.js', 'ts/store.js', 'ts/access.js', 'ts/edit.js', 'ts/export.js', 'ts/outline.js', 'ts/check.js', 'ts/pptx.js', 'ts/home.js', 'ts/gate.js', 'ts/studio.js', 'ts/play.js', 'icon.svg', 'manifest.webmanifest', 'ts/fonts-serif.css', 'ts/vendor/katex/katex.min.css'];
+const CORE = ['./', 'index.html', 'studio.html', 'play.html', 'device.html', 'ts/device.js', 'ts/engine.css', 'ts/app.css', 'ts/art/gate-hero1b.jpg', 'ts/art/gate-hero2.jpg', 'ts/art/emblem-ifa.png', 'ts/art/emblem-center.png', 'ts/fonts.css', 'ts/icons.js', 'ts/engine.js', 'ts/store.js', 'ts/access.js', 'ts/edit.js', 'ts/export.js', 'ts/outline.js', 'ts/check.js', 'ts/pptx.js', 'ts/home.js', 'ts/gate.js', 'ts/studio.js', 'ts/play.js', 'icon.svg', 'manifest.webmanifest', 'ts/fonts-serif.css', 'ts/vendor/katex/katex.min.css'];
 /* 명조 글꼴 조각(3MB 남짓)은 설치를 막지 않고 뒤에서 받아 둔다 */
 const extras = () => fetch('ts/fonts/serif700/index.json').then(r => r.ok ? r.json() : []).then(l => caches.open(CACHE).then(c => l.reduce((p, u) => p.then(() => c.match(u)).then(m => m || fetch(u).then(r => r.ok ? c.put(u, r) : null)).catch(() => null), Promise.resolve()))).catch(() => null);
 self.addEventListener('activate', e => { e.waitUntil(extras()); });
