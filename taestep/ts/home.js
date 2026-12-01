@@ -9,17 +9,26 @@
 
   const A = typeof TSAccess !== 'undefined' ? TSAccess : null; if (A) await A.ready; const guest = () => !!(A && A.isGuest);
   /* 관리자 단추 · 안내 줄 */
+  /* 모드 스위치 [게스트 | 관리자] — 지금 모드가 칠해져 보이고, 반대쪽을 누르면 바로 바뀐다(관리자 쪽은 비밀번호 확인) */
+  const IC_EYE = '<svg class="hi" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>', IC_PEN = '<svg class="hi" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>';
   function access() {
-    if (!A) return; const b = $('btAdmin'), n = $('accNote'); b.hidden = false; b.innerHTML = (A.state === 'admin' ? '<svg class="hi" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>' : '<svg class="hi" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>') + '<span>' + (A.state === 'guest' ? '관리자' : A.state === 'admin' ? '관리자 ✓' : '관리자 비밀번호 정하기') + '</span>';
-    if (A.state === 'unset') { n.hidden = false; n.className = 'acc-note'; n.innerHTML = '<span><b>관리자 비밀번호가 아직 없습니다.</b> 지금은 누구나 편집 화면에 들어올 수 있습니다(저장은 GitHub 토큰이 있어야 됩니다).</span><button class="btn pri" id="anSet">비밀번호 정하기</button>'; n.querySelector('#anSet').onclick = () => A.askSet('first', () => location.reload()); }
-    else if (A.state === 'guest') { n.hidden = false; n.className = 'acc-note plain'; n.textContent = '보기 전용입니다 — 교안 보기와 발표만 할 수 있습니다. 편집은 오른쪽 위 [관리자] 로 들어가세요.'; }
-    else n.hidden = true;
+    if (!A) return; const b = $('btAdmin'), n = $('accNote'), sw = $('modeSw');
+    if (A.state === 'unset') {
+      sw.hidden = true; b.hidden = false; b.innerHTML = '<svg class="hi" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>관리자 비밀번호 정하기</span>';
+      n.hidden = false; n.className = 'acc-note'; n.innerHTML = '<span><b>관리자 비밀번호가 아직 없습니다.</b> 지금은 누구나 편집 화면에 들어올 수 있습니다(저장은 GitHub 토큰이 있어야 됩니다).</span><button class="btn pri" id="anSet">비밀번호 정하기</button>'; n.querySelector('#anSet').onclick = () => A.askSet('first', () => location.reload()); return;
+    }
+    const adm = A.state === 'admin'; b.hidden = true; sw.hidden = false; sw.className = 'hm-mode ' + (adm ? 'is-adm' : 'is-gst');
+    sw.innerHTML = `<button id="mdGuest" class="${adm ? '' : 'on'}" aria-pressed="${!adm}" title="${adm ? '누르면 바로 게스트(보기 전용)로 바뀝니다' : '지금 게스트(보기 전용)입니다'}">${IC_EYE}<span>게스트</span></button><button id="mdAdmin" class="${adm ? 'on' : ''}" aria-pressed="${adm}" title="${adm ? '지금 관리자입니다 — 누르면 관리자 설정' : '누르면 비밀번호를 넣고 관리자로 바뀝니다'}">${IC_PEN}<span>관리자</span></button>`;
+    $('mdGuest').onclick = () => { if (!adm) return toast('지금 게스트(보기 전용)입니다', false, 2500); A.lock(); location.reload(); };
+    $('mdAdmin').onclick = () => adm ? adminMenu() : A.askLogin(() => location.reload());
+    n.hidden = false; n.className = 'acc-note mode ' + (adm ? 'adm' : 'gst');
+    n.innerHTML = adm ? `<b class="md-tag">${IC_PEN}관리자 모드</b><span>편집 · 저장할 수 있습니다. 위의 <b>[게스트]</b> 를 누르면 바로 보기 전용으로 바뀝니다.</span>` : `<b class="md-tag">${IC_EYE}게스트 모드</b><span>교안 보기와 발표만 할 수 있습니다. 편집하려면 위의 <b>[관리자]</b> 를 누르세요.</span>`;
   }
-  if (A) $('btAdmin').onclick = () => {
-    if (A.state === 'guest') return A.askLogin(() => location.reload()); if (A.state === 'unset') return A.askSet('first', () => location.reload());
-    const sh = modal(`<h3>관리자 모드</h3><p class="muted">이 기기는 관리자로 들어와 있습니다(들어온 날부터 30일 유지).</p><div class="xlist"><button id="amLock"><b>잠그기</b><small>이 기기를 바로 보기 전용으로 되돌립니다</small></button><button id="amPw"><b>비밀번호 바꾸기</b><small>새 비밀번호를 저장소에 저장합니다(GitHub 토큰 필요)</small></button><button id="amFold"><b>폴더 잠금</b><small>잠근 폴더의 교안은 게스트 목록에서 숨기고, 내용을 암호화해서 저장합니다</small></button><button id="amKey"><b>복구 키 보기</b><small>비밀번호를 잊었을 때 암호화된 교안을 다시 여는 열쇠</small></button></div><div class="row end"><button class="btn ghost" id="mClose">닫기</button></div>`);
+  function adminMenu() {
+    const sh = modal(`<h3>관리자 설정</h3><p class="muted">이 기기는 관리자로 들어와 있습니다(들어온 날부터 30일 유지).</p><div class="xlist"><button id="amLock"><b>게스트로 바꾸기</b><small>이 기기를 바로 보기 전용으로 되돌립니다</small></button><button id="amPw"><b>비밀번호 바꾸기</b><small>새 비밀번호를 저장소에 저장합니다(GitHub 토큰 필요)</small></button><button id="amFold"><b>폴더 잠금</b><small>잠근 폴더의 교안은 게스트 목록에서 숨기고, 내용을 암호화해서 저장합니다</small></button><button id="amKey"><b>복구 키 보기</b><small>비밀번호를 잊었을 때 암호화된 교안을 다시 여는 열쇠</small></button></div><div class="row end"><button class="btn ghost" id="mClose">닫기</button></div>`);
     sh.querySelector('#mClose').onclick = close; sh.querySelector('#amLock').onclick = () => { A.lock(); location.reload(); }; sh.querySelector('#amPw').onclick = () => { close(); A.askSet('change', () => toast('관리자 비밀번호를 바꿨습니다 — 다른 기기에는 1~2분 뒤부터 적용됩니다', false, 7000)); }; sh.querySelector('#amFold').onclick = () => { close(); folderLock(); }; sh.querySelector('#amKey').onclick = () => { close(); if (A.hasKey) A.showKey(); else toast('아직 암호화 열쇠가 없습니다 — 폴더를 처음 잠글 때 만들어집니다', false, 6000); };
-  };
+  }
+  if (A) $('btAdmin').onclick = () => A.askSet('first', () => location.reload());
   async function folderLock() {
     const names = [...new Set((await TSStore.list()).map(x => x.folder || '').filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko')); const cur = new Set(A.locked());
     const sh = modal(`<h3>폴더 잠금</h3><p class="muted small">잠근 폴더의 교안은 게스트의 목록에 나오지 않고, <b>내용(글 · 노트 · 구성)을 암호화해서 저장</b>합니다. 파일을 받아도 비밀번호 없이는 읽을 수 없습니다.</p><p class="muted small">숨겨지지 않는 것: 교안 제목(파일 이름) · 장 수, 교안에 넣은 그림 · 영상 파일, <b>잠그기 전에 이미 올라갔던 내용(저장 이력)</b>, DPV 쪽에 남아 있는 같은 교안. 처음부터 숨겨야 하는 교안은 잠근 폴더에서 새로 만드세요.</p>
