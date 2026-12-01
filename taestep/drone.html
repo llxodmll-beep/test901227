@@ -495,6 +495,10 @@ async function refresh(){ // 보는 사람은 1분마다 새 내용을 받는다
 async function boot(){
   await TSAccess.ready;EDIT=TSAccess.isAdmin;
   TSAccess.modeSwitch($('#modeSw'),{say:t=>setSave(t),toGuest:()=>{if(dirty.size&&!confirm('저장하지 않은 변경이 있습니다. 게스트로 바꾸면 이 기기에 남겨 두고 보기 전용이 됩니다.\n바꿀까요?'))return;TSAccess.lock();location.reload()}});
+  /* 게스트에게는 DRONE MASTER 를 보여 주지 않는다(2026-12 사용자 결정: "아직은"). 내용을 받지도 않고 안내만 한다 — 관리자로 들어가면 열린다 */
+  if(TSAccess.isGuest){const nv=$('#nav');if(nv)nv.hidden=true;document.querySelectorAll('header.top .tools > :not(#modeSw)').forEach(x=>x.hidden=true);
+    $('#main').innerHTML='<section class="card empty-state"><h3>관리자만 볼 수 있습니다</h3><p class="muted">DRONE MASTER 는 아직 준비 중이라 관리자에게만 열려 있습니다.</p><div class="row"><button class="btn primary" id="dmIn">관리자로 들어가기</button><a class="btn" href="./">TAESTEP 메인으로</a></div></section>';
+    $('#dmIn').onclick=()=>TSAccess.askLogin(()=>location.reload());return}
   const f=await loadFile();
   if(f===undefined){$('#main').innerHTML='<section class="card empty-state"><h3>내용을 불러오지 못했습니다</h3><p class="muted">인터넷 연결을 확인한 뒤 새로고침하세요.</p></section>';setSave('연결 실패',true);return}
   await applyFile(f);

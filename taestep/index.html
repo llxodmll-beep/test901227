@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#010427"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TAESTEP"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="manifest.webmanifest"><link rel="preload" href="ts/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="ts/fonts.css"><link rel="stylesheet" href="ts/engine.css"><link rel="stylesheet" href="ts/app.css?v=11">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#010427"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TAESTEP"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="manifest.webmanifest"><link rel="preload" href="ts/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="ts/fonts.css"><link rel="stylesheet" href="ts/engine.css"><link rel="stylesheet" href="ts/app.css?v=12">
 <title>TAESTEP</title>
 <meta name="description" content="AI 미래형 현장지휘 교육체계 — 인천소방학교 지휘역량강화센터">
 <meta property="og:type" content="website"><meta property="og:site_name" content="TAESTEP"><meta property="og:title" content="TAESTEP — AI 미래형 현장지휘 교육체계"><meta property="og:description" content="인천소방학교 지휘역량강화센터"><meta property="og:url" content="https://llxodmll-beep.github.io/test901227/taestep/"><meta property="og:image" content="https://llxodmll-beep.github.io/test901227/taestep/ts/art/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
@@ -9,6 +9,7 @@
 <body class="home">
 <section id="gate" class="gate" hidden>
   <div class="gate-bg" aria-hidden="true"><div class="gate-art"><i class="gl r" style="left:95.79%;top:8.02%"></i><i class="gl r" style="left:81.97%;top:13.22%"></i><i class="gl r" style="left:74.12%;top:17.1%"></i><i class="gl r" style="left:68.47%;top:20.44%"></i><i class="gl g" style="left:87.19%;top:7.27%"></i><i class="gl g" style="left:76.36%;top:12.4%"></i><i class="gl g" style="left:69.98%;top:16.56%"></i><i class="gl g" style="left:65.19%;top:20.08%"></i><i class="gl g" style="left:62.19%;top:23.05%"></i><i class="nd" style="left:83.1%;top:17.1%;animation-delay:0.00s"></i><i class="nd" style="left:74.7%;top:21.0%;animation-delay:-0.55s"></i><i class="nd" style="left:68.9%;top:24.1%;animation-delay:-1.10s"></i><i class="nd" style="left:65.7%;top:26.6%;animation-delay:-1.65s"></i><i class="gate-glow"></i></div><div class="gate-art a2"><i class="gl r" style="left:54.49%;top:8.77%"></i><i class="gl r" style="left:65.62%;top:10.22%"></i><i class="gl r" style="left:59.94%;top:20.02%"></i><i class="gl r" style="left:43.0%;top:23.42%"></i><i class="nd" style="left:68.9%;top:16.5%"></i><i class="nd" style="left:57.6%;top:21.6%;animation-delay:-.9s"></i><i class="sb" style="left:48.9%;top:45.9%"></i><i class="gate-fire"></i></div><div class="gate-veil"></div><div class="gate-veil v2"></div><div class="gate-grid"></div></div>
+  <div id="gateSw" class="hm-mode gate-sw" hidden></div>
   <div class="gate-in">
     <div class="gate-brand"><img src="icon.svg" alt=""><b>TAESTEP</b></div>
     <h1 class="gate-title"><span data-t="AI 미래형">AI 미래형</span> 현장지휘 교육체계</h1>
@@ -24,6 +25,8 @@
 <script>/* 첫 화면 갈림길: 주소 끝이 #slides 면 교안 목록, 아니면 갈림길(어두운 메인 화면) */
 (function(){const g=document.getElementById('gate'),H=document.documentElement,tc=document.querySelector('meta[name="theme-color"]');
 const f=()=>{const on=location.hash!=='#slides';g.hidden=!on;g.classList.remove('leaving');H.classList.toggle('at-gate',on);if(tc)tc.content='#010427';document.querySelectorAll('.hm-top,.hm-wrap').forEach(e=>e.hidden=on)};f();addEventListener('hashchange',f);addEventListener('pageshow',f);
+/* 메인 화면의 모드 스위치(오른쪽 위): DRONE MASTER 카드는 관리자에게만 보인다(access.js 가 html 에 is-admin 을 붙인다) */
+addEventListener('DOMContentLoaded',()=>{if(window.TSAccess||typeof TSAccess!=='undefined')TSAccess.modeSwitch(document.getElementById('gateSw'),{cls:'gate-sw'})});
 /* 메뉴를 누르면 메인 화면이 살짝 가라앉은 뒤 넘어간다(어두움 → 밝음이 튀지 않게) */
 g.addEventListener('click',e=>{const a=e.target.closest('a.gate-card');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;e.preventDefault();g.classList.add('leaving');setTimeout(()=>{location.href=a.href},230)});})();
 </script>
