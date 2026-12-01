@@ -6,7 +6,7 @@
 </head>
 <body class="home">
 <section id="gate" class="gate" hidden>
-  <div class="gate-bg" aria-hidden="true"><div class="gate-art"><i class="gl r" style="left:95.79%;top:8.02%"></i><i class="gl r" style="left:81.97%;top:13.22%"></i><i class="gl r" style="left:74.12%;top:17.1%"></i><i class="gl r" style="left:68.47%;top:20.44%"></i><i class="gl g" style="left:87.19%;top:7.27%"></i><i class="gl g" style="left:76.36%;top:12.4%"></i><i class="gl g" style="left:69.98%;top:16.56%"></i><i class="gl g" style="left:65.19%;top:20.08%"></i><i class="gl g" style="left:62.19%;top:23.05%"></i><i class="gate-glow"></i></div><div class="gate-veil"></div><div class="gate-grid"></div></div>
+  <div class="gate-bg" aria-hidden="true"><div class="gate-art"><i class="gl r" style="left:95.79%;top:8.02%"></i><i class="gl r" style="left:81.97%;top:13.22%"></i><i class="gl r" style="left:74.12%;top:17.1%"></i><i class="gl r" style="left:68.47%;top:20.44%"></i><i class="gl g" style="left:87.19%;top:7.27%"></i><i class="gl g" style="left:76.36%;top:12.4%"></i><i class="gl g" style="left:69.98%;top:16.56%"></i><i class="gl g" style="left:65.19%;top:20.08%"></i><i class="gl g" style="left:62.19%;top:23.05%"></i><i class="gate-glow"></i></div><div class="gate-art a2"><i class="gl r" style="left:54.49%;top:8.77%"></i><i class="gl r" style="left:65.62%;top:10.22%"></i><i class="gl r" style="left:59.94%;top:20.02%"></i><i class="gl r" style="left:43.0%;top:23.42%"></i><i class="gate-fire"></i></div><div class="gate-veil"></div><div class="gate-veil v2"></div><div class="gate-grid"></div></div>
   <div class="gate-in">
     <div class="gate-brand"><img src="icon.svg" alt=""><b>TAESTEP</b></div>
     <h1 class="gate-title"><span>AI 미래형</span> 현장지휘 교육체계</h1>
@@ -16,12 +16,21 @@
       <a class="gate-card drone" href="drone.html"><span class="gate-ic"><svg class="hi" viewBox="0 0 24 24"><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/><rect x="10" y="10" width="4" height="4" rx="1"/></svg></span><b>DRONE MASTER</b><span class="gate-d">드론교육 운영 · 전문교육기관 지정 준비</span><i class="gate-go"><svg class="hi" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
     </div>
   </div>
+  <div class="gate-scene" role="group" aria-label="배경 장면"><button type="button" data-sc="1" class="on"><i></i><span><b>01</b> TRAINING</span></button><button type="button" data-sc="2"><i></i><span><b>02</b> FIELD COMMAND</span></button></div>
   <p class="gate-foot"><img src="ts/art/emblem-ifa.png" alt="인천소방학교"><img src="ts/art/emblem-center.png" alt="지휘역량강화센터"><span>인천소방학교 지휘역량강화센터</span></p>
 </section>
 <script>/* 첫 화면 갈림길: 주소 끝이 #slides 면 교안 목록, 아니면 갈림길(어두운 메인 화면) */
 (function(){const g=document.getElementById('gate'),H=document.documentElement,tc=document.querySelector('meta[name="theme-color"]');
 const f=()=>{const on=location.hash!=='#slides';g.hidden=!on;g.classList.remove('leaving');H.classList.toggle('at-gate',on);if(tc)tc.content=on?'#010427':'#FFFFFF';document.querySelectorAll('.hm-top,.hm-wrap').forEach(e=>e.hidden=on)};f();addEventListener('hashchange',f);addEventListener('pageshow',f);
 /* 메뉴를 누르면 메인 화면이 살짝 가라앉은 뒤 넘어간다(어두움 → 밝음이 튀지 않게) */
+/* 배경 장면 두 장(훈련 → 현장지휘)이 천천히 겹쳐 바뀐다. 둘째 그림은 첫 화면이 뜬 뒤에 받는다 */
+(function(){const a2=g.querySelector('.gate-art.a2'),bs=[...g.querySelectorAll('.gate-scene button')],still=matchMedia('(prefers-reduced-motion: reduce)').matches,GAP=9000;let sc=1,t=0,ok=false;
+const set=n=>{sc=n;g.classList.toggle('scene-2',n===2);bs.forEach(b=>b.classList.toggle('on',+b.dataset.sc===n))};
+const tick=()=>{clearTimeout(t);g.classList.remove('run');if(!ok||still||g.hidden||document.hidden)return;void g.offsetWidth;g.classList.add('run');t=setTimeout(()=>{set(sc===1?2:1);tick()},GAP)};
+const load=()=>{if(ok||g.hidden)return;const im=new Image();im.onload=()=>{a2.style.backgroundImage="url('ts/art/gate-hero2.jpg')";ok=true;g.classList.add('has-2');tick()};im.src='ts/art/gate-hero2.jpg'};
+bs.forEach(b=>b.onclick=()=>{if(!ok)return;set(+b.dataset.sc);tick()});
+addEventListener('hashchange',()=>{load();tick()});document.addEventListener('visibilitychange',tick);
+if(document.readyState==='complete')setTimeout(load,600);else addEventListener('load',()=>setTimeout(load,600));})();
 g.addEventListener('click',e=>{const a=e.target.closest('a.gate-card');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;e.preventDefault();g.classList.add('leaving');setTimeout(()=>{location.href=a.href},230)});})();
 </script>
 <header class="top hm-top">
