@@ -103,6 +103,18 @@
   {
    "src": "media/promo-ryu-fx3-poster.jpg",
    "name": "승진 축하 영상 마지막 화면(소방장 류영현)"
+  },
+  {
+   "src": "media/promo-ins-sobanggyo.png",
+   "name": "계급장 소방교"
+  },
+  {
+   "src": "media/promo-ins-sobangjang.png",
+   "name": "계급장 소방장"
+  },
+  {
+   "src": "media/promo-ryu-fx4-poster.jpg",
+   "name": "승진 임용식 영상 마지막 화면(센터 영문)"
   }
  ]
 }
