@@ -7,7 +7,7 @@
  "transition": "fade",
  "from": "dpv",
  "created": "2026-11-18T22:18:05.000Z",
- "modified": "2026-11-30T21:50:52.000Z",
+ "modified": "2026-12-01T21:38:50.405Z",
  "slides": [
   {
    "id": "cpr01",
@@ -910,7 +910,7 @@
      "mask": "round",
      "radius": 8,
      "dur": 0.5,
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "ni_pt0",
@@ -926,7 +926,7 @@
      "bh": 30,
      "html": "<div style=\"position:absolute;left:0;top:0;width:206px;height:30px;color:rgb(15, 23, 42);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:20px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.2;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:20px;box-sizing:border-box\">구급 현장 활동</div></div>",
      "dur": 0.5,
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "ni_ps0",
@@ -942,7 +942,7 @@
      "bh": 46,
      "html": "<div style=\"position:absolute;left:0;top:0;width:206px;height:46px;color:rgb(100, 116, 139);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.3;letter-spacing:-0.2px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:16px;box-sizing:border-box\">신속하고 정확한 응급처치</div></div>",
      "dur": 0.5,
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "ni_p1",
@@ -1236,7 +1236,7 @@
      "zoom": 1,
      "mask": "none",
      "radius": 0,
-     "dur": 1.0
+     "dur": 1
     },
     {
      "id": "fm0003",
@@ -1250,7 +1250,7 @@
      "bw": 700,
      "bh": 170,
      "html": "<div style=\"position:absolute;left:0;top:0;width:700px;height:170px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:150px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1;letter-spacing:4px;word-spacing:0px;text-align:center;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:150px;box-sizing:border-box\">4:00</div></div>",
-     "dur": 1.0,
+     "dur": 1,
      "emph": "pulse"
     },
     {
@@ -2693,7 +2693,7 @@
      "bw": 900,
      "bh": 34,
      "html": "<div style=\"position:absolute;left:0;top:0;width:900px;height:34px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"900\" height=\"34\" viewBox=\"0 0 900 34\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"900\" height=\"34\" rx=\"17\" fill=\"#D7263D\" stroke=\"none\" style=\"fill:rgb(215, 38, 61);width:900px;height:34px;box-sizing:border-box\"/></svg></div>",
-     "dur": 1.0,
+     "dur": 1,
      "delay": 0.2
     },
     {
@@ -2737,7 +2737,7 @@
      "bw": 329,
      "bh": 34,
      "html": "<div style=\"position:absolute;left:0;top:0;width:329px;height:34px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"329\" height=\"34\" viewBox=\"0 0 329 34\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"329\" height=\"34\" rx=\"17\" fill=\"#64748B\" stroke=\"none\" style=\"fill:rgb(100, 116, 139);width:329px;height:34px;box-sizing:border-box\"/></svg></div>",
-     "dur": 1.0,
+     "dur": 1,
      "delay": 0.2
     },
     {
@@ -3073,7 +3073,7 @@
      "bw": 110,
      "bh": 120,
      "html": "<div style=\"position:absolute;left:0;top:0;width:110px;height:120px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"110\" height=\"120\" viewBox=\"0 0 110 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"110\" height=\"120\" rx=\"0\" fill=\"#93A8C9\" stroke=\"none\" style=\"fill:rgb(147, 168, 201);width:110px;height:120px;box-sizing:border-box\"/></svg><div style=\"color:rgb(255, 255, 255);font-size:20px;font-weight:700;line-height:1.25;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:flex;position:absolute;left:0px;top:0px;right:0px;bottom:0px;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:20px;box-sizing:border-box\">도입<br style=\"box-sizing:border-box\"><span style=\"font-size:26px;box-sizing:border-box\">8분</span></div></div></div>",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "cp9s1",
@@ -3643,7 +3643,7 @@
      "bw": 540,
      "bh": 334,
      "html": "<div style=\"position:absolute;left:0;top:0;width:540px;height:334px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"540\" height=\"334\" viewBox=\"0 0 540 334\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"540\" height=\"334\" rx=\"28\" fill=\"#FDECEE\" stroke=\"none\" style=\"fill:rgb(253, 236, 238);width:540px;height:334px;box-sizing:border-box\"/></svg></div>",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "c80i",
@@ -3661,7 +3661,7 @@
      "zoom": 1,
      "mask": "none",
      "radius": 0,
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "c80bd",
@@ -3676,7 +3676,7 @@
      "bw": 96,
      "bh": 38,
      "html": "<div style=\"position:absolute;left:0;top:0;width:96px;height:38px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"96\" height=\"38\" viewBox=\"0 0 96 38\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"96\" height=\"38\" rx=\"19\" fill=\"#D7263D\" stroke=\"none\" style=\"fill:rgb(215, 38, 61);width:96px;height:38px;box-sizing:border-box\"/></svg><div style=\"color:rgb(255, 255, 255);font-size:20px;font-weight:700;line-height:1.1;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:flex;position:absolute;left:0px;top:0px;right:0px;bottom:0px;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:20px;box-sizing:border-box\">신규</div></div></div>",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "c80n",
@@ -3691,7 +3691,7 @@
      "bw": 52,
      "bh": 52,
      "html": "<div style=\"position:absolute;left:0;top:0;width:52px;height:52px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"52\" height=\"52\" viewBox=\"0 0 52 52\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"52\" height=\"52\" rx=\"26\" fill=\"#D7263D\" stroke=\"none\" style=\"fill:rgb(215, 38, 61);width:52px;height:52px;box-sizing:border-box\"/></svg><div style=\"color:rgb(255, 255, 255);font-size:22px;font-weight:700;line-height:1.1;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:flex;position:absolute;left:0px;top:0px;right:0px;bottom:0px;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:22px;box-sizing:border-box\">01</div></div></div>",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "c80t",
@@ -3706,7 +3706,7 @@
      "bw": 430,
      "bh": 52,
      "html": "<div style=\"position:absolute;left:0;top:0;width:430px;height:52px;color:rgb(15, 23, 42);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:32px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.1;letter-spacing:-1px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:32px;box-sizing:border-box\">주로 쓰는 손을 아래로</div></div>",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "c80x",
@@ -3721,7 +3721,7 @@
      "bw": 492,
      "bh": 78,
      "html": "<div style=\"position:absolute;left:0;top:0;width:492px;height:78px;color:rgb(51, 65, 85);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.45;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">가슴에 닿는 아래 손을 잘 쓰는 손으로<br style=\"box-sizing:border-box\">— 힘을 싣기 쉽다</div></div>",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "c81b",
@@ -3767,7 +3767,7 @@
      "bh": 46,
      "html": "<div style=\"position:absolute;left:0;top:0;width:317px;height:46px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"317\" height=\"46\" viewBox=\"0 0 317 46\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"317\" height=\"46\" rx=\"23\" fill=\"#D7263D\" stroke=\"none\" style=\"fill:rgb(215, 38, 61);width:317px;height:46px;box-sizing:border-box\"/></svg><div style=\"color:rgb(255, 255, 255);font-size:20px;font-weight:700;line-height:1.1;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:flex;position:absolute;left:0px;top:0px;right:0px;bottom:0px;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:20px;box-sizing:border-box\">누르기</div></div></div>",
      "delay": 0.4,
-     "dur": 1.0
+     "dur": 1
     },
     {
      "id": "c81m",
@@ -3995,7 +3995,7 @@
      "bw": 540,
      "bh": 334,
      "html": "<div style=\"position:absolute;left:0;top:0;width:540px;height:334px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"540\" height=\"334\" viewBox=\"0 0 540 334\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"540\" height=\"334\" rx=\"28\" fill=\"#FDECEE\" stroke=\"none\" style=\"fill:rgb(253, 236, 238);width:540px;height:334px;box-sizing:border-box\"/></svg></div>",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "c83i",
@@ -4013,7 +4013,7 @@
      "zoom": 1,
      "mask": "none",
      "radius": 0,
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "c83bd",
@@ -4028,7 +4028,7 @@
      "bw": 96,
      "bh": 38,
      "html": "<div style=\"position:absolute;left:0;top:0;width:96px;height:38px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"96\" height=\"38\" viewBox=\"0 0 96 38\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"96\" height=\"38\" rx=\"19\" fill=\"#D7263D\" stroke=\"none\" style=\"fill:rgb(215, 38, 61);width:96px;height:38px;box-sizing:border-box\"/></svg><div style=\"color:rgb(255, 255, 255);font-size:20px;font-weight:700;line-height:1.1;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:flex;position:absolute;left:0px;top:0px;right:0px;bottom:0px;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:20px;box-sizing:border-box\">신규</div></div></div>",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "c83n",
@@ -4043,7 +4043,7 @@
      "bw": 52,
      "bh": 52,
      "html": "<div style=\"position:absolute;left:0;top:0;width:52px;height:52px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"52\" height=\"52\" viewBox=\"0 0 52 52\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"52\" height=\"52\" rx=\"26\" fill=\"#D7263D\" stroke=\"none\" style=\"fill:rgb(215, 38, 61);width:52px;height:52px;box-sizing:border-box\"/></svg><div style=\"color:rgb(255, 255, 255);font-size:22px;font-weight:700;line-height:1.1;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:flex;position:absolute;left:0px;top:0px;right:0px;bottom:0px;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:22px;box-sizing:border-box\">04</div></div></div>",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "c83t",
@@ -4058,7 +4058,7 @@
      "bw": 430,
      "bh": 52,
      "html": "<div style=\"position:absolute;left:0;top:0;width:430px;height:52px;color:rgb(15, 23, 42);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:32px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.1;letter-spacing:-1px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:32px;box-sizing:border-box\">여성 환자: 속옷은 그대로</div></div>",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "c83x",
@@ -4073,7 +4073,7 @@
      "bw": 492,
      "bh": 78,
      "html": "<div style=\"position:absolute;left:0;top:0;width:492px;height:78px;color:rgb(51, 65, 85);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.45;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">벗기지 않고 위치만 옮겨<br style=\"box-sizing:border-box\">가슴 조직을 피해 맨살에 패드</div></div>",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "c84b",
@@ -16390,5 +16390,7 @@
    "hidden": true,
    "tr": "fade"
   }
- ]
+ ],
+ "guestFrom": "",
+ "folder": "게스트 공유"
 }
