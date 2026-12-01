@@ -5,14 +5,14 @@
 (() => {
   const g = document.getElementById('gate'); if (!g) return; const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- 배경 장면 두 장(훈련 → 현장지휘)이 9초마다 천천히 겹쳐 바뀐다 ----------
+  /* ---------- 배경 장면 두 장(훈련 → 현장지휘)이 5초마다 천천히 겹쳐 바뀐다 ----------
      · 둘째 그림은 첫 화면이 뜬 뒤에 받는다(못 받으면 몇 초 뒤 다시).
      · 시간은 시계로 잰다 — 휴대전화가 화면을 잠깐 쉬게 해 타이머가 밀려도, 돌아오면 이어서 바뀐다.
      · 받아 둔 옛 index.html 이 같은 일을 하고 있으면(스크립트 안에 GAP=9000) 겹치지 않게 맡긴다. */
   (() => {
     const old = [...document.scripts].some(x => !x.src && /GAP=9000/.test(x.textContent)); if (old && !calm) return;
     const a2 = g.querySelector('.gate-art.a2'), bs = [...g.querySelectorAll('.gate-scene button')]; if (!a2) return;
-    const GAP = 9000, SRC = 'ts/art/gate-hero2.jpg'; let sc = 1, ok = false, due = 0, tries = 0;
+    const GAP = 5000, SRC = 'ts/art/gate-hero2.jpg'; let sc = 1, ok = false, due = 0, tries = 0;
     const shown = () => !g.hidden && document.visibilityState !== 'hidden';
     const bar = () => { g.classList.remove('run'); void g.offsetWidth; g.classList.add('run'); };
     const set = n => { sc = n; g.classList.toggle('scene-2', n === 2); bs.forEach(b => b.classList.toggle('on', +b.dataset.sc === n)); due = Date.now() + GAP; bar(); };
