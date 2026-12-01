@@ -96,12 +96,16 @@
   const seek = (from, d) => { let n = from + d, k = 0; while (k++ <= N) { if (deck.loop) n = (n + N) % N; if (n < 0 || n >= N) return -1; if (!S[n].hidden) return n; n += d; } return -1; };
   /* 자동 넘김: 장의 auto = 초(그 시간이 지나면 다음 장) · "video"(자동 재생 영상이 끝나면 다음 장). 손으로 넘기면 새 장 기준으로 다시 잰다 */
   let autoT = 0;
+  /* 배경 음악: 교안의 music = { src, vol } — 장이 넘어가도 끊기지 않고 반복. 소리 있는 자동 재생이 막히면 첫 클릭 · 키에 시작, M 키로 끄고 켬. 음악이 있으면 자동 넘김 영상은 소리 없이 */
+  const music = deck.music && deck.music.src && !EMBED ? new Audio(deck.music.src) : null; let musicOff = false;
+  if (music) { music.loop = true; music.volume = Math.min(1, +deck.music.vol || 0.8); const go = () => { if (music.paused && !musicOff) music.play().catch(() => { }); }; go(); ['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, go, true)); addEventListener('keydown', e => { if ((e.key === 'm' || e.key === 'M') && !e.ctrlKey && !e.metaKey) { musicOff = !musicOff; if (musicOff) music.pause(); else music.play().catch(() => { }); } }); }
   function armAuto(n, el) {
     clearTimeout(autoT); const a = S[n].auto; if (!a || stage.classList.contains('no-motion')) return;
     const go = () => { if (cur !== n) return; const m = seek(n, 1); if (m >= 0 && m !== n) show(m); };
     if (a === 'video') {
       const v = el.querySelector('.ts-embed video'); if (!v) { autoT = setTimeout(go, 15000); return; }
       v.loop = false; v.controls = false; v.onended = go;
+      if (music) v.muted = true;
       const p = v.play && v.play(); if (p && p.catch) p.catch(() => { v.muted = true; v.play().catch(() => { autoT = setTimeout(go, 15000); }); }); // 소리 있는 자동 재생을 막는 브라우저는 소리 없이
       return;
     }

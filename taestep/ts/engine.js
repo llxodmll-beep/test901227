@@ -179,7 +179,7 @@ const TS = (() => {
   /* 실제 재생 화면 (발표 화면에서 장이 열릴 때 · 눌렀을 때) */
   function embedPlayer(e, autoplay) {
     const p = embedKind(e.url); const st = +e.start || p.start || 0, en = +e.end || 0;
-    if (p.kind === 'video') { const frag = st || en ? `#t=${st}${en ? ',' + en : ''}` : ''; const v = document.createElement('video'); v.controls = true; v.playsInline = true; v.preload = 'metadata'; if (e.poster && !autoplay) v.poster = e.poster; if (autoplay) v.autoplay = true; if (e.loop) v.loop = true; if (e.muted) v.muted = true;
+    if (p.kind === 'video') { const frag = st || en ? `#t=${st}${en ? ',' + en : ''}` : ''; const v = document.createElement('video'); v.controls = true; v.playsInline = true; v.preload = 'metadata'; if (e.poster && !autoplay) v.poster = e.poster; if (autoplay) v.autoplay = true; if (e.controls === false) v.controls = false; if (e.loop) v.loop = true; if (e.muted) v.muted = true;
       const m = bigRe.exec(p.src); if (m && (!navigator.serviceWorker || !navigator.serviceWorker.controller || location.protocol === 'file:')) setTimeout(() => bigWhole(v, m, frag, autoplay), 0); else { if (m) v.addEventListener('error', () => bigWhole(v, m, frag, autoplay)); v.src = p.src + frag; }
       if (en) v.addEventListener('timeupdate', () => { if (v.currentTime >= en) { if (e.loop) v.currentTime = st; else v.pause(); } }); return v; }
     if (p.kind === 'none') return null; const f = document.createElement('iframe');
