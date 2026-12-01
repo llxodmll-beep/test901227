@@ -117,7 +117,7 @@
       const cur = await TSStore.remote(id); if (!cur || !cur.deck) throw new Error('저장소에서 교안을 읽지 못했습니다'); if (cur.deck.locked) throw new Error('암호화된 교안이라 열 수 없습니다 — 관리자로 다시 들어가 주세요');
       const d = cur.deck; if (into) { if (d.folder !== GF) d.guestFrom = d.folder || ''; d.folder = GF; } else { d.folder = d.guestFrom || ''; delete d.guestFrom; }
       d._base = d.modified; await TSStore.save(d, null, { force: true });
-      toast(into ? '게스트 폴더로 옮겼습니다 — 게스트 화면에는 1~2분 뒤부터 보입니다' : `게스트 폴더에서 뺐습니다${d.folder ? ` (폴더 「${d.folder}」로)` : ''} — 게스트 화면에서는 1~2분 뒤 사라집니다`, false, 8000); draw();
+      toast(into ? '게스트 폴더로 옮겼습니다 — 게스트 화면에는 2~5분 뒤(배포가 끝난 뒤)부터 보입니다' : `게스트 폴더에서 뺐습니다${d.folder ? ` (폴더 「${d.folder}」로)` : ''} — 게스트 화면에서는 2~5분 뒤(배포가 끝난 뒤) 사라집니다`, false, 8000); draw();
     } catch (e) { toast('옮기지 못했습니다: ' + (e.message || e), true, 9000); }
   }
   async function freeId(title) { const have = new Set((await TSStore.list()).map(x => x.id)); let id = TSStore.fileId(title), n = 2; while (have.has(id)) id = TSStore.fileId(title) + ' ' + n++; return id; }
