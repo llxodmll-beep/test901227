@@ -1,6 +1,17 @@
 {
  "items": [
   {
+   "id": "AI 로 앱 만들기 20장",
+   "title": "AI 로 앱 만들기 20장",
+   "subtitle": "",
+   "audience": "",
+   "minutes": 0,
+   "slides": 20,
+   "theme": "midnight",
+   "modified": "2026-12-01T14:30:38.879Z",
+   "folder": "AI"
+  },
+  {
    "id": "SACHIL 지휘역량강화 플랫폼",
    "title": "SACHIL 지휘역량강화 플랫폼",
    "subtitle": "",
@@ -174,17 +185,6 @@
    "theme": "paper",
    "modified": "2026-11-30T01:23:56.169Z",
    "folder": ""
-  },
-  {
-   "id": "AI 로 앱 만들기 20장",
-   "title": "AI 로 앱 만들기 20장",
-   "subtitle": "DPV 에서 옮김",
-   "audience": "",
-   "minutes": 0,
-   "slides": 20,
-   "theme": "midnight",
-   "modified": "2026-11-30T01:24:12.665Z",
-   "folder": "AI"
   },
   {
    "id": "Follow Me",
