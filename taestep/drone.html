@@ -285,6 +285,11 @@ const APP={
   quotes:{l:'기자재 견적',cols:[C('item','품목','t',{req:1}),C('spec','규격','t'),C('vendor','업체','t'),C('qty','수량','n'),C('unit','단가(천원)','n'),C('total','금액(천원)','calc',{fn:r=>num(r.qty)*num(r.unit)}),stc(ST.REVIEW),C('note','비고','a')]},
   tf:{l:'TF 보드',cols:[C('stream','분야','s',{opts:STREAMS,req:1}),C('title','항목','t',{req:1}),C('owner','담당자','t',{req:1}),C('done','완료사항','a'),C('delay','지연요인','a'),C('issue','해결 과제','a'),C('next','다음 조치','a'),C('due','기한','d',{due:1}),stc(ST.TASK)]},
 };
+// TF 빈 보드에서 한 번에 넣는 출발용 과제 (분야별 1개, 담당자는 비워 둔다)
+const TF_TEMPLATE=[['시설·부지 확보','실기교육장 활용안 및 후보 부지 검토','80m×35m 연속 공간 확보','본교·제2캠퍼스 실측, 임차 후보지 조사'],
+ ['기체·장비 준비','1·2종 교육용 기체 확보','','보유 기체(DJI M4T·M300·ELIOS 3) 종별·적합 여부 확인, 기자재 견적'],
+ ['학과·실기·평가체계 구축','학과·실기·평가 운영안 작성','','과목별 시간표와 실기평가표 초안'],
+ ['기획·예산','지정 추진계획 및 예산 검토','','임차·기체·기자재 소요 산출']];
 const CLONE_PARTS=[['checklist','체크리스트·업무상태'],['schedule','일정표'],['notices','공지사항'],['report','결과보고 초안'],['equipment','장비'],['flights','비행코스'],['safety','안전통제']];
 
 // 새 기수·기본 구성용 템플릿 (사용자 요청에 명시된 기준과 일반 준비 절차)
@@ -358,6 +363,9 @@ async function pack(s,keep){ // 화면 자료 → 파일. keep = 열쇠가 없�
   for(const id in s.courses){const c=copy(s.courses[id]);sec[id]={};
     for(const k of SECRET){if(Array.isArray(c[k])){sec[id][k]=c[k];c[k+'_n']=c[k].length;if(c[k].length)any=true}delete c[k]}
     out.courses[id]=c}
+  const tf=out.app.tf;
+  if(tf&&!tf.locked){sec.__tf=tf.items||[];if(sec.__tf.length)any=true}
+  out.app.tf={locked:true,n:tf?(tf.locked?num(tf.n):(tf.items||[]).length):0};
   if(keep)out.secret=keep;
   else if(any){await ensureKey();out.secret=await TSAccess.encryptJson(sec)}
   return out;
@@ -366,6 +374,9 @@ async function unpack(f){ // 파일 → 화면 자료
   const s={courses:copy(f&&f.courses||{}),app:copy(f&&f.app||{})};let sec=null,locked=null;
   if(f&&f.secret){sec=await TSAccess.decryptJson(f.secret);if(!sec)locked=f.secret}
   for(const id in s.courses)for(const k of SECRET)s.courses[id][k]=locked?null:(sec&&sec[id]&&sec[id][k])||[];
+  // TF 과제: 열쇠가 있으면 풀고, 없으면(게스트) 개수만 남긴다
+  const t=s.app.tf;
+  if(t&&t.locked)s.app.tf=locked?{items:[],locked:true,n:num(t.n)}:{items:(sec&&Array.isArray(sec.__tf)&&sec.__tf)||[]};
   return{s,locked};
 }
 async function ensureKey(){
@@ -534,7 +545,7 @@ function navHTML(){
    `<div class="grp">교육 운영</div>`+courseIds().map(id=>link('c-'+id,store.courses[id].name||'(이름 없음)',n(alertsOfCourse(id).length))).join('')+
    `<button class="btn sm add" data-act="newcourse" data-admin>+ 기수 추가</button>`+
    `<div class="grp">지정 준비</div>`+link('standards','지정 기준',n(alertsOfApp('standards').length))+
-   link('sites','시설·부지·견적',n(alertsOfApp('sites').length+alertsOfApp('quotes').length))+link('tf','TF 보드',n(alertsOfApp('tf').length));
+   link('sites','시설·부지·견적',n(alertsOfApp('sites').length+alertsOfApp('quotes').length))+(EDIT?link('tf','TF 보드',n(alertsOfApp('tf').length)):'');
 }
 function render(){
   if(!ready)return;
@@ -542,7 +553,7 @@ function render(){
   route=(r.startsWith('c-')&&!store.courses[r.slice(2)])?'dashboard':r;
   $('#nav').innerHTML=navHTML();
   const m=$('#main');
-  m.innerHTML=route.startsWith('c-')?courseView(route.slice(2)):route==='standards'?standardsView():route==='sites'?sitesView():route==='tf'?tfView():dashView();
+  m.innerHTML=route.startsWith('c-')?courseView(route.slice(2)):route==='standards'?standardsView():route==='sites'?sitesView():route==='tf'?(EDIT?tfView():`<section class="card empty-state"><h3>TF 기록은 관리자만 볼 수 있습니다</h3><p class="muted">TF 업무 기록은 암호화되어 있습니다. 관리자로 들어가면 볼 수 있습니다.</p></section>`):dashView();
 }
 
 function overall(){
@@ -616,10 +627,10 @@ function dashView(){
    <section class="card"><h3>전문교육기관 지정 기준 <small>충족 ${stdCount('충족')} · 보완 ${stdCount('보완')} · 확인 필요 ${stdCount('확인 필요')}</small></h3>
     ${std.length?`<div style="display:flex;flex-direction:column;gap:10px">${std.map(r=>`<div class="meter"><span class="lbl">${esc(r.item||'(기준 미입력)')} ${pill(r.status)}</span><span class="val">${stdVal(r)}%</span>${bar(stdVal(r))}</div>`).join('')}</div>`:'<p class="muted">지정 기준이 없습니다.</p>'}
     <div><button class="btn" data-act="go" data-route="standards">지정 기준 관리</button></div></section>
-   <section class="card"><h3>TF 진행 현황 <small>${tf.length}개 과제</small></h3>
+   ${EDIT?`<section class="card"><h3>TF 진행 현황 <small>${tf.length}개 과제</small></h3>
     <div class="tbl-wrap"><table><thead><tr><th>분야</th><th>과제</th><th>완료</th><th>지연·확인</th></tr></thead><tbody>${STREAMS.map(s=>{const x=tf.filter(r=>r.stream===s);return `<tr><td style="padding:8px">${s}</td><td class="mono" style="padding:8px">${x.length}</td><td class="mono" style="padding:8px">${x.filter(r=>DONE.has(r.status)).length}</td><td class="mono t-bad" style="padding:8px">${x.filter(r=>check(r,APP.tf.cols).alerts.length).length}</td></tr>`}).join('')}</tbody></table></div>
     ${tf.filter(r=>!isEmpty(r.issue)&&!DONE.has(r.status)).slice(0,5).map(r=>`<div><b>${esc(r.title)}</b> <span class="muted">${esc(r.owner)}</span><div class="t-bad" style="font-size:13px">해결 필요: ${esc(r.issue)}</div></div>`).join('')}
-    <div><button class="btn" data-act="go" data-route="tf">TF 보드 열기</button></div></section>
+    <div><button class="btn" data-act="go" data-route="tf">TF 보드 열기</button></div></section>`:''}
   </div>
   <section class="card"><h3>조치·누락 항목 <small>${picked.length}건</small></h3>
    <div class="chips" role="group" aria-label="상태 필터">${Object.keys(DF).map(k=>`<button class="chip" aria-pressed="${k===dashF}" data-act="dashf" data-f="${k}">${k} <span class="mono">${reg.filter(DF[k]).length}</span></button>`).join('')}</div>
@@ -741,7 +752,7 @@ function sitesView(){
 function tfView(){
   const L=appList('tf'),cols=APP.tf.cols;
   const lanes=[...STREAMS,...(L.some(r=>!STREAMS.includes(r.stream))?['미분류']:[])];
-  return `<div class="pagehead"><div><h2>지정 준비 TF 보드</h2><p>카드를 누르면 담당자·완료사항·지연요인·해결 과제·다음 조치를 봅니다(관리자는 고칩니다).</p></div></div>
+  return `<div class="pagehead"><div><h2>지정 준비 TF 보드</h2><p>관리자만 보는 화면입니다. 카드를 누르면 담당자·완료사항·지연요인·해결 과제·다음 조치를 고칩니다. 저장할 때 암호화됩니다.</p></div>${L.length?'':'<button class="btn" data-act="tfseed" data-admin>출발용 과제 4개 넣기</button>'}</div>
   <div class="board">${lanes.map(s=>{const x=L.map((r,i)=>[r,i]).filter(([r])=>(s==='미분류'?!STREAMS.includes(r.stream):r.stream===s)&&(!onlyOpen||check(r,cols).open));
    return `<div class="lane"><header><span>${s}</span><span class="mono muted">${x.length}</span></header>${x.map(([r,i])=>{const a=check(r,cols).alerts;
      return `<button class="tcard${a.length?' alert':''}" data-act="tfedit" data-i="${i}"><span class="row" style="justify-content:space-between;width:100%"><span class="t">${esc(r.title||'(항목명 없음)')}</span>${pill(r.status)}</span>
@@ -828,6 +839,7 @@ document.addEventListener('click',async e=>{
       try{await navigator.clipboard.writeText(t);b.textContent='복사됨';setTimeout(()=>b.textContent='전체 복사',2000)}
       catch{const box=$('#copybox');box.hidden=false;box.value=t;box.focus();box.select();b.textContent='아래 상자에서 복사하세요'}break}
     case 'tfadd':{const L=appList('tf');L.push(newRow(APP.tf.cols,{stream:d.stream}));save('app','tf');openTF(L.length-1);break}
+    case 'tfseed':{const L=appList('tf');TF_TEMPLATE.forEach(([stream,title,issue,next])=>L.push(newRow(APP.tf.cols,{stream,title,issue,next,status:'확인 필요'})));save('app','tf');render();break}
     case 'tfedit':openTF(+d.i);break;
     case 'xlsx':exportXlsx(b,d.id);break;
     case 'save':saveNow();break;
