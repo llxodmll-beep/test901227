@@ -512,3 +512,8 @@ body.home .sheet { background: linear-gradient(160deg, rgba(255, 255, 255, .06),
 body.home .toast { background: #0C1646; border: 1px solid rgba(95, 212, 255, .4); } body.home .toast.bad { background: #3D1422; border-color: rgba(255, 138, 128, .6); }
 body.home .hm-empty { color: #9FB1D3; }
 @media (prefers-reduced-motion: reduce) { body.home .deck-grid .deck:hover { transform: none; } }
+/* 게스트 화면 반영 기다리는 표시 (관리자가 게스트 폴더로 옮기거나 뺀 뒤) */
+.gst-wait { position: fixed; left: 20px; bottom: 20px; z-index: 150; display: flex; align-items: center; gap: 12px; max-width: min(420px, calc(100vw - 40px)); padding: 12px 16px; border-radius: 12px; background: #0C1646; border: 1px solid rgba(255, 138, 61, .55); color: #EAF1FF; box-shadow: 0 18px 44px rgba(0, 0, 12, .6); font-size: 13.5px; line-height: 1.45; } .gst-wait[hidden] { display: none; }
+.gst-wait small { display: block; color: #9FB1D3; font-size: 12px; } .gst-wait i { width: 16px; height: 16px; flex: none; border-radius: 50%; border: 2px solid rgba(255, 138, 61, .3); border-top-color: #FF8A3D; animation: gstSpin .9s linear infinite; }
+.gst-wait.ok { border-color: rgba(111, 227, 165, .6); color: #7FE8B0; } .gst-wait.bad { border-color: rgba(255, 138, 128, .6); }
+@keyframes gstSpin { to { transform: rotate(360deg); } }

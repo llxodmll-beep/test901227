@@ -117,8 +117,20 @@
       const cur = await TSStore.remote(id); if (!cur || !cur.deck) throw new Error('저장소에서 교안을 읽지 못했습니다'); if (cur.deck.locked) throw new Error('암호화된 교안이라 열 수 없습니다 — 관리자로 다시 들어가 주세요');
       const d = cur.deck; if (into) { if (d.folder !== GF) d.guestFrom = d.folder || ''; d.folder = GF; } else { d.folder = d.guestFrom || ''; delete d.guestFrom; }
       d._base = d.modified; await TSStore.save(d, null, { force: true });
-      toast(into ? '게스트 폴더로 옮겼습니다 — 게스트 화면에는 2~5분 뒤(배포가 끝난 뒤)부터 보입니다' : `게스트 폴더에서 뺐습니다${d.folder ? ` (폴더 「${d.folder}」로)` : ''} — 게스트 화면에서는 2~5분 뒤(배포가 끝난 뒤) 사라집니다`, false, 8000); draw();
+      toast(into ? '게스트 폴더로 옮겼습니다' : `게스트 폴더에서 뺐습니다${d.folder ? ` (폴더 「${d.folder}」로)` : ''}`, false, 4000); guestWait(id, d.folder || ''); draw();
     } catch (e) { toast('옮기지 못했습니다: ' + (e.message || e), true, 9000); }
+  }
+  /* 게스트 화면 반영 기다리기: 옮긴 내용은 배포가 끝나야 게스트에게 보인다(보통 2~5분, 연달아 옮기면 그만큼 뒤로 밀린다).
+     배포된 목록 파일을 10초마다 읽어, 옮긴 대로 바뀌었으면 알려 준다 — 그동안 화면 아래에 기다리는 중임을 보여 준다 */
+  const waitG = {}; let waitT = 0, waitAt = 0;
+  function guestWait(id, want) {
+    waitG[id] = want; waitAt = Date.now(); let o = $('gstWait'); if (!o) { o = document.createElement('div'); o.id = 'gstWait'; o.className = 'gst-wait'; document.body.appendChild(o); }
+    const paint = done => { const n = Object.keys(waitG).length, sec = Math.floor((Date.now() - waitAt) / 1000); o.hidden = false; o.className = 'gst-wait' + (done ? ' ok' : ''); o.innerHTML = done ? '<b>게스트 화면에 반영됐습니다</b>' : `<i></i><span><b>게스트 화면에 반영하는 중…</b> 교안 ${n}개 · ${Math.floor(sec / 60)}분 ${sec % 60}초 지남<small>보통 2~5분 걸립니다. 그동안 다시 옮기거나 빼면 더 늦어집니다.</small></span>`; };
+    const check = async () => { let ix = null; try { const r = await fetch('decks/index.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) ix = await r.json(); } catch (e) { }
+      if (ix) for (const k of Object.keys(waitG)) { const it = (ix.items || []).find(x => x.id === k); if (it && (it.folder || '') === waitG[k]) delete waitG[k]; }
+      if (!Object.keys(waitG).length) { clearInterval(waitT); waitT = 0; paint(true); setTimeout(() => { o.hidden = true; }, 6000); return; }
+      if (Date.now() - waitAt > 15 * 60000) { clearInterval(waitT); waitT = 0; o.className = 'gst-wait bad'; o.innerHTML = '<span><b>15분이 지나도 반영되지 않았습니다</b><small>인터넷 연결을 확인하고 새로 고침해 주세요.</small></span>'; return; } paint(false); };
+    paint(false); if (!waitT) { waitT = setInterval(check, 10000); setInterval(() => { if (waitT) paint(false); }, 1000); }
   }
   async function freeId(title) { const have = new Set((await TSStore.list()).map(x => x.id)); let id = TSStore.fileId(title), n = 2; while (have.has(id)) id = TSStore.fileId(title) + ' ' + n++; return id; }
 
