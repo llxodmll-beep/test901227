@@ -39,6 +39,13 @@ const TSAccess = (() => {
     if (mine && mine.hash && (!got || (mine.modified || '') > (got.modified || '')) && mine._saved && Date.now() - mine._saved < 20 * 60000) return mine;
     ls.set(CK, got && got.hash ? got : { unset: true }); return got && got.hash ? got : null;
   }
+  /* 게스트는 보기만: 인쇄(Ctrl+P) · 저장(Ctrl+S) · 오른쪽 단추 메뉴(그림 · 영상 저장) · 끌어서 빼내기를 막는다.
+     화면에서 막는 것이다 — 저장소가 공개라 주소를 직접 아는 사람까지 막지는 못한다 */
+  const isG = () => state === 'guest' && !!document.body && /\b(home|play)\b/.test(document.body.className); // 슬라이드 교안의 목록 · 발표 화면에서만
+  addEventListener('keydown', e => { if (isG() && (e.ctrlKey || e.metaKey) && /^[psPS]$/.test(e.key)) { e.preventDefault(); e.stopPropagation(); } }, true);
+  addEventListener('contextmenu', e => { if (isG() && !(e.target.closest && e.target.closest('input, textarea'))) e.preventDefault(); }, true);
+  addEventListener('dragstart', e => { if (isG()) e.preventDefault(); }, true);
+  addEventListener('beforeprint', () => { if (isG()) document.documentElement.classList.add('is-guest'); });
   const apply = () => { const h = document.documentElement; h.classList.toggle('is-guest', state === 'guest'); h.classList.toggle('is-admin', state !== 'guest'); };
   const ready = (async () => {
     cfg = await loadCfg();

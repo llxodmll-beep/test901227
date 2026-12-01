@@ -61,7 +61,7 @@
     $('count').textContent = all.length ? (items.length === all.length ? `${all.length}개` : `${items.length}개 / 전체 ${all.length}개`) : '';
     $('sort').value = st.sort; $('vCard').classList.toggle('on', st.view !== 'table'); $('vTable').classList.toggle('on', st.view === 'table'); box.className = st.view === 'table' ? 'deck-table' : 'deck-grid';
     const tagOf = x => x.where !== 'repo' ? `<span class="tag">${x.where === 'device' ? '저장 안 됨 · 이 기기에만 있음' : '저장 안 한 변경 있음'}</span>` : '';
-    const acts = x => `<a class="btn pri" href="play.html?deck=${encodeURIComponent(x.id)}">${I.play}발표</a>${guest() ? '' : `<a class="btn ${x.where !== 'repo' ? 'ok' : 'ghost'}" href="studio.html?deck=${encodeURIComponent(x.id)}">${x.where !== 'repo' ? '이어서 편집' : '편집'}</a>`}<span class="hm-more"><button class="btn ghost more" data-more title="더 보기" aria-label="더 보기">${I.more}</button><span class="hm-pop" hidden>${guest() ? '' : '<button data-act="export">내보내기 · Claude 에게 맡기기</button><button data-act="copy">복제</button>'}<button data-act="offline">${off[x.id] ? '오프라인용으로 다시 담기' : '이 기기에 담기 (인터넷 없이 발표)'}</button>${!guest() && x.where === 'device' ? '<button data-act="del" class="danger">지우기</button>' : ''}</span></span>`;
+    const acts = x => `<a class="btn pri" href="play.html?deck=${encodeURIComponent(x.id)}">${I.play}발표</a>${guest() ? '' : `<a class="btn ${x.where !== 'repo' ? 'ok' : 'ghost'}" href="studio.html?deck=${encodeURIComponent(x.id)}">${x.where !== 'repo' ? '이어서 편집' : '편집'}</a>`}${guest() ? '' : `<span class="hm-more"><button class="btn ghost more" data-more title="더 보기" aria-label="더 보기">${I.more}</button><span class="hm-pop" hidden>${guest() ? '' : '<button data-act="export">내보내기 · Claude 에게 맡기기</button><button data-act="copy">복제</button>'}<button data-act="offline">${off[x.id] ? '오프라인용으로 다시 담기' : '이 기기에 담기 (인터넷 없이 발표)'}</button>${!guest() && x.where === 'device' ? '<button data-act="del" class="danger">지우기</button>' : ''}</span></span>`}`;
     const meta = x => [x.audience, x.minutes ? x.minutes + '분' : '', x.slides + '장', when(x.modified)].filter(Boolean).map(E).join(' · ');
     /* 최근 연 교안 한 줄 (전체를 볼 때만) */
     const rb = $('recent'); const showRec = nav === 'all' && !pick && !qq && rec.length > 0 && st.view !== 'table'; rb.hidden = !showRec;
@@ -81,6 +81,7 @@
   if (A) $('btFolders').onclick = () => folderLock();
   /* 이 기기에 담기: 교안과 그 안의 그림을 한 번씩 받아 둔다(서비스 워커가 보관) → 인터넷 없이 발표. 영상은 담지 않는다 */
   async function offline(id) {
+    if (guest()) return toast('게스트(보기 전용)는 기기에 담을 수 없습니다', true);
     if (!('serviceWorker' in navigator) || !navigator.serviceWorker.controller) return toast('이 주소에서는 담아 둘 수 없습니다 — https 주소에서, 한 번 새로 고친 뒤에 해 주세요', true, 7000);
     const d = await TSStore.load(id); if (!d || d.locked) return toast('이 교안은 열 수 없어 담지 못했습니다', true); const urls = new Set(['decks/' + encodeURIComponent(id) + '.json', 'decks/index.json']); let video = 0;
     const add = u => { if (!u || /^(data:|blob:|https?:)/i.test(u)) return; if (TS.isVideo(u) || /bigvideo\//.test(u)) { video++; return; } urls.add(u); };
@@ -92,7 +93,7 @@
   }
   document.addEventListener('click', e => { const m = e.target.closest('[data-more]'); document.querySelectorAll('.hm-pop').forEach(p => { if (!m || p !== m.nextElementSibling) p.hidden = true; }); if (m) { const p = m.nextElementSibling; p.hidden = !p.hidden; } });
   $('decks').addEventListener('click', async e => {
-    const b = e.target.closest('button[data-act]'); if (!b) return; const id = b.closest('.deck').dataset.id; if (b.dataset.act === 'offline') return offline(id); if (guest()) return;
+    const b = e.target.closest('button[data-act]'); if (!b) return; const id = b.closest('.deck').dataset.id; if (guest()) return; if (b.dataset.act === 'offline') return offline(id);
     if (b.dataset.act === 'export') { const d = await TSStore.load(id); if (!d) return;
       const sh = modal(`<h3>내보내기 — ${E(d.title || id)}</h3><div class="xlist">${TSExport.ITEMS.map(([k, t, s]) => `<button data-x="${k}"><b>${t}</b><small>${s}</small></button>`).join('')}</div><div class="xlist" style="margin-top:8px"><button id="xImport"><b>Claude 수정본 가져오기</b><small>Claude 가 돌려준 파일로 이 교안의 내용을 바꿉니다. 편집 화면에서 확인한 뒤 저장합니다(지금 모습은 보관함에 30일).</small></button></div><p class="muted small">이 기기에 저장 안 한 작업본이 있으면 그 내용으로 내보냅니다.</p><div class="row end"><button class="btn ghost" id="mClose">닫기</button></div>`);
       sh.querySelector('#mClose').onclick = close;
@@ -149,7 +150,7 @@
     sh.querySelector('#mOk').onclick = () => { const v = sh.querySelector('#tk').value.trim(); if (v) TSStore.setToken(v); close(); mark(); };
     const o = sh.querySelector('#mOut'); if (o) o.onclick = () => { TSStore.setToken(''); close(); mark(); };
   };
-  const mark = () => { const on = !!TSStore.repo().token; $('btGh').textContent = on ? '저장소 연결됨' : 'GitHub 연결'; $('btGh').classList.toggle('ok', on); };
+  const mark = () => { const on = !!TSStore.repo().token; $('btGh').innerHTML = on ? '<span>저장소 </span>연결됨' : 'GitHub<span> 연결</span>'; $('btGh').classList.toggle('ok', on); };
   mark(); draw();
 
   /* 앱으로 설치 */
