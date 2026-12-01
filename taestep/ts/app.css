@@ -358,6 +358,20 @@ body.home .deck-table .deck { border: 0; border-bottom: 1px solid #EEF0F4; borde
 .deck-table .deck .m { color: var(--a-muted); font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .deck-table .deck .row { justify-content: flex-end; } .deck-table .hm-pop { bottom: auto; top: calc(100% + 6px); }
 .hm-steps { margin: 6px 0 12px; padding-left: 22px; line-height: 1.75; } .hm-notes { margin: 6px 0 14px; padding-left: 20px; line-height: 1.7; font-size: 13.5px; color: var(--a-muted); } .sheet h4 { margin: 14px 0 4px; font-size: 14.5px; }
 body.home .acc-note { margin: 0 0 16px; }
+/* 모드 스위치 [게스트 | 관리자] · 모드 안내 줄 */
+.hm-mode { display: inline-flex; flex: none; padding: 3px; gap: 2px; border-radius: 999px; background: #E9ECF2; border: 1px solid var(--a-line, #D5DAE3); }
+.hm-mode button { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 14px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 13px; font-weight: 600; color: #667085; cursor: pointer; white-space: nowrap; }
+.hm-mode button .hi { width: 15px; height: 15px; } .hm-mode button:hover { color: var(--hm-navy); }
+.hm-mode.is-gst button.on { background: #fff; color: #344054; box-shadow: 0 1px 3px rgba(16, 24, 40, .18); }
+.hm-mode.is-adm button.on { background: var(--hm-navy); color: #fff; box-shadow: 0 1px 3px rgba(16, 24, 40, .25); }
+.hm-mode button:focus-visible { outline: 2px solid var(--hm-navy); outline-offset: 2px; }
+body.home .acc-note.mode { flex-wrap: nowrap; padding: 10px 14px; background: #fff; border-color: var(--a-line, #D5DAE3); color: var(--a-muted, #667085); }
+body.home .acc-note.mode .md-tag { display: inline-flex; align-items: center; gap: 6px; flex: none; height: 26px; padding: 0 11px; border-radius: 999px; font-size: 13px; font-weight: 700; background: #EEF0F4; color: #344054; }
+body.home .acc-note.mode .md-tag .hi { width: 14px; height: 14px; }
+body.home .acc-note.mode.adm { border-color: rgba(23, 48, 92, .35); background: var(--hm-soft); color: var(--hm-navy); border-left: 4px solid var(--hm-navy); }
+body.home .acc-note.mode.adm .md-tag { background: var(--hm-navy); color: #fff; }
+body.home .acc-note.mode.gst { border-left: 4px solid #98A2B3; }
+@media (max-width: 720px) { .hm-mode button { padding: 0 11px; } body.home .acc-note.mode { flex-wrap: wrap; } }
 @media (max-width: 1180px) { .hm-recent { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hm-th, .deck-table .deck { grid-template-columns: minmax(180px, 1fr) 64px 104px auto; } .hm-th span:nth-child(2), .hm-th span:nth-child(5), .deck-table .deck > span:nth-of-type(1), .deck-table .deck > span:nth-of-type(4) { display: none; } }
 @media (max-width: 860px) {
   body.home { height: auto; overflow: auto; } html:has(body.home) { height: auto; }
