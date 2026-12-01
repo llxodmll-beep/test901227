@@ -1,9 +1,18 @@
 {
- "v": 1,
+ "v": 2,
  "about": "TAESTEP 관리자 모드 — 비밀번호 원문은 없고, 소금 + PBKDF2-SHA256 으로 바꾼 값의 해시만 있습니다",
  "salt": "449747cafead673a3cc8a2723172586b",
  "iter": 600000,
  "hash": "4e4b09279d37089b6f9c112700c6b8fe3b608e97789db02b590b403cb6fe53b1",
- "locked": [],
- "modified": "2026-11-30T21:12:26.535Z"
+ "locked": [
+  "응급처치",
+  "작업",
+  "AI"
+ ],
+ "modified": "2026-12-01T14:29:12.727Z",
+ "dk": {
+  "iv": "86f7117f2a7ffcd6c54568d8",
+  "ct": "xPufniJnRb4BSjRacHC4eLa62BdjCcIT1akr2fZiZif95V9Y9N1hx6GTkc8ad1tn"
+ },
+ "dkCheck": "abb3b252c432d358d13dd6ffc8d26fb72cc8b7feded0b53260bf894b870a0ebc"
 }
