@@ -9,10 +9,10 @@
   <div class="gate-bg" aria-hidden="true"><div class="gate-art"><i class="gl r" style="left:95.79%;top:8.02%"></i><i class="gl r" style="left:81.97%;top:13.22%"></i><i class="gl r" style="left:74.12%;top:17.1%"></i><i class="gl r" style="left:68.47%;top:20.44%"></i><i class="gl g" style="left:87.19%;top:7.27%"></i><i class="gl g" style="left:76.36%;top:12.4%"></i><i class="gl g" style="left:69.98%;top:16.56%"></i><i class="gl g" style="left:65.19%;top:20.08%"></i><i class="gl g" style="left:62.19%;top:23.05%"></i><i class="nd" style="left:83.1%;top:17.1%;animation-delay:0.00s"></i><i class="nd" style="left:74.7%;top:21.0%;animation-delay:-0.55s"></i><i class="nd" style="left:68.9%;top:24.1%;animation-delay:-1.10s"></i><i class="nd" style="left:65.7%;top:26.6%;animation-delay:-1.65s"></i><i class="gate-glow"></i></div><div class="gate-art a2"><i class="gl r" style="left:54.49%;top:8.77%"></i><i class="gl r" style="left:65.62%;top:10.22%"></i><i class="gl r" style="left:59.94%;top:20.02%"></i><i class="gl r" style="left:43.0%;top:23.42%"></i><i class="nd" style="left:68.9%;top:16.5%"></i><i class="nd" style="left:57.6%;top:21.6%;animation-delay:-.9s"></i><i class="sb" style="left:48.9%;top:45.9%"></i><i class="gate-fire"></i></div><div class="gate-veil"></div><div class="gate-veil v2"></div><div class="gate-grid"></div></div>
   <div class="gate-in">
     <div class="gate-brand"><img src="icon.svg" alt=""><b>TAESTEP</b></div>
-    <h1 class="gate-title"><span>AI 미래형</span> 현장지휘 교육체계</h1>
+    <h1 class="gate-title"><span data-t="AI 미래형">AI 미래형</span> 현장지휘 교육체계</h1>
     <p class="gate-lead">SELECT YOUR MISSION</p>
     <div class="gate-cards">
-      <a class="gate-card" href="#slides"><span class="gate-ic"><svg class="hi" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><b>슬라이드 교안</b><span class="gate-d">교안 만들기 · 고치기 · 발표</span><i class="gate-go"><svg class="hi" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+      <a class="gate-card" href="#slides"><span class="gate-ic"><svg class="hi" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><b>COMMAND DECK</b><span class="gate-d">교안 만들기 · 고치기 · 발표</span><i class="gate-go"><svg class="hi" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
       <a class="gate-card drone" href="drone.html"><span class="gate-ic"><svg class="hi" viewBox="0 0 24 24"><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/><rect x="10" y="10" width="4" height="4" rx="1"/></svg></span><b>DRONE MASTER</b><span class="gate-d">드론교육 운영 · 전문교육기관 지정 준비</span><i class="gate-go"><svg class="hi" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
     </div>
   </div>
@@ -25,7 +25,7 @@ const f=()=>{const on=location.hash!=='#slides';g.hidden=!on;g.classList.remove(
 /* 메뉴를 누르면 메인 화면이 살짝 가라앉은 뒤 넘어간다(어두움 → 밝음이 튀지 않게) */
 g.addEventListener('click',e=>{const a=e.target.closest('a.gate-card');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;e.preventDefault();g.classList.add('leaving');setTimeout(()=>{location.href=a.href},230)});})();
 </script>
-<script src="ts/gate.js?v=4" defer></script>
+<script src="ts/gate.js?v=5" defer></script>
 <header class="top hm-top">
   <a class="brand" href="./"><img src="icon.svg" alt=""><b>TAESTEP</b></a>
   <label class="hm-search"><svg class="hi" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="교안 제목 · 폴더 검색" autocomplete="off"><kbd>/</kbd></label>
