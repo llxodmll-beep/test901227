@@ -23,17 +23,9 @@
 (function(){const g=document.getElementById('gate'),H=document.documentElement,tc=document.querySelector('meta[name="theme-color"]');
 const f=()=>{const on=location.hash!=='#slides';g.hidden=!on;g.classList.remove('leaving');H.classList.toggle('at-gate',on);if(tc)tc.content=on?'#010427':'#FFFFFF';document.querySelectorAll('.hm-top,.hm-wrap').forEach(e=>e.hidden=on)};f();addEventListener('hashchange',f);addEventListener('pageshow',f);
 /* 메뉴를 누르면 메인 화면이 살짝 가라앉은 뒤 넘어간다(어두움 → 밝음이 튀지 않게) */
-/* 배경 장면 두 장(훈련 → 현장지휘)이 천천히 겹쳐 바뀐다. 둘째 그림은 첫 화면이 뜬 뒤에 받는다 */
-(function(){const a2=g.querySelector('.gate-art.a2'),bs=[...g.querySelectorAll('.gate-scene button')],still=matchMedia('(prefers-reduced-motion: reduce)').matches,GAP=9000;let sc=1,t=0,ok=false;
-const set=n=>{sc=n;g.classList.toggle('scene-2',n===2);bs.forEach(b=>b.classList.toggle('on',+b.dataset.sc===n))};
-const tick=()=>{clearTimeout(t);g.classList.remove('run');if(!ok||g.hidden||document.hidden)return;void g.offsetWidth;g.classList.add('run');t=setTimeout(()=>{set(sc===1?2:1);tick()},GAP)};
-const load=()=>{if(ok||g.hidden)return;const im=new Image();im.onload=()=>{a2.style.backgroundImage="url('ts/art/gate-hero2.jpg')";ok=true;g.classList.add('has-2');tick()};im.src='ts/art/gate-hero2.jpg'};
-bs.forEach(b=>b.onclick=()=>{if(!ok)return;set(+b.dataset.sc);tick()});
-addEventListener('hashchange',()=>{load();tick()});document.addEventListener('visibilitychange',tick);
-if(document.readyState==='complete')setTimeout(load,600);else addEventListener('load',()=>setTimeout(load,600));})();
 g.addEventListener('click',e=>{const a=e.target.closest('a.gate-card');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;e.preventDefault();g.classList.add('leaving');setTimeout(()=>{location.href=a.href},230)});})();
 </script>
-<script src="ts/gate.js" defer></script>
+<script src="ts/gate.js?v=4" defer></script>
 <header class="top hm-top">
   <a class="brand" href="./"><img src="icon.svg" alt=""><b>TAESTEP</b></a>
   <label class="hm-search"><svg class="hi" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="교안 제목 · 폴더 검색" autocomplete="off"><kbd>/</kbd></label>
