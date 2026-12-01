@@ -77,6 +77,7 @@
     el.classList.toggle('morphing', !!mo); void el.offsetWidth; el.classList.add('is-active'); if (mo) mo.run();
     const v = el.querySelector('.ts-bg video'); if (v) { try { v.currentTime = 0; v.play(); } catch (e) { } }
     embeds(old, false); embeds(el, true);
+    armAuto(n, el);
     setTimeout(() => { if (cur === n) TS.countUp(fromBack ? el : { querySelectorAll: q2 => [...el.querySelectorAll(q2)].filter(x => !x.closest('[data-step]')) }); }, 450);
     $('pgNow').textContent = n + 1; $('notesText').textContent = S[n].notes || '(노트 없음)';
     try { history.replaceState(null, '', '#' + (n + 1)); } catch (e) { }
@@ -91,7 +92,21 @@
   function follow(l) { if (l.startsWith('slide:')) { const i = S.findIndex(s => s.id === l.slice(6)); if (i >= 0) show(i); return; } if (l === 'next') return next(); if (l === 'prev') return prev(); if (l === 'first') return show(0); if (l === 'last') return show(N - 1); const u = l.replace(/^url:/, ''); if (/^https?:\/\//i.test(u)) window.open(u, '_blank', 'noopener'); }
   addEventListener('blur', () => setTimeout(() => { const a = document.activeElement; if (a && a.tagName === 'IFRAME') { a.blur(); window.focus(); } }, 0)); // 영상을 누른 뒤에도 키보드 · 리모컨이 발표를 넘기게
   /* 숨긴 장은 넘길 때 건너뛴다 (번호를 눌러 직접 갈 수는 있음) */
-  const seek = (from, d) => { let n = from + d; while (n >= 0 && n < N && S[n].hidden) n += d; return n >= 0 && n < N ? n : -1; };
+  /* 교안의 loop = 마지막 장 다음은 첫 장(끝없이 반복) */
+  const seek = (from, d) => { let n = from + d, k = 0; while (k++ <= N) { if (deck.loop) n = (n + N) % N; if (n < 0 || n >= N) return -1; if (!S[n].hidden) return n; n += d; } return -1; };
+  /* 자동 넘김: 장의 auto = 초(그 시간이 지나면 다음 장) · "video"(자동 재생 영상이 끝나면 다음 장). 손으로 넘기면 새 장 기준으로 다시 잰다 */
+  let autoT = 0;
+  function armAuto(n, el) {
+    clearTimeout(autoT); const a = S[n].auto; if (!a || stage.classList.contains('no-motion')) return;
+    const go = () => { if (cur !== n) return; const m = seek(n, 1); if (m >= 0 && m !== n) show(m); };
+    if (a === 'video') {
+      const v = el.querySelector('.ts-embed video'); if (!v) { autoT = setTimeout(go, 15000); return; }
+      v.loop = false; v.controls = false; v.onended = go;
+      const p = v.play && v.play(); if (p && p.catch) p.catch(() => { v.muted = true; v.play().catch(() => { autoT = setTimeout(go, 15000); }); }); // 소리 있는 자동 재생을 막는 브라우저는 소리 없이
+      return;
+    }
+    const sec = +a; if (sec > 0) autoT = setTimeout(go, sec * 1000);
+  }
   function next() { const c = TS.live(els[cur]); if (c.next()) { step = c.step; tell(); } else { const n = seek(cur, 1); if (n >= 0) show(n); } }
   function prev() { const c = TS.live(els[cur]); if (c.prev()) { step = c.step; tell(); } else { const n = seek(cur, -1); if (n >= 0) show(n, true); } }
   $('pgAll').textContent = N;
