@@ -302,15 +302,15 @@
      "w": 1920,
      "h": 1080,
      "step": 0,
-     "url": "media/promo-ryu-fx4.mp4",
-     "poster": "media/promo-ryu-fx4-poster.jpg",
+     "url": "media/promo-ryu-fx5.mp4",
+     "poster": "media/promo-ryu-fx5-poster.jpg",
      "autoplay": true,
      "radius": 0,
      "anim": "none",
      "muted": true
     }
    ],
-   "notes": "[② 호명 · 등장] 12.5초 영상이 자동 재생되고, 끝나면 ③ 수여 · 기념촬영 화면으로 저절로 넘어감.\n[효과] 7초쯤 섬광 → 웃는 얼굴 + 빛줄기 · 반짝이 별 · 금빛 테두리 빛. 소방학교 로고는 투명 엠블럼, 「소방교」 취소선 · 「교수」 글자는 지움(표기: 소방장 류영현). 머리 로고 오른쪽 = 지휘역량강화센터 / INCIDENT COMMAND TRAINING CENTER.\n[음악] 교안 배경 음악이 장면과 상관없이 계속 흐름(영상 소리는 끔). M 키 = 음악 서서히 끄기/켜기.\n[이전 판 영상] media/promo-ryu.mp4 · promo-ryu-smile.mp4 · promo-ryu-fx.mp4 · promo-ryu-fx2.mp4 · promo-ryu-fx3.mp4",
+   "notes": "[② 호명 · 등장] 12.5초 영상이 자동 재생되고, 끝나면 ③ 수여 · 기념촬영 화면으로 저절로 넘어감.\n[효과] 7초쯤 섬광 → 웃는 얼굴 + 빛줄기 · 반짝이 별 · 금빛 테두리 빛. 소방학교 로고는 투명 엠블럼, 「소방교」 취소선 · 「교수」 글자는 지움(표기: 소방장 류영현). 머리 로고 오른쪽 = 지휘역량강화센터 / INCIDENT COMMAND TRAINING CENTER.\n[음악] 교안 배경 음악이 장면과 상관없이 계속 흐름(영상 소리는 끔). M 키 = 음악 서서히 끄기/켜기.\n[이전 판 영상] media/promo-ryu.mp4 · promo-ryu-smile.mp4 · promo-ryu-fx.mp4 · promo-ryu-fx2.mp4 · promo-ryu-fx3.mp4 · promo-ryu-fx4.mp4\n[PROMOTION 2026] 사진 카드 위 표시는 지움(사용자 결정) — 그 자리는 원래 사진으로 채움.",
    "section": "② 호명 · 등장"
   },
   {
@@ -703,24 +703,6 @@
      "delay": 0.45
     },
     {
-     "id": "pr17",
-     "type": "shape",
-     "x": 1210,
-     "y": 182,
-     "w": 218,
-     "h": 38,
-     "step": 0,
-     "shape": "round",
-     "radius": 19,
-     "fill": "rgba(10,20,40,.78)",
-     "html": "<b>● PROMOTION 2026</b>",
-     "fs": 17,
-     "color": "#F2F4F8",
-     "anim": "fade",
-     "dur": 0.6,
-     "delay": 1.2
-    },
-    {
      "id": "pr18",
      "type": "shape",
      "x": 1200,
@@ -842,26 +824,6 @@
      "anim": "rise",
      "dur": 1.4,
      "delay": 0.35
-    },
-    {
-     "step": 0,
-     "id": "t23",
-     "type": "shape",
-     "x": 330,
-     "y": 875,
-     "w": 330,
-     "h": 58,
-     "shape": "round",
-     "radius": 29,
-     "fill": "rgba(10,20,40,.82)",
-     "stroke": "#E3C178",
-     "sw": 2,
-     "html": "<b>PROMOTION 2026</b>",
-     "fs": 22,
-     "color": "#E3C178",
-     "anim": "rise",
-     "dur": 1,
-     "delay": 1.0
     },
     {
      "step": 0,
