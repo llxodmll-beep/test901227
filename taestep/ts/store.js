@@ -116,12 +116,15 @@ const TSStore = (() => {
     if (A && A.isLocked(out.folder)) { const c = await A.encryptJson(out); body = { app: 'taestep', v: 1, enc: 1, id: out.id, title: out.title, folder: out.folder, theme: out.theme, modified: out.modified, n: out.slides.length, iv: c.iv, ct: c.ct }; }
     await putFile(path, b64(JSON.stringify(body, null, 1)), `TAESTEP 교안 저장: ${deck.title}`, cur && cur.sha);
     deck.modified = out.modified; deck._base = out.modified;
+    if (opt && opt.noIndex) return deck; // 여러 교안을 이어서 저장할 때는 목록을 끝에 한 번만 고친다(indexPatch)
     say('목록 고치는 중…');
     try { const ixf = await getFile(ROOT + 'decks/index.json'); let ix = { items: [] }; if (ixf) { try { ix = JSON.parse(await fileText(ixf)); } catch (e) { } }
       ix.items = (ix.items || []).filter(x => x.id !== deck.id); ix.items.unshift(meta(deck));
       await putFile(ROOT + 'decks/index.json', b64(JSON.stringify(ix, null, 1)), `TAESTEP 목록: ${deck.title}`, ixf && ixf.sha); } catch (e) { console.warn('목록 갱신 실패', e); }
     return deck;
   }
+  /* 목록 파일(decks/index.json)의 항목을 한 번에 고친다 — fn(items) 가 고친 배열을 돌려준다 */
+  async function indexPatch(fn, msg) { guard(); const ixf = await getFile(ROOT + 'decks/index.json'); let ix = { items: [] }; if (ixf) { try { ix = JSON.parse(await fileText(ixf)); } catch (e) { } } ix.items = fn(ix.items || []) || ix.items; await putFile(ROOT + 'decks/index.json', b64(JSON.stringify(ix, null, 1)), msg || 'TAESTEP 목록', ixf && ixf.sha); }
   /* 저장 이력(판 목록) · 그때의 교안 */
   async function history(id) { const c = repo(); const a = await api(`${base()}/commits?sha=${encodeURIComponent(c.branch)}&path=${encodeURIComponent(`${ROOT}decks/${id}.json`)}&per_page=30&t=${Date.now()}`); return (a || []).map(x => ({ sha: x.sha, at: x.commit.committer.date, msg: x.commit.message.split('\n')[0] })); }
   async function version(id, sha) { const f = await getFile(`${ROOT}decks/${id}.json`, sha); return unwrap(JSON.parse(await fileText(f)), id); }
@@ -132,5 +135,5 @@ const TSStore = (() => {
   const filePut = (name, text, message) => put(ROOT + name, b64(text), message);
   /* 보기 전용(게스트)에서는 저장소에 쓰지 않는다 (화면에서 단추를 감추는 것과 따로, 한 번 더 막는다) */
   const guard = () => { if (typeof TSAccess !== 'undefined' && TSAccess.isGuest) throw err('보기 전용(게스트)이라 저장할 수 없습니다 — 관리자로 들어가 주세요', { code: 'guest' }); };
-  return { recrypt, filePut, fileId, list, load, open, repoDeck, draftGet, draftPut, draftDel, keepPut, keepList, keepDel, save, remote, history, version, repo, setToken, media, meta, same, diff, pending };
+  return { indexPatch, recrypt, filePut, fileId, list, load, open, repoDeck, draftGet, draftPut, draftDel, keepPut, keepList, keepDel, save, remote, history, version, repo, setToken, media, meta, same, diff, pending };
 })();

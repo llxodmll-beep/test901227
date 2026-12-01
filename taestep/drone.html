@@ -483,7 +483,7 @@ async function saveNow(mode){ // mode: 'mine' = 겹친 곳도 내 것으로, 'th
     setSave('저장됨 '+new Date().toTimeString().slice(0,5)+' · 다른 기기에는 1~2분 뒤 보입니다');
   }catch(e){
     showDirty();
-    if(e&&e.code==='notoken')banner(`저장하려면 이 기기에 GitHub 연결이 필요합니다(교안 저장과 같은 토큰). <input id="tkIn" type="password" placeholder="github_pat_…" autocomplete="off" aria-label="GitHub 토큰" style="padding:4px 8px;border:1px solid var(--line-strong);border-radius:6px;background:var(--s1)"> <button class="btn sm" data-act="settoken">연결하고 저장</button>`);
+    if(e&&e.code==='notoken')banner(`저장하려면 이 기기에 GitHub 연결이 필요합니다(교안 저장과 같은 토큰). <input id="tkIn" type="text" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore aria-label="GitHub 토큰" style="-webkit-text-security:disc;padding:4px 8px;border:1px solid var(--line-strong);border-radius:6px;background:var(--s1)"> <button class="btn sm" data-act="settoken">연결하고 저장</button>`);
     setSave('저장 실패: '+(e&&e.message||'잠시 후 다시 해 주세요'),true);
   }
 }

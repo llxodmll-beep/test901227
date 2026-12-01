@@ -87,7 +87,7 @@ const TSAccess = (() => {
   /* ---------- 창 (어느 화면에서나 쓰게 스스로 그린다) ---------- */
   function sheet(html) { let m = document.getElementById('accModal'); if (m) m.remove(); m = document.createElement('div'); m.id = 'accModal'; m.className = 'modal'; m.innerHTML = `<div class="sheet acc">${html}</div>`; m.addEventListener('keydown', e => e.stopPropagation()); /* 발표 화면의 단축키가 비밀번호 글자를 가로채지 않게 */ document.body.appendChild(m); return m.firstChild; }
   const shut = () => { const m = document.getElementById('accModal'); if (m) m.remove(); };
-  const tokenRow = () => { const c = TSStore.repo(); return c.token ? `<p class="muted small">저장소 <b>${E(c.owner)}/${E(c.repo)}</b> 에 연결된 이 기기의 GitHub 토큰으로 저장합니다.</p>` : `<label class="f"><span>GitHub 토큰 <small>이 기기에만 보관</small></span><input id="aTk" type="password" placeholder="github_pat_…" autocomplete="off"></label><p class="muted small">비밀번호를 정하려면 저장소에 저장할 수 있어야 합니다(저장소 주인 확인). 만드는 곳: github.com/settings/personal-access-tokens/new → 저장소 선택 → Contents: Read and write.</p>`; };
+  const tokenRow = () => { const c = TSStore.repo(); return c.token ? `<p class="muted small">저장소 <b>${E(c.owner)}/${E(c.repo)}</b> 에 연결된 이 기기의 GitHub 토큰으로 저장합니다.</p>` : `<label class="f"><span>GitHub 토큰 <small>이 기기에만 보관</small></span><input id="aTk" type="text" class="tk-mask" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore></label><p class="muted small">비밀번호를 정하려면 저장소에 저장할 수 있어야 합니다(저장소 주인 확인). 만드는 곳: github.com/settings/personal-access-tokens/new → 저장소 선택 → Contents: Read and write.</p>`; };
   /* 비밀번호 정하기 · 바꾸기 · 잊었을 때 다시 정하기 (같은 창) */
   function askSet(kind, done) {
     const title = { first: '관리자 비밀번호 정하기', change: '관리자 비밀번호 바꾸기', reset: '비밀번호를 잊었을 때 — 다시 정하기' }[kind];
@@ -117,12 +117,14 @@ const TSAccess = (() => {
   }
   function askLogin(done) {
     if (!cfg && !unknown) return askSet('first', done);
-    const sh = sheet(`<h3>관리자로 들어가기</h3><label class="f"><span>관리자 비밀번호</span><input id="aPw" type="password" autocomplete="current-password"></label>
+    const sh = sheet(`<h3>관리자로 들어가기</h3><label class="f"><span>관리자 비밀번호</span><input id="aPw" type="password" autocomplete="new-password" name="ts-admin-pass" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore></label>
       <p class="acc-msg" id="aMsg" hidden></p><div class="row end"><button class="btn ghost" id="aForgot" style="margin-right:auto">비밀번호를 잊었어요</button><button class="btn ghost" id="aNo">취소</button><button class="btn pri" id="aOk">들어가기</button></div>`);
     const msg = (t, bad) => { const o = sh.querySelector('#aMsg'); o.textContent = t; o.hidden = !t; o.classList.toggle('bad', !!bad); };
     const go = async () => { const bt = sh.querySelector('#aOk'); bt.disabled = true; msg('확인하는 중…'); try { await login(sh.querySelector('#aPw').value); shut(); if (done) done(); } catch (e) { bt.disabled = false; msg(e.message || String(e), true); sh.querySelector('#aPw').select(); } };
     sh.querySelector('#aNo').onclick = shut; sh.querySelector('#aOk').onclick = go; sh.querySelector('#aPw').onkeydown = e => { if (e.key === 'Enter') go(); };
-    sh.querySelector('#aForgot').onclick = () => askSet('reset', done); const w = waitLeft(); if (w) msg(`여러 번 틀려 잠시 막았습니다 — ${w}초 뒤에 다시 해 주세요`, true); sh.querySelector('#aPw').focus();
+    sh.querySelector('#aForgot').onclick = () => askSet('reset', done);
+    /* 브라우저가 저장해 둔 비밀번호(예: GitHub 토큰)를 이 칸에 미리 채우는 일이 있다 — 사람이 친 것이 아니면 비운다 */
+    { const pw = sh.querySelector('#aPw'); let typed = false; pw.value = ''; pw.addEventListener('input', e => { if (e.inputType) typed = true; }); pw.addEventListener('keydown', () => { typed = true; }); [0, 120, 400, 900, 1600].forEach(t => setTimeout(() => { if (!typed && pw.value && pw.isConnected) pw.value = ''; }, t)); } const w = waitLeft(); if (w) msg(`여러 번 틀려 잠시 막았습니다 — ${w}초 뒤에 다시 해 주세요`, true); sh.querySelector('#aPw').focus();
   }
   /* 편집 화면처럼 관리자만 쓰는 화면: 게스트면 화면을 막고 비밀번호를 묻는다. 관리자면 true */
   async function gate(what) {
