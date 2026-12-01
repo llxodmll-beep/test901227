@@ -558,3 +558,29 @@ html.is-guest .gate-lock { display: inline-flex; }
 .gate-sw button { color: #9FB1D3; } .gate-sw button:hover { color: #fff; } .gate-sw.is-gst button.on { background: rgba(234, 241, 255, .92); color: #010427; } .gate-sw.is-adm button.on { background: #FF8A3D; color: #1B0E02; }
 @media (max-aspect-ratio: 13/10), (max-width: 760px) { .gate-sw { top: max(14px, env(safe-area-inset-top)); left: 16px; right: auto; } .gate-sw button { height: 26px; padding: 0 10px; font-size: 12px; } .gate-sw button .hi { display: none; } }
 @media (prefers-reduced-motion: reduce) { .gate-sw { animation: none; } }
+/* ===== 발표 화면 · 발표자 화면: 메인과 같은 결(남색 유리 · 청록/주황) — 2026-12 사용자 요청 =====
+   슬라이드 자체는 손대지 않는다. 아래 막대 · 노트 · 전체 장 · 발표자 화면 · 안내 화면의 색만 맞춘다. */
+body.play, body.presenter { --a-bg: #010427; --a-bg2: #0A1340; --a-panel: #0C1646; --a-line: rgba(150, 190, 255, .18); --a-line2: rgba(150, 190, 255, .36); --a-fg: #EAF1FF; --a-muted: #9FB1D3;
+  --a-accent: #5FD4FF; --a-accent-ink: #010427; --a-accent-hover: #8BE1FF; --a-accent-soft: rgba(95, 212, 255, .15); --a-accent-line: rgba(95, 212, 255, .55); --a-hover: rgba(95, 212, 255, .13); --a-veil: rgba(1, 4, 25, .74); --a-field: rgba(1, 4, 39, .65); }
+body.play .play-bar { background: rgba(1, 4, 39, .78); border-color: rgba(150, 190, 255, .22); box-shadow: 0 18px 44px rgba(0, 0, 12, .55), inset 0 1px 0 rgba(255, 255, 255, .06); color: #DCE8FF; overflow: hidden; }
+body.play .play-bar::before { content: ''; position: absolute; left: 14px; right: 14px; top: 0; height: 2px; background: linear-gradient(90deg, #5FD4FF, #9DB8FF 45%, #FF8A3D); opacity: .85; pointer-events: none; }
+body.play .play-bar button { color: #DCE8FF; } body.play .play-bar button:hover { color: #fff; } body.play .play-bar .pg b { color: #5FD4FF; }
+body.play .play-bar .hm-mode.dark { background: rgba(1, 4, 39, .55); border-color: rgba(150, 190, 255, .26); } body.play .play-bar .hm-mode.dark.is-gst button.on { background: #EAF1FF; color: #010427; } body.play .play-bar .hm-mode.dark.is-adm button.on { background: #FF8A3D; color: #1B0E02; }
+body.play .play-notes { background: rgba(8, 15, 58, .95); border-color: rgba(150, 190, 255, .24); box-shadow: 0 24px 60px rgba(0, 0, 12, .6); color: #EAF1FF; }
+body.play .play-ov { background: radial-gradient(900px 520px at 14% -8%, rgba(46, 108, 214, .2), rgba(46, 108, 214, 0) 70%), rgba(1, 4, 30, .98); } body.play .ov-head { background: rgba(1, 4, 30, .96); border-bottom: 1px solid rgba(150, 190, 255, .14); color: #fff; }
+body.play .ov-head button { color: #DCE8FF; } body.play .ov-head button:hover { background: rgba(95, 212, 255, .13); border-color: rgba(95, 212, 255, .55); }
+body.play .ov-item { box-shadow: 0 0 0 1px rgba(150, 190, 255, .18); } body.play .ov-item.cur { border-color: #FF8A3D; box-shadow: 0 0 0 3px rgba(255, 138, 61, .25); } body.play .ov-item:hover { border-color: #5FD4FF; }
+body.play .ov-sec { color: #EAF1FF; border-bottom-color: rgba(150, 190, 255, .2); }
+body.play .toast, body.presenter .toast { background: #0C1646; border: 1px solid rgba(95, 212, 255, .4); color: #EAF1FF; }
+body.play .empty-page, body.presenter .empty-page, body.studio .empty-page { color: #EAF1FF; text-align: center; padding: 24px; background: radial-gradient(800px 480px at 50% 0, rgba(46, 108, 214, .22), rgba(46, 108, 214, 0) 70%), #010427; } body.play .empty-page h1, body.studio .empty-page h1 { color: #fff; } body.play .empty-page p, body.studio .empty-page p { color: #9FB1D3; }
+body.play .empty-page .btn, body.studio .empty-page .btn { color: #DCE8FF; border-color: rgba(150, 190, 255, .34); } body.play .empty-page .btn.pri, body.presenter .btn.pri { background: linear-gradient(180deg, #7ADCFF, #4FC6F5); border-color: transparent; color: #010427; }
+body.play .sheet, body.presenter .sheet { background: #0C1646; border: 1px solid rgba(150, 190, 255, .2); color: #EAF1FF; }
+body.presenter { background: radial-gradient(900px 520px at 14% -8%, rgba(46, 108, 214, .2), rgba(46, 108, 214, 0) 70%), #010427; }
+body.presenter .pv-top { position: relative; background: rgba(1, 4, 39, .7); } body.presenter .pv-top::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, #5FD4FF, #9DB8FF 45%, #FF8A3D); }
+body.presenter .pv-bar button { background: rgba(255, 255, 255, .05); color: #EAF1FF; } body.presenter .pv-bar button:hover { background: rgba(95, 212, 255, .13); } body.presenter .pv-bar button.pri { background: linear-gradient(180deg, #7ADCFF, #4FC6F5); color: #010427; border-color: transparent; }
+/* 카드 메뉴: 위에 자리가 없으면 아래로 연다(home.js 가 down 을 붙인다) */
+.hm-pop { overflow-y: auto; } .hm-pop.down { bottom: auto; top: calc(100% + 6px); }
+/* 발표 막대: 좁은 화면에서 화면 밖으로 넘치지 않게 — 모드 스위치는 감추고(첫 화면 · 목록에서 바꾼다), 그래도 넘치면 옆으로 민다 */
+body.play .play-bar { max-width: calc(100vw - 16px); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; } body.play .play-bar::-webkit-scrollbar { display: none; } body.play .play-bar > * { flex: none; }
+@media (max-width: 760px) { body.play .play-bar #modeSw, body.play .play-bar #modeSep { display: none !important; } body.play .play-bar button { padding: 0 9px; } }
+@media (max-width: 380px) { body.play .play-bar { gap: 1px; padding: 5px 6px; } body.play .play-bar button { padding: 0 6px; font-size: 13px; } body.play .play-bar i { margin: 0 2px; } body.play .play-bar .pg { padding: 0 2px; font-size: 13px; } }

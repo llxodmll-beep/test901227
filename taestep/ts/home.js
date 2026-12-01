@@ -69,10 +69,12 @@
     const rb = $('recent'); const showRec = nav === 'all' && !pick && !qq && rec.length > 0 && st.view !== 'table'; rb.hidden = !showRec;
     rb.innerHTML = showRec ? `<p class="hm-sub">최근 연 교안</p><div class="hm-recent">${rec.slice(0, 4).map(x => `<a class="hm-rc" href="play.html?deck=${encodeURIComponent(x.id)}" data-rid="${E(x.id)}"><span class="pic"></span><span><b>${E(x.title)}</b><small>${x.slides}장 · ${when(x.modified)}</small></span></a>`).join('')}</div><p class="hm-sub">전체</p>` : '';
     if (!items.length) { box.innerHTML = `<p class="muted hm-empty">${qq ? '찾는 교안이 없습니다.' : nav === 'draft' ? '저장 안 한 작업본이 없습니다.' : nav === 'recent' ? '아직 연 교안이 없습니다.' : guest() ? '아직 공유된 교안이 없습니다.' : pick === GF ? '게스트에게 공개한 교안이 없습니다. 교안 카드의 [⋯ → 게스트 폴더로 옮기기] 로 넣으세요.' : '아직 교안이 없습니다. [새 교안] 으로 시작하세요.'}</p>`; return; }
+    const openPop = document.querySelector('#decks .hm-pop:not([hidden])'), openId = openPop && openPop.closest('.deck') ? openPop.closest('.deck').dataset.id : ''; // 다시 그려도 열어 둔 [⋯] 메뉴는 그대로 둔다
     box.innerHTML = (st.view === 'table' ? '<div class="hm-th"><span>교안</span><span>폴더</span><span>장 수</span><span>수정일</span><span>상태</span><span></span></div>' : '') + items.map(x => st.view === 'table'
       ? `<article class="deck" data-id="${E(x.id)}"${!guest() && x.where !== 'device' ? ' draggable="true"' : ''}><div class="t"><a class="pic" href="play.html?deck=${encodeURIComponent(x.id)}" title="발표"></a><h3>${E(x.title)}</h3></div><span class="m">${x.folder ? E(x.folder) : '—'}</span><span class="m">${x.slides}</span><span class="m">${when(x.modified)}</span><span>${tagOf(x) || `<span class="hm-tag">${off[x.id] ? '저장됨 · 오프라인' : '저장됨'}</span>`}</span><div class="row">${acts(x)}</div></article>`
       : `<article class="deck" data-id="${E(x.id)}"${!guest() && x.where !== 'device' ? ' draggable="true"' : ''}><a class="pic" href="play.html?deck=${encodeURIComponent(x.id)}" title="발표"></a>
       <div class="info"><h3>${E(x.title)}</h3><p>${x.folder ? `<span class="hm-tag">${I.fold}${E(x.folder)}</span>` : ''}<span>${meta(x)}</span>${off[x.id] ? '<span class="hm-tag">오프라인</span>' : ''}${tagOf(x)}</p><div class="row">${acts(x)}</div></div></article>`).join('');
+    if (openId) { const again = [...box.querySelectorAll('.deck')].find(d => d.dataset.id === openId); const pp = again && again.querySelector('.hm-pop'); if (pp) pp.hidden = false; }
     const token = draw.token = {}; const pics = [...rb.querySelectorAll('.hm-rc'), ...box.querySelectorAll('.deck')];
     for (const a of pics) { if (draw.token !== token) return; const d = await TSStore.load(a.dataset.id || a.dataset.rid); const host = a.querySelector('.pic'); if (d && d.slides && d.slides[0] && host && host.isConnected) TS.thumb(d, d.slides[0], 0, d.slides.length, host); }
   }
@@ -93,7 +95,11 @@
     await Promise.all([work(), work(), work(), work()]); const off = lsj('taestep:offline', {}); if (!bad) { off[id] = new Date().toISOString(); lss('taestep:offline', off); }
     toast(bad ? `${bad}개를 받지 못했습니다 — 인터넷을 확인하고 다시 담아 주세요` : `담았습니다 (파일 ${ok}개) — 이 기기에서는 인터넷 없이도 발표할 수 있습니다${video ? ` · 영상 ${video}개는 인터넷이 있어야 나옵니다` : ''}`, !!bad, 9000); draw();
   }
-  document.addEventListener('click', e => { const m = e.target.closest('[data-more]'); document.querySelectorAll('.hm-pop').forEach(p => { if (!m || p !== m.nextElementSibling) p.hidden = true; }); if (m) { const p = m.nextElementSibling; p.hidden = !p.hidden; } });
+  document.addEventListener('click', e => { const m = e.target.closest('[data-more]'); document.querySelectorAll('.hm-pop').forEach(p => { if (!m || p !== m.nextElementSibling) p.hidden = true; }); if (m) { const p = m.nextElementSibling; p.hidden = !p.hidden;
+    /* 메뉴가 화면 밖(머리줄 뒤 · 아래 끝 밖)으로 나가지 않게: 위에 자리가 모자라면 아래로 열고, 그래도 길면 안에서 굴린다 */
+    if (!p.hidden) { p.classList.remove('down'); p.style.maxHeight = ''; const top = ((document.querySelector('.hm-top') || {}).getBoundingClientRect ? document.querySelector('.hm-top').getBoundingClientRect().bottom : 0) + 6; const mr = m.getBoundingClientRect(); let r = p.getBoundingClientRect();
+      if (r.top < top) { const above = mr.top - top - 8, below = innerHeight - mr.bottom - 14; if (below > above) { p.classList.add('down'); p.style.maxHeight = Math.max(120, below) + 'px'; } else p.style.maxHeight = Math.max(120, above) + 'px'; }
+      r = p.getBoundingClientRect(); if (r.left < 8) p.style.right = (r.left - 8) + 'px'; else p.style.right = ''; } } });
   $('decks').addEventListener('click', async e => {
     const b = e.target.closest('button[data-act]'); if (!b) return; const id = b.closest('.deck').dataset.id; if (guest()) return; if (b.dataset.act === 'offline') return offline(id);
     if (b.dataset.act === 'export') { const d = await TSStore.load(id); if (!d) return;
