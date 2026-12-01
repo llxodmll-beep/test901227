@@ -98,7 +98,13 @@
   let autoT = 0;
   /* 배경 음악: 교안의 music = { src, vol } — 장이 넘어가도 끊기지 않고 반복. 소리 있는 자동 재생이 막히면 첫 클릭 · 키에 시작, M 키로 끄고 켬. 음악이 있으면 자동 넘김 영상은 소리 없이 */
   const music = deck.music && deck.music.src && !EMBED ? new Audio(deck.music.src) : null; let musicOff = false;
-  if (music) { music.loop = true; music.volume = Math.min(1, +deck.music.vol || 0.8); const go = () => { if (music.paused && !musicOff) music.play().catch(() => { }); }; go(); ['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, go, true)); addEventListener('keydown', e => { if ((e.key === 'm' || e.key === 'M') && !e.ctrlKey && !e.metaKey) { musicOff = !musicOff; if (musicOff) music.pause(); else music.play().catch(() => { }); } }); }
+  if (music) {
+    const VOL = Math.min(1, +deck.music.vol || 0.8); let fadeT = 0; music.loop = true; music.volume = 0;
+    const fade = (to, sec, done) => { clearInterval(fadeT); const from = music.volume, t0 = performance.now(); fadeT = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / (sec * 1000)); music.volume = Math.max(0, Math.min(1, from + (to - from) * k)); if (k >= 1) { clearInterval(fadeT); if (done) done(); } }, 50); };
+    const go = () => { if (music.paused && !musicOff) music.play().then(() => fade(VOL, 3)).catch(() => { }); };
+    go(); ['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, go, true));
+    addEventListener('keydown', e => { if ((e.key === 'm' || e.key === 'M') && !e.ctrlKey && !e.metaKey) { musicOff = !musicOff; if (musicOff) fade(0, 1.5, () => music.pause()); else music.play().then(() => fade(VOL, 2)).catch(() => { }); } });
+  }
   function armAuto(n, el) {
     clearTimeout(autoT); const a = S[n].auto; if (!a || stage.classList.contains('no-motion')) return;
     const go = () => { if (cur !== n) return; const m = seek(n, 1); if (m >= 0 && m !== n) show(m); };
