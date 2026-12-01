@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0b0b">
+<meta name="theme-color" content="#010427">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="ts/fonts.css">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>DRONE MASTER — TAESTEP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -213,6 +214,56 @@ html:not(.is-admin) [data-admin]{display:none!important}
 .btn.pri{background:var(--act);border-color:var(--act);color:#fff} .btn.pri:hover{background:var(--act-h)}
 .acc-msg{margin:6px 0 0;font-size:14px;color:var(--muted)} .acc-msg.bad{color:var(--bad)}
 .acc-key{margin:12px 0;padding:14px 16px;border-radius:8px;background:var(--s2);font-family:var(--mono);font-size:15px;line-height:1.7;word-break:break-all;user-select:all}
+
+/* ===== TAESTEP 메인 화면과 같은 결: 남색 바탕 · 유리 카드 · 청록/주황 강조 (2026-12 사용자 요청) =====
+   위의 토큰을 덮어쓴다. 화면 구조와 기능은 그대로이고 색 · 바탕 · 글꼴만 바꾼다. 오류 · 경고 색의 뜻은 그대로 둔다. */
+html:root:root:root{
+  --patch:#010427; --fire:#FF8A3D; --act:#FF8A3D; --act-h:#FFA35F; --red-ink:#FF8E86; --on-red:#1B0E02;
+  --bg:#020828; --s1:#0A1340; --s2:#131E55; --ink:#EAF1FF; --muted:#9FB1D3; --line:#24316C; --line-strong:#4B5D99;
+  --focus:#5FD4FF; --ok:#6FE3A5; --ok-bg:#0B3324; --warn:#FFD66B; --warn-bg:#3A2E08; --bad:#FF7A70; --bad-bg:#3D1422;
+  --info:#8FC7FF; --info-bg:#0F2350; --miss-bg:#2B1733; --shadow:0 10px 30px rgba(0,0,12,.35); --shadow2:0 24px 60px rgba(0,0,12,.6);
+  --cy:#5FD4FF; --or:#FF8A3D;
+  --sans:"Pretendard Variable","Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif; color-scheme:dark}
+html{background:#020828}
+body{background:
+  radial-gradient(900px 520px at 12% -8%,rgba(46,108,214,.22),rgba(46,108,214,0) 70%),
+  radial-gradient(760px 480px at 100% 0,rgba(255,138,61,.09),rgba(255,138,61,0) 70%),
+  linear-gradient(rgba(120,170,255,.045) 1px,transparent 1px) 0 0/56px 56px,
+  linear-gradient(90deg,rgba(120,170,255,.045) 1px,transparent 1px) 0 0/56px 56px,#020828;background-attachment:fixed;min-height:100vh}
+/* 머리줄: 메인 화면 그림의 드론 편대가 오른쪽에 은은하게 깔린다 */
+header.top{position:relative;border-top:0;color:#EAF1FF;border-bottom:1px solid rgba(150,190,255,.16);
+  background:linear-gradient(90deg,#010427 0,#010427 38%,rgba(1,4,39,.78) 62%,rgba(1,4,39,.6) 100%),url('ts/art/gate-hero1b.jpg') right 9%/1100px auto no-repeat #010427}
+header.top::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--cy),#9DB8FF 45%,var(--or))}
+header.top .org,header.top .back,#saveState{color:#9FB1D3} header.top .back:hover{color:#fff}
+header.top h1{letter-spacing:.02em}
+header.top .btn{color:#EAF1FF;border-color:rgba(150,190,255,.32);background:rgba(1,4,39,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+header.top .btn:hover{background:rgba(95,212,255,.12);border-color:rgba(95,212,255,.55)}
+header.top .btn.primary,.btn.pri,.btn.primary{color:var(--on-red)}
+.switch{border-color:rgba(150,190,255,.32);background:rgba(1,4,39,.45)}
+.hm-mode{background:rgba(1,4,39,.5);border-color:rgba(150,190,255,.28)} .hm-mode button{color:#9FB1D3}
+.hm-mode.is-gst button.on{background:#EAF1FF;color:#010427} .hm-mode.is-adm button.on{background:var(--or);color:var(--on-red)}
+/* 왼쪽 메뉴 */
+nav.side{border-right-color:rgba(150,190,255,.14);background:rgba(1,4,39,.35)}
+nav.side a{color:#C9D8F5} nav.side a:hover{background:rgba(95,212,255,.08);color:#fff}
+nav.side a[aria-current="page"]{background:linear-gradient(90deg,rgba(95,212,255,.16),rgba(95,212,255,.04));box-shadow:inset 3px 0 0 var(--cy),inset 0 0 0 1px rgba(95,212,255,.22);color:#fff}
+/* 카드 · 표: 유리 느낌 */
+section.card,.ccard,.mcard,.tcard,.sheet,dialog{background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.025)),#0A1340;border-color:rgba(150,190,255,.18)}
+section.card{box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.07)}
+.ccard{transition:transform .2s,border-color .2s,box-shadow .2s} .ccard:hover{transform:translateY(-2px);border-color:rgba(95,212,255,.6);box-shadow:0 0 0 1px rgba(95,212,255,.25),0 0 28px rgba(95,212,255,.14)}
+.tcard:hover{border-color:rgba(95,212,255,.6)}
+.lane{background:rgba(19,30,85,.55);border:1px solid rgba(150,190,255,.12)}
+.tbl-wrap,.phase-col{border-color:rgba(150,190,255,.18)} th{background:rgba(19,30,85,.9);color:#C9D8F5}
+.pagehead h2{letter-spacing:-.01em;color:#fff}
+.big{background:linear-gradient(90deg,var(--cy),#9DB8FF 55%,var(--or));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--cy);width:-webkit-fit-content;width:fit-content}
+.bar{background:rgba(150,190,255,.14)} .bar>i{background:linear-gradient(90deg,var(--cy),#9DB8FF)} .bar.red>i{background:linear-gradient(90deg,#FFB45E,var(--or))}
+.tabs{border-bottom-color:rgba(150,190,255,.18)} .tabs button[aria-selected="true"]{color:#fff}
+.btn{border-color:rgba(150,190,255,.34);background:rgba(255,255,255,.04)} .btn:hover{background:rgba(95,212,255,.12);border-color:rgba(95,212,255,.55)}
+.btn.primary:hover,.btn.pri:hover{background:var(--act-h)}
+.chip{background:rgba(255,255,255,.04)} .chip[aria-pressed="true"]{background:var(--cy);border-color:var(--cy);color:#010427}
+.link{color:#CFE6FF} .link:hover{color:#fff}
+.modal,dialog::backdrop{background:rgba(1,4,25,.7)}
+@media (max-width:860px){nav.side{background:rgba(1,4,39,.6);border-bottom-color:rgba(150,190,255,.14)} header.top{background:radial-gradient(520px 260px at 100% 0,rgba(95,212,255,.14),rgba(95,212,255,0) 70%),#010427}}
+@media (prefers-reduced-motion:reduce){.ccard:hover{transform:none}}
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
