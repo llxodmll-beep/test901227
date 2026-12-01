@@ -20,9 +20,9 @@
   /* ---------- 열기: 저장 안 한 작업본이 남아 있으면 어느 쪽으로 열지 묻는다 (고르지 않은 쪽은 보관함에 30일) ---------- */
   const opened = id ? await TSStore.open(id) : { repo: null, draft: null };
   if (id && (opened.repo || opened.draft)) { try { const r = JSON.parse(localStorage.getItem('taestep:recent') || '[]').filter(x => x !== id); r.unshift(id); localStorage.setItem('taestep:recent', JSON.stringify(r.slice(0, 12))); } catch (e) { } }
-  if (opened.repo && opened.repo.locked && !opened.draft) { document.body.innerHTML = '<div class="empty-page"><h1>암호화된 교안을 열 수 없습니다</h1><p>이 교안은 잠근 폴더에 있어 암호화되어 있는데, 이 기기에 열쇠가 없습니다.</p><p>첫 화면에서 [관리자 ✓ → 잠그기] 뒤 다시 들어가거나, 비밀번호를 다시 정했다면 복구 키가 필요합니다.</p><p><a href="./">목록으로 돌아가기</a></p></div>'; return; }
+  if (opened.repo && opened.repo.locked && !opened.draft) { document.body.innerHTML = '<div class="empty-page"><h1>암호화된 교안을 열 수 없습니다</h1><p>이 교안은 잠근 폴더에 있어 암호화되어 있는데, 이 기기에 열쇠가 없습니다.</p><p>첫 화면에서 [관리자 ✓ → 잠그기] 뒤 다시 들어가거나, 비밀번호를 다시 정했다면 복구 키가 필요합니다.</p><p><a href="./#slides">목록으로 돌아가기</a></p></div>'; return; }
   if (opened.repo && opened.repo.locked) opened.repo = null;
-  if (!opened.repo && !opened.draft) { document.body.innerHTML = '<div class="empty-page"><h1>교안을 찾지 못했습니다</h1><p><a href="./">목록으로 돌아가기</a></p></div>'; return; }
+  if (!opened.repo && !opened.draft) { document.body.innerHTML = '<div class="empty-page"><h1>교안을 찾지 못했습니다</h1><p><a href="./#slides">목록으로 돌아가기</a></p></div>'; return; }
   const chooseCopy = (repo, draft) => new Promise(done => {
     const newer = (draft.modified || '') > (repo.modified || ''); const n = TSStore.diff(repo, draft); const foreign = draft._base !== undefined && (draft._base || '') !== (repo.modified || '');
     const card = (k, name, sub, lab, t, cnt, btn, rec) => `<div class="cp-card${rec ? ' rec' : ''}"><div class="cp-name">${name}${rec ? '<span>더 최근</span>' : ''}</div><div class="cp-sub">${sub}</div><div class="cp-row"><span>${lab}</span><b>${whenFull(t)}</b></div><div class="cp-row"><span>장 수</span><b>${cnt}장</b></div><div class="cp-pic" data-pic="${k}"></div><button class="btn ${rec ? 'pri' : 'ghost'} wide" data-pick="${k}">${btn}</button></div>`;
@@ -675,8 +675,8 @@
       else if (k === 'go') go(url); };
   }
   /* 모드 스위치: 편집 화면은 관리자만 쓰므로, 게스트로 바꾸면 (저장 여부를 물은 뒤) 목록으로 나간다 */
-  if (typeof TSAccess !== 'undefined') TSAccess.modeSwitch($('modeSw'), { say: t => toast(t, false, 2500), toGuest: async () => { if (!confirm('게스트(보기 전용)로 바꾸면 편집 화면을 닫고 목록으로 돌아갑니다.\n바꿀까요?')) return; lockOnGo = true; await leave('./'); if (!leaving) { const m = $('modal'); const off = () => { if (m.hidden && !leaving) lockOnGo = false; else if (!leaving) setTimeout(off, 400); }; setTimeout(off, 400); } } });
-  document.querySelectorAll('a.brand, #btHome').forEach(a => a.addEventListener('click', e => { e.preventDefault(); leave('./'); }));
+  if (typeof TSAccess !== 'undefined') TSAccess.modeSwitch($('modeSw'), { say: t => toast(t, false, 2500), toGuest: async () => { if (!confirm('게스트(보기 전용)로 바꾸면 편집 화면을 닫고 목록으로 돌아갑니다.\n바꿀까요?')) return; lockOnGo = true; await leave('./#slides'); if (!leaving) { const m = $('modal'); const off = () => { if (m.hidden && !leaving) lockOnGo = false; else if (!leaving) setTimeout(off, 400); }; setTimeout(off, 400); } } });
+  document.querySelectorAll('a.brand, #btHome').forEach(a => a.addEventListener('click', e => { e.preventDefault(); leave('./#slides'); }));
   addEventListener('beforeunload', e => { if (dirty && !leaving) { putDraft(); e.preventDefault(); e.returnValue = ''; } }); // 창 닫기 · 새로고침 · 뒤로가기 · 주소 입력
   document.addEventListener('visibilitychange', () => { if (document.hidden && dirty) putDraft(); });
   addEventListener('pagehide', () => { if (dirty) putDraft(); }); // 아이폰 사파리는 닫을 때 경고(beforeunload)를 띄우지 않으므로 작업본을 꼭 남긴다
