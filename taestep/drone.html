@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>DRONE MASTER — TAESTEP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* 레이아웃: 블랙 브랜드 헤더(상단 레드 바) + 좌측 내비 + 우측 작업 영역. 토큰은 센터 디자인 시스템 기준 */
+:root{
+  --patch:#0b0b0b; --fire:#f91a1b; --act:#d71414; --act-h:#b80f10; --red-ink:#c40f10; --on-red:#fff;
+  --bg:#f6f5f2; --s1:#fff; --s2:#ecebe7; --ink:#0b0b0b; --muted:#55534f; --line:#d6d4ce; --line-strong:#8e8e8f;
+  --focus:#012a7c; --ok:#2b7a0b; --ok-bg:#e3f3d6; --warn:#8a6a00; --warn-bg:#fff6bf; --bad:#c40f10; --bad-bg:#ffdcd9;
+  --info:#012a7c; --info-bg:#dde6f7; --miss-bg:#fff1ef; --shadow:0 1px 2px rgba(11,11,11,.08); --shadow2:0 8px 24px rgba(11,11,11,.14);
+  --sans:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono","D2Coding",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --patch:#262626; --act-h:#e83030; --red-ink:#ff5a4f; --bg:#0b0b0b; --s1:#161616; --s2:#222; --ink:#f6f5f2; --muted:#a3a3a4; --line:#333;
+  --focus:#fce108; --ok:#7fd13a; --ok-bg:#18300a; --warn:#fce108; --warn-bg:#3a3300; --bad:#ff5a4f; --bad-bg:#3d1212;
+  --info:#8fb2ff; --info-bg:#0f1d3d; --miss-bg:#2a1414; --shadow:0 1px 2px rgba(0,0,0,.6); --shadow2:0 8px 24px rgba(0,0,0,.7); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --patch:#262626; --act-h:#e83030; --red-ink:#ff5a4f; --bg:#0b0b0b; --s1:#161616; --s2:#222; --ink:#f6f5f2; --muted:#a3a3a4; --line:#333;
+  --focus:#fce108; --ok:#7fd13a; --ok-bg:#18300a; --warn:#fce108; --warn-bg:#3a3300; --bad:#ff5a4f; --bad-bg:#3d1212;
+  --info:#8fb2ff; --info-bg:#0f1d3d; --miss-bg:#2a1414; --shadow:0 1px 2px rgba(0,0,0,.6); --shadow2:0 8px 24px rgba(0,0,0,.7); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 14px/1.6 var(--sans)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+h1,h2,h3{margin:0;letter-spacing:-.01em;text-wrap:balance}
+
+header.top{background:#0b0b0b;color:#f6f5f2;border-top:4px solid var(--fire);padding-block:14px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+header.top .org{font-size:12px;letter-spacing:.04em;color:#b9b9ba;font-weight:500}
+header.top h1{font-size:20px;font-weight:800;line-height:1.3}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:13px}
+.switch{display:inline-flex;gap:8px;align-items:center;cursor:pointer;padding:6px 10px;border:1px solid #444;border-radius:8px}
+.switch input{accent-color:var(--act);width:16px;height:16px}
+#saveState{color:#b9b9ba;min-width:9em}
+#saveState.err{color:#ff5a4f}
+.banner{background:var(--warn-bg);color:var(--ink);padding-block:8px;font-size:13px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);gap:0;align-items:start}
+nav.side{position:sticky;top:0;padding:16px 8px 16px max(12px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:2px;border-right:1px solid var(--line);min-height:calc(100vh - 80px)}
+nav.side .grp{font-size:12px;color:var(--muted);font-weight:700;padding:12px 10px 4px;letter-spacing:.02em}
+nav.side a{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:500}
+nav.side a:hover{background:var(--s2)}
+nav.side a[aria-current="page"]{background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);font-weight:700}
+nav.side a .n{font-family:var(--mono);font-size:12px;color:var(--muted)}
+nav.side a .n.alert{color:var(--bad);font-weight:600}
+nav.side .add{margin:6px 10px 0}
+main{min-width:0;padding-block:24px 64px;padding-left:24px;padding-right:max(24px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:24px}
+@media (max-width:860px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  nav.side{position:static;min-height:0;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px max(16px,env(safe-area-inset-left,0px));white-space:nowrap}
+  nav.side .grp{display:none}
+  nav.side .add{margin:0}
+  main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+}
+
+.pagehead{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+.pagehead h2{font-size:26px;font-weight:800;line-height:1.3}
+.pagehead p{margin:4px 0 0;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+section.card{background:var(--s1);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:20px;min-width:0;display:flex;flex-direction:column;gap:14px}
+section.card>h3{font-size:17px;font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+section.card>h3 small{font-size:13px;font-weight:500;color:var(--muted)}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+
+.btn{border:1px solid var(--line-strong);background:var(--s1);border-radius:8px;padding:7px 12px;font-weight:700;font-size:13px;cursor:pointer;line-height:1.3}
+.btn:hover{background:var(--s2)}
+.btn.primary{background:var(--act);border-color:var(--act);color:var(--on-red)}
+.btn.primary:hover{background:var(--act-h)}
+.btn.danger{color:var(--red-ink)}
+.btn[data-armed]{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.btn.sm{padding:4px 8px;font-size:12px}
+
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.tabs button{border:0;background:none;padding:10px 12px;font-weight:500;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;color:var(--muted)}
+.tabs button[aria-selected="true"]{color:var(--ink);font-weight:700;border-bottom-color:var(--fire)}
+.tabs .n{font-family:var(--mono);font-size:11px;margin-left:4px}
+.tabs .n.alert{color:var(--bad)}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{background:var(--s2);text-align:left;font-weight:700;padding:8px;white-space:nowrap;border-bottom:1px solid var(--line)}
+td{border-bottom:1px solid var(--line);padding:2px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+table.grid tr.open td:first-child{box-shadow:inset 3px 0 0 var(--warn)}
+table.grid tr.alert td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
+.req{color:var(--red-ink);margin-left:2px}
+.grid input,.grid select,.grid textarea,.form input,.form select,.form textarea{width:100%;border:1px solid transparent;background:transparent;border-radius:6px;padding:6px 7px;font-size:13px}
+.grid textarea{resize:vertical;min-height:34px;line-height:1.5}
+.grid input:hover,.grid select:hover,.grid textarea:hover{border-color:var(--line)}
+.grid input:focus,.grid select:focus,.grid textarea:focus{border-color:var(--line-strong);background:var(--s1);outline:none;box-shadow:0 0 0 2px var(--focus)}
+.form input,.form select,.form textarea{border-color:var(--line-strong);background:var(--s1)}
+.miss{background:var(--miss-bg)!important}
+th.w-a{min-width:220px} th.w-t{min-width:120px} th.w-d{min-width:136px} th.w-s{min-width:108px} th.w-n,th.w-calc{min-width:84px}
+td output{display:block;padding:6px 7px;font-family:var(--mono)}
+select.st{font-weight:700}
+.t-ok{color:var(--ok)} .t-warn{color:var(--warn)} .t-bad{color:var(--bad)} .t-none{color:var(--muted)}
+td.empty{padding:20px;text-align:center;color:var(--muted)}
+.tbl-foot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.x{border:0;background:none;color:var(--muted);cursor:pointer;padding:6px;font-size:12px;white-space:nowrap}
+.x:hover{color:var(--red-ink)}
+.x[data-armed]{color:var(--bad);font-weight:700}
+
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:4px;white-space:nowrap}
+.pill.ok{background:var(--ok-bg);color:var(--ok)} .pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.bad{background:var(--bad-bg);color:var(--bad)} .pill.none{background:var(--s2);color:var(--muted)}
+.bar{height:8px;background:var(--s2);border-radius:4px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--ink);border-radius:4px}
+.bar.red>i{background:var(--fire)}
+.meter{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.meter .lbl{font-weight:500}
+.meter .val{font-family:var(--mono);font-weight:600}
+.meter .bar{grid-column:1/-1}
+
+.hero{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;align-items:center}
+@media (max-width:640px){.hero{grid-template-columns:minmax(0,1fr)}}
+.big{font-family:var(--mono);font-size:48px;font-weight:600;line-height:1}
+.big small{font-size:20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+
+.ccard{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--s1);cursor:pointer;text-align:left}
+.ccard:hover{border-color:var(--line-strong)}
+.ccard h4{margin:0;font-size:17px;font-weight:800}
+.phase3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:12px}
+.dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;font-size:13px;margin:0}
+.dl dt{color:var(--muted)} .dl dd{margin:0}
+
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;align-items:start}
+.lane{background:var(--s2);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.lane>header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:800}
+.tcard{background:var(--s1);border:1px solid var(--line);border-radius:8px;padding:10px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;width:100%}
+.tcard:hover{border-color:var(--line-strong)}
+.tcard .t{font-weight:700}
+.tcard .f{font-size:12px;line-height:1.5}
+.tcard .f b{color:var(--muted);font-weight:700;margin-right:4px}
+.tcard.alert{border-color:var(--bad)}
+
+.phase-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.phase-col{border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.phase-col h4{margin:0;font-size:15px;display:flex;justify-content:space-between}
+.phase-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.phase-col li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;font-size:13px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.phase-col li:last-child{border-bottom:0}
+.phase-col li .who{grid-column:1/-1;font-size:12px;color:var(--muted)}
+
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}
+.form label.wide{grid-column:1/-1}
+.form textarea{min-height:120px;line-height:1.6;resize:vertical}
+.alerts td{padding:8px;vertical-align:top}
+.link{background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-weight:700;text-align:left}
+.empty-state{padding:32px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.panel{border:1px dashed var(--line-strong);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.checks{display:flex;flex-wrap:wrap;gap:6px 16px}
+.checks label{display:inline-flex;gap:6px;align-items:center}
+dialog{border:1px solid var(--line);border-radius:12px;padding:0;background:var(--s1);color:var(--ink);box-shadow:var(--shadow2);width:min(640px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog form{padding:20px;display:flex;flex-direction:column;gap:14px}
+#copybox{width:100%;min-height:160px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+body{margin:0;font-size:14px} [hidden]{display:none!important}
+header.top .back{color:#b9b9ba;text-decoration:none;font-size:13px;font-weight:700}
+header.top .back:hover{color:#fff}
+header.top .btn{background:transparent;color:#f6f5f2;border-color:#555}
+header.top .btn:hover{background:#262626}
+header.top .btn.primary{background:var(--act);border-color:var(--act);color:#fff}
+header.top .btn:disabled{opacity:.45;cursor:default}
+#saveBtn.dirty{box-shadow:0 0 0 2px #fce108}
+.banner .btn{margin-left:4px}
+/* 게스트(보기 전용)에게는 관리자 단추를 감춘다 — TAESTEP access.js 가 html 에 is-admin / is-guest 를 붙인다 */
+html:not(.is-admin) [data-admin]{display:none!important}
+.grid :disabled,.form :disabled{color:inherit;opacity:1;cursor:default;-webkit-text-fill-color:currentColor}
+.grid select:disabled,.form select:disabled{appearance:none;-webkit-appearance:none}
+.form :disabled{background:var(--s2)}
+.locknote{padding:24px;text-align:center;border:1px dashed var(--line-strong);border-radius:8px;color:var(--muted);margin:0}
+/* TAESTEP 관리자 창 · 모드 스위치 (access.js 가 그린다) */
+.hi{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hm-mode{display:inline-flex;flex:none;padding:3px;gap:2px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
+.hm-mode button{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border:0;border-radius:999px;background:none;font-size:13px;font-weight:700;color:#b9b9ba;cursor:pointer;white-space:nowrap}
+.hm-mode button:hover{color:#fff}
+.hm-mode.is-gst button.on{background:#f6f5f2;color:#0b0b0b}
+.hm-mode.is-adm button.on{background:var(--act);color:#fff}
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.45)}
+.sheet{width:min(520px,100%);max-height:calc(100vh - 40px);overflow:auto;padding:24px;border-radius:12px;background:var(--s1);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow2)}
+.sheet h3{margin:0 0 14px;font-size:19px} .sheet p{margin:0 0 12px}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:12px} .f>span{font-size:13px;font-weight:700;color:var(--muted)} .f small{font-weight:400}
+.f input{padding:9px 11px;border-radius:8px;border:1px solid var(--line-strong);background:var(--s1)}
+.row.end{justify-content:flex-end;margin-top:16px} .small{font-size:13px}
+.btn.pri{background:var(--act);border-color:var(--act);color:#fff} .btn.pri:hover{background:var(--act-h)}
+.acc-msg{margin:6px 0 0;font-size:14px;color:var(--muted)} .acc-msg.bad{color:var(--bad)}
+.acc-key{margin:12px 0;padding:14px 16px;border-radius:8px;background:var(--s2);font-family:var(--mono);font-size:15px;line-height:1.7;word-break:break-all;user-select:all}
+</style>
+<script src="ts/store.js"></script>
+<script src="ts/access.js"></script>
+</head>
+<body>
+<header class="top">
+  <div>
+    <a class="back" href="./">← TAESTEP</a>
+    <div class="org">인천소방학교 지휘역량강화센터</div>
+    <h1>DRONE MASTER <span style="font-weight:500;font-size:15px;color:#b9b9ba">드론교육 운영 · 전문교육기관 지정 준비</span></h1>
+  </div>
+  <div class="tools">
+    <label class="switch"><input type="checkbox" id="onlyOpen"> 미완료·확인 필요만 보기</label>
+    <button class="btn sm" id="xlsxBtn" data-act="xlsx" data-admin>엑셀로 내보내기</button>
+    <span id="saveState" role="status">불러오는 중…</span>
+    <button class="btn sm primary" id="saveBtn" data-act="save" data-admin disabled>저장</button>
+    <div id="modeSw" class="hm-mode" hidden></div>
+  </div>
+</header>
+</header>
+<div class="banner" id="localBanner" hidden></div>
+<div class="shell">
+  <nav class="side" id="nav" aria-label="메뉴"></nav>
+  <main id="main"><p class="muted">불러오는 중…</p></main>
+</div>
+<dialog id="dlg"><form method="dialog" id="dlgform" data-path="a:tf"></form></dialog>
+
+<script>
+// ---------- 스키마 ----------
+const C=(k,l,t='t',o={})=>({k,l,t,...o});
+const ST={
+  TASK:['미착수','진행중','완료','지연','확인 필요'],
+  STD:['확인 필요','보완','충족'],
+  REVIEW:['검토중','적합','보류','부적합'],
+  EQUIP:['미확보','점검중','정상','이상'],
+  PERSON:['예정','확정','확인 필요','수료','미수료'],
+  NOTICE:['초안','게시','확인 필요'],
+  IMPROVE:['접수','반영중','반영완료','보류'],
+};
+const DONE=new Set(['완료','충족','적합','부적합','정상','확정','수료','게시','반영완료']);
+const ALERT=new Set(['지연','확인 필요','이상','보완','미확보','미수료']);
+const PHASES=['교육 전','교육 중','교육 후'];
+const STREAMS=['시설·부지 확보','기체·장비 준비','학과·실기·평가체계 구축','기획·예산'];
+const LIC=['없음','1종','2종','3종','4종'];
+const stc=o=>C('status','상태','s',{opts:o,st:1});
+
+const LISTS={
+  checklist:{l:'체크리스트',cols:[C('phase','단계','s',{opts:PHASES,req:1}),C('task','준비사항','a',{req:1}),C('owner','담당·역할','t',{req:1}),C('due','기한','d',{due:1}),stc(ST.TASK),C('note','비고','a')]},
+  schedule:{l:'일정표',cols:[C('date','일자','d',{req:1}),C('time','시간','t'),C('subject','교과목','t',{req:1}),C('kind','구분','s',{opts:['이론','실기','평가','기타']}),C('instructor','교관','t'),C('place','장소','t'),stc(ST.TASK)]},
+  trainees:{l:'교육생',cols:[C('name','성명','t',{req:1}),C('org','소속','t',{req:1}),C('rank','계급','t'),C('license','드론 자격','s',{opts:LIC}),stc(ST.PERSON),C('note','비고','a')]},
+  assistants:{l:'보조교관',cols:[C('name','성명','t',{req:1}),C('role','담당 역할','t',{req:1}),C('license','자격','s',{opts:['1종','2종','3종','4종','지도조종자','실기평가조종자']}),C('period','투입 일정','t'),stc(ST.PERSON),C('note','비고','a')]},
+  equipment:{l:'장비',cols:[C('item','장비명','t',{req:1}),C('model','모델','t'),C('cls','종류','s',{opts:['1종','2종','3종','4종','조종기·배터리','기타']}),C('qty','수량','n'),C('check','점검일','d'),stc(ST.EQUIP),C('note','비고','a')]},
+  flights:{l:'비행코스',cols:[C('name','코스명','t',{req:1}),C('purpose','훈련 목적','a'),C('area','구역·규격','t'),C('alt','고도 제한','t'),C('drones','사용 기체','t'),stc(ST.TASK),C('note','비고','a')]},
+  safety:{l:'안전통제',cols:[C('item','통제 항목','t',{req:1}),C('measure','조치 내용','a',{req:1}),C('owner','담당','t',{req:1}),stc(ST.TASK),C('note','비고','a')]},
+  notices:{l:'공지사항',cols:[C('date','게시일','d'),C('title','제목','t',{req:1}),C('body','내용','a'),C('target','대상','t'),stc(ST.NOTICE)]},
+  satisfaction:{l:'만족도',cols:[C('item','평가 항목','t',{req:1}),C('score','평균(5점)','n'),C('n','응답 수','n'),C('comment','주요 의견','a')]},
+  improvements:{l:'개선사항',cols:[C('issue','개선 필요사항','a',{req:1}),C('action','개선 방안','a'),C('owner','담당','t'),C('apply','반영 시점','t'),stc(ST.IMPROVE)]},
+};
+const COURSE_INFO=[C('name','기수','t',{req:1}),C('title','과정명','t',{req:1}),C('start','시작일','d',{req:1}),C('end','종료일','d',{req:1}),C('place','장소','t',{req:1}),C('capacity','정원','n'),C('manager','과정 책임자','t',{req:1})];
+const REPORT=[C('overview','1. 교육 개요','a'),C('progress','2. 추진 경과','a'),C('result','3. 교육 결과','a'),C('good','4. 성과','a'),C('issue','5. 문제점 및 개선사항','a'),C('plan','6. 향후 계획','a')];
+const APP={
+  standards:{l:'지정 기준',cols:[C('area','구분','t',{req:1}),C('item','기준','t',{req:1}),C('required','요구 수준','a'),C('current','현재 상태','a'),stc(ST.STD),C('progress','진행률(%)','n'),C('owner','담당','t',{req:1}),C('next','보완·확인 조치','a')]},
+  sites:{l:'시설·부지',cols:[C('kind','구분','s',{opts:['본교','제2캠퍼스','후보 부지'],req:1}),C('name','명칭','t',{req:1}),C('use','시설·비행장·강의실 활용안','a'),C('size','면적·규격','t'),C('lease','임차 조건','a'),C('budget','예산(천원)','n'),stc(ST.REVIEW),C('note','검토 의견','a')]},
+  quotes:{l:'기자재 견적',cols:[C('item','품목','t',{req:1}),C('spec','규격','t'),C('vendor','업체','t'),C('qty','수량','n'),C('unit','단가(천원)','n'),C('total','금액(천원)','calc',{fn:r=>num(r.qty)*num(r.unit)}),stc(ST.REVIEW),C('note','비고','a')]},
+  tf:{l:'TF 보드',cols:[C('stream','분야','s',{opts:STREAMS,req:1}),C('title','항목','t',{req:1}),C('owner','담당자','t',{req:1}),C('done','완료사항','a'),C('delay','지연요인','a'),C('issue','해결 필요 문제','a'),C('next','다음 조치','a'),C('due','기한','d',{due:1}),stc(ST.TASK)]},
+};
+const CLONE_PARTS=[['checklist','체크리스트·업무상태'],['schedule','일정표'],['notices','공지사항'],['report','결과보고 초안'],['equipment','장비'],['flights','비행코스'],['safety','안전통제']];
+
+// 새 기수·기본 구성용 템플릿 (사용자 요청에 명시된 기준과 일반 준비 절차)
+const CHECK_TEMPLATE=[
+ ['교육 전','교육계획 수립·결재','기획'],['교육 전','교육생 선발·통보','운영'],['교육 전','보조교관 섭외·역할 배정','운영'],
+ ['교육 전','기체·배터리·조종기 점검','장비'],['교육 전','비행코스·표적 설치','장비'],['교육 전','비행 승인·공역 확인','안전'],
+ ['교육 전','보험 가입 확인','안전'],['교육 전','안전통제요원 배치계획','안전'],['교육 전','입교 공지 발송','운영'],['교육 전','교재·평가지 준비','교관'],
+ ['교육 중','일일 비행 전 안전 브리핑','안전'],['교육 중','기상 확인(풍속·강수·가시거리)','안전'],['교육 중','비행 기록부 작성','교관'],
+ ['교육 중','장비 이상 기록·조치','장비'],['교육 중','교육생 출결 관리','운영'],
+ ['교육 후','장비 회수·점검','장비'],['교육 후','만족도 조사','운영'],['교육 후','개선사항 정리','기획'],['교육 후','결과보고서 작성·결재','기획'],['교육 후','수료 처리','운영'],
+];
+const STD_TEMPLATE=[
+ ['실기교육장','실기교육장 80m×35m 이상'],['기체','1종 기체 확보'],['기체','2종 기체 확보'],
+ ['교관 인력','지도조종자 확보'],['교관 인력','실기평가조종자 확보'],
+ ['공역·안전','비행 공역 확인·승인'],['공역·안전','안전관리 체계(안전요원·보험·비상대응)'],
+ ['교육·평가체계','학과교육 과정·교재'],['교육·평가체계','실기교육 과정'],['교육·평가체계','실기평가 기준·평가 체계'],
+];
+
+// ---------- 공통 ----------
+const $=(s,r=document)=>r.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>Number(v)||0;
+const isEmpty=v=>v===undefined||v===null||String(v).trim()==='';
+const today=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const copy=o=>JSON.parse(JSON.stringify(o??null));
+const tone=v=>isEmpty(v)?'none':DONE.has(v)?'ok':ALERT.has(v)?'bad':'warn';
+const pill=v=>`<span class="pill ${tone(v)}">${esc(v||'미입력')}</span>`;
+const bar=(p,red)=>`<div class="bar${red?' red':''}" role="img" aria-label="${p}%"><i style="width:${Math.max(0,Math.min(100,p))}%"></i></div>`;
+
+function check(r,cols){ // {open, alerts[]}
+  const alerts=[];let open=false;
+  for(const c of cols){
+    const v=r[c.k];
+    if(c.req&&isEmpty(v)){alerts.push(c.l+' 누락');open=true}
+    if(c.st){ if(isEmpty(v)){alerts.push('상태 미입력');open=true} else if(!DONE.has(v)){open=true; if(ALERT.has(v))alerts.push(v)} }
+    if(c.due&&!isEmpty(v)&&v<today&&!DONE.has(r.status)){alerts.push('기한 경과');open=true}
+  }
+  return {open,alerts};
+}
+const label=(r,cols)=>{for(const c of cols){if(c.req&&c.t!=='s'&&!isEmpty(r[c.k]))return String(r[c.k]).split('\n')[0]}return '(제목 없음)'};
+
+// ---------- 저장소 (TAESTEP 방식) ----------
+// 모두가 taestep/drone/data.json 을 읽는다(게스트 = 보기 전용). 관리자가 [저장]하면 GitHub 토큰으로 그 파일을 올리고, 1~2분 뒤(배포) 모두에게 보인다.
+// 교육생 · 보조교관 명단(개인정보)은 공개 저장소에 평문으로 두지 않고, TAESTEP 잠근 폴더와 같은 열쇠로 암호화한다 → 관리자만 본다.
+const store={courses:{},app:{}};
+let ready=false,onlyOpen=false,EDIT=false,baseRev='',base={},lockedSecret=null;
+const dirty=new Set();
+const LS='drone-hub-v1',LSD='drone:draft',LSS='drone:saved',DATA='drone/data.json',SECRET=['trainees','assistants'];
+const lsget=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}};
+const lsset=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const nOf=(c,k)=>Array.isArray(c[k])?c[k].length:num(c[k+'_n']);
+const getKey=(s,key)=>{const [k,id]=key.split('/');return s[k]?.[id]};
+const allKeys=s=>[...Object.keys(s.courses).map(i=>'courses/'+i),...Object.keys(s.app).map(k=>'app/'+k)];
+function snapBase(){base={};for(const k of allKeys(store))base[k]=JSON.stringify(getKey(store,k))}
+function setSave(t,err){const s=$('#saveState');s.textContent=t;s.classList.toggle('err',!!err)}
+function showDirty(){
+  const b=$('#saveBtn');b.disabled=!dirty.size;b.classList.toggle('dirty',!!dirty.size);
+  if(dirty.size)setSave(`저장 안 한 변경 ${dirty.size}곳`);
+}
+function banner(html){const b=$('#localBanner');b.innerHTML=html||'';b.hidden=!html}
+// 고칠 때마다 부른다: 이 기기에 작업본을 남기고(꺼져도 안 잃음) [저장]을 기다린다
+function save(kind,id){
+  dirty.add(kind+'/'+id);
+  lsset(LSD,{baseRev,base,dirty:[...dirty],store,lockedSecret});
+  showDirty();
+}
+async function pack(s,keep){ // 화면 자료 → 파일. keep = 열쇠가 없어 못 연 명단 암호문(그대로 둔다)
+  const out={v:1,kind:'drone-master',modified:new Date().toISOString(),courses:{},app:copy(s.app)},sec={};let any=false;
+  for(const id in s.courses){const c=copy(s.courses[id]);sec[id]={};
+    for(const k of SECRET){if(Array.isArray(c[k])){sec[id][k]=c[k];c[k+'_n']=c[k].length;if(c[k].length)any=true}delete c[k]}
+    out.courses[id]=c}
+  if(keep)out.secret=keep;
+  else if(any){await ensureKey();out.secret=await TSAccess.encryptJson(sec)}
+  return out;
+}
+async function unpack(f){ // 파일 → 화면 자료
+  const s={courses:copy(f&&f.courses||{}),app:copy(f&&f.app||{})};let sec=null,locked=null;
+  if(f&&f.secret){sec=await TSAccess.decryptJson(f.secret);if(!sec)locked=f.secret}
+  for(const id in s.courses)for(const k of SECRET)s.courses[id][k]=locked?null:(sec&&sec[id]&&sec[id][k])||[];
+  return{s,locked};
+}
+async function ensureKey(){
+  if(TSAccess.hasKey)return;
+  // 옛 관리자 설정에는 암호화 열쇠가 없다 → TAESTEP 폴더 잠금과 같은 방법으로 한 번 만들고 복구 키를 보여 준다
+  await TSAccess.setLocked(TSAccess.locked());
+  await new Promise(r=>TSAccess.showKey(r));
+}
+async function applyFile(f){
+  const {s,locked}=await unpack(f);
+  store.courses=s.courses;store.app=s.app;lockedSecret=locked;baseRev=f&&f.modified||'';snapBase();
+}
+async function fetchPublic(){
+  try{const r=await fetch(DATA+'?t='+Date.now(),{cache:'no-store'});if(r.ok)return await r.json();if(r.status===404)return null}catch{}
+  return undefined;
+}
+async function loadFile(){
+  let f=await fetchPublic();const mine=lsget(LSS);
+  // 방금 이 기기에서 저장한 것이 배포를 기다리는 중이면 그것을 쓴다
+  if(mine&&mine.file&&Date.now()-mine.at<20*60000&&(!f||(mine.file.modified||'')>(f.modified||'')))f=mine.file;
+  return f;
+}
+async function remoteFile(){ // 저장 직전: 저장소의 최신 파일 (배포를 거치지 않고 GitHub 에서 바로)
+  const c=TSStore.repo();
+  let r;try{r=await fetch(`https://api.github.com/repos/${c.owner}/${c.repo}/contents/taestep/${DATA}?ref=${encodeURIComponent(c.branch)}&t=${Date.now()}`,{headers:Object.assign({Accept:'application/vnd.github.raw+json'},c.token?{Authorization:'Bearer '+c.token}:{})})}
+  catch{throw Object.assign(new Error('인터넷 연결을 확인해 주세요'),{code:'offline'})}
+  if(r.status===404)return null;
+  if(!r.ok)throw Object.assign(new Error(r.status===401?'GitHub 토큰이 만료되었거나 틀렸습니다':'GitHub 에서 최신 내용을 읽지 못했습니다'),{code:r.status===401?'notoken':'net'});
+  return r.json();
+}
+function whereOf(k){const [kind,id]=k.split('/');return kind==='courses'?((getKey(store,k)||{}).name||'삭제한 기수'):(APP[id]?.l||id)}
+async function saveNow(mode){ // mode: 'mine' = 겹친 곳도 내 것으로, 'theirs' = 겹친 곳은 그쪽 것으로
+  if(!dirty.size)return;
+  const btn=$('#saveBtn');btn.disabled=true;setSave('저장 중…');banner('');
+  try{
+    if(!TSStore.repo().token)throw Object.assign(new Error('GitHub 연결이 필요합니다'),{code:'notoken'});
+    const remote=await remoteFile();
+    const R=remote?await unpack(remote):{s:{courses:{},app:{}},locked:null};const rs=R.s;
+    const clash=[...dirty].filter(k=>remote&&(remote.modified||'')!==baseRev&&JSON.stringify(getKey(rs,k))!==base[k]&&JSON.stringify(getKey(rs,k))!==JSON.stringify(getKey(store,k)));
+    if(clash.length&&!mode){
+      const at=remote.modified?new Date(remote.modified).toLocaleString('ko-KR'):'';
+      banner(`다른 관리자가 ${esc(at)}에 같은 곳(${clash.map(k=>esc(whereOf(k))).join(', ')})을 먼저 저장했습니다. 어느 쪽을 남길까요? <button class="btn sm" data-act="save-mine">내 것으로 저장</button> <button class="btn sm" data-act="save-theirs">그쪽 것을 받고 나머지만 저장</button>`);
+      setSave('저장 대기 · 선택 필요',true);showDirty();return;
+    }
+    if(mode==='theirs')for(const k of clash){const [kind,id]=k.split('/');const v=getKey(rs,k);if(v===undefined)delete store[kind][id];else store[kind][id]=copy(v);dirty.delete(k)}
+    const merged={courses:copy(rs.courses),app:copy(rs.app)};
+    for(const k of dirty){const [kind,id]=k.split('/');const v=getKey(store,k);if(v===undefined)delete merged[kind][id];else merged[kind][id]=copy(v)}
+    const file=await pack(merged,R.locked||lockedSecret);
+    await TSStore.filePut(DATA,JSON.stringify(file)+'\n','DRONE MASTER 저장');
+    lsset(LSS,{at:Date.now(),file});lsset(LSD,null);dirty.clear();
+    await applyFile(file);showDirty();render();
+    setSave('저장됨 '+new Date().toTimeString().slice(0,5)+' · 다른 기기에는 1~2분 뒤 보입니다');
+  }catch(e){
+    showDirty();
+    if(e&&e.code==='notoken')banner(`저장하려면 이 기기에 GitHub 연결이 필요합니다(교안 저장과 같은 토큰). <input id="tkIn" type="password" placeholder="github_pat_…" autocomplete="off" aria-label="GitHub 토큰" style="padding:4px 8px;border:1px solid var(--line-strong);border-radius:6px;background:var(--s1)"> <button class="btn sm" data-act="settoken">연결하고 저장</button>`);
+    setSave('저장 실패: '+(e&&e.message||'잠시 후 다시 해 주세요'),true);
+  }
+}
+async function refresh(){ // 보는 사람은 1분마다 새 내용을 받는다 (고치는 중이면 건드리지 않는다)
+  if(!ready||dirty.size||document.hidden)return;
+  const f=await fetchPublic();
+  if(f&&(f.modified||'')>baseRev){await applyFile(f);softRender();setSave('새 내용을 받았습니다 '+new Date().toTimeString().slice(0,5))}
+}
+async function boot(){
+  await TSAccess.ready;EDIT=TSAccess.isAdmin;
+  TSAccess.modeSwitch($('#modeSw'),{say:t=>setSave(t),toGuest:()=>{if(dirty.size&&!confirm('저장하지 않은 변경이 있습니다. 게스트로 바꾸면 이 기기에 남겨 두고 보기 전용이 됩니다.\n바꿀까요?'))return;TSAccess.lock();location.reload()}});
+  const f=await loadFile();
+  if(f===undefined){$('#main').innerHTML='<section class="card empty-state"><h3>내용을 불러오지 못했습니다</h3><p class="muted">인터넷 연결을 확인한 뒤 새로고침하세요.</p></section>';setSave('연결 실패',true);return}
+  await applyFile(f);
+  const d=lsget(LSD);
+  if(d&&d.dirty&&d.dirty.length){
+    if(EDIT){store.courses=d.store.courses||{};store.app=d.store.app||{};base=d.base||base;baseRev=d.baseRev||baseRev;lockedSecret=d.lockedSecret||lockedSecret;d.dirty.forEach(k=>dirty.add(k));
+      banner('저장하지 않은 변경이 이 기기에 남아 있어 이어서 엽니다. <button class="btn sm" data-act="save">지금 저장</button> <button class="btn sm" data-act="drop-draft">변경 버리기</button>')}
+    else banner('이 기기에 저장하지 않은 변경이 남아 있습니다. 관리자로 들어가면 이어서 저장할 수 있습니다.');
+  }
+  ready=true;render();showDirty();
+  if(!dirty.size)setSave(EDIT?'관리자 · 고친 뒤 [저장]':'보기 전용 · 1분마다 새 내용');
+  setInterval(refresh,60000);addEventListener('focus',refresh);
+  addEventListener('beforeunload',e=>{if(dirty.size){e.preventDefault();e.returnValue=''}});
+}
+let pending=false;
+function softRender(){
+  const a=document.activeElement;
+  if(a&&a.closest&&(a.closest('#main')||a.closest('dialog[open]'))&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){pending=true;return}
+  if($('#dlg').open){pending=true;return}
+  render();
+}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pending){pending=false;softRender()}},50));
+
+// ---------- 데이터 접근 ----------
+const courseIds=()=>Object.keys(store.courses).sort((a,b)=>String(store.courses[a].name).localeCompare(String(store.courses[b].name),'ko',{numeric:true}));
+const appList=k=>(store.app[k]??={items:[]}).items;
+function resolveList(path){
+  const [kind,a,b]=path.split(':');
+  if(kind==='c'){const c=store.courses[a];c[b]??=[];return{list:c[b],cols:LISTS[b].cols,save:()=>save('courses',a)}}
+  return{list:appList(a),cols:APP[a].cols,save:()=>save('app',a)};
+}
+function resolveObj(f){
+  const [kind,id]=f.split(':');const c=store.courses[id];
+  if(kind==='r'){c.report??={};return{obj:c.report,cols:REPORT,save:()=>save('courses',id)}}
+  return{obj:c,cols:COURSE_INFO,save:()=>save('courses',id)};
+}
+function newRow(cols,extra={}){const r={id:uid()};for(const c of cols)if(c.st)r[c.k]=c.opts[0];return Object.assign(r,extra)}
+function newCourse(name){
+  return{name,title:'드론활용 지휘·전술 실무과정',start:'',end:'',place:'',capacity:'',manager:'',
+    checklist:CHECK_TEMPLATE.map(([phase,task,owner])=>newRow(LISTS.checklist.cols,{phase,task,owner,due:''})),
+    schedule:[],trainees:[],assistants:[],equipment:[],flights:[],safety:[],notices:[],satisfaction:[],improvements:[],report:{}};
+}
+function courseProg(c){
+  const L=c.checklist||[];const by=PHASES.map(p=>{const x=L.filter(r=>r.phase===p);return[x.filter(r=>DONE.has(r.status)).length,x.length]});
+  return{p:pct(L.filter(r=>DONE.has(r.status)).length,L.length),by,total:L.length};
+}
+const stdVal=r=>r.status==='충족'?100:Math.max(0,Math.min(100,num(r.progress)));
+function alertsOfCourse(id){
+  const c=store.courses[id],out=[];
+  const miss=COURSE_INFO.filter(x=>x.req&&isEmpty(c[x.k])).map(x=>x.l);
+  if(miss.length)out.push({where:c.name+' · 기본정보',route:'c-'+id,tab:'overview',item:'기본정보',why:miss.join(', ')+' 누락'});
+  for(const k in LISTS)(c[k]||[]).forEach(r=>{const a=check(r,LISTS[k].cols).alerts;if(a.length)out.push({where:c.name+' · '+LISTS[k].l,route:'c-'+id,tab:k,item:label(r,LISTS[k].cols),why:a.join(', ')})});
+  return out;
+}
+function alertsOfApp(k){
+  const route=k==='quotes'?'sites':k;
+  return appList(k).flatMap(r=>{const a=check(r,APP[k].cols).alerts;return a.length?[{where:APP[k].l,route,item:label(r,APP[k].cols),why:a.join(', ')}]:[]});
+}
+const allAlerts=()=>[...courseIds().flatMap(alertsOfCourse),...['standards','tf','sites','quotes'].flatMap(alertsOfApp)];
+
+// ---------- 표 ----------
+function cell(r,c,attr){
+  const v=r[c.k]??'',miss=c.req&&isEmpty(v)?' miss':'',al=`aria-label="${esc(c.l)}"`;
+  switch(c.t){
+    case 's':return `<select ${attr} ${al}${EDIT?'':' disabled'} class="${miss}${c.st?' st t-'+tone(v):''}"><option value="">—</option>${c.opts.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}${v&&!c.opts.includes(v)?`<option selected>${esc(v)}</option>`:''}</select>`;
+    case 'a':return `<textarea ${attr} ${al}${EDIT?'':' disabled'} rows="2" class="${miss}">${esc(v)}</textarea>`;
+    case 'n':return `<input type="number" ${attr} ${al}${EDIT?'':' disabled'} class="mono${miss}" value="${esc(v)}">`;
+    case 'd':return `<input type="date" ${attr} ${al}${EDIT?'':' disabled'} class="mono${miss}" value="${esc(v)}">`;
+    case 'calc':return `<output data-calc="${c.k}" class="mono">${c.fn(r).toLocaleString('ko-KR')}</output>`;
+    default:return `<input type="text" ${attr} ${al}${EDIT?'':' disabled'} class="${miss}" value="${esc(v)}">`;
+  }
+}
+function table(path,{filter}={}){
+  const {list,cols}=resolveList(path);
+  const rows=list.map((r,i)=>[r,i]).filter(([r])=>(!filter||filter(r))&&(!onlyOpen||check(r,cols).open));
+  const body=rows.map(([r,i])=>{const ck=check(r,cols);return `<tr class="${ck.alerts.length?'alert':ck.open?'open':''}">${cols.map(c=>`<td>${cell(r,c,`data-i="${i}" data-k="${c.k}"`)}</td>`).join('')}<td><button class="x" data-act="del" data-path="${path}" data-admin data-i="${i}">삭제</button></td></tr>`}).join('');
+  return `<div class="tbl-wrap"><table class="grid" data-path="${path}"><thead><tr>${cols.map(c=>`<th class="w-${c.t}">${esc(c.l)}${c.req?'<span class="req" aria-label="필수">*</span>':''}</th>`).join('')}<th></th></tr></thead>
+  <tbody>${body||`<tr><td colspan="${cols.length+1}" class="empty">${onlyOpen&&list.length?'미완료·확인 필요 항목이 없습니다.':(EDIT?'아직 항목이 없습니다. ‘행 추가’로 입력을 시작하세요.':'아직 입력된 항목이 없습니다.')}</td></tr>`}</tbody></table></div>
+  <div class="tbl-foot"><button class="btn" data-act="add" data-path="${path}" data-admin>+ 행 추가</button><span class="muted">${list.length}건${onlyOpen?` 중 ${rows.length}건 표시`:''}</span></div>`;
+}
+const form=(f,obj,cols,wide)=>`<div class="form">${cols.map(c=>`<label class="${wide||c.t==='a'?'wide':''}">${esc(c.l)}${c.req?'<span class="req">*</span>':''}${cell(obj,c,`data-f="${f}" data-k="${c.k}"`)}</label>`).join('')}</div>`;
+
+// ---------- 화면 ----------
+let route='dashboard',tab='overview',ui={};
+function navHTML(){
+  const n=a=>a?`<span class="n alert">${a}</span>`:'';
+  const link=(r,t,badge='')=>`<a href="#${r}"${route===r?' aria-current="page"':''}><span>${esc(t)}</span>${badge}</a>`;
+  return link('dashboard','통합 대시보드')+
+   `<div class="grp">교육 운영</div>`+courseIds().map(id=>link('c-'+id,store.courses[id].name||'(이름 없음)',n(alertsOfCourse(id).length))).join('')+
+   `<button class="btn sm add" data-act="newcourse" data-admin>+ 기수 추가</button>`+
+   `<div class="grp">지정 준비</div>`+link('standards','지정 기준',n(alertsOfApp('standards').length))+
+   link('sites','시설·부지·견적',n(alertsOfApp('sites').length+alertsOfApp('quotes').length))+link('tf','TF 보드',n(alertsOfApp('tf').length));
+}
+function render(){
+  if(!ready)return;
+  const r=location.hash.slice(1)||'dashboard';
+  route=(r.startsWith('c-')&&!store.courses[r.slice(2)])?'dashboard':r;
+  $('#nav').innerHTML=navHTML();
+  const m=$('#main');
+  m.innerHTML=route.startsWith('c-')?courseView(route.slice(2)):route==='standards'?standardsView():route==='sites'?sitesView():route==='tf'?tfView():dashView();
+}
+
+function overall(){
+  const cp=courseIds().map(id=>courseProg(store.courses[id]));
+  const withC=cp.filter(x=>x.total);
+  const eduP=withC.length?Math.round(withC.reduce((s,x)=>s+x.p,0)/withC.length):0;
+  const std=appList('standards'),stdP=std.length?Math.round(std.reduce((s,r)=>s+stdVal(r),0)/std.length):0;
+  const tf=appList('tf'),tfP=pct(tf.filter(r=>DONE.has(r.status)).length,tf.length);
+  const sites=appList('sites'),siteP=pct(sites.filter(r=>DONE.has(r.status)).length,sites.length);
+  const parts=[['교육 운영 준비',eduP,withC.length],['지정 기준 충족',stdP,std.length],['TF 과제 완료',tfP,tf.length],['시설·부지 검토',siteP,sites.length]].filter(x=>x[2]);
+  return{cp,parts,total:parts.length?Math.round(parts.reduce((s,x)=>s+x[1],0)/parts.length):0};
+}
+
+// ---------- 엑셀 내보내기 ----------
+let dl=null,xlsxLib=null;
+const loadXLSX=()=>xlsxLib||=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=()=>ok(window.XLSX);s.onerror=()=>{xlsxLib=null;no()};document.head.appendChild(s)});
+function buildSheets(only){ // [[시트명, 2차원 배열]] — 각 목록 끝에 '확인 사유' 열. only=기수 id면 그 기수만
+  const all=courseIds(),ids=only?[only]:all,o=overall(),cp=ids.map(id=>o.cp[all.indexOf(id)]),sheets=[];
+  const rowOf=(r,cols)=>cols.map(c=>c.t==='calc'?c.fn(r):(r[c.k]??''));
+  const head=only?[[`${store.courses[only].name} ${store.courses[only].title||''} 현황`],['기준일',today]]
+    :[['드론교육 운영·지정 준비 현황'],['기준일',today],['전체 진행률(%)',o.total],...o.parts.map(([l,p,n])=>[l+'(%)',p,n+'건 기준'])];
+  sheets.push(['요약',[...head,[],
+    ['기수','과정명','시작일','종료일','교육생','준비 진행률(%)',...PHASES.map(p=>p+' 완료/전체'),'누락·확인 필요'],
+    ...ids.map((id,i)=>{const c=store.courses[id];return[c.name,c.title,c.start,c.end,nOf(c,'trainees'),cp[i].p,...cp[i].by.map(b=>b[0]+'/'+b[1]),alertsOfCourse(id).length]})]]);
+  sheets.push(['누락·확인 필요',[['위치','항목','사유'],...(only?alertsOfCourse(only):allAlerts()).map(a=>[a.where,a.item,a.why])]]);
+  sheets.push(['기수 기본정보',[COURSE_INFO.map(c=>c.l),...ids.map(id=>rowOf(store.courses[id],COURSE_INFO))]]);
+  for(const k in LISTS){const cols=LISTS[k].cols;
+    sheets.push([LISTS[k].l,[['기수',...cols.map(c=>c.l),'확인 사유'],...ids.flatMap(id=>(store.courses[id][k]||[]).map(r=>[store.courses[id].name,...rowOf(r,cols),check(r,cols).alerts.join(', ')]))]])}
+  sheets.push(['결과보고 초안',[['기수','항목','내용'],...ids.flatMap(id=>REPORT.map(f=>[store.courses[id].name,f.l,(store.courses[id].report||{})[f.k]||'']))]]);
+  if(!only)for(const k of ['standards','sites','quotes','tf']){const cols=APP[k].cols;
+    sheets.push([APP[k].l,[[...cols.map(c=>c.l),'확인 사유'],...appList(k).map(r=>[...rowOf(r,cols),check(r,cols).alerts.join(', ')])]])}
+  return sheets;
+}
+async function exportXlsx(btn,only){
+  const t=btn.textContent;btn.disabled=true;btn.textContent='만드는 중…';
+  try{
+    const X=await loadXLSX(),wb=X.utils.book_new();
+    for(const [name,aoa] of buildSheets(only)){
+      const ws=X.utils.aoa_to_sheet(aoa);
+      ws['!cols']=(aoa.reduce((m,r)=>r.length>m.length?r:m,[])).map((_,i)=>({wch:Math.min(60,Math.max(8,...aoa.map(r=>[...String(r[i]??'').split('\n')[0]].length*1.8)))}));
+      X.utils.book_append_sheet(wb,ws,name.slice(0,31));
+    }
+    const name=only?`드론교육_${store.courses[only].name}_${today}.xlsx`:`드론교육관리_${today}.xlsx`;
+    if(dl){await dl.save({filename:name,data:X.write(wb,{type:'array',bookType:'xlsx'})});btn.textContent='저장됨'}
+    else{X.writeFile(wb,name);btn.textContent='저장됨'}
+  }catch(e){
+    btn.textContent=e&&e.code==='declined'?'취소됨':e&&e.code==='rate_limited'?'저장 창이 이미 열려 있습니다':'내보내기 실패';
+  }
+  setTimeout(()=>{btn.textContent=t;btn.disabled=false},2500);
+}
+
+function dashView(){
+  const ids=courseIds();
+  if(!ids.length&&!Object.keys(APP).some(k=>store.app[k]?.items?.length))return `<section class="card empty-state"><h3>아직 입력된 내용이 없습니다</h3><p class="muted">1·2·3기 과정(준비 체크리스트 포함), 드론 전문교육기관 지정 기준, 본교·제2캠퍼스 행을 기본으로 만듭니다. 이후 내용은 각 화면에서 채웁니다.</p><button class="btn primary" data-act="seed" data-admin>기본 구성 만들기</button></section>`;
+  const {cp,parts,total}=overall(),std=appList('standards'),tf=appList('tf');
+  const alerts=allAlerts();
+  const stdCount=s=>std.filter(r=>r.status===s).length;
+  const MAXA=60;
+  return `<div class="pagehead"><div><h2>통합 대시보드</h2><p>기준일 <span class="mono">${today.replace(/-/g,'.')}</span> · 전체 진행률은 아래 네 영역의 평균입니다.</p></div></div>
+  <section class="card"><div class="hero"><div><div class="muted">전체 진행률</div><div class="big">${total}<small>%</small></div><div style="margin-top:10px">${bar(total,true)}</div><p class="muted" style="margin:8px 0 0">누락·확인 필요 <b class="t-bad mono">${alerts.length}</b>건</p></div>
+  <div class="kpis">${parts.map(([l,p,n])=>`<div class="meter"><span class="lbl">${l}</span><span class="val">${p}%</span>${bar(p)}<span class="muted" style="font-size:12px">${n}건 기준</span></div>`).join('')||'<p class="muted">진행률을 계산할 항목이 없습니다.</p>'}</div></div></section>
+  <section class="card"><h3>교육 기수별 준비 현황 <small>체크리스트 완료율</small></h3><div class="cols3">${ids.map((id,i)=>{const c=store.courses[id],p=cp[i],a=alertsOfCourse(id).length;
+    return `<button class="ccard" data-act="go" data-route="c-${id}"><div class="row" style="justify-content:space-between;width:100%"><h4>${esc(c.name)}</h4>${a?`<span class="pill bad">확인 ${a}</span>`:'<span class="pill ok">이상 없음</span>'}</div>
+    <dl class="dl"><dt>기간</dt><dd class="mono">${c.start?esc(c.start)+' ~ '+esc(c.end||''):'<span class="t-bad">미정</span>'}</dd><dt>교육생</dt><dd><span class="mono">${nOf(c,'trainees')}</span>${c.capacity?` / 정원 <span class="mono">${esc(c.capacity)}</span>`:''}명</dd><dt>보조교관</dt><dd class="mono">${nOf(c,'assistants')}명</dd></dl>
+    <div class="meter" style="width:100%"><span class="lbl">전체</span><span class="val">${p.p}%</span>${bar(p.p,true)}</div>
+    <div class="phase3" style="width:100%">${PHASES.map((ph,j)=>`<div><div class="muted">${ph} <span class="mono">${p.by[j][0]}/${p.by[j][1]}</span></div>${bar(pct(...p.by[j]))}</div>`).join('')}</div></button>`}).join('')||'<p class="muted">등록된 기수가 없습니다.</p>'}</div></section>
+  <div class="cols2">
+   <section class="card"><h3>전문교육기관 지정 기준 <small>충족 ${stdCount('충족')} · 보완 ${stdCount('보완')} · 확인 필요 ${stdCount('확인 필요')}</small></h3>
+    ${std.length?`<div style="display:flex;flex-direction:column;gap:10px">${std.map(r=>`<div class="meter"><span class="lbl">${esc(r.item||'(기준 미입력)')} ${pill(r.status)}</span><span class="val">${stdVal(r)}%</span>${bar(stdVal(r))}</div>`).join('')}</div>`:'<p class="muted">지정 기준이 없습니다.</p>'}
+    <div><button class="btn" data-act="go" data-route="standards">지정 기준 관리</button></div></section>
+   <section class="card"><h3>TF 진행 현황 <small>${tf.length}개 과제</small></h3>
+    <div class="tbl-wrap"><table><thead><tr><th>분야</th><th>과제</th><th>완료</th><th>지연·확인</th></tr></thead><tbody>${STREAMS.map(s=>{const x=tf.filter(r=>r.stream===s);return `<tr><td style="padding:8px">${s}</td><td class="mono" style="padding:8px">${x.length}</td><td class="mono" style="padding:8px">${x.filter(r=>DONE.has(r.status)).length}</td><td class="mono t-bad" style="padding:8px">${x.filter(r=>check(r,APP.tf.cols).alerts.length).length}</td></tr>`}).join('')}</tbody></table></div>
+    ${tf.filter(r=>!isEmpty(r.issue)&&!DONE.has(r.status)).slice(0,5).map(r=>`<div><b>${esc(r.title)}</b> <span class="muted">${esc(r.owner)}</span><div class="t-bad" style="font-size:13px">해결 필요: ${esc(r.issue)}</div></div>`).join('')}
+    <div><button class="btn" data-act="go" data-route="tf">TF 보드 열기</button></div></section>
+  </div>
+  <section class="card"><h3>누락·확인 필요 항목 <small>${alerts.length}건</small></h3>
+   ${alerts.length?`<div class="tbl-wrap"><table class="alerts"><thead><tr><th>위치</th><th>항목</th><th>사유</th></tr></thead><tbody>${alerts.slice(0,MAXA).map(a=>`<tr><td><button class="link" data-act="go" data-route="${a.route}" data-tab="${a.tab||''}">${esc(a.where)}</button></td><td>${esc(a.item)}</td><td class="t-bad">${esc(a.why)}</td></tr>`).join('')}</tbody></table></div>${alerts.length>MAXA?`<p class="muted">외 ${alerts.length-MAXA}건은 각 화면에서 ‘미완료·확인 필요만 보기’로 확인하세요.</p>`:''}`:'<p class="t-ok">누락되거나 확인이 필요한 항목이 없습니다.</p>'}
+  </section>`;
+}
+
+function courseView(id){
+  const c=store.courses[id],p=courseProg(c);
+  const tabs=[['overview','단계·역할'],['info','기본정보'],...Object.entries(LISTS).map(([k,v])=>[k,v.l]),['report','결과보고 초안']];
+  if(!tabs.some(t=>t[0]===tab))tab='overview';
+  const cnt=k=>{if(!LISTS[k])return '';const L=c[k]||[];const a=L.filter(r=>check(r,LISTS[k].cols).alerts.length).length;return `<span class="n${a?' alert':''}">${a?'!'+a:L.length}</span>`};
+  let body='';
+  if(tab==='overview'){
+    const L=c.checklist||[];
+    const owners=[...new Set(L.map(r=>r.owner||'(미지정)'))];
+    body=`<section class="card"><h3>교육 단계별 준비사항 <small>완료 ${p.p}%</small></h3><div class="phase-board">${PHASES.map((ph,j)=>{const x=L.filter(r=>r.phase===ph&&(!onlyOpen||check(r,LISTS.checklist.cols).open));
+      return `<div class="phase-col"><h4>${ph}<span class="mono muted">${p.by[j][0]}/${p.by[j][1]}</span></h4>${bar(pct(...p.by[j]))}<ul>${x.map(r=>`<li><span>${esc(r.task)}</span>${pill(r.status)}<span class="who">${esc(r.owner||'담당 미지정')}${r.due?' · 기한 <span class="mono">'+esc(r.due)+'</span>':''}</span></li>`).join('')||'<li class="muted">해당 항목 없음</li>'}</ul></div>`}).join('')}</div>
+      <div><button class="btn" data-act="tab" data-tab="checklist">체크리스트 열기</button></div></section>
+     <section class="card"><h3>역할분담</h3><div class="tbl-wrap"><table><thead><tr><th>담당·역할</th><th>전</th><th>중</th><th>후</th><th>완료</th><th>남은 일</th></tr></thead><tbody>${owners.map(o=>{const x=L.filter(r=>(r.owner||'(미지정)')===o);
+      return `<tr><td style="padding:8px;font-weight:700">${esc(o)}</td>${PHASES.map(ph=>`<td class="mono" style="padding:8px">${x.filter(r=>r.phase===ph).length}</td>`).join('')}<td class="mono" style="padding:8px">${x.filter(r=>DONE.has(r.status)).length}/${x.length}</td><td style="padding:8px;font-size:13px">${x.filter(r=>!DONE.has(r.status)).map(r=>esc(r.task)).join(', ')||'<span class="t-ok">없음</span>'}</td></tr>`}).join('')||'<tr><td colspan="6" class="empty">체크리스트가 비어 있습니다.</td></tr>'}</tbody></table></div></section>`;
+  }else if(tab==='info')body=`<section class="card"><h3>기본정보</h3>${form('c:'+id,c,COURSE_INFO)}</section>`;
+  else if(tab==='report')body=`<section class="card"><h3>결과보고 초안 <small>입력된 교육 데이터로 초안을 만들고 다듬습니다</small></h3>
+     <div class="row"><button class="btn primary" data-act="gen" data-admin data-id="${id}">데이터로 초안 생성</button><button class="btn" data-act="copyrep" data-id="${id}">전체 복사</button><span class="muted">생성하면 아래 내용을 덮어씁니다.</span></div>
+     ${form('r:'+id,c.report||{},REPORT,true)}<textarea id="copybox" hidden aria-label="복사할 보고서"></textarea></section>`;
+  else{
+    const extra=tab==='satisfaction'?(()=>{const s=(c.satisfaction||[]).filter(r=>!isEmpty(r.score));return s.length?`<p>전체 평균 <b class="mono">${(s.reduce((a,r)=>a+num(r.score),0)/s.length).toFixed(2)}</b>점 / 5점 (${s.length}개 항목)</p>`:''})():'';
+    body=`<section class="card"><h3>${LISTS[tab].l}</h3>${extra}${c[tab]===null?`<p class="locknote">${LISTS[tab].l} 명단(${nOf(c,tab)}명)은 개인정보라 암호화되어 있어 관리자만 볼 수 있습니다.</p>`:table('c:'+id+':'+tab)}</section>`;
+  }
+  const cl=ui.clone===id?`<div class="panel"><b>이 기수를 복제해 새 기수 만들기</b><div class="form"><label>새 기수 이름<input id="cloneName" value="${esc(nextName())}"></label></div>
+    <div class="checks">${CLONE_PARTS.map(([k,l])=>`<label><input type="checkbox" class="cpart" value="${k}" checked> ${l}</label>`).join('')}</div>
+    <label class="checks"><input type="checkbox" id="cloneReset" checked> 상태는 처음 단계로, 날짜는 비우기</label>
+    <p class="muted" style="margin:0">교육생·보조교관·만족도·개선사항은 복제하지 않습니다.</p>
+    <div class="row"><button class="btn primary" data-act="doclone" data-admin data-id="${id}">복제</button><button class="btn" data-act="clone" data-id="">취소</button></div></div>`:'';
+  return `<div class="pagehead"><div><h2>${esc(c.name)} ${esc(c.title||'')}</h2><p class="mono">${c.start?esc(c.start)+' ~ '+esc(c.end||''):'기간 미정'} · ${esc(c.place||'장소 미정')} · 준비 ${p.p}%</p></div>
+   <div class="row"><button class="btn" data-act="xlsx" data-id="${id}" data-admin>이 기수 엑셀로</button><button class="btn" data-act="clone" data-id="${id}" data-admin>기수 복제</button><button class="btn danger" data-act="delcourse" data-admin data-id="${id}">기수 삭제</button></div></div>
+   ${cl}<div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" data-act="tab" data-tab="${k}">${l}${cnt(k)}</button>`).join('')}</div>${body}`;
+}
+function nextName(){const ns=courseIds().map(i=>parseInt(store.courses[i].name)).filter(n=>n>0);return (ns.length?Math.max(...ns)+1:1)+'기'}
+
+function standardsView(){
+  const L=appList('standards'),avg=L.length?Math.round(L.reduce((s,r)=>s+stdVal(r),0)/L.length):0;
+  const areas=[...new Set(L.map(r=>r.area||'(구분 없음)'))];
+  return `<div class="pagehead"><div><h2>드론 전문교육기관 지정 기준</h2><p>기준마다 충족·보완·확인 필요 상태와 진행률을 입력합니다. ‘충족’은 100%로 계산합니다.</p></div></div>
+  <section class="card"><h3>영역별 진행률 <small>평균 ${avg}%</small></h3><div class="kpis">${areas.map(a=>{const x=L.filter(r=>(r.area||'(구분 없음)')===a),v=Math.round(x.reduce((s,r)=>s+stdVal(r),0)/x.length);
+    return `<div class="meter"><span class="lbl">${esc(a)}</span><span class="val">${v}%</span>${bar(v)}<span style="font-size:12px">${x.map(r=>pill(r.status)).join(' ')}</span></div>`}).join('')}</div></section>
+  <section class="card"><h3>기준별 관리</h3>${table('a:standards')}</section>`;
+}
+function sitesView(){
+  const S=appList('sites'),Q=appList('quotes'),cols=APP.sites.cols.filter(c=>c.k!=='name');
+  const sum=Q.reduce((s,r)=>s+num(r.qty)*num(r.unit),0),bud=S.reduce((s,r)=>s+num(r.budget),0);
+  const shown=S.filter(r=>!onlyOpen||check(r,APP.sites.cols).open);
+  return `<div class="pagehead"><div><h2>시설·부지·견적</h2><p>본교·제2캠퍼스 활용안과 후보 부지를 같은 기준으로 비교합니다.</p></div>
+   <div class="row"><span class="pill none">부지 예산 합계 <span class="mono">${bud.toLocaleString('ko-KR')}</span>천원</span><span class="pill none">견적 합계 <span class="mono">${sum.toLocaleString('ko-KR')}</span>천원</span></div></div>
+  <section class="card"><h3>비교표</h3>${shown.length?`<div class="tbl-wrap"><table><thead><tr><th></th>${shown.map(r=>`<th>${esc(r.name||'(명칭 없음)')}</th>`).join('')}</tr></thead><tbody>${cols.map(c=>`<tr><th>${esc(c.l)}</th>${shown.map(r=>`<td style="padding:8px;white-space:pre-wrap;min-width:180px">${c.st?pill(r[c.k]):c.t==='n'&&!isEmpty(r[c.k])?`<span class="mono">${num(r[c.k]).toLocaleString('ko-KR')}</span>`:esc(r[c.k])||'<span class="t-bad">미입력</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<p class="muted">비교할 시설·부지가 없습니다.</p>'}</section>
+  <section class="card"><h3>시설·부지 입력</h3>${table('a:sites')}</section>
+  <section class="card"><h3>기자재 견적</h3>${table('a:quotes')}</section>`;
+}
+function tfView(){
+  const L=appList('tf'),cols=APP.tf.cols;
+  const lanes=[...STREAMS,...(L.some(r=>!STREAMS.includes(r.stream))?['미분류']:[])];
+  return `<div class="pagehead"><div><h2>지정 준비 TF 보드</h2><p>카드를 누르면 담당자·완료사항·지연요인·해결 필요 문제·다음 조치를 입력합니다.</p></div></div>
+  <div class="board">${lanes.map(s=>{const x=L.map((r,i)=>[r,i]).filter(([r])=>(s==='미분류'?!STREAMS.includes(r.stream):r.stream===s)&&(!onlyOpen||check(r,cols).open));
+   return `<div class="lane"><header><span>${s}</span><span class="mono muted">${x.length}</span></header>${x.map(([r,i])=>{const a=check(r,cols).alerts;
+     return `<button class="tcard${a.length?' alert':''}" data-act="tfedit" data-i="${i}"><span class="row" style="justify-content:space-between;width:100%"><span class="t">${esc(r.title||'(항목명 없음)')}</span>${pill(r.status)}</span>
+     <span class="f muted">${esc(r.owner||'담당자 미지정')}${r.due?' · <span class="mono">'+esc(r.due)+'</span>':''}</span>
+     ${[['done','완료'],['delay','지연'],['issue','문제'],['next','다음']].filter(([k])=>!isEmpty(r[k])).map(([k,l])=>`<span class="f${k==='issue'||k==='delay'?' t-bad':''}"><b>${l}</b>${esc(r[k])}</span>`).join('')}
+     ${a.length?`<span class="f t-bad">${esc(a.join(', '))}</span>`:''}</button>`}).join('')}
+     ${s==='미분류'?'':`<button class="btn sm" data-act="tfadd" data-admin data-stream="${s}">+ 과제 추가</button>`}</div>`}).join('')}</div>`;
+}
+function openTF(i){
+  const r=appList('tf')[i],f=$('#dlgform');
+  f.innerHTML=`<h3>${esc(r.title||'새 과제')}</h3><div class="form">${APP.tf.cols.map(c=>`<label class="${c.t==='a'?'wide':''}">${esc(c.l)}${c.req?'<span class="req">*</span>':''}${cell(r,c,`data-i="${i}" data-k="${c.k}"`)}</label>`).join('')}</div>
+   <div class="row" style="justify-content:space-between"><button type="button" class="btn danger" data-act="del" data-path="a:tf" data-admin data-i="${i}">과제 삭제</button><button class="btn primary" value="close">닫기</button></div>`;
+  $('#dlg').showModal();
+}
+$('#dlg').addEventListener('close',()=>{pending=false;render()});
+
+// ---------- 결과보고 ----------
+function genReport(c){
+  const T=c.trainees||[],S=(c.satisfaction||[]).filter(r=>!isEmpty(r.score)),I=c.improvements||[],L=c.checklist||[],E=c.equipment||[];
+  const avg=S.length?(S.reduce((a,r)=>a+num(r.score),0)/S.length).toFixed(2):null;
+  const kinds={};(c.schedule||[]).forEach(r=>kinds[r.kind||'기타']=(kinds[r.kind||'기타']||0)+1);
+  const p=courseProg(c);
+  return{
+    overview:`○ 과정명: ${c.title||''} (${c.name})\n○ 기간: ${c.start||'미정'} ~ ${c.end||'미정'}\n○ 장소: ${c.place||'미정'}\n○ 대상: 교육생 ${T.length}명${c.capacity?` (정원 ${c.capacity}명)`:''}\n○ 운영 인력: 과정 책임자 ${c.manager||'미정'}, 보조교관 ${(c.assistants||[]).length}명`,
+    progress:PHASES.map((ph,j)=>`○ ${ph}: 준비사항 ${p.by[j][1]}건 중 ${p.by[j][0]}건 완료`).join('\n')+`\n○ 교육 일정: 총 ${(c.schedule||[]).length}개 교시`+(Object.keys(kinds).length?` (${Object.entries(kinds).map(([k,v])=>k+' '+v).join(', ')})`:''),
+    result:`○ 수료 ${T.filter(r=>r.status==='수료').length}명, 미수료 ${T.filter(r=>r.status==='미수료').length}명\n○ 만족도: ${avg?`평균 ${avg}점 / 5점 (${S.length}개 항목)`:'조사 결과 미입력'}\n○ 장비: ${E.length}종 운용, 이상 ${E.filter(r=>r.status==='이상').length}건\n○ 비행코스: ${(c.flights||[]).length}개 운영, 안전통제 항목 ${(c.safety||[]).length}건`,
+    good:S.filter(r=>num(r.score)>=4.5).map(r=>`○ ${r.item}: ${r.score}점${r.comment?` — ${r.comment}`:''}`).join('\n')||'○ (만족도 4.5점 이상 항목 없음 — 직접 작성)',
+    issue:I.map(r=>`○ ${r.issue}${r.action?`\n  → ${r.action}`:''} (${r.status||'상태 미입력'})`).join('\n')||'○ (등록된 개선사항 없음)',
+    plan:[...I.filter(r=>r.status!=='반영완료').map(r=>`○ 다음 기수 반영: ${String(r.issue).split('\n')[0]}${r.apply?` (${r.apply})`:''}`),...L.filter(r=>r.phase==='교육 후'&&!DONE.has(r.status)).map(r=>`○ 잔여 조치: ${r.task} (${r.owner||'담당 미지정'})`)].join('\n')||'○ (잔여 조치 없음)',
+  };
+}
+
+// ---------- 이벤트 ----------
+function onEdit(e){
+  const el=e.target,k=el.dataset&&el.dataset.k;if(!k)return;
+  let obj,cols,sv;
+  if(el.dataset.f)({obj,cols,save:sv}=resolveObj(el.dataset.f));
+  else{const t=el.closest('[data-path]');if(!t)return;const R=resolveList(t.dataset.path);obj=R.list[+el.dataset.i];cols=R.cols;sv=R.save;if(!obj)return}
+  const c=cols.find(x=>x.k===k);let v=el.value;if(c.t==='n')v=v===''?'':Number(v);
+  if(obj[k]===v)return;obj[k]=v;sv();
+  el.classList.toggle('miss',!!c.req&&isEmpty(v));
+  if(c.st)el.className=el.className.replace(/t-\w+/,'t-'+tone(v));
+  const tr=el.closest('tr');
+  if(tr&&!el.dataset.f){const ck=check(obj,cols);tr.className=ck.alerts.length?'alert':ck.open?'open':'';
+    tr.querySelectorAll('output[data-calc]').forEach(o=>{o.textContent=cols.find(x=>x.k===o.dataset.calc).fn(obj).toLocaleString('ko-KR')})}
+  if(e.type==='change')$('#nav').innerHTML=navHTML();
+}
+document.addEventListener('input',onEdit);document.addEventListener('change',onEdit);
+$('#onlyOpen').addEventListener('change',e=>{onlyOpen=e.target.checked;try{localStorage.setItem(LS+'-f',onlyOpen?'1':'')}catch{};render()});
+try{onlyOpen=!!localStorage.getItem(LS+'-f');$('#onlyOpen').checked=onlyOpen}catch{}
+
+function armed(b,msg='한 번 더 누르면 삭제'){
+  if(b.dataset.armed)return true;
+  const t=b.textContent;b.dataset.armed='1';b.textContent=msg;
+  setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent=t}},3000);return false;
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const d=b.dataset;
+  switch(d.act){
+    case 'go':if(d.tab)tab=d.tab;else if(d.route.startsWith('c-'))tab='overview';location.hash=d.route;if(('#'+d.route)===location.hash)render();break;
+    case 'tab':tab=d.tab;render();break;
+    case 'add':{const R=resolveList(d.path);const extra=d.path.includes(':checklist')?{phase:'교육 전'}:{};R.list.push(newRow(R.cols,extra));R.save();render();
+      const rows=document.querySelectorAll(`table[data-path="${d.path}"] tbody tr`);const last=rows[rows.length-1];last&&last.querySelector('input,textarea,select')?.focus();break}
+    case 'del':{if(!armed(b))return;const R=resolveList(d.path);R.list.splice(+d.i,1);R.save();if($('#dlg').open)$('#dlg').close();else render();break}
+    case 'newcourse':{const id=uid();store.courses[id]=newCourse(nextName());save('courses',id);tab='info';location.hash='c-'+id;break}
+    case 'delcourse':{if(!armed(b,'한 번 더 누르면 기수 전체 삭제'))return;delete store.courses[d.id];save('courses',d.id);location.hash='dashboard';render();break}
+    case 'clone':ui.clone=d.id;render();break;
+    case 'doclone':{
+      const src=store.courses[d.id],parts=[...document.querySelectorAll('.cpart:checked')].map(x=>x.value),reset=$('#cloneReset').checked;
+      const n=newCourse($('#cloneName').value.trim()||nextName());
+      Object.assign(n,{title:src.title,place:src.place,capacity:src.capacity,manager:src.manager,checklist:[]});
+      for(const k of parts){
+        if(k==='report'){n.report=copy(src.report||{});continue}
+        n[k]=copy(src[k]||[]).map(r=>{r.id=uid();if(reset)for(const c of LISTS[k].cols){if(c.st)r[c.k]=c.opts[0];if(c.t==='d')r[c.k]=''}return r});
+      }
+      const id=uid();store.courses[id]=n;save('courses',id);ui.clone=null;tab='overview';location.hash='c-'+id;break}
+    case 'gen':{const c=store.courses[d.id];const has=REPORT.some(f=>!isEmpty((c.report||{})[f.k]));if(has&&!armed(b,'덮어쓰려면 한 번 더'))return;c.report=genReport(c);save('courses',d.id);render();break}
+    case 'copyrep':{const c=store.courses[d.id],r=c.report||{};
+      const t=`${c.name} ${c.title||''} 결과보고(초안)\n\n`+REPORT.map(f=>f.l+'\n'+(r[f.k]||'')).join('\n\n');
+      try{await navigator.clipboard.writeText(t);b.textContent='복사됨';setTimeout(()=>b.textContent='전체 복사',2000)}
+      catch{const box=$('#copybox');box.hidden=false;box.value=t;box.focus();box.select();b.textContent='아래 상자에서 복사하세요'}break}
+    case 'tfadd':{const L=appList('tf');L.push(newRow(APP.tf.cols,{stream:d.stream}));save('app','tf');openTF(L.length-1);break}
+    case 'tfedit':openTF(+d.i);break;
+    case 'xlsx':exportXlsx(b,d.id);break;
+    case 'save':saveNow();break;
+    case 'save-mine':saveNow('mine');break;
+    case 'save-theirs':saveNow('theirs');break;
+    case 'settoken':{const v=($('#tkIn')||{}).value;if(v&&v.trim()){TSStore.setToken(v.trim());saveNow()}break}
+    case 'drop-draft':{if(!armed(b,'한 번 더 누르면 변경을 버립니다'))return;lsset(LSD,null);location.reload();break}
+    case 'seed':{
+      ['1기','2기','3기'].forEach(nm=>{const id=uid();store.courses[id]=newCourse(nm);save('courses',id)});
+      store.app.standards={items:STD_TEMPLATE.map(([area,item])=>newRow(APP.standards.cols,{area,item,progress:0}))};
+      store.app.standards.items[0].required='80m×35m 이상 실기교육장';
+      store.app.sites={items:[newRow(APP.sites.cols,{kind:'본교',name:'본교'}),newRow(APP.sites.cols,{kind:'제2캠퍼스',name:'제2캠퍼스'})]};
+      store.app.quotes={items:[]};store.app.tf={items:[]};
+      ['standards','sites','quotes','tf'].forEach(k=>save('app',k));render();break}
+  }
+});
+addEventListener('hashchange',()=>{ui.clone=null;render()});
+boot();
+</script>
+</body>
+</html>
