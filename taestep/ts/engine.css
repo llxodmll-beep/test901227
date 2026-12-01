@@ -422,3 +422,14 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 @keyframes c-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes c-pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
 .ts-live .ts-slide.is-active .dpv-box [data-step].on { animation: a-fade .5s ease both; }
+
+/* 금속 질감 글자(text 의 metal) · 사진 위를 지나가는 빛(image 의 shine) — 발표 화면에서만 움직인다 */
+.ts-el .tx.metal .tx-in, .ts-el .tx.metal .tx-in * { -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; background-size: 240% 100%; background-position: 0% 50%; }
+.ts-el .tx.metal-gold .tx-in, .ts-el .tx.metal-gold .tx-in * { background-image: linear-gradient(100deg, #a77d36 0%, #e9c77c 18%, #fff1c4 30%, #d4a650 44%, #f7dd96 56%, #fff6d6 64%, #c8953f 78%, #f2d58c 90%, #a77d36 100%); }
+.ts-el .tx.metal-silver .tx-in, .ts-el .tx.metal-silver .tx-in * { background-image: linear-gradient(100deg, #8d96a3 0%, #e8edf3 22%, #ffffff 34%, #aeb7c4 48%, #f2f5f9 62%, #9aa3b0 80%, #dfe5ec 100%); }
+.ts-el .tx.metal { filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .45)); }
+.ts-live .ts-slide.is-active .ts-el .tx.metal .tx-in, .ts-live .ts-slide.is-active .ts-el .tx.metal .tx-in * { animation: ts-metal 9s ease-in-out infinite; }
+@keyframes ts-metal { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.ts-shine { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgba(255, 250, 230, .0) 42%, rgba(255, 250, 230, .38) 50%, rgba(255, 250, 230, 0) 58%, transparent 62%); background-size: 260% 100%; background-position: 130% 0; mix-blend-mode: screen; }
+.ts-live .ts-slide.is-active .ts-shine { animation: ts-shine 11s ease-in-out 2.5s infinite; }
+@keyframes ts-shine { 0% { background-position: 130% 0; } 22%, 100% { background-position: -30% 0; } }

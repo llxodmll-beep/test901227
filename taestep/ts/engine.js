@@ -236,14 +236,15 @@ const TS = (() => {
     }
     return `<svg class="ts-chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" height="100%">${g}</svg>`;
   }
+  const METALS = { gold: '금색 금속', silver: '은색 금속' }; /* 글상자 metal: 금속 질감 글자(발표 화면에서 빛이 천천히 흐름) */
   function elInner(e) {
     if (e.type === 'text') {
-      const st = `font-size:${+e.fs || 32}px;color:${col(e.color || 'fg')};text-align:${E(e.align || 'left')};line-height:${+e.lh || 1.4};font-weight:${+e.weight || 400};${e.font === 'mono' ? 'font-family:var(--mono);' : ''}${e.ls ? `letter-spacing:${+e.ls}em;` : ''}${e.outline ? `-webkit-text-stroke:3px ${col(e.color || 'accent')};color:transparent;` : ''}justify-content:${{ middle: 'center', bottom: 'flex-end' }[e.valign] || 'flex-start'};${e.fill ? `background:${col(e.fill)};padding:${+e.pad || 0}px;border-radius:${+e.radius || 0}px;` : ''}`;
-      return `<div class="tx" style="${st}"><div class="tx-in">${clean(e.html)}</div></div>`;
+      const st = `font-size:${+e.fs || 32}px;color:${col(e.color || 'fg')};text-align:${E(e.align || 'left')};line-height:${+e.lh || 1.4};font-weight:${+e.weight || 400};${e.font === 'mono' ? 'font-family:var(--mono);' : e.font === 'serif' ? "font-family:'Noto Serif KR','Nanum Myeongjo',serif;" : ''}${e.ls ? `letter-spacing:${+e.ls}em;` : ''}${e.outline ? `-webkit-text-stroke:3px ${col(e.color || 'accent')};color:transparent;` : ''}justify-content:${{ middle: 'center', bottom: 'flex-end' }[e.valign] || 'flex-start'};${e.fill ? `background:${col(e.fill)};padding:${+e.pad || 0}px;border-radius:${+e.radius || 0}px;` : ''}`;
+      return `<div class="tx${METALS[e.metal] ? ' metal metal-' + e.metal : ''}" style="${st}"><div class="tx-in">${clean(e.html)}</div></div>`;
     }
     if (e.type === 'image') {
       const m = e.mask || 'none'; const r = m === 'round' ? `border-radius:${e.radius == null ? 24 : +e.radius}px;` : MASK_CSS[m] || '';
-      return `<div class="ts-imgbox${e.fit === 'contain' || e.fit === 'fill' ? ' fit' : ''}" style="${r}">${e.src ? imgInner(e) : '<span class="ts-ph">그림을 넣으세요</span>'}${e.stroke && +e.sw && !/clip-path/.test(r) ? `<i style="position:absolute;inset:0;border:${+e.sw}px solid ${col(e.stroke)};border-radius:inherit;pointer-events:none"></i>` : ''}</div>`;
+      return `<div class="ts-imgbox${e.fit === 'contain' || e.fit === 'fill' ? ' fit' : ''}" style="${r}">${e.src ? imgInner(e) : '<span class="ts-ph">그림을 넣으세요</span>'}${e.shine ? '<i class="ts-shine"></i>' : ''}${e.stroke && +e.sw && !/clip-path/.test(r) ? `<i style="position:absolute;inset:0;border:${+e.sw}px solid ${col(e.stroke)};border-radius:inherit;pointer-events:none"></i>` : ''}</div>`;
     }
     if (e.type === 'shape') {
       const sh = SHAPES[e.shape] ? e.shape : 'rect';
