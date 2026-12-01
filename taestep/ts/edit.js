@@ -52,9 +52,22 @@ const TSEdit = (() => {
   }
 
   /* ---------- 마우스 ---------- */
-  let tap = { t: 0, x: 0, y: 0 };
+  /* 영상 · 웹을 편집 화면에서 그 자리에 틀어 본다 — 화면에만 얹고 교안은 바꾸지 않는다 */
+  function stopPlay() { if (!host) return false; const on = host.querySelectorAll('.ts-el.is-playing'); on.forEach(d => { d.classList.remove('is-playing'); d.querySelectorAll('.ts-embed > video, .ts-embed > iframe, .ts-embed > .ts-embed-wait').forEach(x => { try { if (x.pause) x.pause(); } catch (e) { } x.remove(); }); const ph = d.querySelector('.ts-embed-ph'); if (ph) ph.hidden = false; }); return on.length > 0; }
+  function playEmbed(id) {
+    const e = byId(id), d = dom(id), box = d && d.querySelector('.ts-embed'); if (!e || e.type !== 'embed' || !box) return false;
+    stopPlay(); const pl = TS.embedPlayer(e, true); if (!pl) return false; if (pl.tagName === 'VIDEO') pl.controls = true;
+    box.appendChild(pl); const ph = box.querySelector('.ts-embed-ph'); if (ph) ph.hidden = true; d.classList.add('is-playing'); if (!sel.includes(id)) select([id]); return true;
+  }
+  let tap = { t: 0, x: 0, y: 0 }, dn = { x: 0, y: 0 };
+  function click(ev) { // ▶ 를 (끌지 않고) 누르면 재생
+    const b = ev.target.closest && ev.target.closest('.ts-embed-ph b'); if (!b || tool || editing() || Math.hypot(ev.clientX - dn.x, ev.clientY - dn.y) > 6) return;
+    const t = b.closest('.ts-el'); if (t && !t.classList.contains('is-playing')) playEmbed(t.dataset.el);
+  }
   function down(ev) {
     if (ev.button !== 0 || editing()) return;
+    if (ev.target.closest('.ts-el.is-playing')) return; // 재생 중인 영상의 조작 단추는 그대로 쓴다
+    stopPlay(); dn = { x: ev.clientX, y: ev.clientY };
     if (ev.pointerType === 'touch' || ev.pointerType === 'pen') { const now = Date.now(); if (now - tap.t < 380 && Math.hypot(ev.clientX - tap.x, ev.clientY - tap.y) < 28) { tap.t = 0; ev.preventDefault(); return dbl(ev); } tap = { t: now, x: ev.clientX, y: ev.clientY }; } // 터치는 두 번 톡 = 더블클릭
     const p0 = pt(ev);
     if (tool) { ev.preventDefault(); return drawNew(ev, p0); }
@@ -139,6 +152,7 @@ const TSEdit = (() => {
       const td = ev.target.closest('td[data-c]'); if (e.type === 'table' && td) return editCell(e, td);
       if (e.type === 'text' || e.type === 'shape') return editText(e.id);
       if (e.type === 'dpv') return editRaw(e.id, ev.target);
+      if (e.type === 'embed') { if (!t.classList.contains('is-playing')) playEmbed(e.id); return; }
       if (e.type === 'image') { if (!e.src) return api.pickImage(src => { e.src = src; api.commit(true); }); select([e.id]); mode = 'crop'; draw(); return; }
       return;
     }
@@ -236,7 +250,7 @@ const TSEdit = (() => {
   /* ---------- 단축키 (PowerPoint 배치) — 처리했으면 true ---------- */
   function key(e) {
     if (editing()) return false; const c = e.ctrlKey || e.metaKey, k = e.key, has = sel.length > 0;
-    if (k === 'Escape') { if (tool) { setTool(null); return true; } if (mode === 'crop') { mode = null; draw(); return true; } if (has) { select([]); return true; } return false; }
+    if (k === 'Escape') { if (stopPlay()) return true; if (tool) { setTool(null); return true; } if (mode === 'crop') { mode = null; draw(); return true; } if (has) { select([]); return true; } return false; }
     if (c && k.toLowerCase() === 'a') { OPS.all(); return true; }
     if (c && e.shiftKey && k.toLowerCase() === 'c' && has) { OPS.fmtCopy(); return true; }
     if (c && e.shiftKey && k.toLowerCase() === 'v' && has) { OPS.fmtPaste(); return true; }
@@ -259,9 +273,9 @@ const TSEdit = (() => {
 
   function init(h, a) {
     host = h; api = a; ov = document.createElement('div'); ov.className = 'ed-ov'; host.appendChild(ov);
-    host.addEventListener('pointerdown', down); host.addEventListener('dblclick', dbl); host.addEventListener('wheel', wheel, { passive: false }); host._onResize = () => draw();
+    host.addEventListener('pointerdown', down); host.addEventListener('dblclick', dbl); host.addEventListener('click', click); host.addEventListener('wheel', wheel, { passive: false }); host._onResize = () => draw();
   }
-  return { dpvText, editRaw, init, refresh, select, picked, setTool, tool: () => tool, add, fmt, setProp, OPS, align, distribute, same, key, editing, editText, byId, els,
+  return { dpvText, editRaw, init, refresh, select, picked, setTool, tool: () => tool, add, fmt, setProp, OPS, align, distribute, same, key, editing, editText, byId, els, playEmbed, stopPlay,
     crop(on) { mode = on ? 'crop' : null; draw(); }, cropping: () => mode === 'crop',
     get grid() { return grid; }, set grid(v) { grid = v; draw(); }, get snap() { return snapOn; }, set snap(v) { snapOn = v; } };
 })();
