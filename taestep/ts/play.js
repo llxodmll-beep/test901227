@@ -103,7 +103,10 @@
     const fade = (to, sec, done) => { clearInterval(fadeT); const from = music.volume, t0 = performance.now(); fadeT = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / (sec * 1000)); music.volume = Math.max(0, Math.min(1, from + (to - from) * k)); if (k >= 1) { clearInterval(fadeT); if (done) done(); } }, 50); };
     const go = () => { if (music.paused && !musicOff) music.play().then(() => fade(VOL, 3)).catch(() => { }); };
     go(); ['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, go, true));
-    addEventListener('keydown', e => { if ((e.key === 'm' || e.key === 'M') && !e.ctrlKey && !e.metaKey) { musicOff = !musicOff; if (musicOff) fade(0, 1.5, () => music.pause()); else music.play().then(() => fade(VOL, 2)).catch(() => { }); } });
+    let vol = VOL; const tip = document.createElement('div'); tip.style.cssText = 'position:fixed;left:50%;bottom:6%;transform:translateX(-50%);padding:10px 22px;border-radius:999px;background:rgba(10,20,40,.78);color:#fff;font:600 18px Pretendard,sans-serif;z-index:99;opacity:0;transition:opacity .4s;pointer-events:none'; document.body.appendChild(tip); let tipT = 0;
+    const say = t => { tip.textContent = t; tip.style.opacity = 1; clearTimeout(tipT); tipT = setTimeout(() => { tip.style.opacity = 0; }, 1400); };
+    addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || musicOff) return; const k = e.key; if (k === '-' || k === '_' || k === '+' || k === '=') { vol = Math.max(0.05, Math.min(1, vol + (k === '-' || k === '_' ? -0.1 : 0.1))); fade(vol, 0.6); say('음악 ' + Math.round(vol * 100) + '%'); } });
+    addEventListener('keydown', e => { if ((e.key === 'm' || e.key === 'M') && !e.ctrlKey && !e.metaKey) { musicOff = !musicOff; if (musicOff) { fade(0, 1.5, () => music.pause()); say('음악 끄는 중'); } else { music.play().then(() => fade(vol, 2)).catch(() => { }); say('음악 켜기'); } } });
   }
   function armAuto(n, el) {
     clearTimeout(autoT); const a = S[n].auto; if (!a || stage.classList.contains('no-motion')) return;
