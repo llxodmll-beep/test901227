@@ -549,3 +549,9 @@ body.studio .hm-mode.is-gst button.on { background: #EAF1FF; color: #010427; } b
 body.studio .sheet, body.studio .menu { background: #0C1646; border: 1px solid rgba(150, 190, 255, .2); color: var(--a-fg); }
 body.studio .toast { background: #0C1646; border: 1px solid rgba(95, 212, 255, .4); } body.studio .toast.bad { background: #3D1422; border-color: rgba(255, 138, 128, .6); }
 body.studio select option { background: #0C1646; color: #EAF1FF; }
+/* 메인 화면: DRONE MASTER 카드는 관리자에게만(게스트 · 확인 전에는 감춘다), 오른쪽 위 모드 스위치 */
+html:not(.is-admin) .gate-card.drone { display: none; }
+.gate-sw { position: absolute; z-index: 2; right: max(24px, env(safe-area-inset-right)); top: max(22px, env(safe-area-inset-top)); background: rgba(1, 4, 39, .5); border-color: rgba(150, 190, 255, .26); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); animation: gateUp .8s .9s cubic-bezier(.2, .7, .2, 1) both; }
+.gate-sw button { color: #9FB1D3; } .gate-sw button:hover { color: #fff; } .gate-sw.is-gst button.on { background: rgba(234, 241, 255, .92); color: #010427; } .gate-sw.is-adm button.on { background: #FF8A3D; color: #1B0E02; }
+@media (max-aspect-ratio: 13/10), (max-width: 760px) { .gate-sw { top: max(14px, env(safe-area-inset-top)); left: 16px; right: auto; } .gate-sw button { height: 26px; padding: 0 10px; font-size: 12px; } .gate-sw button .hi { display: none; } }
+@media (prefers-reduced-motion: reduce) { .gate-sw { animation: none; } }
