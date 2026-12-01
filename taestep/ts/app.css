@@ -392,16 +392,54 @@ body.home .acc-note.mode.gst { border-left: 4px solid #98A2B3; }
 }
 
 /* 첫 화면 갈림길 (슬라이드 교안 · DRONE MASTER) */
-.gate { min-height: 100%; display: grid; place-items: center; padding: 40px max(18px, env(safe-area-inset-right)) 40px max(18px, env(safe-area-inset-left)); }
-.gate-in { width: min(760px, 100%); display: flex; flex-direction: column; gap: 18px; }
-.gate-brand { display: flex; align-items: center; gap: 12px; font-size: 22px; letter-spacing: .08em; }
-.gate-brand img { width: 40px; height: 40px; border-radius: 10px; }
-.gate-lead { margin: 0; color: var(--a-muted); font-size: 17px; }
-.gate-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
-.gate-card { display: flex; flex-direction: column; gap: 8px; padding: 28px 24px; border-radius: 16px; border: 1px solid var(--a-line); background: var(--a-panel); box-shadow: var(--a-shadow); transition: border-color .15s, transform .15s; }
-.gate-card:hover { border-color: var(--a-accent-line); transform: translateY(-2px); }
-.gate-card b { font-size: 21px; letter-spacing: .01em; }
-.gate-ic { width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center; background: var(--a-accent-soft); color: var(--a-accent); }
-.gate-ic .hi { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.gate-card.drone .gate-ic { background: #0b0b0b; color: #f91a1b; }
-@media (prefers-reduced-motion: reduce) { .gate-card { transition: none; } .gate-card:hover { transform: none; } }
+/* ---------- 메인 화면(갈림길) — 어두운 바탕 + 오른쪽 그림. 이 한 장만 어둡다 ---------- */
+html.at-gate, html.at-gate body.home { background: #010427; height: 100%; overflow: hidden; }
+.gate { --g-base: #010427; --g-cy: #5FD4FF; --g-or: #FF8A3D; position: fixed; inset: 0; z-index: 5; overflow: hidden auto; display: flex; flex-direction: column; justify-content: center; color: #EAF1FF; background: var(--g-base); padding: 48px max(24px, env(safe-area-inset-right)) 72px max(24px, env(safe-area-inset-left)); transition: opacity .22s ease, transform .22s ease; }
+.gate[hidden] { display: none; } .gate.leaving { opacity: 0; transform: scale(1.012); }
+.gate-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+/* 그림은 화면 높이에 맞춰 오른쪽에 붙인다. 그림 왼쪽의 남색이 바탕색과 같아 어느 비율에서도 경계가 없다 */
+.gate-art { position: absolute; right: 0; top: 0; height: 100%; aspect-ratio: 3 / 2; background: url('art/gate-hero.jpg') right center / 100% 100% no-repeat; transform-origin: 78% 46%; animation: gateArt 1.5s cubic-bezier(.2, .7, .2, 1) both, gateDrift 26s ease-in-out 1.5s infinite alternate; }
+.gate-veil { position: absolute; inset: 0; background: linear-gradient(90deg, var(--g-base) 0%, var(--g-base) 26%, rgba(1, 4, 39, .82) 40%, rgba(1, 4, 39, 0) 60%), linear-gradient(0deg, rgba(1, 4, 39, .78) 0%, rgba(1, 4, 39, 0) 22%), radial-gradient(60% 55% at 16% 46%, rgba(46, 108, 214, .20), rgba(46, 108, 214, 0) 70%); }
+.gate-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(120, 170, 255, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(120, 170, 255, .07) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(52% 62% at 20% 48%, #000 0%, transparent 78%); mask-image: radial-gradient(52% 62% at 20% 48%, #000 0%, transparent 78%); }
+.gate-art .gl { position: absolute; width: 1.5%; aspect-ratio: 1; margin: -.75% 0 0 -.75%; border-radius: 50%; mix-blend-mode: screen; animation: gateBlink 2.6s ease-in-out infinite; } .gate-art .gl.r { background: radial-gradient(closest-side, rgba(255, 120, 100, .95), rgba(255, 70, 60, .35) 45%, rgba(255, 70, 60, 0)); } .gate-art .gl.g { background: radial-gradient(closest-side, rgba(120, 255, 240, .95), rgba(0, 200, 210, .35) 45%, rgba(0, 200, 210, 0)); animation-delay: -1.3s; }
+.gate-art .gl:nth-child(3n) { animation-duration: 3.4s; } .gate-art .gl:nth-child(4n) { animation-delay: -.6s; }
+.gate-art .gate-glow { position: absolute; left: 60%; top: 40%; width: 22%; height: 22%; border-radius: 50%; background: radial-gradient(closest-side, rgba(95, 212, 255, .22), rgba(95, 212, 255, 0)); animation: gateBreath 5.5s ease-in-out infinite; mix-blend-mode: screen; }
+.gate-in { position: relative; width: min(640px, 44vw); margin-left: clamp(8px, 6.5vw, 132px); display: flex; flex-direction: column; gap: 0; }
+.gate-in > * { animation: gateUp .8s cubic-bezier(.2, .7, .2, 1) both; } .gate-brand { animation-delay: .25s; } .gate-title { animation-delay: .38s; } .gate-lead { animation-delay: .52s; } .gate-cards { animation-delay: .62s; }
+.gate-brand { display: flex; align-items: center; gap: 12px; font-size: 17px; letter-spacing: .26em; color: #C9D8F5; } .gate-brand b { font-weight: 700; }
+.gate-brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 0 1px rgba(140, 190, 255, .28), 0 6px 22px rgba(20, 80, 200, .45); }
+.gate-title { margin: 26px 0 0; font-size: clamp(34px, 3.7vw, 64px); line-height: 1.16; font-weight: 800; letter-spacing: -.02em; color: #fff; word-break: keep-all; text-wrap: balance; }
+.gate-title span { display: block; font-size: .46em; font-weight: 700; letter-spacing: .14em; margin-bottom: .5em; background: linear-gradient(90deg, var(--g-cy), #9DB8FF 55%, var(--g-or)); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; }
+.gate-lead { margin: 44px 0 14px; color: #8FA3C8; font-size: 14.5px; letter-spacing: .02em; display: flex; align-items: center; gap: 12px; } .gate-lead::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(140, 190, 255, .32), rgba(140, 190, 255, 0)); }
+.gate-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.gate-card { --c: var(--g-cy); position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 186px; padding: 24px 24px 22px; border-radius: 18px; color: #EAF1FF; text-decoration: none; background: linear-gradient(160deg, rgba(255, 255, 255, .085), rgba(255, 255, 255, .025)); border: 1px solid rgba(150, 190, 255, .2); box-shadow: 0 18px 44px rgba(0, 0, 10, .45), inset 0 1px 0 rgba(255, 255, 255, .08); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); transition: transform .25s cubic-bezier(.2, .7, .2, 1), border-color .25s, box-shadow .25s, background .25s; overflow: hidden; }
+.gate-card.drone { --c: var(--g-or); }
+.gate-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, var(--c), transparent 70%); opacity: .75; }
+.gate-card::after { content: ''; position: absolute; right: -30%; top: -60%; width: 80%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 30%, transparent), transparent); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.gate-card:hover, .gate-card:focus-visible { transform: translateY(-4px); border-color: color-mix(in srgb, var(--c) 70%, transparent); background: linear-gradient(160deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .04)); box-shadow: 0 24px 54px rgba(0, 0, 10, .55), 0 0 0 1px color-mix(in srgb, var(--c) 35%, transparent), 0 0 34px color-mix(in srgb, var(--c) 22%, transparent), inset 0 1px 0 rgba(255, 255, 255, .12); outline: 0; }
+.gate-card:hover::after, .gate-card:focus-visible::after { opacity: 1; } .gate-card:active { transform: translateY(-1px); }
+.gate-card b { font-size: 20px; font-weight: 700; letter-spacing: .01em; margin-top: auto; color: #fff; } .gate-card .gate-d { font-size: 13.5px; color: #9FB1D3; line-height: 1.45; }
+.gate-ic, .gate-card.drone .gate-ic { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; margin-bottom: 22px; color: var(--c); background: color-mix(in srgb, var(--c) 13%, transparent); border: 1px solid color-mix(in srgb, var(--c) 38%, transparent); }
+.gate-ic .hi { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.gate-go { position: absolute; right: 18px; top: 22px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: #8FA3C8; border: 1px solid rgba(150, 190, 255, .22); transition: transform .25s, color .25s, border-color .25s, background .25s; } .gate-go .hi { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.gate-card:hover .gate-go, .gate-card:focus-visible .gate-go { transform: translateX(3px); color: #010427; background: var(--c); border-color: var(--c); }
+.gate-foot { position: absolute; left: calc(max(24px, env(safe-area-inset-left)) + clamp(8px, 6.5vw, 132px)); bottom: max(26px, env(safe-area-inset-bottom)); margin: 0; font-size: 12.5px; letter-spacing: .12em; color: #7186AD; animation: gateUp .8s .9s cubic-bezier(.2, .7, .2, 1) both; display: flex; align-items: center; gap: 10px; } .gate-foot::before { content: ''; width: 22px; height: 1px; background: #7186AD; }
+html:not(.at-gate) .hm-top, html:not(.at-gate) .hm-wrap { animation: gateIn .3s ease both; }
+@keyframes gateArt { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: scale(1); } }
+@keyframes gateDrift { from { transform: scale(1); } to { transform: scale(1.035); } }
+@keyframes gateUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes gateIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes gateBlink { 0%, 100% { opacity: 0; } 45%, 60% { opacity: 1; } }
+@keyframes gateBreath { 0%, 100% { opacity: .35; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.06); } }
+/* 세로로 긴 화면(휴대전화 · 세운 태블릿): 그림은 위, 메뉴는 아래 */
+@media (max-aspect-ratio: 13/10), (max-width: 760px) {
+  .gate { justify-content: flex-start; padding: 0 max(18px, env(safe-area-inset-right)) 64px max(18px, env(safe-area-inset-left)); }
+  .gate-bg { position: absolute; inset: 0 0 auto 0; height: min(56vh, 126vw); } .gate-art { height: 100%; } .gate-grid { display: none; }
+  .gate-veil { background: linear-gradient(0deg, var(--g-base) 0%, rgba(1, 4, 39, .7) 22%, rgba(1, 4, 39, 0) 52%), linear-gradient(90deg, rgba(1, 4, 39, .7) 0%, rgba(1, 4, 39, 0) 45%); }
+  .gate-in { width: 100%; max-width: 640px; margin: calc(min(56vh, 126vw) - 132px) auto 0; }
+  .gate-title { margin-top: 14px; font-size: clamp(28px, 7.6vw, 44px); } .gate-lead { margin: 26px 0 12px; }
+  .gate-cards { grid-template-columns: 1fr; gap: 12px; } .gate-card { min-height: 0; flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 14px; padding: 16px 56px 16px 16px; } .gate-ic, .gate-card.drone .gate-ic { margin: 0; grid-row: span 2; } .gate-card b { margin: 0; font-size: 18px; flex: 1 1 60%; } .gate-card .gate-d { flex-basis: 100%; padding-left: 60px; margin-top: -14px; } .gate-go { top: 50%; margin-top: -15px; }
+  .gate-foot { position: relative; left: 0; bottom: 0; margin: 28px auto 0; width: 100%; max-width: 640px; }
+}
+@media (max-height: 620px) and (min-aspect-ratio: 13/10) { .gate-title { margin-top: 16px; font-size: 32px; } .gate-lead { margin-top: 22px; } .gate-card { min-height: 140px; } .gate-ic, .gate-card.drone .gate-ic { margin-bottom: 10px; } }
+@media (prefers-reduced-motion: reduce) { .gate, .gate-card, .gate-go { transition: none; } .gate-card:hover { transform: none; } .gate-art, .gate-in > *, .gate-foot, .gate-art .gl, .gate-art .gate-glow, .hm-top, .hm-wrap { animation: none !important; } }
