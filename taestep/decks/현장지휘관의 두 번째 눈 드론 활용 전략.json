@@ -7,7 +7,7 @@
  "transition": "fade",
  "from": "dpv",
  "created": "2026-11-10T12:00:00.000Z",
- "modified": "2026-12-01T01:00:00.000Z",
+ "modified": "2026-12-01T21:38:59.797Z",
  "slides": [
   {
    "id": "zib2omm0k",
@@ -26621,5 +26621,7 @@
    },
    "tr": "fade"
   }
- ]
+ ],
+ "guestFrom": "",
+ "folder": "게스트 공유"
 }
