@@ -1,6 +1,17 @@
 {
  "items": [
   {
+   "id": "SACHIL 지휘역량강화 플랫폼",
+   "title": "SACHIL 지휘역량강화 플랫폼",
+   "subtitle": "",
+   "audience": "",
+   "minutes": 0,
+   "slides": 34,
+   "theme": "midnight",
+   "modified": "2026-12-01T14:30:31.460Z",
+   "folder": "AI"
+  },
+  {
    "id": "교안 작업장 만들기",
    "title": "교안 작업장 만들기",
    "subtitle": "",
@@ -185,17 +196,6 @@
    "theme": "midnight",
    "modified": "2026-11-30T01:24:23.274Z",
    "folder": ""
-  },
-  {
-   "id": "SACHIL 지휘역량강화 플랫폼",
-   "title": "SACHIL 지휘역량강화 플랫폼",
-   "subtitle": "DPV 에서 옮김",
-   "audience": "",
-   "minutes": 0,
-   "slides": 34,
-   "theme": "midnight",
-   "modified": "2026-11-30T01:24:38.105Z",
-   "folder": "AI"
   },
   {
    "id": "소방 교육 훈련 디자인 개선판",
