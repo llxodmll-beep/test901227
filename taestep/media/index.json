@@ -55,6 +55,22 @@
   {
    "src": "media/drone2nd-white-bg.jpg",
    "name": "white-bg"
+  },
+  {
+   "src": "media/promo-ryu-bg.jpg",
+   "name": "승진 축하 배경"
+  },
+  {
+   "src": "media/promo-ryu-photo.jpg",
+   "name": "류영현 교수 사진"
+  },
+  {
+   "src": "media/promo-ryu-logos.png",
+   "name": "소방학교 · 센터 로고"
+  },
+  {
+   "src": "media/promo-ryu-poster.jpg",
+   "name": "승진 축하 영상 마지막 화면"
   }
  ]
 }
