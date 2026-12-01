@@ -6,6 +6,8 @@
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#010427">
+<link rel="stylesheet" href="ts/fonts.css">
 <title>드론교육 사진·영상</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
 <style>
@@ -29,6 +31,18 @@ main{max-width:1100px;margin:0 auto;padding:24px max(18px,env(safe-area-inset-ri
 .copy p{margin:4px 0 8px;white-space:pre-wrap;color:var(--muted);font-size:14px}
 .copy a{color:var(--ink);font-weight:700;font-size:13px}
 .empty{padding:48px 16px;text-align:center;color:var(--muted)}
+
+/* TAESTEP 메인 · DRONE MASTER 와 같은 결: 남색 바탕 · 유리 카드 · 청록/주황 */
+html:root:root{--bg:#020828;--s1:#0A1340;--s2:#131E55;--ink:#EAF1FF;--muted:#9FB1D3;--line:#24316C;--fire:#FF8A3D;color-scheme:dark}
+html{background:#020828}
+body{font-family:"Pretendard Variable","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;min-height:100vh;background:
+  radial-gradient(900px 520px at 12% -8%,rgba(46,108,214,.22),rgba(46,108,214,0) 70%),radial-gradient(760px 480px at 100% 0,rgba(255,138,61,.09),rgba(255,138,61,0) 70%),
+  linear-gradient(rgba(120,170,255,.045) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(120,170,255,.045) 1px,transparent 1px) 0 0/56px 56px,#020828;background-attachment:fixed}
+header{position:relative;border-top:0;color:#EAF1FF;border-bottom:1px solid rgba(150,190,255,.16);background:radial-gradient(520px 260px at 100% 0,rgba(95,212,255,.14),rgba(95,212,255,0) 70%),#010427}
+header::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#5FD4FF,#9DB8FF 45%,#FF8A3D)}
+header small,header p{color:#9FB1D3}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.025)),#0A1340;border-color:rgba(150,190,255,.18);box-shadow:0 10px 30px rgba(0,0,12,.35)}
+.copy a{color:#CFE6FF}
 </style>
 </head>
 <body>

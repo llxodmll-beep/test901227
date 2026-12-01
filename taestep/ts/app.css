@@ -304,6 +304,7 @@ body.play .toast, body.presenter .toast { background: #17325C; }
 
 /* 관리자 모드: 보기 전용(게스트)에서는 [data-admin] 을 감춘다 */
 .is-guest [data-admin] { display: none !important; }
+.tag.gst { background: #E6F4EA; color: #17603A; border-color: #B7DEC4; }
 /* 게스트는 보기만: 인쇄하면 빈 종이, 그림 길게 눌러 저장 · 끌어내기 막기 */
 @media print { html.is-guest body.home, html.is-guest body.play { display: none !important; } }
 .is-guest .ts-slide img, .is-guest .ts-slide video, .is-guest .deck img { -webkit-user-drag: none; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }

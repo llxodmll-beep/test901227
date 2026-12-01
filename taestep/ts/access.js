@@ -145,5 +145,7 @@ const TSAccess = (() => {
     };
     ready.then(paint); return paint;
   }
-  return { ready, get state() { return state; }, get isAdmin() { return state !== 'guest'; }, get isGuest() { return state === 'guest'; }, get isSet() { return !!cfg; }, login, lock, setPassword, setLocked, locked, encryptJson, decryptJson, showKey, get hasKey() { return !!dkKey; }, isLocked: f => !!f && locked().includes(f), askLogin, askSet, gate, waitLeft, modeSwitch, IC_EYE, IC_PEN };
+  return { ready, get state() { return state; }, get isAdmin() { return state !== 'guest'; }, get isGuest() { return state === 'guest'; }, get isSet() { return !!cfg; }, login, lock, setPassword, setLocked, locked, encryptJson, decryptJson, showKey, get hasKey() { return !!dkKey; }, isLocked: f => !!f && locked().includes(f), askLogin, askSet, gate, waitLeft, modeSwitch, IC_EYE, IC_PEN,
+    /* 게스트 폴더: 게스트(보기 전용)는 이 폴더의 교안만 목록 · 발표에서 본다. 관리자는 모두 본다 */
+    GUEST: '게스트 공유', guestCan: f => f === '게스트 공유' && !locked().includes(f) };
 })();
