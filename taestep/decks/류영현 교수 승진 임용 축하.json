@@ -31,15 +31,15 @@
      "w": 1920,
      "h": 1080,
      "step": 0,
-     "url": "media/promo-ryu-fx.mp4",
-     "poster": "media/promo-ryu-fx-poster.jpg",
+     "url": "media/promo-ryu-fx2.mp4",
+     "poster": "media/promo-ryu-fx2-poster.jpg",
      "autoplay": true,
      "radius": 0,
      "anim": "none",
      "muted": true
     }
    ],
-   "notes": "[자동] 영상(12.5초)이 끝나면 다음 장으로. 교안 loop 로 끝없이 반복.\n[음악] 교안 배경 음악(media/promo-ryu-music.m4a, 영상 음악을 이어 붙인 약 2분 46초 반복)이 장이 넘어가도 계속 나옴. 처음 열 때 소리가 막히면 화면을 한 번 누르거나 F 키. M 키 = 음악 끄기/켜기.\n[효과] 7초쯤 섬광 → 웃는 얼굴로 바뀜 + 빛줄기 · 반짝이 별 · 금빛 테두리 빛. 소방학교 로고는 투명 배경 엠블럼으로 바꿈.\n[이전 판 영상] media/promo-ryu.mp4(원본) · media/promo-ryu-smile.mp4(효과 없는 미소)"
+   "notes": "[자동] 영상(12.5초)이 끝나면 다음 장으로. 교안 loop 로 끝없이 반복.\n[음악] 교안 배경 음악(media/promo-ryu-music2.m4a — 영상 음악에서 박자가 맞는 1.95초 ↔ 8.67초 구간 6.7초를 이음매 없이 반복, 약 2분 48초)이 장이 넘어가도 계속 나옴. 처음 열 때 소리가 막히면 화면을 한 번 누르거나 F 키. M 키 = 음악 끄기/켜기.\n[효과] 7초쯤 섬광 → 웃는 얼굴로 바뀜 + 빛줄기 · 반짝이 별 · 금빛 테두리 빛. 소방학교 로고는 투명 배경 엠블럼으로 바꿈.\n[이전 판 영상] media/promo-ryu.mp4(원본) · media/promo-ryu-smile.mp4(효과 없는 미소)\n[취소선] 「소방교」 글자의 선은 지움(4.4초 이후 장면마다 선 자리를 글자 · 바탕 색으로 다시 그림). 이전 효과판: media/promo-ryu-fx.mp4"
   },
   {
    "id": "promocard",
@@ -242,7 +242,7 @@
      "fill": "rgba(255,255,255,.06)",
      "stroke": "rgba(255,255,255,.28)",
      "sw": 2,
-     "html": "<span style=\"text-decoration:line-through\">소방교</span>",
+     "html": "소방교",
      "fs": 38,
      "color": "#9AA6B8",
      "anim": "left",
@@ -497,7 +497,7 @@
   }
  ],
  "music": {
-  "src": "media/promo-ryu-music.m4a",
+  "src": "media/promo-ryu-music2.m4a",
   "vol": 0.8
  }
 }

@@ -95,6 +95,10 @@
   {
    "src": "media/promo-ryu-card-poster.jpg",
    "name": "승진 축하 사진 카드 첫 화면"
+  },
+  {
+   "src": "media/promo-ryu-fx2-poster.jpg",
+   "name": "승진 축하 영상 마지막 화면(취소선 없음)"
   }
  ]
 }
