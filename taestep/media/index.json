@@ -79,6 +79,22 @@
   {
    "src": "media/promo-ryu-smile-poster.jpg",
    "name": "승진 축하 영상 마지막 화면(미소)"
+  },
+  {
+   "src": "media/promo-ryu-ifa-emblem.png",
+   "name": "인천소방학교 엠블럼(투명)"
+  },
+  {
+   "src": "media/promo-ryu-center-emblem.png",
+   "name": "지휘역량강화센터 엠블럼"
+  },
+  {
+   "src": "media/promo-ryu-fx-poster.jpg",
+   "name": "승진 축하 영상 마지막 화면(효과판)"
+  },
+  {
+   "src": "media/promo-ryu-card-poster.jpg",
+   "name": "승진 축하 사진 카드 첫 화면"
   }
  ]
 }
