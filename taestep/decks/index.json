@@ -1,6 +1,17 @@
 {
  "items": [
   {
+   "id": "소방 교육 훈련",
+   "title": "소방 교육 훈련",
+   "subtitle": "",
+   "audience": "",
+   "minutes": 0,
+   "slides": 35,
+   "theme": "paper",
+   "modified": "2026-12-01T14:30:16.197Z",
+   "folder": "작업"
+  },
+  {
    "id": "소방 교육 훈련 개선판",
    "title": "소방 교육 훈련 (개선판)",
    "subtitle": "",
@@ -184,17 +195,6 @@
    "slides": 47,
    "theme": "midnight",
    "modified": "2026-11-30T01:25:13.810Z",
-   "folder": "작업"
-  },
-  {
-   "id": "소방 교육 훈련",
-   "title": "소방 교육 훈련",
-   "subtitle": "DPV 에서 옮김",
-   "audience": "",
-   "minutes": 0,
-   "slides": 35,
-   "theme": "paper",
-   "modified": "2026-11-30T01:25:36.986Z",
    "folder": "작업"
   },
   {
