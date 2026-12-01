@@ -386,3 +386,18 @@ body.home .acc-note.mode.gst { border-left: 4px solid #98A2B3; }
   #btFolders, .hm-foot { display: none; } .hm-main { padding: 16px 14px 60px; overflow: visible; } .hm-head h1 { font-size: 19px; } .hm-recent { display: flex; overflow-x: auto; gap: 10px; } .hm-rc { min-width: 250px; }
   body.home .deck-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; } .hm-th { display: none; } .deck-table .deck { grid-template-columns: 1fr; gap: 8px; } .deck-table .deck > span { display: none !important; } .deck-table .deck .row { justify-content: flex-start; }
 }
+
+/* 첫 화면 갈림길 (슬라이드 교안 · DRONE MASTER) */
+.gate { min-height: 100%; display: grid; place-items: center; padding: 40px max(18px, env(safe-area-inset-right)) 40px max(18px, env(safe-area-inset-left)); }
+.gate-in { width: min(760px, 100%); display: flex; flex-direction: column; gap: 18px; }
+.gate-brand { display: flex; align-items: center; gap: 12px; font-size: 22px; letter-spacing: .08em; }
+.gate-brand img { width: 40px; height: 40px; border-radius: 10px; }
+.gate-lead { margin: 0; color: var(--a-muted); font-size: 17px; }
+.gate-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+.gate-card { display: flex; flex-direction: column; gap: 8px; padding: 28px 24px; border-radius: 16px; border: 1px solid var(--a-line); background: var(--a-panel); box-shadow: var(--a-shadow); transition: border-color .15s, transform .15s; }
+.gate-card:hover { border-color: var(--a-accent-line); transform: translateY(-2px); }
+.gate-card b { font-size: 21px; letter-spacing: .01em; }
+.gate-ic { width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center; background: var(--a-accent-soft); color: var(--a-accent); }
+.gate-ic .hi { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.gate-card.drone .gate-ic { background: #0b0b0b; color: #f91a1b; }
+@media (prefers-reduced-motion: reduce) { .gate-card { transition: none; } .gate-card:hover { transform: none; } }

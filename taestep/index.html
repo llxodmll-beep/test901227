@@ -5,6 +5,19 @@
 <title>TAESTEP</title>
 </head>
 <body class="home">
+<section id="gate" class="gate" hidden>
+  <div class="gate-in">
+    <div class="gate-brand"><img src="icon.svg" alt=""><b>TAESTEP</b></div>
+    <p class="gate-lead">무엇을 하시겠어요?</p>
+    <div class="gate-cards">
+      <a class="gate-card" href="#slides"><span class="gate-ic"><svg class="hi" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><b>슬라이드 교안</b><span class="muted">교안 만들기 · 고치기 · 발표</span></a>
+      <a class="gate-card drone" href="drone/"><span class="gate-ic"><svg class="hi" viewBox="0 0 24 24"><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/><rect x="10" y="10" width="4" height="4" rx="1"/></svg></span><b>DRONE MASTER</b><span class="muted">드론교육 운영 · 전문교육기관 지정 준비</span></a>
+    </div>
+  </div>
+</section>
+<script>/* 첫 화면 갈림길: 주소 끝이 #slides 면 교안 목록, 아니면 갈림길 */
+(function(){const g=document.getElementById('gate');const f=()=>{const on=location.hash!=='#slides';g.hidden=!on;document.querySelectorAll('.hm-top,.hm-wrap').forEach(e=>e.hidden=on)};f();addEventListener('hashchange',f);})();
+</script>
 <header class="top hm-top">
   <a class="brand" href="./"><img src="icon.svg" alt=""><b>TAESTEP</b></a>
   <label class="hm-search"><svg class="hi" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="교안 제목 · 폴더 검색" autocomplete="off"><kbd>/</kbd></label>

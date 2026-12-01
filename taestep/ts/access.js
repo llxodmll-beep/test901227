@@ -120,7 +120,7 @@ const TSAccess = (() => {
   /* 편집 화면처럼 관리자만 쓰는 화면: 게스트면 화면을 막고 비밀번호를 묻는다. 관리자면 true */
   async function gate(what) {
     await ready; if (state !== 'guest') return true;
-    document.body.innerHTML = `<div class="empty-page acc-gate"><h1>관리자만 ${E(what || '쓸')} 수 있습니다</h1><p>지금은 보기 전용(게스트)입니다. 교안 보기와 발표는 그대로 할 수 있습니다.</p><p class="row" style="justify-content:center;gap:10px"><button class="btn pri" id="gIn">관리자로 들어가기</button><a class="btn ghost" href="./">목록으로</a></p></div>`;
+    document.body.innerHTML = `<div class="empty-page acc-gate"><h1>관리자만 ${E(what || '쓸')} 수 있습니다</h1><p>지금은 보기 전용(게스트)입니다. 교안 보기와 발표는 그대로 할 수 있습니다.</p><p class="row" style="justify-content:center;gap:10px"><button class="btn pri" id="gIn">관리자로 들어가기</button><a class="btn ghost" href="./#slides">목록으로</a></p></div>`;
     document.getElementById('gIn').onclick = () => askLogin(() => location.reload());
     return false;
   }
