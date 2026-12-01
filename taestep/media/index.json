@@ -71,6 +71,14 @@
   {
    "src": "media/promo-ryu-poster.jpg",
    "name": "승진 축하 영상 마지막 화면"
+  },
+  {
+   "src": "media/promo-ryu-photo-smile.jpg",
+   "name": "류영현 교수 사진(미소)"
+  },
+  {
+   "src": "media/promo-ryu-smile-poster.jpg",
+   "name": "승진 축하 영상 마지막 화면(미소)"
   }
  ]
 }
