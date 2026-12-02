@@ -79,7 +79,7 @@
   function view() { if (typeof pv !== 'undefined' && pv) stopPreview(true); if (typeof trPv !== 'undefined' && trPv) stopTr(); const el = TS.thumb(deck, S(), cur, deck.slides.length, $('view'), { edit: true }); TSEdit.refresh(); return el; }
   let issues = [], folded = new Set(); // 디자인 점검 결과 · 접어 둔 구역(이 화면에서만)
   const railItem = i => $('rail').querySelector(`.rail-item[data-i="${i}"]`);
-  function railOne(i) { const host = railItem(i); if (!host) return; const s = deck.slides[i]; TS.thumb(deck, s, i, deck.slides.length, host.querySelector('.pic')); host.querySelector('.lay').textContent = (TS.LAYOUTS[s.layout] || {}).name || ''; host.classList.toggle('hid', !!s.hidden);
+  function railOne(i) { const host = railItem(i); if (!host) return; const s = deck.slides[i]; TS.thumb(deck, s, i, deck.slides.length, host.querySelector('.pic')); { const lay = host.querySelector('.lay'); lay.textContent = s.layout === 'free' ? '' : (TS.LAYOUTS[s.layout] || {}).name || ''; lay.hidden = !lay.textContent; } // '빈 장(자유 배치)'는 장 유형 이름일 뿐이라 장 목록에서는 뺀다(옮겨 온 교안은 모든 장이 이 유형) host.classList.toggle('hid', !!s.hidden);
     const n = issues.filter(x => x.id === s.id).length; host.querySelector('.flags').innerHTML = (s.hidden ? '<b class="f-h">숨김</b>' : '') + (s.memo ? '<b class="f-m" title="메모 있음">메모</b>' : '') + (n ? `<b class="f-w" title="디자인 점검에서 찾은 것">점검 ${n}</b>` : ''); }
   function rail() {
     const r = $('rail'); r.innerHTML = ''; let sec = null;

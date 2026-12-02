@@ -588,3 +588,8 @@ body.play .play-bar { max-width: calc(100vw - 16px); overflow-x: auto; overflow-
 .gate-art .ep { position: absolute; left: 86.003%; top: 35.596%; width: 7.487%; height: 0; padding-bottom: 4.720%; background: url('art/epaulette.webp') center / 100% 100% no-repeat; pointer-events: none; }
 /* 휴대폰을 세로로 들면 장이 작게 보인다 — 가로로 돌리라고 알려 준다 */
 @media screen and (orientation: portrait) and (max-width: 760px) { body.play::before { content: '휴대폰을 가로로 돌리면 크게 보입니다'; position: fixed; left: 0; right: 0; top: max(22px, env(safe-area-inset-top)); z-index: 5; text-align: center; color: #9FB0CC; font-size: 14px; letter-spacing: .02em; pointer-events: none; } }
+/* 편집 화면 장 목록: 쪽 번호는 늘 맨 위에 보이게, 장 유형 이름표는 한 줄로만(좁으면 감춘다) */
+.rail-item .no { z-index: 5; background: rgba(1, 4, 39, .82); color: #fff; box-shadow: 0 0 0 1px rgba(150, 190, 255, .35); }
+.rail-item.cur .no { background: #5FD4FF; color: #010427; box-shadow: none; }
+.rail-item .lay { max-width: calc(100% - 44px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .rail-item .lay[hidden] { display: none; }
+@media (max-width: 1100px) { .rail-item .lay { display: none; } .rail-item .no { left: 4px; top: 4px; min-width: 20px; padding: 0 5px; font-size: 11.5px; } }
