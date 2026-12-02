@@ -127,6 +127,58 @@
   {
    "src": "media/promo-ryu-voucher.png",
    "name": "Claude Ultra 이용권 (소방장 류영현 축하)"
+  },
+  {
+   "src": "media/tongje-base.jpg",
+   "name": "통제단 교안 배경 — 기본 배경 (임시)"
+  },
+  {
+   "src": "media/tongje-cover.jpg",
+   "name": "통제단 교안 배경 — 표지 (임시)"
+  },
+  {
+   "src": "media/tongje-who.jpg",
+   "name": "통제단 교안 배경 — 첫 질문 (임시)"
+  },
+  {
+   "src": "media/tongje-case.jpg",
+   "name": "통제단 교안 배경 — 사례 (임시)"
+  },
+  {
+   "src": "media/tongje-ch1.jpg",
+   "name": "통제단 교안 배경 — 1부 (임시)"
+  },
+  {
+   "src": "media/tongje-ch2.jpg",
+   "name": "통제단 교안 배경 — 2부 (임시)"
+  },
+  {
+   "src": "media/tongje-ch3.jpg",
+   "name": "통제단 교안 배경 — 3부 (임시)"
+  },
+  {
+   "src": "media/tongje-ch4.jpg",
+   "name": "통제단 교안 배경 — 4부 (임시)"
+  },
+  {
+   "src": "media/tongje-ch5.jpg",
+   "name": "통제단 교안 배경 — 5부 (임시)"
+  },
+  {
+   "src": "media/tongje-judge.jpg",
+   "name": "통제단 교안 배경 — 판단 질문 (임시)"
+  },
+  {
+   "src": "media/tongje-dial.jpg",
+   "name": "통제단 교안 배경 — 대응단계≠통제단 (임시)"
+  },
+  {
+   "src": "media/tongje-break.jpg",
+   "name": "통제단 교안 배경 — 휴식 (임시)"
+  },
+  {
+   "src": "media/tongje-closing.jpg",
+   "name": "통제단 교안 배경 — 마무리 (임시)"
   }
  ]
 }
