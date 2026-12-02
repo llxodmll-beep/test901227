@@ -412,7 +412,7 @@
      "w": 900,
      "h": 44,
      "step": 0,
-     "html": "2026. 12. 2. (수) &nbsp;·&nbsp; 인천소방학교 지휘역량강화센터",
+     "html": "2026. 12. 3. (목) &nbsp;·&nbsp; 인천소방학교 지휘역량강화센터",
      "fs": 27,
      "color": "#AEB7C6",
      "weight": 500,
@@ -775,7 +775,7 @@
      "w": 1920,
      "h": 50,
      "step": 0,
-     "html": "2026. 12. 2. (수)  ·  인천소방학교 지휘역량강화센터",
+     "html": "2026. 12. 3. (목)  ·  인천소방학교 지휘역량강화센터",
      "fs": 32,
      "color": "#AEB7C6",
      "weight": 600,
@@ -844,8 +844,8 @@
      "w": 1920,
      "h": 1080,
      "step": 0,
-     "url": "media/promo-ryu-fx5.mp4",
-     "poster": "media/promo-ryu-fx5-poster.jpg",
+     "url": "media/promo-ryu-fx6.mp4",
+     "poster": "media/promo-ryu-fx6-poster.jpg",
      "autoplay": true,
      "radius": 0,
      "anim": "none",
@@ -940,7 +940,7 @@
      "delay": 0.5
     }
    ],
-   "notes": "[③ 호명 · 등장] 12.5초 영상이 자동 재생되고, 끝나면 ④ 수여 · 기념촬영 화면으로 저절로 넘어감.\n[효과] 7초쯤 섬광 → 웃는 얼굴 + 빛줄기 · 반짝이 별 · 금빛 테두리 빛. 소방학교 로고는 투명 엠블럼, 「소방교」 취소선 · 「교수」 글자는 지움(표기: 소방장 류영현). 머리 로고 오른쪽 = 지휘역량강화센터 / INCIDENT COMMAND TRAINING CENTER.\n[음악] 교안 배경 음악이 장면과 상관없이 계속 흐름(영상 소리는 끔). M 키 = 음악 서서히 끄기/켜기.\n[이전 판 영상] media/promo-ryu.mp4 · promo-ryu-smile.mp4 · promo-ryu-fx.mp4 · promo-ryu-fx2.mp4 · promo-ryu-fx3.mp4 · promo-ryu-fx4.mp4\n[PROMOTION 2026] 사진 카드 위 표시는 지움(사용자 결정) — 그 자리는 원래 사진으로 채움.",
+   "notes": "[③ 호명 · 등장] 12.5초 영상이 자동 재생되고, 끝나면 ④ 수여 · 기념촬영 화면으로 저절로 넘어감.\n[효과] 7초쯤 섬광 → 웃는 얼굴 + 빛줄기 · 반짝이 별 · 금빛 테두리 빛. 소방학교 로고는 투명 엠블럼, 「소방교」 취소선 · 「교수」 글자는 지움(표기: 소방장 류영현). 머리 로고 오른쪽 = 지휘역량강화센터 / INCIDENT COMMAND TRAINING CENTER.\n[음악] 교안 배경 음악이 장면과 상관없이 계속 흐름(영상 소리는 끔). M 키 = 음악 서서히 끄기/켜기.\n[이전 판 영상] media/promo-ryu.mp4 · promo-ryu-smile.mp4 · promo-ryu-fx.mp4 · promo-ryu-fx2.mp4 · promo-ryu-fx3.mp4 · promo-ryu-fx4.mp4\n[PROMOTION 2026] 사진 카드 위 표시는 지움(사용자 결정) — 그 자리는 원래 사진으로 채움.\n[날짜] 영상 속 날짜를 「2026. 12. 3. (목)」로 고친 판 = promo-ryu-fx6.mp4 (12. 2. 판 = fx5).",
    "section": "③ 호명 · 등장"
   },
   {
@@ -1381,7 +1381,7 @@
      "w": 560,
      "h": 62,
      "step": 0,
-     "html": "<b>●  2026. 12. 2. (수)</b>",
+     "html": "<b>●  2026. 12. 3. (목)</b>",
      "fs": 40,
      "color": "#D7DEEA",
      "weight": 800,
