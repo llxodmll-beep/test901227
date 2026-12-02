@@ -586,7 +586,5 @@ body.play .play-bar { max-width: calc(100vw - 16px); overflow-x: auto; overflow-
 @media (max-width: 380px) { body.play .play-bar { gap: 1px; padding: 5px 6px; } body.play .play-bar button { padding: 0 6px; font-size: 13px; } body.play .play-bar i { margin: 0 2px; } body.play .play-bar .pg { padding: 0 2px; font-size: 13px; } }
 /* 메인 화면 첫째 그림의 어깨 견장(소방위) — 사용자가 실물 사진을 참고로 다시 받은 그림에서 견장 부분만 넣었다. 그림 파일에도 같은 자리에 들어 있고, 큰 화면 · 고해상도 화면에서 박음질 · 자수가 또렷하게 보이도록 4배 해상도 조각을 한 겹 더 얹는다 */
 .gate-art .ep { position: absolute; left: 86.003%; top: 35.596%; width: 7.487%; height: 0; padding-bottom: 4.720%; background: url('art/epaulette.webp') center / 100% 100% no-repeat; pointer-events: none; }
-/* 메인 화면 첫째 그림의 어깨 계급장(소방위 · 실제 견장 사진에서 오린 흰 자수) — 그림에도 같은 자리에 들어 있고, 큰 화면 · 고해상도 화면에서 또렷하게 보이도록 한 겹 더 얹는다 */
-.gate-art .ins { position: absolute; left: 88.9%; top: 37.891%; width: 1.628%; height: 0; padding-bottom: 1.302%; background: url('art/insignia.png') center / 100% 100% no-repeat; pointer-events: none; }
 /* 휴대폰을 세로로 들면 장이 작게 보인다 — 가로로 돌리라고 알려 준다 */
 @media screen and (orientation: portrait) and (max-width: 760px) { body.play::before { content: '휴대폰을 가로로 돌리면 크게 보입니다'; position: fixed; left: 0; right: 0; top: max(22px, env(safe-area-inset-top)); z-index: 5; text-align: center; color: #9FB0CC; font-size: 14px; letter-spacing: .02em; pointer-events: none; } }
