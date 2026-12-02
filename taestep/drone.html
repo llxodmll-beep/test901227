@@ -719,7 +719,7 @@ function courseView(id){
   else if(tab==='media')body=mediaView(id,c);
   else{
     const extra=tab==='satisfaction'?(()=>{const s=(c.satisfaction||[]).filter(r=>!isEmpty(r.score));return s.length?`<p>전체 평균 <b class="mono">${(s.reduce((a,r)=>a+num(r.score),0)/s.length).toFixed(2)}</b>점 / 5점 (${s.length}개 항목)</p>`:''})():'';
-    body=`<section class="card"><h3>${LISTS[tab].l}</h3>${extra}${hiddenTab(c,tab)?`<p class="locknote">${tab==='checklist'?`체크리스트(${nOf(c,tab)}건)는 관리자만 볼 수 있습니다.`:`${LISTS[tab].l} 명단(${nOf(c,tab)}명)은 개인정보라 암호화되어 있어 관리자만 볼 수 있습니다.`}</p>`:(tab==='checklist'&&!(c.checklist||[]).length?'<p><button class="btn" data-act="chkseed" data-id="'+id+'" data-admin>기본 체크리스트 20개 넣기</button></p>':'')+table('c:'+id+':'+tab)}</section>`;
+    body=`<section class="card"><h3>${LISTS[tab].l}</h3>${extra}${hiddenTab(c,tab)?`<p class="locknote">${tab==='checklist'?`체크리스트(${nOf(c,tab)}건)는 관리자만 볼 수 있습니다.`:`${LISTS[tab].l} 명단(${nOf(c,tab)}명)은 개인정보라 암호화되어 있어 관리자만 볼 수 있습니다.`}</p>`:(tab==='checklist'&&!(c.checklist||[]).length?'<p><button class="btn" data-act="chkseed" data-id="'+id+'" data-admin>기본 체크리스트 20개 넣기</button></p>':'')+(tab==='trainees'||tab==='assistants'?rosterBtn(id):'')+table('c:'+id+':'+tab)}</section>`;
   }
   const cl=ui.clone===id?`<div class="panel"><b>이 기수를 복제해 새 기수 만들기</b><div class="form"><label>새 기수 이름<input id="cloneName" value="${esc(nextName())}"></label></div>
     <div class="checks">${CLONE_PARTS.map(([k,l])=>`<label><input type="checkbox" class="cpart" value="${k}" checked> ${l}</label>`).join('')}</div>
@@ -861,6 +861,35 @@ function onEdit(e){
   if(e.type==='change')$('#nav').innerHTML=navHTML();
 }
 document.addEventListener('input',onEdit);document.addEventListener('change',onEdit);
+// ---------- 명단 가져오기 (관리자) ----------
+const rosterBtn=id=>`<p class="row" data-admin><label class="btn">명단 파일 가져오기<input type="file" hidden accept=".json,.xlsx" data-roster="${id}"></label><span class="muted">수료자 명단 엑셀(이 기수 교육생) 또는 명단 가져오기 파일(.json, 여러 기수 교육생·보조교관). 지금 명단은 바뀝니다.</span></p>`;
+async function importRoster(cid,f){
+  const done=(who,t,a)=>`${who} ${t?'교육생 '+t+'명':''}${t&&a?', ':''}${a?'보조교관 '+a+'명':''}을 넣었습니다 — [저장]하면 암호화되어 올라갑니다`;
+  if(/\.json$/i.test(f.name)){
+    let d;try{d=JSON.parse(await f.text())}catch{throw new Error('파일을 읽지 못했습니다')}
+    if(!d||d.kind!=='drone-roster')throw new Error('명단 가져오기 파일이 아닙니다');
+    let t=0,a=0;const who=[];
+    for(const [id,v] of Object.entries(d.courses||{})){const c=store.courses[id];if(!c||!v)continue;
+      for(const k of ['trainees','assistants'])if(Array.isArray(v[k])){c[k]=v[k].map(r=>Object.assign({},r,{id:uid()}));k==='trainees'?t+=c[k].length:a+=c[k].length}
+      who.push(c.name);save('courses',id)}
+    if(!who.length)throw new Error('이 파일의 기수가 DRONE MASTER 에 없습니다');
+    render();return done(who.join('·'),t,a);
+  }
+  // 수료자 명단 엑셀: '성명' 머리줄을 찾아 연번 · 소속 · 부서 · 계급 · 성명 · 수료번호를 읽는다 (생년월일은 넣지 않는다)
+  const X=await loadXLSX(),wb=X.read(await f.arrayBuffer()),rows=X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''});
+  const nz=v=>String(v).replace(/\s/g,''),hi=rows.findIndex(r=>r.some(v=>nz(v)==='성명'));
+  if(hi<0)throw new Error("'성명' 칸이 있는 표를 찾지 못했습니다");
+  const h=rows[hi].map(nz),col=k=>h.findIndex(v=>v.startsWith(k)),[cNo,cOrg,cDep,cRank,cName,cCert]=['연번','소속','부서','계급','성명','수료번호'].map(col);
+  const at=(r,i)=>i<0?'':String(r[i]).trim();
+  const list=rows.slice(hi+1).filter(r=>at(r,cName)&&(cNo<0||/^\d+$/.test(at(r,cNo)))).map(r=>({id:uid(),name:at(r,cName),org:[at(r,cOrg),at(r,cDep)].filter(Boolean).join(' '),rank:at(r,cRank),license:'',status:'수료',note:at(r,cCert)?'수료번호 '+at(r,cCert):''}));
+  if(!list.length)throw new Error('명단 행을 찾지 못했습니다');
+  store.courses[cid].trainees=list;save('courses',cid);render();return done(store.courses[cid].name,list.length,0);
+}
+document.addEventListener('change',async e=>{
+  const inp=e.target;if(!inp.dataset||!inp.dataset.roster)return;
+  const f=inp.files&&inp.files[0];inp.value='';if(!f||!EDIT)return;
+  try{setSave(await importRoster(inp.dataset.roster,f))}catch(err){setSave('명단을 가져오지 못했습니다: '+(err&&err.message||err),true)}
+});
 $('#onlyOpen').addEventListener('change',e=>{onlyOpen=e.target.checked;try{localStorage.setItem(LS+'-f',onlyOpen?'1':'')}catch{};render()});
 try{onlyOpen=!!localStorage.getItem(LS+'-f');$('#onlyOpen').checked=onlyOpen}catch{}
 
