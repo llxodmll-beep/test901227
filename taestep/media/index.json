@@ -247,6 +247,30 @@
   {
    "src": "media/indoor-i-tower.svg",
    "name": "도식 · 기지국"
+  },
+  {
+   "src": "media/indoor-avata2-clip.mp4",
+   "name": "아바타2 영상(17초)"
+  },
+  {
+   "src": "media/indoor-avata2-clip.jpg",
+   "name": "아바타2 영상 정지 사진"
+  },
+  {
+   "src": "media/indoor-elios3-clip.mp4",
+   "name": "엘리오스3 영상(19초)"
+  },
+  {
+   "src": "media/indoor-elios3-clip.jpg",
+   "name": "엘리오스3 영상 정지 사진"
+  },
+  {
+   "src": "media/indoor-avata2-b.jpg",
+   "name": "아바타2(글자 없음)"
+  },
+  {
+   "src": "media/indoor-elios3-b.jpg",
+   "name": "엘리오스3(글자 없음)"
   }
  ]
 }
