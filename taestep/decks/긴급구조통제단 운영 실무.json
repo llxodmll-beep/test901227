@@ -12,7 +12,7 @@
  "org": "인천소방학교 지휘역량강화센터",
  "footer": "긴급구조통제단 운영 실무 — 현장지휘관이 알아야 할 것",
  "created": "2026-12-02T15:49:35.000Z",
- "modified": "2026-12-02T21:26:55.000Z",
+ "modified": "2026-12-03T00:25:27.903Z",
  "bg": {
   "src": "media/tongje-base.jpg",
   "motion": "none",
@@ -70,7 +70,7 @@
      "lh": 1.18,
      "anim": "rise",
      "delay": 0.3,
-     "dur": 1.0
+     "dur": 1
     },
     {
      "id": "e0018",
@@ -119,7 +119,7 @@
      "lh": 1.4,
      "ls": 0.1,
      "anim": "fade",
-     "delay": 1.0
+     "delay": 1
     },
     {
      "id": "e0002",
@@ -135,7 +135,7 @@
      "align": "left",
      "lh": 1.4,
      "anim": "fade",
-     "delay": 1.0
+     "delay": 1
     },
     {
      "id": "e0003",
@@ -378,7 +378,7 @@
      "lh": 1.18,
      "anim": "rise",
      "delay": 0.3,
-     "dur": 1.0
+     "dur": 1
     },
     {
      "id": "e0022",
@@ -461,7 +461,7 @@
      "lh": 1.18,
      "anim": "rise",
      "delay": 0.3,
-     "dur": 1.0
+     "dur": 1
     },
     {
      "id": "e0023",
@@ -479,7 +479,7 @@
      "font": "mono",
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0024",
@@ -495,7 +495,7 @@
      "color": "#FFFFFF",
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0025",
@@ -512,7 +512,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0026",
@@ -530,7 +530,7 @@
      "font": "mono",
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0027",
@@ -546,7 +546,7 @@
      "color": "#FFFFFF",
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0028",
@@ -563,7 +563,7 @@
      "lh": 1.4,
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0029",
@@ -581,7 +581,7 @@
      "font": "mono",
      "step": 3,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0030",
@@ -597,7 +597,7 @@
      "color": "#FFFFFF",
      "step": 3,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0031",
@@ -614,7 +614,7 @@
      "lh": 1.4,
      "step": 3,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0035",
@@ -710,7 +710,7 @@
      "g": "g0039",
      "step": 0,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0041",
@@ -728,7 +728,7 @@
      "g": "g0039",
      "step": 0,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0042",
@@ -746,7 +746,7 @@
      "g": "g0039",
      "step": 0,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0044",
@@ -1482,7 +1482,7 @@
      "lh": 1.18,
      "anim": "rise",
      "delay": 0.3,
-     "dur": 1.0
+     "dur": 1
     },
     {
      "id": "e0088",
@@ -1610,7 +1610,7 @@
      "radius": 16,
      "step": 1,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0095",
@@ -1627,7 +1627,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0096",
@@ -1644,7 +1644,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0097",
@@ -1661,7 +1661,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0098",
@@ -1678,7 +1678,7 @@
      "radius": 16,
      "step": 2,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0099",
@@ -1695,7 +1695,7 @@
      "lh": 1.4,
      "step": 2,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0100",
@@ -1712,7 +1712,7 @@
      "lh": 1.4,
      "step": 2,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0101",
@@ -1729,7 +1729,7 @@
      "lh": 1.4,
      "step": 2,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0102",
@@ -1746,7 +1746,7 @@
      "radius": 16,
      "step": 3,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0103",
@@ -1763,7 +1763,7 @@
      "lh": 1.4,
      "step": 3,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0104",
@@ -1780,7 +1780,7 @@
      "lh": 1.4,
      "step": 3,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0105",
@@ -1797,7 +1797,7 @@
      "lh": 1.4,
      "step": 3,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0106",
@@ -1814,7 +1814,7 @@
      "radius": 16,
      "step": 4,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0107",
@@ -1831,7 +1831,7 @@
      "lh": 1.4,
      "step": 4,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0108",
@@ -1848,7 +1848,7 @@
      "lh": 1.4,
      "step": 4,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0109",
@@ -1865,7 +1865,7 @@
      "lh": 1.4,
      "step": 4,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0110",
@@ -1884,7 +1884,7 @@
      "sw": 3,
      "step": 5,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0111",
@@ -1901,7 +1901,7 @@
      "lh": 1.4,
      "step": 5,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0112",
@@ -1918,7 +1918,7 @@
      "lh": 1.4,
      "step": 5,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0113",
@@ -1935,7 +1935,7 @@
      "lh": 1.4,
      "step": 5,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0114",
@@ -2038,7 +2038,7 @@
      "color": "#FFFFFF",
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0120",
@@ -2056,7 +2056,7 @@
      "font": "mono",
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0121",
@@ -2073,7 +2073,7 @@
      "lh": 1.35,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0122",
@@ -2242,7 +2242,7 @@
      "color": "#FFFFFF",
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0132",
@@ -2260,7 +2260,7 @@
      "font": "mono",
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0133",
@@ -2277,7 +2277,7 @@
      "lh": 1.35,
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0134",
@@ -2396,7 +2396,7 @@
      "radius": 22,
      "step": 3,
      "anim": "zoom",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0141",
@@ -2413,7 +2413,7 @@
      "lh": 1.4,
      "step": 3,
      "anim": "zoom",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0142",
@@ -2430,7 +2430,7 @@
      "lh": 1.4,
      "step": 3,
      "anim": "zoom",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0143",
@@ -2447,7 +2447,7 @@
      "lh": 1.55,
      "step": 3,
      "anim": "fade",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0144",
@@ -2551,7 +2551,7 @@
      "g": "g0149",
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0151",
@@ -2570,7 +2570,7 @@
      "g": "g0149",
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0152",
@@ -2588,7 +2588,7 @@
      "g": "g0149",
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0153",
@@ -2606,7 +2606,7 @@
      "g": "g0149",
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0155",
@@ -2786,7 +2786,7 @@
      "weight": 700,
      "step": 2,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0166",
@@ -2803,7 +2803,7 @@
      "lh": 1.4,
      "step": 2,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0167",
@@ -2820,7 +2820,7 @@
      "lh": 1.45,
      "step": 2,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0168",
@@ -3044,7 +3044,7 @@
      "radius": 22,
      "step": 1,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0181",
@@ -3062,7 +3062,7 @@
      "ls": 0.06,
      "step": 1,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0182",
@@ -3079,7 +3079,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0183",
@@ -3095,7 +3095,7 @@
      "color": "#FFFFFF",
      "step": 1,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0184",
@@ -3112,7 +3112,7 @@
      "lh": 1.75,
      "step": 1,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0185",
@@ -3129,7 +3129,7 @@
      "radius": 22,
      "step": 2,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0186",
@@ -3147,7 +3147,7 @@
      "ls": 0.06,
      "step": 2,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0187",
@@ -3164,7 +3164,7 @@
      "lh": 1.4,
      "step": 2,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0188",
@@ -3180,7 +3180,7 @@
      "color": "#FFFFFF",
      "step": 2,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0189",
@@ -3197,7 +3197,7 @@
      "lh": 1.75,
      "step": 2,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0190",
@@ -3213,7 +3213,7 @@
      "color": "#FFFFFF",
      "anim": "pop",
      "step": 2,
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0191",
@@ -3303,7 +3303,7 @@
      "lh": 1.25,
      "anim": "rise",
      "delay": 0.5,
-     "dur": 1.0
+     "dur": 1
     },
     {
      "id": "e0196",
@@ -3322,7 +3322,7 @@
      "radius": 22,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0197",
@@ -3340,7 +3340,7 @@
      "ls": 0.1,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0198",
@@ -3357,7 +3357,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0199",
@@ -3374,7 +3374,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     }
    ],
    "notes": "[시간] 2분\n30초 동안 생각하게 한 뒤 두 명에게 묻고 클릭합니다. \"선착대장이 현장지휘관입니다. 할 일은 세 가지입니다. 지휘를 시작한다고 무전으로 알리고, 재난의 종류와 규모를 보고하고, 다음 지휘관에게 넘길 내용을 정리해 둡니다. 경찰에게는 '제가 현장지휘관입니다'라고 답하면 됩니다.\"\n[클릭] 착안점\n[구분] 법정 사항 + 강사 의견(대응 요령)\n[출처] 「긴급구조대응활동 및 현장지휘에 관한 규칙」(행정안전부령 제628호, 2026. 7. 1. 시행) 제2조 제4호 · 제4조 · 제5조",
@@ -3457,7 +3457,7 @@
      "lh": 1.18,
      "anim": "rise",
      "delay": 0.3,
-     "dur": 1.0
+     "dur": 1
     },
     {
      "id": "e0204",
@@ -3585,7 +3585,7 @@
      "weight": 700,
      "step": 1,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0211",
@@ -3602,7 +3602,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0212",
@@ -3686,7 +3686,7 @@
      "arrow": "none",
      "step": 2,
      "anim": "wipe",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0217",
@@ -3702,7 +3702,7 @@
      "color": "#FFFFFF",
      "step": 2,
      "anim": "wipe",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0218",
@@ -3716,7 +3716,7 @@
      "arrow": "none",
      "step": 2,
      "anim": "wipe",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0219",
@@ -3730,7 +3730,7 @@
      "arrow": "none",
      "step": 2,
      "anim": "wipe",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0220",
@@ -3744,7 +3744,7 @@
      "arrow": "none",
      "step": 2,
      "anim": "wipe",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0221",
@@ -3818,7 +3818,7 @@
      "weight": 600,
      "step": 3,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0225",
@@ -3835,7 +3835,7 @@
      "lh": 1.5,
      "step": 4,
      "anim": "fade",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0226",
@@ -4199,7 +4199,7 @@
      "g": "g0245",
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0247",
@@ -4218,7 +4218,7 @@
      "g": "g0245",
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0248",
@@ -4236,7 +4236,7 @@
      "g": "g0245",
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0249",
@@ -4254,7 +4254,7 @@
      "g": "g0245",
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0251",
@@ -4271,7 +4271,7 @@
      "g": "g0250",
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0252",
@@ -4289,7 +4289,7 @@
      "g": "g0250",
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0253",
@@ -4308,7 +4308,7 @@
      "g": "g0250",
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0254",
@@ -4326,7 +4326,7 @@
      "g": "g0250",
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0255",
@@ -4344,7 +4344,7 @@
      "g": "g0250",
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0257",
@@ -4361,7 +4361,7 @@
      "g": "g0256",
      "step": 3,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0258",
@@ -4380,7 +4380,7 @@
      "g": "g0256",
      "step": 3,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0259",
@@ -4398,7 +4398,7 @@
      "g": "g0256",
      "step": 3,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0260",
@@ -4416,7 +4416,7 @@
      "g": "g0256",
      "step": 3,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0261",
@@ -4433,7 +4433,7 @@
      "lh": 1.6,
      "step": 4,
      "anim": "fade",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0262",
@@ -4509,7 +4509,7 @@
      "lh": 1.18,
      "anim": "rise",
      "delay": 0.3,
-     "dur": 1.0
+     "dur": 1
     },
     {
      "id": "e0266",
@@ -4674,7 +4674,7 @@
      "color": "#FFFFFF",
      "step": 1,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0274",
@@ -4691,7 +4691,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0275",
@@ -4860,7 +4860,7 @@
      "color": "#FFFFFF",
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0285",
@@ -4877,7 +4877,7 @@
      "radius": 4,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0286",
@@ -4895,7 +4895,7 @@
      "font": "mono",
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0287",
@@ -4912,7 +4912,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0288",
@@ -4929,7 +4929,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0289",
@@ -4946,7 +4946,7 @@
      "lh": 1.45,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0290",
@@ -4962,7 +4962,7 @@
      "color": "#FFFFFF",
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0291",
@@ -4979,7 +4979,7 @@
      "radius": 4,
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0292",
@@ -4997,7 +4997,7 @@
      "font": "mono",
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0293",
@@ -5014,7 +5014,7 @@
      "lh": 1.4,
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0294",
@@ -5031,7 +5031,7 @@
      "lh": 1.4,
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0295",
@@ -5048,7 +5048,7 @@
      "lh": 1.45,
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0296",
@@ -5064,7 +5064,7 @@
      "color": "#FFFFFF",
      "step": 3,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0297",
@@ -5081,7 +5081,7 @@
      "radius": 4,
      "step": 3,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0298",
@@ -5099,7 +5099,7 @@
      "font": "mono",
      "step": 3,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0299",
@@ -5116,7 +5116,7 @@
      "lh": 1.4,
      "step": 3,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0300",
@@ -5133,7 +5133,7 @@
      "lh": 1.4,
      "step": 3,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0301",
@@ -5150,7 +5150,7 @@
      "lh": 1.45,
      "step": 3,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0302",
@@ -5166,7 +5166,7 @@
      "color": "#FFFFFF",
      "step": 4,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0303",
@@ -5183,7 +5183,7 @@
      "radius": 4,
      "step": 4,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0304",
@@ -5201,7 +5201,7 @@
      "font": "mono",
      "step": 4,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0305",
@@ -5218,7 +5218,7 @@
      "lh": 1.4,
      "step": 4,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0306",
@@ -5235,7 +5235,7 @@
      "lh": 1.4,
      "step": 4,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0307",
@@ -5252,7 +5252,7 @@
      "lh": 1.45,
      "step": 4,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0308",
@@ -5268,7 +5268,7 @@
      "color": "#FFFFFF",
      "step": 5,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0309",
@@ -5285,7 +5285,7 @@
      "radius": 4,
      "step": 5,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0310",
@@ -5303,7 +5303,7 @@
      "font": "mono",
      "step": 5,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0311",
@@ -5320,7 +5320,7 @@
      "lh": 1.4,
      "step": 5,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0312",
@@ -5337,7 +5337,7 @@
      "lh": 1.4,
      "step": 5,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0313",
@@ -5354,7 +5354,7 @@
      "lh": 1.45,
      "step": 5,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0314",
@@ -5457,7 +5457,7 @@
      "color": "#FFFFFF",
      "step": 1,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0320",
@@ -5475,7 +5475,7 @@
      "font": "mono",
      "step": 1,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0321",
@@ -5492,7 +5492,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0322",
@@ -5509,7 +5509,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0323",
@@ -5526,7 +5526,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0324",
@@ -5542,7 +5542,7 @@
      "color": "#FFFFFF",
      "step": 2,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0325",
@@ -5560,7 +5560,7 @@
      "font": "mono",
      "step": 2,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0326",
@@ -5577,7 +5577,7 @@
      "lh": 1.4,
      "step": 2,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0327",
@@ -5594,7 +5594,7 @@
      "lh": 1.4,
      "step": 2,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0328",
@@ -5611,7 +5611,7 @@
      "lh": 1.4,
      "step": 2,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0329",
@@ -5627,7 +5627,7 @@
      "color": "#FFFFFF",
      "step": 3,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0330",
@@ -5645,7 +5645,7 @@
      "font": "mono",
      "step": 3,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0331",
@@ -5662,7 +5662,7 @@
      "lh": 1.4,
      "step": 3,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0332",
@@ -5679,7 +5679,7 @@
      "lh": 1.4,
      "step": 3,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0333",
@@ -5696,7 +5696,7 @@
      "lh": 1.4,
      "step": 3,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0334",
@@ -5712,7 +5712,7 @@
      "color": "#FFFFFF",
      "step": 4,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0335",
@@ -5730,7 +5730,7 @@
      "font": "mono",
      "step": 4,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0336",
@@ -5747,7 +5747,7 @@
      "lh": 1.4,
      "step": 4,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0337",
@@ -5764,7 +5764,7 @@
      "lh": 1.4,
      "step": 4,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0338",
@@ -5781,7 +5781,7 @@
      "lh": 1.4,
      "step": 4,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0339",
@@ -5797,7 +5797,7 @@
      "color": "#FFFFFF",
      "step": 5,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0340",
@@ -5815,7 +5815,7 @@
      "font": "mono",
      "step": 5,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0341",
@@ -5832,7 +5832,7 @@
      "lh": 1.4,
      "step": 5,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0342",
@@ -5849,7 +5849,7 @@
      "lh": 1.4,
      "step": 5,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0343",
@@ -5866,7 +5866,7 @@
      "lh": 1.4,
      "step": 5,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0344",
@@ -5956,7 +5956,7 @@
      "lh": 1.25,
      "anim": "rise",
      "delay": 0.5,
-     "dur": 1.0
+     "dur": 1
     },
     {
      "id": "e0349",
@@ -5975,7 +5975,7 @@
      "radius": 22,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0350",
@@ -5993,7 +5993,7 @@
      "ls": 0.1,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0351",
@@ -6010,7 +6010,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0352",
@@ -6027,7 +6027,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     }
    ],
    "notes": "[시간] 2분\n\"대응 1단계라서 통제단이 필요 없다거나, 2단계가 돼야 가동한다는 답은 틀렸습니다. 기준은 규칙 제15조입니다. 여러 기관이 각자 움직이고 있고 그것을 하나로 묶어야 한다면 가동을 건의합니다. 통제단을 가동하지 않더라도 서장이 지휘권을 선언하고 현장지휘관 역할을 수행할 수 있다는 점도 기억하십시오.\"\n[클릭] 착안점\n[구분] 법정 사항 + 인천 기준 — 상황은 교육용 가상 상황\n[출처] 「긴급구조대응활동 및 현장지휘에 관한 규칙」(행정안전부령 제628호, 2026. 7. 1. 시행) 제15조 / 「2026년 인천광역시 긴급구조대응계획」 2.1 / 인천소방본부 현장대응과 「긴급구조지휘대(통제단) 서·본부·청 단계적 운영 방안」(2025. 10.) Ⅲ 운영 방안",
@@ -6093,7 +6093,7 @@
      "lh": 1.18,
      "anim": "rise",
      "delay": 0.3,
-     "dur": 1.0
+     "dur": 1
     },
     {
      "id": "e0356",
@@ -6193,7 +6193,7 @@
      "lh": 1.18,
      "anim": "rise",
      "delay": 0.3,
-     "dur": 1.0
+     "dur": 1
     },
     {
      "id": "e0361",
@@ -6333,7 +6333,7 @@
      "weight": 700,
      "step": 1,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0369",
@@ -6350,7 +6350,7 @@
      "radius": 14,
      "step": 1,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0370",
@@ -6367,7 +6367,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0371",
@@ -6384,7 +6384,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0372",
@@ -6400,7 +6400,7 @@
      "color": "#FFFFFF",
      "step": 1,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0373",
@@ -6417,7 +6417,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0374",
@@ -6434,7 +6434,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0375",
@@ -6451,7 +6451,7 @@
      "lh": 1.35,
      "step": 1,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0376",
@@ -6468,7 +6468,7 @@
      "weight": 700,
      "step": 2,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0377",
@@ -6485,7 +6485,7 @@
      "radius": 14,
      "step": 2,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0378",
@@ -6502,7 +6502,7 @@
      "lh": 1.4,
      "step": 2,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0379",
@@ -6519,7 +6519,7 @@
      "lh": 1.4,
      "step": 2,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0380",
@@ -6535,7 +6535,7 @@
      "color": "#FFFFFF",
      "step": 2,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0381",
@@ -6552,7 +6552,7 @@
      "lh": 1.4,
      "step": 2,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0382",
@@ -6569,7 +6569,7 @@
      "lh": 1.4,
      "step": 2,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0383",
@@ -6586,7 +6586,7 @@
      "lh": 1.35,
      "step": 2,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0384",
@@ -6603,7 +6603,7 @@
      "weight": 700,
      "step": 3,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0385",
@@ -6620,7 +6620,7 @@
      "radius": 14,
      "step": 3,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0386",
@@ -6637,7 +6637,7 @@
      "lh": 1.4,
      "step": 3,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0387",
@@ -6654,7 +6654,7 @@
      "lh": 1.4,
      "step": 3,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0388",
@@ -6670,7 +6670,7 @@
      "color": "#FFFFFF",
      "step": 3,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0389",
@@ -6687,7 +6687,7 @@
      "lh": 1.4,
      "step": 3,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0390",
@@ -6704,7 +6704,7 @@
      "lh": 1.4,
      "step": 3,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0391",
@@ -6721,7 +6721,7 @@
      "lh": 1.35,
      "step": 3,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0392",
@@ -6738,7 +6738,7 @@
      "weight": 700,
      "step": 4,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0393",
@@ -6755,7 +6755,7 @@
      "radius": 14,
      "step": 4,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0394",
@@ -6772,7 +6772,7 @@
      "lh": 1.4,
      "step": 4,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0395",
@@ -6789,7 +6789,7 @@
      "lh": 1.4,
      "step": 4,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0396",
@@ -6805,7 +6805,7 @@
      "color": "#FFFFFF",
      "step": 4,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0397",
@@ -6822,7 +6822,7 @@
      "lh": 1.4,
      "step": 4,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0398",
@@ -6839,7 +6839,7 @@
      "lh": 1.4,
      "step": 4,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0399",
@@ -6856,7 +6856,7 @@
      "lh": 1.35,
      "step": 4,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0400",
@@ -6873,7 +6873,7 @@
      "weight": 700,
      "step": 5,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0401",
@@ -6890,7 +6890,7 @@
      "radius": 14,
      "step": 5,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0402",
@@ -6907,7 +6907,7 @@
      "lh": 1.4,
      "step": 5,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0403",
@@ -6924,7 +6924,7 @@
      "lh": 1.4,
      "step": 5,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0404",
@@ -6940,7 +6940,7 @@
      "color": "#FFFFFF",
      "step": 5,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0405",
@@ -6957,7 +6957,7 @@
      "lh": 1.4,
      "step": 5,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0406",
@@ -6974,7 +6974,7 @@
      "lh": 1.4,
      "step": 5,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0407",
@@ -6991,7 +6991,7 @@
      "lh": 1.35,
      "step": 5,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0408",
@@ -7095,7 +7095,7 @@
      "radius": 22,
      "step": 1,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0414",
@@ -7113,7 +7113,7 @@
      "ls": 0.08,
      "step": 1,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0415",
@@ -7130,7 +7130,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0416",
@@ -7146,7 +7146,7 @@
      "color": "#FFFFFF",
      "step": 1,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0417",
@@ -7163,7 +7163,7 @@
      "lh": 1.72,
      "step": 1,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0418",
@@ -7180,7 +7180,7 @@
      "radius": 22,
      "step": 2,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0419",
@@ -7198,7 +7198,7 @@
      "ls": 0.08,
      "step": 2,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0420",
@@ -7215,7 +7215,7 @@
      "lh": 1.4,
      "step": 2,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0421",
@@ -7231,7 +7231,7 @@
      "color": "#FFFFFF",
      "step": 2,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0422",
@@ -7248,7 +7248,7 @@
      "lh": 1.72,
      "step": 2,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0423",
@@ -7267,7 +7267,7 @@
      "anim": "pop",
      "emph": "pulse",
      "step": 2,
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0424",
@@ -7374,7 +7374,7 @@
      "weight": 600,
      "step": 1,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0430",
@@ -7388,7 +7388,7 @@
      "arrow": "end",
      "step": 1,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0431",
@@ -7406,7 +7406,7 @@
      "weight": 700,
      "step": 1,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0432",
@@ -7423,7 +7423,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0433",
@@ -7443,7 +7443,7 @@
      "weight": 600,
      "step": 2,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0434",
@@ -7457,7 +7457,7 @@
      "arrow": "end",
      "step": 2,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0435",
@@ -7475,7 +7475,7 @@
      "weight": 700,
      "step": 2,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0436",
@@ -7492,7 +7492,7 @@
      "lh": 1.4,
      "step": 2,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0437",
@@ -7512,7 +7512,7 @@
      "weight": 600,
      "step": 3,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0438",
@@ -7526,7 +7526,7 @@
      "arrow": "end",
      "step": 3,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0439",
@@ -7544,7 +7544,7 @@
      "weight": 700,
      "step": 3,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0440",
@@ -7561,7 +7561,7 @@
      "lh": 1.4,
      "step": 3,
      "anim": "drop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0441",
@@ -7577,7 +7577,7 @@
      "color": "#FFFFFF",
      "step": 3,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0442",
@@ -7594,7 +7594,7 @@
      "lh": 1.4,
      "step": 3,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0443",
@@ -7611,7 +7611,7 @@
      "lh": 1.45,
      "step": 3,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0444",
@@ -7629,7 +7629,7 @@
      "font": "mono",
      "step": 4,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0445",
@@ -7646,7 +7646,7 @@
      "lh": 1.4,
      "step": 4,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0446",
@@ -7733,7 +7733,7 @@
      "lh": 1.4,
      "step": 4,
      "anim": "fade",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0451",
@@ -7750,7 +7750,7 @@
      "lh": 1.6,
      "step": 4,
      "anim": "fade",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0452",
@@ -7904,7 +7904,7 @@
      "color": "#FFFFFF",
      "step": 1,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0461",
@@ -7922,7 +7922,7 @@
      "font": "mono",
      "step": 1,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0462",
@@ -7939,7 +7939,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0463",
@@ -7957,7 +7957,7 @@
      "valign": "middle",
      "step": 1,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0464",
@@ -7973,7 +7973,7 @@
      "color": "#FFFFFF",
      "step": 2,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0465",
@@ -7991,7 +7991,7 @@
      "font": "mono",
      "step": 2,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0466",
@@ -8008,7 +8008,7 @@
      "lh": 1.4,
      "step": 2,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0467",
@@ -8026,7 +8026,7 @@
      "valign": "middle",
      "step": 2,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0468",
@@ -8042,7 +8042,7 @@
      "color": "#FFFFFF",
      "step": 3,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0469",
@@ -8060,7 +8060,7 @@
      "font": "mono",
      "step": 3,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0470",
@@ -8077,7 +8077,7 @@
      "lh": 1.4,
      "step": 3,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0471",
@@ -8095,7 +8095,7 @@
      "valign": "middle",
      "step": 3,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0472",
@@ -8111,7 +8111,7 @@
      "color": "#FFFFFF",
      "step": 4,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0473",
@@ -8129,7 +8129,7 @@
      "font": "mono",
      "step": 4,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0474",
@@ -8146,7 +8146,7 @@
      "lh": 1.4,
      "step": 4,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0475",
@@ -8164,7 +8164,7 @@
      "valign": "middle",
      "step": 4,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0476",
@@ -8180,7 +8180,7 @@
      "color": "#FFFFFF",
      "step": 5,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0477",
@@ -8198,7 +8198,7 @@
      "font": "mono",
      "step": 5,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0478",
@@ -8215,7 +8215,7 @@
      "lh": 1.4,
      "step": 5,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0479",
@@ -8233,7 +8233,7 @@
      "valign": "middle",
      "step": 5,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0480",
@@ -8323,7 +8323,7 @@
      "lh": 1.25,
      "anim": "rise",
      "delay": 0.5,
-     "dur": 1.0
+     "dur": 1
     },
     {
      "id": "e0485",
@@ -8342,7 +8342,7 @@
      "radius": 22,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0486",
@@ -8360,7 +8360,7 @@
      "ls": 0.1,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0487",
@@ -8377,7 +8377,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0488",
@@ -8394,7 +8394,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     }
    ],
    "notes": "[시간] 2분\n\"지휘권 선언 전이므로 결정권은 현장지휘관인 소방서장에게 있습니다. 본부 지휘대장의 권고는 보완적 자문입니다. 받아들일지 판단하는 것도 서장의 몫입니다. 다만 본부장이 지휘권을 선언하면 그 순간부터 지휘는 본부장에게 일원화되고 서장은 지휘를 보조합니다. 중요한 것은 지금 누가 지휘관인지 현장의 모두가 아는 것입니다.\"\n[클릭] 착안점\n[구분] 인천 기준 — 상황은 교육용 가상 상황\n[출처] 인천소방본부 현장대응과 「긴급구조지휘대(통제단) 서·본부·청 단계적 운영 방안」(2025. 10.) 참고1 · 참고3 · 참고6 / 「2026년 인천광역시 긴급구조대응계획」 제1장 제2절 3.4",
@@ -8477,7 +8477,7 @@
      "lh": 1.18,
      "anim": "rise",
      "delay": 0.3,
-     "dur": 1.0
+     "dur": 1
     },
     {
      "id": "e0493",
@@ -8589,7 +8589,7 @@
      "weight": 700,
      "step": 1,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0499",
@@ -8606,7 +8606,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0500",
@@ -8624,7 +8624,7 @@
      "weight": 700,
      "step": 2,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0501",
@@ -8641,7 +8641,7 @@
      "lh": 1.4,
      "step": 2,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0502",
@@ -8659,7 +8659,7 @@
      "weight": 700,
      "step": 3,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0503",
@@ -8676,7 +8676,7 @@
      "lh": 1.4,
      "step": 3,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0504",
@@ -8694,7 +8694,7 @@
      "weight": 700,
      "step": 4,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0505",
@@ -8711,7 +8711,7 @@
      "lh": 1.4,
      "step": 4,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0506",
@@ -8729,7 +8729,7 @@
      "weight": 700,
      "step": 5,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0507",
@@ -8746,7 +8746,7 @@
      "lh": 1.4,
      "step": 5,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0508",
@@ -8764,7 +8764,7 @@
      "weight": 700,
      "step": 6,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0509",
@@ -8781,7 +8781,7 @@
      "lh": 1.4,
      "step": 6,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0510",
@@ -8897,7 +8897,7 @@
      "weight": 700,
      "anim": "pop",
      "step": 1,
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0517",
@@ -8912,7 +8912,7 @@
      "dash": true,
      "step": 1,
      "anim": "fade",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0518",
@@ -8927,7 +8927,7 @@
      "dash": true,
      "step": 1,
      "anim": "fade",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0519",
@@ -8944,7 +8944,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "fade",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0520",
@@ -9067,7 +9067,7 @@
      "radius": 40,
      "step": 1,
      "anim": "zoom",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0527",
@@ -9084,7 +9084,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "zoom",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0528",
@@ -9103,7 +9103,7 @@
      "radius": 30,
      "step": 2,
      "anim": "zoom",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0529",
@@ -9120,7 +9120,7 @@
      "lh": 1.4,
      "step": 2,
      "anim": "zoom",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0530",
@@ -9137,7 +9137,7 @@
      "lh": 1.4,
      "step": 2,
      "anim": "zoom",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0531",
@@ -9155,7 +9155,7 @@
      "weight": 700,
      "step": 3,
      "anim": "pop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0532",
@@ -9272,7 +9272,7 @@
      "lh": 1.4,
      "step": 2,
      "anim": "fade",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0538",
@@ -9289,7 +9289,7 @@
      "lh": 1.5,
      "step": 2,
      "anim": "fade",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0539",
@@ -9306,7 +9306,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "fade",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0540",
@@ -9323,7 +9323,7 @@
      "lh": 1.5,
      "step": 1,
      "anim": "fade",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0541",
@@ -9339,7 +9339,7 @@
      "color": "#FFFFFF",
      "step": 4,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0542",
@@ -9356,7 +9356,7 @@
      "lh": 1.4,
      "step": 4,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0543",
@@ -9373,7 +9373,7 @@
      "lh": 1.5,
      "step": 4,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0544",
@@ -9477,7 +9477,7 @@
      "radius": 22,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0550",
@@ -9494,7 +9494,7 @@
      "lh": 1.25,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0551",
@@ -9510,7 +9510,7 @@
      "color": "#FFFFFF",
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0552",
@@ -9527,7 +9527,7 @@
      "lh": 1.45,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0553",
@@ -9544,7 +9544,7 @@
      "lh": 1.5,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0554",
@@ -9561,7 +9561,7 @@
      "radius": 22,
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0555",
@@ -9578,7 +9578,7 @@
      "lh": 1.25,
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0556",
@@ -9594,7 +9594,7 @@
      "color": "#FFFFFF",
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0557",
@@ -9611,7 +9611,7 @@
      "lh": 1.45,
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0558",
@@ -9628,7 +9628,7 @@
      "lh": 1.5,
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0559",
@@ -9645,7 +9645,7 @@
      "radius": 22,
      "step": 3,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0560",
@@ -9662,7 +9662,7 @@
      "lh": 1.25,
      "step": 3,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0561",
@@ -9678,7 +9678,7 @@
      "color": "#FFFFFF",
      "step": 3,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0562",
@@ -9695,7 +9695,7 @@
      "lh": 1.45,
      "step": 3,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0563",
@@ -9712,7 +9712,7 @@
      "lh": 1.5,
      "step": 3,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0564",
@@ -9729,7 +9729,7 @@
      "radius": 22,
      "step": 4,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0565",
@@ -9746,7 +9746,7 @@
      "lh": 1.25,
      "step": 4,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0566",
@@ -9762,7 +9762,7 @@
      "color": "#FFFFFF",
      "step": 4,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0567",
@@ -9779,7 +9779,7 @@
      "lh": 1.45,
      "step": 4,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0568",
@@ -9796,7 +9796,7 @@
      "lh": 1.5,
      "step": 4,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0569",
@@ -9813,7 +9813,7 @@
      "radius": 22,
      "step": 5,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0570",
@@ -9830,7 +9830,7 @@
      "lh": 1.25,
      "step": 5,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0571",
@@ -9846,7 +9846,7 @@
      "color": "#FFFFFF",
      "step": 5,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0572",
@@ -9863,7 +9863,7 @@
      "lh": 1.45,
      "step": 5,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0573",
@@ -9880,7 +9880,7 @@
      "lh": 1.5,
      "step": 5,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0574",
@@ -9897,7 +9897,7 @@
      "lh": 1.6,
      "step": 6,
      "anim": "fade",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0575",
@@ -10001,7 +10001,7 @@
      "g": "g0580",
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0582",
@@ -10020,7 +10020,7 @@
      "g": "g0580",
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0583",
@@ -10038,7 +10038,7 @@
      "g": "g0580",
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0584",
@@ -10056,7 +10056,7 @@
      "g": "g0580",
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0586",
@@ -10073,7 +10073,7 @@
      "g": "g0585",
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0587",
@@ -10092,7 +10092,7 @@
      "g": "g0585",
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0588",
@@ -10110,7 +10110,7 @@
      "g": "g0585",
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0589",
@@ -10128,7 +10128,7 @@
      "g": "g0585",
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0591",
@@ -10145,7 +10145,7 @@
      "g": "g0590",
      "step": 3,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0592",
@@ -10164,7 +10164,7 @@
      "g": "g0590",
      "step": 3,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0593",
@@ -10182,7 +10182,7 @@
      "g": "g0590",
      "step": 3,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0594",
@@ -10200,7 +10200,7 @@
      "g": "g0590",
      "step": 3,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0596",
@@ -10217,7 +10217,7 @@
      "g": "g0595",
      "step": 4,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0597",
@@ -10236,7 +10236,7 @@
      "g": "g0595",
      "step": 4,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0598",
@@ -10254,7 +10254,7 @@
      "g": "g0595",
      "step": 4,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0599",
@@ -10272,7 +10272,7 @@
      "g": "g0595",
      "step": 4,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0600",
@@ -10289,7 +10289,7 @@
      "radius": 22,
      "step": 5,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0601",
@@ -10306,7 +10306,7 @@
      "lh": 1.4,
      "step": 5,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0602",
@@ -10323,7 +10323,7 @@
      "lh": 1.5,
      "step": 5,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0603",
@@ -10510,7 +10510,7 @@
      "color": "#FFFFFF",
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0614",
@@ -10527,7 +10527,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0615",
@@ -10544,7 +10544,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0616",
@@ -10562,7 +10562,7 @@
      "valign": "middle",
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0617",
@@ -10578,7 +10578,7 @@
      "color": "#FFFFFF",
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0618",
@@ -10595,7 +10595,7 @@
      "lh": 1.4,
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0619",
@@ -10612,7 +10612,7 @@
      "lh": 1.4,
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0620",
@@ -10630,7 +10630,7 @@
      "valign": "middle",
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0621",
@@ -10646,7 +10646,7 @@
      "color": "#FFFFFF",
      "step": 3,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0622",
@@ -10663,7 +10663,7 @@
      "lh": 1.4,
      "step": 3,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0623",
@@ -10680,7 +10680,7 @@
      "lh": 1.4,
      "step": 3,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0624",
@@ -10698,7 +10698,7 @@
      "valign": "middle",
      "step": 3,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0625",
@@ -10788,7 +10788,7 @@
      "lh": 1.25,
      "anim": "rise",
      "delay": 0.5,
-     "dur": 1.0
+     "dur": 1
     },
     {
      "id": "e0630",
@@ -10807,7 +10807,7 @@
      "radius": 22,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0631",
@@ -10825,7 +10825,7 @@
      "ls": 0.1,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0632",
@@ -10842,7 +10842,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0633",
@@ -10859,7 +10859,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     }
    ],
    "notes": "[시간] 2분\n\"세 가지를 지정합니다. 첫째, 누가 어디서 언제 브리핑할지. 둘째, 부구청장과 경찰이 보낸 연락관이 앉을 자리. 셋째, 모든 정보가 모이는 창구인 상황조사반. 가족 문의는 지휘소가 아니라 지자체 통합지원본부로 연결합니다.\"\n[클릭] 착안점\n[구분] 법정 사항 + 인천 기준 — 상황은 교육용 가상 상황. 가족 문의의 통합지원본부 연결은 강사 의견\n[출처] 「재난 및 안전관리 기본법」(법률 제22055호, 2027. 4. 9. 시행본 기준 — 해당 조문은 2025년 이전 개정 표시만 있음) 제52조 제7 ~ 9항 / 인천소방본부 현장대응과 「긴급구조통제단(지휘대) 현장지휘소 운영 계획」(2025. 3.) Ⅳ",
@@ -10942,7 +10942,7 @@
      "lh": 1.18,
      "anim": "rise",
      "delay": 0.3,
-     "dur": 1.0
+     "dur": 1
     },
     {
      "id": "e0638",
@@ -11068,7 +11068,7 @@
      "color": "#FFFFFF",
      "step": 1,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0645",
@@ -11086,7 +11086,7 @@
      "font": "mono",
      "step": 1,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0646",
@@ -11103,7 +11103,7 @@
      "lh": 1.35,
      "step": 1,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0647",
@@ -11273,7 +11273,7 @@
      "radius": 22,
      "step": 2,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0657",
@@ -11290,7 +11290,7 @@
      "lh": 1.4,
      "step": 2,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0658",
@@ -11306,7 +11306,7 @@
      "color": "#FFFFFF",
      "step": 2,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0659",
@@ -11323,7 +11323,7 @@
      "lh": 1.6,
      "step": 2,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0660",
@@ -11340,7 +11340,7 @@
      "radius": 22,
      "step": 3,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0661",
@@ -11357,7 +11357,7 @@
      "lh": 1.4,
      "step": 3,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0662",
@@ -11373,7 +11373,7 @@
      "color": "#FFFFFF",
      "step": 3,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0663",
@@ -11390,7 +11390,7 @@
      "lh": 1.6,
      "step": 3,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0664",
@@ -11406,7 +11406,7 @@
      "color": "#FFFFFF",
      "step": 4,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0665",
@@ -11423,7 +11423,7 @@
      "lh": 1.4,
      "step": 4,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0666",
@@ -11440,7 +11440,7 @@
      "lh": 1.55,
      "step": 4,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0667",
@@ -11787,7 +11787,7 @@
      "radius": 18,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0687",
@@ -11804,7 +11804,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0688",
@@ -11821,7 +11821,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0689",
@@ -12168,7 +12168,7 @@
      "radius": 18,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0709",
@@ -12185,7 +12185,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0710",
@@ -12202,7 +12202,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0711",
@@ -12549,7 +12549,7 @@
      "radius": 18,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0731",
@@ -12566,7 +12566,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0732",
@@ -12583,7 +12583,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0733",
@@ -12689,7 +12689,7 @@
      "color": "#FFFFFF",
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0739",
@@ -12707,7 +12707,7 @@
      "weight": 700,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0740",
@@ -12831,7 +12831,7 @@
      "color": "#FFFFFF",
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0747",
@@ -12849,7 +12849,7 @@
      "weight": 700,
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0748",
@@ -12973,7 +12973,7 @@
      "color": "#FFFFFF",
      "step": 3,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0755",
@@ -12991,7 +12991,7 @@
      "weight": 700,
      "step": 3,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0756",
@@ -13115,7 +13115,7 @@
      "color": "#FFFFFF",
      "step": 4,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0763",
@@ -13133,7 +13133,7 @@
      "weight": 700,
      "step": 4,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0764",
@@ -13318,7 +13318,7 @@
      "lh": 1.18,
      "anim": "rise",
      "delay": 0.3,
-     "dur": 1.0
+     "dur": 1
     },
     {
      "id": "e0771",
@@ -13336,7 +13336,7 @@
      "font": "mono",
      "step": 1,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0772",
@@ -13353,7 +13353,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0773",
@@ -13371,7 +13371,7 @@
      "font": "mono",
      "step": 2,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0774",
@@ -13388,7 +13388,7 @@
      "lh": 1.4,
      "step": 2,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0775",
@@ -13406,7 +13406,7 @@
      "font": "mono",
      "step": 3,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0776",
@@ -13423,7 +13423,7 @@
      "lh": 1.4,
      "step": 3,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0780",
@@ -13439,7 +13439,7 @@
      "align": "left",
      "lh": 1.4,
      "anim": "fade",
-     "delay": 1.0
+     "delay": 1
     }
    ],
    "notes": "[시간] 5분\n\"세 문장으로 정리합니다. 대응단계는 자원, 통제단은 지휘, 둘은 따로 판단합니다. 지휘권은 도착이 아니라 선언으로 넘어갑니다. 하나의 현장에는 하나의 지휘체계. 질문 받겠습니다.\"\n[클릭] 문장마다 한 번씩(3번)\n[구분] 강사 의견(종합)",
@@ -13454,5 +13454,7 @@
     "speed": 0.8
    }
   }
- ]
+ ],
+ "guestFrom": "",
+ "folder": "게스트 공유"
 }
