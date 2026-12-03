@@ -271,6 +271,10 @@ section.card{box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.07)}
 #stdQ{flex:1 1 280px;max-width:460px;padding:9px 12px;border-radius:9px;border:1px solid rgba(150,190,255,.3);background:rgba(1,4,39,.6);color:var(--ink)}#stdQ:focus{outline:none;border-color:var(--cy);box-shadow:0 0 0 2px rgba(95,212,255,.25)}
 #stdBody{display:flex;flex-direction:column;gap:24px}
 details.rq,details.rg,section.qa{scroll-margin-top:72px}
+.qadrop{display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;padding:22px 16px;border-radius:12px;border:2px dashed rgba(95,212,255,.45);background:rgba(95,212,255,.05);cursor:pointer;transition:background .15s,border-color .15s}.qadrop:hover,body.qa-drag .qadrop{background:rgba(95,212,255,.14);border-color:var(--cy)}.qadrop b{font-size:16px}.qadrop span{font-size:13px;color:var(--muted);max-width:640px}
+body.qa-drag section.qa{outline:2px dashed rgba(255,138,61,.4);outline-offset:-2px}section.qa.drop{outline:3px solid var(--or)!important;background:rgba(255,138,61,.1)}
+.qafiles{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.qaf{display:inline-flex;gap:6px;align-items:center;padding:4px 6px 4px 12px;border-radius:999px;border:1px solid rgba(150,190,255,.3);background:rgba(255,255,255,.04)}.qaf.on{border-color:var(--cy);background:rgba(95,212,255,.12)}.qaf small{color:var(--muted)}
+.qaview iframe{width:100%;height:min(80vh,900px);border:1px solid rgba(150,190,255,.3);border-radius:10px;background:#fff}.qaview img{max-width:100%;border-radius:10px;border:1px solid rgba(150,190,255,.3)}.qaview .row{margin-top:8px}
 details.rq,details.rg{border:1px solid rgba(150,190,255,.16);border-radius:10px;background:rgba(1,4,39,.35)}details.rq+details.rq,details.rg+details.rg{margin-top:-6px}details.rq.ok{border-color:rgba(111,227,165,.35)}
 details.rq>summary,details.rg>summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:flex-start;padding:11px 14px;font-weight:500}details>summary::-webkit-details-marker{display:none}
 details.rq>summary::before,details.rg>summary::before{content:'▸';color:var(--cy);flex:none;transition:transform .15s}details[open].rq>summary::before,details[open].rg>summary::before{transform:rotate(90deg)}
@@ -853,9 +857,14 @@ function stdBody(){
     ${links.length?`<p class="row"><span class="muted">관련 요건</span>${links.map(l=>`<button class="chip" data-act="stdopen" data-id="${esc(l)}">${esc(l)}</button>`).join('')}</p>`:''}
     <details class="rg" data-qa="${a.id}"${stdUi.qa.has(a.id)||Q?' open':''}><summary>회신 원문</summary><pre class="lawtxt">${hl(a.answer||'',Q)}</pre></details>
     <details class="rg" data-qa="q${a.id}"${stdUi.qa.has('q'+a.id)?' open':''}><summary>내 질의 원문</summary><pre class="lawtxt">${hl(a.question||'',Q)}</pre></details>
+    <div class="qafiles"><b>원본 파일</b>${(a.files||[]).map(f=>`<span class="qaf${qaView.id===f.id?' on':''}"><button class="link" data-act="qaview" data-id="${f.id}" title="화면에서 보기">${esc(f.name)}</button><small class="mono">${fsize(f.size)}</small><button class="x" data-act="qadown" data-id="${f.id}">내려받기</button><button class="x" data-act="qafdel" data-id="${f.id}" data-qa="${a.id}" data-admin>빼기</button></span>`).join('')||'<span class="muted">아직 없습니다</span>'}
+     <label class="btn sm" data-admin>파일 붙이기<input type="file" hidden multiple accept=".pdf,image/*" data-qafile="${a.id}"></label><span class="muted small" data-admin>이 카드에 PDF · 사진을 끌어다 놓아도 됩니다</span></div>
+    ${(a.files||[]).some(f=>f.id===qaView.id)?`<div class="qaview">${qaView.url?(/pdf/.test(qaView.type)?`<iframe src="${qaView.url}" title="원본 파일"></iframe>`:`<img src="${qaView.url}" alt="원본 파일">`)+`<p class="row"><a class="btn sm" href="${qaView.url}" target="_blank" rel="noopener">새 창으로 크게 보기</a><button class="btn sm" data-act="qaview" data-id="">닫기</button></p>`:`<p class="muted">${esc(qaView.msg||'여는 중…')}</p>`}</div>`:''}
     <div class="row" data-admin><button class="btn sm" data-act="stdedit" data-id="${a.id}">${ed?'고치기 닫기':'고치기'}</button><button class="x" data-act="del" data-path="a:qa" data-i="${i}">삭제</button></div>
     ${ed?`<div class="form" data-path="a:qa">${APP.qa.cols.map(c=>`<label class="${c.t==='a'?'wide':''}">${esc(c.l)}${cell(a,c,`data-i="${i}" data-k="${c.k}"`)}</label>`).join('')}</div>`:''}</section>`};
-  const qaHead=`<section class="card"><h3>질의회신 <small>${QA.length}건 · 관리자만 보는 암호화 자료</small></h3><p class="row" data-admin><button class="btn" data-act="add" data-path="a:qa">+ 회신 추가</button><label class="btn">질의회신 파일 가져오기<input type="file" hidden accept=".json" data-qaimp></label><span class="muted">국민신문고 등에서 받은 회신을 기관 · 날짜 · 질의 · 회신 · 요지로 적어 둡니다. [저장]하면 암호화되어 올라갑니다.</span></p>${qaLocked?'<p class="locknote">질의회신은 암호화되어 있어 관리자 열쇠가 있어야 볼 수 있습니다.</p>':''}${ex.brief?`<div class="gist"><b>회신을 함께 보면</b><div>${hl(ex.brief,Q)}</div></div>`:''}</section>`;
+  const qaHead=`<section class="card"><h3>질의회신 <small>${QA.length}건 · 관리자만 보는 암호화 자료</small></h3>
+   <label class="qadrop" data-admin><input type="file" hidden multiple accept=".pdf,image/*,.json" data-qaimp><b>회신 PDF를 여기에 끌어다 놓으세요</b><span>또는 눌러서 파일 고르기 · 파일마다 새 회신 카드가 만들어지고 원본이 붙습니다(이미 있는 회신에 붙이려면 그 카드에 놓기). 가져오기 파일(.json)도 됩니다.</span></label>
+   <p class="row" data-admin><button class="btn" data-act="add" data-path="a:qa">+ 빈 회신 추가</button><span class="muted">붙인 파일은 암호화해서 바로 올리고, 카드 내용은 [저장]하면 암호화되어 올라갑니다.</span></p>${qaLocked?'<p class="locknote">질의회신은 암호화되어 있어 관리자 열쇠가 있어야 볼 수 있습니다.</p>':''}${ex.brief?`<div class="gist"><b>회신을 함께 보면</b><div>${hl(ex.brief,Q)}</div></div>`:''}</section>`;
   const opens=[...(CRIT.open||[]).map(o=>Object.assign({},o,(ex.open||{})[o.id]||{})),...((ex.openNew)||[])];
   const openHTML=o=>`<details class="rq${o.state==='풀림'?' ok':''}" open><summary><span class="rid mono">${esc(o.id)}</span><span class="rt">${hl(o.t,Q)}</span><span class="rb">${pill(o.state||'확인 필요')}</span></summary><div class="rqb one"><div class="rqcol"><p>${hl(o.d,Q)}</p>${o.res?`<p class="rnote qa"><b>질의회신 반영</b> ${hl(o.res,Q)}</p>`:''}<p class="muted">물어볼 곳: ${esc(o.ask||'미정')}</p>${(o.links||[]).length?`<p class="row"><span class="muted">관련 요건</span>${o.links.map(l=>`<button class="chip" data-act="stdopen" data-id="${esc(l)}">${esc(l)}</button>`).join('')}</p>`:''}</div></div></details>`;
   if(Q){ // 검색: 요건 · 규정 · 질의회신을 한 번에
@@ -897,12 +906,57 @@ document.addEventListener('toggle',e=>{const d=e.target;if(!d.dataset||stdUi.q)r
 async function importQA(f){
   let d;try{d=JSON.parse(await f.text())}catch{throw new Error('파일을 읽지 못했습니다')}
   if(!d||d.kind!=='drone-qa')throw new Error('질의회신 가져오기 파일이 아닙니다');
-  const L=appList('qa');let a=0,u=0;for(const r of d.items||[]){const i=L.findIndex(x=>x.id===r.id);if(i>=0){L[i]=Object.assign({},r);u++}else{L.push(Object.assign({},r));a++}}
+  const L=appList('qa');let a=0,u=0;for(const r of d.items||[]){const i=L.findIndex(x=>x.id===r.id);if(i>=0){L[i]=Object.assign({},r,L[i].files?{files:L[i].files}:{});u++}else{L.push(Object.assign({},r));a++}}
   if(d.extra)store.app.qa.extra=Object.assign({},store.app.qa.extra||{},d.extra);
   save('app','qa');stdUi.tab='qa';render();return `질의회신 ${a}건을 넣었습니다${u?` (${u}건은 새 내용으로 바꿈)`:''} — [저장]하면 암호화되어 올라갑니다`;
 }
-document.addEventListener('change',async e=>{const inp=e.target;if(!inp.dataset||inp.dataset.qaimp===undefined)return;const f=inp.files&&inp.files[0];inp.value='';if(!f||!EDIT)return;
-  try{setSave(await importQA(f))}catch(err){setSave('질의회신을 가져오지 못했습니다: '+(err&&err.message||err),true)}});
+// ---------- 질의회신 원본 파일(PDF · 사진): 암호화해서 저장소의 drone/qa/ 에 한 개씩 올린다 ----------
+const QADIR='drone/qa/',QAMAX=20*1024*1024,qaMem={},qaView={id:'',url:'',type:'',msg:''};
+const fsize=n=>n>1048576?(n/1048576).toFixed(1)+'MB':Math.max(1,Math.round(num(n)/1024))+'KB';
+const ab2b64=buf=>{const u=new Uint8Array(buf);let t='';for(let i=0;i<u.length;i+=0x8000)t+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(t)};
+const b642blob=(b,type)=>new Blob([Uint8Array.from(atob(b),c=>c.charCodeAt(0))],{type:type||'application/octet-stream'});
+const qaFileOf=id=>{for(const a of appList('qa'))for(const f of a.files||[])if(f.id===id)return f;return null};
+async function qaPutFile(file){ // 암호화해서 올리고 { id, name, size, type, at } 를 돌려준다
+  if(file.size>QAMAX)throw new Error(`${file.name}: 20MB 를 넘습니다`);
+  if(!TSStore.repo().token)throw Object.assign(new Error('GitHub 연결이 필요합니다 — [저장]을 눌러 토큰을 넣은 뒤 다시 해 주세요'),{code:'notoken'});
+  await ensureKey();const b=ab2b64(await file.arrayBuffer()),id='f'+uid(),type=file.type||(/\.pdf$/i.test(file.name)?'application/pdf':'');
+  await TSStore.filePut(QADIR+id+'.json',JSON.stringify(await TSAccess.encryptJson({name:file.name,type,b64:b})),'DRONE MASTER 질의회신 첨부');
+  qaMem[id]={name:file.name,type,b64:b};return{id,name:file.name,size:file.size,type,at:new Date().toISOString().slice(0,10)};
+}
+async function qaGetFile(id){ // 방금 올린 것은 이 기기에, 아니면 배포본 → 안 보이면(배포 전) GitHub 에서 바로
+  if(qaMem[id])return qaMem[id];let enc=null;
+  try{const r=await fetch(QADIR+id+'.json?t='+Date.now(),{cache:'no-store'});if(r.ok)enc=await r.json()}catch{}
+  if(!enc){const c=TSStore.repo();if(c.token){try{const r=await fetch(`https://api.github.com/repos/${c.owner}/${c.repo}/contents/taestep/${QADIR}${id}.json?ref=${encodeURIComponent(c.branch)}&t=${Date.now()}`,{headers:{Accept:'application/vnd.github.raw+json',Authorization:'Bearer '+c.token}});if(r.ok)enc=await r.json()}catch{}}}
+  if(!enc)throw new Error('파일을 찾지 못했습니다 — 올린 직후라면 2~5분 뒤(배포가 끝난 뒤) 다시 열어 주세요');
+  const o=await TSAccess.decryptJson(enc);if(!o)throw new Error('열쇠가 맞지 않아 열 수 없습니다');return qaMem[id]=o;
+}
+async function qaAttach(files,qaId){ // qaId 가 있으면 그 회신에 붙이고, 없으면 파일마다 새 회신을 만든다
+  const L=appList('qa');let n=0;const bad=[];
+  for(const f of files){
+    if(/\.json$/i.test(f.name)){try{setSave(await importQA(f))}catch(e){bad.push(f.name+': '+(e.message||e))}continue}
+    if(!/\.pdf$/i.test(f.name)&&!/^image\//.test(f.type)){bad.push(f.name+': PDF · 사진만 붙일 수 있습니다');continue}
+    try{setSave(`${f.name} 암호화해서 올리는 중…`);const meta=await qaPutFile(f);
+      let a=qaId&&L.find(x=>x.id===qaId);if(!a){a=newRow(APP.qa.cols,{title:f.name.replace(/\.[^.]+$/,''),org:''});L.push(a);stdUi.edit.add(a.id)}
+      (a.files??=[]).push(meta);n++}catch(e){bad.push(e.message||String(e));if(e.code==='notoken')break}
+  }
+  if(n){save('app','qa');stdUi.tab='qa';stdUi.q='';render()}
+  if(bad.length)setSave(bad.join(' / '),true);else if(n)setSave(`원본 파일 ${n}개를 붙였습니다 — 카드 내용을 확인하고 [저장]하세요`);
+}
+async function qaShow(id,down){
+  if(!id){if(qaView.url)URL.revokeObjectURL(qaView.url);Object.assign(qaView,{id:'',url:'',type:'',msg:''});return render()}
+  const meta=qaFileOf(id);if(!down){if(qaView.url)URL.revokeObjectURL(qaView.url);Object.assign(qaView,{id,url:'',type:'',msg:'여는 중…'});render()}
+  try{const o=await qaGetFile(id),url=URL.createObjectURL(b642blob(o.b64,o.type));
+    if(down){const a=document.createElement('a');a.href=url;a.download=o.name||(meta&&meta.name)||'file';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);return}
+    Object.assign(qaView,{id,url,type:o.type||'',msg:''})}catch(e){if(down)return setSave(e.message||String(e),true);qaView.msg=e.message||String(e)}
+  render();
+}
+document.addEventListener('change',async e=>{const inp=e.target,d=inp.dataset;if(!d||(d.qaimp===undefined&&!d.qafile))return;const fs=[...(inp.files||[])];inp.value='';if(!fs.length||!EDIT)return;await qaAttach(fs,d.qafile||'')});
+// 끌어다 놓기: 지정 기준 화면 어디에 놓아도 받는다(회신 카드 위 = 그 회신에, 그 밖 = 새 회신)
+const dragHasFiles=e=>EDIT&&route==='standards'&&e.dataTransfer&&[...(e.dataTransfer.types||[])].includes('Files');
+let dragT=0;
+addEventListener('dragover',e=>{if(!dragHasFiles(e))return;e.preventDefault();e.dataTransfer.dropEffect='copy';document.body.classList.add('qa-drag');
+  const c=e.target.closest&&e.target.closest('section.qa');document.querySelectorAll('section.qa.drop').forEach(x=>x!==c&&x.classList.remove('drop'));if(c)c.classList.add('drop');clearTimeout(dragT);dragT=setTimeout(()=>{document.body.classList.remove('qa-drag');document.querySelectorAll('section.qa.drop').forEach(x=>x.classList.remove('drop'))},180)});
+addEventListener('drop',async e=>{if(!dragHasFiles(e))return;e.preventDefault();document.body.classList.remove('qa-drag');const c=e.target.closest&&e.target.closest('section.qa');const fs=[...e.dataTransfer.files];if(fs.length)await qaAttach(fs,c?c.id.replace(/^qa-/,''):'')});
 function sitesView(){
   const S=appList('sites'),Q=appList('quotes'),cols=APP.sites.cols.filter(c=>c.k!=='name');
   const sum=Q.reduce((s,r)=>s+num(r.qty)*num(r.unit),0),bud=S.reduce((s,r)=>s+num(r.budget),0);
@@ -1026,6 +1080,9 @@ document.addEventListener('click',async e=>{
     case 'stdreg':stdUi.tab='reg';stdUi.q='';stdUi.reg.add(d.id);render();setTimeout(()=>{const x=document.getElementById('rg-'+d.id);if(x){x.open=true;x.scrollIntoView({block:'start',behavior:'smooth'})}},60);break;
     case 'stdqa':stdUi.tab='qa';stdUi.q='';stdUi.qa.add(d.id);render();setTimeout(()=>{const x=document.getElementById('qa-'+d.id);if(x)x.scrollIntoView({block:'start',behavior:'smooth'})},60);break;
     case 'stdopen':stdUi.tab='req';stdUi.q='';stdUi.cat='';stdUi.open.add(d.id);render();setTimeout(()=>{const x=document.querySelector('[data-rq="'+d.id+'"]');if(x){x.open=true;x.scrollIntoView({block:'center',behavior:'smooth'})}},60);break;
+    case 'qaview':qaShow(d.id===qaView.id?'':d.id);break;
+    case 'qadown':qaShow(d.id,true);break;
+    case 'qafdel':{const a=appList('qa').find(x=>x.id===d.qa);if(!a)break;if(b.dataset.armed){a.files=(a.files||[]).filter(f=>f.id!==d.id);if(qaView.id===d.id)Object.assign(qaView,{id:'',url:''});save('app','qa');render()}else{b.dataset.armed='1';b.textContent='한 번 더 누르면 뺍니다';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='빼기'}},3000)}break}
     case 'stdedit':stdUi.edit.has(d.id)?stdUi.edit.delete(d.id):stdUi.edit.add(d.id);render();break;
     case 'showAll':onlyOpen=false;$('#onlyOpen').checked=false;try{localStorage.setItem(LS+'-f','')}catch{};markFilter();render();break;
     case 'dashf':dashF=d.f;render();break;
