@@ -240,6 +240,7 @@ header.top .btn{color:#EAF1FF;border-color:rgba(150,190,255,.32);background:rgba
 header.top .btn:hover{background:rgba(95,212,255,.12);border-color:rgba(95,212,255,.55)}
 header.top .btn.primary,.btn.pri,.btn.primary{color:var(--on-red)}
 .switch{border-color:rgba(150,190,255,.32);background:rgba(1,4,39,.45)}
+.switch.on{border-color:#FF8A3D;background:rgba(255,138,61,.16);color:#FFD9BD;box-shadow:0 0 0 1px rgba(255,138,61,.35)} .switch.on::after{content:'걸러 보는 중';margin-left:2px;padding:1px 7px;border-radius:999px;background:#FF8A3D;color:#1B0E02;font-size:11px;font-weight:700}
 .hm-mode{background:rgba(1,4,39,.5);border-color:rgba(150,190,255,.28)} .hm-mode button{color:#9FB1D3}
 .hm-mode.is-gst button.on{background:#EAF1FF;color:#010427} .hm-mode.is-adm button.on{background:var(--or);color:var(--on-red)}
 /* 왼쪽 메뉴 */
@@ -588,7 +589,7 @@ function table(path,{filter}={}){
   const rows=list.map((r,i)=>[r,i]).filter(([r])=>(!filter||filter(r))&&(!onlyOpen||check(r,cols).open));
   const body=rows.map(([r,i])=>{const ck=check(r,cols);return `<tr class="${ck.alerts.length?'alert':ck.open?'open':''}">${cols.map(c=>`<td>${cell(r,c,`data-i="${i}" data-k="${c.k}"`)}</td>`).join('')}<td><button class="x" data-act="del" data-path="${path}" data-admin data-i="${i}">삭제</button></td></tr>`}).join('');
   return `<div class="tbl-wrap"><table class="grid" data-path="${path}"><thead><tr>${cols.map(c=>`<th class="w-${c.t}">${esc(c.l)}${c.req?'<span class="req" aria-label="필수">*</span>':''}</th>`).join('')}<th></th></tr></thead>
-  <tbody>${body||`<tr><td colspan="${cols.length+1}" class="empty">${onlyOpen&&list.length?'미완료·확인 필요 항목이 없습니다.':(EDIT?'아직 항목이 없습니다. ‘행 추가’로 입력을 시작하세요.':'아직 입력된 항목이 없습니다.')}</td></tr>`}</tbody></table></div>
+  <tbody>${body||`<tr><td colspan="${cols.length+1}" class="empty">${onlyOpen&&list.length?`입력된 ${list.length}건은 모두 빠진 곳 없이 채워져 있습니다. 지금은 ‘미완료·확인 필요만 보기’가 켜져 있어 보이지 않습니다. <button class="btn sm" data-act="showAll" style="margin-left:6px">전체 ${list.length}건 보기</button>`:(EDIT?'아직 항목이 없습니다. ‘행 추가’로 입력을 시작하세요.':'아직 입력된 항목이 없습니다.')}</td></tr>`}</tbody></table></div>
   <div class="tbl-foot"><button class="btn" data-act="add" data-path="${path}" data-admin>+ 행 추가</button><span class="muted">${list.length}건${onlyOpen?` 중 ${rows.length}건 표시`:''}</span></div>`;
 }
 const form=(f,obj,cols,wide)=>`<div class="form">${cols.map(c=>`<label class="${wide||c.t==='a'?'wide':''}">${esc(c.l)}${c.req?'<span class="req">*</span>':''}${cell(obj,c,`data-f="${f}" data-k="${c.k}"`)}</label>`).join('')}</div>`;
@@ -890,8 +891,10 @@ document.addEventListener('change',async e=>{
   const f=inp.files&&inp.files[0];inp.value='';if(!f||!EDIT)return;
   try{setSave(await importRoster(inp.dataset.roster,f))}catch(err){setSave('명단을 가져오지 못했습니다: '+(err&&err.message||err),true)}
 });
-$('#onlyOpen').addEventListener('change',e=>{onlyOpen=e.target.checked;try{localStorage.setItem(LS+'-f',onlyOpen?'1':'')}catch{};render()});
+const markFilter=()=>{const l=$('#onlyOpen').closest('.switch');if(l)l.classList.toggle('on',onlyOpen)}; // 켜져 있으면 눈에 띄게
+$('#onlyOpen').addEventListener('change',e=>{onlyOpen=e.target.checked;try{localStorage.setItem(LS+'-f',onlyOpen?'1':'')}catch{};markFilter();render()});
 try{onlyOpen=!!localStorage.getItem(LS+'-f');$('#onlyOpen').checked=onlyOpen}catch{}
+markFilter();
 
 function armed(b,msg='한 번 더 누르면 삭제'){
   if(b.dataset.armed)return true;
@@ -904,6 +907,7 @@ document.addEventListener('click',async e=>{
   switch(d.act){
     case 'go':if(d.tab)tab=d.tab;else if(d.route.startsWith('c-'))tab='overview';location.hash=d.route;if(('#'+d.route)===location.hash)render();break;
     case 'tab':tab=d.tab;render();break;
+    case 'showAll':onlyOpen=false;$('#onlyOpen').checked=false;try{localStorage.setItem(LS+'-f','')}catch{};markFilter();render();break;
     case 'dashf':dashF=d.f;render();break;
     case 'media-add':addMedia(d.id,b);break;
     case 'copylink':{const t=d.link;try{await navigator.clipboard.writeText(t);b.textContent='복사됨'}catch{prompt('공유 링크를 복사하세요',t)}setTimeout(()=>b.textContent='공유 링크 복사',2000);break}
