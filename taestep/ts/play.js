@@ -96,17 +96,16 @@
   const seek = (from, d) => { let n = from + d, k = 0; while (k++ <= N) { if (deck.loop) n = (n + N) % N; if (n < 0 || n >= N) return -1; if (!S[n].hidden) return n; n += d; } return -1; };
   /* 자동 넘김: 장의 auto = 초(그 시간이 지나면 다음 장) · "video"(자동 재생 영상이 끝나면 다음 장). 손으로 넘기면 새 장 기준으로 다시 잰다 */
   let autoT = 0;
+  /* 음량(이 기기에 기억): v = 0~1, off = 음소거 */
+  const vol = (() => { let o = {}; try { o = JSON.parse(localStorage.getItem('taestep:vol') || '{}') || {}; } catch (e) { } return { v: typeof o.v === 'number' ? Math.max(0, Math.min(1, o.v)) : 1, off: !!o.off }; })();
   /* 배경 음악: 교안의 music = { src, vol } — 장이 넘어가도 끊기지 않고 반복. 소리 있는 자동 재생이 막히면 첫 클릭 · 키에 시작, M 키로 끄고 켬. 음악이 있으면 자동 넘김 영상은 소리 없이 */
-  const music = deck.music && deck.music.src && !EMBED ? new Audio(deck.music.src) : null; let musicOff = false;
+  const music = deck.music && deck.music.src && !EMBED ? new Audio(deck.music.src) : null; let musicOff = vol.off || vol.v <= 0, musicCtl = null;
   if (music) {
     const VOL = Math.min(1, +deck.music.vol || 0.8); let fadeT = 0; music.loop = true; music.volume = 0;
     const fade = (to, sec, done) => { clearInterval(fadeT); const from = music.volume, t0 = performance.now(); fadeT = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / (sec * 1000)); music.volume = Math.max(0, Math.min(1, from + (to - from) * k)); if (k >= 1) { clearInterval(fadeT); if (done) done(); } }, 50); };
-    const go = () => { if (music.paused && !musicOff) music.play().then(() => fade(VOL, 3)).catch(() => { }); };
+    const go = () => { if (music.paused && !musicOff) music.play().then(() => fade(VOL * vol.v, 3)).catch(() => { }); };
     go(); ['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, go, true));
-    let vol = VOL; const tip = document.createElement('div'); tip.style.cssText = 'position:fixed;left:50%;bottom:6%;transform:translateX(-50%);padding:10px 22px;border-radius:999px;background:rgba(10,20,40,.78);color:#fff;font:600 18px Pretendard,sans-serif;z-index:99;opacity:0;transition:opacity .4s;pointer-events:none'; document.body.appendChild(tip); let tipT = 0;
-    const say = t => { tip.textContent = t; tip.style.opacity = 1; clearTimeout(tipT); tipT = setTimeout(() => { tip.style.opacity = 0; }, 1400); };
-    addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || musicOff) return; const k = e.key; if (k === '-' || k === '_' || k === '+' || k === '=') { vol = Math.max(0.05, Math.min(1, vol + (k === '-' || k === '_' ? -0.1 : 0.1))); fade(vol, 0.6); say('음악 ' + Math.round(vol * 100) + '%'); } });
-    addEventListener('keydown', e => { if ((e.key === 'm' || e.key === 'M') && !e.ctrlKey && !e.metaKey) { musicOff = !musicOff; if (musicOff) { fade(0, 1.5, () => music.pause()); say('음악 끄는 중'); } else { music.play().then(() => fade(vol, 2)).catch(() => { }); say('음악 켜기'); } } });
+    musicCtl = { apply(v, off) { musicOff = off || v <= 0; if (musicOff) fade(0, .5, () => music.pause()); else if (music.paused) music.play().then(() => fade(VOL * v, .6)).catch(() => { }); else fade(VOL * v, .3); }, target: () => VOL * vol.v };
   }
   function armAuto(n, el) {
     clearTimeout(autoT); const a = S[n].auto; if (!a || stage.classList.contains('no-motion')) return;
@@ -157,10 +156,73 @@
     else if (k === 'p' || k === 'P') presenter(); else if (k === 'b' || k === 'B' || k === '.') document.body.classList.toggle('blackout');
     else if (k === 'Escape') { if (!$('notes').hidden) notes(); else if (!document.fullscreenElement || EMBED) back(); }
   });
-  wrap.addEventListener('click', e => { const act = stage.querySelector('.ts-slide.is-active'); const t = e.target.closest && e.target.closest('.ts-el'); if (t && act && act.contains(t)) { if (e.target.closest('video, iframe')) return; const box = t.querySelector('.ts-embed'); if (box) { mount(box, true); return; } if (t.dataset.link && getComputedStyle(t).opacity !== '0') { follow(t.dataset.link); return; } } if (e.clientX < innerWidth * .22) prev(); else next(); });
-  let tx = 0, ty = 0;
-  wrap.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
-  wrap.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { if (dx < 0) next(); else prev(); } });
-  let idle = 0; const wake = () => { document.body.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => document.body.classList.add('idle'), 2600); };
-  addEventListener('mousemove', wake); addEventListener('touchstart', wake, { passive: true }); wake();
+  /* ---------- 메뉴 막대: 기본은 숨김 ----------
+     장을 넘기는 동작으로는 뜨지 않는다. 꺼내는 길: 아래 손잡이 누르기 · 아래 가장자리에서 밀어 올리기 · 길게 누르기(터치), 마우스를 맨 아래로(PC).
+     3초쯤 쓰지 않으면 사라지고, 떠 있을 때 슬라이드를 누르면 (장은 넘기지 않고) 닫힌다. */
+  const B = document.body, bar = $('bar'), LS = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, LSS = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { } };
+  const mk = (tag, cls, html) => { const d = document.createElement(tag); if (cls) d.className = cls; if (html) d.innerHTML = html; return d; };
+  const grip = mk('button', 'play-grip'); grip.type = 'button'; grip.title = '메뉴'; grip.setAttribute('aria-label', '메뉴 열기'); grip.innerHTML = '<i></i>'; B.appendChild(grip);
+  const corner = mk('div', 'play-pg'); B.appendChild(corner);
+  let barT = 0, hold = false; const barOn = () => B.classList.contains('bar-on');
+  const hideBar = () => { clearTimeout(barT); B.classList.remove('bar-on'); pop.hidden = true; };
+  const showBar = () => { B.classList.add('bar-on'); clearTimeout(barT); barT = setTimeout(() => { if (hold || !pop.hidden && pop.matches(':hover')) return showBar(); hideBar(); }, 3200); };
+  bar.addEventListener('pointerenter', () => { hold = true; }); bar.addEventListener('pointerleave', () => { hold = false; if (barOn()) showBar(); });
+  bar.addEventListener('click', () => { if (barOn()) showBar(); }, true);
+  grip.addEventListener('click', e => { e.stopPropagation(); barOn() ? hideBar() : showBar(); });
+  grip.addEventListener('touchend', e => { e.preventDefault(); showBar(); }); // 손잡이는 눌러도 · 그 위에서 밀어 올려도 열린다
+  addEventListener('mousemove', e => { if (e.clientY > innerHeight - 64) showBar(); }); // PC: 마우스를 맨 아래로
+  /* 쪽 번호(구석) — 켜고 끄기는 막대의 [쪽 번호] */
+  const btPg = mk('button', '', '쪽<span> 번호</span>'); btPg.id = 'btPg'; btPg.title = '구석의 쪽 번호 보이기 · 감추기'; const pgSet = on => { B.classList.toggle('pg-off', !on); btPg.classList.toggle('on', on); LSS('taestep:pg', on ? '1' : '0'); };
+  btPg.onclick = () => pgSet(B.classList.contains('pg-off')); pgSet(LS('taestep:pg') !== '0');
+  new MutationObserver(() => { corner.textContent = $('pgNow').textContent + ' / ' + $('pgAll').textContent; }).observe($('pgNow'), { childList: true, characterData: true, subtree: true }); corner.textContent = $('pgNow').textContent + ' / ' + $('pgAll').textContent;
+  /* ---------- 소리: 누르면 음량 막대가 펼쳐진다(음소거는 따로) ---------- */
+  const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const SPK = n => `<svg class="hi" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4Z"/>${n === 0 ? '<path d="m16 9.5 5 5M21 9.5l-5 5"/>' : n === 1 ? '<path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/>' : '<path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/>'}</svg>`;
+  const btVol = mk('button', 'play-vol'); btVol.id = 'btVol'; btVol.title = '소리 (＋ · － 음량, M 음소거)';
+  const pop = mk('div', 'play-volpop', `<div class="pv-row"><button type="button" id="vMute" title="음소거 (M)"></button><input type="range" id="vRange" min="0" max="100" step="1" aria-label="음량"><b id="vNum" class="pv-num"></b></div><p id="vWhat"></p>`); pop.hidden = true; B.appendChild(pop);
+  const anchor = $('btFull') || $('btExit'); if (anchor) { bar.insertBefore(btVol, anchor); bar.insertBefore(btPg, anchor); } else { bar.appendChild(btVol); bar.appendChild(btPg); }
+  const level = () => vol.off || vol.v <= 0 ? 0 : vol.v < .5 ? 1 : 2;
+  const vids = () => [...stage.querySelectorAll('.ts-slide.is-active video')], frames = () => stage.querySelectorAll('.ts-slide.is-active .ts-embed iframe').length;
+  function applyVol() { // 배경 음악 + 지금 장의 영상. 일부러 소리를 끈 영상(교안 설정 · 음악과 겹치는 자동 영상)은 그대로 둔다
+    if (musicCtl) musicCtl.apply(vol.v, vol.off);
+    vids().forEach(v => { if (!v.dataset.vi) { v.dataset.vi = '1'; v.dataset.dm = v.muted ? '1' : ''; } try { v.volume = vol.v; } catch (e) { } v.muted = v.dataset.dm === '1' || vol.off || vol.v <= 0; });
+  }
+  function paintVol() {
+    const n = level(); btVol.innerHTML = SPK(n) + '<span>소리</span>'; pop.querySelector('#vMute').innerHTML = SPK(n) + `<span>${vol.off ? '음소거 풀기' : '음소거'}</span>`; pop.querySelector('#vMute').classList.toggle('on', vol.off);
+    const r = pop.querySelector('#vRange'); r.value = Math.round(vol.v * 100); r.style.setProperty('--p', Math.round(vol.v * 100) + '%'); pop.querySelector('#vNum').textContent = vol.off ? '꺼짐' : Math.round(vol.v * 100) + '%';
+    const live = vids().filter(v => v.dataset.dm !== '1').length, what = [music ? '배경 음악' : '', live ? '이 장의 영상' : ''].filter(Boolean);
+    pop.querySelector('#vWhat').innerHTML = (what.length ? '조절 대상: <b>' + what.join(' · ') + '</b>' : '지금 장에는 소리 나는 것이 없습니다. 정해 둔 음량은 다음 영상 · 음악에 쓰입니다.') + (frames() ? '<br>유튜브 등 바깥 영상은 영상 안의 소리 단추로 조절합니다.' : '') + (IOS ? '<br>아이폰 · 아이패드는 브라우저가 음량 변경을 막습니다. 크기는 기기 옆 버튼으로, 음소거는 여기서 됩니다.' : '');
+  }
+  const setVol = (v, off, quiet) => { vol.v = Math.max(0, Math.min(1, v)); vol.off = !!off; LSS('taestep:vol', JSON.stringify(vol)); applyVol(); paintVol(); if (!quiet && pop.hidden) tipSay(vol.off ? '소리 꺼짐' : '소리 ' + Math.round(vol.v * 100) + '%'); };
+  const tip = mk('div', 'play-tip'); B.appendChild(tip); let tipT = 0; const tipSay = t => { tip.textContent = t; tip.classList.add('on'); clearTimeout(tipT); tipT = setTimeout(() => tip.classList.remove('on'), 1400); };
+  btVol.onclick = e => { e.stopPropagation(); pop.hidden = !pop.hidden; if (!pop.hidden) { tip.classList.remove('on'); paintVol(); const r = btVol.getBoundingClientRect(), w = Math.min(320, innerWidth - 16); pop.style.width = w + 'px'; pop.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px'; pop.style.bottom = (innerHeight - r.top + 12) + 'px'; } };
+  pop.addEventListener('pointerdown', e => { e.stopPropagation(); hold = true; }); pop.addEventListener('click', e => e.stopPropagation()); addEventListener('pointerup', () => { if (hold && !bar.matches(':hover')) { hold = false; if (barOn()) showBar(); } });
+  pop.querySelector('#vRange').addEventListener('input', e => { setVol(+e.target.value / 100, false, true); showBar(); });
+  pop.querySelector('#vMute').onclick = () => { setVol(vol.v <= 0 ? .5 : vol.v, !vol.off); showBar(); };
+  addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest && e.target.closest('input, textarea, #accModal')) return; const k = e.key;
+    if (k === '-' || k === '_' || k === '+' || k === '=') setVol(vol.v + (k === '-' || k === '_' ? -.1 : .1), false);
+    else if (k === 'm' || k === 'M') setVol(vol.v <= 0 ? .5 : vol.v, !vol.off); });
+  new MutationObserver(() => { applyVol(); if (!pop.hidden) paintVol(); }).observe(stage, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] }); // 장이 바뀌거나 영상이 올라올 때
+  applyVol(); paintVol();
+  /* ---------- 넘기기: 오른쪽을 누르면 다음 · 왼쪽은 이전, 좌우로 밀어도 넘어간다 ---------- */
+  let tx = 0, ty = 0, tt = 0, multi = 0, eat = 0, lp = 0;
+  wrap.addEventListener('click', e => {
+    if (Date.now() < eat || Date.now() - multi < 500) return; // 길게 누른 직후 · 두 손가락 확대 직후의 클릭은 버린다
+    if (barOn() || !pop.hidden) { hideBar(); return; } // 막대가 떠 있으면 닫기만
+    const act = stage.querySelector('.ts-slide.is-active'); const t = e.target.closest && e.target.closest('.ts-el');
+    if (t && act && act.contains(t)) { if (e.target.closest('video, iframe, a, button, input')) return; const box = t.querySelector('.ts-embed'); if (box) { mount(box, true); return; } if (t.dataset.link && getComputedStyle(t).opacity !== '0') { follow(t.dataset.link); return; } }
+    if (e.clientX < innerWidth * .3) prev(); else next(); });
+  wrap.addEventListener('touchstart', e => { if (e.touches.length > 1) { multi = Date.now(); clearTimeout(lp); return; } tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = Date.now();
+    clearTimeout(lp); if (!(e.target.closest && e.target.closest('video, iframe'))) lp = setTimeout(() => { eat = Date.now() + 700; showBar(); try { navigator.vibrate && navigator.vibrate(10); } catch (x) { } }, 620); }, { passive: true });
+  wrap.addEventListener('touchmove', e => { if (e.touches.length > 1) { multi = Date.now(); clearTimeout(lp); return; } if (Math.hypot(e.touches[0].clientX - tx, e.touches[0].clientY - ty) > 12) clearTimeout(lp); }, { passive: true });
+  wrap.addEventListener('touchend', e => { clearTimeout(lp); if (Date.now() - multi < 500 || e.touches.length) { multi = Date.now(); return; } const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty, ms = Date.now() - tt;
+    if (ty > innerHeight * .82 && dy < -36 && Math.abs(dy) > Math.abs(dx)) { eat = Date.now() + 300; showBar(); return; } // 아래 가장자리에서 밀어 올리기
+    if (ms < 900 && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { eat = Date.now() + 400; if (barOn()) hideBar(); if (dx < 0) next(); else prev(); } });
+  wrap.addEventListener('touchcancel', () => clearTimeout(lp));
+  /* 마우스 커서는 가만히 두면 감춘다(막대와는 별개) */
+  let idle = 0; const wake = () => { B.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => B.classList.add('idle'), 2600); }; addEventListener('mousemove', wake); wake();
+  /* 태블릿 · 휴대전화의 뒤로 가기 = 나가기 */
+  if (!ALONE && !EMBED) { try { history.pushState({ tsPlay: 1 }, '', location.href); } catch (e) { } addEventListener('popstate', () => back()); }
+  /* 처음 한 번: 메뉴 꺼내는 법 */
+  if (!LS('taestep:playhint')) { setTimeout(() => { tip.textContent = matchMedia('(hover: none)').matches ? '아래 손잡이를 누르거나 밀어 올리면 메뉴가 나옵니다' : '마우스를 화면 맨 아래로 가져가면 메뉴가 나옵니다'; tip.classList.add('on', 'long'); grip.classList.add('ping'); setTimeout(() => { tip.classList.remove('on', 'long'); grip.classList.remove('ping'); }, 3000); }, 900); LSS('taestep:playhint', '1'); }
 })();

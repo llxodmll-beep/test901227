@@ -595,3 +595,29 @@ body.play .play-bar { max-width: calc(100vw - 16px); overflow-x: auto; overflow-
 @media (max-width: 1100px) { .rail-item .lay { display: none; } .rail-item .no { left: 4px; top: 4px; min-width: 20px; padding: 0 5px; font-size: 11.5px; } }
 /* 메인 화면 첫째 그림의 왼쪽 가슴 표장(소방 표장: 새매 · 육각 · 횃불) — 사용자가 준 도안을 금색 자수 느낌으로 다듬어 넣었다. 그림 파일에도 같은 자리에 들어 있고, 큰 화면 · 고해상도 화면에서 선이 또렷하게 보이도록 4배 해상도 조각을 한 겹 더 얹는다 */
 .gate-art .em { position: absolute; left: 82.8125%; top: 43.75%; width: 4.5573%; height: 0; padding-bottom: 2.8646%; background: url('art/emblem.webp') center / 100% 100% no-repeat; pointer-events: none; }
+/* ===== 발표 화면: 메뉴 막대는 기본 숨김(.bar-on 일 때만), 구석 손잡이 · 쪽 번호, 소리 조절 ===== */
+body.play .play-bar, body.play.idle .play-bar { opacity: 0; pointer-events: none; transform: translate(-50%, 14px); transition: opacity .2s, transform .2s; }
+body.play.bar-on .play-bar { opacity: 1; pointer-events: auto; transform: translateX(-50%); }
+.play-grip { position: fixed; left: 50%; bottom: calc(2px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 29; width: 76px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; -webkit-tap-highlight-color: transparent; }
+.play-grip i { display: block; width: 40px; height: 4px; margin-bottom: 5px; border-radius: 3px; background: rgba(255, 255, 255, .34); box-shadow: 0 0 0 1px rgba(0, 0, 0, .28); transition: background .2s, width .2s; }
+.play-grip:hover i, .play-grip.ping i { background: rgba(255, 255, 255, .85); width: 54px; } .play-grip.ping i { animation: gripPing 1s ease-in-out 3; } body.play.bar-on .play-grip { opacity: 0; pointer-events: none; }
+@keyframes gripPing { 50% { transform: translateY(-5px); background: #5FD4FF; } }
+.play-pg { position: fixed; right: calc(10px + env(safe-area-inset-right, 0px)); bottom: calc(6px + env(safe-area-inset-bottom, 0px)); z-index: 28; padding: 1px 8px; border-radius: 999px; font: 600 11.5px/1.6 ui-monospace, 'IBM Plex Mono', monospace; color: rgba(255, 255, 255, .62); background: rgba(0, 0, 0, .26); pointer-events: none; }
+body.play.pg-off .play-pg, body.play.bar-on .play-pg, body.play.blackout .play-pg, body.play.blackout .play-grip { display: none; }
+body.play .play-bar .play-vol { display: inline-flex; align-items: center; gap: 5px; } body.play .play-bar .hi, .play-volpop .hi { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+body.play .play-bar #btPg.on { color: #5FD4FF; }
+.play-volpop { position: fixed; z-index: 31; padding: 14px 16px 12px; border-radius: 14px; background: rgba(8, 15, 58, .97); border: 1px solid rgba(150, 190, 255, .3); box-shadow: 0 24px 60px rgba(0, 0, 12, .6); color: #EAF1FF; } .play-volpop[hidden] { display: none; }
+.play-volpop .pv-row { display: flex; align-items: center; gap: 12px; } .play-volpop .pv-num { min-width: 46px; text-align: right; font: 700 15px ui-monospace, monospace; color: #5FD4FF; }
+.play-volpop #vMute { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; min-width: 62px; padding: 6px 6px 5px; border-radius: 10px; border: 1px solid rgba(150, 190, 255, .3); background: rgba(255, 255, 255, .05); color: #DCE8FF; font: 600 11px Pretendard, sans-serif; cursor: pointer; } .play-volpop #vMute.on { background: #FF8A3D; border-color: #FF8A3D; color: #1B0E02; }
+.play-volpop input[type=range] { flex: 1; min-width: 0; height: 30px; margin: 0; -webkit-appearance: none; appearance: none; background: none; cursor: pointer; --p: 100%; touch-action: none; }
+.play-volpop input[type=range]::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, #5FD4FF var(--p), rgba(150, 190, 255, .22) var(--p)); }
+.play-volpop input[type=range]::-moz-range-track { height: 8px; border-radius: 4px; background: rgba(150, 190, 255, .22); } .play-volpop input[type=range]::-moz-range-progress { height: 8px; border-radius: 4px; background: #5FD4FF; }
+.play-volpop input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -8px; border-radius: 50%; background: #fff; border: 2px solid #5FD4FF; box-shadow: 0 2px 8px rgba(0, 0, 0, .5); }
+.play-volpop input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2px solid #5FD4FF; }
+.play-volpop p { margin: 10px 0 0; font-size: 12px; line-height: 1.6; color: #9FB1D3; } .play-volpop p b { color: #EAF1FF; }
+.play-tip { position: fixed; left: 50%; bottom: 14%; transform: translateX(-50%); z-index: 99; padding: 9px 20px; border-radius: 999px; background: rgba(8, 15, 58, .86); border: 1px solid rgba(150, 190, 255, .28); color: #fff; font: 600 16px Pretendard, sans-serif; opacity: 0; transition: opacity .35s; pointer-events: none; white-space: nowrap; max-width: calc(100vw - 24px); overflow: hidden; text-overflow: ellipsis; } .play-tip.on { opacity: 1; } .play-tip.long { font-size: 14.5px; }
+@media (max-width: 760px) { body.play .play-bar #btPres, body.play .play-bar .play-vol span, body.play .play-bar #btPg span { display: none; } }
+body.play .play-bar { width: max-content; }
+@media (max-width: 380px) { body.play .play-bar #btFull { display: none; } }
+@media (max-width: 480px) { body.play .play-bar { gap: 1px; padding: 5px 6px; } body.play .play-bar button { padding: 0 7px; font-size: 13px; } body.play .play-bar i { margin: 0 2px; } body.play .play-bar .pg { padding: 0 3px; font-size: 13px; } }
+@media print { .play-grip, .play-pg, .play-volpop, .play-tip { display: none !important; } }
