@@ -195,6 +195,58 @@
   {
    "src": "media/tongje-q2-a.jpg",
    "name": "통제단 · 판단 질문 ②(아파트 지하주차장 화재 · 여러 기관)"
+  },
+  {
+   "src": "media/indoor-base.jpg",
+   "name": "실내 드론 보고 · 기본 배경"
+  },
+  {
+   "src": "media/indoor-scene.jpg",
+   "name": "실내 드론 활용 모습(예시 그림)"
+  },
+  {
+   "src": "media/indoor-avata2.jpg",
+   "name": "아바타2"
+  },
+  {
+   "src": "media/indoor-elios3.jpg",
+   "name": "엘리오스3"
+  },
+  {
+   "src": "media/indoor-m4t.jpg",
+   "name": "M4T"
+  },
+  {
+   "src": "media/indoor-vision.jpg",
+   "name": "비전 센서 원리"
+  },
+  {
+   "src": "media/indoor-slam.jpg",
+   "name": "SLAM 원리"
+  },
+  {
+   "src": "media/indoor-4g.jpg",
+   "name": "조종기 4G 표시"
+  },
+  {
+   "src": "media/indoor-i-drone.svg",
+   "name": "도식 · 드론"
+  },
+  {
+   "src": "media/indoor-i-drone-off.svg",
+   "name": "도식 · 드론(끊김)"
+  },
+  {
+   "src": "media/indoor-i-rc.svg",
+   "name": "도식 · 조종기"
+  },
+  {
+   "src": "media/indoor-i-sat.svg",
+   "name": "도식 · 위성"
+  },
+  {
+   "src": "media/indoor-i-tower.svg",
+   "name": "도식 · 기지국"
   }
  ]
 }
