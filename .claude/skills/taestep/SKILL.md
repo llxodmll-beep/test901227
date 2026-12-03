@@ -59,6 +59,7 @@ DPV(`app/` · `decks/`)와는 따로 만든 앱이다. 코드를 서로 섞지 �
 - 모션(요소마다): { step(0 = 장이 열릴 때, 1~ = 그 클릭에 등장), anim(rise · fade · drop · left · right · zoom · pop · wipe · blur · flip · none), dur(초), delay(초), emph(pulse · shake · glow · blink), emphAt(강조할 클릭 · 없으면 등장 직후), exit(사라질 클릭), exitAnim(fade · fall · zoom · none) }. 클릭 번호는 1부터 빈 번호 없이.
 - 장 넘김: 교안 `transition` 이 기본, 장의 `tr` 이 그 장으로 넘어올 때의 효과(fade · slide · up · cover · wipe · zoom · blur · morph · none). morph 는 앞 장과 id 가 같은 요소를 이어 움직인다(장을 복제해서 만들면 id 가 같다).
 - 배경 움직임: 장의 `bg.motion`(zoom-in · zoom-out · pan-left · pan-right · rise · fall · none) + `bg.speed`(1 = 기본, 2 = 두 배 빠르게) + `bg.amt`(움직임 크기).
+- 그림 위 살아 있는 효과: 장의 `bg.fx: [ { t, x, y, r, c, d, s, a, n } ]` — t = beacon(경광등 깜빡임) · glow(불빛 일렁임) · smoke(연기) · embers(불티 · 먼지, n = 개수) · rain(비) · sweep(빛줄기 한 번). x · y · r 은 장 기준 %(그림과 함께 움직임), c = red · blue · amber · fire · white, d = 늦춤(초), s = 빠르기, a = 세기(0~1). 발표 화면에서만 움직인다. 그림 속 실제 불빛 · 연기 자리에 맞춰 놓고, 한 장에 12개 안팎까지만.
 - `titleScale`(0.5~1): 긴 제목의 글자 크기 배율. 디자인 점검이 3줄 안에 들어가게 정해 준다.
 - `itemAnim`: 장 유형 항목(클릭마다 나오는 카드 · 항목)의 등장 효과(요소의 anim 과 같은 이름).
 - 장에 붙는 표시: `hidden`(발표 · 인쇄에서 건너뜀), `section`(이 장에서 시작하는 구역 이름), `memo`(작성자만 보는 메모 — 발표 화면 · 유인물에 안 나옴).

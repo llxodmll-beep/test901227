@@ -61,10 +61,27 @@ const TS = (() => {
     const okFill = v => typeof v === 'string' && /^[\w\s#%.,()\-+/]+$/.test(v) && !/url|expression|image-set/i.test(v) ? v : '';
     return { fill: okFill(own.fill), shade: /^\d{1,3},\s*\d{1,3},\s*\d{1,3}$/.test(b.shade || '') ? b.shade : '', fit: b.fit === 'contain' ? 'contain' : '', src: b.src || '', tone: b.src ? (b.tone || L.tone) : 'none', dim: b.dim == null ? L.dim : +b.dim, motion: b.motion || 'zoom-in', pos: bgPos(b), zoom: Math.max(1, +b.zoom || 1), speed: Math.max(.25, Math.min(4, +b.speed || 1)), amt: Math.max(.2, Math.min(2.5, +b.amt || 1)) };
   }
+  /* 그림 위 살아 있는 효과(bg.fx) — 그림과 함께 움직이게 그림 안에 넣는다. 자리 · 크기는 장(16:9) 기준 %.
+     beacon(경광등 깜빡임) · glow(불빛 일렁임) · smoke(연기 피어오름) · embers(불티 · 먼지) · rain(비) · sweep(빛줄기 한 번) */
+  const FXC = { red: '255,46,46', blue: '70,120,255', amber: '255,176,84', fire: '255,120,36', white: '255,255,255', smoke: '26,28,36' };
+  function fxHtml(list) {
+    if (!Array.isArray(list)) return '';
+    const n = (v, d, lo, hi) => { v = +v; return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; };
+    return list.slice(0, 40).map((f, i) => { if (!f || typeof f !== 'object') return '';
+      const t = String(f.t || ''), x = n(f.x, 50, -20, 120), y = n(f.y, 50, -20, 120), r = n(f.r, 10, 1, 120), c = FXC[f.c] || FXC[t === 'smoke' ? 'smoke' : 'amber'], d = n(f.d, 0, 0, 30), sp = n(f.s, 1, .2, 5), a = n(f.a, 1, .05, 1);
+      const at = `left:${x}%;top:${y}%;width:${r}%;--c:${c};--d:${d}s;--s:${sp};--a:${a}`;
+      if (t === 'beacon' || t === 'glow' || t === 'smoke') return `<i class="ts-fxl ts-fx-${t}" style="${at}"></i>`;
+      if (t === 'embers') { const k = Math.round(n(f.n, 10, 1, 24)); let o = '';
+        for (let j = 0; j < k; j++) { const q = ((i + 1) * 7919 + j * 104729) % 1000 / 1000, q2 = ((i + 3) * 6151 + j * 15485863) % 1000 / 1000; o += `<b style="left:${Math.round(q * 100)}%;--d:${(d + q2 * 9).toFixed(2)}s;--u:${(5 + q * 6).toFixed(1)}s;--w:${Math.round((q2 - .5) * 160)}%;--z:${(.5 + q * .9).toFixed(2)}"></b>`; }
+        return `<i class="ts-fxl ts-fx-embers" style="${at}">${o}</i>`; }
+      if (t === 'rain') return `<i class="ts-fxl ts-fx-rain" style="--a:${a};--s:${sp}"></i>`;
+      if (t === 'sweep') return `<i class="ts-fxl ts-fx-sweep" style="--d:${d}s;--a:${a}"></i>`;
+      return ''; }).join('');
+  }
   function bgHtml(s, L, deck) {
     const g = bgOf(s, L, deck); let img = '';
     if (g.src && isVideo(g.src)) img = `<video class="ts-bg-img" src="${E(g.src)}" muted loop playsinline preload="metadata"></video>`;
-    else if (g.src) img = `<div class="ts-bg-zoom" style="transform:scale(${g.zoom});transform-origin:${g.pos}"><div class="ts-bg-img kb-${E(g.motion)}" style="background-image:url('${cssUrl(g.src)}');background-position:${g.pos};${g.fit ? 'background-size:contain;background-repeat:no-repeat;' : ''}--kb-dur:${Math.round(300 / g.speed) / 10}s;--kb-amt:${g.amt}"></div></div>`;
+    else if (g.src) img = `<div class="ts-bg-zoom" style="transform:scale(${g.zoom});transform-origin:${g.pos}"><div class="ts-bg-img kb-${E(g.motion)}" style="background-image:url('${cssUrl(g.src)}');background-position:${g.pos};${g.fit ? 'background-size:contain;background-repeat:no-repeat;' : ''}--kb-dur:${Math.round(300 / g.speed) / 10}s;--kb-amt:${g.amt}">${fxHtml((s.bg || {}).fx)}</div></div>`;
     return `<div class="ts-bg"${g.fill ? ` style="background:${E(g.fill)}"` : ''}>${img}<div class="ts-bg-shade tone-${E(g.tone)}" style="--dim:${g.dim}${g.shade && g.src ? `;background:rgba(${g.shade},${g.dim})` : ''}"></div><div class="ts-bg-fx"></div></div>`;
   }
   /* data-f = 이 글이 교안의 어느 칸인지 (편집 화면에서 더블클릭하면 그 자리에서 고침) · data-fp = 오른쪽 칸에서 고치는 것 */
