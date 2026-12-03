@@ -863,7 +863,7 @@ function onEdit(e){
 }
 document.addEventListener('input',onEdit);document.addEventListener('change',onEdit);
 // ---------- 명단 가져오기 (관리자) ----------
-const rosterBtn=id=>`<p class="row" data-admin><label class="btn">명단 파일 가져오기<input type="file" hidden accept=".json,.xlsx" data-roster="${id}"></label><span class="muted">수료자 명단 엑셀(이 기수 교육생) 또는 명단 가져오기 파일(.json, 여러 기수 교육생·보조교관). 지금 명단은 바뀝니다.</span></p>`;
+const rosterBtn=id=>`<p class="row" data-admin><label class="btn">명단 파일 가져오기<input type="file" hidden accept=".json,.xlsx" data-roster="${id}"></label><span class="muted">수료자 명단 엑셀(이 기수 교육생), 보조교관 명단 엑셀(시트 이름 ‘1기 보조교관’처럼 · 여러 기수), 또는 명단 가져오기 파일(.json). 지금 명단은 바뀝니다.</span></p>`;
 async function importRoster(cid,f){
   const done=(who,t,a)=>`${who} ${t?'교육생 '+t+'명':''}${t&&a?', ':''}${a?'보조교관 '+a+'명':''}을 넣었습니다 — [저장]하면 암호화되어 올라갑니다`;
   if(/\.json$/i.test(f.name)){
@@ -876,6 +876,17 @@ async function importRoster(cid,f){
     if(!who.length)throw new Error('이 파일의 기수가 DRONE MASTER 에 없습니다');
     render();return done(who.join('·'),t,a);
   }
+  // 보조교관 명단 엑셀: 시트 이름이 'N기 보조교관' 인 시트마다 그 기수의 보조교관으로 넣는다 (머리줄: 이름 · 계급 · 소속 · 자격 · 담당 역할 · 투입 일정 · 상태 · 비고)
+  { const X=await loadXLSX(),wb=X.read(await f.arrayBuffer()),nz=v=>String(v).replace(/\s/g,''),hit=wb.SheetNames.map(n=>[n,/(\d+)\s*기.*보조교관/.exec(n)]).filter(x=>x[1]);
+    if(hit.length){ let a=0;const who=[],LIC=LISTS.assistants.cols.find(c=>c.k==='license').opts;
+      for(const [sn,m] of hit){ const ent=Object.entries(store.courses).find(([,c])=>nz(c.name)===m[1]+'기');if(!ent)continue;
+        const rows=X.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:''}),hi=rows.findIndex(r=>r.some(v=>['이름','성명'].includes(nz(v))));if(hi<0)continue;
+        const h=rows[hi].map(nz),col=(...ks)=>h.findIndex(v=>ks.some(k=>v.startsWith(k))),at=(r,i)=>i<0?'':String(r[i]).trim();
+        const cN=col('이름','성명'),cR=col('계급'),cO=col('소속'),cL=col('자격'),cRole=col('담당역할','역할'),cP=col('투입일정','일정'),cS=col('상태'),cB=col('비고');
+        const list=rows.slice(hi+1).filter(r=>at(r,cN)).map(r=>({id:uid(),name:at(r,cN),org:at(r,cO),rank:at(r,cR),role:at(r,cRole),license:LIC.includes(at(r,cL))?at(r,cL):'',period:at(r,cP),status:ST.PERSON.includes(at(r,cS))?at(r,cS):'확정',note:[at(r,cB),at(r,cL)&&!LIC.includes(at(r,cL))?'자격 '+at(r,cL):''].filter(Boolean).join(' · ')}));
+        if(!list.length)continue; ent[1].assistants=list;a+=list.length;who.push(ent[1].name);save('courses',ent[0]) }
+      if(!who.length)throw new Error('시트 이름의 기수(예: 1기 보조교관)가 DRONE MASTER 에 없거나 명단 행이 없습니다');
+      render();return done(who.join('·'),0,a) } }
   // 수료자 명단 엑셀: '성명' 머리줄을 찾아 연번 · 소속 · 부서 · 계급 · 성명 · 수료번호를 읽는다 (생년월일은 넣지 않는다)
   const X=await loadXLSX(),wb=X.read(await f.arrayBuffer()),rows=X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''});
   const nz=v=>String(v).replace(/\s/g,''),hi=rows.findIndex(r=>r.some(v=>nz(v)==='성명'));
