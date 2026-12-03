@@ -316,7 +316,7 @@ const LISTS={
   checklist:{l:'체크리스트',cols:[C('phase','단계','s',{opts:PHASES,req:1}),C('task','준비사항','a',{req:1}),C('owner','담당·역할','t',{req:1}),C('due','기한','d',{due:1}),stc(ST.TASK),C('note','비고','a')]},
   schedule:{l:'일정표',cols:[C('date','일자','d',{req:1}),C('time','시간','t'),C('subject','교과목','t',{req:1}),C('kind','구분','s',{opts:['이론','실기','평가','기타']}),C('instructor','교관','t'),C('place','장소','t'),stc(ST.TASK)]},
   trainees:{l:'교육생',cols:[C('name','성명','t',{req:1}),C('org','소속','t',{req:1}),C('rank','계급','t'),C('license','드론 자격','s',{opts:LIC}),stc(ST.PERSON),C('note','비고','a')]},
-  assistants:{l:'보조교관',cols:[C('name','성명','t',{req:1}),C('role','담당 역할','t',{req:1}),C('license','자격','s',{opts:['1종','2종','3종','4종','지도조종자','실기평가조종자']}),C('period','투입 일정','t'),stc(ST.PERSON),C('note','비고','a')]},
+  assistants:{l:'보조교관',cols:[C('name','성명','t',{req:1}),C('org','소속','t'),C('rank','계급','t'),C('role','담당 역할','t',{req:1}),C('license','자격','s',{opts:['1종','2종','3종','4종','지도조종자','실기평가조종자']}),C('period','투입 일정','t'),stc(ST.PERSON),C('note','비고','a')]},
   equipment:{l:'장비',cols:[C('item','장비명','t',{req:1}),C('model','모델','t'),C('cls','종류','s',{opts:['1종','2종','3종','4종','조종기·배터리','기타']}),C('qty','수량','n'),C('check','점검일','d'),stc(ST.EQUIP),C('note','비고','a')]},
   flights:{l:'비행코스',cols:[C('name','코스명','t',{req:1}),C('purpose','훈련 목적','a'),C('area','구역·규격','t'),C('alt','고도 제한','t'),C('drones','사용 기체','t'),stc(ST.TASK),C('note','비고','a')]},
   safety:{l:'안전통제',cols:[C('item','통제 항목','t',{req:1}),C('measure','조치 내용','a',{req:1}),C('owner','담당','t',{req:1}),stc(ST.TASK),C('note','비고','a')]},
