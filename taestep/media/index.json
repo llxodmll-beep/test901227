@@ -271,6 +271,14 @@
   {
    "src": "media/indoor-elios3-b.jpg",
    "name": "엘리오스3(글자 없음)"
+  },
+  {
+   "src": "media/indoor-cover-clip.mp4",
+   "name": "표지 배경 영상(물류창고 내부)"
+  },
+  {
+   "src": "media/indoor-cover-clip.jpg",
+   "name": "표지 배경 정지 사진"
   }
  ]
 }
