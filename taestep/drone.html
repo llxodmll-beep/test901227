@@ -318,6 +318,7 @@ details.qgrp .tbl-foot{display:none}details.qgrp .sbody{padding-top:8px}
 @media (max-width:860px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}details.rq.site>summary{padding:14px}.sbody{padding:2px 12px 14px}
  table.schk thead{display:none}table.schk,table.schk tbody,table.schk tr,table.schk td{display:block;width:auto!important}table.schk tr{padding:10px 0;border-bottom:1px solid rgba(36,49,108,.8)}table.schk td{border:0;padding:3px 0}}
 .rqcol.mine{padding:2px 14px 12px;border-radius:10px;background:rgba(150,190,255,.05);border:1px dashed rgba(150,190,255,.22);align-self:start}
+.cpy{flex:none;margin-left:auto;border:1px solid rgba(95,212,255,.45);background:rgba(95,212,255,.08);color:#9FE4FF;border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}.cpy:hover{background:rgba(95,212,255,.2);color:#fff}.cpy.done{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}.gist>.cpy{float:right}details.rg>summary>span{flex:1}.qaone .cpy{align-self:center}.gist>div,.lawtxt,.qaone span{-webkit-user-select:text;user-select:text}
 .gist{padding:12px 14px;border-radius:10px;background:rgba(255,138,61,.08);border:1px solid rgba(255,138,61,.3)}.gist>div{margin-top:4px;white-space:pre-wrap;line-height:1.7}.qameta{grid-template-columns:auto minmax(0,1fr)}.regmeta{margin:-6px 0 0;font-size:13px}.regmeta a{color:#CFE6FF}
 .notes{margin:0;padding-left:20px;line-height:1.8}.stdsrc{font-size:12px;line-height:1.7}mark{background:#FFD66B;color:#1B0E02;border-radius:2px;padding:0 1px}
 @media (max-width:860px){.rqb{grid-template-columns:minmax(0,1fr);padding-left:14px}.rb{max-width:none;flex-basis:100%;justify-content:flex-start}details.rq>summary{flex-wrap:wrap}.stdsum{grid-template-columns:repeat(2,minmax(0,1fr))}.lawtxt{margin:0 8px 10px;font-size:13px}}
@@ -923,10 +924,10 @@ function stdBody(){
   const qaHTML=a=>{const i=appList('qa').indexOf(a),ed=stdUi.edit.has(a.id),links=String(a.links||'').split(/[\s,]+/).filter(Boolean);
     return `<section class="card qa" id="qa-${a.id}"><h3>${hl(a.title||'(제목 없음)',Q)} <small>${pill(a.kind||'')}</small></h3>
     <dl class="dl qameta"><dt>회신 기관</dt><dd>${esc(a.org||'')}${a.dept?' · '+esc(a.dept):''}</dd><dt>질의 → 회신</dt><dd class="mono">${esc(a.asked||'미정')} → ${esc(a.replied||'미정')}</dd><dt>담당자</dt><dd>${esc(a.officer||'')}</dd><dt>신청번호</dt><dd class="mono">${esc(a.no||'')}${a.recv?' (접수 '+esc(a.recv)+')':''}</dd></dl>
-    ${a.one?`<p class="qaone"><b>한줄 요약</b><span>${hl(a.one,Q)}</span></p>`:''}<div class="gist"><b>핵심 요지</b><div>${hl(a.gist||'',Q)}</div></div>${a.note?`<p class="rnote"><b>메모</b> ${hl(a.note,Q)}</p>`:''}
+    ${a.one?`<p class="qaone"><b>한줄 요약</b><span>${hl(a.one,Q)}</span><button type="button" class="cpy" data-act="qacopy" data-id="${a.id}" data-k="one" title="한줄 요약 전체를 복사합니다">복사</button></p>`:''}<div class="gist"><b>핵심 요지</b><button type="button" class="cpy" data-act="qacopy" data-id="${a.id}" data-k="gist" title="핵심 요지 전체를 복사합니다">복사</button><div>${hl(a.gist||'',Q)}</div></div>${a.note?`<p class="rnote"><b>메모</b> ${hl(a.note,Q)}</p>`:''}
     ${links.length?`<p class="row"><span class="muted">관련 요건</span>${links.map(l=>`<button class="chip" data-act="stdopen" data-id="${esc(l)}">${esc(l)}</button>`).join('')}</p>`:''}
-    <details class="rg" data-qa="${a.id}"${stdUi.qa.has(a.id)||Q?' open':''}><summary>회신 원문</summary><pre class="lawtxt">${hl(a.answer||'',Q)}</pre></details>
-    <details class="rg" data-qa="q${a.id}"${stdUi.qa.has('q'+a.id)?' open':''}><summary>내 질의 원문</summary><pre class="lawtxt">${hl(a.question||'',Q)}</pre></details>
+    <details class="rg" data-qa="${a.id}"${stdUi.qa.has(a.id)||Q?' open':''}><summary><span>회신 원문</span><button type="button" class="cpy" data-act="qacopy" data-id="${a.id}" data-k="answer" title="회신 원문 전체를 복사합니다">복사</button></summary><pre class="lawtxt">${hl(a.answer||'',Q)}</pre></details>
+    <details class="rg" data-qa="q${a.id}"${stdUi.qa.has('q'+a.id)?' open':''}><summary><span>내 질의 원문</span><button type="button" class="cpy" data-act="qacopy" data-id="${a.id}" data-k="question" title="내 질의 원문 전체를 복사합니다">복사</button></summary><pre class="lawtxt">${hl(a.question||'',Q)}</pre></details>
     <div class="qafiles"><b>원본 파일</b>${(a.files||[]).map(f=>`<span class="qaf${qaView.id===f.id?' on':''}"><button class="link" data-act="qaview" data-id="${f.id}" title="화면에서 보기">${esc(f.name)}</button><small class="mono">${fsize(f.size)}</small><button class="x" data-act="qadown" data-id="${f.id}">내려받기</button><button class="x" data-act="qafdel" data-id="${f.id}" data-qa="${a.id}" data-admin>빼기</button></span>`).join('')||'<span class="muted">아직 없습니다</span>'}
      <label class="btn sm" data-admin>파일 붙이기<input type="file" hidden multiple accept=".pdf,image/*" data-qafile="${a.id}"></label><span class="muted small" data-admin>이 카드에 PDF · 사진을 끌어다 놓아도 됩니다</span></div>
     ${(a.files||[]).some(f=>f.id===qaView.id)?`<div class="qaview">${qaView.url?(/pdf/.test(qaView.type)?`<iframe src="${qaView.url}" title="원본 파일"></iframe>`:`<img src="${qaView.url}" alt="원본 파일">`)+`<p class="row"><a class="btn sm" href="${qaView.url}" target="_blank" rel="noopener">새 창으로 크게 보기</a><button class="btn sm" data-act="qaview" data-id="">닫기</button></p>`:`<p class="muted">${esc(qaView.msg||'여는 중…')}</p>`}</div>`:''}
@@ -1223,6 +1224,10 @@ function armed(b,msg='한 번 더 누르면 삭제'){
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-act]');if(!b)return;
   const d=b.dataset;
+  if(d.act==='qacopy'){e.preventDefault(); // 요약 줄 안의 단추라 접고 펴기는 막는다
+    const a=appList('qa').find(x=>x.id===d.id),t=String(a&&a[d.k]||'');if(!t){b.textContent='내용 없음';setTimeout(()=>{if(b.isConnected)b.textContent='복사'},1500);return}
+    let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;left:0;top:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);try{ok=document.execCommand('copy')}catch{}ta.remove()}
+    b.textContent=ok?'복사됨 ✓':'복사 안 됨 · 길게 눌러 선택';b.classList.toggle('done',ok);setTimeout(()=>{if(b.isConnected){b.textContent='복사';b.classList.remove('done')}},1800);return}
   switch(d.act){
     case 'go':if(d.tab)tab=d.tab;else if(d.route.startsWith('c-'))tab='overview';location.hash=d.route;if(('#'+d.route)===location.hash)render();break;
     case 'tab':tab=d.tab;render();break;
