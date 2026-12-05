@@ -43,6 +43,6 @@ const TSExport = (() => {
   }
   const DONE = { pptx: 'PPTX 를 내려받았습니다', html: '단독 HTML 을 내려받았습니다 — 더블클릭하면 바로 발표 화면이 열립니다', json: '교안 파일을 내려받았습니다', claude: '내려받았습니다 — 이 파일을 Claude 채팅에 첨부하고 고칠 내용을 적어 주세요. 돌려받은 파일은 [Claude 수정본 가져오기] 로 넣습니다', pdf: '인쇄 창을 열었습니다 — 대상을 "PDF로 저장"으로 고르세요', handout: '유인물 인쇄 창을 열었습니다 — 대상을 "PDF로 저장"으로 고르세요' };
   /* Claude 가 돌려준 수정본(또는 교안 파일)을 읽는다 → { deck, handoff } */
-  async function readFile(file) { const d = JSON.parse(await file.text()); if (!d || !Array.isArray(d.slides) || !d.slides.length) throw new Error('TAESTEP 교안 파일이 아닙니다'); if (d.enc) throw new Error('암호화된 파일은 가져올 수 없습니다'); const h = d.handoff || null; delete d.handoff; delete d._synced; delete d._base; return { deck: d, handoff: h }; }
+  async function readFile(file) { const d = JSON.parse(await file.text()); if (!d || !Array.isArray(d.slides) || !d.slides.length) throw new Error('TAESTEP 교안 파일이 아닙니다'); if (d.enc) throw new Error('암호화된 파일은 가져올 수 없습니다'); const h = d.handoff || null; delete d.handoff; delete d._synced; delete d._base; const patch = d.patch && typeof d.patch === 'object' ? d.patch : null; delete d.patch; return { deck: d, handoff: h, patch }; }
   return { ITEMS, run, DONE, readFile };
 })();

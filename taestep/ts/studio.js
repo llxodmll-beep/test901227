@@ -517,6 +517,13 @@
   function importFile() {
     const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
     inp.onchange = async () => { const f = inp.files[0]; if (!f) return; try { const r = await TSExport.readFile(f); const d = r.deck, h = r.handoff;
+        if (r.patch) { /* 장 바꿔 끼우기: 파일에 든 장만 같은 id 의 장과 바꾼다 (나머지 장은 그대로) */
+          const P = r.patch; if (P.title && P.title !== deck.title && !confirm(`이 파일은 「${P.title}」 교안의 장입니다.\n지금 교안(「${deck.title || ''}」)에 넣을까요?`)) return;
+          const hit = [], miss = []; await TSStore.keepPut(deck, '장 바꿔 끼우기 전 모습');
+          d.slides.forEach(ns => { const k = deck.slides.findIndex(x => x.id === ns.id); if (k < 0) { miss.push(ns.id); return; } deck.slides[k] = ns; hit.push(k + 1); });
+          if (!hit.length) { toast('바꿀 장을 찾지 못했습니다 (장 id 가 다릅니다)', true); return; }
+          TSEdit.select([]); changed(true); snapshot(); panel();
+          toast(`${hit.join(' · ')}장을 바꿨습니다${miss.length ? ` (못 찾은 장 ${miss.length}개)` : ''}. 확인한 뒤 [저장] 을 눌러 주세요. 직전 모습은 보관함에 30일 남고 [되돌리기] 로도 돌아갑니다`, false, 10000); return; }
         if (h && h.id && h.id !== id && !confirm(`이 파일은 다른 교안(「${h.id}」)을 맡겼던 수정본입니다.\n그래도 지금 교안의 내용을 이 파일로 바꿀까요?`)) return;
         if (h && h.base && deck._base && h.base !== deck._base && !confirm('Claude 에게 맡긴 뒤에 이 교안이 저장소에서 바뀌었습니다.\n수정본으로 바꾸면 그 사이에 고친 내용은 들어 있지 않습니다. 계속할까요?\n(지금 모습은 보관함에 30일 남습니다.)')) return;
         const n = TSStore.diff(deck, d); await TSStore.keepPut(deck, h ? 'Claude 수정본을 가져오기 전 모습' : '파일에서 가져오기 전 모습'); const base = deck._base; d.id = id; if (deck.folder && !d.folder) d.folder = deck.folder; deck = d; if (base !== undefined) deck._base = base; cur = Math.min(cur, deck.slides.length - 1); $('deckTitle').value = deck.title || ''; TSEdit.select([]); changed(true); snapshot(); panel();
@@ -527,7 +534,7 @@
   const closeMenu = () => { $('menu').hidden = true; };
   $('btExport').onclick = e => {
     e.stopPropagation(); const m = $('menu'); if (!m.hidden) return closeMenu();
-    m.innerHTML = TSExport.ITEMS.map(([k, t, d]) => `<button data-x="${k}"><b>${t}</b><small>${d}</small></button>`).join('') + `<hr><button data-x="import"><b>Claude 수정본 · 파일에서 가져오기</b><small>내려받아 둔 교안 파일(.taestep.json)로 이 교안의 내용을 바꿉니다. 지금 모습은 보관함에 남습니다.</small></button><button data-x="history"><b>저장 이력 · 보관된 작업본</b><small>저장할 때마다 남은 이전 판을 미리 보고 되돌리기 · 고르지 않은 작업본 되살리기(30일)</small></button>`;
+    m.innerHTML = TSExport.ITEMS.map(([k, t, d]) => `<button data-x="${k}"><b>${t}</b><small>${d}</small></button>`).join('') + `<hr><button data-x="import"><b>Claude 수정본 · 파일에서 가져오기</b><small>내려받아 둔 교안 파일(.taestep.json)로 이 교안의 내용을 바꿉니다. Claude 가 준 장 파일(.slides.taestep.json)이면 그 장만 바꿔 끼웁니다. 지금 모습은 보관함에 남습니다.</small></button><button data-x="history"><b>저장 이력 · 보관된 작업본</b><small>저장할 때마다 남은 이전 판을 미리 보고 되돌리기 · 고르지 않은 작업본 되살리기(30일)</small></button>`;
     const r = $('btExport').getBoundingClientRect(); m.style.top = r.bottom + 6 + 'px'; m.style.right = Math.max(8, innerWidth - r.right) + 'px'; m.hidden = false;
   };
   $('menu').onclick = e => { const b = e.target.closest('button'); if (!b) return; closeMenu(); const k = b.dataset.x; if (k === 'import') importFile(); else if (k === 'history') historyModal(); else doExport(k, preWin(k)); };
