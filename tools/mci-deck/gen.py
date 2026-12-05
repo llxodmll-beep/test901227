@@ -33,6 +33,25 @@ def L(x, y, w, h, stroke="#7F8DA3", sw=3, arrow="end", **kw):
 def bg(src, **over):
     b = copy.deepcopy(BG[src]); b.update(over); return b
 
+RED_FX = "#E03131"
+BUS_FX = [
+    {"t": "rain", "a": 0.95, "s": 1.5},
+    {"t": "beacon", "x": 36, "y": 19.8, "r": 7, "c": "red", "d": 0, "a": 1, "s": 1.7},
+    {"t": "beacon", "x": 43.5, "y": 19.2, "r": 8, "c": "red", "d": 0.25, "a": 1, "s": 1.7},
+    {"t": "beacon", "x": 50.5, "y": 19.8, "r": 7, "c": "red", "d": 0.5, "a": 1, "s": 1.7},
+    {"t": "beacon", "x": 31.5, "y": 21, "r": 6, "c": "red", "d": 0.15, "a": 0.95, "s": 1.5},
+    {"t": "beacon", "x": 55, "y": 16, "r": 6, "c": "blue", "d": 0.4, "a": 0.95, "s": 1.6},
+    {"t": "beacon", "x": 63.5, "y": 13.8, "r": 7, "c": "red", "d": 0.1, "a": 0.95, "s": 1.6},
+    {"t": "beacon", "x": 67, "y": 11, "r": 6, "c": "blue", "d": 0.6, "a": 1, "s": 1.6},
+    {"t": "beacon", "x": 42, "y": 60, "r": 20, "c": "red", "d": 0.25, "a": 0.4, "s": 1.7},
+    {"t": "beacon", "x": 25, "y": 45, "r": 14, "c": "blue", "d": 0.6, "a": 0.3, "s": 1.6},
+    {"t": "glow", "x": 47.5, "y": 38.5, "r": 7, "c": "white", "a": 0.8, "s": 0.8},
+    {"t": "glow", "x": 57.7, "y": 38.5, "r": 7, "c": "white", "a": 0.8, "s": 0.9},
+    {"t": "glow", "x": 95.5, "y": 25.5, "r": 9, "c": "amber", "a": 0.6, "s": 0.6},
+    {"t": "sweep", "c": "white", "a": 0.45, "d": 1},
+]
+BG["media/mci-cover-bus.jpg"] = {"src": "media/mci-cover-bus.jpg", "shade": "5,12,24", "dim": 0.04, "motion": "zoom-in", "speed": 1.2, "amt": 0.8, "fx": BUS_FX}
+
 LT = ["media/tongje-lt-%d.jpg" % i for i in range(7)]
 lt_i = [0]
 def lbg():
@@ -72,21 +91,22 @@ def dark_section(id, num, kicker, title, sub, src, notes, section, tsize=96):
                        notes=notes, section=section))
 
 # ───────────────────────── 0. 도입 (10분)
-e = [T(128, 150, 900, 36, "인천소방학교 지휘역량강화센터", fs=26, color="#FFFFFF", weight=600, anim="fade"),
-     S(128, 262, 72, 6, ACC, shape="rect", radius=0, anim="wipe", delay=0.1),
-     T(220, 246, 760, 40, "MASS CASUALTY · 현장지휘관 자격인증 교육", fs=24, color=DK, weight=700, ls=0.14, anim="fade", delay=0.15),
-     T(128, 304, 780, 330, "다수사상자 현장,<br>지휘관은<br>" + sp("무엇을 세는가", DK), fs=84, color="#FFFFFF", weight=700, lh=1.18, anim="rise", delay=0.3, dur=1),
-     T(128, 650, 700, 100, "임시의료소 · 현장응급의료소 사상자 파악 실무<br>— XVR 가상재난 지휘훈련 대비", fs=28, color="#C9D3E3", lh=1.5, anim="rise", delay=0.6)]
-meta = [("대상", "소방위 ~ 소방령 (현장지휘관)", 128, 520), ("시간", "90분", 560, 200),
-        ("일시", "　　　　　　　　", 128, 200), ("장소", "　　　　　　　　", 352, 200), ("강사", "　　　　　　　　", 576, 200)]
-for i, (k, v, x, w) in enumerate(meta):
-    y = 790 if i < 2 else 890
-    e += [T(x, y, w, 34, k, fs=24, color=DK, weight=700, ls=0.1, anim="fade", delay=1 + i * 0.08),
-          T(x, y + 34, w, 42, v, fs=28, color="#FFFFFF", weight=500, anim="fade", delay=1 + i * 0.08)]
-    if i >= 2: e.append(S(x, y + 80, 200, 2, "#7F8DA3", shape="rect", radius=0, anim="fade", delay=1.1))
+# 그림의 어두운 면 = 왼쪽 약 27%(x 0~520) → 글은 x 64~500 안에만
+e = [T(64, 64, 440, 36, "인천소방학교 지휘역량강화센터", fs=24, color="#FFFFFF", weight=600, anim="fade"),
+     S(64, 150, 56, 6, RED_FX, shape="rect", radius=0, anim="wipe", delay=0.1, emph="pulse", emphAt=0),
+     T(136, 132, 380, 40, "MASS CASUALTY", fs=24, color="#FF8787", weight=700, ls=0.16, anim="fade", delay=0.15),
+     T(64, 176, 440, 36, "현장지휘관 자격인증 교육", fs=24, color=DK, weight=700, ls=0.06, anim="fade", delay=0.2),
+     T(64, 240, 460, 340, "다수사상자<br>현장,<br>지휘관은<br>" + sp("무엇을 세는가", "#FF8787"), fs=72, color="#FFFFFF", weight=700, lh=1.15, anim="rise", delay=0.35, dur=1.1),
+     T(64, 604, 440, 130, "임시의료소 · 현장응급의료소<br>사상자 파악 실무<br>— XVR 가상재난 지휘훈련 대비", fs=26, color="#C9D3E3", lh=1.5, anim="rise", delay=0.7)]
+meta = [("대상", "소방위 ~ 소방령<br>(현장지휘관)", 64, 250, 760, 80), ("시간", "90분", 336, 120, 760, 42),
+        ("일시", "　　　　　", 64, 130, 892, 42), ("장소", "　　　　　", 210, 130, 892, 42), ("강사", "　　　　　", 356, 130, 892, 42)]
+for i, (k, v, x, w, y, h) in enumerate(meta):
+    e += [T(x, y, w, 34, k, fs=24, color="#FF8787" if i < 2 else DK, weight=700, ls=0.1, anim="fade", delay=1 + i * 0.08),
+          T(x, y + 34, w, h, v, fs=26, color="#FFFFFF", weight=500, lh=1.35, anim="fade", delay=1 + i * 0.08)]
+    if i >= 2: e.append(S(x, y + 80, 130, 2, "#7F8DA3", shape="rect", radius=0, anim="fade", delay=1.1))
 slides.append(dict(id="cover", layout="free", bare=True, tr="fade", section="도입",
-                   bg=bg("media/tongje-q2-a.jpg", px=64), els=e,
-                   notes="[시간] 교육 시작 전\n교육 시작 전에 띄워 두는 표지입니다. 일시 · 장소 · 강사는 빈칸이며, 편집 화면에서 글상자를 눌러 채웁니다.\n[출처] 교안 전체 근거: " + SRC + "\n[그림] 임시 — 「긴급구조통제단 운영 실무」 교안 그림(tongje-q2-a)을 함께 씀. 다수사상자 전용 그림으로 바꿀 예정"))
+                   bg=bg("media/mci-cover-bus.jpg"), els=e,
+                   notes="[시간] 교육 시작 전\n교육 시작 전에 띄워 두는 표지입니다. 일시 · 장소 · 강사는 빈칸이며, 편집 화면에서 글상자를 눌러 채웁니다.\n[출처] 교안 전체 근거: " + SRC + "\n[그림] 사용자가 ChatGPT로 만든 그림(mci-cover-bus) — 비 오는 밤, 전도된 버스 · 구급차 · 분류 방수포 4색 · 소방 기동복 대원. 모션: 비 · 구급차 경광등 · 뒤쪽 소방차 적청 경광등 · 젖은 노면 반사 · 전조등 · 버스 실내등 · 스치는 빛"))
 
 e = [S(128, 262, 72, 6, ACC, shape="rect", radius=0, anim="wipe", delay=0.1),
      T(220, 246, 900, 40, "첫 질문 · 30초 동안 생각해 보십시오", fs=24, color=DK, weight=700, ls=0.16, anim="fade", delay=0.15),
@@ -495,21 +515,20 @@ light("mistakes", "4분", "4부 XVR 적용 · 사례에서 반복된 실수", "�
       "[시간] 4분 · 클릭 5번\n(클릭마다 한 칸) 각 실수를 읽고 \"XVR에서 같은 상황이 오면 어떻게 하시겠습니까?\"라고 한 명씩 묻습니다.\n\"영종대교에서는 사상자가 1.2km에 퍼져 있었고, 의료소로 옮기기 어렵다고 보고 DMAT를 현장으로 들여보낸 것이 잘된 점으로 꼽혔습니다.\"\n[출처] " + SRC + " Ⅷ-1 고양종합터미널 화재, p.84~85 / Ⅷ-4 영종대교 106중 교통사고, p.90~91",
       badge="매뉴얼 p.84 · 90", tip="XVR 사후강평에서는 이 네 가지를 먼저 점검합니다.")
 
-# 미니 시나리오 (어두운 장)
-e = [S(128, 132, 72, 6, ACC, shape="rect", radius=0, anim="wipe"),
-     T(220, 116, 900, 40, "연습 · 가상 시나리오", fs=24, color=DK, weight=700, ls=0.12, anim="fade"),
-     T(128, 170, 860, 150, "시내버스 전도<br>보이는 사상자 약 20명", fs=56, color="#FFFFFF", weight=700, lh=1.2, anim="rise"),
-     T(128, 330, 860, 50, "선착 구급대 2대 도착 · 후착 4대 이동 중", fs=28, color="#C9D3E3", anim="rise", delay=0.3)]
-qs = [("Q1", "첫 무전 한 줄은?", "“전 구급대, ○○ 선착구급대 ○○○입니다.<br>현장 구급대는 제가 지휘합니다.”"),
-      ("Q2", "임시의료소는 몇 단계로?", "2단계 — 분류 · 응급처치반 / 이송반"),
-      ("Q3", "14:30 사망 1 · 긴급 4 · 응급 6 · 비응급 9<br>— 중상 · 경상은?", "중상 10 · 경상 9 · 사망 1 (총 20)")]
-for i, (k, q, a) in enumerate(qs):
-    y = 410 + i * 180
-    e += [T(128, y, 90, 50, k, fs=34, color=DK, weight=700, font="mono", step=i * 2 + 1, anim="rise"),
-          T(220, y, 760, 90, q, fs=30, color="#FFFFFF", weight=700, lh=1.35, step=i * 2 + 1, anim="rise"),
-          T(220, y + (95 if i == 2 else 52), 760, 90, "→ " + a, fs=26, color="#8CE99A", lh=1.4, step=i * 2 + 2, anim="fade")]
-slides.append(dict(id="scenario", layout="free", time="3분", bare=True, tr="fade", bg=bg("media/tongje-q1-a.jpg"), els=e,
-                   notes="[시간] 3분 · 클릭 6번\n질문을 하나씩 띄우고(홀수 클릭) 교육생이 답한 뒤 정답을 띄웁니다(짝수 클릭).\nQ1: 지휘권 선언(C). Q2: 선착 구급대 2대 → 2단계(2개반). Q3: 중상 = 긴급 4 + 응급 6 = 10, 경상 = 비응급 9, 사망 1, 총 20.\n[구분] 가상 시나리오(강사 작성)\n[검산] 1+4+6+9 = 20\n[출처] " + SRC + " p.38(C), p.54(운영 단계), p.110(중상 · 경상)\n[그림] 임시 — tongje-q1-a(화재 건물 앞 지휘관 · 경찰관). 버스 사고 그림으로 바꿀 예정"))
+# 미니 시나리오 (어두운 장) — 글은 그림 왼쪽 어두운 면(x 64~500)에만
+e = [S(64, 78, 56, 6, RED_FX, shape="rect", radius=0, anim="wipe", emph="pulse", emphAt=0),
+     T(136, 60, 380, 40, "연습 · 가상 시나리오", fs=24, color="#FF8787", weight=700, ls=0.12, anim="fade"),
+     T(64, 110, 450, 70, "시내버스 전도", fs=56, color="#FFFFFF", weight=700, lh=1.15, anim="rise"),
+     T(64, 186, 450, 50, "보이는 사상자 약 20명", fs=32, color="#FF8787", weight=700, anim="rise", delay=0.2),
+     T(64, 240, 440, 80, "선착 구급대 2대 도착<br>후착 4대 이동 중", fs=24, color="#C9D3E3", lh=1.45, anim="rise", delay=0.35)]
+qs = [("Q1", "첫 무전 한 줄은?", "→ “전 구급대, ○○ 선착구급대<br>○○○입니다. 현장 구급대는<br>제가 지휘합니다.”", 340, 50, 110),
+      ("Q2", "임시의료소는 몇 단계로?", "→ 2단계<br>분류 · 응급처치반 / 이송반", 530, 50, 76),
+      ("Q3", "14:30 기준 사망 1 · 긴급 4<br>응급 6 · 비응급 9 — 중상 · 경상은?", "→ 중상 10 · 경상 9 · 사망 1 (총 20)", 690, 120, 76)]
+for i, (k, q, a, y, qh, ah) in enumerate(qs):
+    e += [T(64, y, 450, qh, sp(k, DK) + "　" + q, fs=27 if i < 2 else 26, color="#FFFFFF", weight=700, lh=1.4, step=i * 2 + 1, anim="rise"),
+          T(64, y + qh + 6, 450, ah, a, fs=24, color="#8CE99A", lh=1.45, step=i * 2 + 2, anim="fade")]
+slides.append(dict(id="scenario", layout="free", time="3분", bare=True, tr="fade", bg=bg("media/mci-cover-bus.jpg", motion="pan-left", speed=0.8, amt=0.5), els=e,
+                   notes="[시간] 3분 · 클릭 6번\n질문을 하나씩 띄우고(홀수 클릭) 교육생이 답한 뒤 정답을 띄웁니다(짝수 클릭).\nQ1: 지휘권 선언(C). Q2: 선착 구급대 2대 → 2단계(2개반). Q3: 중상 = 긴급 4 + 응급 6 = 10, 경상 = 비응급 9, 사망 1, 총 20.\n[구분] 가상 시나리오(강사 작성)\n[검산] 1+4+6+9 = 20\n[출처] " + SRC + " p.38(C), p.54(운영 단계), p.110(중상 · 경상)\n[그림] 사용자가 ChatGPT로 만든 그림(mci-cover-bus) — 표지와 같은 그림, 모션 같음"))
 
 # ───────────────────────── 5부 정리 (10분)
 card = [S(128, 286, 1664, 590, NAVY, "", radius=24, anim="zoom"),
