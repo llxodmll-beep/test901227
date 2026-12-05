@@ -104,6 +104,16 @@ GitHub 로그인이나 `gh` 설치를 사용자에게 부탁하지 않는다.
 - 요건 번호(P · F · E · C · A · M)는 바꾸지 않는다. 후보지 점검표는 같은 번호를 쓴다(`r.chk` = F3~F11 · F1 → { st, ev }, 실측 `r.w` · `r.d`). 견적은 `req`(E1~E6 · F7·F8 · F9 · 기타)로 묶는다.
 - 왼쪽 메뉴 순서는 `app.nav`({ courses, prep })에 담긴다(끌어다 놓기, 공개 칸).
 
+## DOC MASTER (`taestep/doc.html`) — 문서 작업 공간 (2026-12-05 1단계)
+
+- TAESTEP 메인의 셋째 메뉴. 관리자 전용(게스트는 열지 못한다). 한 파일(`taestep/doc.html`)이고 DPV 의 `app/hwp/` 코드와 섞지 않는다.
+- 저장(모두 관리자 열쇠로 암호화): `taestep/doc/index.json`(겉 = 판 · 건수, `secret` = 문서함 · 문서 목록 · 가져온 표시) · `taestep/doc/text.json`(찾기용 본문 글) · `taestep/doc/f/<id>.json`(파일 한 개씩, 20MB 까지). **이 파일들은 Claude 가 읽거나 만들거나 고치지 않는다**(열쇠가 없다). 문서 내용을 공개 파일 · 커밋에 평문으로 옮겨 적지 않는다.
+- 문서함: 베스트 `best` · 작성 중 `wip` · 기본 참고 `ref` · 양식 `form` · 보관 `arc` + 사용자가 만든 함. 문서는 덮어쓰지 않고 판(`vers`)으로 쌓인다.
+- **Claude 가 쓴 문서가 들어가는 길**: 전처럼 `documents/<이름>.hwpx` + `documents/index.json` 에 넣는다 → DOC MASTER 첫 화면에 「새로 도착한 문서」로 뜨고, 사용자가 [가져오기]를 누르면 암호화되어 「작성 중」에 들어간다(같은 제목이면 새 판). 사용자에게 이 한 번의 누름을 알려 준다.
+- `documents/` 는 여전히 공개다. DOC MASTER 로 옮겨도 DPV 쪽 원본 · 저장 이력은 남는다 — "숨겨졌다"고 말하지 않는다. 비공개여야 하는 문서는 `documents/` 에 올리지 말고 파일로 사용자에게 줘서 DOC MASTER 에 직접 넣게 한다.
+- 화면 보기: hwpx(간이 — 글 · 표 · 그림 · 쪽 나눔) · pdf · 그림 · txt · docx(글만). hwp · xlsx · pptx 는 보관 · 내려받기(xlsx · pptx 는 본문 찾기까지). 편집 · 판 비교 · 문구 모음은 2단계, Claude 에게 맡기기 · 결재 전 점검은 3단계(아직 없음 — 있다고 말하지 않는다).
+- 메인 배경 장면은 세 장(훈련 `gate-hero1f` → 현장지휘 `gate-hero2` → 업무 `gate-hero3.jpg`)이 5초씩 돈다. `ts/art/gate-hero3.jpg` 가 없으면 두 장만 돈다(`ts/gate.js`). 셋째 그림을 넣을 때 `sw.js` 의 `CORE` 에도 더한다.
+
 ## Claude 에게 맡긴 교안 파일 (`*.claude.taestep.json`)
 
 - 사용자가 TAESTEP 의 [내보내기 → Claude 에게 맡기기] 로 받은 파일을 채팅에 첨부하고 수정을 지시하면: 그 파일을 지시대로 고쳐 **파일로 돌려준다**(같은 이름, `handoff` 칸은 그대로 둔다). 사용자가 앱의 [Claude 수정본 가져오기] 로 넣고 확인한 뒤 저장한다.
