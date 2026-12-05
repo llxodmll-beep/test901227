@@ -57,6 +57,8 @@ DPV(`app/` · `decks/`)와는 따로 만든 앱이다. 코드를 서로 섞지 �
 - 요소 공통: `alpha`(0~1 투명도), `link`(`slide:<장 id>` · next · prev · first · last · `url:<주소>` — 발표 화면에서 누르면 이동). image 는 `fit`(cover · contain · fill) · `flip` · `flipV` · `sepia` · `blur` 도 받는다.
 - 장의 `bare: true` = 아래 띠 · 쪽 번호 · 진행 막대를 그리지 않는 빈 장(옮겨 온 장). `bg.fill`(바탕색 · 그라데이션) · `bg.shade`("r,g,b") · `bg.fit`("contain"). 교안의 `fonts`(Google Fonts 이름 목록)는 엔진이 불러온다.
 - 모션(요소마다): { step(0 = 장이 열릴 때, 1~ = 그 클릭에 등장), anim(rise · fade · drop · left · right · zoom · pop · wipe · blur · flip · none), dur(초), delay(초), emph(pulse · shake · glow · blink), emphAt(강조할 클릭 · 없으면 등장 직후), exit(사라질 클릭), exitAnim(fade · fall · zoom · none) }. 클릭 번호는 1부터 빈 번호 없이.
+- 숫자 카운트: 글 안의 숫자를 `<span data-count="46">46</span>` 로 감싸면 그 요소가 나타날 때 0 → 46 으로 빠르게 센다(쉼표 · 소수 그대로). 업무보고의 핵심 숫자(인원 · 조문 · 시간 · 면적)에 쓴다. 연도 · 날짜 · 문서번호에는 쓰지 않는다.
+- 교안 `stagger`(ms): 장이 열릴 때 요소 순서마다 저절로 늦추는 시간(기본 95). 요소가 많은 장(표를 요소로 그린 장 등)은 끝 요소가 몇 초 늦게 나오므로, 생성기로 만드는 교안은 `stagger: 0` 으로 두고 요소의 `delay` 를 직접 짧게(최대 1.5초 안팎) 잇는다.
 - 장 넘김: 교안 `transition` 이 기본, 장의 `tr` 이 그 장으로 넘어올 때의 효과(fade · slide · up · cover · wipe · zoom · blur · morph · none). morph 는 앞 장과 id 가 같은 요소를 이어 움직인다(장을 복제해서 만들면 id 가 같다).
 - 배경 움직임: 장의 `bg.motion`(zoom-in · zoom-out · pan-left · pan-right · rise · fall · none) + `bg.speed`(1 = 기본, 2 = 두 배 빠르게) + `bg.amt`(움직임 크기).
 - 그림 위 살아 있는 효과: 장의 `bg.fx: [ { t, x, y, r, c, d, s, a, n } ]` — t = beacon(경광등 깜빡임) · glow(불빛 일렁임) · smoke(연기) · embers(불티 · 먼지, n = 개수) · rain(비) · sweep(빛줄기 한 번). x · y · r 은 장 기준 %(그림과 함께 움직임), c = red · blue · amber · fire · white, d = 늦춤(초), s = 빠르기, a = 세기(0~1). 발표 화면에서만 움직인다. 그림 속 실제 불빛 · 연기 자리에 맞춰 놓고, 한 장에 12개 안팎까지만. 밝은 장용: aura(은은한 색 번짐) · ring(퍼지는 가는 고리), 색 navy · orange · sky — 밝은 장은 옅게 씻은 배경 그림(`tone: "none"`, `dim: 0`)에 얹는다.
@@ -89,6 +91,7 @@ DPV(`app/` · `decks/`)와는 따로 만든 앱이다. 코드를 서로 섞지 �
 - **공개 주의**: 저장소가 공개이므로 보고자 성명 · 내선번호 · 개인정보는 화면 · 원문 그림에서 뺀다.
 - **점검**: 1920 · 1366 · 844×390 · 390×844 에서 모든 클릭을 띄워 넘침 · 겹침 · 24 미만 글자를 확인하고, 배포 주소에서 다시 캡처한 뒤 보고한다.
 
+- **모션 기준(2026-12-05 사용자 지시 — 고급 모션)**: 밝은 장 = 옅은 배경 그림 + `aura`(주황 · 하늘) 2개 + `ring` 1개를 장마다 자리를 바꿔 얹고, 장 넘김은 `tr: "morph"`(머리 줄 · 바닥 줄 · 진행 막대 id 를 장끼리 같게 → 진행 막대가 늘어나며 이어짐, 제목 id 는 장마다 다르게). 어두운 장 = `embers`(약하게) + `sweep`. 핵심 숫자는 카운트. 근거 표는 법 · 규칙 · 고시 · 공단 안내를 색 꼬리표로 구분하고 조문을 「제307조 제2항 제1호 가목」처럼 풀어 쓴다.
 ## 4. 앱을 고칠 때
 - 슬라이드 디자인 = `ts/engine.css`, 그리기 = `ts/engine.js`, 저장 = `ts/store.js`, 화면 = `ts/home.js · studio.js · play.js`, 앱 화면 꾸밈 = `ts/app.css`.
 - 화면 위 직접 편집 = `ts/edit.js`(고르기 · 옮기기 · 크기 · 회전 · 자석 · 자르기 · 복사), PPTX 내보내기 = `ts/pptx.js`(+ `ts/vendor/pptxgen.bundle.js`), 아이콘 = `ts/icons.js`.
