@@ -13,7 +13,7 @@
  "footer": "실내 드론 운용방안 연구를 위한 실증 계획 보고",
  "folder": "업무보고",
  "created": "2026-12-03T22:58:40.000Z",
- "modified": "2026-12-05T02:14:00.000Z",
+ "modified": "2026-12-05T02:25:06.000Z",
  "slides": [
   {
    "id": "cover",
@@ -1348,11 +1348,11 @@
      "id": "e0051",
      "type": "text",
      "x": 110,
-     "y": 512,
-     "w": 780,
-     "h": 60,
-     "html": "대형 물류창고·공장 화재 시",
-     "fs": 36,
+     "y": 508,
+     "w": 790,
+     "h": 56,
+     "html": "대형 물류창고·공장 화재 시 <span style=\"color:#FFB68A;font-weight:800\">필요성 증가</span>",
+     "fs": 34,
      "color": "#D6DEEA",
      "weight": 500,
      "align": "left",
@@ -1364,24 +1364,6 @@
     },
     {
      "id": "e0052",
-     "type": "text",
-     "x": 110,
-     "y": 572,
-     "w": 560,
-     "h": 60,
-     "html": "<span style=\"color:#FFB68A;font-weight:800\">필요성 증가</span>",
-     "fs": 36,
-     "color": "#FFFFFF",
-     "weight": 700,
-     "align": "left",
-     "lh": 1.4,
-     "step": 1,
-     "anim": "rise",
-     "dur": 0.6,
-     "delay": 1.4
-    },
-    {
-     "id": "e0053",
      "type": "text",
      "x": 110,
      "y": 956,
@@ -1398,10 +1380,157 @@
      "delay": 1.2
     },
     {
+     "id": "e0053",
+     "type": "text",
+     "x": 110,
+     "y": 596,
+     "w": 600,
+     "h": 36,
+     "html": "실내에서 확인할 것",
+     "fs": 24,
+     "color": "#C9D3E3",
+     "weight": 800,
+     "align": "left",
+     "lh": 1.4,
+     "ls": 0.08,
+     "step": 2,
+     "anim": "fade",
+     "dur": 0.5
+    },
+    {
      "id": "e0054",
+     "type": "text",
+     "x": 110,
+     "y": 636,
+     "w": 214,
+     "h": 60,
+     "html": "<span style=\"color:#E8590C\">●</span>&nbsp; 붕괴 위험",
+     "fs": 30,
+     "color": "#FFFFFF",
+     "weight": 700,
+     "align": "center",
+     "lh": 1.0,
+     "valign": "middle",
+     "fill": "rgba(255,255,255,.10)",
+     "radius": 30,
+     "pad": 0,
+     "step": 2,
+     "anim": "rise",
+     "dur": 0.5,
+     "delay": 0.0
+    },
+    {
+     "id": "e0055",
+     "type": "text",
+     "x": 340,
+     "y": 636,
+     "w": 214,
+     "h": 60,
+     "html": "<span style=\"color:#E8590C\">●</span>&nbsp; 진입 경로",
+     "fs": 30,
+     "color": "#FFFFFF",
+     "weight": 700,
+     "align": "center",
+     "lh": 1.0,
+     "valign": "middle",
+     "fill": "rgba(255,255,255,.10)",
+     "radius": 30,
+     "pad": 0,
+     "step": 2,
+     "anim": "rise",
+     "dur": 0.5,
+     "delay": 0.12
+    },
+    {
+     "id": "e0056",
+     "type": "text",
+     "x": 570,
+     "y": 636,
+     "w": 176,
+     "h": 60,
+     "html": "<span style=\"color:#E8590C\">●</span>&nbsp; 재발화",
+     "fs": 30,
+     "color": "#FFFFFF",
+     "weight": 700,
+     "align": "center",
+     "lh": 1.0,
+     "valign": "middle",
+     "fill": "rgba(255,255,255,.10)",
+     "radius": 30,
+     "pad": 0,
+     "step": 2,
+     "anim": "rise",
+     "dur": 0.5,
+     "delay": 0.24
+    },
+    {
+     "id": "e0057",
+     "type": "text",
+     "x": 110,
+     "y": 712,
+     "w": 282,
+     "h": 60,
+     "html": "<span style=\"color:#E8590C\">●</span>&nbsp; 요구조자 위치",
+     "fs": 30,
+     "color": "#FFFFFF",
+     "weight": 700,
+     "align": "center",
+     "lh": 1.0,
+     "valign": "middle",
+     "fill": "rgba(255,255,255,.10)",
+     "radius": 30,
+     "pad": 0,
+     "step": 2,
+     "anim": "rise",
+     "dur": 0.5,
+     "delay": 0.36
+    },
+    {
+     "id": "e0058",
+     "type": "text",
+     "x": 408,
+     "y": 712,
+     "w": 176,
+     "h": 60,
+     "html": "<span style=\"color:#E8590C\">●</span>&nbsp; 탈출로",
+     "fs": 30,
+     "color": "#FFFFFF",
+     "weight": 700,
+     "align": "center",
+     "lh": 1.0,
+     "valign": "middle",
+     "fill": "rgba(255,255,255,.10)",
+     "radius": 30,
+     "pad": 0,
+     "step": 2,
+     "anim": "rise",
+     "dur": 0.5,
+     "delay": 0.48
+    },
+    {
+     "id": "e0059",
+     "type": "text",
+     "x": 600,
+     "y": 712,
+     "w": 90,
+     "h": 60,
+     "html": "…",
+     "fs": 34,
+     "color": "#C9D3E3",
+     "weight": 800,
+     "align": "left",
+     "lh": 1.0,
+     "valign": "middle",
+     "step": 2,
+     "anim": "fade",
+     "dur": 0.5,
+     "delay": 0.7
+    },
+    {
+     "id": "e0060",
      "type": "shape",
      "x": 110,
-     "y": 700,
+     "y": 800,
      "w": 700,
      "h": 2,
      "shape": "rect",
@@ -1410,16 +1539,16 @@
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "step": 2,
+     "step": 3,
      "anim": "wipe",
      "dur": 0.6
     },
     {
-     "id": "e0055",
+     "id": "e0061",
      "type": "text",
      "x": 110,
-     "y": 724,
-     "w": 760,
+     "y": 820,
+     "w": 780,
      "h": 56,
      "html": "대원 진입 전, <span style=\"color:#FFB68A\">내부 위험을 먼저 파악</span>",
      "fs": 38,
@@ -1427,16 +1556,16 @@
      "weight": 800,
      "align": "left",
      "lh": 1.4,
-     "step": 2,
+     "step": 3,
      "anim": "rise",
      "dur": 0.6,
      "delay": 0.1
     },
     {
-     "id": "e0056",
+     "id": "e0062",
      "type": "text",
      "x": 110,
-     "y": 790,
+     "y": 880,
      "w": 760,
      "h": 50,
      "html": "지휘관은 건물 밖에서 화면으로 확인",
@@ -1445,14 +1574,14 @@
      "weight": 500,
      "align": "left",
      "lh": 1.4,
-     "step": 2,
+     "step": 3,
      "anim": "rise",
      "dur": 0.6,
      "delay": 0.25
     }
    ],
-   "notes": "[시간] 35초 · 클릭 2번\n현재 우리 드론은 현장지휘와 수색 등 실외 위주로 활용하고 있습니다. 대형 화재 때도 그림처럼 건물 밖에서 찍은 영상만 보게 됩니다. 연기가 어디서 얼마나 나는지는 보이지만, 건물 안은 볼 수 없습니다.\n(클릭 1) 그런데 대형 물류창고나 공장 화재에서는 실내의 화점과 동선을 파악해야 할 필요성이 커지고 있습니다. 드론이 이렇게 실내로 들어가 안쪽 영상을 보내 주는 모습입니다.\n(클릭 2) 그렇게 되면 지휘관은 건물 밖에서 화면으로 확인하고, 대원이 진입하기 전에 내부 위험을 먼저 파악할 수 있습니다. 두 그림은 이해를 돕기 위한 예시입니다.\n[그림] 사용자가 ChatGPT로 만든 그림 2장 — ① 불난 물류창고를 밖에서 내려다보는 드론 ② 창고 안으로 들어가 화점을 비추는 드론(예시 그림)",
-   "time": "35초",
+   "notes": "[시간] 40초 · 클릭 3번\n현재 우리 드론은 현장지휘와 수색 등 실외 위주로 활용하고 있습니다. 대형 화재 때도 그림처럼 건물 밖에서 찍은 영상만 보게 됩니다. 연기가 어디서 얼마나 나는지는 보이지만, 건물 안은 볼 수 없습니다.\n(클릭 1) 그런데 대형 물류창고나 공장 화재에서는 실내의 화점과 동선을 파악해야 할 필요성이 커지고 있습니다. 드론이 이렇게 실내로 들어가 안쪽 영상을 보내 주는 모습입니다.\n(클릭 2) 실내에서 확인하려는 것은 화점과 동선뿐이 아닙니다. 붕괴 위험, 진입 경로, 재발화 여부, 요구조자 위치, 탈출로까지 모두 안에 들어가야 보이는 정보입니다.\n(클릭 3) 그렇게 되면 지휘관은 건물 밖에서 화면으로 확인하고, 대원이 진입하기 전에 내부 위험을 먼저 파악할 수 있습니다. 두 그림은 이해를 돕기 위한 예시입니다.\n[그림] 사용자가 ChatGPT로 만든 그림 2장 — ① 불난 물류창고를 밖에서 내려다보는 드론 ② 창고 안으로 들어가 화점을 비추는 드론(예시 그림)",
+   "time": "40초",
    "bg": {
     "src": "media/indoor-why-now.jpg",
     "shade": "4,10,24",
@@ -1748,7 +1877,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0057",
+     "id": "e0063",
      "type": "image",
      "x": 1090,
      "y": 232,
@@ -1761,7 +1890,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0058",
+     "id": "e0064",
      "type": "text",
      "x": 1256,
      "y": 250,
@@ -1779,7 +1908,7 @@
      "delay": 0.1
     },
     {
-     "id": "e0059",
+     "id": "e0065",
      "type": "line",
      "x": 1135,
      "y": 334,
@@ -1794,7 +1923,7 @@
      "delay": 0.25
     },
     {
-     "id": "e0060",
+     "id": "e0066",
      "type": "line",
      "x": 1165,
      "y": 334,
@@ -1809,7 +1938,7 @@
      "delay": 0.32
     },
     {
-     "id": "e0061",
+     "id": "e0067",
      "type": "line",
      "x": 1195,
      "y": 334,
@@ -1824,7 +1953,7 @@
      "delay": 0.39
     },
     {
-     "id": "e0062",
+     "id": "e0068",
      "type": "shape",
      "x": 1262,
      "y": 318,
@@ -1842,7 +1971,7 @@
      "delay": 0.55
     },
     {
-     "id": "e0063",
+     "id": "e0069",
      "type": "icon",
      "x": 1272,
      "y": 328,
@@ -1857,7 +1986,7 @@
      "delay": 0.55
     },
     {
-     "id": "e0064",
+     "id": "e0070",
      "type": "text",
      "x": 1332,
      "y": 326,
@@ -1875,7 +2004,7 @@
      "delay": 0.6
     },
     {
-     "id": "e0065",
+     "id": "e0071",
      "type": "shape",
      "x": 412,
      "y": 612,
@@ -1892,7 +2021,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0066",
+     "id": "e0072",
      "type": "shape",
      "x": 868,
      "y": 612,
@@ -1911,7 +2040,7 @@
      "delay": 0.45
     },
     {
-     "id": "e0067",
+     "id": "e0073",
      "type": "shape",
      "x": 1206,
      "y": 614,
@@ -1930,7 +2059,7 @@
      "delay": 0.9
     },
     {
-     "id": "e0068",
+     "id": "e0074",
      "type": "text",
      "x": 410,
      "y": 566,
@@ -1947,7 +2076,7 @@
      "dur": 0.5
     },
     {
-     "id": "e0069",
+     "id": "e0075",
      "type": "text",
      "x": 930,
      "y": 566,
@@ -1966,7 +2095,7 @@
      "delay": 0.5
     },
     {
-     "id": "e0070",
+     "id": "e0076",
      "type": "image",
      "x": 1510,
      "y": 500,
@@ -1980,7 +2109,7 @@
      "delay": 1.2
     },
     {
-     "id": "e0071",
+     "id": "e0077",
      "type": "shape",
      "x": 1468,
      "y": 588,
@@ -1998,7 +2127,7 @@
      "delay": 1.35
     },
     {
-     "id": "e0072",
+     "id": "e0078",
      "type": "icon",
      "x": 1478,
      "y": 598,
@@ -2013,7 +2142,7 @@
      "delay": 1.35
     },
     {
-     "id": "e0073",
+     "id": "e0079",
      "type": "text",
      "x": 1486,
      "y": 440,
@@ -2031,7 +2160,7 @@
      "delay": 1.4
     },
     {
-     "id": "e0074",
+     "id": "e0080",
      "type": "shape",
      "x": 110,
      "y": 760,
@@ -2051,7 +2180,7 @@
      "delay": 0.2
     },
     {
-     "id": "e0075",
+     "id": "e0081",
      "type": "text",
      "x": 142,
      "y": 788,
@@ -2073,7 +2202,7 @@
      "delay": 0.2
     },
     {
-     "id": "e0076",
+     "id": "e0082",
      "type": "text",
      "x": 294,
      "y": 792,
@@ -2091,7 +2220,7 @@
      "delay": 0.2
     },
     {
-     "id": "e0077",
+     "id": "e0083",
      "type": "text",
      "x": 142,
      "y": 848,
@@ -2109,7 +2238,7 @@
      "delay": 0.2
     },
     {
-     "id": "e0078",
+     "id": "e0084",
      "type": "shape",
      "x": 975,
      "y": 760,
@@ -2129,7 +2258,7 @@
      "delay": 0.2
     },
     {
-     "id": "e0079",
+     "id": "e0085",
      "type": "text",
      "x": 1007,
      "y": 788,
@@ -2151,7 +2280,7 @@
      "delay": 0.2
     },
     {
-     "id": "e0080",
+     "id": "e0086",
      "type": "text",
      "x": 1159,
      "y": 792,
@@ -2169,7 +2298,7 @@
      "delay": 0.2
     },
     {
-     "id": "e0081",
+     "id": "e0087",
      "type": "text",
      "x": 1007,
      "y": 848,
@@ -2187,7 +2316,7 @@
      "delay": 0.2
     },
     {
-     "id": "e0082",
+     "id": "e0088",
      "type": "shape",
      "x": 110,
      "y": 236,
@@ -2204,7 +2333,7 @@
      "dur": 0.7
     },
     {
-     "id": "e0083",
+     "id": "e0089",
      "type": "text",
      "x": 142,
      "y": 258,
@@ -2222,7 +2351,7 @@
      "dur": 0.7
     },
     {
-     "id": "e0084",
+     "id": "e0090",
      "type": "text",
      "x": 142,
      "y": 304,
@@ -3466,7 +3595,7 @@
      "dur": 0.7
     },
     {
-     "id": "e0085",
+     "id": "e0091",
      "type": "text",
      "x": 1010,
      "y": 66,
@@ -3580,7 +3709,7 @@
      "dur": 0.5
     },
     {
-     "id": "e0086",
+     "id": "e0092",
      "type": "image",
      "x": 150,
      "y": 440,
@@ -3592,7 +3721,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0087",
+     "id": "e0093",
      "type": "text",
      "x": 120,
      "y": 592,
@@ -3607,7 +3736,7 @@
      "anim": "fade"
     },
     {
-     "id": "e0088",
+     "id": "e0094",
      "type": "shape",
      "x": 300,
      "y": 500,
@@ -3623,7 +3752,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0089",
+     "id": "e0095",
      "type": "shape",
      "x": 662,
      "y": 501,
@@ -3640,7 +3769,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0090",
+     "id": "e0096",
      "type": "shape",
      "x": 920,
      "y": 472,
@@ -3656,7 +3785,7 @@
      "dur": 0.5
     },
     {
-     "id": "e0091",
+     "id": "e0097",
      "type": "icon",
      "x": 930,
      "y": 482,
@@ -3669,7 +3798,7 @@
      "dur": 0.5
     },
     {
-     "id": "e0092",
+     "id": "e0098",
      "type": "text",
      "x": 300,
      "y": 452,
@@ -3685,7 +3814,7 @@
      "dur": 0.5
     },
     {
-     "id": "e0093",
+     "id": "e0099",
      "type": "image",
      "x": 1510,
      "y": 440,
@@ -3699,7 +3828,7 @@
      "exitAnim": "fade"
     },
     {
-     "id": "e0094",
+     "id": "e0100",
      "type": "image",
      "x": 384,
      "y": 246,
@@ -3712,7 +3841,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0095",
+     "id": "e0101",
      "type": "text",
      "x": 296,
      "y": 206,
@@ -3730,7 +3859,7 @@
      "delay": 0.1
     },
     {
-     "id": "e0096",
+     "id": "e0102",
      "type": "line",
      "x": 262,
      "y": 336,
@@ -3747,7 +3876,7 @@
      "delay": 0.3
     },
     {
-     "id": "e0097",
+     "id": "e0103",
      "type": "line",
      "x": 520,
      "y": 300,
@@ -3763,7 +3892,7 @@
      "delay": 0.6
     },
     {
-     "id": "e0098",
+     "id": "e0104",
      "type": "image",
      "x": 1510,
      "y": 440,
@@ -3777,7 +3906,7 @@
      "delay": 0.95
     },
     {
-     "id": "e0099",
+     "id": "e0105",
      "type": "icon",
      "x": 1562,
      "y": 388,
@@ -3793,7 +3922,7 @@
      "emph": "pulse"
     },
     {
-     "id": "e0100",
+     "id": "e0106",
      "type": "text",
      "x": 1010,
      "y": 256,
@@ -3811,7 +3940,7 @@
      "delay": 0.7
     },
     {
-     "id": "e0101",
+     "id": "e0107",
      "type": "shape",
      "x": 110,
      "y": 640,
@@ -3831,7 +3960,7 @@
      "delay": 0.0
     },
     {
-     "id": "e0102",
+     "id": "e0108",
      "type": "text",
      "x": 142,
      "y": 660,
@@ -3849,7 +3978,7 @@
      "delay": 0.0
     },
     {
-     "id": "e0103",
+     "id": "e0109",
      "type": "text",
      "x": 142,
      "y": 706,
@@ -3867,7 +3996,7 @@
      "delay": 0.0
     },
     {
-     "id": "e0104",
+     "id": "e0110",
      "type": "text",
      "x": 500,
      "y": 660,
@@ -3889,7 +4018,7 @@
      "delay": 0.0
     },
     {
-     "id": "e0105",
+     "id": "e0111",
      "type": "shape",
      "x": 690,
      "y": 640,
@@ -3909,7 +4038,7 @@
      "delay": 0.12
     },
     {
-     "id": "e0106",
+     "id": "e0112",
      "type": "text",
      "x": 722,
      "y": 660,
@@ -3927,7 +4056,7 @@
      "delay": 0.12
     },
     {
-     "id": "e0107",
+     "id": "e0113",
      "type": "text",
      "x": 722,
      "y": 706,
@@ -3945,7 +4074,7 @@
      "delay": 0.12
     },
     {
-     "id": "e0108",
+     "id": "e0114",
      "type": "shape",
      "x": 1270,
      "y": 640,
@@ -3965,7 +4094,7 @@
      "delay": 0.24
     },
     {
-     "id": "e0109",
+     "id": "e0115",
      "type": "text",
      "x": 1302,
      "y": 660,
@@ -3983,7 +4112,7 @@
      "delay": 0.24
     },
     {
-     "id": "e0110",
+     "id": "e0116",
      "type": "text",
      "x": 1302,
      "y": 706,
@@ -4001,7 +4130,7 @@
      "delay": 0.24
     },
     {
-     "id": "e0111",
+     "id": "e0117",
      "type": "shape",
      "x": 110,
      "y": 866,
@@ -4018,7 +4147,7 @@
      "dur": 0.7
     },
     {
-     "id": "e0112",
+     "id": "e0118",
      "type": "icon",
      "x": 156,
      "y": 896,
@@ -4032,7 +4161,7 @@
      "dur": 0.7
     },
     {
-     "id": "e0113",
+     "id": "e0119",
      "type": "text",
      "x": 240,
      "y": 866,
@@ -4180,7 +4309,7 @@
      "dur": 0.7
     },
     {
-     "id": "e0114",
+     "id": "e0120",
      "type": "text",
      "x": 130,
      "y": 226,
@@ -4195,7 +4324,7 @@
      "anim": "fade"
     },
     {
-     "id": "e0115",
+     "id": "e0121",
      "type": "text",
      "x": 470,
      "y": 226,
@@ -4210,7 +4339,7 @@
      "anim": "fade"
     },
     {
-     "id": "e0116",
+     "id": "e0122",
      "type": "text",
      "x": 1020,
      "y": 226,
@@ -4225,7 +4354,7 @@
      "anim": "fade"
     },
     {
-     "id": "e0117",
+     "id": "e0123",
      "type": "shape",
      "x": 110,
      "y": 268,
@@ -4243,7 +4372,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0118",
+     "id": "e0124",
      "type": "text",
      "x": 130,
      "y": 268,
@@ -4260,7 +4389,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0119",
+     "id": "e0125",
      "type": "text",
      "x": 470,
      "y": 268,
@@ -4277,7 +4406,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0120",
+     "id": "e0126",
      "type": "text",
      "x": 1020,
      "y": 268,
@@ -4294,7 +4423,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0121",
+     "id": "e0127",
      "type": "shape",
      "x": 110,
      "y": 330,
@@ -4312,7 +4441,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0122",
+     "id": "e0128",
      "type": "text",
      "x": 130,
      "y": 330,
@@ -4329,7 +4458,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0123",
+     "id": "e0129",
      "type": "text",
      "x": 470,
      "y": 330,
@@ -4346,7 +4475,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0124",
+     "id": "e0130",
      "type": "text",
      "x": 1020,
      "y": 330,
@@ -4363,7 +4492,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0125",
+     "id": "e0131",
      "type": "shape",
      "x": 110,
      "y": 392,
@@ -4383,7 +4512,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0126",
+     "id": "e0132",
      "type": "text",
      "x": 130,
      "y": 392,
@@ -4400,7 +4529,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0127",
+     "id": "e0133",
      "type": "text",
      "x": 470,
      "y": 392,
@@ -4417,7 +4546,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0128",
+     "id": "e0134",
      "type": "text",
      "x": 1020,
      "y": 392,
@@ -4434,7 +4563,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0129",
+     "id": "e0135",
      "type": "shape",
      "x": 110,
      "y": 476,
@@ -4454,7 +4583,7 @@
      "delay": 0.0
     },
     {
-     "id": "e0130",
+     "id": "e0136",
      "type": "icon",
      "x": 138,
      "y": 524,
@@ -4469,7 +4598,7 @@
      "delay": 0.0
     },
     {
-     "id": "e0131",
+     "id": "e0137",
      "type": "text",
      "x": 216,
      "y": 492,
@@ -4487,7 +4616,7 @@
      "delay": 0.0
     },
     {
-     "id": "e0132",
+     "id": "e0138",
      "type": "text",
      "x": 216,
      "y": 528,
@@ -4505,7 +4634,7 @@
      "delay": 0.0
     },
     {
-     "id": "e0133",
+     "id": "e0139",
      "type": "text",
      "x": 216,
      "y": 574,
@@ -4523,7 +4652,7 @@
      "delay": 0.0
     },
     {
-     "id": "e0134",
+     "id": "e0140",
      "type": "shape",
      "x": 110,
      "y": 642,
@@ -4543,7 +4672,7 @@
      "delay": 0.12
     },
     {
-     "id": "e0135",
+     "id": "e0141",
      "type": "icon",
      "x": 138,
      "y": 690,
@@ -4558,7 +4687,7 @@
      "delay": 0.12
     },
     {
-     "id": "e0136",
+     "id": "e0142",
      "type": "text",
      "x": 216,
      "y": 658,
@@ -4576,7 +4705,7 @@
      "delay": 0.12
     },
     {
-     "id": "e0137",
+     "id": "e0143",
      "type": "text",
      "x": 216,
      "y": 694,
@@ -4594,7 +4723,7 @@
      "delay": 0.12
     },
     {
-     "id": "e0138",
+     "id": "e0144",
      "type": "text",
      "x": 216,
      "y": 740,
@@ -4612,7 +4741,7 @@
      "delay": 0.12
     },
     {
-     "id": "e0139",
+     "id": "e0145",
      "type": "shape",
      "x": 940,
      "y": 476,
@@ -4631,7 +4760,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0140",
+     "id": "e0146",
      "type": "text",
      "x": 972,
      "y": 494,
@@ -4648,7 +4777,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0141",
+     "id": "e0147",
      "type": "text",
      "x": 972,
      "y": 542,
@@ -4667,7 +4796,7 @@
      "delay": 0.1
     },
     {
-     "id": "e0142",
+     "id": "e0148",
      "type": "text",
      "x": 1024,
      "y": 542,
@@ -4686,7 +4815,7 @@
      "delay": 0.1
     },
     {
-     "id": "e0143",
+     "id": "e0149",
      "type": "text",
      "x": 972,
      "y": 602,
@@ -4705,7 +4834,7 @@
      "delay": 0.2
     },
     {
-     "id": "e0144",
+     "id": "e0150",
      "type": "text",
      "x": 1024,
      "y": 602,
@@ -4724,7 +4853,7 @@
      "delay": 0.2
     },
     {
-     "id": "e0145",
+     "id": "e0151",
      "type": "text",
      "x": 972,
      "y": 662,
@@ -4743,7 +4872,7 @@
      "delay": 0.30000000000000004
     },
     {
-     "id": "e0146",
+     "id": "e0152",
      "type": "text",
      "x": 1024,
      "y": 662,
@@ -4762,7 +4891,7 @@
      "delay": 0.30000000000000004
     },
     {
-     "id": "e0147",
+     "id": "e0153",
      "type": "text",
      "x": 972,
      "y": 722,
@@ -4781,7 +4910,7 @@
      "delay": 0.4
     },
     {
-     "id": "e0148",
+     "id": "e0154",
      "type": "text",
      "x": 1024,
      "y": 722,
@@ -4800,7 +4929,7 @@
      "delay": 0.4
     },
     {
-     "id": "e0149",
+     "id": "e0155",
      "type": "shape",
      "x": 110,
      "y": 822,
@@ -4817,7 +4946,7 @@
      "dur": 0.7
     },
     {
-     "id": "e0150",
+     "id": "e0156",
      "type": "text",
      "x": 156,
      "y": 848,
@@ -4838,7 +4967,7 @@
      "dur": 0.7
     },
     {
-     "id": "e0151",
+     "id": "e0157",
      "type": "text",
      "x": 156,
      "y": 896,
@@ -4873,7 +5002,7 @@
    "bare": true,
    "els": [
     {
-     "id": "e0152",
+     "id": "e0158",
      "type": "shape",
      "x": 110,
      "y": 88,
@@ -4889,7 +5018,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0153",
+     "id": "e0159",
      "type": "text",
      "x": 184,
      "y": 70,
@@ -4906,7 +5035,7 @@
      "dur": 0.5
     },
     {
-     "id": "e0154",
+     "id": "e0160",
      "type": "text",
      "x": 110,
      "y": 116,
@@ -4986,7 +5115,7 @@
      "dur": 0.7
     },
     {
-     "id": "e0155",
+     "id": "e0161",
      "type": "text",
      "x": 110,
      "y": 272,
@@ -5006,7 +5135,7 @@
      "dur": 0.7
     },
     {
-     "id": "e0156",
+     "id": "e0162",
      "type": "text",
      "x": 110,
      "y": 336,
@@ -5024,7 +5153,7 @@
      "emphAt": 2
     },
     {
-     "id": "e0157",
+     "id": "e0163",
      "type": "text",
      "x": 110,
      "y": 640,
@@ -5042,7 +5171,7 @@
      "dur": 0.5
     },
     {
-     "id": "e0158",
+     "id": "e0164",
      "type": "shape",
      "x": 128,
      "y": 750,
@@ -5059,7 +5188,7 @@
      "dur": 0.7
     },
     {
-     "id": "e0159",
+     "id": "e0165",
      "type": "shape",
      "x": 110,
      "y": 735,
@@ -5077,7 +5206,7 @@
      "delay": 0.25
     },
     {
-     "id": "e0160",
+     "id": "e0166",
      "type": "text",
      "x": 110,
      "y": 696,
@@ -5095,7 +5224,7 @@
      "delay": 0.25
     },
     {
-     "id": "e0161",
+     "id": "e0167",
      "type": "text",
      "x": 110,
      "y": 786,
@@ -5113,7 +5242,7 @@
      "delay": 0.25
     },
     {
-     "id": "e0162",
+     "id": "e0168",
      "type": "text",
      "x": 110,
      "y": 834,
@@ -5131,7 +5260,7 @@
      "delay": 0.25
     },
     {
-     "id": "e0163",
+     "id": "e0169",
      "type": "shape",
      "x": 385,
      "y": 735,
@@ -5149,7 +5278,7 @@
      "delay": 0.4
     },
     {
-     "id": "e0164",
+     "id": "e0170",
      "type": "text",
      "x": 385,
      "y": 696,
@@ -5167,7 +5296,7 @@
      "delay": 0.4
     },
     {
-     "id": "e0165",
+     "id": "e0171",
      "type": "text",
      "x": 385,
      "y": 786,
@@ -5185,7 +5314,7 @@
      "delay": 0.4
     },
     {
-     "id": "e0166",
+     "id": "e0172",
      "type": "text",
      "x": 385,
      "y": 834,
@@ -5203,7 +5332,7 @@
      "delay": 0.4
     },
     {
-     "id": "e0167",
+     "id": "e0173",
      "type": "shape",
      "x": 660,
      "y": 735,
@@ -5221,7 +5350,7 @@
      "delay": 0.55
     },
     {
-     "id": "e0168",
+     "id": "e0174",
      "type": "text",
      "x": 660,
      "y": 696,
@@ -5239,7 +5368,7 @@
      "delay": 0.55
     },
     {
-     "id": "e0169",
+     "id": "e0175",
      "type": "text",
      "x": 660,
      "y": 786,
@@ -5257,7 +5386,7 @@
      "delay": 0.55
     },
     {
-     "id": "e0170",
+     "id": "e0176",
      "type": "shape",
      "x": 935,
      "y": 735,
@@ -5275,7 +5404,7 @@
      "delay": 0.7
     },
     {
-     "id": "e0171",
+     "id": "e0177",
      "type": "text",
      "x": 935,
      "y": 696,
@@ -5293,7 +5422,7 @@
      "delay": 0.7
     },
     {
-     "id": "e0172",
+     "id": "e0178",
      "type": "text",
      "x": 935,
      "y": 786,
@@ -5311,7 +5440,7 @@
      "delay": 0.7
     },
     {
-     "id": "e0173",
+     "id": "e0179",
      "type": "text",
      "x": 935,
      "y": 834,
@@ -5329,7 +5458,7 @@
      "delay": 0.7
     },
     {
-     "id": "e0174",
+     "id": "e0180",
      "type": "text",
      "x": 110,
      "y": 930,
@@ -5507,7 +5636,7 @@
      "dur": 0.4
     },
     {
-     "id": "e0175",
+     "id": "e0181",
      "type": "shape",
      "x": 110,
      "y": 262,
@@ -5526,7 +5655,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0176",
+     "id": "e0182",
      "type": "text",
      "x": 154,
      "y": 302,
@@ -5544,7 +5673,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0177",
+     "id": "e0183",
      "type": "text",
      "x": 280,
      "y": 312,
@@ -5561,7 +5690,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0178",
+     "id": "e0184",
      "type": "shape",
      "x": 975,
      "y": 262,
@@ -5580,7 +5709,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0179",
+     "id": "e0185",
      "type": "text",
      "x": 1019,
      "y": 302,
@@ -5598,7 +5727,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0180",
+     "id": "e0186",
      "type": "text",
      "x": 1145,
      "y": 312,
@@ -5615,7 +5744,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0181",
+     "id": "e0187",
      "type": "shape",
      "x": 110,
      "y": 592,
@@ -5634,7 +5763,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0182",
+     "id": "e0188",
      "type": "text",
      "x": 154,
      "y": 632,
@@ -5652,7 +5781,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0183",
+     "id": "e0189",
      "type": "text",
      "x": 280,
      "y": 642,
@@ -5669,7 +5798,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0184",
+     "id": "e0190",
      "type": "shape",
      "x": 975,
      "y": 592,
@@ -5688,7 +5817,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0185",
+     "id": "e0191",
      "type": "text",
      "x": 1019,
      "y": 632,
@@ -5706,7 +5835,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0186",
+     "id": "e0192",
      "type": "text",
      "x": 1145,
      "y": 642,
@@ -5837,7 +5966,7 @@
      "dur": 0.4
     },
     {
-     "id": "e0187",
+     "id": "e0193",
      "type": "text",
      "x": 1330,
      "y": 70,
@@ -5854,7 +5983,7 @@
      "dur": 0.4
     },
     {
-     "id": "e0188",
+     "id": "e0194",
      "type": "table",
      "x": 110,
      "y": 236,
@@ -6019,7 +6148,7 @@
      "dur": 0.4
     },
     {
-     "id": "e0189",
+     "id": "e0195",
      "type": "text",
      "x": 1330,
      "y": 70,
@@ -6036,7 +6165,7 @@
      "dur": 0.4
     },
     {
-     "id": "e0190",
+     "id": "e0196",
      "type": "table",
      "x": 110,
      "y": 226,
@@ -6210,7 +6339,7 @@
      "dur": 0.4
     },
     {
-     "id": "e0191",
+     "id": "e0197",
      "type": "text",
      "x": 1330,
      "y": 70,
@@ -6227,7 +6356,7 @@
      "dur": 0.4
     },
     {
-     "id": "e0192",
+     "id": "e0198",
      "type": "text",
      "x": 110,
      "y": 206,
@@ -6242,112 +6371,10 @@
      "anim": "fade"
     },
     {
-     "id": "e0193",
-     "type": "shape",
-     "x": 110,
-     "y": 262,
-     "w": 540,
-     "h": 316,
-     "shape": "round",
-     "fill": "#FFFFFF",
-     "radius": 22,
-     "html": "",
-     "fs": 26,
-     "color": "#FFFFFF",
-     "stroke": "#D5DCE8",
-     "sw": 2,
-     "anim": "rise",
-     "dur": 0.6
-    },
-    {
-     "id": "e0194",
-     "type": "text",
-     "x": 142,
-     "y": 286,
-     "w": 480,
-     "h": 280,
-     "html": "<span style=\"font-size:40px;font-weight:800\"><span style=\"color:#E8590C\">①</span>&nbsp; 유심 개통</span><br><span style=\"font-size:30px;font-weight:700\">동글 뒷면 고유번호(IMEI)로 통신사 개통</span><br><span style=\"color:#5C6C84;font-size:26px;font-weight:600\">확인: SKT·KT·LGU+ 가능, 알뜰폰은 어려움</span>",
-     "fs": 30,
-     "color": "#0B1B33",
-     "weight": 500,
-     "align": "left",
-     "lh": 1.95,
-     "anim": "rise",
-     "dur": 0.6
-    },
-    {
-     "id": "e0195",
-     "type": "shape",
-     "x": 690,
-     "y": 262,
-     "w": 540,
-     "h": 316,
-     "shape": "round",
-     "fill": "#FFFFFF",
-     "radius": 22,
-     "html": "",
-     "fs": 26,
-     "color": "#FFFFFF",
-     "stroke": "#D5DCE8",
-     "sw": 2,
-     "anim": "rise",
-     "dur": 0.6
-    },
-    {
-     "id": "e0196",
-     "type": "text",
-     "x": 722,
-     "y": 286,
-     "w": 480,
-     "h": 280,
-     "html": "<span style=\"font-size:40px;font-weight:800\"><span style=\"color:#E8590C\">②</span>&nbsp; 유심 삽입</span><br><span style=\"font-size:30px;font-weight:700\">동글 옆면에 표시된 방향대로 삽입</span><br><span style=\"color:#5C6C84;font-size:26px;font-weight:600\">확인: 기체에 꽂기 전에 먼저 삽입</span>",
-     "fs": 30,
-     "color": "#0B1B33",
-     "weight": 500,
-     "align": "left",
-     "lh": 1.95,
-     "anim": "rise",
-     "dur": 0.6
-    },
-    {
-     "id": "e0197",
-     "type": "shape",
-     "x": 1270,
-     "y": 262,
-     "w": 540,
-     "h": 316,
-     "shape": "round",
-     "fill": "#FFFFFF",
-     "radius": 22,
-     "html": "",
-     "fs": 26,
-     "color": "#FFFFFF",
-     "stroke": "#D5DCE8",
-     "sw": 2,
-     "anim": "rise",
-     "dur": 0.6
-    },
-    {
-     "id": "e0198",
-     "type": "text",
-     "x": 1302,
-     "y": 286,
-     "w": 480,
-     "h": 280,
-     "html": "<span style=\"font-size:40px;font-weight:800\"><span style=\"color:#E8590C\">③</span>&nbsp; 기체 장착</span><br><span style=\"font-size:30px;font-weight:700\">윗면 덮개를 동봉 도구로 열고 삽입</span><br><span style=\"color:#5C6C84;font-size:26px;font-weight:600\">확인: 볼록한 면이 위로, ‘딸깍’ 소리까지</span>",
-     "fs": 30,
-     "color": "#0B1B33",
-     "weight": 500,
-     "align": "left",
-     "lh": 1.95,
-     "anim": "rise",
-     "dur": 0.6
-    },
-    {
      "id": "e0199",
      "type": "shape",
      "x": 110,
-     "y": 602,
+     "y": 262,
      "w": 540,
      "h": 316,
      "shape": "round",
@@ -6365,10 +6392,10 @@
      "id": "e0200",
      "type": "text",
      "x": 142,
-     "y": 626,
+     "y": 286,
      "w": 480,
      "h": 280,
-     "html": "<span style=\"font-size:40px;font-weight:800\"><span style=\"color:#E8590C\">④</span>&nbsp; 연결 확인</span><br><span style=\"font-size:30px;font-weight:700\">전원을 켜고 조종기의 4G 표시 확인</span><br><span style=\"color:#5C6C84;font-size:26px;font-weight:600\">확인: 초록: 정상 / 회색·빨강: 다시 장착</span>",
+     "html": "<span style=\"font-size:40px;font-weight:800\"><span style=\"color:#E8590C\">①</span>&nbsp; 유심 개통</span><br><span style=\"font-size:30px;font-weight:700\">동글 뒷면 고유번호(IMEI)로 통신사 개통</span><br><span style=\"color:#5C6C84;font-size:26px;font-weight:600\">확인: SKT·KT·LGU+ 가능, 알뜰폰은 어려움</span>",
      "fs": 30,
      "color": "#0B1B33",
      "weight": 500,
@@ -6381,7 +6408,7 @@
      "id": "e0201",
      "type": "shape",
      "x": 690,
-     "y": 602,
+     "y": 262,
      "w": 540,
      "h": 316,
      "shape": "round",
@@ -6399,10 +6426,10 @@
      "id": "e0202",
      "type": "text",
      "x": 722,
-     "y": 626,
+     "y": 286,
      "w": 480,
      "h": 280,
-     "html": "<span style=\"font-size:40px;font-weight:800\"><span style=\"color:#E8590C\">⑤</span>&nbsp; 전송 켜기</span><br><span style=\"font-size:30px;font-weight:700\">4G 표시를 눌러 「향상된 전송」 켜기</span><br><span style=\"color:#5C6C84;font-size:26px;font-weight:600\">확인: 조종기 LTE·드론 LTE 표시 확인</span>",
+     "html": "<span style=\"font-size:40px;font-weight:800\"><span style=\"color:#E8590C\">②</span>&nbsp; 유심 삽입</span><br><span style=\"font-size:30px;font-weight:700\">동글 옆면에 표시된 방향대로 삽입</span><br><span style=\"color:#5C6C84;font-size:26px;font-weight:600\">확인: 기체에 꽂기 전에 먼저 삽입</span>",
      "fs": 30,
      "color": "#0B1B33",
      "weight": 500,
@@ -6415,7 +6442,7 @@
      "id": "e0203",
      "type": "shape",
      "x": 1270,
-     "y": 602,
+     "y": 262,
      "w": 540,
      "h": 316,
      "shape": "round",
@@ -6433,6 +6460,108 @@
      "id": "e0204",
      "type": "text",
      "x": 1302,
+     "y": 286,
+     "w": 480,
+     "h": 280,
+     "html": "<span style=\"font-size:40px;font-weight:800\"><span style=\"color:#E8590C\">③</span>&nbsp; 기체 장착</span><br><span style=\"font-size:30px;font-weight:700\">윗면 덮개를 동봉 도구로 열고 삽입</span><br><span style=\"color:#5C6C84;font-size:26px;font-weight:600\">확인: 볼록한 면이 위로, ‘딸깍’ 소리까지</span>",
+     "fs": 30,
+     "color": "#0B1B33",
+     "weight": 500,
+     "align": "left",
+     "lh": 1.95,
+     "anim": "rise",
+     "dur": 0.6
+    },
+    {
+     "id": "e0205",
+     "type": "shape",
+     "x": 110,
+     "y": 602,
+     "w": 540,
+     "h": 316,
+     "shape": "round",
+     "fill": "#FFFFFF",
+     "radius": 22,
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "stroke": "#D5DCE8",
+     "sw": 2,
+     "anim": "rise",
+     "dur": 0.6
+    },
+    {
+     "id": "e0206",
+     "type": "text",
+     "x": 142,
+     "y": 626,
+     "w": 480,
+     "h": 280,
+     "html": "<span style=\"font-size:40px;font-weight:800\"><span style=\"color:#E8590C\">④</span>&nbsp; 연결 확인</span><br><span style=\"font-size:30px;font-weight:700\">전원을 켜고 조종기의 4G 표시 확인</span><br><span style=\"color:#5C6C84;font-size:26px;font-weight:600\">확인: 초록: 정상 / 회색·빨강: 다시 장착</span>",
+     "fs": 30,
+     "color": "#0B1B33",
+     "weight": 500,
+     "align": "left",
+     "lh": 1.95,
+     "anim": "rise",
+     "dur": 0.6
+    },
+    {
+     "id": "e0207",
+     "type": "shape",
+     "x": 690,
+     "y": 602,
+     "w": 540,
+     "h": 316,
+     "shape": "round",
+     "fill": "#FFFFFF",
+     "radius": 22,
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "stroke": "#D5DCE8",
+     "sw": 2,
+     "anim": "rise",
+     "dur": 0.6
+    },
+    {
+     "id": "e0208",
+     "type": "text",
+     "x": 722,
+     "y": 626,
+     "w": 480,
+     "h": 280,
+     "html": "<span style=\"font-size:40px;font-weight:800\"><span style=\"color:#E8590C\">⑤</span>&nbsp; 전송 켜기</span><br><span style=\"font-size:30px;font-weight:700\">4G 표시를 눌러 「향상된 전송」 켜기</span><br><span style=\"color:#5C6C84;font-size:26px;font-weight:600\">확인: 조종기 LTE·드론 LTE 표시 확인</span>",
+     "fs": 30,
+     "color": "#0B1B33",
+     "weight": 500,
+     "align": "left",
+     "lh": 1.95,
+     "anim": "rise",
+     "dur": 0.6
+    },
+    {
+     "id": "e0209",
+     "type": "shape",
+     "x": 1270,
+     "y": 602,
+     "w": 540,
+     "h": 316,
+     "shape": "round",
+     "fill": "#FFFFFF",
+     "radius": 22,
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "stroke": "#D5DCE8",
+     "sw": 2,
+     "anim": "rise",
+     "dur": 0.6
+    },
+    {
+     "id": "e0210",
+     "type": "text",
+     "x": 1302,
      "y": 626,
      "w": 480,
      "h": 280,
@@ -6446,7 +6575,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0205",
+     "id": "e0211",
      "type": "text",
      "x": 110,
      "y": 960,
@@ -6575,7 +6704,7 @@
      "dur": 0.4
     },
     {
-     "id": "e0206",
+     "id": "e0212",
      "type": "text",
      "x": 1330,
      "y": 70,
@@ -6592,115 +6721,10 @@
      "dur": 0.4
     },
     {
-     "id": "e0207",
-     "type": "shape",
-     "x": 110,
-     "y": 240,
-     "w": 835,
-     "h": 104,
-     "shape": "round",
-     "fill": "#FFFFFF",
-     "radius": 22,
-     "html": "",
-     "fs": 26,
-     "color": "#FFFFFF",
-     "stroke": "#D5DCE8",
-     "sw": 2,
-     "anim": "rise",
-     "dur": 0.6
-    },
-    {
-     "id": "e0208",
-     "type": "text",
-     "x": 144,
-     "y": 240,
-     "w": 780,
-     "h": 104,
-     "html": "<span style=\"font-size:40px;font-weight:400\">☐</span>&nbsp; 유심 개통 여부(업체 지참) 확인",
-     "fs": 30,
-     "color": "#0B1B33",
-     "weight": 700,
-     "align": "left",
-     "lh": 1.4,
-     "valign": "middle",
-     "anim": "rise",
-     "dur": 0.6
-    },
-    {
-     "id": "e0209",
-     "type": "shape",
-     "x": 975,
-     "y": 240,
-     "w": 835,
-     "h": 104,
-     "shape": "round",
-     "fill": "#FFFFFF",
-     "radius": 22,
-     "html": "",
-     "fs": 26,
-     "color": "#FFFFFF",
-     "stroke": "#D5DCE8",
-     "sw": 2,
-     "anim": "rise",
-     "dur": 0.6
-    },
-    {
-     "id": "e0210",
-     "type": "text",
-     "x": 1009,
-     "y": 240,
-     "w": 780,
-     "h": 104,
-     "html": "<span style=\"font-size:40px;font-weight:400\">☐</span>&nbsp; 실내 층·구역별 LTE 수신 상태 사전 점검",
-     "fs": 30,
-     "color": "#0B1B33",
-     "weight": 700,
-     "align": "left",
-     "lh": 1.4,
-     "valign": "middle",
-     "anim": "rise",
-     "dur": 0.6
-    },
-    {
-     "id": "e0211",
-     "type": "shape",
-     "x": 110,
-     "y": 364,
-     "w": 835,
-     "h": 104,
-     "shape": "round",
-     "fill": "#FFFFFF",
-     "radius": 22,
-     "html": "",
-     "fs": 26,
-     "color": "#FFFFFF",
-     "stroke": "#D5DCE8",
-     "sw": 2,
-     "anim": "rise",
-     "dur": 0.6
-    },
-    {
-     "id": "e0212",
-     "type": "text",
-     "x": 144,
-     "y": 364,
-     "w": 780,
-     "h": 104,
-     "html": "<span style=\"font-size:40px;font-weight:400\">☐</span>&nbsp; 조종기 화면 녹화(4G 표시·영상 끊김)",
-     "fs": 30,
-     "color": "#0B1B33",
-     "weight": 700,
-     "align": "left",
-     "lh": 1.4,
-     "valign": "middle",
-     "anim": "rise",
-     "dur": 0.6
-    },
-    {
      "id": "e0213",
      "type": "shape",
-     "x": 975,
-     "y": 364,
+     "x": 110,
+     "y": 240,
      "w": 835,
      "h": 104,
      "shape": "round",
@@ -6717,6 +6741,111 @@
     {
      "id": "e0214",
      "type": "text",
+     "x": 144,
+     "y": 240,
+     "w": 780,
+     "h": 104,
+     "html": "<span style=\"font-size:40px;font-weight:400\">☐</span>&nbsp; 유심 개통 여부(업체 지참) 확인",
+     "fs": 30,
+     "color": "#0B1B33",
+     "weight": 700,
+     "align": "left",
+     "lh": 1.4,
+     "valign": "middle",
+     "anim": "rise",
+     "dur": 0.6
+    },
+    {
+     "id": "e0215",
+     "type": "shape",
+     "x": 975,
+     "y": 240,
+     "w": 835,
+     "h": 104,
+     "shape": "round",
+     "fill": "#FFFFFF",
+     "radius": 22,
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "stroke": "#D5DCE8",
+     "sw": 2,
+     "anim": "rise",
+     "dur": 0.6
+    },
+    {
+     "id": "e0216",
+     "type": "text",
+     "x": 1009,
+     "y": 240,
+     "w": 780,
+     "h": 104,
+     "html": "<span style=\"font-size:40px;font-weight:400\">☐</span>&nbsp; 실내 층·구역별 LTE 수신 상태 사전 점검",
+     "fs": 30,
+     "color": "#0B1B33",
+     "weight": 700,
+     "align": "left",
+     "lh": 1.4,
+     "valign": "middle",
+     "anim": "rise",
+     "dur": 0.6
+    },
+    {
+     "id": "e0217",
+     "type": "shape",
+     "x": 110,
+     "y": 364,
+     "w": 835,
+     "h": 104,
+     "shape": "round",
+     "fill": "#FFFFFF",
+     "radius": 22,
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "stroke": "#D5DCE8",
+     "sw": 2,
+     "anim": "rise",
+     "dur": 0.6
+    },
+    {
+     "id": "e0218",
+     "type": "text",
+     "x": 144,
+     "y": 364,
+     "w": 780,
+     "h": 104,
+     "html": "<span style=\"font-size:40px;font-weight:400\">☐</span>&nbsp; 조종기 화면 녹화(4G 표시·영상 끊김)",
+     "fs": 30,
+     "color": "#0B1B33",
+     "weight": 700,
+     "align": "left",
+     "lh": 1.4,
+     "valign": "middle",
+     "anim": "rise",
+     "dur": 0.6
+    },
+    {
+     "id": "e0219",
+     "type": "shape",
+     "x": 975,
+     "y": 364,
+     "w": 835,
+     "h": 104,
+     "shape": "round",
+     "fill": "#FFFFFF",
+     "radius": 22,
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "stroke": "#D5DCE8",
+     "sw": 2,
+     "anim": "rise",
+     "dur": 0.6
+    },
+    {
+     "id": "e0220",
+     "type": "text",
      "x": 1009,
      "y": 364,
      "w": 780,
@@ -6732,7 +6861,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0215",
+     "id": "e0221",
      "type": "shape",
      "x": 110,
      "y": 488,
@@ -6750,7 +6879,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0216",
+     "id": "e0222",
      "type": "text",
      "x": 144,
      "y": 488,
@@ -6767,7 +6896,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0217",
+     "id": "e0223",
      "type": "shape",
      "x": 975,
      "y": 488,
@@ -6785,7 +6914,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0218",
+     "id": "e0224",
      "type": "text",
      "x": 1009,
      "y": 488,
@@ -6802,7 +6931,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0219",
+     "id": "e0225",
      "type": "shape",
      "x": 110,
      "y": 640,
@@ -6818,7 +6947,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0220",
+     "id": "e0226",
      "type": "text",
      "x": 150,
      "y": 664,
@@ -6834,7 +6963,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0221",
+     "id": "e0227",
      "type": "text",
      "x": 150,
      "y": 714,
@@ -6850,7 +6979,7 @@
      "dur": 0.6
     },
     {
-     "id": "e0222",
+     "id": "e0228",
      "type": "image",
      "x": 1230,
      "y": 676,
