@@ -182,8 +182,10 @@ const TS = (() => {
         if (!OK_TAG[ch.tagName]) { if (/^(SCRIPT|STYLE|IFRAME|OBJECT|SVG|IMG|LINK|META|TITLE)$/i.test(ch.tagName)) { ch.remove(); return; } walk(ch); ch.replaceWith(...ch.childNodes); return; }
         const keep = {}; OK_CSS.forEach(k => { const v = ch.style && ch.style.getPropertyValue(k); if (v && !/url|expression/i.test(v)) keep[k] = v; });
         const fc = ch.tagName === 'FONT' && ch.getAttribute('color');
+        /* 숫자 세기(data-count)는 숫자 모양일 때만 남긴다 */
+        const cnt = ch.tagName === 'SPAN' && ch.getAttribute('data-count'); const okCnt = cnt && /^[\d,]+(\.\d+)?$/.test(cnt.trim());
         [...ch.attributes].forEach(a => ch.removeAttribute(a.name));
-        Object.entries(keep).forEach(([k, v]) => ch.style.setProperty(k, v)); if (fc) ch.style.color = fc;
+        Object.entries(keep).forEach(([k, v]) => ch.style.setProperty(k, v)); if (fc) ch.style.color = fc; if (okCnt) ch.setAttribute('data-count', cnt.trim());
         walk(ch);
       });
     };
