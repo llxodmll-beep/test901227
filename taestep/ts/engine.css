@@ -329,9 +329,9 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 .ts-live .ts-slide.is-leaving[data-leave="morph"] > :not(.ts-bg) { visibility: hidden; }
 .ts-live .ts-slide.is-active.morphing > .ts-bg { animation: t-fade-in .7s ease both; }
 .ts-live .ts-slide .in, .ts-live .ts-slide [data-step] { opacity: 0; }
-.ts-live .ts-slide.is-active .in { animation: ts-rise .95s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 95ms + 220ms); }
+.ts-live .ts-slide.is-active .in { animation: ts-rise .95s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * var(--stg, 95ms) + 220ms); }
 /* 요소별 모션: 효과(data-anim) · 속도(--dur) · 지연(--delay) */
-.ts-live .ts-slide.is-active .ts-el.in { animation-duration: var(--dur, .8s); animation-delay: calc(var(--i, 0) * 95ms + 220ms + var(--delay, 0s)); }
+.ts-live .ts-slide.is-active .ts-el.in { animation-duration: var(--dur, .8s); animation-delay: calc(var(--i, 0) * var(--stg, 95ms) + 220ms + var(--delay, 0s)); } /* --stg: 교안의 stagger(ms) — 요소 순서마다 늦추는 시간(기본 95ms, 0 이면 요소의 delay 만) */
 .ts-live .ts-slide.is-active .ts-el[data-step].on { animation-duration: var(--dur, .8s); animation-delay: var(--delay, 0s); }
 .ts-live .ts-slide.is-active .ts-el[data-anim="rise"].in, .ts-live .ts-slide.is-active .ts-el[data-anim="rise"].on { animation-name: a-rise; }
 .ts-live .ts-slide.is-active .ts-el[data-anim="fade"].in, .ts-live .ts-slide.is-active .ts-el[data-anim="fade"].on { animation-name: a-fade; animation-timing-function: ease; }
