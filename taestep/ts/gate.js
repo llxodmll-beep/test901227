@@ -27,11 +27,12 @@
   const cv = document.createElement('canvas'); cv.className = 'gate-fx'; bg.insertBefore(cv, veil); const cx = cv.getContext('2d'); if (!cx) return;
   let W = 0, H = 0, R = { x: 0, y: 0, w: 1, h: 1 }, dpr = 1, raf = 0, last = 0; const P = [];
   const size = () => { const b = bg.getBoundingClientRect(), a = art.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); W = b.width; H = b.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); R = { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height }; };
-  const rnd = (a, b) => a + Math.random() * (b - a), fire = () => g.classList.contains('scene-2'), small = () => innerWidth < 760;
-  /* 장면 1 = 떠다니는 빛 입자(청록 · 호박색), 장면 2 = 불타는 건물 쪽에서 날리는 불티 */
+  const rnd = (a, b) => a + Math.random() * (b - a), mode = () => g.classList.contains('scene-2') ? 2 : g.classList.contains('scene-3') ? 3 : 1, small = () => innerWidth < 760;
+  /* 장면 1 = 떠다니는 빛 입자(청록 · 호박색), 장면 2 = 불타는 건물 쪽에서 날리는 불티, 장면 3 = 벽 화면 앞에 천천히 뜨는 빛 먼지(청록 · 연보라) */
   function spawn(seed) {
-    const f = fire(), o = { f, age: 0 };
+    const m = mode(), f = m === 2, o = { m, f, age: 0 };
     if (f) { o.x = R.x + R.w * rnd(.62, 1.02); o.y = R.y + R.h * rnd(.18, 1.02); o.vx = rnd(-26, -6); o.vy = rnd(-46, -16); o.r = rnd(.8, 2.3); o.life = rnd(2.6, 5.5); o.c = Math.random() < .25 ? '255,214,150' : '255,138,52'; o.wob = rnd(.6, 2.2); }
+    else if (m === 3) { o.x = R.x + R.w * rnd(.5, 1); o.y = R.y + R.h * rnd(.08, .72); o.vx = rnd(-3, 3); o.vy = rnd(-6, -1); o.r = rnd(.5, 1.5); o.life = rnd(5, 9); o.c = Math.random() < .6 ? '120,230,245' : '190,205,255'; o.wob = rnd(.2, .8); }
     else { o.x = R.x + R.w * rnd(.5, 1); o.y = R.y + R.h * rnd(.06, .74); o.vx = rnd(-5, 5); o.vy = rnd(-9, -2); o.r = rnd(.6, 1.7); o.life = rnd(4, 8); o.c = Math.random() < .68 ? '110,214,255' : '255,180,96'; o.wob = rnd(.3, 1.2); }
     if (seed) o.age = rnd(0, o.life); return o;
   }
@@ -39,7 +40,7 @@
     raf = requestAnimationFrame(frame); const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; const want = small() ? 24 : 34, sp = calm ? .5 : 1;
     while (P.length < want) P.push(spawn(!P.length)); cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H); cx.globalCompositeOperation = 'lighter';
     for (let i = P.length - 1; i >= 0; i--) {
-      const p = P[i]; p.age += dt; if (p.f !== fire()) p.life = Math.min(p.life, p.age + .6); // 장면이 바뀌면 앞 장면의 입자는 곧 사라진다
+      const p = P[i]; p.age += dt; if (p.m !== mode()) p.life = Math.min(p.life, p.age + .6); // 장면이 바뀌면 앞 장면의 입자는 곧 사라진다
       if (p.age > p.life) { P[i] = spawn(); continue; }
       p.x += (p.vx + Math.sin((t / 1000 + i) * p.wob) * 9) * dt * sp; p.y += p.vy * dt * sp;
       const k = p.age / p.life, a = Math.sin(Math.PI * Math.min(1, k)) * (p.f ? .95 : .7) * (p.f ? .75 + .25 * Math.sin(t / 90 + i) : 1);
