@@ -322,6 +322,8 @@ details.qgrp .tbl-foot{display:none}details.qgrp .sbody{padding-top:8px}
 .gist{padding:12px 14px;border-radius:10px;background:rgba(255,138,61,.08);border:1px solid rgba(255,138,61,.3)}.gist>div{margin-top:4px;white-space:pre-wrap;line-height:1.7}.qameta{grid-template-columns:auto minmax(0,1fr)}.regmeta{margin:-6px 0 0;font-size:13px}.regmeta a{color:#CFE6FF}
 .notes{margin:0;padding-left:20px;line-height:1.8}.stdsrc{font-size:12px;line-height:1.7}mark{background:#FFD66B;color:#1B0E02;border-radius:2px;padding:0 1px}
 @media (max-width:860px){.rqb{grid-template-columns:minmax(0,1fr);padding-left:14px}.rb{max-width:none;flex-basis:100%;justify-content:flex-start}details.rq>summary{flex-wrap:wrap}.stdsum{grid-template-columns:repeat(2,minmax(0,1fr))}.lawtxt{margin:0 8px 10px;font-size:13px}}
+/* 터치 기기(휴대전화 · 태블릿): 손가락으로 누르기 좋은 크기, 아이폰에서 입력 칸을 누를 때 화면이 확대되지 않게 글자 16px */
+@media (pointer:coarse){.back{display:inline-block;padding:8px 14px 8px 0}.btn{min-height:38px}.btn.sm{min-height:34px}.chip{min-height:34px}.x{min-height:32px;padding:4px 10px}input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea{font-size:16px!important;min-height:36px}.link{min-height:32px}.rid{min-height:32px;min-width:38px}nav.side a{min-height:38px}}
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>

@@ -78,6 +78,8 @@ dialog{border:1px solid rgba(150,190,255,.3);border-radius:16px;background:#0A13
 @media (max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}nav.side{position:static;min-height:0;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid rgba(150,190,255,.14);padding:8px 14px;white-space:nowrap;background:rgba(1,4,39,.6)}nav.side .grp,nav.side a.off,nav.side a .grip,nav.side a .ren{display:none}nav.side a{flex:none}
  main{padding:14px 14px 60px}.view{grid-template-columns:minmax(0,1fr)}.wip{grid-template-columns:minmax(0,1fr) auto}.wip .steps,.wip .stg{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.brand h1 span{display:none}#q{order:5;flex-basis:100%;max-width:none;margin:0}.stage{padding:8px}.form{grid-template-columns:1fr}
  table.list thead{display:none}table.list td{display:none}table.list td:first-child{display:block}}
+/* 터치 기기(휴대전화 · 태블릿): 손가락으로 누르기 좋은 크기, 아이폰에서 입력 칸을 누를 때 화면이 확대되지 않게 글자 16px. 마우스를 올려야 보이던 단추는 늘 보이게 */
+@media (pointer:coarse){.back{display:inline-block;padding:8px 14px 8px 0}.btn{min-height:38px}.btn.sm{min-height:34px}.chip{min-height:34px}.x{min-height:32px;padding:4px 10px}input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea{font-size:16px!important;min-height:36px}nav.side a{min-height:40px}nav.side a .ren{opacity:.7;padding:6px;min-width:32px;min-height:32px}.ver{padding:10px 6px}}
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
@@ -357,7 +359,7 @@ function listView(L,title,sub){
   return `<div class="pagehead"><div><h2>${title}</h2><p>${sub}</p></div><div class="row"><button class="chip" data-act="mode" data-v="card" aria-pressed="${ui.mode==='card'}">카드</button><button class="chip" data-act="mode" data-v="table" aria-pressed="${ui.mode==='table'}">표</button></div></div>
   ${filters(L)}<section class="card"><h3>${q?`“${esc(q)}”`:'문서'} <small>${F.length}건${F.length!==L.length?` / 전체 ${L.length}건`:''}${q&&!txtLoaded?' · 본문 자료를 읽는 중…':''}</small></h3>
   ${F.length?(ui.mode==='table'||q?listTable(F,q):`<div class="grid">${F.map(d=>card(d,q)).join('')}</div>`):`<div class="empty">${L.length?'조건에 맞는 문서가 없습니다.':'아직 문서가 없습니다. 파일을 끌어다 놓거나 [파일 가져오기]를 누르세요.'}</div>`}
-  <p class="muted" style="font-size:12.5px;margin:12px 0 0">문서를 끌어서 왼쪽 문서함에 놓으면 옮겨집니다. 문서함도 끌어서 순서를 바꿉니다.</p></section>`;
+  <p class="muted" style="font-size:12.5px;margin:12px 0 0">${TOUCH?'문서를 열어 [문서함]을 바꾸면 옮겨집니다. 문서함은 꾹 눌러 끌면 순서가 바뀝니다.':'문서를 끌어서 왼쪽 문서함에 놓으면 옮겨집니다. 문서함도 끌어서 순서를 바꿉니다.'}</p></section>`;
 }
 function homeView(){
   const A=arrivals(),W=S.docs.filter(d=>d.box==='wip').sort((a,b)=>String(a.due||'9999').localeCompare(String(b.due||'9999'))||String(b.at).localeCompare(String(a.at))),B=S.docs.filter(d=>d.box==='best'),R=[...S.docs].sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,8);
@@ -368,6 +370,7 @@ function homeView(){
   <section class="card"><h3>최근 문서 <small>전체 ${S.docs.length}건</small></h3>${R.length?`<div class="grid">${R.map(d=>card(d)).join('')}</div>`:'<div class="empty">아직 문서가 없습니다.</div>'}</section>`;
 }
 /* 문서 열기 */
+const TOUCH=matchMedia('(pointer: coarse)').matches;
 const viewing={id:'',n:-1,url:'',html:'',kind:'',msg:''};
 async function openVer(d,n){
   if(viewing.url){URL.revokeObjectURL(viewing.url)}Object.assign(viewing,{id:d.id,n,url:'',html:'',kind:'',msg:'여는 중…'});paintStage();
@@ -388,6 +391,7 @@ function paginate(root){for(const pg of [...root.querySelectorAll('.hpage')]){le
 function paintStage(){const st=$('#stage');if(!st)return;const d=docOf(viewing.id);if(!d)return;const v=d.vers[viewing.n]||{};
   st.innerHTML=viewing.msg&&!viewing.kind?`<div class="noview muted">${esc(viewing.msg)}</div>`
    :viewing.kind==='hwpx'?`<p class="vnote">화면 보기는 한글과 비슷하게 옮긴 모습입니다. 문서에 쓴 글꼴이 이 기기에 없으면 줄 바꿈이 달라지고, 머리말 · 쪽 번호 · 각주 · 수식은 나오지 않습니다 — 최종 모양은 [내려받기]로 한글에서 확인하세요.${viewing.np&&viewing.np.length?` <b style="color:var(--warn)">그림 ${viewing.np.length}개는 브라우저가 그리지 못하는 형식(${esc([...new Set(viewing.np)].map(x=>'.'+x).join(' · '))})이라 빈 칸으로 나옵니다.</b>`:''}</p><div id="hz">${viewing.html}</div>`
+   :viewing.kind==='pdf'&&TOUCH?`<div class="noview"><b>PDF 문서</b><span class="muted">휴대전화 · 태블릿에서는 PDF 를 화면 안에 끼워 보여 줄 수 없어 새 창으로 엽니다.</span><p style="margin:16px 0 0"><a class="btn pri" href="${viewing.url}" target="_blank" rel="noopener">PDF 열기</a></p></div>`
    :viewing.kind==='pdf'?`<iframe src="${viewing.url}" title="문서"></iframe><p class="row" style="margin:10px 0 0"><a class="btn sm" href="${viewing.url}" target="_blank" rel="noopener">새 창으로 크게 보기</a></p>`
    :viewing.kind==='img'?`<img class="pic" src="${viewing.url}" alt="">`
    :viewing.kind==='txt'?`${v.ext==='docx'?'<p class="vnote">docx 는 글만 보여 줍니다. 서식은 [내려받기]로 확인하세요.</p>':''}<pre>${viewing.html}</pre>`
@@ -422,7 +426,7 @@ function render(){
   if(viewing.url)URL.revokeObjectURL(viewing.url);Object.assign(viewing,{id:'',n:-1,url:'',html:'',kind:''});
   if(ui.q.trim()||r==='find'){loadTexts();m.innerHTML=listView(S.docs,ui.q.trim()?'찾기':'찾기 · 걸러 보기','제목 · 메모 · 본문 글에서 찾고, 종류 · 연도 · 업무로 걸러 봅니다.');return}
   if(r.startsWith('box-')){const b=box(r.slice(4));if(!b){go('home');return}
-    m.innerHTML=listView(S.docs.filter(d=>d.box===b.id),esc(b.name),{best:'잘 쓴 완성본. 다음 문서의 본보기로 씁니다.',wip:'지금 쓰는 문서. 단계와 기한을 문서 안에서 정합니다.',ref:'양식 · 지침 · 법령 발췌 · 상급기관 공문처럼 두고두고 보는 자료.',form:'빈 틀. 열어서 [이 양식으로 새 문서]를 누르면 「작성 중」에 새 문서가 생깁니다.',arc:'끝난 문서. 지우지 않고 여기에 둡니다.'}[b.id]||'직접 만든 문서함')+(b.sys?'':`<p class="row"><button class="x" data-act="boxdel" data-id="${b.id}">이 문서함 지우기 (비어 있을 때만)</button></p>`);return}
+    m.innerHTML=listView(S.docs.filter(d=>d.box===b.id),esc(b.name),{best:'잘 쓴 완성본. 다음 문서의 본보기로 씁니다.',wip:'지금 쓰는 문서. 단계와 기한을 문서 안에서 정합니다.',ref:'양식 · 지침 · 법령 발췌 · 상급기관 공문처럼 두고두고 보는 자료.',form:'빈 틀. 열어서 [이 양식으로 새 문서]를 누르면 「작성 중」에 새 문서가 생깁니다.',arc:'끝난 문서. 지우지 않고 여기에 둡니다.'}[b.id]||'직접 만든 문서함')+`<p class="row"><button class="x" data-act="boxren" data-id="${b.id}">문서함 이름 바꾸기</button>${b.sys?'':`<button class="x" data-act="boxdel" data-id="${b.id}">이 문서함 지우기 (비어 있을 때만)</button>`}</p>`;return}
   m.innerHTML=homeView();
 }
 addEventListener('hashchange',()=>{if(!route().startsWith('d-')&&ui.q&&route()!=='find'){ui.q='';$('#q').value=''}render();scrollTo(0,0)});
