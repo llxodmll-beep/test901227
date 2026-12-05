@@ -81,14 +81,27 @@ def light(id, time, kicker, title, els, notes, badge=None, tip=None, tipstep=Non
     if section: s["section"] = section
     slides.append(s)
 
-def dark_section(id, num, kicker, title, sub, src, notes, section, tsize=96):
-    e = [T(128, 236, 400, 150, num, fs=150, color=DK, weight=700, lh=1, font="mono", anim="fade", alpha=0.9),
-         S(128, 420, 72, 6, ACC, shape="rect", radius=0, anim="wipe", delay=0.1),
-         T(220, 404, 900, 40, kicker, fs=24, color=DK, weight=700, ls=0.16, anim="fade", delay=0.15),
-         T(128, 464, 760, 260, title, fs=tsize, color="#FFFFFF", weight=700, lh=1.18, anim="rise", delay=0.3, dur=1),
-         T(128, 740, 700, 160, sub, fs=32, color="#C9D3E3", lh=1.5, anim="rise", delay=0.6)]
-    slides.append(dict(id=id, layout="free", time="1분", bare=True, tr="zoom", bg=bg(src), els=e,
+def dark_section(id, num, kicker, title, sub, src, notes, section, tsize=96, x=128, tw=760, sw=700, bgv=None):
+    e = [T(x, 236, 400, 150, num, fs=150, color=DK, weight=700, lh=1, font="mono", anim="fade", alpha=0.9),
+         S(x, 420, 72, 6, ACC, shape="rect", radius=0, anim="wipe", delay=0.1),
+         T(x + 92, 404, tw - 92, 40, kicker, fs=24, color=DK, weight=700, ls=0.16, anim="fade", delay=0.15),
+         T(x, 464, tw, 260, title, fs=tsize, color="#FFFFFF", weight=700, lh=1.18, anim="rise", delay=0.3, dur=1),
+         T(x, 740, sw, 160, sub, fs=32, color="#C9D3E3", lh=1.5, anim="rise", delay=0.6)]
+    slides.append(dict(id=id, layout="free", time="1분", bare=True, tr="zoom", bg=bgv or bg(src), els=e,
                        notes=notes, section=section))
+
+# XVR 훈련실 그림(사용자 ChatGPT) — 어두운 면 = 왼쪽 약 33%(x 0~640). 모션: 대형 화면 빛 · 화면 속 경광등 · 스치는 빛
+XVR_BG = {"src": "media/mci-xvr-room.jpg", "shade": "5,12,24", "dim": 0.06, "motion": "zoom-in", "speed": 0.7, "amt": 0.6, "fx": [
+    {"t": "glow", "x": 61, "y": 22, "r": 16, "c": "white", "a": 0.45, "s": 0.7},
+    {"t": "glow", "x": 86, "y": 20, "r": 16, "c": "white", "a": 0.45, "s": 0.6},
+    {"t": "beacon", "x": 52, "y": 24, "r": 3, "c": "red", "d": 0, "a": 0.95, "s": 1.6},
+    {"t": "beacon", "x": 71, "y": 25, "r": 3, "c": "blue", "d": 0.3, "a": 0.95, "s": 1.6},
+    {"t": "beacon", "x": 77.5, "y": 22, "r": 3, "c": "red", "d": 0.5, "a": 0.9, "s": 1.5},
+    {"t": "beacon", "x": 79, "y": 34, "r": 3, "c": "red", "d": 0.2, "a": 0.9, "s": 1.5},
+    {"t": "beacon", "x": 87, "y": 11, "r": 2.5, "c": "red", "d": 0.7, "a": 0.9, "s": 1.5},
+    {"t": "glow", "x": 70, "y": 45, "r": 30, "c": "blue", "a": 0.35, "s": 0.5},
+    {"t": "sweep", "c": "white", "a": 0.35, "d": 1.5},
+]}
 
 # ───────────────────────── 0. 도입 (10분)
 # 그림의 어두운 면 = 왼쪽 약 27%(x 0~520) → 글은 x 64~500 안에만
@@ -469,8 +482,8 @@ light("pitfall", "2분", "3부 분류와 집계 · 숫자가 꼬이는 곳", "�
 
 # ───────────────────────── 4부 XVR (15분)
 dark_section("ch4", "04", "PART 4 · XVR 적용", "가상현장에서<br>먼저 연습합니다",
-             "XVR에서 연습할 것은 화면 조작이 아니라<br>판단과 무전입니다.", "media/tongje-ch4.jpg",
-             "[시간] 1분\n\"4부는 XVR 훈련에 바로 쓰는 내용입니다. 시스템 조작법은 운영교관이 안내합니다. 오늘은 지휘 판단만 봅니다.\"\n[구분] 강사 의견", "4부 XVR 적용")
+             "XVR에서 연습할 것은<br>화면 조작이 아니라<br>판단과 무전입니다.", "media/mci-xvr-room.jpg",
+             "[시간] 1분\n\"4부는 XVR 훈련에 바로 쓰는 내용입니다. 시스템 조작법은 운영교관이 안내합니다. 오늘은 지휘 판단만 봅니다.\"\n[구분] 강사 의견\n[그림] 사용자가 ChatGPT로 만든 그림(mci-xvr-room) — XVR 훈련실, 대형 화면의 전도 버스 · 분류 방수포, 무전하는 지휘관 · 운영 대원. 모션: 화면 빛 · 화면 속 경광등 · 스치는 빛", "4부 XVR 적용", tsize=76, x=96, tw=560, sw=540, bgv=XVR_BG)
 
 five = [("0~1분", "지휘권 선언 무전", "C — 구급대 현 위치 · 도착 시간 요구"),
         ("1~2분", "첫 상황보고", "R — 위치 · 유형 · 보이는 사상자 · 위험요소"),
