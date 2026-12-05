@@ -359,6 +359,14 @@
   {
    "src": "media/indoor-cover-c.jpg",
    "name": "실내 드론 보고 · 표지(통신망 선 · 열화상 드론)"
+  },
+  {
+   "src": "media/indoor-why-now-b.jpg",
+   "name": "실내 드론 보고 3장 · 지금(실외, 통신망 선)"
+  },
+  {
+   "src": "media/indoor-why-need-b.jpg",
+   "name": "실내 드론 보고 3장 · 필요(실내, 통신망 선)"
   }
  ]
 }
