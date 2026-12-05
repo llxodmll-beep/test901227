@@ -381,6 +381,7 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 .ts-live .ts-slide.is-active .ts-bg-fx::before { animation: fx-drift 16s ease-in-out infinite alternate; }
 /* 그림 위 살아 있는 효과 (bg.fx) — 발표 화면에서만 움직인다 */
 .ts-fxl { position: absolute; pointer-events: none; display: block; }
+.ts-bg-fxonly { background: none !important; }
 .ts-fx-beacon, .ts-fx-glow, .ts-fx-smoke { aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); }
 .ts-fx-beacon { background: radial-gradient(circle, rgba(var(--c), .95) 0%, rgba(var(--c), .5) 18%, rgba(var(--c), .16) 42%, rgba(var(--c), 0) 68%); mix-blend-mode: screen; opacity: calc(.22 * var(--a)); }
 .ts-fx-glow { background: radial-gradient(circle, rgba(var(--c), .7) 0%, rgba(var(--c), .28) 30%, rgba(var(--c), 0) 68%); mix-blend-mode: screen; opacity: calc(.5 * var(--a)); }
@@ -395,22 +396,22 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 .ts-fx-sweep::before { content: ''; position: absolute; top: -20%; bottom: -20%; left: 0; width: 46%; background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 244, 226, calc(.2 * var(--a))) 50%, rgba(255, 255, 255, 0) 100%); transform: translate3d(-120%, 0, 0) skewX(-12deg); mix-blend-mode: screen; }
 
 /* 밝은 장 고급 배경(2026-12-05) — 글 뒤에서 아주 옅게, 천천히 */
-.ts-fx-dots { aspect-ratio: 1; transform: translate(-50%, -50%); background-image: radial-gradient(circle, rgba(var(--c), .55) 1.3px, transparent 1.9px); background-size: 26px 26px; -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,.5) 38%, transparent 68%); mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,.5) 38%, transparent 68%); opacity: calc(.32 * var(--a)); }
+.ts-fx-dots { aspect-ratio: 1; transform: translate(-50%, -50%); background-image: radial-gradient(circle, rgba(var(--c), .75) 1.5px, transparent 2.1px); background-size: 26px 26px; -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,.5) 38%, transparent 68%); mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,.5) 38%, transparent 68%); opacity: calc(.5 * var(--a)); }
 .ts-fx-flow { left: 0; right: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 30%, #000 70%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 30%, #000 70%, transparent 100%); mask-composite: intersect; opacity: var(--a); }
-.ts-fx-flow > b { position: absolute; top: 0; bottom: 0; left: 0; width: 200%; background: rgba(var(--c), .2);
+.ts-fx-flow > b { position: absolute; top: 0; bottom: 0; left: 0; width: 200%; background: rgba(var(--c), .34);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M0 100 C150 38 300 38 450 100 S750 162 900 100 S1050 162 1200 100'/%3E%3Cpath d='M0 125 C150 67 300 67 450 125 S750 183 900 125 S1050 183 1200 125'/%3E%3Cpath d='M0 150 C150 96 300 96 450 150 S750 204 900 150 S1050 204 1200 150'/%3E%3Cpath d='M0 175 C150 125 300 125 450 175 S750 225 900 175 S1050 225 1200 175'/%3E%3Cpath d='M0 200 C150 154 300 154 450 200 S750 246 900 200 S1050 246 1200 200'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 50% 100% repeat-x;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M0 100 C150 38 300 38 450 100 S750 162 900 100 S1050 162 1200 100'/%3E%3Cpath d='M0 125 C150 67 300 67 450 125 S750 183 900 125 S1050 183 1200 125'/%3E%3Cpath d='M0 150 C150 96 300 96 450 150 S750 204 900 150 S1050 204 1200 150'/%3E%3Cpath d='M0 175 C150 125 300 125 450 175 S750 225 900 175 S1050 225 1200 175'/%3E%3Cpath d='M0 200 C150 154 300 154 450 200 S750 246 900 200 S1050 246 1200 200'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 50% 100% repeat-x; }
 .ts-fx-flow > b + b { top: 14%; bottom: -14%; opacity: .55; transform: scaleY(-1); }
 .ts-fx-orbit { aspect-ratio: 1; transform: translate(-50%, -50%); opacity: var(--a); }
 .ts-fx-orbit > b { position: absolute; border-radius: 50%; }
-.ts-fx-orbit > b:nth-child(1) { inset: 0; border: 1.5px dashed rgba(var(--c), .28); }
-.ts-fx-orbit > b:nth-child(2) { inset: 16%; border: 1.5px solid rgba(var(--c), .2); border-top-color: rgba(var(--c), .6); }
+.ts-fx-orbit > b:nth-child(1) { inset: 0; border: 2px dashed rgba(var(--c), .42); }
+.ts-fx-orbit > b:nth-child(2) { inset: 16%; border: 2px solid rgba(var(--c), .3); border-top-color: rgba(var(--c), .85); }
 .ts-fx-orbit > b:nth-child(2)::after { content: ''; position: absolute; top: -5px; left: 50%; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: rgba(var(--c), .75); box-shadow: 0 0 0 5px rgba(var(--c), .12); }
-.ts-fx-orbit > b:nth-child(3) { inset: 34%; border: 1px solid rgba(var(--c), .16); }
+.ts-fx-orbit > b:nth-child(3) { inset: 34%; border: 1.5px solid rgba(var(--c), .26); }
 .ts-fx-dust { transform: translate(-50%, -50%); }
-.ts-fx-dust > b { position: absolute; width: calc(5px * var(--z)); height: calc(5px * var(--z)); border-radius: 50%; background: rgba(var(--c), .55); box-shadow: 0 0 6px rgba(var(--c), .25); opacity: calc(.55 * var(--a)); }
+.ts-fx-dust > b { position: absolute; width: calc(5px * var(--z)); height: calc(5px * var(--z)); border-radius: 50%; background: rgba(var(--c), .7); box-shadow: 0 0 8px rgba(var(--c), .3); opacity: calc(.7 * var(--a)); }
 .ts-fx-shine { inset: 0; overflow: hidden; }
-.ts-fx-shine::before { content: ''; position: absolute; top: -30%; bottom: -30%; left: 0; width: 34%; background: linear-gradient(100deg, rgba(var(--c), 0) 0%, rgba(var(--c), calc(.1 * var(--a))) 50%, rgba(var(--c), 0) 100%); transform: translate3d(-130%, 0, 0) skewX(-16deg); }
+.ts-fx-shine::before { content: ''; position: absolute; top: -30%; bottom: -30%; left: 0; width: 34%; background: linear-gradient(100deg, rgba(var(--c), 0) 0%, rgba(var(--c), calc(.16 * var(--a))) 50%, rgba(var(--c), 0) 100%); transform: translate3d(-130%, 0, 0) skewX(-16deg); }
 @keyframes fx-beacon { 0%, 100% { opacity: calc(.08 * var(--a)); transform: translate(-50%, -50%) scale(.8); } 6% { opacity: var(--a); transform: translate(-50%, -50%) scale(1.12); } 13% { opacity: calc(.18 * var(--a)); } 20% { opacity: var(--a); transform: translate(-50%, -50%) scale(1.18); } 32% { opacity: calc(.08 * var(--a)); transform: translate(-50%, -50%) scale(.8); } }
 @keyframes fx-glow { 0%, 100% { opacity: calc(.5 * var(--a)); transform: translate(-50%, -50%) scale(1); } 17% { opacity: calc(.82 * var(--a)); transform: translate(-50%, -50%) scale(1.06); } 31% { opacity: calc(.58 * var(--a)); } 48% { opacity: var(--a); transform: translate(-50%, -50%) scale(1.1); } 63% { opacity: calc(.66 * var(--a)); } 81% { opacity: calc(.9 * var(--a)); transform: translate(-50%, -50%) scale(1.04); } }
 @keyframes fx-smoke { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.55); } 18% { opacity: var(--a); } 70% { opacity: calc(.6 * var(--a)); } 100% { opacity: 0; transform: translate(-8%, -235%) scale(2.1); } }
@@ -437,11 +438,11 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 .ts-live .ts-slide.is-active .ts-fx-orbit > b:nth-child(3) { animation: fx-breathe calc(6s / var(--s)) ease-in-out infinite; }
 .ts-live .ts-slide.is-active .ts-fx-dust > b { animation: fx-dust var(--u) ease-in-out var(--d) infinite; }
 .ts-live .ts-slide.is-active .ts-fx-shine::before { animation: fx-shine calc(16s / var(--s)) cubic-bezier(.45, .05, .25, 1) var(--d) infinite; }
-@keyframes fx-dots { from { transform: translate(-50%, -50%); opacity: calc(.22 * var(--a)); } to { transform: translate(-46%, -53%); opacity: calc(.4 * var(--a)); } }
+@keyframes fx-dots { from { transform: translate(-50%, -50%); opacity: calc(.38 * var(--a)); } to { transform: translate(-46%, -53%); opacity: calc(.6 * var(--a)); } }
 @keyframes fx-flow { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
 @keyframes fx-spin { to { transform: rotate(360deg); } }
 @keyframes fx-breathe { 0%, 100% { transform: scale(.92); opacity: .5; } 50% { transform: scale(1.06); opacity: 1; } }
-@keyframes fx-dust { 0%, 100% { transform: translate3d(0, 0, 0); opacity: 0; } 20% { opacity: calc(.55 * var(--a)); } 50% { transform: translate3d(var(--w), -60px, 0); opacity: calc(.4 * var(--a)); } 80% { opacity: calc(.5 * var(--a)); } }
+@keyframes fx-dust { 0%, 100% { transform: translate3d(0, 0, 0); opacity: 0; } 20% { opacity: calc(.75 * var(--a)); } 50% { transform: translate3d(var(--w), -60px, 0); opacity: calc(.55 * var(--a)); } 80% { opacity: calc(.7 * var(--a)); } }
 @keyframes fx-shine { 0%, 55% { transform: translate3d(-130%, 0, 0) skewX(-16deg); } 100% { transform: translate3d(420%, 0, 0) skewX(-16deg); } }
 .ts-live .ts-prog { transition: width .6s ease; }
 .ts-live.no-motion .ts-slide.is-active *, .ts-live.no-motion .ts-slide.is-active { animation: none !important; }
