@@ -12,7 +12,7 @@
   (() => {
     const old = [...document.scripts].some(x => !x.src && /GAP=9000/.test(x.textContent)); if (old && !calm) return;
     const bs = [...g.querySelectorAll('.gate-scene button')], A = { 2: g.querySelector('.gate-art.a2'), 3: g.querySelector('.gate-art.a3') }; if (!A[2]) return;
-    const GAP = 5000, SRC = { 2: 'ts/art/gate-hero2.jpg', 3: 'ts/art/gate-hero3.jpg' }, ok = { 1: true }, tries = {}; let sc = 1, due = 0;
+    const GAP = 5000, SRC = { 2: 'ts/art/gate-hero2.jpg', 3: 'ts/art/gate-hero3b.jpg' }, ok = { 1: true }, tries = {}; let sc = 1, due = 0;
     const shown = () => !g.hidden && document.visibilityState !== 'hidden';
     const bar = () => { g.classList.remove('run'); void g.offsetWidth; g.classList.add('run'); };
     const set = n => { sc = n; g.classList.toggle('scene-2', n === 2); g.classList.toggle('scene-3', n === 3); bs.forEach(b => b.classList.toggle('on', +b.dataset.sc === n)); due = Date.now() + GAP; bar(); };

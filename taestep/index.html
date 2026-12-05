@@ -31,7 +31,7 @@ addEventListener('DOMContentLoaded',()=>{if(window.TSAccess||typeof TSAccess!=='
 /* 메뉴를 누르면 메인 화면이 살짝 가라앉은 뒤 넘어간다(어두움 → 밝음이 튀지 않게) */
 g.addEventListener('click',e=>{const a=e.target.closest('a.gate-card');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;e.preventDefault();g.classList.add('leaving');setTimeout(()=>{location.href=a.href},230)});})();
 </script>
-<script src="ts/gate.js?v=7" defer></script>
+<script src="ts/gate.js?v=8" defer></script>
 <header class="top hm-top">
   <a class="brand" href="./"><img src="icon.svg" alt=""><b>TAESTEP</b></a>
   <label class="hm-search"><svg class="hi" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="교안 제목 · 폴더 검색" autocomplete="off"><kbd>/</kbd></label>
