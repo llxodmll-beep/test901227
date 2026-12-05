@@ -371,6 +371,14 @@
   {
    "src": "media/dronecenter-cover-c.jpg",
    "name": "드론 지정 업무보고 표지 — 남색 바탕 + 드론(M30T) 합성"
+  },
+  {
+   "src": "media/dronecenter-cover-d.jpg",
+   "name": "드론 지정 업무보고 표지 — 밤바다 · 인천대교(드론 지운 배경, 사용자 ChatGPT 그림)"
+  },
+  {
+   "src": "media/dronecenter-drone-d.png",
+   "name": "드론 지정 업무보고 표지 — 오려 낸 드론 층(투명 배경)"
   }
  ]
 }

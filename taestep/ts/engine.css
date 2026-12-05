@@ -412,6 +412,17 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 .ts-fx-dust > b { position: absolute; width: calc(5px * var(--z)); height: calc(5px * var(--z)); border-radius: 50%; background: rgba(var(--c), .7); box-shadow: 0 0 8px rgba(var(--c), .3); opacity: calc(.7 * var(--a)); }
 .ts-fx-shine { inset: 0; overflow: hidden; }
 .ts-fx-shine::before { content: ''; position: absolute; top: -30%; bottom: -30%; left: 0; width: 34%; background: linear-gradient(100deg, rgba(var(--c), 0) 0%, rgba(var(--c), calc(.16 * var(--a))) 50%, rgba(var(--c), 0) 100%); transform: translate3d(-130%, 0, 0) skewX(-16deg); }
+
+/* 표지급 모션(2026-12-05) */
+.ts-fx-layer { transform: translate(-50%, -50%); }
+.ts-fx-layer > b { position: absolute; inset: 0; display: block; transform-origin: 50% 40%; }
+.ts-fx-layer > b > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ts-fx-beam { transform: translate(-50%, 0); transform-origin: 50% 0; clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, rgba(var(--c), calc(.26 * var(--a))) 0%, rgba(var(--c), calc(.08 * var(--a))) 50%, rgba(var(--c), 0) 100%); filter: blur(10px); mix-blend-mode: screen; }
+.ts-fx-glint { transform: translate(-50%, -50%); }
+.ts-fx-glint > b { position: absolute; width: calc(15px * var(--z)); height: 1.5px; border-radius: 2px; background: rgba(var(--c), .95); box-shadow: 0 0 6px rgba(var(--c), .7); opacity: 0; mix-blend-mode: screen; }
+.ts-fx-glint.is-dot > b { width: calc(4px * var(--z)); height: calc(4px * var(--z)); border-radius: 50%; }
+.ts-fx-scan { transform: translate(-50%, -50%); overflow: hidden; }
+.ts-fx-scan > b { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, rgba(var(--c), 0), rgba(var(--c), calc(.9 * var(--a))) 50%, rgba(var(--c), 0)); box-shadow: 0 0 14px 3px rgba(var(--c), calc(.35 * var(--a))); opacity: 0; }
 @keyframes fx-beacon { 0%, 100% { opacity: calc(.08 * var(--a)); transform: translate(-50%, -50%) scale(.8); } 6% { opacity: var(--a); transform: translate(-50%, -50%) scale(1.12); } 13% { opacity: calc(.18 * var(--a)); } 20% { opacity: var(--a); transform: translate(-50%, -50%) scale(1.18); } 32% { opacity: calc(.08 * var(--a)); transform: translate(-50%, -50%) scale(.8); } }
 @keyframes fx-glow { 0%, 100% { opacity: calc(.5 * var(--a)); transform: translate(-50%, -50%) scale(1); } 17% { opacity: calc(.82 * var(--a)); transform: translate(-50%, -50%) scale(1.06); } 31% { opacity: calc(.58 * var(--a)); } 48% { opacity: var(--a); transform: translate(-50%, -50%) scale(1.1); } 63% { opacity: calc(.66 * var(--a)); } 81% { opacity: calc(.9 * var(--a)); transform: translate(-50%, -50%) scale(1.04); } }
 @keyframes fx-smoke { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.55); } 18% { opacity: var(--a); } 70% { opacity: calc(.6 * var(--a)); } 100% { opacity: 0; transform: translate(-8%, -235%) scale(2.1); } }
@@ -438,6 +449,16 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 .ts-live .ts-slide.is-active .ts-fx-orbit > b:nth-child(3) { animation: fx-breathe calc(6s / var(--s)) ease-in-out infinite; }
 .ts-live .ts-slide.is-active .ts-fx-dust > b { animation: fx-dust var(--u) ease-in-out var(--d) infinite; }
 .ts-live .ts-slide.is-active .ts-fx-shine::before { animation: fx-shine calc(16s / var(--s)) cubic-bezier(.45, .05, .25, 1) var(--d) infinite; }
+.ts-live .ts-slide.is-active .ts-fx-layer { animation: fx-arrive calc(3.4s / var(--s)) cubic-bezier(.16, .84, .24, 1) var(--d) both; }
+.ts-live .ts-slide.is-active .ts-fx-layer > b { animation: fx-hover calc(7s / var(--s)) ease-in-out calc(var(--d) + 3.4s / var(--s)) infinite; }
+.ts-live .ts-slide.is-active .ts-fx-beam { animation: fx-beam calc(9s / var(--s)) ease-in-out var(--d) infinite; }
+.ts-live .ts-slide.is-active .ts-fx-glint > b { animation: fx-glint var(--u) ease-in-out var(--d) infinite; }
+.ts-live .ts-slide.is-active .ts-fx-scan > b { animation: fx-scan calc(4.2s / var(--s)) cubic-bezier(.5, 0, .5, 1) var(--d) infinite; }
+@keyframes fx-arrive { 0% { opacity: 0; transform: translate(calc(-50% + var(--ax)), calc(-50% + var(--ay))) scale(var(--az)) rotate(-4deg); filter: blur(10px); } 35% { opacity: 1; filter: blur(2px); } 78% { transform: translate(-50%, calc(-50% + 1.2%)) scale(.995) rotate(.6deg); filter: blur(0); } 100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0); filter: none; } }
+@keyframes fx-hover { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0); } 22% { transform: translate3d(.35%, -2.4%, 0) rotate(-.7deg); } 48% { transform: translate3d(-.1%, -.6%, 0) rotate(.35deg); } 74% { transform: translate3d(-.4%, -2.9%, 0) rotate(.6deg); } }
+@keyframes fx-beam { 0%, 100% { transform: translate(-50%, 0) rotate(0); opacity: .8; } 30% { transform: translate(-50%, 0) rotate(4deg); opacity: 1; } 65% { transform: translate(-50%, 0) rotate(-3deg); opacity: .7; } }
+@keyframes fx-glint { 0%, 100% { opacity: 0; transform: scaleX(.4); } 45% { opacity: calc(.9 * var(--a)); transform: scaleX(1); } 60% { opacity: calc(.25 * var(--a)); } }
+@keyframes fx-scan { 0% { top: 0; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
 @keyframes fx-dots { from { transform: translate(-50%, -50%); opacity: calc(.38 * var(--a)); } to { transform: translate(-46%, -53%); opacity: calc(.6 * var(--a)); } }
 @keyframes fx-flow { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
 @keyframes fx-spin { to { transform: rotate(360deg); } }
