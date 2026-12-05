@@ -65,7 +65,7 @@ const TS = (() => {
      beacon(경광등 깜빡임) · glow(불빛 일렁임) · smoke(연기 피어오름) · embers(불티 · 먼지) · rain(비) · sweep(빛줄기 한 번)
      밝은 장용: aura(은은한 색 번짐이 천천히 떠다님) · ring(무전 · 레이더처럼 퍼지는 가는 고리) — 색 navy · orange · sky */
   const FXC = { red: '255,46,46', blue: '70,120,255', amber: '255,176,84', fire: '255,120,36', white: '255,255,255', smoke: '26,28,36', navy: '11,27,51', orange: '217,72,15', sky: '58,110,190' };
-  function fxHtml(list) {
+  function fxHtml(list, depth) {
     if (!Array.isArray(list)) return '';
     const n = (v, d, lo, hi) => { v = +v; return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; };
     return list.slice(0, 40).map((f, i) => { if (!f || typeof f !== 'object') return '';
@@ -86,6 +86,16 @@ const TS = (() => {
         for (let j = 0; j < k; j++) { const q = ((i + 2) * 7919 + j * 104729) % 1000 / 1000, q2 = ((i + 5) * 6151 + j * 15485863) % 1000 / 1000; o += `<b style="left:${Math.round(q * 100)}%;top:${Math.round(q2 * 100)}%;--d:${(-q2 * 20).toFixed(2)}s;--u:${(14 + q * 12).toFixed(1)}s;--w:${Math.round((q - .5) * 90)}px;--z:${(.6 + q2 * 1.1).toFixed(2)}"></b>`; }
         return `<i class="ts-fxl ts-fx-dust" style="${at};height:${n(f.h, 100, 5, 120)}%">${o}</i>`; }
       if (t === 'shine') return `<i class="ts-fxl ts-fx-shine" style="--c:${c};--d:${d}s;--s:${sp};--a:${a}"></i>`;
+      /* 표지급 모션: layer(그림에서 오려 낸 드론 등 — 날아 들어와 제자리에서 떠 있음, 안에 효과를 또 넣을 수 있음) · beam(흔들리는 탐색등)
+         glint(물결 반짝임 · 도시 불빛 깜빡임, k = line · dot) · scan(위에서 아래로 훑는 조준선) */
+      if (t === 'layer' && !depth && /^media\/[\w\-.]+\.(png|webp|jpg)$/.test(f.src || '')) { const ar = n(f.ar, 1, .1, 10), ax = n(f.ax, 0, -60, 60), ay = n(f.ay, 0, -60, 60);
+        return `<i class="ts-fxl ts-fx-layer" style="left:${x}%;top:${y}%;width:${r}%;aspect-ratio:${ar};--d:${d}s;--s:${sp};--ax:${ax}%;--ay:${ay}%;--az:${n(f.az, 1.2, .5, 3)}"><b><img src="${E(f.src)}" alt="" decoding="async">${fxHtml(f.fx, 1)}</b></i>`; }
+      if (t === 'beam') return `<i class="ts-fxl ts-fx-beam" style="${at};height:${n(f.h, 100, 5, 400)}%"></i>`;
+      if (t === 'glint') { const k = Math.round(n(f.n, 24, 1, 60)), dot = f.k === 'dot'; let o = '';
+        for (let j = 0; j < k; j++) { const q = ((i + 7) * 7919 + j * 104729) % 1000 / 1000, q2 = ((i + 11) * 6151 + j * 15485863) % 1000 / 1000, q3 = ((i + 13) * 3571 + j * 2750159) % 1000 / 1000;
+          o += `<b style="left:${(q * 100).toFixed(1)}%;top:${(q2 * 100).toFixed(1)}%;--d:${(-q3 * 6).toFixed(2)}s;--u:${(dot ? 2.2 + q * 3 : 1.6 + q * 2.4).toFixed(2)}s;--z:${(.5 + q3).toFixed(2)}"></b>`; }
+        return `<i class="ts-fxl ts-fx-glint${dot ? ' is-dot' : ''}" style="${at};height:${n(f.h, 20, 1, 100)}%">${o}</i>`; }
+      if (t === 'scan') return `<i class="ts-fxl ts-fx-scan" style="${at};height:${n(f.h, 30, 1, 100)}%"><b></b></i>`;
       return ''; }).join('');
   }
   function bgHtml(s, L, deck) {
