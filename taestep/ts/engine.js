@@ -62,18 +62,20 @@ const TS = (() => {
     return { fill: okFill(own.fill), shade: /^\d{1,3},\s*\d{1,3},\s*\d{1,3}$/.test(b.shade || '') ? b.shade : '', fit: b.fit === 'contain' ? 'contain' : '', src: b.src || '', tone: b.src ? (b.tone || L.tone) : 'none', dim: b.dim == null ? L.dim : +b.dim, motion: b.motion || 'zoom-in', pos: bgPos(b), zoom: Math.max(1, +b.zoom || 1), speed: Math.max(.25, Math.min(4, +b.speed || 1)), amt: Math.max(.2, Math.min(2.5, +b.amt || 1)) };
   }
   /* 그림 위 살아 있는 효과(bg.fx) — 그림과 함께 움직이게 그림 안에 넣는다. 자리 · 크기는 장(16:9) 기준 %.
-     beacon(경광등 깜빡임) · glow(불빛 일렁임) · smoke(연기 피어오름) · embers(불티 · 먼지) · rain(비) · sweep(빛줄기 한 번) */
-  const FXC = { red: '255,46,46', blue: '70,120,255', amber: '255,176,84', fire: '255,120,36', white: '255,255,255', smoke: '26,28,36' };
+     beacon(경광등 깜빡임) · glow(불빛 일렁임) · smoke(연기 피어오름) · embers(불티 · 먼지) · rain(비) · sweep(빛줄기 한 번)
+     밝은 장용: aura(은은한 색 번짐이 천천히 떠다님) · ring(무전 · 레이더처럼 퍼지는 가는 고리) — 색 navy · orange · sky */
+  const FXC = { red: '255,46,46', blue: '70,120,255', amber: '255,176,84', fire: '255,120,36', white: '255,255,255', smoke: '26,28,36', navy: '11,27,51', orange: '217,72,15', sky: '58,110,190' };
   function fxHtml(list) {
     if (!Array.isArray(list)) return '';
     const n = (v, d, lo, hi) => { v = +v; return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; };
     return list.slice(0, 40).map((f, i) => { if (!f || typeof f !== 'object') return '';
       const t = String(f.t || ''), x = n(f.x, 50, -20, 120), y = n(f.y, 50, -20, 120), r = n(f.r, 10, 1, 120), c = FXC[f.c] || FXC[t === 'smoke' ? 'smoke' : 'amber'], d = n(f.d, 0, 0, 30), sp = n(f.s, 1, .2, 5), a = n(f.a, 1, .05, 1);
       const at = `left:${x}%;top:${y}%;width:${r}%;--c:${c};--d:${d}s;--s:${sp};--a:${a}`;
-      if (t === 'beacon' || t === 'glow' || t === 'smoke') return `<i class="ts-fxl ts-fx-${t}" style="${at}"></i>`;
+      if (t === 'beacon' || t === 'glow' || t === 'smoke' || t === 'aura') return `<i class="ts-fxl ts-fx-${t}" style="${at}"></i>`;
       if (t === 'embers') { const k = Math.round(n(f.n, 10, 1, 24)); let o = '';
         for (let j = 0; j < k; j++) { const q = ((i + 1) * 7919 + j * 104729) % 1000 / 1000, q2 = ((i + 3) * 6151 + j * 15485863) % 1000 / 1000; o += `<b style="left:${Math.round(q * 100)}%;--d:${(d + q2 * 9).toFixed(2)}s;--u:${(5 + q * 6).toFixed(1)}s;--w:${Math.round((q2 - .5) * 160)}%;--z:${(.5 + q * .9).toFixed(2)}"></b>`; }
         return `<i class="ts-fxl ts-fx-embers" style="${at}">${o}</i>`; }
+      if (t === 'ring') return `<i class="ts-fxl ts-fx-ring" style="${at}"><b></b><b></b><b></b></i>`;
       if (t === 'rain') return `<i class="ts-fxl ts-fx-rain" style="--a:${a};--s:${sp}"></i>`;
       if (t === 'sweep') return `<i class="ts-fxl ts-fx-sweep" style="--d:${d}s;--a:${a}"></i>`;
       return ''; }).join('');
