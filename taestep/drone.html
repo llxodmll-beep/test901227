@@ -58,12 +58,26 @@ nav.side a[aria-current="page"]{background:var(--s1);box-shadow:inset 0 0 0 1px 
 nav.side a .n{font-family:var(--mono);font-size:12px;color:var(--muted)}
 nav.side a .n.alert{color:var(--bad);font-weight:600}
 nav.side .add{margin:6px 10px 0}
+nav.side a .t{flex:1;min-width:0}
+nav.side a[data-ord]{position:relative;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
+nav.side a .grip{flex:none;width:8px;height:14px;align-self:center;margin:0 -2px 0 -4px;opacity:0;transition:opacity .15s;cursor:grab;
+  background:radial-gradient(circle,currentColor 1.1px,transparent 1.4px) 0 0/4px 5px}
+nav.side a[data-ord]:hover .grip{opacity:.45} nav.side.sorting a .grip{opacity:0}
+nav.side a.nav-hole{color:transparent!important;background:rgba(95,212,255,.07)!important;box-shadow:inset 0 0 0 1px rgba(95,212,255,.45)!important;border-radius:8px}
+nav.side a.nav-hole *{visibility:hidden}
+.nav-ghost{position:fixed;z-index:999;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;box-sizing:border-box;font-weight:700;text-decoration:none;pointer-events:none;white-space:nowrap;
+  color:#fff;background:linear-gradient(90deg,rgba(28,52,120,.96),rgba(12,24,78,.96));box-shadow:0 0 0 1px rgba(95,212,255,.35);transition:box-shadow .18s,transform .12s;will-change:transform}
+.nav-ghost.up{box-shadow:0 0 0 1px rgba(95,212,255,.7),0 18px 40px rgba(0,0,12,.6),0 0 24px rgba(95,212,255,.25);transition:box-shadow .18s}
+.nav-ghost .grip{flex:none;width:8px;height:14px;margin:0 -2px 0 -4px;opacity:.8;background:radial-gradient(circle,#5FD4FF 1.1px,transparent 1.4px) 0 0/4px 5px}
+.nav-ghost .t{flex:1;min-width:0} .nav-ghost .n{font-family:var(--mono);font-size:12px}
+body.nav-sorting{cursor:grabbing;-webkit-user-select:none;user-select:none}
 main{min-width:0;padding-block:24px 64px;padding-left:24px;padding-right:max(24px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:24px}
 @media (max-width:860px){
   .shell{grid-template-columns:minmax(0,1fr)}
   nav.side{position:static;min-height:0;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px max(16px,env(safe-area-inset-left,0px));white-space:nowrap}
   nav.side .grp{display:none}
   nav.side .add{margin:0}
+  nav.side a[data-ord]{touch-action:pan-x} nav.side a .grip{display:none}
   main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 }
 
@@ -553,7 +567,9 @@ function softRender(){
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pending){pending=false;softRender()}},50));
 
 // ---------- 데이터 접근 ----------
-const courseIds=()=>Object.keys(store.courses).sort((a,b)=>String(store.courses[a].name).localeCompare(String(store.courses[b].name),'ko',{numeric:true}));
+const navOrd=k=>{const o=store.app&&store.app.nav;return o&&Array.isArray(o[k])?o[k]:[]}; // 왼쪽 메뉴에서 끌어다 놓아 정한 순서
+const ordered=(ids,k)=>{const o=navOrd(k),at=x=>{const i=o.indexOf(x);return i<0?1e6:i};return ids.map((x,i)=>[x,i]).sort((a,b)=>at(a[0])-at(b[0])||a[1]-b[1]).map(x=>x[0])};
+const courseIds=()=>ordered(Object.keys(store.courses).sort((a,b)=>String(store.courses[a].name).localeCompare(String(store.courses[b].name),'ko',{numeric:true})),'courses');
 const appList=k=>(store.app[k]??={items:[]}).items;
 function resolveList(path){
   const [kind,a,b]=path.split(':');
@@ -627,12 +643,47 @@ const form=(f,obj,cols,wide)=>`<div class="form">${cols.map(c=>`<label class="${
 let route='dashboard',tab='overview',ui={},dashF='누락·확인 필요';
 function navHTML(){
   const n=a=>a?`<span class="n alert">${a}</span>`:'';
-  const link=(r,t,badge='')=>`<a href="#${r}"${route===r?' aria-current="page"':''}><span>${esc(t)}</span>${badge}</a>`;
+  const link=(r,t,badge='',ord='')=>`<a href="#${r}"${route===r?' aria-current="page"':''}${ord&&EDIT?` data-ord="${ord}" data-oid="${esc(r)}"`:''}>${ord&&EDIT?'<i class="grip" aria-hidden="true"></i>':''}<span class="t">${esc(t)}</span>${badge}</a>`;
+  const prep={standards:()=>link('standards','지정 기준',n(alertsOfApp('standards').length),'prep'),
+   sites:()=>link('sites','시설·부지·견적',n(alertsOfApp('sites').length+alertsOfApp('quotes').length),'prep'),
+   tf:()=>EDIT?link('tf','TF 보드',n(alertsOfApp('tf').length),'prep'):''};
   return link('dashboard','통합 대시보드')+
-   `<div class="grp">교육 운영</div>`+courseIds().map(id=>link('c-'+id,store.courses[id].name||'(이름 없음)',n(alertsOfCourse(id).length))).join('')+
+   `<div class="grp">교육 운영</div>`+courseIds().map(id=>link('c-'+id,store.courses[id].name||'(이름 없음)',n(alertsOfCourse(id).length),'courses')).join('')+
    `<button class="btn sm add" data-act="newcourse" data-admin>+ 기수 추가</button>`+
-   `<div class="grp">지정 준비</div>`+link('standards','지정 기준',n(alertsOfApp('standards').length))+
-   link('sites','시설·부지·견적',n(alertsOfApp('sites').length+alertsOfApp('quotes').length))+(EDIT?link('tf','TF 보드',n(alertsOfApp('tf').length)):'');
+   `<div class="grp">지정 준비</div>`+ordered(Object.keys(prep),'prep').map(k=>prep[k]()).join('');
+}
+/* 왼쪽 메뉴 순서 바꾸기: 항목을 잡고 끌면 떠오르고, 나머지가 자리를 비켜 준다(같은 묶음 안에서만). 순서는 [저장]하면 함께 저장된다 */
+function navDrag(){
+  const nav=$('#nav');let st=null,hold=0,eat=0;
+  const horiz=()=>getComputedStyle(nav).flexDirection==='row';
+  const sibs=()=>[...nav.querySelectorAll(`a[data-ord="${st.grp}"]`)];
+  const begin=()=>{const a=st.a,r=a.getBoundingClientRect();st.on=true;st.h=horiz();st.r=r;
+    const g=a.cloneNode(true);g.classList.add('nav-ghost');g.removeAttribute('href');g.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;document.body.appendChild(g);st.g=g;
+    a.classList.add('nav-hole');nav.classList.add('sorting');document.body.classList.add('nav-sorting');requestAnimationFrame(()=>g.classList.add('up'));try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+  const flip=fn=>{const els=sibs(),a=new Map(els.map(e=>[e,e.getBoundingClientRect()]));fn();
+    els.forEach(e=>{if(e===st.a)return;const b=e.getBoundingClientRect(),o=a.get(e),dx=o.left-b.left,dy=o.top-b.top;if(!dx&&!dy)return;
+      e.style.transition='none';e.style.transform=`translate(${dx}px,${dy}px)`;requestAnimationFrame(()=>{e.style.transition='transform .22s cubic-bezier(.2,.8,.2,1)';e.style.transform=''})})};
+  const move=e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;
+    if(!st.on){if(st.touch){if(Math.hypot(dx,dy)>10){clearTimeout(hold);st=null}return}if(Math.hypot(dx,dy)<6)return;begin()}
+    e.preventDefault();st.g.style.transform=st.h?`translate(${dx}px,0) scale(1.04)`:`translate(0,${dy}px) scale(1.03)`;
+    const c=st.h?e.clientX:e.clientY;
+    for(const o of sibs()){if(o===st.a)continue;const r=o.getBoundingClientRect(),mid=st.h?r.left+r.width/2:r.top+r.height/2,hole=st.a.getBoundingClientRect(),before=(st.h?r.left<hole.left:r.top<hole.top);
+      if(before&&c<mid){flip(()=>nav.insertBefore(st.a,o));break}
+      if(!before&&c>mid){flip(()=>nav.insertBefore(st.a,o.nextSibling));break}}};
+  const end=()=>{clearTimeout(hold);if(!st)return;const s0=st;st=null;if(!s0.on)return;eat=Date.now()+400;
+    const to=s0.a.getBoundingClientRect(),g=s0.g;g.classList.remove('up');g.style.transition='transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s';g.style.transform=`translate(${to.left-s0.r.left}px,${to.top-s0.r.top}px)`;
+    const ids=[...nav.querySelectorAll(`a[data-ord="${s0.grp}"]`)].map(a=>a.dataset.oid.replace(/^c-/,''));
+    setTimeout(()=>{g.remove();s0.a.classList.remove('nav-hole');nav.classList.remove('sorting');document.body.classList.remove('nav-sorting');
+      if(ids.join()!==s0.was){(store.app.nav??={})[s0.grp]=ids;save('app','nav');render()}},200)};
+  nav.addEventListener('pointerdown',e=>{const a=e.target.closest('a[data-ord]');if(!a||!EDIT||e.button>0)return;
+    st={a,grp:a.dataset.ord,x:e.clientX,y:e.clientY,touch:e.pointerType!=='mouse',on:false};st.was=sibs().map(x=>x.dataset.oid.replace(/^c-/,'')).join();
+    if(sibs().length<2){st=null;return}
+    if(st.touch)hold=setTimeout(()=>{if(st)begin()},380)}); // 터치는 꾹 누르면 잡힌다
+  addEventListener('pointermove',move,{passive:false});addEventListener('pointerup',end);addEventListener('pointercancel',end);
+  nav.addEventListener('touchmove',e=>{if(st&&st.on)e.preventDefault()},{passive:false});
+  nav.addEventListener('click',e=>{if(Date.now()<eat){e.preventDefault();e.stopPropagation()}},true);
+  nav.addEventListener('dragstart',e=>{if(e.target.closest('a[data-ord]'))e.preventDefault()});
+  nav.addEventListener('contextmenu',e=>{if(st&&st.touch)e.preventDefault()});
 }
 function render(){
   if(!ready)return;
@@ -1128,6 +1179,7 @@ document.addEventListener('click',async e=>{
   }
 });
 addEventListener('hashchange',()=>{ui.clone=null;render()});
+navDrag();
 boot();
 </script>
 </body>
