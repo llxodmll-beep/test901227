@@ -385,6 +385,9 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 .ts-fx-beacon { background: radial-gradient(circle, rgba(var(--c), .95) 0%, rgba(var(--c), .5) 18%, rgba(var(--c), .16) 42%, rgba(var(--c), 0) 68%); mix-blend-mode: screen; opacity: calc(.22 * var(--a)); }
 .ts-fx-glow { background: radial-gradient(circle, rgba(var(--c), .7) 0%, rgba(var(--c), .28) 30%, rgba(var(--c), 0) 68%); mix-blend-mode: screen; opacity: calc(.5 * var(--a)); }
 .ts-fx-smoke { background: radial-gradient(circle, rgba(var(--c), .62) 0%, rgba(var(--c), .3) 38%, rgba(var(--c), 0) 70%); opacity: 0; }
+.ts-fx-aura { aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(var(--c), .9) 0%, rgba(var(--c), .42) 34%, rgba(var(--c), 0) 70%); opacity: calc(.16 * var(--a)); }
+.ts-fx-ring { aspect-ratio: 1; transform: translate(-50%, -50%); }
+.ts-fx-ring > b { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(var(--c), .9); opacity: 0; transform: scale(.08); }
 .ts-fx-embers { height: 30%; transform: translate(-50%, -100%); }
 .ts-fx-embers > b { position: absolute; bottom: 0; width: calc(5px * var(--z)); height: calc(5px * var(--z)); border-radius: 50%; background: rgba(var(--c), .95); box-shadow: 0 0 8px 2px rgba(var(--c), .55); opacity: 0; }
 .ts-fx-rain { inset: -420px; background-image: linear-gradient(101deg, transparent 49.55%, rgba(206, 224, 255, .34) 50%, transparent 50.45%), linear-gradient(101deg, transparent 49.7%, rgba(206, 224, 255, .2) 50%, transparent 50.3%); background-size: 88px 190px, 53px 130px; opacity: calc(.5 * var(--a)); }
@@ -394,12 +397,18 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 @keyframes fx-glow { 0%, 100% { opacity: calc(.5 * var(--a)); transform: translate(-50%, -50%) scale(1); } 17% { opacity: calc(.82 * var(--a)); transform: translate(-50%, -50%) scale(1.06); } 31% { opacity: calc(.58 * var(--a)); } 48% { opacity: var(--a); transform: translate(-50%, -50%) scale(1.1); } 63% { opacity: calc(.66 * var(--a)); } 81% { opacity: calc(.9 * var(--a)); transform: translate(-50%, -50%) scale(1.04); } }
 @keyframes fx-smoke { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.55); } 18% { opacity: var(--a); } 70% { opacity: calc(.6 * var(--a)); } 100% { opacity: 0; transform: translate(-8%, -235%) scale(2.1); } }
 @keyframes fx-ember-up { 0% { opacity: 0; bottom: 0; margin-left: 0; } 12% { opacity: 1; } 70% { opacity: .7; } 100% { opacity: 0; bottom: 100%; margin-left: var(--w); } }
+@keyframes fx-aura { 0% { transform: translate(-50%, -50%) scale(1); opacity: calc(.12 * var(--a)); } 50% { transform: translate(-38%, -58%) scale(1.14); opacity: calc(.2 * var(--a)); } 100% { transform: translate(-60%, -44%) scale(.94); opacity: calc(.13 * var(--a)); } }
+@keyframes fx-ring { 0% { opacity: 0; transform: scale(.08); } 12% { opacity: calc(.34 * var(--a)); } 100% { opacity: 0; transform: scale(1); } }
 @keyframes fx-rain { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-88px, 380px, 0); } }
 @keyframes fx-sweep { from { transform: translate3d(-120%, 0, 0) skewX(-12deg); } to { transform: translate3d(340%, 0, 0) skewX(-12deg); } }
 .ts-live .ts-slide.is-active .ts-fx-beacon { animation: fx-beacon calc(1.25s / var(--s)) linear var(--d) infinite; }
 .ts-live .ts-slide.is-active .ts-fx-glow { animation: fx-glow calc(3.4s / var(--s)) ease-in-out var(--d) infinite; }
 .ts-live .ts-slide.is-active .ts-fx-smoke { animation: fx-smoke calc(15s / var(--s)) linear var(--d) infinite; }
 .ts-live .ts-slide.is-active .ts-fx-embers > b { animation: fx-ember-up var(--u) linear var(--d) infinite; }
+.ts-live .ts-slide.is-active .ts-fx-aura { animation: fx-aura calc(22s / var(--s)) ease-in-out var(--d) infinite alternate; }
+.ts-live .ts-slide.is-active .ts-fx-ring > b { animation: fx-ring calc(9s / var(--s)) cubic-bezier(.2, .6, .3, 1) var(--d) infinite; }
+.ts-live .ts-slide.is-active .ts-fx-ring > b:nth-child(2) { animation-delay: calc(var(--d) + 3s / var(--s)); }
+.ts-live .ts-slide.is-active .ts-fx-ring > b:nth-child(3) { animation-delay: calc(var(--d) + 6s / var(--s)); }
 .ts-live .ts-slide.is-active .ts-fx-rain { animation: fx-rain calc(.62s / var(--s)) linear infinite; }
 .ts-live .ts-slide.is-active .ts-fx-sweep::before { animation: fx-sweep 2.6s cubic-bezier(.3, .1, .2, 1) var(--d) both; }
 .ts-live .ts-prog { transition: width .6s ease; }
