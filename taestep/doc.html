@@ -62,7 +62,7 @@ mark{background:#FFD66B;color:#1B0E02;border-radius:2px;padding:0 1px}
 .dhead{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.dhead .ti{flex:1 1 320px;min-width:0}.dhead .ti a{font-size:12.5px;color:var(--muted);text-decoration:none}.dhead .ti b{display:block;font-size:19px;line-height:1.35;color:#fff}
 .view{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
 .stage{min-width:0;border-radius:10px;background:rgba(1,4,39,.5);border:1px solid rgba(150,190,255,.14);padding:18px;overflow:auto}
-.hpage{position:relative;z-index:0;box-sizing:border-box;overflow:hidden;background:#fff;color:#000;margin:0 auto 18px;box-shadow:0 20px 50px rgba(0,0,12,.6);font-family:"함초롬바탕","Noto Serif KR","Batang",serif;font-size:10pt;line-height:1.6;word-break:keep-all;overflow-wrap:break-word;-webkit-user-select:text;user-select:text}
+.hpage{position:relative;z-index:0;box-sizing:border-box;display:flow-root;background:#fff;color:#000;margin:0 auto 18px;box-shadow:0 20px 50px rgba(0,0,12,.6);font-family:"함초롬바탕","Noto Serif KR","Batang",serif;font-size:10pt;line-height:1.6;word-break:keep-all;overflow-wrap:break-word;-webkit-user-select:text;user-select:text}
 .hpage .hp{margin:0;min-height:1em;white-space:pre-wrap}.hpage table{border-collapse:collapse;table-layout:fixed;text-indent:0}.hpage td{vertical-align:middle;white-space:normal}.hpage td .hp{white-space:pre-wrap}.hpage img{max-width:none}
 .stage iframe{width:100%;height:78vh;border:0;border-radius:6px;background:#fff}.stage img.pic{max-width:100%;display:block;margin:0 auto;border-radius:6px}.stage pre{white-space:pre-wrap;word-break:break-word;margin:0;font:14px/1.8 var(--sans);-webkit-user-select:text;user-select:text}
 .noview{padding:40px 20px;text-align:center}.noview b{display:block;font-size:17px;margin-bottom:6px}
@@ -200,7 +200,9 @@ async function hwpxParse(buf){
         +(lt==='PERCENT'&&lv?`line-height:${Math.max(.9,lv/100).toFixed(2)};`:lt==='FIXED'&&lv?`line-height:${HU(lv)}pt;`:'')+(bs&&bs.getAttribute('breakNonLatinWord')&&bs.getAttribute('breakNonLatinWord')!=='KEEP_WORD'?'word-break:break-all;':'')+(bs&&/SQUEEZE|KEEP/.test(bs.getAttribute('lineWrap')||'')?'white-space:pre;':'')+bf;
       if(hd&&hd.getAttribute('type')==='BULLET'&&BUL[hd.getAttribute('idRef')])PB[p.getAttribute('id')]=BUL[hd.getAttribute('idRef')]});
   }
-  const bin={};for(const [k,v] of z)if(/^BinData\//.test(k)){const nm=k.split('/').pop(),id=nm.replace(/\.[^.]+$/,''),ext=(nm.split('.').pop()||'').toLowerCase();if(MIME[ext]&&v.length<8e6)bin[id]=`data:${MIME[ext]};base64,${ab2b64(v)}`}
+  const bin={},binExt={};for(const [k,v] of z)if(/^BinData\//i.test(k)){const nm=k.split('/').pop(),id=nm.replace(/\.[^.]+$/,''),ext=(nm.split('.').pop()||'').toLowerCase();binExt[id]=binExt[id.toLowerCase()]=ext;if(MIME[ext]&&v.length<15e6)bin[id]=bin[id.toLowerCase()]=`data:${MIME[ext]};base64,${ab2b64(v)}`}
+  try{const mf=z.has('Contents/content.hpf')&&xml(z.get('Contents/content.hpf'));if(mf)desc(mf,'item').forEach(it=>{const id=it.getAttribute('id'),nm=(it.getAttribute('href')||'').split('/').pop().replace(/\.[^.]+$/,'');if(id&&nm&&bin[nm]&&!bin[id]){bin[id]=bin[nm];binExt[id]=binExt[nm]}else if(id&&nm&&binExt[nm]&&!binExt[id])binExt[id]=binExt[nm]})}catch{}
+  const pick=id=>bin[id]||bin[String(id||'').toLowerCase()],noPic=[];let depth=0;
   let text='',pages=1,html='',page={w:595,h:842,l:57,r:57,t:57,b:43},first=true,rel=false,lastVp=null;
   const g=(e,a)=>e?HU(e.getAttribute(a)):0;
   /* 개체의 자리: 글자처럼 취급 / 자리 차지(위아래로 글) / 어울림(옆으로 글) / 글 앞 · 글 뒤 */
@@ -210,15 +212,16 @@ async function hwpxParse(buf){
     if(wrap==='BEHIND_TEXT'||wrap==='IN_FRONT_OF_TEXT'){if(para)rel=true;
       const X=ha==='RIGHT'?`right:${((hr==='PAPER')===para?(para?-page.r:page.r):0)+ho}pt;`:ha==='CENTER'?`left:calc(50% - ${(w/2-ho).toFixed(2)}pt);`:`left:${(hr==='PAPER'?(para?-page.l:0):(para?0:page.l))+ho}pt;`;
       const Y=!para&&va==='BOTTOM'?`bottom:${(vr==='PAPER'?0:page.b)+vo}pt;`:!para&&va==='CENTER'?`top:calc(50% - ${(h/2-vo).toFixed(2)}pt);`:`top:${(para?0:vr==='PAPER'?0:page.t)+vo}pt;`;
-      return `position:absolute;text-indent:0;${X}${Y}z-index:${wrap==='BEHIND_TEXT'?-1:2};`}
+      return `position:absolute;text-indent:0;${X}${Y}z-index:${wrap==='BEHIND_TEXT'?'0;mix-blend-mode:multiply':2};`}
     const base=hr==='PAPER'?-page.l:0,mt=Math.max(0,para?vo:0);
-    if(wrap==='TOP_AND_BOTTOM')return `display:block;text-indent:0;margin-top:${mt+g(om,'top')}pt;margin-bottom:${g(om,'bottom')}pt;`+(ha==='CENTER'?`margin-left:auto;margin-right:auto;${ho?`position:relative;left:${ho}pt;`:''}`:ha==='RIGHT'?`margin-left:auto;margin-right:${ho}pt;`:`margin-left:${base+ho}pt;`);
+    if(wrap==='TOP_AND_BOTTOM')return `display:block;max-width:100%;text-indent:0;margin-top:${mt+g(om,'top')}pt;margin-bottom:${g(om,'bottom')}pt;`+(ha==='CENTER'?`margin-left:auto;margin-right:auto;${ho?`position:relative;left:${ho}pt;`:''}`:ha==='RIGHT'?`margin-left:auto;margin-right:${ho}pt;`:`margin-left:${depth?Math.max(0,ho):Math.max(-page.l,base+ho)}pt;`);
+    if(depth)return `float:${ha==='RIGHT'?'right':'left'};text-indent:0;${m}margin-top:${mt+g(om,'top')}pt;`;
     const right=ha==='RIGHT'||(ha!=='CENTER'&&base+ho+w/2>colW/2);
     return `float:${right?'right':'left'};text-indent:0;${m}margin-top:${mt+g(om,'top')}pt;`+(right?`margin-right:${ha==='RIGHT'?ho:Math.max(0,colW-(base+ho)-w)}pt;`:`margin-left:${Math.max(0,base+ho)}pt;`)};
-  const size=c=>{const s=kid(c,'sz')||kid(c,'curSz')||kid(c,'orgSz');return [g(s,'width'),g(s,'height')]};
+  const size=c=>{for(const n of ['sz','curSz','orgSz']){const s=kid(c,n);if(s&&g(s,'width')>0&&g(s,'height')>0)return [g(s,'width'),g(s,'height')]}const s=kid(c,'sz');return [g(s,'width')||120,g(s,'height')||90]};
   /* 개체의 속: 그림 · 글상자(사각형 · 타원) · 선 · 묶음 */
   const inner=(c,w,h)=>{const n=c.localName;
-    if(n==='pic'){const im=desc(c,'img')[0],src=im&&bin[im.getAttribute('binaryItemIDRef')];return src?`<img src="${src}" style="width:${w}pt;height:${h}pt;display:block" alt="">`:`<div style="width:${w}pt;height:${h}pt"></div>`}
+    if(n==='pic'){const im=desc(c,'img')[0],rid=im&&im.getAttribute('binaryItemIDRef'),src=pick(rid);if(!src){const e=binExt[rid]||binExt[String(rid||'').toLowerCase()]||'';noPic.push(e||'?')}return src?`<img src="${src}" style="width:${w}pt;height:${h}pt;display:block" alt="">`:`<div style="width:${w}pt;height:${h}pt;box-sizing:border-box;border:1px dashed #9aa;display:grid;place-items:center;font:9pt sans-serif;color:#667;background:#f3f5f9">그림${binExt[rid]?' (.'+esc(binExt[rid])+')':''}</div>`}
     if(n==='rect'||n==='ellipse'||n==='polygon'||n==='arc'){const ls=kid(c,'lineShape'),fb=kid(c,'fillBrush'),wb=fb&&desc(fb,'winBrush')[0],dt=kid(c,'drawText'),sl=dt&&kid(dt,'subList'),tm=dt&&kid(dt,'textMargin'),va=sl&&sl.getAttribute('vertAlign');
       let css=`width:${w}pt;height:${h}pt;box-sizing:border-box;display:flex;flex-direction:column;justify-content:${va==='TOP'?'flex-start':va==='BOTTOM'?'flex-end':'center'};`;
       if(n!=='polygon'&&n!=='arc'&&ls&&ls.getAttribute('style')&&ls.getAttribute('style')!=='NONE')css+=`border:${Math.max(.5,HU(ls.getAttribute('width'))).toFixed(2)}pt ${/DASH|DOT/.test(ls.getAttribute('style'))?'dashed':'solid'} ${ls.getAttribute('color')||'#000'};`;
@@ -251,13 +254,13 @@ async function hwpxParse(buf){
     const full=cols&&cw.every(Boolean),tw=full?cw.reduce((q,x)=>q+x,0):w,pl=place(t,tw,h).replace('display:inline-block','display:inline-table').replace('display:block','display:table');
     let o=`<table style="${pl}${tw?`width:${tw.toFixed(2)}pt;`:''}${cs?`border-collapse:separate;border-spacing:${cs}pt;`:''}">`+(full?`<colgroup>${cw.map(x=>`<col style="width:${x.toFixed(2)}pt">`).join('')}</colgroup>`:'');
     for(const tr of kids(t,'tr')){o+='<tr>';for(const tc of kids(tr,'tc')){const sp=kid(tc,'cellSpan'),zz=kid(tc,'cellSz'),sl=kid(tc,'subList'),va=sl&&sl.getAttribute('vertAlign'),cm=tc.getAttribute('hasMargin')==='1'&&kid(tc,'cellMargin')||im;
-        o+=`<td${sp&&+sp.getAttribute('colSpan')>1?` colspan="${+sp.getAttribute('colSpan')}"`:''}${sp&&+sp.getAttribute('rowSpan')>1?` rowspan="${+sp.getAttribute('rowSpan')}"`:''} style="${BF[tc.getAttribute('borderFillIDRef')]||''}${full?'':`width:${g(zz,'width')}pt;`}height:${g(zz,'height')}pt;padding:${cm?`${g(cm,'top')}pt ${g(cm,'right')}pt ${g(cm,'bottom')}pt ${g(cm,'left')}pt`:'1.4pt 5.1pt'};vertical-align:${va==='TOP'?'top':va==='BOTTOM'?'bottom':'middle'}">${sl?kids(sl,'p').map(p=>para(p)).join('').replace(/\u0000/g,''):''}</td>`;text+=' '}
+        o+=`<td${sp&&+sp.getAttribute('colSpan')>1?` colspan="${+sp.getAttribute('colSpan')}"`:''}${sp&&+sp.getAttribute('rowSpan')>1?` rowspan="${+sp.getAttribute('rowSpan')}"`:''} style="${BF[tc.getAttribute('borderFillIDRef')]||''}${full?'':`width:${g(zz,'width')}pt;`}height:${g(zz,'height')}pt;padding:${cm?`${g(cm,'top')}pt ${g(cm,'right')}pt ${g(cm,'bottom')}pt ${g(cm,'left')}pt`:'1.4pt 5.1pt'};vertical-align:${va==='TOP'?'top':va==='BOTTOM'?'bottom':'middle'}">${sl?(depth++,kids(sl,'p').map(p=>para(p)).join('').replace(/\u0000/g,'')):''}</td>`;if(sl)depth--;text+=' '}
       o+='</tr>'}
     return o+'</table>'};
   for(const k of secs){const d=xml(z.get(k));lastVp=null;html+=(html?'\u0000':'')+kids(d.documentElement,'p').map(p=>para(p,true)).join('')}
   const parts=html.split('\u0000').filter(x=>x.replace(/<div class="hp"[^>]*><span[^>]*><br><\/span><\/div>/g,'').trim());pages=Math.max(1,parts.length);
   const st=`width:${page.w}pt;min-height:${page.h}pt;padding:${page.t}pt ${page.r}pt ${page.b}pt ${page.l}pt`;
-  return{html:parts.map(x=>`<div class="hpage" style="${st}">${x}</div>`).join(''),text:text.replace(/\n{3,}/g,'\n\n').trim(),pages,pw:page.w};
+  return{html:parts.map(x=>`<div class="hpage" style="${st}">${x}</div>`).join(''),text:text.replace(/\n{3,}/g,'\n\n').trim(),pages,pw:page.w,noPic};
 }
 async function zipText(buf,re,tag){const z=await Zip.read(buf);let t='';for(const k of [...z.keys()].filter(k=>re.test(k)).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}))){const d=xml(z.get(k));for(const p of desc(d,tag[0])){t+=desc(p,tag[1]).map(x=>x.textContent).join('')+'\n'}}return t.trim()}
 /* 넣을 때 한 번: 본문 글(찾기용) · 첫 줄들(카드 미리보기) · 쪽수 */
@@ -370,7 +373,7 @@ async function openVer(d,n){
   if(viewing.url){URL.revokeObjectURL(viewing.url)}Object.assign(viewing,{id:d.id,n,url:'',html:'',kind:'',msg:'여는 중…'});paintStage();
   const v=d.vers[n];
   try{const o=await getFile(v.fid),u8=b642u8(o.b64);if(viewing.id!==d.id||viewing.n!==n)return;
-    if(v.ext==='hwpx'){const r=await hwpxParse(u8.buffer);viewing.kind='hwpx';viewing.html=r.html;viewing.pw=r.pw}
+    if(v.ext==='hwpx'){const r=await hwpxParse(u8.buffer);viewing.kind='hwpx';viewing.html=r.html;viewing.pw=r.pw;viewing.np=r.noPic||[]}
     else if(v.ext==='pdf'){viewing.kind='pdf';viewing.url=URL.createObjectURL(new Blob([u8],{type:'application/pdf'}))}
     else if(MIME[v.ext]&&v.ext!=='pdf'&&v.ext!=='svg'){viewing.kind='img';viewing.url=URL.createObjectURL(new Blob([u8],{type:MIME[v.ext]}))}
     else if(v.ext==='txt'||v.ext==='md'||v.ext==='csv'){viewing.kind='txt';viewing.html=esc(new TextDecoder('utf-8').decode(u8))}
@@ -384,7 +387,7 @@ async function openVer(d,n){
 function paginate(root){for(const pg of [...root.querySelectorAll('.hpage')]){let cur=pg,n=0;while(n++<300){const H=parseFloat(cur.style.minHeight)*96/72;if(!H||cur.scrollHeight<=H*1.03)break;const lim=cur.getBoundingClientRect().top+H-parseFloat(getComputedStyle(cur).paddingBottom),ks=[...cur.children],i=ks.findIndex((k,x)=>x>0&&k.getBoundingClientRect().bottom>lim+2);if(i<1)break;const nx=cur.cloneNode(false);ks.slice(i).forEach(k=>nx.appendChild(k));cur.after(nx);cur=nx}}}
 function paintStage(){const st=$('#stage');if(!st)return;const d=docOf(viewing.id);if(!d)return;const v=d.vers[viewing.n]||{};
   st.innerHTML=viewing.msg&&!viewing.kind?`<div class="noview muted">${esc(viewing.msg)}</div>`
-   :viewing.kind==='hwpx'?`<p class="vnote">화면 보기는 한글과 비슷하게 옮긴 모습입니다. 문서에 쓴 글꼴이 이 기기에 없으면 줄 바꿈이 달라지고, 머리말 · 쪽 번호 · 각주 · 수식은 나오지 않습니다 — 최종 모양은 [내려받기]로 한글에서 확인하세요.</p><div id="hz">${viewing.html}</div>`
+   :viewing.kind==='hwpx'?`<p class="vnote">화면 보기는 한글과 비슷하게 옮긴 모습입니다. 문서에 쓴 글꼴이 이 기기에 없으면 줄 바꿈이 달라지고, 머리말 · 쪽 번호 · 각주 · 수식은 나오지 않습니다 — 최종 모양은 [내려받기]로 한글에서 확인하세요.${viewing.np&&viewing.np.length?` <b style="color:var(--warn)">그림 ${viewing.np.length}개는 브라우저가 그리지 못하는 형식(${esc([...new Set(viewing.np)].map(x=>'.'+x).join(' · '))})이라 빈 칸으로 나옵니다.</b>`:''}</p><div id="hz">${viewing.html}</div>`
    :viewing.kind==='pdf'?`<iframe src="${viewing.url}" title="문서"></iframe><p class="row" style="margin:10px 0 0"><a class="btn sm" href="${viewing.url}" target="_blank" rel="noopener">새 창으로 크게 보기</a></p>`
    :viewing.kind==='img'?`<img class="pic" src="${viewing.url}" alt="">`
    :viewing.kind==='txt'?`${v.ext==='docx'?'<p class="vnote">docx 는 글만 보여 줍니다. 서식은 [내려받기]로 확인하세요.</p>':''}<pre>${viewing.html}</pre>`
