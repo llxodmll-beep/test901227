@@ -118,7 +118,7 @@ slides.append(dict(id="ask", layout="free", time="2분", bare=True, tr="fade", b
 # 고양 사례 — 어두운 장
 e = [S(128, 132, 72, 6, ACC, shape="rect", radius=0, anim="wipe"),
      T(220, 116, 900, 40, "사례 · 고양종합터미널 화재 (2014. 5. 26.)", fs=24, color=DK, weight=700, ls=0.12, anim="fade"),
-     T(128, 170, 1000, 150, "124명 중 " + sp("111명", "#8CE99A") + "이<br>경상이었습니다", fs=64, color="#FFFFFF", weight=700, lh=1.2, anim="rise", delay=0.2)]
+     T(128, 170, 1000, 150, '<span data-count="124">124</span>명 중 ' + sp('<span data-count="111">111</span>명', "#8CE99A") + "이<br>경상이었습니다", fs=64, color="#FFFFFF", weight=700, lh=1.2, anim="rise", delay=0.2)]
 for i, (k, v, c, tc) in enumerate([("사망", 9, BLK, "#FFFFFF"), ("중상", 4, RED, "#FFFFFF"), ("경상", 111, GRN, "#FFFFFF")]):
     x = 128 + i * 300
     e += [S(x, 360, 280, 220, c, "", radius=20, alpha=0.92, step=1, anim="pop", delay=i * 0.15),
@@ -171,8 +171,8 @@ dark_section("ch1", "01", "PART 1 · 체계", "누가 의료소를<br>지휘하�
              "[시간] 1분\n\"1부는 체계입니다. 의료소는 소방이 세우는 임시의료소에서, 보건소장이 맡는 현장응급의료소로 바뀝니다. 그 사이에 숫자가 끊기지 않게 하는 것이 지휘관의 일입니다.\"\n[그림] 임시 — tongje-q4-a(통제선 · 천막 · 소방 기동복 지휘관)", "1부 체계")
 
 crit = [("다중이용시설", "예측 수용인구 20명 이상<br>다중이용시설의 화재 · 붕괴 · 침수"),
-        ("사상자 10명+", "10명 이상 사상자가 이미 발생,<br>추가 사상자 위험이 현저히 높을 때"),
-        ("중증 5명+", "중증 5명 이상 발생 가능성이<br>현저히 높고 장기화 우려가 있을 때"),
+        ('사상자 <span data-count="10">10</span>명+', "10명 이상 사상자가 이미 발생,<br>추가 사상자 위험이 현저히 높을 때"),
+        ('중증 <span data-count="5">5</span>명+', "중증 5명 이상 발생 가능성이<br>현저히 높고 장기화 우려가 있을 때"),
         ("지휘관 판단", "위 기준을 충족하지 않아도<br>현장지휘관 판단으로 전파 가능")]
 e = []
 for i, (t, d) in enumerate(crit):
