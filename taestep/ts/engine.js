@@ -182,7 +182,8 @@ const TS = (() => {
         if (!OK_TAG[ch.tagName]) { if (/^(SCRIPT|STYLE|IFRAME|OBJECT|SVG|IMG|LINK|META|TITLE)$/i.test(ch.tagName)) { ch.remove(); return; } walk(ch); ch.replaceWith(...ch.childNodes); return; }
         const keep = {}; OK_CSS.forEach(k => { const v = ch.style && ch.style.getPropertyValue(k); if (v && !/url|expression/i.test(v)) keep[k] = v; });
         const fc = ch.tagName === 'FONT' && ch.getAttribute('color');
-        [...ch.attributes].forEach(a => ch.removeAttribute(a.name));
+        const dc = ch.tagName === 'SPAN' && ch.getAttribute('data-count'); /* 숫자 카운트 표시는 남긴다 */
+        [...ch.attributes].forEach(a => ch.removeAttribute(a.name)); if (dc && /^[\d,]+(\.\d+)?$/.test(dc)) ch.setAttribute('data-count', dc);
         Object.entries(keep).forEach(([k, v]) => ch.style.setProperty(k, v)); if (fc) ch.style.color = fc;
         walk(ch);
       });
@@ -359,7 +360,8 @@ const TS = (() => {
   }
   function countUp(root) {
     root.querySelectorAll('[data-count]').forEach(n => {
-      const raw = n.dataset.count; const dec = (raw.split('.')[1] || '').length; const comma = raw.includes(','); const to = parseFloat(raw.replace(/,/g, ''));
+      /* 끝 숫자는 화면에 적힌 숫자(편집기에서 숫자만 고친 경우에도 맞게) — 없으면 표시값 */
+      if (!n._raw) { const shown = n.textContent.trim(); n._raw = /^[\d,]+(\.\d+)?$/.test(shown) ? shown : n.dataset.count; } const raw = n._raw; const dec = (raw.split('.')[1] || '').length; const comma = raw.includes(','); const to = parseFloat(raw.replace(/,/g, ''));
       if (!isFinite(to) || n._done) return; n._done = true;
       const fmt = v => { const t = v.toFixed(dec); return comma ? t.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : t; };
       /* 요소의 등장 지연(--delay)만큼 기다렸다가 센다 — 늦게 나오는 숫자가 다 센 뒤에 보이지 않게. 빠르게 넘긴 단계는 바로 끝 숫자 */
