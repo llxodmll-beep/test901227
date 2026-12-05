@@ -365,10 +365,11 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 .ts-live .ts-slide.is-active .ts-el.done.em[data-emph="shake"] { animation: e-shake .6s ease-in-out 1; }
 .ts-live .ts-slide.is-active .ts-el.done.em[data-emph="glow"] { animation: e-glow 1s ease-in-out 2; }
 .ts-live .ts-slide.is-active .ts-el.done.em[data-emph="blink"] { animation: e-blink .5s ease-in-out 3; }
-.ts-live .ts-slide.is-active .ts-el.out { animation: x-fade .5s ease both; }
-.ts-live .ts-slide.is-active .ts-el.out[data-exit-anim="fall"] { animation: x-fall .6s ease-in both; }
-.ts-live .ts-slide.is-active .ts-el.out[data-exit-anim="zoom"] { animation: x-zoom .5s ease-in both; }
-.ts-live .ts-slide.is-active .ts-el.out[data-exit-anim="none"], .ts-live .ts-slide.is-active .ts-el.out.quick { animation: none; opacity: 0; }
+/* 사라짐은 등장 · 강조 효과보다 앞선다 (선택자 무게를 올림 — 강조가 걸린 요소도 제때 사라지게) */
+.ts-live .ts-slide.is-active .ts-el.ts-el.out[data-exit][data-exit-anim] { animation: x-fade .5s ease both; }
+.ts-live .ts-slide.is-active .ts-el.ts-el.out[data-exit][data-exit-anim="fall"] { animation: x-fall .6s ease-in both; }
+.ts-live .ts-slide.is-active .ts-el.ts-el.out[data-exit][data-exit-anim="zoom"] { animation: x-zoom .5s ease-in both; }
+.ts-live .ts-slide.is-active .ts-el.ts-el.out[data-exit][data-exit-anim="none"], .ts-live .ts-slide.is-active .ts-el.ts-el.out.quick[data-exit][data-exit-anim] { animation: none; opacity: 0; }
 .ts-live .ts-slide.is-active [data-step].on { animation: ts-pop .7s cubic-bezier(.2, .7, .2, 1) both; }
 .ts-live .ts-slide.is-active [data-step].on.quick { animation: none; opacity: 1; }
 .ts-live .ts-slide.is-active .ts-kicker i { transform-origin: 0 50%; animation: ts-grow .8s cubic-bezier(.2, .7, .2, 1) .35s both; }
