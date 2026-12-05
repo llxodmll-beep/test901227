@@ -78,6 +78,14 @@ const TS = (() => {
       if (t === 'ring') return `<i class="ts-fxl ts-fx-ring" style="${at}"><b></b><b></b><b></b></i>`;
       if (t === 'rain') return `<i class="ts-fxl ts-fx-rain" style="--a:${a};--s:${sp}"></i>`;
       if (t === 'sweep') return `<i class="ts-fxl ts-fx-sweep" style="--d:${d}s;--a:${a}"></i>`;
+      /* 밝은 장 고급 배경: dots(점 격자) · flow(흐르는 등고선) · orbit(천천히 도는 계측 고리) · dust(떠다니는 미세 입자) · shine(은은한 빛 띠) */
+      if (t === 'dots') return `<i class="ts-fxl ts-fx-dots" style="${at};--x:${x}%;--y:${y}%"></i>`;
+      if (t === 'flow') return `<i class="ts-fxl ts-fx-flow" style="top:${y}%;height:${r}%;--c:${c};--d:${d}s;--s:${sp};--a:${a}"><b></b><b></b></i>`;
+      if (t === 'orbit') return `<i class="ts-fxl ts-fx-orbit" style="${at}"><b></b><b></b><b></b></i>`;
+      if (t === 'dust') { const k = Math.round(n(f.n, 14, 1, 30)); let o = '';
+        for (let j = 0; j < k; j++) { const q = ((i + 2) * 7919 + j * 104729) % 1000 / 1000, q2 = ((i + 5) * 6151 + j * 15485863) % 1000 / 1000; o += `<b style="left:${Math.round(q * 100)}%;top:${Math.round(q2 * 100)}%;--d:${(-q2 * 20).toFixed(2)}s;--u:${(14 + q * 12).toFixed(1)}s;--w:${Math.round((q - .5) * 90)}px;--z:${(.6 + q2 * 1.1).toFixed(2)}"></b>`; }
+        return `<i class="ts-fxl ts-fx-dust" style="${at};height:${n(f.h, 100, 5, 120)}%">${o}</i>`; }
+      if (t === 'shine') return `<i class="ts-fxl ts-fx-shine" style="--c:${c};--d:${d}s;--s:${sp};--a:${a}"></i>`;
       return ''; }).join('');
   }
   function bgHtml(s, L, deck) {
