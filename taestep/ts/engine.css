@@ -360,7 +360,7 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 .ts-live .ts-slide.is-active .mo, .ts-live .ts-slide.is-active .mo.in, .ts-live .ts-slide.is-active .mo[data-step] { animation: none !important; opacity: 1 !important; }
 .ts-slide b { font-weight: 700; } .ts-slide mark { background: var(--accent); color: var(--accent-ink); padding: 0 .12em; border-radius: .12em; }
 .ts-live .ts-slide .ts-el.done { opacity: 1; }
-.ts-live .ts-slide.is-active .ts-el.done { animation: none; }
+.ts-live .ts-slide.is-active .ts-el.ts-el.done[data-anim] { animation: none; } /* 강조가 끝난 뒤 등장 효과가 처음부터 다시 돌지 않게 (선택자 무게를 등장 규칙보다 높게) */
 .ts-live .ts-slide.is-active .ts-el.done.em[data-emph="pulse"] { animation: e-pulse .7s ease-in-out 2; }
 .ts-live .ts-slide.is-active .ts-el.done.em[data-emph="shake"] { animation: e-shake .6s ease-in-out 1; }
 .ts-live .ts-slide.is-active .ts-el.done.em[data-emph="glow"] { animation: e-glow 1s ease-in-out 2; }
@@ -508,6 +508,12 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 @keyframes c-grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes c-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes c-pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
+/* 터지는 효과 (폭죽): burst = 가운데서 바깥으로 날아가며 사라지는 불꽃(--r 방향 · --d 거리) · ring = 퍼지며 사라지는 빛 고리 · 둘 다 --cd 뒤에 시작 */
+.ts-live .ts-slide.is-active .ts-el:not([data-step]) .dpv-box [data-ca="burst"], .ts-live .ts-slide.is-active .ts-el[data-step].on .dpv-box [data-ca="burst"] { animation-name: c-burst; animation-duration: 1.2s; animation-timing-function: cubic-bezier(.12, .75, .3, 1); }
+.ts-live .ts-slide.is-active .ts-el:not([data-step]) .dpv-box [data-ca="ring"], .ts-live .ts-slide.is-active .ts-el[data-step].on .dpv-box [data-ca="ring"] { animation-name: c-ring; animation-duration: 1s; animation-timing-function: cubic-bezier(.1, .7, .3, 1); }
+@keyframes c-burst { 0% { opacity: 0; transform: rotate(var(--r, 0deg)) translateX(0) scale(.4); } 12% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; transform: rotate(var(--r, 0deg)) translateX(var(--d, 160px)) scale(1); } }
+@keyframes c-ring { 0% { opacity: 0; transform: scale(.15); } 15% { opacity: 1; } 100% { opacity: 0; transform: scale(1); } }
+.ts-slide .dpv-box [data-ca="burst"], .ts-slide .dpv-box [data-ca="ring"] { opacity: 0; }
 .ts-live .ts-slide.is-active .dpv-box [data-step].on { animation: a-fade .5s ease both; }
 
 /* 금속 질감 글자(text 의 metal) · 사진 위를 지나가는 빛(image 의 shine) — 발표 화면에서만 움직인다 */
