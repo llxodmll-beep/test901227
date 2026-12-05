@@ -520,8 +520,13 @@
         if (r.patch) { /* 장 바꿔 끼우기: 파일에 든 장만 같은 id 의 장과 바꾼다 (나머지 장은 그대로) */
           const P = r.patch; if (P.title && P.title !== deck.title && !confirm(`이 파일은 「${P.title}」 교안의 장입니다.\n지금 교안(「${deck.title || ''}」)에 넣을까요?`)) return;
           const hit = [], miss = []; await TSStore.keepPut(deck, '장 바꿔 끼우기 전 모습');
-          d.slides.forEach(ns => { const k = deck.slides.findIndex(x => x.id === ns.id); if (k < 0) { miss.push(ns.id); return; } deck.slides[k] = ns; hit.push(k + 1); });
+          d.slides.forEach(ns => { const after = ns._after; delete ns._after; const k = deck.slides.findIndex(x => x.id === ns.id);
+            if (k >= 0) { deck.slides[k] = ns; hit.push(k + 1); return; }
+            const a = after ? deck.slides.findIndex(x => x.id === after) : -1; if (a < 0) { miss.push(ns.id); return; } /* 새 장: 정해 둔 장 바로 뒤에 끼운다 */
+            deck.slides.splice(a + 1, 0, ns); hit.push(a + 2); });
           if (!hit.length) { toast('바꿀 장을 찾지 못했습니다 (장 id 가 다릅니다)', true); return; }
+          if (P.renumber) { const N = deck.slides.length; /* 쪽 번호 글(id fp: 「n / N」) · 진행 막대(id fb)를 장 수에 맞춘다 */
+            deck.slides.forEach((s, k) => (s.els || []).forEach(e => { if (e.id === 'fp' && /^\s*\d+\s*\/\s*\d+\s*$/.test(String(e.html || '').replace(/<[^>]*>/g, ''))) e.html = `${k + 1} / ${N}`; if (e.id === 'fb' && +P.renumber > 0) e.w = Math.round(+P.renumber * (k + 1) / N); })); }
           TSEdit.select([]); changed(true); snapshot(); panel();
           toast(`${hit.join(' · ')}장을 바꿨습니다${miss.length ? ` (못 찾은 장 ${miss.length}개)` : ''}. 확인한 뒤 [저장] 을 눌러 주세요. 직전 모습은 보관함에 30일 남고 [되돌리기] 로도 돌아갑니다`, false, 10000); return; }
         if (h && h.id && h.id !== id && !confirm(`이 파일은 다른 교안(「${h.id}」)을 맡겼던 수정본입니다.\n그래도 지금 교안의 내용을 이 파일로 바꿀까요?`)) return;
