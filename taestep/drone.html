@@ -298,6 +298,23 @@ details.rq>summary:hover,details.rg>summary:hover{background:rgba(95,212,255,.06
 .basis{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}blockquote.law,.lawtxt{margin:0;padding:12px 14px;border-left:3px solid var(--cy);background:rgba(95,212,255,.06);border-radius:0 8px 8px 0;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font:400 13.5px/1.75 var(--sans)}
 .lawtxt{margin:0 14px 14px;border-left-color:rgba(150,190,255,.4);background:rgba(1,4,39,.5);tab-size:2}.rnote{margin:10px 0 0;font-size:13px;color:#C9D8F5;line-height:1.6}.rnote b{color:var(--warn);margin-right:6px}.rnote.qa b{color:#FFC79A}
 .qamini{margin-top:10px;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,138,61,.35);background:rgba(255,138,61,.07)}.qamini p{margin:4px 0 6px;white-space:pre-wrap;line-height:1.6}
+details.rq.site{background:linear-gradient(180deg,rgba(19,30,85,.55),rgba(10,19,64,.55));border-radius:14px}details.rq.site+details.rq.site{margin-top:0}
+details.rq.site>summary{padding:16px 18px;align-items:center}.sk{flex:none;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--cy);border:1px solid rgba(95,212,255,.4);border-radius:6px;padding:2px 8px}
+.site .rt{display:flex;flex-direction:column;gap:2px}.sn{font-size:18px;color:#fff}.sl{font-size:13.5px}.scnt{font-size:12.5px;color:var(--muted)}.scnt b{font-family:var(--mono)}
+.meter{display:flex;gap:3px;margin:8px 0 4px;max-width:520px}.meter i{flex:1;height:6px;border-radius:3px;background:rgba(150,190,255,.16);position:relative}.meter i.ok{background:var(--ok)}.meter i.warn{background:var(--warn)}.meter i.bad{background:var(--bad)}.meter i.info{background:#5B8FD9}.meter i.qa::after{content:'';position:absolute;left:50%;top:-5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--or)}
+.sbody{padding:2px 18px 18px}.sbody h5{margin:16px 0 8px;font-size:12px;letter-spacing:.06em;color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:rgba(150,190,255,.16);border:1px solid rgba(150,190,255,.16);border-radius:10px;overflow:hidden}.facts>div{background:#0A1340;padding:9px 12px;min-width:0}.facts small{display:block;font-size:12px;font-weight:700;color:var(--muted)}.facts b{font-size:14px;word-break:break-all}.facts em,.need{font-style:normal;color:var(--warn)}
+table.schk{width:100%;border-collapse:collapse}table.schk th{font-size:12px;color:var(--muted);text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}table.schk td{padding:9px 10px;border-bottom:1px solid rgba(36,49,108,.6);vertical-align:top}table.schk td:nth-child(1){width:66px}table.schk td:nth-child(3){width:128px}table.schk td:nth-child(4){width:36%}
+table.schk textarea{width:100%;min-height:44px}table.schk select{width:100%}.st-t{line-height:1.5}.rid.link{border:1px solid rgba(95,212,255,.4);border-radius:6px;padding:1px 6px;background:none;cursor:pointer;white-space:nowrap;font-size:12.5px}.rid.link:hover{background:rgba(95,212,255,.14)}
+select.sst.t-none{color:var(--muted)}select.sst.t-info{color:#8FC7FF;border-color:#3E6FB0}
+.fit{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}.fit input{width:84px}.fitout{flex-basis:100%}.t-ok{color:var(--ok)}.t-bad{color:var(--bad)}.t-warn{color:var(--warn)}
+.schk .qamini{font-size:13px;margin-top:6px;padding:6px 10px}details.sqa>summary{cursor:pointer;display:flex;gap:10px;align-items:center;list-style:none}details.sqa>summary::before{content:'▸';color:var(--or)}details.sqa[open]>summary::before{content:'▾'}details.sqa>summary span{font-size:12px}.rnote.dupw{border-left:3px solid var(--warn);padding-left:10px;color:var(--warn)}details.sinfo{margin-top:14px}details.sinfo .form{padding:4px 14px 6px}details.sinfo .row{padding:0 14px 10px}
+.ssum>div span{font-size:12.5px;color:var(--muted);font-weight:700}.ssum>div b{font-size:19px}.ssum>div small{font-size:12px;color:var(--muted)}
+.lockhint{font-size:12.5px;border:1px solid var(--line-strong);border-radius:999px;padding:1px 9px;margin-left:4px;white-space:nowrap}
+table.scmp{width:100%;border-collapse:collapse}table.scmp th,table.scmp td{padding:9px 12px;border-bottom:1px solid rgba(36,49,108,.6);text-align:left;vertical-align:top}table.scmp thead th{font-size:14px;color:#fff;min-width:170px}table.scmp thead small{display:block;font-size:11.5px;color:var(--cy);font-weight:600}table.scmp tbody th{font-weight:500;font-size:13.5px;min-width:220px}.cev{font-size:12.5px;color:var(--muted);white-space:pre-wrap;margin-top:3px}
+details.qgrp .tbl-foot{display:none}details.qgrp .sbody{padding-top:8px}
+@media (max-width:860px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}details.rq.site>summary{padding:14px}.sbody{padding:2px 12px 14px}
+ table.schk thead{display:none}table.schk,table.schk tbody,table.schk tr,table.schk td{display:block;width:auto!important}table.schk tr{padding:10px 0;border-bottom:1px solid rgba(36,49,108,.8)}table.schk td{border:0;padding:3px 0}}
 .rqcol.mine{padding:2px 14px 12px;border-radius:10px;background:rgba(150,190,255,.05);border:1px dashed rgba(150,190,255,.22);align-self:start}
 .gist{padding:12px 14px;border-radius:10px;background:rgba(255,138,61,.08);border:1px solid rgba(255,138,61,.3)}.gist>div{margin-top:4px;white-space:pre-wrap;line-height:1.7}.qameta{grid-template-columns:auto minmax(0,1fr)}.regmeta{margin:-6px 0 0;font-size:13px}.regmeta a{color:#CFE6FF}
 .notes{margin:0;padding-left:20px;line-height:1.8}.stdsrc{font-size:12px;line-height:1.7}mark{background:#FFD66B;color:#1B0E02;border-radius:2px;padding:0 1px}
@@ -371,7 +388,7 @@ const APP={
     C('classroom','강의실 활용안','a'),C('indoor','실내 실습장 활용안','a'),C('outdoor','실외 비행장 활용안','a'),
     C('size','연속 공간 실측 규격','t',{ph:'예: 80m×35m'}),C('area','면적(㎡)','n'),C('lease','임차 조건','a'),C('budget','소요 예산(천원)','n'),
     C('traffic','차량 동선','a'),C('safetyCtl','안전통제','a'),C('airspace','공역·비행 승인','s',{opts:ST.AIR}),C('source','출처(URL·문서)','t'),stc(ST.REVIEW),C('note','검토 의견','a')]},
-  quotes:{l:'기자재 견적',cols:[C('item','품목','t',{req:1}),C('spec','규격','t'),C('vendor','업체','t'),C('qty','수량','n'),C('unit','단가(천원)','n'),C('total','금액(천원)','calc',{fn:r=>num(r.qty)*num(r.unit)}),stc(ST.REVIEW),C('note','비고','a')]},
+  quotes:{l:'기자재 견적',cols:[C('req','묶을 요건','s',{opts:['E1','E2','E3','E4','E5','E6','F7·F8','F9','기타']}),C('item','품목','t',{req:1}),C('spec','규격','t'),C('vendor','업체','t'),C('qty','수량','n'),C('unit','단가(천원)','n'),C('total','금액(천원)','calc',{fn:r=>num(r.qty)*num(r.unit)}),stc(ST.REVIEW),C('note','비고','a')]},
   qa:{l:'질의회신',cols:[C('org','회신 기관','t',{req:1}),C('dept','부서','t'),C('asked','질의일','d'),C('replied','회신일','d'),C('no','신청번호','t'),C('recv','처리기관 접수번호','t'),C('officer','담당자 · 연락처','t'),C('kind','회신 성격','s',{opts:['확정 답변','조건부 답변','다른 기관 안내','답변 없음']}),C('title','제목','t',{req:1}),C('gist','핵심 요지','a'),C('question','질의 원문','a'),C('answer','회신 원문','a'),C('links','관련 요건(쉼표로, 예: F5,E1)','t'),C('note','메모','a')]},
   tf:{l:'TF 보드',cols:[C('stream','분야','s',{opts:STREAMS,req:1}),C('title','항목','t',{req:1}),C('owner','담당자','t',{req:1}),C('done','완료사항','a'),C('delay','지연요인','a'),C('issue','해결 과제','a'),C('next','다음 조치','a'),C('due','기한','d',{due:1}),stc(ST.TASK)]},
 };
@@ -430,7 +447,7 @@ const store={courses:{},app:{}};
 let ready=false,onlyOpen=false,EDIT=false,baseRev='',base={},lockedSecret=null;
 const dirty=new Set();
 const LS='drone-hub-v1',LSD='drone:draft',LSS='drone:saved',DATA='drone/data.json',SECRET=['trainees','assistants','checklist'], // 관리자만 보는 기수 자료 (암호화)
-  SECAPP=['standards','qa'],CRITURL='drone/criteria.json'; // 지정 기준의 우리 학교 상태 · 질의회신도 암호화해서 저장한다(TF 와 같은 방식). 요건 · 조문 원문은 공개 파일(criteria.json)
+  SECAPP=['standards','qa','sites','quotes'],CRITURL='drone/criteria.json'; // 지정 기준의 우리 학교 상태 · 질의회신도 암호화해서 저장한다(TF 와 같은 방식). 요건 · 조문 원문은 공개 파일(criteria.json)
 const lsget=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}};
 const lsset=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const nOf=(c,k)=>Array.isArray(c[k])?c[k].length:num(c[k+'_n']);
@@ -1008,16 +1025,97 @@ let dragT=0;
 addEventListener('dragover',e=>{if(!dragHasFiles(e))return;e.preventDefault();e.dataTransfer.dropEffect='copy';document.body.classList.add('qa-drag');
   const c=e.target.closest&&e.target.closest('section.qa');document.querySelectorAll('section.qa.drop').forEach(x=>x!==c&&x.classList.remove('drop'));if(c)c.classList.add('drop');clearTimeout(dragT);dragT=setTimeout(()=>{document.body.classList.remove('qa-drag');document.querySelectorAll('section.qa.drop').forEach(x=>x.classList.remove('drop'))},180)});
 addEventListener('drop',async e=>{if(!dragHasFiles(e))return;e.preventDefault();document.body.classList.remove('qa-drag');const c=e.target.closest&&e.target.closest('section.qa');const fs=[...e.dataTransfer.files];if(fs.length)await qaAttach(fs,c?c.id.replace(/^qa-/,''):'')});
-function sitesView(){
-  const S=appList('sites'),Q=appList('quotes'),cols=APP.sites.cols.filter(c=>c.k!=='name');
-  const sum=Q.reduce((s,r)=>s+num(r.qty)*num(r.unit),0),bud=S.reduce((s,r)=>s+num(r.budget),0);
-  const shown=S.filter(r=>!onlyOpen||check(r,APP.sites.cols).open);
-  return `<div class="pagehead"><div><h2>시설·부지·견적</h2><p>본교·제2캠퍼스 활용안과 후보 부지를 같은 기준으로 비교합니다.</p></div>
-   <div class="row"><span class="pill none">부지 예산 합계 <span class="mono">${bud.toLocaleString('ko-KR')}</span>천원</span><span class="pill none">견적 합계 <span class="mono">${sum.toLocaleString('ko-KR')}</span>천원</span></div></div>
-  <section class="card"><h3>비교표</h3>${shown.length?`<div class="tbl-wrap"><table><thead><tr><th></th>${shown.map(r=>`<th>${esc(r.name||'(명칭 없음)')}</th>`).join('')}</tr></thead><tbody>${cols.map(c=>`<tr><th>${esc(c.l)}</th>${shown.map(r=>`<td style="padding:8px;white-space:pre-wrap;min-width:180px">${c.st||c.k==='airspace'?pill(r[c.k]):c.t==='n'&&!isEmpty(r[c.k])?`<span class="mono">${num(r[c.k]).toLocaleString('ko-KR')}</span>`:c.k==='source'&&/^https:\/\/\S+$/.test(r.source||'')?`<a href="${esc(r.source)}" target="_blank" rel="noopener noreferrer">출처 열기</a>`:esc(r[c.k])||'<span class="muted">확인 필요</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<p class="muted">비교할 시설·부지가 없습니다.</p>'}</section>
-  <section class="card"><h3>시설·부지 입력</h3>${table('a:sites')}</section>
-  <section class="card"><h3>기자재 견적</h3>${table('a:quotes')}</section>`;
+/* ---------- 시설 · 부지 · 견적: 후보지마다 지정 요건 점검표(지정 기준과 같은 요건 번호) ----------
+   후보지 줄(r)에 r.chk = { F3:{st,ev}, … }, r.w · r.d(실측 m)를 더한다. 예전 칸(활용안 · 임차 · 예산 · 검토 의견)은 그대로 둔다. 암호화해서 저장한다(SECAPP). */
+const SREQ=[['F3','실기교육장 80m × 35m 이상','연속 공간 실측값'],['F4','토지의 적법한 사용 권한(소유 · 임대)','소유 · 임대 근거'],['F5','비행승인을 받는 데 문제가 없을 것','공역 · 승인 신청과 회신 기록'],['F6','장애물 · 불법 건축물 없음, 노면 평탄 · 배수 양호',''],['F7','외곽 안전펜스(높이 1.5m / 2.5m / 6.5m 이상)',''],['F8','조종자 안전펜스(높이 1.3m · 폭 2m 이상)',''],['F9','부대시설 — 풍향 · 풍속 감지, 출입구 안내, 위생시설',''],['F10','비상 의료 대비 — 인접 의료기관 · 비상 의료 물품',''],['F11','학과교육장 · 사무실과 실기교육장의 거리',''],['F1','강의실 · 사무실 · 학과교육 부대시설 (F1 · F2)','강의실 · 사무실 규모와 부대시설']];
+const SST=['충족','보완','불가','확인 필요'],STONE={'충족':'ok','보완':'warn','불가':'bad','확인 필요':'info'};
+const QREQ=[['E1','1종 훈련용 무인멀티콥터 1대 이상'],['E2','2종 훈련용 무인멀티콥터 1대 이상'],['E3','3종 훈련용 무인멀티콥터 1대 이상'],['E4','모의비행훈련장치 1대 이상'],['E5','전자출결 단말기 · 시스템'],['E6','교재'],['F7·F8','안전펜스(외곽 · 조종자)'],['F9','풍향 · 풍속계 등 부대시설'],['기타','요건에 묶이지 않은 품목']];
+const siteUi={tab:'cand',open:new Set(),q:new Set(),init:false};
+const spill=v=>`<span class="pill ${STONE[v]||'none'}">${esc(v||'입력 필요')}</span>`;
+const sChk=(r,id)=>(r.chk&&r.chk[id])||{};
+const sCnt=r=>{const c={'충족':0,'보완':0,'불가':0,'확인 필요':0,'':0};for(const q of SREQ)c[sChk(r,q[0]).st||'']++;return c};
+const won=n=>num(n).toLocaleString('ko-KR');
+const qSum=L=>L.reduce((a,r)=>a+num(r.qty)*num(r.unit),0),qGrp=g=>appList('quotes').filter(r=>(r.req||'기타')===g);
+function sFit(r){ // 실측 규격 → 80m × 35m 충족 여부, 겹치지 않게 몇 면이 나오는지
+  const w=num(r.w),d=num(r.d);if(!w||!d)return null;const L=Math.max(w,d),S=Math.min(w,d),ok=L>=80&&S>=35;
+  return{ok,n:ok?Math.max(Math.floor(L/80)*Math.floor(S/35),Math.floor(L/35)*Math.floor(S/80)):0,area:w*d,lack:[L<80?`긴 변 ${+(80-L).toFixed(1)}m 부족`:'',S<35?`짧은 변 ${+(35-S).toFixed(1)}m 부족`:''].filter(Boolean).join(' · ')};
 }
+const sFitHTML=r=>{const f=sFit(r);return !f?'<span class="muted">가로 · 세로를 넣으면 충족 여부와 면 수를 계산합니다</span>':f.ok?`<b class="t-ok">80m × 35m 충족</b> · 겹치지 않게 <b class="mono">${f.n}</b>면 · <span class="mono">${won(f.area)}</span>㎡`:`<b class="t-bad">80m × 35m 미달</b> · ${f.lack} · <span class="mono">${won(f.area)}</span>㎡`};
+// 질의회신은 요건 번호로 잇는다(모든 후보지에 보인다). 회신 글에 이름이 나오는 후보지는 함께 적어 준다
+const sWords=r=>[r.name,r.kind==='후보 부지'?'':r.kind].map(x=>String(x||'').trim()).filter(x=>x.length>1);
+const sQa=(r,id)=>!EDIT?[]:qaOf(id).concat(id==='F1'?qaOf('F2'):[]).filter((a,i,A)=>A.indexOf(a)===i);
+const sQaWho=a=>{const t=[a.title,a.gist,a.question,a.answer,a.note].join(' ');return appList('sites').filter(x=>sWords(x).some(w=>t.includes(w))).map(x=>x.name||x.kind)};
+const sDup=r=>{const n=x=>String(x||'').replace(/\s/g,''),o=appList('sites').find(x=>x!==r&&((n(r.name)&&n(x.name)===n(r.name))||(n(r.location)&&n(x.location)===n(r.location))));return o?`「${o.name||'(명칭 없음)'}」와 ${n(o.name)===n(r.name)?'이름':'위치'}이 겹칩니다. 같은 곳이면 하나로 합치세요.`:''};
+function siteCard(r){
+  const i=appList('sites').indexOf(r),c=sCnt(r),a=`data-site="${r.id}"${EDIT?'':' disabled'}`,dup=sDup(r),qn=SREQ.reduce((n,q)=>n+sQa(r,q[0]).length,0);
+  const fc=k=>APP.sites.cols.find(x=>x.k===k),fld=(k,wide)=>`<label class="${wide?'wide':''}">${esc(fc(k).l)}${fc(k).req?'<span class="req">*</span>':''}${cell(r,fc(k),`data-i="${i}" data-k="${k}"`)}</label>`;
+  const row=q=>{const [id,t,ph]=q,x=sChk(r,id),qa=sQa(r,id);
+    return `<tr><td><button class="rid mono link" data-act="sitereq" data-id="${id}" title="지정 기준에서 이 요건의 근거 조문 보기">${id==='F1'?'F1·F2':id}</button></td>
+    <td><div class="st-t">${esc(t)}</div>${id==='F3'?`<div class="fit"><input type="number" min="0" step="0.1" class="mono" ${a} data-sf="w" value="${esc(r.w??'')}" aria-label="가로(m)" placeholder="가로"> m × <input type="number" min="0" step="0.1" class="mono" ${a} data-sf="d" value="${esc(r.d??'')}" aria-label="세로(m)" placeholder="세로"> m <span class="fitout" data-fit="${r.id}">${sFitHTML(r)}</span></div>`:''}
+     ${qa.map(q=>`<details class="qamini sqa"><summary><b>${esc(q.org||'')} 회신${q.replied?' · '+esc(q.replied):''}</b><span class="muted">요지 보기</span></summary><p>${esc(q.gist||q.title||'')}</p>${sQaWho(q).length?`<small class="muted">회신에 나오는 후보지: ${esc(sQaWho(q).join(' · '))}</small> `:''}<button class="link" data-act="siteqa" data-id="${q.id}">회신 원문 보기</button></details>`).join('')}</td>
+    <td><select ${a} data-rk="${id}" data-sf="st" aria-label="${id} 판정" class="st sst t-${STONE[x.st]||'none'}"><option value="">입력 필요</option>${SST.map(o=>`<option${o===x.st?' selected':''}>${o}</option>`).join('')}</select></td>
+    <td><textarea rows="2" ${a} data-rk="${id}" data-sf="ev" aria-label="${id} 근거" placeholder="${esc(ph||'근거 · 메모 · 증빙')}">${esc(x.ev||'')}</textarea></td></tr>`};
+  const fit=sFit(r);
+  return `<details class="rq site${c['충족']===SREQ.length?' ok':''}" data-site-card="${r.id}"${siteUi.open.has(r.id)?' open':''}><summary><span class="sk mono">${esc(r.kind||'구분 없음')}</span><span class="rt"><b class="sn">${esc(r.name||'(명칭 없음)')}</b><span class="muted sl">${esc(r.location||'위치 입력 필요')}</span>
+    <span class="meter" aria-hidden="true">${SREQ.map(q=>`<i class="${STONE[sChk(r,q[0]).st]||''}${sQa(r,q[0]).length?' qa':''}" title="${q[0]}"></i>`).join('')}</span>
+    <span class="scnt">충족 <b class="t-ok">${c['충족']}</b> · 보완 <b class="t-warn">${c['보완']}</b> · 불가 <b class="t-bad">${c['불가']}</b> · 확인 필요 <b>${c['확인 필요']}</b> · 입력 필요 <b>${c['']}</b>${qn?` · 질의회신 ${qn}`:''}</span></span>
+    <span class="rb">${pill(r.status)}</span></summary>
+   <div class="sbody">${dup?`<p class="rnote dupw"><b>겹침</b> ${esc(dup)}</p>`:''}
+    <div class="facts"><div><small>연속 공간 실측</small><b>${fit?`${+num(r.w)}m × ${+num(r.d)}m`:esc(r.size||'')||'<em>입력 필요</em>'}</b></div><div><small>면적</small><b>${!isEmpty(r.area)?won(r.area)+'㎡':fit?won(fit.area)+'㎡':'<em>입력 필요</em>'}</b></div><div><small>임차 조건</small><b>${esc(String(r.lease||'').split('\n')[0])||'<em>입력 필요</em>'}</b></div><div><small>소요 예산</small><b>${!isEmpty(r.budget)?won(r.budget)+'천원':'<em>입력 필요</em>'}</b></div><div><small>공역 · 비행승인</small><b>${esc(r.airspace||'')||'<em>입력 필요</em>'}</b></div></div>
+    <h5>지정 요건 점검표</h5><div class="tbl-wrap"><table class="schk"><thead><tr><th>요건</th><th>지정 요건</th><th>판정</th><th>근거 (실측값 · 메모 · 증빙)</th></tr></thead><tbody>${SREQ.map(row).join('')}</tbody></table></div>
+    <details class="rg sinfo" data-sinfo="${r.id}"${siteUi.open.has('i'+r.id)?' open':''}><summary>기본 정보 · 활용안 · 임차 · 예산 · 검토 의견</summary><div class="form" data-path="a:sites">${['kind','name','location','status','classroom','indoor','outdoor','size','area','lease','budget','traffic','safetyCtl','airspace','source'].map(k=>fld(k,fc(k).t==='a')).join('')}${fld('note',1)}</div>
+     <p class="row" data-admin><button class="x" data-act="del" data-path="a:sites" data-i="${i}">이 후보지 삭제</button></p></details>
+    ${r.note?`<p class="rnote"><b>검토 의견</b> ${esc(r.note)}</p>`:''}</div></details>`;
+}
+function siteSum(){
+  const S=appList('sites'),Q=appList('quotes'),tot=S.length*SREQ.length,done=S.reduce((n,r)=>n+SREQ.length-sCnt(r)[''],0);
+  const top=Math.max(0,...S.map(r=>sCnt(r)['충족'])),best=top?S.filter(r=>sCnt(r)['충족']===top).map(r=>r.name||'(명칭 없음)'):[];
+  const judged=SREQ.filter(q=>S.length&&S.every(r=>sChk(r,q[0]).st)),blocked=judged.filter(q=>S.every(r=>sChk(r,q[0]).st==='불가'));
+  const need='<b class="need">입력 필요</b>';
+  return `<section class="card"><h3>한눈에 보기 <small>후보지 ${S.length}곳 × 요건 ${SREQ.length}줄 · 입력된 값으로만 계산</small></h3><div class="stdsum ssum">
+   <div><span>요건을 가장 많이 충족하는 후보</span>${best.length?`<b>${esc(best.join(' · '))}</b><small>충족 ${top} / ${SREQ.length}</small>`:need+'<small>충족으로 판정한 요건이 아직 없습니다</small>'}</div>
+   <div><span>모든 후보에 공통으로 막힌 요건</span>${!S.length||!judged.length?need+'<small>모든 후보에 판정이 들어간 요건이 없습니다</small>':blocked.length?`<b class="t-bad">${blocked.map(q=>q[0]==='F1'?'F1·F2':q[0]).join(' · ')}</b><small>모든 후보가 ‘불가’</small>`:`<b>없음</b><small>판정이 다 들어간 요건 ${judged.length}줄 기준</small>`}</div>
+   <div><span>점검 진행</span><b class="mono">${done} / ${tot}</b><small>판정을 넣은 줄 / 전체</small></div>
+   <div><span>예산 (천원)</span><b class="mono">${won(S.reduce((a,r)=>a+num(r.budget),0))} · ${won(qSum(Q))}</b><small>후보지 소요 예산 합 · 기자재 견적 합</small></div></div></section>`;
+}
+function siteCmp(){
+  const S=appList('sites');if(!S.length)return '<section class="card empty-state"><h3>비교할 후보지가 없습니다</h3></section>';
+  const tr=(h,f)=>`<tr><th>${h}</th>${S.map(r=>`<td>${f(r)}</td>`).join('')}</tr>`,e='<span class="muted">입력 필요</span>';
+  return `<section class="card"><h3>비교표 <small>요건별 판정 · 규모 · 예산 · 남은 과제</small></h3><div class="tbl-wrap"><table class="scmp"><thead><tr><th></th>${S.map(r=>`<th>${esc(r.name||'(명칭 없음)')}<small>${esc(r.kind||'')}</small></th>`).join('')}</tr></thead><tbody>
+   ${SREQ.map(q=>tr(`<button class="rid mono link" data-act="sitereq" data-id="${q[0]}">${q[0]==='F1'?'F1·F2':q[0]}</button> ${esc(q[1])}`,r=>{const x=sChk(r,q[0]),n=sQa(r,q[0]).length;return spill(x.st)+(n?` <span class="pill info">회신 ${n}</span>`:'')+(x.ev?`<div class="cev">${esc(x.ev)}</div>`:'')})).join('')}
+   ${tr('연속 공간 실측',r=>{const f=sFit(r);return f?`<span class="mono">${+num(r.w)}m × ${+num(r.d)}m</span><div class="cev">${f.ok?`충족 · ${f.n}면`:'미달 · '+f.lack}</div>`:esc(r.size||'')||e})}
+   ${tr('면적',r=>!isEmpty(r.area)?`<span class="mono">${won(r.area)}</span>㎡`:sFit(r)?`<span class="mono">${won(sFit(r).area)}</span>㎡`:e)}
+   ${tr('소요 예산',r=>!isEmpty(r.budget)?`<span class="mono">${won(r.budget)}</span>천원`:e)}
+   ${tr('임차 조건',r=>esc(r.lease||'')||e)}${tr('공역 · 비행승인',r=>r.airspace?pill(r.airspace):e)}${tr('검토 상태',r=>pill(r.status))}
+   ${tr('남은 과제',r=>`<b class="mono">${SREQ.length-sCnt(r)['충족']}</b> <span class="muted">/ ${SREQ.length} (충족이 아닌 줄)</span>`)}</tbody></table></div></section>`;
+}
+function siteQuotes(){
+  const Q=appList('quotes'),S=appList('sites'),none=QREQ.slice(0,-1).filter(g=>!qGrp(g[0]).length).length;
+  return `<section class="card"><h3>기자재 견적 <small>지정 기준의 장비 · 시설 요건에 묶어 봅니다 · 금액은 넣은 값만 씁니다</small></h3>
+   <p class="row"><span class="pill none">전체 합계 <span class="mono">${won(qSum(Q))}</span>천원</span><span class="pill none">견적 ${Q.length}건</span>${none?`<span class="pill warn">견적 없는 요건 ${none}</span>`:'<span class="pill ok">모든 요건에 견적 있음</span>'}${S.length?`<span class="pill none">후보지 시설 예산 ${S.map(r=>`${esc(r.name||'?')} <span class="mono">${isEmpty(r.budget)?'입력 필요':won(r.budget)}</span>`).join(' · ')}</span>`:''}</p>
+   ${QREQ.map(([g,t])=>{const L=qGrp(g),rid=g.split('·')[0];return `<details class="rq qgrp${L.length?' ok':''}" data-qg="${g}"${siteUi.q.has(g)?' open':''}><summary>${g==='기타'?'<span class="rid mono">기타</span>':`<span class="rid mono">${g}</span>`}<span class="rt">${esc(t)}</span><span class="rb">${L.length?`<span class="pill ok">견적 ${L.length}건</span>`:g==='기타'?'<span class="pill none">0건</span>':'<span class="pill warn">견적 없음</span>'}<span class="pill none mono">${L.length?won(qSum(L))+'천원':'—'}</span></span></summary>
+    <div class="sbody">${table('a:quotes',{filter:r=>(r.req||'기타')===g})}<p class="row"><button class="btn sm" data-act="qadd" data-id="${g}" data-admin>+ ${g==='기타'?'품목':g+' 견적'} 추가</button>${g==='기타'?'':`<button class="link" data-act="sitereq" data-id="${rid}">${rid} 요건 근거 보기</button>`}</p></div></details>`}).join('')}</section>`;
+}
+function sitesView(){
+  const head=`<div class="pagehead"><div><h2>시설 · 부지 · 견적</h2><p>후보지마다 지정 요건을 충족하는지 같은 기준으로 판단합니다. <span class="lockhint">내부 자료 · 암호화해서 저장</span></p></div></div>`;
+  if((store.app.sites&&store.app.sites.locked)||!EDIT&&store.app.sites&&!appList('sites').length&&num(store.app.sites.n))return head+`<section class="card"><p class="locknote">후보지 검토와 견적은 암호화되어 있어 관리자 열쇠가 있어야 볼 수 있습니다.</p></section>`;
+  const S=appList('sites'),Q=appList('quotes');
+  if(!siteUi.init){siteUi.init=true;if(S[0])siteUi.open.add(S[0].id)}
+  const tabs=[['cand','후보지',S.length],['cmp','비교표',''],['quote','기자재 견적',Q.length]];
+  const shown=S.filter(r=>!onlyOpen||sCnt(r)['충족']<SREQ.length||check(r,APP.sites.cols).open);
+  return head+siteSum()+`<div class="stdbar"><div class="tabs" role="tablist">${tabs.map(([k,l,c])=>`<button role="tab" data-act="sitetab" data-id="${k}" aria-selected="${siteUi.tab===k}">${l}${c===''?'':`<span class="n">${c}</span>`}</button>`).join('')}</div>${siteUi.tab==='cand'?`<button class="btn" data-act="siteadd" data-admin>+ 후보지 추가</button>`:''}</div>
+  ${siteUi.tab==='cmp'?siteCmp():siteUi.tab==='quote'?siteQuotes():(shown.map(siteCard).join('')||`<section class="card empty-state"><h3>${S.length?'모든 후보지가 요건을 충족으로 채웠습니다':'아직 후보지가 없습니다'}</h3><p class="muted">${S.length?'‘미완료·확인 필요만 보기’를 끄면 전체가 보입니다.':'[+ 후보지 추가]로 시작하세요.'}</p></section>`)}`;
+}
+// 점검표 입력: 판정 · 근거 · 실측 규격
+function onSite(e){
+  const el=e.target,id=el.dataset&&el.dataset.site;if(!id||!EDIT)return;const r=appList('sites').find(x=>x.id===id);if(!r)return;const f=el.dataset.sf;
+  if(f==='w'||f==='d'){const v=el.value===''?'':Math.max(0,Number(el.value)||0);if(r[f]!==v){r[f]=v;save('app','sites')}const o=document.querySelector(`[data-fit="${id}"]`);if(o)o.innerHTML=sFitHTML(r);return} // 다시 그리지 않는다(옆 칸으로 넘어갈 때 입력이 끊기지 않게)
+  const k=el.dataset.rk;if(!SREQ.some(q=>q[0]===k)||(f!=='st'&&f!=='ev'))return;
+  const x=(r.chk??={})[k]??={};if((x[f]||'')!==el.value){x[f]=el.value;save('app','sites')}
+  if(f==='st'){el.className='st sst t-'+(STONE[el.value]||'none');if(e.type==='change'){const y=scrollY;render();scrollTo(0,y);const n=document.querySelector(`select[data-site="${id}"][data-rk="${k}"]`);if(n)n.focus({preventScroll:true})}}
+}
+document.addEventListener('input',onSite);document.addEventListener('change',onSite);
+document.addEventListener('toggle',e=>{const d=e.target.dataset;if(!d)return;const k=d.siteCard||(d.sinfo&&'i'+d.sinfo);if(k)siteUi.open[e.target.open?'add':'delete'](k);if(d.qg)siteUi.q[e.target.open?'add':'delete'](d.qg)},true);
 function tfView(){
   const L=appList('tf'),cols=APP.tf.cols;
   const lanes=[...STREAMS,...(L.some(r=>!STREAMS.includes(r.stream))?['미분류']:[])];
@@ -1127,6 +1225,11 @@ document.addEventListener('click',async e=>{
     case 'go':if(d.tab)tab=d.tab;else if(d.route.startsWith('c-'))tab='overview';location.hash=d.route;if(('#'+d.route)===location.hash)render();break;
     case 'tab':tab=d.tab;render();break;
     case 'stdtab':stdUi.tab=d.id;stdUi.q='';render();break;
+    case 'sitetab':siteUi.tab=d.id;render();break;
+    case 'siteadd':{const r=newRow(APP.sites.cols,{kind:'후보 부지'});appList('sites').push(r);save('app','sites');siteUi.tab='cand';siteUi.open.add(r.id);siteUi.open.add('i'+r.id);render();setTimeout(()=>{const x=document.querySelector(`[data-site-card="${r.id}"]`);if(x){x.scrollIntoView({block:'start',behavior:'smooth'});const n=x.querySelector('[data-k="name"]');if(n)n.focus({preventScroll:true})}},60);break}
+    case 'qadd':{appList('quotes').push(newRow(APP.quotes.cols,{req:d.id}));save('app','quotes');siteUi.q.add(d.id);render();break}
+    case 'sitereq':case 'siteqa':{const req=d.act==='sitereq';stdUi.tab=req?'req':'qa';stdUi.q='';stdUi.cat='';stdUi[req?'open':'qa'].add(d.id);location.hash='standards';
+      setTimeout(()=>{const x=req?document.querySelector('[data-rq="'+d.id+'"]'):document.getElementById('qa-'+d.id);if(x){if(req)x.open=true;x.scrollIntoView({block:req?'center':'start',behavior:'smooth'})}},120);break}
     case 'stdcat':stdUi.cat=d.id;stdUi.tab='req';stdUi.q='';render();break;
     case 'stdreg':stdUi.tab='reg';stdUi.q='';stdUi.reg.add(d.id);render();setTimeout(()=>{const x=document.getElementById('rg-'+d.id);if(x){x.open=true;x.scrollIntoView({block:'start',behavior:'smooth'})}},60);break;
     case 'stdqa':stdUi.tab='qa';stdUi.q='';stdUi.qa.add(d.id);render();setTimeout(()=>{const x=document.getElementById('qa-'+d.id);if(x)x.scrollIntoView({block:'start',behavior:'smooth'})},60);break;
