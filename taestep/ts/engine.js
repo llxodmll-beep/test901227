@@ -362,9 +362,12 @@ const TS = (() => {
       const raw = n.dataset.count; const dec = (raw.split('.')[1] || '').length; const comma = raw.includes(','); const to = parseFloat(raw.replace(/,/g, ''));
       if (!isFinite(to) || n._done) return; n._done = true;
       const fmt = v => { const t = v.toFixed(dec); return comma ? t.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : t; };
-      const t0 = performance.now(), dur = 1100;
-      const tick = t => { const p = Math.min(1, (t - t0) / dur); n.textContent = fmt(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); else n.textContent = raw; };
-      requestAnimationFrame(tick);
+      /* 요소의 등장 지연(--delay)만큼 기다렸다가 센다 — 늦게 나오는 숫자가 다 센 뒤에 보이지 않게. 빠르게 넘긴 단계는 바로 끝 숫자 */
+      const host = n.closest && n.closest('.ts-el'); if (host && host.classList.contains('quick')) { n.textContent = raw; return; }
+      const wait = host ? (parseFloat(host.style.getPropertyValue('--delay')) || 0) * 1000 : 0; const dur = to > 0 && to <= 12 && !dec ? 900 + to * 60 : 1300;
+      n.textContent = fmt(0); let t0 = 0;
+      const tick = t => { if (!t0) t0 = t; const p = Math.min(1, (t - t0) / dur); n.textContent = fmt(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); else n.textContent = raw; };
+      setTimeout(() => requestAnimationFrame(tick), wait + 150);
     });
   }
   const trOf = (deck, s) => TRANSITIONS[s && s.tr] ? s.tr : TRANSITIONS[deck && deck.transition] ? deck.transition : 'fade';
