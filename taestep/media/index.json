@@ -291,6 +291,14 @@
   {
    "src": "media/tongje-q3-a.jpg",
    "name": "통제단 · 판단 질문 ③(서장 · 지휘대장 · 본부장)"
+  },
+  {
+   "src": "media/indoor-why-now.jpg",
+   "name": "실내 드론 보고 3장 · 지금(실외 영상)"
+  },
+  {
+   "src": "media/indoor-why-need.jpg",
+   "name": "실내 드론 보고 3장 · 필요(실내 진입)"
   }
  ]
 }
