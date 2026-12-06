@@ -64,7 +64,7 @@ const TS = (() => {
   /* 그림 위 살아 있는 효과(bg.fx) — 그림과 함께 움직이게 그림 안에 넣는다. 자리 · 크기는 장(16:9) 기준 %.
      beacon(경광등 깜빡임) · glow(불빛 일렁임) · smoke(연기 피어오름) · embers(불티 · 먼지) · rain(비) · sweep(빛줄기 한 번)
      밝은 장용: aura(은은한 색 번짐이 천천히 떠다님) · ring(무전 · 레이더처럼 퍼지는 가는 고리) — 색 navy · orange · sky */
-  const FXC = { red: '255,46,46', blue: '70,120,255', amber: '255,176,84', fire: '255,120,36', white: '255,255,255', smoke: '26,28,36', navy: '11,27,51', orange: '217,72,15', sky: '58,110,190' };
+  const FXC = { red: '255,46,46', blue: '70,120,255', amber: '255,176,84', fire: '255,120,36', white: '255,255,255', smoke: '26,28,36', navy: '11,27,51', orange: '217,72,15', sky: '58,110,190', green: '64,192,87' };
   function fxHtml(list, depth) {
     if (!Array.isArray(list)) return '';
     const n = (v, d, lo, hi) => { v = +v; return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; };

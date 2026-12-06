@@ -186,7 +186,7 @@ light("agenda", "2분", "진행 순서 · 90분", "오늘은 이 순서로 갑�
       "[시간] 2분\n\"오늘 90분은 다섯 부분입니다. 체계 → 입장별 임무 → 분류와 집계 → XVR 적용 → 정리. 3부 '분류와 집계'가 오늘의 중심입니다.\"\n[출처] 강사 구성")
 
 # 학습목표
-obj = [("01", "첫 5분의 무전", "선착대 대응 8글자 CMS-CRAPT 순서로<br>지휘권 선언 · 상황보고 · 장소 전파"),
+obj = [("01", "첫 5분의 무전", "CMS-CRAPT 8글자 순서로<br>지휘권 선언 · 상황보고 · 장소 전파"),
        ("02", "지휘권의 흐름", "임시의료소장 → 현장응급의료소장<br>언제, 무엇을 넘기는가"),
        ("03", "기준 시각이 붙은 숫자", "중상 = 긴급 + 응급<br>경상 = 비응급 · 사망은 따로")]
 e = []
@@ -196,7 +196,7 @@ for i, (k, t, d) in enumerate(obj):
           S(x, 300, 538, 8, ACC, radius=4, step=i + 1, anim="rise"),
           T(x + 36, 340, 300, 80, k, fs=64, color="accent", weight=700, font="mono", lh=1, step=i + 1, anim="rise"),
           T(x + 36, 450, 466, 110, t, fs=40, color="title", weight=700, lh=1.25, step=i + 1, anim="rise"),
-          T(x + 36, 580, 466, 200, d, fs=27, color="fg", lh=1.55, step=i + 1, anim="rise")]
+          T(x + 36, 580, 466, 220, d, fs=30, color="fg", lh=1.6, step=i + 1, anim="rise")]
 for x in e:
     if x.get("shape") == "card": x["fill"] = "card"
 light("goal", "2분", "학습목표", "끝나면, 이 세 가지를 말할 수 있어야 합니다", e,
@@ -215,12 +215,13 @@ crit = [("다중이용시설", "예측 수용인구 20명 이상<br>다중이용
 e = []
 for i, (t, d) in enumerate(crit):
     x = 128 + i * 422
-    e += [S(x, 300, 400, 330, "card", shape="card", radius=18, step=i + 1, anim="rise"),
-          T(x + 32, 336, 340, 60, t, fs=38, color="accent", weight=700, step=i + 1, anim="rise"),
-          T(x + 32, 420, 340, 260, d, fs=27, color="fg", lh=1.55, step=i + 1, anim="rise")]
+    e += [S(x, 300, 400, 420, "card", shape="card", radius=18, step=i + 1, anim="rise"),
+          S(x, 300, 400, 8, RED if i < 3 else ACC, radius=4, step=i + 1, anim="rise"),
+          T(x + 32, 344, 340, 64, t, fs=42, color="accent", weight=700, step=i + 1, anim="rise"),
+          T(x + 32, 440, 346, 270, d, fs=29, color="fg", lh=1.6, step=i + 1, anim="rise")]
 for x in e:
     if x.get("shape") == "card": x["fill"] = "card"
-e.append(T(128, 680, 1664, 120, "그 밖에 — 다중교통사고 · 군중 운집 행사 · 태풍 · 지진 등 자연재해 · 화학물질 누출 · 방사선 사고 · 테러 · 여객선 · 여객기 · 여객열차 · 대형승합차 사고", fs=26, color="muted", lh=1.55, step=5, anim="fade"))
+e.append(T(128, 760, 1664, 120, "그 밖에 — 다중교통사고 · 군중 운집 행사 · 태풍 · 지진 등 자연재해 · 화학물질 누출 · 방사선 사고 · 테러 · 여객선 · 여객기 · 여객열차 · 대형승합차 사고", fs=26, color="muted", lh=1.55, step=5, anim="fade"))
 light("alert", "3분", "1부 체계 · 상황전파 기준", "이 중 하나면, 다수사상재난으로 전파합니다", e,
       "[시간] 3분 · 클릭 6번\n\"구급상황관리센터가 다수사상재난으로 전파하는 기준입니다. 지휘관이 외울 것은 숫자 두 개, 10명과 5명입니다.\" (클릭마다 한 칸) \"마지막 칸이 중요합니다. 기준에 못 미쳐도 현장지휘관이 필요하다고 판단하면 전파할 수 있습니다.\"\n[출처] " + SRC + " Ⅲ-2 재난 대응 단계 '다수사상재난 발생 상황 전파' 기준, p.26~27",
       badge="매뉴얼 p.26~27", tip="전파는 상황실이 하지만, 판단 근거는 현장 무전에서 나옵니다.")
@@ -390,9 +391,19 @@ light("place", "4분", "2부 입장별 임무 · P 장소 선정", "장소 하�
       tip="XVR에서 의료소를 찍을 때, 구급차가 돌아 나가는 길까지 함께 그립니다.")
 
 # ───────────────────────── 3부 분류와 집계 (20분)
+# 3부 표지: 2장 그림(분류 방수포)을 다시 씀 — 네 방수포에 고리가 차례로 퍼짐 = "하나씩 센다"
+CH3_BG = dict(ASK_BG, dim=0.14, motion="zoom-out", speed=0.8, amt=0.5,
+              fx=[f for f in ASK_BG["fx"] if f["t"] != "ring"] + [
+                  {"t": "ring", "x": 46.6, "y": 53, "r": 12, "c": "red", "a": 0.95, "s": 0.9, "d": 0.6},
+                  {"t": "ring", "x": 62, "y": 53, "r": 12, "c": "amber", "a": 0.95, "s": 0.9, "d": 1.4},
+                  {"t": "ring", "x": 76, "y": 52, "r": 12, "c": "green", "a": 0.95, "s": 0.9, "d": 2.2},
+                  {"t": "ring", "x": 91.5, "y": 55, "r": 12, "c": "white", "a": 0.6, "s": 0.9, "d": 3.0},
+                  {"t": "glow", "x": 62, "y": 53, "r": 9, "c": "amber", "a": 0.3, "s": 0.8},
+                  {"t": "glow", "x": 76, "y": 52, "r": 9, "c": "green", "a": 0.3, "s": 0.8}])
 dark_section("ch3", "03", "PART 3 · 분류와 집계", "중상 몇,<br>경상 몇",
-             "분류 색은 넷, 보고 칸은 둘.<br>긴급 · 응급은 중상, 비응급은 경상.", "media/tongje-ch3.jpg",
-             "[시간] 1분\n\"오늘의 중심, 3부입니다. 분류가 되어야 셀 수 있고, 셀 수 있어야 보고할 수 있습니다.\"", "3부 분류와 집계")
+             "분류 색은 넷, 보고 칸은 둘.<br>긴급 · 응급은 중상,<br>비응급은 경상.", "media/mci-ask-triage-b.jpg",
+             "[시간] 1분\n\"오늘의 중심, 3부입니다. 분류가 되어야 셀 수 있고, 셀 수 있어야 보고할 수 있습니다.\"\n[그림] 2장 그림(mci-ask-triage-b)을 다시 씀. 모션: 네 방수포(빨강 → 노랑 → 초록 → 검정)에 고리가 차례로 퍼짐 — '하나씩 센다' · 비 · 경광등 · 노면 반사", "3부 분류와 집계",
+             x=96, tw=600, sw=620, bgv=CH3_BG)
 
 cmp = [("1단계", "M-MASS", "분류 중점 · 선착대", RED,
         "· 사고 초기 소방력이 부족할 때<br>· 구조 · 진압대원도 사용<br>· 걸으면 → 비응급<br>· 못 걸어도 반응 있으면 → 응급<br>· 거동 불가 → 긴급 (지연은 호흡 유무로 감별)<br>· 빠르지만 정확도 낮음 → 재분류 필요"),
@@ -405,7 +416,7 @@ for i, (k, t, who, c, d) in enumerate(cmp):
           S(x, 290, 820, 8, c, radius=4, step=i + 1, anim="rise"),
           T(x + 32, 318, 760, 60, sp(k, c) + "　" + t, fs=44, color="title", weight=700, step=i + 1, anim="rise"),
           T(x + 32, 384, 760, 40, who, fs=26, color="muted", weight=600, step=i + 1, anim="rise"),
-          T(x + 32, 446, 770, 410, d, fs=27, color="fg", lh=1.6, step=i + 1, anim="rise")]
+          T(x + 32, 446, 770, 410, d, fs=30, color="fg", lh=1.7, step=i + 1, anim="rise")]
 light("mass-start", "3분", "3부 분류와 집계 · 분류법", "1단계는 빠르게(M-MASS), 2단계는 정확하게(START)", e,
       "[시간] 3분 · 클릭 3번\n(클릭) \"M-MASS는 의학 지식 없이도 쓸 수 있어 구조 · 진압대원도 씁니다. 대신 정확도가 낮아 다시 분류해야 합니다.\" (클릭) \"START는 걷는지 보고, 못 걸으면 호흡 · 맥박 · 의식 세 가지를 봅니다. 하나라도 이상하면 긴급입니다. 그래서 긴급이 많이 나올 수 있습니다.\" (클릭) 아래 띠.\n[확인 필요] 매뉴얼 본문에는 START의 호흡수 · 맥박 등 숫자 기준이 적혀 있지 않음 — 수치는 구급 지침에서 확인 후 설명\n[출처] " + SRC + " Ⅳ-1 'MASS분류법과 START분류법 비교', p.42 / 부록1 중증도 분류법, p.97",
       badge="매뉴얼 p.42 · 97", tip="이송 전 모든 사상자는 분류표가 있어야 합니다 — 분류표가 곧 집계의 원장입니다.", tfs=50)
@@ -616,14 +627,18 @@ for i, (k, q, a) in enumerate(quiz):
 light("quiz", "4분", "5부 정리 · 확인 퀴즈", "세 문제만 풀고 마칩니다", e,
       "[시간] 4분 · 클릭 6번\n문제를 띄우고(홀수 클릭) 손을 들게 한 뒤 답을 엽니다(짝수 클릭).\n[출처] " + SRC + " p.110(Q1), p.48(Q2), p.97(Q3)")
 
-e = [S(128, 262, 72, 6, ACC, shape="rect", radius=0, anim="wipe", delay=0.1),
-     T(220, 246, 900, 40, "마무리", fs=24, color=DK, weight=700, ls=0.16, anim="fade", delay=0.15),
-     T(128, 300, 900, 260, "숫자는<br>" + sp("지휘", DK) + "입니다", fs=110, color="#FFFFFF", weight=700, lh=1.12, anim="rise", delay=0.3, dur=1),
-     T(128, 600, 820, 110, "정확한 숫자가 분산이송을 만들고,<br>분산이송이 생명을 지킵니다.", fs=34, color="#C9D3E3", lh=1.5, anim="rise", delay=0.6)]
+# 마무리 — 표지 그림으로 처음과 끝을 잇는다(수미상관). 비 · 경광등은 표지보다 차분하게
+CLOSE_BG = dict(BG["media/mci-cover-bus.jpg"], dim=0.22, motion="zoom-in", speed=0.5, amt=0.4,
+                fx=[dict(f, s=f.get("s", 1) * 0.6, a=f.get("a", 1) * 0.8) if f["t"] in ("rain", "beacon") else f for f in BUS_FX if f["t"] != "sweep"]
+                   + [{"t": "sweep", "c": "white", "a": 0.35, "d": 2.5}])
+e = [S(64, 262, 56, 6, RED_FX, shape="rect", radius=0, anim="wipe", delay=0.1),
+     T(136, 244, 380, 40, "마무리", fs=24, color="#FF8787", weight=700, ls=0.16, anim="fade", delay=0.15),
+     T(64, 300, 470, 230, "숫자는<br>" + sp("지휘", "#FF8787") + "입니다", fs=84, color="#FFFFFF", weight=700, lh=1.14, anim="blur", delay=0.3, dur=1.2),
+     T(64, 560, 450, 140, "정확한 숫자가<br>분산이송을 만들고,<br>분산이송이 생명을 지킵니다.", fs=30, color="#C9D3E3", lh=1.5, anim="rise", delay=0.8)]
 for i, t in enumerate(["첫 무전은 지휘권 선언", "중상 = 긴급 + 응급", "숫자 옆엔 기준 시각"]):
-    e.append(T(128, 760 + i * 58, 820, 50, sp("✓", "#8CE99A") + "　" + t, fs=30, color="#FFFFFF", weight=600, anim="fade", delay=0.9 + i * 0.15))
-slides.append(dict(id="closing", layout="free", time="3분", bare=True, tr="fade", bg=bg("media/tongje-closing.jpg"), els=e,
-                   notes="[시간] 3분\n\"오늘 한 문장만 기억하신다면 — 숫자는 지휘입니다. 질문 받겠습니다.\"\n[구분] 강사 의견(맺음 문장)"))
+    e.append(T(64, 760 + i * 58, 450, 50, sp("✓", "#8CE99A") + "　" + t, fs=28, color="#FFFFFF", weight=600, anim="left", delay=1.2 + i * 0.25))
+slides.append(dict(id="closing", layout="free", time="3분", bare=True, tr="fade", bg=CLOSE_BG, els=e,
+                   notes="[시간] 3분\n\"오늘 한 문장만 기억하신다면 — 숫자는 지휘입니다. 질문 받겠습니다.\"\n[구분] 강사 의견(맺음 문장)\n[그림] 표지 그림(mci-cover-bus)을 다시 씀 — 처음과 끝을 같은 현장으로 맺음. 모션: 표지보다 느린 비 · 경광등, 카메라는 아주 천천히 다가감"))
 
 deck = {"app": "taestep", "v": 1, "id": TITLE, "title": TITLE,
         "subtitle": "임시의료소 · 현장응급의료소 사상자 파악 실무 — XVR 지휘훈련 대비",
