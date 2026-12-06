@@ -283,7 +283,9 @@ const TS = (() => {
     }
     if (e.type === 'image') {
       const m = e.mask || 'none'; const r = m === 'round' ? `border-radius:${e.radius == null ? 24 : +e.radius}px;` : MASK_CSS[m] || '';
-      return `<div class="ts-imgbox${e.fit === 'contain' || e.fit === 'fill' ? ' fit' : ''}" style="${r}">${e.src ? imgInner(e) : '<span class="ts-ph">그림을 넣으세요</span>'}${e.shine ? '<i class="ts-shine"></i>' : ''}${e.stroke && +e.sw && !/clip-path/.test(r) ? `<i style="position:absolute;inset:0;border:${+e.sw}px solid ${col(e.stroke)};border-radius:inherit;pointer-events:none"></i>` : ''}</div>`;
+      const KB = { 'zoom-in': 1, 'zoom-out': 1, 'pan-left': 1, 'pan-right': 1, rise: 1, fall: 1 };   /* 그림 요소의 살아 있는 움직임: kb(천천히 밀고 당기기) + fx(불빛 · 연기 등, 그림 기준 %) */
+      const live = e.src && (KB[e.kb] || (Array.isArray(e.fx) && e.fx.length)) ? `<div class="ts-kb${KB[e.kb] ? ' kb-' + e.kb : ''}" style="--kb-dur:${Math.round(300 / Math.max(.25, Math.min(4, +e.kbSpeed || 1))) / 10}s;--kb-amt:${Math.max(.2, Math.min(2.5, +e.kbAmt || .6))}">${imgInner(e)}${fxHtml(e.fx)}</div>` : '';
+      return `<div class="ts-imgbox${e.fit === 'contain' || e.fit === 'fill' ? ' fit' : ''}" style="${r}">${live || (e.src ? imgInner(e) : '<span class="ts-ph">그림을 넣으세요</span>')}${e.shine ? '<i class="ts-shine"></i>' : ''}${e.stroke && +e.sw && !/clip-path/.test(r) ? `<i style="position:absolute;inset:0;border:${+e.sw}px solid ${col(e.stroke)};border-radius:inherit;pointer-events:none"></i>` : ''}</div>`;
     }
     if (e.type === 'shape') {
       const sh = SHAPES[e.shape] ? e.shape : 'rect';
@@ -318,7 +320,10 @@ const TS = (() => {
     if (e.hide && !(opts && opts.edit)) return '';
     const step = Math.max(0, Math.round(+e.step || 0)); const an = ANIMS[e.anim] ? e.anim : 'rise';
     const at = `${step ? ` data-step="${step}"` : ''} data-anim="${an}"${EMPHS[e.emph] ? ` data-emph="${e.emph}"${+e.emphAt > step ? ` data-emph-at="${Math.round(+e.emphAt)}"` : ''}` : ''}${+e.exit > step ? ` data-exit="${Math.round(+e.exit)}" data-exit-anim="${EXITS[e.exitAnim] ? e.exitAnim : 'fade'}"` : ''}`;
-    return `<div class="ts-el ts-el-${E(e.type)}${step ? '' : ' in'}${e.hide ? ' is-hidden' : ''}${e.lock ? ' is-locked' : ''}${e.link ? ' has-link' : ''}" data-el="${E(e.id)}"${e.link ? ` data-link="${E(e.link)}"` : ''}${at} style="${elStyle(e)}--dur:${+e.dur > 0 ? +e.dur : .8}s;--delay:${+e.delay > 0 ? +e.delay : 0}s;--i:${c.i++}">${elInner(e)}</div>`;
+    const IDLES = { shine: 1, ripple: 1, glow: 1 };   /* 등장한 뒤에도 계속 움직임(idle): shine(빛 띠가 지나감) · ripple(테두리 물결) · glow(은은한 빛 숨쉬기) — 색 idleC(r,g,b), 반지름 idleR, 시작 idleAt(초), 주기 idleP(초) */
+    const idle = IDLES[e.idle] ? ` data-idle="${e.idle}"` : '';
+    const idleSt = idle ? `--ir:${Math.max(0, +(e.idleR != null ? e.idleR : e.type === 'shape' ? (e.shape === 'ellipse' ? 9999 : e.shape === 'rect' ? 0 : (e.radius == null ? 22 : e.radius)) : e.radius || 0))}px;--ic:${/^\d{1,3},\s*\d{1,3},\s*\d{1,3}$/.test(e.idleC || '') ? e.idleC : '255,255,255'};--idd:${Math.max(0, +e.idleAt || 0)}s;--idp:${Math.max(1, +e.idleP || 8)}s;--ia:${Math.max(.05, Math.min(1, +e.idleA || .5))};` : '';
+    return `<div class="ts-el ts-el-${E(e.type)}${step ? '' : ' in'}${e.hide ? ' is-hidden' : ''}${e.lock ? ' is-locked' : ''}${e.link ? ' has-link' : ''}" data-el="${E(e.id)}"${e.link ? ` data-link="${E(e.link)}"` : ''}${at}${idle} style="${elStyle(e)}${idleSt}--dur:${+e.dur > 0 ? +e.dur : .8}s;--delay:${+e.delay > 0 ? +e.delay : 0}s;--i:${c.i++}">${elInner(e)}</div>`;
   }
 
   /* 교안이 쓰는 웹 글꼴(deck.fonts: Google Fonts 이름)을 한 번만 불러온다 — 옮겨 온 교안의 명조 제목 등. 인터넷이 없으면 기기 글꼴로 보인다 */
