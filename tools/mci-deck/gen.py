@@ -52,13 +52,24 @@ BUS_FX = [
 ]
 BG["media/mci-cover-bus.jpg"] = {"src": "media/mci-cover-bus.jpg", "shade": "5,12,24", "dim": 0.04, "motion": "zoom-in", "speed": 1.2, "amt": 0.8, "fx": BUS_FX}
 
-LT = ["media/tongje-lt-%d.jpg" % i for i in range(7)]
+# 밝은 장 배경 — 다수사상자 전용 6장(힉스필드 생성 → 왼쪽은 비우고 오른쪽 1/3에만 장면, 흐리게 처리)
+LT_FX = {
+    1: [{"t": "ring", "x": 74, "y": 52, "r": 9, "c": "navy", "a": 0.45, "s": 0.7}, {"t": "aura", "x": 84, "y": 80, "r": 30, "c": "sky", "a": 0.6, "s": 0.8}],
+    2: [{"t": "glow", "x": 84, "y": 57, "r": 9, "c": "amber", "a": 0.35, "s": 0.5}, {"t": "aura", "x": 88, "y": 30, "r": 40, "c": "orange", "a": 0.45, "s": 0.7}],
+    3: [{"t": "ring", "x": 89, "y": 38, "r": 10, "c": "navy", "a": 0.5, "s": 0.8}, {"t": "aura", "x": 90, "y": 70, "r": 36, "c": "orange", "a": 0.45, "s": 0.7}],
+    4: [{"t": "ring", "x": 82, "y": 9, "r": 7, "c": "red", "a": 0.45, "s": 0.8, "d": 0}, {"t": "ring", "x": 82, "y": 30, "r": 7, "c": "amber", "a": 0.45, "s": 0.8, "d": 0.8}, {"t": "ring", "x": 82, "y": 55, "r": 7, "c": "green", "a": 0.45, "s": 0.8, "d": 1.6}],
+    5: [{"t": "glow", "x": 85, "y": 25, "r": 14, "c": "sky", "a": 0.35, "s": 0.5}, {"t": "aura", "x": 82, "y": 85, "r": 34, "c": "navy", "a": 0.35, "s": 0.6}],
+    6: [{"t": "ring", "x": 92, "y": 58, "r": 10, "c": "navy", "a": 0.45, "s": 0.7}, {"t": "aura", "x": 86, "y": 20, "r": 36, "c": "sky", "a": 0.5, "s": 0.8}],
+}
+LT_MAP = {"agenda": 1, "goal": 3, "alert": 2, "flow": 6, "change": 2, "handover": 3,
+          "cmscrapt": 3, "radio": 1, "stage": 2, "roles": 3, "place": 6,
+          "mass-start": 4, "mmass": 6, "start": 4, "formula": 6, "ninebox": 1, "practice": 4, "pitfall": 2,
+          "xvr5": 5, "board": 6, "mistakes": 5, "pocket": 1, "quiz": 3}
 lt_i = [0]
-def lbg():
-    s = LT[lt_i[0] % 7]; lt_i[0] += 1
-    b = bg(s)
-    b["motion"] = "pan-right" if lt_i[0] % 2 else "pan-left"
-    return b
+def lbg(id=None):
+    k = LT_MAP.get(id) or (lt_i[0] % 6 + 1); lt_i[0] += 1
+    return {"src": "media/mci-lt-%d.jpg" % k, "tone": "none", "dim": 0,
+            "motion": "pan-right" if lt_i[0] % 2 else "pan-left", "speed": 0.5, "amt": 0.4, "fx": LT_FX[k]}
 
 def sp(t, c):  # 색 글자
     return '<span style="color:%s;font-weight:700">%s</span>' % (c, t)
@@ -77,7 +88,7 @@ def light(id, time, kicker, title, els, notes, badge=None, tip=None, tipstep=Non
         st = tipstep if tipstep is not None else (max([x.get("step", 0) for x in els] + [0]) + 1)
         e.append(S(128, 900, 1664, 76, NAVY, sp("지휘관 팁", DK) + "　" + tip, fs=27, radius=18,
                    align="left", weight=500, step=st, anim="wipe", dur=0.9))
-    s = dict(id=id, layout="free", time=time, bg=lbg(), els=e, notes=notes)
+    s = dict(id=id, layout="free", time=time, bg=lbg(id), els=e, notes=notes)
     if section: s["section"] = section
     slides.append(s)
 
@@ -651,8 +662,19 @@ qs = [("Q1", "첫 무전 한 줄은?", "→ “전 구급대, ○○ 선착구�
 for i, (k, q, a, y, qh, ah) in enumerate(qs):
     e += [T(64, y, 450, qh, sp(k, DK) + "　" + q, fs=27 if i < 2 else 26, color="#FFFFFF", weight=700, lh=1.4, step=i * 2 + 1, anim="rise"),
           T(64, y + qh + 6, 450, ah, a, fs=24, color="#8CE99A", lh=1.45, step=i * 2 + 2, anim="fade")]
-slides.append(dict(id="scenario", layout="free", time="3분", bare=True, tr="fade", bg=bg("media/mci-cover-bus.jpg", motion="pan-left", speed=0.8, amt=0.5), els=e,
-                   notes="[시간] 3분 · 클릭 6번\n질문을 하나씩 띄우고(홀수 클릭) 교육생이 답한 뒤 정답을 띄웁니다(짝수 클릭).\nQ1: 지휘권 선언(C). Q2: 선착 구급대 2대 → 2단계(2개반). Q3: 중상 = 긴급 4 + 응급 6 = 10, 경상 = 비응급 9, 사망 1, 총 20.\n[구분] 가상 시나리오(강사 작성)\n[검산] 1+4+6+9 = 20\n[출처] " + SRC + " p.38(C), p.54(운영 단계), p.110(중상 · 경상)\n[그림] 사용자가 ChatGPT로 만든 그림(mci-cover-bus) — 표지와 같은 그림, 모션 같음"))
+SCEN_BG = {"src": "media/mci-scenario-a.jpg", "shade": "5,12,24", "dim": 0.06, "motion": "zoom-in", "speed": 0.7, "amt": 0.35, "px": 100, "py": 50, "fx": [
+    {"t": "rain", "a": 0.45},
+    {"t": "beacon", "x": 38.3, "y": 33.3, "r": 2, "c": "red", "d": 0, "a": 0.95, "s": 0.8},
+    {"t": "beacon", "x": 42.8, "y": 33.3, "r": 2, "c": "blue", "d": 0.35, "a": 0.95, "s": 0.8},
+    {"t": "beacon", "x": 48.4, "y": 35.8, "r": 1.8, "c": "red", "d": 0.15, "a": 0.95, "s": 0.8},
+    {"t": "beacon", "x": 51.9, "y": 35.8, "r": 1.8, "c": "blue", "d": 0.5, "a": 0.95, "s": 0.8},
+    {"t": "glow", "x": 81, "y": 10, "r": 6, "c": "amber", "a": 0.5, "s": 0.6},
+    {"t": "smoke", "x": 67, "y": 19, "r": 12, "c": "white", "a": 0.25, "s": 0.8, "d": 0},
+    {"t": "ring", "x": 95, "y": 37, "r": 5, "c": "green", "d": 0, "a": 0.6},
+    {"t": "sweep", "c": "white", "a": 0.3, "d": 1.4},
+]}
+slides.append(dict(id="scenario", layout="free", time="3분", bare=True, tr="fade", bg=SCEN_BG, els=e,
+                   notes="[시간] 3분 · 클릭 6번\n질문을 하나씩 띄우고(홀수 클릭) 교육생이 답한 뒤 정답을 띄웁니다(짝수 클릭).\nQ1: 지휘권 선언(C). Q2: 선착 구급대 2대 → 2단계(2개반). Q3: 중상 = 긴급 4 + 응급 6 = 10, 경상 = 비응급 9, 사망 1, 총 20.\n[구분] 가상 시나리오(강사 작성)\n[검산] 1+4+6+9 = 20\n[출처] " + SRC + " p.38(C), p.54(운영 단계), p.110(중상 · 경상)\n[그림] 힉스필드로 만든 그림(mci-scenario-a) — 시내버스 전도 직후, 구급차 2대만 도착, 선착대장이 걸을 수 있는 승객을 초록 천막 쪽으로 보내고(M-MASS 1단계) 구급대원이 누운 환자를 확인. 배경은 같은 그림으로 만든 반복 영상(mci-v-scenario.mp4) — 비 · 경광등 · 버스 김 · 걷는 승객"))
 
 # ───────────────────────── 5부 정리 (10분)
 card = [S(128, 286, 1664, 590, NAVY, "", radius=24, anim="zoom"),
@@ -690,6 +712,17 @@ for i, t in enumerate(["첫 무전은 지휘권 선언", "중상 = 긴급 + 응�
     e.append(T(64, 760 + i * 58, 450, 50, sp("✓", "#8CE99A") + "　" + t, fs=28, color="#FFFFFF", weight=600, anim="left", delay=1.2 + i * 0.25))
 slides.append(dict(id="closing", layout="free", time="3분", bare=True, tr="fade", bg=CLOSE_BG, els=e,
                    notes="[시간] 3분\n\"오늘 한 문장만 기억하신다면 — 숫자는 지휘입니다. 질문 받겠습니다.\"\n[구분] 강사 의견(맺음 문장)\n[그림] 표지 그림(mci-cover-bus)을 다시 씀 — 처음과 끝을 같은 현장으로 맺음. 모션: 표지보다 느린 비 · 경광등, 카메라는 아주 천천히 다가감"))
+
+# 어두운 큰 장면은 힉스필드 반복 영상으로 — 그림은 첫 화면(poster)으로 남기고, 영상에 이미 있는 비 · 경광등 · 연기 효과는 빼고 설명용 고리 · 빛줄기만 남긴다
+VIDEO = {"cover": "media/mci-v-cover.mp4", "closing": "media/mci-v-cover.mp4", "ask": "media/mci-v-ask.mp4", "ch3": "media/mci-v-ask.mp4",
+         "goyang": "media/mci-v-goyang.mp4", "ch1": "media/mci-v-ch1.mp4", "ch2": "media/mci-v-ch2.mp4", "ch4": "media/mci-v-ch4.mp4",
+         "scenario": "media/mci-v-scenario.mp4"}
+for _s in slides:
+    if _s["id"] in VIDEO and isinstance(_s.get("bg"), dict) and _s["bg"].get("src"):
+        _b = dict(_s["bg"]); _b["poster"] = _b["src"]; _b["src"] = VIDEO[_s["id"]]
+        _b["fx"] = [f for f in _b.get("fx", []) if f.get("t") in ("ring", "sweep")]
+        _s["bg"] = _b
+        _s["notes"] = _s.get("notes", "") + "\n[배경 영상] " + VIDEO[_s["id"]][6:] + " — 힉스필드 Hailuo 2.3로 그림을 움직인 반복 영상(카메라 고정). 영상이 안 되는 기기는 그림(" + _b["poster"][6:] + ")이 보임"
 
 deck = {"app": "taestep", "v": 1, "id": TITLE, "title": TITLE,
         "subtitle": "임시의료소 · 현장응급의료소 사상자 파악 실무 — XVR 지휘훈련 대비",
