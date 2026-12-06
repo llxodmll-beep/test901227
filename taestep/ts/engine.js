@@ -100,7 +100,8 @@ const TS = (() => {
   }
   function bgHtml(s, L, deck) {
     const g = bgOf(s, L, deck); let img = '';
-    if (g.src && isVideo(g.src)) img = `<video class="ts-bg-img" src="${E(g.src)}" muted loop playsinline preload="metadata"></video>`;
+    if (g.src && isVideo(g.src)) { const po = String((s.bg || {}).poster || ''), fx = fxHtml((s.bg || {}).fx);   // 영상 배경: 첫 그림(poster)을 먼저 보이고, 그림과 같은 효과(fx)를 위에 얹는다
+      img = `<div class="ts-bg-zoom"><video class="ts-bg-img" src="${E(g.src)}"${po && !isVideo(po) ? ` poster="${E(po)}"` : ''} muted loop playsinline preload="metadata"></video>${fx ? `<div class="ts-bg-img ts-bg-fxonly">${fx}</div>` : ''}</div>`; }
     else if (g.src) img = `<div class="ts-bg-zoom" style="transform:scale(${g.zoom});transform-origin:${g.pos}"><div class="ts-bg-img kb-${E(g.motion)}" style="background-image:url('${cssUrl(g.src)}');background-position:${g.pos};${g.fit ? 'background-size:contain;background-repeat:no-repeat;' : ''}--kb-dur:${Math.round(300 / g.speed) / 10}s;--kb-amt:${g.amt}">${fxHtml((s.bg || {}).fx)}</div></div>`;
     else if (Array.isArray((s.bg || {}).fx) && s.bg.fx.length) img = `<div class="ts-bg-zoom"><div class="ts-bg-img ts-bg-fxonly">${fxHtml(s.bg.fx)}</div></div>`;   // 그림 없이 색 바탕에 효과만
     return `<div class="ts-bg"${g.fill ? ` style="background:${E(g.fill)}"` : ''}>${img}<div class="ts-bg-shade tone-${E(g.tone)}" style="--dim:${g.dim}${g.shade && g.src ? `;background:rgba(${g.shade},${g.dim})` : ''}"></div><div class="ts-bg-fx"></div></div>`;
