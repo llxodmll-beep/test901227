@@ -1,5 +1,5 @@
 /* TAESTEP 서비스 워커 — 인터넷이 될 때는 늘 최신 화면, 끊겼을 때만 받아 둔 사본으로 연다 (교안·그림·GitHub 요청은 건드리지 않음) */
-const CACHE = 'taestep-v80';
+const CACHE = 'taestep-v81';
 const safe = p => { try { return decodeURIComponent(p); } catch (e) { return p; } };
 const DCACHE = 'tsdata-v1'; // 교안 · 그림 보관 (앱 판이 바뀌어도 지우지 않는다)
 const DATA = /\/taestep\/(decks\/[^/]+\.json|media\/.+\.(json|png|jpe?g|webp|gif|svg))$|\/assets\/.+\.(png|jpe?g|webp|gif|svg)$/i;
