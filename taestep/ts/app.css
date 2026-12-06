@@ -647,3 +647,11 @@ body.play .play-bar { width: max-content; }
 @media (max-height: 520px) and (min-aspect-ratio: 13/10) and (min-width: 761px) { .gate { padding-top: 14px; padding-bottom: 14px; } .gate-in { width: 50vw; } .gate-brand { font-size: 13px; } .gate-brand img { width: 24px; height: 24px; } .gate-title { margin-top: 8px; font-size: 26px; } .gate-lead { margin: 12px 0 8px; } .gate-cards { gap: 8px; } .gate-card { min-height: 0; padding: 12px 10px 12px; border-radius: 13px; } .gate-ic, .gate-card.drone .gate-ic { width: 32px; height: 32px; border-radius: 9px; margin-bottom: 10px; } .gate-ic .hi { width: 17px; height: 17px; } .gate-card b { font-size: 13px; letter-spacing: 0; margin-top: 0; } .gate-card .gate-d { min-height: 0; font-size: 10.5px; line-height: 1.35; } .gate-go { display: none; } .gate-lock { right: 7px; top: 9px; font-size: 9px; padding: 1px 6px; } .gate-foot { display: none; } }
 /* 터치 기기(휴대전화 · 태블릿): 손가락으로 누르기 좋은 크기 */
 @media (pointer: coarse) { body.home #q { min-height: 40px; font-size: 16px; } body.play .play-bar button { min-width: 36px; height: 38px; } .play-grip { width: 120px; height: 36px; } .hm-ren { min-width: 34px; min-height: 34px; } .hm-foot a, #lnInstall { display: inline-block; padding: 8px 4px; } }
+/* 카드 제목이 창 크기에 맞게 줄어든다 — 노트북에서 창을 줄여도 「COMMAND DECK」이 잘리지 않게.
+   카드 줄의 폭(cqi)으로 글자 크기를 정하고, 그래도 좁으면 낱말마다 줄을 바꿔 두 줄로 쓴다(세 카드 모두 같이). */
+@media (min-aspect-ratio: 1301/1000) and (min-width: 761px) {
+  .gate-cards { container-type: inline-size; }
+  .gate-card b { white-space: nowrap; font-size: clamp(14px, calc(((100cqi - 28px) / 3 - 42px) / 10), 20px); }
+  @container (max-width: 640px) { .gate-card b { white-space: normal; word-spacing: 100vw; line-height: 1.16; font-size: clamp(11px, calc(((100cqi - 28px) / 3 - 42px) / 5.9), 17px); } .gate-card .gate-d { font-size: 12.5px; } }
+  @container (max-width: 480px) { .gate-card .gate-d { min-height: 4.35em; } }
+}
