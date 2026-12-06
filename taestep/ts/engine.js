@@ -59,7 +59,7 @@ const TS = (() => {
     const own = s.bg || {}; const base = (deck && deck.bg) || {}; const fall = !own.src && !!base.src && !own.off;
     const b = fall ? Object.assign({}, base, { tone: 'full', dim: Math.max(base.dim == null ? .86 : base.dim, L.dim) }) : own;
     const okFill = v => typeof v === 'string' && /^[\w\s#%.,()\-+/]+$/.test(v) && !/url|expression|image-set/i.test(v) ? v : '';
-    return { fill: okFill(own.fill), shade: /^\d{1,3},\s*\d{1,3},\s*\d{1,3}$/.test(b.shade || '') ? b.shade : '', fit: b.fit === 'contain' ? 'contain' : '', src: b.src || '', tone: b.src ? (b.tone || L.tone) : 'none', dim: b.dim == null ? L.dim : +b.dim, motion: b.motion || 'zoom-in', pos: bgPos(b), zoom: Math.max(1, +b.zoom || 1), speed: Math.max(.25, Math.min(4, +b.speed || 1)), amt: Math.max(.2, Math.min(2.5, +b.amt || 1)) };
+    return { fill: okFill(own.fill), shade: /^\d{1,3},\s*\d{1,3},\s*\d{1,3}$/.test(b.shade || '') ? b.shade : '', fit: b.fit === 'contain' ? 'contain' : '', src: b.src || '', tone: b.src ? (b.tone || L.tone) : 'none', dim: b.dim == null ? L.dim : +b.dim, motion: b.motion || 'zoom-in', pos: bgPos(b), zoom: Math.max(1, +b.zoom || 1), speed: Math.max(.25, Math.min(4, +b.speed || 1)), amt: Math.max(.2, Math.min(2.5, +b.amt || 1)), poster: typeof b.poster === 'string' && /^[\w\-./]+\.(jpe?g|png|webp)$/i.test(b.poster) && !/\.\./.test(b.poster) ? b.poster : '' };
   }
   /* 그림 위 살아 있는 효과(bg.fx) — 그림과 함께 움직이게 그림 안에 넣는다. 자리 · 크기는 장(16:9) 기준 %.
      beacon(경광등 깜빡임) · glow(불빛 일렁임) · smoke(연기 피어오름) · embers(불티 · 먼지) · rain(비) · sweep(빛줄기 한 번)
@@ -100,7 +100,8 @@ const TS = (() => {
   }
   function bgHtml(s, L, deck) {
     const g = bgOf(s, L, deck); let img = '';
-    if (g.src && isVideo(g.src)) { const po = String((s.bg || {}).poster || ''), fx = fxHtml((s.bg || {}).fx);   // 영상 배경: 첫 그림(poster)을 먼저 보이고, 그림과 같은 효과(fx)를 위에 얹는다
+    if (g.src && isVideo(g.src) && g.poster && (s.bg || {}).vkb) img = `<div class="ts-bg-zoom" style="transform:scale(${g.zoom});transform-origin:${g.pos}"><div class="ts-bg-img kb-${E(g.motion)}" style="background-image:url('${cssUrl(g.poster)}');background-position:${g.pos};--kb-dur:${Math.round(300 / g.speed) / 10}s;--kb-amt:${g.amt}"><video class="ts-bg-vid" src="${E(g.src)}" poster="${E(g.poster)}" muted loop playsinline preload="auto" style="object-position:${g.pos}"></video>${fxHtml((s.bg || {}).fx)}</div></div>`;   /* vkb: 포스터가 있는 영상 배경을 그림 배경처럼 kb 움직임 · fx 를 그대로 얹는다 */
+    else if (g.src && isVideo(g.src)) { const po = String((s.bg || {}).poster || ''), fx = fxHtml((s.bg || {}).fx);   // 영상 배경: 첫 그림(poster)을 먼저 보이고, 그림과 같은 효과(fx)를 위에 얹는다
       img = `<div class="ts-bg-zoom"><video class="ts-bg-img" src="${E(g.src)}"${po && !isVideo(po) ? ` poster="${E(po)}"` : ''} muted loop playsinline preload="metadata"></video>${fx ? `<div class="ts-bg-img ts-bg-fxonly">${fx}</div>` : ''}</div>`; }
     else if (g.src) img = `<div class="ts-bg-zoom" style="transform:scale(${g.zoom});transform-origin:${g.pos}"><div class="ts-bg-img kb-${E(g.motion)}" style="background-image:url('${cssUrl(g.src)}');background-position:${g.pos};${g.fit ? 'background-size:contain;background-repeat:no-repeat;' : ''}--kb-dur:${Math.round(300 / g.speed) / 10}s;--kb-amt:${g.amt}">${fxHtml((s.bg || {}).fx)}</div></div>`;
     else if (Array.isArray((s.bg || {}).fx) && s.bg.fx.length) img = `<div class="ts-bg-zoom"><div class="ts-bg-img ts-bg-fxonly">${fxHtml(s.bg.fx)}</div></div>`;   // 그림 없이 색 바탕에 효과만
@@ -238,6 +239,7 @@ const TS = (() => {
   function imgInner(im) {
     const z = Math.max(1, +im.zoom || 1), px = im.px == null ? 50 : +im.px, py = im.py == null ? 50 : +im.py;
     const f = [+im.sepia ? `sepia(${+im.sepia}%)` : '', +im.blur ? `blur(${+im.blur}px)` : '', im.br != null && +im.br !== 100 ? `brightness(${+im.br}%)` : '', im.ct != null && +im.ct !== 100 ? `contrast(${+im.ct}%)` : '', im.sat != null && +im.sat !== 100 ? `saturate(${+im.sat}%)` : '', im.gray ? 'grayscale(1)' : ''].filter(Boolean).join(' ');
+    if (im.vsrc && isVideo(im.vsrc)) return `<video class="ts-img ts-vid" src="${E(im.vsrc)}"${im.src ? ` poster="${E(im.src)}"` : ''} muted loop playsinline preload="metadata" style="object-position:${px}% ${py}%;transform:scale(${im.flip ? -z : z}, ${im.flipV ? -z : z});transform-origin:${px}% ${py}%;${im.fit === 'contain' ? 'object-fit:contain;' : im.fit === 'fill' ? 'object-fit:fill;' : ''}${f ? 'filter:' + f : ''}"></video>`;   /* vsrc: 그림 자리에서 도는 짧은 영상(소리 없음, 반복). src 는 포스터 · 썸네일 */
     return `<img class="ts-img" src="${E(im.src)}" alt="" draggable="false" style="object-position:${px}% ${py}%;transform:scale(${im.flip ? -z : z}, ${im.flipV ? -z : z});transform-origin:${px}% ${py}%;${im.fit === 'contain' ? 'object-fit:contain;' : im.fit === 'fill' ? 'object-fit:fill;' : ''}${f ? 'filter:' + f : ''}">`;
   }
   function chartSvg(e) {

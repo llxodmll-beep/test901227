@@ -70,12 +70,12 @@
     n = Math.max(0, Math.min(N - 1, n)); if (n === cur) return;
     const old = els[cur], el = els[n]; const still = stage.classList.contains('no-motion');
     const tr = !old || still ? 'none' : TS.trOf(deck, fromBack ? S[cur] : S[n]);
-    if (old) { old.classList.remove('is-active', 'morphing'); old.dataset.leave = tr; old.classList.toggle('back', !!fromBack); old.classList.add('is-leaving'); clearTimeout(old._lt); old._lt = setTimeout(() => old.classList.remove('is-leaving'), 920); const v = old.querySelector('video'); if (v) v.pause(); }
+    if (old) { old.classList.remove('is-active', 'morphing'); old.dataset.leave = tr; old.classList.toggle('back', !!fromBack); old.classList.add('is-leaving'); clearTimeout(old._lt); old._lt = setTimeout(() => old.classList.remove('is-leaving'), 920); old.querySelectorAll('.ts-bg video, video.ts-vid').forEach(v => v.pause()); }
     el.classList.remove('is-leaving'); clearTimeout(el._lt); el.dataset.tr = tr; el.classList.toggle('back', !!fromBack);
     const c = TS.live(el); c.reset(!!fromBack); cur = n; step = c.step;
     const mo = tr === 'morph' && old ? TS.morph(old, el) : null; // 같은 요소의 자리를 재 둔다 (장을 바꾸기 전에)
     el.classList.toggle('morphing', !!mo); void el.offsetWidth; el.classList.add('is-active'); if (mo) mo.run();
-    const v = el.querySelector('.ts-bg video'); if (v) { try { v.currentTime = 0; v.play(); } catch (e) { } }
+    el.querySelectorAll('.ts-bg video, video.ts-vid').forEach(v => { try { v.currentTime = 0; const pl = v.play(); if (pl && pl.catch) pl.catch(() => { }); } catch (e) { } });
     embeds(old, false); embeds(el, true);
     armAuto(n, el);
     setTimeout(() => { if (cur === n) TS.countUp(fromBack ? el : { querySelectorAll: q2 => [...el.querySelectorAll(q2)].filter(x => !x.closest('[data-step]')) }); }, 450);
