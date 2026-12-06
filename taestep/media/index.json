@@ -611,6 +611,38 @@
   {
    "src": "media/profile-sec4.jpg",
    "name": "김태의 프로필 · 4부 표지 그림(국가 합동훈련, 힉스필드)"
+  },
+  {
+   "src": "media/dronecenter-v-cover.mp4",
+   "name": "표지 반복 영상(밤바다 · 인천대교, Higgsfield)"
+  },
+  {
+   "src": "media/dronecenter-v-cover.jpg",
+   "name": "표지 반복 영상(밤바다 · 인천대교, Higgsfield) 첫 장"
+  },
+  {
+   "src": "media/dronecenter-v-fire.mp4",
+   "name": "물류창고 화재 반복 영상(Higgsfield)"
+  },
+  {
+   "src": "media/dronecenter-v-fire.jpg",
+   "name": "물류창고 화재 반복 영상(Higgsfield) 첫 장"
+  },
+  {
+   "src": "media/dronecenter-v-cmd.mp4",
+   "name": "지휘차 모니터 · 드론 반복 영상(Higgsfield)"
+  },
+  {
+   "src": "media/dronecenter-v-cmd.jpg",
+   "name": "지휘차 모니터 · 드론 반복 영상(Higgsfield) 첫 장"
+  },
+  {
+   "src": "media/dronecenter-v-ops.mp4",
+   "name": "옥상 드론 조종 대원 반복 영상(Higgsfield)"
+  },
+  {
+   "src": "media/dronecenter-v-ops.jpg",
+   "name": "옥상 드론 조종 대원 반복 영상(Higgsfield) 첫 장"
   }
  ]
 }
