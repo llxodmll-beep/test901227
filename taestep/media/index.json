@@ -511,6 +511,18 @@
   {
    "src": "media/tongje-closing-d.jpg",
    "name": "통제단 교안 · 42장 마무리(왼팔 태극기 · 오른팔 소방마크, Higgsfield 그림)"
+  },
+  {
+   "src": "media/indoor-cover-c.mp4",
+   "name": "실내 드론 보고 · 표지(움직이는 배경)"
+  },
+  {
+   "src": "media/indoor-why-now-b.mp4",
+   "name": "실내 드론 보고 3장 · 지금(움직이는 배경)"
+  },
+  {
+   "src": "media/indoor-why-need-b.mp4",
+   "name": "실내 드론 보고 3장 · 필요(움직이는 배경)"
   }
  ]
 }
