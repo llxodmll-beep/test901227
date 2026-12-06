@@ -421,6 +421,13 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 .ts-live .ts-slide.is-active .ts-el[data-idle="shine"].in::after, .ts-live .ts-slide.is-active .ts-el[data-idle="shine"].on::after { opacity: 1; background: linear-gradient(105deg, rgba(var(--ic), 0) 38%, rgba(var(--ic), var(--ia, .5)) 50%, rgba(var(--ic), 0) 62%) no-repeat; background-size: 260% 100%; background-position: 160% 0; animation: idle-shine var(--idp) cubic-bezier(.5, 0, .3, 1) var(--idd) infinite; }
 .ts-live .ts-slide.is-active .ts-el[data-idle="ripple"].in::after, .ts-live .ts-slide.is-active .ts-el[data-idle="ripple"].on::after { border: 2px solid rgba(var(--ic), var(--ia, .9)); animation: idle-ripple calc(var(--idp) / 3) ease-out var(--idd) infinite; }
 .ts-live .ts-slide.is-active .ts-el[data-idle="glow"].in::after, .ts-live .ts-slide.is-active .ts-el[data-idle="glow"].on::after { opacity: 1; animation: idle-glow calc(var(--idp) / 2.5) ease-in-out var(--idd) infinite; }
+.ts-el[data-idle="travel"]::after { inset: -10px 0; border-radius: 0; }
+.ts-el-line[data-idle="travel"]::after { display: none; }
+.ts-trv { opacity: 0; stroke: rgb(var(--ic)); stroke-dasharray: 9 300; stroke-dashoffset: 9; filter: drop-shadow(0 0 5px rgba(var(--ic), .95)) drop-shadow(0 0 12px rgba(var(--ic), .6)); }
+.ts-live .ts-slide.is-active .ts-el[data-idle="travel"].in .ts-trv, .ts-live .ts-slide.is-active .ts-el[data-idle="travel"].on .ts-trv { animation: idle-trv var(--idp) cubic-bezier(.45, 0, .55, 1) var(--idd) infinite; }
+@keyframes idle-trv { 0% { opacity: 0; stroke-dashoffset: 9; } 8% { opacity: 1; } 64% { opacity: 1; } 72%, 100% { opacity: 0; stroke-dashoffset: -100; } }
+.ts-live .ts-slide.is-active .ts-el[data-idle="travel"].in::after, .ts-live .ts-slide.is-active .ts-el[data-idle="travel"].on::after { opacity: 1; background: radial-gradient(closest-side, rgba(var(--ic), var(--ia, .9)) 0, rgba(var(--ic), .35) 45%, rgba(var(--ic), 0) 100%) no-repeat; background-size: 120px 100%; background-position: -120px 50%; animation: idle-travel var(--idp) cubic-bezier(.45, 0, .55, 1) var(--idd) infinite var(--idr, normal); }
+@keyframes idle-travel { 0% { background-position: -120px 50%; } 72%, 100% { background-position: calc(100% + 120px) 50%; } }
 @keyframes idle-shine { 0% { background-position: 160% 0; } 38%, 100% { background-position: -60% 0; } }
 @keyframes idle-ripple { 0% { opacity: .85; transform: scale(1); } 100% { opacity: 0; transform: scale(1.09, 1.28); } }
 @keyframes idle-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(var(--ic), 0); } 50% { box-shadow: 0 0 26px 6px rgba(var(--ic), var(--ia, .45)); } }
@@ -482,7 +489,7 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 .ts-live.no-motion .ts-slide .in, .ts-live.no-motion .ts-slide [data-step].on { opacity: 1; }
 .ts-live.no-motion .ts-slide .ts-el.out { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
-  .ts-live .ts-slide.is-active .ts-bg-img, .ts-live .ts-slide.is-active .ts-bg-fx::before, .ts-live .ts-slide.is-active .ts-fxl, .ts-live .ts-slide.is-active .ts-fxl > b, .ts-live .ts-slide.is-active .ts-fxl::before, .ts-live .ts-slide.is-active .ts-kb, .ts-live .ts-slide.is-active .ts-el[data-idle]::after { animation: none !important; }
+  .ts-live .ts-slide.is-active .ts-bg-img, .ts-live .ts-slide.is-active .ts-bg-fx::before, .ts-live .ts-slide.is-active .ts-fxl, .ts-live .ts-slide.is-active .ts-fxl > b, .ts-live .ts-slide.is-active .ts-fxl::before, .ts-live .ts-slide.is-active .ts-kb, .ts-live .ts-slide.is-active .ts-el[data-idle]::after, .ts-live .ts-slide.is-active .ts-trv { animation: none !important; }
 }
 /* 작은 그림(목록·편집 미리보기): 움직임 없이 전부 보이게 */
 .ts-thumb { position: relative; overflow: hidden; background: #000; aspect-ratio: 16 / 9; }
