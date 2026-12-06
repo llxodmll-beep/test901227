@@ -524,11 +524,14 @@
             if (k >= 0) { deck.slides[k] = ns; hit.push(k + 1); return; }
             const a = after ? deck.slides.findIndex(x => x.id === after) : -1; if (a < 0) { miss.push(ns.id); return; } /* 새 장: 정해 둔 장 바로 뒤에 끼운다 */
             deck.slides.splice(a + 1, 0, ns); hit.push(a + 2); });
-          if (!hit.length) { toast('바꿀 장을 찾지 못했습니다 (장 id 가 다릅니다)', true); return; }
+          let nrep = 0; if (P.replaceSrc && typeof P.replaceSrc === 'object') { /* 그림 바꿔 끼우기: 같은 그림을 쓰는 모든 자리를 새 그림(고화질 등)으로 */
+            const fix = h => { if (h && typeof h.src === 'string' && P.replaceSrc[h.src]) { h.src = P.replaceSrc[h.src]; nrep++; } };
+            fix(deck.bg); deck.slides.forEach(s => { fix(s.bg); fix(s.image); (s.els || []).forEach(e => { if (e.type === 'image') fix(e); }); }); }
+          if (!hit.length && !nrep) { toast('바꿀 장 · 그림을 찾지 못했습니다 (id · 그림 이름이 다릅니다)', true); return; }
           if (P.renumber) { const N = deck.slides.length; /* 쪽 번호 글(id fp: 「n / N」) · 진행 막대(id fb)를 장 수에 맞춘다 */
             deck.slides.forEach((s, k) => (s.els || []).forEach(e => { if (e.id === 'fp' && /^\s*\d+\s*\/\s*\d+\s*$/.test(String(e.html || '').replace(/<[^>]*>/g, ''))) e.html = `${k + 1} / ${N}`; if (e.id === 'fb' && +P.renumber > 0) e.w = Math.round(+P.renumber * (k + 1) / N); })); }
           TSEdit.select([]); changed(true); snapshot(); panel();
-          toast(`${hit.join(' · ')}장을 바꿨습니다${miss.length ? ` (못 찾은 장 ${miss.length}개)` : ''}. 확인한 뒤 [저장] 을 눌러 주세요. 직전 모습은 보관함에 30일 남고 [되돌리기] 로도 돌아갑니다`, false, 10000); return; }
+          toast(`${hit.length ? hit.join(' · ') + '장을 바꿨습니다' : ''}${nrep ? `${hit.length ? ' · ' : ''}그림 ${nrep}곳을 바꿨습니다` : ''}${miss.length ? ` (못 찾은 장 ${miss.length}개)` : ''}. 확인한 뒤 [저장] 을 눌러 주세요. 직전 모습은 보관함에 30일 남고 [되돌리기] 로도 돌아갑니다`, false, 10000); return; }
         if (h && h.id && h.id !== id && !confirm(`이 파일은 다른 교안(「${h.id}」)을 맡겼던 수정본입니다.\n그래도 지금 교안의 내용을 이 파일로 바꿀까요?`)) return;
         if (h && h.base && deck._base && h.base !== deck._base && !confirm('Claude 에게 맡긴 뒤에 이 교안이 저장소에서 바뀌었습니다.\n수정본으로 바꾸면 그 사이에 고친 내용은 들어 있지 않습니다. 계속할까요?\n(지금 모습은 보관함에 30일 남습니다.)')) return;
         const n = TSStore.diff(deck, d); await TSStore.keepPut(deck, h ? 'Claude 수정본을 가져오기 전 모습' : '파일에서 가져오기 전 모습'); const base = deck._base; d.id = id; if (deck.folder && !d.folder) d.folder = deck.folder; deck = d; if (base !== undefined) deck._base = base; cur = Math.min(cur, deck.slides.length - 1); $('deckTitle').value = deck.title || ''; TSEdit.select([]); changed(true); snapshot(); panel();
