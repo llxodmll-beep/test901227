@@ -527,11 +527,17 @@
           let nrep = 0; if (P.replaceSrc && typeof P.replaceSrc === 'object') { /* 그림 바꿔 끼우기: 같은 그림을 쓰는 모든 자리를 새 그림(고화질 등)으로 */
             const fix = h => { if (h && typeof h.src === 'string' && P.replaceSrc[h.src]) { h.src = P.replaceSrc[h.src]; nrep++; } };
             fix(deck.bg); deck.slides.forEach(s => { fix(s.bg); fix(s.image); (s.els || []).forEach(e => { if (e.type === 'image') fix(e); }); }); }
-          if (!hit.length && !nrep) { toast('바꿀 장 · 그림을 찾지 못했습니다 (id · 그림 이름이 다릅니다)', true); return; }
+          let nbg = 0; if (P.bg && typeof P.bg === 'object') { /* 배경만 바꾸기: { 장 id: { 칸: 값 } } — 장의 글 · 요소는 그대로, 배경 칸만 고친다 (null 은 그 칸을 지운다) */
+            Object.keys(P.bg).forEach(sid => { const s = deck.slides.find(x => x.id === sid), q = P.bg[sid]; if (!s || !q || typeof q !== 'object') return;
+              const b = Object.assign({}, s.bg || {}); Object.keys(q).forEach(k => { if (q[k] === null) delete b[k]; else b[k] = q[k]; }); s.bg = b; nbg++; }); nrep += nbg; }
+          let ntx = 0; if (P.replaceText && typeof P.replaceText === 'object') { /* 글 바꾸기: { 옛 글: 새 글 } — 모든 장의 글 · 원본 요소 안에서 그 글이 있는 곳만 */
+            const ks = Object.keys(P.replaceText).filter(k => k && typeof P.replaceText[k] === 'string');
+            deck.slides.forEach(s => (s.els || []).forEach(e => { if (typeof e.html !== 'string') return; let h = e.html; ks.forEach(k => { h = h.split(k).join(P.replaceText[k]); }); if (h !== e.html) { e.html = h; ntx++; } })); nrep += ntx; }
+          if (!hit.length && !nrep) { toast('바꿀 장 · 그림 · 배경을 찾지 못했습니다 (id · 그림 이름이 다릅니다)', true); return; }
           if (P.renumber) { const N = deck.slides.length; /* 쪽 번호 글(id fp: 「n / N」) · 진행 막대(id fb)를 장 수에 맞춘다 */
             deck.slides.forEach((s, k) => (s.els || []).forEach(e => { if (e.id === 'fp' && /^\s*\d+\s*\/\s*\d+\s*$/.test(String(e.html || '').replace(/<[^>]*>/g, ''))) e.html = `${k + 1} / ${N}`; if (e.id === 'fb' && +P.renumber > 0) e.w = Math.round(+P.renumber * (k + 1) / N); })); }
           TSEdit.select([]); changed(true); snapshot(); panel();
-          toast(`${hit.length ? hit.join(' · ') + '장을 바꿨습니다' : ''}${nrep ? `${hit.length ? ' · ' : ''}그림 ${nrep}곳을 바꿨습니다` : ''}${miss.length ? ` (못 찾은 장 ${miss.length}개)` : ''}. 확인한 뒤 [저장] 을 눌러 주세요. 직전 모습은 보관함에 30일 남고 [되돌리기] 로도 돌아갑니다`, false, 10000); return; }
+          toast(`${hit.length ? hit.join(' · ') + '장을 바꿨습니다' : ''}${nrep ? `${hit.length ? ' · ' : ''}${nbg ? `배경 ${nbg}장` : ''}${nrep > nbg + ntx ? `${nbg ? ' · ' : ''}그림 ${nrep - nbg - ntx}곳` : ''}${ntx ? `${nrep > ntx ? ' · ' : ''}글 ${ntx}곳` : ''}을 바꿨습니다` : ''}${miss.length ? ` (못 찾은 장 ${miss.length}개)` : ''}. 확인한 뒤 [저장] 을 눌러 주세요. 직전 모습은 보관함에 30일 남고 [되돌리기] 로도 돌아갑니다`, false, 10000); return; }
         if (h && h.id && h.id !== id && !confirm(`이 파일은 다른 교안(「${h.id}」)을 맡겼던 수정본입니다.\n그래도 지금 교안의 내용을 이 파일로 바꿀까요?`)) return;
         if (h && h.base && deck._base && h.base !== deck._base && !confirm('Claude 에게 맡긴 뒤에 이 교안이 저장소에서 바뀌었습니다.\n수정본으로 바꾸면 그 사이에 고친 내용은 들어 있지 않습니다. 계속할까요?\n(지금 모습은 보관함에 30일 남습니다.)')) return;
         const n = TSStore.diff(deck, d); await TSStore.keepPut(deck, h ? 'Claude 수정본을 가져오기 전 모습' : '파일에서 가져오기 전 모습'); const base = deck._base; d.id = id; if (deck.folder && !d.folder) d.folder = deck.folder; deck = d; if (base !== undefined) deck._base = base; cur = Math.min(cur, deck.slides.length - 1); $('deckTitle').value = deck.title || ''; TSEdit.select([]); changed(true); snapshot(); panel();

@@ -587,6 +587,30 @@
   {
    "src": "media/tongje-v-closing.mp4",
    "name": "통제단 교안 · 42장 마무리 배경 영상(힉스필드 반복 영상)"
+  },
+  {
+   "src": "media/profile-v-cover.mp4",
+   "name": "김태의 프로필 · 표지 배경 영상(힉스필드 반복 영상)"
+  },
+  {
+   "src": "media/profile-v-sec1.mp4",
+   "name": "김태의 프로필 · 1부 표지 배경 영상"
+  },
+  {
+   "src": "media/profile-v-sec2.mp4",
+   "name": "김태의 프로필 · 2부 표지 배경 영상"
+  },
+  {
+   "src": "media/profile-v-sec3.mp4",
+   "name": "김태의 프로필 · 3부 표지 배경 영상"
+  },
+  {
+   "src": "media/profile-v-sec4.mp4",
+   "name": "김태의 프로필 · 4부 표지 배경 영상"
+  },
+  {
+   "src": "media/profile-sec4.jpg",
+   "name": "김태의 프로필 · 4부 표지 그림(국가 합동훈련, 힉스필드)"
   }
  ]
 }
