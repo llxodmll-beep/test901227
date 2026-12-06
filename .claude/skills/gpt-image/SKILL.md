@@ -39,9 +39,9 @@ python3 tools/gpt-image/gpt_image.py --styles        # anime · manga · photo �
 - 400 "model does not exist" 가 나오면 모델 이름이 바뀐 것 — 목록을 다시 확인한다.
 
 ## 6. 소방 기동복 (고정 복장) — 사용자가 "소방 기동복"이라고 하면 항상 이 복장
-상세 매뉴얼: `docs/소방-기동복-레퍼런스.md` · 참고 그림: `.claude/skills/gpt-image/ref/fire-uniform-front.jpg`(앞) · `fire-uniform-back.jpg`(등)
+상세 매뉴얼: `docs/소방-기동복-레퍼런스.md` · 참고 그림: `.claude/skills/gpt-image/ref/fire-uniform-front.jpg`(앞) · `fire-uniform-back.jpg`(등) · `fire-uniform-emblem.jpg`(오른팔 소방마크)
 
-- 생성할 때 참고 그림을 **반드시 `--ref` 로 함께 준다** (보이는 쪽에 맞춰 앞·등 중 하나 또는 둘 다).
+- 생성할 때 참고 그림을 **반드시 `--ref` 로 함께 준다** (보이는 쪽에 맞춰 앞·등 중 하나 또는 둘 다, 오른팔이 보이면 소방마크 `fire-uniform-emblem.jpg` 도).
 - 프롬프트의 인물 복장 부분에 아래 고정 문구를 그대로 붙인다.
 
 ```
@@ -49,7 +49,7 @@ wearing the Korean firefighter field-duty uniform (소방 기동복): a bright s
 navy pointed shirt collar, navy shoulder yoke across the upper chest and upper back, navy epaulettes, wide navy side panels running
 from the armpits down to the hem, navy cuffs. Front: center metal zipper, two chest pockets with buttoned flaps, small gold embroidered
 fire-service eagle emblem on the left chest, plain black name tape above the right pocket (no readable name).
-Left upper sleeve: South Korean flag (Taegukgi) patch with "KOREA" in white on a blue band. Right upper sleeve: round fire-service emblem patch.
+Left upper sleeve: South Korean flag (Taegukgi) patch with "KOREA" in white on a blue band. Right upper sleeve: Korean fire-service emblem patch — a dark navy six-pointed star-shaped patch with silver-white embroidered rays, a royal-blue hexagon, an orange ring (lettering "대한민국소방 · KOREA FIRE SERVICE") around a round blue center with white "119" (see reference image fire-uniform-emblem.jpg).
 Back: on the navy yoke, large white reflective lettering "소방" (small) above a big bold "119" with three horizontal speed lines.
 Navy work trousers. Optional: black cap with gold eagle emblem.
 ```
