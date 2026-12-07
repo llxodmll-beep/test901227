@@ -326,6 +326,15 @@ EXTRA = [
 ]
 
 # ── 다원 사진 구역으로 바꿔 끼움(2026-12-07): 활동복 · 기동복 · 근무복 · (교관복 그대로) · 정복 등 · 계급장 · 패치 · (헬멧 그대로)
-from photos import ACT, MOB, DUTY, DRESS, RANK, PATCH
+from photos import ACT, MOB, DUTY, DRESS, RANK, PATCH, TURNOUT, SAFE_HELMET, HC
 _by = {c["name"]: c for c in CATS}
-CATS = CATS[:6] + [ACT, MOB, DUTY, _by["소방 교관복"], DRESS, RANK, PATCH, _by["소방헬멧"]]
+CATS = CATS[:6] + [ACT, MOB, DUTY, _by["소방 교관복"], DRESS, RANK, PATCH, TURNOUT, _by["소방헬멧"]]
+for _h in _by["소방헬멧"]["items"]:
+    if _h["id"] == "h-safe":
+        _h.update(HC, photos=SAFE_HELMET, name="현장안전점검관 안전헬멧(형광연두)",
+                  desc="현장 위험을 살피는 현장안전점검관 헬멧. 유럽형 둥근 헬멧에 안면 보호대.",
+                  points=["@현장안전점검관 = 형광연두(2021.6. 소방청, 설문 61.8%로 선정)",
+                          "#앞면 은색 새매 표장, 윗면 은색 삼각 반사 패치 · 옆 반사 줄",
+                          "#투명 안면 보호대(내림형), 옆 랜턴 거치대",
+                          "#뒤 황갈색 방염 목 가리개, 턱끈",
+                          "@그 전에는 시 · 도마다 흰색 · 노랑 · 적색 등 제각각"])

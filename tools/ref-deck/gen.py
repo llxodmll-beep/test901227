@@ -73,8 +73,13 @@ def item_slide(cat, ci, it, n, total):
     views = [ph["label"] for ph in photos] if photos else (it.get("views") or cat.get("views") or DEFAULT_VIEWS)
     vp = {} if photos else it.get("vp", {})
     X0, Y0, W, H, G = 110, 232, 530, 360, 22
+    n_ = len(views)
     for k, v in enumerate(views):
         x = X0 + (k % 2) * (W + G); y = Y0 + (k // 2) * (H + G)
+        if photos and n_ == 1: x, y, W, H = X0, Y0, 2 * 530 + G, 2 * 360 + G
+        elif photos and n_ == 2: x, y, W, H = X0 + k * (530 + G), Y0, 530, 2 * 360 + G
+        elif photos and n_ == 3 and k == 2: x, y, W, H = X0, Y0 + 360 + G, 2 * 530 + G, 360
+        else: W, H = 530, 360
         if photos:
             els.append(S(p, x, y, W, H, "#FFFFFF", shape="round", radius=14, stroke=LINE, sw=2,
                          anim="fade", dur=0.4, delay=0.15 + 0.08 * k))
@@ -108,7 +113,7 @@ def item_slide(cat, ci, it, n, total):
     els.append(T(p, RX + 34, y, RW - 60, bottom - y, "<ul>%s</ul>" % pts, fs=24, color=INK, weight=500, lh=1.38,
                  anim="fade", delay=0.45))
     if photos:
-        els.append(T(p, RX + 34, 974 - 80, RW - 60, 64, "사진 ㈜다원 dawon119.com", fs=24, color=MUT, weight=600, lh=1.3,
+        els.append(T(p, RX + 34, 974 - 80, RW - 60, 64, it.get("credit", "사진 ㈜다원 dawon119.com"), fs=24, color=MUT, weight=600, lh=1.3,
                      valign="bottom", anim="fade", delay=0.5, link="url:" + it.get("url", "https://dawon119.com/")))
     notes = "[용도] 이미지 만들 때 · 교안 그림 고를 때 참고하는 레퍼런스 장.\n"
     notes += "[설명] " + it["desc"] + "\n"
@@ -118,9 +123,9 @@ def item_slide(cat, ci, it, n, total):
     if it.get("check"):
         notes += "[확인 필요] " + it["check"] + "\n"
     if photos:
-        notes += "[사진 출처] ㈜다원(dawon119.com) 상품 사진 — 사용자 결정으로 저장소에 복사(2026-12-07). 상품: %s\n" % ", ".join(sorted(set(it.get("urls") or [it.get("url", "")])))
+        notes += (it.get("credit_note") or "[사진 출처] ㈜다원(dawon119.com) 상품 사진 — 사용자 결정으로 저장소에 복사(2026-12-07). 상품: %s" % ", ".join(sorted(set(it.get("urls") or [it.get("url", "")])))) + "\n"
         notes += "[칸] " + " / ".join("%s = %s" % (ph["label"], ph["src"]) for ph in photos) + "\n"
-        notes += "[주의] 좌측면 · 우측면 사진은 쇼핑몰에 없어 45° 측면 · 착용 사진으로 대신함. 표시 [사진] = 다원 사진에서 직접 본 것(규정 근거 아님)."
+        notes += "[주의] 좌측면 · 우측면 사진이 없어 받은 사진(전면 · 45° 측면 · 착용 등)으로 대신함. 표시 [사진] = 사진에서 직접 본 것(규정 근거 아님)."
     else:
         notes += "[사진] 전면 · 좌측면 · 우측면 · 후면 자리에 실제 사진을 넣으면 '사진 넣을 자리' 글은 지운다."
     return slide(p, els, light_bg(n), notes, time="참고")
