@@ -324,3 +324,8 @@ EXTRA = [
  "통제단장 헬멧 색 · 표식 근거, 우리 학교 교관 차림 사진",
  "소방헬기 표준 도색 보도자료 원문, 인천 소방헬기 사진 · 기종",
 ]
+
+# ── 다원 사진 구역으로 바꿔 끼움(2026-12-07): 활동복 · 기동복 · 근무복 · (교관복 그대로) · 정복 등 · 계급장 · 패치 · (헬멧 그대로)
+from photos import ACT, MOB, DUTY, DRESS, RANK, PATCH
+_by = {c["name"]: c for c in CATS}
+CATS = CATS[:6] + [ACT, MOB, DUTY, _by["소방 교관복"], DRESS, RANK, PATCH, _by["소방헬멧"]]
