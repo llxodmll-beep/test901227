@@ -34,7 +34,7 @@ def dark_bg():
     return {"fill": DBG, "fx": [{"t": "embers", "x": 30, "y": 100, "r": 60, "c": "amber", "a": 0.4, "s": 0.5, "n": 10},
                                 {"t": "sweep", "d": 0.8, "a": 0.3}]}
 
-TAGS = {"@": ("#2B8A3E", "근거"), "~": ("#6B778C", "추정"), "?": (ORG, "확인")}
+TAGS = {"@": ("#2B8A3E", "근거"), "#": ("#1F6FB2", "사진"), "~": ("#6B778C", "추정"), "?": (ORG, "확인")}
 def mark(t):
     if t[:1] in TAGS:
         c, w = TAGS[t[:1]]
@@ -69,11 +69,20 @@ def item_slide(cat, ci, it, n, total):
     els.append(S(p, 1440, 128, 370, 52, "#FFFFFF", html="<b>%s</b>" % st, fs=24, color="#2B8A3E" if ok else ORG,
                  radius=26, stroke="#2B8A3E" if ok else ORG, sw=2, anim="fade", delay=0.3))
     # 사진 자리 2×2
-    views = it.get("views") or cat.get("views") or DEFAULT_VIEWS
-    vp = it.get("vp", {})
+    photos = it.get("photos")
+    views = [ph["label"] for ph in photos] if photos else (it.get("views") or cat.get("views") or DEFAULT_VIEWS)
+    vp = {} if photos else it.get("vp", {})
     X0, Y0, W, H, G = 110, 232, 530, 360, 22
     for k, v in enumerate(views):
         x = X0 + (k % 2) * (W + G); y = Y0 + (k // 2) * (H + G)
+        if photos:
+            els.append(S(p, x, y, W, H, "#FFFFFF", shape="round", radius=14, stroke=LINE, sw=2,
+                         anim="fade", dur=0.4, delay=0.15 + 0.08 * k))
+            els.append(dict(id=nid(p), type="image", x=x + 10, y=y + 70, w=W - 20, h=H - 80, src=photos[k]["src"],
+                            fit="contain", radius=8, anim="zoom", dur=0.6, delay=0.2 + 0.08 * k))
+            els.append(T(p, x + 18, y + 16, max(170, 30 + 25 * len(v)), 42, v, fs=24, color="#FFFFFF", weight=800, align="center",
+                         valign="middle", fill=NAVY, radius=21, pad=0, lh=1.0, anim="fade", dur=0.4, delay=0.2 + 0.08 * k))
+            continue
         els.append(S(p, x, y, W, H, BOX, shape="round", radius=14, stroke=LINE, sw=2, dash="8 6",
                      anim="fade", dur=0.4, delay=0.15 + 0.08 * k))
         els.append(T(p, x + 18, y + 16, 170, 42, v, fs=24, color="#FFFFFF", weight=800, align="center", valign="middle",
@@ -95,8 +104,12 @@ def item_slide(cat, ci, it, n, total):
     els.append(T(p, RX + 34, y, RW - 60, h, hd, fs=24, color=INK, weight=600, lh=1.4, anim="fade", delay=0.35)); y += h + 18
     els.append(T(p, RX + 34, y, RW - 60, 40, "알아보는 포인트", fs=24, color=ORG, weight=800, anim="fade", delay=0.4)); y += 42
     pts = "".join("<li>%s</li>" % mark(t) for t in it["points"])
-    els.append(T(p, RX + 34, y, RW - 60, 974 - 20 - y, "<ul>%s</ul>" % pts, fs=24, color=INK, weight=500, lh=1.38,
+    bottom = 974 - 20 - (70 if photos else 0)
+    els.append(T(p, RX + 34, y, RW - 60, bottom - y, "<ul>%s</ul>" % pts, fs=24, color=INK, weight=500, lh=1.38,
                  anim="fade", delay=0.45))
+    if photos:
+        els.append(T(p, RX + 34, 974 - 80, RW - 60, 64, "사진 ㈜다원 dawon119.com", fs=24, color=MUT, weight=600, lh=1.3,
+                     valign="bottom", anim="fade", delay=0.5, link="url:" + it.get("url", "https://dawon119.com/")))
     notes = "[용도] 이미지 만들 때 · 교안 그림 고를 때 참고하는 레퍼런스 장.\n"
     notes += "[설명] " + it["desc"] + "\n"
     if it.get("prompt"):
@@ -104,7 +117,12 @@ def item_slide(cat, ci, it, n, total):
     notes += "[출처] " + (it.get("src") or "확인 필요 — 사진 · 제원 자료를 받으면 적음") + "\n"
     if it.get("check"):
         notes += "[확인 필요] " + it["check"] + "\n"
-    notes += "[사진] 전면 · 좌측면 · 우측면 · 후면 자리에 실제 사진을 넣으면 '사진 넣을 자리' 글은 지운다."
+    if photos:
+        notes += "[사진 출처] ㈜다원(dawon119.com) 상품 사진 — 사용자 결정으로 저장소에 복사(2026-12-07). 상품: %s\n" % ", ".join(sorted(set(it.get("urls") or [it.get("url", "")])))
+        notes += "[칸] " + " / ".join("%s = %s" % (ph["label"], ph["src"]) for ph in photos) + "\n"
+        notes += "[주의] 좌측면 · 우측면 사진은 쇼핑몰에 없어 45° 측면 · 착용 사진으로 대신함. 표시 [사진] = 다원 사진에서 직접 본 것(규정 근거 아님)."
+    else:
+        notes += "[사진] 전면 · 좌측면 · 우측면 · 후면 자리에 실제 사진을 넣으면 '사진 넣을 자리' 글은 지운다."
     return slide(p, els, light_bg(n), notes, time="참고")
 
 def section_slide(cat, ci, n, total):
@@ -113,7 +131,7 @@ def section_slide(cat, ci, n, total):
     els.append(T(p, 110, 300, 400, 200, "%02d" % (ci + 1), fs=180, color=ORG, weight=800, lh=1.0, font="mono", anim="blur", dur=0.8))
     els.append(T(p, 110, 520, 1600, 110, cat["name"], fs=80, color="#FFFFFF", weight=800, lh=1.2, anim="rise", dur=0.7, delay=0.2))
     els.append(T(p, 110, 650, 1600, 50, cat["sub"], fs=30, color="#C9D3E3", weight=500, lh=1.4, anim="fade", delay=0.4))
-    names = "  ·  ".join(it["name"] for it in cat["items"])
+    names = cat.get("brief") or "  ·  ".join(it["name"] for it in cat["items"])
     els.append(S(p, 110, 760, 96, 5, ORG, shape="rect", radius=0, anim="wipe", delay=0.5))
     els.append(T(p, 110, 790, 1700, 160, names, fs=28, color="#FFFFFF", weight=600, lh=1.5, anim="fade", delay=0.6))
     return slide(p, els, dark_bg(), "[구역] %s — %s" % (cat["name"], cat["sub"]), section=cat["name"], tr="fade")
@@ -135,7 +153,7 @@ def build():
     els.append(T(p, 110, 116, 1500, 90, "한 장 = 한 가지, 네 방향 사진 + 알아보는 포인트", fs=56, color=NAVY, weight=800, lh=1.2, anim="blur"))
     steps = [("사진 넣기", "편집 화면에서 점선 칸 위에 그림을 올리고 칸 크기에 맞춤(전면 · 좌측면 · 우측면 · 후면)."),
              ("포인트 고치기", "오른쪽 '알아보는 포인트'를 실제 사진과 대조해 고침. 틀린 곳은 Claude 에게 '○○ 고쳐 줘'."),
-             ("표시 읽기", "[근거] 법령 · 공식 발표로 확인 · [추정] 일반 형태라 사진으로 대조 · [확인] 아직 근거 없음 — 자료 필요."),
+             ("표시 읽기", "[근거] 법령 · 공식 발표 · [사진] 다원 상품 사진에서 본 것 · [추정] 일반 형태 · [확인] 아직 근거 없음."),
              ("그림 만들 때", "발표자 노트의 [그림 프롬프트 초안]을 복사해 쓰고, 이 장의 사진을 참고 그림으로 함께 첨부.")]
     for k, (t, d) in enumerate(steps):
         y = 260 + k * 170
@@ -145,15 +163,14 @@ def build():
     slides.append(slide(p, els, light_bg(1), "[쓰는 법] 클릭 4번. 사진 · 포인트 · 상태 · 프롬프트.")); n += 1
     # 차례(링크)
     p = "toc"; els = chrome(p, n, total, "차례")
-    els.append(T(p, 110, 116, 1500, 90, "12개 구역 — 누르면 그 구역으로 이동", fs=56, color=NAVY, weight=800, lh=1.2, anim="blur"))
+    els.append(T(p, 110, 116, 1500, 90, "%d개 구역 — 누르면 그 구역으로 이동" % len(CATS), fs=56, color=NAVY, weight=800, lh=1.2, anim="blur"))
     k0 = n + 1
     for ci, c in enumerate(CATS):
-        x = 110 + (ci % 3) * 572; y = 250 + (ci // 3) * 180
-        e = S(p, x, y, 548, 158, "#FFFFFF", radius=16, stroke=LINE, sw=2, anim="fade", delay=0.05 * ci, link="slide:sec%02d" % (ci + 1))
-        els.append(e)
-        els.append(T(p, x + 24, y + 20, 100, 60, "%02d" % (ci + 1), fs=40, color=ORG, weight=800, font="mono", anim="fade", delay=0.05 * ci, link="slide:sec%02d" % (ci + 1)))
-        els.append(T(p, x + 120, y + 22, 410, 60, c["name"], fs=32, color=NAVY, weight=800, anim="fade", delay=0.05 * ci, link="slide:sec%02d" % (ci + 1)))
-        els.append(T(p, x + 120, y + 78, 410, 70, "%d장" % len(c["items"]), fs=24, color=MUT, weight=600, anim="fade", delay=0.05 * ci, link="slide:sec%02d" % (ci + 1)))
+        x = 110 + (ci % 4) * 430; y = 236 + (ci // 4) * 186; L = "slide:sec%02d" % (ci + 1)
+        els.append(S(p, x, y, 410, 168, "#FFFFFF", radius=16, stroke=LINE, sw=2, anim="fade", delay=0.04 * ci, link=L))
+        els.append(T(p, x + 22, y + 18, 90, 50, "%02d" % (ci + 1), fs=36, color=ORG, weight=800, font="mono", anim="fade", delay=0.04 * ci, link=L))
+        els.append(T(p, x + 104, y + 20, 290, 84, c["name"], fs=28, color=NAVY, weight=800, lh=1.3, anim="fade", delay=0.04 * ci, link=L))
+        els.append(T(p, x + 104, y + 118, 290, 36, "%d장" % (len(c["items"]) + (1 if c.get("table") else 0)), fs=24, color=MUT, weight=600, anim="fade", delay=0.04 * ci, link=L))
     slides.append(slide(p, els, light_bg(2), "[차례] 칸을 누르면 그 구역 첫 장으로 이동.")); n += 1
     for ci, c in enumerate(CATS):
         slides.append(section_slide(c, ci, n, total)); n += 1
@@ -170,7 +187,7 @@ def build():
     els.append(T(p, 110, 240, 1700, 740, "<ul>%s</ul>" % "".join("<li>%s</li>" % t for t in EXTRA), fs=28, color=INK, weight=500, lh=1.5, anim="fade"))
     slides.append(slide(p, els, light_bg(3), "[보완 목록] 사용자 · Claude 가 함께 채울 목록.")); n += 1
     assert n - 1 == total, (n, total)
-    now = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
     deck = dict(app="taestep", v=1, id=ID, title=TITLE, subtitle="차량 · 항공 · 복장 · 계급장 · 헬멧 — 네 방향 참고 장",
                 audience="교안 · 이미지 제작(본인 · 팀 참고)", minutes=0, theme="paper", transition="fade", stagger=0,
                 accent=ORG, org="인천소방학교 지휘역량강화센터 지휘역량팀", footer=TITLE, folder="레퍼런스",
