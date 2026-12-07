@@ -338,3 +338,10 @@ for _h in _by["소방헬멧"]["items"]:
                           "#투명 안면 보호대(내림형), 옆 랜턴 거치대",
                           "#뒤 황갈색 방염 목 가리개, 턱끈",
                           "@그 전에는 시 · 도마다 흰색 · 노랑 · 적색 등 제각각"])
+
+# ── 블로그 「소방차의 종류 (한국 2)」 차종 반영(2026-12-07): 차량 · 헬기 장 보강 + 새 장 + 「소방정 · 구조보트」 구역
+from blog import apply as _blog_apply
+CATS = _blog_apply(CATS)
+EXTRA.insert(1, "블로그로 늘린 차종(산불전문진화차 · 화생방 3종 · 조연차 · 발전차 · 소방정 등) 실제 사진과 공식 원문(소방청 소방차 소개 · 「소방장비관리법 시행령」 별표) 대조")
+from blog import apply_photos as _blog_photos
+CATS = _blog_photos(CATS)
