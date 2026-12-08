@@ -115,7 +115,7 @@ def item_slide(cat, ci, it, n, total):
                  anim="fade", delay=0.45))
     if photos:
         els.append(T(p, RX + 34, 974 - 80, RW - 60, 64, it.get("credit", "사진 ㈜다원 dawon119.com"), fs=24, color=MUT, weight=600, lh=1.3,
-                     valign="bottom", anim="fade", delay=0.5, link="url:" + it.get("url", "https://dawon119.com/")))
+                     valign="bottom", anim="fade", delay=0.5, **({"link": "url:" + it.get("url", "https://dawon119.com/")} if it.get("url", "x") else {})))
     notes = "[용도] 이미지 만들 때 · 교안 그림 고를 때 참고하는 레퍼런스 장.\n"
     notes += "[설명] " + it["desc"] + "\n"
     if it.get("prompt"):
