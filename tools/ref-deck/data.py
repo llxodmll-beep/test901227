@@ -345,3 +345,8 @@ CATS = _blog_apply(CATS)
 EXTRA.insert(1, "블로그로 늘린 차종(산불전문진화차 · 화생방 3종 · 조연차 · 발전차 · 소방정 등) 실제 사진과 공식 원문(소방청 소방차 소개 · 「소방장비관리법 시행령」 별표) 대조")
 from blog import apply_photos as _blog_photos
 CATS = _blog_photos(CATS)
+
+# ── 기존 교안 「008. 소방 레퍼런스」 대조 보완(2026-12-08): 헬멧 4방향 시안 · 한눈에 표 · 기술구조형 · 틀린 예 · 방화복 반사띠 · 부착 규격
+from kw008 import apply as _kw008
+CATS = _kw008(CATS)
+EXTRA.insert(1, "헬멧 색: 소방청 2021(지휘관 청색 · 구조 적색/형광오렌지) ↔ 그림 기준(지휘관 청록 · 형광오렌지 = 운전원 · 생활안전 · 특수차) — 인천 지침 · 실물 확인")
