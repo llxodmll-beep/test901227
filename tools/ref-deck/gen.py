@@ -77,6 +77,8 @@ def item_slide(cat, ci, it, n, total):
     for k, v in enumerate(views):
         x = X0 + (k % 2) * (W + G); y = Y0 + (k // 2) * (H + G)
         if photos and n_ == 1: x, y, W, H = X0, Y0, 2 * 530 + G, 2 * 360 + G
+        elif photos and n_ in (5, 6):
+            W = (2 * 530 + G - 2 * G) // 3; H = 360; x = X0 + (k % 3) * (W + G); y = Y0 + (k // 3) * (H + G)
         elif photos and n_ == 2 and it.get("stack"): x, y, W, H = X0, Y0 + k * (360 + G), 2 * 530 + G, 360
         elif photos and n_ == 2: x, y, W, H = X0 + k * (530 + G), Y0, 530, 2 * 360 + G
         elif photos and n_ == 3 and k == 2: x, y, W, H = X0, Y0 + 360 + G, 2 * 530 + G, 360
