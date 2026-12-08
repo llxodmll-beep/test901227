@@ -206,3 +206,22 @@ TURNOUT = dict(name="방화복 세트 · 화학보호복", sub="개인보호장�
           "?국내 보급 기준 · 인증(KFI · KS) 확인 필요"]),
 ])
 SAFE_HELMET = [dict(src="media/ref-hancom/helmet-safety.jpg", label="측면(45°)")]
+
+# ── 우리 기관 로고 모음(사용자가 채팅으로 보내 준 그림, 2026-12-08)
+LOGO = dict(id="p-logo-ic", name="우리 기관 로고 모음", status="사용자 그림 반영",
+ photos=[dict(label="인천소방학교 교표(IFA)", src="media/ref-logo/ifa-emblem.jpg"),
+         dict(label="지휘역량강화센터 패치", src="media/ref-logo/cmd-center-patch.jpg"),
+         dict(label="인천소방 로고", src="media/ref-logo/incheon-119.png"),
+         dict(label="소방 상징(새매)", src="media/ref-logo/fire-symbol.png")],
+ desc="학교 · 센터 · 인천소방 · 소방 상징 로고를 한 장에 모은 참고 장.",
+ points=["#교표: 방패형 남색 · 연두 테, 'IFA' · 'INCHEON FIRE SERVICE ACADEMY' · '2011'",
+         "#센터 패치: 둥근 검정, '인천소방학교' · '지휘역량강화센터', 무전기 든 대원",
+         "#인천소방: 둥근 남색, 주황 '119' · 파란 물결",
+         "#소방 상징: 금색 새매 · 무궁화 · 횃불, 두 발에 관창",
+         "~교표 새매는 펜촉 · 관창을 쥠(교육기관용으로 보임)",
+         "?공식 도안 · 색 번호 확인 필요"],
+ credit="그림 사용자 제공(2026-12-08)", url="",
+ credit_note="[그림 출처] 사용자가 채팅으로 보내 준 로고 그림 4개(2026-12-08) — 저장소 taestep/media/ref-logo/ 에 복사. 교표 · 센터 패치는 기관 제작 그림, 인천소방 로고는 인천소방본부 상징, 새매는 소방 상징(「소방공무원 복제 규칙」 모자표장 도안과 같은 구성).")
+_i = [x["id"] for x in PATCH["items"]].index("p-logo")
+PATCH["items"].insert(_i + 1, LOGO)
+PATCH["brief"] = PATCH["brief"].replace("로고  ·", "로고  ·  우리 기관 로고  ·")
