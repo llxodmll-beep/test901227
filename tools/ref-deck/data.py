@@ -350,3 +350,7 @@ CATS = _blog_photos(CATS)
 from kw008 import apply as _kw008
 CATS = _kw008(CATS)
 EXTRA.insert(1, "헬멧 색: 소방청 2021(지휘관 청색 · 구조 적색/형광오렌지) ↔ 그림 기준(지휘관 청록 · 형광오렌지 = 운전원 · 생활안전 · 특수차) — 인천 지침 · 실물 확인")
+
+# ── 008 대조 2차(2026-12-09): 복장 착용 4방향(활동복 · 기동복 · 근무복) · 정복 도식 · 예장계급장 12종 · 근무복 계급장 · 헬멧 청색 원안 · 그림 고정 문장 · 47 AI
+from kw008b import apply as _kw008b
+CATS = _kw008b(CATS)
