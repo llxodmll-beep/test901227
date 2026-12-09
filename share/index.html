@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAESTEP 교안 키트 받기</title>
+<style>
+  body { margin: 0; background: #fff; color: #1b2340; font: 17px/1.65 "Pretendard", "Malgun Gothic", system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 22px 60px; }
+  h1 { font-size: 28px; margin: 0 0 6px; color: #14245a; }
+  .lead { color: #5a6278; margin: 0 0 28px; }
+  .dl { display: block; background: #14245a; color: #fff; text-decoration: none; border-radius: 12px; padding: 18px 22px; font-size: 20px; font-weight: 700; }
+  .dl small { display: block; font-weight: 400; font-size: 15px; opacity: .8; margin-top: 2px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 34px; }
+  .sub { display: block; border: 1.5px solid #c9cfdd; border-radius: 12px; padding: 14px 16px; color: #14245a; text-decoration: none; font-weight: 700; }
+  .sub small { display: block; color: #5a6278; font-weight: 400; font-size: 15px; }
+  h2 { font-size: 20px; color: #14245a; border-top: 1px solid #e3e6ee; padding-top: 22px; margin: 0 0 10px; }
+  ol { padding-left: 22px; margin: 0 0 22px; } li { margin: 4px 0; }
+  .note { background: #f3f5f9; border-radius: 10px; padding: 14px 16px; color: #3c4560; font-size: 16px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } h1 { font-size: 24px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>TAESTEP 교안 키트</h1>
+  <p class="lead">Claude 로 웹 발표용 슬라이드 교안을 만드는 도구 모음입니다.</p>
+
+  <a class="dl" href="taestep-kit.zip" download>압축 파일 받기 (taestep-kit.zip)<small>약 9MB · 앱 + 견본 교안 1개 + 설치 안내 + 붙여넣기 설정문</small></a>
+  <div class="row">
+    <a class="sub" href="0_먼저읽기_설치안내.txt" download>0. 먼저 읽기 — 설치 안내<small>처음 한 번, 6단계(20~30분)</small></a>
+    <a class="sub" href="1_붙여넣기_설정문.txt" download>1. 붙여넣기 설정문<small>복사해서 Claude 에 붙여넣기</small></a>
+  </div>
+
+  <h2>순서 한눈에</h2>
+  <ol>
+    <li>GitHub 가입 → 저장소 <b>gyoan</b> 만들기(Public, README 체크)</li>
+    <li>저장소 Settings → Pages → Source 를 <b>GitHub Actions</b> 로</li>
+    <li>claude.ai/code 에서 저장소 gyoan 열기</li>
+    <li>「붙여넣기 설정문」의 <b>[B]</b> 를 붙여넣기 → Claude 가 설치</li>
+    <li>내 주소 열기: <b>https://내아이디.github.io/gyoan/taestep/</b> → 관리자 비밀번호 정하기</li>
+  </ol>
+  <p class="note">준비물: Claude 유료 요금제(Claude Code 사용) · GitHub 무료 계정.<br>저장소가 공개이므로 개인정보는 교안에 넣지 마세요.</p>
+</main>
+</body>
+</html>
