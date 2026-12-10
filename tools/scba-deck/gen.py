@@ -235,21 +235,52 @@ light("sign", "1분", "1부 · 표지와 반출", "보이고, " + sp("바로 꺼
 dark_section("ch2", "02", "2부 · 장비 알기", "공기호흡기는<br>" + sp("무엇으로", ORL) + " 되어 있나", "구성 · 성능 · 몇 분 쓸 수 있나",
              "[시간] 0분 — 바로 다음 장으로", "2부 장비 알기", card="media/scba-p-down.jpg", photo="media/scba-bg-ch2.jpg")
 
-parts = [("면체", "얼굴 전체를 덮는 마스크. 공급밸브(호흡조절기)가 붙어 있음", "media/scba-p-mask.jpg"),
-         ("용기 · 용기밸브", "압축공기가 든 통. 밸브를 돌려 열고 닫음", "media/scba-p-set.jpg"),
-         ("압력지시계 · 경보장치", "남은 공기를 보여 주고, 적어지면 소리로 알림", "media/scba-p-valve.jpg"),
-         ("등지게", "어깨끈 · 허리벨트 · 가슴끈으로 몸에 고정", "media/scba-p-harness.jpg")]
-e = []
-for i, (t, d, src) in enumerate(parts):
-    x = 128 + i * 420
-    e += [S(x, 290, 400, 590, "card", shape="card", radius=20, step=i + 1, anim="rise"),
-          I(x + 16, 306, 368, 300, src, radius=14, step=i + 1, anim="rise", px=50, py=45),
-          T(x + 28, 628, 350, 56, t, fs=32, color="title", weight=700, step=i + 1, anim="rise"),
-          S(x + 28, 690, 50, 4, ORG, shape="rect", radius=0, step=i + 1, anim="wipe"),
-          T(x + 28, 712, 350, 150, d, fs=26, color="fg", lh=1.5, step=i + 1, anim="rise")]
-light("parts", "2분", "2부 · 구성", "크게 " + sp("네 덩어리", ORG) + "만 기억하십시오", e,
-      "[시간] 2분 · 클릭 4번\n실제 장비 1세트를 들어 보이며 설명합니다.\n(클릭) \"면체 — 얼굴 전체를 덮습니다. 앞에 붙은 것이 공기를 보내 주는 공급밸브입니다.\"\n(클릭) \"용기 — 압축공기가 들어 있습니다. 산소가 아니라 공기입니다.\"\n(클릭) \"압력지시계 — 남은 공기를 보여 주고, 적어지면 경보가 울립니다.\"\n(클릭) \"등지게 — 어깨끈, 허리벨트, 가슴끈으로 몸에 붙입니다.\"\n[출처] " + KFI + " 제4조 제1항(구성: 면체 · 고압공기용기 · 공급밸브 · 배기밸브 · 감압밸브 · 등지게 · 압력지시계 · 경보장치 · 급기호스 등) / " + BOOK + " 128~129쪽\n[그림] " + VID + " 화면(소방대원용 장비 — 우리 건물 제품과 모양이 다를 수 있음)",
-      badge="형식승인 고시 제4조")
+# 10장 — 부품 지도(드론 교안 기종 장처럼: 점 → 꺾인 선 → 이름)
+CY, OR2, RD, GN = "#5CD3FF", "#FFA94D", "#FF7B7B", "#C3E86A"
+GRP = [(CY, "면체 계통"), (OR2, "용기 계통"), (RD, "압력 · 경보"), (GN, "등지게")]
+# (번호, 이름, 설명, 무리, 점 x, 점 y, 쪽, 밑줄 y)
+PARTS = [("②", "대기호흡장치", "대기호흡 ↔ 양압호흡 전환", 0, 852, 422, "L", 560),
+         ("①", "면체", "얼굴 전체를 덮는 마스크", 0, 710, 674, "L", 690),
+         ("④", "양압조정기", "면체 안 압력을 바깥보다 높게", 0, 728, 757, "L", 820),
+         ("③", "용기밸브", "돌려서 공기를 열고 닫음", 1, 1091, 858, "L", 950),
+         ("⑧", "등지게", "어깨끈 · 허리벨트 · 가슴끈으로 고정", 3, 1288, 344, "R", 330),
+         ("⑨", "공기용기", "압축공기가 든 통 — 산소 아님", 1, 1095, 546, "R", 470),
+         ("⑤", "압력계", "남은 공기량(bar)", 2, 1316, 569, "R", 610),
+         ("⑥", "경보기", "약 75 bar 에서 소리로 알림", 2, 1311, 697, "R", 750),
+         ("⑦", "감압장치", "고압 공기의 압력을 낮춤", 1, 1095, 794, "R", 890)]
+STEP = {0: 1, 1: 2, 2: 3, 3: 4}
+e = [S(128, 80, 44, 4, ORG, shape="rect", radius=0, anim="wipe"),
+     T(188, 62, 1100, 36, "2부 · 구성 — 공기호흡기 10개 부품", fs=24, color=ORL, weight=700, ls=0.12, anim="fade"),
+     T(128, 104, 1200, 84, "부품은 열 개, 기억은 " + sp("네 덩어리", ORL), fs=60, color="#FFFFFF", weight=700, lh=1.3, anim="rise", delay=0.1),
+     T(128, 190, 1200, 44, sp("기억 포인트", ORL) + "　면체 · 용기 · 압력계와 경보기 · 등지게", fs=26, color=SUB, anim="fade", delay=0.3),
+     T(1300, 62, 492, 36, "그림 출처 · 1급 소방안전관리자 교재", fs=24, color="#8FA3BF", align="right", anim="fade")]
+for (no, nm, d, g, px, py, side, ly) in PARTS:
+    c = GRP[g][0]; st = STEP[g]
+    if side == "L":
+        x0, x1, tx, al = 110, 470, 110, "left"
+        e += [S(x0, ly - 1, 360, 3, c, shape="rect", radius=0, step=st, anim="wipe", op=0.85), L(x1, ly, px, py, stroke=c, sw=3, step=st, anim="fade", op=0.85)]
+    else:
+        x0, x1, tx, al = 1450, 1810, 1450, "right"
+        e += [S(x0, ly - 1, 360, 3, c, shape="rect", radius=0, step=st, anim="wipe", op=0.85), L(x0, ly, px, py, stroke=c, sw=3, step=st, anim="fade", op=0.85)]
+    e += [S(px - 15, py - 15, 30, 30, "rgba(8,18,34,0.55)", shape="ellipse", stroke=c, sw=4, step=st, anim="pop", idle="ripple", idleC="255,255,255", idleA=0.35, idleP=2.6),
+          S(px - 5, py - 5, 10, 10, c, shape="ellipse", step=st, anim="pop"),
+          T(tx, ly - 52, 360, 48, sp(no, c) + " " + nm, fs=32, color="#FFFFFF", weight=700, align=al, lh=1.4, step=st, anim="fade"),
+          T(110 if side == "L" else 1410, ly + 8, 400, 40, d, fs=24, color=SUB, align=al, lh=1.4, step=st, anim="fade", x_=0)]
+# ⑩ 보조마스크 — 사진에 없어 왼쪽 위 작은 카드로
+e += [I(110, 268, 150, 170, "media/scba-parts-aux.jpg", radius=14, step=1, anim="zoom"),
+      T(280, 288, 300, 48, sp("⑩", CY) + " 보조마스크", fs=32, color="#FFFFFF", weight=700, step=1, anim="fade"),
+      T(280, 342, 300, 80, "구조할 사람에게 씌우는<br>여분 마스크(제품에 따라)", fs=24, color=SUB, lh=1.4, step=1, anim="fade"),
+      S(110, 451, 360, 3, CY, shape="rect", radius=0, step=1, anim="wipe", op=0.85)]
+# 네 덩어리 범례(아래 가운데)
+for i, (c, t) in enumerate(GRP):
+    x = 600 + i * 185
+    e += [S(x, 1010, 18, 18, c, shape="ellipse", step=i + 1, anim="pop"),
+          T(x + 28, 996, 160, 40, t, fs=24, color="#FFFFFF", weight=600, step=i + 1, anim="fade")]
+for el in e: el.pop("x_", None)
+slides.append(dict(id="parts", layout="free", time="2분", bare=True, tr="fade",
+                   bg={"src": "media/scba-parts-hero.jpg", "tone": "none", "dim": 0, "motion": "zoom-in", "speed": 0.4, "amt": 0.3,
+                       "fx": [{"t": "dust", "n": 10, "c": "white", "a": 0.15}]}, els=e,
+                   notes="[시간] 2분 · 클릭 4번 — 실제 장비 1세트를 들어 보이며 설명\n(클릭 1 · 하늘색 면체 계통) \"얼굴에 쓰는 면체, 앞의 양압조정기(고시 이름: 공급밸브)가 면체 안을 바깥보다 높은 압력으로 만들어 연기가 못 들어오게 합니다. 호스의 대기호흡장치로 대기호흡과 양압호흡을 바꿉니다. 보조마스크는 구조할 사람에게 씌우는 여분 마스크로, 없는 제품도 있습니다.\"\n(클릭 2 · 주황 용기 계통) \"공기용기에는 산소가 아니라 압축공기가 들어 있습니다. 아래 용기밸브를 돌려 열고, 감압장치(고시 이름: 감압밸브)가 높은 압력을 낮춰 줍니다.\"\n(클릭 3 · 빨강 압력 · 경보) \"압력계로 남은 공기를 보고, 적어지면 경보기가 울립니다.\"\n(클릭 4 · 연두 등지게) \"등지게로 몸에 붙입니다.\"\n\"부품은 열 개지만, 기억은 네 덩어리면 됩니다.\"\n[출처] 부품 이름 · 번호: 사용자 제공 「공기호흡기 구성」 그림(출처 표기: 1급 소방안전관리자 1권 교재) — 교재 원문 쪽수 대조 필요 / " + KFI + " 제4조 제1항(구성: 면체 · 고압공기용기 · 공급밸브 · 배기밸브 · 감압밸브 · 등지게 · 압력지시계 · 경보장치 · 급기호스 등) / 대기호흡 ↔ 양압호흡 전환: " + BOOK + " 388쪽 실기평가표 / 경보 약 75 bar: " + KFI + " 제4조 제9항\n[구분] 네 덩어리 묶음은 강사 정리 · 보조마스크 설명은 일반적 용도(확인 필요 — 비치 제품 사용설명서)\n[그림] 큰 장비 사진은 ChatGPT 로 만든 설명용 그림(2026-12-10), 보조마스크 작은 그림은 위 교재 그림에서 오려 냄 — 우리 건물 제품과 모양이 다를 수 있음"))
 
 st = [("30", "분 이상", "사용시간", "40 L/분으로 숨 쉴 때 · 15분 단위(30 · 45 · 60분 …)"),
       ("75", "bar 안팎", "경보 압력", "7.5 ± 0.5 MPa 에서 경보가 울려야 함"),
