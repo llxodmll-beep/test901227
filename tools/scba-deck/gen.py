@@ -62,7 +62,7 @@ def cnt(v):
 slides = []
 
 # ── 배경
-LT = "media/drone2nd-white-bg.jpg"; DKBG = "media/drone2nd-dark-bg.jpg"
+LT = "media/scba-bg-light-1.jpg"; DKBG = "media/drone2nd-dark-bg.jpg"
 LT_FX = [
     [{"t": "aura", "x": 86, "y": 22, "r": 34, "c": "orange", "a": 0.35, "s": 0.6}, {"t": "aura", "x": 8, "y": 88, "r": 30, "c": "sky", "a": 0.4, "s": 0.7},
      {"t": "dots", "x": 90, "y": 70, "r": 12, "c": "navy", "a": 0.25}, {"t": "flow", "y": 86, "r": 10, "c": "navy", "a": 0.18, "s": 0.5},
@@ -75,12 +75,14 @@ LT_FX = [
      {"t": "dust", "n": 12, "c": "navy", "a": 0.22}],
 ]
 lt_i = [0]
+PFX = [{"t": "dust", "n": 10, "c": "white", "a": 0.18}]
+GEN = "\n[배경 그림] ChatGPT 로 만든 설명용 그림(2026-12-10) — 실제 제품 · 장소 사진이 아님"
 def lbg():
     k = lt_i[0] % 3; lt_i[0] += 1
     return {"src": LT, "tone": "none", "dim": 0, "motion": "pan-right" if lt_i[0] % 2 else "pan-left", "speed": 0.4, "amt": 0.35, "fx": LT_FX[k]}
 
-def dbg(fx=None, motion="zoom-in"):
-    return {"src": DKBG, "tone": "none", "dim": 0, "motion": motion, "speed": 0.5, "amt": 0.5,
+def dbg(fx=None, motion="zoom-in", src=None):
+    return {"src": src or DKBG, "tone": "none", "dim": 0, "motion": motion, "speed": 0.5, "amt": 0.5,
             "fx": (fx or []) + [{"t": "embers", "n": 16, "c": "amber", "a": 0.35, "s": 0.6}, {"t": "sweep", "c": "white", "a": 0.25, "d": 1.4}]}
 
 def light(id, time, kicker, title, els, notes, badge=None, tip=None, tipstep=None, section=None, tfs=56):
@@ -99,19 +101,20 @@ def light(id, time, kicker, title, els, notes, badge=None, tip=None, tipstep=Non
     if section: s["section"] = section
     slides.append(s)
 
-def dark_section(id, num, kicker, title, sub, notes, section, card=None, vcard=None, time=""):
+def dark_section(id, num, kicker, title, sub, notes, section, card=None, vcard=None, time="", photo=None):
     """어두운 장 구분 — 왼쪽 글 · 오른쪽 실제 영상 화면 카드."""
     e = [T(128, 220, 400, 150, num, fs=150, color=DK, weight=700, lh=1, font="mono", anim="fade", alpha=0.9),
          S(128, 404, 72, 6, ORG, shape="rect", radius=0, anim="wipe", delay=0.1),
          T(220, 388, 640, 40, kicker, fs=24, color=ORL, weight=700, ls=0.16, anim="fade", delay=0.15),
          T(128, 448, 860, 260, title, fs=88, color="#FFFFFF", weight=700, lh=1.18, anim="rise", delay=0.3, dur=1),
          T(128, 724, 820, 170, sub, fs=30, color=SUB, lh=1.5, anim="rise", delay=0.6)]
-    if card:
+    if card and not photo:
         e.append(I(1060, 150, 740, 780, card, radius=28, kb="zoom-in", kbSpeed=0.5, kbAmt=0.5, anim="zoom", delay=0.2, dur=1.2, shadow=True, shine=True))
-    if vcard:
+    if vcard and not photo:
         e.append(I(1060, 150, 740, 780, vcard[1], vsrc=vcard[0], zoom=1.3, px=50, py=12, radius=28, anim="zoom", delay=0.2, dur=1.2, shadow=True))
-    e.append(S(1060, 870, 740, 60, "rgba(11,27,51,0.78)", "중앙소방학교 교육 영상 화면", fs=24, color=SUB, shape="rect", radius=0, weight=500, anim="fade", delay=0.8))
-    s = dict(id=id, layout="free", bare=True, tr="zoom", bg=dbg(), els=e, notes=notes, section=section)
+    if not photo:
+        e.append(S(1060, 870, 740, 60, "rgba(11,27,51,0.78)", "중앙소방학교 교육 영상 화면", fs=24, color=SUB, shape="rect", radius=0, weight=500, anim="fade", delay=0.8))
+    s = dict(id=id, layout="free", bare=True, tr="zoom", bg=dbg(src=photo, fx=PFX) if photo else dbg(), els=e, notes=(notes + GEN) if photo else notes, section=section)
     if time: s["time"] = time
     slides.append(s)
 
@@ -128,19 +131,16 @@ for i, (k, v, x, w) in enumerate(meta):
     e += [T(x, y, w, 34, k, fs=24, color=ORL if i < 2 else DK, weight=700, ls=0.1, anim="fade", delay=1 + i * 0.08),
           T(x, y + 34, w, 44, v, fs=28, color="#FFFFFF", weight=600, anim="fade", delay=1 + i * 0.08)]
     if i >= 2: e.append(S(x, y + 82, 200, 2, "#7F8DA3", shape="rect", radius=0, anim="fade", delay=1.1))
-e += [I(1060, 110, 740, 820, "media/scba-v-don.jpg", vsrc="media/scba-v-don.mp4", zoom=1.3, px=50, py=12, radius=28, anim="zoom", delay=0.3, dur=1.3, shadow=True),
-      S(1060, 870, 740, 60, "rgba(11,27,51,0.78)", "중앙소방학교 교육 영상 — 공기호흡기 장착", fs=24, color=SUB, shape="rect", radius=0, weight=500, anim="fade", delay=1)]
-slides.append(dict(id="cover", layout="free", bare=True, tr="fade", section="도입", bg=dbg(), els=e,
-                   notes="[시간] 교육 시작 전\n교육 시작 전에 띄워 두는 표지입니다. 일시 · 장소 · 강사는 빈칸이며, 편집 화면에서 글상자를 눌러 채웁니다.\n오른쪽 카드는 중앙소방학교 영상의 장착 장면이 소리 없이 반복됩니다.\n[출처] 교안 전체 근거: " + REF + "\n[영상] " + VID + " — 1분 26초 ~ 2분 9초 부분(등지게 · 면체 · 양압 확인)"))
+slides.append(dict(id="cover", layout="free", bare=True, tr="fade", section="도입", bg=dbg(PFX, src="media/scba-bg-cover.jpg"), els=e,
+                   notes="[시간] 교육 시작 전\n교육 시작 전에 띄워 두는 표지입니다. 일시 · 장소 · 강사는 빈칸이며, 편집 화면에서 글상자를 눌러 채웁니다.\n[출처] 교안 전체 근거: " + REF + GEN))
 
 e = [S(128, 250, 72, 6, ORG, shape="rect", radius=0, anim="wipe", delay=0.1, emph="pulse", emphAt=0),
      T(220, 232, 700, 40, "첫 질문 · 손을 들어 주십시오", fs=24, color=ORL, weight=700, ls=0.12, anim="fade", delay=0.15),
      T(128, 286, 900, 400, "우리 건물<br>공기호흡기,<br>" + sp("꺼내 써 본 분", ORL) + "<br>계십니까?", fs=80, color="#FFFFFF", weight=700, lh=1.16, anim="rise", delay=0.3, dur=1),
      T(128, 712, 860, 170, "불이 나면 이 장비를 가장 먼저 꺼내는 사람은<br>소방대가 아니라 " + sp("건물에 있는 우리", "#FFFFFF") + "입니다.", fs=32, color=SUB, lh=1.55, step=1, anim="rise"),
-     I(1060, 150, 740, 780, "media/scba-p-set.jpg", radius=28, kb="zoom-in", kbSpeed=0.4, kbAmt=0.5, anim="zoom", delay=0.2, dur=1.2, shadow=True, px=50, py=45),
-     S(1060, 870, 740, 60, "rgba(11,27,51,0.78)", "중앙소방학교 교육 영상 화면", fs=24, color=SUB, shape="rect", radius=0, weight=500, anim="fade", delay=0.8)]
-slides.append(dict(id="ask", layout="free", time="1분", bare=True, tr="fade", bg=dbg(), els=e,
-                   notes="[시간] 1분 · 클릭 1번\n\"우리 건물에 공기호흡기가 있는 분, 손 들어 보십시오. (손을 든 채로) 그중에 실제로 꺼내서 써 본 분은 손을 그대로 들고 계십시오.\" 대부분 손을 내립니다.\n(클릭) \"불이 나면 이 장비를 가장 먼저 꺼내는 사람은 소방대가 아니라 건물에 있는 여러분입니다. 오늘은 80명 모두 한 번씩 직접 써 보고 나갑니다.\"\n[구분] 강사 의견(문제 제기)\n[그림] " + VID + " 화면(조립 장면)"))
+     ]
+slides.append(dict(id="ask", layout="free", time="1분", bare=True, tr="fade", bg=dbg(PFX, src="media/scba-bg-ask.jpg"), els=e,
+                   notes="[시간] 1분 · 클릭 1번\n\"우리 건물에 공기호흡기가 있는 분, 손 들어 보십시오. (손을 든 채로) 그중에 실제로 꺼내서 써 본 분은 손을 그대로 들고 계십시오.\" 대부분 손을 내립니다.\n(클릭) \"불이 나면 이 장비를 가장 먼저 꺼내는 사람은 소방대가 아니라 건물에 있는 여러분입니다. 오늘은 80명 모두 한 번씩 직접 써 보고 나갑니다.\"\n[구분] 강사 의견(문제 제기)" + GEN))
 
 ag = [("24분", "이론", "왜 · 어디에 · 어떻게 · 주의 · 시범"), ("4분", "실습 안내", "조 · 짝 · 착용 카드 · 안전"),
       ("84분", "실습 7회전", "2인 1조 · 6레인 · 회전당 12분"), ("8분", "정리", "활동지 풀이 · 질의 · 장비 정리")]
@@ -173,7 +173,7 @@ light("why", "2분", "도입 · 왜 배우나", "장비를 " + sp("관리", ORG)
 
 # ═════════════════════════════ 1부 우리 건물은 대상인가
 dark_section("ch1", "01", "1부 · 우리 건물", "우리 건물은<br>" + sp("비치 대상", ORL) + "입니까", "어떤 건물에, 몇 개를, 어디에 두는가",
-             "[시간] 0분 — 바로 다음 장으로\n\"먼저 우리 건물이 공기호흡기를 둬야 하는 건물인지 보겠습니다.\"\n[그림] " + VID + " 화면", "1부 우리 건물", card="media/scba-p-check.jpg")
+             "[시간] 0분 — 바로 다음 장으로\n\"먼저 우리 건물이 공기호흡기를 둬야 하는 건물인지 보겠습니다.\"", "1부 우리 건물", card="media/scba-p-check.jpg", photo="media/scba-bg-ch1.jpg")
 
 e = []
 grp = [("7층 이상 관광호텔", "관광호텔 용도로 쓰는 층", "방열복 · 방화복 · " + sp("공기호흡기", ORG) + " · 인공소생기", ACC),
@@ -233,7 +233,7 @@ light("sign", "1분", "1부 · 표지와 반출", "보이고, " + sp("바로 꺼
 
 # ═════════════════════════════ 2부 장비 알기
 dark_section("ch2", "02", "2부 · 장비 알기", "공기호흡기는<br>" + sp("무엇으로", ORL) + " 되어 있나", "구성 · 성능 · 몇 분 쓸 수 있나",
-             "[시간] 0분 — 바로 다음 장으로\n[그림] " + VID + " 화면", "2부 장비 알기", card="media/scba-p-down.jpg")
+             "[시간] 0분 — 바로 다음 장으로", "2부 장비 알기", card="media/scba-p-down.jpg", photo="media/scba-bg-ch2.jpg")
 
 parts = [("면체", "얼굴 전체를 덮는 마스크. 공급밸브(호흡조절기)가 붙어 있음", "media/scba-p-mask.jpg"),
          ("용기 · 용기밸브", "압축공기가 든 통. 밸브를 돌려 열고 닫음", "media/scba-p-set.jpg"),
@@ -288,7 +288,7 @@ light("time", "1분", "2부 · 몇 분 쓸 수 있나", "적힌 시간보다 " +
 
 # ═════════════════════════════ 3부 안전하게 쓰기
 dark_section("ch3", "03", "3부 · 안전하게 쓰기", "이것만은<br>" + sp("반드시", ORL) + " 지킵니다", "사용 원칙 · 경보 · 점검과 관리",
-             "[시간] 0분 — 바로 다음 장으로\n[그림] " + VID + " 화면", "3부 안전하게 쓰기", card="media/scba-p-posi.jpg")
+             "[시간] 0분 — 바로 다음 장으로", "3부 안전하게 쓰기", card="media/scba-p-posi.jpg", photo="media/scba-bg-ch3.jpg")
 
 rules = [("01", "연기 밖에서 쓰고, 연기 밖에서 벗는다", "면체는 오염된 곳에서 벗지 않습니다 — 안전한 곳으로 나와서", "교재 130쪽 ④"),
          ("02", "경보가 울리면 즉시 나온다", "일을 마저 하지 않습니다. 들어간 길로 바로 나옵니다", "소방전술 2 · 95쪽"),
@@ -307,13 +307,12 @@ light("rules", "2분", "3부 · 사용 원칙", "네 가지 원칙", e,
       "[시간] 2분 · 클릭 4번\n(클릭) \"첫째, 면체는 연기가 없는 곳에서 쓰고, 연기가 없는 곳으로 나와서 벗습니다. 연기가 엷어 보여도 벗지 않습니다.\"\n(클릭) \"둘째, 경보가 울리면 하던 일을 멈추고 즉시 나옵니다.\"\n(클릭) \"셋째, 용기에는 공기만 넣습니다. 산소를 넣으면 안 됩니다. 제품에 붉은 글씨로 표시가 있습니다.\"\n(클릭) \"넷째, 혼자 들어가지 않습니다. 오늘 실습도 2인 1조로 합니다.\"\n[출처] " + BOOK + " 130쪽 ④(오염 지역에서 면체를 벗지 않음) · 133쪽(2인 1조 이상) / 중앙소방학교 2026 공통교재 「소방전술 2」 95쪽(경보 시 즉시 탈출) / " + KFI + " 제20조 제7호(적색 '산소를 사용해서는 아니됨' 표시)\n[구분] 교재는 소방대원 기준 — 소방안전관리자는 '초기대응 · 피난 유도 · 구조 보조' 범위에서 쓰도록 강조",
       badge="교재 · 고시")
 
-e = [T(128, 300, 900, 360, "경보가 울리면,<br>" + sp("기다리지 말고", ORL) + "<br>나옵니다", fs=92, color="#FFFFFF", weight=700, lh=1.16, anim="blur", delay=0.2, dur=1.2),
-     T(128, 720, 860, 160, "경보 뒤에 남은 200 L 는 1분에 40 L 로 숨 쉴 때<br>약 5분입니다. 긴장하면 그보다 짧습니다.", fs=30, color=SUB, lh=1.55, step=1, anim="rise"),
-     S(1120, 250, 600, 600, "rgba(255,255,255,0.04)", "", shape="ellipse", stroke=ORL, sw=6, anim="zoom", delay=0.3, idle="ripple", idleC="255,169,77", idleA=0.6, idleP=2.4),
-     T(1120, 400, 600, 200, cnt(75), fs=180, color="#FFFFFF", weight=700, font="mono", align="center", lh=1, anim="pop", delay=0.5),
-     T(1120, 600, 600, 60, "bar 안팎 · 경보", fs=34, color=ORL, weight=700, align="center", anim="fade", delay=0.7)]
-slides.append(dict(id="alarm", layout="free", time="1분", bare=True, tr="fade", bg=dbg([{"t": "ring", "x": 74, "y": 50, "r": 22, "c": "red", "a": 0.45, "s": 0.9}]), els=e,
-                   notes="[시간] 1분 · 클릭 1번\n\"이 장 하나만 기억하셔도 됩니다. 경보가 울리면 기다리지 말고 나옵니다.\"\n(클릭) \"경보 뒤에 남은 200리터는 가만히 쉬어도 5분 정도입니다. 긴장하면 훨씬 짧습니다.\"\n[검산] 200 ÷ 40 = 5\n[출처] " + KFI + " 제4조 제9항 제1호 / 중앙소방학교 2026 공통교재 「소방전술 2」 95쪽(경보 시 즉시 탈출)\n[구분] '약 5분'은 강사 계산값 — 법정 기준 아님"))
+e = [T(128, 150, 330, 150, cnt(75), fs=150, color=ORL, weight=700, font="mono", lh=1, anim="pop", delay=0.2),
+     T(440, 214, 560, 60, "bar 안팎에서 경보", fs=36, color="#FFFFFF", weight=700, anim="fade", delay=0.4),
+     T(128, 340, 900, 360, "경보가 울리면,<br>" + sp("기다리지 말고", ORL) + "<br>나옵니다", fs=92, color="#FFFFFF", weight=700, lh=1.16, anim="blur", delay=0.3, dur=1.2),
+     T(128, 740, 860, 160, "경보 뒤에 남은 200 L 는 1분에 40 L 로 숨 쉴 때<br>약 5분입니다. 긴장하면 그보다 짧습니다.", fs=30, color=SUB, lh=1.55, step=1, anim="rise")]
+slides.append(dict(id="alarm", layout="free", time="1분", bare=True, tr="fade", bg=dbg([{"t": "ring", "x": 77, "y": 36, "r": 20, "c": "red", "a": 0.45, "s": 0.9}], src="media/scba-bg-alarm.jpg"), els=e,
+                   notes="[시간] 1분 · 클릭 1번\n\"이 장 하나만 기억하셔도 됩니다. 경보가 울리면 기다리지 말고 나옵니다.\"\n(클릭) \"경보 뒤에 남은 200리터는 가만히 쉬어도 5분 정도입니다. 긴장하면 훨씬 짧습니다.\"\n[검산] 200 ÷ 40 = 5\n[출처] " + KFI + " 제4조 제9항 제1호 / 중앙소방학교 2026 공통교재 「소방전술 2」 95쪽(경보 시 즉시 탈출)\n[구분] '약 5분'은 강사 계산값 — 법정 기준 아님\n[그림] 압력계 그림은 설명용 — 실제 눈금 · 경보 위치는 비치 제품 사용설명서 확인" + GEN))
 
 e = []
 chk = [("20-E-001", "쉽게 꺼낼 수 있는 곳에 있는가"), ("20-E-002", "「인명구조기구」 표시 · 사용방법 표지가 있는가"),
@@ -352,8 +351,8 @@ light("demo", "4분", "3부 · 강사 시범", "먼저 " + sp("한 번", ORG) + 
 
 # ═════════════════════════════ 4부 실습
 dark_section("ch4", "04", "4부 · 실습", "80명 전원,<br>" + sp("직접 씁니다", ORL), "2인 1조 · 6레인 · 12분씩 7회전",
-             "[시간] 0분 — 바로 다음 장으로\n\"이제 실습입니다. 명찰의 조 번호를 확인해 주십시오.\"\n[영상] " + VID + " 장착 장면(소리 없이 반복)", "4부 실습",
-             vcard=("media/scba-v-don.mp4", "media/scba-v-don.jpg"))
+             "[시간] 0분 — 바로 다음 장으로\n\"이제 실습입니다. 명찰의 조 번호를 확인해 주십시오.\"", "4부 실습",
+             vcard=("media/scba-v-don.mp4", "media/scba-v-don.jpg"), photo="media/scba-bg-ch4.jpg")
 
 # 6레인 배치도
 e = [S(128, 290, 1180, 600, "card", shape="card", radius=20, anim="fade"),
@@ -545,10 +544,8 @@ e = [S(128, 262, 64, 6, ORG, shape="rect", radius=0, anim="wipe", delay=0.1),
      T(128, 580, 860, 110, "오늘 순서 그대로, 우리 직원 교육(연 1회 이상)에<br>쓰십시오.", fs=30, color=SUB, lh=1.5, anim="rise", delay=0.7)]
 for i, t in enumerate(["보관함 앞 · 표지 · 사용방법 표지 확인", "압력계 270 bar 이상 · 경보 75 bar", "경보가 울리면 즉시 나온다", "직원 교육 연 1회 · 기록 2년"]):
     e.append(T(128, 712 + i * 56, 900, 50, sp("✓", "#8CE99A") + "　" + t, fs=28, color="#FFFFFF", weight=600, anim="left", delay=1.1 + i * 0.2))
-e += [I(1060, 150, 740, 780, "media/scba-v-doff.jpg", vsrc="media/scba-v-doff.mp4", zoom=1.3, px=50, py=12, radius=28, anim="zoom", delay=0.2, dur=1.2, shadow=True),
-      S(1060, 870, 740, 60, "rgba(11,27,51,0.78)", "중앙소방학교 교육 영상 — 공기호흡기 탈착", fs=24, color=SUB, shape="rect", radius=0, weight=500, anim="fade", delay=0.8)]
-slides.append(dict(id="closing", layout="free", time="4분", bare=True, tr="fade", bg=dbg(), els=e,
-                   notes="[시간] 4분 — 질의응답 · 설문 · 장비 정리\n\"오늘 80명 모두 한 번씩 직접 쓰셨습니다. 여러분 건물에 꺼낼 줄 아는 사람이 한 명 더 생긴 겁니다.\"\n\"돌아가시면 보관함 앞, 표지, 사용방법 표지를 확인하시고, 압력계가 270 bar 이상인지 보십시오. 오늘 순서 그대로 직원 교육에 쓰시면 됩니다.\"\n질문을 받고, 설문 · 완료 명단을 확인합니다. 장비는 세트별 잔압 기록 → 세척 · 건조 → 충전 순으로 정리합니다(교재 137~139쪽).\n[출처] " + LAW_R + " 제36조 / " + BOOK + " 136 · 137~139쪽\n[영상] " + VID + " 탈착 장면(소리 없이 반복)"))
+slides.append(dict(id="closing", layout="free", time="4분", bare=True, tr="fade", bg=dbg(PFX, src="media/scba-bg-close.jpg"), els=e,
+                   notes="[시간] 4분 — 질의응답 · 설문 · 장비 정리\n\"오늘 80명 모두 한 번씩 직접 쓰셨습니다. 여러분 건물에 꺼낼 줄 아는 사람이 한 명 더 생긴 겁니다.\"\n\"돌아가시면 보관함 앞, 표지, 사용방법 표지를 확인하시고, 압력계가 270 bar 이상인지 보십시오. 오늘 순서 그대로 직원 교육에 쓰시면 됩니다.\"\n질문을 받고, 설문 · 완료 명단을 확인합니다. 장비는 세트별 잔압 기록 → 세척 · 건조 → 충전 순으로 정리합니다(교재 137~139쪽).\n[출처] " + LAW_R + " 제36조 / " + BOOK + " 136 · 137~139쪽" + GEN))
 
 # ═════════════════════════════ 부록
 src_rows = [("법", LAW_A, "제24조 제5항 · 제37조 제1항"), ("규칙", LAW_R, "제36조"),

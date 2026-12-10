@@ -1,6 +1,42 @@
 {
  "items": [
   {
+   "src": "media/scba-bg-cover.jpg",
+   "name": "공기호흡기 배경 · 표지 — 호텔 복도 보관함 (ChatGPT 생성 그림, 2026-12-10)"
+  },
+  {
+   "src": "media/scba-bg-ask.jpg",
+   "name": "공기호흡기 배경 · 첫 질문 — 계단실에서 꺼내는 시설 직원 (ChatGPT 생성 그림, 2026-12-10)"
+  },
+  {
+   "src": "media/scba-bg-ch1.jpg",
+   "name": "공기호흡기 배경 · 1부 — 호텔 로비 보관함 (ChatGPT 생성 그림, 2026-12-10)"
+  },
+  {
+   "src": "media/scba-bg-ch2.jpg",
+   "name": "공기호흡기 배경 · 2부 — 장비 제품 사진 (ChatGPT 생성 그림, 2026-12-10)"
+  },
+  {
+   "src": "media/scba-bg-ch3.jpg",
+   "name": "공기호흡기 배경 · 3부 — 연기 복도 탈출 (ChatGPT 생성 그림, 2026-12-10)"
+  },
+  {
+   "src": "media/scba-bg-alarm.jpg",
+   "name": "공기호흡기 배경 · 경보 — 압력계 클로즈업 (ChatGPT 생성 그림, 2026-12-10)"
+  },
+  {
+   "src": "media/scba-bg-ch4.jpg",
+   "name": "공기호흡기 배경 · 4부 — 2인 1조 착용 실습 (ChatGPT 생성 그림, 2026-12-10)"
+  },
+  {
+   "src": "media/scba-bg-close.jpg",
+   "name": "공기호흡기 배경 · 마무리 — 정리된 장비 (ChatGPT 생성 그림, 2026-12-10)"
+  },
+  {
+   "src": "media/scba-bg-light-1.jpg",
+   "name": "공기호흡기 배경 · 밝은 장 공통 배경 — 공기호흡기 선화 (ChatGPT 생성 그림, 2026-12-10)"
+  },
+  {
    "src": "media/plan2027-cover-a.jpg",
    "name": "2027 드론교육훈련 운영계획 표지 — 교관 신호 · 드론 8대 빛의 계단 로드맵(생성 그림)"
   },
