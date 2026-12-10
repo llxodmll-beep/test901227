@@ -1,0 +1,184 @@
+{
+ "app": "taestep",
+ "v": 1,
+ "title": "현장지휘관 교육과정",
+ "theme": "paper",
+ "transition": "fade",
+ "org": "인천소방학교 지휘역량강화센터",
+ "audience": "",
+ "minutes": 120,
+ "created": "2026-12-10T01:06:18.693Z",
+ "modified": "2026-12-10T01:10:07.077Z",
+ "slides": [
+  {
+   "id": "9hmhh0m3",
+   "layout": "cover",
+   "notes": "",
+   "title": "현장지휘관 교육과정",
+   "kicker": "TRAINING BRIEFING",
+   "subtitle": "이 교육이 끝나면 무엇이 달라지는지 한 줄로",
+   "meta": "시간: 120분\n교수요원: 김태의"
+  },
+  {
+   "id": "wqi3vl4j",
+   "layout": "statement",
+   "notes": "",
+   "title": "교육생이 스스로 답을 떠올리게 하는 *첫 질문*",
+   "kicker": "OPENING",
+   "subtitle": "30초 동안 생각할 시간을 줍니다"
+  },
+  {
+   "id": "5zxcbdgt",
+   "layout": "agenda",
+   "notes": "",
+   "title": "오늘의 순서",
+   "items": [
+    {
+     "k": "01",
+     "t": "첫째 주제",
+     "d": ""
+    },
+    {
+     "k": "02",
+     "t": "둘째 주제",
+     "d": ""
+    },
+    {
+     "k": "03",
+     "t": "셋째 주제",
+     "d": ""
+    }
+   ],
+   "kicker": "TODAY"
+  },
+  {
+   "id": "cuumbuwz",
+   "layout": "section",
+   "notes": "",
+   "title": "첫째 주제",
+   "k": "01",
+   "subtitle": "이 장에서 답할 질문"
+  },
+  {
+   "id": "inl2o26j",
+   "layout": "bullets",
+   "notes": "",
+   "title": "핵심 내용 세 가지",
+   "items": [
+    {
+     "t": "항목 1",
+     "d": ""
+    },
+    {
+     "t": "항목 2",
+     "d": ""
+    },
+    {
+     "t": "항목 3",
+     "d": ""
+    }
+   ],
+   "kicker": "CH.01"
+  },
+  {
+   "id": "yp263ggb",
+   "layout": "stat",
+   "notes": "",
+   "title": "숫자로 보는 현황",
+   "items": [
+    {
+     "k": "",
+     "v": "0",
+     "u": "",
+     "t": "항목 1",
+     "d": ""
+    },
+    {
+     "k": "",
+     "v": "0",
+     "u": "",
+     "t": "항목 2",
+     "d": ""
+    },
+    {
+     "k": "",
+     "v": "0",
+     "u": "",
+     "t": "항목 3",
+     "d": ""
+    }
+   ],
+   "kicker": "CH.01",
+   "source": "출처 · (확인 필요)"
+  },
+  {
+   "id": "eryfoi2t",
+   "layout": "section",
+   "notes": "",
+   "title": "둘째 주제",
+   "k": "02",
+   "subtitle": "이 장에서 답할 질문"
+  },
+  {
+   "id": "0xekni9l",
+   "layout": "steps",
+   "notes": "",
+   "title": "절차는 이 순서로 진행합니다",
+   "items": [
+    {
+     "t": "항목 1",
+     "d": ""
+    },
+    {
+     "t": "항목 2",
+     "d": ""
+    },
+    {
+     "t": "항목 3",
+     "d": ""
+    }
+   ],
+   "kicker": "CH.02"
+  },
+  {
+   "id": "2nbx4brp",
+   "layout": "compare",
+   "notes": "",
+   "title": "무엇이 다른가",
+   "items": [
+    {
+     "k": "BEFORE",
+     "t": "기존",
+     "d": "첫째\n둘째"
+    },
+    {
+     "k": "AFTER",
+     "t": "개선",
+     "d": "첫째\n둘째"
+    }
+   ],
+   "kicker": "CH.02"
+  },
+  {
+   "id": "62njtebd",
+   "layout": "closing",
+   "notes": "",
+   "title": "내일 현장에서 *할 일*",
+   "items": [
+    {
+     "t": "첫째 행동"
+    },
+    {
+     "t": "둘째 행동"
+    },
+    {
+     "t": "셋째 행동"
+    }
+   ],
+   "kicker": "KEY TAKEAWAYS",
+   "subtitle": "오늘 내용을 행동으로 정리",
+   "meta": "감사합니다 · 질의응답"
+  }
+ ],
+ "id": "현장지휘관 교육과정"
+}
