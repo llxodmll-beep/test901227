@@ -14,7 +14,7 @@
  "footer": "공기호흡기 착용 이론 · 실습",
  "folder": "소방안전관리자 교육",
  "created": "2026-12-10T14:00:00.000Z",
- "modified": "2026-12-10T14:00:00.000Z",
+ "modified": "2026-12-10T21:08:41.840Z",
  "bg": {
   "src": "media/scba-bg-dark-1.jpg",
   "tone": "none",
@@ -156,7 +156,7 @@
      "lh": 1.4,
      "ls": 0.1,
      "anim": "fade",
-     "delay": 1.0
+     "delay": 1
     },
     {
      "id": "s0007",
@@ -172,7 +172,7 @@
      "align": "left",
      "lh": 1.4,
      "anim": "fade",
-     "delay": 1.0
+     "delay": 1
     },
     {
      "id": "s0008",
@@ -403,7 +403,7 @@
      "radius": 24,
      "px": 50,
      "py": 4,
-     "zoom": 1.0,
+     "zoom": 1,
      "anim": "zoom",
      "dur": 1.1,
      "shadow": true
@@ -491,7 +491,7 @@
      "id": "s0026",
      "type": "text",
      "x": 244,
-     "y": 846,
+     "y": 837,
      "w": 260,
      "h": 34,
      "html": "2026 · AWARD",
@@ -508,7 +508,7 @@
      "id": "s0027",
      "type": "text",
      "x": 244,
-     "y": 880,
+     "y": 866,
      "w": 260,
      "h": 52,
      "html": "인천119대상",
@@ -524,7 +524,7 @@
      "id": "s0028",
      "type": "shape",
      "x": 244,
-     "y": 934,
+     "y": 925,
      "w": 124,
      "h": 34,
      "shape": "round",
@@ -586,7 +586,7 @@
      "radius": 0,
      "step": 1,
      "anim": "wipe",
-     "delay": 1.0
+     "delay": 1
     },
     {
      "id": "s0032",
@@ -604,7 +604,7 @@
      "font": "mono",
      "step": 1,
      "anim": "fade",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "s0033",
@@ -621,7 +621,7 @@
      "radius": 16,
      "step": 1,
      "anim": "pop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "s0034",
@@ -638,7 +638,7 @@
      "lh": 1.45,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "s0035",
@@ -953,7 +953,7 @@
      "lh": 1.4,
      "step": 2,
      "anim": "fade",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "s0053",
@@ -970,7 +970,7 @@
      "radius": 0,
      "step": 2,
      "anim": "wipe",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "s0054",
@@ -987,7 +987,7 @@
      "lh": 1.45,
      "step": 2,
      "anim": "fade",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "s0055",
@@ -1222,7 +1222,7 @@
      "py": 40,
      "step": 3,
      "anim": "rise",
-     "delay": 0.0,
+     "delay": 0,
      "shadow": true
     },
     {
@@ -6944,7 +6944,7 @@
      "radius": 14,
      "step": 1,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "s0370",
@@ -6980,7 +6980,7 @@
      "font": "mono",
      "step": 1,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "s0372",
@@ -6997,7 +6997,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "s0373",
@@ -8003,7 +8003,7 @@
      "sw": 2,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "s0425",
@@ -8020,7 +8020,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "s0426",
@@ -10878,7 +10878,7 @@
      "color": "#FFFFFF",
      "radius": 12,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "s0580",
@@ -10894,7 +10894,7 @@
      "align": "left",
      "lh": 1.4,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "s0581",
@@ -10911,7 +10911,7 @@
      "lh": 1.4,
      "font": "mono",
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "s0582",
@@ -10927,7 +10927,7 @@
      "align": "left",
      "lh": 1.4,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "s0583",
@@ -11797,8 +11797,8 @@
     {
      "id": "s0633",
      "type": "shape",
-     "x": 393.0,
-     "y": 319.0,
+     "x": 393,
+     "y": 319,
      "w": 14,
      "h": 14,
      "shape": "ellipse",
@@ -12295,8 +12295,8 @@
     {
      "id": "s0664",
      "type": "shape",
-     "x": 953.0,
-     "y": 319.0,
+     "x": 953,
+     "y": 319,
      "w": 14,
      "h": 14,
      "shape": "ellipse",
@@ -12536,9 +12536,9 @@
      "id": "s0679",
      "type": "line",
      "x": 960,
-     "y": 340.0,
+     "y": 340,
      "w": 2,
-     "h": 130.0,
+     "h": 130,
      "stroke": "#C92A2A",
      "sw": 8,
      "arrow": "none",
@@ -12793,8 +12793,8 @@
     {
      "id": "s0695",
      "type": "shape",
-     "x": 1513.0,
-     "y": 319.0,
+     "x": 1513,
+     "y": 319,
      "w": 14,
      "h": 14,
      "shape": "ellipse",
@@ -14234,7 +14234,7 @@
      "radius": 10,
      "weight": 700,
      "anim": "fade",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "s0771",
@@ -14251,7 +14251,7 @@
      "lh": 1.2,
      "valign": "middle",
      "anim": "fade",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "s0772",
@@ -14268,7 +14268,7 @@
      "lh": 1.2,
      "valign": "middle",
      "anim": "fade",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "s0773",
