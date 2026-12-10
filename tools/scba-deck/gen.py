@@ -678,7 +678,7 @@ deck = {"app": "taestep", "v": 1, "id": TITLE, "title": TITLE,
         "audience": "소방안전관리자 약 80명", "minutes": 120, "theme": "midnight",
         "transition": "fade", "stagger": 0, "accent": ACC, "org": "인천소방학교",
         "footer": "공기호흡기 착용 이론 · 실습", "folder": "소방안전관리자 교육",
-        "created": "2026-12-10T14:00:00.000Z", "modified": "2026-12-10T14:00:00.000Z",
+        "created": "2026-12-10T14:00:00.000Z", "modified": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"),  # 만들 때마다 지금 시각 — 기기에 남은 예전 작업본보다 저장소 판이 먼저 열리게
         "bg": {"src": LT, "tone": "none", "dim": 0, "motion": "none"},
         "slides": slides}
 json.dump(deck, open(OUT, "w"), ensure_ascii=False, indent=1)
