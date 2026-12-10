@@ -1,6 +1,14 @@
 {
  "items": [
   {
+   "src": "media/scba-parts-hero.jpg",
+   "name": "공기호흡기 · 부품 지도 배경(장비 가운데, ChatGPT 생성 그림, 2026-12-10)"
+  },
+  {
+   "src": "media/scba-parts-aux.jpg",
+   "name": "공기호흡기 · 보조마스크(1급 소방안전관리자 교재 그림에서 오려 냄)"
+  },
+  {
    "src": "media/scba-bg-cover.jpg",
    "name": "공기호흡기 배경 · 표지 — 호텔 복도 보관함 (ChatGPT 생성 그림, 2026-12-10)"
   },
