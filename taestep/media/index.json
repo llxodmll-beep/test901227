@@ -1,6 +1,10 @@
 {
  "items": [
   {
+   "src": "media/scba-bg-dark-1.jpg",
+   "name": "공기호흡기 배경 · 어두운 장 공통(남색 설계도풍 선화, 2026-12-10)"
+  },
+  {
    "src": "media/scba-parts-hero.jpg",
    "name": "공기호흡기 · 부품 지도 배경(장비 가운데, ChatGPT 생성 그림, 2026-12-10)"
   },

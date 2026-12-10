@@ -7,7 +7,7 @@ import json, sys, math
 OUT = sys.argv[1]
 TITLE = "공기호흡기 착용 이론 · 실습 (소방안전관리자 120분)"
 
-NAVY = "#0B1B33"; ACC = "#1F4E8C"; DK = "#9CC3FF"; ORG = "#E8590C"; ORL = "#FFA94D"
+NAVY = "#163A68"; ACC = "#4A9BFF"; DK = "#9CC3FF"; ORG = "#E8590C"; ORL = "#FFA94D"
 GRN = "#2B8A3E"; RED = "#C92A2A"; GRY = "#868E96"; SUB = "#C9D3E3"
 
 LAW_A = "「화재의 예방 및 안전관리에 관한 법률」(법률 제21396호, 2026. 2. 27. 시행)"
@@ -62,17 +62,17 @@ def cnt(v):
 slides = []
 
 # ── 배경
-LT = "media/scba-bg-light-1.jpg"; DKBG = "media/drone2nd-dark-bg.jpg"
+LT = "media/scba-bg-dark-1.jpg"; DKBG = "media/drone2nd-dark-bg.jpg"
 LT_FX = [
     [{"t": "aura", "x": 86, "y": 22, "r": 34, "c": "orange", "a": 0.35, "s": 0.6}, {"t": "aura", "x": 8, "y": 88, "r": 30, "c": "sky", "a": 0.4, "s": 0.7},
-     {"t": "dots", "x": 90, "y": 70, "r": 12, "c": "navy", "a": 0.25}, {"t": "flow", "y": 86, "r": 10, "c": "navy", "a": 0.18, "s": 0.5},
-     {"t": "dust", "n": 14, "c": "navy", "a": 0.25}],
+     {"t": "dots", "x": 90, "y": 70, "r": 12, "c": "sky", "a": 0.25}, {"t": "flow", "y": 86, "r": 10, "c": "sky", "a": 0.18, "s": 0.5},
+     {"t": "dust", "n": 14, "c": "sky", "a": 0.25}],
     [{"t": "aura", "x": 92, "y": 78, "r": 32, "c": "sky", "a": 0.4, "s": 0.6}, {"t": "aura", "x": 70, "y": 6, "r": 26, "c": "orange", "a": 0.3, "s": 0.7},
-     {"t": "orbit", "x": 92, "y": 22, "r": 10, "c": "navy", "a": 0.25, "s": 0.5}, {"t": "flow", "y": 88, "r": 9, "c": "sky", "a": 0.2, "s": 0.5},
+     {"t": "orbit", "x": 92, "y": 22, "r": 10, "c": "sky", "a": 0.25, "s": 0.5}, {"t": "flow", "y": 88, "r": 9, "c": "sky", "a": 0.2, "s": 0.5},
      {"t": "shine", "a": 0.25, "d": 3}],
     [{"t": "aura", "x": 6, "y": 12, "r": 26, "c": "sky", "a": 0.35, "s": 0.6}, {"t": "aura", "x": 90, "y": 90, "r": 34, "c": "orange", "a": 0.3, "s": 0.6},
-     {"t": "dots", "x": 94, "y": 30, "r": 10, "c": "navy", "a": 0.22}, {"t": "ring", "x": 94, "y": 30, "r": 6, "c": "navy", "a": 0.3, "s": 0.6},
-     {"t": "dust", "n": 12, "c": "navy", "a": 0.22}],
+     {"t": "dots", "x": 94, "y": 30, "r": 10, "c": "sky", "a": 0.22}, {"t": "ring", "x": 94, "y": 30, "r": 6, "c": "sky", "a": 0.3, "s": 0.6},
+     {"t": "dust", "n": 12, "c": "sky", "a": 0.22}],
 ]
 lt_i = [0]
 PFX = [{"t": "dust", "n": 10, "c": "white", "a": 0.18}]
@@ -87,7 +87,7 @@ def dbg(fx=None, motion="zoom-in", src=None):
 
 def light(id, time, kicker, title, els, notes, badge=None, tip=None, tipstep=None, section=None, tfs=56):
     e = [S(128, 80, 44, 4, ORG, shape="rect", radius=0, anim="wipe"),
-         T(188, 62, 1100, 36, kicker, fs=24, color="accent", weight=700, ls=0.12, anim="fade"),
+         T(188, 62, 1100, 36, kicker, fs=24, color=ORL, weight=700, ls=0.12, anim="fade"),
          T(128, 108, 1664 if not badge else 1300, 150, title, fs=tfs, color="title", weight=700, lh=1.22)]
     if badge:
         w = 44 + 24 * len(badge)
@@ -124,15 +124,74 @@ e = [T(128, 96, 900, 36, "인천소방학교 · 소방안전관리자 교육", f
      T(212, 178, 700, 40, "SCBA · 인명구조기구", fs=24, color=ORL, weight=700, ls=0.16, anim="fade", delay=0.15),
      T(128, 240, 860, 330, "공기호흡기,<br>" + sp("내 손으로", ORL) + "<br>써 봅니다", fs=92, color="#FFFFFF", weight=700, lh=1.14, anim="rise", delay=0.3, dur=1.1),
      T(128, 600, 820, 110, "이론 24분 · 실습 96분<br>80명 전원, 직접 착용하고 마칩니다", fs=32, color=SUB, lh=1.5, anim="rise", delay=0.7)]
-meta = [("대상", "소방안전관리자 약 80명", 128, 380), ("시간", "120분", 540, 200),
-        ("일시", "　　　　　", 128, 260), ("장소", "　　　　　", 420, 260), ("강사", "　　　　　", 712, 260)]
+meta = [("대상", "소방안전관리자 약 80명", 128, 380), ("시간", "120분", 540, 200)]
 for i, (k, v, x, w) in enumerate(meta):
     y = 760 if i < 2 else 872
     e += [T(x, y, w, 34, k, fs=24, color=ORL if i < 2 else DK, weight=700, ls=0.1, anim="fade", delay=1 + i * 0.08),
           T(x, y + 34, w, 44, v, fs=28, color="#FFFFFF", weight=600, anim="fade", delay=1 + i * 0.08)]
-    if i >= 2: e.append(S(x, y + 82, 200, 2, "#7F8DA3", shape="rect", radius=0, anim="fade", delay=1.1))
+e += [S(128, 866, 820, 2, "rgba(255,255,255,0.16)", shape="rect", radius=0, anim="wipe", delay=1.1),
+      I(128, 890, 80, 86, "media/promo-ryu-ifa-emblem.png", radius=0, fit="contain", anim="zoom", delay=1.2),
+      T(228, 904, 700, 60, "인천소방학교　" + sp("김태의", "#FFFFFF", 800), fs=36, color="#FFFFFF", weight=600, lh=1.5, anim="left", delay=1.3)]
 slides.append(dict(id="cover", layout="free", bare=True, tr="fade", section="도입", bg=dbg(PFX, src="media/scba-bg-cover.jpg"), els=e,
-                   notes="[시간] 교육 시작 전\n교육 시작 전에 띄워 두는 표지입니다. 일시 · 장소 · 강사는 빈칸이며, 편집 화면에서 글상자를 눌러 채웁니다.\n[출처] 교안 전체 근거: " + REF + GEN))
+                   notes="[시간] 교육 시작 전\n교육 시작 전에 띄워 두는 표지입니다. 아래에 인천소방학교 교표와 강사 이름(김태의)을 넣었습니다.\n[출처] 교안 전체 근거: " + REF + GEN))
+
+# ═════════════════════════════ 교수요원 소개 (드론 교안 2장을 옮겨 다시 만듦)
+A = "../assets/"
+e = [S(110, 80, 44, 4, ORG, shape="rect", radius=0, anim="wipe"),
+     T(170, 62, 900, 36, "INSTRUCTOR · 교수요원 소개", fs=24, color=ORL, weight=700, ls=0.16, anim="fade"),
+     T(110, 104, 1000, 84, "오늘 함께할 " + sp("교수요원", ORL), fs=60, color="#FFFFFF", weight=700, lh=1.3, anim="rise", delay=0.1),
+     T(1300, 46, 490, 40, "인천소방학교", fs=28, color="#FFFFFF", weight=700, align="right", anim="fade"),
+     T(1300, 84, 490, 34, "지휘역량강화센터", fs=24, color=SUB, align="right", anim="fade"),
+     I(1806, 38, 76, 76, A + "cpr-center-patch.png", radius=38, anim="zoom")]
+# 왼쪽 인물 카드
+e += [S(110, 210, 400, 600, "rgba(255,255,255,0.04)", shape="round", radius=24, stroke="rgba(255,255,255,0.14)", sw=2, anim="fade"),
+      I(110, 210, 400, 600, A + "cpr-intro-uniform2.jpg", radius=24, px=50, py=4, zoom=1.0, anim="zoom", dur=1.1, shadow=True),
+      S(110, 640, 400, 170, "rgba(6,16,30,0.62)", shape="rect", radius=0, anim="fade", delay=0.3),
+      T(138, 660, 360, 80, sp("소방위", SUB, 500) + "　김태의", fs=52, color="#FFFFFF", weight=800, lh=1.4, anim="rise", delay=0.4),
+      T(138, 742, 360, 40, "인천소방학교 지휘역량강화센터", fs=24, color=ORL, weight=700, anim="fade", delay=0.5),
+      S(110, 830, 400, 140, "rgba(255,255,255,0.05)", shape="round", radius=20, stroke="rgba(255,193,7,0.45)", sw=2, anim="rise", delay=0.6),
+      I(130, 850, 96, 100, A + "cpr-award-laurel.svg", radius=0, fit="contain", anim="pop", delay=0.8),
+      T(244, 846, 260, 34, "2026 · AWARD", fs=24, color="#FFD43B", weight=700, ls=0.14, anim="fade", delay=0.7),
+      T(244, 880, 260, 52, "인천119대상", fs=40, color="#FFFFFF", weight=800, lh=1.3, anim="fade", delay=0.75),
+      S(244, 934, 124, 34, "#FFD43B", "특별승진", fs=24, color="#1A1200", weight=800, radius=17, anim="pop", delay=0.9)]
+# 경력 타임라인(클릭 1)
+car = [("2015.06", "구급 특채 임용<br>구급대원"), ("2018", "119항공대"), ("2020", "구급훈련교관"),
+       ("2022", "인천소방본부<br>구급담당"), ("2024", "현장지휘업무"), ("2026.04", "소방청<br>드론리더팀")]
+e += [T(580, 210, 400, 36, "CAREER · 경력", fs=24, color=ORL, weight=700, ls=0.16, step=1, anim="fade"),
+      S(592, 325, 1025, 3, "rgba(156,195,255,0.35)", shape="rect", radius=0, step=1, anim="wipe", dur=1.2),
+      S(1412, 324, 205, 5, ORG, shape="rect", radius=0, step=1, anim="wipe", delay=1.0)]
+for i, (y, t) in enumerate(car):
+    x = 580 + i * 205; hot = i >= 4
+    e += [T(x, 254, 200, 50, y, fs=32, color=ORL if i == 5 else DK, weight=700, font="mono", step=1, anim="fade", delay=0.15 * i),
+          S(x + 2, 316, 22, 22, ORG if i == 5 else "#5CD3FF", shape="ellipse", step=1, anim="pop", delay=0.15 * i,
+            **({"idle": "ripple", "idleC": "255,169,77", "idleA": 0.6, "idleP": 2.2} if i == 5 else {})),
+          T(x, 352, 200, 80, t, fs=24, color="#FFFFFF" if hot else SUB, weight=700 if hot else 500, lh=1.45, step=1, anim="rise", delay=0.15 * i)]
+e.append(T(580, 430, 600, 36, sp("하트세이버 1회 · 브레인세이버 1회", ORL), fs=24, step=1, anim="fade", delay=0.9))
+# 자격(클릭 2) — 오늘 주제와 이어지는 자격은 주황 꼬리표
+lic = [("드론 · 통신", ["드론 실기평가조종자", "드론정비사 1급", "육상무선통신사"], None),
+       ("응급 · 구조", ["응급구조사 1급", "인명구조사 2급", "수상구조사 1급", "잠수기능사"], 1),
+       ("화재 · 위험물", ["화재대응 2급", "화재감식기사 · 산업기사", "위험물기능사"], 0)]
+e.append(T(580, 494, 400, 36, "LICENSE · 자격", fs=24, color=ORL, weight=700, ls=0.16, step=2, anim="fade"))
+for i, (h, items, hot) in enumerate(lic):
+    x = 580 + i * 420
+    e += [T(x, 540, 390, 44, h, fs=30, color="#FFFFFF", weight=700, step=2, anim="fade", delay=0.1 * i),
+          S(x, 588, 390, 2, "rgba(156,195,255,0.35)", shape="rect", radius=0, step=2, anim="wipe", delay=0.1 * i)]
+    for j, t in enumerate(items):
+        on = hot == j
+        e.append(T(x, 602 + j * 36, 390, 36, (sp(t, ORL, 800) + sp("　● 오늘 주제", ORL, 600) if on else t), fs=24, color=SUB, lh=1.45, step=2, anim="fade", delay=0.1 * i + 0.05 * j))
+# 현장 활동 사진(클릭 3)
+act = [("drone2nd-act1.jpg", "구급 현장 활동", "신속하고 정확한 응급처치", 40), ("drone2nd-act2.jpg", "항공 구조 임무", "항공자원을 활용한 인명구조", 40),
+       ("drone2nd-act3.jpg", "구급 교육 · 행정", "훈련교관부터 본부 구급담당까지", 40), ("drone2nd-act4-icp.jpg", "긴급구조통제단 운영", "통합 지휘 및 자원 통제", 50),
+       ("drone2nd-act5-edu.jpg", "드론 교육 운영", "현장 대원 드론 실습 교육", 50)]
+for i, (f, t, d, py) in enumerate(act):
+    x = 580 + i * 250
+    e += [I(x, 770, 230, 136, A + f, radius=14, py=py, step=3, anim="rise", delay=0.1 * i, shadow=True),
+          T(x, 914, 240, 40, t, fs=26, color="#FFFFFF", weight=700, step=3, anim="fade", delay=0.1 * i + 0.1),
+          T(x, 950, 240, 66, d, fs=24, color=SUB, lh=1.3, step=3, anim="fade", delay=0.1 * i + 0.1)]
+slides.append(dict(id="inst", layout="free", bare=True, tr="fade", section="도입",
+                   bg={"src": LT, "tone": "none", "dim": 0, "motion": "zoom-in", "speed": 0.4, "amt": 0.3,
+                       "fx": [{"t": "aura", "x": 90, "y": 10, "r": 30, "c": "orange", "a": 0.25, "s": 0.6}, {"t": "dust", "n": 12, "c": "white", "a": 0.15}]}, els=e,
+                   notes="[시간] 교육 시작 직후 1분 이내 · 클릭 3번 — 120분 시간표에는 따로 잡지 않음(표지 · 첫 질문 사이에 짧게)\n\"인천소방학교 지휘역량강화센터 소방위 김태의입니다.\"\n(클릭 1 · 경력) \"2015년 구급대원으로 시작해 119항공대, 구급훈련교관, 본부 구급담당, 현장지휘업무를 거쳐 올해 4월부터 소방청 드론리더팀 활동을 하고 있습니다.\"\n(클릭 2 · 자격) \"오늘 실습 순서의 근거가 되는 화재대응 2급, 그리고 인명구조사 자격을 갖고 있습니다.\"\n(클릭 3 · 현장 사진) \"오늘은 여러분 80명이 모두 한 번씩 직접 써 보고 가시도록 돕겠습니다.\"\n[출처] 드론 교안 「현장지휘관의 두 번째 눈 드론 활용 전략」 2장(교수요원 소개)의 경력 · 자격 · 수상 · 사진을 그대로 옮김 — 내용은 바꾸지 않음\n[구분] '오늘 주제' 꼬리표(화재대응 2급 · 인명구조사 2급)는 강사가 이번 교안에 맞춰 강조한 표시"))
 
 e = [S(128, 250, 72, 6, ORG, shape="rect", radius=0, anim="wipe", delay=0.1, emph="pulse", emphAt=0),
      T(220, 232, 700, 40, "첫 질문 · 손을 들어 주십시오", fs=24, color=ORL, weight=700, ls=0.12, anim="fade", delay=0.15),
@@ -396,8 +455,8 @@ for i in range(6):
           S(x + 34, 556, 100, 92, ACC, "B", fs=40, shape="ellipse", weight=700, step=1, anim="pop", delay=0.3 + i * 0.08)]
 e += [S(168, 706, 1100, 4, "rgba(0,0,0,0)", shape="rect", radius=0, stroke=ORG, sw=3, dash=True, step=2, anim="wipe"),
       T(168, 724, 1100, 40, "다음 조 대기선 — 다음 조 12명이 서서 앞 조를 지켜봄", fs=26, color=ORG, weight=700, step=2, anim="fade"),
-      S(168, 784, 520, 86, "rgba(134,142,150,0.15)", "코치 1명 = 2레인", fs=26, color="#495057", weight=700, radius=14, step=3, anim="rise"),
-      S(708, 784, 560, 86, "rgba(134,142,150,0.15)", "안전 · 장비 담당 · 예비 용기", fs=26, color="#495057", weight=700, radius=14, step=3, anim="rise")]
+      S(168, 784, 520, 86, "rgba(134,142,150,0.15)", "코치 1명 = 2레인", fs=26, color=SUB, weight=700, radius=14, step=3, anim="rise"),
+      S(708, 784, 560, 86, "rgba(134,142,150,0.15)", "안전 · 장비 담당 · 예비 용기", fs=26, color=SUB, weight=700, radius=14, step=3, anim="rise")]
 leg = [("A", ORG, "착용자", "카드대로 착용 · 복창"), ("B", ACC, "확인자", "카드 읽기 · 확인 · 소독")]
 for i, (k, c, t, d) in enumerate(leg):
     y = 300 + i * 150
@@ -502,7 +561,7 @@ for i, (m, t, c) in enumerate(seg):
     e.append(S(x, 338, w - 6, 64, c, t, fs=30, radius=10, weight=700, anim="wipe", delay=0.3 + i * 0.15))
     x += w
 for i, (k, t) in enumerate([("0~1분", "입장 · 배정"), ("1~6분", "A 착용 → 탈착"), ("6~7분", "소독 · 교대"), ("7~12분", "B 착용 → 탈착")]):
-    e.append(T(1080 + (i % 2) * 360, 416 + (i // 2) * 44, 350, 40, sp(k, ORG if i % 2 else "#495057") + "　" + t, fs=24, color="title", weight=600, anim="fade", delay=0.6))
+    e.append(T(1080 + (i % 2) * 360, 416 + (i // 2) * 44, 350, 40, sp(k, ORL if i % 2 else DK) + "　" + t, fs=24, color="title", weight=600, anim="fade", delay=0.6))
 e += [I(1080, 524, 712, 396, "media/scba-v-full.jpg", vsrc="media/scba-v-full.mp4", radius=16, anim="zoom", delay=0.5),
       S(1080, 864, 712, 56, "rgba(11,27,51,0.78)", "대기석용 · 중앙소방학교 영상 반복(소리 없음)", fs=24, color=SUB, shape="rect", radius=0, weight=500, anim="fade", delay=0.8)]
 light("board", "84분", "4부 · 실습 진행판 — 이 화면을 띄워 둡니다", "조 번호가 불리면 " + sp("대기선", ORG) + "으로", e,
@@ -606,7 +665,7 @@ light("video", "", "부록 · 전체 영상(6분)", "중앙소방학교 " + sp("
 
 deck = {"app": "taestep", "v": 1, "id": TITLE, "title": TITLE,
         "subtitle": "인명구조기구 공기호흡기 — 비치 기준 · 구성 · 원칙 · 점검 · 2인 1조 착용 실습",
-        "audience": "소방안전관리자 약 80명", "minutes": 120, "theme": "paper",
+        "audience": "소방안전관리자 약 80명", "minutes": 120, "theme": "midnight",
         "transition": "fade", "stagger": 0, "accent": ACC, "org": "인천소방학교",
         "footer": "공기호흡기 착용 이론 · 실습", "folder": "소방안전관리자 교육",
         "created": "2026-12-10T14:00:00.000Z", "modified": "2026-12-10T14:00:00.000Z",
