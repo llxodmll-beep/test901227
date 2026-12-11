@@ -11,6 +11,52 @@
     victim: { name: '요구조자', color: '#ffc21a' }
   };
   var TYPE_KEYS = Object.keys(TYPES);
+
+  /* ---------- 드론 스피커 방송 ----------
+   * 정답(요구조자)에 speaker: true 가 있으면, 교육생이 [📢 스피커] 도구로 그 사람 위에서 방송할 문장을 골라 보냄.
+   * 문장 꾸러미: 문제에 speakerPool 이 있으면 그것, 없으면 아래 옥상 기본 꾸러미. good = 넣어야 할 말, must = 꼭 넣어야 할 말. */
+  var ROOF_POOL = [
+    { id: 's1', good: true, must: true, text: '여기는 119 소방대입니다. 구조대가 지금 가고 있습니다.', why: '누가 말하는지 밝히고 안심시키는 첫마디. 낯선 기계 소리에 대한 불안을 줄임.' },
+    { id: 's2', good: true, text: '연기 반대쪽, 바람이 불어오는 쪽 난간으로 옮기세요.', why: '옥상에서는 연기를 피해 바람이 불어오는 쪽에서 기다리게 함.' },
+    { id: 's3', good: true, text: '연기가 찬 계단이나 엘리베이터로 내려오지 마세요.', why: '스스로 탈출하려다 연기 속에서 쓰러지는 일을 막음.' },
+    { id: 's4', good: true, text: '젖은 천이나 옷으로 코와 입을 막으세요.', why: '연기를 덜 마시게 함.' },
+    { id: 's5', good: true, must: true, text: '제 말이 들리면 두 팔을 크게 흔드세요.', why: '드론 방송은 한쪽으로만 전달됨. 들었는지 확인할 신호를 정해 줘야 다음 판단을 할 수 있음.' },
+    { id: 'b1', good: false, text: '옆 건물 옥상으로 건너가세요.', why: '추락 위험. 대원이 확인하지 않은 길로 이동시키지 않음.' },
+    { id: 'b2', good: false, text: '불이 곧 꺼지니 걱정하지 마세요.', why: '확인되지 않은 안심은 상황이 바뀌면 신뢰를 잃게 함.' },
+    { id: 'b3', good: false, text: '대응 1단계 발령, 펌프차 2대 부서 완료.', why: '요구조자에게 필요 없는 내부 정보. 짧은 방송 시간을 낭비함.' },
+    { id: 'b4', good: false, text: '빨리 계단으로 내려오세요.', why: '연기가 찬 계단으로 내몰 수 있음.' }
+  ];
+  function poolOf(p) { return p.speakerPool || ROOF_POOL; }
+  function lineOf(p, id) { return poolOf(p).filter(function (l) { return l.id === id; })[0]; }
+  // 방송 채점: 넣어야 할 말을 넣은 만큼 점수, 하면 안 될 말 -25, 첫마디가 신원 밝히기가 아니면 -5, 6줄 이상이면 -10(소음 속에서 길면 안 들림)
+  function gradeSpeech(p, lines) {
+    var pool = poolOf(p), goods = pool.filter(function (l) { return l.good; });
+    var got = lines.filter(function (id) { var l = lineOf(p, id); return l && l.good; }).length;
+    var bad = lines.filter(function (id) { var l = lineOf(p, id); return l && !l.good; }).length;
+    var notes = [];
+    var sc = goods.length ? got / goods.length * 100 : 0;
+    sc -= bad * 25;
+    var first = pool.filter(function (l) { return l.must; })[0];
+    if (lines.length && first && lines[0] !== first.id) { sc -= 5; notes.push('첫마디는 「' + first.text.split('.')[0] + '」처럼 누가 말하는지부터 밝히는 것이 좋음.'); }
+    if (lines.length > 5) { sc -= 10; notes.push('프로펠러 소음 속에서는 긴 방송이 안 들림. 5줄 이하로 줄이고 2번 반복하는 편이 나음.'); }
+    var missed = goods.filter(function (l) { return lines.indexOf(l.id) < 0; });
+    return { score: Math.max(0, Math.round(sc)), missed: missed, notes: notes, heard: lines.some(function (id) { return id === 's5'; }) };
+  }
+  // 이 기기의 음성으로 방송 흉내(지원 안 하면 글로만)
+  function speak(text, times, onEnd) {
+    if (!('speechSynthesis' in window)) { toast('이 기기는 음성 재생을 지원하지 않아 글로만 보여 줍니다.'); if (onEnd) onEnd(); return; }
+    speechSynthesis.cancel();
+    var n = 0;
+    (function one() {
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ko-KR'; u.rate = 0.92; u.volume = 1;
+      var ko = speechSynthesis.getVoices().filter(function (v) { return /^ko/i.test(v.lang); })[0];
+      if (ko) u.voice = ko;
+      u.onend = u.onerror = function () { n++; if (n < times) setTimeout(one, 600); else if (onEnd) onEnd(); };
+      speechSynthesis.speak(u);
+    })();
+  }
+  function stopSpeak() { if ('speechSynthesis' in window) speechSynthesis.cancel(); }
   var KEY_MINE = 'dfind:mine', KEY_BEST = 'dfind:best';
 
   var app = document.getElementById('app');
@@ -145,6 +191,7 @@
     var p = findProblem(id);
     if (!p) { location.hash = '#/'; return; }
     var marks = [], cur = 'hazard', left = p.time, started = false, done = false, timerId = null, t0 = 0, used = 0;
+    var casts = [], hasSpeaker = p.targets.some(function (t) { return t.speaker; }); // casts: 드론 스피커 방송 {x, y, lines, rep}
     app.innerHTML =
       '<div class="bar"><button class="ghost" data-home>← 목록</button><h1>' + esc(p.title) + '</h1><div class="timer">' + fmtTime(left) + '</div></div>' +
       '<div class="work"><div class="stage"></div><div class="side"><div class="scroll"></div><div class="act"></div></div></div>';
@@ -156,6 +203,7 @@
       c.innerHTML = '<div class="brief"><h2>상황</h2><div>' + esc(p.situation) + '</div>' +
         '<div class="goal">찾을 곳 ' + p.targets.length + '곳 · 제한시간 ' + p.time + '초</div>' +
         '<div class="hint">① 오른쪽(아래)에서 종류를 고르고 ② 사진을 눌러 표시. 잘못 누른 표시는 다시 누르면 지워집니다. 엉뚱한 곳을 표시하면 감점입니다.</div>' +
+        (hasSpeaker ? '<div class="hint spkhint">📢 이 현장에서는 <b>드론 스피커</b>를 쓸 수 있습니다. [📢 스피커 방송]을 고르고 방송할 사람 위를 누르면, 보낼 말을 골라 방송합니다.</div>' : '') +
         '<button class="main">시작</button></div>';
       $('.work').appendChild(c);
       $('button', c).onclick = function () { c.remove(); start(); };
@@ -172,6 +220,12 @@
     function tap(x, y, rect) {
       if (!started || done) return;
       var hitR = 22 / rect.width; // 손가락 기준 22px 안이면 '그 표시를 누른 것'
+      if (cur === 'speaker') {
+        for (var j = casts.length - 1; j >= 0; j--) {
+          if (dist(x, y, casts[j].x, casts[j].y, st.aspect()) < hitR * 1.4) { composer(j); return; }
+        }
+        casts.push({ x: x, y: y, lines: [], rep: true }); drawMarks(); side(); composer(casts.length - 1); return;
+      }
       for (var i = marks.length - 1; i >= 0; i--) {
         if (dist(x, y, marks[i].x, marks[i].y, st.aspect()) < hitR) { marks.splice(i, 1); drawMarks(); side(); return; }
       }
@@ -186,7 +240,50 @@
         var c = res ? ' res-' + res.marks[i] : '';
         h += '<div class="mk' + c + '" style="left:' + (m.x * 100) + '%;top:' + (m.y * 100) + '%;--c:' + TYPES[m.type].color + '"></div>';
       });
+      casts.forEach(function (c, i) {
+        var rc = res && res.casts ? ' spk-' + res.casts[i] : '';
+        h += '<div class="spk' + rc + '" data-cast="' + i + '" style="left:' + (c.x * 100) + '%;top:' + (c.y * 100) + '%">📢</div>';
+      });
       st.layer.innerHTML = h;
+    }
+    // 방송 창: 문장 꾸러미에서 골라 순서대로 쌓고 [방송하기]
+    var poolOrder = poolOf(p).slice().sort(function () { return Math.random() - 0.5; });
+    function composer(i) {
+      var c = casts[i];
+      var box = document.createElement('div'); box.className = 'cover';
+      $('.work').appendChild(box);
+      function draw() {
+        box.innerHTML = '<div class="brief spkbox"><h2>📢 드론 스피커 방송</h2>' +
+          '<div class="hint">보낼 말을 눌러 순서대로 쌓으세요(다시 누르면 뺌). 프로펠러 소음 때문에 <b>짧게</b>, 꼭 필요한 말만.</div>' +
+          '<div class="pool">' + poolOrder.map(function (l) {
+            var k = c.lines.indexOf(l.id);
+            return '<button data-line="' + l.id + '" class="' + (k >= 0 ? 'on' : '') + '">' + (k >= 0 ? '<b>' + (k + 1) + '</b>' : '<b>＋</b>') + esc(l.text) + '</button>';
+          }).join('') + '</div>' +
+          '<div class="script"><div class="hint">방송 순서 · ' + c.lines.length + '줄</div>' +
+          (c.lines.length ? '<ol>' + c.lines.map(function (id) { return '<li>' + esc(lineOf(p, id).text) + '</li>'; }).join('') + '</ol>' : '<div class="hint">아직 고른 말이 없습니다.</div>') + '</div>' +
+          '<label class="rep"><input type="checkbox" data-rep' + (c.rep ? ' checked' : '') + '> 같은 내용 2번 반복(소음 속에서 잘 들리게)</label>' +
+          '<div class="row2"><button class="danger" data-castdel>방송 지우기</button><button data-close>닫기</button><button class="main" data-air' + (c.lines.length ? '' : ' disabled') + '>▶ 방송하기</button></div></div>';
+      }
+      box.onclick = function (e) {
+        e.stopPropagation();
+        var b = e.target.closest('[data-line],[data-close],[data-air],[data-castdel]'); if (!b) return;
+        if (b.dataset.line) {
+          var k = c.lines.indexOf(b.dataset.line);
+          if (k >= 0) c.lines.splice(k, 1); else c.lines.push(b.dataset.line);
+          draw();
+        } else if (b.hasAttribute('data-close')) { stopSpeak(); box.remove(); side(); }
+        else if (b.hasAttribute('data-castdel')) { stopSpeak(); casts.splice(i, 1); box.remove(); drawMarks(); side(); }
+        else if (b.hasAttribute('data-air')) {
+          var el = st.layer.querySelector('.spk[data-cast="' + i + '"]');
+          c.aired = true; box.remove(); side();
+          if (el) el.classList.add('air');
+          speak(c.lines.map(function (id) { return lineOf(p, id).text; }).join(' '), c.rep ? 2 : 1, function () {
+            var e2 = st.layer.querySelector('.spk[data-cast="' + i + '"]'); if (e2) e2.classList.remove('air');
+          });
+        }
+      };
+      box.onchange = function (e) { if (e.target.hasAttribute('data-rep')) c.rep = e.target.checked; };
+      draw();
     }
     function side() {
       if (done) return;
@@ -194,7 +291,8 @@
       sideScroll.innerHTML = '<div class="sit">' + esc(p.situation) + '</div>' +
         '<div class="types">' + TYPE_KEYS.map(function (k) {
           return '<button data-type="' + k + '" class="' + (k === cur ? 'on' : '') + '"><i class="dot" style="background:' + TYPES[k].color + '"></i>' + TYPES[k].name + '<b>' + (cnt[k] || 0) + '</b></button>';
-        }).join('') + '</div>' +
+        }).join('') +
+        (hasSpeaker ? '<button data-type="speaker" class="spkbtn' + (cur === 'speaker' ? ' on' : '') + '">📢 스피커 방송<b>' + casts.length + '</b></button>' : '') + '</div>' +
         '<div class="hint">표시 <b>' + marks.length + '</b>개 · 찾을 곳 <b>' + p.targets.length + '</b>곳<br>표시를 다시 누르면 지워집니다. ＋ 단추로 확대할 수 있습니다.</div>';
       act.innerHTML = '<button class="main" data-submit>제출</button>';
     }
@@ -202,8 +300,19 @@
       if (done) return;
       done = true; clearInterval(timerId);
       used = Math.min(p.time, (Date.now() - t0) / 1000);
+      stopSpeak();
+      document.querySelectorAll('.work .cover').forEach(function (c) { c.remove(); });
       var res = grade(p, marks, st.aspect());
-      drawMarks(res);
+      // 방송 채점: 스피커 대상 정답마다 그 근처(반지름의 1.5배 안)에서 한 방송 중 가장 가까운 것을 봄
+      res.casts = casts.map(function () { return 'no'; });
+      res.speech = p.targets.filter(function (t) { return t.speaker; }).map(function (t) {
+        var bi = -1, bd = 1e9;
+        casts.forEach(function (c, ci) { var d = dist(c.x, c.y, t.x, t.y, st.aspect()); if (d <= t.r * 1.5 && d < bd && c.lines.length) { bd = d; bi = ci; } });
+        if (bi < 0) return { t: t, none: true };
+        res.casts[bi] = 'ok';
+        return { t: t, c: casts[bi], g: gradeSpeech(p, casts[bi].lines) };
+      });
+      drawMarks(res); lastRes = res;
       var best = load(KEY_BEST, {});
       var prev = best[p.id];
       if (!prev || res.score > prev.score) { best[p.id] = { score: res.score, found: res.found }; save(KEY_BEST, best); }
@@ -217,13 +326,34 @@
           return '<div class="item" data-i="' + i + '" style="border-color:' + TYPES[t.type].color + '"><div class="h">' + (i + 1) + '. ' + esc(t.label) +
             '<span class="st ' + r.st + '">' + stName[r.st] + '</span></div><p>[' + TYPES[t.type].name + '] ' + esc(t.why || '') + '</p></div>';
         }).join('') + '</div>' +
+        speechHtml(res) +
         '<div class="hint">목록을 누르면 사진에서 그 위치가 깜빡입니다. ✓ 맞음 · △ 위치는 맞고 종류가 다름 · ✕ 정답 아님</div>';
       var list = allProblems(), idx = list.findIndex(function (x) { return x.id === p.id; }), next = list[idx + 1];
       act.innerHTML = '<button data-retry>다시 풀기</button>' + (next ? '<button class="main" data-next="' + esc(next.id) + '">다음 문제</button>' : '<button class="main" data-home>목록으로</button>');
     }
+    function speechHtml(res) {
+      if (!res.speech.length) return '';
+      var wrongCasts = res.casts.filter(function (r) { return r === 'no'; }).length;
+      return '<div class="spkres"><h3>📢 드론 스피커 방송</h3>' + res.speech.map(function (s, k) {
+        if (s.none) return '<div class="sp"><div class="h">' + esc(s.t.label) + '<span class="st no">방송 안 함</span></div>' +
+          '<p>이 사람에게는 드론 스피커로 행동 요령을 알려 줄 수 있었음. 구조대가 닿기 전까지 할 일을 알려 주면 생존 가능성이 높아짐.</p></div>';
+        var g = s.g;
+        return '<div class="sp"><div class="h">' + esc(s.t.label) + '<span class="st ' + (g.score >= 80 ? 'ok' : g.score >= 50 ? 'half' : 'no') + '">방송 ' + g.score + '점</span></div>' +
+          '<ol class="lines">' + s.c.lines.map(function (id) { var l = lineOf(p, id);
+            return '<li class="' + (l.good ? 'good' : 'bad') + '"><b>' + (l.good ? '✓' : '✕') + '</b> ' + esc(l.text) + '<small>' + esc(l.why) + '</small></li>'; }).join('') + '</ol>' +
+          (g.missed.length ? '<p><b>빠진 말</b></p><ul class="lines">' + g.missed.map(function (l) { return '<li class="miss">' + esc(l.text) + '<small>' + esc(l.why) + '</small></li>'; }).join('') + '</ul>' : '') +
+          g.notes.map(function (n) { return '<p>· ' + esc(n) + '</p>'; }).join('') +
+          '<p class="resp">' + (g.heard ? '🙌 요구조자가 두 팔을 흔들어 응답함 → 방송이 들린 것을 확인함.' : '❔ 들었는지 확인할 신호를 정하지 않아, 방송이 들렸는지 알 수 없음.') + '</p>' +
+          '<button data-replay="' + k + '">▶ 다시 들어 보기</button></div>';
+      }).join('') +
+      (wrongCasts ? '<p class="hint">스피커 대상이 아닌 곳에서 한 방송 ' + wrongCasts + '건(사진에 ✕).</p>' : '') + '</div>';
+    }
+    var lastRes = null;
     app.onclick = function (e) {
-      var b = e.target.closest('[data-type],[data-submit],[data-retry],[data-next],[data-home],.item'); if (!b) return;
+      var b = e.target.closest('[data-type],[data-submit],[data-retry],[data-next],[data-home],[data-replay],.item,.spk'); if (!b) return;
       if (b.dataset.type) { cur = b.dataset.type; side(); }
+      else if (b.dataset.replay) { var sp = lastRes && lastRes.speech[+b.dataset.replay]; if (sp && sp.c) speak(sp.c.lines.map(function (id) { return lineOf(p, id).text; }).join(' '), 1); }
+      else if (b.classList.contains('spk')) { if (!done) composer(+b.dataset.cast); }
       else if (b.hasAttribute('data-submit')) {
         if (marks.length === 0 && !confirm('아직 표시한 곳이 없습니다. 그래도 제출할까요?')) return;
         submit();
@@ -237,7 +367,7 @@
       }
     };
     side(); cover();
-    setView(function () { clearInterval(timerId); st.destroy(); });
+    setView(function () { clearInterval(timerId); stopSpeak(); st.destroy(); });
   }
 
   // 채점: 정답마다 반지름 안의 표시 하나를 짝지음(같은 종류 우선, 가까운 것 우선).
@@ -329,6 +459,7 @@
             '<button class="danger" data-delt="' + i + '">지우기</button></div>' +
             '<input data-k="label" value="' + esc(t.label) + '" placeholder="이름 (예: LPG 용기)">' +
             '<textarea data-k="why" placeholder="해설 (왜 중요한지, 어떻게 조치하는지)">' + esc(t.why) + '</textarea>' +
+            (t.type === 'victim' ? '<label class="chk"><input type="checkbox" data-k="speaker"' + (t.speaker ? ' checked' : '') + '> 📢 드론 스피커 방송 대상(옥상 고립 등)</label>' : '') +
             '<label class="hint">정답으로 인정하는 범위(원 크기)<input type="range" data-k="r" min="0.02" max="0.12" step="0.005" value="' + t.r + '"></label></div>';
         }).join('') + '</div>';
     }
@@ -338,7 +469,8 @@
       var box = el.closest('.titem'); if (!box) return;
       var t = p.targets[+box.dataset.i], k = el.dataset.k;
       if (k === 'r') { t.r = +el.value; sel = +box.dataset.i; draw(); }
-      else if (k === 'type') { t.type = el.value; box.style.borderColor = TYPES[t.type].color; draw(); }
+      else if (k === 'speaker') { if (el.checked) t.speaker = true; else delete t.speaker; }
+      else if (k === 'type') { t.type = el.value; if (t.type !== 'victim') delete t.speaker; box.style.borderColor = TYPES[t.type].color; draw(); side(); }
       else t[k] = el.value;
     });
     sideScroll.addEventListener('focusin', function (e) {
