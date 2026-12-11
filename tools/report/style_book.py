@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """보고서 서식 모음집(hwpx) 만들기 — make_report.py 의 Doc 을 그대로 씀.
-    python3 tools/report/style_book.py -o "documents/보고서 서식 모음집.hwpx" [--register]
+    python3 tools/report/style_book.py -o "documents/보고서 서식 모음집 v2.hwpx" [--register --ver v2 --note …]
 """
 import argparse, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -53,7 +53,7 @@ def build():
              + P('보고서 서식 모음집', 28, F_HEAD, 'CENTER', ls=130))
     add(d.one_cell(cover, d.border('NONE', 'NONE', 'SOLID', 'SOLID', color=NAVY, w='1.5 mm'), height=5200, margin=(300, 300, 400, 400)))
     gap(20)
-    add(P('제목 상자 · 목차 · 큰 제목 · 강조 상자 · 표 · 흐름도 · 붙임', 13, F_GOTHIC, 'CENTER', color=GRAY))
+    add(P('제목 상자 · 목차 · 큰 제목 · 강조 상자 · 표 · 흐름도 · 붙임 · 도표 그림', 13, F_GOTHIC, 'CENTER', color=GRAY))
     for _ in range(8):
         gap(20)
     add(P('지휘역량강화센터 지휘역량팀', 15, F_HEAD, 'CENTER'))
@@ -292,6 +292,115 @@ def build():
     label('③', '그림 · 도표 자리', '사진이 아직 없을 때 자리만')
     add(d.one_cell(P('〔 그림 자리 〕', 12, align='CENTER', color=GRAY, bold=True) + P('위치도 · 배치도 · 추이 그래프 등 무엇을 넣을지 한 줄로', 11, align='CENTER', color=GRAY),
                    fig, height=round(40 * MM)))
+    # ===================== 8. 도표 그림 =====================
+    def sgrid(cells, widths, heights, tbf=None, margin=(400, 400, 150, 150)):
+        """cells = [(row, col, rowspan, colspan, paras, bf, valign)] — 칸 병합되는 표."""
+        ws = [round(TEXT_W * w / sum(widths)) for w in widths]
+        ws[-1] += TEXT_W - sum(ws)
+        occ = set()
+        for (r, c, rs, cs, *_ ) in cells:
+            occ |= {(rr, cc) for rr in range(r, r + rs) for cc in range(c, c + cs)}
+        cells = list(cells) + [(r, c, 1, 1, P('', 6), NB(), 'CENTER') for r in range(len(heights)) for c in range(len(widths)) if (r, c) not in occ]
+        cells.sort(key=lambda x: (x[0], x[1]))
+        rows = {}
+        for (r, c, rs, cs, px, bf, va) in cells:
+            w = sum(ws[c:c + cs]); h = sum(heights[r:r + rs])
+            rows.setdefault(r, []).append(d.cell(px, c, r, w, h, bf, colspan=cs, rowspan=rs, valign=va, margin=margin))
+        trs = [''.join(rows.get(r, [])) for r in range(len(heights))]
+        return d.table(trs, len(heights), len(widths), TEXT_W, sum(heights), tbf or NB(), repeat=0)
+
+    TEAL, LTEAL = '#1f6f78', '#e3f1f2'
+    nav = d.border(fill=NAVY, color=NAVY)
+    box = d.border(color=NAVY, w='0.25 mm')
+    lbox = d.border(fill=LBLUE, color=NAVY, w='0.25 mm')
+    gbox = d.border(fill=LGRAY, color=MGRAY)
+    dash = d.border('DASH', 'DASH', 'DASH', 'DASH', color=GRAY)
+    def H(t, c=WHITE, s=12): return P(t, s, F_HEAD, 'CENTER', color=c, ls=120)
+    def B(*ts, s=10.5): return ''.join(P('• ' + t, s, ls=140, left=200) for t in ts)
+    def A(t, s=15, c=GRAY): return P(t, s, F_HEAD, 'CENTER', color=c, ls=100)
+    T, C = 'TOP', 'CENTER'
+
+    part('8. 도표 그림')
+    add(P('※ 모두 한글 표로 그려서 칸 · 글을 바로 고칠 수 있음 · 같은 모양의 그림 파일(PNG)은 따로 드림', 11, F_GOTHIC, left=2600, indent=-1650, prev=400))
+
+    label('①', '추진체계도', '추진계획 · 사업계획(누가 무엇을 맡는지)')
+    hh = [1250, 2700, 900, 1250, 1700]
+    cells = [
+        (0, 0, 1, 1, H('협조 부서', NAVY), lbox, C), (0, 2, 1, 1, H('주관', WHITE, 13), nav, C), (0, 4, 1, 1, H('참여 · 운영', NAVY), lbox, C),
+        (1, 0, 1, 1, P('○○과 · ○○과', 11, bold=True, align='CENTER') + B('시설 · 예산 협조', '안전관리 지원'), box, T),
+        (1, 1, 1, 1, A('⇦') + P('협조', 9, align='CENTER', color=GRAY), NB(), C),
+        (1, 2, 1, 1, P('○○센터 ○○팀', 12, bold=True, align='CENTER', color=NAVY) + B('계획 수립 · 총괄', '일정 · 예산 관리', '결과 보고'), box, T),
+        (1, 3, 1, 1, A('⇨') + P('운영', 9, align='CENTER', color=GRAY), NB(), C),
+        (1, 4, 1, 1, P('교관 · 운영인력', 11, bold=True, align='CENTER') + B('교육 · 실습 진행', '장비 점검'), box, T),
+        (2, 2, 1, 1, A('⇧  자문 · 검토', 11), NB(), C),
+        (3, 1, 1, 3, H('자문위원회 (내부 · 외부 ○명)', NAVY, 12), d.border(fill=LGRAY, color=GRAY, w='0.25 mm'), C),
+        (4, 1, 1, 3, P('과정 설계 검토 · 평가 기준 자문 · 개선 의견', 11, align='CENTER'), d.border(color=GRAY, w='0.25 mm'), C),
+    ]
+    add(sgrid(cells, [4, 1.2, 4.6, 1.2, 4], hh))
+
+    label('②', '연차별 로드맵', '중장기 계획 · 단계별 추진')
+    yrs = [('1단계 (\'27)', '기반 구축', '#8ea9c8'), ('2단계 (\'28)', '시범 운영', '#4a6fa5'), ('3단계 (\'29)', '확산 · 정착', NAVY)]
+    cells = [(0, 0, 1, 1, P('', 8), NB(), C)]
+    for k, (y, s, col) in enumerate(yrs):
+        cells.append((0, k + 1, 1, 1, H(y, WHITE, 12) + P(s, 10, align='CENTER', color=WHITE), d.border(fill=col, color=WHITE), C))
+    tasks = [('과제 1', '교육과정', [('과정 설계', '표준 교안 · 평가표'), ('시범 과정', '2회 운영 · 보완'), ('정규 과정', '연 ○회 운영')]),
+             ('과제 2', '인력 · 장비', [('교관 양성', '내부 ○명'), ('장비 확보', '종별 ○대'), ('자체 운영', '교관 ○명 · 장비 ○대')]),
+             ('과제 3', '평가 · 환류', [('평가 기준', '지표 확정'), ('만족도 조사', '회차별'), ('성과 분석', '다음 계획 반영')])]
+    for r, (no, nm, cs_) in enumerate(tasks, 1):
+        cells.append((r, 0, 1, 1, P(no, 10, align='CENTER', color=GRAY) + H(nm, NAVY, 12), lbox, C))
+        for k, (t, sub) in enumerate(cs_):
+            bf = d.border(color=NAVY, w='0.4 mm', fill='#f7f9fc') if k == 2 else d.border(color=MGRAY)
+            cells.append((r, k + 1, 1, 1, P(t, 12, F_HEAD, color=NAVY, ls=130) + B(sub), bf, T))
+    add(sgrid(cells, [2.2, 4, 4, 4], [1700, 2000, 2000, 2000], margin=(450, 450, 200, 200)))
+    add(P('※ 진한 칸 = 마지막 단계에 도달할 모습 · ○ 자리는 실제 수치로 바꿈', 11, F_GOTHIC, left=2600, indent=-1650, prev=300))
+
+    label('③', '비전 체계도', '추진목표 · 중장기 계획 첫 장')
+    nums = [('교육 인원', '1,200', '명', '\'26 1,080명'), ('만족도', '4.6', '점', '5점 만점'), ('자격 취득', '○○', '%', '확인 필요')]
+    cells = [(0, 0, 1, 1, H('비전', WHITE, 11), nav, C), (0, 1, 1, 3, H('현장에서 바로 통하는 지휘역량', WHITE, 15), nav, C)]
+    cells.append((1, 0, 1, 1, H('목표', NAVY, 11), lbox, C))
+    for k, (n, v, u, s) in enumerate(nums):
+        cells.append((1, k + 1, 1, 1, P(n, 10, align='CENTER', color=GRAY) + P(f'{v} {u}', 18, F_HEAD, 'CENTER', color=NAVY, ls=120) + P(s, 9.5, align='CENTER', color=GRAY), d.border(color=MGRAY), C))
+    cells.append((2, 0, 1, 1, H('추진 전략', NAVY, 11), lbox, C))
+    st = [('전략 1 · 과정', ['교안 표준화', '실습 비중 확대']), ('전략 2 · 사람', ['교관 양성', '운영인력 확보']), ('전략 3 · 운영', ['안전관리 체계', '평가 · 환류'])]
+    for k, (t, bs) in enumerate(st):
+        cells.append((2, k + 1, 1, 1, P(t, 12, F_HEAD, 'CENTER', color=NAVY, ls=130) + B(*bs), d.border(color=NAVY, w='0.25 mm'), T))
+    cells.append((3, 0, 1, 1, H('기반', '#404040', 11), gbox, C))
+    cells.append((3, 1, 1, 3, P('예산 확보   ·   시설 · 장비   ·   부서 간 협업   ·   규정 정비', 11, align='CENTER', bold=True, color='#404040'), gbox, C))
+    add(sgrid(cells, [2, 4, 4, 4], [1700, 2500, 2500, 1300], margin=(450, 450, 200, 200)))
+    add(P('※ 숫자는 견본임 · 목표 숫자는 근거 자료가 있는 것만 넣음', 11, F_GOTHIC, left=2600, indent=-1650, prev=300))
+
+    out.append(P('', 6, F_BODY, ls=100).replace('pageBreak="0"', 'pageBreak="1"', 1))
+    label('④', '문제 → 원인 → 개선 흐름', '배경 및 중요성 · 개선 보고')
+    flow = [('현황', gbox, '#404040', ['○○ 교육 수요가 3년 사이 늘어남', '실습 시간은 그대로 유지됨']),
+            ('문제', d.border(fill='#eef1f6', color=MGRAY), NAVY, ['교육생 1인당 실습 시간이 줄어듦']),
+            ('원인', nav, WHITE, ['교관 · 장비가 수요에 못 미침', '운영 일정이 부서마다 따로 잡힘']),
+            ('개선 방향', lbox, NAVY, ['교관 ○명 추가 양성 · 장비 ○대 확보', '연간 일정 통합 관리']),
+            ('기대 효과', d.border(fill='#f7f9fc', color=NAVY, w='0.4 mm'), NAVY, ['1인당 실습 시간 회복 · 교육 품질 유지'])]
+    cells, hs = [], []
+    for k, (nm, bf, col, bs) in enumerate(flow):
+        r = len(hs)
+        cells.append((r, 0, 1, 1, H(nm, col, 12), bf, C))
+        cells.append((r, 1, 1, 1, B(*bs, s=11), d.border(color=MGRAY) if nm != '원인' else d.border(color=NAVY, w='0.4 mm'), C))
+        hs.append(1300 if len(bs) == 1 else 1900)
+        if k < len(flow) - 1:
+            cells.append((r + 1, 0, 1, 1, A('⇩', 11), NB(), C)); cells.append((r + 1, 1, 1, 1, P('', 6), NB(), C)); hs.append(650)
+    add(sgrid(cells, [2.6, 11], hs, margin=(600, 600, 120, 120)))
+
+    label('⑤', '추진 조직도', 'TF · 추진단 구성')
+    cells = [(0, 1, 1, 3, H('단장 · ○○학교장', WHITE, 13), nav, C),
+             (1, 2, 1, 1, A('⇩', 12), NB(), C),
+             (2, 1, 1, 3, H('총괄 · ○○센터장', NAVY, 12) + P('간사 · ○○팀 ○○○', 10, align='CENTER', color=GRAY), lbox, C)]
+    teams = [('기획반', ['계획 · 예산', '보고 · 협의']), ('교육반', ['교안 · 과정', '교관 운영']), ('시설반', ['교육장 · 장비', '안전관리']), ('평가반', ['평가 기준', '결과 분석'])]
+    tw = []
+    cells2 = []
+    for k, (t, bs) in enumerate(teams):
+        cells2.append((0, k, 1, 1, A('⇩', 12), NB(), C))
+        cells2.append((1, k, 1, 1, H(t, NAVY, 12), d.border(color=NAVY, w='0.3 mm', fill='#f7f9fc'), C))
+        cells2.append((2, k, 1, 1, B(*bs), d.border(color=MGRAY), T))
+    add(sgrid(cells, [2, 2, 3, 2, 2], [1500, 600, 1900]))
+    add(sgrid(cells2, [1, 1, 1, 1], [600, 1300, 1700], margin=(500, 400, 150, 150)))
+    add(P('※ 반 이름 · 인원은 실제 구성에 맞춰 바꿈 · 직위만 적고 개인 이름은 공개 문서에 넣지 않음', 11, F_GOTHIC, left=2600, indent=-1650, prev=300))
+
     return d, out
 
 
@@ -300,6 +409,7 @@ def main():
     ap.add_argument('-o', '--out', required=True)
     ap.add_argument('--register', action='store_true')
     ap.add_argument('--note')
+    ap.add_argument('--ver')
     a = ap.parse_args()
     d, out = build()
     out = [x for x in out if x]
@@ -312,7 +422,7 @@ def main():
     meta = {'제목': '보고서 서식 모음집'}
     preview = R.write_hwpx(a.out, d, section, meta)
     if a.register:
-        R.register(a.out, preview, None, a.note)
+        R.register(a.out, preview, a.ver, a.note)
     print(a.out, os.path.getsize(a.out))
 
 
