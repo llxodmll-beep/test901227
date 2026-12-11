@@ -303,7 +303,7 @@ details.rq>summary:hover,details.rg>summary:hover{background:rgba(95,212,255,.06
 details.rq.site{background:linear-gradient(180deg,rgba(19,30,85,.55),rgba(10,19,64,.55));border-radius:14px}details.rq.site+details.rq.site{margin-top:0}
 details.rq.site>summary{padding:16px 18px;align-items:center}.sk{flex:none;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--cy);border:1px solid rgba(95,212,255,.4);border-radius:6px;padding:2px 8px}
 .site .rt{display:flex;flex-direction:column;gap:2px}.sn{font-size:18px;color:#fff}.sl{font-size:13.5px}.scnt{font-size:12.5px;color:var(--muted)}.scnt b{font-family:var(--mono)}
-.meter{display:flex;gap:3px;margin:8px 0 4px;max-width:520px}.meter i{flex:1;height:6px;border-radius:3px;background:rgba(150,190,255,.16);position:relative}.meter i.ok{background:var(--ok)}.meter i.warn{background:var(--warn)}.meter i.bad{background:var(--bad)}.meter i.info{background:#5B8FD9}.meter i.qa::after{content:'';position:absolute;left:50%;top:-5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--or)}
+.smeter{display:flex;gap:3px;margin:8px 0 4px;max-width:520px}.smeter i{flex:1;height:6px;border-radius:3px;background:rgba(150,190,255,.16);position:relative}.smeter i.ok{background:var(--ok)}.smeter i.warn{background:var(--warn)}.smeter i.bad{background:var(--bad)}.smeter i.info{background:#5B8FD9}.smeter i.qa::after{content:'';position:absolute;left:50%;top:-5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--or)}
 .sbody{padding:2px 18px 18px}.sbody h5{margin:16px 0 8px;font-size:12px;letter-spacing:.06em;color:var(--muted)}
 .facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:rgba(150,190,255,.16);border:1px solid rgba(150,190,255,.16);border-radius:10px;overflow:hidden}.facts>div{background:#0A1340;padding:9px 12px;min-width:0}.facts small{display:block;font-size:12px;font-weight:700;color:var(--muted)}.facts b{font-size:14px;word-break:break-all}.facts em,.need{font-style:normal;color:var(--warn)}
 table.schk{width:100%;border-collapse:collapse}table.schk th{font-size:12px;color:var(--muted);text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}table.schk td{padding:9px 10px;border-bottom:1px solid rgba(36,49,108,.6);vertical-align:top}table.schk td:nth-child(1){width:66px}table.schk td:nth-child(3){width:128px}table.schk td:nth-child(4){width:36%}
@@ -324,6 +324,53 @@ details.qgrp .tbl-foot{display:none}details.qgrp .sbody{padding-top:8px}
 @media (max-width:860px){.rqb{grid-template-columns:minmax(0,1fr);padding-left:14px}.rb{max-width:none;flex-basis:100%;justify-content:flex-start}details.rq>summary{flex-wrap:wrap}.stdsum{grid-template-columns:repeat(2,minmax(0,1fr))}.lawtxt{margin:0 8px 10px;font-size:13px}}
 /* 터치 기기(휴대전화 · 태블릿): 손가락으로 누르기 좋은 크기, 아이폰에서 입력 칸을 누를 때 화면이 확대되지 않게 글자 16px */
 @media (pointer:coarse){.back{display:inline-block;padding:8px 14px 8px 0}.btn{min-height:38px}.btn.sm{min-height:34px}.chip{min-height:34px}.x{min-height:32px;padding:4px 10px}input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea{font-size:16px!important;min-height:36px}.link{min-height:32px}.rid{min-height:32px;min-width:38px}nav.side a{min-height:38px}}
+
+/* ===== 단순 · 시인성 (2026-12-11 사용자 요청): 평평한 카드, 큰 글자, 낮은 머리줄. 기능은 그대로 ===== */
+html:root:root:root{--muted:#B4C3E2;--line:#2A3876}
+body{font-size:15px;background:#020828}
+header.top{padding-block:10px;gap:8px 20px;background:#010427}
+header.top>div:first-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;min-width:0}
+header.top h1{font-size:19px;letter-spacing:.03em;white-space:nowrap}header.top h1 .sub{font-weight:500;font-size:13.5px;letter-spacing:0;color:#9FB1D3;margin-left:6px}
+header.top .back{font-size:13.5px;font-weight:600}
+.tools{gap:8px;font-size:13.5px}.switch{padding:6px 12px}#saveState{min-width:0}
+nav.side{padding-top:14px;gap:3px;background:rgba(1,4,39,.5)}
+nav.side a{font-size:15px;padding:9px 12px}nav.side .grp{font-size:12.5px;padding-top:16px}
+nav.side a .n{font-size:12.5px;min-width:22px;text-align:center;padding:1px 7px;border-radius:999px;background:rgba(150,190,255,.1);color:#C9D8F5}
+nav.side a .n.alert{background:rgba(255,122,112,.16);color:#FFA79F}
+nav.side a[aria-current="page"]{background:rgba(95,212,255,.13);box-shadow:inset 3px 0 0 var(--cy)}
+section.card,.ccard,.mcard,.tcard{background:#0B1543;border-color:rgba(150,190,255,.2)}
+section.card{box-shadow:none;padding:22px;gap:16px;border-radius:14px}
+section.card>h3{font-size:17px}section.card>h3 small{font-size:13px}
+.ccard{background:#0F1B52}.ccard:hover{transform:none;box-shadow:none;border-color:var(--cy)}
+.pagehead h2{font-size:25px}.pagehead p{font-size:14px}
+.pill{font-size:12.5px;padding:2px 9px;border-radius:6px}
+.tabs button{font-size:14.5px;padding:11px 13px}.tabs .n{font-size:12px}
+.dl{font-size:14px;gap:4px 14px}.dl .mono,.ccard .mono{font-family:inherit}
+.phase3{font-size:12.5px}.ccard h4{font-size:18px}
+.bar{height:9px;border-radius:5px}
+.sumrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sum{display:flex;flex-direction:column;gap:8px;padding:16px 18px;border-radius:12px;background:#0F1B52;border:1px solid rgba(150,190,255,.18);text-align:left;color:inherit;min-width:0}
+.sum span{font-size:13.5px;font-weight:700;color:var(--muted)}
+.sum b{font-size:38px;line-height:1.05;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}.sum b small{font-size:16px;font-weight:600;color:var(--muted)}
+.sum em{font-style:normal;font-size:13px;color:var(--muted)}
+.sum.main b{color:var(--cy)}
+button.sum{cursor:pointer}button.sum:hover{border-color:var(--cy)}
+.sum.warn{border-color:rgba(255,122,112,.5);background:rgba(255,122,112,.08)}.sum.warn b{color:#FF9D95}
+.sum.fine b{color:var(--ok)}
+.kpis{gap:14px 24px;padding-top:4px}.meter .lbl{font-size:14px}.meter .val{font-family:inherit;font-weight:700;font-variant-numeric:tabular-nums}.mnote{font-size:12.5px;grid-column:1/-1}
+table.alerts td,table.alerts th{padding:10px 12px}table.alerts td.aw{white-space:nowrap}
+#alertsCard{scroll-margin-top:12px}
+.pagehead .mono{font-family:inherit}
+@media (max-width:860px){
+ header.top{padding-block:8px}header.top h1 .sub{display:none}
+ .sumrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sum.main{grid-column:1/-1}.sum{padding:14px}.sum b{font-size:32px}
+ section.card{padding:16px;border-radius:12px}
+ nav.side a{font-size:14.5px}
+ table.alerts thead{display:none}table.alerts,table.alerts tbody{display:block}
+ table.alerts tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:12px 2px;border-bottom:1px solid var(--line)}
+ table.alerts td{display:block;padding:0;border:0}table.alerts td.aw{grid-column:1;font-size:13px}table.alerts td:nth-child(3){grid-column:2;grid-row:1;text-align:right}
+ table.alerts td:nth-child(2){grid-column:1/-1;font-size:15px;font-weight:600}table.alerts td:nth-child(4){grid-column:1/-1;font-size:13px}
+}
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
@@ -332,11 +379,10 @@ details.qgrp .tbl-foot{display:none}details.qgrp .sbody{padding-top:8px}
 <header class="top">
   <div>
     <a class="back" href="./">← TAESTEP</a>
-    <div class="org">인천소방학교 지휘역량강화센터</div>
-    <h1>DRONE MASTER <span style="font-weight:500;font-size:15px;color:#b9b9ba">드론교육 운영 · 전문교육기관 지정 준비</span></h1>
+    <h1>DRONE MASTER <span class="sub">드론교육 운영 · 지정 준비</span></h1>
   </div>
   <div class="tools">
-    <label class="switch"><input type="checkbox" id="onlyOpen"> 미완료·확인 필요만 보기</label>
+    <label class="switch"><input type="checkbox" id="onlyOpen"> 남은 일만 보기</label>
     <button class="btn sm" id="xlsxBtn" data-act="xlsx" data-admin>엑셀로 내보내기</button>
     <span id="saveState" role="status">불러오는 중…</span>
     <button class="btn sm primary" id="saveBtn" data-act="save" data-admin disabled>저장</button>
@@ -662,7 +708,7 @@ function table(path,{filter}={}){
 const form=(f,obj,cols,wide)=>`<div class="form">${cols.map(c=>`<label class="${wide||c.t==='a'?'wide':''}">${esc(c.l)}${c.req?'<span class="req">*</span>':''}${cell(obj,c,`data-f="${f}" data-k="${c.k}"`)}</label>`).join('')}</div>`;
 
 // ---------- 화면 ----------
-let route='dashboard',tab='overview',ui={},dashF='누락·확인 필요';
+let route='dashboard',tab='overview',ui={},dashF='누락·확인 필요',dashAll=false;
 function navHTML(){
   const n=a=>a?`<span class="n alert">${a}</span>`:'';
   const link=(r,t,badge='',ord='')=>`<a href="#${r}"${route===r?' aria-current="page"':''}${ord&&EDIT?` data-ord="${ord}" data-oid="${esc(r)}"`:''}>${ord&&EDIT?'<i class="grip" aria-hidden="true"></i>':''}<span class="t">${esc(t)}</span>${badge}</a>`;
@@ -774,10 +820,14 @@ function dashView(){
   const DF={'누락·확인 필요':x=>x.ck.alerts.length,'미완료':x=>x.ck.open,'이상':x=>x.r.status==='이상','확인 필요':x=>x.r.status==='확인 필요','누락':x=>x.ck.alerts.some(a=>/누락|미입력/.test(a))};
   const picked=reg.filter(DF[dashF]||DF['누락·확인 필요']);
   const stdCount=s=>std.filter(r=>r.status===s).length;
-  const MAXA=80;
-  return `<div class="pagehead"><div><h2>통합 대시보드</h2><p>기준일 <span class="mono">${today.replace(/-/g,'.')}</span> · 전체 진행률은 아래 네 영역의 평균입니다.</p></div></div>
-  <section class="card"><div class="hero"><div><div class="muted">전체 진행률</div><div class="big">${total}<small>%</small></div><div style="margin-top:10px">${bar(total,true)}</div><p class="muted" style="margin:8px 0 0">전체 업무 완료율 <b class="mono">${workP}%</b> (${doneN}/${withSt.length}건) · 누락·확인 필요 <b class="t-bad mono">${alerts.length}</b>건</p></div>
-  <div class="kpis">${parts.map(([l,p,n])=>`<div class="meter"><span class="lbl">${l}</span><span class="val">${p}%</span>${bar(p)}<span class="muted" style="font-size:12px">${n}건 기준</span></div>`).join('')||'<p class="muted">진행률을 계산할 항목이 없습니다.</p>'}</div></div></section>
+  const MAXA=dashAll?80:8;
+  return `<div class="pagehead"><div><h2>통합 대시보드</h2><p>기준일 ${today.replace(/-/g,'.')}</p></div></div>
+  <section class="card"><div class="sumrow">
+   <div class="sum main"><span>전체 진행률</span><b>${total}<small>%</small></b>${bar(total,true)}<em>영역별 진행률의 평균</em></div>
+   <div class="sum"><span>완료한 일</span><b>${doneN}<small> / ${withSt.length}건</small></b>${bar(workP)}<em>완료율 ${workP}%</em></div>
+   <button class="sum${alerts.length?' warn':' fine'}" data-act="toalerts"><span>확인할 일</span><b>${alerts.length}<small>건</small></b><em>${alerts.length?'누락 · 확인 필요 — 눌러서 보기':'누락 · 확인 필요 없음'}</em></button>
+  </div>
+  ${parts.length?`<div class="kpis">${parts.map(([l,p,n])=>`<div class="meter"><span class="lbl">${l}</span><span class="val">${p}%</span>${bar(p)}<span class="muted mnote">${n}건 기준</span></div>`).join('')}</div>`:''}</section>
   <section class="card"><h3>교육 기수별 준비 현황 <small>체크리스트 완료율</small></h3><div class="cols3">${ids.map((id,i)=>{const c=store.courses[id],p=cp[i],a=alertsOfCourse(id).length;
     return `<button class="ccard" data-act="go" data-route="c-${id}"><div class="row" style="justify-content:space-between;width:100%"><h4>${esc(c.name)}</h4>${a?`<span class="pill bad">확인 ${a}</span>`:'<span class="pill ok">이상 없음</span>'}</div>
     <dl class="dl"><dt>기간</dt><dd class="mono">${c.start?esc(c.start)+' ~ '+esc(c.end||''):'<span class="t-bad">미정</span>'}</dd><dt>교육생</dt><dd><span class="mono">${nOf(c,'trainees')}</span>${c.capacity?` / 정원 <span class="mono">${esc(c.capacity)}</span>`:''}명</dd><dt>보조교관</dt><dd class="mono">${nOf(c,'assistants')}명</dd></dl>
@@ -792,9 +842,9 @@ function dashView(){
     ${tf.filter(r=>!isEmpty(r.issue)&&!DONE.has(r.status)).slice(0,5).map(r=>`<div><b>${esc(r.title)}</b> <span class="muted">${esc(r.owner)}</span><div class="t-bad" style="font-size:13px">해결 필요: ${esc(r.issue)}</div></div>`).join('')}
     <div><button class="btn" data-act="go" data-route="tf">TF 보드 열기</button></div></section>`:''}
   </div>
-  <section class="card"><h3>조치·누락 항목 <small>${picked.length}건</small></h3>
+  <section class="card" id="alertsCard"><h3>확인할 일 <small>${picked.length}건</small></h3>
    <div class="chips" role="group" aria-label="상태 필터">${Object.keys(DF).map(k=>`<button class="chip" aria-pressed="${k===dashF}" data-act="dashf" data-f="${k}">${k} <span class="mono">${reg.filter(DF[k]).length}</span></button>`).join('')}</div>
-   ${picked.length?`<div class="tbl-wrap"><table class="alerts"><thead><tr><th>위치</th><th>항목</th><th>상태</th><th>사유</th></tr></thead><tbody>${picked.slice(0,MAXA).map(x=>`<tr><td><button class="link" data-act="go" data-route="${x.route}" data-tab="${x.tab||''}">${esc(x.where)}</button></td><td>${esc(x.item)}</td><td>${x.st?pill(x.r.status):''}</td><td class="t-bad">${esc(x.ck.alerts.join(', '))}</td></tr>`).join('')}</tbody></table></div>${picked.length>MAXA?`<p class="muted">외 ${picked.length-MAXA}건은 각 화면에서 ‘미완료·확인 필요만 보기’로 확인하세요.</p>`:''}`:'<p class="t-ok">해당하는 항목이 없습니다.</p>'}
+   ${picked.length?`<div class="tbl-wrap"><table class="alerts"><thead><tr><th>위치</th><th>항목</th><th>상태</th><th>사유</th></tr></thead><tbody>${picked.slice(0,MAXA).map(x=>`<tr><td class="aw"><button class="link" data-act="go" data-route="${x.route}" data-tab="${x.tab||''}">${esc(x.where)}</button></td><td>${esc(x.item)}</td><td>${x.st?pill(x.r.status):''}</td><td class="t-bad">${esc(x.ck.alerts.join(', '))}</td></tr>`).join('')}</tbody></table></div>${picked.length>8?`<div class="row"><button class="btn" data-act="dashall">${dashAll?'접기':`나머지 ${picked.length-8}건 더 보기`}</button>${dashAll&&picked.length>80?`<span class="muted">80건까지만 보입니다 — 나머지는 각 화면에서 ‘남은 일만 보기’로 확인하세요.</span>`:''}</div>`:''}`:'<p class="t-ok">해당하는 항목이 없습니다.</p>'}
   </section>`;
 }
 
@@ -1062,7 +1112,7 @@ function siteCard(r){
     <td><textarea rows="2" ${a} data-rk="${id}" data-sf="ev" aria-label="${id} 근거" placeholder="${esc(ph||'근거 · 메모 · 증빙')}">${esc(x.ev||'')}</textarea></td></tr>`};
   const fit=sFit(r);
   return `<details class="rq site${c['충족']===SREQ.length?' ok':''}" data-site-card="${r.id}"${siteUi.open.has(r.id)?' open':''}><summary><span class="sk mono">${esc(r.kind||'구분 없음')}</span><span class="rt"><b class="sn">${esc(r.name||'(명칭 없음)')}</b><span class="muted sl">${esc(r.location||'위치 입력 필요')}</span>
-    <span class="meter" aria-hidden="true">${SREQ.map(q=>`<i class="${STONE[sChk(r,q[0]).st]||''}${sQa(r,q[0]).length?' qa':''}" title="${q[0]}"></i>`).join('')}</span>
+    <span class="smeter" aria-hidden="true">${SREQ.map(q=>`<i class="${STONE[sChk(r,q[0]).st]||''}${sQa(r,q[0]).length?' qa':''}" title="${q[0]}"></i>`).join('')}</span>
     <span class="scnt">충족 <b class="t-ok">${c['충족']}</b> · 보완 <b class="t-warn">${c['보완']}</b> · 불가 <b class="t-bad">${c['불가']}</b> · 확인 필요 <b>${c['확인 필요']}</b> · 입력 필요 <b>${c['']}</b>${qn?` · 질의회신 ${qn}`:''}</span></span>
     <span class="rb">${pill(r.status)}</span></summary>
    <div class="sbody">${dup?`<p class="rnote dupw"><b>겹침</b> ${esc(dup)}</p>`:''}
@@ -1248,7 +1298,9 @@ document.addEventListener('click',async e=>{
     case 'qafdel':{const a=appList('qa').find(x=>x.id===d.qa);if(!a)break;if(b.dataset.armed){a.files=(a.files||[]).filter(f=>f.id!==d.id);if(qaView.id===d.id)Object.assign(qaView,{id:'',url:''});save('app','qa');render()}else{b.dataset.armed='1';b.textContent='한 번 더 누르면 뺍니다';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='빼기'}},3000)}break}
     case 'stdedit':stdUi.edit.has(d.id)?stdUi.edit.delete(d.id):stdUi.edit.add(d.id);render();break;
     case 'showAll':onlyOpen=false;$('#onlyOpen').checked=false;try{localStorage.setItem(LS+'-f','')}catch{};markFilter();render();break;
-    case 'dashf':dashF=d.f;render();break;
+    case 'dashf':dashF=d.f;dashAll=false;render();break;
+    case 'dashall':dashAll=!dashAll;render();if(!dashAll){const c=document.getElementById('alertsCard');if(c)c.scrollIntoView({block:'start'})}break;
+    case 'toalerts':{const c=document.getElementById('alertsCard');if(c)c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}break;
     case 'media-add':addMedia(d.id,b);break;
     case 'copylink':{const t=d.link;try{await navigator.clipboard.writeText(t);b.textContent='복사됨'}catch{prompt('공유 링크를 복사하세요',t)}setTimeout(()=>b.textContent='공유 링크 복사',2000);break}
     case 'add':{const R=resolveList(d.path);const extra=d.path.includes(':checklist')?{phase:'교육 전'}:{};R.list.push(newRow(R.cols,extra));R.save();render();
