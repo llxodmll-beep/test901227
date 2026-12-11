@@ -229,6 +229,16 @@
       d.id = await freeId(title); await TSStore.draftPut(d); location.href = 'studio.html?deck=' + encodeURIComponent(d.id);
     };
   };
+  /* 관리자: GitHub 저장소 링크 복사 · 열기 */
+  $('btRepo').onclick = () => {
+    const c = TSStore.repo(), url = `https://github.com/${c.owner}/${c.repo}`, up = `${url}/upload/${encodeURIComponent(c.branch || 'main')}`;
+    const copy = async t => { try { await navigator.clipboard.writeText(t); return true; } catch (e) { const a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e2) { } a.remove(); return ok; } };
+    const sh = modal(`<h3>GitHub 저장소</h3><p class="muted">교안이 저장되는 곳입니다.</p><input class="repo-url" readonly value="${E(url)}" aria-label="저장소 주소"><div class="xlist"><button data-r="copy"><b>링크 복사</b><small>저장소 주소를 복사합니다</small></button><button data-r="open"><b>저장소 열기</b><small>새 창에서 GitHub 저장소를 엽니다</small></button><button data-r="up"><b>파일 올리기 화면 열기</b><small>GitHub 의 [Upload files] 화면을 바로 엽니다 — 공개 저장소라 올린 파일은 누구나 볼 수 있습니다</small></button></div><div class="row end"><button class="btn ghost" id="mClose">닫기</button></div>`);
+    sh.querySelector('#mClose').onclick = close; const inp = sh.querySelector('.repo-url'); inp.onfocus = () => inp.select();
+    sh.querySelector('.xlist').onclick = async e => { const b = e.target.closest('[data-r]'); if (!b) return; const k = b.dataset.r;
+      if (k === 'copy') { const ok = await copy(url); if (ok) { close(); toast('저장소 링크를 복사했습니다', false, 3000); } else { inp.focus(); inp.select(); toast('자동으로 복사하지 못했습니다 — 주소를 길게 눌러 복사해 주세요', true, 6000); } return; }
+      window.open(k === 'up' ? up : url, '_blank', 'noopener'); close(); };
+  };
   $('btGh').onclick = () => {
     const c = TSStore.repo();
     const sh = modal(`<h3>GitHub 연결</h3><p class="muted">편집한 교안은 GitHub 저장소 <b>${E(c.owner)}/${E(c.repo)}</b> 에 저장됩니다. ${c.token ? '이 기기는 <b>연결되어 있습니다</b>.' : '이 기기는 아직 연결되지 않았습니다.'}</p>
