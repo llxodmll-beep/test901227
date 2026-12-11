@@ -407,6 +407,13 @@ button.sum{font:inherit}
 
 .hb.org .hbr{grid-template-columns:150px minmax(0,1fr) 150px}.hbv em{font-style:normal;display:inline-block;min-width:52px;color:#C9D8F5}
 @media (max-width:860px){.hb.org .hbr{grid-template-columns:96px minmax(0,1fr) 118px}.hbv em{min-width:44px}}
+
+.osheet{width:min(640px,100%);display:flex;flex-direction:column;gap:12px}.osheet h3{font-size:19px}.osheet h4{margin:8px 0 0;font-size:15px}.osheet h4 small{font-size:12.5px;font-weight:500;color:var(--muted);margin-left:6px}.osheet p{margin:0}
+.ogrp{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:10px;border:1px solid rgba(150,190,255,.2);background:#0F1B52}
+.orow{display:flex;gap:10px;align-items:center;padding:6px 4px;cursor:pointer;font-size:15px;min-height:36px}.orow input{width:18px;height:18px;flex:none;accent-color:#5FD4FF}.orow span{flex:1;min-width:0;overflow-wrap:anywhere}.orow b{font-size:13.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+.oall{max-height:240px;overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.oact{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.oact input{flex:1 1 180px;min-width:0;padding:8px 10px;border-radius:8px;border:1px solid rgba(150,190,255,.35);background:rgba(1,4,39,.6)}.omsg{font-size:13px}.omsg:empty{display:none}
+@media (max-width:560px){.oall{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
@@ -888,7 +895,7 @@ function statsView(part){
   <div class="cgrid">
    <div class="cbox"><h4>수료 현황</h4><div class="dnw">${donut}<ul class="dnl"><li><i class="sd"></i>수료 <b>${T.d}</b>명</li><li><i class="sf"></i>미수료 <b>${T.f}</b>명</li><li><i class="sp"></i>진행 중 <b>${T.p}</b>명</li></ul></div></div>
    <div class="cbox"><h4>계급별 수료자</h4>${stack(byR,mx(byR))}${legend}</div>
-   <div class="cbox wide"><h4>소속별 인원 <small>${byOall.length}곳 · 많은 순 · 수료 / 인원 · 전체에서 차지하는 비율</small></h4>${stack(byO,mx(byOall),true)}${byOall.length>10?`<div class="row"><button class="btn" data-act="orgall">${orgAll?'접기':`나머지 ${byOall.length-10}곳 더 보기`}</button></div>`:''}${legend}
+   <div class="cbox wide"><h4>소속별 인원 <small>${byOall.length}곳 · 많은 순 · 수료 / 인원 · 전체에서 차지하는 비율</small></h4>${stack(byO,mx(byOall),true)}${byOall.length>10?`<div class="row"><button class="btn" data-act="orgall">${orgAll?'접기':`나머지 ${byOall.length-10}곳 더 보기`}</button></div>`:''}${legend}${EDIT?`<div class="row"><button class="btn" data-act="orgtidy">소속 이름 정리 — 비슷한 이름 묶기</button></div>`:''}
    <details class="xt"><summary>표로 보기 — 소속 × 기수 (수료 / 인원)</summary><div class="tbl-wrap"><table class="xtab"><thead><tr><th>소속</th>${byC.map(c=>`<th>${esc(c[0])}</th>`).join('')}<th>합계</th><th>비율</th><th>수료율</th></tr></thead><tbody>${group(all,'org').map(([k,o])=>`<tr><th>${esc(k)}</th>${byC.map(c=>{const x=cnt(all.filter(y=>y.cid===c[2]&&(String(y.r.org??'').replace(/\s+/g,' ').trim()||'미입력')===k));return `<td>${x.n?`${x.d} / ${x.n}`:'–'}</td>`}).join('')}<td><b>${o.d} / ${o.n}</b></td><td>${(o.n/all.length*100).toFixed(1)}%</td><td>${pct(o.d,o.n)}%</td></tr>`).join('')}<tr class="sumr"><th>합계 (${group(all,'org').length}곳)</th>${byC.map(c=>`<td><b>${c[1].d} / ${c[1].n}</b></td>`).join('')}<td><b>${cnt(all).d} / ${all.length}</b></td><td><b>100%</b></td><td><b>${pct(cnt(all).d,all.length)}%</b></td></tr></tbody></table></div></details></div>
    <div class="cbox"><h4>드론 자격 보유 <small>명단의 「드론 자격」 칸</small></h4>${single(byL,mx(byL))}</div>
   </div>${cross}</section>`;
@@ -898,6 +905,26 @@ function statsView(part){
  addEventListener('scroll',hide,true)})();
 
 const hiddenTab=(c,k)=>SECRET.includes(k)&&(!EDIT||c[k]===null);
+/* ---------- 소속 이름 정리: 비슷한 이름을 보고 골라 하나로 묶는다(교육생 명단의 「소속」 칸을 고친다 · [저장] 필요) ---------- */
+const orgNorm=v=>String(v??'').replace(/\s+/g,' ').trim();
+const orgKey=v=>orgNorm(v).replace(/[\s·.\-()（）]/g,'').replace(/^인천(광역시)?/,'').replace(/(소방서|서)$/,'');
+function orgList(){const m=new Map();for(const id of courseIds()){const L=store.courses[id].trainees;if(!Array.isArray(L))continue;L.forEach(r=>{const k=orgNorm(r.org);if(k)m.set(k,(m.get(k)||0)+1)})}return [...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'ko'))}
+function orgGroups(L){const used=new Set(),out=[];L.forEach(([n])=>{if(used.has(n))return;const k=orgKey(n);if(k.length<2)return;const g=L.filter(([x])=>!used.has(x)&&(()=>{const y=orgKey(x);return y.length>=2&&(y===k||y.startsWith(k)||k.startsWith(y))})());if(g.length>1){g.forEach(x=>used.add(x[0]));out.push(g)}});return out}
+function orgTidy(){
+  let m=document.getElementById('orgModal');if(!m){m=document.createElement('div');m.id='orgModal';m.className='modal';document.body.appendChild(m);
+    m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-oc]'))return m.remove();const b=e.target.closest('[data-om]');if(!b)return;const box=b.closest('.ogrp'),to=orgNorm(box.querySelector('input[type=text]').value),from=[...box.querySelectorAll('input[type=checkbox]:checked')].map(x=>x.value);
+      const msg=box.querySelector('.omsg');if(!to){msg.textContent='묶을 이름을 적어 주세요.';return}if(from.filter(x=>x!==to).length<1){msg.textContent='바꿀 이름을 하나 이상 골라 주세요.';return}
+      let n=0;for(const id of courseIds()){const L=store.courses[id].trainees;if(!Array.isArray(L))continue;let ch=0;L.forEach(r=>{const k=orgNorm(r.org);if(k&&k!==to&&from.includes(k)){r.org=to;ch++}});if(ch){n+=ch;save('courses',id)}}
+      const y=scrollY;render();scrollTo(0,y);orgTidy();const mm=document.getElementById('orgModal').querySelector('.odone');mm.textContent=`${n}명의 소속을 「${to}」(으)로 묶었습니다 — 오른쪽 위 [저장]을 눌러야 남습니다.`;mm.hidden=false})}
+  const L=orgList(),G=orgGroups(L),row=(n,c,on)=>`<label class="orow"><input type="checkbox" value="${esc(n)}"${on?' checked':''}><span>${esc(n)}</span><b>${c}명</b></label>`;
+  m.innerHTML=`<div class="sheet osheet"><h3>소속 이름 정리</h3><p class="muted">같은 곳인데 다르게 적힌 이름을 골라 하나로 묶습니다. 교육생 명단의 「소속」 칸이 바뀌고, [저장]을 눌러야 남습니다.</p><p class="odone t-ok" hidden></p>
+   <h4>비슷해 보이는 이름 <small>${G.length}묶음 · 자동으로 찾은 후보라 맞는지 보고 고르세요</small></h4>
+   ${G.length?G.map(g=>`<div class="ogrp">${g.map(([n,c])=>row(n,c,true)).join('')}<div class="oact"><input type="text" value="${esc([...g].sort((x,y)=>(/소방서$/.test(y[0])&&!/\s/.test(y[0])&&!/^인천/.test(y[0]))-(/소방서$/.test(x[0])&&!/\s/.test(x[0])&&!/^인천/.test(x[0]))||y[1]-x[1])[0][0])}" aria-label="묶을 이름"><button class="btn primary" data-om>이 이름으로 묶기</button></div><span class="omsg t-bad"></span></div>`).join(''):'<p class="muted">비슷해 보이는 이름을 찾지 못했습니다. 아래 전체 목록에서 직접 골라 묶을 수 있습니다.</p>'}
+   <h4>전체 소속 <small>${L.length}곳 · 묶을 것을 직접 고르기</small></h4>
+   ${L.length?`<div class="ogrp"><div class="oall">${L.map(([n,c])=>row(n,c,false)).join('')}</div><div class="oact"><input type="text" placeholder="묶을 이름 (예: 계양소방서)" aria-label="묶을 이름"><button class="btn primary" data-om>고른 것을 이 이름으로 묶기</button></div><span class="omsg t-bad"></span></div>`:'<p class="muted">교육생 명단에 소속이 없습니다.</p>'}
+   <div class="row" style="justify-content:flex-end"><button class="btn" data-oc>닫기</button></div></div>`;
+}
+
 function courseCard(id){
   const c=store.courses[id],a=alertsOfCourse(id).length,cap=num(c.capacity),L=Array.isArray(c.trainees)?c.trainees.filter(r=>!isEmpty(r.name)||!isEmpty(r.org)||!isEmpty(r.rank)):null;
   const head=`<div class="row" style="justify-content:space-between;width:100%"><h4>${esc(c.name)}</h4>${a?`<span class="pill bad">확인 ${a}</span>`:'<span class="pill ok">이상 없음</span>'}</div><div class="cper">${c.start?esc(c.start)+' ~ '+esc(c.end||''):'<span class="t-bad">기간 미정</span>'}</div>`;
@@ -1403,6 +1430,7 @@ document.addEventListener('click',async e=>{
     case 'showAll':onlyOpen=false;$('#onlyOpen').checked=false;try{localStorage.setItem(LS+'-f','')}catch{};markFilter();render();break;
     case 'dashf':dashF=d.f;dashAll=false;render();break;
     case 'dashtab':dashTab=d.f;dashAll=false;render();break;
+    case 'orgtidy':orgTidy();break;
     case 'orgall':{orgAll=!orgAll;const y=scrollY;render();scrollTo(0,y)}break;
     case 'statf':{statF=d.f;const y=scrollY;render();scrollTo(0,y)}break;
     case 'dashall':dashAll=!dashAll;render();if(!dashAll){const c=document.getElementById('alertsCard');if(c)c.scrollIntoView({block:'start'})}break;
