@@ -114,6 +114,24 @@ nav.side a.tool{color:var(--muted);font-size:13px}
  table.list thead{display:none}table.list td{display:none}table.list td:first-child{display:block}}
 /* 터치 기기(휴대전화 · 태블릿): 손가락으로 누르기 좋은 크기, 아이폰에서 입력 칸을 누를 때 화면이 확대되지 않게 글자 16px. 마우스를 올려야 보이던 단추는 늘 보이게 */
 @media (pointer:coarse){.back{display:inline-block;padding:8px 14px 8px 0}.btn{min-height:38px}.btn.sm{min-height:34px}.chip{min-height:34px}.x{min-height:32px;padding:4px 10px}input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea{font-size:16px!important;min-height:36px}nav.side a{min-height:40px}nav.side a .ren{opacity:.7;padding:6px;min-width:32px;min-height:32px}.ver{padding:10px 6px}#palBtn .kbd,.pal .ft{display:none}.pal .it{min-height:44px}}
+
+/* 단순 · 실용 (첫 화면 요약 칸 · 접는 정보) */
+.htiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.htile{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--s1);color:var(--ink);text-decoration:none;cursor:pointer;min-width:0}
+.htile:hover{border-color:var(--cy)}
+.htile span{font-size:13px;font-weight:700;color:var(--muted)}
+.htile b{font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.htile b small{font-size:14px;font-weight:700;margin-left:3px;color:var(--muted)}
+.htile em{font-style:normal;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.htile.warn{border-color:var(--or)}.htile.warn b{color:var(--or)}
+.drop.slim{padding:14px 16px;min-height:0;margin-bottom:14px}
+.drop.slim b{font-size:15px}.drop.slim small{display:block;margin-top:3px}
+details.more{grid-column:1/-1;min-width:0;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
+details.more>summary{cursor:pointer;font-size:13px;font-weight:700;padding:6px 0;list-style-position:inside}
+details.more>.form{margin-top:8px}
+details.vnote>summary{cursor:pointer}
+details.vnote[open]>summary{margin-bottom:6px;font-weight:700}
+@media (max-width:760px){.htiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.htile{padding:12px}.htile b{font-size:26px}}
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
@@ -404,13 +422,19 @@ function listView(L,title,sub){
   <p class="muted" style="font-size:12.5px;margin:12px 0 0">${TOUCH?'문서를 열어 [문서함]을 바꾸면 옮겨집니다. 문서함은 꾹 눌러 끌면 순서가 바뀝니다.':'문서를 끌어서 왼쪽 문서함에 놓으면 옮겨집니다. 문서함도 끌어서 순서를 바꿉니다.'} [여러 개 고르기]를 켜면 한꺼번에 옮기고 분류합니다.</p>${ui.pick?bulkBar(F):''}</section>`;
 }
 function homeView(){
-  const PIN=S.docs.filter(d=>d.pin),A=arrivals(),W=S.docs.filter(d=>d.box==='wip').sort((a,b)=>String(a.due||'9999').localeCompare(String(b.due||'9999'))||String(b.at).localeCompare(String(a.at))),B=S.docs.filter(d=>d.box==='best'),R=[...S.docs].sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,8);
-  return `<label class="drop"><input type="file" hidden multiple data-pick><b>파일 · 폴더를 여기에 끌어다 놓거나, 눌러서 고르세요</b><small>hwpx · hwp · docx · pdf · xlsx · pptx · 그림 · txt — 암호화해서 저장합니다 (파일 하나 20MB 까지)</small></label>
+  const PIN=S.docs.filter(d=>d.pin),A=arrivals(),byDue=(a,b)=>String(a.due||'9999').localeCompare(String(b.due||'9999'))||String(b.at).localeCompare(String(a.at)),W=S.docs.filter(d=>d.box==='wip').sort(byDue),B=S.docs.filter(d=>d.box==='best'),R=[...S.docs].sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,8);
+  const left=d=>Math.round((new Date(d.due)-new Date(today))/864e5),DUE=S.docs.filter(d=>d.due&&d.box!=='arc'&&d.stage!=='최종'&&left(d)<=14).sort(byDue),late=DUE.filter(d=>left(d)<0).length;
+  const row=d=>`<a class="wip" data-go="d-${d.id}"><div><b>${esc(d.title)}</b><div class="s">${esc(boxName(d.box))} · ${esc(d.kind||'미분류')} · ${d.vers.length}판 · ${day(d.at)} 고침</div></div><div class="steps">${STAGES.map((s,i)=>`<i class="${i<=STAGES.indexOf(d.stage)?'on':''}"></i>`).join('')}</div><span class="pill p-c stg">${esc(d.stage||'초안')}</span>${dday(d)}</a>`;
+  const tile=(go,l,v,u,n,c)=>`<a class="htile${c?' '+c:''}" ${go}><span>${l}</span><b>${v}<small>${u}</small></b><em>${n}</em></a>`;
+  const shown=new Set(DUE.map(d=>d.id)),W2=W.filter(d=>!shown.has(d.id));
+  return `<div class="htiles">${tile('data-go="find"','전체 문서',S.docs.length,'건',`문서함 ${S.boxes.length}개`)}${tile('data-go="box-wip"','작성 중',W.length,'건',W.length?'기한이 가까운 순으로 아래에':'문서함을 「작성 중」으로 바꾸면 여기에')}${tile(DUE.length?'data-act="todue"':'data-go="box-wip"','기한 임박',DUE.length,'건',DUE.length?(late?`지난 것 ${late}건 포함 · 14일 안`:'14일 안에 기한이 오는 문서'):'14일 안에 기한이 오는 문서 없음',late?'warn':'')}${tile('data-go="box-best"','베스트',B.length,'건',B.length?'다음 문서의 본보기':'문서를 열어 [베스트로]')}</div>
+  <label class="drop slim"><input type="file" hidden multiple data-pick><b>파일 · 폴더를 끌어다 놓거나 눌러서 넣기</b><small>hwpx · hwp · docx · pdf · xlsx · pptx · 그림 · txt · 암호화해서 저장 · 파일 하나 20MB 까지</small></label>
   ${A.length?`<section class="card arrive"><h3>${S.docs.length?'새로 도착한 문서':'DPV 문서함의 문서를 옮겨 옵니다'} <small>${A.length}개 파일 · Claude 가 써 준 문서도 여기로 도착합니다</small></h3><p class="muted" style="margin:0 0 12px;font-size:13.5px">${S.docs.length?'가져오면 「작성 중」에 들어갑니다. 같은 문서의 새 판은 원래 문서에 판으로 붙습니다.':'판(v2 · v4 …)은 한 문서로 묶고, 양식 · 골격은 「양식」에, 나머지는 「보관」에 넣습니다. 베스트와 작성 중은 직접 고르세요. DPV 쪽 원본은 그대로 둡니다.'}</p><div class="row"><button class="btn pri" data-act="arrive">${A.length}개 가져오기</button><span class="muted" style="font-size:12.5px">${A.slice(0,3).map(x=>esc(x.name)).join(' · ')}${A.length>3?' …':''}</span></div></section>`:''}
+  ${DUE.length?`<section class="card" id="dueCard"><h3>기한이 가까운 문서 <small>14일 안 · 지난 것 먼저</small></h3>${DUE.map(row).join('')}</section>`:''}
   ${PIN.length?`<section class="card"><h3>고정한 문서 <small>문서를 열어 [★ 고정]으로 넣고 뺍니다</small></h3><div class="grid">${PIN.map(d=>card(d)).join('')}</div></section>`:''}
-  <section class="card"><h3>작성 중 <small>기한이 가까운 순</small></h3>${W.length?W.map(d=>`<a class="wip" data-go="d-${d.id}"><div><b>${esc(d.title)}</b><div class="s">${esc(d.kind||'미분류')} · ${esc(d.work||'미분류')} · ${d.vers.length}판 · ${day(d.at)} 고침</div></div><div class="steps">${STAGES.map((s,i)=>`<i class="${i<=STAGES.indexOf(d.stage)?'on':''}"></i>`).join('')}</div><span class="pill p-c stg">${esc(d.stage||'초안')}</span>${dday(d)}</a>`).join(''):'<div class="empty">작성 중인 문서가 없습니다. 문서를 열어 문서함을 「작성 중」으로 바꾸거나, 파일을 넣을 때 「작성 중」을 고르세요.</div>'}</section>
-  <section class="card"><h3>베스트 문서 <small>다음 문서의 본보기</small></h3>${B.length?`<div class="grid">${B.map(d=>card(d)).join('')}</div>`:'<div class="empty">아직 고른 베스트 문서가 없습니다. 문서를 열어 [베스트로]를 누르고, 왜 베스트인지 한 줄을 적어 주세요.</div>'}</section>
-  <section class="card"><h3>최근 문서 <small>전체 ${S.docs.length}건</small></h3>${R.length?`<div class="grid">${R.map(d=>card(d)).join('')}</div>`:'<div class="empty">아직 문서가 없습니다.</div>'}</section>`;
+  ${W2.length?`<section class="card"><h3>작성 중 <small>${DUE.length?'위에 나온 문서 말고 ':''}${W2.length}건</small></h3>${W2.map(row).join('')}</section>`:''}
+  ${B.length?`<section class="card"><h3>베스트 문서 <small>다음 문서의 본보기</small></h3><div class="grid">${B.map(d=>card(d)).join('')}</div></section>`:''}
+  <section class="card"><h3>최근 문서 <small>최근에 고친 ${R.length}건</small></h3>${R.length?`<div class="grid">${R.map(d=>card(d)).join('')}</div>${S.docs.length>R.length?`<div class="row" style="margin-top:14px"><a class="btn" data-go="find">전체 ${S.docs.length}건 보기</a></div>`:''}`:'<div class="empty">아직 문서가 없습니다. 위 칸에 파일을 끌어다 놓으세요.</div>'}</section>`;
 }
 /* 문서 열기 */
 const TOUCH=matchMedia('(pointer: coarse)').matches;
@@ -433,7 +457,7 @@ async function openVer(d,n){
 function paginate(root){for(const pg of [...root.querySelectorAll('.hpage')]){let cur=pg,n=0;while(n++<300){const H=parseFloat(cur.style.minHeight)*96/72;if(!H||cur.scrollHeight<=H*1.03)break;const lim=cur.getBoundingClientRect().top+H-parseFloat(getComputedStyle(cur).paddingBottom),ks=[...cur.children],i=ks.findIndex((k,x)=>x>0&&k.getBoundingClientRect().bottom>lim+2);if(i<1)break;const nx=cur.cloneNode(false);ks.slice(i).forEach(k=>nx.appendChild(k));cur.after(nx);cur=nx}}}
 function paintStage(){const st=$('#stage');if(!st)return;const d=docOf(viewing.id);if(!d)return;const v=d.vers[viewing.n]||{};if(cmp.on&&cmp.id===d.id){cmpPaint(d);return}
   st.innerHTML=viewing.msg&&!viewing.kind?`<div class="noview muted">${esc(viewing.msg)}</div>`
-   :viewing.kind==='hwpx'?`<p class="vnote">화면 보기는 한글과 비슷하게 옮긴 모습입니다. 문서에 쓴 글꼴이 이 기기에 없으면 줄 바꿈이 달라지고, 머리말 · 쪽 번호 · 각주 · 수식은 나오지 않습니다 — 최종 모양은 [내려받기]로 한글에서 확인하세요.${viewing.np&&viewing.np.length?` <b style="color:var(--warn)">그림 ${viewing.np.length}개는 브라우저가 그리지 못하는 형식(${esc([...new Set(viewing.np)].map(x=>'.'+x).join(' · '))})이라 빈 칸으로 나옵니다.</b>`:''}</p><div id="hz">${viewing.html}</div>`
+   :viewing.kind==='hwpx'?`<details class="vnote"><summary>화면 보기는 한글과 조금 다를 수 있습니다 — 최종 모양은 [내려받기]로 확인</summary>문서에 쓴 글꼴이 이 기기에 없으면 줄 바꿈이 달라지고, 머리말 · 쪽 번호 · 각주 · 수식은 나오지 않습니다.${viewing.np&&viewing.np.length?` <b style="color:var(--warn)">그림 ${viewing.np.length}개는 브라우저가 그리지 못하는 형식(${esc([...new Set(viewing.np)].map(x=>'.'+x).join(' · '))})이라 빈 칸으로 나옵니다.</b>`:''}</details><div id="hz">${viewing.html}</div>`
    :viewing.kind==='pdf'&&TOUCH?`<div class="noview"><b>PDF 문서</b><span class="muted">휴대전화 · 태블릿에서는 PDF 를 화면 안에 끼워 보여 줄 수 없어 새 창으로 엽니다.</span><p style="margin:16px 0 0"><a class="btn pri" href="${viewing.url}" target="_blank" rel="noopener">PDF 열기</a></p></div>`
    :viewing.kind==='pdf'?`<iframe src="${viewing.url}" title="문서"></iframe><p class="row" style="margin:10px 0 0"><a class="btn sm" href="${viewing.url}" target="_blank" rel="noopener">새 창으로 크게 보기</a></p>`
    :viewing.kind==='img'?`<img class="pic" src="${viewing.url}" alt="">`
@@ -447,18 +471,20 @@ function docView(d){
   const kinds=[...new Set([...KINDS.map(k=>k[0]),'미분류',d.kind].filter(Boolean))],works=[...new Set([...WORKS.map(k=>k[0]),'미분류',d.work].filter(Boolean))];
   return `<div class="dhead"><div class="ti"><a data-go="box-${d.box}">← ${esc(boxName(d.box))}</a><b>${esc(d.title)}</b></div>
    <div class="row">${d.box==='wip'?`<span class="pill p-c">${esc(d.stage||'초안')}</span>${dday(d)}`:''}<button class="btn" data-act="down" data-n="${n}">내려받기 <small>.${esc((d.vers[n]||v).ext)}</small></button>${d.box==='best'?'':`<button class="btn" data-act="tobest">베스트로</button>`}${d.box==='form'?`<button class="btn pri" data-act="fromform">이 양식으로 새 문서</button>`:''}<button class="btn" data-act="pin" aria-pressed="${!!d.pin}" title="첫 화면 맨 위에 둡니다">${d.pin?'★ 고정됨':'☆ 고정'}</button><button class="btn danger" data-act="deldoc" title="휴지통으로 옮깁니다 — 되살릴 수 있습니다">삭제</button></div></div>
-  <div class="view"><div class="stagecol"><div class="vbar"><input type="search" id="fq" placeholder="문서 안에서 찾기" value="${esc(fnd.q)}" autocomplete="off" aria-label="문서 안에서 찾기"><span id="fn"></span><button class="btn sm" data-act="fstep" data-v="-1" title="이전 (Shift Enter)">▲</button><button class="btn sm" data-act="fstep" data-v="1" title="다음 (Enter)">▼</button><i class="sp"></i><button class="btn sm" data-act="zoom" data-v="-" title="작게">−</button><span id="zv">100%</span><button class="btn sm" data-act="zoom" data-v="+" title="크게">＋</button><button class="btn sm" data-act="zoom" data-v="fit">맞춤</button>${d.vers.length>1?`<button class="btn sm vb" data-act="cmp" aria-pressed="${cmp.on&&cmp.id===d.id}">판 비교</button>`:''}<button class="btn sm" data-act="lint">결재 전 점검</button><button class="btn sm" data-act="print">인쇄 · PDF</button></div><div class="stage" id="stage"><div class="noview muted">여는 중…</div></div></div>
+  <div class="view"><div class="stagecol"><div class="vbar"><input type="search" id="fq" placeholder="문서 안에서 찾기" value="${esc(fnd.q)}" autocomplete="off" aria-label="문서 안에서 찾기"><span id="fn"></span><button class="btn sm" data-act="fstep" data-v="-1" title="이전 (Shift Enter)">▲</button><button class="btn sm" data-act="fstep" data-v="1" title="다음 (Enter)">▼</button><i class="sp"></i><button class="btn sm" data-act="zoom" data-v="-" title="작게">−</button><span id="zv">100%</span><button class="btn sm" data-act="zoom" data-v="+" title="크게">＋</button><button class="btn sm" data-act="zoom" data-v="fit">맞춤</button>${d.vers.length>1?`<button class="btn sm vb" data-act="cmp" aria-pressed="${cmp.on&&cmp.id===d.id}">판 비교</button>`:''}<button class="btn sm" data-act="copyall" title="본문 글 전체를 복사합니다">본문 복사</button><button class="btn sm" data-act="lint">결재 전 점검</button><button class="btn sm" data-act="print">인쇄 · PDF</button></div><div class="stage" id="stage"><div class="noview muted">여는 중…</div></div></div>
   <div class="side">
    <div class="card"><h5>판 이력 <span>${d.vers.length}판</span></h5>${[...d.vers].map((x,i)=>[x,i]).reverse().map(([x,i])=>`<div class="ver${i===n?' on':''}" data-act="ver" data-n="${i}"><b>${i+1}판${i===d.vers.length-1?' (지금)':''}</b><span>${day(x.at)} · ${fsize(x.size)}${x.note?`<small>${esc(x.note)}</small>`:''}</span><button class="x" data-act="down" data-n="${i}" title="이 판 내려받기">받기</button></div>`).join('')}
     <p class="row" style="margin:10px 0 0"><label class="btn sm">새 판 올리기<input type="file" hidden data-newver></label>${d.vers.length>1?'<button class="btn sm" data-act="cmp">판 비교</button>':'<span class="muted" style="font-size:12px">판이 둘 이상이면 [판 비교]가 됩니다</span>'}</p></div>
    <div class="card"><h5>정보</h5><div class="form">
     <label class="wide">제목<input type="text" data-f="title" value="${esc(d.title)}"></label>
-    <label>문서함${sel('box',S.boxes.map(b=>[b.id,b.name]))}</label><label>종류${sel('kind',kinds)}</label>
-    <label>업무${sel('work',works)}</label><label>연도<input type="text" inputmode="numeric" data-f="year" value="${esc(d.year||'')}"></label>
+    <label class="wide">문서함${sel('box',S.boxes.map(b=>[b.id,b.name]))}</label>
     <label>단계${sel('stage',STAGES)}</label><label>기한<input type="date" data-f="due" value="${esc(d.due||'')}"></label>
+    <details class="more wide" data-more${lsget('doc:more')?' open':''}><summary>분류 · 꼬리표 · 메모</summary><div class="form">
+    <label>종류${sel('kind',kinds)}</label><label>업무${sel('work',works)}</label>
+    <label class="wide">연도<input type="text" inputmode="numeric" data-f="year" value="${esc(d.year||'')}"></label>
     <label class="wide">왜 베스트인가 (한 줄)<input type="text" data-f="why" value="${esc(d.why||'')}" placeholder="예: 근거 → 현황 → 요청 흐름이 좋음"></label>
     <label class="wide">꼬리표 (쉼표로 나눔)<input type="text" data-f="tags" value="${esc(tagsOf(d).join(', '))}" placeholder="예: 학교장 보고, 2027 예산"></label>
-    <label class="wide">메모<textarea data-f="note" rows="2">${esc(d.note||'')}</textarea></label></div>
+    <label class="wide">메모<textarea data-f="note" rows="2">${esc(d.note||'')}</textarea></label></div></details></div>
     <p class="muted" style="font-size:12px;margin:10px 0 0">원래 파일 이름: ${esc(v.fname||'')}${v.src?' · DPV 문서함에서 옮김':''}</p></div>
    <div class="card"><h5>다시 쓰기 · Claude</h5><div class="row"><button class="btn sm" data-act="snipsel">긁은 글 문구 모음에 담기</button>${d.box==='form'?'':'<button class="btn sm" data-act="fromform">본보기로 새 문서</button>'}<button class="btn sm" data-act="hand">Claude 에게 맡기기</button><button class="btn sm" data-act="lint">결재 전 점검</button></div><p class="muted" style="font-size:12px;margin:8px 0 0">문서의 글을 긁으면 [문구 모음에 담기]가 뜹니다. 이 화면에서 글을 고칠 수는 없습니다 — 고친 파일은 [새 판 올리기]로 넣으세요.</p></div>
    <div class="card"><h5>관련 자료 <span>${(d.rel||[]).filter(docOf).length}건</span></h5>${(d.rel||[]).map(docOf).filter(Boolean).map(x=>`<div class="ver rel" data-go="d-${x.id}"><b>${esc(x.title)}</b><span style="flex:none">${esc(boxName(x.box))}</span><button class="x" data-act="reldel" data-id="${x.id}">끊기</button></div>`).join('')}<p class="row" style="margin:10px 0 0"><button class="btn sm" data-act="reladd">+ 문서 잇기</button></p></div>
@@ -502,6 +528,8 @@ document.addEventListener('click',async e=>{
       case 'pin':if(d)pinToggle(d);break;
       case 'cmp':if(d)cmpToggle(d);break;
       case 'lint':if(d)lintRun(d);break;
+      case 'copyall':if(d){const n=viewing.id===d.id&&viewing.n>=0?viewing.n:d.vers.length-1;setSave('본문을 읽는 중…');try{const t=(await verText(d,n)).trim();if(!t)setSave('복사할 글이 없습니다(그림 · 스캔 문서)');else setSave(await copyText(t)?`본문을 복사했습니다 (${t.length.toLocaleString()}자) — 서식 없이 글만`:'복사하지 못했습니다')}catch(e){setSave('본문을 읽지 못했습니다')}}break;
+      case 'todue':{const c=document.getElementById('dueCard');if(c)c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}break;
       case 'hand':if(d)handoff(d);break;
       case 'print':if(cmp.on||['hwpx','txt','img'].includes(viewing.kind))print();else setSave(viewing.kind==='pdf'?'PDF 는 [새 창으로 크게 보기]에서 인쇄하세요':'화면에 보이는 문서만 인쇄할 수 있습니다',true);break;
       case 'zoom':zoomSet(a.v);break;
@@ -534,6 +562,7 @@ function onField(e){const el=e.target,k=el.dataset&&el.dataset.f;if(!k||!route()
   if(k==='tags'){const t=[...new Set(v.split(/[,#]/).map(x=>x.trim()).filter(Boolean))].slice(0,12);if(t.join()!==tagsOf(d).join()){d.tags=t;save()}return}
   if((d[k]||'')!==v&&!(k==='title'&&!v.trim())){d[k]=k==='title'?v.trim():v;save()}
   if(e.type==='change'){if(k==='title'){const b=$('.dhead .ti b');if(b)b.textContent=d.title}if(k==='stage'||k==='due'){const y=scrollY;render();scrollTo(0,y)}}}
+document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('details[data-more]'))lsset('doc:more',e.target.open?1:0)},true);
 document.addEventListener('input',onField);document.addEventListener('change',onField);
 document.addEventListener('change',async e=>{const el=e.target;
   if(el.id==='pick'||el.matches('[data-pick]')){const f=[...el.files];el.value='';if(f.length)importFiles(f);return}
