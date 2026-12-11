@@ -42,7 +42,7 @@ namespace QuickFind
             ShowInTaskbar = true;
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
             using (var g = CreateGraphics()) k = g.DpiX / 96f;
-            Size = new Size(S(app.Cfg.GetInt("w", 760)), S(app.Cfg.GetInt("h", 520)));
+            Size = new Size(S(app.Cfg.GetInt("w", 840)), S(app.Cfg.GetInt("h", 520)));
             MinimumSize = new Size(S(460), S(300));
 
             // 위: 찾는 칸
@@ -81,10 +81,10 @@ namespace QuickFind
             list.VirtualMode = true;
             list.BorderStyle = BorderStyle.None;
             list.HeaderStyle = ColumnHeaderStyle.Nonclickable;
-            list.Columns.Add("이름", S(app.Cfg.GetInt("c0", 260)));
+            list.Columns.Add("이름", S(app.Cfg.GetInt("c0", 270)));
             list.Columns.Add("위치", S(app.Cfg.GetInt("c1", 300)));
             list.Columns.Add("크기", S(80), HorizontalAlignment.Right);
-            list.Columns.Add("수정한 날", S(130));
+            list.Columns.Add("수정한 날", S(150));
             icons.ColorDepth = ColorDepth.Depth32Bit;
             icons.ImageSize = new Size(S(16), S(16));
             list.SmallImageList = icons;

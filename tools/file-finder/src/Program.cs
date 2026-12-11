@@ -181,7 +181,7 @@ namespace QuickFind
                 var sw = Stopwatch.StartNew();
                 var x = new FileIndex(root.TrimEnd('\\').Length > 2);   // 드라이브 전체면 실제와 같게 시스템 폴더 뺌
                 int ri = x.AddRoot(root);
-                x.ScanTree(ri, root.TrimEnd('\\'), null, null);
+                x.ScanTree(ri, root.TrimEnd('\\'), null, null, FileIndex.ScanThreads);
                 sb.AppendLine("scan " + root + ": files=" + x.FileCount + " dirs=" + x.DirCount + " ms=" + sw.ElapsedMilliseconds);
                 check(x.FileCount > 0, "파일을 찾음");
 

@@ -126,16 +126,21 @@ namespace QuickFind
                 StopWatchers();
                 StartWatchers(roots);                    // 훑는 동안 바뀐 것은 줄에 쌓였다가 끝나면 반영
                 var lastUi = DateTime.Now;
+                // 드라이브마다 따로, 드라이브 안에서도 여러 폴더를 함께 읽음
+                var drives = new List<Thread>();
                 foreach (var r in roots)
                 {
-                    if (token != scanToken) return;
-                    int ri = fresh.AddRoot(r);
-                    fresh.ScanTree(ri, r.TrimEnd('\\'), n =>
+                    string root = r;
+                    int ri = fresh.AddRoot(root);
+                    var dt = new Thread(() => fresh.ScanTree(ri, root.TrimEnd('\\'), n =>
                     {
                         ScanCount = n;
                         if ((DateTime.Now - lastUi).TotalMilliseconds > 400) { lastUi = DateTime.Now; FireChanged(); }
-                    }, () => token != scanToken);
+                    }, () => token != scanToken, FileIndex.ScanThreads));
+                    dt.IsBackground = true; dt.Priority = ThreadPriority.BelowNormal; dt.Start();
+                    drives.Add(dt);
                 }
+                foreach (var dt in drives) dt.Join();
                 if (token != scanToken) return;
                 Index = fresh;
                 Scanning = false;

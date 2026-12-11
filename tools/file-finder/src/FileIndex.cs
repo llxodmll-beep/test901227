@@ -165,36 +165,62 @@ namespace QuickFind
             return list;
         }
 
-        /// <summary>폴더 하나와 그 아래를 모두 훑어 넣는다.</summary>
-        public void ScanTree(int dirIdx, string dirPath, Action<int> progress, Func<bool> cancel)
+        /// <summary>폴더 하나와 그 아래를 모두 훑어 넣는다. threads 개가 함께 읽는다(SSD 에서 빨라짐).</summary>
+        public void ScanTree(int dirIdx, string dirPath, Action<int> progress, Func<bool> cancel, int threads = 1)
         {
             var stack = new Stack<KeyValuePair<int, string>>();
             stack.Push(new KeyValuePair<int, string>(dirIdx, dirPath));
+            var qlock = new object();
+            int pending = 1;            // 줄에 있거나 읽는 중인 폴더 수
             int seen = 0;
-            while (stack.Count > 0)
+            bool stop = false;
+            ThreadStart work = () =>
             {
-                if (cancel != null && cancel()) return;
-                var top = stack.Pop();
-                var items = ListDir(top.Value);
-                string basePath = top.Value.TrimEnd('\\');
-                var subdirs = new List<KeyValuePair<int, string>>();
-                lock (Sync)
+                while (true)
                 {
-                    foreach (var f in items)
+                    KeyValuePair<int, string> top;
+                    lock (qlock)
                     {
-                        bool isDir = (f.Attr & Native.ATTR_DIR) != 0;
-                        if (SkipEntry(top.Key, f.Name, f.Attr)) continue;
-                        string full = basePath + "\\" + f.Name;
-                        int i = Add(f.Name, top.Key, isDir ? 0 : f.Size, f.Time, isDir ? DIR : (byte)0, isDir ? full : null);
-                        if (isDir) subdirs.Add(new KeyValuePair<int, string>(i, full));
+                        while (stack.Count == 0 && pending > 0 && !stop) Monitor.Wait(qlock);
+                        if (stack.Count == 0 || stop) { Monitor.PulseAll(qlock); return; }
+                        top = stack.Pop();
+                    }
+                    var subdirs = new List<KeyValuePair<int, string>>();
+                    if (!(cancel != null && cancel()))
+                    {
+                        var items = ListDir(top.Value);
+                        string basePath = top.Value.TrimEnd('\\');
+                        lock (Sync)
+                        {
+                            foreach (var f in items)
+                            {
+                                bool isDir = (f.Attr & Native.ATTR_DIR) != 0;
+                                if (SkipEntry(top.Key, f.Name, f.Attr)) continue;
+                                string full = basePath + "\\" + f.Name;
+                                int i = Add(f.Name, top.Key, isDir ? 0 : f.Size, f.Time, isDir ? DIR : (byte)0, isDir ? full : null);
+                                if (isDir) subdirs.Add(new KeyValuePair<int, string>(i, full));
+                            }
+                        }
+                        if (progress != null && Interlocked.Add(ref seen, items.Count) > 2000) { seen = 0; progress(Count); }
+                    }
+                    else stop = true;
+                    lock (qlock)
+                    {
+                        for (int k = subdirs.Count - 1; k >= 0; k--) stack.Push(subdirs[k]);
+                        pending += subdirs.Count - 1;
+                        Monitor.PulseAll(qlock);
                     }
                 }
-                for (int k = subdirs.Count - 1; k >= 0; k--) stack.Push(subdirs[k]);
-                seen += items.Count;
-                if (progress != null && seen > 2000) { progress(Count); seen = 0; }
-            }
+            };
+            int n = Math.Max(1, threads);
+            var ts = new Thread[n - 1];
+            for (int t = 0; t < ts.Length; t++) { ts[t] = new Thread(work); ts[t].IsBackground = true; ts[t].Priority = ThreadPriority.BelowNormal; ts[t].Start(); }
+            work();
+            foreach (var t in ts) t.Join();
             if (progress != null) progress(Count);
         }
+
+        public static int ScanThreads { get { return Math.Max(2, Math.Min(8, Environment.ProcessorCount)); } }
 
         public int AddRoot(string root)
         {

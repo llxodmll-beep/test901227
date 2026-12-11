@@ -26,11 +26,6 @@ jobs:
           'x' | Set-Content (Join-Path $d '드론 전문교육기관 지정 검토보고.hwp')
           'x' | Set-Content (Join-Path $d '드론 실기교육장 후보지 비교.xlsx')
           'x' | Set-Content (Join-Path $env:USERPROFILE 'Documents\심폐소생술 교안.pptx')
-      - name: Disk speed baseline (Windows' own dir command)
-        shell: pwsh
-        run: |
-          $t = Measure-Command { cmd /c "dir /s /b /a C:\Users > nul 2>&1" }; "dir Users: $($t.TotalSeconds)s"
-          $t = Measure-Command { cmd /c "dir /s /b /a C:\ > %RUNNER_TEMP%\all.txt 2>&1" }; "dir C:\ : $($t.TotalSeconds)s  lines=$((Get-Content $env:RUNNER_TEMP\all.txt | Measure-Object -Line).Lines)"
       - name: Self test (Users folder and whole C drive)
         shell: pwsh
         run: |
