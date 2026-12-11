@@ -414,6 +414,9 @@ button.sum{font:inherit}
 .oall{max-height:240px;overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
 .oact{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.oact input{flex:1 1 180px;min-width:0;padding:8px 10px;border-radius:8px;border:1px solid rgba(150,190,255,.35);background:rgba(1,4,39,.6)}.omsg{font-size:13px}.omsg:empty{display:none}
 @media (max-width:560px){.oall{grid-template-columns:minmax(0,1fr)}}
+
+.hb.lic .hbr{grid-template-columns:118px minmax(0,1fr) 70px}table.atab td,table.atab th{text-align:left}table.atab td:last-child,table.atab th:last-child{text-align:right}
+@media (max-width:860px){.hb.lic .hbr{grid-template-columns:104px minmax(0,1fr) 60px}}
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
@@ -908,21 +911,51 @@ const hiddenTab=(c,k)=>SECRET.includes(k)&&(!EDIT||c[k]===null);
 /* ---------- 소속 이름 정리: 비슷한 이름을 보고 골라 하나로 묶는다(교육생 명단의 「소속」 칸을 고친다 · [저장] 필요) ---------- */
 const orgNorm=v=>String(v??'').replace(/\s+/g,' ').trim();
 const orgKey=v=>orgNorm(v).replace(/[\s·.\-()（）]/g,'').replace(/^인천(광역시)?/,'').replace(/(소방서|서)$/,'');
-function orgList(){const m=new Map();for(const id of courseIds()){const L=store.courses[id].trainees;if(!Array.isArray(L))continue;L.forEach(r=>{const k=orgNorm(r.org);if(k)m.set(k,(m.get(k)||0)+1)})}return [...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'ko'))}
+function orgList(){const m=new Map();for(const id of courseIds())for(const lk of ['trainees','assistants']){const L=store.courses[id][lk];if(!Array.isArray(L))continue;L.forEach(r=>{const k=orgNorm(r.org);if(k)m.set(k,(m.get(k)||0)+1)})}return [...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'ko'))}
 function orgGroups(L){const used=new Set(),out=[];L.forEach(([n])=>{if(used.has(n))return;const k=orgKey(n);if(k.length<2)return;const g=L.filter(([x])=>!used.has(x)&&(()=>{const y=orgKey(x);return y.length>=2&&(y===k||y.startsWith(k)||k.startsWith(y))})());if(g.length>1){g.forEach(x=>used.add(x[0]));out.push(g)}});return out}
 function orgTidy(){
   let m=document.getElementById('orgModal');if(!m){m=document.createElement('div');m.id='orgModal';m.className='modal';document.body.appendChild(m);
     m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-oc]'))return m.remove();const b=e.target.closest('[data-om]');if(!b)return;const box=b.closest('.ogrp'),to=orgNorm(box.querySelector('input[type=text]').value),from=[...box.querySelectorAll('input[type=checkbox]:checked')].map(x=>x.value);
       const msg=box.querySelector('.omsg');if(!to){msg.textContent='묶을 이름을 적어 주세요.';return}if(from.filter(x=>x!==to).length<1){msg.textContent='바꿀 이름을 하나 이상 골라 주세요.';return}
-      let n=0;for(const id of courseIds()){const L=store.courses[id].trainees;if(!Array.isArray(L))continue;let ch=0;L.forEach(r=>{const k=orgNorm(r.org);if(k&&k!==to&&from.includes(k)){r.org=to;ch++}});if(ch){n+=ch;save('courses',id)}}
-      const y=scrollY;render();scrollTo(0,y);orgTidy();const mm=document.getElementById('orgModal').querySelector('.odone');mm.textContent=`${n}명의 소속을 「${to}」(으)로 묶었습니다 — 오른쪽 위 [저장]을 눌러야 남습니다.`;mm.hidden=false})}
+      let n=0;for(const id of courseIds()){let ch=0;for(const lk of ['trainees','assistants']){const L=store.courses[id][lk];if(!Array.isArray(L))continue;L.forEach(r=>{const k=orgNorm(r.org);if(k&&k!==to&&from.includes(k)){r.org=to;ch++}})}if(ch){n+=ch;save('courses',id)}}
+      const y=scrollY;render();scrollTo(0,y);orgTidy();const mm=document.getElementById('orgModal').querySelector('.odone');mm.textContent=`${n}건의 소속을 「${to}」(으)로 묶었습니다 — 오른쪽 위 [저장]을 눌러야 남습니다.`;mm.hidden=false})}
   const L=orgList(),G=orgGroups(L),row=(n,c,on)=>`<label class="orow"><input type="checkbox" value="${esc(n)}"${on?' checked':''}><span>${esc(n)}</span><b>${c}명</b></label>`;
-  m.innerHTML=`<div class="sheet osheet"><h3>소속 이름 정리</h3><p class="muted">같은 곳인데 다르게 적힌 이름을 골라 하나로 묶습니다. 교육생 명단의 「소속」 칸이 바뀌고, [저장]을 눌러야 남습니다.</p><p class="odone t-ok" hidden></p>
+  m.innerHTML=`<div class="sheet osheet"><h3>소속 이름 정리</h3><p class="muted">같은 곳인데 다르게 적힌 이름을 골라 하나로 묶습니다. 교육생 · 보조교관 명단의 「소속」 칸이 바뀌고, [저장]을 눌러야 남습니다. 인원은 두 명단을 더한 수입니다.</p><p class="odone t-ok" hidden></p>
    <h4>비슷해 보이는 이름 <small>${G.length}묶음 · 자동으로 찾은 후보라 맞는지 보고 고르세요</small></h4>
    ${G.length?G.map(g=>`<div class="ogrp">${g.map(([n,c])=>row(n,c,true)).join('')}<div class="oact"><input type="text" value="${esc([...g].sort((x,y)=>(/소방서$/.test(y[0])&&!/\s/.test(y[0])&&!/^인천/.test(y[0]))-(/소방서$/.test(x[0])&&!/\s/.test(x[0])&&!/^인천/.test(x[0]))||y[1]-x[1])[0][0])}" aria-label="묶을 이름"><button class="btn primary" data-om>이 이름으로 묶기</button></div><span class="omsg t-bad"></span></div>`).join(''):'<p class="muted">비슷해 보이는 이름을 찾지 못했습니다. 아래 전체 목록에서 직접 골라 묶을 수 있습니다.</p>'}
    <h4>전체 소속 <small>${L.length}곳 · 묶을 것을 직접 고르기</small></h4>
-   ${L.length?`<div class="ogrp"><div class="oall">${L.map(([n,c])=>row(n,c,false)).join('')}</div><div class="oact"><input type="text" placeholder="묶을 이름 (예: 계양소방서)" aria-label="묶을 이름"><button class="btn primary" data-om>고른 것을 이 이름으로 묶기</button></div><span class="omsg t-bad"></span></div>`:'<p class="muted">교육생 명단에 소속이 없습니다.</p>'}
+   ${L.length?`<div class="ogrp"><div class="oall">${L.map(([n,c])=>row(n,c,false)).join('')}</div><div class="oact"><input type="text" placeholder="묶을 이름 (예: 계양소방서)" aria-label="묶을 이름"><button class="btn primary" data-om>고른 것을 이 이름으로 묶기</button></div><span class="omsg t-bad"></span></div>`:'<p class="muted">명단에 소속이 없습니다.</p>'}
    <div class="row" style="justify-content:flex-end"><button class="btn" data-oc>닫기</button></div></div>`;
+}
+
+/* ---------- 대시보드: 보조교관 현황 (2026-12-11) — 보조교관 명단(암호화 자료)을 화면에서만 센다 ---------- */
+function asstView(){
+  const ids=courseIds(); if(!ids.length)return '';
+  const head=`<h3>보조교관 현황 <small>보조교관 명단 기준 · 실인원은 이름이 같은 사람을 한 명으로 셈</small></h3>`;
+  if(ids.some(id=>hiddenTab(store.courses[id],'assistants')))return `<section class="card">${head}<p class="locknote">보조교관 명단이 잠겨 있습니다. 관리자 비밀번호로 들어오면 나옵니다.</p></section>`;
+  const sel=statF!=='all'&&ids.includes(statF)?[statF]:ids,all=[];
+  sel.forEach(id=>(Array.isArray(store.courses[id].assistants)?store.courses[id].assistants:[]).forEach(r=>{if(!isEmpty(r.name)||!isEmpty(r.org)||!isEmpty(r.role))all.push({cid:id,r})}));
+  if(!all.length)return `<section class="card">${head}<p class="muted">보조교관 명단이 없습니다. 각 기수의 [보조교관] 탭에 넣으면 여기에 정리됩니다.</p></section>`;
+  const nm=x=>orgNorm(x.r.name)||'(이름 없음)',who=new Map();all.forEach(x=>{const k=nm(x);if(!who.has(k))who.set(k,{name:nm(x),org:orgNorm(x.r.org),rank:orgNorm(x.r.rank),lic:new Set(),cs:[]});const w=who.get(k);if(x.r.license)w.lic.add(x.r.license);if(!w.rank)w.rank=orgNorm(x.r.rank);if(!w.org)w.org=orgNorm(x.r.org);if(!w.cs.includes(x.cid))w.cs.push(x.cid)});
+  const W=[...who.values()],uniqLic=l=>W.filter(w=>w.lic.has(l)).length;
+  const tr=sel.reduce((a,id)=>a+(Array.isArray(store.courses[id].trainees)?store.courses[id].trainees.filter(r=>!isEmpty(r.name)).length:0),0);
+  const grp=(key,order)=>{const m=new Map();all.forEach(x=>{const k=orgNorm(x.r[key])||'미입력';m.set(k,(m.get(k)||0)+1)});const a=[...m];a.sort(order||((p,q)=>q[1]-p[1]||p[0].localeCompare(q[0],'ko')));return a};
+  const bars=(rows,cls)=>{const mx=Math.max(1,...rows.map(r=>r[1]));return `<div class="hb${cls?' '+cls:''}">${rows.map(([k,v])=>`<div class="hbr"><span class="hbl" title="${esc(k)}">${esc(k)}</span><span class="hbt"><span class="hbs" style="width:${Math.max(v/mx*100,v?2:0)}%"><i class="s1" style="flex:1" data-tip="${esc(k)} · ${v}명 (${pct(v,all.length)}%)"></i></span></span><span class="hbv"><b>${v}</b>명</span></div>`).join('')}</div>`};
+  const LO=LISTS.assistants.cols.find(c=>c.k==='license').opts,ri=k=>k==='미입력'?999:(RANKS.indexOf(k)+1||500);
+  const byC=sel.map(id=>[store.courses[id].name||id,all.filter(x=>x.cid===id).length]);
+  const byL=grp('license',(p,q)=>((LO.indexOf(p[0])+1)||99)-((LO.indexOf(q[0])+1)||99)),byR=grp('rank',(p,q)=>ri(p[0])-ri(q[0])||p[0].localeCompare(q[0],'ko')),byO=grp('org'),byRole=grp('role');
+  const tile=(l,v,u,n,c)=>`<div class="sum${c?' '+c:''}"><span>${l}</span><b>${v}<small>${u}</small></b><em>${n}</em></div>`;
+  const cn=id=>store.courses[id].name||id,multi=W.filter(w=>w.cs.length>1).length;
+  const tbl=`<details class="xt"><summary>표로 보기 — 보조교관별 참여 기수 (${W.length}명)</summary><div class="tbl-wrap"><table class="xtab atab"><thead><tr><th>성명</th><th>소속</th><th>계급</th><th>자격</th><th>참여 기수</th><th>횟수</th></tr></thead><tbody>${W.sort((a,b)=>b.cs.length-a.cs.length||a.name.localeCompare(b.name,'ko')).map(w=>`<tr><th>${esc(w.name)}</th><td>${esc(w.org||'–')}</td><td>${esc(w.rank||'–')}</td><td>${esc([...w.lic].join(' · ')||'–')}</td><td>${w.cs.map(id=>esc(cn(id))).join(' · ')}</td><td><b>${w.cs.length}</b></td></tr>`).join('')}</tbody></table></div></details>`;
+  return `<section class="card">${head}
+  <div class="sumrow s4">${tile('투입 인원',all.length,'명',sel.length>1?`${sel.length}개 기수 합계(연인원)`:esc(cn(sel[0])),'main')}${tile('실인원',W.length,'명',multi?`${multi}명은 여러 기수에 참여`:'여러 기수 참여자 없음')}${tile('지도조종자',uniqLic('지도조종자'),'명',`실기평가조종자 ${uniqLic('실기평가조종자')}명 · 실인원 기준`)}${tile('교관 1명당 교육생',tr?(tr/all.length).toFixed(1):'–',tr?'명':'',tr?`교육생 ${tr}명 ÷ 보조교관 ${all.length}명`:'교육생 명단 없음')}</div>
+  <div class="cgrid">
+   <div class="cbox"><h4>기수별 보조교관</h4>${bars(byC)}</div>
+   <div class="cbox"><h4>자격별 <small>명단의 「자격」 칸</small></h4>${bars(byL,'lic')}</div>
+   <div class="cbox"><h4>계급별</h4>${bars(byR)}</div>
+   <div class="cbox"><h4>담당 역할 <small>많은 순${byRole.length>8?' · 위 8개':''}</small></h4>${bars(byRole.slice(0,8),'org')}</div>
+   <div class="cbox wide"><h4>소속별 <small>${byO.length}곳 · 많은 순${byO.length>10?' · 위 10곳':''}</small></h4>${bars(byO.slice(0,10),'org')}</div>
+  </div>${tbl}</section>`;
 }
 
 function courseCard(id){
@@ -958,7 +991,8 @@ function dashView(){
   const eduBody=()=>`${statsView('top')}
   <section class="card"><h3>기수별 이수 현황 <small>정원 대비 수료 · 계급별 수료/인원</small></h3><div class="cols3">${ids.map(courseCard).join('')||'<p class="muted">등록된 기수가 없습니다.</p>'}</div>
    <div class="lg"><span><i class="sd"></i>수료</span><span><i class="sf"></i>미수료</span><span><i class="sp"></i>진행 중</span><span>막대 전체 = 정원</span></div></section>
-  ${statsView('charts')}`;
+  ${statsView('charts')}
+  ${asstView()}`;
   const prepBody=()=>`<section class="card"><div class="sumrow s4">
    ${tile('지정 기준 충족',stdCount('충족'),` / ${std.length}건`,std.length?`보완 ${stdCount('보완')} · 확인 필요 ${stdCount('확인 필요')}`:'상태를 넣은 기준이 없습니다',std.length?stdP:null,'standards')}
    ${tile('시설 · 부지 검토',siteDone,` / ${sites.length}곳`,sites.length?'판정이 끝난 후보지':'후보지가 없습니다',sites.length?pct(siteDone,sites.length):null,'sites')}
