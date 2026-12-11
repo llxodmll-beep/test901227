@@ -371,6 +371,25 @@ table.alerts td,table.alerts th{padding:10px 12px}table.alerts td.aw{white-space
  table.alerts td{display:block;padding:0;border:0}table.alerts td.aw{grid-column:1;font-size:13px}table.alerts td:nth-child(3){grid-column:2;grid-row:1;text-align:right}
  table.alerts td:nth-child(2){grid-column:1/-1;font-size:15px;font-weight:600}table.alerts td:nth-child(4){grid-column:1/-1;font-size:13px}
 }
+
+/* 대시보드 교육 실적 그래프. 색: 수료 파랑 · 미수료 주황(색각 이상 구분 검증) · 진행 중 회색 */
+.sumrow.s4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px}
+.cbox{padding:16px 18px;border-radius:12px;background:#0F1B52;border:1px solid rgba(150,190,255,.18);min-width:0;display:flex;flex-direction:column;gap:12px}.cbox.wide{grid-column:1/-1}
+.cbox h4{margin:0;font-size:15px;font-weight:700}.cbox h4 small{font-size:12.5px;font-weight:500;color:var(--muted);margin-left:6px}
+.hb{display:flex;flex-direction:column;gap:9px}.hbr{display:grid;grid-template-columns:88px minmax(0,1fr) 92px;gap:10px;align-items:center}
+.hbl{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hbv{font-size:13.5px;color:var(--muted);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.hbv b{color:#fff;font-size:15px}
+.hbt{display:block;height:20px}.hbs{display:flex;gap:2px;height:100%;min-width:0}.hbs i{display:block;min-width:3px}.hbs i:first-child{border-radius:0}.hbs i:last-child{border-radius:0 4px 4px 0}
+.sd{background:#3D93E0}.sf{background:#E07B2E}.sp{background:#5A6A9C}.s1{background:#3D93E0}.hbs i:hover{filter:brightness(1.2)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}.lg i,.dnl i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.dnw{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.dn{width:132px;height:132px;flex:none}.dn circle{fill:none;stroke-width:16}.dn0{stroke:#5A6A9C}.dnd{stroke:#3D93E0}.dnf{stroke:#E07B2E}
+.dnt{font-size:26px;font-weight:800;fill:#fff}.dns{font-size:12px;fill:#B4C3E2}
+.dnl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14.5px}.dnl b{font-size:17px;color:#fff;margin-left:4px}
+details.xt>summary{cursor:pointer;font-size:14px;font-weight:600;color:#CFE6FF;padding:4px 0}details.xt[open]>summary{margin-bottom:10px}
+table.xtab{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}table.xtab th,table.xtab td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}table.xtab th:first-child{text-align:left}table.xtab tbody th{background:none;font-weight:500;color:var(--ink)}table.xtab tr.sumr td,table.xtab tr.sumr th{border-bottom:0;background:rgba(150,190,255,.06)}
+.ctip{position:fixed;z-index:60;padding:6px 10px;border-radius:8px;background:#EAF1FF;color:#010427;font-size:13px;font-weight:600;pointer-events:none;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,12,.5)}
+@media (max-width:1100px){.sumrow.s4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}.hbr{grid-template-columns:72px minmax(0,1fr) 78px;gap:8px}.cbox{padding:14px}.sumrow.s4 .sum.main{grid-column:auto}}
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
@@ -811,6 +830,55 @@ async function exportXlsx(btn,only){
   setTimeout(()=>{btn.textContent=t;btn.disabled=false},2500);
 }
 
+
+/* ---------- 대시보드: 교육 실적(수료 · 계급 · 소속 · 자격) 그래프 (2026-12-11) ----------
+   교육생 명단(암호화 자료)에서 화면에서만 센다. 값은 명단에 넣은 그대로이고 지어내지 않는다. */
+const RANKS=['소방사시보','소방사','소방교','소방장','소방위','소방경','소방령','소방정','소방준감','소방감','소방정감','소방총감'];
+let statF='all';
+function statsView(){
+  const ids=courseIds(); if(!ids.length)return '';
+  const locked=ids.some(id=>hiddenTab(store.courses[id],'trainees'));
+  const head=`<h3>교육 실적 <small>교육생 명단 기준 · 수료율 = 수료 ÷ 등록 인원</small></h3>`;
+  if(locked)return `<section class="card" id="statCard">${head}<p class="locknote">교육생 명단이 잠겨 있습니다. 관리자 비밀번호로 들어오면 수료 현황 그래프가 나옵니다.</p></section>`;
+  const all=[];ids.forEach(id=>{const c=store.courses[id];(Array.isArray(c.trainees)?c.trainees:[]).forEach(r=>{if(!isEmpty(r.name)||!isEmpty(r.org)||!isEmpty(r.rank))all.push({cid:id,r})})});
+  if(!all.length)return `<section class="card" id="statCard">${head}<p class="muted">아직 교육생 명단이 없습니다. 각 기수의 [교육생] 탭에 명단을 넣으면 수료 현황 · 계급별 그래프가 여기에 나옵니다.</p></section>`;
+  if(statF!=='all'&&!ids.includes(statF))statF='all';
+  const L=statF==='all'?all:all.filter(x=>x.cid===statF);
+  const kind=r=>r.status==='수료'?'d':r.status==='미수료'?'f':'p';
+  const cnt=X=>{const o={n:X.length,d:0,f:0,p:0};X.forEach(x=>o[kind(x.r)]++);return o};
+  const T=cnt(L),cap=(statF==='all'?ids:[statF]).reduce((a,id)=>a+num(store.courses[id].capacity),0);
+  const sat=[];(statF==='all'?ids:[statF]).forEach(id=>(Array.isArray(store.courses[id].satisfaction)?store.courses[id].satisfaction:[]).forEach(r=>{const v=parseFloat(r.score);if(v>0&&v<=5)sat.push([v,num(r.n)])}));
+  const satN=sat.reduce((a,x)=>a+x[1],0),satAvg=sat.length?(satN?sat.reduce((a,x)=>a+x[0]*x[1],0)/satN:sat.reduce((a,x)=>a+x[0],0)/sat.length):null;
+  const group=(X,key,order)=>{const m=new Map();X.forEach(x=>{const k=String(x.r[key]??'').trim()||'미입력';if(!m.has(k))m.set(k,[]);m.get(k).push(x)});
+    const a=[...m].map(([k,v])=>[k,cnt(v)]);a.sort(order||((p,q)=>q[1].n-p[1].n||p[0].localeCompare(q[0],'ko')));return a};
+  const rkOrd=(p,q)=>{const i=k=>k==='미입력'?999:(RANKS.indexOf(k)+1||500);return i(p[0])-i(q[0])||p[0].localeCompare(q[0],'ko')};
+  const fold=(a,max)=>{if(a.length<=max)return a;const rest=a.slice(max-1),o={n:0,d:0,f:0,p:0};rest.forEach(x=>{for(const k in o)o[k]+=x[1][k]});return [...a.slice(0,max-1),[`그 밖 ${rest.length}곳`,o]]};
+  const seg=(c,v,l,name)=>v?`<i class="${c}" style="flex:${v}" data-tip="${esc(name)} · ${l} ${v}명"></i>`:'';
+  const stack=(rows,max)=>`<div class="hb">${rows.map(([k,o])=>`<div class="hbr"><span class="hbl" title="${esc(k)}">${esc(k)}</span><span class="hbt"><span class="hbs" style="width:${Math.max(o.n/max*100,o.n?2:0)}%">${seg('sd',o.d,'수료',k)}${seg('sf',o.f,'미수료',k)}${seg('sp',o.p,'진행 중',k)}</span></span><span class="hbv"><b>${o.d}</b> / ${o.n}명</span></div>`).join('')}</div>`;
+  const single=(rows,max)=>`<div class="hb">${rows.map(([k,o])=>`<div class="hbr"><span class="hbl" title="${esc(k)}">${esc(k)}</span><span class="hbt"><span class="hbs" style="width:${Math.max(o.n/max*100,o.n?2:0)}%"><i class="s1" style="flex:1" data-tip="${esc(k)} · ${o.n}명 (${pct(o.n,L.length)}%)"></i></span></span><span class="hbv"><b>${o.n}</b>명</span></div>`).join('')}</div>`;
+  const mx=a=>Math.max(1,...a.map(x=>x[1].n));
+  const byC=ids.map(id=>[store.courses[id].name||id,cnt(all.filter(x=>x.cid===id)),id]);
+  const byR=group(L,'rank',rkOrd),byO=fold(group(L,'org'),7),byL=group(L,'license',(p,q)=>{const i=k=>(LIC.indexOf(k)+1)||99;return i(p[0])-i(q[0])});
+  const legend=`<div class="lg"><span><i class="sd"></i>수료</span><span><i class="sf"></i>미수료</span><span><i class="sp"></i>진행 중(예정 · 확정 · 확인 필요)</span></div>`;
+  const R=2*Math.PI*52,dp=T.n?T.d/T.n:0,fp=T.n?T.f/T.n:0;
+  const donut=`<svg class="dn" viewBox="0 0 132 132" role="img" aria-label="수료 ${T.d}명, 미수료 ${T.f}명, 진행 중 ${T.p}명"><circle cx="66" cy="66" r="52" class="dn0"/><circle cx="66" cy="66" r="52" class="dnd" stroke-dasharray="${Math.max(0,dp*R-(dp&&dp<1?2:0))} ${R}" transform="rotate(-90 66 66)"/><circle cx="66" cy="66" r="52" class="dnf" stroke-dasharray="${Math.max(0,fp*R-(fp?2:0))} ${R}" transform="rotate(${-90+dp*360} 66 66)"/><text x="66" y="64" text-anchor="middle" class="dnt">${pct(T.d,T.n)}%</text><text x="66" y="84" text-anchor="middle" class="dns">수료율</text></svg>`;
+  const tile=(l,v,u,n,c)=>`<div class="sum${c?' '+c:''}"><span>${l}</span><b>${v}<small>${u}</small></b><em>${n}</em></div>`;
+  const cross=`<details class="xt"><summary>표로 보기 — 계급 × 기수 (수료 / 인원)</summary><div class="tbl-wrap"><table class="xtab"><thead><tr><th>계급</th>${byC.map(c=>`<th>${esc(c[0])}</th>`).join('')}<th>합계</th><th>수료율</th></tr></thead><tbody>${group(all,'rank',rkOrd).map(([k,o])=>`<tr><th>${esc(k)}</th>${byC.map(c=>{const x=cnt(all.filter(y=>y.cid===c[2]&&(String(y.r.rank??'').trim()||'미입력')===k));return `<td>${x.n?`${x.d} / ${x.n}`:'–'}</td>`}).join('')}<td><b>${o.d} / ${o.n}</b></td><td>${pct(o.d,o.n)}%</td></tr>`).join('')}<tr class="sumr"><th>합계</th>${byC.map(c=>`<td><b>${c[1].d} / ${c[1].n}</b></td>`).join('')}<td><b>${cnt(all).d} / ${all.length}</b></td><td><b>${pct(cnt(all).d,all.length)}%</b></td></tr></tbody></table></div></details>`;
+  return `<section class="card" id="statCard">${head}
+  <div class="chips" role="group" aria-label="기수 고르기"><button class="chip" aria-pressed="${statF==='all'}" data-act="statf" data-f="all">전체 기수</button>${byC.map(c=>`<button class="chip" aria-pressed="${statF===c[2]}" data-act="statf" data-f="${c[2]}">${esc(c[0])} <span>${c[1].n}</span></button>`).join('')}</div>
+  <div class="sumrow s4">${tile('교육 인원',T.n,'명',cap?`정원 ${cap}명 대비 ${pct(T.n,cap)}%`:'정원 미입력')}${tile('수료자',T.d,'명',`미수료 ${T.f}명 · 진행 중 ${T.p}명`,'main')}${tile('수료율',pct(T.d,T.n),'%',`수료 ${T.d} ÷ 등록 ${T.n}`)}${tile('만족도',satAvg===null?'–':satAvg.toFixed(2),satAvg===null?'':' / 5',satAvg===null?'만족도 미입력':(satN?`응답 ${satN}건 가중 평균`:`${sat.length}개 항목 평균`))}</div>
+  <div class="cgrid">
+   <div class="cbox"><h4>수료 현황</h4><div class="dnw">${donut}<ul class="dnl"><li><i class="sd"></i>수료 <b>${T.d}</b>명</li><li><i class="sf"></i>미수료 <b>${T.f}</b>명</li><li><i class="sp"></i>진행 중 <b>${T.p}</b>명</li></ul></div></div>
+   <div class="cbox"><h4>기수별 수료 <small>수료 / 등록</small></h4>${stack(byC,mx(byC))}${legend}</div>
+   <div class="cbox wide"><h4>계급별 수료자 <small>수료 / 인원${statF==='all'?'':' · '+esc(store.courses[statF].name)}</small></h4>${stack(byR,mx(byR))}${legend}</div>
+   <div class="cbox"><h4>소속별 인원 <small>많은 순</small></h4>${single(byO,mx(byO))}</div>
+   <div class="cbox"><h4>드론 자격 보유 <small>명단의 「드론 자격」 칸</small></h4>${single(byL,mx(byL))}</div>
+  </div>${cross}</section>`;
+}
+(()=>{let tp=null;const hide=()=>{if(tp)tp.hidden=true};
+ document.addEventListener('pointerover',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(!t)return hide();if(!tp){tp=document.createElement('div');tp.className='ctip';document.body.appendChild(tp)}tp.textContent=t.dataset.tip;tp.hidden=false;const r=t.getBoundingClientRect(),w=tp.offsetWidth;tp.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';tp.style.top=Math.max(8,r.top-tp.offsetHeight-8)+'px'});
+ addEventListener('scroll',hide,true)})();
+
 function dashView(){
   const ids=courseIds();
   if(!ids.length&&!Object.keys(APP).some(k=>store.app[k]?.items?.length))return `<section class="card empty-state"><h3>아직 입력된 내용이 없습니다</h3><p class="muted">1·2·3기 과정(준비 체크리스트 포함), 드론 전문교육기관 지정 기준, 본교·제2캠퍼스 행을 기본으로 만듭니다. 이후 내용은 각 화면에서 채웁니다.</p><button class="btn primary" data-act="seed" data-admin>기본 구성 만들기</button></section>`;
@@ -828,6 +896,7 @@ function dashView(){
    <button class="sum${alerts.length?' warn':' fine'}" data-act="toalerts"><span>확인할 일</span><b>${alerts.length}<small>건</small></b><em>${alerts.length?'누락 · 확인 필요 — 눌러서 보기':'누락 · 확인 필요 없음'}</em></button>
   </div>
   ${parts.length?`<div class="kpis">${parts.map(([l,p,n])=>`<div class="meter"><span class="lbl">${l}</span><span class="val">${p}%</span>${bar(p)}<span class="muted mnote">${n}건 기준</span></div>`).join('')}</div>`:''}</section>
+  ${statsView()}
   <section class="card"><h3>교육 기수별 준비 현황 <small>체크리스트 완료율</small></h3><div class="cols3">${ids.map((id,i)=>{const c=store.courses[id],p=cp[i],a=alertsOfCourse(id).length;
     return `<button class="ccard" data-act="go" data-route="c-${id}"><div class="row" style="justify-content:space-between;width:100%"><h4>${esc(c.name)}</h4>${a?`<span class="pill bad">확인 ${a}</span>`:'<span class="pill ok">이상 없음</span>'}</div>
     <dl class="dl"><dt>기간</dt><dd class="mono">${c.start?esc(c.start)+' ~ '+esc(c.end||''):'<span class="t-bad">미정</span>'}</dd><dt>교육생</dt><dd><span class="mono">${nOf(c,'trainees')}</span>${c.capacity?` / 정원 <span class="mono">${esc(c.capacity)}</span>`:''}명</dd><dt>보조교관</dt><dd class="mono">${nOf(c,'assistants')}명</dd></dl>
@@ -1299,6 +1368,7 @@ document.addEventListener('click',async e=>{
     case 'stdedit':stdUi.edit.has(d.id)?stdUi.edit.delete(d.id):stdUi.edit.add(d.id);render();break;
     case 'showAll':onlyOpen=false;$('#onlyOpen').checked=false;try{localStorage.setItem(LS+'-f','')}catch{};markFilter();render();break;
     case 'dashf':dashF=d.f;dashAll=false;render();break;
+    case 'statf':{statF=d.f;const y=scrollY;render();scrollTo(0,y)}break;
     case 'dashall':dashAll=!dashAll;render();if(!dashAll){const c=document.getElementById('alertsCard');if(c)c.scrollIntoView({block:'start'})}break;
     case 'toalerts':{const c=document.getElementById('alertsCard');if(c)c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}break;
     case 'media-add':addMedia(d.id,b);break;
