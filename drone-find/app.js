@@ -89,9 +89,9 @@
 
   /* ---------- 그림 판(훈련 · 만들기 공용) ---------- */
   // stage 안에 그림을 '잘리지 않게' 맞추고, 확대 단추로 키움. 누르면 onTap(x, y) — 그림 비율 좌표.
-  function makeStage(stage, src, onTap, onReady) {
-    stage.innerHTML = '<div class="scroller"><div class="pic"><img alt=""><div class="layer"></div></div></div>' +
-      '<div class="zoom"><button data-z="-">−</button><span>100%</span><button data-z="+">+</button></div>';
+  function makeStage(stage, src, onTap, onReady, feedHtml) {
+    stage.innerHTML = '<div class="feed">' + (feedHtml || '') + '</div><div class="view"><div class="scroller"><div class="pic"><img alt=""><div class="xh"></div><div class="layer"></div></div></div>' +
+      '<div class="hudc"></div><div class="zoom"><button data-z="-" aria-label="작게">−</button><span>100%</span><button data-z="+" aria-label="크게">+</button></div></div>';
     var scroller = $('.scroller', stage), pic = $('.pic', stage), img = $('img', pic), label = $('.zoom span', stage);
     var zoom = 1, aspect = 1.6;
     function fit() {
@@ -120,13 +120,19 @@
     });
     window.addEventListener('resize', fit);
     return {
-      layer: $('.layer', pic), pic: pic,
+      layer: $('.layer', pic), pic: pic, feed: $('.feed', stage),
       aspect: function () { return aspect; },
       destroy: function () { window.removeEventListener('resize', fit); }
     };
   }
   // 두 점 사이 거리(그림 가로 비율 단위)
   function dist(ax, ay, bx, by, aspect) { var dx = ax - bx, dy = (ay - by) / aspect; return Math.sqrt(dx * dx + dy * dy); }
+  function missionNo(p) { var i = allProblems().findIndex(function (x) { return x.id === p.id; }); return 'MISSION ' + ('0' + (i + 1)).slice(-2); }
+  function chipsOf(p) {
+    return '<div class="chips"><span>🎯 ' + p.targets.length + '곳</span><span>⏱ ' + p.time + '초</span>' + (p.alt ? '<span>▲ ' + p.alt + 'm</span>' : '') +
+      (p.targets.some(function (t) { return t.speaker; }) ? '<span class="spkc">📢 스피커</span>' : '') + '</div>';
+  }
+  function legendHtml() { return '<div class="legend">' + TYPE_KEYS.map(function (k) { return '<span><i class="dot" style="background:' + TYPES[k].color + ';color:' + TYPES[k].color + '"></i>' + TYPES[k].name + '</span>'; }).join('') + '</div>'; }
   function tgStyle(t) { return 'left:' + (t.x * 100) + '%;top:' + (t.y * 100) + '%;width:' + (t.r * 200) + '%;aspect-ratio:1;border-color:' + TYPES[t.type].color; }
 
   /* ---------- 첫 화면 ---------- */
@@ -135,27 +141,30 @@
     var best = load(KEY_BEST, {});
     function card(p, own) {
       var b = best[p.id];
-      return '<div class="card"><div class="thumb" data-play="' + esc(p.id) + '" style="background-image:url(\'' + esc(p.img) + '\')"></div>' +
-        '<div class="body"><h3>' + esc(p.title) + '</h3>' +
-        '<div class="meta">찾을 곳 ' + p.targets.length + '곳 · 제한 ' + p.time + '초' + (p.credit ? ' · ' + esc(p.credit) : '') + '</div>' +
-        (b ? '<div class="best">최고 ' + b.score + '점 (' + b.found + '/' + p.targets.length + ' 찾음)</div>' : '<div class="meta">아직 안 풂</div>') +
-        '<div class="row"><button class="main" data-play="' + esc(p.id) + '">훈련 시작</button>' +
+      return '<div class="card"><div class="thumb" data-play="' + esc(p.id) + '" style="background-image:url(\'' + esc(p.img) + '\')"><div class="hudc"></div></div>' +
+        '<span class="tag">' + missionNo(p) + '</span>' + (b ? '<span class="bestb">최고 ' + b.score + '</span>' : '') +
+        '<div class="body"><h3>' + esc(p.title) + '</h3>' + chipsOf(p) +
+        '<div class="row"><button class="main" data-play="' + esc(p.id) + '">▶ 훈련 시작</button>' +
         (own ? '<button data-edit="' + esc(p.id) + '">고치기</button><button data-export="' + esc(p.id) + '">파일로</button><button class="danger" data-del="' + esc(p.id) + '">지우기</button>' : '') +
         '</div></div></div>';
     }
-    var m = mine();
+    var m = mine(), all = allProblems();
+    var tried = all.filter(function (p) { return best[p.id]; });
+    var avg = tried.length ? Math.round(tried.reduce(function (s, p) { return s + best[p.id].score; }, 0) / tried.length) : null;
+    var hero = official[0] ? official[0].img : '';
     app.innerHTML =
       '<div class="home">' +
-      '<div class="hero"><h1>찾아라! <b>드론 판독 훈련</b></h1>' +
-      '<p>드론이 보내온 현장 화면에서 지휘관이 먼저 알아야 할 것을 찾아 누르세요. 다 찾으면 [제출] — 정답 위치와 해설이 바로 나옵니다.</p>' +
-      '<div class="legend">' + TYPE_KEYS.map(function (k) { return '<span><i class="dot" style="background:' + TYPES[k].color + '"></i>' + TYPES[k].name + '</span>'; }).join('') + '</div></div>' +
-      '<h2>기본 문제</h2><div class="cards">' + official.map(function (p) { return card(p, false); }).join('') + '</div>' +
-      '<h2>내가 만든 문제</h2>' +
-      '<div class="tools"><button class="main" data-new>＋ 문제 만들기</button><button class="ghost" data-import>파일 가져오기</button></div><br>' +
+      '<div class="hero" style="--hero:url(\'' + esc(hero) + '\')"><div class="eyebrow">DRONE RECON TRAINING · 지휘역량강화센터</div>' +
+      '<h1>찾아라!<br><b>드론 판독 훈련</b></h1>' +
+      '<p>드론이 보내온 현장 화면에서 지휘관이 먼저 알아야 할 것을 찾아 누르세요. 제출하면 정답 위치와 해설이 바로 나옵니다.</p>' +
+      '<div class="kpis"><div class="kpi"><b>' + all.length + '</b><span>훈련 문제</span></div><div class="kpi"><b>' + tried.length + '</b><span>푼 문제</span></div>' +
+      '<div class="kpi"><b>' + (avg == null ? '—' : avg) + '</b><span>평균 최고점</span></div></div>' + legendHtml() + '</div>' +
+      '<div class="sec"><div class="sec-h"><h2>기본 문제</h2><span class="grow"></span></div><div class="cards">' + official.map(function (p) { return card(p, false); }).join('') + '</div>' +
+      '<div class="sec-h"><h2>내가 만든 문제</h2><span class="grow"></span><button class="main" data-new>＋ 문제 만들기</button><button data-import>파일 가져오기</button></div>' +
       (m.length ? '<div class="cards">' + m.map(function (p) { return card(p, true); }).join('') + '</div>'
         : '<div class="empty">아직 없습니다. [＋ 문제 만들기]에서 드론 사진을 올리고 정답 위치를 찍으면 됩니다.</div>') +
       '<p class="foot">· 기본 문제의 그림은 예시 그림입니다(실제 드론 사진 아님).<br>· 내가 만든 문제와 점수는 <b>이 기기의 이 브라우저에만</b> 저장됩니다. 다른 기기에서 쓰려면 [파일로] 내보낸 뒤 그 기기에서 [파일 가져오기] 하세요.<br>· 사진에 사람 얼굴 · 차량 번호판이 보이면 가린 뒤 올려 주세요.</p>' +
-      '</div>';
+      '</div></div>';
     app.onclick = function (e) {
       var b = e.target.closest('[data-play],[data-edit],[data-export],[data-del],[data-new],[data-import]'); if (!b) return;
       if (b.dataset.play) location.hash = '#/play/' + b.dataset.play;
@@ -193,18 +202,23 @@
     var marks = [], cur = 'hazard', left = p.time, started = false, done = false, timerId = null, t0 = 0, used = 0;
     var casts = [], hasSpeaker = p.targets.some(function (t) { return t.speaker; }); // casts: 드론 스피커 방송 {x, y, lines, rep}
     app.innerHTML =
-      '<div class="bar"><button class="ghost" data-home>← 목록</button><h1>' + esc(p.title) + '</h1><div class="timer">' + fmtTime(left) + '</div></div>' +
+      '<div class="bar"><button class="ghost" data-home aria-label="목록">← 목록</button><div class="ttl"><span class="eyebrow">' + missionNo(p) + '</span><h1>' + esc(p.title) + '</h1></div>' +
+      '<div class="timer">' + fmtTime(left) + '</div><div class="tline" style="width:100%"></div></div>' +
       '<div class="work"><div class="stage"></div><div class="side"><div class="scroll"></div><div class="act"></div></div></div>';
-    var stageEl = $('.stage'), sideScroll = $('.side .scroll'), act = $('.side .act'), timerEl = $('.timer');
-    var st = makeStage(stageEl, p.img, tap);
+    var stageEl = $('.stage'), sideScroll = $('.side .scroll'), act = $('.side .act'), timerEl = $('.timer'), tline = $('.tline');
+    var st = makeStage(stageEl, p.img, tap, null,
+      '<span class="rec">REC <span data-rec>0:00</span></span><span>ALT <b>' + (p.alt || '—') + '</b>m</span><span class="opt dim">CAM 1 · 광각 · 정지 비행</span><span class="fill"></span><span>BAT <b data-bat>98</b>%</span>');
+    var recEl = $('[data-rec]', st.feed), batEl = $('[data-bat]', st.feed);
 
     function cover() {
       var c = document.createElement('div'); c.className = 'cover';
-      c.innerHTML = '<div class="brief"><h2>상황</h2><div>' + esc(p.situation) + '</div>' +
-        '<div class="goal">찾을 곳 ' + p.targets.length + '곳 · 제한시간 ' + p.time + '초</div>' +
-        '<div class="hint">① 오른쪽(아래)에서 종류를 고르고 ② 사진을 눌러 표시. 잘못 누른 표시는 다시 누르면 지워집니다. 엉뚱한 곳을 표시하면 감점입니다.</div>' +
+      c.innerHTML = '<div class="brief"><div class="eyebrow">' + missionNo(p) + ' · BRIEFING</div><h2>' + esc(p.title) + '</h2>' +
+        '<div class="shot" style="background-image:url(\'' + esc(p.img) + '\')"><div class="hudc"></div></div>' +
+        '<div>' + esc(p.situation) + '</div>' +
+        '<div class="metas"><div><b>' + p.targets.length + '곳</b><span>찾을 곳</span></div><div><b>' + p.time + '초</b><span>제한시간</span></div><div><b>' + (p.alt ? p.alt + 'm' : '—') + '</b><span>촬영 고도</span></div></div>' +
+        '<div class="hint">종류를 고르고 사진을 눌러 표시하세요. 표시를 다시 누르면 지워지고, 엉뚱한 곳을 표시하면 감점입니다.</div>' +
         (hasSpeaker ? '<div class="hint spkhint">📢 이 현장에서는 <b>드론 스피커</b>를 쓸 수 있습니다. [📢 스피커 방송]을 고르고 방송할 사람 위를 누르면, 보낼 말을 골라 방송합니다.</div>' : '') +
-        '<button class="main">시작</button></div>';
+        '<button class="main">▶ 작전 시작</button></div>';
       $('.work').appendChild(c);
       $('button', c).onclick = function () { c.remove(); start(); };
     }
@@ -214,6 +228,9 @@
         left = p.time - (Date.now() - t0) / 1000;
         timerEl.textContent = fmtTime(left);
         timerEl.classList.toggle('low', left <= 10);
+        tline.style.width = Math.max(0, left / p.time * 100) + '%';
+        var el = (Date.now() - t0) / 1000;
+        recEl.textContent = fmtTime(el); batEl.textContent = Math.max(5, Math.round(98 - 24 * el / p.time));
         if (left <= 0) { toast('시간이 끝났습니다.'); submit(); }
       }, 250);
     }
@@ -288,12 +305,16 @@
     function side() {
       if (done) return;
       var cnt = {}; marks.forEach(function (m) { cnt[m.type] = (cnt[m.type] || 0) + 1; });
-      sideScroll.innerHTML = '<div class="sit">' + esc(p.situation) + '</div>' +
+      var segs = '';
+      for (var i = 0; i < Math.max(p.targets.length, marks.length); i++) segs += '<i class="' + (i < marks.length ? (i < p.targets.length ? 'on' : 'over') : '') + '"></i>';
+      sideScroll.innerHTML = '<div class="lbl sitl">상황</div><div class="sit">' + esc(p.situation) + '</div>' +
+        '<div class="lbl">표시 도구<span class="opt">키보드 1~' + (TYPE_KEYS.length + (hasSpeaker ? 1 : 0)) + '</span></div>' +
         '<div class="types">' + TYPE_KEYS.map(function (k) {
-          return '<button data-type="' + k + '" class="' + (k === cur ? 'on' : '') + '"><i class="dot" style="background:' + TYPES[k].color + '"></i>' + TYPES[k].name + '<b>' + (cnt[k] || 0) + '</b></button>';
+          return '<button data-type="' + k + '" class="' + (k === cur ? 'on' : '') + '" style="--c:' + TYPES[k].color + '"><i class="dot" style="background:' + TYPES[k].color + ';color:' + TYPES[k].color + '"></i>' + TYPES[k].name + '<b>' + (cnt[k] || 0) + '</b></button>';
         }).join('') +
-        (hasSpeaker ? '<button data-type="speaker" class="spkbtn' + (cur === 'speaker' ? ' on' : '') + '">📢 스피커 방송<b>' + casts.length + '</b></button>' : '') + '</div>' +
-        '<div class="hint">표시 <b>' + marks.length + '</b>개 · 찾을 곳 <b>' + p.targets.length + '</b>곳<br>표시를 다시 누르면 지워집니다. ＋ 단추로 확대할 수 있습니다.</div>';
+        (hasSpeaker ? '<button data-type="speaker" class="spkbtn' + (cur === 'speaker' ? ' on' : '') + '">📢 드론 스피커 방송<b>' + casts.length + '</b></button>' : '') + '</div>' +
+        '<div class="lbl">진행<span class="num">' + marks.length + ' / ' + p.targets.length + '</span></div><div class="prog">' + segs + '</div>' +
+        '<div class="hint">표시를 다시 누르면 지워집니다. ＋ 단추로 확대할 수 있습니다.</div>';
       act.innerHTML = '<button class="main" data-submit>제출</button>';
     }
     function submit() {
@@ -317,13 +338,16 @@
       var prev = best[p.id];
       if (!prev || res.score > prev.score) { best[p.id] = { score: res.score, found: res.found }; save(KEY_BEST, best); }
       var stName = { ok: '찾음', half: '위치만 맞음', no: '놓침' };
+      var g = res.score >= 95 ? 'S' : res.score >= 80 ? 'A' : res.score >= 60 ? 'B' : res.score >= 40 ? 'C' : 'D';
+      var rc = res.score >= 80 ? 'var(--ok)' : res.score >= 50 ? 'var(--half)' : 'var(--bad)';
       sideScroll.innerHTML =
-        '<div class="score"><div class="big">' + res.score + '<small>점</small></div>' +
-        '<div class="tally"><span>찾음 ' + res.found + '/' + p.targets.length + '</span><span>오표시 ' + res.wrong + '</span><span>걸린 시간 ' + fmtTime(used) + '</span></div>' +
-        (prev && res.score > prev.score ? '<div class="best" style="color:var(--ok)">최고 점수 갱신!</div>' : '') + '</div>' +
+        '<div class="score"><div class="ring" style="--p:' + res.score + ';--rc:' + rc + '"><span><b>' + res.score + '</b>점</span></div>' +
+        '<div><div class="grade">판독 등급<b>' + g + '</b></div>' + (prev && res.score > prev.score ? '<div class="newbest">최고 점수 갱신!</div>' : '') + '</div></div>' +
+        '<div class="stats"><div><b>' + res.found + '/' + p.targets.length + '</b><span>찾음</span></div><div><b>' + res.wrong + '</b><span>오표시</span></div><div><b>' + fmtTime(used) + '</b><span>걸린 시간</span></div></div>' +
+        '<div class="lbl">정답 해설</div>' +
         '<div class="items">' + res.targets.map(function (r, i) {
           var t = r.t;
-          return '<div class="item" data-i="' + i + '" style="border-color:' + TYPES[t.type].color + '"><div class="h">' + (i + 1) + '. ' + esc(t.label) +
+          return '<div class="item" data-i="' + i + '" style="border-left-color:' + TYPES[t.type].color + '"><div class="h">' + (i + 1) + '. ' + esc(t.label) +
             '<span class="st ' + r.st + '">' + stName[r.st] + '</span></div><p>[' + TYPES[t.type].name + '] ' + esc(t.why || '') + '</p></div>';
         }).join('') + '</div>' +
         speechHtml(res) +
@@ -366,8 +390,14 @@
         if (tg) { tg.classList.remove('flash'); void tg.offsetWidth; tg.classList.add('flash'); tg.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' }); }
       }
     };
+    function onKey(e) {
+      if (!started || done || document.querySelector('.work .cover') || /input|textarea|select/i.test(e.target.tagName)) return;
+      var keys = TYPE_KEYS.concat(hasSpeaker ? ['speaker'] : []), n = +e.key;
+      if (n >= 1 && n <= keys.length) { cur = keys[n - 1]; side(); }
+    }
+    document.addEventListener('keydown', onKey);
     side(); cover();
-    setView(function () { clearInterval(timerId); stopSpeak(); st.destroy(); });
+    setView(function () { clearInterval(timerId); stopSpeak(); st.destroy(); document.removeEventListener('keydown', onKey); });
   }
 
   // 채점: 정답마다 반지름 안의 표시 하나를 짝지음(같은 종류 우선, 가까운 것 우선).
@@ -405,7 +435,7 @@
     var p = src ? JSON.parse(JSON.stringify(src)) : { id: newId(), title: '', situation: '', time: 90, img: '', targets: [] };
     var cur = 'hazard', sel = -1, st = null, dirty = false;
     app.innerHTML =
-      '<div class="bar"><button class="ghost" data-home>← 목록</button><h1>' + (src ? '문제 고치기' : '문제 만들기') + '</h1>' +
+      '<div class="bar"><button class="ghost" data-home>← 목록</button><div class="ttl"><span class="eyebrow">EDITOR</span><h1>' + (src ? '문제 고치기' : '문제 만들기') + '</h1></div>' +
       '<button data-test>풀어 보기</button><button class="main" data-save>저장</button></div>' +
       '<div class="work"><div class="stage"></div><div class="side"><div class="scroll"></div></div></div>';
     var stageEl = $('.stage'), sideScroll = $('.side .scroll');
@@ -425,7 +455,7 @@
         stageEl.innerHTML = '<div class="pick"><div>드론으로 찍은 현장 사진을 고르세요.<br>사람 얼굴 · 차량 번호판은 가린 사진을 써 주세요.<br><button class="main" data-photo>사진 고르기</button></div></div>';
         st = null; return;
       }
-      st = makeStage(stageEl, p.img, tap, draw);
+      st = makeStage(stageEl, p.img, tap, draw, '<span>● 편집</span><span class="dim">사진을 눌러 정답 위치를 찍으세요</span>');
     }
     function tap(x, y) {
       // 이미 있는 정답 원 안을 누르면 그 정답을 고름, 아니면 새 정답을 추가
@@ -454,7 +484,7 @@
           return '<button data-type="' + k + '" class="' + (k === cur ? 'on' : '') + '"><i class="dot" style="background:' + TYPES[k].color + '"></i>' + TYPES[k].name + '</button>';
         }).join('') + '</div>' +
         '<div class="tlist">' + p.targets.map(function (t, i) {
-          return '<div class="titem' + (i === sel ? ' sel' : '') + '" data-i="' + i + '" style="border-color:' + TYPES[t.type].color + '">' +
+          return '<div class="titem' + (i === sel ? ' sel' : '') + '" data-i="' + i + '" style="border-left-color:' + TYPES[t.type].color + '">' +
             '<div class="h"><b>' + (i + 1) + '</b><select data-k="type">' + TYPE_KEYS.map(function (k) { return '<option value="' + k + '"' + (k === t.type ? ' selected' : '') + '>' + TYPES[k].name + '</option>'; }).join('') + '</select>' +
             '<button class="danger" data-delt="' + i + '">지우기</button></div>' +
             '<input data-k="label" value="' + esc(t.label) + '" placeholder="이름 (예: LPG 용기)">' +
@@ -470,7 +500,7 @@
       var t = p.targets[+box.dataset.i], k = el.dataset.k;
       if (k === 'r') { t.r = +el.value; sel = +box.dataset.i; draw(); }
       else if (k === 'speaker') { if (el.checked) t.speaker = true; else delete t.speaker; }
-      else if (k === 'type') { t.type = el.value; if (t.type !== 'victim') delete t.speaker; box.style.borderColor = TYPES[t.type].color; draw(); side(); }
+      else if (k === 'type') { t.type = el.value; if (t.type !== 'victim') delete t.speaker; box.style.borderLeftColor = TYPES[t.type].color; draw(); side(); }
       else t[k] = el.value;
     });
     sideScroll.addEventListener('focusin', function (e) {
