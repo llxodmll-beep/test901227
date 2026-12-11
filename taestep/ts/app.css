@@ -709,3 +709,6 @@ body.play.ended .play-pg { display: none; } body.play.ended { cursor: auto !impo
 }
 @media (max-width: 640px) { .pe-tiles { grid-template-columns: 1fr 1fr; } .pe-tile { padding: 12px 14px; } .pe-cols { grid-template-columns: 1fr; } .pe-foot { display: none; } .pe-btns button { flex: 1 1 40%; padding: 0 10px; } }
 @media (prefers-reduced-motion: reduce) { .pe, .pe-in > *, .pe-bar i, .pe-qa i { animation: none !important; transition: none; } }
+
+/* 저장소 링크 창 */
+.repo-url { display: block; width: 100%; box-sizing: border-box; margin: 0 0 10px; padding: 9px 11px; border: 1px solid var(--a-line, #D5DBE6); border-radius: 9px; background: var(--a-hover, #F4F6FA); color: inherit; font: 13px/1.4 ui-monospace, Consolas, monospace; }
