@@ -1,0 +1,86 @@
+# 빠른 파일 찾기(install/QuickFind.exe)를 실제 윈도우에서 돌려 보는 점검
+name: QuickFind Windows check
+
+on:
+  push:
+    paths:
+      - 'install/QuickFind.exe'
+      - 'tools/file-finder/**'
+      - '.github/workflows/quickfind-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sample files
+        shell: pwsh
+        run: |
+          $d = Join-Path $env:USERPROFILE 'Documents\드론 교육'
+          New-Item -ItemType Directory -Force $d | Out-Null
+          'x' | Set-Content (Join-Path $d '2026 드론교육 운영계획(안).hwpx')
+          'x' | Set-Content (Join-Path $d '드론 전문교육기관 지정 검토보고.hwp')
+          'x' | Set-Content (Join-Path $d '드론 실기교육장 후보지 비교.xlsx')
+          'x' | Set-Content (Join-Path $env:USERPROFILE 'Documents\심폐소생술 교안.pptx')
+      - name: Self test (Users folder and whole C drive)
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath install\QuickFind.exe -ArgumentList '--selftest', $env:USERPROFILE, "$env:RUNNER_TEMP\st-user.txt" -Wait -PassThru
+          Get-Content "$env:RUNNER_TEMP\st-user.txt"
+          $q = Start-Process -FilePath install\QuickFind.exe -ArgumentList '--selftest', 'C:\', "$env:RUNNER_TEMP\st-c.txt" -Wait -PassThru
+          Get-Content "$env:RUNNER_TEMP\st-c.txt"
+          if ($p.ExitCode -ne 0) { exit 1 }
+      - name: Run app and take screenshots
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          function Shot($name) {
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+            New-Item -ItemType Directory -Force shots | Out-Null
+            $bmp.Save("shots\$name.png"); $g.Dispose(); $bmp.Dispose()
+          }
+          $exe = (Resolve-Path install\QuickFind.exe).Path
+          Start-Process $exe -ArgumentList '--portable'
+          Start-Sleep 6; Shot '1-button'
+          Start-Sleep 40
+          Start-Process $exe -ArgumentList '--portable'   # 두 번째 실행 → 이미 켜진 쪽이 검색창을 엶
+          Start-Sleep 4; Shot '2-search-empty'
+          Get-Process QuickFind | Stop-Process
+          Start-Sleep 2
+          Start-Process $exe -ArgumentList '--portable', '--demo', 'ㄷㄹ'
+          Start-Sleep 12; Shot '3-search-chosung'
+          Get-Process QuickFind | Stop-Process
+          Start-Process $exe -ArgumentList '--portable', '--demo', '드론 hwp'
+          Start-Sleep 12; Shot '4-search-words'
+          Get-ChildItem "$env:LOCALAPPDATA\QuickFind"
+          Get-Process QuickFind -ErrorAction SilentlyContinue | Stop-Process
+      - name: Print screenshots (base64 jpg)
+        if: always()
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Drawing
+          $enc = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | ? { $_.MimeType -eq 'image/jpeg' }
+          $ps = New-Object System.Drawing.Imaging.EncoderParameters 1
+          $ps.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([System.Drawing.Imaging.Encoder]::Quality), 85L
+          foreach ($f in Get-ChildItem shots\*.png) {
+            $img = [System.Drawing.Image]::FromFile($f.FullName)
+            $ms = New-Object IO.MemoryStream; $img.Save($ms, $enc, $ps); $img.Dispose()
+            $b = [Convert]::ToBase64String($ms.ToArray())
+            "SHOTBEGIN $($f.BaseName)"
+            for ($i = 0; $i -lt $b.Length; $i += 4000) { "SHOT " + $b.Substring($i, [Math]::Min(4000, $b.Length - $i)) }
+            "SHOTEND"
+          }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quickfind-shots
+          path: |
+            shots/*.png
+          retention-days: 3
