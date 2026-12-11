@@ -1,0 +1,270 @@
+// 프로그램 전체 흐름: 목록 만들기 · 바뀜 따라가기 · 단추와 검색창 · 설정
+using System;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.Drawing;
+using System.IO;
+using System.Linq;
+using System.Threading;
+using System.Windows.Forms;
+using Microsoft.Win32;
+
+namespace QuickFind
+{
+    class Settings
+    {
+        readonly string file;
+        readonly Dictionary<string, string> v = new Dictionary<string, string>();
+        public Settings(string file)
+        {
+            this.file = file;
+            try
+            {
+                if (File.Exists(file))
+                    foreach (var line in File.ReadAllLines(file))
+                    {
+                        int e = line.IndexOf('=');
+                        if (e > 0) v[line.Substring(0, e)] = line.Substring(e + 1);
+                    }
+            }
+            catch { }
+        }
+        public string Get(string k, string d) { string s; return v.TryGetValue(k, out s) ? s : d; }
+        public int GetInt(string k, int d) { int n; return int.TryParse(Get(k, ""), out n) ? n : d; }
+        public bool GetBool(string k, bool d) { string s = Get(k, ""); return s == "" ? d : s == "1"; }
+        public void Set(string k, object val)
+        {
+            v[k] = val is bool ? ((bool)val ? "1" : "0") : Convert.ToString(val);
+            try
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(file));
+                File.WriteAllLines(file, v.Select(p => p.Key + "=" + p.Value).ToArray());
+            }
+            catch { }
+        }
+    }
+
+    class App : ApplicationContext
+    {
+        public const string Title = "빠른 파일 찾기";
+        public const string Version = "1.0";
+        public static readonly string DataDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "QuickFind");
+        static readonly string CacheFile = Path.Combine(DataDir, "index.bin");
+        const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
+
+        public readonly Settings Cfg = new Settings(Path.Combine(DataDir, "settings.ini"));
+        public volatile FileIndex Index;
+        public volatile bool Scanning;
+        public int ScanCount;
+        public event Action Changed;              // 목록 상태가 바뀌면 (화면 글 갱신용)
+
+        public FloatButton Button;
+        public SearchForm Search;
+        readonly Control ui;                      // 화면 쪽 일 넘기기용
+        readonly List<FileSystemWatcher> watchers = new List<FileSystemWatcher>();
+        readonly ConcurrentQueue<KeyValuePair<char, string>> events = new ConcurrentQueue<KeyValuePair<char, string>>();
+        readonly System.Threading.Timer applyTimer;
+        int dirtyVersion = -1;
+        DateTime lastSave = DateTime.Now;
+        DateTime lastOverflowScan = DateTime.MinValue;
+        int scanToken;
+
+        public App(string demoQuery)
+        {
+            ui = new Control(); ui.CreateControl();
+            Directory.CreateDirectory(DataDir);
+            Index = new FileIndex(IncludeAll);
+            try { if (File.Exists(CacheFile)) { var c = FileIndex.Load(CacheFile); if (c != null && c.IncludeAll == IncludeAll) Index = c; } }
+            catch { }
+            dirtyVersion = Index.Version;
+
+            Button = new FloatButton(this);
+            Search = new SearchForm(this);
+            Button.Show();
+            applyTimer = new System.Threading.Timer(_ => ApplyEvents(), null, 1500, 1500);
+
+            // 처음에는 저장해 둔 목록으로 바로 찾고, 뒤에서 새로 훑어 최신으로 바꾼다
+            StartScan(Index.Count == 0 ? 0 : 2500);
+            if (demoQuery != null) ui.BeginInvoke(new Action(() => { ShowSearch(); Search.SetQuery(demoQuery); }));
+        }
+
+        public bool IncludeAll { get { return Cfg.GetBool("includeAll", false); } }
+
+        public void Post(Action a)
+        {
+            try { if (ui.IsHandleCreated) ui.BeginInvoke(a); } catch { }
+        }
+        void FireChanged() { Post(() => { var h = Changed; if (h != null) h(); }); }
+
+        // ── 목록 만들기 ──────────────────────────────────
+        public static List<string> Roots()
+        {
+            var list = new List<string>();
+            foreach (var d in DriveInfo.GetDrives())
+            {
+                try
+                {
+                    if ((d.DriveType == DriveType.Fixed || d.DriveType == DriveType.Removable) && d.IsReady) list.Add(d.Name);
+                }
+                catch { }
+            }
+            return list;
+        }
+
+        public void StartScan(int delayMs)
+        {
+            int token = Interlocked.Increment(ref scanToken);
+            var th = new Thread(() =>
+            {
+                if (delayMs > 0) Thread.Sleep(delayMs);
+                if (token != scanToken) return;
+                Scanning = true; ScanCount = 0; FireChanged();
+                var fresh = new FileIndex(IncludeAll);
+                bool firstTime = Index.Count == 0 || Index.IncludeAll != fresh.IncludeAll;
+                if (firstTime) Index = fresh;           // 처음이면 훑는 대로 바로 찾을 수 있게
+                var roots = Roots();
+                StopWatchers();
+                StartWatchers(roots);                    // 훑는 동안 바뀐 것은 줄에 쌓였다가 끝나면 반영
+                var lastUi = DateTime.Now;
+                foreach (var r in roots)
+                {
+                    if (token != scanToken) return;
+                    int ri = fresh.AddRoot(r);
+                    fresh.ScanTree(ri, r.TrimEnd('\\'), n =>
+                    {
+                        ScanCount = n;
+                        if ((DateTime.Now - lastUi).TotalMilliseconds > 400) { lastUi = DateTime.Now; FireChanged(); }
+                    }, () => token != scanToken);
+                }
+                if (token != scanToken) return;
+                Index = fresh;
+                Scanning = false;
+                ApplyEvents();
+                SaveNow();
+                FireChanged();
+            });
+            th.IsBackground = true;
+            th.Priority = ThreadPriority.BelowNormal;
+            th.Start();
+        }
+
+        public void SaveNow()
+        {
+            try { var x = Index; x.Save(CacheFile); dirtyVersion = x.Version; lastSave = DateTime.Now; } catch { }
+        }
+
+        // ── 바뀜 따라가기 ────────────────────────────────
+        void StartWatchers(List<string> roots)
+        {
+            foreach (var r in roots)
+            {
+                try
+                {
+                    var w = new FileSystemWatcher(r);
+                    w.IncludeSubdirectories = true;
+                    w.InternalBufferSize = 64 * 1024;
+                    w.NotifyFilter = NotifyFilters.FileName | NotifyFilters.DirectoryName | NotifyFilters.LastWrite | NotifyFilters.Size;
+                    w.Created += (s, e) => events.Enqueue(new KeyValuePair<char, string>('C', e.FullPath));
+                    w.Deleted += (s, e) => events.Enqueue(new KeyValuePair<char, string>('D', e.FullPath));
+                    w.Changed += (s, e) => events.Enqueue(new KeyValuePair<char, string>('M', e.FullPath));
+                    w.Renamed += (s, e) =>
+                    {
+                        events.Enqueue(new KeyValuePair<char, string>('D', e.OldFullPath));
+                        events.Enqueue(new KeyValuePair<char, string>('C', e.FullPath));
+                    };
+                    w.Error += (s, e) =>
+                    {
+                        // 한꺼번에 너무 많이 바뀌면 알림을 놓칠 수 있음 → 다시 훑기 (10분에 한 번까지)
+                        if (!Scanning && (DateTime.Now - lastOverflowScan).TotalMinutes > 10) { lastOverflowScan = DateTime.Now; StartScan(5000); }
+                    };
+                    w.EnableRaisingEvents = true;
+                    lock (watchers) watchers.Add(w);
+                }
+                catch { }
+            }
+        }
+
+        void StopWatchers()
+        {
+            lock (watchers) { foreach (var w in watchers) { try { w.Dispose(); } catch { } } watchers.Clear(); }
+        }
+
+        int applying;
+        void ApplyEvents()
+        {
+            if (Scanning) return;
+            if (Interlocked.Exchange(ref applying, 1) == 1) return;
+            try
+            {
+                var x = Index;
+                bool any = false;
+                KeyValuePair<char, string> ev;
+                int budget = 20000;
+                while (budget-- > 0 && events.TryDequeue(out ev))
+                {
+                    any = true;
+                    try
+                    {
+                        if (ev.Key == 'C') x.OnCreated(ev.Value);
+                        else if (ev.Key == 'D') x.OnDeleted(ev.Value);
+                        else x.OnChanged(ev.Value);
+                    }
+                    catch { }
+                }
+                if (any) FireChanged();
+                if (x.Version != dirtyVersion && (DateTime.Now - lastSave).TotalMinutes > 10) SaveNow();
+            }
+            finally { applying = 0; }
+        }
+
+        // ── 화면 ─────────────────────────────────────────
+        public void ShowSearch()
+        {
+            Search.ShowNear(Button.Bounds);
+        }
+
+        public void ToggleSearch()
+        {
+            if (Search.Visible && Search.ContainsFocus) Search.Hide();
+            else ShowSearch();
+        }
+
+        public bool AutoStart
+        {
+            get
+            {
+                try { using (var k = Registry.CurrentUser.OpenSubKey(RunKey)) return k != null && k.GetValue("QuickFind") != null; }
+                catch { return false; }
+            }
+            set
+            {
+                try
+                {
+                    using (var k = Registry.CurrentUser.CreateSubKey(RunKey))
+                    {
+                        if (value) k.SetValue("QuickFind", "\"" + Application.ExecutablePath + "\"");
+                        else k.DeleteValue("QuickFind", false);
+                    }
+                }
+                catch (Exception ex) { MessageBox.Show("자동 실행 설정을 바꾸지 못했습니다.\n" + ex.Message, Title); }
+            }
+        }
+
+        public void SetIncludeAll(bool on)
+        {
+            Cfg.Set("includeAll", on);
+            Index = new FileIndex(on);
+            StartScan(0);
+        }
+
+        public void Quit()
+        {
+            StopWatchers();
+            try { applyTimer.Dispose(); } catch { }
+            if (!Scanning && Index.Version != dirtyVersion) SaveNow();
+            Button.Close();
+            Search.Close();
+            ExitThread();
+        }
+    }
+}
