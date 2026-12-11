@@ -712,3 +712,16 @@ body.play.ended .play-pg { display: none; } body.play.ended { cursor: auto !impo
 
 /* 저장소 링크 창 */
 .repo-url { display: block; width: 100%; box-sizing: border-box; margin: 0 0 10px; padding: 9px 11px; border: 1px solid var(--a-line, #D5DBE6); border-radius: 9px; background: var(--a-hover, #F4F6FA); color: inherit; font: 13px/1.4 ui-monospace, Consolas, monospace; }
+
+/* COMMAND DECK 단순하게 (2026-12-11): 카드마다 4장 미리보기, 정보 한 줄, 최근 줄 없음 */
+body.home .deck-grid { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; }
+body.home .deck .pic.q4 { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; aspect-ratio: 16 / 9; background: #020828; }
+.pic.q4 .q { display: block; position: relative; overflow: hidden; background: #0B1220; aspect-ratio: 16 / 9; min-width: 0; }
+.pic.q4 .q::after { content: attr(data-n); position: absolute; right: 5px; bottom: 4px; z-index: 3; min-width: 18px; padding: 0 5px; border-radius: 5px; background: rgba(1, 4, 39, .72); color: #EAF1FF; font: 600 11px/17px system-ui, sans-serif; text-align: center; }
+.pic.q4 .q.none { background: #0B1543; } .pic.q4 .q.none::after { display: none; }
+.pic.q4.one { display: block; } .pic.q4.one .q { height: 100%; aspect-ratio: auto; } .pic.q4.one .q.none { display: none; } .pic.q4.one .q::after { display: none; }
+body.home .deck .info { padding: 14px 16px 16px; } body.home .deck h3 { font-size: 15.5px; height: auto; min-height: 0; -webkit-line-clamp: 2; }
+body.home .deck p { margin: 6px 0 14px; min-height: 0; } .hm-meta { font-size: 13px; color: #9FB1D3; }
+@media (min-width: 900px) { body.home #btInstall { display: none; } }
+@media (max-width: 720px) { body.home .deck-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+body.home .deck-grid .deck { display: flex; flex-direction: column; } body.home .deck-grid .deck .info { flex: 1; display: flex; flex-direction: column; } body.home .deck-grid .deck .info > .row { margin-top: auto; }
