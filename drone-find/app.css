@@ -133,3 +133,41 @@ button.danger { background: #5a1d26; }
   .mk { width: 1.5em; height: 1.5em; margin: -.75em 0 0 -.75em; }
 }
 @media (max-width: 500px) { .mk { width: 1.5em; height: 1.5em; margin: -.75em 0 0 -.75em; } }
+
+/* 드론 스피커 방송 */
+.types .spkbtn { grid-column: 1 / -1; background: #2a1a05; border-color: #6b4512; }
+.types .spkbtn.on { border-color: var(--accent); background: #4a2c08; }
+.spkhint { color: var(--accent); }
+.spk { position: absolute; width: 1.9em; height: 1.9em; margin: -.95em 0 0 -.95em; border-radius: 50%; background: #fff; border: 3px solid var(--accent);
+  display: grid; place-items: center; font-size: 1rem; line-height: 1; pointer-events: none; box-shadow: 0 0 0 2px rgba(0,0,0,.6), 0 3px 8px rgba(0,0,0,.6); }
+.spk.air::before, .spk.air::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 3px solid var(--accent); animation: wave 1.4s infinite; }
+.spk.air::after { animation-delay: .7s; }
+@keyframes wave { from { transform: scale(1); opacity: .9; } to { transform: scale(3.2); opacity: 0; } }
+.spk.spk-no { border-color: var(--bad); opacity: .75; }
+.spkbox { max-width: 40em; width: 100%; max-height: 100%; overflow: auto; }
+.pool { display: flex; flex-direction: column; gap: .35em; margin: .6em 0; }
+.pool button { text-align: left; display: flex; gap: .6em; align-items: flex-start; background: #0e1b3b; border: 2px solid transparent; line-height: 1.4; }
+.pool button b { flex: none; min-width: 1.4em; height: 1.4em; border-radius: 50%; background: var(--panel2); display: grid; place-items: center; }
+.pool button.on { border-color: var(--accent); background: #2a1a05; }
+.pool button.on b { background: var(--accent); color: #1a0d00; }
+.script { background: #0a1430; border-radius: .6em; padding: .5em .8em; }
+.script ol { margin: .3em 0; padding-left: 1.4em; line-height: 1.5; }
+.rep, .chk { display: flex; gap: .5em; align-items: center; margin: .6em 0; }
+.rep input, .chk input { width: 1.2em; height: 1.2em; }
+.row2 { display: flex; gap: .5em; }
+.row2 button { flex: 1; margin-top: 0 !important; width: auto !important; font-size: 1rem !important; padding: .6em !important; }
+.row2 button[disabled] { opacity: .4; cursor: default; }
+.spkres { border-top: 2px solid var(--line); padding-top: .6em; }
+.spkres h3 { margin: 0 0 .4em; font-size: 1.1rem; color: var(--accent); }
+.sp { background: #0e1b3b; border-radius: .6em; padding: .5em .7em; border-left: 6px solid var(--accent); line-height: 1.45; margin-bottom: .5em; }
+.sp .h { display: flex; gap: .5em; font-weight: 800; }
+.sp p { margin: .3em 0; color: var(--sub); }
+.sp .resp { color: var(--ink); font-weight: 700; }
+.lines { margin: .3em 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: .3em; }
+.lines li small { display: block; color: var(--sub); }
+.lines li.good b { color: var(--ok); } .lines li.bad b { color: var(--bad); }
+.lines li.bad { color: #ffb3b3; } .lines li.miss { color: #f0b54a; }
+.spkbox .pool button { width: 100%; margin-top: 0; font-size: 1rem; padding: .45em .7em; }
+.spkbox .row2 { position: sticky; bottom: -1.3em; background: var(--panel); padding: .6em 0 .2em; margin-bottom: -.2em; }
+.spkbox h2 { font-size: 1.3rem; }
+@media (max-height: 500px) { .spkbox { padding: .7em 1em; } .spkbox h2 { margin: 0; } .spkbox .pool { margin: .4em 0; gap: .25em; } .spkbox .pool button { padding: .3em .6em; } }
