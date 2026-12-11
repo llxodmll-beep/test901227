@@ -208,7 +208,7 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--hud); outli
 .spk.air::after { animation-delay: .7s; }
 @keyframes wave { from { transform: scale(1); opacity: .9; } to { transform: scale(3.2); opacity: 0; } }
 .spk.spk-no { border-color: var(--bad); opacity: .75; }
-.spkbox { max-width: 40em; max-height: 100%; overflow: auto; }
+.spkbox { animation: none; max-width: 40em; max-height: 100%; overflow: auto; }
 .pool { display: flex; flex-direction: column; gap: .35em; margin: .6em 0; }
 .spkbox .pool button { width: 100%; margin-top: 0; text-align: left; display: flex; gap: .6em; align-items: flex-start; background: var(--chip); line-height: 1.4; padding: .45em .7em; }
 .pool button b { flex: none; min-width: 1.4em; height: 1.4em; border-radius: 50%; background: var(--panel2); display: grid; place-items: center; }
