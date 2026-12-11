@@ -26,6 +26,11 @@ jobs:
           'x' | Set-Content (Join-Path $d '드론 전문교육기관 지정 검토보고.hwp')
           'x' | Set-Content (Join-Path $d '드론 실기교육장 후보지 비교.xlsx')
           'x' | Set-Content (Join-Path $env:USERPROFILE 'Documents\심폐소생술 교안.pptx')
+      - name: Disk speed baseline (Windows' own dir command)
+        shell: pwsh
+        run: |
+          $t = Measure-Command { cmd /c "dir /s /b /a C:\Users > nul 2>&1" }; "dir Users: $($t.TotalSeconds)s"
+          $t = Measure-Command { cmd /c "dir /s /b /a C:\ > %RUNNER_TEMP%\all.txt 2>&1" }; "dir C:\ : $($t.TotalSeconds)s  lines=$((Get-Content $env:RUNNER_TEMP\all.txt | Measure-Object -Line).Lines)"
       - name: Self test (Users folder and whole C drive)
         shell: pwsh
         run: |
@@ -61,6 +66,22 @@ jobs:
           Start-Sleep 12; Shot '4-search-words'
           Get-ChildItem "$env:LOCALAPPDATA\QuickFind"
           Get-Process QuickFind -ErrorAction SilentlyContinue | Stop-Process
+      - name: Print screenshots (base64 jpg)
+        if: always()
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Drawing
+          $enc = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | ? { $_.MimeType -eq 'image/jpeg' }
+          $ps = New-Object System.Drawing.Imaging.EncoderParameters 1
+          $ps.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([System.Drawing.Imaging.Encoder]::Quality), 85L
+          foreach ($f in Get-ChildItem shots\*.png) {
+            $img = [System.Drawing.Image]::FromFile($f.FullName)
+            $ms = New-Object IO.MemoryStream; $img.Save($ms, $enc, $ps); $img.Dispose()
+            $b = [Convert]::ToBase64String($ms.ToArray())
+            "SHOTBEGIN $($f.BaseName)"
+            for ($i = 0; $i -lt $b.Length; $i += 4000) { "SHOT " + $b.Substring($i, [Math]::Min(4000, $b.Length - $i)) }
+            "SHOTEND"
+          }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
