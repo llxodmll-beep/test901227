@@ -1,0 +1,407 @@
+/* 찾아라! 드론 판독 훈련
+ * 서버 없이 도는 한 페이지 앱. 기본 문제는 problems.json, 내가 만든 문제와 최고 점수는 이 브라우저(localStorage)에만 저장.
+ * 좌표 x · y 는 그림 가로 · 세로를 1 로 본 비율, 반지름 r 은 그림 가로 비율. */
+(function () {
+  'use strict';
+
+  var TYPES = {
+    hazard: { name: '위험요소', color: '#ff4d4d' },
+    access: { name: '진입·부서', color: '#3da5ff' },
+    water: { name: '소방용수', color: '#22d3c5' },
+    victim: { name: '요구조자', color: '#ffc21a' }
+  };
+  var TYPE_KEYS = Object.keys(TYPES);
+  var KEY_MINE = 'dfind:mine', KEY_BEST = 'dfind:best';
+
+  var app = document.getElementById('app');
+  var official = [];
+  var view = null; // 지금 화면이 쓰는 정리 함수(타이머 · 이벤트)
+
+  /* ---------- 작은 도구 ---------- */
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function load(key, def) { try { var v = JSON.parse(localStorage.getItem(key)); return v == null ? def : v; } catch (e) { return def; } }
+  function save(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); return true; }
+    catch (e) { toast('저장 공간이 꽉 찼습니다. 안 쓰는 문제를 지우거나 파일로 내보낸 뒤 지워 주세요.'); return false; }
+  }
+  var toastT;
+  function toast(msg) { var t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('on'); }, 3200); }
+  function mine() { return load(KEY_MINE, []); }
+  function allProblems() { return official.concat(mine()); }
+  function findProblem(id) { return allProblems().filter(function (p) { return p.id === id; })[0]; }
+  function isMine(id) { return mine().some(function (p) { return p.id === id; }); }
+  function newId() { return 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function fmtTime(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function download(name, text) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+    a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function setView(cleanup) { if (view) view(); view = cleanup || null; }
+
+  /* ---------- 그림 판(훈련 · 만들기 공용) ---------- */
+  // stage 안에 그림을 '잘리지 않게' 맞추고, 확대 단추로 키움. 누르면 onTap(x, y) — 그림 비율 좌표.
+  function makeStage(stage, src, onTap, onReady) {
+    stage.innerHTML = '<div class="scroller"><div class="pic"><img alt=""><div class="layer"></div></div></div>' +
+      '<div class="zoom"><button data-z="-">−</button><span>100%</span><button data-z="+">+</button></div>';
+    var scroller = $('.scroller', stage), pic = $('.pic', stage), img = $('img', pic), label = $('.zoom span', stage);
+    var zoom = 1, aspect = 1.6;
+    function fit() {
+      var w = scroller.clientWidth - 8, h = scroller.clientHeight - 8;
+      var base = Math.max(50, Math.min(w, h * aspect));
+      pic.style.width = Math.round(base * zoom) + 'px';
+      label.textContent = Math.round(zoom * 100) + '%';
+    }
+    img.onload = function () { aspect = img.naturalWidth / img.naturalHeight || 1.6; fit(); if (onReady) onReady(); };
+    img.src = src;
+    stage.querySelector('.zoom').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var old = zoom;
+      zoom = b.dataset.z === '+' ? Math.min(4, zoom + 0.5) : Math.max(1, zoom - 0.5);
+      if (zoom === old) return;
+      // 화면 가운데를 기준으로 확대
+      var cx = (scroller.scrollLeft + scroller.clientWidth / 2) / pic.offsetWidth;
+      var cy = (scroller.scrollTop + scroller.clientHeight / 2) / pic.offsetHeight;
+      fit();
+      scroller.scrollLeft = cx * pic.offsetWidth - scroller.clientWidth / 2;
+      scroller.scrollTop = cy * pic.offsetHeight - scroller.clientHeight / 2;
+    });
+    pic.addEventListener('click', function (e) {
+      var r = pic.getBoundingClientRect();
+      onTap((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, r);
+    });
+    window.addEventListener('resize', fit);
+    return {
+      layer: $('.layer', pic), pic: pic,
+      aspect: function () { return aspect; },
+      destroy: function () { window.removeEventListener('resize', fit); }
+    };
+  }
+  // 두 점 사이 거리(그림 가로 비율 단위)
+  function dist(ax, ay, bx, by, aspect) { var dx = ax - bx, dy = (ay - by) / aspect; return Math.sqrt(dx * dx + dy * dy); }
+  function tgStyle(t) { return 'left:' + (t.x * 100) + '%;top:' + (t.y * 100) + '%;width:' + (t.r * 200) + '%;aspect-ratio:1;border-color:' + TYPES[t.type].color; }
+
+  /* ---------- 첫 화면 ---------- */
+  function renderHome() {
+    setView();
+    var best = load(KEY_BEST, {});
+    function card(p, own) {
+      var b = best[p.id];
+      return '<div class="card"><div class="thumb" data-play="' + esc(p.id) + '" style="background-image:url(\'' + esc(p.img) + '\')"></div>' +
+        '<div class="body"><h3>' + esc(p.title) + '</h3>' +
+        '<div class="meta">찾을 곳 ' + p.targets.length + '곳 · 제한 ' + p.time + '초' + (p.credit ? ' · ' + esc(p.credit) : '') + '</div>' +
+        (b ? '<div class="best">최고 ' + b.score + '점 (' + b.found + '/' + p.targets.length + ' 찾음)</div>' : '<div class="meta">아직 안 풂</div>') +
+        '<div class="row"><button class="main" data-play="' + esc(p.id) + '">훈련 시작</button>' +
+        (own ? '<button data-edit="' + esc(p.id) + '">고치기</button><button data-export="' + esc(p.id) + '">파일로</button><button class="danger" data-del="' + esc(p.id) + '">지우기</button>' : '') +
+        '</div></div></div>';
+    }
+    var m = mine();
+    app.innerHTML =
+      '<div class="home">' +
+      '<div class="hero"><h1>찾아라! <b>드론 판독 훈련</b></h1>' +
+      '<p>드론이 보내온 현장 화면에서 지휘관이 먼저 알아야 할 것을 찾아 누르세요. 다 찾으면 [제출] — 정답 위치와 해설이 바로 나옵니다.</p>' +
+      '<div class="legend">' + TYPE_KEYS.map(function (k) { return '<span><i class="dot" style="background:' + TYPES[k].color + '"></i>' + TYPES[k].name + '</span>'; }).join('') + '</div></div>' +
+      '<h2>기본 문제</h2><div class="cards">' + official.map(function (p) { return card(p, false); }).join('') + '</div>' +
+      '<h2>내가 만든 문제</h2>' +
+      '<div class="tools"><button class="main" data-new>＋ 문제 만들기</button><button class="ghost" data-import>파일 가져오기</button></div><br>' +
+      (m.length ? '<div class="cards">' + m.map(function (p) { return card(p, true); }).join('') + '</div>'
+        : '<div class="empty">아직 없습니다. [＋ 문제 만들기]에서 드론 사진을 올리고 정답 위치를 찍으면 됩니다.</div>') +
+      '<p class="foot">· 기본 문제의 그림은 예시 그림입니다(실제 드론 사진 아님).<br>· 내가 만든 문제와 점수는 <b>이 기기의 이 브라우저에만</b> 저장됩니다. 다른 기기에서 쓰려면 [파일로] 내보낸 뒤 그 기기에서 [파일 가져오기] 하세요.<br>· 사진에 사람 얼굴 · 차량 번호판이 보이면 가린 뒤 올려 주세요.</p>' +
+      '</div>';
+    app.onclick = function (e) {
+      var b = e.target.closest('[data-play],[data-edit],[data-export],[data-del],[data-new],[data-import]'); if (!b) return;
+      if (b.dataset.play) location.hash = '#/play/' + b.dataset.play;
+      else if (b.dataset.edit) location.hash = '#/edit/' + b.dataset.edit;
+      else if (b.hasAttribute('data-new')) location.hash = '#/edit/new';
+      else if (b.dataset.export) { var p = findProblem(b.dataset.export); download('드론판독-' + p.title + '.json', JSON.stringify({ kind: 'drone-find', v: 1, problems: [p] })); }
+      else if (b.dataset.del) {
+        var q = findProblem(b.dataset.del);
+        if (confirm('「' + q.title + '」 문제를 지울까요? 되살릴 수 없습니다.')) { save(KEY_MINE, mine().filter(function (x) { return x.id !== q.id; })); renderHome(); }
+      } else if (b.hasAttribute('data-import')) importFile();
+    };
+  }
+  function importFile() {
+    var inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
+    inp.onchange = function () {
+      var f = inp.files[0]; if (!f) return;
+      f.text().then(function (txt) {
+        var d = JSON.parse(txt);
+        if (!d || d.kind !== 'drone-find' || !Array.isArray(d.problems)) throw new Error('kind');
+        var list = mine();
+        d.problems.forEach(function (p) {
+          if (!p.img || !Array.isArray(p.targets)) return;
+          p.id = newId(); list.push(p);
+        });
+        if (save(KEY_MINE, list)) { toast(d.problems.length + '개 문제를 가져왔습니다.'); renderHome(); }
+      }).catch(function () { toast('이 앱에서 내보낸 문제 파일(.json)이 아닙니다.'); });
+    };
+    inp.click();
+  }
+
+  /* ---------- 훈련 ---------- */
+  function renderPlay(id) {
+    var p = findProblem(id);
+    if (!p) { location.hash = '#/'; return; }
+    var marks = [], cur = 'hazard', left = p.time, started = false, done = false, timerId = null, t0 = 0, used = 0;
+    app.innerHTML =
+      '<div class="bar"><button class="ghost" data-home>← 목록</button><h1>' + esc(p.title) + '</h1><div class="timer">' + fmtTime(left) + '</div></div>' +
+      '<div class="work"><div class="stage"></div><div class="side"><div class="scroll"></div><div class="act"></div></div></div>';
+    var stageEl = $('.stage'), sideScroll = $('.side .scroll'), act = $('.side .act'), timerEl = $('.timer');
+    var st = makeStage(stageEl, p.img, tap);
+
+    function cover() {
+      var c = document.createElement('div'); c.className = 'cover';
+      c.innerHTML = '<div class="brief"><h2>상황</h2><div>' + esc(p.situation) + '</div>' +
+        '<div class="goal">찾을 곳 ' + p.targets.length + '곳 · 제한시간 ' + p.time + '초</div>' +
+        '<div class="hint">① 오른쪽(아래)에서 종류를 고르고 ② 사진을 눌러 표시. 잘못 누른 표시는 다시 누르면 지워집니다. 엉뚱한 곳을 표시하면 감점입니다.</div>' +
+        '<button class="main">시작</button></div>';
+      $('.work').appendChild(c);
+      $('button', c).onclick = function () { c.remove(); start(); };
+    }
+    function start() {
+      started = true; t0 = Date.now();
+      timerId = setInterval(function () {
+        left = p.time - (Date.now() - t0) / 1000;
+        timerEl.textContent = fmtTime(left);
+        timerEl.classList.toggle('low', left <= 10);
+        if (left <= 0) { toast('시간이 끝났습니다.'); submit(); }
+      }, 250);
+    }
+    function tap(x, y, rect) {
+      if (!started || done) return;
+      var hitR = 22 / rect.width; // 손가락 기준 22px 안이면 '그 표시를 누른 것'
+      for (var i = marks.length - 1; i >= 0; i--) {
+        if (dist(x, y, marks[i].x, marks[i].y, st.aspect()) < hitR) { marks.splice(i, 1); drawMarks(); side(); return; }
+      }
+      marks.push({ x: x, y: y, type: cur }); drawMarks(); side();
+    }
+    function drawMarks(res) {
+      var h = '';
+      if (res) res.targets.forEach(function (t, i) {
+        h += '<div class="tg' + (t.st === 'no' ? ' miss' : '') + '" data-i="' + i + '" style="' + tgStyle(t.t) + '"><i>' + (i + 1) + '</i></div>';
+      });
+      marks.forEach(function (m, i) {
+        var c = res ? ' res-' + res.marks[i] : '';
+        h += '<div class="mk' + c + '" style="left:' + (m.x * 100) + '%;top:' + (m.y * 100) + '%;--c:' + TYPES[m.type].color + '"></div>';
+      });
+      st.layer.innerHTML = h;
+    }
+    function side() {
+      if (done) return;
+      var cnt = {}; marks.forEach(function (m) { cnt[m.type] = (cnt[m.type] || 0) + 1; });
+      sideScroll.innerHTML = '<div class="sit">' + esc(p.situation) + '</div>' +
+        '<div class="types">' + TYPE_KEYS.map(function (k) {
+          return '<button data-type="' + k + '" class="' + (k === cur ? 'on' : '') + '"><i class="dot" style="background:' + TYPES[k].color + '"></i>' + TYPES[k].name + '<b>' + (cnt[k] || 0) + '</b></button>';
+        }).join('') + '</div>' +
+        '<div class="hint">표시 <b>' + marks.length + '</b>개 · 찾을 곳 <b>' + p.targets.length + '</b>곳<br>표시를 다시 누르면 지워집니다. ＋ 단추로 확대할 수 있습니다.</div>';
+      act.innerHTML = '<button class="main" data-submit>제출</button>';
+    }
+    function submit() {
+      if (done) return;
+      done = true; clearInterval(timerId);
+      used = Math.min(p.time, (Date.now() - t0) / 1000);
+      var res = grade(p, marks, st.aspect());
+      drawMarks(res);
+      var best = load(KEY_BEST, {});
+      var prev = best[p.id];
+      if (!prev || res.score > prev.score) { best[p.id] = { score: res.score, found: res.found }; save(KEY_BEST, best); }
+      var stName = { ok: '찾음', half: '위치만 맞음', no: '놓침' };
+      sideScroll.innerHTML =
+        '<div class="score"><div class="big">' + res.score + '<small>점</small></div>' +
+        '<div class="tally"><span>찾음 ' + res.found + '/' + p.targets.length + '</span><span>오표시 ' + res.wrong + '</span><span>걸린 시간 ' + fmtTime(used) + '</span></div>' +
+        (prev && res.score > prev.score ? '<div class="best" style="color:var(--ok)">최고 점수 갱신!</div>' : '') + '</div>' +
+        '<div class="items">' + res.targets.map(function (r, i) {
+          var t = r.t;
+          return '<div class="item" data-i="' + i + '" style="border-color:' + TYPES[t.type].color + '"><div class="h">' + (i + 1) + '. ' + esc(t.label) +
+            '<span class="st ' + r.st + '">' + stName[r.st] + '</span></div><p>[' + TYPES[t.type].name + '] ' + esc(t.why || '') + '</p></div>';
+        }).join('') + '</div>' +
+        '<div class="hint">목록을 누르면 사진에서 그 위치가 깜빡입니다. ✓ 맞음 · △ 위치는 맞고 종류가 다름 · ✕ 정답 아님</div>';
+      var list = allProblems(), idx = list.findIndex(function (x) { return x.id === p.id; }), next = list[idx + 1];
+      act.innerHTML = '<button data-retry>다시 풀기</button>' + (next ? '<button class="main" data-next="' + esc(next.id) + '">다음 문제</button>' : '<button class="main" data-home>목록으로</button>');
+    }
+    app.onclick = function (e) {
+      var b = e.target.closest('[data-type],[data-submit],[data-retry],[data-next],[data-home],.item'); if (!b) return;
+      if (b.dataset.type) { cur = b.dataset.type; side(); }
+      else if (b.hasAttribute('data-submit')) {
+        if (marks.length === 0 && !confirm('아직 표시한 곳이 없습니다. 그래도 제출할까요?')) return;
+        submit();
+      }
+      else if (b.hasAttribute('data-retry')) renderPlay(id);
+      else if (b.dataset.next) location.hash = '#/play/' + b.dataset.next;
+      else if (b.hasAttribute('data-home')) location.hash = '#/';
+      else if (b.classList.contains('item')) {
+        var tg = st.layer.querySelector('.tg[data-i="' + b.dataset.i + '"]');
+        if (tg) { tg.classList.remove('flash'); void tg.offsetWidth; tg.classList.add('flash'); tg.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' }); }
+      }
+    };
+    side(); cover();
+    setView(function () { clearInterval(timerId); st.destroy(); });
+  }
+
+  // 채점: 정답마다 반지름 안의 표시 하나를 짝지음(같은 종류 우선, 가까운 것 우선).
+  // 찾음 2점 · 위치만 맞음 1점 · 정답 아닌 표시 -1점 → 100점 만점으로 환산(0점 아래로는 안 내려감).
+  function grade(p, marks, aspect) {
+    var used = marks.map(function () { return null; });
+    var out = p.targets.map(function (t) { return { t: t, st: 'no' }; });
+    function okType(t, type) { return type === t.type || (t.ok || []).indexOf(type) >= 0; }
+    [true, false].forEach(function (needType) {
+      p.targets.forEach(function (t, ti) {
+        if (out[ti].st !== 'no') return;
+        var bi = -1, bd = 1e9;
+        marks.forEach(function (m, mi) {
+          if (used[mi] !== null) return;
+          if (needType && !okType(t, m.type)) return;
+          var d = dist(m.x, m.y, t.x, t.y, aspect);
+          if (d <= t.r && d < bd) { bd = d; bi = mi; }
+        });
+        if (bi >= 0) { used[bi] = needType ? 'ok' : 'half'; out[ti].st = used[bi]; }
+      });
+    });
+    var pts = 0, found = 0, wrong = 0;
+    out.forEach(function (r) { if (r.st === 'ok') { pts += 2; found++; } else if (r.st === 'half') { pts += 1; found++; } });
+    used.forEach(function (u) { if (u === null) { pts -= 1; wrong++; } });
+    return {
+      targets: out, marks: used.map(function (u) { return u || 'no'; }),
+      found: found, wrong: wrong, score: Math.max(0, Math.round(pts / (2 * p.targets.length) * 100))
+    };
+  }
+
+  /* ---------- 문제 만들기(교관) ---------- */
+  function renderEdit(id) {
+    var src = id !== 'new' && findProblem(id);
+    if (id !== 'new' && (!src || !isMine(id))) { toast('기본 문제는 고칠 수 없습니다. 내가 만든 문제만 고칠 수 있습니다.'); location.hash = '#/'; return; }
+    var p = src ? JSON.parse(JSON.stringify(src)) : { id: newId(), title: '', situation: '', time: 90, img: '', targets: [] };
+    var cur = 'hazard', sel = -1, st = null, dirty = false;
+    app.innerHTML =
+      '<div class="bar"><button class="ghost" data-home>← 목록</button><h1>' + (src ? '문제 고치기' : '문제 만들기') + '</h1>' +
+      '<button data-test>풀어 보기</button><button class="main" data-save>저장</button></div>' +
+      '<div class="work"><div class="stage"></div><div class="side"><div class="scroll"></div></div></div>';
+    var stageEl = $('.stage'), sideScroll = $('.side .scroll');
+
+    function pickPhoto() {
+      var inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+      inp.onchange = function () {
+        var f = inp.files[0]; if (!f) return;
+        shrink(f).then(function (url) { p.img = url; dirty = true; mountStage(); if (!p.title) { p.title = f.name.replace(/\.[^.]+$/, ''); } side(); })
+          .catch(function () { toast('사진을 열지 못했습니다. jpg · png 사진을 골라 주세요.'); });
+      };
+      inp.click();
+    }
+    function mountStage() {
+      if (st) st.destroy();
+      if (!p.img) {
+        stageEl.innerHTML = '<div class="pick"><div>드론으로 찍은 현장 사진을 고르세요.<br>사람 얼굴 · 차량 번호판은 가린 사진을 써 주세요.<br><button class="main" data-photo>사진 고르기</button></div></div>';
+        st = null; return;
+      }
+      st = makeStage(stageEl, p.img, tap, draw);
+    }
+    function tap(x, y) {
+      // 이미 있는 정답 원 안을 누르면 그 정답을 고름, 아니면 새 정답을 추가
+      for (var i = p.targets.length - 1; i >= 0; i--) {
+        var t = p.targets[i];
+        if (dist(x, y, t.x, t.y, st.aspect()) < t.r) { sel = i; draw(); side(); return; }
+      }
+      p.targets.push({ x: +x.toFixed(4), y: +y.toFixed(4), r: 0.045, type: cur, label: '', why: '' });
+      sel = p.targets.length - 1; dirty = true; draw(); side();
+      var inp = sideScroll.querySelector('.titem.sel input[data-k="label"]'); if (inp) { inp.focus(); inp.scrollIntoView({ block: 'nearest' }); }
+    }
+    function draw() {
+      if (!st) return;
+      st.layer.innerHTML = p.targets.map(function (t, i) {
+        return '<div class="tg' + (i === sel ? ' sel' : '') + '" style="' + tgStyle(t) + '"><i>' + (i + 1) + '</i></div>';
+      }).join('');
+    }
+    function side() {
+      sideScroll.innerHTML =
+        '<div class="field"><label>문제 이름</label><input data-f="title" value="' + esc(p.title) + '" placeholder="예: 물류창고 화재"></div>' +
+        '<div class="field"><label>상황 설명(브리핑)</label><textarea data-f="situation" placeholder="예: 드론이 상공 60m 에서 비추고 있다. 선착대 도착 전 알아야 할 것을 찾아라.">' + esc(p.situation) + '</textarea></div>' +
+        '<div class="field"><label>제한시간</label><select data-f="time">' + [30, 60, 90, 120, 180, 300].map(function (s) { return '<option value="' + s + '"' + (s === +p.time ? ' selected' : '') + '>' + s + '초</option>'; }).join('') + '</select></div>' +
+        (p.img ? '<button class="ghost" data-photo>사진 바꾸기</button>' : '') +
+        '<div class="hint">사진을 누르면 아래 고른 종류로 정답이 생깁니다. 정답 원을 누르면 그 정답을 고칩니다.</div>' +
+        '<div class="types">' + TYPE_KEYS.map(function (k) {
+          return '<button data-type="' + k + '" class="' + (k === cur ? 'on' : '') + '"><i class="dot" style="background:' + TYPES[k].color + '"></i>' + TYPES[k].name + '</button>';
+        }).join('') + '</div>' +
+        '<div class="tlist">' + p.targets.map(function (t, i) {
+          return '<div class="titem' + (i === sel ? ' sel' : '') + '" data-i="' + i + '" style="border-color:' + TYPES[t.type].color + '">' +
+            '<div class="h"><b>' + (i + 1) + '</b><select data-k="type">' + TYPE_KEYS.map(function (k) { return '<option value="' + k + '"' + (k === t.type ? ' selected' : '') + '>' + TYPES[k].name + '</option>'; }).join('') + '</select>' +
+            '<button class="danger" data-delt="' + i + '">지우기</button></div>' +
+            '<input data-k="label" value="' + esc(t.label) + '" placeholder="이름 (예: LPG 용기)">' +
+            '<textarea data-k="why" placeholder="해설 (왜 중요한지, 어떻게 조치하는지)">' + esc(t.why) + '</textarea>' +
+            '<label class="hint">정답으로 인정하는 범위(원 크기)<input type="range" data-k="r" min="0.02" max="0.12" step="0.005" value="' + t.r + '"></label></div>';
+        }).join('') + '</div>';
+    }
+    sideScroll.addEventListener('input', function (e) {
+      var el = e.target; dirty = true;
+      if (el.dataset.f) { p[el.dataset.f] = el.dataset.f === 'time' ? +el.value : el.value; return; }
+      var box = el.closest('.titem'); if (!box) return;
+      var t = p.targets[+box.dataset.i], k = el.dataset.k;
+      if (k === 'r') { t.r = +el.value; sel = +box.dataset.i; draw(); }
+      else if (k === 'type') { t.type = el.value; box.style.borderColor = TYPES[t.type].color; draw(); }
+      else t[k] = el.value;
+    });
+    sideScroll.addEventListener('focusin', function (e) {
+      var box = e.target.closest('.titem'); if (!box || +box.dataset.i === sel) return;
+      sel = +box.dataset.i; draw();
+      sideScroll.querySelectorAll('.titem').forEach(function (b) { b.classList.toggle('sel', +b.dataset.i === sel); });
+    });
+    function check() {
+      if (!p.img) return '사진을 먼저 골라 주세요.';
+      if (!p.title.trim()) return '문제 이름을 적어 주세요.';
+      if (!p.targets.length) return '사진을 눌러 정답을 하나 이상 찍어 주세요.';
+      var bad = p.targets.findIndex(function (t) { return !t.label.trim(); });
+      if (bad >= 0) return (bad + 1) + '번 정답의 이름을 적어 주세요.';
+      return '';
+    }
+    function store() {
+      var msg = check(); if (msg) { toast(msg); return false; }
+      p.credit = p.credit || '';
+      var list = mine(), i = list.findIndex(function (x) { return x.id === p.id; });
+      if (i >= 0) list[i] = p; else list.push(p);
+      if (!save(KEY_MINE, list)) return false;
+      dirty = false; return true;
+    }
+    app.onclick = function (e) {
+      var b = e.target.closest('[data-type],[data-photo],[data-delt],[data-save],[data-test],[data-home]'); if (!b) return;
+      if (b.dataset.type) { cur = b.dataset.type; sideScroll.querySelectorAll('.types button').forEach(function (x) { x.classList.toggle('on', x.dataset.type === cur); }); }
+      else if (b.hasAttribute('data-photo')) pickPhoto();
+      else if (b.dataset.delt) { p.targets.splice(+b.dataset.delt, 1); sel = -1; dirty = true; draw(); side(); }
+      else if (b.hasAttribute('data-save')) { if (store()) { toast('이 기기에 저장했습니다.'); history.replaceState(null, '', '#/edit/' + p.id); } }
+      else if (b.hasAttribute('data-test')) { if (store()) location.hash = '#/play/' + p.id; }
+      else if (b.hasAttribute('data-home')) { if (!dirty || confirm('저장하지 않은 내용이 있습니다. 그래도 목록으로 갈까요?')) { dirty = false; location.hash = '#/'; } }
+    };
+    function beforeUnload(e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } }
+    window.addEventListener('beforeunload', beforeUnload);
+    mountStage(); side();
+    setView(function () { if (st) st.destroy(); window.removeEventListener('beforeunload', beforeUnload); });
+  }
+  // 사진을 긴 변 1600px · JPEG 로 줄임(이 기기 저장 공간을 아끼려고)
+  function shrink(file) {
+    return new Promise(function (ok, no) {
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onload = function () {
+        var s = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight));
+        var c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', 0.8));
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); no(); };
+      im.src = url;
+    });
+  }
+
+  /* ---------- 길 찾기 ---------- */
+  function route() {
+    app.onclick = null;
+    var h = location.hash.replace(/^#\/?/, '').split('/');
+    if (h[0] === 'play' && h[1]) renderPlay(decodeURIComponent(h[1]));
+    else if (h[0] === 'edit' && h[1]) renderEdit(decodeURIComponent(h[1]));
+    else renderHome();
+  }
+  window.addEventListener('hashchange', route);
+  fetch('problems.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })
+    .then(function (d) { official = d.problems || []; })
+    .catch(function () { official = []; toast('기본 문제를 불러오지 못했습니다.'); })
+    .then(route);
+})();
