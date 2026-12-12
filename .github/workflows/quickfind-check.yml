@@ -63,6 +63,7 @@ jobs:
           Start-Process $exe -ArgumentList '--portable', '--demo', 'zzqq없는파일'
           Start-Sleep 12; Shot '5-search-empty-result'
           Get-ChildItem "$env:LOCALAPPDATA\QuickFind"
+          "--- error.log ---"; Get-Content "$env:LOCALAPPDATA\QuickFind\error.log" -ErrorAction SilentlyContinue
           Get-Process QuickFind -ErrorAction SilentlyContinue | Stop-Process
       - name: Print screenshots (base64 jpg)
         if: always()

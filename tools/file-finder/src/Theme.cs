@@ -22,6 +22,36 @@ namespace QuickFind
         public static readonly Color MarkTop = Hex("1A3668");
         public static readonly Color MarkBottom = Hex("050C1F");
 
+        static Bitmap logo;
+        /// <summary>지휘역량강화센터 패치 (exe 안에 넣어 둔 logo.png)</summary>
+        public static Bitmap Logo
+        {
+            get
+            {
+                if (logo == null)
+                {
+                    try
+                    {
+                        using (var st = typeof(Theme).Assembly.GetManifestResourceStream("logo.png"))
+                            if (st != null) logo = new Bitmap(st);
+                    }
+                    catch { }
+                }
+                return logo;
+            }
+        }
+
+        /// <summary>로고를 원 안에 그린다(없으면 예전 상징)</summary>
+        public static void DrawLogo(Graphics g, RectangleF r)
+        {
+            var lg = Logo;
+            if (lg == null) { DrawMark(g, r, true); return; }
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+            g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+            g.DrawImage(lg, r);
+        }
+
         public static Color Hex(string h)
         {
             return Color.FromArgb(Convert.ToInt32(h.Substring(0, 2), 16), Convert.ToInt32(h.Substring(2, 2), 16), Convert.ToInt32(h.Substring(4, 2), 16));

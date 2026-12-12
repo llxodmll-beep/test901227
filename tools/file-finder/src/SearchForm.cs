@@ -58,7 +58,7 @@ namespace QuickFind
             KeyPreview = true;
             ShowInTaskbar = true;
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
-            using (var g = CreateGraphics()) k = g.DpiX / 96f;
+            using (var g = Graphics.FromHwnd(IntPtr.Zero)) k = g.DpiX / 96f;   // 창을 만들기 전에 화면 배율만 읽음
             Size = new Size(S(app.Cfg.GetInt("w2", 900)), S(app.Cfg.GetInt("h2", 580)));
             MinimumSize = new Size(S(600), S(380));
 
@@ -158,8 +158,10 @@ namespace QuickFind
         {
             base.OnHandleCreated(e);
             Theme.DarkFrame(Handle);
+            if (box == null) return;
             Native.SendMessage(box.Handle, 0x1501 /*EM_SETCUEBANNER*/, (IntPtr)1, "파일 이름을 입력하세요 · 초성도 됩니다 (ㄷㄹ 계획)");
             search.Hint = FloatButton.HotkeyText;
+            search.Invalidate();
         }
 
         // ── 머리 · 아래 띠 그리기 ─────────────────────────
@@ -167,9 +169,9 @@ namespace QuickFind
         {
             var g = e.Graphics;
             g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
-            int m = S(30);
-            var mr = new RectangleF(S(18), (header.Height - m) / 2f + S(2), m, m);
-            Theme.DrawMark(g, mr, false);
+            int m = S(38);
+            var mr = new RectangleF(S(16), (header.Height - m) / 2f + S(2), m, m);
+            Theme.DrawLogo(g, mr);
             int x = (int)mr.Right + S(10);
             var bs = TextRenderer.MeasureText(g, "TAE FIND", fBrand, Size.Empty, TextFormatFlags.NoPadding);
             int by = (header.Height - bs.Height) / 2 + S(2);

@@ -135,19 +135,10 @@ namespace QuickFind
                         using (var gl = new SolidBrush(Color.FromArgb(28, Theme.Cyan)))
                             g.FillEllipse(gl, body.X - grow, body.Y - grow, body.Width + grow * 2, body.Height + grow * 2);
                     }
-                // 상징 (원) — 돋보기 부분을 조금 키워 가운데로
-                var inner = new RectangleF(body.X - body.Width * 0.06f, body.Y - body.Height * 0.06f, body.Width * 1.12f, body.Height * 1.12f);
-                using (var clip = new GraphicsPath())
-                {
-                    clip.AddEllipse(body);
-                    using (var b = new LinearGradientBrush(new PointF(body.Left, body.Top), new PointF(body.Left + body.Width * 0.6f, body.Bottom), Theme.MarkTop, Theme.MarkBottom))
-                        g.FillEllipse(b, body);
-                    var old = g.Clip; g.SetClip(clip);
-                    DrawGlyph(g, inner);
-                    g.Clip = old;
-                }
+                // 지휘역량강화센터 로고
+                Theme.DrawLogo(g, body);
                 // 테두리
-                using (var rim = new Pen(Color.FromArgb(hot ? 200 : 90, Theme.Cyan), Math.Max(1f, d * (hot ? 0.03f : 0.02f))))
+                using (var rim = new Pen(hot ? Color.FromArgb(220, Theme.Cyan) : Color.FromArgb(120, 255, 255, 255), Math.Max(1f, d * (hot ? 0.03f : 0.015f))))
                     g.DrawEllipse(rim, body);
                 // 목록 만드는 중: 주황 고리가 돈다
                 if (busy)

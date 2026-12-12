@@ -5,7 +5,7 @@ set -e
 cd "$(dirname "$0")"
 OUT=../../install/QuickFind.exe
 mcs -nologo -target:winexe -platform:anycpu -optimize+ -sdk:4.5 \
-  -win32icon:src/app.ico -win32manifest:src/app.manifest \
+  -win32icon:src/app.ico -resource:src/logo.png,logo.png -win32manifest:src/app.manifest \
   -r:System.Windows.Forms.dll -r:System.Drawing.dll -r:System.Core.dll \
   -out:"$OUT" src/*.cs
 ls -l "$OUT"
