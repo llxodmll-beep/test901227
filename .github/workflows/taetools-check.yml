@@ -79,6 +79,12 @@ jobs:
           ./tools/tae-tools/clicktest.ps1 -Exe (Resolve-Path install\TaeTools.exe).Path -Rounds 3 -ShotDir shots
           "--- error.log ---"
           Get-Content "$env:LOCALAPPDATA\TaeTools\error.log" -ErrorAction SilentlyContinue
+      - name: Find list click test (auto refresh while clicking)
+        shell: pwsh
+        run: |
+          ./tools/tae-tools/findtest.ps1 -Exe (Resolve-Path install\TaeTools.exe).Path -Rounds 5 -ShotDir shots
+          "--- error.log ---"
+          Get-Content "$env:LOCALAPPDATA\TaeTools\error.log" -ErrorAction SilentlyContinue
       - name: Print screenshots (base64 jpg)
         if: always()
         shell: pwsh

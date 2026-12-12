@@ -11,7 +11,7 @@ namespace TaeTools
     class Host : ApplicationContext
     {
         public const string Title = "TAE 업무 도구";
-        public const string Version = "2.6";
+        public const string Version = "2.7";
         public static readonly string DataDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TaeTools");
         const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
 
@@ -30,6 +30,11 @@ namespace TaeTools
             TP.App.HostAnchor = () => Dock.MainBounds;
             TP.App.HostChanged = () => { if (Dock != null) Dock.Render(); };
             Dock = new Dock(this);
+            if (Environment.GetEnvironmentVariable("TAETOOLS_TRACE") == "1")
+            {
+                QF.SearchForm.Trace = Dock.Trace;
+                if (Environment.GetEnvironmentVariable("TAETOOLS_TRACE_NOOPEN") == "1") QF.SearchForm.OpenHook = p => Dock.Trace("fileopen " + p);
+            }
             Find = new QF.App(query);
             Plan = new TP.App(demo);
             Find.Changed += () => Dock.Render();

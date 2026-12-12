@@ -1,6 +1,7 @@
 // 검색창: 글자를 넣는 즉시 결과가 뜨고, 두 번 누르면 열림
 using System;
 using System.Linq;
+using System.Text;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Diagnostics;
@@ -110,13 +111,25 @@ namespace QuickFind
             list.DrawColumnHeader += OnDrawHeader;
             list.DrawItem += (s2, e2) => { };
             list.DrawSubItem += OnDrawSub;
-            list.DoubleClick += (s2, e2) => OpenSelected(false);
+            // 두 번 누르면 「누른 그 줄」을 연다(선택이 바뀌었거나 비어 있어도 맨 위 결과로 새지 않게)
+            list.MouseDoubleClick += (s2, e2) =>
+            {
+                if (e2.Button != MouseButtons.Left) return;
+                var hi = list.HitTest(e2.Location);
+                if (hi.Item == null) return;
+                if (!list.SelectedIndices.Contains(hi.Item.Index)) { list.SelectedIndices.Clear(); list.SelectedIndices.Add(hi.Item.Index); }
+                OpenSelected(false, true);
+            };
+            list.MouseDown += (s2, e2) => Touch();
+            list.MouseWheel += (s2, e2) => Touch();
+            list.KeyDown += (s2, e2) => Touch();
             list.KeyDown += OnListKey;
             list.ItemDrag += OnDrag;
             list.Resize += (s2, e2) => { FitColumns(); PlaceEmpty(); };
             list.ColumnWidthChanged += (s2, e2) => { if (!fitting) FitColumns(); };
             list.MouseMove += (s2, e2) =>
             {
+                Touch();
                 var hi = list.HitTest(e2.Location);
                 int idx = hi.Item != null ? hi.Item.Index : -1;
                 if (idx != hoverIdx) { int old = hoverIdx; hoverIdx = idx; InvalidateRow(old); InvalidateRow(idx); }
@@ -158,7 +171,14 @@ namespace QuickFind
             Controls.Add(status);
 
             debounce.Interval = 120;
-            debounce.Tick += (s2, e2) => { debounce.Stop(); RunSearch(); };
+            debounce.Tick += (s2, e2) =>
+            {
+                debounce.Stop();
+                // 같은 검색어의 자동 새로 고침은 목록을 만지는 동안(마우스를 올리거나 누른 뒤 3초) 미룬다
+                bool auto = box.Text == shownQuery && cat == shownCat;
+                if (auto && Busy()) { debounce.Start(); return; }
+                RunSearch();
+            };
             box.TextChanged += (s2, e2) => { debounce.Stop(); debounce.Start(); };
             box.KeyDown += OnBoxKey;
             app.Changed += OnIndexChanged;
@@ -459,6 +479,41 @@ namespace QuickFind
         }
 
         // ── 찾기 ─────────────────────────────────────────
+        DateTime lastTouch = DateTime.MinValue;
+        int shownCat = -1;
+        void Touch() { lastTouch = DateTime.Now; }
+        /// <summary>시험용(TAE 업무 도구의 기록 모드에서만 채워짐)</summary>
+        public static Action<string> Trace, OpenHook;
+        void TraceList(bool keep)
+        {
+            if (Trace == null) return;
+            var sb = new StringBuilder("search n=" + results.Length + " keep=" + keep + " sel=" + string.Join("|", SelectedPaths()));
+            try
+            {
+                // 화면에 다 보이는 줄만 r0~r5 로(보던 자리를 지키느라 목록이 내려가 있을 수 있음)
+                int k = 0;
+                int start = list.TopItem != null ? list.TopItem.Index : 0;
+                for (int r = start; r < results.Length && k < 6; r++)
+                {
+                    var rc = list.GetItemRect(r);
+                    if (rc.Top < 0 || rc.Bottom > list.ClientSize.Height) continue;
+                    var pt = list.PointToScreen(new Point(rc.X + rc.Width / 2, rc.Y + rc.Height / 2));
+                    sb.Append(" r" + k + "=" + pt.X + "," + pt.Y + "," + PathAt(r)); k++;
+                }
+            }
+            catch { }
+            Trace(sb.ToString());
+        }
+        bool Busy()
+        {
+            if (!Visible || !list.IsHandleCreated) return false;
+            if ((DateTime.Now - lastTouch).TotalSeconds < 3) return true;
+            if (Control.MouseButtons != MouseButtons.None && list.ClientRectangle.Contains(list.PointToClient(Control.MousePosition))) return true;
+            return list.ClientRectangle.Contains(list.PointToClient(Control.MousePosition));
+        }
+
+        string PathAt(int row) { if (resIndex == null || row < 0 || row >= results.Length) return null; lock (resIndex.Sync) return resIndex.FullPath(results[row]); }
+
         void RunSearch()
         {
             string q = box.Text;
@@ -472,12 +527,37 @@ namespace QuickFind
             }).ContinueWith(task =>
             {
                 if (my != seq || task.IsFaulted) return;
+                // 같은 검색어를 새로 고칠 때는 고른 줄 · 보던 자리를 그대로 둔다(맨 위로 튀지 않게)
+                bool keep = q == shownQuery && c == shownCat && results.Length > 0;
+                List<string> keepSel = keep ? SelectedPaths() : null;
+                string keepTop = null, keepFocus = null;
+                if (keep)
+                {
+                    try { if (list.TopItem != null) keepTop = PathAt(list.TopItem.Index); } catch { }
+                    try { if (list.FocusedItem != null) keepFocus = PathAt(list.FocusedItem.Index); } catch { }
+                }
                 results = (int[])task.Result[0]; total = (int)task.Result[1]; resIndex = x;
-                shownVersion = ver; shownQuery = q;
+                shownVersion = ver; shownQuery = q; shownCat = c;
                 hiTerms = q.Split(new[] { ' ', '\t', '　' }, StringSplitOptions.RemoveEmptyEntries);
                 list.VirtualListSize = results.Length;
                 list.SelectedIndices.Clear();
-                if (results.Length > 0) { list.SelectedIndices.Add(0); list.EnsureVisible(0); }
+                if (keep)
+                {
+                    var want = new HashSet<string>(keepSel, StringComparer.OrdinalIgnoreCase);
+                    int top = -1, foc = -1;
+                    lock (x.Sync)
+                        for (int r = 0; r < results.Length; r++)
+                        {
+                            string p = x.FullPath(results[r]);
+                            if (want.Contains(p)) list.SelectedIndices.Add(r);
+                            if (top < 0 && keepTop != null && string.Equals(p, keepTop, StringComparison.OrdinalIgnoreCase)) top = r;
+                            if (foc < 0 && keepFocus != null && string.Equals(p, keepFocus, StringComparison.OrdinalIgnoreCase)) foc = r;
+                        }
+                    try { if (foc >= 0) list.FocusedItem = list.Items[foc]; } catch { }
+                    try { if (top >= 0) list.TopItem = list.Items[top]; } catch { }
+                }
+                else if (results.Length > 0) { list.SelectedIndices.Add(0); list.EnsureVisible(0); }
+                TraceList(keep);
                 list.Invalidate();
                 UpdateStatus();
             }, TaskScheduler.FromCurrentSynchronizationContext());
@@ -580,10 +660,12 @@ namespace QuickFind
             return paths;
         }
 
-        void OpenSelected(bool folder)
+        void OpenSelected(bool folder) { OpenSelected(folder, false); }
+        void OpenSelected(bool folder, bool byMouse)
         {
             var paths = SelectedPaths();
-            if (paths.Count == 0 && results.Length > 0 && resIndex != null) lock (resIndex.Sync) paths.Add(resIndex.FullPath(results[0]));
+            // 아무것도 안 골랐을 때 맨 위 결과를 여는 것은 검색칸에서 Enter 를 눌렀을 때만
+            if (paths.Count == 0 && !byMouse && results.Length > 0 && resIndex != null) lock (resIndex.Sync) paths.Add(resIndex.FullPath(results[0]));
             if (paths.Count > 5 && MessageBox.Show(paths.Count + "개를 한꺼번에 열까요?", App.Title, MessageBoxButtons.YesNo) != DialogResult.Yes) return;
             foreach (var p in paths)
             {
@@ -592,6 +674,7 @@ namespace QuickFind
                     if (File.Exists(p) || Directory.Exists(p)) Usage.Hit(new[] { p });
                     if (folder) Process.Start("explorer.exe", "/select,\"" + p + "\"");
                     else if (!File.Exists(p) && !Directory.Exists(p)) MessageBox.Show("파일이 없습니다. 옮겨졌거나 지워졌을 수 있습니다.\n\n" + p, App.Title);
+                    else if (OpenHook != null) OpenHook(p);
                     else Process.Start(new ProcessStartInfo(p) { UseShellExecute = true });
                 }
                 catch (Exception ex) { MessageBox.Show("열지 못했습니다.\n" + p + "\n\n" + ex.Message, App.Title); }
