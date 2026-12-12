@@ -87,7 +87,7 @@ namespace TaePlan
         {
             if (!IsHandleCreated || IsDisposed) return;
             int n = app.TodayLeft;
-            using (var bmp = Draw(px, hover || pressed, app.Store.Busy, DateTime.Today, n, app.Connected && app.Store.LastError == null))
+            using (var bmp = Draw(px, hover || pressed, app.Store.Busy, DateTime.Today, n, app.Store.LastError == null))
                 Native.SetLayeredBitmap(Handle, bmp, Left, Top);
             UpdateTip(n);
         }
@@ -169,7 +169,7 @@ namespace TaePlan
         void UpdateTip(int n)
         {
             string s = "TAE PLAN · 업무 달력\n";
-            if (!app.Connected) s += "구글 캘린더 연결이 필요합니다\n";
+            if (!app.Connected) s += "이 PC 에만 저장 중 · 오늘 남은 일정 " + n + "건\n";
             else if (app.Store.LastError != null) s += "연결 안 됨 — 마지막으로 받은 일정을 보여 줍니다\n";
             else s += "오늘 남은 일정 " + n + "건\n";
             s += "누르기: 달력 · 끌기: 옮기기 · 오른쪽 단추: 메뉴";

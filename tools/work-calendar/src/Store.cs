@@ -42,6 +42,80 @@ namespace TaePlan
         }
     }
 
+    /// <summary>구글에 연결하기 전: 이 PC 에만 저장하는 달력(설치하자마자 바로 쓰기). 연결하면 구글로 올린다.</summary>
+    class LocalBackend : IBackend
+    {
+        readonly string file;
+        List<Ev> evs = new List<Ev>();
+        public bool Ready { get { return true; } }
+        public LocalBackend(string file)
+        {
+            this.file = file;
+            try
+            {
+                if (File.Exists(file))
+                {
+                    var arr = Gas.Parse(File.ReadAllText(file, Encoding.UTF8)) as object[];
+                    if (arr != null) evs = arr.Select(x => Ev.From((Dictionary<string, object>)x)).ToList();
+                }
+            }
+            catch { evs = new List<Ev>(); }
+        }
+        public int Count { get { lock (evs) return evs.Count; } }
+        public List<Ev> All() { lock (evs) return evs.Select(e => e.Clone()).ToList(); }
+        void Write()
+        {
+            try
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(file));
+                var arr = evs.Select(x => { var d = x.ToDict(); d["id"] = x.Id; d["orig"] = x.Orig; d["series"] = x.Series; d["calName"] = "이 PC"; d["edit"] = true; return d; }).ToArray();
+                File.WriteAllText(file, Gas.Serialize(arr), Encoding.UTF8);
+            }
+            catch { }
+        }
+        public void Clear() { lock (evs) { evs.Clear(); Write(); } }
+        public List<Ev> List(DateTime from, DateTime to)
+        {
+            lock (evs) return evs.Where(e => e.Start < to && e.End > from).Select(e => e.Clone()).ToList();
+        }
+        public Ev Save(Ev e, string repeat)
+        {
+            lock (evs)
+            {
+                var c = e.Clone();
+                c.Cal = "local"; c.CalName = "이 PC"; c.Editable = true;
+                if (c.Id == null)
+                {
+                    c.Id = "L" + DateTime.Now.Ticks;
+                    if (repeat == "weekly" || repeat == "monthly")
+                    {
+                        // 반복: 주간 1년 · 월간 2년치를 미리 만들어 둔다(구글로 올릴 때는 한 건씩)
+                        int n = repeat == "weekly" ? 52 : 24;
+                        for (int i = 0; i < n; i++)
+                        {
+                            var x = c.Clone(); x.Series = true;
+                            x.Start = repeat == "weekly" ? c.Start.AddDays(7 * i) : c.Start.AddMonths(i);
+                            x.End = x.Start + (c.End - c.Start);
+                            x.Orig = Ev.ToMs(x.Start);
+                            evs.Add(x);
+                        }
+                        Write();
+                        return c;
+                    }
+                    c.Orig = Ev.ToMs(c.Start);
+                }
+                else evs.RemoveAll(x => x.Key == c.Key);
+                evs.Add(c);
+                Write();
+                return c.Clone();
+            }
+        }
+        public void Remove(Ev e, bool whole)
+        {
+            lock (evs) { evs.RemoveAll(x => whole ? x.Id == e.Id : x.Key == e.Key); Write(); }
+        }
+    }
+
     /// <summary>시험 · 화면 확인용 가짜 캘린더(인터넷 안 씀)</summary>
     class DemoBackend : IBackend
     {
@@ -56,6 +130,8 @@ namespace TaePlan
             Add("XVR 퍼실리테이터 교육", mon.AddDays(2).AddHours(9), mon.AddDays(2).AddHours(12), false, "7", "지휘훈련실");
             Add("2027 운영계획(안) 학교장 보고", mon.AddDays(3), mon.AddDays(4), true, "11", "");
             Add("주간 업무회의", mon.AddHours(9), mon.AddHours(10), false, "9", "");
+            Add("드론 교육 결과보고서 검토", today.AddHours(10), today.AddHours(11), false, "11", "");
+            Add("XVR 운영교관 회의", today.AddHours(15), today.AddHours(16), false, "9", "지휘훈련실");
             Add("✓ 장비 구매 품의", mon.AddDays(-2), mon.AddDays(-1), true, "11", "");
             Add("실기교육장 후보지 답사", mon.AddDays(8).AddHours(13), mon.AddDays(8).AddHours(17), false, "6", "");
             Add("심폐소생술 강의", mon.AddDays(10).AddHours(10), mon.AddDays(10).AddHours(12), false, "7", "");

@@ -9,11 +9,13 @@ using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 
+#if !TAETOOLS
 [assembly: AssemblyTitle("TAE PLAN · 업무 달력")]
 [assembly: AssemblyProduct("업무 달력")]
 [assembly: AssemblyDescription("구글 캘린더와 이어지는 업무 달력(휴대폰 · 네이버 캘린더와 같은 일정)")]
 [assembly: AssemblyVersion("1.0.0.0")]
 [assembly: AssemblyFileVersion("1.0.0.0")]
+#endif
 
 namespace TaePlan
 {
@@ -187,7 +189,7 @@ namespace TaePlan
         }
 
         // ── 시험(화면 없음) ──────────────────────────────
-        static int SelfTest(string outFile)
+        internal static int SelfTest(string outFile)
         {
             var sb = new StringBuilder();
             int fails = 0;

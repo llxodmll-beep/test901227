@@ -25,6 +25,8 @@ namespace TaePlan
         readonly float k;
         Font fNum, fChip, fHead, fSmall;
         Hit downHit; Point downPt; bool dragging; DateTime? dropDay;
+        DateTime? hoverDay;
+        protected override void OnMouseLeave(EventArgs e) { if (hoverDay != null) { hoverDay = null; Invalidate(); } base.OnMouseLeave(e); }
 
         public static readonly Color Sun = Theme.Hex("FF6B6B");
         public static readonly Color Sat = Theme.Hex("6FA8FF");
@@ -69,26 +71,28 @@ namespace TaePlan
                 var r = Cell(c); r = new Rectangle(r.X, 0, r.Width, HeadH);
                 TextRenderer.DrawText(g, wd[c], fHead, r, c == 0 ? Sun : c == 6 ? Sat : Theme.Dim, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
             }
-            using (var lp = new Pen(Theme.Line)) g.DrawLine(lp, 0, HeadH - 1, Width, HeadH - 1);
+            using (var lp = new Pen(Color.FromArgb(60, Theme.Muted))) g.DrawLine(lp, 0, HeadH - 1, Width, HeadH - 1);
 
             DateTime today = DateTime.Today, start = GridStart;
             for (int i = 0; i < 42; i++)
             {
                 DateTime d = start.AddDays(i);
                 var r = Cell(i);
+                int col = i % 7;
                 bool inMonth = d.Month == Month.Month;
                 var evs = Store == null ? new List<Ev>() : Store.OnDay(d).ToList();
                 string hol = HolidayName(evs);
                 // 바탕
-                Color bg = inMonth ? Theme.Bg : Theme.Hex("08112A");
+                Color bg = Theme.Bg;
+                if (d == Selected.Date) bg = Theme.Hex("0F2048");
+                else if (hoverDay == d) bg = Theme.Hex("0D1B3D");
                 if (dragging && dropDay == d) bg = Theme.Hex("163463");
                 using (var b = new SolidBrush(bg)) g.FillRectangle(b, r);
-                using (var lp = new Pen(Color.FromArgb(70, Theme.Line))) { g.DrawLine(lp, r.Right - 1, r.Top, r.Right - 1, r.Bottom); g.DrawLine(lp, r.Left, r.Bottom - 1, r.Right, r.Bottom - 1); }
+                using (var lp = new Pen(Color.FromArgb(38, Theme.Muted))) { if (col < 6) g.DrawLine(lp, r.Right - 1, r.Top + S(6), r.Right - 1, r.Bottom - S(6)); g.DrawLine(lp, r.Left, r.Bottom - 1, r.Right, r.Bottom - 1); }
 
                 // 날짜 숫자
-                int col = i % 7;
                 Color nc = hol != null || col == 0 ? Sun : col == 6 ? Sat : Theme.Text;
-                if (!inMonth) nc = Color.FromArgb(110, nc);
+                if (!inMonth) nc = Color.FromArgb(80, nc);
                 string num = d.Day == 1 ? d.Month + "/" + d.Day : d.Day.ToString();
                 var ns = TextRenderer.MeasureText(g, num, fNum, Size.Empty, TextFormatFlags.NoPadding);
                 var nr = new Rectangle(r.X + S(8), r.Y + S(6), ns.Width, ns.Height);
@@ -109,7 +113,7 @@ namespace TaePlan
                         Color.FromArgb(inMonth ? 255 : 110, Sun), TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
                 // 고른 날 테두리
                 if (d == Selected.Date)
-                    using (var p = new Pen(Theme.Cyan, Math.Max(1.5f, 1.5f * k))) g.DrawRectangle(p, r.X + 1, r.Y + 1, r.Width - 3, r.Height - 3);
+                    using (var p = new Pen(Color.FromArgb(150, Theme.Cyan), Math.Max(1f, 1f * k))) g.DrawRectangle(p, r.X, r.Y, r.Width - 2, r.Height - 2);
 
                 // 일정 막대
                 int chipH = S(20), gap = S(2), y = r.Y + S(30);
@@ -195,7 +199,12 @@ namespace TaePlan
                 if (!dragging && (Math.Abs(e.X - downPt.X) > S(6) || Math.Abs(e.Y - downPt.Y) > S(6))) { dragging = true; Cursor = Cursors.SizeAll; }
                 if (dragging) { dropDay = DayAt(e.Location); Invalidate(); }
             }
-            else Cursor = HitAt(e.Location) != null ? Cursors.Hand : Cursors.Default;
+            else
+            {
+                Cursor = HitAt(e.Location) != null ? Cursors.Hand : Cursors.Default;
+                var hd = DayAt(e.Location);
+                if (hd != hoverDay) { hoverDay = hd; Invalidate(); }
+            }
             base.OnMouseMove(e);
         }
 

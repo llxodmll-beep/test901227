@@ -18,16 +18,17 @@ namespace TaePlan
     {
         readonly App app;
         readonly float k;
-        readonly Canvas header = new Canvas(), bar = new Canvas(), side = new Canvas();
+        readonly Canvas header = new Canvas(), side = new Canvas();
         readonly MonthView month;
         readonly SearchBox quick;
-        readonly Label preview = new Label();
-        readonly Font fBrand, fSub, fMonth, fBody, fSmall, fBold, fSideHead;
+        readonly Font fYear, fMonth, fBody, fSmall, fBold, fSideHead, fBigDay;
+        readonly ContextMenuStrip moreMenu = new ContextMenuStrip();
+        readonly ToolTip tip = new ToolTip();
+        string tipText;
         readonly ContextMenuStrip evMenu = new ContextMenuStrip(), dayMenu = new ContextMenuStrip();
         Ev menuEv; DateTime menuDay;
         bool reallyClose;
         // 머리 · 줄 위의 눌리는 곳
-        readonly List<KeyValuePair<Rectangle, Action>> barHits = new List<KeyValuePair<Rectangle, Action>>();
         readonly List<KeyValuePair<Rectangle, Action>> headHits = new List<KeyValuePair<Rectangle, Action>>();
         readonly List<KeyValuePair<Rectangle, Ev>> sideHits = new List<KeyValuePair<Rectangle, Ev>>();
         readonly List<KeyValuePair<Rectangle, Action>> sideBtns = new List<KeyValuePair<Rectangle, Action>>();
@@ -41,13 +42,13 @@ namespace TaePlan
             using (var g = Graphics.FromHwnd(IntPtr.Zero)) k = g.DpiX / 96f;
             Text = "TAE PLAN · 업무 달력";
             Font = new Font("Malgun Gothic", 10f);
-            fBrand = new Font("Segoe UI Semibold", 14f);
-            fSub = new Font("Malgun Gothic", 9f);
-            fMonth = new Font("Malgun Gothic", 15f, FontStyle.Bold);
+            fYear = new Font("Segoe UI", 11f);
+            fMonth = new Font("Malgun Gothic", 17f, FontStyle.Bold);
             fBody = new Font("Malgun Gothic", 10f);
             fSmall = new Font("Malgun Gothic", 9f);
             fBold = new Font("Malgun Gothic", 10f, FontStyle.Bold);
-            fSideHead = new Font("Malgun Gothic", 11f, FontStyle.Bold);
+            fSideHead = new Font("Malgun Gothic", 10.5f, FontStyle.Bold);
+            fBigDay = new Font("Segoe UI Light", 30f);
             BackColor = Theme.Bg; ForeColor = Theme.Text;
             StartPosition = FormStartPosition.Manual;
             KeyPreview = true;
@@ -59,25 +60,29 @@ namespace TaePlan
             if (Height > wa.Height) Height = wa.Height;
             Location = new Point(wa.Left + (wa.Width - Width) / 2, wa.Top + (wa.Height - Height) / 2);
 
-            header.Dock = DockStyle.Top; header.Height = S(58); header.BackColor = Theme.Bg;
+            header.Dock = DockStyle.Top; header.Height = S(68); header.BackColor = Theme.Bg;
             header.Paint += PaintHeader; header.MouseUp += (s, e) => HitClick(headHits, e.Location);
-            header.MouseMove += (s, e) => header.Cursor = headHits.Any(h => h.Key.Contains(e.Location)) ? Cursors.Hand : Cursors.Default;
+            header.MouseMove += (s, e) =>
+            {
+                header.Cursor = headHits.Any(h => h.Key.Contains(e.Location)) ? Cursors.Hand : Cursors.Default;
+                string t = statusR.Contains(e.Location) ? StatusTip() : null;
+                if (t != tipText) { tipText = t; tip.SetToolTip(header, t); }
+            };
+            header.Resize += (s, e) => LayoutHeader();
 
-            // 한 줄 입력
-            quick = new SearchBox(k) { Dock = DockStyle.Fill, Hint = "Enter 넣기" };
-            quick.Box.Font = new Font("Malgun Gothic", 12f);
-            var quickWrap = new Panel { Dock = DockStyle.Top, Height = S(54), Padding = new Padding(S(18), S(4), S(18), S(6)), BackColor = Theme.Bg };
-            quickWrap.Controls.Add(quick);
-            preview.Dock = DockStyle.Top; preview.Height = S(24); preview.ForeColor = Theme.Dim; preview.BackColor = Theme.Bg;
-            preview.Padding = new Padding(S(34), 0, S(18), 0); preview.Font = fSmall; preview.TextAlign = ContentAlignment.MiddleLeft;
+            // 한 줄 입력(머리 줄 가운데)
+            quick = new SearchBox(k) { Hint = "" };
+            quick.Radius = 19;
+            quick.Box.Font = new Font("Malgun Gothic", 11f);
+            header.Controls.Add(quick);
             quick.Box.TextChanged += (s, e) => UpdatePreview();
-            quick.Box.KeyDown += (s, e) => { if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; QuickAdd(); } };
+            quick.Box.KeyDown += (s, e) =>
+            {
+                if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; QuickAdd(); }
+                else if (e.KeyCode == Keys.Escape) { e.SuppressKeyPress = true; if (quick.Box.Text != "") quick.Box.Text = ""; else Hide(); }
+            };
 
-            bar.Dock = DockStyle.Top; bar.Height = S(50); bar.BackColor = Theme.Bg;
-            bar.Paint += PaintBar; bar.MouseUp += (s, e) => HitClick(barHits, e.Location);
-            bar.MouseMove += (s, e) => bar.Cursor = barHits.Any(h => h.Key.Contains(e.Location)) ? Cursors.Hand : Cursors.Default;
-
-            side.Dock = DockStyle.Right; side.Width = S(330); side.BackColor = Theme.Bg2;
+            side.Dock = DockStyle.Right; side.Width = S(300); side.BackColor = Theme.Bg2;
             side.Paint += PaintSide;
             side.MouseUp += SideClick;
             side.MouseMove += (s, e) => side.Cursor = sideHits.Any(h => h.Key.Contains(e.Location)) || sideBtns.Any(h => h.Key.Contains(e.Location)) ? Cursors.Hand : Cursors.Default;
@@ -93,14 +98,33 @@ namespace TaePlan
             month.DayMenu += (d, p) => { menuDay = d; dayMenu.Show(month, p); };
             month.MouseWheel += (s, e) => GoMonth(e.Delta > 0 ? -1 : 1);
 
-            var line = new Panel { Dock = DockStyle.Top, Height = 1, BackColor = Theme.Line };
             Controls.Add(month);
             Controls.Add(side);
-            Controls.Add(line);
-            Controls.Add(bar);
-            Controls.Add(preview);
-            Controls.Add(quickWrap);
             Controls.Add(header);
+
+            moreMenu.Items.Add("새 일정 넣기        Ctrl + N", null, (s, e) => NewEvent(month.Selected));
+            moreMenu.Items.Add("이번 주 일정 글로 복사 (단톡방용)", null, (s, e) => { var mon = DateTime.Today.AddDays(-(((int)DateTime.Today.DayOfWeek + 6) % 7)); CopyText(mon, mon.AddDays(6)); });
+            moreMenu.Items.Add("다음 주 일정 글로 복사", null, (s, e) => { var mon = DateTime.Today.AddDays(7 - (((int)DateTime.Today.DayOfWeek + 6) % 7)); CopyText(mon, mon.AddDays(6)); });
+            moreMenu.Items.Add(new ToolStripSeparator());
+            moreMenu.Items.Add("새로 받기        F5", null, (s, e) => app.Refresh(true));
+            moreMenu.Items.Add("휴대폰 · 다른 PC 와 연결…", null, (s, e) => app.OpenSetup());
+            var legend = new ToolStripMenuItem("분류 색");
+            for (int i = 0; i < Cat.Names.Length; i++)
+            {
+                var bmp = new Bitmap(S(12), S(12));
+                using (var g = Graphics.FromImage(bmp)) { g.SmoothingMode = SmoothingMode.AntiAlias; using (var b = new SolidBrush(Cat.ColorOfCat(i))) g.FillEllipse(b, 1, 1, bmp.Width - 2, bmp.Height - 2); }
+                legend.DropDownItems.Add(new ToolStripMenuItem(Cat.Names[i] + "   (#" + Cat.Names[i].Split('·')[0] + ")", bmp) { Enabled = true });
+            }
+            moreMenu.Items.Add(legend);
+            moreMenu.Items.Add("한 줄 입력 쓰는 법", null, (s, e) => MessageBox.Show(
+                "위 칸에 한 줄로 쓰고 Enter 를 누르면 일정이 들어갑니다.\n\n" +
+                "· 날짜: 오늘 · 내일 · 모레 · 12/15 · 12월 15일 · 다음주 화 · 금요일\n" +
+                "· 시간: 14시 · 오후 2시반 · 10:30 · 10~12시 (안 쓰면 하루 종일)\n" +
+                "· 장소: @3층   · 분류: #교육 #회의 #보고 #출장 #개인\n\n" +
+                "예)  내일 14시 드론 TF 회의 @3층\n      12/24 교육 결과보고 마감\n\n" +
+                "날짜를 안 쓰면 달력에서 고른 날에 넣습니다.", "업무 달력"));
+            Theme.DarkMenu(moreMenu);
+            moreMenu.Font = Font;
 
             evMenu.Items.Add("열기 · 고치기", null, (s, e) => Edit(menuEv));
             evMenu.Items.Add("끝낸 일로 표시 / 되돌리기", null, (s, e) => ToggleDone(menuEv));
@@ -113,6 +137,7 @@ namespace TaePlan
             dayMenu.Items.Add("이 날 일정 글로 복사", null, (s, e) => CopyText(menuDay, menuDay));
             Theme.DarkMenu(dayMenu);
             evMenu.Font = dayMenu.Font = Font;
+            LayoutHeader();
 
             app.Store.Changed += () => { month.Invalidate(); side.Invalidate(); header.Invalidate(); };
             UpdatePreview();
@@ -122,7 +147,7 @@ namespace TaePlan
         {
             base.OnHandleCreated(e);
             Theme.DarkFrame(Handle);
-            Native.SendMessage(quick.Box.Handle, 0x1501, (IntPtr)1, "한 줄로 일정 넣기 — 예: 12/15 14시 드론 TF 회의 @3층 · 내일 운영계획 보고");
+            Native.SendMessage(quick.Box.Handle, 0x1501, (IntPtr)1, "한 줄로 일정 넣기 — 내일 14시 TF 회의 @3층");
         }
 
         protected override void OnFormClosing(FormClosingEventArgs e)
@@ -167,7 +192,7 @@ namespace TaePlan
             month.Month = month.Month.AddMonths(d);
             if (month.Selected.Month != month.Month.Month || month.Selected.Year != month.Month.Year)
                 month.Selected = month.Month.Year == DateTime.Today.Year && month.Month.Month == DateTime.Today.Month ? DateTime.Today : month.Month;
-            month.Invalidate(); bar.Invalidate(); side.Invalidate();
+            month.Invalidate(); side.Invalidate(); LayoutHeader();
             app.Refresh(false);
         }
         void GoToday() { month.Month = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1); Select(DateTime.Today); app.Refresh(false); }
@@ -177,105 +202,114 @@ namespace TaePlan
             var m = new DateTime(d.Year, d.Month, 1);
             if (m != month.Month) { month.Month = m; app.Refresh(false); }
             sideScroll = 0;
-            month.Invalidate(); bar.Invalidate(); side.Invalidate(); UpdatePreview();
+            month.Invalidate(); side.Invalidate(); LayoutHeader(); UpdatePreview();
         }
         public DateTime ViewFrom { get { var a = month.GridStart; return a < DateTime.Today ? a : DateTime.Today; } }
         public DateTime ViewTo { get { var b = month.GridEnd; var t = DateTime.Today.AddDays(46); return b > t ? b : t; } }
 
         // ── 그리기: 머리 ─────────────────────────────────
+        Rectangle statusR, moreR;
+        int headLeft;                        // 달 제목 · 넘기기 단추가 끝나는 곳
+
+        void LayoutHeader()
+        {
+            if (quick == null) return;
+            int h = S(40);
+            string mt = month.Month.Month + "월";
+            int x = S(20) + S(34) + S(14) + TextRenderer.MeasureText(mt, fMonth).Width + TextRenderer.MeasureText(month.Month.Year.ToString(), fYear).Width + S(8);
+            headLeft = x + S(10) + S(30) * 2 + S(6) + S(56);
+            int right = header.Width - S(20) - S(36) - S(12) - S(150);
+            int w = Math.Min(S(560), right - headLeft - S(28));
+            if (w < S(220)) w = Math.Max(S(160), right - headLeft - S(16));
+            quick.Bounds = new Rectangle(Math.Max(headLeft + S(20), (right + headLeft) / 2 - w / 2), (header.Height - h) / 2, w, h);
+            header.Invalidate();
+        }
+
         void PaintHeader(object sender, PaintEventArgs e)
         {
             var g = e.Graphics; headHits.Clear();
             g.SmoothingMode = SmoothingMode.AntiAlias;
-            int m = S(38);
-            Theme.DrawLogo(g, new RectangleF(S(16), (header.Height - m) / 2f + S(2), m, m));
-            int x = S(16) + m + S(10);
-            var bs = TextRenderer.MeasureText(g, "TAE PLAN", fBrand, Size.Empty, TextFormatFlags.NoPadding);
-            int by = (header.Height - bs.Height) / 2 + S(2);
-            TextRenderer.DrawText(g, "TAE", fBrand, new Point(x, by), Theme.Text, TextFormatFlags.NoPadding);
-            int tw = TextRenderer.MeasureText(g, "TAE", fBrand, Size.Empty, TextFormatFlags.NoPadding).Width;
-            TextRenderer.DrawText(g, "PLAN", fBrand, new Point(x + tw + S(4), by), Theme.Orange, TextFormatFlags.NoPadding);
-            int fx = x + bs.Width + S(14);
-            using (var p = new Pen(Theme.Line)) g.DrawLine(p, fx - S(6), header.Height / 2 - S(7), fx - S(6), header.Height / 2 + S(9));
-            TextRenderer.DrawText(g, "업무 달력", fSub, new Point(fx + S(2), header.Height / 2 - fSub.Height / 2 + S(2)), Theme.Muted, TextFormatFlags.NoPadding);
+            int cy = header.Height / 2;
+            // 로고
+            int m = S(34);
+            Theme.DrawLogo(g, new RectangleF(S(20), cy - m / 2f, m, m));
+            // 달: 「12월 2026」
+            int x = S(20) + m + S(14);
+            string mt = month.Month.Month + "월";
+            var ms = TextRenderer.MeasureText(g, mt, fMonth, Size.Empty, TextFormatFlags.NoPadding);
+            TextRenderer.DrawText(g, mt, fMonth, new Point(x, cy - ms.Height / 2), Theme.Text, TextFormatFlags.NoPadding);
+            x += ms.Width + S(6);
+            string yt = month.Month.Year.ToString();
+            var ys = TextRenderer.MeasureText(g, yt, fYear, Size.Empty, TextFormatFlags.NoPadding);
+            TextRenderer.DrawText(g, yt, fYear, new Point(x, cy - ys.Height / 2 + S(3)), Theme.Dim, TextFormatFlags.NoPadding);
+            x += ys.Width + S(12);
+            var prev = new Rectangle(x, cy - S(15), S(30), S(30));
+            var next = new Rectangle(prev.Right + S(2), prev.Top, S(30), S(30));
+            DrawRoundGlyph(g, prev, "‹"); DrawRoundGlyph(g, next, "›");
+            headHits.Add(new KeyValuePair<Rectangle, Action>(prev, () => GoMonth(-1)));
+            headHits.Add(new KeyValuePair<Rectangle, Action>(next, () => GoMonth(1)));
+            bool atToday = month.Month == new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1) && month.Selected == DateTime.Today;
+            var todayR = new Rectangle(next.Right + S(6), prev.Top, S(54), S(30));
+            using (var p = Theme.Round(todayR, S(15)))
+            {
+                if (!atToday) using (var b = new SolidBrush(Color.FromArgb(40, Theme.Cyan))) g.FillPath(b, p);
+                using (var pen = new Pen(atToday ? Theme.Line : Color.FromArgb(160, Theme.Cyan))) g.DrawPath(pen, p);
+            }
+            TextRenderer.DrawText(g, "오늘", fSmall, todayR, atToday ? Theme.Dim : Theme.Cyan, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+            headHits.Add(new KeyValuePair<Rectangle, Action>(todayR, GoToday));
 
-            // 오른쪽: 연결 상태 + 새로 고침 + 설정
+            // 오른쪽: ⋯ 메뉴 · 상태
+            moreR = new Rectangle(header.Width - S(20) - S(36), cy - S(18), S(36), S(36));
+            DrawRoundGlyph(g, moreR, "⋯");
+            headHits.Add(new KeyValuePair<Rectangle, Action>(moreR, () => moreMenu.Show(header, new Point(moreR.Right - moreMenu.GetPreferredSize(Size.Empty).Width, moreR.Bottom + S(4)))));
             var st = app.Store;
-            string text; Color dot;
-            if (!app.Connected) { text = "구글 캘린더 연결이 필요합니다 — 눌러서 연결"; dot = Theme.Orange; }
-            else if (st.Busy) { text = "구글 캘린더에서 받는 중…"; dot = Theme.Orange; }
-            else if (st.LastError != null) { text = "연결 안 됨 · 마지막으로 받은 일정을 보여 줍니다"; dot = Theme.Hex("FF6B6B"); }
-            else if (st.LastSync > DateTime.MinValue) { text = "구글 캘린더와 맞춤 · " + st.LastSync.ToString("tt h:mm"); dot = Theme.Cyan; }
-            else { text = "준비 중"; dot = Theme.Dim; }
-            int rx = header.Width - S(18);
-            // 설정 단추
-            var setR = new Rectangle(rx - S(34), header.Height / 2 - S(15) + S(2), S(34), S(30));
-            DrawIconBtn(g, setR, "⚙");
-            headHits.Add(new KeyValuePair<Rectangle, Action>(setR, () => app.OpenSetup()));
-            rx = setR.Left - S(6);
-            var refR = new Rectangle(rx - S(34), setR.Top, S(34), S(30));
-            DrawIconBtn(g, refR, "↻");
-            headHits.Add(new KeyValuePair<Rectangle, Action>(refR, () => app.Refresh(true)));
-            rx = refR.Left - S(12);
-            var ts = TextRenderer.MeasureText(g, text, fSmall, Size.Empty, TextFormatFlags.NoPadding);
-            var tr = new Rectangle(rx - ts.Width, header.Height / 2 - ts.Height / 2 + S(2), ts.Width, ts.Height);
-            TextRenderer.DrawText(g, text, fSmall, tr.Location, Theme.Muted, TextFormatFlags.NoPadding);
-            using (var b = new SolidBrush(dot)) g.FillEllipse(b, tr.X - S(14), header.Height / 2f - S(4) + S(2), S(8), S(8));
-            if (!app.Connected || st.LastError != null)
-                headHits.Add(new KeyValuePair<Rectangle, Action>(Rectangle.Inflate(tr, S(20), S(6)), () => { if (st.LastError != null && app.Connected) MessageBox.Show(st.LastError, "연결 상태"); else app.OpenSetup(); }));
+            if (!app.Connected)
+            {
+                string t = "휴대폰과 연결";
+                var ts = TextRenderer.MeasureText(g, t, fSmall);
+                var r = new Rectangle(moreR.Left - S(12) - ts.Width - S(30), cy - S(15), ts.Width + S(30), S(30));
+                using (var p = Theme.Round(r, S(15)))
+                {
+                    using (var b = new SolidBrush(Color.FromArgb(36, Theme.Orange))) g.FillPath(b, p);
+                    using (var pen = new Pen(Color.FromArgb(150, Theme.Orange))) g.DrawPath(pen, p);
+                }
+                using (var b = new SolidBrush(Theme.Orange)) g.FillEllipse(b, r.X + S(12), cy - S(3), S(7), S(7));
+                TextRenderer.DrawText(g, t, fSmall, new Rectangle(r.X + S(22), r.Y, r.Width - S(24), r.Height), Theme.Orange, TextFormatFlags.VerticalCenter);
+                statusR = r;
+                headHits.Add(new KeyValuePair<Rectangle, Action>(r, () => app.OpenSetup()));
+            }
+            else
+            {
+                Color dot = st.Busy ? Theme.Orange : st.LastError != null ? Theme.Hex("FF6B6B") : Theme.Cyan;
+                string t = st.Busy ? "받는 중" : st.LastError != null ? "연결 안 됨" : st.LastSync > DateTime.MinValue ? st.LastSync.ToString("H:mm") + " 맞춤" : "";
+                var ts = TextRenderer.MeasureText(g, t, fSmall, Size.Empty, TextFormatFlags.NoPadding);
+                var r = new Rectangle(moreR.Left - S(14) - ts.Width - S(16), cy - S(12), ts.Width + S(16), S(24));
+                using (var b = new SolidBrush(Color.FromArgb(60, dot))) g.FillEllipse(b, r.X - S(2), cy - S(6), S(12), S(12));
+                using (var b = new SolidBrush(dot)) g.FillEllipse(b, r.X + S(1), cy - S(3), S(6), S(6));
+                TextRenderer.DrawText(g, t, fSmall, new Point(r.X + S(16), cy - ts.Height / 2), Theme.Dim, TextFormatFlags.NoPadding);
+                statusR = r;
+                headHits.Add(new KeyValuePair<Rectangle, Action>(r, () => { if (st.LastError != null) MessageBox.Show(st.LastError, "연결 상태"); else app.Refresh(true); }));
+            }
+            using (var lp = new Pen(Theme.Line)) g.DrawLine(lp, 0, header.Height - 1, header.Width, header.Height - 1);
         }
 
-        void DrawIconBtn(Graphics g, Rectangle r, string glyph)
+        string StatusTip()
         {
-            using (var p = Theme.Round(r, S(8)))
+            var st = app.Store;
+            if (!app.Connected) return "지금은 이 PC 에만 저장됩니다.\n누르면 구글 캘린더에 연결해 휴대폰 · 네이버 캘린더 · 다른 PC 와 같은 일정을 봅니다.";
+            if (st.LastError != null) return "구글 캘린더에 닿지 못했습니다(누르면 자세히). 마지막으로 받은 일정을 보여 줍니다.";
+            return "구글 캘린더와 맞춘 시각: " + (st.LastSync > DateTime.MinValue ? st.LastSync.ToString("M/d H:mm") : "-") + "\n누르면 지금 새로 받습니다. (5분마다 저절로 받음)";
+        }
+
+        void DrawRoundGlyph(Graphics g, Rectangle r, string glyph)
+        {
+            using (var p = Theme.Round(r, r.Height / 2f))
             {
                 using (var b = new SolidBrush(Theme.Surface)) g.FillPath(b, p);
                 using (var pen = new Pen(Theme.Line)) g.DrawPath(pen, p);
             }
-            TextRenderer.DrawText(g, glyph, new Font("Segoe UI Symbol", 11f), r, Theme.Muted, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
-        }
-
-        // ── 그리기: 달 넘기기 줄 ─────────────────────────
-        void PaintBar(object sender, PaintEventArgs e)
-        {
-            var g = e.Graphics; barHits.Clear();
-            g.SmoothingMode = SmoothingMode.AntiAlias;
-            int x = S(18), cy = bar.Height / 2;
-            var prev = new Rectangle(x, cy - S(16), S(34), S(32));
-            DrawIconBtn(g, prev, "‹");
-            barHits.Add(new KeyValuePair<Rectangle, Action>(prev, () => GoMonth(-1)));
-            string title = month.Month.ToString("yyyy년 M월");
-            var ts = TextRenderer.MeasureText(g, title, fMonth);
-            var tr = new Rectangle(prev.Right + S(8), cy - ts.Height / 2, ts.Width + S(4), ts.Height);
-            TextRenderer.DrawText(g, title, fMonth, tr, Theme.Text, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
-            var next = new Rectangle(tr.Right + S(8), prev.Top, S(34), S(32));
-            DrawIconBtn(g, next, "›");
-            barHits.Add(new KeyValuePair<Rectangle, Action>(next, () => GoMonth(1)));
-            var todayR = new Rectangle(next.Right + S(12), prev.Top, S(64), S(32));
-            using (var p = Theme.Round(todayR, S(16)))
-            {
-                using (var pen = new Pen(Theme.Cyan)) g.DrawPath(pen, p);
-            }
-            TextRenderer.DrawText(g, "오늘", fBold, todayR, Theme.Cyan, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
-            barHits.Add(new KeyValuePair<Rectangle, Action>(todayR, GoToday));
-            var addR = new Rectangle(todayR.Right + S(8), prev.Top, S(96), S(32));
-            using (var p = Theme.Round(addR, S(16)))
-            using (var b = new SolidBrush(Theme.Orange)) g.FillPath(b, p);
-            TextRenderer.DrawText(g, "+ 새 일정", fBold, addR, Theme.Bg2, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
-            barHits.Add(new KeyValuePair<Rectangle, Action>(addR, () => NewEvent(month.Selected)));
-
-            // 오른쪽: 분류 색 안내
-            int rx = bar.Width - S(18);
-            for (int i = Cat.Names.Length - 1; i >= 0; i--)
-            {
-                var ns = TextRenderer.MeasureText(g, Cat.Names[i], fSmall, Size.Empty, TextFormatFlags.NoPadding);
-                int w = ns.Width + S(16);
-                if (rx - w < addR.Right + S(20)) break;
-                rx -= w;
-                using (var b = new SolidBrush(Cat.ColorOfCat(i))) g.FillEllipse(b, rx, cy - S(4), S(8), S(8));
-                TextRenderer.DrawText(g, Cat.Names[i], fSmall, new Point(rx + S(12), cy - ns.Height / 2), Theme.Muted, TextFormatFlags.NoPadding);
-                rx -= S(10);
-            }
+            using (var f = new Font("Segoe UI Semibold", glyph == "⋯" ? 12f : 13f))
+                TextRenderer.DrawText(g, glyph, f, new Rectangle(r.X, r.Y - S(1), r.Width, r.Height), Theme.Muted, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
         }
 
         void HitClick(List<KeyValuePair<Rectangle, Action>> hits, Point p)
@@ -289,70 +323,88 @@ namespace TaePlan
         {
             var g = e.Graphics; sideHits.Clear(); sideBtns.Clear();
             g.SmoothingMode = SmoothingMode.AntiAlias;
-            int pad = S(18), w = side.Width - pad * 2;
-            int y = S(16) - sideScroll;
+            int pad = S(20), w = side.Width - pad * 2;
+            int y = S(18) - sideScroll;
             DateTime d = month.Selected;
-            // 고른 날
-            string head = d == DateTime.Today ? "오늘 · " + d.ToString("M월 d일") + " (" + Quick.WdName(d) + ")" : d.ToString("M월 d일") + " (" + Quick.WdName(d) + ")";
-            TextRenderer.DrawText(g, head, fSideHead, new Point(pad, y), Theme.Text, TextFormatFlags.NoPadding);
+            bool isToday = d == DateTime.Today;
+            // 고른 날: 큰 숫자 + 요일
+            string dn = d.Day.ToString();
+            var ds = TextRenderer.MeasureText(g, dn, fBigDay, Size.Empty, TextFormatFlags.NoPadding);
+            TextRenderer.DrawText(g, dn, fBigDay, new Point(pad - S(2), y), isToday ? Theme.Cyan : Theme.Text, TextFormatFlags.NoPadding);
+            int tx = pad + ds.Width + S(10);
             var hol = MonthView.HolidayName(app.Store.OnDay(d));
-            var plusR = new Rectangle(side.Width - pad - S(28), y - S(4), S(28), S(28));
-            using (var p = Theme.Round(plusR, S(14))) using (var pen = new Pen(Theme.Line)) g.DrawPath(pen, p);
-            TextRenderer.DrawText(g, "+", fBold, plusR, Theme.Cyan, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+            string wd = d.ToString("M월") + " " + "일월화수목금토"[(int)d.DayOfWeek] + "요일";
+            TextRenderer.DrawText(g, wd, fBold, new Point(tx, y + S(8)), Theme.Text, TextFormatFlags.NoPadding);
+            string sub = hol ?? (isToday ? "오늘" : RelDay(d));
+            TextRenderer.DrawText(g, sub, fSmall, new Point(tx, y + S(30)), hol != null ? MonthView.Sun : isToday ? Theme.Cyan : Theme.Dim, TextFormatFlags.NoPadding);
+            var plusR = new Rectangle(side.Width - pad - S(34), y + S(8), S(34), S(34));
+            using (var p = Theme.Round(plusR, S(17)))
+            using (var b = new LinearGradientBrush(plusR, Theme.Hex("FF9A55"), Theme.Hex("E8702A"), 90f)) g.FillPath(b, p);
+            using (var pen = new Pen(Color.White, S(2)) { StartCap = LineCap.Round, EndCap = LineCap.Round })
+            {
+                g.DrawLine(pen, plusR.X + plusR.Width / 2f, plusR.Y + S(10), plusR.X + plusR.Width / 2f, plusR.Bottom - S(10));
+                g.DrawLine(pen, plusR.X + S(10), plusR.Y + plusR.Height / 2f, plusR.Right - S(10), plusR.Y + plusR.Height / 2f);
+            }
             sideBtns.Add(new KeyValuePair<Rectangle, Action>(plusR, () => NewEvent(d)));
-            y += S(30);
-            if (hol != null) { TextRenderer.DrawText(g, hol, fSmall, new Point(pad, y - S(4)), MonthView.Sun, TextFormatFlags.NoPadding); y += S(20); }
+            y += Math.Max(ds.Height, S(52)) + S(14);
+
             var list = app.Store.OnDay(d).Where(x => !x.Holiday).ToList();
             if (list.Count == 0)
             {
-                TextRenderer.DrawText(g, "일정이 없습니다. 위 칸에 한 줄로 쓰거나\n날짜를 두 번 눌러 넣으세요.", fSmall, new Rectangle(pad, y, w, S(44)), Theme.Dim, TextFormatFlags.WordBreak);
-                y += S(52);
+                var er = new Rectangle(pad, y, w, S(64));
+                using (var p = Theme.Round(er, S(10))) using (var pen = new Pen(Theme.Line) { DashStyle = DashStyle.Dash }) g.DrawPath(pen, p);
+                TextRenderer.DrawText(g, "일정 없음", fBody, new Rectangle(er.X, er.Y + S(10), er.Width, S(22)), Theme.Muted, TextFormatFlags.HorizontalCenter);
+                TextRenderer.DrawText(g, "위 칸에 한 줄로 쓰거나 + 를 누르세요", fSmall, new Rectangle(er.X, er.Y + S(34), er.Width, S(20)), Theme.Dim, TextFormatFlags.HorizontalCenter);
+                sideBtns.Add(new KeyValuePair<Rectangle, Action>(er, () => NewEvent(d)));
+                y += er.Height + S(8);
             }
             foreach (var ev in list) y = DrawAgendaItem(g, ev, pad, y, w, true);
 
             // 다가오는 마감
-            y += S(14);
-            using (var lp = new Pen(Theme.Line)) g.DrawLine(lp, pad, y, side.Width - pad, y);
-            y += S(14);
-            TextRenderer.DrawText(g, "다가오는 마감 · 보고", fSideHead, new Point(pad, y), Theme.Text, TextFormatFlags.NoPadding);
-            y += S(30);
             var dl = app.Store.Events.Where(x => Cat.IsDeadline(x) && !x.Done && x.End > DateTime.Today && x.Start < DateTime.Today.AddDays(45))
-                        .OrderBy(x => x.Start).Take(8).ToList();
-            if (dl.Count == 0) { TextRenderer.DrawText(g, "45일 안에 마감이 없습니다.", fSmall, new Point(pad, y), Theme.Dim, TextFormatFlags.NoPadding); y += S(26); }
+                        .GroupBy(x => x.Key).Select(gr => gr.First()).OrderBy(x => x.Start).Take(5).ToList();
+            y += S(22);
+            TextRenderer.DrawText(g, "다가오는 마감", fSideHead, new Point(pad, y), Theme.Text, TextFormatFlags.NoPadding);
+            TextRenderer.DrawText(g, "45일", fSmall, new Point(side.Width - pad - S(30), y + S(2)), Theme.Dim, TextFormatFlags.NoPadding);
+            y += S(30);
+            if (dl.Count == 0) { TextRenderer.DrawText(g, "가까운 마감이 없습니다", fSmall, new Point(pad, y), Theme.Dim, TextFormatFlags.NoPadding); y += S(26); }
             foreach (var ev in dl)
             {
                 int dd = (ev.Start.Date - DateTime.Today).Days;
                 string dday = dd <= 0 ? "D-day" : "D-" + dd;
                 Color dc = dd <= 0 ? Theme.Hex("FF6B6B") : dd <= 3 ? Theme.Orange : Theme.Cyan;
-                var r = new Rectangle(pad, y, w, S(40));
-                using (var p = Theme.Round(r, S(8))) using (var b = new SolidBrush(Theme.Surface)) g.FillPath(b, p);
-                var dr = new Rectangle(r.X + S(8), r.Y + S(8), S(56), S(24));
-                using (var p = Theme.Round(dr, S(12))) using (var b = new SolidBrush(Color.FromArgb(50, dc))) g.FillPath(b, p);
-                TextRenderer.DrawText(g, dday, fBold, dr, dc, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
-                TextRenderer.DrawText(g, ev.CleanTitle, fBody, new Rectangle(dr.Right + S(10), r.Y, r.Right - dr.Right - S(16), S(22) + S(2)), Theme.Text, TextFormatFlags.Bottom | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
-                TextRenderer.DrawText(g, ev.Start.ToString("M/d") + "(" + Quick.WdName(ev.Start) + ")", fSmall, new Rectangle(dr.Right + S(10), r.Y + S(22), S(120), S(16)), Theme.Dim, TextFormatFlags.Top | TextFormatFlags.NoPadding);
+                var r = new Rectangle(pad, y, w, S(42));
+                var dr = new Rectangle(r.X, r.Y + S(9), S(54), S(24));
+                using (var p = Theme.Round(dr, S(12)))
+                {
+                    using (var b = new SolidBrush(Color.FromArgb(38, dc))) g.FillPath(b, p);
+                    using (var pen = new Pen(Color.FromArgb(120, dc))) g.DrawPath(pen, p);
+                }
+                TextRenderer.DrawText(g, dday, fSmall, dr, dc, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+                TextRenderer.DrawText(g, ev.CleanTitle, fBody, new Rectangle(dr.Right + S(12), r.Y + S(2), r.Right - dr.Right - S(12), S(22)), Theme.Text, TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix | TextFormatFlags.NoPadding);
+                TextRenderer.DrawText(g, ev.Start.ToString("M/d") + " (" + Quick.WdName(ev.Start) + ")", fSmall, new Rectangle(dr.Right + S(12), r.Y + S(22), S(140), S(18)), Theme.Dim, TextFormatFlags.NoPadding);
                 sideHits.Add(new KeyValuePair<Rectangle, Ev>(r, ev));
                 y += S(46);
             }
-
-            // 공유
-            y += S(12);
-            using (var lp = new Pen(Theme.Line)) g.DrawLine(lp, pad, y, side.Width - pad, y);
-            y += S(14);
-            var b1 = new Rectangle(pad, y, w, S(38));
-            DrawWideBtn(g, b1, "이번 주 일정 글로 복사 (단톡방용)");
-            sideBtns.Add(new KeyValuePair<Rectangle, Action>(b1, () => { var mon = DateTime.Today.AddDays(-(((int)DateTime.Today.DayOfWeek + 6) % 7)); CopyText(mon, mon.AddDays(6)); }));
-            y += S(46);
-            var b2 = new Rectangle(pad, y, w, S(38));
-            DrawWideBtn(g, b2, "다음 주 일정 글로 복사");
-            sideBtns.Add(new KeyValuePair<Rectangle, Action>(b2, () => { var mon = DateTime.Today.AddDays(7 - (((int)DateTime.Today.DayOfWeek + 6) % 7)); CopyText(mon, mon.AddDays(6)); }));
-            y += S(50);
+            y += S(10);
             if (note != null && DateTime.Now < noteUntil)
-                TextRenderer.DrawText(g, note, fSmall, new Rectangle(pad, y, w, S(40)), Theme.Cyan, TextFormatFlags.WordBreak);
-            y += S(40);
+            {
+                var nr = new Rectangle(pad, y, w, S(44));
+                using (var p = Theme.Round(nr, S(10))) using (var b = new SolidBrush(Color.FromArgb(34, Theme.Cyan))) g.FillPath(b, p);
+                TextRenderer.DrawText(g, "✓  " + note, fSmall, Rectangle.Inflate(nr, -S(10), 0), Theme.Cyan, TextFormatFlags.WordBreak | TextFormatFlags.VerticalCenter);
+                y += S(50);
+            }
             sideMax = Math.Max(0, y + sideScroll - side.Height);
             if (sideScroll > sideMax) { sideScroll = sideMax; }
         }
+
+        static string RelDay(DateTime d)
+        {
+            int n = (d - DateTime.Today).Days;
+            if (n == 1) return "내일"; if (n == 2) return "모레"; if (n == -1) return "어제";
+            return n > 0 ? n + "일 뒤" : (-n) + "일 전";
+        }
+
         int sideMax;
         string note; DateTime noteUntil;
         void Note(string s) { note = s; noteUntil = DateTime.Now.AddSeconds(5); side.Invalidate(); var t = new Timer { Interval = 5200 }; t.Tick += (a, b) => { t.Dispose(); side.Invalidate(); }; t.Start(); }
@@ -361,10 +413,15 @@ namespace TaePlan
         {
             var c = Cat.ColorOf(ev);
             bool hasLoc = !string.IsNullOrEmpty(ev.Loc);
-            int h = hasLoc ? S(54) : S(40);
+            int h = hasLoc ? S(56) : S(42);
             var r = new Rectangle(x, y, w, h);
-            using (var p = Theme.Round(r, S(8))) using (var b = new SolidBrush(Theme.Surface)) g.FillPath(b, p);
-            using (var b = new SolidBrush(c)) g.FillRectangle(b, r.X, r.Y + S(8), S(4), r.Height - S(16));
+            using (var p = Theme.Round(r, S(10)))
+            {
+                using (var b = new LinearGradientBrush(r, Theme.Surface, Theme.Hex("0F1E40"), 0f)) g.FillPath(b, p);
+                using (var pen = new Pen(Color.FromArgb(90, Theme.Line))) g.DrawPath(pen, p);
+            }
+            using (var p = Theme.Round(new RectangleF(r.X + S(6), r.Y + S(9), S(4), r.Height - S(18)), S(2)))
+            using (var b = new SolidBrush(c)) g.FillPath(b, p);
             string time = ev.AllDay ? ((ev.End - ev.Start).TotalDays > 1 ? "~" + ev.End.AddDays(-1).ToString("M/d") : "종일") : ev.Start.ToString("HH:mm");
             TextRenderer.DrawText(g, time, fSmall, new Rectangle(r.X + S(14), r.Y + S(6), S(52), S(26)), ev.Done ? Theme.Dim : Theme.Muted, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
             using (var f = ev.Done ? new Font(fBody, FontStyle.Strikeout) : null)
@@ -372,7 +429,7 @@ namespace TaePlan
             if (hasLoc)
                 TextRenderer.DrawText(g, "@ " + ev.Loc, fSmall, new Rectangle(r.X + S(66), r.Y + S(30), r.Width - S(74), S(18)), Theme.Dim, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
             if (hit) sideHits.Add(new KeyValuePair<Rectangle, Ev>(r, ev));
-            return y + h + S(6);
+            return y + h + S(8);
         }
 
         void DrawWideBtn(Graphics g, Rectangle r, string t)
@@ -406,12 +463,12 @@ namespace TaePlan
         void UpdatePreview()
         {
             string t = quick.Box.Text.Trim();
-            if (t == "") { preview.Text = "날짜를 안 쓰면 고른 날(" + month.Selected.ToString("M/d") + ")에 넣습니다 · 시간: 14시, 오후 2시반, 10~12시 · 장소: @3층 · 분류: #교육 #회의 #보고"; preview.ForeColor = Theme.Dim; return; }
+            if (t == "") { quick.SetHint("", Theme.Dim, false); return; }
             var r = Quick.Parse(t, DateTime.Today, month.Selected);
-            if (r.Error != null) { preview.Text = "→ " + r.Error; preview.ForeColor = Theme.Orange; return; }
+            if (r.Error != null) { quick.SetHint(r.Error, Theme.Orange, false); return; }
             var e = r.Ev;
-            preview.Text = "→ " + Quick.Describe(e) + "   ·   " + Cat.Names[Cat.Of(e)] + "   ·   " + e.Title + (e.Loc != "" ? "   @" + e.Loc : "") + "      Enter 로 넣기";
-            preview.ForeColor = Theme.Cyan;
+            string when = e.Start.ToString("M/d") + "(" + Quick.WdName(e.Start) + ") " + (e.AllDay ? "종일" : e.Start.ToString("H:mm"));
+            quick.SetHint(when + " · " + Cat.Names[Cat.Of(e)] + "   ↵", Theme.Cyan, true);
         }
 
         void QuickAdd()
