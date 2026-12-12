@@ -35,6 +35,21 @@ def allv(v):
     return ' '.join(f'{l}="{v}"' for l in LANGS)
 
 
+
+# 한글이 받아들이는 선 굵기 목록 — 이 밖의 값(예: "2 mm", "0.8 mm")이 있으면
+# 한글이 "문서가 손상되었거나 변조되었을 가능성" 오류로 열지 않는다(2026-12-12 실제로 일어남).
+HWP_WIDTHS = ['0.1 mm', '0.12 mm', '0.15 mm', '0.2 mm', '0.25 mm', '0.3 mm', '0.4 mm', '0.5 mm',
+              '0.6 mm', '0.7 mm', '1.0 mm', '1.5 mm', '2.0 mm', '3.0 mm', '4.0 mm', '5.0 mm']
+
+
+def hwp_width(w):
+    """가장 가까운 허용 굵기로 맞춤(같은 거리면 가는 쪽)."""
+    if w in HWP_WIDTHS:
+        return w
+    v = float(str(w).replace('mm', '').strip())
+    return min(HWP_WIDTHS, key=lambda x: (abs(float(x[:-3]) - v), float(x[:-3])))
+
+
 class Registry:
     """같은 속성은 같은 id 를 돌려주는 목록 (charPr · paraPr · borderFill)."""
 
@@ -358,7 +373,7 @@ def header_xml(d):
                     + '</hh:fontface>' for l in LANGS)
     bfs = []
     for key, bid in d.bf.items.items():
-        sides = ''.join(f'<hh:{n}Border type="{key[k * 3]}" width="{key[k * 3 + 1]}" color="{key[k * 3 + 2]}"/>' for k, n in enumerate(['left', 'right', 'top', 'bottom']))
+        sides = ''.join(f'<hh:{n}Border type="{key[k * 3]}" width="{hwp_width(key[k * 3 + 1])}" color="{key[k * 3 + 2]}"/>' for k, n in enumerate(['left', 'right', 'top', 'bottom']))
         fill = key[12]
         fx = f'<hc:fillBrush><hc:winBrush faceColor="{fill}" hatchColor="#999999" alpha="0"/></hc:fillBrush>' if fill else ''
         bfs.append(f'<hh:borderFill id="{bid}" threeD="0" shadow="0" centerLine="NONE" breakCellSeparateLine="0">'
