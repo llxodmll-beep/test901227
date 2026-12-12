@@ -233,7 +233,7 @@ namespace QuickFind
         {
             if (list.Columns.Count < 4) return;
             fitting = true;
-            list.Columns[0].Width = Math.Max(S(300), list.ClientSize.Width);
+            list.Columns[0].Width = Math.Max(S(100), list.ClientSize.Width - 4);   // 꽉 채우면 가로 스크롤 막대가 생김
             for (int c = 1; c < 4; c++) if (list.Columns[c].Width != 0) list.Columns[c].Width = 0;
             fitting = false;
         }

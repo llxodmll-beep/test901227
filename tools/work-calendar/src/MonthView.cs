@@ -244,8 +244,11 @@ namespace TaePlan
             {
                 // 하루 종일: 색 띠(여러 날이면 이어지게)
                 bool last = ev.End.Date.AddDays(-1) == d || col == 6;
-                var rr = new RectangleF(cr.X - (first || !multi ? 0 : S(7)), cr.Y, cr.Width + (first || !multi ? 0 : S(7)) + (last || !multi ? 0 : S(7)), cr.Height);
-                using (var p = Theme.Round(rr, first && last || !multi ? rad : 0))
+                // 이웃 칸과 겹치지 않게 칸 경계까지만 이어 그린다(겹치면 이음매가 진해 보임)
+                int ext = S(6);
+                var rr = new RectangleF(cr.X - (first || !multi ? 0 : ext), cr.Y, cr.Width + (first || !multi ? 0 : ext) + (last || !multi ? 0 : ext), cr.Height);
+                if (multi && !(first && last)) g.SmoothingMode = SmoothingMode.None;
+                using (var p = first && last || !multi ? Theme.Round(rr, rad) : SidesRound(rr, first ? rad : 0, last ? rad : 0))
                 using (var b = new SolidBrush(Color.FromArgb(ev.Done ? a / 4 : a * 92 / 255, c))) g.FillPath(b, p);
                 if (first)
                     using (var p = Theme.Round(new RectangleF(rr.X, rr.Y, S(4), rr.Height), S(2)))
@@ -279,6 +282,18 @@ namespace TaePlan
                 }
                 TextRenderer.DrawText(g, ev.CleanTitle, f ?? fChip, tr, fc, F | TextFormatFlags.EndEllipsis);
             }
+        }
+
+        /// <summary>왼쪽 · 오른쪽 끝만 둥근 막대(여러 날 일정의 시작 · 끝)</summary>
+        static GraphicsPath SidesRound(RectangleF r, float left, float right)
+        {
+            var p = new GraphicsPath();
+            if (left > 0) { p.AddArc(r.X, r.Y, left * 2, left * 2, 180, 90); } else p.AddLine(r.X, r.Y, r.X, r.Y);
+            if (right > 0) { p.AddArc(r.Right - right * 2, r.Y, right * 2, right * 2, 270, 90); p.AddArc(r.Right - right * 2, r.Bottom - right * 2, right * 2, right * 2, 0, 90); }
+            else { p.AddLine(r.Right, r.Y, r.Right, r.Bottom); }
+            if (left > 0) p.AddArc(r.X, r.Bottom - left * 2, left * 2, left * 2, 90, 90); else p.AddLine(r.X, r.Bottom, r.X, r.Bottom);
+            p.CloseFigure();
+            return p;
         }
 
         // ── 마우스 ───────────────────────────────────────
