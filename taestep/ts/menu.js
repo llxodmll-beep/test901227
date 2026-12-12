@@ -1,0 +1,21 @@
+/* TAESTEP 메뉴 건너가기 — 교안 · 드론 · 문서 화면 위쪽에서 다른 메뉴로 한 번에 간다(메인을 거치지 않게).
+   · <script src="ts/menu.js" data-cur="deck|drone|doc"> 로 지금 메뉴를 알려 준다.
+   · 드론 · 문서는 관리자 전용이라 관리자에게만 보인다(access.js 가 html 에 is-admin 을 붙인다). */
+'use strict';
+(() => {
+  const cur = (document.currentScript && document.currentScript.dataset.cur) || '';
+  const css = `.tsm{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(150,190,255,.08);border:1px solid rgba(150,190,255,.16);flex:none;white-space:nowrap}
+.tsm a{display:inline-flex;align-items:center;min-height:28px;padding:0 11px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:0;color:#B4C3E2;text-decoration:none}
+.tsm a:hover{color:#fff;background:rgba(150,190,255,.14)}.tsm a.on{color:#010427;background:#EAF1FF}
+.tsm a[data-adm]{display:none}html.is-admin .tsm a[data-adm]{display:inline-flex}
+.hm-top .tsm{display:none}html.is-admin .hm-top .tsm{display:inline-flex}
+@media (max-width:980px){html.is-admin .hm-top .tsm{display:none}}
+@media (pointer:coarse){.tsm a{min-height:34px;padding:0 12px}}
+@media print{.tsm{display:none!important}}`;
+  const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  const it = [['home', '홈', './', 0], ['deck', '교안', './#slides', 0], ['drone', '드론', 'drone.html', 1], ['doc', '문서', 'doc.html', 1]];
+  const nav = document.createElement('nav'); nav.className = 'tsm'; nav.setAttribute('aria-label', 'TAESTEP 메뉴');
+  nav.innerHTML = it.map(([k, t, h, adm]) => `<a href="${h}"${k === cur ? ' class="on" aria-current="page"' : ''}${adm ? ' data-adm' : ''}>${t}</a>`).join('');
+  const put = () => { const back = document.querySelector('header.top a.back'); if (back) { back.replaceWith(nav); return; } const b = document.querySelector('.hm-top .brand'); if (b) b.after(nav); };
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', put); else put();
+})();

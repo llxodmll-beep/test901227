@@ -109,6 +109,8 @@ mark.fh{background:#FFE08A;color:#000}mark.fh.cur{background:#FF8A3D;box-shadow:
 .rel b{flex:1 1 0!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 nav.side a.tool{color:var(--muted);font-size:13px}
 @media print{@page{margin:0}html,body{background:#fff!important}header.top,nav.side,.banner,.view>.side,.dhead,.vbar,.vnote,.cmpbar,#snipBtn,dialog{display:none!important}.shell,.view{display:block}main{padding:0;display:block}.stage{border:0;padding:0;background:none;overflow:visible}.hpage{box-shadow:none;margin:0;break-after:page}mark.fh{background:none!important;box-shadow:none!important}.stage pre,.cmp{color:#000;margin:15mm;background:none}.stage img.pic{max-width:100%!important;width:auto!important}}
+/* 잠긴 화면(문서함 줄이 숨겨졌을 때): 안내 칸이 왼쪽 좁은 칸에 끼지 않게 */
+#nav[hidden]+main{grid-column:1/-1}#nav[hidden]+main>.card{max-width:460px;margin:8vh auto 0}
 @media (max-width:900px){.vbar{position:static}nav.side a.tool{display:none}.snips{grid-template-columns:minmax(0,1fr)}.shell{grid-template-columns:minmax(0,1fr)}nav.side{position:static;min-height:0;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid rgba(150,190,255,.14);padding:8px 14px;white-space:nowrap;background:rgba(1,4,39,.6)}nav.side .grp,nav.side a.off,nav.side a .grip,nav.side a .ren{display:none}nav.side a{flex:none}
  main{padding:14px 14px 60px}.view{grid-template-columns:minmax(0,1fr)}.wip{grid-template-columns:minmax(0,1fr) auto}.wip .steps,.wip .stg{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.brand h1 span{display:none}#q{order:5;flex-basis:100%;max-width:none;margin:0}.stage{padding:8px}.form{grid-template-columns:1fr}
  table.list thead{display:none}table.list td{display:none}table.list td:first-child{display:block}}
@@ -152,6 +154,7 @@ details.vnote[open]>summary{margin-bottom:6px;font-weight:700}
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
+<script src="ts/menu.js" data-cur="doc"></script>
 </head>
 <body>
 <header class="top">
