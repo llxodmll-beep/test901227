@@ -86,7 +86,7 @@ namespace TaeTools
         [DllImport("shell32.dll")] static extern IntPtr SHAppBarMessage(uint msg, ref APPBARDATA d);
 
         /// <summary>시험용 기록(환경 변수 TAETOOLS_TRACE=1 일 때만) — %LOCALAPPDATA%\TaeTools\trace.log</summary>
-        static void Trace(string s)
+        internal static void Trace(string s)
         {
             if (!TraceOn) return;
             try { File.AppendAllText(Path.Combine(Host.DataDir, "trace.log"), Environment.TickCount + " " + s + "\r\n"); } catch { }
