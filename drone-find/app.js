@@ -115,7 +115,7 @@
   function rankOf(n) { var r = 0; RANKS.forEach(function (x, i) { if (n >= x.s) r = i; }); return r; }
   function rankIco(r) { var h = ''; for (var i = 0; i < 5; i++) h += '<i class="' + (i <= r ? 'on' : '') + '"></i>'; return '<span class="chev">' + h + '</span>'; }
   var BADGES = [
-    { id: 'first', ico: '🛫', n: '첫 비행', d: '임무 1개 완료', t: function (b, ps) { return ps.some(function (p) { return b[p.id]; }); } },
+    { id: 'first', ico: '🛫', n: '첫 비행', d: '임무 1개 통과(60점 이상)', t: function (b, ps) { return ps.some(function (p) { return b[p.id] && b[p.id].score >= 60; }); } },
     { id: 's', ico: '🎯', n: '명사수', d: 'S등급(95점 이상)', t: function (b, ps) { return ps.some(function (p) { return b[p.id] && b[p.id].score >= 95; }); } },
     { id: 'fast', ico: '⚡', n: '번개 판독', d: '제한시간 절반 안에 80점', t: function (b, ps) { return ps.some(function (p) { return b[p.id] && b[p.id].fast; }); } },
     { id: 'voice', ico: '📢', n: '하늘의 목소리', d: '스피커 방송 100점', t: function (b, ps) { return ps.some(function (p) { return b[p.id] && b[p.id].speech >= 100; }); } },
