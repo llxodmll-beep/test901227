@@ -1,6 +1,7 @@
 // 프로그램 전체 흐름: 단추 · 달력 창 · 구글 연결 · 자동으로 다시 받기 · 알림
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -22,6 +23,11 @@ namespace TaePlan
         public readonly Store Store;
         public readonly bool Demo;
         public FloatButton Button;
+        public static bool Hosted;
+        public static Func<Rectangle> HostAnchor;
+        public static Action HostChanged;           // 오늘 일정 개수 등이 바뀌면 합친 프로그램의 단추를 다시 그림
+        public Rectangle Anchor { get { return Hosted && HostAnchor != null ? HostAnchor() : Button.Bounds; } }
+        void Redraw() { if (Hosted) { if (HostChanged != null) HostChanged(); } else if (Button != null) Button.Render(); }
         MainForm main;
         readonly Control ui;
         readonly Timer syncTimer = new Timer(), alarmTimer = new Timer();
@@ -34,13 +40,15 @@ namespace TaePlan
             ui = new Control(); ui.CreateControl();
             Directory.CreateDirectory(DataDir);
             IBackend b;
+            local = new LocalBackend(Path.Combine(DataDir, "local.json"));
+            var gas = new Gas { Url = Cfg.Get("url", ""), Token = Cfg.Get("token", "") };
             if (demo) b = new DemoBackend(DateTime.Today);
-            else b = new Gas { Url = Cfg.Get("url", ""), Token = Cfg.Get("token", "") };
+            else if (gas.Ready) b = gas;
+            else b = local;                                   // 연결 전: 이 PC 에만 저장하며 바로 쓴다
             Store = new Store(b, demo ? null : Path.Combine(DataDir, "cache.json"), Post);
-            Store.Changed += () => { if (Button != null) Button.Render(); };
+            Store.Changed += Redraw;
 
-            Button = new FloatButton(this);
-            Button.Show();
+            if (!Hosted) { Button = new FloatButton(this); Button.Show(); }
 
             syncTimer.Interval = 5 * 60 * 1000;               // 5분마다 구글에서 다시 받기(휴대폰에서 넣은 일정 반영)
             syncTimer.Tick += (s, e) => Refresh(true);
@@ -50,12 +58,10 @@ namespace TaePlan
             alarmTimer.Start();
             // 날짜가 바뀌면 단추의 날짜 · 개수도 바뀌도록 1분마다 다시 그림
             var tick = new Timer { Interval = 60 * 1000 };
-            tick.Tick += (s, e) => Button.Render();
+            tick.Tick += (s, e) => Redraw();
             tick.Start();
 
             Refresh(true);
-            if (!demo && !Connected)
-                Post(() => { ShowMain(); OpenSetup(); });
         }
 
         public void Post(Action a)
@@ -63,7 +69,9 @@ namespace TaePlan
             try { if (ui.IsHandleCreated) ui.BeginInvoke(a); } catch { }
         }
 
-        public bool Connected { get { return Demo || Store.Backend.Ready; } }
+        readonly LocalBackend local;
+        /// <summary>구글 캘린더에 이어져 있는가(아니면 이 PC 에만 저장)</summary>
+        public bool Connected { get { return Demo || Store.Backend is Gas; } }
 
         public bool AutoStart
         {
@@ -92,7 +100,6 @@ namespace TaePlan
         /// <summary>범위: 달력 창이 보고 있는 달 + 오늘부터 46일(마감 목록 · 알림용)</summary>
         public void Refresh(bool force)
         {
-            if (!Connected) return;
             DateTime from, to;
             if (main != null && !main.IsDisposed) { from = main.ViewFrom; to = main.ViewTo; }
             else
@@ -116,19 +123,39 @@ namespace TaePlan
             if (main != null && !main.IsDisposed) main.Invalidate(true);
         }
 
-        public bool EnsureConnected()
-        {
-            if (Connected) return true;
-            if (MessageBox.Show("먼저 구글 캘린더에 연결해야 일정을 넣을 수 있습니다.\n지금 연결할까요?", Title, MessageBoxButtons.YesNo) == DialogResult.Yes) OpenSetup();
-            return Connected;
-        }
+        /// <summary>연결 전에도 이 PC 에 저장되므로 언제나 넣을 수 있다</summary>
+        public bool EnsureConnected() { return true; }
 
         public void Connect(string url, string token)
         {
             Cfg.Set("url", url); Cfg.Set("token", token);
             var g = Store.Backend as Gas;
-            if (g != null) { g.Url = url; g.Token = token; }
+            if (g == null) { g = new Gas(); Store.Backend = g; }
+            g.Url = url; g.Token = token;
+            UploadLocal(g);
             Refresh(true);
+        }
+
+        /// <summary>연결 전에 이 PC 에 넣어 둔 일정을 구글 캘린더로 올린다</summary>
+        void UploadLocal(Gas g)
+        {
+            if (Demo || local.Count == 0) return;
+            var list = local.All();
+            if (MessageBox.Show("연결하기 전에 이 PC 에 넣어 둔 일정 " + list.Count + "건을 구글 캘린더로 올릴까요?\n(올리면 휴대폰 · 네이버 캘린더에서도 보입니다)", Title, MessageBoxButtons.YesNo) != DialogResult.Yes) return;
+            System.Threading.Tasks.Task.Factory.StartNew(() =>
+            {
+                int ok = 0; string err = null;
+                foreach (var e in list)
+                {
+                    try { var c = e.Clone(); c.Id = null; c.Series = false; c.Cal = null; g.Save(c, null); ok++; }
+                    catch (Exception ex) { err = ex.Message; break; }
+                }
+                Post(() =>
+                {
+                    if (err == null) { local.Clear(); Refresh(true); MessageBox.Show(ok + "건을 구글 캘린더로 올렸습니다.", Title); }
+                    else MessageBox.Show(ok + "건을 올리다가 멈췄습니다. 남은 일정은 이 PC 에 그대로 있습니다.\n\n" + err, Title);
+                });
+            });
         }
 
         string Token
@@ -221,8 +248,8 @@ namespace TaePlan
         {
             syncTimer.Stop(); alarmTimer.Stop();
             try { if (main != null && !main.IsDisposed) main.ReallyClose(); } catch { }
-            try { Button.Close(); } catch { }
-            ExitThread();
+            try { if (Button != null) Button.Close(); } catch { }
+            if (!Hosted) ExitThread();
         }
     }
 }

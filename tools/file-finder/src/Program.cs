@@ -7,11 +7,13 @@ using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 
+#if !TAETOOLS
 [assembly: AssemblyTitle("TAE FIND · 빠른 파일 찾기")]
 [assembly: AssemblyProduct("빠른 파일 찾기")]
 [assembly: AssemblyDescription("파일 이름으로 컴퓨터 안의 파일을 바로 찾는 프로그램")]
 [assembly: AssemblyVersion("1.1.0.0")]
 [assembly: AssemblyFileVersion("1.1.0.0")]
+#endif
 
 namespace QuickFind
 {
@@ -180,7 +182,7 @@ namespace QuickFind
         }
 
         // ── 시험: 폴더 하나를 훑고 찾기 결과를 파일로 남긴다 (화면 없음) ──
-        static int SelfTest(string root, string outFile)
+        internal static int SelfTest(string root, string outFile)
         {
             var sb = new StringBuilder();
             int fails = 0;

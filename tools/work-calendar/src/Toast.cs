@@ -19,8 +19,8 @@ namespace TaePlan
         {
             try { if (current != null && !current.IsDisposed) current.Close(); } catch { }
             var t = new Toast(head, body, accent, click);
-            var b = app.Button;
-            var wa = Screen.FromControl(b).WorkingArea;
+            var b = app.Anchor;
+            var wa = Screen.FromRectangle(b).WorkingArea;
             int x = b.Left - t.Width - FloatButton.Scale(8);
             if (x < wa.Left) x = b.Right + FloatButton.Scale(8);
             int y = Math.Max(wa.Top, Math.Min(wa.Bottom - t.Height, b.Top + b.Height / 2 - t.Height / 2));

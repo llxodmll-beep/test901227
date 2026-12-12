@@ -210,6 +210,10 @@ namespace TaePlan
     {
         public readonly TextBox Box = new TextBox();
         public string Hint = "Ctrl + Alt + F";
+        public Color HintColor = Theme.Dim;
+        public bool HintBorder = true;
+        public float Radius = 12;
+        public void SetHint(string h, Color c, bool border) { Hint = h; HintColor = c; HintBorder = border; PerformLayout(); Invalidate(); }
         float k;
         public SearchBox(float scale)
         {
@@ -227,7 +231,7 @@ namespace TaePlan
         protected override void OnClick(EventArgs e) { Box.Focus(); base.OnClick(e); }
         int HintW { get { return string.IsNullOrEmpty(Hint) ? 0 : TextRenderer.MeasureText(Hint, HintFont).Width + (int)(22 * k); } }
         Font hintFont;
-        Font HintFont { get { return hintFont ?? (hintFont = new Font("Segoe UI", 8.5f)); } }
+        Font HintFont { get { return hintFont ?? (hintFont = new Font("Malgun Gothic", 9f)); } }
         protected override void OnLayout(LayoutEventArgs e)
         {
             base.OnLayout(e);
@@ -242,7 +246,7 @@ namespace TaePlan
             g.Clear(Parent != null ? Parent.BackColor : Theme.Bg);
             var r = new RectangleF(1, 1, Width - 2.5f, Height - 2.5f);
             bool focus = Box.Focused;
-            using (var p = Theme.Round(r, 12 * k))
+            using (var p = Theme.Round(r, Radius * k))
             {
                 using (var b = new SolidBrush(Theme.Surface)) g.FillPath(b, p);
                 using (var pen = new Pen(focus ? Theme.Cyan : Theme.Line, focus ? 1.6f * k : 1f)) g.DrawPath(pen, p);
@@ -260,9 +264,10 @@ namespace TaePlan
                 var ts = TextRenderer.MeasureText(Hint, HintFont);
                 var hr = new RectangleF(Width - HintW - 2 * k, (Height - ts.Height - 8 * k) / 2, ts.Width + 14 * k, ts.Height + 8 * k);
                 hr.X = Width - hr.Width - 12 * k;
-                using (var p = Theme.Round(hr, 6 * k))
-                using (var pen = new Pen(Theme.Line)) g.DrawPath(pen, p);
-                TextRenderer.DrawText(g, Hint, HintFont, Rectangle.Round(hr), Theme.Dim, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+                if (HintBorder)
+                    using (var p = Theme.Round(hr, 6 * k))
+                    using (var pen = new Pen(Theme.Line)) g.DrawPath(pen, p);
+                TextRenderer.DrawText(g, Hint, HintFont, Rectangle.Round(hr), HintColor, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
             }
         }
     }

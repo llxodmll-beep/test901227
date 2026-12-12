@@ -60,6 +60,9 @@ namespace QuickFind
 
         public FloatButton Button;
         public SearchForm Search;
+        /// <summary>합친 프로그램(TAE 업무 도구) 안에서 돌 때: 단추는 그쪽이 그리고, 검색창은 그쪽 단추 옆에 뜬다</summary>
+        public static bool Hosted;
+        public static Func<Rectangle> HostAnchor;
         readonly Control ui;                      // 화면 쪽 일 넘기기용
         readonly List<FileSystemWatcher> watchers = new List<FileSystemWatcher>();
         readonly ConcurrentQueue<KeyValuePair<char, string>> events = new ConcurrentQueue<KeyValuePair<char, string>>();
@@ -78,9 +81,8 @@ namespace QuickFind
             catch { }
             dirtyVersion = Index.Version;
 
-            Button = new FloatButton(this);
             Search = new SearchForm(this);
-            Button.Show();
+            if (!Hosted) { Button = new FloatButton(this); Button.Show(); }
             applyTimer = new System.Threading.Timer(_ => ApplyEvents(), null, 1500, 1500);
 
             // 처음에는 저장해 둔 목록으로 바로 찾고, 뒤에서 새로 훑어 최신으로 바꾼다
@@ -225,7 +227,7 @@ namespace QuickFind
         // ── 화면 ─────────────────────────────────────────
         public void ShowSearch()
         {
-            Search.ShowNear(Button.Bounds);
+            Search.ShowNear(Hosted && HostAnchor != null ? HostAnchor() : Button.Bounds);
         }
 
         public void ToggleSearch()
@@ -267,9 +269,9 @@ namespace QuickFind
             StopWatchers();
             try { applyTimer.Dispose(); } catch { }
             if (!Scanning && Index.Version != dirtyVersion) SaveNow();
-            Button.Close();
+            if (Button != null) Button.Close();
             Search.Close();
-            ExitThread();
+            if (!Hosted) ExitThread();
         }
     }
 }
