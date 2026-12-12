@@ -484,7 +484,7 @@ namespace TaeTools
                     dragging = true; HideTip();
                     if (expanded) { expanded = false; anim.Stop(); t = 0; }
                 }
-                if (dragging) { mainLoc = new Point(downMain.X + dx, downMain.Y + dy); Render(); Trace("drag move cursor=" + c.X + "," + c.Y + " e=" + e.X + "," + e.Y); }
+                if (dragging) { mainLoc = new Point(downMain.X + dx, downMain.Y + dy); Render(); }
             }
             else if (pressed) { }
             else
@@ -553,8 +553,7 @@ namespace TaeTools
                 pressed = false; Capture = false;
                 if (dragging)
                 {
-                    var c = new Point(win.X + e.X, win.Y + e.Y);
-                    Trace("drag up e=" + e.X + "," + e.Y + " win=" + win.X + "," + win.Y + " cursor=" + Cursor.Position.X + "," + Cursor.Position.Y + " down=" + downScreen.X + "," + downScreen.Y + " downMain=" + downMain.X + "," + downMain.Y + " real=" + WinRect());   // 손을 뗀 그 순간의 자리(마지막 움직임이 늦게 와도 그대로)
+                    var c = new Point(win.X + e.X, win.Y + e.Y);   // 손을 뗀 그 순간의 자리(마지막 움직임이 늦게 와도 그대로)
                     mainLoc = new Point(downMain.X + c.X - downScreen.X, downMain.Y + c.Y - downScreen.Y);
                     EndDrag();
                 }

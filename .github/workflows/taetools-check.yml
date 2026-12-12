@@ -65,7 +65,7 @@ jobs:
       - name: Click test (corners x sizes, real mouse)
         shell: pwsh
         run: |
-          ./tools/tae-tools/clicktest.ps1 -Exe (Resolve-Path install\TaeTools.exe).Path -Rounds 1 -ShotDir shots
+          ./tools/tae-tools/clicktest.ps1 -Exe (Resolve-Path install\TaeTools.exe).Path -Rounds 3 -ShotDir shots
           "--- error.log ---"
           Get-Content "$env:LOCALAPPDATA\TaeTools\error.log" -ErrorAction SilentlyContinue
       - name: Print screenshots (base64 jpg)

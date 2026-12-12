@@ -55,7 +55,7 @@ function Click([int]$x, [int]$y) { [M]::SetCursorPos($x, $y) | Out-Null; Start-S
 function Jitter([int]$x, [int]$y) { [M]::SetCursorPos($x, $y) | Out-Null; Start-Sleep -Milliseconds 60; [M]::Down(); Start-Sleep -Milliseconds 40; [M]::SetCursorPos($x + 5, $y + 4) | Out-Null; Start-Sleep -Milliseconds 40; [M]::SetCursorPos($x + 6, $y - 3) | Out-Null; Start-Sleep -Milliseconds 40; [M]::Up() }
 function DblClick([int]$x, [int]$y) { [M]::SetCursorPos($x, $y) | Out-Null; Start-Sleep -Milliseconds 60; [M]::Down(); Start-Sleep -Milliseconds 40; [M]::Up(); Start-Sleep -Milliseconds 90; [M]::Down(); Start-Sleep -Milliseconds 40; [M]::Up() }
 function Drag([int]$x, [int]$y, [int]$tx, [int]$ty) {
-  [M]::SetCursorPos($x, $y) | Out-Null; Start-Sleep -Milliseconds 60; [M]::Down()
+  [M]::MoveTo($x, $y); Start-Sleep -Milliseconds 80; [M]::Down(); Start-Sleep -Milliseconds 60
   for ($k = 1; $k -le 12; $k++) { [M]::MoveTo([int]($x + ($tx - $x) * $k / 12), [int]($y + ($ty - $y) * $k / 12)); Start-Sleep -Milliseconds 25 }
   Start-Sleep -Milliseconds 60; [M]::Up()
 }
