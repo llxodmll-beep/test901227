@@ -384,6 +384,26 @@ async function extract(ext,buf){
 }
 const sha=async buf=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',buf))].map(b=>b.toString(16).padStart(2,'0')).join('');
 
+/* ---------- HWP → HWPX (rhwp 0.9.2 · MIT, HWP 를 넣을 때만 받는다) ---------- */
+let rhwp=null;const rhwpBase=new URL('ts/vendor/rhwp/',location.href).href;
+async function hwpToHwpx(buf){
+  if(!rhwp){let cx=null,lf='';globalThis.measureTextWidth=(font,text)=>{if(!cx)cx=document.createElement('canvas').getContext('2d');if(font!==lf){cx.font=font;lf=font}return cx.measureText(text).width};
+    const m=await import(rhwpBase+'rhwp.js');await m.default({module_or_path:rhwpBase+'rhwp_bg.wasm'});rhwp=m}
+  const u8=new Uint8Array(buf.slice(0));if(!(u8[0]===0xD0&&u8[1]===0xCF&&u8[2]===0x11&&u8[3]===0xE0))throw new Error('한글 5.0 형식(hwp)이 아닙니다');
+  const d=new rhwp.HwpDocument(u8);
+  try{const e=d.exportHwpxWithReport();let loss=[];try{loss=(JSON.parse(e.contentLoss()).losses||[]).map(l=>String(l.message||l.kind||l.code||l.feature||JSON.stringify(l)).slice(0,80))}catch{}
+    const out=e.takeBytes(),ab=out.buffer.slice(out.byteOffset,out.byteOffset+out.byteLength);
+    try{await hwpxParse(ab.slice(0))}catch(x){throw new Error('바꾼 파일을 다시 읽지 못했습니다')}
+    return{bytes:ab,loss}}
+  finally{try{d.free()}catch{}}
+}
+/* 이미 들어 있는 hwp 판을 그 자리에서 hwpx 로 (원본 hwp 는 v.orig 로 남긴다) */
+async function convertVer(d,n){const v=d.vers[n];if(!v||v.ext!=='hwp')return false;const o=await getFile(v.fid),c=await hwpToHwpx(b642u8(o.b64).buffer),name=String(v.fname||d.title+'.hwp').replace(/\.hwp$/i,'')+'.hwpx';
+  const ex=await extract('hwpx',c.bytes.slice(0)),fid=await putFile(c.bytes,name,'');v.orig={fid:v.fid,fname:v.fname||d.title+'.hwp',size:v.size};v.fid=fid;v.fname=name;v.ext='hwpx';v.size=c.bytes.byteLength;v.pages=ex.pages||0;v.conv={loss:c.loss.length,what:c.loss.slice(0,5)};
+  if(cur(d)===v){d.pv=(ex.text||'').replace(/\n{2,}/g,'\n').slice(0,260);if(ex.text)TXT[d.id]=ex.text.slice(0,TXMAX)}return true}
+async function convertAll(){const L=S.docs.filter(d=>d.vers.some(v=>v.ext==='hwp'));let ok=0,bad=0,k=0;const tot=L.reduce((a,d)=>a+d.vers.filter(v=>v.ext==='hwp').length,0);
+  for(const d of L)for(let i=0;i<d.vers.length;i++){if(d.vers[i].ext!=='hwp')continue;setSave(`HWP → HWPX ${++k} / ${tot} — ${d.title}`);try{await convertVer(d,i);ok++}catch(e){bad++;d.vers[i].convErr=String((e&&e.message)||e).slice(0,120);if(e&&(e.code==='notoken'||e.code==='nokey')){fail(e);save(true);render();return}}}
+  save(true);viewing.n=-1;render();setSave(`HWPX 로 ${ok}건 바꿨습니다${bad?` · ${bad}건은 바꾸지 못해 hwp 그대로 둡니다`:''}`,!!bad)}
 /* ---------- 가져오기 ---------- */
 async function gather(dt){ // 끌어다 놓은 파일 · 폴더(안쪽까지)
   const out=[],items=[...(dt.items||[])].map(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry()).filter(Boolean);
@@ -395,9 +415,11 @@ async function gather(dt){ // 끌어다 놓은 파일 · 폴더(안쪽까지)
 async function importList(list,opt={}){
   list=list.filter(f=>!/^(\.|~\$)|\.(tmp|lnk|ini|db)$/i.test(f.name));if(!list.length){setSave('넣을 파일이 없습니다');return}
   setSave(`파일 ${list.length}개 읽는 중…`);const rows=[];
-  for(const f of list){const ext=(f.name.split('.').pop()||'').toLowerCase(),r={f,ext,title:f.name.replace(/\.[^.]+$/,''),size:f.bytes.byteLength};
+  for(const f of list){let ext=(f.name.split('.').pop()||'').toLowerCase(),conv=null,convErr='',oh='';
+    if(ext==='hwp'&&f.bytes.byteLength<=MAX){setSave(`HWP → HWPX 바꾸는 중 — ${f.name}`);oh=await sha(f.bytes);try{const c=await hwpToHwpx(f.bytes);f.orig={name:f.name,bytes:f.bytes,type:f.type||''};f.bytes=c.bytes;f.name=f.name.replace(/\.hwp$/i,'')+'.hwpx';f.type='';ext='hwpx';conv=c}catch(e){convErr=String((e&&e.message)||e).slice(0,120)}}
+    const r={f,ext,title:f.name.replace(/\.[^.]+$/,''),size:f.bytes.byteLength,conv,convErr};
     if(r.size>MAX){r.skip='20MB 를 넘습니다';rows.push(r);continue}
-    r.hash=await sha(f.bytes);r.key=normKey(f.name);
+    r.hash=oh||await sha(f.bytes);r.key=normKey(f.name);
     const same=S.docs.find(d=>d.vers.some(v=>v.hash===r.hash));if(same&&opt.quiet){r.skip=`이미 있습니다 — 「${same.title}」`;r.same=same;rows.push(r);continue}
     if(same||rows.some(x=>!x.skip&&x.hash===r.hash)){r.dup=same||true;r.how='new';rows.push(r);continue} // 내용이 같아도 따로 넣는다(사용자 결정 2026-12-08)
     r.hit=S.docs.find(d=>normKey(d.title)===r.key);r.peer=rows.find(x=>!x.skip&&x.key===r.key);r.how=r.hit||r.peer?'ver':'new';rows.push(r)}
@@ -408,7 +430,7 @@ async function importList(list,opt={}){
     const ok=await new Promise(res=>{const d=$('#dlg');
       d.innerHTML=`<form method="dialog" class="dlg"><h3>파일 ${rows.length}개 가져오기</h3>
        <label class="row">넣을 문서함 <select id="impBox" style="padding:6px 10px;border-radius:8px;border:1px solid var(--ls);background:var(--s1)">${S.boxes.map(b=>`<option value="${b.id}"${b.id===target?' selected':''}>${esc(b.name)}</option>`).join('')}</select><span class="muted" style="font-size:12.5px">새 문서만 여기에 들어가고, 새 판은 원래 문서를 따라갑니다</span></label>
-       <div class="files">${rows.map((r,i)=>`<div class="fr${r.skip?' skip':''}"><div><b>${esc(r.f.name)}</b><small>${fsize(r.size)}${r.skip?' · '+esc(r.skip):r.dup?` · 같은 내용의 파일이 ${r.dup===true?'함께 들어옵니다':`이미 있습니다 — 「${esc(r.dup.title)}」`} · 그래도 따로 넣습니다`:r.hit?` · 같은 이름의 문서가 있습니다 — 「${esc(r.hit.title)}」(${r.hit.vers.length}판)`:r.peer?' · 함께 넣는 파일과 같은 문서로 보입니다':''}</small></div>
+       <div class="files">${rows.map((r,i)=>`<div class="fr${r.skip?' skip':''}"><div><b>${esc(r.f.name)}</b><small>${fsize(r.size)}${r.conv?` · <b style="color:var(--ok)">HWP → HWPX 로 바꿔 넣습니다</b>(원본 hwp 도 함께 보관${r.conv.loss.length?` · 옮기지 못한 항목 ${r.conv.loss.length}개`:''})`:r.convErr?` · <b style="color:var(--warn)">HWPX 로 바꾸지 못해 hwp 그대로 넣습니다</b> (${esc(r.convErr)})`:''}${r.skip?' · '+esc(r.skip):r.dup?` · 같은 내용의 파일이 ${r.dup===true?'함께 들어옵니다':`이미 있습니다 — 「${esc(r.dup.title)}」`} · 그래도 따로 넣습니다`:r.hit?` · 같은 이름의 문서가 있습니다 — 「${esc(r.hit.title)}」(${r.hit.vers.length}판)`:r.peer?' · 함께 넣는 파일과 같은 문서로 보입니다':''}</small></div>
         ${r.skip?'<span class="pill p-n">건너뜀</span>':r.dup?`<select data-how="${i}"><option value="new">따로 넣기</option><option value="skip">건너뛰기</option></select>`:r.hit||r.peer?`<select data-how="${i}"><option value="ver">새 판으로 넣기</option><option value="new">따로 넣기</option><option value="skip">건너뛰기</option></select>`:'<span class="pill p-c">새 문서</span>'}</div>`).join('')}</div>
        <p class="muted" style="margin:0;font-size:12.5px">파일은 관리자 열쇠로 암호화해서 저장소에 올립니다. 파일 이름은 암호화된 목록 안에만 남습니다. 개인정보(주민번호 · 연락처 명단 등)가 든 문서는 꼭 필요한 것만 넣으세요.</p>
        <div class="end"><button class="btn" value="no">취소</button><button class="btn pri" value="ok">${live.length}개 넣기</button></div></form>`;
@@ -419,7 +441,7 @@ async function importList(list,opt={}){
   for(const r of rows){if(r.skip||r.how==='skip')continue;
     try{setSave(`올리는 중 ${n+nv+1} / ${live.length} — ${r.f.name}`);
       const ex=await extract(r.ext,r.f.bytes),fid=await putFile(r.f.bytes,r.f.name,r.f.type||MIME[r.ext]||''),at=r.f.at||new Date().toISOString();
-      const v={fid,fname:r.f.name,ext:r.ext,size:r.size,hash:r.hash,at,note:r.f.note||'',pages:ex.pages||0};if(r.f.src)v.src=r.f.src;
+      const v={fid,fname:r.f.name,ext:r.ext,size:r.size,hash:r.hash,at,note:r.f.note||'',pages:ex.pages||0};if(r.f.src)v.src=r.f.src;if(r.f.orig){v.orig={fid:await putFile(r.f.orig.bytes,r.f.orig.name,r.f.orig.type),fname:r.f.orig.name,size:r.f.orig.bytes.byteLength};v.conv={loss:r.conv.loss.length,what:r.conv.loss.slice(0,5)}}else if(r.convErr)v.convErr=r.convErr;
       let d=r.how==='ver'?(r.hit||made[r.key]):null;
       if(d){d.vers.push(v);d.vers.sort((a,b)=>String(a.at).localeCompare(String(b.at)));d.at=cur(d).at;nv++}
       else{const t=baseTitle(r.f.name)||r.title,c=classify(t);d={id:'k'+uid(),title:t,box:(opt.boxOf&&opt.boxOf(r))||opt.box||target,kind:c.kind,work:c.work,year:c.year||String(at).slice(0,4),stage:'초안',due:'',why:'',note:'',created:at,at,vers:[v]};S.docs.push(d);n++}
@@ -481,6 +503,7 @@ function homeView(){
   return `<div class="htiles">${tile('data-go="find"','전체 문서',S.docs.length,'건',`문서함 ${S.boxes.length}개`)}${tile('data-go="box-wip"','작성 중',W.length,'건',W.length?'기한이 가까운 순으로 아래에':'문서함을 「작성 중」으로 바꾸면 여기에')}${tile(DUE.length?'data-act="todue"':'data-go="box-wip"','기한 임박',DUE.length,'건',DUE.length?(late?`지난 것 ${late}건 포함 · 14일 안`:'14일 안에 기한이 오는 문서'):'14일 안에 기한이 오는 문서 없음',late?'warn':'')}${tile('data-go="box-best"','베스트',B.length,'건',B.length?'다음 문서의 본보기':'문서를 열어 [베스트로]')}</div>
   <label class="drop slim"><input type="file" hidden multiple data-pick><b>파일 · 폴더를 끌어다 놓거나 눌러서 넣기</b><small>hwpx · hwp · docx · pdf · xlsx · pptx · 그림 · txt · 암호화해서 저장 · 파일 하나 20MB 까지</small></label>
   ${A.length?`<section class="card arrive"><h3>${S.docs.length?'새로 도착한 문서':'DPV 문서함의 문서를 옮겨 옵니다'} <small>${A.length}개 파일 · Claude 가 써 준 문서도 여기로 도착합니다</small></h3><p class="muted" style="margin:0 0 12px;font-size:13.5px">${S.docs.length?'가져오면 「작성 중」에 들어갑니다. 같은 문서의 새 판은 원래 문서에 판으로 붙습니다.':'판(v2 · v4 …)은 한 문서로 묶고, 양식 · 골격은 「양식」에, 나머지는 「보관」에 넣습니다. 베스트와 작성 중은 직접 고르세요. DPV 쪽 원본은 그대로 둡니다.'}</p><div class="row"><button class="btn pri" data-act="arrive">${A.length}개 가져오기</button><span class="muted" style="font-size:12.5px">${A.slice(0,3).map(x=>esc(x.name)).join(' · ')}${A.length>3?' …':''}</span></div></section>`:''}
+  ${(n=>n?`<section class="card"><h3>hwp 문서 ${n}건 <small>화면에서 볼 수 없는 예전 한글 형식</small></h3><div class="row"><button class="btn pri" data-act="tohwpxall">모두 HWPX 로 바꾸기</button><span class="muted" style="font-size:13px">바꾸면 화면에서 보고 찾을 수 있습니다. 원본 hwp 는 함께 보관합니다.</span></div></section>`:'')(S.docs.filter(d=>cur(d).ext==='hwp').length)}
   ${DUE.length?`<section class="card" id="dueCard"><h3>기한이 가까운 문서 <small>14일 안 · 지난 것 먼저</small></h3>${DUE.map(row).join('')}</section>`:''}
   ${PIN.length?`<section class="card"><h3>고정한 문서 <small>문서를 열어 [★ 고정]으로 넣고 뺍니다</small></h3><div class="grid">${PIN.map(d=>card(d)).join('')}</div></section>`:''}
   ${W2.length?`<section class="card"><h3>작성 중 <small>${DUE.length?'위에 나온 문서 말고 ':''}${W2.length}건</small></h3>${W2.map(row).join('')}</section>`:''}
@@ -508,12 +531,13 @@ async function openVer(d,n){
 function paginate(root){for(const pg of [...root.querySelectorAll('.hpage')]){let cur=pg,n=0;while(n++<300){const H=parseFloat(cur.style.minHeight)*96/72;if(!H||cur.scrollHeight<=H*1.03)break;const lim=cur.getBoundingClientRect().top+H-parseFloat(getComputedStyle(cur).paddingBottom),ks=[...cur.children],i=ks.findIndex((k,x)=>x>0&&k.getBoundingClientRect().bottom>lim+2);if(i<1)break;const nx=cur.cloneNode(false);ks.slice(i).forEach(k=>nx.appendChild(k));cur.after(nx);cur=nx}}}
 function paintStage(){const st=$('#stage');if(!st)return;const d=docOf(viewing.id);if(!d)return;const v=d.vers[viewing.n]||{};if(cmp.on&&cmp.id===d.id){cmpPaint(d);return}
   st.innerHTML=viewing.msg&&!viewing.kind?`<div class="noview muted">${esc(viewing.msg)}</div>`
-   :viewing.kind==='hwpx'?`<details class="vnote"><summary>화면 보기는 한글과 조금 다를 수 있습니다 — 최종 모양은 [내려받기]로 확인</summary>문서에 쓴 글꼴이 이 기기에 없으면 줄 바꿈이 달라지고, 머리말 · 쪽 번호 · 각주 · 수식은 나오지 않습니다.${viewing.np&&viewing.np.length?` <b style="color:var(--warn)">그림 ${viewing.np.length}개는 브라우저가 그리지 못하는 형식(${esc([...new Set(viewing.np)].map(x=>'.'+x).join(' · '))})이라 빈 칸으로 나옵니다.</b>`:''}</details><div id="hz">${viewing.html}</div>`
+   :viewing.kind==='hwpx'?`${v.conv?`<p class="vnote">hwp 를 HWPX 로 바꾼 문서입니다${v.conv.loss?` — <b style="color:var(--warn)">옮기지 못한 항목 ${v.conv.loss}개</b>${(v.conv.what||[]).length?` (${esc(v.conv.what.join(' · '))})`:''}`:''}. 원본 hwp 는 판 이력의 [원본 hwp]에서 받을 수 있습니다.</p>`:''}<details class="vnote"><summary>화면 보기는 한글과 조금 다를 수 있습니다 — 최종 모양은 [내려받기]로 확인</summary>문서에 쓴 글꼴이 이 기기에 없으면 줄 바꿈이 달라지고, 머리말 · 쪽 번호 · 각주 · 수식은 나오지 않습니다.${viewing.np&&viewing.np.length?` <b style="color:var(--warn)">그림 ${viewing.np.length}개는 브라우저가 그리지 못하는 형식(${esc([...new Set(viewing.np)].map(x=>'.'+x).join(' · '))})이라 빈 칸으로 나옵니다.</b>`:''}</details>${viewing.html?'':'<div class="noview"><b>화면에 그릴 내용이 없습니다</b><span class="muted">빈 문서이거나, 수식 · 차트처럼 화면 보기에 나오지 않는 것만 든 문서입니다. [내려받기]로 한글에서 확인하세요.</span></div>'}<div id="hz">${viewing.html}</div>`
    :viewing.kind==='pdf'&&TOUCH?`<div class="noview"><b>PDF 문서</b><span class="muted">휴대전화 · 태블릿에서는 PDF 를 화면 안에 끼워 보여 줄 수 없어 새 창으로 엽니다.</span><p style="margin:16px 0 0"><a class="btn pri" href="${viewing.url}" target="_blank" rel="noopener">PDF 열기</a></p></div>`
    :viewing.kind==='pdf'?`<iframe src="${viewing.url}" title="문서"></iframe><p class="row" style="margin:10px 0 0"><a class="btn sm" href="${viewing.url}" target="_blank" rel="noopener">새 창으로 크게 보기</a></p>`
    :viewing.kind==='img'?`<img class="pic" src="${viewing.url}" alt="">`
    :viewing.kind==='txt'?`${v.ext==='docx'?'<p class="vnote">docx 는 글만 보여 줍니다. 서식은 [내려받기]로 확인하세요.</p>':''}<pre>${viewing.html}</pre>`
    :viewing.kind==='err'?`<div class="noview"><b>열지 못했습니다</b><span class="muted">${esc(viewing.msg)}</span></div>`
+   :v.ext==='hwp'?`<div class="noview"><b>hwp 파일은 화면에서 볼 수 없습니다</b><span class="muted">HWPX 로 바꾸면 화면에서 보고, 찾고, 쪽 모습도 나옵니다. 원본 hwp 는 그대로 함께 보관합니다.${v.convErr?` 앞서 바꾸지 못했습니다(${esc(v.convErr)}).`:''}</span><p style="margin:14px 0 0"><button class="btn pri" data-act="tohwpx">HWPX 로 바꾸기</button></p></div>`
    :`<div class="noview"><b>.${esc(v.ext)} 파일은 화면에서 볼 수 없습니다</b><span class="muted">보관 · 찾기 · 내려받기는 됩니다. [내려받기]로 받아 원래 프로그램에서 여세요.</span></div>`;
   const hz=$('#hz');if(hz&&viewing.pw){hz.style.zoom='';paginate(hz)}applyZoom();if(fnd.q&&viewing.kind){findPaint(fnd.jump);fnd.jump=false}
 }
@@ -524,7 +548,7 @@ function docView(d){
    <div class="row">${d.box==='wip'?`<span class="pill p-c">${esc(d.stage||'초안')}</span>${dday(d)}`:''}<button class="btn" data-act="down" data-n="${n}">내려받기 <small>.${esc((d.vers[n]||v).ext)}</small></button>${d.box==='best'?'':`<button class="btn" data-act="tobest">베스트로</button>`}${d.box==='form'?`<button class="btn pri" data-act="fromform">이 양식으로 새 문서</button>`:''}<button class="btn" data-act="pin" aria-pressed="${!!d.pin}" title="첫 화면 맨 위에 둡니다">${d.pin?'★ 고정됨':'☆ 고정'}</button><button class="btn danger" data-act="deldoc" title="휴지통으로 옮깁니다 — 되살릴 수 있습니다">삭제</button></div></div>
   <div class="view"><div class="stagecol"><div class="vbar"><input type="search" id="fq" placeholder="문서 안에서 찾기" value="${esc(fnd.q)}" autocomplete="off" aria-label="문서 안에서 찾기"><span id="fn"></span><button class="btn sm" data-act="fstep" data-v="-1" title="이전 (Shift Enter)">▲</button><button class="btn sm" data-act="fstep" data-v="1" title="다음 (Enter)">▼</button><i class="sp"></i><button class="btn sm" data-act="zoom" data-v="-" title="작게">−</button><span id="zv">100%</span><button class="btn sm" data-act="zoom" data-v="+" title="크게">＋</button><button class="btn sm" data-act="zoom" data-v="fit">맞춤</button>${d.vers.length>1?`<button class="btn sm vb" data-act="cmp" aria-pressed="${cmp.on&&cmp.id===d.id}">판 비교</button>`:''}<button class="btn sm" data-act="copyall" title="본문 글 전체를 복사합니다">본문 복사</button><button class="btn sm" data-act="lint">결재 전 점검</button><button class="btn sm" data-act="print">인쇄 · PDF</button></div><div class="stage" id="stage"><div class="noview muted">여는 중…</div></div></div>
   <div class="side">
-   <div class="card"><h5>판 이력 <span>${d.vers.length}판</span></h5>${[...d.vers].map((x,i)=>[x,i]).reverse().map(([x,i])=>`<div class="ver${i===n?' on':''}" data-act="ver" data-n="${i}"><b>${i+1}판${i===d.vers.length-1?' (지금)':''}</b><span>${day(x.at)} · ${fsize(x.size)}${x.note?`<small>${esc(x.note)}</small>`:''}</span><button class="x" data-act="down" data-n="${i}" title="이 판 내려받기">받기</button></div>`).join('')}
+   <div class="card"><h5>판 이력 <span>${d.vers.length}판</span></h5>${[...d.vers].map((x,i)=>[x,i]).reverse().map(([x,i])=>`<div class="ver${i===n?' on':''}" data-act="ver" data-n="${i}"><b>${i+1}판${i===d.vers.length-1?' (지금)':''}</b><span>${day(x.at)} · ${fsize(x.size)}${x.note?`<small>${esc(x.note)}</small>`:''}</span><button class="x" data-act="down" data-n="${i}" title="이 판 내려받기">받기</button>${x.orig?`<button class="x" data-act="downorig" data-n="${i}" title="바꾸기 전 원본 hwp 내려받기">원본 hwp</button>`:''}</div>`).join('')}
     <p class="row" style="margin:10px 0 0"><label class="btn sm">새 판 올리기<input type="file" hidden data-newver></label>${d.vers.length>1?'<button class="btn sm" data-act="cmp">판 비교</button>':'<span class="muted" style="font-size:12px">판이 둘 이상이면 [판 비교]가 됩니다</span>'}</p></div>
    <div class="card"><h5>정보</h5><div class="form">
     <label class="wide">제목<input type="text" data-f="title" value="${esc(d.title)}"></label>
@@ -561,7 +585,7 @@ addEventListener('hashchange',()=>{SEL.clear();ui.pick=false;if(!route().startsW
 const ask=(title,val='',ph='')=>new Promise(res=>{const d=$('#dlg');d.innerHTML=`<form method="dialog" class="dlg"><h3>${esc(title)}</h3><input id="askIn" type="text" value="${esc(val)}" placeholder="${esc(ph)}" autocomplete="off" style="padding:10px 12px;border-radius:9px;border:1px solid var(--ls);background:var(--s1)"><div class="end"><button class="btn" value="no">취소</button><button class="btn pri" value="ok">확인</button></div></form>`;d.onclose=()=>res(d.returnValue==='ok'?($('#askIn').value||'').trim():null);d.showModal();setTimeout(()=>{const i=$('#askIn');if(i){i.focus();i.select()}},30)});
 function armed(b,msg='한 번 더 누르면 지웁니다'){if(b.dataset.armed)return true;const t=b.textContent;b.dataset.armed='1';b.textContent=msg;setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent=t}},3000);return false}
 async function moveDoc(d,to){if(!d||d.box===to||!box(to))return;if(to==='best'&&!d.why){const w=await ask('왜 베스트인지 한 줄로 적어 주세요','','예: 근거 → 현황 → 요청 흐름이 좋음');if(w===null)return;d.why=w}d.box=to;save();render();setSave(`「${d.title}」 → ${boxName(to)}`)}
-async function download(d,n){const v=d.vers[n];try{setSave('내려받는 중…');const o=await getFile(v.fid),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b642u8(o.b64)],{type:o.type||'application/octet-stream'}));a.download=d.title+(d.vers.length>1?` v${n+1}`:'')+'.'+v.ext;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);setSave('내려받았습니다')}catch(e){setSave(e.message,true)}}
+async function download(d,n,orig){let v=d.vers[n];if(orig){if(!v.orig)return;v={fid:v.orig.fid,ext:'hwp'}}try{setSave('내려받는 중…');const o=await getFile(v.fid),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b642u8(o.b64)],{type:o.type||'application/octet-stream'}));a.download=d.title+(d.vers.length>1?` v${n+1}`:'')+'.'+v.ext;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);setSave('내려받았습니다')}catch(e){setSave(e.message,true)}}
 document.addEventListener('click',async e=>{
   const g=e.target.closest('[data-act]');
   if(g){const a=g.dataset,d=route().startsWith('d-')?docOf(route().slice(2)):null;e.preventDefault();
@@ -597,6 +621,9 @@ document.addEventListener('click',async e=>{
       case 'boxdel':{const b=box(a.id);if(S.docs.some(x=>x.box===a.id)){setSave('문서가 들어 있어 지울 수 없습니다 — 먼저 다른 문서함으로 옮기세요',true);break}if(!armed(g))break;S.boxes=S.boxes.filter(x=>x!==b);save();go('home');break}
       case 'ver':cmp.on=false;{const b=$('[data-act="cmp"].vb');if(b)b.setAttribute('aria-pressed','false')}if(d)openVer(d,+a.n).then(()=>{$$('.ver').forEach(x=>x.classList.toggle('on',+x.dataset.n===+a.n))});break;
       case 'down':e.stopPropagation();if(d)download(d,+a.n);break;
+      case 'downorig':e.stopPropagation();if(d)download(d,+a.n,true);break;
+      case 'tohwpx':if(d){setSave('HWP → HWPX 바꾸는 중…');try{const n=viewing.id===d.id&&viewing.n>=0?viewing.n:d.vers.length-1;await convertVer(d,n);save(true);viewing.n=-1;render();setSave('HWPX 로 바꿨습니다 — 원본 hwp 는 판 이력의 [원본 hwp]에서 받습니다')}catch(e){if(e&&(e.code==='notoken'||e.code==='nokey'))fail(e);else setSave('HWPX 로 바꾸지 못했습니다 — '+((e&&e.message)||e),true)}}break;
+      case 'tohwpxall':await convertAll();break;
       case 'tobest':if(d)moveDoc(d,'best');break;
       case 'fromform':{if(!d)break;const t=await ask('새 문서 제목',d.title.replace(/\s*[\(（]?(양식|견본|골격)[^)）]*[\)）]?\s*/g,' ').trim()||d.title);if(!t)break;const v=cur(d),c=classify(t),nd={id:'k'+uid(),title:t,box:'wip',kind:c.kind==='미분류'?d.kind:c.kind,work:c.work,year:String(new Date().getFullYear()),stage:'초안',due:'',why:'',note:`「${d.title}」 ${d.box==='form'?'양식':'본보기'}에서 시작`,created:new Date().toISOString(),at:new Date().toISOString(),pv:d.pv||'',vers:[Object.assign({},v,{at:new Date().toISOString(),note:(d.box==='form'?'양식':'본보기')+'에서 시작'})]};S.docs.push(nd);if(TXT[d.id])TXT[nd.id]=TXT[d.id];save(true);go('d-'+nd.id);break}
       case 'deldoc':if(d&&await sure('이 문서를 삭제할까요?',`<p style="margin:0"><b>「${esc(d.title)}」</b>${d.vers.length>1?` (${d.vers.length}판 모두)`:''}을 휴지통으로 옮깁니다.</p><p class="muted" style="margin:0;font-size:12.5px">휴지통에서 언제든 되살릴 수 있습니다.</p>`,'삭제')){const b=d.box;trashDocs([d]);go('box-'+b)}break;
@@ -619,9 +646,9 @@ document.addEventListener('input',onField);document.addEventListener('change',on
 document.addEventListener('change',async e=>{const el=e.target;
   if(el.id==='pick'||el.matches('[data-pick]')){const f=[...el.files];el.value='';if(f.length)importFiles(f);return}
   if(el.matches('[data-newver]')){const f=el.files[0];el.value='';const d=docOf(route().slice(2));if(!f||!d)return;
-    try{if(f.size>MAX)throw new Error('20MB 를 넘습니다');const bytes=await f.arrayBuffer(),hash=await sha(bytes),ext=(f.name.split('.').pop()||'').toLowerCase();if(d.vers.some(v=>v.hash===hash)){setSave('같은 파일이 이미 판으로 들어 있습니다',true);return}
-      const note=await ask('이 판에서 바뀐 점 (한 줄, 비워도 됩니다)','','예: 집행액 · 붙임 2 수정');if(note===null)return;setSave('올리는 중…');const ex=await extract(ext,bytes),fid=await putFile(bytes,f.name,f.type||MIME[ext]||'');
-      d.vers.push({fid,fname:f.name,ext,size:f.size,hash,at:new Date().toISOString(),note,pages:ex.pages||0});d.at=cur(d).at;d.pv=(ex.text||'').replace(/\n{2,}/g,'\n').slice(0,260);if(ex.text)TXT[d.id]=ex.text.slice(0,TXMAX);save(true);viewing.n=-1;render();setSave(`${d.vers.length}판을 올렸습니다`)}catch(err){fail(err)}}
+    try{if(f.size>MAX)throw new Error('20MB 를 넘습니다');let bytes=await f.arrayBuffer(),ext=(f.name.split('.').pop()||'').toLowerCase(),fname=f.name,orig=null,conv=null;const hash=await sha(bytes);if(d.vers.some(v=>v.hash===hash)){setSave('같은 파일이 이미 판으로 들어 있습니다',true);return}
+      const note=await ask('이 판에서 바뀐 점 (한 줄, 비워도 됩니다)','','예: 집행액 · 붙임 2 수정');if(note===null)return;if(ext==='hwp'){setSave('HWP → HWPX 바꾸는 중…');try{conv=await hwpToHwpx(bytes);orig={bytes,name:f.name};bytes=conv.bytes;fname=f.name.replace(/\.hwp$/i,'')+'.hwpx';ext='hwpx'}catch(e){}}setSave('올리는 중…');const ex=await extract(ext,bytes),fid=await putFile(bytes,fname,orig?'':f.type||MIME[ext]||''),nv={fid,fname,ext,size:bytes.byteLength,hash,at:new Date().toISOString(),note,pages:ex.pages||0};if(orig){nv.orig={fid:await putFile(orig.bytes,orig.name,''),fname:orig.name,size:orig.bytes.byteLength};nv.conv={loss:conv.loss.length,what:conv.loss.slice(0,5)}}
+      d.vers.push(nv);d.at=cur(d).at;d.pv=(ex.text||'').replace(/\n{2,}/g,'\n').slice(0,260);if(ex.text)TXT[d.id]=ex.text.slice(0,TXMAX);save(true);viewing.n=-1;render();setSave(`${d.vers.length}판을 올렸습니다`)}catch(err){fail(err)}}
 });
 let qT=0;$('#q').addEventListener('input',e=>{ui.q=e.target.value;clearTimeout(qT);qT=setTimeout(()=>{if(route().startsWith('d-'))go('find');else render()},160)});
 /* 파일 끌어다 놓기(어디에나) · 문서를 문서함으로 끌기 */
@@ -827,7 +854,7 @@ async function backup(){const total=S.docs.reduce((a,d)=>a+d.vers.reduce((b,v)=>
   const dl=$('#dlg'),ok=await new Promise(res=>{dl.innerHTML=`<form method="dialog" class="dlg"><h3>전체 백업 받기</h3><p style="margin:0">문서 ${S.docs.length}건 · 파일 ${nf}개(약 ${fsize(total)})의 <b>암호를 풀어</b> ZIP 하나로 이 기기에 내려받습니다. 문서함마다 폴더로 나뉘고, 판은 「제목 v2」처럼 붙습니다. 목록 · 메모 · 문구 모음은 <span class="mono">목록.json</span> 에 들어갑니다.</p><p class="muted" style="margin:0;font-size:12.5px">받은 ZIP 은 암호화되어 있지 않습니다. 함께 쓰는 컴퓨터라면 받은 뒤 옮기고 지우세요.</p><div class="end"><button class="btn" value="no">취소</button><button class="btn pri" value="ok">백업 받기</button></div></form>`;dl.onclose=()=>res(dl.returnValue==='ok');dl.showModal()});
   if(!ok)return;const files=[],names=new Set(),clean=s=>String(s).replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_').replace(/\s+/g,' ').trim().slice(0,90)||'문서';let k=0,bad=0;
   for(const d of S.docs)for(let i=0;i<d.vers.length;i++){const v=d.vers[i];setSave(`백업 ${++k} / ${nf} — ${d.title}`);
-    try{const o=await getFile(v.fid);let nm=`${clean(boxName(d.box))}/${clean(d.title)}${d.vers.length>1?` v${i+1}`:''}.${v.ext}`;for(let j=2;names.has(nm);j++)nm=nm.replace(/(\s\(\d+\))?(\.[^.]+)$/,` (${j})$2`);names.add(nm);files.push({name:nm,u8:b642u8(o.b64)})}catch{bad++}}
+    try{const o=await getFile(v.fid);let nm=`${clean(boxName(d.box))}/${clean(d.title)}${d.vers.length>1?` v${i+1}`:''}.${v.ext}`;for(let j=2;names.has(nm);j++)nm=nm.replace(/(\s\(\d+\))?(\.[^.]+)$/,` (${j})$2`);names.add(nm);files.push({name:nm,u8:b642u8(o.b64)});if(v.orig){try{const oo=await getFile(v.orig.fid);files.push({name:nm.replace(/\.[^.]+$/,' (원본).hwp'),u8:b642u8(oo.b64)})}catch{bad++}}}catch{bad++}}
   files.push({name:'목록.json',u8:new TextEncoder().encode(JSON.stringify({made:new Date().toISOString(),boxes:S.boxes,docs:S.docs,snips:S.snips||[]},null,1))});
   const a=document.createElement('a');a.href=URL.createObjectURL(zipMake(files));a.download=`DOC MASTER 백업 ${today}.zip`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},8000);
   setSave(`백업을 내려받았습니다 — 파일 ${files.length-1}개${bad?` · 못 받은 파일 ${bad}개`:''}`,!!bad)}
