@@ -1,0 +1,69 @@
+# 업무 달력(install/TaePlan.exe)을 실제 윈도우에서 돌려 보는 점검(체험 자료 · 구글 연결 없음)
+name: TaePlan Windows check
+
+on:
+  push:
+    paths:
+      - 'install/TaePlan.exe'
+      - 'tools/work-calendar/**'
+      - '.github/workflows/taeplan-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Self test
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath install\TaePlan.exe -ArgumentList '--selftest', "$env:RUNNER_TEMP\st.txt" -Wait -PassThru
+          Get-Content "$env:RUNNER_TEMP\st.txt"
+          if ($p.ExitCode -ne 0) { exit 1 }
+      - name: Run app and take screenshots
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          function Shot($name) {
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+            New-Item -ItemType Directory -Force shots | Out-Null
+            $bmp.Save("shots\$name.png"); $g.Dispose(); $bmp.Dispose()
+          }
+          $exe = (Resolve-Path install\TaePlan.exe).Path
+          foreach ($m in @('toast','open','edit','setup')) {
+            Start-Process $exe -ArgumentList '--demo', "--$m"
+            Start-Sleep 9; Shot $m
+            Get-Process TaePlan -ErrorAction SilentlyContinue | Stop-Process
+            Start-Sleep 2
+          }
+          Get-ChildItem "$env:LOCALAPPDATA\TaePlan" -ErrorAction SilentlyContinue
+          "--- error.log ---"; Get-Content "$env:LOCALAPPDATA\TaePlan\error.log" -ErrorAction SilentlyContinue
+      - name: Print screenshots (base64 jpg)
+        if: always()
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Drawing
+          $enc = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | ? { $_.MimeType -eq 'image/jpeg' }
+          $ps = New-Object System.Drawing.Imaging.EncoderParameters 1
+          $ps.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([System.Drawing.Imaging.Encoder]::Quality), 85L
+          foreach ($f in Get-ChildItem shots\*.png) {
+            $img = [System.Drawing.Image]::FromFile($f.FullName)
+            $ms = New-Object IO.MemoryStream; $img.Save($ms, $enc, $ps); $img.Dispose()
+            $b = [Convert]::ToBase64String($ms.ToArray())
+            "SHOTBEGIN $($f.BaseName)"
+            for ($i = 0; $i -lt $b.Length; $i += 4000) { "SHOT " + $b.Substring($i, [Math]::Min(4000, $b.Length - $i)) }
+            "SHOTEND"
+          }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: taeplan-shots
+          path: |
+            shots/*.png
+          retention-days: 3
