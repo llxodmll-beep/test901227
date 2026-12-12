@@ -27,7 +27,7 @@ function Mark { $script:mark = (Lines).Count }
 function WaitFor([string]$re, [int]$ms = 2500) {
   $sw = [Diagnostics.Stopwatch]::StartNew()
   while ($sw.ElapsedMilliseconds -lt $ms) {
-    $l = Lines
+    $l = @(Lines)
     for ($i = $script:mark; $i -lt $l.Count; $i++) { if ($l[$i] -match $re) { return $l[$i] } }
     Start-Sleep -Milliseconds 40
   }
@@ -116,7 +116,7 @@ foreach ($size in 'small', 'normal', 'large') {
       Mark; DblClick $mx $my; $totalClicks += 2
       Check 'double click expands' ([bool](WaitFor '^-?\d+ expand'))
       Start-Sleep -Milliseconds 500
-      $after = (Lines)[$script:mark..((Lines).Count - 1)] | Where-Object { $_ -match ' (expand|collapse)$' }
+      $all = @(Lines); $after = @($all[$script:mark..($all.Count - 1)] | Where-Object { $_ -match ' (expand|collapse)$' })
       Check 'double click stays open' ($after.Count -ge 1 -and $after[-1] -match 'expand$')
       Mark; Click $g2[0] $g2[1]; $totalClicks++; Check 'gap click opens cal' ([bool](WaitFor 'open cal')); Collapsed
       # 5) 빠른 클릭(펼치자마자 0.12초 뒤 달력 단추)
