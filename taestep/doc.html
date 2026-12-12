@@ -251,9 +251,9 @@ async function pvPdf(u8){if(!pdfLib){pdfLib=await import(pdfBase+'pdf.min.mjs');
 async function pvBuild(v,u8){
   if(v.ext==='hwpx'){const r=await hwpxParse(u8.buffer.slice(u8.byteOffset,u8.byteOffset+u8.byteLength)),box=document.createElement('div');box.style.cssText=`position:fixed;left:-30000px;top:0;width:${r.pw}pt;visibility:hidden;pointer-events:none;contain:layout`;box.innerHTML=r.html;document.body.appendChild(box);
     try{try{if(document.fonts&&document.fonts.ready)await Promise.race([document.fonts.ready,new Promise(z=>setTimeout(z,1500))])}catch{}paginate(box);const all=[...box.querySelectorAll('.hpage')],f=all.slice(0,PVN);if(!f.length)return{x:1};
-      for(const p of f)for(const im of p.querySelectorAll('img')){if(/^data:/.test(im.src)&&im.src.length>40000){const t=await pvShrink(im.src,700);if(t)im.setAttribute('src',t.src)}}
+      for(const p of f)for(const im of p.querySelectorAll('img')){const t=await pvShrink(im.getAttribute('src'),700);if(t)im.setAttribute('src',t.src);else im.removeAttribute('src');im.removeAttribute('loading')}
       for(const p of f)p.querySelectorAll('a[href]').forEach(a=>a.removeAttribute('href'));
-      return{k:'h',n:all.length,w:parseFloat(f[0].style.width)||r.pw,h:parseFloat(f[0].style.minHeight)||r.pw*1.414,p:f.map(p=>p.outerHTML)}}finally{box.remove()}}
+      return{k:'h',n:all.length,w:parseFloat(f[0].style.width)||r.pw,h:parseFloat(f[0].style.minHeight)||r.pw*1.414,p:f.map(p=>p.outerHTML)}}finally{box.remove();(r.urls||[]).forEach(u=>URL.revokeObjectURL(u))}}
   if(v.ext==='pdf')return pvPdf(u8);
   if(MIME[v.ext]){const url=URL.createObjectURL(new Blob([u8],{type:MIME[v.ext]}));try{const t=await pvShrink(url,640);return t?{k:'i',n:1,w:t.w,h:t.h,p:[t.src]}:{x:1}}finally{URL.revokeObjectURL(url)}}
   return{x:1};
@@ -262,8 +262,12 @@ async function pvGet(v){const fid=v.fid;if(PV[fid])return PV[fid];let o=await pv
   let f=mem[fid];if(!f){if(v.size>PVMAX)return null;const enc=await readRemote(FDIR+fid+'.json');if(!enc)return null;f=await TSAccess.decryptJson(enc);if(!f)return null}
   try{o=await pvBuild(v,b642u8(f.b64))}catch(e){o={x:1}}
   if(o&&o.p&&JSON.stringify(o).length>6e6)o={x:1};PV[fid]=o;pvSave(fid,o);return o}
+async function pvFromView(v,root){if(!v||!v.fid||PV[v.fid]||pvFromView.b)return;const all=root.querySelectorAll('.hpage');if(!all.length)return;pvFromView.b=1;
+  try{const f=[...all].slice(0,PVN).map(p=>p.cloneNode(true)),o={k:'h',n:all.length,w:parseFloat(f[0].style.width)||595,h:parseFloat(f[0].style.minHeight)||842,p:[]};
+    for(const p of f){for(const im of p.querySelectorAll('img')){const t=await pvShrink(im.getAttribute('src'),700);if(t)im.setAttribute('src',t.src);else im.removeAttribute('src');im.removeAttribute('loading')}p.querySelectorAll('a[href]').forEach(a=>a.removeAttribute('href'));o.p.push(p.outerHTML)}
+    if(JSON.stringify(o).length<6e6&&!PV[v.fid]){PV[v.fid]=o;pvSave(v.fid,o)}}catch{}finally{pvFromView.b=0}}
 function pvPaint(fid){for(const el of document.querySelectorAll(`.pgs[data-pv="${fid}"]`)){const d=docOf(el.dataset.id);if(!d)continue;const v=cur(d);if(v.fid!==fid)continue;[...el.children].forEach(c=>{if(!/^(U|EM)$/.test(c.tagName))c.remove()});el.insertAdjacentHTML('beforeend',pvCard(d,v));el.dataset.done='1';pvFit(el)}}
-async function pvPump(){if(pvBusy)return;pvBusy=true;try{while(pvQ.length){const fid=pvQ.shift(),el=document.querySelector(`.pgs[data-pv="${fid}"]`);if(!el)continue;const d=docOf(el.dataset.id),v=d&&cur(d);if(!v||v.fid!==fid)continue;try{await pvGet(v)}catch{}pvPaint(fid);await new Promise(z=>setTimeout(z,30))}}finally{pvBusy=false}}
+async function pvPump(){if(pvBusy)return;pvBusy=true;try{while(pvQ.length){if(route().startsWith('d-')){pvQ.length=0;document.querySelectorAll('.pgs[data-seen]:not([data-done])').forEach(e=>e.removeAttribute('data-seen'));break}const fid=pvQ.shift(),el=document.querySelector(`.pgs[data-pv="${fid}"]`);if(!el)continue;const d=docOf(el.dataset.id),v=d&&cur(d);if(!v||v.fid!==fid)continue;try{await pvGet(v)}catch{}pvPaint(fid);await new Promise(z=>setTimeout(z,30))}}finally{pvBusy=false}}
 function pvScan(){if(!pvIO)pvIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){pvIO.unobserve(e.target);const fid=e.target.dataset.pv;if(fid&&!pvQ.includes(fid))pvQ.push(fid)}pvPump()},{rootMargin:'300px'});
   for(const el of document.querySelectorAll('.pgs[data-pv]:not([data-seen])')){el.dataset.seen='1';const d=docOf(el.dataset.id),v=d&&cur(d);if(!v)continue;if(PV[v.fid]){el.dataset.done='1';continue}if(pvCan(v))pvIO.observe(el)}pvFit()}
 async function loadTexts(){if(txtLoaded)return;txtLoaded=true;try{const f=await readRemote(TEXT);if(f){const o=await TSAccess.decryptJson(f);if(o)TXT=Object.assign({},o,TXT)}}catch{} if(ready&&(ui.q||route()==='find'))render()}
@@ -287,7 +291,7 @@ const MIME={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',b
    못 읽는 것: 머리말 · 꼬리말 · 쪽 번호 · 각주 · 다단 · 수식 · 차트 · 비스듬한 선 · 그림 자르기 */
 const HU=v=>(+v||0)/100; // HWPUNIT → pt
 const hasFont=n=>{const m=hasFont.m||(hasFont.m={});if(n in m)return m[n];try{const c=hasFont.c||(hasFont.c=document.createElement('canvas').getContext('2d')),t='가나다라abcWMi123한글',w=f=>{c.font='40px '+f;return c.measureText(t).width};return m[n]=w(`'${n}',monospace`)!==w('monospace')||w(`'${n}',serif`)!==w('serif')}catch{return m[n]=false}};
-async function hwpxParse(buf){
+async function hwpxParse(buf,opt={}){ // opt.pics==='none' 이면 그림을 싣지 않는다(글만 뽑을 때). 그림은 blob 주소로 — 돌려준 urls 를 다 쓴 뒤 URL.revokeObjectURL
   const z=await Zip.read(buf),secs=[...z.keys()].filter(k=>/^Contents\/section\d+\.xml$/.test(k)).sort((a,b)=>parseInt(a.match(/\d+/)[0])-parseInt(b.match(/\d+/)[0]));
   if(!secs.length)throw new Error('hwpx 본문을 찾지 못했습니다');
   const H=z.has('Contents/header.xml')?xml(z.get('Contents/header.xml')):null,CP={},PP={},PB={},BF={},FONT={},LAT={},BUL={};
@@ -308,9 +312,9 @@ async function hwpxParse(buf){
         +(lt==='PERCENT'&&lv?`line-height:${Math.max(.9,lv/100).toFixed(2)};`:lt==='FIXED'&&lv?`line-height:${HU(lv)}pt;`:'')+(bs&&bs.getAttribute('breakNonLatinWord')&&bs.getAttribute('breakNonLatinWord')!=='KEEP_WORD'?'word-break:break-all;':'')+(bs&&/SQUEEZE|KEEP/.test(bs.getAttribute('lineWrap')||'')?'white-space:pre;':'')+bf;
       if(hd&&hd.getAttribute('type')==='BULLET'&&BUL[hd.getAttribute('idRef')])PB[p.getAttribute('id')]=BUL[hd.getAttribute('idRef')]});
   }
-  const bin={},binExt={};for(const [k,v] of z)if(/^BinData\//i.test(k)){const nm=k.split('/').pop(),id=nm.replace(/\.[^.]+$/,''),ext=(nm.split('.').pop()||'').toLowerCase();binExt[id]=binExt[id.toLowerCase()]=ext;if(MIME[ext]&&v.length<15e6)bin[id]=bin[id.toLowerCase()]=`data:${MIME[ext]};base64,${ab2b64(v)}`}
+  const bin={},binExt={};for(const [k,v] of z)if(/^BinData\//i.test(k)){const nm=k.split('/').pop(),id=nm.replace(/\.[^.]+$/,''),ext=(nm.split('.').pop()||'').toLowerCase();binExt[id]=binExt[id.toLowerCase()]=ext;if(MIME[ext]&&v.length<15e6)bin[id]=bin[id.toLowerCase()]={u8:v,type:MIME[ext],url:''}}
   try{const mf=z.has('Contents/content.hpf')&&xml(z.get('Contents/content.hpf'));if(mf)desc(mf,'item').forEach(it=>{const id=it.getAttribute('id'),nm=(it.getAttribute('href')||'').split('/').pop().replace(/\.[^.]+$/,'');if(id&&nm&&bin[nm]&&!bin[id]){bin[id]=bin[nm];binExt[id]=binExt[nm]}else if(id&&nm&&binExt[nm]&&!binExt[id])binExt[id]=binExt[nm]})}catch{}
-  const pick=id=>bin[id]||bin[String(id||'').toLowerCase()],noPic=[];let depth=0;
+  const urls=[],pick=id=>{const b=bin[id]||bin[String(id||'').toLowerCase()];if(!b)return '';if(opt.pics==='none')return 'about:blank';if(!b.url){b.url=URL.createObjectURL(new Blob([b.u8],{type:b.type}));urls.push(b.url)}return b.url},noPic=[];let depth=0;
   let text='',pages=1,html='',page={w:595,h:842,l:57,r:57,t:57,b:43},first=true,rel=false,lastVp=null;
   const g=(e,a)=>e?HU(e.getAttribute(a)):0;
   /* 개체의 자리: 글자처럼 취급 / 자리 차지(위아래로 글) / 어울림(옆으로 글) / 글 앞 · 글 뒤 */
@@ -329,7 +333,7 @@ async function hwpxParse(buf){
   const size=c=>{for(const n of ['sz','curSz','orgSz']){const s=kid(c,n);if(s&&g(s,'width')>0&&g(s,'height')>0)return [g(s,'width'),g(s,'height')]}const s=kid(c,'sz');return [g(s,'width')||120,g(s,'height')||90]};
   /* 개체의 속: 그림 · 글상자(사각형 · 타원) · 선 · 묶음 */
   const inner=(c,w,h)=>{const n=c.localName;
-    if(n==='pic'){const im=desc(c,'img')[0],rid=im&&im.getAttribute('binaryItemIDRef'),src=pick(rid);if(!src){const e=binExt[rid]||binExt[String(rid||'').toLowerCase()]||'';noPic.push(e||'?')}return src?`<img src="${src}" style="width:${w}pt;height:${h}pt;display:block" alt="">`:`<div style="width:${w}pt;height:${h}pt;box-sizing:border-box;border:1px dashed #9aa;display:grid;place-items:center;font:9pt sans-serif;color:#667;background:#f3f5f9">그림${binExt[rid]?' (.'+esc(binExt[rid])+')':''}</div>`}
+    if(n==='pic'){const im=desc(c,'img')[0],rid=im&&im.getAttribute('binaryItemIDRef'),src=pick(rid);if(!src){const e=binExt[rid]||binExt[String(rid||'').toLowerCase()]||'';noPic.push(e||'?')}return src?`<img src="${src}" loading="lazy" decoding="async" style="width:${w}pt;height:${h}pt;display:block" alt="">`:`<div style="width:${w}pt;height:${h}pt;box-sizing:border-box;border:1px dashed #9aa;display:grid;place-items:center;font:9pt sans-serif;color:#667;background:#f3f5f9">그림${binExt[rid]?' (.'+esc(binExt[rid])+')':''}</div>`}
     if(n==='rect'||n==='ellipse'||n==='polygon'||n==='arc'){const ls=kid(c,'lineShape'),fb=kid(c,'fillBrush'),wb=fb&&desc(fb,'winBrush')[0],dt=kid(c,'drawText'),sl=dt&&kid(dt,'subList'),tm=dt&&kid(dt,'textMargin'),va=sl&&sl.getAttribute('vertAlign');
       let css=`width:${w}pt;height:${h}pt;box-sizing:border-box;display:flex;flex-direction:column;justify-content:${va==='TOP'?'flex-start':va==='BOTTOM'?'flex-end':'center'};`;
       if(n!=='polygon'&&n!=='arc'&&ls&&ls.getAttribute('style')&&ls.getAttribute('style')!=='NONE')css+=`border:${Math.max(.5,HU(ls.getAttribute('width'))).toFixed(2)}pt ${/DASH|DOT/.test(ls.getAttribute('style'))?'dashed':'solid'} ${ls.getAttribute('color')||'#000'};`;
@@ -365,16 +369,17 @@ async function hwpxParse(buf){
         o+=`<td${sp&&+sp.getAttribute('colSpan')>1?` colspan="${+sp.getAttribute('colSpan')}"`:''}${sp&&+sp.getAttribute('rowSpan')>1?` rowspan="${+sp.getAttribute('rowSpan')}"`:''} style="${BF[tc.getAttribute('borderFillIDRef')]||''}${full?'':`width:${g(zz,'width')}pt;`}height:${g(zz,'height')}pt;padding:${cm?`${g(cm,'top')}pt ${g(cm,'right')}pt ${g(cm,'bottom')}pt ${g(cm,'left')}pt`:'1.4pt 5.1pt'};vertical-align:${va==='TOP'?'top':va==='BOTTOM'?'bottom':'middle'}">${sl?(depth++,kids(sl,'p').map(p=>para(p)).join('').replace(/\u0000/g,'')):''}</td>`;if(sl)depth--;text+=' '}
       o+='</tr>'}
     return o+'</table>'};
-  for(const k of secs){const d=xml(z.get(k));lastVp=null;html+=(html?'\u0000':'')+kids(d.documentElement,'p').map(p=>para(p,true)).join('')}
+  const tick=()=>new Promise(r=>setTimeout(r,0));let si=0;
+  for(const k of secs){if(opt.step){opt.step(++si,secs.length);await tick()}const d=xml(z.get(k));lastVp=null;html+=(html?'\u0000':'')+kids(d.documentElement,'p').map(p=>para(p,true)).join('')}
   const parts=html.split('\u0000').filter(x=>x.replace(/<div class="hp"[^>]*><span[^>]*><br><\/span><\/div>/g,'').trim());pages=Math.max(1,parts.length);
   const st=`width:${page.w}pt;min-height:${page.h}pt;padding:${page.t}pt ${page.r}pt ${page.b}pt ${page.l}pt`;
-  return{html:parts.map(x=>`<div class="hpage" style="${st}">${x}</div>`).join(''),text:text.replace(/\n{3,}/g,'\n\n').trim(),pages,pw:page.w,noPic};
+  return{html:parts.map(x=>`<div class="hpage" style="${st}">${x}</div>`).join(''),text:text.replace(/\n{3,}/g,'\n\n').trim(),pages,pw:page.w,noPic,urls};
 }
 async function zipText(buf,re,tag){const z=await Zip.read(buf);let t='';for(const k of [...z.keys()].filter(k=>re.test(k)).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}))){const d=xml(z.get(k));for(const p of desc(d,tag[0])){t+=desc(p,tag[1]).map(x=>x.textContent).join('')+'\n'}}return t.trim()}
 /* 넣을 때 한 번: 본문 글(찾기용) · 첫 줄들(카드 미리보기) · 쪽수 */
 async function extract(ext,buf){
   try{
-    if(ext==='hwpx'){const r=await hwpxParse(buf);return{text:r.text,pages:r.pages}}
+    if(ext==='hwpx'){const r=await hwpxParse(buf,{pics:'none'});return{text:r.text,pages:r.pages}}
     if(ext==='docx')return{text:await zipText(buf,/^word\/document\.xml$/,['p','t'])};
     if(ext==='pptx')return{text:await zipText(buf,/^ppt\/slides\/slide\d+\.xml$/,['p','t'])};
     if(ext==='xlsx')return{text:await zipText(buf,/^xl\/sharedStrings\.xml$/,['si','t'])};
@@ -393,7 +398,7 @@ async function hwpToHwpx(buf){
   const d=new rhwp.HwpDocument(u8);
   try{const e=d.exportHwpxWithReport();let loss=[];try{loss=(JSON.parse(e.contentLoss()).losses||[]).map(l=>String(l.message||l.kind||l.code||l.feature||JSON.stringify(l)).slice(0,80))}catch{}
     const out=e.takeBytes(),ab=out.buffer.slice(out.byteOffset,out.byteOffset+out.byteLength);
-    try{await hwpxParse(ab.slice(0))}catch(x){throw new Error('바꾼 파일을 다시 읽지 못했습니다')}
+    try{await hwpxParse(ab.slice(0),{pics:'none'})}catch(x){throw new Error('바꾼 파일을 다시 읽지 못했습니다')}
     return{bytes:ab,loss}}
   finally{try{d.free()}catch{}}
 }
@@ -513,11 +518,12 @@ function homeView(){
 /* 문서 열기 */
 const TOUCH=matchMedia('(pointer: coarse)').matches;
 const viewing={id:'',n:-1,url:'',html:'',kind:'',msg:''};
+function vfree(){if(viewing.url)URL.revokeObjectURL(viewing.url);(viewing.urls||[]).forEach(u=>URL.revokeObjectURL(u));viewing.urls=[]}
 async function openVer(d,n){
-  if(viewing.url){URL.revokeObjectURL(viewing.url)}Object.assign(viewing,{id:d.id,n,url:'',html:'',kind:'',msg:'여는 중…'});paintStage();
+  vfree();Object.assign(viewing,{id:d.id,n,url:'',html:'',kind:'',msg:'여는 중…'});paintStage();
   const v=d.vers[n];
   try{const o=await getFile(v.fid),u8=b642u8(o.b64);if(viewing.id!==d.id||viewing.n!==n)return;
-    if(v.ext==='hwpx'){const r=await hwpxParse(u8.buffer);viewing.kind='hwpx';viewing.html=r.html;viewing.pw=r.pw;viewing.np=r.noPic||[]}
+    if(v.ext==='hwpx'){const r=await hwpxParse(u8.buffer,{step:(i,t)=>{if(viewing.id===d.id&&viewing.n===n&&!viewing.kind){viewing.msg=`여는 중… ${i} / ${t} 구역`;paintStage()}}});if(viewing.id!==d.id||viewing.n!==n){(r.urls||[]).forEach(u=>URL.revokeObjectURL(u));return}viewing.kind='hwpx';viewing.html=r.html;viewing.pw=r.pw;viewing.np=r.noPic||[];viewing.urls=r.urls||[]}
     else if(v.ext==='pdf'){viewing.kind='pdf';viewing.url=URL.createObjectURL(new Blob([u8],{type:'application/pdf'}))}
     else if(MIME[v.ext]&&v.ext!=='pdf'&&v.ext!=='svg'){viewing.kind='img';viewing.url=URL.createObjectURL(new Blob([u8],{type:MIME[v.ext]}))}
     else if(v.ext==='txt'||v.ext==='md'||v.ext==='csv'){viewing.kind='txt';viewing.html=esc(new TextDecoder('utf-8').decode(u8))}
@@ -539,7 +545,7 @@ function paintStage(){const st=$('#stage');if(!st)return;const d=docOf(viewing.i
    :viewing.kind==='err'?`<div class="noview"><b>열지 못했습니다</b><span class="muted">${esc(viewing.msg)}</span></div>`
    :v.ext==='hwp'?`<div class="noview"><b>hwp 파일은 화면에서 볼 수 없습니다</b><span class="muted">HWPX 로 바꾸면 화면에서 보고, 찾고, 쪽 모습도 나옵니다. 원본 hwp 는 그대로 함께 보관합니다.${v.convErr?` 앞서 바꾸지 못했습니다(${esc(v.convErr)}).`:''}</span><p style="margin:14px 0 0"><button class="btn pri" data-act="tohwpx">HWPX 로 바꾸기</button></p></div>`
    :`<div class="noview"><b>.${esc(v.ext)} 파일은 화면에서 볼 수 없습니다</b><span class="muted">보관 · 찾기 · 내려받기는 됩니다. [내려받기]로 받아 원래 프로그램에서 여세요.</span></div>`;
-  const hz=$('#hz');if(hz&&viewing.pw){hz.style.zoom='';paginate(hz)}applyZoom();if(fnd.q&&viewing.kind){findPaint(fnd.jump);fnd.jump=false}
+  const hz=$('#hz');if(hz&&viewing.pw){hz.style.zoom='';paginate(hz);pvFromView(v,hz)}applyZoom();if(fnd.q&&viewing.kind){findPaint(fnd.jump);fnd.jump=false}
 }
 function docView(d){
   const v=cur(d),n=viewing.id===d.id&&viewing.n>=0?viewing.n:d.vers.length-1,sel=(k,opts)=>`<select data-f="${k}">${opts.map(o=>`<option value="${esc(Array.isArray(o)?o[0]:o)}"${(Array.isArray(o)?o[0]:o)===(d[k]||'')?' selected':''}>${esc(Array.isArray(o)?o[1]:o)}</option>`).join('')}</select>`;
@@ -573,7 +579,7 @@ function render(){
   $('#snipBtn').hidden=true;cmp.on=false;
   if(r==='snips'){m.innerHTML=snipsView();return}
   if(r==='trash'){m.innerHTML=trashView();return}
-  if(viewing.url)URL.revokeObjectURL(viewing.url);Object.assign(viewing,{id:'',n:-1,url:'',html:'',kind:''});
+  vfree();Object.assign(viewing,{id:'',n:-1,url:'',html:'',kind:''});
   if(ui.q.trim()||r==='find'){loadTexts();m.innerHTML=listView(S.docs,ui.q.trim()?'찾기':'찾기 · 걸러 보기','제목 · 메모 · 본문 글에서 찾고, 종류 · 연도 · 업무로 걸러 봅니다.');return}
   if(r.startsWith('box-')){const b=box(r.slice(4));if(!b){go('home');return}
     m.innerHTML=listView(S.docs.filter(d=>d.box===b.id),esc(b.name),{best:'잘 쓴 완성본. 다음 문서의 본보기로 씁니다.',wip:'지금 쓰는 문서. 단계와 기한을 문서 안에서 정합니다.',ref:'양식 · 지침 · 법령 발췌 · 상급기관 공문처럼 두고두고 보는 자료.',form:'빈 틀. 열어서 [이 양식으로 새 문서]를 누르면 「작성 중」에 새 문서가 생깁니다.',arc:'끝난 문서. 지우지 않고 여기에 둡니다.'}[b.id]||'직접 만든 문서함')+`<p class="row"><button class="x" data-act="boxren" data-id="${b.id}">문서함 이름 바꾸기</button>${b.sys?'':`<button class="x" data-act="boxdel" data-id="${b.id}">이 문서함 지우기 (비어 있을 때만)</button>`}</p>`;return}
@@ -606,7 +612,7 @@ document.addEventListener('click',async e=>{
       case 'copyall':if(d){const n=viewing.id===d.id&&viewing.n>=0?viewing.n:d.vers.length-1;setSave('본문을 읽는 중…');try{const t=(await verText(d,n)).trim();if(!t)setSave('복사할 글이 없습니다(그림 · 스캔 문서)');else setSave(await copyText(t)?`본문을 복사했습니다 (${t.length.toLocaleString()}자) — 서식 없이 글만`:'복사하지 못했습니다')}catch(e){setSave('본문을 읽지 못했습니다')}}break;
       case 'todue':{const c=document.getElementById('dueCard');if(c)c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}break;
       case 'hand':if(d)handoff(d);break;
-      case 'print':if(cmp.on||['hwpx','txt','img'].includes(viewing.kind))print();else setSave(viewing.kind==='pdf'?'PDF 는 [새 창으로 크게 보기]에서 인쇄하세요':'화면에 보이는 문서만 인쇄할 수 있습니다',true);break;
+      case 'print':if(cmp.on||['hwpx','txt','img'].includes(viewing.kind)){const ims=[...document.querySelectorAll('#hz img[loading]')];if(ims.length){setSave('그림을 불러오는 중…');ims.forEach(i=>i.removeAttribute('loading'));await Promise.race([Promise.all(ims.map(i=>i.complete?0:new Promise(z=>{i.onload=i.onerror=z}))),new Promise(z=>setTimeout(z,8000))]);setSave('')}print()}else setSave(viewing.kind==='pdf'?'PDF 는 [새 창으로 크게 보기]에서 인쇄하세요':'화면에 보이는 문서만 인쇄할 수 있습니다',true);break;
       case 'zoom':zoomSet(a.v);break;
       case 'fstep':findStep(+a.v);break;
       case 'reladd':if(d)relAdd(d);break;
