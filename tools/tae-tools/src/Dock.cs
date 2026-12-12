@@ -286,7 +286,9 @@ namespace TaeTools
         public void Render()
         {
             if (!IsHandleCreated || IsDisposed) return;
-            if (t <= 0) { win = new Rectangle(mainLoc, new Size(px, px)); itemR[0] = new Rectangle(0, 0, px, px); }
+            // 펼치기 시작한 순간(t=0)에 다른 이유로 다시 그리면 창이 작은 크기로 되돌아가
+            // 펼친 단추가 보이지도 눌리지도 않던 문제(「가끔 안 눌림」의 주원인) — 접힌 상태일 때만 줄인다
+            if (!expanded && t <= 0) { win = new Rectangle(mainLoc, new Size(px, px)); itemR[0] = new Rectangle(0, 0, px, px); }
             if (host.Busy && !busyTimer.Enabled) busyTimer.Start();
             using (var bmp = new Bitmap(win.Width, win.Height, PixelFormat.Format32bppArgb))
             {
@@ -551,7 +553,7 @@ namespace TaeTools
                 pressed = false; Capture = false;
                 if (dragging)
                 {
-                    var c = Cursor.Position;     // 마지막 움직임이 오기 전에 손을 떼도 놓은 자리 그대로
+                    var c = new Point(win.X + e.X, win.Y + e.Y);   // 손을 뗀 그 순간의 자리(마지막 움직임이 늦게 와도 그대로)
                     mainLoc = new Point(downMain.X + c.X - downScreen.X, downMain.Y + c.Y - downScreen.Y);
                     EndDrag();
                 }
