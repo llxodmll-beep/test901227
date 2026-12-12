@@ -66,12 +66,15 @@ namespace TaePlan
             header.MouseMove += (s, e) =>
             {
                 header.Cursor = headHits.Any(h => h.Key.Contains(e.Location)) ? Cursors.Hand : Cursors.Default;
+                bool inT = titleHitR.Contains(e.Location);
+                if (inT != hotTitle) { hotTitle = inT; header.Invalidate(); }
                 bool inR = refreshR.Contains(e.Location);
                 if (inR != hotRefresh) { hotRefresh = inR; header.Invalidate(refreshR); }
                 string t = statusR.Contains(e.Location) || refreshR.Contains(e.Location) ? StatusTip() : null;
                 if (t != tipText) { tipText = t; tip.SetToolTip(header, t); }
             };
             header.Resize += (s, e) => LayoutHeader();
+            header.MouseLeave += (s, e) => { if (hotTitle) { hotTitle = false; header.Invalidate(); } };
 
             // 한 줄 입력(머리 줄 가운데)
             quick = new SearchBox(k) { Hint = "" };
@@ -171,6 +174,9 @@ namespace TaePlan
             if (keyData == Keys.F5) { ManualRefresh(); return true; }
             if (!quick.Box.Focused)
             {
+                if (keyData == (Keys.Control | Keys.PageUp)) { GoMonth(-12); return true; }
+                if (keyData == (Keys.Control | Keys.PageDown)) { GoMonth(12); return true; }
+                if (keyData == (Keys.Control | Keys.G)) { OpenJump(); return true; }
                 if (keyData == Keys.PageUp) { GoMonth(-1); return true; }
                 if (keyData == Keys.PageDown) { GoMonth(1); return true; }
                 int dd = keyData == Keys.Left ? -1 : keyData == Keys.Right ? 1 : keyData == Keys.Up ? -7 : keyData == Keys.Down ? 7 : 0;
@@ -249,13 +255,25 @@ namespace TaePlan
             else Note("새로 받았습니다 · " + st.LastSync.ToString("H:mm") + "  (휴대폰 · 다른 PC 일정 포함)");
         }
         int headLeft;                        // 달 제목 · 넘기기 단추가 끝나는 곳
+        Rectangle titleHitR; bool hotTitle;
+
+        public void OpenJump()
+        {
+            var at = header.PointToScreen(new Point(titleHitR.Left, titleHitR.Bottom + S(6)));
+            JumpPicker.Open(this, k, at, month.Month, d =>
+            {
+                // 달을 골랐는데 그 달이 이번 달이면 오늘을 고른다
+                if (d.Day == 1 && d.Year == DateTime.Today.Year && d.Month == DateTime.Today.Month) d = DateTime.Today;
+                Select(d);
+            });
+        }
 
         void LayoutHeader()
         {
             if (quick == null) return;
             int h = S(40);
             string mt = month.Month.Month + "월";
-            int x = S(20) + S(34) + S(14) + TextRenderer.MeasureText(mt, fMonth).Width + TextRenderer.MeasureText(month.Month.Year.ToString(), fYear).Width + S(8);
+            int x = S(20) + S(34) + S(14) + TextRenderer.MeasureText(mt, fMonth).Width + TextRenderer.MeasureText(month.Month.Year.ToString(), fYear).Width + S(8) + S(10);
             headLeft = x + S(10) + S(30) * 2 + S(6) + S(56);
             int right = header.Width - S(20) - S(36) - S(12) - S(220);
             int w = Math.Min(S(560), right - headLeft - S(28));
@@ -274,6 +292,7 @@ namespace TaePlan
             Theme.DrawLogo(g, new RectangleF(S(20), cy - m / 2f, m, m));
             // 달: 「12월 2026」
             int x = S(20) + m + S(14);
+            int titleX = x;
             string mt = month.Month.Month + "월";
             var ms = TextRenderer.MeasureText(g, mt, fMonth, Size.Empty, TextFormatFlags.NoPadding);
             TextRenderer.DrawText(g, mt, fMonth, new Point(x, cy - ms.Height / 2), Theme.Text, TextFormatFlags.NoPadding);
@@ -281,7 +300,13 @@ namespace TaePlan
             string yt = month.Month.Year.ToString();
             var ys = TextRenderer.MeasureText(g, yt, fYear, Size.Empty, TextFormatFlags.NoPadding);
             TextRenderer.DrawText(g, yt, fYear, new Point(x, cy - ys.Height / 2 + S(3)), Theme.Dim, TextFormatFlags.NoPadding);
-            x += ys.Width + S(12);
+            // 「12월 2026 ▾」을 누르면 해 · 달 · 날짜로 바로 가기
+            var titleR = new Rectangle(titleX - S(6), cy - S(20), x + ys.Width + S(16) - titleX, S(40));
+            if (hotTitle) using (var p = Theme.Round(titleR, S(10))) using (var b = new SolidBrush(Color.FromArgb(26, Theme.Cyan))) g.FillPath(b, p);
+            TextRenderer.DrawText(g, "▾", fSmall, new Point(x + ys.Width + S(1), cy - S(6)), hotTitle ? Theme.Cyan : Theme.Dim, TextFormatFlags.NoPadding);
+            headHits.Add(new KeyValuePair<Rectangle, Action>(titleR, OpenJump));
+            titleHitR = titleR;
+            x += ys.Width + S(12) + S(10);
             var prev = new Rectangle(x, cy - S(15), S(30), S(30));
             var next = new Rectangle(prev.Right + S(2), prev.Top, S(30), S(30));
             DrawRoundGlyph(g, prev, "‹"); DrawRoundGlyph(g, next, "›");

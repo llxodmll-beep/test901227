@@ -49,6 +49,7 @@ jobs:
             @('2-expanded', @('--demo', '--expand')),
             @('3-calendar', @('--demo', '--cal')),
             @('4-edit', @('--demo', '--edit')),
+            @('4b-jump', @('--demo', '--jump')),
             @('5-search', @('--demo', '--search', 'ㄷㄹ')),
             @('6-calendar-local', @('--portable', '--cal'))
           )
