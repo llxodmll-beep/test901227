@@ -1,6 +1,26 @@
 {
  "items": [
   {
+   "src": "media/scba-v-cover.mp4",
+   "name": "공기호흡기 · 표지 배경 영상"
+  },
+  {
+   "src": "media/scba-v-ch1.mp4",
+   "name": "공기호흡기 · 장 구분 01 배경 영상"
+  },
+  {
+   "src": "media/scba-v-ch2.mp4",
+   "name": "공기호흡기 · 장 구분 02 배경 영상"
+  },
+  {
+   "src": "media/scba-v-ch3.mp4",
+   "name": "공기호흡기 · 장 구분 03 배경 영상"
+  },
+  {
+   "src": "media/scba-v-alarm.mp4",
+   "name": "공기호흡기 · 경보 배경 영상"
+  },
+  {
    "src": "media/scba-q2-box.jpg",
    "name": "공기호흡기 · 활동지 2번 보관함(불량 3 · 양호 1)"
   },
