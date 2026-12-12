@@ -214,6 +214,11 @@ namespace TaePlan
                 check(d.Start == new DateTime(2027, 1, 5, 10, 30, 0), "2027.1.5 10:30");
                 var e2 = P("3시 팀 회의");
                 check(e2.Start.Hour == 15, "숫자만 3시 → 오후 3시");
+                check(JumpPicker.Parse("2027.3.15", 2026) == new DateTime(2027, 3, 15) && JumpPicker.Parse("27-3-15", 2026) == new DateTime(2027, 3, 15)
+                      && JumpPicker.Parse("2027년 3월 15일", 2026) == new DateTime(2027, 3, 15) && JumpPicker.Parse("3/15", 2026) == new DateTime(2026, 3, 15)
+                      && JumpPicker.Parse("2027", 2026) == new DateTime(2027, 1, 1) && JumpPicker.Parse("2027.3", 2026) == new DateTime(2027, 3, 1)
+                      && JumpPicker.Parse("20270315", 2026) == new DateTime(2027, 3, 15) && JumpPicker.Parse("2027.2.30", 2026) == null && JumpPicker.Parse("abc", 2026) == null,
+                      "날짜로 바로 가기 (2027.3.15 · 27-3-15 · 3/15 · 2027.3)");
                 var f = P("12월 24일 드론 교육 결과 제출");
                 check(f.Start.Date == new DateTime(2026, 12, 24) && f.AllDay, "12월 24일 → 종일");
                 foreach (var s in new[] { "다음주 화 2시 TF 회의", "월요일 9시 주간 회의", "이번주 금 오후 5시 보고서 마감", "모레 출장 @세종", "20일 생존수영 교육", "12/16(수) 13:00-17:00 퍼실리테이터 교육" }) show(s);

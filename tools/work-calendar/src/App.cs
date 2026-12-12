@@ -96,6 +96,7 @@ namespace TaePlan
         public bool MainActive { get { return MainVisible && Native.GetForegroundWindow() == main.Handle; } }
         public void ToggleMain(bool wasActive) { if (wasActive && MainVisible) main.Hide(); else ShowMain(); }
         public void NewEventToday() { ShowMain(); main.NewEvent(DateTime.Today); }
+        public void OpenJump() { ShowMain(); main.OpenJump(); }
 
         /// <summary>범위: 달력 창이 보고 있는 달 + 오늘부터 46일(마감 목록 · 알림용)</summary>
         public void Refresh(bool force)

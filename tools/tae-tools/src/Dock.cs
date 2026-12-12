@@ -44,6 +44,7 @@ namespace TaeTools
         Rectangle win;                           // 지금 창의 화면 위치 · 크기
         readonly Rectangle[] itemR = new Rectangle[3];   // 창 안에서 단추 자리(펼친 끝 기준)
         readonly Rectangle[] labelR = new Rectangle[3];
+        const bool ShowLabels = false;          // 펼친 단추 옆 이름표(사용자 결정 2026-12-12: 안 띄움)
         static readonly string[] Names = { "", "파일 찾기", "업무 달력" };
         static readonly string[] Keys_ = { "", "Ctrl+Alt+F", "Ctrl+Alt+D" };
         Font fLabel, fKey;
@@ -240,7 +241,7 @@ namespace TaeTools
                     int tw = TextRenderer.MeasureText(g, Names[i], fLabel).Width + TextRenderer.MeasureText(g, Keys_[i], fKey).Width + Scale(22);
                     int lh = Scale(30);
                     int lx = left ? rects[i].Left - Scale(10) - tw : rects[i].Right + Scale(10);
-                    lab[i] = new Rectangle(lx, cs[i].Y - lh / 2, tw, lh);
+                    lab[i] = ShowLabels ? new Rectangle(lx, cs[i].Y - lh / 2, tw, lh) : new Rectangle(cs[i].X, cs[i].Y, 0, 0);
                 }
             var u = main;
             for (int i = 1; i <= 2; i++) { u = Rectangle.Union(u, rects[i]); u = Rectangle.Union(u, lab[i]); }
@@ -349,7 +350,7 @@ namespace TaeTools
                         g.DrawArc(arc, rr.X + d * 0.03f, rr.Y + d * 0.03f, d * 0.94f, d * 0.94f, (Environment.TickCount / 5) % 360, 90);
                 if (i == 2) DrawCalFace(g, rr, alpha);
                 // 이름표
-                float la = Math.Max(0, (local - 0.55f) / 0.45f);
+                float la = ShowLabels ? Math.Max(0, (local - 0.55f) / 0.45f) : 0;
                 if (la > 0)
                 {
                     var lr = labelR[i];
