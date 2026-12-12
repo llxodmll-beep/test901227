@@ -76,6 +76,7 @@ namespace QuickFind
         {
             ui = new Control(); ui.CreateControl();
             Directory.CreateDirectory(DataDir);
+            Usage.Load(demoQuery != null ? null : Path.Combine(DataDir, "opened.txt"));   // 체험(시험)할 때는 기록하지 않음
             Index = new FileIndex(IncludeAll);
             try { if (File.Exists(CacheFile)) { var c = FileIndex.Load(CacheFile); if (c != null && c.IncludeAll == IncludeAll) Index = c; } }
             catch { }
@@ -87,7 +88,16 @@ namespace QuickFind
 
             // 처음에는 저장해 둔 목록으로 바로 찾고, 뒤에서 새로 훑어 최신으로 바꾼다
             StartScan(Index.Count == 0 ? 0 : 2500);
-            if (demoQuery != null) ui.BeginInvoke(new Action(() => { ShowSearch(); Search.SetQuery(demoQuery); }));
+            if (demoQuery != null) ui.BeginInvoke(new Action(() =>
+            {
+                ShowSearch(); Search.SetQuery(demoQuery);
+                if (Environment.GetEnvironmentVariable("TAETOOLS_DEMO_USED") != null)
+                {
+                    var t = new System.Windows.Forms.Timer { Interval = 3000 };
+                    t.Tick += (s, e) => { t.Stop(); Search.DemoUse(2); };
+                    t.Start();
+                }
+            }));
         }
 
         public bool IncludeAll { get { return Cfg.GetBool("includeAll", false); } }

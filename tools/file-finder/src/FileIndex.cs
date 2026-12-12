@@ -417,12 +417,13 @@ namespace QuickFind
 
         const long MAXT = (1L << 58) - 1;
 
-        /// <summary>찾기. 띄어 쓴 낱말은 모두 들어 있어야 한다. 앞에서 맞는 이름 → 최근 수정 순.</summary>
+        /// <summary>찾기. 띄어 쓴 낱말은 모두 들어 있어야 한다. 내가 자주 · 최근에 연 파일 → 앞에서 맞는 이름 → 최근 수정 순.</summary>
         public static int[] Search(FileIndex x, string query, int cat, int max, out int total)
         {
             string[] terms = (query ?? "").Split(new[] { ' ', '\t', '　' }, StringSplitOptions.RemoveEmptyEntries);
             var jamo = new bool[terms.Length];
             for (int t = 0; t < terms.Length; t++) jamo[t] = HasJamo(terms[t]);
+            var used = Usage.Snapshot();
             lock (x.Sync)
             {
                 int n = x.Count;
@@ -454,10 +455,15 @@ namespace QuickFind
                 for (int k = 0; k < arr.Length; k++)
                 {
                     int i = arr[k];
-                    long rank = 1;
-                    if (terms.Length > 0 && IndexOfTerm(x.Name[i], terms[0], jamo[0]) == 0) rank = 0;
+                    long rank = 2;
+                    if (terms.Length > 0 && IndexOfTerm(x.Name[i], terms[0], jamo[0]) == 0) rank = 1;
                     long tm = Math.Max(0, Math.Min(MAXT, x.Time[i]));
-                    keys[k] = (terms.Length == 0 ? 0 : rank << 58) + (MAXT - tm);
+                    if (used.HasName(x.Name[i]))
+                    {
+                        double sc = used.Score(x.FullPath(i));
+                        if (sc > 0) { keys[k] = (long)((100 - Math.Min(99, sc)) * 1e9); continue; }   // 0번 층: 연 점수 높은 순
+                    }
+                    keys[k] = (terms.Length == 0 ? 1L << 58 : rank << 58) + (MAXT - tm);
                 }
                 Array.Sort(keys, arr);
                 if (arr.Length > max) Array.Resize(ref arr, max);

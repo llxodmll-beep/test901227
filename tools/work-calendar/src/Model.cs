@@ -219,7 +219,7 @@ namespace TaePlan
     /// <summary>한 줄 입력 읽기: "12/15 14시 드론 TF 회의 @3층" → 날짜 · 시간 · 제목 · 장소 · 분류</summary>
     static class Quick
     {
-        public class Result { public Ev Ev; public bool HasDate, HasTime; public string Error; }
+        public class Result { public Ev Ev; public bool HasDate, HasTime; public string Error; public string Repeat; public string Note; }
 
         static readonly string[] Wd = { "일", "월", "화", "수", "목", "금", "토" };
         public static string WdName(DateTime d) { return Wd[(int)d.DayOfWeek]; }
@@ -246,8 +246,34 @@ namespace TaePlan
                 s = s.Remove(m.Index, m.Length).Insert(m.Index, " ");
             }
 
-            // 날짜
             Func<Match, string> cut = mm => { s = s.Remove(mm.Index, mm.Length).Insert(mm.Index, " "); return mm.Value; };
+
+            // 날짜 뒤에 붙은 「부터 · 에서 · 까지 · 기준」은 떼고 읽는다: 12/18부터 · 오늘부터 · 12/31까지
+            s = Regex.Replace(s, @"(?<=\d|\.|\)|오늘|내일|모레)(부터|에서|기준으로|기준|까지)(?=\s)", " ");
+            s = Regex.Replace(s, @"(?<=(?:\d|\.|\)|오늘|내일|모레)\s+)(기준으로|기준|부터)(?=\s)", " ");
+
+            // 반복: 매주 (월) · 매월/매달
+            int repWd = -1;
+            if (Regex.IsMatch(s, @"(?<=\s)(매일|날마다|격주|평일마다|매년|해마다)(?=\s)"))
+            { r.Error = "반복은 매주 · 매월만 됩니다"; }
+            if ((m = Regex.Match(s, @"(?<=\s)매주\s*(?:([일월화수목금토])(?:요일)?(?=\s|\d|오전|오후|아침|저녁))?")).Success)
+            { r.Repeat = "weekly"; if (m.Groups[1].Success) repWd = Array.IndexOf(Wd, m.Groups[1].Value); cut(m); }
+            else if ((m = Regex.Match(s, @"(?<=\s)(매월|매달)(?=\s)")).Success)
+            { r.Repeat = "monthly"; cut(m); }
+
+            // 상대 날짜: 5근무일 뒤 · 3일 뒤 · 2주 뒤 · 1개월 뒤 (앞에 날짜가 있으면 그날 기준, 없으면 오늘)
+            int relN = 0; string relU = null;
+            if ((m = Regex.Match(s, @"(?<=\s)(?:근무일\s*)?(\d{1,3})\s*(?:근무일|영업일)(?:\s*(뒤|후|안|이내|째|만에|전))?(?=\s|에)")).Success
+                || (m = Regex.Match(s, @"(?<=\s)근무일\s*(\d{1,3})\s*일(?:\s*(뒤|후|안|이내|째|전))?(?=\s|에)")).Success)
+            { relN = int.Parse(m.Groups[1].Value) * (m.Groups[2].Value == "전" ? -1 : 1); relU = "work"; cut(m); }
+            else if ((m = Regex.Match(s, @"(?<=\s)(\d{1,3})\s*일\s*(뒤|후|전)(?=\s|에)")).Success)
+            { relN = int.Parse(m.Groups[1].Value) * (m.Groups[2].Value == "전" ? -1 : 1); relU = "day"; cut(m); }
+            else if ((m = Regex.Match(s, @"(?<=\s)(\d{1,2})\s*주\s*(뒤|후|전)(?=\s|에)")).Success)
+            { relN = int.Parse(m.Groups[1].Value) * 7 * (m.Groups[2].Value == "전" ? -1 : 1); relU = "day"; cut(m); }
+            else if ((m = Regex.Match(s, @"(?<=\s)(\d{1,2})\s*(?:개월|달)\s*(뒤|후|전)(?=\s|에)")).Success)
+            { relN = int.Parse(m.Groups[1].Value) * (m.Groups[2].Value == "전" ? -1 : 1); relU = "month"; cut(m); }
+
+            // 날짜
             if ((m = Regex.Match(s, @"(?<=\s)(\d{4})[./-](\d{1,2})[./-](\d{1,2})\.?(?=\s|\()")).Success)
             { date = SafeDate(int.Parse(m.Groups[1].Value), int.Parse(m.Groups[2].Value), int.Parse(m.Groups[3].Value)); cut(m); }
             else if ((m = Regex.Match(s, @"(?<=\s)(\d{1,2})\s*[./]\s*(\d{1,2})\.?(?=\s|\()")).Success)
@@ -273,6 +299,13 @@ namespace TaePlan
                 date = today.AddDays(diff);
                 cut(m);
             }
+            else if ((m = Regex.Match(s, @"(?<=\s)(?:(이달|이번\s*달|다음\s*달|담달)\s*(?:말일|말)|말일|월말)(?=\s)")).Success)
+            {
+                var b = m.Groups[1].Success && !m.Groups[1].Value.StartsWith("이") ? today.AddMonths(1) : today;
+                date = new DateTime(b.Year, b.Month, DateTime.DaysInMonth(b.Year, b.Month)); cut(m);
+            }
+            else if ((m = Regex.Match(s, @"(?<=\s)(다음\s*달|담달)\s*(\d{1,2})\s*일(?=\s)")).Success)
+            { var b = today.AddMonths(1); date = SafeDate(b.Year, b.Month, int.Parse(m.Groups[2].Value)); cut(m); }
             else if ((m = Regex.Match(s, @"(?<=\s)(\d{1,2})\s*일(?=\s)")).Success)
             {
                 int dd = int.Parse(m.Groups[1].Value);
@@ -281,7 +314,24 @@ namespace TaePlan
                 date = cand; cut(m);
             }
 
-            s = Regex.Replace(s, @"\(\s*[일월화수목금토]\s*\)", " ");     // 날짜 뒤 (월) 같은 요일 표시는 버림
+            s = Regex.Replace(s, @"\(\s*[일월화수목금토]\s*\)", " ");
+
+            // 매주 월 → 오늘부터 가장 가까운 월요일
+            if (repWd >= 0 && !date.HasValue) date = today.AddDays((repWd - (int)today.DayOfWeek + 7) % 7);
+            // 상대 날짜 적용
+            if (relU != null)
+            {
+                var b0 = (date ?? today).Date;
+                var skipped = new List<string>();
+                if (relU == "work") { date = Holidays.AddWork(b0, relN, skipped); r.Note = "근무일 " + Math.Abs(relN) + "일" + (skipped.Count > 0 ? "(" + string.Join(", ", skipped.Take(2)) + (skipped.Count > 2 ? " 외" : "") + " 뺌)" : ""); }
+                else if (relU == "day") { date = b0.AddDays(relN); }
+                else { date = b0.AddMonths(relN); }
+            }
+            if (date.HasValue && relU != "work" && Holidays.IsOff(date.Value) && r.Repeat == null)
+            {
+                string hn = Holidays.NameOf(date.Value);
+                r.Note = (r.Note == null ? "" : r.Note + " · ") + "쉬는 날(" + (hn ?? WdName(date.Value) + "요일") + ")";
+            }     // 날짜 뒤 (월) 같은 요일 표시는 버림
 
             // 시간: 오전/오후, 14시, 14:30, 2시반, 14~16시, 14시-16시
             string T = @"(?:(오전|오후|아침|저녁|밤)\s*)?(\d{1,2})(?:\s*[:시]\s*(\d{1,2}|반)?\s*분?)";

@@ -33,7 +33,10 @@ namespace TaeTools
             string query = null;
             int qi = Array.IndexOf(args, "--search");
             if (qi >= 0 && qi + 1 < args.Length) query = args[qi + 1];
-            string open = args.Contains("--expand") ? "expand" : args.Contains("--cal") ? "cal" : args.Contains("--edit") ? "edit" : args.Contains("--setup") ? "setup" : args.Contains("--jump") ? "jump" : null;
+            string quickText = null;
+            int ki = Array.IndexOf(args, "--quick");
+            if (ki >= 0 && ki + 1 < args.Length) quickText = args[ki + 1];
+            string open = quickText != null ? "quick" : args.Contains("--expand") ? "expand" : args.Contains("--cal") ? "cal" : args.Contains("--edit") ? "edit" : args.Contains("--setup") ? "setup" : args.Contains("--jump") ? "jump" : null;
 
             try { QuickFind.Native.SetProcessDPIAware(); } catch { }
             Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
@@ -84,6 +87,7 @@ namespace TaeTools
                             host.Plan.ShowMain();
                             if (open == "edit") host.Plan.NewEventToday();
                             if (open == "jump") host.Plan.OpenJump();
+                            if (open == "quick") host.Plan.DemoQuick(quickText);
                             if (open == "setup") { float k; using (var g = System.Drawing.Graphics.FromHwnd(IntPtr.Zero)) k = g.DpiX / 96f; using (var f = new TaePlan.SetupForm(host.Plan, k)) f.ShowDialog(); }
                         }
                     };

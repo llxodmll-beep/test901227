@@ -51,14 +51,24 @@ jobs:
             @('4-edit', @('--demo', '--edit')),
             @('4b-jump', @('--demo', '--jump')),
             @('5-search', @('--demo', '--search', 'ㄷㄹ')),
-            @('6-calendar-local', @('--portable', '--cal'))
+            @('6-calendar-local', @('--portable', '--cal')),
+            @('7-quick-work', @('--demo', '--quick', '"12/18부터 5근무일 결과보고 마감"')),
+            @('7b-quick-weekly', @('--demo', '--quick', '"매주 월 10시 팀 회의"')),
+            @('7c-quick-off', @('--demo', '--quick', '"2주 뒤 결과 보고"'))
           )
+          $env:TAETOOLS_DEMO_USED = $null
           foreach ($r in $runs) {
             Start-Process $exe -ArgumentList $r[1]
             Start-Sleep 10; Shot $r[0]
             Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process
             Start-Sleep 2
           }
+          # 자주 연 파일 별 표시(세 번째 결과를 연 것으로 친 뒤)
+          $env:TAETOOLS_DEMO_USED = '1'
+          Start-Process $exe -ArgumentList @('--demo', '--search', 'ㄷㄹ')
+          Start-Sleep 14; Shot '5b-search-used'
+          Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process
+          $env:TAETOOLS_DEMO_USED = $null
           "--- error.log ---"
           Get-Content "$env:LOCALAPPDATA\TaeTools\error.log" -ErrorAction SilentlyContinue
           Get-Content "$env:LOCALAPPDATA\QuickFind\error.log" -ErrorAction SilentlyContinue
