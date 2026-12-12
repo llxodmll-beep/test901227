@@ -122,6 +122,46 @@
     { id: 'all', ico: '🗺️', n: '전 지역 정찰', d: '기본 임무 모두 ★1 이상', t: function (b) { return official.length > 0 && official.every(function (p) { return b[p.id] && b[p.id].score >= 60; }); } },
     { id: 'ace', ico: '🏆', n: '에이스', d: '기본 임무 모두 ★3', t: function (b) { return official.length > 0 && official.every(function (p) { return b[p.id] && b[p.id].score >= 95; }); } }
   ];
+  /* ---------- 반 순위판(Firebase 실시간 데이터베이스를 REST 로 씀 — 따로 묶음 파일 없음) ----------
+   * rooms/<반 번호 6자리>/<교육생 id> = { name, total, n, t, m: { <문제 id>: { s 점수, sp 방송, sec 걸린 초 } } }
+   * 데이터베이스 주소는 config.json 의 rtdb. 비어 있으면 순위판은 설정 안내만 보여 줌. */
+  var CFG = { rtdb: '' }, KEY_ROOM = 'dfind:room', KEY_BOARD = 'dfind:board';
+  function rtdb() { return String(CFG.rtdb || '').trim().replace(/\/+$/, ''); }
+  function roomUrl(code, id) { return rtdb() + '/rooms/' + code + (id ? '/' + id : '') + '.json'; }
+  function myRoom() { return load(KEY_ROOM, null); }
+  function myId() { if (!prof.pid) { prof.pid = 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); save(KEY_PROF, prof); } return prof.pid; }
+  function newCode() { return String(100000 + Math.floor(Math.random() * 900000)); }
+  function shortName(n) { return String(n || '').trim().slice(0, 12); }
+  function joinRoom(code) {
+    code = String(code || '').replace(/\D/g, '');
+    if (!/^\d{6}$/.test(code)) { toast('반 번호 6자리를 넣어 주세요.'); return false; }
+    save(KEY_ROOM, { code: code, at: Date.now() });
+    toast('반 ' + code + ' 에 참여했습니다. 임무 결과가 순위판에 올라갑니다.');
+    return true;
+  }
+  function rankList(all, mid) {
+    return Object.keys(all || {}).map(function (id) {
+      var v = all[id] || {}, m = v.m || {};
+      var sc = mid === 'all' ? (v.total || 0) : (m[mid] ? m[mid].s : -1);
+      var sec = mid === 'all' ? Object.keys(m).reduce(function (a, k) { return a + (m[k].sec || 0); }, 0) : (m[mid] ? m[mid].sec || 0 : 0);
+      return { id: id, name: v.name || '?', score: sc, sec: sec, m: m, t: v.t || 0, n: Object.keys(m).length };
+    }).filter(function (x) { return x.score >= 0; })
+      .sort(function (a, b) { return b.score - a.score || a.sec - b.sec || a.t - b.t; });
+  }
+  // 임무 결과를 반 순위판에 보냄(그 반에서의 문제별 최고 기록을 통째로 덮어씀) → 내 순위
+  function sendResult(pr, score, speech, sec) {
+    var room = myRoom(); if (!room || !rtdb()) return Promise.resolve(null);
+    var key = 'dfind:rbest:' + room.code, rb = load(key, {}), prev = rb[pr.id];
+    if (!prev || score > prev.s || (score === prev.s && sec < prev.sec)) rb[pr.id] = { s: score, sp: speech || 0, sec: Math.round(sec) };
+    save(key, rb);
+    var total = Object.keys(rb).reduce(function (a, k) { return a + rb[k].s; }, 0);
+    var body = { name: shortName(prof.name) || '이름 없음', total: total, n: Object.keys(rb).length, t: Date.now(), m: rb };
+    return fetch(roomUrl(room.code, myId()), { method: 'PUT', body: JSON.stringify(body) })
+      .then(function (r) { if (!r.ok) throw new Error('put ' + r.status); return fetch(roomUrl(room.code)); })
+      .then(function (r) { if (!r.ok) throw new Error('get ' + r.status); return r.json(); })
+      .then(function (all) { var list = rankList(all, 'all'), i = list.findIndex(function (x) { return x.id === myId(); }); return { code: room.code, rank: i + 1, n: list.length }; });
+  }
+
   function badgesGot() { var b = load(KEY_BEST, {}), ps = allProblems(); return BADGES.filter(function (x) { return x.t(b, ps); }).map(function (x) { return x.id; }); }
 
   var app = document.getElementById('app');
@@ -215,6 +255,7 @@
     var m = mine(), all = allProblems();
     var tried = all.filter(function (p) { return best[p.id]; });
     var avg = tried.length ? Math.round(tried.reduce(function (s, p) { return s + best[p.id].score; }, 0) / tried.length) : null;
+    var room = myRoom();
     var stars = totalStars(), maxStars = all.length * 3, rk = rankOf(stars), nextR = RANKS[rk + 1], got = badgesGot();
     var nextP = all.filter(function (p) { return !best[p.id] || starsOf(best[p.id].score) < 3; })[0] || all[0];
     var slides = official.map(function (p, i) { return '<div class="' + (i === 0 ? 'on' : '') + '" style="background-image:url(\'' + esc(p.img) + '\')"></div>'; }).join('');
@@ -224,7 +265,7 @@
       '<div class="ht"><div class="eyebrow">DRONE RECON TRAINING · 지휘역량강화센터</div>' +
       '<h1 class="logo">찾아라!<br><b>드론 판독 훈련</b></h1>' +
       '<p>드론이 보내온 현장 화면에서 지휘관이 먼저 알아야 할 것을 찾아 누르세요. 제출하면 정답 위치와 해설이 바로 나옵니다.</p>' +
-      '<div class="cta">' + (nextP ? '<button class="main big" data-play="' + esc(nextP.id) + '">▶ 작전 개시 <small>' + esc(missionNo(nextP)) + '</small></button>' : '') + muteBtn() + '</div>' +
+      '<div class="cta">' + (nextP ? '<button class="main big" data-play="' + esc(nextP.id) + '">▶ 작전 개시 <small>' + esc(missionNo(nextP)) + '</small></button>' : '') + muteBtn() + '<button class="ghost brd" data-board>📡 반 순위판<small>교관용</small></button></div>' +
       legendHtml() + '</div>' +
       '<div class="pilot"><div class="ph"><span class="eyebrow">PILOT</span>' + rankIco(rk) + '</div>' +
       '<input class="callsign" data-name maxlength="12" placeholder="콜사인(별명) 입력" value="' + esc(prof.name) + '" aria-label="콜사인">' +
@@ -232,6 +273,8 @@
       '<div class="xp"><i style="width:' + (maxStars ? Math.round(stars / maxStars * 100) : 0) + '%"></i></div>' +
       '<div class="xpt"><span>★ ' + stars + ' / ' + maxStars + '</span><span>' + (nextR ? '다음 등급까지 ★' + (nextR.s - stars) : '최고 등급') + '</span></div>' +
       '<div class="pk"><div><b>' + tried.length + '</b><span>완료 임무</span></div><div><b>' + (avg == null ? '—' : avg) + '</b><span>평균 최고점</span></div><div><b>' + got.length + '</b><span>훈장</span></div></div>' +
+      (room ? '<div class="roomst"><span>📡 반 <b>' + esc(room.code) + '</b> 참여 중</span><button data-leave>나가기</button></div>' + (prof.name ? '' : '<div class="warnn">콜사인을 넣어야 순위판에 이름이 나옵니다.</div>')
+        : '<div class="join"><input data-code inputmode="numeric" maxlength="6" placeholder="반 번호 6자리" aria-label="반 번호"><button data-join>반 참여</button></div>') +
       '</div></div>' +
       '<div class="sec"><div class="sec-h"><h2>임무 선택</h2><span class="grow"></span></div><div class="cards">' + official.map(function (p) { return card(p, false); }).join('') + '</div>' +
       '<div class="sec-h"><h2>훈장</h2><span class="grow"></span><span class="hint">' + got.length + ' / ' + BADGES.length + '</span></div>' +
@@ -248,8 +291,16 @@
     var nm = $('[data-name]');
     nm.onchange = nm.onblur = function () { prof.name = nm.value.trim(); save(KEY_PROF, prof); };
     app.onclick = function (e) {
-      var b = e.target.closest('[data-play],[data-edit],[data-export],[data-del],[data-new],[data-import],[data-mute]'); if (!b) return;
+      var b = e.target.closest('[data-play],[data-edit],[data-export],[data-del],[data-new],[data-import],[data-mute],[data-board],[data-join],[data-leave]'); if (!b) return;
       if (b.hasAttribute('data-mute')) { toggleMute(); return; }
+      if (b.hasAttribute('data-board')) { location.hash = '#/board'; return; }
+      if (b.hasAttribute('data-leave')) { if (confirm('반 순위판에서 나갈까요? 이미 올라간 기록은 순위판에 남습니다.')) { localStorage.removeItem(KEY_ROOM); renderHome(); } return; }
+      if (b.hasAttribute('data-join')) {
+        prof.name = nm.value.trim(); save(KEY_PROF, prof);
+        if (!prof.name) { toast('먼저 콜사인(별명)을 넣어 주세요. 실명 대신 별명이나 조 번호를 쓰세요.'); nm.focus(); return; }
+        if (joinRoom($('[data-code]').value)) renderHome();
+        return;
+      }
       SFX.tool();
       if (b.dataset.play) location.hash = '#/play/' + b.dataset.play;
       else if (b.dataset.edit) location.hash = '#/edit/' + b.dataset.edit;
@@ -480,6 +531,7 @@
         '<div class="score"><div class="ring" style="--p:0;--rc:' + rc + '"><span><b>0</b>점</span></div>' +
         '<div><div class="grade">판독 등급<b class="g' + g + '">' + g + '</b></div>' + starsHtml(newStars, 'big') + (prev && res.score > prev.score ? '<div class="newbest">최고 점수 갱신!</div>' : '') + '</div></div>' +
         '<div class="stats"><div><b>' + res.found + '/' + p.targets.length + '</b><span>찾음</span></div><div><b>' + res.wrong + '</b><span>오표시</span></div><div><b>' + fmtTime(used) + '</b><span>걸린 시간</span></div></div>' +
+        (myRoom() ? '<div class="rsend" data-rsend>📡 반 순위판에 보내는 중…</div>' : '') +
         '<div class="lbl">정답 해설</div>' +
         '<div class="items">' + res.targets.map(function (r, i) {
           var t = r.t;
@@ -488,6 +540,17 @@
         }).join('') + '</div>' +
         speechHtml(res) +
         '<div class="hint">목록을 누르면 사진에서 그 위치가 깜빡입니다. ✓ 맞음 · △ 위치는 맞고 종류가 다름 · ✕ 정답 아님</div>';
+      function push() {
+        var el = $('[data-rsend]', sideScroll); if (!el) return;
+        el.className = 'rsend'; el.textContent = '📡 반 순위판에 보내는 중…';
+        sendResult(p, res.score, spBest, used).then(function (r) {
+          if (!r) { el.textContent = rtdb() ? '' : '📡 순위판이 아직 설정되지 않았습니다(교관에게 알려 주세요).'; return; }
+          el.className = 'rsend ok'; el.innerHTML = '📡 반 ' + esc(r.code) + ' 순위 <b>' + r.rank + '위</b> / ' + r.n + '명';
+        }).catch(function () {
+          el.className = 'rsend bad'; el.innerHTML = '📡 순위판에 보내지 못했습니다. 인터넷 연결을 확인하세요. <button data-resend>다시 보내기</button>';
+        });
+      }
+      push(); resend = push;
       var list = allProblems(), idx = list.findIndex(function (x) { return x.id === p.id; }), next = list[idx + 1];
       act.innerHTML = '<button data-retry>다시 풀기</button>' + (next ? '<button class="main" data-next="' + esc(next.id) + '">다음 문제</button>' : '<button class="main" data-home>목록으로</button>');
     }
@@ -519,10 +582,11 @@
       }).join('') +
       (wrongCasts ? '<p class="hint">스피커 대상이 아닌 곳에서 한 방송 ' + wrongCasts + '건(사진에 ✕).</p>' : '') + '</div>';
     }
-    var lastRes = null;
+    var lastRes = null, resend = null;
     app.onclick = function (e) {
-      var b = e.target.closest('[data-type],[data-submit],[data-retry],[data-next],[data-home],[data-replay],[data-mute],.item,.spk'); if (!b) return;
+      var b = e.target.closest('[data-type],[data-submit],[data-retry],[data-next],[data-home],[data-replay],[data-mute],[data-resend],.item,.spk'); if (!b) return;
       if (b.hasAttribute('data-mute')) { toggleMute(); return; }
+      if (b.hasAttribute('data-resend')) { if (resend) resend(); return; }
       if (b.dataset.type) { cur = b.dataset.type; SFX.tool(); side(); }
       else if (b.dataset.replay) { var sp = lastRes && lastRes.speech[+b.dataset.replay]; if (sp && sp.c) speak(sp.c.lines.map(function (id) { return lineOf(p, id).text; }).join(' '), 1); }
       else if (b.classList.contains('spk')) { if (!done) composer(+b.dataset.cast); }
@@ -702,17 +766,119 @@
     });
   }
 
+  /* ---------- 반 순위판(교관 화면 · 빔으로 띄움) ---------- */
+  function renderBoard() {
+    var bd = load(KEY_BOARD, null);
+    if (!bd) { bd = { code: newCode(), at: Date.now() }; save(KEY_BOARD, bd); }
+    var url = location.origin + location.pathname + '?room=' + bd.code;
+    var tab = 'all', data = {}, es = null, poll = null, seen = {}, first = true;
+    var qr = '';
+    try { var q = qrcode(0, 'M'); q.addData(url); q.make(); qr = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); } catch (e) { qr = ''; }
+    app.innerHTML =
+      '<div class="bar"><button class="ghost" data-home>← 목록</button><div class="ttl"><span class="eyebrow">LIVE LEADERBOARD</span><h1>반 순위판</h1></div>' + muteBtn() +
+      '<button class="ghost" data-fs>⛶ 전체 화면</button></div>' +
+      '<div class="board"><div class="bleft">' +
+      '<div class="eyebrow">반 번호</div><div class="code">' + bd.code.slice(0, 3) + ' ' + bd.code.slice(3) + '</div>' +
+      (qr ? '<div class="qr">' + qr + '</div>' : '') +
+      '<ol class="howto"><li>휴대폰 카메라로 QR 찍기</li><li>콜사인(별명) 넣고 [반 참여]</li><li>임무를 풀면 여기에 바로 뜸</li></ol>' +
+      '<div class="url">' + esc(url) + '</div>' +
+      '<div class="live"><span class="dotl"></span><span data-st>연결하는 중…</span></div>' +
+      '<div class="brow"><button data-newroom>새 반 만들기</button><button data-copy>주소 복사</button></div></div>' +
+      '<div class="bright"><div class="tabs"></div><div class="lb"></div></div></div>';
+    var lb = $('.lb'), tabsEl = $('.tabs'), stEl = $('[data-st]');
+    function tabsHtml() {
+      return '<button data-tab="all" class="' + (tab === 'all' ? 'on' : '') + '">종합</button>' + allProblems().map(function (p) {
+        return '<button data-tab="' + esc(p.id) + '" class="' + (tab === p.id ? 'on' : '') + '">' + esc(missionNo(p).replace('MISSION ', 'M')) + '</button>';
+      }).join('');
+    }
+    function draw() {
+      tabsEl.innerHTML = tabsHtml();
+      var list = rankList(data, tab), probs = allProblems();
+      var old = {}; lb.querySelectorAll('.lrow').forEach(function (r) { old[r.dataset.id] = r.getBoundingClientRect().top; });
+      if (!rtdb()) {
+        lb.innerHTML = '<div class="empty">순위판 서버가 아직 연결되지 않았습니다. 관리자가 Firebase 주소를 <b>config.json</b> 에 넣으면 바로 켜집니다.</div>'; return;
+      }
+      if (!list.length) { lb.innerHTML = '<div class="empty">아직 올라온 기록이 없습니다. 교육생이 QR로 참여해 임무를 마치면 여기에 바로 나옵니다.</div>'; return; }
+      lb.innerHTML = list.map(function (x, i) {
+        var medal = i < 3 ? ['🥇', '🥈', '🥉'][i] : (i + 1);
+        var fresh = !first && seen[x.id] !== x.t;
+        var sub = tab === 'all'
+          ? '<span class="ms">' + probs.map(function (p) { var r = x.m[p.id]; return '<i class="' + (r ? 's' + starsOf(r.s) : '') + '" title="' + esc(p.title) + '">' + (r ? r.s : '·') + '</i>'; }).join('') + '</span>'
+          : '<span class="ms">' + fmtTime(x.sec) + ' · ' + starsHtml(starsOf(x.score)) + (x.m[tab] && x.m[tab].sp ? ' · 📢 ' + x.m[tab].sp : '') + '</span>';
+        return '<div class="lrow' + (i < 3 ? ' top top' + (i + 1) : '') + (fresh ? ' fresh' : '') + '" data-id="' + esc(x.id) + '"><span class="rk">' + medal + '</span>' +
+          '<span class="nm"><b>' + esc(x.name) + '</b>' + sub + '</span><span class="sc">' + x.score + '<small>' + (tab === 'all' ? '점 · ' + x.n + '임무' : '점') + '</small></span></div>';
+      }).join('');
+      // 자리가 바뀐 줄은 부드럽게 옮겨 감
+      lb.querySelectorAll('.lrow').forEach(function (r) {
+        var o = old[r.dataset.id]; if (o == null || RM) return;
+        var d = o - r.getBoundingClientRect().top; if (!d) return;
+        r.style.transform = 'translateY(' + d + 'px)'; r.style.transition = 'none';
+        requestAnimationFrame(function () { r.style.transition = 'transform .6s cubic-bezier(.2,.8,.2,1)'; r.style.transform = ''; });
+      });
+      var fresh = list.filter(function (x) { return !first && seen[x.id] !== x.t; });
+      if (fresh.length) { SFX.ok(); }
+      list.forEach(function (x) { seen[x.id] = x.t; });
+      Object.keys(data).forEach(function (id) { seen[id] = (data[id] || {}).t; });
+      first = false;
+      stEl.textContent = '실시간 · ' + Object.keys(data).length + '명 참여';
+    }
+    // 실시간 받기: 서버가 보내 주는 변경(put · patch)을 그대로 반영
+    function setAt(path, val, merge) {
+      var keys = path.split('/').filter(Boolean);
+      if (!keys.length) { data = merge ? Object.assign({}, data, val || {}) : (val || {}); return; }
+      var o = data; for (var i = 0; i < keys.length - 1; i++) { if (!o[keys[i]] || typeof o[keys[i]] !== 'object') o[keys[i]] = {}; o = o[keys[i]]; }
+      var k = keys[keys.length - 1];
+      if (merge) { o[k] = Object.assign({}, o[k] || {}, val || {}); Object.keys(val || {}).forEach(function (kk) { if (val[kk] === null) delete o[k][kk]; }); }
+      else if (val === null) delete o[k]; else o[k] = val;
+    }
+    function startPoll() {
+      if (poll) return;
+      function once() { fetch(roomUrl(bd.code)).then(function (r) { return r.json(); }).then(function (d) { data = d || {}; draw(); }).catch(function () { stEl.textContent = '연결 끊김 · 다시 시도 중'; }); }
+      once(); poll = setInterval(once, 4000);
+    }
+    function connect() {
+      if (!rtdb()) { draw(); stEl.textContent = '서버 설정 필요'; return; }
+      try {
+        es = new EventSource(roomUrl(bd.code));
+        function on(ev, merge) { try { var m = JSON.parse(ev.data); if (!m) return; setAt(m.path, m.data, merge); draw(); } catch (e) { /* 무시 */ } }
+        es.addEventListener('put', function (ev) { on(ev, false); });
+        es.addEventListener('patch', function (ev) { on(ev, true); });
+        es.onerror = function () { stEl.textContent = '다시 연결하는 중…'; if (es && es.readyState === 2) { es = null; startPoll(); } };
+      } catch (e) { startPoll(); }
+    }
+    connect(); draw();
+    setView(function () { if (es) es.close(); clearInterval(poll); });
+    app.onclick = function (e) {
+      var b = e.target.closest('[data-home],[data-tab],[data-newroom],[data-copy],[data-fs],[data-mute]'); if (!b) return;
+      if (b.hasAttribute('data-mute')) toggleMute();
+      else if (b.hasAttribute('data-home')) location.hash = '#/';
+      else if (b.dataset.tab) { tab = b.dataset.tab; SFX.tool(); draw(); }
+      else if (b.hasAttribute('data-newroom')) { if (confirm('새 반 번호를 만들까요? 지금 순위판은 화면에서 사라집니다(기록은 서버에 남음).')) { localStorage.removeItem(KEY_BOARD); renderBoard(); } }
+      else if (b.hasAttribute('data-copy')) { (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { toast('주소를 복사했습니다.'); }, function () { toast(url); }); }
+      else if (b.hasAttribute('data-fs')) { var d = document.documentElement; if (document.fullscreenElement) document.exitFullscreen(); else if (d.requestFullscreen) d.requestFullscreen(); }
+    };
+  }
+
   /* ---------- 길 찾기 ---------- */
   function route() {
     app.onclick = null;
     var h = location.hash.replace(/^#\/?/, '').split('/');
     if (h[0] === 'play' && h[1]) renderPlay(decodeURIComponent(h[1]));
     else if (h[0] === 'edit' && h[1]) renderEdit(decodeURIComponent(h[1]));
+    else if (h[0] === 'board') renderBoard();
     else renderHome();
   }
   window.addEventListener('hashchange', route);
-  fetch('problems.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })
-    .then(function (d) { official = d.problems || []; })
-    .catch(function () { official = []; toast('기본 문제를 불러오지 못했습니다.'); })
-    .then(route);
+  // QR 로 들어온 교육생: ?room=123456 → 그 반에 참여
+  var qRoom = new URLSearchParams(location.search).get('room');
+  if (qRoom) {
+    history.replaceState(null, '', location.pathname + location.hash);
+    if (joinRoom(qRoom) && !prof.name) setTimeout(function () { toast('콜사인(별명)을 넣어 주세요. 순위판에 그 이름으로 나옵니다.'); var n = $('[data-name]'); if (n) n.focus(); }, 3400);
+  }
+  Promise.all([
+    fetch('problems.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })
+      .then(function (d) { official = d.problems || []; })
+      .catch(function () { official = []; toast('기본 문제를 불러오지 못했습니다.'); }),
+    fetch('config.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) { CFG = d || CFG; }).catch(function () { /* 순위판 없이 */ })
+  ]).then(route);
 })();

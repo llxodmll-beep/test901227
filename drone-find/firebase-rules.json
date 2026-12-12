@@ -1,0 +1,13 @@
+{
+  "rules": {
+    "rooms": {
+      "$room": {
+        ".read": "$room.matches(/^[0-9]{6}$/)",
+        "$pid": {
+          ".write": "$room.matches(/^[0-9]{6}$/) && $pid.matches(/^u[a-z0-9]{6,20}$/)",
+          ".validate": "newData.hasChildren(['name', 'total', 'n', 't', 'm']) && newData.child('name').isString() && newData.child('name').val().length <= 12 && newData.child('total').isNumber() && newData.child('total').val() >= 0 && newData.child('total').val() <= 10000"
+        }
+      }
+    }
+  }
+}
