@@ -11,7 +11,7 @@ namespace TaeTools
     class Host : ApplicationContext
     {
         public const string Title = "TAE 업무 도구";
-        public const string Version = "2.2";
+        public const string Version = "2.3";
         public static readonly string DataDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TaeTools");
         const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
 

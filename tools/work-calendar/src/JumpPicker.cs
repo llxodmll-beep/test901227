@@ -164,10 +164,15 @@ namespace TaePlan
             var g = e.Graphics;
             g.SmoothingMode = SmoothingMode.AntiAlias;
             using (var pen = new Pen(Theme.Line)) g.DrawRectangle(pen, 0, 0, ClientSize.Width - 1, ClientSize.Height - 1);
-            Pill(g, prev10R, "«", fBtn, hot == -3, false, Theme.Muted);
-            Pill(g, prevR, "‹", fBtn, hot == -1, false, Theme.Text);
-            Pill(g, nextR, "›", fBtn, hot == -2, false, Theme.Text);
-            Pill(g, next10R, "»", fBtn, hot == -4, false, Theme.Muted);
+            Pill(g, prev10R, "", fBtn, hot == -3, false, Theme.Muted);
+            Pill(g, prevR, "", fBtn, hot == -1, false, Theme.Text);
+            Pill(g, nextR, "", fBtn, hot == -2, false, Theme.Text);
+            Pill(g, next10R, "", fBtn, hot == -4, false, Theme.Muted);
+            float cw = Math.Max(1.6f, 1.8f * k);
+            Theme.Chevron(g, prev10R, -1, Theme.Muted, cw, S(4), true);
+            Theme.Chevron(g, prevR, -1, Theme.Text, cw, S(4));
+            Theme.Chevron(g, nextR, 1, Theme.Text, cw, S(4));
+            Theme.Chevron(g, next10R, 1, Theme.Muted, cw, S(4), true);
             var yr = Rectangle.FromLTRB(prevR.Right, prevR.Top - S(2), nextR.Left, prevR.Bottom);
             TextRenderer.DrawText(g, year + "년", fYear, yr, year == DateTime.Today.Year ? Theme.Cyan : Theme.Text, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
             for (int i = 0; i < 12; i++)
