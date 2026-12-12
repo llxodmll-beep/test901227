@@ -14,7 +14,7 @@
  "footer": "공기호흡기 착용 이론 · 실습",
  "folder": "소방안전관리자 교육",
  "created": "2026-12-10T14:00:00.000Z",
- "modified": "2026-12-10T23:02:20.000Z",
+ "modified": "2026-12-12T07:29:01.000Z",
  "bg": {
   "src": "media/scba-bg-dark-1.jpg",
   "tone": "none",
@@ -29,33 +29,28 @@
    "tr": "fade",
    "section": "도입",
    "bg": {
-    "src": "media/scba-bg-cover.jpg",
+    "src": "media/scba-v-cover.mp4",
     "tone": "none",
     "dim": 0,
     "motion": "zoom-in",
     "speed": 0.5,
-    "amt": 0.5,
+    "amt": 0.3,
     "fx": [
      {
       "t": "dust",
-      "n": 10,
+      "n": 8,
       "c": "white",
-      "a": 0.18
-     },
-     {
-      "t": "embers",
-      "n": 16,
-      "c": "amber",
-      "a": 0.35,
-      "s": 0.6
+      "a": 0.14
      },
      {
       "t": "sweep",
       "c": "white",
-      "a": 0.25,
+      "a": 0.2,
       "d": 1.4
      }
-    ]
+    ],
+    "poster": "media/scba-bg-cover.jpg",
+    "vkb": true
    },
    "els": [
     {
@@ -2462,33 +2457,22 @@
    "bare": true,
    "tr": "zoom",
    "bg": {
-    "src": "media/scba-bg-ch1.jpg",
+    "src": "media/scba-v-ch1.mp4",
     "tone": "none",
     "dim": 0,
     "motion": "zoom-in",
     "speed": 0.5,
-    "amt": 0.5,
+    "amt": 0.3,
     "fx": [
-     {
-      "t": "dust",
-      "n": 10,
-      "c": "white",
-      "a": 0.18
-     },
-     {
-      "t": "embers",
-      "n": 16,
-      "c": "amber",
-      "a": 0.35,
-      "s": 0.6
-     },
      {
       "t": "sweep",
       "c": "white",
-      "a": 0.25,
+      "a": 0.2,
       "d": 1.4
      }
-    ]
+    ],
+    "poster": "media/scba-bg-ch1.jpg",
+    "vkb": true
    },
    "els": [
     {
@@ -3968,33 +3952,28 @@
    "bare": true,
    "tr": "zoom",
    "bg": {
-    "src": "media/scba-bg-ch2.jpg",
+    "src": "media/scba-v-ch2.mp4",
     "tone": "none",
     "dim": 0,
     "motion": "zoom-in",
     "speed": 0.5,
-    "amt": 0.5,
+    "amt": 0.3,
     "fx": [
      {
       "t": "dust",
-      "n": 10,
+      "n": 8,
       "c": "white",
-      "a": 0.18
-     },
-     {
-      "t": "embers",
-      "n": 16,
-      "c": "amber",
-      "a": 0.35,
-      "s": 0.6
+      "a": 0.14
      },
      {
       "t": "sweep",
       "c": "white",
-      "a": 0.25,
+      "a": 0.2,
       "d": 1.4
      }
-    ]
+    ],
+    "poster": "media/scba-bg-ch2.jpg",
+    "vkb": true
    },
    "els": [
     {
@@ -6307,33 +6286,22 @@
    "bare": true,
    "tr": "zoom",
    "bg": {
-    "src": "media/scba-bg-ch3.jpg",
+    "src": "media/scba-v-ch3.mp4",
     "tone": "none",
     "dim": 0,
     "motion": "zoom-in",
     "speed": 0.5,
-    "amt": 0.5,
+    "amt": 0.3,
     "fx": [
-     {
-      "t": "dust",
-      "n": 10,
-      "c": "white",
-      "a": 0.18
-     },
-     {
-      "t": "embers",
-      "n": 16,
-      "c": "amber",
-      "a": 0.35,
-      "s": 0.6
-     },
      {
       "t": "sweep",
       "c": "white",
-      "a": 0.25,
+      "a": 0.2,
       "d": 1.4
      }
-    ]
+    ],
+    "poster": "media/scba-bg-ch3.jpg",
+    "vkb": true
    },
    "els": [
     {
@@ -6938,12 +6906,12 @@
    "bare": true,
    "tr": "fade",
    "bg": {
-    "src": "media/scba-bg-alarm.jpg",
+    "src": "media/scba-v-alarm.mp4",
     "tone": "none",
     "dim": 0,
     "motion": "zoom-in",
     "speed": 0.5,
-    "amt": 0.5,
+    "amt": 0.3,
     "fx": [
      {
       "t": "ring",
@@ -6951,23 +6919,18 @@
       "y": 36,
       "r": 20,
       "c": "red",
-      "a": 0.45,
-      "s": 0.9
-     },
-     {
-      "t": "embers",
-      "n": 16,
-      "c": "amber",
       "a": 0.35,
-      "s": 0.6
+      "s": 0.9
      },
      {
       "t": "sweep",
       "c": "white",
-      "a": 0.25,
+      "a": 0.2,
       "d": 1.4
      }
-    ]
+    ],
+    "poster": "media/scba-bg-alarm.jpg",
+    "vkb": true
    },
    "els": [
     {
