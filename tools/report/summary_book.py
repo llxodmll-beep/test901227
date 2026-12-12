@@ -199,7 +199,6 @@ def main():
     d, out = build()
     _, sec_src, _ = R.build('@제목 x\n○ x')
     lead = re.search(r'<hp:run charPrIDRef="0"><hp:secPr.*?</hp:run>', sec_src, re.S).group(0)
-    lead = lead.replace('</hp:run>', '<hp:ctrl><hp:pageHiding hideHeader="1" hideFooter="1" hideMasterPage="0" hideBorder="0" hideFill="0" hidePageNum="1"/></hp:ctrl></hp:run>', 1)
     out[0] = re.sub(r'(<hp:p [^>]*>)', lambda m: m.group(1) + lead, out[0], count=1)
     section = R.XML_HEAD + f'<hs:sec {R.NS}>' + ''.join(out) + '</hs:sec>'
     preview = R.write_hwpx(a.out, d, section, {'제목': '한 장 요약본 서식 모음'})

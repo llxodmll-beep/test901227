@@ -596,7 +596,7 @@ def main():
     # 구역 정보는 make_report.build 와 같은 방식으로 첫 문단에 넣음
     _, sec_src, _ = R.build('@제목 x\n○ x')
     lead = re.search(r'<hp:run charPrIDRef="0"><hp:secPr.*?</hp:run>', sec_src, re.S).group(0)
-    lead = lead.replace('hideFirstPageNum="0"', 'hideFirstPageNum="1"').replace('</hp:run>', '<hp:ctrl><hp:pageHiding hideHeader="0" hideFooter="0" hideMasterPage="0" hideBorder="0" hideFill="0" hidePageNum="1"/></hp:ctrl></hp:run>', 1) if 'pageHiding' not in lead else lead
+    lead = lead.replace('hideFirstPageNum="0"', 'hideFirstPageNum="1"')
     out[0] = re.sub(r'(<hp:p [^>]*>)', lambda m: m.group(1) + lead, out[0], count=1)
     section = R.XML_HEAD + f'<hs:sec {R.NS}>' + ''.join(out) + '</hs:sec>'
     meta = {'제목': '보고서 서식 모음집'}
