@@ -75,6 +75,8 @@ namespace TaeTools
 
         // ── 맨 위 유지 · 시험 기록 ───────────────────────
         [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int cx, int cy, uint flags);
+        [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h, out RECT r);
+        string WinRect() { RECT r; GetWindowRect(Handle, out r); return r.Left + "," + r.Top + "," + (r.Right - r.Left) + "x" + (r.Bottom - r.Top) + " want=" + win.X + "," + win.Y + "," + win.Width + "x" + win.Height; }
         void KeepOnTop() { try { SetWindowPos(Handle, new IntPtr(-1), 0, 0, 0, 0, 0x1 | 0x2 | 0x10); } catch { } }
 
         [StructLayout(LayoutKind.Sequential)]
@@ -275,7 +277,7 @@ namespace TaeTools
             float target = expanded ? 1f : 0f;
             float speed = 0.11f;
             t += expanded ? speed : -speed * 1.3f;
-            if ((expanded && t >= 1) || (!expanded && t <= 0)) { t = target; anim.Stop(); Trace("anim done t=" + t); }
+            if ((expanded && t >= 1) || (!expanded && t <= 0)) { t = target; anim.Stop(); Trace("anim done t=" + t + " win=" + WinRect()); }
             if (!expanded && t <= 0) { win = new Rectangle(mainLoc, new Size(px, px)); itemR[0] = new Rectangle(0, 0, px, px); }
             Render();
         }

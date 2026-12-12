@@ -7,6 +7,11 @@ Add-Type @"
 using System; using System.Runtime.InteropServices;
 public static class M {
   [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
+  [StructLayout(LayoutKind.Sequential)] public struct PT { public int X, Y; }
+  [DllImport("user32.dll")] public static extern IntPtr WindowFromPoint(PT p);
+  [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+  [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetClassName(IntPtr h, System.Text.StringBuilder s, int n);
+  public static string At(int x, int y) { var p = new PT { X = x, Y = y }; var h = WindowFromPoint(p); uint pid; GetWindowThreadProcessId(h, out pid); var sb = new System.Text.StringBuilder(256); GetClassName(h, sb, 256); return h + " pid=" + pid + " class=" + sb; }
   [DllImport("user32.dll")] public static extern void mouse_event(uint f, int dx, int dy, uint d, IntPtr e);
   public static void Down() { mouse_event(0x2, 0, 0, 0, IntPtr.Zero); }
   public static void Up() { mouse_event(0x4, 0, 0, 0, IntPtr.Zero); }
@@ -36,10 +41,11 @@ function WaitFor([string]$re, [int]$ms = 2500) {
 function Check([string]$name, [bool]$ok) {
   if ($ok) { $script:pass++ } else {
     $script:fail++; $script:fails += "$($script:ctx) :: $name"; Write-Host "FAIL $($script:ctx) :: $name"
+    Write-Host ("   under cursor before down: " + $script:lastAt + " | taetools pid=" + ((Get-Process TaeTools -ErrorAction SilentlyContinue).Id -join ','))
     $all = @(Lines); Write-Host ("   trace: " + (@($all[[Math]::Max(0, $script:mark - 2)..($all.Count - 1)]) -join ' | '))
   }
 }
-function Click([int]$x, [int]$y) { [M]::SetCursorPos($x, $y) | Out-Null; Start-Sleep -Milliseconds 60; [M]::Down(); Start-Sleep -Milliseconds 70; [M]::Up() }
+function Click([int]$x, [int]$y) { [M]::SetCursorPos($x, $y) | Out-Null; Start-Sleep -Milliseconds 60; $script:lastAt = "($x,$y) " + [M]::At($x, $y); [M]::Down(); Start-Sleep -Milliseconds 70; [M]::Up() }
 function Jitter([int]$x, [int]$y) { [M]::SetCursorPos($x, $y) | Out-Null; Start-Sleep -Milliseconds 60; [M]::Down(); Start-Sleep -Milliseconds 40; [M]::SetCursorPos($x + 5, $y + 4) | Out-Null; Start-Sleep -Milliseconds 40; [M]::SetCursorPos($x + 6, $y - 3) | Out-Null; Start-Sleep -Milliseconds 40; [M]::Up() }
 function DblClick([int]$x, [int]$y) { [M]::SetCursorPos($x, $y) | Out-Null; Start-Sleep -Milliseconds 60; [M]::Down(); Start-Sleep -Milliseconds 40; [M]::Up(); Start-Sleep -Milliseconds 90; [M]::Down(); Start-Sleep -Milliseconds 40; [M]::Up() }
 function Drag([int]$x, [int]$y, [int]$tx, [int]$ty) {
