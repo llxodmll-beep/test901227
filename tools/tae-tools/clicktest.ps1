@@ -34,7 +34,10 @@ function WaitFor([string]$re, [int]$ms = 2500) {
   return $null
 }
 function Check([string]$name, [bool]$ok) {
-  if ($ok) { $script:pass++ } else { $script:fail++; $script:fails += "$($script:ctx) :: $name"; Write-Host "FAIL $($script:ctx) :: $name" }
+  if ($ok) { $script:pass++ } else {
+    $script:fail++; $script:fails += "$($script:ctx) :: $name"; Write-Host "FAIL $($script:ctx) :: $name"
+    $all = @(Lines); Write-Host ("   trace: " + (@($all[[Math]::Max(0, $script:mark - 2)..($all.Count - 1)]) -join ' | '))
+  }
 }
 function Click([int]$x, [int]$y) { [M]::SetCursorPos($x, $y) | Out-Null; Start-Sleep -Milliseconds 60; [M]::Down(); Start-Sleep -Milliseconds 70; [M]::Up() }
 function Jitter([int]$x, [int]$y) { [M]::SetCursorPos($x, $y) | Out-Null; Start-Sleep -Milliseconds 60; [M]::Down(); Start-Sleep -Milliseconds 40; [M]::SetCursorPos($x + 5, $y + 4) | Out-Null; Start-Sleep -Milliseconds 40; [M]::SetCursorPos($x + 6, $y - 3) | Out-Null; Start-Sleep -Milliseconds 40; [M]::Up() }

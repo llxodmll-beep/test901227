@@ -547,7 +547,12 @@ namespace TaeTools
             if (e.Button == MouseButtons.Left && pressed)
             {
                 pressed = false; Capture = false;
-                if (dragging) EndDrag();
+                if (dragging)
+                {
+                    var c = Cursor.Position;     // 마지막 움직임이 오기 전에 손을 떼도 놓은 자리 그대로
+                    mainLoc = new Point(downMain.X + c.X - downScreen.X, downMain.Y + c.Y - downScreen.Y);
+                    EndDrag();
+                }
                 else if (ignoreUp) { ignoreUp = false; Trace("up ignored(double)"); }
                 else
                 {
