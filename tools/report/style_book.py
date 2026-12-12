@@ -11,8 +11,8 @@ LBLUE, LGRAY, MGRAY, LINE = '#dbe5f1', '#f2f2f2', '#d9d9d9', '#8ea9c8'
 WHITE = '#ffffff'
 
 
-def build():
-    d = Doc()
+def build(d=None, combined=False):
+    d = d or Doc()
     out = []
     NB = lambda: d.border('NONE', 'NONE', 'NONE', 'NONE')
 
@@ -56,11 +56,11 @@ def build():
     cw = [round(TEXT_W * 0.06), 0]; cw[1] = TEXT_W - cw[0]
     t1 = (P('보고서', 34, F_HEAD, color=WHITE, ls=115) + P('서식 모음집', 34, F_HEAD, color=WHITE, ls=115)
           + P('', 10, ls=100) + P('읽는 사람이 3초 안에 결론을 찾는 문서', 15, F_GOTHIC, color='#dbe5f1', ls=140)
-          + P('제목 · 목차 · 강조 상자 · 표 · 도표 그림 · 한 장 보고서', 11.5, F_GOTHIC, color='#8ea9c8', ls=140, prev=200))
+          + P('제목 · 목차 · 강조 상자 · 표 · 도표 그림 · 한 장 보고서' + (' · 한 장 요약본' if combined else ''), 11.5, F_GOTHIC, color='#8ea9c8', ls=140, prev=200))
     rows = [d.cell(P('', 8), 0, 0, cw[0], 21000, d.border('NONE', 'NONE', 'NONE', 'NONE', fill='#8ea9c8'))
             + d.cell(t1, 1, 0, cw[1], 21000, navyf, valign='BOTTOM', margin=(2400, 1500, 1500, 2400)),
             d.cell(P('', 8), 0, 1, cw[0], 1500, d.border('NONE', 'NONE', 'NONE', 'NONE', fill='#1f6f78'))
-            + d.cell(P('v3', 11, F_GOTHIC, 'RIGHT', color=WHITE, bold=True, ls=110), 1, 1, cw[1], 1500, stripe, margin=(2400, 1500, 200, 200))]
+            + d.cell(P('통합본' if combined else 'v3', 11, F_GOTHIC, 'RIGHT', color=WHITE, bold=True, ls=110), 1, 1, cw[1], 1500, stripe, margin=(2400, 1500, 200, 200))]
     add(d.table(rows, 2, 2, TEXT_W, 22500, NB0, repeat=0))
     for _ in range(4):
         gap(20)

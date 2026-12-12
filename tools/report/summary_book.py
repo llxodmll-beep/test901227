@@ -12,8 +12,8 @@ N2, N3, N4, LBLUE, LGRAY, MGRAY, PALE, WHITE = '#2e5597', '#4a6fa5', '#8ea9c8', 
 PHOTO = '#e6eaf0'
 
 
-def build():
-    d = Doc(); out = []
+def build(d=None):
+    d = d or Doc(); out = []
     NB = lambda: d.border('NONE', 'NONE', 'NONE', 'NONE')
     def side(l=None, r=None, t=None, b=None, fill=None):
         f = lambda x: ('SOLID', x[0], x[1]) if x else ('NONE', '0.1 mm', '#000000')
