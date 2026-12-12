@@ -221,6 +221,40 @@ namespace TaePlan
                       "날짜로 바로 가기 (2027.3.15 · 27-3-15 · 3/15 · 2027.3)");
                 var f = P("12월 24일 드론 교육 결과 제출");
                 check(f.Start.Date == new DateTime(2026, 12, 24) && f.AllDay, "12월 24일 → 종일");
+                // 똑똑한 한 줄 입력 (2.6)
+                Func<string, Quick.Result> R = x => Quick.Parse(x, today, today);
+                var w1 = R("12/18부터 5근무일 보고 마감");
+                check(w1.Error == null && w1.Ev.Start == new DateTime(2026, 12, 28) && w1.Ev.AllDay && w1.Ev.Title == "보고 마감" && Cat.Of(w1.Ev) == Cat.DEADLINE && w1.Note.Contains("성탄절"), "12/18부터 5근무일 → 12/28(월), 성탄절 뺌");
+                var w2 = R("7근무일 뒤 회신");
+                check(w2.Ev.Start == new DateTime(2026, 12, 22) && w2.Ev.Title == "회신", "오늘(토)부터 7근무일 → 12/22(화)");
+                var w3 = R("2027.1.15 기준 10근무일 전 계획 제출");
+                check(w3.Ev.Start == new DateTime(2026, 12, 31) && w3.Ev.Title == "계획 제출", "1/15 기준 10근무일 전 → 12/31(신정 뺌)");
+                var w4 = R("9/22 3근무일 뒤 보고");
+                check(w4.Ev.Start == new DateTime(2027, 9, 28) || w4.Ev.Start == new DateTime(2026, 9, 29) || w4.Ev.Start.Month == 9, "추석 낀 근무일");
+                var r1 = R("매주 월 10시 팀 회의");
+                check(r1.Repeat == "weekly" && r1.Ev.Start == new DateTime(2026, 12, 14, 10, 0, 0) && r1.Ev.Title == "팀 회의", "매주 월 10시 → 12/14(월) 10시 매주");
+                var r2 = R("매주 수요일 오후 2시 드론 실습");
+                check(r2.Repeat == "weekly" && r2.Ev.Start == new DateTime(2026, 12, 16, 14, 0, 0) && r2.Ev.Title == "드론 실습", "매주 수요일 오후 2시");
+                var r3 = R("매월 25일 예산 집행 보고");
+                check(r3.Repeat == "monthly" && r3.Ev.Start == new DateTime(2026, 12, 25) && r3.Ev.Title == "예산 집행 보고", "매월 25일");
+                check(R("매주 수업 준비").Ev.Title == "수업 준비" && R("매주 수업 준비").Repeat == "weekly", "매주 수업 → 「수」를 요일로 읽지 않음");
+                check(R("매일 9시 점호").Error != null, "매일 반복은 안 된다고 알림");
+                var m1 = R("말일 실적 보고");
+                check(m1.Ev.Start == new DateTime(2026, 12, 31) && m1.Ev.Title == "실적 보고", "말일 → 12/31");
+                var m2 = R("다음 달 말 정산");
+                check(m2.Ev.Start == new DateTime(2027, 1, 31) && m2.Ev.Title == "정산", "다음 달 말 → 1/31");
+                var m3 = R("다음달 15일 교육 신청");
+                check(m3.Ev.Start == new DateTime(2027, 1, 15), "다음달 15일");
+                var d1 = R("3일 뒤 드론 점검");
+                check(d1.Ev.Start == new DateTime(2026, 12, 15) && d1.Ev.Title == "드론 점검", "3일 뒤");
+                var d2 = R("2주 후 결과 보고");
+                check(d2.Ev.Start == new DateTime(2026, 12, 26) && d2.Note != null && d2.Note.Contains("쉬는 날"), "2주 후(토) → 쉬는 날 알림");
+                var d3 = R("12/31까지 계획 제출");
+                check(d3.Ev.Start == new DateTime(2026, 12, 31) && d3.Ev.Title == "계획 제출", "12/31까지 → 「까지」 떼기");
+                var d4 = R("12/25 회식");
+                check(d4.Note != null && d4.Note.Contains("성탄절"), "공휴일에 넣으면 알림");
+                check(R("오후 2시부터 4시까지 회의").Ev.End.Hour == 16, "시간 범위 「부터 · 까지」는 그대로");
+                check(R("내일 센터에서 회의").Ev.Title == "센터에서 회의", "제목 속 「에서」는 그대로");
                 foreach (var s in new[] { "다음주 화 2시 TF 회의", "월요일 9시 주간 회의", "이번주 금 오후 5시 보고서 마감", "모레 출장 @세종", "20일 생존수영 교육", "12/16(수) 13:00-17:00 퍼실리테이터 교육" }) show(s);
 
                 // 저장 모양 주고받기

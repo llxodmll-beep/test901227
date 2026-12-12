@@ -124,10 +124,13 @@ namespace TaePlan
             moreMenu.Items.Add(legend);
             moreMenu.Items.Add("한 줄 입력 쓰는 법", null, (s, e) => MessageBox.Show(
                 "위 칸에 한 줄로 쓰고 Enter 를 누르면 일정이 들어갑니다.\n\n" +
-                "· 날짜: 오늘 · 내일 · 모레 · 12/15 · 12월 15일 · 다음주 화 · 금요일\n" +
+                "· 날짜: 오늘 · 내일 · 모레 · 12/15 · 12월 15일 · 다음주 화 · 금요일 · 말일 · 다음 달 15일\n" +
+                "· 기한: 5근무일 뒤 · 12/18부터 5근무일 · 3일 뒤 · 2주 뒤 (근무일은 주말 · 공휴일 빼고 셈)\n" +
+                "· 반복: 매주 월 · 매주 수요일 · 매월 25일 (매일 · 격주는 아직 안 됨)\n" +
                 "· 시간: 14시 · 오후 2시반 · 10:30 · 10~12시 (안 쓰면 하루 종일)\n" +
                 "· 장소: @3층   · 분류: #교육 #회의 #보고 #출장 #개인\n\n" +
-                "예)  내일 14시 드론 TF 회의 @3층\n      12/24 교육 결과보고 마감\n\n" +
+                "예)  내일 14시 드론 TF 회의 @3층\n      12/18부터 5근무일 결과보고 마감\n      매주 월 10시 팀 회의\n\n" +
+                "Enter 전에 칸 오른쪽에 들어갈 날짜가 미리 보입니다. 쉬는 날이면 주황으로 알려 줍니다.\n" +
                 "날짜를 안 쓰면 달력에서 고른 날에 넣습니다.", "업무 달력"));
             Theme.DarkMenu(moreMenu);
             moreMenu.Font = Font;
@@ -154,7 +157,7 @@ namespace TaePlan
         {
             base.OnHandleCreated(e);
             Theme.DarkFrame(Handle);
-            Native.SendMessage(quick.Box.Handle, 0x1501, (IntPtr)1, "한 줄로 일정 넣기 — 내일 14시 TF 회의 @3층");
+            Native.SendMessage(quick.Box.Handle, 0x1501, (IntPtr)1, "한 줄로 일정 넣기 — 내일 14시 TF 회의 · 5근무일 뒤 보고 · 매주 월 10시 회의");
         }
 
         protected override void OnFormClosing(FormClosingEventArgs e)
@@ -256,6 +259,8 @@ namespace TaePlan
         }
         int headLeft;                        // 달 제목 · 넘기기 단추가 끝나는 곳
         Rectangle titleHitR; bool hotTitle;
+
+        public void DemoQuick(string t) { quick.Box.Text = t; quick.Box.Focus(); quick.Box.SelectionStart = t.Length; UpdatePreview(); }
 
         public void OpenJump()
         {
@@ -568,7 +573,8 @@ namespace TaePlan
             if (r.Error != null) { quick.SetHint(r.Error, Theme.Orange, false); return; }
             var e = r.Ev;
             string when = e.Start.ToString("M/d") + "(" + Quick.WdName(e.Start) + ") " + (e.AllDay ? "종일" : e.Start.ToString("H:mm"));
-            quick.SetHint(when + " · " + Cat.Names[Cat.Of(e)] + "   ↵", Theme.Cyan, true);
+            string rep = r.Repeat == "weekly" ? " · 매주" : r.Repeat == "monthly" ? " · 매월" : "";
+            quick.SetHint(when + rep + (r.Note != null ? " · " + r.Note : " · " + Cat.Names[Cat.Of(e)]) + "  ↵", r.Note != null && r.Note.Contains("쉬는 날") ? Theme.Orange : Theme.Cyan, true);
         }
 
         void QuickAdd()
@@ -580,7 +586,7 @@ namespace TaePlan
             if (!app.EnsureConnected()) return;
             quick.Box.Text = "";
             Select(r.Ev.Start.Date);
-            app.Store.Save(r.Ev, null, err => { if (err != null) MessageBox.Show("구글 캘린더에 넣지 못했습니다.\n\n" + err, "일정 넣기"); else Note("넣었습니다: " + r.Ev.Title); });
+            app.Store.Save(r.Ev, r.Repeat, err => { if (err != null) MessageBox.Show("구글 캘린더에 넣지 못했습니다.\n\n" + err, "일정 넣기"); else Note("넣었습니다: " + r.Ev.Title + " · " + r.Ev.Start.ToString("M/d") + "(" + Quick.WdName(r.Ev.Start) + ")" + (r.Repeat == "weekly" ? " 매주" : r.Repeat == "monthly" ? " 매월" : "")); });
         }
 
         // ── 일정 넣기 · 고치기 · 옮기기 · 지우기 ───────────

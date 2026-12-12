@@ -212,6 +212,41 @@ namespace QuickFind
                     sb.AppendLine("search '" + q + "': total=" + total + " ms=" + sw.ElapsedMilliseconds + (r.Length > 0 ? " first=" + x.FullPath(r[0]) : ""));
                 }
 
+                // 3-1) 자주 연 파일 먼저 (시험용 임시 기록 파일)
+                {
+                    string tmpDir = Path.Combine(Path.GetTempPath(), "qf-usage-" + Guid.NewGuid().ToString("N"));
+                    Directory.CreateDirectory(tmpDir);
+                    var ux = new FileIndex(false);
+                    int yr = ux.AddRoot(tmpDir);
+                    foreach (var nm in new[] { "2026 드론교육 운영계획.hwpx", "드론교육 결과보고.hwpx", "드론 교육장 후보지.xlsx", "옛 드론교육 계획.hwp" })
+                        File.WriteAllText(Path.Combine(tmpDir, nm), "x");
+                    File.SetLastWriteTime(Path.Combine(tmpDir, "옛 드론교육 계획.hwp"), DateTime.Now.AddYears(-2));
+                    ux.ScanTree(yr, tmpDir, null, null, 1);
+                    string usageFile = Path.Combine(tmpDir, "opened.txt");
+                    Usage.Load(usageFile);
+                    int tt; Func<string, string> first = q => { var r = Finder.Search(ux, q, 0, 100, out tt); return r.Length > 0 ? ux.Name[r[0]] : ""; };
+                    check(first("드론교육") != "옛 드론교육 계획.hwp", "기록 없으면 최근 수정 순");
+                    Func<string, string> pathOf = nm => { var r = Finder.Search(ux, nm, 0, 10, out tt); return r.Length > 0 ? ux.FullPath(r[0]) : ""; };
+                    string old = pathOf("옛 드론교육 계획.hwp");
+                    Usage.Hit(new[] { old }); Usage.Hit(new[] { old });
+                    check(first("드론교육") == "옛 드론교육 계획.hwp", "두 번 연 옛 파일이 맨 위로");
+                    check(first("ㄷㄹ") == "옛 드론교육 계획.hwp", "초성으로 찾아도 맨 위");
+                    check(first("") == "옛 드론교육 계획.hwp", "빈 칸이면 자주 연 파일부터");
+                    Usage.Load(usageFile);
+                    check(Usage.IsUsed(old) && first("드론교육") == "옛 드론교육 계획.hwp", "기록 저장 → 다시 불러오기");
+                    string other = pathOf("드론교육 결과보고.hwpx");
+                    Usage.Hit(new[] { other }); Usage.Hit(new[] { other }); Usage.Hit(new[] { other });
+                    check(first("드론교육") == "드론교육 결과보고.hwpx", "더 자주 연 파일이 앞으로");
+                    var realNow = Usage.Now; Usage.Now = () => DateTime.Now.AddDays(200);
+                    Usage.Hit(new[] { old });     // 200일 뒤에 옛 파일을 다시 엶 → 그쪽이 최근
+                    check(first("드론교육") == "옛 드론교육 계획.hwp", "오래 안 연 파일은 뒤로(최근성)");
+                    Usage.Now = realNow;
+                    Usage.Forget(new[] { old, other });
+                    check(!Usage.IsUsed(old) && first("드론교육") != "옛 드론교육 계획.hwp", "자주 연 파일에서 빼기");
+                    Usage.Load(null);
+                    try { Directory.Delete(tmpDir, true); } catch { }
+                }
+
                 // 4) 저장 → 불러오기
                 string cache = Path.Combine(Path.GetTempPath(), "qf-selftest.bin");
                 x.Save(cache);

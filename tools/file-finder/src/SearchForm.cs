@@ -1,5 +1,6 @@
 // 검색창: 글자를 넣는 즉시 결과가 뜨고, 두 번 누르면 열림
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Diagnostics;
@@ -30,7 +31,8 @@ namespace QuickFind
         readonly Timer debounce = new Timer();
         readonly Dictionary<string, Bitmap> iconOf = new Dictionary<string, Bitmap>(StringComparer.OrdinalIgnoreCase);
         readonly ContextMenuStrip itemMenu = new ContextMenuStrip();
-        readonly Font fName, fSmall, fBrand, fBrandSub, fHead;
+        ToolStripMenuItem forgetItem;
+        readonly Font fName, fSmall, fBrand, fBrandSub, fHead, fStar;
         int cat;
         int[] results = new int[0];
         FileIndex resIndex;
@@ -49,6 +51,7 @@ namespace QuickFind
             Font = new Font("Malgun Gothic", 10f);
             fName = new Font("Malgun Gothic", 10.5f);
             fSmall = new Font("Malgun Gothic", 9f);
+            fStar = new Font("Segoe UI Symbol", 6.5f, FontStyle.Bold);
             fHead = new Font("Malgun Gothic", 9f, FontStyle.Bold);
             fBrand = new Font("Segoe UI Semibold", 14f);
             fBrandSub = new Font("Malgun Gothic", 9f);
@@ -135,6 +138,9 @@ namespace QuickFind
             itemMenu.Items.Add(new ToolStripSeparator());
             itemMenu.Items.Add("파일 복사 — 카톡 · 메일에 붙여넣기   (Ctrl + C)", null, (s2, e2) => CopyFiles());
             itemMenu.Items.Add("경로 복사", null, (s2, e2) => CopyPath());
+            itemMenu.Items.Add(new ToolStripSeparator());
+            forgetItem = (ToolStripMenuItem)itemMenu.Items.Add("자주 연 파일에서 빼기", null, (s2, e2) => { var ps = SelectedPaths(); Usage.Forget(ps); Note("자주 연 파일에서 뺐습니다."); RunSearch(); });
+            itemMenu.Opening += (s2, e2) => { forgetItem.Visible = SelectedPaths().Any(Usage.IsUsed); };
             Theme.DarkMenu(itemMenu);
 
             // 아래 띠
@@ -207,7 +213,7 @@ namespace QuickFind
             string left;
             if (note != null && DateTime.Now < noteUntil) left = note;
             else if (string.IsNullOrWhiteSpace(box.Text))
-                left = "최근 수정한 " + (cat == Finder.CAT_DIR ? "폴더" : "파일") + " " + Math.Min(total, MAX).ToString("N0") + "개";
+                left = (Usage.Count > 0 ? "★ 자주 연 파일이 맨 위  ·  그다음 " : "") + "최근 수정한 " + (cat == Finder.CAT_DIR ? "폴더" : "파일") + " " + Math.Min(total, MAX).ToString("N0") + "개";
             else
                 left = "찾은 것 " + total.ToString("N0") + "개" + (total > MAX ? "  ·  위에서 " + MAX.ToString("N0") + "개만 보임 — 낱말을 더 넣어 보세요" : "");
             var lr = new Rectangle(S(20), 0, status.Width - S(40), status.Height);
@@ -238,7 +244,7 @@ namespace QuickFind
             fitting = false;
         }
 
-        class RowInfo { public bool Dir; public DateTime? When; }
+        class RowInfo { public bool Dir; public DateTime? When; public bool Used; }
 
         static string WhenText(DateTime? w)
         {
@@ -334,6 +340,17 @@ namespace QuickFind
             int bs = S(36);
             var br2 = new Rectangle(card.X + S(12), card.Y + (card.Height - bs) / 2, bs, bs);
             DrawBadge(g, br2, label, bc);
+            if (info != null && info.Used)
+            {
+                // 자주 연 파일: 꼬리표 오른쪽 위에 작은 청록 별
+                int sd = S(15);
+                var sr = new Rectangle(br2.Right - sd + S(5), br2.Y - S(5), sd, sd);
+                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                using (var sb = new SolidBrush(Theme.Bg)) g.FillEllipse(sb, Rectangle.Inflate(sr, S(1), S(1)));
+                using (var sb = new SolidBrush(Theme.Cyan)) g.FillEllipse(sb, sr);
+                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.Default;
+                TextRenderer.DrawText(g, "★", fStar, sr, Theme.Bg, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+            }
             // 오른쪽: 날짜 · 크기
             int rw = S(118);
             var rr = new Rectangle(card.Right - S(14) - rw, card.Y, rw, card.Height);
@@ -409,6 +426,13 @@ namespace QuickFind
         }
 
         public void SetQuery(string q) { box.Text = q; RunSearch(); }
+        /// <summary>시험 화면용: n번째 결과를 「연 것」으로 치고 다시 찾는다(체험 모드는 기록 파일에 쓰지 않음)</summary>
+        public void DemoUse(int n)
+        {
+            if (resIndex == null || results.Length <= n) return;
+            string p; lock (resIndex.Sync) p = resIndex.FullPath(results[n]);
+            Usage.Hit(new[] { p, p }); RunSearch();
+        }
 
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
@@ -488,12 +512,12 @@ namespace QuickFind
             var x = resIndex;
             if (x == null || e.ItemIndex >= results.Length) { e.Item = new ListViewItem(new[] { "", "", "", "" }); return; }
             int i = results[e.ItemIndex];
-            string name, folder, size = "", date;
+            string name, folder, size = "", date, full;
             bool dir;
             long t;
             lock (x.Sync)
             {
-                name = x.Name[i]; folder = x.FolderOf(i);
+                name = x.Name[i]; folder = x.FolderOf(i); full = x.FullPath(i);
                 dir = (x.Flag[i] & FileIndex.DIR) != 0;
                 if (!dir) size = SizeText(x.Size[i]);
                 t = x.Time[i];
@@ -503,7 +527,7 @@ namespace QuickFind
             var item = new ListViewItem(new[] { name, folder, size, date });
             DateTime? when = null;
             try { if (t > 0) when = DateTime.FromFileTimeUtc(t).ToLocalTime(); } catch { }
-            item.Tag = new RowInfo { Dir = dir, When = when };
+            item.Tag = new RowInfo { Dir = dir, When = when, Used = Usage.IsUsed(full) };
             e.Item = item;
         }
 
@@ -565,6 +589,7 @@ namespace QuickFind
             {
                 try
                 {
+                    if (File.Exists(p) || Directory.Exists(p)) Usage.Hit(new[] { p });
                     if (folder) Process.Start("explorer.exe", "/select,\"" + p + "\"");
                     else if (!File.Exists(p) && !Directory.Exists(p)) MessageBox.Show("파일이 없습니다. 옮겨졌거나 지워졌을 수 있습니다.\n\n" + p, App.Title);
                     else Process.Start(new ProcessStartInfo(p) { UseShellExecute = true });
@@ -579,6 +604,7 @@ namespace QuickFind
             if (paths.Count == 0) return;
             var sc = new StringCollection();
             foreach (var p in paths) sc.Add(p);
+            Usage.Hit(paths);
             try { Clipboard.SetFileDropList(sc); Note(paths.Count + "개를 복사했습니다. 카톡 · 메일 · 폴더에서 Ctrl + V 로 붙여 넣으세요."); } catch { }
         }
 
@@ -593,7 +619,7 @@ namespace QuickFind
         {
             var paths = SelectedPaths();
             if (paths.Count == 0) return;
-            list.DoDragDrop(new DataObject(DataFormats.FileDrop, paths.ToArray()), DragDropEffects.Copy);
+            if (list.DoDragDrop(new DataObject(DataFormats.FileDrop, paths.ToArray()), DragDropEffects.Copy) != DragDropEffects.None) Usage.Hit(paths);
         }
 
         // ── 글쇠 ─────────────────────────────────────────

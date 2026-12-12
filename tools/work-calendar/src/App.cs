@@ -46,6 +46,8 @@ namespace TaePlan
             else if (gas.Ready) b = gas;
             else b = local;                                   // 연결 전: 이 PC 에만 저장하며 바로 쓴다
             Store = new Store(b, demo ? null : Path.Combine(DataDir, "cache.json"), Post);
+            // 표(2025~2027)에 없는 해의 공휴일은 구글 휴일 달력에서 받은 것으로 센다(근무일 계산용)
+            Holidays.Extra = d => { foreach (var e in Store.Events.ToArray()) if (e.Holiday && e.OnDay(d)) return e.Title; return null; };
             Store.Changed += Redraw;
 
             if (!Hosted) { Button = new FloatButton(this); Button.Show(); }
@@ -97,6 +99,8 @@ namespace TaePlan
         public void ToggleMain(bool wasActive) { if (wasActive && MainVisible) main.Hide(); else ShowMain(); }
         public void NewEventToday() { ShowMain(); main.NewEvent(DateTime.Today); }
         public void OpenJump() { ShowMain(); main.OpenJump(); }
+        /// <summary>시험 화면용: 한 줄 입력칸에 글을 넣고 미리보기를 띄운다</summary>
+        public void DemoQuick(string t) { ShowMain(); main.DemoQuick(t); }
 
         /// <summary>범위: 달력 창이 보고 있는 달 + 오늘부터 46일(마감 목록 · 알림용)</summary>
         public void Refresh(bool force)
