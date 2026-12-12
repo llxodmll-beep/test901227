@@ -574,7 +574,7 @@ namespace TaePlan
             var e = r.Ev;
             string when = e.Start.ToString("M/d") + "(" + Quick.WdName(e.Start) + ") " + (e.AllDay ? "종일" : e.Start.ToString("H:mm"));
             string rep = r.Repeat == "weekly" ? " · 매주" : r.Repeat == "monthly" ? " · 매월" : "";
-            quick.SetHint(when + rep + " · " + Cat.Names[Cat.Of(e)] + (r.Note != null ? " · " + r.Note : "") + "   ↵", r.Note != null && r.Note.Contains("쉬는 날") ? Theme.Orange : Theme.Cyan, true);
+            quick.SetHint(when + rep + (r.Note != null ? " · " + r.Note : " · " + Cat.Names[Cat.Of(e)]) + "  ↵", r.Note != null && r.Note.Contains("쉬는 날") ? Theme.Orange : Theme.Cyan, true);
         }
 
         void QuickAdd()

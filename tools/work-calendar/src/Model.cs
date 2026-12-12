@@ -323,7 +323,7 @@ namespace TaePlan
             {
                 var b0 = (date ?? today).Date;
                 var skipped = new List<string>();
-                if (relU == "work") { date = Holidays.AddWork(b0, relN, skipped); r.Note = "근무일 " + Math.Abs(relN) + "일" + (skipped.Count > 0 ? "(" + string.Join(", ", skipped.Take(2)) + (skipped.Count > 2 ? " 외" : "") + " 뺌)" : ""); }
+                if (relU == "work") { date = Holidays.AddWork(b0, relN, skipped); r.Note = Math.Abs(relN) + "근무일" + (skipped.Count > 0 ? ", " + string.Join("·", skipped.Take(2)) + (skipped.Count > 2 ? " 외" : "") + " 뺌" : ""); }
                 else if (relU == "day") { date = b0.AddDays(relN); }
                 else { date = b0.AddMonths(relN); }
             }

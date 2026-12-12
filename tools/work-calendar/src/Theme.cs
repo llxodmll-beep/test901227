@@ -274,7 +274,8 @@ namespace TaePlan
             Cursor = Cursors.IBeam;
         }
         protected override void OnClick(EventArgs e) { Box.Focus(); base.OnClick(e); }
-        int HintW { get { return string.IsNullOrEmpty(Hint) ? 0 : TextRenderer.MeasureText(Hint, HintFont).Width + (int)(22 * k); } }
+        // 미리보기가 길어도 입력한 글을 가리지 않게 칸의 절반까지만 쓴다(넘치면 … 으로 줄임)
+        int HintW { get { return string.IsNullOrEmpty(Hint) ? 0 : Math.Min(TextRenderer.MeasureText(Hint, HintFont).Width + (int)(22 * k), Math.Max((int)(120 * k), Width / 2)); } }
         Font hintFont;
         Font HintFont { get { return hintFont ?? (hintFont = new Font("Malgun Gothic", 9f)); } }
         protected override void OnLayout(LayoutEventArgs e)
@@ -307,12 +308,13 @@ namespace TaePlan
             if (!string.IsNullOrEmpty(Hint))
             {
                 var ts = TextRenderer.MeasureText(Hint, HintFont);
-                var hr = new RectangleF(Width - HintW - 2 * k, (Height - ts.Height - 8 * k) / 2, ts.Width + 14 * k, ts.Height + 8 * k);
+                float hw = Math.Min(ts.Width + 14 * k, HintW - 8 * k);
+                var hr = new RectangleF(Width - HintW - 2 * k, (Height - ts.Height - 8 * k) / 2, hw, ts.Height + 8 * k);
                 hr.X = Width - hr.Width - 12 * k;
                 if (HintBorder)
                     using (var p = Theme.Round(hr, 6 * k))
                     using (var pen = new Pen(Theme.Line)) g.DrawPath(pen, p);
-                TextRenderer.DrawText(g, Hint, HintFont, Rectangle.Round(hr), HintColor, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+                TextRenderer.DrawText(g, Hint, HintFont, Rectangle.Round(hr), HintColor, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.SingleLine);
             }
         }
     }

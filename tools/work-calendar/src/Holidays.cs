@@ -60,7 +60,7 @@ namespace TaePlan
                 d = d.AddDays(step);
                 if (IsWeekend(d)) continue;
                 var hn = NameOf(d);
-                if (hn != null) { if (skipped != null) skipped.Add(d.Month + "/" + d.Day + " " + hn); continue; }
+                if (hn != null) { if (skipped != null && !skipped.Contains(hn)) skipped.Add(hn); continue; }
                 left--;
             }
             return d;
