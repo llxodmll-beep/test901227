@@ -20,13 +20,26 @@
     { id: 's2', good: true, text: '연기 반대쪽, 바람이 불어오는 쪽 난간으로 옮기세요.', why: '옥상에서는 연기를 피해 바람이 불어오는 쪽에서 기다리게 함.' },
     { id: 's3', good: true, text: '연기가 찬 계단이나 엘리베이터로 내려오지 마세요.', why: '스스로 탈출하려다 연기 속에서 쓰러지는 일을 막음.' },
     { id: 's4', good: true, text: '젖은 천이나 옷으로 코와 입을 막으세요.', why: '연기를 덜 마시게 함.' },
-    { id: 's5', good: true, must: true, text: '제 말이 들리면 두 팔을 크게 흔드세요.', why: '드론 방송은 한쪽으로만 전달됨. 들었는지 확인할 신호를 정해 줘야 다음 판단을 할 수 있음.' },
+    { id: 's5', good: true, must: true, confirm: true, text: '제 말이 들리면 두 팔을 크게 흔드세요.', why: '드론 방송은 한쪽으로만 전달됨. 들었는지 확인할 신호를 정해 줘야 다음 판단을 할 수 있음.' },
     { id: 'b1', good: false, text: '옆 건물 옥상으로 건너가세요.', why: '추락 위험. 대원이 확인하지 않은 길로 이동시키지 않음.' },
     { id: 'b2', good: false, text: '불이 곧 꺼지니 걱정하지 마세요.', why: '확인되지 않은 안심은 상황이 바뀌면 신뢰를 잃게 함.' },
     { id: 'b3', good: false, text: '대응 1단계 발령, 펌프차 2대 부서 완료.', why: '요구조자에게 필요 없는 내부 정보. 짧은 방송 시간을 낭비함.' },
     { id: 'b4', good: false, text: '빨리 계단으로 내려오세요.', why: '연기가 찬 계단으로 내몰 수 있음.' }
   ];
-  function poolOf(p) { return p.speakerPool || ROOF_POOL; }
+  // 대피 안내 꾸러미 — 마당 · 주변 주택 사람을 화점에서 멀리 보낼 때
+  var EVAC_POOL = [
+    { id: 'e1', good: true, must: true, text: '여기는 119 소방대입니다. 이 방송을 잘 들어 주세요.', why: '누가 말하는지 밝혀야 사람들이 방송을 믿고 따름.' },
+    { id: 'e2', good: true, text: '불이 번지고 있습니다. 지금 바로 집 밖으로 나오세요.', why: '무엇이 위험한지와 할 일을 한 문장으로 알려 줌.' },
+    { id: 'e3', good: true, text: '연기 반대쪽, 마을 아래쪽 길로 이동하세요.', why: '어디로 갈지 방향을 정해 줘야 연기 쪽으로 가지 않음.' },
+    { id: 'e4', good: true, text: '코와 입을 막고 자세를 낮춰 이동하세요.', why: '연기를 덜 마시게 함.' },
+    { id: 'e5', good: true, must: true, confirm: true, text: '제 말이 들리면 한 손을 크게 흔드세요.', why: '방송은 한쪽으로만 전달됨. 들었는지 확인할 신호를 정해 줘야 함.' },
+    { id: 'x1', good: false, text: '물건과 차를 챙겨서 나오세요.', why: '대피가 늦어지고, 차가 진입로를 막을 수 있음.' },
+    { id: 'x2', good: false, text: '집에 있는 소화기로 불을 꺼 주세요.', why: '주민을 위험한 곳으로 보냄. 대피가 먼저임.' },
+    { id: 'x3', good: false, text: '현재 대응 1단계 발령, 펌프차 5대 출동 중입니다.', why: '주민에게 필요 없는 내부 정보. 짧은 방송 시간을 낭비함.' },
+    { id: 'x4', good: false, text: '불이 크지 않으니 집 안에서 기다리세요.', why: '확인되지 않은 판단. 연기 영향권에서는 대피가 원칙.' }
+  ];
+  var POOLS = { roof: ROOF_POOL, evac: EVAC_POOL };
+  function poolOf(p) { return Array.isArray(p.speakerPool) ? p.speakerPool : POOLS[p.speakerPool] || ROOF_POOL; }
   function lineOf(p, id) { return poolOf(p).filter(function (l) { return l.id === id; })[0]; }
   // 방송 채점: 넣어야 할 말을 넣은 만큼 점수, 하면 안 될 말 -25, 첫마디가 신원 밝히기가 아니면 -5, 6줄 이상이면 -10(소음 속에서 길면 안 들림)
   function gradeSpeech(p, lines) {
@@ -40,7 +53,7 @@
     if (lines.length && first && lines[0] !== first.id) { sc -= 5; notes.push('첫마디는 「' + first.text.split('.')[0] + '」처럼 누가 말하는지부터 밝히는 것이 좋음.'); }
     if (lines.length > 5) { sc -= 10; notes.push('프로펠러 소음 속에서는 긴 방송이 안 들림. 5줄 이하로 줄이고 2번 반복하는 편이 나음.'); }
     var missed = goods.filter(function (l) { return lines.indexOf(l.id) < 0; });
-    return { score: Math.max(0, Math.round(sc)), missed: missed, notes: notes, heard: lines.some(function (id) { return id === 's5'; }) };
+    return { score: Math.max(0, Math.round(sc)), missed: missed, notes: notes, heard: lines.some(function (id) { var l = lineOf(p, id); return l && l.confirm; }) };
   }
   // 이 기기의 음성으로 방송 흉내(지원 안 하면 글로만)
   function speak(text, times, onEnd) {
@@ -207,7 +220,7 @@
       '<div class="work"><div class="stage"></div><div class="side"><div class="scroll"></div><div class="act"></div></div></div>';
     var stageEl = $('.stage'), sideScroll = $('.side .scroll'), act = $('.side .act'), timerEl = $('.timer'), tline = $('.tline');
     var st = makeStage(stageEl, p.img, tap, null,
-      '<span class="rec">REC <span data-rec>0:00</span></span><span>ALT <b>' + (p.alt || '—') + '</b>m</span><span class="opt dim">CAM 1 · 광각 · 정지 비행</span><span class="fill"></span><span>BAT <b data-bat>98</b>%</span>');
+      '<span class="rec">REC <span data-rec>0:00</span></span>' + (p.alt ? '<span>ALT <b>' + p.alt + '</b>m</span>' : '') + '<span class="opt dim">CAM 1 · 광각 · 정지 비행</span><span class="fill"></span><span>BAT <b data-bat>98</b>%</span>');
     var recEl = $('[data-rec]', st.feed), batEl = $('[data-bat]', st.feed);
 
     function cover() {
@@ -215,7 +228,7 @@
       c.innerHTML = '<div class="brief"><div class="eyebrow">' + missionNo(p) + ' · BRIEFING</div><h2>' + esc(p.title) + '</h2>' +
         '<div class="shot" style="background-image:url(\'' + esc(p.img) + '\')"><div class="hudc"></div></div>' +
         '<div>' + esc(p.situation) + '</div>' +
-        '<div class="metas"><div><b>' + p.targets.length + '곳</b><span>찾을 곳</span></div><div><b>' + p.time + '초</b><span>제한시간</span></div><div><b>' + (p.alt ? p.alt + 'm' : '—') + '</b><span>촬영 고도</span></div></div>' +
+        '<div class="metas"><div><b>' + p.targets.length + '곳</b><span>찾을 곳</span></div><div><b>' + p.time + '초</b><span>제한시간</span></div>' + (p.alt ? '<div><b>' + p.alt + 'm</b><span>촬영 고도</span></div>' : '<div><b>' + (hasSpeaker ? '가능' : '없음') + '</b><span>📢 스피커</span></div>') + '</div>' +
         '<div class="hint">종류를 고르고 사진을 눌러 표시하세요. 표시를 다시 누르면 지워지고, 엉뚱한 곳을 표시하면 감점입니다.</div>' +
         (hasSpeaker ? '<div class="hint spkhint">📢 이 현장에서는 <b>드론 스피커</b>를 쓸 수 있습니다. [📢 스피커 방송]을 고르고 방송할 사람 위를 누르면, 보낼 말을 골라 방송합니다.</div>' : '') +
         '<button class="main">▶ 작전 시작</button></div>';
@@ -367,7 +380,7 @@
             return '<li class="' + (l.good ? 'good' : 'bad') + '"><b>' + (l.good ? '✓' : '✕') + '</b> ' + esc(l.text) + '<small>' + esc(l.why) + '</small></li>'; }).join('') + '</ol>' +
           (g.missed.length ? '<p><b>빠진 말</b></p><ul class="lines">' + g.missed.map(function (l) { return '<li class="miss">' + esc(l.text) + '<small>' + esc(l.why) + '</small></li>'; }).join('') + '</ul>' : '') +
           g.notes.map(function (n) { return '<p>· ' + esc(n) + '</p>'; }).join('') +
-          '<p class="resp">' + (g.heard ? '🙌 요구조자가 두 팔을 흔들어 응답함 → 방송이 들린 것을 확인함.' : '❔ 들었는지 확인할 신호를 정하지 않아, 방송이 들렸는지 알 수 없음.') + '</p>' +
+          '<p class="resp">' + (g.heard ? '🙌 대상자가 손을 흔들어 응답함 → 방송이 들린 것을 확인함.' : '❔ 들었는지 확인할 신호를 정하지 않아, 방송이 들렸는지 알 수 없음.') + '</p>' +
           '<button data-replay="' + k + '">▶ 다시 들어 보기</button></div>';
       }).join('') +
       (wrongCasts ? '<p class="hint">스피커 대상이 아닌 곳에서 한 방송 ' + wrongCasts + '건(사진에 ✕).</p>' : '') + '</div>';
@@ -478,6 +491,7 @@
         '<div class="field"><label>문제 이름</label><input data-f="title" value="' + esc(p.title) + '" placeholder="예: 물류창고 화재"></div>' +
         '<div class="field"><label>상황 설명(브리핑)</label><textarea data-f="situation" placeholder="예: 드론이 상공 60m 에서 비추고 있다. 선착대 도착 전 알아야 할 것을 찾아라.">' + esc(p.situation) + '</textarea></div>' +
         '<div class="field"><label>제한시간</label><select data-f="time">' + [30, 60, 90, 120, 180, 300].map(function (s) { return '<option value="' + s + '"' + (s === +p.time ? ' selected' : '') + '>' + s + '초</option>'; }).join('') + '</select></div>' +
+        (p.targets.some(function (t) { return t.speaker; }) ? '<div class="field"><label>📢 스피커 방송 문장 묶음</label><select data-f="speakerPool"><option value="roof"' + (p.speakerPool !== 'evac' ? ' selected' : '') + '>옥상 고립 요구조자</option><option value="evac"' + (p.speakerPool === 'evac' ? ' selected' : '') + '>주민 · 관계자 대피 안내</option></select></div>' : '') +
         (p.img ? '<button class="ghost" data-photo>사진 바꾸기</button>' : '') +
         '<div class="hint">사진을 누르면 아래 고른 종류로 정답이 생깁니다. 정답 원을 누르면 그 정답을 고칩니다.</div>' +
         '<div class="types">' + TYPE_KEYS.map(function (k) {
@@ -499,7 +513,7 @@
       var box = el.closest('.titem'); if (!box) return;
       var t = p.targets[+box.dataset.i], k = el.dataset.k;
       if (k === 'r') { t.r = +el.value; sel = +box.dataset.i; draw(); }
-      else if (k === 'speaker') { if (el.checked) t.speaker = true; else delete t.speaker; }
+      else if (k === 'speaker') { if (el.checked) t.speaker = true; else delete t.speaker; side(); }
       else if (k === 'type') { t.type = el.value; if (t.type !== 'victim') delete t.speaker; box.style.borderLeftColor = TYPES[t.type].color; draw(); side(); }
       else t[k] = el.value;
     });
