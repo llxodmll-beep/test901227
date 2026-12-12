@@ -7,11 +7,11 @@ using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 
-[assembly: AssemblyTitle("빠른 파일 찾기")]
+[assembly: AssemblyTitle("TAE FIND · 빠른 파일 찾기")]
 [assembly: AssemblyProduct("빠른 파일 찾기")]
 [assembly: AssemblyDescription("파일 이름으로 컴퓨터 안의 파일을 바로 찾는 프로그램")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyFileVersion("1.1.0.0")]
 
 namespace QuickFind
 {

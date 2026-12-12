@@ -57,8 +57,11 @@ jobs:
           Start-Process $exe -ArgumentList '--portable', '--demo', 'ㄷㄹ'
           Start-Sleep 12; Shot '3-search-chosung'
           Get-Process QuickFind | Stop-Process
-          Start-Process $exe -ArgumentList '--portable', '--demo', '드론 hwp'
+          Start-Process $exe -ArgumentList '--portable', '--demo', '"드론 계획"'
           Start-Sleep 12; Shot '4-search-words'
+          Get-Process QuickFind | Stop-Process
+          Start-Process $exe -ArgumentList '--portable', '--demo', 'zzqq없는파일'
+          Start-Sleep 12; Shot '5-search-empty-result'
           Get-ChildItem "$env:LOCALAPPDATA\QuickFind"
           Get-Process QuickFind -ErrorAction SilentlyContinue | Stop-Process
       - name: Print screenshots (base64 jpg)

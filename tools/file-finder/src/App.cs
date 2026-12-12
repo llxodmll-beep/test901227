@@ -47,7 +47,7 @@ namespace QuickFind
     class App : ApplicationContext
     {
         public const string Title = "빠른 파일 찾기";
-        public const string Version = "1.0";
+        public const string Version = "1.1";
         public static readonly string DataDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "QuickFind");
         static readonly string CacheFile = Path.Combine(DataDir, "index.bin");
         const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
