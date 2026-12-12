@@ -13,6 +13,12 @@ public static class M {
   [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetClassName(IntPtr h, System.Text.StringBuilder s, int n);
   public static string At(int x, int y) { var p = new PT { X = x, Y = y }; var h = WindowFromPoint(p); uint pid; GetWindowThreadProcessId(h, out pid); var sb = new System.Text.StringBuilder(256); GetClassName(h, sb, 256); return h + " pid=" + pid + " class=" + sb; }
   [DllImport("user32.dll")] public static extern void mouse_event(uint f, int dx, int dy, uint d, IntPtr e);
+  // 실제 마우스처럼 입력으로 움직이기(절대 좌표 0~65535)
+  [DllImport("user32.dll")] public static extern int GetSystemMetrics(int i);
+  public static void MoveTo(int x, int y) {
+    int w = GetSystemMetrics(0), h = GetSystemMetrics(1);
+    mouse_event(0x8001, (int)Math.Round(x * 65535.0 / (w - 1)), (int)Math.Round(y * 65535.0 / (h - 1)), 0, IntPtr.Zero);
+  }
   public static void Down() { mouse_event(0x2, 0, 0, 0, IntPtr.Zero); }
   public static void Up() { mouse_event(0x4, 0, 0, 0, IntPtr.Zero); }
 }
@@ -50,7 +56,7 @@ function Jitter([int]$x, [int]$y) { [M]::SetCursorPos($x, $y) | Out-Null; Start-
 function DblClick([int]$x, [int]$y) { [M]::SetCursorPos($x, $y) | Out-Null; Start-Sleep -Milliseconds 60; [M]::Down(); Start-Sleep -Milliseconds 40; [M]::Up(); Start-Sleep -Milliseconds 90; [M]::Down(); Start-Sleep -Milliseconds 40; [M]::Up() }
 function Drag([int]$x, [int]$y, [int]$tx, [int]$ty) {
   [M]::SetCursorPos($x, $y) | Out-Null; Start-Sleep -Milliseconds 60; [M]::Down()
-  for ($k = 1; $k -le 12; $k++) { [M]::SetCursorPos([int]($x + ($tx - $x) * $k / 12), [int]($y + ($ty - $y) * $k / 12)) | Out-Null; Start-Sleep -Milliseconds 25 }
+  for ($k = 1; $k -le 12; $k++) { [M]::MoveTo([int]($x + ($tx - $x) * $k / 12), [int]($y + ($ty - $y) * $k / 12)); Start-Sleep -Milliseconds 25 }
   Start-Sleep -Milliseconds 60; [M]::Up()
 }
 function P([string]$s) { $a = $s.Split(','); return @([int]$a[0], [int]$a[1], [int]$a[2]) }
