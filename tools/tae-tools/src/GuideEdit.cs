@@ -92,9 +92,10 @@ namespace TaeTools
             eBlkText = Edit("", x + lw + S(12), y + S(44), w - lw - S(12), S(126), true, page);
             eBlkText.Box.TextChanged += (s, e) => { if (!loading && curBlk >= 0) blocks[curBlk].Text = eBlkText.Box.Text; };
             y += S(178);
-            Btn("+ 문구 더하기", false, x, y, (s, e) => { blocks.Add(new GBlock { Title = "새 문구", Text = Clip() }); FillBlocks(); lBlocks.SelectedIndex = blocks.Count - 1; eBlkTitle.Box.Focus(); eBlkTitle.Box.SelectAll(); }, page);
-            Btn("빼기", false, x + S(130), y, (s, e) => { if (curBlk < 0) return; blocks.RemoveAt(curBlk); curBlk = -1; FillBlocks(); }, page);
-            Btn("↑", false, x + S(194), y, (s, e) => MoveBlock(-1), page);
+            int qx = Btn("+ 문구 더하기", false, x, y, (s, e) => { blocks.Add(new GBlock { Title = "새 문구", Text = Clip() }); FillBlocks(); lBlocks.SelectedIndex = blocks.Count - 1; eBlkTitle.Box.Focus(); eBlkTitle.Box.SelectAll(); }, page).Right + S(8);
+            qx = Btn("빼기", false, qx, y, (s, e) => { if (curBlk < 0) return; blocks.RemoveAt(curBlk); curBlk = -1; FillBlocks(); }, page).Right + S(8);
+            qx = Btn("위로", false, qx, y, (s, e) => MoveBlock(-1), page).Right + S(8);
+            Btn("아래로", false, qx, y, (s, e) => MoveBlock(1), page);
             y += S(46);
 
             y = L("서식 · 참고 파일", "서식 = [새로 만들기]로 복사본을 여는 양식 · 참고 = 매뉴얼 · 지침 · 예시 문서 · 링크", x, y, w);

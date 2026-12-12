@@ -78,7 +78,7 @@ namespace TaeTools
         protected override void OnShown(EventArgs e)
         {
             base.OnShown(e);
-            QuickFind.Native.SendMessage(search.Box.Handle, 0x1501, (IntPtr)1, "찾기 — 업무 이름 · 절차 · 문구 안의 글자, 초성(ㅇㅂㄱㅇ)도 됨");
+            QuickFind.Native.SendMessage(search.Box.Handle, 0x1501, (IntPtr)1, "업무 찾기 · 초성도 됨 (ㅇㅂㄱㅇ)");
             search.Box.Focus();
         }
 
