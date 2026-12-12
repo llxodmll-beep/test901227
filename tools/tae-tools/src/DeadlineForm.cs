@@ -119,7 +119,7 @@ namespace TaeTools
             int ch = S(150);
             cardR = new Rectangle(m, y, w, ch);
             var bs = bCopy.Measure();
-            int by = cardR.Bottom - bs.Height - S(16);
+            int by = cardR.Y + S(20);   // 단추는 큰 날짜 오른쪽(설명 줄과 겹치지 않게)
             int bx = cardR.Right - S(18);
             foreach (var b in new[] { bCal, bFmt, bCopy })
             {
@@ -269,7 +269,7 @@ namespace TaeTools
             int x = cardR.X + S(22), y = cardR.Y + S(16);
             if (big != null) { TextRenderer.DrawText(g, big, fHuge, new Point(x - S(2), y), Theme.Text, TextFormatFlags.NoPadding); y += S(48); }
             if (line1 != null) { TextRenderer.DrawText(g, line1, fBold, new Rectangle(x, y, cardR.Width - S(44), S(22)), big != null ? Theme.Cyan : Theme.Muted, TextFormatFlags.NoPadding | TextFormatFlags.EndEllipsis); y += S(24); }
-            int lw = result != null ? bCal.Left - x - S(10) : cardR.Width - S(44);
+            int lw = cardR.Width - S(44);
             if (line2 != null) TextRenderer.DrawText(g, line2, fSmall, new Rectangle(x, y, lw, S(20)), Theme.Muted, TextFormatFlags.NoPadding | TextFormatFlags.EndEllipsis);
             if (warn != null) TextRenderer.DrawText(g, "⚠ " + warn, fSmall, new Rectangle(x, y + S(22), lw, S(20)), Theme.Orange, TextFormatFlags.NoPadding | TextFormatFlags.EndEllipsis);
             DrawCalendars(g);
