@@ -490,10 +490,15 @@ namespace QuickFind
             var sb = new StringBuilder("search n=" + results.Length + " keep=" + keep + " sel=" + string.Join("|", SelectedPaths()));
             try
             {
-                for (int r = 0; r < Math.Min(results.Length, 6); r++)
+                // 화면에 다 보이는 줄만 r0~r5 로(보던 자리를 지키느라 목록이 내려가 있을 수 있음)
+                int k = 0;
+                int start = list.TopItem != null ? list.TopItem.Index : 0;
+                for (int r = start; r < results.Length && k < 6; r++)
                 {
-                    var rc = list.GetItemRect(r); var pt = list.PointToScreen(new Point(rc.X + rc.Width / 2, rc.Y + rc.Height / 2));
-                    sb.Append(" r" + r + "=" + pt.X + "," + pt.Y + "," + PathAt(r));
+                    var rc = list.GetItemRect(r);
+                    if (rc.Top < 0 || rc.Bottom > list.ClientSize.Height) continue;
+                    var pt = list.PointToScreen(new Point(rc.X + rc.Width / 2, rc.Y + rc.Height / 2));
+                    sb.Append(" r" + k + "=" + pt.X + "," + pt.Y + "," + PathAt(r)); k++;
                 }
             }
             catch { }

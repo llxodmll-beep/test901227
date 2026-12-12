@@ -57,8 +57,8 @@ else {
   for ($round = 1; $round -le $Rounds; $round++) {
     $last = @(Lines | Where-Object { $_ -match 'search n=' })[-1]
     $rows = Rows $last
-    if ($rows.Count -lt 5) { Check "rows r$round" $false "rows=$($rows.Count)"; break }
-    $pick = 2 + ($round % 3)                  # 3 · 4 · 5번째 줄
+    if ($rows.Count -lt 4) { Check "rows r$round" $false "rows=$($rows.Count)"; break }
+    $pick = [Math]::Min($rows.Count - 1, 1 + ($round % 3))   # 화면에 보이는 2 · 3 · 4번째 줄
     $want = $rows[$pick][2]
     # A) 한 번 눌러 고른 뒤 마우스를 치우고 파일이 바뀜 → 목록이 새로 고쳐져도 고른 파일 유지
     Click $rows[$pick][0] $rows[$pick][1]
@@ -83,7 +83,7 @@ else {
     # B) 마우스를 목록 위에 둔 채 파일이 계속 바뀜 → 그 사이 두 번 누른 줄이 그대로 열림(맨 위로 새지 않음)
     $last = @(Lines | Where-Object { $_ -match 'search n=' })[-1]
     $rows = Rows $last
-    $pick = 1 + ($round % 4)
+    $pick = [Math]::Min($rows.Count - 1, 1 + ($round % 3))
     $want = $rows[$pick][2]
     [FM]::SetCursorPos($rows[$pick][0], $rows[$pick][1]) | Out-Null
     Mark
@@ -108,5 +108,5 @@ Remove-Item (Join-Path $drop '새 드론 메모*') -ErrorAction SilentlyContinue
 "FINDTEST pass=$($script:pass) fail=$($script:fail)"
 $script:fails | Select-Object -First 30
 "--- trace (search/open) ---"
-Lines | Where-Object { $_ -match 'search n=|fileopen' } | Select-Object -Last 12 | ForEach-Object { $_.Substring(0, [Math]::Min(300, $_.Length)) }
+Lines | Where-Object { $_ -match 'search n=|fileopen' } | Select-Object -Last 40 | ForEach-Object { $_.Substring(0, [Math]::Min(300, $_.Length)) }
 if ($script:fail -gt 0) { exit 1 }
