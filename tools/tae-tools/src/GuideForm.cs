@@ -72,6 +72,7 @@ namespace TaeTools
             st.Changed += () => { if (IsHandleCreated) BeginInvoke(new Action(() => { var keep = cur; Fill(false); if (keep != null) Select(st.Items.FirstOrDefault(x => x.Id == keep.Id)); })); };
             Activated += (s, e) => st.ReloadIfChanged();
             Fill(true);
+            PerformLayout();
         }
 
         protected override void OnShown(EventArgs e)
@@ -91,7 +92,7 @@ namespace TaeTools
         protected override void OnLayout(LayoutEventArgs e)
         {
             base.OnLayout(e);
-            if (list == null || detail == null) return;
+            if (list == null || detail == null || bMore == null || bNew == null || search == null || chips.Count < Views.Length || status == null) return;   // 바탕 틀 만드는 중(글꼴 정할 때)에도 불림
             int m = S(20), top = S(70), lw = Math.Max(S(270), Math.Min(S(330), ClientSize.Width / 3));
             var ms = bMore.Measure(); var ns = bNew.Measure();
             bMore.Bounds = new Rectangle(ClientSize.Width - m - ms.Width - S(8), S(18), ms.Width + S(8), ns.Height);
