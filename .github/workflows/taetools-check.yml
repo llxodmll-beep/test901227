@@ -1,4 +1,4 @@
-# TAE 업무 도구(install/TaeTools.exe = 파일 찾기 + 업무 달력)를 실제 윈도우에서 돌려 보는 점검
+# TAE 업무 도구(install/TaeTools.exe = 파일 찾기 · 업무 달력 · 문구 모음 · 문서 점검 · 기한 계산)를 실제 윈도우에서 돌려 보는 점검
 name: TaeTools Windows check
 
 on:
@@ -28,6 +28,7 @@ jobs:
           Get-Content "$env:RUNNER_TEMP\st.txt"
           Get-Content "$env:RUNNER_TEMP\st.txt.find.txt" | Select-Object -Last 3
           Get-Content "$env:RUNNER_TEMP\st.txt.plan.txt"
+          Get-Content "$env:RUNNER_TEMP\st.txt.tools.txt"
           New-Item -ItemType Directory -Force shots | Out-Null
           Copy-Item "$env:RUNNER_TEMP\st.dock.png" shots\0-dock-sample.png -ErrorAction SilentlyContinue
           if ($p.ExitCode -ne 0) { exit 1 }
@@ -44,6 +45,18 @@ jobs:
             $bmp.Save("shots\$name.png"); $g.Dispose(); $bmp.Dispose()
           }
           $exe = (Resolve-Path install\TaeTools.exe).Path
+          $sample = Join-Path $env:RUNNER_TEMP '점검 예시 공문.txt'
+          @(
+            '수신  각 부서장',
+            '제목  2026년 드론 현장지휘 교육 운영 협조 요청',
+            '1. 관련: 지휘역량팀-1234(2026. 11. 20.)',
+            '2. 2026년 드론 현장지휘 교육을 아래와 같이 운영하고자 하오니 협조하여 주시기 바랍니다.',
+            '  가. 일시: 2026. 12. 15.(월) 오후 2시 ~ 17:00',
+            '  나. 장소: 인천소방학교 ○○○ 강의실',
+            '  라. 대상: 총 30명(소방위 12명, 소방장 17명)',
+            '  마. 담당: 지휘역량팀 확인 필요(☎ 032-000-0000)',
+            '붙임  교육 계획 1부.'
+          ) | Set-Content -Encoding UTF8 $sample
           $runs = @(
             @('1-button', @('--demo')),
             @('2-expanded', @('--demo', '--expand')),
@@ -51,7 +64,11 @@ jobs:
             @('4-edit', @('--demo', '--edit')),
             @('4b-jump', @('--demo', '--jump')),
             @('5-search', @('--demo', '--search', 'ㄷㄹ')),
-            @('6-calendar-local', @('--portable', '--cal'))
+            @('6-calendar-local', @('--portable', '--cal')),
+            @('7-snip', @('--demo', '--snip')),
+            @('8-check', @('--demo', '--check', "`"$sample`"")),
+            @('9-due', @('--demo', '--due', '7')),
+            @('9b-due-range', @('--demo', '--due', '12/31까지'))
           )
           foreach ($r in $runs) {
             Start-Process $exe -ArgumentList $r[1]

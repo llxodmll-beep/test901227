@@ -1,4 +1,4 @@
-# 로고 단추 클릭 시험 — 화면 네 모서리 · 가장자리 × 단추 크기 3가지에서 마우스를 실제로 눌러 본다.
+﻿# 로고 단추 클릭 시험 — 화면 네 모서리 · 가장자리 × 단추 크기 3가지에서 마우스를 실제로 눌러 본다.
 # 프로그램이 남기는 기록(TAETOOLS_TRACE=1 → trace.log)으로 눌림이 제대로 잡혔는지 확인한다.
 param([string]$Exe, [int]$Rounds = 3, [string]$ShotDir = 'shots')
 $ErrorActionPreference = 'Stop'
@@ -109,17 +109,27 @@ foreach ($size in 'small', 'normal', 'large') {
       Check 'center click expands' ([bool]$res[0])
       $lay = $res[1]
       if (-not $lay) { Check 'layout' $false; continue }
-      $s1 = P $lay['sat1']; $s2 = P $lay['sat2']; $l1 = P $lay['lab1']; $l2 = P $lay['lab2']; $g1 = P $lay['gap1']; $g2 = P $lay['gap2']
-      foreach ($pt in @($s1, $s2, $l1, $l2)) { Check 'expanded item on screen' ($pt[0] -ge $wa.Left -and $pt[0] -le $wa.Right -and $pt[1] -ge $wa.Top -and $pt[1] -le $wa.Bottom) }
+      $sat = @{}; $lab = @{}; $gap = @{}
+      for ($k = 1; $k -le 5; $k++) { $sat[$k] = P $lay["sat$k"]; $lab[$k] = P $lay["lab$k"]; $gap[$k] = P $lay["gap$k"] }
+      $s1 = $sat[1]; $s2 = $sat[2]; $g1 = $gap[1]; $g2 = $gap[2]
+      for ($k = 1; $k -le 5; $k++) {
+        $q = $sat[$k]; $h = [int]($q[2] / 2)
+        Check "sat$k fully on screen" ($q[0] - $h -ge $wa.Left -and $q[0] + $h -le $wa.Right -and $q[1] - $h -ge $wa.Top -and $q[1] + $h -le $wa.Bottom)
+        Check "sat$k clear of logo" ([Math]::Sqrt([Math]::Pow($q[0] - $mx, 2) + [Math]::Pow($q[1] - $my, 2)) -ge $r + $h)
+        for ($j = $k + 1; $j -le 5; $j++) { $o = $sat[$j]; Check "sat$k/sat$j no overlap" ([Math]::Sqrt([Math]::Pow($q[0] - $o[0], 2) + [Math]::Pow($q[1] - $o[1], 2)) -ge $h + [int]($o[2] / 2)) }
+      }
       if ($round -eq 1 -and $size -ne 'normal') { Shot "click-$size-$spot" }
+      $names = @{1 = 'find'; 2 = 'cal'; 3 = 'snip'; 4 = 'check'; 5 = 'due' }
       Mark; Click $s1[0] $s1[1]; $totalClicks++; Check 'satellite find' ([bool](WaitFor 'open find')); Collapsed
       # 2) 둥근 가장자리(대각선 4곳, 반지름 85%) 누르기 → 펼침 → 업무 달력 이름표
+      $kk = 1
       foreach ($ang in 45, 135, 225, 315) {
+        $kk++
         $rad = $ang * [Math]::PI / 180
         $ex = [int]($mx + [Math]::Cos($rad) * $r * 0.85); $ey = [int]($my + [Math]::Sin($rad) * $r * 0.85)
         $res = Expand $ex $ey; $totalClicks++
         Check "edge click $ang" ([bool]$res[0])
-        Mark; Click $l2[0] $l2[1]; $totalClicks++; Check "label cal after edge $ang" ([bool](WaitFor 'open cal')); Collapsed
+        $t = $lab[$kk]; Mark; Click $t[0] $t[1]; $totalClicks++; Check "sat edge-zone $($names[$kk]) after edge $ang" ([bool](WaitFor "open $($names[$kk])")); Collapsed
       }
       # 3) 흔들린 클릭(누른 채 5~6px 움직임) → 끌기가 아니라 펼침 → 단추와 이름표 사이 틈 누르기
       Mark; Jitter $mx $my; $totalClicks++
@@ -161,7 +171,7 @@ foreach ($size in 'small', 'normal', 'large') {
       # 8) 끌고 난 자리에서 바로 누르기 → 펼침 → 달력
       $res = Expand $mx $my; $totalClicks++
       Check 'click after drag expands' ([bool]$res[0])
-      if ($res[1]) { $q = P $res[1]['sat2']; Mark; Click $q[0] $q[1]; $totalClicks++; Check 'satellite cal after drag' ([bool](WaitFor 'open cal')); Collapsed }
+      if ($res[1]) { $q = P $res[1]["sat$(($round % 5) + 1)"]; $nm = $names[($round % 5) + 1]; Mark; Click $q[0] $q[1]; $totalClicks++; Check "satellite $nm after drag" ([bool](WaitFor "open $nm")); Collapsed }
     }
     $miss = @(Lines | Where-Object { $_ -match 'capture lost' }).Count
     if ($miss) { "note: capture lost x$miss in $size/$spot" }

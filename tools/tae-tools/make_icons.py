@@ -144,6 +144,106 @@ def cal_glyph():
     lay = Image.alpha_composite(lay, mask_layer((10, 20, 50), ol))
     return lay
 
+
+def snip_glyph():
+    """문구 모음: 흰 말풍선 + 주황 · 남색 글 줄"""
+    lay = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    x0, y0, x1, y1 = S * 0.24, S * 0.27, S * 0.76, S * 0.64
+    m = Image.new('L', (S, S), 0)
+    d = ImageDraw.Draw(m)
+    d.rounded_rectangle([x0, y0, x1, y1], S * 0.08, fill=255)
+    d.polygon([(S * 0.36, y1 - S * 0.02), (S * 0.33, S * 0.75), (S * 0.47, y1 - S * 0.02)], fill=255)
+    lay = Image.alpha_composite(lay, soft_shadow(m, S * 0.012, S * 0.03, S * 0.02, 160))
+    lay.paste(vgrad((0, y0, 0, S * 0.75), (255, 255, 255), (200, 214, 238)), (0, 0), m)
+    gm = m.copy(); ImageDraw.Draw(gm).rectangle([0, y0 + (y1 - y0) * 0.38, S, S], fill=0)
+    lay = Image.alpha_composite(lay, mask_layer((255, 255, 255), gm.point(lambda v: v * 70 // 255)))
+    lines = Image.new('L', (S, S), 0); ld = ImageDraw.Draw(lines)
+    acc = Image.new('L', (S, S), 0); ad = ImageDraw.Draw(acc)
+    lw = S * 0.045
+    ad.rounded_rectangle([x0 + S * 0.07, y0 + S * 0.075, x0 + S * 0.30, y0 + S * 0.075 + lw], lw / 2, fill=255)
+    ld.rounded_rectangle([x0 + S * 0.07, y0 + S * 0.16, x1 - S * 0.07, y0 + S * 0.16 + lw], lw / 2, fill=255)
+    ld.rounded_rectangle([x0 + S * 0.07, y0 + S * 0.245, x1 - S * 0.16, y0 + S * 0.245 + lw], lw / 2, fill=255)
+    lay.paste(vgrad((0, y0, 0, y1), (255, 165, 95), (226, 98, 28)), (0, 0), acc)
+    lay.paste(vgrad((0, y0, 0, y1), (60, 90, 150), (20, 40, 90)), (0, 0), lines)
+    ol = Image.new('L', (S, S), 0)
+    od = ImageDraw.Draw(ol); od.rounded_rectangle([x0, y0, x1, y1], S * 0.08, outline=110, width=int(S * 0.005))
+    lay = Image.alpha_composite(lay, mask_layer((10, 20, 50), ImageChops.multiply(ol, m)))
+    return lay
+
+def check_glyph():
+    """결재 전 점검: 흰 문서(접힌 귀) + 청록 체크 배지"""
+    lay = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    x0, y0, x1, y1 = S * 0.29, S * 0.23, S * 0.66, S * 0.74
+    f = S * 0.10
+    m = Image.new('L', (S, S), 0)
+    ImageDraw.Draw(m).polygon([(x0, y0), (x1 - f, y0), (x1, y0 + f), (x1, y1), (x0, y1)], fill=255)
+    lay = Image.alpha_composite(lay, soft_shadow(m, S * 0.012, S * 0.03, S * 0.02, 160))
+    lay.paste(vgrad((0, y0, 0, y1), (255, 255, 255), (205, 218, 240)), (0, 0), m)
+    ear = Image.new('L', (S, S), 0)
+    ImageDraw.Draw(ear).polygon([(x1 - f, y0), (x1 - f, y0 + f), (x1, y0 + f)], fill=255)
+    lay.paste(vgrad((0, y0, 0, y0 + f), (170, 185, 210), (230, 236, 248)), (0, 0), ear)
+    lines = Image.new('L', (S, S), 0); ld = ImageDraw.Draw(lines)
+    lw = S * 0.032
+    for i, (a, b) in enumerate([(0.06, 0.20), (0.06, 0.29), (0.06, 0.26), (0.06, 0.18)]):
+        yy = y0 + S * 0.10 + i * S * 0.075
+        ld.rounded_rectangle([x0 + S * a, yy, x0 + S * b + (S * 0.06 if i == 1 else 0), yy + lw], lw / 2, fill=255)
+    lay.paste(vgrad((0, y0, 0, y1), (110, 130, 170), (70, 90, 130)), (0, 0), lines)
+    # 체크 배지
+    cx, cy, R = S * 0.64, S * 0.66, S * 0.135
+    bm = Image.new('L', (S, S), 0); ImageDraw.Draw(bm).ellipse([cx - R, cy - R, cx + R, cy + R], fill=255)
+    lay = Image.alpha_composite(lay, soft_shadow(bm, S * 0.008, S * 0.02, S * 0.014, 170))
+    lay.paste(vgrad((0, cy - R, 0, cy + R), (120, 230, 255), (20, 140, 200)), (0, 0), bm)
+    hl = Image.new('L', (S, S), 0); ImageDraw.Draw(hl).ellipse([cx - R * 0.8, cy - R * 0.92, cx + R * 0.8, cy + R * 0.05], fill=90)
+    lay = Image.alpha_composite(lay, mask_layer((255, 255, 255), ImageChops.multiply(hl.filter(ImageFilter.GaussianBlur(S * 0.006)), bm)))
+    ck = Image.new('L', (S, S), 0)
+    ImageDraw.Draw(ck).line([(cx - R * 0.50, cy + R * 0.02), (cx - R * 0.12, cy + R * 0.40), (cx + R * 0.55, cy - R * 0.38)], fill=255, width=int(S * 0.04), joint='curve')
+    lay = Image.alpha_composite(lay, mask_layer((255, 255, 255), ck))
+    ring = Image.new('L', (S, S), 0); ImageDraw.Draw(ring).ellipse([cx - R, cy - R, cx + R, cy + R], outline=200, width=int(S * 0.008))
+    lay = Image.alpha_composite(lay, mask_layer((235, 248, 255), ring))
+    return lay
+
+def due_glyph():
+    """기한 계산: 크롬 받침 모래시계 + 주황 모래"""
+    lay = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    cx = S * 0.5
+    top, bot = S * 0.25, S * 0.75
+    capH, capW = S * 0.055, S * 0.40
+    gw, neck = S * 0.15, S * 0.025
+    g0, g1 = top + capH, bot - capH
+    mid = (g0 + g1) / 2
+    glass = Image.new('L', (S, S), 0)
+    ImageDraw.Draw(glass).polygon([(cx - gw, g0), (cx + gw, g0), (cx + neck, mid), (cx + gw, g1), (cx - gw, g1), (cx - neck, mid)], fill=255)
+    glass = glass.filter(ImageFilter.GaussianBlur(S * 0.004))
+    caps = Image.new('L', (S, S), 0); cd = ImageDraw.Draw(caps)
+    cd.rounded_rectangle([cx - capW / 2, top, cx + capW / 2, top + capH], capH / 2.2, fill=255)
+    cd.rounded_rectangle([cx - capW / 2, bot - capH, cx + capW / 2, bot], capH / 2.2, fill=255)
+    posts = Image.new('L', (S, S), 0); pd = ImageDraw.Draw(posts)
+    for sx in (-1, 1):
+        px = cx + sx * (capW / 2 - S * 0.035)
+        pd.rounded_rectangle([px - S * 0.014, top + capH * 0.5, px + S * 0.014, bot - capH * 0.5], S * 0.01, fill=255)
+    allm = ImageChops.lighter(ImageChops.lighter(glass, caps), posts)
+    lay = Image.alpha_composite(lay, soft_shadow(allm, S * 0.012, S * 0.03, S * 0.02, 160))
+    # 유리(옅은 청록)
+    lay.paste(vgrad((0, g0, 0, g1), (190, 235, 255), (90, 160, 210)), (0, 0), glass.point(lambda v: v * 150 // 255))
+    # 모래: 위는 조금, 아래 쌓임
+    sand = Image.new('L', (S, S), 0); sd = ImageDraw.Draw(sand)
+    st = g0 + (mid - g0) * 0.50
+    wt = gw * (1 - (st - g0) / (mid - g0)) + neck * ((st - g0) / (mid - g0))
+    sd.polygon([(cx - wt, st), (cx + wt, st), (cx + neck * 0.8, mid), (cx - neck * 0.8, mid)], fill=255)
+    sd.polygon([(cx - gw * 0.92, g1 - S * 0.005), (cx + gw * 0.92, g1 - S * 0.005), (cx, g1 - S * 0.11)], fill=255)
+    sd.line([(cx, mid), (cx, g1 - S * 0.09)], fill=255, width=int(S * 0.008))
+    sand = ImageChops.multiply(sand, glass)
+    lay.paste(vgrad((0, g0, 0, g1), (255, 180, 100), (226, 98, 28)), (0, 0), sand)
+    # 유리 반사
+    hl = Image.new('L', (S, S), 0); hd = ImageDraw.Draw(hl)
+    hd.line([(cx - gw * 0.62, g0 + S * 0.03), (cx - neck * 1.6, mid - S * 0.03)], fill=150, width=int(S * 0.014))
+    hd.line([(cx - neck * 1.6, mid + S * 0.03), (cx - gw * 0.62, g1 - S * 0.03)], fill=90, width=int(S * 0.012))
+    lay = Image.alpha_composite(lay, mask_layer((255, 255, 255), ImageChops.multiply(hl.filter(ImageFilter.GaussianBlur(S * 0.004)), glass)))
+    # 크롬 받침 · 기둥
+    lay.paste(vgrad((0, top, 0, top + capH), (250, 252, 255), (120, 135, 160)), (0, 0), caps.crop((0, 0, S, int(top + capH + 2))).resize((S, int(top + capH + 2))) if False else caps)
+    lay.paste(vgrad((0, top, 0, bot), (235, 240, 250), (130, 145, 170)), (0, 0), posts)
+    return lay
+
 def make(glyph):
     img = sphere()
     img = Image.alpha_composite(img, glyph)
@@ -154,10 +254,13 @@ if __name__ == '__main__':
     out = os.path.join(HERE, 'src')
     a = make(search_glyph()); a.save(os.path.join(out, 'dock-search.png'))
     b = make(cal_glyph()); b.save(os.path.join(out, 'dock-cal.png'))
+    c = make(snip_glyph()); c.save(os.path.join(out, 'dock-snip.png'))
+    d2 = make(check_glyph()); d2.save(os.path.join(out, 'dock-check.png'))
+    e = make(due_glyph()); e.save(os.path.join(out, 'dock-due.png'))
     if len(sys.argv) > 1:
-        bg = Image.new('RGBA', (760, 300), (12, 20, 40, 255))
-        for i, im in enumerate([a, b]):
+        bg = Image.new('RGBA', (1320, 300), (12, 20, 40, 255))
+        for i, im in enumerate([a, b, c, d2, e]):
             s2 = im.resize((240, 240), Image.LANCZOS); bg.paste(s2, (20 + i * 260, 30), s2)
-        s3 = a.resize((64, 64), Image.LANCZOS); bg.paste(s3, (560, 40), s3)
-        s4 = b.resize((64, 64), Image.LANCZOS); bg.paste(s4, (640, 40), s4)
+        for i, im in enumerate([a, b, c, d2, e]):
+            s3 = im.resize((56, 56), Image.LANCZOS); bg.paste(s3, (20 + i * 70, 230), s3)
         bg.save(os.path.join(sys.argv[1], 'dockicons.png'))

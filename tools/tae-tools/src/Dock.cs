@@ -1,4 +1,5 @@
-// 센터 로고 단추 하나 — 누르면 입체 단추(파일 찾기 · 업무 달력)가 주르륵 펼쳐진다. 끌어서 어디든 옮김.
+// 센터 로고 단추 하나 — 누르면 입체 단추 다섯 개(파일 찾기 · 업무 달력 · 문구 모음 · 문서 점검 · 기한 계산)가
+// 화면 안쪽으로 부채꼴로 펼쳐진다. 끌어서 어디든 옮김.
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -23,7 +24,7 @@ namespace TaeTools
         Point mainLoc;                           // 로고 단추의 화면 위치(왼쪽 위)
         bool expanded;                           // 펼친 상태(목표)
         float t;                                 // 펼침 정도 0~1(그리는 중)
-        int hover = -1;                          // 0 = 로고, 1 = 파일 찾기, 2 = 업무 달력
+        int hover = -1;                          // 0 = 로고, 1 = 파일 찾기, 2 = 업무 달력, 3 = 문구, 4 = 점검, 5 = 기한
         bool pressed, dragging, ignoreUp;
         int downHit = -1, downTick, lastToggleTick = -100000, lastClickToggleTick = -100000;
         Point lastClickPt;
@@ -38,15 +39,17 @@ namespace TaeTools
         readonly ToolTip tip = new ToolTip();
         readonly ContextMenuStrip menu = new ContextMenuStrip();
         ToolStripMenuItem miAuto, miAlarm, miAll, miSmall, miNormal, miLarge;
-        const int HK_FIND = 7301, HK_CAL = 7302;
-        public bool HkFind, HkCal;
-        static Bitmap imgSearch, imgCal;
+        const int HK_FIND = 7301, HK_CAL = 7302, HK_SNIP = 7303, HK_CHECK = 7304, HK_DUE = 7305;
+        public bool HkFind, HkCal, HkSnip, HkCheck, HkDue;
+        const int N = 5;                         // 펼치는 단추 수
+        static Bitmap[] imgs;
         Rectangle win;                           // 지금 창의 화면 위치 · 크기
-        readonly Rectangle[] itemR = new Rectangle[3];   // 창 안에서 단추 자리(펼친 끝 기준)
-        readonly Rectangle[] labelR = new Rectangle[3];
+        readonly Rectangle[] itemR = new Rectangle[N + 1];   // 창 안에서 단추 자리(펼친 끝 기준)
+        readonly Rectangle[] labelR = new Rectangle[N + 1];
         const bool ShowLabels = false;          // 펼친 단추 옆 이름표(사용자 결정 2026-12-12: 안 띄움)
-        static readonly string[] Names = { "", "파일 찾기", "업무 달력" };
-        static readonly string[] Keys_ = { "", "Ctrl+Alt+F", "Ctrl+Alt+D" };
+        static readonly string[] Names = { "", "파일 찾기", "업무 달력", "문구 모음", "결재 전 점검", "기한 계산" };
+        static readonly string[] Keys_ = { "", "Ctrl+Alt+F", "Ctrl+Alt+D", "Ctrl+Alt+M", "Ctrl+Alt+K", "Ctrl+Alt+J" };
+        static readonly string[] OpenNames = { "", "find", "cal", "snip", "check", "due" };
         Font fLabel, fKey;
 
         public Dock(Host host)
@@ -63,7 +66,7 @@ namespace TaeTools
             Bounds = win;
             fLabel = new Font("Malgun Gothic", 10f, FontStyle.Bold);
             fKey = new Font("Segoe UI", 8f);
-            if (imgSearch == null) { imgSearch = Res("dock-search.png"); imgCal = Res("dock-cal.png"); }
+            if (imgs == null) imgs = new[] { null, Res("dock-search.png"), Res("dock-cal.png"), Res("dock-snip.png"), Res("dock-check.png"), Res("dock-due.png") };
             anim.Tick += (s, e) => Step();
             busyTimer.Tick += (s, e) => { if (!host.Busy) busyTimer.Stop(); Render(); };
             BuildMenu();
@@ -95,18 +98,18 @@ namespace TaeTools
         {
             if (!TraceOn) return;
             var sb = new System.Text.StringBuilder("layout px=" + px + " main=" + C(new Rectangle(mainLoc, new Size(px, px))));
-            for (int i = 1; i <= 2; i++)
-                sb.Append(" sat" + i + "=" + C(Off(itemR[i])) + " lab" + i + "=" + C(Off(labelR[i])) + " gap" + i + "=" + GapPoint(i));
+            for (int i = 1; i <= N; i++)
+                sb.Append(" sat" + i + "=" + C(Off(itemR[i])) + " lab" + i + "=" + EdgePoint(i, 0.45, -0.6) + " gap" + i + "=" + EdgePoint(i, 0.72, 0.5));
             Trace(sb.ToString());
         }
         Rectangle Off(Rectangle r) { return new Rectangle(r.X + win.X, r.Y + win.Y, r.Width, r.Height); }
         static string C(Rectangle r) { return (r.X + r.Width / 2) + "," + (r.Y + r.Height / 2) + "," + r.Width; }
-        string GapPoint(int i)
+        /// <summary>시험용: 단추 안쪽의 가장자리 쪽 점(반지름 비율 · 방향)</summary>
+        string EdgePoint(int i, double rr, double ang)
         {
-            // 단추와 이름표 사이 빈 곳(예전에는 클릭이 뒤로 빠져나가던 곳)
-            var a = Off(itemR[i]); var b = Off(labelR[i]);
-            int x = b.X > a.X ? (a.Right + b.Left) / 2 : (b.Right + a.Left) / 2;
-            return x + "," + (a.Y + a.Height / 2);
+            var a = Off(itemR[i]);
+            double r = a.Width / 2.0 * rr;
+            return (int)Math.Round(a.X + a.Width / 2.0 + Math.Cos(ang) * r) + "," + (int)Math.Round(a.Y + a.Height / 2.0 + Math.Sin(ang) * r) + ",0";
         }
 
         static Bitmap Res(string name)
@@ -182,13 +185,16 @@ namespace TaeTools
             base.OnHandleCreated(e);
             HkFind = Native.RegisterHotKey(Handle, HK_FIND, 0x1 | 0x2 | 0x4000, (uint)Keys.F);
             HkCal = Native.RegisterHotKey(Handle, HK_CAL, 0x1 | 0x2 | 0x4000, (uint)Keys.D);
+            HkSnip = Native.RegisterHotKey(Handle, HK_SNIP, 0x1 | 0x2 | 0x4000, (uint)Keys.M);
+            HkCheck = Native.RegisterHotKey(Handle, HK_CHECK, 0x1 | 0x2 | 0x4000, (uint)Keys.K);
+            HkDue = Native.RegisterHotKey(Handle, HK_DUE, 0x1 | 0x2 | 0x4000, (uint)Keys.J);
             Render();
             Trace("ready main=" + C(new Rectangle(mainLoc, new Size(px, px))));
         }
 
         protected override void OnFormClosed(FormClosedEventArgs e)
         {
-            Native.UnregisterHotKey(Handle, HK_FIND); Native.UnregisterHotKey(Handle, HK_CAL);
+            foreach (int id in new[] { HK_FIND, HK_CAL, HK_SNIP, HK_CHECK, HK_DUE }) Native.UnregisterHotKey(Handle, id);
             base.OnFormClosed(e);
         }
 
@@ -199,6 +205,9 @@ namespace TaeTools
                 int id = m.WParam.ToInt32();
                 if (id == HK_FIND) { host.Find.ShowSearch(); return; }
                 if (id == HK_CAL) { host.Plan.ToggleMain(host.Plan.MainActive); return; }
+                if (id == HK_SNIP) { host.ShowSnip(); return; }
+                if (id == HK_CHECK) { host.ShowCheck(true); return; }
+                if (id == HK_DUE) { host.ShowDue(); return; }
             }
             base.WndProc(ref m);
         }
@@ -207,50 +216,64 @@ namespace TaeTools
         bool Up { get { var wa = Screen.FromPoint(new Point(mainLoc.X + px / 2, mainLoc.Y + px / 2)).WorkingArea; return mainLoc.Y + px / 2 > wa.Top + wa.Height / 2; } }
         bool LabelLeft { get { var wa = Screen.FromPoint(new Point(mainLoc.X + px / 2, mainLoc.Y + px / 2)).WorkingArea; return mainLoc.X + px / 2 > wa.Left + wa.Width / 2; } }
 
-        /// <summary>펼쳤을 때의 창 크기 · 자리를 정한다(로고 단추는 화면에서 같은 자리)</summary>
+        /// <summary>펼쳤을 때의 창 크기 · 자리를 정한다(로고 단추는 화면에서 같은 자리).
+        /// 다섯 단추를 화면 가운데 쪽으로 부채꼴(호)로 놓는다 — 세로 한 줄이면 화면 가운데 높이에서 위아래 어디로도 다 들어가지 않는다.
+        /// 단추끼리 겹치지 않게 반지름을 정하고, 화면 밖으로 나가면 방향을 조금씩 돌려 다 들어가는 곳을 찾는다.</summary>
         void LayoutExpanded()
         {
             int sat = Sat, gap = Gap, pad = Scale(10);
-            int dir = Up ? -1 : 1;
-            bool left = LabelLeft;
-            // 화면 끝에서 펼친 단추 · 이름표가 밖으로 나가면 반대쪽으로
+            var c0 = new Point(mainLoc.X + px / 2, mainLoc.Y + px / 2);
+            var sa = SafeArea(c0);
+            sa.Inflate(Scale(4), Scale(4));          // SafeArea 는 이미 여백을 뺐다 — 펼친 단추는 조금 더 가장자리까지
+            var scr = Screen.FromPoint(c0).WorkingArea;
+            double aim = Math.Atan2((scr.Top + scr.Height / 2) - c0.Y, (scr.Left + scr.Width / 2) - c0.X);
+            Point[] best = null;
+            foreach (double spreadDeg in new[] { 110.0, 96.0, 84.0, 140.0, 170.0 })
             {
-                var sa = Screen.FromPoint(new Point(mainLoc.X + px / 2, mainLoc.Y + px / 2)).WorkingArea;
-                int reach = px / 2 + gap + sat + (sat + gap) + pad;
-                int cy0 = mainLoc.Y + px / 2;
-                if (dir < 0 && cy0 - reach < sa.Top && cy0 + reach <= sa.Bottom) dir = 1;
-                else if (dir > 0 && cy0 + reach > sa.Bottom && cy0 - reach >= sa.Top) dir = -1;
-                int lw = Scale(190) + sat / 2;
-                int cx0 = mainLoc.X + px / 2;
-                if (left && cx0 - lw < sa.Left) left = false;
-                else if (!left && cx0 + lw > sa.Right) left = true;
-            }
-            var cs = new Point[3];
-            var main = new Rectangle(mainLoc, new Size(px, px));
-            cs[0] = new Point(main.X + px / 2, main.Y + px / 2);
-            for (int i = 1; i <= 2; i++)
-                cs[i] = new Point(cs[0].X, cs[0].Y + dir * (px / 2 + gap + sat / 2 + (i - 1) * (sat + gap)));
-            var rects = new Rectangle[3];
-            rects[0] = main;
-            for (int i = 1; i <= 2; i++) rects[i] = new Rectangle(cs[i].X - sat / 2, cs[i].Y - sat / 2, sat, sat);
-            // 이름표
-            var lab = new Rectangle[3];
-            using (var g = Graphics.FromHwnd(IntPtr.Zero))
-                for (int i = 1; i <= 2; i++)
+                double spread = spreadDeg * Math.PI / 180, step = spread / (N - 1);
+                double R = Math.Max(px / 2 + gap + sat / 2, (sat + gap * 0.9) / (2 * Math.Sin(step / 2)));
+                for (int turn = 0; turn <= 36 && best == null; turn++)
                 {
-                    int tw = TextRenderer.MeasureText(g, Names[i], fLabel).Width + TextRenderer.MeasureText(g, Keys_[i], fKey).Width + Scale(22);
-                    int lh = Scale(30);
-                    int lx = left ? rects[i].Left - Scale(10) - tw : rects[i].Right + Scale(10);
-                    lab[i] = ShowLabels ? new Rectangle(lx, cs[i].Y - lh / 2, tw, lh) : new Rectangle(cs[i].X, cs[i].Y, 0, 0);
+                    double off = (turn % 2 == 1 ? 1 : -1) * ((turn + 1) / 2) * (5 * Math.PI / 180);
+                    double mid = aim + off;
+                    var cs = new Point[N + 1];
+                    bool ok = true;
+                    for (int i = 1; i <= N; i++)
+                    {
+                        double ang = mid - spread / 2 + step * (i - 1);
+                        cs[i] = new Point(c0.X + (int)Math.Round(Math.Cos(ang) * R), c0.Y + (int)Math.Round(Math.Sin(ang) * R));
+                        if (cs[i].X - sat / 2 < sa.Left || cs[i].X + sat / 2 > sa.Right || cs[i].Y - sat / 2 < sa.Top || cs[i].Y + sat / 2 > sa.Bottom) { ok = false; break; }
+                    }
+                    if (ok) best = cs;
                 }
+                if (best != null) break;
+            }
+            if (best == null)
+            {
+                // 화면이 아주 작을 때: 가운데 쪽으로 그냥 펼치고 화면 안으로 밀어 넣는다
+                best = new Point[N + 1];
+                double R = px / 2 + gap + sat;
+                for (int i = 1; i <= N; i++)
+                {
+                    double ang = aim - Math.PI / 2 + Math.PI * (i - 1) / (N - 1);
+                    best[i] = new Point(Math.Max(sa.Left + sat / 2, Math.Min(sa.Right - sat / 2, c0.X + (int)(Math.Cos(ang) * R))),
+                                        Math.Max(sa.Top + sat / 2, Math.Min(sa.Bottom - sat / 2, c0.Y + (int)(Math.Sin(ang) * R))));
+                }
+            }
+            // 순서: 위쪽(같으면 왼쪽) 끝에서부터 1 · 2 · 3 … (어디에 두어도 파일 찾기가 맨 위 쪽)
+            var ends = new[] { best[1], best[N] };
+            if (best[N].Y < best[1].Y - 2 || (Math.Abs(best[N].Y - best[1].Y) <= 2 && best[N].X < best[1].X)) Array.Reverse(best, 1, N);
+            var main = new Rectangle(mainLoc, new Size(px, px));
+            var rects = new Rectangle[N + 1];
+            rects[0] = main;
             var u = main;
-            for (int i = 1; i <= 2; i++) { u = Rectangle.Union(u, rects[i]); u = Rectangle.Union(u, lab[i]); }
+            for (int i = 1; i <= N; i++) { rects[i] = new Rectangle(best[i].X - sat / 2, best[i].Y - sat / 2, sat, sat); u = Rectangle.Union(u, rects[i]); }
             u.Inflate(pad, pad);
             win = u;
-            for (int i = 0; i <= 2; i++)
+            for (int i = 0; i <= N; i++)
             {
                 itemR[i] = new Rectangle(rects[i].X - u.X, rects[i].Y - u.Y, rects[i].Width, rects[i].Height);
-                if (i > 0) labelR[i] = new Rectangle(lab[i].X - u.X, lab[i].Y - u.Y, lab[i].Width, lab[i].Height);
+                if (i > 0) labelR[i] = new Rectangle(itemR[i].X + itemR[i].Width / 2, itemR[i].Y + itemR[i].Height / 2, 0, 0);
             }
         }
 
@@ -318,10 +341,10 @@ namespace TaeTools
         void DrawItems(Graphics g)
         {
             var c0 = new PointF(itemR[0].X + itemR[0].Width / 2f, itemR[0].Y + itemR[0].Height / 2f);
-            for (int i = 2; i >= 1; i--)
+            for (int i = N; i >= 1; i--)
             {
                 // 하나씩 차례로(주르륵)
-                float local = Ease((t - (i - 1) * 0.18f) / 0.82f);
+                float local = Ease((t - (i - 1) * 0.09f) / 0.64f);
                 if (local <= 0) continue;
                 var r = itemR[i];
                 var c = new PointF(r.X + r.Width / 2f, r.Y + r.Height / 2f);
@@ -344,7 +367,7 @@ namespace TaeTools
                         using (var gl = new SolidBrush(Color.FromArgb(30, Theme.Cyan)))
                             g.FillEllipse(gl, rr.X - grow, rr.Y - grow, rr.Width + grow * 2, rr.Height + grow * 2);
                     }
-                DrawImage(g, i == 1 ? imgSearch : imgCal, rr, alpha);
+                DrawImage(g, imgs[i], rr, alpha);
                 if (i == 1 && host.Find.Scanning)
                     using (var arc = new Pen(Color.FromArgb(alpha, Theme.Orange), Math.Max(2f, d * 0.045f)) { StartCap = LineCap.Round, EndCap = LineCap.Round })
                         g.DrawArc(arc, rr.X + d * 0.03f, rr.Y + d * 0.03f, d * 0.94f, d * 0.94f, (Environment.TickCount / 5) % 360, 90);
@@ -458,7 +481,16 @@ namespace TaeTools
                 if (dx * dx + dy * dy <= rad * rad) return 0;
             }
             if (!expanded || t < 0.3f) return -1;          // 접혔거나 접히는 중 · 막 펼치기 시작
-            for (int i = 1; i <= 2; i++)
+            int bestI = -1, bestD = int.MaxValue;
+            for (int i = 1; i <= N; i++)
+            {
+                var r = itemR[i];
+                var c = new Point(r.X + r.Width / 2, r.Y + r.Height / 2);
+                int dx = p.X - c.X, dy = p.Y - c.Y, rad = r.Width / 2 + Scale(4);
+                if (dx * dx + dy * dy <= rad * rad && dx * dx + dy * dy < bestD) { bestD = dx * dx + dy * dy; bestI = i; }
+            }
+            if (bestI > 0) return bestI;      // 이웃 단추와 넉넉한 테가 겹치는 곳은 더 가까운 단추
+            for (int i = 1; i <= N; i++)
             {
                 var r = itemR[i];
                 var c = new Point(r.X + r.Width / 2, r.Y + r.Height / 2);
@@ -504,7 +536,7 @@ namespace TaeTools
 
         string TipText()
         {
-            string s = "TAE 업무 도구\n누르기: 파일 찾기 · 업무 달력 펼치기\n끌기: 옮기기 · 오른쪽 단추: 메뉴";
+            string s = "TAE 업무 도구\n누르기: 파일 찾기 · 달력 · 문구 · 점검 · 기한\n끌기: 옮기기 · 오른쪽 단추: 메뉴";
             int n = host.Plan.TodayLeft;
             if (n > 0) s += "\n오늘 남은 일정 " + n + "건";
             if (host.Find.Scanning) s += "\n파일 목록을 만드는 중…";
@@ -569,8 +601,7 @@ namespace TaeTools
                     if (up != h && !near) h = up == -1 ? -1 : -2;   // 다른 단추로 끌고 가서 뗌 → 아무것도 안 함
                     Trace("up hit=" + h);
                     if (h == 0) { Toggle(); if (expanded) { lastClickToggleTick = Environment.TickCount; lastClickPt = downScreen; } }
-                    else if (h == 1) { SetExpanded(false); Open(1); }
-                    else if (h == 2) { SetExpanded(false); Open(2); }
+                    else if (h >= 1 && h <= N) { SetExpanded(false); Open(h); }
                     else if (h == -1) SetExpanded(false);
                 }
             }
@@ -588,9 +619,16 @@ namespace TaeTools
 
         void Open(int i)
         {
-            Trace(i == 1 ? "open find" : "open cal");
+            Trace("open " + OpenNames[i]);
             if (TraceNoOpen) return;
-            if (i == 1) host.Find.ShowSearch(); else host.Plan.ShowMain();
+            switch (i)
+            {
+                case 1: host.Find.ShowSearch(); break;
+                case 2: host.Plan.ShowMain(); break;
+                case 3: host.ShowSnip(); break;
+                case 4: host.ShowCheck(false); break;
+                case 5: host.ShowDue(); break;
+            }
         }
 
         void EndDrag()
@@ -620,6 +658,9 @@ namespace TaeTools
             menu.Font = new Font("Malgun Gothic", 10f);
             menu.Items.Add("파일 찾기        Ctrl + Alt + F", null, (s, e) => host.Find.ShowSearch());
             menu.Items.Add("업무 달력        Ctrl + Alt + D", null, (s, e) => host.Plan.ShowMain());
+            menu.Items.Add("문구 모음        Ctrl + Alt + M", null, (s, e) => host.ShowSnip());
+            menu.Items.Add("결재 전 점검     Ctrl + Alt + K", null, (s, e) => host.ShowCheck(false));
+            menu.Items.Add("기한 계산        Ctrl + Alt + J", null, (s, e) => host.ShowDue());
             menu.Items.Add(new ToolStripSeparator());
             var find = new ToolStripMenuItem("파일 찾기 설정");
             find.DropDownItems.Add("파일 목록 새로 만들기", null, (s, e) => host.Find.StartScan(0));
@@ -656,12 +697,20 @@ namespace TaeTools
             menu.Items.Add(new ToolStripSeparator());
             menu.Items.Add("정보 (판 " + Host.Version + ")", null, (s, e) => MessageBox.Show(
                 Host.Title + " 판 " + Host.Version + "\n\n" +
-                "· 로고 단추를 누르면 「파일 찾기」 · 「업무 달력」 단추가 펼쳐집니다.\n" +
+                "· 로고 단추를 누르면 다섯 단추가 펼쳐집니다(위에서부터 파일 찾기 · 업무 달력 · 문구 모음 · 결재 전 점검 · 기한 계산).\n" +
                 "· 로고 단추는 끌어서 화면 어디로든 옮길 수 있습니다.\n" +
-                "· 단축키: 파일 찾기 Ctrl + Alt + F · 업무 달력 Ctrl + Alt + D\n\n" +
+                "· 단축키: 파일 찾기 Ctrl+Alt+F · 업무 달력 Ctrl+Alt+D · 문구 Ctrl+Alt+M · 점검 Ctrl+Alt+K · 기한 Ctrl+Alt+J\n" +
+                HotkeyNote() + "\n" +
                 "파일 목록: " + QF.App.DataDir + "\n일정 · 설정: " + TP.App.DataDir, Host.Title));
             menu.Items.Add("끝내기", null, (s, e) => host.Quit());
             Theme.DarkMenu(menu);
+        }
+
+        string HotkeyNote()
+        {
+            var bad = new List<string>();
+            if (!HkFind) bad.Add("F"); if (!HkCal) bad.Add("D"); if (!HkSnip) bad.Add("M"); if (!HkCheck) bad.Add("K"); if (!HkDue) bad.Add("J");
+            return bad.Count == 0 ? "" : "  (다른 프로그램이 이미 쓰고 있어 안 되는 단축키: Ctrl+Alt+" + string.Join(", ", bad) + " — 단추로 여세요)\n";
         }
 
         void SetSize(string s)
@@ -680,7 +729,7 @@ namespace TaeTools
         {
             var d = new Dock(host);
             d.mainLoc = new Point(400, 400);
-            d.LayoutExpanded(); d.t = 1; d.expanded = true; d.hover = 2;
+            d.LayoutExpanded(); d.t = 1; d.expanded = true; d.hover = 3;
             using (var bmp = new Bitmap(d.win.Width, d.win.Height, PixelFormat.Format32bppArgb))
             {
                 using (var g = Graphics.FromImage(bmp))
