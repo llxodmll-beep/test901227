@@ -65,7 +65,9 @@ namespace TaePlan
             header.MouseMove += (s, e) =>
             {
                 header.Cursor = headHits.Any(h => h.Key.Contains(e.Location)) ? Cursors.Hand : Cursors.Default;
-                string t = statusR.Contains(e.Location) ? StatusTip() : null;
+                bool inR = refreshR.Contains(e.Location);
+                if (inR != hotRefresh) { hotRefresh = inR; header.Invalidate(refreshR); }
+                string t = statusR.Contains(e.Location) || refreshR.Contains(e.Location) ? StatusTip() : null;
                 if (t != tipText) { tipText = t; tip.SetToolTip(header, t); }
             };
             header.Resize += (s, e) => LayoutHeader();
@@ -106,7 +108,7 @@ namespace TaePlan
             moreMenu.Items.Add("이번 주 일정 글로 복사 (단톡방용)", null, (s, e) => { var mon = DateTime.Today.AddDays(-(((int)DateTime.Today.DayOfWeek + 6) % 7)); CopyText(mon, mon.AddDays(6)); });
             moreMenu.Items.Add("다음 주 일정 글로 복사", null, (s, e) => { var mon = DateTime.Today.AddDays(7 - (((int)DateTime.Today.DayOfWeek + 6) % 7)); CopyText(mon, mon.AddDays(6)); });
             moreMenu.Items.Add(new ToolStripSeparator());
-            moreMenu.Items.Add("새로 받기        F5", null, (s, e) => app.Refresh(true));
+            moreMenu.Items.Add("새로 고침        F5", null, (s, e) => ManualRefresh());
             moreMenu.Items.Add("휴대폰 · 다른 PC 와 연결…", null, (s, e) => app.OpenSetup());
             var legend = new ToolStripMenuItem("분류 색");
             for (int i = 0; i < Cat.Names.Length; i++)
@@ -139,7 +141,8 @@ namespace TaePlan
             evMenu.Font = dayMenu.Font = Font;
             LayoutHeader();
 
-            app.Store.Changed += () => { month.Invalidate(); side.Invalidate(); header.Invalidate(); };
+            app.Store.Changed += () => { month.Invalidate(); side.Invalidate(); header.Invalidate(); AfterSync(); };
+            spinTimer.Tick += (s, e) => { spin = (spin + 14) % 360; header.Invalidate(refreshR); };
             UpdatePreview();
         }
 
@@ -164,7 +167,7 @@ namespace TaePlan
             if (keyData == (Keys.Control | Keys.N)) { NewEvent(month.Selected); return true; }
             if (keyData == (Keys.Control | Keys.L)) { quick.Box.Focus(); return true; }
             if (keyData == (Keys.Control | Keys.T)) { GoToday(); return true; }
-            if (keyData == Keys.F5) { app.Refresh(true); return true; }
+            if (keyData == Keys.F5) { ManualRefresh(); return true; }
             if (!quick.Box.Focused)
             {
                 if (keyData == Keys.PageUp) { GoMonth(-1); return true; }
@@ -183,7 +186,7 @@ namespace TaePlan
             Activate();
             Native.SetForegroundWindow(Handle);
             quick.Box.Focus();
-            app.Refresh(false);
+            app.Refresh(true);                 // 창을 열 때마다 휴대폰에서 넣은 일정까지 새로 받음
         }
 
         // ── 달 넘기기 ────────────────────────────────────
@@ -208,7 +211,32 @@ namespace TaePlan
         public DateTime ViewTo { get { var b = month.GridEnd; var t = DateTime.Today.AddDays(46); return b > t ? b : t; } }
 
         // ── 그리기: 머리 ─────────────────────────────────
-        Rectangle statusR, moreR;
+        Rectangle statusR, moreR, refreshR;
+        float spin;
+        bool hotRefresh;
+        bool manual;                         // [새로 고침]을 눌러 받는 중
+        readonly Timer spinTimer = new Timer { Interval = 40 };
+
+        /// <summary>[새로 고침]: 휴대폰 · 네이버 · 다른 PC 에서 넣은 일정까지 지금 받아 온다</summary>
+        void ManualRefresh()
+        {
+            if (!app.Connected) { app.OpenSetup(); return; }
+            manual = true;
+            app.Refresh(true);
+            if (app.Store.Busy) spinTimer.Start();
+            header.Invalidate();
+        }
+
+        void AfterSync()
+        {
+            var st = app.Store;
+            if (st.Busy) { if (!spinTimer.Enabled) spinTimer.Start(); return; }
+            spinTimer.Stop();
+            if (!manual) return;
+            manual = false;
+            if (st.LastError != null) MessageBox.Show("새로 받지 못했습니다.\n\n" + st.LastError, "새로 고침");
+            else Note("새로 받았습니다 · " + st.LastSync.ToString("H:mm") + "  (휴대폰 · 다른 PC 일정 포함)");
+        }
         int headLeft;                        // 달 제목 · 넘기기 단추가 끝나는 곳
 
         void LayoutHeader()
@@ -218,7 +246,7 @@ namespace TaePlan
             string mt = month.Month.Month + "월";
             int x = S(20) + S(34) + S(14) + TextRenderer.MeasureText(mt, fMonth).Width + TextRenderer.MeasureText(month.Month.Year.ToString(), fYear).Width + S(8);
             headLeft = x + S(10) + S(30) * 2 + S(6) + S(56);
-            int right = header.Width - S(20) - S(36) - S(12) - S(150);
+            int right = header.Width - S(20) - S(36) - S(12) - S(220);
             int w = Math.Min(S(560), right - headLeft - S(28));
             if (w < S(220)) w = Math.Max(S(160), right - headLeft - S(16));
             quick.Bounds = new Rectangle(Math.Max(headLeft + S(20), (right + headLeft) / 2 - w / 2), (header.Height - h) / 2, w, h);
@@ -280,15 +308,46 @@ namespace TaePlan
             }
             else
             {
-                Color dot = st.Busy ? Theme.Orange : st.LastError != null ? Theme.Hex("FF6B6B") : Theme.Cyan;
-                string t = st.Busy ? "받는 중" : st.LastError != null ? "연결 안 됨" : st.LastSync > DateTime.MinValue ? st.LastSync.ToString("H:mm") + " 맞춤" : "";
+                // [↻ 새로 고침] 단추: 휴대폰 · 다른 PC 에서 넣은 일정을 바로 받아 온다
+                string bt = st.Busy ? "받는 중…" : "새로 고침";
+                var bs = TextRenderer.MeasureText(g, bt, fBold, Size.Empty, TextFormatFlags.NoPadding);
+                var rb = new Rectangle(moreR.Left - S(10) - (bs.Width + S(46)), cy - S(17), bs.Width + S(46), S(34));
+                bool hotR = rb.Contains(header.PointToClient(Cursor.Position));
+                using (var p = Theme.Round(rb, S(17)))
+                {
+                    using (var b = new SolidBrush(hotR ? Color.FromArgb(60, Theme.Cyan) : Color.FromArgb(28, Theme.Cyan))) g.FillPath(b, p);
+                    using (var pen = new Pen(Color.FromArgb(st.Busy ? 220 : 160, Theme.Cyan), S(1.2f))) g.DrawPath(pen, p);
+                }
+                // 도는 화살표
+                float ic = S(16), icx = rb.X + S(14) + ic / 2f, icy = cy;
+                var state = g.Save();
+                g.TranslateTransform(icx, icy);
+                if (st.Busy) g.RotateTransform(spin);
+                using (var pen = new Pen(Theme.Cyan, S(2f)) { StartCap = LineCap.Round, EndCap = LineCap.Round })
+                {
+                    g.DrawArc(pen, -ic / 2f + S(1), -ic / 2f + S(1), ic - S(2), ic - S(2), -60, 290);
+                    float a = (float)(-60 * Math.PI / 180), rr = ic / 2f - S(1);
+                    var tip = new PointF((float)Math.Cos(a) * rr, (float)Math.Sin(a) * rr);
+                    using (var b = new SolidBrush(Theme.Cyan))
+                        g.FillPolygon(b, new[] { new PointF(tip.X + S(4), tip.Y - S(1)), new PointF(tip.X - S(2.5f), tip.Y - S(4)), new PointF(tip.X - S(1), tip.Y + S(4)) });
+                }
+                g.Restore(state);
+                TextRenderer.DrawText(g, bt, fBold, new Point(rb.X + S(34), cy - bs.Height / 2), Theme.Cyan, TextFormatFlags.NoPadding);
+                headHits.Add(new KeyValuePair<Rectangle, Action>(rb, ManualRefresh));
+                refreshR = rb;
+
+                // 마지막으로 맞춘 시각(또는 연결 오류)
+                Color dot = st.LastError != null ? Theme.Hex("FF6B6B") : Theme.Cyan;
+                string t = st.LastError != null ? "연결 안 됨" : st.LastSync > DateTime.MinValue ? st.LastSync.ToString("H:mm") + " 맞춤" : "";
                 var ts = TextRenderer.MeasureText(g, t, fSmall, Size.Empty, TextFormatFlags.NoPadding);
-                var r = new Rectangle(moreR.Left - S(14) - ts.Width - S(16), cy - S(12), ts.Width + S(16), S(24));
-                using (var b = new SolidBrush(Color.FromArgb(60, dot))) g.FillEllipse(b, r.X - S(2), cy - S(6), S(12), S(12));
-                using (var b = new SolidBrush(dot)) g.FillEllipse(b, r.X + S(1), cy - S(3), S(6), S(6));
-                TextRenderer.DrawText(g, t, fSmall, new Point(r.X + S(16), cy - ts.Height / 2), Theme.Dim, TextFormatFlags.NoPadding);
+                var r = new Rectangle(rb.Left - S(12) - ts.Width - S(16), cy - S(12), ts.Width + S(16), S(24));
+                if (t != "")
+                {
+                    using (var b = new SolidBrush(dot)) g.FillEllipse(b, r.X + S(1), cy - S(3), S(6), S(6));
+                    TextRenderer.DrawText(g, t, fSmall, new Point(r.X + S(14), cy - ts.Height / 2), st.LastError != null ? dot : Theme.Dim, TextFormatFlags.NoPadding);
+                }
                 statusR = r;
-                headHits.Add(new KeyValuePair<Rectangle, Action>(r, () => { if (st.LastError != null) MessageBox.Show(st.LastError, "연결 상태"); else app.Refresh(true); }));
+                headHits.Add(new KeyValuePair<Rectangle, Action>(r, () => { if (st.LastError != null) MessageBox.Show(st.LastError, "연결 상태"); else ManualRefresh(); }));
             }
             using (var lp = new Pen(Theme.Line)) g.DrawLine(lp, 0, header.Height - 1, header.Width, header.Height - 1);
         }
@@ -298,7 +357,7 @@ namespace TaePlan
             var st = app.Store;
             if (!app.Connected) return "지금은 이 PC 에만 저장됩니다.\n누르면 구글 캘린더에 연결해 휴대폰 · 네이버 캘린더 · 다른 PC 와 같은 일정을 봅니다.";
             if (st.LastError != null) return "구글 캘린더에 닿지 못했습니다(누르면 자세히). 마지막으로 받은 일정을 보여 줍니다.";
-            return "구글 캘린더와 맞춘 시각: " + (st.LastSync > DateTime.MinValue ? st.LastSync.ToString("M/d H:mm") : "-") + "\n누르면 지금 새로 받습니다. (5분마다 저절로 받음)";
+            return "구글 캘린더와 맞춘 시각: " + (st.LastSync > DateTime.MinValue ? st.LastSync.ToString("M/d H:mm") : "-") + "\n[새로 고침] 또는 F5: 휴대폰 · 다른 PC 에서 넣은 일정을 지금 받아 옵니다.\n(가만히 두어도 5분마다, 달력 창을 열 때마다 저절로 받습니다)";
         }
 
         void DrawRoundGlyph(Graphics g, Rectangle r, string glyph)
