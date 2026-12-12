@@ -97,12 +97,12 @@ namespace QuickFind
             list.BackColor = Theme.Bg;
             list.ForeColor = Theme.Text;
             list.Font = fName;
-            list.HeaderStyle = ColumnHeaderStyle.Nonclickable;
+            list.HeaderStyle = ColumnHeaderStyle.None;          // 한 줄 카드 모양이라 칸 제목 없음
             list.Columns.Add("이름", S(app.Cfg.GetInt("c0", 300)));
             list.Columns.Add("위치", S(app.Cfg.GetInt("c1", 300)));
             list.Columns.Add("크기", S(86), HorizontalAlignment.Right);
             list.Columns.Add("수정한 날", S(150));
-            list.SmallImageList = new ImageList { ImageSize = new Size(1, S(34)) };   // 줄 높이
+            list.SmallImageList = new ImageList { ImageSize = new Size(1, S(54)) };   // 줄 높이(이름 + 위치 두 줄)
             list.RetrieveVirtualItem += OnItem;
             list.DrawColumnHeader += OnDrawHeader;
             list.DrawItem += (s2, e2) => { };
@@ -112,6 +112,13 @@ namespace QuickFind
             list.ItemDrag += OnDrag;
             list.Resize += (s2, e2) => { FitColumns(); PlaceEmpty(); };
             list.ColumnWidthChanged += (s2, e2) => { if (!fitting) FitColumns(); };
+            list.MouseMove += (s2, e2) =>
+            {
+                var hi = list.HitTest(e2.Location);
+                int idx = hi.Item != null ? hi.Item.Index : -1;
+                if (idx != hoverIdx) { int old = hoverIdx; hoverIdx = idx; InvalidateRow(old); InvalidateRow(idx); }
+            };
+            list.MouseLeave += (s2, e2) => { int old = hoverIdx; hoverIdx = -1; InvalidateRow(old); };
             list.MouseUp += (s2, e2) => { if (e2.Button == MouseButtons.Right && list.SelectedIndices.Count > 0) itemMenu.Show(list, e2.Location); };
 
             empty.AutoSize = false;
@@ -215,14 +222,73 @@ namespace QuickFind
 
         // ── 목록 그리기 ──────────────────────────────────
         bool fitting;
+        int hoverIdx = -1;
+        void InvalidateRow(int i)
+        {
+            if (i < 0 || i >= list.VirtualListSize) return;
+            try { list.Invalidate(list.GetItemRect(i)); } catch { }
+        }
+        /// <summary>한 칸이 줄 전체를 그린다(이름 · 위치 · 날짜 · 크기를 카드 한 장에)</summary>
         void FitColumns()
         {
             if (list.Columns.Count < 4) return;
             fitting = true;
-            int others = list.Columns[0].Width + list.Columns[1].Width + list.Columns[2].Width;
-            int w = list.ClientSize.Width - others;
-            list.Columns[3].Width = Math.Max(S(150), w);
+            list.Columns[0].Width = Math.Max(S(300), list.ClientSize.Width);
+            for (int c = 1; c < 4; c++) if (list.Columns[c].Width != 0) list.Columns[c].Width = 0;
             fitting = false;
+        }
+
+        class RowInfo { public bool Dir; public DateTime? When; }
+
+        static string WhenText(DateTime? w)
+        {
+            if (w == null) return "";
+            var d = w.Value; var today = DateTime.Today;
+            if (d.Date == today) return "오늘 " + d.ToString("H:mm");
+            if (d.Date == today.AddDays(-1)) return "어제 " + d.ToString("H:mm");
+            if (d.Year == today.Year) return d.Month + "월 " + d.Day + "일";
+            return d.ToString("yyyy.M.d");
+        }
+
+        /// <summary>파일 종류 꼬리표: 글자 · 색</summary>
+        static void Badge(string name, bool dir, out string label, out Color color)
+        {
+            if (dir) { label = "폴더"; color = Theme.Hex("D99A2B"); return; }
+            int d = name.LastIndexOf('.');
+            string x = d < 0 ? "" : name.Substring(d + 1).ToLowerInvariant();
+            switch (x)
+            {
+                case "hwp": case "hwpx": case "hwt": label = "HWP"; color = Theme.Hex("2F7BEA"); return;
+                case "pdf": label = "PDF"; color = Theme.Hex("E5484D"); return;
+                case "xls": case "xlsx": case "xlsm": case "csv": case "cell": label = "XLS"; color = Theme.Hex("1F9D63"); return;
+                case "ppt": case "pptx": case "show": label = "PPT"; color = Theme.Hex("EE7A2F"); return;
+                case "doc": case "docx": case "rtf": label = "DOC"; color = Theme.Hex("4569E0"); return;
+                case "jpg": case "jpeg": case "png": case "gif": case "bmp": case "webp": case "heic": case "tif": case "tiff": label = "IMG"; color = Theme.Hex("9466E8"); return;
+                case "mp4": case "mov": case "avi": case "mkv": case "wmv": case "m4v": label = "VID"; color = Theme.Hex("D6458C"); return;
+                case "mp3": case "wav": case "m4a": case "aac": case "flac": label = "AUD"; color = Theme.Hex("16A2B8"); return;
+                case "zip": case "7z": case "rar": case "egg": case "alz": label = "ZIP"; color = Theme.Hex("8A7356"); return;
+                case "txt": case "md": case "log": label = "TXT"; color = Theme.Hex("6A7A9C"); return;
+                case "exe": case "msi": case "lnk": case "bat": label = x == "lnk" ? "LNK" : "EXE"; color = Theme.Hex("56688F"); return;
+            }
+            label = x.Length == 0 ? "—" : x.Length > 4 ? x.Substring(0, 4).ToUpperInvariant() : x.ToUpperInvariant();
+            color = Theme.Hex("46577A");
+        }
+
+        void DrawBadge(Graphics g, Rectangle r, string label, Color c)
+        {
+            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+            using (var p = Theme.Round(r, S(9)))
+            {
+                using (var b = new System.Drawing.Drawing2D.LinearGradientBrush(r, Theme.Mix(c, Color.White, 0.18f), Theme.Mix(c, Color.Black, 0.12f), 90f)) g.FillPath(b, p);
+                using (var pen = new Pen(Color.FromArgb(70, 255, 255, 255))) g.DrawPath(pen, p);
+            }
+            // 위쪽 광택
+            var gl = new Rectangle(r.X + 1, r.Y + 1, r.Width - 2, r.Height / 2);
+            using (var p = Theme.Round(gl, S(8)))
+            using (var b = new SolidBrush(Color.FromArgb(26, 255, 255, 255))) g.FillPath(b, p);
+            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.Default;
+            using (var f = new Font(label.Length >= 4 || label == "폴더" ? "Malgun Gothic" : "Segoe UI", label.Length >= 4 ? 6.5f : 7.5f, FontStyle.Bold))
+                TextRenderer.DrawText(g, label, f, r, Color.White, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
         }
 
         void PlaceEmpty()
@@ -243,32 +309,49 @@ namespace QuickFind
 
         void OnDrawSub(object sender, DrawListViewSubItemEventArgs e)
         {
+            if (e.ColumnIndex != 0) return;
             var g = e.Graphics;
-            bool sel = e.Item.Selected;
-            var b = e.Bounds;
-            if (e.ColumnIndex == 0) b = new Rectangle(b.X, b.Y, list.Columns[0].Width, b.Height);
-            using (var br = new SolidBrush(sel ? Theme.Sel : Theme.Bg)) g.FillRectangle(br, b);
-            using (var p = new Pen(Color.FromArgb(18, 255, 255, 255))) g.DrawLine(p, b.Left, b.Bottom - 1, b.Right, b.Bottom - 1);
-            string text = e.SubItem.Text;
-            if (e.ColumnIndex == 0)
+            bool sel = e.Item.Selected, hot = e.ItemIndex == hoverIdx;
+            var b = e.Item.Bounds;
+            b = new Rectangle(0, b.Y, list.ClientSize.Width, b.Height);
+            using (var br = new SolidBrush(Theme.Bg)) g.FillRectangle(br, b);
+            var card = new Rectangle(b.X + S(10), b.Y + S(3), b.Width - S(20), b.Height - S(6));
+            if (sel || hot)
             {
-                if (sel) using (var cb = new SolidBrush(Theme.Cyan)) g.FillRectangle(cb, b.X, b.Y + S(6), S(3), b.Height - S(12));
-                int ix = b.X + S(18), isz = S(18);
-                var ic = e.Item.Tag as Bitmap;
-                if (ic != null) g.DrawImage(ic, ix, b.Y + (b.Height - isz) / 2, isz, isz);
-                var tr = new Rectangle(ix + isz + S(10), b.Y, b.Right - (ix + isz + S(10)) - S(8), b.Height);
-                DrawHighlighted(g, text, tr, sel);
+                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                using (var p = Theme.Round(card, S(10)))
+                {
+                    using (var fb = new SolidBrush(sel ? Theme.Hex("15295A") : Theme.Hex("0E1C40"))) g.FillPath(fb, p);
+                    if (sel) using (var pen = new Pen(Color.FromArgb(110, Theme.Cyan))) g.DrawPath(pen, p);
+                }
+                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.Default;
             }
-            else
-            {
-                var tr = new Rectangle(b.X + S(10), b.Y, b.Width - S(20), b.Height);
-                var col = e.ColumnIndex == 1 ? Theme.Dim : Theme.Muted;
-                if (sel) col = e.ColumnIndex == 1 ? Theme.Muted : Theme.Text;
-                var f = TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix |
-                        (e.ColumnIndex == 1 ? TextFormatFlags.PathEllipsis : TextFormatFlags.EndEllipsis) |
-                        (e.ColumnIndex == 2 ? TextFormatFlags.Right : TextFormatFlags.Left);
-                TextRenderer.DrawText(g, text, e.ColumnIndex == 1 ? fSmall : fSmall, tr, col, f);
-            }
+            var info = e.Item.Tag as RowInfo;
+            string name = e.Item.SubItems[0].Text, folder = e.Item.SubItems.Count > 1 ? e.Item.SubItems[1].Text : "";
+            string size = e.Item.SubItems.Count > 2 ? e.Item.SubItems[2].Text : "";
+            string label; Color bc;
+            Badge(name, info != null && info.Dir, out label, out bc);
+            int bs = S(36);
+            var br2 = new Rectangle(card.X + S(12), card.Y + (card.Height - bs) / 2, bs, bs);
+            DrawBadge(g, br2, label, bc);
+            // 오른쪽: 날짜 · 크기
+            int rw = S(118);
+            var rr = new Rectangle(card.Right - S(14) - rw, card.Y, rw, card.Height);
+            string when = WhenText(info == null ? null : info.When);
+            int half = card.Height / 2;
+            TextRenderer.DrawText(g, when, fSmall, new Rectangle(rr.X, card.Y + S(6), rr.Width, half - S(4)), sel ? Theme.Text : Theme.Muted,
+                TextFormatFlags.Right | TextFormatFlags.Bottom | TextFormatFlags.SingleLine | TextFormatFlags.NoPadding);
+            if (size.Length > 0)
+                TextRenderer.DrawText(g, size, fSmall, new Rectangle(rr.X, card.Y + half + S(3), rr.Width, half - S(6)), Theme.Dim,
+                    TextFormatFlags.Right | TextFormatFlags.Top | TextFormatFlags.SingleLine | TextFormatFlags.NoPadding);
+            // 가운데: 이름(찾은 글자 강조) · 위치
+            int tx = br2.Right + S(14);
+            int tw = rr.X - S(14) - tx;
+            var nr = new Rectangle(tx, card.Y + half - fName.Height - S(1), tw, fName.Height + S(2));
+            DrawHighlighted(g, name, nr, sel);
+            var pr = new Rectangle(tx, card.Y + half + S(3), tw, fSmall.Height + S(2));
+            TextRenderer.DrawText(g, folder, fSmall, pr, sel ? Theme.Muted : Theme.Dim,
+                TextFormatFlags.Left | TextFormatFlags.Top | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix | TextFormatFlags.PathEllipsis | TextFormatFlags.NoPadding);
         }
 
         /// <summary>이름을 쓰되 찾은 낱말은 주황으로</summary>
@@ -315,7 +398,7 @@ namespace QuickFind
                 x = Math.Max(wa.Left, Math.Min(wa.Right - Width, x));
                 y = Math.Max(wa.Top, Math.Min(wa.Bottom - Height, y));
                 Location = new Point(x, y);
-                Show();
+                Theme.ShowAnimated(this, S(10));
             }
             if (WindowState == FormWindowState.Minimized) WindowState = FormWindowState.Normal;
             Activate();
@@ -418,7 +501,9 @@ namespace QuickFind
             date = "";
             try { if (t > 0) date = DateTime.FromFileTimeUtc(t).ToLocalTime().ToString("yyyy-MM-dd HH:mm"); } catch { }
             var item = new ListViewItem(new[] { name, folder, size, date });
-            item.Tag = IconFor(name, dir);
+            DateTime? when = null;
+            try { if (t > 0) when = DateTime.FromFileTimeUtc(t).ToLocalTime(); } catch { }
+            item.Tag = new RowInfo { Dir = dir, When = when };
             e.Item = item;
         }
 

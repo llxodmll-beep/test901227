@@ -10,7 +10,38 @@ namespace TaePlan
 {
     class MonthView : Control
     {
-        public DateTime Month = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
+        DateTime month = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
+        /// <summary>보는 달. 바꾸면 옆으로 살짝 밀리며 넘어간다</summary>
+        public DateTime Month
+        {
+            get { return month; }
+            set
+            {
+                if (value == month) return;
+                if (IsHandleCreated && Visible && Width > 0 && Height > 0 && !capturing) StartSlide(value > month ? 1 : -1);
+                month = value;
+            }
+        }
+
+        // ── 달 넘김 움직임 ──────────────────────────────
+        Bitmap slideOld; int slideDir; int slideStart; bool capturing;
+        readonly Timer slideTimer = new Timer { Interval = 15 };
+        const int SlideMs = 220;
+        void StartSlide(int dir)
+        {
+            try
+            {
+                var old = new Bitmap(Width, Height);
+                capturing = true;
+                using (var g = Graphics.FromImage(old)) PaintCore(g);
+                capturing = false;
+                if (slideOld != null) slideOld.Dispose();
+                slideOld = old; slideDir = dir; slideStart = Environment.TickCount;
+                slideTimer.Start();
+            }
+            catch { capturing = false; }
+        }
+        float SlideP { get { return Math.Min(1f, (Environment.TickCount - slideStart) / (float)SlideMs); } }
         public DateTime Selected = DateTime.Today;
         public Store Store;
         public event Action<DateTime> DayClicked, DayDoubleClicked;
@@ -23,7 +54,7 @@ namespace TaePlan
         readonly List<Hit> hits = new List<Hit>();
         readonly List<KeyValuePair<Rectangle, DateTime>> moreHits = new List<KeyValuePair<Rectangle, DateTime>>();
         readonly float k;
-        Font fNum, fChip, fHead, fSmall;
+        Font fNum, fChip, fHead, fSmall, fTime;
         Hit downHit; Point downPt; bool dragging; DateTime? dropDay;
         DateTime? hoverDay;
         protected override void OnMouseLeave(EventArgs e) { if (hoverDay != null) { hoverDay = null; Invalidate(); } base.OnMouseLeave(e); }
@@ -40,6 +71,12 @@ namespace TaePlan
             fChip = new Font("Malgun Gothic", 9f);
             fHead = new Font("Malgun Gothic", 9f, FontStyle.Bold);
             fSmall = new Font("Malgun Gothic", 8.5f);
+            fTime = new Font("Segoe UI", 8.5f);
+            slideTimer.Tick += (s, e) =>
+            {
+                if (SlideP >= 1f) { slideTimer.Stop(); if (slideOld != null) { slideOld.Dispose(); slideOld = null; } }
+                Invalidate();
+            };
         }
 
         int S(float v) { return (int)Math.Round(v * k); }
@@ -61,7 +98,37 @@ namespace TaePlan
 
         protected override void OnPaint(PaintEventArgs e)
         {
-            var g = e.Graphics;
+            if (slideOld == null) { PaintCore(e.Graphics); return; }
+            // 새 달은 옆에서 밀려 들어오고, 앞 달은 반대로 빠지며 흐려진다
+            float p = SlideP, ease = 1 - (float)Math.Pow(1 - p, 3);
+            using (var now = new Bitmap(Width, Height))
+            {
+                using (var g2 = Graphics.FromImage(now)) PaintCore(g2);
+                var g = e.Graphics;
+                g.Clear(Theme.Bg);
+                int dist = S(46);
+                int head = HeadH;
+                // 요일 줄은 그대로
+                g.DrawImage(now, new Rectangle(0, 0, Width, head), new Rectangle(0, 0, Width, head), GraphicsUnit.Pixel);
+                g.SetClip(new Rectangle(0, head, Width, Height - head));
+                DrawFaded(g, slideOld, -slideDir * dist * ease, 1 - ease);
+                DrawFaded(g, now, slideDir * dist * (1 - ease), ease);
+                g.ResetClip();
+            }
+        }
+
+        static void DrawFaded(Graphics g, Bitmap b, float dx, float alpha)
+        {
+            if (alpha <= 0.01f) return;
+            using (var ia = new System.Drawing.Imaging.ImageAttributes())
+            {
+                ia.SetColorMatrix(new System.Drawing.Imaging.ColorMatrix { Matrix33 = Math.Min(1f, alpha) });
+                g.DrawImage(b, new Rectangle((int)dx, 0, b.Width, b.Height), 0, 0, b.Width, b.Height, GraphicsUnit.Pixel, ia);
+            }
+        }
+
+        void PaintCore(Graphics g)
+        {
             g.Clear(Theme.Bg);
             g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
             hits.Clear(); moreHits.Clear();
@@ -69,9 +136,9 @@ namespace TaePlan
             for (int c = 0; c < 7; c++)
             {
                 var r = Cell(c); r = new Rectangle(r.X, 0, r.Width, HeadH);
-                TextRenderer.DrawText(g, wd[c], fHead, r, c == 0 ? Sun : c == 6 ? Sat : Theme.Dim, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+                TextRenderer.DrawText(g, wd[c], fHead, r, c == 0 ? Color.FromArgb(200, Sun) : c == 6 ? Color.FromArgb(200, Sat) : Theme.Dim, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
             }
-            using (var lp = new Pen(Color.FromArgb(60, Theme.Muted))) g.DrawLine(lp, 0, HeadH - 1, Width, HeadH - 1);
+            using (var lp = new Pen(Color.FromArgb(34, Theme.Muted))) g.DrawLine(lp, S(8), HeadH - 1, Width - S(8), HeadH - 1);
 
             DateTime today = DateTime.Today, start = GridStart;
             for (int i = 0; i < 42; i++)
@@ -83,16 +150,32 @@ namespace TaePlan
                 var evs = Store == null ? new List<Ev>() : Store.OnDay(d).ToList();
                 string hol = HolidayName(evs);
                 // 바탕
-                Color bg = Theme.Bg;
-                if (d == Selected.Date) bg = Theme.Hex("0F2048");
-                else if (hoverDay == d) bg = Theme.Hex("0D1B3D");
-                if (dragging && dropDay == d) bg = Theme.Hex("163463");
-                using (var b = new SolidBrush(bg)) g.FillRectangle(b, r);
-                using (var lp = new Pen(Color.FromArgb(38, Theme.Muted))) { if (col < 6) g.DrawLine(lp, r.Right - 1, r.Top + S(6), r.Right - 1, r.Bottom - S(6)); g.DrawLine(lp, r.Left, r.Bottom - 1, r.Right, r.Bottom - 1); }
+                // 칸: 선 대신 아주 옅은 줄, 고른 날 · 마우스 올린 날은 둥근 판
+                using (var lp = new Pen(Color.FromArgb(20, Theme.Muted)))
+                {
+                    if (col < 6) g.DrawLine(lp, r.Right - 1, r.Top + S(10), r.Right - 1, r.Bottom - S(10));
+                    if (i < 35) g.DrawLine(lp, r.Left + S(10), r.Bottom - 1, r.Right - S(10), r.Bottom - 1);
+                }
+                var card = new Rectangle(r.X + S(3), r.Y + S(3), r.Width - S(6), r.Height - S(6));
+                Color? fill = null;
+                if (d == Selected.Date) fill = Theme.Hex("10224D");
+                else if (dragging && dropDay == d) fill = Theme.Hex("163463");
+                else if (hoverDay == d) fill = Theme.Hex("0D1B3E");
+                else if (d == today) fill = Theme.Hex("0C1A3C");
+                if (fill != null)
+                {
+                    g.SmoothingMode = SmoothingMode.AntiAlias;
+                    using (var p = Theme.Round(card, S(10)))
+                    {
+                        using (var b = new SolidBrush(fill.Value)) g.FillPath(b, p);
+                        if (d == Selected.Date) using (var pen = new Pen(Color.FromArgb(120, Theme.Cyan), Math.Max(1f, k))) g.DrawPath(pen, p);
+                    }
+                    g.SmoothingMode = SmoothingMode.Default;
+                }
 
                 // 날짜 숫자
                 Color nc = hol != null || col == 0 ? Sun : col == 6 ? Sat : Theme.Text;
-                if (!inMonth) nc = Color.FromArgb(80, nc);
+                if (!inMonth) nc = Color.FromArgb(60, nc);
                 string num = d.Day == 1 ? d.Month + "/" + d.Day : d.Day.ToString();
                 var ns = TextRenderer.MeasureText(g, num, fNum, Size.Empty, TextFormatFlags.NoPadding);
                 var nr = new Rectangle(r.X + S(8), r.Y + S(6), ns.Width, ns.Height);
@@ -101,6 +184,8 @@ namespace TaePlan
                     int dia = Math.Max(ns.Width, ns.Height) + S(8);
                     var cr = new RectangleF(nr.X + ns.Width / 2f - dia / 2f, nr.Y + ns.Height / 2f - dia / 2f, dia, dia);
                     g.SmoothingMode = SmoothingMode.AntiAlias;
+                    for (int gl = 3; gl >= 1; gl--)          // 오늘: 은은한 빛
+                        using (var gb = new SolidBrush(Color.FromArgb(22, Theme.Cyan))) g.FillEllipse(gb, cr.X - gl * S(2), cr.Y - gl * S(2), cr.Width + gl * S(4), cr.Height + gl * S(4));
                     using (var b = new SolidBrush(Theme.Cyan))
                         if (d.Day == 1) using (var p = Theme.Round(cr.Width < ns.Width + S(10) ? new RectangleF(nr.X - S(5), cr.Y, ns.Width + S(10), dia) : cr, dia / 2)) g.FillPath(b, p);
                         else g.FillEllipse(b, cr);
@@ -111,19 +196,16 @@ namespace TaePlan
                 if (hol != null)
                     TextRenderer.DrawText(g, hol, fSmall, new Rectangle(nr.Right + S(8), nr.Y, r.Right - nr.Right - S(12), ns.Height),
                         Color.FromArgb(inMonth ? 255 : 110, Sun), TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
-                // 고른 날 테두리
-                if (d == Selected.Date)
-                    using (var p = new Pen(Color.FromArgb(150, Theme.Cyan), Math.Max(1f, 1f * k))) g.DrawRectangle(p, r.X, r.Y, r.Width - 2, r.Height - 2);
 
                 // 일정 막대
-                int chipH = S(20), gap = S(2), y = r.Y + S(30);
+                int chipH = S(21), gap = S(3), y = r.Y + S(32);
                 var list = evs.Where(x => !x.Holiday).ToList();
                 int room = Math.Max(0, (r.Bottom - S(4) - y) / (chipH + gap));
                 int show = list.Count <= room ? list.Count : Math.Max(0, room - 1);
                 for (int j = 0; j < show; j++)
                 {
                     var ev = list[j];
-                    var cr = new Rectangle(r.X + S(4), y, r.Width - S(8), chipH);
+                    var cr = new Rectangle(r.X + S(6), y, r.Width - S(12), chipH);
                     DrawChip(g, ev, cr, d, col, inMonth);
                     hits.Add(new Hit { R = cr, E = ev, Day = d });
                     y += chipH + gap;
@@ -131,7 +213,13 @@ namespace TaePlan
                 if (show < list.Count)
                 {
                     var mr = new Rectangle(r.X + S(8), y, r.Width - S(12), chipH);
-                    TextRenderer.DrawText(g, "+" + (list.Count - show) + "개 더", fSmall, mr, Theme.Muted, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+                    string more = "+" + (list.Count - show) + "개 더";
+                    var msz = TextRenderer.MeasureText(g, more, fSmall, Size.Empty, TextFormatFlags.NoPadding);
+                    mr = new Rectangle(r.X + S(6), y, Math.Min(r.Width - S(12), msz.Width + S(14)), chipH);
+                    g.SmoothingMode = SmoothingMode.AntiAlias;
+                    using (var p = Theme.Round(mr, chipH / 2f)) using (var b = new SolidBrush(Color.FromArgb(30, Theme.Cyan))) g.FillPath(b, p);
+                    g.SmoothingMode = SmoothingMode.Default;
+                    TextRenderer.DrawText(g, more, fSmall, mr, Theme.Cyan, TextFormatFlags.VerticalCenter | TextFormatFlags.HorizontalCenter | TextFormatFlags.NoPadding);
                     moreHits.Add(new KeyValuePair<Rectangle, DateTime>(mr, d));
                 }
             }
@@ -147,32 +235,50 @@ namespace TaePlan
         void DrawChip(Graphics g, Ev ev, Rectangle cr, DateTime d, int col, bool inMonth, int alpha = 255)
         {
             var c = Cat.ColorOf(ev);
-            int a = inMonth ? alpha : 120;
+            int a = inMonth ? alpha : 110;
             bool first = !ev.AllDay || ev.Start.Date == d || col == 0;
             g.SmoothingMode = SmoothingMode.AntiAlias;
             bool multi = ev.AllDay && (ev.End - ev.Start).TotalDays > 1;
+            float rad = S(6);
             if (ev.AllDay)
             {
-                // 하루 종일: 색을 채운 막대 (여러 날이면 이어지게)
+                // 하루 종일: 색 띠(여러 날이면 이어지게)
                 bool last = ev.End.Date.AddDays(-1) == d || col == 6;
-                var rr = new RectangleF(cr.X - (first || !multi ? 0 : S(5)), cr.Y, cr.Width + (first || !multi ? 0 : S(5)) + (last || !multi ? 0 : S(5)), cr.Height);
-                using (var p = Theme.Round(rr, first && last || !multi ? S(4) : 0))
-                using (var b = new SolidBrush(Color.FromArgb(ev.Done ? a / 3 : a * 80 / 255, c))) g.FillPath(b, p);
+                var rr = new RectangleF(cr.X - (first || !multi ? 0 : S(7)), cr.Y, cr.Width + (first || !multi ? 0 : S(7)) + (last || !multi ? 0 : S(7)), cr.Height);
+                using (var p = Theme.Round(rr, first && last || !multi ? rad : 0))
+                using (var b = new SolidBrush(Color.FromArgb(ev.Done ? a / 4 : a * 92 / 255, c))) g.FillPath(b, p);
                 if (first)
-                    using (var b = new SolidBrush(Color.FromArgb(a, c))) g.FillRectangle(b, rr.X, rr.Y, S(3), rr.Height);
+                    using (var p = Theme.Round(new RectangleF(rr.X, rr.Y, S(4), rr.Height), S(2)))
+                    using (var b = new SolidBrush(Color.FromArgb(a, c))) g.FillPath(b, p);
             }
             else
             {
-                using (var b = new SolidBrush(Color.FromArgb(a, c))) g.FillEllipse(b, cr.X + S(4), cr.Y + cr.Height / 2f - S(3), S(6), S(6));
+                // 시간 일정: 옅은 색 판 + 색 점
+                using (var p = Theme.Round(cr, rad))
+                using (var b = new SolidBrush(Color.FromArgb(ev.Done ? a / 10 : a * 34 / 255, c))) g.FillPath(b, p);
+                using (var b = new SolidBrush(Color.FromArgb(a, c))) g.FillEllipse(b, cr.X + S(6), cr.Y + cr.Height / 2f - S(3), S(6), S(6));
             }
             g.SmoothingMode = SmoothingMode.Default;
             if (!first) return;
-            string text = (ev.AllDay ? "" : ev.Start.ToString("H:mm") + " ") + ev.CleanTitle;
-            var tr = new Rectangle(cr.X + (ev.AllDay ? S(7) : S(13)), cr.Y, cr.Width - (ev.AllDay ? S(9) : S(15)), cr.Height);
-            var fc = ev.Done ? Theme.Dim : ev.AllDay ? Theme.Text : Theme.Muted;
+            var tr = new Rectangle(cr.X + (ev.AllDay ? S(9) : S(16)), cr.Y, cr.Width - (ev.AllDay ? S(12) : S(19)), cr.Height);
+            const TextFormatFlags F = TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine;
+            var fc = ev.Done ? Theme.Dim : Theme.Text;
             if (!inMonth) fc = Color.FromArgb(120, fc);
             using (var f = ev.Done ? new Font(fChip, FontStyle.Strikeout) : null)
-                TextRenderer.DrawText(g, text, f ?? fChip, tr, fc, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine);
+            {
+                if (!ev.AllDay)
+                {
+                    // 시각은 흐리게, 제목은 또렷하게
+                    string tm = ev.Start.ToString("H:mm");
+                    var tsz = TextRenderer.MeasureText(g, tm, fTime, Size.Empty, TextFormatFlags.NoPadding);
+                    if (tr.Width > tsz.Width + S(30))
+                    {
+                        TextRenderer.DrawText(g, tm, fTime, new Rectangle(tr.X, tr.Y, tsz.Width, tr.Height), inMonth ? Theme.Muted : Color.FromArgb(110, Theme.Muted), F);
+                        tr = new Rectangle(tr.X + tsz.Width + S(5), tr.Y, tr.Width - tsz.Width - S(5), tr.Height);
+                    }
+                }
+                TextRenderer.DrawText(g, ev.CleanTitle, f ?? fChip, tr, fc, F | TextFormatFlags.EndEllipsis);
+            }
         }
 
         // ── 마우스 ───────────────────────────────────────

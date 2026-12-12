@@ -188,8 +188,6 @@ namespace TaePlan
 
         public void ShowWindow()
         {
-            if (!Visible) Show();
-            if (WindowState == FormWindowState.Minimized) WindowState = FormWindowState.Normal;
             // 화면 밖(뗀 모니터 · 배율 변경)에 있으면 안으로
             if (WindowState == FormWindowState.Normal)
             {
@@ -200,6 +198,8 @@ namespace TaePlan
                     Location = new Point(wa.Left + (wa.Width - Width) / 2, wa.Top + (wa.Height - Height) / 2);
                 }
             }
+            if (!Visible) Theme.ShowAnimated(this, S(14));
+            if (WindowState == FormWindowState.Minimized) WindowState = FormWindowState.Normal;
             Activate();
             Native.SetForegroundWindow(Handle);
             quick.Box.Focus();
@@ -402,6 +402,11 @@ namespace TaePlan
             {
                 using (var b = new SolidBrush(Theme.Surface)) g.FillPath(b, p);
                 using (var pen = new Pen(Theme.Line)) g.DrawPath(pen, p);
+            }
+            if (glyph == "‹" || glyph == "›")
+            {
+                Theme.Chevron(g, r, glyph == "‹" ? -1 : 1, Theme.Text, Math.Max(1.6f, 1.8f * k), S(4));
+                return;
             }
             using (var f = new Font("Segoe UI Semibold", glyph == "⋯" ? 12f : 13f))
                 TextRenderer.DrawText(g, glyph, f, new Rectangle(r.X, r.Y - S(1), r.Width, r.Height), Theme.Muted, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);

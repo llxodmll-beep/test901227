@@ -100,6 +100,34 @@ namespace QuickFind
         [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int val, int size);
         [DllImport("uxtheme.dll", CharSet = CharSet.Unicode)] public static extern int SetWindowTheme(IntPtr hwnd, string app, string idList);
 
+        /// <summary>창을 살짝 떠오르며 나타나게 (0.17초)</summary>
+        public static void ShowAnimated(Form f, int rise)
+        {
+            if (f.Visible) return;
+            if (f.WindowState != FormWindowState.Normal) { f.Show(); return; }
+            int top = f.Top;
+            try { f.Opacity = 0; } catch { f.Show(); return; }
+            f.Top = top + rise;
+            f.Show();
+            int start = Environment.TickCount;
+            var t = new Timer { Interval = 15 };
+            t.Tick += (s, e) =>
+            {
+                float p = Math.Min(1f, (Environment.TickCount - start) / 170f);
+                float k = 1 - (float)Math.Pow(1 - p, 3);
+                if (f.IsDisposed) { t.Stop(); t.Dispose(); return; }
+                f.Opacity = p >= 1 ? 1.0 : k;
+                f.Top = top + (int)Math.Round(rise * (1 - k));
+                if (p >= 1) { t.Stop(); t.Dispose(); }
+            };
+            t.Start();
+        }
+
+        public static Color Mix(Color a, Color b, float t)
+        {
+            return Color.FromArgb(a.A, (int)(a.R + (b.R - a.R) * t), (int)(a.G + (b.G - a.G) * t), (int)(a.B + (b.B - a.B) * t));
+        }
+
         public static void DarkFrame(IntPtr hwnd)
         {
             try
@@ -107,7 +135,7 @@ namespace QuickFind
                 int on = 1;
                 if (DwmSetWindowAttribute(hwnd, 20, ref on, 4) != 0) DwmSetWindowAttribute(hwnd, 19, ref on, 4);   // 어두운 제목 줄
                 int round = 2; DwmSetWindowAttribute(hwnd, 33, ref round, 4);                                    // 둥근 모서리
-                int cap = ColorRef(Bg2); DwmSetWindowAttribute(hwnd, 35, ref cap, 4);                            // 제목 줄 색
+                int cap = ColorRef(Bg); DwmSetWindowAttribute(hwnd, 35, ref cap, 4);                             // 제목 줄 색 = 앱 바탕(이음매 없이)
                 int border = ColorRef(Line); DwmSetWindowAttribute(hwnd, 34, ref border, 4);                     // 테두리 색
                 int txt = ColorRef(Text); DwmSetWindowAttribute(hwnd, 36, ref txt, 4);                           // 제목 글자 색
             }
