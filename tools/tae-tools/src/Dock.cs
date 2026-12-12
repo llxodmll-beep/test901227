@@ -289,6 +289,7 @@ namespace TaeTools
             var today = DateTime.Today;
             using (var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
             {
+                if (r.Width >= Scale(80))      // 작은 단추에서는 「12월」 글자가 뭉개져 날짜 숫자만
                 using (var f = new Font("Malgun Gothic", Math.Max(5f, r.Width * 0.085f), FontStyle.Bold, GraphicsUnit.Pixel))
                 using (var b = new SolidBrush(Color.FromArgb(alpha, Color.White)))
                     g.DrawString(today.Month + "월", f, b, new RectangleF(head.X, head.Y + r.Height * 0.006f, head.Width, head.Height), sf);
