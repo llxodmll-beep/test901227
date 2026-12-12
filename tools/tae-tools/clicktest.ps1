@@ -46,7 +46,7 @@ function Drag([int]$x, [int]$y, [int]$tx, [int]$ty) {
 }
 function P([string]$s) { $a = $s.Split(','); return @([int]$a[0], [int]$a[1], [int]$a[2]) }
 function Layout {
-  $l = WaitFor '^\d+ layout ' 2500
+  $l = WaitFor '^-?\d+ layout ' 2500
   if (-not $l) { return $null }
   $h = @{}
   foreach ($m in [regex]::Matches($l, '(\w+)=([\-\d,]+)')) { $h[$m.Groups[1].Value] = $m.Groups[2].Value }
@@ -59,7 +59,7 @@ function Shot($name) {
   New-Item -ItemType Directory -Force $ShotDir | Out-Null
   $bmp.Save((Join-Path $ShotDir "$name.png")); $g.Dispose(); $bmp.Dispose()
 }
-function Expand($mx, $my) { Mark; Click $mx $my; $e = WaitFor '^\d+ expand' ; $lay = Layout; WaitFor 'anim done t=1' 2000 | Out-Null; return @($e, $lay) }
+function Expand($mx, $my) { Mark; Click $mx $my; $e = WaitFor '^-?\d+ expand' ; $lay = Layout; WaitFor 'anim done t=1' 2000 | Out-Null; return @($e, $lay) }
 function Collapsed { WaitFor 'anim done t=0' 2000 | Out-Null; Start-Sleep -Milliseconds 60 }
 
 $wa = [System.Windows.Forms.Screen]::PrimaryScreen.WorkingArea
@@ -79,10 +79,10 @@ foreach ($size in 'small', 'normal', 'large') {
     "size=$size", "x=$($spots[$spot][0])", "y=$($spots[$spot][1])" | Set-Content $ini
     $script:mark = 0
     Start-Process $Exe -ArgumentList '--demo'
-    $ready = WaitFor '^\d+ ready main=' 15000
+    $ready = WaitFor '^-?\d+ ready main=' 15000
     $script:ctx = "$size/$spot"
     Check 'ready' ([bool]$ready)
-    if (-not $ready) { continue }
+    if (-not $ready) { "trace: " + ((Lines | Select-Object -Last 5) -join ' | '); "procs: " + (@(Get-Process TaeTools -ErrorAction SilentlyContinue).Count); continue }
     $m = P ([regex]::Match($ready, 'main=([\-\d,]+)').Groups[1].Value)
     $mx = $m[0]; $my = $m[1]; $r = [int]($m[2] / 2)
     Check 'inside screen' ($mx - $r -ge $wa.Left -and $mx + $r -le $wa.Right -and $my - $r -ge $wa.Top -and $my + $r -le $wa.Bottom)
@@ -108,13 +108,13 @@ foreach ($size in 'small', 'normal', 'large') {
       }
       # 3) 흔들린 클릭(누른 채 5~6px 움직임) → 끌기가 아니라 펼침 → 단추와 이름표 사이 틈 누르기
       Mark; Jitter $mx $my; $totalClicks++
-      Check 'jitter click expands (not drag)' ([bool](WaitFor '^\d+ expand'))
+      Check 'jitter click expands (not drag)' ([bool](WaitFor '^-?\d+ expand'))
       Check 'jitter no drag' (-not [bool](WaitFor 'drag end' 300))
       WaitFor 'anim done t=1' 2000 | Out-Null
       Mark; Click $g1[0] $g1[1]; $totalClicks++; Check 'gap click opens find' ([bool](WaitFor 'open find')); Collapsed
       # 4) 더블클릭 → 펼친 채로 남아야 함
       Mark; DblClick $mx $my; $totalClicks += 2
-      Check 'double click expands' ([bool](WaitFor '^\d+ expand'))
+      Check 'double click expands' ([bool](WaitFor '^-?\d+ expand'))
       Start-Sleep -Milliseconds 500
       $after = (Lines)[$script:mark..((Lines).Count - 1)] | Where-Object { $_ -match ' (expand|collapse)$' }
       Check 'double click stays open' ($after.Count -ge 1 -and $after[-1] -match 'expand$')
@@ -125,7 +125,7 @@ foreach ($size in 'small', 'normal', 'large') {
       # 6) 펼친 뒤 로고 다시 누르기 → 접힘
       $res = Expand $mx $my; $totalClicks++
       Start-Sleep -Milliseconds 550   # 더블클릭 시간(0.5초)이 지난 뒤
-      Mark; Click $mx $my; $totalClicks++; Check 'click main collapses' ([bool](WaitFor '^\d+ collapse')); Collapsed
+      Mark; Click $mx $my; $totalClicks++; Check 'click main collapses' ([bool](WaitFor '^-?\d+ collapse')); Collapsed
       # 7) 끌어서 안쪽으로 → 다시 바깥 끝으로(화면 밖까지) → 화면 안 여백에 멈춰야 함
       $cx = [int]($wa.Left + $wa.Width / 2); $cy = [int]($wa.Top + $wa.Height / 2)
       Mark; Drag $mx $my $cx $cy; $totalClicks++
