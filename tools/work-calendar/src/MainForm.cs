@@ -54,8 +54,9 @@ namespace TaePlan
             KeyPreview = true;
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
             Size = new Size(S(app.Cfg.GetInt("w", 1180)), S(app.Cfg.GetInt("h", 760)));
-            MinimumSize = new Size(S(860), S(560));
             var wa = Screen.PrimaryScreen.WorkingArea;
+            // 노트북 화면 배율 150% 등에서 최소 크기가 화면보다 커져 아래가 잘리던 문제
+            MinimumSize = new Size(Math.Min(S(860), wa.Width), Math.Min(S(560), wa.Height));
             if (Width > wa.Width) Width = wa.Width;
             if (Height > wa.Height) Height = wa.Height;
             Location = new Point(wa.Left + (wa.Width - Width) / 2, wa.Top + (wa.Height - Height) / 2);
@@ -183,6 +184,16 @@ namespace TaePlan
         {
             if (!Visible) Show();
             if (WindowState == FormWindowState.Minimized) WindowState = FormWindowState.Normal;
+            // 화면 밖(뗀 모니터 · 배율 변경)에 있으면 안으로
+            if (WindowState == FormWindowState.Normal)
+            {
+                var wa = Screen.FromRectangle(Bounds).WorkingArea;
+                if (!wa.IntersectsWith(new Rectangle(Left + S(40), Top, Math.Max(1, Width - S(80)), S(40))) || Width > wa.Width || Height > wa.Height)
+                {
+                    Width = Math.Min(Width, wa.Width); Height = Math.Min(Height, wa.Height);
+                    Location = new Point(wa.Left + (wa.Width - Width) / 2, wa.Top + (wa.Height - Height) / 2);
+                }
+            }
             Activate();
             Native.SetForegroundWindow(Handle);
             quick.Box.Focus();
