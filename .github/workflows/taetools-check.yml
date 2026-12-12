@@ -54,7 +54,11 @@ jobs:
             @('6-calendar-local', @('--portable', '--cal')),
             @('7-quick-work', @('--demo', '--quick', '"12/18부터 5근무일 결과보고 마감"')),
             @('7b-quick-weekly', @('--demo', '--quick', '"매주 월 10시 팀 회의"')),
-            @('7c-quick-off', @('--demo', '--quick', '"2주 뒤 결과 보고"'))
+            @('7c-quick-off', @('--demo', '--quick', '"2주 뒤 결과 보고"')),
+            @('8-guide', @('--demo', '--guide', '"외부강의 신고"')),
+            @('8b-guide-form', @('--demo', '--guide', '"학교장 보고서 서식"')),
+            @('8c-guide-leave', @('--demo', '--guide', '"특별휴가 — 경조사"')),
+            @('8d-guide-edit', @('--demo', '--guide', '"외부강의 신고"', '--guide-edit'))
           )
           $env:TAETOOLS_DEMO_USED = $null
           foreach ($r in $runs) {

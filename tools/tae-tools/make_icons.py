@@ -1,4 +1,4 @@
-# TAE 업무 도구 — 펼쳐지는 입체 단추 그림 두 개(파일 찾기 · 업무 달력)
+# TAE 업무 도구 — 펼쳐지는 입체 단추 그림 세 개(파일 찾기 · 업무 달력 · 업무 길라잡이)
 #  남색 유리구슬(위 광택 · 아래 청록 반사광) 위에 입체 돋보기 / 입체 달력장.
 #  달력장의 날짜 숫자는 프로그램이 그날그날 그린다(PAGE 비율을 Dock.cs 와 맞춤).
 import os, sys
@@ -144,6 +144,52 @@ def cal_glyph():
     lay = Image.alpha_composite(lay, mask_layer((10, 20, 50), ol))
     return lay
 
+def guide_glyph():
+    """업무 길라잡이: 펼친 흰 책 + 주황 책갈피 끈 + 글 줄"""
+    lay = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    cx = S * 0.5
+    top, bot = S * 0.30, S * 0.70
+    L, R = S * 0.22, S * 0.78
+    sag = S * 0.035
+    left = Image.new('L', (S, S), 0); right = Image.new('L', (S, S), 0)
+    ImageDraw.Draw(left).polygon([(L, top), (cx - S * 0.01, top + sag), (cx - S * 0.01, bot + sag), (L, bot)], fill=255)
+    ImageDraw.Draw(right).polygon([(cx + S * 0.01, top + sag), (R, top), (R, bot), (cx + S * 0.01, bot + sag)], fill=255)
+    cover = Image.new('L', (S, S), 0)
+    ImageDraw.Draw(cover).polygon([(L - S * 0.025, top + S * 0.02), (cx, top + sag + S * 0.02), (R + S * 0.025, top + S * 0.02), (R + S * 0.025, bot + S * 0.035), (cx, bot + sag + S * 0.04), (L - S * 0.025, bot + S * 0.035)], fill=255)
+    pages = ImageChops.lighter(left, right)
+    allm = ImageChops.lighter(pages, cover)
+    lay = Image.alpha_composite(lay, soft_shadow(allm, S * 0.012, S * 0.03, S * 0.02, 160))
+    # 표지(주황 테두리처럼 보이는 아래 판)
+    lay.paste(vgrad((0, top, 0, bot), (255, 162, 95), (210, 88, 22)), (0, 0), cover)
+    # 종이(왼쪽은 살짝 어둡게)
+    lay.paste(vgrad((0, top, 0, bot), (236, 242, 252), (196, 210, 235)), (0, 0), left)
+    lay.paste(vgrad((0, top, 0, bot), (255, 255, 255), (214, 226, 244)), (0, 0), right)
+    # 가운데 접힘 그림자
+    fold = Image.new('L', (S, S), 0)
+    ImageDraw.Draw(fold).line([(cx, top + sag), (cx, bot + sag)], fill=150, width=int(S * 0.02))
+    lay = Image.alpha_composite(lay, mask_layer((20, 35, 70), ImageChops.multiply(fold.filter(ImageFilter.GaussianBlur(S * 0.008)), pages)))
+    # 글 줄(왼쪽 남색 · 오른쪽 남색, 첫 줄은 청록)
+    lw = S * 0.026
+    for side in (0, 1):
+        x0 = (L + S * 0.05) if side == 0 else (cx + S * 0.05)
+        x1 = (cx - S * 0.05) if side == 0 else (R - S * 0.05)
+        for i in range(4):
+            yy = top + S * 0.075 + i * S * 0.07 + sag * 0.5
+            ln = Image.new('L', (S, S), 0)
+            ImageDraw.Draw(ln).rounded_rectangle([x0, yy, x1 - (S * 0.06 if i == 3 else 0), yy + lw], lw / 2, fill=255)
+            col = (40, 170, 220) if (i == 0) else (70, 95, 145)
+            lay.paste(Image.new('RGBA', (S, S), col + (255,)), (0, 0), ln)
+    # 책갈피 끈(오른쪽 위에서 아래로)
+    bx = R - S * 0.12
+    bm = Image.new('L', (S, S), 0)
+    ImageDraw.Draw(bm).polygon([(bx - S * 0.03, top - S * 0.035), (bx + S * 0.03, top - S * 0.035), (bx + S * 0.03, top + S * 0.20), (bx, top + S * 0.17), (bx - S * 0.03, top + S * 0.20)], fill=255)
+    lay = Image.alpha_composite(lay, soft_shadow(bm, S * 0.006, S * 0.012, S * 0.008, 150))
+    lay.paste(vgrad((0, top - S * 0.035, 0, top + S * 0.2), (255, 120, 70), (200, 50, 20)), (0, 0), bm)
+    hl = Image.new('L', (S, S), 0)
+    ImageDraw.Draw(hl).line([(bx - S * 0.012, top - S * 0.03), (bx - S * 0.012, top + S * 0.16)], fill=110, width=int(S * 0.01))
+    lay = Image.alpha_composite(lay, mask_layer((255, 255, 255), ImageChops.multiply(hl, bm)))
+    return lay
+
 def make(glyph):
     img = sphere()
     img = Image.alpha_composite(img, glyph)
@@ -154,10 +200,11 @@ if __name__ == '__main__':
     out = os.path.join(HERE, 'src')
     a = make(search_glyph()); a.save(os.path.join(out, 'dock-search.png'))
     b = make(cal_glyph()); b.save(os.path.join(out, 'dock-cal.png'))
+    c = make(guide_glyph()); c.save(os.path.join(out, 'dock-guide.png'))
     if len(sys.argv) > 1:
-        bg = Image.new('RGBA', (760, 300), (12, 20, 40, 255))
-        for i, im in enumerate([a, b]):
+        bg = Image.new("RGBA", (1000, 300), (12, 20, 40, 255))
+        for i, im in enumerate([a, b, c]):
             s2 = im.resize((240, 240), Image.LANCZOS); bg.paste(s2, (20 + i * 260, 30), s2)
-        s3 = a.resize((64, 64), Image.LANCZOS); bg.paste(s3, (560, 40), s3)
-        s4 = b.resize((64, 64), Image.LANCZOS); bg.paste(s4, (640, 40), s4)
+        s3 = a.resize((64, 64), Image.LANCZOS); bg.paste(s3, (800, 40), s3)
+        s4 = c.resize((64, 64), Image.LANCZOS); bg.paste(s4, (880, 40), s4)
         bg.save(os.path.join(sys.argv[1], 'dockicons.png'))
