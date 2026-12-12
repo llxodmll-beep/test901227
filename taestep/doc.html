@@ -132,6 +132,23 @@ details.more>.form{margin-top:8px}
 details.vnote>summary{cursor:pointer}
 details.vnote[open]>summary{margin-bottom:6px;font-weight:700}
 @media (max-width:760px){.htiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.htile{padding:12px}.htile b{font-size:26px}}
+
+/* 카드 쪽 미리보기 (앞 4쪽) */
+@media (min-width:901px){.grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}}
+.pgs{position:relative;background:#DDE3EE;padding:9px;min-height:120px}
+.pgs>.paper{margin:-9px;height:auto;min-height:150px}
+.pgs>u{position:absolute;right:8px;top:8px;text-decoration:none;font:700 9px var(--mono);background:#17305C;color:#fff;border-radius:4px;padding:1px 5px;z-index:3}
+.pgs>em{position:absolute;left:8px;bottom:6px;z-index:3;font:700 9.5px var(--mono);font-style:normal;color:#17305C;background:#DCE5F5;border-radius:4px;padding:1px 6px;text-transform:uppercase}
+.pgs>s{position:absolute;right:8px;bottom:6px;z-index:3;text-decoration:none;font:700 9.5px var(--mono);color:#fff;background:rgba(23,48,92,.85);border-radius:4px;padding:1px 6px}
+.pgs>.pvw{position:absolute;left:0;right:0;bottom:26px;z-index:2;text-align:center;font-size:11px;font-weight:700;color:#3B4A6B}
+.pgw{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:7px;align-items:start}
+.pgw.n1{grid-template-columns:minmax(0,74%);justify-content:center}
+.pgc{display:grid;gap:7px;align-content:start}
+.pg{position:relative;overflow:hidden;background:#fff;box-shadow:0 1px 4px rgba(10,20,60,.28);pointer-events:none}
+.pg>.pgi{position:absolute;left:0;top:0;transform-origin:0 0}
+.pg>.pgi>.hpage{margin:0;box-shadow:none}
+.pg>img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.pg>i{position:absolute;right:3px;bottom:3px;font:700 8.5px var(--mono);font-style:normal;color:#17305C;background:rgba(220,229,245,.92);border-radius:3px;padding:0 4px}
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
@@ -215,6 +232,40 @@ async function getFile(id){
   if(!enc)throw new Error('파일을 찾지 못했습니다 — 올린 직후라면 잠시 뒤 다시 열어 주세요');
   const o=await TSAccess.decryptJson(enc);if(!o)throw new Error('열쇠가 맞지 않아 열 수 없습니다');return mem[id]=o;
 }
+/* ---------- 카드 쪽 미리보기: 문서를 열었을 때와 같은 그리기로 앞 4쪽 (이 기기에만, 암호화해서 보관) ---------- */
+const PV={},PVMAX=12e6,PVN=4,PVVER='1';let pvQ=[],pvBusy=false,pvIO=null,pvDb=null;
+const pvFallback=(d,v)=>d.pv?`<div class="paper">${esc(d.pv)}</div>`:`<div class="paper blank">${esc(v.ext||'?')}</div>`;
+const pvCan=v=>v&&v.fid&&(v.ext==='hwpx'||v.ext==='pdf'||(MIME[v.ext]&&v.ext!=='svg'));
+function pvHTML(o){if(!o||!o.p||!o.p.length)return '';const ar=`aspect-ratio:${o.w}/${o.h}`,pg=(x,i)=>`<div class="pg" style="${ar}" data-w="${o.w}">${o.k==='h'?`<div class="pgi">${x}</div>`:`<img src="${x}" alt="" draggable="false">`}<i>${i+1}</i></div>`;
+  return `<div class="pgw n${o.p.length}"><div class="pgb">${pg(o.p[0],0)}</div>${o.p.length>1?`<div class="pgc">${o.p.slice(1).map((x,i)=>pg(x,i+1)).join('')}</div>`:''}</div>${o.n>o.p.length?`<s>전체 ${o.n}쪽</s>`:''}`}
+function pvCard(d,v){const o=PV[v.fid];if(o&&o.p)return pvHTML(o);return pvFallback(d,v)+(pvCan(v)&&!(o&&o.x)?`<b class="pvw">${v.size>PVMAX&&!mem[v.fid]?'큰 파일 — 한 번 열면 쪽 모습이 나옵니다':'쪽 모습 준비 중…'}</b>`:'')}
+function pvFit(root){for(const g of (root||document).querySelectorAll('.pg[data-w]')){const i=g.firstElementChild;if(i&&i.classList.contains('pgi')){const w=g.clientWidth;if(w)i.style.transform=`scale(${w/(parseFloat(g.dataset.w)*96/72)})`}}}
+function pvIdb(){return pvDb||(pvDb=new Promise(res=>{try{const r=indexedDB.open('taestep-doc-pv',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch{res(null)}}))}
+async function pvLoad(fid){const db=await pvIdb();if(!db)return null;const enc=await new Promise(res=>{try{const q=db.transaction('p').objectStore('p').get(PVVER+':'+fid);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)}catch{res(null)}});if(!enc)return null;try{return await TSAccess.decryptJson(enc)}catch{return null}}
+async function pvSave(fid,o){try{const db=await pvIdb();if(!db)return;const enc=await TSAccess.encryptJson(o);db.transaction('p','readwrite').objectStore('p').put(enc,PVVER+':'+fid)}catch{}}
+function pvShrink(src,max){return new Promise(res=>{const im=new Image();im.onload=()=>{try{const k=Math.min(1,max/Math.max(im.naturalWidth,1)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res({src:c.toDataURL('image/jpeg',.82),w:c.width,h:c.height})}catch{res(null)}};im.onerror=()=>res(null);im.src=src})}
+let pdfLib=null;const pdfBase=new URL('ts/vendor/pdfjs/',location.href).href;
+async function pvPdf(u8){if(!pdfLib){pdfLib=await import(pdfBase+'pdf.min.mjs');pdfLib.GlobalWorkerOptions.workerSrc=pdfBase+'pdf.worker.min.mjs'}
+  const doc=await pdfLib.getDocument({data:u8.slice(),cMapUrl:pdfBase+'cmaps/',cMapPacked:true,standardFontDataUrl:pdfBase+'standard_fonts/'}).promise;
+  try{const o={k:'i',n:doc.numPages,w:210,h:297,p:[]};for(let i=1;i<=Math.min(PVN,doc.numPages);i++){const pg=await doc.getPage(i),b=pg.getViewport({scale:1}),vp=pg.getViewport({scale:(i===1?640:320)/b.width}),c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:x,viewport:vp}).promise;if(i===1){o.w=Math.round(b.width);o.h=Math.round(b.height)}o.p.push(c.toDataURL('image/jpeg',.84))}return o}finally{try{doc.destroy()}catch{}}}
+async function pvBuild(v,u8){
+  if(v.ext==='hwpx'){const r=await hwpxParse(u8.buffer.slice(u8.byteOffset,u8.byteOffset+u8.byteLength)),box=document.createElement('div');box.style.cssText=`position:fixed;left:-30000px;top:0;width:${r.pw}pt;visibility:hidden;pointer-events:none;contain:layout`;box.innerHTML=r.html;document.body.appendChild(box);
+    try{try{if(document.fonts&&document.fonts.ready)await Promise.race([document.fonts.ready,new Promise(z=>setTimeout(z,1500))])}catch{}paginate(box);const all=[...box.querySelectorAll('.hpage')],f=all.slice(0,PVN);if(!f.length)return{x:1};
+      for(const p of f)for(const im of p.querySelectorAll('img')){if(/^data:/.test(im.src)&&im.src.length>40000){const t=await pvShrink(im.src,700);if(t)im.setAttribute('src',t.src)}}
+      for(const p of f)p.querySelectorAll('a[href]').forEach(a=>a.removeAttribute('href'));
+      return{k:'h',n:all.length,w:parseFloat(f[0].style.width)||r.pw,h:parseFloat(f[0].style.minHeight)||r.pw*1.414,p:f.map(p=>p.outerHTML)}}finally{box.remove()}}
+  if(v.ext==='pdf')return pvPdf(u8);
+  if(MIME[v.ext]){const url=URL.createObjectURL(new Blob([u8],{type:MIME[v.ext]}));try{const t=await pvShrink(url,640);return t?{k:'i',n:1,w:t.w,h:t.h,p:[t.src]}:{x:1}}finally{URL.revokeObjectURL(url)}}
+  return{x:1};
+}
+async function pvGet(v){const fid=v.fid;if(PV[fid])return PV[fid];let o=await pvLoad(fid);if(o&&(o.p||o.x))return PV[fid]=o;
+  let f=mem[fid];if(!f){if(v.size>PVMAX)return null;const enc=await readRemote(FDIR+fid+'.json');if(!enc)return null;f=await TSAccess.decryptJson(enc);if(!f)return null}
+  try{o=await pvBuild(v,b642u8(f.b64))}catch(e){o={x:1}}
+  if(o&&o.p&&JSON.stringify(o).length>6e6)o={x:1};PV[fid]=o;pvSave(fid,o);return o}
+function pvPaint(fid){for(const el of document.querySelectorAll(`.pgs[data-pv="${fid}"]`)){const d=docOf(el.dataset.id);if(!d)continue;const v=cur(d);if(v.fid!==fid)continue;[...el.children].forEach(c=>{if(!/^(U|EM)$/.test(c.tagName))c.remove()});el.insertAdjacentHTML('beforeend',pvCard(d,v));el.dataset.done='1';pvFit(el)}}
+async function pvPump(){if(pvBusy)return;pvBusy=true;try{while(pvQ.length){const fid=pvQ.shift(),el=document.querySelector(`.pgs[data-pv="${fid}"]`);if(!el)continue;const d=docOf(el.dataset.id),v=d&&cur(d);if(!v||v.fid!==fid)continue;try{await pvGet(v)}catch{}pvPaint(fid);await new Promise(z=>setTimeout(z,30))}}finally{pvBusy=false}}
+function pvScan(){if(!pvIO)pvIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){pvIO.unobserve(e.target);const fid=e.target.dataset.pv;if(fid&&!pvQ.includes(fid))pvQ.push(fid)}pvPump()},{rootMargin:'300px'});
+  for(const el of document.querySelectorAll('.pgs[data-pv]:not([data-seen])')){el.dataset.seen='1';const d=docOf(el.dataset.id),v=d&&cur(d);if(!v)continue;if(PV[v.fid]){el.dataset.done='1';continue}if(pvCan(v))pvIO.observe(el)}pvFit()}
 async function loadTexts(){if(txtLoaded)return;txtLoaded=true;try{const f=await readRemote(TEXT);if(f){const o=await TSAccess.decryptJson(f);if(o)TXT=Object.assign({},o,TXT)}}catch{} if(ready&&(ui.q||route()==='find'))render()}
 
 /* ---------- 파일 읽기: ZIP · hwpx · docx · 본문 글 ---------- */
@@ -406,7 +457,7 @@ function navHTML(){
   return a('home','첫 화면')+`<div class="grp">문서함</div>`+S.boxes.map(b=>`<a data-go="box-${b.id}" data-box="${b.id}" data-ord="box"${r==='box-'+b.id?' aria-current="page"':''}><i class="grip" aria-hidden="true"></i><span class="t">${esc(b.name)}</span><button class="ren" data-act="boxren" data-id="${b.id}" title="이름 바꾸기">✎</button><span class="n">${cnt(b.id)}</span></a>`).join('')
    +`<a data-act="boxadd" style="color:var(--muted)"><span class="t">+ 문서함 추가</span></a><div class="grp">다시 쓰기</div>`+a('find','찾기 · 걸러 보기')+a('snips','문구 모음',(S.snips||[]).length)+a('trash','휴지통',(S.trash||[]).length)+`<div class="grp">도구</div><a class="tool" data-act="pal"><span class="t">빠른 열기</span><span class="kbd">Ctrl K</span></a><a class="tool" data-act="backup"><span class="t">전체 백업 받기</span></a><a class="tool" data-act="help"><span class="t">단축키 · 도움말</span><span class="kbd">?</span></a>`;
 }
-function card(d,q){const v=cur(d);const tg=tagsOf(d).length?`<div class="tg">${tagsOf(d).map(t=>'#'+esc(t)).join(' ')}</div>`:'';return `<a class="doc${SEL.has(d.id)?' sel':''}" data-go="d-${d.id}" data-doc="${d.id}" draggable="true"><button type="button" class="cdel" data-act="carddel" data-id="${d.id}" title="삭제 (휴지통으로)" aria-label="삭제">삭제</button>${d.pv?`<div class="paper">${d.vers.length>1?`<u>${d.vers.length}판</u>`:''}<em>${esc(v.ext||'')}</em>${esc(d.pv)}</div>`:`<div class="paper blank">${d.vers.length>1?`<u>${d.vers.length}판</u>`:''}${esc(v.ext||'?')}</div>`}
+function card(d,q){const v=cur(d);const tg=tagsOf(d).length?`<div class="tg">${tagsOf(d).map(t=>'#'+esc(t)).join(' ')}</div>`:'';return `<a class="doc${SEL.has(d.id)?' sel':''}" data-go="d-${d.id}" data-doc="${d.id}" draggable="true"><button type="button" class="cdel" data-act="carddel" data-id="${d.id}" title="삭제 (휴지통으로)" aria-label="삭제">삭제</button><div class="pgs" data-pv="${esc(v.fid||'')}" data-id="${d.id}">${d.vers.length>1?`<u>${d.vers.length}판</u>`:''}<em>${esc(v.ext||'?')}</em>${pvCard(d,v)}</div>
   <div class="m"><div class="tt">${d.pin?'<span class="star">★</span> ':''}${hl(d.title,q)}</div><div class="row">${kpill(d)}</div>${tg}<div class="s">${day(d.at)} · ${fsize(v.size)}${d.box==='best'&&d.why?' · ★ '+esc(d.why):''}</div></div></a>`}
 function snippet(d,q){if(!q)return '';const t=TXT[d.id]||'',i=t.toLowerCase().indexOf(q.toLowerCase());if(i<0)return '';return '… '+hl(t.slice(Math.max(0,i-36),i+q.length+70).replace(/\s+/g,' '),q)+' …'}
 function listTable(L,q){return `<div style="overflow-x:auto"><table class="list"><thead><tr><th>문서</th><th>종류</th><th>업무</th><th>판</th><th>고친 날</th><th>크기</th><th>문서함</th><th></th></tr></thead><tbody>${L.map(d=>`<tr${SEL.has(d.id)?' class="sel"':''} data-go="d-${d.id}" data-doc="${d.id}" draggable="true"><td><b>${d.pin?'<span class="star">★</span> ':''}${hl(d.title,q)}</b>${tagsOf(d).length?` <span class="tg">${tagsOf(d).map(t=>'#'+esc(t)).join(' ')}</span>`:''}${q&&snippet(d,q)?`<div class="sn">${snippet(d,q)}</div>`:d.note?`<div class="sn">${esc(d.note)}</div>`:''}</td><td>${esc(d.kind||'')}</td><td>${esc(d.work||'')}</td><td class="mono">${d.vers.length}</td><td class="mono">${String(d.at||'').slice(0,10)}</td><td class="mono">${fsize(cur(d).size)}</td><td>${esc(boxName(d.box))}</td><td><button type="button" class="x" data-act="carddel" data-id="${d.id}">삭제</button></td></tr>`).join('')}</tbody></table></div>`}
@@ -562,6 +613,7 @@ function onField(e){const el=e.target,k=el.dataset&&el.dataset.f;if(!k||!route()
   if(k==='tags'){const t=[...new Set(v.split(/[,#]/).map(x=>x.trim()).filter(Boolean))].slice(0,12);if(t.join()!==tagsOf(d).join()){d.tags=t;save()}return}
   if((d[k]||'')!==v&&!(k==='title'&&!v.trim())){d[k]=k==='title'?v.trim():v;save()}
   if(e.type==='change'){if(k==='title'){const b=$('.dhead .ti b');if(b)b.textContent=d.title}if(k==='stage'||k==='due'){const y=scrollY;render();scrollTo(0,y)}}}
+new MutationObserver(()=>{clearTimeout(pvScan.t);pvScan.t=setTimeout(pvScan,60)}).observe(document.getElementById('main'),{childList:true,subtree:true});addEventListener('resize',()=>pvFit());
 document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('details[data-more]'))lsset('doc:more',e.target.open?1:0)},true);
 document.addEventListener('input',onField);document.addEventListener('change',onField);
 document.addEventListener('change',async e=>{const el=e.target;
