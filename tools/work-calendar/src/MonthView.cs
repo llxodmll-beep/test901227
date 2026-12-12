@@ -196,7 +196,7 @@ namespace TaePlan
         {
             if (downHit != null && e.Button == MouseButtons.Left && downHit.E.Editable)
             {
-                if (!dragging && (Math.Abs(e.X - downPt.X) > S(6) || Math.Abs(e.Y - downPt.Y) > S(6))) { dragging = true; Cursor = Cursors.SizeAll; }
+                if (!dragging && (Math.Abs(e.X - downPt.X) > S(10) || Math.Abs(e.Y - downPt.Y) > S(10))) { dragging = true; Cursor = Cursors.SizeAll; }
                 if (dragging) { dropDay = DayAt(e.Location); Invalidate(); }
             }
             else
@@ -216,11 +216,12 @@ namespace TaePlan
                 {
                     var to = DayAt(e.Location);
                     var h = downHit; dragging = false; downHit = null; dropDay = null; Cursor = Cursors.Default; Invalidate();
-                    if (to.HasValue && to.Value != h.Day && EventMoved != null) EventMoved(h.E, h.E.Start.Date.AddDays((to.Value - h.Day).Days));
+                    if (to.HasValue && to.Value != h.Day) { if (EventMoved != null) EventMoved(h.E, h.E.Start.Date.AddDays((to.Value - h.Day).Days)); }
+                    else if (to.HasValue && to.Value == h.Day && EventClicked != null) EventClicked(h.E);   // 같은 날에 놓음 = 그냥 누른 것
                 }
                 else
                 {
-                    var h = HitAt(e.Location);
+                    var h = HitAt(e.Location) ?? downHit;     // 떼는 순간 살짝 빗나가도 누른 일정이 열린다
                     var more = moreHits.FirstOrDefault(m => m.Key.Contains(e.Location));
                     var day = DayAt(e.Location);
                     if (day.HasValue) { Selected = day.Value; Invalidate(); if (DayClicked != null) DayClicked(day.Value); }

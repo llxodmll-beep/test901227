@@ -62,6 +62,12 @@ jobs:
           Get-Content "$env:LOCALAPPDATA\TaeTools\error.log" -ErrorAction SilentlyContinue
           Get-Content "$env:LOCALAPPDATA\QuickFind\error.log" -ErrorAction SilentlyContinue
           Get-Content "$env:LOCALAPPDATA\TaePlan\error.log" -ErrorAction SilentlyContinue
+      - name: Click test (corners x sizes, real mouse)
+        shell: pwsh
+        run: |
+          ./tools/tae-tools/clicktest.ps1 -Exe (Resolve-Path install\TaeTools.exe).Path -Rounds 3 -ShotDir shots
+          "--- error.log ---"
+          Get-Content "$env:LOCALAPPDATA\TaeTools\error.log" -ErrorAction SilentlyContinue
       - name: Print screenshots (base64 jpg)
         if: always()
         shell: pwsh

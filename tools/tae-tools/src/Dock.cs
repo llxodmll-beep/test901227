@@ -7,6 +7,7 @@ using System.Drawing.Imaging;
 using System.Drawing.Text;
 using System.IO;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using QF = QuickFind;
 using TP = TaePlan;
@@ -23,8 +24,15 @@ namespace TaeTools
         bool expanded;                           // 펼친 상태(목표)
         float t;                                 // 펼침 정도 0~1(그리는 중)
         int hover = -1;                          // 0 = 로고, 1 = 파일 찾기, 2 = 업무 달력
-        bool pressed, dragging;
+        bool pressed, dragging, ignoreUp;
+        int downHit = -1, downTick, lastToggleTick = -100000, lastClickToggleTick = -100000;
+        Point lastClickPt;
         Point downScreen, downMain;
+        readonly Timer topTimer = new Timer { Interval = 2000 };   // 다른 「맨 위」 창에 가려지지 않게 다시 올림
+        readonly Timer tipTimer = new Timer { Interval = 650 };    // 풍선 도움말(가장자리에서도 단추를 가리지 않는 쪽에)
+        bool tipShown;
+        static readonly bool TraceOn = Environment.GetEnvironmentVariable("TAETOOLS_TRACE") == "1";
+        static readonly bool TraceNoOpen = Environment.GetEnvironmentVariable("TAETOOLS_TRACE_NOOPEN") == "1";
         readonly Timer anim = new Timer { Interval = 15 };
         readonly Timer busyTimer = new Timer { Interval = 60 };
         readonly ToolTip tip = new ToolTip();
@@ -60,6 +68,44 @@ namespace TaeTools
             BuildMenu();
             tip.InitialDelay = 500;
             Deactivate += (s, e) => { if (expanded && !pressed) SetExpanded(false); };
+            topTimer.Tick += (s, e) => { if (!pressed && Visible) KeepOnTop(); };
+            topTimer.Start();
+            tipTimer.Tick += (s, e) => { tipTimer.Stop(); ShowTip(); };
+        }
+
+        // ── 맨 위 유지 · 시험 기록 ───────────────────────
+        [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int cx, int cy, uint flags);
+        [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h, out RECT r);
+        string WinRect() { RECT r; GetWindowRect(Handle, out r); return r.Left + "," + r.Top + "," + (r.Right - r.Left) + "x" + (r.Bottom - r.Top) + " want=" + win.X + "," + win.Y + "," + win.Width + "x" + win.Height; }
+        void KeepOnTop() { try { SetWindowPos(Handle, new IntPtr(-1), 0, 0, 0, 0, 0x1 | 0x2 | 0x10); } catch { } }
+
+        [StructLayout(LayoutKind.Sequential)]
+        struct APPBARDATA { public int cbSize; public IntPtr hWnd; public uint uCallbackMessage; public uint uEdge; public RECT rc; public IntPtr lParam; }
+        [StructLayout(LayoutKind.Sequential)] struct RECT { public int Left, Top, Right, Bottom; }
+        [DllImport("shell32.dll")] static extern IntPtr SHAppBarMessage(uint msg, ref APPBARDATA d);
+
+        /// <summary>시험용 기록(환경 변수 TAETOOLS_TRACE=1 일 때만) — %LOCALAPPDATA%\TaeTools\trace.log</summary>
+        static void Trace(string s)
+        {
+            if (!TraceOn) return;
+            try { File.AppendAllText(Path.Combine(Host.DataDir, "trace.log"), Environment.TickCount + " " + s + "\r\n"); } catch { }
+        }
+        void TraceLayout()
+        {
+            if (!TraceOn) return;
+            var sb = new System.Text.StringBuilder("layout px=" + px + " main=" + C(new Rectangle(mainLoc, new Size(px, px))));
+            for (int i = 1; i <= 2; i++)
+                sb.Append(" sat" + i + "=" + C(Off(itemR[i])) + " lab" + i + "=" + C(Off(labelR[i])) + " gap" + i + "=" + GapPoint(i));
+            Trace(sb.ToString());
+        }
+        Rectangle Off(Rectangle r) { return new Rectangle(r.X + win.X, r.Y + win.Y, r.Width, r.Height); }
+        static string C(Rectangle r) { return (r.X + r.Width / 2) + "," + (r.Y + r.Height / 2) + "," + r.Width; }
+        string GapPoint(int i)
+        {
+            // 단추와 이름표 사이 빈 곳(예전에는 클릭이 뒤로 빠져나가던 곳)
+            var a = Off(itemR[i]); var b = Off(labelR[i]);
+            int x = b.X > a.X ? (a.Right + b.Left) / 2 : (b.Right + a.Left) / 2;
+            return x + "," + (a.Y + a.Height / 2);
         }
 
         static Bitmap Res(string name)
@@ -91,8 +137,40 @@ namespace TaeTools
 
         Point Clamp(Point p)
         {
-            var wa = Screen.FromPoint(new Point(p.X + px / 2, p.Y + px / 2)).WorkingArea;
+            var wa = SafeArea(new Point(p.X + px / 2, p.Y + px / 2));
             return new Point(Math.Max(wa.Left, Math.Min(wa.Right - px, p.X)), Math.Max(wa.Top, Math.Min(wa.Bottom - px, p.Y)));
+        }
+
+        /// <summary>단추를 둘 수 있는 곳: 작업 영역에서 가장자리 여백을 빼고,
+        /// 「작업 표시줄 자동 숨기기」를 켰으면 작업 표시줄이 튀어나와 덮는 띠도 뺀다(모서리에서 안 눌리던 원인).</summary>
+        Rectangle SafeArea(Point center)
+        {
+            var scr = Screen.FromPoint(center);
+            var wa = scr.WorkingArea;
+            int m = Scale(6);
+            wa.Inflate(-m, -m);
+            try
+            {
+                var d = new APPBARDATA(); d.cbSize = Marshal.SizeOf(typeof(APPBARDATA));
+                long state = SHAppBarMessage(4, ref d).ToInt64();               // ABM_GETSTATE
+                if ((state & 1) != 0 && SHAppBarMessage(5, ref d) != IntPtr.Zero)   // ABM_AUTOHIDE · ABM_GETTASKBARPOS
+                {
+                    var tb = Rectangle.FromLTRB(d.rc.Left, d.rc.Top, d.rc.Right, d.rc.Bottom);
+                    var full = scr.Bounds;
+                    if (Rectangle.Intersect(Rectangle.Inflate(tb, 4, 4), full) != Rectangle.Empty)
+                    {
+                        int th = d.uEdge == 0 || d.uEdge == 2 ? tb.Width : tb.Height;
+                        if (th < Scale(24) || th > Scale(120)) th = Scale(48);
+                        th += Scale(4);
+                        if (d.uEdge == 0) { int l = Math.Max(wa.Left, full.Left + th); wa.Width -= l - wa.Left; wa.X = l; }
+                        else if (d.uEdge == 1) { int t2 = Math.Max(wa.Top, full.Top + th); wa.Height -= t2 - wa.Top; wa.Y = t2; }
+                        else if (d.uEdge == 2) wa.Width = Math.Min(wa.Width, full.Right - th - wa.Left);
+                        else wa.Height = Math.Min(wa.Height, full.Bottom - th - wa.Top);
+                    }
+                }
+            }
+            catch { }
+            return wa;
         }
 
         /// <summary>검색창 · 알림이 붙을 기준(로고 단추 자리)</summary>
@@ -104,6 +182,7 @@ namespace TaeTools
             HkFind = Native.RegisterHotKey(Handle, HK_FIND, 0x1 | 0x2 | 0x4000, (uint)Keys.F);
             HkCal = Native.RegisterHotKey(Handle, HK_CAL, 0x1 | 0x2 | 0x4000, (uint)Keys.D);
             Render();
+            Trace("ready main=" + C(new Rectangle(mainLoc, new Size(px, px))));
         }
 
         protected override void OnFormClosed(FormClosedEventArgs e)
@@ -133,6 +212,18 @@ namespace TaeTools
             int sat = Sat, gap = Gap, pad = Scale(10);
             int dir = Up ? -1 : 1;
             bool left = LabelLeft;
+            // 화면 끝에서 펼친 단추 · 이름표가 밖으로 나가면 반대쪽으로
+            {
+                var sa = Screen.FromPoint(new Point(mainLoc.X + px / 2, mainLoc.Y + px / 2)).WorkingArea;
+                int reach = px / 2 + gap + sat + (sat + gap) + pad;
+                int cy0 = mainLoc.Y + px / 2;
+                if (dir < 0 && cy0 - reach < sa.Top && cy0 + reach <= sa.Bottom) dir = 1;
+                else if (dir > 0 && cy0 + reach > sa.Bottom && cy0 - reach >= sa.Top) dir = -1;
+                int lw = Scale(190) + sat / 2;
+                int cx0 = mainLoc.X + px / 2;
+                if (left && cx0 - lw < sa.Left) left = false;
+                else if (!left && cx0 + lw > sa.Right) left = true;
+            }
             var cs = new Point[3];
             var main = new Rectangle(mainLoc, new Size(px, px));
             cs[0] = new Point(main.X + px / 2, main.Y + px / 2);
@@ -166,12 +257,16 @@ namespace TaeTools
         {
             if (on == expanded) return;
             expanded = on;
+            lastToggleTick = Environment.TickCount;
+            HideTip();
             if (on)
             {
                 LayoutExpanded();
                 hover = -1;
                 Activate();
+                TraceLayout();
             }
+            Trace(on ? "expand" : "collapse");
             anim.Start();
         }
 
@@ -182,7 +277,7 @@ namespace TaeTools
             float target = expanded ? 1f : 0f;
             float speed = 0.11f;
             t += expanded ? speed : -speed * 1.3f;
-            if ((expanded && t >= 1) || (!expanded && t <= 0)) { t = target; anim.Stop(); }
+            if ((expanded && t >= 1) || (!expanded && t <= 0)) { t = target; anim.Stop(); Trace("anim done t=" + t + " win=" + WinRect()); }
             if (!expanded && t <= 0) { win = new Rectangle(mainLoc, new Size(px, px)); itemR[0] = new Rectangle(0, 0, px, px); }
             Render();
         }
@@ -191,7 +286,9 @@ namespace TaeTools
         public void Render()
         {
             if (!IsHandleCreated || IsDisposed) return;
-            if (t <= 0) { win = new Rectangle(mainLoc, new Size(px, px)); itemR[0] = new Rectangle(0, 0, px, px); }
+            // 펼치기 시작한 순간(t=0)에 다른 이유로 다시 그리면 창이 작은 크기로 되돌아가
+            // 펼친 단추가 보이지도 눌리지도 않던 문제(「가끔 안 눌림」의 주원인) — 접힌 상태일 때만 줄인다
+            if (!expanded && t <= 0) { win = new Rectangle(mainLoc, new Size(px, px)); itemR[0] = new Rectangle(0, 0, px, px); }
             if (host.Busy && !busyTimer.Enabled) busyTimer.Start();
             using (var bmp = new Bitmap(win.Width, win.Height, PixelFormat.Format32bppArgb))
             {
@@ -202,6 +299,12 @@ namespace TaeTools
                     g.PixelOffsetMode = PixelOffsetMode.HighQuality;
                     g.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
                     g.Clear(Color.Transparent);
+                    // 눈에 안 보이는 「누름 판」(알파 1): 투명한 틈으로 클릭이 뒤로 빠져나가지 않게
+                    using (var pad = new SolidBrush(Color.FromArgb(1, 0, 0, 0)))
+                    {
+                        if (t > 0) g.FillRectangle(pad, 0, 0, win.Width, win.Height);
+                        else g.FillEllipse(pad, itemR[0].X - 1, itemR[0].Y - 1, itemR[0].Width + 2, itemR[0].Height + 2);
+                    }
                     if (t > 0) DrawItems(g);
                     DrawMain(g, itemR[0]);
                 }
@@ -343,33 +446,47 @@ namespace TaeTools
         }
 
         // ── 마우스 ───────────────────────────────────────
+        /// <summary>누른 자리 → 0 로고 · 1 파일 찾기 · 2 업무 달력 · -1 빈 곳.
+        /// 단추 · 이름표 · 그 사이 틈을 한 줄로 묶어 넉넉히 잡는다(가장자리 · 터치패드에서 빗나가지 않게).</summary>
         int HitAt(Point p)
         {
-            for (int i = 0; i <= 2; i++)
             {
-                if (i > 0 && t < 0.6f) continue;
+                var r = itemR[0];
+                var c = new Point(r.X + r.Width / 2, r.Y + r.Height / 2);
+                int dx = p.X - c.X, dy = p.Y - c.Y, rad = r.Width / 2 + Scale(2);
+                if (dx * dx + dy * dy <= rad * rad) return 0;
+            }
+            if (!expanded || t < 0.3f) return -1;          // 접혔거나 접히는 중 · 막 펼치기 시작
+            for (int i = 1; i <= 2; i++)
+            {
                 var r = itemR[i];
                 var c = new Point(r.X + r.Width / 2, r.Y + r.Height / 2);
-                int dx = p.X - c.X, dy = p.Y - c.Y, rad = r.Width / 2;
+                int dx = p.X - c.X, dy = p.Y - c.Y, rad = r.Width / 2 + Scale(4);
                 if (dx * dx + dy * dy <= rad * rad) return i;
-                if (i > 0 && labelR[i].Contains(p)) return i;
+                var row = Rectangle.Union(new Rectangle(r.X, c.Y - labelR[i].Height / 2, r.Width, labelR[i].Height), labelR[i]);
+                row.Inflate(Scale(3), Scale(4));
+                if (row.Contains(p)) return i;
             }
             return -1;
         }
 
+        int DragLimit { get { return Math.Max(Scale(8), Math.Max(SystemInformation.DragSize.Width, SystemInformation.DragSize.Height)); } }
+
         protected override void OnMouseMove(MouseEventArgs e)
         {
-            if (pressed && hover == 0)
+            if (pressed && downHit == 0)
             {
                 var c = Cursor.Position;
                 int dx = c.X - downScreen.X, dy = c.Y - downScreen.Y;
-                if (!dragging && (Math.Abs(dx) > Scale(4) || Math.Abs(dy) > Scale(4)))
+                // 살짝 흔들린 클릭은 끌기가 아니다(터치패드 · 떨림): 여유 8px 이상
+                if (!dragging && (Math.Abs(dx) > DragLimit || Math.Abs(dy) > DragLimit))
                 {
-                    dragging = true;
+                    dragging = true; HideTip();
                     if (expanded) { expanded = false; anim.Stop(); t = 0; }
                 }
                 if (dragging) { mainLoc = new Point(downMain.X + dx, downMain.Y + dy); Render(); }
             }
+            else if (pressed) { }
             else
             {
                 int h = HitAt(e.Location);
@@ -377,7 +494,8 @@ namespace TaeTools
                 {
                     hover = h; Render();
                     Cursor = h >= 0 ? Cursors.Hand : Cursors.Default;
-                    tip.SetToolTip(this, h == 0 ? TipText() : null);
+                    HideTip();
+                    if (h == 0 && !expanded) tipTimer.Start();
                 }
             }
             base.OnMouseMove(e);
@@ -392,16 +510,38 @@ namespace TaeTools
             return s;
         }
 
-        protected override void OnMouseLeave(EventArgs e) { if (!pressed && hover != -1) { hover = -1; Render(); } base.OnMouseLeave(e); }
+        protected override void OnMouseLeave(EventArgs e) { HideTip(); if (!pressed && hover != -1) { hover = -1; Render(); } base.OnMouseLeave(e); }
+
+        /// <summary>도움말은 단추를 가리지 않게 화면 안쪽 옆에 띄운다(구석에서 도움말이 단추를 덮어 클릭을 먹던 문제)</summary>
+        void ShowTip()
+        {
+            if (pressed || expanded || hover != 0 || !Visible) return;
+            string text = TipText();
+            var sz = TextRenderer.MeasureText(text, SystemFonts.StatusFont);
+            sz = new Size(sz.Width + Scale(24), sz.Height + Scale(16));
+            var wa = Screen.FromPoint(new Point(mainLoc.X + px / 2, mainLoc.Y + px / 2)).WorkingArea;
+            int x = LabelLeft ? mainLoc.X - sz.Width - Scale(10) : mainLoc.X + px + Scale(10);
+            int y = Math.Max(wa.Top, Math.Min(wa.Bottom - sz.Height, mainLoc.Y + px / 2 - sz.Height / 2));
+            tip.Show(text, this, x - win.X, y - win.Y, 6000);
+            tipShown = true;
+        }
+        void HideTip() { tipTimer.Stop(); if (tipShown) { try { tip.Hide(this); } catch { } tipShown = false; } }
 
         protected override void OnMouseDown(MouseEventArgs e)
         {
+            HideTip();
             if (e.Button == MouseButtons.Left)
             {
-                hover = HitAt(e.Location);
+                downHit = hover = HitAt(e.Location);
                 pressed = true; dragging = false;
-                downScreen = Cursor.Position; downMain = mainLoc;
+                downScreen = Cursor.Position; downMain = mainLoc; downTick = Environment.TickCount;
+                // 로고를 두 번 빨리 누르면(더블클릭) 펼쳤다가 바로 접히지 않게: 두 번째 누름은 무시
+                // (펼치면 창 크기가 바뀌어 윈도우가 더블클릭으로 못 알아챌 수 있으므로 시간 · 거리로 직접 판단)
+                ignoreUp = downHit == 0 && expanded && (e.Clicks >= 2 ||
+                    (Environment.TickCount - lastClickToggleTick < SystemInformation.DoubleClickTime &&
+                     Math.Abs(downScreen.X - lastClickPt.X) <= DragLimit && Math.Abs(downScreen.Y - lastClickPt.Y) <= DragLimit));
                 Capture = true;
+                Trace("down hit=" + downHit + " clicks=" + e.Clicks + " at=" + (e.X + win.X) + "," + (e.Y + win.Y));
             }
             base.OnMouseDown(e);
         }
@@ -413,18 +553,24 @@ namespace TaeTools
                 pressed = false; Capture = false;
                 if (dragging)
                 {
-                    mainLoc = Clamp(mainLoc);
-                    host.Cfg.Set("x", mainLoc.X); host.Cfg.Set("y", mainLoc.Y);
-                    dragging = false;
-                    Render();
+                    var c = new Point(win.X + e.X, win.Y + e.Y);   // 손을 뗀 그 순간의 자리(마지막 움직임이 늦게 와도 그대로)
+                    mainLoc = new Point(downMain.X + c.X - downScreen.X, downMain.Y + c.Y - downScreen.Y);
+                    EndDrag();
                 }
+                else if (ignoreUp) { ignoreUp = false; Trace("up ignored(double)"); }
                 else
                 {
-                    int h = HitAt(e.Location);
-                    if (h == 0) Toggle();
-                    else if (h == 1) { SetExpanded(false); host.Find.ShowSearch(); }
-                    else if (h == 2) { SetExpanded(false); host.Plan.ShowMain(); }
-                    else SetExpanded(false);
+                    // 누른 단추 기준으로 판단(떼는 순간 살짝 빗나가도 누른 단추가 눌린다)
+                    int h = downHit;
+                    int up = HitAt(e.Location);
+                    var c = Cursor.Position;
+                    bool near = Math.Abs(c.X - downScreen.X) <= DragLimit * 2 && Math.Abs(c.Y - downScreen.Y) <= DragLimit * 2;
+                    if (up != h && !near) h = up == -1 ? -1 : -2;   // 다른 단추로 끌고 가서 뗌 → 아무것도 안 함
+                    Trace("up hit=" + h);
+                    if (h == 0) { Toggle(); if (expanded) { lastClickToggleTick = Environment.TickCount; lastClickPt = downScreen; } }
+                    else if (h == 1) { SetExpanded(false); Open(1); }
+                    else if (h == 2) { SetExpanded(false); Open(2); }
+                    else if (h == -1) SetExpanded(false);
                 }
             }
             else if (e.Button == MouseButtons.Right)
@@ -437,6 +583,34 @@ namespace TaeTools
                 menu.Show(Cursor.Position);
             }
             base.OnMouseUp(e);
+        }
+
+        void Open(int i)
+        {
+            Trace(i == 1 ? "open find" : "open cal");
+            if (TraceNoOpen) return;
+            if (i == 1) host.Find.ShowSearch(); else host.Plan.ShowMain();
+        }
+
+        void EndDrag()
+        {
+            dragging = false;
+            mainLoc = Clamp(mainLoc);
+            host.Cfg.Set("x", mainLoc.X); host.Cfg.Set("y", mainLoc.Y);
+            Trace("drag end main=" + C(new Rectangle(mainLoc, new Size(px, px))));
+            Render();
+        }
+
+        /// <summary>마우스를 놓친 경우(다른 창이 가로챔 등) 눌림 상태가 남아 다음 클릭이 안 먹던 문제 방지</summary>
+        protected override void OnMouseCaptureChanged(EventArgs e)
+        {
+            if (pressed && !Capture)
+            {
+                pressed = false; ignoreUp = false;
+                if (dragging) EndDrag();
+                Trace("capture lost");
+            }
+            base.OnMouseCaptureChanged(e);
         }
 
         // ── 메뉴 ─────────────────────────────────────────

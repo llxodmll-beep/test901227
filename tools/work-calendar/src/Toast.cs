@@ -23,7 +23,11 @@ namespace TaePlan
             var wa = Screen.FromRectangle(b).WorkingArea;
             int x = b.Left - t.Width - FloatButton.Scale(8);
             if (x < wa.Left) x = b.Right + FloatButton.Scale(8);
+            x = Math.Max(wa.Left, Math.Min(wa.Right - t.Width, x));
             int y = Math.Max(wa.Top, Math.Min(wa.Bottom - t.Height, b.Top + b.Height / 2 - t.Height / 2));
+            // 좁은 화면에서 알림이 로고 단추를 덮어 단추가 안 눌리지 않게 위 · 아래로 비킨다
+            if (new Rectangle(x, y, t.Width, t.Height).IntersectsWith(b))
+                y = b.Top - t.Height - FloatButton.Scale(8) >= wa.Top ? b.Top - t.Height - FloatButton.Scale(8) : Math.Min(wa.Bottom - t.Height, b.Bottom + FloatButton.Scale(8));
             t.Location = new Point(x, y);
             current = t;
             t.Show();
