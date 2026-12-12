@@ -70,7 +70,59 @@
     })();
   }
   function stopSpeak() { if ('speechSynthesis' in window) speechSynthesis.cancel(); }
-  var KEY_MINE = 'dfind:mine', KEY_BEST = 'dfind:best';
+  var KEY_MINE = 'dfind:mine', KEY_BEST = 'dfind:best', KEY_PROF = 'dfind:profile';
+  var prof = load(KEY_PROF, { name: '', mute: false });
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* ---------- 효과음 · 진동(소리 파일 없이 WebAudio 로 그 자리에서 만듦) ---------- */
+  var actx = null;
+  function ac() {
+    if (prof.mute) return null;
+    try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); } catch (e) { return null; }
+    return actx;
+  }
+  function tone(f, dur, type, vol, when, slide) {
+    var a = ac(); if (!a) return;
+    var t = a.currentTime + (when || 0), o = a.createOscillator(), g = a.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
+    if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.12, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + 0.03);
+  }
+  var SFX = {
+    tap: function () { tone(880, .07, 'square', .045); },
+    erase: function () { tone(520, .09, 'square', .04, 0, 300); },
+    tool: function () { tone(1250, .045, 'sine', .06); },
+    tick: function () { tone(1560, .05, 'square', .05); },
+    count: function () { tone(660, .14, 'triangle', .13); },
+    go: function () { tone(880, .1, 'triangle', .13); tone(1320, .3, 'triangle', .13, .1); },
+    ok: function () { tone(988, .09, 'triangle', .12); tone(1319, .18, 'triangle', .12, .08); },
+    half: function () { tone(740, .16, 'triangle', .1); },
+    miss: function () { tone(200, .24, 'sawtooth', .05, 0, 130); },
+    star: function (i) { tone(1047 * Math.pow(1.26, i), .24, 'triangle', .13); },
+    scan: function () { tone(260, .75, 'sine', .05, 0, 1300); },
+    fanfare: function () { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, .2, 'triangle', .12, i * .11); }); tone(1047, .7, 'triangle', .1, .44); tone(1319, .7, 'triangle', .07, .44); }
+  };
+  function buzz(ms) { if (!prof.mute && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) { /* 진동 없음 */ } }
+  function muteBtn() { return '<button class="ghost snd" data-mute aria-label="소리 켜고 끄기">' + (prof.mute ? '🔇' : '🔊') + '</button>'; }
+  function toggleMute() { prof.mute = !prof.mute; save(KEY_PROF, prof); document.querySelectorAll('[data-mute]').forEach(function (b) { b.textContent = prof.mute ? '🔇' : '🔊'; }); if (!prof.mute) SFX.tool(); }
+
+  /* ---------- 별 · 판독관 등급 · 훈장(모두 이 기기의 최고 기록에서 계산) ---------- */
+  function starsOf(sc) { return sc >= 95 ? 3 : sc >= 80 ? 2 : sc >= 60 ? 1 : 0; }
+  function starsHtml(n, cls) { var h = ''; for (var i = 0; i < 3; i++) h += '<i class="' + (i < n ? 'on' : '') + '" style="--i:' + i + '">★</i>'; return '<span class="stars ' + (cls || '') + '">' + h + '</span>'; }
+  var RANKS = [{ n: '수습 판독관', s: 0 }, { n: '판독관', s: 3 }, { n: '선임 판독관', s: 6 }, { n: '수석 판독관', s: 10 }, { n: '마스터 판독관', s: 14 }];
+  function totalStars() { var b = load(KEY_BEST, {}); return allProblems().reduce(function (n, p) { return n + (b[p.id] ? starsOf(b[p.id].score) : 0); }, 0); }
+  function rankOf(n) { var r = 0; RANKS.forEach(function (x, i) { if (n >= x.s) r = i; }); return r; }
+  function rankIco(r) { var h = ''; for (var i = 0; i < 5; i++) h += '<i class="' + (i <= r ? 'on' : '') + '"></i>'; return '<span class="chev">' + h + '</span>'; }
+  var BADGES = [
+    { id: 'first', ico: '🛫', n: '첫 비행', d: '임무 1개 완료', t: function (b, ps) { return ps.some(function (p) { return b[p.id]; }); } },
+    { id: 's', ico: '🎯', n: '명사수', d: 'S등급(95점 이상)', t: function (b, ps) { return ps.some(function (p) { return b[p.id] && b[p.id].score >= 95; }); } },
+    { id: 'fast', ico: '⚡', n: '번개 판독', d: '제한시간 절반 안에 80점', t: function (b, ps) { return ps.some(function (p) { return b[p.id] && b[p.id].fast; }); } },
+    { id: 'voice', ico: '📢', n: '하늘의 목소리', d: '스피커 방송 100점', t: function (b, ps) { return ps.some(function (p) { return b[p.id] && b[p.id].speech >= 100; }); } },
+    { id: 'all', ico: '🗺️', n: '전 지역 정찰', d: '기본 임무 모두 ★1 이상', t: function (b) { return official.length > 0 && official.every(function (p) { return b[p.id] && b[p.id].score >= 60; }); } },
+    { id: 'ace', ico: '🏆', n: '에이스', d: '기본 임무 모두 ★3', t: function (b) { return official.length > 0 && official.every(function (p) { return b[p.id] && b[p.id].score >= 95; }); } }
+  ];
+  function badgesGot() { var b = load(KEY_BEST, {}), ps = allProblems(); return BADGES.filter(function (x) { return x.t(b, ps); }).map(function (x) { return x.id; }); }
 
   var app = document.getElementById('app');
   var official = [];
@@ -103,7 +155,7 @@
   /* ---------- 그림 판(훈련 · 만들기 공용) ---------- */
   // stage 안에 그림을 '잘리지 않게' 맞추고, 확대 단추로 키움. 누르면 onTap(x, y) — 그림 비율 좌표.
   function makeStage(stage, src, onTap, onReady, feedHtml) {
-    stage.innerHTML = '<div class="feed">' + (feedHtml || '') + '</div><div class="view"><div class="scroller"><div class="pic"><img alt=""><div class="xh"></div><div class="layer"></div></div></div>' +
+    stage.innerHTML = '<div class="feed">' + (feedHtml || '') + '</div><div class="view"><div class="scroller"><div class="pic"><img alt=""><div class="xh"></div><div class="layer"></div><div class="fx"></div></div></div><div class="scanbar"></div>' +
       '<div class="hudc"></div><div class="zoom"><button data-z="-" aria-label="작게">−</button><span>100%</span><button data-z="+" aria-label="크게">+</button></div></div>';
     var scroller = $('.scroller', stage), pic = $('.pic', stage), img = $('img', pic), label = $('.zoom span', stage);
     var zoom = 1, aspect = 1.6;
@@ -133,7 +185,7 @@
     });
     window.addEventListener('resize', fit);
     return {
-      layer: $('.layer', pic), pic: pic, feed: $('.feed', stage),
+      layer: $('.layer', pic), fx: $('.fx', pic), pic: pic, feed: $('.feed', stage),
       aspect: function () { return aspect; },
       destroy: function () { window.removeEventListener('resize', fit); }
     };
@@ -150,13 +202,12 @@
 
   /* ---------- 첫 화면 ---------- */
   function renderHome() {
-    setView();
     var best = load(KEY_BEST, {});
     function card(p, own) {
       var b = best[p.id];
-      return '<div class="card"><div class="thumb" data-play="' + esc(p.id) + '" style="background-image:url(\'' + esc(p.img) + '\')"><div class="hudc"></div></div>' +
-        '<span class="tag">' + missionNo(p) + '</span>' + (b ? '<span class="bestb">최고 ' + b.score + '</span>' : '') +
-        '<div class="body"><h3>' + esc(p.title) + '</h3>' + chipsOf(p) +
+      return '<div class="card' + (b ? ' done' : '') + '"><div class="thumb" data-play="' + esc(p.id) + '" style="background-image:url(\'' + esc(p.img) + '\')"><div class="hudc"></div><span class="playi">▶</span></div>' +
+        '<span class="tag">' + missionNo(p) + '</span>' + (b ? '<span class="bestb">최고 ' + b.score + '</span>' : '<span class="bestb new">NEW</span>') +
+        '<div class="body"><div class="t"><h3>' + esc(p.title) + '</h3>' + starsHtml(b ? starsOf(b.score) : 0) + '</div>' + chipsOf(p) +
         '<div class="row"><button class="main" data-play="' + esc(p.id) + '">▶ 훈련 시작</button>' +
         (own ? '<button data-edit="' + esc(p.id) + '">고치기</button><button data-export="' + esc(p.id) + '">파일로</button><button class="danger" data-del="' + esc(p.id) + '">지우기</button>' : '') +
         '</div></div></div>';
@@ -164,22 +215,42 @@
     var m = mine(), all = allProblems();
     var tried = all.filter(function (p) { return best[p.id]; });
     var avg = tried.length ? Math.round(tried.reduce(function (s, p) { return s + best[p.id].score; }, 0) / tried.length) : null;
-    var hero = official[0] ? official[0].img : '';
+    var stars = totalStars(), maxStars = all.length * 3, rk = rankOf(stars), nextR = RANKS[rk + 1], got = badgesGot();
+    var nextP = all.filter(function (p) { return !best[p.id] || starsOf(best[p.id].score) < 3; })[0] || all[0];
+    var slides = official.map(function (p, i) { return '<div class="' + (i === 0 ? 'on' : '') + '" style="background-image:url(\'' + esc(p.img) + '\')"></div>'; }).join('');
     app.innerHTML =
       '<div class="home">' +
-      '<div class="hero" style="--hero:url(\'' + esc(hero) + '\')"><div class="eyebrow">DRONE RECON TRAINING · 지휘역량강화센터</div>' +
-      '<h1>찾아라!<br><b>드론 판독 훈련</b></h1>' +
+      '<div class="hero"><div class="slides">' + slides + '</div><div class="scanl"></div>' +
+      '<div class="ht"><div class="eyebrow">DRONE RECON TRAINING · 지휘역량강화센터</div>' +
+      '<h1 class="logo">찾아라!<br><b>드론 판독 훈련</b></h1>' +
       '<p>드론이 보내온 현장 화면에서 지휘관이 먼저 알아야 할 것을 찾아 누르세요. 제출하면 정답 위치와 해설이 바로 나옵니다.</p>' +
-      '<div class="kpis"><div class="kpi"><b>' + all.length + '</b><span>훈련 문제</span></div><div class="kpi"><b>' + tried.length + '</b><span>푼 문제</span></div>' +
-      '<div class="kpi"><b>' + (avg == null ? '—' : avg) + '</b><span>평균 최고점</span></div></div>' + legendHtml() + '</div>' +
-      '<div class="sec"><div class="sec-h"><h2>기본 문제</h2><span class="grow"></span></div><div class="cards">' + official.map(function (p) { return card(p, false); }).join('') + '</div>' +
+      '<div class="cta">' + (nextP ? '<button class="main big" data-play="' + esc(nextP.id) + '">▶ 작전 개시 <small>' + esc(missionNo(nextP)) + '</small></button>' : '') + muteBtn() + '</div>' +
+      legendHtml() + '</div>' +
+      '<div class="pilot"><div class="ph"><span class="eyebrow">PILOT</span>' + rankIco(rk) + '</div>' +
+      '<input class="callsign" data-name maxlength="12" placeholder="콜사인(별명) 입력" value="' + esc(prof.name) + '" aria-label="콜사인">' +
+      '<div class="rank">' + RANKS[rk].n + '</div>' +
+      '<div class="xp"><i style="width:' + (maxStars ? Math.round(stars / maxStars * 100) : 0) + '%"></i></div>' +
+      '<div class="xpt"><span>★ ' + stars + ' / ' + maxStars + '</span><span>' + (nextR ? '다음 등급까지 ★' + (nextR.s - stars) : '최고 등급') + '</span></div>' +
+      '<div class="pk"><div><b>' + tried.length + '</b><span>완료 임무</span></div><div><b>' + (avg == null ? '—' : avg) + '</b><span>평균 최고점</span></div><div><b>' + got.length + '</b><span>훈장</span></div></div>' +
+      '</div></div>' +
+      '<div class="sec"><div class="sec-h"><h2>임무 선택</h2><span class="grow"></span></div><div class="cards">' + official.map(function (p) { return card(p, false); }).join('') + '</div>' +
+      '<div class="sec-h"><h2>훈장</h2><span class="grow"></span><span class="hint">' + got.length + ' / ' + BADGES.length + '</span></div>' +
+      '<div class="badges">' + BADGES.map(function (x) { var on = got.indexOf(x.id) >= 0; return '<div class="badge' + (on ? ' on' : '') + '"><span class="bi">' + (on ? x.ico : '🔒') + '</span><div><b>' + x.n + '</b><span>' + x.d + '</span></div></div>'; }).join('') + '</div>' +
       '<div class="sec-h"><h2>내가 만든 문제</h2><span class="grow"></span><button class="main" data-new>＋ 문제 만들기</button><button data-import>파일 가져오기</button></div>' +
       (m.length ? '<div class="cards">' + m.map(function (p) { return card(p, true); }).join('') + '</div>'
         : '<div class="empty">아직 없습니다. [＋ 문제 만들기]에서 드론 사진을 올리고 정답 위치를 찍으면 됩니다.</div>') +
-      '<p class="foot">· 기본 문제의 그림은 예시 그림입니다(실제 드론 사진 아님).<br>· 내가 만든 문제와 점수는 <b>이 기기의 이 브라우저에만</b> 저장됩니다. 다른 기기에서 쓰려면 [파일로] 내보낸 뒤 그 기기에서 [파일 가져오기] 하세요.<br>· 사진에 사람 얼굴 · 차량 번호판이 보이면 가린 뒤 올려 주세요.</p>' +
+      '<p class="foot">· 문제마다 그림 출처(교안 사진 · 생성 그림)를 표시했습니다. 별 · 등급 · 훈장은 이 기기의 최고 기록으로 계산합니다.<br>· 내가 만든 문제와 점수는 <b>이 기기의 이 브라우저에만</b> 저장됩니다. 다른 기기에서 쓰려면 [파일로] 내보낸 뒤 그 기기에서 [파일 가져오기] 하세요.<br>· 사진에 사람 얼굴 · 차량 번호판이 보이면 가린 뒤 올려 주세요.</p>' +
       '</div></div>';
+    // 배경 장면이 천천히 바뀜
+    var sl = app.querySelectorAll('.hero .slides div'), si = 0;
+    var slideT = sl.length > 1 ? setInterval(function () { sl[si].classList.remove('on'); si = (si + 1) % sl.length; sl[si].classList.add('on'); }, 6000) : null;
+    setView(function () { clearInterval(slideT); });
+    var nm = $('[data-name]');
+    nm.onchange = nm.onblur = function () { prof.name = nm.value.trim(); save(KEY_PROF, prof); };
     app.onclick = function (e) {
-      var b = e.target.closest('[data-play],[data-edit],[data-export],[data-del],[data-new],[data-import]'); if (!b) return;
+      var b = e.target.closest('[data-play],[data-edit],[data-export],[data-del],[data-new],[data-import],[data-mute]'); if (!b) return;
+      if (b.hasAttribute('data-mute')) { toggleMute(); return; }
+      SFX.tool();
       if (b.dataset.play) location.hash = '#/play/' + b.dataset.play;
       else if (b.dataset.edit) location.hash = '#/edit/' + b.dataset.edit;
       else if (b.hasAttribute('data-new')) location.hash = '#/edit/new';
@@ -216,7 +287,7 @@
     var casts = [], hasSpeaker = p.targets.some(function (t) { return t.speaker; }); // casts: 드론 스피커 방송 {x, y, lines, rep}
     app.innerHTML =
       '<div class="bar"><button class="ghost" data-home aria-label="목록">← 목록</button><div class="ttl"><span class="eyebrow">' + missionNo(p) + '</span><h1>' + esc(p.title) + '</h1></div>' +
-      '<div class="timer">' + fmtTime(left) + '</div><div class="tline" style="width:100%"></div></div>' +
+      muteBtn() + '<div class="timer">' + fmtTime(left) + '</div><div class="tline" style="width:100%"></div></div>' +
       '<div class="work"><div class="stage"></div><div class="side"><div class="scroll"></div><div class="act"></div></div></div>';
     var stageEl = $('.stage'), sideScroll = $('.side .scroll'), act = $('.side .act'), timerEl = $('.timer'), tline = $('.tline');
     var st = makeStage(stageEl, p.img, tap, null,
@@ -233,7 +304,28 @@
         (hasSpeaker ? '<div class="hint spkhint">📢 이 현장에서는 <b>드론 스피커</b>를 쓸 수 있습니다. [📢 스피커 방송]을 고르고 방송할 사람 위를 누르면, 보낼 말을 골라 방송합니다.</div>' : '') +
         '<button class="main">▶ 작전 시작</button></div>';
       $('.work').appendChild(c);
-      $('button', c).onclick = function () { c.remove(); start(); };
+      $('button', c).onclick = function () { c.remove(); launch(); };
+    }
+    // 이륙: 3 · 2 · 1 → 카메라가 초점을 잡으며 내려옴 → 시작
+    var later = [];
+    function after(ms, fn) { later.push(setTimeout(fn, ms)); }
+    function launch() {
+      var v = $('.view', stageEl), o = document.createElement('div'); o.className = 'launch';
+      v.appendChild(o); stageEl.classList.add('boot');
+      var seq = ['3', '2', '1', 'TAKE OFF'], step = RM ? 250 : 650;
+      seq.forEach(function (t, i) {
+        after(i * step, function () {
+          o.innerHTML = '<b class="' + (i === 3 ? 'go' : '') + '">' + t + '</b><span>' + (i === 3 ? '드론 이륙 · 영상 수신' : '이륙 준비') + '</span>';
+          if (i === 3) { SFX.go(); buzz(40); stageEl.classList.remove('boot'); } else SFX.count();
+        });
+      });
+      after(seq.length * step + 150, function () { o.remove(); start(); });
+    }
+    var lastSec = 99;
+    function ripple(x, y, color) {
+      if (RM) return;
+      var r = document.createElement('div'); r.className = 'rip'; r.style.cssText = 'left:' + (x * 100) + '%;top:' + (y * 100) + '%;--c:' + color;
+      st.fx.appendChild(r); setTimeout(function () { r.remove(); }, 650);
     }
     function start() {
       started = true; t0 = Date.now();
@@ -244,6 +336,9 @@
         tline.style.width = Math.max(0, left / p.time * 100) + '%';
         var el = (Date.now() - t0) / 1000;
         recEl.textContent = fmtTime(el); batEl.textContent = Math.max(5, Math.round(98 - 24 * el / p.time));
+        var sec = Math.ceil(left);
+        if (left > 0 && sec <= 10 && sec !== lastSec) { lastSec = sec; SFX.tick(); }
+        stageEl.classList.toggle('warn', left > 0 && left <= 10);
         if (left <= 0) { toast('시간이 끝났습니다.'); submit(); }
       }, 250);
     }
@@ -254,21 +349,22 @@
         for (var j = casts.length - 1; j >= 0; j--) {
           if (dist(x, y, casts[j].x, casts[j].y, st.aspect()) < hitR * 1.4) { composer(j); return; }
         }
-        casts.push({ x: x, y: y, lines: [], rep: true }); drawMarks(); side(); composer(casts.length - 1); return;
+        casts.push({ x: x, y: y, lines: [], rep: true }); SFX.tap(); buzz(12); ripple(x, y, '#ff8a1f'); drawMarks(); side(); composer(casts.length - 1); return;
       }
       for (var i = marks.length - 1; i >= 0; i--) {
-        if (dist(x, y, marks[i].x, marks[i].y, st.aspect()) < hitR) { marks.splice(i, 1); drawMarks(); side(); return; }
+        if (dist(x, y, marks[i].x, marks[i].y, st.aspect()) < hitR) { marks.splice(i, 1); SFX.erase(); drawMarks(); side(); return; }
       }
-      marks.push({ x: x, y: y, type: cur }); drawMarks(); side();
+      marks.push({ x: x, y: y, type: cur }); SFX.tap(); buzz(12); ripple(x, y, TYPES[cur].color); drawMarks(); side();
     }
     function drawMarks(res) {
       var h = '';
+      var rv = res && res.reveal, D0 = 0.8, DS = RM ? 0.05 : 0.32;
       if (res) res.targets.forEach(function (t, i) {
-        h += '<div class="tg' + (t.st === 'no' ? ' miss' : '') + '" data-i="' + i + '" style="' + tgStyle(t.t) + '"><i>' + (i + 1) + '</i></div>';
+        h += '<div class="tg' + (t.st === 'no' ? ' miss' : '') + (rv ? ' rv' : '') + '" data-i="' + i + '" style="' + tgStyle(t.t) + (rv ? ';animation-delay:' + (D0 + i * DS) + 's' : '') + '"><i>' + (i + 1) + '</i></div>';
       });
       marks.forEach(function (m, i) {
         var c = res ? ' res-' + res.marks[i] : '';
-        h += '<div class="mk' + c + '" style="left:' + (m.x * 100) + '%;top:' + (m.y * 100) + '%;--c:' + TYPES[m.type].color + '"></div>';
+        h += '<div class="mk' + c + '" style="left:' + (m.x * 100) + '%;top:' + (m.y * 100) + '%;--c:' + TYPES[m.type].color + (rv ? ';--d:' + (D0 + res.targets.length * DS) + 's' : '') + '"></div>';
       });
       casts.forEach(function (c, i) {
         var rc = res && res.casts ? ' spk-' + res.casts[i] : '';
@@ -297,6 +393,7 @@
       box.onclick = function (e) {
         e.stopPropagation();
         var b = e.target.closest('[data-line],[data-close],[data-air],[data-castdel]'); if (!b) return;
+        SFX.tool();
         if (b.dataset.line) {
           var k = c.lines.indexOf(b.dataset.line);
           if (k >= 0) c.lines.splice(k, 1); else c.lines.push(b.dataset.line);
@@ -306,7 +403,7 @@
         else if (b.hasAttribute('data-air')) {
           var el = st.layer.querySelector('.spk[data-cast="' + i + '"]');
           c.aired = true; box.remove(); side();
-          if (el) el.classList.add('air');
+          if (el) el.classList.add('air'); SFX.go(); buzz(30);
           speak(c.lines.map(function (id) { return lineOf(p, id).text; }).join(' '), c.rep ? 2 : 1, function () {
             var e2 = st.layer.querySelector('.spk[data-cast="' + i + '"]'); if (e2) e2.classList.remove('air');
           });
@@ -337,6 +434,7 @@
       stopSpeak();
       document.querySelectorAll('.work .cover').forEach(function (c) { c.remove(); });
       var res = grade(p, marks, st.aspect());
+      var starsBefore = totalStars(), rankBefore = rankOf(starsBefore), badgesBefore = badgesGot();
       // 방송 채점: 스피커 대상 정답마다 그 근처(반지름의 1.5배 안)에서 한 방송 중 가장 가까운 것을 봄
       res.casts = casts.map(function () { return 'no'; });
       res.speech = p.targets.filter(function (t) { return t.speaker; }).map(function (t) {
@@ -346,16 +444,41 @@
         res.casts[bi] = 'ok';
         return { t: t, c: casts[bi], g: gradeSpeech(p, casts[bi].lines) };
       });
-      drawMarks(res); lastRes = res;
+      res.reveal = true; drawMarks(res); res.reveal = false; lastRes = res;
       var best = load(KEY_BEST, {});
       var prev = best[p.id];
-      if (!prev || res.score > prev.score) { best[p.id] = { score: res.score, found: res.found }; save(KEY_BEST, best); }
+      var spBest = res.speech.reduce(function (m, s) { return Math.max(m, s.g ? s.g.score : 0); }, 0);
+      var nb = { score: Math.max(res.score, prev ? prev.score : 0), found: prev && prev.score > res.score ? prev.found : res.found,
+        speech: Math.max(spBest, prev && prev.speech || 0), fast: !!(prev && prev.fast) || (res.score >= 80 && used <= p.time / 2) };
+      best[p.id] = nb; save(KEY_BEST, best);
+      var newStars = starsOf(res.score), rankAfter = rankOf(totalStars());
+      var newBadges = badgesGot().filter(function (x) { return badgesBefore.indexOf(x) < 0; });
+      // 정답 하나씩 공개(소리) → 점수 올라감 → 별 → 등급 · 훈장
+      var D0 = 0.8, DS = RM ? 0.05 : 0.32, tEnd = (D0 + res.targets.length * DS) * 1000;
+      stageEl.classList.add('scanning'); SFX.scan();
+      after(D0 * 1000, function () { stageEl.classList.remove('scanning'); });
+      res.targets.forEach(function (r, i) { after((D0 + i * DS) * 1000 + 60, function () { SFX[r.st === 'ok' ? 'ok' : r.st === 'half' ? 'half' : 'miss'](); }); });
+      after(tEnd, function () {
+        var ring = $('.ring', sideScroll), num = ring && $('b', ring), t1 = performance.now(), dur = RM ? 50 : 900;
+        if (!ring) return;
+        (function upd(now) {
+          var k = Math.min(1, (now - t1) / dur), v = Math.round(res.score * (1 - Math.pow(1 - k, 3)));
+          num.textContent = v; ring.style.setProperty('--p', v);
+          if (k < 1) requestAnimationFrame(upd);
+          else {
+            $('.score', sideScroll).classList.add('fin');
+            for (var j = 0; j < newStars; j++) (function (j) { after(j * 260, function () { SFX.star(j); buzz(20); }); })(j);
+            after(newStars * 260 + 400, function () { celebrate(rankAfter > rankBefore ? rankAfter : -1, newBadges); });
+          }
+        })(t1);
+      });
       var stName = { ok: '찾음', half: '위치만 맞음', no: '놓침' };
       var g = res.score >= 95 ? 'S' : res.score >= 80 ? 'A' : res.score >= 60 ? 'B' : res.score >= 40 ? 'C' : 'D';
       var rc = res.score >= 80 ? 'var(--ok)' : res.score >= 50 ? 'var(--half)' : 'var(--bad)';
       sideScroll.innerHTML =
-        '<div class="score"><div class="ring" style="--p:' + res.score + ';--rc:' + rc + '"><span><b>' + res.score + '</b>점</span></div>' +
-        '<div><div class="grade">판독 등급<b>' + g + '</b></div>' + (prev && res.score > prev.score ? '<div class="newbest">최고 점수 갱신!</div>' : '') + '</div></div>' +
+        '<div class="mc"><span class="eyebrow">MISSION ' + (res.score >= 60 ? 'COMPLETE' : 'FAILED') + '</span>' + (prof.name ? '<span>' + esc(prof.name) + ' 판독관</span>' : '') + '</div>' +
+        '<div class="score"><div class="ring" style="--p:0;--rc:' + rc + '"><span><b>0</b>점</span></div>' +
+        '<div><div class="grade">판독 등급<b class="g' + g + '">' + g + '</b></div>' + starsHtml(newStars, 'big') + (prev && res.score > prev.score ? '<div class="newbest">최고 점수 갱신!</div>' : '') + '</div></div>' +
         '<div class="stats"><div><b>' + res.found + '/' + p.targets.length + '</b><span>찾음</span></div><div><b>' + res.wrong + '</b><span>오표시</span></div><div><b>' + fmtTime(used) + '</b><span>걸린 시간</span></div></div>' +
         '<div class="lbl">정답 해설</div>' +
         '<div class="items">' + res.targets.map(function (r, i) {
@@ -367,6 +490,17 @@
         '<div class="hint">목록을 누르면 사진에서 그 위치가 깜빡입니다. ✓ 맞음 · △ 위치는 맞고 종류가 다름 · ✕ 정답 아님</div>';
       var list = allProblems(), idx = list.findIndex(function (x) { return x.id === p.id; }), next = list[idx + 1];
       act.innerHTML = '<button data-retry>다시 풀기</button>' + (next ? '<button class="main" data-next="' + esc(next.id) + '">다음 문제</button>' : '<button class="main" data-home>목록으로</button>');
+    }
+    // 등급 상승 · 새 훈장 알림
+    function celebrate(rank, badges) {
+      if (rank < 0 && !badges.length) return;
+      var o = document.createElement('div'); o.className = 'cover celeb';
+      o.innerHTML = '<div class="cbox">' + (rank >= 0 ? '<div class="eyebrow">RANK UP</div>' + rankIco(rank) + '<h2>' + RANKS[rank].n + '</h2><p>등급이 올랐습니다!</p>' : '<div class="eyebrow">NEW MEDAL</div>') +
+        (badges.length ? '<div class="badges">' + badges.map(function (id) { var x = BADGES.filter(function (b) { return b.id === id; })[0];
+          return '<div class="badge on"><span class="bi">' + x.ico + '</span><div><b>' + x.n + '</b><span>' + x.d + '</span></div></div>'; }).join('') + '</div>' : '') +
+        '<button class="main">확인</button></div>';
+      $('.work').appendChild(o); SFX.fanfare(); buzz([30, 60, 30]);
+      o.onclick = function (e) { if (e.target.closest('button') || e.target === o) o.remove(); };
     }
     function speechHtml(res) {
       if (!res.speech.length) return '';
@@ -387,8 +521,9 @@
     }
     var lastRes = null;
     app.onclick = function (e) {
-      var b = e.target.closest('[data-type],[data-submit],[data-retry],[data-next],[data-home],[data-replay],.item,.spk'); if (!b) return;
-      if (b.dataset.type) { cur = b.dataset.type; side(); }
+      var b = e.target.closest('[data-type],[data-submit],[data-retry],[data-next],[data-home],[data-replay],[data-mute],.item,.spk'); if (!b) return;
+      if (b.hasAttribute('data-mute')) { toggleMute(); return; }
+      if (b.dataset.type) { cur = b.dataset.type; SFX.tool(); side(); }
       else if (b.dataset.replay) { var sp = lastRes && lastRes.speech[+b.dataset.replay]; if (sp && sp.c) speak(sp.c.lines.map(function (id) { return lineOf(p, id).text; }).join(' '), 1); }
       else if (b.classList.contains('spk')) { if (!done) composer(+b.dataset.cast); }
       else if (b.hasAttribute('data-submit')) {
@@ -406,11 +541,11 @@
     function onKey(e) {
       if (!started || done || document.querySelector('.work .cover') || /input|textarea|select/i.test(e.target.tagName)) return;
       var keys = TYPE_KEYS.concat(hasSpeaker ? ['speaker'] : []), n = +e.key;
-      if (n >= 1 && n <= keys.length) { cur = keys[n - 1]; side(); }
+      if (n >= 1 && n <= keys.length) { cur = keys[n - 1]; SFX.tool(); side(); }
     }
     document.addEventListener('keydown', onKey);
     side(); cover();
-    setView(function () { clearInterval(timerId); stopSpeak(); st.destroy(); document.removeEventListener('keydown', onKey); });
+    setView(function () { clearInterval(timerId); later.forEach(clearTimeout); stopSpeak(); st.destroy(); document.removeEventListener('keydown', onKey); });
   }
 
   // 채점: 정답마다 반지름 안의 표시 하나를 짝지음(같은 종류 우선, 가까운 것 우선).
