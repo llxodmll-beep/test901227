@@ -10,115 +10,143 @@ using System.Windows.Forms;
 
 namespace QuickFind
 {
+    /// <summary>직접 그리는 판(깜박임 없음)</summary>
+    class Canvas : Panel
+    {
+        public Canvas() { DoubleBuffered = true; ResizeRedraw = true; }
+    }
+
     class SearchForm : Form
     {
         const int MAX = 3000;
         readonly App app;
-        readonly TextBox box = new TextBox();
-        readonly ListView list = new ListView();
-        readonly Label status = new Label();
-        readonly FlowLayoutPanel cats = new FlowLayoutPanel();
-        readonly List<CheckBox> catButtons = new List<CheckBox>();
+        readonly SearchBox search;
+        readonly TextBox box;
+        readonly DarkList list = new DarkList();
+        readonly Canvas header = new Canvas();
+        readonly Canvas status = new Canvas();
+        readonly Label empty = new Label();
+        readonly List<Chip> catButtons = new List<Chip>();
         readonly Timer debounce = new Timer();
-        readonly ImageList icons = new ImageList();
-        readonly Dictionary<string, int> iconOf = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        readonly Dictionary<string, Bitmap> iconOf = new Dictionary<string, Bitmap>(StringComparer.OrdinalIgnoreCase);
         readonly ContextMenuStrip itemMenu = new ContextMenuStrip();
+        readonly Font fName, fSmall, fBrand, fBrandSub, fHead;
         int cat;
         int[] results = new int[0];
         FileIndex resIndex;
         int total, seq, shownVersion = -1;
         string shownQuery;
+        string[] hiTerms = new string[0];
+        string note;                       // 상태 줄에 잠깐 띄울 말
+        DateTime noteUntil;
         bool reallyClose;
         float k = 1f;
 
         public SearchForm(App app)
         {
             this.app = app;
-            Text = App.Title;
+            Text = "TAE FIND · " + App.Title;
             Font = new Font("Malgun Gothic", 10f);
-            BackColor = Color.White;
+            fName = new Font("Malgun Gothic", 10.5f);
+            fSmall = new Font("Malgun Gothic", 9f);
+            fHead = new Font("Malgun Gothic", 9f, FontStyle.Bold);
+            fBrand = new Font("Segoe UI Semibold", 14f);
+            fBrandSub = new Font("Malgun Gothic", 9f);
+            BackColor = Theme.Bg;
+            ForeColor = Theme.Text;
             StartPosition = FormStartPosition.Manual;
             KeyPreview = true;
             ShowInTaskbar = true;
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
-            using (var g = CreateGraphics()) k = g.DpiX / 96f;
-            Size = new Size(S(app.Cfg.GetInt("w", 840)), S(app.Cfg.GetInt("h", 520)));
-            MinimumSize = new Size(S(460), S(300));
+            using (var g = Graphics.FromHwnd(IntPtr.Zero)) k = g.DpiX / 96f;   // 창을 만들기 전에 화면 배율만 읽음
+            Size = new Size(S(app.Cfg.GetInt("w2", 900)), S(app.Cfg.GetInt("h2", 580)));
+            MinimumSize = new Size(S(600), S(380));
 
-            // 위: 찾는 칸
-            var top = new Panel { Dock = DockStyle.Top, Height = S(52), Padding = new Padding(S(12), S(10), S(12), S(4)), BackColor = Color.White };
+            // 머리: 상징 + TAE FIND + 상태
+            header.Dock = DockStyle.Top;
+            header.Height = S(58);
+            header.BackColor = Theme.Bg;
+            header.Paint += PaintHeader;
+
+            // 찾는 칸
+            search = new SearchBox(k);
+            box = search.Box;
             box.Font = new Font("Malgun Gothic", 13f);
-            box.Dock = DockStyle.Fill;
-            box.BorderStyle = BorderStyle.FixedSingle;
-            top.Controls.Add(box);
+            var searchWrap = new Panel { Dock = DockStyle.Top, Height = S(58), Padding = new Padding(S(18), S(4), S(18), S(8)), BackColor = Theme.Bg };
+            search.Dock = DockStyle.Fill;
+            searchWrap.Controls.Add(search);
 
-            // 종류 단추
-            cats.Dock = DockStyle.Top;
-            cats.Height = S(38);
-            cats.Padding = new Padding(S(10), S(2), S(10), S(2));
-            cats.WrapContents = false;
-            cats.AutoScroll = false;
+            // 종류 칩
+            var cats = new FlowLayoutPanel { Dock = DockStyle.Top, Height = S(42), Padding = new Padding(S(16), S(2), S(16), S(6)), WrapContents = false, BackColor = Theme.Bg };
             for (int i = 0; i < Finder.CatNames.Length; i++)
             {
-                var b = new CheckBox
-                {
-                    Appearance = Appearance.Button, Text = Finder.CatNames[i], AutoSize = true, Tag = i,
-                    FlatStyle = FlatStyle.Flat, Margin = new Padding(S(2), S(2), S(2), S(2)), Cursor = Cursors.Hand,
-                    TextAlign = ContentAlignment.MiddleCenter, MinimumSize = new Size(S(44), S(28))
-                };
-                b.FlatAppearance.BorderColor = Color.FromArgb(200, 206, 214);
-                b.FlatAppearance.CheckedBackColor = FloatButton.Navy;
-                b.Click += (s, e) => SetCat((int)((CheckBox)s).Tag);
-                catButtons.Add(b);
-                cats.Controls.Add(b);
+                var c = new Chip(Finder.CatNames[i]) { Font = new Font("Malgun Gothic", 9.5f), Tag = i, Margin = new Padding(S(2), 0, S(4), 0) };
+                c.Size = c.Measure();
+                c.Click += (s2, e2) => SetCat((int)((Chip)s2).Tag);
+                catButtons.Add(c);
+                cats.Controls.Add(c);
             }
 
-            // 결과 목록
+            // 결과 목록 (직접 그림)
             list.Dock = DockStyle.Fill;
             list.View = View.Details;
             list.FullRowSelect = true;
             list.HideSelection = false;
             list.VirtualMode = true;
             list.BorderStyle = BorderStyle.None;
+            list.BackColor = Theme.Bg;
+            list.ForeColor = Theme.Text;
+            list.Font = fName;
             list.HeaderStyle = ColumnHeaderStyle.Nonclickable;
-            list.Columns.Add("이름", S(app.Cfg.GetInt("c0", 270)));
+            list.Columns.Add("이름", S(app.Cfg.GetInt("c0", 300)));
             list.Columns.Add("위치", S(app.Cfg.GetInt("c1", 300)));
-            list.Columns.Add("크기", S(80), HorizontalAlignment.Right);
+            list.Columns.Add("크기", S(86), HorizontalAlignment.Right);
             list.Columns.Add("수정한 날", S(150));
-            icons.ColorDepth = ColorDepth.Depth32Bit;
-            icons.ImageSize = new Size(S(16), S(16));
-            list.SmallImageList = icons;
+            list.SmallImageList = new ImageList { ImageSize = new Size(1, S(34)) };   // 줄 높이
             list.RetrieveVirtualItem += OnItem;
-            list.DoubleClick += (s, e) => OpenSelected(false);
+            list.DrawColumnHeader += OnDrawHeader;
+            list.DrawItem += (s2, e2) => { };
+            list.DrawSubItem += OnDrawSub;
+            list.DoubleClick += (s2, e2) => OpenSelected(false);
             list.KeyDown += OnListKey;
             list.ItemDrag += OnDrag;
-            list.MouseUp += (s, e) => { if (e.Button == MouseButtons.Right && list.SelectedIndices.Count > 0) itemMenu.Show(list, e.Location); };
+            list.Resize += (s2, e2) => { FitColumns(); PlaceEmpty(); };
+            list.ColumnWidthChanged += (s2, e2) => { if (!fitting) FitColumns(); };
+            list.MouseUp += (s2, e2) => { if (e2.Button == MouseButtons.Right && list.SelectedIndices.Count > 0) itemMenu.Show(list, e2.Location); };
+
+            empty.AutoSize = false;
+            empty.TextAlign = ContentAlignment.MiddleCenter;
+            empty.ForeColor = Theme.Dim;
+            empty.BackColor = Theme.Bg;
+            empty.Font = new Font("Malgun Gothic", 11f);
+            empty.Visible = false;
+            list.Controls.Add(empty);
 
             itemMenu.Font = Font;
-            itemMenu.Items.Add("열기   (Enter)", null, (s, e) => OpenSelected(false));
-            itemMenu.Items.Add("들어 있는 폴더 열기   (Ctrl + Enter)", null, (s, e) => OpenSelected(true));
+            itemMenu.Items.Add("열기   (Enter)", null, (s2, e2) => OpenSelected(false));
+            itemMenu.Items.Add("들어 있는 폴더 열기   (Ctrl + Enter)", null, (s2, e2) => OpenSelected(true));
             itemMenu.Items.Add(new ToolStripSeparator());
-            itemMenu.Items.Add("파일 복사 — 카톡 · 메일에 붙여넣기   (Ctrl + C)", null, (s, e) => CopyFiles());
-            itemMenu.Items.Add("경로 복사", null, (s, e) => CopyPath());
+            itemMenu.Items.Add("파일 복사 — 카톡 · 메일에 붙여넣기   (Ctrl + C)", null, (s2, e2) => CopyFiles());
+            itemMenu.Items.Add("경로 복사", null, (s2, e2) => CopyPath());
+            Theme.DarkMenu(itemMenu);
 
-            // 아래: 상태 줄
+            // 아래 띠
             status.Dock = DockStyle.Bottom;
-            status.Height = S(28);
-            status.Padding = new Padding(S(12), 0, S(12), 0);
-            status.TextAlign = ContentAlignment.MiddleLeft;
-            status.ForeColor = Color.FromArgb(80, 88, 100);
-            status.BackColor = Color.FromArgb(244, 246, 249);
+            status.Height = S(34);
+            status.BackColor = Theme.Bg2;
+            status.Paint += PaintStatus;
 
-            var line = new Panel { Dock = DockStyle.Top, Height = 1, BackColor = Color.FromArgb(225, 229, 235) };
+            var line = new Panel { Dock = DockStyle.Top, Height = 1, BackColor = Theme.Line };
             Controls.Add(list);
             Controls.Add(line);
             Controls.Add(cats);
-            Controls.Add(top);
+            Controls.Add(searchWrap);
+            Controls.Add(header);
             Controls.Add(status);
 
             debounce.Interval = 120;
-            debounce.Tick += (s, e) => { debounce.Stop(); RunSearch(); };
-            box.TextChanged += (s, e) => { debounce.Stop(); debounce.Start(); };
+            debounce.Tick += (s2, e2) => { debounce.Stop(); RunSearch(); };
+            box.TextChanged += (s2, e2) => { debounce.Stop(); debounce.Start(); };
             box.KeyDown += OnBoxKey;
             app.Changed += OnIndexChanged;
             SetCat(0, false);
@@ -129,7 +157,152 @@ namespace QuickFind
         protected override void OnHandleCreated(EventArgs e)
         {
             base.OnHandleCreated(e);
-            Native.SendMessage(box.Handle, 0x1501 /*EM_SETCUEBANNER*/, (IntPtr)1, "파일 이름 입력 · 초성도 됩니다 (예: ㄷㄹ 계획)");
+            Theme.DarkFrame(Handle);
+            if (box == null) return;
+            Native.SendMessage(box.Handle, 0x1501 /*EM_SETCUEBANNER*/, (IntPtr)1, "파일 이름을 입력하세요 · 초성도 됩니다 (ㄷㄹ 계획)");
+            search.Hint = FloatButton.HotkeyText;
+            search.Invalidate();
+        }
+
+        // ── 머리 · 아래 띠 그리기 ─────────────────────────
+        void PaintHeader(object sender, PaintEventArgs e)
+        {
+            var g = e.Graphics;
+            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+            int m = S(38);
+            var mr = new RectangleF(S(16), (header.Height - m) / 2f + S(2), m, m);
+            Theme.DrawLogo(g, mr);
+            int x = (int)mr.Right + S(10);
+            var bs = TextRenderer.MeasureText(g, "TAE FIND", fBrand, Size.Empty, TextFormatFlags.NoPadding);
+            int by = (header.Height - bs.Height) / 2 + S(2);
+            TextRenderer.DrawText(g, "TAE", fBrand, new Point(x, by), Theme.Text, TextFormatFlags.NoPadding);
+            int tw = TextRenderer.MeasureText(g, "TAE", fBrand, Size.Empty, TextFormatFlags.NoPadding).Width;
+            TextRenderer.DrawText(g, "FIND", fBrand, new Point(x + tw + S(4), by), Theme.Cyan, TextFormatFlags.NoPadding);
+            int fx = x + bs.Width + S(14);
+            using (var p = new Pen(Theme.Line)) g.DrawLine(p, fx - S(6), header.Height / 2 - S(7), fx - S(6), header.Height / 2 + S(9));
+            TextRenderer.DrawText(g, "빠른 파일 찾기", fBrandSub, new Point(fx + S(2), header.Height / 2 - fBrandSub.Height / 2 + S(2)), Theme.Muted, TextFormatFlags.NoPadding);
+
+            // 오른쪽: 목록 상태
+            var xi = app.Index;
+            string st = app.Scanning ? "목록 만드는 중 · " + app.ScanCount.ToString("N0") : "파일 " + xi.FileCount.ToString("N0") + "개 준비됨";
+            var ss = TextRenderer.MeasureText(g, st, fSmall, Size.Empty, TextFormatFlags.NoPadding);
+            int rx = header.Width - S(20) - ss.Width;
+            int ry = header.Height / 2 - ss.Height / 2 + S(2);
+            TextRenderer.DrawText(g, st, fSmall, new Point(rx, ry), Theme.Muted, TextFormatFlags.NoPadding);
+            float d = S(8);
+            using (var b = new SolidBrush(app.Scanning ? Theme.Orange : Theme.Cyan))
+                g.FillEllipse(b, rx - d - S(8), header.Height / 2f - d / 2 + S(2), d, d);
+        }
+
+        void PaintStatus(object sender, PaintEventArgs e)
+        {
+            var g = e.Graphics;
+            string left;
+            if (note != null && DateTime.Now < noteUntil) left = note;
+            else if (string.IsNullOrWhiteSpace(box.Text))
+                left = "최근 수정한 " + (cat == Finder.CAT_DIR ? "폴더" : "파일") + " " + Math.Min(total, MAX).ToString("N0") + "개";
+            else
+                left = "찾은 것 " + total.ToString("N0") + "개" + (total > MAX ? "  ·  위에서 " + MAX.ToString("N0") + "개만 보임 — 낱말을 더 넣어 보세요" : "");
+            var lr = new Rectangle(S(20), 0, status.Width - S(40), status.Height);
+            TextRenderer.DrawText(g, left, fSmall, lr, Theme.Muted, TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis);
+            string right = "Enter 열기   ·   Ctrl+Enter 폴더   ·   끌어서 카톡으로";
+            int lw = TextRenderer.MeasureText(g, left, fSmall).Width, rw = TextRenderer.MeasureText(g, right, fSmall).Width;
+            if (lw + rw + S(80) < status.Width)
+                TextRenderer.DrawText(g, right, fSmall, lr, Theme.Dim, TextFormatFlags.VerticalCenter | TextFormatFlags.Right);
+        }
+
+        void Note(string s) { note = s; noteUntil = DateTime.Now.AddSeconds(4); status.Invalidate(); }
+
+        // ── 목록 그리기 ──────────────────────────────────
+        bool fitting;
+        void FitColumns()
+        {
+            if (list.Columns.Count < 4) return;
+            fitting = true;
+            int others = list.Columns[0].Width + list.Columns[1].Width + list.Columns[2].Width;
+            int w = list.ClientSize.Width - others;
+            list.Columns[3].Width = Math.Max(S(150), w);
+            fitting = false;
+        }
+
+        void PlaceEmpty()
+        {
+            int top = S(36);
+            empty.Bounds = new Rectangle(0, top, list.ClientSize.Width, Math.Max(S(80), list.ClientSize.Height - top));
+        }
+
+        void OnDrawHeader(object sender, DrawListViewColumnHeaderEventArgs e)
+        {
+            var g = e.Graphics;
+            using (var b = new SolidBrush(Theme.Bg)) g.FillRectangle(b, e.Bounds);
+            using (var p = new Pen(Theme.Line)) g.DrawLine(p, e.Bounds.Left, e.Bounds.Bottom - 1, e.Bounds.Right, e.Bounds.Bottom - 1);
+            var r = new Rectangle(e.Bounds.X + S(e.ColumnIndex == 0 ? 20 : 10), e.Bounds.Y, e.Bounds.Width - S(e.ColumnIndex == 0 ? 30 : 20), e.Bounds.Height);
+            var f = TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | (e.ColumnIndex == 2 ? TextFormatFlags.Right : TextFormatFlags.Left);
+            TextRenderer.DrawText(g, e.Header.Text, fHead, r, Theme.Dim, f);
+        }
+
+        void OnDrawSub(object sender, DrawListViewSubItemEventArgs e)
+        {
+            var g = e.Graphics;
+            bool sel = e.Item.Selected;
+            var b = e.Bounds;
+            if (e.ColumnIndex == 0) b = new Rectangle(b.X, b.Y, list.Columns[0].Width, b.Height);
+            using (var br = new SolidBrush(sel ? Theme.Sel : Theme.Bg)) g.FillRectangle(br, b);
+            using (var p = new Pen(Color.FromArgb(18, 255, 255, 255))) g.DrawLine(p, b.Left, b.Bottom - 1, b.Right, b.Bottom - 1);
+            string text = e.SubItem.Text;
+            if (e.ColumnIndex == 0)
+            {
+                if (sel) using (var cb = new SolidBrush(Theme.Cyan)) g.FillRectangle(cb, b.X, b.Y + S(6), S(3), b.Height - S(12));
+                int ix = b.X + S(18), isz = S(18);
+                var ic = e.Item.Tag as Bitmap;
+                if (ic != null) g.DrawImage(ic, ix, b.Y + (b.Height - isz) / 2, isz, isz);
+                var tr = new Rectangle(ix + isz + S(10), b.Y, b.Right - (ix + isz + S(10)) - S(8), b.Height);
+                DrawHighlighted(g, text, tr, sel);
+            }
+            else
+            {
+                var tr = new Rectangle(b.X + S(10), b.Y, b.Width - S(20), b.Height);
+                var col = e.ColumnIndex == 1 ? Theme.Dim : Theme.Muted;
+                if (sel) col = e.ColumnIndex == 1 ? Theme.Muted : Theme.Text;
+                var f = TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix |
+                        (e.ColumnIndex == 1 ? TextFormatFlags.PathEllipsis : TextFormatFlags.EndEllipsis) |
+                        (e.ColumnIndex == 2 ? TextFormatFlags.Right : TextFormatFlags.Left);
+                TextRenderer.DrawText(g, text, e.ColumnIndex == 1 ? fSmall : fSmall, tr, col, f);
+            }
+        }
+
+        /// <summary>이름을 쓰되 찾은 낱말은 주황으로</summary>
+        void DrawHighlighted(Graphics g, string text, Rectangle r, bool sel)
+        {
+            const TextFormatFlags F = TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine;
+            var mark = new bool[text.Length];
+            bool any = false;
+            foreach (var t in hiTerms)
+            {
+                bool jamo = false; foreach (char c in t) if (c >= 'ㄱ' && c <= 'ㅎ') jamo = true;
+                int at = Finder.IndexOfTerm(text, t, jamo);
+                if (at >= 0) { any = true; for (int i = at; i < at + t.Length && i < mark.Length; i++) mark[i] = true; }
+            }
+            int full = TextRenderer.MeasureText(g, text, fName, Size.Empty, F).Width;
+            int y = r.Y + (r.Height - fName.Height) / 2;
+            if (!any || full > r.Width)
+            {
+                TextRenderer.DrawText(g, text, fName, r, Theme.Text, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | F);
+                return;
+            }
+            int x = r.X, i0 = 0;
+            while (i0 < text.Length)
+            {
+                int i1 = i0; bool m = mark[i0];
+                while (i1 < text.Length && mark[i1] == m) i1++;
+                string part = text.Substring(i0, i1 - i0);
+                int w = TextRenderer.MeasureText(g, part, fName, Size.Empty, F).Width;
+                if (m)
+                    using (var hb = new SolidBrush(Color.FromArgb(sel ? 70 : 45, Theme.Orange)))
+                        g.FillRectangle(hb, x - 1, y, w + 2, fName.Height);
+                TextRenderer.DrawText(g, part, fName, new Point(x, y), m ? Theme.Orange : Theme.Text, F);
+                x += w; i0 = i1;
+            }
         }
 
         public void ShowNear(Rectangle btn)
@@ -157,7 +330,7 @@ namespace QuickFind
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
             if (!reallyClose && e.CloseReason == CloseReason.UserClosing) { e.Cancel = true; Hide(); }
-            app.Cfg.Set("w", (int)(Width / k)); app.Cfg.Set("h", (int)(Height / k));
+            app.Cfg.Set("w2", (int)(Width / k)); app.Cfg.Set("h2", (int)(Height / k));
             app.Cfg.Set("c0", (int)(list.Columns[0].Width / k)); app.Cfg.Set("c1", (int)(list.Columns[1].Width / k));
             base.OnFormClosing(e);
         }
@@ -174,12 +347,7 @@ namespace QuickFind
         void SetCat(int c, bool run = true)
         {
             cat = c;
-            for (int i = 0; i < catButtons.Count; i++)
-            {
-                catButtons[i].Checked = i == c;
-                catButtons[i].ForeColor = i == c ? Color.White : Color.FromArgb(40, 48, 60);
-                catButtons[i].BackColor = i == c ? FloatButton.Navy : Color.White;
-            }
+            for (int i = 0; i < catButtons.Count; i++) { catButtons[i].On = i == c; catButtons[i].Invalidate(); }
             if (run) { RunSearch(); box.Focus(); }
         }
 
@@ -199,6 +367,7 @@ namespace QuickFind
                 if (my != seq || task.IsFaulted) return;
                 results = (int[])task.Result[0]; total = (int)task.Result[1]; resIndex = x;
                 shownVersion = ver; shownQuery = q;
+                hiTerms = q.Split(new[] { ' ', '\t', '　' }, StringSplitOptions.RemoveEmptyEntries);
                 list.VirtualListSize = results.Length;
                 list.SelectedIndices.Clear();
                 if (results.Length > 0) { list.SelectedIndices.Add(0); list.EnsureVisible(0); }
@@ -216,17 +385,18 @@ namespace QuickFind
 
         void UpdateStatus()
         {
+            header.Invalidate();
+            status.Invalidate();
             var x = app.Index;
-            string s;
-            if (string.IsNullOrWhiteSpace(box.Text))
-                s = "최근 수정한 " + (cat == Finder.CAT_DIR ? "폴더" : "파일") + " " + Math.Min(total, MAX).ToString("N0") + "개";
-            else
-                s = "찾은 것 " + total.ToString("N0") + "개" + (total > MAX ? " (위에서 " + MAX.ToString("N0") + "개만 보임 — 낱말을 더 넣어 보세요)" : "");
-            if (app.Scanning)
-                s += "   ·   " + (x.Count == 0 || x.Version < 50 ? "처음 한 번 " : "") + "파일 목록을 만드는 중… " + app.ScanCount.ToString("N0") + "개";
-            else
-                s += "   ·   전체 파일 " + x.FileCount.ToString("N0") + "개";
-            status.Text = s;
+            if (results.Length == 0)
+            {
+                if (app.Scanning && x.FileCount < 1000) empty.Text = "처음 한 번 컴퓨터 안의 파일 목록을 만드는 중입니다\n잠시만 기다려 주세요";
+                else if (!string.IsNullOrWhiteSpace(box.Text)) empty.Text = "「" + box.Text.Trim() + "」 이(가) 들어간 이름이 없습니다\n낱말을 줄이거나 초성으로 찾아 보세요";
+                else empty.Text = "찾을 파일 이름을 입력하세요";
+                PlaceEmpty();
+                empty.Visible = true;
+            }
+            else empty.Visible = false;
         }
 
         // ── 목록 칸 ──────────────────────────────────────
@@ -248,7 +418,7 @@ namespace QuickFind
             date = "";
             try { if (t > 0) date = DateTime.FromFileTimeUtc(t).ToLocalTime().ToString("yyyy-MM-dd HH:mm"); } catch { }
             var item = new ListViewItem(new[] { name, folder, size, date });
-            item.ImageIndex = IconFor(name, dir);
+            item.Tag = IconFor(name, dir);
             e.Item = item;
         }
 
@@ -260,7 +430,7 @@ namespace QuickFind
             return (b / 1073741824.0).ToString("N2") + " GB";
         }
 
-        int IconFor(string name, bool dir)
+        Bitmap IconFor(string name, bool dir)
         {
             string key;
             if (dir) key = "<dir>";
@@ -268,27 +438,26 @@ namespace QuickFind
             {
                 int d = name.LastIndexOf('.');
                 key = d < 0 ? "<none>" : name.Substring(d).ToLowerInvariant();
-                if (key == ".exe" || key == ".lnk" || key == ".ico" || key == ".url") key = key + "#";
             }
-            int idx;
-            if (iconOf.TryGetValue(key, out idx)) return idx;
-            idx = -1;
+            Bitmap bmp;
+            if (iconOf.TryGetValue(key, out bmp)) return bmp;
+            bmp = null;
             try
             {
                 var info = new Native.SHFILEINFO();
-                string q = dir ? "folder" : (key.StartsWith(".") ? "x" + key.TrimEnd('#') : "x");
+                string q = dir ? "folder" : (key.StartsWith(".") ? "x" + key : "x");
+                bool big = k > 1.2f;
                 IntPtr r = Native.SHGetFileInfo(q, dir ? 0x10u : 0x80u, ref info, (uint)System.Runtime.InteropServices.Marshal.SizeOf(info),
-                    0x100 /*ICON*/ | 0x1 /*SMALL*/ | 0x10 /*USEFILEATTRIBUTES*/);
+                    0x100 /*ICON*/ | (big ? 0u : 0x1u) /*SMALL*/ | 0x10 /*USEFILEATTRIBUTES*/);
                 if (r != IntPtr.Zero && info.hIcon != IntPtr.Zero)
                 {
-                    using (var ic = Icon.FromHandle(info.hIcon)) icons.Images.Add(ic.ToBitmap());
+                    using (var ic = Icon.FromHandle(info.hIcon)) bmp = ic.ToBitmap();
                     Native.DestroyIcon(info.hIcon);
-                    idx = icons.Images.Count - 1;
                 }
             }
             catch { }
-            iconOf[key] = idx;
-            return idx;
+            iconOf[key] = bmp;
+            return bmp;
         }
 
         // ── 열기 · 복사 · 끌어 놓기 ───────────────────────
@@ -325,14 +494,14 @@ namespace QuickFind
             if (paths.Count == 0) return;
             var sc = new StringCollection();
             foreach (var p in paths) sc.Add(p);
-            try { Clipboard.SetFileDropList(sc); status.Text = paths.Count + "개를 복사했습니다. 카톡 · 메일 · 폴더에서 Ctrl + V 로 붙여 넣으세요."; } catch { }
+            try { Clipboard.SetFileDropList(sc); Note(paths.Count + "개를 복사했습니다. 카톡 · 메일 · 폴더에서 Ctrl + V 로 붙여 넣으세요."); } catch { }
         }
 
         void CopyPath()
         {
             var paths = SelectedPaths();
             if (paths.Count == 0) return;
-            try { Clipboard.SetText(string.Join(Environment.NewLine, paths)); status.Text = "경로를 복사했습니다."; } catch { }
+            try { Clipboard.SetText(string.Join(Environment.NewLine, paths)); Note("경로를 복사했습니다."); } catch { }
         }
 
         void OnDrag(object sender, ItemDragEventArgs e)

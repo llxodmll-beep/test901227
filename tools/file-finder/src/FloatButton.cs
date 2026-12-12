@@ -34,14 +34,16 @@ namespace QuickFind
             TopMost = true;
             Text = App.Title;
             px = Scale(SizeFor(app.Cfg.Get("size", "normal")));
+            if (app.Scanning) anim.Start();
             Size = new Size(px, px);
             Location = StartLocation();
             BuildMenu();
-            app.Changed += () => { Render(); UpdateTip(); };
+            app.Changed += () => { anim.Enabled = app.Scanning; Render(); UpdateTip(); };
+            anim.Tick += (s, e) => { if (!app.Scanning) { anim.Stop(); Render(); return; } spin = (spin + 9) % 360; Render(); };
             tip.InitialDelay = 400;
         }
 
-        static int SizeFor(string s) { return s == "small" ? 44 : s == "large" ? 72 : 56; }
+        static int SizeFor(string s) { return s == "small" ? 52 : s == "large" ? 84 : 66; }
 
         public int Scale(int v)
         {
@@ -100,48 +102,79 @@ namespace QuickFind
         public void Render()
         {
             if (!IsHandleCreated) return;
-            using (var bmp = Draw(px, hover || pressed, app.Scanning))
+            using (var bmp = Draw(px, hover || pressed, app.Scanning, spin))
                 Native.SetLayeredBitmap(Handle, bmp, Left, Top);
         }
 
-        public static Bitmap Draw(int d, bool hot, bool busy)
+        public static string HotkeyText = "Ctrl + Alt + F";
+        float spin;                              // 목록 만드는 중 도는 고리
+        readonly Timer anim = new Timer { Interval = 40 };
+
+        /// <summary>단추 그림: 남색 원 + TAE FIND 상징. 마우스를 올리면 청록 빛 고리, 목록을 만드는 중이면 주황 고리가 돈다.</summary>
+        public static Bitmap Draw(int d, bool hot, bool busy, float spinDeg = 0)
         {
             var bmp = new Bitmap(d, d, PixelFormat.Format32bppArgb);
             using (var g = Graphics.FromImage(bmp))
             {
                 g.SmoothingMode = SmoothingMode.AntiAlias;
                 g.Clear(Color.Transparent);
-                float pad = d * 0.06f;
-                // 그림자
-                using (var sh = new SolidBrush(Color.FromArgb(60, 0, 0, 0)))
-                    g.FillEllipse(sh, pad, pad + d * 0.03f, d - pad * 2, d - pad * 2);
+                float pad = d * 0.10f;
                 var body = new RectangleF(pad, pad, d - pad * 2, d - pad * 2);
-                using (var b = new SolidBrush(hot ? NavyHover : Navy)) g.FillEllipse(b, body);
-                using (var ring = new Pen(Color.FromArgb(90, 255, 255, 255), Math.Max(1f, d * 0.025f))) g.DrawEllipse(ring, body);
-                // 돋보기
-                float cx = d * 0.45f, cy = d * 0.45f, r = d * 0.17f, w = Math.Max(2f, d * 0.07f);
-                using (var pen = new Pen(Color.White, w))
+                // 그림자 (부드럽게 여러 겹)
+                for (int i = 4; i >= 1; i--)
                 {
-                    pen.StartCap = LineCap.Round; pen.EndCap = LineCap.Round;
-                    g.DrawEllipse(pen, cx - r, cy - r, r * 2, r * 2);
-                    float k = r * 0.72f;
-                    g.DrawLine(pen, cx + k, cy + k, cx + k + d * 0.13f, cy + k + d * 0.13f);
+                    float grow = d * 0.018f * i;
+                    using (var sh = new SolidBrush(Color.FromArgb(14, 0, 0, 0)))
+                        g.FillEllipse(sh, body.X - grow, body.Y - grow + d * 0.035f, body.Width + grow * 2, body.Height + grow * 2);
                 }
-                // 목록을 만드는 중이면 주황 점
+                // 빛 고리 (마우스를 올렸을 때)
+                if (hot)
+                    for (int i = 3; i >= 1; i--)
+                    {
+                        float grow = d * 0.022f * i;
+                        using (var gl = new SolidBrush(Color.FromArgb(28, Theme.Cyan)))
+                            g.FillEllipse(gl, body.X - grow, body.Y - grow, body.Width + grow * 2, body.Height + grow * 2);
+                    }
+                // 지휘역량강화센터 로고
+                Theme.DrawLogo(g, body);
+                // 테두리
+                using (var rim = new Pen(hot ? Color.FromArgb(220, Theme.Cyan) : Color.FromArgb(120, 255, 255, 255), Math.Max(1f, d * (hot ? 0.03f : 0.015f))))
+                    g.DrawEllipse(rim, body);
+                // 목록 만드는 중: 주황 고리가 돈다
                 if (busy)
-                    using (var o = new SolidBrush(Accent)) g.FillEllipse(o, d * 0.70f, d * 0.08f, d * 0.20f, d * 0.20f);
+                    using (var arc = new Pen(Theme.Orange, Math.Max(2f, d * 0.045f)) { StartCap = LineCap.Round, EndCap = LineCap.Round })
+                        g.DrawArc(arc, body.X + d * 0.01f, body.Y + d * 0.01f, body.Width - d * 0.02f, body.Height - d * 0.02f, spinDeg, 90);
             }
             return bmp;
+        }
+
+        /// <summary>바탕 없이 돋보기 · 계단 · 손잡이만</summary>
+        static void DrawGlyph(Graphics g, RectangleF r)
+        {
+            Func<float, float> X = v => r.Left + v * r.Width;
+            Func<float, float> Y = v => r.Top + v * r.Height;
+            float u = r.Width;
+            using (var h = new Pen(Theme.Orange, u * 0.10f) { StartCap = LineCap.Round, EndCap = LineCap.Round })
+                g.DrawLine(h, X(0.60f), Y(0.60f), X(0.74f), Y(0.74f));
+            float cx = X(0.45f), cy = Y(0.45f), rad = u * 0.235f - u * 0.036f;
+            using (var ring = new Pen(Color.White, u * 0.072f)) g.DrawEllipse(ring, cx - rad, cy - rad, rad * 2, rad * 2);
+            var steps = new[] { new PointF(0.300f, 0.478f), new PointF(0.400f, 0.410f), new PointF(0.500f, 0.342f) };
+            for (int i = 0; i < 3; i++)
+            {
+                var sr = new RectangleF(X(steps[i].X), Y(steps[i].Y), u * 0.092f, u * 0.068f);
+                using (var p = Theme.Round(sr, u * 0.02f))
+                using (var b = new SolidBrush(i == 2 ? Theme.Cyan : Color.White)) g.FillPath(b, p);
+            }
         }
 
         void UpdateTip()
         {
             var x = app.Index;
-            string s = App.Title + "\n";
+            string s = "TAE FIND · " + App.Title + "\n";
             if (app.Scanning) s += "파일 목록을 만드는 중… (" + app.ScanCount.ToString("N0") + "개)\n";
             else s += "파일 " + x.FileCount.ToString("N0") + "개 · 폴더 " + x.DirCount.ToString("N0") + "개\n";
             s += "누르기: 검색창 · 끌기: 옮기기 · 오른쪽 단추: 메뉴";
-            if (HotkeyOk) s += "\n단축키: Ctrl + Alt + F";
+            if (HotkeyOk) s += "\n단축키: " + HotkeyText;
             tip.SetToolTip(this, s);
         }
 
@@ -201,6 +234,7 @@ namespace QuickFind
         void BuildMenu()
         {
             menu.Font = new Font("Malgun Gothic", 10f);
+            menu.ShowImageMargin = true;
             menu.Items.Add("검색창 열기   (Ctrl + Alt + F)", null, (s, e) => app.ShowSearch());
             menu.Items.Add("파일 목록 새로 만들기", null, (s, e) => app.StartScan(0));
             menu.Items.Add(new ToolStripSeparator());
@@ -229,6 +263,7 @@ namespace QuickFind
             menu.Items.Add("정보 (판 " + App.Version + ")", null, (s, e) => MessageBox.Show(
                 App.Title + " 판 " + App.Version + "\n\n· 동그란 단추를 누르면 검색창이 열립니다.\n· 단추는 끌어서 화면 어디로든 옮길 수 있습니다.\n· 초성으로도 찾습니다: ㄷㄹ → 드론\n· 띄어 쓴 낱말은 모두 들어간 이름만 찾습니다: 드론 계획\n\n파일 목록 위치: " + App.DataDir, App.Title));
             menu.Items.Add("끝내기", null, (s, e) => app.Quit());
+            Theme.DarkMenu(menu);
         }
 
         void SetSize(string s)

@@ -7,11 +7,11 @@ using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 
-[assembly: AssemblyTitle("빠른 파일 찾기")]
+[assembly: AssemblyTitle("TAE FIND · 빠른 파일 찾기")]
 [assembly: AssemblyProduct("빠른 파일 찾기")]
 [assembly: AssemblyDescription("파일 이름으로 컴퓨터 안의 파일을 바로 찾는 프로그램")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyFileVersion("1.1.0.0")]
 
 namespace QuickFind
 {
@@ -32,6 +32,9 @@ namespace QuickFind
             if (di >= 0 && di + 1 < args.Length) demo = args[di + 1];
 
             try { Native.SetProcessDPIAware(); } catch { }
+            Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+            Application.ThreadException += (s, e) => LogError(e.Exception);
+            AppDomain.CurrentDomain.UnhandledException += (s, e) => LogError(e.ExceptionObject as Exception);
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
@@ -124,6 +127,20 @@ namespace QuickFind
             return true;
         }
         static bool autoStartChoice;
+        static int errorShown;
+
+        /// <summary>오류를 %LOCALAPPDATA%\\QuickFind\\error.log 에 남기고, 처음 한 번만 알린다.</summary>
+        public static void LogError(Exception ex)
+        {
+            try
+            {
+                Directory.CreateDirectory(App.DataDir);
+                File.AppendAllText(Path.Combine(App.DataDir, "error.log"), DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " v" + App.Version + "\r\n" + ex + "\r\n\r\n", Encoding.UTF8);
+            }
+            catch { }
+            if (Interlocked.Exchange(ref errorShown, 1) == 0)
+                try { MessageBox.Show("작은 오류가 있었지만 계속 쓸 수 있습니다.\n\n내용은 아래 파일에 적어 두었습니다.\n" + Path.Combine(App.DataDir, "error.log"), App.Title); } catch { }
+        }
 
         static bool SameFile(string a, string b)
         {
