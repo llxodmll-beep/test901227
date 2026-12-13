@@ -11,7 +11,7 @@
 <style>
 /* FILE SEND 전송함 — 업무 PC ↔ 휴대폰 파일 · 글 주고받기 (관리자 전용)
    · 파일은 관리자 열쇠(DK)로 4MB 조각마다 암호화해 저장소의 숨은 칸(refs/ts-send/box)에 잠깐 둔다. main 브랜치 · 배포에는 들어가지 않는다.
-   · 상대 기기가 받으면 목록에서 지우고, 7일이 지나면 저절로 지운다. 지울 때마다 기록 없이 새로 써서 옛 조각이 이어지지 않게 한다. */
+   · 보내면 다른 모든 기기(노트북 · 업무 PC · 휴대폰 · 탭)가 받을 수 있고, 받은 기기는 got 에 이름을 남긴다. 2일이 지나거나 [지우기]를 누르면 지운다. 지울 때마다 기록 없이 새로 써서 옛 조각이 이어지지 않게 한다. */
 :root{--bg:#020828;--s1:#0A1340;--s2:#131E55;--ink:#EAF1FF;--muted:#9FB1D3;--line:#24316C;--ls:#4B5D99;--cy:#5FD4FF;--or:#FF8A3D;--ok:#6FE3A5;--bad:#FF7A70;
   --sans:"Pretendard Variable","Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}html{background:#020828}
@@ -28,7 +28,7 @@ header.top::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;
 .x{border:0;background:none;color:var(--muted);cursor:pointer;font-size:13.5px;padding:6px 8px;border-radius:8px}.x:hover{color:var(--bad)}
 main{max-width:980px;margin:0 auto;padding:22px max(18px,env(safe-area-inset-right,0px)) 80px max(18px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:18px}
 .card{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(150,190,255,.18);border-radius:16px;padding:18px 20px}
-.card h2{margin:0 0 12px;font-size:17px;display:flex;align-items:center;gap:10px}.card h2 .n{font-size:13px;font-weight:600;color:var(--muted)}.card h2 .sp{flex:1}
+.card h2{margin:0 0 12px;font-size:17px;display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px}.card h2>*{white-space:nowrap}.card h2 .n{font-size:13px;font-weight:600;color:var(--muted)}.card h2 .sp{flex:1}
 .drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:190px;padding:24px;border-radius:16px;border:2px dashed rgba(95,212,255,.45);background:rgba(95,212,255,.05);text-align:center;transition:background .15s,border-color .15s}
 .drop.on{background:rgba(255,138,61,.12);border-color:var(--or)}
 .drop .big{font-size:20px;font-weight:700}.drop .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
@@ -38,6 +38,7 @@ main{max-width:980px;margin:0 auto;padding:22px max(18px,env(safe-area-inset-rig
 .list{display:flex;flex-direction:column;gap:10px}
 .it{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:13px;background:rgba(1,4,39,.45);border:1px solid rgba(150,190,255,.16)}
 .it.new{border-color:rgba(255,138,61,.6);box-shadow:0 0 0 1px rgba(255,138,61,.25)}
+.it.done{opacity:.62}.it.done:hover{opacity:1}.it .ok{flex:none;width:22px;height:22px;border-radius:50%;background:#2fb67c;color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;margin-right:-6px}
 .tag{flex:none;width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font-size:12.5px;font-weight:800;letter-spacing:.02em;color:#fff;background:var(--c,#4B5D99)}
 .it .meta{flex:1;min-width:0}.it .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.it .sub{font-size:13.5px;color:var(--muted)}
 .it .body{white-space:pre-wrap;word-break:break-all;font-size:14.5px;margin-top:4px;max-height:8.5em;overflow:auto}
@@ -50,6 +51,7 @@ main{max-width:980px;margin:0 auto;padding:22px max(18px,env(safe-area-inset-rig
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;max-width:min(560px,92vw);padding:12px 18px;border-radius:12px;background:#EAF1FF;color:#010427;font-weight:700;box-shadow:0 14px 40px rgba(0,0,10,.5)}
 .lockbox{text-align:center;padding:44px 20px}
 @media (max-width:700px){
+  .card h2 .sp{flex-basis:100%;height:0}.card h2 .state{margin-right:auto}
   header.top{gap:8px 10px}.brand h1{font-size:19px}.brand .back{display:none}
   main{padding-top:14px;gap:14px}.card{padding:14px}
   .drop{min-height:150px;padding:18px}.drop .big{font-size:18px}.drop .pc{display:none}
@@ -84,7 +86,7 @@ let tT=0;const toast=t=>{const o=$('#toast');o.textContent=t;o.hidden=false;clea
 const when=at=>{const d=new Date(at),n=new Date(),m=Math.round((n-d)/6e4);if(m<1)return '방금';if(m<60)return m+'분 전';const p=x=>String(x).padStart(2,'0');const hm=`${d.getHours()}:${p(d.getMinutes())}`;if(d.toDateString()===n.toDateString())return '오늘 '+hm;return `${d.getMonth()+1}월 ${d.getDate()}일 ${hm}`};
 
 /* ---------- 한도 ---------- */
-const CS=4*1024*1024,MAXF=100*1024*1024,MAXBOX=300*1024*1024,KEEP=7*864e5,REF='ts-send/box',POLL=15000;
+const CS=4*1024*1024,MAXF=100*1024*1024,MAXBOX=300*1024*1024,KEEP=2*864e5,REF='ts-send/box',POLL=15000;
 
 /* ---------- 이 기기 ---------- */
 const mobile=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
@@ -133,7 +135,7 @@ function addFiles(list){const fs=[...list].filter(f=>f&&f.size!=null);if(!fs.len
   paint();run()}
 async function run(){if(busy)return;busy=true;
   try{while(queue.length){const q=queue[0];
-      try{const pend=BOX.items.filter(x=>x.parts).reduce((s,x)=>s+(x.size||0),0);if(pend+q.file.size>MAXBOX)throw E(`전송함이 가득 찼습니다(받지 않은 파일 ${fsize(pend)}) — 다른 기기에서 먼저 받아 주세요`);
+      try{const pend=BOX.items.filter(x=>x.parts).reduce((s,x)=>s+(x.size||0),0);if(pend+q.file.size>MAXBOX)throw E(`전송함이 가득 찼습니다(받지 않은 파일 ${fsize(pend)}) — 다 받은 것을 [지우기]로 지워 주세요`);
         const parts=[],n=Math.ceil(q.file.size/CS);
         for(let i=0;i<n;i++){q.state=`암호화해서 올리는 중 ${i+1} / ${n}`;paint();
           const u=new Uint8Array(await q.file.slice(i*CS,(i+1)*CS).arrayBuffer());const enc=await TSAccess.encryptBytes(u);
@@ -151,35 +153,48 @@ async function sendText(){const ta=$('#txt');const v=ta.value.trim();if(!v)retur
 const getting={};
 async function receive(id){const it=BOX.items.find(x=>x.id===id);if(!it||getting[id]!=null)return;
   if(it.text!=null){try{await navigator.clipboard.writeText(it.text);toast('글을 복사했습니다')}catch{toast('복사하지 못했습니다 — 글을 길게 눌러 직접 복사해 주세요');return}
-    try{await mutate(items=>items.filter(x=>x.id!==id))}catch(e){toast(e.message||String(e))}paint();return}
+    await markGot(id);return}
   getting[id]=0;paint();
   try{const out=[];for(let i=0;i<it.parts.length;i++){const enc=await gh('/git/blobs/'+it.parts[i],null,true);if(!enc)throw E('조각을 찾지 못했습니다 — 보낸 쪽에서 다시 보내 주세요');out.push(await TSAccess.decryptBytes(enc));getting[id]=(i+1)/it.parts.length;paint()}
     const blob=new Blob(out,{type:it.type||'application/octet-stream'});if(blob.size!==it.size)throw E('받은 크기가 맞지 않습니다 — 다시 받아 주세요');
     save(blob,it.name);
-    await mutate(items=>items.filter(x=>x.id!==id));toast(mobile?`받았습니다 — 「다운로드」 폴더에서 열 수 있습니다`:`받았습니다 — 「다운로드」 폴더에 저장했습니다`)}
+    delete getting[id];await markGot(id);toast(mobile?`받았습니다 — 「다운로드」 폴더에서 열 수 있습니다`:`받았습니다 — 「다운로드」 폴더에 저장했습니다`)}
   catch(e){toast(`${it.name} — ${e.message||e}`)}
   finally{delete getting[id];paint()}}
 function save(blob,name){const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),120000)}
-async function receiveAll(){for(const it of BOX.items.filter(x=>x.from!==DEV.id&&x.text==null))await receive(it.id)}
-async function cancel(id){const it=BOX.items.find(x=>x.id===id);if(!it||!confirm(`「${it.text!=null?'글':it.name}」 보내기를 취소하고 전송함에서 지울까요?`))return;try{await mutate(items=>items.filter(x=>x.id!==id));toast('지웠습니다')}catch(e){toast(e.message||String(e))}paint()}
+// 받은 표시: 이 기기에 기억하고(바로 흐리게), 전송함에도 「누가 받았는지」를 남긴다(보낸 쪽에 보임). 남기기에 실패해도 받은 파일은 그대로.
+const gotSet=new Set(lsget('taestep:sendGot')||[]);
+const isGot=it=>gotSet.has(it.id)||(it.got||[]).some(g=>g.id===DEV.id);
+async function markGot(id){gotSet.add(id);lsset('taestep:sendGot',[...gotSet].slice(-300));paint();
+  try{await mutate(items=>items.map(x=>x.id!==id?x:Object.assign({},x,{got:(x.got||[]).filter(g=>g.id!==DEV.id).concat({id:DEV.id,name:DEV.name,at:new Date().toISOString()})})))}catch(e){}paint()}
+async function receiveAll(){for(const it of BOX.items.filter(x=>x.from!==DEV.id&&x.text==null&&!isGot(x)))await receive(it.id)}
+async function removeDone(){const done=BOX.items.filter(x=>x.from!==DEV.id&&isGot(x));if(!done.length)return;
+  if(!confirm(`이 기기에서 받은 ${done.length}개를 전송함에서 지울까요?\n다른 기기에서도 사라집니다.`))return;
+  const ids=new Set(done.map(x=>x.id));try{await mutate(items=>items.filter(x=>!ids.has(x.id)));toast('지웠습니다')}catch(e){toast(e.message||String(e))}paint()}
+async function cancel(id){const it=BOX.items.find(x=>x.id===id);if(!it||!confirm(`「${it.text!=null?'글':it.name}」을(를) 전송함에서 지울까요?\n모든 기기에서 사라집니다.`))return;try{await mutate(items=>items.filter(x=>x.id!==id));toast('지웠습니다')}catch(e){toast(e.message||String(e))}paint()}
 
 /* ---------- 화면 ---------- */
 let seen=new Set(lsget('taestep:sendSeen')||[]),state='',stateErr=false;
 const setState=(t,err)=>{state=t;stateErr=!!err;const o=$('#st');if(o){o.textContent=t;o.classList.toggle('err',!!err)}};
-function row(it,mine){const [k,c]=kind(it);const g=getting[it.id];
-  const sub=`${it.text!=null?'글 · ':fsize(it.size)+' · '}${mine?'이 기기에서 보냄':esc(devName(it))+'에서 보냄'} · ${when(it.at)}`;
-  const acts=mine?`<span class="sub">상대 기기가 받으면 사라집니다</span><button class="x" data-cancel="${it.id}">취소</button>`
-    :it.text!=null?`<button class="btn pri sm" data-get="${it.id}">복사하고 지우기</button>`
-    :g!=null?`<span class="sub">받는 중 ${Math.round(g*100)}%</span>`:`<button class="btn pri sm" data-get="${it.id}">받기</button>`;
-  return `<div class="it${!mine&&!seen.has(it.id)?' new':''}"><span class="tag" style="--c:${c}">${esc(k)}</span><div class="meta"><div class="nm">${esc(it.text!=null?'글 · 링크':it.name)}</div><div class="sub">${sub}</div>${it.text!=null?`<div class="body">${esc(it.text)}</div>`:''}${g!=null?`<div class="bar"><i style="width:${Math.round(g*100)}%"></i></div>`:''}</div><div class="acts">${acts}</div></div>`}
+const left=it=>{const h=Math.max(0,Math.ceil((new Date(it.at).getTime()+KEEP-Date.now())/36e5));return h>=24?`${Math.floor(h/24)}일 ${h%24}시간 뒤 지워짐`:`${Math.max(1,h)}시간 뒤 지워짐`};
+function row(it,mine){const [k,c]=kind(it);const g=getting[it.id];const done=!mine&&isGot(it);
+  const who=(it.got||[]).map(x=>x.name||'다른 기기');
+  const sub=`${it.text!=null?'글 · ':fsize(it.size)+' · '}${mine?'이 기기에서 보냄':esc(devName(it))+'에서 보냄'} · ${when(it.at)}`
+    +(mine?` · ${who.length?'받음: '+esc(who.join(', ')):'아직 아무 기기도 안 받음'}`:'')+` · ${left(it)}`;
+  const del=`<button class="x" data-cancel="${it.id}" title="전송함에서 지우기(모든 기기)">지우기</button>`;
+  const acts=mine?del
+    :it.text!=null?`<button class="btn ${done?'':'pri '}sm" data-get="${it.id}">${done?'다시 복사':'복사'}</button>${del}`
+    :g!=null?`<span class="sub">받는 중 ${Math.round(g*100)}%</span>`:`<button class="btn ${done?'':'pri '}sm" data-get="${it.id}">${done?'다시 받기':'받기'}</button>${del}`;
+  return `<div class="it${!mine&&!done&&!seen.has(it.id)?' new':''}${done?' done':''}">${done?'<span class="ok" title="이 기기에서 받음">✓</span>':''}<span class="tag" style="--c:${c}">${esc(k)}</span><div class="meta"><div class="nm">${esc(it.text!=null?'글 · 링크':it.name)}</div><div class="sub">${sub}</div>${it.text!=null?`<div class="body">${esc(it.text)}</div>`:''}${g!=null?`<div class="bar"><i style="width:${Math.round(g*100)}%"></i></div>`:''}</div><div class="acts">${acts}</div></div>`}
 function paint(){const m=$('#main');if(!m.dataset.ready)return;
   const inc=BOX.items.filter(x=>x.from!==DEV.id),out=BOX.items.filter(x=>x.from===DEV.id);
-  $('#inc').innerHTML=inc.length?inc.slice().reverse().map(it=>row(it,false)).join(''):'<div class="empty">받을 것이 없습니다. 다른 기기에서 보내면 여기에 나타납니다.</div>';
-  $('#incN').textContent=inc.length?inc.length+'개':'';$('#allGo').hidden=inc.filter(x=>x.text==null).length<2;
+  const todo=inc.filter(x=>!isGot(x)),done=inc.filter(x=>isGot(x));
+  $('#inc').innerHTML=inc.length?todo.slice().reverse().concat(done.slice().reverse()).map(it=>row(it,false)).join(''):'<div class="empty">받을 것이 없습니다. 다른 기기에서 보내면 여기에 나타납니다.</div>';
+  $('#incN').textContent=todo.length?'새로 '+todo.length+'개':inc.length?'모두 받음':'';$('#allGo').hidden=todo.filter(x=>x.text==null).length<2;$('#doneGo').hidden=!done.length;
   $('#out').innerHTML=queue.map(q=>`<div class="it"><span class="tag" style="--c:${kind({name:q.file.name})[1]}">${esc(kind({name:q.file.name})[0])}</span><div class="meta"><div class="nm">${esc(q.file.name)}</div><div class="sub">${fsize(q.file.size)} · ${esc(q.state)}</div><div class="bar"><i style="width:${Math.round(q.done*100)}%"></i></div></div></div>`).join('')+out.slice().reverse().map(it=>row(it,true)).join('');
   $('#outCard').hidden=!(queue.length||out.length);
-  document.title=(inc.length?`(${inc.length}) `:'')+'전송함 · TAESTEP';
-  const fresh=inc.filter(x=>!seen.has(x.id));
+  document.title=(todo.length?`(${todo.length}) `:'')+'전송함 · TAESTEP';
+  const fresh=todo.filter(x=>!seen.has(x.id));
   if(fresh.length&&document.hidden&&window.Notification&&Notification.permission==='granted'){try{const n=new Notification('전송함에 새로 도착 '+fresh.length+'개',{body:fresh.map(x=>x.text!=null?'글: '+x.text.slice(0,40):x.name).slice(0,3).join('\n'),tag:'taestep-send'});n.onclick=()=>{window.focus();n.close()}}catch(e){}}
   inc.forEach(x=>seen.add(x.id));lsset('taestep:sendSeen',[...seen].slice(-200))}
 // 창을 가려 둔 동안 새로 도착하면 알림(처음 한 번 누를 때 허락을 묻는다)
@@ -191,15 +206,15 @@ function shell(){const m=$('#main');m.dataset.ready='1';
     <div class="row"><button class="btn pri" id="pickGo" type="button">파일 고르기</button></div>
     <div class="muted" style="font-size:13.5px">사진 · 한글(hwp · hwpx) · PDF · 압축 등 모든 파일 · 한 파일 100MB 까지</div></div>
     <div class="txt"><textarea id="txt" rows="1" placeholder="글 · 링크 보내기 (예: 회의 장소, 주소, 메모)"></textarea><button class="btn" id="txtGo" type="button">글 보내기</button></div></section>
-  <section class="card"><h2>받을 것 <span class="n" id="incN"></span><span class="sp"></span><span class="state" id="st"></span><button class="btn sm" id="allGo" type="button" hidden>모두 받기</button><button class="btn sm" id="reGo" type="button" title="새로 고침">↻</button></h2><div class="list" id="inc"></div></section>
-  <section class="card" id="outCard" hidden><h2>보낸 것 <span class="n">상대 기기가 받기를 기다리는 중</span></h2><div class="list" id="out"></div></section>
-  <p class="note">· 파일은 <b>관리자 열쇠로 암호화</b>해서 TAESTEP 저장소의 숨은 칸에 잠깐 두고, <b>상대 기기가 받으면 바로 지웁니다.</b> 받지 않은 것도 <b>7일 뒤</b> 저절로 지웁니다.<br>
+  <section class="card"><h2>받을 것 <span class="n" id="incN"></span><span class="sp"></span><span class="state" id="st"></span><button class="btn sm" id="allGo" type="button" hidden>모두 받기</button><button class="btn sm" id="doneGo" type="button" hidden title="이 기기에서 받은 것을 전송함에서 지웁니다">받은 것 지우기</button><button class="btn sm" id="reGo" type="button" title="새로 고침">↻</button></h2><div class="list" id="inc"></div></section>
+  <section class="card" id="outCard" hidden><h2>보낸 것 <span class="n">다른 기기 모두 2일 동안 받을 수 있음</span></h2><div class="list" id="out"></div></section>
+  <p class="note">· 파일은 <b>관리자 열쇠로 암호화</b>해서 TAESTEP 저장소의 숨은 칸에 잠깐 두고, 보내면 <b>다른 기기 모두</b>(노트북 · 업무 PC · 휴대폰 · 탭)에서 받을 수 있고, <b>2일 뒤</b> 저절로 지웁니다. 다 받았으면 <b>[지우기]</b> · <b>[받은 것 지우기]</b>로 바로 지울 수 있습니다(개인정보가 든 파일은 받은 뒤 바로 지우세요).<br>
   · 받는 기기도 TAESTEP 에 <b>관리자로 들어가 있고 GitHub 연결</b>이 되어 있어야 합니다.<br>
   · 휴대폰에 TAESTEP 을 앱으로 설치했다면 갤러리 · 내 파일에서 <b>[공유] → TAESTEP</b> 으로 바로 보낼 수 있습니다.<br>
   · 업무 자료를 기관 밖 서비스로 옮기는 것이 허용되는지는 기관 보안 지침을 확인해 주세요. 개인정보가 든 문서는 보내지 마세요.</p>`;
   $('#pickGo').onclick=()=>$('#pick').click();$('#pick').onchange=e=>{addFiles(e.target.files);e.target.value=''};
   $('#txtGo').onclick=sendText;$('#txt').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();sendText()}};
-  $('#reGo').onclick=()=>refresh(true);$('#allGo').onclick=receiveAll;
+  $('#reGo').onclick=()=>refresh(true);$('#allGo').onclick=receiveAll;$('#doneGo').onclick=removeDone;
   m.addEventListener('click',e=>{const g=e.target.closest('[data-get]');if(g)return receive(g.dataset.get);const c=e.target.closest('[data-cancel]');if(c)return cancel(c.dataset.cancel)});
   const d=$('#drop');let n=0;
   addEventListener('dragenter',e=>{if([...(e.dataTransfer||{}).types||[]].includes('Files')){e.preventDefault();n++;d.classList.add('on')}});
