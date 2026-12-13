@@ -274,19 +274,70 @@ namespace QuickFind
                     string png = Path.Combine(pd, "사진.png");
                     using (var bm = new System.Drawing.Bitmap(1600, 1200)) bm.Save(png, System.Drawing.Imaging.ImageFormat.Png);
                     string r1 = PreviewPane.Probe(png);
-                    check(r1 == "img 900x675", "미리보기 그림 줄임 (" + r1 + ")");
+                    check(r1.StartsWith("img 900x675"), "미리보기 그림 줄임 (" + r1 + ")");
                     string t8 = Path.Combine(pd, "메모.txt"); File.WriteAllText(t8, "드론 교육 계획\n둘째 줄", new UTF8Encoding(false));
                     string tk = Path.Combine(pd, "옛글.txt"); File.WriteAllBytes(tk, Encoding.GetEncoding(949).GetBytes("한글 코드 글"));
                     string r2 = PreviewPane.Probe(t8), r3 = PreviewPane.Probe(tk);
                     check(r2.StartsWith("txt"), "미리보기 UTF-8 글 (" + r2 + ")");
-                    check(r3 == "txt 7", "미리보기 한글 코드(949) 글 (" + r3 + ")");
+                    check(r3.StartsWith("txt 7 «한글 코드 글"), "미리보기 한글 코드(949) 글 (" + r3 + ")");
                     string hx = Path.Combine(pd, "보고서.hwpx");
                     using (var z = System.IO.Compression.ZipFile.Open(hx, System.IO.Compression.ZipArchiveMode.Create))
                     using (var w = new StreamWriter(z.CreateEntry("Preview/PrvText.txt").Open(), Encoding.UTF8)) w.Write("1. 추진 배경\r\n2. 추진 계획");
                     string r4 = PreviewPane.Probe(hx);
                     check(r4.StartsWith("txt"), "미리보기 hwpx 본문 (" + r4 + ")");
+                    // 워드 · 엑셀 · PPT(새 형식) · zip: 안의 글 · 목록
+                    Action<string, string[], string[]> mkzip = (path, names, bodies) =>
+                    {
+                        using (var z = System.IO.Compression.ZipFile.Open(path, System.IO.Compression.ZipArchiveMode.Create))
+                            for (int i = 0; i < names.Length; i++)
+                                using (var w = new StreamWriter(z.CreateEntry(names[i]).Open(), new UTF8Encoding(false))) w.Write(bodies[i]);
+                    };
+                    const string W = "xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"";
+                    string dx = Path.Combine(pd, "계획.docx");
+                    mkzip(dx, new[] { "word/document.xml" }, new[] { "<w:document " + W + "><w:body><w:p><w:r><w:t>드론 교육</w:t></w:r><w:r><w:t xml:space=\"preserve\"> 운영계획</w:t></w:r></w:p><w:p><w:r><w:t>1. 추진 배경</w:t></w:r></w:p></w:body></w:document>" });
+                    string rd = PreviewPane.Probe(dx);
+                    check(rd.Contains("«드론 교육 운영계획 / 1. 추진 배경"), "미리보기 워드 글 (" + rd + ")");
+                    const string S = "xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"";
+                    string xx = Path.Combine(pd, "명단.xlsx");
+                    mkzip(xx, new[] { "xl/sharedStrings.xml", "xl/worksheets/sheet1.xml", "xl/worksheets/sheet2.xml" }, new[] {
+                        "<sst " + S + "><si><t>이름</t></si><si><t>계급</t></si><si><r><t>홍</t></r><r><t>길동</t></r></si><si><t>소방위</t></si></sst>",
+                        "<worksheet " + S + "><sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c><c r=\"B1\" t=\"s\"><v>1</v></c><c r=\"C1\"><v>12</v></c></row><row r=\"2\"><c r=\"A2\" t=\"s\"><v>2</v></c><c r=\"B2\" t=\"s\"><v>3</v></c><c r=\"C2\" t=\"inlineStr\"><is><t>교관</t></is></c></row></sheetData></worksheet>",
+                        "<worksheet " + S + "><sheetData/></worksheet>" });
+                    string rx = PreviewPane.Probe(xx);
+                    check(rx.Contains("[시트 2개 · 첫 시트]") && rx.Contains("«이름  |  계급  |  12 / 홍길동  |  소방위  |  교관"), "미리보기 엑셀 표 (" + rx + ")");
+                    const string A = "xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\"";
+                    string px = Path.Combine(pd, "교안.pptx");
+                    mkzip(px, new[] { "ppt/slides/slide2.xml", "ppt/slides/slide10.xml", "ppt/slides/slide1.xml" }, new[] {
+                        "<p:sld " + A + "><a:p><a:r><a:t>둘째 장</a:t></a:r></a:p></p:sld>", "<p:sld " + A + "><a:p><a:r><a:t>열째 장</a:t></a:r></a:p></p:sld>", "<p:sld " + A + "><a:p><a:r><a:t>현장지휘관의 두 번째 눈</a:t></a:r></a:p></p:sld>" });
+                    string rp = PreviewPane.Probe(px);
+                    check(rp.Contains("[3장]") && rp.Contains("«— 1장 — / 현장지휘관의 두 번째 눈"), "미리보기 PPT 글 · 장 순서 (" + rp + ")");
+                    string zx = Path.Combine(pd, "묶음.zip");
+                    mkzip(zx, new[] { "사진/a.jpg", "보고서.hwpx" }, new[] { "x", "y" });
+                    string rz = PreviewPane.Probe(zx);
+                    check(rz.Contains("[압축 안 2개]") && rz.Contains("사진\\a.jpg"), "미리보기 zip 목록 (" + rz + ")");
+
+                    // 옛 한글(hwp): 시험용 복합 문서(PrvImage · PrvText)
+                    string tf = Environment.GetEnvironmentVariable("TAETOOLS_TESTFILES");
+                    if (tf != null && File.Exists(Path.Combine(tf, "sample.hwp")))
+                    {
+                        string rh = PreviewPane.Probe(Path.Combine(tf, "sample.hwp"));
+                        check(rh.StartsWith("img 420x594"), "미리보기 옛 한글 hwp 그림 (" + rh + ")");
+                        System.Drawing.Image hi; string ht; PreviewSources.Hwp(Path.Combine(tf, "sample.hwp"), out hi, out ht);
+                        check(ht != null && ht.StartsWith("2027년 드론 교육"), "미리보기 옛 한글 hwp 글 (" + ht + ")");
+                        if (hi != null) hi.Dispose();
+                    }
+                    else sb.AppendLine("SKIP 옛 한글 hwp (TAETOOLS_TESTFILES 없음)");
+                    // PDF: 윈도우 내장 PDF 엔진(윈도우에서만)
+                    string pdf = tf == null ? null : Path.Combine(tf, "sample.pdf");
+                    if (pdf != null && File.Exists(pdf) && Environment.OSVersion.Platform == PlatformID.Win32NT)
+                    {
+                        string rpdf = PreviewPane.Probe(pdf);
+                        check(rpdf.StartsWith("img") && rpdf.Contains("쪽]"), "미리보기 PDF 첫 쪽 (" + rpdf + ") " + PreviewSources.LastPdfError);
+                    }
+                    else sb.AppendLine("SKIP PDF (윈도우 아님 또는 시험 파일 없음)");
+
                     string r5 = PreviewPane.Probe(pd);
-                    check(r5 == "dir 4", "미리보기 폴더 개수 (" + r5 + ")");
+                    check(r5 == "dir 8", "미리보기 폴더 개수 (" + r5 + ")");
                 }
                 finally { try { Directory.Delete(pd, true); } catch { } }
 

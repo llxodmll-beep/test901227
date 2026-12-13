@@ -27,9 +27,13 @@ jobs:
           Copy-Item 'tools/file-finder/src/logo.png' (Join-Path $d '드론 교육 사진.png')
           Copy-Item (Get-ChildItem documents\*.hwpx | Select-Object -First 1).FullName (Join-Path $d '드론 교육 결과보고.hwpx')
           "드론 교육 메모`r`n1. 실기교육장 후보지 답사 — 12/18(금)`r`n2. 기체 점검표 정리`r`n3. 교관 회의 자료 준비" | Set-Content -Encoding utf8 (Join-Path $d '드론 교육 메모.txt')
+          Copy-Item 'taestep/media/promo-ryu-voucher-A4.pdf' 'tools/file-finder/test/sample.pdf'
+          Copy-Item 'tools/file-finder/test/sample.pdf' (Join-Path $d '드론 교육 안내문.pdf')
+          Copy-Item 'tools/file-finder/test/sample.hwp' (Join-Path $d '드론 교육 옛 계획.hwp')
+          $env:TAETOOLS_TESTFILES = (Resolve-Path 'tools/file-finder/test').Path
           $p = Start-Process -FilePath install\TaeTools.exe -ArgumentList '--selftest', $env:USERPROFILE, "$env:RUNNER_TEMP\st.txt" -Wait -PassThru
           Get-Content "$env:RUNNER_TEMP\st.txt"
-          Get-Content "$env:RUNNER_TEMP\st.txt.find.txt" | Select-Object -Last 3
+          Get-Content "$env:RUNNER_TEMP\st.txt.find.txt" | Select-String "미리보기|SKIP|FAIL|ALL"
           Get-Content "$env:RUNNER_TEMP\st.txt.plan.txt"
           New-Item -ItemType Directory -Force shots | Out-Null
           Copy-Item "$env:RUNNER_TEMP\st.dock.png" shots\0-dock-sample.png -ErrorAction SilentlyContinue
@@ -98,7 +102,7 @@ jobs:
           }
           Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process
           # 미리보기: 그림 · 한글(hwpx) · 글 파일을 하나씩 골라 본다
-          $pv = @(@('5c-preview-image', '드론 교육 사진'), @('5d-preview-hwpx', '드론 교육 결과보고'), @('5e-preview-text', '드론 교육 메모'))
+          $pv = @(@('5c-preview-image', '드론 교육 사진'), @('5d-preview-hwpx', '드론 교육 결과보고'), @('5e-preview-text', '드론 교육 메모'), @('5f-preview-pdf', '드론 교육 안내문'), @('5g-preview-hwp', '드론 교육 옛 계획'))
           foreach ($r in $pv) {
             $env:TAETOOLS_DEMO_PICK = '0'
             Start-Process $exe -ArgumentList @('--demo', '--search', ('"' + $r[1] + '"'))
