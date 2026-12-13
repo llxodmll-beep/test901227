@@ -8,7 +8,7 @@
 <title>실내 드론 투입 지도 — TAESTEP</title>
 <link rel="stylesheet" href="ts/fonts.css">
 <style>
-/* 실내 드론 투입 지도 (시제품 v0.2)
+/* 실내 드론 투입 지도 (시제품 v0.3)
    - 실증 측정 지점을 층별 도면 위에 기록하고, 동글 사용 전·후 도달 범위를 색으로 비교한다.
    - 자료는 이 기기의 브라우저(IndexedDB)에만 저장한다. 저장소·서버로 보내지 않는다. */
 :root{
@@ -153,8 +153,76 @@ a.btn{text-decoration:none;display:inline-block;color:var(--ink)}
 .scaleinfo{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:6px;background:#0b1836;border:1px solid var(--line);color:var(--ink);font-size:13px}
 .scaleinfo.no{color:var(--warn)}
 
+/* ---- 현장 기록 모드(v0.3): 태블릿 · 휴대폰으로 실증 당일 기록 ---- */
+.btn.field{background:#1d3a2c;border-color:#2f7a55;color:#bff5d9}
+html.field header.top .htools > :not(#bField):not(#bBackup):not(#modeSw){display:none}
+html.field .bar .grp.fhide{display:none}
+html.field .bar .seg button,html.field .floors button{padding:12px 18px;font-size:17px}
+html.field .bar .grp > .lab{font-size:15px}
+html.field #bField{background:var(--ok);border-color:var(--ok);color:#03200f}
+html.field aside.panel > .card:not(#fSheet){display:none}
+html.field .hint{display:none}
+html.field .toast{bottom:auto;top:14px;transform:translateX(-50%) translateY(-20px)} html.field .toast.on{transform:translateX(-50%)}
+@media (max-width:640px){
+  html.field .bar .grp:has(#segMode){width:100%}
+  html.field #segMode{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  html.field #segMode button{padding:11px 6px;font-size:15px;white-space:nowrap}
+}
+html.field .legend{display:none}
+#bBackup .bk{display:inline-block;margin-left:6px;min-width:22px;padding:0 6px;border-radius:99px;background:var(--bad);color:#fff;font-size:12px;line-height:20px;text-align:center}
+#bBackup .bk[hidden]{display:none}
+.fstat{display:none;flex-wrap:wrap;gap:6px 8px;align-items:center}
+html.field .fstat{display:flex}
+.fstat span{font-size:14px;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:3px 11px;background:#0b1836;color:var(--muted)}
+.fstat span.ok{color:#9ff0c6;border-color:#2f7a55}
+.fstat span.bad{color:#ffc2c5;border-color:#a03a44;background:#3a1219}
+.fstat span.warn{color:#ffe08a;border-color:#8a6a14}
+.fstat button{font-size:14px}
+#fSheet{display:none}
+html.field #fSheet{display:block;border-color:#2f7a55}
+#fSheet h2{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#fSheet .big{display:flex;gap:8px;margin:4px 0 12px}
+#fSheet .big button{flex:1;min-height:62px;border:2px solid var(--line);background:#0b1836;border-radius:12px;font-size:21px;font-weight:800}
+#fSheet .big button[data-v="o"][aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#03200f}
+#fSheet .big button[data-v="d"][aria-pressed="true"]{background:var(--warn);border-color:var(--warn);color:#2a1f00}
+#fSheet .big button[data-v="x"][aria-pressed="true"]{background:var(--bad);border-color:var(--bad);color:#fff}
+#fSheet .lab2{font-size:16px;font-weight:800;color:var(--ink)}
+#fSheet .step{display:flex;align-items:center;gap:8px}
+#fSheet .step button{width:52px;height:48px;border:1px solid var(--line);background:#0b1836;border-radius:10px;font-size:24px;font-weight:800}
+#fSheet .step b{min-width:36px;text-align:center;font-size:22px;font-family:var(--mono)}
+#fSheet .step input{width:96px;background:#0b1836;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:18px}
+#fSheet .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#fSheet .chips button{border:1px solid var(--line);background:#0b1836;border-radius:99px;padding:7px 12px;font-size:14px;font-weight:700}
+#fSheet textarea{width:100%;background:#0b1836;border:1px solid var(--line);border-radius:10px;padding:9px;min-height:48px;font-size:16px}
+#fSheet .acts{display:flex;gap:8px;margin-top:12px}
+#fSheet .acts .btn{flex:1;padding:13px 10px;font-size:16px}
+#fSheet .idle{font-size:16px;line-height:1.6}
+#fSheet .idle b.go{color:var(--warn)}
+#fSheet .x2{border:1px solid var(--line);background:#0b1836;border-radius:9px;padding:4px 10px;font-size:14px}
+html.field aside.panel{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto}
+
 @media (max-width:1100px){
   main.wrap{grid-template-columns:1fr}
+  html.field #fSheet{position:fixed;left:0;right:0;bottom:0;z-index:30;max-height:62vh;overflow:auto;border-radius:16px 16px 0 0;
+    padding:12px max(14px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));box-shadow:0 -10px 30px rgba(0,0,0,.5)}
+  html.field aside.panel{position:static;max-height:none;padding:0;border:0}
+  html.field main.wrap{padding-bottom:46vh}
+  html.field main.wrap.idle{padding-bottom:180px}
+}
+/* 휴대폰 가로처럼 낮은 화면: 판을 오른쪽에 세운다 */
+@media (max-width:1100px) and (max-height:560px) and (orientation:landscape){
+  html.field header.top{display:none}
+  .fstat span{font-size:13px;padding:2px 9px}
+  html.field .brand h1{font-size:15px} html.field .brand .tag,html.field .brand a.back{display:none}
+  html.field .bar{padding-top:4px;padding-bottom:4px;gap:6px 10px}
+  html.field .bar .seg button,html.field .floors button{padding:6px 10px;font-size:14px}
+  html.field #fSheet{left:auto;top:0;width:min(400px,47vw);max-height:none;border-radius:16px 0 0 16px;padding-top:10px}
+  html.field main.wrap,html.field main.wrap.idle{padding-bottom:0;padding-right:min(400px,47vw)}
+  html.field header.top,html.field .bar{padding-right:calc(min(400px,47vw) + 10px)}
+  html.field header.top .htools #bBackup{display:none}
+  html.field .stage{padding:8px}
+  #fSheet .big{margin:2px 0 8px} #fSheet .big button{min-height:46px;font-size:17px}
+  #fSheet .chips{display:none}
   aside.panel{border-left:0;border-top:1px solid var(--line)}
 }
 @media (max-width:640px){
@@ -177,14 +245,15 @@ a.btn{text-decoration:none;display:inline-block;color:var(--ink)}
   <div class="brand">
     <a class="back" href="./">← TAESTEP</a>
     <h1>실내 드론 투입 지도</h1>
-    <span class="tag">시제품 v0.2</span>
+    <span class="tag">시제품 v0.3</span>
   </div>
   <div class="htools">
     <div id="modeSw" hidden></div>
+    <button class="btn field" id="bField" data-admin>현장 기록 모드</button>
     <button class="btn" id="bSample" data-admin>예시 자료 보기</button>
     <button class="btn" id="bFloor" data-admin>층·도면 관리</button>
     <button class="btn" id="bCsv" data-admin>CSV 내려받기</button>
-    <button class="btn" id="bBackup" data-admin>백업 저장</button>
+    <button class="btn" id="bBackup" data-admin>백업 저장<span class="bk" id="bkN" hidden></span></button>
     <button class="btn" id="bRestore" data-admin>백업 불러오기</button>
     <input type="file" id="fRestore" accept=".json,application/json" hidden>
   </div>
@@ -207,6 +276,7 @@ a.btn{text-decoration:none;display:inline-block;color:var(--ink)}
 
 <main class="wrap">
   <section class="stage">
+    <div class="fstat" id="fStat"></div>
     <div class="hint" id="hint"></div>
     <div id="v2d">
       <div class="mapbox" id="map"><img id="planImg" alt="도면"><svg class="ov" id="ov" viewBox="0 0 1000 500" preserveAspectRatio="none"></svg></div>
@@ -223,6 +293,7 @@ a.btn{text-decoration:none;display:inline-block;color:var(--ink)}
   </section>
 
   <aside class="panel">
+    <div class="card" id="fSheet"></div>
     <div class="card" id="pointCard" hidden></div>
     <div class="card">
       <h2>도달 범위 비교 <small>유지된 가장 먼 지점</small></h2>
@@ -288,7 +359,8 @@ const FLOOR_H = 4;      // 층 높이(m) 가정: 거리 계산에만 쓴다
 let P = null;           // 프로젝트
 const floorH = () => +(P && P.floorH) || FLOOR_H;
 let tool = { pts: [], crop: null, hover: null, undo: null };
-let ui = { floor: null, view: '2d', show: 'both', mode: 'off', sel: null, rotZ: -32, rotX: 58 };
+let hist = [];          // 지점 되돌리기(찍기 · 지우기 · 옮기기), 최근 30번
+let ui = { field: false, floor: null, view: '2d', show: 'both', mode: 'off', sel: null, rotZ: -32, rotX: 58 };
 const $ = s => document.querySelector(s);
 const uid = () => Math.random().toString(36).slice(2, 9);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -298,7 +370,7 @@ function blank(){
   return { v: 1, name: '실내 드론 실증', sample: false, floors: [f], base: null, points: [] };
 }
 let saveT = null;
-function save(){ clearTimeout(saveT); saveT = setTimeout(() => DB.set('project', P).catch(e => toast('저장하지 못했습니다: ' + e.message)), 250); }
+function save(){ if (P && !P.sample) P.chgAt = Date.now(); renderBk(); clearTimeout(saveT); saveT = setTimeout(() => DB.set('project', P).catch(e => toast('저장하지 못했습니다: ' + e.message)), 250); }
 function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2200); }
 
 /* ---------------- 예시 도면(가상) ---------------- */
@@ -337,6 +409,21 @@ function planSvg(kind, label){
   return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s.join(''));
 }
 
+function planBlank(label){
+  const s = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="2000" height="1000">',
+    '<defs><pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#dfe5ef" stroke-width="1.5"/></pattern></defs>',
+    '<rect width="1000" height="500" fill="#fff"/><rect width="1000" height="500" fill="url(#g)"/>',
+    `<text x="500" y="46" font-size="26" font-weight="700" text-anchor="middle" fill="#a3acbb" font-family="sans-serif">${esc(label)} · 도면 없음</text>`,
+    '<text x="500" y="78" font-size="18" text-anchor="middle" fill="#b3bac6" font-family="sans-serif">격자 위에 대략의 위치를 찍어도 됩니다 · 도면은 [층·도면 관리]에서 넣습니다</text></svg>'];
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s.join(''));
+}
+/* 예시(가상) 자료에서 실제 기록으로: 예시 지점 · 이륙 지점 · 예시 도면을 지운다(층 이름은 둔다) */
+function leaveSample(){
+  if (!P.sample) return;
+  P.points = []; P.base = null; P.sample = false; P.name = '실내 드론 실증'; P.bkAt = Date.now();
+  P.floors.forEach(f => { if (f.img && f.img.startsWith('data:image/svg')) { f.img = null; f.wm = null; delete f.scale; f._ar = .5; } });
+  hist = [];
+}
 function sampleProject(){
   const fl = [1, 2, 3].map(n => ({ id: 'f' + n, name: n + '층', img: planSvg(n, n + '층'), wm: 60 }));
   const pts = [];
@@ -381,7 +468,7 @@ function reach(floorId, mode){
 function overlay(floorId, big){
   const f = P.floors.find(q => q.id === floorId); if (!f) return '';
   const ar = aspect(f), H = 1000 * ar, g = [];
-  const mw = big ? 0 : ($('#map').clientWidth || 1000), k = big ? 1.25 : Math.max(1, 640 / mw);
+  const mw = big ? 0 : ($('#map').clientWidth || 1000), k = big ? 1.25 : Math.max(1, 640 / mw) * (ui.field ? 1.35 : 1);
   const r = 16 * k, glow = (big ? 80 : 90) * Math.min(k, 1.6), off = (ui.show === 'both' ? 15 : 0) * k;
   g.push(`<defs>${['o', 'd', 'x'].map(s => `<radialGradient id="gl${s}"><stop offset="0" stop-color="${hexOf(s)}" stop-opacity=".55"/><stop offset=".55" stop-color="${hexOf(s)}" stop-opacity=".22"/><stop offset="1" stop-color="${hexOf(s)}" stop-opacity="0"/></radialGradient>`).join('')}</defs>`);
   const modes = ui.show === 'both' ? ['pre', 'post'] : [ui.show];
@@ -437,7 +524,7 @@ function renderHint(){
 function render2d(){
   const f = P.floors.find(q => q.id === ui.floor);
   const img = $('#planImg');
-  const src = f.img || planSvg(1, f.name);
+  const src = f.img || planBlank(f.name);
   if (img.getAttribute('src') !== src) {
     img.onload = () => { f._ar = img.naturalHeight / img.naturalWidth || .5; drawOv(); };
     img.src = src;
@@ -457,7 +544,7 @@ function render3d(){
   const st = $('#stack'), box = $('#v3d');
   const n = P.floors.length, W = Math.min(box.clientWidth * .56, box.clientHeight * 1.15, 860), gap = Math.min(W * .3, box.clientHeight * .7 / Math.max(1, n - 1));
   st.innerHTML = P.floors.map((f, i) => `<div class="plane" data-id="${f.id}" style="width:${W}px;left:${-W / 2}px;top:${-W * aspect(f) / 2}px;transform:translateZ(${(i - (n - 1) / 2) * gap}px)">
-      <img src="${f.img || planSvg(1, f.name)}" alt="" style="opacity:${(.92 * (1 - (f.dim || 0))).toFixed(2)}"><svg viewBox="0 0 1000 ${1000 * aspect(f)}" preserveAspectRatio="none">${overlay(f.id, true)}</svg><span class="fl">${esc(f.name)}</span></div>`).join('');
+      <img src="${f.img || planBlank(f.name)}" alt="" style="opacity:${(.92 * (1 - (f.dim || 0))).toFixed(2)}"><svg viewBox="0 0 1000 ${1000 * aspect(f)}" preserveAspectRatio="none">${overlay(f.id, true)}</svg><span class="fl">${esc(f.name)}</span></div>`).join('');
   st.style.transform = `rotateX(${ui.rotX}deg) rotateZ(${ui.rotZ}deg)`;
 }
 function renderCmp(){
@@ -509,9 +596,10 @@ function renderAll(){
   if (tool.undo) $('#bUndo').textContent = tool.undo.label + ' 되돌리기';
   $('#v2d').hidden = ui.view !== '2d'; $('#v3d').hidden = ui.view !== '3d';
   if (ui.view === '2d') render2d(); else render3d();
-  renderCmp(); renderStats(); renderList(); renderPoint();
+  renderCmp(); renderStats(); renderList(); renderPoint(); renderField();
 }
 function refreshLight(){ if (ui.view === '2d') drawOv(); else render3d(); renderCmp(); renderStats(); renderList(); }
+function renderPointAny(){ renderPoint(); renderField(); }
 
 /* ---------------- 도면 누르기·끌기 ---------------- */
 function svgPos(e){
@@ -531,16 +619,17 @@ $('#map').addEventListener('pointerdown', e => {
   }
   const g = e.target.closest('g.pt');
   if (g) {
-    ui.sel = g.dataset.id; drag = { id: g.dataset.id, moved: false, sx: e.clientX, sy: e.clientY };
+    ui.sel = g.dataset.id; drag = { id: g.dataset.id, moved: false, sx: e.clientX, sy: e.clientY, snap: JSON.stringify(P.points) };
     $('#map').setPointerCapture(e.pointerId); refreshLight(); renderPoint(); return;
   }
   const pos = svgPos(e);
   if (ui.mode === 'base') { P.base = { floor: ui.floor, x: pos.x, y: pos.y }; save(); toast('이륙 지점을 정했습니다'); ui.mode = 'off'; renderAll(); return; }
   if (ui.mode === 'pre' || ui.mode === 'post') {
+    if (P.sample) { if (!confirm('지금은 예시(가상) 자료입니다. 예시 지점과 예시 도면을 지우고 실제 기록을 시작할까요?')) return; leaveSample(); }
     const n = P.points.reduce((m, p) => Math.max(m, p.n), 0) + 1;
-    const p = { id: uid(), n, floor: ui.floor, mode: ui.mode, x: pos.x, y: pos.y, video: '', ctrl: '', walls: null, dist: null, delay: null, t: nowStr(), note: '' };
-    if (P.sample) { P.sample = false; P.name = '실내 드론 실증'; }
-    P.points.push(p); ui.sel = p.id; save(); renderAll(); return;
+    pushHist(`지점 ${n} 찍기`);
+    const p = { id: uid(), n, floor: ui.floor, mode: ui.mode, x: pos.x, y: pos.y, video: '', ctrl: '', walls: null, dist: null, delay: null, t: nowStr(), note: '', c: Date.now() };
+    P.points.push(p); ui.sel = p.id; save(); renderAll(); buzz(); remindBackup(); return;
   }
   ui.sel = null; renderAll();
 });
@@ -559,7 +648,7 @@ $('#map').addEventListener('pointerup', () => {
     if (r.x2 - r.x1 < .03 || r.y2 - r.y1 < .03) tool.crop = null;
     drawOv(); renderHint(); return;
   }
-  if (drag && drag.moved) { save(); refreshLight(); renderPoint(); } drag = null; });
+  if (drag && drag.moved) { const q = P.points.find(x => x.id === drag.id); hist.push({ label: `지점 ${q ? q.n : ''} 옮기기`, pts: drag.snap, base: JSON.stringify(P.base) }); if (hist.length > 30) hist.shift(); save(); refreshLight(); renderPoint(); renderField(); } drag = null; });
 
 /* 3D: 끌어서 돌리기, 층 누르면 그 층 도면 */
 let rot = null;
@@ -584,7 +673,7 @@ $('#pointCard').addEventListener('click', e => {
   const jb = e.target.closest('.judge button');
   if (jb) { p[jb.parentElement.dataset.k] = jb.dataset.v; save(); renderPoint(); refreshLight(); return; }
   if (e.target.id === 'bNow') { p.t = nowStr(); save(); renderPoint(); return; }
-  if (e.target.id === 'bDel') { if (!confirm(`지점 ${p.n}을 지울까요?`)) return; P.points = P.points.filter(q => q !== p); ui.sel = null; save(); renderAll(); }
+  if (e.target.id === 'bDel') { if (!confirm(`지점 ${p.n}을 지울까요?`)) return; pushHist(`지점 ${p.n} 지우기`); P.points = P.points.filter(q => q !== p); ui.sel = null; save(); renderAll(); }
 });
 $('#pointCard').addEventListener('input', e => {
   const p = P.points.find(q => q.id === ui.sel), k = e.target.dataset.f; if (!p || !k) return;
@@ -602,11 +691,11 @@ addEventListener('resize', () => { if (ui.view === '3d') render3d(); else drawOv
 
 $('#bSample').onclick = () => {
   if (P.points.length && !P.sample && !confirm('지금 기록을 예시 자료로 바꿉니다. 먼저 [백업 저장]을 해 두는 것이 안전합니다. 계속할까요?')) return;
-  P = sampleProject(); ui.floor = 'f1'; ui.sel = null; ui.mode = 'off'; save(); renderAll(); toast('예시 자료(가상)를 불러왔습니다');
+  P = sampleProject(); hist = []; ui.floor = 'f1'; ui.sel = null; ui.mode = 'off'; save(); renderAll(); toast('예시 자료(가상)를 불러왔습니다');
 };
 $('#bClear').onclick = () => {
   if (!confirm('이 기기에 저장된 실내 드론 기록을 모두 지웁니다. 되살릴 수 없습니다. 계속할까요?')) return;
-  P = blank(); ui.floor = P.floors[0].id; ui.sel = null; save(); renderAll(); toast('모두 지웠습니다');
+  P = blank(); P.bkAt = Date.now(); hist = []; ui.floor = P.floors[0].id; ui.sel = null; save(); renderAll(); toast('모두 지웠습니다');
 };
 function download(name, text, type){
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
@@ -622,7 +711,7 @@ $('#bCsv').onclick = () => {
   const csv = '﻿' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
   download(`실내드론_측정기록_${stamp()}.csv`, csv, 'text/csv');
 };
-$('#bBackup').onclick = () => { const o = JSON.parse(JSON.stringify(P)); o.floors.forEach(f => delete f._ar); download(`실내드론_백업_${stamp()}.json`, JSON.stringify({ kind: 'taestep-indoor', ...o }), 'application/json'); };
+$('#bBackup').onclick = () => { const o = JSON.parse(JSON.stringify(P)); o.floors.forEach(f => delete f._ar); download(`실내드론_백업_${stamp()}_${nowStr().replace(/:/g, '')}.json`, JSON.stringify({ kind: 'taestep-indoor', ...o }), 'application/json'); P.bkAt = Date.now(); save(); renderField(); toast('백업 파일을 내려받았습니다 · 다운로드 폴더를 확인하세요'); };
 $('#bRestore').onclick = () => $('#fRestore').click();
 $('#fRestore').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
@@ -630,7 +719,7 @@ $('#fRestore').onchange = async e => {
     const o = JSON.parse(await f.text());
     if (o.kind !== 'taestep-indoor' || !Array.isArray(o.floors)) throw new Error('실내 드론 백업 파일이 아닙니다');
     if (P.points.length && !P.sample && !confirm('지금 기록을 백업 파일 내용으로 바꿉니다. 계속할까요?')) return;
-    delete o.kind; P = o; ui.floor = P.floors[0].id; ui.sel = null; save(); renderAll(); toast('백업을 불러왔습니다');
+    delete o.kind; P = o; P.bkAt = Date.now(); hist = []; ui.floor = P.floors[0].id; ui.sel = null; save(); renderAll(); toast('백업을 불러왔습니다');
   } catch (err) { toast('불러오지 못했습니다: ' + err.message); }
 };
 
@@ -688,9 +777,9 @@ function snap(label){
 $('#bUndo').onclick = () => {
   const u = tool.undo; if (!u) return; const i = fIdx(u.floor.id); if (i < 0) return;
   P.floors[i] = u.floor; P.points = P.points.filter(p => p.floor !== u.floor.id).concat(u.pts); P.base = u.base;
-  tool.undo = null; save(); renderAll(); toast(u.label + '을(를) 되돌렸습니다');
+  tool.undo = null; save(); renderAll(); toast('되돌렸습니다: ' + u.label);
 };
-async function floorImage(f){ const im = new Image(); im.src = f.img || planSvg(1, f.name); await im.decode(); return im; }
+async function floorImage(f){ const im = new Image(); im.src = f.img || planBlank(f.name); await im.decode(); return im; }
 $('#bRot').onclick = async () => {
   const f = curF(); snap('돌리기');
   const im = await floorImage(f), w = im.naturalWidth, h = im.naturalHeight, c = document.createElement('canvas');
@@ -788,10 +877,118 @@ $('#fPlan').onchange = async e => {
   const k = Math.min(1, 2400 / img.naturalWidth), c = document.createElement('canvas');
   c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
   c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  if (P.sample) { leaveSample(); toast('예시(가상) 지점을 지웠습니다'); }
   f.img = c.toDataURL('image/jpeg', .88); f._ar = c.height / c.width; delete f.scale; f.dim = 0;
-  if (P.sample) { P.sample = false; P.name = '실내 드론 실증'; }
   save(); renderFloorDlg(); toast(f.name + ' 도면을 넣었습니다 · 닫은 뒤 「축척 맞추기」를 하세요');
 };
+
+/* ---------------- 현장 기록 모드(v0.3) ----------------
+   큰 단추 판 · 화면 꺼짐 방지 · 인터넷 끊김 표시 · 백업 알림 · 지점 되돌리기 */
+function pushHist(label){ hist.push({ label, pts: JSON.stringify(P.points), base: JSON.stringify(P.base) }); if (hist.length > 30) hist.shift(); }
+function undoPoint(){
+  const h = hist.pop(); if (!h) return;
+  P.points = JSON.parse(h.pts); P.base = JSON.parse(h.base);
+  if (ui.sel && !P.points.some(p => p.id === ui.sel)) ui.sel = null;
+  save(); renderAll(); toast('되돌렸습니다: ' + h.label);
+}
+const buzz = () => { try { navigator.vibrate && navigator.vibrate(25); } catch (e) { } };
+const newPts = () => P.sample ? 0 : P.points.filter(p => (p.c || 0) > (P.bkAt || 0)).length;
+const changed = () => !P.sample && (P.chgAt || 0) > (P.bkAt || 0) + 1500;
+function renderBk(){
+  const el = $('#bkN'); if (!el || !P) return; const n = newPts();
+  el.hidden = !(n || changed()); el.textContent = n || '!';
+  el.title = n ? `백업 뒤 새로 찍은 지점 ${n}개` : '백업 뒤 고친 내용이 있습니다';
+}
+function remindBackup(){ const n = newPts(); if (n && n % 10 === 0) setTimeout(() => toast(`백업하지 않은 지점이 ${n}개입니다 · 위 [백업 저장]을 눌러 주세요`), 900); }
+let wl = null, wlState = 'off', offReady = null;
+async function wake(on){
+  try {
+    if (!on) { if (wl) await wl.release(); wl = null; wlState = 'off'; }
+    else if (!('wakeLock' in navigator)) wlState = 'na';
+    else if (!wl || wl.released) { wl = await navigator.wakeLock.request('screen'); wlState = 'on'; wl.addEventListener('release', () => { wlState = ui.field ? 'lost' : 'off'; renderFStat(); }); }
+  } catch (e) { wlState = 'fail'; }
+  renderFStat();
+}
+document.addEventListener('visibilitychange', () => { if (ui.field && document.visibilityState === 'visible') wake(true); });
+addEventListener('online', () => renderFStat()); addEventListener('offline', () => renderFStat());
+async function checkOffline(){
+  try { offReady = !!(await caches.match(new URL('indoor.html', location.href).href, { ignoreSearch: true })) && !!(await caches.match(new URL('ts/access.js', location.href).href)); }
+  catch (e) { offReady = false; }
+  renderFStat();
+}
+function renderFStat(){
+  const el = $('#fStat'); if (!el || !ui.field) return;
+  const on = navigator.onLine, n = newPts(), ch = changed();
+  const w = { on: ['ok', '화면 켜둠 ✓'], na: ['warn', '화면 꺼짐 방지 안 됨 → 기기 자동 잠금 끄기'], fail: ['warn', '화면 꺼짐 방지 안 됨 → 화면 한 번 누르기'], lost: ['warn', '화면 꺼짐 방지 풀림 → 화면 한 번 누르기'], off: ['', '화면 꺼짐 방지 꺼짐'] }[wlState] || ['', ''];
+  el.innerHTML = `<span class="${w[0]}">${w[1]}</span>`
+    + (on ? '<span class="ok">인터넷 ✓</span>' : '<span class="bad">인터넷 끊김 · 기록은 계속 저장됨</span>')
+    + (offReady === false ? '<span class="warn">오프라인 준비 안 됨 → 인터넷에서 한 번 더 열기</span>' : offReady ? '<span class="ok">오프라인 ✓</span>' : '')
+    + (n || ch ? `<span class="bad">백업 안 함: ${n ? `새 지점 ${n}개` : '고친 내용 있음'}</span><button class="btn sm pri" id="fBk">지금 백업</button>` : '<span class="ok">백업 ✓</span>')
+    + (hist.length ? `<button class="btn sm" id="fUndo">↶ ${esc(hist[hist.length - 1].label)} 되돌리기</button>` : '');
+}
+document.addEventListener('pointerdown', () => { if (ui.field && (wlState === 'fail' || wlState === 'lost')) wake(true); }, true);
+$('#fStat').addEventListener('click', e => { if (e.target.id === 'fBk') $('#bBackup').click(); if (e.target.id === 'fUndo') undoPoint(); });
+const CHIPS = ['영상 끊김', '조종 끊김', '자동 복귀', '다시 연결됨', 'LTE 전환', '벽·문 통과'];
+function renderField(){
+  renderFStat(); renderBk();
+  const c = $('#fSheet'); if (!ui.field) { c.innerHTML = ''; return; }
+  const p = P.points.find(q => q.id === ui.sel), fl = f => (P.floors.find(q => q.id === f) || {}).name || '';
+  document.querySelector('main.wrap').classList.toggle('idle', !p);
+  if (!p) {
+    const m = ui.mode === 'pre' ? '전(동글 끔)' : ui.mode === 'post' ? '후(동글 켬)' : null;
+    c.innerHTML = `<h2>현장 기록 <button class="x2" id="fExit">현장 모드 끝내기</button></h2>
+      <div class="idle">${m ? `지금 <b>${esc(fl(ui.floor))} · ${m}</b> 기록 중입니다. 드론이 도착한 곳을 <b>도면에서 누르세요</b>.` : '<b class="go">먼저 위 「기록」에서 전(동글 끔) 또는 후(동글 켬)를 고르세요.</b>'}
+      ${P.base ? '' : '<br><span class="note">이륙 지점(★)을 먼저 찍으면 거리가 자동으로 계산됩니다 → 위 「기록」 → 「이륙 지점」</span>'}</div>
+      <div class="acts">${hist.length ? `<button class="btn" id="fUndo2">↶ ${esc(hist[hist.length - 1].label)} 되돌리기</button>` : ''}<span class="btn" style="text-align:center;cursor:default">${P.points.length}개 지점 기록됨</span></div>`;
+    return;
+  }
+  const big = k => `<div class="big" data-k="${k}">${['o', 'd', 'x'].map(v => `<button data-v="${v}" aria-pressed="${p[k] === v}">${v === 'o' ? '○ 유지' : v === 'd' ? '△ 지연' : '× 두절'}</button>`).join('')}</div>`;
+  const d = distOf(p);
+  c.innerHTML = `<h2><span>지점 ${p.n} <small>${p.mode === 'pre' ? '전 · 동글 끔' : '후 · 동글 켬'} · ${esc(fl(p.floor))} · ${esc(p.t || '')}${d != null ? ` · ${d.toFixed(1)} m` : ''}</small></span><button class="x2" id="fDone">닫기</button></h2>
+    <div class="lab2">영상</div>${big('video')}
+    <div class="lab2">조종</div>${big('ctrl')}
+    <div class="row" style="gap:18px;flex-wrap:wrap">
+      <div class="step"><span class="lab2">벽 수</span><button data-w="-1" aria-label="벽 하나 빼기">−</button><b>${p.walls ?? 0}</b><button data-w="1" aria-label="벽 하나 더하기">+</button></div>
+      <div class="step"><span class="lab2">지연(초)</span><input type="number" min="0" step="0.1" inputmode="decimal" data-f="delay" value="${p.delay ?? ''}"></div>
+    </div>
+    <div class="chips">${CHIPS.map(t => `<button data-c="${t}">${t}</button>`).join('')}</div>
+    <textarea data-f="note" placeholder="비고(눌러서 쓰기)">${esc(p.note)}</textarea>
+    <div class="acts"><button class="btn danger" id="fDel">지점 지우기</button><button class="btn pri" id="fNext">완료 · 다음 지점</button></div>`;
+}
+$('#fSheet').addEventListener('click', e => {
+  const t = e.target, p = P.points.find(q => q.id === ui.sel);
+  if (t.id === 'fExit') return setField(false);
+  if (t.id === 'fUndo2') return undoPoint();
+  if (!p) return;
+  const b = t.closest('.big button');
+  if (b) { p[b.parentElement.dataset.k] = b.dataset.v; save(); buzz(); refreshLight(); renderPoint(); renderField();
+    if (p.video && p.ctrl) toast(`지점 ${p.n}: ${stOf(p) === 'o' ? '유지' : stOf(p) === 'd' ? '지연' : '두절'}으로 기록했습니다`); return; }
+  if (t.dataset.w) { p.walls = Math.max(0, (p.walls || 0) + +t.dataset.w); save(); refreshLight(); renderField(); return; }
+  if (t.dataset.c) { p.note = p.note ? p.note + ', ' + t.dataset.c : t.dataset.c; save(); renderField(); return; }
+  if (t.id === 'fDel') { if (!confirm(`지점 ${p.n}을 지울까요?`)) return; pushHist(`지점 ${p.n} 지우기`); P.points = P.points.filter(q => q !== p); ui.sel = null; save(); renderAll(); return; }
+  if (t.id === 'fNext' || t.id === 'fDone') { if (t.id === 'fNext' && !(p.video && p.ctrl)) { if (!confirm('영상 · 조종 판정이 비어 있습니다. 그대로 넘어갈까요?')) return; } ui.sel = null; renderAll(); }
+});
+$('#fSheet').addEventListener('input', e => {
+  const p = P.points.find(q => q.id === ui.sel), k = e.target.dataset.f; if (!p || !k) return;
+  p[k] = k === 'note' ? e.target.value : (e.target.value === '' ? null : +e.target.value); save(); refreshLight();
+});
+function setField(on){
+  if (on && P.sample) {
+    if (!confirm('지금은 예시(가상) 자료입니다.\n예시 지점과 예시 도면을 지우고 실제 실증 기록을 시작할까요?\n(층 이름은 남고, 도면은 [층·도면 관리]에서 넣습니다)')) return;
+    leaveSample(); ui.floor = P.floors[0].id; save();
+  }
+  ui.field = on; document.documentElement.classList.toggle('field', on);
+  try { localStorage.setItem('taestep:indoor:field', on ? '1' : ''); } catch (e) { }
+  $('#bField').textContent = on ? '현장 모드 켜짐' : '현장 기록 모드';
+  if (on) { ui.view = '2d'; if (ui.mode === 'scale' || ui.mode === 'crop') ui.mode = 'off'; tool.pts = []; tool.crop = null;
+    wake(true); checkOffline(); try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) { } }
+  else { wake(false); document.querySelector('main.wrap').classList.remove('idle'); }
+  renderAll(); if (on) toast('현장 기록 모드 · 큰 단추로 바로 기록합니다');
+}
+$('#bField').onclick = () => setField(!ui.field);
+document.querySelectorAll('#segView,#segShow,#segTool').forEach(x => x.closest('.grp').classList.add('fhide'));
+addEventListener('beforeunload', e => { if (P && (newPts() || changed())) { e.preventDefault(); e.returnValue = ''; } });
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').then(() => setTimeout(checkOffline, 3000)).catch(() => { });
 
 /* ---------------- 시작 ---------------- */
 (async () => {
@@ -808,8 +1005,10 @@ $('#fPlan').onchange = async e => {
   document.documentElement.classList.add('ready');
   try { P = await DB.get('project'); } catch (e) { P = null; }
   if (!P || !Array.isArray(P.floors) || !P.floors.length) P = sampleProject();
+  if (P.bkAt == null) P.bkAt = Date.now();
   ui.floor = P.floors[0].id;
-  renderAll();
+  let f0 = ''; try { f0 = localStorage.getItem('taestep:indoor:field'); } catch (e) { }
+  if (f0 && !P.sample) setField(true); else renderAll();
 })();
 </script>
 </body>
