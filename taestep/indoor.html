@@ -8,7 +8,7 @@
 <title>실내 드론 투입 지도 — TAESTEP</title>
 <link rel="stylesheet" href="ts/fonts.css">
 <style>
-/* 실내 드론 투입 지도 (시제품 v0.3)
+/* 실내 드론 투입 지도 (시제품 v0.4)
    - 실증 측정 지점을 층별 도면 위에 기록하고, 동글 사용 전·후 도달 범위를 색으로 비교한다.
    - 자료는 이 기기의 브라우저(IndexedDB)에만 저장한다. 저장소·서버로 보내지 않는다. */
 :root{
@@ -156,6 +156,7 @@ a.btn{text-decoration:none;display:inline-block;color:var(--ink)}
 /* ---- 현장 기록 모드(v0.3): 태블릿 · 휴대폰으로 실증 당일 기록 ---- */
 .btn.field{background:#1d3a2c;border-color:#2f7a55;color:#bff5d9}
 html.field header.top .htools > :not(#bField):not(#bBackup):not(#modeSw){display:none}
+#demo .toast{z-index:90}
 html.field .bar .grp.fhide{display:none}
 html.field .bar .seg button,html.field .floors button{padding:12px 18px;font-size:17px}
 html.field .bar .grp > .lab{font-size:15px}
@@ -201,6 +202,47 @@ html.field #fSheet{display:block;border-color:#2f7a55}
 #fSheet .x2{border:1px solid var(--line);background:#0b1836;border-radius:9px;padding:4px 10px;font-size:14px}
 html.field aside.panel{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto}
 
+/* ---- 시연 재생(v0.4): 심사 · 보고 자리에서 기록을 순서대로 다시 보여 준다 ---- */
+#demo{position:fixed;inset:0;z-index:80;background:radial-gradient(120% 90% at 50% 0%,#132a5e 0%,#0a1530 55%,#060d20 100%);display:flex;flex-direction:column;color:var(--ink)}
+#demo[hidden]{display:none}
+.dm-top{display:flex;align-items:center;gap:14px;padding:clamp(8px,1.4vh,18px) clamp(14px,2vw,36px) 0}
+.dm-top b{font-size:clamp(18px,1.5vw,30px);font-weight:800;letter-spacing:-.01em}
+.dm-top .fl{font-size:clamp(18px,1.5vw,30px);font-weight:800;color:var(--sky)}
+.dm-top .sample{font-size:clamp(14px,1.05vw,22px);margin-left:auto}
+.dm-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:clamp(6px,1.2vh,16px) clamp(14px,2vw,36px);position:relative}
+.dm-map{position:relative;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.5);transition:opacity .5s}
+.dm-map img{display:block;width:100%;height:100%}
+.dm-map svg{position:absolute;inset:0;width:100%;height:100%}
+#dmOv g.pt.pop{animation:dmpop .55s cubic-bezier(.2,1.6,.4,1);transform-box:fill-box;transform-origin:center}
+@keyframes dmpop{from{transform:scale(0);opacity:0}}
+#dmOv .mk{animation:dmfade .5s ease-out}
+@keyframes dmfade{from{opacity:0}}
+.dm-card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4vh 6vw;animation:dmfade .6s ease-out}
+.dm-card[hidden]{display:none}
+.dm-card h2{margin:0 0 2vh;font-size:clamp(30px,4.2vw,84px);font-weight:900;letter-spacing:-.02em;line-height:1.15}
+.dm-card p{margin:0;font-size:clamp(18px,1.8vw,36px);color:var(--muted);line-height:1.5}
+.dm-card p b{color:var(--accent)}
+.dm-sum{width:min(1200px,90vw);display:flex;flex-direction:column;gap:clamp(10px,2.4vh,30px);text-align:left}
+.dm-sum .r{display:grid;grid-template-columns:clamp(60px,6vw,120px) 1fr clamp(150px,14vw,280px);gap:6px 18px;align-items:center}
+.dm-sum .nm{font-size:clamp(20px,1.9vw,38px);font-weight:800;grid-row:span 2}
+.dm-sum .tk{height:clamp(14px,1.6vh,22px);background:#0b1836;border-radius:99px;overflow:hidden}
+.dm-sum .tk i{display:block;height:100%;border-radius:99px;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.dm-sum .v{font-size:clamp(16px,1.35vw,28px);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.dm-sum .v.plus{color:var(--accent);font-weight:800;font-family:var(--sans)}
+.dm-cap{min-height:clamp(64px,11vh,140px);display:flex;align-items:center;justify-content:center;text-align:center;padding:0 clamp(14px,3vw,60px);
+  font-size:clamp(18px,1.9vw,38px);font-weight:700;line-height:1.35}
+.dm-cap .big{font-size:clamp(30px,3.4vw,68px);font-weight:900;color:var(--accent);margin-right:.4em}
+.dm-cap .sub{color:var(--muted);font-weight:600}
+.dm-cap span.in{animation:dmfade .45s ease-out}
+.dm-ctl{display:flex;align-items:center;gap:8px;padding:0 clamp(14px,2vw,36px) calc(clamp(8px,1.4vh,18px) + env(safe-area-inset-bottom))}
+.dm-ctl button{border:1px solid var(--line);background:rgba(19,36,77,.8);border-radius:10px;padding:8px 14px;font-weight:700;font-size:clamp(14px,.9vw,18px);white-space:nowrap}
+.dm-ctl button:hover{background:var(--card2)}
+.dm-prog{flex:1;height:6px;background:#0b1836;border-radius:99px;overflow:hidden;cursor:pointer}
+.dm-prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+#demo.idle .dm-ctl{opacity:.25;transition:opacity .6s} #demo.idle .dm-ctl:hover{opacity:1}
+@media (max-width:640px){ .dm-ctl{flex-wrap:wrap} .dm-prog{flex-basis:100%;order:9} .dm-ctl button{padding:7px 10px} }
+@media (max-height:560px){ .dm-ctl button{padding:5px 10px} .dm-cap{min-height:52px} }
+
 @media (max-width:1100px){
   main.wrap{grid-template-columns:1fr}
   html.field #fSheet{position:fixed;left:0;right:0;bottom:0;z-index:30;max-height:62vh;overflow:auto;border-radius:16px 16px 0 0;
@@ -245,11 +287,12 @@ html.field aside.panel{position:sticky;top:0;align-self:start;max-height:100vh;o
   <div class="brand">
     <a class="back" href="./">← TAESTEP</a>
     <h1>실내 드론 투입 지도</h1>
-    <span class="tag">시제품 v0.3</span>
+    <span class="tag">시제품 v0.4</span>
   </div>
   <div class="htools">
     <div id="modeSw" hidden></div>
     <button class="btn field" id="bField" data-admin>현장 기록 모드</button>
+    <button class="btn pri" id="bDemo" data-admin>▶ 시연 재생</button>
     <button class="btn" id="bSample" data-admin>예시 자료 보기</button>
     <button class="btn" id="bFloor" data-admin>층·도면 관리</button>
     <button class="btn" id="bCsv" data-admin>CSV 내려받기</button>
@@ -335,6 +378,12 @@ html.field aside.panel{position:sticky;top:0;align-self:start;max-height:100vh;o
   <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" id="bScaleNo">취소</button><button class="btn pri" id="bScaleOk">축척 맞추기</button></div>
 </dialog>
 
+<div id="demo" hidden role="dialog" aria-label="시연 재생">
+  <div class="dm-top"><b>실내 드론 투입 지도</b><span class="fl" id="dmFloor"></span><span class="sample" id="dmSample" hidden>예시(가상) 자료</span></div>
+  <div class="dm-stage" id="dmStage"><div class="dm-map" id="dmMap"><img id="dmImg" alt=""><svg id="dmOv" viewBox="0 0 1000 500" preserveAspectRatio="none"></svg></div><div class="dm-card" id="dmCard" hidden></div></div>
+  <div class="dm-cap" id="dmCap"></div>
+  <div class="dm-ctl"><button id="dmFirst" title="처음부터 (Home)">⏮ 처음</button><button id="dmPrev" title="이전 (←)">◀ 이전</button><button id="dmPlay" title="멈춤/재생 (Space)">❚❚ 멈춤</button><button id="dmNext" title="다음 (→)">다음 ▶</button><button id="dmSpeed" title="속도">속도 1×</button><div class="dm-prog" id="dmProg"><i id="dmBar"></i></div><button id="dmClose" title="닫기 (Esc)">닫기</button></div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script src="ts/store.js"></script>
@@ -359,6 +408,7 @@ const FLOOR_H = 4;      // 층 높이(m) 가정: 거리 계산에만 쓴다
 let P = null;           // 프로젝트
 const floorH = () => +(P && P.floorH) || FLOOR_H;
 let tool = { pts: [], crop: null, hover: null, undo: null };
+let demoVis = null, demoNew = null;   // 시연 재생: 보인 지점 · 방금 나온 지점
 let hist = [];          // 지점 되돌리기(찍기 · 지우기 · 옮기기), 최근 30번
 let ui = { field: false, floor: null, view: '2d', show: 'both', mode: 'off', sel: null, rotZ: -32, rotX: 58 };
 const $ = s => document.querySelector(s);
@@ -468,17 +518,17 @@ function reach(floorId, mode){
 function overlay(floorId, big){
   const f = P.floors.find(q => q.id === floorId); if (!f) return '';
   const ar = aspect(f), H = 1000 * ar, g = [];
-  const mw = big ? 0 : ($('#map').clientWidth || 1000), k = big ? 1.25 : Math.max(1, 640 / mw) * (ui.field ? 1.35 : 1);
+  const num = typeof big === 'number', mw = num ? big : big ? 0 : ($('#map').clientWidth || 1000), k = num ? Math.max(1, 640 / mw) * 1.1 : big ? 1.25 : Math.max(1, 640 / mw) * (ui.field ? 1.35 : 1);
   const r = 16 * k, glow = (big ? 80 : 90) * Math.min(k, 1.6), off = (ui.show === 'both' ? 15 : 0) * k;
   g.push(`<defs>${['o', 'd', 'x'].map(s => `<radialGradient id="gl${s}"><stop offset="0" stop-color="${hexOf(s)}" stop-opacity=".55"/><stop offset=".55" stop-color="${hexOf(s)}" stop-opacity=".22"/><stop offset="1" stop-color="${hexOf(s)}" stop-opacity="0"/></radialGradient>`).join('')}</defs>`);
   const modes = ui.show === 'both' ? ['pre', 'post'] : [ui.show];
   // 번짐(도달 범위 느낌)
-  modes.forEach(m => P.points.filter(p => p.floor === floorId && p.mode === m).forEach(p => {
+  modes.forEach(m => P.points.filter(p => p.floor === floorId && p.mode === m && (!demoVis || demoVis.has(p.id))).forEach(p => {
     const s = stOf(p) || 'd'; g.push(`<circle cx="${p.x * 1000}" cy="${p.y * H}" r="${glow}" fill="url(#gl${s})"/>`);
   }));
   // 이동 경로(번호 순서)
   modes.forEach(m => {
-    const pts = P.points.filter(p => p.floor === floorId && p.mode === m).sort((a, b) => a.n - b.n);
+    const pts = P.points.filter(p => p.floor === floorId && p.mode === m && (!demoVis || demoVis.has(p.id))).sort((a, b) => a.n - b.n);
     const start = (P.base && P.base.floor === floorId) ? [P.base] : [];
     const all = start.concat(pts);
     if (all.length > 1) {
@@ -487,9 +537,9 @@ function overlay(floorId, big){
     }
   });
   // 점
-  modes.forEach(m => P.points.filter(p => p.floor === floorId && p.mode === m).forEach(p => {
+  modes.forEach(m => P.points.filter(p => p.floor === floorId && p.mode === m && (!demoVis || demoVis.has(p.id))).forEach(p => {
     const s = stOf(p), cx = p.x * 1000, cy = p.y * H + (m === 'pre' ? -off : off), sel = ui.sel === p.id;
-    g.push(`<g data-id="${p.id}" class="pt">`);
+    g.push(`<g data-id="${p.id}" class="pt${p.id === demoNew ? ' pop' : ''}">`);
     if (sel) g.push(`<circle cx="${cx}" cy="${cy}" r="${r + 9 * k}" fill="none" stroke="#0a1530" stroke-width="${3 * k}" stroke-dasharray="5 4"/>`);
     g.push(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${hexOf(s)}" stroke="${m === 'pre' ? '#ffffff' : '#ff8a2a'}" stroke-width="${(m === 'pre' ? 3 : 4) * k}"/>`);
     if (s === 'x') { const q = 6 * k; g.push(`<path d="M${cx - q} ${cy - q}L${cx + q} ${cy + q}M${cx + q} ${cy - q}L${cx - q} ${cy + q}" stroke="#fff" stroke-width="${3.2 * k}" stroke-linecap="round"/>`); }
@@ -989,6 +1039,129 @@ $('#bField').onclick = () => setField(!ui.field);
 document.querySelectorAll('#segView,#segShow,#segTool').forEach(x => x.closest('.grp').classList.add('fhide'));
 addEventListener('beforeunload', e => { if (P && (newPts() || changed())) { e.preventDefault(); e.returnValue = ''; } });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').then(() => setTimeout(checkOffline, 3000)).catch(() => { });
+
+/* ---------------- 시연 재생(v0.4) ----------------
+   층마다: 이륙 → 기존 방식(동글 끔) 지점이 차례로 → 가장 먼 유지 지점 → 동글 켬 지점이 차례로 → 늘어난 거리. 끝에 층별 비교.
+   글은 그림 위에 얹지 않고 아래 띠(.dm-cap)에 둔다. 거리 꼬리표만 도면 위에 어두운 바탕으로 붙인다. */
+const DM = { steps: [], i: 0, playing: true, speed: 1, t: null, idle: null, saved: null };
+const JW = v => v === 'o' ? '유지' : v === 'd' ? '지연' : v === 'x' ? '두절' : '미기록';
+const fm = d => d == null ? '—' : d.toFixed(1) + ' m';
+function farPt(fid, mode){ let b = null, bd = -1; P.points.filter(p => p.floor === fid && p.mode === mode && stOf(p) === 'o').forEach(p => { const d = distOf(p); if (d != null && d > bd) { bd = d; b = p; } }); return b; }
+function buildSteps(){
+  const S = [], fls = P.floors.filter(f => P.points.some(p => p.floor === f.id));
+  const nP = P.points.length;
+  S.push({ dur: 3.2, card: 'title' });
+  fls.forEach(f => {
+    const pre = P.points.filter(p => p.floor === f.id && p.mode === 'pre').sort((a, b) => a.n - b.n);
+    const post = P.points.filter(p => p.floor === f.id && p.mode === 'post').sort((a, b) => a.n - b.n);
+    const a = reach(f.id, 'pre'), b = reach(f.id, 'post');
+    S.push({ dur: 2, floor: f.id, cap: `<span class="in">${esc(f.name)} · ${P.base && P.base.floor === f.id ? '★ 이륙 지점에서 출발합니다' : '측정 지점을 차례로 보여 드립니다'}</span>` });
+    if (pre.length) {
+      S.push({ dur: 1.8, floor: f.id, cap: '<span class="in">먼저 <b style="color:var(--pre)">기존 방식(동글 끔)</b>으로 들어갑니다</span>' });
+      pre.forEach(p => S.push({ dur: 1, floor: f.id, add: p.id, cap: capOf(p) }));
+      S.push({ dur: 2.6, floor: f.id, mark: ['pre'], cap: `<span class="in"><span class="sub">기존 방식 · 영상·조종이 유지된 가장 먼 곳</span>&nbsp; <b class="mono" style="color:var(--pre)">${fm(a)}</b></span>` });
+    }
+    if (post.length) {
+      S.push({ dur: 1.8, floor: f.id, mark: ['pre'], cap: '<span class="in">같은 건물을 <b style="color:var(--accent)">LTE 통신 동글을 켜고</b> 다시 들어갑니다</span>' });
+      post.forEach(p => S.push({ dur: 1, floor: f.id, add: p.id, mark: ['pre'], cap: capOf(p) }));
+      const plus = (b || 0) - (a || 0), ok = b != null && (a == null || b > a);
+      const cap = a == null && b == null ? '<span class="sub">두 방식 모두 영상·조종이 유지된 지점이 없습니다</span>'
+        : a == null ? `<span class="big">${fm(b)}</span><span class="sub">기존 방식은 유지된 지점 없음 → 동글을 켜면 ${fm(b)}까지 유지</span>`
+        : `<span class="big">${plus > 0 ? '+' : ''}${plus.toFixed(1)} m</span><span class="sub">기존 ${fm(a)} → 동글 ${fm(b)}</span>&nbsp; <b>${ok ? '· 가능성 있음' : '· 차이 없음'}</b>`;
+      S.push({ dur: 3.6, floor: f.id, mark: ['pre', 'post'], cap: `<span class="in">${cap}</span>` });
+    }
+  });
+  if (fls.length) S.push({ dur: 6, card: 'sum', cap: '<span class="in"><span class="sub">층별 · 영상과 조종이 모두 유지된 가장 먼 지점(이륙 지점에서 직선거리)</span></span>' });
+  return S;
+}
+function capOf(p){
+  const d = distOf(p);
+  return `<span class="in"><b>지점 ${p.n}</b> <span class="sub">${d != null ? `· ${d.toFixed(1)} m ` : ''}${p.walls != null ? `· 벽 ${p.walls}개 ` : ''}—</span> 영상 <b style="color:${colOf(p.video === 'o' ? 'o' : p.video === 'd' ? 'd' : p.video === 'x' ? 'x' : '')}">${JW(p.video)}</b> · 조종 <b style="color:${colOf(p.ctrl === 'o' ? 'o' : p.ctrl === 'd' ? 'd' : p.ctrl === 'x' ? 'x' : '')}">${JW(p.ctrl)}</b></span>`;
+}
+function dmState(i){
+  const st = { floor: null, vis: new Set(), last: null, step: DM.steps[i] };
+  for (let j = 0; j <= i; j++) { const s = DM.steps[j]; if (s.floor && s.floor !== st.floor) { st.floor = s.floor; st.vis = new Set(); } if (s.add) st.vis.add(s.add); }
+  st.last = st.step.add || null; return st;
+}
+function dmLayout(f){
+  const box = $('#dmStage').getBoundingClientRect(), pad = 24, ar = aspect(f);
+  const w = Math.max(100, Math.min(box.width - pad, (box.height - pad) / ar));
+  $('#dmMap').style.width = w + 'px'; $('#dmMap').style.height = w * ar + 'px'; return w;
+}
+function dmMarks(fid, modes, w){
+  const f = P.floors.find(q => q.id === fid), H = 1000 * aspect(f), k = Math.max(1, 640 / w) * 1.1, off = 15 * k;
+  return modes.map(m => { const p = farPt(fid, m); if (!p || !demoVis.has(p.id)) return '';
+    const t = fm(distOf(p)), fs = 22 * k, tw = t.length * fs * .62 + 20 * k, cx = p.x * 1000, cy = p.y * H + (m === 'pre' ? -off : off), y = m === 'pre' ? cy - 34 * k - fs : cy + 34 * k;
+    return `<g class="mk"><rect x="${cx - tw / 2}" y="${y}" width="${tw}" height="${fs * 1.5}" rx="${8 * k}" fill="#0a1530" stroke="${m === 'pre' ? '#9fb3e0' : '#ff8a2a'}" stroke-width="${2.5 * k}"/><text x="${cx}" y="${y + fs * 1.08}" font-size="${fs}" font-weight="800" text-anchor="middle" fill="${m === 'pre' ? '#c9d6f3' : '#ffb27a'}" font-family="sans-serif">${t}</text></g>`; }).join('');
+}
+function dmRender(){
+  const st = dmState(DM.i), s = st.step, card = $('#dmCard'), map = $('#dmMap');
+  $('#dmBar').style.width = ((DM.i + 1) / DM.steps.length * 100) + '%';
+  $('#dmCap').innerHTML = s.cap || '';
+  $('#dmPlay').textContent = DM.playing ? '❚❚ 멈춤' : '▶ 재생';
+  if (s.card) {
+    map.style.opacity = 0; card.hidden = false; $('#dmFloor').textContent = '';
+    if (s.card === 'title') {
+      const fls = P.floors.filter(f => P.points.some(p => p.floor === f.id)).length;
+      card.innerHTML = `<h2>같은 건물,<br>동글을 켜면 얼마나 더 들어가는가</h2><p>실내 드론 실증 기록 · <b>${fls}개 층 · ${P.points.length}개 지점</b><br>기존 방식(동글 끔)과 LTE 통신 동글 사용(동글 켬)을 같은 도면 위에서 비교합니다</p>`;
+    } else {
+      const rows = P.floors.map(f => ({ f, a: reach(f.id, 'pre'), b: reach(f.id, 'post') })).filter(r => r.a != null || r.b != null);
+      const mx = Math.max(10, ...rows.map(r => Math.max(r.a || 0, r.b || 0)));
+      card.innerHTML = `<h2 style="font-size:clamp(26px,2.8vw,56px)">층별 도달 거리 비교</h2><div class="dm-sum">${rows.map(r => { const pl = (r.b || 0) - (r.a || 0);
+        return `<div class="r"><span class="nm">${esc(r.f.name)}</span><div class="tk"><i data-w="${(r.a || 0) / mx * 100}" style="background:var(--pre)"></i></div><span class="v">기존 ${r.a == null ? '유지 지점 없음' : fm(r.a)}</span>
+          <div class="tk"><i data-w="${(r.b || 0) / mx * 100}" style="background:var(--accent)"></i></div><span class="v plus">동글 ${fm(r.b)}${r.a != null && r.b != null ? ` (${pl > 0 ? '+' : ''}${pl.toFixed(1)})` : ''}</span></div>`; }).join('')}</div>`;
+      requestAnimationFrame(() => requestAnimationFrame(() => card.querySelectorAll('.tk i').forEach(i => i.style.width = i.dataset.w + '%')));
+    }
+  } else {
+    card.hidden = true; map.style.opacity = 1;
+    const f = P.floors.find(q => q.id === st.floor); $('#dmFloor').textContent = f ? f.name : '';
+    const src = f.img || planBlank(f.name); if ($('#dmImg').getAttribute('src') !== src) $('#dmImg').src = src;
+    const w = dmLayout(f), H = 1000 * aspect(f);
+    demoVis = st.vis; demoNew = st.last;
+    $('#dmOv').setAttribute('viewBox', `0 0 1000 ${H}`);
+    $('#dmOv').innerHTML = overlay(f.id, w) + dmMarks(f.id, s.mark || [], w);
+    demoVis = null; demoNew = null;
+  }
+}
+function dmGo(i, keepPlay){ clearTimeout(DM.t); DM.i = Math.max(0, Math.min(DM.steps.length - 1, i)); dmRender(); if (DM.playing) dmTick(); }
+function dmTick(){ clearTimeout(DM.t); const s = DM.steps[DM.i]; DM.t = setTimeout(() => { if (DM.i >= DM.steps.length - 1) { DM.playing = false; dmRender(); return; } DM.i++; dmRender(); dmTick(); }, s.dur * 1000 / DM.speed); }
+function dmOpen(){
+  if (!P.points.length) { toast('기록된 지점이 없습니다 · [예시 자료 보기]로 예시 시연을 볼 수 있습니다'); return; }
+  DM.saved = { show: ui.show, sel: ui.sel }; ui.show = 'both'; ui.sel = null;
+  DM.steps = buildSteps(); DM.i = 0; DM.playing = true;
+  $('#dmSample').hidden = !P.sample; $('#demo').hidden = false; document.body.style.overflow = 'hidden';
+  try { document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => { }); } catch (e) { }
+  dmRender(); dmTick(); dmPoke();
+}
+function dmClose(){
+  clearTimeout(DM.t); clearTimeout(DM.idle); $('#demo').hidden = true; document.body.style.overflow = '';
+  if (DM.saved) { ui.show = DM.saved.show; ui.sel = DM.saved.sel; }
+  try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) { }
+  renderAll();
+}
+function dmPoke(){ $('#demo').classList.remove('idle'); clearTimeout(DM.idle); DM.idle = setTimeout(() => $('#demo').classList.add('idle'), 2500); }
+$('#bDemo').onclick = dmOpen;
+$('#dmClose').onclick = dmClose;
+$('#dmFirst').onclick = () => { DM.playing = true; dmGo(0); };
+$('#dmPrev').onclick = () => dmGo(DM.i - 1);
+$('#dmNext').onclick = () => dmGo(DM.i + 1);
+$('#dmPlay').onclick = () => { DM.playing = !DM.playing; if (DM.playing && DM.i >= DM.steps.length - 1) DM.i = 0; dmGo(DM.i); };
+$('#dmSpeed').onclick = () => { DM.speed = DM.speed === 1 ? 2 : DM.speed === 2 ? 0.5 : 1; $('#dmSpeed').textContent = '속도 ' + DM.speed + '×'; if (DM.playing) dmTick(); };
+$('#dmProg').onclick = e => { const r = e.currentTarget.getBoundingClientRect(); dmGo(Math.floor((e.clientX - r.left) / r.width * DM.steps.length)); };
+$('#demo').addEventListener('pointermove', dmPoke);
+$('#dmStage').addEventListener('click', () => { DM.playing = !DM.playing; dmGo(DM.i); dmPoke(); });
+addEventListener('keydown', e => {
+  if ($('#demo').hidden) return;
+  const k = e.key;
+  if (k === 'Escape') { e.preventDefault(); dmClose(); }
+  else if (k === ' ' || k === 'Enter') { e.preventDefault(); $('#dmPlay').click(); }
+  else if (k === 'ArrowRight' || k === 'PageDown') { e.preventDefault(); dmGo(DM.i + 1); }
+  else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); dmGo(DM.i - 1); }
+  else if (k === 'Home') { e.preventDefault(); dmGo(0); }
+  dmPoke();
+});
+addEventListener('resize', () => { if (!$('#demo').hidden) dmRender(); });
+document.addEventListener('fullscreenchange', () => { if (!$('#demo').hidden) setTimeout(dmRender, 60); });
 
 /* ---------------- 시작 ---------------- */
 (async () => {
