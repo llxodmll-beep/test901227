@@ -57,6 +57,7 @@ jobs:
           $runs = @(
             @('1-button', @('--demo')),
             @('2-expanded', @('--demo', '--expand')),
+            @('2b-send-window', @('--demo', '--send')),
             @('3-calendar', @('--demo', '--cal')),
             @('3b-week', @('--demo', '--week')),
             @('4-edit', @('--demo', '--edit')),
@@ -71,7 +72,7 @@ jobs:
           foreach ($r in $runs) {
             Start-Process $exe -ArgumentList $r[1]
             Start-Sleep 10; Shot $r[0]
-            Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process
+            Get-Process TaeTools, msedge, chrome -ErrorAction SilentlyContinue | Stop-Process -Force
             Start-Sleep 2
           }
           # 자주 연 파일 별 표시(세 번째 결과를 연 것으로 친 뒤)

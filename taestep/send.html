@@ -179,7 +179,11 @@ function paint(){const m=$('#main');if(!m.dataset.ready)return;
   $('#out').innerHTML=queue.map(q=>`<div class="it"><span class="tag" style="--c:${kind({name:q.file.name})[1]}">${esc(kind({name:q.file.name})[0])}</span><div class="meta"><div class="nm">${esc(q.file.name)}</div><div class="sub">${fsize(q.file.size)} · ${esc(q.state)}</div><div class="bar"><i style="width:${Math.round(q.done*100)}%"></i></div></div></div>`).join('')+out.slice().reverse().map(it=>row(it,true)).join('');
   $('#outCard').hidden=!(queue.length||out.length);
   document.title=(inc.length?`(${inc.length}) `:'')+'전송함 · TAESTEP';
+  const fresh=inc.filter(x=>!seen.has(x.id));
+  if(fresh.length&&document.hidden&&window.Notification&&Notification.permission==='granted'){try{const n=new Notification('전송함에 새로 도착 '+fresh.length+'개',{body:fresh.map(x=>x.text!=null?'글: '+x.text.slice(0,40):x.name).slice(0,3).join('\n'),tag:'taestep-send'});n.onclick=()=>{window.focus();n.close()}}catch(e){}}
   inc.forEach(x=>seen.add(x.id));lsset('taestep:sendSeen',[...seen].slice(-200))}
+// 창을 가려 둔 동안 새로 도착하면 알림(처음 한 번 누를 때 허락을 묻는다)
+addEventListener('pointerdown',()=>{try{if(window.Notification&&Notification.permission==='default')Notification.requestPermission()}catch(e){}},{once:true});
 function shell(){const m=$('#main');m.dataset.ready='1';
   m.innerHTML=`<div class="banner" id="tok" hidden></div>
   <section class="card"><div class="drop" id="drop"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0-5 5m5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>

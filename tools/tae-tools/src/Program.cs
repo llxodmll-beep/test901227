@@ -36,7 +36,7 @@ namespace TaeTools
             string quickText = null;
             int ki = Array.IndexOf(args, "--quick");
             if (ki >= 0 && ki + 1 < args.Length) quickText = args[ki + 1];
-            string open = quickText != null ? "quick" : args.Contains("--expand") ? "expand" : args.Contains("--week") ? "week" : args.Contains("--cal") ? "cal" : args.Contains("--edit") ? "edit" : args.Contains("--setup") ? "setup" : args.Contains("--jump") ? "jump" : null;
+            string open = quickText != null ? "quick" : args.Contains("--expand") ? "expand" : args.Contains("--send") ? "send" : args.Contains("--week") ? "week" : args.Contains("--cal") ? "cal" : args.Contains("--edit") ? "edit" : args.Contains("--setup") ? "setup" : args.Contains("--jump") ? "jump" : null;
 
             try { QuickFind.Native.SetProcessDPIAware(); } catch { }
             Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
@@ -82,6 +82,7 @@ namespace TaeTools
                     {
                         t.Stop();
                         if (open == "expand") host.Dock.SetExpanded(true);
+                        else if (open == "send") host.OpenSend(host.Dock.Center);
                         else
                         {
                             host.Plan.ShowMain();

@@ -1,4 +1,4 @@
-# TAE 업무 도구 — 펼쳐지는 입체 단추 그림 두 개(파일 찾기 · 업무 달력)
+# TAE 업무 도구 — 펼쳐지는 입체 단추 그림 세 개(파일 찾기 · 업무 달력 · 파일 주고받기)
 #  남색 유리구슬(위 광택 · 아래 청록 반사광) 위에 입체 돋보기 / 입체 달력장.
 #  달력장의 날짜 숫자는 프로그램이 그날그날 그린다(PAGE 비율을 Dock.cs 와 맞춤).
 import os, sys
@@ -144,6 +144,32 @@ def cal_glyph():
     lay = Image.alpha_composite(lay, mask_layer((10, 20, 50), ol))
     return lay
 
+def send_glyph():
+    """파일 주고받기: 올리는 흰 화살표(왼쪽) + 받는 주황 화살표(오른쪽)"""
+    lay = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    def arrow(cx, top, bot, up):
+        m = Image.new('L', (S, S), 0); d = ImageDraw.Draw(m)
+        hw, sw, hh = S * 0.115, S * 0.045, S * 0.13      # 머리 반폭 · 몸통 반폭 · 머리 높이
+        if up:
+            tip, base = top, top + hh
+            d.polygon([(cx, tip), (cx + hw, base), (cx - hw, base)], fill=255)
+            d.rounded_rectangle([cx - sw, base - S * 0.01, cx + sw, bot], S * 0.02, fill=255)
+        else:
+            tip, base = bot, bot - hh
+            d.polygon([(cx, tip), (cx + hw, base), (cx - hw, base)], fill=255)
+            d.rounded_rectangle([cx - sw, top, cx + sw, base + S * 0.01], S * 0.02, fill=255)
+        return m
+    up = arrow(S * 0.385, S * 0.25, S * 0.70, True)
+    dn = arrow(S * 0.615, S * 0.30, S * 0.75, False)
+    for m, c0, c1 in ((up, (255, 255, 255), (170, 205, 245)), (dn, (255, 170, 100), (215, 85, 20))):
+        lay = Image.alpha_composite(lay, soft_shadow(m, S * 0.012, S * 0.03, S * 0.02, 160))
+        lay.paste(vgrad((0, S * 0.25, 0, S * 0.75), c0, c1), (0, 0), m)
+        # 위쪽 가장자리 빛
+        hl = m.filter(ImageFilter.GaussianBlur(S * 0.004))
+        top = Image.new('L', (S, S), 0); ImageDraw.Draw(top).rectangle([0, 0, S, S * 0.45], fill=90)
+        lay = Image.alpha_composite(lay, mask_layer((255, 255, 255), ImageChops.multiply(ImageChops.subtract(m, m.filter(ImageFilter.MinFilter(9))), top)))
+    return lay
+
 def make(glyph):
     img = sphere()
     img = Image.alpha_composite(img, glyph)
@@ -154,10 +180,11 @@ if __name__ == '__main__':
     out = os.path.join(HERE, 'src')
     a = make(search_glyph()); a.save(os.path.join(out, 'dock-search.png'))
     b = make(cal_glyph()); b.save(os.path.join(out, 'dock-cal.png'))
+    c = make(send_glyph()); c.save(os.path.join(out, 'dock-send.png'))
     if len(sys.argv) > 1:
-        bg = Image.new('RGBA', (760, 300), (12, 20, 40, 255))
-        for i, im in enumerate([a, b]):
+        bg = Image.new("RGBA", (1000, 300), (12, 20, 40, 255))
+        for i, im in enumerate([a, b, c]):
             s2 = im.resize((240, 240), Image.LANCZOS); bg.paste(s2, (20 + i * 260, 30), s2)
-        s3 = a.resize((64, 64), Image.LANCZOS); bg.paste(s3, (560, 40), s3)
-        s4 = b.resize((64, 64), Image.LANCZOS); bg.paste(s4, (640, 40), s4)
+        s3 = a.resize((64, 64), Image.LANCZOS); bg.paste(s3, (800, 40), s3)
+        s4 = c.resize((64, 64), Image.LANCZOS); bg.paste(s4, (880, 40), s4)
         bg.save(os.path.join(sys.argv[1], 'dockicons.png'))
