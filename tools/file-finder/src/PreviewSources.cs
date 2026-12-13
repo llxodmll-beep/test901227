@@ -150,6 +150,10 @@ namespace QuickFind
         /// <summary>복합 문서 안의 흐름(stream)을 이름으로 꺼낸다. 없으면 null</summary>
         public static Dictionary<string, byte[]> Cfb(string path, params string[] want)
         {
+            return Cfb(path, n => want.Any(w => string.Equals(w, n, StringComparison.OrdinalIgnoreCase)));
+        }
+        public static Dictionary<string, byte[]> Cfb(string path, Func<string, bool> want)
+        {
             var res = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
             byte[] f;
             using (var fs = File.OpenRead(path))
@@ -196,7 +200,7 @@ namespace QuickFind
                 string name = Encoding.Unicode.GetString(dir, e, nl - 2);
                 int start = BitConverter.ToInt32(dir, e + 116); long size = BitConverter.ToUInt32(dir, e + 120);
                 if (type == 5) { mini = chain(start, size); miniFat = chain(miniFatStart, -1); continue; }
-                if (type != 2 || !want.Any(w => string.Equals(w, name, StringComparison.OrdinalIgnoreCase))) continue;
+                if (type != 2 || !want(name)) continue;
                 if (size > 64L * 1024 * 1024) continue;
                 if (size >= miniCut) res[name] = chain(start, size);
                 else res[name] = MiniRead(mini, miniFat, mss, start, size);

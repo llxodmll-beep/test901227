@@ -54,6 +54,8 @@ namespace QuickFind
 
         public readonly Settings Cfg = new Settings(Path.Combine(DataDir, "settings.ini"));
         public volatile FileIndex Index;
+        public ContentIndex Content;               // 본문 목록(문서 안 글)
+        volatile bool quitting;
         public volatile bool Scanning;
         public int ScanCount;
         public event Action Changed;              // 목록 상태가 바뀌면 (화면 글 갱신용)
@@ -81,6 +83,9 @@ namespace QuickFind
             try { if (File.Exists(CacheFile)) { var c = FileIndex.Load(CacheFile); if (c != null && c.IncludeAll == IncludeAll) Index = c; } }
             catch { }
             dirtyVersion = Index.Version;
+            Content = new ContentIndex(Path.Combine(DataDir, "content.bin"));
+            Content.Changed += FireChanged;
+            StartContentLoop(demoQuery != null);
 
             Search = new SearchForm(this);
             if (!Hosted) { Button = new FloatButton(this); Button.Show(); }
@@ -170,6 +175,32 @@ namespace QuickFind
             th.IsBackground = true;
             th.Priority = ThreadPriority.BelowNormal;
             th.Start();
+        }
+
+        /// <summary>본문 목록: 파일 목록을 다 만든 뒤 뒤에서 천천히 문서를 읽고, 그 뒤로는 3분마다 바뀐 문서만 다시 읽는다</summary>
+        void StartContentLoop(bool demo)
+        {
+            if (Environment.GetEnvironmentVariable("TAETOOLS_NO_BODY") != null) return;
+            var th = new Thread(() =>
+            {
+                Thread.Sleep(demo ? 500 : 8000);
+                int seen = -1;
+                while (!quitting)
+                {
+                    try
+                    {
+                        var x = Index;
+                        if (!Scanning && x.Count > 0 && x.Version != seen)
+                        {
+                            seen = x.Version;
+                            Content.Sync(x, () => quitting || Scanning || x != Index);
+                        }
+                    }
+                    catch { }
+                    for (int i = 0; i < (demo ? 10 : 180) && !quitting; i++) Thread.Sleep(1000);
+                }
+            });
+            th.IsBackground = true; th.Priority = ThreadPriority.Lowest; th.Start();
         }
 
         public void SaveNow()
@@ -283,6 +314,7 @@ namespace QuickFind
 
         public void Quit()
         {
+            quitting = true;
             StopWatchers();
             try { applyTimer.Dispose(); } catch { }
             if (!Scanning && Index.Version != dirtyVersion) SaveNow();

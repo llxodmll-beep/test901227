@@ -226,6 +226,29 @@ namespace TaePlan
                     moreHits.Add(new KeyValuePair<Rectangle, DateTime>(mr, d));
                 }
             }
+            // 여러 날 일정의 제목: 이어진 띠 폭 전체에 한 번만(칸마다 잘리지 않게)
+            foreach (var grp in barSegs.GroupBy(b => b.E))
+            {
+                var segs = grp.OrderBy(b => b.R.Y).ThenBy(b => b.R.X).ToList();
+                for (int a = 0; a < segs.Count; a++)
+                {
+                    if (!segs[a].First) continue;
+                    var u = segs[a].R;
+                    for (int b2 = a + 1; b2 < segs.Count; b2++)
+                    {
+                        var nx = segs[b2].R;
+                        if (nx.Y != u.Y || nx.X - u.Right > S(16) || segs[b2].First) break;
+                        u = Rectangle.FromLTRB(u.Left, u.Top, nx.Right, u.Bottom);
+                    }
+                    var ev = segs[a].E; bool im = segs[a].InMonth;
+                    var tr = new Rectangle(u.X + S(9), u.Y, u.Width - S(12), u.Height);
+                    var fc = ev.Done ? Theme.Dim : Theme.Text;
+                    if (!im) fc = Color.FromArgb(120, fc);
+                    using (var f = ev.Done ? new Font(fChip, FontStyle.Strikeout) : null)
+                        TextRenderer.DrawText(g, ev.CleanTitle, f ?? fChip, tr, fc, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis);
+                }
+            }
+            barSegs.Clear();
             // 끄는 중인 일정 그림자
             if (dragging && downHit != null)
             {
@@ -265,6 +288,7 @@ namespace TaePlan
                 using (var b = new SolidBrush(Color.FromArgb(a, c))) g.FillEllipse(b, cr.X + S(6), cr.Y + cr.Height / 2f - S(3), S(6), S(6));
             }
             g.SmoothingMode = SmoothingMode.Default;
+            if (multi && alpha == 255) { barSegs.Add(new BarSeg { E = ev, R = cr, First = first, InMonth = inMonth }); return; }
             if (!first) return;
             var tr = new Rectangle(cr.X + (ev.AllDay ? S(9) : S(16)), cr.Y, cr.Width - (ev.AllDay ? S(12) : S(19)), cr.Height);
             const TextFormatFlags F = TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine;
@@ -277,7 +301,7 @@ namespace TaePlan
                     // 시각은 흐리게, 제목은 또렷하게
                     string tm = ev.Start.ToString("H:mm");
                     var tsz = TextRenderer.MeasureText(g, tm, fTime, Size.Empty, TextFormatFlags.NoPadding);
-                    if (tr.Width > tsz.Width + S(30))
+                    if (tr.Width > tsz.Width + S(78))   // 좁으면 시각을 빼고 제목을 살린다
                     {
                         TextRenderer.DrawText(g, tm, fTime, new Rectangle(tr.X, tr.Y, tsz.Width, tr.Height), inMonth ? Theme.Muted : Color.FromArgb(110, Theme.Muted), F);
                         tr = new Rectangle(tr.X + tsz.Width + S(5), tr.Y, tr.Width - tsz.Width - S(5), tr.Height);
@@ -306,6 +330,23 @@ namespace TaePlan
             for (int i = 0; i < Rows * 7; i++) if (Cell(i).Contains(p)) return GridStart.AddDays(i);
             return null;
         }
+        sealed class BarSeg { public Ev E; public Rectangle R; public bool First, InMonth; }
+        readonly List<BarSeg> barSegs = new List<BarSeg>();
+        readonly ToolTip tip = new ToolTip { InitialDelay = 450, ReshowDelay = 150, AutoPopDelay = 12000 };
+        Ev tipEv;
+        void ShowTip(Hit h)
+        {
+            var ev = h == null ? null : h.E;
+            if (ev == tipEv) return;
+            tipEv = ev;
+            if (ev == null) { tip.SetToolTip(this, null); return; }
+            string when = ev.AllDay
+                ? ((ev.End - ev.Start).TotalDays > 1 ? ev.Start.ToString("M/d") + " ~ " + ev.End.AddDays(-1).ToString("M/d") : ev.Start.ToString("M/d (ddd)")) + " · 하루 종일"
+                : ev.Start.ToString("M/d (ddd) H:mm") + " ~ " + ev.End.ToString("H:mm");
+            string t = ev.CleanTitle + "\n" + when;
+            if (!string.IsNullOrEmpty(ev.Loc)) t += "\n" + ev.Loc;
+            tip.SetToolTip(this, t);
+        }
         Hit HitAt(Point p) { return hits.LastOrDefault(h => h.R.Contains(p)); }
 
         protected override void OnMouseDown(MouseEventArgs e)
@@ -325,7 +366,9 @@ namespace TaePlan
             }
             else
             {
-                Cursor = HitAt(e.Location) != null ? Cursors.Hand : Cursors.Default;
+                var hh = HitAt(e.Location);
+                Cursor = hh != null ? Cursors.Hand : Cursors.Default;
+                ShowTip(hh);
                 var hd = DayAt(e.Location);
                 if (hd != hoverDay) { hoverDay = hd; Invalidate(); }
             }

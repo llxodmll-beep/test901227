@@ -30,6 +30,9 @@ jobs:
           Copy-Item 'taestep/media/promo-ryu-voucher-A4.pdf' 'tools/file-finder/test/sample.pdf'
           Copy-Item 'tools/file-finder/test/sample.pdf' (Join-Path $d '드론 교육 안내문.pdf')
           Copy-Item 'tools/file-finder/test/sample.hwp' (Join-Path $d '드론 교육 옛 계획.hwp')
+          Copy-Item 'tools/file-finder/test/body.hwp' (Join-Path $d '교육 준비 회의.hwp')
+          Copy-Item 'tools/file-finder/test/body.pdf' (Join-Path $d '자격인증 안내.pdf')
+          Copy-Item 'tools/file-finder/test/body.docx' (Join-Path $d '운영 메모.docx')
           $env:TAETOOLS_TESTFILES = (Resolve-Path 'tools/file-finder/test').Path
           $p = Start-Process -FilePath install\TaeTools.exe -ArgumentList '--selftest', $env:USERPROFILE, "$env:RUNNER_TEMP\st.txt" -Wait -PassThru
           Get-Content "$env:RUNNER_TEMP\st.txt"
@@ -111,6 +114,15 @@ jobs:
             Start-Sleep 2
           }
           $env:TAETOOLS_DEMO_PICK = $null
+          # 본문 찾기: 이름에는 없고 파일 안에만 있는 낱말
+          $env:TAETOOLS_DEMO_PICK = '0'
+          Start-Process $exe -ArgumentList @('--demo', '--search', '비행승인')
+          Start-Sleep 30; Shot '5h-body-search'
+          Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process
+          $env:TAETOOLS_DEMO_PICK = $null
+          Start-Process $exe -ArgumentList @('--demo', '--cal')
+          Start-Sleep 10; Shot '3c-calendar-polish'
+          Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process
           "--- error.log ---"
           Get-Content "$env:LOCALAPPDATA\TaeTools\error.log" -ErrorAction SilentlyContinue
       - name: Print screenshots (base64 jpg)
