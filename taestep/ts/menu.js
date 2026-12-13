@@ -1,5 +1,5 @@
 /* TAESTEP 메뉴 건너가기 — 교안 · 드론 · 문서 화면 위쪽에서 다른 메뉴로 한 번에 간다(메인을 거치지 않게).
-   · <script src="ts/menu.js" data-cur="deck|drone|doc"> 로 지금 메뉴를 알려 준다.
+   · <script src="ts/menu.js" data-cur="deck|drone|doc|send"> 로 지금 메뉴를 알려 준다.
    · 드론 · 문서는 관리자 전용이라 관리자에게만 보인다(access.js 가 html 에 is-admin 을 붙인다). */
 'use strict';
 (() => {
@@ -13,7 +13,7 @@
 @media (pointer:coarse){.tsm a{min-height:34px;padding:0 12px}}
 @media print{.tsm{display:none!important}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-  const it = [['home', '홈', './', 0], ['deck', '교안', './#slides', 0], ['drone', '드론', 'drone.html', 1], ['doc', '문서', 'doc.html', 1]];
+  const it = [['home', '홈', './', 0], ['deck', '교안', './#slides', 0], ['drone', '드론', 'drone.html', 1], ['doc', '문서', 'doc.html', 1], ['send', '전송', 'send.html', 1]];
   const nav = document.createElement('nav'); nav.className = 'tsm'; nav.setAttribute('aria-label', 'TAESTEP 메뉴');
   nav.innerHTML = it.map(([k, t, h, adm]) => `<a href="${h}"${k === cur ? ' class="on" aria-current="page"' : ''}${adm ? ' data-adm' : ''}>${t}</a>`).join('');
   const put = () => { const back = document.querySelector('header.top a.back'); if (back) { back.replaceWith(nav); return; } const b = document.querySelector('.hm-top .brand'); if (b) b.after(nav); };

@@ -1,14 +1,23 @@
 /* TAESTEP 서비스 워커 — 인터넷이 될 때는 늘 최신 화면, 끊겼을 때만 받아 둔 사본으로 연다 (교안·그림·GitHub 요청은 건드리지 않음) */
-const CACHE = 'taestep-v104';
+const CACHE = 'taestep-v105';
 const safe = p => { try { return decodeURIComponent(p); } catch (e) { return p; } };
 const DCACHE = 'tsdata-v1'; // 교안 · 그림 보관 (앱 판이 바뀌어도 지우지 않는다)
 const DATA = /\/taestep\/(decks\/[^/]+\.json|media\/.+\.(json|png|jpe?g|webp|gif|svg))$|\/assets\/.+\.(png|jpe?g|webp|gif|svg)$/i;
-const CORE = ['./', 'index.html', 'studio.html', 'play.html', 'doc.html', 'indoor.html', 'device.html', 'ts/device.js', 'ts/menu.js', 'ts/engine.css', 'ts/app.css', 'ts/art/gate-hero1f.jpg', 'ts/art/emblem.webp', 'ts/art/epaulette.webp', 'ts/art/gate-hero2.jpg', 'ts/art/gate-hero3c.jpg', 'ts/art/emblem-ifa.png', 'ts/art/emblem-center.png', 'ts/fonts.css', 'ts/icons.js', 'ts/engine.js', 'ts/store.js', 'ts/access.js', 'ts/hwpx-report.js', 'ts/edit.js', 'ts/export.js', 'ts/outline.js', 'ts/check.js', 'ts/pptx.js', 'ts/home.js', 'ts/gate.js', 'ts/studio.js', 'ts/play.js', 'icon.svg', 'manifest.webmanifest', 'ts/fonts-serif.css', 'ts/vendor/katex/katex.min.css'];
+const CORE = ['./', 'index.html', 'studio.html', 'play.html', 'doc.html', 'send.html', 'indoor.html', 'device.html', 'ts/device.js', 'ts/menu.js', 'ts/engine.css', 'ts/app.css', 'ts/art/gate-hero1f.jpg', 'ts/art/emblem.webp', 'ts/art/epaulette.webp', 'ts/art/gate-hero2.jpg', 'ts/art/gate-hero3c.jpg', 'ts/art/emblem-ifa.png', 'ts/art/emblem-center.png', 'ts/fonts.css', 'ts/icons.js', 'ts/engine.js', 'ts/store.js', 'ts/access.js', 'ts/hwpx-report.js', 'ts/edit.js', 'ts/export.js', 'ts/outline.js', 'ts/check.js', 'ts/pptx.js', 'ts/home.js', 'ts/gate.js', 'ts/studio.js', 'ts/play.js', 'icon.svg', 'manifest.webmanifest', 'ts/fonts-serif.css', 'ts/vendor/katex/katex.min.css'];
 /* 명조 글꼴 조각(3MB 남짓)은 설치를 막지 않고 뒤에서 받아 둔다 */
 const extras = () => fetch('ts/fonts/serif700/index.json').then(r => r.ok ? r.json() : []).then(l => caches.open(CACHE).then(c => l.reduce((p, u) => p.then(() => c.match(u)).then(m => m || fetch(u).then(r => r.ok ? c.put(u, r) : null)).catch(() => null), Promise.resolve()))).catch(() => null);
 self.addEventListener('activate', e => { e.waitUntil(extras()); });
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => fetch(u, { cache: 'reload' }).then(r => r.ok ? c.put(u, r) : null).catch(() => null))))); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('taestep-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+/* 휴대폰 [공유] → TAESTEP: 공유한 파일 · 글을 이 기기(IndexedDB 'taestep-share')에 잠깐 담고 전송함을 연다 — 전송함이 꺼내서 암호화해 보낸 뒤 지운다 */
+const shareDb = () => new Promise((res, rej) => { const r = indexedDB.open('taestep-share', 1); r.onupgradeneeded = () => r.result.createObjectStore('q', { keyPath: 'k', autoIncrement: true }); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+async function shareIn(req) {
+  try { const fd = await req.formData(); const files = fd.getAll('files').filter(f => f && typeof f === 'object' && f.size > 0).map(f => ({ name: f.name, type: f.type, blob: f }));
+    const text = ['title', 'text', 'url'].map(k => fd.get(k)).filter(v => typeof v === 'string' && v.trim()).join('\n');
+    if (files.length || text) { const db = await shareDb(); await new Promise((res, rej) => { const t = db.transaction('q', 'readwrite'); t.objectStore('q').add({ at: Date.now(), files, text }); t.oncomplete = res; t.onerror = () => rej(t.error); }); } } catch (e) { }
+  return Response.redirect(new URL('send.html?shared=1', self.registration.scope).href, 303);
+}
+self.addEventListener('fetch', e => { const u = new URL(e.request.url); if (e.request.method === 'POST' && u.origin === location.origin && /\/send\.html$/.test(u.pathname) && u.searchParams.has('share')) e.respondWith(shareIn(e.request)); });
 /* 큰 영상: …/bigvideo/소유자/저장소/꼬리표/조각수-조각크기-전체크기/이름.mp4 → 요청한 구간이 든 조각을 저장소에서 받아 보낸다 (조각 = raw.githubusercontent.com/소유자/저장소/꼬리표/p0000 …) */
 const BIG = /\/bigvideo\/([^\/]+)\/([^\/]+)\/([^\/]+)\/(\d+)-(\d+)-(\d+)\/([^\/]+)$/;
 function bigVideo(req, m) {
