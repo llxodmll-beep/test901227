@@ -8,7 +8,7 @@
 <title>실내 드론 투입 지도 — TAESTEP</title>
 <link rel="stylesheet" href="ts/fonts.css">
 <style>
-/* 실내 드론 투입 지도 (시제품 v0.5)
+/* 실내 드론 투입 지도 (시제품 v0.6)
    - 실증 측정 지점을 층별 도면 위에 기록하고, 동글 사용 전·후 도달 범위를 색으로 비교한다.
    - 자료는 이 기기의 브라우저(IndexedDB)에만 저장한다. 저장소·서버로 보내지 않는다. */
 :root{
@@ -149,7 +149,7 @@ a.btn{text-decoration:none;display:inline-block;color:var(--ink)}
 .dim input{width:90px;accent-color:var(--sky)}
 .btn[aria-pressed="true"]{background:var(--card2);box-shadow:inset 0 -3px 0 var(--sky)}
 .hint .btn{margin-left:6px;vertical-align:middle}
-#iScale,#iFloorH{background:#0b1836;border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:140px;font-size:18px}
+#iScale,#iFloorH,#iWarpW,#iWarpH{background:#0b1836;border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:140px;font-size:18px}
 .scaleinfo{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:6px;background:#0b1836;border:1px solid var(--line);color:var(--ink);font-size:13px}
 .scaleinfo.no{color:var(--warn)}
 
@@ -282,6 +282,7 @@ html.field aside.panel{position:sticky;top:0;align-self:start;max-height:100vh;o
   main.wrap{grid-template-columns:1fr}
   aside.panel,.card{background:#fff;border-color:#999;color:#000}
 }
+  #dlgWarp .wl{display:block;margin:14px 0 6px;font-weight:700}
 </style>
 </head>
 <body>
@@ -289,7 +290,7 @@ html.field aside.panel{position:sticky;top:0;align-self:start;max-height:100vh;o
   <div class="brand">
     <a class="back" href="./">← TAESTEP</a>
     <h1>실내 드론 투입 지도</h1>
-    <span class="tag">시제품 v0.5</span>
+    <span class="tag">시제품 v0.6</span>
   </div>
   <div class="htools">
     <div id="modeSw" hidden></div>
@@ -314,7 +315,7 @@ html.field aside.panel{position:sticky;top:0;align-self:start;max-height:100vh;o
   <div class="grp"><span class="lab">기록</span>
     <div class="seg mode" id="segMode"><button data-v="off" aria-pressed="true">보기만</button><button data-v="pre" aria-pressed="false">전(동글 끔) 찍기</button><button data-v="post" aria-pressed="false">후(동글 켬) 찍기</button><button data-v="base" aria-pressed="false">이륙 지점</button></div></div>
   <div class="grp"><span class="lab">도면</span>
-    <div class="seg" id="segTool"><button data-v="scale" aria-pressed="false">축척 맞추기</button><button data-v="crop" aria-pressed="false">자르기</button></div>
+    <div class="seg" id="segTool"><button data-v="scale" aria-pressed="false">축척 맞추기</button><button data-v="crop" aria-pressed="false">자르기</button><button data-v="warp" aria-pressed="false">기울어진 도면 펴기</button></div>
     <button class="btn sm" id="bRot" title="도면을 시계 방향으로 90° 돌립니다(측정 지점도 함께)">90° 돌리기</button>
     <label class="dim" title="도면이 진하면 흐리게 해서 색 표시가 잘 보이게 합니다">흐리게 <input type="range" id="rDim" min="0" max="70" step="5" value="0"></label>
     <button class="btn sm" id="bUndo" hidden>되돌리기</button></div>
@@ -400,6 +401,14 @@ html.field aside.panel{position:sticky;top:0;align-self:start;max-height:100vh;o
   <p class="note">도면의 치수선 숫자나 줄자로 잰 길이를 넣으세요. 이 길이로 도면 전체의 축척이 맞춰집니다.</p>
   <div class="row"><input id="iScale" type="number" min="0.1" step="0.1" inputmode="decimal" placeholder="예: 20"><b>m</b></div>
   <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" id="bScaleNo">취소</button><button class="btn pri" id="bScaleOk">축척 맞추기</button></div>
+</dialog>
+
+<dialog id="dlgWarp">
+  <h3>도면 펴기: 고른 네모의 실제 길이</h3>
+  <p class="note">고른 네모(방 · 건물 바닥)의 실제 길이를 알면 넣으세요. 넣으면 펴면서 축척까지 맞춰집니다.<br>모르면 비워 두세요. 그림의 비율대로 펴고, 축척은 나중에 「축척 맞추기」로 맞춥니다.</p>
+  <label class="wl">가로: ① → ② 길이</label><div class="row"><input id="iWarpW" type="number" min="0.1" step="0.1" inputmode="decimal" placeholder="모르면 비움"><b>m</b></div>
+  <label class="wl">세로: ① → ③ 길이</label><div class="row"><input id="iWarpH" type="number" min="0.1" step="0.1" inputmode="decimal" placeholder="모르면 비움"><b>m</b></div>
+  <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" id="bWarpNo">취소</button><button class="btn pri" id="bWarpOk">도면 펴기</button></div>
 </dialog>
 
 <div id="demo" hidden role="dialog" aria-label="시연 재생">
@@ -591,9 +600,10 @@ function renderHint(){
     : m === 'base' ? '<b>이륙 지점</b>을 도면에서 누르세요(★). 거리 계산의 기준이 됩니다.'
     : m === 'scale' ? (tool.pts.length ? '<b>두 번째 점</b>을 누르세요.' : '<b>축척 맞추기</b>: 길이를 아는 두 곳(벽 끝과 끝, 도면 치수선의 양 끝 등)을 차례로 누르세요.')
     : m === 'crop' ? (tool.crop && !tool.crop.drag ? '이 범위만 남길까요?<button class="btn pri sm" id="hCropOk">이 범위로 자르기</button><button class="btn sm" id="hCropNo">다시 그리기</button>' : '<b>자르기</b>: 남길 범위를 도면 위에서 끌어 그리세요(여백 · 범례 · 표제란 잘라 내기).')
+    : m === 'warp' ? warpHint()
     : '점을 누르면 기록을 볼 수 있습니다. 기록하려면 위 「기록」에서 <b>전</b> 또는 <b>후</b>를 고르세요.';
   const f = curF();
-  const sc = m === 'crop' ? '' : f && f.wm ? `<span class="scaleinfo">축척: 도면 가로 ${f.wm} m · 층 높이 ${floorH()} m</span>` : '<span class="scaleinfo no">축척 없음 → 「도면 → 축척 맞추기」</span>';
+  const sc = m === 'crop' || m === 'warp' ? '' : f && f.wm ? `<span class="scaleinfo">축척: 도면 가로 ${f.wm} m · 층 높이 ${floorH()} m</span>` : '<span class="scaleinfo no">축척 없음 → 「도면 → 축척 맞추기」</span>';
   $('#hint').innerHTML = t + h + sc;
 }
 function render2d(){
@@ -686,6 +696,12 @@ $('#map').addEventListener('pointerdown', e => {
   if (ui.mode === 'scale') {
     tool.pts.push(svgPos(e)); tool.hover = null; drawOv(); renderHint();
     if (tool.pts.length === 2) askScale(tool.pts[0], tool.pts[1]);
+    return;
+  }
+  if (ui.mode === 'warp') {
+    if (tool.pts.length >= 4) return;
+    tool.pts.push(svgPos(e)); drawOv(); renderHint();
+    if (tool.pts.length === 4) askWarp();
     return;
   }
   if (ui.mode === 'crop') {
@@ -819,6 +835,12 @@ function toolLayer(){
     tool.pts.forEach(p => { const x = X(p.x), y = Y(p.y), q = 14 * k;
       g.push(`<circle cx="${x}" cy="${y}" r="${q}" fill="rgba(31,111,235,.18)" stroke="#1f6feb" stroke-width="${3 * k}"/><path d="M${x - q * 1.6} ${y}H${x + q * 1.6}M${x} ${y - q * 1.6}V${y + q * 1.6}" stroke="#1f6feb" stroke-width="${2.5 * k}"/>`); });
   }
+  if (ui.mode === 'warp' && tool.pts.length) {
+    const P4 = tool.pts.map(p => [X(p.x), Y(p.y)]), ln = (a, b, dash) => g.push(`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#fff" stroke-width="${8 * k}"/><line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#e8590c" stroke-width="${4 * k}"${dash ? ` stroke-dasharray="${10 * k} ${8 * k}"` : ''}/>`);
+    if (P4[1]) ln(P4[0], P4[1]); if (P4[2]) ln(P4[0], P4[2]);
+    if (P4[3]) { ln(P4[1], P4[3], 1); ln(P4[2], P4[3], 1); }
+    P4.forEach(([x, y], i) => g.push(`<circle cx="${x}" cy="${y}" r="${17 * k}" fill="#e8590c" stroke="#fff" stroke-width="${3 * k}"/><text x="${x}" y="${y + 6.5 * k}" font-size="${19 * k}" font-weight="800" text-anchor="middle" fill="#fff" font-family="sans-serif">${i + 1}</text>`));
+  }
   if (ui.mode === 'crop' && tool.crop) {
     const r = normRect(tool.crop);
     g.push(`<path d="M0 0H1000V${H}H0Z M${X(r.x1)} ${Y(r.y1)}H${X(r.x2)}V${Y(r.y2)}H${X(r.x1)}Z" fill="rgba(10,21,48,.55)" fill-rule="evenodd"/>`);
@@ -887,9 +909,96 @@ async function doCrop(){
 }
 $('#hint').addEventListener('click', e => {
   if (e.target.id === 'hCropOk') doCrop();
+  if (e.target.id === 'hWarp3') askWarp();
+  if (e.target.id === 'hWarpRe') { tool.pts = []; drawOv(); renderHint(); }
   if (e.target.id === 'hCropNo') { tool.crop = null; drawOv(); renderHint(); }
 });
 $('#rDim').addEventListener('input', e => { const f = curF(); f.dim = +e.target.value / 100; $('#planImg').style.opacity = 1 - f.dim; save(); });
+
+/* ---------------- 기울어진 도면 펴기(v0.6) ----------------
+   비스듬히 내려다본 입체 그림 · 비스듬히 찍은 도면 사진을 위에서 본 도면으로 편다.
+   바닥의 네모(방 · 건물) 꼭짓점: ① 기준 모서리 → ② 가로 방향 끝 → ③ 세로 방향 끝 → (사진이면) ④ 맞은편 모서리.
+   3점 = 평행 투영(입체 그림 · 스캔), 4점 = 원근(사진). 바닥 위의 점만 정확하다(벽 · 가구 윗면은 밀려 보인다). */
+function warpHint(){
+  const n = tool.pts.length;
+  const step = ['<b>① 기준 모서리</b>', '<b>② 가로 방향 끝</b>(①과 같은 벽을 따라)', '<b>③ 세로 방향 끝</b>(①에서 꺾인 다른 벽을 따라)'];
+  if (n < 3) return `<b>도면 펴기</b>: 바닥의 네모난 곳(건물 · 방 바닥 모서리)을 고릅니다. ${step[n]}을 누르세요. 입체 그림이면 건물 바깥 테두리처럼 <b>같은 높이의 모서리끼리</b> 누릅니다.`;
+  return '입체 그림 · 스캔 도면이면 <button class="btn pri sm" id="hWarp3">3점으로 펴기</button> 비스듬히 찍은 사진이면 <b>④ 맞은편 모서리</b>를 누르세요.<button class="btn sm" id="hWarpRe">다시 찍기</button>';
+}
+function askWarp(){
+  const f = curF(), ar = aspect(f), [a, b, c] = tool.pts;
+  const L = (p, q) => Math.hypot(q.x - p.x, (q.y - p.y) * ar);
+  if (L(a, b) < .03 || L(a, c) < .03) { toast('점이 너무 가깝습니다. 넓은 네모를 고르세요'); tool.pts = []; drawOv(); renderHint(); return; }
+  $('#iWarpW').value = ''; $('#iWarpH').value = ''; $('#dlgWarp').showModal(); setTimeout(() => $('#iWarpW').focus(), 50);
+}
+const warpCancel = () => { if (tool.pts.length === 4) tool.pts.pop(); drawOv(); renderHint(); };
+$('#bWarpNo').onclick = () => { $('#dlgWarp').close(); warpCancel(); };
+$('#dlgWarp').addEventListener('cancel', () => setTimeout(warpCancel));
+$('#bWarpOk').onclick = () => { const gw = +$('#iWarpW').value || 0, gh = +$('#iWarpH').value || 0; $('#dlgWarp').close(); doWarp(gw, gh).catch(err => toast('펴지 못했습니다: ' + err.message)); };
+// 단위 네모(u,v ∈ 0~1) → 그림 위 네 점 (Heckbert). 3점이면 평행사변형(g=h=0)
+function sqToQuad(q){
+  const [[x0, y0], [x1, y1], [x3, y3], [x2, y2]] = q; // 0:①(0,0) 1:②(1,0) 3:③(0,1) 2:④(1,1)
+  const sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3;
+  let g = 0, h = 0;
+  if (Math.abs(sx) > 1e-9 || Math.abs(sy) > 1e-9) {
+    const dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2, den = dx1 * dy2 - dx2 * dy1;
+    g = (sx * dy2 - dx2 * sy) / den; h = (dx1 * sy - sx * dy1) / den;
+  }
+  return [x1 - x0 + g * x1, x3 - x0 + h * x3, x0, y1 - y0 + g * y1, y3 - y0 + h * y3, y0, g, h, 1];
+}
+const mapH = (m, u, v) => { const w = m[6] * u + m[7] * v + m[8]; return [(m[0] * u + m[1] * v + m[2]) / w, (m[3] * u + m[4] * v + m[5]) / w]; };
+function inv3(m){
+  const [a, b, c, d, e, f, g, h, i] = m, A = e * i - f * h, B = -(d * i - f * g), C = d * h - e * g, det = a * A + b * B + c * C;
+  return [A, -(b * i - c * h), b * f - c * e, B, a * i - c * g, -(a * f - c * d), C, -(a * h - b * g), a * e - b * d].map(v => v / det);
+}
+async function doWarp(gw, gh){
+  const f = curF(), im = await floorImage(f), w = im.naturalWidth, h = im.naturalHeight;
+  const px = tool.pts.map(p => [p.x * w, p.y * h]);
+  if (px.length === 3) px.push([px[1][0] + px[2][0] - px[0][0], px[1][1] + px[2][1] - px[0][1]]); // 평행 투영: ④ = ② + ③ − ①
+  const M = sqToQuad(px), Mi = inv3(M); // M: (u,v) → 그림 픽셀, Mi: 그림 픽셀 → (u,v)
+  // 가로:세로 비율 = 실제 길이(넣었으면) 또는 그림에서의 길이
+  const dist = (p, q) => Math.hypot(q[0] - p[0], q[1] - p[1]);
+  const ratio = gw && gh ? gw / gh : (dist(px[0], px[1]) + dist(px[2], px[3])) / (dist(px[0], px[2]) + dist(px[1], px[3]));
+  // 그림 전체가 펴진 뒤 차지하는 범위(원근이 심한 곳은 잘라 냄)
+  const cs = [[0, 0], [w, 0], [0, h], [w, h]].map(([x, y]) => { const W = Mi[6] * x + Mi[7] * y + Mi[8]; return W > 0 ? mapH(Mi, x, y) : null; }).filter(Boolean);
+  const cl = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  let u0 = cl(Math.min(...cs.map(c => c[0])), -1.5, 0), u1 = cl(Math.max(...cs.map(c => c[0])), 1, 2.5);
+  let v0 = cl(Math.min(...cs.map(c => c[1])), -1.5, 0), v1 = cl(Math.max(...cs.map(c => c[1])), 1, 2.5);
+  const spanX = (u1 - u0) * ratio, spanY = v1 - v0, s = 2400 / Math.max(spanX, spanY);
+  const OW = Math.max(2, Math.round(spanX * s)), OH = Math.max(2, Math.round(spanY * s));
+  const sc = document.createElement('canvas'); sc.width = w; sc.height = h; const sx = sc.getContext('2d'); sx.fillStyle = '#fff'; sx.fillRect(0, 0, w, h); sx.drawImage(im, 0, 0);
+  const src = sx.getImageData(0, 0, w, h).data, oc = document.createElement('canvas'); oc.width = OW; oc.height = OH;
+  const ox = oc.getContext('2d'), out = ox.createImageData(OW, OH), d = out.data;
+  for (let Y = 0; Y < OH; Y++) {
+    const v = v0 + (Y + .5) / OH * (v1 - v0);
+    for (let X = 0; X < OW; X++) {
+      const u = u0 + (X + .5) / OW * (u1 - u0), W = M[6] * u + M[7] * v + M[8];
+      const sxp = (M[0] * u + M[1] * v + M[2]) / W - .5, syp = (M[3] * u + M[4] * v + M[5]) / W - .5, o = (Y * OW + X) * 4;
+      if (W <= 0 || sxp < 0 || syp < 0 || sxp >= w - 1 || syp >= h - 1) { d[o] = d[o + 1] = d[o + 2] = 255; d[o + 3] = 255; continue; }
+      const x0 = sxp | 0, y0 = syp | 0, fx = sxp - x0, fy = syp - y0, i0 = (y0 * w + x0) * 4, i1 = i0 + w * 4;
+      for (let k = 0; k < 3; k++) d[o + k] = (src[i0 + k] * (1 - fx) + src[i0 + 4 + k] * fx) * (1 - fy) + (src[i1 + k] * (1 - fx) + src[i1 + 4 + k] * fx) * fy;
+      d[o + 3] = 255;
+    }
+  }
+  // 바깥 흰 여백 잘라 내기(그림이 있는 곳 + 둘레 3%)
+  let X0 = OW, Y0 = OH, X1 = -1, Y1 = -1;
+  for (let Y = 0; Y < OH; Y += 2) for (let X = 0; X < OW; X += 2) { const o = (Y * OW + X) * 4; if (d[o] < 235 || d[o + 1] < 235 || d[o + 2] < 235) { if (X < X0) X0 = X; if (X > X1) X1 = X; if (Y < Y0) Y0 = Y; if (Y > Y1) Y1 = Y; } }
+  if (X1 < 0) throw new Error('펴진 그림이 비었습니다. 점을 다시 찍어 보세요');
+  const pad = Math.round(Math.max(X1 - X0, Y1 - Y0) * .03);
+  X0 = Math.max(0, X0 - pad); Y0 = Math.max(0, Y0 - pad); X1 = Math.min(OW, X1 + pad + 2); Y1 = Math.min(OH, Y1 + pad + 2);
+  ox.putImageData(out, 0, 0);
+  const fc = document.createElement('canvas'); fc.width = X1 - X0; fc.height = Y1 - Y0; fc.getContext('2d').drawImage(oc, X0, Y0, fc.width, fc.height, 0, 0, fc.width, fc.height);
+  { const du = u1 - u0, dv = v1 - v0; u1 = u0 + X1 / OW * du; u0 = u0 + X0 / OW * du; v1 = v0 + Y1 / OH * dv; v0 = v0 + Y0 / OH * dv; }
+  snap('도면 펴기');
+  const T = o => { const [u, v] = mapH(Mi, o.x * w, o.y * h); o.x = (u - u0) / (u1 - u0); o.y = (v - v0) / (v1 - v0); };
+  P.points.filter(p => p.floor === f.id).forEach(T); if (P.base && P.base.floor === f.id) T(P.base);
+  f.img = fc.toDataURL('image/jpeg', .9); f._ar = fc.height / fc.width; delete f.scale; delete f.wm;
+  const mU = gw || (gh ? gh * ratio : 0); // ① → ② 한 칸(u 1)의 실제 길이
+  if (mU) { f.wm = Math.round(mU * (u1 - u0) * 10) / 10; const a = { x: -u0 / (u1 - u0), y: -v0 / (v1 - v0) }, b = { x: (1 - u0) / (u1 - u0), y: a.y }; f.scale = { x1: a.x, y1: a.y, x2: b.x, y2: b.y, len: gw || Math.round(mU * 10) / 10 }; }
+  if (P.sample) { P.sample = false; P.name = '실내 드론 실증'; }
+  tool.pts = []; ui.mode = mU ? 'off' : 'scale'; save(); renderAll();
+  toast(mU ? `도면을 폈습니다 · 축척도 맞췄습니다(도면 가로 ${f.wm} m)` : '도면을 폈습니다 · 이어서 길이를 아는 두 점으로 축척을 맞추세요');
+}
 
 /* PDF 도면: 앱에 들어 있는 pdf.js(ts/vendor/pdfjs, DOC MASTER 와 같은 것)로 한 쪽을 그림으로 바꾼다 */
 let pdfLib = null; const pdfBase = new URL('ts/vendor/pdfjs/', location.href).href;
@@ -951,10 +1060,10 @@ $('#fPlan').onchange = async e => {
   const img = new Image(); img.src = url; await img.decode();
   const k = Math.min(1, 2400 / img.naturalWidth), c = document.createElement('canvas');
   c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
-  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  { const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height); } // 투명한 곳은 흰색(jpg 로 바꾸면 검게 됨)
   if (P.sample) { leaveSample(); toast('예시(가상) 지점을 지웠습니다'); }
   f.img = c.toDataURL('image/jpeg', .88); f._ar = c.height / c.width; delete f.scale; f.dim = 0;
-  save(); renderFloorDlg(); toast(f.name + ' 도면을 넣었습니다 · 닫은 뒤 「축척 맞추기」를 하세요');
+  save(); renderFloorDlg(); toast(f.name + ' 도면을 넣었습니다 · 비스듬한 입체 그림 · 사진이면 「기울어진 도면 펴기」, 반듯한 도면이면 「축척 맞추기」를 하세요');
 };
 
 /* ---------------- 현장 기록 모드(v0.3) ----------------
@@ -1055,7 +1164,7 @@ function setField(on){
   ui.field = on; document.documentElement.classList.toggle('field', on);
   try { localStorage.setItem('taestep:indoor:field', on ? '1' : ''); } catch (e) { }
   $('#bField').textContent = on ? '현장 모드 켜짐' : '현장 기록 모드';
-  if (on) { ui.view = '2d'; if (ui.mode === 'scale' || ui.mode === 'crop') ui.mode = 'off'; tool.pts = []; tool.crop = null;
+  if (on) { ui.view = '2d'; if (ui.mode === 'scale' || ui.mode === 'crop' || ui.mode === 'warp') ui.mode = 'off'; tool.pts = []; tool.crop = null;
     wake(true); checkOffline(); try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) { } }
   else { wake(false); document.querySelector('main.wrap').classList.remove('idle'); }
   renderAll(); if (on) toast('현장 기록 모드 · 큰 단추로 바로 기록합니다');
