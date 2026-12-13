@@ -8,7 +8,7 @@
 <title>실내 드론 투입 지도 — TAESTEP</title>
 <link rel="stylesheet" href="ts/fonts.css">
 <style>
-/* 실내 드론 투입 지도 (시제품 v0.1)
+/* 실내 드론 투입 지도 (시제품 v0.2)
    - 실증 측정 지점을 층별 도면 위에 기록하고, 동글 사용 전·후 도달 범위를 색으로 비교한다.
    - 자료는 이 기기의 브라우저(IndexedDB)에만 저장한다. 저장소·서버로 보내지 않는다. */
 :root{
@@ -144,6 +144,15 @@ a.btn{text-decoration:none;display:inline-block;color:var(--ink)}
 .acc-msg{margin:6px 0 0;font-size:14px;color:var(--muted)} .acc-msg.bad{color:var(--bad)}
 .acc-key{margin:12px 0;padding:14px 16px;border-radius:8px;background:#0b1836;font-family:var(--mono);font-size:15px;line-height:1.7;word-break:break-all;user-select:all}
 
+/* 도면 맞추기 도구(2026-12-13) */
+.dim{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);font-weight:600}
+.dim input{width:90px;accent-color:var(--sky)}
+.btn[aria-pressed="true"]{background:var(--card2);box-shadow:inset 0 -3px 0 var(--sky)}
+.hint .btn{margin-left:6px;vertical-align:middle}
+#iScale,#iFloorH{background:#0b1836;border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:140px;font-size:18px}
+.scaleinfo{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:6px;background:#0b1836;border:1px solid var(--line);color:var(--ink);font-size:13px}
+.scaleinfo.no{color:var(--warn)}
+
 @media (max-width:1100px){
   main.wrap{grid-template-columns:1fr}
   aside.panel{border-left:0;border-top:1px solid var(--line)}
@@ -168,7 +177,7 @@ a.btn{text-decoration:none;display:inline-block;color:var(--ink)}
   <div class="brand">
     <a class="back" href="./">← TAESTEP</a>
     <h1>실내 드론 투입 지도</h1>
-    <span class="tag">시제품 v0.1</span>
+    <span class="tag">시제품 v0.2</span>
   </div>
   <div class="htools">
     <div id="modeSw" hidden></div>
@@ -189,6 +198,11 @@ a.btn{text-decoration:none;display:inline-block;color:var(--ink)}
     <div class="seg" id="segShow"><button data-v="both" aria-pressed="true">전·후 겹쳐</button><button data-v="pre" aria-pressed="false">전(동글 끔)</button><button data-v="post" aria-pressed="false">후(동글 켬)</button></div></div>
   <div class="grp"><span class="lab">기록</span>
     <div class="seg mode" id="segMode"><button data-v="off" aria-pressed="true">보기만</button><button data-v="pre" aria-pressed="false">전(동글 끔) 찍기</button><button data-v="post" aria-pressed="false">후(동글 켬) 찍기</button><button data-v="base" aria-pressed="false">이륙 지점</button></div></div>
+  <div class="grp"><span class="lab">도면</span>
+    <div class="seg" id="segTool"><button data-v="scale" aria-pressed="false">축척 맞추기</button><button data-v="crop" aria-pressed="false">자르기</button></div>
+    <button class="btn sm" id="bRot" title="도면을 시계 방향으로 90° 돌립니다(측정 지점도 함께)">90° 돌리기</button>
+    <label class="dim" title="도면이 진하면 흐리게 해서 색 표시가 잘 보이게 합니다">흐리게 <input type="range" id="rDim" min="0" max="70" step="5" value="0"></label>
+    <button class="btn sm" id="bUndo" hidden>되돌리기</button></div>
 </div>
 
 <main class="wrap">
@@ -233,13 +247,21 @@ a.btn{text-decoration:none;display:inline-block;color:var(--ink)}
 
 <dialog id="dlgFloor">
   <h3>층·도면 관리</h3>
+  <div class="row" style="margin-bottom:10px;flex-wrap:wrap"><label class="note" for="iFloorH" style="font-weight:700;color:var(--ink)">층 높이(바닥에서 위층 바닥까지)</label><input id="iFloorH" type="number" min="2" max="12" step="0.1" inputmode="decimal"><b>m</b></div>
   <div id="floorRows"></div>
   <div class="row" style="margin-top:12px;justify-content:space-between;flex-wrap:wrap">
     <button class="btn" id="bAddFloor">+ 층 추가</button>
     <button class="btn pri" id="bCloseFloor">닫기</button>
   </div>
-  <p class="note">도면 그림(사진·스캔·PDF를 그림으로 저장한 것)을 층마다 넣으세요. 「도면 가로 실제 길이」를 넣으면 이륙 지점에서의 거리가 저절로 계산됩니다. 손으로 그린 약도를 찍은 사진도 됩니다.</p>
-  <input type="file" id="fPlan" accept="image/*" hidden>
+  <p class="note">층마다 도면을 넣으세요. 사진·스캔 그림과 <b>PDF</b> 모두 됩니다(손으로 그린 약도 사진도 됨). 넣은 뒤 위쪽 「도면 → 축척 맞추기」로 길이를 아는 두 점을 찍으면 거리가 저절로 계산됩니다. 「도면 가로 실제 길이」를 알면 직접 넣어도 됩니다.</p>
+  <input type="file" id="fPlan" accept="image/*,application/pdf,.pdf" hidden>
+</dialog>
+
+<dialog id="dlgScale">
+  <h3>두 점 사이의 실제 길이</h3>
+  <p class="note">도면의 치수선 숫자나 줄자로 잰 길이를 넣으세요. 이 길이로 도면 전체의 축척이 맞춰집니다.</p>
+  <div class="row"><input id="iScale" type="number" min="0.1" step="0.1" inputmode="decimal" placeholder="예: 20"><b>m</b></div>
+  <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" id="bScaleNo">취소</button><button class="btn pri" id="bScaleOk">축척 맞추기</button></div>
 </dialog>
 
 <div class="toast" id="toast"></div>
@@ -264,6 +286,8 @@ const DB = {
 /* ---------------- 상태 ---------------- */
 const FLOOR_H = 4;      // 층 높이(m) 가정: 거리 계산에만 쓴다
 let P = null;           // 프로젝트
+const floorH = () => +(P && P.floorH) || FLOOR_H;
+let tool = { pts: [], crop: null, hover: null, undo: null };
 let ui = { floor: null, view: '2d', show: 'both', mode: 'off', sel: null, rotZ: -32, rotX: 58 };
 const $ = s => document.querySelector(s);
 const uid = () => Math.random().toString(36).slice(2, 9);
@@ -343,7 +367,7 @@ function distOf(p){
   if (!f || !b || !f.wm) return null;
   const bf = P.floors.find(q => q.id === b.floor);
   const ar = aspect(f);
-  const dx = (p.x - b.x) * f.wm, dy = (p.y - b.y) * f.wm * ar, dz = (fIdx(p.floor) - fIdx(b.floor)) * FLOOR_H;
+  const dx = (p.x - b.x) * f.wm, dy = (p.y - b.y) * f.wm * ar, dz = (fIdx(p.floor) - fIdx(b.floor)) * floorH();
   if (!bf) return null;
   return Math.round(Math.sqrt(dx * dx + dy * dy + dz * dz) * 10) / 10;
 }
@@ -403,8 +427,12 @@ function renderHint(){
   const h = m === 'pre' ? '<b>전(동글 끔)</b> 측정 지점을 도면에서 누르세요. 누른 자리에 번호가 생기고 오른쪽에서 판정을 넣습니다.'
     : m === 'post' ? '<b>후(동글 켬)</b> 측정 지점을 도면에서 누르세요. 누른 자리에 번호가 생기고 오른쪽에서 판정을 넣습니다.'
     : m === 'base' ? '<b>이륙 지점</b>을 도면에서 누르세요(★). 거리 계산의 기준이 됩니다.'
+    : m === 'scale' ? (tool.pts.length ? '<b>두 번째 점</b>을 누르세요.' : '<b>축척 맞추기</b>: 길이를 아는 두 곳(벽 끝과 끝, 도면 치수선의 양 끝 등)을 차례로 누르세요.')
+    : m === 'crop' ? (tool.crop && !tool.crop.drag ? '이 범위만 남길까요?<button class="btn pri sm" id="hCropOk">이 범위로 자르기</button><button class="btn sm" id="hCropNo">다시 그리기</button>' : '<b>자르기</b>: 남길 범위를 도면 위에서 끌어 그리세요(여백 · 범례 · 표제란 잘라 내기).')
     : '점을 누르면 기록을 볼 수 있습니다. 기록하려면 위 「기록」에서 <b>전</b> 또는 <b>후</b>를 고르세요.';
-  $('#hint').innerHTML = t + h;
+  const f = curF();
+  const sc = m === 'crop' ? '' : f && f.wm ? `<span class="scaleinfo">축척: 도면 가로 ${f.wm} m · 층 높이 ${floorH()} m</span>` : '<span class="scaleinfo no">축척 없음 → 「도면 → 축척 맞추기」</span>';
+  $('#hint').innerHTML = t + h + sc;
 }
 function render2d(){
   const f = P.floors.find(q => q.id === ui.floor);
@@ -414,6 +442,8 @@ function render2d(){
     img.onload = () => { f._ar = img.naturalHeight / img.naturalWidth || .5; drawOv(); };
     img.src = src;
   }
+  img.style.opacity = 1 - (f.dim || 0);
+  $('#rDim').value = Math.round((f.dim || 0) * 100);
   $('#map').classList.toggle('rec', ui.mode !== 'off');
   drawOv();
 }
@@ -421,13 +451,13 @@ function drawOv(){
   const f = P.floors.find(q => q.id === ui.floor);
   const H = 1000 * aspect(f);
   const ov = $('#ov'); ov.setAttribute('viewBox', `0 0 1000 ${H}`);
-  ov.innerHTML = overlay(ui.floor, false);
+  ov.innerHTML = overlay(ui.floor, false) + toolLayer();
 }
 function render3d(){
   const st = $('#stack'), box = $('#v3d');
   const n = P.floors.length, W = Math.min(box.clientWidth * .56, box.clientHeight * 1.15, 860), gap = Math.min(W * .3, box.clientHeight * .7 / Math.max(1, n - 1));
   st.innerHTML = P.floors.map((f, i) => `<div class="plane" data-id="${f.id}" style="width:${W}px;left:${-W / 2}px;top:${-W * aspect(f) / 2}px;transform:translateZ(${(i - (n - 1) / 2) * gap}px)">
-      <img src="${f.img || planSvg(1, f.name)}" alt=""><svg viewBox="0 0 1000 ${1000 * aspect(f)}" preserveAspectRatio="none">${overlay(f.id, true)}</svg><span class="fl">${esc(f.name)}</span></div>`).join('');
+      <img src="${f.img || planSvg(1, f.name)}" alt="" style="opacity:${(.92 * (1 - (f.dim || 0))).toFixed(2)}"><svg viewBox="0 0 1000 ${1000 * aspect(f)}" preserveAspectRatio="none">${overlay(f.id, true)}</svg><span class="fl">${esc(f.name)}</span></div>`).join('');
   st.style.transform = `rotateX(${ui.rotX}deg) rotateZ(${ui.rotZ}deg)`;
 }
 function renderCmp(){
@@ -474,7 +504,9 @@ function renderPoint(){
 }
 function renderAll(){
   renderTabs(); renderHint();
-  setPressed($('#segView'), ui.view); setPressed($('#segShow'), ui.show); setPressed($('#segMode'), ui.mode);
+  setPressed($('#segView'), ui.view); setPressed($('#segShow'), ui.show); setPressed($('#segMode'), ui.mode); setPressed($('#segTool'), ui.mode);
+  $('#bUndo').hidden = !(tool.undo && tool.undo.floor.id === ui.floor);
+  if (tool.undo) $('#bUndo').textContent = tool.undo.label + ' 되돌리기';
   $('#v2d').hidden = ui.view !== '2d'; $('#v3d').hidden = ui.view !== '3d';
   if (ui.view === '2d') render2d(); else render3d();
   renderCmp(); renderStats(); renderList(); renderPoint();
@@ -488,6 +520,15 @@ function svgPos(e){
 }
 let drag = null;
 $('#map').addEventListener('pointerdown', e => {
+  if (ui.mode === 'scale') {
+    tool.pts.push(svgPos(e)); tool.hover = null; drawOv(); renderHint();
+    if (tool.pts.length === 2) askScale(tool.pts[0], tool.pts[1]);
+    return;
+  }
+  if (ui.mode === 'crop') {
+    const pos = svgPos(e); tool.crop = { x1: pos.x, y1: pos.y, x2: pos.x, y2: pos.y, drag: true };
+    $('#map').setPointerCapture(e.pointerId); drawOv(); renderHint(); return;
+  }
   const g = e.target.closest('g.pt');
   if (g) {
     ui.sel = g.dataset.id; drag = { id: g.dataset.id, moved: false, sx: e.clientX, sy: e.clientY };
@@ -504,13 +545,21 @@ $('#map').addEventListener('pointerdown', e => {
   ui.sel = null; renderAll();
 });
 $('#map').addEventListener('pointermove', e => {
+  if (ui.mode === 'crop' && tool.crop && tool.crop.drag) { const pos = svgPos(e); tool.crop.x2 = pos.x; tool.crop.y2 = pos.y; drawOv(); return; }
+  if (ui.mode === 'scale' && tool.pts.length === 1) { tool.hover = svgPos(e); drawOv(); return; }
   if (!drag) return;
   if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 6) return;
   drag.moved = true;
   const p = P.points.find(q => q.id === drag.id), pos = svgPos(e);
   p.x = pos.x; p.y = pos.y; drawOv();
 });
-$('#map').addEventListener('pointerup', () => { if (drag && drag.moved) { save(); refreshLight(); renderPoint(); } drag = null; });
+$('#map').addEventListener('pointerup', () => {
+  if (ui.mode === 'crop' && tool.crop && tool.crop.drag) {
+    const r = normRect(tool.crop); tool.crop.drag = false;
+    if (r.x2 - r.x1 < .03 || r.y2 - r.y1 < .03) tool.crop = null;
+    drawOv(); renderHint(); return;
+  }
+  if (drag && drag.moved) { save(); refreshLight(); renderPoint(); } drag = null; });
 
 /* 3D: 끌어서 돌리기, 층 누르면 그 층 도면 */
 let rot = null;
@@ -585,6 +634,115 @@ $('#fRestore').onchange = async e => {
   } catch (err) { toast('불러오지 못했습니다: ' + err.message); }
 };
 
+/* ---------------- 도면 맞추기: 축척 · 자르기 · 돌리기 · 흐리게 · 되돌리기 ---------------- */
+function curF(){ return P.floors.find(q => q.id === ui.floor); }
+const normRect = c => ({ x1: Math.min(c.x1, c.x2), y1: Math.min(c.y1, c.y2), x2: Math.max(c.x1, c.x2), y2: Math.max(c.y1, c.y2) });
+function toolLayer(){
+  const f = curF(); if (!f) return '';
+  const H = 1000 * aspect(f), k = Math.max(1, 640 / ($('#map').clientWidth || 1000)), g = [];
+  const X = v => v * 1000, Y = v => v * H;
+  const ruler = (a, b, label) => {
+    const x1 = X(a.x), y1 = Y(a.y), x2 = X(b.x), y2 = Y(b.y), L = Math.hypot(x2 - x1, y2 - y1) || 1, nx = -(y2 - y1) / L * 12 * k, ny = (x2 - x1) / L * 12 * k;
+    g.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-width="${9 * k}" stroke-linecap="round"/>`);
+    g.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1f6feb" stroke-width="${4 * k}" stroke-linecap="round"${label ? '' : ` stroke-dasharray="${10 * k} ${8 * k}"`}/>`);
+    [[x1, y1], [x2, y2]].forEach(([x, y]) => g.push(`<line x1="${x - nx}" y1="${y - ny}" x2="${x + nx}" y2="${y + ny}" stroke="#1f6feb" stroke-width="${4 * k}" stroke-linecap="round"/>`));
+    if (label) { const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, w = (label.length * 11 + 22) * k;
+      g.push(`<rect x="${mx - w / 2}" y="${my - 30 * k}" width="${w}" height="${26 * k}" rx="${6 * k}" fill="#1f6feb"/><text x="${mx}" y="${my - 11 * k}" font-size="${17 * k}" font-weight="800" text-anchor="middle" fill="#fff" font-family="sans-serif">${label}</text>`); }
+  };
+  if (ui.mode === 'scale') {
+    if (f.scale) ruler({ x: f.scale.x1, y: f.scale.y1 }, { x: f.scale.x2, y: f.scale.y2 }, f.scale.len + ' m');
+    if (tool.pts.length === 1 && tool.hover) ruler(tool.pts[0], tool.hover, '');
+    tool.pts.forEach(p => { const x = X(p.x), y = Y(p.y), q = 14 * k;
+      g.push(`<circle cx="${x}" cy="${y}" r="${q}" fill="rgba(31,111,235,.18)" stroke="#1f6feb" stroke-width="${3 * k}"/><path d="M${x - q * 1.6} ${y}H${x + q * 1.6}M${x} ${y - q * 1.6}V${y + q * 1.6}" stroke="#1f6feb" stroke-width="${2.5 * k}"/>`); });
+  }
+  if (ui.mode === 'crop' && tool.crop) {
+    const r = normRect(tool.crop);
+    g.push(`<path d="M0 0H1000V${H}H0Z M${X(r.x1)} ${Y(r.y1)}H${X(r.x2)}V${Y(r.y2)}H${X(r.x1)}Z" fill="rgba(10,21,48,.55)" fill-rule="evenodd"/>`);
+    g.push(`<rect x="${X(r.x1)}" y="${Y(r.y1)}" width="${X(r.x2 - r.x1)}" height="${Y(r.y2 - r.y1)}" fill="none" stroke="#4cc3ff" stroke-width="${3 * k}" stroke-dasharray="${12 * k} ${8 * k}"/>`);
+  }
+  return g.join('');
+}
+let scaleAB = null;
+function askScale(a, b){
+  const f = curF(), d = Math.hypot(b.x - a.x, (b.y - a.y) * aspect(f));
+  if (d < .02) { toast('두 점이 너무 가깝습니다. 멀리 떨어진 두 곳을 찍으세요'); tool.pts = []; drawOv(); renderHint(); return; }
+  scaleAB = { a, b, d }; $('#iScale').value = ''; $('#dlgScale').showModal(); setTimeout(() => $('#iScale').focus(), 50);
+}
+$('#bScaleNo').onclick = () => { $('#dlgScale').close(); tool.pts = []; scaleAB = null; drawOv(); renderHint(); };
+$('#bScaleOk').onclick = () => {
+  const L = +$('#iScale').value; if (!(L > 0)) { toast('길이(m)를 넣으세요'); return; }
+  const f = curF(), { a, b, d } = scaleAB;
+  f.wm = Math.round(L / d * 10) / 10; f.scale = { x1: a.x, y1: a.y, x2: b.x, y2: b.y, len: L };
+  $('#dlgScale').close(); tool.pts = []; scaleAB = null; save(); renderAll(); toast(`축척을 맞췄습니다 · 도면 가로 ${f.wm} m`);
+};
+$('#iScale').addEventListener('keydown', e => { if (e.key === 'Enter') $('#bScaleOk').click(); });
+$('#dlgScale').addEventListener('cancel', () => { tool.pts = []; scaleAB = null; setTimeout(() => { drawOv(); renderHint(); }); });
+$('#segTool').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  ui.mode = ui.mode === b.dataset.v ? 'off' : b.dataset.v; tool.pts = []; tool.crop = null; tool.hover = null; ui.view = '2d'; ui.sel = null; renderAll();
+});
+function snap(label){
+  const f = curF();
+  tool.undo = { label, floor: JSON.parse(JSON.stringify(f)), pts: JSON.parse(JSON.stringify(P.points.filter(p => p.floor === f.id))), base: P.base ? { ...P.base } : null };
+}
+$('#bUndo').onclick = () => {
+  const u = tool.undo; if (!u) return; const i = fIdx(u.floor.id); if (i < 0) return;
+  P.floors[i] = u.floor; P.points = P.points.filter(p => p.floor !== u.floor.id).concat(u.pts); P.base = u.base;
+  tool.undo = null; save(); renderAll(); toast(u.label + '을(를) 되돌렸습니다');
+};
+async function floorImage(f){ const im = new Image(); im.src = f.img || planSvg(1, f.name); await im.decode(); return im; }
+$('#bRot').onclick = async () => {
+  const f = curF(); snap('돌리기');
+  const im = await floorImage(f), w = im.naturalWidth, h = im.naturalHeight, c = document.createElement('canvas');
+  c.width = h; c.height = w; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, h, w); x.translate(h, 0); x.rotate(Math.PI / 2); x.drawImage(im, 0, 0);
+  const arOld = h / w;
+  f.img = c.toDataURL('image/jpeg', .9); f._ar = w / h; if (f.wm) f.wm = Math.round(f.wm * arOld * 10) / 10;
+  const T = o => { const nx = 1 - o.y, ny = o.x; o.x = nx; o.y = ny; };
+  P.points.filter(p => p.floor === f.id).forEach(T); if (P.base && P.base.floor === f.id) T(P.base);
+  if (f.scale) { const a = { x: f.scale.x1, y: f.scale.y1 }, b = { x: f.scale.x2, y: f.scale.y2 }; T(a); T(b); Object.assign(f.scale, { x1: a.x, y1: a.y, x2: b.x, y2: b.y }); }
+  if (P.sample) { P.sample = false; P.name = '실내 드론 실증'; }
+  save(); renderAll(); toast('도면을 90° 돌렸습니다(측정 지점도 함께)');
+};
+async function doCrop(){
+  const f = curF(), r = normRect(tool.crop), cw = r.x2 - r.x1, ch = r.y2 - r.y1;
+  const inside = o => o.x >= r.x1 && o.x <= r.x2 && o.y >= r.y1 && o.y <= r.y2;
+  const out = P.points.filter(p => p.floor === f.id && !inside(p));
+  if (out.length && !confirm(`자르는 범위 밖에 있는 측정 지점 ${out.length}개는 지워집니다. 계속할까요?`)) return;
+  snap('자르기');
+  const im = await floorImage(f), w = im.naturalWidth, h = im.naturalHeight, sw = cw * w, sh = ch * h, kk = Math.min(1, 2400 / sw), c = document.createElement('canvas');
+  c.width = Math.round(sw * kk); c.height = Math.round(sh * kk);
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, r.x1 * w, r.y1 * h, sw, sh, 0, 0, c.width, c.height);
+  f.img = c.toDataURL('image/jpeg', .9); f._ar = sh / sw; if (f.wm) f.wm = Math.round(f.wm * cw * 10) / 10;
+  const T = o => { o.x = (o.x - r.x1) / cw; o.y = (o.y - r.y1) / ch; };
+  P.points = P.points.filter(p => !out.includes(p)); P.points.filter(p => p.floor === f.id).forEach(T);
+  if (P.base && P.base.floor === f.id) { if (inside(P.base)) T(P.base); else P.base = null; }
+  if (f.scale) { const a = { x: f.scale.x1, y: f.scale.y1 }, b = { x: f.scale.x2, y: f.scale.y2 };
+    if (inside(a) && inside(b)) { T(a); T(b); Object.assign(f.scale, { x1: a.x, y1: a.y, x2: b.x, y2: b.y }); } else delete f.scale; }
+  if (P.sample) { P.sample = false; P.name = '실내 드론 실증'; }
+  tool.crop = null; ui.mode = 'off'; save(); renderAll(); toast('도면을 잘랐습니다' + (f.wm ? ` · 도면 가로 ${f.wm} m` : ''));
+}
+$('#hint').addEventListener('click', e => {
+  if (e.target.id === 'hCropOk') doCrop();
+  if (e.target.id === 'hCropNo') { tool.crop = null; drawOv(); renderHint(); }
+});
+$('#rDim').addEventListener('input', e => { const f = curF(); f.dim = +e.target.value / 100; $('#planImg').style.opacity = 1 - f.dim; save(); });
+
+/* PDF 도면: 앱에 들어 있는 pdf.js(ts/vendor/pdfjs, DOC MASTER 와 같은 것)로 한 쪽을 그림으로 바꾼다 */
+let pdfLib = null; const pdfBase = new URL('ts/vendor/pdfjs/', location.href).href;
+async function pdfToImage(file){
+  if (!pdfLib) { pdfLib = await import(pdfBase + 'pdf.min.mjs'); pdfLib.GlobalWorkerOptions.workerSrc = pdfBase + 'pdf.worker.min.mjs'; }
+  const doc = await pdfLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), cMapUrl: pdfBase + 'cmaps/', cMapPacked: true, standardFontDataUrl: pdfBase + 'standard_fonts/' }).promise;
+  try {
+    let n = 1;
+    if (doc.numPages > 1) { const a = prompt(`PDF가 ${doc.numPages}쪽입니다. 몇 쪽을 이 층 도면으로 쓸까요?`, '1'); if (a === null) return null; n = Math.min(doc.numPages, Math.max(1, parseInt(a, 10) || 1)); }
+    const pg = await doc.getPage(n), b = pg.getViewport({ scale: 1 }), vp = pg.getViewport({ scale: Math.min(2400 / b.width, 3000 / b.height) });
+    const c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+    await pg.render({ canvasContext: x, viewport: vp }).promise;
+    return c.toDataURL('image/jpeg', .92);
+  } finally { try { doc.destroy(); } catch (e) { } }
+}
+
 /* 층·도면 관리 */
 let planFor = null;
 function renderFloorDlg(){
@@ -594,7 +752,8 @@ function renderFloorDlg(){
     <div class="row" style="margin-top:8px;flex-wrap:wrap"><button class="btn sm" data-a="plan">${f.img ? '도면 바꾸기' : '도면 넣기'}</button>
     ${i > 0 ? '<button class="btn sm" data-a="up">위로</button>' : ''}${P.floors.length > 1 ? '<button class="btn danger sm" data-a="del">층 지우기</button>' : ''}</div></div>`).join('');
 }
-$('#bFloor').onclick = () => { renderFloorDlg(); $('#dlgFloor').showModal(); };
+$('#bFloor').onclick = () => { renderFloorDlg(); $('#iFloorH').value = floorH(); $('#dlgFloor').showModal(); };
+$('#iFloorH').addEventListener('input', e => { const v = +e.target.value; P.floorH = v > 0 ? v : null; save(); });
 $('#bCloseFloor').onclick = () => { $('#dlgFloor').close(); renderAll(); };
 $('#bAddFloor').onclick = () => { P.floors.push({ id: uid(), name: (P.floors.length + 1) + '층', img: null, wm: P.floors[0]?.wm ?? null }); save(); renderFloorDlg(); };
 $('#floorRows').addEventListener('input', e => {
@@ -616,15 +775,22 @@ $('#floorRows').addEventListener('click', e => {
 $('#fPlan').onchange = async e => {
   const file = e.target.files[0]; e.target.value = ''; if (!file || !planFor) return;
   const f = P.floors.find(q => q.id === planFor);
-  // 큰 사진은 가로 2400px 로 줄여 저장(브라우저 저장 공간 절약)
-  const url = await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(file); });
+  const had = P.points.filter(p => p.floor === f.id).length;
+  if (f.img && had && !confirm(`${f.name}에 측정 지점 ${had}개가 있습니다. 도면을 바꾸면 지점 위치가 새 도면과 어긋날 수 있습니다. 계속할까요?`)) return;
+  const isPdf = /pdf$/i.test(file.type) || /\.pdf$/i.test(file.name);
+  let url;
+  try {
+    if (isPdf) { toast('PDF 도면을 읽는 중…'); url = await pdfToImage(file); if (!url) return; }
+    else url = await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(file); });
+  } catch (err) { toast('도면을 읽지 못했습니다: ' + err.message); return; }
+  // 큰 그림은 가로 2400px 로 줄여 저장(브라우저 저장 공간 절약)
   const img = new Image(); img.src = url; await img.decode();
   const k = Math.min(1, 2400 / img.naturalWidth), c = document.createElement('canvas');
   c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
   c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-  f.img = c.toDataURL('image/jpeg', .88); f._ar = c.height / c.width;
+  f.img = c.toDataURL('image/jpeg', .88); f._ar = c.height / c.width; delete f.scale; f.dim = 0;
   if (P.sample) { P.sample = false; P.name = '실내 드론 실증'; }
-  save(); renderFloorDlg(); toast(f.name + ' 도면을 넣었습니다');
+  save(); renderFloorDlg(); toast(f.name + ' 도면을 넣었습니다 · 닫은 뒤 「축척 맞추기」를 하세요');
 };
 
 /* ---------------- 시작 ---------------- */
