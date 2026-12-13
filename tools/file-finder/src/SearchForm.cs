@@ -174,6 +174,8 @@ namespace QuickFind
             preview.Copy = () => CopyFiles();
             pvOn = app.Cfg.GetBool("preview", true);
             list.SelectedIndexChanged += (s2, e2) => UpdatePreview();
+            list.MouseUp += (s2, e2) => UpdatePreview();
+            list.KeyUp += (s2, e2) => UpdatePreview();
             list.VirtualItemsSelectionRangeChanged += (s2, e2) => UpdatePreview();
             status.MouseClick += (s2, e2) => { if (pvToggle.Contains(e2.Location)) TogglePreview(); };
             status.MouseMove += (s2, e2) => { status.Cursor = pvToggle.Contains(e2.Location) ? Cursors.Hand : Cursors.Default; };
@@ -590,6 +592,7 @@ namespace QuickFind
                 TraceList(keep);
                 list.Invalidate();
                 UpdateStatus();
+                UpdatePreview();          // 가상 목록은 코드로 고른 것을 알려 주지 않을 때가 있어 직접 맞춘다
             }, TaskScheduler.FromCurrentSynchronizationContext());
         }
 

@@ -49,8 +49,9 @@ namespace QuickFind
         {
             multi = count;
             if (count > 1) { pending = null; delay.Stop(); Clear(); Invalidate(); return; }
-            if (p == path && p != null) return;
-            pending = p; delay.Stop(); delay.Start();
+            delay.Stop();
+            if (p == path && p != null) { pending = p; return; }      // 이미 보이는 것 — 앞서 걸어 둔 비우기도 취소
+            pending = p; delay.Start();
         }
 
         void Clear()
