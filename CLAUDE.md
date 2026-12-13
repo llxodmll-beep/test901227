@@ -145,6 +145,14 @@ GitHub 로그인이나 `gh` 설치를 사용자에게 부탁하지 않는다.
 - HWP 자동 변환(2026-12-12): hwp 를 넣으면(가져오기 · 새 판 올리기) `hwpToHwpx` 가 `ts/vendor/rhwp/`(rhwp 0.9.2 · MIT, wasm 29MB — hwp 를 넣을 때만 받음)로 HWPX 로 바꿔 넣고, 원본 hwp 는 `v.orig` 로 함께 올린다(판 이력 [원본 hwp] · 백업 ZIP 의 「(원본).hwp」). 바꾸지 못하면 hwp 그대로 넣고 까닭을 `v.convErr` 에 남긴다. 이미 들어 있는 hwp 는 문서 화면 [HWPX 로 바꾸기] · 첫 화면 [모두 HWPX 로 바꾸기]로 사용자가 앱에서 바꾼다(Claude 는 암호화된 문서를 열 수 없다). 변환이 원본과 똑같다고 말하지 않는다 — 수식 · 차트는 화면 보기에 나오지 않는다.
 - 그림 많은 hwpx(2026-12-12): `hwpxParse` 는 그림을 data: 글자로 싣지 않고 blob 주소 + `loading="lazy"` 로 싣는다(돌려준 `urls` 는 `vfree()` · `pvBuild` 가 푼다). 글만 뽑을 때는 `{pics:'none'}`. 문서를 여는 동안 카드 쪽 미리보기 만들기는 멈추고, 연 화면에서 미리보기를 떠 둔다(`pvFromView`). data: 로 되돌리지 않는다 — BMP 268장짜리 문서에서 메모리 400MB · 수십 초 멈춤이 났다.
 
+## FILE SEND 전송함 (`taestep/send.html` · 2026-12-13)
+
+- 업무 PC ↔ 휴대폰 파일 · 글 주고받기. 관리자 전용(`TSAccess.gate`), 메인 다섯째 카드 · 메뉴 「전송」.
+- 저장: 파일을 4MB 조각마다 관리자 열쇠(DK)로 암호화(`TSAccess.encryptBytes`)해 git blob 으로 올리고, 목록(`box.json`, 암호화)과 함께 숨은 참조 `refs/ts-send/box` 의 부모 없는 커밋에 묶는다. main · Pages 배포에는 들어가지 않는다. 받으면 목록에서 빼고 새로 써서 옛 조각이 이어지지 않게 하며, 7일 지난 것은 저절로 지운다. 한 파일 100MB · 받지 않은 합계 300MB.
+- GitHub Release 첨부는 브라우저에서 내려받기가 막혀(내려받기 주소에 CORS 없음 — 2026-12-13 Actions 로 확인) 쓰지 않는다.
+- **`refs/ts-send/*` 의 내용은 Claude 가 읽거나 만들거나 고치지 않는다**(사용자의 암호화 파일). 공개 저장소라 암호문 · 크기는 받을 수 있고, 목록에서 뺀 조각을 GitHub 가 실제로 치우는 시점은 확인할 수 없다 — "완전히 지워진다"고 말하지 않는다.
+- 휴대폰 [공유] → TAESTEP: `manifest.webmanifest` 의 `share_target` → `sw.js` 가 받은 파일을 IndexedDB `taestep-share` 에 담고 `send.html?shared=1` 로 연다. 안드로이드에 앱으로 설치한 경우만 된다(아이폰 · 설치 안 한 브라우저는 안 됨).
+
 ## Claude 에게 맡긴 교안 파일 (`*.claude.taestep.json`)
 
 - 사용자가 TAESTEP 의 [내보내기 → Claude 에게 맡기기] 로 받은 파일을 채팅에 첨부하고 수정을 지시하면: 그 파일을 지시대로 고쳐 **파일로 돌려준다**(같은 이름, `handoff` 칸은 그대로 둔다). 사용자가 앱의 [Claude 수정본 가져오기] 로 넣고 확인한 뒤 저장한다.

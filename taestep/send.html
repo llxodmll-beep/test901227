@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#010427">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>전송함 · TAESTEP</title>
+<link rel="stylesheet" href="ts/fonts.css">
+<style>
+/* FILE SEND 전송함 — 업무 PC ↔ 휴대폰 파일 · 글 주고받기 (관리자 전용)
+   · 파일은 관리자 열쇠(DK)로 4MB 조각마다 암호화해 저장소의 숨은 칸(refs/ts-send/box)에 잠깐 둔다. main 브랜치 · 배포에는 들어가지 않는다.
+   · 상대 기기가 받으면 목록에서 지우고, 7일이 지나면 저절로 지운다. 지울 때마다 기록 없이 새로 써서 옛 조각이 이어지지 않게 한다. */
+:root{--bg:#020828;--s1:#0A1340;--s2:#131E55;--ink:#EAF1FF;--muted:#9FB1D3;--line:#24316C;--ls:#4B5D99;--cy:#5FD4FF;--or:#FF8A3D;--ok:#6FE3A5;--bad:#FF7A70;
+  --sans:"Pretendard Variable","Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}html{background:#020828}
+body{margin:0;font:16px/1.55 var(--sans);color:var(--ink);min-height:100vh;background:radial-gradient(900px 520px at 12% -8%,rgba(46,108,214,.22),rgba(46,108,214,0) 70%),radial-gradient(760px 480px at 100% 0,rgba(255,138,61,.09),rgba(255,138,61,0) 70%),#020828}
+button,input,textarea{font:inherit;color:inherit}[hidden]{display:none!important}.muted{color:var(--muted)}
+header.top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px max(18px,env(safe-area-inset-right,0px)) 12px max(18px,env(safe-area-inset-left,0px));background:rgba(1,4,39,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(150,190,255,.14)}
+header.top::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--cy),#9DB8FF 45%,var(--or))}
+.brand{display:flex;flex-direction:column;gap:2px;min-width:0}.brand .back{font-size:12.5px;color:var(--muted);text-decoration:none}.brand h1{margin:0;font-size:21px;letter-spacing:.02em;line-height:1.2;white-space:nowrap}.brand h1 span{font-weight:500;font-size:14px;color:var(--muted);margin-left:6px}
+.sp{flex:1}
+.dev{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(150,190,255,.28);background:rgba(1,4,39,.5);font-size:13.5px;color:#C9D8F5;cursor:pointer;white-space:nowrap}.dev b{color:#fff}.dev:hover{border-color:var(--cy)}
+.hm-mode{display:inline-flex;flex:none;padding:3px;gap:2px;border-radius:999px;background:rgba(1,4,39,.5);border:1px solid rgba(150,190,255,.28)}.hm-mode button{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border:0;border-radius:999px;background:none;font-size:13px;font-weight:700;color:#9FB1D3;cursor:pointer;white-space:nowrap}.hm-mode button.on{background:#EAF1FF;color:#010427}.hm-mode .hi{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--ls);background:rgba(255,255,255,.04);font-weight:700;font-size:14.5px;cursor:pointer;white-space:nowrap;text-decoration:none}.btn:hover{background:rgba(95,212,255,.12);border-color:var(--cy)}
+.btn.pri{background:var(--or);border-color:var(--or);color:#1B0E02}.btn.pri:hover{background:#FFA35F}.btn.sm{min-height:34px;padding:0 12px;font-size:13.5px}.btn[disabled]{opacity:.45;pointer-events:none}
+.x{border:0;background:none;color:var(--muted);cursor:pointer;font-size:13.5px;padding:6px 8px;border-radius:8px}.x:hover{color:var(--bad)}
+main{max-width:980px;margin:0 auto;padding:22px max(18px,env(safe-area-inset-right,0px)) 80px max(18px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:18px}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(150,190,255,.18);border-radius:16px;padding:18px 20px}
+.card h2{margin:0 0 12px;font-size:17px;display:flex;align-items:center;gap:10px}.card h2 .n{font-size:13px;font-weight:600;color:var(--muted)}.card h2 .sp{flex:1}
+.drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:190px;padding:24px;border-radius:16px;border:2px dashed rgba(95,212,255,.45);background:rgba(95,212,255,.05);text-align:center;transition:background .15s,border-color .15s}
+.drop.on{background:rgba(255,138,61,.12);border-color:var(--or)}
+.drop .big{font-size:20px;font-weight:700}.drop .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.drop .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:var(--cy);background:rgba(95,212,255,.13);border:1px solid rgba(95,212,255,.38)}
+.drop .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.txt{display:flex;gap:10px;margin-top:14px}.txt textarea{flex:1;min-height:46px;max-height:180px;resize:vertical;padding:10px 14px;border-radius:12px;border:1px solid var(--ls);background:rgba(1,4,39,.6);outline:0}.txt textarea:focus{border-color:var(--cy)}
+.list{display:flex;flex-direction:column;gap:10px}
+.it{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:13px;background:rgba(1,4,39,.45);border:1px solid rgba(150,190,255,.16)}
+.it.new{border-color:rgba(255,138,61,.6);box-shadow:0 0 0 1px rgba(255,138,61,.25)}
+.tag{flex:none;width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font-size:12.5px;font-weight:800;letter-spacing:.02em;color:#fff;background:var(--c,#4B5D99)}
+.it .meta{flex:1;min-width:0}.it .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.it .sub{font-size:13.5px;color:var(--muted)}
+.it .body{white-space:pre-wrap;word-break:break-all;font-size:14.5px;margin-top:4px;max-height:8.5em;overflow:auto}
+.it .acts{display:flex;gap:8px;flex:none;align-items:center}
+.bar{height:6px;border-radius:6px;background:rgba(150,190,255,.15);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--or));transition:width .2s}
+.empty{padding:16px;text-align:center;color:var(--muted);font-size:14.5px}
+.note{font-size:13.5px;color:var(--muted);line-height:1.6}.note b{color:#C9D8F5}
+.banner{padding:12px 16px;border-radius:12px;background:#3A2E08;border:1px solid #6B5512;font-size:14.5px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.banner input{flex:1 1 260px;min-height:40px;padding:0 12px;border:1px solid var(--ls);border-radius:9px;background:var(--s1)}
+.state{font-size:13.5px;color:var(--muted)}.state.err{color:var(--bad)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;max-width:min(560px,92vw);padding:12px 18px;border-radius:12px;background:#EAF1FF;color:#010427;font-weight:700;box-shadow:0 14px 40px rgba(0,0,10,.5)}
+.lockbox{text-align:center;padding:44px 20px}
+@media (max-width:700px){
+  header.top{gap:8px 10px}.brand h1{font-size:19px}.brand .back{display:none}
+  main{padding-top:14px;gap:14px}.card{padding:14px}
+  .drop{min-height:150px;padding:18px}.drop .big{font-size:18px}.drop .pc{display:none}
+  .it{flex-wrap:wrap;gap:10px 12px}.tag{width:44px;height:44px;font-size:11.5px}.it .acts{width:100%;justify-content:flex-end}.it .acts .btn{flex:1}
+  .txt{flex-direction:column}.txt .btn{width:100%}
+}
+@media (pointer:coarse){.drop .pc{display:none}}
+</style>
+<script src="ts/store.js"></script>
+<script src="ts/access.js"></script>
+<script src="ts/menu.js" data-cur="send"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><a class="back" href="./">← TAESTEP · 인천소방학교 지휘역량강화센터</a><h1>FILE SEND <span>전송함</span></h1></div>
+  <span class="sp"></span>
+  <button class="dev" id="devBtn" type="button" title="이 기기의 이름 바꾸기" hidden>이 기기 <b id="devName"></b></button>
+  <div id="modeSw" class="hm-mode" hidden></div>
+</header>
+<main id="main"><p class="muted">불러오는 중…</p></main>
+<input type="file" id="pick" multiple hidden>
+<div class="toast" id="toast" hidden></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const fsize=n=>n>=1048576?(n/1048576).toFixed(1)+'MB':Math.max(1,Math.round((+n||0)/1024))+'KB';
+const lsget=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}},lsset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const ab2b64=u=>{let t='';for(let i=0;i<u.length;i+=0x8000)t+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(t)};
+let tT=0;const toast=t=>{const o=$('#toast');o.textContent=t;o.hidden=false;clearTimeout(tT);tT=setTimeout(()=>o.hidden=true,3600)};
+const when=at=>{const d=new Date(at),n=new Date(),m=Math.round((n-d)/6e4);if(m<1)return '방금';if(m<60)return m+'분 전';const p=x=>String(x).padStart(2,'0');const hm=`${d.getHours()}:${p(d.getMinutes())}`;if(d.toDateString()===n.toDateString())return '오늘 '+hm;return `${d.getMonth()+1}월 ${d.getDate()}일 ${hm}`};
+
+/* ---------- 한도 ---------- */
+const CS=4*1024*1024,MAXF=100*1024*1024,MAXBOX=300*1024*1024,KEEP=7*864e5,REF='ts-send/box',POLL=15000;
+
+/* ---------- 이 기기 ---------- */
+const mobile=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+let DEV=lsget('taestep:sendDev');if(!DEV||!DEV.id){DEV={id:uid(),name:mobile?'휴대폰':'PC'};lsset('taestep:sendDev',DEV)}
+const devName=it=>it.from===DEV.id?'이 기기':(it.fromName||'다른 기기');
+
+/* ---------- 종류 꼬리표 ---------- */
+const KIND=[[/^(hwp|hwpx|hwt)$/,'HWP','#2F7BEA'],[/^pdf$/,'PDF','#E2483D'],[/^(xls|xlsx|csv|cell)$/,'XLS','#1E9E5A'],[/^(ppt|pptx|show)$/,'PPT','#E0782E'],[/^(doc|docx)$/,'DOC','#4B5FD6'],[/^(jpe?g|png|gif|webp|heic|heif|bmp)$/,'그림','#8B5CF6'],[/^(mp4|mov|avi|mkv|webm|3gp)$/,'영상','#D9468F'],[/^(zip|alz|egg|7z|rar)$/,'압축','#B8902E'],[/^(mp3|m4a|wav|aac)$/,'소리','#3AA7B8']];
+const kind=it=>{if(it.text!=null)return ['글','#3F6BBF'];const e=(it.name.split('.').pop()||'').toLowerCase();const k=KIND.find(([r])=>r.test(e));return k?[k[1],k[2]]:[(e||'파일').slice(0,4).toUpperCase(),'#4B5D99']};
+
+/* ---------- GitHub (숨은 칸 refs/ts-send/box) ---------- */
+const E=(m,o)=>Object.assign(new Error(m),o);
+async function gh(path,opt,raw){const c=TSStore.repo();if(!c.token)throw E('GitHub 연결이 필요합니다',{code:'notoken'});
+  let r;try{r=await fetch(`https://api.github.com/repos/${c.owner}/${c.repo}${path}`,Object.assign({cache:'no-store'},opt||{},{headers:Object.assign({Accept:raw?'application/vnd.github.raw':'application/vnd.github+json',Authorization:'Bearer '+c.token},opt&&opt.body?{'Content-Type':'application/json'}:{})}))}catch(e){throw E('인터넷 연결이 끊겼거나 GitHub 에 닿지 않습니다',{code:'offline'})}
+  if(r.status===404&&!(opt&&opt.method))return null;
+  if(!r.ok){let m='';try{m=(await r.json()).message||''}catch{}throw E(r.status===401?'GitHub 토큰이 만료되었거나 틀렸습니다':r.status===403?'GitHub 토큰에 저장 권한이 없거나 요청이 너무 많습니다':r.status===413?'조각이 너무 큽니다':`GitHub 요청 실패 (${r.status}${m?' · '+m:''})`,{status:r.status})}
+  return raw?new Uint8Array(await r.arrayBuffer()):r.status===204?null:r.json()}
+const post=(p,b)=>gh(p,{method:'POST',body:JSON.stringify(b)});
+async function headSha(){const r=await gh('/git/ref/'+REF);return r&&r.object?r.object.sha:null}
+/* 상자 읽기: 커밋 → 나무 → box.json(암호화) */
+async function readBox(){const sha=await headSha();if(!sha)return {sha:null,items:[]};
+  const c=await gh('/git/commits/'+sha);const t=await gh('/git/trees/'+c.tree.sha);const f=(t.tree||[]).find(x=>x.path==='box.json');
+  if(!f)return {sha,items:[]};const txt=new TextDecoder().decode(await gh('/git/blobs/'+f.sha,null,true));
+  let o;try{o=JSON.parse(txt)}catch{o=null}const s=o&&o.secret?await TSAccess.decryptJson(o.secret):null;
+  if(o&&o.secret&&!s)throw E('이 기기의 열쇠로 전송함을 열 수 없습니다 — 관리자 비밀번호로 다시 들어가 주세요',{code:'nokey'});
+  return {sha,items:(s&&s.items)||[]}}
+/* 상자 쓰기: 매번 기록 없이(부모 없는 커밋) 새로 써서, 지운 파일의 조각이 어디에도 이어지지 않게 한다 */
+async function writeBox(items,prev){
+  const body=JSON.stringify({v:1,kind:'taestep-send',modified:new Date().toISOString(),secret:await TSAccess.encryptJson({items})});
+  const b=await post('/git/blobs',{content:body,encoding:'utf-8'});
+  const tree=[{path:'box.json',mode:'100644',type:'blob',sha:b.sha}];items.forEach(it=>(it.parts||[]).forEach((s,i)=>tree.push({path:`p/${it.id}-${i}`,mode:'100644',type:'blob',sha:s})));
+  const t=await post('/git/trees',{tree});const c=await post('/git/commits',{message:'TAESTEP 전송함',tree:t.sha,parents:[]});
+  if(prev)await gh('/git/refs/'+REF,{method:'PATCH',body:JSON.stringify({sha:c.sha,force:true})});else await post('/git/refs',{ref:'refs/'+REF,sha:c.sha});
+  return c.sha}
+/* 고치기: 지금 상자를 읽고 → fn 으로 고치고 → 그 사이 다른 기기가 바꾸지 않았으면 쓴다(바꿨으면 다시) */
+let BOX={sha:null,items:[]};
+async function mutate(fn){for(let k=0;k<4;k++){const cur=await readBox();const next=fn(cur.items.slice());if(!next){BOX=cur;return cur}
+    if(await headSha()!==cur.sha)continue;const sha=await writeBox(next,cur.sha);BOX={sha,items:next};return BOX}
+  throw E('다른 기기와 동시에 바뀌고 있습니다 — 잠시 뒤 다시 해 주세요')}
+const fresh=items=>items.filter(it=>Date.now()-new Date(it.at).getTime()<KEEP);
+
+/* ---------- 보내기 ---------- */
+const queue=[];let busy=false;
+function addFiles(list){const fs=[...list].filter(f=>f&&f.size!=null);if(!fs.length)return;
+  for(const f of fs){if(f.size>MAXF){toast(`${f.name} — ${fsize(f.size)} 는 너무 큽니다(한 파일 100MB 까지)`);continue}if(f.size===0){toast(`${f.name} — 빈 파일은 보낼 수 없습니다`);continue}queue.push({id:uid(),file:f,done:0,state:'기다리는 중'})}
+  paint();run()}
+async function run(){if(busy)return;busy=true;
+  try{while(queue.length){const q=queue[0];
+      try{const pend=BOX.items.filter(x=>x.parts).reduce((s,x)=>s+(x.size||0),0);if(pend+q.file.size>MAXBOX)throw E(`전송함이 가득 찼습니다(받지 않은 파일 ${fsize(pend)}) — 다른 기기에서 먼저 받아 주세요`);
+        const parts=[],n=Math.ceil(q.file.size/CS);
+        for(let i=0;i<n;i++){q.state=`암호화해서 올리는 중 ${i+1} / ${n}`;paint();
+          const u=new Uint8Array(await q.file.slice(i*CS,(i+1)*CS).arrayBuffer());const enc=await TSAccess.encryptBytes(u);
+          const b=await post('/git/blobs',{content:ab2b64(enc),encoding:'base64'});parts.push(b.sha);q.done=(i+1)/n;paint()}
+        q.state='목록에 올리는 중';paint();
+        const it={id:q.id,name:q.file.name||'이름 없는 파일',type:q.file.type||'',size:q.file.size,at:new Date().toISOString(),from:DEV.id,fromName:DEV.name,parts};
+        await mutate(items=>fresh(items).concat(it));toast(`보냈습니다 — ${it.name}`)}
+      catch(e){toast(`${q.file.name} — ${e.message||e}`)}
+      queue.shift();paint()}}
+  finally{busy=false;paint()}}
+async function sendText(){const ta=$('#txt');const v=ta.value.trim();if(!v)return;if(v.length>20000)return toast('글은 2만 자까지 보낼 수 있습니다');
+  const b=$('#txtGo');b.disabled=true;try{await mutate(items=>fresh(items).concat({id:uid(),text:v,name:'글',size:v.length,at:new Date().toISOString(),from:DEV.id,fromName:DEV.name}));ta.value='';toast('글을 보냈습니다');paint()}catch(e){toast(e.message||String(e))}finally{b.disabled=false}}
+
+/* ---------- 받기 ---------- */
+const getting={};
+async function receive(id){const it=BOX.items.find(x=>x.id===id);if(!it||getting[id]!=null)return;
+  if(it.text!=null){try{await navigator.clipboard.writeText(it.text);toast('글을 복사했습니다')}catch{toast('복사하지 못했습니다 — 글을 길게 눌러 직접 복사해 주세요');return}
+    try{await mutate(items=>items.filter(x=>x.id!==id))}catch(e){toast(e.message||String(e))}paint();return}
+  getting[id]=0;paint();
+  try{const out=[];for(let i=0;i<it.parts.length;i++){const enc=await gh('/git/blobs/'+it.parts[i],null,true);if(!enc)throw E('조각을 찾지 못했습니다 — 보낸 쪽에서 다시 보내 주세요');out.push(await TSAccess.decryptBytes(enc));getting[id]=(i+1)/it.parts.length;paint()}
+    const blob=new Blob(out,{type:it.type||'application/octet-stream'});if(blob.size!==it.size)throw E('받은 크기가 맞지 않습니다 — 다시 받아 주세요');
+    save(blob,it.name);
+    await mutate(items=>items.filter(x=>x.id!==id));toast(mobile?`받았습니다 — 「다운로드」 폴더에서 열 수 있습니다`:`받았습니다 — 「다운로드」 폴더에 저장했습니다`)}
+  catch(e){toast(`${it.name} — ${e.message||e}`)}
+  finally{delete getting[id];paint()}}
+function save(blob,name){const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),120000)}
+async function receiveAll(){for(const it of BOX.items.filter(x=>x.from!==DEV.id&&x.text==null))await receive(it.id)}
+async function cancel(id){const it=BOX.items.find(x=>x.id===id);if(!it||!confirm(`「${it.text!=null?'글':it.name}」 보내기를 취소하고 전송함에서 지울까요?`))return;try{await mutate(items=>items.filter(x=>x.id!==id));toast('지웠습니다')}catch(e){toast(e.message||String(e))}paint()}
+
+/* ---------- 화면 ---------- */
+let seen=new Set(lsget('taestep:sendSeen')||[]),state='',stateErr=false;
+const setState=(t,err)=>{state=t;stateErr=!!err;const o=$('#st');if(o){o.textContent=t;o.classList.toggle('err',!!err)}};
+function row(it,mine){const [k,c]=kind(it);const g=getting[it.id];
+  const sub=`${it.text!=null?'글 · ':fsize(it.size)+' · '}${mine?'이 기기에서 보냄':esc(devName(it))+'에서 보냄'} · ${when(it.at)}`;
+  const acts=mine?`<span class="sub">상대 기기가 받으면 사라집니다</span><button class="x" data-cancel="${it.id}">취소</button>`
+    :it.text!=null?`<button class="btn pri sm" data-get="${it.id}">복사하고 지우기</button>`
+    :g!=null?`<span class="sub">받는 중 ${Math.round(g*100)}%</span>`:`<button class="btn pri sm" data-get="${it.id}">받기</button>`;
+  return `<div class="it${!mine&&!seen.has(it.id)?' new':''}"><span class="tag" style="--c:${c}">${esc(k)}</span><div class="meta"><div class="nm">${esc(it.text!=null?'글 · 링크':it.name)}</div><div class="sub">${sub}</div>${it.text!=null?`<div class="body">${esc(it.text)}</div>`:''}${g!=null?`<div class="bar"><i style="width:${Math.round(g*100)}%"></i></div>`:''}</div><div class="acts">${acts}</div></div>`}
+function paint(){const m=$('#main');if(!m.dataset.ready)return;
+  const inc=BOX.items.filter(x=>x.from!==DEV.id),out=BOX.items.filter(x=>x.from===DEV.id);
+  $('#inc').innerHTML=inc.length?inc.slice().reverse().map(it=>row(it,false)).join(''):'<div class="empty">받을 것이 없습니다. 다른 기기에서 보내면 여기에 나타납니다.</div>';
+  $('#incN').textContent=inc.length?inc.length+'개':'';$('#allGo').hidden=inc.filter(x=>x.text==null).length<2;
+  $('#out').innerHTML=queue.map(q=>`<div class="it"><span class="tag" style="--c:${kind({name:q.file.name})[1]}">${esc(kind({name:q.file.name})[0])}</span><div class="meta"><div class="nm">${esc(q.file.name)}</div><div class="sub">${fsize(q.file.size)} · ${esc(q.state)}</div><div class="bar"><i style="width:${Math.round(q.done*100)}%"></i></div></div></div>`).join('')+out.slice().reverse().map(it=>row(it,true)).join('');
+  $('#outCard').hidden=!(queue.length||out.length);
+  document.title=(inc.length?`(${inc.length}) `:'')+'전송함 · TAESTEP';
+  inc.forEach(x=>seen.add(x.id));lsset('taestep:sendSeen',[...seen].slice(-200))}
+function shell(){const m=$('#main');m.dataset.ready='1';
+  m.innerHTML=`<div class="banner" id="tok" hidden></div>
+  <section class="card"><div class="drop" id="drop"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0-5 5m5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+    <div class="big">보낼 파일<span class="pc">을 여기로 끌어다 놓기</span></div><div class="muted pc">또는 Ctrl+V 로 붙여 넣기 (캡처한 그림도 됩니다)</div>
+    <div class="row"><button class="btn pri" id="pickGo" type="button">파일 고르기</button></div>
+    <div class="muted" style="font-size:13.5px">사진 · 한글(hwp · hwpx) · PDF · 압축 등 모든 파일 · 한 파일 100MB 까지</div></div>
+    <div class="txt"><textarea id="txt" rows="1" placeholder="글 · 링크 보내기 (예: 회의 장소, 주소, 메모)"></textarea><button class="btn" id="txtGo" type="button">글 보내기</button></div></section>
+  <section class="card"><h2>받을 것 <span class="n" id="incN"></span><span class="sp"></span><span class="state" id="st"></span><button class="btn sm" id="allGo" type="button" hidden>모두 받기</button><button class="btn sm" id="reGo" type="button" title="새로 고침">↻</button></h2><div class="list" id="inc"></div></section>
+  <section class="card" id="outCard" hidden><h2>보낸 것 <span class="n">상대 기기가 받기를 기다리는 중</span></h2><div class="list" id="out"></div></section>
+  <p class="note">· 파일은 <b>관리자 열쇠로 암호화</b>해서 TAESTEP 저장소의 숨은 칸에 잠깐 두고, <b>상대 기기가 받으면 바로 지웁니다.</b> 받지 않은 것도 <b>7일 뒤</b> 저절로 지웁니다.<br>
+  · 받는 기기도 TAESTEP 에 <b>관리자로 들어가 있고 GitHub 연결</b>이 되어 있어야 합니다.<br>
+  · 휴대폰에 TAESTEP 을 앱으로 설치했다면 갤러리 · 내 파일에서 <b>[공유] → TAESTEP</b> 으로 바로 보낼 수 있습니다.<br>
+  · 업무 자료를 기관 밖 서비스로 옮기는 것이 허용되는지는 기관 보안 지침을 확인해 주세요. 개인정보가 든 문서는 보내지 마세요.</p>`;
+  $('#pickGo').onclick=()=>$('#pick').click();$('#pick').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+  $('#txtGo').onclick=sendText;$('#txt').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();sendText()}};
+  $('#reGo').onclick=()=>refresh(true);$('#allGo').onclick=receiveAll;
+  m.addEventListener('click',e=>{const g=e.target.closest('[data-get]');if(g)return receive(g.dataset.get);const c=e.target.closest('[data-cancel]');if(c)return cancel(c.dataset.cancel)});
+  const d=$('#drop');let n=0;
+  addEventListener('dragenter',e=>{if([...(e.dataTransfer||{}).types||[]].includes('Files')){e.preventDefault();n++;d.classList.add('on')}});
+  addEventListener('dragleave',()=>{if(--n<=0){n=0;d.classList.remove('on')}});
+  addEventListener('dragover',e=>e.preventDefault());
+  addEventListener('drop',e=>{e.preventDefault();n=0;d.classList.remove('on');if(e.dataTransfer&&e.dataTransfer.files.length)addFiles(e.dataTransfer.files)});
+  addEventListener('paste',e=>{if(e.target&&e.target.id==='txt')return;const fs=[...(e.clipboardData||{}).files||[]];if(!fs.length)return;e.preventDefault();
+    addFiles(fs.map((f,i)=>f.name&&f.name!=='image.png'?f:new File([f],`붙여넣은 그림 ${new Date().toISOString().slice(0,19).replace(/[T:]/g,'-')}${i?'-'+i:''}.${(f.type.split('/')[1]||'png').replace('jpeg','jpg')}`,{type:f.type})))});
+  paint()}
+function tokenBanner(){const b=$('#tok');const c=TSStore.repo();if(c.token){b.hidden=true;return true}
+  b.hidden=false;b.innerHTML=`<span>이 기기는 GitHub 에 연결되어 있지 않습니다. TAESTEP 의 GitHub 토큰을 넣어 주세요(다른 기기와 같은 토큰).</span><input id="tkIn" type="text" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore><button class="btn pri sm" id="tkGo">연결</button>`;
+  $('#tkGo').onclick=()=>{const v=$('#tkIn').value.trim();if(!v)return;TSStore.setToken(v);refresh(true)};return false}
+
+/* ---------- 새로 받기 (15초마다 확인) ---------- */
+let loading=false;
+async function refresh(force){if(loading)return;if(!tokenBanner()){setState('GitHub 연결이 필요합니다',true);return}
+  loading=true;try{const sha=await headSha();if(force||sha!==BOX.sha){BOX=sha?await readBox():{sha:null,items:[]};
+      if(BOX.items.some(it=>Date.now()-new Date(it.at).getTime()>=KEEP))BOX=await mutate(items=>{const f=fresh(items);return f.length===items.length?null:f})}
+    setState(`확인 ${when(new Date())}`);paint()}
+  catch(e){setState(e.message||String(e),true);if(e.code==='nokey'){}}
+  finally{loading=false}}
+setInterval(()=>{if(document.visibilityState==='visible'&&$('#main').dataset.ready&&!busy)refresh()},POLL);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&$('#main').dataset.ready)refresh()});
+
+/* ---------- 휴대폰 [공유] → TAESTEP 으로 들어온 파일 (sw.js 가 이 기기에 잠깐 담아 둔 것) ---------- */
+const shareDb=()=>new Promise((res,rej)=>{const r=indexedDB.open('taestep-share',1);r.onupgradeneeded=()=>r.result.createObjectStore('q',{keyPath:'k',autoIncrement:true});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function takeShared(){try{const db=await shareDb();const all=await new Promise((res,rej)=>{const q=db.transaction('q').objectStore('q').getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>rej(q.error)});
+    if(!all.length)return;await new Promise(res=>{const t=db.transaction('q','readwrite');t.objectStore('q').clear();t.oncomplete=res;t.onerror=res});
+    const files=[];let text='';all.forEach(x=>{(x.files||[]).forEach(f=>files.push(new File([f.blob],f.name||'공유한 파일',{type:f.type||''})));if(x.text)text+=(text?'\n':'')+x.text});
+    if(text&&!files.length){$('#txt').value=text;toast('공유한 글을 넣었습니다 — [글 보내기]를 눌러 주세요')}
+    if(files.length){toast(`공유한 파일 ${files.length}개를 보냅니다`);addFiles(files)}}catch(e){}
+  if(location.search)history.replaceState(null,'',location.pathname)}
+
+/* ---------- 시작 ---------- */
+(async function boot(){
+  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+  await TSAccess.ready;
+  TSAccess.modeSwitch($('#modeSw'),{say:toast,toGuest:()=>{TSAccess.lock();location.reload()}});
+  if(!await TSAccess.gate('전송함을 쓸'))return;
+  if(!TSAccess.hasKey){$('#main').innerHTML=`<section class="card lockbox"><h2 style="justify-content:center">열쇠가 필요합니다</h2><p class="muted">${TSAccess.isSet?'이 기기에 암호화 열쇠가 없습니다. 위의 [게스트]를 눌러 잠근 뒤, 관리자 비밀번호로 다시 들어가 주세요.':'먼저 TAESTEP 첫 화면에서 관리자 비밀번호를 정해 주세요 — 파일은 그 열쇠로 암호화합니다.'}</p></section>`;return}
+  $('#devBtn').hidden=false;$('#devName').textContent=DEV.name;
+  $('#devBtn').onclick=()=>{const v=prompt('이 기기의 이름 (다른 기기에서 「○○에서 보냄」으로 보입니다)',DEV.name);if(v&&v.trim()){DEV.name=v.trim().slice(0,20);lsset('taestep:sendDev',DEV);$('#devName').textContent=DEV.name}};
+  shell();await refresh(true);await takeShared();
+})();
+</script>
+</body>
+</html>

@@ -29,6 +29,9 @@ const TSAccess = (() => {
   const keyText = raw => 'TS1-' + b64(raw).replace(/=+$/, '').replace(/(.{6})/g, '$1-').replace(/-$/, '');
   const keyRaw = t => { try { const u = unb64(String(t).trim().replace(/^TS1-/i, '').replace(/[-\s]/g, '')); return u.length === 32 ? u : null; } catch (e) { return null; } };
   async function encryptJson(obj) { if (!dkKey) throw err('암호화 열쇠가 없습니다 — 관리자로 다시 들어가 주세요', { code: 'nokey' }); return seal(dkKey, new TextEncoder().encode(JSON.stringify(obj))); }
+  /* 파일 조각 암호화(전송함): [iv 12바이트 | 암호문] 한 덩어리로 */
+  async function encryptBytes(u8) { if (!dkKey) throw err('암호화 열쇠가 없습니다 — 관리자로 다시 들어가 주세요', { code: 'nokey' }); const iv = crypto.getRandomValues(new Uint8Array(12)); const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, dkKey, u8)); const out = new Uint8Array(12 + ct.length); out.set(iv); out.set(ct, 12); return out; }
+  async function decryptBytes(u8) { if (!dkKey) throw err('암호화 열쇠가 없습니다 — 관리자로 다시 들어가 주세요', { code: 'nokey' }); u8 = new Uint8Array(u8); return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u8.subarray(0, 12) }, dkKey, u8.subarray(12))); }
   async function decryptJson(o) { if (!dkKey) return null; try { return JSON.parse(new TextDecoder().decode(await unseal(dkKey, o))); } catch (e) { return null; } }
   /* admin.json: 배포된 것을 읽되, 이 기기에서 방금 저장한 것이 더 새것이면(배포를 기다리는 동안) 그것을 쓴다. 인터넷이 없으면 받아 둔 것 */
   async function loadCfg() {
@@ -147,7 +150,7 @@ const TSAccess = (() => {
     };
     ready.then(paint); return paint;
   }
-  return { ready, get state() { return state; }, get isAdmin() { return state !== 'guest'; }, get isGuest() { return state === 'guest'; }, get isSet() { return !!cfg; }, login, lock, setPassword, setLocked, locked, encryptJson, decryptJson, showKey, get hasKey() { return !!dkKey; }, isLocked: f => !!f && locked().includes(f), askLogin, askSet, gate, waitLeft, modeSwitch, IC_EYE, IC_PEN,
+  return { ready, get state() { return state; }, get isAdmin() { return state !== 'guest'; }, get isGuest() { return state === 'guest'; }, get isSet() { return !!cfg; }, login, lock, setPassword, setLocked, locked, encryptJson, decryptJson, encryptBytes, decryptBytes, showKey, get hasKey() { return !!dkKey; }, isLocked: f => !!f && locked().includes(f), askLogin, askSet, gate, waitLeft, modeSwitch, IC_EYE, IC_PEN,
     /* 게스트 폴더: 게스트(보기 전용)는 이 폴더의 교안만 목록 · 발표에서 본다. 관리자는 모두 본다 */
     GUEST: '게스트 공유', guestCan: f => f === '게스트 공유' && !locked().includes(f) };
 })();
