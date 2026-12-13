@@ -1,0 +1,44 @@
+name: ts-send probe
+on:
+  push:
+    branches: [claude/ts-probe]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: probe
+        env:
+          TOK: ${{ secrets.GITHUB_TOKEN }}
+          R: ${{ github.repository }}
+        run: |
+          set -x
+          O="Origin: https://llxodmll-beep.github.io"
+          A="Authorization: Bearer $TOK"
+          echo "=== preflight api"
+          curl -s -o /dev/null -D - -X OPTIONS -H "$O" -H "Access-Control-Request-Method: POST" -H "Access-Control-Request-Headers: authorization,content-type" https://api.github.com/repos/$R/git/blobs | grep -i "^HTTP\|access-control"
+          echo "=== preflight uploads"
+          curl -s -o /dev/null -D - -X OPTIONS -H "$O" -H "Access-Control-Request-Method: POST" -H "Access-Control-Request-Headers: authorization,content-type" "https://uploads.github.com/repos/$R/releases/1/assets?name=x" | grep -i "^HTTP\|access-control"
+          echo "=== release"
+          rel=$(curl -s -X POST -H "$A" https://api.github.com/repos/$R/releases -d '{"tag_name":"ts-send-probe","name":"probe","draft":true}' | jq .id); echo rel=$rel
+          head -c 3000000 /dev/urandom > p.bin
+          up=$(curl -s -D up.h -X POST -H "$A" -H "$O" -H "Content-Type: application/octet-stream" --data-binary @p.bin "https://uploads.github.com/repos/$R/releases/$rel/assets?name=p.bin"); grep -i "^HTTP\|access-control" up.h
+          aid=$(echo "$up" | jq .id); echo aid=$aid
+          curl -s -o /dev/null -D dl.h -H "$A" -H "$O" -H "Accept: application/octet-stream" https://api.github.com/repos/$R/releases/assets/$aid; grep -i "^HTTP\|^location\|access-control" dl.h | cut -c1-120
+          loc=$(grep -i ^location dl.h | cut -d' ' -f2 | tr -d '\r')
+          curl -s -o /dev/null -D - -X OPTIONS -H "$O" -H "Access-Control-Request-Method: GET" "$loc" | grep -i "^HTTP\|access-control"
+          curl -s -o g.bin -D t.h -H "$O" "$loc"; grep -i "^HTTP\|access-control" t.h; cmp g.bin p.bin && echo REL_SAME
+          echo "=== anon draft asset"
+          curl -s -o /dev/null -w "%{http_code}\n" -H "Accept: application/octet-stream" https://api.github.com/repos/$R/releases/assets/$aid
+          curl -s -X DELETE -H "$A" https://api.github.com/repos/$R/releases/$rel -w "del %{http_code}\n"
+          curl -s -X DELETE -H "$A" https://api.github.com/repos/$R/git/refs/tags/ts-send-probe -w "deltag %{http_code}\n"
+          echo "=== git data"
+          b64=$(base64 -w0 p.bin); printf '{"content":"%s","encoding":"base64"}' "$b64" > b.json
+          b=$(curl -s -X POST -H "$A" https://api.github.com/repos/$R/git/blobs --data-binary @b.json | jq -r .sha); echo blob=$b
+          t=$(curl -s -X POST -H "$A" https://api.github.com/repos/$R/git/trees -d "{\"tree\":[{\"path\":\"x\",\"mode\":\"100644\",\"type\":\"blob\",\"sha\":\"$b\"}]}" | jq -r .sha); echo tree=$t
+          c=$(curl -s -X POST -H "$A" https://api.github.com/repos/$R/git/commits -d "{\"message\":\"probe\",\"tree\":\"$t\"}" | jq -r .sha); echo commit=$c
+          curl -s -X POST -H "$A" https://api.github.com/repos/$R/git/refs -d "{\"ref\":\"refs/ts-send/probe\",\"sha\":\"$c\"}" | jq -r '.ref // .message'
+          curl -s -H "$A" https://api.github.com/repos/$R/git/ref/ts-send/probe | jq -r '.object.sha // .message'
+          curl -s -o g2.bin -D g2.h -H "$A" -H "$O" -H "Accept: application/vnd.github.raw" https://api.github.com/repos/$R/git/blobs/$b; grep -i "^HTTP\|access-control-allow-origin" g2.h; cmp g2.bin p.bin && echo BLOB_SAME
+          curl -s -X DELETE -H "$A" https://api.github.com/repos/$R/git/refs/ts-send/probe -w "delref %{http_code}\n"
