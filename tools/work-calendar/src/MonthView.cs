@@ -68,7 +68,7 @@ namespace TaePlan
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw | ControlStyles.Selectable, true);
             BackColor = Theme.Bg;
             fNum = new Font("Segoe UI Semibold", 10.5f);
-            fChip = new Font("Malgun Gothic", 9f);
+            fChip = new Font("Malgun Gothic", 9.5f);
             fHead = new Font("Malgun Gothic", 9f, FontStyle.Bold);
             fSmall = new Font("Malgun Gothic", 8.5f);
             fTime = new Font("Segoe UI", 8.5f);
@@ -85,10 +85,12 @@ namespace TaePlan
         public DateTime GridEnd { get { return GridStart.AddDays(42); } }
 
         int HeadH { get { return S(30); } }
+        /// <summary>그 달에 필요한 주 수(4~6) — 빈 줄 없이 칸을 크게</summary>
+        public int Rows { get { return (int)Math.Ceiling(((int)Month.DayOfWeek + DateTime.DaysInMonth(Month.Year, Month.Month)) / 7.0); } }
         Rectangle Cell(int i)
         {
             int col = i % 7, row = i / 7;
-            float cw = Width / 7f, ch = (Height - HeadH) / 6f;
+            float cw = Width / 7f, ch = (Height - HeadH) / (float)Rows;
             int x0 = (int)Math.Round(col * cw), x1 = (int)Math.Round((col + 1) * cw);
             int y0 = HeadH + (int)Math.Round(row * ch), y1 = HeadH + (int)Math.Round((row + 1) * ch);
             return new Rectangle(x0, y0, x1 - x0, y1 - y0);
@@ -141,7 +143,8 @@ namespace TaePlan
             using (var lp = new Pen(Color.FromArgb(34, Theme.Muted))) g.DrawLine(lp, S(8), HeadH - 1, Width - S(8), HeadH - 1);
 
             DateTime today = DateTime.Today, start = GridStart;
-            for (int i = 0; i < 42; i++)
+            int cells = Rows * 7;
+            for (int i = 0; i < cells; i++)
             {
                 DateTime d = start.AddDays(i);
                 var r = Cell(i);
@@ -154,7 +157,7 @@ namespace TaePlan
                 using (var lp = new Pen(Color.FromArgb(20, Theme.Muted)))
                 {
                     if (col < 6) g.DrawLine(lp, r.Right - 1, r.Top + S(10), r.Right - 1, r.Bottom - S(10));
-                    if (i < 35) g.DrawLine(lp, r.Left + S(10), r.Bottom - 1, r.Right - S(10), r.Bottom - 1);
+                    if (i < cells - 7) g.DrawLine(lp, r.Left + S(10), r.Bottom - 1, r.Right - S(10), r.Bottom - 1);
                 }
                 var card = new Rectangle(r.X + S(3), r.Y + S(3), r.Width - S(6), r.Height - S(6));
                 Color? fill = null;
@@ -198,7 +201,7 @@ namespace TaePlan
                         Color.FromArgb(inMonth ? 255 : 110, Sun), TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
 
                 // 일정 막대
-                int chipH = S(21), gap = S(3), y = r.Y + S(32);
+                int chipH = S(23), gap = S(3), y = r.Y + S(33);
                 var list = evs.Where(x => !x.Holiday).ToList();
                 int room = Math.Max(0, (r.Bottom - S(4) - y) / (chipH + gap));
                 int show = list.Count <= room ? list.Count : Math.Max(0, room - 1);
@@ -300,7 +303,7 @@ namespace TaePlan
         DateTime? DayAt(Point p)
         {
             if (p.Y < HeadH) return null;
-            for (int i = 0; i < 42; i++) if (Cell(i).Contains(p)) return GridStart.AddDays(i);
+            for (int i = 0; i < Rows * 7; i++) if (Cell(i).Contains(p)) return GridStart.AddDays(i);
             return null;
         }
         Hit HitAt(Point p) { return hits.LastOrDefault(h => h.R.Contains(p)); }
