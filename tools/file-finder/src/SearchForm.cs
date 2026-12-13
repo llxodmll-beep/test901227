@@ -483,12 +483,13 @@ namespace QuickFind
                 while (i1 < text.Length && mark[i1] == m) i1++;
                 string part = text.Substring(i0, i1 - i0);
                 int w = TextRenderer.MeasureText(g, part, font, Size.Empty, F).Width;
+                if (x >= r.Right - S(4)) break;
+                int room = r.Right - x;                 // TextRenderer 는 g.Clip 을 따르지 않는다 → 칸 폭으로 자른다
                 if (m)
                     using (var hb = new SolidBrush(Color.FromArgb(sel ? 70 : 45, Theme.Orange)))
-                        g.FillRectangle(hb, x - 1, y, w + 2, font.Height);
-                TextRenderer.DrawText(g, part, font, new Point(x, y), m ? Theme.Orange : baseColor, F);
+                        g.FillRectangle(hb, x - 1, y, Math.Min(w + 2, room), font.Height);
+                TextRenderer.DrawText(g, part, font, new Rectangle(x, y, room, font.Height + S(2)), m ? Theme.Orange : baseColor, F | (w > room ? TextFormatFlags.EndEllipsis : 0));
                 x += w; i0 = i1;
-                if (x > r.Right) break;
             }
             g.Clip = old;
         }

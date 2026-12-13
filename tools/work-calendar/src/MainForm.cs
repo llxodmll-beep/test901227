@@ -172,7 +172,7 @@ namespace TaePlan
         {
             base.OnHandleCreated(e);
             Theme.DarkFrame(Handle);
-            Native.SendMessage(quick.Box.Handle, 0x1501, (IntPtr)1, "예) 내일 14시 TF 회의 · 5근무일 뒤 보고");
+            Native.SendMessage(quick.Box.Handle, 0x1501, (IntPtr)1, "예) 내일 14시 TF 회의");
         }
 
         protected override void OnFormClosing(FormClosingEventArgs e)
