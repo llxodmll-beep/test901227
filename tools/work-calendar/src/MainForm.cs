@@ -20,6 +20,8 @@ namespace TaePlan
         readonly float k;
         readonly Canvas header = new Canvas(), side = new Canvas();
         readonly MonthView month;
+        readonly WeekView week;
+        bool weekMode;
         readonly SearchBox quick;
         readonly Font fYear, fMonth, fBody, fSmall, fBold, fSideHead, fBigDay;
         readonly ContextMenuStrip moreMenu = new ContextMenuStrip();
@@ -104,6 +106,18 @@ namespace TaePlan
             month.DayMenu += (d, p) => { menuDay = d; dayMenu.Show(month, p); };
             month.MouseWheel += (s, e) => GoMonth(e.Delta > 0 ? -1 : 1);
 
+            // 주간 보기: 같은 날을 고르고 있고 ‹ › 는 한 주씩
+            week = new WeekView(k) { Dock = DockStyle.Fill, Store = app.Store, Visible = false };
+            week.DayClicked += d => { month.Selected = d; var m0 = new DateTime(d.Year, d.Month, 1); if (m0 != month.Month) month.Month = m0; sideScroll = 0; side.Invalidate(); header.Invalidate(); UpdatePreview(); };
+            week.SlotDoubleClicked += t => NewEventAt(t);
+            week.EventClicked += e => Edit(e);
+            week.EventMovedTo += MoveEvTo;
+            week.EventMenu += (e, p) => { menuEv = e; ShowEvMenu(week, p); };
+            week.DayMenu += (d, p) => { menuDay = d; dayMenu.Show(week, p); };
+            week.MouseWheel += (s, e) => GoMonth(e.Delta > 0 ? -1 : 1);
+            weekMode = app.Cfg.GetBool("week", false);
+
+            Controls.Add(week);
             Controls.Add(month);
             Controls.Add(side);
             Controls.Add(header);
@@ -148,8 +162,9 @@ namespace TaePlan
             evMenu.Font = dayMenu.Font = Font;
             LayoutHeader();
 
-            app.Store.Changed += () => { month.Invalidate(); side.Invalidate(); header.Invalidate(); AfterSync(); };
+            app.Store.Changed += () => { month.Invalidate(); week.Invalidate(); side.Invalidate(); header.Invalidate(); AfterSync(); };
             spinTimer.Tick += (s, e) => { spin = (spin + 14) % 360; header.Invalidate(refreshR); };
+            SetWeekMode(weekMode, false);
             UpdatePreview();
         }
 
@@ -180,6 +195,7 @@ namespace TaePlan
                 if (keyData == (Keys.Control | Keys.PageUp)) { GoMonth(-12); return true; }
                 if (keyData == (Keys.Control | Keys.PageDown)) { GoMonth(12); return true; }
                 if (keyData == (Keys.Control | Keys.G)) { OpenJump(); return true; }
+                if (keyData == Keys.W || keyData == Keys.M) { SetWeekMode(keyData == Keys.W, true); return true; }
                 if (keyData == Keys.PageUp) { GoMonth(-1); return true; }
                 if (keyData == Keys.PageDown) { GoMonth(1); return true; }
                 int dd = keyData == Keys.Left ? -1 : keyData == Keys.Right ? 1 : keyData == Keys.Up ? -7 : keyData == Keys.Down ? 7 : 0;
@@ -212,10 +228,12 @@ namespace TaePlan
         // ── 달 넘기기 ────────────────────────────────────
         void GoMonth(int d)
         {
+            if (weekMode && Math.Abs(d) == 1) { Select(month.Selected.AddDays(7 * d)); return; }   // 주간 보기: 한 주씩
             month.Month = month.Month.AddMonths(d);
             if (month.Selected.Month != month.Month.Month || month.Selected.Year != month.Month.Year)
                 month.Selected = month.Month.Year == DateTime.Today.Year && month.Month.Month == DateTime.Today.Month ? DateTime.Today : month.Month;
-            month.Invalidate(); side.Invalidate(); LayoutHeader();
+            week.Selected = month.Selected;
+            month.Invalidate(); week.Invalidate(); side.Invalidate(); LayoutHeader();
             app.Refresh(false);
         }
         void GoToday() { month.Month = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1); Select(DateTime.Today); app.Refresh(false); }
@@ -225,7 +243,17 @@ namespace TaePlan
             var m = new DateTime(d.Year, d.Month, 1);
             if (m != month.Month) { month.Month = m; app.Refresh(false); }
             sideScroll = 0;
-            month.Invalidate(); side.Invalidate(); LayoutHeader(); UpdatePreview();
+            week.Selected = month.Selected;
+            month.Invalidate(); week.Invalidate(); side.Invalidate(); LayoutHeader(); UpdatePreview();
+        }
+        void SetWeekMode(bool on, bool remember)
+        {
+            weekMode = on;
+            if (remember) app.Cfg.Set("week", on ? 1 : 0);
+            week.Selected = month.Selected;
+            week.Visible = on; month.Visible = !on;
+            (on ? (Control)week : month).Focus();
+            LayoutHeader();
         }
         public DateTime ViewFrom { get { var a = month.GridStart; return a < DateTime.Today ? a : DateTime.Today; } }
         public DateTime ViewTo { get { var b = month.GridEnd; var t = DateTime.Today.AddDays(46); return b > t ? b : t; } }
@@ -260,6 +288,7 @@ namespace TaePlan
         int headLeft;                        // 달 제목 · 넘기기 단추가 끝나는 곳
         Rectangle titleHitR; bool hotTitle;
 
+        public void DemoWeek() { SetWeekMode(true, false); }
         public void DemoQuick(string t) { quick.Box.Text = t; quick.Box.Focus(); quick.Box.SelectionStart = t.Length; UpdatePreview(); }
 
         public void OpenJump()
@@ -279,7 +308,7 @@ namespace TaePlan
             int h = S(40);
             string mt = month.Month.Month + "월";
             int x = S(20) + S(34) + S(14) + TextRenderer.MeasureText(mt, fMonth).Width + TextRenderer.MeasureText(month.Month.Year.ToString(), fYear).Width + S(8) + S(10);
-            headLeft = x + S(10) + S(30) * 2 + S(6) + S(56);
+            headLeft = x + S(10) + S(30) * 2 + S(6) + S(56) + S(92);
             int right = header.Width - S(20) - S(36) - S(12) - S(220);
             int w = Math.Min(S(560), right - headLeft - S(28));
             if (w < S(220)) w = Math.Max(S(160), right - headLeft - S(16));
@@ -326,6 +355,16 @@ namespace TaePlan
             }
             TextRenderer.DrawText(g, "오늘", fSmall, todayR, atToday ? Theme.Dim : Theme.Cyan, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
             headHits.Add(new KeyValuePair<Rectangle, Action>(todayR, GoToday));
+            // 「월 | 주」 바꾸기
+            var segR = new Rectangle(todayR.Right + S(8), prev.Top, S(84), S(30));
+            using (var p = Theme.Round(segR, S(15))) using (var pen = new Pen(Theme.Line)) g.DrawPath(pen, p);
+            var mR = new Rectangle(segR.X + S(3), segR.Y + S(3), segR.Width / 2 - S(3), segR.Height - S(6));
+            var wR = new Rectangle(segR.X + segR.Width / 2, segR.Y + S(3), segR.Width / 2 - S(3), segR.Height - S(6));
+            using (var p = Theme.Round(weekMode ? wR : mR, mR.Height / 2f)) using (var b = new SolidBrush(Color.FromArgb(56, Theme.Cyan))) g.FillPath(b, p);
+            TextRenderer.DrawText(g, "월", fSmall, mR, weekMode ? Theme.Dim : Theme.Cyan, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+            TextRenderer.DrawText(g, "주", fSmall, wR, weekMode ? Theme.Cyan : Theme.Dim, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+            headHits.Add(new KeyValuePair<Rectangle, Action>(mR, () => SetWeekMode(false, true)));
+            headHits.Add(new KeyValuePair<Rectangle, Action>(wR, () => SetWeekMode(true, true)));
 
             // 오른쪽: ⋯ 메뉴 · 상태
             moreR = new Rectangle(header.Width - S(20) - S(36), cy - S(18), S(36), S(36));
@@ -590,6 +629,23 @@ namespace TaePlan
         }
 
         // ── 일정 넣기 · 고치기 · 옮기기 · 지우기 ───────────
+        void NewEventAt(DateTime t)
+        {
+            var e = new Ev { AllDay = false, Start = t, End = t.AddHours(1), Color = Cat.GColor[Cat.OTHER] };
+            Edit(e);
+        }
+        /// <summary>주간 보기에서 끌어 옮김: 시간 일정은 새 시작 시각으로(길이 그대로), 하루 종일은 새 날짜로</summary>
+        void MoveEvTo(Ev e, DateTime to)
+        {
+            if (e == null || !e.Editable) return;
+            if (e.AllDay) { MoveEv(e, to.Date); return; }
+            if (!app.EnsureConnected()) return;
+            var c = e.Clone();
+            var shift = to - e.Start;
+            c.Start = e.Start + shift; c.End = e.End + shift;
+            app.Store.Save(c, null, err => { if (err != null) MessageBox.Show("옮기지 못했습니다.\n\n" + err, "일정"); else Note(c.CleanTitle + " → " + c.Start.ToString("M/d") + "(" + Quick.WdName(c.Start) + ") " + c.Start.ToString("H:mm")); });
+        }
+
         public void NewEvent(DateTime d)
         {
             var e = new Ev { AllDay = false, Start = d.Date.AddHours(9), End = d.Date.AddHours(10), Color = Cat.GColor[Cat.OTHER] };

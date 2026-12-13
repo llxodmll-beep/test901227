@@ -287,6 +287,23 @@ namespace TaePlan
                 string u, t;
                 check(App.TryShareCode(App.ShareCode("https://script.google.com/macros/s/abc/exec", "TOK|1"), out u, out t) && u.EndsWith("/exec") && t == "TOK|1", "다른 PC 연결 정보");
 
+                // 주간 보기 · 달 칸 수: 겹치는 일정 · 자정 넘는 일정 · 여러 날 종일 일정을 그려도 오류 없음
+                check(new MonthView(1f) { Month = new DateTime(2026, 2, 1) }.Rows == 4 && new MonthView(1f) { Month = new DateTime(2026, 12, 1) }.Rows == 5 && new MonthView(1f) { Month = new DateTime(2026, 8, 1) }.Rows == 6, "달 칸 수 (2026년 2월 4줄 · 12월 5줄 · 8월 6줄)");
+                var wst = new Store(null, null, act => act());
+                var w0 = new DateTime(2026, 12, 13);
+                wst.Events.Add(new Ev { Id = "a", Title = "회의 A", Start = w0.AddDays(1).AddHours(10), End = w0.AddDays(1).AddHours(12), Color = "9", Editable = true });
+                wst.Events.Add(new Ev { Id = "b", Title = "회의 B 겹침", Start = w0.AddDays(1).AddHours(11), End = w0.AddDays(1).AddHours(13), Color = "7", Editable = true });
+                wst.Events.Add(new Ev { Id = "c", Title = "야간 근무", Start = w0.AddDays(2).AddHours(22), End = w0.AddDays(3).AddHours(6), Color = "2", Editable = true });
+                wst.Events.Add(new Ev { Id = "d", Title = "교육과정", Start = w0.AddDays(-1), End = w0.AddDays(3), AllDay = true, Color = "7", Editable = true });
+                wst.Events.Add(new Ev { Id = "e", Title = "새벽 점검", Start = w0.AddDays(4).AddHours(5), End = w0.AddDays(4).AddHours(5.5), Color = "11", Editable = true });
+                using (var wv = new WeekView(1f) { Store = wst, Selected = w0.AddDays(2), Width = 900, Height = 560 })
+                using (var bmp = new System.Drawing.Bitmap(900, 560))
+                {
+                    wv.DrawToBitmap(bmp, new System.Drawing.Rectangle(0, 0, 900, 560));
+                    bmp.Save(Path.ChangeExtension(outFile, ".week.png"));
+                    check(wv.WeekStart == w0, "주간 보기: 주의 시작 = 일요일");
+                }
+
                 // 단추 그림
                 using (var bmp = FloatButton.Draw(140, false, false, new DateTime(2026, 12, 12), 3, true)) bmp.Save(Path.ChangeExtension(outFile, ".button.png"));
                 using (var bmp = FloatButton.Draw(140, true, false, new DateTime(2026, 12, 25), 12, true)) bmp.Save(Path.ChangeExtension(outFile, ".button2.png"));

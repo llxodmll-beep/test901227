@@ -33,6 +33,9 @@ namespace QuickFind
         readonly Dictionary<string, Bitmap> iconOf = new Dictionary<string, Bitmap>(StringComparer.OrdinalIgnoreCase);
         readonly ContextMenuStrip itemMenu = new ContextMenuStrip();
         ToolStripMenuItem forgetItem;
+        readonly PreviewPane preview;
+        bool pvOn;
+        Rectangle pvToggle;
         readonly Font fName, fSmall, fBrand, fBrandSub, fHead, fStar;
         int cat;
         int[] results = new int[0];
@@ -63,7 +66,9 @@ namespace QuickFind
             ShowInTaskbar = true;
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
             using (var g = Graphics.FromHwnd(IntPtr.Zero)) k = g.DpiX / 96f;   // 창을 만들기 전에 화면 배율만 읽음
-            Size = new Size(S(app.Cfg.GetInt("w2", 900)), S(app.Cfg.GetInt("h2", 580)));
+            int w0 = app.Cfg.GetInt("w2", 1120);
+            if (!app.Cfg.GetBool("pvSized", false)) { w0 = Math.Max(w0, 1120); app.Cfg.Set("pvSized", 1); }
+            Size = new Size(S(w0), S(app.Cfg.GetInt("h2", 600)));
             MinimumSize = new Size(S(600), S(380));
 
             // 머리: 상징 + TAE FIND + 상태
@@ -162,13 +167,27 @@ namespace QuickFind
             status.BackColor = Theme.Bg2;
             status.Paint += PaintStatus;
 
+            // 오른쪽 미리보기 칸 (F3 으로 켜고 끔)
+            preview = new PreviewPane(k) { Dock = DockStyle.Right, Width = S(340) };
+            preview.Open = p => OpenSelected(false, true);
+            preview.OpenFolder = p => OpenSelected(true, true);
+            preview.Copy = () => CopyFiles();
+            pvOn = app.Cfg.GetBool("preview", true);
+            list.SelectedIndexChanged += (s2, e2) => UpdatePreview();
+            list.VirtualItemsSelectionRangeChanged += (s2, e2) => UpdatePreview();
+            status.MouseClick += (s2, e2) => { if (pvToggle.Contains(e2.Location)) TogglePreview(); };
+            status.MouseMove += (s2, e2) => { status.Cursor = pvToggle.Contains(e2.Location) ? Cursors.Hand : Cursors.Default; };
+            Resize += (s2, e2) => FitPreview();
+
             var line = new Panel { Dock = DockStyle.Top, Height = 1, BackColor = Theme.Line };
             Controls.Add(list);
+            Controls.Add(preview);
             Controls.Add(line);
             Controls.Add(cats);
             Controls.Add(searchWrap);
             Controls.Add(header);
             Controls.Add(status);
+            FitPreview();
 
             debounce.Interval = 120;
             debounce.Tick += (s2, e2) =>
@@ -238,9 +257,18 @@ namespace QuickFind
                 left = "찾은 것 " + total.ToString("N0") + "개" + (total > MAX ? "  ·  위에서 " + MAX.ToString("N0") + "개만 보임 — 낱말을 더 넣어 보세요" : "");
             var lr = new Rectangle(S(20), 0, status.Width - S(40), status.Height);
             TextRenderer.DrawText(g, left, fSmall, lr, Theme.Muted, TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis);
+            // 오른쪽 끝: 미리보기 켜고 끄기 단추
+            string pv = (pvOn ? "미리보기 끄기" : "미리보기 켜기") + "  F3";
+            int pw = TextRenderer.MeasureText(g, pv, fSmall).Width + S(24);
+            pvToggle = new Rectangle(status.Width - S(14) - pw, S(5), pw, status.Height - S(10));
+            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+            using (var gp = Theme.Round(pvToggle, pvToggle.Height / 2f)) using (var pen = new Pen(pvOn ? Theme.Line : Theme.Cyan)) g.DrawPath(pen, gp);
+            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.Default;
+            TextRenderer.DrawText(g, pv, fSmall, pvToggle, pvOn ? Theme.Muted : Theme.Cyan, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+            lr.Width = pvToggle.X - lr.X - S(16);
             string right = "Enter 열기   ·   Ctrl+Enter 폴더   ·   끌어서 카톡으로";
             int lw = TextRenderer.MeasureText(g, left, fSmall).Width, rw = TextRenderer.MeasureText(g, right, fSmall).Width;
-            if (lw + rw + S(80) < status.Width)
+            if (lw + rw + S(60) < lr.Width)
                 TextRenderer.DrawText(g, right, fSmall, lr, Theme.Dim, TextFormatFlags.VerticalCenter | TextFormatFlags.Right);
         }
 
@@ -446,6 +474,7 @@ namespace QuickFind
         }
 
         public void SetQuery(string q) { box.Text = q; RunSearch(); }
+        public void DemoPick(int n) { if (n < list.VirtualListSize) { list.SelectedIndices.Clear(); list.SelectedIndices.Add(n); list.Focus(); UpdatePreview(); } }
         /// <summary>시험 화면용: n번째 결과를 「연 것」으로 치고 다시 찾는다(체험 모드는 기록 파일에 쓰지 않음)</summary>
         public void DemoUse(int n)
         {
@@ -468,6 +497,7 @@ namespace QuickFind
         {
             if (keyData == Keys.Escape) { Hide(); return true; }
             if (keyData == (Keys.Control | Keys.L) || keyData == (Keys.Control | Keys.F)) { box.Focus(); box.SelectAll(); return true; }
+            if (keyData == Keys.F3) { TogglePreview(); return true; }
             return base.ProcessCmdKey(ref msg, keyData);
         }
 
@@ -680,6 +710,31 @@ namespace QuickFind
                 catch (Exception ex) { MessageBox.Show("열지 못했습니다.\n" + p + "\n\n" + ex.Message, App.Title); }
             }
         }
+
+        // ── 미리보기 ─────────────────────────────────────
+        void TogglePreview()
+        {
+            pvOn = !pvOn; app.Cfg.Set("preview", pvOn ? 1 : 0);
+            FitPreview(); status.Invalidate();
+            Note(pvOn ? "미리보기를 켰습니다 (F3 으로 끄기)" : "미리보기를 껐습니다 (F3 으로 켜기)");
+        }
+        /// <summary>창이 좁으면 미리보기를 숨겨 목록을 지킨다</summary>
+        void FitPreview()
+        {
+            if (preview == null) return;
+            bool show = pvOn && ClientSize.Width >= S(760);
+            preview.Width = Math.Max(S(280), Math.Min(S(400), (int)(ClientSize.Width * 0.32)));
+            if (preview.Visible != show) { preview.Visible = show; if (show) UpdatePreview(); }
+        }
+        void UpdatePreview()
+        {
+            if (preview == null || !preview.Visible) return;
+            int n = list.SelectedIndices.Count;
+            string p = null;
+            if (n == 1) { var ps = SelectedPaths(); if (ps.Count == 1) p = ps[0]; }
+            preview.Display(p, n);
+        }
+        public string PreviewPathForTest { get { return preview != null && preview.Visible ? "on" : "off"; } }
 
         void CopyFiles()
         {

@@ -266,6 +266,30 @@ namespace QuickFind
                 check(t1 == 1 && t2 == 0, "새 파일 반영 · 지운 파일 빠짐 (" + t1 + "→" + t2 + ")");
                 check(t1b >= 1, "초성 두 낱말 (ㅅㅎ ㄷㄹㄱㅇ)");
 
+                // 5b) 미리보기: 그림 · 글(UTF-8 · 한글 코드) · hwpx 안 미리보기 · 없는 종류
+                string pd = Path.Combine(Path.GetTempPath(), "qf_pv_" + Guid.NewGuid().ToString("N").Substring(0, 6));
+                Directory.CreateDirectory(pd);
+                try
+                {
+                    string png = Path.Combine(pd, "사진.png");
+                    using (var bm = new System.Drawing.Bitmap(1600, 1200)) bm.Save(png, System.Drawing.Imaging.ImageFormat.Png);
+                    string r1 = PreviewPane.Probe(png);
+                    check(r1 == "img 900x675", "미리보기 그림 줄임 (" + r1 + ")");
+                    string t8 = Path.Combine(pd, "메모.txt"); File.WriteAllText(t8, "드론 교육 계획\n둘째 줄", new UTF8Encoding(false));
+                    string tk = Path.Combine(pd, "옛글.txt"); File.WriteAllBytes(tk, Encoding.GetEncoding(949).GetBytes("한글 코드 글"));
+                    string r2 = PreviewPane.Probe(t8), r3 = PreviewPane.Probe(tk);
+                    check(r2.StartsWith("txt"), "미리보기 UTF-8 글 (" + r2 + ")");
+                    check(r3 == "txt 7", "미리보기 한글 코드(949) 글 (" + r3 + ")");
+                    string hx = Path.Combine(pd, "보고서.hwpx");
+                    using (var z = System.IO.Compression.ZipFile.Open(hx, System.IO.Compression.ZipArchiveMode.Create))
+                    using (var w = new StreamWriter(z.CreateEntry("Preview/PrvText.txt").Open(), Encoding.UTF8)) w.Write("1. 추진 배경\r\n2. 추진 계획");
+                    string r4 = PreviewPane.Probe(hx);
+                    check(r4.StartsWith("txt"), "미리보기 hwpx 본문 (" + r4 + ")");
+                    string r5 = PreviewPane.Probe(pd);
+                    check(r5 == "dir 4", "미리보기 폴더 개수 (" + r5 + ")");
+                }
+                finally { try { Directory.Delete(pd, true); } catch { } }
+
                 // 6) 단추 그림
                 using (var b = FloatButton.Draw(112, false, true)) b.Save(Path.ChangeExtension(outFile, ".button.png"));
             }

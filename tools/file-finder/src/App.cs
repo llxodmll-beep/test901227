@@ -91,6 +91,13 @@ namespace QuickFind
             if (demoQuery != null) ui.BeginInvoke(new Action(() =>
             {
                 ShowSearch(); Search.SetQuery(demoQuery);
+                var pick = Environment.GetEnvironmentVariable("TAETOOLS_DEMO_PICK");
+                if (pick != null)
+                {
+                    var t2 = new System.Windows.Forms.Timer { Interval = 4000 };
+                    t2.Tick += (s, e) => { t2.Stop(); Search.SetQuery(demoQuery); Search.DemoPick(int.Parse(pick)); };
+                    t2.Start();
+                }
                 if (Environment.GetEnvironmentVariable("TAETOOLS_DEMO_USED") != null)
                 {
                     var t = new System.Windows.Forms.Timer { Interval = 3000 };
