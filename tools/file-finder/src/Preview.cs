@@ -335,6 +335,11 @@ namespace QuickFind
             g.SmoothingMode = SmoothingMode.AntiAlias;
             // 1) 미리보기 판
             int boxH = Math.Max(S(140), Math.Min(S(380), (int)(Height * 0.46)));
+            // 아래 정보 · 단추가 들어갈 자리를 먼저 빼고 그림 칸 높이를 정한다(겹치지 않게)
+            int nRows = (info != null ? 1 : 0) + (!isDir && size >= 0 ? 1 : 0) + (modified != null ? 1 : 0)
+                      + (created != null && (modified == null || Math.Abs((created.Value - modified.Value).TotalMinutes) > 1) ? 1 : 0);
+            int below = S(14) + S(46) + nRows * S(24) + S(54) + S(16) + S(34) + S(14);
+            if (y + boxH + below > Height) boxH = Math.Max(S(110), Height - y - below);
             var box = new Rectangle(pad, y, w, boxH);
             using (var p = Theme.Round(box, S(12)))
             {
