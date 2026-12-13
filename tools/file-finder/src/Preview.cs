@@ -19,7 +19,7 @@ namespace QuickFind
         readonly float k;
         readonly Font fName, fBody, fSmall, fText, fBtn;
         string path; bool isDir;
-        Image thumb; string text; string kindNote; bool loading;
+        Image thumb; string text; string kindNote; string info; bool loading;
         long size = -1; DateTime? modified, created; int dirCount = -1;
         int seq;
         int multi;
@@ -58,7 +58,7 @@ namespace QuickFind
         {
             seq++;
             path = null; if (thumb != null) { thumb.Dispose(); thumb = null; }
-            text = null; kindNote = null; size = -1; modified = created = null; dirCount = -1; loading = false;
+            text = null; kindNote = null; info = null; size = -1; modified = created = null; dirCount = -1; loading = false;
         }
 
         void Load(string p)
@@ -78,14 +78,14 @@ namespace QuickFind
             Invalidate();
             var th = new Thread(() =>
             {
-                Image img = null; string txt = null, note = null; int cnt = -1;
-                try { Make(p, isDir, ref img, ref txt, ref note, ref cnt); } catch (Exception ex) { note = "미리 볼 수 없음 (" + ex.GetType().Name + ")"; }
+                Image img = null; string txt = null, note = null, inf = null; int cnt = -1;
+                try { Make(p, isDir, ref img, ref txt, ref note, ref cnt, ref inf); } catch (Exception ex) { note = "미리 볼 수 없음 (" + ex.GetType().Name + ")"; }
                 try
                 {
                     if (IsHandleCreated) BeginInvoke(new Action(() =>
                     {
                         if (my != seq) { if (img != null) img.Dispose(); return; }
-                        thumb = img; text = txt; if (note != null) kindNote = note; dirCount = cnt; loading = false; Invalidate();
+                        thumb = img; text = txt; if (note != null) kindNote = note; info = inf; dirCount = cnt; loading = false; Invalidate();
                     }));
                     else if (img != null) img.Dispose();
                 }
@@ -102,7 +102,9 @@ namespace QuickFind
 
         const int MaxPx = 900;
 
-        static void Make(string p, bool dir, ref Image img, ref string txt, ref string note, ref int cnt)
+        static readonly HashSet<string> CfbExt = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { ".hwp", ".hwt" };
+
+        static void Make(string p, bool dir, ref Image img, ref string txt, ref string note, ref int cnt, ref string info)
         {
             if (dir)
             {
@@ -116,11 +118,19 @@ namespace QuickFind
                 return;
             }
             if (!File.Exists(p)) return;
-            string ext = Path.GetExtension(p);
-            if (ImgExt.Contains(ext)) { img = LoadImage(p); if (img != null) return; }
-            if (ext.Equals(".hwpx", StringComparison.OrdinalIgnoreCase))
+            string ext = Path.GetExtension(p).ToLowerInvariant();
+            Exception why = null;
+            try
             {
-                try
+                if (ImgExt.Contains(ext)) { img = LoadImage(p); if (img != null) return; }
+                if (ext == ".pdf")
+                {
+                    int pages;
+                    var b = PreviewSources.Pdf(p, out pages);
+                    if (pages > 0) info = "PDF · " + pages + "쪽";
+                    if (b != null) { img = Fit(b); return; }
+                }
+                if (ext == ".hwpx" || ext == ".hwtx")
                 {
                     using (var z = ZipFile.OpenRead(p))
                     {
@@ -129,31 +139,51 @@ namespace QuickFind
                         var te = z.GetEntry("Preview/PrvText.txt");
                         if (te != null) using (var s = te.Open()) txt = Clip(ReadAll(s, 6000));
                     }
+                    if (img == null && txt == null) txt = Clip(PreviewSources.HwpxText(p));
+                    if (img != null || !string.IsNullOrWhiteSpace(txt)) return;
                 }
-                catch { }          // 깨졌거나 hwpx 가 아니면 윈도우 썸네일로
-                if (img != null || txt != null) return;
-            }
-            if (OoxExt.Contains(ext))
-            {
-                try
+                if (CfbExt.Contains(ext))
+                {
+                    Image b; string t;
+                    PreviewSources.Hwp(p, out b, out t);
+                    if (b != null) img = Fit(b);
+                    if (!string.IsNullOrWhiteSpace(t)) txt = Clip(t);
+                    if (img != null || txt != null) return;
+                    info = "암호가 걸렸거나 미리보기를 저장하지 않은 한글 파일";
+                }
+                if (OoxExt.Contains(ext))
                 {
                     using (var z = ZipFile.OpenRead(p))
                     {
                         var te = z.Entries.FirstOrDefault(e => e.FullName.StartsWith("docProps/thumbnail", StringComparison.OrdinalIgnoreCase) && (e.Name.EndsWith(".jpeg") || e.Name.EndsWith(".jpg") || e.Name.EndsWith(".png")));
                         if (te != null) using (var s = te.Open()) img = Fit(ReadImage(s));
                     }
+                    string inf;
+                    var t = PreviewSources.OfficeText(p, out inf);
+                    info = inf;
+                    if (img != null) return;
+                    if (!string.IsNullOrWhiteSpace(t)) { txt = Clip(t); return; }
                 }
-                catch { }
-                if (img != null) return;
+                if (ext == ".zip")
+                {
+                    string inf; txt = Clip(PreviewSources.ZipList(p, out inf)); info = inf;
+                    if (txt != null) return;
+                }
+                if (TxtExt.Contains(ext))
+                {
+                    using (var s = File.OpenRead(p)) txt = Clip(ReadAll(s, 6000));
+                    return;
+                }
             }
-            if (TxtExt.Contains(ext))
-            {
-                using (var s = File.OpenRead(p)) txt = Clip(ReadAll(s, 6000));
-                return;
-            }
-            img = ShellThumb(p, 512);
-            if (img == null) note = "이 종류는 미리 볼 수 없습니다";
+            catch (Exception ex) { why = ex; }
+            // 그 밖: 윈도우가 만드는 썸네일(영상 · 옛 오피스 등) → 없으면 큰 아이콘
+            img = ShellThumb(p, 512, true);
+            if (img == null) img = ShellThumb(p, 256, false);
+            if (img == null || why != null)
+                note = why != null ? "내용을 읽지 못했습니다 (" + why.GetType().Name + ")" : "이 종류는 내용 미리보기가 없습니다";
+            if (img != null && why == null && !ThumbIsContent) note = "이 종류는 내용 미리보기가 없습니다";
         }
+        [ThreadStatic] static bool ThumbIsContent;
 
         static Image ReadImage(Stream s)
         {
@@ -233,7 +263,7 @@ namespace QuickFind
         [DllImport("shell32.dll", CharSet = CharSet.Unicode, PreserveSig = false)]
         static extern void SHCreateItemFromParsingName(string path, IntPtr pbc, [MarshalAs(UnmanagedType.LPStruct)] Guid riid, [MarshalAs(UnmanagedType.Interface)] out IShellItemImageFactory ppv);
 
-        static Image ShellThumb(string p, int px)
+        static Image ShellThumb(string p, int px, bool thumbOnly)
         {
             IShellItemImageFactory f = null;
             try
@@ -241,7 +271,8 @@ namespace QuickFind
                 SHCreateItemFromParsingName(p, IntPtr.Zero, typeof(IShellItemImageFactory).GUID, out f);
                 IntPtr hb;
                 // 0x8 = 썸네일만(아이콘으로 대신하지 않음) · 0x1 = 더 커도 됨
-                if (f.GetImage(new Native.SIZE(px, px), 0x8 | 0x1, out hb) != 0 || hb == IntPtr.Zero) return null;
+                if (f.GetImage(new Native.SIZE(px, px), (thumbOnly ? 0x8 : 0x0) | 0x1, out hb) != 0 || hb == IntPtr.Zero) return null;
+                ThumbIsContent = thumbOnly;
                 try { return FromHBitmap(hb); } finally { Native.DeleteObject(hb); }
             }
             catch { return null; }
@@ -313,12 +344,15 @@ namespace QuickFind
             if (thumb != null)
             {
                 var inner = Rectangle.Inflate(box, -S(10), -S(10));
+                if (kindNote != null) inner.Height -= S(26);
                 float f = Math.Min(1.0f * k * 2, Math.Min(inner.Width / (float)thumb.Width, inner.Height / (float)thumb.Height));
                 int tw = (int)(thumb.Width * f), th = (int)(thumb.Height * f);
                 var tr = new Rectangle(inner.X + (inner.Width - tw) / 2, inner.Y + (inner.Height - th) / 2, tw, th);
                 g.InterpolationMode = InterpolationMode.HighQualityBicubic;
                 using (var sh = new SolidBrush(Color.FromArgb(70, 0, 0, 0))) g.FillRectangle(sh, tr.X + S(2), tr.Y + S(3), tr.Width, tr.Height);
                 g.DrawImage(thumb, tr);
+                if (kindNote != null)
+                    TextRenderer.DrawText(g, kindNote, fSmall, new Rectangle(box.X, box.Bottom - S(30), box.Width, S(22)), Theme.Dim, TextFormatFlags.HorizontalCenter | TextFormatFlags.EndEllipsis);
             }
             else if (text != null)
             {
@@ -344,6 +378,7 @@ namespace QuickFind
             TextRenderer.DrawText(g, name, fName, new Rectangle(pad, y, w, Math.Min(ns.Height, S(52))), Theme.Text, TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis);
             y += Math.Min(ns.Height, S(52)) + S(10);
             var rows = new List<KeyValuePair<string, string>>();
+            if (info != null) rows.Add(new KeyValuePair<string, string>("내용", info));
             if (!isDir && size >= 0) rows.Add(new KeyValuePair<string, string>("크기", SizeText(size)));
             if (modified != null) rows.Add(new KeyValuePair<string, string>("고친 날", When(modified)));
             if (created != null && (modified == null || Math.Abs((created.Value - modified.Value).TotalMinutes) > 1)) rows.Add(new KeyValuePair<string, string>("만든 날", When(created)));
@@ -409,9 +444,11 @@ namespace QuickFind
         // 시험용: 미리보기를 만들 수 있는지(그림 · 글 · hwpx)
         public static string Probe(string p)
         {
-            Image img = null; string txt = null, note = null; int cnt = -1;
-            Make(p, Directory.Exists(p), ref img, ref txt, ref note, ref cnt);
+            Image img = null; string txt = null, note = null, inf = null; int cnt = -1;
+            Make(p, Directory.Exists(p), ref img, ref txt, ref note, ref cnt, ref inf);
             string r = img != null ? "img " + img.Width + "x" + img.Height : txt != null ? "txt " + txt.Length : cnt >= 0 ? "dir " + cnt : "none " + note;
+            if (inf != null) r += " [" + inf + "]";
+            if (txt != null) { var t1 = txt.Replace("\n", " / "); r += " «" + t1.Substring(0, Math.Min(70, t1.Length)) + "»"; }
             if (img != null) img.Dispose();
             return r;
         }
