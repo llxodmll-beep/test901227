@@ -36,9 +36,14 @@ namespace QuickFind
         readonly PreviewPane preview;
         bool pvOn;
         Rectangle pvToggle;
-        readonly Font fName, fSmall, fBrand, fBrandSub, fHead, fStar;
+        readonly Font fName, fSmall, fBrand, fBrandSub, fHead, fStar, fTag;
         int cat;
         int[] results = new int[0];
+        bool bodyOn;                       // 본문도 찾기
+        Chip bodyChip;
+        Dictionary<int, string> snipOf = new Dictionary<int, string>();   // 본문에서 찾은 줄: 파일 → 찾은 곳 앞뒤 글
+        int bodyCount;
+        System.Threading.CancellationTokenSource cts;
         FileIndex resIndex;
         int total, seq, shownVersion = -1;
         string shownQuery;
@@ -55,6 +60,7 @@ namespace QuickFind
             Font = new Font("Malgun Gothic", 10f);
             fName = new Font("Malgun Gothic", 10.5f);
             fSmall = new Font("Malgun Gothic", 9f);
+            fTag = new Font("Malgun Gothic", 7.5f, FontStyle.Bold);
             fStar = new Font("Segoe UI Symbol", 6.5f, FontStyle.Bold);
             fHead = new Font("Malgun Gothic", 9f, FontStyle.Bold);
             fBrand = new Font("Segoe UI Semibold", 14f);
@@ -95,6 +101,14 @@ namespace QuickFind
                 catButtons.Add(c);
                 cats.Controls.Add(c);
             }
+            // 본문도 찾기: 문서 안의 글까지 (한글 · PDF · 워드 · 엑셀 · PPT · 글 파일)
+            bodyOn = app.Cfg.GetBool("body", true);
+            bodyChip = new Chip("본문도 찾기") { Font = new Font("Malgun Gothic", 9.5f), On = bodyOn, OnColor = Theme.Orange, Margin = new Padding(S(14), 0, S(4), 0) };
+            bodyChip.Size = new Size(bodyChip.Measure().Width + S(14), bodyChip.Measure().Height);
+            bodyChip.Text = (bodyOn ? "✓ " : "") + "본문도 찾기";
+            bodyChip.Click += (s2, e2) => SetBody(!bodyOn);
+            new ToolTip().SetToolTip(bodyChip, "파일 이름뿐 아니라 문서 안의 글자로도 찾습니다 (Ctrl+B)");
+            cats.Controls.Add(bodyChip);
 
             // 결과 목록 (직접 그림)
             list.Dock = DockStyle.Fill;
@@ -239,6 +253,9 @@ namespace QuickFind
             // 오른쪽: 목록 상태
             var xi = app.Index;
             string st = app.Scanning ? "목록 만드는 중 · " + app.ScanCount.ToString("N0") : "파일 " + xi.FileCount.ToString("N0") + "개 준비됨";
+            var ci = app.Content;
+            if (!app.Scanning && ci != null && bodyOn)
+                st += ci.Busy && ci.Todo > 0 ? "  ·  본문 읽는 중 " + ci.Done.ToString("N0") + " / " + ci.Todo.ToString("N0") : "  ·  문서 " + ci.Readable.ToString("N0") + "개 본문 준비됨";
             var ss = TextRenderer.MeasureText(g, st, fSmall, Size.Empty, TextFormatFlags.NoPadding);
             int rx = header.Width - S(20) - ss.Width;
             int ry = header.Height / 2 - ss.Height / 2 + S(2);
@@ -256,7 +273,7 @@ namespace QuickFind
             else if (string.IsNullOrWhiteSpace(box.Text))
                 left = (Usage.Count > 0 ? "★ 자주 연 파일이 맨 위  ·  그다음 " : "") + "최근 수정한 " + (cat == Finder.CAT_DIR ? "폴더" : "파일") + " " + Math.Min(total, MAX).ToString("N0") + "개";
             else
-                left = "찾은 것 " + total.ToString("N0") + "개" + (total > MAX ? "  ·  위에서 " + MAX.ToString("N0") + "개만 보임 — 낱말을 더 넣어 보세요" : "");
+                left = "찾은 것 " + total.ToString("N0") + "개" + (bodyCount > 0 ? " (본문에서 " + bodyCount.ToString("N0") + "개)" : "") + (total > MAX ? "  ·  위에서 " + MAX.ToString("N0") + "개만 보임 — 낱말을 더 넣어 보세요" : "");
             var lr = new Rectangle(S(20), 0, status.Width - S(40), status.Height);
             TextRenderer.DrawText(g, left, fSmall, lr, Theme.Muted, TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis);
             // 오른쪽 끝: 미리보기 켜고 끄기 단추
@@ -294,7 +311,7 @@ namespace QuickFind
             fitting = false;
         }
 
-        class RowInfo { public bool Dir; public DateTime? When; public bool Used; }
+        class RowInfo { public bool Dir; public DateTime? When; public bool Used; public string Snip; }
 
         static string WhenText(DateTime? w)
         {
@@ -415,14 +432,28 @@ namespace QuickFind
             int tx = br2.Right + S(14);
             int tw = rr.X - S(14) - tx;
             var nr = new Rectangle(tx, card.Y + half - fName.Height - S(1), tw, fName.Height + S(2));
-            DrawHighlighted(g, name, nr, sel);
+            DrawHighlighted(g, name, nr, sel, fName, Theme.Text);
             var pr = new Rectangle(tx, card.Y + half + S(3), tw, fSmall.Height + S(2));
-            TextRenderer.DrawText(g, folder, fSmall, pr, sel ? Theme.Muted : Theme.Dim,
-                TextFormatFlags.Left | TextFormatFlags.Top | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix | TextFormatFlags.PathEllipsis | TextFormatFlags.NoPadding);
+            if (info != null && info.Snip != null)
+            {
+                // 본문에서 찾음: 「본문」 표 + 찾은 곳 앞뒤 글(찾은 낱말은 주황)
+                string tag = "본문";
+                var ts = TextRenderer.MeasureText(g, tag, fTag, Size.Empty, TextFormatFlags.NoPadding);
+                var tr = new Rectangle(pr.X, pr.Y + (fSmall.Height - ts.Height) / 2 - S(1), ts.Width + S(10), ts.Height + S(2));
+                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                using (var gp = Theme.Round(tr, S(4))) using (var tb = new SolidBrush(Color.FromArgb(60, Theme.Orange))) g.FillPath(tb, gp);
+                g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.Default;
+                TextRenderer.DrawText(g, tag, fTag, tr, Theme.Orange, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+                var sr2 = new Rectangle(tr.Right + S(8), pr.Y, pr.Right - tr.Right - S(8), pr.Height);
+                DrawHighlighted(g, info.Snip, sr2, sel, fSmall, sel ? Theme.Text : Theme.Muted);
+            }
+            else
+                TextRenderer.DrawText(g, folder, fSmall, pr, sel ? Theme.Muted : Theme.Dim,
+                    TextFormatFlags.Left | TextFormatFlags.Top | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix | TextFormatFlags.PathEllipsis | TextFormatFlags.NoPadding);
         }
 
         /// <summary>이름을 쓰되 찾은 낱말은 주황으로</summary>
-        void DrawHighlighted(Graphics g, string text, Rectangle r, bool sel)
+        void DrawHighlighted(Graphics g, string text, Rectangle r, bool sel, Font font, Color baseColor)
         {
             const TextFormatFlags F = TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine;
             var mark = new bool[text.Length];
@@ -430,29 +461,36 @@ namespace QuickFind
             foreach (var t in hiTerms)
             {
                 bool jamo = false; foreach (char c in t) if (c >= 'ㄱ' && c <= 'ㅎ') jamo = true;
-                int at = Finder.IndexOfTerm(text, t, jamo);
-                if (at >= 0) { any = true; for (int i = at; i < at + t.Length && i < mark.Length; i++) mark[i] = true; }
+                for (int at = Finder.IndexOfTerm(text, t, jamo), n = 0; at >= 0 && n < 20; n++)
+                {
+                    any = true; for (int i = at; i < at + t.Length && i < mark.Length; i++) mark[i] = true;
+                    if (jamo || at + t.Length >= text.Length) break;
+                    at = text.IndexOf(t, at + t.Length, StringComparison.OrdinalIgnoreCase);
+                }
             }
-            int full = TextRenderer.MeasureText(g, text, fName, Size.Empty, F).Width;
-            int y = r.Y + (r.Height - fName.Height) / 2;
-            if (!any || full > r.Width)
+            int full = TextRenderer.MeasureText(g, text, font, Size.Empty, F).Width;
+            int y = r.Y + (r.Height - font.Height) / 2;
+            if (!any || (full > r.Width && font == fName))
             {
-                TextRenderer.DrawText(g, text, fName, r, Theme.Text, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | F);
+                TextRenderer.DrawText(g, text, font, r, baseColor, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | F);
                 return;
             }
+            var old = g.Clip; g.SetClip(r);
             int x = r.X, i0 = 0;
             while (i0 < text.Length)
             {
                 int i1 = i0; bool m = mark[i0];
                 while (i1 < text.Length && mark[i1] == m) i1++;
                 string part = text.Substring(i0, i1 - i0);
-                int w = TextRenderer.MeasureText(g, part, fName, Size.Empty, F).Width;
+                int w = TextRenderer.MeasureText(g, part, font, Size.Empty, F).Width;
                 if (m)
                     using (var hb = new SolidBrush(Color.FromArgb(sel ? 70 : 45, Theme.Orange)))
-                        g.FillRectangle(hb, x - 1, y, w + 2, fName.Height);
-                TextRenderer.DrawText(g, part, fName, new Point(x, y), m ? Theme.Orange : Theme.Text, F);
+                        g.FillRectangle(hb, x - 1, y, w + 2, font.Height);
+                TextRenderer.DrawText(g, part, font, new Point(x, y), m ? Theme.Orange : baseColor, F);
                 x += w; i0 = i1;
+                if (x > r.Right) break;
             }
+            g.Clip = old;
         }
 
         public void ShowNear(Rectangle btn)
@@ -501,6 +539,13 @@ namespace QuickFind
             if (keyData == (Keys.Control | Keys.L) || keyData == (Keys.Control | Keys.F)) { box.Focus(); box.SelectAll(); return true; }
             if (keyData == Keys.F3) { TogglePreview(); return true; }
             return base.ProcessCmdKey(ref msg, keyData);
+        }
+
+        void SetBody(bool on)
+        {
+            bodyOn = on; app.Cfg.Set("body", on);
+            bodyChip.On = on; bodyChip.Text = (on ? "✓ " : "") + "본문도 찾기"; bodyChip.Invalidate();
+            RunSearch(); box.Focus();
         }
 
         void SetCat(int c, bool run = true)
@@ -552,10 +597,38 @@ namespace QuickFind
             int c = cat, my = ++seq;
             var x = app.Index;
             int ver = x.Version;
+            if (cts != null) cts.Cancel();
+            var my_cts = cts = new System.Threading.CancellationTokenSource();
+            bool body = bodyOn && c != Finder.CAT_DIR;
+            var content = app.Content;
             Task.Factory.StartNew(() =>
             {
                 int t; var r = Finder.Search(x, q, c, MAX, out t);
-                return new object[] { r, t };
+                var snips = new Dictionary<int, string>(); int nb = 0;
+                string[] terms = q.Split(new[] { ' ', '\t', '　' }, StringSplitOptions.RemoveEmptyEntries);
+                if (body && content != null && terms.Length > 0 && terms.All(s => s.Any(ch => ch < 'ㄱ' || ch > 'ㅎ')))
+                {
+                    var hits = content.Search(terms, p => c == 0 || Finder.CatOkFile(Path.GetFileName(p), c), MAX, my_cts.Token);
+                    if (hits != null && hits.Count > 0)
+                    {
+                        var have = new HashSet<int>(r);
+                        var add = new List<KeyValuePair<int, long>>();
+                        lock (x.Sync)
+                            foreach (var h in hits)
+                            {
+                                int par, i = x.FindPath(h.Path, out par);
+                                if (i < 0 || have.Contains(i) || !x.Alive(i)) continue;
+                                have.Add(i); snips[i] = h.Snip;
+                                add.Add(new KeyValuePair<int, long>(i, ((long)Math.Min(h.Count, 999) << 50) + Math.Max(0, Math.Min((1L << 50) - 1, x.Time[i] >> 14))));
+                            }
+                        nb = add.Count;
+                        // 본문에서 찾은 것: 이름에서 찾은 것 뒤에, 많이 나온 · 최근 문서 순
+                        var tail = add.OrderByDescending(kv => kv.Value).Select(kv => kv.Key);
+                        r = r.Concat(tail).Take(MAX).ToArray();
+                        t += nb;
+                    }
+                }
+                return new object[] { r, t, snips, nb };
             }).ContinueWith(task =>
             {
                 if (my != seq || task.IsFaulted) return;
@@ -568,7 +641,7 @@ namespace QuickFind
                     try { if (list.TopItem != null) keepTop = PathAt(list.TopItem.Index); } catch { }
                     try { if (list.FocusedItem != null) keepFocus = PathAt(list.FocusedItem.Index); } catch { }
                 }
-                results = (int[])task.Result[0]; total = (int)task.Result[1]; resIndex = x;
+                results = (int[])task.Result[0]; total = (int)task.Result[1]; resIndex = x; snipOf = (Dictionary<int, string>)task.Result[2]; bodyCount = (int)task.Result[3];
                 shownVersion = ver; shownQuery = q; shownCat = c;
                 hiTerms = q.Split(new[] { ' ', '\t', '　' }, StringSplitOptions.RemoveEmptyEntries);
                 list.VirtualListSize = results.Length;
@@ -611,7 +684,7 @@ namespace QuickFind
             if (results.Length == 0)
             {
                 if (app.Scanning && x.FileCount < 1000) empty.Text = "처음 한 번 컴퓨터 안의 파일 목록을 만드는 중입니다\n잠시만 기다려 주세요";
-                else if (!string.IsNullOrWhiteSpace(box.Text)) empty.Text = "「" + box.Text.Trim() + "」 이(가) 들어간 이름이 없습니다\n낱말을 줄이거나 초성으로 찾아 보세요";
+                else if (!string.IsNullOrWhiteSpace(box.Text)) empty.Text = "「" + box.Text.Trim() + "」 이(가) 들어간 " + (bodyOn ? "이름 · 문서 본문이" : "이름이") + " 없습니다\n" + (bodyOn ? "낱말을 줄이거나 초성으로 찾아 보세요" + (app.Content != null && app.Content.Busy ? "\n(문서 본문을 아직 읽는 중입니다)" : "") : "낱말을 줄이거나, [본문도 찾기]를 켜 보세요");
                 else empty.Text = "찾을 파일 이름을 입력하세요";
                 PlaceEmpty();
                 empty.Visible = true;
@@ -640,7 +713,8 @@ namespace QuickFind
             var item = new ListViewItem(new[] { name, folder, size, date });
             DateTime? when = null;
             try { if (t > 0) when = DateTime.FromFileTimeUtc(t).ToLocalTime(); } catch { }
-            item.Tag = new RowInfo { Dir = dir, When = when, Used = Usage.IsUsed(full) };
+            string snip; snipOf.TryGetValue(i, out snip);
+            item.Tag = new RowInfo { Dir = dir, When = when, Used = Usage.IsUsed(full), Snip = snip };
             e.Item = item;
         }
 
@@ -766,6 +840,7 @@ namespace QuickFind
         // ── 글쇠 ─────────────────────────────────────────
         void OnBoxKey(object sender, KeyEventArgs e)
         {
+            if (e.Control && e.KeyCode == Keys.B) { SetBody(!bodyOn); e.Handled = true; e.SuppressKeyPress = true; return; }
             if (e.KeyCode == Keys.Down || e.KeyCode == Keys.PageDown)
             {
                 if (results.Length > 0)

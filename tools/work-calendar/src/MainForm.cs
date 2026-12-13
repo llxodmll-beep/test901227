@@ -172,7 +172,7 @@ namespace TaePlan
         {
             base.OnHandleCreated(e);
             Theme.DarkFrame(Handle);
-            Native.SendMessage(quick.Box.Handle, 0x1501, (IntPtr)1, "한 줄로 일정 넣기 — 내일 14시 TF 회의 · 5근무일 뒤 보고 · 매주 월 10시 회의");
+            Native.SendMessage(quick.Box.Handle, 0x1501, (IntPtr)1, "예) 내일 14시 TF 회의 · 5근무일 뒤 보고");
         }
 
         protected override void OnFormClosing(FormClosingEventArgs e)
@@ -509,7 +509,7 @@ namespace TaePlan
                         .GroupBy(x => x.Key).Select(gr => gr.First()).OrderBy(x => x.Start).Take(5).ToList();
             y += S(22);
             TextRenderer.DrawText(g, "다가오는 마감", fSideHead, new Point(pad, y), Theme.Text, TextFormatFlags.NoPadding);
-            TextRenderer.DrawText(g, "45일", fSmall, new Point(side.Width - pad - S(30), y + S(2)), Theme.Dim, TextFormatFlags.NoPadding);
+            TextRenderer.DrawText(g, "45일 안", fSmall, new Rectangle(pad, y + S(2), side.Width - pad * 2, S(20)), Theme.Dim, TextFormatFlags.Right | TextFormatFlags.NoPadding);
             y += S(30);
             if (dl.Count == 0) { TextRenderer.DrawText(g, "가까운 마감이 없습니다", fSmall, new Point(pad, y), Theme.Dim, TextFormatFlags.NoPadding); y += S(26); }
             foreach (var ev in dl)

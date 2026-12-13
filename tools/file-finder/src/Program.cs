@@ -3,6 +3,7 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.Reflection;
+using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Windows.Forms;
@@ -340,6 +341,48 @@ namespace QuickFind
                     check(r5 == "dir 8", "미리보기 폴더 개수 (" + r5 + ")");
                 }
                 finally { try { Directory.Delete(pd, true); } catch { } }
+
+                // 5-2) 본문 찾기: 한글 · PDF · 워드 · 글 파일 안의 글자
+                {
+                    string tf2 = Environment.GetEnvironmentVariable("TAETOOLS_TESTFILES");
+                    string bd = Path.Combine(Path.GetTempPath(), "qf-body-" + Guid.NewGuid().ToString("N"));
+                    Directory.CreateDirectory(bd);
+                    string cfile = Path.Combine(bd, "content.bin");
+                    try
+                    {
+                        int copied = 0;
+                        if (tf2 != null)
+                            foreach (var ext in new[] { "hwp", "pdf", "docx" })
+                            {
+                                string src = Path.Combine(tf2, "body." + ext);
+                                if (File.Exists(src)) { File.Copy(src, Path.Combine(bd, "본문시험 문서." + ext)); copied++; }
+                            }
+                        File.WriteAllText(Path.Combine(bd, "메모.txt"), "다음 주 비행승인 서류 챙기기\r\n교관 회의 14시", Encoding.UTF8);
+                        File.WriteAllText(Path.Combine(bd, "관계없는 글.txt"), "심폐소생술 실습 준비물", Encoding.UTF8);
+                        var bx = new FileIndex(false);
+                        int br = bx.AddRoot(bd);
+                        bx.ScanTree(br, bd, null, null, 1);
+                        var ci = new ContentIndex(Path.Combine(bd, "content.idx"));
+                        var swb = Stopwatch.StartNew();
+                        ci.Sync(bx, () => false);
+                        sb.AppendLine("body sync ms=" + swb.ElapsedMilliseconds + " fixtures=" + copied);
+                        var hits = ci.Search(new[] { "비행승인" }, n => true, 50, System.Threading.CancellationToken.None);
+                        check(hits.Count == copied + 1, "본문 비행승인 → " + hits.Count + "개 (기대 " + (copied + 1) + ")");
+                        check(hits.All(h => h.Snip != null && h.Snip.Contains("비행승인")), "본문 일부(앞뒤 글)에 찾은 낱말");
+                        check(!hits.Any(h => h.Path.EndsWith("관계없는 글.txt")), "관계없는 파일은 안 나옴");
+                        var sp = ci.Search(new[] { "교관3명" }, n => true, 50, System.Threading.CancellationToken.None);
+                        check(sp.Count >= 1, "띄어쓰기 달라도 찾음 (교관3명 → " + sp.Count + ")");
+                        var two = ci.Search(new[] { "비행승인", "14시" }, n => true, 50, System.Threading.CancellationToken.None);
+                        check(two.Count == 1 && two[0].Path.EndsWith("메모.txt"), "낱말 두 개 모두 든 파일만");
+                        if (copied == 3)
+                            foreach (var ext in new[] { ".hwp", ".pdf", ".docx" })
+                                check(hits.Any(h => h.Path.EndsWith(ext)), "본문 찾기 " + ext);
+                        ci.Save();
+                        var ci2 = new ContentIndex(Path.Combine(bd, "content.idx"));
+                        check(ci2.Search(new[] { "비행승인" }, n => true, 50, System.Threading.CancellationToken.None).Count == hits.Count, "본문 목록 저장 · 다시 불러오기");
+                    }
+                    finally { try { Directory.Delete(bd, true); } catch { } }
+                }
 
                 // 6) 단추 그림
                 using (var b = FloatButton.Draw(112, false, true)) b.Save(Path.ChangeExtension(outFile, ".button.png"));

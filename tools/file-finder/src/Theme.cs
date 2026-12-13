@@ -188,6 +188,7 @@ namespace QuickFind
     class Chip : Control
     {
         public bool On;
+        public Color OnColor = Theme.Cyan;
         bool hot;
         public Chip(string text)
         {
@@ -206,7 +207,7 @@ namespace QuickFind
             var r = new RectangleF(0.5f, 0.5f, Width - 1.5f, Height - 1.5f);
             using (var p = Theme.Round(r, r.Height / 2))
             {
-                if (On) using (var b = new SolidBrush(Theme.Cyan)) g.FillPath(b, p);
+                if (On) using (var b = new SolidBrush(OnColor)) g.FillPath(b, p);
                 else
                 {
                     if (hot) using (var b = new SolidBrush(Theme.Surface)) g.FillPath(b, p);

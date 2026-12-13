@@ -377,6 +377,7 @@ namespace QuickFind
             return s;
         }
 
+        public static bool CatOkFile(string name, int cat) { return cat != CAT_DIR && CatOk(name, false, cat); }
         static bool CatOk(string name, bool isDir, int cat)
         {
             if (cat == 0) return true;
