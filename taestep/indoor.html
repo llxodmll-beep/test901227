@@ -8,7 +8,7 @@
 <title>실내 드론 투입 지도 — TAESTEP</title>
 <link rel="stylesheet" href="ts/fonts.css">
 <style>
-/* 실내 드론 투입 지도 (시제품 v0.4)
+/* 실내 드론 투입 지도 (시제품 v0.5)
    - 실증 측정 지점을 층별 도면 위에 기록하고, 동글 사용 전·후 도달 범위를 색으로 비교한다.
    - 자료는 이 기기의 브라우저(IndexedDB)에만 저장한다. 저장소·서버로 보내지 않는다. */
 :root{
@@ -172,6 +172,8 @@ html.field .toast{bottom:auto;top:14px;transform:translateX(-50%) translateY(-20
 html.field .legend{display:none}
 #bBackup .bk{display:inline-block;margin-left:6px;min-width:22px;padding:0 6px;border-radius:99px;background:var(--bad);color:#fff;font-size:12px;line-height:20px;text-align:center}
 #bBackup .bk[hidden]{display:none}
+#dlgReport{width:min(680px,94vw)} #dlgReport .kv.rp{grid-template-columns:96px 1fr} #dlgReport textarea{min-height:52px}
+@media (max-width:640px){ #dlgReport .kv.rp{grid-template-columns:1fr} }
 .fstat{display:none;flex-wrap:wrap;gap:6px 8px;align-items:center}
 html.field .fstat{display:flex}
 .fstat span{font-size:14px;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:3px 11px;background:#0b1836;color:var(--muted)}
@@ -287,7 +289,7 @@ html.field aside.panel{position:sticky;top:0;align-self:start;max-height:100vh;o
   <div class="brand">
     <a class="back" href="./">← TAESTEP</a>
     <h1>실내 드론 투입 지도</h1>
-    <span class="tag">시제품 v0.4</span>
+    <span class="tag">시제품 v0.5</span>
   </div>
   <div class="htools">
     <div id="modeSw" hidden></div>
@@ -295,6 +297,7 @@ html.field aside.panel{position:sticky;top:0;align-self:start;max-height:100vh;o
     <button class="btn pri" id="bDemo" data-admin>▶ 시연 재생</button>
     <button class="btn" id="bSample" data-admin>예시 자료 보기</button>
     <button class="btn" id="bFloor" data-admin>층·도면 관리</button>
+    <button class="btn" id="bReport" data-admin>결과보고서(한글)</button>
     <button class="btn" id="bCsv" data-admin>CSV 내려받기</button>
     <button class="btn" id="bBackup" data-admin>백업 저장<span class="bk" id="bkN" hidden></span></button>
     <button class="btn" id="bRestore" data-admin>백업 불러오기</button>
@@ -371,6 +374,27 @@ html.field aside.panel{position:sticky;top:0;align-self:start;max-height:100vh;o
   <input type="file" id="fPlan" accept="image/*,application/pdf,.pdf" hidden>
 </dialog>
 
+<dialog id="dlgReport">
+  <h3>결과보고서 만들기 (한글 hwpx)</h3>
+  <p class="note" style="margin:0 0 12px">실증 기록(층별 비교 · 지도 그림 · 지점별 기록)은 자동으로 들어갑니다. 아래 칸은 기록에 없는 내용이라 직접 적습니다. <b>비워 두면 보고서에 「확인 필요」로 표시</b>됩니다. 파일은 이 기기에서 만들어지고 인터넷으로 보내지 않습니다.</p>
+  <div class="kv rp">
+    <label for="rDept">부서</label><input id="rDept" data-r="dept" placeholder="예: 지휘역량강화센터 지휘역량팀">
+    <label for="rDate">보고일</label><input id="rDate" data-r="date" placeholder="예: 2027. 1. 7.(목)">
+    <label for="rBasis">관련근거</label><input id="rBasis" data-r="basis" placeholder="예: 실내 드론 운용방안 연구를 위한 실증 계획 보고(2026. 12. 4.)">
+    <label for="rWhen">실증 일시</label><input id="rWhen" data-r="when" placeholder="예: 2027. 1. 6.(수) 10:00~12:00">
+    <label for="rWhere">장소</label><input id="rWhere" data-r="where" placeholder="예: ○○캠퍼스 ○○동 1~3층">
+    <label for="rWho">참여 인원</label><input id="rWho" data-r="who" placeholder="예: 지휘역량팀 ○명, 업체 ○명">
+    <label for="rGear">기체 · 장비</label><input id="rGear" data-r="gear" placeholder="예: ○○ 기체, LTE 통신 동글">
+    <label for="rNote">특이사항</label><textarea id="rNote" data-r="note" placeholder="기상 · 신호 · 안전 등(없으면 비워 둠)"></textarea>
+  </div>
+  <div class="row" style="margin-top:12px;flex-wrap:wrap;gap:14px">
+    <label class="note"><input type="checkbox" id="rPics" checked> 층별 지도 그림 넣기</label>
+    <label class="note"><input type="checkbox" id="rList" checked> 붙임: 지점별 측정 기록</label>
+  </div>
+  <p class="note" id="rWarn" style="margin:10px 0 0;color:var(--warn)"></p>
+  <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" id="bRepNo">닫기</button><button class="btn pri" id="bRepOk">한글 파일 만들기</button></div>
+</dialog>
+
 <dialog id="dlgScale">
   <h3>두 점 사이의 실제 길이</h3>
   <p class="note">도면의 치수선 숫자나 줄자로 잰 길이를 넣으세요. 이 길이로 도면 전체의 축척이 맞춰집니다.</p>
@@ -388,6 +412,7 @@ html.field aside.panel{position:sticky;top:0;align-self:start;max-height:100vh;o
 
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
+<script src="ts/hwpx-report.js"></script>
 <script>
 'use strict';
 /* ---------------- 저장(IndexedDB, 이 기기 안에서만) ---------------- */
@@ -748,7 +773,7 @@ $('#bClear').onclick = () => {
   P = blank(); P.bkAt = Date.now(); hist = []; ui.floor = P.floors[0].id; ui.sel = null; save(); renderAll(); toast('모두 지웠습니다');
 };
 function download(name, text, type){
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 const stamp = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}`; };
 $('#bCsv').onclick = () => {
@@ -1162,6 +1187,103 @@ addEventListener('keydown', e => {
 });
 addEventListener('resize', () => { if (!$('#demo').hidden) dmRender(); });
 document.addEventListener('fullscreenchange', () => { if (!$('#demo').hidden) setTimeout(dmRender, 60); });
+
+/* ---------------- 결과보고서(v0.5): 실증 기록 → 학교장 보고서 양식 hwpx ----------------
+   원고를 만들고(reportSrc) ts/hwpx-report.js 가 이 기기 안에서 한글 파일로 바꾼다. 기록에 없는 내용은 지어내지 않고 「확인 필요」. */
+const RP_KEYS = ['dept', 'date', 'basis', 'when', 'where', 'who', 'gear', 'note'];
+const wd = d => '일월화수목금토'[d.getDay()];
+const todayStr = () => { const d = new Date(); return `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}.(${wd(d)})`; };
+const v1 = x => (x || '').trim() || '확인 필요';
+const cellTxt = x => String(x ?? '').replace(/\|/g, '/').replace(/\s+/g, ' ').trim();
+function judgeRow(a, b){
+  if (a == null && b == null) return ['유지 지점 없음', '유지 지점 없음', '-', '확인 필요'];
+  if (a == null) return ['유지 지점 없음', b.toFixed(1), '비교 불가', '{{가능성 있음}}'];
+  if (b == null) return [a.toFixed(1), '유지 지점 없음', '비교 불가', '차이 없음'];
+  const d = b - a, s = Math.abs(d) < .05 ? '-' : (d > 0 ? '▲ ' : '▼ ') + Math.abs(d).toFixed(1);
+  return [a.toFixed(1), b.toFixed(1), s, b > a ? '{{가능성 있음}}' : '차이 없음'];
+}
+function reportSrc(r, opt){
+  const L = [], fls = P.floors.filter(f => P.points.some(p => p.floor === f.id));
+  const cnt = (m, st) => P.points.filter(p => p.mode === m && (st === '-' ? !stOf(p) : stOf(p) === st)).length;
+  const nPre = P.points.filter(p => p.mode === 'pre').length, nPost = P.points.filter(p => p.mode === 'post').length;
+  const noScale = P.floors.filter(f => fls.includes(f) && !f.scale).map(f => f.name);
+  L.push(`@부서 ${v1(r.dept)}`, `@날짜 ${(r.date || '').trim() || todayStr()}`, '@부제 화재 건물 실내, 드론이 어디까지 들어갈 수 있는가', `@제목 실내 드론 운용 실증 결과 보고${P.sample ? '(예시)' : ''}`, '');
+  if (P.sample) L.push('※ 이 문서는 예시(가상) 자료로 만든 견본임(실제 실증 결과 아님)');
+  L.push('# 관련근거', `○ ${v1(r.basis)}`);
+  L.push('# 배경 및 중요성',
+    '○ 대형 건물 화재 시 대원 진입 전 **실내 상황 파악**이 필요함',
+    '○ 실내에서는 벽 · 층에 막혀 드론 영상 · 조종 신호가 끊기기 쉬움',
+    '↳ LTE 통신 동글 사용 시 실내 도달 범위가 늘어나는지 실측으로 확인하고자 함');
+  L.push('# 추진목표', '○ ==같은 건물에서 기존 방식(동글 끔)과 동글 사용(동글 켬)의 실내 도달 범위를 비교함==',
+    '○ (판단 기준) 기존 방식이 끊기는 지점 너머에서 영상 · 조종이 유지되면 「가능성 있음」으로 봄');
+  L.push('# 주요현황', '## 실증 개요', '[표] 실증 개요 | 폭: 1 3', '| 구분 | 내용 |',
+    `| 일시 | ${cellTxt(v1(r.when))} |`, `| 장소 | ${cellTxt(v1(r.where))} |`, `| 참여 인원 | ${cellTxt(v1(r.who))} |`, `| 기체 · 장비 | ${cellTxt(v1(r.gear))} |`,
+    `| 측정 층 | ${fls.map(f => f.name).join(', ') || '없음'} |`, `| 측정 지점 | 기존 ${nPre}개, 동글 ${nPost}개(계 ${nPre + nPost}개) |`);
+  L.push('## 층별 도달 거리 비교', '[표] 층별 도달 거리 비교 | 단위: m', '| 층 | 기존(동글 끔) | 동글 사용 | 증감 | 판정 |');
+  fls.forEach(f => L.push(`| ${cellTxt(f.name)} | ${judgeRow(reach(f.id, 'pre'), reach(f.id, 'post')).join(' | ')} |`));
+  L.push(`※ 거리: 이륙 지점에서 영상 · 조종이 모두 유지된 가장 먼 측정 지점까지 직선거리(층 높이 ${floorH()} m 반영)`);
+  if (!P.base) L.push('※ 이륙 지점 미지정으로 거리 계산 불가(확인 필요)');
+  if (noScale.length) L.push(`※ 도면 축척 미확인 층(${noScale.join(', ')})의 거리 값은 확인 필요`);
+  L.push('[표] 판정별 측정 지점 수 | 단위: 개', '| 구분 | 유지 | 지연 | 두절 | 미기록 | 계 |');
+  [['pre', '기존(동글 끔)'], ['post', '동글 사용']].forEach(([m, nm]) => L.push(`| ${nm} | ${cnt(m, 'o')} | ${cnt(m, 'd')} | ${cnt(m, 'x')} | ${cnt(m, '-')} | ${m === 'pre' ? nPre : nPost} |`));
+  L.push('※ 판정: 영상 · 조종 중 나쁜 쪽 기준(두절 > 지연 > 유지)');
+  if (opt.pics) fls.forEach(f => L.push(`[이미지] ${f.id} | 165 | ${f.name} 도달 범위 지도`, `※ ${f.name} 도달 범위: 초록 유지 · 노랑 지연 · 빨강 두절 / 점선 기존(동글 끔) · 주황선 동글 사용 / ★ 이륙 지점`));
+  L.push('# 추진경과');
+  if ((r.basis || '').trim()) L.push(`○ ${r.basis.trim()}`);
+  L.push(`○ ${v1(r.when)} 실증 실시(${v1(r.where)})`, `- 측정 지점 ${nPre + nPost}개 기록(TAESTEP 실내 드론 투입 지도)`);
+  if ((r.note || '').trim()) L.push('## 특이사항', ...r.note.trim().split(/\n+/).map(t => `○ ${t.replace(/^[○\-\s]+/, '')}`));
+  L.push('# 추진계획', '○ (결과 활용) 확인 필요', '○ (보완 실증) 두절 · 지연 구역 재측정 여부 확인 필요');
+  L.push('# 기대효과', '○ (현장) 건물 실내 드론 투입 가능 구역을 사전에 판단하는 참고 자료로 활용 기대됨', '○ (교육) 드론 교육과정 실내 운용 실습 · 평가 자료로 활용 기대됨');
+  L.push('# 향후계획', '○ 확인 필요');
+  if (opt.list) {
+    L.push('@붙임 1 지점별 측정 기록', '[표] 지점별 측정 기록 | 단위: m, 초 | 폭: 2 2 3 4 2 3 3 3 6', '| 번호 | 층 | 방식 | 영상/조종 | 벽 | 거리 | 지연 | 시각 | 비고 |');
+    P.points.slice().sort((a, b) => fIdx(a.floor) - fIdx(b.floor) || (a.mode === b.mode ? 0 : a.mode === 'pre' ? -1 : 1) || a.n - b.n).forEach(p => {
+      const d = distOf(p);
+      L.push(`| ${p.n} | ${cellTxt((P.floors.find(f => f.id === p.floor) || {}).name)} | ${p.mode === 'pre' ? '기존' : '동글'} | ${JW(p.video)}/${JW(p.ctrl)} | ${p.walls ?? '-'} | ${d == null ? '-' : d.toFixed(1)} | ${p.delay ?? '-'} | ${cellTxt(p.t) || '-'} | ${cellTxt(p.note) || '-'} |`);
+    });
+  }
+  return L.join('\n');
+}
+async function floorPic(f){
+  const W = 2000, ar = aspect(f), H = Math.round(W * ar), c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+  const im = new Image(); im.src = f.img || planBlank(f.name); await im.decode(); x.globalAlpha = 1 - (f.dim || 0); x.drawImage(im, 0, 0, W, H); x.globalAlpha = 1;
+  const keep = ui.show, ks = ui.sel; ui.show = 'both'; ui.sel = null;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 ${1000 * ar}" width="${W}" height="${H}" preserveAspectRatio="none">${overlay(f.id, 900)}</svg>`;
+  ui.show = keep; ui.sel = ks;
+  const ov = new Image(); ov.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); await ov.decode(); x.drawImage(ov, 0, 0, W, H);
+  const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .9));
+  return { bytes: new Uint8Array(await blob.arrayBuffer()), ext: 'jpg', w: W, h: H };
+}
+function rpWarn(){
+  const w = [];
+  if (P.sample) w.push('지금은 예시(가상) 자료입니다 — 보고서에 「예시」로 표시됩니다.');
+  if (!P.base) w.push('이륙 지점이 없어 거리가 계산되지 않습니다.');
+  const ns = P.floors.filter(f => P.points.some(p => p.floor === f.id) && !f.scale).map(f => f.name);
+  if (ns.length && !P.sample) w.push(`축척을 맞추지 않은 층: ${ns.join(', ')}`);
+  const nj = P.points.filter(p => !p.video || !p.ctrl).length; if (nj) w.push(`판정이 빠진 지점 ${nj}개(보고서에 「미기록」으로 들어감)`);
+  $('#rWarn').textContent = w.length ? '⚠ ' + w.join(' / ') : '';
+}
+$('#bReport').onclick = () => {
+  if (!P.points.length) { toast('기록된 지점이 없습니다'); return; }
+  const r = P.report || {}; RP_KEYS.forEach(k => { $(`[data-r="${k}"]`).value = r[k] || ''; });
+  if (!r.date) $('#rDate').value = todayStr();
+  rpWarn(); $('#dlgReport').showModal();
+};
+$('#dlgReport').addEventListener('input', e => { const k = e.target.dataset.r; if (!k) return; P.report = P.report || {}; P.report[k] = e.target.value; save(); });
+$('#bRepNo').onclick = () => $('#dlgReport').close();
+$('#bRepOk').onclick = async () => {
+  const b = $('#bRepOk'); b.disabled = true; b.textContent = '만드는 중…';
+  try {
+    const r = {}; RP_KEYS.forEach(k => r[k] = $(`[data-r="${k}"]`).value);
+    const opt = { pics: $('#rPics').checked, list: $('#rList').checked }, images = {};
+    if (opt.pics) for (const f of P.floors.filter(f => P.points.some(p => p.floor === f.id))) images[f.id] = await floorPic(f);
+    const u8 = await HwpxReport.make(reportSrc(r, opt), { images });
+    download(`실내 드론 운용 실증 결과 보고${P.sample ? '(예시)' : ''}_${stamp()}.hwpx`, u8, 'application/hwp+zip');
+    $('#dlgReport').close(); toast('한글 파일을 내려받았습니다 · 「확인 필요」(노란 칸)를 채워 주세요');
+  } catch (err) { toast('만들지 못했습니다: ' + err.message); }
+  b.disabled = false; b.textContent = '한글 파일 만들기';
+};
 
 /* ---------------- 시작 ---------------- */
 (async () => {
