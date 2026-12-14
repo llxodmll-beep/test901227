@@ -32,8 +32,9 @@ const TS = (() => {
   const ITEM_LABEL = { k: '꼬리표', v: '숫자', u: '단위', t: '제목', d: '설명' };
   const MOTIONS = { 'zoom-in': '천천히 다가가기', 'zoom-out': '천천히 물러나기', 'pan-left': '왼쪽으로 흐르기', 'pan-right': '오른쪽으로 흐르기', rise: '위로 떠오르기', fall: '아래로 내려가기', none: '움직임 없음' };
   /* 모션: 요소가 나타나는 효과 · 강조 · 사라지는 효과 · 장 넘김 */
-  const ANIMS = { rise: '아래에서 떠오르기', fade: '서서히 나타나기', drop: '위에서 내려오기', left: '왼쪽에서', right: '오른쪽에서', zoom: '커지며 나타나기', pop: '튀어나오기', wipe: '닦아내듯', blur: '흐림에서 선명하게', flip: '넘기듯', chars: '글자마다 차례로', none: '효과 없이 바로' };
-  const EMPHS = { pulse: '두근(커졌다 돌아옴)', shake: '흔들기', glow: '빛나기', blink: '깜빡임' };
+  const ANIMS = { rise: '아래에서 떠오르기', fade: '서서히 나타나기', drop: '위에서 내려오기', left: '왼쪽에서', right: '오른쪽에서', zoom: '커지며 나타나기', pop: '튀어나오기', wipe: '닦아내듯', blur: '흐림에서 선명하게', flip: '넘기듯', chars: '글자마다 차례로', type: '타자기(한 자씩 찍힘)', scramble: '글자 해독(암호가 풀리듯)', mask: '가림막에서 올라오기', none: '효과 없이 바로' };   /* type · scramble · mask: 2026-12-14 모션 레퍼런스 교안과 함께 더함 */
+  const EMPHS = { pulse: '두근(커졌다 돌아옴)', shake: '흔들기', glow: '빛나기', blink: '깜빡임', mark: '형광펜 칠하기(글 안의 ==형광== · mark)', under: '밑줄 긋기(글 안의 밑줄 u)' };
+  const KEEP = { mark: 1, under: 1 }; /* 한 번 칠하면 그대로 남는 강조(되돌아와도 칠해진 채) */
   const EXITS = { fade: '서서히 사라지기', fall: '아래로 떨어지기', zoom: '작아지며 사라지기', none: '바로 사라지기' };
   const TRANSITIONS = { fade: '부드럽게 겹치기', slide: '옆으로 밀어내기', up: '위로 밀어 올리기', cover: '옆에서 덮기', wipe: '닦아내기', zoom: '다가오며 나타나기', blur: '흐려졌다 선명하게', morph: '모핑 (같은 요소가 이동 · 변형)', none: '효과 없음' };
   const TONES = { left: '왼쪽을 어둡게', right: '오른쪽을 어둡게', bottom: '아래를 어둡게', full: '전체를 고르게', none: '덮지 않음' };
@@ -251,26 +252,26 @@ const TS = (() => {
       const top = fs * 1.9, bot = fs * 1.9, ph = H - top - bot, sw = W / Math.max(1, data.length), bw = Math.min(sw * .58, 150);
       g += `<line x1="0" y1="${H - bot}" x2="${W}" y2="${H - bot}" stroke="var(--line)" stroke-width="2"/>`;
       const pts = data.map((d, i) => [sw * i + sw / 2, H - bot - ph * d[1] / max]);
-      if (kind === 'line') g += `<polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`;
+      if (kind === 'line') g += `<polyline class="cg-d" pathLength="1" points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`;
       data.forEach((d, i) => {
         const [x, y] = pts[i];
-        g += kind === 'bar' ? `<rect x="${x - bw / 2}" y="${y}" width="${bw}" height="${Math.max(0, H - bot - y)}" rx="8" fill="${c}"/>` : `<circle cx="${x}" cy="${y}" r="9" fill="var(--bg)" stroke="${c}" stroke-width="5"/>`;
-        if (e.values !== false) g += `<text x="${x}" y="${y - fs * .55}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="var(--title)">${fmt(d[1])}</text>`;
+        g += kind === 'bar' ? `<rect class="cg-y" style="--k:${i}" x="${x - bw / 2}" y="${y}" width="${bw}" height="${Math.max(0, H - bot - y)}" rx="8" fill="${c}"/>` : `<circle class="cg-p" style="--k:${i}" cx="${x}" cy="${y}" r="9" fill="var(--bg)" stroke="${c}" stroke-width="5"/>`;
+        if (e.values !== false) g += `<text class="cg-v" style="--k:${i}" x="${x}" y="${y - fs * .55}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="var(--title)">${fmt(d[1])}</text>`;
         g += `<text x="${x}" y="${H - bot + fs * 1.35}" text-anchor="middle" font-size="${fs * .86}" fill="var(--muted)">${E(d[0])}</text>`;
       });
     } else if (kind === 'hbar') {
       const lw = Math.min(W * .34, fs * 9), rh = H / Math.max(1, data.length), bh = Math.min(rh * .56, 64), pw = W - lw - fs * 4.5;
       data.forEach((d, i) => {
         const y = rh * i + rh / 2; const w = Math.max(2, pw * d[1] / max);
-        g += `<text x="${lw - 16}" y="${y + fs * .34}" text-anchor="end" font-size="${fs * .92}" fill="var(--fg)">${E(d[0])}</text><rect x="${lw}" y="${y - bh / 2}" width="${w}" height="${bh}" rx="8" fill="${c}"/>`;
-        if (e.values !== false) g += `<text x="${lw + w + 14}" y="${y + fs * .34}" font-size="${fs}" font-weight="600" fill="var(--title)">${fmt(d[1])}</text>`;
+        g += `<text x="${lw - 16}" y="${y + fs * .34}" text-anchor="end" font-size="${fs * .92}" fill="var(--fg)">${E(d[0])}</text><rect class="cg-x" style="--k:${i}" x="${lw}" y="${y - bh / 2}" width="${w}" height="${bh}" rx="8" fill="${c}"/>`;
+        if (e.values !== false) g += `<text class="cg-v" style="--k:${i}" x="${lw + w + 14}" y="${y + fs * .34}" font-size="${fs}" font-weight="600" fill="var(--title)">${fmt(d[1])}</text>`;
       });
     } else {
       const sum = data.reduce((a, d) => a + d[1], 0) || 1, r = Math.min(H, W * .56) / 2 - 6, cx = r + 6, cy = H / 2, ir = kind === 'donut' ? r * .58 : 0; let a0 = -Math.PI / 2;
       const op = [1, .72, .5, .34, .22, .14, .6, .42, .28, .18, .1, .08];
       data.forEach((d, i) => {
         const a1 = a0 + Math.PI * 2 * d[1] / sum, big = a1 - a0 > Math.PI ? 1 : 0, p = (a, q) => `${cx + q * Math.cos(a)},${cy + q * Math.sin(a)}`;
-        g += data.length === 1 ? `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${c}"/>` : `<path d="M${p(a0, r)} A${r},${r} 0 ${big} 1 ${p(a1, r)} L${p(a1, ir)} ${ir ? `A${ir},${ir} 0 ${big} 0 ${p(a0, ir)}` : ''}Z" fill="${c}" opacity="${op[i]}" stroke="var(--bg)" stroke-width="3"/>`;
+        g += data.length === 1 ? `<circle class="cg-s" style="--k:${i};transform-origin:${cx}px ${cy}px" cx="${cx}" cy="${cy}" r="${r}" fill="${c}"/>` : `<path class="cg-s" style="--k:${i};transform-origin:${cx}px ${cy}px" d="M${p(a0, r)} A${r},${r} 0 ${big} 1 ${p(a1, r)} L${p(a1, ir)} ${ir ? `A${ir},${ir} 0 ${big} 0 ${p(a0, ir)}` : ''}Z" fill="${c}" opacity="${op[i]}" stroke="var(--bg)" stroke-width="3"/>`;
         const ly = cy - (data.length - 1) * fs * .8 + i * fs * 1.6;
         g += `<rect x="${cx + r + 40}" y="${ly - fs * .62}" width="${fs * .8}" height="${fs * .8}" rx="5" fill="${c}" opacity="${op[i]}"/><text x="${cx + r + 40 + fs * 1.2}" y="${ly + fs * .1}" font-size="${fs * .92}" fill="var(--fg)">${E(d[0])}${e.values !== false ? ` <tspan font-weight="600" fill="var(--title)">${fmt(d[1])}${e.pct ? ` (${Math.round(d[1] / sum * 100)}%)` : ''}</tspan>` : ''}</text>`; a0 = a1;
       });
@@ -376,7 +377,7 @@ const TS = (() => {
       const tx = `<div class="tx sh-tx" style="font-size:${+e.fs || 30}px;color:${col(e.color || 'title')};text-align:${E(e.align || 'center')};font-weight:${+e.weight || 600};line-height:${+e.lh || 1.35}"><div class="tx-in">${clean(e.html)}</div></div>`;
       if (POLY[sh]) return `<svg class="ts-shp" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="${POLY[sh]}" fill="${col(e.fill || 'accent')}" stroke="${col(e.stroke)}" stroke-width="${+e.sw || 0}" vector-effect="non-scaling-stroke" stroke-linejoin="round"${e.op != null ? ` opacity="${+e.op}"` : ''}/></svg>${tx}`;
       const rad = sh === 'ellipse' ? '50%' : sh === 'rect' ? '0' : `${e.radius == null ? 22 : +e.radius}px`;
-      return `<div class="ts-shp${sh === 'card' ? ' ts-card' : ''}${e.look ? ' lk-' + String(e.look).replace(/[^a-z]/g, '') : ''}" style="border-radius:${rad};${sh === 'card' ? '' : `background:${col(e.fill || 'accent')};`}${e.stroke && +e.sw ? `border:${+e.sw}px ${e.dash ? 'dashed' : 'solid'} ${col(e.stroke)};` : sh === 'card' ? '' : 'border:0;'}${e.op != null ? `opacity:${+e.op};` : ''}"></div>${tx}`;
+      return `<div class="ts-shp${sh === 'card' ? ' ts-card' : ''}${e.look ? ' lk-' + String(e.look).replace(/[^a-z]/g, '') : ''}" style="border-radius:${rad};${sh === 'card' ? '' : `background:${col(e.fill || 'accent')};`}${e.stroke && +e.sw ? `border:${+e.sw}px ${e.dash ? 'dashed' : 'solid'} ${col(e.stroke)};` : sh === 'card' ? '' : 'border:0;'}${e.op != null ? `opacity:${+e.op};` : ''}${+e.spot > 0 ? `box-shadow:0 0 0 6000px rgba(4,10,22,${Math.min(.95, +e.spot)});` : ''}"></div>${tx}`;   /* spot(0~0.95): 도형 바깥을 어둡게 덮는 스포트라이트 — 도형 자리만 밝게 남는다 */
     }
     if (e.type === 'line') {
       const w = Math.max(0, e.w), h = Math.max(0, e.h), sw = +e.sw || 4, c = col(e.stroke || 'accent');
@@ -439,7 +440,7 @@ const TS = (() => {
       + (s.source ? `<div class="ts-source"${A('source')}>${F(s.source)}</div>` : '')
       + `<footer class="ts-foot"><span class="ts-mark">${MARK}</span><span class="ts-foot-t">${E(deck.footer || deck.title || '')}</span><span class="ts-foot-n">${pad(i + 1)}<b>/</b>${pad(total)}</span></footer><div class="ts-prog" style="width:${(i + 1) / total * 100}%"></div>`;
     el.querySelectorAll('[data-pg]').forEach(n => { n.textContent = n.dataset.pg === 'n' ? i + 1 : total; });
-    if (!(opts && opts.edit)) el.querySelectorAll('.ts-el[data-anim="chars"] .tx-in').forEach(splitChars);
+    if (!(opts && opts.edit)) el.querySelectorAll('.ts-el:is([data-anim="chars"], [data-anim="type"], [data-anim="scramble"]) .tx-in').forEach(splitChars);
     return el;
   }
   /* 내용이 넘치면 본문만 줄여서 한 장 안에 넣는다 (화면에 붙은 뒤에 불러야 함) */
@@ -457,7 +458,24 @@ const TS = (() => {
     if (window.ResizeObserver && !host._ro) { host._ro = new ResizeObserver(apply); host._ro.observe(host); }
     return el;
   }
+  /* 글자 해독(scramble): 글자마다 무작위 글자(한글은 한글, 숫자는 숫자)로 돌다가 앞에서부터 차례로 제 글자로 멈춘다. 글자 폭은 제 글자 폭으로 묶어 줄이 흔들리지 않게 */
+  const HANG = () => String.fromCharCode(0xAC00 + Math.floor(Math.random() * 11172)), PICK = s => s[Math.floor(Math.random() * s.length)];
+  function scramble(host) {
+    const chs = [...host.querySelectorAll('.ch')]; if (!chs.length) return; const run = (host._sc = (host._sc || 0) + 1);
+    chs.forEach(c => { if (c.dataset.f == null) c.dataset.f = c.textContent; c.textContent = c.dataset.f; c.classList.remove('sc'); c.style.width = ''; });
+    if (host.classList.contains('quick') || host.closest('.no-motion')) return;
+    chs.forEach(c => { c.style.width = c.getBoundingClientRect().width / (host.closest('.ts-slide').getBoundingClientRect().width / 1920 || 1) + 'px'; });
+    const wait = (parseFloat(host.style.getPropertyValue('--delay')) || 0) * 1000 + (host.classList.contains('in') ? 260 : 60);
+    const D = Math.max(500, (parseFloat(host.style.getPropertyValue('--dur')) || .8) * 1400), n = chs.length; let t0 = 0, last = 0;
+    const glyph = f => /[가-힣]/.test(f) ? HANG() : /\d/.test(f) ? PICK('0123456789') : /[A-Za-z]/.test(f) ? PICK('ABCDEFGHJKLMNPQRSTUVWXYZ') : f;
+    const tick = t => { if (host._sc !== run) return; if (!t0) t0 = t; const el = t - t0; const swap = t - last > 55; if (swap) last = t;
+      chs.forEach((c, i) => { const at = D * (.25 + .75 * i / Math.max(1, n - 1)); if (el >= at) { if (c.classList.contains('sc')) { c.textContent = c.dataset.f; c.classList.remove('sc'); } } else if (swap) { const g = glyph(c.dataset.f); if (g !== c.dataset.f) { c.textContent = g; c.classList.add('sc'); } } });
+      if (el < D + 40) requestAnimationFrame(tick); else chs.forEach(c => { c.textContent = c.dataset.f; c.classList.remove('sc'); c.style.width = ''; }); };
+    chs.forEach(c => { if (/[가-힣\dA-Za-z]/.test(c.dataset.f)) { c.textContent = glyph(c.dataset.f); c.classList.add('sc'); } });
+    setTimeout(() => requestAnimationFrame(tick), wait);
+  }
   function countUp(root) {
+    [...(root.matches && root.matches('.ts-el[data-anim="scramble"]') ? [root] : []), ...root.querySelectorAll('.ts-el[data-anim="scramble"]')].forEach(scramble);
     root.querySelectorAll('[data-count]').forEach(n => {
       /* 끝 숫자는 화면에 적힌 숫자(편집기에서 숫자만 고친 경우에도 맞게) — 없으면 표시값 */
       if (!n._raw) { const shown = n.textContent.trim(); n._raw = /^[\d,]+(\.\d+)?$/.test(shown) ? shown : n.dataset.count; } const raw = n._raw; const dec = (raw.split('.')[1] || '').length; const comma = raw.includes(','); const to = parseFloat(raw.replace(/,/g, ''));
@@ -482,13 +500,14 @@ const TS = (() => {
     let step = 0; const still = () => !!el.closest('.no-motion');
     el.addEventListener('animationend', ev => { const x = ev.target; if (!x.classList || !x.classList.contains('ts-el') || ev.target !== x) return;
       if (/^(a-|ts-rise|ts-pop)/.test(ev.animationName)) { x.classList.add('done'); if (x.dataset.emph && !x.dataset.emphAt) x.classList.add('em'); } else if (/^e-/.test(ev.animationName)) x.classList.remove('em'); });
-    const apply = (n, quick) => { q(`[data-step="${n}"]`).forEach(x => { x.classList.add('on'); if (quick || still()) x.classList.add('quick', 'done'); countUp(x); });
-      q(`[data-emph-at="${n}"]`).forEach(x => { if (quick) return; x.classList.remove('em'); void x.offsetWidth; x.classList.add('done', 'em'); });
+    const keep = x => KEEP[x.dataset.emph] && !x.dataset.emphAt; /* 형광펜 · 밑줄: 빠르게 지나가거나 움직임을 끈 화면에서도 칠해진 채로 */
+    const apply = (n, quick) => { q(`[data-step="${n}"]`).forEach(x => { x.classList.add('on'); if (quick || still()) { x.classList.add('quick', 'done'); if (keep(x)) x.classList.add('em'); } countUp(x); });
+      q(`[data-emph-at="${n}"]`).forEach(x => { if (quick || still()) { if (KEEP[x.dataset.emph]) x.classList.add('done', 'em', 'qk'); return; } x.classList.remove('em'); void x.offsetWidth; x.classList.add('done', 'em'); });
       q(`[data-exit="${n}"]`).forEach(x => { x.classList.add('out'); if (quick || still()) x.classList.add('quick'); }); };
-    const undo = n => { q(`[data-step="${n}"]`).forEach(x => x.classList.remove('on', 'quick', 'done', 'em')); q(`[data-emph-at="${n}"]`).forEach(x => x.classList.remove('em')); q(`[data-exit="${n}"]`).forEach(x => x.classList.remove('out', 'quick')); };
+    const undo = n => { q(`[data-step="${n}"]`).forEach(x => x.classList.remove('on', 'quick', 'done', 'em')); q(`[data-emph-at="${n}"]`).forEach(x => x.classList.remove('em', 'qk')); q(`[data-exit="${n}"]`).forEach(x => x.classList.remove('out', 'quick')); };
     return (el._live = { total, get step() { return step; },
-      reset(all) { q('.mo').forEach(x => x.classList.remove('mo')); q('[data-step]').forEach(x => x.classList.remove('on', 'quick')); q('.ts-el').forEach(x => x.classList.remove('done', 'em', 'out', 'quick')); q('[data-count]').forEach(x => { x._done = false; }); step = 0;
-        if (still()) q('.ts-el.in').forEach(x => x.classList.add('done')); if (all) { q('.ts-el.in').forEach(x => x.classList.add('done')); for (let n = 1; n <= total; n++) apply(n, true); step = total; } wgSync(el, step, total); },
+      reset(all) { q('.mo').forEach(x => x.classList.remove('mo')); q('[data-step]').forEach(x => x.classList.remove('on', 'quick')); q('.ts-el').forEach(x => x.classList.remove('done', 'em', 'out', 'quick', 'qk')); q('[data-count]').forEach(x => { x._done = false; }); step = 0;
+        if (still()) q('.ts-el.in').forEach(x => { x.classList.add('done'); if (keep(x)) x.classList.add('em'); }); if (all) { q('.ts-el.in').forEach(x => { x.classList.add('done'); if (keep(x)) x.classList.add('em', 'qk'); }); for (let n = 1; n <= total; n++) apply(n, true); step = total; } wgSync(el, step, total); },
       next() { if (step >= total) return false; step++; apply(step); wgSync(el, step, total); return true; }, prev() { if (step <= 0) return false; undo(step); step--; wgSync(el, step, total); return true; } });
   }
   /* 모핑: 앞 장(a)과 지금 장(b)에 같은 요소(같은 id)가 있으면 앞 장의 자리 · 크기 · 기울기에서 지금 자리로 부드럽게 옮긴다 */
