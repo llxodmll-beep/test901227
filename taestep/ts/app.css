@@ -159,6 +159,7 @@ body.presenter { overflow: hidden; }
 .tb { border-color: var(--a-line); height: 30px; padding: 0 9px; font-size: 13px; } .tb.danger { color: var(--a-danger); }
 .view { position: relative; user-select: none; -webkit-user-select: none; touch-action: none; }
 .view.drawing, .view.drawing * { cursor: crosshair !important; }
+.view.drawing { touch-action: none; }
 .view .ts-el { cursor: move; } .view .ts-el.is-locked { cursor: default; pointer-events: none; }
 .view .ts-el.editing, .view .ts-el.editing * { cursor: text; user-select: text; -webkit-user-select: text; }
 .view [data-f], .view [data-fp] { cursor: text; }
@@ -772,3 +773,11 @@ body.home .deck-grid .deck { display: flex; flex-direction: column; } body.home 
 .hm-search { min-width: 180px; }
 @media (max-width: 860px) { .hm-search { min-width: 0; } }
 .hm-row, .hm-pill, .deck .btn, .hm-seg button { transition: background .15s, color .15s, border-color .15s; }
+
+/* 경로 그리기(편집 화면 · 2026-12-14) — 고른 요소의 경로 미리보기와 그리는 중인 선 */
+.ed-path { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.ed-path .pv, .ed-path .dr { fill: none; stroke: #E8590C; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 16 12; vector-effect: non-scaling-stroke; }
+.ed-path .pv { stroke-width: 3; opacity: .9; }
+.ed-path .dr { stroke-dasharray: none; stroke-width: 3; }
+.ed-path circle { stroke-width: 3; vector-effect: non-scaling-stroke; }
+.ed-path .p0 { fill: #FFFFFF; stroke: #E8590C; } .ed-path .p1 { fill: #E8590C; stroke: #FFFFFF; }

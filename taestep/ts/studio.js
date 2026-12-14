@@ -230,6 +230,11 @@
         <label class="f"><span>강조 시점</span><select data-ps="emphAt"${one.emph ? '' : ' disabled'}>${pick(opts(st + 1, '등장 직후'), +one.emphAt || '')}</select></label>
         <label class="f"><span>사라지기</span><select data-ps="exit">${pick(opts(st + 1, '사라지지 않음'), +one.exit || '')}</select></label>
         <label class="f"><span>사라지는 효과</span><select data-ps="exitAnim"${one.exit ? '' : ' disabled'}>${Object.entries(TS.EXITS).map(([k, v]) => `<option value="${k}"${(TS.EXITS[one.exitAnim] ? one.exitAnim : 'fade') === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label></div>`;
+      if (picked.length === 1) { const on = TSEdit.pathing(), has = one.anim === 'path' && one.path; const tc = typeof one.pathTrail === 'string' && /^#[0-9a-f]{6}$/i.test(one.pathTrail) ? one.pathTrail : '#E8590C';
+        h += `<div class="sub-h">움직이는 경로 <small>경로 따라 움직이기</small></div>
+        <div class="row"><button class="btn${on ? '' : ' ghost'}" data-pathop="draw">${on ? '그리는 중 — 화면에서 그리세요' : has ? '경로 다시 그리기' : '마우스로 경로 그리기'}</button>${has && !on ? '<button class="btn ghost" data-pathop="clear">경로 지우기</button>' : ''}${on ? '<button class="btn ghost" data-pathop="cancel">취소</button>' : ''}</div>
+        <p class="muted small">화면에서 <b>끌면 부드러운 곡선</b>, <b>점을 하나씩 찍으면 꺾은 선</b>(더블클릭 · Enter 로 끝 · ← 지우기로 마지막 점 빼기 · Esc 취소). 다 그리면 요소가 경로 끝으로 옮겨지고, 발표 화면에서 경로 처음부터 따라 움직입니다. 요소를 옮기면 경로도 함께 옮겨집니다.</p>`
+          + (has ? `${chk('pathTrail', '지나간 자취 선 보이기', one.pathTrail)}${one.pathTrail ? `<label class="f"><span>자취 색</span><input type="color" data-pt="pathTrail" value="${tc}"></label>` : ''}${chk('pathRot', '가는 방향으로 돌기(화살표 · 차량 그림)', one.pathRot)}` : ''); }
     } else if (a.length) h += '<p class="muted small">줄이나 화면의 요소를 누르면 효과 · 속도 · 지연 · 강조 · 사라지기를 정할 수 있습니다.</p>';
     return h;
   }
@@ -293,6 +298,11 @@
     const tr = e.target.closest('.tl-r[data-id]'); if (tr) { TSEdit.select([tr.dataset.id]); return; }
     const t = e.target.closest('button'); if (!t) return; const s = S(); const one = TSEdit.picked()[0];
     if (t.dataset.mp === 'tr') return previewTr();
+    if (t.dataset.pathop) { const op = t.dataset.pathop; stopPreview(true);
+      if (op === 'draw') { if (TSEdit.pathing()) return; if (!TSEdit.pathMode(true)) toast('요소 하나를 고른 뒤 그리세요 (잠근 요소는 안 됨)'); else toast('화면에서 끌어서 그리거나 점을 찍으세요'); }
+      else if (op === 'cancel') TSEdit.pathMode(false);
+      else if (op === 'clear') { TSEdit.setProp({ path: undefined, pathTrail: undefined, pathRot: undefined, anim: 'rise' }); }
+      panel(); return; }
     if (t.dataset.mp) { stopTr(); if (t.dataset.mp === 'stop') stopPreview(); else { if (t.dataset.mp === 'play') stopPreview(true); startPreview(t.dataset.mp === 'play'); } return; }
     if (t.id === 'fSwap') return swapLayout();
     if (t.id === 'itemAdd') { const L = TS.LAYOUTS[s.layout]; const o = {}; L.it.forEach(k => o[k] = ''); o.t = '새 항목'; (s.items = s.items || []).push(o); changed(); panel(); }
@@ -334,7 +344,7 @@
   /* ---------- 화면 위 편집 연결 ---------- */
   function commit(render, soft) { mark(); if (!soft) snapshot(); if (render) view(); clearTimeout(railT); railT = setTimeout(() => railOne(cur), 200); if (!P.contains(document.activeElement)) panel(); }
   TSEdit.init($('view'), {
-    slide: S, commit, render: view, onSelect: () => { markTools(); if (!P.contains(document.activeElement) || !TSEdit.picked().length) panel(); }, pickImage,
+    slide: S, commit, render: view, toast, onSelect: () => { markTools(); if (!P.contains(document.activeElement) || !TSEdit.picked().length) panel(); }, pickImage,
     focusField(path) { tab = 'content'; TSEdit.select([]); panel(); const m = path.match(/^items\.(\d+)\.(\w+)$/); const n = m ? P.querySelector(`.item[data-i="${m[1]}"] [data-f="${m[2]}"]`) : path === 'image' ? P.querySelector('[data-pick="image"]') : P.querySelector(`[data-k="${path}"]`); if (n) { n.focus(); n.scrollIntoView({ block: 'center' }); } },
   });
   function pickIcon(done) {

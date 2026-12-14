@@ -29,13 +29,14 @@ const TSEdit = (() => {
     (guides || []).forEach(g => { h += g.v != null ? `<div class="ed-guide v" style="left:${g.v * k}px"></div>` : `<div class="ed-guide h" style="top:${g.h * k}px"></div>`; });
     if (mode === 'crop') h += '<div class="ed-tip">끌어서 보여 줄 곳을 옮기고, 마우스 휠로 확대합니다 · 테두리 점으로 틀 크기 · Esc 로 끝</div>';
     if (tool) h += `<div class="ed-tip">넣을 자리를 클릭하거나 끌어서 크기를 정하세요 · Esc 취소</div>`;
-    ov.innerHTML = h; host.classList.toggle('drawing', !!tool);
+    h += pathOv(list);
+    ov.innerHTML = h; host.classList.toggle('drawing', !!tool || mode === 'path');
   }
   const ends = e => { const a = e.flip ? [[e.x, e.y + e.h], [e.x + e.w, e.y]] : [[e.x, e.y], [e.x + e.w, e.y + e.h]]; return e.rev ? [a[1], a[0]] : a; };
   const lineHandles = (e, k) => ends(e).map((p, i) => `<i class="ed-h" data-h="p${i}" style="left:${(p[0] - e.x) * k}px;top:${(p[1] - e.y) * k}px"></i>`).join('');
   function setLine(e, a, b) { e.x = Math.round(Math.min(a[0], b[0])); e.y = Math.round(Math.min(a[1], b[1])); e.w = Math.round(Math.abs(a[0] - b[0])); e.h = Math.round(Math.abs(a[1] - b[1])); const up = (b[1] - a[1]) * (b[0] - a[0]) < 0; e.flip = up; e.rev = up ? (a[0] > b[0]) : (a[0] > b[0] || (a[0] === b[0] && a[1] > b[1])); }
   const paint = e => { const d = dom(e.id); if (!d) return; d.style.cssText = TS.elStyle(e); if (e.type === 'line' || e.type === 'chart' || e.type === 'dpv') d.innerHTML = TS.elInner(e); };
-  function select(ids, keep) { sel = withGroup(keep ? [...new Set([...sel, ...ids])] : ids).filter(byId); if (mode === 'crop') mode = null; draw(); api.onSelect(); }
+  function select(ids, keep) { sel = withGroup(keep ? [...new Set([...sel, ...ids])] : ids).filter(byId); if (mode === 'crop' || mode === 'path') { mode = null; draft = null; } draw(); api.onSelect(); }
   function refresh() { sel = sel.filter(byId); draw(); }
 
   /* ---------- 자석 붙임 ---------- */
@@ -60,6 +61,44 @@ const TSEdit = (() => {
     box.appendChild(pl); const ph = box.querySelector('.ts-embed-ph'); if (ph) ph.hidden = true; d.classList.add('is-playing'); if (!sel.includes(id)) select([id]); return true;
   }
   let tap = { t: 0, x: 0, y: 0 }, dn = { x: 0, y: 0 };
+  /* ---------- 경로 따라 움직이기(anim path) — 마우스로 경로 그리기 ----------
+     끌면 부드러운 곡선, 점을 하나씩 찍으면 꺾은 선(더블클릭 · Enter 로 끝, Esc 취소). 경로는 장 기준 좌표(1920×1080), 요소 가운데가 따라간다.
+     다 그리면 요소를 경로 끝으로 옮긴다(발표 화면에서 끝점에 머물므로). 요소를 옮기면 경로도 함께 옮긴다. */
+  let draft = null; // { id, pts: [[x, y]…], live: [[x, y]…] }
+  const r0 = v => Math.round(v);
+  const shiftPath = (d, dx, dy) => { if (!d || /[^MLCSQTZ\d\s,.\-]/.test(d)) return d; let i = 0; return d.replace(/-?\d+(?:\.\d+)?/g, n => String(Math.round((+n + (i++ % 2 ? dy : dx)) * 10) / 10)); };
+  const simplify = (pts, eps) => { if (pts.length < 3) return pts; const [a, b] = [pts[0], pts[pts.length - 1]]; let md = 0, mi = 0; const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    for (let i = 1; i < pts.length - 1; i++) { const d = Math.abs((b[1] - a[1]) * pts[i][0] - (b[0] - a[0]) * pts[i][1] + b[0] * a[1] - b[1] * a[0]) / L; if (d > md) { md = d; mi = i; } }
+    return md > eps ? [...simplify(pts.slice(0, mi + 1), eps).slice(0, -1), ...simplify(pts.slice(mi), eps)] : [a, b]; };
+  const smooth = pts => { if (pts.length < 3) return `M${pts.map(p => p.map(r0).join(' ')).join(' L')}`; let d = `M${r0(pts[0][0])} ${r0(pts[0][1])}`; // Catmull-Rom → 3차 베지어
+    for (let i = 0; i < pts.length - 1; i++) { const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      d += ` C${r0(p1[0] + (p2[0] - p0[0]) / 6)} ${r0(p1[1] + (p2[1] - p0[1]) / 6)} ${r0(p2[0] - (p3[0] - p1[0]) / 6)} ${r0(p2[1] - (p3[1] - p1[1]) / 6)} ${r0(p2[0])} ${r0(p2[1])}`; }
+    return d; };
+  const ends2 = d => { const n = (String(d).match(/-?\d+(?:\.\d+)?/g) || []).map(Number); return n.length >= 4 ? [[n[0], n[1]], [n[n.length - 2], n[n.length - 1]]] : null; };
+  function pathOv(list) {
+    const k = K(); let h = ''; const e = list.length === 1 ? list[0] : null; const svg = inner => `<svg class="ed-path" viewBox="0 0 1920 1080" preserveAspectRatio="none" style="width:${1920 * k}px;height:${1080 * k}px">${inner}</svg>`;
+    const dots = (a, b) => `<circle cx="${a[0]}" cy="${a[1]}" r="11" class="p0"/><circle cx="${b[0]}" cy="${b[1]}" r="11" class="p1"/>`;
+    if (mode === 'path' && draft) {
+      const pts = [...draft.pts, ...(draft.live || [])]; if (pts.length) h += svg(`<polyline points="${pts.map(p => p.join(',')).join(' ')}" class="dr"/>${pts.length > 1 ? dots(pts[0], pts[pts.length - 1]) : `<circle cx="${pts[0][0]}" cy="${pts[0][1]}" r="11" class="p0"/>`}`);
+      h += `<div class="ed-tip">끌면 곡선 · 점을 찍으면 꺾은 선${draft.pts.length ? ` (점 ${draft.pts.length}개 — 더블클릭 · Enter 로 끝)` : ''} · Esc 취소</div>`;
+    } else if (e && e.path && e.anim === 'path') { const en = ends2(e.path); if (en) h += svg(`<path d="${String(e.path).replace(/"/g, '')}" class="pv"/>${dots(en[0], en[1])}`); }
+    return h;
+  }
+  function pathMode(on) { const e = picked()[0]; if (on && (!e || picked().length !== 1 || e.lock)) return false; mode = on ? 'path' : null; draft = on ? { id: e.id, pts: [], live: null } : null; draw(); api.onSelect(); return true; }
+  function pathFinish() {
+    const d0 = draft; if (!d0) return; const e = byId(d0.id); const pts = d0.pts.filter((p, i, a) => !i || Math.hypot(p[0] - a[i - 1][0], p[1] - a[i - 1][1]) > 4);
+    mode = null; draft = null; if (!e || pts.length < 2) { draw(); api.onSelect(); api.toast && api.toast('경로가 너무 짧습니다 — 두 점 이상 찍거나 끌어서 그리세요'); return; }
+    const d = d0.free ? smooth(simplify(pts, 7)) : `M${pts.map(p => p.map(r0).join(' ')).join(' L')}`; const end = pts[pts.length - 1];
+    e.path = d; e.anim = 'path'; if (!(+e.dur > 0) || +e.dur < 1.2) e.dur = 2.5; e.x = r0(end[0] - e.w / 2); e.y = r0(end[1] - e.h / 2);
+    api.commit(true); select([e.id]);
+  }
+  function pathDown(ev) {
+    ev.preventDefault(); const p0 = pt(ev); let moved = false; const pts = [[r0(p0.x), r0(p0.y)]];
+    track(m => { const p = pt(m); if (!moved && Math.hypot(p.x - p0.x, p.y - p0.y) * K() < 6) return; moved = true; const last = pts[pts.length - 1]; if (Math.hypot(p.x - last[0], p.y - last[1]) > 3) pts.push([r0(p.x), r0(p.y)]); draft.live = pts; draw(); }, () => {
+      if (!draft) return; draft.live = null;
+      if (moved && !draft.pts.length) { draft.pts = pts; draft.free = true; return pathFinish(); } // 끌어서 그림 = 곡선, 바로 끝
+      if (moved) { draft.pts.push(...pts.slice(1)); } else draft.pts.push(pts[0]); draw(); });
+  }
   function click(ev) { // ▶ 를 (끌지 않고) 누르면 재생
     const b = ev.target.closest && ev.target.closest('.ts-embed-ph b'); if (!b || tool || editing() || Math.hypot(ev.clientX - dn.x, ev.clientY - dn.y) > 6) return;
     const t = b.closest('.ts-el'); if (t && !t.classList.contains('is-playing')) playEmbed(t.dataset.el);
@@ -69,6 +108,7 @@ const TSEdit = (() => {
     if (ev.target.closest('.ts-el.is-playing')) return; // 재생 중인 영상의 조작 단추는 그대로 쓴다
     stopPlay(); dn = { x: ev.clientX, y: ev.clientY };
     if (ev.pointerType === 'touch' || ev.pointerType === 'pen') { const now = Date.now(); if (now - tap.t < 380 && Math.hypot(ev.clientX - tap.x, ev.clientY - tap.y) < 28) { tap.t = 0; ev.preventDefault(); return dbl(ev); } tap = { t: now, x: ev.clientX, y: ev.clientY }; } // 터치는 두 번 톡 = 더블클릭
+    if (mode === 'path') return pathDown(ev);
     const p0 = pt(ev);
     if (tool) { ev.preventDefault(); return drawNew(ev, p0); }
     const hd = ev.target.closest('.ed-h'); const one = picked()[0];
@@ -88,13 +128,13 @@ const TSEdit = (() => {
     addEventListener('pointermove', mv); addEventListener('pointerup', up);
   }
   function move(ev, p0) {
-    const list = picked(); const st = list.map(e => ({ e, x: e.x, y: e.y })); const b0 = bbox(list); let moved = false, dup = false;
+    const list = picked(); const st = list.map(e => ({ e, x: e.x, y: e.y, path: e.path })); const b0 = bbox(list); let moved = false, dup = false;
     track(m => {
       const p = pt(m); let dx = p.x - p0.x, dy = p.y - p0.y; if (!moved && Math.hypot(dx, dy) * K() < 3) return;
       if (!moved && m.ctrlKey) { dup = true; const cp = list.map(e => Object.assign(JSON.parse(JSON.stringify(e)), { id: TS.uid() })); own().push(...cp); api.render(); } // Ctrl+끌기 = 복제해 두고 원본을 옮김
       moved = true; if (m.shiftKey) { if (Math.abs(dx) > Math.abs(dy)) dy = 0; else dx = 0; }
       const s = snap({ x: b0.x + dx, y: b0.y + dy, w: b0.w, h: b0.h }, sel, m); dx += s.dx; dy += s.dy;
-      st.forEach(o => { o.e.x = Math.round(o.x + dx); o.e.y = Math.round(o.y + dy); paint(o.e); }); draw(s.g);
+      st.forEach(o => { o.e.x = Math.round(o.x + dx); o.e.y = Math.round(o.y + dy); if (o.path) o.e.path = shiftPath(o.path, o.e.x - o.x, o.e.y - o.y); paint(o.e); }); draw(s.g);
     }, () => { draw(); if (moved || dup) api.commit(); });
   }
   function resize(ev, e, h, p0) {
@@ -146,6 +186,7 @@ const TSEdit = (() => {
 
   /* ---------- 그 자리에서 글 고치기 ---------- */
   function dbl(ev) {
+    if (mode === 'path') { ev.preventDefault(); return pathFinish(); }
     if (editing()) return;
     const t = ev.target.closest('.ts-el'); const e = t && byId(t.dataset.el);
     if (e && !e.lock) {
@@ -245,11 +286,12 @@ const TSEdit = (() => {
     a.forEach(e => { e[k] = Math.round(pos); pos += e[d] + gap; }); api.commit(true);
   }
   function same(d) { const p = picked(); if (p.length < 2) return; p.slice(1).forEach(e => { if (d !== 'h') e.w = p[0].w; if (d !== 'w') e.h = p[0].h; }); api.commit(true); }
-  function nudge(dx, dy) { const p = picked().filter(e => !e.lock); if (!p.length) return false; p.forEach(e => { e.x += dx; e.y += dy; paint(e); }); draw(); api.commit(); return true; }
+  function nudge(dx, dy) { const p = picked().filter(e => !e.lock); if (!p.length) return false; p.forEach(e => { e.x += dx; e.y += dy; if (e.path) e.path = shiftPath(e.path, dx, dy); paint(e); }); draw(); api.commit(); return true; }
 
   /* ---------- 단축키 (PowerPoint 배치) — 처리했으면 true ---------- */
   function key(e) {
     if (editing()) return false; const c = e.ctrlKey || e.metaKey, k = e.key, has = sel.length > 0;
+    if (mode === 'path') { if (k === 'Escape') { pathMode(false); return true; } if (k === 'Enter') { pathFinish(); return true; } if (k === 'Backspace' || k === 'Delete') { if (draft && draft.pts.length) { draft.pts.pop(); draw(); } return true; } }
     if (k === 'Escape') { if (stopPlay()) return true; if (tool) { setTool(null); return true; } if (mode === 'crop') { mode = null; draw(); return true; } if (has) { select([]); return true; } return false; }
     if (c && k.toLowerCase() === 'a') { OPS.all(); return true; }
     if (c && e.shiftKey && k.toLowerCase() === 'c' && has) { OPS.fmtCopy(); return true; }
@@ -273,9 +315,9 @@ const TSEdit = (() => {
 
   function init(h, a) {
     host = h; api = a; ov = document.createElement('div'); ov.className = 'ed-ov'; host.appendChild(ov);
-    host.addEventListener('pointerdown', down); host.addEventListener('dblclick', dbl); host.addEventListener('click', click); host.addEventListener('wheel', wheel, { passive: false }); host._onResize = () => draw();
+    host.addEventListener('pointerdown', down); host.addEventListener('dblclick', dbl); host.addEventListener('pointermove', ev => { if (mode !== 'path' || !draft || !draft.pts.length || ev.buttons) return; const p = pt(ev); draft.live = [[r0(p.x), r0(p.y)]]; draw(); }); host.addEventListener('click', click); host.addEventListener('wheel', wheel, { passive: false }); host._onResize = () => draw();
   }
   return { dpvText, editRaw, init, refresh, select, picked, setTool, tool: () => tool, add, fmt, setProp, OPS, align, distribute, same, key, editing, editText, byId, els, playEmbed, stopPlay,
-    crop(on) { mode = on ? 'crop' : null; draw(); }, cropping: () => mode === 'crop',
+    crop(on) { mode = on ? 'crop' : null; draw(); }, cropping: () => mode === 'crop', pathMode, pathing: () => mode === 'path',
     get grid() { return grid; }, set grid(v) { grid = v; draw(); }, get snap() { return snapOn; }, set snap(v) { snapOn = v; } };
 })();
