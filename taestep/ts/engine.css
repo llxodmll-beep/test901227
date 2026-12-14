@@ -764,3 +764,39 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 @keyframes c-slice { from { opacity: 0; transform: rotate(-40deg) scale(.82); } to { opacity: 1; transform: none; } }
 .ts-live.no-motion .ts-el-chart * { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .ts-live .ts-el-chart *, .ts-live .ts-el .ch { animation: none !important; } .ts-live .ts-el :is(mark, u) { transition: none !important; } }
+
+/* ===== 2026-12-14 · 아직 없던 효과 4가지 — 경로 따라 움직이기 · 3D · 지도 핀 + 파문 · (효과음은 engine.js) ===== */
+/* 경로 따라 움직이기(path): 움직임은 engine.js 가 Web Animations 로, 여기서는 나타나기만. 장이 열릴 때 나오는 것은 경로 시작점에 놓인 뒤 보이도록 0.3초 늦춤 */
+.ts-live .ts-slide.is-active .ts-el[data-anim="path"]:is(.in, .on) { animation-name: a-fade; animation-duration: .35s; animation-timing-function: ease; }
+.ts-live .ts-slide.is-active .ts-el[data-anim="path"].in { animation-delay: calc(var(--i, 0) * var(--stg, 95ms) + 520ms + var(--delay, 0s)); }
+.ts-ptrail { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+.ts-ptrail svg { width: 100%; height: 100%; overflow: visible; }
+.ts-ptrail path { fill: none; stroke-width: 5; stroke-linecap: round; stroke-dasharray: .012 .01; opacity: .75; }
+.ts-live .ts-slide .ts-ptrail.in, .ts-live .ts-slide .ts-ptrail[data-step] { opacity: 0; }
+.ts-live .ts-slide.is-active .ts-ptrail:is(.in, .on) { opacity: 1; }
+.ts-live .ts-slide.is-active .ts-ptrail:is(.in, .on) path { stroke-dasharray: 1 1; animation: ptr-draw var(--dur, .8s) cubic-bezier(.45, .05, .25, 1) both; animation-delay: var(--delay, 0s); }
+.ts-live .ts-slide.is-active .ts-ptrail.in path { animation-delay: calc(450ms + var(--delay, 0s)); }
+@keyframes ptr-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.ts-live .ts-slide.is-active .ts-ptrail.quick path, .no-motion .ts-ptrail path { animation: none !important; stroke-dashoffset: 0; }
+.no-motion .ts-ptrail { opacity: 1 !important; }
+
+/* 3D 돌아 들어오기(turn) · 입체로 기울어짐(idle tilt) */
+.ts-live .ts-slide.is-active .ts-el[data-anim="turn"]:is(.in, .on) { animation-name: a-turn; animation-timing-function: cubic-bezier(.3, .6, .25, 1); }
+@keyframes a-turn { from { opacity: 0; transform: perspective(1400px) rotateY(-78deg) translate3d(-6%, 0, 0); } 60% { opacity: 1; } to { opacity: 1; transform: perspective(1400px) rotateY(0) translate3d(0, 0, 0); } }
+.ts-el[data-idle="tilt"] > :not(.ts-trace) { transform-origin: 50% 50%; }
+.ts-live .ts-slide.is-active .ts-el[data-idle="tilt"]:is(.in, .on) > :not(.ts-trace) { animation: idle-tilt var(--idp) ease-in-out calc(var(--delay, 0s) + var(--dur, .8s) + var(--idd)) infinite; --tl: calc(var(--ia, .5) * 22deg); }
+@keyframes idle-tilt { 0%, 100% { transform: perspective(1200px) rotateY(0) rotateX(0); } 25% { transform: perspective(1200px) rotateY(var(--tl)) rotateX(calc(var(--tl) * -.35)); } 50% { transform: perspective(1200px) rotateY(0) rotateX(calc(var(--tl) * .3)); } 75% { transform: perspective(1200px) rotateY(calc(var(--tl) * -1)) rotateX(calc(var(--tl) * -.35)); } }
+
+/* 지도 핀 떨어지기 + 파문(pin): 위에서 떨어져 살짝 튀고, 끝(아래 가운데)에서 고리 두 개가 퍼진다 */
+.ts-live .ts-slide.is-active .ts-el[data-anim="pin"]:is(.in, .on) { animation-name: a-pin; animation-timing-function: linear; transform-origin: 50% 100%; }
+@keyframes a-pin { 0% { opacity: 0; transform: translate3d(0, -260%, 0); } 12% { opacity: 1; } 52% { transform: translate3d(0, 0, 0) scale(1, 1); animation-timing-function: ease-out; } 62% { transform: translate3d(0, 0, 0) scale(1.14, .84); } 74% { transform: translate3d(0, -14%, 0) scale(.96, 1.05); } 88% { transform: translate3d(0, 0, 0) scale(1.03, .97); } 100% { opacity: 1; transform: none; } }
+.ts-pinrip { position: absolute; left: 50%; bottom: 0; width: 100%; aspect-ratio: 3 / 1; translate: -50% 50%; border: 4px solid var(--pc, #E8590C); border-radius: 50%; opacity: 0; pointer-events: none; }
+.ts-live .ts-slide.is-active .ts-el[data-anim="pin"]:is(.in, .on):not(.quick) > .ts-pinrip { animation: pin-rip 1.5s cubic-bezier(.2, .7, .3, 1) both; animation-delay: calc(var(--delay, 0s) + var(--dur, .8s) * .52); }
+.ts-live .ts-slide.is-active .ts-el[data-anim="pin"].in:not(.quick) > .ts-pinrip { animation-delay: calc(var(--i, 0) * var(--stg, 95ms) + 220ms + var(--delay, 0s) + var(--dur, .8s) * .52); }
+.ts-live .ts-slide.is-active .ts-el[data-anim="pin"]:is(.in, .on):not(.quick) > .ts-pinrip.r2 { animation-name: pin-rip2; }
+@keyframes pin-rip { 0% { opacity: .9; transform: scale(.15); } 100% { opacity: 0; transform: scale(2.6); } }
+@keyframes pin-rip2 { 0%, 22% { opacity: 0; transform: scale(.15); } 30% { opacity: .8; } 100% { opacity: 0; transform: scale(3.4); } }
+.ts-el[data-anim="pin"]:not([data-idle]) > .ts-pinrip { display: block; }
+.no-motion .ts-pinrip, :not(.ts-live) > .ts-slide .ts-pinrip { display: none; }
+@media (prefers-reduced-motion: reduce) { .ts-live .ts-slide.is-active .ts-el[data-anim="turn"], .ts-live .ts-slide.is-active .ts-el[data-anim="pin"] { animation-name: a-fade !important; } .ts-pinrip { display: none; } .ts-live .ts-slide.is-active .ts-el[data-idle="tilt"] > * { animation: none !important; } }
+.no-motion .ts-el[data-idle="tilt"] > * { animation: none !important; }
