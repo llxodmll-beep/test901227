@@ -103,6 +103,13 @@ GitHub 로그인이나 `gh` 설치를 사용자에게 부탁하지 않는다.
 - `ts/menu.js` 는 메뉴에 마우스를 올리거나 손가락을 대면 그 화면을 미리 받는다(prefetch). 화면 사이 view-transition 은 넣지 않는다 — 빠르게 넘기면 오류 기록이 남았다.
 - 고친 뒤에는 `Emulation.setCPUThrottlingRate 4` 로 메인 화면 프레임을 다시 잰다.
 
+## TAESTEP 발표 화면의 영상 (`taestep/ts/play.js` VW · 2026-12-14)
+
+- 발표 중에는 지금 장 영상이 넉넉히 받아졌을 때(readyState 4)만, 다음 장 · 그다음 장 · 앞 장의 영상을 하나씩 통째로 미리 받아(blob, 같은 사이트 24MB 이하) 그것으로 튼다. 장을 넘겼는데 그 장 영상이 아직이면 미리 받던 것을 멈춘다. 한도 PC 120MB · 휴대전화 48MB.
+- 하지 말 것(재 보고 뺀 것): 지금 장 영상까지 함께 미리 받기(느린 회선에서 더 멈춤) · 다른 장 영상을 `preload="none"` 으로 미루기(장을 넘길 때 시작이 10초 넘게 늦어짐).
+- 영상 파일은 **1080p 기준 초당 2.5Mbps 안팎 · faststart** 로 넣는다. 5Mbps 짜리는 회선이 느리면 도는 중에 멈춘다. 줄일 때는 새 이름(`…-l.mp4`)으로 넣고 교안의 주소를 바꾼다(`ffmpeg -c:v libx264 -preset slow -crf 25 -maxrate 2600k -bufsize 5200k -movflags +faststart`), 원본은 지우지 않는다.
+- 시험: `Network.emulateNetworkConditions`(4 · 8Mbps)로 장을 넘기며 「넘긴 뒤 영상이 돌기까지」와 「도는 중 멈춘 시간」을 고치기 전 `play.js` 와 견준다. 남은 것: 교안을 열 때 모든 장의 그림을 한꺼번에 받아 첫 장 영상이 몇 초 늦는다(아직 안 고침).
+
 ## COMMAND DECK 교안 목록 (`taestep/ts/home.js` · 2026-12-11 사용자 결정)
 
 - 카드마다 표지 한 장이 아니라 **4장(표지 + 교안 전체에서 고르게 뽑은 3장, 숨긴 장 제외)** 을 2×2 로 보여 준다(`pick4`). 칸 오른쪽 아래 숫자는 장 번호. 화면에 들어온 카드만 그린다(IntersectionObserver).
