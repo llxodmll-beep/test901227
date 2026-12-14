@@ -679,3 +679,33 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .ts-slide.T-paper .ts-shp.ts-card.lk-glass { background: linear-gradient(165deg, #fff, #f3f6fb); border-color: rgba(11, 27, 51, .08); box-shadow: 0 1px 2px rgba(11, 27, 51, .05), 0 18px 40px -16px rgba(11, 27, 51, .18); }
 .ts-slide.T-paper .ts-shp.ts-card.lk-glass::before { background: radial-gradient(90% 70% at 0% 0%, rgba(43, 111, 214, .06), transparent 62%); }
 .ts-slide.T-paper .ts-shp.ts-card.lk-glass::after { background: linear-gradient(90deg, transparent, rgba(43, 111, 214, .25), transparent); }
+
+/* ===== 2026-12-14 · 마감 finish:"lux" — 교안 하나에만 거는 고급 마감 (deck.finish) =====
+   강조 글씨: 금빛 주황 그러데이션 + 은은한 빛(천천히 숨 쉬듯) · 청록/초록 강조도 같은 결 · 작은 표지 · 띠는 유리 질감 · 주황 선은 빛나는 그러데이션 */
+.F-lux .tx { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+.F-lux .tx[style*="var(--title)"] { letter-spacing: -.018em; }
+.F-lux .tx span[style*="rgb(232, 89, 12)"], .F-lux .tx span[style*="rgb(255, 169, 77)"], .F-lux .tx span[style*="rgb(232, 89, 12)"] .ch, .F-lux .tx span[style*="rgb(255, 169, 77)"] .ch { background: linear-gradient(180deg, #FFE6C4 0%, #FFB061 40%, #FF7A2E 74%, #F25A12 100%); -webkit-background-clip: text; background-clip: text; color: transparent !important; -webkit-text-fill-color: transparent; text-shadow: none; }
+.F-lux .tx span[style*="rgb(232, 89, 12)"], .F-lux .tx span[style*="rgb(255, 169, 77)"] { filter: drop-shadow(0 0 .2em rgba(255, 112, 40, .4)); }
+.F-lux .tx span[style*="rgb(232, 89, 12)"]:has(.ch), .F-lux .tx span[style*="rgb(255, 169, 77)"]:has(.ch) { background: none; }
+.ts-live .F-lux.is-active .tx span[style*="rgb(232, 89, 12)"], .tx span[style*="rgb(255, 169, 77)"] { animation: lux-breath 5s ease-in-out 1.4s infinite alternate; }
+@keyframes lux-breath { from { filter: drop-shadow(0 0 .14em rgba(255, 112, 40, .3)); } to { filter: drop-shadow(0 0 .32em rgba(255, 128, 52, .62)); } }
+.F-lux .tx span[style*="rgb(92, 211, 255)"], .F-lux .tx span[style*="rgb(92, 211, 255)"] .ch { background: linear-gradient(180deg, #E6FAFF 0%, #8FE3FF 45%, #3FB2FF 100%); -webkit-background-clip: text; background-clip: text; color: transparent !important; -webkit-text-fill-color: transparent; text-shadow: none; }
+.F-lux .tx span[style*="rgb(92, 211, 255)"] { filter: drop-shadow(0 0 .2em rgba(80, 190, 255, .4)); }
+.F-lux .tx span[style*="rgb(140, 233, 154)"], .F-lux .tx span[style*="rgb(140, 233, 154)"] .ch { background: linear-gradient(180deg, #EFFFF2 0%, #A8F0B4 45%, #52D17A 100%); -webkit-background-clip: text; background-clip: text; color: transparent !important; -webkit-text-fill-color: transparent; text-shadow: none; }
+.F-lux .tx span[style*="rgb(92, 211, 255)"]:has(.ch), .F-lux .tx span[style*="rgb(140, 233, 154)"]:has(.ch) { background: none; }
+/* 글 전체가 주황인 짧은 글(머리 꼬리표 · 칸 이름) */
+.F-lux .tx:is([style*="color:#FFA94D"], [style*="color:#FF8A3D"], [style*="color:#E8590C"], [style*="color:#FF9A5C"]) .tx-in { background: linear-gradient(180deg, #FFE2BC 0%, #FFAA5A 50%, #FF7430 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 .18em rgba(255, 112, 40, .32)); }
+.F-lux .tx:is([style*="color:#FFA94D"], [style*="color:#FF8A3D"], [style*="color:#E8590C"], [style*="color:#FF9A5C"]) .tx-in .ch { background: linear-gradient(180deg, #FFE2BC 0%, #FFAA5A 50%, #FF7430 100%); -webkit-background-clip: text; background-clip: text; }
+/* 법 조항 · 칸 머리(파란 글) — 자간을 벌려 단정하게 */
+.F-lux .tx[style*="color:var(--accent)"] { letter-spacing: .035em; }
+/* 주황 선 · 주황 단추 */
+.F-lux .ts-shp[style*="background:#E8590C"] { background: linear-gradient(160deg, #FFB46A 0%, #FF7430 52%, #E2500C 100%) !important; box-shadow: inset 0 1px 0 rgba(255, 236, 210, .45), 0 0 14px rgba(255, 110, 36, .45); }
+.F-lux .ts-shp[style*="background:#FFA94D"] { background: linear-gradient(160deg, #FFD29A, #FF9A48) !important; box-shadow: 0 0 12px rgba(255, 150, 70, .4); }
+/* 파랑 · 청록 단추와 동그라미 */
+.F-lux .ts-shp[style*="background:#4A9BFF"] { background: linear-gradient(165deg, #8EC4FF 0%, #4A9BFF 46%, #2A72DE 100%) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .38), 0 8px 18px -6px rgba(42, 114, 222, .6); }
+.F-lux .ts-shp[style*="background:#5CD3FF"] { background: linear-gradient(165deg, #B5ECFF 0%, #5CD3FF 50%, #23A6E8 100%) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 0 14px rgba(70, 190, 255, .4); }
+/* 남색 표지 · 핵심 띠 → 유리 */
+.F-lux .ts-shp[style*="background:#163A68"] { background: linear-gradient(180deg, rgba(40, 80, 142, .78) 0%, rgba(18, 40, 80, .84) 100%) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 0 0 1px rgba(150, 198, 255, .2), 0 14px 30px -14px rgba(0, 0, 0, .7); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+/* 배경: 가장자리를 살짝 눌러 가운데로 시선 */
+.F-lux .ts-bg::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(130% 95% at 50% 38%, transparent 58%, rgba(1, 5, 14, .5) 100%); }
+@media (prefers-reduced-motion: reduce) { .F-lux .tx span { animation: none !important; } }
