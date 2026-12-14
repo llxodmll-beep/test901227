@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # 슬라이드 모션 · 효과 레퍼런스(TAESTEP) 생성기 — 2026-12-14
-# 쓰는 법: python3 tools/motion-ref/gen.py → taestep/decks/<ID>.json · decks/index.json
+# 쓰는 법: python3 tools/motion-dict/gen.py → taestep/decks/<ID>.json · decks/index.json
 # 효과는 모두 TAESTEP 엔진(taestep/ts/engine.js · engine.css)이 실제로 그리는 것만 쓴다. 장마다 그 효과가 직접 움직인다.
 # 주의: 웹 편집기에서 고친 뒤에는 이 생성기로 덮어쓰지 말 것.
 import json, os, datetime
