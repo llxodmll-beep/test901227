@@ -9515,7 +9515,7 @@
    "bare": true,
    "tr": "fade",
    "bg": {
-    "src": "media/mci-v-scenario.mp4",
+    "src": "media/mci-v-scenario-l.mp4",
     "shade": "5,12,24",
     "dim": 0.06,
     "motion": "zoom-in",

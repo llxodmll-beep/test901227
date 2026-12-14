@@ -59,6 +59,37 @@
   const stage = $('stage'), wrap = $('wrap');
   if (q.get('motion') === '0') stage.classList.add('no-motion');
   const els = S.map((s, i) => { const el = TS.slideEl(deck, s, i, N); stage.appendChild(el); return el; });
+  /* ---------- 영상 미리 받기(2026-12-14) ----------
+     장을 넘긴 순간부터 영상을 받으면 인터넷이 느릴 때 멈칫거린다. 그래서 지금 장을 보여 주는 동안 **남는 회선으로** 다음 장(· 그다음 장 · 앞 장)의 영상을
+     통째로 받아 두고(같은 사이트의 24MB 이하 파일), 받아 둔 것(blob)으로 튼다 — 넘기자마자 바로 돌고, 도는 중에 멈추지 않고, 되풀이할 때도 다시 받지 않는다.
+     · 지금 장의 영상이 먼저다: 지금 장 영상이 넉넉히 받아졌을 때만(readyState 4) 미리 받기를 시작하고, 한 번에 하나만 받는다.
+       장을 넘겼는데 그 장 영상이 아직 준비되지 않았으면 미리 받던 것을 멈추고 회선을 그 장에 내준다. (처음에 이렇게 하지 않았더니 느린 회선에서 오히려 더 멈췄다)
+     · 받지 못했거나 큰 영상은 전처럼 그대로 튼다. 데이터 절약 모드 · 2G 에서는 미리 받지 않는다.
+     · 받아 둔 양이 한도(PC 120MB · 휴대전화 48MB)를 넘으면 지금 장에서 먼 것부터 버린다(그 영상은 원래 주소로 되돌린다).
+     · 영상의 머리 정보는 전처럼 교안을 열 때 모두 받아 둔다(preload metadata). 이것을 미루면(none) 느린 회선에서 장을 넘길 때 시작이 10초 넘게 늦어졌다 — 미루지 않는다. */
+  const VW = (() => {
+    const con = navigator.connection || {}, off = !!con.saveData || /(^|-)2g$/.test(con.effectiveType || ''), small = matchMedia('(pointer: coarse)').matches || (navigator.deviceMemory || 8) <= 4;
+    const MAX = 24e6, KEEP = small ? 48e6 : 120e6, C = new Map(); let ctl = null, busy = '', timer = 0;
+    const key = u => { try { const x = new URL(u, location.href); if (x.origin !== location.origin || /\/bigvideo\//.test(x.pathname)) return ''; x.hash = ''; return x.href; } catch (e) { return ''; } };
+    const src0 = v => v.dataset.src0 || v.getAttribute('src') || '';
+    const vidsOf = i => els[i] ? [...els[i].querySelectorAll('.ts-bg video, video.ts-vid')] : [];
+    const urlsOf = i => { const out = vidsOf(i).map(src0); ((S[i] || {}).els || []).forEach(e => { if (e && e.type === 'embed' && e.url && TS.isVideo(e.url)) out.push(e.url); }); return out.map(key).filter(Boolean); };
+    const trim = () => { let sum = 0; C.forEach(c => { sum += c.size || 0; }); if (sum <= KEEP) return; const used = new Set(); for (let i = Math.max(0, cur - 2); i <= Math.min(els.length - 1, cur + 2); i++) urlsOf(i).forEach(k => used.add(k));
+      [...C.entries()].filter(([k, c]) => c.st === 'ok' && !used.has(k)).sort((a, b) => a[1].at - b[1].at).forEach(([k, c]) => { if (sum <= KEEP) return; stage.querySelectorAll('video').forEach(v => { if (v.dataset.src0 && key(v.dataset.src0) === k) { v.pause(); v.preload = 'metadata'; v.src = v.dataset.src0; delete v.dataset.src0; } }); try { URL.revokeObjectURL(c.blob); } catch (e) { } sum -= c.size; C.delete(k); }); };
+    /* 받아 둔 것이 있으면 그 장의 영상을 그것으로 바꾼다. 이미 잘 돌고 있는 영상은 건드리지 않는다(처음으로 튀지 않게) */
+    const apply = i => vidsOf(i).forEach(v => { const o = src0(v), c = C.get(key(o)); if (!c || c.st !== 'ok' || v.dataset.src0) return; c.at = Date.now(); const act = i === cur; if (act && !v.paused && v.readyState >= 3 && v.currentTime > .2) return; v.dataset.src0 = o; v.preload = 'auto'; v.src = c.blob; if (act) { const pl = v.play(); if (pl && pl.catch) pl.catch(() => { }); } });
+    /* 지금 장의 영상이 넉넉한가 — 받아 둔 것으로 돌고 있거나, 브라우저가 "끝까지 끊김 없이 틀 수 있다"고 본 상태 */
+    const comfy = () => vidsOf(cur).every(v => v.dataset.src0 || !src0(v) || v.readyState === 4) && ![...stage.querySelectorAll('.ts-slide.is-active .ts-embed video')].some(v => !v.paused && v.readyState < 4 && !/^blob:/.test(v.currentSrc));
+    const next = () => { for (const i of [cur + 1, cur + 2, cur - 1, cur]) { if (i < 0 || i >= els.length) continue; for (const k of urlsOf(i)) if (!C.has(k)) return k; } return ''; };
+    const pump = () => { clearTimeout(timer); if (off || ctl) return; const k = next(); if (!k) return; if (document.hidden || !comfy()) { timer = setTimeout(pump, 800); return; }
+      const c = { st: 'load', at: Date.now(), size: 0 }; C.set(k, c); ctl = new AbortController(); busy = k;
+      fetch(k, { signal: ctl.signal, cache: 'no-store' /* 브라우저 저장소를 거치지 않는다 — 같은 주소를 영상 요소가 함께 받을 때 서로 기다리느라 멈추는 일이 없게 */ }).then(r => { if (!r.ok || (+r.headers.get('content-length') || 0) > MAX) { c.st = 'no'; ctl.abort(); throw 0; } return r.blob(); }).then(b => { if (!b.size || b.size > MAX) { c.st = 'no'; throw 0; } c.blob = URL.createObjectURL(b); c.size = b.size; c.st = 'ok'; trim(); for (let i = Math.max(0, cur - 2); i <= Math.min(els.length - 1, cur + 2); i++) apply(i); })
+        .catch(() => { if (c.st === 'load') C.delete(k); /* 멈춘 것은 나중에 다시 받는다. 못 받는 것(no)은 다시 받지 않는다 */ }).then(() => { ctl = null; busy = ''; timer = setTimeout(pump, 150); }); };
+    /* 장을 넘겼을 때: 받아 둔 것으로 바꾸고, 이 장 영상이 아직이면 미리 받던 것을 멈춘다 */
+    const enter = n => { apply(n); if (ctl && vidsOf(n).some(v => !v.dataset.src0 && src0(v))) ctl.abort(); clearTimeout(timer); timer = setTimeout(pump, 900); };
+    const blobOf = u => { const c = C.get(key(u)); return c && c.st === 'ok' ? c.blob : ''; };
+    return { enter, blobOf, stat: () => [...C.values()].map(c => c.st + ':' + c.size) };
+  })();
   const fitAll = () => els.forEach(TS.fit);
   fitAll(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
   const scale = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(${(innerWidth - 1920 * k) / 2}px, ${(innerHeight - 1080 * k) / 2}px) scale(${k})`; };
@@ -80,6 +111,7 @@
     const c = TS.live(el); c.reset(!!fromBack); cur = n; step = c.step;
     const mo = tr === 'morph' && old ? TS.morph(old, el) : null; // 같은 요소의 자리를 재 둔다 (장을 바꾸기 전에)
     el.classList.toggle('morphing', !!mo); void el.offsetWidth; el.classList.add('is-active'); if (mo) mo.run();
+    VW.enter(n);
     el.querySelectorAll('.ts-bg video, video.ts-vid').forEach(v => { try { v.currentTime = 0; const pl = v.play(); if (pl && pl.catch) pl.catch(() => { }); } catch (e) { } });
     embeds(old, false); embeds(el, true);
     armAuto(n, el);
@@ -91,7 +123,7 @@
   }
   /* 영상 · 웹: 장이 열리면 자동 재생으로 정한 것을 틀고, 나머지는 누르면 튼다. 장을 떠나면 멈추고 걷어 낸다 */
   const elOf = (slideIdx, id) => ((S[slideIdx] || {}).els || []).find(x => x.id === id);
-  function mount(box, autoplay) { const host = box.closest('.ts-el'); if (!host || box.querySelector('video, iframe')) return; const e = elOf(+host.closest('.ts-slide').dataset.index, host.dataset.el); if (!e) return; const pl = TS.embedPlayer(e, autoplay); if (!pl) return; if (pl.tagName === 'VIDEO' && !ALONE && typeof TSAccess !== 'undefined' && TSAccess.isGuest) { pl.setAttribute('controlslist', 'nodownload noremoteplayback'); pl.disablePictureInPicture = true; } /* 게스트: 영상 내려받기 단추를 감춘다 */ box.appendChild(pl); const ph = box.querySelector('.ts-embed-ph'); if (ph) ph.hidden = true; }
+  function mount(box, autoplay) { const host = box.closest('.ts-el'); if (!host || box.querySelector('video, iframe')) return; const e = elOf(+host.closest('.ts-slide').dataset.index, host.dataset.el); if (!e) return; const pl = TS.embedPlayer(e, autoplay); if (!pl) return; if (pl.tagName === 'VIDEO' && !ALONE && typeof TSAccess !== 'undefined' && TSAccess.isGuest) { pl.setAttribute('controlslist', 'nodownload noremoteplayback'); pl.disablePictureInPicture = true; } /* 게스트: 영상 내려받기 단추를 감춘다 */ if (pl.tagName === 'VIDEO') { const u = pl.getAttribute('src') || '', b = VW.blobOf(u); if (b) { const h = u.indexOf('#'); pl.src = b + (h >= 0 ? u.slice(h) : ''); } } box.appendChild(pl); const ph = box.querySelector('.ts-embed-ph'); if (ph) ph.hidden = true; }
   function embeds(el, on) { if (!el) return; el.querySelectorAll('.ts-embed').forEach(box => { if (on) { const host = box.closest('.ts-el'); const e = elOf(+el.dataset.index, host.dataset.el); if (e && e.autoplay && !stage.classList.contains('no-motion')) mount(box, true); } else { box.querySelectorAll('video, iframe').forEach(x => { try { if (x.pause) x.pause(); } catch (err) { } x.remove(); }); const ph = box.querySelector('.ts-embed-ph'); if (ph) ph.hidden = false; } }); }
   /* 링크: slide:<장 id> · next · prev · first · last · url:<주소> */
   function follow(l) { if (l.startsWith('slide:')) { const i = S.findIndex(s => s.id === l.slice(6)); if (i >= 0) show(i); return; } if (l === 'next') return next(); if (l === 'prev') return prev(); if (l === 'first') return show(0); if (l === 'last') return show(N - 1); const u = l.replace(/^url:/, ''); if (/^https?:\/\//i.test(u)) window.open(u, '_blank', 'noopener'); }
