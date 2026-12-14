@@ -900,3 +900,70 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .ts-slide.T-warm.L-table th, .ts-slide.T-warm .ts-tbl.head tr:first-child td { background: var(--char); color: #FAF6F0; border-bottom: 0; }
 .ts-slide.T-warm.L-table tbody tr:nth-child(even) td { background: var(--bg2); }
 .ts-slide.T-warm.L-split .ts-pic { border-radius: 12px; box-shadow: none; }
+/* ===== 2026-12-14 · 테마 blue — 「블루 리포트」(사용자 핀터레스트 보드 3장을 보고 새로 짬: 그림 · 글은 가져오지 않음)
+   ① 연한 하늘색 바탕 · 둥근 흰 판 · 오른쪽 세로 파란 띠  ② 파랑 · 청록 차트와 큰 숫자 칸  ③ 진한 파랑 제목 띠 · 단계 도식
+   밝은 규칙은 T-paper 를 함께 붙여 물려받는다(engine.js slideEl). 꾸밈은 장 유형 장에만 — 자유 장(free) · 옮겨 온 장(is-bare)에는 얹지 않는다. ===== */
+.ts-slide.T-blue {
+  --bg: #EEF4FD; --bg2: #FFFFFF; --fg: #1E3354; --title: #0F2A5C; --muted: #56688A;
+  --line: rgba(37, 99, 235, .16); --card: #FFFFFF; --card-line: rgba(37, 99, 235, .12);
+  --accent: #2563EB; --accent-ink: #FFFFFF; --shade: 238, 244, 253; --glow: rgba(37, 99, 235, .14);
+  --deep: #1544B8; --teal: #14A7BC; --sky: #D6E5FB;
+}
+.ts-slide.T-blue .ts-bg-fx::after { display: none; }
+.ts-slide.T-blue:not(.has-img) .ts-bg { background: linear-gradient(160deg, #F7FAFF 0%, #EAF2FD 55%, #DCE9FB 100%); }
+.ts-slide.T-blue .ts-card, .ts-slide.T-blue.T-paper .ts-card { border-radius: 26px; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 2px 4px rgba(21, 68, 184, .05), 0 18px 44px -12px rgba(21, 68, 184, .18); }
+.ts-slide.T-blue .ts-prog { height: 7px; background: linear-gradient(90deg, var(--deep), var(--accent) 60%, var(--teal)); }
+.ts-slide.T-blue .ts-kicker { letter-spacing: .1em; }
+.ts-slide.T-blue .ts-kicker i { width: 14px; height: 14px; border-radius: 50%; box-shadow: 22px 0 0 rgba(37, 99, 235, .55), 44px 0 0 rgba(37, 99, 235, .25); margin-right: 44px; }
+/* 내용 장: 위쪽 진한 파란 가는 띠 + 오른쪽 세로 띠 */
+.ts-slide.T-blue:not(.L-free, .L-cover, .L-section, .L-closing, .is-bare, .has-img) .ts-bg::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 12px; background: linear-gradient(90deg, var(--deep), var(--accent) 70%, var(--teal)); }
+.ts-slide.T-blue:not(.L-free, .L-cover, .L-section, .L-closing, .is-bare, .has-img) .ts-bg::after { content: ''; position: absolute; right: 0; top: 12px; bottom: 0; width: 22px; background: linear-gradient(180deg, var(--accent), var(--deep)); }
+/* 표지 · 장 구분 · 마무리(그림 없을 때): 하늘색 바탕 위 둥근 흰 판 + 판 오른쪽 세로 파란 띠 (①) */
+.ts-slide.T-blue:is(.L-cover, .L-section, .L-closing):not(.has-img) .ts-bg::before { content: ''; position: absolute; inset: 48px 56px 84px 56px; background: #FFFFFF; border-radius: 30px; box-shadow: 0 30px 70px -24px rgba(21, 68, 184, .28); }
+.ts-slide.T-blue:is(.L-cover, .L-section, .L-closing):not(.has-img) .ts-bg::after { content: ''; position: absolute; top: 48px; bottom: 84px; right: 56px; width: 120px; border-radius: 0 30px 30px 0; background: linear-gradient(180deg, var(--accent), var(--deep)); }
+.ts-slide.T-blue.L-cover:not(.has-img) .ts-body, .ts-slide.T-blue.L-section:not(.has-img) .ts-body { padding-right: 260px; }
+.ts-slide.T-blue.L-closing:not(.has-img) .ts-body { padding-right: 236px; padding-left: 116px; }
+.ts-slide.T-blue.L-cover:not(.has-img) .ts-org { top: 104px; }
+.ts-slide.T-blue.L-cover .ts-title { color: var(--title); }
+.ts-slide.T-blue.L-cover .ts-meta { border-top: 2px solid var(--sky); }
+.ts-slide.T-blue.L-section .ts-num { color: var(--sky); -webkit-text-stroke: 0; opacity: 1; }
+.ts-slide.T-blue.L-section .ts-stairs { color: #A9C5F5; right: 240px; }
+.ts-slide.T-blue.L-closing .ts-chip { border-radius: 999px; padding: 22px 38px; }
+/* 한 문장 · 인용: 왼쪽 둥근 파란 막대 */
+.ts-slide.T-blue:is(.L-statement, .L-quote) .ts-body::before { content: ''; position: absolute; left: 72px; top: 50%; height: 46%; transform: translateY(-50%); width: 14px; border-radius: 7px; background: linear-gradient(180deg, var(--accent), var(--teal)); }
+.ts-slide.T-blue.L-quote .ts-q { color: var(--sky); }
+/* 항목: 번호를 파란 동그라미로 */
+.ts-slide.T-blue.L-bullets .ts-item { align-items: center; }
+.ts-slide.T-blue.L-bullets .ts-item .n { width: 64px; height: 64px; margin-right: 20px; border-radius: 50%; background: var(--accent); color: #FFFFFF; font-size: 26px; display: flex; align-items: center; justify-content: center; }
+.ts-slide.T-blue.L-bullets .ts-item:nth-child(even) .n { background: var(--deep); }
+/* 숫자 칸 (②): 위쪽 파랑→청록 띠, 숫자는 진한 파랑 */
+.ts-slide.T-blue.L-stat .ts-stat::before { height: 10px; background: linear-gradient(90deg, var(--accent), var(--teal)); }
+.ts-slide.T-blue.L-stat .ts-stat .v { color: var(--deep); }
+.ts-slide.T-blue.L-stat .ts-stat:nth-child(even)::before { background: linear-gradient(90deg, var(--teal), var(--accent)); }
+/* 카드: 번호 꼬리표는 둥근 알약, 짝수 카드는 청록 */
+.ts-slide.T-blue.L-cards .ts-cardi .k { border-radius: 999px; padding: 6px 20px; }
+.ts-slide.T-blue.L-cards .ts-cardi { border-top: 8px solid var(--accent); }
+.ts-slide.T-blue.L-cards .ts-cardi:nth-child(even) { border-top-color: var(--teal); }
+.ts-slide.T-blue.L-cards .ts-cardi:nth-child(even) .k { background: var(--teal); }
+/* 단계 (③): 마지막 칸은 진한 파랑 면 */
+.ts-slide.T-blue.L-steps .ts-step { border-left: 8px solid var(--sky); }
+.ts-slide.T-blue.L-steps .ts-step.last { background: linear-gradient(160deg, var(--accent), var(--deep)); border-color: transparent; box-shadow: 0 24px 50px -16px rgba(21, 68, 184, .5); }
+.ts-slide.T-blue.L-steps .ts-step.last :is(.n, .t, .d) { color: #FFFFFF; }
+/* 비교: 오른쪽(바뀐 뒤)은 파란 테두리 */
+.ts-slide.T-blue.L-compare .ts-side { background: #F6F9FE; }
+.ts-slide.T-blue.L-compare .ts-side.b { background: #FFFFFF; border: 3px solid var(--accent); box-shadow: 0 24px 50px -18px rgba(37, 99, 235, .35); }
+/* 진행 순서: 꽉 찬 파란 동그라미 */
+.ts-slide.T-blue.L-agenda .ts-row .dot::before { width: 22px; height: 22px; border-radius: 50%; border: 5px solid #FFFFFF; background: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+/* 표 (③): 머리줄은 진한 파란 면 · 흰 글자, 줄은 번갈아 */
+.ts-slide.T-blue.L-table table { border-radius: 18px; background: #FFFFFF; box-shadow: 0 18px 44px -18px rgba(21, 68, 184, .22); }
+.ts-slide.T-blue.L-table th, .ts-slide.T-blue .ts-tbl.head tr:first-child td { background: var(--deep); color: #FFFFFF; border-bottom: 0; }
+.ts-slide.T-blue.L-table tbody tr:nth-child(even) td { background: #F3F7FE; }
+.ts-slide.T-blue.L-split .ts-pic { border-radius: 30px; box-shadow: 0 30px 70px -22px rgba(21, 68, 184, .35); border: 6px solid #FFFFFF; }
+.ts-slide.T-blue.L-split .ts-points li::before { width: 14px; height: 14px; border-radius: 50%; border: 0; background: var(--accent); }
+/* 차트 (②): 강조색 그대로인 차트는 파랑 · 청록 · 진한 파랑을 번갈아 */
+.ts-slide.T-blue .ts-chart.ca rect.cg-y:nth-of-type(3n+2), .ts-slide.T-blue .ts-chart.ca rect.cg-x:nth-of-type(3n+2) { fill: var(--teal); }
+.ts-slide.T-blue .ts-chart.ca rect.cg-y:nth-of-type(3n), .ts-slide.T-blue .ts-chart.ca rect.cg-x:nth-of-type(3n) { fill: var(--deep); }
+.ts-slide.T-blue .ts-chart.ca :is(path.cg-s, rect:not([class])) { opacity: 1; }
+.ts-slide.T-blue .ts-chart.ca path.cg-s:nth-of-type(4n+2), .ts-slide.T-blue .ts-chart.ca rect:not([class]):nth-of-type(4n+2) { fill: var(--teal); }
+.ts-slide.T-blue .ts-chart.ca path.cg-s:nth-of-type(4n+3), .ts-slide.T-blue .ts-chart.ca rect:not([class]):nth-of-type(4n+3) { fill: var(--deep); }
+.ts-slide.T-blue .ts-chart.ca path.cg-s:nth-of-type(4n), .ts-slide.T-blue .ts-chart.ca rect:not([class]):nth-of-type(4n) { fill: #8DB6F5; }

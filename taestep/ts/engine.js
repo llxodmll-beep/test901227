@@ -38,8 +38,9 @@ const TS = (() => {
   const EXITS = { fade: '서서히 사라지기', fall: '아래로 떨어지기', zoom: '작아지며 사라지기', none: '바로 사라지기' };
   const TRANSITIONS = { fade: '부드럽게 겹치기', slide: '옆으로 밀어내기', up: '위로 밀어 올리기', cover: '옆에서 덮기', wipe: '닦아내기', zoom: '다가오며 나타나기', blur: '흐려졌다 선명하게', morph: '모핑 (같은 요소가 이동 · 변형)', none: '효과 없음' };
   const TONES = { left: '왼쪽을 어둡게', right: '오른쪽을 어둡게', bottom: '아래를 어둡게', full: '전체를 고르게', none: '덮지 않음' };
-  const THEMES = { paper: '페이퍼 (흰색 · 남색) — 기본', midnight: '미드나잇 (남색 · 청록)', ember: '엠버 (검정 · 주황)', band: '밴드 (흰 바탕 · 평평한 파란 띠)', warm: '웜 (따뜻한 회색 · 숯색)' };
-  const isLight = deck => { const t = themeOf(deck); return t === 'paper' || t === 'band' || t === 'warm'; }; /* 밝은 테마: paper · band · warm(밝은 규칙을 함께 씀) */
+  const THEMES = { paper: '페이퍼 (흰색 · 남색) — 기본', midnight: '미드나잇 (남색 · 청록)', ember: '엠버 (검정 · 주황)', band: '밴드 (흰 바탕 · 평평한 파란 띠)', warm: '웜 (따뜻한 회색 · 숯색)', blue: '블루 리포트 (하늘색 바탕 · 둥근 흰 카드)' };
+  const LIGHT = ['paper', 'band', 'warm', 'blue'];
+  const isLight = deck => LIGHT.includes(themeOf(deck)); /* 밝은 테마: paper · band · warm · blue(밝은 규칙 T-paper 를 함께 씀) */
   const themeOf = deck => THEMES[deck && deck.theme] ? deck.theme : 'paper'; // 테마를 정하지 않은 교안은 밝은 테마
   /* 테마 색(engine.css 와 같은 값) — PPTX 내보내기처럼 CSS 를 못 쓰는 곳에서 쓴다 */
   const PALETTE = {
@@ -47,6 +48,7 @@ const TS = (() => {
     ember: { title: '#FFFFFF', fg: '#F2ECE6', muted: '#A99C92', accent: '#FF7A29', ink: '#1A0B02', bg: '#0A0A0D', bg2: '#18110E', shade: [10, 10, 13] },
     paper: { title: '#0B1B33', fg: '#1B2A41', muted: '#5C6C84', accent: '#0E5FD8', ink: '#FFFFFF', bg: '#F4F6FA', bg2: '#FFFFFF', shade: [244, 246, 250] },
     warm: { title: '#1F1B17', fg: '#3A342E', muted: '#776D63', accent: '#2F2A25', ink: '#FFFFFF', bg: '#FAF8F5', bg2: '#F1ECE5', shade: [250, 248, 245] },
+    blue: { title: '#0F2A5C', fg: '#1E3354', muted: '#56688A', accent: '#2563EB', ink: '#FFFFFF', bg: '#EEF4FD', bg2: '#FFFFFF', shade: [238, 244, 253] },
     band: { title: '#0B1F3A', fg: '#1F2D3D', muted: '#5B6B7E', accent: '#1F5FBF', ink: '#FFFFFF', bg: '#FFFFFF', bg2: '#F2F5F9', shade: [255, 255, 255] },
   };
   const palette = deck => Object.assign({}, PALETTE[themeOf(deck)], deck.accent ? { accent: deck.accent } : {});
@@ -250,7 +252,7 @@ const TS = (() => {
     const W = Math.max(60, e.w), H = Math.max(60, e.h), fs = +e.fs || 24, kind = CHARTS[e.kind] ? e.kind : 'bar';
     const data = (e.data || []).map(r => [String(r[0] == null ? '' : r[0]), +String(r[1]).replace(/,/g, '') || 0]).slice(0, 12);
     const max = Math.max(1, ...data.map(d => d[1])); const u = E(e.unit || ''); const fmt = v => (Math.round(v * 100) / 100).toLocaleString('en-US') + u;
-    const c = col(e.color || 'accent'); let g = '';
+    const c = col(e.color || 'accent'); let g = ''; const ca = !e.color || e.color === 'accent'; /* 강조색 그대로인 차트: 테마가 여러 색을 줄 수 있게(.ca) */
     if (kind === 'bar' || kind === 'line') {
       const top = fs * 1.9, bot = fs * 1.9, ph = H - top - bot, sw = W / Math.max(1, data.length), bw = Math.min(sw * .58, 150);
       g += `<line x1="0" y1="${H - bot}" x2="${W}" y2="${H - bot}" stroke="var(--line)" stroke-width="2"/>`;
@@ -280,7 +282,7 @@ const TS = (() => {
       });
       if (ir && data.length === 1) g += `<circle cx="${cx}" cy="${cy}" r="${ir}" fill="var(--bg)"/>`;
     }
-    return `<svg class="ts-chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" height="100%">${g}</svg>`;
+    return `<svg class="ts-chart${ca ? ' ca' : ''}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" height="100%">${g}</svg>`;
   }
   const METALS = { gold: '금색 금속', silver: '은색 금속' }; /* 글상자 metal: 금속 질감 글자(발표 화면에서 빛이 천천히 흐름) */
   /* ---------- 살아 있는 장치(widget · 2026-12-14): 발표 중에 바늘이 돌고, 누르면 값이 바뀌고, 시계가 흐른다 ----------
