@@ -33,7 +33,7 @@ const TSPptx = (() => {
     if (im && g.shade) { const [px, py] = g.pos.split(' ').map(parseFloat); if (g.fit === 'contain') { const k0 = Math.min(1920 / im.width, 1080 / im.height); x.drawImage(im, (1920 - im.width * k0) / 2, (1080 - im.height * k0) / 2, im.width * k0, im.height * k0); } else cover(x, im, 1920, 1080, g.zoom, px, py); x.fillStyle = `rgba(${g.shade},${Math.max(0, Math.min(1, g.dim))})`; x.fillRect(0, 0, 1920, 1080); }
     else if (im) {
       const [px, py] = g.pos.split(' ').map(parseFloat); if (g.fit === 'contain') { const k0 = Math.min(1920 / im.width, 1080 / im.height); x.drawImage(im, (1920 - im.width * k0) / 2, (1080 - im.height * k0) / 2, im.width * k0, im.height * k0); } else cover(x, im, 1920, 1080, g.zoom, px, py);
-      const sh = a => `rgba(${pal.shade.join(',')},${Math.max(0, Math.min(1, a))})`; const d = g.dim; const paper = TS.themeOf(deck) === 'paper'; // engine.css 의 덮는 규칙과 같게
+      const sh = a => `rgba(${pal.shade.join(',')},${Math.max(0, Math.min(1, a))})`; const d = g.dim; const paper = TS.isLight(deck); // engine.css 의 덮는 규칙과 같게
       if (g.tone === 'full') { x.fillStyle = sh(paper ? Math.max(d, .9) : d); x.fillRect(0, 0, 1920, 1080); }
       else if (g.tone !== 'none') {
         const v = g.tone === 'bottom'; const k = x.createLinearGradient(g.tone === 'left' ? 0 : g.tone === 'right' ? 1920 : 0, v ? 1080 : 0, g.tone === 'left' ? 1920 : g.tone === 'right' ? 0 : 0, 0);
