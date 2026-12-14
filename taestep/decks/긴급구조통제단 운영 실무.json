@@ -332,12 +332,6 @@
       "t": "sweep",
       "c": "white",
       "a": 0.5
-     },
-     {
-      "t": "sweep",
-      "c": "white",
-      "a": 0.35,
-      "d": 9
      }
     ],
     "poster": "media/tongje-cover-c.jpg"
@@ -1466,24 +1460,6 @@
       "a": 0.8,
       "s": 0.8,
       "d": 2
-     },
-     {
-      "t": "ring",
-      "x": 93,
-      "y": 6,
-      "r": 70,
-      "c": "navy",
-      "a": 0.5,
-      "s": 1
-     },
-     {
-      "t": "embers",
-      "x": 90,
-      "y": 100,
-      "r": 22,
-      "c": "orange",
-      "n": 6,
-      "s": 0.4
      }
     ]
    }
@@ -1506,8 +1482,9 @@
      "align": "left",
      "lh": 1,
      "font": "mono",
-     "anim": "fade",
-     "alpha": 0.9
+     "anim": "blur",
+     "alpha": 0.9,
+     "dur": 1.1
     },
     {
      "id": "e0085",
@@ -1691,7 +1668,7 @@
      "color": "#FFFFFF",
      "radius": 16,
      "step": 1,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -1708,7 +1685,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 1,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -1725,7 +1702,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 1,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -1742,7 +1719,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 1,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -1759,7 +1736,7 @@
      "color": "#FFFFFF",
      "radius": 16,
      "step": 2,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -1776,7 +1753,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 2,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -1793,7 +1770,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 2,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -1810,7 +1787,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 2,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -1827,7 +1804,7 @@
      "color": "#FFFFFF",
      "radius": 16,
      "step": 3,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -1844,7 +1821,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 3,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -1861,7 +1838,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 3,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -1878,7 +1855,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 3,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -1895,7 +1872,7 @@
      "color": "#FFFFFF",
      "radius": 16,
      "step": 4,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -1912,7 +1889,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 4,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -1929,7 +1906,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 4,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -1946,7 +1923,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 4,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -1965,7 +1942,7 @@
      "stroke": "#D9480F",
      "sw": 3,
      "step": 5,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -1982,7 +1959,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 5,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -1999,7 +1976,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 5,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -2016,7 +1993,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 5,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -2067,24 +2044,6 @@
       "a": 0.8,
       "s": 0.8,
       "d": 2
-     },
-     {
-      "t": "ring",
-      "x": 93,
-      "y": 6,
-      "r": 70,
-      "c": "navy",
-      "a": 0.5,
-      "s": 1
-     },
-     {
-      "t": "embers",
-      "x": 90,
-      "y": 100,
-      "r": 22,
-      "c": "orange",
-      "n": 6,
-      "s": 0.4
      }
     ],
     "poster": "media/tongje-lt-1.jpg"
@@ -2627,24 +2586,6 @@
       "a": 0.8,
       "s": 0.8,
       "d": 2
-     },
-     {
-      "t": "ring",
-      "x": 93,
-      "y": 6,
-      "r": 70,
-      "c": "navy",
-      "a": 0.5,
-      "s": 1
-     },
-     {
-      "t": "embers",
-      "x": 90,
-      "y": 100,
-      "r": 22,
-      "c": "orange",
-      "n": 6,
-      "s": 0.4
      }
     ],
     "poster": "media/tongje-lt-1.jpg"
@@ -3152,24 +3093,6 @@
       "a": 0.8,
       "s": 0.8,
       "d": 2
-     },
-     {
-      "t": "ring",
-      "x": 93,
-      "y": 6,
-      "r": 70,
-      "c": "navy",
-      "a": 0.5,
-      "s": 1
-     },
-     {
-      "t": "embers",
-      "x": 90,
-      "y": 100,
-      "r": 22,
-      "c": "orange",
-      "n": 6,
-      "s": 0.4
      }
     ],
     "poster": "media/tongje-lt-1.jpg"
@@ -3489,24 +3412,6 @@
       "a": 0.8,
       "s": 0.8,
       "d": 2
-     },
-     {
-      "t": "ring",
-      "x": 93,
-      "y": 6,
-      "r": 70,
-      "c": "navy",
-      "a": 0.5,
-      "s": 1
-     },
-     {
-      "t": "embers",
-      "x": 90,
-      "y": 100,
-      "r": 22,
-      "c": "orange",
-      "n": 6,
-      "s": 0.4
      }
     ],
     "poster": "media/tongje-lt-1.jpg"
@@ -3542,24 +3447,6 @@
       "a": 0.8,
       "s": 0.8,
       "d": 2
-     },
-     {
-      "t": "ring",
-      "x": 93,
-      "y": 6,
-      "r": 70,
-      "c": "navy",
-      "a": 0.5,
-      "s": 1
-     },
-     {
-      "t": "embers",
-      "x": 90,
-      "y": 100,
-      "r": 22,
-      "c": "orange",
-      "n": 6,
-      "s": 0.4
      }
     ],
     "poster": "media/tongje-lt-1.jpg"
@@ -3656,12 +3543,12 @@
      "radius": 16,
      "weight": 700,
      "step": 1,
-     "anim": "drop"
+     "anim": "rise"
     },
     {
      "id": "e0787",
      "step": 1,
-     "anim": "drop",
+     "anim": "rise",
      "type": "image",
      "x": 750,
      "y": 273,
@@ -4648,24 +4535,6 @@
       "a": 0.8,
       "s": 0.8,
       "d": 2
-     },
-     {
-      "t": "ring",
-      "x": 93,
-      "y": 6,
-      "r": 70,
-      "c": "navy",
-      "a": 0.5,
-      "s": 1
-     },
-     {
-      "t": "embers",
-      "x": 90,
-      "y": 100,
-      "r": 22,
-      "c": "orange",
-      "n": 6,
-      "s": 0.4
      }
     ],
     "poster": "media/tongje-lt-1.jpg"
@@ -5746,24 +5615,6 @@
       "a": 0.8,
       "s": 0.8,
       "d": 2
-     },
-     {
-      "t": "ring",
-      "x": 93,
-      "y": 6,
-      "r": 70,
-      "c": "navy",
-      "a": 0.5,
-      "s": 1
-     },
-     {
-      "t": "embers",
-      "x": 90,
-      "y": 100,
-      "r": 22,
-      "c": "orange",
-      "n": 6,
-      "s": 0.4
      }
     ],
     "poster": "media/tongje-lt-1.jpg"
@@ -6951,8 +6802,9 @@
      "align": "left",
      "lh": 1,
      "font": "mono",
-     "anim": "fade",
-     "alpha": 0.9
+     "anim": "blur",
+     "alpha": 0.9,
+     "dur": 1.1
     },
     {
      "id": "e0201",
@@ -7137,7 +6989,7 @@
      "radius": 16,
      "weight": 700,
      "step": 1,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -7154,7 +7006,7 @@
      "align": "center",
      "lh": 1.4,
      "step": 1,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -7313,7 +7165,7 @@
      "color": "#FFFFFF",
      "radius": 16,
      "step": 2,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0.15
     },
     {
@@ -7330,7 +7182,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 2,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0.15
     },
     {
@@ -7350,7 +7202,7 @@
      "stroke": "#DCE4F0",
      "sw": 2,
      "step": 2,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0.15
     },
     {
@@ -7404,7 +7256,7 @@
      "color": "#FFFFFF",
      "radius": 16,
      "step": 2,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0.25
     },
     {
@@ -7421,7 +7273,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 2,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0.25
     },
     {
@@ -7439,7 +7291,7 @@
      "radius": 20,
      "weight": 700,
      "step": 2,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0.25
     },
     {
@@ -7553,7 +7405,7 @@
      "color": "#FFFFFF",
      "radius": 16,
      "step": 2,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0.35
     },
     {
@@ -7570,7 +7422,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 2,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0.35
     },
     {
@@ -7590,7 +7442,7 @@
      "stroke": "#DCE4F0",
      "sw": 2,
      "step": 2,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0.35
     },
     {
@@ -7698,24 +7550,6 @@
       "a": 0.8,
       "s": 0.8,
       "d": 2
-     },
-     {
-      "t": "ring",
-      "x": 93,
-      "y": 6,
-      "r": 70,
-      "c": "navy",
-      "a": 0.5,
-      "s": 1
-     },
-     {
-      "t": "embers",
-      "x": 90,
-      "y": 100,
-      "r": 22,
-      "c": "orange",
-      "n": 6,
-      "s": 0.4
      }
     ],
     "poster": "media/tongje-lt-2.jpg"
@@ -8084,24 +7918,6 @@
       "a": 0.8,
       "s": 0.8,
       "d": 2
-     },
-     {
-      "t": "ring",
-      "x": 93,
-      "y": 6,
-      "r": 70,
-      "c": "navy",
-      "a": 0.5,
-      "s": 1
-     },
-     {
-      "t": "embers",
-      "x": 90,
-      "y": 100,
-      "r": 22,
-      "c": "orange",
-      "n": 6,
-      "s": 0.4
      }
     ],
     "poster": "media/tongje-lt-2.jpg"
@@ -8530,24 +8346,6 @@
       "a": 0.8,
       "s": 0.8,
       "d": 2
-     },
-     {
-      "t": "ring",
-      "x": 93,
-      "y": 6,
-      "r": 70,
-      "c": "navy",
-      "a": 0.5,
-      "s": 1
-     },
-     {
-      "t": "embers",
-      "x": 90,
-      "y": 100,
-      "r": 22,
-      "c": "orange",
-      "n": 6,
-      "s": 0.4
      }
     ],
     "poster": "media/tongje-lt-2.jpg"
@@ -9175,24 +8973,6 @@
       "a": 0.8,
       "s": 0.8,
       "d": 2
-     },
-     {
-      "t": "ring",
-      "x": 93,
-      "y": 6,
-      "r": 70,
-      "c": "navy",
-      "a": 0.5,
-      "s": 1
-     },
-     {
-      "t": "embers",
-      "x": 90,
-      "y": 100,
-      "r": 22,
-      "c": "orange",
-      "n": 6,
-      "s": 0.4
      }
     ],
     "poster": "media/tongje-lt-2.jpg"
@@ -9735,24 +9515,6 @@
       "a": 0.8,
       "s": 0.8,
       "d": 2
-     },
-     {
-      "t": "ring",
-      "x": 93,
-      "y": 6,
-      "r": 70,
-      "c": "navy",
-      "a": 0.5,
-      "s": 1
-     },
-     {
-      "t": "embers",
-      "x": 90,
-      "y": 100,
-      "r": 22,
-      "c": "orange",
-      "n": 6,
-      "s": 0.4
      }
     ],
     "poster": "media/tongje-lt-2.jpg"
@@ -9969,9 +9731,9 @@
      "weight": 700,
      "align": "left",
      "lh": 1.18,
-     "anim": "rise",
+     "anim": "blur",
      "delay": 0.3,
-     "dur": 1
+     "dur": 1.1
     },
     {
      "id": "e0356",
@@ -10028,12 +9790,6 @@
       "t": "sweep",
       "c": "white",
       "a": 0.45
-     },
-     {
-      "t": "sweep",
-      "c": "white",
-      "a": 0.4,
-      "d": 10
      }
     ],
     "poster": "media/tongje-break-b.jpg"
@@ -10058,8 +9814,9 @@
      "align": "left",
      "lh": 1,
      "font": "mono",
-     "anim": "fade",
-     "alpha": 0.9
+     "anim": "blur",
+     "alpha": 0.9,
+     "dur": 1.1
     },
     {
      "id": "e0358",
@@ -10839,8 +10596,7 @@
      }
     ]
    },
-   "bare": true,
-   "tr": "blur"
+   "bare": true
   },
   {
    "id": "declare",
@@ -11143,24 +10899,6 @@
       "a": 0.8,
       "s": 0.8,
       "d": 2
-     },
-     {
-      "t": "ring",
-      "x": 93,
-      "y": 6,
-      "r": 70,
-      "c": "navy",
-      "a": 0.5,
-      "s": 1
-     },
-     {
-      "t": "embers",
-      "x": 90,
-      "y": 100,
-      "r": 22,
-      "c": "orange",
-      "n": 6,
-      "s": 0.4
      }
     ],
     "poster": "media/tongje-lt-3-b.jpg"
@@ -11247,7 +10985,7 @@
      "radius": 14,
      "weight": 600,
      "step": 1,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -11261,7 +10999,7 @@
      "sw": 4,
      "arrow": "end",
      "step": 1,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -11279,7 +11017,7 @@
      "radius": 16,
      "weight": 700,
      "step": 1,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -11296,7 +11034,7 @@
      "align": "center",
      "lh": 1.4,
      "step": 1,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -11316,7 +11054,7 @@
      "radius": 14,
      "weight": 600,
      "step": 2,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -11330,7 +11068,7 @@
      "sw": 4,
      "arrow": "end",
      "step": 2,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -11348,7 +11086,7 @@
      "radius": 16,
      "weight": 700,
      "step": 2,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -11365,7 +11103,7 @@
      "align": "center",
      "lh": 1.4,
      "step": 2,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -11385,7 +11123,7 @@
      "radius": 14,
      "weight": 600,
      "step": 3,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -11399,7 +11137,7 @@
      "sw": 4,
      "arrow": "end",
      "step": 3,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -11417,7 +11155,7 @@
      "radius": 16,
      "weight": 700,
      "step": 3,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -11434,7 +11172,7 @@
      "align": "center",
      "lh": 1.4,
      "step": 3,
-     "anim": "drop",
+     "anim": "rise",
      "delay": 0
     },
     {
@@ -11674,24 +11412,6 @@
       "a": 0.8,
       "s": 0.8,
       "d": 2
-     },
-     {
-      "t": "ring",
-      "x": 93,
-      "y": 6,
-      "r": 70,
-      "c": "navy",
-      "a": 0.5,
-      "s": 1
-     },
-     {
-      "t": "embers",
-      "x": 90,
-      "y": 100,
-      "r": 22,
-      "c": "orange",
-      "n": 6,
-      "s": 0.4
      }
     ],
     "poster": "media/tongje-lt-3-b.jpg"
@@ -12205,24 +11925,6 @@
       "a": 0.8,
       "s": 0.8,
       "d": 2
-     },
-     {
-      "t": "ring",
-      "x": 93,
-      "y": 6,
-      "r": 70,
-      "c": "navy",
-      "a": 0.5,
-      "s": 1
-     },
-     {
-      "t": "embers",
-      "x": 90,
-      "y": 100,
-      "r": 22,
-      "c": "orange",
-      "n": 6,
-      "s": 0.4
      }
     ],
     "poster": "media/tongje-lt-3-b.jpg"
@@ -12860,8 +12562,9 @@
      "align": "left",
      "lh": 1,
      "font": "mono",
-     "anim": "fade",
-     "alpha": 0.9
+     "anim": "blur",
+     "alpha": 0.9,
+     "dur": 1.1
     },
     {
      "id": "e0490",
@@ -13456,24 +13159,6 @@
       "a": 0.8,
       "s": 0.8,
       "d": 2
-     },
-     {
-      "t": "ring",
-      "x": 93,
-      "y": 6,
-      "r": 70,
-      "c": "navy",
-      "a": 0.5,
-      "s": 1
-     },
-     {
-      "t": "embers",
-      "x": 90,
-      "y": 100,
-      "r": 22,
-      "c": "orange",
-      "n": 6,
-      "s": 0.4
      }
     ],
     "poster": "media/tongje-lt-4-b.jpg"
@@ -13877,8 +13562,7 @@
      }
     ]
    },
-   "bare": true,
-   "tr": "blur"
+   "bare": true
   },
   {
    "id": "cp-inside",
@@ -14489,24 +14173,6 @@
       "a": 0.8,
       "s": 0.8,
       "d": 2
-     },
-     {
-      "t": "ring",
-      "x": 93,
-      "y": 6,
-      "r": 70,
-      "c": "navy",
-      "a": 0.5,
-      "s": 1
-     },
-     {
-      "t": "embers",
-      "x": 90,
-      "y": 100,
-      "r": 22,
-      "c": "orange",
-      "n": 6,
-      "s": 0.4
      }
     ],
     "poster": "media/tongje-lt-4-b.jpg"
@@ -14963,24 +14629,6 @@
       "a": 0.8,
       "s": 0.8,
       "d": 2
-     },
-     {
-      "t": "ring",
-      "x": 93,
-      "y": 6,
-      "r": 70,
-      "c": "navy",
-      "a": 0.5,
-      "s": 1
-     },
-     {
-      "t": "embers",
-      "x": 90,
-      "y": 100,
-      "r": 22,
-      "c": "orange",
-      "n": 6,
-      "s": 0.4
      }
     ],
     "poster": "media/tongje-lt-4-b.jpg"
@@ -15386,24 +15034,6 @@
       "a": 0.8,
       "s": 0.8,
       "d": 2
-     },
-     {
-      "t": "ring",
-      "x": 93,
-      "y": 6,
-      "r": 70,
-      "c": "navy",
-      "a": 0.5,
-      "s": 1
-     },
-     {
-      "t": "embers",
-      "x": 90,
-      "y": 100,
-      "r": 22,
-      "c": "orange",
-      "n": 6,
-      "s": 0.4
      }
     ],
     "poster": "media/tongje-lt-4-b.jpg"
@@ -15589,8 +15219,9 @@
      "align": "left",
      "lh": 1,
      "font": "mono",
-     "anim": "fade",
-     "alpha": 0.9
+     "anim": "blur",
+     "alpha": 0.9,
+     "dur": 1.1
     },
     {
      "id": "e0635",
@@ -15691,16 +15322,6 @@
       "a": 0.7,
       "s": 1.3,
       "d": 2.1
-     },
-     {
-      "t": "ring",
-      "x": 80.4,
-      "y": 71.1,
-      "r": 10,
-      "c": "amber",
-      "a": 0.8,
-      "s": 1.6,
-      "d": 3
      },
      {
       "t": "sweep",
@@ -16228,24 +15849,6 @@
       "a": 0.8,
       "s": 0.8,
       "d": 2
-     },
-     {
-      "t": "ring",
-      "x": 93,
-      "y": 6,
-      "r": 70,
-      "c": "navy",
-      "a": 0.5,
-      "s": 1
-     },
-     {
-      "t": "embers",
-      "x": 90,
-      "y": 100,
-      "r": 22,
-      "c": "orange",
-      "n": 6,
-      "s": 0.4
      }
     ],
     "poster": "media/tongje-lt-5.jpg"
@@ -16657,24 +16260,6 @@
       "a": 0.8,
       "s": 0.8,
       "d": 2
-     },
-     {
-      "t": "ring",
-      "x": 93,
-      "y": 6,
-      "r": 70,
-      "c": "navy",
-      "a": 0.5,
-      "s": 1
-     },
-     {
-      "t": "embers",
-      "x": 90,
-      "y": 100,
-      "r": 22,
-      "c": "orange",
-      "n": 6,
-      "s": 0.4
      }
     ],
     "poster": "media/tongje-lt-6.jpg"
@@ -17086,24 +16671,6 @@
       "a": 0.8,
       "s": 0.8,
       "d": 2
-     },
-     {
-      "t": "ring",
-      "x": 93,
-      "y": 6,
-      "r": 70,
-      "c": "navy",
-      "a": 0.5,
-      "s": 1
-     },
-     {
-      "t": "embers",
-      "x": 90,
-      "y": 100,
-      "r": 22,
-      "c": "orange",
-      "n": 6,
-      "s": 0.4
      }
     ],
     "poster": "media/tongje-lt-4-b.jpg"
@@ -17515,24 +17082,6 @@
       "a": 0.8,
       "s": 0.8,
       "d": 2
-     },
-     {
-      "t": "ring",
-      "x": 93,
-      "y": 6,
-      "r": 70,
-      "c": "navy",
-      "a": 0.5,
-      "s": 1
-     },
-     {
-      "t": "embers",
-      "x": 90,
-      "y": 100,
-      "r": 22,
-      "c": "orange",
-      "n": 6,
-      "s": 0.4
      }
     ],
     "poster": "media/tongje-lt-3-b.jpg"
@@ -18222,24 +17771,6 @@
       "a": 0.8,
       "s": 0.8,
       "d": 2
-     },
-     {
-      "t": "ring",
-      "x": 93,
-      "y": 6,
-      "r": 70,
-      "c": "navy",
-      "a": 0.5,
-      "s": 1
-     },
-     {
-      "t": "embers",
-      "x": 90,
-      "y": 100,
-      "r": 22,
-      "c": "orange",
-      "n": 6,
-      "s": 0.4
      }
     ],
     "poster": "media/tongje-lt-2.jpg"
@@ -18438,12 +17969,6 @@
       "t": "sweep",
       "c": "white",
       "a": 0.4
-     },
-     {
-      "t": "sweep",
-      "c": "white",
-      "a": 0.35,
-      "d": 12
      }
     ],
     "poster": "media/tongje-closing-d.jpg"
