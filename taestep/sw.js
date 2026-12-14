@@ -1,5 +1,5 @@
 /* TAESTEP 서비스 워커 — 인터넷이 될 때는 늘 최신 화면, 끊겼을 때만 받아 둔 사본으로 연다 (교안·그림·GitHub 요청은 건드리지 않음) */
-const CACHE = 'taestep-v116';
+const CACHE = 'taestep-v117';
 const safe = p => { try { return decodeURIComponent(p); } catch (e) { return p; } };
 const DCACHE = 'tsdata-v1'; // 교안 · 그림 보관 (앱 판이 바뀌어도 지우지 않는다)
 const DATA = /\/taestep\/(decks\/[^/]+\.json|media\/.+\.(json|png|jpe?g|webp|gif|svg))$|\/assets\/.+\.(png|jpe?g|webp|gif|svg)$/i;
@@ -30,8 +30,16 @@ function bigVideo(req, m) {
     return Promise.resolve(new Response(body, { status: 200, headers: Object.assign({ 'Content-Length': String(total) }, head) })); }
   let start, end = total - 1; if (r[1] === '') start = Math.max(0, total - +r[2]); else { start = +r[1]; if (r[2] !== '') end = Math.min(end, +r[2]); }
   if (start >= total || start > end) return Promise.resolve(new Response('', { status: 416, headers: { 'Content-Range': 'bytes */' + total } }));
-  const i = Math.floor(start / cs), off = start - i * cs, plen = Math.min(cs, total - i * cs), last = Math.min(end, i * cs + plen - 1), want = last - start + 1, whole = off === 0 && want === plen;
-  return fetch(part(i), whole ? {} : { headers: { Range: `bytes=${off}-${off + want - 1}` } }).then(async x => { if (!x.ok) return new Response('', { status: x.status === 404 ? 404 : 502 }); const body = whole || x.status === 206 ? x.body : (await x.blob()).slice(off, off + want); return new Response(body, { status: 206, headers: Object.assign({ 'Content-Range': `bytes ${start}-${last}/${total}`, 'Content-Length': String(want) }, head) }); });
+  /* 범위 요청: 조각 하나에서 끊지 않고 요청한 끝까지 이어서 흘려보낸다(다음 조각은 미리 연결해 둔다) — 조각 경계마다 영상이 멈칫하던 것을 막는다 */
+  const iN = Math.floor(end / cs), want = end - start + 1;
+  const get = i => { const a = Math.max(0, start - i * cs), pl = Math.min(cs, total - i * cs), z = Math.min(pl - 1, end - i * cs), whole = a === 0 && z === pl - 1;
+    return fetch(part(i), whole ? {} : { headers: { Range: `bytes=${a}-${z}` } }).then(async x => { if (!x.ok) { const er = new Error('part'); er.status = x.status; throw er; } return (whole || x.status === 206 ? x.body : (await x.blob()).slice(a, z + 1).stream()).getReader(); }); };
+  let i = Math.floor(start / cs);
+  return get(i).then(first => { let rd = first, nx = null; const ahead = () => { if (!nx && i < iN) { nx = get(i + 1); nx.catch(() => { }); } }; ahead();
+    const body = new ReadableStream({ async pull(c) { for (;;) { const { done, value } = await rd.read(); if (!done) { c.enqueue(value); return; } if (i >= iN) { c.close(); return; } i++; const p = nx || get(i); nx = null; rd = await p; ahead(); } },
+      cancel() { try { rd.cancel().catch(() => { }); } catch (e) { } if (nx) nx.then(r => r.cancel().catch(() => { }), () => { }); } });
+    return new Response(body, { status: 206, headers: Object.assign({ 'Content-Range': `bytes ${start}-${end}/${total}`, 'Content-Length': String(want) }, head) });
+  }, er => new Response('', { status: er && er.status === 404 ? 404 : 502 }));
 }
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
