@@ -2263,6 +2263,34 @@
   {
    "src": "media/tongje-icp-star-b.png",
    "name": "통제단 10장 지휘대장 별 (주황)"
+  },
+  {
+   "src": "media/tongje-ic-01.png",
+   "name": "통제단 입체 아이콘 펌프차 (배경 없음)"
+  },
+  {
+   "src": "media/tongje-ic-06.png",
+   "name": "통제단 입체 아이콘 구급차 (배경 없음)"
+  },
+  {
+   "src": "media/tongje-ic-16.png",
+   "name": "통제단 입체 아이콘 상황판 (배경 없음)"
+  },
+  {
+   "src": "media/tongje-ic-18.png",
+   "name": "통제단 입체 아이콘 현장지휘 천막 (배경 없음)"
+  },
+  {
+   "src": "media/tongje-ic-21.png",
+   "name": "통제단 입체 아이콘 확성기 (배경 없음)"
+  },
+  {
+   "src": "media/tongje-ic-23.png",
+   "name": "통제단 입체 아이콘 반사 조끼 (배경 없음)"
+  },
+  {
+   "src": "media/tongje-ic-25.png",
+   "name": "통제단 입체 아이콘 현장지휘관 (배경 없음)"
   }
  ]
 }
