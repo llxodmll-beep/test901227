@@ -358,6 +358,87 @@ const TS = (() => {
     sync(n, c, step, on) { const g = n.querySelectorAll('.wl-g')[+c.g || 0]; if (g) g.querySelectorAll('.wl-d').forEach(d => { const j = +d.dataset.j; d.classList.toggle('lit', j <= step); d.classList.toggle('now', j === step); });
       const sl = n.closest('.ts-slide'); if (!sl) return; (Array.isArray(c.tiles) ? c.tiles : []).forEach(t => (t[1] || []).forEach(id => { const x = sl.querySelector(`.ts-el[data-el="${id}"]`); if (!x) return; x.classList.toggle('wg-cur', step === +t[0]); x.classList.toggle('wg-past', step > +t[0]); })); }
   };
+  /* 살아 있는 장면(mciflow · 2026-12-14): 사상자 47명이 현장 → 분류 → 의료소 → 병원으로 흐르고, 클릭마다 숫자가 새는 네 곳이 켜진다.
+     숫자는 교안의 가상 예시(14:20 기준 사망 3 · 긴급 6 · 응급 11 · 비응급 27, 이송 25 · 미이송 22) 그대로. 새는 사람은 수를 적지 않는다 */
+  WG.mciflow = (() => {
+    const W = 1920, H = 1080, COL = { k: '#8d97a8', r: '#ff4d4f', y: '#ffc53d', g: '#52d273', w: '#e8eefc', b: '#4dabf7', o: '#ff8a3d' };
+    const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+    const lerp = (a, b, u) => a + (b - a) * u, cl = u => Math.max(0, Math.min(1, u)), ez = u => u * u * (3 - 2 * u);
+    const along = (p, u) => { u = cl(u); let L = 0; const seg = []; for (let i = 1; i < p.length; i++) { const d = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); seg.push(d); L += d; } let s = u * L; for (let i = 0; i < seg.length; i++) { if (s <= seg[i] || i === seg.length - 1) { const k = seg[i] ? s / seg[i] : 0; return [lerp(p[i][0], p[i + 1][0], k), lerp(p[i][1], p[i + 1][1], k)]; } s -= seg[i]; } return p[0]; };
+    const S = [250, 420], T = [560, 420], A = [1080, 420], HO = [1600, 330], H2 = [1700, 590], TENT = { r: [820, 322], y: [820, 420], g: [820, 518] }, MOR = [600, 290];
+    const ROAD = [A, [1172, 420], [1400, 392], HO], BYP = [S, [400, 590], [748, 640], [1200, 620], [1470, 500], HO];
+    const kinds = []; [['k', 3], ['r', 6], ['y', 11], ['g', 27]].forEach(([k, n]) => { for (let i = 0; i < n; i++) kinds.push(k); });
+    const order = kinds.map((k, i) => i).sort((a, b) => rnd(a + 9) - rnd(b + 9)); // 섞인 순서로 나온다
+    let moved = 0; const P = order.map((src, i) => { const k = kinds[src]; const slot = kinds.slice(0, src).filter(x => x === k).length; const go = k === 'r' || k === 'y' || (k === 'g' && slot < 8); return { k, i, slot, go, gi: go ? moved++ : -1 }; });
+    const tentSlot = (k, s) => { if (k === 'k') return [MOR[0] - 22 + s * 22, MOR[1]]; const c = k === 'g' ? 9 : 6, t = TENT[k]; return [t[0] - 70 + (s % c) * (140 / (c - 1)), t[1] - (k === 'g' ? 22 : 10) + Math.floor(s / c) * 22]; };
+    const hosSlot = g => [HO[0] - 56 + (g % 7) * 19, HO[1] - 8 + Math.floor(g / 7) * 19];
+    function pos(p, t) { const t0 = .8 + p.i * .2, a = t - t0; if (a < 0) return null; const j = [(rnd(p.i) - .5) * 30, (rnd(p.i + 50) - .5) * 30];
+      if (a < 3) { const q = along([[S[0] + j[0], S[1] + j[1]], [400, 420 + j[1] * .6], T], ez(a / 3)); return { x: q[0], y: q[1], c: 'w', st: 0 }; }
+      const ts = tentSlot(p.k, p.slot); if (a < 5) { const u = ez((a - 3) / 2); return { x: lerp(T[0], ts[0], u), y: lerp(T[1], ts[1], u), c: p.k, st: 1, flash: 1 - (a - 3) / .7 }; }
+      if (!p.go) return { x: ts[0], y: ts[1], c: p.k, st: 2 };
+      const d = Math.max(t0 + 6, 11 + p.gi * .55), b = t - d; if (b < 0) return { x: ts[0], y: ts[1], c: p.k, st: 2 };
+      if (b < 1.4) { const u = ez(b / 1.4); return { x: lerp(ts[0], A[0], u), y: lerp(ts[1], A[1], u), c: p.k, st: 3 }; }
+      if (b < 4.6) { const q = along(ROAD, ez((b - 1.4) / 3.2)); return { x: q[0], y: q[1], c: p.k, st: 4, amb: 1 }; }
+      const hs = hosSlot(p.gi), u = ez(cl((b - 4.6) / .8)); return { x: lerp(HO[0], hs[0], u), y: lerp(HO[1], hs[1], u), c: p.k, st: 5 }; }
+    function draw(n, t, step, total) {
+      const cv = n.querySelector('canvas'); if (!cv) return; const r = cv.getBoundingClientRect(); const dpr = Math.min(2, window.devicePixelRatio || 1); const w = Math.max(2, Math.round(r.width * dpr)), h = Math.max(2, Math.round(r.height * dpr)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      const g = cv.getContext('2d'); g.setTransform(w / W, 0, 0, h / H, 0, 0); g.clearRect(0, 0, W, H); const fix = step >= 5;
+      const glow = (x, y, rad, col, a) => { const gr = g.createRadialGradient(x, y, 0, x, y, rad); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.globalAlpha = a; g.fillStyle = gr; g.beginPath(); g.arc(x, y, rad, 0, 7); g.fill(); g.globalAlpha = 1; };
+      const path = p => { g.beginPath(); p.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); };
+      const label = (s, x, y, col, sz) => { g.font = `700 ${sz || 24}px Pretendard, sans-serif`; g.textAlign = 'center'; g.fillStyle = col || '#9fb0c8'; g.fillText(s, x, y); };
+      // 바닥 격자(원근)
+      g.save(); g.globalAlpha = .1; g.strokeStyle = '#4dabf7'; g.lineWidth = 1; for (let i = 0; i <= 12; i++) { const y = 250 + Math.pow(i / 12, 1.6) * 460; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); } for (let i = -6; i <= 26; i++) { g.beginPath(); g.moveTo(960 + (i * 96 - 960) * .72, 250); g.lineTo(960 + (i * 96 - 960) * 1.5, 710); g.stroke(); } g.restore();
+      // 길
+      const road = (p, wd, col, dash) => { g.save(); g.lineCap = 'round'; g.lineJoin = 'round'; path(p); g.strokeStyle = '#0c1830'; g.lineWidth = wd; g.stroke(); path(p); g.strokeStyle = col; g.globalAlpha = .5; g.lineWidth = 2; g.setLineDash(dash || [16, 18]); g.lineDashOffset = -t * 40; g.shadowColor = col; g.shadowBlur = 12; g.stroke(); g.restore(); };
+      road([S, T, [TENT.y[0] - 110, 420]], 46, COL.b); road([[TENT.y[0] + 110, 420], A], 46, COL.b); road(ROAD, 46, COL.b);
+      if (step >= 2) road(BYP, 34, fix ? COL.g : COL.r, [6, 14]);
+      // 사고현장
+      const fl = .75 + .25 * Math.sin(t * 9) * Math.sin(t * 5.3); g.globalCompositeOperation = 'lighter'; glow(S[0], S[1], 190, 'rgba(255,110,40,.9)', .5 * fl); glow(S[0] - 30, S[1] - 20, 80, 'rgba(255,200,90,1)', .6 * fl); g.globalCompositeOperation = 'source-over';
+      g.save(); g.translate(S[0] - 20, S[1] - 6); g.rotate(-.5); g.fillStyle = '#18243c'; g.strokeStyle = '#ff8a3d'; g.lineWidth = 2; g.beginPath(); g.roundRect(-78, -26, 156, 52, 10); g.fill(); g.stroke(); g.fillStyle = 'rgba(255,170,80,.75)'; for (let i = 0; i < 5; i++) g.fillRect(-64 + i * 27, -18, 18, 12); g.restore();
+      g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 16; i++) { const u = (t * .22 + rnd(i + 200)) % 1; glow(S[0] - 70 + rnd(i + 3) * 140 + Math.sin(t + i) * 10, S[1] - u * 190, 5, 'rgba(255,170,70,1)', (1 - u) * .9); } g.globalCompositeOperation = 'source-over';
+      label('사고현장', S[0], S[1] + 96, '#ffb37a');
+      // 분류 문
+      g.save(); g.strokeStyle = COL.o; g.lineWidth = 4; g.shadowColor = COL.o; g.shadowBlur = 22; g.beginPath(); g.moveTo(T[0], T[1] - 48); g.lineTo(T[0], T[1] + 48); g.stroke(); g.beginPath(); g.arc(T[0], T[1], 62 + 6 * Math.sin(t * 3), -1.1, 1.1); g.globalAlpha = .5; g.stroke(); g.restore(); label('분류', T[0], T[1] - 66, '#ffb37a');
+      // 천막
+      [['r', '긴급'], ['y', '응급'], ['g', '비응급']].forEach(([k, s]) => { const c = TENT[k]; g.save(); g.shadowColor = COL[k]; g.shadowBlur = 26; g.fillStyle = 'rgba(10,20,40,.85)'; g.strokeStyle = COL[k]; g.lineWidth = 2.5; g.beginPath(); g.roundRect(c[0] - 104, c[1] - 42, 208, 84, 14); g.fill(); g.stroke(); g.restore(); g.fillStyle = COL[k]; g.globalAlpha = .9; g.beginPath(); g.roundRect(c[0] - 104, c[1] - 42, 208, 9, [14, 14, 0, 0]); g.fill(); g.globalAlpha = 1; g.font = '800 24px Pretendard, sans-serif'; g.textAlign = 'left'; g.fillStyle = COL[k]; g.fillText(s, c[0] + 116, c[1] + 8); });
+      label('임시의료소', TENT.r[0], TENT.r[1] - 58, '#dce4f0'); label('임시영안소 (따로)', MOR[0], MOR[1] - 26, '#8d97a8');
+      // 구급차 집결지 · 병원
+      g.save(); g.strokeStyle = COL.b; g.lineWidth = 2; g.setLineDash([8, 8]); g.beginPath(); g.roundRect(A[0] - 46, A[1] - 46, 92, 92, 12); g.stroke(); g.restore(); label('구급차 집결지', A[0], A[1] + 78);
+      const hosp = (c, s, big) => { const bw = big ? 190 : 150, bh = big ? 120 : 92; g.save(); g.shadowColor = '#6fe0ff'; g.shadowBlur = 30; g.fillStyle = 'rgba(12,26,52,.92)'; g.strokeStyle = '#6fe0ff'; g.lineWidth = 2.5; g.beginPath(); g.roundRect(c[0] - bw / 2, c[1] - bh / 2, bw, bh, 12); g.fill(); g.stroke(); g.restore(); g.fillStyle = '#6fe0ff'; g.globalAlpha = .5 + .3 * Math.sin(t * 2); g.fillRect(c[0] + bw / 2 - 34, c[1] - bh / 2 + 10, 8, 24); g.fillRect(c[0] + bw / 2 - 42, c[1] - bh / 2 + 18, 24, 8); g.globalAlpha = 1; label(s, c[0], c[1] - bh / 2 - 14, '#bfeaff'); };
+      hosp(HO, '병원', 1); if (step >= 4) hosp(H2, '다른 병원');
+      // 사람 47명
+      let cnt = 0, mv = 0; const tally = { k: 0, r: 0, y: 0, g: 0 }; g.globalCompositeOperation = 'lighter';
+      P.forEach(p => { const q = pos(p, t); if (!q) return; if (q.st >= 1) { cnt++; tally[p.k]++; } if (q.st >= 4) mv++; const col = COL[q.c];
+        if (q.amb) { g.globalCompositeOperation = 'source-over'; g.fillStyle = '#f4f7fb'; g.beginPath(); g.roundRect(q.x - 17, q.y - 10, 34, 20, 6); g.fill(); g.globalCompositeOperation = 'lighter'; const bl = Math.sin(t * 14 + p.i) > 0; glow(q.x, q.y - 10, 26, bl ? 'rgba(255,60,60,1)' : 'rgba(70,140,255,1)', .95); glow(q.x + 30, q.y, 34, 'rgba(255,255,220,1)', .35); }
+        glow(q.x, q.y, 20, col, .55); g.globalAlpha = 1; g.fillStyle = col; g.beginPath(); g.arc(q.x, q.y, 7, 0, 7); g.fill(); if (q.flash > 0) { g.strokeStyle = col; g.globalAlpha = q.flash; g.lineWidth = 3; g.beginPath(); g.arc(q.x, q.y, 10 + (1 - q.flash) * 26, 0, 7); g.stroke(); g.globalAlpha = 1; } });
+      g.globalCompositeOperation = 'source-over';
+      // 새는 곳 — 상황판이 못 보는 사람(빈 고리)
+      const ghost = (x, y, col, a) => { g.save(); g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = 2.5; g.setLineDash([4, 4]); g.shadowColor = col; g.shadowBlur = 14; g.beginPath(); g.arc(x, y, 8, 0, 7); g.stroke(); g.restore(); };
+      const drop = (x, y0, y1, col, on) => { if (!on) return; g.save(); g.strokeStyle = col; g.lineWidth = 3; g.setLineDash([3, 12]); g.lineCap = 'round'; g.lineDashOffset = -t * 46; g.shadowColor = col; g.shadowBlur = 16; g.beginPath(); g.moveTo(x, y0); g.lineTo(x, y1); g.stroke(); g.restore(); g.globalCompositeOperation = 'lighter'; glow(x, y0, 26 + 8 * Math.sin(t * 5), col, .8); g.globalCompositeOperation = 'source-over'; };
+      const WAIT = [470, 640];
+      if (step >= 1) { if (fix) { g.save(); g.strokeStyle = COL.g; g.lineWidth = 3; g.shadowColor = COL.g; g.shadowBlur = 24; g.fillStyle = 'rgba(20,60,36,.55)'; g.beginPath(); g.roundRect(WAIT[0] - 92, WAIT[1] - 40, 184, 80, 12); g.fill(); g.stroke(); g.restore(); label('비응급 대기구역', WAIT[0], WAIT[1] - 52, COL.g); }
+        for (let k = 0; k < 9; k++) { const u = (t * .11 + k / 9) % 1; const q = fix ? along([[S[0] + 20, S[1] + 40], [330, 560], [WAIT[0] - 60 + (k % 5) * 30, WAIT[1] - 10 + (k % 2) * 22]], Math.min(1, u * 1.5)) : along([[S[0] + 20, S[1] + 40], [324, 560], [324, 728]], u); if (fix) { glow(q[0], q[1], 16, COL.g, .5); g.fillStyle = COL.g; g.beginPath(); g.arc(q[0], q[1], 6, 0, 7); g.fill(); } else ghost(q[0], q[1], COL.g, Math.sin(u * Math.PI)); }
+        drop(324, 600, 730, fix ? COL.g : COL.r, !fix); }
+      if (step >= 2) { for (let k = 0; k < 4; k++) { const u = (t * .07 + k / 4) % 1, q = along(BYP, u), q2 = along(BYP, u + .01), an = Math.atan2(q2[1] - q[1], q2[0] - q[0]); g.save(); g.translate(q[0], q[1]); g.rotate(an); g.globalAlpha = Math.min(1, Math.sin(u * Math.PI) * 4); g.fillStyle = '#243450'; g.strokeStyle = fix ? COL.g : '#ff9a9a'; g.lineWidth = 2; g.setLineDash(fix ? [] : [4, 4]); g.beginPath(); g.roundRect(-15, -9, 30, 18, 6); g.fill(); g.stroke(); g.globalCompositeOperation = 'lighter'; glow(22, 0, 30, 'rgba(255,240,190,1)', .5); g.restore(); }
+        drop(748, 660, 730, COL.r, !fix); }
+      if (step >= 3) { const u = (t * .16) % 1, q = along(ROAD, .12 + u * .7), mix = cl((u - .35) * 4); g.globalCompositeOperation = 'lighter'; glow(q[0], q[1] - 34, 30, mix > .5 ? 'rgba(160,170,190,1)' : 'rgba(255,80,80,1)', .9); g.globalCompositeOperation = 'source-over'; g.fillStyle = mix > .5 ? COL.k : COL.r; g.beginPath(); g.arc(q[0], q[1] - 34, 9, 0, 7); g.fill(); g.strokeStyle = fix ? COL.g : '#fff'; g.lineWidth = 2; g.globalAlpha = 1 - Math.abs(mix - .5) * 2; g.beginPath(); g.arc(q[0], q[1] - 34, 14 + mix * 20, 0, 7); g.stroke(); g.globalAlpha = 1; drop(1172, 450, 730, COL.r, !fix); }
+      if (step >= 4) { for (let k = 0; k < 2; k++) { const u = (t * .13 + k / 2) % 1, q = along([HO, [1720, 440], H2], ez(u)); if (fix) { glow(q[0], q[1], 16, COL.b, .6); g.fillStyle = COL.b; g.beginPath(); g.arc(q[0], q[1], 6, 0, 7); g.fill(); } else ghost(q[0], q[1], '#bfeaff', Math.sin(u * Math.PI)); } drop(1700, 640, 730, COL.r, !fix); }
+      // 고쳤을 때: 병원 → 상황판으로 확인 신호
+      if (fix) { [[HO, 0], [H2, .5], [WAIT, .25]].forEach(([c, ph]) => { const u = (t * .3 + ph) % 1, q = along([c, [lerp(c[0], 1560, .5), 150], [1560, 200]], ez(u)); g.globalCompositeOperation = 'lighter'; glow(q[0], q[1], 22, COL.g, 1 - u * .5); g.globalCompositeOperation = 'source-over'; }); }
+      // 상황판
+      const bx = 1330, by = 52, bw = 462, bh = 172, warn = step >= 1 && !fix; g.save(); g.shadowColor = fix ? COL.g : warn ? COL.r : COL.b; g.shadowBlur = 30 + (warn ? 14 * Math.sin(t * 5) : 0); g.fillStyle = 'rgba(8,16,34,.94)'; g.strokeStyle = fix ? COL.g : warn ? COL.r : '#35507f'; g.lineWidth = 2.5; g.beginPath(); g.roundRect(bx, by, bw, bh, 16); g.fill(); g.stroke(); g.restore();
+      g.textAlign = 'left'; g.font = '700 24px Pretendard, sans-serif'; g.fillStyle = '#9fb0c8'; g.fillText('상황판 · 14:20 기준', bx + 24, by + 40);
+      g.font = '800 76px "JetBrains Mono", Pretendard, monospace'; g.fillStyle = '#fff'; g.shadowColor = '#fff'; g.shadowBlur = 18; g.fillText(String(cnt), bx + 24, by + 118); g.shadowBlur = 0; const nw = g.measureText(String(cnt)).width; g.font = '700 28px Pretendard, sans-serif'; g.fillStyle = '#dce4f0'; g.fillText('명', bx + 30 + nw, by + 116);
+      g.font = '700 24px Pretendard, sans-serif'; let tx = bx + 24;[['k', '사망'], ['r', '긴급'], ['y', '응급'], ['g', '비응급']].forEach(([k, s]) => { const str = s + ' ' + tally[k]; g.fillStyle = COL[k]; g.fillText(str, tx, by + 154); tx += g.measureText(str).width + 16; });
+      g.textAlign = 'right'; g.fillStyle = '#9fb0c8'; g.fillText('이송 ' + mv + ' · 미이송 ' + (cnt - mv), bx + bw - 22, by + 40);
+      if (step >= 1) { g.font = '800 30px Pretendard, sans-serif'; g.fillStyle = fix ? COL.g : COL.r; g.shadowColor = g.fillStyle; g.shadowBlur = 16; g.globalAlpha = fix ? 1 : .65 + .35 * Math.sin(t * 5); g.fillText(fix ? '✓ 다시 맞춤' : '상황판 밖 ?', bx + bw - 22, by + 112); g.globalAlpha = 1; g.shadowBlur = 0; }
+    }
+    return {
+      html() { return '<canvas class="wg-cv" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>'; },
+      init(n) { const sl = n.closest('.ts-slide'); let t0 = 0, was = false; const loop = now => { if (!n.isConnected) return; const on = !!sl && sl.classList.contains('is-active'); if (on && !was) t0 = now; was = on; if (on) { draw(n, (now - t0) / 1000, n._st || 0, n._tt || 5); requestAnimationFrame(loop); } else setTimeout(() => requestAnimationFrame(loop), 400); }; requestAnimationFrame(loop); },
+      sync(n, c, step, on, total) { n._st = step; n._tt = total; if (!n._init) { const go = () => draw(n, 60, 5, 5); go(); setTimeout(go, 300); } }
+    };
+  })();
   function wgHtml(e) { const k = WG[e.kind]; const cfg = Object.assign({}, e); delete cfg.html; return `<div class="ts-wg wg-${E(e.kind || '')}" data-kind="${E(e.kind || '')}" data-cfg="${E(JSON.stringify(cfg))}">${k ? k.html(e) : ''}</div>`; }
   function wgSync(el, step, total) { el.querySelectorAll('.ts-wg').forEach(n => { const k = WG[n.dataset.kind]; if (!k) return; const c = wgCfg(n); if (!n._init && k.init && el.closest && el.closest('.ts-live')) { n._init = 1; k.init(n, c); } if (k.sync) k.sync(n, c, step, true, total); }); }
   function elInner(e) {
