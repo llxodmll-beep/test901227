@@ -88,7 +88,7 @@ $spots = [ordered]@{
   'L-mid' = @(($wa.Left - 10), ($wa.Top + $wa.Height / 2));
   'T-mid' = @(($wa.Left + $wa.Width / 2), ($wa.Top - 10));
   'B-mid' = @(($wa.Left + $wa.Width / 2), ($wa.Bottom - 10));
-  'center' = @(($wa.Left + $wa.Width / 2 - 40), ($wa.Top + $wa.Height / 2 - 40));
+  'center' = @(($wa.Left + $wa.Width / 2 - 170), ($wa.Top + $wa.Height / 2 - 150));
   'q1' = @(($wa.Left + $wa.Width / 4), ($wa.Top + $wa.Height / 4));
   'q4' = @(($wa.Left + $wa.Width * 3 / 4), ($wa.Top + $wa.Height * 3 / 4));
 }

@@ -79,9 +79,11 @@ namespace TaeTools
             outside.Tick += (s, e) =>
             {
                 if (!expanded) { outside.Stop(); return; }
+                // 다른 창을 누른 것은 이 프로그램의 키 상태(MouseButtons)에 안 잡힐 수 있어 화면 전체 상태(GetAsyncKeyState)로 본다.
+                // 매번 읽어서 「지난번 뒤에 눌림」 표시를 비운다(단추 위에서 누른 것으로 나중에 접히지 않게).
+                bool btn = MouseDownSinceLast();
                 var c = Cursor.Position; bool inWin = win.Contains(c) && HitAt(new Point(c.X - win.X, c.Y - win.Y)) != -1;
-                if (inWin) { idleSince = Environment.TickCount; return; }
-                bool btn = (MouseButtons & (MouseButtons.Left | MouseButtons.Right | MouseButtons.Middle)) != 0;
+                if (inWin || pressed) { idleSince = Environment.TickCount; return; }
                 if (btn || Environment.TickCount - idleSince > 6000) { Trace("outside " + (btn ? "click" : "idle") + " collapse"); outside.Stop(); SetExpanded(false); }
             };
             topTimer.Tick += (s, e) => { if (!pressed && Visible) KeepOnTop(); };
@@ -92,6 +94,8 @@ namespace TaeTools
         // ── 맨 위 유지 · 시험 기록 ───────────────────────
         [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int cx, int cy, uint flags);
         [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h, out RECT r);
+        [DllImport("user32.dll")] static extern short GetAsyncKeyState(int vk);
+        static bool MouseDownSinceLast() { bool any = false; foreach (int vk in new[] { 1, 2, 4 }) if ((GetAsyncKeyState(vk) & 0x8001) != 0) any = true; return any; }
         string WinRect() { RECT r; GetWindowRect(Handle, out r); return r.Left + "," + r.Top + "," + (r.Right - r.Left) + "x" + (r.Bottom - r.Top) + " want=" + win.X + "," + win.Y + "," + win.Width + "x" + win.Height; }
         void KeepOnTop() { try { SetWindowPos(Handle, new IntPtr(-1), 0, 0, 0, 0, 0x1 | 0x2 | 0x10); } catch { } }
 
@@ -297,6 +301,7 @@ namespace TaeTools
                 LayoutExpanded();
                 hover = -1;
                 idleSince = Environment.TickCount;
+                MouseDownSinceLast();          // 펼친 그 누름은 비운다
                 outside.Start();
                 Activate();
                 TraceLayout();
