@@ -2023,6 +2023,210 @@
   {
    "src": "media/scba-sign-glow-b.jpg",
    "name": "축광식표지 평소·정전 비교 (사진풍)"
+  },
+  {
+   "src": "media/ref-icon/sheet.jpg",
+   "name": "아이콘 모음 원본(50종, 사용자 제공 2026-12-14)"
+  },
+  {
+   "src": "media/ref-icon/icon-01.jpg",
+   "name": "아이콘 01 펌프차"
+  },
+  {
+   "src": "media/ref-icon/icon-02.jpg",
+   "name": "아이콘 02 물탱크차"
+  },
+  {
+   "src": "media/ref-icon/icon-03.jpg",
+   "name": "아이콘 03 고가사다리차"
+  },
+  {
+   "src": "media/ref-icon/icon-04.jpg",
+   "name": "아이콘 04 사다리차 ②"
+  },
+  {
+   "src": "media/ref-icon/icon-05.jpg",
+   "name": "아이콘 05 구조공작차"
+  },
+  {
+   "src": "media/ref-icon/icon-06.jpg",
+   "name": "아이콘 06 구급차"
+  },
+  {
+   "src": "media/ref-icon/icon-07.jpg",
+   "name": "아이콘 07 지휘차"
+  },
+  {
+   "src": "media/ref-icon/icon-08.jpg",
+   "name": "아이콘 08 위성통신 지원차"
+  },
+  {
+   "src": "media/ref-icon/icon-09.jpg",
+   "name": "아이콘 09 소방헬기"
+  },
+  {
+   "src": "media/ref-icon/icon-10.jpg",
+   "name": "아이콘 10 드론"
+  },
+  {
+   "src": "media/ref-icon/icon-11.jpg",
+   "name": "아이콘 11 실내 탐색 드론"
+  },
+  {
+   "src": "media/ref-icon/icon-12.jpg",
+   "name": "아이콘 12 구조정"
+  },
+  {
+   "src": "media/ref-icon/icon-13.jpg",
+   "name": "아이콘 13 고무보트"
+  },
+  {
+   "src": "media/ref-icon/icon-14.jpg",
+   "name": "아이콘 14 구명환"
+  },
+  {
+   "src": "media/ref-icon/icon-15.jpg",
+   "name": "아이콘 15 무전기"
+  },
+  {
+   "src": "media/ref-icon/icon-16.jpg",
+   "name": "아이콘 16 상황판"
+  },
+  {
+   "src": "media/ref-icon/icon-17.jpg",
+   "name": "아이콘 17 태블릿 지도"
+  },
+  {
+   "src": "media/ref-icon/icon-18.jpg",
+   "name": "아이콘 18 현장지휘 천막"
+  },
+  {
+   "src": "media/ref-icon/icon-19.jpg",
+   "name": "아이콘 19 상황실 모니터"
+  },
+  {
+   "src": "media/ref-icon/icon-20.jpg",
+   "name": "아이콘 20 영상 태블릿"
+  },
+  {
+   "src": "media/ref-icon/icon-21.jpg",
+   "name": "아이콘 21 확성기"
+  },
+  {
+   "src": "media/ref-icon/icon-22.jpg",
+   "name": "아이콘 22 드론 조종기"
+  },
+  {
+   "src": "media/ref-icon/icon-23.jpg",
+   "name": "아이콘 23 반사 조끼"
+  },
+  {
+   "src": "media/ref-icon/icon-24.jpg",
+   "name": "아이콘 24 통제 바리케이드"
+  },
+  {
+   "src": "media/ref-icon/icon-25.jpg",
+   "name": "아이콘 25 현장지휘관"
+  },
+  {
+   "src": "media/ref-icon/icon-26.jpg",
+   "name": "아이콘 26 화재진압대원"
+  },
+  {
+   "src": "media/ref-icon/icon-27.jpg",
+   "name": "아이콘 27 구조대원"
+  },
+  {
+   "src": "media/ref-icon/icon-28.jpg",
+   "name": "아이콘 28 구급대원"
+  },
+  {
+   "src": "media/ref-icon/icon-29.jpg",
+   "name": "아이콘 29 드론 조종 대원"
+  },
+  {
+   "src": "media/ref-icon/icon-30.jpg",
+   "name": "아이콘 30 기록 · 상황 담당"
+  },
+  {
+   "src": "media/ref-icon/icon-31.jpg",
+   "name": "아이콘 31 들것"
+  },
+  {
+   "src": "media/ref-icon/icon-32.jpg",
+   "name": "아이콘 32 구급가방"
+  },
+  {
+   "src": "media/ref-icon/icon-33.jpg",
+   "name": "아이콘 33 AED"
+  },
+  {
+   "src": "media/ref-icon/icon-34.jpg",
+   "name": "아이콘 34 산소통"
+  },
+  {
+   "src": "media/ref-icon/icon-35.jpg",
+   "name": "아이콘 35 소화전"
+  },
+  {
+   "src": "media/ref-icon/icon-36.jpg",
+   "name": "아이콘 36 소화기"
+  },
+  {
+   "src": "media/ref-icon/icon-37.jpg",
+   "name": "아이콘 37 소방호스"
+  },
+  {
+   "src": "media/ref-icon/icon-38.jpg",
+   "name": "아이콘 38 관창"
+  },
+  {
+   "src": "media/ref-icon/icon-39.jpg",
+   "name": "아이콘 39 공기호흡기"
+  },
+  {
+   "src": "media/ref-icon/icon-40.jpg",
+   "name": "아이콘 40 방화복"
+  },
+  {
+   "src": "media/ref-icon/icon-41.jpg",
+   "name": "아이콘 41 방화헬멧"
+  },
+  {
+   "src": "media/ref-icon/icon-42.jpg",
+   "name": "아이콘 42 열화상카메라"
+  },
+  {
+   "src": "media/ref-icon/icon-43.jpg",
+   "name": "아이콘 43 도끼"
+  },
+  {
+   "src": "media/ref-icon/icon-44.jpg",
+   "name": "아이콘 44 유압 구조기"
+  },
+  {
+   "src": "media/ref-icon/icon-45.jpg",
+   "name": "아이콘 45 사다리"
+  },
+  {
+   "src": "media/ref-icon/icon-46.jpg",
+   "name": "아이콘 46 에어매트"
+  },
+  {
+   "src": "media/ref-icon/icon-47.jpg",
+   "name": "아이콘 47 화재 건물"
+  },
+  {
+   "src": "media/ref-icon/icon-48.jpg",
+   "name": "아이콘 48 전복 버스"
+  },
+  {
+   "src": "media/ref-icon/icon-49.jpg",
+   "name": "아이콘 49 임시 응급의료소"
+  },
+  {
+   "src": "media/ref-icon/icon-50.jpg",
+   "name": "아이콘 50 라바콘"
   }
  ]
 }
