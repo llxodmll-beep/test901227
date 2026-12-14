@@ -651,3 +651,20 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .wr-btns button:hover { background: rgba(255, 255, 255, .16); } .wr-btns button[data-a="go"] { background: #ff7a45; border-color: #ff7a45; color: #fff; } .wr-btns button.off { opacity: .4; }
 .ts-el.wg-hot .tx-in { color: #ffb380; text-shadow: 0 0 20px rgba(255, 122, 69, .7); transition: color .5s, text-shadow .5s; }
 @media (prefers-reduced-motion: reduce) { .ts-el .ch, .wa-air::after, .wg-gauge .wg-ndl-q, .wr-row.next { animation: none !important; } }
+
+/* 단계 길잡이(rail) */
+.wl { display: flex; align-items: center; gap: 14px; height: 100%; }
+.wl-g { display: flex; align-items: center; gap: 14px; padding: 8px 16px; border-radius: 999px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .1); transition: opacity .5s; }
+.wl-g b { font-size: 26px; font-weight: 800; color: #cfd8e6; white-space: nowrap; }
+.wl-ds { display: flex; align-items: center; } .wl-ds s { width: 10px; height: 2px; background: rgba(255, 255, 255, .25); }
+.wl-d { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-style: normal; font-size: 24px; font-weight: 800; color: #9fb0c8; border: 2px solid rgba(255, 255, 255, .28); transition: background .5s, color .5s, border-color .5s, box-shadow .5s; }
+.wl-g.past .wl-d { background: #2b6fd6; border-color: #2b6fd6; color: #fff; } .wl-g.past b { color: #8fc7ff; }
+.wl-g.next { opacity: .45; }
+.wl-g.cur { background: rgba(255, 122, 69, .12); border-color: rgba(255, 140, 70, .6); box-shadow: 0 0 30px rgba(255, 122, 69, .2); } .wl-g.cur b { color: #ffb380; }
+.wl-g.cur .wl-d.lit, .ts-wg:not(.ts-live *) .wl-g.cur .wl-d { background: #ff7a45; border-color: #ff7a45; color: #fff; }
+.ts-live .wl-g.cur .wl-d.now { animation: wl-now 1.6s ease-in-out infinite; }
+@keyframes wl-now { 50% { box-shadow: 0 0 0 8px rgba(255, 122, 69, .25), 0 0 26px rgba(255, 122, 69, .8); } }
+.wl-ar { font-style: normal; font-size: 34px; color: #6f809b; }
+.ts-live .ts-slide .ts-el.wg-past { filter: brightness(.62) saturate(.7); transition: filter .6s ease; }
+.ts-live .ts-slide .ts-el.wg-cur .ts-card { box-shadow: 0 0 0 2px rgba(255, 140, 70, .85), 0 0 46px rgba(255, 122, 69, .32); transition: box-shadow .6s ease; }
+@media (prefers-reduced-motion: reduce) { .wl-d.now { animation: none !important; } }
