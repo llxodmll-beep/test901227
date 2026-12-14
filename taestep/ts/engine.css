@@ -729,3 +729,38 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .F-lux.T-paper :is(span, b, strong, em):is([style*="rgb(232, 89, 12)"], [style*="rgb(255, 169, 77)"], [style*="rgb(255, 106, 19)"], [style*="rgb(234, 88, 12)"]), .F-lux.T-paper .ts-el-dpv div:is([style*="color:rgb(255, 106, 19)"], [style*="color:rgb(234, 88, 12)"]):not([style*="background"]), .F-lux.T-paper .tx:is([style*="color:#FF6A13"], [style*="color:#EA580C"]) .tx-in { background: linear-gradient(180deg, #FF8A3D 0%, #EA580C 55%, #C2410C 100%); -webkit-background-clip: text; background-clip: text; filter: none; animation: none !important; }
 .F-lux.T-paper :is(span, b, strong, em):is([style*="rgb(63, 211, 242)"], [style*="rgb(8, 145, 178)"]), .F-lux.T-paper .ts-el-dpv div:is([style*="color:rgb(63, 211, 242)"], [style*="color:rgb(8, 145, 178)"]):not([style*="background"]), .F-lux.T-paper .tx:is([style*="color:#3FD3F2"], [style*="color:#0891B2"]) .tx-in { background: linear-gradient(180deg, #22B8D8 0%, #0891B2 60%, #0E7490 100%); -webkit-background-clip: text; background-clip: text; filter: none; }
 .F-lux.T-paper .ts-el-dpv :is(rect, line, polyline, path, ellipse, circle, polygon) { filter: none; }
+
+/* ===== 2026-12-14 · 모션 레퍼런스 교안과 함께 더한 효과 — 발표 화면에서만 움직이고, 편집 · 미리보기 그림 · 움직임 끔에서는 끝 모습 그대로 ===== */
+/* 타자기(type): 글자가 한 자씩 찍히고, 지금 찍히는 글자 오른쪽에 강조색 커서가 따라간다 */
+.ts-live .ts-slide.is-active .ts-el[data-anim="type"]:is(.in, .on), .ts-live .ts-slide.is-active .ts-el[data-anim="scramble"]:is(.in, .on) { animation-name: a-fade; animation-duration: .05s; }
+.ts-live .ts-slide.is-active .ts-el[data-anim="type"].in { --d0: calc(var(--i, 0) * var(--stg, 95ms) + 220ms + var(--delay, 0s)); }
+.ts-live .ts-slide.is-active .ts-el[data-anim="type"].on { --d0: var(--delay, 0s); }
+.ts-live .ts-slide.is-active .ts-el[data-anim="type"]:is(.in, .on) .ch { animation: ch-type 140ms linear backwards; animation-delay: calc(var(--d0, 0s) + var(--ci, 0) * 62ms); }
+@keyframes ch-type { 0% { opacity: 0; box-shadow: none; } .1% { opacity: 1; box-shadow: .07em 0 0 0 var(--accent); } 100% { opacity: 1; box-shadow: .07em 0 0 0 var(--accent); } }
+/* 글자 해독(scramble): 풀리기 전 글자는 강조색으로 옅게 — 글자 바꾸기는 engine.js 의 scramble() */
+.ts-el .ch.sc { color: var(--accent) !important; -webkit-text-fill-color: var(--accent); opacity: .72; text-align: center; }
+.ts-el[data-anim="scramble"] .ch { white-space: pre; }
+/* 가림막에서 올라오기(mask): 글줄이 보이지 않는 바닥선 아래에서 밀려 올라온다 */
+.ts-live .ts-slide.is-active .ts-el[data-anim="mask"]:is(.in, .on) { animation-name: a-mask; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+@keyframes a-mask { from { opacity: 1; clip-path: inset(100% -6% -12% -6%); transform: translate3d(0, 55%, 0); } to { opacity: 1; clip-path: inset(-12% -6% -12% -6%); transform: none; } }
+.ts-live .ts-slide .ts-el.quick .ch, .ts-live.no-motion .ts-el .ch { animation: none !important; opacity: 1; }
+/* 형광펜 칠하기(emph mark): 글 안의 ==형광==(mark)을 왼쪽에서 오른쪽으로 칠한다 · 밑줄 긋기(emph under): 글 안의 밑줄(u)을 긋는다 */
+.ts-el[data-emph="mark"] mark { background: linear-gradient(transparent 52%, rgba(255, 196, 46, .72) 52%, rgba(255, 196, 46, .72) 92%, transparent 92%) no-repeat 0 0 / 100% 100%; color: inherit; padding: 0 .08em; border-radius: 0; }
+.T-midnight .ts-el[data-emph="mark"] mark, .T-ember .ts-el[data-emph="mark"] mark, .ts-slide .ts-el[data-emph="mark"].on-dark mark { background-image: linear-gradient(transparent 52%, rgba(255, 150, 40, .55) 52%, rgba(255, 150, 40, .55) 92%, transparent 92%); }
+.ts-el[data-emph="under"] u { text-decoration: none; background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% / 100% .12em; padding-bottom: .06em; }
+.ts-live .ts-slide .ts-el:is([data-emph="mark"], [data-emph="under"]):not(.em) :is(mark, u) { background-size: 0% 100%; }
+.ts-live .ts-slide .ts-el[data-emph="under"]:not(.em) u { background-size: 0% .12em; }
+.ts-live .ts-slide .ts-el:is([data-emph="mark"], [data-emph="under"]).em :is(mark, u) { transition: background-size 1s cubic-bezier(.6, 0, .25, 1) .15s; }
+.ts-live .ts-slide .ts-el:is([data-emph="mark"], [data-emph="under"]).em:is(.qk, .quick) :is(mark, u), .ts-live.no-motion .ts-el :is(mark, u) { transition: none; }
+/* 그래프 자라기(차트 요소): 막대는 바닥에서 자라고, 꺾은선은 그어지고, 원형은 조각마다 돌아 들어오고, 숫자는 그 뒤에 */
+.ts-live .ts-slide.is-active .ts-el-chart.in { --d0: calc(var(--i, 0) * var(--stg, 95ms) + 220ms + var(--delay, 0s)); }
+.ts-live .ts-slide.is-active .ts-el-chart.on { --d0: var(--delay, 0s); }
+.ts-live .ts-slide.is-active .ts-el-chart:is(.in, .on):not(.quick) .cg-y { transform-box: fill-box; transform-origin: 50% 100%; animation: c-grow-y 1s cubic-bezier(.2, .75, .2, 1) backwards; animation-delay: calc(var(--d0, 0s) + .15s + var(--k, 0) * .13s); }
+.ts-live .ts-slide.is-active .ts-el-chart:is(.in, .on):not(.quick) .cg-x { transform-box: fill-box; transform-origin: 0 50%; animation: c-grow-x 1s cubic-bezier(.2, .75, .2, 1) backwards; animation-delay: calc(var(--d0, 0s) + .15s + var(--k, 0) * .13s); }
+.ts-live .ts-slide.is-active .ts-el-chart:is(.in, .on):not(.quick) .cg-d { stroke-dasharray: 1; animation: c-draw 1.6s cubic-bezier(.45, 0, .25, 1) backwards; animation-delay: calc(var(--d0, 0s) + .15s); }
+.ts-live .ts-slide.is-active .ts-el-chart:is(.in, .on):not(.quick) .cg-p { transform-box: fill-box; transform-origin: 50% 50%; animation: c-pop .45s cubic-bezier(.3, 1.6, .5, 1) backwards; animation-delay: calc(var(--d0, 0s) + .3s + var(--k, 0) * .2s); }
+.ts-live .ts-slide.is-active .ts-el-chart:is(.in, .on):not(.quick) .cg-s { animation: c-slice .8s cubic-bezier(.2, .75, .2, 1) backwards; animation-delay: calc(var(--d0, 0s) + .15s + var(--k, 0) * .16s); }
+.ts-live .ts-slide.is-active .ts-el-chart:is(.in, .on):not(.quick) .cg-v { animation: a-fade .5s ease backwards; animation-delay: calc(var(--d0, 0s) + .75s + var(--k, 0) * .13s); }
+@keyframes c-slice { from { opacity: 0; transform: rotate(-40deg) scale(.82); } to { opacity: 1; transform: none; } }
+.ts-live.no-motion .ts-el-chart * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .ts-live .ts-el-chart *, .ts-live .ts-el .ch { animation: none !important; } .ts-live .ts-el :is(mark, u) { transition: none !important; } }
