@@ -93,9 +93,12 @@ jobs:
           try { Invoke-WebRequest 'https://llxodmll-beep.github.io/test901227/install/TaeTools.zip' -OutFile old\old.zip; Expand-Archive old\old.zip -DestinationPath old -Force } catch { "old download: $_" }
           if (Test-Path old\TaeTools.exe) { try { ./tools/tae-tools/clicktest.ps1 -Exe (Resolve-Path old\TaeTools.exe).Path -Rounds 1 -ShotDir shots-old -Sizes normal -Only BR, center } catch { "old run: $_" } }
           "=== OLD ABOVE / NEW BELOW ==="
+          $global:LASTEXITCODE = 0
           ./tools/tae-tools/clicktest.ps1 -Exe (Resolve-Path install\TaeTools.exe).Path -Rounds 2 -ShotDir shots
+          $newCode = $LASTEXITCODE
           "--- error.log ---"
           Get-Content "$env:LOCALAPPDATA\TaeTools\error.log" -ErrorAction SilentlyContinue
+          exit $newCode
       - name: Find list click test (auto refresh while clicking)
         shell: pwsh
         run: |
