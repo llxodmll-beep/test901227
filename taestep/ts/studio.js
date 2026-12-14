@@ -592,7 +592,7 @@
       const c = (1 - Math.abs(2 * l - 1)) * sat, x = c * (1 - Math.abs(h % 2 - 1)), m = l - c / 2; const [r1, g1, b1] = h < 1 ? [c, x, 0] : h < 2 ? [x, c, 0] : h < 3 ? [0, c, x] : h < 4 ? [0, x, c] : h < 5 ? [x, 0, c] : [c, 0, x]; return (memo[k] = [r1, g1, b1].map(v => Math.round((v + m) * 255))); };
     const f = h => h.replace(RE, (m, r, g, b, at) => h.slice(Math.max(0, at - 9), at) === '0px;fill:' ? m : m.slice(0, m.indexOf('(') + 1) + flip(+r, +g, +b).join(', '));
     /* 바꿀 쪽(light · dark)과 이미 같은 밝기인 장은 건드리지 않는다 — 표지만 어두운 교안처럼 섞여 있어도 한쪽으로 맞춰진다 */
-    const isDark = s => { const m = /rgba?\(\s*(\d{1,3}),\s*(\d{1,3}),\s*(\d{1,3})/.exec((s.bg && s.bg.fill) || ''); return m ? (.299 * m[1] + .587 * m[2] + .114 * m[3]) < 128 : TS.themeOf(deck) !== 'paper'; }; let n = 0;
+    const isDark = s => { const m = /rgba?\(\s*(\d{1,3}),\s*(\d{1,3}),\s*(\d{1,3})/.exec((s.bg && s.bg.fill) || ''); return m ? (.299 * m[1] + .587 * m[2] + .114 * m[3]) < 128 : !TS.isLight(deck); }; let n = 0;
     deck.slides.forEach(s => { if (!(s.els || []).some(e => e.type === 'dpv')) return; if (target && isDark(s) === (target === 'dark')) return; n++;
       (s.els || []).forEach(e => { if (e.type === 'dpv' && e.html) e.html = f(e.html); }); if (s.bg && s.bg.fill) s.bg.fill = f(s.bg.fill); if (s.bg && s.bg.shade) s.bg.shade = flip(...s.bg.shade.split(',').map(Number)).join(','); });
     return n;
@@ -607,7 +607,7 @@
       <div class="crows">${top.map(([k, c]) => `<label><i style="background:rgb(${k})"></i><span>${hex(k).toUpperCase()} · ${c}곳</span><input type="color" data-k="${k}" value="${hex(k)}"></label>`).join('')}</div>
       <div class="row end"><span style="margin-right:auto;display:flex;gap:8px"><button class="btn ghost" data-tone="light">모두 밝은 바탕으로</button><button class="btn ghost" data-tone="dark">모두 어두운 바탕으로</button></span><button class="btn ghost" id="mClose">취소</button><button class="btn pri" id="mOk">바꾸기</button></div>`);
     sh.querySelector('#mClose').onclick = closeModal;
-    sh.querySelectorAll('[data-tone]').forEach(bt => { bt.onclick = () => { closeModal(); const n = flipTone(bt.dataset.tone); deck.theme = bt.dataset.tone === 'light' ? 'paper' : (TS.themeOf(deck) === 'paper' ? 'midnight' : TS.themeOf(deck)); changed(true); snapshot(); panel(); toast(n ? `${n}장의 밝기를 바꿨습니다 — 사진 위 글자는 확인해 주세요 · 되돌리려면 Ctrl+Z` : '이미 모두 그 밝기입니다'); }; });
+    sh.querySelectorAll('[data-tone]').forEach(bt => { bt.onclick = () => { closeModal(); const n = flipTone(bt.dataset.tone); deck.theme = bt.dataset.tone === 'light' ? (TS.isLight(deck) ? TS.themeOf(deck) : 'paper') : (TS.isLight(deck) ? 'midnight' : TS.themeOf(deck)); changed(true); snapshot(); panel(); toast(n ? `${n}장의 밝기를 바꿨습니다 — 사진 위 글자는 확인해 주세요 · 되돌리려면 Ctrl+Z` : '이미 모두 그 밝기입니다'); }; });
     sh.querySelector('#mOk').onclick = () => { const map = {}; sh.querySelectorAll('input[type=color]').forEach(i => { if (i.value.toLowerCase() !== hex(i.dataset.k)) map[i.dataset.k] = [1, 3, 5].map(n => parseInt(i.value.slice(n, n + 2), 16)); }); const n = Object.keys(map).length; closeModal(); if (!n) return;
       each(h => h.replace(RE, (m, r, g, b, at) => { if (noise(h, at)) return m; const t = map[`${+r},${+g},${+b}`]; return t ? m.slice(0, m.indexOf('(') + 1) + t.join(', ') : m; })); changed(true); snapshot(); toast(`색 ${n}가지를 바꿨습니다 — 되돌리려면 Ctrl+Z`); };
   }
@@ -627,7 +627,7 @@
       <p class="muted small">내보내기(PPTX · PDF · 단독 HTML · 교안 파일)는 위쪽 [내보내기] 단추에 있습니다.</p>
       <div class="row end"><button class="btn pri" id="mOk">확인</button></div>`);
     const set = (k, v) => { if ((deck[k] || '') !== v) { if (v === '' || v === 0) delete deck[k]; else deck[k] = v; changed(true); } };
-    sh.querySelector('#sTheme').onchange = e => { const now = e.target.value === 'paper';
+    sh.querySelector('#sTheme').onchange = e => { const now = e.target.value === 'paper' || e.target.value === 'band';
       if (hasDpv() && confirm(`옮겨 온 장은 색이 박혀 있어 테마만 바꾸면 그대로입니다.\n옮겨 온 장도 모두 ${now ? '밝은' : '어두운'} 바탕으로 맞출까요?\n(바탕 · 글자 · 선의 밝기를 뒤집습니다. 강조색과 사진은 그대로 둡니다. 사진 위에 놓인 글자는 바꾼 뒤 확인해 주세요. Ctrl+Z 로 되돌릴 수 있습니다.)`)) flipTone(now ? 'light' : 'dark');
       set('theme', e.target.value); changed(true); snapshot(); panel(); }; sh.querySelector('#sTr').onchange = e => set('transition', e.target.value);
     sh.querySelector('#mOk').onclick = () => {

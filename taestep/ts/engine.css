@@ -800,3 +800,54 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .no-motion .ts-pinrip, :not(.ts-live) > .ts-slide .ts-pinrip { display: none; }
 @media (prefers-reduced-motion: reduce) { .ts-live .ts-slide.is-active .ts-el[data-anim="turn"], .ts-live .ts-slide.is-active .ts-el[data-anim="pin"] { animation-name: a-fade !important; } .ts-pinrip { display: none; } .ts-live .ts-slide.is-active .ts-el[data-idle="tilt"] > * { animation: none !important; } }
 .no-motion .ts-el[data-idle="tilt"] > * { animation: none !important; }
+
+/* ===== 2026-12-14 · 테마 band — 「흰 바탕 · 평평한 파란 띠」(사용자 시험 요청, getdesign.md 의 한 줄 설명을 보고 새로 짬)
+   그림자 · 흐림 · 빛 번짐 · 격자 없이 평평하게. 내용 장은 위쪽에 옅은 띠(제목 칸), 표지 · 구간 · 마무리는 진한 파란 띠 한 장.
+   밝은 규칙은 T-paper 를 함께 붙여 그대로 물려받는다(engine.js slideEl). ===== */
+.ts-slide.T-band {
+  --bg: #FFFFFF; --bg2: #F2F5F9; --fg: #1F2D3D; --title: #0B1F3A; --muted: #5B6B7E;
+  --line: #DCE3EB; --card: #FFFFFF; --card-line: #D5DDE7;
+  --accent: #1F5FBF; --accent-ink: #FFFFFF; --shade: 255, 255, 255; --glow: transparent;
+  --band: #F1F5FA; --deep: #0E3473; --deep2: #164A9C;
+}
+.ts-slide.T-band .ts-bg-fx { display: none; }
+.ts-slide.T-band:not(.has-img) .ts-bg { background: var(--bg); }
+.ts-slide.T-band .ts-card, .ts-slide.T-band.T-paper .ts-card { border-radius: 6px; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.ts-slide.T-band .ts-prog { height: 8px; box-shadow: none; }
+.ts-slide.T-band .ts-kicker { letter-spacing: .08em; }
+.ts-slide.T-band .ts-kicker i { width: 14px; height: 14px; border-radius: 0; }
+/* 내용 장: 제목 칸을 옅은 띠로 (가장자리까지) */
+.ts-slide.T-band:is(.L-bullets, .L-stat, .L-cards, .L-steps, .L-compare, .L-agenda, .L-table) .ts-head {
+  max-width: none; margin: -92px -128px 46px; padding: 60px 128px 38px; background: var(--band); border-bottom: 3px solid var(--accent);
+}
+.ts-slide.T-band:is(.L-bullets, .L-stat, .L-cards, .L-steps, .L-compare, .L-agenda, .L-table) .ts-title { max-width: 1560px; }
+/* 표지 · 구간 · 마무리: 진한 파란 띠 한 장 (그림이 없을 때) */
+.ts-slide.T-band:is(.L-cover, .L-section, .L-closing):not(.has-img) .ts-bg { background: var(--deep); }
+.ts-slide.T-band:is(.L-cover, .L-section, .L-closing):not(.has-img) .ts-bg::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 104px; background: var(--deep2); }
+.ts-slide.T-band:is(.L-cover, .L-section, .L-closing):not(.has-img) { --title: #FFFFFF; --fg: #E6EDF7; --muted: #B9C8DE; --accent: #8FC1FF; --line: rgba(255, 255, 255, .28); --card: rgba(255, 255, 255, .08); --card-line: rgba(255, 255, 255, .3); }
+.ts-slide.T-band:is(.L-cover, .L-section, .L-closing):not(.has-img) .ts-mark { color: #FFFFFF; }
+.ts-slide.T-band.T-paper:is(.L-cover, .L-section, .L-closing):not(.has-img) .ts-lead { color: #D3DEEE; opacity: 1; }
+.ts-slide.T-band.L-section .ts-num { color: rgba(255, 255, 255, .16); -webkit-text-stroke: 0; }
+.ts-slide.T-band.L-section .ts-stairs { opacity: .22; }
+.ts-slide.T-band.L-closing .ts-chip { border-radius: 4px; }
+/* 한 문장 · 인용: 왼쪽 굵은 띠 */
+.ts-slide.T-band:is(.L-statement, .L-quote) .ts-body::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 28px; background: var(--accent); }
+.ts-slide.T-band.L-quote .ts-q { font-family: var(--font); font-weight: 700; }
+/* 카드 · 숫자 · 비교: 위쪽 파란 띠 */
+.ts-slide.T-band.L-cards .ts-cardi, .ts-slide.T-band.L-stat .ts-stat, .ts-slide.T-band.L-compare .ts-side { border-top: 6px solid var(--accent); }
+.ts-slide.T-band.L-stat .ts-stat::before { display: none; }
+.ts-slide.T-band.L-cards .ts-cardi { background: var(--bg2); border-color: transparent; border-top-color: var(--accent); }
+.ts-slide.T-band.L-cards .ts-cardi .k { border-radius: 2px; }
+.ts-slide.T-band.L-compare .ts-side { background: var(--bg2); border-color: transparent; border-top-color: #9AA8B8; }
+.ts-slide.T-band.L-compare .ts-side.b { box-shadow: none; border-top-color: var(--accent); background: #E9F0FB; }
+/* 계단: 마지막 칸은 파란 면 */
+.ts-slide.T-band.L-steps .ts-step { background: var(--bg2); border-color: transparent; }
+.ts-slide.T-band.L-steps .ts-step.last { background: var(--accent); box-shadow: none; }
+.ts-slide.T-band.L-steps .ts-step.last :is(.n, .t, .d) { color: #FFFFFF; }
+/* 항목 · 순서 */
+.ts-slide.T-band.L-bullets .ts-item .n { color: var(--accent); }
+.ts-slide.T-band.L-agenda .ts-row .dot::before { border-radius: 0; background: var(--accent); }
+/* 표: 머리줄은 파란 면에 흰 글자, 줄은 번갈아 */
+.ts-slide.T-band.L-table th, .ts-slide.T-band .ts-tbl.head tr:first-child td { background: var(--accent); color: #FFFFFF; border-bottom: 0; }
+.ts-slide.T-band.L-table tbody tr:nth-child(even) td { background: var(--bg2); }
+.ts-slide.T-band.L-split .ts-pic { border-radius: 6px; box-shadow: none; }
