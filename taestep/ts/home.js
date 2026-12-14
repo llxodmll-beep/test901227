@@ -81,7 +81,7 @@
     const pick4 = d => { const v = d.slides.map((s, i) => [s, i]).filter(x => !x[0].hidden); const L = v.length ? v : d.slides.map((s, i) => [s, i]); const n = L.length; if (n <= 4) return L; return [0, Math.round(n * .25), Math.round(n * .5), Math.round(n * .75)].map(i => L[Math.min(n - 1, i)]); };
     const paint = async a => { if (a._done || draw.token !== token) return; a._done = 1; const d = await TSStore.load(a.dataset.id || a.dataset.rid); const host = a.querySelector('.pic'); if (!d || !d.slides || !d.slides[0] || !host || !host.isConnected || draw.token !== token) return;
       const qs = host.querySelectorAll(':scope > .q'); if (!qs.length) return TS.thumb(d, d.slides[0], 0, d.slides.length, host);
-      const L = pick4(d); host.classList.toggle('one', L.length === 1); qs.forEach((q, k) => { if (L[k]) { TS.thumb(d, L[k][0], L[k][1], d.slides.length, q); q.dataset.n = L[k][1] + 1; } else q.classList.add('none'); }); };
+      const L = pick4(d); host.classList.toggle('one', L.length === 1); qs.forEach((q, k) => { if (L[k]) { TS.thumb(d, L[k][0], L[k][1], d.slides.length, q); q.dataset.n = L[k][1] + 1; q.querySelectorAll('video').forEach(v => { if (v.getAttribute('poster')) { v.preload = 'none'; v.removeAttribute('src'); v.load(); } }); /* 목록의 작은 그림은 영상을 받지 않고 표지 그림만 쓴다 */ } else q.classList.add('none'); }); };
     if (draw.io) draw.io.disconnect();
     if (window.IntersectionObserver) { draw.io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { draw.io.unobserve(e.target); paint(e.target); } }), { rootMargin: '300px' }); pics.forEach(a => draw.io.observe(a)); }
     else for (const a of pics) await paint(a);

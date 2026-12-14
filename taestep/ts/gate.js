@@ -26,7 +26,7 @@
   const bg = g.querySelector('.gate-bg'), art = g.querySelector('.gate-art'), veil = g.querySelector('.gate-veil'); if (!bg || !art || !veil) return;
   const cv = document.createElement('canvas'); cv.className = 'gate-fx'; bg.insertBefore(cv, veil); const cx = cv.getContext('2d'); if (!cx) return;
   let W = 0, H = 0, R = { x: 0, y: 0, w: 1, h: 1 }, dpr = 1, raf = 0, last = 0; const P = [];
-  const size = () => { const b = bg.getBoundingClientRect(), a = art.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); W = b.width; H = b.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); R = { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height }; };
+  const size = () => { const b = bg.getBoundingClientRect(), a = art.getBoundingClientRect(); dpr = Math.min(1.25, devicePixelRatio || 1); /* 빛 입자는 흐릿한 점이라 낮은 해상도로 그려도 같다 */ W = b.width; H = b.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); R = { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height }; };
   const rnd = (a, b) => a + Math.random() * (b - a), mode = () => g.classList.contains('scene-2') ? 2 : g.classList.contains('scene-3') ? 3 : 1, small = () => innerWidth < 760;
   /* 장면 1 = 떠다니는 빛 입자(청록 · 호박색), 장면 2 = 불타는 건물 쪽에서 날리는 불티, 장면 3 = 벽 화면 앞에 천천히 뜨는 빛 먼지(청록 · 연보라) */
   function spawn(seed) {
@@ -37,7 +37,7 @@
     if (seed) o.age = rnd(0, o.life); return o;
   }
   function frame(t) {
-    raf = requestAnimationFrame(frame); const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; const want = small() ? 24 : 34, sp = calm ? .5 : 1;
+    raf = requestAnimationFrame(frame); if (t - last < 30) return; /* 초당 30번만 그린다 — 천천히 떠다니는 입자라 차이가 안 보이고 CPU 는 절반 */ const dt = Math.min(.07, (t - last) / 1000 || 0); last = t; const want = small() ? 24 : 34, sp = calm ? .5 : 1;
     while (P.length < want) P.push(spawn(!P.length)); cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H); cx.globalCompositeOperation = 'lighter';
     for (let i = P.length - 1; i >= 0; i--) {
       const p = P[i]; p.age += dt; if (p.m !== mode()) p.life = Math.min(p.life, p.age + .6); // 장면이 바뀌면 앞 장면의 입자는 곧 사라진다
