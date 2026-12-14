@@ -40,7 +40,21 @@ main{max-width:980px;margin:0 auto;padding:22px max(18px,env(safe-area-inset-rig
 .sendnote .tx{flex:1;min-width:0}.sendnote .t1{font-weight:800;font-size:16px}.sendnote .t2{font-size:13.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sendnote.ok .t1{color:#5fe0a6}.sendnote .bar{margin-top:6px}
 .it.just{border-color:#2fb67c;box-shadow:0 0 0 2px rgba(47,182,124,.35)}
-.tag.img{background:#0b1640 center/cover no-repeat;color:transparent}
+.tag.img{background:#fff center/cover no-repeat;color:transparent;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.tag.img .k{position:absolute;left:0;right:0;bottom:0;padding:1px 0;font-size:10px;line-height:1.35;color:#fff;background:var(--c,#4B5D99);text-align:center}
+.tag[data-pv]{cursor:zoom-in}
+.tag[data-pv]:not(.img)::after{content:'';position:absolute;right:4px;top:4px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.85}
+.tag{position:relative}
+.pvpop{position:fixed;z-index:70;max-width:min(380px,calc(100vw - 16px));padding:10px;border-radius:14px;background:#0b1640;border:1px solid rgba(150,190,255,.38);box-shadow:0 20px 50px rgba(0,0,0,.6);pointer-events:none;animation:pvin .12s ease-out}
+.pvpop.touch{pointer-events:auto}
+@keyframes pvin{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.pvpop img{display:block;border-radius:6px;background:#fff}
+.pvpop .pg{background:#fff;color:#1d2433;border-radius:6px;padding:16px 18px;width:320px;max-width:100%;max-height:400px;overflow:hidden;white-space:pre-wrap;word-break:break-all;font-size:13px;line-height:1.6}
+.pvpop table{background:#fff;color:#1d2433;border-collapse:collapse;border-radius:6px;font-size:12px;display:block;max-width:360px;overflow:hidden}
+.pvpop td{border:1px solid #d5dbe6;padding:3px 7px;white-space:nowrap;max-width:110px;overflow:hidden;text-overflow:ellipsis}
+.pvpop tr:first-child td{background:#eef2f8;font-weight:700}
+.pvpop .lb{margin-top:8px;font-size:12.5px;color:#b9c6e8;display:flex;justify-content:space-between;gap:12px}
+.pvpop .wait{padding:22px 26px;color:#cdd7f0;font-size:13.5px}
 .drop .big{font-size:20px;font-weight:700}.drop .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .drop .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:var(--cy);background:rgba(95,212,255,.13);border:1px solid rgba(95,212,255,.38)}
 .drop .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -73,6 +87,7 @@ main{max-width:980px;margin:0 auto;padding:22px max(18px,env(safe-area-inset-rig
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
 <script src="ts/menu.js" data-cur="send"></script>
+<script src="ts/send-preview.js"></script>
 </head>
 <body>
 <header class="top">
@@ -84,6 +99,7 @@ main{max-width:980px;margin:0 auto;padding:22px max(18px,env(safe-area-inset-rig
 <main id="main"><p class="muted">불러오는 중…</p></main>
 <input type="file" id="pick" multiple hidden>
 <div class="toast" id="toast" hidden></div>
+<div class="pvpop" id="pvpop" hidden></div>
 <script>
 'use strict';
 const $=s=>document.querySelector(s);
@@ -127,7 +143,7 @@ async function readBox(){const sha=await headSha();if(!sha)return {sha:null,item
 async function writeBox(items,prev){
   const body=JSON.stringify({v:1,kind:'taestep-send',modified:new Date().toISOString(),secret:await TSAccess.encryptJson({items})});
   const b=await post('/git/blobs',{content:body,encoding:'utf-8'});
-  const tree=[{path:'box.json',mode:'100644',type:'blob',sha:b.sha}];items.forEach(it=>(it.parts||[]).forEach((s,i)=>tree.push({path:`p/${it.id}-${i}`,mode:'100644',type:'blob',sha:s})));
+  const tree=[{path:'box.json',mode:'100644',type:'blob',sha:b.sha}];items.forEach(it=>{(it.parts||[]).forEach((s,i)=>tree.push({path:`p/${it.id}-${i}`,mode:'100644',type:'blob',sha:s}));if(it.pv)tree.push({path:`p/${it.id}-pv`,mode:'100644',type:'blob',sha:it.pv})});
   const t=await post('/git/trees',{tree});const c=await post('/git/commits',{message:'TAESTEP 전송함',tree:t.sha,parents:[]});
   if(prev)await gh('/git/refs/'+REF,{method:'PATCH',body:JSON.stringify({sha:c.sha,force:true})});else await post('/git/refs',{ref:'refs/'+REF,sha:c.sha});
   return c.sha}
@@ -156,12 +172,15 @@ let fromPaste=false;const justSent=new Set();
 async function run(){if(busy)return;busy=true;
   try{while(queue.length){const q=queue[0];
       try{const pend=BOX.items.filter(x=>x.parts).reduce((s,x)=>s+(x.size||0),0);if(pend+q.file.size>MAXBOX)throw E(`전송함이 가득 찼습니다(받지 않은 파일 ${fsize(pend)}) — 다 받은 것을 [지우기]로 지워 주세요`);
+        const pvP=TSPreview.safe(q.file,15000);
         const parts=[],n=Math.ceil(q.file.size/CS);
         for(let i=0;i<n;i++){q.state=`암호화해서 올리는 중 ${i+1} / ${n}`;paint();
           const u=new Uint8Array(await q.file.slice(i*CS,(i+1)*CS).arrayBuffer());const enc=await TSAccess.encryptBytes(u);
           const b=await post('/git/blobs',{content:ab2b64(enc),encoding:'base64'});parts.push(b.sha);q.done=(i+1)/n;if(note&&!note.ok&&note.t2===q.file.name){note.p=q.done*0.9;paintNote()}paint()}
+        q.state='미리보기 올리는 중';paint();let pv=null;
+        try{const p=await pvP;if(p){const enc=await TSAccess.encryptBytes(new TextEncoder().encode(JSON.stringify(p)));pv=(await post('/git/blobs',{content:ab2b64(enc),encoding:'base64'})).sha;pvCache.set(q.id,p)}}catch(e){}
         q.state='목록에 올리는 중';paint();
-        const it={id:q.id,name:q.file.name||'이름 없는 파일',type:q.file.type||'',size:q.file.size,at:new Date().toISOString(),from:DEV.id,fromName:DEV.name,parts};
+        const it={id:q.id,name:q.file.name||'이름 없는 파일',type:q.file.type||'',size:q.file.size,at:new Date().toISOString(),from:DEV.id,fromName:DEV.name,parts};if(pv)it.pv=pv;
         await mutate(items=>fresh(items).concat(it));toast(`보냈습니다 — ${it.name}`);
         justSent.add(it.id);setTimeout(()=>{justSent.delete(it.id);paint()},8000);
         if(queue.length<=1){const [k,c]=kind(it);showNote({ok:1,t1:'✓ 보냈습니다',t2:`${it.name} — 다른 기기의 「받을 것」에 떴습니다`,thumb:thumbs[it.id],k,c})}}
@@ -199,6 +218,36 @@ async function cancel(id){const it=BOX.items.find(x=>x.id===id);if(!it||!confirm
 let seen=new Set(lsget('taestep:sendSeen')||[]),state='',stateErr=false;
 const setState=(t,err)=>{state=t;stateErr=!!err;const o=$('#st');if(o){o.textContent=t;o.classList.toggle('err',!!err)}};
 const left=it=>{const h=Math.max(0,Math.ceil((new Date(it.at).getTime()+KEEP-Date.now())/36e5));return h>=24?`${Math.floor(h/24)}일 ${h%24}시간 뒤 지워짐`:`${Math.max(1,h)}시간 뒤 지워짐`};
+/* ---------- 첫 장 미리보기 (보낼 때 만든 작은 그림 · 표 · 글, 암호화되어 p/<id>-pv) ---------- */
+const pvCache=new Map(),pvWait=new Map();
+const hasPv=it=>it.text==null&&(!!it.pv||pvCache.has(it.id)||!!thumbs[it.id]);
+function tagHtml(it,k,c){const p=pvCache.get(it.id),img=p&&p.t==='img'?p.d:thumbs[it.id];const a=hasPv(it)?` data-pv="${it.id}"`:'';
+  return img?`<span class="tag img"${a} style="--c:${c};background-image:url('${img}')"><span class="k">${esc(k)}</span></span>`:`<span class="tag"${a} style="--c:${c}">${esc(k)}</span>`}
+function loadPv(it){if(pvCache.has(it.id))return Promise.resolve(pvCache.get(it.id));if(!it.pv)return Promise.resolve(null);
+  if(!pvWait.has(it.id))pvWait.set(it.id,(async()=>{try{const enc=await gh('/git/blobs/'+it.pv,null,true);if(!enc)return null;const p=JSON.parse(new TextDecoder().decode(await TSAccess.decryptBytes(enc)));pvCache.set(it.id,p);return p}catch(e){return null}finally{pvWait.delete(it.id)}})());
+  return pvWait.get(it.id)}
+/* 목록의 네모칸에도 첫 장을 보이게 미리 받아 둔다(두 개씩) */
+let pvBusy=false;
+async function prefetchPv(){if(pvBusy)return;pvBusy=true;try{for(;;){const todo=BOX.items.filter(x=>x.pv&&!pvCache.has(x.id)&&!pvWait.has(x.id)&&!pvFail.has(x.id)).slice(0,2);if(!todo.length)break;
+  const r=await Promise.all(todo.map(loadPv));todo.forEach((x,i)=>{if(!r[i])pvFail.add(x.id)});paint()}}finally{pvBusy=false}}
+const pvFail=new Set();
+/* 마우스를 올리면(휴대폰 · 탭은 누르면) 네모칸 바로 옆에 붙어서 뜬다 */
+const touchUI=matchMedia('(hover: none)').matches;
+let pvId=null,pvEl=null;
+function pvBody(p){if(!p)return '<div class="wait">이 파일은 미리보기가 없습니다</div>';
+  if(p.t==='img'){const s=Math.min(1,(Math.min(360,innerWidth-36))/p.w,Math.min(440,innerHeight-80)/p.h);return `<img src="${p.d}" width="${Math.round(p.w*s)}" height="${Math.round(p.h*s)}" alt="">`}
+  if(p.t==='tbl')return `<table>${p.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+  return `<div class="pg">${esc(p.text)}</div>`}
+function pvPlace(){const o=$('#pvpop');if(o.hidden||!pvEl||!pvEl.isConnected)return;const r=pvEl.getBoundingClientRect(),w=o.offsetWidth,h=o.offsetHeight,m=8;
+  let x,y;if(innerWidth<560){x=(innerWidth-w)/2;y=r.bottom+8;if(y+h>innerHeight-m)y=r.top-8-h}else{x=r.right+10;if(x+w>innerWidth-m)x=r.left-10-w;y=r.top+r.height/2-h/2}
+  o.style.left=Math.round(Math.max(m,Math.min(x,innerWidth-w-m)))+'px';o.style.top=Math.round(Math.max(m,Math.min(y,innerHeight-h-m)))+'px'}
+async function pvShow(el){const id=el.dataset.pv,it=BOX.items.find(x=>x.id===id);if(!it)return;pvId=id;pvEl=el;const o=$('#pvpop');o.classList.toggle('touch',touchUI);
+  const lb=p=>`<div class="lb"><span>${esc(p&&p.label||'')}</span>${touchUI?'<span>누르면 닫힘</span>':''}</div>`;
+  const local=pvCache.get(id)||(thumbs[id]&&!it.pv?null:undefined);
+  if(local){o.innerHTML=pvBody(local)+lb(local)}else if(thumbs[id]&&!it.pv){o.innerHTML=`<img src="${thumbs[id]}" style="max-width:340px;max-height:420px" alt="">`+lb({label:'그림'})}else{o.innerHTML='<div class="wait">미리보기 여는 중…</div>'}
+  o.hidden=false;pvPlace();
+  if(!local&&it.pv){const p=await loadPv(it);if(pvId!==id)return;o.innerHTML=pvBody(p)+lb(p);pvPlace();paint()}}
+function pvHide(){pvId=null;pvEl=null;const o=$('#pvpop');if(o)o.hidden=true}
 function row(it,mine){const [k,c]=kind(it);const g=getting[it.id];const done=!mine&&isGot(it);
   const who=(it.got||[]).map(x=>x.name||'다른 기기');
   const sub=`${it.text!=null?'글 · ':fsize(it.size)+' · '}${mine?'이 기기에서 보냄':esc(devName(it))+'에서 보냄'} · ${when(it.at)}`
@@ -207,8 +256,8 @@ function row(it,mine){const [k,c]=kind(it);const g=getting[it.id];const done=!mi
   const acts=mine?del
     :it.text!=null?`<button class="btn ${done?'':'pri '}sm" data-get="${it.id}">${done?'다시 복사':'복사'}</button>${del}`
     :g!=null?`<span class="sub">받는 중 ${Math.round(g*100)}%</span>`:`<button class="btn ${done?'':'pri '}sm" data-get="${it.id}">${done?'다시 받기':'받기'}</button>${del}`;
-  return `<div class="it${!mine&&!done&&!seen.has(it.id)?' new':''}${done?' done':''}${mine&&justSent.has(it.id)?' just':''}">${done?'<span class="ok" title="이 기기에서 받음">✓</span>':''}${thumbs[it.id]?`<span class="tag img" style="background-image:url('${thumbs[it.id]}')">${esc(k)}</span>`:`<span class="tag" style="--c:${c}">${esc(k)}</span>`}<div class="meta"><div class="nm">${esc(it.text!=null?'글 · 링크':it.name)}</div><div class="sub">${sub}</div>${it.text!=null?`<div class="body">${esc(it.text)}</div>`:''}${g!=null?`<div class="bar"><i style="width:${Math.round(g*100)}%"></i></div>`:''}</div><div class="acts">${acts}</div></div>`}
-function paint(){const m=$('#main');if(!m.dataset.ready)return;paintNote();
+  return `<div class="it${!mine&&!done&&!seen.has(it.id)?' new':''}${done?' done':''}${mine&&justSent.has(it.id)?' just':''}">${done?'<span class="ok" title="이 기기에서 받음">✓</span>':''}${tagHtml(it,k,c)}<div class="meta"><div class="nm">${esc(it.text!=null?'글 · 링크':it.name)}</div><div class="sub">${sub}</div>${it.text!=null?`<div class="body">${esc(it.text)}</div>`:''}${g!=null?`<div class="bar"><i style="width:${Math.round(g*100)}%"></i></div>`:''}</div><div class="acts">${acts}</div></div>`}
+function paint(){const m=$('#main');if(!m.dataset.ready)return;paintNote();queueMicrotask(()=>{if(pvId){const e=document.querySelector(`[data-pv="${pvId}"]`);if(e){pvEl=e;pvPlace()}else pvHide()}prefetchPv()});
   const inc=BOX.items.filter(x=>x.from!==DEV.id),out=BOX.items.filter(x=>x.from===DEV.id);
   const todo=inc.filter(x=>!isGot(x)),done=inc.filter(x=>isGot(x));
   $('#inc').innerHTML=inc.length?todo.slice().reverse().concat(done.slice().reverse()).map(it=>row(it,false)).join(''):'<div class="empty">받을 것이 없습니다. 다른 기기에서 보내면 여기에 나타납니다.</div>';
@@ -237,6 +286,10 @@ function shell(){const m=$('#main');m.dataset.ready='1';
   $('#pickGo').onclick=()=>$('#pick').click();$('#pick').onchange=e=>{addFiles(e.target.files);e.target.value=''};
   $('#txtGo').onclick=sendText;$('#txt').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();sendText()}};
   $('#reGo').onclick=()=>refresh(true);$('#allGo').onclick=receiveAll;$('#doneGo').onclick=removeDone;
+  if(!touchUI){m.addEventListener('mouseover',e=>{const t=e.target.closest('[data-pv]');if(t&&t!==pvEl)pvShow(t)});
+    m.addEventListener('mouseout',e=>{const t=e.target.closest('[data-pv]');if(t&&!(e.relatedTarget&&t.contains(e.relatedTarget)))pvHide()})}
+  else addEventListener('click',e=>{const t=e.target.closest('[data-pv]');if(t){e.stopPropagation();if(pvId===t.dataset.pv)pvHide();else pvShow(t);return}if(pvId){if(e.target.closest('#pvpop')){e.preventDefault();e.stopPropagation()}pvHide()}},true);
+  addEventListener('scroll',()=>{if(!touchUI)pvHide();else pvPlace()},{passive:true});addEventListener('resize',pvPlace);addEventListener('keydown',e=>{if(e.key==='Escape')pvHide()});
   m.addEventListener('click',e=>{const g=e.target.closest('[data-get]');if(g)return receive(g.dataset.get);const c=e.target.closest('[data-cancel]');if(c)return cancel(c.dataset.cancel)});
   const d=$('#drop');let n=0;
   addEventListener('dragenter',e=>{if([...(e.dataTransfer||{}).types||[]].includes('Files')){e.preventDefault();n++;d.classList.add('on')}});
