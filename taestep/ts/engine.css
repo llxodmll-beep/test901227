@@ -431,6 +431,10 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 @keyframes idle-travel { 0% { background-position: -120px 50%; } 72%, 100% { background-position: calc(100% + 120px) 50%; } }
 @keyframes idle-shine { 0% { background-position: 160% 0; } 38%, 100% { background-position: -60% 0; } }
 @keyframes idle-ripple { 0% { opacity: .85; transform: scale(1); } 100% { opacity: 0; transform: scale(1.09, 1.28); } }
+/* float (2026-12-14): 이모티콘 · 작은 그림이 둥둥 떠서 살짝 기울어짐 — 등장 모션은 요소에, 떠 있기는 안쪽 상자에 걸어 서로 겹치지 않음 */
+.ts-el[data-idle="float"] > * { filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .35)); }
+.ts-live .ts-slide.is-active .ts-el[data-idle="float"].in > *, .ts-live .ts-slide.is-active .ts-el[data-idle="float"].on > * { animation: idle-float var(--idp) ease-in-out calc(var(--delay, 0s) + var(--dur, .8s) + var(--idd)) infinite; }
+@keyframes idle-float { 0%, 100% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(calc(var(--ia, .5) * -9px)) rotate(-3deg); } 50% { transform: translateY(calc(var(--ia, .5) * -18px)) rotate(0deg); } 75% { transform: translateY(calc(var(--ia, .5) * -9px)) rotate(3deg); } }
 @keyframes idle-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(var(--ic), 0); } 50% { box-shadow: 0 0 26px 6px rgba(var(--ic), var(--ia, .45)); } }
 
 /* 표지급 모션(2026-12-05) */
@@ -490,7 +494,7 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 .ts-live.no-motion .ts-slide .in, .ts-live.no-motion .ts-slide [data-step].on { opacity: 1; }
 .ts-live.no-motion .ts-slide .ts-el.out { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
-  .ts-live .ts-slide.is-active .ts-bg-img, .ts-live .ts-slide.is-active .ts-bg-fx::before, .ts-live .ts-slide.is-active .ts-fxl, .ts-live .ts-slide.is-active .ts-fxl > b, .ts-live .ts-slide.is-active .ts-fxl::before, .ts-live .ts-slide.is-active .ts-kb, .ts-live .ts-slide.is-active .ts-el[data-idle]::after, .ts-live .ts-slide.is-active .ts-trv { animation: none !important; }
+  .ts-live .ts-slide.is-active .ts-bg-img, .ts-live .ts-slide.is-active .ts-bg-fx::before, .ts-live .ts-slide.is-active .ts-fxl, .ts-live .ts-slide.is-active .ts-fxl > b, .ts-live .ts-slide.is-active .ts-fxl::before, .ts-live .ts-slide.is-active .ts-kb, .ts-live .ts-slide.is-active .ts-el[data-idle]::after, .ts-live .ts-slide.is-active .ts-trv, .ts-live .ts-slide.is-active .ts-el[data-idle="float"] > * { animation: none !important; }
 }
 /* 작은 그림(목록·편집 미리보기): 움직임 없이 전부 보이게 */
 .ts-thumb { position: relative; overflow: hidden; background: #000; aspect-ratio: 16 / 9; }
