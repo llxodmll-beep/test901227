@@ -38,14 +38,15 @@ const TS = (() => {
   const EXITS = { fade: '서서히 사라지기', fall: '아래로 떨어지기', zoom: '작아지며 사라지기', none: '바로 사라지기' };
   const TRANSITIONS = { fade: '부드럽게 겹치기', slide: '옆으로 밀어내기', up: '위로 밀어 올리기', cover: '옆에서 덮기', wipe: '닦아내기', zoom: '다가오며 나타나기', blur: '흐려졌다 선명하게', morph: '모핑 (같은 요소가 이동 · 변형)', none: '효과 없음' };
   const TONES = { left: '왼쪽을 어둡게', right: '오른쪽을 어둡게', bottom: '아래를 어둡게', full: '전체를 고르게', none: '덮지 않음' };
-  const THEMES = { paper: '페이퍼 (흰색 · 남색) — 기본', midnight: '미드나잇 (남색 · 청록)', ember: '엠버 (검정 · 주황)', band: '밴드 (흰 바탕 · 평평한 파란 띠)' };
-  const isLight = deck => { const t = themeOf(deck); return t === 'paper' || t === 'band'; }; /* 밝은 테마: paper · band(밝은 규칙을 함께 씀) */
+  const THEMES = { paper: '페이퍼 (흰색 · 남색) — 기본', midnight: '미드나잇 (남색 · 청록)', ember: '엠버 (검정 · 주황)', band: '밴드 (흰 바탕 · 평평한 파란 띠)', warm: '웜 (따뜻한 회색 · 숯색)' };
+  const isLight = deck => { const t = themeOf(deck); return t === 'paper' || t === 'band' || t === 'warm'; }; /* 밝은 테마: paper · band · warm(밝은 규칙을 함께 씀) */
   const themeOf = deck => THEMES[deck && deck.theme] ? deck.theme : 'paper'; // 테마를 정하지 않은 교안은 밝은 테마
   /* 테마 색(engine.css 와 같은 값) — PPTX 내보내기처럼 CSS 를 못 쓰는 곳에서 쓴다 */
   const PALETTE = {
     midnight: { title: '#FFFFFF', fg: '#EAF0F8', muted: '#93A4BC', accent: '#4DEBFF', ink: '#04121F', bg: '#06101E', bg2: '#0B1B33', shade: [6, 16, 30] },
     ember: { title: '#FFFFFF', fg: '#F2ECE6', muted: '#A99C92', accent: '#FF7A29', ink: '#1A0B02', bg: '#0A0A0D', bg2: '#18110E', shade: [10, 10, 13] },
     paper: { title: '#0B1B33', fg: '#1B2A41', muted: '#5C6C84', accent: '#0E5FD8', ink: '#FFFFFF', bg: '#F4F6FA', bg2: '#FFFFFF', shade: [244, 246, 250] },
+    warm: { title: '#1F1B17', fg: '#3A342E', muted: '#776D63', accent: '#2F2A25', ink: '#FFFFFF', bg: '#FAF8F5', bg2: '#F1ECE5', shade: [250, 248, 245] },
     band: { title: '#0B1F3A', fg: '#1F2D3D', muted: '#5B6B7E', accent: '#1F5FBF', ink: '#FFFFFF', bg: '#FFFFFF', bg2: '#F2F5F9', shade: [255, 255, 255] },
   };
   const palette = deck => Object.assign({}, PALETTE[themeOf(deck)], deck.accent ? { accent: deck.accent } : {});
@@ -598,7 +599,7 @@ const TS = (() => {
     webFonts(deck);
     const el = document.createElement('section');
     const hasImg = !!((s.bg && s.bg.src) || (deck.bg && deck.bg.src && !(s.bg && s.bg.off)));
-    el.className = `ts-slide L-${lay} T-${themeOf(deck)}${themeOf(deck) === 'band' ? ' T-paper' : ''}${deck && deck.finish ? ' F-' + String(deck.finish).replace(/[^a-z]/g, '') : ''}${s.bare ? ' is-bare' : ''}${hasImg ? ' has-img' : ''}${lay === 'split' && s.side === 'left' ? ' side-left' : ''}`;
+    el.className = `ts-slide L-${lay} T-${themeOf(deck)}${themeOf(deck) !== 'paper' && isLight(deck) ? ' T-paper' : ''}${deck && deck.finish ? ' F-' + String(deck.finish).replace(/[^a-z]/g, '') : ''}${s.bare ? ' is-bare' : ''}${hasImg ? ' has-img' : ''}${lay === 'split' && s.side === 'left' ? ' side-left' : ''}`;
     el.dataset.id = s.id || ''; el.dataset.index = i; el.dataset.tr = trOf(deck, s); if (ANIMS[s.itemAnim]) el.dataset.ia = s.itemAnim; // 장 유형 항목(클릭마다 나오는 것)의 등장 효과
     if (deck.accent) el.style.setProperty('--accent', deck.accent);
     if (deck.stagger != null && isFinite(+deck.stagger)) el.style.setProperty('--stg', Math.max(0, Math.min(400, +deck.stagger)) + 'ms'); // 장이 열릴 때 요소 순서마다 늦추는 시간
