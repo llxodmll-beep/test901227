@@ -426,6 +426,17 @@
    "theme": "paper",
    "modified": "2026-12-14T13:23:41.000Z",
    "folder": ""
+  },
+  {
+   "id": "TAESTEP 모션 · 효과 레퍼런스",
+   "title": "TAESTEP 모션 · 효과 레퍼런스",
+   "subtitle": "코드로 부르는 효과 사전 — 등장 · 강조 · 퇴장 · 장 넘김 · 배경 · 숫자 · 그래프 · 글자 · 조합",
+   "audience": "교안 제작자(김태의) — 지시용 레퍼런스",
+   "minutes": 20,
+   "slides": 20,
+   "theme": "paper",
+   "folder": "레퍼런스",
+   "modified": "2026-12-14T14:20:34.000Z"
   }
  ]
 }
