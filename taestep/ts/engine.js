@@ -318,15 +318,22 @@ const TS = (() => {
       return `<div class="ts-embed" style="border-radius:${+e.radius || 0}px;${poster ? `background-image:url('${cssUrl(poster)}')` : ''}" data-kind="${p.kind}"><div class="ts-embed-ph"><b>${p.kind === 'web' ? '◎' : '▶'}</b><span>${{ youtube: 'YouTube', vimeo: 'Vimeo', video: '동영상', web: '웹 페이지', none: '영상 · 웹 주소를 넣으세요' }[p.kind]}${p.kind === 'web' ? '<br><small>' + E(String(e.url).slice(0, 60)) + '</small>' : ''}</span></div></div>`; }
     return '';
   }
+  const traceSvg = e => {   /* 빛나는 선: 테두리를 한 번 쭉 긋고(t1), 빛 머리(t2)가 계속 돈다 — 상자 크기 그대로(1920 기준 px) */
+    const w = Math.max(2, +e.w || 0), h = Math.max(2, +e.h || 0);
+    const r = Math.min(w / 2, h / 2, Math.max(0, +(e.idleR != null ? e.idleR : e.type === 'shape' ? (e.shape === 'ellipse' ? 9999 : e.shape === 'rect' ? 0 : (e.radius == null ? 22 : e.radius)) : e.radius || 0)));
+    const a = 1, b = 1, W = w - 1, H = h - 1, q = Math.max(0, Math.min(r, (W - a) / 2, (H - b) / 2));   /* 둥근 사각형 경로(path — 사파리도 pathLength 를 따름), 왼쪽 위에서 시계 방향 */
+    const d = `M${a + q} ${b}H${W - q}${q ? `A${q} ${q} 0 0 1 ${W} ${b + q}` : ''}V${H - q}${q ? `A${q} ${q} 0 0 1 ${W - q} ${H}` : ''}H${a + q}${q ? `A${q} ${q} 0 0 1 ${a} ${H - q}` : ''}V${b + q}${q ? `A${q} ${q} 0 0 1 ${a + q} ${b}` : ''}Z`;
+    return `<svg class="ts-trace" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path class="t1" d="${d}" pathLength="100"/><path class="t3" d="${d}" pathLength="100"/><path class="t2" d="${d}" pathLength="100"/></svg>`;
+  };
   const elStyle = e => `${e.alpha != null && +e.alpha < 1 ? `--op:${+e.alpha};` : ''}left:${+e.x || 0}px;top:${+e.y || 0}px;width:${Math.max(0, +e.w || 0)}px;height:${Math.max(0, +e.h || 0)}px;${e.rot ? `rotate:${+e.rot}deg;` : ''}${e.shadow ? 'filter:drop-shadow(0 18px 34px rgba(0,0,0,.45));' : ''}`;
   function elHtml(e, c, opts) {
     if (e.hide && !(opts && opts.edit)) return '';
     const step = Math.max(0, Math.round(+e.step || 0)); const an = ANIMS[e.anim] ? e.anim : 'rise';
     const at = `${step ? ` data-step="${step}"` : ''} data-anim="${an}"${EMPHS[e.emph] ? ` data-emph="${e.emph}"${+e.emphAt > step ? ` data-emph-at="${Math.round(+e.emphAt)}"` : ''}` : ''}${+e.exit > step ? ` data-exit="${Math.round(+e.exit)}" data-exit-anim="${EXITS[e.exitAnim] ? e.exitAnim : 'fade'}"` : ''}`;
-    const IDLES = { shine: 1, ripple: 1, glow: 1, travel: 1, float: 1 };   /* float(2026-12-14: 이모티콘 · 작은 그림이 둥둥 떠서 살짝 기울어짐, idleA = 높이) */   /* travel(가는 선 · 화살 위로 빛 점이 흐름, idleRev 면 반대 방향) */   /* 등장한 뒤에도 계속 움직임(idle): shine(빛 띠가 지나감) · ripple(테두리 물결) · glow(은은한 빛 숨쉬기) — 색 idleC(r,g,b), 반지름 idleR, 시작 idleAt(초), 주기 idleP(초) */
+    const IDLES = { shine: 1, ripple: 1, glow: 1, travel: 1, float: 1, trace: 1 };   /* trace(2026-12-14): 글 상자 테두리에 빛나는 선이 쭉 그어진 뒤, 빛 머리가 테두리를 따라 돎 */   /* float(2026-12-14: 이모티콘 · 작은 그림이 둥둥 떠서 살짝 기울어짐, idleA = 높이) */   /* travel(가는 선 · 화살 위로 빛 점이 흐름, idleRev 면 반대 방향) */   /* 등장한 뒤에도 계속 움직임(idle): shine(빛 띠가 지나감) · ripple(테두리 물결) · glow(은은한 빛 숨쉬기) — 색 idleC(r,g,b), 반지름 idleR, 시작 idleAt(초), 주기 idleP(초) */
     const idle = IDLES[e.idle] ? ` data-idle="${e.idle}"` : '';
     const idleSt = idle ? `--ir:${Math.max(0, +(e.idleR != null ? e.idleR : e.type === 'shape' ? (e.shape === 'ellipse' ? 9999 : e.shape === 'rect' ? 0 : (e.radius == null ? 22 : e.radius)) : e.radius || 0))}px;--ic:${/^\d{1,3},\s*\d{1,3},\s*\d{1,3}$/.test(e.idleC || '') ? e.idleC : '255,255,255'};--idd:${Math.max(0, +e.idleAt || 0)}s;--idp:${Math.max(1, +e.idleP || 8)}s;--ia:${Math.max(.05, Math.min(1, +e.idleA || .5))};${e.idleRev ? '--idr:reverse;' : ''}` : '';
-    return `<div class="ts-el ts-el-${E(e.type)}${step ? '' : ' in'}${e.hide ? ' is-hidden' : ''}${e.lock ? ' is-locked' : ''}${e.link ? ' has-link' : ''}" data-el="${E(e.id)}"${e.link ? ` data-link="${E(e.link)}"` : ''}${at}${idle} style="${elStyle(e)}${idleSt}--dur:${+e.dur > 0 ? +e.dur : .8}s;--delay:${+e.delay > 0 ? +e.delay : 0}s;--i:${c.i++}">${elInner(e)}</div>`;
+    return `<div class="ts-el ts-el-${E(e.type)}${step ? '' : ' in'}${e.hide ? ' is-hidden' : ''}${e.lock ? ' is-locked' : ''}${e.link ? ' has-link' : ''}" data-el="${E(e.id)}"${e.link ? ` data-link="${E(e.link)}"` : ''}${at}${idle} style="${elStyle(e)}${idleSt}--dur:${+e.dur > 0 ? +e.dur : .8}s;--delay:${+e.delay > 0 ? +e.delay : 0}s;--i:${c.i++}">${elInner(e)}${e.idle === 'trace' ? traceSvg(e) : ''}</div>`;
   }
 
   /* 교안이 쓰는 웹 글꼴(deck.fonts: Google Fonts 이름)을 한 번만 불러온다 — 옮겨 온 교안의 명조 제목 등. 인터넷이 없으면 기기 글꼴로 보인다 */
