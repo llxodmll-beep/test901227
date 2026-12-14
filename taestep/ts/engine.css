@@ -327,7 +327,10 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 .ts-live .ts-slide.is-active[data-tr="blur"] { animation: t-blur-in .9s ease both; } .ts-live .ts-slide.is-leaving[data-leave="blur"] { animation: t-blur-out .9s ease both; }
 /* 모핑: 앞 장은 배경만 남아 흐려지고, 같은 요소는 자리 · 크기가 이어진다 */
 .ts-live .ts-slide.is-leaving[data-leave="morph"] > :not(.ts-bg) { visibility: hidden; }
+/* 2026-12-14: 부드럽게 겹치기 · 모핑은 앞 장을 그대로 둔 채 새 장이 위에서 나타난다 — 둘이 함께 흐려져 화면이 잠깐 어두워지던(깜빡임) 것을 없앰 */
+.ts-live .ts-slide.is-leaving[data-leave="fade"], .ts-live .ts-slide.is-leaving[data-leave="morph"] { animation: t-hold .75s linear both; }
 .ts-live .ts-slide.is-active.morphing > .ts-bg { animation: t-fade-in .7s ease both; }
+.ts-live .ts-slide.is-active.morphing { background: transparent; } /* 새 장의 바탕색이 앞 장을 가리지 않게 — 배경 그림이 앞 장 위로 겹쳐 나타난다 */
 .ts-live .ts-slide .in, .ts-live .ts-slide [data-step] { opacity: 0; }
 .ts-live .ts-slide.is-active .in { animation: ts-rise .95s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * var(--stg, 95ms) + 220ms); }
 /* 요소별 모션: 효과(data-anim) · 속도(--dur) · 지연(--delay) */
@@ -572,7 +575,7 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .ts-live .ts-slide.is-active .ts-el[data-anim="chars"].in { --d0: calc(var(--i, 0) * var(--stg, 95ms) + 220ms + var(--delay, 0s)); }
 .ts-live .ts-slide.is-active .ts-el[data-anim="chars"].on { --d0: var(--delay, 0s); }
 .ts-live .ts-slide.is-active .ts-el[data-anim="chars"]:is(.in, .on) .ch { animation: ch-in 1s cubic-bezier(.2, .75, .2, 1) backwards; animation-delay: calc(var(--d0, 0s) + var(--ci, 0) * 42ms); transform-origin: 50% 80%; }
-@keyframes ch-in { 0% { opacity: 0; transform: translate3d(0, .5em, 0) rotateX(-75deg) scale(.9); filter: blur(12px); } 55% { opacity: 1; filter: blur(0); text-shadow: 0 0 .5em rgba(255, 170, 110, .85); } 100% { opacity: 1; transform: none; filter: none; text-shadow: none; } }
+@keyframes ch-in { 0% { opacity: 0; transform: translate3d(0, .45em, 0) rotateX(-60deg); } 60% { opacity: 1; } 100% { opacity: 1; transform: none; } } /* 2026-12-14: 번짐 · 주황 빛(반짝임) 뺌 */
 .ts-live .ts-slide .ts-el.quick .ch, .ts-live.no-motion .ts-el .ch { animation: none !important; opacity: 1; }
 
 /* ---------- 살아 있는 장치(widget) ---------- */
