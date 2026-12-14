@@ -161,7 +161,7 @@
     }
   }
   /* 요소 칸 */
-  const TYPE = { text: '글상자', image: '그림', shape: '도형', line: '선', icon: '아이콘', table: '표', chart: '차트', dpv: '옮겨 온 요소', embed: '영상 · 웹' };
+  const TYPE = { text: '글상자', image: '그림', shape: '도형', line: '선', icon: '아이콘', table: '표', chart: '차트', dpv: '옮겨 온 요소', embed: '영상 · 웹', widget: '살아 있는 장치' };
   const pal = () => TS.palette(deck);
   const swatch = (key, label, val, none) => `<div class="f"><span>${label}</span><div class="sws" data-ck="${key}">${none ? `<button data-cv="" class="none${!val || val === 'none' ? ' on' : ''}" title="없음"></button>` : ''}${['title', 'fg', 'muted', 'accent', 'ink', 'bg2'].map(t => `<button data-cv="${t}" class="${val === t ? 'on' : ''}" style="background:${pal()[t]}" title="테마 색 (테마를 바꾸면 함께 바뀜)"></button>`).join('')}${['#FF5A5F', '#FFC56B', '#3DDC97'].map(c => `<button data-cv="${c}" class="${val === c ? 'on' : ''}" style="background:${c}"></button>`).join('')}<input type="color" data-cc="${key}" value="${/^#[0-9a-f]{6}$/i.test(val || '') ? val : '#4DEBFF'}" title="직접 고르기"></div></div>`;
   const numIn = (k, label, v, step) => `<label class="f"><span>${label}</span><input type="number" data-p="${k}" step="${step || 1}" value="${v}"></label>`;

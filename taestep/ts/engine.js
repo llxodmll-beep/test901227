@@ -32,7 +32,7 @@ const TS = (() => {
   const ITEM_LABEL = { k: '꼬리표', v: '숫자', u: '단위', t: '제목', d: '설명' };
   const MOTIONS = { 'zoom-in': '천천히 다가가기', 'zoom-out': '천천히 물러나기', 'pan-left': '왼쪽으로 흐르기', 'pan-right': '오른쪽으로 흐르기', rise: '위로 떠오르기', fall: '아래로 내려가기', none: '움직임 없음' };
   /* 모션: 요소가 나타나는 효과 · 강조 · 사라지는 효과 · 장 넘김 */
-  const ANIMS = { rise: '아래에서 떠오르기', fade: '서서히 나타나기', drop: '위에서 내려오기', left: '왼쪽에서', right: '오른쪽에서', zoom: '커지며 나타나기', pop: '튀어나오기', wipe: '닦아내듯', blur: '흐림에서 선명하게', flip: '넘기듯', none: '효과 없이 바로' };
+  const ANIMS = { rise: '아래에서 떠오르기', fade: '서서히 나타나기', drop: '위에서 내려오기', left: '왼쪽에서', right: '오른쪽에서', zoom: '커지며 나타나기', pop: '튀어나오기', wipe: '닦아내듯', blur: '흐림에서 선명하게', flip: '넘기듯', chars: '글자마다 차례로', none: '효과 없이 바로' };
   const EMPHS = { pulse: '두근(커졌다 돌아옴)', shake: '흔들기', glow: '빛나기', blink: '깜빡임' };
   const EXITS = { fade: '서서히 사라지기', fall: '아래로 떨어지기', zoom: '작아지며 사라지기', none: '바로 사라지기' };
   const TRANSITIONS = { fade: '부드럽게 겹치기', slide: '옆으로 밀어내기', up: '위로 밀어 올리기', cover: '옆에서 덮기', wipe: '닦아내기', zoom: '다가오며 나타나기', blur: '흐려졌다 선명하게', morph: '모핑 (같은 요소가 이동 · 변형)', none: '효과 없음' };
@@ -279,7 +279,80 @@ const TS = (() => {
     return `<svg class="ts-chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" height="100%">${g}</svg>`;
   }
   const METALS = { gold: '금색 금속', silver: '은색 금속' }; /* 글상자 metal: 금속 질감 글자(발표 화면에서 빛이 천천히 흐름) */
+  /* ---------- 살아 있는 장치(widget · 2026-12-14): 발표 중에 바늘이 돌고, 누르면 값이 바뀌고, 시계가 흐른다 ----------
+     kind: gauge(압력계 — 값 value · 답 보이는 클릭 ans) · airtime(공기 사용시간 계산 — 용기 L · bar · 분당 호흡량) · rotation(실습 회전 시계 — 조 · 시작 분 · 회전 길이)
+     설정은 data-cfg(JSON). 안의 data-step 은 장의 클릭 단계와 함께 나온다. 편집 화면 · 미리보기 그림에서는 마지막 모습으로 보인다 */
+  const WG = {};
+  const wgCfg = n => { try { return JSON.parse(n.dataset.cfg || '{}'); } catch (x) { return {}; } };
+  const comma = v => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  WG.gauge = {
+    html(e) { const max = +e.max || 300, v = Math.max(0, Math.min(max, +e.value || 0)); const A = x => -135 + 270 * x / max; const P = (x, r) => { const a = (A(x) - 90) * Math.PI / 180; return [200 + r * Math.cos(a), 200 + r * Math.sin(a)]; };
+      const arc = (a0, a1, r) => { const p = P(a0, r), q = P(a1, r); return `M${p[0].toFixed(1)} ${p[1].toFixed(1)}A${r} ${r} 0 ${A(a1) - A(a0) > 180 ? 1 : 0} 1 ${q[0].toFixed(1)} ${q[1].toFixed(1)}`; };
+      let tk = ''; for (let x = 0; x <= max; x += 10) { const big = x % 50 === 0; const a = P(x, 166), b = P(x, big ? 140 : 152); tk += `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${big ? '#e9eef6' : '#8193ad'}" stroke-width="${big ? 4 : 2}" stroke-linecap="round"/>`; }
+      let nb = ''; for (let x = 0; x <= max; x += 50) { const p = P(x, 100); nb += `<text x="${p[0].toFixed(1)}" y="${(p[1] + 11).toFixed(1)}" text-anchor="middle" font-size="31" font-weight="700" fill="#dfe7f2" font-family="var(--mono, monospace)">${x}</text>`; }
+      const red = +e.red || 80, grn = +e.green || 270, id = 'g' + String(e.id || 'x').replace(/\W/g, '');
+      return `<svg class="wg-gsvg${v < red ? ' low' : ''}" viewBox="0 0 400 400" width="100%" height="100%" aria-label="압력계"><defs><linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f7fb"/><stop offset=".35" stop-color="#7d8798"/><stop offset=".55" stop-color="#e3e8ef"/><stop offset="1" stop-color="#3a4250"/></linearGradient><radialGradient id="${id}f" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#1b2f52"/><stop offset="1" stop-color="#060d1a"/></radialGradient><radialGradient id="${id}c" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#58616f"/></radialGradient><filter id="${id}g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+        <circle cx="200" cy="206" r="198" fill="#000" opacity=".45" filter="url(#${id}g)"/><circle cx="200" cy="200" r="196" fill="url(#${id}b)"/><circle cx="200" cy="200" r="182" fill="#0b1426"/><circle cx="200" cy="200" r="176" fill="url(#${id}f)"/>
+        <path d="${arc(0, red, 158)}" stroke="#ff4d4f" stroke-width="16" fill="none" class="wg-zr"/><path d="${arc(red, grn, 158)}" stroke="#3b4b66" stroke-width="16" fill="none"/><path d="${arc(grn, max, 158)}" stroke="#2fd07a" stroke-width="16" fill="none"/>
+        ${tk}${nb}<text x="200" y="292" text-anchor="middle" font-size="30" fill="#9fb0c8" font-weight="600">bar</text>
+        <text class="wg-read" x="200" y="352" text-anchor="middle" font-size="46" font-weight="800" fill="#fff" font-family="var(--mono, monospace)">${v}</text>
+        <g class="wg-ndl" style="transform:rotate(${A(0)}deg)" data-to="${A(v)}" data-from="${A(0)}"><g class="wg-ndl-q"><path d="M200 46 L208 200 L200 226 L192 200 Z" fill="#ff7a45"/><path d="M200 46 L204 200 L200 214 Z" fill="#ffd2b8" opacity=".55"/></g></g>
+        <circle cx="200" cy="200" r="22" fill="url(#${id}c)"/><circle cx="200" cy="200" r="8" fill="#1a2233"/>
+        <path d="M58 150 A150 150 0 0 1 342 150 A190 120 0 0 0 58 150Z" fill="#fff" opacity=".07"/></svg>`; },
+    sync(n, c, step, on) { const g = n.querySelector('.wg-ndl'); if (!g) return; const shown = on && step >= (+c.step || 0); g.style.transform = `rotate(${shown ? g.dataset.to : g.dataset.from}deg)`; n.classList.toggle('ans', !!(on && c.ans && step >= +c.ans)); n.classList.toggle('lit', shown); }
+  };
+  WG.airtime = {
+    rates: (c) => Array.isArray(c.rates) ? c.rates : [[40, '가만히 앉아 숨 쉴 때', 3], [80, '긴장하고 계단을 오를 때', 4]],
+    html(e) { const c = e; const V = +c.vol || 6.8, P = +c.bar || 300, T = V * P; const rs = WG.airtime.rates(c); const mx = +c.scale || 60;
+      const bars = rs.map((r, i) => `<div class="wa-row${i ? ' hot' : ''}" data-step="${r[2]}" data-i="${i}"><div class="wa-lb"><b>${E(r[1])}</b><span class="wa-rt">1분에 <em>${r[0]}</em> L</span></div><div class="wa-bar"><i style="--p:${Math.min(1, Math.floor(T / r[0]) / mx)}"></i>${[10, 20, 30, 40, 50].filter(x => x < mx).map(x => `<s style="left:${x / mx * 100}%"></s>`).join('')}</div><div class="wa-min">≈ <b>${Math.floor(T / r[0])}</b> 분</div></div>`).join('');
+      return `<div class="wa"><div class="wa-cyl"><div class="wa-tank"><i class="wa-air" style="--lv:${P / 300}"></i><i class="wa-gloss"></i><i class="wa-neck"></i></div><div class="wa-cap"><b class="wa-v">${V}</b> L 용기</div></div>
+        <div class="wa-main"><div class="wa-cap2">${E(c.cap || '교재 예시 · 6.8 L 용기를 300 bar 로 채웠을 때')}</div>
+        <div class="wa-eq"><span data-step="1"><b class="wa-v">${V}</b><small>L</small></span><span class="op" data-step="1">×</span><span data-step="1"><b class="wa-p">${P}</b><small>bar</small></span><span class="op" data-step="2">=</span><span class="wa-tot" data-step="2">약 <b class="wa-t">${comma(T)}</b><small>L</small></span></div>
+        <div class="wa-bars">${bars}</div>
+        <div class="wa-ui" data-step="${Math.max(...rs.map(r => r[2]))}"><span class="wa-q">직접 바꿔 보기</span><span class="wa-g" data-k="bar">${(c.bars || [300, 270, 200, 150]).map(b => `<button type="button" data-v="${b}"${b === P ? ' class="on"' : ''}>${b} bar</button>`).join('')}</span><span class="wa-g" data-k="rate">${(c.rateOpts || [50, 60, 80]).map(b => `<button type="button" data-v="${b}"${b === rs[rs.length - 1][0] ? ' class="on"' : ''}>${b} L</button>`).join('')}</span></div>
+        <div class="wa-foot" data-step="${Math.max(...rs.map(r => r[2]))}">${E(c.foot || '제품에 적힌 시간은 가만히 숨 쉴 때 기준 — 실제로는 훨씬 짧아집니다')}</div></div></div>`; },
+    init(n, c) { const st = { V: +c.vol || 6.8, P: +c.bar || 300, R: WG.airtime.rates(c).map(r => r[0]) };
+      const draw = () => { const T = st.V * st.P, mx = +c.scale || 60; n.querySelector('.wa-air').style.setProperty('--lv', st.P / 300); n.querySelector('.wa-p').textContent = st.P; n.querySelector('.wa-t').textContent = comma(T);
+        n.querySelectorAll('.wa-row').forEach((row, i) => { const m = Math.floor(T / st.R[i]); row.querySelector('.wa-rt em').textContent = st.R[i]; row.querySelector('.wa-min b').textContent = m; row.querySelector('.wa-bar i').style.setProperty('--p', Math.min(1, m / mx)); });
+        n.querySelectorAll('.wa-g button').forEach(b => b.classList.toggle('on', +b.dataset.v === (b.parentNode.dataset.k === 'bar' ? st.P : st.R[st.R.length - 1]))); };
+      n.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; ev.stopPropagation(); const k = b.parentNode.dataset.k, v = +b.dataset.v; if (k === 'bar') st.P = v; else st.R[st.R.length - 1] = v; draw(); n.classList.remove('bump'); void n.offsetWidth; n.classList.add('bump'); b.blur(); });
+      n._reset = () => { st.P = +c.bar || 300; st.R = WG.airtime.rates(c).map(r => r[0]); draw(); }; },
+    sync(n, c, step, on) { if (step === 0 && n._reset) n._reset(); n.classList.toggle('full', on && step >= 1); }
+  };
+  /* 실습 회전 시계: 교육 시작부터 지난 시간으로 지금 조 · 단계 · 남은 시간을 보여 준다. 시작 시각은 이 기기에 남는다(다시 열어도 이어짐) */
+  WG.rotation = {
+    html(e) { const g = Array.isArray(e.groups) ? e.groups : []; const len = +e.len || 12, s0 = +e.start || 28; const hm = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+      return `<div class="wr"><div class="wr-hd"><span>${E(e.cap || '회전표 · 교육 시작부터 지난 시간')}</span><b class="wr-clock">—:—</b></div>
+        <div class="wr-rows">${g.map((x, i) => `<div class="wr-row" data-i="${i}"><i class="wr-fill"></i><b class="wr-no">${i + 1}조</b><span class="wr-tm">${hm(s0 + i * len)} – ${hm(s0 + (i + 1) * len)}</span><span class="wr-pp">${E(x)}</span><span class="wr-tag"></span></div>`).join('')}</div>
+        <div class="wr-ft"><span class="wr-now">▶ 를 누르면 실습 시계가 갑니다</span><span class="wr-btns"><button type="button" data-a="go" title="실습 시작(교육 ${s0}분째부터) · 다시 누르면 멈춤">▶ 시작</button><button type="button" data-a="m" title="1분 되돌리기">−1분</button><button type="button" data-a="p" title="1분 앞으로">+1분</button><button type="button" data-a="snd" title="회전 · 대기 알림 소리 켜기/끄기">🔔</button><button type="button" data-a="x" title="처음 상태로">↺</button></span></div></div>`; },
+    init(n, c) { const K = 'taestep:wg-rot:' + (c.key || c.id || 'x'); const len = (+c.len || 12) * 60, s0 = (+c.start || 28) * 60, G = (c.groups || []).length; const ph = Array.isArray(c.phases) ? c.phases : [];
+      const ld = () => { try { return JSON.parse(localStorage.getItem(K) || '{}'); } catch (x) { return {}; } }; const sv = o => { try { localStorage.setItem(K, JSON.stringify(o)); } catch (x) { } };
+      let S = ld(); if (S.snd == null) S.snd = 1; let last = null;
+      const el = () => S.t0 ? (S.pz ? S.pz : Date.now()) / 1000 - S.t0 : null; /* 교육 시작부터 지난 초 */
+      const beep = (k) => { if (!S.snd) return; try { const A = WG._ac || (WG._ac = new (window.AudioContext || window.webkitAudioContext)()); const t = A.currentTime; (k === 'turn' ? [660, 880, 990] : [740, 740]).forEach((f, i) => { const o = A.createOscillator(), v = A.createGain(); o.type = 'sine'; o.frequency.value = f; v.gain.setValueAtTime(0, t + i * .22); v.gain.linearRampToValueAtTime(.18, t + i * .22 + .02); v.gain.exponentialRampToValueAtTime(.001, t + i * .22 + .5); o.connect(v).connect(A.destination); o.start(t + i * .22); o.stop(t + i * .22 + .55); }); } catch (x) { } };
+      const f2 = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`, f3 = s => `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+      const slide = () => n.closest('.ts-slide');
+      const hot = p => { const sl = slide(); if (sl) ph.forEach(x => { const d = x[3] && sl.querySelector(`.ts-el[data-el="${x[3]}"]`); if (d) d.classList.toggle('wg-hot', x === p); }); };
+      const paint = () => { const s = el(); const run = !!S.t0 && !S.pz; const go = n.querySelector('[data-a="go"]'); go.textContent = !S.t0 ? '▶ 시작' : S.pz ? '▶ 이어서' : '⏸ 멈춤'; n.querySelector('[data-a="snd"]').classList.toggle('off', !S.snd); n.classList.toggle('run', run);
+        n.querySelector('.wr-clock').textContent = s == null ? '—:—' : f3(Math.max(0, s)); let now = '▶ 를 누르면 실습 시계가 갑니다', ci = -1, pc = null, nx = -1;
+        n.querySelectorAll('.wr-row').forEach((r, i) => { const a = s0 + i * len, b = a + len; const st = s == null ? '' : s >= b ? 'done' : s >= a ? 'cur' : a - s <= 120 ? 'next' : ''; r.className = 'wr-row' + (st ? ' ' + st : ''); r.style.setProperty('--p', st === 'cur' ? ((s - a) / len).toFixed(4) : st === 'done' ? 1 : 0);
+          r.querySelector('.wr-tag').textContent = st === 'done' ? '✓ 끝' : st === 'cur' ? f2(b - s) + ' 남음' : st === 'next' ? '대기선으로' : '';
+          if (st === 'cur') { ci = i; const t = s - a; pc = ph.find(x => t >= x[0] * 60 && t < x[1] * 60) || null; now = `지금 ${i + 1}조${pc ? ' · ' + pc[2] : ''}`; } if (st === 'next') nx = i; });
+        if (ci < 0 && s != null) now = s < s0 ? `실습 시작까지 ${f2(s0 - s)}${nx >= 0 ? ' · 1조 대기선으로' : ''}` : '실습 끝 · 장비 정리 · 활동지 풀이';
+        hot(pc); n.querySelector('.wr-now').textContent = now;
+        const sig = { ci, pn: pc ? pc[2] : '', nx }; if (last && run) { if (sig.ci !== last.ci || (sig.nx >= 0 && last.nx < 0)) beep('turn'); else if (sig.pn !== last.pn) beep('ph'); } last = sig; };
+      n.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; ev.stopPropagation(); b.blur(); const a = b.dataset.a; const now = Date.now() / 1000;
+        if (a === 'go') { if (!S.t0) { S.t0 = now - s0; S.pz = 0; beep('turn'); } else if (S.pz) { S.t0 += now - S.pz / 1000; S.pz = 0; } else S.pz = Date.now(); }
+        if (a === 'm' && S.t0) S.t0 += 60; if (a === 'p' && S.t0) S.t0 -= 60; if (a === 'snd') S.snd = S.snd ? 0 : 1; if (a === 'x') { if (S.t0 && !confirm('실습 시계를 처음 상태로 돌릴까요?')) return; S = { snd: S.snd }; }
+        if (a === 'go' && S.snd) { try { (WG._ac || (WG._ac = new (window.AudioContext || window.webkitAudioContext)())).resume(); } catch (x) { } }
+        sv(S); last = null; paint(); });
+      paint(); n._tick = setInterval(() => { if (!n.isConnected) return clearInterval(n._tick); paint(); }, 1000); },
+    sync() { }
+  };
+  function wgHtml(e) { const k = WG[e.kind]; const cfg = Object.assign({}, e); delete cfg.html; return `<div class="ts-wg wg-${E(e.kind || '')}" data-kind="${E(e.kind || '')}" data-cfg="${E(JSON.stringify(cfg))}">${k ? k.html(e) : ''}</div>`; }
+  function wgSync(el, step, total) { el.querySelectorAll('.ts-wg').forEach(n => { const k = WG[n.dataset.kind]; if (!k) return; const c = wgCfg(n); if (!n._init && k.init && el.closest && el.closest('.ts-live')) { n._init = 1; k.init(n, c); } if (k.sync) k.sync(n, c, step, true, total); }); }
   function elInner(e) {
+    if (e.type === 'widget') return wgHtml(e);
     if (e.type === 'text') {
       const st = `font-size:${+e.fs || 32}px;color:${col(e.color || 'fg')};text-align:${E(e.align || 'left')};line-height:${+e.lh || 1.4};font-weight:${+e.weight || 400};${e.font === 'mono' ? 'font-family:var(--mono);' : e.font === 'serif' ? "font-family:'Noto Serif KR','Nanum Myeongjo',serif;" : ''}${e.ls ? `letter-spacing:${+e.ls}em;` : ''}${e.outline ? `-webkit-text-stroke:3px ${col(e.color || 'accent')};color:transparent;` : ''}justify-content:${{ middle: 'center', bottom: 'flex-end' }[e.valign] || 'flex-start'};${e.fill ? `background:${col(e.fill)};padding:${+e.pad || 0}px;border-radius:${+e.radius || 0}px;` : ''}`;
       return `<div class="tx${METALS[e.metal] ? ' metal metal-' + e.metal : ''}" style="${st}"><div class="tx-in">${clean(e.html)}</div></div>`;
@@ -341,6 +414,8 @@ const TS = (() => {
   function webFonts(deck) { (Array.isArray(deck && deck.fonts) ? deck.fonts : []).forEach(f => { f = String(f); if (fontSeen.has(f) || !/^[A-Za-z0-9 ]{2,40}$/.test(f) || typeof document === 'undefined') return; fontSeen.add(f);
     const l = document.createElement('link'); l.rel = 'stylesheet'; if (f === 'KaTeX') { l.href = 'ts/vendor/katex/katex.min.css'; /* 수식 글꼴은 앱에 넣어 둠 (KaTeX, MIT) */ l.dataset.tsFont = f; document.head.appendChild(l); return; } if (f === 'Noto Serif KR') { const k = document.createElement('link'); k.rel = 'stylesheet'; k.href = 'ts/fonts-serif.css'; k.dataset.tsFont = f + ' (앱)'; document.head.appendChild(k); } /* 굵은 명조는 앱에 들어 있다. 다른 굵기는 아래 Google Fonts 에서 */ const w = FONT_W[f]; l.href = 'https://fonts.googleapis.com/css2?family=' + f.replace(/ /g, '+') + (w ? ':wght@' + w : '') + '&display=swap'; l.dataset.tsFont = f; document.head.appendChild(l); }); }
   const FONT_W = { 'Noto Serif KR': '400;700;900', 'Noto Sans KR': '300;400;500;700;900', 'Nanum Gothic': '400;700;800', 'Nanum Myeongjo': '400;700;800', 'IBM Plex Sans KR': '300;400;600;700', 'Gothic A1': '300;400;600;800', 'Gowun Batang': '400;700', 'Hahmlet': '300;400;600;800', 'Sunflower': '300;500;700', 'Dongle': '300;400;700', 'Gaegu': '300;400;700', 'Nanum Gothic Coding': '400;700' };
+  /* 글자마다 차례로(chars): 낱말은 붙여 두고(줄이 낱말 중간에서 안 끊기게) 글자마다 --ci 순서를 준다. 편집 화면에서는 나누지 않는다(저장되는 글에 섞이지 않게) */
+  function splitChars(root) { let k = 0; const walk = nd => { [...nd.childNodes].forEach(c => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) { f.appendChild(document.createTextNode(w)); return; } const wd = document.createElement('span'); wd.className = 'wd'; [...w].forEach(ch => { const x = document.createElement('span'); x.className = 'ch'; x.style.setProperty('--ci', k++); x.textContent = ch; wd.appendChild(x); }); f.appendChild(wd); }); c.replaceWith(f); } else if (c.nodeType === 1 && !c.hasAttribute('data-count')) walk(c); }); }; walk(root); }
   function slideEl(deck, s, i, total, opts) {
     const lay = R[s.layout] ? s.layout : 'bullets'; const L = LAYOUTS[lay];
     webFonts(deck);
@@ -356,6 +431,7 @@ const TS = (() => {
       + (s.source ? `<div class="ts-source"${A('source')}>${F(s.source)}</div>` : '')
       + `<footer class="ts-foot"><span class="ts-mark">${MARK}</span><span class="ts-foot-t">${E(deck.footer || deck.title || '')}</span><span class="ts-foot-n">${pad(i + 1)}<b>/</b>${pad(total)}</span></footer><div class="ts-prog" style="width:${(i + 1) / total * 100}%"></div>`;
     el.querySelectorAll('[data-pg]').forEach(n => { n.textContent = n.dataset.pg === 'n' ? i + 1 : total; });
+    if (!(opts && opts.edit)) el.querySelectorAll('.ts-el[data-anim="chars"] .tx-in').forEach(splitChars);
     return el;
   }
   /* 내용이 넘치면 본문만 줄여서 한 장 안에 넣는다 (화면에 붙은 뒤에 불러야 함) */
@@ -404,8 +480,8 @@ const TS = (() => {
     const undo = n => { q(`[data-step="${n}"]`).forEach(x => x.classList.remove('on', 'quick', 'done', 'em')); q(`[data-emph-at="${n}"]`).forEach(x => x.classList.remove('em')); q(`[data-exit="${n}"]`).forEach(x => x.classList.remove('out', 'quick')); };
     return (el._live = { total, get step() { return step; },
       reset(all) { q('.mo').forEach(x => x.classList.remove('mo')); q('[data-step]').forEach(x => x.classList.remove('on', 'quick')); q('.ts-el').forEach(x => x.classList.remove('done', 'em', 'out', 'quick')); q('[data-count]').forEach(x => { x._done = false; }); step = 0;
-        if (still()) q('.ts-el.in').forEach(x => x.classList.add('done')); if (all) { q('.ts-el.in').forEach(x => x.classList.add('done')); for (let n = 1; n <= total; n++) apply(n, true); step = total; } },
-      next() { if (step >= total) return false; step++; apply(step); return true; }, prev() { if (step <= 0) return false; undo(step); step--; return true; } });
+        if (still()) q('.ts-el.in').forEach(x => x.classList.add('done')); if (all) { q('.ts-el.in').forEach(x => x.classList.add('done')); for (let n = 1; n <= total; n++) apply(n, true); step = total; } wgSync(el, step, total); },
+      next() { if (step >= total) return false; step++; apply(step); wgSync(el, step, total); return true; }, prev() { if (step <= 0) return false; undo(step); step--; wgSync(el, step, total); return true; } });
   }
   /* 모핑: 앞 장(a)과 지금 장(b)에 같은 요소(같은 id)가 있으면 앞 장의 자리 · 크기 · 기울기에서 지금 자리로 부드럽게 옮긴다 */
   function morph(a, b) {
