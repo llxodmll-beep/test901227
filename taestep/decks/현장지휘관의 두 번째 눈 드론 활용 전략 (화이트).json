@@ -28233,7 +28233,7 @@
    "id": "dronenews",
    "layout": "free",
    "bare": true,
-   "notes": "[최신 동향 · 1분 30초] UPDATE 2026. 12. 14. — 정부·소방 / 군 / 민간 3칸, 새 소식이 오면 그 칸이 밀려남(CLAUDE.md 규칙).\n클릭① 정부·소방: 울산소방본부 AI 인명구조·수색 드론 — 2026.12.11 오후 남구 태화강변(남부소방서 인근) 시연. 대원이 수색 구역을 정하고 시작 버튼만 누르면 드론이 자율비행으로 수색, AI 영상분석이 요구조자를 찾아 위치정보를 구조대에 전송. 시연에서 이륙 3분 만에 발견(부산일보 보도 — 다른 매체로는 교차 확인 안 됨, 화면에는 넣지 않음). 과기정통부 '2024 부처협업 AI 확산' 과제, 2024~2026년 총 47억 3천만 원. 내년부터 119특수대응단에 2대 배치 예정(전국 소방 최초) — 아직 배치 전 단계. → 조종하며 화면을 들여다보던 대원이, 구역을 맡기고 구조에 집중.\n클릭② 군: 국방드론본부 출범(2026.11.1 출범, 11.2 경기 포천 창설식) — 드론작전사령부 해체, 국방부 직할. 드론·대드론 작전개념 발전·전력소요 검토·기술 실증·획득 지원·민군 협력. 타격 등 작전 임무는 각 군(육·공·해병)으로, 합참 통합 지휘. 6.26 '국방 드론·대드론 발전 정책'의 후속 조치. → '전담 부대'에서 '모든 부대의 기본 장비'로.\n클릭③ 민간: KAIST 글로벌기술사업화센터(GCC)·㈜지오소나 AI 수상드론 — 2026.12.7 서울 한강 서울함공원 일대에서 하천 실종자 수색 최종 기술검증(PoC). 경찰청 1차 실증 의견을 반영한 새 수상드론과 개선된 지상관제시스템 시연. 사이드스캔소나(음파로 물속 물체를 영상화)와 열영상카메라를 함께 실어 흙탕물·야간에도 탐색. 중소벤처기업부 '정부 첫 실증·구매 프로젝트'. 경찰청은 실제 실종 사건에 투입하고 후속 구매를 검토 — 구매는 아직 확정 아님. → 수난구조에서 잠수 전 '먼저 찾는' 장비.\n클릭④ 메시지: 드론이 먼저 들어가는 현장 — 지휘관은 드론이 보낸 정보로 먼저 판단하는 사람.\n[확인] 기사 원문 사이트가 이 작업 환경에서 열리지 않아, 날짜·숫자는 여러 매체의 검색 결과 문장끼리 교차 확인함. 교육 전 원문 한 번 더 확인 권장.\n[사례 출처] ① 부산일보(2026.12.12) · 울산신문 · 아시아뉴스통신 · 글로벌뉴스통신 · 네이트뉴스(2026.12.11) ② 서울신문·디지털데일리(2026.11.2), 정책브리핑 ③ 로봇신문(2026.12) · 뉴스1 · 전자신문(지오소나·경찰청 1차 실증) · 이데일리\n[이전 소식] 소방청 가을철 산불 대책(2026.11.2) · ㈜리하이 야간 산불진화 군집 실증 특례(2026.10.27) — 밀려남(2026.12.14 점검). 그 전: 소방의 날 대통령 기념사(2026.11.9) · 국방부 50만 드론전사 정책(2026.6.26) · ETRI 숲속 드론 5대 실증(2026.11).\n[그림] 군 칸은 assets/drone2nd-news5.jpg 그대로. 정부·소방 칸과 민간 칸은 새 소식용 그림을 만들 때까지 이전 그림(news4 산불진화대+드론 / news6 군집 진화 드론)을 임시로 씀 — Higgsfield 크레딧 부족.",
+   "notes": "[최신 동향 · 1분 30초] UPDATE 2026. 12. 14. — 정부·소방 / 군 / 민간 3칸, 새 소식이 오면 그 칸이 밀려남(CLAUDE.md 규칙).\n클릭① 정부·소방: 울산소방본부 AI 인명구조·수색 드론 — 2026.12.11 오후 남구 태화강변(남부소방서 인근) 시연. 대원이 수색 구역을 정하고 시작 버튼만 누르면 드론이 자율비행으로 수색, AI 영상분석이 요구조자를 찾아 위치정보를 구조대에 전송. 시연에서 이륙 3분 만에 발견(부산일보 보도 — 다른 매체로는 교차 확인 안 됨, 화면에는 넣지 않음). 과기정통부 '2024 부처협업 AI 확산' 과제, 2024~2026년 총 47억 3천만 원. 내년부터 119특수대응단에 2대 배치 예정(전국 소방 최초) — 아직 배치 전 단계. → 조종하며 화면을 들여다보던 대원이, 구역을 맡기고 구조에 집중.\n클릭② 군: 국방드론본부 출범(2026.11.1 출범, 11.2 경기 포천 창설식) — 드론작전사령부 해체, 국방부 직할. 드론·대드론 작전개념 발전·전력소요 검토·기술 실증·획득 지원·민군 협력. 타격 등 작전 임무는 각 군(육·공·해병)으로, 합참 통합 지휘. 6.26 '국방 드론·대드론 발전 정책'의 후속 조치. → '전담 부대'에서 '모든 부대의 기본 장비'로.\n클릭③ 민간: KAIST 글로벌기술사업화센터(GCC)·㈜지오소나 AI 수상드론 — 2026.12.7 서울 한강 서울함공원 일대에서 하천 실종자 수색 최종 기술검증(PoC). 경찰청 1차 실증 의견을 반영한 새 수상드론과 개선된 지상관제시스템 시연. 사이드스캔소나(음파로 물속 물체를 영상화)와 열영상카메라를 함께 실어 흙탕물·야간에도 탐색. 중소벤처기업부 '정부 첫 실증·구매 프로젝트'. 경찰청은 실제 실종 사건에 투입하고 후속 구매를 검토 — 구매는 아직 확정 아님. → 수난구조에서 잠수 전 '먼저 찾는' 장비.\n클릭④ 메시지: 드론이 먼저 들어가는 현장 — 지휘관은 드론이 보낸 정보로 먼저 판단하는 사람.\n[확인] 기사 원문 사이트가 이 작업 환경에서 열리지 않아, 날짜·숫자는 여러 매체의 검색 결과 문장끼리 교차 확인함. 교육 전 원문 한 번 더 확인 권장.\n[사례 출처] ① 부산일보(2026.12.12) · 울산신문 · 아시아뉴스통신 · 글로벌뉴스통신 · 네이트뉴스(2026.12.11) ② 서울신문·디지털데일리(2026.11.2), 정책브리핑 ③ 로봇신문(2026.12) · 뉴스1 · 전자신문(지오소나·경찰청 1차 실증) · 이데일리\n[이전 소식] 소방청 가을철 산불 대책(2026.11.2) · ㈜리하이 야간 산불진화 군집 실증 특례(2026.10.27) — 밀려남(2026.12.14 점검). 그 전: 소방의 날 대통령 기념사(2026.11.9) · 국방부 50만 드론전사 정책(2026.6.26) · ETRI 숲속 드론 5대 실증(2026.11).\n[그림] 강사가 ChatGPT로 만든 그림: 정부·소방 assets/drone2nd-news7.jpg(강변 AI 수색 드론 + 태블릿 AI 박스) · 군 news5.jpg · 민간 news8.jpg(한강 수상드론 + 소나 관제). 이전 그림 news4·news6은 지우지 않음.",
    "els": [
     {
      "id": "nw0bar",
@@ -28323,10 +28323,10 @@
      "step": 1,
      "anim": "zoom",
      "type": "image",
-     "src": "../assets/drone2nd-news4.jpg",
+     "src": "../assets/drone2nd-news7.jpg",
      "fit": "cover",
      "px": 50,
-     "py": 30,
+     "py": 60,
      "zoom": 1,
      "mask": "round",
      "radius": 16
@@ -28371,7 +28371,7 @@
      "kind": "text",
      "bw": 488,
      "bh": 30,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:488px;height:30px;color:rgb(63, 211, 242);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:17px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:17px;box-sizing:border-box\">2026.12.11 · 울산소방본부 시연</div></div>"
+     "html": "<div style=\"position:absolute;left:0;top:0;width:488px;height:30px;color:rgb(8, 145, 178);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:17px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:17px;box-sizing:border-box\">2026.12.11 · 울산소방본부 시연</div></div>"
     },
     {
      "id": "nw1h",
@@ -28414,6 +28414,23 @@
      "bw": 488,
      "bh": 100,
      "html": "<div style=\"position:absolute;left:0;top:0;width:488px;height:100px;color:rgb(71, 84, 101);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:18px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.55;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:18px;box-sizing:border-box\">자율비행 수색 + AI 영상분석 → 위치 자동 전송<br>내년 119특수대응단 2대 배치 — 전국 소방 최초</div></div>"
+    },
+    {
+     "id": "nwst1",
+     "type": "shape",
+     "shape": "round",
+     "x": 142,
+     "y": 768,
+     "w": 300,
+     "h": 36,
+     "fill": "#FFFFFF",
+     "stroke": "#0891B2",
+     "sw": 1.5,
+     "radius": 18,
+     "html": "<div style=\"display:flex;align-items:center;justify-content:center;height:100%;font-family:Pretendard Variable,Pretendard,sans-serif;font-size:17px;font-weight:700;color:#0891B2;letter-spacing:0.5px\">● 배치 전 · 내년 2대</div>",
+     "step": 1,
+     "anim": "fade",
+     "delay": 0.25
     },
     {
      "id": "nw2c",
@@ -28531,6 +28548,23 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:488px;height:100px;color:rgb(71, 84, 101);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:18px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.55;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:18px;box-sizing:border-box\">작전 임무는 각 군으로 · 합참이 통합 지휘<br>본부는 개념 발전 · 기술 실증 · 민군 협력</div></div>"
     },
     {
+     "id": "nwst2",
+     "type": "shape",
+     "shape": "round",
+     "x": 718,
+     "y": 768,
+     "w": 300,
+     "h": 36,
+     "fill": "#FFFFFF",
+     "stroke": "#16A34A",
+     "sw": 1.5,
+     "radius": 18,
+     "html": "<div style=\"display:flex;align-items:center;justify-content:center;height:100%;font-family:Pretendard Variable,Pretendard,sans-serif;font-size:17px;font-weight:700;color:#16A34A;letter-spacing:0.5px\">● 출범 · 시행 중</div>",
+     "step": 2,
+     "anim": "fade",
+     "delay": 0.25
+    },
+    {
      "id": "nw3c",
      "x": 1262,
      "y": 226,
@@ -28553,10 +28587,10 @@
      "step": 3,
      "anim": "zoom",
      "type": "image",
-     "src": "../assets/drone2nd-news6.jpg",
+     "src": "../assets/drone2nd-news8.jpg",
      "fit": "cover",
      "px": 50,
-     "py": 30,
+     "py": 55,
      "zoom": 1,
      "mask": "round",
      "radius": 16
@@ -28644,6 +28678,23 @@
      "bw": 488,
      "bh": 100,
      "html": "<div style=\"position:absolute;left:0;top:0;width:488px;height:100px;color:rgb(71, 84, 101);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:18px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.55;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:18px;box-sizing:border-box\">소나(음파) + 열영상 · 한강 최종 실증(PoC) 완료<br>경찰청 실제 수색 투입 · 구매 검토 — 정부 실증·구매 사업</div></div>"
+    },
+    {
+     "id": "nwst3",
+     "type": "shape",
+     "shape": "round",
+     "x": 1294,
+     "y": 768,
+     "w": 300,
+     "h": 36,
+     "fill": "#FFFFFF",
+     "stroke": "#EA580C",
+     "sw": 1.5,
+     "radius": 18,
+     "html": "<div style=\"display:flex;align-items:center;justify-content:center;height:100%;font-family:Pretendard Variable,Pretendard,sans-serif;font-size:17px;font-weight:700;color:#EA580C;letter-spacing:0.5px\">● 실증 완료 · 구매 검토</div>",
+     "step": 3,
+     "anim": "fade",
+     "delay": 0.25
     },
     {
      "id": "nw4c",
@@ -30099,6 +30150,5 @@
    },
    "tr": "fade"
   }
- ],
- "finish": "lux"
+ ]
 }
