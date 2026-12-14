@@ -1,6 +1,6 @@
 ﻿# 로고 단추 클릭 시험 — 화면 네 모서리 · 가장자리 × 단추 크기 3가지에서 마우스를 실제로 눌러 본다.
 # 프로그램이 남기는 기록(TAETOOLS_TRACE=1 → trace.log)으로 눌림이 제대로 잡혔는지 확인한다.
-param([string]$Exe, [int]$Rounds = 3, [string]$ShotDir = 'shots')
+param([string]$Exe, [int]$Rounds = 3, [string]$ShotDir = 'shots', [string[]]$Sizes = @('small', 'normal', 'large'), [string[]]$Only = @())
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 Add-Type @"
@@ -85,10 +85,17 @@ $spots = [ordered]@{
   'BL' = @(($wa.Left - 20), ($wa.Bottom - 10));
   'BR' = @(($wa.Right - 10), ($wa.Bottom - 10));
   'R-mid' = @(($wa.Right - 10), ($wa.Top + $wa.Height / 2));
+  'L-mid' = @(($wa.Left - 10), ($wa.Top + $wa.Height / 2));
+  'T-mid' = @(($wa.Left + $wa.Width / 2), ($wa.Top - 10));
+  'B-mid' = @(($wa.Left + $wa.Width / 2), ($wa.Bottom - 10));
+  'center' = @(($wa.Left + $wa.Width / 2 - 40), ($wa.Top + $wa.Height / 2 - 40));
+  'q1' = @(($wa.Left + $wa.Width / 4), ($wa.Top + $wa.Height / 4));
+  'q4' = @(($wa.Left + $wa.Width * 3 / 4), ($wa.Top + $wa.Height * 3 / 4));
 }
 $totalClicks = 0
-foreach ($size in 'small', 'normal', 'large') {
+foreach ($size in $Sizes) {
   foreach ($spot in $spots.Keys) {
+    if ($Only.Count -and -not ($Only -contains $spot)) { continue }
     Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep -Milliseconds 600
     Remove-Item $trace -ErrorAction SilentlyContinue
     "size=$size", "x=$($spots[$spot][0])", "y=$($spots[$spot][1])" | Set-Content $ini
@@ -173,6 +180,36 @@ foreach ($size in 'small', 'normal', 'large') {
       $res = Expand $mx $my; $totalClicks++
       Check 'click after drag expands' ([bool]$res[0])
       if ($res[1]) { $q = P $res[1]["sat$(($round % 3) + 1)"]; $nm = $names[($round % 3) + 1]; Mark; Click $q[0] $q[1]; $totalClicks++; Check "satellite $nm after drag" ([bool](WaitFor "open $nm")); Collapsed }
+      # 9) 펼친 뒤 다른 창이 포커스를 가져감(늦게 뜨는 브라우저 · 메모장 등) → 그래도 단추가 눌려야 함
+      $k9 = (($round + 1) % 3) + 1
+      $res = Expand $mx $my; $totalClicks++
+      if ($res[1]) {
+        $q = P $res[1]["sat$k9"]
+        $np = Start-Process notepad -PassThru -ErrorAction SilentlyContinue
+        Start-Sleep -Milliseconds 900
+        Mark; Click $q[0] $q[1]; $totalClicks++
+        Check "satellite $($names[$k9]) after focus stolen" ([bool](WaitFor "open $($names[$k9])"))
+        if ($np) { Stop-Process -Id $np.Id -Force -ErrorAction SilentlyContinue }
+        Collapsed
+      }
+      # 10) 펼친 뒤 바깥(화면 반대쪽 빈 곳)을 누르면 접힘
+      $res = Expand $mx $my; $totalClicks++
+      $fx = if ($mx -gt $wa.Left + $wa.Width / 2) { $wa.Left + 60 } else { $wa.Right - 60 }; $fy = if ($my -gt $wa.Top + $wa.Height / 2) { $wa.Top + 60 } else { $wa.Bottom - 60 }
+      Mark; Click $fx $fy; $totalClicks++
+      Check 'outside click collapses' ([bool](WaitFor '^-?\d+ collapse'))
+      Collapsed
+      # 11) 사람처럼: 로고 누르고 0.25~0.5초 뒤 마우스를 천천히 옮겨 세 단추를 차례로(매번 다시 펼침)
+      for ($k = 1; $k -le 3; $k++) {
+        Mark; Click $mx $my; $totalClicks++
+        Start-Sleep -Milliseconds (180 + 90 * $k)
+        $lay2 = Layout
+        if (-not $lay2) { Check 'layout (human)' $false; continue }
+        $q = P $lay2["sat$k"]
+        for ($s = 1; $s -le 8; $s++) { [M]::MoveTo([int]($mx + ($q[0] - $mx) * $s / 8), [int]($my + ($q[1] - $my) * $s / 8)); Start-Sleep -Milliseconds 18 }
+        Mark; [M]::Down(); Start-Sleep -Milliseconds 80; [M]::Up(); $totalClicks++
+        Check "human-like $($names[$k])" ([bool](WaitFor "open $($names[$k])"))
+        Collapsed
+      }
     }
     $miss = @(Lines | Where-Object { $_ -match 'capture lost' }).Count
     if ($miss) { "note: capture lost x$miss in $size/$spot" }

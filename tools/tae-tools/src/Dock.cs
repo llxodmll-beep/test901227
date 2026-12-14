@@ -36,6 +36,8 @@ namespace TaeTools
         static readonly bool TraceNoOpen = Environment.GetEnvironmentVariable("TAETOOLS_TRACE_NOOPEN") == "1";
         readonly Timer anim = new Timer { Interval = 15 };
         readonly Timer busyTimer = new Timer { Interval = 60 };
+        readonly Timer outside = new Timer { Interval = 50 };   // 펼친 동안 바깥 누름 · 오래 안 씀 살피기
+        int idleSince;
         readonly ToolTip tip = new ToolTip();
         readonly ContextMenuStrip menu = new ContextMenuStrip();
         ToolStripMenuItem miAuto, miAlarm, miAll, miSmall, miNormal, miLarge;
@@ -71,7 +73,17 @@ namespace TaeTools
             busyTimer.Tick += (s, e) => { if (!host.Busy) busyTimer.Stop(); Render(); };
             BuildMenu();
             tip.InitialDelay = 500;
-            Deactivate += (s, e) => { if (expanded && !pressed) SetExpanded(false); };
+            // 다른 창이 포커스를 가져가도(늦게 뜨는 브라우저 창 · 알림 등) 펼친 단추를 바로 접지 않는다 — 그러면 단추로 가는 사이에 접혀
+            // 「안 눌림」이 된다. 바깥을 누르거나 Esc, 또는 마우스가 떠난 채 6초가 지나면 접는다.
+            Deactivate += (s, e) => { if (expanded && !pressed) { Trace("deactivate (kept open)"); outside.Start(); } };
+            outside.Tick += (s, e) =>
+            {
+                if (!expanded) { outside.Stop(); return; }
+                var c = Cursor.Position; bool inWin = win.Contains(c) && HitAt(new Point(c.X - win.X, c.Y - win.Y)) != -1;
+                if (inWin) { idleSince = Environment.TickCount; return; }
+                bool btn = (MouseButtons & (MouseButtons.Left | MouseButtons.Right | MouseButtons.Middle)) != 0;
+                if (btn || Environment.TickCount - idleSince > 6000) { Trace("outside " + (btn ? "click" : "idle") + " collapse"); outside.Stop(); SetExpanded(false); }
+            };
             topTimer.Tick += (s, e) => { if (!pressed && Visible) KeepOnTop(); };
             topTimer.Start();
             tipTimer.Tick += (s, e) => { tipTimer.Stop(); ShowTip(); };
@@ -284,6 +296,8 @@ namespace TaeTools
             {
                 LayoutExpanded();
                 hover = -1;
+                idleSince = Environment.TickCount;
+                outside.Start();
                 Activate();
                 TraceLayout();
             }
@@ -292,6 +306,11 @@ namespace TaeTools
         }
 
         public void Toggle() { SetExpanded(!expanded); }
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == Keys.Escape && expanded) { SetExpanded(false); return true; }
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
 
         void Step()
         {
