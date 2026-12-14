@@ -58,7 +58,7 @@ DICT = []
 # 효과 코드 — 앞 판 「TAESTEP 모션 · 효과 레퍼런스」(20장)의 번호를 그대로 잇고, 새 효과는 뒤에 붙인다(번호는 바꾸지 않음)
 # 코드 표: docs/TAESTEP-모션-레퍼런스.md
 ACODE = {"rise": "A1", "fade": "A2", "drop": "A3", "left": "A4", "right": "A5", "zoom": "A6", "pop": "A7", "wipe": "A8", "blur": "A9", "flip": "A10",
-         "chars": "A11", "mask": "A12", "none": "A13"}
+         "chars": "A11", "mask": "A12", "none": "A13", "path": "A15", "turn": "A16", "pin": "A17"}
 ECODE = {"pulse": "E1", "shake": "E2", "glow": "E3", "blink": "E4", "mark": "E5", "under": "E6"}
 TCODE = {"fade": "T1", "slide": "T2", "up": "T3", "cover": "T4", "wipe": "T5", "zoom": "T6", "blur": "T7", "morph": "T8", "none": "T9"}
 CODES = {("장 넘김", "닦아내기"): "T5", ("등장", "닦아내기"): "A8",
@@ -73,7 +73,7 @@ CODES = {("장 넘김", "닦아내기"): "T5", ("등장", "닦아내기"): "A8",
     "시네마그래프 · 비": "F5", "시네마그래프 · 빛줄기 한 번": "F6", "밝은 배경 · 색 번짐": "F7", "밝은 배경 · 퍼지는 고리": "F8", "밝은 배경 · 점 격자": "F9",
     "밝은 배경 · 흐르는 등고선 띠": "F10", "밝은 배경 · 도는 계측 고리": "F11", "밝은 배경 · 떠다니는 입자": "F12", "밝은 배경 · 지나가는 빛 띠": "F13",
     "오린 층": "F14", "탐색등": "F15", "반짝임": "F16", "조준선": "F17", "AI 영상 배경": "V1", "AI 영상(그림 자리)": "V2",
-    "모핑 · 돋보기": "T10 · C7", "모핑 · 재배치": "T11", "압력계 · 계산기 · 회전표": "W1", "누르면 이동": "W2",
+    "모핑 · 돋보기": "T10 · C7", "경로 따라 움직이기": "A15", "3D 돌아 들어오기": "A16", "핀 떨어지기 + 파문": "A17", "입체로 기울이기": "G9", "효과음": "W3", "모핑 · 재배치": "T11", "압력계 · 계산기 · 회전표": "W1", "누르면 이동": "W2",
     "표지 레시피": "C1", "데이터 이야기": "C9", "핵심 숫자 장 레시피": "C10", "결론 띠": "C11"}
 for k, v in ACODE.items(): CODES.setdefault(("등장", k), v)
 def code_of(cmd, sec=None, setting=""):
@@ -114,16 +114,16 @@ REPLAY = "\n[다시 보기] ← 한 번 → 한 번 누르면 이 장의 효과�
 
 # ================= 장 만들기 =================
 SECS = [  # (id, 번호, 이름, 설명, 이 장 구분이 들어올 때의 장 넘김)
-    ("sA", "01", "등장", "나타나는 방법 13가지 — 무엇이 먼저 · 어떻게 들어오나", "zoom"),
+    ("sA", "01", "등장", "나타나는 방법 16가지 — 무엇이 먼저 · 어떻게 들어오나 · 3D", "zoom"),
     ("sB", "02", "글자 강조", "한 자씩 · 타자기 · 해독 · 형광펜 · 밑줄 · 금속", "blur"),
     ("sC", "03", "숫자", "카운트업 · 막대와 함께 · 도넛 · 전과 후 · 숫자 극장", "up"),
     ("sD", "04", "그래프", "막대가 자라고 · 선이 그어지고 · 조각이 돌아 들어옴", "wipe"),
-    ("sE", "05", "시선 끌기", "스포트라이트 · 살아 있는 테두리 · 빛 · 사라지기", "cover"),
+    ("sE", "05", "시선 끌기", "스포트라이트 · 살아 있는 테두리 · 사라지기 · 경로 · 지도 핀", "cover"),
     ("sF", "06", "살아 있는 배경 · AI 모션", "켄 번스 · 시네마그래프 · 오린 층 · AI 영상", "fade"),
     ("sG", "07", "장 넘김 · 모핑", "9가지 장 넘김 · 돋보기 확대 · 카드 재배치", "slide"),
-    ("sH", "08", "장치 · 누르기", "압력계 · 누르면 이동하는 단추", "zoom"),
+    ("sH", "08", "장치 · 누르기", "압력계 · 누르면 이동하는 단추 · 효과음", "zoom"),
     ("sI", "09", "조합 레시피", "C1~C11 — 표지 · 숫자 · 결론 띠 · 정답 공개 · 하나만 남기기", "blur"),
-    ("sJ", "10", "점검 · 사전", "하지 말 것 · PPT · 아직 없는 효과 · 지시어 · 코드 사전", "up"),
+    ("sJ", "10", "점검 · 사전", "하지 말 것 · PPT 로 갈 때 · 지시어 · 코드 사전", "up"),
 ]
 
 def build():
@@ -174,9 +174,9 @@ def build():
     # ---- 코드 한눈에 ----
     def codes(n, N):
         p = "codes"; els = chrome(n, N, "코드"); els.append(H1(p, "코드 한눈에 — 글자 하나가 효과의 종류"))
-        G = [("A", "등장", "A1~A14", "sA"), ("S", "글자", "S1~S8", "sB"), ("E", "강조", "E1~E6", "sB"), ("N", "숫자 · 그래프", "N1~N10", "sC"),
-             ("G", "시선 끌기", "G1~G8", "sE"), ("X", "사라지기", "X1~X4", "sE"), ("B", "배경 움직임", "B1~B6", "sF"), ("F", "살아 있는 효과", "F1~F17", "sF"),
-             ("V", "AI 영상", "V1~V2", "sF"), ("T", "장 넘김 · 모핑", "T1~T11", "sG"), ("W", "장치 · 누르기", "W1~W2", "sH"), ("C", "조합 레시피", "C1~C11", "sI")]
+        G = [("A", "등장", "A1~A17", "sA"), ("S", "글자", "S1~S8", "sB"), ("E", "강조", "E1~E6", "sB"), ("N", "숫자 · 그래프", "N1~N10", "sC"),
+             ("G", "시선 끌기", "G1~G9", "sE"), ("X", "사라지기", "X1~X4", "sE"), ("B", "배경 움직임", "B1~B6", "sF"), ("F", "살아 있는 효과", "F1~F17", "sF"),
+             ("V", "AI 영상", "V1~V2", "sF"), ("T", "장 넘김 · 모핑", "T1~T11", "sG"), ("W", "장치 · 누르기", "W1~W3", "sH"), ("C", "조합 레시피", "C1~C11", "sI")]
         W = 410; H = 170
         for k, (L_, nm, rg, sid) in enumerate(G):
             x = 110 + (k % 4) * (W + 20); y = 236 + (k // 4) * (H + 18); Lk = "slide:" + sid
@@ -185,7 +185,7 @@ def build():
             els.append(T(p, x + 160, y + 30, W - 180, 50, nm, fs=32, color=NAVY, weight=800, anim="rise", delay=0.04 * k, link=Lk))
             els.append(T(p, x + 160, y + 92, W - 180, 44, rg, fs=26, color=ORG, weight=800, font="mono", anim="rise", delay=0.04 * k, link=Lk))
         els += band(p, "칸을 누르면 그 구역으로 — 코드와 지시어는 같은 효과의 두 이름, 어느 쪽으로 말해도 됨", 1, y=896)
-        return slide(p, els, light_bg(4), "[코드] 앞 판(코드 판 20장)의 번호를 그대로 이어받았다(A1~A11 · E1~E4 · X1~X4 · T1~T9 · B1~B6 · F1~F17 · N1~N6 · S1~S6 · C1~C8). 새로 붙인 것: A12 가림막 · A13 바로 · A14 순차, S7 타자기 · S8 해독, E5 형광펜 · E6 밑줄, N7~N10, G1~G8, V1~V2, T10~T11, W1~W2, C9~C11.\n[코드 표] docs/TAESTEP-모션-레퍼런스.md\n[링크] 칸을 누르면 그 구역 첫 장으로.")
+        return slide(p, els, light_bg(4), "[코드] 앞 판(코드 판 20장)의 번호를 그대로 이어받았다(A1~A11 · E1~E4 · X1~X4 · T1~T9 · B1~B6 · F1~F17 · N1~N6 · S1~S6 · C1~C8). 새로 붙인 것: A12 가림막 · A13 바로 · A14 순차, S7 타자기 · S8 해독, E5 형광펜 · E6 밑줄, N7~N10, G1~G8, V1~V2, T10~T11, W1~W2, C9~C11, 그리고 A15 경로 · A16 3D · A17 지도 핀 · G9 기울이기 · W3 효과음(코드 판의 ‘아직 없는 효과’ 4가지를 만든 것).\n[코드 표] docs/TAESTEP-모션-레퍼런스.md\n[링크] 칸을 누르면 그 구역 첫 장으로.")
     add(codes)
 
     # ---- 원칙 ----
@@ -265,6 +265,24 @@ def build():
         return f
     add(grid("anim1", "기본 등장 6 — 대부분의 장은 이것으로 충분하다", ANI[:6]))
     add(grid("anim2", "개성 등장 6 — 한 교안에 한두 개만, 아껴서", ANI[6:]))
+    def turn3d(n, N):
+        p = "turn3d"; els = chrome(n, N, "01  등장"); els.append(H1(p, "3D — 카드가 돌아 들어오고, 사진이 입체로 기운다"))
+        for k, (t, d) in enumerate([("상황 판단", "무엇이 · 어디서"), ("목표 설정", "무엇을 지킬까"), ("전략 수립", "어떻게 · 누가")]):
+            x = 110 + k * 366
+            els.append(S(p, x, 236, 346, 300, NAVY, radius=18, step=k + 1, anim="turn", dur=0.9))
+            els.append(T(p, x + 28, 262, 290, 60, "%02d" % (k + 1), fs=40, color="#F4A261", weight=900, font="mono", step=k + 1, anim="turn", dur=0.9))
+            els.append(T(p, x + 28, 350, 290, 60, t, fs=40, color="#FFFFFF", weight=900, step=k + 1, anim="turn", dur=0.9))
+            els.append(T(p, x + 28, 420, 290, 90, d, fs=26, color="#C9D3E3", weight=600, lh=1.4, step=k + 1, anim="turn", dur=0.9))
+        els.append(I(p, 110, 570, 520, 400, "media/drone-m30t-dark.jpg", radius=18, anim="fade", idle="tilt", idleA=0.6, idleP=7, shadow=True))
+        els.append(T(p, 660, 600, 540, 50, 'G9 · idle: "tilt"', fs=26, color=ORG, weight=800, font="mono", anim="fade"))
+        els.append(T(p, 660, 656, 540, 60, "입체로 기울이기", fs=36, color=NAVY, weight=900, anim="fade"))
+        els.append(T(p, 660, 724, 540, 240, "등장한 뒤 계속, 7초마다 천천히 좌우로 기울었다 돌아옴 — 기종 · 장비 사진, 표지의 카드 한 장에.<br>세기 idleA · 주기 idleP", fs=26, color=INK, weight=500, lh=1.45, anim="fade"))
+        reg("시선 끌기", "입체로 기울이기", 'idle: "tilt"', "등장한 뒤 천천히 입체로 기울었다 돌아옴 — 기종 · 장비 사진", True)
+        els += info(p, "3D 돌아 들어오기", 'anim: "turn"', "단계 · 선택지 카드처럼 ‘한 장씩 펼쳐 보이는’ 내용. 퀴즈 카드 뒤집기보다 무게 있는 등장.",
+                    "한 장에 3~4장까지. 글이 많은 카드는 돌 때 읽히지 않음 — 짧은 제목 카드에.", "애니메이션 → 「회전(Swivel)」 근사 · 3D 는 「모핑 + 3D 모델」만 가능", new=True)
+        reg("등장", "3D 돌아 들어오기", 'anim: "turn"', "옆으로 돌아 있던 카드가 입체로 돌아 들어옴", True)
+        return slide(p, els, light_bg(n), "[3D] 클릭 1~3 = 카드가 차례로 돌아 들어옴(turn, 0.9초). 아래 사진은 장이 열릴 때부터 입체로 천천히 기울어짐(idle tilt, 세기 0.6 · 주기 7초).\n[원리] CSS perspective + rotateY — 실제 3D 모델은 아님." + REPLAY)
+    add(turn3d)
 
     def stagger(n, N):
         reg("등장", "순차 등장", "delay: 0.12 간격 (stagger)", "여러 개가 시간차로 차례대로", False)
@@ -535,6 +553,39 @@ def build():
         reg("시선 끌기", "바꿔치기", "exit n + 같은 자리 step n+1", "같은 자리에서 옛것이 나가고 새것이 들어옴", False)
         return slide(p, els, light_bg(n), "[사라지기] 클릭 1 = 옛 글 fall 로 사라짐, 클릭 2 = 같은 자리에 새 글 mask, 클릭 3 = 세부." + REPLAY)
     add(exits)
+    def pathd(n, N):
+        p = "pathd"; els = chrome(n, N, "05  시선 끌기"); els.append(H1(p, "경로 따라 움직이기 — 동선 · 비행경로를 직접 그린다"))
+        IX, IY, IW, IH = 110, 232, 1090, 613
+        els.append(I(p, IX, IY, IW, IH, "media/drone-v5.jpg", radius=16, anim="fade"))
+        P = lambda fx, fy: (round(IX + fx * IW), round(IY + fy * IH))
+        a, b, c, d = P(.08, .86), P(.30, .20), P(.70, .10), P(.62, .42)
+        route = "M%d %d C %d %d %d %d %d %d S %d %d %d %d" % (a + (P(.05, .40) + P(.18, .22)) + b + P(.62, -.02) + d)
+        dw, dh = 230, 79
+        els.append(dict(id=nid(p), type="image", x=d[0] - dw // 2, y=d[1] - dh // 2, w=dw, h=dh, src="media/dronecenter-drone-d.png", fit="contain", radius=0, step=1, anim="path", dur=3.2, path=route, pathTrail="#F4A261", shadow=True))
+        e1, e2 = P(.97, .97), P(.80, .62)
+        road = "M%d %d L %d %d L %d %d" % (e1 + P(.92, .70) + e2)
+        els.append(dict(id=nid(p), type="icon", x=e2[0] - 38, y=e2[1] - 38, w=76, h=76, name="트럭", color="#5CD3FF", sw=2.8, step=2, anim="path", dur=2.0, path=road, pathTrail="#5CD3FF", shadow=True))
+        els.append(T(p, IX, IY + IH + 22, IW, 110, "클릭 1 · 드론 정찰 경로(곡선 + 주황 자취)  ·  클릭 2 · 선착대 진입로(꺾인 선 + 하늘색 자취)<br>예시 그림 — 경로 좌표는 그림에 맞춰 직접 정함", fs=24, color=MUT, weight=600, lh=1.45, anim="fade"))
+        els += info(p, "경로 따라 움직이기", 'anim: "path" + path: "M x y C …"\n(+ pathTrail · pathRot)', "대피 동선 · 진입로 · 드론 비행경로 · 차량 이동처럼 ‘어디로 가는지’가 내용인 장.",
+                    "경로는 장 기준 좌표(1920×1080)의 SVG 경로 — 요소 가운데가 따라가고 끝점에 머묾. 자취(pathTrail)는 발표 화면에서 함께 그려짐.", "애니메이션 → 이동 경로 → 「사용자 지정 경로」로 직접 그림", new=True)
+        reg("시선 끌기", "경로 따라 움직이기", 'anim: "path" + path(SVG 경로)', "요소가 그린 경로를 따라 움직이고 자취가 남음", True)
+        return slide(p, els, light_bg(n), "[경로] 클릭 1 = 드론(오린 그림)이 곡선 경로를 3.2초에 따라 날고 주황 자취가 함께 그려짐. 클릭 2 = 차량 아이콘이 꺾인 도로를 2초에 진입(하늘색 자취).\n[설정] anim: path, path = 'M x y C … ' (장 기준 좌표, 요소 가운데 기준), pathTrail = 자취 색(true 면 강조색), pathRot = 진행 방향으로 돌기, dur = 걸리는 초.\n[예시] 그림 · 경로는 효과를 보이려는 예시." + REPLAY)
+    add(pathd)
+    def pins(n, N):
+        p = "pins"; els = chrome(n, N, "05  시선 끌기"); els.append(H1(p, "지도 핀 — 떨어져 꽂히고 파문이 퍼진다"))
+        IX, IY, IW, IH = 110, 232, 1090, 613
+        els.append(I(p, IX, IY, IW, IH, "media/drone-v5.jpg", radius=16, anim="fade"))
+        PINS = [(.47, .30, "#FF4D3D", "화점"), (.78, .76, "#F4A261", "현장지휘소"), (.20, .78, "#5CD3FF", "드론 이착륙장")]
+        for k, (fx, fy, c, t) in enumerate(PINS):
+            px, py = round(IX + fx * IW), round(IY + fy * IH)
+            els.append(dict(id=nid(p), type="icon", x=px - 45, y=py - 88, w=90, h=90, name="지도 핀", color=c, sw=2.6, step=k + 1, anim="pin", dur=1.0, shadow=True, sfx="tick", sfxVol=0.5))
+            els.append(T(p, px + 34, py - 84, 30 + 27 * len(t.replace(" ", "")) + 8 * t.count(" "), 48, t, fs=26, color="#FFFFFF", weight=800, valign="middle", fill="rgba(6,16,31,.82)", radius=10, pad=10, lh=1.0, step=k + 1, anim="fade", delay=0.6))
+        els.append(T(p, IX, IY + IH + 22, IW, 110, "클릭마다 핀 하나 — 화점 · 현장지휘소 · 드론 이착륙장(예시 그림 · 예시 위치)<br>핀이 꽂힐 때 「딸깍」 효과음(W3)도 함께", fs=24, color=MUT, weight=600, lh=1.45, anim="fade"))
+        els += info(p, "핀 떨어지기 + 파문", 'anim: "pin"\n(지도 핀 아이콘 · 파문 색 pinC)', "출동 지점 · 후보지 · 화점 · 집결지처럼 ‘여기’를 지도 위에 찍을 때. 후보지 비교 장에 특히.",
+                    "핀의 뾰족한 끝 = 요소 아래 가운데. 핀 끝을 지점에 맞춰 놓을 것. 한 장 5개 안팎.", "없음 — 「날아오기(위에서)」 + 「바운드」 + 원 도형 확대로 근사", new=True)
+        reg("시선 끌기", "핀 떨어지기 + 파문", 'anim: "pin"', "핀이 떨어져 꽂히고 끝에서 고리 두 개가 퍼짐", True)
+        return slide(p, els, light_bg(n), "[지도 핀] 클릭 1~3 = 화점(빨강) · 현장지휘소(주황) · 드론 이착륙장(하늘) 핀이 차례로 떨어져 꽂히고 파문이 퍼짐. 이름표는 0.6초 늦게. 핀마다 「딸깍」 효과음.\n[예시] 그림 · 위치는 효과를 보이려는 예시." + REPLAY)
+    add(pins)
 
     # ================= 06 살아 있는 배경 · AI 모션 =================
     add(section(5))
@@ -702,6 +753,23 @@ def build():
         reg("장치 · 누르기", "누르면 이동", 'link: "slide:<id>" · next · prev · url:', "누르면 그 장 · 주소로 이동", False)
         return slide(p, els, light_bg(n), "[링크] 세 단추를 누르면 각 구역 · 사전으로 이동한다(실제로 동작).")
     add(links)
+    def sfxd(n, N):
+        p = "sfxd"; els = chrome(n, N, "08  장치 · 누르기"); els.append(H1(p, "효과음 — 나타나는 순간 소리가 난다"))
+        SF = [("siren", "사이렌 · 경보음", "출동 · 상황 발생 장"), ("radio", "무전", "무전 내용 · 지령"), ("ding", "딩", "정답 · 완료 · 알림"), ("buzz", "부저", "오답 · 금지"),
+              ("whoosh", "휙", "장면 전환 · 빠른 이동"), ("tick", "딸깍", "핀 · 체크 · 작은 등장"), ("drum", "두둥", "정답 공개 · 결과 발표")]
+        for k, (code, nm, use) in enumerate(SF):
+            x = 110 + (k % 4) * 272; y = 236 + (k // 4) * 300; W = 256
+            if k >= 4: x += 136
+            els.append(card(p, x, y, W, 280, step=k + 1, anim="pop", sfx=code))
+            els.append(T(p, x + 20, y + 22, W - 40, 40, code, fs=24, color="#FFFFFF", weight=800, font="mono", align="center", valign="middle", fill=NAVY, radius=20, pad=0, lh=1.0, step=k + 1, anim="pop"))
+            els.append(T(p, x + 20, y + 84, W - 40, 100, nm, fs=34, color=NAVY, weight=900, lh=1.25, step=k + 1, anim="pop"))
+            els.append(T(p, x + 20, y + 190, W - 40, 80, use, fs=24, color=MUT, weight=600, lh=1.35, step=k + 1, anim="pop"))
+        els.append(T(p, 110, 850, 1090, 110, "클릭마다 카드 하나 + 그 소리. 소리는 발표 화면 음량을 따름(M = 끄기 · 켜기, − / + = 크기)", fs=24, color=MUT, weight=600, lh=1.45, anim="fade"))
+        els += info(p, "효과음", 'sfx: "siren" 등 7가지\n(+ sfxAt · sfxVol)', "출동 상황 · 무전 · 퀴즈 정답/오답 · 결과 발표처럼 소리가 내용을 살릴 때. 나타날 때(기본) 또는 강조 클릭에(sfxAt: \"emph\").",
+                    "강의실 스피커 · 음량 먼저 확인. 한 교안에 몇 번만 — 장마다 쓰면 소음. 소리 파일 없이 브라우저가 만들어 냄.", "삽입 → 오디오 → 「클릭 시 재생」(소리 파일 필요)", new=True)
+        reg("장치 · 누르기", "효과음", 'sfx: siren · radio · ding · buzz · whoosh · tick · drum', "요소가 나타나는 순간(또는 강조 클릭에) 소리 — 파일 없이 합성", True)
+        return slide(p, els, light_bg(n), "[효과음] 클릭 1~7 = 사이렌 · 무전 · 딩 · 부저 · 휙 · 딸깍 · 두둥이 카드와 함께 울림. 소리 크기는 요소의 sfxVol(0~1, 기본 0.6) × 발표 화면 음량.\n[원리] Web Audio 로 그 자리에서 합성 — 소리 파일을 받지 않음. 빠르게 지나간 단계 · 뒤로 넘어온 장에서는 울리지 않음.\n[확인 필요] 강의실 스피커로는 들어 보지 못함." + REPLAY)
+    add(sfxd)
 
     # ================= 09 조합 레시피 =================
     add(section(8))
@@ -819,24 +887,12 @@ def build():
                 ["강조 · 형광펜 · 밑줄", "안 옮겨짐", "강조 효과 · 도형 닦아내기로 다시"],
                 ["카운트 · 해독 · 타자기", "끝 모습으로 굳음", "없음(문자 단위 등장으로 근사)"],
                 ["그래프 자라기", "차트 = 닦아내기", "차트 애니메이션 「계열별」"],
-                ["배경 fx · 켄 번스 · 스포트", "안 옮겨짐(정지 그림)", "짧은 영상으로 만들어 넣기"]]
+                ["배경 fx · 켄 번스 · 스포트", "안 옮겨짐(정지 그림)", "짧은 영상으로 만들어 넣기"],
+                ["경로 · 3D · 지도 핀 · 효과음", "끝 모습 + 밝기 변화 · 소리 없음", "이동 경로 · 회전 · 오디오 삽입"]]
         els.append(dict(id=nid(p), type="table", x=110, y=236, w=1700, h=640, rows=rows, head=True, stripe=True, fs=26, anim="wipe", dur=0.9))
         els += band(p, "움직임이 중요한 발표는 TAESTEP 발표 화면 그대로 — PPT 는 ‘글을 고칠 사본’으로", 1, y=896)
         return slide(p, els, light_bg(n), "[PPT] ts/pptx.js 기준(2026-12-14): 장 넘김 · 클릭 순서 · 등장(닦아내기/나타내기/밝기 변화)만 옮김, 강조 효과는 옮기지 않음, 차트는 닦아내기.\n[확인 필요] 실제 PowerPoint 프로그램에서는 확인하지 못했음(LibreOffice 로만 확인 — 스킬 문서).")
     add(pptx)
-    def todo(n, N):
-        p = "todo"; els = chrome(n, N, "10  점검 · 사전"); els.append(H1(p, "아직 없는 효과 — 말하면 앱에 새로 넣을 수 있다"))
-        TD = [("경로 따라 움직이기", "선을 따라 이동(모션 패스) — 대피 동선 · 진입로 · 드론 비행경로"), ("3D 회전 · 기울이기", "카드 · 기기 사진을 입체로 돌려 보기"),
-              ("지도 핀 떨어지기 + 파문", "출동 지점 · 후보지 표시 — 핀이 떨어지고 고리가 퍼짐"), ("소리 효과", "경보음 · 무전음 — 강의실 스피커 · 장비 확인 필요")]
-        for k, (t, d) in enumerate(TD):
-            x = 110 + (k % 2) * 860; y = 236 + (k // 2) * 300
-            els.append(card(p, x, y, 840, 280, stroke=SKY, sw=2, dash=True, step=k // 2 + 1, anim="rise", delay=0.1 * (k % 2)))
-            els.append(T(p, x + 30, y + 30, 780, 60, t, fs=36, color=NAVY, weight=800, step=k // 2 + 1, anim="rise", delay=0.1 * (k % 2)))
-            els.append(T(p, x + 30, y + 110, 780, 140, d, fs=26, color=INK, weight=500, lh=1.45, step=k // 2 + 1, anim="rise", delay=0.1 * (k % 2)))
-        els += band(p, "코드 판에서 ‘없음’이던 세로 막대 자라기 · 타자기는 이번에 넣음 — N3 · S7", 3, y=896)
-        return slide(p, els, light_bg(n), "[아직 없는 효과] 코드 판(20장)의 「아직 없는 효과」 목록에서 이번에 만든 두 가지(세로 막대 자라기 = N3, 타자기 = S7)를 빼고 남은 것. 요청하면 엔진에 더하고 코드를 뒤에 붙인다.")
-    add(todo)
-
     dict_pages = []
     def dictpage(k, K):
         def f(n, N):
@@ -854,7 +910,7 @@ def build():
         p = "end"; els = chrome(n, N, "정리", dark=True)
         els.append(T(p, 110, 190, 1700, 230, "효과는 이름으로 부르고,<br><span style=\"color:#F4A261\">하나만</span> 크게 움직인다", fs=72, color="#FFFFFF", weight=900, lh=1.3, anim="chars"))
         for k, t in enumerate(["지시 문장: [몇 장] [무엇]에 「지시어」 또는 코드 — [언제]", "기본 = 떠오르기 + 순차 · 제목 = 흐림 · 마지막 클릭 = 결론 띠",
-                               "새 기능 7: 타자기 · 글자 해독 · 가림막 · 형광펜 · 밑줄 · 그래프 자라기 · 스포트라이트"]):
+                               "새 기능: 타자기 · 해독 · 가림막 · 형광펜 · 밑줄 · 그래프 · 스포트라이트 · 경로 · 3D · 지도 핀 · 효과음"]):
             els.append(T(p, 110, 520 + k * 110, 1700, 90, "— " + t, fs=32, color="#E6ECF5", weight=600, lh=1.4, step=k + 1, anim="mask"))
         return slide(p, els, dark_bg([{"t": "orbit", "x": 82, "y": 40, "r": 30, "c": "sky", "a": 0.5, "s": 0.4}]), "[정리] 클릭 1~3 = 세 줄(가림막). 제목 = 글자마다.", tr="blur")
 

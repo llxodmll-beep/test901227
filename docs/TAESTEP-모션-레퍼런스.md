@@ -22,6 +22,9 @@
 | A12 | mask | 가림막에서 올라오기 — 표지 부제 · 핵심 세 줄(줄마다 요소 따로) |
 | A13 | none | 바로 — 표 · 정답 공개 |
 | A14 | delay 0.1~0.15초씩 | 순차 등장 — 교안 `stagger: 0` + 요소마다 delay |
+| A15 | path | 경로 따라 움직이기 — 요소의 `path`(장 기준 1920×1080 좌표의 SVG 경로, 요소 가운데가 따라가고 끝점에 머묾 → 요소 x · y 는 끝점에 두기) + `pathTrail`(자취 색, true = 강조색) + `pathRot`(진행 방향으로 돌기), dur = 걸리는 초 — 대피 동선 · 진입로 · 비행경로 |
+| A16 | turn | 3D 돌아 들어오기 — 옆으로 돌아 있던 카드가 입체로 돌아 들어옴(perspective + rotateY) — 단계 · 선택지 카드 |
+| A17 | pin | 지도 핀 떨어지기 + 파문 — 위에서 떨어져 튀고, 요소 아래 가운데에서 고리 두 개가 퍼짐(색 `pinC`, 없으면 요소 color). 아이콘 「지도 핀」에, 핀 끝 = 요소 아래 가운데 |
 장 유형(bullets · cards · steps …)의 항목은 장의 `itemAnim` 에 같은 값.
 
 ## E 강조 — `emph` + `emphAt`(강조할 클릭, 없으면 나오자마자)
@@ -63,10 +66,10 @@ B1 zoom-in · B2 zoom-out · B3 pan-left · B4 pan-right · B5 rise · B6 fall
 V1 장 배경 영상 `bg.src: mp4 + poster + vkb: true`(B · F 와 함께 움직임) · V2 그림 자리 영상 `image vsrc: mp4 + src: 포스터`(소리 없는 반복, 그 장에서만 재생) — 1080p 2.5Mbps · faststart
 
 ## G 시선 끌기
-G1 스포트라이트 — 도형 `spot: 0~0.95`(도형 바깥을 어둡게 덮어 그 자리만 밝게, 보통 fill none + 테두리) · G2 `idle: "trace"`(빛이 테두리를 돎) · G3 `idle: "glow"`(빛 숨쉬기) · G4 `idle: "ripple"`(테두리 물결) · G5 그림 `shine: true`(사진 빛줄기) · G6 선 `idle: "travel"`(빛 점이 흐름) · G7 `idle: "float"`(아이콘 둥둥) · G8 `idle: "shine"`(카드 · 막대 위 빛 띠) — 공통 `idleC`(r,g,b) · `idleA` · `idleP`(주기 초) · `idleAt`(시작 초)
+G1 스포트라이트 — 도형 `spot: 0~0.95`(도형 바깥을 어둡게 덮어 그 자리만 밝게, 보통 fill none + 테두리) · G2 `idle: "trace"`(빛이 테두리를 돎) · G3 `idle: "glow"`(빛 숨쉬기) · G4 `idle: "ripple"`(테두리 물결) · G5 그림 `shine: true`(사진 빛줄기) · G6 선 `idle: "travel"`(빛 점이 흐름) · G7 `idle: "float"`(아이콘 둥둥) · G8 `idle: "shine"`(카드 · 막대 위 빛 띠) · G9 `idle: "tilt"`(등장 뒤 천천히 입체로 기울었다 돌아옴 — 기종 · 장비 사진, idleA = 세기) — 공통 `idleC`(r,g,b) · `idleA` · `idleP`(주기 초) · `idleAt`(시작 초)
 
 ## W 장치 · 누르기
-W1 `widget`(gauge 압력계 · airtime 공기 계산 · rotation 회전표) · W2 `link`(`slide:<id>` · next · prev · `url:…`)
+W1 `widget`(gauge 압력계 · airtime 공기 계산 · rotation 회전표) · W2 `link`(`slide:<id>` · next · prev · `url:…`) · W3 `sfx` 효과음 — siren(사이렌) · radio(무전) · ding(정답 · 알림) · buzz(오답) · whoosh(휙) · tick(딸깍) · drum(두둥). 요소가 나타날 때 울림, `sfxAt: "emph"` 면 강조 클릭에. `sfxVol`(0~1, 기본 0.6) × 발표 화면 음량(M · −/+). 파일 없이 브라우저가 합성, 빠르게 지나간 단계 · 뒤로 넘어온 장에서는 울리지 않음
 
 ## N 숫자 · 그래프
 N1 숫자 카운트 `<span data-count="46">46</span>`(연도 · 날짜 · 문서번호 제외) · N2 숫자 + 막대 = 바탕 도형 + 채움 도형 `anim: wipe` dur 1.3 + 카운트 · N3 chart bar — 막대가 바닥에서 차례로 자람(발표 화면에서 저절로, 2026-12-14 엔진) · N4 chart line — 선이 그어지고 점이 차례로 · N5 chart donut/pie — 조각이 돌며 차례로 · N6 막대를 도형으로 그려 `rise` 차례로(delay 0.25초씩) · N7 도넛 + 가운데 카운트 · N8 전과 후(왼쪽 고정 → 화살 wipe → 오른쪽 pop + 카운트) · N9 숫자 극장(어두운 장 + 큰 숫자 + 카운트 + metal) · N10 chart hbar — 가로 막대가 왼쪽에서 뻗음
@@ -89,5 +92,5 @@ S1 chars(=A11) · S2 `metal: gold` · S3 `metal: silver`(금속 글자는 어두
 | C10 | 핵심 숫자 장 | 제목 A9 · 숫자 A7 + N1 · 단위 A2 늦춤 · 근거 막대 A8 dur 1.3 + G8 · 클릭 E3 · 마지막 C11 |
 | C11 | 결론 띠 | 마지막 클릭에 주황 띠 A8 0.7초 + 글 A2 0.35초 늦춤 + G8(7초마다) |
 
-## 아직 없는 효과(요청하면 앱에 추가)
-경로 따라 움직이기(모션 패스) · 3D 회전 · 기울이기 · 지도 핀 떨어지기 + 파문 · 소리 효과(강의실 장비 확인 필요) — 세로 막대 자라기(N3)와 타자기(S7)는 2026-12-14 넣음
+## 새 효과를 더할 때
+요청하면 엔진(`taestep/ts/engine.js` · `engine.css`)에 넣고 코드를 뒤에 붙인다(번호는 바꾸지 않음). 2026-12-14 까지 ‘아직 없는 효과’로 적어 둔 것(세로 막대 N3 · 타자기 S7 · 경로 A15 · 3D A16 · G9 · 지도 핀 A17 · 효과음 W3)은 모두 넣었다.

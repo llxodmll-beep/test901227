@@ -32,7 +32,7 @@ const TS = (() => {
   const ITEM_LABEL = { k: '꼬리표', v: '숫자', u: '단위', t: '제목', d: '설명' };
   const MOTIONS = { 'zoom-in': '천천히 다가가기', 'zoom-out': '천천히 물러나기', 'pan-left': '왼쪽으로 흐르기', 'pan-right': '오른쪽으로 흐르기', rise: '위로 떠오르기', fall: '아래로 내려가기', none: '움직임 없음' };
   /* 모션: 요소가 나타나는 효과 · 강조 · 사라지는 효과 · 장 넘김 */
-  const ANIMS = { rise: '아래에서 떠오르기', fade: '서서히 나타나기', drop: '위에서 내려오기', left: '왼쪽에서', right: '오른쪽에서', zoom: '커지며 나타나기', pop: '튀어나오기', wipe: '닦아내듯', blur: '흐림에서 선명하게', flip: '넘기듯', chars: '글자마다 차례로', type: '타자기(한 자씩 찍힘)', scramble: '글자 해독(암호가 풀리듯)', mask: '가림막에서 올라오기', none: '효과 없이 바로' };   /* type · scramble · mask: 2026-12-14 모션 레퍼런스 교안과 함께 더함 */
+  const ANIMS = { rise: '아래에서 떠오르기', fade: '서서히 나타나기', drop: '위에서 내려오기', left: '왼쪽에서', right: '오른쪽에서', zoom: '커지며 나타나기', pop: '튀어나오기', wipe: '닦아내듯', blur: '흐림에서 선명하게', flip: '넘기듯', chars: '글자마다 차례로', type: '타자기(한 자씩 찍힘)', scramble: '글자 해독(암호가 풀리듯)', mask: '가림막에서 올라오기', path: '경로 따라 움직이기(모션 패스)', turn: '3D 돌아 들어오기', pin: '핀 떨어지기 + 파문', none: '효과 없이 바로' };   /* path · turn · pin(2026-12-14): 경로는 요소의 path(장 기준 좌표의 SVG 경로 — 요소 가운데가 따라감) */   /* type · scramble · mask: 2026-12-14 모션 레퍼런스 교안과 함께 더함 */
   const EMPHS = { pulse: '두근(커졌다 돌아옴)', shake: '흔들기', glow: '빛나기', blink: '깜빡임', mark: '형광펜 칠하기(글 안의 ==형광== · mark)', under: '밑줄 긋기(글 안의 밑줄 u)' };
   const KEEP = { mark: 1, under: 1 }; /* 한 번 칠하면 그대로 남는 강조(되돌아와도 칠해진 채) */
   const EXITS = { fade: '서서히 사라지기', fall: '아래로 떨어지기', zoom: '작아지며 사라지기', none: '바로 사라지기' };
@@ -493,10 +493,11 @@ const TS = (() => {
     if (e.hide && !(opts && opts.edit)) return '';
     const step = Math.max(0, Math.round(+e.step || 0)); const an = ANIMS[e.anim] ? e.anim : 'rise';
     const at = `${step ? ` data-step="${step}"` : ''} data-anim="${an}"${EMPHS[e.emph] ? ` data-emph="${e.emph}"${+e.emphAt > step ? ` data-emph-at="${Math.round(+e.emphAt)}"` : ''}` : ''}${+e.exit > step ? ` data-exit="${Math.round(+e.exit)}" data-exit-anim="${EXITS[e.exitAnim] ? e.exitAnim : 'fade'}"` : ''}`;
-    const IDLES = { shine: 1, ripple: 1, glow: 1, travel: 1, float: 1, trace: 1 };   /* trace(2026-12-14): 글 상자 테두리에 빛나는 선이 쭉 그어진 뒤, 빛 머리가 테두리를 따라 돎 */   /* float(2026-12-14: 이모티콘 · 작은 그림이 둥둥 떠서 살짝 기울어짐, idleA = 높이) */   /* travel(가는 선 · 화살 위로 빛 점이 흐름, idleRev 면 반대 방향) */   /* 등장한 뒤에도 계속 움직임(idle): shine(빛 띠가 지나감) · ripple(테두리 물결) · glow(은은한 빛 숨쉬기) — 색 idleC(r,g,b), 반지름 idleR, 시작 idleAt(초), 주기 idleP(초) */
-    const idle = IDLES[e.idle] ? ` data-idle="${e.idle}"` : '';
+    const IDLES = { shine: 1, ripple: 1, glow: 1, travel: 1, float: 1, trace: 1, tilt: 1 };   /* tilt(2026-12-14): 카드 · 기기 사진이 천천히 입체로 기울어졌다 돌아옴, idleA = 기울기 세기 */   /* trace(2026-12-14): 글 상자 테두리에 빛나는 선이 쭉 그어진 뒤, 빛 머리가 테두리를 따라 돎 */   /* float(2026-12-14: 이모티콘 · 작은 그림이 둥둥 떠서 살짝 기울어짐, idleA = 높이) */   /* travel(가는 선 · 화살 위로 빛 점이 흐름, idleRev 면 반대 방향) */   /* 등장한 뒤에도 계속 움직임(idle): shine(빛 띠가 지나감) · ripple(테두리 물결) · glow(은은한 빛 숨쉬기) — 색 idleC(r,g,b), 반지름 idleR, 시작 idleAt(초), 주기 idleP(초) */
+    const idle = (IDLES[e.idle] ? ` data-idle="${e.idle}"` : '') + (an === 'path' && e.path ? ` data-path="${E(String(e.path))}"${e.pathRot ? ' data-prot="1"' : ''}` : '') + (SFX[e.sfx] ? ` data-sfx="${e.sfx}"${e.sfxAt === 'emph' ? ' data-sfx-at="emph"' : ''}${+e.sfxVol > 0 ? ` data-sfx-vol="${Math.min(1, +e.sfxVol)}"` : ''}` : '');
     const idleSt = idle ? `--ir:${Math.max(0, +(e.idleR != null ? e.idleR : e.type === 'shape' ? (e.shape === 'ellipse' ? 9999 : e.shape === 'rect' ? 0 : (e.radius == null ? 22 : e.radius)) : e.radius || 0))}px;--ic:${/^\d{1,3},\s*\d{1,3},\s*\d{1,3}$/.test(e.idleC || '') ? e.idleC : '255,255,255'};--idd:${Math.max(0, +e.idleAt || 0)}s;--idp:${Math.max(1, +e.idleP || 8)}s;--ia:${Math.max(.05, Math.min(1, +e.idleA || .5))};${e.idleRev ? '--idr:reverse;' : ''}` : '';
-    return `<div class="ts-el ts-el-${E(e.type)}${step ? '' : ' in'}${e.hide ? ' is-hidden' : ''}${e.lock ? ' is-locked' : ''}${e.link ? ' has-link' : ''}" data-el="${E(e.id)}"${e.link ? ` data-link="${E(e.link)}"` : ''}${at}${idle} style="${elStyle(e)}${idleSt}--dur:${+e.dur > 0 ? +e.dur : .8}s;--delay:${+e.delay > 0 ? +e.delay : 0}s;--i:${c.i++}">${elInner(e)}${e.idle === 'trace' ? traceSvg(e) : ''}</div>`;
+    return `<div class="ts-el ts-el-${E(e.type)}${step ? '' : ' in'}${e.hide ? ' is-hidden' : ''}${e.lock ? ' is-locked' : ''}${e.link ? ' has-link' : ''}" data-el="${E(e.id)}"${e.link ? ` data-link="${E(e.link)}"` : ''}${at}${idle} style="${elStyle(e)}${idleSt}--dur:${+e.dur > 0 ? +e.dur : .8}s;--delay:${+e.delay > 0 ? +e.delay : 0}s;--i:${c.i++}">${elInner(e)}${e.idle === 'trace' ? traceSvg(e) : ''}${an === 'pin' ? `<i class="ts-pinrip" style="--pc:${col(e.pinC || e.color || 'accent')}"></i><i class="ts-pinrip r2" style="--pc:${col(e.pinC || e.color || 'accent')}"></i>` : ''}</div>`
+      + (an === 'path' && e.path && e.pathTrail && !(opts && opts.edit) ? `<div class="ts-ptrail${step ? '' : ' in'}"${step ? ` data-step="${step}"` : ''} style="--dur:${+e.dur > 0 ? +e.dur : .8}s;--delay:${+e.delay > 0 ? +e.delay : 0}s"><svg viewBox="0 0 1920 1080" aria-hidden="true"><path d="${E(String(e.path))}" pathLength="1" stroke="${col(e.pathTrail === true ? 'accent' : e.pathTrail)}"/></svg></div>` : '');
   }
 
   /* 교안이 쓰는 웹 글꼴(deck.fonts: Google Fonts 이름)을 한 번만 불러온다 — 옮겨 온 교안의 명조 제목 등. 인터넷이 없으면 기기 글꼴로 보인다 */
@@ -555,7 +556,46 @@ const TS = (() => {
     chs.forEach(c => { if (/[가-힣\dA-Za-z]/.test(c.dataset.f)) { c.textContent = glyph(c.dataset.f); c.classList.add('sc'); } });
     setTimeout(() => requestAnimationFrame(tick), wait);
   }
+  /* 경로 따라 움직이기(path): 요소 가운데가 장 기준 좌표의 SVG 경로를 따라가고 끝점에 머문다. 빠르게 지나간 단계 · 움직임 끈 화면은 바로 끝점 */
+  let PSVG = null;
+  function pathRun(x) {
+    const d = x.dataset.path; if (!d) return; if (x._pa) { x._pa.cancel(); x._pa = null; }
+    if (!PSVG) { PSVG = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); PSVG.setAttribute('style', 'position:fixed;left:-9999px;top:0;width:10px;height:10px'); PSVG.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'path')); document.body.appendChild(PSVG); }
+    const p = PSVG.firstChild; p.setAttribute('d', d); let L = 0; try { L = p.getTotalLength(); } catch (e) { } if (!L || !x.animate) return;
+    const cx = x.offsetLeft + x.offsetWidth / 2, cy = x.offsetTop + x.offsetHeight / 2, rot = !!x.dataset.prot, n = 72; const kf = [];
+    for (let i = 0; i <= n; i++) { const a = p.getPointAtLength(L * i / n), b = p.getPointAtLength(Math.min(L, L * i / n + 1)), c = p.getPointAtLength(Math.max(0, L * i / n - 1));
+      kf.push({ transform: `translate(${a.x - cx}px, ${a.y - cy}px)${rot ? ` rotate(${Math.atan2(b.y - c.y, b.x - c.x) * 180 / Math.PI}deg)` : ''}` }); }
+    const fast = x.classList.contains('quick') || x.closest('.no-motion');
+    x._pa = x.animate(fast ? [kf[n], kf[n]] : kf, { duration: fast ? 1 : Math.max(.3, parseFloat(x.style.getPropertyValue('--dur')) || .8) * 1000, delay: fast ? 0 : (parseFloat(x.style.getPropertyValue('--delay')) || 0) * 1000, easing: 'cubic-bezier(.45, .05, .25, 1)', fill: 'both' });
+  }
+  /* 효과음(sfx): 파일 없이 브라우저에서 합성 — 발표 화면 음량(taestep:vol)을 따른다 */
+  const SFX = { siren: '사이렌 · 경보음', radio: '무전(잡음 + 삑)', ding: '딩(정답 · 알림)', buzz: '부저(오답)', whoosh: '휙(지나감)', tick: '딸깍', drum: '두둥(공개)' };
+  let AC = null;
+  function sfx(kind, v) {
+    if (!SFX[kind]) return; let o = {}; try { o = JSON.parse(localStorage.getItem('taestep:vol') || '{}') || {}; } catch (e) { } if (o.off) return;
+    const vol = Math.max(0, Math.min(1, (typeof o.v === 'number' ? o.v : 1) * (v > 0 ? v : .6))); if (!vol) return;
+    try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) { return; }
+    const t = AC.currentTime + .02, out = AC.createGain(); out.gain.value = vol * .5; out.connect(AC.destination);
+    const env = (g, a, peak, hold, rel) => { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.setValueAtTime(peak, t + a + hold); g.gain.exponentialRampToValueAtTime(.0001, t + a + hold + rel); };
+    const osc = (type, f) => { const n = AC.createOscillator(); n.type = type; n.frequency.setValueAtTime(f, t); return n; };
+    const noise = sec => { const b = AC.createBuffer(1, Math.ceil(AC.sampleRate * sec), AC.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const n = AC.createBufferSource(); n.buffer = b; return n; };
+    const chain = (src, g, ...fx) => { let a = src; fx.forEach(f => { a.connect(f); a = f; }); a.connect(g); g.connect(out); src.start(t); };
+    const bq = (type, f, q) => { const b = AC.createBiquadFilter(); b.type = type; b.frequency.setValueAtTime(f, t); if (q) b.Q.value = q; return b; };
+    if (kind === 'siren') { const n = osc('sawtooth', 700), g = AC.createGain(); for (let i = 0; i < 4; i++) { n.frequency.linearRampToValueAtTime(1300, t + .4 * i + .2); n.frequency.linearRampToValueAtTime(700, t + .4 * i + .4); } env(g, .05, .5, 1.45, .25); chain(n, g, bq('lowpass', 2400)); n.stop(t + 1.8); }
+    else if (kind === 'radio') { const a = noise(.5), g = AC.createGain(); env(g, .005, .55, .08, .06); chain(a, g, bq('bandpass', 1800, .8)); a.stop(t + .2);
+      const b = osc('sine', 1250), g2 = AC.createGain(); g2.gain.setValueAtTime(0, t + .17); g2.gain.linearRampToValueAtTime(.45, t + .18); g2.gain.setValueAtTime(.45, t + .3); g2.gain.linearRampToValueAtTime(0, t + .31); b.connect(g2); g2.connect(out); b.start(t); b.stop(t + .4);
+      const c = noise(.6), g3 = AC.createGain(); g3.gain.setValueAtTime(0, t + .33); g3.gain.linearRampToValueAtTime(.18, t + .35); g3.gain.exponentialRampToValueAtTime(.0001, t + .8); c.connect(bq('bandpass', 2200, 1.2)).connect(g3); g3.connect(out); c.start(t + .33); c.stop(t + .9); }
+    else if (kind === 'ding') { [880, 1318.5].forEach((f, i) => { const n = osc('sine', f), g = AC.createGain(); env(g, .005, i ? .25 : .5, .02, 1.3); chain(n, g); n.stop(t + 1.5); }); }
+    else if (kind === 'buzz') { const n = osc('square', 140), g = AC.createGain(); env(g, .01, .35, .45, .08); chain(n, g, bq('lowpass', 1200)); n.stop(t + .6); }
+    else if (kind === 'whoosh') { const a = noise(.8), g = AC.createGain(), f = bq('bandpass', 300, 1.4); f.frequency.exponentialRampToValueAtTime(3200, t + .35); f.frequency.exponentialRampToValueAtTime(600, t + .7); env(g, .25, .7, .05, .35); chain(a, g, f); a.stop(t + .8); }
+    else if (kind === 'tick') { const n = osc('square', 2200), g = AC.createGain(); env(g, .001, .4, .005, .03); chain(n, g, bq('highpass', 1500)); n.stop(t + .06); }
+    else if (kind === 'drum') { [0, .22].forEach((d, i) => { const n = AC.createOscillator(), g = AC.createGain(); n.frequency.setValueAtTime(i ? 120 : 95, t + d); n.frequency.exponentialRampToValueAtTime(42, t + d + .35); g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(i ? 1 : .75, t + d + .005); g.gain.exponentialRampToValueAtTime(.0001, t + d + (i ? .9 : .4)); n.connect(g); g.connect(out); n.start(t + d); n.stop(t + d + 1); }); }
+  }
+  function sfxOf(x, at) { if (!x.dataset || !x.dataset.sfx || (x.dataset.sfxAt || '') !== at || x.classList.contains('quick')) return; const w = at ? 0 : (parseFloat(x.style.getPropertyValue('--delay')) || 0) * 1000; setTimeout(() => sfx(x.dataset.sfx, +x.dataset.sfxVol || 0), w); }
   function countUp(root) {
+    const back = !!(root.classList && root.classList.contains('ts-slide')); /* 뒤로 넘어와 다 보인 채 열린 장: 경로는 끝점, 소리 없음 */
+    [...(root.matches && root.matches('.ts-el[data-path]') ? [root] : []), ...root.querySelectorAll('.ts-el[data-path]')].forEach(x => { if (back) x.classList.add('quick'); pathRun(x); });
+    if (!back) [...(root.matches && root.matches('.ts-el[data-sfx]') ? [root] : []), ...root.querySelectorAll('.ts-el[data-sfx]')].forEach(x => sfxOf(x, ''));
     [...(root.matches && root.matches('.ts-el[data-anim="scramble"]') ? [root] : []), ...root.querySelectorAll('.ts-el[data-anim="scramble"]')].forEach(scramble);
     root.querySelectorAll('[data-count]').forEach(n => {
       /* 끝 숫자는 화면에 적힌 숫자(편집기에서 숫자만 고친 경우에도 맞게) — 없으면 표시값 */
@@ -583,11 +623,11 @@ const TS = (() => {
       if (/^(a-|ts-rise|ts-pop)/.test(ev.animationName)) { x.classList.add('done'); if (x.dataset.emph && !x.dataset.emphAt) x.classList.add('em'); } else if (/^e-/.test(ev.animationName)) x.classList.remove('em'); });
     const keep = x => KEEP[x.dataset.emph] && !x.dataset.emphAt; /* 형광펜 · 밑줄: 빠르게 지나가거나 움직임을 끈 화면에서도 칠해진 채로 */
     const apply = (n, quick) => { q(`[data-step="${n}"]`).forEach(x => { x.classList.add('on'); if (quick || still()) { x.classList.add('quick', 'done'); if (keep(x)) x.classList.add('em'); } countUp(x); });
-      q(`[data-emph-at="${n}"]`).forEach(x => { if (quick || still()) { if (KEEP[x.dataset.emph]) x.classList.add('done', 'em', 'qk'); return; } x.classList.remove('em'); void x.offsetWidth; x.classList.add('done', 'em'); });
+      q(`[data-emph-at="${n}"]`).forEach(x => { if (quick || still()) { if (KEEP[x.dataset.emph]) x.classList.add('done', 'em', 'qk'); return; } x.classList.remove('em'); void x.offsetWidth; x.classList.add('done', 'em'); sfxOf(x, 'emph'); });
       q(`[data-exit="${n}"]`).forEach(x => { x.classList.add('out'); if (quick || still()) x.classList.add('quick'); }); };
-    const undo = n => { q(`[data-step="${n}"]`).forEach(x => x.classList.remove('on', 'quick', 'done', 'em')); q(`[data-emph-at="${n}"]`).forEach(x => x.classList.remove('em', 'qk')); q(`[data-exit="${n}"]`).forEach(x => x.classList.remove('out', 'quick')); };
+    const undo = n => { q(`[data-step="${n}"]`).forEach(x => { x.classList.remove('on', 'quick', 'done', 'em'); if (x._pa) { x._pa.cancel(); x._pa = null; } }); q(`[data-emph-at="${n}"]`).forEach(x => x.classList.remove('em', 'qk')); q(`[data-exit="${n}"]`).forEach(x => x.classList.remove('out', 'quick')); };
     return (el._live = { total, get step() { return step; },
-      reset(all) { q('.mo').forEach(x => x.classList.remove('mo')); q('[data-step]').forEach(x => x.classList.remove('on', 'quick')); q('.ts-el').forEach(x => x.classList.remove('done', 'em', 'out', 'quick', 'qk')); q('[data-count]').forEach(x => { x._done = false; }); step = 0;
+      reset(all) { q('.mo').forEach(x => x.classList.remove('mo')); q('.ts-el[data-path]').forEach(x => { if (x._pa) { x._pa.cancel(); x._pa = null; } }); q('[data-step]').forEach(x => x.classList.remove('on', 'quick')); q('.ts-el').forEach(x => x.classList.remove('done', 'em', 'out', 'quick', 'qk')); q('[data-count]').forEach(x => { x._done = false; }); step = 0;
         if (still()) q('.ts-el.in').forEach(x => { x.classList.add('done'); if (keep(x)) x.classList.add('em'); }); if (all) { q('.ts-el.in').forEach(x => { x.classList.add('done'); if (keep(x)) x.classList.add('em', 'qk'); }); for (let n = 1; n <= total; n++) apply(n, true); step = total; } wgSync(el, step, total); },
       next() { if (step >= total) return false; step++; apply(step); wgSync(el, step, total); return true; }, prev() { if (step <= 0) return false; undo(step); step--; wgSync(el, step, total); return true; } });
   }
@@ -678,5 +718,5 @@ const TS = (() => {
     visit(el.querySelector('.ts-body')); host.remove();
     return out;
   }
-  return { cleanRaw, embedKind, embedPlayer, E, F, pad, MARK, LAYOUTS, FIELD_LABEL, ITEM_LABEL, MOTIONS, TONES, THEMES, themeOf, ANIMS, EMPHS, EXITS, TRANSITIONS, trOf, live, morph, PALETTE, palette, TOKENS, col, SHAPES, MASKS, CHARTS, slideEl, fit, thumb, countUp, uid, blank, isVideo, newEl, elInner, elStyle, elHtml, clean, explode, bgOf, cssUrl };
+  return { cleanRaw, embedKind, embedPlayer, E, F, pad, MARK, LAYOUTS, FIELD_LABEL, ITEM_LABEL, MOTIONS, TONES, THEMES, themeOf, ANIMS, EMPHS, EXITS, TRANSITIONS, SFX, sfx, trOf, live, morph, PALETTE, palette, TOKENS, col, SHAPES, MASKS, CHARTS, slideEl, fit, thumb, countUp, uid, blank, isVideo, newEl, elInner, elStyle, elHtml, clean, explode, bgOf, cssUrl };
 })();
