@@ -36,6 +36,8 @@ namespace TaeTools
         static readonly bool TraceNoOpen = Environment.GetEnvironmentVariable("TAETOOLS_TRACE_NOOPEN") == "1";
         readonly Timer anim = new Timer { Interval = 15 };
         readonly Timer busyTimer = new Timer { Interval = 60 };
+        readonly Timer outside = new Timer { Interval = 50 };   // 펼친 동안 바깥 누름 · 오래 안 씀 살피기
+        int idleSince;
         readonly ToolTip tip = new ToolTip();
         readonly ContextMenuStrip menu = new ContextMenuStrip();
         ToolStripMenuItem miAuto, miAlarm, miAll, miSmall, miNormal, miLarge;
@@ -71,7 +73,19 @@ namespace TaeTools
             busyTimer.Tick += (s, e) => { if (!host.Busy) busyTimer.Stop(); Render(); };
             BuildMenu();
             tip.InitialDelay = 500;
-            Deactivate += (s, e) => { if (expanded && !pressed) SetExpanded(false); };
+            // 다른 창이 포커스를 가져가도(늦게 뜨는 브라우저 창 · 알림 등) 펼친 단추를 바로 접지 않는다 — 그러면 단추로 가는 사이에 접혀
+            // 「안 눌림」이 된다. 바깥을 누르거나 Esc, 또는 마우스가 떠난 채 6초가 지나면 접는다.
+            Deactivate += (s, e) => { if (expanded && !pressed) { Trace("deactivate (kept open)"); outside.Start(); } };
+            outside.Tick += (s, e) =>
+            {
+                if (!expanded) { outside.Stop(); return; }
+                // 다른 창을 누른 것은 이 프로그램의 키 상태(MouseButtons)에 안 잡힐 수 있어 화면 전체 상태(GetAsyncKeyState)로 본다.
+                // 매번 읽어서 「지난번 뒤에 눌림」 표시를 비운다(단추 위에서 누른 것으로 나중에 접히지 않게).
+                bool btn = MouseDownSinceLast();
+                var c = Cursor.Position; bool inWin = win.Contains(c) && HitAt(new Point(c.X - win.X, c.Y - win.Y)) != -1;
+                if (inWin || pressed) { idleSince = Environment.TickCount; return; }
+                if (btn || Environment.TickCount - idleSince > 6000) { Trace("outside " + (btn ? "click" : "idle") + " collapse"); outside.Stop(); SetExpanded(false); }
+            };
             topTimer.Tick += (s, e) => { if (!pressed && Visible) KeepOnTop(); };
             topTimer.Start();
             tipTimer.Tick += (s, e) => { tipTimer.Stop(); ShowTip(); };
@@ -80,6 +94,13 @@ namespace TaeTools
         // ── 맨 위 유지 · 시험 기록 ───────────────────────
         [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int cx, int cy, uint flags);
         [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h, out RECT r);
+        [DllImport("user32.dll")] static extern short GetAsyncKeyState(int vk);
+        [DllImport("user32.dll")] static extern uint GetMessagePos();
+        /// <summary>지금 처리하는 마우스 메시지가 생긴 순간의 화면 자리. 펼치며 창 크기 · 자리가 바뀐 직후에 밀려 온 누름도
+        /// 창 기준 좌표(e.Location)로 보면 옛 창 자리 기준이라 엉뚱한 곳으로 읽힌다 — 화면 좌표로 판단한다.</summary>
+        static Point MsgPos() { uint v = GetMessagePos(); return new Point((short)(v & 0xFFFF), (short)(v >> 16)); }
+        Point Local(Point screen) { return new Point(screen.X - win.X, screen.Y - win.Y); }
+        static bool MouseDownSinceLast() { bool any = false; foreach (int vk in new[] { 1, 2, 4 }) if ((GetAsyncKeyState(vk) & 0x8001) != 0) any = true; return any; }
         string WinRect() { RECT r; GetWindowRect(Handle, out r); return r.Left + "," + r.Top + "," + (r.Right - r.Left) + "x" + (r.Bottom - r.Top) + " want=" + win.X + "," + win.Y + "," + win.Width + "x" + win.Height; }
         void KeepOnTop() { try { SetWindowPos(Handle, new IntPtr(-1), 0, 0, 0, 0, 0x1 | 0x2 | 0x10); } catch { } }
 
@@ -284,6 +305,9 @@ namespace TaeTools
             {
                 LayoutExpanded();
                 hover = -1;
+                idleSince = Environment.TickCount;
+                MouseDownSinceLast();          // 펼친 그 누름은 비운다
+                outside.Start();
                 Activate();
                 TraceLayout();
             }
@@ -292,6 +316,11 @@ namespace TaeTools
         }
 
         public void Toggle() { SetExpanded(!expanded); }
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == Keys.Escape && expanded) { SetExpanded(false); return true; }
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
 
         void Step()
         {
@@ -562,7 +591,8 @@ namespace TaeTools
             HideTip();
             if (e.Button == MouseButtons.Left)
             {
-                downHit = hover = HitAt(e.Location);
+                var mp = MsgPos();
+                downHit = hover = HitAt(Local(mp));
                 pressed = true; dragging = false;
                 downScreen = Cursor.Position; downMain = mainLoc; downTick = Environment.TickCount;
                 // 로고를 두 번 빨리 누르면(더블클릭) 펼쳤다가 바로 접히지 않게: 두 번째 누름은 무시
@@ -571,7 +601,7 @@ namespace TaeTools
                     (Environment.TickCount - lastClickToggleTick < SystemInformation.DoubleClickTime &&
                      Math.Abs(downScreen.X - lastClickPt.X) <= DragLimit && Math.Abs(downScreen.Y - lastClickPt.Y) <= DragLimit));
                 Capture = true;
-                Trace("down hit=" + downHit + " clicks=" + e.Clicks + " at=" + (e.X + win.X) + "," + (e.Y + win.Y));
+                Trace("down hit=" + downHit + " clicks=" + e.Clicks + " at=" + mp.X + "," + mp.Y + (mp != new Point(e.X + win.X, e.Y + win.Y) ? " (client " + (e.X + win.X) + "," + (e.Y + win.Y) + ")" : ""));
             }
             base.OnMouseDown(e);
         }
@@ -583,7 +613,7 @@ namespace TaeTools
                 pressed = false; Capture = false;
                 if (dragging)
                 {
-                    var c = new Point(win.X + e.X, win.Y + e.Y);   // 손을 뗀 그 순간의 자리(마지막 움직임이 늦게 와도 그대로)
+                    var c = MsgPos();   // 손을 뗀 그 순간의 화면 자리(마지막 움직임이 늦게 와도 그대로)
                     mainLoc = new Point(downMain.X + c.X - downScreen.X, downMain.Y + c.Y - downScreen.Y);
                     EndDrag();
                 }
@@ -592,7 +622,7 @@ namespace TaeTools
                 {
                     // 누른 단추 기준으로 판단(떼는 순간 살짝 빗나가도 누른 단추가 눌린다)
                     int h = downHit;
-                    int up = HitAt(e.Location);
+                    int up = HitAt(Local(MsgPos()));
                     var c = Cursor.Position;
                     bool near = Math.Abs(c.X - downScreen.X) <= DragLimit * 2 && Math.Abs(c.Y - downScreen.Y) <= DragLimit * 2;
                     if (up != h && !near) h = up == -1 ? -1 : -2;   // 다른 단추로 끌고 가서 뗌 → 아무것도 안 함
