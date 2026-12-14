@@ -2227,6 +2227,34 @@
   {
    "src": "media/ref-icon/icon-50.jpg",
    "name": "아이콘 50 라바콘"
+  },
+  {
+   "src": "media/tongje-icp-icon-1.png",
+   "name": "통제단 10장 아이콘 1 상황조사반"
+  },
+  {
+   "src": "media/tongje-icp-icon-2.png",
+   "name": "통제단 10장 아이콘 2 현장지휘반"
+  },
+  {
+   "src": "media/tongje-icp-icon-3.png",
+   "name": "통제단 10장 아이콘 3 안전관리반"
+  },
+  {
+   "src": "media/tongje-icp-icon-4.png",
+   "name": "통제단 10장 아이콘 4 구급지휘반"
+  },
+  {
+   "src": "media/tongje-icp-icon-5.png",
+   "name": "통제단 10장 아이콘 5 통신지원반"
+  },
+  {
+   "src": "media/tongje-icp-icon-6.png",
+   "name": "통제단 10장 아이콘 6 자원지원반"
+  },
+  {
+   "src": "media/tongje-icp-icon-7.png",
+   "name": "통제단 10장 아이콘 7 급수관리반"
   }
  ]
 }
