@@ -55,13 +55,46 @@ def band(p, t, step, y=900, dark=False):
 # ---------- 효과 사전(지시어) — 사전 장 · 차례 · 시연 장이 함께 쓴다 ----------
 # (구역, 지시어, 설정, 한 줄, 새 기능?)
 DICT = []
-def reg(sec, cmd, code, one, new=False): DICT.append((sec, cmd, code, one, new))
+# 효과 코드 — 앞 판 「TAESTEP 모션 · 효과 레퍼런스」(20장)의 번호를 그대로 잇고, 새 효과는 뒤에 붙인다(번호는 바꾸지 않음)
+# 코드 표: docs/TAESTEP-모션-레퍼런스.md
+ACODE = {"rise": "A1", "fade": "A2", "drop": "A3", "left": "A4", "right": "A5", "zoom": "A6", "pop": "A7", "wipe": "A8", "blur": "A9", "flip": "A10",
+         "chars": "A11", "mask": "A12", "none": "A13"}
+ECODE = {"pulse": "E1", "shake": "E2", "glow": "E3", "blink": "E4", "mark": "E5", "under": "E6"}
+TCODE = {"fade": "T1", "slide": "T2", "up": "T3", "cover": "T4", "wipe": "T5", "zoom": "T6", "blur": "T7", "morph": "T8", "none": "T9"}
+CODES = {("장 넘김", "닦아내기"): "T5", ("등장", "닦아내기"): "A8",
+    "순차 등장": "A14", "글자마다 차례로": "A11 · S1", "타자기": "S7", "글자 해독": "S8", "가림막에서 올라오기": "A12",
+    "금속 글자": "S2 · S3", "명조 큰 제목": "S4", "강조색 · 굵게 · 형광(정적)": "S5 · S6",
+    "카운트": "N1", "숫자 + 막대": "N2", "막대 자라기": "N3", "선 그어지기": "N4", "조각 돌아 들어오기": "N5", "도형 막대 차례로": "N6",
+    "도넛 + 카운트": "N7", "전과 후": "N8", "숫자 극장": "N9", "가로 막대 뻗기": "N10",
+    "스포트라이트": "G1", "빛 테두리": "G2", "빛 숨쉬기": "G3", "물결": "G4", "사진 빛줄기": "G5", "흐르는 빛 점": "G6", "둥둥": "G7", "빛 띠": "G8",
+    "사라지기": "X1 · X2 · X3", "바꿔치기": "X4",
+    "켄 번스 · 천천히 다가가기": "B1", "켄 번스 · 왼쪽으로 흐르기": "B3", "켄 번스 · 위로 떠오르기": "B5",
+    "시네마그래프 · 경광등 깜빡임": "F1", "시네마그래프 · 불빛 일렁임": "F2", "시네마그래프 · 연기": "F3", "시네마그래프 · 불티 · 먼지": "F4",
+    "시네마그래프 · 비": "F5", "시네마그래프 · 빛줄기 한 번": "F6", "밝은 배경 · 색 번짐": "F7", "밝은 배경 · 퍼지는 고리": "F8", "밝은 배경 · 점 격자": "F9",
+    "밝은 배경 · 흐르는 등고선 띠": "F10", "밝은 배경 · 도는 계측 고리": "F11", "밝은 배경 · 떠다니는 입자": "F12", "밝은 배경 · 지나가는 빛 띠": "F13",
+    "오린 층": "F14", "탐색등": "F15", "반짝임": "F16", "조준선": "F17", "AI 영상 배경": "V1", "AI 영상(그림 자리)": "V2",
+    "모핑 · 돋보기": "T10 · C7", "모핑 · 재배치": "T11", "압력계 · 계산기 · 회전표": "W1", "누르면 이동": "W2",
+    "표지 레시피": "C1", "데이터 이야기": "C9", "핵심 숫자 장 레시피": "C10", "결론 띠": "C11"}
+for k, v in ACODE.items(): CODES.setdefault(("등장", k), v)
+def code_of(cmd, sec=None, setting=""):
+    if (sec, cmd) in CODES: return CODES[(sec, cmd)]
+    if cmd in CODES: return CODES[cmd]
+    m = __import__("re").match(r'(anim|emph|tr): "(\w+)"', setting or "")
+    if m: return {"anim": ACODE, "emph": ECODE, "tr": TCODE}[m.group(1)].get(m.group(2), "")
+    return ""
+def reg(sec, cmd, code, one, new=False, cd=None):
+    if any(d[1] == cmd and d[2] == code for d in DICT): return  # 같은 효과가 두 구역에서 시연되면 사전에는 한 번만
+    DICT.append((sec, cmd, code, one, new, cd or code_of(cmd, sec, code)))
 
 def info(p, cmd, code, when, tip, ppt, new=False, x=1230, w=580):
     """오른쪽 설명판: 지시어 · 설정 · 언제 · 주의 · PPT"""
     els = [card(p, x, 232, w, 758, anim="fade", dur=0.4)]
     ix = x + 32; iw = w - 64
-    els.append(T(p, ix, 256, 200, 36, "지시어", fs=24, color=ORG, weight=800, anim="fade"))
+    cd = code_of(cmd, None, code)
+    els.append(T(p, ix, 256, 300, 36, "지시어 · 코드", fs=24, color=ORG, weight=800, anim="fade"))
+    if cd:
+        cw = 24 + 17 * len(cd)
+        els.append(T(p, x + w - 32 - (128 + 12 if new else 0) - cw, 254, cw, 40, cd, fs=24, color="#FFFFFF", weight=800, font="mono", align="center", valign="middle", fill=NAVY, radius=20, pad=0, lh=1.0, anim="pop", delay=0.25))
     if new:
         els.append(T(p, x + w - 32 - 128, 254, 128, 40, "새 기능", fs=24, color="#FFFFFF", weight=800, align="center", valign="middle", fill=SKY, radius=20, pad=0, lh=1.0, anim="pop", delay=0.3))
     els.append(T(p, ix, 294, iw, 64, cmd, fs=44, color=NAVY, weight=900, lh=1.2, anim="fade", delay=0.1))
@@ -89,8 +122,8 @@ SECS = [  # (id, 번호, 이름, 설명, 이 장 구분이 들어올 때의 장 
     ("sF", "06", "살아 있는 배경 · AI 모션", "켄 번스 · 시네마그래프 · 오린 층 · AI 영상", "fade"),
     ("sG", "07", "장 넘김 · 모핑", "9가지 장 넘김 · 돋보기 확대 · 카드 재배치", "slide"),
     ("sH", "08", "장치 · 누르기", "압력계 · 누르면 이동하는 단추", "zoom"),
-    ("sI", "09", "조합 레시피", "표지 · 핵심 숫자 · 결론 띠 — 그대로 시키는 문장", "blur"),
-    ("sJ", "10", "점검 · 사전", "하지 말 것 · PPT 로 갈 때 · 지시어 사전", "up"),
+    ("sI", "09", "조합 레시피", "C1~C11 — 표지 · 숫자 · 결론 띠 · 정답 공개 · 하나만 남기기", "blur"),
+    ("sJ", "10", "점검 · 사전", "하지 말 것 · PPT · 아직 없는 효과 · 지시어 · 코드 사전", "up"),
 ]
 
 def build():
@@ -105,7 +138,7 @@ def build():
         els.append(T(p, 110, 150, 900, 40, "레퍼런스 · 모션 · 효과", fs=26, color="#F4A261", weight=800, ls=0.14, anim="scramble", dur=1.0))
         els.append(T(p, 110, 220, 900, 270, "슬라이드 모션<br>· 효과 레퍼런스", fs=100, color="#FFFFFF", weight=900, lh=1.15, anim="chars", metal="silver"))
         els.append(T(p, 110, 520, 860, 130, "등장 · 글자 강조 · 숫자 · 그래프 · 살아 있는 배경 · 장 넘김<br>— 지시어 한마디로 부르는 효과 사전", fs=30, color="#C9D3E3", weight=600, lh=1.5, anim="mask", delay=1.2))
-        for k, t in enumerate(["효과 60여 종 · 장마다 직접 움직이는 시연", "지시어 · 설정값 · 언제 · 주의 · PowerPoint 대응"]):
+        for k, t in enumerate(["효과 90여 종 · 장마다 직접 움직이는 시연", "지시어 · 코드 · 설정값 · 언제 · 주의 · PowerPoint 대응"]):
             els.append(T(p, 110, 700 + k * 60, 860, 48, "— " + t, fs=26, color="#E6ECF5", weight=600, anim="left", delay=1.6 + 0.15 * k))
         els.append(T(p, 110, 930, 860, 44, "인천소방학교 지휘역량강화센터 지휘역량팀", fs=26, color="#C9D3E3", weight=600, anim="fade", delay=2.0))
         bg = {"src": "media/dronecenter-v-cover.mp4", "poster": "media/dronecenter-v-cover.jpg", "vkb": True, "dim": 0, "tone": "none", "motion": "zoom-out", "speed": 1.0, "amt": 0.8, "px": 72, "py": 50,
@@ -121,37 +154,56 @@ def build():
 
     # ---- 쓰는 법 ----
     def howto(n, N):
-        p = "howto"; els = chrome(n, N, "쓰는 법"); els.append(H1(p, "효과는 「지시어」로 부른다 — 한 문장이면 된다"))
+        p = "howto"; els = chrome(n, N, "쓰는 법"); els.append(H1(p, "효과는 「지시어」나 코드로 부른다 — 한 문장이면 된다"))
         els.append(S(p, 110, 236, 1700, 150, NAVY, radius=18, anim="fade"))
         els.append(T(p, 150, 252, 1620, 40, "지시 문장 공식", fs=24, color="#F4A261", weight=800, anim="fade"))
-        els.append(T(p, 150, 296, 1620, 76, "[몇 장] [무엇]에 「지시어」 — [언제: 열릴 때 · 클릭 n번째] [+ 속도 · 늦춤]", fs=36, color="#FFFFFF", weight=800, lh=1.3, anim="type", delay=0.2))
-        ex = [("「제목 · 글자 해독」", "5장 제목에 「글자 해독」 걸어 줘, 장이 열릴 때"),
-              ("「숫자 · 카운트」 + 「막대 · 닦아내기」", "핵심 숫자 장의 124 를 카운트로, 막대는 닦아내기로 같이"),
-              ("「스포트라이트」 + 「결론 띠」", "그래프 장에 클릭 1번 스포트라이트로 가장 큰 막대, 클릭 2번 결론 띠"),
-              ("「모핑 · 돋보기 확대」", "사진 장 다음에 화면 부분만 크게 보는 장을 모핑으로 붙여 줘")]
+        els.append(T(p, 150, 296, 1620, 76, "[몇 장] [무엇]에 「지시어」 또는 코드 — [언제: 열릴 때 · 클릭 n번째]", fs=36, color="#FFFFFF", weight=800, lh=1.3, anim="type", delay=0.2))
+        ex = [("「글자 해독」 = S8", "5장 제목에 「글자 해독」 걸어 줘  ·  또는  5장 제목 S8"),
+              ("「카운트」 N1 + 「빛나기」 E3", "3장 숫자 세 개 N1, 마지막 숫자만 클릭 1번에 E3"),
+              ("「스포트라이트」 G1 + 「결론 띠」 C11", "그래프 장에 클릭 1번 G1 로 가장 큰 막대, 클릭 2번 C11"),
+              ("「표지 레시피」 C1 + 장 넘김 T8", "표지는 C1, 나머지 장 넘김은 T8(모핑)")]
         for k, (a, b) in enumerate(ex):
             y = 420 + k * 140
             els.append(card(p, 110, y, 1700, 124, step=k + 1, anim="rise"))
             els.append(T(p, 140, y + 14, 600, 96, a, fs=28, color=ORG, weight=800, valign="middle", lh=1.3, step=k + 1, anim="rise"))
             els.append(T(p, 760, y + 14, 1020, 96, "“" + b + "”", fs=28, color=NAVY, weight=700, valign="middle", lh=1.35, step=k + 1, anim="rise"))
-        els.append(T(p, 110, 966, 1700, 40, "다시 보기: 장에서 ← 한 번, → 한 번 · 오른쪽 위 「새 기능」 = 이번에 엔진에 더한 효과", fs=24, color=MUT, weight=600, anim="fade", delay=0.6))
+        els.append(T(p, 110, 966, 1700, 40, "코드 = 오른쪽 설명판 · 지시어 사전의 남색 칩(A1 · E3 …)  ·  「새 기능」 = 이번에 엔진에 더한 효과  ·  다시 보기: ← → ", fs=24, color=MUT, weight=600, anim="fade", delay=0.6))
         return slide(p, els, light_bg(1), "[쓰는 법] 클릭 4번 = 지시 문장 예시 넷. 맨 위 공식 문장은 「타자기(type)」로 찍힌다." + REPLAY)
     add(howto)
 
+    # ---- 코드 한눈에 ----
+    def codes(n, N):
+        p = "codes"; els = chrome(n, N, "코드"); els.append(H1(p, "코드 한눈에 — 글자 하나가 효과의 종류"))
+        G = [("A", "등장", "A1~A14", "sA"), ("S", "글자", "S1~S8", "sB"), ("E", "강조", "E1~E6", "sB"), ("N", "숫자 · 그래프", "N1~N10", "sC"),
+             ("G", "시선 끌기", "G1~G8", "sE"), ("X", "사라지기", "X1~X4", "sE"), ("B", "배경 움직임", "B1~B6", "sF"), ("F", "살아 있는 효과", "F1~F17", "sF"),
+             ("V", "AI 영상", "V1~V2", "sF"), ("T", "장 넘김 · 모핑", "T1~T11", "sG"), ("W", "장치 · 누르기", "W1~W2", "sH"), ("C", "조합 레시피", "C1~C11", "sI")]
+        W = 410; H = 170
+        for k, (L_, nm, rg, sid) in enumerate(G):
+            x = 110 + (k % 4) * (W + 20); y = 236 + (k // 4) * (H + 18); Lk = "slide:" + sid
+            els.append(card(p, x, y, W, H, anim="rise", delay=0.04 * k, link=Lk))
+            els.append(T(p, x + 22, y + 26, 118, 118, L_, fs=72, color="#FFFFFF", weight=900, font="mono", align="center", valign="middle", fill=NAVY if L_ != "C" else ORG, radius=18, pad=0, lh=1.0, anim="pop", delay=0.04 * k + 0.1, link=Lk))
+            els.append(T(p, x + 160, y + 30, W - 180, 50, nm, fs=32, color=NAVY, weight=800, anim="rise", delay=0.04 * k, link=Lk))
+            els.append(T(p, x + 160, y + 92, W - 180, 44, rg, fs=26, color=ORG, weight=800, font="mono", anim="rise", delay=0.04 * k, link=Lk))
+        els += band(p, "칸을 누르면 그 구역으로 — 코드와 지시어는 같은 효과의 두 이름, 어느 쪽으로 말해도 됨", 1, y=896)
+        return slide(p, els, light_bg(4), "[코드] 앞 판(코드 판 20장)의 번호를 그대로 이어받았다(A1~A11 · E1~E4 · X1~X4 · T1~T9 · B1~B6 · F1~F17 · N1~N6 · S1~S6 · C1~C8). 새로 붙인 것: A12 가림막 · A13 바로 · A14 순차, S7 타자기 · S8 해독, E5 형광펜 · E6 밑줄, N7~N10, G1~G8, V1~V2, T10~T11, W1~W2, C9~C11.\n[코드 표] docs/TAESTEP-모션-레퍼런스.md\n[링크] 칸을 누르면 그 구역 첫 장으로.")
+    add(codes)
+
     # ---- 원칙 ----
     def principle(n, N):
-        p = "rule"; els = chrome(n, N, "원칙"); els.append(H1(p, "고급스러움은 효과의 수가 아니라 절제에서 나온다"))
-        rules = [("한 장에 주인공 하나", "가장 중요한 하나만 크게 움직이고, 나머지는 조용히"), ("움직임에 뜻을", "자라는 막대 = 늘어남, 그어지는 선 = 흐름, 사라짐 = 버림"),
-                 ("짧고 빠르게", "등장 0.5~0.9초 · 순차 간격 0.1~0.15초 · 2초 넘는 등장 금지"), ("클릭 하나 = 메시지 하나", "말하는 순서대로 나오게, 한 클릭에 두 이야기 금지"),
-                 ("같은 문법을 끝까지", "제목은 늘 흐림 · 카드는 늘 떠오르기 — 장마다 바꾸지 않기"), ("움직임을 꺼도 읽히게", "효과는 이해를 돕는 덤 — 정지 화면에서도 내용이 완결")]
+        p = "rule"; els = chrome(n, N, "원칙"); els.append(H1(p, "원칙 8 — 고급스러움은 효과의 수가 아니라 절제에서"))
+        rules = [("한 장에 주인공 하나", "가장 중요한 하나만 크게 — 강조(E)는 한 장에 한 번"), ("의미 순서로 등장", "결론 → 근거 → 세부. 말하는 순서 = 클릭 순서"),
+                 ("짧고 빠르게", "등장 0.5~0.9초 · 순차 간격 0.1~0.15초 · 큰 사진 · 표 0.8~1초"), ("움직임에 뜻을", "자라는 막대 = 늘어남, 그어지는 선 = 흐름, 사라짐 = 버림"),
+                 ("같은 문법을 끝까지", "한 장 등장 1~2 계열 · 제목은 늘 흐림 · 카드는 늘 떠오르기"), ("배경 효과는 글 뒤에서 옅게", "F 효과 한 장 12개 이내 · 글자 자리를 피해서"),
+                 ("움직임을 꺼도 읽히게", "유인물 · PDF · 휴대폰에서도 내용이 완결되는 배치가 먼저"), ("클릭은 노트에 · 결재는 차분히", "노트에 [클릭 1] 무엇 · 결재 보고는 A1 · A2 · A8 · T1 · T8 위주")]
+        W = 410
         for k, (t, d) in enumerate(rules):
-            x = 110 + (k % 3) * 576; y = 236 + (k // 3) * 330
-            els.append(card(p, x, y, 556, 310, step=k // 3 + 1, anim="rise", delay=0.12 * (k % 3)))
-            els.append(T(p, x + 30, y + 28, 72, 72, str(k + 1), fs=36, color="#FFFFFF", weight=800, align="center", valign="middle", fill=ORG, radius=36, pad=0, lh=1.0, step=k // 3 + 1, anim="pop", delay=0.12 * (k % 3) + 0.1))
-            els.append(T(p, x + 30, y + 124, 496, 52, t, fs=34, color=NAVY, weight=800, step=k // 3 + 1, anim="rise", delay=0.12 * (k % 3)))
-            els.append(T(p, x + 30, y + 186, 496, 110, d, fs=26, color=INK, weight=500, lh=1.45, step=k // 3 + 1, anim="rise", delay=0.12 * (k % 3)))
+            x = 110 + (k % 4) * (W + 20); y = 236 + (k // 4) * 320
+            els.append(card(p, x, y, W, 300, step=k // 4 + 1, anim="rise", delay=0.1 * (k % 4)))
+            els.append(T(p, x + 26, y + 24, 64, 64, str(k + 1), fs=32, color="#FFFFFF", weight=800, align="center", valign="middle", fill=ORG, radius=32, pad=0, lh=1.0, step=k // 4 + 1, anim="pop", delay=0.1 * (k % 4) + 0.1))
+            els.append(T(p, x + 26, y + 104, W - 52, 84, t, fs=30, color=NAVY, weight=800, lh=1.3, step=k // 4 + 1, anim="rise", delay=0.1 * (k % 4)))
+            els.append(T(p, x + 26, y + 190, W - 52, 100, d, fs=24, color=INK, weight=500, lh=1.45, step=k // 4 + 1, anim="rise", delay=0.1 * (k % 4)))
         els += band(p, "기준: 같은 교안 안에서는 등장 2~3종 · 강조 1~2종 · 장 넘김 1종(+ 모핑)", 3)
-        return slide(p, els, light_bg(2), "[원칙] 클릭 1 = 앞줄 3개(순차 0.12초), 클릭 2 = 뒷줄, 클릭 3 = 결론 띠.\n[판단] 시간 기준(0.5~0.9초 등)은 TAESTEP 기본값(0.8초)과 일반적인 발표 디자인 관행에서 잡은 권장값 — 공식 규정 아님.")
+        return slide(p, els, light_bg(2), "[원칙 8] 클릭 1 = 앞줄 4개(순차 0.1초), 클릭 2 = 뒷줄, 클릭 3 = 결론 띠. 두 레퍼런스(68장 판 원칙 6 + 코드 판 원칙 8)를 합친 것.\n[판단] 시간 기준(0.5~0.9초 등)은 TAESTEP 기본값(0.8초)과 일반적인 발표 디자인 관행에서 잡은 권장값 — 공식 규정 아님.")
     add(principle)
 
     # ---- 차례 ----
@@ -203,7 +255,7 @@ def build():
             for k, (code, nm, ds, use, ppt) in enumerate(part):
                 x = 110 + (k % 3) * (W + 22); y = 232 + (k // 3) * (H + 18); st = k + 1
                 els.append(card(p, x, y, W, H, step=st, anim=code, dur=0.8))
-                els.append(T(p, x + 24, y + 20, 200, 40, code, fs=24, color="#FFFFFF", weight=800, font="mono", align="center", valign="middle", fill=NAVY, radius=20, pad=0, lh=1.0, step=st, anim=code, dur=0.8))
+                els.append(T(p, x + 24, y + 20, 250, 40, ACODE[code] + " · " + code, fs=24, color="#FFFFFF", weight=800, font="mono", align="center", valign="middle", fill=NAVY, radius=20, pad=0, lh=1.0, step=st, anim=code, dur=0.8))
                 if code == "mask": els.append(T(p, x + W - 24 - 128, y + 20, 128, 40, "새 기능", fs=24, color="#FFFFFF", weight=800, align="center", valign="middle", fill=SKY, radius=20, pad=0, lh=1.0, step=st, anim="pop", delay=0.5))
                 els.append(T(p, x + 24, y + 84, W - 48, 60, nm, fs=42, color=NAVY, weight=900, step=st, anim=code, dur=0.8))
                 els.append(T(p, x + 24, y + 152, W - 48, 76, ds, fs=26, color=INK, weight=600, lh=1.4, step=st, anim=code, dur=0.8))
@@ -283,6 +335,10 @@ def build():
                           T(p, 160, 470, 990, 130, "COMMAND DECK", fs=84, color="#FFFFFF", weight=900, lh=1.1, anim="blur", delay=0.3, metal="silver"),
                           T(p, 160, 700, 990, 200, "금 = 수상 · 수료 · 기념 / 은 = 표지 · 브랜드 이름 — 어두운 바탕에서만", fs=28, color="#C9D3E3", weight=600, lh=1.5, anim="fade", delay=0.8)]},
         "수료식 · 시상 · 표지 브랜드처럼 ‘격’을 올리는 짧은 제목.", "흰 바탕에서는 탁해짐 — 어두운 장 전용. 본문 금지. 한 장 1곳.", "도형 서식 → 그라데이션 채우기로 근사(움직임 없음)", "[금속] 금(gold) · 은(silver) 글자. 발표 화면에서 9초 주기로 빛이 흐른다.", dark_stage=True))
+    add(textdemo("serif", "명조 큰 제목", 'font: "serif"\n(교안 fonts 에 Noto Serif KR)', {"title": "굵은 명조 한 줄이 무게를 만든다", "one": "굵은 명조로 바꾼 큰 제목 — 다큐 · 기념 느낌",
+        "els": lambda p: [T(p, 160, 320, 990, 280, "현장은<br><span style=\"color:#E8590C\">기다리지</span> 않는다", fs=96, color=NAVY, weight=700, font="serif", lh=1.25, anim="mask", dur=1.0),
+                          T(p, 160, 700, 990, 200, "고딕 본문 사이에 명조 제목 한 줄 — 장 구분 · 인용 · 마무리 장에", fs=28, color=MUT, weight=600, lh=1.45, anim="fade", delay=0.8)]},
+        "장 구분 · 인용 · 마무리 문장 · 추모 · 기념처럼 무게와 품격이 필요한 한 줄.", "교안 fonts 에 'Noto Serif KR' 이 있어야 굵은 명조로 보임. 본문 · 표는 고딕 그대로.", "글꼴만 명조로 바꾸면 됨(같은 글꼴이 PC 에 있어야 함)", "[명조] 명조(serif) 큰 제목 + 가림막 등장(A12). 강조색 한 낱말(S6)을 함께."))
     def emph4(n, N):
         reg("글자 강조", "강조색 · 굵게 · 형광(정적)", "글 안 표시: 별표 1개 · 별표 2개 · 등호 2개", "움직임 없는 기본 강조 — 강조색 · 굵게 · 형광", False)
         p = "emph"; els = chrome(n, N, "02  글자 강조"); els.append(H1(p, "강조 4종 — 이미 보이는 것을 한 번 더 짚는다"))
@@ -291,7 +347,7 @@ def build():
         for k, (code, nm, ds, use, ppt) in enumerate(E4):
             x = 110 + k * 431; y = 250
             els.append(S(p, x + 40, y, 330, 330, ORG if k != 1 else "#C92A2A", shape="round", radius=40, html=nm, fs=56, color="#FFFFFF", anim="zoom", delay=0.1 * k, emph=code, emphAt=k + 1))
-            els.append(T(p, x, y + 360, 411, 44, 'emph: "%s"' % code, fs=26, color=NAVY, weight=800, font="mono", align="center", anim="fade", delay=0.1 * k))
+            els.append(T(p, x, y + 360, 411, 44, '%s · emph: "%s"' % (ECODE[code], code), fs=26, color=NAVY, weight=800, font="mono", align="center", anim="fade", delay=0.1 * k))
             els.append(T(p, x, y + 410, 411, 40, ds, fs=26, color=INK, weight=600, align="center", anim="fade", delay=0.1 * k))
             els.append(T(p, x, y + 456, 411, 80, "쓰임: " + use + "<br>PPT: " + ppt, fs=24, color=MUT, weight=500, align="center", lh=1.4, anim="fade", delay=0.1 * k))
             reg("강조", nm, 'emph: "%s"' % code, ds, False)
@@ -399,6 +455,7 @@ def build():
             els.append(C(p, x + 40, 330, 760, 500, kind, [["화재", 42], ["구조", 28], ["구급", 20], ["기타", 10]], unit="%", fs=26, step=k + 1 if k else 0, color=ORG if k == 0 else SKY))
         els += band(p, "조각은 큰 것부터 · 5개 이하 · 비교가 목적이면 원보다 막대", 2, y=896)
         reg("그래프", "조각 돌아 들어오기", 'chart kind: "pie" · "donut"', "원 · 도넛 조각이 차례로 돌며 들어옴", True)
+        reg("그래프", "도형 막대 차례로", "도형 막대 rise · delay 0.25 간격", "차트 대신 도형으로 그린 막대를 차례로 — 꾸밈을 자유롭게", False)
         return slide(p, els, light_bg(n), "[원형 · 도넛] 원형은 장이 열릴 때, 도넛은 클릭 1번에. 클릭 2 = 결론 띠. 조각마다 0.16초 간격으로 돌며(−40°) 들어온다.\n[예시] " + EX + REPLAY)
     add(pie2)
     def story(n, N):
@@ -487,10 +544,13 @@ def build():
         for k, (code, nm, src) in enumerate(K):
             x = 110 + k * 576
             els.append(I(p, x, 240, 556, 440, src, anim="fade", delay=0.1 * k, kb=code, kbSpeed=2.2, kbAmt=1.6))
-            els.append(T(p, x, 700, 556, 44, 'kb: "%s"' % code, fs=26, color=ORG, weight=800, font="mono", anim="fade", delay=0.1 * k))
+            els.append(T(p, x, 700, 556, 44, '%s · kb: "%s"' % ({"zoom-in": "B1", "pan-left": "B3", "rise": "B5"}[code], code), fs=26, color=ORG, weight=800, font="mono", anim="fade", delay=0.1 * k))
             els.append(T(p, x, 748, 556, 44, nm, fs=30, color=NAVY, weight=800, anim="fade", delay=0.1 * k))
             reg("배경 · AI 모션", "켄 번스 · " + nm, 'kb: "%s" (그림) · bg.motion (배경)' % code, "사진이 천천히 " + nm, False)
-        els.append(T(p, 110, 800, 1700, 70, "그 밖에 zoom-out(물러나기) · pan-right · fall · 속도 kbSpeed · 크기 kbAmt — 장 배경은 bg.motion · speed · amt", fs=26, color=MUT, weight=600, lh=1.4, anim="fade", delay=0.4))
+            if code == "rise":
+                for nm2, cd2, c2 in [("천천히 물러나기", "B2", "zoom-out"), ("오른쪽으로 흐르기", "B4", "pan-right"), ("아래로 내려가기", "B6", "fall")]:
+                    reg("배경 · AI 모션", "켄 번스 · " + nm2, 'kb: "%s" (그림) · bg.motion (배경)' % c2, "사진이 천천히 " + nm2 + " — 위 장과 같은 방식", False, cd2)
+        els.append(T(p, 110, 800, 1700, 70, "그 밖에 B2 zoom-out(물러나기) · B4 pan-right · B6 fall · 속도 kbSpeed · 크기 kbAmt — 장 배경은 bg.motion · speed · amt", fs=26, color=MUT, weight=600, lh=1.4, anim="fade", delay=0.4))
         els += band(p, "사진이 있는 모든 장의 기본 — 움직임은 ‘느끼지 못할 만큼’ 느리게(이 장은 보이려고 2.2배 빠르게)", 1, y=896)
         return slide(p, els, light_bg(n), "[켄 번스] 그림 요소 kb(zoom-in · zoom-out · pan-left · pan-right · rise · fall) · kbSpeed · kbAmt. 장 배경은 bg.motion · speed · amt.\n[주의] 문서 · 표 그림에는 쓰지 않음(가장자리가 잘림).\n[그림] mci-cover-bus · drone-fire-wide · indoor-scene." + REPLAY)
     add(kb)
@@ -567,7 +627,7 @@ def build():
         for k, key in enumerate(keys):
             x = 110 + (k % 3) * 576; y = 232 + (k // 3) * 256
             els.append(card(p, x, y, 556, 236, stroke=ORG if key == "morph" else LINE, sw=3 if key == "morph" else 2, anim="rise", delay=0.06 * k))
-            els.append(T(p, x + 24, y + 18, 220, 40, key, fs=24, color="#FFFFFF", weight=800, font="mono", align="center", valign="middle", fill=ORG if key == "morph" else NAVY, radius=20, pad=0, lh=1.0, anim="rise", delay=0.06 * k))
+            els.append(T(p, x + 24, y + 18, 220, 40, TCODE[key] + " · " + key, fs=24, color="#FFFFFF", weight=800, font="mono", align="center", valign="middle", fill=ORG if key == "morph" else NAVY, radius=20, pad=0, lh=1.0, anim="rise", delay=0.06 * k))
             els.append(T(p, x + 24, y + 74, 508, 52, TRN[key][0], fs=36, color=NAVY, weight=800, anim="rise", delay=0.06 * k))
             els.append(T(p, x + 24, y + 134, 508, 86, TRN[key][1], fs=26, color=INK, weight=500, lh=1.4, anim="rise", delay=0.06 * k))
             reg("장 넘김", TRN[key][0], 'tr: "%s"' % key, TRN[key][1], False)
@@ -682,6 +742,44 @@ def build():
         reg("조합 레시피", "결론 띠", "주황 띠 wipe 0.7 + 글 fade 0.35 늦춤 + shine", "그 장의 마지막 클릭 — 결론 한 줄", False)
         return slide(p, els, light_bg(n), "[결론 띠] 클릭 1~3 = 근거 카드, 클릭 4 = 주황 띠가 왼쪽부터 닦아내며(0.7초) 깔리고, 0.35초 뒤 글, 1초 뒤부터 빛 띠(shine)가 7초마다 지나감.\n[기준] 드론 교안 품질 기준: 한 장 = 메시지 하나, 맨 아래 결론 띠(주황) 한 줄." + REPLAY)
     add(bandr)
+    CR = [("C1", "시네마틱 표지", "B1 + F7 ×2 + F11 + F8 + F10 + F13 · 제목 A11 · 선 A8", "1장 표지 = 「표지 레시피」"),
+          ("C2", "결론 먼저", "제목 A9 → 결론 카드 A1 → 핵심 숫자 N1 + E3 한 번", "보고 첫 내용 장"),
+          ("C3", "현재 → 개선", "현재 A4 → 클릭에 X2 로 떨어지고 개선 A7 (X4)", "전과 후 · 바꾸는 안"),
+          ("C4", "단계 흐름", "단계 카드 A4 차례로 + 사이 화살표 A8", "절차 · 추진 단계"),
+          ("C5", "질문 → 정답 공개", "질문 A9 → 클릭에 정답 A7 + N1 → E1", "퀴즈 · 첫 질문 장"),
+          ("C6", "고른 하나만 남기기", "나머지 X1 → 남은 것 E3 (스포트라이트 G1 과 짝)", "선택지 중 정답 · 결정안"),
+          ("C7", "확대해서 자세히", "장 복제 → 다음 장에서 크게 + T8 (= T10 돋보기)", "사진 · 도면 일부"),
+          ("C8", "현장 사진 브리핑", "사진 B1 + 실제 불빛 F1 · F2, 글은 어두운 면에 A1", "사고 · 훈련 사진 장")]
+    def recipes8(n, N):
+        p = "rc8"; els = chrome(n, N, "09  조합 레시피"); els.append(H1(p, "조합 C1~C8 — 자주 쓰는 묶음은 코드 하나로"))
+        for k, (cd, nm, how, use) in enumerate(CR):
+            y = 232 + k * 86; st = k // 4 + 1
+            els.append(card(p, 110, y, 1700, 76, step=st, anim="left", delay=0.06 * (k % 4)))
+            els.append(T(p, 128, y + 14, 96, 48, cd, fs=26, color="#FFFFFF", weight=800, font="mono", align="center", valign="middle", fill=ORG, radius=12, pad=0, lh=1.0, step=st, anim="pop", delay=0.06 * (k % 4)))
+            els.append(T(p, 244, y + 8, 340, 60, nm, fs=28, color=NAVY, weight=800, valign="middle", step=st, anim="left", delay=0.06 * (k % 4)))
+            els.append(T(p, 590, y + 8, 860, 60, how, fs=24, color=INK, weight=600, valign="middle", lh=1.3, step=st, anim="left", delay=0.06 * (k % 4)))
+            els.append(T(p, 1460, y + 8, 330, 60, use, fs=24, color=MUT, weight=600, valign="middle", lh=1.3, step=st, anim="left", delay=0.06 * (k % 4)))
+            if cd not in ("C1", "C7"): reg("조합 레시피", nm, how.split(" (")[0], use, False, cd)
+        els += band(p, "이 교안의 C9 데이터 이야기 · C10 핵심 숫자 장 · C11 결론 띠까지 — 레시피 11개", 3, y=930)
+        return slide(p, els, light_bg(n), "[C1~C8] 코드 판(20장)의 조합 레시피를 옮김. 클릭 1 = 앞 4개, 2 = 뒤 4개, 3 = 결론 띠. C5 · C6 은 다음 장에서 실제로 움직인다.\n[같은 것] C1 = 9구역 「표지 레시피」(1장 표지), C7 = T10 「모핑 · 돋보기」.")
+    add(recipes8)
+    def combo(n, N):
+        p = "combo"; els = chrome(n, N, "09  조합 레시피"); els.append(H1(p, "C5 정답 공개 · C6 하나만 남기기 — 클릭 넷"))
+        els.append(card(p, 110, 232, 830, 650, anim="fade"))
+        els.append(T(p, 140, 252, 300, 44, "C5  질문 → 정답", fs=26, color=ORG, weight=800, font="mono", anim="fade"))
+        els.append(T(p, 140, 310, 770, 170, "현장 도착 뒤 첫 상황 보고는<br>몇 분 안에?", fs=44, color=NAVY, weight=800, lh=1.35, anim="blur"))
+        els.append(T(p, 140, 520, 770, 200, "<span data-count=\"3\">3</span> 분", fs=150, color=ORG, weight=900, font="mono", align="center", lh=1.0, step=1, anim="pop", emph="pulse", emphAt=2))
+        els.append(T(p, 140, 760, 770, 100, "클릭 1 → 정답 A7 + N1  ·  클릭 2 → E1 두근<br>(가상 문항 — 실제 교안은 근거 확인 후)", fs=24, color=MUT, weight=600, align="center", lh=1.4, anim="fade", delay=0.4))
+        els.append(card(p, 980, 232, 830, 650, anim="fade"))
+        els.append(T(p, 1010, 252, 400, 44, "C6  하나만 남기기", fs=26, color=ORG, weight=800, font="mono", anim="fade"))
+        for k, t in enumerate(["1  상황 판단", "2  목표 설정", "3  전략 수립"]):
+            keep = k == 1
+            els.append(S(p, 1010, 320 + k * 150, 770, 126, NAVY, radius=16, html=t, fs=36, color="#FFFFFF", anim="left", delay=0.1 * k,
+                         **({"emph": "glow", "emphAt": 4} if keep else {"exit": 3, "exitAnim": "fade"})))
+        els.append(T(p, 1010, 790, 770, 70, "클릭 3 → 나머지 X1  ·  클릭 4 → 남은 카드 E3", fs=24, color=MUT, weight=600, align="center", lh=1.4, anim="fade", delay=0.4))
+        els += band(p, "정답은 한 번에 크게, 결정은 남겨서 빛나게 — 말하는 순간에 클릭", 5, y=900)
+        return slide(p, els, light_bg(n), "[C5 · C6] 클릭 1 = 정답 3분이 튀어나오며 카운트(A7 + N1), 2 = 두근(E1), 3 = 나머지 두 카드 사라짐(X1), 4 = 남은 카드 빛나기(E3), 5 = 결론 띠.\n[예시] 문항 · 숫자는 효과를 보이려는 가상 예시 — 실제 교안에 쓸 때는 근거 확인." + REPLAY)
+    add(combo)
     def lines(n, N):
         p = "rc4"; els = chrome(n, N, "09  조합 레시피"); els.append(H1(p, "그대로 복사해 쓰는 지시 문장 12"))
         L12 = ["표지를 「표지 레시피」로, 제목은 금색 금속", "구역 표지마다 번호는 해독, 이름은 글자마다", "7장 제목만 「가림막에서 올라오기」로",
@@ -726,6 +824,18 @@ def build():
         els += band(p, "움직임이 중요한 발표는 TAESTEP 발표 화면 그대로 — PPT 는 ‘글을 고칠 사본’으로", 1, y=896)
         return slide(p, els, light_bg(n), "[PPT] ts/pptx.js 기준(2026-12-14): 장 넘김 · 클릭 순서 · 등장(닦아내기/나타내기/밝기 변화)만 옮김, 강조 효과는 옮기지 않음, 차트는 닦아내기.\n[확인 필요] 실제 PowerPoint 프로그램에서는 확인하지 못했음(LibreOffice 로만 확인 — 스킬 문서).")
     add(pptx)
+    def todo(n, N):
+        p = "todo"; els = chrome(n, N, "10  점검 · 사전"); els.append(H1(p, "아직 없는 효과 — 말하면 앱에 새로 넣을 수 있다"))
+        TD = [("경로 따라 움직이기", "선을 따라 이동(모션 패스) — 대피 동선 · 진입로 · 드론 비행경로"), ("3D 회전 · 기울이기", "카드 · 기기 사진을 입체로 돌려 보기"),
+              ("지도 핀 떨어지기 + 파문", "출동 지점 · 후보지 표시 — 핀이 떨어지고 고리가 퍼짐"), ("소리 효과", "경보음 · 무전음 — 강의실 스피커 · 장비 확인 필요")]
+        for k, (t, d) in enumerate(TD):
+            x = 110 + (k % 2) * 860; y = 236 + (k // 2) * 300
+            els.append(card(p, x, y, 840, 280, stroke=SKY, sw=2, dash=True, step=k // 2 + 1, anim="rise", delay=0.1 * (k % 2)))
+            els.append(T(p, x + 30, y + 30, 780, 60, t, fs=36, color=NAVY, weight=800, step=k // 2 + 1, anim="rise", delay=0.1 * (k % 2)))
+            els.append(T(p, x + 30, y + 110, 780, 140, d, fs=26, color=INK, weight=500, lh=1.45, step=k // 2 + 1, anim="rise", delay=0.1 * (k % 2)))
+        els += band(p, "코드 판에서 ‘없음’이던 세로 막대 자라기 · 타자기는 이번에 넣음 — N3 · S7", 3, y=896)
+        return slide(p, els, light_bg(n), "[아직 없는 효과] 코드 판(20장)의 「아직 없는 효과」 목록에서 이번에 만든 두 가지(세로 막대 자라기 = N3, 타자기 = S7)를 빼고 남은 것. 요청하면 엔진에 더하고 코드를 뒤에 붙인다.")
+    add(todo)
 
     dict_pages = []
     def dictpage(k, K):
@@ -734,16 +844,16 @@ def build():
             for d in pg:
                 if d[0] not in secs: secs.append(d[0])
             p = "dict%d" % (k + 1); els = chrome(n, N, "10  점검 · 사전"); els.append(H1(p, "지시어 사전 %d / %d — %s" % (k + 1, K, " · ".join(secs))))
-            rows = [["지시어", "설정값", "한 줄"]] + [[b + (" ★" if new else ""), c, d] for (a, b, c, d, new) in pg]
+            rows = [["코드", "지시어", "설정값", "한 줄"]] + [[cd or "—", b + (" ★" if new else ""), c, d] for (a, b, c, d, new, cd) in pg]
             els.append(dict(id=nid(p), type="table", x=110, y=228, w=1700, h=770, rows=rows, head=True, stripe=True, fs=24, anim="fade", dur=0.5))
-            return slide(p, els, light_bg(n), "[지시어 사전] ★ = 이번에 엔진에 더한 효과(새 기능). 설정값은 TAESTEP 교안 파일의 이름 — 몰라도 지시어만 말하면 됨.", tr="none")
+            return slide(p, els, light_bg(n), "[지시어 사전] 코드 · 지시어 어느 쪽으로 말해도 됨. ★ = 이번에 엔진에 더한 효과(새 기능). 설정값은 TAESTEP 교안 파일의 이름 — 몰라도 됨.", tr="none")
         return f
-    PER = 11
+    PER = 9
     holder = []  # 사전 장 수는 DICT 가 다 모인 뒤 정한다
     def end(n, N):
         p = "end"; els = chrome(n, N, "정리", dark=True)
         els.append(T(p, 110, 190, 1700, 230, "효과는 이름으로 부르고,<br><span style=\"color:#F4A261\">하나만</span> 크게 움직인다", fs=72, color="#FFFFFF", weight=900, lh=1.3, anim="chars"))
-        for k, t in enumerate(["지시 문장: [몇 장] [무엇]에 「지시어」 — [언제]", "기본 = 떠오르기 + 순차 · 제목 = 흐림 · 마지막 클릭 = 결론 띠",
+        for k, t in enumerate(["지시 문장: [몇 장] [무엇]에 「지시어」 또는 코드 — [언제]", "기본 = 떠오르기 + 순차 · 제목 = 흐림 · 마지막 클릭 = 결론 띠",
                                "새 기능 7: 타자기 · 글자 해독 · 가림막 · 형광펜 · 밑줄 · 그래프 자라기 · 스포트라이트"]):
             els.append(T(p, 110, 520 + k * 110, 1700, 90, "— " + t, fs=32, color="#E6ECF5", weight=600, lh=1.4, step=k + 1, anim="mask"))
         return slide(p, els, dark_bg([{"t": "orbit", "x": 82, "y": 40, "r": 30, "c": "sky", "a": 0.5, "s": 0.4}]), "[정리] 클릭 1~3 = 세 줄(가림막). 제목 = 글자마다.", tr="blur")
@@ -755,10 +865,18 @@ def build():
         N = len(fns); out = []
         for i, fn in enumerate(fns): out.append(fn(i + 1, N))
         return out
-    run(1)
+    def tidy():  # 배경(B → F → V) · 조합(C) 구역은 코드 순서로
+        import re as _re
+        def key(d):
+            m = _re.match(r"([A-Z])(\d+)", d[5] or "")
+            return ("BFVNC".find(m.group(1)), int(m.group(2))) if m else (9, 0)
+        for sec in ("배경 · AI 모션", "조합 레시피", "그래프"):
+            idx = [i for i, d in enumerate(DICT) if d[0] == sec]
+            for i, d in zip(idx, sorted([DICT[i] for i in idx], key=key)): DICT[i] = d
+    run(1); tidy()
     pages = [DICT[i:i + PER] for i in range(0, len(DICT), PER)]
     dict_pages[:] = pages
-    slides = run(len(pages))
+    slides = run(len(pages)); tidy()
     assert [DICT[i:i + PER] for i in range(0, len(DICT), PER)] == pages
     return slides
 
@@ -782,7 +900,7 @@ def main():
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
     sub = "지시어 한마디로 부르는 효과 사전 — 장마다 직접 움직이는 시연 · 설정값 · 언제 · 주의 · PowerPoint 대응"
     deck = dict(app="taestep", v=1, id=ID, title=TITLE, subtitle=sub, audience="교안 · 발표 자료 제작(본인 · 팀 참고)", minutes=0,
-                theme="paper", transition="fade", stagger=0, accent=ORG, org="인천소방학교 지휘역량강화센터 지휘역량팀", footer=FOOT,
+                theme="paper", transition="fade", stagger=0, fonts=["Noto Serif KR"], accent=ORG, org="인천소방학교 지휘역량강화센터 지휘역량팀", footer=FOOT,
                 folder="레퍼런스", created=now, modified=now, slides=slides)
     json.dump(deck, open(os.path.join(ROOT, "taestep", "decks", ID + ".json"), "w"), ensure_ascii=False, indent=1)
     ix = os.path.join(ROOT, "taestep", "decks", "index.json"); idx = json.load(open(ix))

@@ -1,6 +1,7 @@
 # TAESTEP 모션 · 효과 레퍼런스 — 코드 표
 
-사용자가 「3장 숫자 N1」처럼 **장 · 요소 · 코드**로 지시하면 아래 값을 넣는다. 살아 움직이는 견본: TAESTEP 교안 「TAESTEP 모션 · 효과 레퍼런스」(폴더 레퍼런스, 생성기 `tools/motion-ref/gen.py`).
+사용자가 「3장 숫자 N1」처럼 **장 · 요소 · 코드**로, 또는 「글자 해독」처럼 **지시어**로 지시하면 아래 값을 넣는다(코드와 지시어는 같은 효과의 두 이름).
+살아 움직이는 견본: TAESTEP 교안 「슬라이드 모션 · 효과 레퍼런스 — 등장 · 글자 · 숫자 · 그래프 · 배경 · 장 넘김」(76장, 폴더 레퍼런스, 생성기 `tools/motion-dict/gen.py`). 2026-12-14 두 레퍼런스(68장 지시어 판 + 20장 코드 판)를 이 교안 하나로 합침 — 코드 번호는 20장 판 것을 그대로 잇는다.
 세부 값(빠르기 · 늦춤 · 클릭)을 말하지 않으면 기본값: dur 0.7초, 클릭 없이 장이 열릴 때(step 0), 같은 줄 요소는 delay 0.06~0.1초씩.
 코드를 새로 만들거나 바꾸면 이 표 · 생성기 · 교안을 함께 고친다(번호는 바꾸지 않고 뒤에 붙인다).
 
@@ -18,16 +19,19 @@
 | A9 | blur | 제목 · 핵심 문장 |
 | A10 | flip | 카드 뒤집기 · 퀴즈 |
 | A11 | chars | 글자마다 — 표지 제목 · 한 문장(글상자만) |
+| A12 | mask | 가림막에서 올라오기 — 표지 부제 · 핵심 세 줄(줄마다 요소 따로) |
+| A13 | none | 바로 — 표 · 정답 공개 |
+| A14 | delay 0.1~0.15초씩 | 순차 등장 — 교안 `stagger: 0` + 요소마다 delay |
 장 유형(bullets · cards · steps …)의 항목은 장의 `itemAnim` 에 같은 값.
 
 ## E 강조 — `emph` + `emphAt`(강조할 클릭, 없으면 나오자마자)
-E1 pulse(두근) · E2 shake(흔들기 — 위험 · 틀린 답) · E3 glow(빛나기 — 장의 단 하나) · E4 blink(깜빡임 — 경보, 짧게)
+E1 pulse(두근) · E2 shake(흔들기 — 위험 · 틀린 답) · E3 glow(빛나기 — 장의 단 하나) · E4 blink(깜빡임 — 경보, 짧게) · E5 mark(형광펜 칠하기 — 글 안 `<mark>` 부분을 왼쪽부터, 칠한 채 남음) · E6 under(밑줄 긋기 — 글 안 `<u>` 부분에 강조색 밑줄)
 
 ## X 퇴장 — `exit`(사라질 클릭) + `exitAnim`
 X1 fade · X2 fall · X3 zoom · X4 교체 = 같은 클릭에 앞 요소 `exit` + 새 요소 `step`
 
 ## T 장 넘김 — 장의 `tr`(그 장으로 들어올 때) · 교안 기본은 `transition`
-T1 fade · T2 slide · T3 up · T4 cover · T5 wipe · T6 zoom · T7 blur · T8 morph(앞 장과 id 가 같은 요소가 이어 움직임 — 장 복제 후 자리 · 크기만 바꿈) · T9 none
+T1 fade · T2 slide · T3 up · T4 cover · T5 wipe · T6 zoom · T7 blur · T8 morph(앞 장과 id 가 같은 요소가 이어 움직임 — 장 복제 후 자리 · 크기만 바꿈) · T9 none · T10 모핑 돋보기(같은 id 그림을 다음 장에서 크게 = C7) · T11 모핑 재배치(장 복제 → 칸 자리 · 크기만 바꿈)
 
 ## B 배경 움직임 — 장의 `bg.motion` (+ `speed`, `amt`)
 B1 zoom-in · B2 zoom-out · B3 pan-left · B4 pan-right · B5 rise · B6 fall
@@ -53,12 +57,22 @@ B1 zoom-in · B2 zoom-out · B3 pan-left · B4 pan-right · B5 rise · B6 fall
 | F16 | glint | 표지급 | 도시 불빛 · 물결 반짝임(k line · dot) |
 | F17 | scan | 표지급 | 위→아래 조준선 |
 한 장 12개 안팎까지, 그림 속 실제 불빛 · 연기 자리에 맞춘다. 발표 화면에서만 움직인다.
+그림 요소에도 같은 효과를 얹는다: 요소의 `fx`(그림 기준 %) · `kb`(B 와 같은 이름, `kbSpeed` · `kbAmt`).
+
+## V AI 영상
+V1 장 배경 영상 `bg.src: mp4 + poster + vkb: true`(B · F 와 함께 움직임) · V2 그림 자리 영상 `image vsrc: mp4 + src: 포스터`(소리 없는 반복, 그 장에서만 재생) — 1080p 2.5Mbps · faststart
+
+## G 시선 끌기
+G1 스포트라이트 — 도형 `spot: 0~0.95`(도형 바깥을 어둡게 덮어 그 자리만 밝게, 보통 fill none + 테두리) · G2 `idle: "trace"`(빛이 테두리를 돎) · G3 `idle: "glow"`(빛 숨쉬기) · G4 `idle: "ripple"`(테두리 물결) · G5 그림 `shine: true`(사진 빛줄기) · G6 선 `idle: "travel"`(빛 점이 흐름) · G7 `idle: "float"`(아이콘 둥둥) · G8 `idle: "shine"`(카드 · 막대 위 빛 띠) — 공통 `idleC`(r,g,b) · `idleA` · `idleP`(주기 초) · `idleAt`(시작 초)
+
+## W 장치 · 누르기
+W1 `widget`(gauge 압력계 · airtime 공기 계산 · rotation 회전표) · W2 `link`(`slide:<id>` · next · prev · `url:…`)
 
 ## N 숫자 · 그래프
-N1 숫자 카운트 `<span data-count="46">46</span>`(연도 · 날짜 · 문서번호 제외) · N2 진행 막대 = 바탕 도형 + 채움 도형 `anim: wipe` · N3 chart bar + wipe · N4 chart line + wipe(선이 그려지듯) · N5 chart donut/pie + pop · N6 막대를 도형으로 그려 `rise` 차례로(delay 0.25초씩)
+N1 숫자 카운트 `<span data-count="46">46</span>`(연도 · 날짜 · 문서번호 제외) · N2 숫자 + 막대 = 바탕 도형 + 채움 도형 `anim: wipe` dur 1.3 + 카운트 · N3 chart bar — 막대가 바닥에서 차례로 자람(발표 화면에서 저절로, 2026-12-14 엔진) · N4 chart line — 선이 그어지고 점이 차례로 · N5 chart donut/pie — 조각이 돌며 차례로 · N6 막대를 도형으로 그려 `rise` 차례로(delay 0.25초씩) · N7 도넛 + 가운데 카운트 · N8 전과 후(왼쪽 고정 → 화살 wipe → 오른쪽 pop + 카운트) · N9 숫자 극장(어두운 장 + 큰 숫자 + 카운트 + metal) · N10 chart hbar — 가로 막대가 왼쪽에서 뻗음
 
 ## S 글자
-S1 chars(=A11) · S2 `metal: gold` · S3 `metal: silver`(금속 글자는 어두운 바탕 · 남색 칸 위에) · S4 `font: serif`(교안 fonts 에 Noto Serif KR) · S5 `<mark>` + E3 · S6 강조색 한 낱말 `<span style="color:…">`
+S1 chars(=A11) · S2 `metal: gold` · S3 `metal: silver`(금속 글자는 어두운 바탕 · 남색 칸 위에) · S4 `font: serif`(교안 fonts 에 Noto Serif KR) · S5 `<mark>` + E3 · S6 강조색 한 낱말 `<span style="color:…">` · S7 `anim: "type"` 타자기(한 자씩 + 강조색 커서, 글자당 0.062초 — 시각 · 기록 · 무전, mono 글꼴) · S8 `anim: "scramble"` 글자 해독(무작위 글자가 앞에서부터 제 글자로, dur 로 길이 — 판정 · 코드 · 구역 번호, 15자 안팎)
 
 ## C 조합 레시피
 | 코드 | 이름 | 넣는 것 |
@@ -71,6 +85,9 @@ S1 chars(=A11) · S2 `metal: gold` · S3 `metal: silver`(금속 글자는 어두
 | C6 | 스포트라이트 | 고른 하나만 남기고 나머지 X1 → 남은 것 E3 |
 | C7 | 확대해서 자세히 | 장 복제 → 다음 장에서 크게, 장 넘김 T8 |
 | C8 | 현장 사진 브리핑 | 사진 B1 + 실제 불빛 F1 · F2, 글은 어두운 면에 A1 |
+| C9 | 데이터 이야기 | 차트(N3 등) → 클릭 1 G1 스포트라이트로 한 곳 → 클릭 2 C11 |
+| C10 | 핵심 숫자 장 | 제목 A9 · 숫자 A7 + N1 · 단위 A2 늦춤 · 근거 막대 A8 dur 1.3 + G8 · 클릭 E3 · 마지막 C11 |
+| C11 | 결론 띠 | 마지막 클릭에 주황 띠 A8 0.7초 + 글 A2 0.35초 늦춤 + G8(7초마다) |
 
 ## 아직 없는 효과(요청하면 앱에 추가)
-경로 따라 움직이기(모션 패스) · 아래에서 자라는 세로 막대 · 타자기 · 3D 회전 · 지도 핀 떨어지기 + 파문 · 소리 효과
+경로 따라 움직이기(모션 패스) · 3D 회전 · 기울이기 · 지도 핀 떨어지기 + 파문 · 소리 효과(강의실 장비 확인 필요) — 세로 막대 자라기(N3)와 타자기(S7)는 2026-12-14 넣음
