@@ -435,6 +435,21 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 .ts-el[data-idle="float"] > * { filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .35)); }
 .ts-live .ts-slide.is-active .ts-el[data-idle="float"].in > *, .ts-live .ts-slide.is-active .ts-el[data-idle="float"].on > * { animation: idle-float var(--idp) ease-in-out calc(var(--delay, 0s) + var(--dur, .8s) + var(--idd)) infinite; }
 @keyframes idle-float { 0%, 100% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(calc(var(--ia, .5) * -9px)) rotate(-3deg); } 50% { transform: translateY(calc(var(--ia, .5) * -18px)) rotate(0deg); } 75% { transform: translateY(calc(var(--ia, .5) * -9px)) rotate(3deg); } }
+/* trace (2026-12-14): 글 상자 테두리에 빛나는 선이 쭉 그어지고, 빛 머리가 테두리를 따라 돎 — 색 idleC · 세기 idleA · 한 바퀴 idleP · 시작 idleAt */
+.ts-trace { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.ts-trace path { fill: none; stroke: rgb(var(--ic)); vector-effect: non-scaling-stroke; }
+.ts-trace .t1 { stroke-width: 2; opacity: calc(var(--ia, .5) * 1.1); }
+.ts-trace .t3 { stroke-width: 4; stroke-linecap: round; stroke-dasharray: 5 95; stroke: #fff; opacity: 0; filter: drop-shadow(0 0 4px rgb(var(--ic))) drop-shadow(0 0 14px rgb(var(--ic))); }
+.ts-trace .t2 { stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 16 84; opacity: 0; filter: drop-shadow(0 0 4px rgb(var(--ic))) drop-shadow(0 0 14px rgba(var(--ic), .9)); }
+.ts-live .ts-slide .ts-trace .t1 { stroke-dasharray: 100; stroke-dashoffset: 100; }
+.ts-live .ts-slide.is-active .ts-el[data-idle="trace"].in .t1, .ts-live .ts-slide.is-active .ts-el[data-idle="trace"].on .t1 { animation: trace-draw 1.6s cubic-bezier(.5, .05, .35, 1) calc(var(--delay, 0s) + var(--dur, .8s) * .4) forwards; }
+.ts-live .ts-slide.is-active .ts-el[data-idle="trace"].in .t3, .ts-live .ts-slide.is-active .ts-el[data-idle="trace"].on .t3 { animation: trace-head 1.6s cubic-bezier(.5, .05, .35, 1) calc(var(--delay, 0s) + var(--dur, .8s) * .4) forwards; }
+.ts-live .ts-slide.is-active .ts-el[data-idle="trace"].in .t2, .ts-live .ts-slide.is-active .ts-el[data-idle="trace"].on .t2 { animation: trace-run var(--idp) cubic-bezier(.45, 0, .55, 1) calc(var(--delay, 0s) + var(--dur, .8s) * .4 + 1.6s + var(--idd)) infinite; }
+/* 동작 줄이기 · 모션 끔: 선은 그어진 상태로 */
+.ts-live.no-motion .ts-slide .ts-trace .t1 { stroke-dashoffset: 0; }
+@keyframes trace-draw { 0% { stroke-dashoffset: 100; opacity: 1; filter: drop-shadow(0 0 6px rgb(var(--ic))); } 80% { opacity: 1; filter: drop-shadow(0 0 6px rgb(var(--ic))); } 100% { stroke-dashoffset: 0; opacity: calc(var(--ia, .5) * 1.1); filter: none; } }
+@keyframes trace-head { 0% { stroke-dashoffset: 5; opacity: 1; } 88% { opacity: 1; } 100% { stroke-dashoffset: -95; opacity: 0; } }
+@keyframes trace-run { 0% { stroke-dashoffset: 100; opacity: 0; } 8% { opacity: 1; } 55% { opacity: 1; } 65%, 100% { stroke-dashoffset: 0; opacity: 0; } }
 @keyframes idle-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(var(--ic), 0); } 50% { box-shadow: 0 0 26px 6px rgba(var(--ic), var(--ia, .45)); } }
 
 /* 표지급 모션(2026-12-05) */
@@ -494,7 +509,8 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 .ts-live.no-motion .ts-slide .in, .ts-live.no-motion .ts-slide [data-step].on { opacity: 1; }
 .ts-live.no-motion .ts-slide .ts-el.out { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
-  .ts-live .ts-slide.is-active .ts-bg-img, .ts-live .ts-slide.is-active .ts-bg-fx::before, .ts-live .ts-slide.is-active .ts-fxl, .ts-live .ts-slide.is-active .ts-fxl > b, .ts-live .ts-slide.is-active .ts-fxl::before, .ts-live .ts-slide.is-active .ts-kb, .ts-live .ts-slide.is-active .ts-el[data-idle]::after, .ts-live .ts-slide.is-active .ts-trv, .ts-live .ts-slide.is-active .ts-el[data-idle="float"] > * { animation: none !important; }
+  .ts-live .ts-slide.is-active .ts-bg-img, .ts-live .ts-slide.is-active .ts-bg-fx::before, .ts-live .ts-slide.is-active .ts-fxl, .ts-live .ts-slide.is-active .ts-fxl > b, .ts-live .ts-slide.is-active .ts-fxl::before, .ts-live .ts-slide.is-active .ts-kb, .ts-live .ts-slide.is-active .ts-el[data-idle]::after, .ts-live .ts-slide.is-active .ts-trv, .ts-live .ts-slide.is-active .ts-el[data-idle="float"] > *, .ts-live .ts-slide.is-active .ts-trace path { animation: none !important; }
+  .ts-live .ts-slide .ts-trace .t1 { stroke-dashoffset: 0; }
 }
 /* 작은 그림(목록·편집 미리보기): 움직임 없이 전부 보이게 */
 .ts-thumb { position: relative; overflow: hidden; background: #000; aspect-ratio: 16 / 9; }
