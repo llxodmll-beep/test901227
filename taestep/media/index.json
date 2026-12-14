@@ -2259,6 +2259,10 @@
   {
    "src": "media/tongje-icp-star.png",
    "name": "통제단 10장 지휘대장 별"
+  },
+  {
+   "src": "media/tongje-icp-star-b.png",
+   "name": "통제단 10장 지휘대장 별 (주황)"
   }
  ]
 }
