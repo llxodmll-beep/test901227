@@ -6,9 +6,9 @@
    "subtitle": "지시어 한마디로 부르는 효과 사전 — 장마다 직접 움직이는 시연 · 설정값 · 언제 · 주의 · PowerPoint 대응",
    "audience": "교안 · 발표 자료 제작(본인 · 팀 참고)",
    "minutes": 0,
-   "slides": 68,
+   "slides": 76,
    "theme": "paper",
-   "modified": "2026-12-14T14:37:33.000Z",
+   "modified": "2026-12-14T20:42:54.000Z",
    "folder": "레퍼런스"
   },
   {
@@ -437,17 +437,6 @@
    "theme": "paper",
    "modified": "2026-12-14T13:23:41.000Z",
    "folder": ""
-  },
-  {
-   "id": "TAESTEP 모션 · 효과 레퍼런스",
-   "title": "TAESTEP 모션 · 효과 레퍼런스",
-   "subtitle": "코드로 부르는 효과 사전 — 등장 · 강조 · 퇴장 · 장 넘김 · 배경 · 숫자 · 그래프 · 글자 · 조합",
-   "audience": "교안 제작자(김태의) — 지시용 레퍼런스",
-   "minutes": 20,
-   "slides": 20,
-   "theme": "paper",
-   "folder": "레퍼런스",
-   "modified": "2026-12-14T14:20:34.000Z"
   }
  ]
 }
