@@ -214,7 +214,7 @@ const TS = (() => {
   function bigWhole(v, m, frag, autoplay) {
     if (v.dataset.big) return; v.dataset.big = '1'; const n = +m[4], total = +m[6]; let got = 0; const tip = document.createElement('div'); tip.className = 'ts-embed-wait'; if (v.parentNode) v.parentNode.appendChild(tip);
     const say = () => { tip.textContent = `영상을 받는 중… ${Math.floor(Math.min(1, got / total) * 100)}%`; }; say();
-    const job = bigReady[m[3]] || (bigReady[m[3]] = (async () => { const parts = new Array(n); let next = 0; const w = async () => { while (next < n) { const i = next++; const r = await fetch(`https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3]}/p${String(i).padStart(4, '0')}`); if (!r.ok) throw new Error('part'); parts[i] = await r.blob(); got += parts[i].size; say(); } }; await Promise.all([w(), w(), w()]); return URL.createObjectURL(new Blob(parts, { type: /\.webm$/i.test(m[7]) ? 'video/webm' : 'video/mp4' })); })());
+    const job = bigReady[m[3]] || (bigReady[m[3]] = (async () => { const parts = new Array(n); let next = 0; const w = async () => { while (next < n) { const i = next++; const r = await fetch(`https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3].replace(/~/g, '/')}/p${String(i).padStart(4, '0')}`); if (!r.ok) throw new Error('part'); parts[i] = await r.blob(); got += parts[i].size; say(); } }; await Promise.all([w(), w(), w()]); return URL.createObjectURL(new Blob(parts, { type: /\.webm$/i.test(m[7]) ? 'video/webm' : 'video/mp4' })); })());
     job.then(u => { tip.remove(); v.src = u + frag; if (autoplay) { const pl = v.play(); if (pl && pl.catch) pl.catch(() => { }); } }, () => { delete bigReady[m[3]]; tip.textContent = '영상을 불러오지 못했습니다 — 인터넷 연결을 확인해 주세요'; });
   }
   /* 실제 재생 화면 (발표 화면에서 장이 열릴 때 · 눌렀을 때) */

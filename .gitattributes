@@ -7,3 +7,4 @@
 *.gif binary
 install/*.cmd -text
 *.ico binary
+bigmedia/** binary
