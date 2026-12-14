@@ -565,11 +565,11 @@ def build():
         e1, e2 = P(.97, .97), P(.80, .62)
         road = "M%d %d L %d %d L %d %d" % (e1 + P(.92, .70) + e2)
         els.append(dict(id=nid(p), type="icon", x=e2[0] - 38, y=e2[1] - 38, w=76, h=76, name="트럭", color="#5CD3FF", sw=2.8, step=2, anim="path", dur=2.0, path=road, pathTrail="#5CD3FF", shadow=True))
-        els.append(T(p, IX, IY + IH + 22, IW, 110, "클릭 1 · 드론 정찰 경로(곡선 + 주황 자취)  ·  클릭 2 · 선착대 진입로(꺾인 선 + 하늘색 자취)<br>예시 그림 — 경로 좌표는 그림에 맞춰 직접 정함", fs=24, color=MUT, weight=600, lh=1.45, anim="fade"))
+        els.append(T(p, IX, IY + IH + 22, IW, 110, "클릭 1 · 드론 정찰 경로(곡선 + 주황 자취)  ·  클릭 2 · 선착대 진입로(꺾인 선 + 하늘색 자취)<br>예시 그림 — 경로는 편집 화면에서 마우스로 그림", fs=24, color=MUT, weight=600, lh=1.45, anim="fade"))
         els += info(p, "경로 따라 움직이기", 'anim: "path" + path: "M x y C …"\n(+ pathTrail · pathRot)', "대피 동선 · 진입로 · 드론 비행경로 · 차량 이동처럼 ‘어디로 가는지’가 내용인 장.",
-                    "경로는 장 기준 좌표(1920×1080)의 SVG 경로 — 요소 가운데가 따라가고 끝점에 머묾. 자취(pathTrail)는 발표 화면에서 함께 그려짐.", "애니메이션 → 이동 경로 → 「사용자 지정 경로」로 직접 그림", new=True)
+                    "편집 화면 [모션] 탭 → 「마우스로 경로 그리기」(끌면 곡선 · 점 찍으면 꺾은 선). 요소 가운데가 따라가고 끝점에 머묾.", "애니메이션 → 이동 경로 → 「사용자 지정 경로」로 직접 그림", new=True)
         reg("시선 끌기", "경로 따라 움직이기", 'anim: "path" + path(SVG 경로)', "요소가 그린 경로를 따라 움직이고 자취가 남음", True)
-        return slide(p, els, light_bg(n), "[경로] 클릭 1 = 드론(오린 그림)이 곡선 경로를 3.2초에 따라 날고 주황 자취가 함께 그려짐. 클릭 2 = 차량 아이콘이 꺾인 도로를 2초에 진입(하늘색 자취).\n[설정] anim: path, path = 'M x y C … ' (장 기준 좌표, 요소 가운데 기준), pathTrail = 자취 색(true 면 강조색), pathRot = 진행 방향으로 돌기, dur = 걸리는 초.\n[예시] 그림 · 경로는 효과를 보이려는 예시." + REPLAY)
+        return slide(p, els, light_bg(n), "[경로] 클릭 1 = 드론(오린 그림)이 곡선 경로를 3.2초에 따라 날고 주황 자취가 함께 그려짐. 클릭 2 = 차량 아이콘이 꺾인 도로를 2초에 진입(하늘색 자취).\n[설정] anim: path, path = 'M x y C … ' (장 기준 좌표, 요소 가운데 기준), pathTrail = 자취 색(true 면 강조색), pathRot = 진행 방향으로 돌기, dur = 걸리는 초.\n[그리기] 요소를 고르고 [모션] 탭 → 「마우스로 경로 그리기」. 끌면 부드러운 곡선, 점을 찍으면 꺾은 선(더블클릭 · Enter 로 끝, Esc 취소). 요소를 옮기면 경로도 함께 옮겨짐.\n[예시] 그림 · 경로는 효과를 보이려는 예시." + REPLAY)
     add(pathd)
     def pins(n, N):
         p = "pins"; els = chrome(n, N, "05  시선 끌기"); els.append(H1(p, "지도 핀 — 떨어져 꽂히고 파문이 퍼진다"))
