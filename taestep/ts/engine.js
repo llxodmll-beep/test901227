@@ -349,6 +349,14 @@ const TS = (() => {
       paint(); n._tick = setInterval(() => { if (!n.isConnected) return clearInterval(n._tick); paint(); }, 1000); },
     sync() { }
   };
+  /* 단계 길잡이(rail · 2026-12-14): 여러 장에 걸친 순서(예: 착용 1~4 · 양압 5~8 · 벗기 9~12)에서 지금 어디인지 — 같은 id 로 장마다 두면 모핑으로 이어진다.
+     g = 이 장의 묶음 번호(0부터), tiles = [[클릭, [요소 id …]], …] → 지금 클릭의 요소는 .wg-cur(빛남), 지난 것은 .wg-past(한발 물러남) */
+  WG.rail = {
+    html(e) { const G = Array.isArray(e.groups) ? e.groups : []; const g = +e.g || 0; let k = 0;
+      return `<div class="wl">${G.map((x, i) => { const st = i < g ? 'past' : i === g ? 'cur' : 'next'; const dots = Array.from({ length: +x[1] || 0 }, (_, j) => { k++; return `<i class="wl-d" data-j="${j + 1}">${k}</i>`; }).join('<s></s>'); return `<div class="wl-g ${st}"><b>${E(x[0])}</b><span class="wl-ds">${dots}</span></div>`; }).join('<em class="wl-ar">›</em>')}</div>`; },
+    sync(n, c, step, on) { const g = n.querySelectorAll('.wl-g')[+c.g || 0]; if (g) g.querySelectorAll('.wl-d').forEach(d => { const j = +d.dataset.j; d.classList.toggle('lit', j <= step); d.classList.toggle('now', j === step); });
+      const sl = n.closest('.ts-slide'); if (!sl) return; (Array.isArray(c.tiles) ? c.tiles : []).forEach(t => (t[1] || []).forEach(id => { const x = sl.querySelector(`.ts-el[data-el="${id}"]`); if (!x) return; x.classList.toggle('wg-cur', step === +t[0]); x.classList.toggle('wg-past', step > +t[0]); })); }
+  };
   function wgHtml(e) { const k = WG[e.kind]; const cfg = Object.assign({}, e); delete cfg.html; return `<div class="ts-wg wg-${E(e.kind || '')}" data-kind="${E(e.kind || '')}" data-cfg="${E(JSON.stringify(cfg))}">${k ? k.html(e) : ''}</div>`; }
   function wgSync(el, step, total) { el.querySelectorAll('.ts-wg').forEach(n => { const k = WG[n.dataset.kind]; if (!k) return; const c = wgCfg(n); if (!n._init && k.init && el.closest && el.closest('.ts-live')) { n._init = 1; k.init(n, c); } if (k.sync) k.sync(n, c, step, true, total); }); }
   function elInner(e) {
