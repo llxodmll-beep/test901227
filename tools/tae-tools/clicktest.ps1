@@ -152,6 +152,13 @@ foreach ($size in $Sizes) {
       $all = @(Lines); $after = @($all[$script:mark..($all.Count - 1)] | Where-Object { $_ -match ' (expand|collapse)$' })
       Check 'double click stays open' ($after.Count -ge 1 -and $after[-1] -match 'expand$')
       Mark; Click $g2[0] $g2[1]; $totalClicks++; Check 'gap click opens cal' ([bool](WaitFor 'open cal')); Collapsed
+      # 4-2) 아주 빠른 더블클릭(쉬지 않고 눌렀다 떼기 두 번 — 프로그램이 첫 누름을 처리하기 전에 두 번째가 쌓이는 상황) → 펼친 채
+      [M]::SetCursorPos($mx, $my) | Out-Null; Start-Sleep -Milliseconds 80
+      Mark; [M]::Down(); [M]::Up(); [M]::Down(); [M]::Up(); $totalClicks += 2
+      Start-Sleep -Milliseconds 700
+      $all = @(Lines); $after = @($all[$script:mark..($all.Count - 1)] | Where-Object { $_ -match ' (expand|collapse)$' })
+      Check 'burst double click stays open' ($after.Count -ge 1 -and $after[-1] -match 'expand$')
+      Mark; Click $s1[0] $s1[1]; $totalClicks++; Check 'satellite find after burst double click' ([bool](WaitFor 'open find')); Collapsed
       # 5) 빠른 클릭(펼치자마자 0.12초 뒤 달력 단추)
       Mark; Click $mx $my; Start-Sleep -Milliseconds 120; Click $s2[0] $s2[1]; $totalClicks += 2
       Check 'fast satellite click' ([bool](WaitFor 'open cal')); Collapsed
