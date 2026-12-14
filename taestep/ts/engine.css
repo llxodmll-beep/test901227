@@ -851,3 +851,52 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .ts-slide.T-band.L-table th, .ts-slide.T-band .ts-tbl.head tr:first-child td { background: var(--accent); color: #FFFFFF; border-bottom: 0; }
 .ts-slide.T-band.L-table tbody tr:nth-child(even) td { background: var(--bg2); }
 .ts-slide.T-band.L-split .ts-pic { border-radius: 6px; box-shadow: none; }
+
+/* ===== 2026-12-14 · 테마 warm — 「따뜻한 회색 · 숯색」(사용자 요청, getdesign.md 의 Oracle 한 줄 설명 "warm neutral ladder, charcoal-only actions" 을 보고 새로 짬)
+   바탕은 따뜻한 회색 사다리(아이보리 → 모래 → 돌색), 강조는 색 대신 숯색 + 모래색 형광 밑줄. 그림자 · 흐림 · 빛 번짐 · 격자 없음.
+   표지 · 구간 · 마무리는 숯색 한 장. 밝은 규칙은 T-paper 를 함께 붙여 물려받는다(engine.js slideEl). ===== */
+.ts-slide.T-warm {
+  --bg: #FAF8F5; --bg2: #F1ECE5; --fg: #3A342E; --title: #1F1B17; --muted: #776D63;
+  --line: #DED6CB; --card: #F1ECE5; --card-line: transparent;
+  --accent: #2F2A25; --accent-ink: #FFFFFF; --shade: 250, 248, 245; --glow: transparent;
+  --sand: #E4D8C6; --stone: #E8E1D7; --char: #2B2724;
+}
+.ts-slide.T-warm .ts-bg-fx { display: none; }
+.ts-slide.T-warm:not(.has-img) .ts-bg { background: var(--bg); }
+.ts-slide.T-warm .ts-card, .ts-slide.T-warm.T-paper .ts-card { border-radius: 12px; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.ts-slide.T-warm .ts-prog { box-shadow: none; }
+.ts-slide.T-warm.T-paper .ts-lead { color: #6B6158; }
+/* 강조 글: 색 대신 숯색 굵기 + 모래색 형광 밑줄 */
+.ts-slide.T-warm em { color: var(--title); background: linear-gradient(transparent 60%, var(--sand) 60%, var(--sand) 92%, transparent 92%); padding: 0 .06em; }
+.ts-slide.T-warm .ts-kicker { color: var(--muted); letter-spacing: .1em; }
+.ts-slide.T-warm .ts-kicker i { width: 12px; height: 12px; border-radius: 50%; background: var(--char); }
+.ts-slide.T-warm:is(.L-bullets, .L-stat, .L-cards, .L-steps, .L-compare, .L-agenda, .L-table) .ts-head { padding-bottom: 30px; border-bottom: 1px solid var(--line); }
+/* 표지 · 구간 · 마무리: 숯색 한 장 + 아래 돌색 띠 */
+.ts-slide.T-warm:is(.L-cover, .L-section, .L-closing):not(.has-img) .ts-bg { background: var(--char); }
+.ts-slide.T-warm:is(.L-cover, .L-section, .L-closing):not(.has-img) .ts-bg::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 104px; background: #3A3531; }
+.ts-slide.T-warm:is(.L-cover, .L-section, .L-closing):not(.has-img) { --title: #FAF6F0; --fg: #E9E2D8; --muted: #B5AA9C; --accent: #E4D8C6; --line: rgba(250, 246, 240, .22); --card: rgba(250, 246, 240, .07); --card-line: rgba(250, 246, 240, .22); }
+.ts-slide.T-warm:is(.L-cover, .L-section, .L-closing):not(.has-img) em { color: var(--sand); background: none; padding: 0; }
+.ts-slide.T-warm:is(.L-cover, .L-section, .L-closing):not(.has-img) .ts-kicker i { background: var(--sand); }
+.ts-slide.T-warm:is(.L-cover, .L-section, .L-closing):not(.has-img) .ts-mark { color: #FAF6F0; }
+.ts-slide.T-warm.T-paper:is(.L-cover, .L-section, .L-closing):not(.has-img) .ts-lead { color: #DDD4C7; opacity: 1; }
+.ts-slide.T-warm.L-section .ts-num { color: rgba(250, 246, 240, .14); -webkit-text-stroke: 0; }
+.ts-slide.T-warm.L-section .ts-stairs { opacity: .2; }
+.ts-slide.T-warm.L-closing .ts-chip { border-radius: 999px; }
+/* 한 문장 · 인용 */
+.ts-slide.T-warm:is(.L-statement, .L-quote):not(.has-img) .ts-bg { background: var(--stone); }
+.ts-slide.T-warm.L-quote .ts-q { color: var(--sand); font-family: var(--font); font-weight: 700; }
+/* 카드 · 숫자 · 비교 · 단계: 모래색 면, 이름표는 숯색 알약 */
+.ts-slide.T-warm.L-cards .ts-cardi .k { border-radius: 999px; padding: 5px 18px; }
+.ts-slide.T-warm.L-stat .ts-stat::before { background: var(--char); height: 4px; width: 64px; left: 40px; top: 0; }
+.ts-slide.T-warm.L-stat .ts-stat .k { color: var(--muted); }
+.ts-slide.T-warm.L-compare .ts-side.b { background: var(--char); box-shadow: none; --title: #FAF6F0; --fg: #E9E2D8; --muted: #B5AA9C; --accent: #E4D8C6; color: var(--fg); }
+.ts-slide.T-warm.L-compare .ts-side.b em { color: var(--sand); background: none; }
+.ts-slide.T-warm.L-steps .ts-step.last { background: var(--char); box-shadow: none; }
+.ts-slide.T-warm.L-steps .ts-step.last :is(.n, .t, .d) { color: #FAF6F0; }
+.ts-slide.T-warm.L-steps .ts-step .n { color: var(--muted); }
+.ts-slide.T-warm.L-bullets .ts-item .n, .ts-slide.T-warm.L-agenda .ts-row .k { color: var(--muted); }
+.ts-slide.T-warm.L-agenda .ts-row .dot::before { border-radius: 50%; border-color: var(--char); background: var(--char); width: 14px; height: 14px; }
+/* 표: 머리줄 숯색, 줄은 따뜻한 회색으로 번갈아 */
+.ts-slide.T-warm.L-table th, .ts-slide.T-warm .ts-tbl.head tr:first-child td { background: var(--char); color: #FAF6F0; border-bottom: 0; }
+.ts-slide.T-warm.L-table tbody tr:nth-child(even) td { background: var(--bg2); }
+.ts-slide.T-warm.L-split .ts-pic { border-radius: 12px; box-shadow: none; }

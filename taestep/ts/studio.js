@@ -627,7 +627,7 @@
       <p class="muted small">내보내기(PPTX · PDF · 단독 HTML · 교안 파일)는 위쪽 [내보내기] 단추에 있습니다.</p>
       <div class="row end"><button class="btn pri" id="mOk">확인</button></div>`);
     const set = (k, v) => { if ((deck[k] || '') !== v) { if (v === '' || v === 0) delete deck[k]; else deck[k] = v; changed(true); } };
-    sh.querySelector('#sTheme').onchange = e => { const now = e.target.value === 'paper' || e.target.value === 'band';
+    sh.querySelector('#sTheme').onchange = e => { const now = ['paper', 'band', 'warm'].includes(e.target.value);
       if (hasDpv() && confirm(`옮겨 온 장은 색이 박혀 있어 테마만 바꾸면 그대로입니다.\n옮겨 온 장도 모두 ${now ? '밝은' : '어두운'} 바탕으로 맞출까요?\n(바탕 · 글자 · 선의 밝기를 뒤집습니다. 강조색과 사진은 그대로 둡니다. 사진 위에 놓인 글자는 바꾼 뒤 확인해 주세요. Ctrl+Z 로 되돌릴 수 있습니다.)`)) flipTone(now ? 'light' : 'dark');
       set('theme', e.target.value); changed(true); snapshot(); panel(); }; sh.querySelector('#sTr').onchange = e => set('transition', e.target.value);
     sh.querySelector('#mOk').onclick = () => {
