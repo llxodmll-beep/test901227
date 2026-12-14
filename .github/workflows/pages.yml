@@ -33,6 +33,9 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
+      # 큰 영상 조각(bigmedia/)은 사이트 묶음에 넣지 않음 — 앱이 raw.githubusercontent.com 에서 직접 받아 씀 (Pages 한도 1GB)
+      - name: Leave big video parts out of the site
+        run: rm -rf bigmedia
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .

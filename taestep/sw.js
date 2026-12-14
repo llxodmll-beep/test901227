@@ -1,5 +1,5 @@
 /* TAESTEP 서비스 워커 — 인터넷이 될 때는 늘 최신 화면, 끊겼을 때만 받아 둔 사본으로 연다 (교안·그림·GitHub 요청은 건드리지 않음) */
-const CACHE = 'taestep-v119';
+const CACHE = 'taestep-v120';
 const safe = p => { try { return decodeURIComponent(p); } catch (e) { return p; } };
 const DCACHE = 'tsdata-v1'; // 교안 · 그림 보관 (앱 판이 바뀌어도 지우지 않는다)
 const DATA = /\/taestep\/(decks\/[^/]+\.json|media\/.+\.(json|png|jpe?g|webp|gif|svg))$|\/assets\/.+\.(png|jpe?g|webp|gif|svg)$/i;
@@ -22,7 +22,7 @@ self.addEventListener('fetch', e => { const u = new URL(e.request.url); if (e.re
 const BIG = /\/bigvideo\/([^\/]+)\/([^\/]+)\/([^\/]+)\/(\d+)-(\d+)-(\d+)\/([^\/]+)$/;
 function bigVideo(req, m) {
   const n = +m[4], cs = +m[5], total = +m[6]; if (!(n > 0 && cs > 0 && total > 0)) return Promise.resolve(new Response('', { status: 404 }));
-  const part = i => `https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3]}/p${String(i).padStart(4, '0')}`;
+  const part = i => `https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3].replace(/~/g, '/')}/p${String(i).padStart(4, '0')}`; // 꼬리표 자리의 ~ 는 / (main~bigmedia~이름 = main 의 bigmedia/이름 폴더)
   const head = { 'Content-Type': /\.webm$/i.test(m[7]) ? 'video/webm' : 'video/mp4', 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-store' };
   const r = /^bytes=(\d*)-(\d*)$/.exec((req.headers.get('range') || '').trim());
   if (!r || (r[1] === '' && r[2] === '')) { let i = 0, rd = null; // 통째로: 조각을 차례로 흘려보냄
