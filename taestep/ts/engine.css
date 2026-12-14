@@ -671,3 +671,11 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .ts-live .ts-slide .ts-el.wg-past { filter: brightness(.62) saturate(.7); transition: filter .6s ease; }
 .ts-live .ts-slide .ts-el.wg-cur .ts-card { box-shadow: 0 0 0 2px rgba(255, 140, 70, .85), 0 0 46px rgba(255, 122, 69, .32); transition: box-shadow .6s ease; }
 @media (prefers-reduced-motion: reduce) { .wl-d.now { animation: none !important; } }
+
+/* 2026-12-14 · 상자 질감 look:"glass" — 유리판 같은 층(위쪽 빛 · 가장자리 가는 빛 · 깊은 그림자). 빛나는 선(trace)은 강조 상자에만 쓴다 */
+.ts-shp.ts-card.lk-glass { background: linear-gradient(165deg, rgba(46, 82, 138, .52) 0%, rgba(17, 36, 70, .66) 46%, rgba(9, 20, 42, .78) 100%); border: 1px solid rgba(150, 196, 255, .16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 -1px 0 rgba(0, 0, 0, .35), 0 28px 56px -22px rgba(0, 0, 0, .7), 0 2px 6px rgba(0, 0, 0, .25); overflow: hidden; }
+.ts-shp.ts-card.lk-glass::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(90% 70% at 0% 0%, rgba(120, 180, 255, .16), transparent 62%), radial-gradient(60% 50% at 100% 100%, rgba(255, 140, 60, .06), transparent 70%); }
+.ts-shp.ts-card.lk-glass::after { content: ''; position: absolute; left: 6%; right: 6%; top: 0; height: 1px; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(190, 222, 255, .55), transparent); }
+.ts-slide.T-paper .ts-shp.ts-card.lk-glass { background: linear-gradient(165deg, #fff, #f3f6fb); border-color: rgba(11, 27, 51, .08); box-shadow: 0 1px 2px rgba(11, 27, 51, .05), 0 18px 40px -16px rgba(11, 27, 51, .18); }
+.ts-slide.T-paper .ts-shp.ts-card.lk-glass::before { background: radial-gradient(90% 70% at 0% 0%, rgba(43, 111, 214, .06), transparent 62%); }
+.ts-slide.T-paper .ts-shp.ts-card.lk-glass::after { background: linear-gradient(90deg, transparent, rgba(43, 111, 214, .25), transparent); }

@@ -376,7 +376,7 @@ const TS = (() => {
       const tx = `<div class="tx sh-tx" style="font-size:${+e.fs || 30}px;color:${col(e.color || 'title')};text-align:${E(e.align || 'center')};font-weight:${+e.weight || 600};line-height:${+e.lh || 1.35}"><div class="tx-in">${clean(e.html)}</div></div>`;
       if (POLY[sh]) return `<svg class="ts-shp" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="${POLY[sh]}" fill="${col(e.fill || 'accent')}" stroke="${col(e.stroke)}" stroke-width="${+e.sw || 0}" vector-effect="non-scaling-stroke" stroke-linejoin="round"${e.op != null ? ` opacity="${+e.op}"` : ''}/></svg>${tx}`;
       const rad = sh === 'ellipse' ? '50%' : sh === 'rect' ? '0' : `${e.radius == null ? 22 : +e.radius}px`;
-      return `<div class="ts-shp${sh === 'card' ? ' ts-card' : ''}" style="border-radius:${rad};${sh === 'card' ? '' : `background:${col(e.fill || 'accent')};`}${e.stroke && +e.sw ? `border:${+e.sw}px ${e.dash ? 'dashed' : 'solid'} ${col(e.stroke)};` : sh === 'card' ? '' : 'border:0;'}${e.op != null ? `opacity:${+e.op};` : ''}"></div>${tx}`;
+      return `<div class="ts-shp${sh === 'card' ? ' ts-card' : ''}${e.look ? ' lk-' + String(e.look).replace(/[^a-z]/g, '') : ''}" style="border-radius:${rad};${sh === 'card' ? '' : `background:${col(e.fill || 'accent')};`}${e.stroke && +e.sw ? `border:${+e.sw}px ${e.dash ? 'dashed' : 'solid'} ${col(e.stroke)};` : sh === 'card' ? '' : 'border:0;'}${e.op != null ? `opacity:${+e.op};` : ''}"></div>${tx}`;
     }
     if (e.type === 'line') {
       const w = Math.max(0, e.w), h = Math.max(0, e.h), sw = +e.sw || 4, c = col(e.stroke || 'accent');
