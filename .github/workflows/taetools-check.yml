@@ -178,9 +178,16 @@ jobs:
           $cw = $r.R; $bx = $o.X + $cw - 270; $by = $o.Y + 120
           Check ((MemoText) -like '*☐ 드론 교육장*') 'demo memo loaded'
           # 둘째 줄(☐ 드론 교육장 …)의 체크 표시를 마우스로 누르기
-          Click ($bx + 6) ($by + 28)
+          # 체크 표시의 가운데를 누르기(줄 높이 약 25px 기준 둘째 줄)
+          Click ($bx + 7) ($by + 36)
           Start-Sleep 1
           Check ((MemoText) -like '*☑ 드론 교육장*') 'click on ☐ toggles to ☑'
+          Click ($bx + 7) ($by + 36)
+          Start-Sleep 1
+          Check ((MemoText) -like '*☐ 드론 교육장*') 'click again toggles back to ☐'
+          Click ($bx + 60) ($by + 36)
+          Start-Sleep 1
+          Check ((MemoText) -like '*☐ 드론 교육장*') 'click on the text does not toggle'
           Shot '3e-memo-click'
           # 맨 끝에 "- " 로 체크 줄 쓰기 (w 를 눌러도 주간 보기로 바뀌지 않아야 함)
           Click ($bx + 120) ($by + 135)

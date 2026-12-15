@@ -64,7 +64,7 @@ namespace TaePlan
         readonly float k;
         readonly MemoStore memo;
         public readonly MemoBox Box = new MemoBox();
-        readonly Font fHead, fSmall, fText, fStrong, fDone;
+        readonly Font fHead, fSmall, fText, fStrong, fDone, fMark;
         readonly Timer styleT = new Timer { Interval = 160 }, pushT = new Timer { Interval = 4000 };
         bool styling;
         readonly List<KeyValuePair<string, int>> undo = new List<KeyValuePair<string, int>>(), redo = new List<KeyValuePair<string, int>>();
@@ -90,6 +90,7 @@ namespace TaePlan
             fText = new Font("Malgun Gothic", 10.5f);
             fStrong = new Font("Malgun Gothic", 10.5f, FontStyle.Bold);
             fDone = new Font("Malgun Gothic", 10.5f, FontStyle.Strikeout);
+            fMark = new Font("Segoe UI Symbol", 11f);                    // ☐ ☑ 를 같은 모양 · 같은 크기로(색 그림 글자 말고)
 
             Box.BorderStyle = BorderStyle.None; Box.BackColor = Theme.Bg; Box.ForeColor = Theme.Text; Box.Font = fText;
             Box.DetectUrls = false; Box.ScrollBars = RichTextBoxScrollBars.Vertical; Box.AcceptsTab = true; Box.Multiline = true;
@@ -259,11 +260,17 @@ namespace TaePlan
         {
             if (e.Button != MouseButtons.Left || Box.TextLength == 0) return;
             int idx = Box.GetCharIndexFromPosition(e.Location);
-            if (idx < 0 || idx >= Box.TextLength) return;
-            char c = Box.Text[idx];
-            if (c != MemoText.Box && c != MemoText.Done) return;
-            var p = Box.GetPositionFromCharIndex(idx);
-            if (e.X < p.X - S(2) || e.X > p.X + S(18) || e.Y < p.Y - S(2) || e.Y > p.Y + S(24)) return;
+            if (idx < 0 || idx > Box.TextLength) return;
+            // 표시의 오른쪽 절반을 누르면 다음 글자가 잡히므로 앞 글자도 본다
+            var t = Box.Text; int hit = -1;
+            foreach (int i in new[] { idx, idx - 1 })
+            {
+                if (i < 0 || i >= t.Length || (t[i] != MemoText.Box && t[i] != MemoText.Done)) continue;
+                var p = Box.GetPositionFromCharIndex(i);
+                if (e.X >= p.X - S(3) && e.X <= p.X + S(20) && e.Y >= p.Y - S(3) && e.Y <= p.Y + S(26)) { hit = i; break; }
+            }
+            if (hit < 0) return;
+            idx = hit;
             int ls = LineStart(idx);
             string line = LineFrom(ls);
             if (idx - ls != MemoText.Indent(line)) return;              // 줄 맨 앞의 표시만
@@ -287,8 +294,8 @@ namespace TaePlan
                     int here = ls; ls += l.Length + 1;
                     if (l.Trim() == "") continue;
                     int ind = MemoText.Indent(l);
-                    if (MemoText.IsDone(l)) { Box.Select(here + ind, l.Length - ind); Box.SelectionColor = Theme.Dim; Box.SelectionFont = fDone; Box.Select(here + ind, 1); Box.SelectionFont = fText; Box.SelectionColor = Theme.Cyan; }
-                    else if (MemoText.IsCheck(l)) { Box.Select(here + ind, 1); Box.SelectionColor = Theme.Cyan; }
+                    if (MemoText.IsDone(l)) { Box.Select(here + ind, l.Length - ind); Box.SelectionColor = Theme.Dim; Box.SelectionFont = fDone; Box.Select(here + ind, 1); Box.SelectionFont = fMark; Box.SelectionColor = Theme.Cyan; }
+                    else if (MemoText.IsCheck(l)) { Box.Select(here + ind, 1); Box.SelectionColor = Theme.Cyan; Box.SelectionFont = fMark; }
                     else if (MemoText.IsStrong(l)) { Box.Select(here + ind, l.Length - ind); Box.SelectionColor = Theme.Orange; Box.SelectionFont = fStrong; }
                     else if (l.TrimStart().StartsWith("──")) { Box.Select(here, l.Length); Box.SelectionColor = Theme.Dim; }
                 }
