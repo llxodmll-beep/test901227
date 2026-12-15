@@ -21,6 +21,7 @@ namespace TaePlan
 
         public readonly Settings Cfg = new Settings(Path.Combine(DataDir, "settings.ini"));
         public readonly Store Store;
+        public readonly MemoStore Memo;
         public readonly bool Demo;
         public FloatButton Button;
         public static bool Hosted;
@@ -49,11 +50,15 @@ namespace TaePlan
             // 표(2025~2027)에 없는 해의 공휴일은 구글 휴일 달력에서 받은 것으로 센다(근무일 계산용)
             Holidays.Extra = d => { foreach (var e in Store.Events.ToArray()) if (e.Holiday && e.OnDay(d)) return e.Title; return null; };
             Store.Changed += Redraw;
+            // 메모: 이 PC 에 저장 + 구글이 연결되어 있으면 보이지 않는 메모 일정으로 PC 끼리 맞춘다(체험판은 따로)
+            Memo = new MemoStore(demo ? Path.Combine(Path.GetTempPath(), "taeplan-demo-memo.json") : Path.Combine(DataDir, "memo.json"),
+                () => { var g = Store.Backend as Gas; return !demo && g != null && g.Ready ? new GasMemoRemote(g) : null; }, Post);
+            if (demo) { Memo.Text = ""; Memo.SetText("! 12/20까지 외부강의 신고\n☐ 드론 교육장 후보지 공문 회신 확인\n☑ 1기 수료증 발급\n☐ XVR 시스템 점검 요청 (정보통신팀)\n교관 연락처는 공유 폴더 참고"); }
 
             if (!Hosted) { Button = new FloatButton(this); Button.Show(); }
 
             syncTimer.Interval = 5 * 60 * 1000;               // 5분마다 구글에서 다시 받기(휴대폰에서 넣은 일정 반영)
-            syncTimer.Tick += (s, e) => Refresh(true);
+            syncTimer.Tick += (s, e) => { Refresh(true); Memo.Sync(); };
             syncTimer.Start();
             alarmTimer.Interval = 30 * 1000;
             alarmTimer.Tick += (s, e) => CheckAlarms();
@@ -64,6 +69,7 @@ namespace TaePlan
             tick.Start();
 
             Refresh(true);
+            Memo.Sync();
         }
 
         public void Post(Action a)
@@ -139,6 +145,7 @@ namespace TaePlan
             if (g == null) { g = new Gas(); Store.Backend = g; }
             g.Url = url; g.Token = token;
             UploadLocal(g);
+            Memo.Sync();
             Refresh(true);
         }
 

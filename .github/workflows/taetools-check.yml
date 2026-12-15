@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - 'install/TaeTools.exe'
+      - 'tools/work-calendar/**'
       - 'tools/tae-tools/**'
       - '.github/workflows/taetools-check.yml'
   workflow_dispatch:
@@ -134,6 +135,89 @@ jobs:
           Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process
           "--- error.log ---"
           Get-Content "$env:LOCALAPPDATA\TaeTools\error.log" -ErrorAction SilentlyContinue
+      - name: Memo test (typing in the calendar memo)
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          Add-Type @'
+          using System; using System.Runtime.InteropServices;
+          public static class W {
+            [StructLayout(LayoutKind.Sequential)] public struct RECT { public int L, T, R, B; }
+            [StructLayout(LayoutKind.Sequential)] public struct PT { public int X, Y; }
+            [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindow(string c, string t);
+            [DllImport("user32.dll")] public static extern bool GetClientRect(IntPtr h, out RECT r);
+            [DllImport("user32.dll")] public static extern bool ClientToScreen(IntPtr h, ref PT p);
+            [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+            [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
+            [DllImport("user32.dll")] public static extern void mouse_event(int f, int x, int y, int d, int e);
+          }
+          '@
+          function Shot($name) {
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+            New-Item -ItemType Directory -Force shots | Out-Null
+            $bmp.Save("shots\$name.png"); $g.Dispose(); $bmp.Dispose()
+          }
+          function Click($x, $y) { [W]::SetCursorPos($x, $y); Start-Sleep -Milliseconds 120; [W]::mouse_event(2,0,0,0,0); Start-Sleep -Milliseconds 60; [W]::mouse_event(4,0,0,0,0); Start-Sleep -Milliseconds 300 }
+          $fails = 0
+          function Check($ok, $what) { if ($ok) { "PASS $what" } else { "FAIL $what"; $script:fails++ } }
+          $memoFile = Join-Path $env:TEMP 'taeplan-demo-memo.json'
+          function MemoText { try { (Get-Content $memoFile -Raw -Encoding utf8 | ConvertFrom-Json).text } catch { '' } }
+          Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2
+          $exe = (Resolve-Path install\TaeTools.exe).Path
+          Start-Process $exe -ArgumentList @('--demo', '--cal')
+          Start-Sleep 10
+          $h = [W]::FindWindow([NullString]::Value, 'TAE PLAN · 업무 달력')
+          Check ($h -ne [IntPtr]::Zero) 'calendar window found'
+          [W]::SetForegroundWindow($h) | Out-Null; Start-Sleep 1
+          Shot '3d-memo'
+          $r = New-Object W+RECT; [W]::GetClientRect($h, [ref]$r) | Out-Null
+          $o = New-Object W+PT; [W]::ClientToScreen($h, [ref]$o) | Out-Null
+          $cw = $r.R; $bx = $o.X + $cw - 270; $by = $o.Y + 120
+          Check ((MemoText) -like '*☐ 드론 교육장*') 'demo memo loaded'
+          # 둘째 줄(☐ 드론 교육장 …)의 체크 표시를 마우스로 누르기
+          # 체크 표시의 가운데를 누르기(줄 높이 약 25px 기준 둘째 줄)
+          Click ($bx + 7) ($by + 36)
+          Start-Sleep 1
+          Check ((MemoText) -like '*☑ 드론 교육장*') 'click on ☐ toggles to ☑'
+          Click ($bx + 7) ($by + 36)
+          Start-Sleep 1
+          Check ((MemoText) -like '*☐ 드론 교육장*') 'click again toggles back to ☐'
+          Click ($bx + 60) ($by + 36)
+          Start-Sleep 1
+          Check ((MemoText) -like '*☐ 드론 교육장*') 'click on the text does not toggle'
+          Shot '3e-memo-click'
+          # 맨 끝에 "- " 로 체크 줄 쓰기 (w 를 눌러도 주간 보기로 바뀌지 않아야 함)
+          Click ($bx + 120) ($by + 135)
+          [System.Windows.Forms.SendKeys]::SendWait('^{END}{ENTER}- write w test')
+          Start-Sleep 2
+          $t = MemoText
+          Check ($t -like '*☐ write w test') ('"- " becomes check line: ' + ($t -split "`n")[-1])
+          [System.Windows.Forms.SendKeys]::SendWait('^d'); Start-Sleep 1
+          Check ((MemoText) -like '*☑ write w test') 'Ctrl+D toggles'
+          [System.Windows.Forms.SendKeys]::SendWait('^z'); Start-Sleep 1
+          Check ((MemoText) -like '*☐ write w test') 'Ctrl+Z undoes the toggle'
+          [System.Windows.Forms.SendKeys]::SendWait('{ENTER}'); Start-Sleep 1
+          Check ((MemoText) -match "☐ write w test\n☐ $") 'Enter on check line continues with ☐'
+          [System.Windows.Forms.SendKeys]::SendWait('{ENTER}'); Start-Sleep 1
+          Check ((MemoText) -match "☐ write w test\n$") 'Enter on empty check line clears it'
+          [System.Windows.Forms.SendKeys]::SendWait('! 12/20 deadline test'); Start-Sleep 1
+          Shot '3f-memo-typed'
+          [System.Windows.Forms.SendKeys]::SendWait('^{ENTER}'); Start-Sleep 2
+          Shot '3g-memo-ctrlenter'
+          [System.Windows.Forms.SendKeys]::SendWait('{ENTER}'); Start-Sleep 2
+          Shot '3h-memo-added'
+          Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process; Start-Sleep 2
+          # 다시 켜도 그대로(체험판은 켤 때 견본으로 다시 채우므로 파일만 본다)
+          Check ((MemoText) -like '*! 12/20 deadline test*') 'memo saved to file'
+          "--- memo ---"; MemoText
+          "--- error.log ---"
+          Get-Content "$env:LOCALAPPDATA\TaeTools\error.log" -ErrorAction SilentlyContinue
+          Get-Content "$env:LOCALAPPDATA\TaePlan\error.log" -ErrorAction SilentlyContinue
+          "MEMOTEST fails=$fails"
+          if ($fails -gt 0) { exit 1 }
       - name: Print screenshots (base64 jpg)
         if: always()
         shell: pwsh

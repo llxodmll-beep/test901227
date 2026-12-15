@@ -1,0 +1,316 @@
+// 업무 달력 오른쪽 위 「메모」 칸: 메모장처럼 적으면 저장된다
+// - 줄 앞에 "- " 를 쓰면 체크 줄(☐), ☐ 를 누르면 ☑ 로 바뀌며 흐려짐 · Ctrl + D 로도 바꿈
+// - "!" 로 시작하는 줄은 주황 강조
+// - Ctrl + Enter: 지금 줄을 업무 달력 일정으로 넣기(한 줄 입력과 같은 말 알아듣기)
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Windows.Forms;
+
+namespace TaePlan
+{
+    /// <summary>메모 글 다루기(화면 없이 시험할 수 있게 따로)</summary>
+    static class MemoText
+    {
+        public const char Box = '☐', Done = '☑';
+        public static int Indent(string line) { int i = 0; while (i < line.Length && (line[i] == ' ' || line[i] == '\t')) i++; return i; }
+        public static bool IsCheck(string line) { int i = Indent(line); return i < line.Length && (line[i] == Box || line[i] == Done); }
+        public static bool IsDone(string line) { int i = Indent(line); return i < line.Length && line[i] == Done; }
+        public static bool IsStrong(string line) { int i = Indent(line); return i < line.Length && line[i] == '!'; }
+        /// <summary>줄 앞(들여쓰기 뒤)이 "- " · "[] " · "[ ] " 이면 그 길이, 아니면 0</summary>
+        public static int CheckPrefix(string lineToCaret)
+        {
+            int i = Indent(lineToCaret); string r = lineToCaret.Substring(i);
+            foreach (var p in new[] { "- ", "[] ", "[ ] " }) if (r == p) return p.Length;
+            return 0;
+        }
+        /// <summary>체크 표시 바꾸기: ☐ ↔ ☑, 표시가 없는 줄은 ☐ 를 붙인다</summary>
+        public static string Toggle(string line)
+        {
+            int i = Indent(line);
+            if (i < line.Length && line[i] == Box) return line.Substring(0, i) + Done + line.Substring(i + 1);
+            if (i < line.Length && line[i] == Done) return line.Substring(0, i) + Box + line.Substring(i + 1);
+            return line.Substring(0, i) + Box + " " + line.Substring(i);
+        }
+        /// <summary>Ctrl + Enter 로 달력에 넣을 글: 표시 · 느낌표를 뺀다</summary>
+        public static string ForCalendar(string line)
+        {
+            var s = line.Trim();
+            while (s.Length > 0 && (s[0] == Box || s[0] == Done || s[0] == '!' || s[0] == '-' || s[0] == '*')) s = s.Substring(1).TrimStart();
+            return s;
+        }
+    }
+
+    /// <summary>Ctrl + Z · Ctrl + Y 를 직접 다루는 글 칸(글씨 색 바꾸기가 되돌리기에 섞이지 않게)</summary>
+    class MemoBox : RichTextBox
+    {
+        public Func<Keys, bool> Cmd;
+        protected override void OnHandleCreated(EventArgs e)
+        {
+            base.OnHandleCreated(e);
+            try { if (Environment.OSVersion.Platform == PlatformID.Win32NT) Theme.SetWindowTheme(Handle, "DarkMode_Explorer", null); } catch { }   // 어두운 스크롤 막대
+        }
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (Cmd != null && Cmd(keyData)) return true;
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
+    }
+
+    class MemoPanel : Panel
+    {
+        readonly float k;
+        readonly MemoStore memo;
+        public readonly MemoBox Box = new MemoBox();
+        readonly Font fHead, fSmall, fText, fStrong, fDone, fMark;
+        readonly Timer styleT = new Timer { Interval = 160 }, pushT = new Timer { Interval = 4000 };
+        bool styling;
+        readonly List<KeyValuePair<string, int>> undo = new List<KeyValuePair<string, int>>(), redo = new List<KeyValuePair<string, int>>();
+        string lastText; DateTime lastSnap;
+        Rectangle foldR, headR;
+        public bool Folded;
+        public int OpenHeight;
+        public event Action<string> AddToCalendar;
+        public event Action FoldChanged;
+
+        int S(float v) { return (int)Math.Round(v * k); }
+        const int HEAD = 44;
+
+        [DllImport("user32.dll")] static extern IntPtr SendMessage(IntPtr h, int m, IntPtr w, IntPtr l);
+        [DllImport("user32.dll")] static extern IntPtr SendMessage(IntPtr h, int m, IntPtr w, ref Point l);
+
+        public MemoPanel(MemoStore memo, float k)
+        {
+            this.memo = memo; this.k = k;
+            DoubleBuffered = true; BackColor = Theme.Bg2;
+            fHead = new Font("Malgun Gothic", 10.5f, FontStyle.Bold);
+            fSmall = new Font("Malgun Gothic", 8.5f);
+            fText = new Font("Malgun Gothic", 10.5f);
+            fStrong = new Font("Malgun Gothic", 10.5f, FontStyle.Bold);
+            fDone = new Font("Malgun Gothic", 10.5f, FontStyle.Strikeout);
+            fMark = new Font("Segoe UI Symbol", 11f);                    // ☐ ☑ 를 같은 모양 · 같은 크기로(색 그림 글자 말고)
+
+            Box.BorderStyle = BorderStyle.None; Box.BackColor = Theme.Bg; Box.ForeColor = Theme.Text; Box.Font = fText;
+            Box.DetectUrls = false; Box.ScrollBars = RichTextBoxScrollBars.Vertical; Box.AcceptsTab = true; Box.Multiline = true;
+            Box.WordWrap = true; Box.HideSelection = false;
+            Controls.Add(Box);
+            styling = true; Box.Text = memo.Text; styling = false; lastText = Box.Text;
+            Restyle();
+
+            Box.TextChanged += (s, e) => OnEdit();
+            Box.KeyDown += OnKey;
+            Box.MouseDown += OnBoxMouse;
+            Box.LostFocus += (s, e) => { if (memo.Pending) memo.Sync(); Invalidate(); };
+            Box.GotFocus += (s, e) => Invalidate();
+            Box.Cmd = keys =>
+            {
+                if (keys == (Keys.Control | Keys.Z)) { Undo(); return true; }
+                if (keys == (Keys.Control | Keys.Y) || keys == (Keys.Control | Keys.Shift | Keys.Z)) { Redo(); return true; }
+                return false;
+            };
+            styleT.Tick += (s, e) => { styleT.Stop(); Restyle(); };
+            pushT.Tick += (s, e) => { pushT.Stop(); memo.Sync(); };
+            memo.StatusChanged += () => Invalidate(headR);
+            memo.RemoteText += t => { SetTextKeepCaret(t); };
+            MouseUp += (s, e) => { if (foldR.Contains(e.Location) || (e.Y < S(HEAD) && e.X < S(120))) SetFold(!Folded); };
+            MouseMove += (s, e) => Cursor = foldR.Contains(e.Location) || (e.Y < S(HEAD) && e.X < S(120)) ? Cursors.Hand : Cursors.Default;
+        }
+
+        public void SetFold(bool f)
+        {
+            if (Folded == f) return;
+            Folded = f; Box.Visible = !f;
+            var h = FoldChanged; if (h != null) h();
+            Invalidate();
+        }
+
+        protected override void OnResize(EventArgs e) { base.OnResize(e); LayoutBox(); Invalidate(); }
+        void LayoutBox()
+        {
+            int pad = S(20), top = S(HEAD);
+            Box.Bounds = new Rectangle(pad + S(10), top + S(8), Math.Max(10, Width - pad * 2 - S(20)), Math.Max(10, Height - top - S(26)));
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            base.OnPaint(e);
+            var g = e.Graphics; g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+            int pad = S(20), top = S(HEAD);
+            headR = new Rectangle(0, 0, Width, top);
+            TextRenderer.DrawText(g, "메모", fHead, new Point(pad, S(16)), Theme.Text, TextFormatFlags.NoPadding);
+            // 접기 표시(▾ · ▸)
+            foldR = new Rectangle(pad + S(40), S(14), S(22), S(22));
+            using (var p = new Pen(Theme.Muted, Math.Max(1.5f, 1.6f * k)))
+            {
+                float cx = foldR.X + foldR.Width / 2f, cy = foldR.Y + foldR.Height / 2f, a = S(4);
+                if (Folded) g.DrawLines(p, new[] { new PointF(cx - a / 2, cy - a), new PointF(cx + a / 2, cy), new PointF(cx - a / 2, cy + a) });
+                else g.DrawLines(p, new[] { new PointF(cx - a, cy - a / 2), new PointF(cx, cy + a / 2), new PointF(cx + a, cy - a / 2) });
+            }
+            string st = memo.StatusText;
+            var col = memo.Error != null ? Theme.Orange : memo.Connected && !memo.Pending && !memo.Busy ? Theme.Cyan : Theme.Dim;
+            TextRenderer.DrawText(g, st, fSmall, new Rectangle(pad + S(70), S(17), Width - pad * 2 - S(70), S(20)), col, TextFormatFlags.Right | TextFormatFlags.NoPadding | TextFormatFlags.EndEllipsis);
+            if (Folded)
+            {
+                string first = (memo.Text ?? "").Split('\n').Select(l => l.Trim()).FirstOrDefault(l => l != "") ?? "";
+                if (first != "") TextRenderer.DrawText(g, first, fSmall, new Rectangle(pad, S(36), Width - pad * 2, S(18)), Theme.Dim, TextFormatFlags.NoPadding | TextFormatFlags.EndEllipsis);
+                return;
+            }
+            // 글 칸 테두리(둥근 사각) + 비었을 때 안내
+            var r = new Rectangle(pad, top, Width - pad * 2, Height - top - S(10));
+            using (var path = Theme.Round(r, S(10)))
+            using (var b = new SolidBrush(Theme.Bg))
+            using (var p = new Pen(Box.Focused ? Theme.Cyan : Theme.Line, Math.Max(1f, k)))
+            { g.FillPath(b, path); g.DrawPath(p, path); }
+            if (Box.TextLength == 0 && !Box.Focused)
+                TextRenderer.DrawText(g, "중요사항을 적어 두세요\n- 로 시작하면 체크 줄 · ! 로 시작하면 강조\nCtrl + Enter: 이 줄을 달력에 넣기", fSmall,
+                    new Rectangle(r.X + S(10), r.Y + S(36), r.Width - S(20), S(70)), Theme.Dim, TextFormatFlags.WordBreak | TextFormatFlags.NoPadding);
+        }
+
+        // ── 고칠 때 ───────────────────────────────────────
+        void OnEdit()
+        {
+            if (styling) return;
+            // "- " 를 줄 앞에 쓰면 체크 줄로
+            int caret = Box.SelectionStart;
+            int ls = LineStart(caret);
+            if (caret >= ls && caret - ls <= 6)
+            {
+                string upto = Box.Text.Substring(ls, caret - ls);
+                int n = MemoText.CheckPrefix(upto);
+                if (n > 0)
+                {
+                    int ind = MemoText.Indent(upto);
+                    styling = true; Box.Select(ls + ind, n); Box.SelectedText = MemoText.Box + " "; styling = false;
+                    Box.SelectionStart = ls + ind + 2;
+                }
+            }
+            Snapshot();
+            memo.SetText(Box.Text);
+            styleT.Stop(); styleT.Start();
+            pushT.Stop(); pushT.Start();
+            Invalidate();
+        }
+
+        void Snapshot()
+        {
+            if (lastText == Box.Text) return;
+            // 1초 안에 이어 친 글은 한 번에 되돌린다
+            if (undo.Count == 0 || (DateTime.Now - lastSnap).TotalSeconds > 1) { undo.Add(new KeyValuePair<string, int>(lastText, Math.Min(Box.SelectionStart, lastText.Length))); if (undo.Count > 200) undo.RemoveAt(0); }
+            redo.Clear(); lastText = Box.Text; lastSnap = DateTime.Now;
+        }
+        void Undo() { if (undo.Count == 0) return; var u = undo[undo.Count - 1]; undo.RemoveAt(undo.Count - 1); redo.Add(new KeyValuePair<string, int>(Box.Text, Box.SelectionStart)); Apply(u); }
+        void Redo() { if (redo.Count == 0) return; var u = redo[redo.Count - 1]; redo.RemoveAt(redo.Count - 1); undo.Add(new KeyValuePair<string, int>(Box.Text, Box.SelectionStart)); Apply(u); }
+        void Apply(KeyValuePair<string, int> u)
+        {
+            styling = true; Box.Text = u.Key; styling = false; lastText = u.Key; lastSnap = DateTime.MinValue;
+            Box.SelectionStart = Math.Min(u.Value, Box.TextLength);
+            memo.SetText(Box.Text); Restyle(); pushT.Stop(); pushT.Start();
+        }
+
+        /// <summary>다른 PC 에서 고친 메모를 받았을 때: 글을 바꾸되 커서 자리는 되도록 그대로</summary>
+        void SetTextKeepCaret(string t)
+        {
+            if (Box.Text == t) return;
+            int sel = Box.SelectionStart;
+            styling = true; Box.Text = t; styling = false; lastText = t;
+            Box.SelectionStart = Math.Min(sel, Box.TextLength);
+            Restyle(); Invalidate();
+        }
+
+        // 줄 = 줄바꿈으로 나뉜 한 줄(화면에서 접혀 보이는 줄이 아님)
+        int LineStart(int idx) { var t = Box.Text; idx = Math.Max(0, Math.Min(idx, t.Length)); return idx == 0 ? 0 : t.LastIndexOf('\n', idx - 1) + 1; }
+        string LineFrom(int ls) { var t = Box.Text; int e = t.IndexOf('\n', ls); return e < 0 ? t.Substring(ls) : t.Substring(ls, e - ls); }
+
+        void ReplaceLine(int ls, string text)
+        {
+            string old = LineFrom(ls);
+            int caret = Box.SelectionStart;
+            lastSnap = DateTime.MinValue;                              // 체크 바꾸기는 따로 되돌린다
+            Box.Select(ls, old.Length); Box.SelectedText = text;          // TextChanged → 저장 · 되돌리기 기록
+            Box.SelectionStart = Math.Max(ls, Math.Min(caret + (text.Length - old.Length), ls + text.Length));
+            Restyle();
+        }
+
+        void OnKey(object sender, KeyEventArgs e)
+        {
+            int li = LineStart(Box.SelectionStart);
+            if (e.Control && e.KeyCode == Keys.Return)
+            {
+                e.SuppressKeyPress = true; e.Handled = true;
+                string t = MemoText.ForCalendar(LineFrom(li));
+                if (t != "") { var h = AddToCalendar; if (h != null) h(t); }
+                return;
+            }
+            if (e.Control && e.KeyCode == Keys.D) { e.SuppressKeyPress = true; ReplaceLine(li, MemoText.Toggle(LineFrom(li))); return; }
+            if (e.KeyCode == Keys.Return && !e.Control && !e.Shift && !e.Alt && Box.SelectionLength == 0)
+            {
+                // 체크 줄에서 Enter: 다음 줄도 체크 줄 · 빈 체크 줄에서 Enter 는 표시를 지움
+                string line = LineFrom(li);
+                if (!MemoText.IsCheck(line)) return;
+                int ind = MemoText.Indent(line);
+                e.SuppressKeyPress = true;
+                if (line.Substring(ind + 1).Trim() == "") { ReplaceLine(li, line.Substring(0, ind)); return; }
+                Box.SelectedText = "\n" + line.Substring(0, ind) + MemoText.Box + " ";
+            }
+        }
+
+        void OnBoxMouse(object sender, MouseEventArgs e)
+        {
+            if (e.Button != MouseButtons.Left || Box.TextLength == 0) return;
+            int idx = Box.GetCharIndexFromPosition(e.Location);
+            if (idx < 0 || idx > Box.TextLength) return;
+            // 표시의 오른쪽 절반을 누르면 다음 글자가 잡히므로 앞 글자도 본다
+            var t = Box.Text; int hit = -1;
+            foreach (int i in new[] { idx, idx - 1 })
+            {
+                if (i < 0 || i >= t.Length || (t[i] != MemoText.Box && t[i] != MemoText.Done)) continue;
+                var p = Box.GetPositionFromCharIndex(i);
+                if (e.X >= p.X - S(3) && e.X <= p.X + S(20) && e.Y >= p.Y - S(3) && e.Y <= p.Y + S(26)) { hit = i; break; }
+            }
+            if (hit < 0) return;
+            idx = hit;
+            int ls = LineStart(idx);
+            string line = LineFrom(ls);
+            if (idx - ls != MemoText.Indent(line)) return;              // 줄 맨 앞의 표시만
+            BeginInvoke(new Action(() => ReplaceLine(ls, MemoText.Toggle(LineFrom(ls)))));
+        }
+
+        // ── 글씨 꾸미기: 끝낸 줄 흐리게 · 느낌표 줄 주황 · 체크 표시 청록 ─────
+        public void Restyle()
+        {
+            styling = true;
+            int ss = Box.SelectionStart, sl = Box.SelectionLength;
+            var sp = new Point();
+            bool win = Box.IsHandleCreated && Environment.OSVersion.Platform == PlatformID.Win32NT;
+            if (win) { SendMessage(Box.Handle, 0x04DD, IntPtr.Zero, ref sp); SendMessage(Box.Handle, 0x000B, IntPtr.Zero, IntPtr.Zero); }
+            try
+            {
+                Box.SelectAll(); Box.SelectionColor = Theme.Text; Box.SelectionFont = fText;
+                var text = Box.Text; int ls = 0;
+                foreach (var l in text.Split('\n'))
+                {
+                    int here = ls; ls += l.Length + 1;
+                    if (l.Trim() == "") continue;
+                    int ind = MemoText.Indent(l);
+                    if (MemoText.IsDone(l)) { Box.Select(here + ind, l.Length - ind); Box.SelectionColor = Theme.Dim; Box.SelectionFont = fDone; Box.Select(here + ind, 1); Box.SelectionFont = fMark; Box.SelectionColor = Theme.Cyan; }
+                    else if (MemoText.IsCheck(l)) { Box.Select(here + ind, 1); Box.SelectionColor = Theme.Cyan; Box.SelectionFont = fMark; }
+                    else if (MemoText.IsStrong(l)) { Box.Select(here + ind, l.Length - ind); Box.SelectionColor = Theme.Orange; Box.SelectionFont = fStrong; }
+                    else if (l.TrimStart().StartsWith("──")) { Box.Select(here, l.Length); Box.SelectionColor = Theme.Dim; }
+                }
+            }
+            finally
+            {
+                Box.Select(Math.Min(ss, Box.TextLength), sl);
+                if (win)
+                {
+                    SendMessage(Box.Handle, 0x00CD, IntPtr.Zero, IntPtr.Zero);   // 글 칸 자체의 되돌리기는 비움(직접 다룸)
+                    SendMessage(Box.Handle, 0x04DE, IntPtr.Zero, ref sp);
+                    SendMessage(Box.Handle, 0x000B, (IntPtr)1, IntPtr.Zero); Box.Invalidate();
+                }
+                styling = false;
+            }
+        }
+    }
+}
