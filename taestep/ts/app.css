@@ -781,3 +781,6 @@ body.home .deck-grid .deck { display: flex; flex-direction: column; } body.home 
 .ed-path .dr { stroke-dasharray: none; stroke-width: 3; }
 .ed-path circle { stroke-width: 3; vector-effect: non-scaling-stroke; }
 .ed-path .p0 { fill: #FFFFFF; stroke: #E8590C; } .ed-path .p1 { fill: #E8590C; stroke: #FFFFFF; }
+
+/* 터치할 때 화면 전체가 번쩍이는 것(브라우저의 터치 강조 표시)을 끈다 — 발표 화면은 어디를 눌러도 넘어가므로 화면 전체가 "눌린 곳"으로 칠해졌다 */
+body.play, body.play *, body.presenter, body.presenter * { -webkit-tap-highlight-color: transparent; }
