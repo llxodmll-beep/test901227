@@ -585,6 +585,18 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .ts-live .ts-slide .ts-wg [data-step].on { opacity: 1; transform: none; }
 .ts-live .ts-slide .ts-wg [data-step].quick { transition: none; }
 /* 압력계 */
+.wg-countdown .wcd { position: absolute; inset: 0; container-type: size; }
+.wg-countdown .wcd svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.wg-countdown .wcd-bg { fill: rgba(var(--shade, 6, 16, 30), .62); stroke: color-mix(in srgb, var(--fg) 16%, transparent); stroke-width: 9; }
+.wg-countdown .wcd-ring { fill: none; stroke: var(--accent); stroke-width: 9; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 0; transition: stroke .3s; }
+.wg-countdown .wcd-n { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--title); line-height: 1; }
+.wg-countdown .wcd-n b { font-size: 46cqh; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.wg-countdown .wcd-n span { font-size: 13cqh; font-weight: 700; color: var(--muted); margin-top: 3cqh; }
+.wg-countdown.warn .wcd-ring { stroke: #FF5A4D; }
+.wg-countdown.warn .wcd-n b { color: #FF5A4D; animation: wcd-beat 1s ease-in-out infinite; }
+.wg-countdown.end .wcd-ring { stroke: color-mix(in srgb, var(--fg) 16%, transparent); }
+.wg-countdown.end .wcd-n b { color: var(--muted); }
+@keyframes wcd-beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.12); } }
 .wg-gauge .wg-gsvg { overflow: visible; display: block; }
 .wg-gauge .wg-ndl, .wg-gauge .wg-ndl-q { transform-origin: 200px 200px; transform-box: view-box; }
 .wg-gauge .wg-ndl { transition: transform 2s cubic-bezier(.3, 1.5, .45, 1) .45s; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .55)); }

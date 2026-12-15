@@ -155,6 +155,8 @@ const TSPptx = (() => {
       const fs = Math.round((+o.fs || 32) * .5 * 10) / 10; const c = colorOf(o.color || 'fg', pal) || { c: 'FFFFFF' }; const al = o.align || 'left'; const oneLine = e.h <= (+o.fs || 32) * (+o.lh || 1.4) * 1.6 && al === 'left'; const grow = al === 'left' && !oneLine ? e.w * .06 : 0; // 한 줄짜리는 줄바꿈 없이 그대로
       sl.addText(runs(html, fs, pal), Object.assign({}, box, { w: (e.w + grow) / IN, fontSize: fs, color: c.c, fontFace: o.font === 'mono' ? 'Consolas' : 'Pretendard', bold: (+o.weight || 400) >= 600, align: al === 'justify' ? 'justify' : al, valign: { middle: 'middle', bottom: 'bottom' }[o.valign] || 'top', margin: o.pad ? (+o.pad * .5) : 0, lineSpacingMultiple: Math.round((+o.lh || 1.4) / 1.2 * 100) / 100, fit: 'none', wrap: !oneLine }, o.ls ? { charSpacing: Math.round(o.ls * fs * 10) / 10 } : {}, o.fillc ? { fill: { color: o.fillc.c, transparency: o.fillc.t } } : {}));
     };
+    if (e.type === 'widget' && e.kind === 'countdown') { const ac = colorOf('accent', pal) || { c: 'FF7A29', t: 0 }; sl.addShape(p.ShapeType.ellipse, Object.assign({}, box, { fill: { type: 'none' }, line: { color: ac.c, width: 3 } }));
+      return text(`<b>${Math.max(1, Math.round(+e.sec || 10))}</b> ${TS.E(e.unit || '초')}`, { fs: Math.round(Math.min(e.w, e.h) * .34), color: 'title', align: 'center', valign: 'middle', weight: 800, lh: 1 }); } /* 초시계: 파워포인트에서는 움직이지 않는 숫자 */
     if (e.type === 'text') return text(e.html, Object.assign({}, e, { fillc: colorOf(e.fill, pal) }));
     if (e.type === 'dpv') return addDpv(sl, e, box, i, N);
     if (e.type === 'embed') { const k = TS.embedKind(e.url); const poster = k.kind === 'youtube' ? '' : e.poster || ''; const d = poster ? await rasterImage({ src: poster, w: e.w, h: e.h }, pal) : null;
