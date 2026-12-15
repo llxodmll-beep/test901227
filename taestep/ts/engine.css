@@ -981,3 +981,6 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .ts-slide.T-blue .ts-chart.ca path.cg-s:nth-of-type(4n+2), .ts-slide.T-blue .ts-chart.ca rect:not([class]):nth-of-type(4n+2) { fill: var(--teal); }
 .ts-slide.T-blue .ts-chart.ca path.cg-s:nth-of-type(4n+3), .ts-slide.T-blue .ts-chart.ca rect:not([class]):nth-of-type(4n+3) { fill: var(--deep); }
 .ts-slide.T-blue .ts-chart.ca path.cg-s:nth-of-type(4n), .ts-slide.T-blue .ts-chart.ca rect:not([class]):nth-of-type(4n) { fill: #8DB6F5; }
+
+/* 터치 강조 표시 끄기 — 발표 화면 · 단독 HTML 에서 누를 때 화면이 번쩍이지 않게 */
+.ts-live, .ts-live *, .ts-slide, .ts-slide * { -webkit-tap-highlight-color: transparent; }
