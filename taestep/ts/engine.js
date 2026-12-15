@@ -286,7 +286,7 @@ const TS = (() => {
   }
   const METALS = { gold: '금색 금속', silver: '은색 금속' }; /* 글상자 metal: 금속 질감 글자(발표 화면에서 빛이 천천히 흐름) */
   /* ---------- 살아 있는 장치(widget · 2026-12-14): 발표 중에 바늘이 돌고, 누르면 값이 바뀌고, 시계가 흐른다 ----------
-     kind: gauge(압력계 — 값 value · 답 보이는 클릭 ans) · airtime(공기 사용시간 계산 — 용기 L · bar · 분당 호흡량) · rotation(실습 회전 시계 — 조 · 시작 분 · 회전 길이)
+     kind: countdown(초시계 — sec · unit · at · snd) · gauge(압력계 — 값 value · 답 보이는 클릭 ans) · airtime(공기 사용시간 계산 — 용기 L · bar · 분당 호흡량) · rotation(실습 회전 시계 — 조 · 시작 분 · 회전 길이)
      설정은 data-cfg(JSON). 안의 data-step 은 장의 클릭 단계와 함께 나온다. 편집 화면 · 미리보기 그림에서는 마지막 모습으로 보인다 */
   const WG = {};
   const wgCfg = n => { try { return JSON.parse(n.dataset.cfg || '{}'); } catch (x) { return {}; } };
@@ -306,6 +306,23 @@ const TS = (() => {
         <circle cx="200" cy="200" r="22" fill="url(#${id}c)"/><circle cx="200" cy="200" r="8" fill="#1a2233"/>
         <path d="M58 150 A150 150 0 0 1 342 150 A190 120 0 0 0 58 150Z" fill="#fff" opacity=".07"/></svg>`; },
     sync(n, c, step, on) { const g = n.querySelector('.wg-ndl'); if (!g) return; const shown = on && step >= (+c.step || 0); g.style.transform = `rotate(${shown ? g.dataset.to : g.dataset.from}deg)`; n.classList.toggle('ans', !!(on && c.ans && step >= +c.ans)); n.classList.toggle('lit', shown); }
+  };
+  /* countdown(2026-12-15): 생각할 시간을 재는 초시계 — sec 초(기본 10)부터 0까지, 둘레 띠가 줄어든다. 요소가 나타나는 클릭(step, 또는 at)에 시작하고, 그 앞 클릭으로 돌아가면 처음으로.
+     마지막 3초는 붉게, 0이 되면 「끝」 표시. snd 면 마지막 3초 째깍 + 끝 소리. 편집 화면 · 미리보기 그림에서는 시작 숫자 그대로 */
+  WG.countdown = {
+    html(e) { const s = Math.max(1, Math.min(3600, Math.round(+e.sec || 10)));
+      return `<div class="wcd"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="wcd-bg" cx="100" cy="100" r="90"/><circle class="wcd-ring" cx="100" cy="100" r="90" pathLength="100"/></svg><div class="wcd-n"><b>${s}</b><span>${E(e.unit || '초')}</span></div></div>`; },
+    stop(n) { if (n._cdRaf) cancelAnimationFrame(n._cdRaf); n._cdRaf = 0; },
+    show(n, c, left) { const s = Math.max(1, Math.round(+c.sec || 10)); const b = n.querySelector('.wcd-n b'), r = n.querySelector('.wcd-ring'); const k = Math.ceil(left - 1e-6);
+      if (b && b.textContent !== String(k)) { b.textContent = k; if (n._cdOn && c.snd && k > 0 && k <= 3) sfx('tick', .6); }
+      if (r) r.style.strokeDashoffset = String(100 * (1 - left / s)); n.classList.toggle('warn', left > 0 && left <= 3); },
+    sync(n, c, step) { const at = Math.max(0, Math.round(+(c.at != null ? c.at : c.step) || 0)); const s = Math.max(1, Math.round(+c.sec || 10)); const W = WG.countdown;
+      if (!n.closest || !n.closest('.ts-live')) return;
+      if (step < at) { W.stop(n); n._cdOn = false; n.classList.remove('warn', 'end', 'run'); W.show(n, c, s); return; }
+      if (n._cdOn) return; n._cdOn = true; n.classList.remove('end'); n.classList.add('run'); const wait = ((+c.delay || 0) + .35) * 1000; let t0 = 0;
+      const tick = now => { if (!n.isConnected || !n._cdOn) { W.stop(n); return; } if (!t0) t0 = now + wait; const left = Math.max(0, s - Math.max(0, now - t0) / 1000); W.show(n, c, left);
+        if (left <= 0) { n._cdRaf = 0; n.classList.remove('warn', 'run'); n.classList.add('end'); if (c.snd) sfx('buzz', .5); return; } n._cdRaf = requestAnimationFrame(tick); };
+      W.stop(n); W.show(n, c, s); n._cdRaf = requestAnimationFrame(tick); }
   };
   WG.airtime = {
     rates: (c) => Array.isArray(c.rates) ? c.rates : [[40, '가만히 앉아 숨 쉴 때', 3], [80, '긴장하고 계단을 오를 때', 4]],
@@ -832,6 +849,7 @@ const TS = (() => {
       table: { w: 1000, h: 300, rows: [['구분', '내용', '비고'], ['', '', ''], ['', '', '']], head: true, fs: 28 },
       chart: { w: 860, h: 460, kind: 'bar', data: [['가', 12], ['나', 19], ['다', 27]], fs: 24, color: 'accent' },
       embed: { w: 960, h: 540, url: '', radius: 16 },
+      widget: { w: 230, h: 230, kind: 'countdown', sec: 10, unit: '초' },
     }[type] || {};
     const e = Object.assign({ id: uid(), type }, D, more || {}); if (w > 12 || h > 12) { e.w = Math.round(w); e.h = Math.round(h); }
     e.x = Math.round(x); e.y = Math.round(y); return e;
