@@ -37,6 +37,22 @@
    "name": "공기호흡기 · 보조마스크(1급 소방안전관리자 교재 그림에서 오려 냄)"
   },
   {
+   "src": "media/scba-parts-kit-b.png",
+   "name": "공기호흡기 · 장비 사진(1급 소방안전관리자 교재 제2권 138쪽 그림, 번호 지우고 오려 냄)"
+  },
+  {
+   "src": "media/scba-parts-aux-b.png",
+   "name": "공기호흡기 · 보조마스크(교재 138쪽 그림에서 오려 냄, 투명 배경)"
+  },
+  {
+   "src": "media/scba-parts-standby-b.jpg",
+   "name": "공기호흡기 · 대기호흡장치 사진(교재 138쪽 그림)"
+  },
+  {
+   "src": "media/scba-parts-bg-b.jpg",
+   "name": "공기호흡기 · 부품 지도 배경(남색 조명, 2026-12-15)"
+  },
+  {
    "src": "media/scba-bg-cover.jpg",
    "name": "공기호흡기 배경 · 표지 — 호텔 복도 보관함 (ChatGPT 생성 그림, 2026-12-10)"
   },
