@@ -47,10 +47,21 @@ namespace TaePlan
     class MemoBox : RichTextBox
     {
         public Func<Keys, bool> Cmd;
+        [DllImport("user32.dll")] static extern IntPtr SendMessage(IntPtr h, int m, IntPtr w, IntPtr l);
         protected override void OnHandleCreated(EventArgs e)
         {
             base.OnHandleCreated(e);
-            try { if (Environment.OSVersion.Platform == PlatformID.Win32NT) Theme.SetWindowTheme(Handle, "DarkMode_Explorer", null); } catch { }   // 어두운 스크롤 막대
+            if (Environment.OSVersion.Platform != PlatformID.Win32NT) return;
+            try { Theme.SetWindowTheme(Handle, "DarkMode_Explorer", null); } catch { }   // 어두운 스크롤 막대
+            // 한글 입력: 글 칸이 키보드(한/영) · 글꼴을 멋대로 바꾸지 않게 하고, 조합이 끊겨도 쓰던 글자는 버리지 않고 확정한다
+            try
+            {
+                int o = (int)SendMessage(Handle, 0x0479, IntPtr.Zero, IntPtr.Zero);              // EM_GETLANGOPTIONS
+                o &= ~(0x0001 | 0x0002 | 0x0080);                                                 // IMF_AUTOKEYBOARD · IMF_AUTOFONT · IMF_DUALFONT 끔
+                o |= 0x0004;                                                                      // IMF_IMECANCELCOMPLETE
+                SendMessage(Handle, 0x0478, IntPtr.Zero, (IntPtr)o);                              // EM_SETLANGOPTIONS
+            }
+            catch { }
         }
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
@@ -65,7 +76,9 @@ namespace TaePlan
         readonly MemoStore memo;
         public readonly MemoBox Box = new MemoBox();
         readonly Font fHead, fSmall, fText, fStrong, fDone, fMark;
-        readonly Timer styleT = new Timer { Interval = 160 }, pushT = new Timer { Interval = 4000 };
+        readonly Timer styleT = new Timer { Interval = 700 }, pushT = new Timer { Interval = 4000 }, saveT = new Timer { Interval = 400 };
+        DateTime lastKey = DateTime.MinValue;
+        string pendingRemote, flushed;
         bool styling;
         readonly List<KeyValuePair<string, int>> undo = new List<KeyValuePair<string, int>>(), redo = new List<KeyValuePair<string, int>>();
         string lastText; DateTime lastSnap;
@@ -79,6 +92,27 @@ namespace TaePlan
         const int HEAD = 44;
 
         [DllImport("user32.dll")] static extern IntPtr SendMessage(IntPtr h, int m, IntPtr w, IntPtr l);
+        [DllImport("imm32.dll")] static extern IntPtr ImmGetContext(IntPtr h);
+        [DllImport("imm32.dll")] static extern bool ImmReleaseContext(IntPtr h, IntPtr c);
+        [DllImport("imm32.dll", CharSet = CharSet.Unicode)] static extern int ImmGetCompositionStringW(IntPtr c, int i, IntPtr buf, int len);
+        [DllImport("imm32.dll")] static extern bool ImmNotifyIME(IntPtr c, int act, int idx, int val);
+        static readonly bool Win = Environment.OSVersion.Platform == PlatformID.Win32NT;
+
+        /// <summary>한글 등을 조합하는 중인가(조합 중에 글 칸을 건드리면 글자가 깨진다)</summary>
+        bool Composing()
+        {
+            if (!Win || !Box.IsHandleCreated) return false;
+            try { var c = ImmGetContext(Box.Handle); if (c == IntPtr.Zero) return false; try { return ImmGetCompositionStringW(c, 0x0008, IntPtr.Zero, 0) > 0; } finally { ImmReleaseContext(Box.Handle, c); } }
+            catch { return false; }
+        }
+        /// <summary>조합 중인 글자를 먼저 확정한다(체크 바꾸기 · 달력에 넣기 전에)</summary>
+        void CommitIme()
+        {
+            if (!Win || !Box.IsHandleCreated) return;
+            try { var c = ImmGetContext(Box.Handle); if (c == IntPtr.Zero) return; try { ImmNotifyIME(c, 0x0015, 0x0001, 0); } finally { ImmReleaseContext(Box.Handle, c); } } catch { }
+        }
+        /// <summary>지금 글을 치는 중인가(조합 중이거나 방금 키를 눌렀음)</summary>
+        bool Typing(double sec) { return Composing() || (Box.Focused && (DateTime.Now - lastKey).TotalSeconds < sec); }
         [DllImport("user32.dll")] static extern IntPtr SendMessage(IntPtr h, int m, IntPtr w, ref Point l);
 
         public MemoPanel(MemoStore memo, float k)
@@ -96,13 +130,15 @@ namespace TaePlan
             Box.DetectUrls = false; Box.ScrollBars = RichTextBoxScrollBars.Vertical; Box.AcceptsTab = true; Box.Multiline = true;
             Box.WordWrap = true; Box.HideSelection = false;
             Controls.Add(Box);
-            styling = true; Box.Text = memo.Text; styling = false; lastText = Box.Text;
+            styling = true; Box.Text = memo.Text; styling = false; lastText = Box.Text; flushed = MemoStore.Norm(Box.Text);
             Restyle();
 
             Box.TextChanged += (s, e) => OnEdit();
-            Box.KeyDown += OnKey;
+            Box.KeyDown += (s, e) => { lastKey = DateTime.Now; OnKey(s, e); };
+            Box.KeyPress += (s, e) => lastKey = DateTime.Now;
+            Box.KeyUp += (s, e) => lastKey = DateTime.Now;
             Box.MouseDown += OnBoxMouse;
-            Box.LostFocus += (s, e) => { if (memo.Pending) memo.Sync(); Invalidate(); };
+            Box.LostFocus += (s, e) => { Flush(); if (memo.Pending) memo.Sync(); Invalidate(); };
             Box.GotFocus += (s, e) => Invalidate();
             Box.Cmd = keys =>
             {
@@ -110,10 +146,13 @@ namespace TaePlan
                 if (keys == (Keys.Control | Keys.Y) || keys == (Keys.Control | Keys.Shift | Keys.Z)) { Redo(); return true; }
                 return false;
             };
-            styleT.Tick += (s, e) => { styleT.Stop(); Restyle(); };
-            pushT.Tick += (s, e) => { pushT.Stop(); memo.Sync(); };
+            // 글씨 꾸미기 · 저장 · 올리기는 모두 「치는 중이 아닐 때」만 한다(한글 조합을 깨뜨리지 않게)
+            styleT.Tick += (s, e) => { if (Typing(1.2)) return; styleT.Stop(); Restyle(); TryApplyRemote(); };
+            saveT.Tick += (s, e) => { if (Composing()) return; saveT.Stop(); Flush(); };
+            pushT.Tick += (s, e) => { if (Typing(2)) return; pushT.Stop(); Flush(); memo.Sync(); };
+            memo.Live = () => { if (Composing()) return memo.Text; Flush(); return Box.Text; };
             memo.StatusChanged += () => Invalidate(headR);
-            memo.RemoteText += t => { SetTextKeepCaret(t); };
+            memo.RemoteText += t => { pendingRemote = t; TryApplyRemote(); };
             MouseUp += (s, e) => { if (foldR.Contains(e.Location) || (e.Y < S(HEAD) && e.X < S(120))) SetFold(!Folded); };
             MouseMove += (s, e) => Cursor = foldR.Contains(e.Location) || (e.Y < S(HEAD) && e.X < S(120)) ? Cursors.Hand : Cursors.Default;
         }
@@ -172,7 +211,9 @@ namespace TaePlan
         void OnEdit()
         {
             if (styling) return;
-            // "- " 를 줄 앞에 쓰면 체크 줄로
+            lastKey = DateTime.Now;
+            if (Composing()) { saveT.Stop(); saveT.Start(); styleT.Stop(); styleT.Start(); pushT.Stop(); pushT.Start(); return; }
+            // "- " 를 줄 앞에 쓰면 체크 줄로(띄어쓰기를 친 순간 · 조합 중 아님)
             int caret = Box.SelectionStart;
             int ls = LineStart(caret);
             if (caret >= ls && caret - ls <= 6)
@@ -186,11 +227,34 @@ namespace TaePlan
                     Box.SelectionStart = ls + ind + 2;
                 }
             }
-            Snapshot();
-            memo.SetText(Box.Text);
+            // 저장 · 꾸미기 · 올리기는 잠시 뒤에(치는 동안에는 글 칸을 읽지도 고치지도 않는다)
+            saveT.Stop(); saveT.Start();
             styleT.Stop(); styleT.Start();
             pushT.Stop(); pushT.Start();
+        }
+
+        /// <summary>글 칸의 글을 메모에 넣고 이 PC 에 저장(되돌리기 기록도 이때)</summary>
+        public void Flush()
+        {
+            if (styling) return;
+            saveT.Stop();
+            Snapshot();
+            memo.SetText(Box.Text);
+            flushed = MemoStore.Norm(Box.Text);
             Invalidate();
+            TryApplyRemote();
+        }
+
+        /// <summary>다른 PC 에서 받은 글: 치는 중이 아닐 때 넣는다. 그 사이 이 PC 에서 더 쓴 줄은 살린다.</summary>
+        void TryApplyRemote()
+        {
+            if (pendingRemote == null) return;
+            if (Typing(2)) { styleT.Stop(); styleT.Start(); return; }
+            string t = pendingRemote; pendingRemote = null;
+            string cur = MemoStore.Norm(Box.Text);
+            if (cur != flushed) t = MemoStore.MergeText(cur, t);      // 받는 사이 이 PC 에서 더 쓴 글이 있으면 살린다
+            SetTextKeepCaret(t);
+            memo.SetText(t);
         }
 
         void Snapshot()
@@ -200,13 +264,13 @@ namespace TaePlan
             if (undo.Count == 0 || (DateTime.Now - lastSnap).TotalSeconds > 1) { undo.Add(new KeyValuePair<string, int>(lastText, Math.Min(Box.SelectionStart, lastText.Length))); if (undo.Count > 200) undo.RemoveAt(0); }
             redo.Clear(); lastText = Box.Text; lastSnap = DateTime.Now;
         }
-        void Undo() { if (undo.Count == 0) return; var u = undo[undo.Count - 1]; undo.RemoveAt(undo.Count - 1); redo.Add(new KeyValuePair<string, int>(Box.Text, Box.SelectionStart)); Apply(u); }
-        void Redo() { if (redo.Count == 0) return; var u = redo[redo.Count - 1]; redo.RemoveAt(redo.Count - 1); undo.Add(new KeyValuePair<string, int>(Box.Text, Box.SelectionStart)); Apply(u); }
+        void Undo() { CommitIme(); Flush(); if (undo.Count == 0) return; var u = undo[undo.Count - 1]; undo.RemoveAt(undo.Count - 1); redo.Add(new KeyValuePair<string, int>(Box.Text, Box.SelectionStart)); Apply(u); }
+        void Redo() { CommitIme(); Flush(); if (redo.Count == 0) return; var u = redo[redo.Count - 1]; redo.RemoveAt(redo.Count - 1); undo.Add(new KeyValuePair<string, int>(Box.Text, Box.SelectionStart)); Apply(u); }
         void Apply(KeyValuePair<string, int> u)
         {
             styling = true; Box.Text = u.Key; styling = false; lastText = u.Key; lastSnap = DateTime.MinValue;
             Box.SelectionStart = Math.Min(u.Value, Box.TextLength);
-            memo.SetText(Box.Text); Restyle(); pushT.Stop(); pushT.Start();
+            memo.SetText(Box.Text); flushed = MemoStore.Norm(Box.Text); Restyle(); pushT.Stop(); pushT.Start();
         }
 
         /// <summary>다른 PC 에서 고친 메모를 받았을 때: 글을 바꾸되 커서 자리는 되도록 그대로</summary>
@@ -214,7 +278,7 @@ namespace TaePlan
         {
             if (Box.Text == t) return;
             int sel = Box.SelectionStart;
-            styling = true; Box.Text = t; styling = false; lastText = t;
+            styling = true; Box.Text = t; styling = false; lastText = t; flushed = MemoStore.Norm(t);
             Box.SelectionStart = Math.Min(sel, Box.TextLength);
             Restyle(); Invalidate();
         }
@@ -235,8 +299,14 @@ namespace TaePlan
 
         void OnKey(object sender, KeyEventArgs e)
         {
+            // 보통 글자 · 조합 중인 키는 손대지 않는다(글 칸을 읽지도 않음)
+            bool ctrlEnter = e.Control && e.KeyCode == Keys.Return, ctrlD = e.Control && e.KeyCode == Keys.D;
+            bool enter = e.KeyCode == Keys.Return && !e.Control && !e.Shift && !e.Alt;
+            if (!ctrlEnter && !ctrlD && !enter) return;
+            if (Composing()) CommitIme();                               // 조합 중이던 글자를 먼저 확정
+            if (ctrlEnter || ctrlD) Flush();
             int li = LineStart(Box.SelectionStart);
-            if (e.Control && e.KeyCode == Keys.Return)
+            if (ctrlEnter)
             {
                 e.SuppressKeyPress = true; e.Handled = true;
                 string t = MemoText.ForCalendar(LineFrom(li));
@@ -244,7 +314,7 @@ namespace TaePlan
                 return;
             }
             if (e.Control && e.KeyCode == Keys.D) { e.SuppressKeyPress = true; ReplaceLine(li, MemoText.Toggle(LineFrom(li))); return; }
-            if (e.KeyCode == Keys.Return && !e.Control && !e.Shift && !e.Alt && Box.SelectionLength == 0)
+            if (enter && Box.SelectionLength == 0)
             {
                 // 체크 줄에서 Enter: 다음 줄도 체크 줄 · 빈 체크 줄에서 Enter 는 표시를 지움
                 string line = LineFrom(li);

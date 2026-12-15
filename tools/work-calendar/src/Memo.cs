@@ -48,6 +48,8 @@ namespace TaePlan
         public event Action<string> RemoteText;
         /// <summary>저장 · 맞춤 상태가 바뀜</summary>
         public event Action StatusChanged;
+        /// <summary>화면의 지금 글(아직 저장 안 한 글 포함) — 맞추는 사이에 쓴 글을 덮어쓰지 않으려고</summary>
+        public Func<string> Live;
 
         public MemoStore(string file, Func<IMemoRemote> remote, Action<Action> post)
         {
@@ -129,6 +131,7 @@ namespace TaePlan
                     else
                     {
                         Error = null; SyncedAt = DateTime.Now;
+                        if (Live != null) { try { var cur = Norm(Live()); if (cur != Text) Text = cur; } catch { } }
                         if (adopt != null)
                         {
                             // 받는 사이에 이 PC 에서 또 고쳤으면 화면은 건드리지 않고 다음 번에 다시 맞춘다
