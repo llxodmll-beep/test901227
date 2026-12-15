@@ -47,6 +47,11 @@ namespace TaePlan
     class MemoBox : RichTextBox
     {
         public Func<Keys, bool> Cmd;
+        protected override void OnHandleCreated(EventArgs e)
+        {
+            base.OnHandleCreated(e);
+            try { if (Environment.OSVersion.Platform == PlatformID.Win32NT) Theme.SetWindowTheme(Handle, "DarkMode_Explorer", null); } catch { }   // 어두운 스크롤 막대
+        }
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
             if (Cmd != null && Cmd(keyData)) return true;

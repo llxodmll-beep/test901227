@@ -97,7 +97,7 @@ namespace TaePlan
             // 오른쪽 칸: 위 = 메모(높이 조절 · 접기), 아래 = 고른 날 일정 · 다가오는 마감
             rightCol.Dock = DockStyle.Right; rightCol.Width = S(300); rightCol.BackColor = Theme.Bg2;
             memoPanel = new MemoPanel(app.Memo, k) { Dock = DockStyle.Top };
-            memoPanel.OpenHeight = S(Math.Max(120, Math.Min(600, app.Cfg.GetInt("memoH", 230))));
+            memoPanel.OpenHeight = S(Math.Max(120, Math.Min(600, app.Cfg.GetInt("memoH", 250))));
             memoPanel.Height = memoPanel.OpenHeight;
             memoSplit.Dock = DockStyle.Top; memoSplit.Height = S(6); memoSplit.BackColor = Theme.Bg2; memoSplit.MinSize = S(110); memoSplit.MinExtra = S(160);
             memoSplit.SplitterMoved += (s, e) => { if (!memoPanel.Folded) { memoPanel.OpenHeight = memoPanel.Height; app.Cfg.Set("memoH", (int)Math.Round(memoPanel.Height / k)); } };

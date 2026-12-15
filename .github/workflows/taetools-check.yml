@@ -169,7 +169,7 @@ jobs:
           $exe = (Resolve-Path install\TaeTools.exe).Path
           Start-Process $exe -ArgumentList @('--demo', '--cal')
           Start-Sleep 10
-          $h = [W]::FindWindow($null, 'TAE PLAN · 업무 달력')
+          $h = [W]::FindWindow([NullString]::Value, 'TAE PLAN · 업무 달력')
           Check ($h -ne [IntPtr]::Zero) 'calendar window found'
           [W]::SetForegroundWindow($h) | Out-Null; Start-Sleep 1
           Shot '3d-memo'
