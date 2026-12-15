@@ -227,7 +227,7 @@ jobs:
           if (-not (Test-Path old\TaeTools.exe)) { try { Invoke-WebRequest 'https://llxodmll-beep.github.io/test901227/install/TaeTools.zip' -OutFile old\old.zip; Expand-Archive old\old.zip -DestinationPath old -Force } catch { "old download: $_" } }
           if (Test-Path old\TaeTools.exe) { ./tools/tae-tools/imetest.ps1 -Exe (Resolve-Path old\TaeTools.exe).Path -Rounds 2 -Tag old }
           "=== OLD ABOVE / NEW BELOW ==="
-          . ./tools/tae-tools/imetest.ps1 -Exe (Resolve-Path install\TaeTools.exe).Path -Rounds 6 -Tag new
+          . ./tools/tae-tools/imetest.ps1 -Exe (Resolve-Path install\TaeTools.exe).Path -Rounds 10 -Tag new
           "--- error.log ---"
           Get-Content "$env:LOCALAPPDATA\TaeTools\error.log" -ErrorAction SilentlyContinue
           if ($fails -gt 0) { exit 1 }

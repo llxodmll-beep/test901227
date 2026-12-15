@@ -1,4 +1,4 @@
-# 업무 달력 메모에 「진짜 한글 입력기(Microsoft IME)」로 글을 쳐 보고, 저장된 글이 친 글과 똑같은지 본다.
+﻿# 업무 달력 메모에 「진짜 한글 입력기(Microsoft IME)」로 글을 쳐 보고, 저장된 글이 친 글과 똑같은지 본다.
 # 키는 물리 키(두벌식)로 누른다: dkssud → 안녕. 빠르게 · 느리게 · 조합 중에 멈추기 · 줄 바꾸기 · "- " · "!" 를 섞는다.
 param([string]$Exe, [int]$Rounds = 3, [string]$Tag = 'new', [string]$ShotDir = 'shots')
 $ErrorActionPreference = 'Continue'
@@ -80,7 +80,7 @@ for ($round = 1; $round -le $Rounds; $round++) {
   $hkl = [K]::LoadKeyboardLayout('00000412', 1)
   [K]::PostMessage([K]::GetForegroundWindow(), 0x0050, [IntPtr]::Zero, $hkl) | Out-Null; Start-Sleep -Milliseconds 700
   [K]::Key(0x11, $false); Tap 0x23 30; [K]::Key(0x11, $true)      # Ctrl+End
-  Tap 0x0D 200
+  Tap 0x0D 200; Start-Sleep -Milliseconds 1500   # 줄바꿈이 파일에 저장될 때까지 기다림
   $base = MemoText
   # 한글 모드인지 보기: 'dk' + 띄어쓰기 → '아 ' 가 아니면 한/영 키
   TypeKeys 'dk_' 60 60; Start-Sleep 1
