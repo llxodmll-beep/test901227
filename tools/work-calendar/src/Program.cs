@@ -189,6 +189,70 @@ namespace TaePlan
         }
 
         // ── 시험(화면 없음) ──────────────────────────────
+        /// <summary>메모 시험용 가짜 구글(두 PC 가 같은 곳을 본다)</summary>
+        class FakeMemoRemote : IMemoRemote
+        {
+            public readonly List<Ev> Evs = new List<Ev>(); public bool Fail; int n;
+            public List<Ev> ListAll(DateTime from, DateTime to) { if (Fail) throw new Exception("오프라인"); lock (Evs) return Evs.Where(e => e.Start >= from && e.Start < to).Select(e => e.Clone()).ToList(); }
+            public Ev Save(Ev e)
+            {
+                if (Fail) throw new Exception("오프라인");
+                lock (Evs)
+                {
+                    var c = e.Clone();
+                    if (!string.IsNullOrEmpty(c.Id)) { int i = Evs.FindIndex(x => x.Id == c.Id); if (i < 0) throw new Exception("일정을 찾지 못했습니다(다른 곳에서 지웠을 수 있음)"); Evs[i] = c; }
+                    else { c.Id = "m" + (++n); c.Cal = "me"; c.Orig = 946652400000L; Evs.Add(c); }
+                    return c.Clone();
+                }
+            }
+        }
+
+        static void MemoTests(Action<bool, string> check)
+        {
+            // 글 다루기
+            check(MemoText.CheckPrefix("- ") == 2 && MemoText.CheckPrefix("  [ ] ") == 4 && MemoText.CheckPrefix("[] ") == 3 && MemoText.CheckPrefix("-a") == 0 && MemoText.CheckPrefix("- a") == 0, "메모: 줄 앞 \"- \" · \"[ ] \" → 체크 줄");
+            check(MemoText.Toggle("☐ 공문 회신") == "☑ 공문 회신" && MemoText.Toggle("  ☑ 공문") == "  ☐ 공문" && MemoText.Toggle("공문") == "☐ 공문", "메모: 체크 바꾸기 ☐ ↔ ☑");
+            check(MemoText.ForCalendar("☐ ! 12/20 외부강의 신고") == "12/20 외부강의 신고" && MemoText.ForCalendar("- 내일 14시 TF 회의") == "내일 14시 TF 회의", "메모: Ctrl+Enter 로 넣을 글에서 표시를 뺌");
+            check(MemoText.IsStrong("! 중요") && MemoText.IsDone("  ☑ 끝") && MemoText.IsCheck("☐ a") && !MemoText.IsCheck("a ☐"), "메모: 강조 · 끝낸 줄 알아보기");
+            var m = MemoStore.MergeText("a\n☑ b\nc", "a\n☐ b\nd");
+            check(m.StartsWith("a\n☑ b\nc") && m.EndsWith("\nd") && m.Split('\n').Count(l => l.Contains("b")) == 1, "메모: 두 PC 에서 함께 고친 글은 없는 줄만 이어 붙임 (체크만 다른 줄은 같은 줄)");
+            check(MemoStore.MergeText("a\nb", "a") == "a\nb" && MemoStore.MergeText("", "x") == "x", "메모: 이어 붙일 것이 없으면 그대로");
+            var q = Quick.Parse(MemoText.ForCalendar("☐ 12/20 외부강의 신고"), new DateTime(2026, 12, 15), new DateTime(2026, 12, 15));
+            check(q.Error == null && q.Ev.Start == new DateTime(2026, 12, 20) && q.Ev.Title.Contains("외부강의"), "메모: 줄을 일정으로 → 12/20 외부강의 신고");
+
+            // 두 PC 맞추기(가짜 구글)
+            var dir = Path.Combine(Path.GetTempPath(), "taeplan-memotest-" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(dir);
+            var R = new FakeMemoRemote();
+            Action<Action> now = a => a();
+            Func<MemoStore, bool> wait = st => { for (int i = 0; i < 200 && st.Busy; i++) Thread.Sleep(25); Thread.Sleep(30); return !st.Busy; };
+            var A = new MemoStore(Path.Combine(dir, "a.json"), () => R, now);
+            var B = new MemoStore(Path.Combine(dir, "b.json"), () => R, now);
+            string gotB = null; B.RemoteText += t => gotB = t;
+            A.SetText("! 12/20 외부강의 신고\r\n☐ 공문 회신"); A.Sync(); wait(A);
+            check(R.Evs.Count == 1 && R.Evs[0].Title == MemoStore.Title && R.Evs[0].AllDay && R.Evs[0].Start == MemoStore.Day && R.Evs[0].Desc == "! 12/20 외부강의 신고\n☐ 공문 회신" && !A.Pending, "메모: 노트북 메모가 구글의 메모 일정(2000-01-01 종일) 설명 칸에 올라감");
+            B.Sync(); wait(B);
+            check(B.Text == A.Text && gotB == A.Text && !B.Pending, "메모: 업무 PC 가 받아 같은 메모가 됨");
+            B.SetText(B.Text + "\n☐ 업무 PC 에서 더함"); B.Sync(); wait(B); A.Sync(); wait(A);
+            check(A.Text.EndsWith("업무 PC 에서 더함") && R.Evs.Count == 1, "메모: 업무 PC 에서 고친 것이 노트북에 반영(메모 일정은 하나)");
+            A.SetText(A.Text + "\n노트북 줄"); B.SetText(B.Text + "\n업무 PC 줄");
+            A.Sync(); wait(A); B.Sync(); wait(B);
+            check(B.Text.Contains("노트북 줄") && B.Text.Contains("업무 PC 줄") && R.Evs[0].Desc == B.Text, "메모: 두 PC 에서 함께 고쳐도 덮어쓰지 않고 둘 다 남음");
+            A.Sync(); wait(A);
+            check(A.Text == B.Text, "메모: 합친 글이 다른 PC 에도 들어감");
+            R.Fail = true; A.SetText(A.Text + "\n끊긴 동안 쓴 줄"); A.Sync(); wait(A);
+            check(A.Error != null && A.Pending && A.Text.EndsWith("끊긴 동안 쓴 줄"), "메모: 인터넷이 끊겨도 이 PC 에는 저장되고 「못 올림」 표시");
+            R.Fail = false; A.Sync(); wait(A);
+            check(A.Error == null && !A.Pending && R.Evs[0].Desc.EndsWith("끊긴 동안 쓴 줄"), "메모: 다시 이어지면 올라감");
+            R.Evs.Clear(); A.SetText(A.Text + "\n지워진 뒤"); A.Sync(); wait(A);
+            check(R.Evs.Count == 1 && R.Evs[0].Desc.EndsWith("지워진 뒤") && A.Error == null, "메모: 구글에서 메모 일정이 지워졌으면 새로 만듦");
+            var A2 = new MemoStore(Path.Combine(dir, "a.json"), () => R, now);
+            check(A2.Text == A.Text && !A2.Pending, "메모: 껐다 켜도 이 PC 메모가 그대로");
+            var L = new MemoStore(Path.Combine(dir, "l.json"), () => null, now); L.SetText("연결 전 메모"); L.Sync();
+            check(new MemoStore(Path.Combine(dir, "l.json"), () => null, now).Text == "연결 전 메모" && L.StatusText == "이 PC 에만 저장", "메모: 구글 연결 전에는 이 PC 에만 저장");
+            check(MemoStore.IsMemo(new Ev { Title = MemoStore.Title }) && !MemoStore.IsMemo(new Ev { Title = "회의" }), "메모 일정은 달력 목록에서 뺌");
+            try { Directory.Delete(dir, true); } catch { }
+        }
+
         internal static int SelfTest(string outFile)
         {
             var sb = new StringBuilder();
@@ -308,6 +372,8 @@ namespace TaePlan
                 using (var bmp = FloatButton.Draw(140, false, false, new DateTime(2026, 12, 12), 3, true)) bmp.Save(Path.ChangeExtension(outFile, ".button.png"));
                 using (var bmp = FloatButton.Draw(140, true, false, new DateTime(2026, 12, 25), 12, true)) bmp.Save(Path.ChangeExtension(outFile, ".button2.png"));
                 check(true, "단추 그림");
+
+                MemoTests(check);
             }
             catch (Exception ex) { sb.AppendLine("ERROR " + ex); fails++; }
             sb.AppendLine(fails == 0 ? "ALL PASS" : "FAILS " + fails);

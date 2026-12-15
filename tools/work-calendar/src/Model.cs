@@ -188,7 +188,10 @@ namespace TaePlan
             return data;
         }
 
-        public List<Ev> List(DateTime from, DateTime to)
+        /// <summary>달력에 보일 일정(메모 일정은 뺀다)</summary>
+        public List<Ev> List(DateTime from, DateTime to) { return ListAll(from, to).Where(e => !MemoStore.IsMemo(e)).ToList(); }
+
+        public List<Ev> ListAll(DateTime from, DateTime to)
         {
             var d = Call("list", new Dictionary<string, string> { { "from", from.ToString("yyyy-MM-dd") }, { "to", to.ToString("yyyy-MM-dd") } });
             var res = new List<Ev>();
