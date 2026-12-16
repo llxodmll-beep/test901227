@@ -6,6 +6,7 @@
   const cur = (document.currentScript && document.currentScript.dataset.cur) || '';
   const css = `.tsm{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(150,190,255,.08);border:1px solid rgba(150,190,255,.16);flex:none;white-space:nowrap}
 .tsm a{display:inline-flex;align-items:center;min-height:28px;padding:0 11px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:0;color:#B4C3E2;text-decoration:none}
+@media (pointer:coarse){.tsm a{min-height:38px;padding:0 13px}}
 .tsm a:hover{color:#fff;background:rgba(150,190,255,.14)}.tsm a.on{color:#010427;background:#EAF1FF}
 .tsm a[data-adm]{display:none}html.is-admin .tsm a[data-adm]{display:inline-flex}
 .hm-top .tsm{display:none}html.is-admin .hm-top .tsm{display:inline-flex}
