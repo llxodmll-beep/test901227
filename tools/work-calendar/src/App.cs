@@ -257,8 +257,12 @@ namespace TaePlan
             }
         }
 
+        /// <summary>메모 칸에 치던 글을 바로 저장(새 판으로 바꾸기 · 끝내기 전에)</summary>
+        public void FlushAll() { try { if (main != null && !main.IsDisposed) main.FlushMemo(); } catch { } }
+
         public void Quit()
         {
+            FlushAll();
             syncTimer.Stop(); alarmTimer.Stop();
             try { if (main != null && !main.IsDisposed) main.ReallyClose(); } catch { }
             try { if (Button != null) Button.Close(); } catch { }

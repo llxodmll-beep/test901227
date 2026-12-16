@@ -12,3 +12,8 @@ mcs -nologo -target:winexe -platform:anycpu -optimize+ -sdk:4.5 -main:TaeTools.P
   -nowarn:108,1690,169,414,649 \
   -out:"$OUT" src/*.cs ../file-finder/src/*.cs ../work-calendar/src/*.cs
 ls -l "$OUT"
+# 새 판 저절로 받기용: 판 번호 + exe 확인값(SHA-256) — exe 와 함께 커밋한다
+V=$(grep -o 'Version = "[0-9.]*"' src/Host.cs | grep -o '[0-9][0-9.]*')
+SHA=$(sha256sum "$OUT" | cut -d' ' -f1)
+printf '%s\n%s\n' "$V" "$SHA" > ../../install/version.txt
+cat ../../install/version.txt

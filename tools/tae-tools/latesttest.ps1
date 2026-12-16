@@ -1,0 +1,127 @@
+﻿# 「껐다 켜도 늘 최신 판」 시험 — 실제 설치(체험판 아님)로, 사용자가 겪은 상황을 그대로 만들어 본다.
+#  예전 판(3.7)이 예전 자리에 깔려 있고, 자동 실행 · 시작 프로그램 바로가기가 받아 둔 예전 파일을 가리키는 상태에서
+#  새 판을 열면 → 모두 새 판을 가리키는지, 켜면(재부팅 흉내) 새 판이 뜨는지, 예전 파일을 다시 열어도 새 판이 남는지,
+#  예전 판이 먼저 켜져 있어도 새 판이 이어 받는지, 새 판 저절로 받기(확인값 맞음 · 틀림)가 되는지.
+param([string]$New, [string]$Old)
+$ErrorActionPreference = 'Continue'
+$fails = 0
+function Check($ok, $what) { if ($ok) { "PASS $what" } else { "FAIL $what"; $script:fails++ } }
+$data = Join-Path $env:LOCALAPPDATA 'TaeTools'
+$app = Join-Path $data 'app\TaeTools.exe'
+$legacy = Join-Path $data 'TaeTools.exe'
+$runKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+$startup = [Environment]::GetFolderPath('Startup')
+$desk = [Environment]::GetFolderPath('DesktopDirectory')
+$sh = New-Object -ComObject WScript.Shell
+function Lnk($path, $target) { $s = $sh.CreateShortcut($path); $s.TargetPath = $target; $s.Save() }
+function LnkTarget($path) { $sh.CreateShortcut($path).TargetPath }
+function KillAll { Get-Process | Where-Object { $_.ProcessName -like 'TaeTools*' } | Stop-Process -Force -ErrorAction SilentlyContinue; Start-Sleep 2 }
+function Running { @(Get-Process | Where-Object { $_.ProcessName -like 'TaeTools*' } | ForEach-Object { [pscustomobject]@{ Path = $_.Path; Ver = $_.MainModule.FileVersionInfo.FileVersion; Id = $_.Id } }) }
+function Hash($p) { if (Test-Path $p) { (Get-FileHash $p -Algorithm SHA256).Hash } else { '' } }
+function Show($tag) { "  [$tag] running: " + ((Running | ForEach-Object { "$($_.Ver) @ $($_.Path)" }) -join ' | ') }
+# 설치 창 · 「새 판으로 바꿨습니다」 창을 띄운 채 남은 설치 프로세스(설치 자리 밖에서 도는 것)를 끈다
+function KillInstallers { Get-Process | Where-Object { $_.ProcessName -like 'TaeTools*' -and $_.Path -ne $app } | Stop-Process -Force -ErrorAction SilentlyContinue; Start-Sleep 1 }
+$newHash = Hash $New
+
+KillAll
+Remove-Item -Recurse -Force (Join-Path $data 'app'), $legacy, (Join-Path $data 'update'), (Join-Path $data 'update.log') -ErrorAction SilentlyContinue
+New-Item -ItemType Directory -Force $data, 'C:\oldcopy', 'C:\dl' | Out-Null
+
+# ── 1. 사용자의 지금 상태 만들기: 예전 판이 예전 자리에, 자동 실행은 받아 둔 예전 파일 ──
+Copy-Item $Old $legacy -Force
+Copy-Item $Old 'C:\oldcopy\TaeTools.exe' -Force
+Copy-Item $New 'C:\dl\TaeTools.exe' -Force
+Set-ItemProperty $runKey -Name TaeTools -Value '"C:\oldcopy\TaeTools.exe"'
+Lnk (Join-Path $startup 'TAE old.lnk') 'C:\oldcopy\TaeTools.exe'
+Lnk (Join-Path $desk 'TAE 업무 도구.lnk') $legacy
+Start-Process $legacy; Start-Sleep 8
+Show 'before'
+Check ((Running).Count -eq 1 -and (Running)[0].Ver -eq '2.0.0.0') 'setup: old version (3.7) is running from the old place'
+
+# ── 2. 새 판 파일을 연다(받은 곳: C:\dl) ──
+Start-Process 'C:\dl\TaeTools.exe'; Start-Sleep 14
+KillInstallers
+Show 'after install'
+$r = Running
+Check ($r.Count -eq 1) 'install: exactly one TAE program runs'
+Check ($r.Count -ge 1 -and $r[0].Path -eq $app -and $r[0].Ver -eq '3.8.0.0') 'install: it is the new version from the install place'
+Check ((Hash $app) -eq $newHash) 'install: install place holds the new file'
+$rv = (Get-ItemProperty $runKey -Name TaeTools -ErrorAction SilentlyContinue).TaeTools
+Check ($rv -eq "`"$app`"") "install: auto start points to the new place ($rv)"
+Check (-not (Test-Path (Join-Path $startup 'TAE old.lnk'))) 'install: old startup shortcut removed'
+Check ((LnkTarget (Join-Path $desk 'TAE 업무 도구.lnk')) -eq $app) 'install: desktop shortcut points to the new place'
+Check ((Hash $legacy) -eq $newHash) 'install: old place now holds the new file too'
+
+# ── 3. 껐다 켜기 흉내: 자동 실행에 적힌 것을 연다 ──
+KillAll
+$rv = ((Get-ItemProperty $runKey -Name TaeTools).TaeTools).Trim('"')
+Start-Process $rv; Start-Sleep 8
+Show 'reboot 1'
+$r = Running
+Check ($r.Count -eq 1 -and $r[0].Ver -eq '3.8.0.0') 'reboot: new version starts'
+
+# ── 4. 새 판이 켜진 채 예전에 받은 파일(3.7)을 다시 연다 ──
+Start-Process 'C:\oldcopy\TaeTools.exe'; Start-Sleep 14
+KillInstallers
+Show 'old opened'
+$r = Running
+Check ($r.Count -eq 1 -and $r[0].Path -eq $app -and $r[0].Ver -eq '3.8.0.0') 'old file opened: new version keeps running'
+Check ((Hash $app) -eq $newHash) 'old file opened: install place still new'
+
+# ── 5. 예전 판이 먼저 켜져 있을 때(예전 자리 파일이 예전 판으로 덮인 뒤) 새 판이 켜지면 이어 받는다 ──
+KillAll
+Copy-Item $Old $legacy -Force
+Start-Process $legacy; Start-Sleep 8
+Show 'old first'
+Start-Process $app; Start-Sleep 14
+Show 'new after old'
+$r = Running
+Check ($r.Count -eq 1 -and $r[0].Path -eq $app -and $r[0].Ver -eq '3.8.0.0') 'old running first: new version takes over'
+Check ((Hash $legacy) -eq $newHash) 'old running first: old place refilled with the new file'
+
+# ── 6. 바탕화면 바로가기(예전 자리)를 눌러도 새 판 ──
+KillAll
+Start-Process $legacy; Start-Sleep 12
+KillInstallers
+Show 'legacy shortcut'
+$r = Running
+Check ($r.Count -eq 1 -and $r[0].Path -eq $app -and $r[0].Ver -eq '3.8.0.0') 'old-place shortcut: new version from the install place'
+
+# ── 7. 새 판 저절로 받기 ──
+$srv = Join-Path $env:RUNNER_TEMP 'upd'; New-Item -ItemType Directory -Force $srv | Out-Null
+Copy-Item $New (Join-Path $srv 'TaeTools.exe') -Force
+$sha = (Get-FileHash $New -Algorithm SHA256).Hash.ToLower()
+Set-Content (Join-Path $srv 'version.txt') "99.0`n$sha`n" -NoNewline -Encoding ascii
+$py = Start-Process python -ArgumentList @('-m', 'http.server', '8765', '--bind', '127.0.0.1', '--directory', $srv) -PassThru -WindowStyle Hidden
+Start-Sleep 3
+$env:TAETOOLS_UPDATE_BASE = 'http://127.0.0.1:8765/'; $env:TAETOOLS_UPDATE_FIRST_MS = '3000'
+KillAll
+Remove-Item (Join-Path $data 'update.log') -ErrorAction SilentlyContinue
+Start-Process $app; Start-Sleep 50
+$log = Get-Content (Join-Path $data 'update.log') -Raw -Encoding utf8 -ErrorAction SilentlyContinue
+"--- update.log (good) ---"; $log
+Check ($log -match '확인값 맞음') 'auto update: newer version found, downloaded, checksum OK'
+Check ($log -match '새 판으로 바꾸기 시작') 'auto update: applied when idle'
+Check ((Running).Count -eq 1) 'auto update: still exactly one program'
+# 확인값이 틀리면 바꾸지 않는다
+Set-Content (Join-Path $srv 'version.txt') "99.0`n$('0' * 64)`n" -NoNewline -Encoding ascii
+KillAll
+Remove-Item (Join-Path $data 'update.log') -ErrorAction SilentlyContinue
+Remove-Item -Recurse -Force (Join-Path $data 'update') -ErrorAction SilentlyContinue
+Start-Process $app; Start-Sleep 25
+$log = Get-Content (Join-Path $data 'update.log') -Raw -Encoding utf8 -ErrorAction SilentlyContinue
+"--- update.log (bad checksum) ---"; $log
+Check ($log -match '확인값이 맞지 않아') 'auto update: wrong checksum is rejected'
+Check (-not (Test-Path (Join-Path $data 'update\TaeTools.exe'))) 'auto update: rejected file not saved'
+# 같은 판이면 아무것도 안 한다
+Set-Content (Join-Path $srv 'version.txt') "3.8`n$sha`n" -NoNewline -Encoding ascii
+KillAll
+Remove-Item (Join-Path $data 'update.log') -ErrorAction SilentlyContinue
+Start-Process $app; Start-Sleep 20
+$log = Get-Content (Join-Path $data 'update.log') -Raw -Encoding utf8 -ErrorAction SilentlyContinue
+Check (-not ($log -match '새 판 있음')) 'auto update: same version does nothing'
+Remove-Item Env:TAETOOLS_UPDATE_BASE, Env:TAETOOLS_UPDATE_FIRST_MS -ErrorAction SilentlyContinue
+Stop-Process $py -Force -ErrorAction SilentlyContinue
+KillAll
+"--- error.log ---"; Get-Content (Join-Path $data 'error.log') -ErrorAction SilentlyContinue
+"LATESTTEST fails=$fails"

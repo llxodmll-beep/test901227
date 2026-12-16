@@ -11,7 +11,7 @@ namespace TaeTools
     class Host : ApplicationContext
     {
         public const string Title = "TAE 업무 도구";
-        public const string Version = "3.7";
+        public const string Version = "3.8";
         public static readonly string DataDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TaeTools");
         const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
 
@@ -102,7 +102,7 @@ namespace TaeTools
                 try
                 {
                     using (var k = Registry.CurrentUser.CreateSubKey(RunKey))
-                        if (value) k.SetValue("TaeTools", "\"" + Application.ExecutablePath + "\""); else k.DeleteValue("TaeTools", false);
+                        if (value) k.SetValue("TaeTools", "\"" + (File.Exists(Program.InstallExe) ? Program.InstallExe : Application.ExecutablePath) + "\""); else k.DeleteValue("TaeTools", false);
                 }
                 catch (Exception ex) { MessageBox.Show("자동 실행 설정을 바꾸지 못했습니다.\n" + ex.Message, Title); }
             }

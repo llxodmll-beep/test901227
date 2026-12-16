@@ -637,6 +637,8 @@ namespace TaePlan
             quick.SetHint(when + rep + (r.Note != null ? " · " + r.Note : " · " + Cat.Names[Cat.Of(e)]) + "  ↵", r.Note != null && r.Note.Contains("쉬는 날") ? Theme.Orange : Theme.Cyan, true);
         }
 
+        public void FlushMemo() { memoPanel.Flush(); }
+
         void QuickAdd()
         {
             string t = quick.Box.Text.Trim();
