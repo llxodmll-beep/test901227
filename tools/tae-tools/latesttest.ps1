@@ -25,7 +25,8 @@ $newHash = Hash $New
 
 KillAll
 Remove-Item -Recurse -Force (Join-Path $data 'app'), $legacy, (Join-Path $data 'update'), (Join-Path $data 'update.log') -ErrorAction SilentlyContinue
-New-Item -ItemType Directory -Force $data, 'C:\oldcopy', 'C:\dl' | Out-Null
+New-Item -ItemType Directory -Force $data, 'C:\oldcopy', 'C:\dl', $desk, $startup | Out-Null   # 시험 컴퓨터에는 바탕화면 폴더가 없을 수 있다
+"desktop: $desk · startup: $startup"
 
 # ── 1. 사용자의 지금 상태 만들기: 예전 판이 예전 자리에, 자동 실행은 받아 둔 예전 파일 ──
 Copy-Item $Old $legacy -Force
@@ -34,6 +35,7 @@ Copy-Item $New 'C:\dl\TaeTools.exe' -Force
 Set-ItemProperty $runKey -Name TaeTools -Value '"C:\oldcopy\TaeTools.exe"'
 Lnk (Join-Path $startup 'TAE old.lnk') 'C:\oldcopy\TaeTools.exe'
 Lnk (Join-Path $desk 'TAE 업무 도구.lnk') $legacy
+Check ((LnkTarget (Join-Path $desk 'TAE 업무 도구.lnk')) -ne '') 'setup: desktop shortcut to the old place made'
 Start-Process $legacy; Start-Sleep 8
 Show 'before'
 Check ((Running).Count -eq 1 -and (Running)[0].Ver -eq '2.0.0.0') 'setup: old version (3.7) is running from the old place'
