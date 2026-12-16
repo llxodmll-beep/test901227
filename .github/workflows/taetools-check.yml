@@ -232,6 +232,11 @@ jobs:
             ./tools/tae-tools/imetest.ps1 -Exe $o -Rounds 2 -Tag old -Mode find
             ./tools/tae-tools/imetest.ps1 -Exe $o -Rounds 1 -Tag old -Mode quick
           }
+          # 더 예전 판(3.2 · 2.9 — 파일 주고받기 단추가 없던 판)의 파일 찾기 한글 타자
+          foreach ($pv in @(@{ v = '3.2'; c = '243077d' }, @{ v = '2.9'; c = 'fa68c97' })) {
+            $d = "old$($pv.v)"; New-Item -ItemType Directory -Force $d | Out-Null
+            try { Invoke-WebRequest "https://raw.githubusercontent.com/llxodmll-beep/test901227/$($pv.c)/install/TaeTools.exe" -OutFile "$d\TaeTools.exe"; ./tools/tae-tools/imetest.ps1 -Exe (Resolve-Path "$d\TaeTools.exe").Path -Rounds 2 -Tag "old$($pv.v)" -Mode find } catch { "old $($pv.v): $_" }
+          }
           "=== OLD ABOVE / NEW BELOW ==="
           $n = (Resolve-Path install\TaeTools.exe).Path
           . ./tools/tae-tools/imetest.ps1 -Exe $n -Rounds 10 -Tag new -Mode memo; $total += $fails
