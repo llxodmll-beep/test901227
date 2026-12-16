@@ -49,7 +49,10 @@ Check ((Hash $app) -eq $newHash) 'install: install place holds the new file'
 $rv = (Get-ItemProperty $runKey -Name TaeTools -ErrorAction SilentlyContinue).TaeTools
 Check ($rv -eq "`"$app`"") "install: auto start points to the new place ($rv)"
 Check (-not (Test-Path (Join-Path $startup 'TAE old.lnk'))) 'install: old startup shortcut removed'
-Check ((LnkTarget (Join-Path $desk 'TAE 업무 도구.lnk')) -eq $app) 'install: desktop shortcut points to the new place'
+$lt = LnkTarget (Join-Path $desk 'TAE 업무 도구.lnk')
+$ltFull = if ($lt -and (Test-Path $lt)) { (Get-Item $lt).FullName } else { $lt }
+Check ($ltFull -eq (Get-Item $app).FullName) "install: desktop shortcut points to the new place ($lt)"
+"--- update.log (install) ---"; Get-Content (Join-Path $data 'update.log') -Encoding utf8 -ErrorAction SilentlyContinue
 Check ((Hash $legacy) -eq $newHash) 'install: old place now holds the new file too'
 
 # ── 3. 껐다 켜기 흉내: 자동 실행에 적힌 것을 연다 ──
