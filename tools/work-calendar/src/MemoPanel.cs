@@ -1,7 +1,6 @@
 // 업무 달력 오른쪽 위 「메모」 칸: 메모장처럼 적으면 저장된다
 // - 줄 앞에 "- " 를 쓰면 체크 줄(☐), ☐ 를 누르면 ☑ 로 바뀌며 흐려짐 · Ctrl + D 로도 바꿈
 // - "!" 로 시작하는 줄은 주황 강조
-// - Ctrl + Enter: 지금 줄을 업무 달력 일정으로 넣기(한 줄 입력과 같은 말 알아듣기)
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -33,13 +32,6 @@ namespace TaePlan
             if (i < line.Length && line[i] == Box) return line.Substring(0, i) + Done + line.Substring(i + 1);
             if (i < line.Length && line[i] == Done) return line.Substring(0, i) + Box + line.Substring(i + 1);
             return line.Substring(0, i) + Box + " " + line.Substring(i);
-        }
-        /// <summary>Ctrl + Enter 로 달력에 넣을 글: 표시 · 느낌표를 뺀다</summary>
-        public static string ForCalendar(string line)
-        {
-            var s = line.Trim();
-            while (s.Length > 0 && (s[0] == Box || s[0] == Done || s[0] == '!' || s[0] == '-' || s[0] == '*')) s = s.Substring(1).TrimStart();
-            return s;
         }
     }
 
@@ -85,7 +77,6 @@ namespace TaePlan
         Rectangle foldR, headR;
         public bool Folded;
         public int OpenHeight;
-        public event Action<string> AddToCalendar;
         public event Action FoldChanged;
 
         int S(float v) { return (int)Math.Round(v * k); }
@@ -203,7 +194,7 @@ namespace TaePlan
             using (var p = new Pen(Box.Focused ? Theme.Cyan : Theme.Line, Math.Max(1f, k)))
             { g.FillPath(b, path); g.DrawPath(p, path); }
             if (Box.TextLength == 0 && !Box.Focused)
-                TextRenderer.DrawText(g, "중요사항을 적어 두세요\n- 로 시작하면 체크 줄 · ! 로 시작하면 강조\nCtrl + Enter: 이 줄을 달력에 넣기", fSmall,
+                TextRenderer.DrawText(g, "중요사항을 자유롭게 적어 두세요\n- 로 시작하면 체크 줄 · ! 로 시작하면 강조", fSmall,
                     new Rectangle(r.X + S(10), r.Y + S(36), r.Width - S(20), S(70)), Theme.Dim, TextFormatFlags.WordBreak | TextFormatFlags.NoPadding);
         }
 
@@ -300,19 +291,12 @@ namespace TaePlan
         void OnKey(object sender, KeyEventArgs e)
         {
             // 보통 글자 · 조합 중인 키는 손대지 않는다(글 칸을 읽지도 않음)
-            bool ctrlEnter = e.Control && e.KeyCode == Keys.Return, ctrlD = e.Control && e.KeyCode == Keys.D;
+            bool ctrlD = e.Control && e.KeyCode == Keys.D;
             bool enter = e.KeyCode == Keys.Return && !e.Control && !e.Shift && !e.Alt;
-            if (!ctrlEnter && !ctrlD && !enter) return;
+            if (!ctrlD && !enter) return;
             if (Composing()) CommitIme();                               // 조합 중이던 글자를 먼저 확정
-            if (ctrlEnter || ctrlD) Flush();
+            if (ctrlD) Flush();
             int li = LineStart(Box.SelectionStart);
-            if (ctrlEnter)
-            {
-                e.SuppressKeyPress = true; e.Handled = true;
-                string t = MemoText.ForCalendar(LineFrom(li));
-                if (t != "") { var h = AddToCalendar; if (h != null) h(t); }
-                return;
-            }
             if (e.Control && e.KeyCode == Keys.D) { e.SuppressKeyPress = true; ReplaceLine(li, MemoText.Toggle(LineFrom(li))); return; }
             if (enter && Box.SelectionLength == 0)
             {

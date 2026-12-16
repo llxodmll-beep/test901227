@@ -203,7 +203,7 @@ jobs:
           Check ((MemoText) -match "☐ write w test\n☐ $") 'Enter on check line continues with ☐'
           [System.Windows.Forms.SendKeys]::SendWait('{ENTER}'); Start-Sleep 1
           Check ((MemoText) -match "☐ write w test\n$") 'Enter on empty check line clears it'
-          [System.Windows.Forms.SendKeys]::SendWait('! 12/20 deadline test'); Start-Sleep 1
+          [System.Windows.Forms.SendKeys]::SendWait('! important note test'); Start-Sleep 1
           Shot '3f-memo-typed'
           [System.Windows.Forms.SendKeys]::SendWait('^{ENTER}'); Start-Sleep 2
           Shot '3g-memo-ctrlenter'
@@ -211,7 +211,7 @@ jobs:
           Shot '3h-memo-added'
           Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process; Start-Sleep 2
           # 다시 켜도 그대로(체험판은 켤 때 견본으로 다시 채우므로 파일만 본다)
-          Check ((MemoText) -like '*! 12/20 deadline test*') 'memo saved to file'
+          Check ((MemoText) -like '*! important note test*') 'memo saved to file'
           "--- memo ---"; MemoText
           "--- error.log ---"
           Get-Content "$env:LOCALAPPDATA\TaeTools\error.log" -ErrorAction SilentlyContinue

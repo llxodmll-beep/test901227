@@ -53,7 +53,7 @@ namespace TaePlan
             // 메모: 이 PC 에 저장 + 구글이 연결되어 있으면 보이지 않는 메모 일정으로 PC 끼리 맞춘다(체험판은 따로)
             Memo = new MemoStore(demo ? Path.Combine(Path.GetTempPath(), "taeplan-demo-memo.json") : Path.Combine(DataDir, "memo.json"),
                 () => { var g = Store.Backend as Gas; return !demo && g != null && g.Ready ? new GasMemoRemote(g) : null; }, Post);
-            if (demo) { Memo.Text = ""; Memo.SetText("! 12/20까지 외부강의 신고\n☐ 드론 교육장 후보지 공문 회신 확인\n☑ 1기 수료증 발급\n☐ XVR 시스템 점검 요청 (정보통신팀)\n교관 연락처는 공유 폴더 참고"); }
+            if (demo) { Memo.Text = ""; Memo.SetText("! 외부강의 신고는 미리 — 신고서 양식은 공유 폴더\n☐ 드론 교육장 후보지 공문 회신 확인\n☑ 1기 수료증 발급\n☐ XVR 시스템 점검 요청 (정보통신팀)\n교관 연락처는 공유 폴더 참고"); }
 
             if (!Hosted) { Button = new FloatButton(this); Button.Show(); }
 
