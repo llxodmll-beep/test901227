@@ -9,6 +9,11 @@ on:
       - 'tools/tae-tools/**'
       - '.github/workflows/taetools-check.yml'
   workflow_dispatch:
+    inputs:
+      only_latest:
+        description: '설치 · 최신 판 시험만 (시험 파일만 고쳤을 때)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -19,6 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Self test
+        if: ${{ !inputs.only_latest }}
         shell: pwsh
         run: |
           $d = Join-Path $env:USERPROFILE 'Documents\드론 교육'
@@ -43,6 +49,7 @@ jobs:
           Copy-Item "$env:RUNNER_TEMP\st.dock.png" shots\0-dock-sample.png -ErrorAction SilentlyContinue
           if ($p.ExitCode -ne 0) { exit 1 }
       - name: Run app and take screenshots
+        if: ${{ !inputs.only_latest }}
         shell: pwsh
         run: |
           Add-Type -AssemblyName System.Windows.Forms, System.Drawing
@@ -87,6 +94,7 @@ jobs:
           Get-Content "$env:LOCALAPPDATA\QuickFind\error.log" -ErrorAction SilentlyContinue
           Get-Content "$env:LOCALAPPDATA\TaePlan\error.log" -ErrorAction SilentlyContinue
       - name: Click test (corners x sizes, real mouse)
+        if: ${{ !inputs.only_latest }}
         shell: pwsh
         run: |
           # 고치기 전 판(배포된 3.3)으로 「다른 창이 포커스를 가져간 뒤 누르기」를 먼저 재현해 본다(실패해도 계속)
@@ -101,6 +109,7 @@ jobs:
           Get-Content "$env:LOCALAPPDATA\TaeTools\error.log" -ErrorAction SilentlyContinue
           exit $newCode
       - name: Find list click test (auto refresh while clicking)
+        if: ${{ !inputs.only_latest }}
         shell: pwsh
         run: |
           ./tools/tae-tools/findtest.ps1 -Exe (Resolve-Path install\TaeTools.exe).Path -Rounds 5 -ShotDir shots
@@ -136,6 +145,7 @@ jobs:
           "--- error.log ---"
           Get-Content "$env:LOCALAPPDATA\TaeTools\error.log" -ErrorAction SilentlyContinue
       - name: Memo test (typing in the calendar memo)
+        if: ${{ !inputs.only_latest }}
         shell: pwsh
         run: |
           Add-Type -AssemblyName System.Windows.Forms, System.Drawing
@@ -219,6 +229,7 @@ jobs:
           "MEMOTEST fails=$fails"
           if ($fails -gt 0) { exit 1 }
       - name: Korean IME typing test (real Microsoft IME)
+        if: ${{ !inputs.only_latest }}
         shell: pwsh
         run: |
           $l = New-WinUserLanguageList en-US; $l.Add('ko-KR'); Set-WinUserLanguageList $l -Force
