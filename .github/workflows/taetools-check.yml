@@ -218,6 +218,19 @@ jobs:
           Get-Content "$env:LOCALAPPDATA\TaePlan\error.log" -ErrorAction SilentlyContinue
           "MEMOTEST fails=$fails"
           if ($fails -gt 0) { exit 1 }
+      - name: Korean IME typing test (real Microsoft IME)
+        shell: pwsh
+        run: |
+          $l = New-WinUserLanguageList en-US; $l.Add('ko-KR'); Set-WinUserLanguageList $l -Force
+          Get-WinUserLanguageList | Format-List LanguageTag, InputMethodTips
+          New-Item -ItemType Directory -Force old | Out-Null
+          if (-not (Test-Path old\TaeTools.exe)) { try { Invoke-WebRequest 'https://llxodmll-beep.github.io/test901227/install/TaeTools.zip' -OutFile old\old.zip; Expand-Archive old\old.zip -DestinationPath old -Force } catch { "old download: $_" } }
+          if (Test-Path old\TaeTools.exe) { ./tools/tae-tools/imetest.ps1 -Exe (Resolve-Path old\TaeTools.exe).Path -Rounds 2 -Tag old }
+          "=== OLD ABOVE / NEW BELOW ==="
+          . ./tools/tae-tools/imetest.ps1 -Exe (Resolve-Path install\TaeTools.exe).Path -Rounds 10 -Tag new
+          "--- error.log ---"
+          Get-Content "$env:LOCALAPPDATA\TaeTools\error.log" -ErrorAction SilentlyContinue
+          if ($fails -gt 0) { exit 1 }
       - name: Print screenshots (base64 jpg)
         if: always()
         shell: pwsh

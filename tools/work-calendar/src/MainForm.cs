@@ -193,7 +193,7 @@ namespace TaePlan
         protected override void OnVisibleChanged(EventArgs e)
         {
             base.OnVisibleChanged(e);
-            if (!Visible && app.Memo.Pending) app.Memo.Sync();     // 창을 닫을 때 메모를 바로 올림
+            if (!Visible) { memoPanel.Flush(); if (app.Memo.Pending) app.Memo.Sync(); }     // 창을 닫을 때 메모를 바로 올림
         }
 
         protected override void OnFormClosing(FormClosingEventArgs e)
