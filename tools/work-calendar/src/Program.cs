@@ -212,13 +212,10 @@ namespace TaePlan
             // 글 다루기
             check(MemoText.CheckPrefix("- ") == 2 && MemoText.CheckPrefix("  [ ] ") == 4 && MemoText.CheckPrefix("[] ") == 3 && MemoText.CheckPrefix("-a") == 0 && MemoText.CheckPrefix("- a") == 0, "메모: 줄 앞 \"- \" · \"[ ] \" → 체크 줄");
             check(MemoText.Toggle("☐ 공문 회신") == "☑ 공문 회신" && MemoText.Toggle("  ☑ 공문") == "  ☐ 공문" && MemoText.Toggle("공문") == "☐ 공문", "메모: 체크 바꾸기 ☐ ↔ ☑");
-            check(MemoText.ForCalendar("☐ ! 12/20 외부강의 신고") == "12/20 외부강의 신고" && MemoText.ForCalendar("- 내일 14시 TF 회의") == "내일 14시 TF 회의", "메모: Ctrl+Enter 로 넣을 글에서 표시를 뺌");
             check(MemoText.IsStrong("! 중요") && MemoText.IsDone("  ☑ 끝") && MemoText.IsCheck("☐ a") && !MemoText.IsCheck("a ☐"), "메모: 강조 · 끝낸 줄 알아보기");
             var m = MemoStore.MergeText("a\n☑ b\nc", "a\n☐ b\nd");
             check(m.StartsWith("a\n☑ b\nc") && m.EndsWith("\nd") && m.Split('\n').Count(l => l.Contains("b")) == 1, "메모: 두 PC 에서 함께 고친 글은 없는 줄만 이어 붙임 (체크만 다른 줄은 같은 줄)");
             check(MemoStore.MergeText("a\nb", "a") == "a\nb" && MemoStore.MergeText("", "x") == "x", "메모: 이어 붙일 것이 없으면 그대로");
-            var q = Quick.Parse(MemoText.ForCalendar("☐ 12/20 외부강의 신고"), new DateTime(2026, 12, 15), new DateTime(2026, 12, 15));
-            check(q.Error == null && q.Ev.Start == new DateTime(2026, 12, 20) && q.Ev.Title.Contains("외부강의"), "메모: 줄을 일정으로 → 12/20 외부강의 신고");
 
             // 두 PC 맞추기(가짜 구글)
             var dir = Path.Combine(Path.GetTempPath(), "taeplan-memotest-" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(dir);

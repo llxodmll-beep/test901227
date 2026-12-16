@@ -97,14 +97,13 @@ namespace TaePlan
             // 오른쪽 칸: 위 = 메모(높이 조절 · 접기), 아래 = 고른 날 일정 · 다가오는 마감
             rightCol.Dock = DockStyle.Right; rightCol.Width = S(300); rightCol.BackColor = Theme.Bg2;
             memoPanel = new MemoPanel(app.Memo, k) { Dock = DockStyle.Top };
-            memoPanel.OpenHeight = S(Math.Max(120, Math.Min(600, app.Cfg.GetInt("memoH", 250))));
+            memoPanel.OpenHeight = S(Math.Max(120, Math.Min(600, app.Cfg.GetInt("memoH", 340))));
             memoPanel.Height = memoPanel.OpenHeight;
             memoSplit.Dock = DockStyle.Top; memoSplit.Height = S(6); memoSplit.BackColor = Theme.Bg2; memoSplit.MinSize = S(110); memoSplit.MinExtra = S(160);
             memoSplit.SplitterMoved += (s, e) => { if (!memoPanel.Folded) { memoPanel.OpenHeight = memoPanel.Height; app.Cfg.Set("memoH", (int)Math.Round(memoPanel.Height / k)); } };
             memoSplit.Paint += (s, e) => { using (var p = new Pen(Theme.Line)) e.Graphics.DrawLine(p, S(20), memoSplit.Height / 2, memoSplit.Width - S(20), memoSplit.Height / 2); };
             memoPanel.FoldChanged += () => { memoPanel.Height = memoPanel.Folded ? S(60) : memoPanel.OpenHeight; memoSplit.Enabled = !memoPanel.Folded; app.Cfg.Set("memoFold", memoPanel.Folded); };
             if (app.Cfg.GetBool("memoFold", false)) memoPanel.SetFold(true);
-            memoPanel.AddToCalendar += AddFromMemo;
             rightCol.Controls.Add(side); rightCol.Controls.Add(memoSplit); rightCol.Controls.Add(memoPanel);
             side.Paint += PaintSide;
             side.MouseUp += SideClick;
@@ -636,17 +635,6 @@ namespace TaePlan
             string when = e.Start.ToString("M/d") + "(" + Quick.WdName(e.Start) + ") " + (e.AllDay ? "종일" : e.Start.ToString("H:mm"));
             string rep = r.Repeat == "weekly" ? " · 매주" : r.Repeat == "monthly" ? " · 매월" : "";
             quick.SetHint(when + rep + (r.Note != null ? " · " + r.Note : " · " + Cat.Names[Cat.Of(e)]) + "  ↵", r.Note != null && r.Note.Contains("쉬는 날") ? Theme.Orange : Theme.Cyan, true);
-        }
-
-        /// <summary>메모의 한 줄을 일정으로(Ctrl + Enter) — 한 줄 입력과 같은 말 알아듣기</summary>
-        void AddFromMemo(string t)
-        {
-            var r = Quick.Parse(t, DateTime.Today, month.Selected);
-            if (r.Error != null) { Note("달력에 넣지 못했습니다: " + r.Error); return; }
-            string when = r.Ev.Start.ToString("M/d") + "(" + Quick.WdName(r.Ev.Start) + ") " + (r.Ev.AllDay ? "종일" : r.Ev.Start.ToString("H:mm"));
-            if (MessageBox.Show(this, "이 줄을 업무 달력에 넣을까요?\n\n" + when + " · " + r.Ev.Title, "메모 → 일정", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) != DialogResult.OK) return;
-            Select(r.Ev.Start.Date);
-            app.Store.Save(r.Ev, r.Repeat, err => { if (err != null) MessageBox.Show("구글 캘린더에 넣지 못했습니다.\n\n" + err, "일정 넣기"); else Note("메모에서 넣었습니다: " + r.Ev.Title + " · " + when); });
         }
 
         void QuickAdd()
