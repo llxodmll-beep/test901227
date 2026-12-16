@@ -784,3 +784,34 @@ body.home .deck-grid .deck { display: flex; flex-direction: column; } body.home 
 
 /* 터치할 때 화면 전체가 번쩍이는 것(브라우저의 터치 강조 표시)을 끈다 — 발표 화면은 어디를 눌러도 넘어가므로 화면 전체가 "눌린 곳"으로 칠해졌다 */
 body.play, body.play *, body.presenter, body.presenter * { -webkit-tap-highlight-color: transparent; }
+
+/* ========== 2026-12-16 전체 다듬기: 편집 화면 위쪽 줄 · 태블릿 세로 · 휴대폰 가로 · 터치 단추 크기 ========== */
+/* 편집 화면 위쪽 줄: 창이 좁아도 [발표] · [저장] 은 늘 보인다(나머지는 옆으로 밀어 본다) */
+body.studio .top { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; } body.studio .top::-webkit-scrollbar { display: none; }
+body.studio .top .btn, body.studio .top .hm-mode { flex: none; }
+body.studio .top #btSave { position: sticky; right: 0; z-index: 2; box-shadow: -14px 0 14px 6px rgba(1, 4, 39, .96); }
+body.studio .top #btPlay { position: sticky; right: 66px; z-index: 2; background: #0B1440; box-shadow: -14px 0 14px 6px rgba(1, 4, 39, .96); }
+@media (max-width: 1280px) { body.studio .top { gap: 6px; padding: 0 12px; } body.studio .title-in { flex: 1 1 140px; min-width: 110px; } body.studio .brand b { display: none; } }
+/* 태블릿 세로(761~1000 · 세로로 긴 화면): 세 칸으로 쪼개지 않고 휴대폰처럼 위에서 아래로 — 화면이 넓게 보인다 */
+@media (min-width: 761px) and (max-width: 1000px) and (orientation: portrait) {
+  html, body.studio { height: auto; min-height: 100%; } body.studio { display: block; overflow: auto; } .studio-main { display: block; } .rail, .canvas, .panel { display: block; min-height: 0; border: 0; }
+  #rail { display: flex; gap: 8px; overflow-x: auto; padding: 8px 12px; } .rail-item { flex: none; width: 150px; margin: 0; } .rail-sec { flex: none; width: auto; margin: 0; } .rail-item .lay { display: none; } .rail .btn.add { margin: 0 12px 8px; }
+  .canvas-in { display: flex; height: 56vw; flex: none; padding: 10px 12px; } .panel-body { overflow: visible; }
+  .tools { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .tools::-webkit-scrollbar { display: none; } .tools button { flex: none; } .tools .sp { display: none; }
+  .canvas-bar { overflow-x: auto; } .canvas-bar .btn { flex: none; } .canvas-bar .sp { display: none; }
+}
+/* 휴대폰 가로(높이가 낮은 화면): 도구 줄을 한 줄로, 줄 높이를 줄여 슬라이드를 크게 */
+@media (min-width: 761px) and (max-height: 520px) {
+  body.studio .top { height: 46px; } .studio-main { grid-template-columns: 112px minmax(0, 1fr) 280px; }
+  .tools { flex-wrap: nowrap; overflow-x: auto; padding: 4px 10px; scrollbar-width: none; } .tools::-webkit-scrollbar { display: none; } .tools button { flex: none; } .tools .sp { display: none; }
+  .canvas-in { padding: 6px; } .canvas-bar { padding: 5px 10px; overflow-x: auto; } .canvas-bar .btn { flex: none; } .canvas-bar .sp { display: none; }
+}
+/* 터치 기기(휴대폰 · 태블릿): 손가락으로 누르기 좋은 크기(40px 안팎) */
+@media (pointer: coarse) {
+  .btn, .hm-pill { min-height: 40px; } .hm-row, .chip.hm-row { min-height: 42px; } .hm-sel { min-height: 40px; } .hm-seg button { min-width: 44px; min-height: 40px; }
+  .hm-mode button { height: 36px; } .tools button, .tb { height: 40px; min-width: 40px; } .rail-sec { min-height: 38px; } .tabs button { min-height: 44px; }
+  .tsm a { min-height: 38px; } .gate-scene button { padding: 10px 0; } body.studio .top #btPlay { right: 70px; }
+}
+.gate-scene button { font-size: 12px; } .gate-new, .gate-lock { font-size: 12px; }
+@media (pointer: coarse) { .deck-card [data-more], .btn[data-more] { min-width: 40px; } .hm-ren { min-width: 40px; min-height: 40px; } .hm-foot a, #lnInstall { display: inline-flex; align-items: center; min-height: 40px; } }
+body.studio .top #btSave { box-shadow: -14px 0 14px 6px rgba(1, 4, 39, .96), 16px 0 0 6px rgba(1, 4, 39, .96); }
