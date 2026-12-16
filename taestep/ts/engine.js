@@ -344,11 +344,11 @@ const TS = (() => {
   };
   /* 실습 회전 시계: 교육 시작부터 지난 시간으로 지금 조 · 단계 · 남은 시간을 보여 준다. 시작 시각은 이 기기에 남는다(다시 열어도 이어짐) */
   WG.rotation = {
-    html(e) { const g = Array.isArray(e.groups) ? e.groups : []; const len = +e.len || 12, s0 = +e.start || 28, U = E(e.unit || '조'), c2 = +e.cols === 2; const hm = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+    html(e) { const g = Array.isArray(e.groups) ? e.groups : []; const len = +e.len || 12, s0 = e.start == null || e.start === '' ? 28 : +e.start || 0, U = E(e.unit || '조'), c2 = +e.cols === 2; const hm = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
       return `<div class="wr"><div class="wr-hd"><span>${E(e.cap || '회전표 · 교육 시작부터 지난 시간')}</span><b class="wr-clock">—:—</b></div>
         <div class="wr-rows${c2 ? ' wr-c2' : ''}"${c2 ? ` style="grid-template-rows:repeat(${Math.ceil(g.length / 2)},auto)"` : ''}>${g.map((x, i) => `<div class="wr-row" data-i="${i}"><i class="wr-fill"></i><b class="wr-no">${i + 1}${U}</b><span class="wr-tm">${hm(s0 + i * len)} – ${hm(s0 + (i + 1) * len)}</span><span class="wr-pp">${E(x)}</span><span class="wr-tag"></span></div>`).join('')}</div>
         <div class="wr-ft"><span class="wr-now">▶ 를 누르면 실습 시계가 갑니다</span><span class="wr-btns"><button type="button" data-a="go" title="실습 시작(교육 ${s0}분째부터) · 다시 누르면 멈춤">▶ 시작</button><button type="button" data-a="m" title="1분 되돌리기">−1분</button><button type="button" data-a="p" title="1분 앞으로">+1분</button><button type="button" data-a="snd" title="회전 · 대기 알림 소리 켜기/끄기">🔔</button><button type="button" data-a="x" title="처음 상태로">↺</button></span></div></div>`; },
-    init(n, c) { const K = 'taestep:wg-rot:' + (c.key || c.id || 'x'); const len = (+c.len || 12) * 60, s0 = (+c.start || 28) * 60, G = (c.groups || []).length, U = c.unit || '조', NX = c.nextTag || '대기선으로'; const ph = Array.isArray(c.phases) ? c.phases : [];
+    init(n, c) { const K = 'taestep:wg-rot:' + (c.key || c.id || 'x'); const len = (+c.len || 12) * 60, s0 = (c.start == null || c.start === '' ? 28 : +c.start || 0) * 60, G = (c.groups || []).length, U = c.unit || '조', NX = c.nextTag || '대기선으로'; const ph = Array.isArray(c.phases) ? c.phases : [];
       const ld = () => { try { return JSON.parse(localStorage.getItem(K) || '{}'); } catch (x) { return {}; } }; const sv = o => { try { localStorage.setItem(K, JSON.stringify(o)); } catch (x) { } };
       let S = ld(); if (S.snd == null) S.snd = 1; let last = null;
       const el = () => S.t0 ? (S.pz ? S.pz : Date.now()) / 1000 - S.t0 : null; /* 교육 시작부터 지난 초 */
