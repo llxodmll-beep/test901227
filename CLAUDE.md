@@ -83,6 +83,7 @@ GitHub 로그인이나 `gh` 설치를 사용자에게 부탁하지 않는다.
 - `taestep/` 는 DPV 와 따로 처음부터 만든 사용자 전용 앱이다(첫 화면 · 편집 · 발표). 주소: `https://llxodmll-beep.github.io/test901227/taestep/`. DPV(`app/` · `decks/`) 코드와 섞지 않는다.
 - 교안은 `taestep/decks/<이름>.json` + `taestep/decks/index.json`, 그림은 `taestep/media/` + `taestep/media/index.json`. 웹 편집기에서도 저장되므로(`TAESTEP 교안 저장: …`) 최신 `main` 에서 고친다.
 - 교안을 만들거나 앱을 고칠 때는 `taestep` 스킬(`.claude/skills/taestep/SKILL.md`)의 장 유형 · 품질 규칙을 따른다.
+- 도식 장(절차 · 조직 · 비교 등)은 `.claude/skills/taestep/diagram.md`(diagram-design 방식 — 덜어내기 · 강조 1~2곳, 2026-12-16 사용자 결정)를 참고해 그린다. 응용할 일이 생길 때 쓰는 참고 자료이고, 기존 교안을 이 방식으로 바꾸는 것은 사용자가 시킬 때만 한다.
 - TAESTEP 의 앱 화면과 슬라이드 기본 테마는 밝은 바탕이다(사용자 결정). 어두운 테마는 사용자가 원할 때만 쓴다.
 - 새 교안 요청은 따로 말이 없으면 TAESTEP 으로 만든다.
 - DPV 교안 24개는 2026-11-29 에 모두 TAESTEP 으로 옮겼다(`tools/taestep-import/`, 같은 이름). **최종본은 TAESTEP 쪽**이고 DPV 쪽(`decks/` · `app/`)은 당분간 그대로 함께 둔다(지우지 않고, 고치지도 않는다 — 사용자 결정).
