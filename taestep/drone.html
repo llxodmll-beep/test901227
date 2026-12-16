@@ -417,6 +417,13 @@ button.sum{font:inherit}
 
 .hb.lic .hbr{grid-template-columns:118px minmax(0,1fr) 70px}table.atab td,table.atab th{text-align:left}table.atab td:last-child,table.atab th:last-child{text-align:right}
 @media (max-width:860px){.hb.lic .hbr{grid-template-columns:104px minmax(0,1fr) 60px}}
+/* ---------- 2026-12-16 다듬기: 터치 기기 단추 크기 · 옆으로 넘기는 줄의 끝 흐림 ---------- */
+@media (pointer:coarse){.btn.sm,.chip{min-height:40px}.btn.sm{min-width:40px;justify-content:center}html .tsm a{min-height:40px}.btn{min-height:42px}.x,.link{min-height:40px}.rid{min-height:40px;min-width:40px}.tabs button{min-height:44px}nav.side a{min-height:44px}.hm-mode button{min-height:38px}.dhead .ti a{display:inline-block;padding:10px 16px 10px 0}}
+.ov-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+.ov-l{-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(270deg,#000 calc(100% - 44px),transparent)}
+.ov-l.ov-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent)}
+@media (max-width:860px){nav.side .btn{flex:none;white-space:nowrap;width:auto}}
+.tabs,nav.side{scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
@@ -1514,6 +1521,17 @@ document.addEventListener('click',async e=>{
 addEventListener('hashchange',()=>{ui.clone=null;render()});
 navDrag();
 boot();
+</script>
+<script>
+/* 옆으로 넘기는 줄(탭 · 좁은 화면의 메뉴): 고른 칸을 보이는 곳으로 옮기고, 더 있는 쪽 끝을 흐리게 */
+(()=>{const mark=el=>{const m=el.scrollWidth-el.clientWidth;el.classList.toggle('ov-l',m>4&&el.scrollLeft>4);el.classList.toggle('ov-r',m>4&&el.scrollLeft<m-4)};
+ const seen=new WeakMap();
+ const run=()=>{document.querySelectorAll('.tabs,nav.side').forEach(el=>{if(!el.__ov){el.__ov=1;el.addEventListener('scroll',()=>mark(el),{passive:true})}
+   if(el.scrollWidth-el.clientWidth>4){const s=el.querySelector('[aria-selected="true"],[aria-current="page"]');const key=s?(s.dataset.tab||s.dataset.id||s.dataset.go||s.getAttribute('href')||s.textContent):'';
+     if(s&&seen.get(el)!==key){seen.set(el,key);const a=el.getBoundingClientRect(),b=s.getBoundingClientRect();if(b.left<a.left+30||b.right>a.right-30)el.scrollLeft+=b.left-a.left-(a.width-b.width)/2}}
+   mark(el)})};
+ let t=0;const kick=()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;run()})};
+ new MutationObserver(kick).observe(document.body,{childList:true,subtree:true});addEventListener('resize',kick);kick()})();
 </script>
 </body>
 </html>
