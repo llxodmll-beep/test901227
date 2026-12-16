@@ -88,6 +88,13 @@
   }
   $('folders').addEventListener('click', e => { const rn = e.target.closest('[data-ren]'); if (rn) { e.stopPropagation(); return renameFolder(rn.dataset.ren); } if (e.target.closest('[data-newf]')) return toast('교안 카드를 이 줄에 끌어다 놓으면 새 폴더를 만들어 넣습니다. 휴대전화에서는 카드의 [⋯ → 폴더 옮기기…] 를 쓰세요', false, 7000); const b = e.target.closest('[data-f],[data-nav]'); if (!b) return; if (b.dataset.nav) nav = b.dataset.nav; else { nav = 'all'; pickSet(b.dataset.f); } draw(); });
   let qT = 0; $('q').addEventListener('input', e => { query = e.target.value; clearTimeout(qT); qT = setTimeout(draw, 140); });
+  /* 찾기 칸: Enter = 맨 위 교안 발표, Esc = 지우기 */
+  $('q').addEventListener('keydown', e => { if (e.key === 'Escape' && $('q').value) { e.preventDefault(); $('q').value = ''; query = ''; draw(); } else if (e.key === 'Enter') { const a = document.querySelector('#decks a[href^="play.html"], #decks [data-play]'); if (a) { e.preventDefault(); a.click(); } } });
+  /* 목록으로 돌아오면 보던 자리로 (이 탭에서만 기억) */
+  { const KEY = 'taestep:home:y'; let y0 = 0; try { y0 = +sessionStorage.getItem(KEY) || 0; } catch (e) { }
+    const sc = () => document.querySelector('.hm-main'); const cur = () => Math.max(scrollY, (sc() || {}).scrollTop || 0);
+    addEventListener('pagehide', () => { try { sessionStorage.setItem(KEY, String(location.hash === '#slides' ? cur() : 0)); } catch (e) { } });
+    if (y0 > 0 && location.hash === '#slides') { let n = 0; const go = () => { const m = sc(); if (m && m.scrollHeight > m.clientHeight + 4) m.scrollTop = y0; else scrollTo(0, y0); if (cur() < y0 - 4 && n++ < 25) setTimeout(go, 120); }; setTimeout(go, 200); } }
   addEventListener('keydown', e => { if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '') && $('modal').hidden) { e.preventDefault(); $('q').focus(); } });
   $('sort').onchange = e => { st.sort = e.target.value; lss('taestep:home', st); draw(); }; $('vCard').onclick = () => { st.view = 'card'; lss('taestep:home', st); draw(); }; $('vTable').onclick = () => { st.view = 'table'; lss('taestep:home', st); draw(); };
   if (A) $('btFolders').onclick = () => folderLock();
