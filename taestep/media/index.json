@@ -2351,6 +2351,14 @@
   {
    "src": "media/tongje-ic-25.png",
    "name": "통제단 입체 아이콘 현장지휘관 (배경 없음)"
+  },
+  {
+   "src": "media/drone-command-0.jpg",
+   "name": "드론 지휘 · 현장 정찰 (연출)"
+  },
+  {
+   "src": "media/drone-command-1.jpg",
+   "name": "드론 지휘 · 창고 화재 조감 (연출)"
   }
  ]
 }
