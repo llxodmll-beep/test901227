@@ -1,0 +1,103 @@
+﻿param([string]$Exe, [string]$ShotDir = 'shots')
+# 법령 찾기 창: 글쇠 · 마우스로 실제로 눌러 보고, 연 주소가 맞는지 기록(trace.log)으로 확인한다(브라우저는 열지 않음)
+$ErrorActionPreference = 'Continue'
+Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+Add-Type @'
+using System;
+using System.Runtime.InteropServices;
+public static class L {
+  [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindow(string c, string t);
+  [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+  [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
+  [DllImport("user32.dll")] public static extern bool GetClientRect(IntPtr h, out RECT r);
+  [DllImport("user32.dll")] public static extern bool ClientToScreen(IntPtr h, ref PT p);
+  [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
+  [DllImport("user32.dll")] public static extern void mouse_event(int f, int x, int y, int d, int e);
+  [DllImport("user32.dll")] public static extern void keybd_event(byte vk, byte scan, int flags, int extra);
+  [DllImport("user32.dll")] public static extern uint MapVirtualKey(uint c, uint t);
+  [StructLayout(LayoutKind.Sequential)] public struct RECT { public int L, T, R, B; }
+  [StructLayout(LayoutKind.Sequential)] public struct PT { public int X, Y; }
+  public static void Key(byte vk, bool up) { keybd_event(vk, (byte)MapVirtualKey(vk, 0), up ? 2 : 0, 0); }
+}
+'@
+$env:TAETOOLS_TRACE = '1'; $env:TAETOOLS_TRACE_NOOPEN = '1'
+$data = Join-Path $env:LOCALAPPDATA 'TaeTools'
+$trace = Join-Path $data 'trace.log'
+$script:pass = 0; $script:fail = 0
+function Check($ok, $name) { if ($ok) { $script:pass++; "PASS $name" } else { $script:fail++; "FAIL $name" } }
+function Tap($vk) { [L]::Key($vk, $false); Start-Sleep -Milliseconds 40; [L]::Key($vk, $true); Start-Sleep -Milliseconds 250 }
+function Lines { if (Test-Path $trace) { @(Get-Content $trace -Encoding UTF8) } else { @() } }
+function Mark { $script:mark = @(Lines).Count }
+function WaitFor($rx, $ms = 4000) { $t = 0; while ($t -lt $ms) { $l = @(Lines); for ($i = $script:mark; $i -lt $l.Count; $i++) { if ($l[$i] -match $rx) { return $l[$i] } }; Start-Sleep -Milliseconds 100; $t += 100 }; return $null }
+function U($name, $jo) { $u = 'https://www.law.go.kr/법령/' + [Uri]::EscapeDataString($name); if ($jo) { $u += '/' + [Uri]::EscapeDataString($jo) }; $u }
+function Shot($name) {
+  New-Item -ItemType Directory -Force $ShotDir | Out-Null
+  $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+  $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height; $g = [System.Drawing.Graphics]::FromImage($bmp)
+  $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size); $bmp.Save("$ShotDir\$name.png"); $g.Dispose(); $bmp.Dispose()
+}
+function ClickAt($x, $y) { [L]::SetCursorPos($x, $y); Start-Sleep -Milliseconds 120; [L]::mouse_event(2, 0, 0, 0, 0); Start-Sleep -Milliseconds 60; [L]::mouse_event(4, 0, 0, 0, 0); Start-Sleep -Milliseconds 400 }
+
+Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2
+Remove-Item $trace, (Join-Path $data 'law-fav.txt'), (Join-Path $data 'law-recent.txt') -ErrorAction SilentlyContinue
+$title = 'TAE LAW · 법령 찾기'
+Start-Process $Exe -ArgumentList @('--demo', '--law', '"소방시설법 12조"')
+$h = [IntPtr]::Zero
+for ($i = 0; $i -lt 40 -and $h -eq [IntPtr]::Zero; $i++) { Start-Sleep -Milliseconds 300; $h = [L]::FindWindow([NullString]::Value, $title) }
+Check ($h -ne [IntPtr]::Zero) 'law window opens'
+if ($h -eq [IntPtr]::Zero) { Shot 'law-nowin'; "LAWTEST pass=$($script:pass) fail=$($script:fail)"; return }
+Start-Sleep 1
+[L]::SetForegroundWindow($h) | Out-Null; Start-Sleep -Milliseconds 500
+Shot 'law-1-query'
+
+# 1) Enter → 첫 줄(소방시설법 제12조)
+Mark; Tap 0x0D
+$l = WaitFor 'lawopen '
+Check ($l -and $l.EndsWith(' ' + (U '소방시설 설치 및 관리에 관한 법률' '제12조'))) "Enter opens 소방시설법 제12조 (got «$l»)"
+# 2) ↓ + Enter → 둘째 줄(시행령 제12조)
+Mark; Tap 0x28; Tap 0x0D
+$l = WaitFor 'lawopen '
+Check ($l -and $l.EndsWith(' ' + (U '소방시설 설치 및 관리에 관한 법률 시행령' '제12조'))) "Down+Enter opens 시행령 제12조 (got «$l»)"
+
+# 3) 마우스: 첫 줄 글자 쪽을 누르면 열림, 오른쪽 ☆ 을 누르면 즐겨찾기
+$r = New-Object L+RECT; [L]::GetClientRect($h, [ref]$r) | Out-Null
+$o = New-Object L+PT; [L]::ClientToScreen($h, [ref]$o) | Out-Null
+$k = [System.Drawing.Graphics]::FromHwnd([IntPtr]::Zero).DpiX / 96
+$rowY = $o.Y + [int](104 * $k + 27 * $k)
+Mark; ClickAt ($o.X + [int](200 * $k)) $rowY
+$l = WaitFor 'lawopen '
+Check ($l -and $l.EndsWith(' ' + (U '소방시설 설치 및 관리에 관한 법률' '제12조'))) "mouse click row 1 opens (got «$l»)"
+Mark; ClickAt ($o.X + $r.R - [int](29 * $k)) $rowY
+Start-Sleep -Milliseconds 500
+$fav = Join-Path $data 'law-fav.txt'
+Check ((Test-Path $fav) -and ((Get-Content $fav -Encoding UTF8 -Raw) -match [regex]::Escape((U '소방시설 설치 및 관리에 관한 법률' '제12조')))) 'star click adds favorite'
+Check (-not (WaitFor 'lawopen ' 800)) 'star click does not open'
+Shot 'law-2-star'
+
+# 4) 칸을 비우면 즐겨찾기 · 최근 본 법령이 맨 위
+[L]::SetForegroundWindow($h) | Out-Null; Start-Sleep -Milliseconds 300
+[L]::Key(0x11, $false); Tap 0x41; [L]::Key(0x11, $true); Tap 0x2E; Start-Sleep -Milliseconds 600
+Shot 'law-3-empty'
+Mark; Tap 0x0D
+$l = WaitFor 'lawopen '
+Check ($l -and $l.EndsWith(' ' + (U '소방시설 설치 및 관리에 관한 법률' '제12조'))) "empty box: Enter opens the favorite (got «$l»)"
+
+# 5) Esc → 숨김, Ctrl+Alt+L → 다시 뜸
+Tap 0x1B; Start-Sleep -Milliseconds 500
+Check (-not [L]::IsWindowVisible($h)) 'Esc hides'
+[L]::Key(0x11, $false); [L]::Key(0x12, $false); Tap 0x4C; [L]::Key(0x12, $true); [L]::Key(0x11, $true); Start-Sleep 1
+Check ([L]::IsWindowVisible($h)) 'Ctrl+Alt+L shows again'
+# 6) 영문 · 숫자만(조문 내용 찾기 줄) — 낱말 칸 Enter 는 이름 찾기
+[L]::Key(0x11, $false); Tap 0x41; [L]::Key(0x11, $true)
+foreach ($c in 'CPR'.ToCharArray()) { Tap ([byte][char]$c) }
+Start-Sleep -Milliseconds 400
+Mark; Tap 0x0D
+$l = WaitFor 'lawopen '
+Check ($l -and $l -match '^\S+ lawopen name https://www\.law\.go\.kr/LSW/lsSc\.do\?.*tabMenuId=81.*query=cpr') "word → name search (got «$l»)"
+Mark; Tap 0x28; Tap 0x0D
+$l = WaitFor 'lawopen '
+Check ($l -and $l -match 'lawopen body .*tabMenuId=85') "Down → body search (got «$l»)"
+Shot 'law-4-word'
+
+Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process -Force
+"LAWTEST pass=$($script:pass) fail=$($script:fail)"
