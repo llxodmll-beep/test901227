@@ -30,7 +30,7 @@
   async function folderLock() {
     const names = [...new Set((await TSStore.list()).map(x => x.folder || '').filter(n => n && n !== A.GUEST))].sort((a, b) => a.localeCompare(b, 'ko')); const cur = new Set(A.locked());
     const sh = modal(`<h3>폴더 잠금</h3><p class="muted small">잠근 폴더의 교안은 게스트의 목록에 나오지 않고, <b>내용(글 · 노트 · 구성)을 암호화해서 저장</b>합니다. 파일을 받아도 비밀번호 없이는 읽을 수 없습니다.</p><p class="muted small">숨겨지지 않는 것: 교안 제목(파일 이름) · 장 수, 교안에 넣은 그림 · 영상 파일, <b>잠그기 전에 이미 올라갔던 내용(저장 이력)</b>, DPV 쪽에 남아 있는 같은 교안. 처음부터 숨겨야 하는 교안은 잠근 폴더에서 새로 만드세요.</p>
-      ${names.length ? `<div class="lockrows">${names.map(n => `<label><input type="checkbox" value="${E(n)}"${cur.has(n) ? ' checked' : ''}> 🔒 ${E(n)}</label>`).join('')}</div>` : '<p class="muted">폴더가 없습니다. 편집 화면의 [교안 설정 → 폴더] 에서 폴더 이름을 먼저 정해 주세요.</p>'}
+      ${names.length ? `<div class="lockrows">${names.map(n => `<label><input type="checkbox" value="${E(n)}"${cur.has(n) ? ' checked' : ''}> ${E(n)}</label>`).join('')}</div>` : '<p class="muted">폴더가 없습니다. 편집 화면의 [교안 설정 → 폴더] 에서 폴더 이름을 먼저 정해 주세요.</p>'}
       <p class="acc-msg" id="lkMsg" hidden></p><div class="row end"><button class="btn ghost" id="mClose">닫기</button>${names.length ? '<button class="btn pri" id="mOk">저장</button>' : ''}</div>`);
     sh.querySelector('#mClose').onclick = close; const ok = sh.querySelector('#mOk'); if (!ok) return;
     ok.onclick = async () => { const m = sh.querySelector('#lkMsg'); ok.disabled = true; m.hidden = false; m.className = 'acc-msg'; m.textContent = '저장하는 중…';
@@ -69,7 +69,17 @@
     { const gr = $('gateResume'), x = rec[0]; if (gr) { gr.hidden = !x; if (x) { gr.href = 'play.html?deck=' + encodeURIComponent(x.id); gr.innerHTML = `<span>이어서 보기</span><b>${E(x.title)}</b><i>▶ 발표</i>`; } } }
     const rb = $('recent'); const showRec = false; /* 2026-12-11: 화면을 단순하게 — 최근 연 교안은 왼쪽 메뉴에서 본다 */ rb.hidden = !showRec;
     rb.innerHTML = showRec ? `<p class="hm-sub">최근 연 교안</p><div class="hm-recent">${rec.slice(0, 4).map(x => `<a class="hm-rc" href="play.html?deck=${encodeURIComponent(x.id)}" data-rid="${E(x.id)}"><span class="pic"></span><span><b>${E(x.title)}</b><small>${x.slides}장 · ${when(x.modified)}</small></span></a>`).join('')}</div><p class="hm-sub">전체</p>` : '';
-    if (!items.length) { box.innerHTML = `<p class="muted hm-empty">${qq ? '찾는 교안이 없습니다.' : nav === 'draft' ? '저장 안 한 작업본이 없습니다.' : nav === 'recent' ? '아직 연 교안이 없습니다.' : guest() ? '아직 공유된 교안이 없습니다.' : pick === GF ? '게스트에게 공개한 교안이 없습니다. 교안 카드의 [⋯ → 게스트 폴더로 옮기기] 로 넣으세요.' : '아직 교안이 없습니다. [새 교안] 으로 시작하세요.'}</p>`; return; }
+    if (!items.length) {
+      const E = (t, d, act, lab) => `<div class="hm-empty"><b>${t}</b><p>${d}</p>${act ? `<button class="btn" data-empty="${act}">${lab}</button>` : ''}</div>`;
+      box.innerHTML = (TSStore.listFailed() && !all.length) ? E('교안 목록을 불러오지 못했습니다', '인터넷 연결을 확인한 뒤 다시 시도하세요. 이 기기에 담아 둔 교안은 연결이 없어도 열립니다.', 'retry', '다시 시도')
+        : qq ? E('찾는 교안이 없습니다', `「${query.trim().replace(/[<>&"]/g, '')}」 — 제목 · 폴더 · 대상에서 찾지 못했습니다.`, 'clear', '검색 지우기')
+        : nav === 'draft' ? E('저장 안 한 작업본이 없습니다', '편집한 내용은 모두 저장돼 있습니다.')
+        : nav === 'recent' ? E('아직 연 교안이 없습니다', '교안을 발표하거나 편집하면 여기에 모입니다.')
+        : guest() ? E('아직 공유된 교안이 없습니다', '관리자가 교안을 공개하면 여기에 나타납니다.')
+        : pick === GF ? E('게스트에게 공개한 교안이 없습니다', '교안 카드의 [⋯ → 게스트 폴더로 옮기기] 로 넣으세요.')
+        : E('아직 교안이 없습니다', '첫 교안을 만들어 보세요.', 'new', '새 교안 만들기');
+      const eb = box.querySelector('[data-empty]'); if (eb) eb.onclick = () => { const k = eb.dataset.empty; if (k === 'retry') draw(); else if (k === 'clear') { const q = $('q'); q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true })); q.focus(); } else if (k === 'new') $('btNew').click(); };
+      return; }
     const openPop = document.querySelector('#decks .hm-pop:not([hidden])'), openId = openPop && openPop.closest('.deck') ? openPop.closest('.deck').dataset.id : ''; // 다시 그려도 열어 둔 [⋯] 메뉴는 그대로 둔다
     box.innerHTML = (st.view === 'table' ? '<div class="hm-th"><span>교안</span><span>폴더</span><span>장 수</span><span>수정일</span><span>상태</span><span></span></div>' : '') + items.map(x => st.view === 'table'
       ? `<article class="deck" data-id="${E(x.id)}"${!guest() && x.where !== 'device' ? ' draggable="true"' : ''}><div class="t"><a class="pic" href="play.html?deck=${encodeURIComponent(x.id)}" title="발표"></a><h3>${E(x.title)}</h3></div><span class="m">${x.folder ? E(x.folder) : '—'}</span><span class="m">${x.slides}</span><span class="m">${when(x.modified)}</span><span>${tagOf(x) || `<span class="hm-tag">${off[x.id] ? '저장됨 · 오프라인' : '저장됨'}</span>`}</span><div class="row">${acts(x)}</div></article>`
@@ -163,7 +173,7 @@
   /* 폴더 고르기 창 (휴대전화처럼 끌어다 놓기가 어려운 곳) */
   async function pickFolder(id) {
     const all = await listNow(); const it = all.find(x => x.id === id); if (!it) return; const GF = A.GUEST; const names = [...new Set(all.map(x => x.folder || '').filter(n => n && n !== GF))].sort((a, b) => a.localeCompare(b, 'ko'));
-    const row = (k, t, sub) => `<button data-to="${E(k)}"${(it.folder || '') === k ? ' disabled' : ''}><b>${E(t)}${A.isLocked(k) ? ' 🔒' : ''}</b><small>${(it.folder || '') === k ? '지금 있는 곳' : sub}</small></button>`;
+    const row = (k, t, sub) => `<button data-to="${E(k)}"${(it.folder || '') === k ? ' disabled' : ''}><b>${E(t)}${A.isLocked(k) ? ' · 잠김' : ''}</b><small>${(it.folder || '') === k ? '지금 있는 곳' : sub}</small></button>`;
     const sh = modal(`<h3>폴더 옮기기 — ${E(it.title)}</h3><div class="xlist">${names.map(n => row(n, n, `교안 ${all.filter(x => x.folder === n).length}개`)).join('')}${row('', '폴더 없음', '어느 폴더에도 넣지 않기')}${row(GF, GF, '게스트에게 공개')}<button data-to-new><b>＋ 새 폴더…</b><small>이름을 정해 새 폴더에 넣기</small></button></div><div class="row end"><button class="btn ghost" id="mClose">닫기</button></div>`);
     sh.querySelector('#mClose').onclick = close; sh.querySelector('.xlist').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; close(); if (b.hasAttribute('data-to-new')) return askNewFolder(id); moveDeck(id, b.dataset.to); };
   }
