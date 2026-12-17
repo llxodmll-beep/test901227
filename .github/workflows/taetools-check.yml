@@ -270,7 +270,7 @@ jobs:
           . ./tools/tae-tools/latesttest.ps1 -New (Resolve-Path install\TaeTools.exe).Path -Old (Resolve-Path old\TaeTools.exe).Path
           if ($fails -gt 0) { exit 1 }
       - name: Print screenshots (base64 jpg)
-        if: always()
+        if: ${{ always() && !inputs.only_latest }}
         shell: pwsh
         run: |
           Add-Type -AssemblyName System.Drawing
