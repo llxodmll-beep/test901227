@@ -714,14 +714,16 @@ namespace TaeTools
             menu.Items.Add(miAuto);
             menu.Items.Add("바탕화면에 바로가기 만들기", null, (s, e) =>
             {
-                try { Program.MakeDesktopShortcut(Application.ExecutablePath); MessageBox.Show("바탕화면에 「" + Host.Title + "」 바로가기를 만들었습니다.", Host.Title); }
+                try { Program.MakeDesktopShortcut(File.Exists(Program.InstallExe) ? Program.InstallExe : Application.ExecutablePath); MessageBox.Show("바탕화면에 「" + Host.Title + "」 바로가기를 만들었습니다.", Host.Title); }
                 catch (Exception ex) { MessageBox.Show("바로가기를 만들지 못했습니다.\n" + ex.Message, Host.Title); }
             });
+            menu.Items.Add("새 판 확인", null, (s, e) => Updater.Check(true));
             menu.Items.Add(new ToolStripSeparator());
             menu.Items.Add("정보 (판 " + Host.Version + ")", null, (s, e) => MessageBox.Show(
                 Host.Title + " 판 " + Host.Version + "\n\n" +
                 "· 로고 단추를 누르면 세 단추가 펼쳐집니다(위에서부터 파일 찾기 · 업무 달력 · 파일 주고받기).\n" +
                 "· 로고 단추는 끌어서 화면 어디로든 옮길 수 있습니다.\n" +
+                "· 새 판이 나오면 저절로 바뀝니다(쓰는 중이면 손을 뗄 때까지 기다림).\n" +
                 "· 단축키: 파일 찾기 Ctrl+Alt+F · 업무 달력 Ctrl+Alt+D · 파일 주고받기 Ctrl+Alt+S\n" +
                 HotkeyNote() + "\n" +
                 "파일 목록: " + QF.App.DataDir + "\n일정 · 설정: " + TP.App.DataDir, Host.Title));

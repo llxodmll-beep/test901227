@@ -9,6 +9,11 @@ on:
       - 'tools/tae-tools/**'
       - '.github/workflows/taetools-check.yml'
   workflow_dispatch:
+    inputs:
+      only_latest:
+        description: '설치 · 최신 판 시험만 (시험 파일만 고쳤을 때)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -19,6 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Self test
+        if: ${{ !inputs.only_latest }}
         shell: pwsh
         run: |
           $d = Join-Path $env:USERPROFILE 'Documents\드론 교육'
@@ -43,6 +49,7 @@ jobs:
           Copy-Item "$env:RUNNER_TEMP\st.dock.png" shots\0-dock-sample.png -ErrorAction SilentlyContinue
           if ($p.ExitCode -ne 0) { exit 1 }
       - name: Run app and take screenshots
+        if: ${{ !inputs.only_latest }}
         shell: pwsh
         run: |
           Add-Type -AssemblyName System.Windows.Forms, System.Drawing
@@ -87,6 +94,7 @@ jobs:
           Get-Content "$env:LOCALAPPDATA\QuickFind\error.log" -ErrorAction SilentlyContinue
           Get-Content "$env:LOCALAPPDATA\TaePlan\error.log" -ErrorAction SilentlyContinue
       - name: Click test (corners x sizes, real mouse)
+        if: ${{ !inputs.only_latest }}
         shell: pwsh
         run: |
           # 고치기 전 판(배포된 3.3)으로 「다른 창이 포커스를 가져간 뒤 누르기」를 먼저 재현해 본다(실패해도 계속)
@@ -101,6 +109,7 @@ jobs:
           Get-Content "$env:LOCALAPPDATA\TaeTools\error.log" -ErrorAction SilentlyContinue
           exit $newCode
       - name: Find list click test (auto refresh while clicking)
+        if: ${{ !inputs.only_latest }}
         shell: pwsh
         run: |
           ./tools/tae-tools/findtest.ps1 -Exe (Resolve-Path install\TaeTools.exe).Path -Rounds 5 -ShotDir shots
@@ -136,6 +145,7 @@ jobs:
           "--- error.log ---"
           Get-Content "$env:LOCALAPPDATA\TaeTools\error.log" -ErrorAction SilentlyContinue
       - name: Memo test (typing in the calendar memo)
+        if: ${{ !inputs.only_latest }}
         shell: pwsh
         run: |
           Add-Type -AssemblyName System.Windows.Forms, System.Drawing
@@ -219,20 +229,48 @@ jobs:
           "MEMOTEST fails=$fails"
           if ($fails -gt 0) { exit 1 }
       - name: Korean IME typing test (real Microsoft IME)
+        if: ${{ !inputs.only_latest }}
         shell: pwsh
         run: |
           $l = New-WinUserLanguageList en-US; $l.Add('ko-KR'); Set-WinUserLanguageList $l -Force
           Get-WinUserLanguageList | Format-List LanguageTag, InputMethodTips
           New-Item -ItemType Directory -Force old | Out-Null
           if (-not (Test-Path old\TaeTools.exe)) { try { Invoke-WebRequest 'https://llxodmll-beep.github.io/test901227/install/TaeTools.zip' -OutFile old\old.zip; Expand-Archive old\old.zip -DestinationPath old -Force } catch { "old download: $_" } }
-          if (Test-Path old\TaeTools.exe) { ./tools/tae-tools/imetest.ps1 -Exe (Resolve-Path old\TaeTools.exe).Path -Rounds 2 -Tag old }
+          $total = 0
+          if (Test-Path old\TaeTools.exe) {
+            $o = (Resolve-Path old\TaeTools.exe).Path
+            ./tools/tae-tools/imetest.ps1 -Exe $o -Rounds 1 -Tag old -Mode memo
+            ./tools/tae-tools/imetest.ps1 -Exe $o -Rounds 2 -Tag old -Mode find
+            ./tools/tae-tools/imetest.ps1 -Exe $o -Rounds 1 -Tag old -Mode quick
+          }
+          # 더 예전 판(3.2 · 2.9 — 파일 주고받기 단추가 없던 판)의 파일 찾기 한글 타자
+          foreach ($pv in @(@{ v = '3.2'; c = '243077d' }, @{ v = '2.9'; c = 'fa68c97' })) {
+            $d = "old$($pv.v)"; New-Item -ItemType Directory -Force $d | Out-Null
+            try { Invoke-WebRequest "https://raw.githubusercontent.com/llxodmll-beep/test901227/$($pv.c)/install/TaeTools.exe" -OutFile "$d\TaeTools.exe"; ./tools/tae-tools/imetest.ps1 -Exe (Resolve-Path "$d\TaeTools.exe").Path -Rounds 2 -Tag "old$($pv.v)" -Mode find } catch { "old $($pv.v): $_" }
+          }
           "=== OLD ABOVE / NEW BELOW ==="
-          . ./tools/tae-tools/imetest.ps1 -Exe (Resolve-Path install\TaeTools.exe).Path -Rounds 10 -Tag new
+          $n = (Resolve-Path install\TaeTools.exe).Path
+          . ./tools/tae-tools/imetest.ps1 -Exe $n -Rounds 10 -Tag new -Mode memo; $total += $fails
+          . ./tools/tae-tools/imetest.ps1 -Exe $n -Rounds 10 -Tag new -Mode find; $total += $fails
+          . ./tools/tae-tools/imetest.ps1 -Exe $n -Rounds 5 -Tag new -Mode quick; $total += $fails
+          "IMETEST TOTAL new fails=$total"
           "--- error.log ---"
           Get-Content "$env:LOCALAPPDATA\TaeTools\error.log" -ErrorAction SilentlyContinue
+          if ($total -gt 0) { exit 1 }
+      - name: Stay-latest test (real install, reboot, old files, auto update)
+        if: always()
+        shell: pwsh
+        run: |
+          $v = Get-Content install\version.txt
+          $h = (Get-FileHash install\TaeTools.exe -Algorithm SHA256).Hash.ToLower()
+          $fv = (Get-Item install\TaeTools.exe).VersionInfo.FileVersion
+          "version.txt: $($v -join ' ') · exe sha $h · file version $fv"
+          if ($v[1] -ne $h -or "$($v[0]).0.0" -ne $fv) { "FAIL version.txt does not match TaeTools.exe"; exit 1 }
+          if (-not (Test-Path old\TaeTools.exe)) { New-Item -ItemType Directory -Force old | Out-Null; Invoke-WebRequest 'https://llxodmll-beep.github.io/test901227/install/TaeTools.zip' -OutFile old\old.zip; Expand-Archive old\old.zip -DestinationPath old -Force }
+          . ./tools/tae-tools/latesttest.ps1 -New (Resolve-Path install\TaeTools.exe).Path -Old (Resolve-Path old\TaeTools.exe).Path
           if ($fails -gt 0) { exit 1 }
       - name: Print screenshots (base64 jpg)
-        if: always()
+        if: ${{ always() && !inputs.only_latest }}
         shell: pwsh
         run: |
           Add-Type -AssemblyName System.Drawing

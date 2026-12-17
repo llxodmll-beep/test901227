@@ -1,5 +1,6 @@
 // TAE 업무 도구 시작점: 처음이면 내 PC 에 설치(따로 깔았던 빠른 파일 찾기 · 업무 달력은 이것으로 합침) → 로고 단추
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -13,7 +14,7 @@ using Microsoft.Win32;
 [assembly: AssemblyProduct("TAE 업무 도구")]
 [assembly: AssemblyDescription("센터 로고 단추 하나에서 파일 찾기 · 업무 달력")]
 [assembly: AssemblyVersion("2.0.0.0")]
-[assembly: AssemblyFileVersion("2.0.0.0")]
+[assembly: AssemblyFileVersion(TaeTools.Host.Version + ".0.0")]   // 판 번호를 파일에 새겨 둔다(예전 판과 견주기)
 
 namespace TaeTools
 {
@@ -21,8 +22,14 @@ namespace TaeTools
     {
         const string MutexName = "Local\\TaeTools_Run_v1";
         const string ShowEvent = "Local\\TaeTools_Show_v1";
-        const string QuitEvent = "Local\\TaeTools_Quit_v1";
-        static readonly string InstallExe = Path.Combine(Host.DataDir, "TaeTools.exe");
+        // 3.8 부터 끝내기 신호 이름을 바꿨다: 예전 판 exe 를 실수로 열어도 지금 판을 끄지 못하게
+        const string QuitEvent = "Local\\TaeTools_Quit_v2";
+        const string QuitOld = "Local\\TaeTools_Quit_v1";
+        /// <summary>설치 자리(3.8~). 예전 판은 이 자리를 모르므로 덮어쓰지 못한다</summary>
+        public static readonly string InstallExe = Path.Combine(Path.Combine(Host.DataDir, "app"), "TaeTools.exe");
+        /// <summary>3.7 까지의 설치 자리 — 예전 바로가기가 가리킬 수 있어 지금 판으로 채워 둔다</summary>
+        static readonly string LegacyExe = Path.Combine(Host.DataDir, "TaeTools.exe");
+        public static readonly Version MyVersion = new Version(Host.Version + ".0.0");
 
         [STAThread]
         static int Main(string[] args)
@@ -30,6 +37,8 @@ namespace TaeTools
             if (args.Length >= 3 && args[0] == "--selftest") return SelfTest(args[1], args[2]);
             bool portable = args.Contains("--portable");
             bool demo = args.Contains("--demo");
+            bool silent = args.Contains("--update");      // 자동 새 판: 묻지 않고 바꿈
+            bool updated = args.Contains("--updated");
             string query = null;
             int qi = Array.IndexOf(args, "--search");
             if (qi >= 0 && qi + 1 < args.Length) query = args[qi + 1];
@@ -48,17 +57,23 @@ namespace TaeTools
             string me = Application.ExecutablePath;
             if (!portable && !demo && !string.Equals(Path.GetFullPath(me), Path.GetFullPath(InstallExe), StringComparison.OrdinalIgnoreCase))
             {
-                if (Install(me)) return 0;
+                if (Install(me, silent)) return 0;
             }
 
             bool created;
             using (var mutex = new Mutex(true, MutexName, out created))
             {
+                if (!created && !demo && StopOlder())
+                {
+                    // 예전 판이 켜져 있었으면 끄고 이 판이 이어 받는다
+                    try { created = mutex.WaitOne(8000); } catch (AbandonedMutexException) { created = true; }
+                }
                 if (!created)
                 {
                     try { using (var ev = EventWaitHandle.OpenExisting(ShowEvent)) ev.Set(); } catch { }
                     return 0;
                 }
+                if (!demo && SamePath(me, InstallExe)) { try { Heal(); } catch (Exception ex) { LogError(ex, false); } }
                 CloseOldApps();
                 var show = new EventWaitHandle(false, EventResetMode.AutoReset, ShowEvent);
                 var quit = new EventWaitHandle(false, EventResetMode.AutoReset, QuitEvent);
@@ -95,6 +110,13 @@ namespace TaeTools
                     };
                     t.Start();
                 }
+                if (!demo && SamePath(me, InstallExe)) Updater.Start(host);
+                if (updated)
+                {
+                    var tt = new System.Windows.Forms.Timer { Interval = 2500 };
+                    tt.Tick += (s, e) => { tt.Stop(); try { TaePlan.Toast.Show(host.Plan, "새 판 " + Host.Version + " 로 바꿨습니다", "TAE 업무 도구가 저절로 최신 판이 되었습니다.", System.Drawing.Color.FromArgb(61, 147, 224), null); } catch { } };
+                    tt.Start();
+                }
                 Application.Run(host);
                 GC.KeepAlive(mutex);
             }
@@ -122,35 +144,91 @@ namespace TaeTools
                 try { var p = Path.Combine(desk, n); if (File.Exists(p)) File.Delete(p); } catch { }
         }
 
-        static bool Install(string me)
+        static bool SamePath(string a, string b)
         {
-            bool already = File.Exists(InstallExe);
-            if (!already)
+            try { return string.Equals(Path.GetFullPath(a), Path.GetFullPath(b), StringComparison.OrdinalIgnoreCase); } catch { return false; }
+        }
+
+        /// <summary>exe 파일에 새겨진 판 번호(3.7 까지는 모두 2.0.0.0 — 예전 판으로 본다)</summary>
+        public static Version FileVer(string path)
+        {
+            try { var v = FileVersionInfo.GetVersionInfo(path).FileVersion; return string.IsNullOrEmpty(v) ? new Version(0, 0) : new Version(v); }
+            catch { return new Version(0, 0); }
+        }
+
+        /// <summary>이 PC 에서 돌고 있는 다른 TAE 업무 도구(이 프로그램 말고)</summary>
+        static List<KeyValuePair<Process, Version>> Others()
+        {
+            var r = new List<KeyValuePair<Process, Version>>();
+            int me = Process.GetCurrentProcess().Id;
+            foreach (var p in Process.GetProcesses())
+            {
+                try
+                {
+                    if (p.Id == me || !p.ProcessName.StartsWith("TaeTools", StringComparison.OrdinalIgnoreCase)) continue;
+                    r.Add(new KeyValuePair<Process, Version>(p, FileVer(p.MainModule.FileName)));
+                }
+                catch { }
+            }
+            return r;
+        }
+
+        /// <summary>켜져 있는 것이 모두 이 판보다 예전 판이면 끈다(끝내기 신호 → 안 꺼지면 강제로). 끈 것이 있으면 true</summary>
+        static bool StopOlder()
+        {
+            var others = Others();
+            if (others.Count == 0 || others.Any(o => o.Value >= MyVersion)) return false;
+            foreach (var n in new[] { QuitEvent, QuitOld }) try { using (var q = EventWaitHandle.OpenExisting(n)) q.Set(); } catch { }
+            foreach (var o in others) { try { if (!o.Key.WaitForExit(4000)) o.Key.Kill(); } catch { } }
+            Log("예전 판을 끄고 이어 받음: " + string.Join(", ", others.Select(o => o.Value.ToString()).ToArray()));
+            return true;
+        }
+
+        static void Start(string exe, string arg)
+        {
+            var psi = new ProcessStartInfo(exe) { UseShellExecute = true, WorkingDirectory = Path.GetDirectoryName(exe) };
+            if (arg != null) psi.Arguments = arg;
+            Process.Start(psi);
+        }
+
+        static bool Install(string me, bool silent)
+        {
+            bool hadApp = File.Exists(InstallExe), hadLegacy = File.Exists(LegacyExe);
+            bool already = hadApp || hadLegacy;
+            // 이미 더 새 판이 깔려 있으면 덮어쓰지 않는다(예전에 받은 파일을 열어도 예전으로 돌아가지 않게)
+            if (hadApp && FileVer(InstallExe) > MyVersion)
+            {
+                if (!silent) MessageBox.Show("이 파일은 예전 판(" + Host.Version + ")입니다.\n이 컴퓨터에는 더 새 판(" + FileVer(InstallExe).ToString(2) + ")이 깔려 있어 그것을 엽니다.\n\n받아 둔 예전 파일은 지워도 됩니다.", Host.Title);
+                try { Start(InstallExe, null); } catch { }
+                return true;
+            }
+            if (!already && !silent)
             {
                 var r = MessageBox.Show(
                     "「TAE 업무 도구」를 이 컴퓨터에 설치합니다.\n\n" +
-                    "· 화면에 센터 로고 단추가 뜹니다. 누르면 「파일 찾기」 · 「업무 달력」 단추가 펼쳐집니다.\n" +
+                    "· 화면에 센터 로고 단추가 뜹니다. 누르면 「파일 찾기」 · 「업무 달력」 · 「파일 주고받기」 단추가 펼쳐집니다.\n" +
                     "· 로고 단추는 끌어서 어디로든 옮길 수 있습니다.\n" +
-                    "· 따로 설치했던 「빠른 파일 찾기」 · 「업무 달력」 단추는 이것으로 합칩니다.\n" +
-                    "  (파일 목록 · 일정 · 구글 연결은 그대로 이어집니다)\n\n" +
+                    "· 새 판이 나오면 저절로 바뀝니다.\n\n" +
                     "윈도우를 켤 때 자동으로 실행할까요?\n\n" +
                     "[예] 자동 실행   [아니요] 필요할 때만 실행   [취소] 설치 안 함",
                     Host.Title, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
                 if (r == DialogResult.Cancel) return true;
                 autoStartChoice = r == DialogResult.Yes;
             }
-            bool same = already && SameFile(me, InstallExe);
+            bool same = hadApp && SameFile(me, InstallExe);
             try
             {
-                if (same) { Process.Start(new ProcessStartInfo(InstallExe) { UseShellExecute = true }); return true; }
-                try { using (var q = EventWaitHandle.OpenExisting(QuitEvent)) q.Set(); } catch { }
+                if (same) { Start(InstallExe, null); return true; }
+                // 켜져 있는 것(예전 판 포함)을 모두 끈다
+                foreach (var n in new[] { QuitEvent, QuitOld }) try { using (var q = EventWaitHandle.OpenExisting(n)) q.Set(); } catch { }
                 CloseOldApps();
                 for (int i = 0; i < 40; i++)
                 {
                     try { using (Mutex.OpenExisting(MutexName)) { } } catch { break; }
                     Thread.Sleep(150);
                 }
-                Directory.CreateDirectory(Host.DataDir);
+                foreach (var o in Others()) { try { if (!o.Key.WaitForExit(1500)) o.Key.Kill(); } catch { } }
+                Directory.CreateDirectory(Path.GetDirectoryName(InstallExe));
                 Exception last = null;
                 for (int i = 0; i < 20; i++)
                 {
@@ -158,11 +236,14 @@ namespace TaeTools
                     catch (Exception ex) { last = ex; Thread.Sleep(250); }
                 }
                 if (last != null) throw last;
+                if (hadLegacy) for (int i = 0; i < 8; i++) { try { File.Copy(me, LegacyExe, true); break; } catch { Thread.Sleep(250); } }
                 if (!already) MigrateOld();
-                Process.Start(new ProcessStartInfo(InstallExe) { UseShellExecute = true });
+                Log("설치 " + Host.Version + (silent ? " (자동 새 판)" : "") + " ← " + me);
+                Start(InstallExe, silent ? "--updated" : null);
             }
-            catch
+            catch (Exception ex)
             {
+                LogError(ex, false);
                 if (!already) MigrateOld();
                 try { if (!already) MakeDesktopShortcut(me); } catch { }
                 if (!already && autoStartChoice) SetRun(me);
@@ -170,13 +251,91 @@ namespace TaeTools
             }
             try { if (!already) MakeDesktopShortcut(InstallExe); } catch { }
             if (!already && autoStartChoice) SetRun(InstallExe);
-            if (already) MessageBox.Show("새 판으로 바꿨습니다. 화면의 로고 단추를 누르면 파일 찾기 · 업무 달력이 펼쳐집니다.", Host.Title);
+            if (already && !silent) MessageBox.Show("새 판(" + Host.Version + ")으로 바꿨습니다. 화면의 로고 단추를 누르면 파일 찾기 · 업무 달력 · 파일 주고받기가 펼쳐집니다.\n\n앞으로 새 판은 저절로 바뀝니다.", Host.Title);
             return true;
         }
+
+        /// <summary>켤 때마다: 자동 실행 · 바로가기 · 예전 설치 자리가 모두 지금 판을 가리키게 고친다</summary>
+        static void Heal()
+        {
+            bool wantRun = false;
+            // 시작 프로그램 폴더 · 바탕화면 · 작업 표시줄 고정의 바로가기 중 예전 자리를 가리키는 것
+            string startup = Environment.GetFolderPath(Environment.SpecialFolder.Startup);
+            string desk = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+            string pins = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), @"Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar");
+            foreach (var dir in new[] { startup, desk, pins })
+            {
+                string[] files;
+                try { if (!Directory.Exists(dir)) continue; files = Directory.GetFiles(dir, "*.lnk"); } catch { continue; }
+                foreach (var lnk in files)
+                {
+                    try
+                    {
+                        string t = LnkTarget(lnk);
+                        if (string.IsNullOrEmpty(t)) continue;
+                        string n = Path.GetFileName(t);
+                        bool ours = n.StartsWith("TaeTools", StringComparison.OrdinalIgnoreCase) && n.EndsWith(".exe", StringComparison.OrdinalIgnoreCase);
+                        bool oldApp = n.Equals("QuickFind.exe", StringComparison.OrdinalIgnoreCase) || n.Equals("TaePlan.exe", StringComparison.OrdinalIgnoreCase);
+                        if (!ours && !oldApp) continue;
+                        if (SamePath(t, InstallExe)) continue;
+                        if (dir == startup) { File.Delete(lnk); wantRun = true; Log("시작 프로그램의 예전 바로가기를 지움: " + t); }
+                        else if (ours) { Retarget(lnk, InstallExe); Log("바로가기를 지금 판으로: " + lnk); }
+                    }
+                    catch { }
+                }
+            }
+            using (var k = Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run"))
+            {
+                var v = k.GetValue("TaeTools") as string;
+                if ((v != null || wantRun) && (v == null || !SamePath(v.Trim().Trim('"'), InstallExe)))
+                {
+                    k.SetValue("TaeTools", "\"" + InstallExe + "\"");
+                    Log("자동 실행을 지금 판으로: " + (v ?? "(없음)") + " → " + InstallExe);
+                }
+                k.DeleteValue("QuickFind", false); k.DeleteValue("TaePlan", false);
+            }
+            if (File.Exists(LegacyExe) && !SameFile(InstallExe, LegacyExe))
+                try { File.Copy(InstallExe, LegacyExe, true); Log("예전 설치 자리를 지금 판으로 채움"); } catch { }
+        }
+
+        static object Shortcut(string lnk)
+        {
+            Type t = Type.GetTypeFromProgID("WScript.Shell");
+            object sh = Activator.CreateInstance(t);
+            return t.InvokeMember("CreateShortcut", BindingFlags.InvokeMethod, null, sh, new object[] { lnk });
+        }
+        static string LnkTarget(string lnk)
+        {
+            var sc = Shortcut(lnk);
+            return sc.GetType().InvokeMember("TargetPath", BindingFlags.GetProperty, null, sc, null) as string;
+        }
+        static void Retarget(string lnk, string target)
+        {
+            var sc = Shortcut(lnk); Type st = sc.GetType();
+            st.InvokeMember("TargetPath", BindingFlags.SetProperty, null, sc, new object[] { target });
+            st.InvokeMember("WorkingDirectory", BindingFlags.SetProperty, null, sc, new object[] { Path.GetDirectoryName(target) });
+            st.InvokeMember("IconLocation", BindingFlags.SetProperty, null, sc, new object[] { target + ",0" });
+            st.InvokeMember("Save", BindingFlags.InvokeMethod, null, sc, null);
+        }
+
+        /// <summary>설치 · 새 판 기록 — %LOCALAPPDATA%\TaeTools\update.log</summary>
+        public static void Log(string line)
+        {
+            try
+            {
+                Directory.CreateDirectory(Host.DataDir);
+                string f = Path.Combine(Host.DataDir, "update.log");
+                try { if (File.Exists(f) && new FileInfo(f).Length > 200000) File.Delete(f); } catch { }
+                File.AppendAllText(f, DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " v" + Host.Version + " " + line + "\r\n", Encoding.UTF8);
+            }
+            catch { }
+        }
+
         static bool autoStartChoice;
         static int errorShown;
 
-        public static void LogError(Exception ex)
+        public static void LogError(Exception ex) { LogError(ex, true); }
+        public static void LogError(Exception ex, bool show)
         {
             try
             {
@@ -184,7 +343,7 @@ namespace TaeTools
                 File.AppendAllText(Path.Combine(Host.DataDir, "error.log"), DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " v" + Host.Version + "\r\n" + ex + "\r\n\r\n", Encoding.UTF8);
             }
             catch { }
-            if (Interlocked.Exchange(ref errorShown, 1) == 0)
+            if (show && Interlocked.Exchange(ref errorShown, 1) == 0)
                 try { MessageBox.Show("작은 오류가 있었지만 계속 쓸 수 있습니다.\n\n내용은 아래 파일에 적어 두었습니다.\n" + Path.Combine(Host.DataDir, "error.log"), Host.Title); } catch { }
         }
 
