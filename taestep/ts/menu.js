@@ -11,7 +11,7 @@
 .tsm a[data-adm]{display:none}html.is-admin .tsm a[data-adm]{display:inline-flex}
 .hm-top .tsm{display:none}html.is-admin .hm-top .tsm{display:inline-flex}
 @media (max-width:980px){html.is-admin .hm-top .tsm{display:none}}
-@media (pointer:coarse){.tsm a{min-height:34px;padding:0 12px}}
+
 @media print{.tsm{display:none!important}}
 .tsm a{transition:background .15s,color .15s}.tsm a:focus-visible{outline:2px solid #5FD4FF;outline-offset:2px}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
