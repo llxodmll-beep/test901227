@@ -1,6 +1,42 @@
 {
  "items": [
   {
+   "src": "media/instructor-01.jpg",
+   "name": "훈련 교관 소개 · 표지 교관단"
+  },
+  {
+   "src": "media/instructor-02.jpg",
+   "name": "훈련 교관 소개 · 교관 뒷모습"
+  },
+  {
+   "src": "media/instructor-03.jpg",
+   "name": "훈련 교관 소개 · 화재진압"
+  },
+  {
+   "src": "media/instructor-04.jpg",
+   "name": "훈련 교관 소개 · 구조"
+  },
+  {
+   "src": "media/instructor-05.jpg",
+   "name": "훈련 교관 소개 · 구급"
+  },
+  {
+   "src": "media/instructor-06.jpg",
+   "name": "훈련 교관 소개 · 현장지휘"
+  },
+  {
+   "src": "media/instructor-07.jpg",
+   "name": "훈련 교관 소개 · 소방드론"
+  },
+  {
+   "src": "media/instructor-08.jpg",
+   "name": "훈련 교관 소개 · 실습 지도"
+  },
+  {
+   "src": "media/instructor-09.jpg",
+   "name": "훈련 교관 소개 · 마무리 교관단"
+  },
+  {
    "src": "media/scba-v-cover.mp4",
    "name": "공기호흡기 · 표지 배경 영상"
   },
