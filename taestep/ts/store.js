@@ -31,7 +31,8 @@ const TSStore = (() => {
   const keepDel = key => tx('kept', 'readwrite', s => s.delete(key)).catch(() => null);
 
   /* ---------- 읽기 ---------- */
-  async function index() { try { const r = await fetch(bust('decks/index.json'), { cache: 'no-store' }); if (r.ok) return await r.json(); } catch (e) { } return { items: [] }; }
+  let ixFail = false; /* 목록 파일을 못 읽었는지(빈 목록과 구분) */
+  async function index() { try { const r = await fetch(bust('decks/index.json'), { cache: 'no-store' }); if (r.ok) { const j = await r.json(); ixFail = false; return j; } } catch (e) { } ixFail = true; return { items: [] }; }
   const meta = d => ({ id: d.id, title: d.title || d.id, subtitle: d.subtitle || '', audience: d.audience || '', minutes: d.minutes || 0, slides: d.locked ? (d.n || 0) : (d.slides || []).length, theme: d.theme || 'midnight', modified: d.modified || '', folder: d.folder || '' });
   const pending = (d, r) => !!d && !d._synced && (!r || (d.modified || '') > (r.modified || '')); // 저장 안 한 변경이 있는 작업본
   async function list() {
@@ -135,5 +136,5 @@ const TSStore = (() => {
   const filePut = (name, text, message) => put(ROOT + name, b64(text), message);
   /* 보기 전용(게스트)에서는 저장소에 쓰지 않는다 (화면에서 단추를 감추는 것과 따로, 한 번 더 막는다) */
   const guard = () => { if (typeof TSAccess !== 'undefined' && TSAccess.isGuest) throw err('보기 전용(게스트)이라 저장할 수 없습니다 — 관리자로 들어가 주세요', { code: 'guest' }); };
-  return { indexPatch, recrypt, filePut, fileId, list, load, open, repoDeck, draftGet, draftPut, draftDel, keepPut, keepList, keepDel, save, remote, history, version, repo, setToken, media, meta, same, diff, pending };
+  return { listFailed: () => ixFail, indexPatch, recrypt, filePut, fileId, list, load, open, repoDeck, draftGet, draftPut, draftDel, keepPut, keepList, keepDel, save, remote, history, version, repo, setToken, media, meta, same, diff, pending };
 })();
