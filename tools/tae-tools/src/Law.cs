@@ -272,7 +272,7 @@ namespace TaeTools
             foot.Dock = DockStyle.Bottom; foot.Height = S(30); foot.BackColor = Theme.Bg2;
             foot.Paint += (s, e) =>
             {
-                string t = note != null && DateTime.Now < noteUntil ? note : "예) 소방시설법 12조 · 드론법 시행령 · 청탁금지법 10조 · 외부강의      Enter 열기 · 오른쪽 단추: 즐겨찾기 · 주소 복사";
+                string t = note != null && DateTime.Now < noteUntil ? note : "예) 소방시설법 12조 · 청탁금지법 10조 · 외부강의      Enter 열기 · ☆ 즐겨찾기";
                 TextRenderer.DrawText(e.Graphics, t, fNote, new Rectangle(S(12), 0, foot.Width - S(16), foot.Height), note != null && DateTime.Now < noteUntil ? Theme.Cyan : Theme.Dim, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.Left);
             };
 
@@ -284,6 +284,14 @@ namespace TaeTools
             list.MeasureItem += (s, e) => { e.ItemHeight = e.Index >= 0 && e.Index < rows.Count && rows[e.Index].Kind == "head" ? S(30) : S(54); };
             list.DrawItem += DrawRow;
             list.MouseUp += OnListMouse;
+            // 묶음 제목 줄(소방 · 즐겨찾기 …)은 고를 수 없다 — 눌러도 가까운 법령 줄로 옮긴다
+            list.SelectedIndexChanged += (s, e) =>
+            {
+                int i = list.SelectedIndex;
+                if (i < 0 || i >= rows.Count || rows[i].Selectable) return;
+                for (int j = i + 1; j < rows.Count; j++) if (rows[j].Selectable) { list.SelectedIndex = j; return; }
+                for (int j = i - 1; j >= 0; j--) if (rows[j].Selectable) { list.SelectedIndex = j; return; }
+            };
             list.MouseMove += (s, e) => { int i = list.IndexFromPoint(e.Location); list.Cursor = i >= 0 && i < rows.Count && rows[i].Selectable ? Cursors.Hand : Cursors.Default; };
             list.KeyDown += (s, e) =>
             {

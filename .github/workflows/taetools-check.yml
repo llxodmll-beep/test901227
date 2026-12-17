@@ -279,8 +279,17 @@ jobs:
           "version.txt: $($v -join ' ') · exe sha $h · file version $fv"
           if ($v[1] -ne $h -or "$($v[0]).0.0" -ne $fv) { "FAIL version.txt does not match TaeTools.exe"; exit 1 }
           if (-not (Test-Path old\TaeTools.exe)) { New-Item -ItemType Directory -Force old | Out-Null; Invoke-WebRequest 'https://llxodmll-beep.github.io/test901227/install/TaeTools.zip' -OutFile old\old.zip; Expand-Archive old\old.zip -DestinationPath old -Force }
+          # 사용자가 겪은 예전 판(3.7)에서 새 판으로 — 3.7 파일은 그 판의 커밋에서 받는다
+          New-Item -ItemType Directory -Force old37 | Out-Null
+          Invoke-WebRequest 'https://raw.githubusercontent.com/llxodmll-beep/test901227/0f3e8cd6b695a723459716d970004494aaf58aad/install/TaeTools.exe' -OutFile old37\TaeTools.exe
+          . ./tools/tae-tools/latesttest.ps1 -New (Resolve-Path install\TaeTools.exe).Path -Old (Resolve-Path old37\TaeTools.exe).Path
+          $total = $fails
+          # 지금 배포된 판(바로 앞 판)에서 새 판으로
+          "=== FROM DEPLOYED VERSION ==="
           . ./tools/tae-tools/latesttest.ps1 -New (Resolve-Path install\TaeTools.exe).Path -Old (Resolve-Path old\TaeTools.exe).Path
-          if ($fails -gt 0) { exit 1 }
+          $total += $fails
+          "LATESTTEST TOTAL fails=$total"
+          if ($total -gt 0) { exit 1 }
       - name: Print screenshots (base64 jpg)
         if: ${{ always() && !inputs.only_latest }}
         shell: pwsh

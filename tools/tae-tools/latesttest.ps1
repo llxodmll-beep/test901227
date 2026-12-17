@@ -1,10 +1,22 @@
 ﻿# 「껐다 켜도 늘 최신 판」 시험 — 실제 설치(체험판 아님)로, 사용자가 겪은 상황을 그대로 만들어 본다.
-#  예전 판(3.7)이 예전 자리에 깔려 있고, 자동 실행 · 시작 프로그램 바로가기가 받아 둔 예전 파일을 가리키는 상태에서
+#  예전 판(3.7 · 또는 바로 앞 판)이 예전 자리에 깔려 있고, 자동 실행 · 시작 프로그램 바로가기가 받아 둔 예전 파일을 가리키는 상태에서
 #  새 판을 열면 → 모두 새 판을 가리키는지, 켜면(재부팅 흉내) 새 판이 뜨는지, 예전 파일을 다시 열어도 새 판이 남는지,
 #  예전 판이 먼저 켜져 있어도 새 판이 이어 받는지, 새 판 저절로 받기(확인값 맞음 · 틀림)가 되는지.
 param([string]$New, [string]$Old)
 $ErrorActionPreference = 'Continue'
 $fails = 0
+$newV = (Get-Item $New).VersionInfo.FileVersion; $oldV = (Get-Item $Old).VersionInfo.FileVersion
+$guard = $oldV -ne '2.0.0.0'     # 3.8~ 은 더 새 판이 깔려 있으면 「예전 판입니다」 창을 띄우고 새 판을 연다
+"LATESTTEST old=$oldV new=$newV"
+Add-Type @'
+using System; using System.Runtime.InteropServices;
+public static class LT {
+  [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindow(string c, string t);
+  [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, int m, IntPtr w, IntPtr l);
+}
+'@
+# 「예전 판입니다」 안내 창의 [확인]을 누른다(사용자가 누르는 것과 같게)
+function PressOk { for ($i = 0; $i -lt 30; $i++) { $w = [LT]::FindWindow('#32770', 'TAE 업무 도구'); if ($w -ne [IntPtr]::Zero) { [LT]::PostMessage($w, 0x0111, [IntPtr]1, [IntPtr]::Zero) | Out-Null; return $true }; Start-Sleep -Milliseconds 300 }; return $false }
 function Check($ok, $what) { if ($ok) { "PASS $what" } else { "FAIL $what"; $script:fails++ } }
 $data = Join-Path $env:LOCALAPPDATA 'TaeTools'
 $app = Join-Path $data 'app\TaeTools.exe'
@@ -36,9 +48,10 @@ Set-ItemProperty $runKey -Name TaeTools -Value '"C:\oldcopy\TaeTools.exe"'
 Lnk (Join-Path $startup 'TAE old.lnk') 'C:\oldcopy\TaeTools.exe'
 Lnk (Join-Path $desk 'TaeTools old.lnk') $legacy
 Check ((LnkTarget (Join-Path $desk 'TaeTools old.lnk')) -ne '') 'setup: desktop shortcut to the old place made'
-Start-Process $legacy; Start-Sleep 8
+if ($guard) { New-Item -ItemType Directory -Force (Split-Path $app) | Out-Null; Copy-Item $Old $app -Force; Start-Process $app } else { Start-Process $legacy }
+Start-Sleep 8
 Show 'before'
-Check ((Running).Count -eq 1 -and (Running)[0].Ver -eq '2.0.0.0') 'setup: old version (3.7) is running from the old place'
+Check ((Running).Count -eq 1 -and (Running)[0].Ver -eq $oldV) "setup: old version ($oldV) is running from the old place"
 
 # ── 2. 새 판 파일을 연다(받은 곳: C:\dl) ──
 Start-Process 'C:\dl\TaeTools.exe'; Start-Sleep 14
@@ -46,7 +59,7 @@ KillInstallers
 Show 'after install'
 $r = Running
 Check ($r.Count -eq 1) 'install: exactly one TAE program runs'
-Check ($r.Count -ge 1 -and $r[0].Path -eq $app -and $r[0].Ver -eq '3.8.0.0') 'install: it is the new version from the install place'
+Check ($r.Count -ge 1 -and $r[0].Path -eq $app -and $r[0].Ver -eq $newV) 'install: it is the new version from the install place'
 Check ((Hash $app) -eq $newHash) 'install: install place holds the new file'
 $rv = (Get-ItemProperty $runKey -Name TaeTools -ErrorAction SilentlyContinue).TaeTools
 Check ($rv -eq "`"$app`"") "install: auto start points to the new place ($rv)"
@@ -63,25 +76,40 @@ $rv = ((Get-ItemProperty $runKey -Name TaeTools).TaeTools).Trim('"')
 Start-Process $rv; Start-Sleep 8
 Show 'reboot 1'
 $r = Running
-Check ($r.Count -eq 1 -and $r[0].Ver -eq '3.8.0.0') 'reboot: new version starts'
+Check ($r.Count -eq 1 -and $r[0].Ver -eq $newV) 'reboot: new version starts'
 
 # ── 4. 새 판이 켜진 채 예전에 받은 파일(3.7)을 다시 연다 ──
 Start-Process 'C:\oldcopy\TaeTools.exe'; Start-Sleep 14
 KillInstallers
 Show 'old opened'
 $r = Running
-Check ($r.Count -eq 1 -and $r[0].Path -eq $app -and $r[0].Ver -eq '3.8.0.0') 'old file opened: new version keeps running'
+Check ($r.Count -eq 1 -and $r[0].Path -eq $app -and $r[0].Ver -eq $newV) 'old file opened: new version keeps running'
 Check ((Hash $app) -eq $newHash) 'old file opened: install place still new'
 
 # ── 5. 예전 판이 먼저 켜져 있을 때(예전 자리 파일이 예전 판으로 덮인 뒤) 새 판이 켜지면 이어 받는다 ──
+#     (3.8~ 의 예전 판은 새 판이 깔려 있으면 켜지지 않고 안내 창 → [확인] → 새 판을 연다)
 KillAll
+if ($guard) {
+  Copy-Item $Old $legacy -Force
+  Start-Process $legacy
+  Check (PressOk) 'old place (guarded old version): shows the "older version" notice'
+  Start-Sleep 10
+  KillInstallers
+  Show 'guarded old -> new'
+  $r = Running
+  Check ($r.Count -eq 1 -and $r[0].Path -eq $app -and $r[0].Ver -eq $newV) 'old place (guarded old version): new version from the install place runs'
+  KillAll
+  Start-Process $app; Start-Sleep 10
+  Check ((Hash $legacy) -eq $newHash) 'old place refilled with the new file on next start'
+  Show 'after refill'
+} else {
 Copy-Item $Old $legacy -Force
 Start-Process $legacy; Start-Sleep 8
 Show 'old first'
 Start-Process $app; Start-Sleep 14
 Show 'new after old'
 $r = Running
-Check ($r.Count -eq 1 -and $r[0].Path -eq $app -and $r[0].Ver -eq '3.8.0.0') 'old running first: new version takes over'
+Check ($r.Count -eq 1 -and $r[0].Path -eq $app -and $r[0].Ver -eq $newV) 'old running first: new version takes over'
 Check ((Hash $legacy) -eq $newHash) 'old running first: old place refilled with the new file'
 
 # ── 6. 바탕화면 바로가기(예전 자리)를 눌러도 새 판 ──
@@ -90,7 +118,9 @@ Start-Process $legacy; Start-Sleep 12
 KillInstallers
 Show 'legacy shortcut'
 $r = Running
-Check ($r.Count -eq 1 -and $r[0].Path -eq $app -and $r[0].Ver -eq '3.8.0.0') 'old-place shortcut: new version from the install place'
+Check ($r.Count -eq 1 -and $r[0].Path -eq $app -and $r[0].Ver -eq $newV) 'old-place shortcut: new version from the install place'
+
+}
 
 # ── 7. 새 판 저절로 받기 ──
 $srv = Join-Path $env:RUNNER_TEMP 'upd'; New-Item -ItemType Directory -Force $srv | Out-Null
@@ -119,7 +149,7 @@ $log = Get-Content (Join-Path $data 'update.log') -Raw -Encoding utf8 -ErrorActi
 Check ($log -match '확인값이 맞지 않아') 'auto update: wrong checksum is rejected'
 Check (-not (Test-Path (Join-Path $data 'update\TaeTools.exe'))) 'auto update: rejected file not saved'
 # 같은 판이면 아무것도 안 한다
-Set-Content (Join-Path $srv 'version.txt') "3.8`n$sha`n" -NoNewline -Encoding ascii
+Set-Content (Join-Path $srv 'version.txt') "$($newV -replace '\.0\.0$', '')`n$sha`n" -NoNewline -Encoding ascii
 KillAll
 Remove-Item (Join-Path $data 'update.log') -ErrorAction SilentlyContinue
 Start-Process $app; Start-Sleep 20
