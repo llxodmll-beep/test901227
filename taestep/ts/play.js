@@ -8,6 +8,13 @@
   const q = new URLSearchParams(location.search); const id = q.get('deck') || '';
   const ALONE = !!window.TS_DECK, EMBED = !!q.get('embed') && window.parent !== window; // 단독 HTML · 편집 화면 안에서 띄운 발표
   const deck = window.TS_DECK || (id ? await TSStore.load(id) : null);
+  const drone = id === '현장지휘관의 두 번째 눈 드론 활용 전략';
+  if (drone && !deck?.locked && (!Array.isArray(deck?.slides) || !deck.slides.length)) {
+    const empty = Array.isArray(deck?.slides);
+    document.body.innerHTML = `<div class="empty-page"><h1>${empty ? '발표할 슬라이드가 없습니다' : '교안을 불러오지 못했습니다'}</h1><p>${empty ? '목록에서 다른 교안을 선택하세요.' : '연결 상태를 확인하고 다시 시도하세요.'}</p><button class="btn pri">다시 시도</button> <a href="./#slides">목록으로</a></div>`;
+    document.querySelector('button').onclick = () => location.reload();
+    return;
+  }
   if (deck && deck.locked) { document.body.innerHTML = '<div class="empty-page"><h1>잠긴 폴더의 교안입니다</h1><p>내용이 암호화되어 있어 관리자만 열 수 있습니다.</p><p class="row" style="justify-content:center;gap:10px"><button class="btn pri" id="gIn">관리자로 들어가기</button><a class="btn ghost" href="./#slides">목록으로</a></p></div>'; document.getElementById('gIn').onclick = () => TSAccess.askLogin(() => location.reload()); return; }
   if (!deck || !Array.isArray(deck.slides) || !deck.slides.length) { document.body.innerHTML = '<div class="empty-page"><h1>교안을 찾지 못했습니다</h1><p><a href="./#slides">목록으로 돌아가기</a></p></div>'; return; }
   /* 보기 전용(게스트): 발표만. 잠근 폴더의 교안과 인쇄(PDF · 유인물)는 관리자만 */
@@ -57,6 +64,22 @@
 
   /* ---------- 발표 ---------- */
   const stage = $('stage'), wrap = $('wrap');
+  if (drone) stage.addEventListener('error', ({target: media}) => {
+    if (!media.matches('img.ts-img, video') || !media.src) return;
+    const slide = media.closest('[data-index]');
+    if (!slide || slide.querySelector('.media-retry')) return;
+    const retry = document.createElement('button');
+    retry.className = 'media-retry';
+    retry.style.cssText = 'position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:9999;background:#101720;color:white;border:1px solid #899CAA;padding:14px 24px;font-size:28px;pointer-events:auto;cursor:pointer';
+    retry.textContent = (media.matches('video') ? '영상' : '이미지') + ' 로드 실패 · 다시 시도';
+    retry.onclick = e => {
+      e.stopPropagation();
+      retry.remove();
+      if (media.matches('video')) media.load();
+      else media.src = media.src;
+    };
+    slide.appendChild(retry);
+  }, true);
   if (q.get('motion') === '0') stage.classList.add('no-motion');
   const els = S.map((s, i) => { const el = TS.slideEl(deck, s, i, N); stage.appendChild(el); return el; });
   /* ---------- 영상 미리 받기(2026-12-14) ----------
