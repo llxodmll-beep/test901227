@@ -1,4 +1,4 @@
-// 센터 로고 단추 하나 — 누르면 입체 단추 세 개(파일 찾기 · 업무 달력 · 파일 주고받기)가
+// 센터 로고 단추 하나 — 누르면 입체 단추 네 개(파일 찾기 · 업무 달력 · 파일 주고받기 · 법령 찾기)가
 // 화면 안쪽으로 부채꼴로 펼쳐진다. 끌어서 어디든 옮김.
 using System;
 using System.Collections.Generic;
@@ -24,7 +24,7 @@ namespace TaeTools
         Point mainLoc;                           // 로고 단추의 화면 위치(왼쪽 위)
         bool expanded;                           // 펼친 상태(목표)
         float t;                                 // 펼침 정도 0~1(그리는 중)
-        int hover = -1;                          // 0 = 로고, 1 = 파일 찾기, 2 = 업무 달력, 3 = 파일 주고받기
+        int hover = -1;                          // 0 = 로고, 1 = 파일 찾기, 2 = 업무 달력, 3 = 파일 주고받기, 4 = 법령 찾기
         bool pressed, dragging, ignoreUp;
         int downHit = -1, downTick, lastToggleTick = -100000, lastClickToggleTick = -100000;
         Point lastClickPt;
@@ -41,17 +41,17 @@ namespace TaeTools
         readonly ToolTip tip = new ToolTip();
         readonly ContextMenuStrip menu = new ContextMenuStrip();
         ToolStripMenuItem miAuto, miAlarm, miAll, miSmall, miNormal, miLarge;
-        const int HK_FIND = 7301, HK_CAL = 7302, HK_SEND = 7306;
-        public bool HkFind, HkCal, HkSend;
-        const int N = 3;                         // 펼치는 단추 수
+        const int HK_FIND = 7301, HK_CAL = 7302, HK_SEND = 7306, HK_LAW = 7307;
+        public bool HkFind, HkCal, HkSend, HkLaw;
+        const int N = 4;                         // 펼치는 단추 수
         static Bitmap[] imgs;
         Rectangle win;                           // 지금 창의 화면 위치 · 크기
         readonly Rectangle[] itemR = new Rectangle[N + 1];   // 창 안에서 단추 자리(펼친 끝 기준)
         readonly Rectangle[] labelR = new Rectangle[N + 1];
         const bool ShowLabels = false;          // 펼친 단추 옆 이름표(사용자 결정 2026-12-12: 안 띄움)
-        static readonly string[] Names = { "", "파일 찾기", "업무 달력", "파일 주고받기" };
-        static readonly string[] Keys_ = { "", "Ctrl+Alt+F", "Ctrl+Alt+D", "Ctrl+Alt+S" };
-        static readonly string[] OpenNames = { "", "find", "cal", "send" };
+        static readonly string[] Names = { "", "파일 찾기", "업무 달력", "파일 주고받기", "법령 찾기" };
+        static readonly string[] Keys_ = { "", "Ctrl+Alt+F", "Ctrl+Alt+D", "Ctrl+Alt+S", "Ctrl+Alt+L" };
+        static readonly string[] OpenNames = { "", "find", "cal", "send", "law" };
         Font fLabel, fKey;
 
         public Dock(Host host)
@@ -68,7 +68,7 @@ namespace TaeTools
             Bounds = win;
             fLabel = new Font("Malgun Gothic", 10f, FontStyle.Bold);
             fKey = new Font("Segoe UI", 8f);
-            if (imgs == null) imgs = new[] { null, Res("dock-search.png"), Res("dock-cal.png"), Res("dock-send.png") };
+            if (imgs == null) imgs = new[] { null, Res("dock-search.png"), Res("dock-cal.png"), Res("dock-send.png"), Res("dock-law.png") };
             anim.Tick += (s, e) => Step();
             busyTimer.Tick += (s, e) => { if (!host.Busy) busyTimer.Stop(); Render(); };
             BuildMenu();
@@ -208,13 +208,14 @@ namespace TaeTools
             HkFind = Native.RegisterHotKey(Handle, HK_FIND, 0x1 | 0x2 | 0x4000, (uint)Keys.F);
             HkCal = Native.RegisterHotKey(Handle, HK_CAL, 0x1 | 0x2 | 0x4000, (uint)Keys.D);
             HkSend = Native.RegisterHotKey(Handle, HK_SEND, 0x1 | 0x2 | 0x4000, (uint)Keys.S);
+            HkLaw = Native.RegisterHotKey(Handle, HK_LAW, 0x1 | 0x2 | 0x4000, (uint)Keys.L);
             Render();
             Trace("ready main=" + C(new Rectangle(mainLoc, new Size(px, px))));
         }
 
         protected override void OnFormClosed(FormClosedEventArgs e)
         {
-            foreach (int id in new[] { HK_FIND, HK_CAL, HK_SEND }) Native.UnregisterHotKey(Handle, id);
+            foreach (int id in new[] { HK_FIND, HK_CAL, HK_SEND, HK_LAW }) Native.UnregisterHotKey(Handle, id);
             base.OnFormClosed(e);
         }
 
@@ -226,6 +227,7 @@ namespace TaeTools
                 if (id == HK_FIND) { host.Find.ShowSearch(); return; }
                 if (id == HK_CAL) { host.Plan.ToggleMain(host.Plan.MainActive); return; }
                 if (id == HK_SEND) { host.OpenSend(Center); return; }
+                if (id == HK_LAW) { host.ShowLaw(); return; }
             }
             base.WndProc(ref m);
         }
@@ -653,6 +655,7 @@ namespace TaeTools
                 case 1: host.Find.ShowSearch(); break;
                 case 2: host.Plan.ShowMain(); break;
                 case 3: host.OpenSend(Center); break;
+                case 4: host.ShowLaw(); break;
             }
         }
 
@@ -684,6 +687,7 @@ namespace TaeTools
             menu.Items.Add("파일 찾기        Ctrl + Alt + F", null, (s, e) => host.Find.ShowSearch());
             menu.Items.Add("업무 달력        Ctrl + Alt + D", null, (s, e) => host.Plan.ShowMain());
             menu.Items.Add("파일 주고받기    Ctrl + Alt + S", null, (s, e) => host.OpenSend(Center));
+            menu.Items.Add("법령 찾기    Ctrl + Alt + L", null, (s, e) => host.ShowLaw());
             menu.Items.Add(new ToolStripSeparator());
             var find = new ToolStripMenuItem("파일 찾기 설정");
             find.DropDownItems.Add("파일 목록 새로 만들기", null, (s, e) => host.Find.StartScan(0));
@@ -721,10 +725,10 @@ namespace TaeTools
             menu.Items.Add(new ToolStripSeparator());
             menu.Items.Add("정보 (판 " + Host.Version + ")", null, (s, e) => MessageBox.Show(
                 Host.Title + " 판 " + Host.Version + "\n\n" +
-                "· 로고 단추를 누르면 세 단추가 펼쳐집니다(위에서부터 파일 찾기 · 업무 달력 · 파일 주고받기).\n" +
+                "· 로고 단추를 누르면 네 단추가 펼쳐집니다(위에서부터 파일 찾기 · 업무 달력 · 파일 주고받기 · 법령 찾기).\n" +
                 "· 로고 단추는 끌어서 화면 어디로든 옮길 수 있습니다.\n" +
                 "· 새 판이 나오면 저절로 바뀝니다(쓰는 중이면 손을 뗄 때까지 기다림).\n" +
-                "· 단축키: 파일 찾기 Ctrl+Alt+F · 업무 달력 Ctrl+Alt+D · 파일 주고받기 Ctrl+Alt+S\n" +
+                "· 단축키: 파일 찾기 Ctrl+Alt+F · 업무 달력 Ctrl+Alt+D · 파일 주고받기 Ctrl+Alt+S · 법령 찾기 Ctrl+Alt+L\n" +
                 HotkeyNote() + "\n" +
                 "파일 목록: " + QF.App.DataDir + "\n일정 · 설정: " + TP.App.DataDir, Host.Title));
             menu.Items.Add("끝내기", null, (s, e) => host.Quit());
@@ -734,7 +738,7 @@ namespace TaeTools
         string HotkeyNote()
         {
             var bad = new List<string>();
-            if (!HkFind) bad.Add("F"); if (!HkCal) bad.Add("D"); if (!HkSend) bad.Add("S");
+            if (!HkFind) bad.Add("F"); if (!HkCal) bad.Add("D"); if (!HkSend) bad.Add("S"); if (!HkLaw) bad.Add("L");
             return bad.Count == 0 ? "" : "  (다른 프로그램이 이미 쓰고 있어 안 되는 단축키: Ctrl+Alt+" + string.Join(", ", bad) + " — 단추로 여세요)\n";
         }
 

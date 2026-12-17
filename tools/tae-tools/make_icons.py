@@ -1,4 +1,4 @@
-# TAE 업무 도구 — 펼쳐지는 입체 단추 그림 세 개(파일 찾기 · 업무 달력 · 파일 주고받기)
+# TAE 업무 도구 — 펼쳐지는 입체 단추 그림 네 개(파일 찾기 · 업무 달력 · 파일 주고받기 · 법령 찾기)
 #  남색 유리구슬(위 광택 · 아래 청록 반사광) 위에 입체 돋보기 / 입체 달력장.
 #  달력장의 날짜 숫자는 프로그램이 그날그날 그린다(PAGE 비율을 Dock.cs 와 맞춤).
 import os, sys
@@ -170,6 +170,38 @@ def send_glyph():
         lay = Image.alpha_composite(lay, mask_layer((255, 255, 255), ImageChops.multiply(ImageChops.subtract(m, m.filter(ImageFilter.MinFilter(9))), top)))
     return lay
 
+def law_glyph():
+    """법령 찾기: 크롬 기둥 저울 + 주황 접시 두 개"""
+    lay = Image.new('RGBA', (S, S), (0, 0, 0, 0))
+    cx = S * 0.5
+    beam_y = S * 0.33
+    # 기둥 · 받침 · 가로대 모양
+    post = Image.new('L', (S, S), 0); d = ImageDraw.Draw(post)
+    d.rounded_rectangle([cx - S * 0.022, beam_y - S * 0.03, cx + S * 0.022, S * 0.70], S * 0.015, fill=255)
+    d.rounded_rectangle([cx - S * 0.14, S * 0.68, cx + S * 0.14, S * 0.735], S * 0.025, fill=255)
+    d.ellipse([cx - S * 0.04, beam_y - S * 0.10, cx + S * 0.04, beam_y - S * 0.02], fill=255)
+    d.rounded_rectangle([S * 0.20, beam_y - S * 0.017, S * 0.80, beam_y + S * 0.017], S * 0.015, fill=255)
+    # 줄(가는 선)
+    strings = Image.new('L', (S, S), 0); ds = ImageDraw.Draw(strings)
+    pans = Image.new('L', (S, S), 0); dp = ImageDraw.Draw(pans)
+    for px_ in (0.255, 0.745):
+        x = S * px_; top = (x, beam_y + S * 0.01); py = S * 0.56
+        ds.line([top, (x - S * 0.10, py)], fill=255, width=int(S * 0.009))
+        ds.line([top, (x + S * 0.10, py)], fill=255, width=int(S * 0.009))
+        dp.chord([x - S * 0.125, py - S * 0.075, x + S * 0.125, py + S * 0.075], 0, 180, fill=255)
+    allm = ImageChops.lighter(ImageChops.lighter(post, strings), pans)
+    lay = Image.alpha_composite(lay, soft_shadow(allm, S * 0.012, S * 0.03, S * 0.02, 160))
+    lay.paste(vgrad((0, beam_y - S * 0.1, 0, S * 0.74), (250, 252, 255), (120, 135, 160)), (0, 0), post)
+    lay.paste(vgrad((0, beam_y, 0, S * 0.56), (235, 240, 250), (150, 165, 190)), (0, 0), strings)
+    lay.paste(vgrad((0, S * 0.56, 0, S * 0.64), (255, 170, 100), (210, 88, 22)), (0, 0), pans)
+    # 접시 윗면 빛
+    hl = Image.new('L', (S, S), 0); dh = ImageDraw.Draw(hl)
+    for px_ in (0.255, 0.745):
+        x = S * px_; py = S * 0.56
+        dh.line([(x - S * 0.10, py + S * 0.006), (x + S * 0.10, py + S * 0.006)], fill=150, width=int(S * 0.012))
+    lay = Image.alpha_composite(lay, mask_layer((255, 255, 255), hl.filter(ImageFilter.GaussianBlur(S * 0.004))))
+    return lay
+
 def make(glyph):
     img = sphere()
     img = Image.alpha_composite(img, glyph)
@@ -181,10 +213,11 @@ if __name__ == '__main__':
     a = make(search_glyph()); a.save(os.path.join(out, 'dock-search.png'))
     b = make(cal_glyph()); b.save(os.path.join(out, 'dock-cal.png'))
     c = make(send_glyph()); c.save(os.path.join(out, 'dock-send.png'))
+    l = make(law_glyph()); l.save(os.path.join(out, 'dock-law.png'))
     if len(sys.argv) > 1:
-        bg = Image.new("RGBA", (1000, 300), (12, 20, 40, 255))
-        for i, im in enumerate([a, b, c]):
+        bg = Image.new("RGBA", (1260, 300), (12, 20, 40, 255))
+        for i, im in enumerate([a, b, c, l]):
             s2 = im.resize((240, 240), Image.LANCZOS); bg.paste(s2, (20 + i * 260, 30), s2)
-        s3 = a.resize((64, 64), Image.LANCZOS); bg.paste(s3, (800, 40), s3)
-        s4 = c.resize((64, 64), Image.LANCZOS); bg.paste(s4, (880, 40), s4)
+        s3 = a.resize((64, 64), Image.LANCZOS); bg.paste(s3, (1060, 40), s3)
+        s4 = c.resize((64, 64), Image.LANCZOS); bg.paste(l.resize((64, 64), Image.LANCZOS), (1140, 40), l.resize((64, 64), Image.LANCZOS))
         bg.save(os.path.join(sys.argv[1], 'dockicons.png'))

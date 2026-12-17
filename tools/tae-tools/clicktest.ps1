@@ -96,7 +96,10 @@ $totalClicks = 0
 foreach ($size in $Sizes) {
   foreach ($spot in $spots.Keys) {
     if ($Only.Count -and -not ($Only -contains $spot)) { continue }
-    Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep -Milliseconds 600
+    # 앞 판을 끄고 완전히 사라질 때까지 기다린다(끝나는 중인 프로그램이 실행 표시를 쥐고 있으면 새로 켠 것이 바로 끝난다)
+    Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process -Force
+    for ($w = 0; $w -lt 50 -and @(Get-Process TaeTools -ErrorAction SilentlyContinue).Count; $w++) { Start-Sleep -Milliseconds 100 }
+    Start-Sleep -Milliseconds 400
     Remove-Item $trace -ErrorAction SilentlyContinue
     "size=$size", "x=$($spots[$spot][0])", "y=$($spots[$spot][1])" | Set-Content $ini
     $script:mark = 0
@@ -117,16 +120,17 @@ foreach ($size in $Sizes) {
       $lay = $res[1]
       if (-not $lay) { Check 'layout' $false; continue }
       $sat = @{}; $lab = @{}; $gap = @{}
-      for ($k = 1; $k -le 3; $k++) { $sat[$k] = P $lay["sat$k"]; $lab[$k] = P $lay["lab$k"]; $gap[$k] = P $lay["gap$k"] }
+      $nSat = @(1..4 | Where-Object { $lay["sat$_"] }).Count     # 예전 판(단추 3개)도 같은 시험으로
+      for ($k = 1; $k -le $nSat; $k++) { $sat[$k] = P $lay["sat$k"]; $lab[$k] = P $lay["lab$k"]; $gap[$k] = P $lay["gap$k"] }
       $s1 = $sat[1]; $s2 = $sat[2]; $g1 = $gap[1]; $g2 = $gap[2]
-      for ($k = 1; $k -le 3; $k++) {
+      for ($k = 1; $k -le $nSat; $k++) {
         $q = $sat[$k]; $h = [int]($q[2] / 2)
         Check "sat$k fully on screen" ($q[0] - $h -ge $wa.Left -and $q[0] + $h -le $wa.Right -and $q[1] - $h -ge $wa.Top -and $q[1] + $h -le $wa.Bottom)
         Check "sat$k clear of logo" ([Math]::Sqrt([Math]::Pow($q[0] - $mx, 2) + [Math]::Pow($q[1] - $my, 2)) -ge $r + $h)
-        for ($j = $k + 1; $j -le 3; $j++) { $o = $sat[$j]; Check "sat$k/sat$j no overlap" ([Math]::Sqrt([Math]::Pow($q[0] - $o[0], 2) + [Math]::Pow($q[1] - $o[1], 2)) -ge $h + [int]($o[2] / 2)) }
+        for ($j = $k + 1; $j -le $nSat; $j++) { $o = $sat[$j]; Check "sat$k/sat$j no overlap" ([Math]::Sqrt([Math]::Pow($q[0] - $o[0], 2) + [Math]::Pow($q[1] - $o[1], 2)) -ge $h + [int]($o[2] / 2)) }
       }
       if ($round -eq 1 -and $size -ne 'normal') { Shot "click-$size-$spot" }
-      $names = @{1 = 'find'; 2 = 'cal'; 3 = 'send' }
+      $names = @{1 = 'find'; 2 = 'cal'; 3 = 'send'; 4 = 'law' }
       Mark; Click $s1[0] $s1[1]; $totalClicks++; Check 'satellite find' ([bool](WaitFor 'open find')); Collapsed
       # 2) 둥근 가장자리(대각선 4곳, 반지름 85%) 누르기 → 펼침 → 업무 달력 이름표
       $kk = 1
@@ -136,7 +140,7 @@ foreach ($size in $Sizes) {
         $ex = [int]($mx + [Math]::Cos($rad) * $r * 0.85); $ey = [int]($my + [Math]::Sin($rad) * $r * 0.85)
         $res = Expand $ex $ey; $totalClicks++
         Check "edge click $ang" ([bool]$res[0])
-        $ki = (($kk - 2) % 3) + 1
+        $ki = (($kk - 2) % $nSat) + 1
         $t = $lab[$ki]; Mark; Click $t[0] $t[1]; $totalClicks++; Check "sat edge-zone $($names[$ki]) after edge $ang" ([bool](WaitFor "open $($names[$ki])")); Collapsed
       }
       # 3) 흔들린 클릭(누른 채 5~6px 움직임) → 끌기가 아니라 펼침 → 단추와 이름표 사이 틈 누르기
@@ -205,8 +209,8 @@ foreach ($size in $Sizes) {
       Mark; Click $fx $fy; $totalClicks++
       Check 'outside click collapses' ([bool](WaitFor '^-?\d+ collapse'))
       Collapsed
-      # 11) 사람처럼: 로고 누르고 0.25~0.5초 뒤 마우스를 천천히 옮겨 세 단추를 차례로(매번 다시 펼침)
-      for ($k = 1; $k -le 3; $k++) {
+      # 11) 사람처럼: 로고 누르고 0.25~0.6초 뒤 마우스를 천천히 옮겨 네 단추를 차례로(매번 다시 펼침)
+      for ($k = 1; $k -le $nSat; $k++) {
         Mark; Click $mx $my; $totalClicks++
         Start-Sleep -Milliseconds (180 + 90 * $k)
         $lay2 = Layout

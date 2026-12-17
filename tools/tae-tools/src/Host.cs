@@ -1,4 +1,4 @@
-// 세 기능(파일 찾기 · 업무 달력 · 파일 주고받기)을 한 프로그램 안에서 함께 돌린다
+// 네 기능(파일 찾기 · 업무 달력 · 파일 주고받기 · 법령 찾기)을 한 프로그램 안에서 함께 돌린다
 using System;
 using System.IO;
 using System.Windows.Forms;
@@ -11,7 +11,7 @@ namespace TaeTools
     class Host : ApplicationContext
     {
         public const string Title = "TAE 업무 도구";
-        public const string Version = "3.8";
+        public const string Version = "3.9";
         public static readonly string DataDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TaeTools");
         const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
 
@@ -34,6 +34,7 @@ namespace TaeTools
             {
                 QF.SearchForm.Trace = Dock.Trace;
                 if (Environment.GetEnvironmentVariable("TAETOOLS_TRACE_NOOPEN") == "1") QF.SearchForm.OpenHook = p => Dock.Trace("fileopen " + p);
+                if (Environment.GetEnvironmentVariable("TAETOOLS_TRACE_NOOPEN") == "1") LawForm.OpenHook = u => { };
             }
             Find = new QF.App(query);
             Plan = new TP.App(demo);
@@ -42,6 +43,34 @@ namespace TaeTools
         }
 
         public bool Busy { get { return Find.Scanning; } }
+
+        // ── 법령 찾기 ─────────────────────────────────────
+        LawForm law;
+        public LawForm Law { get { if (law == null || law.IsDisposed) law = new LawForm(this); return law; } }
+        public void ShowLaw() { Law.ShowNear(Dock.MainBounds); }
+
+        /// <summary>인터넷 화면을 연다: 기본 브라우저가 크롬 계열이면 주소창 없는 넓은 앱 창, 아니면(또는 plain) 보통 창</summary>
+        public void OpenWeb(string url, bool plain)
+        {
+            try
+            {
+                string exe = plain ? null : AppBrowser();
+                if (exe != null)
+                {
+                    var wa = Screen.FromPoint(Dock.Center).WorkingArea;
+                    int w = Math.Min(1180, wa.Width - 40), h = Math.Min(980, wa.Height - 40);
+                    int x = wa.Left + (wa.Width - w) / 2, y = wa.Top + (wa.Height - h) / 2;
+                    string args = "--app=\"" + url + "\" --window-size=" + w + "," + h + " --window-position=" + x + "," + y;
+                    System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(exe, args) { UseShellExecute = false });
+                    return;
+                }
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(url) { UseShellExecute = true });
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("인터넷 창을 열지 못했습니다.\n" + ex.Message + "\n\n인터넷 창에서 직접 여세요:\n" + url, Title);
+            }
+        }
 
         // ── 파일 주고받기: TAESTEP 전송함을 작은 앱 창으로 연다 ──────────────────
         // 전송함은 브라우저 안의 TAESTEP(관리자 로그인 · GitHub 연결이 그 브라우저에 저장됨)이 하므로,
@@ -112,6 +141,7 @@ namespace TaeTools
         {
             try { Find.Quit(); } catch { }
             try { Plan.Quit(); } catch { }
+            try { if (law != null) { law.Dispose(); } } catch { }
             try { Dock.Close(); } catch { }
             ExitThread();
         }

@@ -45,7 +45,10 @@ namespace TaeTools
             string quickText = null;
             int ki = Array.IndexOf(args, "--quick");
             if (ki >= 0 && ki + 1 < args.Length) quickText = args[ki + 1];
-            string open = quickText != null ? "quick" : args.Contains("--expand") ? "expand" : args.Contains("--send") ? "send" : args.Contains("--week") ? "week" : args.Contains("--cal") ? "cal" : args.Contains("--edit") ? "edit" : args.Contains("--setup") ? "setup" : args.Contains("--jump") ? "jump" : null;
+            string lawText = null;
+            int li = Array.IndexOf(args, "--law");
+            if (li >= 0) lawText = li + 1 < args.Length && !args[li + 1].StartsWith("--") ? args[li + 1] : "";
+            string open = lawText != null ? "law" : quickText != null ? "quick" : args.Contains("--expand") ? "expand" : args.Contains("--send") ? "send" : args.Contains("--week") ? "week" : args.Contains("--cal") ? "cal" : args.Contains("--edit") ? "edit" : args.Contains("--setup") ? "setup" : args.Contains("--jump") ? "jump" : null;
 
             try { QuickFind.Native.SetProcessDPIAware(); } catch { }
             Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
@@ -98,6 +101,7 @@ namespace TaeTools
                         t.Stop();
                         if (open == "expand") host.Dock.SetExpanded(true);
                         else if (open == "send") host.OpenSend(host.Dock.Center);
+                        else if (open == "law") { host.ShowLaw(); if (lawText.Length > 0) host.Law.SetQuery(lawText); }
                         else
                         {
                             host.Plan.ShowMain();
@@ -388,10 +392,12 @@ namespace TaeTools
         static int SelfTest(string root, string outFile)
         {
             int a = QuickFind.Program.SelfTest(root, outFile + ".find.txt");
+            int lawFail = LawTest(outFile + ".law.txt");
             int b = TaePlan.Program.SelfTest(outFile + ".plan.txt");
             var sb = new StringBuilder();
             sb.AppendLine("find: " + (a == 0 ? "ALL PASS" : "FAIL"));
             sb.AppendLine("plan: " + (b == 0 ? "ALL PASS" : "FAIL"));
+            sb.AppendLine("law: " + (lawFail == 0 ? "ALL PASS" : "FAIL " + lawFail));
             try
             {
                 TaePlan.App.Hosted = true; QuickFind.App.Hosted = true;
@@ -402,7 +408,41 @@ namespace TaeTools
             catch (Exception ex) { sb.AppendLine("dock: ERROR " + ex); b = 1; }
             File.WriteAllText(outFile, sb.ToString(), Encoding.UTF8);
             Console.WriteLine(sb.ToString());
-            return a == 0 && b == 0 ? 0 : 1;
+            return a == 0 && b == 0 && lawFail == 0 ? 0 : 1;
+        }
+
+        /// <summary>법령 찾기: 이름 · 약칭 · 조문을 알아보는지</summary>
+        static int LawTest(string outFile)
+        {
+            var sb = new StringBuilder(); int fail = 0;
+            var none = new List<string[]>();
+            Action<bool, string> check = (ok, name) => { sb.AppendLine((ok ? "PASS " : "FAIL ") + name); if (!ok) fail++; };
+            Func<string, LawRow> first = q => LawBook.Rows(q, none, none)[0];
+            Func<string, string, string> url = (n, j) => LawBook.LawUrl(n, j);
+            check(first("소방시설법 12조").Url == url("소방시설 설치 및 관리에 관한 법률", "제12조"), "약칭 + 조: 소방시설법 12조");
+            check(first("소방시설법 시행령 15조의2").Url == url("소방시설 설치 및 관리에 관한 법률 시행령", "제15조의2"), "시행령 + 조의2");
+            check(first("소방시설법령 제15조").Url == url("소방시설 설치 및 관리에 관한 법률 시행령", "제15조"), "약칭령");
+            check(first("청탁금지법 10조").Url == url("부정청탁 및 금품등 수수의 금지에 관한 법률", "제10조"), "청탁금지법 10조");
+            check(first("드론법").Url == url("드론 활용의 촉진 및 기반조성에 관한 법률", null), "드론법");
+            check(first("드론법 시행규칙").Url == url("드론 활용의 촉진 및 기반조성에 관한 법률 시행규칙", null), "드론법 시행규칙");
+            check(first("항공안전법 제 127 조").Url == url("항공안전법", "제127조"), "띄어 쓴 제 127 조");
+            check(first("소방 기본법 16조 의 2 1항").Url == url("소방기본법", "제16조의2"), "띄어쓰기 · 항 무시");
+            check(first("119구조구급에 관한 법률 3조").Url == url("119구조ㆍ구급에 관한 법률", "제3조"), "가운뎃점 없이");
+            check(first("구조구급법").Url == url("119구조ㆍ구급에 관한 법률", null), "구조구급법");
+            check(first("현장지휘").Url == url("긴급구조대응활동 및 현장지휘에 관한 규칙", null), "현장지휘 → 규칙");
+            var r = LawBook.Rows("외부강의", none, none);
+            check(r[0].Kind == "name" && r[1].Kind == "body" && r[1].Url == LawBook.BodySearchUrl("외부강의"), "모르는 낱말 → 이름 · 조문 내용 검색");
+            r = LawBook.Rows("건축법 11조", none, none);
+            check(r[0].Kind == "guess" && r[0].Url == url("건축법", "제11조"), "목록에 없는 법 + 조 → 그 이름으로 열기");
+            r = LawBook.Rows("", none, none);
+            check(r[0].Kind == "head" && r.Count(x => x.Kind == "law") == LawBook.All.Count, "빈 칸 → 법령 목록 전부");
+            r = LawBook.Rows("", new List<string[]> { new[] { "즐찾", LawBook.Base + "법령/a" } }, none);
+            check(r[0].Title == "즐겨찾기" && r[1].Title == "즐찾", "즐겨찾기 맨 위");
+            check(LawBook.LawUrl("소방기본법", "제16조의2") == "https://www.law.go.kr/법령/%EC%86%8C%EB%B0%A9%EA%B8%B0%EB%B3%B8%EB%B2%95/%EC%A0%9C16%EC%A1%B0%EC%9D%982", "주소 모양");
+            check(LawBook.All.Select(l => l.Name).Distinct().Count() == LawBook.All.Count, "법령 이름 겹침 없음");
+            File.WriteAllText(outFile, sb.ToString(), Encoding.UTF8);
+            Console.Write(sb.ToString());
+            return fail;
         }
     }
 }
