@@ -1,6 +1,6 @@
 ---
 name: gpt-image
-description: ChatGPT 이미지 엔진(OpenAI chatgpt-image-latest)으로 그림을 만들어 교안·문서에 넣는다. 사용자가 "그림/이미지/일러스트/삽화를 만들어 줘", "ChatGPT로 그려 줘", 교안 장의 그림을 바꿔 달라고 할 때 사용. "소방 기동복"이 나오면 6장의 고정 복장(주황+남색 기동복)으로 그린다. SVG 로 직접 그리기 전에 이 도구를 먼저 쓴다.
+description: (2순위 — 먼저 codex-image 스킬) ChatGPT 이미지 엔진(OpenAI API chatgpt-image-latest)으로 그림을 만들어 교안·문서에 넣는다. 사용자가 "그림/이미지/일러스트/삽화를 만들어 줘", "ChatGPT로 그려 줘", 교안 장의 그림을 바꿔 달라고 할 때 사용. "소방 기동복"이 나오면 6장의 고정 복장(주황+남색 기동복)으로 그린다. SVG 로 직접 그리기 전에 이 도구를 먼저 쓴다.
 ---
 
 # gpt-image — Claude 가 ChatGPT 이미지 엔진을 불러 그림 만들기
