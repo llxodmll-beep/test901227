@@ -823,3 +823,10 @@ body.home .hm-empty p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.6; }
 /* ---------- 2026-12-17 꾸밈 걷어내기: 흐르는 그라데이션 글자 · 카드 위 빛 번짐 없이 ---------- */
 .gate-title span { background: none; -webkit-text-fill-color: currentColor; animation: none; color: #7FD9FF; }
 .gate-card::before, .gate-card::after { display: none; }
+
+/* ---------- 2026-12-17 메인 배경 차분하게(사용자 결정): 사진 위 빛 · 신호점 · 주사선 · 불빛 · 격자를 끄고, 사진은 가만히 · 조금 낮은 채도로 ---------- */
+.gate-art > i:not(.ep):not(.em), .gate-grid, .gate-fx { display: none !important; }
+.gate-art, .gate-art.a2, .gate-art.a3 { animation: none !important; translate: none !important; scale: 1 !important; filter: saturate(.78) brightness(.9); }
+.gate-art.a2, .gate-art.a3 { transition: opacity 2.4s ease !important; }
+.gate.run .gate-scene button.on i::after { animation-duration: 10s; }
+@media (max-height: 480px) and (orientation: landscape) { .gate-scene { display: none; } }
