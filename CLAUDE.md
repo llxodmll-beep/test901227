@@ -85,6 +85,7 @@ GitHub 로그인이나 `gh` 설치를 사용자에게 부탁하지 않는다.
 
 ## TAESTEP (김태의 전용 교안 앱)
 
+- 기존 교안을 개선할 때는 먼저 원본과 TAESTEP의 좋은 사례를 보고, 무엇이 잘 읽히고 강의 진행에 도움이 되는지 짚는다. 사용자가 좋아한 사진·구도·서체·클릭 흐름은 살리고 요청한 부분부터 고친다. 같은 크기의 발표 화면에서 수정 전후를 비교해 가독성이나 현장감이 떨어지면 그 부분은 원래 장점을 살려 다시 다듬는다.
 - `taestep/` 는 DPV 와 따로 처음부터 만든 사용자 전용 앱이다(첫 화면 · 편집 · 발표). 주소: `https://llxodmll-beep.github.io/test901227/taestep/`. DPV(`app/` · `decks/`) 코드와 섞지 않는다.
 - 교안은 `taestep/decks/<이름>.json` + `taestep/decks/index.json`, 그림은 `taestep/media/` + `taestep/media/index.json`. 웹 편집기에서도 저장되므로(`TAESTEP 교안 저장: …`) 최신 `main` 에서 고친다.
 - 교안을 만들거나 앱을 고칠 때는 `taestep` 스킬(`.claude/skills/taestep/SKILL.md`)의 장 유형 · 품질 규칙을 따른다.
