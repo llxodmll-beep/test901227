@@ -12,6 +12,7 @@ Add-Type @'
 using System; using System.Runtime.InteropServices;
 public static class LT {
   [DllImport("user32.dll")] public static extern bool IsWindow(IntPtr h);
+  [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindowEx(IntPtr p, IntPtr after, string c, string t);
   [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindow(string c, string t);
   [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, int m, IntPtr w, IntPtr l);
 }
@@ -21,7 +22,7 @@ function PressOk {
   $seen = $false
   for ($i = 0; $i -lt 60; $i++) {
     $w = [LT]::FindWindow('#32770', 'TAE 업무 도구')
-    if ($w -ne [IntPtr]::Zero) { $seen = $true; Start-Sleep -Milliseconds 800; [LT]::PostMessage($w, 0x0111, [IntPtr]1, [IntPtr]::Zero) | Out-Null; Start-Sleep -Milliseconds 700 }
+    if ($w -ne [IntPtr]::Zero) { $seen = $true; Start-Sleep -Milliseconds 800; $b = [LT]::FindWindowEx($w, [IntPtr]::Zero, 'Button', [NullString]::Value); if ($b -ne [IntPtr]::Zero) { [LT]::PostMessage($b, 0x00F5, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null } else { [LT]::PostMessage($w, 0x0010, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null }; Start-Sleep -Milliseconds 700 }
     elseif ($seen) { return $true }
     else { Start-Sleep -Milliseconds 300 }
   }
@@ -103,7 +104,7 @@ if ($guard) {
   Copy-Item $Old $legacy -Force
   Start-Process $legacy
   Check (PressOk) 'old place (guarded old version): shows the "older version" notice'
-  Start-Sleep 10
+  for ($t = 0; $t -lt 10; $t++) { Start-Sleep 1; if ($t % 3 -eq 0) { Show "guarded +$t s" } }
   KillInstallers
   Show 'guarded old -> new'
   $r = Running
