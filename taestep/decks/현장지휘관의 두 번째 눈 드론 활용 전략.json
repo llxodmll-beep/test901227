@@ -7,7 +7,7 @@
  "transition": "fade",
  "from": "dpv",
  "created": "2026-11-10T12:00:00.000Z",
- "modified": "2026-12-17T14:25:23.264Z",
+ "modified": "2026-12-17T14:44:21.990Z",
  "slides": [
   {
    "id": "zib2omm0k",
@@ -21530,7 +21530,7 @@
      "kind": "text",
      "bw": 249,
      "bh": 42,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:249px;height:42px;color:rgb(255, 255, 255);font-family:'Cascadia Code', D2Coding, Consolas, 'Courier New', monospace;font-size:24px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1;letter-spacing:2px;word-spacing:0px;text-align:center;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;tab-size:4;width:100%;min-height:20px;box-sizing:border-box\">BEFORE — 조명 전</div></div>"
+     "html": "<div style=\"position:absolute;left:0;top:0;width:249px;height:42px;color:rgb(255, 255, 255);font-family:'Cascadia Code', D2Coding, Consolas, 'Courier New', monospace;font-size:24px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1;letter-spacing:2px;word-spacing:0px;text-align:center;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;tab-size:4;width:100%;min-height:20px;box-sizing:border-box\">조명 전</div></div>"
     },
     {
      "id": "ldc69xutt",
@@ -21560,7 +21560,7 @@
      "kind": "text",
      "bw": 288,
      "bh": 42,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:288px;height:42px;color:rgb(9, 13, 20);font-family:'Cascadia Code', D2Coding, Consolas, 'Courier New', monospace;font-size:24px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1;letter-spacing:2px;word-spacing:0px;text-align:center;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;tab-size:4;width:100%;min-height:20px;box-sizing:border-box\">AFTER — 스포트라이트</div></div>",
+     "html": "<div style=\"position:absolute;left:0;top:0;width:288px;height:42px;color:rgb(9, 13, 20);font-family:'Cascadia Code', D2Coding, Consolas, 'Courier New', monospace;font-size:24px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1;letter-spacing:2px;word-spacing:0px;text-align:center;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;tab-size:4;width:100%;min-height:20px;box-sizing:border-box\">조명 후</div></div>",
      "delay": 0,
      "dur": 0.44
     },
