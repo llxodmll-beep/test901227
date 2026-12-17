@@ -14,7 +14,7 @@
  "footer": "공기호흡기 착용 이론 · 실습",
  "folder": "소방안전관리자 교육",
  "created": "2026-12-10T14:00:00.000Z",
- "modified": "2026-12-16T15:09:03.000Z",
+ "modified": "2026-12-17T13:38:19.903Z",
  "bg": {
   "src": "media/scba-bg-dark-1.jpg",
   "tone": "none",
@@ -1605,7 +1605,7 @@
     "src": "media/scba-bg-dark-1.jpg",
     "tone": "none",
     "dim": 0,
-    "motion": "pan-right",
+    "motion": "none",
     "speed": 0.4,
     "amt": 0.35,
     "fx": [
@@ -2073,12 +2073,12 @@
    "layout": "free",
    "time": "2분",
    "bg": {
-    "src": "media/scba-bg-dark-1.jpg",
-    "tone": "none",
-    "dim": 0,
-    "motion": "pan-left",
-    "speed": 0.4,
-    "amt": 0.35,
+    "src": "media/scba-q2-box.jpg",
+    "tone": "full",
+    "dim": 0.84,
+    "motion": "zoom-out",
+    "speed": 0.35,
+    "amt": 0.25,
     "fx": [
      {
       "t": "aura",
@@ -2622,12 +2622,12 @@
    "layout": "free",
    "time": "3분",
    "bg": {
-    "src": "media/scba-bg-dark-1.jpg",
-    "tone": "none",
-    "dim": 0,
+    "src": "media/scba-bg-ch1.jpg",
+    "tone": "full",
+    "dim": 0.78,
     "motion": "pan-right",
-    "speed": 0.4,
-    "amt": 0.35,
+    "speed": 0.35,
+    "amt": 0.25,
     "fx": [
      {
       "t": "aura",
@@ -3063,12 +3063,12 @@
    "layout": "free",
    "time": "2분",
    "bg": {
-    "src": "media/scba-bg-dark-1.jpg",
-    "tone": "none",
-    "dim": 0,
-    "motion": "pan-left",
-    "speed": 0.4,
-    "amt": 0.35,
+    "src": "media/scba-bg-ch1.jpg",
+    "tone": "full",
+    "dim": 0.81,
+    "motion": "zoom-in",
+    "speed": 0.35,
+    "amt": 0.25,
     "fx": [
      {
       "t": "aura",
@@ -3628,10 +3628,10 @@
    "layout": "free",
    "time": "1분",
    "bg": {
-    "src": "media/scba-bg-dark-1.jpg",
-    "tone": "none",
-    "dim": 0,
-    "motion": "pan-right",
+    "src": "media/scba-q2-box.jpg",
+    "tone": "full",
+    "dim": 0.83,
+    "motion": "none",
     "speed": 0.4,
     "amt": 0.35,
     "fx": [
@@ -3758,7 +3758,7 @@
      "idleC": "255,140,60",
      "idleA": 0.6,
      "idleP": 8,
-     "idleAt": 0.0
+     "idleAt": 0
     },
     {
      "id": "sgimg",
@@ -4157,7 +4157,7 @@
     "src": "media/scba-parts-bg-b.jpg",
     "tone": "none",
     "dim": 0,
-    "motion": "zoom-in",
+    "motion": "none",
     "speed": 0.4,
     "amt": 0.3,
     "fx": [
@@ -4568,7 +4568,7 @@
     {
      "id": "pk18",
      "type": "shape",
-     "x": 470.0,
+     "x": 470,
      "y": 838.9,
      "w": 137.2,
      "h": 10,
@@ -4585,7 +4585,7 @@
     {
      "id": "pk19",
      "type": "shape",
-     "x": 470.0,
+     "x": 470,
      "y": 841.9,
      "w": 137.2,
      "h": 4,
@@ -5433,12 +5433,12 @@
    "layout": "free",
    "time": "2분",
    "bg": {
-    "src": "media/scba-bg-dark-1.jpg",
-    "tone": "none",
-    "dim": 0,
-    "motion": "pan-left",
-    "speed": 0.4,
-    "amt": 0.35,
+    "src": "media/scba-parts-hero.jpg",
+    "tone": "full",
+    "dim": 0.73,
+    "motion": "zoom-in",
+    "speed": 0.35,
+    "amt": 0.25,
     "fx": [
      {
       "t": "aura",
@@ -5915,12 +5915,12 @@
    "layout": "free",
    "time": "1분",
    "bg": {
-    "src": "media/scba-bg-dark-1.jpg",
-    "tone": "none",
-    "dim": 0,
-    "motion": "pan-right",
-    "speed": 0.4,
-    "amt": 0.35,
+    "src": "media/scba-parts-hero.jpg",
+    "tone": "full",
+    "dim": 0.72,
+    "motion": "zoom-out",
+    "speed": 0.35,
+    "amt": 0.25,
     "fx": [
      {
       "t": "aura",
@@ -6186,12 +6186,12 @@
    "layout": "free",
    "time": "2분",
    "bg": {
-    "src": "media/scba-bg-dark-1.jpg",
-    "tone": "none",
-    "dim": 0,
-    "motion": "pan-left",
-    "speed": 0.4,
-    "amt": 0.35,
+    "src": "media/scba-bg-ch3.jpg",
+    "tone": "full",
+    "dim": 0.79,
+    "motion": "zoom-out",
+    "speed": 0.35,
+    "amt": 0.25,
     "fx": [
      {
       "t": "aura",
@@ -6811,10 +6811,10 @@
    "layout": "free",
    "time": "2분",
    "bg": {
-    "src": "media/scba-bg-dark-1.jpg",
-    "tone": "none",
-    "dim": 0,
-    "motion": "pan-right",
+    "src": "media/scba-p-check.jpg",
+    "tone": "full",
+    "dim": 0.87,
+    "motion": "none",
     "speed": 0.4,
     "amt": 0.35,
     "fx": [
@@ -6954,7 +6954,7 @@
      "radius": 14,
      "step": 1,
      "anim": "left",
-     "delay": 0.0,
+     "delay": 0,
      "look": "glass"
     },
     {
@@ -7382,7 +7382,7 @@
      "idleC": "255,140,60",
      "idleA": 0.6,
      "idleP": 8,
-     "idleAt": 0.0
+     "idleAt": 0
     },
     {
      "id": "s0394",
@@ -7441,12 +7441,12 @@
    "layout": "free",
    "time": "4분",
    "bg": {
-    "src": "media/scba-bg-dark-1.jpg",
-    "tone": "none",
-    "dim": 0,
-    "motion": "pan-left",
-    "speed": 0.4,
-    "amt": 0.35,
+    "src": "media/scba-bg-ch4.jpg",
+    "tone": "full",
+    "dim": 0.68,
+    "motion": "zoom-in",
+    "speed": 0.35,
+    "amt": 0.25,
     "fx": [
      {
       "t": "aura",
@@ -7756,9 +7756,9 @@
     "src": "media/scba-bg-ch4.jpg",
     "tone": "none",
     "dim": 0,
-    "motion": "zoom-in",
+    "motion": "zoom-out",
     "speed": 0.5,
-    "amt": 0.4,
+    "amt": 0.35,
     "fx": [
      {
       "t": "glow",
@@ -7933,7 +7933,7 @@
     "src": "media/scba-bg-dark-1.jpg",
     "tone": "none",
     "dim": 0,
-    "motion": "pan-right",
+    "motion": "none",
     "speed": 0.4,
     "amt": 0.35,
     "fx": [
@@ -8398,12 +8398,12 @@
    "layout": "free",
    "time": "1분",
    "bg": {
-    "src": "media/scba-bg-dark-1.jpg",
-    "tone": "none",
-    "dim": 0,
-    "motion": "pan-left",
-    "speed": 0.4,
-    "amt": 0.35,
+    "src": "media/scba-bg-ch4.jpg",
+    "tone": "full",
+    "dim": 0.78,
+    "motion": "pan-right",
+    "speed": 0.35,
+    "amt": 0.25,
     "fx": [
      {
       "t": "aura",
@@ -8767,10 +8767,10 @@
    "layout": "free",
    "time": "1분",
    "bg": {
-    "src": "media/scba-bg-dark-1.jpg",
-    "tone": "none",
-    "dim": 0,
-    "motion": "pan-right",
+    "src": "media/scba-p-harness.jpg",
+    "tone": "full",
+    "dim": 0.87,
+    "motion": "none",
     "speed": 0.4,
     "amt": 0.35,
     "fx": [
@@ -9258,10 +9258,10 @@
    "layout": "free",
    "time": "",
    "bg": {
-    "src": "media/scba-bg-dark-1.jpg",
-    "tone": "none",
-    "dim": 0,
-    "motion": "pan-left",
+    "src": "media/scba-parts-hero.jpg",
+    "tone": "full",
+    "dim": 0.76,
+    "motion": "none",
     "speed": 0.4,
     "amt": 0.35,
     "fx": [
@@ -9749,10 +9749,10 @@
    "layout": "free",
    "time": "",
    "bg": {
-    "src": "media/scba-bg-dark-1.jpg",
-    "tone": "none",
-    "dim": 0,
-    "motion": "pan-right",
+    "src": "media/scba-p-down.jpg",
+    "tone": "full",
+    "dim": 0.86,
+    "motion": "none",
     "speed": 0.4,
     "amt": 0.35,
     "fx": [
@@ -10238,12 +10238,12 @@
    "layout": "free",
    "time": "1분",
    "bg": {
-    "src": "media/scba-bg-dark-1.jpg",
-    "tone": "none",
-    "dim": 0,
-    "motion": "pan-left",
-    "speed": 0.4,
-    "amt": 0.35,
+    "src": "media/scba-bg-ch3.jpg",
+    "tone": "full",
+    "dim": 0.74,
+    "motion": "zoom-in",
+    "speed": 0.35,
+    "amt": 0.25,
     "fx": [
      {
       "t": "aura",
@@ -10647,7 +10647,7 @@
     "src": "media/scba-bg-dark-1.jpg",
     "tone": "none",
     "dim": 0,
-    "motion": "pan-right",
+    "motion": "none",
     "speed": 0.4,
     "amt": 0.35,
     "fx": [
@@ -10955,10 +10955,10 @@
    "layout": "free",
    "time": "2분",
    "bg": {
-    "src": "media/scba-bg-dark-1.jpg",
-    "tone": "none",
-    "dim": 0,
-    "motion": "pan-left",
+    "src": "media/scba-bg-alarm.jpg",
+    "tone": "full",
+    "dim": 0.8,
+    "motion": "none",
     "speed": 0.4,
     "amt": 0.35,
     "fx": [
@@ -11256,7 +11256,7 @@
     "src": "media/scba-bg-dark-1.jpg",
     "tone": "none",
     "dim": 0,
-    "motion": "pan-right",
+    "motion": "none",
     "speed": 0.4,
     "amt": 0.35,
     "fx": [
@@ -11824,12 +11824,12 @@
    "layout": "free",
    "time": "1분",
    "bg": {
-    "src": "media/scba-bg-dark-1.jpg",
-    "tone": "none",
-    "dim": 0,
-    "motion": "pan-left",
-    "speed": 0.4,
-    "amt": 0.35,
+    "src": "media/scba-bg-ch1.jpg",
+    "tone": "full",
+    "dim": 0.82,
+    "motion": "zoom-out",
+    "speed": 0.35,
+    "amt": 0.25,
     "fx": [
      {
       "t": "aura",
@@ -12132,7 +12132,7 @@
      "weight": 700,
      "step": 3,
      "anim": "pop",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "q2chip1",
@@ -12197,10 +12197,10 @@
    "layout": "free",
    "time": "1분",
    "bg": {
-    "src": "media/scba-bg-dark-1.jpg",
-    "tone": "none",
-    "dim": 0,
-    "motion": "pan-left",
+    "src": "media/scba-parts-hero.jpg",
+    "tone": "full",
+    "dim": 0.78,
+    "motion": "none",
     "speed": 0.4,
     "amt": 0.35,
     "fx": [
@@ -12339,7 +12339,7 @@
      "color": "#FFFFFF",
      "step": 1,
      "anim": "rise",
-     "delay": 0.0,
+     "delay": 0,
      "look": "glass"
     },
     {
@@ -12626,12 +12626,12 @@
      "color": "#FFFFFF",
      "step": 2,
      "anim": "rise",
-     "delay": 0.0,
+     "delay": 0,
      "idle": "trace",
      "idleC": "255,140,60",
      "idleA": 0.5,
      "idleP": 9,
-     "idleAt": 1.0,
+     "idleAt": 1,
      "look": "glass"
     },
     {
@@ -12777,7 +12777,7 @@
      "idleC": "255,140,60",
      "idleA": 0.5,
      "idleP": 9,
-     "idleAt": 2.0,
+     "idleAt": 2,
      "look": "glass"
     },
     {
@@ -12941,9 +12941,9 @@
     "src": "media/scba-bg-close.jpg",
     "tone": "none",
     "dim": 0,
-    "motion": "zoom-in",
-    "speed": 0.5,
-    "amt": 0.4,
+    "motion": "zoom-out",
+    "speed": 0.4,
+    "amt": 0.3,
     "fx": [
      {
       "t": "glow",
@@ -13144,7 +13144,7 @@
     "src": "media/scba-bg-dark-1.jpg",
     "tone": "none",
     "dim": 0,
-    "motion": "pan-right",
+    "motion": "none",
     "speed": 0.4,
     "amt": 0.35,
     "fx": [
@@ -13722,10 +13722,10 @@
    "layout": "free",
    "time": "",
    "bg": {
-    "src": "media/scba-bg-dark-1.jpg",
-    "tone": "none",
-    "dim": 0,
-    "motion": "pan-left",
+    "src": "media/scba-bg-ch4.jpg",
+    "tone": "full",
+    "dim": 0.8,
+    "motion": "none",
     "speed": 0.4,
     "amt": 0.35,
     "fx": [
