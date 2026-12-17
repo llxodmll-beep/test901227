@@ -11,12 +11,22 @@ $guard = $oldV -ne '2.0.0.0'     # 3.8~ 은 더 새 판이 깔려 있으면 「�
 Add-Type @'
 using System; using System.Runtime.InteropServices;
 public static class LT {
+  [DllImport("user32.dll")] public static extern bool IsWindow(IntPtr h);
   [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindow(string c, string t);
   [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, int m, IntPtr w, IntPtr l);
 }
 '@
 # 「예전 판입니다」 안내 창의 [확인]을 누른다(사용자가 누르는 것과 같게)
-function PressOk { for ($i = 0; $i -lt 30; $i++) { $w = [LT]::FindWindow('#32770', 'TAE 업무 도구'); if ($w -ne [IntPtr]::Zero) { [LT]::PostMessage($w, 0x0111, [IntPtr]1, [IntPtr]::Zero) | Out-Null; return $true }; Start-Sleep -Milliseconds 300 }; return $false }
+function PressOk {
+  $seen = $false
+  for ($i = 0; $i -lt 60; $i++) {
+    $w = [LT]::FindWindow('#32770', 'TAE 업무 도구')
+    if ($w -ne [IntPtr]::Zero) { $seen = $true; Start-Sleep -Milliseconds 800; [LT]::PostMessage($w, 0x0111, [IntPtr]1, [IntPtr]::Zero) | Out-Null; Start-Sleep -Milliseconds 700 }
+    elseif ($seen) { return $true }
+    else { Start-Sleep -Milliseconds 300 }
+  }
+  return $seen
+}
 function Check($ok, $what) { if ($ok) { "PASS $what" } else { "FAIL $what"; $script:fails++ } }
 $data = Join-Path $env:LOCALAPPDATA 'TaeTools'
 $app = Join-Path $data 'app\TaeTools.exe'

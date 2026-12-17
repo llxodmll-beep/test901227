@@ -96,7 +96,10 @@ $totalClicks = 0
 foreach ($size in $Sizes) {
   foreach ($spot in $spots.Keys) {
     if ($Only.Count -and -not ($Only -contains $spot)) { continue }
-    Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep -Milliseconds 600
+    # 앞 판을 끄고 완전히 사라질 때까지 기다린다(끝나는 중인 프로그램이 실행 표시를 쥐고 있으면 새로 켠 것이 바로 끝난다)
+    Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process -Force
+    for ($w = 0; $w -lt 50 -and @(Get-Process TaeTools -ErrorAction SilentlyContinue).Count; $w++) { Start-Sleep -Milliseconds 100 }
+    Start-Sleep -Milliseconds 400
     Remove-Item $trace -ErrorAction SilentlyContinue
     "size=$size", "x=$($spots[$spot][0])", "y=$($spots[$spot][1])" | Set-Content $ini
     $script:mark = 0
