@@ -632,14 +632,27 @@ namespace TaeTools
 
         void Render(Run[] runs)
         {
-            rtb.SuspendLayout();
-            rtb.Clear();
+            // 글자 모양을 RTF 로 한 번에 넣는다(고르고 바꾸는 방식은 윈도우에서 색 · 굵기가 빠지는 일이 있었음 — 2026-12-18 CI 화면)
+            var colors = new List<Color>();
+            var sb = new StringBuilder();
             foreach (var r in runs)
             {
-                rtb.SelectionStart = rtb.TextLength; rtb.SelectionLength = 0;
-                rtb.SelectionFont = r.F; rtb.SelectionColor = r.C;
-                rtb.AppendText(r.T);
+                int ci = colors.IndexOf(r.C); if (ci < 0) { colors.Add(r.C); ci = colors.Count - 1; }
+                sb.Append("\\plain\\f0\\cf").Append(ci + 1).Append("\\fs").Append((int)Math.Round(r.F.SizeInPoints * 2)).Append(r.F.Bold ? "\\b " : " ");
+                foreach (char ch in r.T)
+                {
+                    if (ch == '\n') sb.Append("\\par ");
+                    else if (ch == '\\' || ch == '{' || ch == '}') sb.Append('\\').Append(ch);
+                    else if (ch < 128) sb.Append(ch);
+                    else sb.Append("\\u").Append((int)(short)ch).Append('?');
+                }
             }
+            var head = new StringBuilder("{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0\\fnil\\fcharset129 Malgun Gothic;}}{\\colortbl ;");
+            foreach (var c in colors) head.Append("\\red").Append(c.R).Append("\\green").Append(c.G).Append("\\blue").Append(c.B).Append(';');
+            head.Append("}\\uc1\\pard\\sl276\\slmult1 ");
+            rtb.SuspendLayout();
+            try { rtb.Rtf = head.ToString() + sb.ToString() + "}"; }
+            catch { rtb.Clear(); foreach (var r in runs) rtb.AppendText(r.T); }
             rtb.SelectionStart = 0; rtb.SelectionLength = 0;
             rtb.ScrollToCaret();
             rtb.ResumeLayout();
