@@ -235,6 +235,9 @@ jobs:
         if: ${{ !inputs.only_latest }}
         shell: pwsh
         run: |
+          "--- 실제 국가법령정보센터에서 조문 받기 ---"
+          $p = Start-Process (Resolve-Path install\TaeTools.exe).Path -ArgumentList @('--lawdump', '청탁금지법', '제10조', '--fresh', '--out', "$env:TEMP\lawdump.txt") -Wait -PassThru
+          Get-Content "$env:TEMP\lawdump.txt" -Encoding UTF8 -ErrorAction SilentlyContinue | Select-Object -First 4
           . ./tools/tae-tools/lawtest.ps1 -Exe (Resolve-Path install\TaeTools.exe).Path -ShotDir shots
           "--- error.log ---"
           Get-Content "$env:LOCALAPPDATA\TaeTools\error.log" -ErrorAction SilentlyContinue

@@ -50,14 +50,39 @@ Start-Sleep 1
 [L]::SetForegroundWindow($h) | Out-Null; Start-Sleep -Milliseconds 500
 Shot 'law-1-query'
 
-# 1) Enter → 첫 줄(소방시설법 제12조)
+function Back($why) { Mark; Tap 0x1B; $b = WaitFor '\blawlist$' 2000; Check ($b -and [L]::IsWindowVisible($h)) "Esc in reader → back to list ($why)" }
+# 1) Enter → 첫 줄(소방시설법 제12조) → 창 안에 조문 원문(3.10~: 인터넷 창을 열지 않음)
 Mark; Tap 0x0D
 $l = WaitFor 'lawopen '
 Check ($l -and $l.EndsWith(' ' + (U '소방시설 설치 및 관리에 관한 법률' '제12조'))) "Enter opens 소방시설법 제12조 (got «$l»)"
+$rd = WaitFor 'lawread ' 40000
+Check ($rd -and $rd -match 'lawread ok n=(\d+) idx=\d+ 제12조' -and [int]$Matches[1] -gt 40) "reader shows 제12조 text (got «$rd»)"
+Check (-not (WaitFor 'lawweb ' 300)) 'reader does not open a browser'
+Start-Sleep -Milliseconds 600; Shot 'law-5-reader'
+Mark; Tap 0x22
+$mv = WaitFor 'lawmove ' 2000
+Check ($mv -and $mv.EndsWith('lawmove 제13조')) "PgDn → 제13조 (got «$mv»)"
+Mark; Tap 0x21; Tap 0x21
+$mv = WaitFor 'lawmove 제11조' 2000
+Check ($mv) "PgUp x2 → 제11조"
+Shot 'law-6-move'
+Back 'first'
+# 1-1) 조문을 보는 중에 글을 치면 목록으로 돌아가고, Shift+Enter 는 국가법령정보센터 화면
+Mark; Tap 0x0D; WaitFor 'lawread ' 40000 | Out-Null
+Tap 0x23; Mark; Tap 0x20
+Check (WaitFor '\blawlist$' 2000) 'typing in reader → list again'
+Tap 0x08; Start-Sleep -Milliseconds 400
+Mark; [L]::Key(0x10, $false); Tap 0x0D; [L]::Key(0x10, $true)
+$l = WaitFor 'lawopen '
+Check ($l -and -not (WaitFor 'lawread ' 1500)) "Shift+Enter → web, not reader (got «$l»)"
 # 2) ↓ + Enter → 둘째 줄(시행령 제12조)
+[L]::SetForegroundWindow($h) | Out-Null; Start-Sleep -Milliseconds 300
 Mark; Tap 0x28; Tap 0x0D
 $l = WaitFor 'lawopen '
 Check ($l -and $l.EndsWith(' ' + (U '소방시설 설치 및 관리에 관한 법률 시행령' '제12조'))) "Down+Enter opens 시행령 제12조 (got «$l»)"
+$rd = WaitFor 'lawread ' 40000
+Check ($rd -and $rd -match 'lawread ok n=\d+ idx=\d+ 제12조') "reader shows 시행령 제12조 (got «$rd»)"
+Back 'second'
 
 # 3) 마우스: 첫 줄 글자 쪽을 누르면 열림, 오른쪽 ☆ 을 누르면 즐겨찾기
 $r = New-Object L+RECT; [L]::GetClientRect($h, [ref]$r) | Out-Null
@@ -67,6 +92,8 @@ $rowY = $o.Y + [int](104 * $k + 27 * $k)
 Mark; ClickAt ($o.X + [int](200 * $k)) $rowY
 $l = WaitFor 'lawopen '
 Check ($l -and $l.EndsWith(' ' + (U '소방시설 설치 및 관리에 관한 법률' '제12조'))) "mouse click row 1 opens (got «$l»)"
+WaitFor 'lawread ' 40000 | Out-Null
+Back 'mouse'
 Mark; ClickAt ($o.X + $r.R - [int](29 * $k)) $rowY
 Start-Sleep -Milliseconds 500
 $fav = Join-Path $data 'law-fav.txt'
@@ -81,6 +108,8 @@ Shot 'law-3-empty'
 Mark; Tap 0x0D
 $l = WaitFor 'lawopen '
 Check ($l -and $l.EndsWith(' ' + (U '소방시설 설치 및 관리에 관한 법률' '제12조'))) "empty box: Enter opens the favorite (got «$l»)"
+WaitFor 'lawread ' 40000 | Out-Null
+Back 'favorite'
 
 # 5) Esc → 숨김, Ctrl+Alt+L → 다시 뜸
 Tap 0x1B; Start-Sleep -Milliseconds 500
