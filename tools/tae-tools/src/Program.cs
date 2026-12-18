@@ -50,6 +50,23 @@ namespace TaeTools
             if (li >= 0) lawText = li + 1 < args.Length && !args[li + 1].StartsWith("--") ? args[li + 1] : "";
             string open = lawText != null ? "law" : quickText != null ? "quick" : args.Contains("--expand") ? "expand" : args.Contains("--send") ? "send" : args.Contains("--week") ? "week" : args.Contains("--cal") ? "cal" : args.Contains("--edit") ? "edit" : args.Contains("--setup") ? "setup" : args.Contains("--jump") ? "jump" : null;
 
+            int di = Array.IndexOf(args, "--lawdump");     // 점검용: 법령 하나를 실제로 받아 조문 수 · 한 조를 글로 찍음
+            if (di >= 0 && di + 1 < args.Length)
+            {
+                string derr; var dd = LawText.Load(args[di + 1], args.Contains("--fresh"), out derr);
+                var o = new StringBuilder();
+                if (dd == null) o.AppendLine("LAWDUMP fail " + derr);
+                else
+                {
+                    o.AppendLine("LAWDUMP ok " + dd.Name + " | " + dd.Info + " | n=" + dd.Arts.Count + (dd.Stale ? " stale" : ""));
+                    int dn, ds; int ix = di + 2 < args.Length && LawText.ParseJo(args[di + 2], out dn, out ds) ? dd.Find(dn, ds) : 0;
+                    if (ix >= 0 && ix < dd.Arts.Count) o.AppendLine("[" + dd.Arts[ix].Chapter + "]\n" + LawText.CopyText(dd, dd.Arts[ix]));
+                    else o.AppendLine("no such jo");
+                }
+                string of = Array.IndexOf(args, "--out") >= 0 ? args[Array.IndexOf(args, "--out") + 1] : null;
+                if (of != null) File.WriteAllText(of, o.ToString(), new UTF8Encoding(false)); else Console.Write(o.ToString());
+                return dd == null ? 1 : 0;
+            }
             try { QuickFind.Native.SetProcessDPIAware(); } catch { }
             Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
             Application.ThreadException += (s, e) => LogError(e.Exception);
@@ -440,6 +457,70 @@ namespace TaeTools
             check(r[0].Title == "즐겨찾기" && r[1].Title == "즐찾", "즐겨찾기 맨 위");
             check(LawBook.LawUrl("소방기본법", "제16조의2") == "https://www.law.go.kr/법령/%EC%86%8C%EB%B0%A9%EA%B8%B0%EB%B3%B8%EB%B2%95/%EC%A0%9C16%EC%A1%B0%EC%9D%982", "주소 모양");
             check(LawBook.All.Select(l => l.Name).Distinct().Count() == LawBook.All.Count, "법령 이름 겹침 없음");
+            // 조문 받아 오기(3.10~): 국가법령정보센터 본문 HTML 모양(2026-12-18 실제 응답에서 줄인 것)
+            string jn, jj;
+            check(LawText.SplitUrl(url("소방시설 설치 및 관리에 관한 법률", "제12조의2"), out jn, out jj) && jn == "소방시설 설치 및 관리에 관한 법률" && jj == "제12조의2", "주소 → 법령 이름 · 조");
+            check(LawText.SplitUrl(url("드론법", null), out jn, out jj) && jn == "드론법" && jj == null, "주소(조 없음) → 이름");
+            int no, sub;
+            check(LawText.ParseJo("제16조의2", out no, out sub) && no == 16 && sub == 2 && !LawText.ParseJo(null, out no, out sub), "조 번호 읽기");
+            string page = "<html><title>소방시설 설치 및 관리에 관한 법률 &gt; 법령 &gt; 본문 | 국가법령정보센터</title>"
+                + "<input type=\"hidden\" id=\"frm_lsiSeq\" name=\"lsiSeq\" value=\"236977\" /><input type=\"hidden\" id=\"frm_efYd\" name=\"efYd\" value=\"20241201\" />"
+                + "<input type=\"hidden\" id=\"frm_ancYnChk \" name=\"ancYnChk\" value=\"0\" /><input type=\"hidden\" id=\"frm_nwJoYnInfo\" name=\"nwJoYnInfo\" value=\"Y\" />"
+                + "<input type=\"hidden\" name=\"chrClsCd\" value=\"010202\" /></html>";
+            string body = "<div>[시행 2024. 12. 1.] [법률 제18522호, 2021. 11. 30., 전부개정]</div>"
+                + "<a name=\"pjuk:1\" id=\"pjuk:1\"></a><div class=\"pgroup\"><p class=\"gtit\" data-x=\"1\">   제1장 총칙 </p></div>"
+                + "<a name=\"J1:0\" id=\"J1:0\"></a><div class=\"pgroup\"><ul class=\"lawico01\"><li><a href=\"#AJAX\"><img alt=\"연혁\"/> 연혁</a></li></ul>"
+                + "<div class=\"lawcon\"><p class=\"pty1_p4\"><input name=\"joNoList\" id=\"Y000100\" type=\"checkbox\" value=\"1\" /> <span class=\"bl\"><label for=\"Y000100\"> 제1조(목적) </label> </span> 이 법은 <a class=\"link\" href=\"javascript:;\">「소방기본법」</a>에 따른다. </p><p></p></div></div>"
+                + "<a name=\"pjuk:2\" id=\"pjuk:2\"></a><div class=\"pgroup\"><p class=\"gtit\">제2장 소방시설등의 설치ㆍ관리 및 방염</p></div>"
+                + "<a name=\"pjuk:3\" id=\"pjuk:3\"></a><div class=\"pgroup\"><p class=\"gtit\">제1절 건축허가등의 동의 등</p></div>"
+                + "<a name=\"J12:0\" id=\"J12:0\"></a><div class=\"pgroup\"><div class=\"lawcon\"><p class=\"pty1_p4\"><span class=\"bl\"><label for=\"Y001200\"> 제12조(특정소방대상물에 설치하는 소방시설의 관리 등) </label></span> ① 특정소방대상물의 관계인은 설치ㆍ관리하여야 한다. </p>"
+                + "<p class=\"pty1_de2_1\">② 소방본부장이나 소방서장은 &lt;개정 2023. 1. 3.&gt; 명할 수 있다.</p><p class=\"pty1_de3\">1. 첫째</p>"
+                + "<div class=\"rule_area\"><div class=\"btn_rule\"><a><img title=\"위임행정규칙\"/>위임행정규칙</a></div></div><p></p></div></div>"
+                + "<a name=\"J12:2\" id=\"J12:2\"></a><div class=\"pgroup\"><div class=\"lawcon\"><p><span class=\"bl\"><label for=\"Y001202\"> 제12조의2(둘) </label></span> 본문&nbsp;둘</p></div></div>"
+                + "<!-- 부칙 영역 끝 --><div id=\"arDivArea\"><a name=\"arArea\"></a><a name=\"J9476443\" id=\"J9476443\"></a><p class=\"pty3_dep1\"><span class=\"bl\">제1조(시행일)</span> 부칙 글</p></div>";
+            var fd = LawText.Fields(page);
+            check(fd != null && fd["lsiSeq"] == "236977" && fd["efYd"] == "20241201" && fd["ancYnChk"] == "0" && fd["chrClsCd"] == "010202", "본문 받을 값 읽기");
+            check(LawText.Fields("<title>법제처 국가법령정보센터</title>") == null, "없는 법령 화면 → 찾지 못함");
+            var pd = LawText.Parse(body);
+            check(pd.Arts.Count == 3, "조문 3개(부칙 빼고) (got " + pd.Arts.Count + ")");
+            check(pd.Info == "[시행 2024. 12. 1.] [법률 제18522호, 2021. 11. 30., 전부개정]", "시행 정보 (got «" + pd.Info + "»)");
+            var a12 = pd.Arts.Count > 1 ? pd.Arts[1] : new LawArticle();
+            check(a12.Jo == "제12조" && a12.Title == "제12조(특정소방대상물에 설치하는 소방시설의 관리 등)", "조 제목 (got «" + a12.Title + "»)");
+            check(a12.Body == "① 특정소방대상물의 관계인은 설치ㆍ관리하여야 한다.\n② 소방본부장이나 소방서장은 <개정 2023. 1. 3.> 명할 수 있다.\n1. 첫째", "조 본문 · 위임행정규칙 단추 빼기 (got «" + a12.Body.Replace("\n", "⏎") + "»)");
+            check(a12.Chapter == "제2장 소방시설등의 설치ㆍ관리 및 방염 · 제1절 건축허가등의 동의 등", "장 · 절 (got «" + a12.Chapter + "»)");
+            check(pd.Arts[0].Body == "이 법은 「소방기본법」에 따른다." && pd.Arts[0].Chapter == "제1장 총칙", "제1조 본문 · 연혁 단추 빼기 (got «" + pd.Arts[0].Body + "»)");
+            check(pd.Arts.Count > 2 && pd.Arts[2].Jo == "제12조의2" && pd.Arts[2].Body == "본문 둘" && pd.Find(12, 2) == 2, "제12조의2 · &nbsp;");
+            // 받아 오기 흐름(인터넷 대신 흉내): 화면 → 본문, 저장본, 받지 못할 때 저장본, 없는 법령
+            string keepDir = LawText.CacheDir;
+            LawText.CacheDir = Path.Combine(Path.GetTempPath(), "taelaw-test-" + Guid.NewGuid().ToString("N").Substring(0, 8));
+            int calls = 0; string posted = null; bool down = false;
+            LawText.HttpHook = (u, post, refr) =>
+            {
+                calls++;
+                if (down) throw new System.Net.WebException("끊김");
+                if (post == null) return u.Contains(Uri.EscapeDataString("없는법")) ? "<title>법제처 국가법령정보센터</title>" : page;
+                posted = post + "|" + refr; return body;
+            };
+            try
+            {
+                string err;
+                var d1 = LawText.Load("소방시설법", false, out err);
+                check(d1 != null && d1.Arts.Count == 3 && d1.Name == "소방시설 설치 및 관리에 관한 법률" && !d1.Stale, "받아 오기 (err " + err + ")");
+                check(posted != null && posted.StartsWith("lsiSeq=236977&efYd=20241201&efYn=Y&chrClsCd=010202&nwJoYnInfo=Y&ancYnChk=0&netPrivateYn=N|https://www.law.go.kr/법령/"), "보내는 값 (got «" + posted + "»)");
+                int c1 = calls;
+                var d2 = LawText.Load("소방시설법", false, out err);
+                check(d2 == d1 && calls == c1, "두 번째는 다시 받지 않음");
+                down = true;
+                var d3 = LawText.Load("소방시설법", true, out err);
+                check(d3 != null && d3.Stale && d3.Arts.Count == 3, "인터넷이 끊기면 저장본");
+                var d4 = LawText.Load("청탁금지법", false, out err);
+                check(d4 == null && err != null && err != "notfound", "저장본도 없으면 받지 못함 (err " + err + ")");
+                down = false;
+                var d5 = LawText.Load("없는법", false, out err);
+                check(d5 == null && err == "notfound", "없는 법령 → notfound");
+                check(LawText.CopyText(d1, d1.Arts[1]).StartsWith("「소방시설 설치 및 관리에 관한 법률」 제12조(특정소방대상물에 설치하는 소방시설의 관리 등)\n① "), "복사 글 모양");
+            }
+            finally { LawText.HttpHook = null; try { Directory.Delete(LawText.CacheDir, true); } catch { } LawText.CacheDir = keepDir; }
             File.WriteAllText(outFile, sb.ToString(), Encoding.UTF8);
             Console.Write(sb.ToString());
             return fail;
