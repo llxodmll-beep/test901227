@@ -17,7 +17,7 @@ namespace TaeTools
     {
         public int No, Sub;               // 제12조의2 → 12, 2
         public string Title = "", Body = "", Chapter = "";
-        public string Jo { get { return "제" + No + "조" + (Sub > 0 ? "의" + Sub : ""); } }
+        public string Jo { get { return No == 0 ? "본문" : "제" + No + "조" + (Sub > 0 ? "의" + Sub : ""); } }
     }
 
     class LawDoc
@@ -37,15 +37,21 @@ namespace TaeTools
         static readonly object gate = new object();
 
         /// <summary>한글 주소 → 법령 이름 · 조(「제12조의2」 없으면 null)</summary>
-        public static bool SplitUrl(string url, out string name, out string jo)
+        public static bool SplitUrl(string url, out string name, out string jo) { string cat; return SplitUrl(url, out cat, out name, out jo) && cat == "law"; }
+
+        /// <summary>한글 주소 → 종류(law · rule) · 이름 · 조</summary>
+        public static bool SplitUrl(string url, out string cat, out string name, out string jo)
         {
-            name = jo = null;
-            string pre = LawBook.Base + "법령/";
+            name = jo = cat = null;
             if (url == null) return false;
-            string rest;
-            if (url.StartsWith(pre)) rest = url.Substring(pre.Length);
-            else if (url.StartsWith(LawBook.Base + Uri.EscapeDataString("법령") + "/")) rest = url.Substring((LawBook.Base + Uri.EscapeDataString("법령") + "/").Length);
-            else return false;
+            string rest = null;
+            foreach (var kv in new[] { new[] { "법령", "law" }, new[] { "행정규칙", "rule" } })
+            {
+                foreach (var pre in new[] { LawBook.Base + kv[0] + "/", LawBook.Base + Uri.EscapeDataString(kv[0]) + "/" })
+                    if (url.StartsWith(pre)) { rest = url.Substring(pre.Length); cat = kv[1]; break; }
+                if (rest != null) break;
+            }
+            if (rest == null) return false;
             var parts = rest.Split('/');
             try { name = Uri.UnescapeDataString(parts[0]).Trim(); } catch { return false; }
             if (parts.Length > 1 && parts[1].Length > 0) { try { jo = Uri.UnescapeDataString(parts[1]).Trim(); } catch { } }
@@ -65,45 +71,68 @@ namespace TaeTools
         }
 
         static string Key(string name) { return LawBook.Norm(name); }
+        static string Key(string cat, string name) { return (cat == "rule" ? "r:" : "") + LawBook.Norm(name); }
 
-        static string CacheFile(string name)
+        static string CacheFile(string key)
         {
             using (var sha = System.Security.Cryptography.SHA1.Create())
             {
-                var h = sha.ComputeHash(Encoding.UTF8.GetBytes(Key(name)));
+                var h = sha.ComputeHash(Encoding.UTF8.GetBytes(key));
                 return Path.Combine(CacheDir, BitConverter.ToString(h).Replace("-", "").Substring(0, 16).ToLowerInvariant() + ".txt");
             }
         }
 
         /// <summary>법령 하나를 받아 온다(같은 실행 안 → 하루 안 저장본 → 인터넷 → 예전 저장본). 받지 못하면 null 과 까닭.</summary>
-        public static LawDoc Load(string name, bool fresh, out string err)
+        public static LawDoc Load(string name, bool fresh, out string err) { return Load("law", name, null, null, null, fresh, out err); }
+
+        /// <summary>cat = law(법령) · rule(행정규칙). seq 를 알면(검색 결과) 한글 주소 화면을 건너뛴다. fallbackSeq = 이름으로 못 찾을 때 쓸 번호.</summary>
+        public static LawDoc Load(string cat, string name, string seq, string efYd, string fallbackSeq, bool fresh, out string err)
         {
             err = null;
-            string k = Key(name);
+            string k = Key(cat, name) + (cat == "rule" && seq != null ? "#" + seq : "");
             lock (gate) { LawDoc d; if (!fresh && mem.TryGetValue(k, out d)) return d; }
-            string file = CacheFile(name);
+            string file = CacheFile(k);
             LawDoc old = null;
             try { if (File.Exists(file)) old = FromCache(File.ReadAllText(file, Encoding.UTF8)); } catch { old = null; }
             if (!fresh && old != null && (DateTime.Now - old.Got).TotalHours < 24) { lock (gate) mem[k] = old; return old; }
 
-            string pageUrl = LawBook.LawUrl(name, null);
+            bool rule = cat == "rule";
+            string pageUrl = rule ? RuleBook.RuleUrl(name, null) : LawBook.LawUrl(name, null);
             string page = null, body = null;
             try
             {
-                page = Http(pageUrl, null, null);
-                var f = Fields(page);
-                if (f == null)
+                if (rule)
                 {
-                    err = "notfound";
-                    return null;
+                    if (seq == null)
+                    {
+                        // 이름(한글 주소)으로 열면 늘 최신판 번호가 나온다. 그 화면을 못 받으면 목록에 적어 둔 번호로 연다
+                        try { page = Http(pageUrl, null, null); } catch { if (fallbackSeq == null) throw; page = null; }
+                        seq = page == null ? null : Attr(page, "frm_admRulSeq", null) ?? Attr(page, "admRulSeq", null);
+                        if (seq == null || !Regex.IsMatch(seq, @"^\d+$")) seq = fallbackSeq;
+                        if (seq == null) { err = "notfound"; return null; }
+                    }
+                    body = Http(LawBook.Base + "LSW/admRulLsInfoR.do", "admRulSeq=" + seq + "&chrClsCd=010202", pageUrl);
                 }
-                string post = "lsiSeq=" + f["lsiSeq"] + "&efYd=" + f["efYd"] + "&efYn=Y&chrClsCd=" + f["chrClsCd"]
-                    + "&nwJoYnInfo=" + f["nwJoYnInfo"] + "&ancYnChk=" + f["ancYnChk"] + "&netPrivateYn=N";
-                body = Http(LawBook.Base + "LSW/lsInfoR.do", post, pageUrl);
+                else
+                {
+                    string post;
+                    if (seq != null && efYd != null)
+                        post = "lsiSeq=" + seq + "&efYd=" + efYd + "&efYn=Y&chrClsCd=010202&nwJoYnInfo=Y&ancYnChk=0&netPrivateYn=N";
+                    else
+                    {
+                        page = Http(pageUrl, null, null);
+                        var f = Fields(page);
+                        if (f == null) { err = "notfound"; return null; }
+                        post = "lsiSeq=" + f["lsiSeq"] + "&efYd=" + f["efYd"] + "&efYn=Y&chrClsCd=" + f["chrClsCd"]
+                            + "&nwJoYnInfo=" + f["nwJoYnInfo"] + "&ancYnChk=" + f["ancYnChk"] + "&netPrivateYn=N";
+                    }
+                    body = Http(LawBook.Base + "LSW/lsInfoR.do", post, pageUrl);
+                }
                 var doc = Parse(body);
                 if (doc.Arts.Count == 0) throw new Exception("조문이 없는 응답");
-                if (doc.Name.Length == 0) doc.Name = TitleOf(page);
-                if (doc.Info.Length == 0) doc.Info = InfoOf(page);
+                if (doc.Name.Length == 0 && page != null) doc.Name = TitleOf(page);
+                if (doc.Name.Length == 0) doc.Name = name;
+                if (doc.Info.Length == 0 && page != null) doc.Info = InfoOf(page);
                 doc.Got = DateTime.Now;
                 try { Directory.CreateDirectory(CacheDir); File.WriteAllText(file, "TAELAW1\t" + doc.Name.Replace("\t", " ") + "\t" + doc.Info.Replace("\t", " ") + "\t" + doc.Got.Ticks + "\n" + body, new UTF8Encoding(false)); } catch { }
                 lock (gate) mem[k] = doc;
@@ -131,22 +160,24 @@ namespace TaeTools
             return d;
         }
 
-        static string Http(string url, string post, string referer)
+        static string Http(string url, string post, string referer) { return Http(url, post, referer, 3, 15000); }
+
+        public static string Http(string url, string post, string referer, int tries, int timeout)
         {
             if (HttpHook != null) return HttpHook(url, post, referer);
             try { ServicePointManager.SecurityProtocol |= (SecurityProtocolType)3072; } catch { }   // TLS 1.2
             Exception last = null;
-            for (int t = 0; t < 3; t++)
+            for (int t = 0; t < tries; t++)
             {
                 try
                 {
                     var rq = (HttpWebRequest)WebRequest.Create(url);
-                    rq.Timeout = 15000; rq.ReadWriteTimeout = 30000;
+                    rq.Timeout = timeout; rq.ReadWriteTimeout = timeout * 2;
                     rq.UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) TaeTools/" + Host.Version;
                     rq.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
                     rq.Accept = "text/html, */*";
                     try { var px = WebRequest.DefaultWebProxy; if (px != null) { px.Credentials = CredentialCache.DefaultCredentials; rq.Proxy = px; } } catch { }
-                    if (referer != null) rq.Referer = referer;
+                    if (referer != null) { try { rq.Referer = new Uri(referer).AbsoluteUri; } catch { } }   // 한글은 %xx 로(머리글에 한글을 넣으면 거부됨)
                     if (post != null)
                     {
                         rq.Method = "POST";
@@ -161,7 +192,7 @@ namespace TaeTools
                     using (var sr = new StreamReader(st, Encoding.UTF8))
                         return sr.ReadToEnd();
                 }
-                catch (Exception ex) { last = ex; System.Threading.Thread.Sleep(600 * (t + 1)); }
+                catch (Exception ex) { last = ex; if (t + 1 < tries) System.Threading.Thread.Sleep(600 * (t + 1)); }
             }
             throw last ?? new Exception("받지 못함");
         }
@@ -218,7 +249,7 @@ namespace TaeTools
                 int to = i + 1 < anchors.Count ? anchors[i + 1].Index : html.Length;
                 if (nm == "arArea") break;                           // 여기부터 부칙
                 string chunk = html.Substring(from, to - from);
-                if (nm.StartsWith("pjuk"))
+                if (nm.StartsWith("pjuk") || nm.StartsWith("JP"))
                 {
                     var g = Regex.Match(chunk, "<p[^>]*class=\"gtit\"[^>]*>(.*?)</p>", RegexOptions.Singleline);
                     if (!g.Success) continue;
@@ -227,20 +258,32 @@ namespace TaeTools
                     else sect = t;
                     continue;
                 }
-                var jm = Regex.Match(nm, @"^J(\d+):(\d+)$");
+                // 법령 J12:2 = 제12조의2 · 행정규칙 J12-2:0 = 제12조의2(뒤 :n 은 같은 조의 이어진 조각)
+                var jm = Regex.Match(nm, @"^J(\d+)(?:-(\d+))?:(\d+)$");
                 if (!jm.Success) continue;
+                bool dash = jm.Groups[2].Success;
                 int cut = chunk.IndexOf("<div class=\"rule_area\"", StringComparison.Ordinal);
                 if (cut >= 0) chunk = chunk.Substring(0, cut);
                 int lc = chunk.IndexOf("class=\"lawcon\"", StringComparison.Ordinal);
                 if (lc >= 0) { int gt = chunk.IndexOf('>', lc); chunk = gt >= 0 ? chunk.Substring(gt + 1) : chunk; }
-                var art = new LawArticle { No = int.Parse(jm.Groups[1].Value), Sub = int.Parse(jm.Groups[2].Value) };
+                var art = new LawArticle { No = int.Parse(jm.Groups[1].Value), Sub = int.Parse(dash ? jm.Groups[2].Value : jm.Groups[3].Value) };
+                int part = dash ? int.Parse(jm.Groups[3].Value) : 0;
                 var lab = Regex.Match(chunk, "<label[^>]*>(.*?)</label>", RegexOptions.Singleline);
                 if (lab.Success)
                 {
                     art.Title = Plain(lab.Groups[1].Value);
                     chunk = chunk.Remove(lab.Index, lab.Length);
+                    var lm = Regex.Match(art.Title, @"^제\s*(\d+)\s*조(?:\s*의\s*(\d+))?");
+                    if (lm.Success) { art.No = int.Parse(lm.Groups[1].Value); art.Sub = lm.Groups[2].Success ? int.Parse(lm.Groups[2].Value) : 0; }
                 }
                 string body = Plain(chunk, true);
+                int have = d.Find(art.No, art.Sub);
+                if (have >= 0 && (part > 0 || !lab.Success))
+                {
+                    if (body.Length > 0) d.Arts[have].Body += (d.Arts[have].Body.Length > 0 ? "\n" : "") + body;   // 같은 조의 이어진 조각
+                    continue;
+                }
+                if (art.No == 0 && art.Title.Length == 0) art.Title = "본문";
                 if (art.Title.Length == 0)
                 {
                     int nl = body.IndexOf('\n');
