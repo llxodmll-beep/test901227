@@ -1037,3 +1037,16 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 /* 한 장에 하나 — 가장 중요한 숫자(emph "glow")만 은은한 빛, 깜빡이지 않고 머문다 */
 .ts-live .F-mix.is-active .ts-el.done.em[data-emph="glow"] { animation: none; }
 .F-mix .ts-el[data-emph="glow"] .tx-in { text-shadow: 0 0 .3em rgba(255, 140, 60, .5), 0 0 .06em rgba(255, 210, 160, .4); }
+
+/* ===== 2026-12-19 · 숫자 굴리기(count "odo") — 기계식 계수기 =====
+   자리마다 숫자 띠가 빠르게 굴러 올라가다 천천히 제자리에 멈춘다(돌 때만 살짝 번짐). 글자 폭은 제 숫자 폭 그대로 */
+.odo { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.odo-c { position: relative; display: inline-block; line-height: 1.12; clip-path: inset(0 -.06em); -webkit-mask-image: linear-gradient(transparent 0, #000 16%, #000 84%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 16%, #000 84%, transparent 100%); }
+.odo-g { visibility: hidden; }
+.odo-s { position: absolute; left: 0; top: 0; width: 100%; white-space: pre; text-align: center; line-height: 1.12; transform: translate3d(0, 0, 0); will-change: transform; }
+.odo-s.go { transform: translate3d(0, calc(var(--odo-to) * -1.12em), 0); transition: transform calc(1.5s + var(--odo-i) * .22s) cubic-bezier(.12, .78, .18, 1) calc(var(--odo-i) * 60ms); animation: odo-blur calc(1.5s + var(--odo-i) * .22s) linear calc(var(--odo-i) * 60ms) both; }
+@keyframes odo-blur { 0% { filter: blur(0); } 12% { filter: blur(.035em); } 55% { filter: blur(.02em); } 85%, 100% { filter: blur(0); } }
+.ts-live .ts-slide .ts-el.quick .odo-s, .ts-live.no-motion .odo-s { transition: none !important; animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .odo-s.go { transition: none; animation: none; } }
+/* 금빛 마감(그러데이션 글자) 안에서 굴리는 숫자: 띠가 길어도 줄마다 같은 그러데이션이 되게 한 줄 높이로 되풀이 */
+.F-lux .tx:is([style*="color:#FFA94D"], [style*="color:#FF8A3D"], [style*="color:#E8590C"], [style*="color:#FF9A5C"]) .odo-s { background: linear-gradient(180deg, #FFE2BC 0%, #FFAA5A 50%, #FF7430 100%) 0 0 / 100% 1.12em repeat-y; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
