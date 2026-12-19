@@ -51,6 +51,8 @@ namespace TaeTools
         public static Rule Make(string name, string kind, string org, string seq, bool byName)
         {
             string extra = Regex.IsMatch(name, @"화재안전(성능|기술)기준") ? " 화재안전기준" : "";
+            if (name.Contains("무인비행장치")) extra += " 드론";            // 같은 뜻: 드론 ↔ 무인비행장치
+            else if (name.Contains("드론")) extra += " 무인비행장치";
             return new Rule { Name = name, Kind = kind, Org = org, Seq = seq, ByName = byName, NameKey = LawBook.Norm(name), Hay = LawBook.Norm(name + " " + kind + " " + org + extra) };
         }
 

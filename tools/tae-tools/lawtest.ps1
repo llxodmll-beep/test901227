@@ -132,8 +132,8 @@ Shot 'law-4-word'
 function Paste($text) { Set-Clipboard -Value $text; Start-Sleep -Milliseconds 200; [L]::Key(0x11, $false); Tap 0x41; Tap 0x56; [L]::Key(0x11, $true); Start-Sleep -Milliseconds 500 }
 [L]::SetForegroundWindow($h) | Out-Null; Start-Sleep -Milliseconds 300
 Mark; Paste '현장지휘관 3조'
-$lv = WaitFor 'lawlive (n=|fail)' 40000
-Check ($lv -and $lv -match 'lawlive n=\d+') "live search runs (got «$lv»)"
+$lv = WaitFor 'lawlive (n=\d+ 현장지휘관|fail)' 40000
+Check ($lv -and $lv -match 'lawlive n=\d+ 현장지휘관') "live search runs (got «$lv»)"
 Shot 'law-7-rules'
 Mark; Tap 0x0D
 $l = WaitFor 'lawopen '
@@ -151,13 +151,13 @@ foreach ($c in 'NFPC 101'.ToCharArray()) { Tap ([byte][char]$c) }
 Start-Sleep -Milliseconds 500
 Mark; Tap 0x0D
 $l = WaitFor 'lawopen '
-Check ($l -and $l -match 'lawopen rule ' -and $l.Contains([Uri]::EscapeDataString('(NFPC 101)'))) "NFPC 101 → 성능기준 (got «$l»)"
+Check ($l -and $l -match 'lawopen rule ' -and $l.Contains('NFPC%20101')) "NFPC 101 → 성능기준 (got «$l»)"
 $rd = WaitFor 'lawread ' 40000
 Check ($rd -and $rd -match 'lawread ok n=(\d+)' -and [int]$Matches[1] -ge 5) "NFPC 101 reader (got «$rd»)"
 Back 'nfpc'
 # 7-2) 종류 낱말만(훈령) → 행정규칙만, 즐겨찾기 ☆ 도 됨
 Mark; Paste '소방청 훈령 드론'
-Start-Sleep -Milliseconds 600
+WaitFor 'lawlive (n=\d+ 소방청 드론|fail)' 40000 | Out-Null; Start-Sleep -Milliseconds 400
 Mark; Tap 0x0D
 $l = WaitFor 'lawopen '
 Check ($l -and $l -match 'lawopen (rule|live) ') "소방청 훈령 드론 → rule row (got «$l»)"

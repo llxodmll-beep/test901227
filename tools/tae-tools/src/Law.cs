@@ -326,7 +326,7 @@ namespace TaeTools
                 var g = e.Graphics; g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
                 TextRenderer.DrawText(g, "법령 찾기", fBrand, new Point(S(16), S(12)), Theme.Text);
                 int w = TextRenderer.MeasureText("법령 찾기", fBrand).Width;
-                TextRenderer.DrawText(g, "국가법령정보센터 현행 법령", fNote, new Point(S(16) + w + S(4), S(16)), Theme.Dim);
+                TextRenderer.DrawText(g, "국가법령정보센터 법령 · 고시 · 훈령 · 예규", fNote, new Point(S(16) + w + S(4), S(16)), Theme.Dim);
             };
             search = new QuickFind.SearchBox(k) { Hint = "Ctrl+Alt+L" };
             box = search.Box;

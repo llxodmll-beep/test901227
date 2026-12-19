@@ -463,6 +463,7 @@ namespace TaeTools
             check(hr.Count(x => x.Kind == "rule") == 40 && hr.Where(x => x.Kind == "rule").All(x => x.Sub.Contains("훈령")), "훈령만 → 훈령 40개");
             check(rows("화재안전기준 스프링클러").Count(x => x.Kind == "rule") >= 3, "화재안전기준 스프링클러 → 성능 · 기술기준 여러 개");
             check(rows("무인비행장치").Count(x => x.Kind == "rule") >= 5, "무인비행장치 → 운용 규정들");
+            check(top("소방청 훈령 드론", "소방 무인비행장치 운용규정"), "소방청 훈령 드론 → 소방 무인비행장치 운용규정(드론 = 무인비행장치)");
             check(top("특별비행 승인", "무인비행장치 특별비행을 위한 안전기준 및 승인절차에 관한 기준"), "특별비행 승인 → 국토부 고시");
             check(top("소방 공무원 복무", "소방공무원 복무규정 시행규칙") || top("소방 공무원 복무", "소방공무원 복무관리 규정") || (firstRule("소방 공무원 복무") != null && firstRule("소방 공무원 복무").Title.Contains("복무")), "띄어 쓴 소방 공무원 복무 (got «" + (firstRule("소방 공무원 복무") == null ? "-" : firstRule("소방 공무원 복무").Title) + "»)");
             check(rows("제연설비 3조").Any(x => x.Kind == "rule" && x.Url.EndsWith("/" + Uri.EscapeDataString("제3조"))), "행정규칙 + 조 → 그 조 주소");
