@@ -14093,7 +14093,12 @@
      "dur": 0.7,
      "delay": 0.2,
      "stroke": "rgba(255,255,255,0.16)",
-     "sw": 2
+     "sw": 2,
+     "idle": "shine",
+     "idleC": "255,255,255",
+     "idleA": 0.12,
+     "idleP": 9,
+     "idleAt": 0.4
     },
     {
      "id": "t492",
@@ -14165,7 +14170,13 @@
      "valign": "middle",
      "fill": "#F2C46D",
      "radius": 12,
-     "pad": 14
+     "pad": 14,
+     "idle": "trace",
+     "idleC": "255,226,160",
+     "idleA": 0.95,
+     "idleP": 5,
+     "idleAt": 1.2,
+     "emph": "glow"
     },
     {
      "id": "t496",
@@ -14247,7 +14258,12 @@
      "dur": 0.7,
      "delay": 0.35,
      "stroke": "rgba(255,255,255,0.16)",
-     "sw": 2
+     "sw": 2,
+     "idle": "shine",
+     "idleC": "255,255,255",
+     "idleA": 0.12,
+     "idleP": 9,
+     "idleAt": 1.4
     },
     {
      "id": "t500",
@@ -14422,7 +14438,12 @@
      "dur": 0.7,
      "delay": 0.5,
      "stroke": "rgba(255,255,255,0.16)",
-     "sw": 2
+     "sw": 2,
+     "idle": "shine",
+     "idleC": "255,255,255",
+     "idleA": 0.12,
+     "idleP": 9,
+     "idleAt": 2.4
     },
     {
      "id": "t509",
@@ -14576,7 +14597,12 @@
      "dur": 0.7,
      "delay": 0.65,
      "stroke": "rgba(255,255,255,0.16)",
-     "sw": 2
+     "sw": 2,
+     "idle": "shine",
+     "idleC": "255,255,255",
+     "idleA": 0.12,
+     "idleP": 9,
+     "idleAt": 3.4
     },
     {
      "id": "t516",
@@ -14693,13 +14719,129 @@
      "pad": 14
     },
     {
+     "id": "lcr",
+     "type": "dpv",
+     "x": 250,
+     "y": 346,
+     "w": 140,
+     "h": 140,
+     "bw": 140,
+     "bh": 140,
+     "html": "<svg width=\"140\" height=\"140\" viewBox=\"0 0 140 140\" style=\"overflow:visible\"><circle data-ca=\"ring\" data-cd=\"1.00\" cx=\"70\" cy=\"70\" r=\"67\" fill=\"none\" stroke=\"#F2C46D\" stroke-width=\"3\" style=\"transform-origin:50% 50%\"/><circle data-ca=\"ring\" data-cd=\"1.18\" cx=\"70\" cy=\"70\" r=\"67\" fill=\"none\" stroke=\"#F2C46D\" stroke-width=\"2\" style=\"transform-origin:50% 50%\"/></svg>",
+     "anim": "fade",
+     "dur": 0.4,
+     "delay": 0.5
+    },
+    {
+     "id": "lctop",
+     "type": "text",
+     "x": 380,
+     "y": 388,
+     "w": 108,
+     "h": 56,
+     "html": "최고",
+     "fs": 24,
+     "color": "#F2C46D",
+     "weight": 800,
+     "align": "center",
+     "anim": "pop",
+     "dur": 0.6,
+     "delay": 1.1,
+     "lh": 1,
+     "valign": "middle",
+     "fill": "rgba(26,11,2,0.88)",
+     "radius": 28,
+     "pad": 0,
+     "emph": "pulse"
+    },
+    {
+     "id": "lcn0",
+     "type": "text",
+     "x": 140,
+     "y": 826,
+     "w": 350,
+     "h": 96,
+     "html": "<span data-count=\"4\">4</span><span style=\"font-size:0.4em;color:#A9B8D0\"> 개</span>",
+     "fs": 92,
+     "color": "#FF7A1A",
+     "weight": 800,
+     "align": "right",
+     "anim": "pop",
+     "dur": 0.7,
+     "delay": 1.2,
+     "lh": 1,
+     "valign": "bottom",
+     "font": "mono",
+     "emph": "glow"
+    },
+    {
+     "id": "lcn1",
+     "type": "text",
+     "x": 570,
+     "y": 826,
+     "w": 350,
+     "h": 96,
+     "html": "<span data-count=\"5\">5</span><span style=\"font-size:0.4em;color:#A9B8D0\"> 개</span>",
+     "fs": 92,
+     "color": "#FF7A1A",
+     "weight": 800,
+     "align": "right",
+     "anim": "pop",
+     "dur": 0.7,
+     "delay": 1.35,
+     "lh": 1,
+     "valign": "bottom",
+     "font": "mono",
+     "emph": "glow"
+    },
+    {
+     "id": "lcn2",
+     "type": "text",
+     "x": 1000,
+     "y": 826,
+     "w": 350,
+     "h": 96,
+     "html": "<span data-count=\"4\">4</span><span style=\"font-size:0.4em;color:#A9B8D0\"> 개</span>",
+     "fs": 92,
+     "color": "#FF7A1A",
+     "weight": 800,
+     "align": "right",
+     "anim": "pop",
+     "dur": 0.7,
+     "delay": 1.5,
+     "lh": 1,
+     "valign": "bottom",
+     "font": "mono",
+     "emph": "glow"
+    },
+    {
+     "id": "lcn3",
+     "type": "text",
+     "x": 1430,
+     "y": 826,
+     "w": 350,
+     "h": 96,
+     "html": "<span data-count=\"3\">3</span><span style=\"font-size:0.4em;color:#A9B8D0\"> 개</span>",
+     "fs": 92,
+     "color": "#FF7A1A",
+     "weight": 800,
+     "align": "right",
+     "anim": "pop",
+     "dur": 0.7,
+     "delay": 1.65,
+     "lh": 1,
+     "valign": "bottom",
+     "font": "mono",
+     "emph": "glow"
+    },
+    {
      "id": "t522",
      "type": "text",
      "x": 110,
      "y": 950,
      "w": 1700,
      "h": 40,
-     "html": "드론 최고 전문자격 「실기평가조종자」 · 소방장 때 취득: 수상구조사 · 소형선박조종사",
+     "html": "드론 최고 전문자격 <span style=\"color:#F2C46D;font-weight:800\">「실기평가조종자」</span> · 소방장 때 취득: 수상구조사 · 소형선박조종사",
      "fs": 24,
      "color": "#A9B8D0",
      "weight": 500,
@@ -14894,7 +15036,12 @@
      "radius": 18,
      "anim": "zoom",
      "dur": 0.9,
-     "delay": 0.2
+     "delay": 0.2,
+     "idle": "shine",
+     "idleC": "255,255,255",
+     "idleA": 0.18,
+     "idleP": 7,
+     "idleAt": 0.8
     },
     {
      "id": "i531",
@@ -14912,7 +15059,12 @@
      "radius": 18,
      "anim": "zoom",
      "dur": 0.9,
-     "delay": 0.35
+     "delay": 0.35,
+     "idle": "shine",
+     "idleC": "255,255,255",
+     "idleA": 0.18,
+     "idleP": 7,
+     "idleAt": 2.4
     },
     {
      "id": "t532",
@@ -14956,7 +15108,7 @@
      "y": 762,
      "w": 1140,
      "h": 80,
-     "html": "수상구조사(국가자격) 역량으로 소방공무원 가족 대상 생존수영을 직접 운영",
+     "html": "<span style=\"color:#FF7A1A;font-weight:700\">수상구조사(국가자격)</span> 역량으로 소방공무원 가족 대상 생존수영을 직접 운영",
      "fs": 26,
      "color": "#DCE4F0",
      "weight": 500,
@@ -14984,7 +15136,12 @@
      "delay": 0.1,
      "stroke": "rgba(242,196,109,0.5)",
      "sw": 2,
-     "step": 1
+     "step": 1,
+     "idle": "trace",
+     "idleC": "242,196,109",
+     "idleA": 0.85,
+     "idleP": 6,
+     "idleAt": 1.0
     },
     {
      "id": "t536",
@@ -15003,7 +15160,8 @@
      "dur": 0.7,
      "delay": 0.2,
      "step": 1,
-     "font": "serif"
+     "font": "serif",
+     "emph": "glow"
     },
     {
      "id": "t537",
@@ -15040,7 +15198,12 @@
      "anim": "zoom",
      "dur": 0.9,
      "delay": 0.1,
-     "step": 2
+     "step": 2,
+     "idle": "trace",
+     "idleC": "255,140,60",
+     "idleA": 0.6,
+     "idleP": 7,
+     "idleAt": 1.0
     },
     {
      "id": "t539",
@@ -15086,7 +15249,7 @@
      "y": 812,
      "w": 520,
      "h": 170,
-     "html": "안전사고 원인분석 → 재발방지대책 → 연 12회 「현장안전점검의 날」 관서 순회교육",
+     "html": "안전사고 원인분석<span style=\"color:#FF7A1A;font-weight:800\"> → </span>재발방지대책<span style=\"color:#FF7A1A;font-weight:800\"> → </span>연 <span style=\"color:#FFB27A;font-weight:800\"><span data-count=\"12\">12</span>회</span> 「현장안전점검의 날」 관서 순회교육",
      "fs": 26,
      "color": "#DCE4F0",
      "weight": 500,
@@ -15367,5 +15530,5 @@
   }
  ],
  "created": "2026-12-05T16:30:00.000Z",
- "modified": "2026-12-19T21:49:45.000Z"
+ "modified": "2026-12-19T21:58:27.000Z"
 }
