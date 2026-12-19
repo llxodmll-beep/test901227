@@ -7,6 +7,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Net;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -129,6 +130,7 @@ namespace TaeTools
                     body = Http(LawBook.Base + "LSW/lsInfoR.do", post, pageUrl);
                 }
                 var doc = Parse(body);
+                if (doc.Arts.Count == 0 && rule && Attr(body, "admRulBodyFileYn", "N") == "Y") { err = "fileonly"; return null; }   // 본문이 한글 · PDF 파일로만 있음
                 if (doc.Arts.Count == 0) throw new Exception("조문이 없는 응답");
                 if (doc.Name.Length == 0 && page != null) doc.Name = TitleOf(page);
                 if (doc.Name.Length == 0) doc.Name = name;
@@ -241,6 +243,7 @@ namespace TaeTools
             d.Info = InfoOf(html);
             var anchors = Regex.Matches(html, "<a\\s+name=\"([^\"]+)\"");
             string chap = "", sect = "";
+            var heads = new List<string>();     // 조가 없는 규칙(공무원 헌장 등)은 글이 제목 칸(gtit)에만 있다
             for (int i = 0; i < anchors.Count; i++)
             {
                 var a = anchors[i];
@@ -253,6 +256,7 @@ namespace TaeTools
                 {
                     var g = Regex.Match(chunk, "<p[^>]*class=\"gtit\"[^>]*>(.*?)</p>", RegexOptions.Singleline);
                     if (!g.Success) continue;
+                    heads.Add(Plain(g.Groups[1].Value, true));
                     string t = Plain(g.Groups[1].Value);
                     if (Regex.IsMatch(t, @"^제\s*\d+\s*(편|장)")) { chap = t; sect = ""; }
                     else sect = t;
@@ -294,6 +298,8 @@ namespace TaeTools
                 art.Chapter = chap + (sect.Length > 0 ? (chap.Length > 0 ? " · " : "") + sect : "");
                 if (d.Find(art.No, art.Sub) < 0) d.Arts.Add(art);
             }
+            if (d.Arts.Count == 0 && heads.Count > 0 && heads.Sum(h => h.Length) > 0)
+                d.Arts.Add(new LawArticle { No = 0, Sub = 0, Title = "본문", Body = string.Join("\n", heads.Where(h => h.Length > 0).ToArray()), Chapter = "" });
             return d;
         }
 

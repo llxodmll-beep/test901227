@@ -20,6 +20,7 @@ namespace TaeTools
         {
             public string Name, Kind, Org, Seq;
             public bool ByName;          // 한글 주소(이름)로 열림 — 늘 최신판. 아니면 Seq(번호)로 연다
+            public bool File;            // 본문이 한글 · PDF 파일로만 올라와 있음 → 국가법령정보센터 화면으로 바로 연다
             public string NameKey, Hay;
         }
         public static readonly List<Rule> All = new List<Rule>();
@@ -38,7 +39,9 @@ namespace TaeTools
                     {
                         var p = line.Split('\t');
                         if (p.Length < 5 || p[0].StartsWith("#")) continue;
-                        All.Add(Make(p[0], p[1], p[2], p[3], p[4] == "1"));
+                        var r = Make(p[0], p[1], p[2], p[3], p[4] == "1");
+                        r.File = p.Length > 5 && p[5] == "1";
+                        All.Add(r);
                     }
                 }
             }

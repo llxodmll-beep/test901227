@@ -21,6 +21,7 @@ namespace TaeTools
         public string Title, Sub, Url;
         public string Seq, EfYd, Fallback;   // 검색 결과 · 목록에서 아는 번호(있으면 화면을 건너뛰고 바로 받음)
         public bool Opens { get { return Kind == "law" || Kind == "rule" || Kind == "live" || Kind == "guess"; } }
+        public bool Starrable { get { return Opens || Kind == "rfile"; } }
         public bool Selectable { get { return Kind != "head" && Kind != "wait"; } }
     }
 
@@ -151,6 +152,7 @@ namespace TaeTools
 
         public static LawRow RuleRow(RuleBook.Rule r, string jo)
         {
+            if (r.File) return new LawRow { Kind = "rfile", Title = r.Name, Url = RuleBook.RuleUrl(r.Name, null), Sub = RuleSub(r) + " · 본문이 파일이라 국가법령정보센터 화면으로 엽니다" };
             return new LawRow { Kind = "rule", Title = r.Name + (jo != null ? "  " + jo : ""), Url = RuleBook.RuleUrl(r.Name, jo), Sub = RuleSub(r), Seq = r.ByName ? null : r.Seq, Fallback = r.Seq };
         }
 
@@ -403,7 +405,7 @@ namespace TaeTools
                 bool law = r.Opens;
                 menu.Items.Add(law ? "조문 보기" : "열기", null, (a, b) => OpenRow(i, false));
                 menu.Items.Add(law ? "국가법령정보센터 화면으로 열기" : "보통 인터넷 창으로 열기", null, (a, b) => OpenRow(i, true));
-                if (r.Opens)
+                if (r.Starrable)
                     menu.Items.Add(store.IsFav(r.Url) ? "즐겨찾기에서 빼기" : "즐겨찾기에 넣기", null, (a, b) => { store.ToggleFav(r.Title, r.Url); Refill(); });
                 menu.Items.Add("주소 복사", null, (a, b) => { try { Clipboard.SetText(r.Url); Say("주소를 복사했습니다 — 문서에 붙여 넣으세요"); } catch { } });
             };
@@ -499,7 +501,7 @@ namespace TaeTools
             var mark = new RectangleF(card.X + S(10), card.Y + card.Height / 2 - S(11), S(4), S(22));
             using (var mb = new SolidBrush(MarkColor(r))) g.FillRectangle(mb, mark);
             int x = (int)card.X + S(24);
-            bool star = r.Opens;
+            bool star = r.Starrable;
             int right = star ? S(52) : S(14);
             TextRenderer.DrawText(g, r.Title, fTitle, new Rectangle(x, (int)card.Y + S(6), (int)card.Right - right - x, S(24)), Theme.Text, TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
             TextRenderer.DrawText(g, r.Sub ?? "", fSub, new Rectangle(x, (int)card.Y + S(28), (int)card.Right - right - x, S(18)), Theme.Dim, TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
@@ -516,6 +518,7 @@ namespace TaeTools
         static Color MarkColor(LawRow r)
         {
             if (r.Kind == "guess") return Theme.Muted;
+            if (r.Kind == "rfile") return RuleGreen;
             if (!r.Opens) return Theme.Cyan;
             string c, n, j;
             return LawText.SplitUrl(r.Url, out c, out n, out j) && c == "rule" ? RuleGreen : Theme.Orange;
@@ -528,7 +531,7 @@ namespace TaeTools
             if (e.Button == MouseButtons.Right) { list.SelectedIndex = i; return; }
             if (e.Button != MouseButtons.Left) return;
             var r = rows[i];
-            if (r.Opens && StarRect(list.GetItemRectangle(i)).Contains(e.Location))
+            if (r.Starrable && StarRect(list.GetItemRectangle(i)).Contains(e.Location))
             {
                 store.ToggleFav(r.Title, r.Url);
                 Say(store.IsFav(r.Url) ? "즐겨찾기에 넣었습니다 — 빈 칸일 때 맨 위에 나옵니다" : "즐겨찾기에서 뺐습니다");
@@ -542,7 +545,7 @@ namespace TaeTools
         {
             if (i < 0 || i >= rows.Count || !rows[i].Selectable) return;
             var r = rows[i];
-            if (r.Opens) store.Saw(r.Title, r.Url);
+            if (r.Starrable) store.Saw(r.Title, r.Url);
             TaeTools.Dock.Trace("lawopen " + r.Kind + " " + r.Url);
             string cat, nm, jo;
             if (!plain && r.Opens && LawText.SplitUrl(r.Url, out cat, out nm, out jo))
@@ -672,9 +675,15 @@ namespace TaeTools
             if (d == null)
             {
                 TaeTools.Dock.Trace("lawread fail " + (err ?? "?").Replace('\n', ' '));
-                bool nf = err == "notfound";
+                bool nf = err == "notfound", fo = err == "fileonly";
                 if (nf) curUrl = curCat == "rule" ? RuleBook.SearchUrl(curName) : LawBook.NameSearchUrl(curName);
-                bRetry.Visible = !nf; LayoutBar();
+                bRetry.Visible = !nf && !fo; LayoutBar();
+                if (fo)
+                {
+                    Render(new[] { new Run(curName, fReadT, Theme.Text),
+                        new Run("\n\n이 행정규칙은 본문이 한글 · PDF 파일로만 올라와 있어 이 창에 글로 보여 드릴 수 없습니다.\n[원문 화면](또는 Shift + Enter)을 누르시면 국가법령정보센터 화면에서 바로 보입니다.", fRead, Theme.Muted) });
+                    return;
+                }
                 Render(new[] {
                     new Run(curName + (curJo != null ? " " + curJo : ""), fReadT, Theme.Text),
                     new Run(nf ? "\n\n국가법령정보센터에 이 이름의 " + (curCat == "rule" ? "행정규칙(고시 · 훈령 · 예규)이" : "법령이") + " 없습니다.\n이름을 다시 확인하시거나 [원문 화면]을 눌러 이름 찾기 화면을 여세요."

@@ -506,6 +506,9 @@ namespace TaeTools
             check(rd.Arts.Count == 2 && rd.Arts[1].Jo == "제2조의1" && rd.Arts[1].Body.Contains("첫 조각") && rd.Arts[1].Body.Contains("이어지는 조각"), "이어지는 조각은 같은 조에 붙임");
             var pd0 = LawText.Parse("<a name=\"J0-0:0\" id=\"J0-0:0\"></a><div class=\"lawcon\"><p class=\"pty1_p4\"><b>1. 일반사항</b><br /></p><p class=\"pty1_p4\">1.1 적용범위</p></div>");
             check(pd0.Arts.Count == 1 && pd0.Arts[0].Jo == "본문" && pd0.Arts[0].Body.Contains("1. 일반사항") && pd0.Arts[0].Body.Contains("1.1 적용범위"), "전문형(기술기준) → 본문 한 덩어리");
+            var hd = LawText.Parse("<a name=\"JP0-0:0\" id=\"JP0-0:0\"></a><div class=\"pgroup\"><p class=\"gtit\"> 우리는 공무원이다.<br />하나. 청렴하게 일한다. </p></div><div id=\"arDivArea\"><a name=\"arArea\"></a><p>부칙</p></div>");
+            check(hd.Arts.Count == 1 && hd.Arts[0].Jo == "본문" && hd.Arts[0].Body == "우리는 공무원이다.\n하나. 청렴하게 일한다.", "조 없는 규칙(공무원 헌장) → 본문 (got «" + (hd.Arts.Count > 0 ? hd.Arts[0].Body : "-") + "»)");
+            check(RuleBook.All.Count(x => x.File) >= 3 && LawBook.Rows("공무원보수 등의 업무지침", none, none).Any(x => x.Kind == "rfile"), "본문이 파일인 규칙은 원문 화면 줄로");
             // 받아 오기: 이름 화면 → 번호 → 본문, 이름 화면을 못 받으면 목록 번호로
             string keepDir = LawText.CacheDir;
             LawText.CacheDir = Path.Combine(Path.GetTempPath(), "taelaw-rtest-" + Guid.NewGuid().ToString("N").Substring(0, 8));
