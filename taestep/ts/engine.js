@@ -245,7 +245,7 @@ const TS = (() => {
   function imgInner(im) {
     const z = Math.max(1, +im.zoom || 1), px = im.px == null ? 50 : +im.px, py = im.py == null ? 50 : +im.py;
     const f = [+im.sepia ? `sepia(${+im.sepia}%)` : '', +im.blur ? `blur(${+im.blur}px)` : '', im.br != null && +im.br !== 100 ? `brightness(${+im.br}%)` : '', im.ct != null && +im.ct !== 100 ? `contrast(${+im.ct}%)` : '', im.sat != null && +im.sat !== 100 ? `saturate(${+im.sat}%)` : '', im.gray ? 'grayscale(1)' : ''].filter(Boolean).join(' ');
-    if (im.vsrc && isVideo(im.vsrc)) return `<video class="ts-img ts-vid" src="${E(im.vsrc)}"${im.src ? ` poster="${E(im.src)}"` : ''} muted loop playsinline preload="metadata" style="object-position:${px}% ${py}%;transform:scale(${im.flip ? -z : z}, ${im.flipV ? -z : z});transform-origin:${px}% ${py}%;${im.fit === 'contain' ? 'object-fit:contain;' : im.fit === 'fill' ? 'object-fit:fill;' : ''}${f ? 'filter:' + f : ''}"></video>`;   /* vsrc: 그림 자리에서 도는 짧은 영상(소리 없음, 반복). src 는 포스터 · 썸네일 */
+    if (im.vsrc && isVideo(im.vsrc)) return `<video class="ts-img ts-vid" src="${E(im.vsrc)}"${im.src ? ` poster="${E(im.src)}"` : ''} muted${im.loop === false ? '' : ' loop'} playsinline preload="metadata" style="object-position:${px}% ${py}%;transform:scale(${im.flip ? -z : z}, ${im.flipV ? -z : z});transform-origin:${px}% ${py}%;${im.fit === 'contain' ? 'object-fit:contain;' : im.fit === 'fill' ? 'object-fit:fill;' : ''}${f ? 'filter:' + f : ''}"></video>`;
     return `<img class="ts-img" src="${E(im.src)}" alt="" draggable="false" style="object-position:${px}% ${py}%;transform:scale(${im.flip ? -z : z}, ${im.flipV ? -z : z});transform-origin:${px}% ${py}%;${im.fit === 'contain' ? 'object-fit:contain;' : im.fit === 'fill' ? 'object-fit:fill;' : ''}${f ? 'filter:' + f : ''}">`;
   }
   function chartSvg(e) {
@@ -674,6 +674,8 @@ const TS = (() => {
   const elStyle = e => `${e.alpha != null && +e.alpha < 1 ? `--op:${+e.alpha};` : ''}left:${+e.x || 0}px;top:${+e.y || 0}px;width:${Math.max(0, +e.w || 0)}px;height:${Math.max(0, +e.h || 0)}px;${e.rot ? `rotate:${+e.rot}deg;` : ''}${e.shadow ? 'filter:drop-shadow(0 18px 34px rgba(0,0,0,.45));' : ''}`;
   function elHtml(e, c, opts) {
     if (e.hide && !(opts && opts.edit)) return '';
+    // 한 번만 트는 도입 영상은 발표 이외의 화면과 동작 줄이기에서 원본 사진을 쓴다.
+    if (e.type === 'image' && e.vsrc && e.loop === false && !opts?.motion) e = { ...e, vsrc: '' };
     const step = Math.max(0, Math.round(+e.step || 0)); const an = ANIMS[e.anim] ? e.anim : 'rise';
     const at = `${step ? ` data-step="${step}"` : ''} data-anim="${an}"${EMPHS[e.emph] ? ` data-emph="${e.emph}"${+e.emphAt > step ? ` data-emph-at="${Math.round(+e.emphAt)}"` : ''}` : ''}${+e.exit > step ? ` data-exit="${Math.round(+e.exit)}" data-exit-anim="${EXITS[e.exitAnim] ? e.exitAnim : 'fade'}"` : ''}`;
     const IDLES = { shine: 1, ripple: 1, glow: 1, travel: 1, float: 1, trace: 1, tilt: 1 };   /* tilt(2026-12-14): 카드 · 기기 사진이 천천히 입체로 기울어졌다 돌아옴, idleA = 기울기 세기 */   /* trace(2026-12-14): 글 상자 테두리에 빛나는 선이 쭉 그어진 뒤, 빛 머리가 테두리를 따라 돎 */   /* float(2026-12-14: 이모티콘 · 작은 그림이 둥둥 떠서 살짝 기울어짐, idleA = 높이) */   /* travel(가는 선 · 화살 위로 빛 점이 흐름, idleRev 면 반대 방향) */   /* 등장한 뒤에도 계속 움직임(idle): shine(빛 띠가 지나감) · ripple(테두리 물결) · glow(은은한 빛 숨쉬기) — 색 idleC(r,g,b), 반지름 idleR, 시작 idleAt(초), 주기 idleP(초) */
