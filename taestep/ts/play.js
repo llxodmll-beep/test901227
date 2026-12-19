@@ -64,7 +64,14 @@
 
   /* ---------- 발표 ---------- */
   const stage = $('stage'), wrap = $('wrap');
-  if (drone) stage.addEventListener('error', ({target: media}) => {
+  stage.addEventListener('error', ({target: media}) => {
+    if (media.matches('video.ts-vid:not([loop])[poster]')) {
+      const img = new Image();
+      img.className = 'ts-img'; img.alt = ''; img.style.cssText = media.style.cssText;
+      img.src = media.poster; media.replaceWith(img);
+      return;
+    }
+    if (!drone) return;
     if (!media.matches('img.ts-img, video') || !media.src) return;
     const slide = media.closest('[data-index]');
     if (!slide || slide.querySelector('.media-retry')) return;
@@ -81,7 +88,8 @@
     slide.appendChild(retry);
   }, true);
   if (q.get('motion') === '0') stage.classList.add('no-motion');
-  const els = S.map((s, i) => { const el = TS.slideEl(deck, s, i, N); stage.appendChild(el); return el; });
+  const motion = !stage.classList.contains('no-motion') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const els = S.map((s, i) => { const el = TS.slideEl(deck, s, i, N, { motion }); stage.appendChild(el); return el; });
   /* ---------- 영상 미리 받기(2026-12-14) ----------
      장을 넘긴 순간부터 영상을 받으면 인터넷이 느릴 때 멈칫거린다. 그래서 지금 장을 보여 주는 동안 **남는 회선으로** 다음 장(· 그다음 장 · 앞 장)의 영상을
      통째로 받아 두고(같은 사이트의 24MB 이하 파일), 받아 둔 것(blob)으로 튼다 — 넘기자마자 바로 돌고, 도는 중에 멈추지 않고, 되풀이할 때도 다시 받지 않는다.
@@ -96,7 +104,7 @@
     const key = u => { try { const x = new URL(u, location.href); if (x.origin !== location.origin || /\/bigvideo\//.test(x.pathname)) return ''; x.hash = ''; return x.href; } catch (e) { return ''; } };
     const src0 = v => v.dataset.src0 || v.getAttribute('src') || '';
     const vidsOf = i => els[i] ? [...els[i].querySelectorAll('.ts-bg video, video.ts-vid')] : [];
-    const urlsOf = i => { const out = vidsOf(i).map(src0); ((S[i] || {}).els || []).forEach(e => { if (e && e.type === 'embed' && e.url && TS.isVideo(e.url)) out.push(e.url); }); return out.map(key).filter(Boolean); };
+    const urlsOf = i => { const out = vidsOf(i).filter(v => v.loop).map(src0); ((S[i] || {}).els || []).forEach(e => { if (e && e.type === 'embed' && e.url && TS.isVideo(e.url)) out.push(e.url); }); return out.map(key).filter(Boolean); };
     const trim = () => { let sum = 0; C.forEach(c => { sum += c.size || 0; }); if (sum <= KEEP) return; const used = new Set(); for (let i = Math.max(0, cur - 2); i <= Math.min(els.length - 1, cur + 2); i++) urlsOf(i).forEach(k => used.add(k));
       [...C.entries()].filter(([k, c]) => c.st === 'ok' && !used.has(k)).sort((a, b) => a[1].at - b[1].at).forEach(([k, c]) => { if (sum <= KEEP) return; stage.querySelectorAll('video').forEach(v => { if (v.dataset.src0 && key(v.dataset.src0) === k) { v.pause(); v.preload = 'metadata'; v.src = v.dataset.src0; delete v.dataset.src0; } }); try { URL.revokeObjectURL(c.blob); } catch (e) { } sum -= c.size; C.delete(k); }); };
     /* 받아 둔 것이 있으면 그 장의 영상을 그것으로 바꾼다. 이미 잘 돌고 있는 영상은 건드리지 않는다(처음으로 튀지 않게) */
