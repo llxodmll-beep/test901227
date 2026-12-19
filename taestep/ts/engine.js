@@ -695,7 +695,7 @@ const TS = (() => {
     webFonts(deck);
     const el = document.createElement('section');
     const hasImg = !!((s.bg && s.bg.src) || (deck.bg && deck.bg.src && !(s.bg && s.bg.off)));
-    el.className = `ts-slide L-${lay} T-${themeOf(deck)}${themeOf(deck) !== 'paper' && isLight(deck) ? ' T-paper' : ''}${deck && deck.finish ? ' F-' + String(deck.finish).replace(/[^a-z]/g, '') : ''}${s.bare ? ' is-bare' : ''}${hasImg ? ' has-img' : ''}${lay === 'split' && s.side === 'left' ? ' side-left' : ''}`;
+    el.className = `ts-slide L-${lay} T-${themeOf(deck)}${themeOf(deck) !== 'paper' && isLight(deck) ? ' T-paper' : ''}${deck && deck.finish ? (String(deck.finish) === 'mix' ? ' F-lux F-mix' : ' F-' + String(deck.finish).replace(/[^a-z]/g, '')) : ''}${s.bare ? ' is-bare' : ''}${hasImg ? ' has-img' : ''}${lay === 'split' && s.side === 'left' ? ' side-left' : ''}`;
     el.dataset.id = s.id || ''; el.dataset.index = i; el.dataset.tr = trOf(deck, s); if (ANIMS[s.itemAnim]) el.dataset.ia = s.itemAnim; // 장 유형 항목(클릭마다 나오는 것)의 등장 효과
     if (deck.accent) el.style.setProperty('--accent', deck.accent);
     if (deck.stagger != null && isFinite(+deck.stagger)) el.style.setProperty('--stg', Math.max(0, Math.min(400, +deck.stagger)) + 'ms'); // 장이 열릴 때 요소 순서마다 늦추는 시간
