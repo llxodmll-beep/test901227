@@ -12879,7 +12879,7 @@
    "id": "8rwyl3lct",
    "layout": "free",
    "bare": true,
-   "notes": "[보유 현황] 총 16대(중형 7·소형 3·초소형 6) / 특수대응단 6대 / 소방서 10대 / 자격 보유 156명(2025.12.30. 기준). ※ 이전 판의 세부 '특대단 28명, 소방서 등 12명'은 합계(40명)가 156명과 맞지 않아 삭제(강사 확인: 156명이 맞음).\n\"자격자는 156명인데, 현장지휘관인 우리는 드론에게 무엇을 요구할 줄 압니까?\" 질문으로 다음 장 연결.\n클릭⑤ 마무리 질문을 화면에 띄움 — 다음 장(기종)으로.",
+   "notes": "[보유 현황] 총 16대(중형 7·소형 3·초소형 6) / 특수대응단 6대 / 소방서 10대 / 자격 보유 156명(2025.12.30. 기준). ※ 이전 판의 세부 '특대단 28명, 소방서 등 12명'은 합계(40명)가 156명과 맞지 않아 삭제(강사 확인: 156명이 맞음).\n\"자격자는 156명인데, 현장지휘관인 우리는 드론에게 무엇을 요구할 줄 압니까?\" 질문으로 다음 장 연결.\n클릭⑤ 마무리 질문을 화면에 띄움 — 다음 장(기종)으로.\n[결론] 장비와 사람은 준비돼 있다 — 지휘관은 드론에게 무엇을 요구할 것인가?",
    "els": [
     {
      "id": "7mkv9e8rh",
@@ -13285,7 +13285,8 @@
      "kind": "text",
      "bw": 1700,
      "bh": 44,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:1700px;height:44px;color:rgb(37, 47, 60);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:-0.5px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">장비와 사람은 준비돼 있다. 남은 질문은 하나 — <b style=\"color:rgb(255, 106, 19);font-weight:800;box-sizing:border-box\">지휘관은 드론에게 무엇을 요구할 것인가?</b></div></div>"
+     "html": "<div style=\"position:absolute;left:0;top:0;width:1700px;height:44px;color:rgb(37, 47, 60);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:-0.5px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">장비와 사람은 준비돼 있다. 남은 질문은 하나 — <b style=\"color:rgb(255, 106, 19);font-weight:800;box-sizing:border-box\">지휘관은 드론에게 무엇을 요구할 것인가?</b></div></div>",
+     "hide": true
     },
     {
      "id": "95afmq9fg",
@@ -13355,6 +13356,39 @@
      "step": 0,
      "anim": "fade",
      "delay": 0.2,
+     "dur": 0.6
+    },
+    {
+     "id": "u3kb",
+     "type": "shape",
+     "shape": "round",
+     "x": 110,
+     "y": 956,
+     "w": 1700,
+     "h": 60,
+     "radius": 14,
+     "fill": "#EA580C",
+     "step": 5,
+     "anim": "rise",
+     "dur": 0.6
+    },
+    {
+     "id": "u3k",
+     "type": "text",
+     "html": "장비와 사람은 준비돼 있다 — 지휘관은 드론에게 <b>무엇을 요구할 것인가?</b>",
+     "x": 110,
+     "y": 956,
+     "w": 1700,
+     "h": 60,
+     "fs": 28,
+     "weight": 700,
+     "color": "#FFFFFF",
+     "align": "center",
+     "valign": "middle",
+     "lh": 1.2,
+     "step": 5,
+     "anim": "rise",
+     "delay": 0.1,
      "dur": 0.6
     }
    ],
@@ -14849,7 +14883,7 @@
    "id": "r6tk0efht",
    "layout": "free",
    "bare": true,
-   "notes": "[임무장비] 본체 + 스포트라이트(조명) / 스피커(127dB, 500m) / 장비투하장치(약 2kg 이하). 3장 활용 사례(조명·투하·방송)와 연결.\n※ 투하 물품 예시(구명조끼·무전기·로프)는 2kg 이하 기준 예시 — 실제 운용 품목은 본부 기준 확인.\n마무리 멘트: 장비는 3장에서 실제 현장으로 — 조명·방송·투하가 어떻게 쓰였는지 봅니다.\n[그림] 임무장비 4장도 원래 사진을 참고해 어두운 배경으로 다시 그림(assets/drone2nd-eq*-dark.jpg).",
+   "notes": "[임무장비] 본체 + 스포트라이트(조명) / 스피커(127dB, 500m) / 장비투하장치(약 2kg 이하). 3장 활용 사례(조명·투하·방송)와 연결.\n※ 투하 물품 예시(구명조끼·무전기·로프)는 2kg 이하 기준 예시 — 실제 운용 품목은 본부 기준 확인.\n마무리 멘트: 장비는 3장에서 실제 현장으로 — 조명·방송·투하가 어떻게 쓰였는지 봅니다.\n[그림] 임무장비 4장도 원래 사진을 참고해 어두운 배경으로 다시 그림(assets/drone2nd-eq*-dark.jpg).\n[결론] M300 한 대 — 임무장비만 바꿔 달면 정찰 · 조명 · 방송 · 투하",
    "els": [
     {
      "id": "c6r7u6j8p",
@@ -14899,12 +14933,12 @@
      "x": 110,
      "y": 250,
      "w": 408,
-     "h": 760,
+     "h": 690,
      "anim": "none",
      "type": "dpv",
      "kind": "shape",
      "bw": 408,
-     "bh": 760,
+     "bh": 690,
      "html": "<div style=\"position:absolute;left:0;top:0;width:408px;height:760px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"408\" height=\"760\" viewBox=\"0 0 408 760\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"408\" height=\"760\" rx=\"16\" fill=\"#111824\" stroke=\"none\" style=\"fill:rgb(219, 226, 238);width:408px;height:760px;box-sizing:border-box\"/></svg></div>"
     },
     {
@@ -14993,13 +15027,13 @@
      "x": 538,
      "y": 250,
      "w": 408,
-     "h": 760,
+     "h": 690,
      "step": 1,
      "anim": "rise",
      "type": "dpv",
      "kind": "shape",
      "bw": 408,
-     "bh": 760,
+     "bh": 690,
      "html": "<div style=\"position:absolute;left:0;top:0;width:408px;height:760px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"408\" height=\"760\" viewBox=\"0 0 408 760\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"408\" height=\"760\" rx=\"16\" fill=\"#111824\" stroke=\"none\" style=\"fill:rgb(219, 226, 238);width:408px;height:760px;box-sizing:border-box\"/></svg></div>"
     },
     {
@@ -15094,13 +15128,13 @@
      "x": 966,
      "y": 250,
      "w": 408,
-     "h": 760,
+     "h": 690,
      "step": 2,
      "anim": "rise",
      "type": "dpv",
      "kind": "shape",
      "bw": 408,
-     "bh": 760,
+     "bh": 690,
      "html": "<div style=\"position:absolute;left:0;top:0;width:408px;height:760px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"408\" height=\"760\" viewBox=\"0 0 408 760\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"408\" height=\"760\" rx=\"16\" fill=\"#111824\" stroke=\"none\" style=\"fill:rgb(219, 226, 238);width:408px;height:760px;box-sizing:border-box\"/></svg></div>"
     },
     {
@@ -15195,13 +15229,13 @@
      "x": 1394,
      "y": 250,
      "w": 408,
-     "h": 760,
+     "h": 690,
      "step": 3,
      "anim": "rise",
      "type": "dpv",
      "kind": "shape",
      "bw": 408,
-     "bh": 760,
+     "bh": 690,
      "html": "<div style=\"position:absolute;left:0;top:0;width:408px;height:760px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"408\" height=\"760\" viewBox=\"0 0 408 760\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"408\" height=\"760\" rx=\"16\" fill=\"#111824\" stroke=\"none\" style=\"fill:rgb(219, 226, 238);width:408px;height:760px;box-sizing:border-box\"/></svg></div>"
     },
     {
@@ -15359,6 +15393,39 @@
      "step": 0,
      "anim": "fade",
      "delay": 0.2,
+     "dur": 0.6
+    },
+    {
+     "id": "u3kb",
+     "type": "shape",
+     "shape": "round",
+     "x": 110,
+     "y": 956,
+     "w": 1700,
+     "h": 60,
+     "radius": 14,
+     "fill": "#EA580C",
+     "step": 4,
+     "anim": "rise",
+     "dur": 0.6
+    },
+    {
+     "id": "u3k",
+     "type": "text",
+     "html": "M300 한 대 — 임무장비만 바꿔 달면 <b>정찰 · 조명 · 방송 · 투하</b>",
+     "x": 110,
+     "y": 956,
+     "w": 1700,
+     "h": 60,
+     "fs": 28,
+     "weight": 700,
+     "color": "#FFFFFF",
+     "align": "center",
+     "valign": "middle",
+     "lh": 1.2,
+     "step": 4,
+     "anim": "rise",
+     "delay": 0.1,
      "dur": 0.6
     }
    ],
