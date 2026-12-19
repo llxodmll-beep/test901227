@@ -988,7 +988,7 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 /* ===== 2026-12-19 · 마감 finish:"edit" — 에디토리얼 마감 (deck.finish) =====
    빛 번짐 · 그러데이션 글자 · 유리 질감 · 튀는 움직임을 걷어 내고, 단색 강조 · 가는 선 · 짧고 부드러운 움직임으로 정돈한다.
    교안 데이터는 그대로 두고 화면에서만 바꾼다(finish 를 "lux" 로 되돌리면 전 모습). */
-.F-edit { --eo: cubic-bezier(.16, 1, .3, 1); }
+.F-edit, .F-mix { --eo: cubic-bezier(.16, 1, .3, 1); }
 .F-edit .tx { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; font-variant-numeric: tabular-nums; }
 .F-edit .tx-in { text-wrap: pretty; }
 .F-edit .tx[style*="var(--title)"] { letter-spacing: -.026em; }
@@ -1007,13 +1007,33 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 /* 배경: 가장자리만 살짝 */
 .F-edit .ts-bg::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(140% 100% at 40% 30%, transparent 60%, rgba(1, 5, 14, .38) 100%); }
 /* 움직임: 거리는 짧게, 끝은 부드럽게(expo out) — 튀는 · 도는 · 떨어지는 효과는 같은 결로 */
-.ts-live .F-edit.is-active .ts-el:is([data-anim="rise"], [data-anim="drop"], [data-anim="turn"], [data-anim="pin"], [data-anim="flip"], [data-anim="blur"]):is(.in, .on) { animation-name: a-erise; animation-timing-function: var(--eo); }
-.ts-live .F-edit.is-active .ts-el[data-anim="left"]:is(.in, .on) { animation-name: a-eleft; animation-timing-function: var(--eo); }
-.ts-live .F-edit.is-active .ts-el[data-anim="right"]:is(.in, .on) { animation-name: a-eright; animation-timing-function: var(--eo); }
-.ts-live .F-edit.is-active .ts-el:is([data-anim="pop"], [data-anim="zoom"]):is(.in, .on) { animation-name: a-ezoom; animation-timing-function: var(--eo); }
-.ts-live .F-edit.is-active .ts-el[data-anim="mask"]:is(.in, .on) { animation-timing-function: var(--eo); }
-.F-edit .ts-pinrip { display: none !important; }
+.ts-live :is(.F-edit, .F-mix).is-active .ts-el:is([data-anim="rise"], [data-anim="drop"], [data-anim="turn"], [data-anim="pin"], [data-anim="flip"], [data-anim="blur"]):is(.in, .on) { animation-name: a-erise; animation-timing-function: var(--eo); }
+.ts-live :is(.F-edit, .F-mix).is-active .ts-el[data-anim="left"]:is(.in, .on) { animation-name: a-eleft; animation-timing-function: var(--eo); }
+.ts-live :is(.F-edit, .F-mix).is-active .ts-el[data-anim="right"]:is(.in, .on) { animation-name: a-eright; animation-timing-function: var(--eo); }
+.ts-live :is(.F-edit, .F-mix).is-active .ts-el:is([data-anim="pop"], [data-anim="zoom"]):is(.in, .on) { animation-name: a-ezoom; animation-timing-function: var(--eo); }
+.ts-live :is(.F-edit, .F-mix).is-active .ts-el[data-anim="mask"]:is(.in, .on) { animation-timing-function: var(--eo); }
+.F-edit .ts-pinrip, .F-mix .ts-pinrip { display: none !important; }
 @keyframes a-erise { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: none; } }
 @keyframes a-eleft { from { opacity: 0; transform: translate3d(-28px, 0, 0); } to { opacity: 1; transform: none; } }
 @keyframes a-eright { from { opacity: 0; transform: translate3d(28px, 0, 0); } to { opacity: 1; transform: none; } }
 @keyframes a-ezoom { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+
+/* ===== 2026-12-19 · 마감 finish:"mix" — 혼합: 모양은 금빛(lux)의 질감을 절제해 남기고, 움직임은 에디토리얼(edit)처럼 =====
+   엔진이 F-lux F-mix 두 표시를 함께 단다. 원칙: 빛나는 것은 한 장에 하나만. */
+.F-mix .tx { font-variant-numeric: tabular-nums; }
+.F-mix .tx-in { text-wrap: pretty; }
+/* 강조 글자: 금빛 그러데이션은 두고, 빛 번짐 · 숨 쉬는 반짝임은 뺀다 */
+.F-mix .tx span:is([style*="rgb(232, 89, 12)"], [style*="rgb(255, 169, 77)"], [style*="rgb(92, 211, 255)"], [style*="rgb(140, 233, 154)"]) { filter: none !important; animation: none !important; }
+/* 색 단추 · 번호: 입체감(윗변 빛)만, 바깥 빛 번짐은 뺀다 */
+.F-mix .ts-shp:is([style*="background:#E8590C"], [style*="background:#FFA94D"], [style*="background:#5CD3FF"]) { box-shadow: inset 0 1px 0 rgba(255, 236, 210, .4) !important; }
+/* 유리 상자: 윗변 빛줄 · 그림자는 두고 푸른 번짐은 뺀다. 밝은 사진 위에서도 보이게 테두리는 조금 진하게 */
+.F-mix .ts-shp.ts-card.lk-glass { border-color: rgba(160, 200, 255, .24); }
+.F-mix .ts-shp.ts-card.lk-glass::before { display: none; }
+/* 빛나는 선: 처음 한 번만 그어지고 멈춘다(계속 도는 빛은 없음) */
+.F-mix .ts-trace .t2 { display: none; }
+.F-mix .ts-trace .t1 { opacity: calc(var(--ia, .5) * .9); }
+/* 형광펜: 금빛과 에디토리얼의 중간 */
+.F-mix .ts-el[data-emph="mark"] mark { background-image: linear-gradient(transparent 58%, rgba(255, 146, 50, .5) 58%, rgba(255, 146, 50, .5) 92%, transparent 92%) !important; }
+/* 한 장에 하나 — 가장 중요한 숫자(emph "glow")만 은은한 빛, 깜빡이지 않고 머문다 */
+.ts-live .F-mix.is-active .ts-el.done.em[data-emph="glow"] { animation: none; }
+.F-mix .ts-el[data-emph="glow"] .tx-in { text-shadow: 0 0 .3em rgba(255, 140, 60, .5), 0 0 .06em rgba(255, 210, 160, .4); }
