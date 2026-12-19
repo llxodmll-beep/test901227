@@ -128,5 +128,41 @@ $l = WaitFor 'lawopen '
 Check ($l -and $l -match 'lawopen body .*tabMenuId=85') "Down → body search (got «$l»)"
 Shot 'law-4-word'
 
+# 7) 고시 · 훈령 · 예규(3.11~): 이름 일부 → 목록의 행정규칙 → 창 안에 조문, 국가법령정보센터 이름 검색 결과가 뒤에 붙음
+function Paste($text) { Set-Clipboard -Value $text; Start-Sleep -Milliseconds 200; [L]::Key(0x11, $false); Tap 0x41; Tap 0x56; [L]::Key(0x11, $true); Start-Sleep -Milliseconds 500 }
+[L]::SetForegroundWindow($h) | Out-Null; Start-Sleep -Milliseconds 300
+Mark; Paste '현장지휘관 3조'
+$lv = WaitFor 'lawlive (n=\d+ 현장지휘관|fail)' 40000
+Check ($lv -and $lv -match 'lawlive n=\d+ 현장지휘관') "live search runs (got «$lv»)"
+Shot 'law-7-rules'
+Mark; Tap 0x0D
+$l = WaitFor 'lawopen '
+$ru = 'https://www.law.go.kr/행정규칙/' + [Uri]::EscapeDataString('현장지휘관 자격인증제 운영규정') + '/' + [Uri]::EscapeDataString('제3조')
+Check ($l -and $l -match 'lawopen rule ' -and $l.EndsWith(' ' + $ru)) "rule row first: 현장지휘관 자격인증제 운영규정 제3조 (got «$l»)"
+$rd = WaitFor 'lawread ' 40000
+Check ($rd -and $rd -match 'lawread ok n=(\d+) idx=\d+ 제3조' -and [int]$Matches[1] -gt 20) "rule reader shows 제3조 (got «$rd»)"
+Start-Sleep -Milliseconds 600; Shot 'law-8-rule-reader'
+Mark; Tap 0x22
+Check (WaitFor 'lawmove 제4조' 2000) 'rule PgDn → 제4조'
+Back 'rule'
+# 7-1) 영문 약칭(NFPC 101) — 성능기준(조문형)
+[L]::Key(0x11, $false); Tap 0x41; [L]::Key(0x11, $true)
+foreach ($c in 'NFPC 101'.ToCharArray()) { Tap ([byte][char]$c) }
+Start-Sleep -Milliseconds 500
+Mark; Tap 0x0D
+$l = WaitFor 'lawopen '
+Check ($l -and $l -match 'lawopen rule ' -and $l.Contains('NFPC%20101')) "NFPC 101 → 성능기준 (got «$l»)"
+$rd = WaitFor 'lawread ' 40000
+Check ($rd -and $rd -match 'lawread ok n=(\d+)' -and [int]$Matches[1] -ge 5) "NFPC 101 reader (got «$rd»)"
+Back 'nfpc'
+# 7-2) 종류 낱말만(훈령) → 행정규칙만, 즐겨찾기 ☆ 도 됨
+Mark; Paste '소방청 훈령 드론'
+WaitFor 'lawlive (n=\d+ 소방청 드론|fail)' 40000 | Out-Null; Start-Sleep -Milliseconds 400
+Mark; Tap 0x0D
+$l = WaitFor 'lawopen '
+Check ($l -and $l -match 'lawopen (rule|live) ') "소방청 훈령 드론 → rule row (got «$l»)"
+WaitFor 'lawread ' 40000 | Out-Null
+Back 'kind'
+
 Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process -Force
 "LAWTEST pass=$($script:pass) fail=$($script:fail)"

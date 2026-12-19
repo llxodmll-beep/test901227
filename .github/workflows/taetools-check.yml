@@ -238,6 +238,11 @@ jobs:
           "--- 실제 국가법령정보센터에서 조문 받기 ---"
           $p = Start-Process (Resolve-Path install\TaeTools.exe).Path -ArgumentList @('--lawdump', '청탁금지법', '제10조', '--fresh', '--out', "$env:TEMP\lawdump.txt") -Wait -PassThru
           Get-Content "$env:TEMP\lawdump.txt" -Encoding UTF8 -ErrorAction SilentlyContinue | Select-Object -First 4
+          "--- 행정규칙(고시 · 훈령) 받기 · 이름 검색 ---"
+          $p = Start-Process (Resolve-Path install\TaeTools.exe).Path -ArgumentList @('--lawdump', '"rule:현장지휘관 자격인증제 운영규정"', '제3조', '--fresh', '--out', "$env:TEMP\ruledump.txt") -Wait -PassThru
+          Get-Content "$env:TEMP\ruledump.txt" -Encoding UTF8 -ErrorAction SilentlyContinue | Select-Object -First 4
+          $p = Start-Process (Resolve-Path install\TaeTools.exe).Path -ArgumentList @('--lawlive', '"무인비행장치"', '--out', "$env:TEMP\lawlive.txt") -Wait -PassThru
+          Get-Content "$env:TEMP\lawlive.txt" -Encoding UTF8 -ErrorAction SilentlyContinue | Select-Object -First 6
           . ./tools/tae-tools/lawtest.ps1 -Exe (Resolve-Path install\TaeTools.exe).Path -ShotDir shots
           "--- error.log ---"
           Get-Content "$env:LOCALAPPDATA\TaeTools\error.log" -ErrorAction SilentlyContinue

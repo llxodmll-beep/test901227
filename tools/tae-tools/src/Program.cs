@@ -50,10 +50,25 @@ namespace TaeTools
             if (li >= 0) lawText = li + 1 < args.Length && !args[li + 1].StartsWith("--") ? args[li + 1] : "";
             string open = lawText != null ? "law" : quickText != null ? "quick" : args.Contains("--expand") ? "expand" : args.Contains("--send") ? "send" : args.Contains("--week") ? "week" : args.Contains("--cal") ? "cal" : args.Contains("--edit") ? "edit" : args.Contains("--setup") ? "setup" : args.Contains("--jump") ? "jump" : null;
 
+            int lvi = Array.IndexOf(args, "--lawlive");     // 점검용: 국가법령정보센터 이름 검색을 실제로 돌려 결과를 찍음
+            if (lvi >= 0 && lvi + 1 < args.Length)
+            {
+                string lerr; var lh = LawLive.Search(args[lvi + 1], out lerr);
+                var o = new StringBuilder();
+                o.AppendLine(lh == null ? "LAWLIVE fail " + lerr : "LAWLIVE ok n=" + lh.Count + " " + args[lvi + 1]);
+                if (lh != null) foreach (var h in lh.Take(15)) o.AppendLine("  " + h.Cat + " | " + h.Name + " | " + h.Kind + " | " + h.Org + " | " + h.Seq);
+                string lf = Array.IndexOf(args, "--out") >= 0 ? args[Array.IndexOf(args, "--out") + 1] : null;
+                if (lf != null) File.WriteAllText(lf, o.ToString(), new UTF8Encoding(false)); else Console.Write(o.ToString());
+                return lh == null ? 1 : 0;
+            }
             int di = Array.IndexOf(args, "--lawdump");     // 점검용: 법령 하나를 실제로 받아 조문 수 · 한 조를 글로 찍음
             if (di >= 0 && di + 1 < args.Length)
             {
-                string derr; var dd = LawText.Load(args[di + 1], args.Contains("--fresh"), out derr);
+                string derr, dn0 = args[di + 1];
+                bool drule = dn0.StartsWith("rule:");          // rule:<행정규칙 이름>
+                if (drule) dn0 = dn0.Substring(5);
+                var drb = drule ? RuleBook.Find(dn0) : null;
+                var dd = LawText.Load(drule ? "rule" : "law", dn0, null, null, drb != null ? drb.Seq : null, args.Contains("--fresh"), out derr);
                 var o = new StringBuilder();
                 if (dd == null) o.AppendLine("LAWDUMP fail " + derr);
                 else
@@ -428,6 +443,99 @@ namespace TaeTools
             return a == 0 && b == 0 && lawFail == 0 ? 0 : 1;
         }
 
+        /// <summary>고시 · 훈령 · 예규(3.11~): 목록 찾기 · 국가법령정보센터 검색 결과 읽기 · 조문 받아 오기</summary>
+        static void RuleTest(Action<bool, string> check, List<string[]> none)
+        {
+            Func<string, List<LawRow>> rows = q => LawBook.Rows(q, none, none);
+            Func<string, LawRow> firstRule = q => rows(q).FirstOrDefault(x => x.Kind == "rule");
+            Func<string, string, bool> top = (q, name) => { var x = firstRule(q); return x != null && x.Title == name; };
+            check(RuleBook.All.Count >= 400, "행정규칙 목록 (n=" + RuleBook.All.Count + ")");
+            check(RuleBook.All.Select(x => x.NameKey).Distinct().Count() == RuleBook.All.Count, "행정규칙 이름 겹침 없음");
+            check(RuleBook.All.All(x => System.Text.RegularExpressions.Regex.IsMatch(x.Seq, @"^\d{5,}$") && x.Kind.Length > 0 && x.Org.Length > 0), "번호 · 종류 · 소관 모두 있음");
+            check(top("NFPC 101", "소화기구 및 자동소화장치의 화재안전성능기준(NFPC 101)"), "NFPC 101 → 성능기준 맨 앞");
+            check(top("nftc101", "소화기구 및 자동소화장치의 화재안전기술기준(NFTC 101)"), "nftc101(붙여 · 소문자) → 기술기준");
+            check(top("현장지휘관", "현장지휘관 자격인증제 운영규정"), "현장지휘관 → 자격인증제 운영규정");
+            check(top("현장지휘관 자격", "현장지휘관 자격인증제 운영규정"), "현장지휘관 자격");
+            var tr = rows("소방청 훈령 현장지휘");
+            check(tr.Any(x => x.Kind == "rule") && tr.Where(x => x.Kind == "rule").All(x => x.Sub.Contains("소방청훈령")), "소방청 훈령 현장지휘 → 소방청 훈령만");
+            check(!tr.Any(x => x.Kind == "law"), "종류 낱말(훈령)이 있으면 법령 줄은 안 섞음");
+            var hr = rows("훈령");
+            check(hr.Count(x => x.Kind == "rule") == 40 && hr.Where(x => x.Kind == "rule").All(x => x.Sub.Contains("훈령")), "훈령만 → 훈령 40개");
+            check(rows("화재안전기준 스프링클러").Count(x => x.Kind == "rule") >= 3, "화재안전기준 스프링클러 → 성능 · 기술기준 여러 개");
+            check(rows("무인비행장치").Count(x => x.Kind == "rule") >= 5, "무인비행장치 → 운용 규정들");
+            check(top("소방청 훈령 드론", "소방 무인비행장치 운용규정"), "소방청 훈령 드론 → 소방 무인비행장치 운용규정(드론 = 무인비행장치)");
+            check(top("특별비행 승인", "무인비행장치 특별비행을 위한 안전기준 및 승인절차에 관한 기준"), "특별비행 승인 → 국토부 고시");
+            check(top("소방 공무원 복무", "소방공무원 복무규정 시행규칙") || top("소방 공무원 복무", "소방공무원 복무관리 규정") || (firstRule("소방 공무원 복무") != null && firstRule("소방 공무원 복무").Title.Contains("복무")), "띄어 쓴 소방 공무원 복무 (got «" + (firstRule("소방 공무원 복무") == null ? "-" : firstRule("소방 공무원 복무").Title) + "»)");
+            check(rows("제연설비 3조").Any(x => x.Kind == "rule" && x.Url.EndsWith("/" + Uri.EscapeDataString("제3조"))), "행정규칙 + 조 → 그 조 주소");
+            check(rows("외부강의")[0].Kind == "name", "모르는 낱말은 전처럼 이름 검색이 맨 위");
+            var ex = rows("");
+            check(ex.Last().Kind == "head" && ex.Last().Title.Contains("고시"), "빈 칸 끝에 고시 · 훈령 안내");
+            string cat, nm, jo;
+            check(LawText.SplitUrl(RuleBook.RuleUrl("현장지휘관 자격인증제 운영규정", "제3조"), out cat, out nm, out jo) && cat == "rule" && nm == "현장지휘관 자격인증제 운영규정" && jo == "제3조", "행정규칙 주소 → 이름 · 조");
+            check(!LawText.SplitUrl(RuleBook.RuleUrl("가", null), out nm, out jo), "법령용 SplitUrl 은 행정규칙 주소를 받지 않음");
+            // 국가법령정보센터 검색 결과(2026-12-19 실제 화면에서 줄인 모양)
+            string rh = "총 <span>3</span>건"
+                + "<tr><td>1</td><td class=\"tl\"><a href=\"#\" onclick=\"lawInfPop('2100000268544')\"> 현장지휘관 자격인증제 운영규정 </a></td><td>소방청훈령</td><td><p>제123호</p></td><td><span>발령</span> 2025. 9. 1.</td><td><span>시행</span> 2025. 9. 1.</td><td>일부개정</td><td class=\"tl\"><p>소방청</p></td></tr>"
+                + "<tr><td>2</td><td class=\"tl\"><a href=\"#\" onclick=\"lawInfPop('2100000111111')\"> 하이브리드 차량 지침 </a></td><td>환경부고시</td><td><p>제1호</p></td><td><span>발령</span> 2020. 1. 1.</td><td><span>시행</span> 2020. 1. 1.</td><td>제정</td><td class=\"tl\"><p>환경부</p></td></tr>"
+                + "<tr><td>3</td><td class=\"tl\"><a href=\"#\" onclick=\"lawInfPop('2100000222222')\"> 경기도 현장지휘관 교육 지침 </a></td><td>경기도소방재난본부훈령</td><td><p>제9호</p></td><td><span>발령</span> 2024. 3. 1.</td><td><span>시행</span> 2024. 3. 1.</td><td>제정</td><td class=\"tl\"><p>경기도</p></td></tr>";
+            int tot; var pr = LawLive.ParseRules(rh, out tot);
+            check(tot == 3 && pr.Count == 3 && pr[0].Seq == "2100000268544" && pr[0].Name == "현장지휘관 자격인증제 운영규정" && pr[0].Kind == "소방청훈령" && pr[0].Org == "소방청" && pr[0].Si == "2025. 9. 1.", "행정규칙 검색 결과 읽기");
+            string lh = "총 <span>1</span>건<tr><td>1</td><td class=\"tl\"><a href=\"#\" onclick=\"lawInfoPop('255555','20250101','','');return false;\"> 소방공무원 보건안전 및 복지 기본법 </a></td><td class=\"1\">2024. 1. 1.</td><td class=\"2\"><p>법률</p></td><td class=\"3\"><p>제1호</p></td><td> 2025. 1. 1. </td><td>일부개정</td><td><p>소방청</p></td></tr>";
+            var pl = LawLive.ParseLaws(lh, out tot);
+            check(pl.Count == 1 && pl[0].Seq == "255555" && pl[0].EfYd == "20250101" && pl[0].Name == "소방공무원 보건안전 및 복지 기본법" && pl[0].Kind == "법률", "법령 검색 결과 읽기");
+            LawLive.HttpHook = u => u.Contains("admRulSc.do") ? rh : lh;
+            try
+            {
+                string err; var hits = LawLive.Search("현장지휘관", out err);
+                check(hits != null && hits.Count == 2 && hits.All(h => h.Name.Contains("현장지휘관")), "검색: 친 낱말이 없는 엉뚱한 결과(하이브리드)는 뺌");
+                var lr = LawBook.Rows("현장지휘관", none, none, hits, "done");
+                check(lr.Count(x => x.Kind == "live") == 1 && lr.First(x => x.Kind == "live").Title == "경기도 현장지휘관 교육 지침" && lr.First(x => x.Kind == "live").Seq == "2100000222222", "검색 결과: 목록에 이미 있는 것은 겹치지 않음");
+                check(LawBook.Rows("현장지휘관", none, none, null, "wait").Any(x => x.Kind == "wait" && !x.Selectable), "찾는 중 표시(고를 수 없음)");
+                check(LawForm.LiveKeyOf("소방청 훈령 현장지휘 3조") == "소방청 현장지휘" && LawForm.LiveKeyOf("훈령") == null && LawForm.LiveKeyOf("a") == null, "검색에 보낼 글(종류 낱말 · 조 빼기)");
+                LawLive.HttpHook = u => { throw new System.Net.WebException("끊김"); };
+                check(LawLive.Search("현장지휘관", out err) == null && err != null, "검색 못 하면 null");
+            }
+            finally { LawLive.HttpHook = null; }
+            // 행정규칙 본문(admRulLsInfoR.do) 모양 — 장 · 조 · 이어지는 조각 · 전문형
+            string body = "<div class=\"subtit1\">현장지휘관 자격인증제 운영규정</div><div class=\"subtit2\">[시행 2025. 9. 1.] [소방청훈령 제123호, 2025. 9. 1., 일부개정]</div>"
+                + "<a name=\"JP1-0:0\" id=\"JP1-0:0\"></a><div class=\"pgroup\"><p class=\"gtit\"> 제1장 총칙 </p></div>"
+                + "<a name=\"J1-0:0\" id=\"J1-0:0\"></a><div class=\"pgroup\"><div class=\"lawcon\"><p class=\"pty1_p4\"><input type=\"checkbox\" value=\"1\" /><span class=\"bl\"><label for=\"Y0001000000\">제1조(목적)</label></span> 이 훈령은 <a class=\"link\" onclick=\"fncLawPop()\">「소방기본법」</a>에 따른다.</p></div></div>"
+                + "<a name=\"J2-1:0\" id=\"J2-1:0\"></a><div class=\"pgroup\"><div class=\"lawcon\"><p class=\"pty1_p4\"><span class=\"bl\"><label for=\"Y0002001000\">제2조의1(정의)</label></span> 첫 조각</p></div></div>"
+                + "<a name=\"J2-1:2\" id=\"J2-1:2\"></a><div class=\"pgroup\"><div class=\"lawcon\"><p class=\"pty1_p4\">이어지는 조각</p></div></div>";
+            var rd = LawText.Parse(body);
+            check(rd.Arts.Count == 2 && rd.Arts[0].Jo == "제1조" && rd.Arts[0].Title == "제1조(목적)" && rd.Arts[0].Chapter == "제1장 총칙" && rd.Arts[0].Body == "이 훈령은 「소방기본법」에 따른다.", "행정규칙 조문 읽기 (got «" + (rd.Arts.Count > 0 ? rd.Arts[0].Jo + "|" + rd.Arts[0].Title + "|" + rd.Arts[0].Body : "-") + "»)");
+            check(rd.Arts.Count == 2 && rd.Arts[1].Jo == "제2조의1" && rd.Arts[1].Body.Contains("첫 조각") && rd.Arts[1].Body.Contains("이어지는 조각"), "이어지는 조각은 같은 조에 붙임");
+            var pd0 = LawText.Parse("<a name=\"J0-0:0\" id=\"J0-0:0\"></a><div class=\"lawcon\"><p class=\"pty1_p4\"><b>1. 일반사항</b><br /></p><p class=\"pty1_p4\">1.1 적용범위</p></div>");
+            check(pd0.Arts.Count == 1 && pd0.Arts[0].Jo == "본문" && pd0.Arts[0].Body.Contains("1. 일반사항") && pd0.Arts[0].Body.Contains("1.1 적용범위"), "전문형(기술기준) → 본문 한 덩어리");
+            var hd = LawText.Parse("<a name=\"JP0-0:0\" id=\"JP0-0:0\"></a><div class=\"pgroup\"><p class=\"gtit\"> 우리는 공무원이다.<br />하나. 청렴하게 일한다. </p></div><div id=\"arDivArea\"><a name=\"arArea\"></a><p>부칙</p></div>");
+            check(hd.Arts.Count == 1 && hd.Arts[0].Jo == "본문" && hd.Arts[0].Body == "우리는 공무원이다.\n하나. 청렴하게 일한다.", "조 없는 규칙(공무원 헌장) → 본문 (got «" + (hd.Arts.Count > 0 ? hd.Arts[0].Body : "-") + "»)");
+            check(RuleBook.All.Count(x => x.File) >= 3 && LawBook.Rows("공무원보수 등의 업무지침", none, none).Any(x => x.Kind == "rfile"), "본문이 파일인 규칙은 원문 화면 줄로");
+            // 받아 오기: 이름 화면 → 번호 → 본문, 이름 화면을 못 받으면 목록 번호로
+            string keepDir = LawText.CacheDir;
+            LawText.CacheDir = Path.Combine(Path.GetTempPath(), "taelaw-rtest-" + Guid.NewGuid().ToString("N").Substring(0, 8));
+            string posted = null; bool pageDown = false;
+            LawText.HttpHook = (u, post, refr) =>
+            {
+                if (post == null) { if (pageDown) throw new System.Net.WebException("끊김"); return "<title>x</title><input type=\"hidden\" id=\"frm_admRulSeq\" value=\"2100000999999\" />"; }
+                posted = post + "|" + u; return body;
+            };
+            try
+            {
+                string err;
+                var d = LawText.Load("rule", "현장지휘관 자격인증제 운영규정", null, null, "2100000268544", false, out err);
+                check(d != null && d.Arts.Count == 2 && d.Name == "현장지휘관 자격인증제 운영규정" && d.Info.Contains("소방청훈령") && posted == "admRulSeq=2100000999999&chrClsCd=010202|https://www.law.go.kr/LSW/admRulLsInfoR.do", "행정규칙 받기: 이름 화면의 최신 번호로 (got «" + posted + "» err " + err + ")");
+                pageDown = true;
+                d = LawText.Load("rule", "다른 규정", null, null, "2100000268544", false, out err);
+                check(d != null && posted.StartsWith("admRulSeq=2100000268544&"), "이름 화면을 못 받으면 목록 번호로");
+                d = LawText.Load("rule", "또 다른 규정", null, null, null, false, out err);
+                check(d == null && err != null && err != "notfound", "번호도 없고 못 받으면 실패");
+                pageDown = false;
+                d = LawText.Load("rule", "검색 규정", "2100000222222", null, null, false, out err);
+                check(d != null && posted.StartsWith("admRulSeq=2100000222222&"), "검색 결과 번호는 바로 씀");
+            }
+            finally { LawText.HttpHook = null; try { Directory.Delete(LawText.CacheDir, true); } catch { } LawText.CacheDir = keepDir; }
+        }
+
         /// <summary>법령 찾기: 이름 · 약칭 · 조문을 알아보는지</summary>
         static int LawTest(string outFile)
         {
@@ -521,6 +629,7 @@ namespace TaeTools
                 check(LawText.CopyText(d1, d1.Arts[1]).StartsWith("「소방시설 설치 및 관리에 관한 법률」 제12조(특정소방대상물에 설치하는 소방시설의 관리 등)\n① "), "복사 글 모양");
             }
             finally { LawText.HttpHook = null; try { Directory.Delete(LawText.CacheDir, true); } catch { } LawText.CacheDir = keepDir; }
+            RuleTest(check, none);
             File.WriteAllText(outFile, sb.ToString(), Encoding.UTF8);
             Console.Write(sb.ToString());
             return fail;
