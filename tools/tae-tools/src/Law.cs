@@ -612,24 +612,18 @@ namespace TaeTools
             int y = (rbar.Height - bBack.Height) / 2, gap = S(6);
             bBack.Location = new Point(S(12), y);
             int x = rbar.ClientSize.Width - S(12);
-            // 창이 좁으면 긴 이름을 줄인다(← 목록 단추와 겹치지 않게)
-            foreach (var pair in new[] { new[] { "별표·서식", "별표" }, new[] { "원문 화면", "원문" } })
-            {
-                var c = pair[0] == "별표·서식" ? bByl : bWeb;
-                c.Text = pair[0]; var m0 = c.Measure(); c.Width = m0.Width + S(6);
-            }
-            for (int pass = 0; pass < 3; pass++)
-            {
-                int need = S(12) + bBack.Width + gap;
-                foreach (var c in new[] { bWeb, bCopy, bByl, bNext, bPrev, bRetry }) if (c.Visible) need += c.Width + gap;
-                if (need <= rbar.ClientSize.Width - S(12) || pass == 2) break;
-                var sh = pass == 0 ? bByl : bWeb; sh.Text = pass == 0 ? "별표" : "원문"; var m1 = sh.Measure(); sh.Width = m1.Width + S(6);
-            }
+            // 창이 좁으면 긴 이름부터 차례로 줄인다(← 목록 단추와 겹치지 않게)
+            var steps = new[] { new object[] { bByl, "별표·서식", "별표" }, new object[] { bWeb, "원문 화면", "원문" }, new object[] { bPrev, "◀ 앞 조", "◀" }, new object[] { bNext, "뒤 조 ▶", "▶" }, new object[] { bRetry, "다시 받기", "↻" } };
+            Action<QuickFind.Chip, string> setText = (c, t) => { c.Text = t; var m = c.Measure(); c.Width = m.Width + S(6); };
+            foreach (var st in steps) setText((QuickFind.Chip)st[0], (string)st[1]);
+            Func<int> need = () => { int n = S(12) + bBack.Width + gap + S(12); foreach (var c in new[] { bWeb, bCopy, bByl, bNext, bPrev, bRetry }) if (c.Visible) n += c.Width + gap; return n; };
+            for (int k2 = 0; k2 < steps.Length && need() > rbar.ClientSize.Width; k2++) setText((QuickFind.Chip)steps[k2][0], (string)steps[k2][2]);
             foreach (var c in new[] { bWeb, bCopy, bByl, bNext, bPrev, bRetry })
             {
                 if (!c.Visible) continue;
                 x -= c.Width; c.Location = new Point(x, y); x -= gap;
             }
+            if (reader.Visible) TaeTools.Dock.Trace("lawbar " + (x + gap < bBack.Right ? "overlap" : "ok") + " w=" + rbar.ClientSize.Width);
         }
 
         void OpenWebNow()

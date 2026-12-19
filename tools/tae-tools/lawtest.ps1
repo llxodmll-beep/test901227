@@ -64,6 +64,13 @@ Check (-not (WaitFor 'lawweb ' 300)) 'reader does not open a browser'
 $rl = WaitFor 'lawrel (n=\d+|none) 제12조' 60000
 Check ($rl -and $rl -match 'lawrel n=(\d+) 제12조' -and [int]$Matches[1] -ge 1 -and $rl.Contains('시행령 제11조')) "법 제12조 → 시행령 제11조 함께 보기 (got «$rl»)"
 Start-Sleep -Milliseconds 600; Shot 'law-5-reader'
+# 조문 끝(함께 보는 시행령 · 시행규칙)까지 내려 화면으로 본다
+$r0 = New-Object L+RECT; [L]::GetClientRect($h, [ref]$r0) | Out-Null
+$o0 = New-Object L+PT; [L]::ClientToScreen($h, [ref]$o0) | Out-Null
+$k0 = [System.Drawing.Graphics]::FromHwnd([IntPtr]::Zero).DpiX / 96
+ClickAt ($o0.X + [int](200 * $k0)) ($o0.Y + [int](300 * $k0))
+[L]::Key(0x11, $false); Tap 0x23; [L]::Key(0x11, $true); Start-Sleep -Milliseconds 500
+Shot 'law-12-rel'
 Mark; Tap 0x22
 $mv = WaitFor 'lawmove ' 2000
 Check ($mv -and $mv.EndsWith('lawmove 제13조')) "PgDn → 제13조 (got «$mv»)"
@@ -102,8 +109,9 @@ Check ($bg -and $bg -match 'lawbyl got pdf (\d+)' -and [int]$Matches[1] -gt 1000
 # 좁은 창(최소 폭)에서도 단추가 겹치지 않는지 화면으로 본다
 $wr = New-Object L+RECT; [L]::GetWindowRect($h, [ref]$wr) | Out-Null
 $kk = [System.Drawing.Graphics]::FromHwnd([IntPtr]::Zero).DpiX / 96
-[L]::MoveWindow($h, $wr.L, $wr.T, [int](460 * $kk), $wr.B - $wr.T, $true) | Out-Null; Start-Sleep -Milliseconds 700
+Mark; [L]::MoveWindow($h, $wr.L, $wr.T, [int](460 * $kk), $wr.B - $wr.T, $true) | Out-Null; Start-Sleep -Milliseconds 700
 Shot 'law-11-narrow'
+Check (-not (WaitFor 'lawbar overlap' 300)) '좁은 창에서 단추가 겹치지 않음'
 [L]::MoveWindow($h, $wr.L, $wr.T, $wr.R - $wr.L, $wr.B - $wr.T, $true) | Out-Null; Start-Sleep -Milliseconds 500
 Back 'second'
 
