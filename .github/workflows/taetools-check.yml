@@ -238,6 +238,9 @@ jobs:
           "--- 실제 국가법령정보센터에서 조문 받기 ---"
           $p = Start-Process (Resolve-Path install\TaeTools.exe).Path -ArgumentList @('--lawdump', '청탁금지법', '제10조', '--fresh', '--out', "$env:TEMP\lawdump.txt") -Wait -PassThru
           Get-Content "$env:TEMP\lawdump.txt" -Encoding UTF8 -ErrorAction SilentlyContinue | Select-Object -First 4
+          "--- 별표 · 서식 받기, 시행령 · 시행규칙 함께 보기 ---"
+          $p = Start-Process (Resolve-Path install\TaeTools.exe).Path -ArgumentList @('--lawdump', '"부정청탁 및 금품등 수수의 금지에 관한 법률 시행령"', '제26조', '--rel', '--byl', '--out', "$env:TEMP\reldump.txt") -Wait -PassThru
+          Get-Content "$env:TEMP\reldump.txt" -Encoding UTF8 -ErrorAction SilentlyContinue | Select-String 'LAWDUMP|BYL|REL|^  ' | Select-Object -First 10
           "--- 행정규칙(고시 · 훈령) 받기 · 이름 검색 ---"
           $p = Start-Process (Resolve-Path install\TaeTools.exe).Path -ArgumentList @('--lawdump', '"rule:현장지휘관 자격인증제 운영규정"', '제3조', '--fresh', '--out', "$env:TEMP\ruledump.txt") -Wait -PassThru
           Get-Content "$env:TEMP\ruledump.txt" -Encoding UTF8 -ErrorAction SilentlyContinue | Select-Object -First 4

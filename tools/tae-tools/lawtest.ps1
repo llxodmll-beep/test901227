@@ -15,6 +15,8 @@ public static class L {
   [DllImport("user32.dll")] public static extern void mouse_event(int f, int x, int y, int d, int e);
   [DllImport("user32.dll")] public static extern void keybd_event(byte vk, byte scan, int flags, int extra);
   [DllImport("user32.dll")] public static extern uint MapVirtualKey(uint c, uint t);
+  [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
+  [DllImport("user32.dll")] public static extern bool MoveWindow(IntPtr h, int x, int y, int w, int hh, bool repaint);
   [StructLayout(LayoutKind.Sequential)] public struct RECT { public int L, T, R, B; }
   [StructLayout(LayoutKind.Sequential)] public struct PT { public int X, Y; }
   public static void Key(byte vk, bool up) { keybd_event(vk, (byte)MapVirtualKey(vk, 0), up ? 2 : 0, 0); }
@@ -58,6 +60,9 @@ Check ($l -and $l.EndsWith(' ' + (U '소방시설 설치 및 관리에 관한 �
 $rd = WaitFor 'lawread ' 40000
 Check ($rd -and $rd -match 'lawread ok n=(\d+) idx=\d+ 제12조' -and [int]$Matches[1] -gt 40) "reader shows 제12조 text (got «$rd»)"
 Check (-not (WaitFor 'lawweb ' 300)) 'reader does not open a browser'
+# 3.12: 법 제12조 아래에 시행령 · 시행규칙 조문이 함께 붙는다
+$rl = WaitFor 'lawrel (n=\d+|none) 제12조' 60000
+Check ($rl -and $rl -match 'lawrel n=(\d+) 제12조' -and [int]$Matches[1] -ge 1 -and $rl.Contains('시행령 제11조')) "법 제12조 → 시행령 제11조 함께 보기 (got «$rl»)"
 Start-Sleep -Milliseconds 600; Shot 'law-5-reader'
 Mark; Tap 0x22
 $mv = WaitFor 'lawmove ' 2000
@@ -82,6 +87,24 @@ $l = WaitFor 'lawopen '
 Check ($l -and $l.EndsWith(' ' + (U '소방시설 설치 및 관리에 관한 법률 시행령' '제12조'))) "Down+Enter opens 시행령 제12조 (got «$l»)"
 $rd = WaitFor 'lawread ' 40000
 Check ($rd -and $rd -match 'lawread ok n=\d+ idx=\d+ 제12조') "reader shows 시행령 제12조 (got «$rd»)"
+Check ($rd -and $rd -match 'byl=(\d+)' -and [int]$Matches[1] -ge 5) "시행령 별표 목록 (got «$rd»)"
+$rl = WaitFor 'lawrel (n=\d+|none) 제12조' 60000
+Check ($rl -and $rl -match 'lawrel n=\d+ 제12조' -and $rl.Contains('법률 제12조')) "시행령 제12조 → 근거 법 제12조 (got «$rl»)"
+# 3.12: Ctrl+B → 별표 · 서식 목록 → 첫 별표 PDF 받기
+Mark; [L]::Key(0x11, $false); Tap 0x42; [L]::Key(0x11, $true)
+$bm = WaitFor 'lawbyl menu n=' 3000
+Check ($bm -and $bm -match 'lawbyl menu n=(\d+)' -and [int]$Matches[1] -ge 5) "Ctrl+B → 별표 · 서식 목록 (got «$bm»)"
+Start-Sleep -Milliseconds 500; Shot 'law-10-byl'
+Mark; Tap 0x28; Tap 0x0D
+$bg = WaitFor 'lawbyl (got|fail)' 60000
+Check ($bg -and $bg -match 'lawbyl got pdf (\d+)' -and [int]$Matches[1] -gt 10000) "별표 PDF 받기 (got «$bg»)"
+[L]::SetForegroundWindow($h) | Out-Null; Start-Sleep -Milliseconds 300
+# 좁은 창(최소 폭)에서도 단추가 겹치지 않는지 화면으로 본다
+$wr = New-Object L+RECT; [L]::GetWindowRect($h, [ref]$wr) | Out-Null
+$kk = [System.Drawing.Graphics]::FromHwnd([IntPtr]::Zero).DpiX / 96
+[L]::MoveWindow($h, $wr.L, $wr.T, [int](460 * $kk), $wr.B - $wr.T, $true) | Out-Null; Start-Sleep -Milliseconds 700
+Shot 'law-11-narrow'
+[L]::MoveWindow($h, $wr.L, $wr.T, $wr.R - $wr.L, $wr.B - $wr.T, $true) | Out-Null; Start-Sleep -Milliseconds 500
 Back 'second'
 
 # 3) 마우스: 첫 줄 글자 쪽을 누르면 열림, 오른쪽 ☆ 을 누르면 즐겨찾기
