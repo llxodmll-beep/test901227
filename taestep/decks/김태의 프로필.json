@@ -9808,7 +9808,8 @@
      "anim": "blur",
      "dur": 1,
      "delay": 0.2,
-     "font": "mono"
+     "font": "mono",
+     "emph": "glow"
     },
     {
      "id": "s328",
@@ -9834,7 +9835,7 @@
      "y": 520,
      "w": 820,
      "h": 200,
-     "html": "국가가 부른 자리,<br>지역을 지킨 현장",
+     "html": "<span style=\"color:#FF7A1A\">국가</span>가 부른 자리,<br><span style=\"color:#FF7A1A\">지역</span>을 지킨 현장",
      "fs": 72,
      "color": "#FFFFFF",
      "weight": 800,
@@ -9845,21 +9846,112 @@
      "delay": 0.6
     },
     {
-     "id": "t330",
+     "id": "c4c0",
      "type": "text",
      "x": 132,
-     "y": 740,
-     "w": 780,
-     "h": 110,
-     "html": "소방청 T/F · 위원회 · 국가 단위 훈련 · 국제 교육",
-     "fs": 30,
-     "color": "#DCE4F0",
-     "weight": 500,
-     "align": "left",
-     "lh": 1.5,
-     "anim": "rise",
-     "dur": 0.7,
-     "delay": 0.9
+     "y": 748,
+     "w": 222,
+     "h": 60,
+     "html": "소방청 T/F",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "weight": 700,
+     "align": "center",
+     "lh": 1,
+     "anim": "pop",
+     "dur": 0.6,
+     "delay": 1.0,
+     "valign": "middle",
+     "fill": "rgba(6,16,30,0.72)",
+     "radius": 30,
+     "pad": 0,
+     "border": "1px solid rgba(255,122,26,0.8)",
+     "idle": "glow",
+     "idleC": "255,122,26",
+     "idleA": 0.45,
+     "idleP": 6,
+     "idleAt": 0.0
+    },
+    {
+     "id": "c4c1",
+     "type": "text",
+     "x": 370,
+     "y": 748,
+     "w": 118,
+     "h": 60,
+     "html": "위원회",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "weight": 700,
+     "align": "center",
+     "lh": 1,
+     "anim": "pop",
+     "dur": 0.6,
+     "delay": 1.16,
+     "valign": "middle",
+     "fill": "rgba(6,16,30,0.72)",
+     "radius": 30,
+     "pad": 0,
+     "border": "1px solid rgba(255,122,26,0.8)",
+     "idle": "glow",
+     "idleC": "255,122,26",
+     "idleA": 0.45,
+     "idleP": 6,
+     "idleAt": 0.7
+    },
+    {
+     "id": "c4c2",
+     "type": "text",
+     "x": 504,
+     "y": 748,
+     "w": 248,
+     "h": 60,
+     "html": "국가 단위 훈련",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "weight": 700,
+     "align": "center",
+     "lh": 1,
+     "anim": "pop",
+     "dur": 0.6,
+     "delay": 1.32,
+     "valign": "middle",
+     "fill": "rgba(6,16,30,0.72)",
+     "radius": 30,
+     "pad": 0,
+     "border": "1px solid rgba(255,122,26,0.8)",
+     "idle": "glow",
+     "idleC": "255,122,26",
+     "idleA": 0.45,
+     "idleP": 6,
+     "idleAt": 1.4
+    },
+    {
+     "id": "c4c3",
+     "type": "text",
+     "x": 768,
+     "y": 748,
+     "w": 170,
+     "h": 60,
+     "html": "국제 교육",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "weight": 700,
+     "align": "center",
+     "lh": 1,
+     "anim": "pop",
+     "dur": 0.6,
+     "delay": 1.48,
+     "valign": "middle",
+     "fill": "rgba(6,16,30,0.72)",
+     "radius": 30,
+     "pad": 0,
+     "border": "1px solid rgba(255,122,26,0.8)",
+     "idle": "glow",
+     "idleC": "255,122,26",
+     "idleA": 0.45,
+     "idleP": 6,
+     "idleAt": 2.1
     },
     {
      "id": "i331",
@@ -9877,7 +9969,12 @@
      "radius": 16,
      "anim": "zoom",
      "dur": 1.1,
-     "delay": 0.5
+     "delay": 0.5,
+     "idle": "shine",
+     "idleC": "255,255,255",
+     "idleA": 0.2,
+     "idleP": 8,
+     "idleAt": 0.6
     },
     {
      "id": "i332",
@@ -9895,7 +9992,12 @@
      "radius": 16,
      "anim": "zoom",
      "dur": 1.1,
-     "delay": 0.68
+     "delay": 0.68,
+     "idle": "shine",
+     "idleC": "255,255,255",
+     "idleA": 0.2,
+     "idleP": 8,
+     "idleAt": 1.8
     },
     {
      "id": "i333",
@@ -9913,7 +10015,12 @@
      "radius": 16,
      "anim": "zoom",
      "dur": 1.1,
-     "delay": 0.86
+     "delay": 0.86,
+     "idle": "shine",
+     "idleC": "255,255,255",
+     "idleA": 0.2,
+     "idleP": 8,
+     "idleAt": 3.0
     },
     {
      "id": "i334",
@@ -9931,7 +10038,12 @@
      "radius": 16,
      "anim": "zoom",
      "dur": 1.1,
-     "delay": 1.04
+     "delay": 1.04,
+     "idle": "shine",
+     "idleC": "255,255,255",
+     "idleA": 0.2,
+     "idleP": 8,
+     "idleAt": 4.2
     },
     {
      "id": "s335g",
@@ -11451,7 +11563,8 @@
      "lh": 1.1,
      "anim": "zoom",
      "dur": 0.7,
-     "delay": 0.4
+     "delay": 0.4,
+     "emph": "glow"
     },
     {
      "id": "t391",
@@ -11460,7 +11573,7 @@
      "y": 430,
      "w": 800,
      "h": 40,
-     "html": "소방 97명 · 유관기관 139명 — 민 · 관 · 군 통합훈련",
+     "html": "소방 <span style=\"color:#FFB27A;font-weight:800\"><span data-count=\"97\">97</span>명</span> · 유관기관 <span style=\"color:#FFB27A;font-weight:800\"><span data-count=\"139\">139</span>명</span> — 민 · 관 · 군 통합훈련",
      "fs": 26,
      "color": "#FFFFFF",
      "weight": 600,
@@ -11469,6 +11582,78 @@
      "anim": "rise",
      "dur": 0.7,
      "delay": 0.6
+    },
+    {
+     "id": "gyb0",
+     "type": "shape",
+     "x": 110,
+     "y": 518,
+     "w": 6,
+     "h": 74,
+     "shape": "rect",
+     "fill": "#FF7A1A",
+     "radius": 3,
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "anim": "rise",
+     "dur": 0.5,
+     "delay": 0.05,
+     "step": 1
+    },
+    {
+     "id": "gyb1",
+     "type": "shape",
+     "x": 110,
+     "y": 642,
+     "w": 6,
+     "h": 74,
+     "shape": "rect",
+     "fill": "#FF7A1A",
+     "radius": 3,
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "anim": "rise",
+     "dur": 0.5,
+     "delay": 0.17,
+     "step": 1
+    },
+    {
+     "id": "gyb2",
+     "type": "shape",
+     "x": 110,
+     "y": 766,
+     "w": 6,
+     "h": 74,
+     "shape": "rect",
+     "fill": "#FF7A1A",
+     "radius": 3,
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "anim": "rise",
+     "dur": 0.5,
+     "delay": 0.29,
+     "step": 1
+    },
+    {
+     "id": "gyb3",
+     "type": "shape",
+     "x": 110,
+     "y": 890,
+     "w": 6,
+     "h": 74,
+     "shape": "rect",
+     "fill": "#FF7A1A",
+     "radius": 3,
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "anim": "rise",
+     "dur": 0.5,
+     "delay": 0.41,
+     "step": 1
     },
     {
      "id": "s392",
@@ -11488,7 +11673,12 @@
      "delay": 0,
      "stroke": "rgba(255,255,255,0.16)",
      "sw": 2,
-     "step": 1
+     "step": 1,
+     "idle": "shine",
+     "idleC": "255,255,255",
+     "idleA": 0.12,
+     "idleP": 8,
+     "idleAt": 0.3
     },
     {
      "id": "t393",
@@ -11544,7 +11734,12 @@
      "delay": 0.12,
      "stroke": "rgba(255,255,255,0.16)",
      "sw": 2,
-     "step": 1
+     "step": 1,
+     "idle": "shine",
+     "idleC": "255,255,255",
+     "idleA": 0.12,
+     "idleP": 8,
+     "idleAt": 1.3
     },
     {
      "id": "t396",
@@ -11571,7 +11766,7 @@
      "y": 672,
      "w": 780,
      "h": 56,
-     "html": "가스폭발 · 전기차 화재 · 다수사상자 19명",
+     "html": "가스폭발 · 전기차 화재 · 다수사상자 <span style=\"color:#FFB27A;font-weight:800\"><span data-count=\"19\">19</span>명</span>",
      "fs": 26,
      "color": "#FFFFFF",
      "weight": 600,
@@ -11600,7 +11795,12 @@
      "delay": 0.24,
      "stroke": "rgba(255,255,255,0.16)",
      "sw": 2,
-     "step": 1
+     "step": 1,
+     "idle": "shine",
+     "idleC": "255,255,255",
+     "idleA": 0.12,
+     "idleP": 8,
+     "idleAt": 2.3
     },
     {
      "id": "t399",
@@ -11627,7 +11827,7 @@
      "y": 796,
      "w": 780,
      "h": 56,
-     "html": "드론 현장답사 · 도상훈련 · 4차례 기획검토 · 리허설",
+     "html": "드론 현장답사 · 도상훈련 · <span style=\"color:#FFB27A;font-weight:800\">4차례</span> 기획검토 · 리허설",
      "fs": 26,
      "color": "#FFFFFF",
      "weight": 600,
@@ -11654,9 +11854,14 @@
      "anim": "rise",
      "dur": 0.7,
      "delay": 0.36,
-     "stroke": "rgba(255,255,255,0.16)",
+     "stroke": "rgba(255,122,26,0.5)",
      "sw": 2,
-     "step": 1
+     "step": 1,
+     "idle": "trace",
+     "idleC": "255,140,60",
+     "idleA": 0.7,
+     "idleP": 6,
+     "idleAt": 1.0
     },
     {
      "id": "t402",
@@ -11683,7 +11888,7 @@
      "y": 920,
      "w": 780,
      "h": 56,
-     "html": "「2024 계양구 긴급구조대응계획」 자체 제작",
+     "html": "<span style=\"color:#FFB27A;font-weight:800\">「2024 계양구 긴급구조대응계획」</span> 자체 제작",
      "fs": 26,
      "color": "#FFFFFF",
      "weight": 600,
@@ -11710,7 +11915,12 @@
      "radius": 18,
      "anim": "zoom",
      "dur": 0.9,
-     "delay": 0.3
+     "delay": 0.3,
+     "idle": "shine",
+     "idleC": "255,255,255",
+     "idleA": 0.18,
+     "idleP": 8,
+     "idleAt": 0.6
     },
     {
      "id": "i405",
@@ -11728,7 +11938,12 @@
      "radius": 18,
      "anim": "zoom",
      "dur": 0.9,
-     "delay": 0.42
+     "delay": 0.42,
+     "idle": "shine",
+     "idleC": "255,255,255",
+     "idleA": 0.18,
+     "idleP": 8,
+     "idleAt": 1.8
     },
     {
      "id": "i406",
@@ -11746,7 +11961,12 @@
      "radius": 18,
      "anim": "zoom",
      "dur": 0.9,
-     "delay": 0.54
+     "delay": 0.54,
+     "idle": "shine",
+     "idleC": "255,255,255",
+     "idleA": 0.18,
+     "idleP": 8,
+     "idleAt": 3.0
     },
     {
      "id": "i407",
@@ -11764,7 +11984,12 @@
      "radius": 18,
      "anim": "zoom",
      "dur": 0.9,
-     "delay": 0.66
+     "delay": 0.66,
+     "idle": "shine",
+     "idleC": "255,255,255",
+     "idleA": 0.18,
+     "idleP": 8,
+     "idleAt": 4.2
     }
    ]
   },
@@ -15660,5 +15885,5 @@
   }
  ],
  "created": "2026-12-05T16:30:00.000Z",
- "modified": "2026-12-19T22:02:55.000Z"
+ "modified": "2026-12-19T22:10:19.000Z"
 }
