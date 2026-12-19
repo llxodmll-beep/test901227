@@ -17882,7 +17882,7 @@
    "id": "7m6uszjew",
    "layout": "free",
    "bare": true,
-   "notes": "[초소형] Mini 4: 249g, 34분, 화재조사용 배정. Avata2: FPV 드론, 좁은 통로·터널·산악 사전경로 탐색.\n[그림] gpt-image — 원래 제품 사진을 참고해 어두운 스튜디오 배경으로 다시 그림(assets/drone2nd-mini4-dark.jpg · avata2-dark.jpg).",
+   "notes": "[초소형] Mini 4: 249g, 34분, 화재조사용 배정. Avata2: FPV 드론, 좁은 통로·터널·산악 사전경로 탐색.\n[그림] gpt-image — 원래 제품 사진을 참고해 어두운 스튜디오 배경으로 다시 그림(assets/drone2nd-mini4-dark.jpg · avata2-dark.jpg).\n\n[결론] 사람이 못 들어가는 곳 — 좁은 통로는 Avata2, 화재조사 기록은 Mini 4.",
    "els": [
     {
      "id": "lv9nfqh2u",
@@ -17931,20 +17931,20 @@
      "x": 110,
      "y": 230,
      "w": 840,
-     "h": 790,
+     "h": 710,
      "anim": "none",
      "type": "dpv",
      "kind": "shape",
      "bw": 840,
-     "bh": 790,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:840px;height:790px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"840\" height=\"790\" viewBox=\"0 0 840 790\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"840\" height=\"790\" rx=\"0\" fill=\"#111824\" stroke=\"none\" style=\"fill:rgb(17, 24, 36);width:840px;height:790px;box-sizing:border-box\"/></svg></div>"
+     "bh": 710,
+     "html": "<div style=\"position:absolute;left:0;top:0;width:840px;height:710px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"840\" height=\"710\" viewBox=\"0 0 840 710\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"840\" height=\"710\" rx=\"0\" fill=\"#111824\" stroke=\"none\" style=\"fill:rgb(17, 24, 36);width:840px;height:710px;box-sizing:border-box\"/></svg></div>"
     },
     {
      "id": "iruj9ri24",
      "x": 110,
      "y": 230,
      "w": 840,
-     "h": 420,
+     "h": 350,
      "anim": "none",
      "type": "image",
      "src": "../assets/drone2nd-mini4-dark.jpg",
@@ -17958,7 +17958,7 @@
     {
      "id": "irujfd",
      "x": 110,
-     "y": 520,
+     "y": 450,
      "w": 840,
      "h": 130,
      "anim": "none",
@@ -17966,12 +17966,12 @@
      "kind": "shape",
      "bw": 840,
      "bh": 130,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:840px;height:130px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"840\" height=\"130\" viewBox=\"0 0 840 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><defs style=\"box-sizing:border-box\"><linearGradient id=\"g61vcsla6k\" gradientTransform=\"rotate(90 .5 .5)\" style=\"box-sizing:border-box;transform:matrix(0, 1, -1, 0, 1, 0)\"><stop offset=\"0\" stop-color=\"#111824\" style=\"box-sizing:border-box\"/><stop offset=\"1\" stop-color=\"#111824\" stop-opacity=\"0\" style=\"box-sizing:border-box\"/></linearGradient></defs><rect x=\"0\" y=\"0\" width=\"840\" height=\"130\" rx=\"0\" fill=\"url(#g61vcsla6k)\" stroke=\"none\" style=\"fill:url('#g61vcsla6k');width:840px;height:130px;box-sizing:border-box\"/></svg></div>"
+     "html": "<div style=\"position:absolute;left:0;top:0;width:840px;height:130px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"840\" height=\"130\" viewBox=\"0 0 840 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><defs style=\"box-sizing:border-box\"><linearGradient id=\"g61vcsla6k\" gradientTransform=\"rotate(90 .5 .5)\" style=\"box-sizing:border-box;transform:matrix(0, 1, -1, 0, 1, 0)\"><stop offset=\"0\" stop-color=\"#111824\" stop-opacity=\"0\" style=\"box-sizing:border-box\"/><stop offset=\"1\" stop-color=\"#111824\" stop-opacity=\".85\" style=\"box-sizing:border-box\"/></linearGradient></defs><rect x=\"0\" y=\"0\" width=\"840\" height=\"130\" rx=\"0\" fill=\"url(#g61vcsla6k)\" stroke=\"none\" style=\"fill:url('#g61vcsla6k');width:840px;height:130px;box-sizing:border-box\"/></svg></div>"
     },
     {
      "id": "21khs8jmy",
      "x": 150,
-     "y": 600,
+     "y": 492,
      "w": 600,
      "h": 80,
      "anim": "none",
@@ -17984,7 +17984,7 @@
     {
      "id": "j40xdb5wq",
      "x": 150,
-     "y": 690,
+     "y": 620,
      "w": 60,
      "h": 5,
      "anim": "none",
@@ -17997,7 +17997,7 @@
     {
      "id": "9ex9rrv6x",
      "x": 150,
-     "y": 720,
+     "y": 650,
      "w": 780,
      "h": 280,
      "anim": "none",
@@ -18012,14 +18012,14 @@
      "x": 970,
      "y": 230,
      "w": 840,
-     "h": 790,
+     "h": 710,
      "step": 1,
      "anim": "fade",
      "type": "dpv",
      "kind": "shape",
      "bw": 840,
-     "bh": 790,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:840px;height:790px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"840\" height=\"790\" viewBox=\"0 0 840 790\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"840\" height=\"790\" rx=\"0\" fill=\"#111824\" stroke=\"none\" style=\"fill:rgb(17, 24, 36);width:840px;height:790px;box-sizing:border-box\"/></svg></div>",
+     "bh": 710,
+     "html": "<div style=\"position:absolute;left:0;top:0;width:840px;height:710px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"840\" height=\"710\" viewBox=\"0 0 840 710\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"840\" height=\"710\" rx=\"0\" fill=\"#111824\" stroke=\"none\" style=\"fill:rgb(17, 24, 36);width:840px;height:710px;box-sizing:border-box\"/></svg></div>",
      "delay": 0,
      "dur": 0.34
     },
@@ -18028,7 +18028,7 @@
      "x": 970,
      "y": 230,
      "w": 840,
-     "h": 420,
+     "h": 350,
      "step": 1,
      "anim": "fade",
      "type": "image",
@@ -18045,7 +18045,7 @@
     {
      "id": "s178fd",
      "x": 970,
-     "y": 520,
+     "y": 450,
      "w": 840,
      "h": 130,
      "anim": "none",
@@ -18053,12 +18053,12 @@
      "kind": "shape",
      "bw": 840,
      "bh": 130,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:840px;height:130px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"840\" height=\"130\" viewBox=\"0 0 840 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><defs style=\"box-sizing:border-box\"><linearGradient id=\"gkti9iia6k\" gradientTransform=\"rotate(90 .5 .5)\" style=\"box-sizing:border-box;transform:matrix(0, 1, -1, 0, 1, 0)\"><stop offset=\"0\" stop-color=\"#111824\" style=\"box-sizing:border-box\"/><stop offset=\"1\" stop-color=\"#111824\" stop-opacity=\"0\" style=\"box-sizing:border-box\"/></linearGradient></defs><rect x=\"0\" y=\"0\" width=\"840\" height=\"130\" rx=\"0\" fill=\"url(#gkti9iia6k)\" stroke=\"none\" style=\"fill:url('#gkti9iia6k');width:840px;height:130px;box-sizing:border-box\"/></svg></div>"
+     "html": "<div style=\"position:absolute;left:0;top:0;width:840px;height:130px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"840\" height=\"130\" viewBox=\"0 0 840 130\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><defs style=\"box-sizing:border-box\"><linearGradient id=\"gkti9iia6k\" gradientTransform=\"rotate(90 .5 .5)\" style=\"box-sizing:border-box;transform:matrix(0, 1, -1, 0, 1, 0)\"><stop offset=\"0\" stop-color=\"#111824\" stop-opacity=\"0\" style=\"box-sizing:border-box\"/><stop offset=\"1\" stop-color=\"#111824\" stop-opacity=\".85\" style=\"box-sizing:border-box\"/></linearGradient></defs><rect x=\"0\" y=\"0\" width=\"840\" height=\"130\" rx=\"0\" fill=\"url(#gkti9iia6k)\" stroke=\"none\" style=\"fill:url('#gkti9iia6k');width:840px;height:130px;box-sizing:border-box\"/></svg></div>"
     },
     {
      "id": "979gto9t0",
      "x": 1010,
-     "y": 600,
+     "y": 492,
      "w": 600,
      "h": 80,
      "step": 1,
@@ -18074,7 +18074,7 @@
     {
      "id": "sr0uvyjzc",
      "x": 1010,
-     "y": 690,
+     "y": 620,
      "w": 60,
      "h": 5,
      "step": 1,
@@ -18090,7 +18090,7 @@
     {
      "id": "obn6gfi09",
      "x": 1010,
-     "y": 720,
+     "y": 650,
      "w": 780,
      "h": 280,
      "step": 1,
@@ -18102,6 +18102,39 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:780px;height:280px;color:rgb(195, 205, 218);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:25px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.7;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:25px;box-sizing:border-box\"><ul style=\"margin-top:0px;margin-bottom:0px;padding-left:30px;box-sizing:border-box\"><li style=\"margin-top:3px;margin-bottom:3px;padding-left:3.75px;box-sizing:border-box;--mk:#E5EAF0\">배치: 특수구조대</li><li style=\"margin-top:3px;margin-bottom:3px;padding-left:3.75px;box-sizing:border-box;--mk:#E5EAF0\">출시: 2024년 / 기체무게 377g (4종)</li><li style=\"margin-top:3px;margin-bottom:3px;padding-left:3.75px;box-sizing:border-box;--mk:#E5EAF0\">최대비행시간: 23분 / 풍속저항 10.7m/s</li><li style=\"margin-top:3px;margin-bottom:3px;padding-left:3.75px;box-sizing:border-box;--mk:#E5EAF0\">FPV드론 — 좁은 통로·터널·산악 사전경로 탐색</li></ul></div></div>",
      "delay": 0,
      "dur": 0.44
+    },
+    {
+     "id": "u3kb",
+     "type": "shape",
+     "shape": "round",
+     "x": 110,
+     "y": 956,
+     "w": 1700,
+     "h": 60,
+     "radius": 14,
+     "fill": "#FF6A13",
+     "step": 2,
+     "anim": "rise",
+     "dur": 0.6
+    },
+    {
+     "id": "u3k",
+     "type": "text",
+     "html": "사람이 못 들어가는 곳 — 좁은 통로는 <b>Avata2</b>, 화재조사 기록은 <b>Mini 4</b>",
+     "x": 110,
+     "y": 956,
+     "w": 1700,
+     "h": 60,
+     "fs": 28,
+     "weight": 700,
+     "color": "#1A0D04",
+     "align": "center",
+     "valign": "middle",
+     "lh": 1.2,
+     "step": 2,
+     "anim": "rise",
+     "delay": 0.1,
+     "dur": 0.6
     },
     {
      "id": "jhqoykaaz",
