@@ -2375,6 +2375,18 @@
   {
    "src": "media/drone-cover-ir-flight.mp4",
    "name": "드론 활용 전략 · 표지 비행과 열화상 모의 화면 (9.8초)"
+  },
+  {
+   "src": "media/profile-first-v1.mp4",
+   "name": "김태의 프로필 · 14장 영상 1 (XVR 인증평가 훈련)"
+  },
+  {
+   "src": "media/profile-first-v2.mp4",
+   "name": "김태의 프로필 · 14장 영상 2 (드론 시뮬레이션)"
+  },
+  {
+   "src": "media/profile-first-v3.mp4",
+   "name": "김태의 프로필 · 14장 영상 3 (공장화재 시나리오)"
   }
  ]
 }
