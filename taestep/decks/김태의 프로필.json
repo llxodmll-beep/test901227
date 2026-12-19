@@ -13947,7 +13947,7 @@
      "y": 716,
      "w": 370,
      "h": 34,
-     "html": "안전정보 Safe today  <span style=\"color:#A9B8D0\">’26.5.11.</span>",
+     "html": "세이프투데이  <span style=\"color:#A9B8D0\">’26.5.11.</span>",
      "fs": 24,
      "color": "#FF7A1A",
      "weight": 800,
@@ -15935,5 +15935,5 @@
   }
  ],
  "created": "2026-12-05T16:30:00.000Z",
- "modified": "2026-12-19T22:48:37.000Z"
+ "modified": "2026-12-19T22:57:26.000Z"
 }
