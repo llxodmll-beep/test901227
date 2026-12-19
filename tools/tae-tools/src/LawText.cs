@@ -21,10 +21,19 @@ namespace TaeTools
         public string Jo { get { return No == 0 ? "본문" : "제" + No + "조" + (Sub > 0 ? "의" + Sub : ""); } }
     }
 
+    /// <summary>별표 · 서식(붙임) 한 개 — 한글 · PDF 파일 주소(국가법령정보센터 flDownload)</summary>
+    class LawAttach
+    {
+        public string Title = "", Hwp, Pdf;
+        public int No = -1;              // [별표 4] → 4 (서식이면 -1)
+        public bool IsForm;              // 서식
+    }
+
     class LawDoc
     {
         public string Name = "", Info = "";
         public List<LawArticle> Arts = new List<LawArticle>();
+        public List<LawAttach> Byl = new List<LawAttach>();
         public DateTime Got;
         public bool Stale;                // 인터넷에서 받지 못해 예전 저장본을 보여 주는 중
         public int Find(int no, int sub) { return Arts.FindIndex(a => a.No == no && a.Sub == sub); }
@@ -298,9 +307,90 @@ namespace TaeTools
                 art.Chapter = chap + (sect.Length > 0 ? (chap.Length > 0 ? " · " : "") + sect : "");
                 if (d.Find(art.No, art.Sub) < 0) d.Arts.Add(art);
             }
+            d.Byl = ParseByl(html);
             if (d.Arts.Count == 0 && heads.Count > 0 && heads.Sum(h => h.Length) > 0)
                 d.Arts.Add(new LawArticle { No = 0, Sub = 0, Title = "본문", Body = string.Join("\n", heads.Where(h => h.Length > 0).ToArray()), Chapter = "" });
             return d;
+        }
+
+        /// <summary>별표 · 서식 목록(본문 끝 &lt;a name="byl"&gt; 뒤). 법령 · 행정규칙 모양이 조금 달라 제목 고리(bylInfoDiv)마다 다음 고리까지를 한 덩어리로 본다.</summary>
+        public static List<LawAttach> ParseByl(string html)
+        {
+            var list = new List<LawAttach>();
+            if (string.IsNullOrEmpty(html)) return list;
+            int at = html.IndexOf("name=\"byl\"", StringComparison.Ordinal);
+            if (at < 0) return list;
+            string h = html.Substring(at);
+            var ms = Regex.Matches(h, @"<a[^>]*onclick=""bylInfoDiv\('(\d+)'\);?""[^>]*>(.*?)</a>", RegexOptions.Singleline);
+            var seen = new Dictionary<string, LawAttach>();
+            for (int i = 0; i < ms.Count; i++)
+            {
+                string id = ms[i].Groups[1].Value;
+                string t = Plain(ms[i].Groups[2].Value);
+                int from = ms[i].Index + ms[i].Length;
+                int to = h.Length;
+                for (int j = i + 1; j < ms.Count; j++) if (ms[j].Groups[1].Value != id) { to = ms[j].Index; break; }
+                LawAttach a;
+                if (!seen.TryGetValue(id, out a)) { a = new LawAttach(); seen[id] = a; list.Add(a); }
+                if (t.Length > 0 && a.Title.Length == 0)
+                {
+                    a.Title = t;
+                    var nm = Regex.Match(t, @"^\[\s*(별표|별지|서식)[^\]]*?(\d+)");
+                    if (nm.Success) { a.No = nm.Groups[1].Value == "별표" ? int.Parse(nm.Groups[2].Value) : -1; a.IsForm = nm.Groups[1].Value != "별표"; }
+                }
+                foreach (Match f in Regex.Matches(h.Substring(from, Math.Max(0, Math.Min(to, h.Length) - from)), @"<a\s+href=""(flDownload\.do\?[^""]+)""[^>]*>\s*<img[^>]*alt=""(HWP|PDF)파일", RegexOptions.Singleline))
+                {
+                    string u = LawBook.Base + "LSW/" + WebUtility.HtmlDecode(f.Groups[1].Value);
+                    if (f.Groups[2].Value == "PDF") { if (a.Pdf == null) a.Pdf = u; } else if (a.Hwp == null) a.Hwp = u;
+                }
+            }
+            list.RemoveAll(x => x.Title.Length == 0 || (x.Pdf == null && x.Hwp == null));
+            return list;
+        }
+
+        public static Func<string, byte[]> BytesHook;      // 시험: 파일 주소 → 받은 바이트
+
+        /// <summary>별표 파일을 받아 임시 폴더(TaeLaw)에 두고 그 경로를 준다</summary>
+        public static string SaveAttach(LawDoc d, LawAttach a, bool hwp, out string err)
+        {
+            err = null;
+            string url = hwp ? (a.Hwp ?? a.Pdf) : (a.Pdf ?? a.Hwp);
+            if (url == null) { err = "파일 없음"; return null; }
+            bool isPdf = url == a.Pdf;
+            byte[] b = null; Exception last = null;
+            if (BytesHook != null) b = BytesHook(url);
+            else
+            {
+                try { ServicePointManager.SecurityProtocol |= (SecurityProtocolType)3072; } catch { }
+                for (int t = 0; t < 3 && b == null; t++)
+                {
+                    try
+                    {
+                        var rq = (HttpWebRequest)WebRequest.Create(url);
+                        rq.Timeout = 20000; rq.ReadWriteTimeout = 40000;
+                        rq.UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) TaeTools/" + Host.Version;
+                        rq.Referer = LawBook.Base;
+                        try { var px = WebRequest.DefaultWebProxy; if (px != null) { px.Credentials = CredentialCache.DefaultCredentials; rq.Proxy = px; } } catch { }
+                        using (var rs = rq.GetResponse())
+                        using (var st = rs.GetResponseStream())
+                        using (var ms = new MemoryStream()) { st.CopyTo(ms); b = ms.ToArray(); }
+                    }
+                    catch (Exception ex) { last = ex; if (t < 2) System.Threading.Thread.Sleep(700 * (t + 1)); }
+                }
+            }
+            if (b == null || b.Length < 8) { err = last != null ? last.Message : "빈 파일"; return null; }
+            // 받은 것이 정말 PDF · 한글 파일인지(오류 화면이면 열지 않음)
+            bool pdfSig = b[0] == '%' && b[1] == 'P' && b[2] == 'D' && b[3] == 'F';
+            bool hwpSig = (b[0] == 0xD0 && b[1] == 0xCF) || (b[0] == 'P' && b[1] == 'K');
+            if (!pdfSig && !hwpSig) { err = "파일이 아닌 응답"; return null; }
+            string dir = Path.Combine(Path.GetTempPath(), "TaeLaw");
+            Directory.CreateDirectory(dir);
+            string nm = Regex.Replace(a.Title + " (" + (d.Name.Length > 0 ? d.Name : "법령") + ")", @"[\\/:*?""<>|\r\n\t]", " ").Trim();
+            if (nm.Length > 120) nm = nm.Substring(0, 120).Trim();
+            string path = Path.Combine(dir, nm + (pdfSig ? ".pdf" : b[0] == 'P' ? ".hwpx" : ".hwp"));
+            try { File.WriteAllBytes(path, b); }
+            catch { path = Path.Combine(dir, Guid.NewGuid().ToString("N").Substring(0, 8) + (pdfSig ? ".pdf" : ".hwp")); File.WriteAllBytes(path, b); }   // 이미 열려 있어 못 쓰면 다른 이름
+            return path;
         }
 
         /// <summary>HTML 조각 → 글(문단마다 줄바꿈)</summary>

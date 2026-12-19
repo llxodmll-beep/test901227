@@ -277,7 +277,10 @@ namespace TaeTools
         // 조문 읽기 칸(3.10~): 법령 줄을 누르면 인터넷 창 대신 이 창 안에 조문 원문을 보여 준다
         readonly Panel reader = new Panel(), rbar = new Panel();
         readonly RichTextBox rtb = new RichTextBox();
-        QuickFind.Chip bBack, bPrev, bNext, bCopy, bWeb, bRetry;
+        QuickFind.Chip bBack, bPrev, bNext, bCopy, bWeb, bRetry, bByl;
+        readonly ContextMenuStrip bylMenu = new ContextMenuStrip();
+        // 시행령 · 시행규칙 함께 보기(3.12~): 법 · 영 · 규칙 세 문서(보고 있는 것 포함), 받는 중 표시
+        LawDoc[] fam; string famBase; bool famWait; int famId; string lastMiss;
         LawDoc cur; int curIdx = -1; string curUrl, curName, curJo, curCat = "law", curSeq, curEf, curFb; int reqId;
         // 국가법령정보센터 이름 검색(3.11~): 치다가 0.35초 멈추면 뒤에서 돌리고, 오면 목록 아래에 더한다
         readonly Timer liveT = new Timer { Interval = 350 };
@@ -339,7 +342,7 @@ namespace TaeTools
             foot.Dock = DockStyle.Bottom; foot.Height = S(30); foot.BackColor = Theme.Bg2;
             foot.Paint += (s, e) =>
             {
-                string t = note != null && DateTime.Now < noteUntil ? note : reader.Visible ? "PgUp · PgDn 앞 · 뒤 조문     Esc 목록으로     글을 끌어 골라 Ctrl+C 복사" : "예) 소방시설법 12조 · NFPC 101 · 현장지휘관 · 외부강의      Enter 열기 · ☆ 즐겨찾기";
+                string t = note != null && DateTime.Now < noteUntil ? note : reader.Visible ? "PgUp · PgDn 앞 · 뒤 조문     Ctrl+B 별표 · 서식     Esc 목록으로" : "예) 소방시설법 12조 · NFPC 101 · 현장지휘관 · 외부강의      Enter 열기 · ☆ 즐겨찾기";
                 TextRenderer.DrawText(e.Graphics, t, fNote, new Rectangle(S(12), 0, foot.Width - S(16), foot.Height), note != null && DateTime.Now < noteUntil ? Theme.Cyan : Theme.Dim, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.Left);
             };
 
@@ -575,8 +578,10 @@ namespace TaeTools
                 rbar.Controls.Add(c);
                 return c;
             };
-            bBack = chip("← 목록"); bPrev = chip("◀ 앞 조"); bNext = chip("뒤 조 ▶"); bCopy = chip("복사"); bWeb = chip("원문 화면"); bRetry = chip("다시 받기");
-            bRetry.Visible = false;
+            bBack = chip("← 목록"); bPrev = chip("◀ 앞 조"); bNext = chip("뒤 조 ▶"); bCopy = chip("복사"); bWeb = chip("원문 화면"); bRetry = chip("다시 받기"); bByl = chip("별표·서식");
+            bRetry.Visible = false; bByl.Visible = false;
+            bByl.Click += (s, e) => ShowBylMenu();
+            Theme.DarkMenu(bylMenu);
             bBack.Click += (s, e) => ShowList(true);
             bPrev.Click += (s, e) => Go(-1);
             bNext.Click += (s, e) => Go(1);
@@ -594,7 +599,7 @@ namespace TaeTools
             rtb.HandleCreated += (s, e) => { try { Theme.SetWindowTheme(rtb.Handle, "DarkMode_Explorer", null); } catch { } };
             rtb.KeyDown += (s, e) =>
             {
-                if (e.KeyCode == Keys.PageUp || e.KeyCode == Keys.PageDown || e.KeyCode == Keys.Back) { if (ReaderKey(e.KeyCode, e.Shift)) e.Handled = e.SuppressKeyPress = true; }
+                if (e.KeyCode == Keys.PageUp || e.KeyCode == Keys.PageDown || e.KeyCode == Keys.Back || (e.KeyCode == Keys.B && e.Control)) { if (ReaderKey(e.KeyCode, e.Shift)) e.Handled = e.SuppressKeyPress = true; }
             };
             var pad = new Panel { Dock = DockStyle.Fill, BackColor = Theme.Bg, Padding = new Padding(S(18), S(10), S(8), S(6)) };
             pad.Controls.Add(rtb);
@@ -607,11 +612,18 @@ namespace TaeTools
             int y = (rbar.Height - bBack.Height) / 2, gap = S(6);
             bBack.Location = new Point(S(12), y);
             int x = rbar.ClientSize.Width - S(12);
-            foreach (var c in new[] { bWeb, bCopy, bNext, bPrev, bRetry })
+            // 창이 좁으면 긴 이름부터 차례로 줄인다(← 목록 단추와 겹치지 않게)
+            var steps = new[] { new object[] { bByl, "별표·서식", "별표" }, new object[] { bWeb, "원문 화면", "원문" }, new object[] { bPrev, "◀ 앞 조", "◀" }, new object[] { bNext, "뒤 조 ▶", "▶" }, new object[] { bRetry, "다시 받기", "↻" } };
+            Action<QuickFind.Chip, string> setText = (c, t) => { c.Text = t; var m = c.Measure(); c.Width = m.Width + S(6); };
+            foreach (var st in steps) setText((QuickFind.Chip)st[0], (string)st[1]);
+            Func<int> need = () => { int n = S(12) + bBack.Width + gap + S(12); foreach (var c in new[] { bWeb, bCopy, bByl, bNext, bPrev, bRetry }) if (c.Visible) n += c.Width + gap; return n; };
+            for (int k2 = 0; k2 < steps.Length && need() > rbar.ClientSize.Width; k2++) setText((QuickFind.Chip)steps[k2][0], (string)steps[k2][2]);
+            foreach (var c in new[] { bWeb, bCopy, bByl, bNext, bPrev, bRetry })
             {
                 if (!c.Visible) continue;
                 x -= c.Width; c.Location = new Point(x, y); x -= gap;
             }
+            if (reader.Visible) TaeTools.Dock.Trace("lawbar " + (x + gap < bBack.Right ? "overlap" : "ok") + " w=" + rbar.ClientSize.Width);
         }
 
         void OpenWebNow()
@@ -630,6 +642,7 @@ namespace TaeTools
                 case Keys.Down: SendMessage(rtb.Handle, 0x115, (IntPtr)1, IntPtr.Zero); return true;   // 한 줄 내리기
                 case Keys.Up: SendMessage(rtb.Handle, 0x115, IntPtr.Zero, IntPtr.Zero); return true;
                 case Keys.Enter: if (shift && curUrl != null) OpenWebNow(); return true;
+                case Keys.B: if (ModifierKeys == Keys.Control) { ShowBylMenu(); return true; } return false;
                 case Keys.Back: if (rtb.Focused) { ShowList(true); return true; } return false;
             }
             return false;
@@ -660,6 +673,7 @@ namespace TaeTools
         {
             int id = ++reqId;
             string name = curName, cat = curCat, seq = curSeq, ef = curEf, fb = curFb;
+            bByl.Visible = false;
             bPrev.Enabled = bNext.Enabled = false; bRetry.Visible = false; LayoutBar();
             Render(new[] { new Run(name, fReadT, Theme.Text), new Run("\n\n국가법령정보센터에서 조문을 받아 오는 중…", fRead, Theme.Dim) });
             System.Threading.ThreadPool.QueueUserWorkItem(_ =>
@@ -698,7 +712,9 @@ namespace TaeTools
                 curIdx = d.Find(no, sub);
                 if (curIdx < 0) miss = curJo + "는 이 법령에 없습니다 — 전체 조문을 보여 드립니다.";
             }
-            TaeTools.Dock.Trace("lawread ok n=" + d.Arts.Count + " idx=" + curIdx + (curIdx >= 0 ? " " + d.Arts[curIdx].Jo : "") + (d.Stale ? " stale" : ""));
+            TaeTools.Dock.Trace("lawread ok n=" + d.Arts.Count + " idx=" + curIdx + (curIdx >= 0 ? " " + d.Arts[curIdx].Jo : "") + (d.Stale ? " stale" : "") + " byl=" + d.Byl.Count);
+            bByl.Visible = d.Byl.Count > 0; LayoutBar();
+            StartFamily(d);
             ShowDoc(miss);
         }
 
@@ -714,14 +730,17 @@ namespace TaeTools
             ShowDoc(null);
         }
 
-        void ShowDoc(string miss)
+        void ShowDoc(string miss) { ShowDoc(miss, false); }
+
+        void ShowDoc(string miss, bool keepScroll)
         {
+            lastMiss = miss;
             var d = cur; var runs = new List<Run>();
             runs.Add(new Run(d.Name.Length > 0 ? d.Name : curName, fReadT, Theme.Text));
             string info = d.Info + (d.Stale ? (d.Info.Length > 0 ? "  ·  " : "") + "인터넷 연결이 안 돼 " + d.Got.ToString("yyyy-MM-dd") + " 에 받은 저장본입니다" : "");
             if (info.Length > 0) runs.Add(new Run("\n" + info, fReadS, d.Stale ? Theme.Orange : Theme.Dim));
             if (miss != null) runs.Add(new Run("\n" + miss, fReadS, Theme.Orange));
-            if (curIdx >= 0) Art(runs, d.Arts[curIdx], true);
+            if (curIdx >= 0) { Art(runs, d.Arts[curIdx], true); Related(runs, d.Arts[curIdx]); }
             else
             {
                 string ch = null;
@@ -733,7 +752,136 @@ namespace TaeTools
             }
             bPrev.Enabled = curIdx != 0; bNext.Enabled = curIdx < 0 ? d.Arts.Count > 0 : curIdx < d.Arts.Count - 1;
             bPrev.Invalidate(); bNext.Invalidate();
-            Render(runs.ToArray());
+            Render(runs.ToArray(), keepScroll);
+        }
+
+        // ───────── 시행령 · 시행규칙 함께 보기 ─────────
+        void StartFamily(LawDoc d)
+        {
+            if (curCat != "law") { fam = null; famBase = null; famWait = false; return; }
+            string nm = d.Name.Length > 0 ? d.Name : curName;
+            string b = LawRel.BaseName(nm);
+            int lv = LawRel.Level(nm);
+            if (famBase == b && fam != null && !famWait) { fam[lv] = d; return; }
+            famBase = b; fam = new LawDoc[3]; fam[lv] = d; famWait = true;
+            int id = ++famId;
+            var names = LawRel.Family(nm);
+            System.Threading.ThreadPool.QueueUserWorkItem(_ =>
+            {
+                var got = new LawDoc[3];
+                for (int i = 0; i < 3; i++)
+                {
+                    if (i == lv) continue;
+                    try { string e2; got[i] = LawText.Load("law", names[i], null, null, null, false, out e2); } catch { got[i] = null; }
+                }
+                try
+                {
+                    BeginInvoke(new Action(() =>
+                    {
+                        if (id != famId || fam == null) return;
+                        for (int i = 0; i < 3; i++) if (i != lv) fam[i] = got[i];
+                        famWait = false;
+                        TaeTools.Dock.Trace("lawfam " + string.Join(" ", Enumerable.Range(0, 3).Select(i => LawRel.LevelName[i] + "=" + (fam[i] == null ? "-" : fam[i].Arts.Count.ToString())).ToArray()));
+                        if (reader.Visible && cur != null && curIdx >= 0) ShowDoc(lastMiss, true);
+                    }));
+                }
+                catch { }
+            });
+        }
+
+        void Related(List<Run> runs, LawArticle a)
+        {
+            if (curCat != "law" || fam == null) return;
+            int lv = LawRel.Level(cur.Name.Length > 0 ? cur.Name : curName);
+            if (famWait) { runs.Add(new Run("\n\n시행령 · 시행규칙에서 이 조와 이어진 조문을 찾는 중…", fReadS, Theme.Dim)); return; }
+            var docs = (LawDoc[])fam.Clone(); docs[lv] = cur;
+            bool others = Enumerable.Range(0, 3).Any(i => i != lv && docs[i] != null);
+            if (!others) { TaeTools.Dock.Trace("lawrel none " + a.Jo); return; }   // 시행령 · 규칙이 없는 법령
+            var hits = LawRel.Find(docs, lv, a);
+            TaeTools.Dock.Trace("lawrel n=" + hits.Count + " " + a.Jo + (hits.Count > 0 ? " | " + string.Join(" | ", hits.Select(h => LawRel.LevelName[h.Level] + " " + h.Art.Jo).ToArray()) : ""));
+            string head = lv == 0 ? "이 조를 따르는 시행령 · 시행규칙" : "이 조와 이어진 법 · 시행령 · 시행규칙";
+            runs.Add(new Run("\n\n\n━━  " + head + "  ━━", fReadS, Theme.Cyan));
+            if (hits.Count == 0)
+            {
+                runs.Add(new Run("\n조문 글에 이 조(「" + (lv == 0 ? "법" : lv == 1 ? "영" : "법 · 영") + " " + a.Jo + "」)를 적은 조문이 없습니다. 3단 비교는 [원문 화면]에서 보실 수 있습니다.", fReadS, Theme.Dim));
+                return;
+            }
+            foreach (var h in hits)
+            {
+                runs.Add(new Run("\n\n[" + LawRel.LevelName[h.Level] + "]  ", fReadB, Theme.Cyan));
+                runs.Add(new Run(h.Art.Title, fReadB, Theme.Orange));
+                if (h.Art.Body.Length > 0)
+                {
+                    var sb = new StringBuilder();
+                    foreach (var l in h.Art.Body.Split('\n'))
+                    {
+                        bool para = l.Length > 0 && l[0] >= '\u2460' && l[0] <= '\u2473';
+                        sb.Append(para && sb.Length > 0 ? "\n\n" : "\n").Append(l);
+                    }
+                    runs.Add(new Run(sb.ToString(), fRead, Theme.Text));
+                }
+            }
+            runs.Add(new Run("\n\n※ 조문 글에 적힌 「법 제○조」 · 「영 제○조」를 따라 찾은 것입니다. 빠진 것이 있으면 [원문 화면]의 3단 비교를 보세요.", fReadS, Theme.Dim));
+        }
+
+        // ───────── 별표 · 서식 ─────────
+        void ShowBylMenu()
+        {
+            if (cur == null || cur.Byl.Count == 0) { Say("이 법령에는 별표 · 서식 파일이 없습니다"); return; }
+            bylMenu.Items.Clear();
+            var refs = curIdx >= 0 ? LawRel.BylRefs(cur.Arts[curIdx]) : new List<int>();
+            var first = cur.Byl.Where(b => !b.IsForm && refs.Contains(b.No)).ToList();
+            Func<LawAttach, bool, ToolStripMenuItem> item = (b, hwp) =>
+            {
+                string t = b.Title.Length > 70 ? b.Title.Substring(0, 68) + "…" : b.Title;
+                var mi = new ToolStripMenuItem(t + ((hwp ? b.Hwp : b.Pdf) == null ? (hwp ? "  (PDF)" : "  (한글)") : ""));
+                mi.Click += (s, e) => OpenByl(b, hwp);
+                return mi;
+            };
+            if (first.Count > 0)
+            {
+                bylMenu.Items.Add(new ToolStripMenuItem("이 조에 나오는 별표") { Enabled = false });
+                foreach (var b in first) bylMenu.Items.Add(item(b, false));
+                bylMenu.Items.Add(new ToolStripSeparator());
+                bylMenu.Items.Add(new ToolStripMenuItem("전체 별표 · 서식") { Enabled = false });
+            }
+            foreach (var b in cur.Byl.Take(60)) bylMenu.Items.Add(item(b, false));
+            var hw = new ToolStripMenuItem("한글(HWP) 파일로 받기");
+            foreach (var b in cur.Byl.Take(60).Where(x => x.Hwp != null)) hw.DropDownItems.Add(item(b, true));
+            if (hw.DropDownItems.Count > 0) { bylMenu.Items.Add(new ToolStripSeparator()); bylMenu.Items.Add(hw); }
+            Theme.DarkMenu(bylMenu);
+            TaeTools.Dock.Trace("lawbyl menu n=" + cur.Byl.Count + " first=" + first.Count);
+            bylMenu.Show(bByl.Visible ? (Control)bByl : rtb, new Point(0, bByl.Visible ? bByl.Height : 0));
+        }
+
+        void OpenByl(LawAttach b, bool hwp)
+        {
+            var d = cur;
+            Say("받는 중… " + b.Title);
+            System.Threading.ThreadPool.QueueUserWorkItem(_ =>
+            {
+                string err = null, path = null;
+                try { path = LawText.SaveAttach(d, b, hwp, out err); } catch (Exception ex) { err = ex.Message; }
+                try
+                {
+                    BeginInvoke(new Action(() =>
+                    {
+                        if (path == null)
+                        {
+                            TaeTools.Dock.Trace("lawbyl fail " + (err ?? "?").Replace('\n', ' '));
+                            Say("파일을 받지 못했습니다 — [원문 화면]에서 받아 주세요");
+                            return;
+                        }
+                        long len = 0; try { len = new System.IO.FileInfo(path).Length; } catch { }
+                        TaeTools.Dock.Trace("lawbyl got " + System.IO.Path.GetExtension(path).TrimStart('.') + " " + len + " " + b.Title);
+                        Say("열었습니다: " + b.Title);
+                        if (OpenHook != null) { OpenHook(path); return; }
+                        try { System.Diagnostics.Process.Start(path); }
+                        catch { Say("파일을 열 프로그램이 없습니다 — 받은 곳: " + path); }
+                    }));
+                }
+                catch { }
+            });
         }
 
         void Art(List<Run> runs, LawArticle a, bool one)
@@ -752,8 +900,12 @@ namespace TaeTools
 
         struct Run { public string T; public Font F; public Color C; public Run(string t, Font f, Color c) { T = t; F = f; C = c; } }
 
-        void Render(Run[] runs)
+        void Render(Run[] runs) { Render(runs, false); }
+
+        void Render(Run[] runs, bool keepScroll)
         {
+            int keep = 0;
+            if (keepScroll) { try { keep = rtb.GetCharIndexFromPosition(new Point(2, 2)); } catch { keep = 0; } }
             // 글자 모양을 RTF 로 한 번에 넣는다(고르고 바꾸는 방식은 윈도우에서 색 · 굵기가 빠지는 일이 있었음 — 2026-12-18 CI 화면)
             var colors = new List<Color>();
             var sb = new StringBuilder();
@@ -777,6 +929,12 @@ namespace TaeTools
             catch { rtb.Clear(); foreach (var r in runs) rtb.AppendText(r.T); }
             rtb.SelectionStart = 0; rtb.SelectionLength = 0;
             rtb.ScrollToCaret();
+            if (keep > 0 && keep < rtb.TextLength)
+            {
+                // 받는 중 글이 바뀌어도 보던 자리 그대로(첫 줄이 같은 곳에 오게)
+                rtb.SelectionStart = rtb.TextLength; rtb.ScrollToCaret();
+                rtb.SelectionStart = keep; rtb.ScrollToCaret(); rtb.SelectionStart = 0; rtb.SelectionLength = 0;
+            }
             rtb.ResumeLayout();
         }
 

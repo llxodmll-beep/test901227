@@ -77,6 +77,21 @@ namespace TaeTools
                     int dn, ds; int ix = di + 2 < args.Length && LawText.ParseJo(args[di + 2], out dn, out ds) ? dd.Find(dn, ds) : 0;
                     if (ix >= 0 && ix < dd.Arts.Count) o.AppendLine("[" + dd.Arts[ix].Chapter + "]\n" + LawText.CopyText(dd, dd.Arts[ix]));
                     else o.AppendLine("no such jo");
+                    o.AppendLine("BYL n=" + dd.Byl.Count + (dd.Byl.Count > 0 ? " | " + string.Join(" | ", dd.Byl.Take(3).Select(x => x.Title + (x.Pdf != null ? " [pdf]" : "") + (x.Hwp != null ? " [hwp]" : "")).ToArray()) : ""));
+                    if (args.Contains("--byl") && dd.Byl.Count > 0)
+                    {
+                        string berr; var bp = LawText.SaveAttach(dd, dd.Byl[0], false, out berr);
+                        o.AppendLine(bp == null ? "BYLGET fail " + berr : "BYLGET ok " + Path.GetExtension(bp) + " " + new FileInfo(bp).Length);
+                    }
+                    if (args.Contains("--rel") && ix >= 0 && ix < dd.Arts.Count && !drule)
+                    {
+                        var names = LawRel.Family(dd.Name); int lv = LawRel.Level(dd.Name);
+                        var docs = new LawDoc[3]; docs[lv] = dd;
+                        for (int i = 0; i < 3; i++) if (i != lv) { string e3; docs[i] = LawText.Load("law", names[i], null, null, null, false, out e3); }
+                        var hits = LawRel.Find(docs, lv, dd.Arts[ix]);
+                        o.AppendLine("REL fam=" + string.Join(",", docs.Select(x => x == null ? "-" : x.Arts.Count.ToString()).ToArray()) + " n=" + hits.Count);
+                        foreach (var hh in hits) o.AppendLine("  " + LawRel.LevelName[hh.Level] + " " + hh.Art.Title);
+                    }
                 }
                 string of = Array.IndexOf(args, "--out") >= 0 ? args[Array.IndexOf(args, "--out") + 1] : null;
                 if (of != null) File.WriteAllText(of, o.ToString(), new UTF8Encoding(false)); else Console.Write(o.ToString());
@@ -443,6 +458,65 @@ namespace TaeTools
             return a == 0 && b == 0 && lawFail == 0 ? 0 : 1;
         }
 
+        /// <summary>별표 · 서식, 시행령 · 시행규칙 함께 보기(3.12~)</summary>
+        static void RelTest(Action<bool, string> check)
+        {
+            // 법령 본문 끝의 별표 모양(2026-12-19 소방시설법 시행령 응답에서 줄인 것)
+            string lawByl = "<a name=\"arArea\"></a><p>부칙</p><input type=\"hidden\" id=\"bylLnkDpYn\" value=\"0\" /><a name=\"byl\"></a><ul class=\"pconfile\">"
+                + "<li><span class=\"pcf_cover \"><a name=\"J18481233\" id=\"J18481233\"></a><a class=\"blu\" onclick=\"bylInfoDiv('18481233');\" href=\"#AJAX\"><img alt=\"별표\" src=\"x.svg\" /></a><a class=\"blu\" onclick=\"bylInfoDiv('18481233');\" href=\"#AJAX\"> [별표 1] 소방시설(제3조 관련) </a>"
+                + "<a href=\"flDownload.do?gubun=&amp;flSeq=169556541&amp;bylClsCd=110201\"> <img alt=\"HWP파일 다운로드\" src=\"h.svg\" /> </a><a href=\"flDownload.do?gubun=&amp;flSeq=169556543&amp;bylClsCd=110201\"> <img alt=\"PDF파일 다운로드\" src=\"p.svg\" /> </a><a href=\"flDownload.do?gubun=&amp;flSeq=1&amp;bylClsCd=110201\"> <img alt=\"점자파일 다운로드\" /> </a></span></li>"
+                + "<li><span><a class=\"blu\" onclick=\"bylInfoDiv('18481234');\" href=\"#AJAX\"> [별표 4] 특정소방대상물의 관계인이 설치ㆍ관리해야 하는 소방시설(제11조 관련) </a><a href=\"flDownload.do?gubun=&amp;flSeq=2&amp;bylClsCd=110201\"> <img alt=\"PDF파일 다운로드\" /> </a></span></li>"
+                + "<li><span><a class=\"blu\" onclick=\"bylInfoDiv('18481299');\" href=\"#AJAX\"> [별지 제1호서식] 신고서 </a><a href=\"flDownload.do?gubun=&amp;flSeq=3&amp;bylClsCd=120201\"> <img alt=\"HWP파일 다운로드\" /> </a></span></li></ul>";
+            var by = LawText.ParseByl(lawByl);
+            check(by.Count == 3 && by[0].Title == "[별표 1] 소방시설(제3조 관련)" && by[0].No == 1 && !by[0].IsForm
+                && by[0].Pdf == "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=169556543&bylClsCd=110201" && by[0].Hwp.Contains("flSeq=169556541"), "별표 목록 읽기(법령) (got " + by.Count + " «" + (by.Count > 0 ? by[0].Title + "|" + by[0].Pdf : "") + "»)");
+            check(by.Count == 3 && by[1].No == 4 && by[1].Hwp == null && by[1].Pdf != null && by[2].IsForm && by[2].Pdf == null && by[2].Hwp != null, "별표 4 · 서식(한글만)");
+            string ruleByl = "<a name=\"byl\"></a><ul><li><a id=\"J3094481\"></a><a class=\"blu\" onclick=\"bylInfoDiv('3094481');\" href=\"#AJAX\"> <img name=\"bylbtns\" alt=\"펼침\" src=\"b.svg\" /> [별표 1] 현장대응부서(제8조제1호 관련) </a>"
+                + "<drag id=\"dragsearch\"></drag> <a href=\"flDownload.do?flSeq=158512139&amp;flNm=x&amp;bylClsCd=200201\"> <img alt=\"HWP파일 다운로드\" /> </a><drag></drag> <a href=\"flDownload.do?flSeq=158512143&amp;flNm=x&amp;bylClsCd=200201\"> <img alt=\"PDF파일 다운로드\" /> </a></li></ul>";
+            var rb = LawText.ParseByl(ruleByl);
+            check(rb.Count == 1 && rb[0].Title == "[별표 1] 현장대응부서(제8조제1호 관련)" && rb[0].Pdf.EndsWith("flSeq=158512143&flNm=x&bylClsCd=200201"), "별표 목록 읽기(행정규칙)");
+            check(LawText.ParseByl("<p>별표 없음</p>").Count == 0 && LawText.Parse(lawByl).Byl.Count == 3, "별표 없는 본문 · Parse 가 별표를 함께 담음");
+            // 파일 받기: PDF 는 저장, 오류 화면(HTML)은 열지 않음
+            var dd = new LawDoc { Name = "소방시설 설치 및 관리에 관한 법률 시행령" };
+            try
+            {
+                LawText.BytesHook = u => System.Text.Encoding.ASCII.GetBytes("%PDF-1.4 test");
+                string err; var path = LawText.SaveAttach(dd, by[0], false, out err);
+                check(path != null && path.EndsWith(".pdf") && File.Exists(path) && Path.GetFileName(path).StartsWith("[별표 1] 소방시설(제3조 관련)"), "별표 PDF 받아 저장 (got «" + path + "» err " + err + ")");
+                LawText.BytesHook = u => System.Text.Encoding.UTF8.GetBytes("<html>오류</html>");
+                path = LawText.SaveAttach(dd, by[1], false, out err);
+                check(path == null && err != null, "파일이 아닌 응답은 열지 않음");
+                string got = null; LawText.BytesHook = u => { got = u; return new byte[] { 0xD0, 0xCF, 0x11, 0xE0, 0, 0, 0, 0, 0 }; };
+                path = LawText.SaveAttach(dd, by[0], true, out err);
+                check(path != null && path.EndsWith(".hwp") && got == by[0].Hwp, "한글 파일로 받기");
+            }
+            finally { LawText.BytesHook = null; }
+            // 시행령 · 시행규칙 함께 보기
+            Func<int, int, string, string, LawArticle> art = (no, sub, title, body) => new LawArticle { No = no, Sub = sub, Title = title, Body = body, Chapter = "" };
+            var law = new LawDoc { Name = "가나법" }; law.Arts.Add(art(12, 0, "제12조(관리)", "본문")); law.Arts.Add(art(12, 2, "제12조의2(특례)", "본문"));
+            var dec = new LawDoc { Name = "가나법 시행령" };
+            dec.Arts.Add(art(11, 0, "제11조(소방시설)", "① 법 제12조제1항 전단에 따라 설치해야 하는 소방시설은 별표 4와 같다."));
+            dec.Arts.Add(art(13, 0, "제13조(특례)", "법 제12조의2에 따른 특례는 다음과 같다."));
+            dec.Arts.Add(art(14, 0, "제14조(다른 법)", "「건축법」 제12조 및 같은 법 제12조에 따른 것과 건축법 제12조"));
+            var rul = new LawDoc { Name = "가나법 시행규칙" };
+            rul.Arts.Add(art(5, 0, "제5조(서식)", "영 제11조에 따른 신고는 별지 제1호서식에 따른다."));
+            rul.Arts.Add(art(6, 0, "제6조(직접)", "법 제 12 조에 따른 보고"));
+            rul.Arts.Add(art(7, 0, "제7조(무관)", "영 제14조"));
+            var docs = new[] { law, dec, rul };
+            var h0 = LawRel.Find(docs, 0, law.Arts[0]);
+            check(h0.Count == 3 && h0[0].Level == 1 && h0[0].Art.No == 11 && h0[1].Level == 2 && h0[1].Art.No == 5 && h0[2].Art.No == 6, "법 제12조 → 시행령 제11조 · 시행규칙 제5조(영 거쳐) · 제6조 (got " + string.Join(",", h0.Select(x => x.Level + ":" + x.Art.No).ToArray()) + ")");
+            check(!h0.Any(x => x.Art.No == 13 || x.Art.No == 14), "제12조의2 · 다른 법(「건축법」 · 같은 법 · 건축법) 은 빼기");
+            var h2 = LawRel.Find(docs, 0, law.Arts[1]);
+            check(h2.Count == 1 && h2[0].Art.No == 13, "법 제12조의2 → 시행령 제13조");
+            var h1 = LawRel.Find(docs, 1, dec.Arts[0]);
+            check(h1.Count == 2 && h1[0].Level == 0 && h1[0].Art.No == 12 && h1[0].Art.Sub == 0 && h1[1].Level == 2 && h1[1].Art.No == 5, "시행령 제11조 → 법 제12조 · 시행규칙 제5조");
+            var h3 = LawRel.Find(docs, 2, rul.Arts[0]);
+            check(h3.Count == 1 && h3[0].Level == 1 && h3[0].Art.No == 11, "시행규칙 제5조 → 시행령 제11조");
+            check(LawRel.Find(new[] { law, null, null }, 0, law.Arts[0]).Count == 0, "시행령 · 규칙이 없으면 빈 목록");
+            check(LawRel.Level("가나법 시행령") == 1 && LawRel.Level("가나법 시행규칙") == 2 && LawRel.Level("가나법") == 0 && LawRel.BaseName("가나법 시행규칙") == "가나법" && LawRel.Family("가나법 시행령")[2] == "가나법 시행규칙", "법 · 영 · 규칙 이름");
+            check(string.Join(",", LawRel.BylRefs(dec.Arts[0]).ToArray()) == "4" && LawRel.BylRefs(art(1, 0, "제1조", "「가나법 시행령」 별표 2 및 별표 3")).SequenceEqual(new[] { 3 }), "조문에 나오는 별표 번호(다른 법령 별표는 빼기)");
+        }
+
         /// <summary>고시 · 훈령 · 예규(3.11~): 목록 찾기 · 국가법령정보센터 검색 결과 읽기 · 조문 받아 오기</summary>
         static void RuleTest(Action<bool, string> check, List<string[]> none)
         {
@@ -630,6 +704,7 @@ namespace TaeTools
             }
             finally { LawText.HttpHook = null; try { Directory.Delete(LawText.CacheDir, true); } catch { } LawText.CacheDir = keepDir; }
             RuleTest(check, none);
+            RelTest(check);
             File.WriteAllText(outFile, sb.ToString(), Encoding.UTF8);
             Console.Write(sb.ToString());
             return fail;
