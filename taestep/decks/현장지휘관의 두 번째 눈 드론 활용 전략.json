@@ -8791,7 +8791,7 @@
    "id": "bb5d4i7c6",
    "layout": "free",
    "bare": true,
-   "notes": "[1장 시작] 드론이 무엇인지, 법이 무엇을 허용·금지하는지부터 정리합니다.",
+   "notes": "[1장 시작] 드론이 무엇인지, 법이 무엇을 허용·금지하는지부터 정리합니다.\n\n[표지 v2 — 지휘관 질문] 장 이름 아래 주황 한 줄 「현장 도착 — 이 드론, 지금 띄워도 되는가?」, 핵심어 3개를 지휘관이 확인할 질문으로:\n01 이것도 드론인가?(법적 개념) / 02 누가 날릴 수 있나?(자격 등급) / 03 여기서 날려도 되나?(비행금지구역)\n멘트: \"현장에 도착해서 드론을 띄우라고 하기 전에, 지휘관이 3초 안에 확인할 것이 세 가지 있습니다. 법이 그 답을 줍니다.\" ",
    "els": [
     {
      "id": "f8na0s519",
@@ -8841,106 +8841,104 @@
     {
      "id": "00h7yrthr",
      "x": 980,
-     "y": 560,
+     "y": 540,
      "w": 820,
      "h": 34,
-     "anim": "none",
+     "anim": "fade",
      "type": "dpv",
      "kind": "text",
      "bw": 820,
      "bh": 34,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:820px;height:34px;color:#C6D0DB;font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', sans-serif;font-size:24px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1;letter-spacing:5px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;tab-size:4;width:100%;min-height:22px;box-sizing:border-box\">CHAPTER 01 // CONCEPT &amp; LAW</div></div>"
+     "html": "<div style=\"position:absolute;left:0;top:0;width:820px;height:34px;color:#C6D0DB;font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', sans-serif;font-size:24px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1;letter-spacing:5px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;tab-size:4;width:100%;min-height:22px;box-sizing:border-box\">CHAPTER 01 // CONCEPT &amp; LAW</div></div>",
+     "delay": 0.3,
+     "dur": 0.6
     },
     {
      "id": "4jkmwux9p",
      "x": 980,
-     "y": 610,
+     "y": 586,
      "w": 880,
      "h": 177,
-     "anim": "none",
+     "anim": "rise",
      "type": "dpv",
      "kind": "text",
      "bw": 880,
      "bh": 177,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:880px;height:177px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:76px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.15;letter-spacing:-2.5px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:76px;box-sizing:border-box\">드론의 개념 및<br style=\"box-sizing:border-box\">관련 법규</div></div>"
+     "html": "<div style=\"position:absolute;left:0;top:0;width:880px;height:177px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:76px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.15;letter-spacing:-2.5px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:76px;box-sizing:border-box\">드론의 개념 및<br style=\"box-sizing:border-box\">관련 법규</div></div>",
+     "delay": 0.4,
+     "dur": 0.7
     },
     {
-     "id": "g0ohpblwk",
+     "id": "c12-q",
+     "type": "text",
      "x": 980,
-     "y": 838,
-     "w": 14,
-     "h": 14,
-     "anim": "none",
-     "type": "dpv",
-     "kind": "shape",
-     "bw": 14,
-     "bh": 14,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:14px;height:14px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"14\" height=\"14\" rx=\"0\" fill=\"#DBE4ED\" stroke=\"none\" style=\"fill:#E5EAF0;width:14px;height:14px;box-sizing:border-box\"/></svg></div>"
+     "y": 796,
+     "w": 820,
+     "h": 36,
+     "html": "현장 도착 — 이 드론, <b>지금 띄워도 되는가?</b>",
+     "fs": 26,
+     "color": "#FF7625",
+     "weight": 700,
+     "align": "left",
+     "lh": 1.3,
+     "step": 0,
+     "anim": "rise",
+     "dur": 0.7,
+     "delay": 0.7
     },
     {
-     "id": "3bwcebrfu",
-     "x": 1014,
-     "y": 820,
-     "w": 760,
-     "h": 50,
-     "anim": "none",
-     "type": "dpv",
-     "kind": "text",
-     "bw": 760,
-     "bh": 50,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:760px;height:50px;color:rgb(195, 205, 218);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:30px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.2;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:30px;box-sizing:border-box\">드론의 법적 개념</div></div>"
-    },
-    {
-     "id": "yof47ahi6",
+     "id": "c12-r0",
+     "type": "text",
      "x": 980,
-     "y": 900,
-     "w": 14,
-     "h": 14,
-     "anim": "none",
-     "type": "dpv",
-     "kind": "shape",
-     "bw": 14,
-     "bh": 14,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:14px;height:14px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"14\" height=\"14\" rx=\"0\" fill=\"#253246\" stroke=\"none\" style=\"fill:rgb(37, 50, 70);width:14px;height:14px;box-sizing:border-box\"/></svg></div>"
+     "y": 850,
+     "w": 470,
+     "h": 36,
+     "html": "<span style=\"color:#FF7625;font-weight:800\">01</span>&nbsp;&nbsp;&nbsp;<b style=\"color:#FFFFFF\">이것도 드론인가?</b>&nbsp;&nbsp;<span style=\"color:#9AA7B8;font-size:17px;font-weight:600\">— 법적 개념</span>",
+     "fs": 22,
+     "color": "#FFFFFF",
+     "weight": 700,
+     "align": "left",
+     "lh": 1.4,
+     "step": 0,
+     "anim": "rise",
+     "dur": 0.6,
+     "delay": 0.9
     },
     {
-     "id": "f7o1a0eib",
-     "x": 1014,
-     "y": 882,
-     "w": 760,
-     "h": 50,
-     "anim": "none",
-     "type": "dpv",
-     "kind": "text",
-     "bw": 760,
-     "bh": 50,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:760px;height:50px;color:rgb(195, 205, 218);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:30px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.2;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:30px;box-sizing:border-box\">자격 등급</div></div>"
-    },
-    {
-     "id": "c3ogxmoa1",
+     "id": "c12-r1",
+     "type": "text",
      "x": 980,
-     "y": 962,
-     "w": 14,
-     "h": 14,
-     "anim": "none",
-     "type": "dpv",
-     "kind": "shape",
-     "bw": 14,
-     "bh": 14,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:14px;height:14px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"14\" height=\"14\" rx=\"0\" fill=\"#253246\" stroke=\"none\" style=\"fill:rgb(37, 50, 70);width:14px;height:14px;box-sizing:border-box\"/></svg></div>"
+     "y": 902,
+     "w": 470,
+     "h": 36,
+     "html": "<span style=\"color:#FF7625;font-weight:800\">02</span>&nbsp;&nbsp;&nbsp;<b style=\"color:#FFFFFF\">누가 날릴 수 있나?</b>&nbsp;&nbsp;<span style=\"color:#9AA7B8;font-size:17px;font-weight:600\">— 자격 등급</span>",
+     "fs": 22,
+     "color": "#FFFFFF",
+     "weight": 700,
+     "align": "left",
+     "lh": 1.4,
+     "step": 0,
+     "anim": "rise",
+     "dur": 0.6,
+     "delay": 1.05
     },
     {
-     "id": "4ror4y3g2",
-     "x": 1014,
-     "y": 944,
-     "w": 760,
-     "h": 50,
-     "anim": "none",
-     "type": "dpv",
-     "kind": "text",
-     "bw": 760,
-     "bh": 50,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:760px;height:50px;color:rgb(195, 205, 218);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:30px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.2;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:30px;box-sizing:border-box\">비행금지구역</div></div>"
+     "id": "c12-r2",
+     "type": "text",
+     "x": 980,
+     "y": 954,
+     "w": 470,
+     "h": 36,
+     "html": "<span style=\"color:#FF7625;font-weight:800\">03</span>&nbsp;&nbsp;&nbsp;<b style=\"color:#FFFFFF\">여기서 날려도 되나?</b>&nbsp;&nbsp;<span style=\"color:#9AA7B8;font-size:17px;font-weight:600\">— 비행금지구역</span>",
+     "fs": 22,
+     "color": "#FFFFFF",
+     "weight": 700,
+     "align": "left",
+     "lh": 1.4,
+     "step": 0,
+     "anim": "rise",
+     "dur": 0.6,
+     "delay": 1.2
     },
     {
      "id": "fpg-l",
@@ -8959,7 +8957,7 @@
      "step": 0,
      "anim": "fade",
      "dur": 0.6,
-     "delay": 0.5
+     "delay": 1.3
     },
     {
      "id": "fpg-r",
@@ -8978,7 +8976,7 @@
      "step": 0,
      "anim": "fade",
      "dur": 0.6,
-     "delay": 0.5
+     "delay": 1.3
     },
     {
      "id": "fpg-b",
@@ -8994,7 +8992,7 @@
      "step": 0,
      "anim": "fade",
      "dur": 0.6,
-     "delay": 0.5
+     "delay": 1.3
     },
     {
      "id": "fpg-f",
@@ -9010,7 +9008,7 @@
      "step": 0,
      "anim": "wipe",
      "dur": 1.2,
-     "delay": 0.8
+     "delay": 1.5
     },
     {
      "id": "fpg-t",
@@ -9028,7 +9026,7 @@
      "step": 0,
      "anim": "fade",
      "dur": 0.6,
-     "delay": 1.6
+     "delay": 2.4
     },
     {
      "id": "centerSeal",
