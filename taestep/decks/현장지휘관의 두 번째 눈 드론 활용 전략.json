@@ -1415,6 +1415,21 @@
      "delay": 0
     },
     {
+     "id": "s3-shade2",
+     "type": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "src": "../assets/drone2nd-s3-shade2.png",
+     "fit": "fill",
+     "mask": "none",
+     "anim": "fade",
+     "dur": 1.2,
+     "delay": 0,
+     "step": 2
+    },
+    {
      "id": "s3-k-line",
      "type": "shape",
      "shape": "rect",
