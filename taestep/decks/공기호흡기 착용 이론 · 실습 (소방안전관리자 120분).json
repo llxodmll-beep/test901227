@@ -12,9 +12,9 @@
  "accent": "#4A9BFF",
  "org": "인천소방학교",
  "footer": "공기호흡기 착용 이론 · 실습",
- "folder": "게스트 공유",
+ "folder": "예전 자료들",
  "created": "2026-12-10T14:00:00.000Z",
- "modified": "2026-12-20T12:05:58.048Z",
+ "modified": "2026-12-20T13:40:39.962Z",
  "bg": {
   "src": "media/scba-bg-dark-1.jpg",
   "tone": "none",
@@ -13837,6 +13837,5 @@
    "tr": "morph"
   }
  ],
- "finish": "mix",
- "guestFrom": "소방안전관리자 교육"
+ "finish": "mix"
 }
