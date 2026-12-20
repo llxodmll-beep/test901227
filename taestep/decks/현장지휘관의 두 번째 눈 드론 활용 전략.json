@@ -7,7 +7,7 @@
  "transition": "fade",
  "from": "dpv",
  "created": "2026-11-10T12:00:00.000Z",
- "modified": "2026-12-20T13:36:38.752Z",
+ "modified": "2026-12-20T14:36:47.836Z",
  "slides": [
   {
    "id": "zib2omm0k",
@@ -2120,7 +2120,7 @@
      "step": 2,
      "anim": "mask",
      "dur": 0.7,
-     "delay": 1.0,
+     "delay": 1,
      "ls": -0.03
     },
     {
@@ -2665,7 +2665,7 @@
      "y": 830,
      "w": 240,
      "h": 40,
-     "html": "요구조자",
+     "html": "구조 대상자",
      "fs": 29,
      "color": "#FFFFFF",
      "weight": 800,
