@@ -12,7 +12,7 @@
  "org": "인천소방학교 지휘역량강화센터",
  "footer": "긴급구조통제단 운영 실무 — 현장지휘관이 알아야 할 것",
  "created": "2026-12-02T15:49:35.000Z",
- "modified": "2026-12-20T17:07:08.000Z",
+ "modified": "2026-12-20T17:13:04.857Z",
  "bg": {
   "src": "media/tongje-base.jpg",
   "motion": "none",
@@ -72,7 +72,7 @@
      "id": "e0017",
      "type": "text",
      "x": 128,
-     "y": 230,
+     "y": 260,
      "w": 1500,
      "h": 306,
      "html": "긴급구조통제단<br>운영 실무",
@@ -80,7 +80,7 @@
      "color": "#FFFFFF",
      "weight": 700,
      "align": "left",
-     "lh": 1.18,
+     "lh": 1.33,
      "anim": "rise",
      "delay": 0.3,
      "dur": 1
@@ -89,7 +89,7 @@
      "id": "e0018",
      "type": "text",
      "x": 128,
-     "y": 548,
+     "y": 698,
      "w": 760,
      "h": 120,
      "html": "조직을 키우는 일이 아니라,<br><span style=\"color:#FFB183;font-weight:700\">지휘를 하나로</span> 만드는 일",
@@ -100,89 +100,6 @@
      "lh": 1.5,
      "anim": "rise",
      "delay": 0.6
-    },
-    {
-     "id": "e0001",
-     "type": "text",
-     "x": 128,
-     "y": 698,
-     "w": 560,
-     "h": 34,
-     "html": "대상",
-     "fs": 24,
-     "color": "#FFB183",
-     "weight": 700,
-     "align": "left",
-     "lh": 1.4,
-     "ls": 0.1,
-     "anim": "fade",
-     "delay": 1
-    },
-    {
-     "id": "e0002",
-     "type": "text",
-     "x": 128,
-     "y": 732,
-     "w": 700,
-     "h": 42,
-     "html": "인천소방본부 소방위 · 소방경 · 소방령 (현장지휘관)",
-     "fs": 28,
-     "color": "#FFFFFF",
-     "weight": 500,
-     "align": "left",
-     "lh": 1.4,
-     "anim": "fade",
-     "delay": 1
-    },
-    {
-     "id": "e0003",
-     "type": "text",
-     "x": 780,
-     "y": 698,
-     "w": 190,
-     "h": 34,
-     "html": "시간",
-     "fs": 24,
-     "color": "#FFB183",
-     "weight": 700,
-     "align": "left",
-     "lh": 1.4,
-     "ls": 0.1,
-     "anim": "fade",
-     "delay": 1.08
-    },
-    {
-     "id": "e0004",
-     "type": "text",
-     "x": 780,
-     "y": 732,
-     "w": 300,
-     "h": 42,
-     "html": "120분",
-     "fs": 28,
-     "color": "#FFFFFF",
-     "weight": 500,
-     "align": "left",
-     "lh": 1.4,
-     "anim": "fade",
-     "delay": 1.08
-    },
-    {
-     "id": "e0005",
-     "type": "text",
-     "x": 128,
-     "y": 798,
-     "w": 260,
-     "h": 34,
-     "html": "일시",
-     "fs": 24,
-     "color": "#FFB183",
-     "weight": 700,
-     "align": "left",
-     "lh": 1.4,
-     "ls": 0.1,
-     "anim": "fade",
-     "delay": 1.16
     },
     {
      "id": "e0006",
@@ -201,38 +118,6 @@
      "delay": 1.16
     },
     {
-     "id": "e0007",
-     "type": "shape",
-     "x": 128,
-     "y": 878,
-     "w": 260,
-     "h": 2,
-     "shape": "rect",
-     "fill": "#7F8DA3",
-     "html": "",
-     "fs": 26,
-     "color": "#FFFFFF",
-     "anim": "fade",
-     "delay": 1.1
-    },
-    {
-     "id": "e0008",
-     "type": "text",
-     "x": 444,
-     "y": 798,
-     "w": 260,
-     "h": 34,
-     "html": "장소",
-     "fs": 24,
-     "color": "#FFB183",
-     "weight": 700,
-     "align": "left",
-     "lh": 1.4,
-     "ls": 0.1,
-     "anim": "fade",
-     "delay": 1.24
-    },
-    {
      "id": "e0009",
      "type": "text",
      "x": 444,
@@ -249,25 +134,10 @@
      "delay": 1.24
     },
     {
-     "id": "e0010",
-     "type": "shape",
-     "x": 444,
-     "y": 878,
-     "w": 260,
-     "h": 2,
-     "shape": "rect",
-     "fill": "#7F8DA3",
-     "html": "",
-     "fs": 26,
-     "color": "#FFFFFF",
-     "anim": "fade",
-     "delay": 1.1
-    },
-    {
      "id": "e1logo",
      "type": "image",
-     "x": 124,
-     "y": 926,
+     "x": 54,
+     "y": 916,
      "w": 112,
      "h": 112,
      "src": "../assets/cpr-center-patch.png",
@@ -280,8 +150,8 @@
     {
      "id": "e1org",
      "type": "text",
-     "x": 260,
-     "y": 940,
+     "x": 190,
+     "y": 930,
      "w": 820,
      "h": 48,
      "html": "인천소방학교 지휘역량강화센터",
@@ -296,8 +166,8 @@
     {
      "id": "e1name",
      "type": "text",
-     "x": 260,
-     "y": 990,
+     "x": 190,
+     "y": 980,
      "w": 820,
      "h": 38,
      "html": "교수요원 <b style=\"color:#FFFFFF;font-weight:700\">김태의</b>",
@@ -3905,7 +3775,7 @@
      "radius": 18,
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0794",
@@ -3921,13 +3791,13 @@
      "color": "#FFFFFF",
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0795",
      "step": 2,
      "anim": "rise",
-     "delay": 0.0,
+     "delay": 0,
      "type": "image",
      "x": 180,
      "y": 432,
@@ -3951,7 +3821,7 @@
      "lh": 1.3,
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0797",
@@ -3967,7 +3837,7 @@
      "color": "#FFFFFF",
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0798",
@@ -3984,7 +3854,7 @@
      "lh": 1.5,
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0799",
@@ -4939,7 +4809,7 @@
      "sw": 1,
      "radius": 12,
      "anim": "fade",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0856",
@@ -4955,7 +4825,7 @@
      "color": "#FFFFFF",
      "radius": 12,
      "anim": "fade",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0857b",
@@ -4973,7 +4843,7 @@
     {
      "id": "e0857",
      "anim": "fade",
-     "delay": 0.0,
+     "delay": 0,
      "type": "image",
      "x": 140,
      "y": 354,
@@ -4996,7 +4866,7 @@
      "align": "left",
      "lh": 1.4,
      "anim": "fade",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0859",
@@ -5014,7 +4884,7 @@
      "valign": "middle",
      "step": 1,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0860",
@@ -5031,7 +4901,7 @@
      "alpha": 0.55,
      "step": 2,
      "anim": "fade",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0861",
@@ -5049,7 +4919,7 @@
      "valign": "middle",
      "step": 2,
      "anim": "left",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0862",
@@ -5969,7 +5839,7 @@
      "radius": 18,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0911",
@@ -5986,7 +5856,7 @@
      "lh": 1.4,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0912",
@@ -6003,7 +5873,7 @@
      "lh": 1.32,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0913",
@@ -6021,7 +5891,7 @@
      "weight": 700,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0914",
@@ -6038,13 +5908,13 @@
      "lh": 1.4,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0915",
      "step": 1,
      "anim": "rise",
-     "delay": 0.0,
+     "delay": 0,
      "type": "image",
      "x": 438,
      "y": 290,
@@ -6068,7 +5938,7 @@
      "lh": 1.38,
      "step": 1,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0917",
@@ -6441,7 +6311,7 @@
      "radius": 18,
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0939",
@@ -6458,7 +6328,7 @@
      "lh": 1.4,
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0940",
@@ -6475,7 +6345,7 @@
      "lh": 1.32,
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0941",
@@ -6493,7 +6363,7 @@
      "weight": 700,
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0942",
@@ -6510,13 +6380,13 @@
      "lh": 1.4,
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0943",
      "step": 2,
      "anim": "rise",
-     "delay": 0.0,
+     "delay": 0,
      "type": "image",
      "x": 438,
      "y": 580,
@@ -6540,7 +6410,7 @@
      "lh": 1.38,
      "step": 2,
      "anim": "rise",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e0945",
@@ -12329,7 +12199,7 @@
      "radius": 16,
      "step": 1,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e2006",
@@ -12347,7 +12217,7 @@
      "font": "mono",
      "step": 1,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e2007",
@@ -12364,7 +12234,7 @@
      "lh": 1.45,
      "step": 1,
      "anim": "right",
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "e2008",
