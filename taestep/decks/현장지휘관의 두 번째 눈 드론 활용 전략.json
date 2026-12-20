@@ -521,24 +521,6 @@
      "delay": 0.1
     },
     {
-     "id": "awardJourney",
-     "type": "text",
-     "x": 840,
-     "y": 460,
-     "w": 920,
-     "h": 42,
-     "html": "현장을 정책으로, <span style=\"color:#FF9B52\">정책을 교육으로</span> 만든 사람.",
-     "fs": 31,
-     "weight": 750,
-     "color": "#E8EDF4",
-     "ls": -0.02,
-     "lh": 1.28,
-     "step": 0,
-     "anim": "mask",
-     "dur": 0.85,
-     "delay": 0.35
-    },
-    {
      "id": "cLbl",
      "type": "text",
      "x": 840,
