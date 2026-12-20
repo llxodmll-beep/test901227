@@ -7,7 +7,7 @@
  "transition": "fade",
  "from": "dpv",
  "created": "2026-11-10T12:00:00.000Z",
- "modified": "2026-12-19T10:36:58.047Z",
+ "modified": "2026-12-20T07:46:13.800Z",
  "slides": [
   {
    "id": "zib2omm0k",
@@ -394,7 +394,7 @@
      "step": 0,
      "anim": "fade",
      "dur": 0.7,
-     "delay": 1.0
+     "delay": 1
     },
     {
      "id": "aw",
@@ -564,7 +564,7 @@
      "step": 1,
      "anim": "rise",
      "dur": 0.7,
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "cD0",
@@ -1038,7 +1038,7 @@
      "step": 2,
      "anim": "rise",
      "dur": 0.7,
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "lR0",
@@ -1189,7 +1189,7 @@
      "mask": "round",
      "radius": 10,
      "dur": 0.7,
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "aT0",
@@ -34428,9 +34428,10 @@
    "tr": "fade"
   }
  ],
- "folder": "드론 교육안",
+ "folder": "게스트 공유",
  "stagger": 0,
  "fonts": [
   "Noto Serif KR"
- ]
+ ],
+ "guestFrom": "드론 교육안"
 }
