@@ -1791,7 +1791,7 @@
    "id": "kcu3320jz",
    "layout": "free",
    "bare": true,
-   "notes": "[문제 제기 · 2분] 지휘관은 정보를 '어디서' 얻는가 — 드론의 자리를 교육생이 스스로 찾게 한다.\n[클릭 전] 지휘차 앞, 땅에서 본 현장(한 면만 · 연기로 위가 가려짐) + 30초 초시계. \"도착 3분, 지휘차 앞입니다. 알아야 할 것을 — 어디서, 얼마나 빨리 얻겠습니까?\" (답 2~3개 받기: 선착대 무전, 관계자, 도면, 방재실 CCTV …)\n(클릭 1) 정보 경로 표 — 육안 · 선착대 무전 · 관계자 · 상황실/도면/건축물대장 · 방재실 CCTV. 빠르기와 한계를 함께 읽는다. 마지막 칸은 비워 둠: \"이 빈칸을 채우는 것은?\" — 교육생 답 받기.\n(클릭 2) 같은 현장을 하늘에서 본 사진으로 바뀜 + 마지막 칸 '드론 · 이륙 1~2분 · 뒤편 · 지붕 · 연소 확대 방향을 한 번에'. \"드론은 다른 경로를 대신하는 게 아니라, 다른 경로가 못 채우는 빈칸을 채웁니다.\"\n→ 다음 장(건물 안)으로: 밖은 하늘에서, 안은?\n[빠르기] '수 분 · 이륙 1~2분'은 교육용 대략값(현장 · 장비에 따라 다름).\n[디자인 메모 2026-12-21] 하늘에서 본 사진을 첫 화면에 두면 교육생이 이미 다 본 상태로 질문을 받게 됨 → 첫 화면은 지휘차 시점, 하늘 사진은 클릭 2의 '답'으로. 땅 시점 사진: assets/drone2nd-fire-ground.jpg. 하늘 사진 assets/drone2nd-fire-wide.jpg 그대로.\n[그림] 지휘차 시점 사진: 강사가 ChatGPT로 만든 그림(assets/drone2nd-fire-ground.jpg) — 지휘차 보닛 위 노트북 · 무전기, 건물 앞면만 보이고 위 · 뒤는 연기에 가림. 하늘 사진(drone2nd-fire-wide.jpg)과 같은 건물.\n",
+   "notes": "[문제 제기 · 2분] 지휘관은 정보를 '어디서' 얻는가 — 드론의 자리를 교육생이 스스로 찾게 한다.\n[클릭 전] 지휘차 앞, 땅에서 본 현장(한 면만 · 연기로 위가 가려짐) + 30초 초시계. \"도착 3분, 지휘차 앞입니다. 알아야 할 것을 — 어디서, 얼마나 빨리 얻겠습니까?\" (답 2~3개 받기: 선착대 무전, 관계자, 도면, 방재실 CCTV …)\n(클릭 1) 정보 경로 표 — 육안 · 선착대 무전 · 관계자 · 상황실/도면/건축물대장 · 방재실 CCTV. 빠르기와 한계를 함께 읽는다. 마지막 칸은 비워 둠: \"이 빈칸을 채우는 것은?\" — 교육생 답 받기.\n(클릭 2) 같은 현장을 하늘에서 본 사진으로 바뀜 + 마지막 칸 '드론 · 이륙 1~2분 · 뒤편 · 지붕 · 연소 확대 방향을 한 번에'. \"드론은 다른 경로를 대신하는 게 아니라, 다른 경로가 못 채우는 빈칸을 채웁니다.\"\n→ 다음 장(건물 안)으로: 밖은 하늘에서, 안은?\n[빠르기] '수 분 · 이륙 1~2분'은 교육용 대략값(현장 · 장비에 따라 다름).\n[디자인 메모 2026-12-21] 하늘에서 본 사진을 첫 화면에 두면 교육생이 이미 다 본 상태로 질문을 받게 됨 → 첫 화면은 지휘차 시점, 하늘 사진은 클릭 2의 '답'으로. 땅 시점 사진: assets/drone2nd-fire-ground.jpg. 하늘 사진 assets/drone2nd-fire-wide.jpg 그대로.\n[그림] 지휘차 시점 사진: 강사가 ChatGPT로 만든 그림(assets/drone2nd-fire-ground.jpg) — 지휘차 보닛 위 노트북 · 무전기, 건물 앞면만 보이고 위 · 뒤는 연기에 가림. 하늘 사진(drone2nd-fire-wide.jpg)과 같은 건물.\n\n[클릭 ② 화면] 어두운 판이 사라지고 위 5줄은 옅어짐 — 드론 줄만 진하게 남고 드론 사진 전체가 보임. \"다른 경로는 흐려지고, 드론만 남습니다.\"",
    "els": [
     {
      "id": "s3-ground",
@@ -1982,7 +1982,8 @@
      "dur": 0.7,
      "delay": 0,
      "stroke": "rgba(255,255,255,0.14)",
-     "sw": 1
+     "sw": 1,
+     "exit": 2
     },
     {
      "id": "s3-ph",
@@ -2000,7 +2001,26 @@
      "step": 1,
      "anim": "rise",
      "dur": 0.7,
-     "delay": 0.05
+     "delay": 0.05,
+     "exit": 2
+    },
+    {
+     "id": "s3g-ph",
+     "type": "text",
+     "x": 1116,
+     "y": 178,
+     "w": 688,
+     "h": 34,
+     "html": "<span style=\"text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.85)\">정보는 어디서 오는가</span>",
+     "fs": 30,
+     "color": "rgba(214,222,232,0.62)",
+     "weight": 800,
+     "align": "left",
+     "lh": 1.25,
+     "step": 2,
+     "anim": "fade",
+     "dur": 0.8,
+     "delay": 0.15
     },
     {
      "id": "s3-hh",
@@ -2019,6 +2039,26 @@
      "anim": "fade",
      "dur": 0.7,
      "delay": 0.1,
+     "ls": 0.04,
+     "exit": 2
+    },
+    {
+     "id": "s3g-hh",
+     "type": "text",
+     "x": 1116,
+     "y": 230,
+     "w": 200,
+     "h": 24,
+     "html": "<span style=\"text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.85)\">경로</span>",
+     "fs": 16,
+     "color": "rgba(214,222,232,0.62)",
+     "weight": 700,
+     "align": "left",
+     "lh": 1.25,
+     "step": 2,
+     "anim": "fade",
+     "dur": 0.8,
+     "delay": 0.15,
      "ls": 0.04
     },
     {
@@ -2038,6 +2078,26 @@
      "anim": "fade",
      "dur": 0.7,
      "delay": 0.1,
+     "ls": 0.04,
+     "exit": 2
+    },
+    {
+     "id": "s3g-hh2",
+     "type": "text",
+     "x": 1348,
+     "y": 230,
+     "w": 120,
+     "h": 24,
+     "html": "<span style=\"text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.85)\">빠르기</span>",
+     "fs": 16,
+     "color": "rgba(214,222,232,0.62)",
+     "weight": 700,
+     "align": "left",
+     "lh": 1.25,
+     "step": 2,
+     "anim": "fade",
+     "dur": 0.8,
+     "delay": 0.15,
      "ls": 0.04
     },
     {
@@ -2057,6 +2117,26 @@
      "anim": "fade",
      "dur": 0.7,
      "delay": 0.1,
+     "ls": 0.04,
+     "exit": 2
+    },
+    {
+     "id": "s3g-hh3",
+     "type": "text",
+     "x": 1478,
+     "y": 230,
+     "w": 200,
+     "h": 24,
+     "html": "<span style=\"text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.85)\">한계</span>",
+     "fs": 16,
+     "color": "rgba(214,222,232,0.62)",
+     "weight": 700,
+     "align": "left",
+     "lh": 1.25,
+     "step": 2,
+     "anim": "fade",
+     "dur": 0.8,
+     "delay": 0.15,
      "ls": 0.04
     },
     {
@@ -2071,6 +2151,21 @@
      "step": 1,
      "anim": "wipe",
      "dur": 0.7,
+     "delay": 0.15,
+     "exit": 2
+    },
+    {
+     "id": "s3g-rl0",
+     "type": "shape",
+     "shape": "rect",
+     "x": 1116,
+     "y": 268,
+     "w": 688,
+     "h": 1,
+     "fill": "rgba(255,255,255,0.10)",
+     "step": 2,
+     "anim": "fade",
+     "dur": 0.8,
      "delay": 0.15
     },
     {
@@ -2089,7 +2184,26 @@
      "step": 1,
      "anim": "rise",
      "dur": 0.7,
-     "delay": 0.18
+     "delay": 0.18,
+     "exit": 2
+    },
+    {
+     "id": "s3g-ra0",
+     "type": "text",
+     "x": 1116,
+     "y": 286,
+     "w": 226,
+     "h": 30,
+     "html": "<span style=\"text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.85)\">육안 · 지휘차 앞</span>",
+     "fs": 22,
+     "color": "rgba(214,222,232,0.62)",
+     "weight": 700,
+     "align": "left",
+     "lh": 1.25,
+     "step": 2,
+     "anim": "fade",
+     "dur": 0.8,
+     "delay": 0.15
     },
     {
      "id": "s3-rb0",
@@ -2107,7 +2221,26 @@
      "step": 1,
      "anim": "rise",
      "dur": 0.7,
-     "delay": 0.2
+     "delay": 0.2,
+     "exit": 2
+    },
+    {
+     "id": "s3g-rb0",
+     "type": "text",
+     "x": 1348,
+     "y": 286,
+     "w": 126,
+     "h": 30,
+     "html": "<span style=\"text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.85)\">즉시</span>",
+     "fs": 22,
+     "color": "rgba(214,222,232,0.62)",
+     "weight": 600,
+     "align": "left",
+     "lh": 1.25,
+     "step": 2,
+     "anim": "fade",
+     "dur": 0.8,
+     "delay": 0.15
     },
     {
      "id": "s3-rc0",
@@ -2125,7 +2258,26 @@
      "step": 1,
      "anim": "rise",
      "dur": 0.7,
-     "delay": 0.22
+     "delay": 0.22,
+     "exit": 2
+    },
+    {
+     "id": "s3g-rc0",
+     "type": "text",
+     "x": 1478,
+     "y": 282,
+     "w": 326,
+     "h": 60,
+     "html": "<span style=\"text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.85)\">한 면만 · 대형 건물은 한 바퀴 불가</span>",
+     "fs": 19,
+     "color": "rgba(214,222,232,0.62)",
+     "weight": 500,
+     "align": "left",
+     "lh": 1.35,
+     "step": 2,
+     "anim": "fade",
+     "dur": 0.8,
+     "delay": 0.15
     },
     {
      "id": "s3-rl1",
@@ -2139,7 +2291,22 @@
      "step": 1,
      "anim": "wipe",
      "dur": 0.7,
-     "delay": 0.24
+     "delay": 0.24,
+     "exit": 2
+    },
+    {
+     "id": "s3g-rl1",
+     "type": "shape",
+     "shape": "rect",
+     "x": 1116,
+     "y": 360,
+     "w": 688,
+     "h": 1,
+     "fill": "rgba(255,255,255,0.10)",
+     "step": 2,
+     "anim": "fade",
+     "dur": 0.8,
+     "delay": 0.15
     },
     {
      "id": "s3-ra1",
@@ -2157,7 +2324,26 @@
      "step": 1,
      "anim": "rise",
      "dur": 0.7,
-     "delay": 0.27
+     "delay": 0.27,
+     "exit": 2
+    },
+    {
+     "id": "s3g-ra1",
+     "type": "text",
+     "x": 1116,
+     "y": 378,
+     "w": 226,
+     "h": 30,
+     "html": "<span style=\"text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.85)\">선착대 무전</span>",
+     "fs": 22,
+     "color": "rgba(214,222,232,0.62)",
+     "weight": 700,
+     "align": "left",
+     "lh": 1.25,
+     "step": 2,
+     "anim": "fade",
+     "dur": 0.8,
+     "delay": 0.15
     },
     {
      "id": "s3-rb1",
@@ -2175,7 +2361,26 @@
      "step": 1,
      "anim": "rise",
      "dur": 0.7,
-     "delay": 0.29
+     "delay": 0.29,
+     "exit": 2
+    },
+    {
+     "id": "s3g-rb1",
+     "type": "text",
+     "x": 1348,
+     "y": 378,
+     "w": 126,
+     "h": 30,
+     "html": "<span style=\"text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.85)\">수 분</span>",
+     "fs": 22,
+     "color": "rgba(214,222,232,0.62)",
+     "weight": 600,
+     "align": "left",
+     "lh": 1.25,
+     "step": 2,
+     "anim": "fade",
+     "dur": 0.8,
+     "delay": 0.15
     },
     {
      "id": "s3-rc1",
@@ -2193,7 +2398,26 @@
      "step": 1,
      "anim": "rise",
      "dur": 0.7,
-     "delay": 0.31
+     "delay": 0.31,
+     "exit": 2
+    },
+    {
+     "id": "s3g-rc1",
+     "type": "text",
+     "x": 1478,
+     "y": 374,
+     "w": 326,
+     "h": 60,
+     "html": "<span style=\"text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.85)\">대원이 선 자리에서 본 일부</span>",
+     "fs": 19,
+     "color": "rgba(214,222,232,0.62)",
+     "weight": 500,
+     "align": "left",
+     "lh": 1.35,
+     "step": 2,
+     "anim": "fade",
+     "dur": 0.8,
+     "delay": 0.15
     },
     {
      "id": "s3-rl2",
@@ -2207,7 +2431,22 @@
      "step": 1,
      "anim": "wipe",
      "dur": 0.7,
-     "delay": 0.32999999999999996
+     "delay": 0.32999999999999996,
+     "exit": 2
+    },
+    {
+     "id": "s3g-rl2",
+     "type": "shape",
+     "shape": "rect",
+     "x": 1116,
+     "y": 452,
+     "w": 688,
+     "h": 1,
+     "fill": "rgba(255,255,255,0.10)",
+     "step": 2,
+     "anim": "fade",
+     "dur": 0.8,
+     "delay": 0.15
     },
     {
      "id": "s3-ra2",
@@ -2225,7 +2464,26 @@
      "step": 1,
      "anim": "rise",
      "dur": 0.7,
-     "delay": 0.36
+     "delay": 0.36,
+     "exit": 2
+    },
+    {
+     "id": "s3g-ra2",
+     "type": "text",
+     "x": 1116,
+     "y": 470,
+     "w": 226,
+     "h": 30,
+     "html": "<span style=\"text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.85)\">관계자 · 신고자</span>",
+     "fs": 22,
+     "color": "rgba(214,222,232,0.62)",
+     "weight": 700,
+     "align": "left",
+     "lh": 1.25,
+     "step": 2,
+     "anim": "fade",
+     "dur": 0.8,
+     "delay": 0.15
     },
     {
      "id": "s3-rb2",
@@ -2243,7 +2501,26 @@
      "step": 1,
      "anim": "rise",
      "dur": 0.7,
-     "delay": 0.37999999999999995
+     "delay": 0.37999999999999995,
+     "exit": 2
+    },
+    {
+     "id": "s3g-rb2",
+     "type": "text",
+     "x": 1348,
+     "y": 470,
+     "w": 126,
+     "h": 30,
+     "html": "<span style=\"text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.85)\">수 분</span>",
+     "fs": 22,
+     "color": "rgba(214,222,232,0.62)",
+     "weight": 600,
+     "align": "left",
+     "lh": 1.25,
+     "step": 2,
+     "anim": "fade",
+     "dur": 0.8,
+     "delay": 0.15
     },
     {
      "id": "s3-rc2",
@@ -2261,7 +2538,26 @@
      "step": 1,
      "anim": "rise",
      "dur": 0.7,
-     "delay": 0.39999999999999997
+     "delay": 0.39999999999999997,
+     "exit": 2
+    },
+    {
+     "id": "s3g-rc2",
+     "type": "text",
+     "x": 1478,
+     "y": 466,
+     "w": 326,
+     "h": 60,
+     "html": "<span style=\"text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.85)\">찾는 데 시간 · 정확도 들쭉날쭉</span>",
+     "fs": 19,
+     "color": "rgba(214,222,232,0.62)",
+     "weight": 500,
+     "align": "left",
+     "lh": 1.35,
+     "step": 2,
+     "anim": "fade",
+     "dur": 0.8,
+     "delay": 0.15
     },
     {
      "id": "s3-rl3",
@@ -2275,7 +2571,22 @@
      "step": 1,
      "anim": "wipe",
      "dur": 0.7,
-     "delay": 0.42000000000000004
+     "delay": 0.42000000000000004,
+     "exit": 2
+    },
+    {
+     "id": "s3g-rl3",
+     "type": "shape",
+     "shape": "rect",
+     "x": 1116,
+     "y": 544,
+     "w": 688,
+     "h": 1,
+     "fill": "rgba(255,255,255,0.10)",
+     "step": 2,
+     "anim": "fade",
+     "dur": 0.8,
+     "delay": 0.15
     },
     {
      "id": "s3-ra3",
@@ -2293,7 +2604,26 @@
      "step": 1,
      "anim": "rise",
      "dur": 0.7,
-     "delay": 0.45000000000000007
+     "delay": 0.45000000000000007,
+     "exit": 2
+    },
+    {
+     "id": "s3g-ra3",
+     "type": "text",
+     "x": 1116,
+     "y": 562,
+     "w": 226,
+     "h": 30,
+     "html": "<span style=\"text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.85)\">상황실 · 도면 · 대장</span>",
+     "fs": 22,
+     "color": "rgba(214,222,232,0.62)",
+     "weight": 700,
+     "align": "left",
+     "lh": 1.25,
+     "step": 2,
+     "anim": "fade",
+     "dur": 0.8,
+     "delay": 0.15
     },
     {
      "id": "s3-rb3",
@@ -2311,7 +2641,26 @@
      "step": 1,
      "anim": "rise",
      "dur": 0.7,
-     "delay": 0.47000000000000003
+     "delay": 0.47000000000000003,
+     "exit": 2
+    },
+    {
+     "id": "s3g-rb3",
+     "type": "text",
+     "x": 1348,
+     "y": 562,
+     "w": 126,
+     "h": 30,
+     "html": "<span style=\"text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.85)\">수 분</span>",
+     "fs": 22,
+     "color": "rgba(214,222,232,0.62)",
+     "weight": 600,
+     "align": "left",
+     "lh": 1.25,
+     "step": 2,
+     "anim": "fade",
+     "dur": 0.8,
+     "delay": 0.15
     },
     {
      "id": "s3-rc3",
@@ -2329,7 +2678,26 @@
      "step": 1,
      "anim": "rise",
      "dur": 0.7,
-     "delay": 0.49000000000000005
+     "delay": 0.49000000000000005,
+     "exit": 2
+    },
+    {
+     "id": "s3g-rc3",
+     "type": "text",
+     "x": 1478,
+     "y": 558,
+     "w": 326,
+     "h": 60,
+     "html": "<span style=\"text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.85)\">지금 불이 어디까지인지는 모름</span>",
+     "fs": 19,
+     "color": "rgba(214,222,232,0.62)",
+     "weight": 500,
+     "align": "left",
+     "lh": 1.35,
+     "step": 2,
+     "anim": "fade",
+     "dur": 0.8,
+     "delay": 0.15
     },
     {
      "id": "s3-rl4",
@@ -2343,7 +2711,22 @@
      "step": 1,
      "anim": "wipe",
      "dur": 0.7,
-     "delay": 0.51
+     "delay": 0.51,
+     "exit": 2
+    },
+    {
+     "id": "s3g-rl4",
+     "type": "shape",
+     "shape": "rect",
+     "x": 1116,
+     "y": 636,
+     "w": 688,
+     "h": 1,
+     "fill": "rgba(255,255,255,0.10)",
+     "step": 2,
+     "anim": "fade",
+     "dur": 0.8,
+     "delay": 0.15
     },
     {
      "id": "s3-ra4",
@@ -2361,7 +2744,26 @@
      "step": 1,
      "anim": "rise",
      "dur": 0.7,
-     "delay": 0.54
+     "delay": 0.54,
+     "exit": 2
+    },
+    {
+     "id": "s3g-ra4",
+     "type": "text",
+     "x": 1116,
+     "y": 654,
+     "w": 226,
+     "h": 30,
+     "html": "<span style=\"text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.85)\">방재실 CCTV</span>",
+     "fs": 22,
+     "color": "rgba(214,222,232,0.62)",
+     "weight": 700,
+     "align": "left",
+     "lh": 1.25,
+     "step": 2,
+     "anim": "fade",
+     "dur": 0.8,
+     "delay": 0.15
     },
     {
      "id": "s3-rb4",
@@ -2379,7 +2781,26 @@
      "step": 1,
      "anim": "rise",
      "dur": 0.7,
-     "delay": 0.56
+     "delay": 0.56,
+     "exit": 2
+    },
+    {
+     "id": "s3g-rb4",
+     "type": "text",
+     "x": 1348,
+     "y": 654,
+     "w": 126,
+     "h": 30,
+     "html": "<span style=\"text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.85)\">수~십 분</span>",
+     "fs": 22,
+     "color": "rgba(214,222,232,0.62)",
+     "weight": 600,
+     "align": "left",
+     "lh": 1.25,
+     "step": 2,
+     "anim": "fade",
+     "dur": 0.8,
+     "delay": 0.15
     },
     {
      "id": "s3-rc4",
@@ -2397,7 +2818,26 @@
      "step": 1,
      "anim": "rise",
      "dur": 0.7,
-     "delay": 0.5800000000000001
+     "delay": 0.5800000000000001,
+     "exit": 2
+    },
+    {
+     "id": "s3g-rc4",
+     "type": "text",
+     "x": 1478,
+     "y": 650,
+     "w": 326,
+     "h": 60,
+     "html": "<span style=\"text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.85)\">정전 · 연기 차면 안 보임</span>",
+     "fs": 19,
+     "color": "rgba(214,222,232,0.62)",
+     "weight": 500,
+     "align": "left",
+     "lh": 1.35,
+     "step": 2,
+     "anim": "fade",
+     "dur": 0.8,
+     "delay": 0.15
     },
     {
      "id": "s3-rl5",
@@ -2411,7 +2851,22 @@
      "step": 1,
      "anim": "wipe",
      "dur": 0.7,
-     "delay": 0.6
+     "delay": 0.6,
+     "exit": 2
+    },
+    {
+     "id": "s3g-rl5",
+     "type": "shape",
+     "shape": "rect",
+     "x": 1116,
+     "y": 728,
+     "w": 688,
+     "h": 1,
+     "fill": "rgba(255,255,255,0.10)",
+     "step": 2,
+     "anim": "fade",
+     "dur": 0.8,
+     "delay": 0.15
     },
     {
      "id": "s3-ra5q",
@@ -2440,7 +2895,7 @@
      "y": 734,
      "w": 720,
      "h": 80,
-     "fill": "rgba(255,118,37,0.16)",
+     "fill": "rgba(34,18,8,0.86)",
      "step": 2,
      "anim": "fade",
      "dur": 0.7,
