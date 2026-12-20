@@ -3,7 +3,7 @@ import json,sys
 p=sys.argv[1]; raw=open(p,encoding='utf-8').read(); d=json.loads(raw)
 S={s['id']:s for s in d['slides']}
 def el(sid,eid): return [e for e in S[sid]['els'] if e['id']==eid][0]
-e=el('sources','s0784'); assert '확인 필요' in e['html']; e['html']='표 2.1.1.1 · 2026. 12. 20. 원문 확인'
+e=el('sources','s0784'); assert '확인 필요' in e['html']; e['html']='표 2.1.1.1 · 12. 20. 원문 확인'
 e=el('count','s0176'); assert e['html']=='층마다'
 e['html']='층마다<br><span style="opacity:.82">일부는 직원 상주 인근 사무실 가능</span>'; e['fs']=25; e['h']=84; e['y']=627
 n=S['count']['notes']
