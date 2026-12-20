@@ -2435,6 +2435,26 @@
   {
    "src": "media/fireplan-v2-8.png",
    "name": "소방계획서 V2 · 계단 (AI)"
+  },
+  {
+   "src": "media/scba-training-v2-0.png",
+   "name": "공기호흡기 V2 · 면체 (AI)"
+  },
+  {
+   "src": "media/scba-training-v2-1.png",
+   "name": "공기호흡기 V2 · 짝 실습 (AI)"
+  },
+  {
+   "src": "media/scba-training-v2-2.png",
+   "name": "공기호흡기 V2 · 보관함 (AI)"
+  },
+  {
+   "src": "media/scba-training-v2-3.png",
+   "name": "공기호흡기 V2 · 장비 점검 (AI)"
+  },
+  {
+   "src": "media/scba-training-v2-4.png",
+   "name": "공기호흡기 V2 · 역할 안내 (AI)"
   }
  ]
 }
