@@ -2459,6 +2459,10 @@
   {
    "src": "media/tongje-cover-shade.png",
    "name": "통제단 표지 — 왼쪽 아래 어둠(글 가독성)"
+  },
+  {
+   "src": "media/fsm-cover-bangjaesil.jpg",
+   "name": "소방교육훈련과 소방계획서 표지 — 새벽 방재실(1920×1080)"
   }
  ]
 }
