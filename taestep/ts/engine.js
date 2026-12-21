@@ -286,7 +286,7 @@ const TS = (() => {
   }
   const METALS = { gold: '금색 금속', silver: '은색 금속' }; /* 글상자 metal: 금속 질감 글자(발표 화면에서 빛이 천천히 흐름) */
   /* ---------- 살아 있는 장치(widget · 2026-12-14): 발표 중에 바늘이 돌고, 누르면 값이 바뀌고, 시계가 흐른다 ----------
-     kind: countdown(초시계 — sec · unit · at · snd) · gauge(압력계 — 값 value · 답 보이는 클릭 ans) · airtime(공기 사용시간 계산 — 용기 L · bar · 분당 호흡량) · rotation(실습 회전 시계 — 조 · 시작 분 · 회전 길이)
+     kind: countdown(초시계 — sec · unit · at · snd) · gauge(압력계 — 값 value · 답 보이는 클릭 ans) · airtime(공기 사용시간 계산 — 용기 L · bar · 분당 호흡량) · rotation(실습 회전 시계 — 조 · 시작 분 · 회전 길이) · metronome(박자 — bpm · 🔊 소리)
      설정은 data-cfg(JSON). 안의 data-step 은 장의 클릭 단계와 함께 나온다. 편집 화면 · 미리보기 그림에서는 마지막 모습으로 보인다 */
   const WG = {};
   const wgCfg = n => { try { return JSON.parse(n.dataset.cfg || '{}'); } catch (x) { return {}; } };
@@ -371,6 +371,17 @@ const TS = (() => {
         sv(S); last = null; paint(); });
       paint(); n._tick = setInterval(() => { if (!n.isConnected) return clearInterval(n._tick); paint(); }, 1000); },
     sync() { }
+  };
+  /* 메트로놈(metronome · 2026-12-21): bpm 박자로 원이 뛰고 점이 차례로 켜진다(발표 화면에서 늘 움직임). 🔊 를 누르면 같은 박자로 딸깍 소리 — 다시 누르면 멈춤.
+     설정 bpm(기본 110) · cap(아래 작은 글) · compact(한 줄 모양). 장을 넘기면 소리는 저절로 멈춘다 */
+  WG.metronome = {
+    html(e) { const b = Math.max(40, Math.min(220, Math.round(+e.bpm || 110))), d = (60 / b).toFixed(4);
+      return `<div class="wm${e.compact ? ' wm-c' : ''}" style="--beat:${d}s"><div class="wm-o"><i class="wm-ring"></i><i class="wm-core"></i></div><div class="wm-t"><b>${b}</b><span>회/분</span></div><div class="wm-dots">${[0, 1, 2, 3].map(i => `<i style="animation-delay:${(i * 60 / b).toFixed(4)}s"></i>`).join('')}</div>${!e.compact && e.cap ? `<div class="wm-cap">${E(e.cap)}</div>` : ''}<button type="button" class="wm-snd" title="박자 소리 켜기/끄기">🔊 소리</button></div>`; },
+    stop(n) { if (n._mt) clearInterval(n._mt); n._mt = 0; n.classList.remove('on'); },
+    init(n, c) { const W = WG.metronome, b = Math.max(40, Math.min(220, Math.round(+c.bpm || 110)));
+      n.addEventListener('click', ev => { const t = ev.target.closest('.wm-snd'); if (!t) return; ev.stopPropagation(); t.blur();
+        if (n._mt) { W.stop(n); return; } n.classList.add('on'); sfx('tick', .7); n._mt = setInterval(() => { const sl = n.closest('.ts-slide'); if (!n.isConnected || (sl && !sl.classList.contains('is-active'))) return W.stop(n); sfx('tick', .7); }, 60000 / b); }); },
+    sync(n, c, step) { if (step === 0 && n._mt) WG.metronome.stop(n); }
   };
   /* 단계 길잡이(rail · 2026-12-14): 여러 장에 걸친 순서(예: 착용 1~4 · 양압 5~8 · 벗기 9~12)에서 지금 어디인지 — 같은 id 로 장마다 두면 모핑으로 이어진다.
      g = 이 장의 묶음 번호(0부터), tiles = [[클릭, [요소 id …]], …] → 지금 클릭의 요소는 .wg-cur(빛남), 지난 것은 .wg-past(한발 물러남) */
