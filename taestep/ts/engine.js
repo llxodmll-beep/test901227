@@ -134,7 +134,7 @@ const TS = (() => {
       return `<div class="ts-org in" style="--i:${c.i++}"><span class="ts-mark">${MARK}</span><span>${F(d.org || '')}</span></div>` + head(s, c, 'h1')
         + (meta.length ? `<div class="ts-meta in" data-fp="meta" style="--i:${c.i++}">${meta.map(m => { const k = m.match(/^([^:：]{1,12})[:：]\s*(.+)$/); return k ? `<span>${F(k[1])} &nbsp;<b>${F(k[2])}</b></span>` : `<span><b>${F(m)}</b></span>`; }).join('')}</div>` : '');
     },
-    section(s, c) { return `<div class="ts-stairs in" style="--i:${c.i + 3}">${STAIRS}</div>` + (s.k ? `<div class="ts-num in" style="--i:${c.i++}"${A('k')}>${F(s.k)}</div>` : '') + head(s, c); },
+    section(s, c) { return (s.deco === false ? '' : `<div class="ts-stairs in" style="--i:${c.i + 3}">${STAIRS}</div>`) + (s.k ? `<div class="ts-num in" style="--i:${c.i++}"${A('k')}>${F(s.k)}</div>` : '') + head(s, c); },
     statement(s, c) { return head(s, c); },
     bullets(s, c, d, L) {
       return head(s, c) + wrap(`<ul class="ts-list">${items(s, L).map(({ x, i }, n) => `<li class="ts-item${stepCls(s, L)}" ${stepAttr(s, L, c, n)}><span class="n">${pad(n + 1)}</span><div>${P('t', i, 't', x.t)}${P('d', i, 'd', x.d)}</div></li>`).join('')}</ul>`);
