@@ -1051,3 +1051,24 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 @media (prefers-reduced-motion: reduce) { .odo-s.go { transition: none; animation: none; } }
 /* 금빛 마감(그러데이션 글자) 안에서 굴리는 숫자: 띠가 길어도 줄마다 같은 그러데이션이 되게 한 줄 높이로 되풀이 */
 .F-lux .tx:is([style*="color:#FFA94D"], [style*="color:#FF8A3D"], [style*="color:#E8590C"], [style*="color:#FF9A5C"]) .odo-s { background: linear-gradient(180deg, #FFE2BC 0%, #FFAA5A 50%, #FF7430 100%) 0 0 / 100% 1.12em repeat-y; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+
+/* 메트로놈(metronome · 2026-12-21) */
+.wg-metronome .wm { position: absolute; inset: 0; container-type: size; border-radius: 24px; background: linear-gradient(135deg, #0b1f3a, #1f3864); box-shadow: 0 12px 30px rgba(11, 31, 58, .28); overflow: hidden; }
+.wm-o { position: absolute; left: 8cqh; top: 50%; width: 62cqh; height: 62cqh; transform: translateY(-50%); }
+.wm-ring, .wm-core { position: absolute; inset: 0; border-radius: 50%; }
+.wm-ring { border: 1.6cqh solid #ff5a4d; animation: wm-ring var(--beat) ease-out infinite; }
+.wm-core { inset: 18%; background: radial-gradient(circle at 35% 30%, #ff8a7d, #d7263d 70%); animation: wm-beat var(--beat) ease-out infinite; box-shadow: 0 0 4cqh rgba(255, 90, 77, .55); }
+.wm-t { position: absolute; left: 78cqh; top: 14cqh; display: flex; align-items: baseline; gap: 2cqh; color: #fff; line-height: 1; }
+.wm-t b { font-size: 34cqh; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.wm-t span { font-size: 10cqh; font-weight: 700; color: #9fc0ef; }
+.wm-dots { position: absolute; left: 86cqh; top: 60cqh; display: flex; gap: 3cqh; }
+.wm-dots i { width: 7cqh; height: 7cqh; border-radius: 50%; background: rgba(255, 255, 255, .18); animation: wm-dot calc(var(--beat) * 4) steps(1, end) infinite; }
+.wm-cap { position: absolute; left: 8cqh; right: 8cqh; bottom: 5cqh; font-size: 9.5cqh; font-weight: 700; color: #dbe7f7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wm-snd { position: absolute; right: 6cqh; bottom: 10cqh; border: 0; border-radius: 99px; padding: 1.6cqh 4cqh; font-size: 8cqh !important; font-weight: 700; color: #0b1f3a; background: #e8eef7; }
+.wm.on .wm-snd, .ts-wg.on .wm-snd { background: #ff5a4d; color: #fff; }
+.wm-c .wm-o { width: 70cqh; height: 70cqh; left: 8cqh; }
+.wm-c .wm-t { left: 90cqh; top: 50%; transform: translateY(-50%); } .wm-c .wm-t b { font-size: 52cqh; } .wm-c .wm-t span { font-size: 16cqh; }
+.wm-c .wm-dots { display: none; } .wm-c .wm-snd { bottom: auto; top: 50%; transform: translateY(-50%); font-size: 15cqh !important; padding: 3cqh 7cqh; }
+@keyframes wm-beat { 0% { transform: scale(1.14); } 35%, 100% { transform: scale(.9); } }
+@keyframes wm-ring { 0% { transform: scale(.82); opacity: 1; } 80%, 100% { transform: scale(1.12); opacity: 0; } }
+@keyframes wm-dot { 0% { background: #ff5a4d; box-shadow: 0 0 2.5cqh #ff5a4d; } 25%, 100% { background: rgba(255, 255, 255, .18); box-shadow: none; } }
