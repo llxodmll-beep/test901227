@@ -28,7 +28,7 @@ DPV(`app/` · `decks/`)와는 따로 만든 앱이다. 코드를 서로 섞지 �
 | layout | 쓰임 | 칸 |
 |---|---|---|
 | cover | 표지 | kicker, title, subtitle, meta(한 줄에 하나 · `라벨: 값`) |
-| section | 장 구분 | k(번호), kicker, title, subtitle |
+| section | 장 구분 | k(번호), kicker, title, subtitle, deco(false = 오른쪽 아래 계단 상자 장식 끄기 — 오른쪽에 그림을 둘 때) |
 | statement | 한 문장(질문 · 핵심 메시지) | kicker, title, subtitle |
 | bullets | 항목 최대 5 | items[{t,d}] |
 | stat | 숫자 최대 4 (0에서 올라감) | items[{k,v,u,t,d}] — v 는 숫자만 |
