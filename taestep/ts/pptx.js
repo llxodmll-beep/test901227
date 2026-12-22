@@ -200,7 +200,7 @@ const TSPptx = (() => {
         else if (ch && ch !== 'fade') { marks.push({ from: n0, to: n0 + 1, step: st, exit: ex, anim: 'wipe', dir: ch, dur: .8, auto: st === 0 }); if (count > n0 + 1) marks.push({ from: n0 + 1, to: count, step: st, exit: ex, anim: 'fade', dur: .5, auto: st === 0, late: true }); }
         else if (st > 0 || ex > 0) marks.push({ from: n0, to: count, step: st, exit: ex, anim: e.anim || 'rise', dur }); }
       const elCount = count;
-      if (s.source && !s.bare) sl.addText(String(s.source).replace(/\*/g, ''), { x: 128 / IN, y: 978 / IN, w: 1664 / IN, h: 30 / IN, fontSize: 10.5, color: pal.muted.slice(1), fontFace: 'Pretendard', margin: 0 });
+      if (s.source && !s.bare) sl.addText(String(s.source).replace(/\*/g, ''), { x: 128 / IN, y: 978 / IN, w: 1664 / IN, h: 30 / IN, fontSize: 12, color: pal.muted.slice(1), fontFace: 'Pretendard', margin: 0 });
       if (s.layout !== 'cover' && !s.bare) {
         sl.addText(deck.footer || deck.title || '', { x: 128 / IN, y: 1020 / IN, w: 1400 / IN, h: 30 / IN, fontSize: 9.5, color: pal.muted.slice(1), fontFace: 'Pretendard', margin: 0, valign: 'middle' });
         sl.addText(`${TS.pad(i + 1)} / ${TS.pad(N)}`, { x: 1592 / IN, y: 1020 / IN, w: 200 / IN, h: 30 / IN, fontSize: 9.5, bold: true, color: pal.fg.slice(1), fontFace: 'Consolas', align: 'right', margin: 0, valign: 'middle' });

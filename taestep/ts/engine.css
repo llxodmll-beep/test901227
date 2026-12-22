@@ -78,7 +78,7 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 .ts-lead { margin-top: 20px; font-size: 34px; font-weight: 400; color: var(--muted); line-height: 1.45; text-wrap: pretty; }
 .ts-main { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
 .ts-fit { width: 100%; }
-.ts-source { position: absolute; left: 128px; right: 128px; bottom: 74px; font-size: 21px; color: var(--muted); opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ts-source { position: absolute; left: 128px; right: 128px; bottom: 74px; font-size: 24px; color: var(--muted); opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ts-foot { position: absolute; left: 128px; right: 128px; bottom: 30px; height: 30px; display: flex; align-items: center; gap: 14px; font-size: 19px; color: var(--muted); }
 .ts-mark { display: flex; width: 34px; height: 24px; color: var(--title); flex: none; }
 .ts-mark svg { width: 100%; height: 100%; }
