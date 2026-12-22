@@ -195,6 +195,44 @@ Check ($l -and $l -match 'lawopen (rule|live) ') "소방청 훈령 드론 → ru
 WaitFor 'lawread ' 40000 | Out-Null
 Back 'kind'
 
+# 7-3) 3.14 자치법규(조례 · 규칙): 목록(인천광역시) → 창 안에 조문 · 낱말 찾기 · 별표, 조 이동, 다른 지역은 검색 결과로
+function OU($name, $jo) { $u = 'https://www.law.go.kr/자치법규/' + [Uri]::EscapeDataString($name); if ($jo) { $u += '/' + [Uri]::EscapeDataString($jo) }; $u }
+[L]::SetForegroundWindow($h) | Out-Null; Start-Sleep -Milliseconds 300
+Mark; Paste '인천광역시 행정기구 설치 조례 시행규칙'
+WaitFor 'lawlive (n=\d+|fail)' 40000 | Out-Null; Start-Sleep -Milliseconds 400
+Shot 'law-16-ordin-list'
+Mark; Tap 0x0D
+$l = WaitFor 'lawopen '
+Check ($l -and $l -match 'lawopen ordin ' -and $l.EndsWith(' ' + (OU '인천광역시 행정기구 설치 조례 시행규칙' $null))) "ordin row first: 인천광역시 행정기구 설치 조례 시행규칙 (got «$l»)"
+$rd = WaitFor 'lawread ' 40000
+Check ($rd -and $rd -match 'lawread ok n=(\d+) idx=\d+ 제1조' -and [int]$Matches[1] -ge 5) "ordin reader shows 제1조 (got «$rd»)"
+Start-Sleep -Milliseconds 600; Shot 'law-17-ordin-reader'
+Mark; Tap 0x22
+Check (WaitFor 'lawmove 제2조' 2000) 'ordin PgDn → 제2조'
+Mark; [L]::Key(0x11, $false); Tap 0x46; [L]::Key(0x11, $true); Start-Sleep -Milliseconds 300; Paste '소방'
+$fq = WaitFor 'lawfind q=소방 n=(\d+)' 4000
+Check ($fq -and $fq -match 'n=(\d+)' -and [int]$Matches[1] -ge 1) "ordin Ctrl+F 소방 (got «$fq»)"
+Start-Sleep -Milliseconds 400; Shot 'law-18-ordin-find'
+Tap 0x1B
+Back 'ordin'
+Mark; Paste '인천 화재예방 조례 3조'; Start-Sleep -Milliseconds 500
+Mark; Tap 0x0D
+$l = WaitFor 'lawopen '
+Check ($l -and $l -match 'lawopen ordin ' -and $l.EndsWith(' ' + (OU '인천광역시 화재예방 조례' '제3조'))) "인천 화재예방 조례 3조 → 그 조 (got «$l»)"
+$rd = WaitFor 'lawread ' 40000
+Check ($rd -and $rd -match 'lawread ok n=\d+ idx=\d+ 제3조') "ordin reader jumps to 제3조 (got «$rd»)"
+Back 'ordin-jo'
+Mark; Paste '부산광역시 화재예방 조례'
+$lv = WaitFor 'lawlive (n=\d+|fail)' 40000
+Check ($lv -and $lv -match 'lawlive n=([1-9]\d*)') "ordin live search (other region) (got «$lv»)"
+Start-Sleep -Milliseconds 400; Shot 'law-19-ordin-live'
+Mark; Tap 0x0D
+$l = WaitFor 'lawopen '
+Check ($l -and $l -match 'lawopen live https://www\.law\.go\.kr/자치법규/') "other-region ordin opens from search (got «$l»)"
+$rd = WaitFor 'lawread ' 40000
+Check ($rd -and $rd -match 'lawread ok n=(\d+)' -and [int]$Matches[1] -ge 3) "other-region ordin reader (got «$rd»)"
+Back 'ordin-live'
+
 # 8) 3.13 조문 창 낱말 찾기: 청탁금지법 제10조 → Ctrl+F → 「사례금」 → 노란 표시 · Enter 다음 조 · Esc 두 번
 [L]::SetForegroundWindow($h) | Out-Null; Start-Sleep -Milliseconds 300
 Mark; Paste '청탁금지법 10조'; Start-Sleep -Milliseconds 500; Tap 0x0D

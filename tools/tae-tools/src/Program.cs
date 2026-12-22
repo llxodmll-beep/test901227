@@ -530,6 +530,92 @@ namespace TaeTools
         }
 
         /// <summary>고시 · 훈령 · 예규(3.11~): 목록 찾기 · 국가법령정보센터 검색 결과 읽기 · 조문 받아 오기</summary>
+        static void OrdinTest(Action<bool, string> check, List<string[]> none)
+        {
+            Func<string, List<LawRow>> rows = q => LawBook.Rows(q, none, none);
+            Func<string, LawRow> firstO = q => rows(q).FirstOrDefault(x => x.Kind == "ordin");
+            check(OrdinBook.All.Count >= 1000, "자치법규 목록 (n=" + OrdinBook.All.Count + ")");
+            check(OrdinBook.All.Select(x => x.NameKey).Distinct().Count() == OrdinBook.All.Count, "자치법규 이름 겹침 없음");
+            check(OrdinBook.All.All(x => System.Text.RegularExpressions.Regex.IsMatch(x.Seq, @"^\d{5,}$") && x.Kind.Length > 0 && x.Org.Length > 0), "자치법규 번호 · 종류 · 지자체 모두 있음");
+            var a = firstO("인천광역시 행정기구 설치 조례 시행규칙");
+            check(a != null && a.Title == "인천광역시 행정기구 설치 조례 시행규칙" && a.Fallback == "2181733", "전체 이름 → 그 시행규칙 맨 앞");
+            a = firstO("인천 행정기구 시행규칙");
+            check(a != null && a.Title == "인천광역시 행정기구 설치 조례 시행규칙", "줄여 친 이름(인천 행정기구 시행규칙)");
+            a = firstO("화재예방 조례");
+            check(a != null && a.Title == "인천광역시 화재예방 조례", "화재예방 조례 → 인천광역시 화재예방 조례 (got «" + (a == null ? "-" : a.Title) + "»)");
+            check(rows("의용소방대").Count(x => x.Kind == "ordin") >= 3, "의용소방대 → 조례 · 시행규칙 여러 개");
+            var r3 = rows("인천 행정기구 3조");
+            check(r3.Any(x => x.Kind == "ordin" && x.Url.EndsWith("/" + Uri.EscapeDataString("제3조")) && x.Url.Contains("/자치법규/")), "자치법규 + 조 → 그 조 주소");
+            var only = rows("자치법규 소방");
+            check(only.Any(x => x.Kind == "ordin") && !only.Any(x => x.Kind == "law" || x.Kind == "rule"), "「자치법규」라고 치면 조례 · 규칙만");
+            check(rows("소방시설법").FirstOrDefault(x => x.Opens).Kind == "law", "법령 이름은 여전히 법령이 맨 앞");
+            check(rows("현장지휘관").FirstOrDefault(x => x.Opens).Kind == "rule", "행정규칙 이름은 여전히 행정규칙이 맨 앞");
+            check(rows("외부강의").Any(x => x.Kind == "oname"), "자치법규 이름 검색 줄");
+            string cat, nm, jo;
+            check(LawText.SplitUrl(OrdinBook.OrdinUrl("인천광역시 화재예방 조례", "제3조"), out cat, out nm, out jo) && cat == "ordin" && nm == "인천광역시 화재예방 조례" && jo == "제3조", "자치법규 주소 나누기");
+            // 국가법령정보센터 자치법규 검색 결과(2026-12-22 실제 화면에서 줄인 모양)
+            string oh = "총 <span>2</span>건"
+                + "<tr><td>1</td><td class=\"mBot\">부산광역시</td><td class=\"tit\"> <a href=\"#\" onclick=\"ordinInfPop('1999001','ELIS','0','Y'); return false;\"> <strong class=\"tbl_tx_type\">부산광역시</strong> 화재예방 조례 </a> </td><td class=\"mTop\">조례</td> <td class=\"mTop\">제7000호</td> <td><span class=\"mBlock\">공포</span>2025. 3. 5.</td> <td>일부개정</td></tr>"
+                + "<tr><td>2</td><td class=\"mBot\">인천광역시 남동구</td><td class=\"tit\"> <a href=\"#\" onclick=\"ordinInfPop('2169273','ELIS','1','Y'); return false;\"> 남동구 행정기구 설치 조례 시행규칙 </a> </td><td class=\"mTop\">규칙</td> <td class=\"mTop\">제900호</td> <td><span class=\"mBlock\">공포</span>2026. 7. 1.</td> <td>일부개정</td></tr>";
+            int tot; var po = OrdinBook.ParseList(oh, out tot);
+            check(tot == 2 && po.Count == 2 && po[0].Name == "부산광역시 화재예방 조례" && po[0].Org == "부산광역시" && po[0].Seq == "1999001" && po[0].Kind == "조례" && po[0].Si == "2025. 3. 5." && po[1].Org == "인천광역시 남동구", "자치법규 검색 결과 읽기 (got «" + (po.Count > 0 ? po[0].Name + "|" + po[0].Si : "-") + "»)");
+            LawLive.HttpHook = u => u.Contains("ordinSc.do") ? oh : "총 <span>0</span>건";
+            try
+            {
+                string err; var hits = LawLive.Search("화재예방", out err);
+                check(hits != null && hits.Count == 1 && hits[0].Cat == "ordin" && hits[0].Name == "부산광역시 화재예방 조례", "검색: 자치법규 결과도 받음(친 낱말 없는 것은 뺌)");
+                var lr = LawBook.Rows("화재예방", none, none, hits, "done");
+                var lv = lr.FirstOrDefault(x => x.Kind == "live");
+                check(lv != null && lv.Title == "부산광역시 화재예방 조례" && lv.Seq == "1999001" && lv.Url.Contains("/자치법규/") && lr.Any(x => x.Kind == "head" && x.Title.StartsWith("자치법규 검색 결과")), "검색 결과: 다른 지역 조례 줄(번호로 엶)");
+                var dup = LawLive.Search("행정기구", out err);
+                var lr2 = LawBook.Rows("행정기구", none, none, dup, "done");
+                check(lr2.Count(x => x.Kind == "live" && x.Title.StartsWith("남동구")) == 1, "검색 결과: 구 조례도 나옴");
+            }
+            finally { LawLive.HttpHook = null; }
+            // 자치법규 본문(ordinInfoR.do) 모양 — 고리가 id, 장 · 조 · 조의2 · 부칙 · 별표
+            string body = "<h2>인천광역시 화재예방 조례</h2><div class=\"subtit1\">[시행 2026. 8. 24.] [인천광역시조례 제7776호, 2026. 8. 13., 일부개정]</div>"
+                + "<a id=\"JP0:0\"></a><div class=\"pgroup\"><p class=\"gtit\">제1장 총칙<br /></p></div>"
+                + "<a id=\"J1:0\"></a><div class=\"pgroup\"><div class=\"lawcon\"><p class=\"pty1_p2\"> <input name=\"joNoList\" id=\"Y000100\" type=\"checkbox\" value=\"1:0\" /> <span class=\"bl\"><label for=\"Y000100\">제1조(목적)</label></span> 이 조례는 화재예방에 관하여 필요한 사항을 규정한다.</p></div></div>"
+                + "<a id=\"J11:2\"></a><div class=\"pgroup\"><div class=\"lawcon\"><p class=\"pty1_p2\"><span class=\"bl\"><label for=\"Y001102\">제11조의2(소방서)</label></span> 소방서를 둔다.</p><p class=\"pty1_de2\">① 첫째 항</p></div></div>"
+                + "<a name=\"arArea\"></a><div>부칙 글</div>"
+                + "<a name=\"byl\"></a><ul class=\"pconfile pb30\"><li> <a id=\"J22382965\"></a> <a class=\"blu\" onclick=\"bylInfoDiv('22382965');\" href=\"javascript:void(0)\"> [별표 2] 소방서의 명칭ㆍ위치 및 관할구역(제29조제2항 관련) </a> <a href=\"flDownload.do?gubun=ELIS&amp;flSeq=168190981&amp;flNm=x\"><img alt=\"HWP파일 다운로드\" /></a> </li></ul>";
+            var od = LawText.Parse(body);
+            check(od.Arts.Count == 2 && od.Arts[0].Jo == "제1조" && od.Arts[0].Title == "제1조(목적)" && od.Arts[0].Chapter == "제1장 총칙" && od.Arts[0].Body.StartsWith("이 조례는"), "자치법규 본문 → 조 (got «" + (od.Arts.Count > 0 ? od.Arts[0].Jo + "|" + od.Arts[0].Body : "-") + "» n=" + od.Arts.Count + ")");
+            check(od.Arts.Count == 2 && od.Arts[1].Jo == "제11조의2" && od.Arts[1].Body.Contains("① 첫째 항"), "자치법규 조의2(J11:2)");
+            check(!od.Arts.Any(x => x.Body.Contains("부칙 글")), "부칙은 조에 섞이지 않음");
+            check(od.Byl.Count == 1 && od.Byl[0].Title.Contains("별표 2"), "자치법규 별표 목록 (n=" + od.Byl.Count + ")");
+            string real = Environment.GetEnvironmentVariable("TAE_ORDIN_HTML");
+            if (!string.IsNullOrEmpty(real) && File.Exists(real))
+            {
+                var rd = LawText.Parse(File.ReadAllText(real, System.Text.Encoding.UTF8));
+                check(rd.Arts.Count >= 30 && rd.Arts[0].Jo == "제1조" && rd.Byl.Count >= 2, "실제 행정기구 설치 조례 본문 (n=" + rd.Arts.Count + " byl=" + rd.Byl.Count + " name=" + rd.Name + ")");
+            }
+            // 받아 오기: 한글 주소 화면 → ordinSeq → ordinInfoR.do, 화면을 못 받으면 목록 번호로
+            string keepDir = LawText.CacheDir;
+            LawText.CacheDir = Path.Combine(Path.GetTempPath(), "taelaw-otest-" + Guid.NewGuid().ToString("N").Substring(0, 8));
+            string posted = null; bool pageDown = false;
+            LawText.HttpHook = (u, post, refr) =>
+            {
+                if (post == null) { if (pageDown) throw new System.Net.WebException("끊김"); return "<title>인천광역시 화재예방 조례 &gt; 자치법규</title><input type=\"hidden\" id=\"ordinSeq\" value=\"1917405\" />"; }
+                posted = post + "|" + u; return body;
+            };
+            try
+            {
+                string err;
+                var d = LawText.Load("ordin", "인천광역시 화재예방 조례", null, null, "1000001", false, out err);
+                check(d != null && d.Arts.Count == 2 && d.Name == "인천광역시 화재예방 조례" && d.Info.Contains("인천광역시조례") && posted == "ordinSeq=1917405&chrClsCd=010202&gubun=ELIS|https://www.law.go.kr/LSW/ordinInfoR.do", "자치법규 받기: 이름 화면 → 번호 → 본문 (got «" + posted + "»)");
+                pageDown = true;
+                d = LawText.Load("ordin", "다른 조례", null, null, "1000001", false, out err);
+                check(d != null && posted.StartsWith("ordinSeq=1000001&"), "자치법규: 화면을 못 받으면 목록 번호로");
+                pageDown = false;
+                d = LawText.Load("ordin", "부산광역시 화재예방 조례", "1999001", null, null, false, out err);
+                check(d != null && posted.StartsWith("ordinSeq=1999001&"), "자치법규: 검색 결과 번호는 바로 씀");
+                var c1 = LawText.Load("law", "인천광역시 화재예방 조례", "1", "20250101", null, false, out err);
+                check(c1 == null || !object.ReferenceEquals(c1, LawText.Load("ordin", "인천광역시 화재예방 조례", null, null, null, false, out err)), "법령 · 자치법규 저장본이 섞이지 않음");
+            }
+            finally { LawText.HttpHook = null; try { Directory.Delete(LawText.CacheDir, true); } catch { } LawText.CacheDir = keepDir; }
+        }
+
         static void RuleTest(Action<bool, string> check, List<string[]> none)
         {
             Func<string, List<LawRow>> rows = q => LawBook.Rows(q, none, none);
@@ -555,7 +641,7 @@ namespace TaeTools
             check(rows("제연설비 3조").Any(x => x.Kind == "rule" && x.Url.EndsWith("/" + Uri.EscapeDataString("제3조"))), "행정규칙 + 조 → 그 조 주소");
             check(rows("외부강의")[0].Kind == "name", "모르는 낱말은 전처럼 이름 검색이 맨 위");
             var ex = rows("");
-            check(ex.Last().Kind == "head" && ex.Last().Title.Contains("고시"), "빈 칸 끝에 고시 · 훈령 안내");
+            check(ex.Count > 2 && ex[ex.Count - 2].Kind == "head" && ex[ex.Count - 2].Title.Contains("고시") && ex.Last().Title.Contains("자치법규"), "빈 칸 끝에 고시 · 훈령 · 자치법규 안내");
             string cat, nm, jo;
             check(LawText.SplitUrl(RuleBook.RuleUrl("현장지휘관 자격인증제 운영규정", "제3조"), out cat, out nm, out jo) && cat == "rule" && nm == "현장지휘관 자격인증제 운영규정" && jo == "제3조", "행정규칙 주소 → 이름 · 조");
             check(!LawText.SplitUrl(RuleBook.RuleUrl("가", null), out nm, out jo), "법령용 SplitUrl 은 행정규칙 주소를 받지 않음");
@@ -716,6 +802,7 @@ namespace TaeTools
             }
             finally { LawText.HttpHook = null; try { Directory.Delete(LawText.CacheDir, true); } catch { } LawText.CacheDir = keepDir; }
             RuleTest(check, none);
+            OrdinTest(check, none);
             RelTest(check);
             FindWordTest(check);
             File.WriteAllText(outFile, sb.ToString(), Encoding.UTF8);
