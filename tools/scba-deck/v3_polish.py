@@ -126,8 +126,8 @@ def p2color(s):
 def p2tidy(s):
     """2장 다듬기(2026-12-22 사용자 선택): 숫자 줄 겹침 정리 · AI 챌린지 줄 두 칸 · 아래 여백."""
     E = {e['id']: e for e in s['els']}; X = 760
-    # ① 숫자 줄 셋째: 「2026 인천119대상」(아래 수상과 겹침) → 「5회 표창」(근거: 김태의 프로필 교안 — 표창 5회 · 하트세이버 1회 · 브레인세이버 1회)
-    E['s2-stat-2']['html'] = '<span style="font-size:56px;font-weight:800;color:#FFFFFF;letter-spacing:-0.03em"><span data-count="5">5</span>회</span>&nbsp;&nbsp;표창'
+    # ① 숫자 줄 셋째: 「2026 인천119대상」(아래 수상과 겹침) → 「6회 표창」(사용자 확인 2026-12-22 — 「김태의 프로필」 교안의 '표창 5회'보다 최신)
+    E['s2-stat-2']['html'] = '<span style="font-size:56px;font-weight:800;color:#FFFFFF;letter-spacing:-0.03em"><span data-count="6">6</span>회</span>&nbsp;&nbsp;표창'
     # ② AI 챌린지 · 드론 체계를 두 칸으로
     a, b = E['s2-ai-title'], E['s2-ai-sub']
     a.update(x=X + 282, w=400, fs=26, html='119 AI 챌린지 공동 대상')
@@ -146,7 +146,9 @@ def p2tidy(s):
     for k, x in enumerate((X + 210, X + 520, X + 830)): E[f's2-lic-b{k}'].update(x=x, y=926, w=300)
     if '[V3 다듬기 2장 · 정리]' not in s['notes']:
         s['notes'] += '\n[V3 다듬기 2장 · 정리] 숫자 줄 셋째 「2026 인천119대상」 → 「5회 표창」(근거: 「김태의 프로필」 교안 — 표창 5회 · 하트세이버 1회 · 브레인세이버 1회) · AI 챌린지와 드론 4단계 체계를 두 칸으로 · 타임라인 올리고 자격을 한 줄로 묶어 아래 여백 확보(2026-12-22)'
-    s['notes'] = s['notes'].replace('11년 현장 경력 · 16개 전문자격 · 2026 인천119대상', '11년 현장 경력 · 16개 전문자격 · 5회 표창')
+    s['notes'] = s['notes'].replace('11년 현장 경력 · 16개 전문자격 · 2026 인천119대상', '11년 현장 경력 · 16개 전문자격 · 6회 표창').replace('16개 전문자격 · 5회 표창', '16개 전문자격 · 6회 표창')
+    s['notes'] = s['notes'].replace("「5회 표창」(근거: 「김태의 프로필」 교안 — 표창 5회 · 하트세이버 1회 · 브레인세이버 1회)", "「6회 표창」(본인 확인 2026-12-22 — 「김태의 프로필」 교안의 '표창 5회'는 그 전 기준)")
+    s['notes'] = s['notes'].replace('인천119대상·특별승진·표창 5회·', '인천119대상·특별승진·표창 6회(본인 확인 2026-12-22)·')
 
 FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s))}
 raw = open(P, encoding='utf-8').read(); d = json.loads(raw)
