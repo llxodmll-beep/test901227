@@ -1,7 +1,7 @@
 ﻿# 업무 달력 메모에 「진짜 한글 입력기(Microsoft IME)」로 글을 쳐 보고, 저장된 글이 친 글과 똑같은지 본다.
 # 키는 물리 키(두벌식)로 누른다: dkssud → 안녕. 빠르게 · 느리게 · 조합 중에 멈추기 · 줄 바꾸기 · "- " · "!" 를 섞는다.
 param([string]$Exe, [int]$Rounds = 3, [string]$Tag = 'new', [string]$ShotDir = 'shots', [string]$Mode = 'memo')
-# Mode: memo = 업무 달력 메모 · find = 파일 찾기 입력칸 · quick = 업무 달력 위 한 줄 입력칸 · law = 법령 찾기 입력칸
+# Mode: memo = 업무 달력 메모 · find = 파일 찾기 입력칸 · quick = 업무 달력 위 한 줄 입력칸 · law = 법령 찾기 입력칸 · lawfind = 조문 창 낱말 찾기 칸(3.13)
 $ErrorActionPreference = 'Continue'
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 if (-not ('K' -as [type])) {
@@ -77,15 +77,21 @@ $cases = @(
 
 
 if ($Mode -ne 'memo') {
-  $title = if ($Mode -eq 'find') { 'TAE FIND · 빠른 파일 찾기' } elseif ($Mode -eq 'law') { 'TAE LAW · 법령 찾기' } else { 'TAE PLAN · 업무 달력' }
+  $title = if ($Mode -eq 'find') { 'TAE FIND · 빠른 파일 찾기' } elseif ($Mode -eq 'law' -or $Mode -eq 'lawfind') { 'TAE LAW · 법령 찾기' } else { 'TAE PLAN · 업무 달력' }
   for ($round = 1; $round -le $Rounds; $round++) {
     Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2
     if ($Mode -eq 'find') { Start-Process $Exe -ArgumentList @('--demo'); Start-Sleep 8; [K]::Key(0x11,$false); [K]::Key(0x12,$false); Tap 0x46 50; [K]::Key(0x12,$true); [K]::Key(0x11,$true); Start-Sleep 3 }
     elseif ($Mode -eq 'law') { Start-Process $Exe -ArgumentList @('--demo', '--law'); Start-Sleep 8 }
+    elseif ($Mode -eq 'lawfind') { Start-Process $Exe -ArgumentList @('--demo', '--law', '"청탁금지법 10조"'); Start-Sleep 8 }
     else { Start-Process $Exe -ArgumentList @('--demo', '--cal'); Start-Sleep 9 }
     $h = [K]::FindWindow([NullString]::Value, $title)
     if ($h -eq [IntPtr]::Zero) { Check $false "round $round window «$title»"; Shot "ime-$Mode-$Tag-nowin"; continue }
     [K]::SetForegroundWindow($h) | Out-Null; Start-Sleep -Milliseconds 600
+    if ($Mode -eq 'lawfind') {
+      # 첫 줄(청탁금지법 제10조)을 열고, 조문을 받으면 Ctrl+F 로 찾기 칸
+      Tap 0x0D 300; Start-Sleep 12
+      [K]::Key(0x11, $false); Tap 0x46 100; [K]::Key(0x11, $true); Start-Sleep -Milliseconds 800
+    }
     if ($Mode -eq 'quick') {
       $r = New-Object K+RECT; [K]::GetClientRect($h, [ref]$r) | Out-Null
       $o = New-Object K+PT; [K]::ClientToScreen($h, [ref]$o) | Out-Null
@@ -104,7 +110,7 @@ if ($Mode -ne 'memo') {
     foreach ($c in $cases) {
       Clear-Box
       # 파일 찾기는 손을 빨리 놀리는 경우를 더 (글자 사이 20~70ms)
-      $min = if ($Mode -eq 'find' -or $Mode -eq 'law') { [Math]::Max(20, $c.min - 10) } else { $c.min }
+      $min = if ($Mode -eq 'find' -or $Mode -eq 'law' -or $Mode -eq 'lawfind') { [Math]::Max(20, $c.min - 10) } else { $c.min }
       TypeKeys $c.k $min $c.max
       Start-Sleep -Milliseconds 1500
       $got = [K]::FocusText()

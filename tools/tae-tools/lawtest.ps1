@@ -195,5 +195,57 @@ Check ($l -and $l -match 'lawopen (rule|live) ') "소방청 훈령 드론 → ru
 WaitFor 'lawread ' 40000 | Out-Null
 Back 'kind'
 
+# 8) 3.13 조문 창 낱말 찾기: 청탁금지법 제10조 → Ctrl+F → 「사례금」 → 노란 표시 · Enter 다음 조 · Esc 두 번
+[L]::SetForegroundWindow($h) | Out-Null; Start-Sleep -Milliseconds 300
+Mark; Paste '청탁금지법 10조'; Start-Sleep -Milliseconds 500; Tap 0x0D
+$rd = WaitFor 'lawread ' 40000
+Check ($rd -and $rd -match 'lawread ok n=\d+ idx=\d+ 제10조') "청탁금지법 제10조 opens (got «$rd»)"
+Start-Sleep -Milliseconds 600
+Mark; [L]::Key(0x11, $false); Tap 0x46; [L]::Key(0x11, $true)
+Check (WaitFor 'lawfind open' 2000) 'Ctrl+F opens find bar'
+Mark; Paste '사례 금'
+$fq = WaitFor 'lawfind q=사례금 ' 3000
+Check ($fq -and $fq -match 'n=(\d+) arts=(\d+)' -and [int]$Matches[1] -ge 3 -and [int]$Matches[2] -ge 2) "「사례 금」 → 여러 조문에서 찾음 (got «$fq»)"
+$fs = WaitFor 'lawfind show ' 3000
+Check ($fs -and $fs -match 'lawfind show n=[1-9]\d* cur=1 hl=ok') "제10조 안 첫 곳 주황 표시 (got «$fs»)"
+Start-Sleep -Milliseconds 500; Shot 'law-13-find'
+$jo1 = $null
+for ($i = 0; $i -lt 15; $i++) {
+  Mark; Tap 0x0D
+  $g = WaitFor 'lawfind go ' 3000
+  if ($g -and $g -notmatch 'go 제10조 ') { $jo1 = $g; break }
+}
+Check ($jo1 -and $jo1 -match 'lawfind go 제(\d+)조' -and [int]$Matches[1] -ne 10) "Enter → 다음 조문으로 넘어감(끝이면 처음으로) (got «$jo1»)"
+$fs = WaitFor 'lawfind show ' 3000
+Check ($fs -and $fs -match 'hl=ok') "넘어간 조문에서도 표시 (got «$fs»)"
+Start-Sleep -Milliseconds 500; Shot 'law-14-find-next'
+Mark; [L]::Key(0x10, $false); Tap 0x0D; [L]::Key(0x10, $true)
+Check (WaitFor 'lawfind go ' 3000) 'Shift+Enter → 앞 곳'
+Mark; Paste 'ㅋㅋ없는말ㅋㅋ'
+Check (WaitFor 'lawfind q=ㅋㅋ없는말ㅋㅋ n=0' 3000) '없는 말 → 0곳'
+Mark; Paste '사례금'; WaitFor 'lawfind q=사례금' 3000 | Out-Null
+# 좁은 창: 찾기 줄 · 단추 줄이 겹치지 않음
+$wr = New-Object L+RECT; [L]::GetWindowRect($h, [ref]$wr) | Out-Null
+Mark; [L]::MoveWindow($h, $wr.L, $wr.T, [int](460 * $kk), $wr.B - $wr.T, $true) | Out-Null; Start-Sleep -Milliseconds 700
+Shot 'law-15-find-narrow'
+Check (-not (WaitFor 'lawbar overlap' 300)) '좁은 창 + 찾기 단추: 겹치지 않음'
+[L]::MoveWindow($h, $wr.L, $wr.T, $wr.R - $wr.L, $wr.B - $wr.T, $true) | Out-Null; Start-Sleep -Milliseconds 500
+# PgDn 해도 찾기는 그대로
+Mark; Tap 0x22
+Check (WaitFor 'lawfind show ' 2000) 'PgDn 뒤에도 찾은 곳 표시'
+# Esc 한 번 = 찾기만 닫힘(창 그대로), 두 번 = 목록
+Mark; Tap 0x1B
+Check ((WaitFor 'lawfind close' 2000) -and -not (WaitFor '\blawlist$' 500)) 'Esc 1 → 찾기만 닫힘'
+Back 'find'
+# 찾기 단추(마우스)로도 열림 — 글을 고른 채 Ctrl+F 면 고른 낱말로
+Mark; Paste '청탁금지법 10조'; Start-Sleep -Milliseconds 500; Tap 0x0D
+WaitFor 'lawread ' 40000 | Out-Null; Start-Sleep -Milliseconds 500
+Mark; [L]::Key(0x11, $false); Tap 0x46; [L]::Key(0x11, $true)
+$fo = WaitFor 'lawfind open' 2000
+$fq = WaitFor 'lawfind q=' 1500
+Check ($fo -and $fq -and $fq.Contains('q=사례금')) "다시 열면 앞 낱말 그대로 (got «$fq»)"
+Mark; Tap 0x1B; WaitFor 'lawfind close' 2000 | Out-Null
+Back 'find2'
+
 Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process -Force
 "LAWTEST pass=$($script:pass) fail=$($script:fail)"
