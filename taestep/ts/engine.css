@@ -1074,8 +1074,9 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 @keyframes wm-dot { 0% { background: #ff5a4d; box-shadow: 0 0 2.5cqh #ff5a4d; } 25%, 100% { background: rgba(255, 255, 255, .18); box-shadow: none; } }
 
 /* 현장 마감 F-plain (2026-12-22): 장마다 s.finish = 'plain' 으로 건다(교안 전체는 deck.finish).
-   AI 느낌을 덜어 내는 마감 — 유리 · 빛 · 그러데이션 · 빛나는 선 없이 평평한 면과 가는 선만. */
-.F-plain .ts-shp.ts-card, .F-plain .ts-shp.ts-card.lk-glass { background: rgba(255, 255, 255, .035) !important; border: 1px solid rgba(255, 255, 255, .13) !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-radius: 6px !important; }
+   고급스러움은 남기고 AI 느낌(유리 · 빛 번짐 · 그러데이션 · 빛나는 선)은 뺀다 — 굵은 고딕 제목, 가는 선, 여백, 느린 등장. */
+.F-plain { --eo: cubic-bezier(.22, 1, .36, 1); }
+.F-plain .ts-shp.ts-card, .F-plain .ts-shp.ts-card.lk-glass { background: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .015)) !important; border: 0 !important; border-top: 1px solid rgba(255, 255, 255, .22) !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-radius: 0 !important; }
 .F-plain .ts-shp.ts-card::before, .F-plain .ts-shp.ts-card::after { display: none !important; }
 .F-plain .ts-shp { box-shadow: none !important; }
 .F-plain .ts-trace, .F-plain .ts-pinrip { display: none !important; }
@@ -1083,6 +1084,9 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .F-plain mark { background: none !important; color: inherit !important; }
 .F-plain .tx { font-variant-numeric: tabular-nums; }
 .F-plain .tx-in { text-wrap: pretty; }
-.F-plain .ts-bg::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: rgba(6, 12, 24, .35); }
-.F-plain.T-paper .ts-shp.ts-card { background: #fff !important; border-color: rgba(11, 27, 51, .14) !important; }
+.F-plain .ts-bg::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(5, 10, 20, .72) 0%, rgba(5, 10, 20, .5) 55%, rgba(5, 10, 20, .3) 100%); }
+.ts-live .F-plain.is-active .ts-el:is([data-anim="rise"], [data-anim="fade"]):is(.in, .on) { animation-name: a-prise; animation-duration: 1.1s; animation-timing-function: var(--eo); }
+.ts-live .F-plain.is-active .ts-el[data-anim="mask"]:is(.in, .on) { animation-duration: 1.2s; animation-timing-function: var(--eo); }
+@keyframes a-prise { from { opacity: 0; transform: translate3d(0, 12px, 0); } to { opacity: 1; transform: none; } }
+.F-plain.T-paper .ts-shp.ts-card { background: #fff !important; border-top-color: rgba(11, 27, 51, .25) !important; }
 .F-plain.T-paper .ts-bg::after { display: none; }
