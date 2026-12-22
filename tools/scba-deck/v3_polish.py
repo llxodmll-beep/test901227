@@ -177,14 +177,14 @@ def p4(s):
     s['bg'].update(motion='zoom-in', speed=0.35, amt=0.3)
     els = [
         dict(id='s4-k', type='text', x=128, y=62, w=900, h=36, html='진행 순서 · 120분', fs=24, color=G, weight=600, align='left', lh=1.4, ls=0.18, anim='rise'),
-        dict(id='s4-t', type='text', x=128, y=104, w=1500, h=90, html='120분 가운데 84분은 직접 써 봅니다', fs=62, color=W, weight=800, align='left', lh=1.25, ls=-0.03, anim='mask', delay=0.15),
+        dict(id='s4-t', type='text', x=128, y=104, w=1500, h=90, html='120분 가운데 88분은 직접 써 봅니다', fs=62, color=W, weight=800, align='left', lh=1.25, ls=-0.03, anim='mask', delay=0.15),
     ]
-    ROWS = [('24', '이론', '왜 · 어디에 · 어떻게 · 주의 · 시범', 128, 328),
-            ('4', '실습 안내', '레인 · 순번 · 레인 카드 · 안전', 464, 55),
-            ('84', '실습 14차례', '이어달리기 · 6레인 · 차례당 6분', 527, 1148),
+    ROWS = [('20', '이론', '왜 · 어디에 · 어떻게 · 주의 · 시범', 128, 273),          # 2026-12-22 사용자 결정: 이론 24 → 20, 실습 84 → 88
+            ('4', '실습 안내', '레인 · 순번 · 레인 카드 · 안전', 409, 55),
+            ('88', '실습 14차례', '이어달리기 · 6레인 · 차례당 6분 · 여유 4분', 472, 1203),
             ('8', '정리', '활동지 풀이 · 질의 · 장비 정리', 1683, 109)]
     for k, (n, name, desc, bx, bw) in enumerate(ROWS):
-        st = k + 1; y = 300 + k * 112; hot = n == '84'
+        st = k + 1; y = 300 + k * 112; hot = n == '88'
         els.append(dict(id=f's4-bg{k}', type='shape', x=bx, y=232, w=bw, h=10, shape='rect', fill='rgba(255,255,255,0.14)', html='', fs=24, color=W, radius=0, anim='fade', dur=0.5))
         els.append(dict(id=f's4-b{k}', type='shape', x=bx, y=232, w=bw, h=10, shape='rect', fill=A if hot else '#8A96A8', html='', fs=24, color=W, radius=0, anim='wipe', dur=1.2 if hot else 0.6, step=st))
         els.append(dict(id=f's4-r{k}', type='shape', x=128, y=y, w=1664, h=1, shape='rect', fill='rgba(255,255,255,0.16)', html='', fs=24, color=W, radius=0, anim='wipe', dur=0.8, step=st))
@@ -198,6 +198,7 @@ def p4(s):
         dict(id='s4-g2', type='text', x=420, y=862, w=1100, h=44, html='명찰의 레인 번호(1~6)와 순번을 확인해 두십시오.', fs=28, color=G, weight=400, align='left', lh=1.5, anim='rise', step=4, delay=0.95),
     ]
     s['els'] = els
+    s['notes'] = s['notes'].replace('"이론은 24분만 하겠습니다. (클릭) 안내 4분 뒤에 (클릭) 84분 동안', '"이론은 20분만 하겠습니다. (클릭) 안내 4분 뒤에 (클릭) 88분 동안').replace('120분 가운데 84분은 직접 써 봅니다', '120분 가운데 88분은 직접 써 봅니다')
     if '[V3 다듬기 4장]' not in s['notes']:
         s['notes'] += '\n[V3 다듬기 4장] 꼬리표와 같던 제목 → 「120분 가운데 84분은 직접 써 봅니다」 · 굵은 막대와 빈 카드 → 가는 시간 막대(클릭마다 그 구간이 그어짐, 실습만 호박색) + 줄 목록 · 시간 숫자 계수기처럼 굴러 멈춤 · 오늘 목표는 카드 없이 마지막 클릭에(2026-12-22)'
 
