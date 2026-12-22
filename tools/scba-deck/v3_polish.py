@@ -32,13 +32,14 @@ def p2(s):
         e = dict(id=i, type='shape', x=x, y=y, w=w, h=h, shape='rect', fill=fill, html='', fs=24, color='#FFFFFF', radius=0, anim=k.pop('anim', 'fade'))
         e.update(k); return e
     X = 760
+    STAT = lambda n, t: f'<span style="font-size:56px;font-weight:800;color:#FFFFFF;letter-spacing:-0.03em">{n}</span>&nbsp;&nbsp;{t}'
     CAR = [('2015.06', '구급대원 임용'), ('2018.12', '119특수구조단<br>항공 · 구조 · 구급'), ('2020.07', '소방학교<br>구급훈련교관'),
            ('2022.07', '소방본부<br>구급정책'), ('2023.07', '장기119안전센터<br>현장 구급'), ('2024.07', '계양 현장대응단<br>지휘 · 훈련'),
            ('2025 —', '지휘역량강화센터<br>소방청 드론리더팀')]
     TL = []
     for k, (yr, role) in enumerate(CAR):
         cx = X + 8 + k * 156; up = k % 2 == 0; last = k == len(CAR) - 1
-        dl = 0.15 + k * 0.1
+        dl = 0.25 + k * 0.38   # 호박색 선이 지나가는 때에 맞춰 점이 켜짐
         TL.append(R(f's2-career-dot-{k}', cx - 7, 761, 14, 14, AMBER if last else '#C9D3E3', step=2, delay=dl, radius=7, shape='round'))
         TL.append(R(f's2-career-tick-{k}', cx - 0.5, 700 if up else 775, 1, 61 if up else 22, 'rgba(255,255,255,0.22)', step=2, delay=dl))
         if up:
@@ -47,26 +48,33 @@ def p2(s):
         else:
             TL.append(T(f's2-career-date-{k}', cx - 2, 798, 300, 34, yr, 24, '#FFFFFF', 700, step=2, delay=dl + 0.05))
             TL.append(T(f's2-career-role-{k}', cx - 2, 830, 300, 66, role, 24, '#C9D3E3', 500, lh=1.35, step=2, delay=dl + 0.08))
-    els = [old['s2-bg'], old['s2-right-panel'], old['s2-portrait'], old['s2-portrait-base'],
-           R('s2-divider', 648, 0, 2, 1080, 'rgba(255,255,255,0.10)', anim='none'),
+    els = [dict(old['s2-bg'], fill='#0A0F17'), old['s2-right-panel'],
+           dict(old['s2-portrait'], src='media/scba-instructor-portrait-b.jpg'),   # 파란 배경 → 남색, 오른쪽 · 아래가 어둠에 녹음(업그레이드 1)
            # 왼쪽 아래: 이름
            T('s2-rank', 72, 676, 400, 42, '소방위', 30, '#C9D3E3', 600),
            T('s2-name', 66, 712, 560, 130, '김태의', 112, '#FFFFFF', 800, lh=1.1, ls=-0.04, anim='mask', delay=0.1),
            T('s2-org', 72, 852, 540, 90, '인천소방학교<br>지휘역량강화센터 교수요원', 28, '#E8EDF5', 600, delay=0.25),
            # 오른쪽 위: 한 줄 소개
-           T('s2-kicker', X, 92, 600, 36, '강사 소개', 24, MUTED, 600, ls=0.14),
-           T('s2-title-1', X, 134, 1100, 84, '현장을 정책으로, 정책을 <u>교육으로.</u>', 62, '#FFFFFF', 800, lh=1.2, ls=-0.035, anim='mask', delay=0.15, emph='under'),
-           T('s2-subtitle', X, 226, 1080, 44, '구급 · 구조 현장에서 교육 현장까지, 11년', 30, SOFT, 500, delay=0.5),
+           T('s2-kicker', X, 72, 600, 36, '강사 소개', 24, MUTED, 600, ls=0.14),
+           T('s2-title-1', X, 108, 1100, 84, '현장을 정책으로, 정책을 <u>교육으로.</u>', 62, '#FFFFFF', 800, lh=1.2, ls=-0.035, anim='mask', delay=0.15, emph='under'),
+           # 핵심 숫자 줄(업그레이드 2) — 부제 대신
+           T('s2-stat-0', X, 206, 300, 70, STAT('11년', '현장 경력'), 24, MUTED, 600, lh=1.1, delay=0.5),
+           R('s2-stat-sep-0', X + 290, 222, 1, 44, 'rgba(255,255,255,0.18)', delay=0.55),
+           T('s2-stat-1', X + 320, 206, 320, 70, STAT('16개', '전문자격'), 24, MUTED, 600, lh=1.1, delay=0.6),
+           R('s2-stat-sep-1', X + 610, 222, 1, 44, 'rgba(255,255,255,0.18)', delay=0.65),
+           T('s2-stat-2', X + 640, 206, 460, 70, STAT('2026', '인천119대상'), 24, MUTED, 600, lh=1.1, delay=0.7),
            # 클릭 1: 수상 · 성과
-           dict(old['s2-award-photo'], x=X, y=296, w=264, h=264, step=1, delay=0, anim='fade', radius=0),
-           T('s2-award-date', X + 300, 296, 760, 36, '2026. 11. 9.　소방의 날 기념식', 24, MUTED, 600, step=1, delay=0.08),
-           T('s2-award-title', X + 300, 330, 760, 80, '인천119대상', 64, '#FFFFFF', 800, lh=1.15, ls=-0.035, step=1, delay=0.15),
-           T('s2-award-city', X + 300, 408, 760, 44, '소방위 특별승진 · 인천광역시장 표창', 30, '#E8EDF5', 600, step=1, delay=0.25),
-           R('s2-award-rule', X + 300, 466, 800, 1, 'rgba(255,255,255,0.16)', step=1, delay=0.3),
-           T('s2-ai-title', X + 300, 480, 760, 40, '119 AI 챌린지 공동 대상', 28, '#FFFFFF', 700, step=1, delay=0.4),
-           T('s2-ai-sub', X + 300, 518, 760, 36, 'AI 지휘역량강화 플랫폼 「S·A·CH·IL」 · 전국 최초 드론 지휘 4단계 체계', 24, MUTED, 500, step=1, delay=0.5),
+           dict(old['s2-award-photo'], x=X, y=314, w=246, h=246, step=1, delay=0, anim='fade', radius=0),
+           T('s2-award-date', X + 282, 312, 760, 36, '2026. 11. 9.　소방의 날 기념식', 24, MUTED, 600, step=1, delay=0.08),
+           T('s2-award-title', X + 282, 344, 760, 80, '인천119대상', 64, '#FFFFFF', 800, lh=1.15, ls=-0.035, step=1, delay=0.15),
+           T('s2-award-city', X + 282, 420, 760, 44, '소방위 특별승진 · 인천광역시장 표창', 30, '#E8EDF5', 600, step=1, delay=0.25),
+           R('s2-award-rule', X + 282, 474, 818, 1, 'rgba(255,255,255,0.16)', step=1, delay=0.3),
+           T('s2-ai-title', X + 282, 486, 760, 40, '119 AI 챌린지 공동 대상', 28, '#FFFFFF', 700, step=1, delay=0.4),
+           T('s2-ai-sub', X + 282, 522, 760, 36, 'AI 지휘역량강화 플랫폼 「S·A·CH·IL」 · 전국 최초 드론 지휘 4단계 체계', 24, MUTED, 500, step=1, delay=0.5),
            # 클릭 2: 경력 — 가로 타임라인(선 위아래로 번갈아, 사용자 지시 「기존 타임라인 같이」)
-           R('s2-career-line', X, 767, 1100, 2, 'rgba(255,255,255,0.22)', step=2, delay=0.05, anim='wipe'),
+           R('s2-career-line', X, 767, 1100, 2, 'rgba(255,255,255,0.22)', step=2, delay=0, anim='fade'),
+           R('s2-career-prog', X, 767, 952, 2, AMBER, step=2, delay=0.25, dur=2.4, anim='wipe'),   # 2015 → 지금까지 차오르는 선(업그레이드 3)
+           T('s2-career-now', X + 944 - 2, 790, 200, 34, '지금', 24, AMBER, 700, step=2, delay=2.75),
            ] + TL + [
            # 클릭 3: 자격 — 오늘 실습과 이어지는 것부터
            R('s2-lic-rule', X, 918, 1100, 1, 'rgba(255,255,255,0.16)', step=3, delay=0),
@@ -78,6 +86,10 @@ def p2(s):
     s['els'] = els
     if '[V3 다듬기 2장]' not in s['notes']:
         s['notes'] += '\n[V3 다듬기 2장] 영어 꼬리표(SPEAKER · CAREER PATH 등) → 한국어, 글자 24 이상, 금/주황 두 강조색 → 「교육으로.」 밑줄 하나, 연혁 점선 7칸 → 연도 · 경력 두 줄 목록, 자격은 오늘 실습과 이어지는 것(인명구조사 2급 · 화재대응능력 2급)부터 6줄, 오른쪽 위 교표 · 영문 기관명 뺌(2026-12-22). 클릭 순서(수상 → 경력 → 자격)는 그대로.'
+    if '[V3 다듬기 2장 · 타임라인 복원]' not in s['notes']:
+        pass
+    if '[V3 다듬기 2장 · 업그레이드]' not in s['notes']:
+        s['notes'] += '\n[V3 다듬기 2장 · 업그레이드] ① 강사 사진 파란 배경을 남색으로 낮추고 오른쪽 · 아래를 어둠에 녹임(media/scba-instructor-portrait-b.jpg, 원본 사진 손질 — 얼굴은 그대로) ② 부제 대신 숫자 줄: 11년 현장 경력 · 16개 전문자격 · 2026 인천119대상 ③ 클릭 2에서 호박색 선이 2015 → 지금까지 차오르고 「지금」 표시(2026-12-22)'
     if '[V3 다듬기 2장 · 타임라인 복원]' not in s['notes']:
         s['notes'] += '\n[V3 다듬기 2장 · 타임라인 복원] 경력은 사용자 요청으로 가로 타임라인으로 되돌림(글자 24 · 선 위아래 번갈아 · 현재 직위만 호박색 점과 연도, 2026-12-22)'
 
