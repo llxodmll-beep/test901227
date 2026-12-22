@@ -276,6 +276,7 @@ jobs:
           . ./tools/tae-tools/imetest.ps1 -Exe $n -Rounds 10 -Tag new -Mode find; $total += $fails
           . ./tools/tae-tools/imetest.ps1 -Exe $n -Rounds 5 -Tag new -Mode quick; $total += $fails
           . ./tools/tae-tools/imetest.ps1 -Exe $n -Rounds 5 -Tag new -Mode law; $total += $fails
+          . ./tools/tae-tools/imetest.ps1 -Exe $n -Rounds 5 -Tag new -Mode lawfind; $total += $fails
           "IMETEST TOTAL new fails=$total"
           "--- error.log ---"
           Get-Content "$env:LOCALAPPDATA\TaeTools\error.log" -ErrorAction SilentlyContinue

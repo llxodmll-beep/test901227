@@ -459,6 +459,18 @@ namespace TaeTools
         }
 
         /// <summary>별표 · 서식, 시행령 · 시행규칙 함께 보기(3.12~)</summary>
+        static void FindWordTest(Action<bool, string> check)
+        {
+            // 조문 창 낱말 찾기(3.13): 띄어쓰기 · 줄바꿈 · 대소문자 무시
+            var m = LawFind.Matches("외부 강의등의 사례금을 받는", LawFind.Norm("외부강의"));
+            check(m.Count == 1 && m[0][0] == 0 && m[0][1] == 5, "찾기: 「외부강의」 = 「외부 강의」");
+            m = LawFind.Matches("외부강의등의 사례금\n사례\n금", LawFind.Norm("사례 금"));
+            check(m.Count == 2 && m[0][0] == 7 && m[0][1] == 3 && m[1][1] == 4, "찾기: 「사례 금」 두 곳(줄바꿈 건너 포함)");
+            m = LawFind.Matches("NFPC 101 · nfpc101", LawFind.Norm("nfpc 101"));
+            check(m.Count == 2, "찾기: 대소문자 무시");
+            check(LawFind.Matches("aaaa", "aa").Count == 2 && LawFind.Matches("가나다", "").Count == 0 && LawFind.Matches("", "가").Count == 0 && LawFind.Matches("가", "가나").Count == 0, "찾기: 겹치지 않게 · 빈 말");
+        }
+
         static void RelTest(Action<bool, string> check)
         {
             // 법령 본문 끝의 별표 모양(2026-12-19 소방시설법 시행령 응답에서 줄인 것)
@@ -705,6 +717,7 @@ namespace TaeTools
             finally { LawText.HttpHook = null; try { Directory.Delete(LawText.CacheDir, true); } catch { } LawText.CacheDir = keepDir; }
             RuleTest(check, none);
             RelTest(check);
+            FindWordTest(check);
             File.WriteAllText(outFile, sb.ToString(), Encoding.UTF8);
             Console.Write(sb.ToString());
             return fail;

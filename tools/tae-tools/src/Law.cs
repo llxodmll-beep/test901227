@@ -277,7 +277,13 @@ namespace TaeTools
         // 조문 읽기 칸(3.10~): 법령 줄을 누르면 인터넷 창 대신 이 창 안에 조문 원문을 보여 준다
         readonly Panel reader = new Panel(), rbar = new Panel();
         readonly RichTextBox rtb = new RichTextBox();
-        QuickFind.Chip bBack, bPrev, bNext, bCopy, bWeb, bRetry, bByl;
+        QuickFind.Chip bBack, bPrev, bNext, bCopy, bWeb, bRetry, bByl, bFind, fPrev, fNext, fClose;
+        // 조문 창 안 낱말 찾기(3.13)
+        readonly Panel fbar = new Panel();
+        QuickFind.SearchBox fsearch; TextBox fbox;
+        readonly Timer fdeb = new Timer { Interval = 250 };
+        string fq = ""; readonly List<int[]> occ = new List<int[]>(); int occPos = -1; LawDoc occDoc; bool fscroll; Rectangle cntR;
+        [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode, EntryPoint = "SendMessageW")] static extern IntPtr SendMsgStr(IntPtr h, int m, IntPtr w, string l);
         readonly ContextMenuStrip bylMenu = new ContextMenuStrip();
         // 시행령 · 시행규칙 함께 보기(3.12~): 법 · 영 · 규칙 세 문서(보고 있는 것 포함), 받는 중 표시
         LawDoc[] fam; string famBase; bool famWait; int famId; string lastMiss;
@@ -342,7 +348,7 @@ namespace TaeTools
             foot.Dock = DockStyle.Bottom; foot.Height = S(30); foot.BackColor = Theme.Bg2;
             foot.Paint += (s, e) =>
             {
-                string t = note != null && DateTime.Now < noteUntil ? note : reader.Visible ? "PgUp · PgDn 앞 · 뒤 조문     Ctrl+B 별표 · 서식     Esc 목록으로" : "예) 소방시설법 12조 · NFPC 101 · 현장지휘관 · 외부강의      Enter 열기 · ☆ 즐겨찾기";
+                string t = note != null && DateTime.Now < noteUntil ? note : reader.Visible ? (fbar.Visible ? "Enter 다음 · Shift+Enter 앞     PgUp · PgDn 앞 · 뒤 조문     Esc 찾기 닫기" : "Ctrl+F 낱말 찾기     PgUp · PgDn 앞 · 뒤 조     Ctrl+B 별표     Esc 목록") : "예) 소방시설법 12조 · NFPC 101 · 현장지휘관 · 외부강의      Enter 열기 · ☆ 즐겨찾기";
                 TextRenderer.DrawText(e.Graphics, t, fNote, new Rectangle(S(12), 0, foot.Width - S(16), foot.Height), note != null && DateTime.Now < noteUntil ? Theme.Cyan : Theme.Dim, TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.Left);
             };
 
@@ -578,7 +584,8 @@ namespace TaeTools
                 rbar.Controls.Add(c);
                 return c;
             };
-            bBack = chip("← 목록"); bPrev = chip("◀ 앞 조"); bNext = chip("뒤 조 ▶"); bCopy = chip("복사"); bWeb = chip("원문 화면"); bRetry = chip("다시 받기"); bByl = chip("별표·서식");
+            bBack = chip("← 목록"); bPrev = chip("◀ 앞 조"); bNext = chip("뒤 조 ▶"); bCopy = chip("복사"); bWeb = chip("원문 화면"); bRetry = chip("다시 받기"); bByl = chip("별표·서식"); bFind = chip("찾기");
+            bFind.Click += (s, e) => { if (fbar.Visible) CloseFind(); else OpenFind(); };
             bRetry.Visible = false; bByl.Visible = false;
             bByl.Click += (s, e) => ShowBylMenu();
             Theme.DarkMenu(bylMenu);
@@ -603,7 +610,147 @@ namespace TaeTools
             };
             var pad = new Panel { Dock = DockStyle.Fill, BackColor = Theme.Bg, Padding = new Padding(S(18), S(10), S(8), S(6)) };
             pad.Controls.Add(rtb);
-            reader.Controls.Add(pad); reader.Controls.Add(rbar);
+            BuildFind();
+            reader.Controls.Add(pad); reader.Controls.Add(fbar); reader.Controls.Add(rbar);
+        }
+
+        // ───────── 조문 창 안 낱말 찾기 ─────────
+        void BuildFind()
+        {
+            fbar.Dock = DockStyle.Top; fbar.Height = S(52); fbar.BackColor = Theme.Bg2; fbar.Visible = false;
+            fsearch = new QuickFind.SearchBox(k) { Hint = "" };
+            fbox = fsearch.Box;
+            fbox.Font = new Font("Malgun Gothic", 11f);
+            fbox.HandleCreated += (s, e) => { try { SendMsgStr(fbox.Handle, 0x1501, (IntPtr)1, "이 법령에서 낱말 찾기"); } catch { } };
+            fbar.Controls.Add(fsearch);
+            Func<string, QuickFind.Chip> fchip = t =>
+            {
+                var c = new QuickFind.Chip(t) { Font = new Font("Malgun Gothic", 9.5f) };
+                var m = c.Measure(); c.Size = new Size(Math.Max(m.Width + S(6), S(36)), S(32));
+                fbar.Controls.Add(c);
+                return c;
+            };
+            fPrev = fchip("▲"); fNext = fchip("▼"); fClose = fchip("닫기");
+            fPrev.Click += (s, e) => FindStep(-1);
+            fNext.Click += (s, e) => FindStep(1);
+            fClose.Click += (s, e) => CloseFind();
+            fbar.Resize += (s, e) => LayoutFind();
+            fbar.Paint += (s, e) =>
+            {
+                var g = e.Graphics; g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
+                string t; Color c = Theme.Muted;
+                if (fq.Length == 0) t = "";
+                else if (occ.Count == 0) { t = "없음"; c = Theme.Orange; }
+                else
+                {
+                    int arts = occ.Select(o => o[0]).Distinct().Count();
+                    t = (occPos >= 0 ? (occPos + 1) + " / " : "") + occ.Count + "곳 · " + arts + "개 조";
+                    c = Theme.Text;
+                }
+                TextRenderer.DrawText(g, t, fNote, cntR, c, TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+                using (var pen = new Pen(Theme.Line)) g.DrawLine(pen, 0, fbar.Height - 1, fbar.Width, fbar.Height - 1);
+            };
+            // 칸의 글은 읽기만 한다(글 · 커서를 건드리지 않음 — 한글 조합이 깨지지 않게)
+            fbox.TextChanged += (s, e) => { fdeb.Stop(); fdeb.Start(); };
+            fdeb.Tick += (s, e) => { fdeb.Stop(); FindQuery(); };
+            fbox.KeyDown += (s, e) =>
+            {
+                if (e.KeyCode == Keys.Enter) { FindStep(e.Shift ? -1 : 1); e.Handled = e.SuppressKeyPress = true; }
+                else if (e.KeyCode == Keys.Down) { FindStep(1); e.Handled = e.SuppressKeyPress = true; }
+                else if (e.KeyCode == Keys.Up) { FindStep(-1); e.Handled = e.SuppressKeyPress = true; }
+                else if (e.KeyCode == Keys.PageUp || e.KeyCode == Keys.PageDown) { ReaderKey(e.KeyCode, false); e.Handled = e.SuppressKeyPress = true; }
+            };
+            LayoutFind();
+        }
+
+        void LayoutFind()
+        {
+            if (fsearch == null) return;
+            int x = fbar.ClientSize.Width - S(12);
+            foreach (var c in new[] { fClose, fNext, fPrev }) { x -= c.Width; c.Location = new Point(x, (fbar.Height - c.Height) / 2); x -= S(6); }
+            int cw = Math.Min(S(150), Math.Max(S(70), (fbar.ClientSize.Width - S(12)) / 4));
+            cntR = new Rectangle(x - cw, 0, cw, fbar.Height);
+            int h = S(40);
+            fsearch.SetBounds(S(12), (fbar.Height - h) / 2, Math.Max(S(80), cntR.Left - S(8) - S(12)), h);
+            fbar.Invalidate();
+        }
+
+        void OpenFind()
+        {
+            if (!reader.Visible) return;
+            string sel = rtb.SelectionLength > 0 && rtb.SelectionLength <= 40 ? rtb.SelectedText.Trim() : "";
+            if (sel.Length > 0 && sel.IndexOf('\n') < 0) fbox.Text = sel;
+            if (!fbar.Visible) { fbar.Visible = true; LayoutFind(); }
+            bFind.On = true; bFind.Invalidate(); foot.Invalidate();
+            fbox.Focus(); fbox.SelectAll();
+            fdeb.Stop(); FindQuery();
+            TaeTools.Dock.Trace("lawfind open");
+        }
+
+        void CloseFind() { CloseFind(true); }
+
+        void CloseFind(bool redraw)
+        {
+            if (!fbar.Visible && fq.Length == 0) return;
+            fdeb.Stop();
+            fbar.Visible = false; bFind.On = false; bFind.Invalidate(); foot.Invalidate();
+            bool had = fq.Length > 0;
+            fq = ""; occ.Clear(); occPos = -1; occDoc = null;
+            if (redraw)
+            {
+                if (had && cur != null && reader.Visible) ShowDoc(lastMiss, true);
+                if (reader.Visible) rtb.Focus();
+            }
+            TaeTools.Dock.Trace("lawfind close");
+        }
+
+        /// <summary>이 법령의 조문마다 찾은 곳 수(창에 보이는 글과 같은 글로 센다)</summary>
+        void Recount()
+        {
+            occ.Clear(); occPos = -1; occDoc = cur;
+            if (cur == null || fq.Length == 0) return;
+            for (int i = 0; i < cur.Arts.Count; i++)
+            {
+                var tmp = new List<Run>(); Art(tmp, cur.Arts[i], true);
+                int n = 0; foreach (var r in tmp) n += LawFind.Matches(r.T, fq).Count;
+                for (int j = 0; j < n; j++) occ.Add(new[] { i, j });
+            }
+        }
+
+        void FindQuery()
+        {
+            string nq = LawFind.Norm(fbox.Text);
+            if (nq == fq && occDoc == cur) return;
+            fq = nq; Recount();
+            if (cur != null && reader.Visible)
+            {
+                if (curIdx >= 0) occPos = occ.FindIndex(o => o[0] == curIdx);
+                fscroll = true; ShowDoc(lastMiss, true);
+            }
+            fbar.Invalidate();
+            if (fq.Length > 0) TaeTools.Dock.Trace("lawfind q=" + fq + " n=" + occ.Count + " arts=" + occ.Select(o => o[0]).Distinct().Count());
+        }
+
+        void FindStep(int dir)
+        {
+            fdeb.Stop(); FindQuery();
+            if (cur == null || fq.Length == 0) return;
+            int n = occ.Count;
+            if (n == 0) { Say("「" + fbox.Text.Trim() + "」 — 이 법령에는 없습니다"); return; }
+            int p; bool wrap = false;
+            if (occPos >= 0 && curIdx >= 0 && occ[occPos][0] == curIdx) p = occPos + dir;
+            else if (curIdx < 0) p = dir > 0 ? 0 : n - 1;
+            else { p = dir > 0 ? occ.FindIndex(o => o[0] > curIdx) : occ.FindLastIndex(o => o[0] < curIdx); if (p < 0) p = dir > 0 ? n : -1; }
+            if (p >= n) { p = 0; wrap = true; }
+            if (p < 0) { p = n - 1; wrap = true; }
+            occPos = p;
+            int ai = occ[p][0];
+            bool moved = ai != curIdx;
+            if (moved) SetArt(ai);
+            fscroll = true;
+            ShowDoc(moved ? null : lastMiss, !moved);
+            if (wrap && n > 1) Say(dir > 0 ? "끝까지 찾아 처음부터 다시 찾습니다" : "처음까지 찾아 끝부터 다시 찾습니다");
+            TaeTools.Dock.Trace("lawfind go " + cur.Arts[ai].Jo + " " + (p + 1) + "/" + n);
         }
 
         void LayoutBar()
@@ -613,12 +760,12 @@ namespace TaeTools
             bBack.Location = new Point(S(12), y);
             int x = rbar.ClientSize.Width - S(12);
             // 창이 좁으면 긴 이름부터 차례로 줄인다(← 목록 단추와 겹치지 않게)
-            var steps = new[] { new object[] { bByl, "별표·서식", "별표" }, new object[] { bWeb, "원문 화면", "원문" }, new object[] { bPrev, "◀ 앞 조", "◀" }, new object[] { bNext, "뒤 조 ▶", "▶" }, new object[] { bRetry, "다시 받기", "↻" } };
+            var steps = new[] { new object[] { bByl, "별표·서식", "별표" }, new object[] { bWeb, "원문 화면", "원문" }, new object[] { bPrev, "◀ 앞 조", "◀" }, new object[] { bNext, "뒤 조 ▶", "▶" }, new object[] { bRetry, "다시 받기", "↻" }, new object[] { bBack, "← 목록", "←" } };
             Action<QuickFind.Chip, string> setText = (c, t) => { c.Text = t; var m = c.Measure(); c.Width = m.Width + S(6); };
             foreach (var st in steps) setText((QuickFind.Chip)st[0], (string)st[1]);
-            Func<int> need = () => { int n = S(12) + bBack.Width + gap + S(12); foreach (var c in new[] { bWeb, bCopy, bByl, bNext, bPrev, bRetry }) if (c.Visible) n += c.Width + gap; return n; };
+            Func<int> need = () => { int n = S(12) + bBack.Width + gap + S(12); foreach (var c in new[] { bWeb, bCopy, bFind, bByl, bNext, bPrev, bRetry }) if (c.Visible) n += c.Width + gap; return n; };
             for (int k2 = 0; k2 < steps.Length && need() > rbar.ClientSize.Width; k2++) setText((QuickFind.Chip)steps[k2][0], (string)steps[k2][2]);
-            foreach (var c in new[] { bWeb, bCopy, bByl, bNext, bPrev, bRetry })
+            foreach (var c in new[] { bWeb, bCopy, bFind, bByl, bNext, bPrev, bRetry })
             {
                 if (!c.Visible) continue;
                 x -= c.Width; c.Location = new Point(x, y); x -= gap;
@@ -651,6 +798,7 @@ namespace TaeTools
         void ShowList(bool focusBox)
         {
             reqId++;
+            CloseFind(false);
             reader.Visible = false; list.Visible = true;
             foot.Invalidate();
             if (focusBox) { box.Focus(); box.SelectAll(); }
@@ -723,11 +871,16 @@ namespace TaeTools
             if (cur == null || cur.Arts.Count == 0) return;
             int i = curIdx < 0 ? (dir > 0 ? 0 : cur.Arts.Count - 1) : curIdx + dir;
             if (i < 0 || i >= cur.Arts.Count) { Say(dir < 0 ? "첫 조문입니다" : "마지막 조문입니다"); return; }
+            SetArt(i);
+            TaeTools.Dock.Trace("lawmove " + curJo);
+            ShowDoc(null);
+        }
+
+        void SetArt(int i)
+        {
             curIdx = i; curJo = cur.Arts[i].Jo;
             string nmx = cur.Name.Length > 0 ? cur.Name : curName;
             curUrl = curCat == "rule" ? RuleBook.RuleUrl(nmx, null) : LawBook.LawUrl(nmx, curJo);
-            TaeTools.Dock.Trace("lawmove " + curJo);
-            ShowDoc(null);
         }
 
         void ShowDoc(string miss) { ShowDoc(miss, false); }
@@ -740,19 +893,34 @@ namespace TaeTools
             string info = d.Info + (d.Stale ? (d.Info.Length > 0 ? "  ·  " : "") + "인터넷 연결이 안 돼 " + d.Got.ToString("yyyy-MM-dd") + " 에 받은 저장본입니다" : "");
             if (info.Length > 0) runs.Add(new Run("\n" + info, fReadS, d.Stale ? Theme.Orange : Theme.Dim));
             if (miss != null) runs.Add(new Run("\n" + miss, fReadS, Theme.Orange));
-            if (curIdx >= 0) { Art(runs, d.Arts[curIdx], true); Related(runs, d.Arts[curIdx]); }
+            if (fq.Length > 0 && occDoc != d) Recount();
+            int mf = runs.Count, mt = -1, co = -1;
+            if (curIdx >= 0)
+            {
+                Art(runs, d.Arts[curIdx], true);
+                if (fq.Length > 0)
+                {
+                    if (occPos < 0 || occPos >= occ.Count || occ[occPos][0] != curIdx) occPos = occ.FindIndex(o => o[0] == curIdx);
+                    if (occPos >= 0) co = occ[occPos][1];
+                }
+                mt = runs.Count;
+                Related(runs, d.Arts[curIdx]);
+            }
             else
             {
+                occPos = -1;
                 string ch = null;
                 foreach (var a in d.Arts)
                 {
                     if (a.Chapter.Length > 0 && a.Chapter != ch) { ch = a.Chapter; runs.Add(new Run("\n\n" + ch, fReadB, Theme.Cyan)); }
                     Art(runs, a, false);
                 }
+                mt = runs.Count;
             }
             bPrev.Enabled = curIdx != 0; bNext.Enabled = curIdx < 0 ? d.Arts.Count > 0 : curIdx < d.Arts.Count - 1;
             bPrev.Invalidate(); bNext.Invalidate();
-            Render(runs.ToArray(), keepScroll);
+            Render(runs.ToArray(), keepScroll, mf, mt, co);
+            if (fbar.Visible) fbar.Invalidate();
         }
 
         // ───────── 시행령 · 시행규칙 함께 보기 ─────────
@@ -900,26 +1068,54 @@ namespace TaeTools
 
         struct Run { public string T; public Font F; public Color C; public Run(string t, Font f, Color c) { T = t; F = f; C = c; } }
 
-        void Render(Run[] runs) { Render(runs, false); }
+        void Render(Run[] runs) { Render(runs, false, -1, -1, -1); }
 
-        void Render(Run[] runs, bool keepScroll)
+        static readonly Color HiYellow = Color.FromArgb(255, 214, 92), HiOrange = Color.FromArgb(255, 150, 64), HiInk = Color.FromArgb(24, 26, 32);
+
+        /// <summary>글을 그린다. 낱말 찾기 중이면 찾은 곳을 노랗게, 지금 곳(본 조문 runs[mainFrom..mainTo) 의 curOcc 번째)을 주황으로 칠한다.</summary>
+        void Render(Run[] runs, bool keepScroll, int mainFrom, int mainTo, int curOcc)
         {
             int keep = 0;
             if (keepScroll) { try { keep = rtb.GetCharIndexFromPosition(new Point(2, 2)); } catch { keep = 0; } }
             // 글자 모양을 RTF 로 한 번에 넣는다(고르고 바꾸는 방식은 윈도우에서 색 · 굵기가 빠지는 일이 있었음 — 2026-12-18 CI 화면)
             var colors = new List<Color>();
+            Func<Color, int> ci = c => { int i = colors.IndexOf(c); if (i < 0) { colors.Add(c); i = colors.Count - 1; } return i + 1; };
             var sb = new StringBuilder();
-            foreach (var r in runs)
+            int pos = 0, occK = 0, firstHit = -1, curHit = -1, hits = 0;
+            Action<string, Font, Color, int> emit = (t, f, c, hl) =>
             {
-                int ci = colors.IndexOf(r.C); if (ci < 0) { colors.Add(r.C); ci = colors.Count - 1; }
-                sb.Append("\\plain\\f0\\cf").Append(ci + 1).Append("\\fs").Append((int)Math.Round(r.F.SizeInPoints * 2)).Append(r.F.Bold ? "\\b " : " ");
-                foreach (char ch in r.T)
+                if (t.Length == 0) return;
+                sb.Append("\\plain\\f0\\cf").Append(ci(hl > 0 ? HiInk : c)).Append("\\fs").Append((int)Math.Round(f.SizeInPoints * 2)).Append(f.Bold ? "\\b" : "");
+                if (hl > 0) sb.Append("\\highlight").Append(ci(hl == 2 ? HiOrange : HiYellow));
+                sb.Append(' ');
+                foreach (char ch in t)
                 {
                     if (ch == '\n') sb.Append("\\par ");
                     else if (ch == '\\' || ch == '{' || ch == '}') sb.Append('\\').Append(ch);
                     else if (ch < 128) sb.Append(ch);
                     else sb.Append("\\u").Append((int)(short)ch).Append('?');
                 }
+                pos += t.Length;
+            };
+            for (int ri = 0; ri < runs.Length; ri++)
+            {
+                var r = runs[ri];
+                var ms = fq.Length > 0 ? LawFind.Matches(r.T, fq) : null;
+                if (ms == null || ms.Count == 0) { emit(r.T, r.F, r.C, 0); continue; }
+                bool main = ri >= mainFrom && ri < mainTo;
+                int at = 0;
+                foreach (var m in ms)
+                {
+                    emit(r.T.Substring(at, m[0] - at), r.F, r.C, 0);
+                    bool isCur = main && occK == curOcc;
+                    if (main) occK++;
+                    if (firstHit < 0 && (mainFrom < 0 || main)) firstHit = pos;
+                    if (isCur) curHit = pos;
+                    hits++;
+                    emit(r.T.Substring(m[0], m[1]), r.F, r.C, isCur ? 2 : 1);
+                    at = m[0] + m[1];
+                }
+                emit(r.T.Substring(at), r.F, r.C, 0);
             }
             var head = new StringBuilder("{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0\\fnil\\fcharset129 Malgun Gothic;}}{\\colortbl ;");
             foreach (var c in colors) head.Append("\\red").Append(c.R).Append("\\green").Append(c.G).Append("\\blue").Append(c.B).Append(';');
@@ -927,9 +1123,29 @@ namespace TaeTools
             rtb.SuspendLayout();
             try { rtb.Rtf = head.ToString() + sb.ToString() + "}"; }
             catch { rtb.Clear(); foreach (var r in runs) rtb.AppendText(r.T); }
+            int go = fscroll ? (curHit >= 0 ? curHit : firstHit) : -1;
+            fscroll = false;
+            if (fq.Length > 0)
+            {
+                string hl = "none";
+                int at = curHit >= 0 ? curHit : firstHit;
+                if (at >= 0 && at < rtb.TextLength)
+                {
+                    try { rtb.Select(at, 1); var bc = rtb.SelectionBackColor; hl = bc.R > 200 && bc.G > 120 && bc.B < 140 ? "ok" : "#" + bc.R.ToString("X2") + bc.G.ToString("X2") + bc.B.ToString("X2"); } catch { hl = "err"; }
+                }
+                TaeTools.Dock.Trace("lawfind show n=" + hits + " cur=" + (curHit >= 0 ? (curOcc + 1).ToString() : "-") + " hl=" + hl);
+            }
             rtb.SelectionStart = 0; rtb.SelectionLength = 0;
             rtb.ScrollToCaret();
-            if (keep > 0 && keep < rtb.TextLength)
+            if (go >= 0 && go < rtb.TextLength)
+            {
+                // 찾은 곳이 창 위쪽(세 줄 아래)에 오게
+                rtb.SelectionStart = rtb.TextLength; rtb.ScrollToCaret();
+                rtb.SelectionStart = go; rtb.ScrollToCaret();
+                for (int i = 0; i < 3; i++) SendMessage(rtb.Handle, 0x115, IntPtr.Zero, IntPtr.Zero);
+                rtb.SelectionStart = 0; rtb.SelectionLength = 0;
+            }
+            else if (keep > 0 && keep < rtb.TextLength)
             {
                 // 받는 중 글이 바뀌어도 보던 자리 그대로(첫 줄이 같은 곳에 오게)
                 rtb.SelectionStart = rtb.TextLength; rtb.ScrollToCaret();
@@ -970,7 +1186,9 @@ namespace TaeTools
 
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
-            if (keyData == Keys.Escape) { if (reader.Visible) ShowList(true); else Hide(); return true; }
+            if (keyData == Keys.Escape) { if (reader.Visible && fbar.Visible) CloseFind(); else if (reader.Visible) ShowList(true); else Hide(); return true; }
+            if (keyData == (Keys.Control | Keys.F)) { if (reader.Visible) OpenFind(); else { box.Focus(); box.SelectAll(); } return true; }
+            if ((keyData == Keys.F3 || keyData == (Keys.Shift | Keys.F3)) && reader.Visible) { if (!fbar.Visible) OpenFind(); else FindStep(keyData == Keys.F3 ? 1 : -1); return true; }
             return base.ProcessCmdKey(ref msg, keyData);
         }
 
