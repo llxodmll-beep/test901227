@@ -75,7 +75,14 @@ namespace TaeTools
             tip.InitialDelay = 500;
             // 다른 창이 포커스를 가져가도(늦게 뜨는 브라우저 창 · 알림 등) 펼친 단추를 바로 접지 않는다 — 그러면 단추로 가는 사이에 접혀
             // 「안 눌림」이 된다. 바깥을 누르거나 Esc, 또는 마우스가 떠난 채 6초가 지나면 접는다.
-            Deactivate += (s, e) => { if (expanded && !pressed) { Trace("deactivate (kept open)"); outside.Start(); } };
+            Deactivate += (s, e) =>
+            {
+                if (!expanded || pressed) return;
+                // 바깥 창을 눌러 포커스가 넘어간 것이면(그 순간 마우스가 눌려 있음) 바로 접는다 — 50ms 살피기가 아주 짧은 누름을 놓치는 일이 있었음(2026-12-22 CI)
+                var c = Cursor.Position; bool inWin = win.Contains(c) && HitAt(new Point(c.X - win.X, c.Y - win.Y)) != -1;
+                if (!inWin && MouseDownSinceLast()) { Trace("deactivate click collapse"); outside.Stop(); SetExpanded(false); return; }
+                Trace("deactivate (kept open)"); outside.Start();
+            };
             outside.Tick += (s, e) =>
             {
                 if (!expanded) { outside.Stop(); return; }
