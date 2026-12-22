@@ -13,8 +13,8 @@
  "org": "인천소방학교",
  "footer": "공기호흡기 착용 이론 · 실습",
  "folder": "소방안전관리자 교육",
- "created": "2026-12-22T00:24:51.000Z",
- "modified": "2026-12-22T00:24:51.000Z",
+ "created": "2026-12-22T00:41:29.000Z",
+ "modified": "2026-12-22T00:41:29.000Z",
  "bg": {
   "src": "media/scba-bg-dark-1.jpg",
   "tone": "none",
@@ -1510,10 +1510,11 @@
      "html": "진행 순서 · 120분",
      "fs": 24,
      "color": "#9AA7BA",
-     "weight": 700,
+     "weight": 600,
      "align": "left",
      "lh": 1.4,
-     "anim": "fade"
+     "ls": 0.18,
+     "anim": "rise"
     },
     {
      "id": "agbar3",
@@ -1540,7 +1541,7 @@
      "w": 1152,
      "h": 48,
      "shape": "round",
-     "fill": "#C8621E",
+     "fill": "#B9773A",
      "html": "실습 84분",
      "fs": 24,
      "color": "#FFFFFF",
@@ -1591,12 +1592,13 @@
      "w": 1664,
      "h": 150,
      "html": "진행 순서 · 120분",
-     "fs": 56,
+     "fs": 62,
      "color": "title",
-     "weight": 700,
+     "weight": 800,
      "align": "left",
-     "lh": 1.22,
-     "anim": "fade"
+     "lh": 1.2,
+     "anim": "mask",
+     "ls": -0.025
     },
     {
      "id": "s0087",
@@ -1628,7 +1630,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 1,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0089",
@@ -1644,7 +1646,7 @@
      "align": "left",
      "lh": 1.6,
      "step": 1,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0090",
@@ -1660,7 +1662,7 @@
      "align": "left",
      "lh": 1.5,
      "step": 1,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0091",
@@ -1692,7 +1694,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 2,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0093",
@@ -1708,7 +1710,7 @@
      "align": "left",
      "lh": 1.6,
      "step": 2,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0094",
@@ -1724,7 +1726,7 @@
      "align": "left",
      "lh": 1.5,
      "step": 2,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0095",
@@ -1751,12 +1753,12 @@
      "h": 76,
      "html": "84분",
      "fs": 44,
-     "color": "#FF9A4D",
+     "color": "#E8A45C",
      "weight": 700,
      "align": "left",
      "lh": 1.4,
      "step": 3,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0097",
@@ -1772,7 +1774,7 @@
      "align": "left",
      "lh": 1.6,
      "step": 3,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0098",
@@ -1788,7 +1790,7 @@
      "align": "left",
      "lh": 1.5,
      "step": 3,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0099",
@@ -1820,7 +1822,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 4,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0101",
@@ -1836,7 +1838,7 @@
      "align": "left",
      "lh": 1.6,
      "step": 4,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0102",
@@ -1852,7 +1854,7 @@
      "align": "left",
      "lh": 1.5,
      "step": 4,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0106",
@@ -2454,10 +2456,11 @@
      "html": "1부 · 비치 대상",
      "fs": 24,
      "color": "#9AA7BA",
-     "weight": 700,
+     "weight": 600,
      "align": "left",
      "lh": 1.4,
-     "anim": "fade"
+     "ls": 0.18,
+     "anim": "rise"
     },
     {
      "id": "s0155",
@@ -2467,12 +2470,13 @@
      "w": 1300,
      "h": 150,
      "html": "공기호흡기를 둬야 하는 건물",
-     "fs": 56,
+     "fs": 62,
      "color": "title",
-     "weight": 700,
+     "weight": 800,
      "align": "left",
-     "lh": 1.22,
-     "anim": "fade"
+     "lh": 1.2,
+     "anim": "mask",
+     "ls": -0.025
     },
     {
      "id": "s0135",
@@ -2519,7 +2523,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 1,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0138",
@@ -2535,7 +2539,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 1,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0139",
@@ -2567,7 +2571,7 @@
      "align": "left",
      "lh": 1.6,
      "step": 1,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0141",
@@ -2614,7 +2618,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 2,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0144",
@@ -2630,7 +2634,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 2,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0145",
@@ -2662,7 +2666,7 @@
      "align": "left",
      "lh": 1.6,
      "step": 2,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0147",
@@ -2709,7 +2713,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 3,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0150",
@@ -2725,7 +2729,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 3,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0151",
@@ -2735,7 +2739,7 @@
      "w": 60,
      "h": 4,
      "shape": "rect",
-     "fill": "#C8621E",
+     "fill": "#E8A45C",
      "html": "",
      "fs": 28,
      "color": "#FFFFFF",
@@ -2757,7 +2761,7 @@
      "align": "left",
      "lh": 1.6,
      "step": 3,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0157",
@@ -6543,10 +6547,11 @@
      "html": "3부 · 점검과 관리",
      "fs": 24,
      "color": "#9AA7BA",
-     "weight": 700,
+     "weight": 600,
      "align": "left",
      "lh": 1.4,
-     "anim": "fade"
+     "ls": 0.18,
+     "anim": "rise"
     },
     {
      "id": "s0399",
@@ -6556,12 +6561,13 @@
      "w": 1300,
      "h": 150,
      "html": "보관함 점검 — 열기 전에 볼 것",
-     "fs": 56,
+     "fs": 62,
      "color": "title",
-     "weight": 700,
+     "weight": 800,
      "align": "left",
-     "lh": 1.22,
-     "anim": "fade"
+     "lh": 1.2,
+     "anim": "mask",
+     "ls": -0.025
     },
     {
      "id": "s0368",
@@ -6576,7 +6582,7 @@
      "weight": 700,
      "align": "left",
      "lh": 1.4,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0369",
@@ -6609,7 +6615,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 1,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.18
     },
     {
@@ -6626,7 +6632,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 1,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.18
     },
     {
@@ -6660,7 +6666,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 1,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.34
     },
     {
@@ -6677,7 +6683,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 1,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.34
     },
     {
@@ -6711,7 +6717,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 1,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.5
     },
     {
@@ -6728,7 +6734,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 1,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.5
     },
     {
@@ -6762,7 +6768,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 1,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.66
     },
     {
@@ -6779,7 +6785,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 1,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.66
     },
     {
@@ -6813,7 +6819,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 1,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.82
     },
     {
@@ -6830,7 +6836,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 1,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.82
     },
     {
@@ -6863,7 +6869,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 2,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0391",
@@ -6879,7 +6885,7 @@
      "align": "left",
      "lh": 1.5,
      "step": 2,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0392",
@@ -6895,7 +6901,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 2,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0393",
@@ -6927,7 +6933,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 3,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0395",
@@ -6943,7 +6949,7 @@
      "align": "left",
      "lh": 1.5,
      "step": 3,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0396",
@@ -6959,7 +6965,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 3,
-     "anim": "fade"
+     "anim": "rise"
     }
    ],
    "notes": "[시간] 2분 · 클릭 3번\n(클릭) \"자체점검표에서 인명구조기구는 네 줄입니다. 쉽게 꺼낼 수 있는지, 표지가 있는지, 변형 · 손상이 없는지, 종류와 개수가 맞는지. 이산화탄소소화설비가 있으면 출입구 바깥 공기호흡기도 봅니다.\" (● 표시 20-E-004 는 종합점검 항목)\n(클릭) \"용기는 고압가스 용기라 재검사를 받습니다. 만든 지 10년 이하면 5년마다, 10년이 넘으면 3년마다입니다.\"\n(클릭) \"보관은 점검 · 세척 · 건조한 뒤, 40도 이하의 서늘한 곳에, 완전히 충전한 상태로 둡니다.\"\n[출처] 「소방시설 자체점검사항 등에 관한 고시」(소방청고시 제2022-71호) 별지 제4호서식 20-E-001~004 · 9-N-003 / 「고압가스 안전관리법 시행규칙」(산업통상부령 제15호, 2026. 6. 11. 시행) 제39조 · 별표 22(이음매 없는 용기 · 복합재료 용기 500 L 미만) / 중앙소방학교 2026 공통교재 「화재대응능력 2급」 138~139쪽\n[확인 필요] 복합재료 용기의 사용 연한(폐기 기준)은 제품 · 허가 조건마다 다름 — 제조사 · 검사기관 확인\n[배경 그림] AI로 만든 상황 예시. 장비 구조와 조작법은 실물과 제조사 설명서로 확인합니다.\n[질문] 오늘 발견한 이상을 그대로 두지 않으려면? 위치와 이상 내용을 기록하고 담당자에게 알린 뒤 조치 결과까지 확인합니다.\n[V3 시안] 현장 마감(plain) — 배지 · 유리 카드 · 빛 · 숫자 굴리기 · 제목 칠하기 덜어 냄, 강조색 한 군데(2026-12-22)",
@@ -9659,10 +9665,11 @@
      "html": "4부 · 안전 수칙",
      "fs": 24,
      "color": "#9AA7BA",
-     "weight": 700,
+     "weight": 600,
      "align": "left",
      "lh": 1.4,
-     "anim": "fade"
+     "ls": 0.18,
+     "anim": "rise"
     },
     {
      "id": "s0576",
@@ -9672,12 +9679,13 @@
      "w": 1300,
      "h": 150,
      "html": "실습 안전 수칙",
-     "fs": 56,
+     "fs": 62,
      "color": "title",
-     "weight": 700,
+     "weight": 800,
      "align": "left",
-     "lh": 1.22,
-     "anim": "fade"
+     "lh": 1.2,
+     "anim": "mask",
+     "ls": -0.025
     },
     {
      "id": "s0558",
@@ -9709,7 +9717,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 1,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0561",
@@ -9725,7 +9733,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 1,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0562",
@@ -9752,12 +9760,12 @@
      "h": 60,
      "html": "즉시 중지",
      "fs": 34,
-     "color": "#FF9A4D",
+     "color": "#E8A45C",
      "weight": 700,
      "align": "left",
      "lh": 1.4,
      "step": 2,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0565",
@@ -9773,7 +9781,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 2,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0566",
@@ -9805,7 +9813,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 3,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0569",
@@ -9821,7 +9829,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 3,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0570",
@@ -9853,7 +9861,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 4,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "s0573",
@@ -9869,7 +9877,7 @@
      "align": "left",
      "lh": 1.4,
      "step": 4,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "sfkey",
@@ -11454,10 +11462,11 @@
      "html": "정리 · 꼭 기억할 숫자",
      "fs": 24,
      "color": "#9AA7BA",
-     "weight": 700,
+     "weight": 600,
      "align": "left",
      "lh": 1.4,
-     "anim": "fade"
+     "ls": 0.18,
+     "anim": "rise"
     },
     {
      "id": "nmtitle",
@@ -11467,12 +11476,13 @@
      "w": 1300,
      "h": 150,
      "html": "꼭 기억할 숫자 여덟 개",
-     "fs": 56,
+     "fs": 62,
      "color": "title",
-     "weight": 700,
+     "weight": 800,
      "align": "left",
-     "lh": 1.22,
-     "anim": "fade"
+     "lh": 1.2,
+     "anim": "mask",
+     "ls": -0.025
     },
     {
      "id": "nmlab0",
@@ -11487,7 +11497,7 @@
      "color": "#9AA7BA",
      "align": "left",
      "step": 1,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "nm0t0",
@@ -11520,7 +11530,7 @@
      "align": "left",
      "lh": 1.15,
      "step": 1,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.1
     },
     {
@@ -11537,7 +11547,7 @@
      "align": "left",
      "lh": 1.3,
      "step": 1,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.2
     },
     {
@@ -11553,7 +11563,7 @@
      "color": "muted",
      "align": "left",
      "step": 1,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.3
     },
     {
@@ -11587,7 +11597,7 @@
      "align": "left",
      "lh": 1.15,
      "step": 1,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.19
     },
     {
@@ -11604,7 +11614,7 @@
      "align": "left",
      "lh": 1.3,
      "step": 1,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.29000000000000004
     },
     {
@@ -11620,7 +11630,7 @@
      "color": "muted",
      "align": "left",
      "step": 1,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.39
     },
     {
@@ -11654,7 +11664,7 @@
      "align": "left",
      "lh": 1.15,
      "step": 1,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.28
     },
     {
@@ -11671,7 +11681,7 @@
      "align": "left",
      "lh": 1.3,
      "step": 1,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.38
     },
     {
@@ -11687,7 +11697,7 @@
      "color": "muted",
      "align": "left",
      "step": 1,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.48
     },
     {
@@ -11721,7 +11731,7 @@
      "align": "left",
      "lh": 1.15,
      "step": 1,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.37
     },
     {
@@ -11738,7 +11748,7 @@
      "align": "left",
      "lh": 1.3,
      "step": 1,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.47000000000000003
     },
     {
@@ -11754,7 +11764,7 @@
      "color": "muted",
      "align": "left",
      "step": 1,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.5700000000000001
     },
     {
@@ -11770,7 +11780,7 @@
      "color": "#9AA7BA",
      "align": "left",
      "step": 2,
-     "anim": "fade"
+     "anim": "rise"
     },
     {
      "id": "nm1t0",
@@ -11803,7 +11813,7 @@
      "align": "left",
      "lh": 1.15,
      "step": 2,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.1
     },
     {
@@ -11820,7 +11830,7 @@
      "align": "left",
      "lh": 1.3,
      "step": 2,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.2
     },
     {
@@ -11836,7 +11846,7 @@
      "color": "muted",
      "align": "left",
      "step": 2,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.3
     },
     {
@@ -11866,11 +11876,11 @@
      "h": 110,
      "fs": 92,
      "weight": 800,
-     "color": "#FF9A4D",
+     "color": "#E8A45C",
      "align": "left",
      "lh": 1.15,
      "step": 2,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.19
     },
     {
@@ -11887,7 +11897,7 @@
      "align": "left",
      "lh": 1.3,
      "step": 2,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.29000000000000004
     },
     {
@@ -11903,7 +11913,7 @@
      "color": "muted",
      "align": "left",
      "step": 2,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.39
     },
     {
@@ -11937,7 +11947,7 @@
      "align": "left",
      "lh": 1.15,
      "step": 2,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.28
     },
     {
@@ -11954,7 +11964,7 @@
      "align": "left",
      "lh": 1.3,
      "step": 2,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.38
     },
     {
@@ -11970,7 +11980,7 @@
      "color": "muted",
      "align": "left",
      "step": 2,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.48
     },
     {
@@ -12004,7 +12014,7 @@
      "align": "left",
      "lh": 1.15,
      "step": 2,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.37
     },
     {
@@ -12021,7 +12031,7 @@
      "align": "left",
      "lh": 1.3,
      "step": 2,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.47000000000000003
     },
     {
@@ -12037,7 +12047,7 @@
      "color": "muted",
      "align": "left",
      "step": 2,
-     "anim": "fade",
+     "anim": "rise",
      "delay": 0.5700000000000001
     },
     {

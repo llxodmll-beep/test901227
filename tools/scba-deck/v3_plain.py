@@ -4,7 +4,7 @@ import json, re, time, sys
 SRC = 'taestep/decks/공기호흡기 착용 이론 · 실습 (소방안전관리자 120분) V2.json'
 NAME = '공기호흡기 착용 이론 · 실습 (소방안전관리자 120분) V3'
 DST = f'taestep/decks/{NAME}.json'
-ORANGE = '#FF9A4D'
+ORANGE = '#E8A45C'   # 차분한 호박색(채도를 낮춘 주황)
 MUTED = '#9AA7BA'
 
 d = json.load(open(SRC, encoding='utf-8'))
@@ -29,11 +29,14 @@ def plain(s, title=None, keep=()):
         if i in ('hdline', 'hdbadge') or (e['type'] == 'shape' and e.get('y', 999) < 100 and e.get('fill') == '#163A68'):
             continue                                   # 오른쪽 위 배지 · 주황 짧은 선 삭제
         if i == 'hdkick':
-            e['color'] = MUTED; e.pop('ls', None); e['x'] = 128
+            e['color'] = MUTED; e['ls'] = 0.18; e['x'] = 128; e['weight'] = 600
         e.pop('look', None); e.pop('count', None); e.pop('emph', None); e.pop('idle', None)
         if e.get('font') == 'mono': e.pop('font')
-        if e.get('anim') not in (None, 'none'): e['anim'] = 'fade'
+        if e.get('anim') not in (None, 'none'):
+            e['anim'] = 'mask' if (e['type'] == 'text' and e.get('fs') == 56) else ('fade' if e['type'] == 'shape' else 'rise')
         e.pop('dur', None)
+        if e['type'] == 'text' and e.get('fs') == 56:          # 제목: 요즘 고딕(Pretendard) 굵게 · 자간 좁게(명조 · 궁서 느낌 금지 — 사용자 지시)
+            e['fs'] = 62; e['lh'] = 1.2; e['weight'] = 800; e['ls'] = -0.025; e['_t'] = 1
         if e.get('html') and i not in keep:
             h = strip_color(e['html']).replace('<mark>', '').replace('</mark>', '')
             h = re.sub(r'<span data-count="[^"]*">([^<]*)</span>', r'\1', h)
@@ -44,7 +47,7 @@ def plain(s, title=None, keep=()):
     s['els'] = out
     if title:
         for e in out:
-            if e['type'] == 'text' and e.get('fs') == 56: e['html'] = title
+            if e.pop('_t', None): e['html'] = title
     return s
 
 S = {s['id']: s for s in d['slides']}
@@ -53,7 +56,7 @@ S = {s['id']: s for s in d['slides']}
 s = plain(S['agenda'], '진행 순서 · 120분')
 for e in s['els']:
     if e['id'] in ('agbar0', 'agbar1', 'agbar3'): e['fill'] = '#3A4558'; e['color'] = '#FFFFFF'
-    if e['id'] == 'agbar2': e['fill'] = '#C8621E'
+    if e['id'] == 'agbar2': e['fill'] = '#B9773A'
     if e['id'] in ('s0088', 's0092', 's0100'): e['color'] = 'title'
     if e['id'] == 's0096': e['color'] = ORANGE
     if e['id'] == 's0098': e['color'] = 'fg'
@@ -66,7 +69,7 @@ for e in s['els']:
         e['type'] = 'text'; e.pop('shape', None); e.pop('fill', None); e.pop('radius', None)
         e['html'] = {'s0136': '01', 's0142': '02', 's0148': '03'}[e['id']]; e['color'] = MUTED; e['align'] = 'left'; e['fs'] = 26
     if e['id'] in ('s0139', 's0145'): e['fill'] = '#3A4558'
-    if e['id'] == 's0151': e['fill'] = '#C8621E'
+    if e['id'] == 's0151': e['fill'] = ORANGE
     if e['id'] == 's0157': e['html'] = '<b>활동지 1번</b>　아는 건물 하나를 떠올려 해당되는지 판단해 보십시오.'
 
 # 17장 — 보관함 점검: 체크 동그라미 삭제, 번호는 회색, 오른쪽 두 상자 제목 흰색, 강조는 '5년마다' 하나만
