@@ -22,19 +22,17 @@ jobs:
               } catch { "$k try $t : $_"; Start-Sleep 4 }
             }
           }
-          G 'ordin.js' ($B + 'LSW/assets/js/ordin/ordin.js')
-          G 'ordinOutPutJoNew.js' ($B + 'LSW/assets/js/ordin/ordinOutPutJoNew.js')
-          $ref = $B + '자치법규/' + (E '인천광역시 행정기구 설치 조례')
-          G 'r1.html' ($B + 'LSW/ordinInfoR.do') 'ordinSeq=2160889&chrClsCd=010202&gubun=ELIS' $ref
-          G 'r2.html' ($B + 'LSW/ordinInfoR.do') 'ordinSeq=2160889&ordinId=2112013&chrClsCd=010202&gubun=ELIS&docCls=&joNo=&joBrNo=&paras=&viewCls=&urlMode=&preview=' $ref
-          G 'r3.html' ($B + 'LSW/ordinInfoR.do') 'ordinSeq=2160889' $ref
-          # 소방 관련 조례 하나 더(별표가 있는 것)
-          G 'k-fire.html' ($B + '자치법규/' + (E '인천광역시 화재예방 조례'))
-          # 인천광역시 전체 목록(본청 · 구 · 군)
-          for ($pg = 1; $pg -le 40; $pg++) {
-            G "list$pg.html" ($B + 'LSW/ordinSc.do?menuId=3&subMenuId=27&tabMenuId=139&outmax=150&pg=' + $pg + '&query=' + (E '인천광역시'))
-            $c = [regex]::Matches((Get-Content "p\list$pg.html" -Raw), "ordinInfPop\('").Count
-            "page $pg rows $c"
+          $S = $B + 'LSW/ordinSc.do?menuId=3&subMenuId=27&tabMenuId=139&outmax=150'
+          G 'area.xml' ($B + 'LSW/AreaListR.do?keyCd=6280000') 'x=1' ($S)
+          G 'v1.html' ($S + '&pg=1&ordinAreaCd=6280000&orgAreaCd=6280000&query=')
+          G 'v2.html' ($S + '&pg=1&ordinAreaCd=6280000&orgAreaCd=6280000&query=' + (E '인천광역시'))
+          G 'v3.html' ($S + '&pg=1&ordinAreaCd=6280000&query=')
+          foreach ($v in 'v1','v2','v3') { $h = Get-Content "p\$v.html" -Raw; "$v rows " + [regex]::Matches($h, "ordinInfPop\('").Count + " total " + [regex]::Match($h, '총 <span>([^<]*)').Groups[1].Value }
+          $best = 'v1'; foreach ($v in 'v2','v3') { }
+          for ($pg = 1; $pg -le 12; $pg++) {
+            G "inc$pg.html" ($S + '&pg=' + $pg + '&ordinAreaCd=6280000&orgAreaCd=6280000&query=')
+            $c = [regex]::Matches((Get-Content "p\inc$pg.html" -Raw), "ordinInfPop\('").Count
+            "inc page $pg rows $c"
             if ($c -lt 150) { break }
           }
           Compress-Archive p\* probe.zip -Force
