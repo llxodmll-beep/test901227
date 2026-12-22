@@ -13,26 +13,30 @@ jobs:
           New-Item -ItemType Directory -Force p | Out-Null
           $B = 'https://www.law.go.kr/'
           function E($s) { [Uri]::EscapeDataString($s) }
-          $urls = [ordered]@{
-            'a-rule-of-ord' = $B + '자치법규/' + (E '인천광역시 행정기구 설치 조례 시행규칙')
-            'b-ord'         = $B + '자치법규/' + (E '인천광역시 행정기구 설치 조례')
-            'c-ord-jo'      = $B + '자치법규/' + (E '인천광역시 행정기구 설치 조례') + '/' + (E '제3조')
-            'd-search'      = $B + 'LSW/ordinSc.do?menuId=3&subMenuId=27&tabMenuId=139&query=' + (E '인천광역시 행정기구')
-            'e-search2'     = $B + 'LSW/ordinSc.do?menuId=3&subMenuId=27&tabMenuId=139&outmax=150&pg=1&query=' + (E '소방')
-            'f-search3'     = $B + 'LSW/ordinSc.do?menuId=3&subMenuId=27&tabMenuId=139&outmax=150&pg=1&query=' + (E '인천광역시 소방')
-            'g-main'        = $B + 'LSW/ordinMain.do'
-          }
-          foreach ($k in $urls.Keys) {
+          function G($k, $u, $post, $ref) {
             for ($t = 0; $t -lt 4; $t++) {
-              try { $r = Invoke-WebRequest $urls[$k] -UserAgent 'Mozilla/5.0' -TimeoutSec 60 -MaximumRedirection 5; [IO.File]::WriteAllText("p\$k.html", $r.Content); "$k $($r.StatusCode) $($r.Content.Length)"; break } catch { "$k try $t : $_"; Start-Sleep 4 }
+              try {
+                if ($post) { $r = Invoke-WebRequest $u -Method Post -Body $post -ContentType 'application/x-www-form-urlencoded; charset=UTF-8' -Headers @{ Referer = $ref; 'X-Requested-With' = 'XMLHttpRequest' } -UserAgent 'Mozilla/5.0' -TimeoutSec 60 }
+                else { $r = Invoke-WebRequest $u -UserAgent 'Mozilla/5.0' -TimeoutSec 60 }
+                [IO.File]::WriteAllText("p\$k", $r.Content); "$k $($r.StatusCode) $($r.Content.Length)"; return
+              } catch { "$k try $t : $_"; Start-Sleep 4 }
             }
           }
-          # 본문 페이지가 부르는 .do 를 찾아 그 JS 도 받는다
-          $js = @()
-          foreach ($f in Get-ChildItem p\*.html) { $js += [regex]::Matches((Get-Content $f -Raw), 'src="(/LSW/[^"]+\.js)[^"]*"') | ForEach-Object { $_.Groups[1].Value } }
-          $js = $js | Sort-Object -Unique | Where-Object { $_ -match 'ordin|common|lsInfo|elis' } | Select-Object -First 12
-          $i = 0
-          foreach ($j in $js) { $i++; try { $r = Invoke-WebRequest ($B.TrimEnd('/') + $j) -UserAgent 'Mozilla/5.0' -TimeoutSec 60; [IO.File]::WriteAllText("p\js$i-" + ($j -replace '[^A-Za-z0-9.]', '_'), $r.Content); "js $j $($r.Content.Length)" } catch { "js $j : $_" } }
+          G 'ordin.js' ($B + 'LSW/assets/js/ordin/ordin.js')
+          G 'ordinOutPutJoNew.js' ($B + 'LSW/assets/js/ordin/ordinOutPutJoNew.js')
+          $ref = $B + '자치법규/' + (E '인천광역시 행정기구 설치 조례')
+          G 'r1.html' ($B + 'LSW/ordinInfoR.do') 'ordinSeq=2160889&chrClsCd=010202&gubun=ELIS' $ref
+          G 'r2.html' ($B + 'LSW/ordinInfoR.do') 'ordinSeq=2160889&ordinId=2112013&chrClsCd=010202&gubun=ELIS&docCls=&joNo=&joBrNo=&paras=&viewCls=&urlMode=&preview=' $ref
+          G 'r3.html' ($B + 'LSW/ordinInfoR.do') 'ordinSeq=2160889' $ref
+          # 소방 관련 조례 하나 더(별표가 있는 것)
+          G 'k-fire.html' ($B + '자치법규/' + (E '인천광역시 화재예방 조례'))
+          # 인천광역시 전체 목록(본청 · 구 · 군)
+          for ($pg = 1; $pg -le 40; $pg++) {
+            G "list$pg.html" ($B + 'LSW/ordinSc.do?menuId=3&subMenuId=27&tabMenuId=139&outmax=150&pg=' + $pg + '&query=' + (E '인천광역시'))
+            $c = [regex]::Matches((Get-Content "p\list$pg.html" -Raw), "ordinInfPop\('").Count
+            "page $pg rows $c"
+            if ($c -lt 150) { break }
+          }
           Compress-Archive p\* probe.zip -Force
           $b64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes('probe.zip'))
           "ZIPBEGIN"
