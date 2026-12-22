@@ -108,7 +108,17 @@ def p2fx(s):
     if '[V3 다듬기 2장 · 움직임]' not in s['notes']:
         s['notes'] += '\n[V3 다듬기 2장 · 움직임] 사진 천천히 다가옴 · 이름과 「인천119대상」 한 글자씩 · 숫자 11 · 16 · 2026 계수기처럼 굴러 멈춤 · 수상 사진 왼쪽부터 열림 · 「지금」 점 두근(2026-12-22)'
 
-FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s))}
+def p2color(s):
+    """2장 글씨색 두 단계(2026-12-22 사용자 결정): 흰색(이름 · 제목 · 숫자 · 수상명 · 연도) + 회색 한 가지(나머지), 호박색은 밑줄 · 차오르는 선 · 「지금」 점만."""
+    WHITE = {'s2-name', 's2-title-1', 's2-award-title', 's2-ai-title', 's2-career-now'} | {f's2-career-date-{k}' for k in range(7)}
+    GRAY = '#AEB8C6'
+    for e in s['els']:
+        if e['type'] != 'text': continue
+        e['color'] = '#FFFFFF' if e['id'] in WHITE else GRAY
+    if '[V3 다듬기 2장 · 글씨색]' not in s['notes']:
+        s['notes'] += '\n[V3 다듬기 2장 · 글씨색] 흰색 + 회색(#AEB8C6) 두 단계, 호박색은 「교육으로.」 밑줄 · 타임라인 차오르는 선 · 「지금」 점만(2026-12-22)'
+
+FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2color(s))}
 raw = open(P, encoding='utf-8').read(); d = json.loads(raw)
 for n in map(int, sys.argv[1:]): FIX[n](d['slides'][n - 1])
 open(P, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + ('\n' if raw.endswith('\n') else ''))
