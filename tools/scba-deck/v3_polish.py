@@ -171,7 +171,37 @@ def p3(s):
     if '[V3 다듬기 3장]' not in s['notes']:
         s['notes'] += '\n[V3 다듬기 3장] 제목 흰색 + 「어디에」 호박색 밑줄(그어짐) · 빈 줄 없앰 · 꼬리표 「첫 질문」만 · 클릭 1 「01 보관함 위치를 안다 — 손 들기」, 클릭 2 「02 직접 써 본 적이 있다 — 손 그대로」(글자 한 자씩 · 가는 선 그어짐) · 배경 면체 천천히 다가옴(2026-12-22)'
 
-FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s)), 3: p3}
+def p4(s):
+    """4장 진행 순서(2026-12-22): 꼬리표 = 제목 반복 · 굵은 주황 막대 · 빈 카드 → 메시지 제목 + 가는 시간 막대 + 줄 목록, 숫자 굴림."""
+    W, G, A = '#FFFFFF', '#AEB8C6', '#E8A45C'
+    s['bg'].update(motion='zoom-in', speed=0.35, amt=0.3)
+    els = [
+        dict(id='s4-k', type='text', x=128, y=62, w=900, h=36, html='진행 순서 · 120분', fs=24, color=G, weight=600, align='left', lh=1.4, ls=0.18, anim='rise'),
+        dict(id='s4-t', type='text', x=128, y=104, w=1500, h=90, html='120분 가운데 84분은 직접 써 봅니다', fs=62, color=W, weight=800, align='left', lh=1.25, ls=-0.03, anim='mask', delay=0.15),
+    ]
+    ROWS = [('24', '이론', '왜 · 어디에 · 어떻게 · 주의 · 시범', 128, 328),
+            ('4', '실습 안내', '레인 · 순번 · 레인 카드 · 안전', 464, 55),
+            ('84', '실습 14차례', '이어달리기 · 6레인 · 차례당 6분', 527, 1148),
+            ('8', '정리', '활동지 풀이 · 질의 · 장비 정리', 1683, 109)]
+    for k, (n, name, desc, bx, bw) in enumerate(ROWS):
+        st = k + 1; y = 300 + k * 112; hot = n == '84'
+        els.append(dict(id=f's4-bg{k}', type='shape', x=bx, y=232, w=bw, h=10, shape='rect', fill='rgba(255,255,255,0.14)', html='', fs=24, color=W, radius=0, anim='fade', dur=0.5))
+        els.append(dict(id=f's4-b{k}', type='shape', x=bx, y=232, w=bw, h=10, shape='rect', fill=A if hot else '#8A96A8', html='', fs=24, color=W, radius=0, anim='wipe', dur=1.2 if hot else 0.6, step=st))
+        els.append(dict(id=f's4-r{k}', type='shape', x=128, y=y, w=1664, h=1, shape='rect', fill='rgba(255,255,255,0.16)', html='', fs=24, color=W, radius=0, anim='wipe', dur=0.8, step=st))
+        els.append(dict(id=f's4-n{k}', type='text', x=128, y=y + 18, w=240, h=76, html=f'<span data-count="{n}">{n}</span>분', count='odo', fs=52, color=A if hot else W, weight=800, align='left', lh=1.3, ls=-0.03, anim='rise', step=st, delay=0.1))
+        els.append(dict(id=f's4-m{k}', type='text', x=420, y=y + 26, w=440, h=60, html=name, fs=38, color=W, weight=700, align='left', lh=1.4, ls=-0.02, anim='rise', step=st, delay=0.2))
+        els.append(dict(id=f's4-d{k}', type='text', x=900, y=y + 34, w=760, h=48, html=desc, fs=28, color=G, weight=400, align='left', lh=1.5, anim='rise', step=st, delay=0.3))
+    els += [
+        dict(id='s4-r4', type='shape', x=128, y=748, w=1664, h=1, shape='rect', fill='rgba(255,255,255,0.16)', html='', fs=24, color=W, radius=0, anim='wipe', dur=0.8, step=4, delay=0.3),
+        dict(id='s4-gk', type='text', x=128, y=808, w=240, h=40, html='오늘 목표', fs=24, color=G, weight=600, align='left', lh=1.4, ls=0.18, anim='rise', step=4, delay=0.7),
+        dict(id='s4-g', type='text', x=420, y=796, w=1100, h=60, html='착용 · 상호 확인 · 중지 판단', fs=40, color=W, weight=800, align='left', lh=1.4, ls=-0.02, anim='rise', step=4, delay=0.8),
+        dict(id='s4-g2', type='text', x=420, y=862, w=1100, h=44, html='명찰의 레인 번호(1~6)와 순번을 확인해 두십시오.', fs=28, color=G, weight=400, align='left', lh=1.5, anim='rise', step=4, delay=0.95),
+    ]
+    s['els'] = els
+    if '[V3 다듬기 4장]' not in s['notes']:
+        s['notes'] += '\n[V3 다듬기 4장] 꼬리표와 같던 제목 → 「120분 가운데 84분은 직접 써 봅니다」 · 굵은 막대와 빈 카드 → 가는 시간 막대(클릭마다 그 구간이 그어짐, 실습만 호박색) + 줄 목록 · 시간 숫자 계수기처럼 굴러 멈춤 · 오늘 목표는 카드 없이 마지막 클릭에(2026-12-22)'
+
+FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s)), 3: p3, 4: p4}
 raw = open(P, encoding='utf-8').read(); d = json.loads(raw)
 for n in map(int, sys.argv[1:]): FIX[n](d['slides'][n - 1])
 open(P, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + ('\n' if raw.endswith('\n') else ''))
