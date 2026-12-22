@@ -215,7 +215,7 @@ for ($i = 0; $i -lt 15; $i++) {
   $g = WaitFor 'lawfind go ' 3000
   if ($g -and $g -notmatch 'go 제10조 ') { $jo1 = $g; break }
 }
-Check ($jo1 -and $jo1 -match 'lawfind go 제(\d+)조' -and [int]$Matches[1] -gt 10) "Enter → 다음 조문으로 넘어감 (got «$jo1»)"
+Check ($jo1 -and $jo1 -match 'lawfind go 제(\d+)조' -and [int]$Matches[1] -ne 10) "Enter → 다음 조문으로 넘어감(끝이면 처음으로) (got «$jo1»)"
 $fs = WaitFor 'lawfind show ' 3000
 Check ($fs -and $fs -match 'hl=ok') "넘어간 조문에서도 표시 (got «$fs»)"
 Start-Sleep -Milliseconds 500; Shot 'law-14-find-next'
@@ -244,6 +244,7 @@ Mark; [L]::Key(0x11, $false); Tap 0x46; [L]::Key(0x11, $true)
 $fo = WaitFor 'lawfind open' 2000
 $fq = WaitFor 'lawfind q=' 1500
 Check ($fo -and $fq -and $fq.Contains('q=사례금')) "다시 열면 앞 낱말 그대로 (got «$fq»)"
+Mark; Tap 0x1B; WaitFor 'lawfind close' 2000 | Out-Null
 Back 'find2'
 
 Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process -Force
