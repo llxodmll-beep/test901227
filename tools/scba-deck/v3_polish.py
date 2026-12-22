@@ -150,7 +150,28 @@ def p2tidy(s):
     s['notes'] = s['notes'].replace("「5회 표창」(근거: 「김태의 프로필」 교안 — 표창 5회 · 하트세이버 1회 · 브레인세이버 1회)", "「6회 표창」(본인 확인 2026-12-22 — 「김태의 프로필」 교안의 '표창 5회'는 그 전 기준)")
     s['notes'] = s['notes'].replace('인천119대상·특별승진·표창 5회·', '인천119대상·특별승진·표창 6회(본인 확인 2026-12-22)·')
 
-FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s))}
+def p3(s):
+    """3장 첫 질문(2026-12-22): 줄 사이 빈 줄 · 둘째 줄 통째 주황 · 꼬리표와 본문 반복 → 흰 제목 + 「어디에」 밑줄, 손 들기 두 단계를 클릭마다."""
+    s['bg'].update(motion='zoom-in', speed=0.35, amt=0.35)          # 면체 사진이 아주 천천히 다가옴
+    W, G = '#FFFFFF', '#AEB8C6'
+    s['els'] = [
+        dict(id='s3-k', type='text', x=128, y=236, w=700, h=40, html='첫 질문', fs=24, color=G, weight=600, align='left', lh=1.4, ls=0.18, anim='rise', delay=0.15),
+        dict(id='s3-t', type='text', x=128, y=290, w=940, h=250, html='일하는 건물의 공기호흡기,<br><u>어디에</u> 있는지 아십니까?', fs=84, color=W, weight=800, align='left', lh=1.22, ls=-0.035, anim='mask', delay=0.3, emph='under'),
+        dict(id='s3-r1', type='shape', x=128, y=640, w=760, h=1, shape='rect', fill='rgba(255,255,255,0.18)', html='', fs=24, color=W, radius=0, anim='wipe', dur=0.9, step=1),
+        dict(id='s3-n1', type='text', x=128, y=664, w=90, h=50, html='01', fs=30, color=G, weight=800, align='left', lh=1.4, font='mono', anim='rise', step=1, delay=0.15),
+        dict(id='s3-a1', type='text', x=220, y=660, w=520, h=50, html='보관함 위치를 안다', fs=34, color=W, weight=700, align='left', lh=1.4, anim='chars', step=1, delay=0.2),
+        dict(id='s3-h1', type='text', x=640, y=666, w=248, h=44, html='손 들기', fs=26, color=G, weight=500, align='right', lh=1.4, anim='rise', step=1, delay=0.7),
+        dict(id='s3-r2', type='shape', x=128, y=740, w=760, h=1, shape='rect', fill='rgba(255,255,255,0.18)', html='', fs=24, color=W, radius=0, anim='wipe', dur=0.9, step=2),
+        dict(id='s3-n2', type='text', x=128, y=764, w=90, h=50, html='02', fs=30, color=G, weight=800, align='left', lh=1.4, font='mono', anim='rise', step=2, delay=0.15),
+        dict(id='s3-a2', type='text', x=220, y=760, w=520, h=50, html='직접 써 본 적이 있다', fs=34, color=W, weight=700, align='left', lh=1.4, anim='chars', step=2, delay=0.2),
+        dict(id='s3-h2', type='text', x=640, y=766, w=248, h=44, html='손 그대로', fs=26, color=G, weight=500, align='right', lh=1.4, anim='rise', step=2, delay=0.7),
+        dict(id='s3-r3', type='shape', x=128, y=840, w=760, h=1, shape='rect', fill='rgba(255,255,255,0.18)', html='', fs=24, color=W, radius=0, anim='wipe', dur=0.9, step=2, delay=0.3),
+    ]
+    s['notes'] = s['notes'].replace('[시간] 소개 포함 1분 · 클릭 1번', '[시간] 소개 포함 1분 · 클릭 2번')
+    if '[V3 다듬기 3장]' not in s['notes']:
+        s['notes'] += '\n[V3 다듬기 3장] 제목 흰색 + 「어디에」 호박색 밑줄(그어짐) · 빈 줄 없앰 · 꼬리표 「첫 질문」만 · 클릭 1 「01 보관함 위치를 안다 — 손 들기」, 클릭 2 「02 직접 써 본 적이 있다 — 손 그대로」(글자 한 자씩 · 가는 선 그어짐) · 배경 면체 천천히 다가옴(2026-12-22)'
+
+FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s)), 3: p3}
 raw = open(P, encoding='utf-8').read(); d = json.loads(raw)
 for n in map(int, sys.argv[1:]): FIX[n](d['slides'][n - 1])
 open(P, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + ('\n' if raw.endswith('\n') else ''))
