@@ -115,6 +115,11 @@ def p2color(s):
     for e in s['els']:
         if e['type'] != 'text': continue
         e['color'] = '#FFFFFF' if e['id'] in WHITE else GRAY
+    E = {e['id']: e for e in s['els']}                                  # 밑줄 강조를 제목 → 「인천119대상」으로 옮김(사용자 지시)
+    E['s2-title-1']['html'] = E['s2-title-1']['html'].replace('<u>', '').replace('</u>', ''); E['s2-title-1'].pop('emph', None)
+    E['s2-award-title']['html'] = '<u>인천119대상</u>'; E['s2-award-title']['emph'] = 'under'
+    if '[V3 다듬기 2장 · 밑줄]' not in s['notes']:
+        s['notes'] += '\n[V3 다듬기 2장 · 밑줄] 호박색 밑줄을 제목 「교육으로.」에서 「인천119대상」으로 옮김(클릭 1에서 글자가 올라선 뒤 그어짐, 2026-12-22)'
     if '[V3 다듬기 2장 · 글씨색]' not in s['notes']:
         s['notes'] += '\n[V3 다듬기 2장 · 글씨색] 흰색 + 회색(#AEB8C6) 두 단계, 호박색은 「교육으로.」 밑줄 · 타임라인 차오르는 선 · 「지금」 점만(2026-12-22)'
 
