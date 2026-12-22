@@ -123,7 +123,32 @@ def p2color(s):
     if '[V3 다듬기 2장 · 글씨색]' not in s['notes']:
         s['notes'] += '\n[V3 다듬기 2장 · 글씨색] 흰색 + 회색(#AEB8C6) 두 단계, 호박색은 「교육으로.」 밑줄 · 타임라인 차오르는 선 · 「지금」 점만(2026-12-22)'
 
-FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2color(s))}
+def p2tidy(s):
+    """2장 다듬기(2026-12-22 사용자 선택): 숫자 줄 겹침 정리 · AI 챌린지 줄 두 칸 · 아래 여백."""
+    E = {e['id']: e for e in s['els']}; X = 760
+    # ① 숫자 줄 셋째: 「2026 인천119대상」(아래 수상과 겹침) → 「5회 표창」(근거: 김태의 프로필 교안 — 표창 5회 · 하트세이버 1회 · 브레인세이버 1회)
+    E['s2-stat-2']['html'] = '<span style="font-size:56px;font-weight:800;color:#FFFFFF;letter-spacing:-0.03em"><span data-count="5">5</span>회</span>&nbsp;&nbsp;표창'
+    # ② AI 챌린지 · 드론 체계를 두 칸으로
+    a, b = E['s2-ai-title'], E['s2-ai-sub']
+    a.update(x=X + 282, w=400, fs=26, html='119 AI 챌린지 공동 대상')
+    b.update(x=X + 282, w=400, html='AI 지휘역량강화 플랫폼 「S·A·CH·IL」')
+    i = s['els'].index(b)
+    s['els'][i + 1:i + 1] = [
+        dict(a, id='s2-drone-title', x=X + 712, w=400, html='전국 최초 드론 지휘 4단계 체계', delay=a.get('delay', 0) + 0.12),
+        dict(b, id='s2-drone-sub', x=X + 712, w=400, html='지휘역량강화센터 교육체계', delay=b.get('delay', 0) + 0.12),
+        dict(type='shape', id='s2-ai-sep', x=X + 690, y=a['y'] + 6, w=1, h=66, shape='rect', fill='rgba(255,255,255,0.16)', html='', fs=24, color='#FFFFFF', radius=0, anim='fade', step=1, delay=0.45),
+    ]
+    # ③ 아래 여백: 타임라인 14 올림, 자격은 한 줄 묶음(꼬리표 왼쪽 + 세 칸)
+    for e in s['els']:
+        if e['id'].startswith('s2-career'): e['y'] = round(e['y'] - 14, 1)
+    E['s2-lic-rule']['y'] = 898
+    E['s2-lic-label'].update(y=926, w=200, h=76, html='전문자격<br>16개', lh=1.5)
+    for k, x in enumerate((X + 210, X + 520, X + 830)): E[f's2-lic-b{k}'].update(x=x, y=926, w=300)
+    if '[V3 다듬기 2장 · 정리]' not in s['notes']:
+        s['notes'] += '\n[V3 다듬기 2장 · 정리] 숫자 줄 셋째 「2026 인천119대상」 → 「5회 표창」(근거: 「김태의 프로필」 교안 — 표창 5회 · 하트세이버 1회 · 브레인세이버 1회) · AI 챌린지와 드론 4단계 체계를 두 칸으로 · 타임라인 올리고 자격을 한 줄로 묶어 아래 여백 확보(2026-12-22)'
+    s['notes'] = s['notes'].replace('11년 현장 경력 · 16개 전문자격 · 2026 인천119대상', '11년 현장 경력 · 16개 전문자격 · 5회 표창')
+
+FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s))}
 raw = open(P, encoding='utf-8').read(); d = json.loads(raw)
 for n in map(int, sys.argv[1:]): FIX[n](d['slides'][n - 1])
 open(P, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + ('\n' if raw.endswith('\n') else ''))
