@@ -478,6 +478,8 @@ namespace TaeTools
             }
             else { liveKey = null; liveT.Stop(); }
             string selUrl = keep && list.SelectedIndex >= 0 && list.SelectedIndex < rows.Count ? rows[list.SelectedIndex].Url : null;
+            // 검색 결과가 늦게 왔을 때: 저절로 골라 둔 맨 윗줄이 「이름에서 찾기」 같은 찾기 줄이면 놓아 두지 않고 새로 온 첫 결과를 고른다(Enter = 가장 맞는 것)
+            if (selUrl != null && list.SelectedIndex == FirstSel() && !rows[list.SelectedIndex].Opens && rows[list.SelectedIndex].Kind != "rfile") selUrl = null;
             int top = list.TopIndex;
             rows = LawBook.Rows(box.Text, store.Favs, store.Recents, live, state);
             list.BeginUpdate();

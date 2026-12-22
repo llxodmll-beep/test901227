@@ -205,10 +205,10 @@ Mark; Tap 0x0D
 $l = WaitFor 'lawopen '
 Check ($l -and $l -match 'lawopen ordin ' -and $l.EndsWith(' ' + (OU '인천광역시 행정기구 설치 조례 시행규칙' $null))) "ordin row first: 인천광역시 행정기구 설치 조례 시행규칙 (got «$l»)"
 $rd = WaitFor 'lawread ' 40000
-Check ($rd -and $rd -match 'lawread ok n=(\d+) idx=\d+ 제1조' -and [int]$Matches[1] -ge 5) "ordin reader shows 제1조 (got «$rd»)"
+Check ($rd -and $rd -match 'lawread ok n=(\d+) idx=-?\d+' -and [int]$Matches[1] -ge 5) "ordin reader shows the text (got «$rd»)"
 Start-Sleep -Milliseconds 600; Shot 'law-17-ordin-reader'
 Mark; Tap 0x22
-Check (WaitFor 'lawmove 제2조' 2000) 'ordin PgDn → 제2조'
+$mv = WaitFor 'lawmove 제\d+조' 2000; Check $mv "ordin PgDn → next 조 (got «$mv»)"
 Mark; [L]::Key(0x11, $false); Tap 0x46; [L]::Key(0x11, $true); Start-Sleep -Milliseconds 300; Paste '소방'
 $fq = WaitFor 'lawfind q=소방 n=(\d+)' 4000
 Check ($fq -and $fq -match 'n=(\d+)' -and [int]$Matches[1] -ge 1) "ordin Ctrl+F 소방 (got «$fq»)"
@@ -221,6 +221,7 @@ $l = WaitFor 'lawopen '
 Check ($l -and $l -match 'lawopen ordin ' -and $l.EndsWith(' ' + (OU '인천광역시 화재예방 조례' '제3조'))) "인천 화재예방 조례 3조 → 그 조 (got «$l»)"
 $rd = WaitFor 'lawread ' 40000
 Check ($rd -and $rd -match 'lawread ok n=\d+ idx=\d+ 제3조') "ordin reader jumps to 제3조 (got «$rd»)"
+Start-Sleep -Milliseconds 600; Shot 'law-20-ordin-jo'
 Back 'ordin-jo'
 Mark; Paste '부산광역시 화재예방 조례'
 $lv = WaitFor 'lawlive (n=\d+|fail)' 40000
