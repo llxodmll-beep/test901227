@@ -20,7 +20,50 @@ def p1(s):
                                     "1급 · 2급반은 표지 맨 위 꼬리표의 「소방안전관리자반」을 「소방안전관리자 1급반」처럼 고쳐 씀") + \
         '\n[V3 다듬기 1장] 꼬리표 두 줄 → 한 줄, 시간 내역 · 「대상/시간」 견출 틀 빼고 한 줄 정보로, 제목 빈 줄 없앰, 강조는 「내 손으로」 아래 호박색 밑줄이 그어짐(2026-12-22)'
 
-FIX = {1: p1}
+def p2(s):
+    """교수요원: 영어 꼬리표 · 작은 글씨(12~21) · 금/주황 두 강조색 · 연혁 점선 · 자격 16개 나열 → 한국어 · 24 이상 · 강조 한 곳 · 핵심만."""
+    old = {e['id']: e for e in s['els']}
+    s['finish'] = 'plain'; s['tr'] = 'fade'
+    s['bg'] = {'off': True, 'fill': '#080D14'}
+    def T(i, x, y, w, h, html, fs, color='#FFFFFF', weight=500, **k):
+        e = dict(id=i, type='text', x=x, y=y, w=w, h=h, html=html, fs=fs, color=color, weight=weight, align='left', lh=k.pop('lh', 1.4), anim=k.pop('anim', 'rise'))
+        e.update(k); return e
+    def R(i, x, y, w, h, fill, **k):
+        e = dict(id=i, type='shape', x=x, y=y, w=w, h=h, shape='rect', fill=fill, html='', fs=24, color='#FFFFFF', radius=0, anim=k.pop('anim', 'fade'))
+        e.update(k); return e
+    X = 760
+    els = [old['s2-bg'], old['s2-right-panel'], old['s2-portrait'], old['s2-portrait-base'],
+           R('s2-divider', 648, 0, 2, 1080, 'rgba(255,255,255,0.10)', anim='none'),
+           # 왼쪽 아래: 이름
+           T('s2-rank', 72, 676, 400, 42, '소방위', 30, '#C9D3E3', 600),
+           T('s2-name', 66, 712, 560, 130, '김태의', 112, '#FFFFFF', 800, lh=1.1, ls=-0.04, anim='mask', delay=0.1),
+           T('s2-org', 72, 852, 540, 90, '인천소방학교<br>지휘역량강화센터 교수요원', 28, '#E8EDF5', 600, delay=0.25),
+           # 오른쪽 위: 한 줄 소개
+           T('s2-kicker', X, 92, 600, 36, '강사 소개', 24, MUTED, 600, ls=0.14),
+           T('s2-title-1', X, 134, 1100, 84, '현장을 정책으로, 정책을 <u>교육으로.</u>', 62, '#FFFFFF', 800, lh=1.2, ls=-0.035, anim='mask', delay=0.15, emph='under'),
+           T('s2-subtitle', X, 226, 1080, 44, '구급 · 구조 현장에서 교육 현장까지, 11년', 30, SOFT, 500, delay=0.5),
+           # 클릭 1: 수상 · 성과
+           dict(old['s2-award-photo'], x=X, y=304, w=300, h=322, step=1, delay=0, anim='fade', radius=0),
+           T('s2-award-date', X + 340, 312, 760, 36, '2026. 11. 9.　소방의 날 기념식', 24, MUTED, 600, step=1, delay=0.08),
+           T('s2-award-title', X + 340, 350, 760, 80, '인천119대상', 64, '#FFFFFF', 800, lh=1.15, ls=-0.035, step=1, delay=0.15),
+           T('s2-award-city', X + 340, 432, 760, 44, '소방위 특별승진 · 인천광역시장 표창', 30, '#E8EDF5', 600, step=1, delay=0.25),
+           R('s2-award-rule', X + 340, 500, 740, 1, 'rgba(255,255,255,0.16)', step=1, delay=0.3),
+           T('s2-ai-title', X + 340, 520, 760, 40, '119 AI 챌린지 공동 대상', 28, '#FFFFFF', 700, step=1, delay=0.4),
+           T('s2-ai-sub', X + 340, 560, 760, 36, 'AI 지휘역량강화 플랫폼 「S·A·CH·IL」 · 전국 최초 드론 지휘 4단계 체계', 24, MUTED, 500, step=1, delay=0.5),
+           # 클릭 2: 경력
+           R('s2-career-rule', X, 664, 640, 1, 'rgba(255,255,255,0.16)', step=2, delay=0),
+           T('s2-career-label', X, 680, 300, 36, '경력', 24, MUTED, 600, ls=0.14, step=2, delay=0.05),
+           T('s2-career-years', X, 722, 120, 300, '2015<br>2018<br>2020<br>2022<br>2023<br>2024<br>2025 —', 24, MUTED, 600, lh=1.55, step=2, delay=0.12),
+           T('s2-career-roles', X + 120, 722, 540, 300, '구급대원 임용<br>119특수구조단 항공 · 구조 · 구급<br>소방학교 구급훈련교관<br>소방본부 구급정책<br>장기119안전센터 현장 구급<br>계양 현장대응단 지휘 · 훈련<br><b>지휘역량강화센터 · 소방청 드론리더팀</b>', 24, '#E8EDF5', 500, lh=1.55, step=2, delay=0.15),
+           # 클릭 3: 자격 — 오늘 실습과 이어지는 것부터
+           R('s2-lic-rule', X + 700, 664, 400, 1, 'rgba(255,255,255,0.16)', step=3, delay=0),
+           T('s2-lic-label', X + 700, 680, 400, 36, '전문자격 16개', 24, MUTED, 600, ls=0.14, step=3, delay=0.05),
+           T('s2-lic-b', X + 700, 722, 400, 300, '<b>인명구조사 2급</b><br><b>화재대응능력 2급</b><br>응급구조사 1급<br>수상구조사 · 잠수기능사<br>드론 실기평가조종자<br>화재감식평가기사 외', 24, '#E8EDF5', 500, lh=1.55, step=3, delay=0.12),
+           ]
+    s['els'] = els
+    s['notes'] += '\n[V3 다듬기 2장] 영어 꼬리표(SPEAKER · CAREER PATH 등) → 한국어, 글자 24 이상, 금/주황 두 강조색 → 「교육으로.」 밑줄 하나, 연혁 점선 7칸 → 연도 · 경력 두 줄 목록, 자격은 오늘 실습과 이어지는 것(인명구조사 2급 · 화재대응능력 2급)부터 6줄, 오른쪽 위 교표 · 영문 기관명 뺌(2026-12-22). 클릭 순서(수상 → 경력 → 자격)는 그대로.'
+
+FIX = {1: p1, 2: p2}
 raw = open(P, encoding='utf-8').read(); d = json.loads(raw)
 for n in map(int, sys.argv[1:]): FIX[n](d['slides'][n - 1])
 open(P, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + ('\n' if raw.endswith('\n') else ''))
