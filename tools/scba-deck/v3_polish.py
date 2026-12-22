@@ -93,7 +93,22 @@ def p2(s):
     if '[V3 다듬기 2장 · 타임라인 복원]' not in s['notes']:
         s['notes'] += '\n[V3 다듬기 2장 · 타임라인 복원] 경력은 사용자 요청으로 가로 타임라인으로 되돌림(글자 24 · 선 위아래 번갈아 · 현재 직위만 호박색 점과 연도, 2026-12-22)'
 
-FIX = {1: p1, 2: p2}
+def p2fx(s):
+    """2장 움직임(2026-12-22 사용자 「고급 모션으로 흥미롭게 · 임팩트 있게, 어울리게」): 빛 · 번쩍임 없이 움직임의 질로."""
+    E = {e['id']: e for e in s['els']}
+    E['s2-portrait'].update(kb='zoom-in', kbAmt=0.22, kbSpeed=0.5, anim='fade', dur=1.4)          # 사진이 아주 천천히 다가옴
+    E['s2-name'].update(anim='chars', delay=0.25, stg=110)                                           # 이름이 한 글자씩 올라섬
+    E['s2-rank'].update(anim='rise', delay=0.1); E['s2-org'].update(anim='rise', delay=0.75)
+    for i, n in ((0, '11'), (1, '16'), (2, '2026')):                                                 # 숫자 줄: 기계식 계수기처럼 굴러 멈춤
+        e = E[f's2-stat-{i}']; e['count'] = 'odo'; e['delay'] = 0.55 + i * 0.18
+        e['html'] = e['html'].replace(f'>{n}', f'><span data-count="{n}">{n}</span>', 1)
+    E['s2-award-photo'].update(anim='wipe', dur=1.0, delay=0)                                       # 수상 사진이 왼쪽부터 열림
+    E['s2-award-title'].update(anim='chars', delay=0.2)                                             # 「인천119대상」 한 글자씩
+    E['s2-career-dot-6'].update(emph='pulse')                                                       # 「지금」 점이 두 번 두근
+    if '[V3 다듬기 2장 · 움직임]' not in s['notes']:
+        s['notes'] += '\n[V3 다듬기 2장 · 움직임] 사진 천천히 다가옴 · 이름과 「인천119대상」 한 글자씩 · 숫자 11 · 16 · 2026 계수기처럼 굴러 멈춤 · 수상 사진 왼쪽부터 열림 · 「지금」 점 두근(2026-12-22)'
+
+FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s))}
 raw = open(P, encoding='utf-8').read(); d = json.loads(raw)
 for n in map(int, sys.argv[1:]): FIX[n](d['slides'][n - 1])
 open(P, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + ('\n' if raw.endswith('\n') else ''))
