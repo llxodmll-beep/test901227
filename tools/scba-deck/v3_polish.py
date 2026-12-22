@@ -32,6 +32,21 @@ def p2(s):
         e = dict(id=i, type='shape', x=x, y=y, w=w, h=h, shape='rect', fill=fill, html='', fs=24, color='#FFFFFF', radius=0, anim=k.pop('anim', 'fade'))
         e.update(k); return e
     X = 760
+    CAR = [('2015.06', '구급대원 임용'), ('2018.12', '119특수구조단<br>항공 · 구조 · 구급'), ('2020.07', '소방학교<br>구급훈련교관'),
+           ('2022.07', '소방본부<br>구급정책'), ('2023.07', '장기119안전센터<br>현장 구급'), ('2024.07', '계양 현장대응단<br>지휘 · 훈련'),
+           ('2025 —', '지휘역량강화센터<br>소방청 드론리더팀')]
+    TL = []
+    for k, (yr, role) in enumerate(CAR):
+        cx = X + 8 + k * 156; up = k % 2 == 0; last = k == len(CAR) - 1
+        dl = 0.15 + k * 0.1
+        TL.append(R(f's2-career-dot-{k}', cx - 7, 761, 14, 14, AMBER if last else '#C9D3E3', step=2, delay=dl, radius=7, shape='round'))
+        TL.append(R(f's2-career-tick-{k}', cx - 0.5, 700 if up else 775, 1, 61 if up else 22, 'rgba(255,255,255,0.22)', step=2, delay=dl))
+        if up:
+            TL.append(T(f's2-career-date-{k}', cx - 2, 604, 300, 34, yr, 24, AMBER if last else '#FFFFFF', 700, step=2, delay=dl + 0.05))
+            TL.append(T(f's2-career-role-{k}', cx - 2, 636, 300, 66, role, 24, '#FFFFFF' if last else '#C9D3E3', 700 if last else 500, lh=1.35, step=2, delay=dl + 0.08))
+        else:
+            TL.append(T(f's2-career-date-{k}', cx - 2, 798, 300, 34, yr, 24, '#FFFFFF', 700, step=2, delay=dl + 0.05))
+            TL.append(T(f's2-career-role-{k}', cx - 2, 830, 300, 66, role, 24, '#C9D3E3', 500, lh=1.35, step=2, delay=dl + 0.08))
     els = [old['s2-bg'], old['s2-right-panel'], old['s2-portrait'], old['s2-portrait-base'],
            R('s2-divider', 648, 0, 2, 1080, 'rgba(255,255,255,0.10)', anim='none'),
            # 왼쪽 아래: 이름
@@ -43,25 +58,28 @@ def p2(s):
            T('s2-title-1', X, 134, 1100, 84, '현장을 정책으로, 정책을 <u>교육으로.</u>', 62, '#FFFFFF', 800, lh=1.2, ls=-0.035, anim='mask', delay=0.15, emph='under'),
            T('s2-subtitle', X, 226, 1080, 44, '구급 · 구조 현장에서 교육 현장까지, 11년', 30, SOFT, 500, delay=0.5),
            # 클릭 1: 수상 · 성과
-           dict(old['s2-award-photo'], x=X, y=304, w=300, h=322, step=1, delay=0, anim='fade', radius=0),
-           T('s2-award-date', X + 340, 312, 760, 36, '2026. 11. 9.　소방의 날 기념식', 24, MUTED, 600, step=1, delay=0.08),
-           T('s2-award-title', X + 340, 350, 760, 80, '인천119대상', 64, '#FFFFFF', 800, lh=1.15, ls=-0.035, step=1, delay=0.15),
-           T('s2-award-city', X + 340, 432, 760, 44, '소방위 특별승진 · 인천광역시장 표창', 30, '#E8EDF5', 600, step=1, delay=0.25),
-           R('s2-award-rule', X + 340, 500, 740, 1, 'rgba(255,255,255,0.16)', step=1, delay=0.3),
-           T('s2-ai-title', X + 340, 520, 760, 40, '119 AI 챌린지 공동 대상', 28, '#FFFFFF', 700, step=1, delay=0.4),
-           T('s2-ai-sub', X + 340, 560, 760, 36, 'AI 지휘역량강화 플랫폼 「S·A·CH·IL」 · 전국 최초 드론 지휘 4단계 체계', 24, MUTED, 500, step=1, delay=0.5),
-           # 클릭 2: 경력
-           R('s2-career-rule', X, 664, 640, 1, 'rgba(255,255,255,0.16)', step=2, delay=0),
-           T('s2-career-label', X, 680, 300, 36, '경력', 24, MUTED, 600, ls=0.14, step=2, delay=0.05),
-           T('s2-career-years', X, 722, 120, 300, '2015<br>2018<br>2020<br>2022<br>2023<br>2024<br>2025 —', 24, MUTED, 600, lh=1.55, step=2, delay=0.12),
-           T('s2-career-roles', X + 120, 722, 540, 300, '구급대원 임용<br>119특수구조단 항공 · 구조 · 구급<br>소방학교 구급훈련교관<br>소방본부 구급정책<br>장기119안전센터 현장 구급<br>계양 현장대응단 지휘 · 훈련<br><b>지휘역량강화센터 · 소방청 드론리더팀</b>', 24, '#E8EDF5', 500, lh=1.55, step=2, delay=0.15),
+           dict(old['s2-award-photo'], x=X, y=296, w=264, h=264, step=1, delay=0, anim='fade', radius=0),
+           T('s2-award-date', X + 300, 296, 760, 36, '2026. 11. 9.　소방의 날 기념식', 24, MUTED, 600, step=1, delay=0.08),
+           T('s2-award-title', X + 300, 330, 760, 80, '인천119대상', 64, '#FFFFFF', 800, lh=1.15, ls=-0.035, step=1, delay=0.15),
+           T('s2-award-city', X + 300, 408, 760, 44, '소방위 특별승진 · 인천광역시장 표창', 30, '#E8EDF5', 600, step=1, delay=0.25),
+           R('s2-award-rule', X + 300, 466, 800, 1, 'rgba(255,255,255,0.16)', step=1, delay=0.3),
+           T('s2-ai-title', X + 300, 480, 760, 40, '119 AI 챌린지 공동 대상', 28, '#FFFFFF', 700, step=1, delay=0.4),
+           T('s2-ai-sub', X + 300, 518, 760, 36, 'AI 지휘역량강화 플랫폼 「S·A·CH·IL」 · 전국 최초 드론 지휘 4단계 체계', 24, MUTED, 500, step=1, delay=0.5),
+           # 클릭 2: 경력 — 가로 타임라인(선 위아래로 번갈아, 사용자 지시 「기존 타임라인 같이」)
+           R('s2-career-line', X, 767, 1100, 2, 'rgba(255,255,255,0.22)', step=2, delay=0.05, anim='wipe'),
+           ] + TL + [
            # 클릭 3: 자격 — 오늘 실습과 이어지는 것부터
-           R('s2-lic-rule', X + 700, 664, 400, 1, 'rgba(255,255,255,0.16)', step=3, delay=0),
-           T('s2-lic-label', X + 700, 680, 400, 36, '전문자격 16개', 24, MUTED, 600, ls=0.14, step=3, delay=0.05),
-           T('s2-lic-b', X + 700, 722, 400, 300, '<b>인명구조사 2급</b><br><b>화재대응능력 2급</b><br>응급구조사 1급<br>수상구조사 · 잠수기능사<br>드론 실기평가조종자<br>화재감식평가기사 외', 24, '#E8EDF5', 500, lh=1.55, step=3, delay=0.12),
+           R('s2-lic-rule', X, 918, 1100, 1, 'rgba(255,255,255,0.16)', step=3, delay=0),
+           T('s2-lic-label', X, 930, 400, 36, '전문자격 16개', 24, MUTED, 600, ls=0.14, step=3, delay=0.05),
+           T('s2-lic-b0', X, 966, 360, 76, '<b>인명구조사 2급</b><br><b>화재대응능력 2급</b>', 24, '#E8EDF5', 500, lh=1.5, step=3, delay=0.12),
+           T('s2-lic-b1', X + 380, 966, 360, 76, '응급구조사 1급<br>수상구조사 · 잠수기능사', 24, '#E8EDF5', 500, lh=1.5, step=3, delay=0.18),
+           T('s2-lic-b2', X + 760, 966, 360, 76, '드론 실기평가조종자<br>화재감식평가기사 외', 24, '#E8EDF5', 500, lh=1.5, step=3, delay=0.24),
            ]
     s['els'] = els
-    s['notes'] += '\n[V3 다듬기 2장] 영어 꼬리표(SPEAKER · CAREER PATH 등) → 한국어, 글자 24 이상, 금/주황 두 강조색 → 「교육으로.」 밑줄 하나, 연혁 점선 7칸 → 연도 · 경력 두 줄 목록, 자격은 오늘 실습과 이어지는 것(인명구조사 2급 · 화재대응능력 2급)부터 6줄, 오른쪽 위 교표 · 영문 기관명 뺌(2026-12-22). 클릭 순서(수상 → 경력 → 자격)는 그대로.'
+    if '[V3 다듬기 2장]' not in s['notes']:
+        s['notes'] += '\n[V3 다듬기 2장] 영어 꼬리표(SPEAKER · CAREER PATH 등) → 한국어, 글자 24 이상, 금/주황 두 강조색 → 「교육으로.」 밑줄 하나, 연혁 점선 7칸 → 연도 · 경력 두 줄 목록, 자격은 오늘 실습과 이어지는 것(인명구조사 2급 · 화재대응능력 2급)부터 6줄, 오른쪽 위 교표 · 영문 기관명 뺌(2026-12-22). 클릭 순서(수상 → 경력 → 자격)는 그대로.'
+    if '[V3 다듬기 2장 · 타임라인 복원]' not in s['notes']:
+        s['notes'] += '\n[V3 다듬기 2장 · 타임라인 복원] 경력은 사용자 요청으로 가로 타임라인으로 되돌림(글자 24 · 선 위아래 번갈아 · 현재 직위만 호박색 점과 연도, 2026-12-22)'
 
 FIX = {1: p1, 2: p2}
 raw = open(P, encoding='utf-8').read(); d = json.loads(raw)
