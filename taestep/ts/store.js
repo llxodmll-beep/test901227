@@ -126,6 +126,14 @@ const TSStore = (() => {
   }
   /* 목록 파일(decks/index.json)의 항목을 한 번에 고친다 — fn(items) 가 고친 배열을 돌려준다 */
   async function indexPatch(fn, msg) { guard(); const ixf = await getFile(ROOT + 'decks/index.json'); let ix = { items: [] }; if (ixf) { try { ix = JSON.parse(await fileText(ixf)); } catch (e) { } } ix.items = fn(ix.items || []) || ix.items; await putFile(ROOT + 'decks/index.json', b64(JSON.stringify(ix, null, 1)), msg || 'TAESTEP 목록', ixf && ixf.sha); }
+  /* 교안 지우기: 저장소의 교안 파일을 지우고 목록에서 뺀다. 그림 · 영상 파일은 건드리지 않는다(다른 교안이 쓸 수 있다). 저장 이력에는 남는다 */
+  async function remove(id, title) {
+    guard(); if (!repo().token) throw err('GitHub 연결이 필요합니다', { code: 'notoken' });
+    const path = `${ROOT}decks/${id}.json`; const f = await getFile(path);
+    if (f) await api(cUrl(path), { method: 'DELETE', body: JSON.stringify({ message: `TAESTEP 교안 삭제: ${title || id}`, sha: f.sha, branch: repo().branch }) }, true);
+    await indexPatch(items => items.filter(x => x.id !== id), `TAESTEP 목록(삭제): ${title || id}`);
+    await draftDel(id); return !!f;
+  }
   /* 저장 이력(판 목록) · 그때의 교안 */
   async function history(id) { const c = repo(); const a = await api(`${base()}/commits?sha=${encodeURIComponent(c.branch)}&path=${encodeURIComponent(`${ROOT}decks/${id}.json`)}&per_page=30&t=${Date.now()}`); return (a || []).map(x => ({ sha: x.sha, at: x.commit.committer.date, msg: x.commit.message.split('\n')[0] })); }
   async function version(id, sha) { const f = await getFile(`${ROOT}decks/${id}.json`, sha); return unwrap(JSON.parse(await fileText(f)), id); }
@@ -136,5 +144,5 @@ const TSStore = (() => {
   const filePut = (name, text, message) => put(ROOT + name, b64(text), message);
   /* 보기 전용(게스트)에서는 저장소에 쓰지 않는다 (화면에서 단추를 감추는 것과 따로, 한 번 더 막는다) */
   const guard = () => { if (typeof TSAccess !== 'undefined' && TSAccess.isGuest) throw err('보기 전용(게스트)이라 저장할 수 없습니다 — 관리자로 들어가 주세요', { code: 'guest' }); };
-  return { listFailed: () => ixFail, indexPatch, recrypt, filePut, fileId, list, load, open, repoDeck, draftGet, draftPut, draftDel, keepPut, keepList, keepDel, save, remote, history, version, repo, setToken, media, meta, same, diff, pending };
+  return { listFailed: () => ixFail, remove, indexPatch, recrypt, filePut, fileId, list, load, open, repoDeck, draftGet, draftPut, draftDel, keepPut, keepList, keepDel, save, remote, history, version, repo, setToken, media, meta, same, diff, pending };
 })();

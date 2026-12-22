@@ -48,6 +48,7 @@
     access();
     let all = await TSStore.list(); const box = $('decks'); const GF = A ? A.GUEST : '';
     /* 방금 옮기거나 이름을 바꾼 폴더는 저장소에는 들어갔지만 배포본(목록 파일)에는 몇 분 뒤에 나타난다 — 그동안 관리자 목록은 이 기기에 적어 둔 값으로 보여 준다 */
+    if (!guest()) all = dropGone(all);
     if (!guest()) { const mv = lsj('taestep:moved', {}); let ch = false; for (const k of Object.keys(mv)) { const it = all.find(x => x.id === k); if (!it || Date.now() - mv[k].at > 20 * 60000 || (it.folder || '') === mv[k].f) { delete mv[k]; ch = true; } else it.folder = mv[k].f; } if (ch) lss('taestep:moved', mv); } if (guest()) all = all.filter(x => x.where === 'repo' && A.guestCan(x.folder)); // 게스트는 「게스트 공유」 폴더만
     const names = [...new Set(all.map(x => x.folder || '').filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ko')); if (GF && !guest()) { const i = names.indexOf(GF); if (i >= 0) names.splice(i, 1); names.unshift(GF); } let pick = pickGet(); if (pick && pick !== NONE && !names.includes(pick)) pick = '';
     const none = all.filter(x => !x.folder).length, drafts = all.filter(x => x.where !== 'repo'), off = lsj('taestep:offline', {}), rec = lsj('taestep:recent', []).map(id => all.find(x => x.id === id)).filter(Boolean);
@@ -63,7 +64,7 @@
     $('count').textContent = all.length ? (items.length === all.length ? `${all.length}개` : `${items.length}개 / 전체 ${all.length}개`) : '';
     $('sort').value = st.sort; $('vCard').classList.toggle('on', st.view !== 'table'); $('vTable').classList.toggle('on', st.view === 'table'); box.className = st.view === 'table' ? 'deck-table' : 'deck-grid';
     const tagOf = x => (x.where !== 'repo' ? `<span class="tag">${x.where === 'device' ? '저장 안 됨 · 이 기기에만 있음' : '저장 안 한 변경 있음'}</span>` : '') + (!guest() && GF && x.folder === GF ? '<span class="tag gst">게스트 공개</span>' : '');
-    const acts = x => `<a class="btn pri" href="play.html?deck=${encodeURIComponent(x.id)}">${I.play}발표</a>${guest() ? '' : `<a class="btn ${x.where !== 'repo' ? 'ok' : 'ghost'}" href="studio.html?deck=${encodeURIComponent(x.id)}">${x.where !== 'repo' ? '이어서 편집' : '편집'}</a>`}${guest() ? '' : `<span class="hm-more"><button class="btn ghost more" data-more title="더 보기" aria-label="더 보기">${I.more}</button><span class="hm-pop" hidden>${guest() ? '' : '<button data-act="export">내보내기 · Claude 에게 맡기기</button><button data-act="copy">복제</button>'}${x.where !== 'device' ? '<button data-act="move">폴더 옮기기…</button>' : ''}${GF && x.where !== 'device' ? (x.folder === GF ? '<button data-act="unguest">게스트 폴더에서 빼기</button>' : '<button data-act="guest">게스트 폴더로 옮기기 (게스트에게 공개)</button>') : ''}<button data-act="offline">${off[x.id] ? '오프라인용으로 다시 담기' : '이 기기에 담기 (인터넷 없이 발표)'}</button>${!guest() && x.where === 'device' ? '<button data-act="del" class="danger">지우기</button>' : ''}</span></span>`}`;
+    const acts = x => `<a class="btn pri" href="play.html?deck=${encodeURIComponent(x.id)}">${I.play}발표</a>${guest() ? '' : `<a class="btn ${x.where !== 'repo' ? 'ok' : 'ghost'}" href="studio.html?deck=${encodeURIComponent(x.id)}">${x.where !== 'repo' ? '이어서 편집' : '편집'}</a>`}${guest() ? '' : `<span class="hm-more"><button class="btn ghost more" data-more title="더 보기" aria-label="더 보기">${I.more}</button><span class="hm-pop" hidden>${guest() ? '' : '<button data-act="export">내보내기 · Claude 에게 맡기기</button><button data-act="copy">복제</button>'}${x.where !== 'device' ? '<button data-act="move">폴더 옮기기…</button>' : ''}${GF && x.where !== 'device' ? (x.folder === GF ? '<button data-act="unguest">게스트 폴더에서 빼기</button>' : '<button data-act="guest">게스트 폴더로 옮기기 (게스트에게 공개)</button>') : ''}<button data-act="offline">${off[x.id] ? '오프라인용으로 다시 담기' : '이 기기에 담기 (인터넷 없이 발표)'}</button>${!guest() ? '<button data-act="del" class="danger">지우기</button>' : ''}</span></span>`}`;
     const meta = x => [x.audience, x.minutes ? x.minutes + '분' : '', x.slides + '장', when(x.modified)].filter(Boolean).map(E).join(' · ');
     /* 최근 연 교안 한 줄 (전체를 볼 때만) */
     { const gr = $('gateResume'), x = rec[0]; if (gr) { gr.hidden = !x; if (x) { gr.href = 'play.html?deck=' + encodeURIComponent(x.id); gr.innerHTML = `<span>이어서 보기</span><b>${E(x.title)}</b><i>▶ 발표</i>`; } } }
@@ -138,10 +139,23 @@
     if (b.dataset.act === 'guest') return moveDeck(id, A.GUEST); if (b.dataset.act === 'unguest') return moveDeck(id, null);
     if (b.dataset.act === 'move') return pickFolder(id);
     if (b.dataset.act === 'copy') { const d = await TSStore.load(id); if (!d) return; const c = JSON.parse(JSON.stringify(d)); c.title = d.title + ' 사본'; c.id = await freeId(c.title); c.modified = new Date().toISOString(); delete c._synced; delete c._base; await TSStore.draftPut(c); location.href = 'studio.html?deck=' + encodeURIComponent(c.id); }
-    else if (b.dataset.act === 'del') { if (!confirm('이 기기에만 있는 교안입니다. 지우면 되살릴 수 없습니다. 지울까요?')) return; await TSStore.draftDel(id); draw(); }
+    else if (b.dataset.act === 'del') { const it = (await listNow()).find(x => x.id === id);
+      if (it && it.where === 'device') { if (!confirm('이 기기에만 있는 교안입니다. 지우면 되살릴 수 없습니다. 지울까요?')) return; await TSStore.draftDel(id); return draw(); }
+      return delDeck(id, it); }
   });
   /* ---------- 폴더 옮기기 (끌어다 놓기 · 메뉴 · 게스트 폴더) ----------
      to = 폴더 이름('' = 폴더 없음), null = 게스트 폴더에서 빼기(원래 폴더 guestFrom 으로). 저장소의 교안의 folder 를 바꿔 다시 올린다 */
+  /* ---------- 교안 지우기 (저장된 교안) ----------
+     저장소의 교안 파일과 목록 항목을 지운다. 배포본에는 몇 분 뒤에 반영되므로 그동안은 이 기기의 taestep:gone 으로 목록에서 가린다 */
+  async function delDeck(id, it) {
+    if (!it) return; if (!needRepo()) return; const t = it.title || id;
+    if (!confirm(`「${t}」 교안을 지울까요?\n\n· 교안 목록과 저장소에서 지워집니다${it.where !== 'repo' ? '(이 기기에 저장 안 한 작업본도 함께).' : '.'}\n· 교안에 쓰인 그림 · 영상 파일은 그대로 남습니다.\n· 저장 이력에는 남아 있어, 필요하면 Claude 에게 되살려 달라고 할 수 있습니다.${it.folder === A.GUEST ? '\n· 게스트 화면에서는 몇 분 뒤에 사라집니다.' : ''}`)) return;
+    try { toast('지우는 중…', false, 60000); await TSStore.remove(id, t);
+      const g = lsj('taestep:gone', {}); g[id] = Date.now(); lss('taestep:gone', g);
+      toast(`「${t}」 교안을 지웠습니다`, false, 4500); draw();
+    } catch (e) { toast('지우지 못했습니다: ' + (e.code === 'notoken' ? 'GitHub 연결이 필요합니다 — 오른쪽 위 [GitHub 연결]' : (e.message || e)), true, 9000); }
+  }
+  const dropGone = all => { const g = lsj('taestep:gone', {}); let ch = false; for (const k of Object.keys(g)) if (Date.now() - g[k] > 20 * 60000 || !all.some(x => x.id === k)) { delete g[k]; ch = true; } if (ch) lss('taestep:gone', g); return all.filter(x => !g[x.id] || new Date(x.modified || 0).getTime() > g[x.id]); }; // 지운 뒤 같은 이름으로 다시 만든 교안은 가리지 않는다
   const noteMoved = (id, f) => { const mv = lsj('taestep:moved', {}); mv[id] = { f: f || '', at: Date.now() }; lss('taestep:moved', mv); };
   const needRepo = () => { if (TSStore.repo().token) return true; toast('GitHub 연결이 필요합니다 — 오른쪽 위 [GitHub 연결]', true, 6000); return false; };
   async function moveDeck(id, to) {
@@ -163,7 +177,7 @@
     } catch (e) { toast('옮기지 못했습니다: ' + (e.message || e), true, 9000); }
   }
   /* 목록(배포본 + 이 기기 작업본)에 방금 옮긴 것을 덧씌운 것 — draw 와 같은 눈으로 본다 */
-  async function listNow() { const all = await TSStore.list(); const mv = lsj('taestep:moved', {}); all.forEach(x => { if (mv[x.id] && Date.now() - mv[x.id].at < 20 * 60000) x.folder = mv[x.id].f; }); return all; }
+  async function listNow() { const all = dropGone(await TSStore.list()); const mv = lsj('taestep:moved', {}); all.forEach(x => { if (mv[x.id] && Date.now() - mv[x.id].at < 20 * 60000) x.folder = mv[x.id].f; }); return all; }
   const cleanName = v => String(v || '').replace(/[\\/:*?"<>|\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 30);
   /* 새 폴더 이름 묻기 → 그 이름으로 옮기기 */
   function askNewFolder(id) {
