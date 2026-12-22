@@ -1090,3 +1090,8 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 @keyframes a-prise { from { opacity: 0; transform: translate3d(0, 12px, 0); } to { opacity: 1; transform: none; } }
 .F-plain.T-paper .ts-shp.ts-card { background: #fff !important; border-top-color: rgba(11, 27, 51, .25) !important; }
 .F-plain.T-paper .ts-bg::after { display: none; }
+/* 현장 마감 강조(2026-12-22): 밑줄 긋기(emph under)를 호박색 굵은 선으로 — 글을 칠하지 않고 아래에서 그어지는 선 하나로 강조 */
+.F-plain .ts-el[data-emph="under"] u { background-image: linear-gradient(#E8A45C, #E8A45C); background-size: 100% .085em; background-position: 0 92%; padding-bottom: .04em; }
+.ts-live .F-plain .ts-el[data-emph="under"]:not(.em) u { background-size: 0% .085em; }
+.ts-live .F-plain .ts-el[data-emph="under"].em u { transition: background-size 1.1s cubic-bezier(.65, 0, .2, 1) .1s; }
+.F-plain.T-paper .ts-el[data-emph="under"] u { background-image: linear-gradient(#C26A1E, #C26A1E); }
