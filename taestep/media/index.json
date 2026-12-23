@@ -2491,6 +2491,18 @@
   {
    "src": "media/tongje-yj-a.jpg",
    "name": "통제단 · 영종대교 106중 추돌 토의 장 배경(사용자 제공)"
+  },
+  {
+   "src": "media/tongje-who-beacon-r.png",
+   "name": "통제단 2장 · 경광등 불빛(빨강 · 파랑)"
+  },
+  {
+   "src": "media/tongje-who-beacon-a.png",
+   "name": "통제단 2장 · 경광등 불빛(파랑 · 노랑)"
+  },
+  {
+   "src": "media/tongje-who-shade.png",
+   "name": "통제단 2장 · 아래 어두운 띠"
   }
  ]
 }
