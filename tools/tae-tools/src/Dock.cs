@@ -93,8 +93,12 @@ namespace TaeTools
                 if (inWin || pressed) { idleSince = Environment.TickCount; return; }
                 if (btn || Environment.TickCount - idleSince > 6000) { Trace("outside " + (btn ? "click" : "idle") + " collapse"); outside.Stop(); SetExpanded(false); }
             };
-            topTimer.Tick += (s, e) => { if (!pressed && Visible) KeepOnTop(); };
+            topTimer.Tick += (s, e) => Heal("timer");
             topTimer.Start();
+            // 모니터를 빼거나 해상도 · 배율이 바뀌거나 절전에서 깨어나면 단추가 화면 밖에 남아 「사라진」 것처럼 보였다(2026-12-23) → 화면 안으로
+            Microsoft.Win32.SystemEvents.DisplaySettingsChanged += OnDisplay;
+            Microsoft.Win32.SystemEvents.PowerModeChanged += OnPower;
+            Microsoft.Win32.SystemEvents.SessionSwitch += OnSession;
             tipTimer.Tick += (s, e) => { tipTimer.Stop(); ShowTip(); };
         }
 
@@ -220,8 +224,49 @@ namespace TaeTools
             Trace("ready main=" + C(new Rectangle(mainLoc, new Size(px, px))));
         }
 
+        void OnDisplay(object sender, EventArgs e) { try { BeginInvoke(new Action(() => { Heal("display"); var t2 = new Timer { Interval = 1500 }; t2.Tick += (s2, e2) => { t2.Stop(); t2.Dispose(); Heal("display+1.5s"); }; t2.Start(); })); } catch { } }
+        void OnPower(object sender, Microsoft.Win32.PowerModeChangedEventArgs e) { if (e.Mode == Microsoft.Win32.PowerModes.Resume) OnDisplay(sender, e); }
+        void OnSession(object sender, Microsoft.Win32.SessionSwitchEventArgs e) { if (e.Reason == Microsoft.Win32.SessionSwitchReason.SessionUnlock || e.Reason == Microsoft.Win32.SessionSwitchReason.ConsoleConnect || e.Reason == Microsoft.Win32.SessionSwitchReason.RemoteConnect) OnDisplay(sender, e); }
+
+        /// <summary>단추가 늘 보이게: 숨겨졌으면 다시 보이고, 화면(모니터) 밖에 있으면 가장 가까운 화면 안으로(저장한 자리는 그대로 — 모니터를 다시 꽂으면 다음 켤 때 제자리),
+        /// 창이 단추 자리와 어긋났으면 다시 그리고, 다른 「맨 위」 창에 가려지지 않게 올린다.</summary>
+        public void Heal(string why)
+        {
+            if (IsDisposed || !IsHandleCreated || pressed || dragging) return;
+            try
+            {
+                if (!Visible) { Trace("heal show (" + why + ")"); Show(); }
+                var r = new Rectangle(mainLoc, new Size(px, px));
+                bool on = false;
+                foreach (var sc in Screen.AllScreens)
+                {
+                    var x = Rectangle.Intersect(sc.WorkingArea, r);
+                    if (x.Width >= px * 2 / 3 && x.Height >= px * 2 / 3) { on = true; break; }
+                }
+                if (!on)
+                {
+                    if (expanded) { anim.Stop(); expanded = false; t = 0; outside.Stop(); }
+                    var old = mainLoc;
+                    mainLoc = Clamp(mainLoc);
+                    Trace("heal offscreen (" + why + ") " + old.X + "," + old.Y + " -> " + mainLoc.X + "," + mainLoc.Y);
+                    Render();
+                }
+                else if (!expanded && t <= 0)
+                {
+                    RECT wr;
+                    if (GetWindowRect(Handle, out wr) && (wr.Left != mainLoc.X || wr.Top != mainLoc.Y || wr.Right - wr.Left != px)) { Trace("heal redraw (" + why + ")"); Render(); }
+                }
+                KeepOnTop();
+            }
+            catch (Exception ex) { Trace("heal error " + ex.Message); }
+        }
+
+        /// <summary>시험용: 단추를 화면 밖으로 보내 놓기(--offscreen)</summary>
+        public void PushOffscreen() { mainLoc = new Point(-5000, -5000); Render(); Trace("pushed offscreen"); }
+
         protected override void OnFormClosed(FormClosedEventArgs e)
         {
+            try { Microsoft.Win32.SystemEvents.DisplaySettingsChanged -= OnDisplay; Microsoft.Win32.SystemEvents.PowerModeChanged -= OnPower; Microsoft.Win32.SystemEvents.SessionSwitch -= OnSession; } catch { }
             foreach (int id in new[] { HK_FIND, HK_CAL, HK_SEND, HK_LAW }) Native.UnregisterHotKey(Handle, id);
             base.OnFormClosed(e);
         }
@@ -738,7 +783,7 @@ namespace TaeTools
                 "· 단축키: 파일 찾기 Ctrl+Alt+F · 업무 달력 Ctrl+Alt+D · 파일 주고받기 Ctrl+Alt+S · 법령 찾기 Ctrl+Alt+L\n" +
                 HotkeyNote() + "\n" +
                 "파일 목록: " + QF.App.DataDir + "\n일정 · 설정: " + TP.App.DataDir, Host.Title));
-            menu.Items.Add("끝내기", null, (s, e) => host.Quit());
+            menu.Items.Add("끝내기", null, (s, e) => { Program.StopGuard("menu"); host.Quit(); });
             Theme.DarkMenu(menu);
         }
 

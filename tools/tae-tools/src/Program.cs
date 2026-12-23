@@ -25,6 +25,11 @@ namespace TaeTools
         // 3.8 부터 끝내기 신호 이름을 바꿨다: 예전 판 exe 를 실수로 열어도 지금 판을 끄지 못하게
         const string QuitEvent = "Local\\TaeTools_Quit_v2";
         const string QuitOld = "Local\\TaeTools_Quit_v1";
+        // 3.15~ 지킴이: 로고 단추 프로그램이 저절로 꺼지면(오류 · 새 판 바꾸기 실패 · 강제 종료) 다시 켠다. 끝내기를 누르면 같이 끝난다
+        const string GuardMutex = "Local\\TaeTools_Guard_v1";
+        const string GuardQuit = "Local\\TaeTools_GuardQuit_v1";
+        public const string GuardName = "TaeToolsGuard";
+        public static string GuardExe { get { return Path.Combine(Path.GetDirectoryName(InstallExe), GuardName + ".exe"); } }
         /// <summary>설치 자리(3.8~). 예전 판은 이 자리를 모르므로 덮어쓰지 못한다</summary>
         public static readonly string InstallExe = Path.Combine(Path.Combine(Host.DataDir, "app"), "TaeTools.exe");
         /// <summary>3.7 까지의 설치 자리 — 예전 바로가기가 가리킬 수 있어 지금 판으로 채워 둔다</summary>
@@ -35,6 +40,8 @@ namespace TaeTools
         static int Main(string[] args)
         {
             if (args.Length >= 3 && args[0] == "--selftest") return SelfTest(args[1], args[2]);
+            if (args.Contains("--guard")) return GuardMain();
+            if (args.Contains("--quit")) { StopGuard("--quit"); foreach (var n in new[] { QuitEvent, QuitOld }) try { using (var q = EventWaitHandle.OpenExisting(n)) q.Set(); } catch { } return 0; }
             bool portable = args.Contains("--portable");
             bool demo = args.Contains("--demo");
             bool silent = args.Contains("--update");      // 자동 새 판: 묻지 않고 바꿈
@@ -161,7 +168,8 @@ namespace TaeTools
                     };
                     t.Start();
                 }
-                if (!demo && SamePath(me, InstallExe)) Updater.Start(host);
+                if (!demo && SamePath(me, InstallExe)) { Updater.Start(host); try { StartGuard(); } catch (Exception ex) { Log("지킴이 켜기 실패: " + ex.Message); } }
+                if (args.Contains("--offscreen")) { var to = new System.Windows.Forms.Timer { Interval = 3000 }; to.Tick += (s, e) => { to.Stop(); host.Dock.PushOffscreen(); }; to.Start(); }
                 if (updated)
                 {
                     var tt = new System.Windows.Forms.Timer { Interval = 2500 };
@@ -173,6 +181,74 @@ namespace TaeTools
             }
             return 0;
         }
+
+        /// <summary>끝내기(사용자가 고름): 지킴이도 끝내 다시 켜지 않게</summary>
+        public static void StopGuard(string why)
+        {
+            try { using (var q = EventWaitHandle.OpenExisting(GuardQuit)) q.Set(); } catch { }
+            Log("지킴이 끝냄 (" + why + ")");
+        }
+
+        /// <summary>단추 프로그램이 켜질 때: 켜져 있는 지킴이(예전 판일 수 있음)를 끝내고 지금 판으로 새로 켠다</summary>
+        static void StartGuard()
+        {
+            try { using (var q = EventWaitHandle.OpenExisting(GuardQuit)) q.Set(); } catch { }
+            for (int i = 0; i < 60; i++) { try { using (Mutex.OpenExisting(GuardMutex)) { } } catch { break; } Thread.Sleep(100); }
+            string g = GuardExe;
+            if (!File.Exists(g) || !SameFile(InstallExe, g))
+            {
+                Exception last = null;
+                for (int i = 0; i < 10; i++) { try { File.Copy(InstallExe, g, true); last = null; break; } catch (Exception ex) { last = ex; Thread.Sleep(200); } }
+                if (last != null && !File.Exists(g)) throw last;
+            }
+            Process.Start(new ProcessStartInfo(g, "--guard") { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = Path.GetDirectoryName(g) });
+        }
+
+        /// <summary>지킴이: 창 없이 돌며 1초마다 단추 프로그램이 켜져 있는지 본다.
+        /// 꺼진 채 20초(새 판으로 바꾸는 중이면 90초)가 지나면 다시 켠다. 10분에 3번 넘게 다시 켜야 하면(켜자마자 꺼짐) 그만둔다.
+        /// 윈도우를 끄거나 로그아웃할 때 · 끝내기를 눌렀을 때는 다시 켜지 않는다.</summary>
+        static int GuardMain()
+        {
+            bool mine;
+            using (var gm = new Mutex(true, GuardMutex, out mine))
+            {
+                if (!mine) return 0;
+                var quit = new EventWaitHandle(false, EventResetMode.ManualReset, GuardQuit);
+                quit.Reset();
+                bool ending = false;
+                Microsoft.Win32.SystemEvents.SessionEnding += (s, e) => { ending = true; };
+                var revived = new List<DateTime>();
+                DateTime? goneSince = null;
+                var ctx = new ApplicationContext();
+                var tm = new System.Windows.Forms.Timer { Interval = 1000 };
+                tm.Tick += (s, e) =>
+                {
+                    if (quit.WaitOne(0) || ending || Environment.HasShutdownStarted) { tm.Stop(); ctx.ExitThread(); return; }
+                    bool alive; try { using (Mutex.OpenExisting(MutexName)) { } alive = true; } catch { alive = false; }
+                    if (alive) { goneSince = null; return; }
+                    if (goneSince == null) { goneSince = DateTime.Now; return; }
+                    double wait = Updating() ? 90 : 20;
+                    if ((DateTime.Now - goneSince.Value).TotalSeconds < wait) return;
+                    revived.RemoveAll(d => (DateTime.Now - d).TotalMinutes > 10);
+                    if (revived.Count >= 3) { Log("지킴이: 켜자마자 꺼지는 일이 되풀이되어 그만둠"); tm.Stop(); ctx.ExitThread(); return; }
+                    if (!File.Exists(InstallExe)) { tm.Stop(); ctx.ExitThread(); return; }
+                    revived.Add(DateTime.Now); goneSince = null;
+                    Log("지킴이: 단추 프로그램이 꺼져 있어 다시 켬");
+                    try { Start(InstallExe, "--revived"); } catch (Exception ex) { Log("지킴이: 다시 켜기 실패 " + ex.Message); }
+                };
+                tm.Start();
+                Application.Run(ctx);
+                GC.KeepAlive(gm);
+            }
+            return 0;
+        }
+
+        /// <summary>새 판으로 바꾸는 중인가(2분 안에 바꾸기를 시작함)</summary>
+        static bool Updating()
+        {
+            try { var f = Path.Combine(Host.DataDir, "updating.flag"); return File.Exists(f) && (DateTime.Now - File.GetLastWriteTime(f)).TotalMinutes < 2; } catch { return false; }
+        }
+        public static void MarkUpdating() { try { File.WriteAllText(Path.Combine(Host.DataDir, "updating.flag"), DateTime.Now.ToString("o")); } catch { } }
 
         /// <summary>따로 켜져 있던 예전 단추(빠른 파일 찾기 · 업무 달력)를 끈다</summary>
         static void CloseOldApps()
@@ -217,6 +293,7 @@ namespace TaeTools
                 try
                 {
                     if (p.Id == me || !p.ProcessName.StartsWith("TaeTools", StringComparison.OrdinalIgnoreCase)) continue;
+                    if (p.ProcessName.Equals(GuardName, StringComparison.OrdinalIgnoreCase)) continue;   // 지킴이는 단추 프로그램이 아님
                     r.Add(new KeyValuePair<Process, Version>(p, FileVer(p.MainModule.FileName)));
                 }
                 catch { }
