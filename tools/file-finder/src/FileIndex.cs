@@ -214,7 +214,7 @@ namespace QuickFind
             };
             int n = Math.Max(1, threads);
             var ts = new Thread[n - 1];
-            for (int t = 0; t < ts.Length; t++) { ts[t] = new Thread(work); ts[t].IsBackground = true; ts[t].Priority = ThreadPriority.BelowNormal; ts[t].Start(); }
+            for (int t = 0; t < ts.Length; t++) { ts[t] = new Thread(QuickFind.Bg.Safe("scan-worker", work)); ts[t].IsBackground = true; ts[t].Priority = ThreadPriority.BelowNormal; ts[t].Start(); }
             work();
             foreach (var t in ts) t.Join();
             if (progress != null) progress(Count);

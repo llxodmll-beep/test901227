@@ -82,7 +82,7 @@ namespace QuickFind
             pages = 0;
             Image result = null; int pc = 0; Exception fail = null;
             // WinRT 는 MTA 스레드에서 부른다(미리보기 스레드는 윈도우 썸네일 때문에 STA)
-            var th = new Thread(() =>
+            var th = new Thread(QuickFind.Bg.Safe("pdf", () =>
             {
                 IntPtr fs = IntPtr.Zero, opFile = IntPtr.Zero, file = IntPtr.Zero, ds = IntPtr.Zero, opDoc = IntPtr.Zero, doc = IntPtr.Zero,
                        page = IntPtr.Zero, msInsp = IntPtr.Zero, ras = IntPtr.Zero, opRender = IntPtr.Zero, istm = IntPtr.Zero, hs = IntPtr.Zero, cls = IntPtr.Zero;
@@ -135,7 +135,7 @@ namespace QuickFind
                     if (cls != IntPtr.Zero) WindowsDeleteString(cls);
                     foreach (var p in new[] { istm, opRender, ras, msInsp, page, doc, opDoc, ds, file, opFile, fs }) Rel(p);
                 }
-            });
+            }));
             th.IsBackground = true;
             th.SetApartmentState(ApartmentState.MTA);
             th.Start();

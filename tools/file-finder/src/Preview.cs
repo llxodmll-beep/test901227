@@ -76,7 +76,7 @@ namespace QuickFind
             catch { }
             loading = true;
             Invalidate();
-            var th = new Thread(() =>
+            var th = new Thread(QuickFind.Bg.Safe("preview", () =>
             {
                 Image img = null; string txt = null, note = null, inf = null; int cnt = -1;
                 try { Make(p, isDir, ref img, ref txt, ref note, ref cnt, ref inf); } catch (Exception ex) { note = "미리 볼 수 없음 (" + ex.GetType().Name + ")"; }
@@ -90,7 +90,7 @@ namespace QuickFind
                     else if (img != null) img.Dispose();
                 }
                 catch { if (img != null) img.Dispose(); }
-            });
+            }));
             th.IsBackground = true;
             th.SetApartmentState(ApartmentState.STA);     // 윈도우 썸네일(COM)은 STA 필요
             th.Start();

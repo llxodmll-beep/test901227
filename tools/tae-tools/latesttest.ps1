@@ -201,6 +201,24 @@ Check ($tr -match 'pushed offscreen' -and $tr -match 'heal offscreen \(\w+\) -50
 Remove-Item Env:TAETOOLS_TRACE -ErrorAction SilentlyContinue
 Start-Process $app -ArgumentList '--quit'; Start-Sleep 5
 
+# ── 9. 3.16 뒤쪽 스레드 오류: 오류 창(확인)을 띄우지 않고, 프로그램이 꺼지지 않는다(예전: [확인] 뒤 단추가 사라짐) ──
+KillAll
+Check (Test-Path ($app + '.config')) 'config file (legacyUnhandledExceptionPolicy) is next to the program'
+Remove-Item (Join-Path $data 'error.log') -ErrorAction SilentlyContinue
+Remove-Item (Join-Path $data 'update.log') -ErrorAction SilentlyContinue
+Start-Process $app -ArgumentList '--crashtest'; Start-Sleep 3
+$pid0 = @(Main | ForEach-Object { $_.Id })
+Start-Sleep 12
+$el = Get-Content (Join-Path $data 'error.log') -Raw -Encoding utf8 -ErrorAction SilentlyContinue
+$ul = Get-Content (Join-Path $data 'update.log') -Raw -Encoding utf8 -ErrorAction SilentlyContinue
+$pid1 = @(Main | ForEach-Object { $_.Id })
+Check ($el -match 'crashtest background') 'background error is written to error.log'
+Check ($pid0.Count -eq 1 -and $pid1.Count -eq 1 -and $pid0[0] -eq $pid1[0]) "program keeps running (same process) after a background error (before=$pid0 after=$pid1)"
+Check (-not ($ul -match '바로 다시 켬')) 'no restart was needed'
+Check ([LT]::FindWindow('#32770', 'TAE 업무 도구') -eq [IntPtr]::Zero) 'no blocking error box'
+"--- error.log (crashtest) ---"; $el
+Start-Process $app -ArgumentList '--quit'; Start-Sleep 5
+
 KillAll
 "--- error.log ---\"; Get-Content (Join-Path $data 'error.log') -ErrorAction SilentlyContinue
 "LATESTTEST fails=$fails"

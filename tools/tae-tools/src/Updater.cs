@@ -56,7 +56,7 @@ namespace TaeTools
         public static void Check(bool manual)
         {
             if (Interlocked.Exchange(ref busy, 1) == 1) return;
-            var th = new Thread(() =>
+            var th = new Thread(QuickFind.Bg.Safe("update", () =>
             {
                 string msg = null;
                 try
@@ -88,7 +88,7 @@ namespace TaeTools
                     Interlocked.Exchange(ref busy, 0);
                     if (msg != null && manual) { var m = msg; host.Post(() => MessageBox.Show(m, Host.Title)); }
                 }
-            });
+            }));
             th.IsBackground = true;
             th.Start();
         }

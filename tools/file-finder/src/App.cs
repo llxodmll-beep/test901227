@@ -89,7 +89,7 @@ namespace QuickFind
 
             Search = new SearchForm(this);
             if (!Hosted) { Button = new FloatButton(this); Button.Show(); }
-            applyTimer = new System.Threading.Timer(_ => ApplyEvents(), null, 1500, 1500);
+            applyTimer = new System.Threading.Timer(QuickFind.Bg.Safe("apply", _ => ApplyEvents()), null, 1500, 1500);
 
             // 처음에는 저장해 둔 목록으로 바로 찾고, 뒤에서 새로 훑어 최신으로 바꾼다
             StartScan(Index.Count == 0 ? 0 : 2500);
@@ -138,7 +138,7 @@ namespace QuickFind
         public void StartScan(int delayMs)
         {
             int token = Interlocked.Increment(ref scanToken);
-            var th = new Thread(() =>
+            var th = new Thread(QuickFind.Bg.Safe("scan", () =>
             {
                 if (delayMs > 0) Thread.Sleep(delayMs);
                 if (token != scanToken) return;
@@ -156,11 +156,11 @@ namespace QuickFind
                 {
                     string root = r;
                     int ri = fresh.AddRoot(root);
-                    var dt = new Thread(() => fresh.ScanTree(ri, root.TrimEnd('\\'), n =>
+                    var dt = new Thread(QuickFind.Bg.Safe("scan-drive", () => fresh.ScanTree(ri, root.TrimEnd('\\'), n =>
                     {
                         ScanCount = n;
                         if ((DateTime.Now - lastUi).TotalMilliseconds > 400) { lastUi = DateTime.Now; FireChanged(); }
-                    }, () => token != scanToken, FileIndex.ScanThreads));
+                    }, () => token != scanToken, FileIndex.ScanThreads)));
                     dt.IsBackground = true; dt.Priority = ThreadPriority.BelowNormal; dt.Start();
                     drives.Add(dt);
                 }
@@ -171,7 +171,7 @@ namespace QuickFind
                 ApplyEvents();
                 SaveNow();
                 FireChanged();
-            });
+            }));
             th.IsBackground = true;
             th.Priority = ThreadPriority.BelowNormal;
             th.Start();
@@ -181,7 +181,7 @@ namespace QuickFind
         void StartContentLoop(bool demo)
         {
             if (Environment.GetEnvironmentVariable("TAETOOLS_NO_BODY") != null) return;
-            var th = new Thread(() =>
+            var th = new Thread(QuickFind.Bg.Safe("content", () =>
             {
                 Thread.Sleep(demo ? 500 : 8000);
                 int seen = -1;
@@ -199,7 +199,7 @@ namespace QuickFind
                     catch { }
                     for (int i = 0; i < (demo ? 10 : 180) && !quitting; i++) Thread.Sleep(1000);
                 }
-            });
+            }));
             th.IsBackground = true; th.Priority = ThreadPriority.Lowest; th.Start();
         }
 
@@ -219,18 +219,17 @@ namespace QuickFind
                     w.IncludeSubdirectories = true;
                     w.InternalBufferSize = 64 * 1024;
                     w.NotifyFilter = NotifyFilters.FileName | NotifyFilters.DirectoryName | NotifyFilters.LastWrite | NotifyFilters.Size;
-                    w.Created += (s, e) => events.Enqueue(new KeyValuePair<char, string>('C', e.FullPath));
-                    w.Deleted += (s, e) => events.Enqueue(new KeyValuePair<char, string>('D', e.FullPath));
-                    w.Changed += (s, e) => events.Enqueue(new KeyValuePair<char, string>('M', e.FullPath));
+                    w.Created += (s, e) => { try { events.Enqueue(new KeyValuePair<char, string>('C', e.FullPath)); } catch { } };
+                    w.Deleted += (s, e) => { try { events.Enqueue(new KeyValuePair<char, string>('D', e.FullPath)); } catch { } };
+                    w.Changed += (s, e) => { try { events.Enqueue(new KeyValuePair<char, string>('M', e.FullPath)); } catch { } };
                     w.Renamed += (s, e) =>
                     {
-                        events.Enqueue(new KeyValuePair<char, string>('D', e.OldFullPath));
-                        events.Enqueue(new KeyValuePair<char, string>('C', e.FullPath));
+                        try { events.Enqueue(new KeyValuePair<char, string>('D', e.OldFullPath)); events.Enqueue(new KeyValuePair<char, string>('C', e.FullPath)); } catch { }
                     };
                     w.Error += (s, e) =>
                     {
                         // 한꺼번에 너무 많이 바뀌면 알림을 놓칠 수 있음 → 다시 훑기 (10분에 한 번까지)
-                        if (!Scanning && (DateTime.Now - lastOverflowScan).TotalMinutes > 10) { lastOverflowScan = DateTime.Now; StartScan(5000); }
+                        try { if (!Scanning && (DateTime.Now - lastOverflowScan).TotalMinutes > 10) { lastOverflowScan = DateTime.Now; StartScan(5000); } } catch { }
                     };
                     w.EnableRaisingEvents = true;
                     lock (watchers) watchers.Add(w);
