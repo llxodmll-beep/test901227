@@ -112,7 +112,7 @@ namespace TaeTools
 
     class LiveHit
     {
-        public string Cat;               // rule · law
+        public string Cat;               // rule · law · ordin(자치법규)
         public string Name, Kind, Org, Seq, EfYd, Si;
     }
 
@@ -166,11 +166,17 @@ namespace TaeTools
         public static List<LiveHit> Search(string q, out string err)
         {
             err = null;
-            string name = RuleBook.NamePart(q);
+            string name = OrdinBook.NamePart(RuleBook.NamePart(q));
             var toks = RuleBook.Tokens(q);
             if (LawBook.Norm(name).Length < 2 || toks.Count == 0) return new List<LiveHit>();
             string all = string.Concat(toks);
-            List<LiveHit> rules = null, laws = null; Exception e1 = null, e2 = null;
+            List<LiveHit> rules = null, laws = null, ordins = null; Exception e1 = null, e2 = null, e3 = null;
+            var th3 = new System.Threading.Thread(() =>
+            {
+                try { int tot; ordins = OrdinBook.ParseList(Get(OrdinBook.SearchPage(name)), out tot); }
+                catch (Exception ex) { e3 = ex; }
+            }) { IsBackground = true };
+            th3.Start();
             var th = new System.Threading.Thread(() =>
             {
                 try
@@ -182,17 +188,19 @@ namespace TaeTools
             }) { IsBackground = true };
             th.Start();
             try { int tot; laws = ParseLaws(Get(LawSearchPage(name)), out tot); } catch (Exception ex) { e2 = ex; }
-            th.Join(40000);
-            if (rules == null && laws == null) { err = (e1 ?? e2 ?? new Exception("받지 못함")).Message; return null; }
+            th.Join(40000); th3.Join(40000);
+            if (rules == null && laws == null && ordins == null) { err = (e1 ?? e2 ?? e3 ?? new Exception("받지 못함")).Message; return null; }
             var hits = new List<KeyValuePair<LiveHit, double>>();
             var seen = new HashSet<string>();
-            foreach (var h in (laws ?? new List<LiveHit>()).Concat(rules ?? new List<LiveHit>()))
+            foreach (var h in (laws ?? new List<LiveHit>()).Concat(rules ?? new List<LiveHit>()).Concat(ordins ?? new List<LiveHit>()))
             {
                 string nk = LawBook.Norm(h.Name);
                 if (!seen.Add(h.Cat + nk + h.Org)) continue;
-                double s = RuleBook.Score(toks, all, nk, LawBook.Norm(h.Name + " " + h.Kind + " " + h.Org), h.Org);
+                string hay = h.Cat == "ordin" ? OrdinBook.Make(h.Name, h.Kind, h.Org, h.Seq).Hay : LawBook.Norm(h.Name + " " + h.Kind + " " + h.Org);
+                double s = RuleBook.Score(toks, all, nk, hay, h.Org);
                 if (s <= 0) continue;
                 if (h.Cat == "law") s += 3;
+                if (h.Cat == "ordin" && h.Org.StartsWith("인천광역시")) s += 2;
                 hits.Add(new KeyValuePair<LiveHit, double>(h, s));
             }
             return hits.OrderByDescending(p => p.Value).ThenBy(p => p.Key.Name, StringComparer.Ordinal).Select(p => p.Key).ToList();

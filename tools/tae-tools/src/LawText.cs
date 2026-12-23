@@ -49,13 +49,13 @@ namespace TaeTools
         /// <summary>한글 주소 → 법령 이름 · 조(「제12조의2」 없으면 null)</summary>
         public static bool SplitUrl(string url, out string name, out string jo) { string cat; return SplitUrl(url, out cat, out name, out jo) && cat == "law"; }
 
-        /// <summary>한글 주소 → 종류(law · rule) · 이름 · 조</summary>
+        /// <summary>한글 주소 → 종류(law · rule · ordin) · 이름 · 조</summary>
         public static bool SplitUrl(string url, out string cat, out string name, out string jo)
         {
             name = jo = cat = null;
             if (url == null) return false;
             string rest = null;
-            foreach (var kv in new[] { new[] { "법령", "law" }, new[] { "행정규칙", "rule" } })
+            foreach (var kv in new[] { new[] { "법령", "law" }, new[] { "행정규칙", "rule" }, new[] { "자치법규", "ordin" } })
             {
                 foreach (var pre in new[] { LawBook.Base + kv[0] + "/", LawBook.Base + Uri.EscapeDataString(kv[0]) + "/" })
                     if (url.StartsWith(pre)) { rest = url.Substring(pre.Length); cat = kv[1]; break; }
@@ -81,7 +81,7 @@ namespace TaeTools
         }
 
         static string Key(string name) { return LawBook.Norm(name); }
-        static string Key(string cat, string name) { return (cat == "rule" ? "r:" : "") + LawBook.Norm(name); }
+        static string Key(string cat, string name) { return (cat == "rule" ? "r:" : cat == "ordin" ? "o:" : "") + LawBook.Norm(name); }
 
         static string CacheFile(string key)
         {
@@ -99,19 +99,30 @@ namespace TaeTools
         public static LawDoc Load(string cat, string name, string seq, string efYd, string fallbackSeq, bool fresh, out string err)
         {
             err = null;
-            string k = Key(cat, name) + (cat == "rule" && seq != null ? "#" + seq : "");
+            string k = Key(cat, name) + (cat != "law" && seq != null ? "#" + seq : "");
             lock (gate) { LawDoc d; if (!fresh && mem.TryGetValue(k, out d)) return d; }
             string file = CacheFile(k);
             LawDoc old = null;
             try { if (File.Exists(file)) old = FromCache(File.ReadAllText(file, Encoding.UTF8)); } catch { old = null; }
             if (!fresh && old != null && (DateTime.Now - old.Got).TotalHours < 24) { lock (gate) mem[k] = old; return old; }
 
-            bool rule = cat == "rule";
-            string pageUrl = rule ? RuleBook.RuleUrl(name, null) : LawBook.LawUrl(name, null);
+            bool rule = cat == "rule", ordin = cat == "ordin";
+            string pageUrl = rule ? RuleBook.RuleUrl(name, null) : ordin ? OrdinBook.OrdinUrl(name, null) : LawBook.LawUrl(name, null);
             string page = null, body = null;
             try
             {
-                if (rule)
+                if (ordin)
+                {
+                    if (seq == null)
+                    {
+                        try { page = Http(pageUrl, null, null); } catch { if (fallbackSeq == null) throw; page = null; }
+                        seq = page == null ? null : Attr(page, "ordinSeq", null) ?? Attr(page, "frm_ordinSeq", null);
+                        if (seq == null || !Regex.IsMatch(seq, @"^\d+$")) seq = fallbackSeq;
+                        if (seq == null) { err = "notfound"; return null; }
+                    }
+                    body = Http(LawBook.Base + "LSW/ordinInfoR.do", "ordinSeq=" + seq + "&chrClsCd=010202&gubun=ELIS", pageUrl);
+                }
+                else if (rule)
                 {
                     if (seq == null)
                     {
@@ -142,6 +153,7 @@ namespace TaeTools
                 if (doc.Arts.Count == 0 && rule && Attr(body, "admRulBodyFileYn", "N") == "Y") { err = "fileonly"; return null; }   // 본문이 한글 · PDF 파일로만 있음
                 if (doc.Arts.Count == 0) throw new Exception("조문이 없는 응답");
                 if (doc.Name.Length == 0 && page != null) doc.Name = TitleOf(page);
+                if (doc.Name.Length == 0 && ordin) { var h2 = Regex.Match(body, "<h2[^>]*>(.*?)</h2>", RegexOptions.Singleline); if (h2.Success) doc.Name = Plain(h2.Groups[1].Value); }
                 if (doc.Name.Length == 0) doc.Name = name;
                 if (doc.Info.Length == 0 && page != null) doc.Info = InfoOf(page);
                 doc.Got = DateTime.Now;
@@ -251,6 +263,9 @@ namespace TaeTools
             if (string.IsNullOrEmpty(html)) return d;
             d.Info = InfoOf(html);
             var anchors = Regex.Matches(html, "<a\\s+name=\"([^\"]+)\"");
+            // 자치법규는 조 고리가 <a id="J1:0"> 이다(법령 · 행정규칙은 name). 이름 고리에 조가 하나도 없을 때만 id 고리도 함께 본다
+            bool anyJ = false; foreach (Match a0 in anchors) if (Regex.IsMatch(a0.Groups[1].Value, @"^J\d+(?:-\d+)?:\d+$")) { anyJ = true; break; }
+            if (!anyJ) anchors = Regex.Matches(html, "<a\\s+(?:name|id)=\"([^\"]+)\"");
             string chap = "", sect = "";
             var heads = new List<string>();     // 조가 없는 규칙(공무원 헌장 등)은 글이 제목 칸(gtit)에만 있다
             for (int i = 0; i < anchors.Count; i++)
