@@ -417,7 +417,36 @@ def p13(s):
     if '[V3 다듬기 13장]' not in s['notes']:
         s['notes'] += '\n[V3 다듬기 13장] 계산 위젯을 차분한 마감(look: flat)으로 — 광택 파란 용기 · 그러데이션 막대 · 주황 빛 번짐 · 빛나는 단추를 덜어 내고 회색 + 호박색(2,040 L · 80 L 줄) 하나로. 계산 · 단추 기능 · 숫자는 그대로(2026-12-22)'
 
-FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s)), 3: p3, 4: p4, 5: p5, 7: p7, 8: p8, 9: p9, 11: p11, 12: p12, 13: p13, **{k: (lambda v: (lambda s: pch(s, *v)))(v) for k, v in CH.items()}}
+def p15(s):
+    """15장 사용 원칙(2026-12-22): 2×2 카드 · 왼쪽 세로 막대 · 큰 번호 · 제목 「네 가지 원칙」 → 가는 선 목록 4줄(번호 · 원칙 · 설명 · 근거), 「즉시 나온다」만 호박색 밑줄."""
+    W, G = '#FFFFFF', '#AEB8C6'
+    s['bg'].update(dim=0.88, motion='zoom-in', speed=0.35, amt=0.3)
+    line = lambda i, y, st, d=0: dict(id=i, type='shape', x=128, y=y, w=1664, h=1, shape='rect', fill='rgba(255,255,255,0.16)', html='', fs=24, color=W, radius=0, anim='wipe', dur=0.8, step=st, delay=d)
+    els = [
+        dict(id='s15-k', type='text', x=128, y=62, w=900, h=36, html='3부 · 사용 원칙', fs=24, color=G, weight=600, align='left', lh=1.4, ls=0.18, anim='rise'),
+        dict(id='s15-t', type='text', x=128, y=104, w=1500, h=90, html='쓸 때 지킬 네 가지 원칙', fs=62, color=W, weight=800, align='left', lh=1.25, ls=-0.03, anim='mask', delay=0.15),
+    ]
+    ROWS = [('01', '깨끗한 공기가 있는 곳에서 착용 · 탈착', '연기가 보이지 않아도 오염 가능성이 있으면 벗지 않습니다', '교재 130쪽 ④', ''),
+            ('02', '경보가 울리면 <u>즉시 나온다</u>', '하던 일을 멈추고 안전한 경로로 대피합니다', '소방전술 2 · 95쪽', 'under'),
+            ('03', '산소를 넣지 않는다', '용기에는 ‘공기’만 — 제품에 붉은 글씨로 표시돼 있습니다', '형식승인 고시 제20조', ''),
+            ('04', '오늘 실습은 안전한 장소에서만', '짝과 함께 연습합니다 · 화재 현장 진입은 실습 범위에서 제외', '강사 안내', '')]
+    for k, (n, t, d, src, em) in enumerate(ROWS):
+        st = k + 1; y = 272 + k * 150
+        h = dict(id=f's15-h{k}', type='text', x=220, y=y + 24, w=1150, h=60, html=t, fs=40, color=W, weight=800, align='left', lh=1.4, ls=-0.02, anim='rise', step=st, delay=0.15)
+        if em: h['emph'] = em
+        els += [
+            line(f's15-r{k}', y, st),
+            dict(id=f's15-n{k}', type='text', x=128, y=y + 30, w=80, h=50, html=n, fs=30, color=G, weight=800, align='left', lh=1.4, font='mono', anim='rise', step=st, delay=0.1),
+            h,
+            dict(id=f's15-d{k}', type='text', x=220, y=y + 86, w=1200, h=44, html=d, fs=28, color=G, weight=400, align='left', lh=1.5, anim='rise', step=st, delay=0.25),
+            dict(id=f's15-s{k}', type='text', x=1492, y=y + 34, w=300, h=40, html=src, fs=24, color=G, weight=500, align='right', lh=1.4, anim='rise', step=st, delay=0.3),
+        ]
+    els.append(line('s15-r4', 872, 4, 0.3))
+    s['els'] = els
+    if '[V3 다듬기 15장]' not in s['notes']:
+        s['notes'] += '\n[V3 다듬기 15장] 2×2 카드 · 왼쪽 세로 막대 · 큰 번호 → 가는 선 목록 4줄(번호 · 원칙 · 설명 · 근거), 제목 「네 가지 원칙」 → 「쓸 때 지킬 네 가지 원칙」, 「즉시 나온다」만 호박색 밑줄(2026-12-22) — 원칙 · 근거는 그대로'
+
+FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s)), 3: p3, 4: p4, 5: p5, 7: p7, 8: p8, 9: p9, 11: p11, 12: p12, 13: p13, 15: p15, **{k: (lambda v: (lambda s: pch(s, *v)))(v) for k, v in CH.items()}}
 raw = open(P, encoding='utf-8').read(); d = json.loads(raw)
 for n in map(int, sys.argv[1:]): FIX[n](d['slides'][n - 1])
 open(P, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + ('\n' if raw.endswith('\n') else ''))
