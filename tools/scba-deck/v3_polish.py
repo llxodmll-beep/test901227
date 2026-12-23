@@ -539,7 +539,115 @@ def p20(s):
     if '[V3 다듬기 20장]' not in s['notes']:
         s['notes'] += '\n[V3 다듬기 20장] 레인 장면(scbalanes)은 그대로(사용자가 마음에 들어 한 장), 바깥 카드 · 아래 둥근 상자 두 개 · 강의석 카드를 가는 선 + 글로, 제목 한 가지 흰색(2026-12-22) — 역할 · 클릭 5번 그대로'
 
-FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s)), 3: p3, 4: p4, 5: p5, 7: p7, 8: p8, 9: p9, 11: p11, 12: p12, 13: p13, 15: p15, 16: p16, 17: p17, 18: p18, 20: p20, **{k: (lambda v: (lambda s: pch(s, *v)))(v) for k, v in CH.items()}}
+# ---- 21~33장 (2026-12-23): 카드 · 색 알약 · 동그라미 → 가는 선 + 글, 의미 색은 채도 낮춘 색, 강조색 한 군데 ----
+FLAT_W, FLAT_G = '#FFFFFF', '#AEB8C6'
+FLAT_COL = {'#2B8A3E': '#AFC98A', '#2F9E44': '#AFC98A', '#E8590C': '#E8A45C', '#C92A2A': '#D98C8C', '#E03131': '#D98C8C',
+            '#B9773A': FLAT_G, '#3A4558': FLAT_G, '#868E96': FLAT_G}
+
+def _hl(i, x, y, w, st=None, d=0):
+    e = dict(id=i, type='shape', x=x, y=y, w=w, h=1, shape='rect', fill='rgba(255,255,255,0.16)', html='', fs=24, color='#FFFFFF', radius=0, anim='wipe', dur=0.8, delay=d)
+    if st: e['step'] = st
+    return e
+
+def flat(s, tag, note, keep=(), nolines=(), center=(), bigtext=None):
+    """카드 · 알약 · 동그라미를 걷어 내고 가는 선 + 글로 바꾼다. keep: 건드리지 않을 id, nolines: 위 선을 긋지 않을 id, center: 가운데 맞춤 유지."""
+    out = []
+    for e in s['els']:
+        for k in ('idleP', 'idleA', 'idleC', 'idleAt', 'idleR'): e.pop(k, None)
+        i = e['id']
+        if i in keep: out.append(e); continue
+        if i == 'hdkick': e['color'] = FLAT_G
+        if e['type'] == 'text' and e.get('color') == 'title': e['color'] = FLAT_W
+        if e['type'] == 'text' and e.get('color') == 'fg': e['color'] = '#C9D3E3'
+        if e['type'] == 'text' and e.get('color') == 'muted': e['color'] = FLAT_G
+        if e['type'] == 'text' and e.get('color') == '#9AA7BA': e['color'] = FLAT_G
+        if e['type'] != 'shape' or e.get('shape') not in ('card', 'round', 'ellipse'):
+            out.append(e); continue
+        st, h = e.get('step'), e.get('h', 80)
+        if not (e.get('html') or '').strip():
+            out.append(_hl(i + '-l', e['x'], e['y'], e['w'], st, e.get('delay', 0))); continue
+        fill = e.get('fill', 'card'); fs = e.get('fs', 28)
+        col = FLAT_COL.get(fill, FLAT_W)
+        if e['shape'] == 'ellipse':
+            t = dict(id=i, type='text', x=e['x'] - 20, y=e['y'] + (h - fs * 1.3) / 2, w=e['w'] + 40, h=fs * 1.4, html=e['html'], fs=fs, color=col, weight=800,
+                     align='center', lh=1.3, font='mono', anim='rise')
+        else:
+            t = dict(id=i, type='text', x=e['x'], y=e['y'] + max(8, (h - fs * 1.45) / 2), w=e['w'], h=fs * 1.6 * (2 if '<br>' in e['html'] else 1), html=e['html'], fs=fs,
+                     color=col, weight=e.get('weight', 600) if col == FLAT_W else 700, align='center' if i in center else 'left', lh=1.45, anim='rise')
+            if i not in nolines: out.append(_hl(i + '-l', e['x'], e['y'], e['w'], st, e.get('delay', 0)))
+        if st: t['step'] = st
+        if e.get('delay'): t['delay'] = e['delay'] + 0.1
+        out.append(t)
+    s['els'] = out
+    if s['bg'].get('tone') == 'full': s['bg'].update(dim=max(s['bg'].get('dim', 0.8), 0.86), motion='zoom-in', speed=0.35, amt=0.3)
+    if tag not in s['notes']: s['notes'] += '\n' + tag + ' ' + note + '(2026-12-23) — 내용 · 근거 · 클릭 수 그대로'
+
+def _set(s, i, **kw):
+    for e in s['els']:
+        if e['id'] == i: e.update(kw)
+
+def p21(s):
+    flat(s, '[V3 다듬기 21장]', '짝 역할 움직임 장면(pairrelay)은 그대로, 바깥 카드 · 아래 상자 세 개 · 복창 예시 상자를 가는 선 + 글로', keep=('pr-relay',))
+    _set(s, 's0489', y=104, h=90, ls=-0.03)
+
+def _cards(s, n, note):
+    flat(s, f'[V3 다듬기 {n}장]', note, keep=('wgrail',))
+    for e in s['els']:
+        if e['id'].startswith(f'card{n - 21}n'): e.update(color=FLAT_G, font='mono', fs=56, weight=800)
+        if e['id'].startswith(f'card{n - 21}s'): e.update(color='#C9D3E3')
+    for e in s['els']:
+        if e['type'] == 'shape' and e.get('shape') == 'rect' and e['id'].endswith('-l'): e['w'] = 490
+
+def p22(s): _cards(s, 22, '2×2 카드 → 가는 선 칸(번호 숫자 글꼴 · 회색), 진행 줄(rail)은 그대로')
+def p23(s): _cards(s, 23, '2×2 카드 → 가는 선 칸(번호 숫자 글꼴 · 회색), 진행 줄(rail)은 그대로')
+def p24(s): _cards(s, 24, '2×2 카드 → 가는 선 칸(번호 숫자 글꼴 · 회색), 진행 줄(rail)은 그대로')
+
+def p25(s):
+    flat(s, '[V3 다듬기 25장]', '줄마다 카드 → 가는 선 목록, 「즉시 중지」만 호박색, 중지 신호 상자 → 가는 선 + 글', nolines=('sfkey',))
+    _set(s, 's0576', html='실습 안전 수칙 네 가지', y=104, h=90, ls=-0.03)
+
+def p26(s):
+    flat(s, '[V3 다듬기 26장]', '실습 진행판 장치(rotation)와 시간 막대는 그대로, 글 색만 정리', keep=('wgrot', 's0609', 's0611', 's0616', 's0617', 'bdq2', 'bdq2c'))
+
+def p27(s):
+    flat(s, '[V3 다듬기 27장]', '판단 알약(초록 · 주황 · 빨강) → 가는 선 아래 채도 낮춘 색 글, 문제 조건 상자 → 가는 선 + 글', keep=('wggA', 'wggB', 'wggC'),
+         center=('s0652', 's0683', 's0714'), nolines=('q3key',))
+    _set(s, 'q3key', y=900)
+
+def p28(s):
+    flat(s, '[V3 다듬기 28장]', '줄마다 카드 · O/X 동그라미 → 가는 선 목록, O · X 는 채도 낮춘 초록 · 붉은 글자')
+    for e in s['els']:
+        if e['id'] in ('s0720', 's0725', 's0730', 's0735', 's0740'): e.update(color=FLAT_G, font='mono', fs=34, y=e['y'] + 8)
+        if e['id'] in ('s0722', 's0727', 's0732', 's0737', 's0742'): e.pop('font', None); e['fs'] = 52  # O 가 숫자 0 으로 보이지 않게 숫자 글꼴을 쓰지 않음
+    _set(s, 's0746', html='O · X 로 다섯 문제', y=104, h=90, ls=-0.03)
+
+def p29(s):
+    flat(s, '[V3 다듬기 29장]', '카드 · 번호 동그라미 · 판정 알약 → 가는 선 + 글, 불량은 채도 낮춘 붉은 글자 · 양호는 초록 글자')
+    _set(s, 's0749', color='#C9D3E3')
+
+def p30(s):
+    flat(s, '[V3 다듬기 30장]', '숫자 카드 여덟 개 → 가는 선 4칸 × 2줄, 55만 호박색, 마무리 상자 → 가는 선 + 글', nolines=('nmkey',))
+    for e in s['els']:
+        if e['id'].startswith(('nm0n', 'nm1n')): e['html'] = e['html'].replace('color:#9AA7BA', 'color:#AEB8C6')
+        if e['type'] == 'shape' and e['id'].endswith('-l'): e['w'] = 381
+    _set(s, 'nmkey', y=944)
+
+def p31(s):
+    if '[V3 다듬기 31장]' not in s['notes']: s['notes'] += '\n[V3 다듬기 31장] 장면 · 글 배치가 이미 정돈돼 손대지 않음(2026-12-23)'
+
+def p32(s):
+    flat(s, '[V3 다듬기 32장]', '구분 색 알약(법 · 규칙 · 고시 …) → 회색 글자 꼬리표', nolines=tuple(e['id'] for e in s['els'] if e.get('shape') == 'round'))
+    for e in s['els']:
+        if e['id'] in ('s0770', 's0773', 's0776', 's0779', 's0782', 's0785', 's0788', 's0791', 's0794'): e.update(color=FLAT_G, fs=24, weight=700, y=e['y'] + 2)
+    _set(s, 's0799', y=104, h=90, fs=62, ls=-0.03)
+
+def p33(s):
+    flat(s, '[V3 다듬기 33장]', '영상 출처 카드 → 가는 선 + 글')
+    for e in s['els']:
+        if e['id'] in ('s0803', 's0804', 's0805'): e['x'] = 1270
+    _set(s, 's0808', y=104, h=90, fs=62, ls=-0.03)
+
+FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s)), 3: p3, 4: p4, 5: p5, 7: p7, 8: p8, 9: p9, 11: p11, 12: p12, 13: p13, 15: p15, 16: p16, 17: p17, 18: p18, 20: p20, 21: p21, 22: p22, 23: p23, 24: p24, 25: p25, 26: p26, 27: p27, 28: p28, 29: p29, 30: p30, 31: p31, 32: p32, 33: p33, **{k: (lambda v: (lambda s: pch(s, *v)))(v) for k, v in CH.items()}}
 raw = open(P, encoding='utf-8').read(); d = json.loads(raw)
 for n in map(int, sys.argv[1:]): FIX[n](d['slides'][n - 1])
 open(P, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + ('\n' if raw.endswith('\n') else ''))
