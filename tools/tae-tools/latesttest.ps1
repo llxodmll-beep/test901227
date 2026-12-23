@@ -39,7 +39,7 @@ $sh = New-Object -ComObject WScript.Shell
 function Lnk($path, $target) { $s = $sh.CreateShortcut($path); $s.TargetPath = $target; $s.Save() }
 function LnkTarget($path) { $sh.CreateShortcut($path).TargetPath }
 function KillAll { Get-Process | Where-Object { $_.ProcessName -like 'TaeTools*' } | Stop-Process -Force -ErrorAction SilentlyContinue; Start-Sleep 2 }
-function Running { @(Get-Process | Where-Object { $_.ProcessName -like 'TaeTools*' } | ForEach-Object { [pscustomobject]@{ Path = $_.Path; Ver = $_.MainModule.FileVersionInfo.FileVersion; Id = $_.Id } }) }
+function Running { @(Get-Process | Where-Object { $_.ProcessName -like 'TaeTools*' -and $_.ProcessName -ne 'TaeToolsGuard' } | ForEach-Object { [pscustomobject]@{ Path = $_.Path; Ver = $_.MainModule.FileVersionInfo.FileVersion; Id = $_.Id } }) }
 function Hash($p) { if (Test-Path $p) { (Get-FileHash $p -Algorithm SHA256).Hash } else { '' } }
 function Show($tag) { "  [$tag] running: " + ((Running | ForEach-Object { "$($_.Ver) @ $($_.Path)" }) -join ' | ') }
 # 설치 창 · 「새 판으로 바꿨습니다」 창을 띄운 채 남은 설치 프로세스(설치 자리 밖에서 도는 것)를 끈다
@@ -168,6 +168,39 @@ $log = Get-Content (Join-Path $data 'update.log') -Raw -Encoding utf8 -ErrorActi
 Check (-not ($log -match '새 판 있음')) 'auto update: same version does nothing'
 Remove-Item Env:TAETOOLS_UPDATE_BASE, Env:TAETOOLS_UPDATE_FIRST_MS -ErrorAction SilentlyContinue
 Stop-Process $py -Force -ErrorAction SilentlyContinue
+
+# ── 8. 3.15 지킴이 · 화면 밖 단추 되돌리기 ──
+function Main { @(Get-Process -Name 'TaeTools' -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $app }) }
+function Guard { @(Get-Process -Name 'TaeToolsGuard' -ErrorAction SilentlyContinue) }
 KillAll
-"--- error.log ---"; Get-Content (Join-Path $data 'error.log') -ErrorAction SilentlyContinue
+Remove-Item (Join-Path $data 'update.log') -ErrorAction SilentlyContinue
+Start-Process $app; Start-Sleep 12
+Check ((Main).Count -eq 1 -and (Guard).Count -eq 1) "guard: starts with the program (main=$((Main).Count) guard=$((Guard).Count))"
+# 단추 프로그램만 강제로 끄면(오류로 꺼진 것과 같음) 지킴이가 다시 켠다
+Main | Stop-Process -Force; Start-Sleep 2
+Check ((Main).Count -eq 0) 'guard: main killed'
+for ($i = 0; $i -lt 40 -and (Main).Count -eq 0; $i++) { Start-Sleep 1 }
+Start-Sleep 6
+$log = Get-Content (Join-Path $data 'update.log') -Raw -Encoding utf8 -ErrorAction SilentlyContinue
+Check ((Main).Count -eq 1 -and (Guard).Count -eq 1) "guard: program came back by itself after $i s (main=$((Main).Count) guard=$((Guard).Count))"
+Check ($log -match '다시 켬') 'guard: logged the restart'
+# 두 번 켜 두지 않는다(다시 켠 뒤에도 하나)
+Start-Sleep 25
+Check ((Main).Count -eq 1 -and (Guard).Count -eq 1) "guard: still exactly one program and one guard (main=$((Main).Count) guard=$((Guard).Count))"
+# 끝내기(사용자가 고름)는 다시 켜지 않는다
+Start-Process $app -ArgumentList '--quit'; Start-Sleep 6
+Check ((Main).Count -eq 0 -and (Guard).Count -eq 0) "guard: quit stops both (main=$((Main).Count) guard=$((Guard).Count))"
+Start-Sleep 30
+Check ((Main).Count -eq 0) 'guard: after quit the program stays closed'
+# 단추가 화면 밖에 있으면 화면 안으로 되돌린다(모니터를 뺐을 때와 같음)
+$env:TAETOOLS_TRACE = '1'
+Remove-Item (Join-Path $data 'trace.log') -ErrorAction SilentlyContinue
+Start-Process $app -ArgumentList '--offscreen'; Start-Sleep 12
+$tr = Get-Content (Join-Path $data 'trace.log') -Raw -ErrorAction SilentlyContinue
+Check ($tr -match 'pushed offscreen' -and $tr -match 'heal offscreen \(\w+\) -5000,-5000 -> -?\d+,-?\d+') 'offscreen button is moved back onto the screen'
+Remove-Item Env:TAETOOLS_TRACE -ErrorAction SilentlyContinue
+Start-Process $app -ArgumentList '--quit'; Start-Sleep 5
+
+KillAll
+"--- error.log ---\"; Get-Content (Join-Path $data 'error.log') -ErrorAction SilentlyContinue
 "LATESTTEST fails=$fails"

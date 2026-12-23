@@ -133,6 +133,7 @@ namespace TaeTools
             {
                 try { host.Plan.FlushAll(); } catch { }
                 Program.Log("새 판으로 바꾸기 시작");
+                Program.MarkUpdating();
                 Process.Start(new ProcessStartInfo(exe, "--update") { UseShellExecute = true, WorkingDirectory = Path.GetDirectoryName(exe) });
             }
             catch (Exception ex) { Program.Log("새 판 바꾸기 실패: " + ex.Message); }
