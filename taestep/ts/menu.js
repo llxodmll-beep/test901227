@@ -15,7 +15,7 @@
 @media print{.tsm{display:none!important}}
 .tsm a{transition:background .15s,color .15s}.tsm a:focus-visible{outline:2px solid #5FD4FF;outline-offset:2px}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-  const it = [['home', '홈', './', 0], ['deck', '교안', './#slides', 0], ['drone', '드론', 'drone.html', 1], ['doc', '문서', 'doc.html', 1], ['send', '전송', 'send.html', 1]];
+  const it = [['home', '홈', './', 0], ['deck', '교안', './#slides', 0], ['drone', '드론', 'drone.html', 1], ['doc', '문서', 'doc.html', 1], ['send', '전송', 'send.html', 1], ['library', '자료실', 'library.html', 0]];
   const nav = document.createElement('nav'); nav.className = 'tsm'; nav.setAttribute('aria-label', 'TAESTEP 메뉴');
   nav.innerHTML = it.map(([k, t, h, adm]) => `<a href="${h}"${k === cur ? ' class="on" aria-current="page"' : ''}${adm ? ' data-adm' : ''}>${t}</a>`).join('');
   const put = () => { const back = document.querySelector('header.top a.back'); if (back) { back.replaceWith(nav); return; } const b = document.querySelector('.hm-top .brand'); if (b) b.after(nav); };
