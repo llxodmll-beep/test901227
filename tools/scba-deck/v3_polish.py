@@ -446,7 +446,22 @@ def p15(s):
     if '[V3 다듬기 15장]' not in s['notes']:
         s['notes'] += '\n[V3 다듬기 15장] 2×2 카드 · 왼쪽 세로 막대 · 큰 번호 → 가는 선 목록 4줄(번호 · 원칙 · 설명 · 근거), 제목 「네 가지 원칙」 → 「쓸 때 지킬 네 가지 원칙」, 「즉시 나온다」만 호박색 밑줄(2026-12-22) — 원칙 · 근거는 그대로'
 
-FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s)), 3: p3, 4: p4, 5: p5, 7: p7, 8: p8, 9: p9, 11: p11, 12: p12, 13: p13, 15: p15, **{k: (lambda v: (lambda s: pch(s, *v)))(v) for k, v in CH.items()}}
+def p16(s):
+    """16장 경보(2026-12-22): 55 와 「bar」 사이가 멀리 떨어짐 · 세 줄 제목의 줄 간격이 넓음 · 꼬리표 없음 → 꼬리표 · 55(굴러 멈춤) 바로 옆에 bar 와 설명 · 제목 한 덩어리 · 「기다리지 말고」 밑줄 · 보충 두 줄 위에 가는 선."""
+    W, G = '#FFFFFF', '#AEB8C6'
+    s['els'] = [
+        dict(id='s16-k', type='text', x=128, y=140, w=700, h=36, html='3부 · 경보', fs=24, color=G, weight=600, align='left', lh=1.4, ls=0.18, anim='rise'),
+        dict(id='s16-n', type='text', x=120, y=188, w=260, h=150, html='<span data-count="55">55</span>', count='odo', fs=150, color='#E8A45C', weight=800, align='left', lh=1, ls=-0.04, anim='rise', delay=0.2),
+        dict(id='s16-l', type='text', x=362, y=214, w=500, h=40, html='교재의 경보 예시', fs=26, color=G, weight=500, align='left', lh=1.4, anim='rise', delay=0.4),
+        dict(id='s16-u', type='text', x=362, y=258, w=300, h=64, html='bar', fs=48, color=W, weight=800, align='left', lh=1.3, anim='rise', delay=0.45),
+        dict(id='s16-t', type='text', x=128, y=396, w=900, h=340, html='경보가 울리면,<br><u>기다리지 말고</u><br>나옵니다', fs=92, color=W, weight=800, align='left', lh=1.22, ls=-0.035, anim='mask', delay=0.6, emph='under'),
+        dict(id='s16-r', type='shape', x=128, y=790, w=620, h=1, shape='rect', fill='rgba(255,255,255,0.22)', html='', fs=24, color=W, radius=0, anim='wipe', dur=0.8, step=1),
+        dict(id='s16-s', type='text', x=128, y=816, w=860, h=110, html='제품마다 경보 압력이 다릅니다<br>경보 후 남은 시간은 보장되지 않습니다', fs=30, color=G, weight=400, align='left', lh=1.55, anim='rise', step=1, delay=0.2),
+    ]
+    if '[V3 다듬기 16장]' not in s['notes']:
+        s['notes'] += '\n[V3 다듬기 16장] 꼬리표 「3부 · 경보」 · 55(장이 열리면 굴러 멈춤) 바로 옆에 「교재의 경보 예시 / bar」 · 세 줄 제목 줄 간격을 좁혀 한 덩어리로 · 「기다리지 말고」 호박색 밑줄 · 보충 두 줄 위에 가는 선(2026-12-22) — 영상 배경 · 내용은 그대로'
+
+FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s)), 3: p3, 4: p4, 5: p5, 7: p7, 8: p8, 9: p9, 11: p11, 12: p12, 13: p13, 15: p15, 16: p16, **{k: (lambda v: (lambda s: pch(s, *v)))(v) for k, v in CH.items()}}
 raw = open(P, encoding='utf-8').read(); d = json.loads(raw)
 for n in map(int, sys.argv[1:]): FIX[n](d['slides'][n - 1])
 open(P, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + ('\n' if raw.endswith('\n') else ''))
