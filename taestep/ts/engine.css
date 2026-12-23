@@ -646,6 +646,29 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .wg-airtime.bump .wa-t, .wg-airtime.bump .wa-min b, .wg-airtime.bump .wa-p { animation: wa-bump .6s ease; }
 @keyframes wa-bump { 40% { filter: brightness(1.8); transform: scale(1.06); } }
 .wa-t, .wa-min b, .wa-p { display: inline-block; }
+/* airtime look:'flat' — 차분한 마감(광택 · 빛 번짐 · 그러데이션 없음, 강조는 호박색 하나) */
+.wa-flat .wa-tank { background: #182233; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .22); }
+.wa-flat .wa-tank::before, .wa-flat .wa-gloss, .wa-flat .wa-air::after { display: none; }
+.wa-flat .wa-air { background: rgba(201, 211, 227, .16); box-shadow: inset 0 3px 0 #C9D3E3; }
+.wa-flat .wa-tank { background: transparent; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .28); }
+.wa-flat .wa-cap { color: #AEB8C6; } .wa-flat .wa-cap2 { color: #AEB8C6; font-weight: 500; }
+.wa-flat .wa-eq small, .wa-flat .wa-eq .op { color: #AEB8C6; }
+.wa-flat .wa-tot { color: #AEB8C6; } .wa-flat .wa-tot b { color: #E8A45C; text-shadow: none; }
+.wa-flat .wa-bars { gap: 0; }
+.wa-flat .wa-row, .wa-flat .wa-row.hot { background: transparent; border: 0; border-top: 1px solid rgba(255, 255, 255, .16); border-radius: 0; box-shadow: none; padding: 22px 0; }
+.wa-flat .wa-row:last-child { border-bottom: 1px solid rgba(255, 255, 255, .16); }
+.wa-flat .wa-rt { color: #AEB8C6; }
+.wa-flat .wa-bar { height: 12px; border-radius: 6px; background: rgba(255, 255, 255, .1); }
+.wa-flat .wa-bar i { background: #C9D3E3; box-shadow: none; } .wa-flat .wa-row.hot .wa-bar i { background: #E8A45C; box-shadow: none; }
+.wa-flat .wa-bar s { top: 0; bottom: 0; background: rgba(11, 18, 30, .7); }
+.wa-flat .wa-min { color: #AEB8C6; } .wa-flat .wa-row.hot .wa-min b { color: #E8A45C; text-shadow: none; }
+.wa-flat .wa-q { color: #AEB8C6; }
+.wa-flat .wa-g { background: transparent; border-color: rgba(255, 255, 255, .18); }
+.wa-flat .wa-g button { color: #AEB8C6; font-weight: 600; }
+.wa-flat .wa-g button.on, .wa-flat .wa-g[data-k="bar"] button.on { background: rgba(255, 255, 255, .14); color: #fff; box-shadow: none; }
+.wa-flat .wa-foot { color: #AEB8C6; }
+.wg-airtime.bump .wa-flat .wa-t, .wg-airtime.bump .wa-flat .wa-min b, .wg-airtime.bump .wa-flat .wa-p { animation: wa-bump-flat .5s ease; }
+@keyframes wa-bump-flat { 40% { transform: scale(1.04); } }
 /* 실습 회전 시계 */
 .wr { display: flex; flex-direction: column; gap: 12px; height: 100%; }
 .wr-hd { display: flex; justify-content: space-between; align-items: baseline; } .wr-hd span { font-size: 30px; color: #8fc7ff; font-weight: 600; }

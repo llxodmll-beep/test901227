@@ -328,7 +328,7 @@ const TS = (() => {
     rates: (c) => Array.isArray(c.rates) ? c.rates : [[40, '가만히 앉아 숨 쉴 때', 3], [80, '긴장하고 계단을 오를 때', 4]],
     html(e) { const c = e; const V = +c.vol || 6.8, P = +c.bar || 300, T = V * P; const rs = WG.airtime.rates(c); const mx = +c.scale || 60;
       const bars = rs.map((r, i) => `<div class="wa-row${i ? ' hot' : ''}" data-step="${r[2]}" data-i="${i}"><div class="wa-lb"><b>${E(r[1])}</b><span class="wa-rt">1분에 <em>${r[0]}</em> L</span></div><div class="wa-bar"><i style="--p:${Math.min(1, Math.floor(T / r[0]) / mx)}"></i>${[10, 20, 30, 40, 50].filter(x => x < mx).map(x => `<s style="left:${x / mx * 100}%"></s>`).join('')}</div><div class="wa-min">≈ <b>${Math.floor(T / r[0])}</b> 분</div></div>`).join('');
-      return `<div class="wa"><div class="wa-cyl"><div class="wa-tank"><i class="wa-air" style="--lv:${P / 300}"></i><i class="wa-gloss"></i><i class="wa-neck"></i></div><div class="wa-cap"><b class="wa-v">${V}</b> L 용기</div></div>
+      return `<div class="wa${c.look === 'flat' ? ' wa-flat' : ''}"><div class="wa-cyl"><div class="wa-tank"><i class="wa-air" style="--lv:${P / 300}"></i><i class="wa-gloss"></i><i class="wa-neck"></i></div><div class="wa-cap"><b class="wa-v">${V}</b> L 용기</div></div>
         <div class="wa-main"><div class="wa-cap2">${E(c.cap || '교재 예시 · 6.8 L 용기를 300 bar 로 채웠을 때')}</div>
         <div class="wa-eq"><span data-step="1"><b class="wa-v">${V}</b><small>L</small></span><span class="op" data-step="1">×</span><span data-step="1"><b class="wa-p">${P}</b><small>bar</small></span><span class="op" data-step="2">=</span><span class="wa-tot" data-step="2">약 <b class="wa-t">${comma(T)}</b><small>L</small></span></div>
         <div class="wa-bars">${bars}</div>
