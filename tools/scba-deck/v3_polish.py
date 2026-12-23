@@ -492,7 +492,29 @@ def p17(s):
     if '[V3 다듬기 17장]' not in s['notes']:
         s['notes'] += '\n[V3 다듬기 17장] 점검표 줄마다 카드 · 오른쪽 카드 두 개 → 가는 선 점검표(번호 · 항목) + 오른쪽 두 단락(재검사 · 보관), 화면에 「● 종합점검 때 보는 항목」 뜻 표시, 제목 「보관함 점검 — 열기 전에 볼 것」 → 「점검은 점검표대로, 용기는 기한대로」(「기한대로」 밑줄)(2026-12-22) — 항목 · 기한 · 출처는 그대로'
 
-FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s)), 3: p3, 4: p4, 5: p5, 7: p7, 8: p8, 9: p9, 11: p11, 12: p12, 13: p13, 15: p15, 16: p16, 17: p17, **{k: (lambda v: (lambda s: pch(s, *v)))(v) for k, v in CH.items()}}
+def p18(s):
+    """18장 강사 시범(2026-12-22): 오른쪽 카드 · 번호 동그라미 네 개 · 넷째만 주황 동그라미 → 가는 선 목록(숫자 글꼴 번호), 「확인자」 밑줄, 영상 설명 줄 회색."""
+    W, G = '#FFFFFF', '#AEB8C6'
+    s['bg'].update(dim=0.86, motion='zoom-in', speed=0.35, amt=0.3)
+    E = {e['id']: e for e in s['els']}
+    keep = [dict(E['hdkick'], color=G), dict(E['s0415'], color=W, html='먼저 한 번 보여 드립니다', y=104, h=90, ls=-0.03, delay=0.15),
+            dict(E['s0401'], y=272, radius=14), dict(E['s0402'], y=884, color=G, html='중앙소방학교 교육 영상 · 장착 장면 43초 — 누르면 재생')]
+    ln = lambda i, y, st, d=0: dict(id=i, type='shape', x=1250, y=y, w=542, h=1, shape='rect', fill='rgba(255,255,255,0.16)', html='', fs=24, color=W, radius=0, anim='wipe', dur=0.8, step=st, delay=d)
+    els = keep + [dict(id='s18-lh', type='text', x=1250, y=272, w=542, h=40, html='시범 때 짝이 하는 일', fs=26, color=G, weight=600, align='left', lh=1.4, anim='rise', delay=0.3)]
+    ROWS = ['강사 1명이 착용', '교육생 1명이 착용 카드를<br>소리 내어 읽음', '착용자는 단계마다 복창', '오늘 실습에서는<br><u>확인자</u>가 이 역할']
+    for k, t in enumerate(ROWS):
+        st = k + 1; y = 330 + k * 140
+        tx = dict(id=f's18-i{k}', type='text', x=1330, y=y + 26, w=462, h=100, html=t, fs=30, color=W, weight=600, align='left', lh=1.4, anim='rise', step=st, delay=0.15)
+        if k == 3: tx['emph'] = 'under'
+        els += [ln(f's18-r{k}', y, st),
+                dict(id=f's18-n{k}', type='text', x=1250, y=y + 28, w=70, h=44, html=f'0{k + 1}', fs=28, color='#E8A45C' if k == 3 else G, weight=800, align='left', lh=1.4, font='mono', anim='rise', step=st, delay=0.1),
+                tx]
+    els.append(ln('s18-r4', 890, 4, 0.3))
+    s['els'] = els
+    if '[V3 다듬기 18장]' not in s['notes']:
+        s['notes'] += '\n[V3 다듬기 18장] 오른쪽 카드 · 번호 동그라미 → 가는 선 목록(숫자 글꼴 번호, 넷째만 호박색), 「확인자」 밑줄, 제목 굵은 글씨 빼고 한 가지 흰색, 영상 설명 회색(2026-12-22) — 영상 · 역할 · 클릭 4번 그대로'
+
+FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s)), 3: p3, 4: p4, 5: p5, 7: p7, 8: p8, 9: p9, 11: p11, 12: p12, 13: p13, 15: p15, 16: p16, 17: p17, 18: p18, **{k: (lambda v: (lambda s: pch(s, *v)))(v) for k, v in CH.items()}}
 raw = open(P, encoding='utf-8').read(); d = json.loads(raw)
 for n in map(int, sys.argv[1:]): FIX[n](d['slides'][n - 1])
 open(P, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + ('\n' if raw.endswith('\n') else ''))
