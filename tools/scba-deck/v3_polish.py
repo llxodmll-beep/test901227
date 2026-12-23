@@ -323,7 +323,40 @@ def p8(s):
     if '[V3 다듬기 8장]' not in s['notes']:
         s['notes'] += '\n[V3 다듬기 8장] 머리줄 카드 + 줄마다 카드 · 아래 「핵심」 카드 → 가는 선으로 나눈 4줄 표(대상 · 수량 흰 글씨, 위치 · 근거 회색) + 넷째 클릭에 결론 한 줄(「출입구 바깥」 호박색 밑줄) · 1분에 맞춰 클릭 5 → 4번(2026-12-22) — 기준 내용은 바꾸지 않음'
 
-FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s)), 3: p3, 4: p4, 5: p5, 7: p7, 8: p8, **{k: (lambda v: (lambda s: pch(s, *v)))(v) for k, v in CH.items()}}
+def p9(s):
+    """9장 표지와 반출(2026-12-22): 그림을 감싼 큰 카드 · 오른쪽 카드 세 개 · 형광 초록 「빛남」(둘째 강조색) · 아래 「핵심」 카드(노트는 클릭 3번인데 실제 4번) → 그림만 크게 · 가는 선 목록 3줄 · 결론 한 줄, 클릭 3번."""
+    W, G = '#FFFFFF', '#AEB8C6'
+    s['bg'].update(dim=0.9, motion='zoom-in', speed=0.35, amt=0.3)
+    line = lambda i, x, y, w, st, d=0: dict(id=i, type='shape', x=x, y=y, w=w, h=1, shape='rect', fill='rgba(255,255,255,0.16)', html='', fs=24, color=W, radius=0, anim='wipe', dur=0.8, step=st, delay=d)
+    els = [
+        dict(id='s9-k', type='text', x=128, y=62, w=900, h=36, html='1부 · 표지와 반출', fs=24, color=G, weight=600, align='left', lh=1.4, ls=0.18, anim='rise'),
+        dict(id='s9-t', type='text', x=128, y=104, w=1500, h=90, html='보이고, 바로 꺼낼 수 있어야 합니다', fs=62, color=W, weight=800, align='left', lh=1.25, ls=-0.03, anim='mask', delay=0.15),
+        dict(id='sgimg', type='image', x=128, y=270, w=760, h=470, src='media/scba-sign-glow-b.jpg', fit='cover', radius=6, anim='zoom', delay=0.3),
+        dict(id='s9-c1', type='text', x=128, y=756, w=380, h=40, html='평소 · 불 켜짐', fs=24, color=G, weight=500, align='center', lh=1.4, anim='rise', delay=0.5),
+        dict(id='s9-c2', type='text', x=508, y=756, w=380, h=40, html='정전 · 연기 속 — <span style="color:#FFFFFF;font-weight:800">빛남</span>', fs=24, color=G, weight=500, align='center', lh=1.4, anim='rise', delay=0.6),
+    ]
+    ROWS = [('화재 시 쉽게 꺼낼 수 있는 곳', '잠긴 창고 · 물건에 가린 곳은 안 됩니다', '제4조 제2항'),
+            ('가까운 곳에 「인명구조기구」 축광식표지', '어두운 연기 속에서도 보이도록', '제4조 제3항'),
+            ('그 옆에 사용방법 표지', '처음 쓰는 사람도 따라 할 수 있게', '제4조 제3항')]
+    for k, (t, sub, law) in enumerate(ROWS):
+        st = k + 1; y = 270 + k * 157
+        els += [
+            line(f's9-r{k}', 960, y, 832, st),
+            dict(id=f's9-h{k}', type='text', x=960, y=y + 26, w=832, h=56, html=t, fs=34, color=W, weight=800, align='left', lh=1.4, ls=-0.02, anim='rise', step=st, delay=0.1),
+            dict(id=f's9-s{k}', type='text', x=960, y=y + 88, w=600, h=44, html=sub, fs=26, color=G, weight=400, align='left', lh=1.5, anim='rise', step=st, delay=0.2),
+            dict(id=f's9-l{k}', type='text', x=1572, y=y + 90, w=220, h=40, html=law, fs=24, color=G, weight=500, align='right', lh=1.4, anim='rise', step=st, delay=0.3),
+        ]
+    els += [
+        line('s9-r3', 960, 741, 832, 3, 0.3),
+        line('s9-r4', 128, 830, 1664, 3, 0.6),
+        dict(id='s9-ck', type='text', x=128, y=890, w=90, h=40, html='핵심', fs=24, color=G, weight=600, align='left', lh=1.4, anim='rise', step=3, delay=0.9),
+        dict(id='s9-c', type='text', x=220, y=874, w=1560, h=70, html='선임되면 <u>보관함 앞</u> · 표지 · 사용방법 표지부터 확인합니다', fs=44, color=W, weight=800, align='left', lh=1.35, ls=-0.03, anim='mask', step=3, delay=1.0, emph='under'),
+    ]
+    s['els'] = els
+    if '[V3 다듬기 9장]' not in s['notes']:
+        s['notes'] += '\n[V3 다듬기 9장] 그림을 감싼 카드 · 오른쪽 카드 세 개 · 형광 초록 「빛남」 · 아래 「핵심」 카드 → 그림만 크게(테두리 없음) · 가는 선 목록 3줄(조항은 오른쪽 아래 작게) · 셋째 클릭에 결론 한 줄(「보관함 앞」 호박색 밑줄) · 노트의 클릭 3번과 실제 클릭 수를 맞춤(4 → 3, 2026-12-22) — 기준 내용은 바꾸지 않음'
+
+FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s)), 3: p3, 4: p4, 5: p5, 7: p7, 8: p8, 9: p9, **{k: (lambda v: (lambda s: pch(s, *v)))(v) for k, v in CH.items()}}
 raw = open(P, encoding='utf-8').read(); d = json.loads(raw)
 for n in map(int, sys.argv[1:]): FIX[n](d['slides'][n - 1])
 open(P, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + ('\n' if raw.endswith('\n') else ''))
