@@ -286,7 +286,44 @@ def p7(s):
     if '[V3 다듬기 7장]' not in s['notes']:
         s['notes'] += '\n[V3 다듬기 7장] 똑같은 카드 세 개 · 짧은 대시 · 셋째 칸만 글이 넘침 · 아래 카드 → 「대상 건물 | 갖출 것」 두 칸 표, 세 대상에 공통인 「공기호흡기」만 흰 굵은 글씨 · 층수는 지하층 포함임을 표에 적음 · 「활동지 1번」만 호박색(2026-12-22) — 법령 내용은 바꾸지 않음'
 
-FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s)), 3: p3, 4: p4, 5: p5, 7: p7, **{k: (lambda v: (lambda s: pch(s, *v)))(v) for k, v in CH.items()}}
+def p8(s):
+    """8장 수량과 위치(2026-12-22): 머리줄 카드 + 줄마다 카드 다섯 개 · 아래 「핵심」 카드 · 1분에 클릭 5번 → 가는 선 표 4줄 + 결론 한 줄(「출입구 바깥」 밑줄), 클릭 4번."""
+    W, G = '#FFFFFF', '#AEB8C6'
+    s['bg'].update(dim=0.88, motion='zoom-in', speed=0.35, amt=0.3)
+    line = lambda i, y, st, d=0: dict(id=i, type='shape', x=128, y=y, w=1664, h=1, shape='rect', fill='rgba(255,255,255,0.16)', html='', fs=24, color=W, radius=0, anim='wipe', dur=0.8, step=st, delay=d)
+    COL = [(128, 660, '대상'), (820, 300, '수량'), (1150, 500, '위치'), (1592, 200, '근거')]
+    els = [
+        dict(id='s8-k', type='text', x=128, y=62, w=900, h=36, html='1부 · 수량과 위치', fs=24, color=G, weight=600, align='left', lh=1.4, ls=0.18, anim='rise'),
+        dict(id='s8-t', type='text', x=128, y=104, w=1500, h=90, html='몇 개를, 어디에 둡니까?', fs=62, color=W, weight=800, align='left', lh=1.25, ls=-0.03, anim='mask', delay=0.15),
+    ]
+    for j, (x, w, h) in enumerate(COL):
+        els.append(dict(id=f's8-h{j}', type='text', x=x, y=246, w=w, h=40, html=h, fs=24, color=G, weight=600, align='right' if j == 3 else 'left', lh=1.4, ls=0.08, anim='rise', delay=0.3))
+    ROWS = [('관광호텔', '각 2개 이상', '로비 · 프런트 등 잘 보이는 곳', '제1호', 116),
+            ('병원', '각 2개 이상', '로비 · 접수 · 수납처 등 잘 보이는 곳', '제2호', 116),
+            ('영화상영관 · 대규모점포<br>지하역사 · 지하상가', '층마다 2개 이상', '층마다<br>일부는 직원 상주 인근 사무실 가능', '제3호', 150),
+            ('이산화탄소소화설비 설치 대상', '1개 이상', '설비 장소 출입구 바깥 가까운 곳', '제4호', 116)]
+    y = 296
+    for k, (t, q, loc, law, h) in enumerate(ROWS):
+        st = k + 1; two = '<br>' in t
+        els += [
+            line(f's8-r{k}', y, st),
+            dict(id=f's8-a{k}', type='text', x=128, y=y + 28, w=660, h=h - 40, html=t, fs=34, color=W, weight=800, align='left', lh=1.4, ls=-0.02, anim='rise', step=st, delay=0.1),
+            dict(id=f's8-q{k}', type='text', x=820, y=y + 28, w=300, h=50, html=q, fs=34, color=W, weight=700, align='left', lh=1.4, anim='rise', step=st, delay=0.2),
+            dict(id=f's8-l{k}', type='text', x=1150, y=y + 32, w=480, h=h - 40, html=loc, fs=28, color=G, weight=400, align='left', lh=1.45, anim='rise', step=st, delay=0.3),
+            dict(id=f's8-c{k}', type='text', x=1592, y=y + 34, w=200, h=40, html=law, fs=24, color=G, weight=500, align='right', lh=1.4, anim='rise', step=st, delay=0.35),
+        ]
+        y += h
+    els += [
+        line('s8-r4', y, 4, 0.3),
+        dict(id='s8-ck', type='text', x=128, y=y + 60, w=90, h=40, html='핵심', fs=24, color=G, weight=600, align='left', lh=1.4, anim='rise', step=4, delay=0.9),
+        dict(id='s8-c', type='text', x=220, y=y + 44, w=1560, h=70, html='이산화탄소소화설비 장소는 들어가기 전에 쓰도록 <u>출입구 바깥</u>에 둡니다', fs=44, color=W, weight=800, align='left', lh=1.35, ls=-0.03, anim='mask', step=4, delay=1.0, emph='under'),
+    ]
+    s['els'] = els
+    s['notes'] = s['notes'].replace('[시간] 1분 · 클릭 5번', '[시간] 1분 · 클릭 4번')
+    if '[V3 다듬기 8장]' not in s['notes']:
+        s['notes'] += '\n[V3 다듬기 8장] 머리줄 카드 + 줄마다 카드 · 아래 「핵심」 카드 → 가는 선으로 나눈 4줄 표(대상 · 수량 흰 글씨, 위치 · 근거 회색) + 넷째 클릭에 결론 한 줄(「출입구 바깥」 호박색 밑줄) · 1분에 맞춰 클릭 5 → 4번(2026-12-22) — 기준 내용은 바꾸지 않음'
+
+FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s)), 3: p3, 4: p4, 5: p5, 7: p7, 8: p8, **{k: (lambda v: (lambda s: pch(s, *v)))(v) for k, v in CH.items()}}
 raw = open(P, encoding='utf-8').read(); d = json.loads(raw)
 for n in map(int, sys.argv[1:]): FIX[n](d['slides'][n - 1])
 open(P, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + ('\n' if raw.endswith('\n') else ''))
