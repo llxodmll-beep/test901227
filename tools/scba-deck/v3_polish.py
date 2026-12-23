@@ -406,7 +406,18 @@ def p12(s):
     if '[V3 다듬기 12장]' not in s['notes']:
         s['notes'] += '\n[V3 다듬기 12장] 높은 카드 네 개 · 아래 「판단」 카드 → 카드 없이 세로 가는 선으로 나눈 숫자 네 칸(클릭마다 숫자가 굴러 멈춤, 55 만 호박색) · 넷째 클릭에 결론 한 줄(「울리기 전에」 호박색 밑줄) · 노트의 클릭 4번과 실제 클릭 수를 맞춤(5 → 4, 2026-12-22) — 숫자 · 출처는 그대로'
 
-FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s)), 3: p3, 4: p4, 5: p5, 7: p7, 8: p8, 9: p9, 11: p11, 12: p12, **{k: (lambda v: (lambda s: pch(s, *v)))(v) for k, v in CH.items()}}
+def p13(s):
+    """13장 몇 분 쓸 수 있나(2026-12-22): 계산 위젯의 광택 파란 용기 · 그러데이션 막대 · 주황 빛 번짐 · 빛나는 단추 → 위젯 look:'flat'(차분한 회색 + 호박색 하나, engine.css .wa-flat). 숫자 · 계산 · 단추 기능은 그대로."""
+    G = '#AEB8C6'
+    s['bg'].update(dim=0.86, motion='zoom-in', speed=0.35, amt=0.3)
+    for e in s['els']:
+        if e['id'] == 'hdkick': e['color'] = G
+        if e['id'] == 's0329': e['color'] = '#FFFFFF'
+        if e.get('kind') == 'airtime': e['look'] = 'flat'
+    if '[V3 다듬기 13장]' not in s['notes']:
+        s['notes'] += '\n[V3 다듬기 13장] 계산 위젯을 차분한 마감(look: flat)으로 — 광택 파란 용기 · 그러데이션 막대 · 주황 빛 번짐 · 빛나는 단추를 덜어 내고 회색 + 호박색(2,040 L · 80 L 줄) 하나로. 계산 · 단추 기능 · 숫자는 그대로(2026-12-22)'
+
+FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s)), 3: p3, 4: p4, 5: p5, 7: p7, 8: p8, 9: p9, 11: p11, 12: p12, 13: p13, **{k: (lambda v: (lambda s: pch(s, *v)))(v) for k, v in CH.items()}}
 raw = open(P, encoding='utf-8').read(); d = json.loads(raw)
 for n in map(int, sys.argv[1:]): FIX[n](d['slides'][n - 1])
 open(P, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + ('\n' if raw.endswith('\n') else ''))
