@@ -202,7 +202,37 @@ def p4(s):
     if '[V3 다듬기 4장]' not in s['notes']:
         s['notes'] += '\n[V3 다듬기 4장] 꼬리표와 같던 제목 → 「120분 가운데 84분은 직접 써 봅니다」 · 굵은 막대와 빈 카드 → 가는 시간 막대(클릭마다 그 구간이 그어짐, 실습만 호박색) + 줄 목록 · 시간 숫자 계수기처럼 굴러 멈춤 · 오늘 목표는 카드 없이 마지막 클릭에(2026-12-22)'
 
-FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s)), 3: p3, 4: p4}
+def p5(s):
+    """5장 왜 배우나(2026-12-22): 똑같은 카드 세 개 · 짧은 대시 · 아래 「핵심」 카드 · 1분에 클릭 4번 → 근거 세 줄 목록 + 결론 한 줄(「직원 교육」 밑줄), 클릭 3번."""
+    W, G = '#FFFFFF', '#AEB8C6'
+    s['bg'].update(dim=0.9, motion='zoom-in', speed=0.35, amt=0.3)
+    els = [
+        dict(id='s5-k', type='text', x=128, y=62, w=900, h=36, html='도입 · 왜 배우나', fs=24, color=G, weight=600, align='left', lh=1.4, ls=0.18, anim='rise'),
+        dict(id='s5-t', type='text', x=128, y=104, w=1500, h=90, html='장비를 관리할 사람이 쓸 줄도 알아야 합니다', fs=62, color=W, weight=800, align='left', lh=1.25, ls=-0.03, anim='mask', delay=0.15),
+    ]
+    ROWS = [('01', '소방안전관리자의 업무', '소방시설 관리 · 소방훈련과 교육 · 화재 시 초기대응', '화재예방법 제24조 제5항'),
+            ('02', '근무자 소방훈련 · 교육', '근무자에게 소화 · 통보 · 피난 훈련과 교육', '화재예방법 제37조 제1항'),
+            ('03', '연 1회 이상 실시', '결과 기록부 2년 보관', '같은 법 시행규칙 제36조')]
+    for k, (n, t, d, law) in enumerate(ROWS):
+        st = k + 1; y = 272 + k * 140
+        els += [
+            dict(id=f's5-r{k}', type='shape', x=128, y=y, w=1664, h=1, shape='rect', fill='rgba(255,255,255,0.16)', html='', fs=24, color=W, radius=0, anim='wipe', dur=0.8, step=st),
+            dict(id=f's5-n{k}', type='text', x=128, y=y + 30, w=80, h=50, html=n, fs=30, color=G, weight=800, align='left', lh=1.4, font='mono', anim='rise', step=st, delay=0.1),
+            dict(id=f's5-h{k}', type='text', x=220, y=y + 24, w=1000, h=60, html=t, fs=42, color=W, weight=800, align='left', lh=1.35, ls=-0.02, anim='rise', step=st, delay=0.15),
+            dict(id=f's5-d{k}', type='text', x=220, y=y + 84, w=1000, h=44, html=d, fs=28, color=G, weight=400, align='left', lh=1.5, anim='rise', step=st, delay=0.25),
+            dict(id=f's5-l{k}', type='text', x=1292, y=y + 34, w=500, h=40, html=law, fs=24, color=G, weight=500, align='right', lh=1.4, anim='rise', step=st, delay=0.3),
+        ]
+    els += [
+        dict(id='s5-r3', type='shape', x=128, y=692, w=1664, h=1, shape='rect', fill='rgba(255,255,255,0.16)', html='', fs=24, color=W, radius=0, anim='wipe', dur=0.8, step=3, delay=0.3),
+        dict(id='s5-ck', type='text', x=128, y=768, w=90, h=40, html='그래서', fs=24, color=G, weight=600, align='left', lh=1.4, anim='rise', step=3, delay=0.9),
+        dict(id='s5-c', type='text', x=220, y=752, w=1500, h=70, html='선임되면 오늘 배운 순서를 <u>직원 교육</u>에 그대로 씁니다', fs=48, color=W, weight=800, align='left', lh=1.35, ls=-0.03, anim='mask', step=3, delay=1.0, emph='under'),
+    ]
+    s['els'] = els
+    s['notes'] = s['notes'].replace('[시간] 1분 · 클릭 4번', '[시간] 1분 · 클릭 3번')
+    if '[V3 다듬기 5장]' not in s['notes']:
+        s['notes'] += '\n[V3 다듬기 5장] 똑같은 카드 세 개 · 짧은 대시 · 아래 「핵심」 카드 → 근거 세 줄 목록(조문은 오른쪽에 작게) + 셋째 클릭에 결론 「선임되면 오늘 배운 순서를 직원 교육에 그대로 씁니다」(「직원 교육」 호박색 밑줄) · 1분에 맞춰 클릭 4 → 3번 · 배경 사진 더 어둡게(2026-12-22)'
+
+FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s)), 3: p3, 4: p4, 5: p5}
 raw = open(P, encoding='utf-8').read(); d = json.loads(raw)
 for n in map(int, sys.argv[1:]): FIX[n](d['slides'][n - 1])
 open(P, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + ('\n' if raw.endswith('\n') else ''))
