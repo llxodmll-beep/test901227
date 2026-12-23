@@ -232,7 +232,26 @@ def p5(s):
     if '[V3 다듬기 5장]' not in s['notes']:
         s['notes'] += '\n[V3 다듬기 5장] 똑같은 카드 세 개 · 짧은 대시 · 아래 「핵심」 카드 → 근거 세 줄 목록(조문은 오른쪽에 작게) + 셋째 클릭에 결론 「선임되면 오늘 배운 순서를 직원 교육에 그대로 씁니다」(「직원 교육」 호박색 밑줄) · 1분에 맞춰 클릭 4 → 3번 · 배경 사진 더 어둡게(2026-12-22)'
 
-FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s)), 3: p3, 4: p4, 5: p5}
+def pch(s, n, part, title, sub):
+    """부 표지(6 · 10 · 14 · 19장, 2026-12-22): 은빛 금속 큰 숫자 · 느슨한 줄 간격 · 숫자와 제목 사이 끼인 꼬리표 → 「01 / 04 · 1부」 작은 색인 + 큰 제목 + 가는 선 + 부제."""
+    W, G, A = '#FFFFFF', '#AEB8C6', '#E8A45C'
+    s['els'] = [
+        dict(id=f'c{n}-n', type='text', x=128, y=292, w=200, h=50, html=f'<span data-count="{n}">0{n}</span>', count='odo', fs=34, color=A, weight=800, align='left', lh=1.4, font='mono', anim='rise'),
+        dict(id=f'c{n}-of', type='text', x=182, y=292, w=200, h=50, html='/ 04', fs=34, color=G, weight=500, align='left', lh=1.4, font='mono', anim='rise', delay=0.1),
+        dict(id=f'c{n}-p', type='text', x=310, y=298, w=500, h=40, html=part, fs=26, color=G, weight=600, align='left', lh=1.4, ls=0.08, anim='rise', delay=0.15),
+        dict(id=f'c{n}-t', type='text', x=128, y=360, w=900, h=240, html=title, fs=92, color=W, weight=800, align='left', lh=1.22, ls=-0.035, anim='mask', delay=0.3),
+        dict(id=f'c{n}-r', type='shape', x=128, y=632, w=140, h=2, shape='rect', fill=A, html='', fs=24, color=W, radius=0, anim='wipe', dur=0.9, delay=0.8),
+        dict(id=f'c{n}-s', type='text', x=128, y=660, w=860, h=50, html=sub, fs=30, color=G, weight=400, align='left', lh=1.5, anim='rise', delay=0.95),
+    ]
+    if '[V3 다듬기 부 표지]' not in s['notes']:
+        s['notes'] += '\n[V3 다듬기 부 표지] 은빛 금속 큰 숫자 · 느슨한 줄 간격 · 숫자와 제목 사이 꼬리표 → 「0N / 04 · N부」 작은 색인(숫자 굴러 멈춤) + 큰 제목 + 가는 호박색 선(그어짐) + 부제 — 네 부 표지 같은 틀(2026-12-22)'
+
+CH = {6: (1, '1부 · 비치 대상 건물', '어떤 건물이<br>비치 대상입니까?', '어떤 건물에, 몇 개를, 어디에 두는가'),
+      10: (2, '2부 · 장비 알기', '공기호흡기는<br>무엇으로 되어 있나', '구성 · 성능 · 몇 분 쓸 수 있나'),
+      14: (3, '3부 · 안전하게 쓰기', '이것만은<br>반드시 지킵니다', '사용 원칙 · 경보 · 점검과 관리'),
+      19: (4, '4부 · 실습', '한 명은 착용하고<br>한 명은 확인합니다', '6레인 · 차례당 6분 · 이상 시 즉시 중지')}
+
+FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s)), 3: p3, 4: p4, 5: p5, **{k: (lambda v: (lambda s: pch(s, *v)))(v) for k, v in CH.items()}}
 raw = open(P, encoding='utf-8').read(); d = json.loads(raw)
 for n in map(int, sys.argv[1:]): FIX[n](d['slides'][n - 1])
 open(P, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + ('\n' if raw.endswith('\n') else ''))
