@@ -374,7 +374,39 @@ def p11(s):
     if '[V3 다듬기 11장]' not in s['notes']:
         s['notes'] += '\n[V3 다듬기 11장] 꼬리표 「2부 · 장비 알기」 · 제목을 노트의 결론 「부품은 열 개, 기억은 네 덩어리」로 · 제목 아래 네 덩어리를 색 점으로 한 줄(그림의 색과 같음) · 원색 네 가지를 채도 낮춘 색으로 · 점 깜빡임 없앰(2026-12-22) — 부품 번호 · 위치 · 설명 · 55 bar 는 그대로'
 
-FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s)), 3: p3, 4: p4, 5: p5, 7: p7, 8: p8, 9: p9, 11: p11, **{k: (lambda v: (lambda s: pch(s, *v)))(v) for k, v in CH.items()}}
+def p12(s):
+    """12장 성능 기준(2026-12-22): 높은 카드 네 개 · 아래 「판단」 카드(노트 클릭 4번인데 실제 5번) → 카드 없이 세로 가는 선으로 나눈 숫자 네 칸(숫자 굴러 멈춤, 55만 호박색) + 결론 한 줄, 클릭 4번."""
+    W, G, A = '#FFFFFF', '#AEB8C6', '#E8A45C'
+    s['bg'].update(dim=0.86, motion='zoom-in', speed=0.35, amt=0.3)
+    els = [
+        dict(id='s12-k', type='text', x=128, y=62, w=900, h=36, html='2부 · 성능 기준', fs=24, color=G, weight=600, align='left', lh=1.4, ls=0.18, anim='rise'),
+        dict(id='s12-t', type='text', x=128, y=104, w=1500, h=90, html='시험 조건과 실제 사용시간을 구분합니다', fs=62, color=W, weight=800, align='left', lh=1.25, ls=-0.03, anim='mask', delay=0.15),
+        dict(id='s12-top', type='shape', x=128, y=272, w=1664, h=1, shape='rect', fill='rgba(255,255,255,0.16)', html='', fs=24, color=W, radius=0, anim='wipe', dur=0.9, delay=0.3),
+    ]
+    COLS = [('사용시간', '30', '분 이상', '40 L/분으로 숨 쉴 때<br>15분 단위(30 · 45 · 60분 …)', W),
+            ('경보 압력 예시', '55', 'bar 이하', '교재 예시<br>실제 값은 제품별 확인', A),
+            ('경보 때 남은 공기', '200', 'L 이상', '경보가 울려도<br>이만큼은 남아 있어야 함', W),
+            ('경보 소리', '90', 'dB 이상', '1 m 거리<br>2,000 ~ 4,000 Hz', W)]
+    for k, (lab, n, unit, desc, c) in enumerate(COLS):
+        st = k + 1; x = 128 + k * 416 + (0 if k == 0 else 40)
+        if k:
+            els.append(dict(id=f's12-v{k}', type='shape', x=128 + k * 416, y=300, w=1, h=430, shape='rect', fill='rgba(255,255,255,0.16)', html='', fs=24, color=W, radius=0, anim='fade', step=st))
+        els += [
+            dict(id=f's12-l{k}', type='text', x=x, y=306, w=360, h=40, html=lab, fs=26, color=G, weight=600, align='left', lh=1.4, anim='rise', step=st),
+            dict(id=f's12-n{k}', type='text', x=x, y=350, w=360, h=160, html=f'<span data-count="{n}">{n}</span>', count='odo', fs=140, color=c, weight=800, align='left', lh=1.1, ls=-0.04, anim='rise', step=st, delay=0.1),
+            dict(id=f's12-u{k}', type='text', x=x, y=516, w=360, h=50, html=unit, fs=34, color=W, weight=700, align='left', lh=1.4, anim='rise', step=st, delay=0.25),
+            dict(id=f's12-d{k}', type='text', x=x, y=590, w=350, h=100, html=desc, fs=26, color=G, weight=400, align='left', lh=1.5, anim='rise', step=st, delay=0.35),
+        ]
+    els += [
+        dict(id='s12-r', type='shape', x=128, y=780, w=1664, h=1, shape='rect', fill='rgba(255,255,255,0.16)', html='', fs=24, color=W, radius=0, anim='wipe', dur=0.8, step=4, delay=0.5),
+        dict(id='s12-jk', type='text', x=128, y=842, w=90, h=40, html='판단', fs=24, color=G, weight=600, align='left', lh=1.4, anim='rise', step=4, delay=1.0),
+        dict(id='s12-j', type='text', x=220, y=826, w=1560, h=70, html='경보가 <u>울리기 전에</u> 철수하고, 울리면 즉시 멈추고 대피합니다', fs=44, color=W, weight=800, align='left', lh=1.35, ls=-0.03, anim='mask', step=4, delay=1.1, emph='under'),
+    ]
+    s['els'] = els
+    if '[V3 다듬기 12장]' not in s['notes']:
+        s['notes'] += '\n[V3 다듬기 12장] 높은 카드 네 개 · 아래 「판단」 카드 → 카드 없이 세로 가는 선으로 나눈 숫자 네 칸(클릭마다 숫자가 굴러 멈춤, 55 만 호박색) · 넷째 클릭에 결론 한 줄(「울리기 전에」 호박색 밑줄) · 노트의 클릭 4번과 실제 클릭 수를 맞춤(5 → 4, 2026-12-22) — 숫자 · 출처는 그대로'
+
+FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s)), 3: p3, 4: p4, 5: p5, 7: p7, 8: p8, 9: p9, 11: p11, 12: p12, **{k: (lambda v: (lambda s: pch(s, *v)))(v) for k, v in CH.items()}}
 raw = open(P, encoding='utf-8').read(); d = json.loads(raw)
 for n in map(int, sys.argv[1:]): FIX[n](d['slides'][n - 1])
 open(P, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + ('\n' if raw.endswith('\n') else ''))
