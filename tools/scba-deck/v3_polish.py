@@ -514,7 +514,32 @@ def p18(s):
     if '[V3 다듬기 18장]' not in s['notes']:
         s['notes'] += '\n[V3 다듬기 18장] 오른쪽 카드 · 번호 동그라미 → 가는 선 목록(숫자 글꼴 번호, 넷째만 호박색), 「확인자」 밑줄, 제목 굵은 글씨 빼고 한 가지 흰색, 영상 설명 회색(2026-12-22) — 영상 · 역할 · 클릭 4번 그대로'
 
-FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s)), 3: p3, 4: p4, 5: p5, 7: p7, 8: p8, 9: p9, 11: p11, 12: p12, 13: p13, 15: p15, 16: p16, 17: p17, 18: p18, **{k: (lambda v: (lambda s: pch(s, *v)))(v) for k, v in CH.items()}}
+def p20(s):
+    """20장 운영 방식(2026-12-22): 사용자가 마음에 든다고 한 살아 있는 레인 장면(scbalanes)은 그대로 두고 둘레만 정리 — 바깥 카드 · 아래 둥근 상자 두 개 · 강의석 카드 → 가는 선 + 글, 제목 굵은 글씨 빼고 한 가지 흰색."""
+    W, G = '#FFFFFF', '#AEB8C6'
+    ln = lambda i, x, y, w, st: dict(id=i, type='shape', x=x, y=y, w=w, h=1, shape='rect', fill='rgba(255,255,255,0.16)', html='', fs=24, color=W, radius=0, anim='wipe', dur=0.8, step=st)
+    out = []
+    for e in s['els']:
+        i = e['id']
+        if i in ('s0422', 's0450', 's0451', 's0458'): continue
+        if i == 'hdkick': e['color'] = G
+        if i == 's0463': e.update(html='6레인에서 한 명씩 이어 갑니다', color=W, y=104, h=90, ls=-0.03, delay=0.15)
+        if i == 's0423': e.update(color=G, x=168)
+        if i == 's0449': e['color'] = G
+        if i == 's0459': e.update(color=G, y=652, fs=26, x=1352)
+        if i == 's0460': e.update(html='나머지 인원은<br>활동지를 풉니다 · 5문항', y=700, h=100, x=1352, w=440)
+        out.append(e)
+        if i == 's0449':
+            out += [ln('s20-r0', 168, 806, 1100, 3),
+                    dict(id='s20-b0', type='text', x=168, y=826, w=540, h=44, html='강사 1명이 6레인 전체를 돕니다', fs=28, color=W, weight=600, align='left', lh=1.4, anim='rise', step=3, delay=0.1),
+                    dict(id='s20-b1', type='text', x=728, y=826, w=540, h=44, html='레인마다 레인 카드 · 소독제', fs=28, color=W, weight=600, align='left', lh=1.4, anim='rise', step=3, delay=0.2)]
+        if i == 's0457':
+            out.append(ln('s20-r1', 1352, 628, 440, 5))
+    s['els'] = out
+    if '[V3 다듬기 20장]' not in s['notes']:
+        s['notes'] += '\n[V3 다듬기 20장] 레인 장면(scbalanes)은 그대로(사용자가 마음에 들어 한 장), 바깥 카드 · 아래 둥근 상자 두 개 · 강의석 카드를 가는 선 + 글로, 제목 한 가지 흰색(2026-12-22) — 역할 · 클릭 5번 그대로'
+
+FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s)), 3: p3, 4: p4, 5: p5, 7: p7, 8: p8, 9: p9, 11: p11, 12: p12, 13: p13, 15: p15, 16: p16, 17: p17, 18: p18, 20: p20, **{k: (lambda v: (lambda s: pch(s, *v)))(v) for k, v in CH.items()}}
 raw = open(P, encoding='utf-8').read(); d = json.loads(raw)
 for n in map(int, sys.argv[1:]): FIX[n](d['slides'][n - 1])
 open(P, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + ('\n' if raw.endswith('\n') else ''))
