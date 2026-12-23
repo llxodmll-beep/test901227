@@ -356,7 +356,25 @@ def p9(s):
     if '[V3 다듬기 9장]' not in s['notes']:
         s['notes'] += '\n[V3 다듬기 9장] 그림을 감싼 카드 · 오른쪽 카드 세 개 · 형광 초록 「빛남」 · 아래 「핵심」 카드 → 그림만 크게(테두리 없음) · 가는 선 목록 3줄(조항은 오른쪽 아래 작게) · 셋째 클릭에 결론 한 줄(「보관함 앞」 호박색 밑줄) · 노트의 클릭 3번과 실제 클릭 수를 맞춤(4 → 3, 2026-12-22) — 기준 내용은 바꾸지 않음'
 
-FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s)), 3: p3, 4: p4, 5: p5, 7: p7, 8: p8, 9: p9, **{k: (lambda v: (lambda s: pch(s, *v)))(v) for k, v in CH.items()}}
+def p11(s):
+    """11장 구성(2026-12-22): 꼬리표가 제목을 되풀이 · 「기억 포인트」 전부 굵게 · 원색 네 가지(하늘 · 주황 · 빨강 · 연두) · 점이 계속 깜빡임 → 제목을 메시지로, 네 덩어리를 색 점과 함께 한 줄로, 색은 채도를 낮춘 네 가지, 깜빡임 없앰. 부품 위치 · 선은 그대로."""
+    G = '#AEB8C6'
+    CM = {'#5CD3FF': '#8CC4DE', 'rgba(92,211,255,0.55)': 'rgba(140,196,222,0.55)', '#B9773A': '#C8935A', '#FFA94D': '#D9A066',
+          '#FF7B7B': '#D98C8C', '#C3E86A': '#AFC98A'}
+    for e in s['els']:
+        for k in ('fill', 'stroke'):
+            if e.get(k) in CM: e[k] = CM[e[k]]
+        for k in ('idleC', 'idleA', 'idleP', 'idleAt'): e.pop(k, None)
+    E = {e['id']: e for e in s['els']}
+    E['s0217'].update(html='2부 · 장비 알기', color=G)
+    E['s0218'].update(html='부품은 열 개, 기억은 네 덩어리')
+    dot = lambda c, t: f'<span style="color:{c}">●</span>&nbsp;{t}'
+    E['s0219'].update(html='&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'.join([dot('#8CC4DE', '면체 계통'), dot('#D9A066', '용기 계통'), dot('#D98C8C', '압력 · 경보'), dot('#AFC98A', '등지게')]), color='#C9D3E3', fs=26)
+    E['s0220'].update(color=G)
+    if '[V3 다듬기 11장]' not in s['notes']:
+        s['notes'] += '\n[V3 다듬기 11장] 꼬리표 「2부 · 장비 알기」 · 제목을 노트의 결론 「부품은 열 개, 기억은 네 덩어리」로 · 제목 아래 네 덩어리를 색 점으로 한 줄(그림의 색과 같음) · 원색 네 가지를 채도 낮춘 색으로 · 점 깜빡임 없앰(2026-12-22) — 부품 번호 · 위치 · 설명 · 55 bar 는 그대로'
+
+FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s)), 3: p3, 4: p4, 5: p5, 7: p7, 8: p8, 9: p9, 11: p11, **{k: (lambda v: (lambda s: pch(s, *v)))(v) for k, v in CH.items()}}
 raw = open(P, encoding='utf-8').read(); d = json.loads(raw)
 for n in map(int, sys.argv[1:]): FIX[n](d['slides'][n - 1])
 open(P, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + ('\n' if raw.endswith('\n') else ''))
