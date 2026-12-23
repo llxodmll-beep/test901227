@@ -461,7 +461,38 @@ def p16(s):
     if '[V3 다듬기 16장]' not in s['notes']:
         s['notes'] += '\n[V3 다듬기 16장] 꼬리표 「3부 · 경보」 · 55(장이 열리면 굴러 멈춤) 바로 옆에 「교재의 경보 예시 / bar」 · 세 줄 제목 줄 간격을 좁혀 한 덩어리로 · 「기다리지 말고」 호박색 밑줄 · 보충 두 줄 위에 가는 선(2026-12-22) — 영상 배경 · 내용은 그대로'
 
-FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s)), 3: p3, 4: p4, 5: p5, 7: p7, 8: p8, 9: p9, 11: p11, 12: p12, 13: p13, 15: p15, 16: p16, **{k: (lambda v: (lambda s: pch(s, *v)))(v) for k, v in CH.items()}}
+def p17(s):
+    """17장 점검과 관리(2026-12-22): 점검표 줄마다 카드 다섯 개 · 오른쪽 카드 두 개 · 「●」 뜻이 화면에 없음 · 제목이 오른쪽(재검사 · 보관)을 담지 못함 → 가는 선 점검표 + 오른쪽 두 단락, ● 뜻 표시, 제목 「점검은 점검표대로, 용기는 기한대로」."""
+    W, G = '#FFFFFF', '#AEB8C6'
+    s['bg'].update(dim=0.9, motion='zoom-in', speed=0.35, amt=0.3)
+    ln = lambda i, x, y, w, st, d=0: dict(id=i, type='shape', x=x, y=y, w=w, h=1, shape='rect', fill='rgba(255,255,255,0.16)', html='', fs=24, color=W, radius=0, anim='wipe', dur=0.8, step=st, delay=d)
+    els = [
+        dict(id='s17-k', type='text', x=128, y=62, w=900, h=36, html='3부 · 점검과 관리', fs=24, color=G, weight=600, align='left', lh=1.4, ls=0.18, anim='rise'),
+        dict(id='s17-t', type='text', x=128, y=104, w=1500, h=90, html='점검은 점검표대로, 용기는 <u>기한대로</u>', fs=62, color=W, weight=800, align='left', lh=1.25, ls=-0.03, anim='mask', delay=0.15, emph='under'),
+        dict(id='s17-lh', type='text', x=128, y=262, w=900, h=40, html='자체점검표 · 인명구조기구', fs=26, color=G, weight=600, align='left', lh=1.4, anim='rise', delay=0.3),
+    ]
+    ROWS = [('20-E-001', '쉽게 꺼낼 수 있는 곳에 있는가'), ('20-E-002', '「인명구조기구」 표시 · 사용방법 표지가 있는가'), ('20-E-003', '변형 · 손상이 없는가'),
+            ('20-E-004', '용도 · 장소별 종류와 개수가 맞는가 ●'), ('9-N-003', '이산화탄소 방호구역 출입구 외부 인근에 있는가')]
+    for k, (c, t) in enumerate(ROWS):
+        y = 312 + k * 96; d = 0.12 * k
+        els += [ln(f's17-r{k}', 128, y, 940, 1, d),
+                dict(id=f's17-c{k}', type='text', x=128, y=y + 26, w=190, h=44, html=c, fs=24, color=G, weight=700, align='left', lh=1.5, font='mono', anim='rise', step=1, delay=d + 0.1),
+                dict(id=f's17-i{k}', type='text', x=330, y=y + 22, w=740, h=50, html=t, fs=30, color=W, weight=600, align='left', lh=1.4, anim='rise', step=1, delay=d + 0.15)]
+    els += [ln('s17-r5', 128, 792, 940, 1, 0.6),
+            dict(id='s17-lg', type='text', x=128, y=808, w=900, h=40, html='● 종합점검 때 보는 항목', fs=24, color=G, weight=500, align='left', lh=1.4, anim='rise', step=1, delay=0.7)]
+    SEC = [(2, 312, '용기 재검사', '만든 지 10년 이하 → <b>5년마다</b><br>10년 넘음 → <b>3년마다</b>', '「고압가스 안전관리법 시행규칙」 별표 22', 90),
+           (3, 562, '보관', '점검 · 세척 · 건조한 뒤 보관<br>용기는 <b>40 ℃ 이하</b> · 직사광선 피함<br>완전히 충전한 상태로', '교재 138~139쪽', 135)]
+    for k, (st, y, h, b, src, bh) in enumerate(SEC):
+        els += [ln(f's17-sr{k}', 1150, y, 642, st),
+                dict(id=f's17-sh{k}', type='text', x=1150, y=y + 24, w=642, h=56, html=h, fs=36, color=W, weight=800, align='left', lh=1.4, ls=-0.02, anim='rise', step=st, delay=0.1),
+                dict(id=f's17-sb{k}', type='text', x=1150, y=y + 84, w=642, h=bh + 10, html=b, fs=28, color='#C9D3E3', weight=400, align='left', lh=1.55, anim='rise', step=st, delay=0.2),
+                dict(id=f's17-ss{k}', type='text', x=1150, y=y + 96 + bh, w=642, h=40, html=src, fs=24, color=G, weight=500, align='left', lh=1.4, anim='rise', step=st, delay=0.3)]
+    els.append(ln('s17-sr2', 1150, 868, 642, 3, 0.4))
+    s['els'] = els
+    if '[V3 다듬기 17장]' not in s['notes']:
+        s['notes'] += '\n[V3 다듬기 17장] 점검표 줄마다 카드 · 오른쪽 카드 두 개 → 가는 선 점검표(번호 · 항목) + 오른쪽 두 단락(재검사 · 보관), 화면에 「● 종합점검 때 보는 항목」 뜻 표시, 제목 「보관함 점검 — 열기 전에 볼 것」 → 「점검은 점검표대로, 용기는 기한대로」(「기한대로」 밑줄)(2026-12-22) — 항목 · 기한 · 출처는 그대로'
+
+FIX = {1: p1, 2: lambda s: (p2(s), p2fx(s), p2tidy(s), p2color(s)), 3: p3, 4: p4, 5: p5, 7: p7, 8: p8, 9: p9, 11: p11, 12: p12, 13: p13, 15: p15, 16: p16, 17: p17, **{k: (lambda v: (lambda s: pch(s, *v)))(v) for k, v in CH.items()}}
 raw = open(P, encoding='utf-8').read(); d = json.loads(raw)
 for n in map(int, sys.argv[1:]): FIX[n](d['slides'][n - 1])
 open(P, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + ('\n' if raw.endswith('\n') else ''))
