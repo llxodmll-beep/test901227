@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0A1423">
+<meta name="theme-color" content="#121314">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="ts/fonts.css">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -11,7 +11,7 @@
 <style>
 /* ICTC BOARD — 지휘역량강화센터 대시보드(현장지휘관 자격인증 교육 · 평가 · 보직 · 연간 일정). 관리자 전용.
    자료(명단 · 평가 결과 · 보직 · 일정)는 모두 관리자 열쇠로 암호화해 taestep/ictc/data.json 한 파일에 둔다. 화면 꾸밈은 앱 기준(단색 남색 · 평평한 카드 · 강조색 하나). */
-:root{--bg:#0A1423;--s1:#101C30;--s2:#17263F;--line:rgba(150,190,255,.14);--line2:rgba(150,190,255,.28);--ink:#EAF1FF;--mut:#9FB1D3;--cy:#5CCBF7;--or:#F0A24A;--pass:#3D93E0;--fail:#E07B2E;--gray:#5A6B8C;
+:root{--bg:#121314;--s1:#1F1E1F;--s2:#272627;--line:rgba(221,221,219,.14);--line2:rgba(221,221,219,.28);--ink:#F8F8F6;--mut:#B0B0B0;--cy:#DEDEDC;--or:#F0A24A;--pass:#3D93E0;--fail:#E07B2E;--gray:#6B6B6B;
   --sans:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -29,14 +29,14 @@ header.top a.back{color:var(--mut);text-decoration:none;font-size:13px}
 .tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #saveState{font-size:13px;color:var(--mut)}#saveState.bad{color:var(--or)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line2);background:transparent;color:var(--ink);font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;white-space:nowrap}
-.btn:hover{background:rgba(150,190,255,.1)}.btn:disabled{opacity:.45;cursor:default}
-.btn.primary{background:var(--cy);border-color:var(--cy);color:#0A1423}.btn.primary:hover{background:#7DD7F9}
+.btn:hover{background:rgba(221,221,219,.1)}.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--cy);border-color:var(--cy);color:#121314}.btn.primary:hover{background:#E5E5E3}
 .btn.sm{min-height:30px;padding:0 10px;font-size:13px}.btn.warn{border-color:rgba(240,162,74,.6);color:var(--or)}
 .hm-mode[hidden]{display:none}
-.hm-mode{display:inline-flex;flex:none;padding:3px;gap:2px;border-radius:999px;background:rgba(10,20,35,.5);border:1px solid var(--line2)}
+.hm-mode{display:inline-flex;flex:none;padding:3px;gap:2px;border-radius:999px;background:rgba(23,22,23,.5);border:1px solid var(--line2)}
 .hm-mode button{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border:0;border-radius:999px;background:none;font-size:13px;font-weight:700;color:var(--mut);cursor:pointer;white-space:nowrap}
 .hm-mode svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.hm-mode.is-gst button.on{background:#EAF1FF;color:#0A1423}.hm-mode.is-adm button.on{background:var(--or);color:#0A1423}
+.hm-mode.is-gst button.on{background:#F8F8F6;color:#121314}.hm-mode.is-adm button.on{background:var(--or);color:#121314}
 .banner{margin:12px 16px 0;padding:10px 14px;border:1px solid rgba(240,162,74,.5);border-radius:8px;background:rgba(240,162,74,.08);font-size:14px}
 .banner input{padding:5px 8px;border:1px solid var(--line2);border-radius:6px;background:var(--s1);min-width:200px;-webkit-text-security:disc}
 nav.tabs{display:flex;gap:4px;padding:10px 16px 0;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
@@ -69,10 +69,10 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 tr.sum td{font-weight:700;border-top:1px solid var(--line2);border-bottom:0}
 .tw{overflow-x:auto;margin:0 -4px;padding:0 4px}
 .tag{display:inline-block;padding:1px 8px;border-radius:999px;border:1px solid var(--line2);font-size:12px;font-weight:600;white-space:nowrap}
-.tag.ok{border-color:rgba(61,147,224,.7);color:#8EC3F4}.tag.no{border-color:rgba(224,123,46,.7);color:#F0A873}.tag.cy{border-color:rgba(92,203,247,.6);color:var(--cy)}
+.tag.ok{border-color:rgba(61,147,224,.7);color:#DEDEDC}.tag.no{border-color:rgba(224,123,46,.7);color:#F0A873}.tag.cy{border-color:rgba(222,222,220,.6);color:var(--cy)}
 .hb{display:grid;grid-template-columns:minmax(84px,150px) 1fr auto;gap:10px;align-items:center;padding:5px 0;font-size:14px}
 .hb .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hb .tr{height:14px;border-radius:3px;background:rgba(150,190,255,.08);display:flex;overflow:hidden}
+.hb .tr{height:14px;border-radius:3px;background:rgba(221,221,219,.08);display:flex;overflow:hidden}
 .hb .tr i{display:block;height:100%}.hb .tr i+i{border-left:1px solid var(--s1)}
 .hb .vl{font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap;min-width:64px;text-align:right}
 .lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-bottom:8px}
@@ -81,7 +81,7 @@ tr.sum td{font-weight:700;border-top:1px solid var(--line2);border-bottom:0}
 .fn .lv{display:grid;grid-template-columns:54px 1fr;gap:12px;align-items:center}
 .fn .lv>b{font-size:15px}
 .fn .st{display:grid;grid-template-columns:72px 1fr 92px;gap:8px;align-items:center;font-size:13.5px;padding:2px 0}
-.fn .st .tr{height:16px;border-radius:3px;background:rgba(150,190,255,.08)}.fn .st .tr i{display:block;height:100%;border-radius:3px}
+.fn .st .tr{height:16px;border-radius:3px;background:rgba(221,221,219,.08)}.fn .st .tr i{display:block;height:100%;border-radius:3px}
 .fn .st .vl{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .todo{display:grid;gap:8px}
 .todo button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--s2);cursor:pointer}
@@ -94,7 +94,7 @@ tr.sum td{font-weight:700;border-top:1px solid var(--line2);border-bottom:0}
 .filters input[type=search]{flex:1 1 200px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:none;font-size:13.5px;font-weight:600;color:var(--mut);cursor:pointer;white-space:nowrap}
-.chip[aria-pressed="true"]{background:var(--cy);border-color:var(--cy);color:#0A1423}
+.chip[aria-pressed="true"]{background:var(--cy);border-color:var(--cy);color:#121314}
 .chip .n{margin-left:5px;font-variant-numeric:tabular-nums;opacity:.8}
 .plist td .sub{display:block;font-size:12.5px;color:var(--mut)}
 @media (max-width:720px){.plist thead{display:none}.plist tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.plist td{display:block;border:0;padding:2px 0}.plist td:empty{display:none}.plist td[data-l]::before{content:attr(data-l) " ";color:var(--mut);font-size:12.5px}}
@@ -104,8 +104,8 @@ tr.sum td{font-weight:700;border-top:1px solid var(--line2);border-bottom:0}
 .tl .gr{display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--line);align-items:stretch}
 .tl .gr>b{font-size:13.5px;font-weight:600;padding:8px 8px 8px 0;align-self:center}
 .tl .ln{position:relative;background:repeating-linear-gradient(to right,transparent 0,transparent calc(100%/12 - 1px),var(--line) calc(100%/12 - 1px),var(--line) calc(100%/12))}
-.tl .bar{position:absolute;height:20px;border-radius:3px;font-size:11.5px;font-weight:700;color:#0A1423;line-height:20px;padding:0 4px;white-space:nowrap;overflow:hidden}
-.tl .bar.edu{background:var(--cy)}.tl .bar.exam{background:var(--or)}.tl .bar.special{background:#B9C7E6}
+.tl .bar{position:absolute;height:20px;border-radius:3px;font-size:11.5px;font-weight:700;color:#121314;line-height:20px;padding:0 4px;white-space:nowrap;overflow:hidden}
+.tl .bar.edu{background:var(--cy)}.tl .bar.exam{background:var(--or)}.tl .bar.special{background:#C7C7C7}
 .tl .now{position:absolute;top:0;bottom:0;width:2px;background:#fff;opacity:.7}
 .mlist{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:14px}
 .mlist .m{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--s2)}
@@ -118,9 +118,9 @@ tr.sum td{font-weight:700;border-top:1px solid var(--line2);border-bottom:0}
 .next .it b{font-size:15px;color:var(--cy);font-variant-numeric:tabular-nums}.next .it small{display:block;color:var(--mut);font-size:12.5px}
 .dropzone{border:1.5px dashed var(--line2);border-radius:8px;padding:26px 16px;text-align:center;background:var(--s1)}
 .dropzone p{color:var(--mut);margin:6px auto 14px;max-width:640px}
-#drop{position:fixed;inset:0;z-index:50;background:rgba(10,20,35,.86);border:3px dashed var(--cy);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
+#drop{position:fixed;inset:0;z-index:50;background:rgba(23,22,23,.86);border:3px dashed var(--cy);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
 #drop[hidden]{display:none}
-#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;max-width:min(92vw,640px);padding:11px 16px;border-radius:8px;background:#EAF1FF;color:#0A1423;font-weight:600;font-size:14px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;max-width:min(92vw,640px);padding:11px 16px;border-radius:8px;background:#F8F8F6;color:#121314;font-weight:600;font-size:14px}
 #toast[hidden]{display:none}
 @media (pointer:coarse){.btn{min-height:42px}.btn.sm{min-height:40px}.chip{min-height:40px}nav.tabs button{min-height:44px}}
 @media (max-width:560px){header.top h1 .sub{display:none}.kpi .v{font-size:28px}.fn .lv{grid-template-columns:1fr}.hb{grid-template-columns:minmax(70px,96px) 1fr auto}}
@@ -146,7 +146,7 @@ tr.sum td{font-weight:700;border-top:1px solid var(--line2);border-bottom:0}
 'use strict';
 const $=s=>document.querySelector(s), esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DATA='ictc/data.json', LSS='ictc:saved', LEVELS=['초급','중급','고급','선착대장','지휘대장'];
-const LVC={초급:'#5CCBF7',중급:'#3D93E0',고급:'#B9C7E6',선착대장:'#5CCBF7',지휘대장:'#3D93E0'};
+const LVC={초급:'#5CCBF7',중급:'#3D93E0',고급:'#C7C7C7',선착대장:'#5CCBF7',지휘대장:'#3D93E0'};
 const lsget=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}, lsset=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
 let S={sets:[],plan:null}, D=null, dirty=false, baseRev='', lockedOut=false, tab='home', toastT=0;
 let pf={q:'',f:'all',lv:'',org:'',lim:60};
@@ -231,8 +231,8 @@ function vHome(){const t=D.tot,lv=D.levels;
   const fmax=Math.max(1,...lv.map(l=>Math.max(l.eduN,l.applied)));
   const fn=`<section class="card c7"><h2>과정별 흐름 <small>수료 → 접수 → 응시 → 합격(연인원)</small></h2><div class="fn" style="margin-top:10px">${lv.map(l=>`<div class="lv"><b>${esc(l.level)}</b><div>
     <div class="st"><span class="mut">교육 수료</span><span class="tr"><i style="width:${l.eduN/fmax*100}%;background:var(--gray)"></i></span><span class="vl">${fmt(l.eduN)}명 · ${l.eduSets}기</span></div>
-    ${l.rounds?`<div class="st"><span class="mut">평가 접수</span><span class="tr"><i style="width:${l.applied/fmax*100}%;background:#7C8FB5"></i></span><span class="vl">${fmt(l.applied)}명 · ${l.rounds}회</span></div>
-    <div class="st"><span class="mut">응시</span><span class="tr"><i style="width:${l.sat/fmax*100}%;background:#9FB1D3"></i></span><span class="vl">${fmt(l.sat)}명</span></div>
+    ${l.rounds?`<div class="st"><span class="mut">평가 접수</span><span class="tr"><i style="width:${l.applied/fmax*100}%;background:#8F8F8F"></i></span><span class="vl">${fmt(l.applied)}명 · ${l.rounds}회</span></div>
+    <div class="st"><span class="mut">응시</span><span class="tr"><i style="width:${l.sat/fmax*100}%;background:#B0B0B0"></i></span><span class="vl">${fmt(l.sat)}명</span></div>
     <div class="st"><span class="mut">합격</span><span class="tr"><i style="width:${l.pass/fmax*100}%;background:var(--pass)"></i></span><span class="vl"><b>${fmt(l.pass)}명</b> · ${pct(l.pass,l.sat)}</span></div>`:`<div class="st"><span class="mut">평가</span><span class="mut" style="grid-column:span 2">넣은 평가 자료가 없습니다</span></div>`}</div></div>`).join('')}</div></section>`;
   const td=`<section class="card c5"><h2>확인할 인원</h2><p class="desc">누르면 명단으로 갑니다.</p><div class="todo">
     <button data-go="noApply"><span>교육을 마쳤지만 평가 접수 기록이 없음<small>같은 과정 기준</small></span><b>${fmt(D.cnt.noApply)}명</b></button>
@@ -287,12 +287,12 @@ function vPost(){const s=D.post;
   const find=r=>{let c=D.people.filter(p=>p.name===r.name);if(r.birth)c=c.filter(p=>!p.birth||p.birth===r.birth);if(c.length>1){const o=c.filter(p=>p.org===r.org);if(o.length)c=o}return c.length===1?c[0]:null};
   const rows=s.rows.map(r=>{const p=find(r);return {r,p,edu:!!(p&&p.edu.length),pass:!!(p&&p.pass.length)}});const n=rows.length,np=rows.filter(x=>x.pass).length,ne=rows.filter(x=>x.edu).length;
   const grp=(key)=>{const m=new Map();for(const x of rows){const k=x.r[key]||'(없음)';const o=m.get(k)||m.set(k,{k,n:0,p:0,e:0}).get(k);o.n++;if(x.pass)o.p++;else if(x.edu)o.e++}return [...m.values()].sort((a,b)=>b.n-a.n)};
-  const bars=g=>{const mx=Math.max(1,...g.map(o=>o.n));return g.map(o=>hbar(o.k,[[o.p,'var(--pass)'],[o.e,'#9FB1D3'],[o.n-o.p-o.e,'var(--fail)']],mx,`${o.p} / ${o.n}명`)).join('')};
+  const bars=g=>{const mx=Math.max(1,...g.map(o=>o.n));return g.map(o=>hbar(o.k,[[o.p,'var(--pass)'],[o.e,'#B0B0B0'],[o.n-o.p-o.e,'var(--fail)']],mx,`${o.p} / ${o.n}명`)).join('')};
   return `<div class="kpis"><div class="kpi"><div class="l">보직자</div><div class="v num">${n}<small>명</small></div><div class="s">${esc(s.file||'')}</div></div><div class="kpi hi"><div class="l">자격 보유</div><div class="v num">${np}<small>명</small></div><div class="s">${pct(np,n)}</div></div><div class="kpi"><div class="l">교육만 수료</div><div class="v num">${ne-rows.filter(x=>x.pass&&x.edu).length}<small>명</small></div><div class="s">합격 기록 없음</div></div><div class="kpi"><div class="l">교육 · 자격 기록 없음</div><div class="v num">${rows.filter(x=>!x.edu&&!x.pass).length}<small>명</small></div><div class="s">넣은 명단 기준</div></div></div>
-  <div class="grid"><section class="card c6"><h2>소속별</h2><div class="lg"><span><i style="background:var(--pass)"></i>자격 보유</span><span><i style="background:#9FB1D3"></i>교육만 수료</span><span><i style="background:var(--fail)"></i>기록 없음</span></div>${bars(grp('org'))}</section><section class="card c6"><h2>보직별</h2>${bars(grp('post'))}</section>
+  <div class="grid"><section class="card c6"><h2>소속별</h2><div class="lg"><span><i style="background:var(--pass)"></i>자격 보유</span><span><i style="background:#B0B0B0"></i>교육만 수료</span><span><i style="background:var(--fail)"></i>기록 없음</span></div>${bars(grp('org'))}</section><section class="card c6"><h2>보직별</h2>${bars(grp('post'))}</section>
   <section class="card c12"><h2>보직자 명단</h2><div class="tw"><table class="plist"><thead><tr><th>성명</th><th>소속</th><th>계급</th><th>보직</th><th>교육 수료</th><th>자격</th></tr></thead><tbody>${rows.map(x=>`<tr><td><b>${esc(x.r.name)}</b></td><td>${esc(x.r.org)}<span class="sub">${esc(x.r.dept)}</span></td><td>${esc(x.r.rank)}</td><td data-l="보직">${esc(x.r.post||'')}</td><td data-l="교육">${x.p?x.p.edu.map(e=>`<span class="tag">${esc(e.level)} ${e.no}기</span>`).join(' '):''}</td><td data-l="자격">${x.pass?x.p.pass.map(e=>`<span class="tag ok">${esc(e.level)} ${esc(e.cert)}</span>`).join(' '):'<span class="tag no">기록 없음</span>'}</td></tr>`).join('')}</tbody></table></div><p class="note">자격 · 교육은 넣은 수료자 · 합격자 명단과 이름(생년월일이 있으면 함께)으로 이은 것입니다. 다른 시 · 도에서 받은 자격은 여기에 나오지 않습니다.</p></section></div>`;
 }
-const KC={edu:'var(--cy)',exam:'var(--or)',special:'#B9C7E6'}, KL={edu:'자격인증 교육',exam:'인증평가',special:'특성화 과정'};
+const KC={edu:'var(--cy)',exam:'var(--or)',special:'#C7C7C7'}, KL={edu:'자격인증 교육',exam:'인증평가',special:'특성화 과정'};
 const md=d=>{const a=d.split('-');return `${+a[1]}. ${+a[2]}.`}, today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const itName=x=>`${x.course}${x.target?` (${x.target})`:''} 제${x.no}${x.unit||'기'}`;
 function nextList(n){if(!S.plan||!S.plan.items.length)return '<p class="mut">연간 운영계획(.hwpx)을 넣으면 일정이 나옵니다.</p>';const t=today();const up=S.plan.items.filter(x=>x.e>=t).slice(0,n);
