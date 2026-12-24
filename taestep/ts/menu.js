@@ -10,7 +10,8 @@
 .tsm a:hover{color:#fff;background:rgba(150,190,255,.14)}.tsm a.on{color:#0A1423;background:#EAF1FF}
 .tsm a[data-adm]{display:none}html.is-admin .tsm a[data-adm]{display:inline-flex}
 .hm-top .tsm{display:none}html.is-admin .hm-top .tsm{display:inline-flex}
-@media (max-width:980px){html.is-admin .hm-top .tsm{display:none}}
+@media (max-width:980px){html.is-admin .hm-top{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:8px;row-gap:8px}html.is-admin .hm-top .tsm{display:flex;order:4;flex:1 0 100%;box-sizing:border-box}html.is-admin .hm-top .tsm a{flex:1 1 auto;justify-content:center;padding:0 6px}}
+@media (min-width:600px) and (max-width:980px){html.is-admin .hm-top .brand{order:-2}html.is-admin .hm-top .tsm{order:-1;flex:0 0 auto}html.is-admin .hm-top .tsm a{flex:none;padding:0 11px}html.is-admin .hm-top .hm-search{order:5;flex:1 1 200px;max-width:none}}
 
 @media print{.tsm{display:none!important}}
 .tsm a{transition:background .15s,color .15s}.tsm a:focus-visible{outline:2px solid #5FD4FF;outline-offset:2px}`;
