@@ -284,6 +284,19 @@ html.field aside.panel{position:sticky;top:0;align-self:start;max-height:100vh;o
   aside.panel,.card{background:#fff;border-color:#999;color:#000}
 }
   #dlgWarp .wl{display:block;margin:14px 0 6px;font-weight:700}
+/* 도구 줄 정리(2026-12-25) — 전체 메뉴 판과 같은 형식: 묶음 제목 · 지금 고른 것 = 흰 바탕. 색 뜻(전 = 파랑 밑줄 · 후 = 주황 밑줄)은 그대로 */
+.htools{align-items:center;gap:8px 6px}
+.hlab,.grp > .lab{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#9A9A9A}
+.hlab{margin:0 2px 0 14px;white-space:nowrap}.hlab:first-of-type{margin-left:0}
+@media (min-width:901px){.bar{gap:10px 22px}.grp > .lab{margin-right:4px}}
+.seg{border-radius:8px}.floors button{border-radius:8px}
+.seg button,.floors button{transition:background .15s,color .15s}
+.seg button:hover:not([aria-pressed="true"]),.floors button:hover:not([aria-pressed="true"]){color:#fff;background:rgba(221,221,219,.09)}
+.seg button[aria-pressed="true"],.floors button[aria-pressed="true"]{background:#F8F8F6;border-color:#F8F8F6;color:#121314;font-weight:700}
+.seg:not(.mode) button[aria-pressed="true"]{box-shadow:none}
+.seg.mode button[data-v="off"][aria-pressed="true"],.seg.mode button[data-v="base"][aria-pressed="true"]{box-shadow:none}
+html.field .hlab{display:none}
+@media (max-width:600px){.hlab{display:none}}
 </style>
 </head>
 <body>
@@ -295,12 +308,16 @@ html.field aside.panel{position:sticky;top:0;align-self:start;max-height:100vh;o
   </div>
   <div class="htools">
     <div id="modeSw" hidden></div>
+    <span class="hlab" data-admin>기록</span>
     <button class="btn field" id="bField" data-admin>현장 기록 모드</button>
     <button class="btn pri" id="bDemo" data-admin>▶ 시연 재생</button>
+    <span class="hlab" data-admin>자료</span>
     <button class="btn" id="bSample" data-admin>예시 자료 보기</button>
     <button class="btn" id="bFloor" data-admin>층·도면 관리</button>
+    <span class="hlab" data-admin>내보내기</span>
     <button class="btn" id="bReport" data-admin>결과보고서(한글)</button>
     <button class="btn" id="bCsv" data-admin>CSV 내려받기</button>
+    <span class="hlab" data-admin>백업</span>
     <button class="btn" id="bBackup" data-admin>백업 저장<span class="bk" id="bkN" hidden></span></button>
     <button class="btn" id="bRestore" data-admin>백업 불러오기</button>
     <input type="file" id="fRestore" accept=".json,application/json" hidden>
