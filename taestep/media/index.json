@@ -2535,6 +2535,34 @@
   {
    "src": "media/firstin-cover-d.mp4",
    "name": "실기평가표 해설 표지 · 영상(무음 · 가림막 포함)"
+  },
+  {
+   "src": "media/firstin-g-front.jpg",
+   "name": "실기평가표 해설 생성 그림 · 표지(도착 · 정면)"
+  },
+  {
+   "src": "media/firstin-g-enroute.jpg",
+   "name": "실기평가표 해설 생성 그림 · 출동 중"
+  },
+  {
+   "src": "media/firstin-g-cmd.jpg",
+   "name": "실기평가표 해설 생성 그림 · 지휘권 확립(무전)"
+  },
+  {
+   "src": "media/firstin-g-entry.jpg",
+   "name": "실기평가표 해설 생성 그림 · 대응활동(진입)"
+  },
+  {
+   "src": "media/firstin-g-handover.jpg",
+   "name": "실기평가표 해설 생성 그림 · 지휘권 이양"
+  },
+  {
+   "src": "media/firstin-g-after.jpg",
+   "name": "실기평가표 해설 생성 그림 · 진압 뒤 정리"
+  },
+  {
+   "src": "media/firstin-g-arrive.jpg",
+   "name": "실기평가표 해설 생성 그림 · 도착 · 하차"
   }
  ]
 }

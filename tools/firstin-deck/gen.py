@@ -343,22 +343,47 @@ def scorebar(x, y, w, h, cur=None, step=0, labels=True):
     return els
 
 
+FIRE, SMK = (64.8, 41.5), (74.5, 22)
+GFX = {'front': [('glow', 64.9, 32, 5.5, 'fire', .55), ('smoke', 73, 12, 9, None, .5), ('beacon', 40, 62.3, 1.1, 'red', .85), ('beacon', 77.6, 61, 1.1, 'red', .85)],
+       'enroute': [('beacon', 58.8, 68.4, 1.1, 'red', .9), ('beacon', 81.6, 50.8, 1.0, 'red', .9), ('glow', 58.8, 68.4, 3.4, 'red', .4), ('glow', 81.6, 50.8, 3.2, 'red', .4), ('smoke', 74, 11, 5, None, .4)],
+       'cmd': [('glow', FIRE[0], FIRE[1], 5.5, 'fire', .55), ('smoke', SMK[0], SMK[1], 10, None, .5), ('beacon', 80.3, 66.8, 1.1, 'red', .85)],
+       'entry': [('glow', FIRE[0], FIRE[1], 5.5, 'fire', .55), ('smoke', SMK[0], SMK[1], 10, None, .5), ('beacon', 80.3, 66.8, 1.1, 'red', .85)],
+       'handover': [('glow', FIRE[0], FIRE[1], 5.5, 'fire', .55), ('smoke', SMK[0], SMK[1], 10, None, .5), ('beacon', 54, 74.6, 1.1, 'red', .85), ('beacon', 89.6, 62.6, 1.0, 'red', .85)],
+       'after': [('smoke', 65.5, 33, 3, None, .3)],
+       'arrive': [('glow', FIRE[0], 40.5, 5, 'fire', .55), ('smoke', 69, 29, 6, None, .45), ('beacon', 54, 74.6, 1.1, 'red', .85), ('beacon', 95.8, 61, 1.0, 'red', .85)]}
+
+
+def plate(name, kb='zoom-in', anim='fade'):
+    """생성 그림(사용자가 준 미니어처 그림체) 한 장 — 천천히 움직이고, 그림 속 불 · 연기 · 경광등 자리에 살아 있는 효과를 얹는다."""
+    fx = []
+    for k, (t, x, y, r, c, a) in enumerate(GFX[name]):
+        f = {'t': t, 'x': x, 'y': y, 'r': r, 'a': a, 's': .6, 'd': round(k * .23, 2)}
+        if c: f['c'] = c
+        fx.append(f)
+    return {'id': _id('i'), 'type': 'image', 'x': 0, 'y': 0, 'w': 1920, 'h': 1080, 'src': 'media/firstin-g-%s.jpg' % name, 'fit': 'cover', 'px': 50, 'py': 50, 'zoom': 1,
+            'mask': 'none', 'radius': 0, 'anim': anim, 'kb': kb, 'kbSpeed': .55, 'kbAmt': .45, 'fx': fx}
+
+
+DIVP = ['enroute', 'cmd', 'entry', 'handover', 'after']
+
+
 def divider(g):
     _, name, pt = GROUPS[g - 1]
     inds = [i for i in IND if i['g'] == g]
-    els = [T(96, 150, 300, 220, CIRC[g - 1], 190, GCOL[g - 1], 800, lh=1.1, anim='zoom'),
-           T(330, 176, 1400, 44, '평가항목 %d / 5' % g, 28, SUB, 700, ls=0.06, anim='fade'),
-           T(330, 222, 1480, 110, name, 84, INK, 800, lh=1.2, ls=-0.03),
-           T(330, 350, 1400, 60, '배점 <b style="color:%s">%d점</b>　·　지표 <b style="color:%s">%d개</b>%s' % (OR, pt, OR, len(inds), '　·　주요행동지표 <b style="color:%s">%d개</b>' % (OR, sum(i['star'] for i in inds)) if sum(i['star'] for i in inds) else ''), 36, INK, 700, delay=0.15)]
-    y = 470
+    els = [plate(DIVP[g - 1], kb='zoom-in' if g % 2 else 'pan-right'),
+           T(96, 110, 200, 130, CIRC[g - 1], 110, GCOL[g - 1], 800, lh=1.1, anim='zoom'),
+           T(226, 150, 600, 44, '평가항목 %d / 5' % g, 28, SUB, 700, ls=0.06, anim='fade'),
+           T(96, 250, 700, 100, name, 68, INK, 800, lh=1.2, ls=-0.03),
+           T(96, 356, 700, 54, '배점 <b style="color:%s">%d점</b>　·　지표 <b style="color:%s">%d개</b>%s' % (OR, pt, OR, len(inds), '　·　★ <b style="color:%s">%d개</b>' % (OR, sum(i['star'] for i in inds)) if sum(i['star'] for i in inds) else ''), 32, INK, 700, delay=0.15)]
+    y = 440
     for i in inds:
-        els.append(S(330, y, 1180, 58, CARD, shape='round', radius=10, stroke=LINE, sw=2, anim='left', delay=0.1))
-        els.append(T(356, y + 9, 900, 40, ('<span style="color:%s">★</span> ' % OR if i['star'] else '') + i['name'], 28, INK, 700, anim='left', delay=0.1))
-        els.append(T(1330, y + 9, 156, 40, '%d점' % i['pt'], 28, OR if i['star'] else SUB, 800, 'right', anim='left', delay=0.1))
-        y += 68
-    els += scorebar(96, 918, 1728, 56, cur=g, labels=False)
-    els.append(T(96, 984, 1728, 36, '100점 가운데 이 항목의 자리', 24, MUTE, 600, anim='fade'))
-    notes = '[시간] 1분 · 클릭 없음\n"%s번째 평가항목, %s입니다. %d점, 지표 %d개입니다."\n아래 띠는 100점에서 이 항목이 차지하는 크기다.\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 평가세부지표' % (g, name, pt, len(inds))
+        els.append(S(96, y, 640, 58, 'rgba(255,255,255,.92)', shape='round', radius=10, stroke=LINE, sw=2, anim='left', delay=0.1))
+        els.append(T(120, y + 10, 500, 40, ('<span style="color:%s">★</span> ' % OR if i['star'] else '') + i['name'], 26, INK, 700, ls=-0.03, anim='left', delay=0.1))
+        els.append(T(600, y + 9, 116, 40, '%d점' % i['pt'], 28, OR if i['star'] else SUB, 800, 'right', anim='left', delay=0.1))
+        y += 66
+    els += scorebar(96, 900, 640, 54, cur=g, labels=False)
+    els.append(S(96, 964, 430, 44, 'rgba(255,255,255,.9)', '100점 가운데 이 항목의 자리', 24, SUB, radius=8, weight=600, anim='fade'))
+    notes = '[시간] 1분 · 클릭 없음\n"%s번째 평가항목, %s입니다. %d점, 지표 %d개입니다."\n아래 띠는 100점에서 이 항목이 차지하는 크기다.\n[그림] 배경은 사용자가 만든 생성 그림(미니어처 그림체)이다. 그림 속 불 · 연기 · 경광등 자리에 움직이는 효과를 얹었고 그림이 천천히 움직인다.\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 평가세부지표' % (g, name, pt, len(inds))
     return slide('div%d' % g, els, notes, '1분', '%s %s' % (CIRC[g - 1], name), tr='zoom')
 
 
@@ -393,8 +418,7 @@ SL = []
 
 # 표지 (시네마틱 표지 — 무음 영상이 한 번 돌고 표지에서 멈춘다)
 SL.append(slide('cover', [
-    {'id': 'coverbg', 'type': 'image', 'x': 0, 'y': 0, 'w': 1920, 'h': 1080, 'src': 'media/firstin-cover-d.jpg', 'vsrc': 'media/firstin-cover-d.mp4', 'loop': False,
-     'fit': 'cover', 'px': 50, 'py': 50, 'zoom': 1, 'mask': 'none', 'radius': 0, 'anim': 'none'},
+    dict(plate('front', anim='none'), id='coverbg'),
     {'id': 'logo', 'type': 'image', 'x': 96, 'y': 70, 'w': 52, 'h': 56, 'src': '../assets/cpr-ifa-emblem.png', 'fit': 'contain', 'px': 50, 'py': 50, 'zoom': 1, 'mask': 'none', 'radius': 0, 'anim': 'fade'},
     T(162, 80, 600, 40, '인천소방학교 지휘역량강화센터', 26, INK, 700, anim='fade'),
     T(96, 300, 700, 44, '선착대장 자격인증 교육', 30, OR, 800, ls=0.04, anim='fade', delay=0.2),
@@ -402,7 +426,7 @@ SL.append(slide('cover', [
     S(96, 618, 96, 8, OR, shape='rect', radius=0, anim='wipe', delay=0.6),
     T(96, 652, 720, 120, '출동부터 지휘권 이양까지,<br>13개 지표를 현장 순서대로', 36, SUB, 700, lh=1.4, delay=0.7),
     T(96, 930, 700, 40, '대상 선착대장(소방위)　·　120분', 26, SUB, 600, anim='fade', delay=0.9),
-], '[시간] 1분 · 클릭 없음\n표지 영상(무음, 약 9초)이 한 번 돌고 멈춘다: 펌프차와 물탱크차가 화재가 난 4층 빌라 앞에 도착하는 장면 — 오늘 교육 전체가 이 한 현장을 따라간다.\n"오늘은 실기평가표 13개 지표를, 출동하는 순간부터 지휘권을 넘겨줄 때까지 현장 순서대로 따라가 보겠습니다."\n[출처] 장면은 교육용 가상 장면이다(코드로 그린 3D 모형, 축척 아님). 차량 색 · 대원 복장은 「소방 레퍼런스」 교안 기준.', '1분', '도입', bg={'fill': '#E8EDF3', 'off': True}))
+], '[시간] 1분 · 클릭 없음\n표지 그림(사용자가 만든 생성 그림 · 미니어처 그림체)이 천천히 다가오고, 3층 불빛 · 연기 · 경광등이 움직인다: 펌프차와 물탱크차가 화재가 난 4층 빌라 앞에 막 도착한 장면 — 오늘 교육 전체가 이 한 현장을 따라간다.\n"오늘은 실기평가표 13개 지표를, 출동하는 순간부터 지휘권을 넘겨줄 때까지 현장 순서대로 따라가 보겠습니다."\n[출처] 장면은 교육용 가상 장면이다(코드로 그린 3D 모형, 축척 아님). 차량 색 · 대원 복장은 「소방 레퍼런스」 교안 기준.', '1분', '도입', bg={'fill': '#E8EDF3', 'off': True}))
 
 # 첫 질문
 SL.append(slide('ask', head('도입', '평가관은 20분 동안 무엇을 보는가') + [
