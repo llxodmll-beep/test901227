@@ -2563,6 +2563,34 @@
   {
    "src": "media/firstin-g-arrive.jpg",
    "name": "실기평가표 해설 생성 그림 · 도착 · 하차"
+  },
+  {
+   "src": "media/iso/scene-arrive.jpg",
+   "name": "입체 미니어처 장면 · 도착(표지)"
+  },
+  {
+   "src": "media/iso/scene-enroute.jpg",
+   "name": "입체 미니어처 장면 · 1 출동"
+  },
+  {
+   "src": "media/iso/scene-dismount.jpg",
+   "name": "입체 미니어처 장면 · 2 도착 · 하차"
+  },
+  {
+   "src": "media/iso/scene-sizeup.jpg",
+   "name": "입체 미니어처 장면 · 3 상황 파악"
+  },
+  {
+   "src": "media/iso/scene-entry.jpg",
+   "name": "입체 미니어처 장면 · 4 진입 · 방수"
+  },
+  {
+   "src": "media/iso/scene-handover.jpg",
+   "name": "입체 미니어처 장면 · 5 지휘권 인수인계"
+  },
+  {
+   "src": "media/iso/scene-overhaul.jpg",
+   "name": "입체 미니어처 장면 · 6 진화 · 정리"
   }
  ]
 }
