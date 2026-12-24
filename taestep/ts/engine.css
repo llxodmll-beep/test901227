@@ -1167,3 +1167,6 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .ts-live .ts-slide.is-active .ts-el[data-anim="flap"]:is(.in, .on) .ch { animation: ch-flap .85s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--d0, 0s) + var(--ci, 0) * 40ms); transform-origin: 50% 55%; }
 @keyframes ch-flap { from { opacity: 0; transform: perspective(520px) rotateY(-96deg) translateZ(26px); } 55% { opacity: 1; } to { opacity: 1; transform: perspective(520px) rotateY(0) translateZ(0); } }
 @media (prefers-reduced-motion: reduce) { .ts-live .ts-slide.is-active .ts-el:is([data-anim="swing"], [data-anim="swingr"], [data-anim="fold"]) { animation-name: a-fade !important; } .ts-live .ts-slide.is-active .ts-el[data-anim="flap"] .ch { animation: none !important; } }
+
+/* 현장 마감(plain) + 그림 없는 색 바탕 장: 떠다니는 색 번짐을 끈다 (공기호흡기 V4 · 레퍼런스 010 「현장 마감」) */
+.ts-slide.F-plain:not(.has-img) .ts-bg-fx { display: none; }
