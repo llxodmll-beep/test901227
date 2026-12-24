@@ -1157,6 +1157,8 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
    요소의 ao: [x, y](장 좌표)가 회전축이다 — 한 카드를 이루는 요소들에 같은 ao 를 주면 한 장의 판처럼 함께 돈다 */
 .ts-live .ts-slide.is-active .ts-el[data-anim="swing"]:is(.in, .on) { animation-name: a-swing; animation-timing-function: cubic-bezier(.22, .7, .2, 1); }
 @keyframes a-swing { from { opacity: 0; transform: perspective(1800px) rotateY(74deg); } 45% { opacity: 1; } to { opacity: 1; transform: perspective(1800px) rotateY(0); } }
+.ts-live .ts-slide.is-active .ts-el[data-anim="swingr"]:is(.in, .on) { animation-name: a-swingr; animation-timing-function: cubic-bezier(.22, .7, .2, 1); }
+@keyframes a-swingr { from { opacity: 0; transform: perspective(1800px) rotateY(-74deg); } 45% { opacity: 1; } to { opacity: 1; transform: perspective(1800px) rotateY(0); } }
 .ts-live .ts-slide.is-active .ts-el[data-anim="fold"]:is(.in, .on) { animation-name: a-fold; animation-timing-function: cubic-bezier(.22, .7, .2, 1); }
 @keyframes a-fold { from { opacity: 0; transform: perspective(1600px) rotateX(-82deg); } 45% { opacity: 1; } to { opacity: 1; transform: perspective(1600px) rotateX(0); } }
 .ts-live .ts-slide.is-active .ts-el[data-anim="flap"]:is(.in, .on) { animation-name: a-fade; animation-duration: .05s; }
@@ -1164,4 +1166,4 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .ts-live .ts-slide.is-active .ts-el[data-anim="flap"].on { --d0: var(--delay, 0s); }
 .ts-live .ts-slide.is-active .ts-el[data-anim="flap"]:is(.in, .on) .ch { animation: ch-flap .85s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--d0, 0s) + var(--ci, 0) * 40ms); transform-origin: 50% 55%; }
 @keyframes ch-flap { from { opacity: 0; transform: perspective(520px) rotateY(-96deg) translateZ(26px); } 55% { opacity: 1; } to { opacity: 1; transform: perspective(520px) rotateY(0) translateZ(0); } }
-@media (prefers-reduced-motion: reduce) { .ts-live .ts-slide.is-active .ts-el:is([data-anim="swing"], [data-anim="fold"]) { animation-name: a-fade !important; } .ts-live .ts-slide.is-active .ts-el[data-anim="flap"] .ch { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .ts-live .ts-slide.is-active .ts-el:is([data-anim="swing"], [data-anim="swingr"], [data-anim="fold"]) { animation-name: a-fade !important; } .ts-live .ts-slide.is-active .ts-el[data-anim="flap"] .ch { animation: none !important; } }

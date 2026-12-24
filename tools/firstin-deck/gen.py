@@ -362,6 +362,32 @@ def divider(g):
     return slide('div%d' % g, els, notes, '1분', '%s %s' % (CIRC[g - 1], name), tr='zoom')
 
 
+# ───────────────────────── 이론 장의 입체 등장 ─────────────────────────
+D3 = ('ask', 'who', 'stage3', 'time30', 'how', 'pass', 'four', 'bar100', 'star4', 'tier', 'keep3')
+
+
+def depth3d(sl):
+    """클릭으로 나오는 카드를 한 장의 판처럼 돌려 들인다 — 카드 안의 요소에 같은 회전축(ao)을 준다.
+    넓은 줄 · 결론 띠 = 위에서 접혀 내려옴(fold), 왼쪽 카드 = 왼쪽 모서리를 축으로(swing), 오른쪽 카드 = 오른쪽 모서리를 축으로(swingr)."""
+    els = sl['els']
+    cards = [e for e in els if e['type'] == 'shape' and e.get('step', 0) >= 1 and e['w'] >= 200 and e['h'] >= 80 and e.get('anim') != 'none']
+    inside = lambda a, b: a is not b and a['x'] >= b['x'] - 2 and a['y'] >= b['y'] - 2 and a['x'] + a['w'] <= b['x'] + b['w'] + 2 and a['y'] + a['h'] <= b['y'] + b['h'] + 2
+    outer = [c for c in cards if not any(inside(c, o) and (o['w'] * o['h'] > c['w'] * c['h']) for o in cards)]
+    for c in outer:
+        if c['w'] >= 1500:
+            an, ao = 'fold', [c['x'], c['y']]
+        elif c['x'] + c['w'] / 2 > 1000:
+            an, ao = 'swingr', [c['x'] + c['w'], c['y'] + c['h'] / 2]
+        else:
+            an, ao = 'swing', [c['x'], c['y'] + c['h'] / 2]
+        for e in els:
+            if e['type'] == 'widget' or e.get('step', 0) != c.get('step', 0): continue
+            cx, cy = e['x'] + e['w'] / 2, e['y'] + e['h'] / 2
+            if e is c or (c['x'] - 2 <= cx <= c['x'] + c['w'] + 2 and c['y'] - 2 <= cy <= c['y'] + c['h'] + 2):
+                e['anim'] = an; e['ao'] = ao; e['dur'] = .95; e.pop('delay', None)
+    return sl
+
+
 # ───────────────────────── 장 만들기 ─────────────────────────
 SL = []
 
@@ -646,6 +672,8 @@ deck = {'app': 'taestep', 'v': 1, 'id': NAME, 'title': '실기평가표 해설',
         'audience': '선착대장(소방위)', 'minutes': 120, 'theme': 'paper', 'transition': 'fade', 'stagger': 0, 'accent': OR,
         'org': '인천소방학교 지휘역량강화센터', 'footer': '실기평가표 해설', 'folder': 'I.C.T.C 교육안', 'created': '2026-12-24T00:00:00.000Z', 'modified': now,
         'slides': SL}
+for _s in SL:
+    if _s['id'] in D3: depth3d(_s)
 ids = [s['id'] for s in SL]
 assert len(ids) == len(set(ids)), 'dup slide id'
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
