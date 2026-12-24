@@ -357,11 +357,8 @@ SL = []
 
 # 표지 (시네마틱 표지 — 무음 영상이 한 번 돌고 표지에서 멈춘다)
 SL.append(slide('cover', [
-    {'id': 'coverbg', 'type': 'image', 'x': 0, 'y': 0, 'w': 1920, 'h': 1080, 'src': 'media/firstin-cover-c.jpg', 'vsrc': 'media/firstin-cover-c.mp4', 'loop': False,
+    {'id': 'coverbg', 'type': 'image', 'x': 0, 'y': 0, 'w': 1920, 'h': 1080, 'src': 'media/firstin-cover-d.jpg', 'vsrc': 'media/firstin-cover-d.mp4', 'loop': False,
      'fit': 'cover', 'px': 50, 'py': 50, 'zoom': 1, 'mask': 'none', 'radius': 0, 'anim': 'none'},
-    S(0, 0, 800, 1080, 'rgba(243,245,249,.95)', shape='rect', radius=0, anim='fade'),
-    S(800, 0, 70, 1080, 'rgba(243,245,249,.7)', shape='rect', radius=0, anim='fade'),
-    S(870, 0, 70, 1080, 'rgba(243,245,249,.35)', shape='rect', radius=0, anim='fade'),
     {'id': 'logo', 'type': 'image', 'x': 96, 'y': 70, 'w': 52, 'h': 56, 'src': '../assets/cpr-ifa-emblem.png', 'fit': 'contain', 'px': 50, 'py': 50, 'zoom': 1, 'mask': 'none', 'radius': 0, 'anim': 'fade'},
     T(162, 80, 600, 40, '인천소방학교 지휘역량강화센터', 26, INK, 700, anim='fade'),
     T(96, 300, 700, 44, '선착대장 자격인증 교육', 30, OR, 800, ls=0.04, anim='fade', delay=0.2),

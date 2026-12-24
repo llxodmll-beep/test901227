@@ -2527,6 +2527,14 @@
   {
    "src": "media/firstin-cover-c.mp4",
    "name": "실기평가표 해설 표지 · 영상(무음 · 보강판)"
+  },
+  {
+   "src": "media/firstin-cover-d.jpg",
+   "name": "실기평가표 해설 표지 · 정지 그림(가림막 포함)"
+  },
+  {
+   "src": "media/firstin-cover-d.mp4",
+   "name": "실기평가표 해설 표지 · 영상(무음 · 가림막 포함)"
   }
  ]
 }
