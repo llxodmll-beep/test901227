@@ -107,7 +107,15 @@ namespace TaeTools
             try { QuickFind.Native.SetProcessDPIAware(); } catch { }
             Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
             Application.ThreadException += (s, e) => LogError(e.Exception);
-            AppDomain.CurrentDomain.UnhandledException += (s, e) => LogError(e.ExceptionObject as Exception);
+            // 화면 쪽이 아닌 스레드의 오류: 예전에는 오류 창 → [확인] 뒤 프로그램이 꺼져 단추가 사라졌다(2026-12-23).
+            // 이제는 창을 띄우지 않고 적어만 둔다. 설정 파일(legacyUnhandledExceptionPolicy)이 있으면 프로그램은 그대로 돌고,
+            // 그래도 꺼지는 경우라면 바로 다시 켠다.
+            AppDomain.CurrentDomain.UnhandledException += (s, e) =>
+            {
+                LogError(e.ExceptionObject as Exception ?? new Exception("알 수 없는 오류"), false);
+                if (e.IsTerminating && !args.Contains("--demo") && !args.Contains("--guard")) Revive();
+            };
+            QuickFind.Bg.Report = (n, ex) => LogError(new Exception("뒤에서 도는 일(" + n + ")에서 오류 — 계속 돌아감", ex), false);
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
@@ -125,17 +133,22 @@ namespace TaeTools
                     // 예전 판이 켜져 있었으면 끄고 이 판이 이어 받는다
                     try { created = mutex.WaitOne(8000); } catch (AbandonedMutexException) { created = true; }
                 }
+                if (!created && args.Contains("--revived"))
+                {
+                    // 오류로 꺼지는 중인 판이 아직 자리를 쥐고 있음 → 놓을 때까지 기다린다
+                    try { created = mutex.WaitOne(20000); } catch (AbandonedMutexException) { created = true; }
+                }
                 if (!created)
                 {
                     try { using (var ev = EventWaitHandle.OpenExisting(ShowEvent)) ev.Set(); } catch { }
                     return 0;
                 }
-                if (!demo && SamePath(me, InstallExe)) { try { Heal(); } catch (Exception ex) { LogError(ex, false); } }
+                if (!demo && SamePath(me, InstallExe)) { WriteConfig(InstallExe); try { Heal(); } catch (Exception ex) { LogError(ex, false); } }
                 CloseOldApps();
                 var show = new EventWaitHandle(false, EventResetMode.AutoReset, ShowEvent);
                 var quit = new EventWaitHandle(false, EventResetMode.AutoReset, QuitEvent);
                 var host = new Host(demo, query);
-                var th = new Thread(() =>
+                var th = new Thread(QuickFind.Bg.Safe("signals", () =>
                 {
                     var hs = new WaitHandle[] { show, quit };
                     while (true)
@@ -144,7 +157,7 @@ namespace TaeTools
                         if (w == 0) host.Post(() => host.Dock.SetExpanded(true));
                         else { host.Post(() => host.Quit()); return; }
                     }
-                });
+                }));
                 th.IsBackground = true;
                 th.Start();
                 if (open != null)
@@ -169,6 +182,19 @@ namespace TaeTools
                     t.Start();
                 }
                 if (!demo && SamePath(me, InstallExe)) { Updater.Start(host); try { StartGuard(); } catch (Exception ex) { Log("지킴이 켜기 실패: " + ex.Message); } }
+                if (args.Contains("--revived"))
+                {
+                    var tr = new System.Windows.Forms.Timer { Interval = 2500 };
+                    tr.Tick += (s, e) => { tr.Stop(); try { TaePlan.Toast.Show(host.Plan, "TAE 업무 도구를 다시 켰습니다", "잠깐 오류로 꺼졌다가 저절로 다시 켜졌습니다. 하던 일은 그대로 쓰시면 됩니다.", System.Drawing.Color.FromArgb(61, 147, 224), null); } catch { } };
+                    tr.Start();
+                }
+                if (args.Contains("--crashtest"))
+                {
+                    // 시험용: 감싸지 않은 뒤쪽 스레드에서 오류를 내 본다(프로그램이 꺼지지 않아야 함)
+                    var tc = new System.Windows.Forms.Timer { Interval = 4000 };
+                    tc.Tick += (s, e) => { tc.Stop(); var bt = new Thread(() => { throw new InvalidOperationException("crashtest background"); }); bt.IsBackground = true; bt.Start(); };
+                    tc.Start();
+                }
                 if (args.Contains("--offscreen")) { var to = new System.Windows.Forms.Timer { Interval = 3000 }; to.Tick += (s, e) => { to.Stop(); host.Dock.PushOffscreen(); }; to.Start(); }
                 if (updated)
                 {
@@ -180,6 +206,33 @@ namespace TaeTools
                 GC.KeepAlive(mutex);
             }
             return 0;
+        }
+
+        static int revivedOnce;
+        /// <summary>오류로 꺼지기 직전: 설치된 판을 바로 다시 켠다(새 판은 이 판이 자리를 놓을 때까지 기다림)</summary>
+        static void Revive()
+        {
+            if (Interlocked.Exchange(ref revivedOnce, 1) == 1) return;
+            try
+            {
+                string exe = File.Exists(InstallExe) ? InstallExe : Application.ExecutablePath;
+                Log("오류로 꺼지는 중 — 바로 다시 켬");
+                Start(exe, "--revived");
+            }
+            catch { }
+        }
+
+        const string Cfg = "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<configuration>\r\n  <runtime>\r\n    <legacyUnhandledExceptionPolicy enabled=\"1\" />\r\n  </runtime>\r\n</configuration>\r\n";
+        /// <summary>exe 옆 설정 파일: 뒤쪽 스레드 오류가 프로그램 전체를 끄지 않게(다음에 켤 때부터 적용)</summary>
+        static void WriteConfig(string exe)
+        {
+            try
+            {
+                string f = exe + ".config";
+                if (File.Exists(f) && File.ReadAllText(f) == Cfg) return;
+                File.WriteAllText(f, Cfg, new UTF8Encoding(false));
+            }
+            catch { }
         }
 
         /// <summary>끝내기(사용자가 고름): 지킴이도 끝내 다시 켜지 않게</summary>
@@ -201,6 +254,7 @@ namespace TaeTools
                 for (int i = 0; i < 10; i++) { try { File.Copy(InstallExe, g, true); last = null; break; } catch (Exception ex) { last = ex; Thread.Sleep(200); } }
                 if (last != null && !File.Exists(g)) throw last;
             }
+            WriteConfig(g);
             Process.Start(new ProcessStartInfo(g, "--guard") { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = Path.GetDirectoryName(g) });
         }
 
@@ -364,6 +418,7 @@ namespace TaeTools
                     catch (Exception ex) { last = ex; Thread.Sleep(250); }
                 }
                 if (last != null) throw last;
+                WriteConfig(InstallExe);
                 if (hadLegacy) for (int i = 0; i < 8; i++) { try { File.Copy(me, LegacyExe, true); break; } catch { Thread.Sleep(250); } }
                 if (!already) MigrateOld();
                 Log("설치 " + Host.Version + (silent ? " (자동 새 판)" : "") + " ← " + me);
@@ -472,7 +527,17 @@ namespace TaeTools
             }
             catch { }
             if (show && Interlocked.Exchange(ref errorShown, 1) == 0)
-                try { MessageBox.Show("작은 오류가 있었지만 계속 쓸 수 있습니다.\n\n내용은 아래 파일에 적어 두었습니다.\n" + Path.Combine(Host.DataDir, "error.log"), Host.Title); } catch { }
+            {
+                // 막는 창(확인 단추) 대신 잠깐 뜨는 알림 — 하던 일을 끊지 않는다
+                bool shown = false;
+                try
+                {
+                    var h = Host.Current;
+                    if (h != null) { h.Post(() => { try { TaePlan.Toast.Show(h.Plan, "작은 오류가 있었지만 계속 쓸 수 있습니다", "내용은 " + Path.Combine(Host.DataDir, "error.log") + " 에 적어 두었습니다.", System.Drawing.Color.FromArgb(224, 123, 46), null); } catch { } }); shown = true; }
+                }
+                catch { }
+                if (!shown) try { MessageBox.Show("작은 오류가 있었지만 계속 쓸 수 있습니다.\n\n내용은 아래 파일에 적어 두었습니다.\n" + Path.Combine(Host.DataDir, "error.log"), Host.Title); } catch { }
+            }
         }
 
         static bool SameFile(string a, string b)

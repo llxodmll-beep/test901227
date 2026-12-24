@@ -11,7 +11,7 @@ namespace TaeTools
     class Host : ApplicationContext
     {
         public const string Title = "TAE 업무 도구";
-        public const string Version = "3.15";
+        public const string Version = "3.16";
         public static readonly string DataDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TaeTools");
         const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
 
@@ -21,9 +21,13 @@ namespace TaeTools
         public readonly Dock Dock;
         readonly Control ui;
 
+        /// <summary>오류 알림을 띄울 곳</summary>
+        public static Host Current;
+
         public Host(bool demo, string query)
         {
             ui = new Control(); ui.CreateControl();
+            Current = this;
             Directory.CreateDirectory(DataDir);
             QF.App.Hosted = true; TP.App.Hosted = true;
             QF.App.HostAnchor = () => Dock.MainBounds;

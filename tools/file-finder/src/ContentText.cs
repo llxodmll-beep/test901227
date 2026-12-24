@@ -182,7 +182,7 @@ namespace QuickFind
                 if (Environment.OSVersion.Platform != PlatformID.Win32NT) return null;
                 string res = null;
                 // 필터가 멈추는 일이 있어 따로 돌리고 20초를 넘기면 버린다
-                var th = new Thread(() => { try { res = Run(path, max); } catch { res = null; } });
+                var th = new Thread(QuickFind.Bg.Safe("text", () => { try { res = Run(path, max); } catch { res = null; } }));
                 th.IsBackground = true; th.SetApartmentState(ApartmentState.MTA); th.Start();
                 if (!th.Join(20000)) { try { th.Abort(); } catch { } return null; }
                 return res;
