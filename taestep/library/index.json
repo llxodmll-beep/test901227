@@ -1,6 +1,19 @@
 {
  "title": "자료실",
  "note": "",
- "sections": ["공지", "자료", "링크"],
- "items": []
+ "sections": [
+  "공지",
+  "자료",
+  "링크"
+ ],
+ "items": [
+  {
+   "section": "자료",
+   "kind": "link",
+   "title": "제미나이 노트북 서식 실무판",
+   "desc": "구글 제미나이 노트북(구 NotebookLM)에 붙여 넣는 지시문 모음.\n요약 · 슬라이드 서식, 기능별 지시문, 그림 프롬프트 조합, 검증 프롬프트. 주제 · 대상 · 시간을 넣으면 모든 서식에 채워집니다.",
+   "url": "library/files/gemini-notebook-formats.html",
+   "date": "2026-12-25"
+  }
+ ]
 }

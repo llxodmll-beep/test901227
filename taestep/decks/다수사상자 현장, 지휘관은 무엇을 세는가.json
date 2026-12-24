@@ -14,7 +14,7 @@
  "footer": "다수사상자 현장, 지휘관은 무엇을 세는가",
  "folder": "I.C.T.C 교육안",
  "created": "2026-12-05T18:00:00.000Z",
- "modified": "2026-12-14T20:51:09.000Z",
+ "modified": "2026-12-24T22:19:52.000Z",
  "bg": {
   "src": "media/tongje-base.jpg",
   "motion": "none",
@@ -7017,12 +7017,17 @@
      "stroke": "#FF8A3D",
      "sw": 2,
      "step": 1,
-     "anim": "left",
+     "anim": "swing",
      "idle": "glow",
      "idleC": "255,138,61",
      "idleA": 0.6,
      "idleP": 5,
-     "idleAt": 0.0
+     "idleAt": 0.0,
+     "ao": [
+      128,
+      342.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0051",
@@ -7038,7 +7043,12 @@
      "align": "left",
      "lh": 1.3,
      "step": 1,
-     "anim": "left"
+     "anim": "swing",
+     "ao": [
+      128,
+      342.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0052",
@@ -7055,7 +7065,12 @@
      "lh": 1.45,
      "valign": "middle",
      "step": 1,
-     "anim": "left"
+     "anim": "swing",
+     "ao": [
+      128,
+      342.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0053",
@@ -7090,12 +7105,17 @@
      "stroke": "#FF8A3D",
      "sw": 2,
      "step": 2,
-     "anim": "left",
+     "anim": "swing",
      "idle": "glow",
      "idleC": "255,138,61",
      "idleA": 0.6,
      "idleP": 6,
-     "idleAt": 0.35
+     "idleAt": 0.35,
+     "ao": [
+      128,
+      470.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0055",
@@ -7111,7 +7131,12 @@
      "align": "left",
      "lh": 1.3,
      "step": 2,
-     "anim": "left"
+     "anim": "swing",
+     "ao": [
+      128,
+      470.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0056",
@@ -7128,7 +7153,12 @@
      "lh": 1.45,
      "valign": "middle",
      "step": 2,
-     "anim": "left"
+     "anim": "swing",
+     "ao": [
+      128,
+      470.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0057",
@@ -7163,12 +7193,17 @@
      "stroke": "#FF8A3D",
      "sw": 2,
      "step": 3,
-     "anim": "left",
+     "anim": "swing",
      "idle": "glow",
      "idleC": "255,138,61",
      "idleA": 0.6,
      "idleP": 7,
-     "idleAt": 0.7
+     "idleAt": 0.7,
+     "ao": [
+      128,
+      598.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0059",
@@ -7184,7 +7219,12 @@
      "align": "left",
      "lh": 1.3,
      "step": 3,
-     "anim": "left"
+     "anim": "swing",
+     "ao": [
+      128,
+      598.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0060",
@@ -7201,7 +7241,12 @@
      "lh": 1.45,
      "valign": "middle",
      "step": 3,
-     "anim": "left"
+     "anim": "swing",
+     "ao": [
+      128,
+      598.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0061",
@@ -7236,12 +7281,17 @@
      "stroke": "#4DABF7",
      "sw": 2,
      "step": 4,
-     "anim": "left",
+     "anim": "swing",
      "idle": "glow",
      "idleC": "77,171,247",
      "idleA": 0.6,
      "idleP": 5,
-     "idleAt": 1.0499999999999998
+     "idleAt": 1.0499999999999998,
+     "ao": [
+      128,
+      726.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0063",
@@ -7257,7 +7307,12 @@
      "align": "left",
      "lh": 1.3,
      "step": 4,
-     "anim": "left"
+     "anim": "swing",
+     "ao": [
+      128,
+      726.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0064",
@@ -7274,7 +7329,12 @@
      "lh": 1.45,
      "valign": "middle",
      "step": 4,
-     "anim": "left"
+     "anim": "swing",
+     "ao": [
+      128,
+      726.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0065",
@@ -7554,7 +7614,12 @@
      "weight": 800,
      "align": "center",
      "step": 1,
-     "anim": "left"
+     "anim": "swing",
+     "ao": [
+      128,
+      336.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0077",
@@ -7606,7 +7671,12 @@
      "weight": 800,
      "align": "center",
      "step": 2,
-     "anim": "left"
+     "anim": "swing",
+     "ao": [
+      464,
+      336.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0080",
@@ -7660,7 +7730,12 @@
      "weight": 800,
      "align": "center",
      "step": 3,
-     "anim": "left"
+     "anim": "swing",
+     "ao": [
+      800,
+      336.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0083",
@@ -7712,7 +7787,12 @@
      "weight": 800,
      "align": "center",
      "step": 4,
-     "anim": "left"
+     "anim": "swing",
+     "ao": [
+      1136,
+      336.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0086",
@@ -7764,7 +7844,12 @@
      "weight": 800,
      "align": "center",
      "step": 5,
-     "anim": "left"
+     "anim": "swing",
+     "ao": [
+      1472,
+      336.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0089",
@@ -8813,13 +8898,17 @@
      "stroke": "#FF8A3D",
      "sw": 2,
      "step": 1,
-     "anim": "rise",
-     "delay": 0.15,
+     "anim": "swing",
      "idle": "glow",
      "idleC": "255,138,61",
      "idleA": 0.6,
      "idleP": 5,
-     "idleAt": 0.0
+     "idleAt": 0.0,
+     "ao": [
+      160,
+      745.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0634",
@@ -8835,8 +8924,12 @@
      "align": "center",
      "lh": 1.5,
      "step": 1,
-     "anim": "rise",
-     "delay": 0.15
+     "anim": "swing",
+     "ao": [
+      160,
+      745.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0635",
@@ -8852,8 +8945,12 @@
      "align": "center",
      "lh": 1.4,
      "step": 1,
-     "anim": "rise",
-     "delay": 0.25
+     "anim": "swing",
+     "ao": [
+      160,
+      745.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0636",
@@ -8908,13 +9005,17 @@
      "stroke": "#FFD43B",
      "sw": 2,
      "step": 2,
-     "anim": "rise",
-     "delay": 0.15,
+     "anim": "swing",
      "idle": "glow",
      "idleC": "255,212,59",
      "idleA": 0.6,
      "idleP": 6,
-     "idleAt": 0.35
+     "idleAt": 0.35,
+     "ao": [
+      730,
+      745.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0639",
@@ -8930,8 +9031,12 @@
      "align": "center",
      "lh": 1.5,
      "step": 2,
-     "anim": "rise",
-     "delay": 0.15
+     "anim": "swing",
+     "ao": [
+      730,
+      745.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0640",
@@ -8947,8 +9052,12 @@
      "align": "center",
      "lh": 1.4,
      "step": 2,
-     "anim": "rise",
-     "delay": 0.25
+     "anim": "swing",
+     "ao": [
+      730,
+      745.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0641",
@@ -9004,13 +9113,17 @@
      "stroke": "#4DABF7",
      "sw": 2,
      "step": 3,
-     "anim": "rise",
-     "delay": 0.15,
+     "anim": "swingr",
      "idle": "glow",
      "idleC": "77,171,247",
      "idleA": 0.6,
      "idleP": 7,
-     "idleAt": 0.7
+     "idleAt": 0.7,
+     "ao": [
+      1760,
+      745.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0644",
@@ -9026,8 +9139,12 @@
      "align": "center",
      "lh": 1.5,
      "step": 3,
-     "anim": "rise",
-     "delay": 0.15
+     "anim": "swingr",
+     "ao": [
+      1760,
+      745.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0645",
@@ -9043,8 +9160,12 @@
      "align": "center",
      "lh": 1.4,
      "step": 3,
-     "anim": "rise",
-     "delay": 0.25
+     "anim": "swingr",
+     "ao": [
+      1760,
+      745.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "baton1",
@@ -12256,8 +12377,12 @@
      "align": "left",
      "pad": 14,
      "step": 4,
-     "anim": "left",
-     "delay": 0.15
+     "anim": "swing",
+     "ao": [
+      1530,
+      397.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0705",
@@ -12279,8 +12404,12 @@
      "align": "left",
      "pad": 14,
      "step": 4,
-     "anim": "left",
-     "delay": 0.29000000000000004
+     "anim": "swing",
+     "ao": [
+      1530,
+      501.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0706",
@@ -12302,8 +12431,12 @@
      "align": "left",
      "pad": 14,
      "step": 4,
-     "anim": "left",
-     "delay": 0.43000000000000005
+     "anim": "swing",
+     "ao": [
+      1530,
+      605.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0707",
@@ -12325,8 +12458,12 @@
      "align": "left",
      "pad": 14,
      "step": 4,
-     "anim": "left",
-     "delay": 0.5700000000000001
+     "anim": "swing",
+     "ao": [
+      1530,
+      709.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0708",
@@ -12348,8 +12485,12 @@
      "align": "left",
      "pad": 14,
      "step": 4,
-     "anim": "left",
-     "delay": 0.7100000000000001
+     "anim": "swing",
+     "ao": [
+      1530,
+      813.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0709",
@@ -14012,7 +14153,12 @@
      "stroke": "#4DABF7",
      "sw": 2,
      "step": 4,
-     "anim": "right"
+     "anim": "swingr",
+     "ao": [
+      1792,
+      556.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0292",
@@ -14028,7 +14174,12 @@
      "align": "left",
      "lh": 1.3,
      "step": 4,
-     "anim": "right"
+     "anim": "swingr",
+     "ao": [
+      1792,
+      556.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "mm-sub",
@@ -14044,8 +14195,12 @@
      "align": "left",
      "lh": 1.3,
      "step": 4,
-     "anim": "fade",
-     "delay": 0.1
+     "anim": "swingr",
+     "ao": [
+      1792,
+      556.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0293",
@@ -14061,8 +14216,12 @@
      "align": "left",
      "lh": 1.45,
      "step": 4,
-     "anim": "right",
-     "delay": 0.1
+     "anim": "swingr",
+     "ao": [
+      1792,
+      556.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0294",
@@ -14787,7 +14946,12 @@
      "stroke": "#FF8A3D",
      "sw": 2,
      "step": 4,
-     "anim": "right"
+     "anim": "swingr",
+     "ao": [
+      1792,
+      510.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0327",
@@ -14803,7 +14967,12 @@
      "align": "left",
      "lh": 1.3,
      "step": 4,
-     "anim": "right"
+     "anim": "swingr",
+     "ao": [
+      1792,
+      510.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0328",
@@ -14819,8 +14988,12 @@
      "align": "left",
      "lh": 1.45,
      "step": 4,
-     "anim": "right",
-     "delay": 0.1
+     "anim": "swingr",
+     "ao": [
+      1792,
+      510.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0329",
@@ -14992,13 +15165,17 @@
      "weight": 800,
      "align": "center",
      "step": 1,
-     "anim": "rise",
-     "delay": 0,
+     "anim": "swing",
      "idle": "glow",
      "idleC": "240,62,62",
      "idleA": 0.7,
      "idleP": 4,
-     "idleAt": 0.0
+     "idleAt": 0.0,
+     "ao": [
+      128,
+      365.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0335",
@@ -15034,13 +15211,17 @@
      "weight": 800,
      "align": "center",
      "step": 1,
-     "anim": "rise",
-     "delay": 0.15,
+     "anim": "swing",
      "idle": "glow",
      "idleC": "250,176,5",
      "idleA": 0.7,
      "idleP": 4,
-     "idleAt": 0.0
+     "idleAt": 0.0,
+     "ao": [
+      568,
+      365.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0337",
@@ -15099,8 +15280,12 @@
      "weight": 800,
      "align": "center",
      "step": 2,
-     "anim": "rise",
-     "delay": 0
+     "anim": "swing",
+     "ao": [
+      128,
+      555.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0340",
@@ -15165,8 +15350,12 @@
      "stroke": "#FFFFFF",
      "sw": 2,
      "step": 2,
-     "anim": "right",
-     "delay": 0.5
+     "anim": "swingr",
+     "ao": [
+      1792,
+      460.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "fm-cap",
@@ -16183,10 +16372,14 @@
      "color": "#FFFFFF",
      "radius": 22,
      "step": 1,
-     "anim": "rise",
-     "delay": 0.0,
+     "anim": "swing",
      "stroke": "#FFFFFF",
-     "sw": 2
+     "sw": 2,
+     "ao": [
+      128,
+      431.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0389",
@@ -16202,8 +16395,12 @@
      "align": "center",
      "lh": 1.3,
      "step": 1,
-     "anim": "rise",
-     "delay": 0.0
+     "anim": "swing",
+     "ao": [
+      128,
+      431.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0390",
@@ -16220,8 +16417,12 @@
      "lh": 1.15,
      "font": "mono",
      "step": 1,
-     "anim": "rise",
-     "delay": 0.0
+     "anim": "swing",
+     "ao": [
+      128,
+      431.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0391",
@@ -16255,13 +16456,17 @@
      "color": "#FFFFFF",
      "radius": 22,
      "step": 1,
-     "anim": "rise",
-     "delay": 0.12,
+     "anim": "swing",
      "idle": "glow",
      "idleC": "240,62,62",
      "idleA": 0.7,
      "idleP": 4,
-     "idleAt": 0.0
+     "idleAt": 0.0,
+     "ao": [
+      378,
+      431.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0393",
@@ -16277,8 +16482,12 @@
      "align": "center",
      "lh": 1.3,
      "step": 1,
-     "anim": "rise",
-     "delay": 0.12
+     "anim": "swing",
+     "ao": [
+      378,
+      431.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0394",
@@ -16295,8 +16504,12 @@
      "lh": 1.15,
      "font": "mono",
      "step": 1,
-     "anim": "rise",
-     "delay": 0.12
+     "anim": "swing",
+     "ao": [
+      378,
+      431.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0395",
@@ -16330,13 +16543,17 @@
      "color": "#FFFFFF",
      "radius": 22,
      "step": 1,
-     "anim": "rise",
-     "delay": 0.24,
+     "anim": "swing",
      "idle": "glow",
      "idleC": "250,176,5",
      "idleA": 0.7,
      "idleP": 5,
-     "idleAt": 0.3
+     "idleAt": 0.3,
+     "ao": [
+      628,
+      431.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0397",
@@ -16352,8 +16569,12 @@
      "align": "center",
      "lh": 1.3,
      "step": 1,
-     "anim": "rise",
-     "delay": 0.24
+     "anim": "swing",
+     "ao": [
+      628,
+      431.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0398",
@@ -16370,8 +16591,12 @@
      "lh": 1.15,
      "font": "mono",
      "step": 1,
-     "anim": "rise",
-     "delay": 0.24
+     "anim": "swing",
+     "ao": [
+      628,
+      431.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0399",
@@ -16405,13 +16630,17 @@
      "color": "#FFFFFF",
      "radius": 22,
      "step": 1,
-     "anim": "rise",
-     "delay": 0.36,
+     "anim": "swing",
      "idle": "glow",
      "idleC": "55,178,77",
      "idleA": 0.7,
      "idleP": 6,
-     "idleAt": 0.6
+     "idleAt": 0.6,
+     "ao": [
+      878,
+      431.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0401",
@@ -16427,8 +16656,12 @@
      "align": "center",
      "lh": 1.3,
      "step": 1,
-     "anim": "rise",
-     "delay": 0.36
+     "anim": "swing",
+     "ao": [
+      878,
+      431.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0402",
@@ -16445,8 +16678,12 @@
      "lh": 1.15,
      "font": "mono",
      "step": 1,
-     "anim": "rise",
-     "delay": 0.36
+     "anim": "swing",
+     "ao": [
+      878,
+      431.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0403",
@@ -20297,12 +20534,17 @@
      "stroke": "#4DABF7",
      "sw": 2,
      "step": 1,
-     "anim": "rise",
+     "anim": "swing",
      "idle": "glow",
      "idleC": "77,171,247",
      "idleA": 0.6,
      "idleP": 5,
-     "idleAt": 0.0
+     "idleAt": 0.0,
+     "ao": [
+      128,
+      445.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0594",
@@ -20319,7 +20561,12 @@
      "lh": 1.15,
      "font": "mono",
      "step": 1,
-     "anim": "rise"
+     "anim": "swing",
+     "ao": [
+      128,
+      445.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0595",
@@ -20335,8 +20582,12 @@
      "align": "left",
      "lh": 1.45,
      "step": 1,
-     "anim": "rise",
-     "delay": 0.1
+     "anim": "swing",
+     "ao": [
+      128,
+      445.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0596",
@@ -20404,12 +20655,17 @@
      "stroke": "#4DABF7",
      "sw": 2,
      "step": 3,
-     "anim": "rise",
+     "anim": "swing",
      "idle": "glow",
      "idleC": "77,171,247",
      "idleA": 0.6,
      "idleP": 6,
-     "idleAt": 0.35
+     "idleAt": 0.35,
+     "ao": [
+      696,
+      445.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0600",
@@ -20426,7 +20682,12 @@
      "lh": 1.15,
      "font": "mono",
      "step": 3,
-     "anim": "rise"
+     "anim": "swing",
+     "ao": [
+      696,
+      445.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0601",
@@ -20442,8 +20703,12 @@
      "align": "left",
      "lh": 1.45,
      "step": 3,
-     "anim": "rise",
-     "delay": 0.1
+     "anim": "swing",
+     "ao": [
+      696,
+      445.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0602",
@@ -20511,12 +20776,17 @@
      "stroke": "#4DABF7",
      "sw": 2,
      "step": 5,
-     "anim": "rise",
+     "anim": "swingr",
      "idle": "glow",
      "idleC": "77,171,247",
      "idleA": 0.6,
      "idleP": 7,
-     "idleAt": 0.7
+     "idleAt": 0.7,
+     "ao": [
+      1792,
+      445.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0606",
@@ -20533,7 +20803,12 @@
      "lh": 1.15,
      "font": "mono",
      "step": 5,
-     "anim": "rise"
+     "anim": "swingr",
+     "ao": [
+      1792,
+      445.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0607",
@@ -20549,8 +20824,12 @@
      "align": "left",
      "lh": 1.45,
      "step": 5,
-     "anim": "rise",
-     "delay": 0.1
+     "anim": "swingr",
+     "ao": [
+      1792,
+      445.0
+     ],
+     "dur": 0.95
     },
     {
      "id": "x0608",
