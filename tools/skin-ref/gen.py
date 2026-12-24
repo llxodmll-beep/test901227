@@ -55,7 +55,7 @@ def short_name(nm):
     if len(nm) > 22: nm = re.sub(r"\s*\([^)]*\)", "", nm)
     return nm
 
-def skin_card(p, x, y, r, w=324, delay=0.0):
+def skin_card(p, x, y, r, w=324, delay=0.0, tall=False):
     cols = skin_colors(r); hx = [c[1] for c in cols]
     bg = hx[0]; rest = hx[1:]
     tc = max(rest, key=lambda c: contrast(bg, c))
@@ -64,7 +64,7 @@ def skin_card(p, x, y, r, w=324, delay=0.0):
     ac = max(others, key=lambda c: contrast(bg, c))
     if contrast(bg, ac) < 1.25: ac = tc
     a = dict(anim="fade", dur=0.35, delay=delay)
-    els = [S(p, x, y, w, 350, WHITE, radius=10, stroke=HAIR, sw=2, **a),
+    els = [S(p, x, y, w, 722 if tall else 350, WHITE, radius=10, stroke=HAIR, sw=2, **a),
            S(p, x + 2, y + 2, w - 4, 150, bg, shape="rect", radius=0, **a),
            T(p, x + 22, y + 20, 200, 50, "가나다 Aa", fs=34, color=tc, weight=800, lh=1.2, **a),
            S(p, x + 22, y + 80, 74, 8, ac, shape="rect", radius=0, **a),
@@ -83,24 +83,26 @@ def skin_card(p, x, y, r, w=324, delay=0.0):
         if lum(h) > 0.8: els.append(S(p, cx, cy, (w - 20) if full else cw, 42, h, radius=6, stroke="#C3C8D0", sw=2, **a))
         els.append(T(p, cx, cy, (w - 20) if full else cw, 42, lab, fs=24, color=on(h), weight=700, font="mono" if lab.startswith("#") else "body",
                      align="center", valign="middle", fill=h, radius=6, pad=0, lh=1.0, **kw, **a))
+    if tall:   # 5개씩 보는 장: 특징 · 활용 추천을 카드 안에(파일 글 그대로)
+        els.append(S(p, x + 14, y + 344, w - 28, 2, HAIR, shape="rect", radius=0, **a))
+        els.append(T(p, x + 14, y + 354, w - 26, 360, '%s<br><span style="color:%s"><b style="color:%s">%s</b> %s</span>' % (esc(r[11]), G1, ORG, esc(r[12] or "활용"), esc(r[13])), fs=24, color=INK, weight=500, lh=1.3, **a))
     return els
 
 def skin_note(r):
     cols = " · ".join("%s %s" % (c[0], r[i + 1]) for c, i in zip(skin_colors(r), (3, 5, 7, 9)))
     return "%03d %s\n   색: %s\n   특징: %s\n   %s: %s" % (int(r[0]), r[2], cols, r[11], r[12] or "활용", r[13])
 
-def make_skin(ci):
-    cat, rows = CATS[ci]
+def make_skin(ci, half):
+    cat, allrows = CATS[ci]; rows = allrows[half * 5:half * 5 + 5]
     def f(n, N):
-        p = "s%02d" % ci
-        els = head(n, N, "스킨 300 · 분류 %d / %d" % (ci + 1, len(CATS)), "%s <span style=\"color:%s\">· %03d~%03d</span>" % (esc(cat), G2, int(rows[0][0]), int(rows[-1][0])), p)
+        p = "s%02d%s" % (ci, "ab"[half])
+        els = head(n, N, "스킨 300 · 분류 %d / %d · %d / 2" % (ci + 1, len(CATS), half + 1), "%s <span style=\"color:%s\">· %03d~%03d</span>" % (esc(cat), G2, int(rows[0][0]), int(rows[-1][0])), p)
         els.append(T(p, 1440, 66, 186, 46, "분류 목록", fs=24, color=K, weight=700, align="center", valign="middle", fill=WHITE, radius=8, pad=0, lh=1.0, stroke=HAIR, link="slide:skinidx"))
         for k, r in enumerate(rows):
-            rr, cc = divmod(k, 5)
-            els += skin_card(p, 110 + cc * 344, 228 + rr * 368, r, delay=0.03 * k)
-        notes = "[보는 법] 위 색 판 = 첫째 색을 바탕으로 깔았을 때의 느낌(제목 색 · 선 색은 나머지 색에서 대비가 큰 것을 골라 얹음 — 이 배치는 미리보기용 판단). 아래 칸 = 파일의 색 코드 그대로.\n\n" + "\n".join(skin_note(r) for r in rows) + "\n\n" + SRC
-        kw = dict(section="스킨 300") if ci == 0 else {}
-        return D.slide("skin-%02d" % (ci + 1), els, BG, notes, tr="fade", **kw)
+            els += skin_card(p, 110 + k * 344, 228, r, delay=0.04 * k, tall=True)
+        notes = "[보는 법] 위 색 판 = 첫째 색을 바탕으로 깔았을 때의 느낌(제목 색 · 선 색은 나머지 색에서 대비가 큰 것을 골라 얹음 — 이 배치는 미리보기용 판단). 색 칸 = 파일의 색 코드 그대로. 아래 글 = 파일의 「특징」과 「활용 추천」 그대로(주황 낱말은 파일의 구분 칸).\n\n" + "\n".join(skin_note(r) for r in rows) + "\n\n" + SRC
+        kw = dict(section="스킨 300") if (ci == 0 and half == 0) else {}
+        return D.slide("skin-%02d%s" % (ci + 1, "" if half == 0 else "b"), els, BG, notes, tr="fade", **kw)
     return f
 
 
@@ -131,8 +133,8 @@ def howto(n, N):
                 T(p, x + 40, 286, 120, 130, no, fs=110, color=ORG if k == 1 else K, weight=900, lh=1.0, step=k + 1, anim="fade", delay=0.1),
                 T(p, x + 40, 440, 460, 60, t, fs=40, color=K, weight=800, lh=1.2, step=k + 1, anim="fade", delay=0.15),
                 T(p, x + 40, 530, 470, 240, d, fs=30, color=INK, weight=500, lh=1.55, step=k + 1, anim="fade", delay=0.2)]
-    els += D.band(p, "장마다 화면에는 이름 · 색 · 핵심만, 자세한 설명과 요청문 전체는 발표 노트에 있습니다", 4, y=870)
-    return D.slide("howto", els, BG, "[클릭] 1 · 2 · 3 칸, 4 결론 띠.\n[쓰는 법] 화면에 못 실은 내용(스킨의 특징 · 활용 추천, 스타일별 요청문 전체, 처방전의 이유 · 조건 · 피할 것)은 각 장의 발표 노트에 파일 그대로 옮겨 두었다. 편집 화면에서 장을 고르면 노트가 보인다.\n" + SRC, tr="fade")
+    els += D.band(p, "스킨은 특징 · 활용까지 화면에, 스타일 · 처방전의 요청문 전체와 자세한 설명은 발표 노트에 있습니다", 4, y=870)
+    return D.slide("howto", els, BG, "[클릭] 1 · 2 · 3 칸, 4 결론 띠.\n[쓰는 법] 스킨 300개는 한 장에 5개씩 특징 · 활용 추천까지 화면에 실었다(2026-12-25 사용자 요청). 화면에 못 실은 내용(스타일별 요청문 전체, 처방전의 이유 · 조건 · 피할 것)은 각 장의 발표 노트에 파일 그대로 옮겨 두었다. 편집 화면에서 장을 고르면 노트가 보인다.\n" + SRC, tr="fade")
 
 SECTIONS = []   # (slide id, 이름, 개수, 한 줄) — 아래에서 채움
 @D.add
@@ -158,7 +160,8 @@ def skinidx(n, N):
             els.append(S(p, x + 16 + j * 24, y + 82, 22, 34, hexof(r[4])[0], shape="rect", radius=2, link=lk, anim="fade", delay=0.015 * k))
     return D.slide("skinidx", els, BG, "[분류 목록] 칸 아래 색 띠 = 그 분류 스킨 10개의 첫째 색. 누르면 그 분류 장으로 간다.\n분류: " + " · ".join("%d %s" % (k + 1, c) for k, (c, _) in enumerate(CATS)) + "\n" + SRC, tr="fade")
 
-for ci in range(len(CATS)): D.add(make_skin(ci))
+for ci in range(len(CATS)):
+    for half in (0, 1): D.add(make_skin(ci, half))
 
 PICKS = [(8, "남색 바탕 + 주황 강조 — 숫자 · 그래프 보고"), (1, "남색 · 흰색 — 결재 · 대외 보고"), (30, "공공기관 문서 · 안내"), (23, "차분한 경영 보고 · 계획서"),
          (2, "먹색 · 흰색 — 글이 많은 교안"), (147, "먹색 + 주황 — 장비 · 훈련 교안"), (257, "주황 + 남색 — 현장 · 훈련 표지"), (267, "점검표 · 절차 안내"),
