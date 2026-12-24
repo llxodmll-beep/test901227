@@ -836,3 +836,20 @@ body.home .hm-empty p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.6; }
 .gate-art.a2, .gate-art.a3 { transition: opacity 2.4s ease !important; }
 .gate.run .gate-scene button.on i::after { animation-duration: 10s; }
 @media (max-height: 480px) and (orientation: landscape) { .gate-scene { display: none; } }
+
+/* ICTC BOARD 카드(2026-12-24): 아래 줄 카드가 네 장(INDOOR · ICTC · FILE SEND · MEETING NOTE) → 넓은 화면은 12칸 격자에 위 3장(4칸씩) · 아래 4장(3칸씩) */
+.gate-card.ictc { --c: #5CCBF7; --cr: 92, 203, 247; }
+@media (min-aspect-ratio: 13/10) and (min-width: 761px) { html.is-guest .gate-card.ictc .gate-go { display: none; } }
+@media (min-aspect-ratio: 13/10) and (min-width: 761px) and (min-height: 521px) {
+  .gate-cards.c6.w3.w4 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .gate-cards.c6.w3.w4 > .gate-card { grid-column: span 4; }
+  .gate-cards.c6.w3.w4 > .gate-card.wide { grid-column: span 3; padding: 14px 14px; min-height: 0; }
+  .gate-cards.c6.w3.w4 > .gate-card.wide .gate-ic { width: 32px; height: 32px; margin: 0 0 8px; }
+  .gate-cards.c6.w3.w4 > .gate-card.wide b { font-size: clamp(11.5px, calc(((100cqi - 42px) / 4 - 30px) / 8.2), 15px); white-space: nowrap; word-spacing: normal; line-height: 1.25; }
+  .gate-cards.c6.w3.w4 > .gate-card.wide .gate-d { font-size: 12px; line-height: 1.45; min-height: 0; }
+  .gate-cards.c6.w3.w4 > .gate-card.wide .gate-go { top: 13px; right: 12px; width: 26px; height: 26px; }
+  .gate-cards.c6.w3.w4 > .gate-card.wide .gate-lock { top: 13px; right: 10px; font-size: 0; gap: 0; padding: 3px 5px; }
+  @media (max-height: 700px) { @container (max-width: 640px) { .gate-cards.c6.w3.w4 > .gate-card.wide .gate-d { display: none; } .gate-cards.c6.w3.w4 > .gate-card.wide { padding: 11px 9px; } .gate-cards.c6.w3.w4 > .gate-card.wide b { white-space: normal; font-size: 11px; } } }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 13/10) and (min-width: 761px) { .gate-cards.c6.w3.w4 { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; } .gate-in:has(.w4) { width: 76vw; } .gate-cards.c6.w3.w4 > .gate-card, .gate-cards.c6.w3.w4 > .gate-card.wide { grid-column: auto; padding: 11px 7px; } .gate-cards.c6.w3.w4 > .gate-card b, .gate-cards.c6.w3.w4 > .gate-card.wide b { font-size: 10.5px; white-space: normal; } .gate-cards.c6.w3.w4 > .gate-card .gate-d { font-size: 10.5px; } }
+@media (max-aspect-ratio: 13/10), (max-width: 760px) { .gate-card.ictc { overflow: visible; } .gate-card.ictc::before { left: 18px; right: 18px; } .gate-card.ictc::after { display: none; } }
