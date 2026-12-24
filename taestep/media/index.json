@@ -2591,6 +2591,22 @@
   {
    "src": "media/iso/scene-overhaul.jpg",
    "name": "입체 미니어처 장면 · 6 진화 · 정리"
+  },
+  {
+   "src": "media/iso/mci-1-arrive.jpg",
+   "name": "입체 미니어처 다수사상자 · 1 도착"
+  },
+  {
+   "src": "media/iso/mci-2-setup.jpg",
+   "name": "입체 미니어처 다수사상자 · 2 구역 설치"
+  },
+  {
+   "src": "media/iso/mci-3-triage.jpg",
+   "name": "입체 미니어처 다수사상자 · 3 분류 · 처치"
+  },
+  {
+   "src": "media/iso/mci-4-transport.jpg",
+   "name": "입체 미니어처 다수사상자 · 4 의료소 · 이송"
   }
  ]
 }

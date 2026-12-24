@@ -10,7 +10,7 @@ from lib import Deck, ROOT, NAVY, INK, MUT, LINE, ORG, PALE, WHITE
 
 M = "media/iso/"
 PAGES = "https://llxodmll-beep.github.io/test901227/taestep/"
-TITLE = "소방 레퍼런스 (입체 미니어처 그림체) — 차량 · 인물 · 건물 · 드론 · 장면"
+TITLE = "소방 레퍼런스 (입체 미니어처 그림체) — 차량 · 인물 · 건물 · 드론 · 장면"  # 파일 이름은 그대로 둔다(구급 구역을 더했지만 이름을 바꾸면 주소가 바뀜)
 D = Deck(0, TITLE, "이 그림체로 그릴 때의 기준 — 고정 문장 · 알아보는 포인트 · 6컷 장면", "소방 레퍼런스 · 입체 미니어처 그림체")
 TEAL = "#0E9AA8"; GRN = "#2E7D4F"; RED = "#C8372D"; GRAY = "#6B7688"
 
@@ -51,16 +51,45 @@ WAIT_P = [
  ("p-duty", "근무복", "media/ref-dawon/33-1.jpg", "one Korean fire officer in the office duty uniform like the reference: light sand shirt, navy tie, navy shoulder boards, dark grey trousers"),
  ("p-dress", "정복", "media/ref-dawon/46-2.jpg", "one Korean fire officer in the dress uniform like the reference: dark charcoal jacket with one row of four silver buttons, peaked cap"),
 ]
+# 드론 — 「현장지휘관의 두 번째 눈 드론 활용 전략」 교안의 기종 · 임무장비 · 활용 장면을 그대로 옮김(2026-12-25 사용자 지시)
+A = "../assets/drone2nd-"
+NOLOGO = " No brand logos or lettering on the aircraft."
 WAIT_D = [
- ("d-thermal", "정찰 · 열화상 드론", "", "a compact grey quadcopter drone with four folding arms and a front gimbal camera (visible + thermal), hovering above a small asphalt slab with a soft shadow below"),
- ("d-speaker", "방송 드론", "", "a grey quadcopter drone carrying a loudspeaker module under the body, hovering"),
- ("d-light", "조명 드론", "", "a grey quadcopter drone carrying a bright searchlight module under the body, hovering, soft light cone on the ground"),
- ("d-tether", "유선 드론", "", "a grey quadcopter drone hovering, connected by a thin cable to a ground power box on the asphalt slab"),
- ("d-pilot", "드론 조종자", ".claude/skills/gpt-image/ref/fire-uniform-front.jpg", "one Korean firefighter in the orange and navy field-duty uniform (see reference) holding a drone remote controller with a screen, looking up; a small landing pad and a drone case at the feet"),
- ("d-scene-recon", "장면 · 지붕 위 정찰", M + "scene-sizeup.jpg", "the SAME building and street as the reference scene, fire on the 3rd floor; a small grey quadcopter drone hovers above the roof, the teal-helmet commander on the road looks at a tablet; keep the left 40% of the frame empty sky"),
- ("d-scene-monitor", "장면 · 지휘차 화면", M + "scene-handover.jpg", "the SAME building and street as the reference scene; beside the command van a tripod monitor shows the drone's top view of the roof (no readable text), two teal-helmet commanders watch it, drone hovering above; keep the left 40% empty"),
+ ("d-m300", "M300", "%sm300.jpg", "the quadcopter drone in the reference photo (large enterprise drone, four arms, tall landing legs, gimbal camera under the nose), dark grey, hovering above a small asphalt slab with a soft shadow." + NOLOGO),
+ ("d-m30t", "M30T", "%sm30t.jpg", "the compact folding quadcopter drone in the reference photo with an integrated multi-lens camera block at the front, dark grey, hovering above a small asphalt slab." + NOLOGO),
+ ("d-m4t", "M4T", "%sm4t.jpg", "the small folding quadcopter drone in the reference photo, light grey body with orange-tipped propellers and a multi-lens gimbal camera, hovering above a small asphalt slab." + NOLOGO),
+ ("d-m200", "M200", "%sm200.jpg", "the quadcopter drone in the reference photo (black, upturned arms, two gimbal cameras under the body), hovering above a small slab of blue water with a riverbank edge." + NOLOGO),
+ ("d-mini4", "Mini 4", "%smini4.jpg", "the tiny palm-size light-grey folding drone in the reference photo, hovering above a small asphalt slab; show a firefighter's gloved hand nearby for scale." + NOLOGO),
+ ("d-avata2", "Avata2", "%savata2.jpg", "the small FPV drone with ducted propeller guards in the reference photo and its goggles lying beside it, hovering just above an indoor concrete floor slab." + NOLOGO),
+ ("d-elios", "ELIOS 3(실내)", "%selios.jpg", "the indoor inspection drone inside a round protective cage in the reference photo, lights on, hovering inside a cut-away slab of a dark factory interior with pipes and debris." + NOLOGO),
+ ("d-pilot", "드론 조종자", "media/ref-dawon/24-1.jpg", "one Korean firefighter in the orange and navy field-duty uniform (see reference) holding a drone remote controller with a screen, looking up; a square landing pad and an open drone case at the feet, four small traffic cones marking a safety zone around the pad"),
 ]
-ALL_WAIT = WAIT_V + WAIT_P + WAIT_D
+WAIT_DU = [
+ ("d-eq1", "열화상 · 줌 카메라", "%seq1.jpg", "close view of the drone in the reference photo with the gimbal camera payload under it, hovering; the camera is the focus." + NOLOGO),
+ ("d-eq2", "스포트라이트", "%seq2.jpg", "a large grey quadcopter drone carrying the four-lamp searchlight payload in the reference photo, lamp on, a soft light cone falling on the ground slab." + NOLOGO),
+ ("d-eq3", "스피커", "%seq3.jpg", "a large grey quadcopter drone carrying the horn loudspeaker payload in the reference photo, hovering; three thin sound-wave arcs in front of the horn." + NOLOGO),
+ ("d-eq4", "장비투하장치", "%seq4.jpg", "a large grey quadcopter drone carrying a drop device under the body, releasing an orange life ring that hangs on a short line, above a small slab of blue water." + NOLOGO),
+ ("d-s-recon", "정찰(열화상)", M + "scene-sizeup.jpg", "the SAME building and street as the reference scene, fire on the 3rd floor; a small grey quadcopter drone hovers above and beside the roof (not inside the smoke); the teal-helmet commander on the road looks at a tablet that shows a split screen: normal view on the left, orange-purple thermal view on the right (no readable text); keep the left 40% of the frame empty sky"),
+ ("d-s-nozzle", "방수지점 조정", M + "scene-entry.jpg", "the SAME building and street as the reference scene; an aerial ladder truck sprays water at the burning 3rd-floor window from its basket; a small grey drone hovers above looking down at where the water lands; the teal-helmet commander watches a tablet and speaks into a radio; keep the left 40% empty"),
+ ("d-s-light", "조명 지원", M + "scene-entry.jpg", "the SAME building and street as the reference scene but at dusk with a darker blue sky; a grey drone with a searchlight hovers above and lights the entrance and the hose team with a soft cone of light from above; keep the left 40% empty"),
+ ("d-s-drop", "투하 · 방송", "", "a miniature diorama slab of a river with a small concrete bank: a grey drone lowers an orange life ring to a person in the water, a second drone with a horn speaker hovers nearby, an orange rescue truck and two firefighters on the bank; keep the left 40% empty"),
+ ("d-s-lz", "이착륙 장소", M + "scene-handover.jpg", "the SAME street as the reference scene; on an open part of the road away from the building, power lines and trees: a square drone landing pad inside a ring of traffic cones (safety zone), a drone taking off, the pilot in orange and navy uniform beside it with a controller, an open drone case; keep the left 40% empty"),
+ ("d-s-monitor", "지휘차 화면", M + "scene-handover.jpg", "the SAME building and street as the reference scene; beside the command van a tripod monitor shows the drone's top view of the roof (no readable text), two teal-helmet commanders watch it, a drone hovering above; keep the left 40% empty"),
+]
+WAIT_D = [(k, n, (r % A if "%s" in r else r), d) for k, n, r, d in WAIT_D]
+WAIT_DU = [(k, n, (r % A if "%s" in r else r), d) for k, n, r, d in WAIT_DU]
+# 구급 · 다수사상자 — 사용자가 준 장면 4장(2026-12-25)에 없는 것만 더 받는다
+WAIT_E = [
+ ("e-stretcher", "주들것", "", "a yellow ambulance wheeled stretcher (main cot) with a grey mattress and black straps, wheels down, standing on a small asphalt slab"),
+ ("e-bagset", "구급 장비 세트", "", "a neat set of paramedic equipment laid on a small asphalt slab: a red medical bag, a grey defibrillator monitor, a small silver oxygen cylinder with a mask, an orange spine board; no readable text"),
+ ("e-tags", "중증도 분류표 4색", "", "four large blank triage tags on lanyards laid side by side: red, yellow, green, black; no text on them"),
+ ("e-ambnp", "음압 · 특수구급차", "media/ref-blog/amb-np.jpg", "the Korean special ambulance in the reference photo (follow its shape and colours), light bar on, on a small asphalt slab"),
+ ("e-s-inside", "임시의료소 안", M + "mci-4-transport.jpg", "close view of the white medical tent from the reference scene: two green cots, a paramedic in a white helmet and orange-navy uniform checking a seated patient, a monitor and a red bag on a folding table; keep the left 40% empty"),
+ ("e-s-queue", "구급차 대기 줄", M + "mci-4-transport.jpg", "the SAME street as the reference scene: three lime-and-white 119 ambulances waiting in a line with cones marking an ambulance lane, one ambulance leaving, a paramedic with a clipboard directing; keep the left 40% empty"),
+ ("e-s-heli", "헬기 이송", "media/ref-blog/heli.jpg", "a miniature diorama slab with a round helipad: the Korean fire helicopter from the reference photo on the pad, two paramedics in white helmets carrying a stretcher from a lime-and-white 119 ambulance to the helicopter; keep the left 40% empty"),
+ ("e-s-hospital", "병원 인계", "", "a miniature diorama slab of a hospital emergency entrance with a canopy (green cross sign only, no text): a lime-and-white 119 ambulance with rear doors open, two paramedics hand over a patient on a stretcher to two hospital staff in scrubs; keep the left 40% empty"),
+]
+ALL_WAIT = WAIT_V + WAIT_P + WAIT_D + WAIT_DU + WAIT_E
 
 # ───────── 장 짓는 도구 ─────────
 def base(n, total, kicker, title, seed=0, fs=54):
@@ -117,16 +146,16 @@ def waitgrid(sid, kicker, title, lst, band, notes, cols=4):
         for i, (key, name, ref, _) in enumerate(lst):
             x = 110 + (i % cols) * (cw + gw); y = 232 + (i // cols) * (ch + 24)
             ok = have(key); done += ok
-            src = M + "obj-%s.jpg" % key if ok else (ref if ref.startswith("media/") else "")
+            src = M + "obj-%s.jpg" % key if ok else (ref if ref.startswith(("media/", "../assets/")) else "")
             els.append(D.S("c", x, y, cw, ch, WHITE, radius=18, stroke=LINE, sw=2, anim="rise", delay=0.06 * i))
             if src:
                 els.append(D.I("ci", x + 10, y + 10, cw - 20, ch - 74, src, fit="cover" if ok else "contain", radius=10, anim="zoom", delay=0.06 * i,
                                ))
             else:
                 els.append(D.S("cx", x + 10, y + 10, cw - 20, ch - 74, PALE, radius=10, html="기준 사진 없음<br>설명으로 그림", fs=24, color=MUT, anim="fade", delay=0.06 * i))
-            els.append(D.T("cn", x + 14, y + ch - 62, cw - 28 - (0 if ok else 150), 52, name, fs=26, color=NAVY, weight=800, valign="middle", lh=1.1, anim="fade", delay=0.06 * i))
+            els.append(D.T("cn", x + 14, y + ch - 62, cw - 28 - (0 if ok or cols > 4 else 150), 52, name, fs=26, color=NAVY, weight=800, valign="middle", lh=1.1, anim="fade", delay=0.06 * i))
             if not ok:
-                els.append(D.tag("ct", x + cw - 158, y + ch - 56, 144, "그림 대기", fill=GRAY, anim="fade", delay=0.06 * i))
+                els.append(D.tag("ct", x + cw - 158, (y + 18) if cols > 4 else (y + ch - 56), 144, "그림 대기", fill=GRAY, anim="fade", delay=0.06 * i))
         els += D.band("b", band, 1)
         return D.slide(sid, els, D.light_bg(n), notes + "\n[상태] 이 장의 %d칸 중 %d칸이 이 그림체 그림. 나머지는 기존 레퍼런스의 기준 사진(흐리게)이며, tools/iso-ref/codex-지시문.md 로 받아 넣는다." % (len(lst), done))
     return f
@@ -136,7 +165,7 @@ def waitgrid(sid, kicker, title, lst, band, notes, cols=4):
 def s_cover(n, total):
     els = [D.T("cv-k", 110, 250, 760, 44, "소방 레퍼런스 · 그림체 판", fs=28, color=ORG, weight=800, anim="rise"),
            D.T("cv-t", 110, 306, 820, 250, "입체 미니어처로 그리는<br>소방 현장", fs=84, color=NAVY, weight=800, lh=1.16, anim="blur", dur=0.8, delay=0.15),
-           D.T("cv-s", 110, 590, 720, 130, "차량 · 인물 · 건물 · 드론 · 6컷 장면<br>— 같은 그림체로 이어 그리는 기준", fs=32, color=INK, weight=600, lh=1.4, anim="rise", delay=0.4),
+           D.T("cv-s", 110, 590, 720, 130, "차량 · 인물 · 건물 · 드론 · 구급 · 장면<br>— 같은 그림체로 이어 그리는 기준", fs=32, color=INK, weight=600, lh=1.4, anim="rise", delay=0.4),
            D.S("cv-l", 110, 748, 90, 6, ORG, shape="rect", radius=0, anim="wipe", delay=0.6),
            D.T("cv-o", 110, 772, 760, 40, "인천소방학교 지휘역량강화센터 지휘역량팀", fs=24, color=INK, weight=700, anim="fade", delay=0.7)]
     bg = {"src": M + "scene-arrive.jpg", "dim": 0, "tone": "none", "motion": "zoom-in", "speed": 0.5, "amt": 0.4,
@@ -284,28 +313,85 @@ def s_props(n, total):
     return D.slide("props", els, D.light_bg(n), "[그림] 생성 그림 6 · 3 · 4번에서 오려 냄.\n[말할 것] 건물은 층수가 읽혀야 '3층 화재 · 4층 구조 대상자'라는 상황 설명이 된다.")
 
 # ═════════ 드론 ═════════
-D.add(section("sec-d", "04", "드론 (추가)", "이 그림체에는 아직 드론이 없다<br>임무별 4종 + 조종자 + 장면 2컷을 받아 넣는다", M + "scene-sizeup.jpg"))
-D.add(waitgrid("d-wait", "04 드론", "받을 드론 7컷 — 기체 4 · 조종자 1 · 장면 2", WAIT_D,
-               "드론은 작고 회색으로 — 장면의 주인공은 여전히 건물과 지휘관이다",
-               "[기준] 사진 레퍼런스 66~72장: 임무별 — 정찰 · 열화상 / 방송 / 조명 / 통신중계 · 유선 / 화재조사 · 3D 매핑 / 물품 운반 · 소화. 예: DJI Matrice 4T(인천중부서 2026.6. 도입 보도 — 사진 레퍼런스 기재).\n[확인 필요] 방송 · 조명 · 유선 드론의 보유 기종. 그림은 특정 제품 상표 없이 일반 형태로 받는다.\n[판단] 화재조사 · 운반 드론은 실증 · 개발 단계가 많아 1차 목록에서 뺐다.", cols=4))
+D.add(section("sec-d", "04", "드론", "드론 교안의 기종 7 · 임무장비 4 · 활용 장면 6을<br>같은 그림체로 옮긴다 — 조종자까지 18컷", M + "scene-sizeup.jpg",
+              "[기준] 「현장지휘관의 두 번째 눈 드론 활용 전략」 교안 2 · 3 · 4장(보유 기종 · 임무장비 · 활용 · 이착륙 장소)."))
+D.add(waitgrid("d-fleet", "04 드론 · 기체", "기체 7종과 조종자 — 드론 교안의 기종 사진이 기준", WAIT_D,
+               "크기 차이가 읽혀야 한다 — M300 은 크게, Mini 4 는 손바닥만 하게",
+               "[기준] 드론 교안 29~35장: 인천 소방 보유 16대(중형 7 · 소형 3 · 초소형 6 — 인천소방본부 드론운용 기본계획, 드론 교안 기재). 기종: M200 · M300 · M30T · M4T · Mini 4 · Avata2. ELIOS 3 는 드론 교안 7장의 실내 드론(영상 촬영 기종).\n[주의] 기체에 제조사 로고 · 글자를 넣지 않는다. 생김새는 기준 사진을 따른다.\n[확인 필요] ELIOS 3 의 인천 소방 보유 여부는 드론 교안에서 확인하지 못함(영상 사례로만 실림)."))
+D.add(waitgrid("d-use", "04 드론 · 임무장비 · 장면", "임무장비 4(윗줄)와 활용 장면 6 — 보고, 비추고, 말하고, 떨어뜨린다", WAIT_DU,
+               "장면 컷은 앞의 6컷과 같은 건물에 드론만 더한다 — 그래서 교안 어디에나 이어 붙는다",
+               "[기준] 드론 교안 32장(M300 임무장비: 열화상 · 줌 카메라 / 스포트라이트 / 스피커 / 장비투하장치), 42장(가시광 · 열화상 분할 화면), 45장(방수지점 조정), 46장(조명 지원), 47장(투하 · 스피커), 55장(이착륙 장소 5가지 기준 — 안전지대 최소 5m).\n[주의] 태블릿 · 화면 속 글자는 읽히지 않게. 열화상 색은 분위기 표현이며 실제 화면과 다르다.", cols=5))
 @D.add
 def s_drule(n, total):
-    els = base(n, total, "04 드론", "드론을 넣을 때는 네 가지만 지킨다")
+    els = base(n, total, "04 드론", "드론을 넣을 때는 다섯 가지만 지킨다")
     els += pic("im", 110, 232, 820, 640, M + "c-roof.jpg")
     els += [D.S("dz", 140, 300, 300, 130, "#0E9AA8", radius=12, op=0.14, stroke=TEAL, sw=4, dash="10 8", step=1, anim="wipe"),
             D.T("dt", 140, 300, 300, 130, "드론 자리<br>지붕 옆 · 위 하늘", fs=28, color=NAVY, weight=800, align="center", valign="middle", lh=1.25, step=1, anim="fade", delay=0.2)]
-    rows = [("크기", NAVY, "창문 한 칸보다 작게 — 장난감처럼 크게 그리지 않는다"), ("자리", TEAL, "지붕 위 · 불 난 창의 맞은편 위. 연기 속은 피한다"),
-            ("색", NAVY, "회색 기체 + 작은 붉은 등 하나. 상표 · 글자 없음"), ("짝", ORG, "지휘관 손의 태블릿 또는 지휘차 옆 화면과 함께")]
-    els += points("p", 980, 250, 830, rows, gap=150, fs=28)
+    rows = [("크기", NAVY, "창문 한 칸보다 작게 — 장난감처럼 크게 그리지 않는다"), ("자리", TEAL, "지붕 옆 · 위 하늘. 연기 속은 피한다"),
+            ("색", NAVY, "회색 기체 + 작은 붉은 등 하나. 상표 · 글자 없음"), ("짝", ORG, "지휘관 손의 태블릿 · 지휘차 옆 화면과 함께"),
+            ("이착륙", NAVY, "착륙 판 둘레에 고깔로 안전지대(최소 5m)")]
+    els += points("p", 980, 250, 830, rows, gap=122, fs=28)
     els += D.band("b", "드론만 띄우지 않는다 — '누가 그 화면을 보는가'를 같이 그린다", 2)
-    return D.slide("drule", els, D.light_bg(n), "[클릭 1] 드론 자리 [클릭 2] 결론.\n[판단] 네 가지는 이 그림체에 맞춘 제작 기준이다(운용 규정 아님). 실제 비행 고도 · 이격 거리는 드론 교안을 따른다.")
+    return D.slide("drule", els, D.light_bg(n), "[클릭 1] 드론 자리 [클릭 2] 결론.\n[판단] 크기 · 자리 · 색 · 짝은 이 그림체에 맞춘 제작 기준이다(운용 규정 아님).\n[기준] 안전지대 최소 5m = 드론 교안 55장 「이착륙 장소 선정 5가지 기준」.")
+
+# ═════════ 구급 · 다수사상자 ═════════
+D.add(section("sec-e", "05", "구급 · 다수사상자", "구급차 · 구급대원 · 분류 구역 4색 · 임시의료소<br>버스 사고 4컷 — 도착부터 이송까지", M + "e-red.jpg",
+              "[그림] Codex $imagegen 으로 받은 다수사상자 장면 4장(2026-12-25 사용자 제공)."))
+D.add(item("e-amb", "05 구급 · 다수사상자", "119 구급차 — 형광연두 아래 · 흰 위 · 빨간 심전도 선", M + "e-amb.jpg",
+           "환자를 처치하며 옮기는 승합형 차량. 소방차의 주황과 한눈에 구분된다.",
+           [("차체", GRN, "아래 형광연두 + 위 흰색, 가운데 빨간 띠"), ("표식", RED, "빨간 119, 옆면 심전도(맥박) 선, 금색 새매"),
+            ("지붕", NAVY, "빨간 경광등 바, 높은 지붕(하이루프)"), ("뒷문", NAVY, "뒤가 열리면 주들것이 드나든다(이송 컷)")],
+           "a Korean 119 ambulance van: lime yellow-green lower body, white upper body and high roof, a red stripe with a heartbeat line along the side, red italic 119, red light bar",
+           "주황 = 진압 · 구조, 형광연두 = 구급 — 차 색만으로 역할이 갈린다",
+           "[그림] 다수사상자 장면 1번(도착)에서 오려 냄.\n[기준] 사진 레퍼런스 26장: 현행 색 · 띠 · 표식은 「119구급차 제작규격」(2020) 확인 필요. 이 그림의 배색은 기존 교안의 블로그 사진(형광연두 · 흰색)과 같은 계열이다.\n[확인 필요] 심전도 선 · 새매 표식의 정확한 모양과 자리."))
+D.add(item("e-medic", "05 구급 · 다수사상자", "구급대원 — 흰 헬멧 · 주황과 남색 · 등에 119", M + "e-medics.jpg",
+           "두 명이 한 조. 가방을 들고 뛰거나, 무릎을 꿇고 처치한다.",
+           [("헬멧", NAVY, "흰색 안전모형 — 방화헬멧과 모양이 다르다"), ("상의", ORG, "주황 몸판 + 남색 어깨 · 옆판, 등에 흰 119"),
+            ("하의", NAVY, "남색 바지 · 검정 신발, 흰 장갑"), ("손", RED, "빨간 구급가방 · 검정 장비 가방")],
+           "Korean 119 paramedics: WHITE safety helmet, orange jacket with dark navy shoulder yoke and side panels, white 119 on the navy upper back, navy trousers, white medical gloves, carrying a red medical bag",
+           "흰 헬멧이면 구급 — 방화복 대원 · 청록 지휘관과 섞여 있어도 바로 찾는다",
+           "[그림] 다수사상자 장면 1번에서 오려 냄.\n[기준] 사진 레퍼런스 145장: 구급대원 헬멧 = 흰색(소방청 2021) · 흰색 안전모형(그림 기준). 상의는 기동복 배색(주황 + 남색)과 같다.\n[확인 필요] 구급대원의 현장 복장(감염보호복 · 구급 조끼 등)은 상황에 따라 다르다 — 실제 사진으로 대조.", imgw=760))
+TRI = [("e-red", "긴급", "#C8372D", "빨강 — 구급대원이 붙어 처치한다"), ("e-yellow", "응급", "#D9A400", "노랑 — 은박 보온포를 두르고 앉아 대기"),
+       ("e-green", "비응급", "#2E7D4F", "초록 — 스스로 걷고 서 있다"), ("e-black", "사망", "#2B2B2E", "검정 — 회색 덮개만, 사람 모습은 그리지 않는다")]
+@D.add
+def s_triage(n, total):
+    els = base(n, total, "05 구급 · 다수사상자", "분류 구역은 네 가지 색 깔개로 그린다")
+    for i, (k, nm, col, d) in enumerate(TRI):
+        x = 110 + i * 432
+        els += pic("t", x, 232, 404, 330, M + k + ".jpg", step=i)
+        els += [D.tag("tt", x, 580, 404, nm, fill=col, step=i, anim="rise"),
+                D.T("td", x, 634, 404, 110, d, fs=26, color=INK, weight=600, align="center", lh=1.35, step=i, anim="rise")]
+    els += [code("fx", 110, 762, 1700, 112, "four large tarps laid in a row on the road: RED, YELLOW, GREEN, BLACK (left to right). Red: paramedics treating a patient on an orange board. Yellow: seated patients wrapped in silver blankets. Green: people standing. Black: a grey cover only. No text on the tarps.", fs=24, step=4, anim="rise", lh=1.3)]
+    els += D.band("b", "색 순서는 늘 빨강 · 노랑 · 초록 · 검정 — 컷이 바뀌어도 자리를 바꾸지 않는다", 5, y=896)
+    return D.slide("triage", els, D.light_bg(n), "[클릭 1~3] 응급 · 비응급 · 사망 [클릭 4] 문장 [클릭 5] 결론.\n[그림] 다수사상자 장면 3번(분류 · 처치)에서 오려 냄.\n[기준] 중증도 분류 4단계: 긴급(적색) · 응급(황색) · 비응급(녹색) · 사망(흑색).\n[확인 필요] 「긴급구조대응활동 및 현장지휘에 관한 규칙」 중증도 분류표 원문과 용어 · 색 대조(이 세션에서 원문을 열어 보지 않음).\n[주의] 처치 자세(가슴압박 손 위치 등)는 생성 그림으로 가르치지 않는다 — 분위기용 장면으로만 쓴다.")
+@D.add
+def s_eprops(n, total):
+    els = base(n, total, "05 구급 · 다수사상자", "현장을 읽게 하는 여섯 가지 — 의료소 · 들것 · 지휘")
+    P6 = [("e-tent", "임시의료소(천막)"), ("e-load", "주들것 적재"), ("e-carry", "들것 운반"), ("e-guide", "걸을 수 있는 사람 안내"), ("e-roll", "분류 깔개 펴기"), ("e-cmd", "지휘차 · 상황판")]
+    for i, (k, nm) in enumerate(P6):
+        x = 110 + (i % 3) * 577; y = 232 + (i // 3) * 326
+        els += pic("a", x, y, 546, 306, M + k + ".jpg", "%d  %s" % (i + 1, nm), delay=0.08 * i)
+    els += D.band("b", "천막 · 깔개 · 상황판이 보이면 '체계가 섰다'는 뜻 — 도착 컷에는 넣지 않는다", 1)
+    return D.slide("eprops", els, D.light_bg(n), "[그림] 다수사상자 장면 2 · 4번에서 오려 냄.\n[말할 것] 도착 컷(혼란)과 뒤 컷(체계)의 차이는 소품으로 만든다: 깔개 · 천막 · 상황판 · 구급차 줄.")
+ECUTS = [("mci-1-arrive", "1 도착 — 흩어진 사람들"), ("mci-2-setup", "2 구역 설치 · 안내"), ("mci-3-triage", "3 분류 · 처치"), ("mci-4-transport", "4 의료소 · 이송")]
+@D.add
+def s_ecuts(n, total):
+    els = base(n, total, "05 구급 · 다수사상자", "네 컷이면 혼란이 체계로 바뀌는 과정이 보인다")
+    for i, (k, nm) in enumerate(ECUTS):
+        x = 110 + (i % 2) * 865; y = 232 + (i // 2) * 326
+        els += pic("a", x, y, 835, 306, M + k + ".jpg", nm, px=100, zoom=1.45, py=55, step=i)
+    els += D.band("b", "버스 · 도로 · 카메라는 네 컷 모두 같다 — 늘어나는 것은 구급차와 질서다", 4)
+    return D.slide("ecuts", els, D.light_bg(n), "[클릭 1~3] 2~4컷 [클릭 4] 결론.\n[그림] Codex $imagegen 으로 받은 장면 4장(2026-12-25 사용자 제공). 칸에는 오른쪽 장면 부분을 키워 보였다 — 원본은 왼쪽 40%가 비어 있다.\n[쓰임] 「다수사상자 현장, 지휘관은 무엇을 세는가」 교안의 장 배경 · 삽화.")
+D.add(waitgrid("e-wait", "05 구급 · 다수사상자", "더 받을 구급 8컷 — 장비 4 · 장면 4", WAIT_E,
+               "장비는 하나씩, 장면은 받은 4컷과 같은 도로 위에 — 그래야 이어 붙는다",
+               "[판단] 받은 4장에 없는 것 가운데 구급 교안에서 자주 쓰일 것을 골랐다(주들것 · 장비 세트 · 분류표 · 특수구급차 · 의료소 안 · 구급차 대기 · 헬기 이송 · 병원 인계).\n[주의] 분류표(태그)는 글자 없이 색만. 병원 간판은 녹십자 표시만.\n[확인 필요] 음압 · 특수구급차의 겉모습 구분(사진 레퍼런스 27 · 28장에서도 확인 필요)."))
 
 # ═════════ 장면 ═════════
-D.add(section("sec-s", "05", "6컷 장면", "출동부터 정리까지 — 같은 건물 · 같은 카메라로 잇는다", M + "scene-handover.jpg"))
+D.add(section("sec-s", "06", "6컷 장면", "출동부터 정리까지 — 같은 건물 · 같은 카메라로 잇는다", M + "scene-handover.jpg"))
 CUTS = [("scene-enroute", "1 출동"), ("scene-dismount", "2 도착 · 하차"), ("scene-sizeup", "3 상황 파악"), ("scene-entry", "4 진입 · 방수"), ("scene-handover", "5 지휘권 인수인계"), ("scene-overhaul", "6 진화 · 정리")]
 @D.add
 def s_cuts(n, total):
-    els = base(n, total, "05 6컷 장면", "여섯 컷이면 한 출동이 처음부터 끝까지 이어진다")
+    els = base(n, total, "06 6컷 장면", "여섯 컷이면 한 출동이 처음부터 끝까지 이어진다")
     for i, (k, nm) in enumerate(CUTS):
         x = 110 + (i % 3) * 577; y = 232 + (i // 3) * 326
         els += pic("a", x, y, 546, 306, M + k + ".jpg", nm, px=100, zoom=1.5, py=60, step=0 if i < 3 else 1, delay=0.1 * (i % 3))
@@ -314,7 +400,7 @@ def s_cuts(n, total):
 
 @D.add
 def s_keep(n, total):
-    els = base(n, total, "05 6컷 장면", "건물과 카메라는 그대로, 바뀌는 것만 적는다")
+    els = base(n, total, "06 6컷 장면", "건물과 카메라는 그대로, 바뀌는 것만 적는다")
     for i, (k, nm, d) in enumerate([("scene-sizeup", "3컷", "지휘관 혼자 무전"), ("scene-entry", "4컷", "+ 호스 · 출입문 열림 · 펌프 조작"), ("scene-handover", "5컷", "+ 지휘차 · 지휘관 2명")]):
         x = 110 + i * 577
         els += pic("f", x, 232, 546, 330, M + k + ".jpg", nm + " — " + d, px=100, zoom=1.5, py=55, step=0)
@@ -367,10 +453,10 @@ def s_check(n, total):
 
 @D.add
 def s_next(n, total):
-    els = base(n, total, "다음에 채울 것 · 확인 범위", "지금은 장면 7장 기준 — 품목 그림 23컷을 받아 채운다")
+    els = base(n, total, "다음에 채울 것 · 확인 범위", "지금은 장면 11장 기준 — 품목 그림 %d컷을 받아 채운다" % len(ALL_WAIT))
     done = sum(have(k) for k, *_ in ALL_WAIT)
-    rows = [("지금", GRN, "장면 7장 + 거기서 오려 낸 차량 3종 · 인물 2종 · 동작 6가지"),
-            ("받을 것", ORG, "차량 8 · 인물 8 · 드론 7 = 23컷 (받은 것 %d컷)" % done),
+    rows = [("지금", GRN, "화재 장면 7장 + 다수사상자 장면 4장, 거기서 오려 낸 차량 · 인물 · 소품"),
+            ("받을 것", ORG, "차량 8 · 인물 8 · 드론 18 · 구급 8 = %d컷 (받은 것 %d컷)" % (len(ALL_WAIT), done)),
             ("방법", NAVY, "PC 의 Claude Code 에 지시문 주소 한 줄 → Codex 가 그림 → 채팅에 올리면 교안에 넣음"),
             ("확인 필요", RED, "지휘차 색 · 지휘관 띠 근거 · 체크 띠 규격 · 구급차 현행 도색"),
             ("근거", NAVY, "색 · 표기 · 복장은 「소방 레퍼런스 — 차량 · 항공 · 복장 · 계급장 · 헬멧」을 따른다")]
@@ -381,25 +467,26 @@ def s_next(n, total):
 
 # ───────── Codex 지시문 파일 ─────────
 def codex_md():
-    L = ["# 입체 미니어처 그림체 — 품목 그림 23컷 (Codex $imagegen)", "",
+    L = ["# 입체 미니어처 그림체 — 품목 그림 %d컷 (Codex $imagegen)" % len(ALL_WAIT), "",
          "이 파일은 `tools/iso-ref/gen.py` 가 만든다. 사용자 PC 의 Claude Code 가 읽고 그대로 실행한다.", "",
          "## 할 일",
          "1. 작업 폴더: `내 PC 다운로드 폴더\\iso-ref` (없으면 만든다).",
          "2. 그림체 기준 그림 2장을 받는다: `%smedia/iso/scene-sizeup.jpg` · `%smedia/iso/scene-handover.jpg`" % (PAGES, PAGES),
          "3. 아래 표의 품목마다 Codex 를 한 번씩 돌린다(`codex exec`, 프롬프트 맨 앞에 `$imagegen`, 참고 그림은 `-i`). 옵션 이름은 `codex exec --help` 로 먼저 확인한다.",
-         "   - 첨부 순서: ① 그림체 기준 `scene-sizeup.jpg` ② 그 품목의 기준 사진(있을 때). 장면 2컷은 표에 적힌 장면 그림을 ①로 쓴다.",
+         "   - 첨부 순서: ① 그림체 기준 `scene-sizeup.jpg` ② 그 품목의 기준 사진(있을 때). 장면 컷(key 가 d-s- 로 시작)은 표에 적힌 장면 그림을 ①로 쓴다.",
          "   - 프롬프트 = [공통] + [한국 기준] + `Subject: <그릴 것>` + [구도].",
          "   - 결과는 `obj-<key>.png` (16:9, 1536x864 이상)로 작업 폴더에 저장하게 한다.",
          "4. 한 장씩 열어 점검하고, 틀리면 그 부분만 다시 시킨다(최대 3번).",
          "5. 끝나면 파일 경로와 품목별 점검 결과를 알려 준다. 사용자가 그 그림들을 클라우드 채팅에 올린다.", "",
          "## [공통]", "```", "$imagegen " + STYLE, "Match the art style of the first attached image exactly (same rendering, same palette, same camera height).", "```", "",
          "## [한국 기준]", "```", KOREA, "```", "",
-         "## [구도] — 품목 그림(장면 2컷 제외)", "```",
+         "## [구도] — 품목 그림(장면 컷(key 가 d-s- 로 시작) 제외)", "```",
          "16:9. ONE subject only, centered slightly right, standing on a small cut-out slab of grey asphalt (miniature diorama base). No building, no other vehicles or people. Plain gradient background. The subject fills about 55% of the frame height.", "```",
-         "장면 2컷은 `Keep the building, street, camera angle and the empty left 40% exactly as in the first attached image.` 를 쓴다.", "",
+         "장면 컷(key 가 d-s- 로 시작)은 `Keep the building, street, camera angle and the empty left 40% exactly as in the first attached image.` 를 쓴다.", "",
          "## 품목", "", "| key | 이름 | 기준 사진 | 그릴 것 |", "|---|---|---|---|"]
     for key, name, ref, desc in ALL_WAIT:
         if ref.startswith("media/"): r = PAGES + ref
+        elif ref.startswith("../assets/"): r = PAGES.replace("taestep/", "") + ref[3:]
         elif ref: r = "https://raw.githubusercontent.com/llxodmll-beep/test901227/main/" + ref
         else: r = "(없음 — 설명으로)"
         L.append("| %s | %s | %s | %s |" % (key, name, r, desc))
@@ -408,8 +495,9 @@ def codex_md():
           "- 차량: 주황 차체 · 체크 띠 · 119 말고 글자 없음. 빨간 미국식 소방차가 아닌가. 구급차 · 지휘차 · 헬기 · 소방정은 기준 사진의 색을 따랐는가",
           "- 인물: 챙 없는 둥근 헬멧, 지휘관 청록(파랑 아님) · 진압 검정 · 구조 빨강 · 구급 흰색. 방화복 황갈색, 띠는 지휘관 형광주황 · 대원 형광연두",
           "- 기동복: 주황 + 남색(칼라 · 어깨 · 옆판 · 소매 끝), 오른팔 태극기, 왼팔 소방 엠블럼. 이름표는 읽히지 않게",
-          "- 드론: 작고 회색, 상표 · 글자 없음",
-          "- 품목 그림은 대상 하나만, 장면 2컷은 왼쪽 40% 가 비어 있고 건물이 기준 그림과 같은가", ""]
+          "- 드론: 기준 사진의 생김새(팔 · 다리 · 카메라 자리)를 따랐는가, 제조사 로고 · 글자 없음, 장면 컷에서는 창문 한 칸보다 작게",
+          "- 구급: 구급차는 형광연두 + 흰색(주황 아님), 구급대원은 흰 헬멧 + 주황 · 남색 상의. 분류표 · 깔개에 글자 없음, 깔개 색 순서 빨강 · 노랑 · 초록 · 검정",
+          "- 품목 그림은 대상 하나만, 장면 컷(key 가 d-s- 로 시작)은 왼쪽 40% 가 비어 있고 건물이 기준 그림과 같은가", ""]
     open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "codex-지시문.md"), "w", encoding="utf-8").write("\n".join(L))
 
 if __name__ == "__main__":
