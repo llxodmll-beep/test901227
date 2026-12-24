@@ -7,13 +7,13 @@
  "transition": "fade",
  "from": "dpv",
  "created": "2026-11-10T12:00:00.000Z",
- "modified": "2026-12-20T15:20:19.491Z",
+ "modified": "2026-12-24T23:46:44.000Z",
  "slides": [
   {
    "id": "zib2omm0k",
    "layout": "free",
    "bare": true,
-   "notes": "[오프닝 · 30초]\n\"현장지휘관에게 가장 부족한 자원은 무엇일까요? 사람도, 장비도 아닌 '정보'입니다.\"\n오늘은 드론을 '날리는 기술'이 아니라 지휘관의 '두 번째 눈'으로 쓰는 법을 이야기합니다.\n\n[그림] Codex $imagegen — 드론 짐벌과 화재 현장을 원근감 있게 표현한 교육용 연출 이미지.\n[도입 영상] 표지에 들어오면 3D 기체 비행 → 짐벌 → 열화상 모의 화면 → 정지 표지 순으로 9.8초간 한 번 재생. 열화상은 교육용 시각화이며 실제 측정 자료가 아님.\n[제작] Three.js 기체·짐벌과 모의 열화상, 기존 연출 이미지 drone-command-1.jpg 및 drone-command-depth.jpg.",
+   "notes": "[오프닝 · 30초]\n\"현장지휘관에게 가장 부족한 자원은 무엇일까요? 사람도, 장비도 아닌 '정보'입니다.\"\n오늘은 드론을 '날리는 기술'이 아니라 지휘관의 '두 번째 눈'으로 쓰는 법을 이야기합니다.\n\n[그림] Codex $imagegen — 드론 짐벌과 화재 현장을 원근감 있게 표현한 교육용 연출 이미지.\n[도입 영상] 표지에 들어오면 3D 기체 비행 → 짐벌 → 열화상 모의 화면 → 정지 표지 순으로 9.8초간 한 번 재생. 열화상은 교육용 시각화이며 실제 측정 자료가 아님.\n[제작] Three.js 기체·짐벌과 모의 열화상, 기존 연출 이미지 drone-command-1.jpg 및 drone-command-depth.jpg.\n[표지 글꼴] 2026-12-25 사용자 지시 — 제목(두 번째 눈 · 드론 활용 전략)을 레퍼런스 011 의 05번 조합(Black Han Sans, 본문은 Pretendard)으로 바꿈.",
    "els": [
     {
      "id": "day",
@@ -74,38 +74,39 @@
      "id": "eye",
      "type": "text",
      "x": 98,
-     "y": 278,
+     "y": 274,
      "w": 760,
      "h": 172,
      "html": "두 번째 눈",
-     "fs": 143,
-     "weight": 830,
+     "fs": 154,
+     "weight": 400,
      "color": "#FFAF64",
-     "ls": -0.045,
+     "ls": -0.01,
      "lh": 1.08,
      "step": 0,
      "anim": "mask",
      "dur": 0.75,
-     "delay": 0.18
+     "delay": 0.18,
+     "font": "Black Han Sans"
     },
     {
      "id": "hero",
      "type": "text",
      "x": 102,
-     "y": 449,
+     "y": 436,
      "w": 760,
      "h": 118,
      "html": "드론 활용 전략",
-     "fs": 96,
-     "weight": 780,
+     "fs": 102,
+     "weight": 400,
      "color": "#FFFCF6",
-     "ls": -0.034,
+     "ls": -0.01,
      "lh": 1.15,
      "step": 0,
      "anim": "rise",
      "dur": 0.65,
      "delay": 0.4,
-     "font": "body"
+     "font": "Black Han Sans"
     },
     {
      "id": "cvbar",
@@ -47207,7 +47208,8 @@
  "folder": "게스트 공유",
  "stagger": 0,
  "fonts": [
-  "Noto Serif KR"
+  "Noto Serif KR",
+  "Black Han Sans"
  ],
  "guestFrom": "드론 교육안"
 }
