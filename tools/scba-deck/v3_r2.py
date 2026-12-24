@@ -138,7 +138,81 @@ def p12(s):
     el(s, 's12-r').update(y=826); el(s, 's12-jk').update(y=880); el(s, 's12-j').update(y=864)
     note(s, 12, '숫자 아래에 압력 눈금 막대(0 ~ 300 bar)를 더함 — 경보 55 bar 구간은 호박색, 착용 전 270 bar(교재 예시)는 흰 눈금. 300 bar = 형식승인 기준 30 MPa. 클릭 2에 함께 나옴. 클릭 4번 그대로.')
 
-FIX = {'tr': tr, '4': p4, '5': p5, '7': p7, '8': p8, '12': p12}
+def R(i, x, y, w, h, fill, **kw):
+    return dict(id=i, type='shape', shape='rect', x=x, y=y, w=w, h=h, fill=fill, html='', fs=24, color=WHITE, radius=0, anim=kw.pop('anim', 'wipe'), **kw)
+
+def p15(s):
+    # 줄 목록 → 두 구역 그림: 깨끗한 공기 구역(왼쪽 밝은 바닥) ↔ 연기 구역(오른쪽 어두운 바닥), 경보 때 나오는 화살
+    drop(s, 's15-r0', 's15-r1', 's15-r2', 's15-r3', 's15-r4')
+    put(s, B('s15-za', 128, 478, 800, 96, '#2E4466', 18, html='깨끗한 공기가 있는 곳', fs=26, color='#C9D3E3', weight=600, step=1, dur=0.8))
+    put(s, B('s15-zb', 944, 478, 848, 96, '#161D2B', 18, html='연기 · 오염 가능 구역', fs=26, color=GREY, weight=600, step=2, dur=0.8))
+    put(s, R('s15-ar', 560, 452, 900, 3, AMB, step=2, dur=0.9, delay=0.5))
+    put(s, dict(id='s15-ah', type='shape', shape='triangle', x=538, y=442, w=24, h=24, rot=-90, fill=AMB, html='', fs=24, color=WHITE, anim='fade', step=2, delay=1.2))
+    for k, x in ((0, 128), (1, 944)):
+        st = k + 1
+        el(s, f's15-n{k}').update(x=x, y=262, w=80, h=44, fs=26)
+        el(s, f's15-h{k}').update(x=x + 70, y=254, w=730, h=60, fs=38)
+        el(s, f's15-d{k}').update(x=x + 70, y=316, w=730, h=84, fs=26)
+        el(s, f's15-s{k}').update(x=x + 70, y=400, w=500, h=36, align='left')
+    el(s, 's15-d0')['html'] = '연기가 보이지 않아도 오염 가능성이 있으면<br>벗지 않습니다'
+    put(s, H('s15-l2', 128, 648, 800, 3)); put(s, H('s15-l3', 944, 648, 848, 4))
+    for k, x in ((2, 128), (3, 944)):
+        el(s, f's15-n{k}').update(x=x, y=680, w=80, h=44, fs=26)
+        el(s, f's15-h{k}').update(x=x + 70, y=672, w=730, h=60, fs=38)
+        el(s, f's15-d{k}').update(x=x + 70, y=734, w=730, h=84, fs=26)
+        el(s, f's15-s{k}').update(x=x + 70, y=826, w=500, h=36, align='left')
+    el(s, 's15-d2')['html'] = '용기에는 ‘공기’만<br>제품에 붉은 글씨로 표시돼 있습니다'
+    el(s, 's15-d3')['html'] = '짝과 함께 연습합니다<br>화재 현장 진입은 실습 범위에서 제외'
+    note(s, 15, '줄 목록을 두 구역 그림으로 바꿈 — 왼쪽 밝은 바닥(깨끗한 공기) · 오른쪽 어두운 바닥(연기 · 오염 가능), 경보 때 나오는 호박색 화살. 03 · 04 는 아래 두 칸. 문구 · 근거 · 클릭 4번 그대로.')
+
+def p17(s):
+    # 용기 재검사 글 아래에 햇수 줄(0 ~ 18년): 10년까지 5년마다, 그 뒤 3년마다
+    X0, WD, Y = 1150, 642, 512; px = lambda v: round(X0 + (WD - 8) * v / 18)
+    put(s, B('s17-tb', X0, Y, WD, 22, '#33435F', 8, step=2, anim='wipe', dur=0.9, delay=0.3))
+    put(s, B('s17-ta', px(10), Y, X0 + WD - px(10), 22, '#55688A', 8, step=2, anim='wipe', dur=0.6, delay=0.9))
+    for i, v in enumerate((5, 10, 13, 16)):
+        put(s, R(f's17-tm{i}', px(v) - 1, Y + 8, 3, 14, WHITE, anim='fade', step=2, delay=1.1 + 0.12 * i))
+        put(s, T(f's17-tl{i}', px(v) - 50, Y + 28, 100, 36, f'{v}년', 24, WHITE if v <= 10 else GREY, 600, 'center', anim='fade', step=2, delay=1.15 + 0.12 * i))
+    put(s, T('s17-t0', X0, Y + 28, 120, 36, '제조', 24, GREY, 500, anim='fade', step=2, delay=1.0))
+    el(s, 's17-ss0').update(y=582)
+    el(s, 's17-sr1')['y'] = 644; el(s, 's17-sh1')['y'] = 664; el(s, 's17-sb1')['y'] = 722; el(s, 's17-ss1')['y'] = 868
+    drop(s, 's17-sr2')
+    note(s, 17, '용기 재검사 글 아래에 햇수 줄을 더함(제조 뒤 5 · 10년, 그 뒤 13 · 16년 — 10년 이하 5년마다 · 10년 넘으면 3년마다를 그림으로 옮긴 예시. 실제 재검사일은 용기 각인 · 검사 기록으로 확인). 클릭 3번 그대로.')
+
+def p25(s):
+    # 네 줄 목록 → 실습 한 차례의 시간 줄(착용 전 · 착용 중 · 교대 전) 위에 수칙을 건 그림
+    drop(s, 's0558-l', 's0562-l', 's0566-l', 's0570-l')
+    SEG = [('s25-b0', 128, 420, '착용 전', 1), ('s25-b1', 556, 820, '착용 중', 2), ('s25-b2', 1384, 408, '교대 전', 4)]
+    for i, x, w, t, st in SEG:
+        put(s, B(i, x, 312, w, 76, '#2E4466' if st == 2 else '#22344F', 16, html=t, fs=28, color='#C9D3E3', weight=700, step=st, anim='wipe', dur=0.8))
+    for h, d, x, w in (('s0560', 's0561', 128, 400), ('s0564', 's0565', 556, 380), ('s0568', 's0569', 976, 380), ('s0572', 's0573', 1384, 400)):
+        el(s, h).update(x=x, y=428, w=w, h=56, fs=36)
+        el(s, d).update(x=x, y=490, w=w, h=200, fs=26, lh=1.5, color='#C9D3E3')
+    put(s, H('s25-l', 128, 738, 1664, 5))
+    el(s, 'sfkey').update(y=782, h=100, fs=32)
+    note(s, 25, '네 줄 목록을 실습 한 차례의 시간 줄(착용 전 · 착용 중 · 교대 전, 입체 블록)에 건 그림으로 바꿈 — 사전 확인은 착용 전, 즉시 중지 · 동작은 착용 중, 위생은 교대 전. 문구 · 클릭 5번 그대로.')
+
+def p30(s):
+    # 4칸 × 2줄 → 가운데 「공기호흡기」에서 두 갈래(비치 기준 · 장비 숫자)로 뻗는 숫자 지도
+    drop(s, *[f'nm{g}t{k}-l' for g in (0, 1) for k in range(4)])
+    put(s, B('nm-hub', 800, 486, 320, 132, '#2E4466', 18, html='공기호흡기', fs=38, color=WHITE, weight=800, anim='zoom', dur=0.8, delay=0.3))
+    LN = 'rgba(255,255,255,0.34)'
+    for g, (lx, sx, bx0, bx1, tx0, tx1) in enumerate(((128, 700, 660, 700, 700, 800), (1280, 1220, 1220, 1260, 1120, 1220))):
+        st = g + 1
+        put(s, R(f'nm-tr{g}', tx0, 552, tx1 - tx0, 2, LN, step=st, dur=0.4))
+        put(s, R(f'nm-sp{g}', sx, 342, 2, 452, LN, step=st, dur=0.6, delay=0.2, anim='fade'))
+        el(s, f'nmlab{g}').update(x=lx, y=246, w=520, fs=26, delay=0.1)
+        for k in range(4):
+            y0 = 300 + 150 * k
+            put(s, R(f'nm-br{g}{k}', bx0, y0 + 42, bx1 - bx0, 2, LN, step=st, dur=0.3, delay=0.4 + 0.1 * k))
+            n = el(s, f'nm{g}n{k}'); n.update(x=lx, y=y0, w=310, h=88, fs=72, delay=0.45 + 0.1 * k, lh=1.15)
+            n['html'] = n['html'].replace('font-size:36px', 'font-size:30px')
+            el(s, f'nm{g}l{k}').update(x=lx, y=y0 + 84, w=520, h=76, fs=26, delay=0.5 + 0.1 * k)
+            el(s, f'nm{g}s{k}').update(x=lx + 316, y=y0 + 14, w=206, h=70, fs=24, delay=0.55 + 0.1 * k, valign='bottom')
+    el(s, 'nm0l3')['html'] = '층마다 — 영화상영관 · 대규모점포<br>지하역사 · 지하상가'
+    note(s, 30, '4칸 × 2줄을 숫자 지도로 바꿈 — 가운데 「공기호흡기」에서 왼쪽 비치 기준 네 개 · 오른쪽 장비 숫자 네 개로 뻗음. 숫자 · 문구 · 근거 · 클릭 3번 그대로.')
+
+FIX = {'tr': tr, '4': p4, '5': p5, '7': p7, '8': p8, '12': p12, '15': p15, '17': p17, '25': p25, '30': p30}
 for a in sys.argv[1:]: FIX[a](d['slides'][int(a) - 1] if a.isdigit() else None)
 open(P, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
 print('ok', sys.argv[1:])
