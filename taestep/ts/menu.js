@@ -83,7 +83,7 @@ html nav.tabs button[data-tab="people"]::before,html nav.tabs button[data-tab="p
   const HOME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>';
   const nav = document.createElement('nav'); nav.className = 'tsm'; nav.setAttribute('aria-label', 'TAESTEP 메뉴');
   nav.innerHTML = '<button type="button" class="tsm-all" aria-haspopup="dialog" aria-expanded="false" aria-controls="tsmSide" title="전체 메뉴 — 묶음별로 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>메뉴</span></button>'
-    + ['home', 'deck', 'drone', 'doc', 'indoor', 'ictc', 'send', 'library'].map(k => groups.flatMap(g => g[1]).find(x => x[0] === k)).map(([k, t, h, adm, nm, ds]) => `<a href="${h}" title="${nm} — ${ds}"${k === cur ? ' class="on" aria-current="page"' : ''}${adm ? ' data-adm' : ''}>${t}</a>`).join('');
+    + ['home', 'deck', 'drone', 'doc', 'indoor', 'ictc', 'send', 'library', 'skin'].map(k => groups.flatMap(g => g[1]).find(x => x[0] === k)).map(([k, t, h, adm, nm, ds]) => `<a href="${h}" title="${nm} — ${ds}"${k === cur ? ' class="on" aria-current="page"' : ''}${adm ? ' data-adm' : ''}>${t}</a>`).join('');
   /* 전체 메뉴(왼쪽에서 나오는 판) — 묶음 제목 · 숫자 · 정식 이름 · 하는 일 · 지금 있는 곳 */
   const side = document.createElement('div'); side.className = 'tsm-side'; side.id = 'tsmSide'; side.hidden = true;
   side.innerHTML = '<button type="button" class="tsm-dim" tabindex="-1" aria-label="메뉴 닫기"></button><div class="tsm-pan" role="dialog" aria-modal="true" aria-label="TAESTEP 전체 메뉴"><div class="tsm-hd"><b>TAESTEP</b><button type="button" class="tsm-x" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="tsm-ls">'
