@@ -909,7 +909,7 @@ const TS = (() => {
     if (e.type === 'widget') return wgHtml(e);
     if (e.type === 'text') {
       const st = `font-size:${+e.fs || 32}px;color:${col(e.color || 'fg')};text-align:${E(e.align || 'left')};line-height:${+e.lh || 1.4};font-weight:${+e.weight || 400};${e.font === 'mono' ? 'font-family:var(--mono);' : e.font === 'serif' ? "font-family:'Noto Serif KR','Nanum Myeongjo',serif;" : fontCss(e.font)}${e.ls ? `letter-spacing:${+e.ls}em;` : ''}${e.outline ? `-webkit-text-stroke:3px ${col(e.color || 'accent')};color:transparent;` : ''}justify-content:${{ middle: 'center', bottom: 'flex-end' }[e.valign] || 'flex-start'};${e.fill ? `background:${col(e.fill)};padding:${+e.pad || 0}px;border-radius:${+e.radius || 0}px;` : ''}`;
-      return `<div class="tx${METALS[e.metal] ? ' metal metal-' + e.metal : ''}" style="${st}"><div class="tx-in">${clean(e.html)}</div></div>`;
+      return `<div class="tx${METALS[e.metal] ? ' metal metal-' + e.metal : ''}" style="${st}"><div class="tx-in"${(e.wrap || e.tnum) ? ` style="${{ balance: 'text-wrap:balance;', word: 'text-wrap:wrap;', char: 'word-break:break-all;text-wrap:wrap;' }[e.wrap] || ''}${e.tnum ? 'font-variant-numeric:tabular-nums;' : ''}"` : ''}>${clean(e.html)}</div></div>`;
     }
     if (e.type === 'image') {
       const m = e.mask || 'none'; const r = m === 'round' ? `border-radius:${e.radius == null ? 24 : +e.radius}px;` : MASK_CSS[m] || '';
