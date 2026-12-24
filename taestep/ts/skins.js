@@ -134,6 +134,27 @@
   ].map(([n, f, b]) => { const v = cr(f, b); return { n, f, b, v, g: grade(v) }; });
   const bodyCr = s => Math.min(cr(s.fg, s.bg), cr(s.fg, s.bg2));
 
-  const api = { SKINS, GROUPS, build, fromAccent, checks, grade, bodyCr, cr, mix, lum, isHex, rgb2hsl };
+  /* 보는 환경 흉내를 색값으로 계산 — skins.html 의 CSS 필터(빔프로젝터 contrast .7 · brightness 1.14 · saturate .78 / 흑백 grayscale / 적록 색각 #cvd 행렬)와
+     같은 식이라, 화면에 보이는 색과 숫자가 맞는다. 필터 값을 바꾸면 여기도 함께 바꾼다. */
+  const toLin = v => v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4), toS = v => v <= .0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - .055;
+  const simHex = (h, sim) => {
+    if (!sim) return h; let c = hex2rgb(h).map(v => v / 255); const cl = v => clamp(v, 0, 1);
+    if (sim === 'proj') { c = c.map(v => cl((v - .5) * .7 + .5)).map(v => cl(v * 1.14)); const k = .78, [r, g, b] = c;
+      c = [(.213 + .787 * k) * r + (.715 - .715 * k) * g + (.072 - .072 * k) * b, (.213 - .213 * k) * r + (.715 + .285 * k) * g + (.072 - .072 * k) * b, (.213 - .213 * k) * r + (.715 - .715 * k) * g + (.072 + .928 * k) * b].map(cl); }
+    else if (sim === 'gray') { const y = .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; c = [y, y, y]; }
+    else if (sim === 'cvd') { const l = c.map(toLin); c = [.625 * l[0] + .375 * l[1], .7 * l[0] + .3 * l[1], .3 * l[1] + .7 * l[2]].map(v => toS(cl(v))); }
+    return rgb2hex(c.map(v => v * 255));
+  };
+  /* 그 환경에서의 대비 표 · 걸러 보기 기준(제목 · 본문 4.5, 보조 글 · 강조 · 둘째 강조 · 강조 위 글자 3) */
+  const ENV_MIN = [4.5, 4.5, 4.5, 3, 3, 3, 3, 3];
+  const checksIn = (s, sim) => checks(s).map((c, i) => { const f = simHex(c.f, sim), b = simHex(c.b, sim), v = Math.floor(cr(f, b) * 10 + 1e-9) / 10; return { n: c.n, f, b, v, g: grade(v), min: ENV_MIN[i], ok: v >= ENV_MIN[i] }; });
+  const envOk = (s, sim) => checksIn(s, sim).every(c => c.ok);
+  /* 두 색이 그 환경에서 갈려 보이는가 — CIE76 색 차이(Lab). 15 아래면 거의 같은 색으로 본다(우리 기준) */
+  const lab = h => { const [r, g, b] = hex2rgb(h).map(v => toLin(v / 255)), f = t => t > .008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116;
+    const x = f((.4124 * r + .3576 * g + .1805 * b) / .95047), y = f(.2126 * r + .7152 * g + .0722 * b), z = f((.0193 * r + .1192 * g + .9505 * b) / 1.08883); return [116 * y - 16, 500 * (x - y), 200 * (y - z)]; };
+  const dE = (a, b) => { const A = lab(a), B = lab(b); return Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]); };
+  const split = (s, sim) => ({ a2: dE(simHex(s.accent, sim), simHex(s.a2, sim)), fg: dE(simHex(s.accent, sim), simHex(s.fg, sim)) });
+
+  const api = { SKINS, GROUPS, build, fromAccent, checks, grade, bodyCr, cr, mix, lum, isHex, rgb2hsl, simHex, checksIn, envOk, split };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.TSSkins = api;
 })(typeof window !== 'undefined' ? window : globalThis);
