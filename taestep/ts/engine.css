@@ -348,6 +348,12 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 .ts-live .ts-slide.is-active .ts-el[data-anim="blur"].in, .ts-live .ts-slide.is-active .ts-el[data-anim="blur"].on { animation-name: a-blur; animation-timing-function: ease; }
 .ts-live .ts-slide.is-active .ts-el[data-anim="flip"].in, .ts-live .ts-slide.is-active .ts-el[data-anim="flip"].on { animation-name: a-flip; }
 .ts-live .ts-slide.is-active .ts-el[data-anim="none"].in, .ts-live .ts-slide.is-active .ts-el[data-anim="none"].on { animation-name: a-fade; animation-duration: 1ms; animation-delay: var(--delay, 0s); }
+/* 가속 곡선(요소의 ease, 2026-12-24) — 효과마다 정해 둔 곡선을 요소에서 바꾼다. 값은 engine.js 의 EASE_CSS 와 같게 */
+.ts-live .ts-slide.is-active .ts-el.ts-el[data-ease="linear"].in, .ts-live .ts-slide.is-active .ts-el.ts-el[data-ease="linear"].on { animation-timing-function: linear; }
+.ts-live .ts-slide.is-active .ts-el.ts-el[data-ease="in"].in, .ts-live .ts-slide.is-active .ts-el.ts-el[data-ease="in"].on { animation-timing-function: cubic-bezier(.55, 0, .9, .4); }
+.ts-live .ts-slide.is-active .ts-el.ts-el[data-ease="out"].in, .ts-live .ts-slide.is-active .ts-el.ts-el[data-ease="out"].on { animation-timing-function: cubic-bezier(.1, .7, .2, 1); }
+.ts-live .ts-slide.is-active .ts-el.ts-el[data-ease="inout"].in, .ts-live .ts-slide.is-active .ts-el.ts-el[data-ease="inout"].on { animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
+.ts-live .ts-slide.is-active .ts-el.ts-el[data-ease="back"].in, .ts-live .ts-slide.is-active .ts-el.ts-el[data-ease="back"].on { animation-timing-function: cubic-bezier(.3, 1.5, .5, 1); }
 /* 장 유형 항목의 등장 효과 (장의 itemAnim) */
 .ts-live .ts-slide.is-active[data-ia="rise"] [data-step]:not(.ts-el).on { animation-name: a-rise; animation-duration: .8s; }
 .ts-live .ts-slide.is-active[data-ia="fade"] [data-step]:not(.ts-el).on { animation-name: a-fade; animation-duration: .8s; }
