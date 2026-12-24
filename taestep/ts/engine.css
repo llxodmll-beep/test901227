@@ -375,6 +375,12 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 .ts-live .ts-slide.is-active .ts-el.done.em[data-emph="shake"] { animation: e-shake .6s ease-in-out 1; }
 .ts-live .ts-slide.is-active .ts-el.done.em[data-emph="glow"] { animation: e-glow 1s ease-in-out 2; }
 .ts-live .ts-slide.is-active .ts-el.done.em[data-emph="blink"] { animation: e-blink .5s ease-in-out 3; }
+/* 강조할 때의 가속 곡선(요소의 emphEase, 2026-12-25) — 없으면 효과 기본(ease-in-out). 형광펜 · 밑줄은 아래 transition 쪽 */
+.ts-live .ts-slide.is-active .ts-el.ts-el.done.em[data-emph][data-emph-ease="linear"] { animation-timing-function: linear; }
+.ts-live .ts-slide.is-active .ts-el.ts-el.done.em[data-emph][data-emph-ease="in"] { animation-timing-function: cubic-bezier(.55, 0, .9, .4); }
+.ts-live .ts-slide.is-active .ts-el.ts-el.done.em[data-emph][data-emph-ease="out"] { animation-timing-function: cubic-bezier(.1, .7, .2, 1); }
+.ts-live .ts-slide.is-active .ts-el.ts-el.done.em[data-emph][data-emph-ease="inout"] { animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
+.ts-live .ts-slide.is-active .ts-el.ts-el.done.em[data-emph][data-emph-ease="back"] { animation-timing-function: cubic-bezier(.3, 1.5, .5, 1); }
 /* 사라짐은 등장 · 강조 효과보다 앞선다 (선택자 무게를 올림 — 강조가 걸린 요소도 제때 사라지게) */
 .ts-live .ts-slide.is-active .ts-el.ts-el.out[data-exit][data-exit-anim] { animation: x-fade .5s ease both; }
 .ts-live .ts-slide.is-active .ts-el.ts-el.out[data-exit][data-exit-anim="fall"] { animation: x-fall .6s ease-in both; }
@@ -801,6 +807,11 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .ts-live .ts-slide .ts-el:is([data-emph="mark"], [data-emph="under"]):not(.em) :is(mark, u) { background-size: 0% 100%; }
 .ts-live .ts-slide .ts-el[data-emph="under"]:not(.em) u { background-size: 0% .12em; }
 .ts-live .ts-slide .ts-el:is([data-emph="mark"], [data-emph="under"]).em :is(mark, u) { transition: background-size 1s cubic-bezier(.6, 0, .25, 1) .15s; }
+.ts-live .ts-slide .ts-el.ts-el.em[data-emph-ease="linear"] :is(mark, u) { transition-timing-function: linear; }
+.ts-live .ts-slide .ts-el.ts-el.em[data-emph-ease="in"] :is(mark, u) { transition-timing-function: cubic-bezier(.55, 0, .9, .4); }
+.ts-live .ts-slide .ts-el.ts-el.em[data-emph-ease="out"] :is(mark, u) { transition-timing-function: cubic-bezier(.1, .7, .2, 1); }
+.ts-live .ts-slide .ts-el.ts-el.em[data-emph-ease="inout"] :is(mark, u) { transition-timing-function: cubic-bezier(.65, 0, .35, 1); }
+.ts-live .ts-slide .ts-el.ts-el.em[data-emph-ease="back"] :is(mark, u) { transition-timing-function: cubic-bezier(.3, 1.5, .5, 1); }
 .ts-live .ts-slide .ts-el:is([data-emph="mark"], [data-emph="under"]).em:is(.qk, .quick) :is(mark, u), .ts-live.no-motion .ts-el :is(mark, u) { transition: none; }
 /* 그래프 자라기(차트 요소): 막대는 바닥에서 자라고, 꺾은선은 그어지고, 원형은 조각마다 돌아 들어오고, 숫자는 그 뒤에 */
 .ts-live .ts-slide.is-active .ts-el-chart.in { --d0: calc(var(--i, 0) * var(--stg, 95ms) + 220ms + var(--delay, 0s)); }
