@@ -137,6 +137,8 @@
     n = Math.max(0, Math.min(N - 1, n)); if (n === cur) return; tick(); VS[n]++;
     const old = els[cur], el = els[n]; const still = stage.classList.contains('no-motion');
     const tr = !old || still ? 'none' : TS.trOf(deck, fromBack ? S[cur] : S[n]);
+    const te = tr === 'none' ? '' : TS.trEaseOf(deck, fromBack ? S[cur] : S[n]); // 장 넘김의 가속 곡선
+    if (old) { if (te) old.dataset.leaveEase = te; else delete old.dataset.leaveEase; } if (te) el.dataset.trEase = te; else delete el.dataset.trEase;
     if (old) { old.classList.remove('is-active', 'morphing'); old.dataset.leave = tr; old.classList.toggle('back', !!fromBack); old.classList.add('is-leaving'); clearTimeout(old._lt); old._lt = setTimeout(() => old.classList.remove('is-leaving'), 920); old.querySelectorAll('.ts-bg video, video.ts-vid').forEach(v => v.pause()); }
     el.classList.remove('is-leaving'); clearTimeout(el._lt); el.dataset.tr = tr; el.classList.toggle('back', !!fromBack);
     const c = TS.live(el); c.reset(!!fromBack); cur = n; step = c.step;

@@ -1036,6 +1036,8 @@ const TS = (() => {
       setTimeout(() => requestAnimationFrame(tick), wait + 150);
     });
   }
+  /* 장 넘김의 가속 곡선(2026-12-25): 장의 trEase → 교안의 transitionEase → 없음(효과 기본). back 은 장 가장자리가 비어 보여 쓰지 않는다 */
+  const trEaseOf = (deck, s) => { const ok = k => EASES[k] && k !== 'back'; return ok(s && s.trEase) ? s.trEase : ok(deck && deck.transitionEase) ? deck.transitionEase : ''; };
   const trOf = (deck, s) => TRANSITIONS[s && s.tr] ? s.tr : TRANSITIONS[deck && deck.transition] ? deck.transition : 'fade';
   /* 한 장의 클릭 단계를 다룬다 (발표 화면과 편집 화면의 미리 재생이 함께 씀)
      data-step = 그 클릭에 나타남 · data-emph-at = 그 클릭에 강조 · data-exit = 그 클릭에 사라짐
@@ -1073,7 +1075,7 @@ const TS = (() => {
       const card = y.classList.contains('ts-card'); lay.push({ y, from: { transform: `translate(${(ra.left - rb.left) / k}px, ${(ra.top - rb.top) / k}px) scale(${card ? ra.width / rb.width : s}, ${card ? ra.height / rb.height : s})` } }); };
     b.querySelectorAll('.ts-body [data-f]').forEach(y => { const x = a.querySelector(`.ts-body [data-f="${y.dataset.f}"]`); if (x) link(x, y); });
     const ca = [...a.querySelectorAll('.ts-body .ts-card')], cb = [...b.querySelectorAll('.ts-body .ts-card')]; if (ca.length && ca.length === cb.length) cb.forEach((y, i) => link(ca[i], y));
-    return { count: pairs.length + lay.length, run(ms) { const o = { duration: ms || 900, easing: 'cubic-bezier(.3, .7, .2, 1)' }; pairs.forEach(p => { p.y.classList.add('done'); if (p.y.animate) p.y.animate([p.from, p.to], o); });
+    return { count: pairs.length + lay.length, run(ms) { const o = { duration: ms || 900, easing: EASE_CSS[b.dataset.trEase] || 'cubic-bezier(.3, .7, .2, 1)' }; pairs.forEach(p => { p.y.classList.add('done'); if (p.y.animate) p.y.animate([p.from, p.to], o); });
       lay.forEach(p => { p.y.classList.add('mo'); p.y.style.transformOrigin = '0 0'; if (p.y.animate) { const an = p.y.animate([p.from, { transform: 'translate(0px, 0px) scale(1, 1)' }], o); an.onfinish = () => { p.y.style.transformOrigin = ''; }; } }); } };
   }
   const uid = () => Math.random().toString(36).slice(2, 10);
@@ -1145,5 +1147,5 @@ const TS = (() => {
     visit(el.querySelector('.ts-body')); host.remove();
     return out;
   }
-  return { cleanRaw, embedKind, embedPlayer, E, F, pad, MARK, LAYOUTS, FIELD_LABEL, ITEM_LABEL, MOTIONS, TONES, THEMES, themeOf, isLight, ANIMS, EMPHS, EXITS, EASES, TRANSITIONS, SFX, sfx, trOf, live, morph, PALETTE, palette, TOKENS, col, SHAPES, MASKS, CHARTS, slideEl, fit, thumb, countUp, uid, blank, isVideo, newEl, elInner, elStyle, elHtml, clean, explode, bgOf, cssUrl };
+  return { cleanRaw, embedKind, embedPlayer, E, F, pad, MARK, LAYOUTS, FIELD_LABEL, ITEM_LABEL, MOTIONS, TONES, THEMES, themeOf, isLight, ANIMS, EMPHS, EXITS, EASES, TRANSITIONS, SFX, sfx, trOf, trEaseOf, live, morph, PALETTE, palette, TOKENS, col, SHAPES, MASKS, CHARTS, slideEl, fit, thumb, countUp, uid, blank, isVideo, newEl, elInner, elStyle, elHtml, clean, explode, bgOf, cssUrl };
 })();
