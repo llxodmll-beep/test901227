@@ -22,6 +22,7 @@
       <a class="hub-node" data-f="1" href="#slides"><i class="hub-ic"><svg class="hi" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></i><span class="hub-tx"><b>COMMAND DECK</b><span>교안 만들기 · 고치기 · 발표</span></span></a>
       <a class="hub-node" data-f="1" href="drone.html"><i class="hub-ic"><svg class="hi" viewBox="0 0 24 24"><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/><rect x="10" y="10" width="4" height="4" rx="1"/></svg></i><span class="hub-tx"><b>DRONE MASTER</b><span>드론교육 운영 · 지정 준비</span></span><em class="hub-lock">관리자 전용</em></a>
       <a class="hub-node" data-f="1" href="library.html"><i class="hub-ic"><svg class="hi" viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg></i><span class="hub-tx"><b>자료실</b><span>교육 자료 보기 · 내려받기</span></span></a>
+      <a class="hub-node" data-f="1" href="skins.html"><i class="hub-ic"><svg class="hi" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 14h18M9 14v6M15 14v6"/></svg></i><span class="hub-tx"><b>스킨 레퍼런스</b><span>교안 색 한 벌 · 대비 확인</span></span></a>
       <p class="hub-grp" data-f="2">현장지휘</p>
       <a class="hub-node" data-f="2" href="indoor.html"><i class="hub-ic"><svg class="hi" viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13"/><path d="M3 13h18M9 21v-4h6v4"/><circle cx="12" cy="9" r="1.6"/></svg></i><span class="hub-tx"><b>INDOOR MAP</b><span>실내 드론 투입 지도</span></span><em class="hub-lock">관리자 전용</em></a>
     </nav>
@@ -45,7 +46,7 @@ const f=()=>{const on=location.hash!=='#slides';g.hidden=!on;g.classList.remove(
 addEventListener('DOMContentLoaded',()=>{if(window.TSAccess||typeof TSAccess!=='undefined')TSAccess.modeSwitch(document.getElementById('gateSw'),{cls:'gate-sw'})});
 /* 메뉴를 누르면 메인 화면이 살짝 가라앉은 뒤 넘어간다(어두움 → 밝음이 튀지 않게) */
 /* 숫자 1 · 2 · 3 으로 메뉴에 바로 들어간다 */
-addEventListener('keydown',e=>{if(g.hidden||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||'')||document.querySelector('.modal:not([hidden])'))return;const a=g.querySelectorAll('a.hub-node')[+e.key-1];if(a&&/^[1-8]$/.test(e.key)){e.preventDefault();a.click()}});
+addEventListener('keydown',e=>{if(g.hidden||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||'')||document.querySelector('.modal:not([hidden])'))return;const a=e.key==='9'?g.querySelector('a.hub-node[href="skins.html"]'):[...g.querySelectorAll('a.hub-node')].filter(n=>n.getAttribute('href')!=='skins.html')[+e.key-1];if(a&&/^[1-9]$/.test(e.key)){e.preventDefault();a.click()}});
 g.addEventListener('click',e=>{const a=e.target.closest('a.hub-node');if(!a||a.target==='_blank'||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;e.preventDefault();g.classList.add('leaving');setTimeout(()=>{location.href=a.href},230)});})();
 </script>
 <script src="ts/gate.js?v=14" defer></script>

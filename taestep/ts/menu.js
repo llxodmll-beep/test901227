@@ -1,5 +1,5 @@
 /* TAESTEP 메뉴 건너가기 — 교안 · 드론 · 문서 화면 위쪽에서 다른 메뉴로 한 번에 간다(메인을 거치지 않게).
-   · <script src="ts/menu.js" data-cur="deck|drone|doc|indoor|ictc|send|library"> 로 지금 메뉴를 알려 준다.
+   · <script src="ts/menu.js" data-cur="deck|drone|doc|indoor|ictc|send|library|skin"> 로 지금 메뉴를 알려 준다.
    · 드론 · 문서는 관리자 전용이라 관리자에게만 보인다(access.js 가 html 에 is-admin 을 붙인다). */
 'use strict';
 (() => {
@@ -52,7 +52,7 @@ html.field .tsm-side{display:none}@media print{.tsm-side{display:none!important}
      [키, 줄에 쓰는 짧은 이름, 주소, 관리자 전용, 정식 이름, 하는 일, 숫자] */
   const groups = [
     ['', [['home', '홈', './', 0, 'TAESTEP 홈', '첫 화면으로', '']]],
-    ['훈련 · 교육', [['deck', '교안', './#slides', 0, 'COMMAND DECK', '교안 만들기 · 고치기 · 발표', '1'], ['drone', '드론', 'drone.html', 1, 'DRONE MASTER', '드론교육 운영 · 지정 준비', '2'], ['library', '자료실', 'library.html', 0, '자료실', '교육 자료 보기 · 내려받기', '3']]],
+    ['훈련 · 교육', [['deck', '교안', './#slides', 0, 'COMMAND DECK', '교안 만들기 · 고치기 · 발표', '1'], ['drone', '드론', 'drone.html', 1, 'DRONE MASTER', '드론교육 운영 · 지정 준비', '2'], ['library', '자료실', 'library.html', 0, '자료실', '교육 자료 보기 · 내려받기', '3'], ['skin', '스킨', 'skins.html', 0, '스킨 레퍼런스', '교안 색 한 벌 고르기 · 대비 확인', '9']]],
     ['현장지휘', [['indoor', '지도', 'indoor.html', 1, 'INDOOR MAP', '실내 드론 투입 지도', '4'], ['ictc', '센터', 'ictc.html', 1, 'ICTC BOARD', '자격인증 교육 · 평가 현황', '5']]],
     ['업무', [['doc', '문서', 'doc.html', 1, 'DOC MASTER', '보고서 · 계획서 보관 · 찾기', '6'], ['send', '전송', 'send.html', 1, 'FILE SEND', '업무 PC ↔ 휴대폰 파일', '7'], ['meet', '', 'https://claude.ai/artifact/T8c6XeZWqZsXo98U24Lv8P', 1, 'MEETING NOTE', '회의 받아쓰기 · 회의록(새 창)', '8']]]
   ];
@@ -89,7 +89,7 @@ html nav.tabs button[data-tab="people"]::before,html nav.tabs button[data-tab="p
   side.innerHTML = '<button type="button" class="tsm-dim" tabindex="-1" aria-label="메뉴 닫기"></button><div class="tsm-pan" role="dialog" aria-modal="true" aria-label="TAESTEP 전체 메뉴"><div class="tsm-hd"><b>TAESTEP</b><button type="button" class="tsm-x" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="tsm-ls">'
     + groups.map(([g, l]) => `<div class="tsm-grp"${l.every(x => x[3]) ? ' data-adm' : ''}>${g ? `<p class="tsm-gt">${g}</p>` : ''}`
       + l.map(([k, t, h, adm, nm, ds, n]) => `<a class="tsm-it${k === cur ? ' on' : ''}" href="${h}"${k === cur ? ' aria-current="page"' : ''}${adm ? ' data-adm' : ''}${n ? ` data-n="${n}"` : ''}${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}><span class="tsm-n">${n || HOME}</span><span class="tsm-tx"><b>${nm}</b><small>${ds}</small></span>${k === cur ? '<em>지금 화면</em>' : ''}</a>`).join('') + '</div>').join('')
-    + '</div><p class="tsm-ft">숫자 글쇠 1~8 로 바로 갑니다 · Esc 닫기</p></div>';
+    + '</div><p class="tsm-ft">숫자 글쇠 1~9 로 바로 갑니다 · Esc 닫기</p></div>';
   const bt = nav.querySelector('.tsm-all');
   const shut = back => { if (side.hidden) return; side.classList.remove('open'); bt.setAttribute('aria-expanded', 'false'); setTimeout(() => { if (!side.classList.contains('open')) side.hidden = true; }, 200); if (back !== false) bt.focus(); };
   const open = () => { if (!side.isConnected) document.body.appendChild(side); side.hidden = false; side.offsetWidth; side.classList.add('open'); bt.setAttribute('aria-expanded', 'true'); const f = shown().find(a => a.classList.contains('on')) || shown()[0]; if (f) f.focus({ preventScroll: true }); };
@@ -102,7 +102,7 @@ html nav.tabs button[data-tab="people"]::before,html nav.tabs button[data-tab="p
     const l = shown(), i = l.indexOf(document.activeElement), x = side.querySelector('.tsm-x');
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); l[(i + (e.key === 'ArrowDown' ? 1 : l.length - 1)) % l.length].focus(); }
     else if (e.key === 'Tab') { const all = [x, ...l], j = all.indexOf(document.activeElement); if (e.shiftKey ? j <= 0 : j === all.length - 1) { e.preventDefault(); all[e.shiftKey ? all.length - 1 : 0].focus(); } }
-    else if (/^[1-8]$/.test(e.key)) { const a = l.find(a => a.dataset.n === e.key); if (a) { e.preventDefault(); a.click(); } }
+    else if (/^[1-9]$/.test(e.key)) { const a = l.find(a => a.dataset.n === e.key); if (a) { e.preventDefault(); a.click(); } }
   });
   addEventListener('pageshow', () => { side.classList.remove('open'); side.hidden = true; bt.setAttribute('aria-expanded', 'false'); });
   const put = () => { const back = document.querySelector('header.top a.back'); if (back) { back.replaceWith(nav); return; } const b = document.querySelector('.hm-top .brand'); if (b) b.after(nav); };

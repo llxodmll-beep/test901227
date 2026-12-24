@@ -891,6 +891,8 @@ body.home .hm-empty p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.6; }
 @media (max-height: 559px) and (min-width: 640px) { .gate.hub { grid-template-columns: 24vw minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr auto auto; column-gap: 12px; padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); } .hub-head { grid-column: 1 / -1; padding: 12px 215px 0 4px; } .hub-title { margin-top: 4px; font-size: 19px; } .hub-title span { display: inline; margin-right: 6px; } .hub-brand { display: none; }
   .hub-fig { grid-column: 1; grid-row: 2; height: auto; min-height: 0; max-height: none; align-self: stretch; margin: 0; } .hub-tabs { grid-column: 1; grid-row: 3; padding: 4px 0 0; gap: 3px; } .hub-tabs button { height: 28px; padding: 0 7px; font-size: 12px; }
   .hub-col.l, .hub-col.r { grid-row: 2 / span 2; order: 4; margin: 0; padding: 0; gap: 7px; } .hub-col.l { grid-column: 2; } .hub-col.r { grid-column: 3; } .hub-grp { margin-top: 4px; } .hub-node { min-height: 48px; padding: 6px 10px; gap: 9px; } .hub-ic { width: 30px; height: 30px; } .hub-tx b { font-size: 14px; } .hub-tx span { font-size: 12px; } .hub-foot { grid-column: 1 / -1; padding: 8px 0 10px; } .hub-foot img { height: 20px; } }
+/* 휴대폰 가로(높이 430 이하): 왼쪽 줄이 메뉴 다섯 개가 되어(스킨 레퍼런스 2026-12-25) 아래 표지와 겹치지 않게 조금 더 촘촘히 */
+@media (max-height: 430px) and (min-width: 640px) { .hub-col.l, .hub-col.r { gap: 5px; } .hub-node { min-height: 44px; padding: 4px 10px; } .hub-grp { margin-top: 1px; } .hub-head { padding-top: 8px; } .hub-foot { padding: 5px 0 6px; } .hub-foot img { height: 18px; } }
 /* 넓은 화면: 마인드맵 */
 @media (min-width: 900px) and (min-height: 560px) and (min-aspect-ratio: 1/1) {
   .gate.hub { overflow: hidden; } .hub-links { display: block; }
