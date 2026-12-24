@@ -913,3 +913,17 @@ body.home .hm-empty p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.6; }
 @media (prefers-reduced-motion: reduce) { .hub-bg i { transition: none; } }
 
 .gate.hub .hub-grp { text-shadow: 0 1px 6px #0A1423, 0 0 2px #0A1423; color: #A9BADB; } .gate.hub .hub-grp.grp-on { color: #EAF1FF; } .gate.hub .hub-title, .gate.hub .hub-brand, .gate.hub .hub-title span { text-shadow: 0 1px 8px #0A1423; }
+
+/* 메인 화면 색(2026-12-24 사용자 지시 "남색이 AI 느낌") — 남색 · 하늘색을 빼고 무채색 먹색 + 소방 주황 하나. 메인 화면에만 적용 */
+.gate.hub { --g-base: #121314; --hub-ac: #F0863A; background: #121314; color: #F2F2F0; }
+.gate.hub .gate-sw { background: rgba(18, 19, 20, .86); border-color: rgba(255, 255, 255, .2); } .gate.hub .gate-sw button { color: #A9A9A5; } .gate.hub .gate-sw.is-gst button.on { background: #F2F2F0; color: #121314; }
+.gate.hub .hub-brand { color: #C9C9C5; } .gate.hub .hub-title { color: #F5F5F3; } .gate.hub .hub-title span { color: var(--hub-ac); }
+.gate.hub .hub-title, .gate.hub .hub-brand, .gate.hub .hub-title span { text-shadow: 0 1px 8px #121314; }
+.gate.hub .hub-grp { color: #A3A39F; text-shadow: 0 1px 6px #121314, 0 0 2px #121314; } .gate.hub .hub-grp.grp-on { color: #F2F2F0; }
+.gate.hub .hub-node { background: #1C1D1F; border-color: rgba(255, 255, 255, .13); color: #F2F2F0; } .gate.hub .hub-node.grp-on { border-color: rgba(255, 255, 255, .34); }
+.gate.hub .hub-node:hover, .gate.hub .hub-node:focus-visible { border-color: var(--hub-ac); background: #232527; } .gate.hub .hub-node:focus-visible { box-shadow: 0 0 0 2px rgba(240, 134, 58, .4); } .gate.hub .hub-node:active { background: #2A2C2F; }
+.gate.hub .hub-ic { border-color: rgba(255, 255, 255, .18); color: #E4E4E0; } html.is-guest .gate.hub .hub-node:has(.hub-lock) .hub-ic { color: #7E7E7A; }
+.gate.hub .hub-tx span { color: #A3A39F; } .gate.hub .hub-lock { color: #C9A27E; }
+.gate.hub .hub-links path { stroke: rgba(255, 255, 255, .16); } .gate.hub .hub-links circle { fill: rgba(255, 255, 255, .34); } .gate.hub .hub-links path.on { stroke: rgba(255, 255, 255, .42); } .gate.hub .hub-links circle.on { fill: rgba(255, 255, 255, .75); } .gate.hub .hub-links path.hot { stroke: var(--hub-ac); } .gate.hub .hub-links circle.hot { fill: var(--hub-ac); }
+.gate.hub .hub-tabs button { border-color: rgba(255, 255, 255, .18); color: #A9A9A5; } .gate.hub .hub-tabs button:hover { color: #fff; } .gate.hub .hub-tabs button.on { background: #F2F2F0; border-color: #F2F2F0; color: #121314; } .gate.hub .hub-tabs button:focus-visible { outline-color: var(--hub-ac); }
+.gate.hub .hub-foot { color: #8C8C88; } .gate.hub .gate-resume { color: #D0D0CC; background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .16); } .gate.hub .gate-resume span { color: #9A9A96; } .gate.hub .gate-resume i { color: var(--hub-ac); } .gate.hub .gate-resume:hover, .gate.hub .gate-resume:focus-visible { border-color: var(--hub-ac); }
