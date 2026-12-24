@@ -2503,6 +2503,14 @@
   {
    "src": "media/tongje-who-shade.png",
    "name": "통제단 2장 · 아래 어두운 띠"
+  },
+  {
+   "src": "media/firstin-cover.jpg",
+   "name": "실기평가표 해설 표지 · 정지 그림"
+  },
+  {
+   "src": "media/firstin-cover.mp4",
+   "name": "실기평가표 해설 표지 · 영상(무음)"
   }
  ]
 }

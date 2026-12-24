@@ -504,6 +504,17 @@
    "theme": "paper",
    "modified": "2026-12-14T13:23:41.000Z",
    "folder": ""
+  },
+  {
+   "id": "실기평가표 해설 (선착대장)",
+   "title": "실기평가표 해설",
+   "subtitle": "선착대장 자격인증 — 출동부터 지휘권 이양까지 13개 지표",
+   "audience": "선착대장(소방위)",
+   "minutes": 120,
+   "slides": 51,
+   "theme": "paper",
+   "modified": "2026-12-24T06:12:40.000Z",
+   "folder": "I.C.T.C 교육안"
   }
  ]
 }
