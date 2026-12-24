@@ -47,7 +47,8 @@ html.is-guest .tsm-ft{display:none}
 @media (prefers-reduced-motion:reduce){.tsm-pan,.tsm-dim{transition:none}}
 html.field .tsm-side{display:none}@media print{.tsm-side{display:none!important}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-  /* 묶음 · 순서 · 숫자는 메인 화면(가운데 인물의 메뉴 가지 · 숫자 1~8)과 같다.
+  /* 전체 메뉴 판의 묶음 · 순서 · 숫자는 메인 화면(가운데 인물의 메뉴 가지 · 숫자 1~8)과 같다.
+     위쪽 줄의 순서는 손에 익은 그대로 둔다: 홈 · 교안 · 드론 · 문서 · 지도 · 센터 · 전송 · 자료실(2026-12-24 사용자 결정).
      [키, 줄에 쓰는 짧은 이름, 주소, 관리자 전용, 정식 이름, 하는 일, 숫자] */
   const groups = [
     ['', [['home', '홈', './', 0, 'TAESTEP 홈', '첫 화면으로', '']]],
@@ -55,11 +56,34 @@ html.field .tsm-side{display:none}@media print{.tsm-side{display:none!important}
     ['현장지휘', [['indoor', '지도', 'indoor.html', 1, 'INDOOR MAP', '실내 드론 투입 지도', '4'], ['ictc', '센터', 'ictc.html', 1, 'ICTC BOARD', '자격인증 교육 · 평가 현황', '5']]],
     ['업무', [['doc', '문서', 'doc.html', 1, 'DOC MASTER', '보고서 · 계획서 보관 · 찾기', '6'], ['send', '전송', 'send.html', 1, 'FILE SEND', '업무 PC ↔ 휴대폰 파일', '7'], ['meet', '', 'https://claude.ai/artifact/T8c6XeZWqZsXo98U24Lv8P', 1, 'MEETING NOTE', '회의 받아쓰기 · 회의록(새 창)', '8']]]
   ];
+  /* 각 화면 안쪽 메뉴(교안 목록 왼쪽 · 드론 왼쪽 · 문서함 · 센터 탭)를 전체 메뉴 판과 같은 형식으로:
+     묶음 제목 · 둥근 표시 · 지금 있는 곳 = 흰 바탕 + 주황 표시. 화면마다 따로 두지 않고 여기 한 곳에서 맞춘다. */
+  const inCss = `html body.home .hm-nav h6,html nav.side .grp{margin:0;padding:16px 10px 6px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#9A9A9A}
+html body.home .hm-nav .hm-row>svg:first-child{box-sizing:content-box;flex:none;width:14px;height:14px;padding:5px;border:1px solid rgba(221,221,219,.3);border-radius:50%;color:#C2C2C2}
+html body.home .hm-row small,html nav.side a .n{font-variant-numeric:tabular-nums}
+html body.home .hm-row.on,html body.home .chip.hm-row.on,html body.home .hm-row.on:hover{background:#F8F8F6;color:#121314;box-shadow:none;font-weight:700}
+html body.home .hm-row.on small,html body.home .hm-row.on .hm-ren,html body.home .hm-row.on .lk{color:#3A3A3A}
+html body.home .hm-nav .hm-row.on>svg:first-child{background:#F0863A;border-color:#F0863A;color:#121314}
+html nav.side a[data-go]::before,html nav.side a[href]::before{content:'';flex:none;width:8px;height:8px;margin:0 2px 0 2px;border:1.5px solid rgba(221,221,219,.42);border-radius:50%;align-self:center}
+html nav.side a[aria-current="page"]:not(.nav-hole):not(.dropon),html nav.side a[aria-current="page"]:not(.nav-hole):not(.dropon):hover{background:#F8F8F6;color:#121314;box-shadow:none;font-weight:700}
+html nav.side a[aria-current="page"]::before{background:#F0863A;border-color:#F0863A}
+html nav.side a[aria-current="page"] .n{background:rgba(18,19,20,.1);color:#121314;padding:1px 7px;border-radius:999px}
+html nav.side a[aria-current="page"] .n.alert{background:rgba(176,38,28,.14);color:#A3231A}
+html nav.side a[aria-current="page"] .ren{color:#3A3A3A}
+html nav.tabs{gap:4px;padding:8px 16px;align-items:center}
+html nav.tabs button{border-bottom:0;border-radius:8px;padding:0 13px;transition:background .15s,color .15s}
+html nav.tabs button:hover{background:rgba(221,221,219,.09)}
+html nav.tabs button[aria-selected="true"],html nav.tabs button[aria-selected="true"]:hover{background:#F8F8F6;color:#121314;font-weight:700}
+html nav.tabs button[aria-selected="true"] .cnt{color:#A8500F}
+html nav.tabs button[data-tab="people"],html nav.tabs button[data-tab="plan"]{margin-left:13px;position:relative}
+html nav.tabs button[data-tab="people"]::before,html nav.tabs button[data-tab="plan"]::before{content:'';position:absolute;left:-9px;top:50%;width:1px;height:16px;margin-top:-8px;background:rgba(221,221,219,.24)}
+@media (max-width:900px){html nav.side a[data-go]::before,html nav.side a[href]::before{display:none}}
+@media (max-width:860px){html body.home .hm-nav .hm-row>svg:first-child{padding:0;border:0;background:none!important;color:inherit}}`;
+  const st2 = document.createElement('style'); st2.textContent = inCss; document.head.appendChild(st2);
   const HOME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>';
   const nav = document.createElement('nav'); nav.className = 'tsm'; nav.setAttribute('aria-label', 'TAESTEP 메뉴');
   nav.innerHTML = '<button type="button" class="tsm-all" aria-haspopup="dialog" aria-expanded="false" aria-controls="tsmSide" title="전체 메뉴 — 묶음별로 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>메뉴</span></button>'
-    + groups.map(([g, l], gi) => (gi ? `<i class="tsm-sep"${l.every(x => x[3]) ? ' data-adm' : ''}></i>` : '')
-      + l.filter(x => x[1]).map(([k, t, h, adm, nm, ds]) => `<a href="${h}" title="${nm} — ${ds}"${k === cur ? ' class="on" aria-current="page"' : ''}${adm ? ' data-adm' : ''}>${t}</a>`).join('')).join('');
+    + ['home', 'deck', 'drone', 'doc', 'indoor', 'ictc', 'send', 'library'].map(k => groups.flatMap(g => g[1]).find(x => x[0] === k)).map(([k, t, h, adm, nm, ds]) => `<a href="${h}" title="${nm} — ${ds}"${k === cur ? ' class="on" aria-current="page"' : ''}${adm ? ' data-adm' : ''}>${t}</a>`).join('');
   /* 전체 메뉴(왼쪽에서 나오는 판) — 묶음 제목 · 숫자 · 정식 이름 · 하는 일 · 지금 있는 곳 */
   const side = document.createElement('div'); side.className = 'tsm-side'; side.id = 'tsmSide'; side.hidden = true;
   side.innerHTML = '<button type="button" class="tsm-dim" tabindex="-1" aria-label="메뉴 닫기"></button><div class="tsm-pan" role="dialog" aria-modal="true" aria-label="TAESTEP 전체 메뉴"><div class="tsm-hd"><b>TAESTEP</b><button type="button" class="tsm-x" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="tsm-ls">'
