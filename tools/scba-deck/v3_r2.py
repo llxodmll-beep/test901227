@@ -57,7 +57,88 @@ def p5(s):
     el(s, 's5-ck').update(y=800, delay=1.0); el(s, 's5-c').update(y=784, delay=1.1)
     note(s, 5, '세 줄 목록을 올라가는 계단(입체 블록 3단)으로 바꿈 — 근거 조문은 블록 앞면에. 문구 · 클릭 3번 그대로.')
 
-FIX = {'tr': tr, '4': p4, '5': p5}
+def H(i, x, y, w, st=None, d=0, a=0.16):
+    e = dict(id=i, type='shape', shape='rect', x=x, y=y, w=w, h=1, fill=f'rgba(255,255,255,{a})', html='', fs=24, color=WHITE, radius=0, anim='wipe', dur=0.8)
+    if st: e['step'] = st
+    if d: e['delay'] = d
+    return e
+
+def p7(s):
+    # 줄 목록 → 건물 세 채(입체 블록으로 쌓은 층): 7층 관광호텔 · 5층 병원 · 낮고 넓은 다중이용 건물
+    drop(s, 's7-ha', 's7-hb', 's7-r0', 's7-r1', 's7-r2', 's7-n0', 's7-n1', 's7-n2')
+    X = [128, 690, 1252]; BASE = 500; FL = [7, 5, 2]; BW = [200, 200, 320]
+    put(s, H('s7-gr', 128, BASE, 1664, None, 0.3, 0.3))
+    for k in range(3):
+        st = k + 1; x = X[k]
+        for f in range(FL[k]):
+            put(s, B(f's7-f{k}{f}', x, BASE - 34 - 26 * f, BW[k], 34, '#2B3D5C' if f < FL[k] - 1 else '#3A5078', 12, step=st, dur=0.5, delay=round(0.07 * f, 2)))
+        if k < 2:
+            put(s, T(f's7-g{k}', x + 232, BASE - 118, 280, 36, '지하층 포함', 24, GREY, 500, step=st, delay=0.5))
+            put(s, T(f's7-b{k}', x + 232, BASE - 84, 300, 80, f'<span data-count="{FL[k]}">{FL[k]}</span>층 이상', 56, WHITE, 800, step=st, delay=0.55, count='odo', ls=-0.03, lh=1.3))
+        el(s, f's7-h{k}').update(x=x, y=536, w=540, h=126, fs=38 if k < 2 else 30, step=st, delay=0.6, lh=1.35)
+        el(s, f's7-s{k}').update(x=x, y=664 if k == 2 else 596, w=530, h=80, fs=26, step=st, delay=0.7)
+        put(s, H(f's7-l{k}', x, 756, 510, st, 0.8))
+        el(s, f's7-e{k}').update(x=x, y=770, w=530, h=90, fs=28, step=st, delay=0.85)
+    el(s, 's7-h0')['html'] = '관광호텔'; el(s, 's7-h1')['html'] = '병원'
+    el(s, 's7-h2')['html'] = '영화상영관 · 대규모점포<br>지하역사 · 지하상가<br>이산화탄소소화설비 설치 대상'
+    el(s, 's7-s0')['html'] = '지하층 포함 7층 이상 · 관광호텔 용도로 쓰는 층'; el(s, 's7-s1')['html'] = '지하층 포함 5층 이상 · 병원 용도로 쓰는 층'
+    el(s, 's7-s2')['html'] = '영화상영관은 수용인원 100명 이상<br>호스릴 방식은 제외'
+    el(s, 's7-r3').update(y=884); el(s, 's7-wk').update(y=914); el(s, 's7-w').update(y=906, fs=36)
+    note(s, 7, '줄 목록을 건물 세 채(입체 블록으로 쌓은 층 — 7층 · 5층 · 낮고 넓은 건물)로 바꿈. 건물 그림은 층수를 보여 주는 설명용 도식(실제 건물 모양 아님). 문구 · 근거 · 클릭 4번 그대로.')
+
+def p8(s):
+    # 표 → 건물 네 채 위에 공기호흡기 자리(호박색 블록)를 직접 놓은 배치 그림. 호박색 = 공기호흡기 한 가지 뜻
+    drop(s, 's8-h0', 's8-h1', 's8-h2', 's8-h3', 's8-r0', 's8-r1', 's8-r2', 's8-r3')
+    X = [128, 552, 976, 1400]; BASE = 560; NAVY, TOP = '#2B3D5C', '#3A5078'
+    put(s, H('s8-gr', 128, BASE, 1664, None, 0.3, 0.3))
+    def mark(i, x, y, st, d): put(s, B(i, x, y, 26, 32, AMB, 7, step=st, anim='drop', dur=0.5, delay=d))
+    for k in range(4):
+        st = k + 1; x = X[k]
+        if k < 2:
+            n = 7 if k == 0 else 5
+            for f in range(n): put(s, B(f's8-f{k}{f}', x, BASE - 34 - 26 * f, 180, 34, TOP if f == 0 else NAVY, 12, step=st, dur=0.45, delay=round(0.06 * f, 2)))
+            for j in range(2): mark(f's8-m{k}{j}', x + 196 + 34 * j, BASE - 32, st, 0.6 + 0.15 * j)
+            put(s, T(f's8-p{k}', x + 196, BASE - 76, 200, 36, '로비', 24, GREY, 500, step=st, delay=0.7))
+        elif k == 2:
+            for f in range(3):
+                put(s, B(f's8-f2{f}', x, BASE - 50 - 42 * f, 250, 50, NAVY, 12, step=st, dur=0.45, delay=round(0.1 * f, 2)))
+                for j in range(2): mark(f's8-m2{f}{j}', x + 262 + 34 * j, BASE - 40 - 42 * f, st, 0.5 + 0.12 * f + 0.1 * j)
+            put(s, T('s8-p2', x + 262, BASE - 164, 140, 36, '층마다', 24, GREY, 500, step=st, delay=0.9))
+        else:
+            put(s, B('s8-f30', x, BASE - 120, 210, 120, NAVY, 14, step=st, dur=0.6, html='CO₂ 설비<br>장소', fs=24, color=GREY, weight=500))
+            mark('s8-m30', x + 232, BASE - 32, st, 0.6)
+            put(s, T('s8-p3', x + 222, BASE - 76, 180, 36, '출입구 바깥', 24, GREY, 500, step=st, delay=0.7))
+        el(s, f's8-a{k}').update(x=x, y=588, w=400, h=84, fs=28, lh=1.4, delay=0.3)
+        el(s, f's8-q{k}').update(x=x, y=676, w=400, h=60, fs=42, weight=800, ls=-0.02, delay=0.4)
+        el(s, f's8-l{k}').update(x=x, y=740, w=400, h=80, fs=26, delay=0.5)
+        el(s, f's8-c{k}').update(x=x, y=828, w=400, h=36, fs=24, align='left', delay=0.6)
+    el(s, 's8-a3')['html'] = '이산화탄소소화설비<br>설치 대상'
+    el(s, 's8-l0')['html'] = '로비 · 프런트 등<br>잘 보이는 곳'; el(s, 's8-l1')['html'] = '로비 · 접수 · 수납처 등<br>잘 보이는 곳'
+    el(s, 's8-l2')['html'] = '층마다 · 일부는 직원 상주<br>인근 사무실 가능'; el(s, 's8-l3')['html'] = '설비 장소 출입구<br>바깥 가까운 곳'
+    for k in range(4): el(s, f's8-c{k}')['html'] = 'NFPC 302 제4조 제1항 ' + ['제1호', '제2호', '제3호', '제4호'][k]
+    el(s, 's8-r4').update(y=884); el(s, 's8-ck').update(y=930); el(s, 's8-c').update(y=914, fs=42)
+    note(s, 8, '표를 배치 그림으로 바꿈 — 건물 네 채(입체 블록)에 공기호흡기 자리를 호박색 블록으로 놓음(로비 2 · 로비 2 · 층마다 2 · 출입구 바깥 1). 건물은 설명용 도식. 문구 · 근거 · 클릭 4번 그대로(근거 꼬리표는 「NFPC 302 제4조 제1항 제N호」로 풀어 씀).')
+
+def p12(s):
+    # 숫자 네 개 아래에 압력 눈금 막대(0 ~ 300 bar): 경보 55 · 착용 전 270(교재 예시)
+    X0, WD, Y = 128, 1664, 716
+    px = lambda v: round(X0 + (WD - 12) * v / 300)
+    put(s, B('s12-pb', X0, Y, WD, 40, '#33435F', 12, step=2, anim='wipe', dur=0.9))
+    put(s, B('s12-pa', X0, Y, px(55) - X0 + 12, 40, AMB, 12, step=2, anim='wipe', dur=0.9, delay=0.6))
+    put(s, dict(id='s12-p270', type='shape', shape='rect', x=px(270), y=Y + 12, w=3, h=28, fill='#FFFFFF', html='', fs=24, color=WHITE, radius=0, anim='fade', step=2, delay=1.0))
+    for i, (v, t, al) in enumerate([(0, '0', 'left'), (55, '55 · 경보', 'left'), (270, '270 · 착용 전(교재 예시)', 'right'), (300, '300 bar', 'right')]):
+        x = px(v) if al == 'left' else px(v) - 420 + (3 if v == 270 else 12)
+        if v == 270: x = px(270) - 440
+        put(s, T(f's12-pt{i}', x, Y + 46, 420 if al == 'right' else 300, 36, t, 24, AMB if v == 55 else GREY, 600 if v == 55 else 500, al, font='mono' if v in (0,) else None, anim='fade', step=2, delay=1.1 + 0.08 * i))
+    for e in s['els']:
+        if e['id'].startswith('s12-pt') and e.get('font') is None: e.pop('font', None)
+    el(s, 's12-pt0')['x'] = X0; el(s, 's12-pt1')['x'] = px(55) + 10; el(s, 's12-pt0')['html'] = ''
+    el(s, 's12-pt2').update(x=px(270) - 432, w=420); el(s, 's12-pt3').update(x=X0 + WD - 160, w=160)
+    for k in range(4): el(s, f's12-d{k}').update(y=586)
+    el(s, 's12-r').update(y=826); el(s, 's12-jk').update(y=880); el(s, 's12-j').update(y=864)
+    note(s, 12, '숫자 아래에 압력 눈금 막대(0 ~ 300 bar)를 더함 — 경보 55 bar 구간은 호박색, 착용 전 270 bar(교재 예시)는 흰 눈금. 300 bar = 형식승인 기준 30 MPa. 클릭 2에 함께 나옴. 클릭 4번 그대로.')
+
+FIX = {'tr': tr, '4': p4, '5': p5, '7': p7, '8': p8, '12': p12}
 for a in sys.argv[1:]: FIX[a](d['slides'][int(a) - 1] if a.isdigit() else None)
 open(P, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
 print('ok', sys.argv[1:])
