@@ -5,12 +5,11 @@
  "iter": 600000,
  "hash": "4e4b09279d37089b6f9c112700c6b8fe3b608e97789db02b590b403cb6fe53b1",
  "locked": [
-  "응급처치",
   "작업",
   "AI",
   "구급(다수,CPR 등)"
  ],
- "modified": "2026-12-24T22:33:46.750Z",
+ "modified": "2026-12-24T22:33:54.503Z",
  "dk": {
   "iv": "86f7117f2a7ffcd6c54568d8",
   "ct": "xPufniJnRb4BSjRacHC4eLa62BdjCcIT1akr2fZiZif95V9Y9N1hx6GTkc8ad1tn"
