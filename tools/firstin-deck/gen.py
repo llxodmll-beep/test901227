@@ -252,8 +252,61 @@ def panel(cur):
     return els
 
 
+PX0, PSC = -205, .8
+
+
+def pp(x, y):
+    """그림 속 자리(1920×1080 기준 %) → 장면 장 좌표"""
+    return PX0 + x * 19.2 * PSC, y * 10.8 * PSC
+
+
+def splate(name, step=0, kb=None):
+    e = plate(name, kb=kb, anim='fade' if step else 'none')
+    e.update(x=PX0, y=0, w=int(1920 * PSC), h=int(1080 * PSC), dur=1.2)
+    if not kb: e.pop('kb'); e.pop('kbSpeed'); e.pop('kbAmt')
+    if step: e['step'] = step
+    return e
+
+
+def ptag(x, y, text, col=TEAL, w=None, **k):
+    """그림 속 대상 위에 다는 꼬리표(가운데 아래가 x · y 를 가리킨다)"""
+    w = w or (len(text) * 27 + 40)
+    cx, cy = pp(x, y)
+    return [S(cx - w / 2, cy - 62, w, 46, col, text, 26, '#FFFFFF', radius=10, anim='pop', **k),
+            S(cx - 3, cy - 16, 6, 16, col, shape='rect', radius=0, anim='fade', **k)]
+
+
+def pdot(x, y, ch, col=INK, **k):
+    cx, cy = pp(x, y)
+    return [S(cx - 31, cy - 31, 62, 62, col, ch, 34, '#FFFFFF', shape='ellipse', radius=31, stroke='#FFFFFF', sw=4, anim='pop', **k)]
+
+
+def plates(shot):
+    """사용자가 만든 미니어처 그림으로 만드는 장면 — 같은 카메라의 그림을 겹쳐 넘겨 움직임을 만든다."""
+    if shot == 'declare':
+        return [splate('arrive'), splate('cmd', 1)] + ptag(69.7, 72, '현장지휘관', step=1) + ptag(55, 30, '지휘권 선언', OR, step=1, delay=.5)
+    if shot == 'sizeup':
+        e = [splate('cmd')] + ptag(69.7, 72, '현장지휘관')
+        e += ptag(64.8, 37, '3층 화염 · 연기', '#C8452C', step=1, exit=2) + ptag(64.8, 25, '4층 구조대상자 1명', OR, step=1, exit=2, delay=.3)
+        e += pdot(60.5, 68, 'A', step=2, exit=3) + pdot(49.5, 55, 'B', step=2, delay=.15, exit=3) + pdot(74, 20.5, 'C', step=2, delay=.3, exit=3) + pdot(83.4, 40, 'D', step=2, delay=.45, exit=3)
+        cx, cy = pp(69.7, 88.5)
+        e += [S(cx - 96, cy - 30, 192, 60, 'rgba(22,160,170,.22)', shape='ellipse', radius=30, stroke=TEAL, sw=4, anim='pop', step=3)]
+        e += ptag(57, 80, '고정지휘 위치', TEAL, step=3, delay=.3)
+        return e
+    if shot == 'handover':
+        e = [splate('entry'), splate('handover', 1)]
+        e += ptag(92, 59, '지휘차 도착', TEAL, step=1, exit=2, delay=.6)
+        e += ptag(80.3, 76, '대면 인수인계', OR, step=2, exit=3)
+        e += ptag(80.3, 76, '지휘권 이양 알림', TEAL, step=3)
+        return e
+    return [splate('after', kb='zoom-in')]
+
+
+PSHOT = ('declare', 'sizeup', 'handover', 'qa')
+
+
 def scene_slide(i):
-    els = [W(i['shot'])]
+    els = plates(i['shot']) + [T(40, 1030, 900, 36, '그림: 교육용 가상 장면 · 축척 아님', 24, MUTE, 600, anim='none')] if i['shot'] in PSHOT else [W(i['shot'])]
     els.append(S(40, 28, 1262, 88, 'rgba(255,255,255,.95)', shape='round', radius=14, stroke=LINE, sw=2, anim='none'))
     els.append(S(58, 44, 104, 56, INK, code(i), 30, '#FFFFFF', radius=10, anim='none'))
     els.append(T(182, 46, 760, 56, i['name'], 38, INK, 800, lh=1.3, ls=-0.02, anim='none'))
@@ -278,7 +331,9 @@ def scene_slide(i):
     notes = ('[시간] 약 %s분 · 클릭 %d번\n%s\n화면 왼쪽 = 가상 화재 현장(3D), 오른쪽 = 실기평가표(지금 지표가 주황색), 아래 = 세부지표 → 클릭마다 예시.\n%s\n'
              '[주의] 무전 · 브리핑 문구는 이해를 돕는 예시다. 호출부호(가람 · 나래)와 편성은 가상이며 표준 문구가 아니다. 장면은 축척이 아니다.\n[출처] 선착대장 실기평가표 해설집 · %s'
              % ('3' if n >= 3 else '2', n, i['say'], walk or '클릭 없음 — 질의응답 장면.', i['src']))
-    return slide('sc-' + i['shot'], els, notes, '%d분' % (3 if n >= 3 else 2), '%s %s' % (CIRC[i['g'] - 1], GROUPS[i['g'] - 1][1]), bg={'fill': '#E8EDF3', 'off': True})
+    if i['shot'] in PSHOT:
+        notes = notes.replace('가상 화재 현장(3D)', '가상 화재 현장(사용자가 만든 미니어처 그림 — 같은 자리에서 그림이 겹쳐 넘어가며 움직인다)') + '\n[그림] 사용자 제공 생성 그림(firstin-g-*.jpg). 꼬리표 · 방면 글자는 화면에서 얹은 것이다.'
+    return slide('sc-' + i['shot'], els, notes, '%d분' % (3 if n >= 3 else 2), '%s %s' % (CIRC[i['g'] - 1], GROUPS[i['g'] - 1][1]), bg={'fill': '#D0D0E2' if i['shot'] in PSHOT else '#E8EDF3', 'off': True})
 
 
 def explain_slide(i):
