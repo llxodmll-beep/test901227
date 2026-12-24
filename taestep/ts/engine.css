@@ -379,6 +379,12 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 .ts-live .ts-slide.is-active .ts-el.ts-el.out[data-exit][data-exit-anim] { animation: x-fade .5s ease both; }
 .ts-live .ts-slide.is-active .ts-el.ts-el.out[data-exit][data-exit-anim="fall"] { animation: x-fall .6s ease-in both; }
 .ts-live .ts-slide.is-active .ts-el.ts-el.out[data-exit][data-exit-anim="zoom"] { animation: x-zoom .5s ease-in both; }
+/* 사라질 때의 가속 곡선(요소의 exitEase, 2026-12-25) — 없으면 효과 기본(서서히 = ease, 떨어지기 · 작아지기 = ease-in) */
+.ts-live .ts-slide.is-active .ts-el.ts-el.out[data-exit][data-exit-anim][data-exit-ease="linear"] { animation-timing-function: linear; }
+.ts-live .ts-slide.is-active .ts-el.ts-el.out[data-exit][data-exit-anim][data-exit-ease="in"] { animation-timing-function: cubic-bezier(.55, 0, .9, .4); }
+.ts-live .ts-slide.is-active .ts-el.ts-el.out[data-exit][data-exit-anim][data-exit-ease="out"] { animation-timing-function: cubic-bezier(.1, .7, .2, 1); }
+.ts-live .ts-slide.is-active .ts-el.ts-el.out[data-exit][data-exit-anim][data-exit-ease="inout"] { animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
+.ts-live .ts-slide.is-active .ts-el.ts-el.out[data-exit][data-exit-anim][data-exit-ease="back"] { animation-timing-function: cubic-bezier(.5, 0, .7, -.5); }
 .ts-live .ts-slide.is-active .ts-el.ts-el.out[data-exit][data-exit-anim="none"], .ts-live .ts-slide.is-active .ts-el.ts-el.out.quick[data-exit][data-exit-anim] { animation: none; opacity: 0; }
 .ts-live .ts-slide.is-active [data-step].on { animation: ts-pop .7s cubic-bezier(.2, .7, .2, 1) both; }
 .ts-live .ts-slide.is-active [data-step].on.quick { animation: none; opacity: 1; }
