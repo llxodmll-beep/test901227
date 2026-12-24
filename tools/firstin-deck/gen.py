@@ -299,10 +299,48 @@ def plates(shot):
         e += ptag(80.3, 76, '대면 인수인계', OR, step=2, exit=3)
         e += ptag(80.3, 76, '지휘권 이양 알림', TEAL, step=3)
         return e
-    return [splate('after', kb='zoom-in')]
+    if shot == 'qa':
+        return [splate('after', kb='zoom-in')]
+    FIRE4, FIRE3, DOOR, CMD = (64.8, 25), (64.8, 38), (70.5, 62), (69.7, 72)
+    if shot == 'enroute':
+        return ([splate('enroute', kb='zoom-in')] + ptag(63, 66, '가람1펌프', step=1) + ptag(88, 45, '가람탱크', step=1, delay=.2)
+                + ptag(74, 20, '현장 — 4층 빌라 3층 화재', '#C8452C', step=2))
+    if shot == 'strategy':
+        return ([splate('cmd'), splate('entry', 1)] + ptag(*CMD, '현장지휘관', exit=1) + ptag(*DOOR, '공격전략 — 3층 진입', OR, step=1, delay=.6, exit=2)
+                + ptag(*FIRE3, '전환 신호 — 화세 확대 · 붕괴 징후', '#C8452C', step=2) + ptag(*DOOR, '방어 전환 = 대원 철수 먼저', INK, step=2, delay=.3))
+    if shot == 'priority':
+        return ([splate('entry')] + ptag(*DOOR, '① 대원안전 — 2인 1조', TEAL, step=1) + ptag(*FIRE4, '② 인명구조 — 4층', OR, step=2)
+                + ptag(*FIRE3, '③ 화점 진압 — 3층', '#C8452C', step=3))
+    if shot == 'deploy':
+        cx, cy = pp(69, 76)
+        return ([splate('entry')] + ptag(*FIRE3, '발화층(3층)', '#C8452C', step=1, exit=2) + ptag(*FIRE4, '직상층(4층)', OR, step=1, delay=.2, exit=2)
+                + [S(cx - 330, cy - 120, 660, 240, 'rgba(200,69,44,.10)', shape='ellipse', radius=120, stroke='#C8452C', sw=4, dash=1, anim='pop', step=2, exit=4)]
+                + ptag(60, 60, '① 위험구역', '#C8452C', step=2, exit=4) + ptag(78, 88, '② 직전대기', OR, step=2, delay=.2, exit=4)
+                + ptag(90, 57, '③ 자원대기소', TEAL, step=2, delay=.4, exit=3) + ptag(89, 57, '나래1펌프 — 대기 1단계', TEAL, step=3, exit=4)
+                + ptag(87, 66, '1선 펌프', OR, step=4) + ptag(54, 60, '소화전 → 급수', TEAL, step=5))
+    if shot == 'assign':
+        return ([splate('entry')] + ptag(84, 40, 'D방면 — 연소 확대 방지', OR, step=1) + ptag(*FIRE4, '효과 확인 → 직상층 조정', TEAL, step=2))
+    if shot == 'request':
+        return ([splate('entry')] + ptag(89, 57, '구급 · 구조 추가 요청', TEAL, step=1) + ptag(54, 58, '전기 · 가스 차단', INK, step=1, delay=.3)
+                + ptag(67, 22, '대응단계 발령 건의', '#C8452C', step=2))
+    if shot == 'risk':
+        cx, cy = pp(54, 74)
+        return ([splate('entry')] + ptag(56, 42, '낙하물 — 유리 · 외장재', OR, step=1) + ptag(66, 36, '연소 확대 징후', '#C8452C', step=1, delay=.3, exit=2)
+                + [S(cx - 150, cy - 70, 300, 140, 'rgba(200,69,44,.16)', shape='ellipse', radius=70, stroke='#C8452C', sw=4, dash=1, anim='pop', step=2)]
+                + ptag(54, 68, '진입 금지', '#C8452C', step=2, delay=.3))
+    if shot == 'safety':
+        cx, cy = pp(79, 90)
+        return ([splate('entry')] + ptag(*FIRE4, '구조대상자 1명', OR, step=1, exit=3) + ptag(*DOOR, '비상탈출로 · RIT 2명', TEAL, step=2, exit=3)
+                + [S(cx - 130, cy - 44, 260, 88, 'rgba(22,160,170,.2)', shape='ellipse', radius=44, stroke=TEAL, sw=4, anim='pop', step=3)]
+                + ptag(79, 84, '긴급탈출 → 집결 · 인원점검', '#C8452C', step=3, delay=.3))
+    if shot == 'radio':
+        return ([splate('cmd')] + ptag(*CMD, '현장지휘관') + ptag(70.5, 60, '지시 → 복창', TEAL, step=1, exit=2)
+                + ptag(57, 82, '무전 통제 — 지휘관 중심', INK, step=2, exit=3) + ptag(*FIRE4, '우선순위보고 — 구조대상자 발견', '#C8452C', step=3))
+    return [splate('cmd')]
 
 
-PSHOT = ('declare', 'sizeup', 'handover', 'qa')
+PSHOT = ('enroute', 'declare', 'sizeup', 'strategy', 'priority', 'deploy', 'assign', 'request', 'risk', 'safety', 'radio', 'handover', 'qa')
+EXPL = dict(enroute='enroute', declare='cmd', sizeup='cmd', strategy='entry', priority='entry', deploy='entry', assign='entry', request='entry', risk='entry', safety='entry', radio='cmd', handover='handover', qa='after')
 
 
 def scene_slide(i):
@@ -341,7 +379,7 @@ def explain_slide(i):
     카드는 문처럼 돌아 들어온다. 클릭마다 카메라가 조금씩 돌고 당긴다."""
     g = GROUPS[i['g'] - 1]
     right = ('<span style="color:%s;font-weight:800">★ 주요행동지표</span>　' % OR if i['star'] else '') + '배점 <b style="color:%s;font-size:44px">%d</b>점' % (INK, i['pt'])
-    els = [W(i['shot'], view='talk', tcx=372, tcy=640, gl='%s · %d점' % (code(i), i['pt']))]
+    els = []
     els += head('%s %s　·　지표 %s' % (CIRC[i['g'] - 1], g[1], code(i)), i['name'], right)
     # 왼쪽 위: 평가표 세부지표(현장 위에 뜬 판)
     subs = [x.replace('<br>', ' ') for x in i['sub']]
@@ -349,13 +387,19 @@ def explain_slide(i):
     SX, SY, SW = 56, 216, 600
     sh = 74 + sum(lines) * 36 + (len(subs) - 1) * 14 + 22
     ao = [SX, SY]
-    els.append(S(SX, SY, SW, sh, 'rgba(255,255,255,.93)', shape='round', radius=16, stroke=LINE, sw=2, anim='fold', ao=ao, dur=.9, delay=.5))
+    els.append(S(SX, SY, SW, sh, CARD, shape='round', radius=16, stroke=LINE, sw=2, anim='fold', ao=ao, dur=.9, delay=.5))
     els.append(T(SX + 28, SY + 20, 500, 38, '평가표 세부지표', 26, TEAL, 800, anim='fold', ao=ao, dur=.9, delay=.5))
     yy = SY + 72
     for x, n in zip(subs, lines):
         els.append(S(SX + 28, yy + 13, 12, 12, OR, shape='ellipse', radius=5, anim='fold', ao=ao, dur=.9, delay=.5))
         els.append(T(SX + 54, yy, SW - 80, n * 36 + 4, x, 26, INK, 700, lh=1.38, ls=-0.02, anim='fold', ao=ao, dur=.9, delay=.5))
         yy += n * 36 + 14
+    # 왼쪽 아래: 이 지표의 현장 그림(액자)
+    py0 = SY + sh + 22
+    pic = plate(EXPL[i['shot']], kb='zoom-in', anim='zoom')
+    foc = (62, 70) if i['shot'] == 'enroute' else (70, 52)
+    pic.update(x=SX, y=py0, w=SW, h=894 - py0, px=foc[0], py=foc[1], zoom=1.5, radius=16, delay=.2)
+    els.insert(0, pic)
     # 오른쪽: 핵심 세 가지 — 왼쪽 모서리를 축으로 문처럼 돌아 들어온다
     CX, CW = 716, 1108
     y = 232
@@ -368,7 +412,7 @@ def explain_slide(i):
         els.append(T(CX + 40, y + 84, CW - 70, 112, b, 30, SUB, 600, lh=1.4, ls=-0.02, **kw))
         y += 228
     els.append(S(96, 916, 1728, 84, INK, i['band'], 32, '#FFFFFF', radius=14, step=4, anim='fold', ao=[96, 916], dur=.9))
-    els.append(src('출처: ' + i['src'] + '　·　배경: 교육용 가상 장면(축척 아님)', 1012))
+    els.append(src('출처: ' + i['src'] + '　·　그림: 교육용 가상 장면(축척 아님)', 1012))
     extra = ''
     if i['shot'] == 'sizeup':
         extra = '\n[확인 필요] 방면을 "주출입구가 있는 면 = A, 시계 방향"으로 부르는 것은 현장지휘론의 분대 명명 방식(주출입구 면부터 시계 방향)에 맞춘 설명이다. 해설집에는 "방면 지정(A·B·C·D)"만 있다 — 우리 본부의 방면 지정 기준을 확인해 맞춘다.'
@@ -378,7 +422,7 @@ def explain_slide(i):
         extra = '\n[확인 필요] "무전 불능 시 조치"의 구체적 방법은 해설집에 없다 — 우리 본부 표준작전절차로 설명한다.'
     if i['shot'] == 'qa':
         extra = '\n"어떻게 답하는가" 칸은 강사 의견이다(문서의 기준이 아님).'
-    notes = ('[시간] 약 %s분 · 클릭 4번\n앞 장의 현장이 그대로 배경에 남고, 카메라가 물러나며 돌아 왼쪽에 자리 잡는다(바닥의 글자 = 지표 번호 · 배점). 왼쪽 위는 평가표 해설집의 세부지표 그대로다. (클릭 1~3) 현장지휘론에서 뽑은 핵심 세 가지가 하나씩 돌아 들어오고, 그때마다 카메라가 조금씩 돌며 당긴다. (클릭 4) 카메라가 다시 물러나고 아래 띠로 한 줄 정리.\n%s%s\n[화면] 배경 현장은 교육용 가상 장면이고 축척이 아니다.\n[출처] 선착대장 실기평가표 해설집 · %s'
+    notes = ('[시간] 약 %s분 · 클릭 4번\n왼쪽 아래 그림 = 앞 장의 현장(사용자 제공 미니어처 그림, 천천히 다가옴). 왼쪽 위는 평가표 해설집의 세부지표 그대로다. (클릭 1~3) 현장지휘론에서 뽑은 핵심 세 가지가 하나씩 돌아 들어온다. (클릭 4) 아래 띠로 한 줄 정리.\n%s%s\n[화면] 배경 현장은 교육용 가상 장면이고 축척이 아니다.\n[출처] 선착대장 실기평가표 해설집 · %s'
              % ('2' if i['pt'] == 5 else '3', i['say'], extra, i['src']))
     return slide('ex-' + i['shot'], els, notes, '2분' if i['pt'] == 5 else '3분', '%s %s' % (CIRC[i['g'] - 1], g[1]))
 
@@ -511,7 +555,7 @@ SL.append(slide('agenda', els, '[시간] 2분 · 클릭 없음\n도입 5분 + 1�
 
 # ── 1부 평가 방법 ──
 SEC1 = '1부 평가 방법'
-SL.append(slide('p1', orbit_bg() + [T(96, 330, 400, 60, '1부', 44, OR, 800, anim='fade'), T(96, 400, 1600, 130, '선착대장 자격인증,<br>어떻게 평가받는가', 88, INK, 800, lh=1.18, ls=-0.03),
+SL.append(slide('p1', [plate('arrive', kb='zoom-in')] + [T(96, 330, 400, 60, '1부', 44, OR, 800, anim='fade'), T(96, 400, 1600, 130, '선착대장 자격인증,<br>어떻게 평가받는가', 88, INK, 800, lh=1.18, ls=-0.03),
                        T(96, 660, 1600, 50, '선착대장이란 · 인증 3단계 · 실기평가 30분 · 평가 방식 · 합격기준', 32, SUB, 600, delay=0.3)],
                 '[시간] 30초 · 클릭 없음\n"먼저 평가가 어떻게 진행되는지 짧게 봅니다."', '1분', SEC1, tr='zoom'))
 
@@ -589,7 +633,7 @@ SL.append(slide('pass', els, '[시간] 2분 · 클릭 4번\n(클릭) 조건 1 �
 
 # ── 2부 세부지표 ──
 SEC2 = '2부 평가 세부지표'
-SL.append(slide('p2', orbit_bg() + [T(96, 330, 400, 60, '2부', 44, OR, 800, anim='fade'), T(96, 400, 1600, 130, '실기평가표,<br>숫자 넷으로 읽는다', 88, INK, 800, lh=1.18, ls=-0.03),
+SL.append(slide('p2', [plate('cmd', kb='zoom-in')] + [T(96, 330, 400, 60, '2부', 44, OR, 800, anim='fade'), T(96, 400, 1600, 130, '실기평가표,<br>숫자 넷으로 읽는다', 88, INK, 800, lh=1.18, ls=-0.03),
                        T(96, 660, 1600, 50, '평가항목 5개 · 100점 만점 · 지표 13개 · 주요행동지표 4개', 32, SUB, 600, delay=0.3)],
                 '[시간] 30초 · 클릭 없음\n"이제 평가표 자체를 봅니다. 숫자 네 개만 기억하면 됩니다."', '1분', SEC2, tr='zoom'))
 
@@ -676,12 +720,12 @@ SL.append(slide('tier', els, '[시간] 2분 · 클릭 4번\n(클릭) 10점 지�
 
 # ── 3부 ──
 SEC3 = '3부 표준 해설'
-SL.append(slide('p3', orbit_bg() + [T(96, 300, 400, 60, '3부', 44, OR, 800, anim='fade'), T(96, 370, 1700, 130, '실기 평가표 표준 해설 —<br>한 현장을 처음부터 끝까지', 84, INK, 800, lh=1.18, ls=-0.03),
+SL.append(slide('p3', [plate('entry', kb='zoom-in')] + [T(96, 300, 400, 60, '3부', 44, OR, 800, anim='fade'), T(96, 370, 860, 130, '실기 평가표 표준 해설<br>한 현장을 끝까지', 76, INK, 800, lh=1.18, ls=-0.03),
                        T(96, 630, 1700, 100, '화면 왼쪽은 가상 화재 현장, 오른쪽은 실기평가표.<br>지표마다 멈추고 → 무전 예시 → 해설 순서로 갑니다.', 32, SUB, 600, lh=1.5, delay=0.3)],
                 '[시간] 30초 · 클릭 없음\n"이제 본론입니다. 한 현장을 출동부터 지휘권 이양까지 따라갑니다."', '1분', SEC3, tr='zoom'))
 
 # 오늘의 현장
-els = [W('strategy'),
+els = [splate('arrive')] + ptag(59, 70, '펌프차', OR) + ptag(86, 57, '물탱크차', OR) + ptag(88.8, 77, '현장지휘관(나)', TEAL) + ptag(64.8, 38, '3층 발화', '#C8452C') + ptag(64.8, 25, '4층 구조대상자', INK) + [
        S(40, 28, 1262, 88, 'rgba(255,255,255,.95)', shape='round', radius=14, stroke=LINE, sw=2, anim='none'),
        T(68, 44, 1200, 56, '오늘의 현장 — 4층 빌라, 3층에서 불이 났다', 40, INK, 800, ls=-0.02, anim='none'),
        S(1332, 24, 556, 1032, 'rgba(255,255,255,.97)', shape='round', radius=16, stroke=LINE, sw=2, anim='none'),
@@ -695,7 +739,7 @@ for k, (a, b) in enumerate(SCN):
 els.append(S(1356, 880, 508, 150, ORL, '호출부호 · 편성 · 무전 문구는<br>설명을 위한 <b>가상 예시</b>입니다', 26, INK, radius=12, weight=600, anim='fade'))
 els.append(S(40, 868, 1262, 150, 'rgba(18,35,61,.95)', shape='round', radius=14, anim='none'))
 els.append(T(68, 884, 1206, 120, '<span style="color:#8FDCE6;font-weight:800">보는 법</span>　사람 위 청록색 표식 = 현장지휘관(나). 주황 차량 = 펌프차 · 물탱크차. 건물 정면(도로 쪽)이 A방면입니다.', 28, '#FFFFFF', 600, lh=1.42, anim='fade'))
-SL.append(slide('scenario', els, '[시간] 2분 · 클릭 없음\n"오늘 따라갈 현장입니다. 운영매뉴얼의 가상환경 예시 다섯 가지 가운데 빌라를 골랐습니다."\n4층 빌라의 3층에서 불이 났고 4층 창가에 구조대상자가 1명 있다. 선착대는 펌프차와 물탱크차.\n[주의] 호출부호(가람 · 나래), 차량 · 인원 편성, 무전 문구는 모두 설명을 위한 가상 예시다. 실제 평가의 가상환경은 추첨으로 정해지며 이 장면과 다르다. 장면은 축척이 아니다.\n[출처] 가상환경 예시(빌라) — 현장지휘관 자격인증 운영매뉴얼(개정안). 차량 색 · 대원 복장 — 「소방 레퍼런스」 교안.', '2분', SEC3, bg={'fill': '#E8EDF3', 'off': True}))
+SL.append(slide('scenario', els, '[시간] 2분 · 클릭 없음\n"오늘 따라갈 현장입니다. 운영매뉴얼의 가상환경 예시 다섯 가지 가운데 빌라를 골랐습니다."\n4층 빌라의 3층에서 불이 났고 4층 창가에 구조대상자가 1명 있다. 선착대는 펌프차와 물탱크차.\n[주의] 호출부호(가람 · 나래), 차량 · 인원 편성, 무전 문구는 모두 설명을 위한 가상 예시다. 실제 평가의 가상환경은 추첨으로 정해지며 이 장면과 다르다. 장면은 축척이 아니다.\n[출처] 가상환경 예시(빌라) — 현장지휘관 자격인증 운영매뉴얼(개정안). 차량 색 · 대원 복장 — 「소방 레퍼런스」 교안.', '2분', SEC3, bg={'fill': '#D0D0E2', 'off': True}))
 
 for g, _, _ in GROUPS:
     if g == 3:
