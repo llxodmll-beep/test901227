@@ -2519,6 +2519,14 @@
   {
    "src": "media/mci-pocket-card.jpg",
    "name": "다수사상자 포켓 카드 · 휴대폰 세로(1080×1920)"
+  },
+  {
+   "src": "media/firstin-cover-c.jpg",
+   "name": "실기평가표 해설 표지 · 정지 그림(보강판)"
+  },
+  {
+   "src": "media/firstin-cover-c.mp4",
+   "name": "실기평가표 해설 표지 · 영상(무음 · 보강판)"
   }
  ]
 }
