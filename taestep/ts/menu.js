@@ -13,7 +13,7 @@
 @media (max-width:599px){.tsm{display:flex;flex:1 0 100%;width:100%;max-width:100%;box-sizing:border-box;overflow-x:auto;scrollbar-width:none}.tsm::-webkit-scrollbar{display:none}.tsm a{flex:1 0 auto;justify-content:center;padding:0 4px}header.top>:has(>.tsm){flex:1 0 100%;min-width:0;max-width:100%;box-sizing:border-box}}
 @media (max-width:980px){.hm-top{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:8px;row-gap:8px}.hm-top .tsm{order:4}}
 @media (min-width:600px) and (max-width:980px){.hm-top .brand{order:-2}.hm-top .tsm{order:-1}.hm-top .hm-search{order:5;flex:1 1 200px;max-width:none}}
-html.is-guest .tsm{flex:0 0 auto;width:auto;align-self:flex-start}html.is-guest .tsm a{flex:none;padding:0 14px}
+html.is-guest .tsm{flex:0 0 auto;width:auto;max-width:max-content}html.is-guest .tsm a{flex:none;padding:0 14px}
 html.field .tsm{display:none}
 @media print{.tsm{display:none!important}}
 .tsm a{transition:background .15s,color .15s}.tsm a:focus-visible{outline:2px solid #5FD4FF;outline-offset:2px}`;
