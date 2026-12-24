@@ -1,0 +1,1222 @@
+[
+ {
+  "id": "awwwards",
+  "name": "Awwwards",
+  "url": "https://www.awwwards.com",
+  "checked": "blocked",
+  "checked_note": "curl 연결 실패 · 브라우저 502(앞선 시도), 다시 한 번 열었으나 502(본문 23자, 링크 0). 우회하지 않음. 확인일 2026-12-24(UTC)",
+  "one_line": "미확인(화면을 받지 못함)",
+  "site_claims": [],
+  "menus": [],
+  "filters": [],
+  "free_scope": "미확인",
+  "copy_for_ai": "미확인",
+  "use_for_us": [],
+  "howto_steps": [],
+  "picks": [],
+  "unverified": [
+   "사이트 전체(메뉴 · 분류 · 수상 구분 · 요금) — 502 로 화면을 받지 못함. 사용자 PC 브라우저에서 직접 열어 확인 필요"
+  ]
+ },
+ {
+  "id": "gdweb",
+  "name": "GDWEB(지디웹 · 굿디자인웹)",
+  "url": "https://www.gdweb.co.kr/main/",
+  "checked": "browser",
+  "checked_note": "브라우저로 첫 화면 · AWARDS 안내 · 선정작품 목록 · 수상안내 · 심사방법 · 무료이미지 · 에이전시 순위 확인, 목록의 거르기 값은 정적 HTML 에서 추출(페이지는 UTF-8 로 내려옴). 그림 파일 일부(www.gdweb.co.kr 의 일부 요청 · s.pinimg.com 등)는 실패. 확인일 2026-12-24(UTC)",
+  "one_line": "2005년부터 국내 웹 · 모바일 화면의 디자인 우수작을 심사해 '선정작'으로 쌓아 두고 연말에 분야별 수상작을 뽑는 국내 웹 디자인 어워드 겸 아카이브.",
+  "site_claims": [
+   "\"2005년 시작된 GDWEB DESIGN AWARDS는 대한민국 모든 WEB/UX/AX를 대상으로 디자인 부분에 초점을 맞춰 디자인 우수작을 선정\"",
+   "\"GDWEB선정작은 영구 게시\"",
+   "WEB 부문 선정작 목록: 한 쪽 60개 × 208쪽(화면의 쪽 번호)",
+   "에이전시 주간 순위: 매주 월요일 발표, '2026-12-21 00:41:00 적용순위'",
+   "\"심미성, 조형성, 사용성, 디자인 전략, 창의성등을 종합적으로 평가\""
+  ],
+  "menus": [
+   {
+    "name": "AWARDS 안내",
+    "ko": "어워드 소개",
+    "url": "https://www.gdweb.co.kr/sub/about.asp",
+    "what": "어워드 소개 · 개요(주관 GDWEB) · 취지 7가지 · 후원 업체.",
+    "items": [
+     "GDWEB DESIGN AWARDS 소개",
+     "GDWEB DESIGN AWARDS 개요",
+     "취지 및 목적",
+     "후원 업체 및 기관"
+    ]
+   },
+   {
+    "name": "2026 선정작품",
+    "ko": "올해 선정작(= GDWEB 선정작 - WEB 부문)",
+    "url": "https://www.gdweb.co.kr/sub/list.asp",
+    "what": "심사를 통과한 사이트의 화면 캡처 목록(이름 · 날짜 · 조회수). 항목마다 [작품보기] · [제작의뢰] · [등록작품]. 분야 37개와 타겟층 · 표현방법 · 디자인컨셉 · 컬러별로 거른다.",
+    "items": [
+     "분야(37): 관공서/기관",
+     "디자인",
+     "문화/예술",
+     "영화/공연",
+     "포털/보털",
+     "통신",
+     "소프트웨어/IT서비스",
+     "게임/취미",
+     "쇼핑",
+     "패션",
+     "생활",
+     "여성",
+     "식품",
+     "자동차",
+     "건축/건설",
+     "프로모션",
+     "레져/여행",
+     "금융서비스",
+     "가전/전자",
+     "교육",
+     "학교/학원",
+     "유아/아동",
+     "건강/의학",
+     "웹진/정보",
+     "유통",
+     "행사",
+     "기업소개",
+     "IT/시스템 개발",
+     "물류/무역",
+     "과학/첨단",
+     "단체/협회",
+     "뷰티",
+     "엔터테인먼트",
+     "복지/사회",
+     "기업채용",
+     "제조",
+     "첨단/모빌리티",
+     "타겟층(11): 여성 · 남성 · 초등학생 · 중고등학생 · 학부모 · 대학생 · 20-30대 · 30-40대 · 40대 이후 · 기업 · 주부",
+     "표현방법(16): 3D · 모션그래픽 · 사진 · 영상 · 일러스트 · 일상소품 · 캘리그라피,붓터치 · 타이포 · 그래픽합성 · 그래픽디자인 · 풍경 · 인물/사람 · 건물/빌딩 · 제품 · 손/행위 · 콘텐츠",
+     "디자인컨셉(22): 고급스러운 · 귀여운 · 복고적인 · 서정적인 · 신비적인 · 심플한 · 안정적 · 신뢰적인 · 여성적인 · 역동적인 · 인간적인 · 재미있는 · 첨단적인 · 클래식한 · 한국적,동양적인 · 실험적인 · 화려한 · 독특한 레이아웃 · 강렬한 · 자연적인/환경적인 · 모던한 · 깔끔한",
+     "컬러별(색 칩 13개): #000000 · #0000FF · #964B00 · #808080 · #00ff00 · #FFFFF0 · #FFA500 · #ff69b4 · #ff0000 · #C0C0C0 · #7f00ff · #ffffff · #ffff00",
+     "등급: GOOD · BEST"
+    ]
+   },
+   {
+    "name": "GDWEB 선정작 - MOBILE 부문",
+    "ko": "모바일 선정작",
+    "url": "https://www.gdweb.co.kr/sub/list.asp?Txt_fgbn=7",
+    "what": "모바일 화면 선정작 목록(왼쪽 메뉴). 안은 열어 보지 않음.",
+    "items": []
+   },
+   {
+    "name": "연도별 FINALIST / 연도별 선정작",
+    "ko": "지난 해 수상작 · 선정작",
+    "url": "https://www.gdweb.co.kr/main/",
+    "what": "왼쪽 메뉴의 고르는 칸. 해를 고르면 그해 선정작으로 간다(안은 열어 보지 않음).",
+    "items": [
+     "2025년",
+     "2024년",
+     "2023년",
+     "2022년",
+     "2021년",
+     "2020년",
+     "2019년",
+     "2018년",
+     "2017년",
+     "2016년"
+    ]
+   },
+   {
+    "name": "수상안내",
+    "ko": "상 종류",
+    "url": "https://www.gdweb.co.kr/sub/mark.asp",
+    "what": "상 구분과 받는 방법. 수상증서 · 상패는 우편, 수상마크는 신청서 작성 뒤 내려받기.",
+    "items": [
+     "WINNER PRIZE — 선정작으로 게시된 모든 사이트(직접 신청해야 수여), 제작사 · 고객사 모두",
+     "GRAND PRIZE — 연말 최종 심사, 분야별 최고작",
+     "GOLD PRIZE — 분야별 최우수작",
+     "SILVER PRIZE — 분야별 우수작",
+     "BRONZE PRIZE — 분야별 3위 작",
+     "GRAND~BRONZE 는 매년 12월 말 온라인투표 + 최종심사위원단 심사 합산"
+    ]
+   },
+   {
+    "name": "심사방법 및 절차",
+    "ko": "심사 기준",
+    "url": "https://www.gdweb.co.kr/sub/process.asp",
+    "what": "접수 → 심사 → 선정작 게시 → 올해의 최우수작 선정 순서와 심사 항목 표.",
+    "items": [
+     "심사등록하기(제작사 · 담당자 직접 / 추천 / GDWEB 이 리뉴얼 사이트 중 선정)",
+     "심사(1차 심사단, PC · 모바일 따로)",
+     "선정작 게시(인증서 · 인증 마크, 영구 게시)",
+     "올해의 최우수작 선정(교수 · 아트디렉터 심사위원단)",
+     "심사항목 — 비주얼디자인: 컨셉트 및 디자인 전략 · 타이포그래피 · 크리에이티브",
+     "심사항목 — 정보구성: 구성요소 디자인 및 배치 · 레이아웃 및 인터페이스 · 사용성 및 가독성",
+     "심사항목 — 기술요소: 인터렉티브 요소의 활용도 · 최신 웹 기술을 적용한 디자인 표현 능력",
+     "심사항목 — 웹아이덴티티: 시각적 아이덴티티 · 언어적 아이덴티티"
+    ]
+   },
+   {
+    "name": "심사위원",
+    "ko": "심사위원 소개",
+    "url": "https://www.gdweb.co.kr/sub/judge.asp",
+    "what": "심사위원 명단(열어 보지 않음).",
+    "items": []
+   },
+   {
+    "name": "심사등록 / 수상 신청",
+    "ko": "출품 · 수상 신청",
+    "url": "https://www.gdweb.co.kr/mypage/business_nsite.asp",
+    "what": "사이트를 심사에 올리거나 수상을 신청하는 곳(회원 기능 — 로그인 필요, 미확인).",
+    "items": []
+   },
+   {
+    "name": "에이전시 통합검색 / 에이전시 검색",
+    "ko": "제작사 찾기",
+    "url": "https://www.gdweb.co.kr/sub/recommend.asp",
+    "what": "웹 에이전시(제작사) 검색(열어 보지 않음).",
+    "items": []
+   },
+   {
+    "name": "에이전시 견적받기",
+    "ko": "제작 견적 문의",
+    "url": "https://www.gdweb.co.kr/sub/inquery_project.asp",
+    "what": "제작 의뢰 양식(제출하지 않음, 미확인).",
+    "items": []
+   },
+   {
+    "name": "에이전시 순위정보 / 에이전시 순위",
+    "ko": "제작사 주간 순위",
+    "url": "https://www.gdweb.co.kr/sub/agency.asp",
+    "what": "에이전시 주간 순위표(순위 · 등락폭 · 합계포인트 · 세부점수). 산식: 비선정작 1점 + 선정작 20점 + GOOD 100점 + BEST 300점 + 등록작품 조회수 4,000회당 1점 + 포트폴리오 조회수 200회당 1점(최근 5년).",
+    "items": [
+     "첫 화면 표기 상위: 1위 플러스엑스 (2,791.92)",
+     "2위 소이정 (2,120.57)",
+     "3위 스튜디오 제이티 (1,953.77)",
+     "4위 디파이 (DFY®) (1,911.28)",
+     "5위 거인소프트 (1,852.64)"
+    ]
+   },
+   {
+    "name": "채용뉴스",
+    "ko": "구인 게시판",
+    "url": "https://www.gdweb.co.kr/boad/bd_free/2/egolist.asp?bd=2",
+    "what": "웹 디자이너 · 기획자 채용 글.",
+    "items": []
+   },
+   {
+    "name": "무료이미지",
+    "ko": "무료 이미지 나눔",
+    "url": "https://www.gdweb.co.kr/sharing/index.asp",
+    "what": "\"저작권 제약 없이 개인 포트폴리오 제작은 물론 상업적 이용도 가능\"이라고 적힌 사진 모음(대학생 · 취업 준비생 지원 목적, 비영리 기관도 사용 가능).",
+    "items": [
+     "전체",
+     "가정/가족",
+     "남성",
+     "여성",
+     "아동/유아",
+     "연인/부부",
+     "휴식",
+     "교육/공부",
+     "사무실/비즈니스",
+     "자연과 사람",
+     "음식과 생활",
+     "연구",
+     "여행/휴가",
+     "운동",
+     "대화/회의",
+     "컴퓨터/통신"
+    ]
+   },
+   {
+    "name": "일본 웹사이트",
+    "ko": "일본 사이트 모음",
+    "url": "https://www.gdweb.co.kr/sub/list.asp?Txt_fgbn=23",
+    "what": "일본 웹사이트 선정 목록(열어 보지 않음).",
+    "items": []
+   },
+   {
+    "name": "해외 웹사이트",
+    "ko": "해외 사이트 모음",
+    "url": "https://www.gdweb.co.kr/sub/list.asp?Txt_fgbn=6",
+    "what": "해외 웹사이트 선정 목록(열어 보지 않음).",
+    "items": []
+   },
+   {
+    "name": "GDWEB 이야기",
+    "ko": "운영 이야기 글",
+    "url": "https://www.gdweb.co.kr/boad/bd_news/1/egolist.asp?bd=5",
+    "what": "인터뷰 · 운영 기록 글.",
+    "items": []
+   },
+   {
+    "name": "수상 관련 기사",
+    "ko": "언론 보도 모음",
+    "url": "https://www.gdweb.co.kr/sub/article_news.asp",
+    "what": "수상 사실을 다룬 언론 기사 링크 목록(첫 화면에 수십 건).",
+    "items": []
+   },
+   {
+    "name": "문의하기 · 공지사항",
+    "ko": "문의 · 공지",
+    "url": "https://www.gdweb.co.kr/sub/inquery.asp",
+    "what": "문의(배너 · 제휴), 공지사항, 이용약관, 개인정보처리방침.",
+    "items": [
+     "문의하기",
+     "배너문의",
+     "제휴문의",
+     "공지사항",
+     "이용약관",
+     "개인정보처리방침"
+    ]
+   }
+  ],
+  "filters": [
+   "위쪽 검색칸(낱말 검색)",
+   "분야 37개",
+   "타겟층 11개",
+   "표현방법 16개",
+   "디자인컨셉 22개",
+   "컬러별 13색",
+   "등급 GOOD / BEST",
+   "부문: WEB / MOBILE / 일본 웹사이트 / 해외 웹사이트",
+   "연도별 선정작 2016~2025"
+  ],
+  "free_scope": "선정작 목록 · 거르기 · 안내 · 순위 · 무료이미지 목록은 로그인 없이 열림. 심사등록 · 수상 신청은 회원 기능(로그인 필요 — 미확인). 요금 안내는 화면에서 보지 못함(미확인).",
+  "copy_for_ai": "복사 기능은 없음. 쓸 수 있는 것은 ① '디자인컨셉' · '표현방법' 낱말(예: 신뢰적인 · 깔끔한 · 타이포)을 AI 지시문의 분위기 말로 그대로 쓰기 ② 고른 선정작의 주소 · 화면 캡처를 AI 에 참고로 주기.",
+  "use_for_us": [
+   "(판단) '관공서/기관' · '교육' · '학교/학원' · '복지/사회' 분야에서 '신뢰적인' · '깔끔한'으로 걸러 공공기관다운 화면의 색 · 여백 · 제목 크기를 본다 — 업무 화면 · 발표 표지의 기준 잡기",
+   "(판단) 심사항목 표(컨셉트 · 타이포그래피 · 레이아웃 · 사용성 및 가독성 등 9항목)를 교안 · 화면을 스스로 점검하는 점검표로 바꿔 쓴다",
+   "(판단) '디자인컨셉' 22개 낱말을 Claude 에게 주는 분위기 지시어 목록으로 쓴다(우리말이라 그대로 붙이기 쉽다)",
+   "(판단) 무료이미지의 '교육/공부' · '대화/회의'는 교안 삽화 후보 — 다만 쓰기 전 이용 조건 문구를 그 화면에서 다시 확인"
+  ],
+  "howto_steps": [
+   "위 메뉴 [2026 선정작품]을 누른다",
+   "분야 줄에서 [관공서/기관] 또는 [교육]을 누른다",
+   "[디자인컨셉] 옆 more 를 눌러 [신뢰적인] · [깔끔한]을 고른다(색으로 좁히려면 [컬러별])",
+   "마음에 드는 항목의 [작품보기]로 실제 사이트를 열어 첫 화면을 캡처한다",
+   "캡처와 주소를 Claude 에 주고 '이 화면의 색 · 여백 · 제목 크기 규칙을 뽑아 줘'라고 한다"
+  ],
+  "picks": [
+   "관공서/기관 분야 목록 https://www.gdweb.co.kr/sub/list.asp?Txt_bcode1=020110001 (화면에서 본 항목: 국민연금 26.11.12 · 목암연구소 26.11.20 · K뉴딜아카데미 26.07.31 · 장애예술창작공간 온마루 26.09.11)",
+   "WEB 부문 최근 선정작 중 교육 · 기관 성격: 성균관대학교 GSB(26.12.17) · 건양사이버대학교 입학지원센터(26.11.27) · 웅진씽크빅(26.12.16)",
+   "심사항목 표 https://www.gdweb.co.kr/sub/process.asp",
+   "무료이미지 '교육/공부' https://www.gdweb.co.kr/sharing/index.asp"
+  ],
+  "unverified": [
+   "MOBILE 부문 · 일본 · 해외 웹사이트 목록의 분류(열어 보지 않음)",
+   "연도별 FINALIST 화면",
+   "작품 상세 화면의 구성",
+   "심사위원 명단",
+   "심사등록 비용 · 수상 비용(화면에서 못 봄)",
+   "에이전시 통합검색의 거르기",
+   "컬러별 색 칩의 이름(화면에는 색만 있고 이름 없음)"
+  ]
+ },
+ {
+  "id": "dbcut",
+  "name": "DBCut(디비컷)",
+  "url": "https://www.dbcut.com",
+  "checked": "browser",
+  "checked_note": "브라우저로 첫 화면(오픈/리뉴얼) · 쇼핑몰 · 에이전시 · 아카이브 · 커뮤니티 · 기관/단체 분류 · 항목 상세 1건 확인, 구인정보 · 제작의뢰 · 추천상품 · 포인트경매는 정적 HTML 로 훑음. 광고 · 통계 호스트만 실패. 확인일 2026-12-24(UTC)",
+  "one_line": "새로 열거나 리뉴얼한 국내외 웹사이트를 업종별 게시판으로 모아 두는 국내 웹 디자인 모음(화면 제목 'DBCut - Web Design Board : The Best Cut').",
+  "site_claims": [
+   "오픈/리뉴얼(Fresh Cut) 'Total 10,067건'",
+   "쇼핑몰 디자인 'Total 144건' · Agency 'Total 175건' · Archive 'Total 31건' · 커뮤니티 'Total 1,107건'",
+   "기관/단체 분류 'Total 216건'",
+   "접속자집계: 오늘 816 · 어제 1,031 · 최대 132,705 · 전체 9,630,211"
+  ],
+  "menus": [
+   {
+    "name": "오픈/리뉴얼 (Fresh Cut)",
+    "ko": "새로 열거나 고친 사이트",
+    "url": "https://www.dbcut.com/websites",
+    "what": "사이트 이름 · 조회 · 작성일 · 평점이 붙은 카드 목록(한 쪽 19개, 530쪽). 업종 분류 34개. 항목을 열면 [사이트 링크 바로가기] · [원본다운] · 별점 5항목(Design 비주얼 디자인 평가 · Trend 독창성과 참신성 · Usability 사용자의 편의 지원 · Technology 기술 및 기능의 우수성 · Content 정보의 구성과 활용) · 히스토리(같은 사이트의 예전 등록분).",
+    "items": [
+     "전체",
+     "Global Picks",
+     "디자인/광고",
+     "그룹/기업",
+     "유통/판매",
+     "식품/음료",
+     "패션/섬유",
+     "화장품/미용",
+     "화학/생활용품",
+     "가구/인테리어",
+     "전기/전자",
+     "기계/금속",
+     "정보통신",
+     "인터넷/컴퓨터",
+     "서비스",
+     "금융/비지니스",
+     "항공/운송",
+     "여행/호텔",
+     "건설/부동산",
+     "건강/의학",
+     "영화/공연",
+     "문화/예술",
+     "뉴스/미디어",
+     "엔터테인먼트",
+     "교육/학원",
+     "유아/아동",
+     "웹진/홍보",
+     "이벤트/행사",
+     "레저/스포츠",
+     "취미/게임",
+     "커뮤니티",
+     "기관/단체",
+     "반응형웹",
+     "워드프레스",
+     "기타분류"
+    ]
+   },
+   {
+    "name": "외국사이트",
+    "ko": "해외 사이트",
+    "url": "https://www.dbcut.com/websites?sca=Global+Picks",
+    "what": "오픈/리뉴얼의 'Global Picks' 분류로 바로 가는 메뉴.",
+    "items": []
+   },
+   {
+    "name": "워드프레스",
+    "ko": "워드프레스로 만든 사이트",
+    "url": "https://www.dbcut.com/websites?sca=워드프레스",
+    "what": "오픈/리뉴얼의 '워드프레스' 분류로 바로 가는 메뉴.",
+    "items": []
+   },
+   {
+    "name": "쇼핑몰",
+    "ko": "쇼핑몰 디자인",
+    "url": "https://www.dbcut.com/shopdesign",
+    "what": "쇼핑몰 화면 모음(144건).",
+    "items": [
+     "전체",
+     "종합",
+     "패션",
+     "가전",
+     "디지털",
+     "식품",
+     "뷰티",
+     "아동",
+     "문구",
+     "소품",
+     "주방",
+     "가구",
+     "생활",
+     "건강",
+     "주얼리",
+     "취미",
+     "동식물",
+     "문화",
+     "서비스",
+     "기타"
+    ]
+   },
+   {
+    "name": "에이전시",
+    "ko": "제작사 소개",
+    "url": "https://www.dbcut.com/agency",
+    "what": "웹 에이전시 소개 글(175건), 지역별.",
+    "items": [
+     "전체",
+     "서울",
+     "경기",
+     "인천",
+     "부산",
+     "대구",
+     "대전",
+     "광주",
+     "울산",
+     "세종",
+     "강원",
+     "경남",
+     "경북",
+     "전남",
+     "전북",
+     "충남",
+     "충북",
+     "제주",
+     "해외",
+     "기타"
+    ]
+   },
+   {
+    "name": "아카이브",
+    "ko": "디자이너용 도구 · 자료 링크 모음",
+    "url": "https://www.dbcut.com/archive",
+    "what": "디자인에 쓰는 바깥 서비스 소개(31건). 본 항목: Easing Functions Cheat Sheet · unDraw · CodePen · 그린삭 · Flaticon · Unsplash · Coolors · Lapa Ninja · Typewolf · 눈누 등.",
+    "items": [
+     "전체",
+     "디자인소스",
+     "디자인교육",
+     "정보/매거진",
+     "링크/어워드",
+     "IT/프로그래밍",
+     "연관서비스",
+     "기타분류"
+    ]
+   },
+   {
+    "name": "구인정보",
+    "ko": "채용 게시판",
+    "url": "https://www.dbcut.com/job",
+    "what": "지역 꼬리표([서울] · [경기] · [인천] …)가 붙은 채용 글.",
+    "items": []
+   },
+   {
+    "name": "제작의뢰",
+    "ko": "제작 의뢰 게시판",
+    "url": "https://www.dbcut.com/request",
+    "what": "홈페이지 제작 · 리뉴얼 견적 의뢰 글([제작] 꼬리표).",
+    "items": []
+   },
+   {
+    "name": "추천상품",
+    "ko": "상품 소개",
+    "url": "https://www.dbcut.com/shopping",
+    "what": "문구 · 소품 상품 목록(가격 표시) — 디자인 자료가 아님.",
+    "items": []
+   },
+   {
+    "name": "포인트경매",
+    "ko": "포인트 경매",
+    "url": "https://www.dbcut.com/point",
+    "what": "사이트 포인트로 기프티콘을 입찰하는 게시판(본 글은 2023년 종료분).",
+    "items": []
+   },
+   {
+    "name": "커뮤니티",
+    "ko": "자유 게시판",
+    "url": "https://www.dbcut.com/community",
+    "what": "글 분류 11개. 최근 글은 홍보 · 공유가 많음.",
+    "items": [
+     "전체",
+     "자유",
+     "질문",
+     "잡담",
+     "공유",
+     "공모",
+     "행사",
+     "뉴스",
+     "표절",
+     "장터",
+     "홍보",
+     "기타"
+    ]
+   },
+   {
+    "name": "위쪽 줄 · 아래 줄",
+    "ko": "회원 · 안내",
+    "url": "https://www.dbcut.com",
+    "what": "회원가입 · 로그인(네이버 · 카카오 · 구글+) · FAQ · 1:1문의 · 접속자 · 새글 · 공지사항 · Submit Website · 이 사이트에 광고하기 · 개인정보처리방침 · 서비스이용약관 · 모바일버전.",
+    "items": [
+     "회원가입",
+     "로그인",
+     "FAQ",
+     "1:1문의",
+     "접속자",
+     "새글",
+     "공지사항",
+     "Submit Website",
+     "이 사이트에 광고하기",
+     "개인정보처리방침",
+     "서비스이용약관",
+     "모바일버전"
+    ]
+   }
+  ],
+  "filters": [
+   "업종 분류(오픈/리뉴얼 34개 · 쇼핑몰 19개 · 에이전시 지역 19개 · 아카이브 7개)",
+   "정렬: Rate(평점) · Cmt(댓글) · Hits(조회) · Date(날짜)",
+   "게시물 검색 — 검색대상: 제목 · 내용 · 제목+내용 · 글쓴이 · 글쓴이(코)",
+   "사이트 내 전체검색",
+   "색 · 유형으로 거르는 기능은 화면에 없음"
+  ],
+  "free_scope": "목록 · 분류 · 항목 상세 · 사이트 링크는 로그인 없이 열림. 별점 주기 · 댓글 · [원본다운]이 로그인을 요구하는지는 눌러 보지 않아 미확인. 유료 요금제 안내는 보지 못함(광고 상품 안내만 있음).",
+  "copy_for_ai": "복사 기능 없음. 항목의 [사이트 링크 바로가기]로 실제 사이트를 열어 캡처하거나 주소를 AI 에 참고로 준다.",
+  "use_for_us": [
+   "(판단) '기관/단체'(216건) · '교육/학원' 분류를 Hits 순으로 놓고 공공 · 교육 사이트의 첫 화면 구성(큰 제목 · 메뉴 수 · 색 수)을 견준다",
+   "(판단) 항목의 히스토리로 같은 기관의 리뉴얼 전후를 견줘 '무엇을 덜어 냈는지' 본다 — 교안 개선 전후 비교와 같은 눈",
+   "(판단) 별점 5항목(Design · Trend · Usability · Technology · Content)을 화면 자체 점검 기준으로 빌린다",
+   "(판단) 아카이브의 Easing Functions Cheat Sheet · Coolors · 눈누 같은 도구 링크는 모션 · 색 · 글꼴을 고를 때 출발점"
+  ],
+  "howto_steps": [
+   "위 메뉴 [오픈/리뉴얼]을 누른다",
+   "분류 줄에서 [기관/단체] 또는 [교육/학원]을 누른다",
+   "목록 위 [Hits]를 눌러 많이 본 순으로 바꾼다",
+   "항목을 열어 [사이트 링크 바로가기]로 실제 사이트를 본다",
+   "아래 [히스토리]에 예전 등록분이 있으면 함께 열어 견준다"
+  ],
+  "picks": [
+   "기관/단체 분류 https://www.dbcut.com/websites?sca=기관/단체 — 본 항목: 한국생산성본부(https://www.dbcut.com/websites/26024) · 국민건강보험 · 한전KPS · 청주시 통합10주년 사이트 · 서울금융복지상담센터 · 강원고성군 문화관광",
+   "교육/학원 분류 https://www.dbcut.com/websites?sca=교육/학원",
+   "아카이브 https://www.dbcut.com/archive — Easing Functions Cheat Sheet · Coolors · 눈누 · unDraw"
+  ],
+  "unverified": [
+   "[원본다운]이 무엇을 내려 주는지 · 로그인 필요 여부",
+   "교육/학원 분류의 항목(분류 이름만 확인)",
+   "FAQ · 광고 안내 내용",
+   "모바일버전 화면"
+  ]
+ },
+ {
+  "id": "pinterest",
+  "name": "Pinterest",
+  "url": "https://www.pinterest.com",
+  "checked": "partial",
+  "checked_note": "로그인 없이 '탐색'(https://www.pinterest.com/ideas/)과 Design 분류 화면만 글이 나옴. 첫 화면(/)과 검색 결과(/search/pins/?q=…)는 200 이지만 빈 화면 — 화면을 그리는 스크립트 호스트 s.pinimg.com · s2.pinimg.com 이 이 환경에서 막힘(ct.pinterest.com 도 실패). 그림은 보지 못함. 재시도 · 우회하지 않음. 확인일 2026-12-24(UTC)",
+  "one_line": "그림(핀)을 주제별 보드로 모아 보는 이미지 검색 · 수집 서비스 — Design 분류 소개 문구: \"Pinterest는 디자인 애호가의 천국입니다. 폰트 라이브러리부터 빈티지 책 표지까지, 여기서 시각적 영감을 찾을 수 있습니다.\"",
+  "site_claims": [
+   "\"Pinterest는 디자인 애호가의 천국입니다. 폰트 라이브러리부터 빈티지 책 표지까지, 여기서 시각적 영감을 찾을 수 있습니다.\"",
+   "보드마다 핀 수 · 기간 표기(예: 'Study tips and templates — 핀 53개 · 1년', 'Stylish planners and checklists to save — 핀 42개 · 3개월')"
+  ],
+  "menus": [
+   {
+    "name": "탐색",
+    "ko": "주제별 둘러보기",
+    "url": "https://www.pinterest.com/ideas/",
+    "what": "로그인 없이 열리는 주제 목록. 위 줄의 주제를 누르면 그 주제의 추천 보드(이름 · 만든 계정 · 핀 수 · 기간)가 나온다.",
+    "items": [
+     "전체",
+     "Christmas",
+     "Art",
+     "Womens Fashion",
+     "Beauty",
+     "Home Decor",
+     "Food And Drink",
+     "Quotes",
+     "Diy And Crafts",
+     "Animals",
+     "Design",
+     "Weddings",
+     "Travel",
+     "Mens Fashion",
+     "Tattoos"
+    ]
+   },
+   {
+    "name": "Design",
+    "ko": "디자인 주제",
+    "url": "https://www.pinterest.com/ideas/design/902065567321/",
+    "what": "'Design 보드 탐색하기' — 본 보드 5개.",
+    "items": [
+     "Study tips and templates (Crafts, 핀 53개)",
+     "Stylish planners and checklists to save (Inspiration, 핀 42개)",
+     "Bring your letters to life (Pinterest Predicts, 핀 74개)",
+     "Peaceful green aesthetic (Aesthetics, 핀 48개)",
+     "Family planners and checklists (Inspiration, 핀 54개)",
+     "더 보기"
+    ]
+   },
+   {
+    "name": "로그인 / 가입하기",
+    "ko": "계정",
+    "url": "https://www.pinterest.com/",
+    "what": "위 오른쪽 단추. 누르지 않음.",
+    "items": []
+   },
+   {
+    "name": "검색 결과",
+    "ko": "낱말로 핀 찾기",
+    "url": "https://www.pinterest.com/search/pins/?q=presentation%20design",
+    "what": "주소 형태는 /search/pins/?q=검색어. 이 환경에서는 빈 화면이라 결과 · 거르기 · 로그인 벽 위치를 확인하지 못함.",
+    "items": []
+   }
+  ],
+  "filters": [
+   "탐색의 주제 14개(위 목록)",
+   "검색 결과의 거르기는 미확인"
+  ],
+  "free_scope": "'탐색'과 주제별 보드 목록은 로그인 없이 열림(확인). 검색 결과 · 핀 상세 · 저장이 로그인 없이 어디까지 되는지는 미확인. 유료 범위 표기는 보지 못함.",
+  "copy_for_ai": "복사 기능은 확인하지 못함. (판단) 마음에 든 그림을 내려받거나 캡처해 AI 에 참고 그림으로 주는 용도.",
+  "use_for_us": [
+   "(판단) 발표 표지 · 인포그래픽의 분위기 그림을 여러 장 모아 '이런 느낌'의 참고판(무드보드)으로 만든 뒤 Claude · 이미지 도구에 함께 준다",
+   "(판단) 검색어를 영어로 넣는다: presentation design · infographic layout · safety poster · title slide — 주소 끝 q= 뒤에 낱말만 바꾸면 된다",
+   "(판단) 핀은 출처 · 저작권이 제각각이므로 그대로 쓰지 말고 구도 · 색 참고로만 쓴다"
+  ],
+  "howto_steps": [
+   "주소창에 https://www.pinterest.com/ideas/ 를 열고 위 줄에서 [Design]을 누른다",
+   "또는 https://www.pinterest.com/search/pins/?q=presentation%20design 처럼 q= 뒤에 영어 검색어를 넣어 연다",
+   "마음에 드는 그림 3~5장을 캡처한다(로그인 창이 뜨면 그 앞까지만)",
+   "캡처를 Claude 에 올리고 '이 그림들의 공통된 색 · 글자 배치 · 여백 규칙을 정리해 줘'라고 한다"
+  ],
+  "picks": [
+   "Design 탐색 https://www.pinterest.com/ideas/design/902065567321/",
+   "Study tips and templates 보드 https://www.pinterest.com/crafts/study-tips-and-templates/ (핀 53개 표기, 안은 미확인)"
+  ],
+  "unverified": [
+   "첫 화면 · 검색 결과 · 핀 상세 화면(스크립트 호스트 s.pinimg.com 막힘)",
+   "로그인 벽이 뜨는 지점",
+   "검색 거르기 · 비슷한 그림 찾기 기능",
+   "kr.pinterest.com(시도하지 않음)"
+  ]
+ },
+ {
+  "id": "behance",
+  "name": "Behance",
+  "url": "https://www.behance.net",
+  "checked": "partial",
+  "checked_note": "첫 화면과 /galleries 모두 HTTP 403 으로 응답했지만 글 · 메뉴 링크는 내려옴(각 약 4천 자, 링크 134 · 105개). 그림 · 스크립트 호스트(a5.behance.net · mir-s3-cdn-cf.behance.net · use.typekit.net · pps.services.adobe.com)는 막혀 작품 그림 · 거르기 창 · 검색은 확인 못 함. 확인일 2026-12-24(UTC)",
+  "one_line": "Adobe 가 운영하는 창작자 포트폴리오 모음 — 화면 문구: \"고용인과 크리에이터가 영감을 발견하는 것부터 서로 연결하는 것까지, 크리에이티브 세상을 탐색할 수 있도록 돕는 포괄적인 플랫폼\".",
+  "site_claims": [
+   "\"Behance에서 세계 최고 수준의 크리에이터 만나기\"",
+   "\"큐레이션 팀이 엄선한 돋보이는 프로젝트를 소개합니다.\"(최고의 Behance)",
+   "\"더 많은 프로젝트를 보려면 로그인 또는 등록\"",
+   "\"지금 Behance Pro로 업그레이드: … 고급 분석, 맞춤형 포트폴리오 웹 사이트 외 다수의 기능\" · \"7일 무료 체험판 시작하기\""
+  ],
+  "menus": [
+   {
+    "name": "둘러보기",
+    "ko": "작품 둘러보기",
+    "url": "https://www.behance.net/",
+    "what": "프로젝트 카드 목록(제목 · 만든 사람 · 평가 수 · 조회수 · [저장]). 위에 종류 탭과 분야 줄.",
+    "items": [
+     "Projects",
+     "People",
+     "Assets",
+     "Images",
+     "Recommended",
+     "For You",
+     "Following"
+    ]
+   },
+   {
+    "name": "분야(Creative Fields) 갤러리",
+    "ko": "분야별 추천작",
+    "url": "https://www.behance.net/galleries",
+    "what": "큐레이션 팀이 고른 분야별 갤러리.",
+    "items": [
+     "최고의 Behance (best-of-behance)",
+     "그래픽 디자인 (graphic-design)",
+     "포토그래피 (photography)",
+     "일러스트레이션 (illustration)",
+     "3D Art (3d-art)",
+     "UI/UX (ui-ux)",
+     "모션 (motion)",
+     "건축 (architecture)",
+     "제품 디자인 (product-design)",
+     "패션 (fashion)",
+     "광고 (advertising)",
+     "미술 (fine-arts)",
+     "공예 (crafts)",
+     "게임 디자인 (game-design)",
+     "사운드 (sound)"
+    ]
+   },
+   {
+    "name": "도구별 갤러리",
+    "ko": "쓴 프로그램별",
+    "url": "https://www.behance.net/galleries",
+    "what": "만든 도구로 모은 갤러리.",
+    "items": [
+     "Photoshop",
+     "Lightroom",
+     "Illustrator",
+     "InDesign",
+     "Premiere Pro",
+     "After Effects",
+     "Stock",
+     "Capture",
+     "Substance 3D Designer",
+     "Substance 3D Painter",
+     "Substance 3D Sampler",
+     "Substance 3D Stager",
+     "Fresco"
+    ]
+   },
+   {
+    "name": "하위 분야(카드에 보인 것)",
+    "ko": "세부 분야",
+    "url": "https://www.behance.net/galleries/graphic-design/branding",
+    "what": "프로젝트 카드에 붙어 나온 세부 분야 링크.",
+    "items": [
+     "브랜딩 (graphic-design/branding)",
+     "패키징 (graphic-design/packaging)",
+     "편집 (graphic-design/editorial)",
+     "타이포그라피 (graphic-design/typography)",
+     "로고 (graphic-design/logo)",
+     "리터칭 (photography/retouching)",
+     "포토그래피 (photography/photography)",
+     "일러스트레이션 (illustration/illustration)",
+     "3D 모션 (3d-art/3d-motion)",
+     "아키텍처 포토그래피 (architecture/architecture-photography)"
+    ]
+   },
+   {
+    "name": "직업",
+    "ko": "일자리 목록",
+    "url": "https://www.behance.net/joblist",
+    "what": "채용 공고(열어 보지 않음).",
+    "items": []
+   },
+   {
+    "name": "리소스",
+    "ko": "의뢰 · 자료",
+    "url": "https://www.behance.net/resources/commissions",
+    "what": "열어 보지 않음.",
+    "items": []
+   },
+   {
+    "name": "채용",
+    "ko": "프리랜서 구하기",
+    "url": "https://www.behance.net/hire",
+    "what": "'프리랜서 채용'(의뢰 올리기) — 누르지 않음.",
+    "items": []
+   },
+   {
+    "name": "무료 체험판 시작 (Behance Pro)",
+    "ko": "유료 회원",
+    "url": "https://www.behance.net/pro",
+    "what": "Behance Pro 안내 — 화면 문구로 '7일 무료 체험판'만 확인.",
+    "items": []
+   },
+   {
+    "name": "아래 줄",
+    "ko": "안내",
+    "url": "https://www.behance.net/about",
+    "what": ".",
+    "items": [
+     "Built For Creatives",
+     "Try Behance Pro",
+     "Find Inspiration",
+     "Get Hired",
+     "Sell Creative Assets",
+     "Sell Freelance Services",
+     "Find Talent",
+     "Post a Job",
+     "Graphic Designers",
+     "Photographers",
+     "Video Editors",
+     "Web Designers",
+     "Illustrators",
+     "About Behance",
+     "Adobe Portfolio",
+     "Download the App",
+     "Blog",
+     "Careers",
+     "Help Center",
+     "Contact Us",
+     "Popular Search Terms",
+     "TOU",
+     "Privacy",
+     "Community",
+     "쿠키 환경 설정"
+    ]
+   }
+  ],
+  "filters": [
+   "종류 탭: Projects · People · Assets · Images",
+   "분야 15개 · 도구 13개(위 목록)",
+   "'필터' 단추와 '이미지로 검색' 단추가 있으나 안의 값은 미확인"
+  ],
+  "free_scope": "첫 화면 · 갤러리 일부는 로그인 없이 보이고, 더 보려면 \"로그인 또는 등록\"(화면 문구). Behance Pro 는 유료(7일 무료 체험 문구) — 요금 미확인.",
+  "copy_for_ai": "복사 기능은 확인하지 못함. (판단) 프로젝트 주소나 캡처를 AI 에 참고로 준다.",
+  "use_for_us": [
+   "(판단) '그래픽 디자인 → 편집 · 타이포그라피' 갤러리에서 발표 표지 · 보고서 표지의 글자 배치를 참고",
+   "(판단) '모션' · 'After Effects' 갤러리에서 교안 표지 영상 · 장 넘김의 움직임 참고 — 본 것을 prompt-motion 의 모션 용어로 옮겨 지시",
+   "(판단) 'UI/UX' 갤러리는 업무 화면(대시보드)의 배치 참고"
+  ],
+  "howto_steps": [
+   "https://www.behance.net/galleries 를 연다",
+   "분야 줄에서 [그래픽 디자인] 또는 [UI/UX] · [모션]을 누른다",
+   "프로젝트를 열어 표지 · 본문 구성을 캡처한다(로그인 창이 뜨면 그 앞까지만)",
+   "캡처를 Claude 에 주고 색 · 글자 크기 단계 · 여백 규칙을 뽑아 달라고 한다"
+  ],
+  "picks": [
+   "최고의 Behance https://www.behance.net/galleries/best-of-behance",
+   "편집 https://www.behance.net/galleries/graphic-design/editorial",
+   "타이포그라피 https://www.behance.net/galleries/graphic-design/typography",
+   "UI/UX https://www.behance.net/galleries/ui-ux",
+   "모션 https://www.behance.net/galleries/motion"
+  ],
+  "unverified": [
+   "'필터' 창의 값(도구 · 색 · 지역 · 정렬 등)",
+   "검색 결과 화면",
+   "프로젝트 상세 구성",
+   "Behance Pro 요금 · 기능",
+   "직업 · 리소스 · 채용 메뉴 안",
+   "하위 분야 전체 목록(카드에 보인 10개만 확인)",
+   "작품 그림(그림 호스트 막힘)"
+  ]
+ },
+ {
+  "id": "dribbble",
+  "name": "Dribbble",
+  "url": "https://dribbble.com",
+  "checked": "blocked",
+  "checked_note": "AWS WAF 챌린지(HTTP 202, 본문 0자 — 챌린지 호스트 *.token.awswaf.com 요청). 한 번 다시 열었으나 같음. 우회하지 않음. 확인일 2026-12-24(UTC)",
+  "one_line": "미확인(화면을 받지 못함)",
+  "site_claims": [],
+  "menus": [],
+  "filters": [],
+  "free_scope": "미확인",
+  "copy_for_ai": "미확인",
+  "use_for_us": [],
+  "howto_steps": [],
+  "picks": [],
+  "unverified": [
+   "사이트 전체(메뉴 · 분류 · 거르기 · 요금) — 봇 차단으로 화면을 받지 못함. 사용자 PC 브라우저에서 직접 열어 확인 필요"
+  ]
+ },
+ {
+  "id": "figma",
+  "name": "Figma Community",
+  "url": "https://www.figma.com/community",
+  "checked": "browser",
+  "checked_note": "브라우저로 커뮤니티 첫 화면 · 프레젠테이션 · 디자인 템플릿 · 플러그인 화면 확인(한국어 화면 /ko-kr/ 로 열림 — 메뉴 이름은 화면의 한국어 그대로, 괄호 안은 주소의 영문). 위 메뉴의 펼침 목록은 링크로 확인. 그림 호스트(static.figma.com · s3-*.figma.com)와 통계 호스트는 실패해 미리보기 그림은 못 봄. [필터] 단추 안의 값은 열지 않음. 확인일 2026-12-24(UTC)",
+  "one_line": "Figma 사용자가 올린 디자인 파일 · 템플릿 · 플러그인 · 슬라이드 덱을 받아 쓰는 자료실 — 화면 문구 \"커뮤니티에서 만든 라이브러리, 플러그인, 아이콘 세트 등을 살펴보세요.\"",
+  "site_claims": [
+   "페이지 제목 \"Figma 커뮤니티 | 무료 디자인 파일, 플러그인 등 살펴보기\"",
+   "프레젠테이션 화면 제목 \"6,700개 이상의 무료 프레젠테이션 슬라이드 템플릿\"",
+   "항목마다 '무료' 또는 '유료' 표시 + 좋아요 수 · 사용 수(예: Mobile Product Review — 무료 · 12k · 214k)",
+   "플러그인 예: html.to.design — 유료 · 40.5k · 2.81m / Iconify — 34.8k · 4.81m"
+  ],
+  "menus": [
+   {
+    "name": "Riffs",
+    "ko": "작업 중인 아이디어 스냅샷",
+    "url": "https://www.figma.com/community/feed",
+    "what": "\"크리에이터들이 현재 작업 중인 아이디어의 스냅샷\" 피드.",
+    "items": []
+   },
+   {
+    "name": "디자인 리소스",
+    "ko": "디자인 자료",
+    "url": "https://www.figma.com/community/design-templates",
+    "what": "\"모바일 및 웹용 템플릿, UI 라이브러리 등 기타 리소스\". 아래 분류 화면으로 갈린다.",
+    "items": [
+     "디자인 템플릿 (design-templates): Certificates · 캘린더 템플릿 · 데이터 템플릿 · 모바일 앱 템플릿 · 포트폴리오 템플릿 · 이력서 템플릿",
+     "모바일 앱 템플릿 하위: 음식 배달 앱 · 모바일 UI 템플릿",
+     "UI 키트 (ui-kits) — \"컴포넌트, 색상 및 스타일 시스템\"",
+     "라이브러리 (libraries)",
+     "와이어프레임 (wireframes)",
+     "아이콘 (icons)",
+     "디자인 영감 (design-inspirations)",
+     "시각적 에셋 (visual-assets): 기기 목업(모바일 모형) · 글꼴 및 타이포그래피 · 삽화 라이브러리 · 모양 및 색상 · 스톡 사진",
+     "Zoom 배경 (zoom-background-templates)",
+     "교육 (education): 수업 활동 · 디자인 튜토리얼 · 수업 계획",
+     "소프트웨어 개발 (development)"
+    ]
+   },
+   {
+    "name": "웹사이트",
+    "ko": "웹사이트 템플릿(Figma Sites)",
+    "url": "https://www.figma.com/community/website-templates?editor_type=sites",
+    "what": "\"Figma에서 바로 꿈의 웹사이트를 디자인하고 게시할 수 있는 템플릿\".",
+    "items": [
+     "웹사이트 템플릿 (website-templates)",
+     "랜딩 페이지 템플릿",
+     "전자상거래 템플릿",
+     "챗봇 템플릿",
+     "프로필 페이지 템플릿",
+     "본 예: Modern Product Launch · Straightforward Brand Guidelines · Modern, Clean SaaS Company · Trustworthy App Download(모두 무료 표시)"
+    ]
+   },
+   {
+    "name": "에이전트 (새 알림)",
+    "ko": "Figma 에이전트용 자료",
+    "url": "https://www.figma.com/community/ai-skills",
+    "what": "Figma 의 AI 에이전트에 붙여 쓰는 것들.",
+    "items": [
+     "커넥터 (connectors): 콘텐츠 커넥터 · Dev 도구 커넥터 · 생산성 커넥터 · 리서치 커넥터 — 본 예: Amplitude · Google Drive · Mobbin · GitHub · Atlassian · Slack",
+     "스킬 (ai-skills) — \"Figma 에이전트를 위한 재사용 가능한 지침\": 브랜드 · 비평 · 디자인 시스템 · 생성 · 연구 및 전략 · 업무 흐름",
+     "스킬 본 예: usability-test-guide · camera-pan-and-zoom · create-anatomy · find-animation-opportunities · shader-starter · catch-me-up",
+     "AI 업무 흐름 (ai-workflows): 캐릭터 및 내러티브 · 아이디어 구상 · 마케팅 · 제품 및 브랜드",
+     "Figma Make (make) — \"프롬프트만으로 리믹스할 수 있는 웹 앱과 프로토타입\"",
+     "Figma Weave 도구 (tools?tab=weave) — AI 기반 도구",
+     "셰이더 (shaders): 왜곡 · 흐름 · 패턴 · 다시 칠하기 · 텍스처링",
+     "앱 (apps)"
+    ]
+   },
+   {
+    "name": "확장",
+    "ko": "플러그인 · 도구",
+    "url": "https://www.figma.com/community/plugins",
+    "what": "플러그인 화면: 추천 플러그인 탭(트렌드 · 가장 인기 있는 · 무료 플러그인 · 에이전트로 빌드됨) + '카테고리별로 탐색' + 모든 플러그인(필터 · 정렬: 인기).",
+    "items": [
+     "플러그인 카테고리: 접근성 도구(대조 검사 · 맞춤법 검사) · 편집 및 효과 · 개발 플러그인 · 파일 오거니제이션 · 가져오기 및 내보내기 · 프로토타입 및 애니메이션",
+     "디자인 도구 (design-tools): 접근성 도구 · 콘텐츠 생성 · 편집 및 효과 · 파일 구성 · 서식 및 크기 조정 · 즐거움과 창의성 · 가져오기 및 내보내기 · 제품 및 브랜드 · 프로토타입 및 애니메이션 · 스타일링",
+     "위젯 (whiteboarding?resource_type=widgets)",
+     "본 예: html.to.design(유료) · Icons8(유료) · Remove BG(유료) · Mockup Plugin(유료) · Material Design Icons(유료) · Iconify · Lorem Ipsum · Content Reel · Feather Icons"
+    ]
+   },
+   {
+    "name": "화이트보딩",
+    "ko": "화이트보드(FigJam) 템플릿",
+    "url": "https://www.figma.com/community/whiteboarding",
+    "what": "\"그룹 또는 개인으로 화이트보드를 사용하세요.\"",
+    "items": [
+     "브레인스토밍 템플릿",
+     "Check-list templates",
+     "다이어그램 및 차트 템플릿",
+     "재미 & 게임 템플릿",
+     "회의 템플릿",
+     "전략 기획",
+     "워크숍 템플릿"
+    ]
+   },
+   {
+    "name": "프레젠테이션",
+    "ko": "발표 슬라이드 템플릿(Figma Slides)",
+    "url": "https://www.figma.com/community/presentations?editor_type=slides",
+    "what": "\"여러 슬라이드 템플릿과 예를 활용하여 세련되고 매력적인 프레젠테이션\". 위에 주제 꼬리표 16개, [필터] · [정렬: 인기]. 본 항목은 모두 '무료' 표시.",
+    "items": [
+     "주제 꼬리표(16): 프로페셔널 · 피치덱 · 회사 · 영업 · 제품 · 비즈니스 · 마케팅 · 모던 · 인터랙티브 · Backgrounds · Education · 조사 · 키노트 · 의제 · Introduction · 스크립트",
+     "인기순 본 항목(무료 · 좋아요 · 사용 수): Mobile Product Review(12k · 214k)",
+     "Product Review(4.8k · 162k)",
+     "Agency Pitch(6k · 125k)",
+     "Finessing UI/UX Design Presentation Template 2.0(3.9k · 120k)",
+     "Product Roadmap(3.2k · 111k)",
+     "Startup Pitch(4.5k · 107k)",
+     "Mid Mod(2.7k · 100k)",
+     "Bold Blobs(1.1k · 95.1k)",
+     "User Research Session",
+     "Voice of Customer Insights Report",
+     "Design Review",
+     "Euclidean",
+     "Project Status Template",
+     "Lush Lux",
+     "Sales Pitch",
+     "Research Readout",
+     "University course syllabus(1.4k · 54.9k)",
+     "Project Review",
+     "Clean Zine",
+     "How To Use Figma Slides",
+     "Marketing Strategy",
+     "Eigengrau",
+     "Brand Guidelines",
+     "Paper Pieces",
+     "Conference Talk",
+     "Casual yet professional",
+     "Research Report",
+     "All-Hands Meeting",
+     "Team Meet Template",
+     "Two Tone",
+     "Digital Contrast"
+    ]
+   },
+   {
+    "name": "Figma Buzz · 인쇄물/소셜 템플릿",
+    "ko": "홍보물 템플릿",
+    "url": "https://www.figma.com/community/social-media-templates?editor_type=buzz",
+    "what": "\"샘플 에셋과 템플릿\" — 홍보물 종류별.",
+    "items": [
+     "소셜 미디어: Facebook · Instagram · LinkedIn · Pinterest · Spotify · TikTok · X/Twitter · YouTube · 웹 및 소셜 광고",
+     "배너 · 카드 · 전단지 · 초대 · 인보이스 · 레터헤드 · 이름표 · 원 페이저 · 포스터 · Certificates · 캘린더 템플릿"
+    ]
+   },
+   {
+    "name": "추천 크리에이터 · Figma 파트너",
+    "ko": "만든 사람 · 공식 제공처",
+    "url": "https://www.figma.com/community/partners",
+    "what": "파트너: Apple(@apple) · Material Design(@materialdesign) · Figma Community(@figma).",
+    "items": [
+     "모든 파트너 보기",
+     "추천 크리에이터"
+    ]
+   },
+   {
+    "name": "로그인 / 가입",
+    "ko": "계정",
+    "url": "https://www.figma.com/login",
+    "what": "위 오른쪽. 누르지 않음.",
+    "items": []
+   }
+  ],
+  "filters": [
+   "[필터] 단추(프레젠테이션 화면에 '필터 2', 디자인 템플릿에 '필터 1' 표시 — 안의 값은 열지 않음)",
+   "정렬: 인기(다른 값 미확인)",
+   "주소의 거르기 값: resource_type=files / widgets, editor_type=figma / slides / sites / buzz",
+   "플러그인 탭: 트렌드 · 가장 인기 있는 · 무료 플러그인 · 에이전트로 빌드됨",
+   "항목의 무료 / 유료 표시"
+  ],
+  "free_scope": "둘러보기는 로그인 없이 됨. 항목마다 '무료' 또는 '유료'가 적혀 있음(프레젠테이션 인기 항목은 본 범위에서 모두 무료, 플러그인 인기 항목은 유료가 많음). 파일을 열어 쓰려면 Figma 계정이 필요한지 · 유료 항목의 값은 누르지 않아 미확인.",
+  "copy_for_ai": "화면에서 본 것은 [지금 사용하기] · [사용해 보기...] 단추(스킬 · 플러그인 · 커넥터)뿐 — Figma 안에서 쓰는 것이고, 프롬프트나 DESIGN.md 를 복사해 주는 기능은 보지 못함. (판단) 템플릿 화면을 캡처해 Claude 에 구성 참고로 준다.",
+  "use_for_us": [
+   "(판단) [프레젠테이션]에서 Education 꼬리표와 'University course syllabus' · 'Conference Talk' · 'Project Status Template'을 열어 교육용 · 보고용 덱의 장 구성(표지 → 목차 → 본문 → 정리)을 참고",
+   "(판단) 색 대비가 뚜렷한 덱(Two Tone · Digital Contrast · Clean Zine)의 색 수 · 제목 크기를 TAESTEP 슬라이드 기준과 견준다",
+   "(판단) [화이트보딩 → 다이어그램 및 차트 템플릿]은 절차 · 조직 도식 장의 모양 참고",
+   "(판단) [디자인 리소스 → 아이콘]에서 선 굵기가 한 가지인 아이콘 묶음을 골라 화면의 아이콘 기준으로 삼는다"
+  ],
+  "howto_steps": [
+   "https://www.figma.com/community 를 열고 위 메뉴 [프레젠테이션]을 누른다",
+   "주제 꼬리표에서 [Education] 또는 [키노트]를 누른다",
+   "'무료' 표시가 있는 덱을 눌러 미리보기의 장 구성을 본다",
+   "표지 · 목차 · 본문 장을 캡처해 Claude 에 주고 '이 덱의 장 구성과 글자 크기 단계를 우리 교안에 맞게 정리해 줘'라고 한다"
+  ],
+  "picks": [
+   "프레젠테이션 슬라이드 템플릿 https://www.figma.com/community/presentations?editor_type=slides",
+   "University course syllabus(무료 · Miggi from Figgi) — 프레젠테이션 인기 목록에서 봄",
+   "Conference Talk · All-Hands Meeting · Project Status Template(무료) — 같은 목록",
+   "수업 계획 https://www.figma.com/community/lesson-plans · 수업 활동 https://www.figma.com/community/classroom-activities",
+   "다이어그램 및 차트 템플릿 https://www.figma.com/community/diagramming",
+   "find-animation-opportunities 스킬(에이전트 → 스킬 목록에서 봄)"
+  ],
+  "unverified": [
+   "[필터] 안의 값(가격 · 만든 사람 · 편집기 종류 등)",
+   "정렬의 다른 값",
+   "항목 상세 화면 · 파일을 여는 데 계정이 필요한지",
+   "유료 항목의 값",
+   "영문 화면의 메뉴 이름(한국어 화면만 봄 — 영문은 주소로 미룸)",
+   "미리보기 그림(그림 호스트 막힘)",
+   "화이트보딩 · 아이콘 · UI 키트 화면 안의 목록"
+  ]
+ },
+ {
+  "id": "promptmotion",
+  "name": "Prompt Motion",
+  "url": "https://prompt-motion.com/",
+  "checked": "browser",
+  "checked_note": "첫 화면은 브라우저, 항목 61개(인기순 앞 60개 + Skill 항목)와 Templates · Customize · Pro · Sponsor · Blog(글 2편) · About · Terms 는 정적 HTML 로 읽음. 영상 호스트 media.prompt-motion.com 이 막혀 영상은 재생하지 못함(제목 · 태그 · 프롬프트 글만 확인). 상세는 out/E_motion.json. 확인일 2026-12-24(UTC)",
+  "one_line": "Claude · ChatGPT 로 만든 모션그래픽 영상을, 그것을 만든 프롬프트(또는 스킬)와 나란히 보여 주고 복사하게 해 주는 무료 모음 — \"The original library of AI motion graphics prompts\".",
+  "site_claims": [
+   "\"The original library of AI motion graphics prompts: motion videos made with Claude Opus and ChatGPT, each with the prompt or skill behind it, ready to copy.\"",
+   "\"Prompt Motion is a free library of AI motion graphics videos and their prompts, started on 5 October 2026\"",
+   "\"As of November 2026: 250 videos, about 20,000 visits a day and over 18,000 email subscribers\"(About) — Sponsor 화면에는 '390k+ visits in the past 30 days · 28,000+ email subscribers'",
+   "거르기 표기: Claude 246 · ChatGPT 4",
+   "\"Videos and prompts belong to their creators, linked on each entry.\""
+  ],
+  "menus": [
+   {
+    "name": "갤러리(첫 화면)",
+    "ko": "영상 모음",
+    "url": "https://prompt-motion.com/",
+    "what": "영상 카드 250개(올린 사람 @핸들 + Prompt/Skill 표시). 위에 거르기 줄과 태그 11개. 카드를 열면: 올린 사람 · X 원문 링크 · 제목 · 태그 · 프롬프트 상자([Customize] · [Copy] · Show all) · Model · Effort · Iterations · Stack · Posted.",
+    "items": [
+     "Product UI 113 — 제품 화면 · 앱/웹 출시 영상",
+     "Phone 23 — 휴대폰 화면",
+     "Charts 34 — 그래프",
+     "Diagrams 31 — 도식 · 설명 그림",
+     "Kinetic type 106 — 움직이는 글자",
+     "Shapes 43 — 도형 변형",
+     "Particles 45 — 입자",
+     "Characters 30 — 캐릭터 · 인물",
+     "Photos 25 — 사진",
+     "Music 54 — 음악에 맞춘 영상",
+     "Code 23 — 코드 화면",
+     "Filter: Prompt · Skill",
+     "Claude 246 · ChatGPT 4",
+     "Popular(정렬)",
+     "Pause previews(미리보기 멈춤)",
+     "Featured card(광고 자리, Sponsored 표시)"
+    ]
+   },
+   {
+    "name": "Templates",
+    "ko": "사이트가 다시 쓴 프롬프트",
+    "url": "https://prompt-motion.com/templates",
+    "what": "\"Prompts I wrote to be customized: every part you'd change is a field.\" 각 템플릿에 Improved prompt [Copy] · What changed(무엇을 고쳤나) · Original prompt · 그 프롬프트로 만든 영상 목록.",
+    "items": [
+     "The 3D template (/templates/realtime) — three.js 실시간 3D 용",
+     "The showreel prompt (/templates/showreel) — 가장 많이 쓰인 한 문장 프롬프트를 고쳐 쓴 판, 'The original is used in 49 videos'",
+     "More coming soon: the explainer, product film and short film templates"
+    ]
+   },
+   {
+    "name": "Customize a prompt",
+    "ko": "프롬프트 맞춤 도구",
+    "url": "https://prompt-motion.com/customize",
+    "what": "\"It's free, and your details stay in your browser.\" 템플릿이나 인기 프롬프트를 골라 칸을 채우면 내 용도에 맞춘 프롬프트를 복사할 수 있다.",
+    "items": [
+     "칸: Concept · Typeface · Palette · Length (seconds) · Tempo (BPM) · Size(1920×1080 · Landscape 16:9 등)",
+     "조절: Creativity(Safe · Balanced · Wild) · Pace(Calm · Balanced · Frantic) · Polish(Quick · Standard · Obsessive)",
+     "Most liked prompts 목록 + 태그 11개"
+    ]
+   },
+   {
+    "name": "Submit",
+    "ko": "영상 제출",
+    "url": "https://prompt-motion.com/",
+    "what": "위 메뉴 단추(누르지 않음). About: 영상은 X 게시물과 제출에서 오고 하나씩 손으로 확인 후 올린다.",
+    "items": []
+   },
+   {
+    "name": "Sponsor",
+    "ko": "광고 안내",
+    "url": "https://prompt-motion.com/sponsor",
+    "what": "광고 자리 2종과 값.",
+    "items": [
+     "Top sponsor spot — 1 a week, $1,500 / week, $5,000 for 4 weeks",
+     "Featured card — 2 a week, $750 / week, $2,500 for 4 weeks"
+    ]
+   },
+   {
+    "name": "Pro (PRO)",
+    "ko": "유료 회원(대기 명단)",
+    "url": "https://prompt-motion.com/pro",
+    "what": "\"A motion library that connects to your Claude chat\" — 아직 열리지 않음, 대기 명단만.",
+    "items": [
+     "$19 a month or $149 a year",
+     "Founding members(첫 50명) $99 a year",
+     "첫 결제 14일 안 전액 환불",
+     "\"The gallery and its prompts stay free\""
+    ]
+   },
+   {
+    "name": "Blog",
+    "ko": "분석 글",
+    "url": "https://prompt-motion.com/blog",
+    "what": "갤러리의 프롬프트를 집계해 쓴 글 6편.",
+    "items": [
+     "How to get Claude to fix its motion graphics: plan, check, fix (Nov 13, 2026)",
+     "AI explainer video prompts: what 27 examples get right and wrong",
+     "How to prompt an AI launch video: lessons from 92 real prompts",
+     "AI motion graphics prompts: what 230 real examples show",
+     "Why AI motion graphics look AI-made, and the prompt lines that fix it",
+     "Remotion vs HyperFrames vs plain HTML for AI motion graphics"
+    ]
+   },
+   {
+    "name": "아래 줄",
+    "ko": "안내 · 약관",
+    "url": "https://prompt-motion.com/about",
+    "what": ".",
+    "items": [
+     "About",
+     "Terms",
+     "Privacy",
+     "Refunds",
+     "Acceptable use",
+     "Copyright and reports",
+     "support@prompt-motion.com",
+     "Subscribe(주 1회 메일)"
+    ]
+   }
+  ],
+  "filters": [
+   "종류: Prompt / Skill",
+   "만든 AI: Claude 246 / ChatGPT 4",
+   "정렬: Popular(다른 값 미확인)",
+   "태그 11개: Product UI 113 · Phone 23 · Charts 34 · Diagrams 31 · Kinetic type 106 · Shapes 43 · Particles 45 · Characters 30 · Photos 25 · Music 54 · Code 23",
+   "낱말 검색칸은 보지 못함"
+  ],
+  "free_scope": "갤러리 · 프롬프트 복사 · 무료 템플릿 · Customize 도구는 가입 없이 무료(화면 · 약관 문구). 영상 · 프롬프트의 권리는 만든 사람에게 있고 사이트가 사용 허락을 주지 않음(\"We don't license them to you\"). 사이트가 쓴 템플릿은 상업적 이용 포함 자유, 묶음 재배포 · 판매 금지. Pro 는 유료(미출시).",
+  "copy_for_ai": "항목의 프롬프트 상자 [Copy]를 누르면 프롬프트 전문이 복사되어 Claude 에 그대로 붙일 수 있다. [Customize]를 누르면 Concept · Typeface · Palette · Length · Tempo · Size 칸을 채운 판을 복사. Skill 항목은 설치 명령 한 줄을 복사. ChatGPT 항목에는 'Open in ChatGPT'.",
+  "use_for_us": [
+   "(판단) 프롬프트를 통째로 쓰기보다 뼈대(입력 → 연출 → 박자/시간표 → 만드는 법 → 주의 → 먼저 보여 줄 것)를 TAESTEP 표지 영상 · 장 넘김 지시문의 틀로 쓴다",
+   "(판단) 금지 목록(glows · particle bursts · crossfades · bouncy easing · 구석의 작은 글자 · 템플릿처럼 보이는 것)은 우리 'AI 티 없애기' 기준과 겹친다 — 지시문 끝에 '금지 + 대신 할 것'으로 붙인다",
+   "(판단) 설명 영상 틀(문제 → 하는 일 → 3단계 → 증거 하나 → 이름)과 '과정을 처음부터 끝까지' 틀은 절차 교육 장(심폐소생술 · 공기호흡기 순서)에 맞다",
+   "(판단) 모션 용어 40개(E_motion.json)를 Claude 에게 움직임을 시킬 때의 낱말 사전으로 쓴다 — 예: mask reveal · draw · morph · push-in · hold 제한"
+  ],
+  "howto_steps": [
+   "https://prompt-motion.com/ 을 열고 태그 줄에서 [Diagrams] 나 [Charts] · [Kinetic type]을 누른다",
+   "카드를 열어 영상과 프롬프트를 함께 본다(긴 글은 Show all)",
+   "프롬프트 상자의 [Copy]를 누르거나, [Customize]로 길이 · 색 · 서체 칸을 채운 뒤 복사한다",
+   "Claude 에 붙이고 주제 · 길이 · 색만 우리 것으로 바꾼다 — 끝에 '코드를 쓰기 전에 스토리보드를 먼저 보여 줘'를 남긴다",
+   "결과가 AI 티가 나면 Blog 의 'Why AI motion graphics look AI-made' 금지 목록을 덧붙여 다시 시킨다"
+  ],
+  "picks": [
+   "Animated business explainer(5장면 설명 영상 틀) https://prompt-motion.com/alex-prompter-1ea044",
+   "Negroni recipe animation(절차를 처음부터 끝까지) https://prompt-motion.com/ror-fly-9950f1",
+   "Derivative concept explainer(개념 설명 + 내레이션) https://prompt-motion.com/linearuncle-5d2bae",
+   "History of AI timeline(연표) https://prompt-motion.com/kloss-xyz-fe0c31",
+   "TypingMind logo reveal(로고 · 표지 등장) https://prompt-motion.com/tdinh-me-815acb",
+   "Orange dot motion system(한 요소가 모든 장면을 잇기) https://prompt-motion.com/ultimaxbt-bbebf5",
+   "The showreel prompt 템플릿 https://prompt-motion.com/templates/showreel",
+   "금지 목록 글 https://prompt-motion.com/blog/make-ai-motion-graphics-look-less-ai"
+  ],
+  "unverified": [
+   "영상 자체(영상 호스트 media.prompt-motion.com 막힘) — 프롬프트 글만 확인",
+   "인기순 61번째 뒤 항목 약 190개의 프롬프트(제목 · 태그는 미확인)",
+   "정렬의 다른 값 · 검색 기능",
+   "Submit 양식",
+   "Blog 6편 중 4편 본문",
+   "Privacy · Refunds · Acceptable use 본문",
+   "항목별 좋아요 수(화면 글에서 보지 못함 — 블로그 인용 숫자만)"
+  ]
+ }
+]
