@@ -212,7 +212,38 @@ def p30(s):
     el(s, 'nm0l3')['html'] = '층마다 — 영화상영관 · 대규모점포<br>지하역사 · 지하상가'
     note(s, 30, '4칸 × 2줄을 숫자 지도로 바꿈 — 가운데 「공기호흡기」에서 왼쪽 비치 기준 네 개 · 오른쪽 장비 숫자 네 개로 뻗음. 숫자 · 문구 · 근거 · 클릭 3번 그대로.')
 
-FIX = {'tr': tr, '4': p4, '5': p5, '7': p7, '8': p8, '12': p12, '15': p15, '17': p17, '25': p25, '30': p30}
+def p28(s):
+    # 다섯 줄 문답 → 받침 다섯 개: 문제는 받침 위에, 정답 O · X 가 받침으로 떨어짐
+    put(s, H('s28-gr', 128, 664, 1664, None, 0.2, 0.3))
+    for k in range(5):
+        b = 19 + 5 * k; x = 128 + 336 * k; qs, an = 2 * k + 1, 2 * k + 2
+        drop(s, f's07{b}-l', f's07{b + 1}')
+        put(s, B(f's28-p{k}', x, 600, 316, 64, '#22344F', 14, html=str(k + 1), fs=28, color=GREY, weight=700, font='mono', step=qs, dur=0.6))
+        el(s, f's07{b + 2}').update(x=x, y=290, w=306, h=170, fs=30, lh=1.4, step=qs, delay=0.15)
+        el(s, f's07{b + 3}').update(x=x, y=466, w=302, h=128, fs=110, lh=1.1, align='center', anim='drop', step=an, weight=800)
+        ex = el(s, f's07{b + 4}'); ex['html'] = ex['html'].replace(' — ', '<br>— ') if '<br>— ' not in ex['html'] else ex['html']
+        el(s, f's07{b + 4}').update(x=x, y=690, w=306, h=200, fs=24, lh=1.5, step=an, delay=0.25, valign='top')
+    note(s, 28, '다섯 줄 문답을 받침 다섯 개로 바꿈 — 문제가 받침 위에 뜨고(홀수 클릭) 정답 O · X 가 받침으로 떨어짐(짝수 클릭), 풀이는 받침 아래. 문구 · 근거 · 클릭 10번 그대로.')
+
+def p29(s):
+    # 사진을 크게 키우고 판정 네 개를 사진 속 그 자리에 꽂음
+    drop(s, 'q2chip0-l', 'q2chip1-l', 'q2chip2-l', 'q2chip3-l')
+    PX, PY, PW, PH = 792, 262, 1000, 563
+    el(s, 'q2img').update(x=PX, y=PY, w=PW, h=PH)
+    el(s, 's0748-l').update(w=620, y=262); el(s, 's0749').update(x=128, y=282, w=620, h=100, fs=28)
+    for l, n, h, d, y in (('s0750-l', 's0751', 's0752', 's0753', 408), ('s0754-l', 's0755', 's0756', 's0757', 648)):
+        el(s, l).update(w=620, y=y); el(s, n).update(x=128, y=y + 26, w=56, h=44, fs=30)
+        el(s, h).update(x=190, y=y + 22, w=560, h=90, fs=30, lh=1.4); el(s, d).update(x=190, y=y + 112, w=560, h=120, fs=26, lh=1.5)
+    PIN = [(0.60, 0.80, 1424, 690), (0.93, 0.26, 1548, 446), (0.56, 0.36, 1098, 440), (0.74, 0.42, 1440, 536)]
+    for k, (fx, fy, tx, ty) in enumerate(PIN):
+        t = el(s, f'q2chip{k}'); c = t['color']; cx, cy = PX + PW * fx, PY + PH * fy
+        put(s, dict(id=f'q2ring{k}', type='shape', shape='ellipse', x=round(cx - 19), y=round(cy - 19), w=38, h=38, fill='rgba(8,14,26,0.55)', stroke=c, sw=4, html='', fs=24, color=WHITE, anim='pop', step=3, delay=0.2 * k))
+        put(s, R(f'q2tag{k}', tx, ty, 236, 52, 'rgba(8,14,26,0.88)', anim='fade', step=3, delay=0.1 + 0.2 * k))
+        t.update(x=tx, y=ty + 6, w=236, h=42, fs=26, align='center', weight=700, delay=0.15 + 0.2 * k)
+        s['els'] = [e for e in s['els'] if e['id'] != t['id']] + [t]
+    note(s, 29, '사진을 크게 키우고 판정 네 개(반출 · 표지 · 손상 · 개수)를 사진 속 그 자리에 고리와 꼬리표로 꽂음. 문구 · 클릭 3번 그대로.')
+
+FIX = {'tr': tr, '4': p4, '5': p5, '7': p7, '8': p8, '12': p12, '15': p15, '17': p17, '25': p25, '28': p28, '29': p29, '30': p30}
 for a in sys.argv[1:]: FIX[a](d['slides'][int(a) - 1] if a.isdigit() else None)
 open(P, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
 print('ok', sys.argv[1:])
