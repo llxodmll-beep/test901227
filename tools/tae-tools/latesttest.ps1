@@ -222,10 +222,13 @@ Start-Process $app -ArgumentList '--quit'; Start-Sleep 5
 # ── 10. 3.17 화면 쪽 오류: 오류 창([확인]) 없이 단추가 그대로 보인다 ──
 KillAll
 Remove-Item (Join-Path $data 'error.log') -ErrorAction SilentlyContinue
+Remove-Item (Join-Path $data 'update.log') -ErrorAction SilentlyContinue
 Start-Process $app -ArgumentList '--crashtest-ui'; Start-Sleep 3
 $pid0 = @(Main | ForEach-Object { $_.Id })
-$box = $false
-for ($i = 0; $i -lt 24; $i++) { if ([LT]::FindWindow('#32770', 'TAE 업무 도구') -ne [IntPtr]::Zero) { $box = $true }; Start-Sleep -Milliseconds 500 }
+$box = $false; $seen = @()
+for ($i = 0; $i -lt 24; $i++) { if ([LT]::FindWindow('#32770', 'TAE 업무 도구') -ne [IntPtr]::Zero) { $box = $true }; $seen += ('' + ($i / 2) + 's:' + ((Main | ForEach-Object { $_.Id }) -join ',')); Start-Sleep -Milliseconds 500 }
+"  [ui error] main pids over time: $($seen -join ' ')"
+"--- update.log (ui error) ---"; Get-Content (Join-Path $data 'update.log') -Encoding utf8 -ErrorAction SilentlyContinue
 $el = Get-Content (Join-Path $data 'error.log') -Raw -Encoding utf8 -ErrorAction SilentlyContinue
 $pid1 = @(Main | ForEach-Object { $_.Id })
 Check ($el -match 'crashtest ui') 'ui error is written to error.log'

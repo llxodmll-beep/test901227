@@ -155,7 +155,7 @@ namespace TaeTools
                     {
                         int w = WaitHandle.WaitAny(hs);
                         if (w == 0) host.Post(() => host.Dock.SetExpanded(true));
-                        else { host.Post(() => host.Quit()); return; }
+                        else { Log("끝내기 신호를 받아 끝냄"); host.Post(() => host.Quit()); return; }
                     }
                 }));
                 th.IsBackground = true;
@@ -209,7 +209,9 @@ namespace TaeTools
                     tt.Tick += (s, e) => { tt.Stop(); try { TaePlan.Toast.Show(host.Plan, "새 판 " + Host.Version + " 로 바꿨습니다", "TAE 업무 도구가 저절로 최신 판이 되었습니다.", System.Drawing.Color.FromArgb(61, 147, 224), null); } catch { } };
                     tt.Start();
                 }
+                AppDomain.CurrentDomain.ProcessExit += (s, e) => { if (!quitLogged) Log("프로그램 끝남 (코드 " + Environment.ExitCode + ")"); };
                 Application.Run(host);
+                quitLogged = true; Log("프로그램 끝남 (보통 끝내기)");
                 GC.KeepAlive(mutex);
             }
             return 0;
@@ -227,11 +229,13 @@ namespace TaeTools
                     var d = h.Dock;
                     if (d == null || d.IsDisposed || !d.IsHandleCreated) { Log("오류 뒤 단추 창이 없어 다시 켬"); Revive(); Environment.Exit(3); return; }
                     d.Heal("error");
+                    Log("화면 쪽 오류 뒤 단추 다시 맞춤 (보임=" + d.Visible + ")");
                 }
                 catch (Exception ex) { LogError(ex, false); }
             });
         }
 
+        static volatile bool quitLogged;
         static int revivedOnce;
         /// <summary>오류로 꺼지기 직전: 설치된 판을 바로 다시 켠다(새 판은 이 판이 자리를 놓을 때까지 기다림)</summary>
         static void Revive()
