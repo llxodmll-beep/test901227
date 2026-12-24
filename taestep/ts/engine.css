@@ -326,6 +326,11 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 .ts-live .ts-slide.is-leaving[data-leave="cover"], .ts-live .ts-slide.is-leaving[data-leave="wipe"] { animation: t-hold .9s linear both; }
 .ts-live .ts-slide.is-active[data-tr="zoom"] { animation: t-zoom-in .8s cubic-bezier(.3, .7, .2, 1) both; } .ts-live .ts-slide.is-leaving[data-leave="zoom"] { animation: t-zoom-out .8s ease both; }
 .ts-live .ts-slide.is-active[data-tr="blur"] { animation: t-blur-in .9s ease both; } .ts-live .ts-slide.is-leaving[data-leave="blur"] { animation: t-blur-out .9s ease both; }
+/* 장 넘김의 가속 곡선(장의 trEase · 교안의 transitionEase, 2026-12-25) — 들어오는 장 data-tr-ease · 나가는 장 data-leave-ease. 모핑은 engine.js morph() 가 같은 값을 읽는다 */
+.ts-live .ts-slide.ts-slide.is-active[data-tr][data-tr-ease="linear"], .ts-live .ts-slide.ts-slide.is-leaving[data-leave][data-leave-ease="linear"] { animation-timing-function: linear; }
+.ts-live .ts-slide.ts-slide.is-active[data-tr][data-tr-ease="in"], .ts-live .ts-slide.ts-slide.is-leaving[data-leave][data-leave-ease="in"] { animation-timing-function: cubic-bezier(.55, 0, .9, .4); }
+.ts-live .ts-slide.ts-slide.is-active[data-tr][data-tr-ease="out"], .ts-live .ts-slide.ts-slide.is-leaving[data-leave][data-leave-ease="out"] { animation-timing-function: cubic-bezier(.1, .7, .2, 1); }
+.ts-live .ts-slide.ts-slide.is-active[data-tr][data-tr-ease="inout"], .ts-live .ts-slide.ts-slide.is-leaving[data-leave][data-leave-ease="inout"] { animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
 /* 모핑: 앞 장은 배경만 남아 흐려지고, 같은 요소는 자리 · 크기가 이어진다 */
 .ts-live .ts-slide.is-leaving[data-leave="morph"] > :not(.ts-bg) { visibility: hidden; }
 /* 2026-12-14: 부드럽게 겹치기 · 모핑은 앞 장을 그대로 둔 채 새 장이 위에서 나타난다 — 둘이 함께 흐려져 화면이 잠깐 어두워지던(깜빡임) 것을 없앰 */

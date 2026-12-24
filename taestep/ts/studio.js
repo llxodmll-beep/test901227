@@ -210,6 +210,7 @@
     const s = S(); const a = TSEdit.els(); const n = layoutSteps(); const max = maxStep(); const one = picked[0];
     const row = (e, kind) => `<div class="tl-r k-${kind}${picked.includes(e) ? ' cur' : ''}" draggable="true" data-id="${e.id}" data-kind="${kind}"><b>${kind === 'in' ? '등장' : kind === 'em' ? '강조' : '사라짐'}</b><span>${elName(e)}</span><small>${kind === 'in' ? TS.ANIMS[TS.ANIMS[e.anim] ? e.anim : 'rise'] : kind === 'em' ? TS.EMPHS[e.emph] : TS.EXITS[TS.EXITS[e.exitAnim] ? e.exitAnim : 'fade']}</small></div>`;
     let h = `<label class="f"><span>이 장으로 넘어올 때 (장 넘김)</span><select id="mTr"><option value="">교안 기본값 — ${TS.TRANSITIONS[TS.trOf(deck, {})]}</option>${Object.entries(TS.TRANSITIONS).map(([k, v]) => `<option value="${k}"${s.tr === k ? ' selected' : ''}>${v}</option>`).join('')}</select><small>모핑: 장을 복제(Ctrl+Shift+D)한 뒤 요소를 옮기거나 크기를 바꾸면, 넘어올 때 같은 요소가 부드럽게 이동합니다. 발표(▶)에서 확인하세요.</small></label>
+      <label class="f"><span>장 넘김의 빠르기 변화 <small>출발 · 멈춤의 가속</small></span><select id="mTrEase"${TS.trOf(deck, s) === 'none' ? ' disabled' : ''}><option value="">${TS.EASES[deck.transitionEase] && deck.transitionEase !== 'back' ? '교안 기본값 — ' + TS.EASES[deck.transitionEase] : '효과 기본'}</option>${Object.entries(TS.EASES).filter(([k]) => k !== 'back').map(([k, v]) => `<option value="${k}"${s.trEase === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
       ${n ? `<label class="f"><span>장 유형 항목의 등장 효과 <small>클릭마다 나오는 카드 · 항목 · 숫자</small></span><select id="mIa"><option value="">기본 (튀어 오르듯)</option>${Object.entries(TS.ANIMS).map(([k, v]) => `<option value="${k}"${s.itemAnim === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>` : ''}
       <div class="bar"><button class="tb" data-mp="play">▶ 처음부터 재생</button><button class="tb" data-mp="step">한 단계 ▶</button><button class="tb" data-mp="stop">■ 멈춤</button><button class="tb" data-mp="tr" title="앞 장에서 이 장으로 넘어오는 모습을 그 자리에서 봅니다">장 넘김 보기</button></div>
       <div class="sub-h">등장 순서 <small>줄을 끌어 다른 클릭으로 옮깁니다 · 같은 클릭 안의 것은 함께 나옵니다</small></div><div id="tl" class="tl">`;
@@ -260,7 +261,7 @@
     const host = $('view'); const N = deck.slides.length; const st = document.createElement('div'); st.className = 'ts-stage ts-live tr-stage'; st.style.cssText = `position:absolute;left:0;top:0;transform:scale(${host.clientWidth / 1920});transform-origin:0 0;z-index:6`;
     const a = TS.slideEl(deck, deck.slides[cur - 1], cur - 1, N), b2 = TS.slideEl(deck, S(), cur, N); st.append(a, b2); host.appendChild(st); TS.fit(a); TS.fit(b2);
     a.dataset.tr = 'none'; TS.live(a).reset(true); a.classList.add('is-active'); const tr = TS.trOf(deck, S());
-    trPv = { st, t: setTimeout(() => { a.classList.remove('is-active'); a.dataset.leave = tr; a.classList.add('is-leaving'); b2.dataset.tr = tr; TS.live(b2).reset(false); const mo = tr === 'morph' ? TS.morph(a, b2) : null; b2.classList.toggle('morphing', !!mo); void b2.offsetWidth; b2.classList.add('is-active'); if (mo) mo.run(); trPv.t = setTimeout(stopTr, 2800); }, 900) };
+    trPv = { st, t: setTimeout(() => { a.classList.remove('is-active'); a.dataset.leave = tr; a.classList.add('is-leaving'); b2.dataset.tr = tr; { const te = TS.trEaseOf(deck, S()); if (te) { a.dataset.leaveEase = te; b2.dataset.trEase = te; } } TS.live(b2).reset(false); const mo = tr === 'morph' ? TS.morph(a, b2) : null; b2.classList.toggle('morphing', !!mo); void b2.offsetWidth; b2.classList.add('is-active'); if (mo) mo.run(); trPv.t = setTimeout(stopTr, 2800); }, 900) };
   }
   function listPanel() {
     const a = TSEdit.els();
@@ -291,7 +292,8 @@
     if (t.id === 'fLayout') { s.layout = t.value; const L = TS.LAYOUTS[s.layout]; if (L.it && !(s.items || []).length) s.items = TS.blank(s.layout).items; if (s.layout !== 'free' && !s.title && L.f.includes('title')) s.title = '제목을 입력하세요'; if (L.max && (s.items || []).length > L.max) toast(`이 유형은 항목을 ${L.max}개까지만 보여 줍니다 (나머지는 그대로 보관)`); if (s.bg) { delete s.bg.tone; delete s.bg.dim; } changed(true); panel(); }
     else if (t.id === 'fBuild') { s.build = t.checked; changed(); }
     else if (t.id === 'bgOff') { s.bg = s.bg || {}; if (t.checked) s.bg.off = true; else delete s.bg.off; changed(); }
-    else if (t.id === 'mTr') { if (t.value) s.tr = t.value; else delete s.tr; changed(); }
+    else if (t.id === 'mTr') { if (t.value) s.tr = t.value; else delete s.tr; changed(); panel(); }
+    else if (t.id === 'mTrEase') { if (t.value) s.trEase = t.value; else delete s.trEase; changed(); }
     else if (t.id === 'mIa') { if (t.value) s.itemAnim = t.value; else delete s.itemAnim; changed(); }
     else if (t.dataset.ps) { const k = t.dataset.ps; const num = /^(weight|step|emphAt|exit)$/.test(k); TSEdit.setProp({ [k]: t.value === '' ? undefined : num ? +t.value : t.value }); if (/^(step|emphAt|exit)$/.test(k)) { normSteps(); commit(true); } panel(); }
     else if (t.dataset.pb) { const k = t.dataset.pb; TSEdit.setProp({ [k]: ['head', 'values'].includes(k) ? t.checked : (t.checked ? true : undefined) }); panel(); }
@@ -629,6 +631,7 @@
     const sh = modal(`<h3>교안 설정</h3>
       <div class="grid2"><label class="f"><span>테마</span><select id="sTheme">${Object.entries(TS.THEMES).map(([k, v]) => `<option value="${k}"${TS.themeOf(deck) === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
       <label class="f"><span>장 넘김 (기본값)</span><select id="sTr">${Object.entries(TS.TRANSITIONS).map(([k, v]) => `<option value="${k}"${(deck.transition || 'fade') === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
+      <label class="f"><span>장 넘김의 빠르기 변화 (기본값)</span><select id="sTrEase"><option value="">효과 기본</option>${Object.entries(TS.EASES).filter(([k]) => k !== 'back').map(([k, v]) => `<option value="${k}"${deck.transitionEase === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
       <label class="f"><span>강조색 <small>비우면 테마 색</small></span><input id="sAccent" value="${E(deck.accent || '')}" placeholder="#4DEBFF"></label>
       <label class="f"><span>기관 이름 (표지 왼쪽 위)</span><input id="sOrg" value="${E(deck.org || '')}"></label>
       <label class="f"><span>대상</span><input id="sAud" value="${E(deck.audience || '')}" placeholder="예: 현장지휘관(소방령)"></label>
@@ -643,7 +646,7 @@
     const set = (k, v) => { if ((deck[k] || '') !== v) { if (v === '' || v === 0) delete deck[k]; else deck[k] = v; changed(true); } };
     sh.querySelector('#sTheme').onchange = e => { const now = TS.isLight({ theme: e.target.value });
       if (hasDpv() && confirm(`옮겨 온 장은 색이 박혀 있어 테마만 바꾸면 그대로입니다.\n옮겨 온 장도 모두 ${now ? '밝은' : '어두운'} 바탕으로 맞출까요?\n(바탕 · 글자 · 선의 밝기를 뒤집습니다. 강조색과 사진은 그대로 둡니다. 사진 위에 놓인 글자는 바꾼 뒤 확인해 주세요. Ctrl+Z 로 되돌릴 수 있습니다.)`)) flipTone(now ? 'light' : 'dark');
-      set('theme', e.target.value); changed(true); snapshot(); panel(); }; sh.querySelector('#sTr').onchange = e => set('transition', e.target.value);
+      set('theme', e.target.value); changed(true); snapshot(); panel(); }; sh.querySelector('#sTr').onchange = e => set('transition', e.target.value); sh.querySelector('#sTrEase').onchange = e => set('transitionEase', e.target.value);
     sh.querySelector('#mOk').onclick = () => {
       const a = sh.querySelector('#sAccent').value.trim(); set('accent', /^#[0-9a-f]{3,8}$/i.test(a) ? a : '');
       set('org', sh.querySelector('#sOrg').value.trim()); set('audience', sh.querySelector('#sAud').value.trim()); set('minutes', +sh.querySelector('#sMin').value || 0); set('footer', sh.querySelector('#sFoot').value.trim()); set('folder', sh.querySelector('#sFolder').value.trim().slice(0, 30)); closeModal(); panel();
