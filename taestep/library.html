@@ -56,6 +56,13 @@ h1{margin:0;font-size:34px;line-height:1.25;letter-spacing:-.01em}
 /* 휴대전화: 머리줄 단추 두 개를 메뉴 줄 아래 한 줄에 같은 너비로 */
 @media (max-width:599px){header.top{padding-top:8px;padding-bottom:8px;gap:8px}header.top .sp{display:none}header.top .btn{flex:1 1 calc(50% - 4px);min-height:40px;padding:0 10px;font-size:14px}}
 @media (prefers-reduced-motion:no-preference){.card{transition:border-color .15s}.card:hover{border-color:rgba(222,222,220,.55)}}
+/* 분류 줄 · 구역 제목 정리(2026-12-25) — 전체 메뉴 판과 같은 형식: 묶음 제목 · 고른 칸 = 흰 바탕 · 둥근 숫자 */
+.chips{align-items:center}.chips:not(:empty)::before{content:'분류';margin-right:4px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#9A9A9A}
+.chip{border-radius:8px;padding:0 14px;transition:background .15s,color .15s,border-color .15s}
+.chip:hover{border-color:var(--line);background:rgba(221,221,219,.09);color:#fff}
+.chip[aria-pressed=true],.chip[aria-pressed=true]:hover{background:#F8F8F6;border-color:#F8F8F6;color:#121314;font-weight:700}
+.chip .n{font-variant-numeric:tabular-nums}
+.sec{align-items:center}.sec .n{display:grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:999px;border:1px solid rgba(221,221,219,.34);font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;color:#C2C2C2}
 </style>
 <script src="ts/access.js"></script>
 <script src="ts/menu.js" data-cur="library"></script>
