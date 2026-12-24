@@ -70,12 +70,12 @@ def principle(n, N):
                 T(p, x + 110, 578, 270, 56, en, fs=30, color=NAVY, weight=800, font="mono", valign="middle", lh=1.2, step=2, anim="fade", delay=0.1 + k * 0.12),
                 T(p, x + 24, 656, 370, 76, d, fs=24, color=INK, weight=600, lh=1.35, step=2, anim="fade", delay=0.2 + k * 0.12)]
         if k < 3: els.append(T(p, x + 396, 610, 44, 60, "›", fs=44, color=MUT, weight=800, align="center", valign="middle", lh=1.0, step=2, anim="fade", delay=0.2 + k * 0.12))
-    els.append(T(p, 110, 766, 1700, 100, "TAESTEP 의 「모핑」도 같은 방식이다 — 짝은 <b>요소의 id</b> 로 찾는다. 장을 복제하면 id 가 그대로라 저절로 짝이 된다.<br>이어 주는 것은 자리 · 크기 · 기울기. 색과 글 내용은 넘기는 순간 새 장의 것으로 바뀐다.", fs=26, color=INK, weight=500, lh=1.5, step=3, anim="fade"))
+    els.append(T(p, 110, 766, 1700, 100, "TAESTEP 의 「모핑」도 같은 방식이다 — 짝은 <b>요소의 id</b> 로 찾는다. 장을 복제하면 id 가 그대로라 저절로 짝이 된다.<br>이어 주는 것은 자리 · 크기 · 기울기 · 색 · 글자 크기. 글 내용만 넘기는 순간 새 장의 것으로 바뀐다.", fs=26, color=INK, weight=500, lh=1.5, step=3, anim="fade"))
     els += D.band(p, "그래서 ‘복제한 뒤 옮긴다’가 만드는 법의 전부입니다", 4, y=892)
     return D.slide("principle", els, D.light_bg(n),
         "[말할 내용] 프로그램이 마법을 부리는 것이 아니라, 앞 장과 이 장에서 ‘같은 것’을 짝지어 자리만 이어 준다.\n[클릭] 1 짝 찾는 차례, 2 FLIP, 3 TAESTEP 에서는, 4 결론 띠.\n"
         "[출처] ① hakimel/reveal.js 의 js/controllers/autoanimate.js 원문 확인(2026-12-25): getAutoAnimatableElements 가 [data-id] → 글 요소(같은 글) → 그림 · 영상(같은 src) → 코드 순서로 짝을 찾고, 주석에 ‘FLIP animation’ 이라고 적혀 있다. 짝이 없는 요소는 기본으로 서서히 나타난다(autoAnimateUnmatched). ② FLIP(First · Last · Invert · Play) 네 낱말 풀이는 널리 알려진 설명을 옮긴 것 — 이번에 원 글을 확인하지는 않았다. ③ daniel-style/magic-slide README 확인: ‘FLIP 방식 실행기로 이웃한 장의 같은 요소를 이어 움직인다’.\n"
-        "[TAESTEP] engine.js 의 morph(a, b) — 같은 id 요소의 자리 · 크기 · 기울기를 이어 준다(색 · 글은 이어 주지 않음).\n" + SRCNOTE)
+        "[TAESTEP] engine.js 의 morph(a, b) — 같은 id 요소의 자리 · 크기 · 기울기를 이어 준다(색 · 글자 크기도 이어 준다(2026-12-25~). 글 내용은 이어 주지 않음).\n" + SRCNOTE)
 
 
 TABS = ["개요", "준비", "진행", "정리"]
@@ -113,7 +113,7 @@ def tab_slide(i):
         els += D.band(p, tips[i], 1, y=896)
         notes = ("[시연 A · %d/4] 이 장부터 4장이 한 묶음이다. 메뉴 줄(흰 띠) · 메뉴 글 4개 · 흰 내용 칸은 네 장 모두 같은 id · 같은 자리. 옅은 주황 바탕(na-pill) · 주황 밑줄(na-line) · 남색 진행 막대(na-prog)만 자리 · 길이가 다르다.\n" % (i + 1)
                  + "[클릭] 1 아래 설명 띠 → 다음 장.\n" + MORPHNOTE + "\n[내용] 훈련 시간 · 인원은 시연용 예시(실제 과정 아님).\n" + SRCNOTE)
-        return D.slide("tab%d" % i, els, D.light_bg(3), notes, trEase="inout")
+        return D.slide("tab%d" % i, els, D.light_bg(3), notes, trEase="inout", trLate=True)
     return fn
 
 for _i in range(4): D.add(tab_slide(_i))
@@ -155,7 +155,7 @@ def agenda_slide(sid, sel, done, kicker, band, notes):
                     els += [S(p, x + 50, yy, 1090, 76, PALE, radius=12, anim="rise", dur=0.45, delay=0.55 + j * 0.1),
                             T(p, x + 78, yy, 1040, 76, pt, fs=32, color=INK, weight=600, valign="middle", lh=1.25, anim="fade", delay=0.6 + j * 0.1)]
         els += D.band(p, band, 1, y=896)
-        return D.slide(sid, els, D.light_bg(1), notes + "\n" + SRCNOTE, trEase="inout")
+        return D.slide(sid, els, D.light_bg(1), notes + "\n" + SRCNOTE, trEase="inout", trLate=True)
     return fn
 
 D.add(agenda_slide("ag0", None, [], "시연 B — 목차 → 구역 표지 (1 / 4)", "네 칸짜리 목차입니다. 다음 장에서 01 칸이 커집니다",
@@ -196,7 +196,7 @@ def side_slide(i):
         els += D.band(p, ["단계가 다섯 개쯤이면 세로 메뉴가 낫습니다 — 다음 장에서 표시가 한 칸 내려갑니다", "지나온 단계에는 ✓ — 표시(밝은 칸 · 주황 선)만 내려왔습니다"][i], 1, y=896)
         return D.slide("side%d" % i, els, D.light_bg(2),
             "[시연 C · %d/2] 남색 세로 메뉴(nc-side) · 메뉴 글 5개 · 흰 내용 칸(nc-card)은 그대로, 밝은 칸(nc-mark)과 주황 선(nc-tick)만 한 칸(112) 내려간다.\n" % (i + 1) + MORPHNOTE
-            + "\n[언제] 단계가 5개 안팎이거나 이름이 길면 위쪽 줄보다 세로 메뉴가 읽기 쉽다(우리 판단). 내용 칸이 좁아지므로 글은 줄인다.\n[내용] 단계와 항목은 시연용 예시.\n" + SRCNOTE, trEase="inout")
+            + "\n[언제] 단계가 5개 안팎이거나 이름이 길면 위쪽 줄보다 세로 메뉴가 읽기 쉽다(우리 판단). 내용 칸이 좁아지므로 글은 줄인다.\n[내용] 단계와 항목은 시연용 예시.\n" + SRCNOTE, trEase="inout", trLate=True)
     return fn
 
 for _i in range(2): D.add(side_slide(_i))
@@ -245,7 +245,7 @@ def howto(n, N):
     for k, c in enumerate(cmds):
         r, col = divmod(k, 2)
         els.append(D.code(p, 110 + col * 870, 576 + r * 126, 830, 106, "“" + c + "”", fs=26, valign="middle", step=2, anim="rise", dur=0.5, delay=0.1 + k * 0.08))
-    els.append(T(p, 110, 836, 1700, 40, "모핑은 자리 · 크기 · 기울기를 이어 준다. 색 · 글자 크기 · 글 내용은 넘기는 순간 바뀌므로 같게 두거나, 색만 다른 것은 따로 겹쳐 놓는다.", fs=24, color=MUT, weight=600, step=3, anim="fade"))
+    els.append(T(p, 110, 836, 1700, 40, "모핑은 자리 · 크기 · 색 · 글자 크기를 이어 준다. [모션] 탭 「새로 나오는 것은 조금 늦게」를 켜면 새 내용이 저절로 늦게 나온다.", fs=24, color=MUT, weight=600, step=3, anim="fade"))
     els += D.band(p, "기존 교안에 넣을 때는 구역 하나(3~5장)부터 — 교안 전체를 한 번에 바꾸지 않습니다", 4, y=892)
     return D.slide("howto", els, D.light_bg(n),
         "[클릭] 1 다섯 단계, 2 지시어 네 개, 3 주의, 4 결론 띠.\n[TAESTEP] 장의 tr: \"morph\" · trEase: \"inout\"(2026-12-25 넣은 「장 넘김의 빠르기 변화」). 편집 화면 [모션] 탭 → 「이 장으로 넘어올 때」 = 모핑, 그 아래 「장 넘김의 빠르기 변화」. [장 넘김 보기] 단추로 그 자리에서 확인.\n"
@@ -272,7 +272,7 @@ def repos(n, N):
         "[클릭] 1~5 줄, 6 결론 띠.\n[원문 확인(2026-12-25 · GitHub)] hakimel/reveal.js(별 약 72,818 — js/controllers/autoanimate.js: 짝 없는 요소는 전체 길이의 0.8배 동안 · 0.2배 늦게 서서히 나타나는 것이 기본) · daniel-style/magic-slide(별 약 170 — README) · shikijs/shiki-magic-move(README: 코드 블록을 이어 움직이는 낮은 수준 라이브러리, 보통 Slidev 같은 도구와 함께 씀. 지금은 @shikijs/magic-move 로 이름이 바뀜).\n"
         "[검색 요약] PowerPoint 모핑(마이크로소프트 지원 문서: 웹용 · 2019 · Microsoft 365 에서 만들 수 있다) · Slidev(장 넘김은 transition 설정, 매직 무브는 클릭에 묶임).\n"
         "[찾지 못한 것] ‘목차 메뉴를 모핑으로 강조하는 법’을 처음부터 끝까지 다룬 공식 문서는 찾지 못했다 — 이 교안의 시연 A · B · C 는 원리를 바탕으로 우리가 만든 본보기다.\n"
-        "[엔진에 없는 것] 색 · 글자 크기까지 이어 변하는 모핑, 짝 없는 요소를 저절로 늦게 나타내기(지금은 요소마다 지연을 손으로 준다). 기록 표에 제안으로 적음.\n" + SRCNOTE)
+        "[엔진에 넣음 · 2026-12-25] 색 · 글자 크기까지 이어 변하는 모핑, 짝 없는 새 요소를 저절로 늦게 나타내기(장의 trLate — [모션] 탭 「새로 나오는 것은 조금 늦게」). 이 교안의 시연 장에 켜 두었다.\n" + SRCNOTE)
 
 
 @D.add

@@ -255,7 +255,8 @@ const TS = (() => {
     const W = Math.max(60, e.w), H = Math.max(60, e.h), fs = +e.fs || 24, kind = CHARTS[e.kind] ? e.kind : 'bar';
     const data = (e.data || []).map(r => [String(r[0] == null ? '' : r[0]), +String(r[1]).replace(/,/g, '') || 0]).slice(0, 12);
     const max = Math.max(1, ...data.map(d => d[1])); const u = E(e.unit || ''); const fmt = v => (Math.round(v * 100) / 100).toLocaleString('en-US') + u;
-    const c = col(e.color || 'accent'); let g = ''; const ca = !e.color || e.color === 'accent'; /* 강조색 그대로인 차트: 테마가 여러 색을 줄 수 있게(.ca) */
+    const hs = new Set(String(e.hi == null ? '' : e.hi).split(/[^0-9]+/).filter(Boolean).map(Number)); /* hi: 강조할 항목 번호(1부터 · 여러 개는 쉼표) — 그 막대 · 점 · 조각만 hiColor(기본 강조색), 나머지는 color(안 정했으면 회색) */
+    const c = hs.size && !e.color ? '#AAB4C8' : col(e.color || 'accent'), hc = col(e.hiColor || 'accent'), cf = i => hs.has(i + 1) ? hc : c, vw = i => hs.has(i + 1) ? 800 : 600; let g = ''; const ca = !hs.size && (!e.color || e.color === 'accent'); /* 강조색 그대로인 차트: 테마가 여러 색을 줄 수 있게(.ca) */
     if (kind === 'bar' || kind === 'line') {
       const top = fs * 1.9, bot = fs * 1.9, ph = H - top - bot, sw = W / Math.max(1, data.length), bw = Math.min(sw * .58, 150);
       g += `<line x1="0" y1="${H - bot}" x2="${W}" y2="${H - bot}" stroke="var(--line)" stroke-width="2"/>`;
@@ -263,25 +264,25 @@ const TS = (() => {
       if (kind === 'line') g += `<polyline class="cg-d" pathLength="1" points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`;
       data.forEach((d, i) => {
         const [x, y] = pts[i];
-        g += kind === 'bar' ? `<rect class="cg-y" style="--k:${i}" x="${x - bw / 2}" y="${y}" width="${bw}" height="${Math.max(0, H - bot - y)}" rx="8" fill="${c}"/>` : `<circle class="cg-p" style="--k:${i}" cx="${x}" cy="${y}" r="9" fill="var(--bg)" stroke="${c}" stroke-width="5"/>`;
-        if (e.values !== false) g += `<text class="cg-v" style="--k:${i}" x="${x}" y="${y - fs * .55}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="var(--title)">${fmt(d[1])}</text>`;
+        g += kind === 'bar' ? `<rect class="cg-y" style="--k:${i}" x="${x - bw / 2}" y="${y}" width="${bw}" height="${Math.max(0, H - bot - y)}" rx="8" fill="${cf(i)}"/>` : `<circle class="cg-p" style="--k:${i}" cx="${x}" cy="${y}" r="${hs.has(i + 1) ? 12 : 9}" fill="${hs.has(i + 1) ? hc : 'var(--bg)'}" stroke="${cf(i)}" stroke-width="5"/>`;
+        if (e.values !== false) g += `<text class="cg-v" style="--k:${i}" x="${x}" y="${y - fs * .55}" text-anchor="middle" font-size="${fs}" font-weight="${vw(i)}" fill="var(--title)">${fmt(d[1])}</text>`;
         g += `<text x="${x}" y="${H - bot + fs * 1.35}" text-anchor="middle" font-size="${fs * .86}" fill="var(--muted)">${E(d[0])}</text>`;
       });
     } else if (kind === 'hbar') {
       const lw = Math.min(W * .34, fs * 9), rh = H / Math.max(1, data.length), bh = Math.min(rh * .56, 64), pw = W - lw - fs * 4.5;
       data.forEach((d, i) => {
         const y = rh * i + rh / 2; const w = Math.max(2, pw * d[1] / max);
-        g += `<text x="${lw - 16}" y="${y + fs * .34}" text-anchor="end" font-size="${fs * .92}" fill="var(--fg)">${E(d[0])}</text><rect class="cg-x" style="--k:${i}" x="${lw}" y="${y - bh / 2}" width="${w}" height="${bh}" rx="8" fill="${c}"/>`;
-        if (e.values !== false) g += `<text class="cg-v" style="--k:${i}" x="${lw + w + 14}" y="${y + fs * .34}" font-size="${fs}" font-weight="600" fill="var(--title)">${fmt(d[1])}</text>`;
+        g += `<text x="${lw - 16}" y="${y + fs * .34}" text-anchor="end" font-size="${fs * .92}" fill="var(--fg)">${E(d[0])}</text><rect class="cg-x" style="--k:${i}" x="${lw}" y="${y - bh / 2}" width="${w}" height="${bh}" rx="8" fill="${cf(i)}"/>`;
+        if (e.values !== false) g += `<text class="cg-v" style="--k:${i}" x="${lw + w + 14}" y="${y + fs * .34}" font-size="${fs}" font-weight="${vw(i)}" fill="var(--title)">${fmt(d[1])}</text>`;
       });
     } else {
       const sum = data.reduce((a, d) => a + d[1], 0) || 1, r = Math.min(H, W * .56) / 2 - 6, cx = r + 6, cy = H / 2, ir = kind === 'donut' ? r * .58 : 0; let a0 = -Math.PI / 2;
       const op = [1, .72, .5, .34, .22, .14, .6, .42, .28, .18, .1, .08];
       data.forEach((d, i) => {
         const a1 = a0 + Math.PI * 2 * d[1] / sum, big = a1 - a0 > Math.PI ? 1 : 0, p = (a, q) => `${cx + q * Math.cos(a)},${cy + q * Math.sin(a)}`;
-        g += data.length === 1 ? `<circle class="cg-s" style="--k:${i};transform-origin:${cx}px ${cy}px" cx="${cx}" cy="${cy}" r="${r}" fill="${c}"/>` : `<path class="cg-s" style="--k:${i};transform-origin:${cx}px ${cy}px" d="M${p(a0, r)} A${r},${r} 0 ${big} 1 ${p(a1, r)} L${p(a1, ir)} ${ir ? `A${ir},${ir} 0 ${big} 0 ${p(a0, ir)}` : ''}Z" fill="${c}" opacity="${op[i]}" stroke="var(--bg)" stroke-width="3"/>`;
+        g += data.length === 1 ? `<circle class="cg-s" style="--k:${i};transform-origin:${cx}px ${cy}px" cx="${cx}" cy="${cy}" r="${r}" fill="${c}"/>` : `<path class="cg-s" style="--k:${i};transform-origin:${cx}px ${cy}px" d="M${p(a0, r)} A${r},${r} 0 ${big} 1 ${p(a1, r)} L${p(a1, ir)} ${ir ? `A${ir},${ir} 0 ${big} 0 ${p(a0, ir)}` : ''}Z" fill="${cf(i)}" opacity="${hs.has(i + 1) ? 1 : op[i]}" stroke="var(--bg)" stroke-width="3"/>`;
         const ly = cy - (data.length - 1) * fs * .8 + i * fs * 1.6;
-        g += `<rect x="${cx + r + 40}" y="${ly - fs * .62}" width="${fs * .8}" height="${fs * .8}" rx="5" fill="${c}" opacity="${op[i]}"/><text x="${cx + r + 40 + fs * 1.2}" y="${ly + fs * .1}" font-size="${fs * .92}" fill="var(--fg)">${E(d[0])}${e.values !== false ? ` <tspan font-weight="600" fill="var(--title)">${fmt(d[1])}${e.pct ? ` (${Math.round(d[1] / sum * 100)}%)` : ''}</tspan>` : ''}</text>`; a0 = a1;
+        g += `<rect x="${cx + r + 40}" y="${ly - fs * .62}" width="${fs * .8}" height="${fs * .8}" rx="5" fill="${cf(i)}" opacity="${hs.has(i + 1) ? 1 : op[i]}"/><text x="${cx + r + 40 + fs * 1.2}" y="${ly + fs * .1}" font-size="${fs * .92}" fill="var(--fg)">${E(d[0])}${e.values !== false ? ` <tspan font-weight="600" fill="var(--title)">${fmt(d[1])}${e.pct ? ` (${Math.round(d[1] / sum * 100)}%)` : ''}</tspan>` : ''}</text>`; a0 = a1;
       });
       if (ir && data.length === 1) g += `<circle cx="${cx}" cy="${cy}" r="${ir}" fill="var(--bg)"/>`;
     }
@@ -1123,12 +1124,30 @@ const TS = (() => {
       next() { if (step >= total) return false; step++; apply(step); wgSync(el, step, total); return true; }, prev() { if (step <= 0) return false; undo(step); step--; wgSync(el, step, total); return true; } });
   }
   /* 모핑: 앞 장(a)과 지금 장(b)에 같은 요소(같은 id)가 있으면 앞 장의 자리 · 크기 · 기울기에서 지금 자리로 부드럽게 옮긴다 */
+  /* 모핑 때 늦춰 둔 '새로 나오는 요소'의 지연을 되돌린다 (장에 들어올 때마다 먼저 부른다) */
+  function morphClear(b) { b.querySelectorAll('.ts-el[data-late]').forEach(y => { y.style.setProperty('--delay', y.dataset.late); delete y.dataset.late; }); }
   function morph(a, b) {
-    const pairs = [];
+    morphClear(b); const pairs = [];
     b.querySelectorAll('.ts-el.in, .ts-el.on').forEach(y => { const x = a.querySelector(`.ts-el[data-el="${y.dataset.el}"]`); const shown = x && !x.classList.contains('out') && (x.classList.contains('in') || x.classList.contains('on') || x.classList.contains('done')); // 등장하는 중이어도 이어 움직인다
       if (!shown || !y.offsetWidth || !y.offsetHeight) return;
-      const dx = (x.offsetLeft + x.offsetWidth / 2) - (y.offsetLeft + y.offsetWidth / 2), dy = (x.offsetTop + x.offsetHeight / 2) - (y.offsetTop + y.offsetHeight / 2);
-      pairs.push({ y, from: { transform: `translate(${dx}px, ${dy}px) scale(${x.offsetWidth / y.offsetWidth}, ${x.offsetHeight / y.offsetHeight})`, rotate: x.style.rotate || '0deg' }, to: { transform: 'translate(0px, 0px) scale(1, 1)', rotate: y.style.rotate || '0deg' } }); });
+      const from = { rotate: x.style.rotate || '0deg' }, to = { rotate: y.style.rotate || '0deg' }; const sub = [];
+      /* 색 · 테두리 · 모서리도 이어 변한다 (2026-12-25): 앞 장의 값에서 이 장의 값으로 */
+      const tw = (sel, props) => { const p = x.querySelector(sel), q = y.querySelector(sel); if (!p || !q) return; const a1 = getComputedStyle(p), b1 = getComputedStyle(q), f = {}, t = {}; props.forEach(k => { if (a1[k] !== b1[k]) { f[k] = a1[k]; t[k] = b1[k]; } }); if (Object.keys(f).length) sub.push({ n: q, f, t }); };
+      tw(':scope > .tx', ['color', 'backgroundColor']); tw(':scope > div.ts-shp', ['backgroundColor', 'borderTopColor', 'borderRightColor', 'borderBottomColor', 'borderLeftColor', 'borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomLeftRadius', 'borderBottomRightRadius', 'opacity']); tw(':scope > svg.ts-shp polygon', ['fill', 'stroke']);
+      const xs = x.querySelector(':scope > div.ts-shp'), ys = y.querySelector(':scope > div.ts-shp'), xt = x.querySelector(':scope > .tx:not(.sh-tx)'), yt = y.querySelector(':scope > .tx:not(.sh-tx)');
+      const fa = xt && yt ? parseFloat(getComputedStyle(xt).fontSize) : 0, fb = fa ? parseFloat(getComputedStyle(yt).fontSize) : 0;
+      if (xs && ys && !y.style.transformOrigin && !x.style.transformOrigin) { /* 네모 · 둥근 네모 · 원: 늘려 보이지 않고 실제 크기를 바꾼다 — 길이가 달라져도 모서리 · 테두리가 일그러지지 않는다 */
+        Object.assign(from, { left: x.offsetLeft + 'px', top: x.offsetTop + 'px', width: x.offsetWidth + 'px', height: x.offsetHeight + 'px' }); Object.assign(to, { left: y.offsetLeft + 'px', top: y.offsetTop + 'px', width: y.offsetWidth + 'px', height: y.offsetHeight + 'px' });
+      } else if (fa && fb && Math.abs(fa - fb) > .5) { /* 글자 크기가 다른 글: 가로세로 같은 비율로 — 글 맞춤(왼쪽 · 가운데 · 오른쪽 / 위 · 가운데 · 아래) 쪽을 붙여 움직인다 */
+        const k2 = fa / fb, cs = getComputedStyle(yt), al = cs.textAlign, jc = cs.justifyContent, W = y.offsetWidth, H = y.offsetHeight, cx = y.offsetLeft + W / 2, cy = y.offsetTop + H / 2;
+        const dx = (al === 'center' ? x.offsetLeft + x.offsetWidth / 2 : al === 'right' || al === 'end' ? x.offsetLeft + x.offsetWidth - k2 * W / 2 : x.offsetLeft + k2 * W / 2) - cx;
+        const dy = (jc === 'center' ? x.offsetTop + x.offsetHeight / 2 : jc === 'flex-end' ? x.offsetTop + x.offsetHeight - k2 * H / 2 : x.offsetTop + k2 * H / 2) - cy;
+        from.transform = `translate(${dx}px, ${dy}px) scale(${k2}, ${k2})`; to.transform = 'translate(0px, 0px) scale(1, 1)';
+      } else {
+        const dx = (x.offsetLeft + x.offsetWidth / 2) - (y.offsetLeft + y.offsetWidth / 2), dy = (x.offsetTop + x.offsetHeight / 2) - (y.offsetTop + y.offsetHeight / 2);
+        from.transform = `translate(${dx}px, ${dy}px) scale(${x.offsetWidth / y.offsetWidth}, ${x.offsetHeight / y.offsetHeight})`; to.transform = 'translate(0px, 0px) scale(1, 1)';
+      }
+      pairs.push({ y, from, to, sub }); });
     /* 장 유형의 글(같은 칸: 제목 · 부제 · 항목 n …)과 카드(같은 순서)도 자리 · 크기를 잇는다 */
     const k = (b.getBoundingClientRect().width || 1920) / 1920; const seen = new Set(); const lay = [];
     const vis = x => { for (let n = x; n && n !== a && n !== b; n = n.parentElement) if (n.hasAttribute('data-step') && !n.classList.contains('on')) return false; return true; }; // 앞 장에서 보이던 것만 (아직 안 나온 클릭 항목은 뺀다). 장이 물러난 뒤라 투명도로는 알 수 없다
@@ -1138,7 +1157,8 @@ const TS = (() => {
       const card = y.classList.contains('ts-card'); lay.push({ y, from: { transform: `translate(${(ra.left - rb.left) / k}px, ${(ra.top - rb.top) / k}px) scale(${card ? ra.width / rb.width : s}, ${card ? ra.height / rb.height : s})` } }); };
     b.querySelectorAll('.ts-body [data-f]').forEach(y => { const x = a.querySelector(`.ts-body [data-f="${y.dataset.f}"]`); if (x) link(x, y); });
     const ca = [...a.querySelectorAll('.ts-body .ts-card')], cb = [...b.querySelectorAll('.ts-body .ts-card')]; if (ca.length && ca.length === cb.length) cb.forEach((y, i) => link(ca[i], y));
-    return { count: pairs.length + lay.length, run(ms) { const o = { duration: ms || 900, easing: EASE_CSS[b.dataset.trEase] || 'cubic-bezier(.3, .7, .2, 1)' }; pairs.forEach(p => { p.y.classList.add('done'); if (p.y.animate) p.y.animate([p.from, p.to], o); });
+    return { count: pairs.length + lay.length, run(ms, late) { const o = { duration: ms || 900, easing: EASE_CSS[b.dataset.trEase] || 'cubic-bezier(.3, .7, .2, 1)' }; pairs.forEach(p => { p.y.classList.add('done'); if (p.y.animate) { p.y.animate([p.from, p.to], o); p.sub.forEach(q => q.n.animate([q.f, q.t], o)); } });
+      if (late) { const got = new Set(pairs.map(p => p.y)); b.querySelectorAll('.ts-el.in').forEach(y => { if (got.has(y) || y.dataset.late != null) return; const d0 = y.style.getPropertyValue('--delay') || '0s'; y.dataset.late = d0; y.style.setProperty('--delay', Math.round(((parseFloat(d0) || 0) + o.duration * .00025) * 1000) / 1000 + 's'); }); } /* trLate: 짝이 없는 새 요소는 이어 움직임 길이의 1/4 만큼 늦게 나타난다 */
       lay.forEach(p => { p.y.classList.add('mo'); p.y.style.transformOrigin = '0 0'; if (p.y.animate) { const an = p.y.animate([p.from, { transform: 'translate(0px, 0px) scale(1, 1)' }], o); an.onfinish = () => { p.y.style.transformOrigin = ''; }; } }); } };
   }
   const uid = () => Math.random().toString(36).slice(2, 10);
@@ -1210,5 +1230,5 @@ const TS = (() => {
     visit(el.querySelector('.ts-body')); host.remove();
     return out;
   }
-  return { cleanRaw, embedKind, embedPlayer, E, F, pad, MARK, LAYOUTS, FIELD_LABEL, ITEM_LABEL, MOTIONS, TONES, THEMES, themeOf, isLight, ANIMS, EMPHS, EXITS, EASES, TRANSITIONS, SFX, sfx, trOf, trEaseOf, live, morph, PALETTE, palette, TOKENS, col, SHAPES, MASKS, CHARTS, slideEl, fit, thumb, countUp, uid, blank, isVideo, newEl, elInner, elStyle, elHtml, clean, explode, bgOf, cssUrl };
+  return { cleanRaw, embedKind, embedPlayer, E, F, pad, MARK, LAYOUTS, FIELD_LABEL, ITEM_LABEL, MOTIONS, TONES, THEMES, themeOf, isLight, ANIMS, EMPHS, EXITS, EASES, morphClear, TRANSITIONS, SFX, sfx, trOf, trEaseOf, live, morph, PALETTE, palette, TOKENS, col, SHAPES, MASKS, CHARTS, slideEl, fit, thumb, countUp, uid, blank, isVideo, newEl, elInner, elStyle, elHtml, clean, explode, bgOf, cssUrl };
 })();
