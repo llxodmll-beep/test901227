@@ -2,6 +2,8 @@
      cfg.shot = 구간(cover · enroute · declare · sizeup · strategy · priority · deploy · assign · request · risk · safety · radio · handover · qa), cfg.cx = 화면 중심 x(1920 기준).
      원본: tools/firstin-deck/scene3d.js — 고친 뒤 tools/firstin-deck/inject.py 로 engine.js 에 다시 넣는다. 장면은 교육용 가상 예시이고 축척은 맞지 않는다 */
   WG.firstin3d = WGS.kind((K, t, step, since, cfg) => {
+    /* 해설 모드(cfg.view = 'talk'): 그 구간이 끝난 현장을 그대로 두고, 카메라만 물러나며 돌아 왼쪽에 자리 잡는다. 클릭마다 조금씩 돌고 당긴다(글은 장의 요소가 맡는다) */
+    const talk = (cfg || {}).view === 'talk', tt = t, since0 = since; if (talk) { t += 60; step = 9; since = () => 99; }
     const { g } = K, { cl, ez, lerp, rnd } = WGS, c = cfg || {}, shot = c.shot || 'qa';
     const ORDER = ['enroute', 'declare', 'sizeup', 'strategy', 'priority', 'deploy', 'assign', 'request', 'risk', 'safety', 'radio', 'handover', 'qa'];
     const INFO = shot === 'steps3' || shot === 'time30' || shot === 'bar100';
@@ -9,7 +11,7 @@
     const on = k => step >= k, a = k => cl(since(k) * 1.6), mv = (k, sec) => ez(cl(since(k) / (sec || 3)));
     const FOG = [232, 237, 243], INK = '#0F2540', RED = '#D9342B', AMB = '#E8590C', BLU = '#1C6FD0', GRN = '#2B8A3E', TEAL = '#0B9BAA';
     /* ---------- 카메라 ---------- */
-    const cam = { tx: 2, ty: 4, tz: 4, yaw: .6, pitch: .5, dist: 62, f: 1500, cx: c.cx || 660, cy: c.cy || 580 };
+    const cam = { tx: 2, ty: 4, tz: 4, yaw: .6, pitch: .5, dist: 62, f: 1500, cx: talk ? 660 : c.cx || 660, cy: talk ? 580 : c.cy || 580 };
     const P_STOP = [-3, 10.6], T_STOP = [10.5, 10.6], FIX = [12.2, 7.4], DOOR = [0, 5.1];
     let pump = { x: P_STOP[0], z: P_STOP[1], h: Math.PI }, tank = { x: T_STOP[0], z: T_STOP[1], h: Math.PI };
     if (shot === 'cover') { const u = ez(cl(t / 8.6)); pump.x = lerp(150, P_STOP[0], u); tank.x = pump.x + 14 + (1 - u) * 6; Object.assign(cam, { tx: lerp(pump.x - 14, 3, ez(cl(t / 8))), ty: lerp(3, 5, u), tz: lerp(10, 4, u), yaw: lerp(1.25, .62, u), pitch: lerp(.2, .42, u), dist: lerp(40, 58, u) }); }
@@ -34,6 +36,11 @@
     { const BASE = { declare: { tx: 2, ty: 4, tz: 5, yaw: .5, pitch: .44, dist: 50 }, sizeup: { tx: 0, ty: 5, tz: 1, yaw: .62, pitch: .5, dist: 64 }, strategy: { tx: 1, ty: 4.5, tz: 5, yaw: .42, pitch: .4, dist: 46 }, priority: { tx: 0, ty: 6, tz: 4, yaw: .2, pitch: .34, dist: 44 }, deploy: { tx: 20, ty: 0, tz: 10, yaw: .78, pitch: .7, dist: 96, cy: 560 }, assign: { tx: 10, ty: 3, tz: 6, yaw: 1.0, pitch: .52, dist: 66 }, request: { tx: 22, ty: 0, tz: 12, yaw: .85, pitch: .62, dist: 92 }, risk: { tx: -1, ty: 5, tz: 4, yaw: -.35, pitch: .42, dist: 50 }, safety: { tx: 1, ty: 5, tz: 5, yaw: .3, pitch: .42, dist: 48 }, radio: { tx: 5, ty: 3, tz: 6, yaw: .62, pitch: .5, dist: 60 }, handover: { tx: 13, ty: 2.5, tz: 8, yaw: .95, pitch: .4, dist: 40 } };
       const pv = idx >= 2 && shot !== 'orbit' && !INFO && t < 2.4 ? BASE[ORDER[idx - 1]] : null;
       if (pv) { const u = ez(cl(t / 2.4)), D = { tx: 2, ty: 4, tz: 4, cy: c.cy || 580 }; ['tx', 'ty', 'tz', 'yaw', 'pitch', 'dist', 'cy'].forEach(k => { cam[k] = lerp(pv[k] == null ? D[k] : pv[k], cam[k], u); }); } }
+    const GY = { enroute: .95, declare: .5, sizeup: .62, strategy: .42, priority: .2, deploy: .78, assign: 1, request: .85, risk: -.35, safety: .3, radio: .62, handover: .95, qa: .5 };
+    if (talk) { const k1 = ez(cl(tt / 3)), sb = n => ez(cl(since0(n) / 1.9)), s1 = sb(1), s2 = sb(2), s3 = sb(3), s4 = sb(4), D0 = cam.dist;
+      cam.yaw += .62 * k1 + .13 * s1 + .13 * s2 + .13 * s3 - .3 * s4 + .035 * Math.sin(tt * .22);
+      cam.dist = Math.max(62, Math.min(112, D0 * (1 + .42 * k1))) * (1 - .1 * s1 + .04 * s2 - .08 * s3 + .2 * s4);
+      cam.pitch = lerp(cam.pitch, Math.min(.66, cam.pitch + .1), k1); cam.cx = lerp(cam.cx, c.tcx || 372, k1); cam.cy = lerp(cam.cy, c.tcy || 640, k1); }
     const cyw = Math.cos(cam.yaw), syw = Math.sin(cam.yaw), cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
     const CP = [cam.tx + cam.dist * syw * cp, cam.ty + cam.dist * sp, cam.tz + cam.dist * cyw * cp];
     const toCam = p => { const dx = p[0] - cam.tx, dy = p[1] - cam.ty, dz = p[2] - cam.tz, x1 = dx * cyw - dz * syw, z1 = dx * syw + dz * cyw; return [x1, dy * cp - z1 * sp, cam.dist - (dy * sp + z1 * cp)]; };
@@ -127,12 +134,12 @@
       if (al < 1) items[items.length - 1].al = al; };
     /* ---------- 표시 ---------- */
     const over = [];
-    const tag = (p, s, col, al, o) => { if (al <= 0) return; o = o || {}; over.push(() => { const q = pr(p); if (!q) return; g.save(); g.globalAlpha = al; g.font = `800 ${o.fs || 26}px Pretendard, sans-serif`; const w = g.measureText(s).width + 36, h = (o.fs || 26) + 22, lift = (o.lift == null ? 78 : o.lift) + (1 - al) * 14, x = Math.max(16, Math.min((o.maxX || 1300) - w, q[0] - w / 2 + (o.dx || 0))), y = Math.max(150, Math.min(852 - h, q[1] - lift - h));
+    const tag = (p, s, col, al, o) => { if (al <= 0 || talk) return; o = o || {}; over.push(() => { const q = pr(p); if (!q) return; g.save(); g.globalAlpha = al; g.font = `800 ${o.fs || 26}px Pretendard, sans-serif`; const w = g.measureText(s).width + 36, h = (o.fs || 26) + 22, lift = (o.lift == null ? 78 : o.lift) + (1 - al) * 14, x = Math.max(16, Math.min((o.maxX || 1300) - w, q[0] - w / 2 + (o.dx || 0))), y = Math.max(150, Math.min(852 - h, q[1] - lift - h));
       g.strokeStyle = col; g.lineWidth = 3; g.beginPath(); g.moveTo(q[0], q[1]); g.lineTo(x + w / 2, y + h); g.stroke(); g.fillStyle = col; g.beginPath(); g.arc(q[0], q[1], 6, 0, 7); g.fill();
       g.fillStyle = o.fill || col; g.beginPath(); g.roundRect(x, y, w, h, 8); g.fill(); g.fillStyle = o.ink || '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, x + w / 2, y + h / 2 + 1); g.restore(); }); };
     const letter = (x, z, s, al) => { if (al <= 0) return; over.push(() => { const q = pr([x, .1, z]); if (!q) return; g.save(); g.globalAlpha = al; const r = 34; g.fillStyle = INK; g.beginPath(); g.arc(q[0], q[1], r, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 4; g.stroke(); g.font = '800 40px Pretendard, sans-serif'; g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, q[0], q[1] + 2); g.restore(); }); };
-    const waves = (p, col, al) => { if (al <= 0) return; over.push(() => { const q = pr(p); if (!q) return; g.save(); g.strokeStyle = col; g.lineWidth = 4; for (let i = 0; i < 3; i++) { const u = (t * .8 + i / 3) % 1; g.globalAlpha = al * (1 - u); g.beginPath(); g.arc(q[0], q[1], 14 + u * 60, 0, 7); g.stroke(); } g.restore(); }); };
-    const link = (p0, p1, col, al) => { if (al <= 0) return; over.push(() => { const A = pr(p0), B = pr(p1); if (!A || !B) return; const mx = (A[0] + B[0]) / 2, my = Math.min(A[1], B[1]) - 90; g.save(); g.globalAlpha = al; g.strokeStyle = col; g.lineWidth = 4; g.setLineDash([4, 12]); g.lineCap = 'round'; g.lineDashOffset = -t * 40; g.beginPath(); g.moveTo(A[0], A[1]); g.quadraticCurveTo(mx, my, B[0], B[1]); g.stroke(); g.restore(); }); };
+    const waves = (p, col, al) => { if (al <= 0 || talk) return; over.push(() => { const q = pr(p); if (!q) return; g.save(); g.strokeStyle = col; g.lineWidth = 4; for (let i = 0; i < 3; i++) { const u = (t * .8 + i / 3) % 1; g.globalAlpha = al * (1 - u); g.beginPath(); g.arc(q[0], q[1], 14 + u * 60, 0, 7); g.stroke(); } g.restore(); }); };
+    const link = (p0, p1, col, al) => { if (al <= 0 || talk) return; over.push(() => { const A = pr(p0), B = pr(p1); if (!A || !B) return; const mx = (A[0] + B[0]) / 2, my = Math.min(A[1], B[1]) - 90; g.save(); g.globalAlpha = al; g.strokeStyle = col; g.lineWidth = 4; g.setLineDash([4, 12]); g.lineCap = 'round'; g.lineDashOffset = -t * 40; g.beginPath(); g.moveTo(A[0], A[1]); g.quadraticCurveTo(mx, my, B[0], B[1]); g.stroke(); g.restore(); }); };
     const mark = (p, al) => { if (al <= 0) return; over.push(() => { const q = pr(p); if (!q) return; const y = q[1] - 26 + Math.sin(t * 3) * 4; g.save(); g.globalAlpha = al; g.fillStyle = TEAL; g.beginPath(); g.moveTo(q[0], y + 22); g.lineTo(q[0] - 15, y); g.lineTo(q[0] + 15, y); g.closePath(); g.fill(); g.font = '800 26px Pretendard, sans-serif'; const s = '현장지휘관', w = g.measureText(s).width + 30; g.beginPath(); g.roundRect(q[0] - w / 2, y - 46, w, 46, 8); g.fill(); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, q[0], y - 22); g.restore(); }); };
     /* ---------- 이론 장의 입체 도식(steps3 · time30 · bar100) — 바탕을 칠하지 않아 장 배경이 그대로 보인다 ---------- */
     if (INFO) { const up = (k, sec) => ez(cl(since(k) / (sec || .9))), dash = (x0, z0, x1, z1) => gp(rect(x0, z0, x1, z1), null, 'rgba(15,37,64,.22)', 2, [8, 8]);
@@ -231,7 +238,14 @@
     if (shot === 'safety') { if (on(1)) { tag([-4.6, 10.6, 5], '구조대상자 정보 공유 · 전파', AMB, a(1) * (on(3) ? 0 : 1), { lift: 110, dx: 120 }); waves(CM, AMB, a(1) * (on(2) ? 0 : .8)); } if (on(2)) tag([0, .1, 6.6], evac > 0 ? '신속동료구조팀(RIT) 대기' : '비상탈출로 확보 · 신속동료구조팀(RIT)', GRN, a(2), { lift: 170, dx: -170 }); if (on(3)) { tag([5.5, 2.6, 8.4], evac >= 1 ? '인원점검 — 4명 / 4명' : '긴급탈출 — 건물 밖 집결', BLU, a(3), { lift: 90, dx: 120 }); waves([pump.x, 3.2, pump.z], RED, a(3) * (evac >= 1 ? 0 : 1)); } }
     if (shot === 'radio') { if (on(1)) { link(CM, [DOOR[0], 2, DOOR[1]], TEAL, a(1)); waves(CM, TEAL, a(1) * .8); } if (on(2)) { link(CM, [pump.x, 3, pump.z], INK, a(2) * .7); if (p2) link(CM, [p2.x, 3, p2.z], INK, a(2) * .7); tag(CM, '무전 통제 — 지휘관 중심', INK, a(2) * (on(3) ? .4 : 1), { lift: 150 }); } if (on(3)) { waves([DOOR[0], 2, DOOR[1]], RED, a(3)); tag([DOOR[0], 2.4, DOOR[1]], '우선순위보고 — 끼어들기 허용', RED, a(3), { lift: 60, dx: -190 }); } }
     if (shot === 'handover') { const N = [13.9, 2.9, 7.8]; if (on(1) && carIn < 1) tag([lerp(90, 21.5, carIn), 2.6, 10.6], '지휘차 도착', INK, a(1), { lift: 60 }); if (on(2)) { gp(ring(13, 7.6, 2.3, 24), 'rgba(11,155,170,.18)', TEAL, 4, null, a(2)); tag([13, .1, 7.6], '대면 브리핑 — 인수 · 인계', TEAL, a(2) * (on(3) ? .4 : 1), { lift: 210, dx: -80 }); } if (on(3)) { mark(N, a(3)); waves(N, TEAL, a(3) * .8); } }
+    if (talk && c.gl) { const ry = (GY[shot] == null ? .5 : GY[shot]) + .82, R = [Math.cos(ry), 0, -Math.sin(ry)], U = [-Math.sin(ry), 0, -Math.cos(ry)], sz = cam.dist * .07, d = cam.dist * .19;
+      g.save(); g.font = '800 100px Pretendard, sans-serif'; const wd = g.measureText(c.gl).width * sz / 100; g.restore();
+      const P = [cam.tx + Math.sin(ry) * d - R[0] * wd / 2, .06, cam.tz + Math.cos(ry) * d - R[2] * wd / 2], A = pr(P), B = pr([P[0] + R[0], P[1], P[2] + R[2]]), C = pr([P[0] + U[0], P[1], P[2] + U[2]]);
+      if (A && B && C) { g.save(); g.globalAlpha = .5 * ez(cl((tt - 1.2) / 1.6)); g.transform(B[0] - A[0], B[1] - A[1], A[0] - C[0], A[1] - C[1], A[0], A[1]); g.scale(sz / 100, sz / 100); g.font = '800 100px Pretendard, sans-serif'; g.textAlign = 'left'; g.fillStyle = INK; g.fillText(c.gl, 0, 0); g.fillStyle = AMB; g.fillRect(0, 22, g.measureText(c.gl).width, 9); g.restore(); } }
     over.forEach(f => f());
+    if (talk) { const k1 = ez(cl(tt / 2.2)), F = a => `rgba(243,245,249,${a})`; let gr = g.createLinearGradient(590, 0, 790, 0); gr.addColorStop(0, F(0)); gr.addColorStop(1, F(.95 * k1)); g.fillStyle = gr; g.fillRect(590, 0, 1330, 1080);
+      gr = g.createLinearGradient(0, 0, 0, 250); gr.addColorStop(0, F(.96 * k1)); gr.addColorStop(.6, F(.8 * k1)); gr.addColorStop(1, F(0)); g.fillStyle = gr; g.fillRect(0, 0, 1920, 250);
+      gr = g.createLinearGradient(0, 960, 0, 1030); gr.addColorStop(0, F(0)); gr.addColorStop(1, F(.92 * k1)); g.fillStyle = gr; g.fillRect(0, 960, 1920, 120); }
     if (shot === 'orbit') { const gr = g.createLinearGradient(880, 0, 1240, 0); gr.addColorStop(0, 'rgba(243,245,249,1)'); gr.addColorStop(1, 'rgba(243,245,249,0)'); g.fillStyle = gr; g.fillRect(0, 0, 1240, 1080); }
-    if (shot !== 'cover' && shot !== 'orbit') { g.save(); g.font = '600 24px Pretendard, sans-serif'; g.fillStyle = 'rgba(15,37,64,.55)'; g.textAlign = 'left'; g.fillText('교육용 가상 장면 · 축척 아님', 40, 1048); g.restore(); }
+    if (shot !== 'cover' && shot !== 'orbit' && !talk) { g.save(); g.font = '600 24px Pretendard, sans-serif'; g.fillStyle = 'rgba(15,37,64,.55)'; g.textAlign = 'left'; g.fillText('교육용 가상 장면 · 축척 아님', 40, 1048); g.restore(); }
   }, 6);
