@@ -219,6 +219,20 @@ Check ([LT]::FindWindow('#32770', 'TAE 업무 도구') -eq [IntPtr]::Zero) 'no b
 "--- error.log (crashtest) ---"; $el
 Start-Process $app -ArgumentList '--quit'; Start-Sleep 5
 
+# ── 10. 3.17 화면 쪽 오류: 오류 창([확인]) 없이 단추가 그대로 보인다 ──
+KillAll
+Remove-Item (Join-Path $data 'error.log') -ErrorAction SilentlyContinue
+Start-Process $app -ArgumentList '--crashtest-ui'; Start-Sleep 3
+$pid0 = @(Main | ForEach-Object { $_.Id })
+$box = $false
+for ($i = 0; $i -lt 24; $i++) { if ([LT]::FindWindow('#32770', 'TAE 업무 도구') -ne [IntPtr]::Zero) { $box = $true }; Start-Sleep -Milliseconds 500 }
+$el = Get-Content (Join-Path $data 'error.log') -Raw -Encoding utf8 -ErrorAction SilentlyContinue
+$pid1 = @(Main | ForEach-Object { $_.Id })
+Check ($el -match 'crashtest ui') 'ui error is written to error.log'
+Check (-not $box) 'ui error: no blocking error box'
+Check ($pid0.Count -eq 1 -and $pid1.Count -eq 1 -and $pid0[0] -eq $pid1[0]) "ui error: program keeps running (before=$pid0 after=$pid1)"
+Start-Process $app -ArgumentList '--quit'; Start-Sleep 5
+
 KillAll
 "--- error.log ---\"; Get-Content (Join-Path $data 'error.log') -ErrorAction SilentlyContinue
 "LATESTTEST fails=$fails"
