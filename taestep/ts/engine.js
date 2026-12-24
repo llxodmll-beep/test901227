@@ -36,6 +36,9 @@ const TS = (() => {
   const EMPHS = { pulse: '두근(커졌다 돌아옴)', shake: '흔들기', glow: '빛나기', blink: '깜빡임', mark: '형광펜 칠하기(글 안의 ==형광== · mark)', under: '밑줄 긋기(글 안의 밑줄 u)' };
   const KEEP = { mark: 1, under: 1 }; /* 한 번 칠하면 그대로 남는 강조(되돌아와도 칠해진 채) */
   const EXITS = { fade: '서서히 사라지기', fall: '아래로 떨어지기', zoom: '작아지며 사라지기', none: '바로 사라지기' };
+  /* 가속 곡선(요소의 ease, 2026-12-24): 없으면 효과마다 정해 둔 기본 곡선. 글자마다 · 타자기 · 해독 효과에는 먹지 않는다 */
+  const EASES = { linear: '같은 빠르기 (linear)', in: '천천히 출발 (ease-in)', out: '천천히 멈추기 (ease-out)', inout: '천천히 출발 · 멈추기 (ease-in-out)', back: '살짝 넘쳤다 돌아오기 (back)' };
+  const EASE_CSS = { linear: 'linear', in: 'cubic-bezier(.55, 0, .9, .4)', out: 'cubic-bezier(.1, .7, .2, 1)', inout: 'cubic-bezier(.65, 0, .35, 1)', back: 'cubic-bezier(.3, 1.5, .5, 1)' };
   const TRANSITIONS = { fade: '부드럽게 겹치기', slide: '옆으로 밀어내기', up: '위로 밀어 올리기', cover: '옆에서 덮기', wipe: '닦아내기', zoom: '다가오며 나타나기', blur: '흐려졌다 선명하게', morph: '모핑 (같은 요소가 이동 · 변형)', none: '효과 없음' };
   const TONES = { left: '왼쪽을 어둡게', right: '오른쪽을 어둡게', bottom: '아래를 어둡게', full: '전체를 고르게', none: '덮지 않음' };
   const THEMES = { paper: '페이퍼 (흰색 · 남색) — 기본', midnight: '미드나잇 (남색 · 청록)', ember: '엠버 (검정 · 주황)', band: '밴드 (흰 바탕 · 평평한 파란 띠)', warm: '웜 (따뜻한 회색 · 숯색)', blue: '블루 리포트 (하늘색 바탕 · 둥근 흰 카드)' };
@@ -895,7 +898,7 @@ const TS = (() => {
     // 한 번만 트는 도입 영상은 발표 이외의 화면과 동작 줄이기에서 원본 사진을 쓴다.
     if (e.type === 'image' && e.vsrc && e.loop === false && !opts?.motion) e = { ...e, vsrc: '' };
     const step = Math.max(0, Math.round(+e.step || 0)); const an = ANIMS[e.anim] ? e.anim : 'rise';
-    const at = `${step ? ` data-step="${step}"` : ''} data-anim="${an}"${EMPHS[e.emph] ? ` data-emph="${e.emph}"${+e.emphAt > step ? ` data-emph-at="${Math.round(+e.emphAt)}"` : ''}` : ''}${+e.exit > step ? ` data-exit="${Math.round(+e.exit)}" data-exit-anim="${EXITS[e.exitAnim] ? e.exitAnim : 'fade'}"` : ''}`;
+    const at = `${step ? ` data-step="${step}"` : ''} data-anim="${an}"${EASES[e.ease] ? ` data-ease="${e.ease}"` : ''}${EMPHS[e.emph] ? ` data-emph="${e.emph}"${+e.emphAt > step ? ` data-emph-at="${Math.round(+e.emphAt)}"` : ''}` : ''}${+e.exit > step ? ` data-exit="${Math.round(+e.exit)}" data-exit-anim="${EXITS[e.exitAnim] ? e.exitAnim : 'fade'}"` : ''}`;
     const IDLES = { shine: 1, ripple: 1, glow: 1, travel: 1, float: 1, trace: 1, tilt: 1 };   /* tilt(2026-12-14): 카드 · 기기 사진이 천천히 입체로 기울어졌다 돌아옴, idleA = 기울기 세기 */   /* trace(2026-12-14): 글 상자 테두리에 빛나는 선이 쭉 그어진 뒤, 빛 머리가 테두리를 따라 돎 */   /* float(2026-12-14: 이모티콘 · 작은 그림이 둥둥 떠서 살짝 기울어짐, idleA = 높이) */   /* travel(가는 선 · 화살 위로 빛 점이 흐름, idleRev 면 반대 방향) */   /* 등장한 뒤에도 계속 움직임(idle): shine(빛 띠가 지나감) · ripple(테두리 물결) · glow(은은한 빛 숨쉬기) — 색 idleC(r,g,b), 반지름 idleR, 시작 idleAt(초), 주기 idleP(초) */
     const idle = (e.count === 'odo' ? ' data-cnt="odo"' : '') + (IDLES[e.idle] ? ` data-idle="${e.idle}"` : '') + (an === 'path' && e.path ? ` data-path="${E(String(e.path))}"${e.pathRot ? ' data-prot="1"' : ''}` : '') + (SFX[e.sfx] ? ` data-sfx="${e.sfx}"${e.sfxAt === 'emph' ? ' data-sfx-at="emph"' : ''}${+e.sfxVol > 0 ? ` data-sfx-vol="${Math.min(1, +e.sfxVol)}"` : ''}` : '');
     const idleSt = idle ? `--ir:${Math.max(0, +(e.idleR != null ? e.idleR : e.type === 'shape' ? (e.shape === 'ellipse' ? 9999 : e.shape === 'rect' ? 0 : (e.radius == null ? 22 : e.radius)) : e.radius || 0))}px;--ic:${/^\d{1,3},\s*\d{1,3},\s*\d{1,3}$/.test(e.idleC || '') ? e.idleC : '255,255,255'};--idd:${Math.max(0, +e.idleAt || 0)}s;--idp:${Math.max(1, +e.idleP || 8)}s;--ia:${Math.max(.05, Math.min(1, +e.idleA || .5))};${e.idleRev ? '--idr:reverse;' : ''}` : '';
@@ -969,7 +972,7 @@ const TS = (() => {
     for (let i = 0; i <= n; i++) { const a = p.getPointAtLength(L * i / n), b = p.getPointAtLength(Math.min(L, L * i / n + 1)), c = p.getPointAtLength(Math.max(0, L * i / n - 1));
       kf.push({ transform: `translate(${a.x - cx}px, ${a.y - cy}px)${rot ? ` rotate(${Math.atan2(b.y - c.y, b.x - c.x) * 180 / Math.PI}deg)` : ''}` }); }
     const fast = x.classList.contains('quick') || x.closest('.no-motion');
-    x._pa = x.animate(fast ? [kf[n], kf[n]] : kf, { duration: fast ? 1 : Math.max(.3, parseFloat(x.style.getPropertyValue('--dur')) || .8) * 1000, delay: fast ? 0 : (parseFloat(x.style.getPropertyValue('--delay')) || 0) * 1000, easing: 'cubic-bezier(.45, .05, .25, 1)', fill: 'both' });
+    x._pa = x.animate(fast ? [kf[n], kf[n]] : kf, { duration: fast ? 1 : Math.max(.3, parseFloat(x.style.getPropertyValue('--dur')) || .8) * 1000, delay: fast ? 0 : (parseFloat(x.style.getPropertyValue('--delay')) || 0) * 1000, easing: EASE_CSS[x.dataset.ease] || 'cubic-bezier(.45, .05, .25, 1)', fill: 'both' });
   }
   /* 효과음(sfx): 파일 없이 브라우저에서 합성 — 발표 화면 음량(taestep:vol)을 따른다 */
   const SFX = { siren: '사이렌 · 경보음', radio: '무전(잡음 + 삑)', ding: '딩(정답 · 알림)', buzz: '부저(오답)', whoosh: '휙(지나감)', tick: '딸깍', drum: '두둥(공개)' };
@@ -1142,5 +1145,5 @@ const TS = (() => {
     visit(el.querySelector('.ts-body')); host.remove();
     return out;
   }
-  return { cleanRaw, embedKind, embedPlayer, E, F, pad, MARK, LAYOUTS, FIELD_LABEL, ITEM_LABEL, MOTIONS, TONES, THEMES, themeOf, isLight, ANIMS, EMPHS, EXITS, TRANSITIONS, SFX, sfx, trOf, live, morph, PALETTE, palette, TOKENS, col, SHAPES, MASKS, CHARTS, slideEl, fit, thumb, countUp, uid, blank, isVideo, newEl, elInner, elStyle, elHtml, clean, explode, bgOf, cssUrl };
+  return { cleanRaw, embedKind, embedPlayer, E, F, pad, MARK, LAYOUTS, FIELD_LABEL, ITEM_LABEL, MOTIONS, TONES, THEMES, themeOf, isLight, ANIMS, EMPHS, EXITS, EASES, TRANSITIONS, SFX, sfx, trOf, live, morph, PALETTE, palette, TOKENS, col, SHAPES, MASKS, CHARTS, slideEl, fit, thumb, countUp, uid, blank, isVideo, newEl, elInner, elStyle, elHtml, clean, explode, bgOf, cssUrl };
 })();

@@ -95,10 +95,11 @@ def easing(n, N):
             t = i / 8.0
             els.append(S(p, 620 + round(1100 * f(t)), y + 66, 34, 34, ORG if hot else NAVY, shape="ellipse", step=k + 1, anim="pop", dur=0.25, delay=i * 0.1))
         els.append(T(p, 620, y + 108, 1130, 40, "같은 시간 간격으로 찍은 자리 — 점 사이가 곧 빠르기", fs=24, color=MUT, weight=600, anim="fade", delay=0.3))
-    els += D.band(p, "TAESTEP 의 등장 효과는 이미 ‘천천히 멈추기’ — 따로 고를 필요 없습니다", 3)
+        els.append(S(p, 1720 - 27, y + 83 - 27, 54, 54, "none", shape="ellipse", stroke=ORG if hot else NAVY, sw=5, step=k + 1, anim="path", path="M 637 %d L 1720 %d" % (y + 83, y + 83), ease="out" if hot else "linear", dur=2.4, delay=0.9))
+    els += D.band(p, "기본은 이미 ‘천천히 멈추기’ — 바꾸고 싶을 때만 「빠르기 변화」에서 고릅니다", 3)
     return D.slide("easing", els, D.light_bg(n),
         "[말할 내용] 점은 같은 시간 간격(0.1초)마다 찍은 위치다. 위는 간격이 같고, 아래는 끝으로 갈수록 좁아진다(= 느려진다). 아래 점의 자리는 ease-out 3차 곡선 1−(1−t)³ 으로 계산한 것.\n[클릭] 1 linear, 2 ease-out, 3 결론 띠.\n"
-        "[출처] NN/g — linear 움직임은 가속이 있는 움직임보다 부자연스럽게 보인다(검색 요약). Material Design 3 — 화면에 들어오는 요소에는 감속(emphasized decelerate) 곡선(제3자 구현 문서 요약, [확인 필요] m3.material.io 원문). TAESTEP 등장 효과의 곡선은 engine.css 의 cubic-bezier(.2, .7, .2, 1)(빠른 출발 · 느린 멈춤).\n[엔진에 없는 것] 요소마다 가속 곡선을 고르는 기능은 없다(기록 표에 제안으로 적음)." + REPLAY)
+        "[출처] NN/g — linear 움직임은 가속이 있는 움직임보다 부자연스럽게 보인다(검색 요약). Material Design 3 — 화면에 들어오는 요소에는 감속(emphasized decelerate) 곡선(제3자 구현 문서 요약, [확인 필요] m3.material.io 원문). TAESTEP 등장 효과의 곡선은 engine.css 의 cubic-bezier(.2, .7, .2, 1)(빠른 출발 · 느린 멈춤).\n[고리] 점이 다 찍힌 뒤 고리가 같은 길을 2.4초 동안 실제로 지나간다 — 위는 ease: linear, 아래는 ease: out.\n[가속 고르기] 2026-12-24 사용자 요청으로 엔진에 넣음: 요소의 ease(linear · in · out · inout · back), 편집 화면 [모션] 탭 「빠르기 변화」. 코드 A18." + REPLAY)
 
 @D.add
 def stagger(n, N):
