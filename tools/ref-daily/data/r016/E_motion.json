@@ -1,0 +1,645 @@
+{
+ "source": "https://prompt-motion.com/ — 2026-12-24(UTC) 직접 확인(첫 화면은 브라우저, 항목 61개 · 안내 페이지는 정적 HTML). 영상 파일 호스트 media.prompt-motion.com 은 막혀 영상은 재생해 보지 못함(제목 · 태그 · 프롬프트 글만 확인).",
+ "counts": {
+  "total_videos": 250,
+  "claude": 246,
+  "chatgpt": 4,
+  "skill_entries_counted": 5,
+  "note": "250 · 246 · 4 와 태그별 숫자는 화면 표기. Skill 5개는 첫 화면 목록에서 세어 봄."
+ },
+ "entry_anatomy": [
+  "올린 사람 이름 · @핸들 + View post(X 원문 링크)",
+  "제목",
+  "태그(분류) 링크",
+  "종류 표시: Prompt 또는 Skill",
+  "(있으면) A stronger version of this prompt → 사이트가 다시 쓴 템플릿",
+  "프롬프트 상자 + [Customize] · [Copy] 단추(긴 글은 Show all)",
+  "출처 줄: This prompt was taken directly from @…'s post",
+  "(ChatGPT 항목) Open in ChatGPT",
+  "메타: Model · Effort · Iterations(One-shot / A few rounds / Many rounds) · Stack(HTML · Playwright · Remotion · HyperFrames · Three.js · Manim · Blender 등) · Posted 날짜",
+  "Skill 항목: 한 줄 설명 + 설치 명령 [Copy] + View repo"
+ ],
+ "categories": [
+  {
+   "name": "Product UI",
+   "ko": "제품 화면 · 앱/웹 출시 영상",
+   "count": 113,
+   "url": "https://prompt-motion.com/tags/product-ui"
+  },
+  {
+   "name": "Phone",
+   "ko": "휴대폰 화면",
+   "count": 23,
+   "url": "https://prompt-motion.com/tags/phone"
+  },
+  {
+   "name": "Charts",
+   "ko": "그래프",
+   "count": 34,
+   "url": "https://prompt-motion.com/tags/charts"
+  },
+  {
+   "name": "Diagrams",
+   "ko": "도식 · 설명 그림",
+   "count": 31,
+   "url": "https://prompt-motion.com/tags/diagrams"
+  },
+  {
+   "name": "Kinetic type",
+   "ko": "움직이는 글자",
+   "count": 106,
+   "url": "https://prompt-motion.com/tags/kinetic-type"
+  },
+  {
+   "name": "Shapes",
+   "ko": "도형 변형",
+   "count": 43,
+   "url": "https://prompt-motion.com/tags/shapes"
+  },
+  {
+   "name": "Particles",
+   "ko": "입자",
+   "count": 45,
+   "url": "https://prompt-motion.com/tags/particles"
+  },
+  {
+   "name": "Characters",
+   "ko": "캐릭터 · 인물",
+   "count": 30,
+   "url": "https://prompt-motion.com/tags/characters"
+  },
+  {
+   "name": "Photos",
+   "ko": "사진",
+   "count": 25,
+   "url": "https://prompt-motion.com/tags/photos"
+  },
+  {
+   "name": "Music",
+   "ko": "음악에 맞춘 영상",
+   "count": 54,
+   "url": "https://prompt-motion.com/tags/music"
+  },
+  {
+   "name": "Code",
+   "ko": "코드 화면",
+   "count": 23,
+   "url": "https://prompt-motion.com/tags/code"
+  }
+ ],
+ "items": [
+  {
+   "title": "Claude motion designer showreel",
+   "url": "https://prompt-motion.com/stephanlivera-df17a2",
+   "tags": [
+    "Kinetic type",
+    "Shapes",
+    "Music"
+   ],
+   "tool": "Claude Opus 5.5 · Effort Max",
+   "type": "Prompt",
+   "prompt_structure": "한 문장짜리(약 26단어): '15초 · 역동적인 모션그래픽 · 네가 얼마나 뛰어난 모션 디자이너인지 보여 주는 쇼릴 · go all out'. 길이 + 역할(쇼릴) + 전력 지시만 있고 연출은 전부 모델에 맡김. 사이트에서 가장 많이 쓰인 프롬프트(같은 문장으로 만든 영상 49개)."
+  },
+  {
+   "title": "Shape morphing through UI states",
+   "url": "https://prompt-motion.com/twoclipping-5cba86",
+   "tags": [
+    "Product UI",
+    "Charts",
+    "Music"
+   ],
+   "tool": "Claude Opus 5.5 · HTML + Playwright",
+   "type": "Prompt",
+   "prompt_structure": "<inputs>(먼저 물어볼 것: UI 상태 8~12개 · 색 · 120BPM 곡) → <direction>(한 도형이 끊김 없이 크기 · 모서리 · 색을 바꾸며 변신, 커서가 실제로 클릭 · 드래그, 스프링 · 아주 작은 오버슛, 금지 목록) → <structure>(120BPM 7마디, 박자마다 사건: 버튼→로더→체크→…→토스트→처음으로 루프) → <build>(seek(t) 시간 함수 · 닫힌 꼴 스프링 · 서브프레임 모션 블러 · 박자마다 1프레임 검수) → <gotchas> → <start>(입력 받고 박자표 먼저 보여 주기)."
+  },
+  {
+   "title": "Photo print app launch film",
+   "url": "https://prompt-motion.com/twoclipping-221cab",
+   "tags": [
+    "Product UI",
+    "Phone",
+    "Photos",
+    "Music"
+   ],
+   "tool": "Claude Opus 5.5 · HTML + Playwright",
+   "type": "Prompt",
+   "prompt_structure": "같은 6칸 뼈대. 연출: '애플 키노트풍 출시 영상 · 2D · 원테이크 — 모든 장면은 앞 장면에서 만들어진다(페이드 · 블러 · 컷 금지)'. 글자는 마스크 선에서 솟고, 아이콘은 스프링으로 튀어나오고, 검은 도형이 화면을 채웠다 줄어들며 다음 장면이 된다. 120BPM 54박, 음악의 드롭에 확대가 정확히 떨어지게."
+  },
+  {
+   "title": "Landing page 3D scroll",
+   "url": "https://prompt-motion.com/twoclipping-d89be5",
+   "tags": [
+    "Product UI",
+    "Kinetic type"
+   ],
+   "tool": "Claude Opus 5.5 · WebGL2 + Playwright",
+   "type": "Prompt",
+   "prompt_structure": "랜딩 페이지를 바닥에 눕혀 놓고 카메라 한 대가 끊김 없이 훑는 14.5초 3D 비행. 초 단위 시간표(비행 0-8.2초 → 상승 → 위에서 전체 → 급강하 → 제목 카드), 카메라 각도 · 거리 · 요소가 떠오르는 높이(px)와 세우는 각도까지 숫자로 지정. 얕은 심도, 금지: 컷 · 크로스페이드 · 속도 급변 · 카메라 회전."
+  },
+  {
+   "title": "UGC ad generator promo",
+   "url": "https://prompt-motion.com/twoclipping-6dd14e",
+   "tags": [
+    "Product UI",
+    "Phone",
+    "Photos",
+    "Music"
+   ],
+   "tool": "Claude Opus 5.5 · HTML + Playwright",
+   "type": "Prompt",
+   "prompt_structure": "6칸 뼈대. 연출 'High-end minimal — 숏 하나에 아이디어 하나', 120BPM 10마디(마디당 2초), 첫 마디의 훅 문구가 박자마다 한 낱말씩 떨어짐. 마지막 칸이 '코드를 쓰기 전에 모든 타이밍을 박자표 위 스토리보드로 보여 달라'. 사이트 블로그가 인용한 금지 목록(shockwave rings · particle bursts · RGB split · camera shake · lens flares · neon glows · grid floors · flashing backgrounds · bouncy easing)의 출처."
+  },
+  {
+   "title": "White ball UI motion loop",
+   "url": "https://prompt-motion.com/rossaxbt-94583b",
+   "tags": [
+    "Product UI",
+    "Music"
+   ],
+   "tool": "Claude Opus 5.5 · HTML",
+   "type": "Prompt",
+   "prompt_structure": "<inputs>에 '건너뛰면 쓸 기본값'까지 적음. 10초 16:9 2D UI 영상 — 흰 공 하나가 영상 전체를 지나가며 토글→슬라이더→알림 카드→답장→키보드를 잇고, 카메라는 하나의 배치 위를 계속 이동. 마지막에 카메라가 물러나 전체를 보여 주고 첫 프레임과 맞춰 루프."
+  },
+  {
+   "title": "Ora 2 image model launch film",
+   "url": "https://prompt-motion.com/rossaxbt-3085b7",
+   "tags": [
+    "Product UI",
+    "Photos",
+    "Music"
+   ],
+   "tool": "Claude Opus 5.5 · HTML canvas + Playwright + ffmpeg",
+   "type": "Prompt",
+   "prompt_structure": "뼈대에 <script>(9줄 내레이션 틀: 'This is [name]. A [category]… built for [value]…')와 <voice>(음성 합성 · 4번 읽혀 고르기 · 쉼 줄이기 · 단어 타이밍 맞추기) 칸이 더 있음. 22초 정사각 출시 영상, 음악의 드롭 시각을 입력으로 받음. 끝에 '전체 렌더 전에 정지 화면 8장 먼저'."
+  },
+  {
+   "title": "Orange dot motion system",
+   "url": "https://prompt-motion.com/ultimaxbt-bbebf5",
+   "tags": [
+    "Kinetic type",
+    "Shapes",
+    "Music"
+   ],
+   "tool": "Claude Opus 5.5 · HTML",
+   "type": "Prompt",
+   "prompt_structure": "'주황 점 하나가 모든 장면을 잇는다' — 토글 속 점 → 글자 i 위의 점 → 스프링 그래프를 그리는 점 → 화면을 채우는 원 → 끝 카드. 금지: 스톡 영상 · 그라데이션 · 글로우 · 입자 폭발 · '화면에 이미 있는 요소와 이어지지 않는 움직임'. 약 15초, 주요 박자마다 화면 변화, 루프."
+  },
+  {
+   "title": "TechHalla kinetic type bumper",
+   "url": "https://prompt-motion.com/techhalla-90b8ec",
+   "tags": [
+    "Kinetic type"
+   ],
+   "tool": "Claude Opus 5.5",
+   "type": "Prompt",
+   "prompt_structure": "항목형 명세서: DURATION(정확히 20.00초) · LOOPABLE · FORMAT(1080×1080 · 60fps) · PALETTE(색 4개 hex, 그 밖 금지) · TYPE SYSTEM(서체 3종의 역할 · 자간) · MESSAGE(고정 문구 6개와 순서) · NARRATIVE ARC(초 구간별: 콜드 오픈→논지 A→B→증거→브랜드 고정→정착/루프) · CONCRETE TECHNIQUES · 금지(보라/파랑 네온 · 글래스모피즘 · Canva 덱 느낌)."
+  },
+  {
+   "title": "Frame by Frame launch video",
+   "url": "https://prompt-motion.com/notdwd-7de38a",
+   "tags": [
+    "Product UI",
+    "Music"
+   ],
+   "tool": "Claude Opus 5.5",
+   "type": "Prompt",
+   "prompt_structure": "가장 촘촘한 예(약 1만 자). 12초 영상을 프레임 번호(f0–f359) · 픽셀 좌표 · 불투명도 값까지 장면(S1…)별로 지정. '카메라는 멈춘 화면에서 컷하지 않는다 — 모든 숏은 이미 움직이며 들어오고(지수 ease-out) 가속하며 나간다', 블러는 속도 · 방향을 따름, 하드 컷은 박자 2프레임 앞. 끝에 '지정한 프레임의 정지 화면을 먼저 보여 달라'."
+  },
+  {
+   "title": "Launch video remake comparison",
+   "url": "https://prompt-motion.com/notdwd-c2037d",
+   "tags": [
+    "Product UI",
+    "Photos",
+    "Music"
+   ],
+   "tool": "Claude Opus 5.5",
+   "type": "Prompt",
+   "prompt_structure": "위 Frame by Frame 프롬프트와 거의 같은 프레임 단위 명세(입력에 브랜드 색이 더해짐). 제목은 「출시 영상 리메이크 비교」 — 영상은 보지 못해 무엇과 견줬는지는 미확인."
+  },
+  {
+   "title": "Voice agent landing page",
+   "url": "https://prompt-motion.com/pankajstwt-49978ed",
+   "tags": [
+    "Product UI",
+    "Music"
+   ],
+   "tool": "Claude Opus 5.5 · WebGL2",
+   "type": "Prompt",
+   "prompt_structure": "태그 없이 문단 제목으로 쓴 판: Inputs → Visual direction → Timeline(초 구간) → Motion rules(금지) → Build → '0, 1.6, 2.5, 5, 6.5, 9.3, 11초 정지 화면을 보여 주고 승인 받은 뒤 최종 렌더'."
+  },
+  {
+   "title": "Engraving-style Claude ad",
+   "url": "https://prompt-motion.com/lexnlin-038035",
+   "tags": [
+    "Kinetic type",
+    "Photos"
+   ],
+   "tool": "Claude Opus 5.5",
+   "type": "Prompt",
+   "prompt_structure": "참고 영상 첨부 + 번호 목록: 1. research(브랜드의 이전 디자인 · 쓸 사진 찾기) 2. design/direction(밝은 화면 · 빠른 템포 · 그림 위에 덧그리기) 3. rules('No slop' — 참고 영상의 부드러움 · 타이밍 · 숏 길이 · 서체를 연구하되 디자인은 바꿀 것, 모든 모프는 완벽하게) + ideas + '10시간 넘게 써도 된다'."
+  },
+  {
+   "title": "Motion techniques showreel",
+   "url": "https://prompt-motion.com/lukasersil-0ed38e",
+   "tags": [
+    "Kinetic type",
+    "Shapes",
+    "Particles"
+   ],
+   "tool": "Claude Opus 5.5 · Effort Max",
+   "type": "Prompt",
+   "prompt_structure": "한 문단. 기법 이름을 나열: kinetic typography · smooth transitions · 2D/3D · abstract geometry · fluid simulations · particles · distortion · creative masking · compositing · lighting · depth · seamless camera movement + '효과 모음이 아니라 아트 디렉팅된 느낌으로, 숏이 자연스럽게 이어지게'."
+  },
+  {
+   "title": "mdfor.dev product intro video",
+   "url": "https://prompt-motion.com/ho-ba-f3f0e9",
+   "tags": [
+    "Product UI",
+    "Code"
+   ],
+   "tool": "Claude Opus 5.5 · Effort High",
+   "type": "Prompt",
+   "prompt_structure": "쇼릴 한 문장 + 추가 조건 줄: 실제 제품 스크린샷 · 로고 사용, 음악 필수 · 움직임을 음악에 맞춤, '데모가 아니라 실제 제작물처럼', 스크린샷을 통째로 쓰지 말고 부품 · 아이콘으로 쪼개 움직이기, 'more juicy'."
+  },
+  {
+   "title": "Animated business explainer",
+   "url": "https://prompt-motion.com/alex-prompter-1ea044",
+   "tags": [
+    "Diagrams"
+   ],
+   "tool": "Claude Opus 5.5 · HTML",
+   "type": "Prompt",
+   "prompt_structure": "역할('expert motion designer') + 산출물(30초 · HTML 한 페이지) + 5장면 고정 뼈대(고객의 문제 → 내가 하는 일 → 3단계로 작동 방식 → 증거 하나 → 이름) + 빈칸 [사업 · 대상 · 색]. 설명 영상에 그대로 옮기기 쉬운 틀."
+  },
+  {
+   "title": "Negroni recipe animation",
+   "url": "https://prompt-motion.com/ror-fly-9950f1",
+   "tags": [
+    "Diagrams"
+   ],
+   "tool": "Claude Opus 5.5 · HTML",
+   "type": "Prompt",
+   "prompt_structure": "말하듯 쓴 요청: 처음(빈 잔)부터 끝(완성)까지 전 과정을 설명 영상 스타일로, 재료 · 계량을 잔에 들어가는 순간에 표시, 30초. '과정을 처음부터 끝까지 보여 준다'는 설명 영상의 기본형."
+  },
+  {
+   "title": "Recursion explained in genres",
+   "url": "https://prompt-motion.com/emollick-8661a8",
+   "tags": [
+    "Characters",
+    "Code"
+   ],
+   "tool": "Claude Opus 5.5 · One-shot",
+   "type": "Prompt",
+   "prompt_structure": "개념 설명 영상: 재귀의 단계마다 영상 스타일을 완전히 다르게, 자기 지시적이고 재치 있고 빠르게 — 형식 자체가 내용을 보여 주게 하는 한 문장 지시."
+  },
+  {
+   "title": "History of AI timeline",
+   "url": "https://prompt-motion.com/kloss-xyz-fe0c31",
+   "tags": [
+    "Diagrams",
+    "Kinetic type",
+    "Particles"
+   ],
+   "tool": "Claude Opus 5.5 · One-shot",
+   "type": "Prompt",
+   "prompt_structure": "주제만 준 한 줄: 'AI 역사의 주요 순간을 짚는 영상'. 연표형 영상의 최소 프롬프트 예."
+  },
+  {
+   "title": "Derivative concept explainer",
+   "url": "https://prompt-motion.com/linearuncle-5d2bae",
+   "tags": [
+    "Charts",
+    "Diagrams"
+   ],
+   "tool": "Claude Opus 5.5 · Manim + edge-tts",
+   "type": "Prompt",
+   "prompt_structure": "(중국어) 도구 지정(Manim) + 주제(도함수 개념) + 조건(쉽게 · 예시 포함 · 생각하게) + 내레이션 도구(edge-tts). 수업용 개념 설명 + 음성의 예."
+  },
+  {
+   "title": "TypingMind logo reveal",
+   "url": "https://prompt-motion.com/tdinh-me-815acb",
+   "tags": [
+    "Shapes"
+   ],
+   "tool": "Claude Opus 5.5",
+   "type": "Prompt",
+   "prompt_structure": "한 문장: '조각이 모여 천천히 드러나는(slow-reveal) 전환으로 마지막에 로고가 나타나는 모션 디자인 영상'. 표지 · 로고 등장에 쓸 지시어."
+  },
+  {
+   "title": "SuperX feature release teaser",
+   "url": "https://prompt-motion.com/robj3d3-b18fad",
+   "tags": [
+    "Product UI"
+   ],
+   "tool": "Claude Opus 5.5 · Effort Max",
+   "type": "Prompt",
+   "prompt_structure": "쇼릴 문장의 변형: '다음 기능 출시를 예고(tease)하는 15초 모션그래픽, go all out'. 목적 한 낱말만 바꿔 쓰는 방식."
+  },
+  {
+   "title": "MotionSites one million visitors",
+   "url": "https://prompt-motion.com/viktoroddy-98c1d8",
+   "tags": [
+    "Product UI",
+    "Charts",
+    "Code"
+   ],
+   "tool": "Claude Opus 5.5",
+   "type": "Prompt",
+   "prompt_structure": "사실 한 줄(출시 8개월 만에 월 방문 100만)을 주고 출시 영상을 요청 — 숫자 하나를 주인공으로 삼는 예."
+  },
+  {
+   "title": "Four seasons train window",
+   "url": "https://prompt-motion.com/itsolelehmann-e47532",
+   "tags": [],
+   "tool": "Claude Opus 5.5 · One-shot",
+   "type": "Prompt",
+   "prompt_structure": "장면 묘사형: 기차 창 · 아늑한 객차 · 탁자 위 커피 + 영화 이름으로 화풍 지정('Grand Budapest Hotel style')."
+  },
+  {
+   "title": "Porco Rosso sunset dogfight",
+   "url": "https://prompt-motion.com/nft-chen-5f8bb0",
+   "tags": [],
+   "tool": "Claude Opus 5.5 · Three.js · One-shot",
+   "type": "Prompt",
+   "prompt_structure": "(중국어) web3D 로 특정 영화 장면 재현: 피사체 색 · 구름 · 수면 반사 · '지브리 카메라 워크' · 화면에 쓸 글귀까지 한 문장에."
+  },
+  {
+   "title": "Beat-synced bouncing 3D ball",
+   "url": "https://prompt-motion.com/gorden-sun-041f56",
+   "tags": [
+    "Music"
+   ],
+   "tool": "Claude Opus 5.5 · Three.js",
+   "type": "Prompt",
+   "prompt_structure": "(중국어) 음악에 따라 장면 전환, 공이 떨어지며 물체에 튕기고 박자에 맞춰 물체가 켜짐 + 도구 제한('three.js 로, Blender 금지')."
+  },
+  {
+   "title": "Rally car drive in Blender",
+   "url": "https://prompt-motion.com/matthewabides-44eadb",
+   "tags": [],
+   "tool": "Claude Opus 5.6 · Effort Max · Blender",
+   "type": "Prompt",
+   "prompt_structure": "참고 영상 주소를 주고 '이런 작은 랠리 게임을 만든다, 그래픽이 가장 중요, 베끼지 말고 더 낫게, 이건 네 능력의 기준 시험이니 go all out'."
+  },
+  {
+   "title": "Marble statue music edit",
+   "url": "https://prompt-motion.com/adonis-singh-f2a4fa",
+   "tags": [
+    "Characters",
+    "Particles",
+    "Music"
+   ],
+   "tool": "ChatGPT (GPT-6.3 Astra) · A few rounds",
+   "type": "Prompt",
+   "prompt_structure": "두 번에 나눠 쓴 프롬프트: ① 곡의 구간(1:06~1:26) 지정 + '글자는 거의 쓰지 말 것 — 읽는 글이 아니라 편집 영상' ② 고쳐 달라는 2차 지시('너무 기계적 · 반복적, shake/juice 부족, 독립 검토자에게 9~10점 받을 때까지'). 항목에 'Open in ChatGPT' 링크."
+  },
+  {
+   "title": "Butterfly flight in one shot",
+   "url": "https://prompt-motion.com/gabrielchua-484521",
+   "tags": [
+    "Characters"
+   ],
+   "tool": "ChatGPT (GPT-6.3 Astra) · One-shot",
+   "type": "Prompt",
+   "prompt_structure": "'끊기지 않는 원 컨티뉴어스 숏으로 자기소개' + 제한(이미지 생성 · 스킬 금지, 마지막 프레임의 이름 말고는 화면 글자 금지) + 'Surprise me'."
+  },
+  {
+   "title": "Reddit marketing tool launch video",
+   "url": "https://prompt-motion.com/anthonyriera-9b1b2a",
+   "tags": [
+    "Product UI",
+    "Characters"
+   ],
+   "tool": "Claude Opus 5.5 · Remotion · Many rounds",
+   "type": "Skill",
+   "prompt_structure": "프롬프트 대신 Skill(설치 명령 2줄 + 저장소 링크). 설명: 제품의 디자인 시스템을 익히고, 영상에 대해 사용자를 인터뷰한 뒤 Remotion 으로 출시 영상을 만들어 렌더하는 Claude Code 스킬."
+  },
+  {
+   "title": "TasteSkill dashboard showcase",
+   "url": "https://prompt-motion.com/lexnlin-f9b3bd8",
+   "tags": [
+    "Product UI",
+    "Charts"
+   ],
+   "tool": "Claude Opus 5.5",
+   "type": "Skill",
+   "prompt_structure": "Skill 항목: 'npx skills add …' 한 줄 복사 + View repo. 설명: 코딩 에이전트에 아트 디렉션 · 실제 이미지 · 브라우저 안 점검을 주어 웹사이트 · 대시보드 · 앱 화면을 만들게 하는 디자인 스킬."
+  }
+ ],
+ "motion_terms": [
+  {
+   "term": "kinetic type / kinetic typography",
+   "ko": "움직이는 글자",
+   "meaning": "글자 자체가 주인공이 되어 박자에 맞춰 나타나고 변하는 연출"
+  },
+  {
+   "term": "morph / shape morphing",
+   "ko": "모프(변신)",
+   "meaning": "한 요소가 크기 · 모서리 둥글기 · 색을 바꾸며 다음 요소가 됨 — 컷 · 페이드 대신 쓰는 장면 잇기"
+  },
+  {
+   "term": "every shot is made out of the previous one",
+   "ko": "앞 장면에서 다음 장면이 나온다",
+   "meaning": "장면 사이를 자르거나 흐리게 넘기지 않고 도형 · 글자 · 색이 변해서 이어지게 하라는 지시"
+  },
+  {
+   "term": "one continuous take / never a cut",
+   "ko": "원테이크",
+   "meaning": "카메라가 한 번도 끊기지 않고 하나의 배치 위를 이동"
+  },
+  {
+   "term": "spring",
+   "ko": "스프링(용수철 움직임)",
+   "meaning": "목표에 탄력 있게 도착하는 움직임. '닫힌 꼴(closed-form) 스프링'은 시간만으로 계산해 다시 그려도 같게 함"
+  },
+  {
+   "term": "overshoot (a tiny overshoot at most)",
+   "ko": "오버슛(살짝 넘쳤다 돌아옴)",
+   "meaning": "목표를 조금 지나쳤다 제자리로. '아주 조금만'으로 제한해 만화 같은 튐을 막음"
+  },
+  {
+   "term": "bouncy easing (banned)",
+   "ko": "통통 튀는 가감속 — 금지 항목",
+   "meaning": "요소마다 튕기면 만화처럼 보인다고 금지 목록에 자주 오름"
+  },
+  {
+   "term": "exponential ease-out / eased in and out",
+   "ko": "지수 감속 · 부드러운 출발/도착",
+   "meaning": "빠르게 들어와 천천히 멈춤. 선형(linear) 움직임을 쓰지 말라는 뜻"
+  },
+  {
+   "term": "mask reveal / text rises out of a mask line",
+   "ko": "마스크로 드러내기",
+   "meaning": "보이지 않는 선(가림막) 뒤에서 글자가 솟아오르듯 나타남"
+  },
+  {
+   "term": "mask wipe",
+   "ko": "마스크 닦아 넘기기",
+   "meaning": "나가는 글자 모양 자체가 가림막이 되어 다음 글자를 드러냄"
+  },
+  {
+   "term": "draw (bars draw across / a chart that draws itself)",
+   "ko": "그려지며 나타나기",
+   "meaning": "선 · 막대 · 그래프가 한쪽 끝에서부터 그려짐"
+  },
+  {
+   "term": "pop (pop from zero on a spring)",
+   "ko": "톡 튀어나오기",
+   "meaning": "아이콘이 크기 0에서 스프링으로 커지며 등장"
+  },
+  {
+   "term": "letter by letter / line by line",
+   "ko": "한 글자씩 · 한 줄씩",
+   "meaning": "글자가 차례로 등장(스태거)"
+  },
+  {
+   "term": "scramble then snap",
+   "ko": "글자 뒤섞였다 맞춰지기",
+   "meaning": "글자가 무작위로 섞였다가 박자에 딱 맞춰 제자리로"
+  },
+  {
+   "term": "type on / typing",
+   "ko": "타자 치듯 나타나기",
+   "meaning": "입력창에 글이 한 글자씩 쳐짐"
+  },
+  {
+   "term": "orbit",
+   "ko": "둘레 돌기",
+   "meaning": "낱말 · 도형이 중심 요소 둘레를 돎(카메라 용어로는 대상 둘레를 도는 촬영)"
+  },
+  {
+   "term": "push-in / zoom so each state fills the frame",
+   "ko": "밀고 들어가기",
+   "meaning": "카메라가 대상으로 다가가 그 순간이 화면을 채우게 함('screen-studio style' 확대)"
+  },
+  {
+   "term": "pull back",
+   "ko": "물러나기",
+   "meaning": "카메라가 뒤로 빠지며 전체 배치를 보여 줌 — 마무리 장면에 자주"
+  },
+  {
+   "term": "dolly / crane / glide",
+   "ko": "달리 · 크레인 · 미끄러지듯 이동",
+   "meaning": "카메라를 앞뒤로(달리), 위로 넘기듯(크레인), 일정한 속도로(글라이드) 움직이는 이름 붙은 카메라 움직임"
+  },
+  {
+   "term": "rack focus / depth of field",
+   "ko": "초점 옮기기 · 얕은 심도",
+   "meaning": "가까운 것에서 먼 것으로 초점을 옮김, 초점 밖은 흐리게"
+  },
+  {
+   "term": "whip-tilt / whip pan",
+   "ko": "휙 넘기기",
+   "meaning": "카메라를 빠르게 휘둘러 다음 장면으로"
+  },
+  {
+   "term": "hard cut on the drop",
+   "ko": "드롭에 맞춘 딱 자르기",
+   "meaning": "음악이 터지는 순간에 장면을 바로 바꿈(크로스페이드와 반대)"
+  },
+  {
+   "term": "crossfade / blur-in (banned)",
+   "ko": "겹쳐 넘기기 · 흐렸다 나타나기 — 금지 항목",
+   "meaning": "'아무도 전환을 설계하지 않았을 때 나오는 것'이라며 금지"
+  },
+  {
+   "term": "beat grid / BPM / something happens on every beat",
+   "ko": "박자표",
+   "meaning": "120BPM 같은 빠르기를 정하고 박자마다 화면 변화 하나를 놓음"
+  },
+  {
+   "term": "downbeat / drop",
+   "ko": "첫 박 · 드롭",
+   "meaning": "시작을 첫 박에, 가장 큰 장면을 음악이 터지는 곳에 맞춤"
+  },
+  {
+   "term": "hook / cold open",
+   "ko": "훅 · 콜드 오픈",
+   "meaning": "첫 마디(처음 2초 안팎)에 눈을 잡는 장면"
+  },
+  {
+   "term": "end title / end card / brand lock",
+   "ko": "끝 제목 · 끝 카드",
+   "meaning": "마지막에 이름 · 로고를 고정해 보여 주는 장면"
+  },
+  {
+   "term": "loop (last frame matches the first)",
+   "ko": "루프",
+   "meaning": "마지막 프레임을 첫 프레임과 똑같이 맞춰 끊김 없이 반복"
+  },
+  {
+   "term": "hold / dead time (banned over 0.5~1s)",
+   "ko": "멈춤 · 빈 시간 — 길면 금지",
+   "meaning": "읽을 시간이 필요한 곳 말고는 화면을 세워 두지 말라는 뜻"
+  },
+  {
+   "term": "micro-breath",
+   "ko": "미세한 숨",
+   "meaning": "멈춘 화면도 1.000→1.012→1.000 처럼 아주 조금 커졌다 줄게 해 죽은 화면을 피함"
+  },
+  {
+   "term": "motion blur (subframes, tmix)",
+   "ko": "모션 블러",
+   "meaning": "빠른 움직임에 속도 · 방향을 따라 흐림을 넣음(프레임 사이를 여러 번 그려 섞음)"
+  },
+  {
+   "term": "cursor drives every change",
+   "ko": "커서가 변화를 일으킨다",
+   "meaning": "실제 클릭 · 드래그 · 길게 누르기로 화면이 바뀌게 해 UI 영상이 진짜처럼 보이게 함"
+  },
+  {
+   "term": "stretch / squash / liquid",
+   "ko": "늘어남 · 눌림 · 액체처럼",
+   "meaning": "끌려가는 쪽이 먼저 늘어나는 등 물성 있는 움직임(앞 가장자리와 뒤 가장자리에 다른 스프링)"
+  },
+  {
+   "term": "lift off / stand up toward the lens",
+   "ko": "떠오르기 · 세우기",
+   "meaning": "평면 위 카드 · 사진이 떠올라 카메라 쪽으로 일어섬(3D 훑기 영상)"
+  },
+  {
+   "term": "iris / flood and contract",
+   "ko": "조리개 · 채웠다 줄기",
+   "meaning": "조리개 날이 닫혔다 열리거나, 한 도형이 화면을 가득 채웠다 줄어들며 장면을 바꿈"
+  },
+  {
+   "term": "glow / particle burst / lens flare / camera shake / RGB split (banned)",
+   "ko": "글로우 · 입자 폭발 · 렌즈 플레어 · 화면 흔들림 · 색 분리 — 금지 항목",
+   "meaning": "'AI 가 만든 티'가 나는 장식으로 금지 목록 맨 앞에 오는 것들"
+  },
+  {
+   "term": "anything that looks like a template",
+   "ko": "템플릿처럼 보이는 것 모두(금지)",
+   "meaning": "금지 목록의 끝에 붙이는 포괄 조항 — 적지 않은 효과에도 같은 기준을 적용"
+  },
+  {
+   "term": "seek(t) / pure function of time",
+   "ko": "시간 함수로 그리기",
+   "meaning": "모든 모양을 시간 t 로만 계산(CSS 전환 · 타이머 · Math.random 금지) — 몇 번을 렌더해도 같은 화면"
+  },
+  {
+   "term": "storyboard / stills before the full render",
+   "ko": "스토리보드 · 정지 화면 먼저",
+   "meaning": "코드를 쓰기 전 박자표 · 스토리보드를, 최종 렌더 전 정지 화면 몇 장을 먼저 보여 달라는 확인 단계"
+  },
+  {
+   "term": "go all out",
+   "ko": "전력을 다해",
+   "meaning": "가장 흔한 마무리 말. 사이트 분석으로는 이 말만으로는 결과가 고르지 않음"
+  }
+ ],
+ "prompt_skeleton": "① <inputs> 먼저 물어볼 것(이름 · 문구 · 색 · 사진 · 음악, 건너뛰면 쓸 기본값) → ② <direction> 한 줄 콘셉트 + 화면 틀(길이 · 비율 · 해상도 · fps) + 색(최대 3색 + 흑백, hex) + 서체(1~3종과 역할) + 장면을 잇는 규칙('앞 장면에서 다음 장면이 나온다' · 관통하는 요소 하나) + 카메라 말투 + Banned(금지 목록) → ③ <structure> 빠르기(BPM)와 박자표 또는 초 · 프레임 시간표, 장면 이름마다 '무엇이 → 무엇으로 변하는지', 가장 센 장면의 위치, 끝 제목, 루프 → ④ <build> 만드는 법(HTML 한 파일 · seek(t) · 스프링/가감속 함수 · 모션 블러 · 소리 · 렌더 도구) → ⑤ <gotchas> 자주 틀리는 곳 → ⑥ <start> 확인 절차(스토리보드/정지 화면 먼저 보여 주고 진행). (선택 칸: <script> 내레이션 대본, <voice> 음성.) 짧은 프롬프트는 이 가운데 '길이 + 무엇을 위한 영상인지 + go all out'만 있다. ※ 사이트의 Customize 도구가 바꾸게 해 주는 칸: Concept · Typeface · Palette · Length(seconds) · Tempo(BPM) · Size + Creativity(Safe/Balanced/Wild) · Pace(Calm/Balanced/Frantic) · Polish(Quick/Standard/Obsessive).",
+ "site_findings_blog": [
+  "금지 목록이 있는 프롬프트는 230개 중 16개(12명)뿐이지만 좋아요 상위 20개 중 4개가 여기 속하고, 중앙값 좋아요 56 대 전체 7 — 사이트 블로그의 집계(제3자 주장, 표본 작음)",
+  "금지 목록에 자주 오르는 것(프롬프트 수): Glows 7 · 'Anything that looks like a template' 7 · Particle bursts 6 · Long holds/dead time 6 · Crossfades 5 · Bouncy easing 3 · Gradients 3 · 3D effects 3 · Stock footage/UI kits 3 · Text in the corners 2 · Math.random 2",
+  "렌더 방식을 밝힌 56개: Plain HTML/canvas + 헤드리스 브라우저 23 · Remotion 13 · HyperFrames 10 · Three.js 5 · 기타(Manim · Blender · Python+ffmpeg) 5",
+  "금지만 하지 말고 대신 할 것을 함께 쓰라: 'No crossfades: every scene grows out of the one before'"
+ ],
+ "terms_of_use": {
+  "free": "갤러리 · 프롬프트 복사 · 무료 템플릿 · Customize 도구는 무료, 가입 없이 열림('Anyone can open a video, copy its prompt and use it, for free')",
+  "rights": "영상 · 프롬프트는 만든 사람의 것('We don't license them to you' — 재사용 가능 여부는 만든 사람과의 문제). 사이트가 다시 쓴 템플릿은 상업적 이용 포함 자유(사이트가 고친 부분에 한해), 묶음으로 재배포 · 판매 금지",
+  "pro": "Pro(대기 명단, 미출시): 월 $19 · 연 $149, 창립 회원 50명 연 $99, 첫 결제 14일 안 전액 환불 — 화면 표기",
+  "account": "뉴스레터 16세 이상, 계정 · Pro 는 성인. 약관 최종 수정 2026-12-18 표기"
+ }
+}

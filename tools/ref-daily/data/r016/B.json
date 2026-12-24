@@ -1,0 +1,766 @@
+[
+ {
+  "id": "krds",
+  "name": "KRDS (Korea Design System · 범정부 UI/UX 디자인 시스템)",
+  "url": "https://www.krds.go.kr/html/site/index.html",
+  "checked": "browser",
+  "checked_note": "첫 화면은 브라우저(dl/pw/krds.json, 메뉴 링크 144개), 하위 페이지 22쪽(시작하기 5 · 디자인 스타일 9 · KRDS 소개 5 · 컴포넌트/기본 패턴/서비스 패턴 소개)은 같은 호스트 정적 HTML 을 curl 로 받아 본문 확인. 색 HEX · 간격 · 모서리 수치는 본문에 그림으로만 나와, 사이트가 쓰는 같은 호스트의 토큰 파일(/resources/css/token/krds_tokens.css)에서 읽음. 컴포넌트 · 패턴 개별 페이지와 소식·소통 게시판은 열지 않음. 사이트가 부르는 외부 호스트(cdn.jsdelivr.net 의 Pretendard GOV 글꼴 · vjs.zencdn.net)는 허용 목록 밖이라 받지 않음. 중간에 연결 끊김 1회(service_summary) → 한 번 다시 받아 성공. 확인일 2026-12-24(UTC)",
+  "one_line": "행정안전부가 운영하는 디지털 정부서비스 UI/UX 디자인 시스템 문서 사이트 — 스타일(색 · 글자 · 형태 · 레이아웃) · 컴포넌트 · 패턴 · 리소스를 제공(\"모두를 위한 디지털 서비스 경험\").",
+  "site_claims": [
+   "\"모두를 위한 디지털 서비스 경험 — 국민 누구나 디지털 정부서비스 경험을 쉽게 누릴 수 있는 기준을 만들어갑니다.\"",
+   "\"이 누리집은 대한민국 공식 전자정부 누리집입니다.\" / \"© 2023 Ministry of the Interior and Safety\" / 대표이메일 krds@nia.or.kr",
+   "컴포넌트 소개 화면: \"총 37 건\"(화면 표기). 같은 화면의 컴포넌트 링크는 55개(세어 봄) — 화면 숫자와 다름",
+   "리소스: \"Figma 라이브러리 v1.0.0\", \"HTML Component Kit v1.1.0\", 최근 변경 \"2026년 1월 13일 음성지원 컴포넌트 신규 추가\"",
+   "표준형 스타일: \"국문과 영문 모두 Pretendard GOV 서체\", \"17px을 기본 크기\", \"최대 1200px의 콘텐츠 영역\", \"2px~12px의 래디어스 값\""
+  ],
+  "menus": [
+   {
+    "name": "시작하기",
+    "ko": "대상별 안내와 내려받기",
+    "url": "https://www.krds.go.kr/html/site/outline/outline_01.html",
+    "what": "이용 대상(디자이너 · 개발자 · 정부 관계자)별 시작 안내와 리소스 내려받기.",
+    "items": [
+     "KRDS 시작하기 — 이용 대상 · 주요 구성 · 자주 묻는 질문",
+     "디자이너 — 튜토리얼 · 라이브러리(피그마 · 부가적인 리소스) · 라이브러리 시작하기(Figma: 사용 전 준비 · 파일 구성 · 디자인 에셋 사용 · 게시 및 추가) · 토큰 사용하기(베리어블 구성 · 테마 전환(선명한 화면 모드, 반응형) · 색상/타이포그래피/형태/레이아웃 토큰) · 가이드라인으로 디자인 점검하기(스타일 가이드 · 접근성 가이드)",
+     "개발자 — 튜토리얼 · 폰트 사용 · HTML Component Kit 설치(NPM · Github 다운로드 · CDN) · React / Vue 설치 · 디자인 토큰 추출 · 스타일 사용자화 · JavaScript 사용하기 · 디자인 토큰 수정",
+     "정부 관계자 — 적용의 우선순위(사용자 경험의 관점 · 적용 수준 구분 · 단계적 적용) · 상황별 적용 방법(기획 · 구축 · 운영 등) · 적용 결과 검증 · 체크리스트 · 세부 준수 기준 · 적용 성과 점검",
+     "리소스 다운로드 — ① 디지털 정부서비스 UI/UX 가이드라인 문서(25년 8월 · 24년 7월 · 24년 2월 판 바로가기) ② 서체: Pretendard GOV 바로가기 ③ 디자인 리소스: Figma 라이브러리 v1.0.0(피그마 커뮤니티) · 디자인 리소스 다운로드(Sketch/XD — 색상 · 타이포그래피 등 일부) ④ 개발 리소스: HTML Component Kit v1.1.0 · React Storybook · Vue Storybook ⑤ 자체 검증 체크리스트(hwp, KRDS-Guide-Checklist) ⑥ 가이드라인 변경 이력 · 전체 변경 이력"
+    ]
+   },
+   {
+    "name": "디자인 스타일",
+    "ko": "색 · 글자 · 모양 · 배치 규칙",
+    "url": "https://www.krds.go.kr/html/site/style/style_01.html",
+    "what": "컴포넌트 · 패턴을 일관되게 표현하는 시각 규칙. 표준형 스타일(정부 상징 로고를 쓰는 기관, 모든 규칙 필수)과 확장형 스타일(독자 로고 기관, 기본 규칙 안에서 조정)로 나뉨.",
+    "items": [
+     "디자인 스타일 소개 — 스타일 가이드 · 기관 적용 항목(표준형 Standard / 확장형 Adaptive) · 적용 항목 · 자체 검증",
+     "색상 — 팔레트: 명도 13단계(Gray 0~100), 다른 색은 11단계(5~95). 매직넘버 40=명도 대비 3:1 · 50=4.5:1 · 70=7:1 · 90=15:1. 색상 시스템 Gray · Primary · Secondary · Accent · Graphic · System(Danger · Warning · Success · Info). 비율 60-30-10(배경·중립 60% / 보조 30% / 주요 기능 10%), 강조 색상은 5% 이하. 투명도 5단계. 대표 값(토큰 파일): primary-50 #256ef4 · primary-60 #0b50d0 · secondary-70 #063a74 · gray-90 #1e2124 · gray-5 #f4f5f6 · danger-50 #de3412 · warning-30 #ffb114 · success-50 #228738 · information-50 #0b78cb · point-50 #d63d4a",
+     "타이포그래피 — 서체 Pretendard GOV(국문 · 영문), 확장형은 고딕 계열 권장(노토 산스 · 나눔 고딕 · 스포카 한 산스). 두께 regular(400) · bold(700) 두 가지. 줄 간격 최소 150%. 본문 최소 16px, 표준형 기본 17px. rem 기본값 10px(62.5%). Display large 60/44 · medium 44/32 · small 36/28(PC/모바일, 700). Heading xlarge 40/28 · large 32/24 · medium 24/22 · small 19 · xsmall 17 · xxsmall 15(700). Body large 19 · medium 17(기본) · small 15 · xsmall 13(400 · bold 700). Label large 19 · medium 17 · small 15 · xsmall 13. Navigation title-large 24/22 · title-small 19/17 · depth-medium 17 · depth-small 15. heading 과 body 크기 차이 1.25~1.5배",
+     "형태 — 래디어스 5단계: Xsmall 2px(8~16 크기, 인디케이터 · 배지) · Small 4px(20~32, 칩 · 체크박스 · 라디오 · 스위치 · 태그) · Medium 6px(40~64, 버튼 · 입력 · 셀렉트 · 페이지네이션) · Large 10px(72~80, 카드 · 다이얼로그) · Xlarge 12px(96~120, 배너 · 바텀시트, 최댓값). 계산법: 컨테이너 높이 × 1/8, 반올림해 홀수면 큰 짝수로. 각진 형태 = 전문성 · 효율성 / 둥근 형태 = 친근함 · 안정감",
+     "레이아웃 — 그리드 요소(스크린 마진 · 칼럼 · 가터). 브레이크포인트 xsmall -359px · small 360px- · medium 768px- · large 1024px- · xlarge 1280px- · xxlarge 1440px-. 표준형: small 4칼럼/가터 16/마진 16px · medium 8/16/24px · large 12/24/24px · xlarge 12/24/24px. 콘텐츠 영역 최대 1200px. 서브 페이지 레이아웃: Header · Left menu · Main contents · Right menu · Footer",
+     "아이콘 — SVG, 기준 24px(16 · 20 · 24 · 32 · 40px), 4px 또는 8px 배수, 두께 24px 기준 1.6px(권장 1.5~2px), 키라인, 디테일 요소(end cap · off slash · stack), 타입(Line, Fill)",
+     "엘리베이션 — 표준형 6단계(-1 ~ +4), 표현 방법 4가지(그림자 · 색상 · 딤드 · 경계선), 그림자 4단계(1 기본 버튼 · 카드 / 2 드롭다운 · 메인 메뉴 / 3 툴팁 · 패널 / 4 모달 · 긴급 알림), 적용 예: 셀렉트 shadow2 · 툴팁 shadow3 · 모달 shadow4",
+     "선명한 화면 모드 — 고대비(어두운 배경) 모드. 명도 대비: 본문 텍스트 기본 7:1 이상 → 선명한 화면 15:1 이상 / 헤딩 · 레이블 4.5:1 → 7:1 / 아이콘 · 시각 보조 3:1 → 4.5:1. 스타일 요소: 색상 · 대비 · 상태 · 계층 구조 · 시각 보조. 푸터 링크 밑줄, 본문 인라인 링크 밑줄, 넓은 흰 배경 요소 주의, 모드별 이미지 준비",
+     "디자인 토큰 — 3단계: 프리미티브(primary-50 · gray-5 · number-4 같은 기본값, 직접 쓰지 않음) → 시멘틱(color-icon-primary · color-border-gray-light 같은 역할 이름) → 컴포넌트(코드에서 정의). 흐름: 디자인 툴 토큰 → JSON → CSS 변수 → HTML. 토큰 파일의 간격 값(number): 2 · 4 · 6 · 8 · 10 · 12 · 16 · 20 · 24 · 28 · 32 · 36 · 40 · 44 · 48 · 56 · 64 · 72 · 80 · 96px(1rem=10px 환산)"
+    ]
+   },
+   {
+    "name": "컴포넌트",
+    "ko": "화면 부품",
+    "url": "https://www.krds.go.kr/html/site/component/component_summary.html",
+    "what": "가장 작은 UI 단위에 대한 가이드. 소개 화면에 유형 거르기(전체 · 아이덴티티 · 입력 · 도움 · 피드백 · 선택 · 액션 · 레이아웃 및 표현 · 탐색 · 모바일)와 이름 검색. 메뉴 묶음은 11개.",
+    "items": [
+     "컴포넌트 소개",
+     "아이덴티티: 공식 배너(Masthead) · 운영기관 식별자(Identifier) · 헤더(Header) · 푸터(Footer)",
+     "탐색: 건너뛰기 링크(Skip link) · 메인 메뉴(Main menu) · 브레드크럼(Breadcrumb) · 사이드 메뉴(Side navigation) · 콘텐츠 내 탐색(In-page navigation) · 페이지네이션(Pagination)",
+     "레이아웃 및 표현: 구조화 목록(Structured list) · 긴급 공지(Critical alerts) · 달력(Calendar) · 디스클로저(Disclosure) · 모달(Modal) · 배지(Badge) · 아코디언(Accordion) · 이미지(Image) · 캐러셀(Carousel) · 탭(Tab) · 표(Table) · 텍스트 목록(Text list) · 파비콘(Favicon)",
+     "액션: 링크(Link) · 버튼(Button) · 플로팅 버튼(FAB)",
+     "선택: 라디오 버튼(Radio button) · 체크박스(Checkbox) · 셀렉트(Select) · 태그(Tag) · 토글 스위치(Toggle switch)",
+     "피드백: 단계 표시기(Step indicator) · 스피너(Spinner)",
+     "도움: 도움 패널(Help panel) · 따라하기 패널(Tutorial panel) · 맥락적 도움말(Contextual help) · 코치마크(Coach mark) · 툴팁(Tooltip) · 음성지원(TTS)",
+     "입력: 날짜 입력 필드(Date input) · 텍스트 영역(Textarea) · 텍스트 입력 필드(Text input) · 파일 업로드(File upload)",
+     "설정: 언어 변경(Language switcher) · 화면 크기 조정(Resize)",
+     "콘텐츠: 접근 가능한 미디어(Accessible multimedia) · 숨긴 콘텐츠(Visually hidden)",
+     "모바일: 범위슬라이드(Range slider) · 뒤로가기 버튼(Back button) · 바텀시트(Bottom sheet) · 수량 토글(Quantity toggle) · 토스트(Toast) · 스낵바(Snackbar) · 탭바(Tab bars) · 스플래시 스크린(Splash screen)"
+    ]
+   },
+   {
+    "name": "기본 패턴",
+    "ko": "자주 쓰는 화면 조합",
+    "url": "https://www.krds.go.kr/html/site/global/global_summary.html",
+    "what": "핵심 과업에 반복해 쓰이는 UI 묶음 가이드(12개 + 모바일 설정).",
+    "items": [
+     "기본 패턴 소개",
+     "개인 식별 정보 입력",
+     "도움",
+     "동의",
+     "목록 탐색",
+     "사용자 피드백",
+     "상세 정보 확인",
+     "오류",
+     "입력 폼",
+     "첨부파일",
+     "필터링·정렬",
+     "확인",
+     "모바일(모바일 알림)",
+     "모바일 설정"
+    ]
+   },
+   {
+    "name": "서비스 패턴",
+    "ko": "과업별 사용자 여정",
+    "url": "https://www.krds.go.kr/html/site/service/service_summary.html",
+    "what": "핵심 과업 5가지의 사용자 여정별 설계 가이드. 적용 수준을 「필수(Do) - 권장(Better) - 우수(Best)」로 제시.",
+    "items": [
+     "서비스 패턴 소개",
+     "방문: 방문",
+     "검색: 검색 기능 찾기 · 검색어 입력 · 검색 결과 확인 · 상세 검색 · 검색 결과 이용 · 재검색 · 검색 종료",
+     "로그인: 로그인 기능 찾기 · 로그인 안내 · 로그인 방식 확인/선택 · 로그인 정보 입력 · 로그인 완료 · 서비스 이용 · 로그아웃",
+     "신청: 신청 대상 탐색 · 서비스 정보 확인 · 유의 사항/자격 확인 · 신청서 작성 · 확인/확정 · 완료 · 신청 결과 확인",
+     "정책 정보 확인: 정책 탐색 · 정보 확인 · 정책 자료 탐색"
+    ]
+   },
+   {
+    "name": "소식·소통",
+    "ko": "게시판",
+    "url": "https://www.krds.go.kr/html/site/community/community_01.html",
+    "what": "새 소식 · 질문 · 적용 사례 · 자료 게시판(이번에 게시판 안은 열지 않음). 첫 화면에 적용 사례 2건(공정거래위원회 — 아이덴티티, 온통청년 — 서비스 패턴)이 걸려 있음.",
+    "items": [
+     "새소식",
+     "자주 묻는 질문",
+     "적용 사례",
+     "자료실",
+     "문의 및 건의",
+     "동영상 자료"
+    ]
+   },
+   {
+    "name": "KRDS 소개",
+    "ko": "소개 · 원칙",
+    "url": "https://www.krds.go.kr/html/site/utility/utility_01.html",
+    "what": "KRDS 의 필요성 · 구성 · 원칙. 디자인 원칙 7가지와 네이밍 원칙, 디지털 포용(접근성) 안내.",
+    "items": [
+     "KRDS 소개 — 필요성 · 구성 요소 · 역할(디자인 라이브러리 · 디자인 토큰 · HTML 컴포넌트 Kit · 웹사이트)",
+     "UI/UX 가이드라인 소개 — 도입 배경 · 목적 · 개발 과정 · 이용 대상 · 주요 특징 · 적용 대상 및 기준(중앙행정기관 대표 / 중앙행정기관 운영 서비스·시스템 / 공공기관 / 지방자치단체) · 적용 수준 · 활용 범위 · 관련 법령",
+     "디자인 원칙 — ① 사용자 중심의 서비스 ② 모든 사용자를 포용하는 서비스 ③ 공통된 경험 안에서 개별 특성을 고려한 서비스 ④ 빠르고 간단한 서비스 ⑤ 쉽게 이해하고 사용할 수 있는 서비스 ⑥ 사용자의 다양한 상황을 고려하는 서비스 ⑦ 신뢰할 수 있는 서비스",
+     "네이밍 원칙 — 기본 규칙(논리 구조 · 시각적 속성 배제 · 확장가능 · 일관성 · 명확성) · 토큰 네이밍(구분자 · 주요 속성 · 세부 속성) · 속성 네이밍(밝기 · 강조 · 상태)",
+     "디지털 포용 — KRDS와 웹 접근성 · 구성 요소별 접근성 가이드라인 · 디지털 취약계층 특화 구성 요소 · 관련 자료",
+     "이용 안내",
+     "저작권"
+    ]
+   },
+   {
+    "name": "상단 도구",
+    "ko": "머리줄 단추",
+    "url": "https://www.krds.go.kr/html/site/index.html",
+    "what": "English(영문판 /html/eng/index.html) · 글자·화면 설정 · 통합검색 · 전체메뉴. 바닥글에 Git(github.com/KRDS-uiux/krds-uiux) · Figma(figma.com/@krds) 링크.",
+    "items": [
+     "English",
+     "글자·화면 설정",
+     "통합검색",
+     "전체메뉴",
+     "첫 화면 탭: 디자이너 · 개발자 · 정부 관계자",
+     "바닥글: 문의 및 건의 · Git · Figma · KRDS 소개 · 이용 안내 · 저작권정책"
+    ]
+   }
+  ],
+  "filters": [
+   "통합검색 · 메뉴검색(\"찾고자 하는 메뉴명을 입력해 주세요.\")",
+   "컴포넌트 유형: 전체 · 아이덴티티 · 입력 · 도움 · 피드백 · 선택 · 액션 · 레이아웃 및 표현 · 탐색 · 모바일",
+   "각 문서 오른쪽 「이 페이지의 구성」 목차"
+  ],
+  "free_scope": "문서는 로그인 없이 모두 열림(확인한 22쪽 모두 로그인 없이 받음). 리소스는 바로가기 · 다운로드 링크로 제공. 유료 표시는 없음. 저작권 조건은 「저작권」 메뉴에 있으나 그 페이지는 열지 않음.",
+  "copy_for_ai": "프롬프트 복사 단추는 없음. AI 에 줄 수 있는 것: ① 디자인 스타일 각 쪽의 표(글자 스케일 · 래디어스 · 브레이크포인트)를 그대로 복사 ② 토큰 CSS(/resources/css/token/krds_tokens.css — 색 HEX · 간격 · 모서리 변수) ③ 개발자 메뉴의 HTML Component Kit(NPM · Github · CDN) 코드.",
+  "use_for_us": [
+   "(판단) 업무 화면 · 공공 문서 느낌의 슬라이드에 KRDS 글자 스케일(본문 17 · 제목 24/32/40 · 줄 간격 150%)과 두께 2종(400 · 700) 규칙을 AI 기준으로 지정",
+   "(판단) 색을 정할 때 60-30-10 비율 · 강조색 5% 이하 · 명도 대비(본문 4.5:1 이상, 고대비 7:1) 규칙으로 교안의 강조색 남용을 점검",
+   "(판단) 카드 · 버튼 모서리는 높이 × 1/8, 최대 12px 규칙을 적용해 \"과하게 둥근\" 화면을 피함",
+   "(판단) 오류 · 빈 화면 · 확인 창을 만들 때 기본 패턴의 「오류」 · 「확인」 · 「사용자 피드백」을 참고"
+  ],
+  "howto_steps": [
+   "krds.go.kr 를 열고 위 메뉴 「디자인 스타일」 → 「색상」 · 「타이포그래피」 · 「형태」 · 「레이아웃」을 차례로 연다",
+   "각 쪽의 표(글자 스케일, 래디어스, 브레이크포인트)를 복사해 AI 에게 \"이 수치를 기준으로\" 라고 준다",
+   "만들 부품은 「컴포넌트」 → 「컴포넌트 소개」에서 유형으로 걸러 찾는다",
+   "끝난 화면은 「시작하기」 → 「리소스 다운로드」의 자체 검증 체크리스트(hwp)로 점검한다"
+  ],
+  "picks": [
+   "색상 https://www.krds.go.kr/html/site/style/style_02.html — primary-50 #256ef4, secondary-70 #063a74, gray-90 #1e2124, danger-50 #de3412, success-50 #228738(토큰 파일 값)",
+   "타이포그래피 https://www.krds.go.kr/html/site/style/style_03.html — Pretendard GOV, 본문 17px, 줄 간격 150%",
+   "형태 https://www.krds.go.kr/html/site/style/style_04.html — 래디어스 2 · 4 · 6 · 10 · 12px",
+   "레이아웃 https://www.krds.go.kr/html/site/style/style_05.html — 브레이크포인트 360 · 768 · 1024 · 1280px, 콘텐츠 최대 1200px",
+   "선명한 화면 모드 https://www.krds.go.kr/html/site/style/style_09.html — 본문 대비 7:1 → 15:1",
+   "디자인 토큰 https://www.krds.go.kr/html/site/style/style_07.html",
+   "디자인 원칙 7가지 https://www.krds.go.kr/html/site/utility/utility_02.html",
+   "긴급 공지(Critical alerts) https://www.krds.go.kr/html/site/component/component_04_02.html",
+   "단계 표시기(Step indicator) https://www.krds.go.kr/html/site/component/component_07_01.html",
+   "기본 패턴 「오류」 https://www.krds.go.kr/html/site/global/global_07.html",
+   "리소스 다운로드 https://www.krds.go.kr/html/site/outline/outline_05.html"
+  ],
+  "unverified": [
+   "색상 쪽의 팔레트 그림에 적힌 HEX(그림이라 글로 읽지 못함 — 적은 HEX 는 사이트 토큰 CSS 의 값)",
+   "컴포넌트 · 기본 패턴 · 서비스 패턴 개별 페이지의 본문",
+   "소식·소통 게시판 글, 이용 안내 · 저작권 페이지 내용",
+   "Figma 라이브러리 · Github · Pretendard GOV 내려받기 페이지(외부 호스트)",
+   "컴포넌트 수: 화면 \"총 37 건\"과 링크 55개의 차이 이유",
+   "기본 패턴 메뉴의 「모바일 설정」(global_13)이 「모바일」 아래 항목인지"
+  ]
+ },
+ {
+  "id": "toss",
+  "name": "Toss Design System — TDS Mobile 문서",
+  "url": "https://tossmini-docs.toss.im/tds-mobile/",
+  "checked": "browser",
+  "checked_note": "브라우저로 첫 화면 · 시작하기 · Colors · Typography 4쪽을 열어 사이드 메뉴와 본문 확인. 컴포넌트 개별 페이지는 열지 않음. 막힌 호스트: static.toss.im · assets-fe.toss.im(허용 목록 밖 — 그림 · 예시 일부가 비어 보일 수 있음, 글은 정상). 확인일 2026-12-24(UTC)",
+  "one_line": "토스 제품을 만들 때 공통으로 쓰는 디자인 시스템(TDS)의 모바일 웹용 개발 문서 — 색 · 글자 토큰과 컴포넌트 사용법(코드).",
+  "site_claims": [
+   "\"TDS는 토스 제품을 만들 때 공통적으로 사용하는 디자인 시스템이에요. 수백 개의 컴포넌트와 템플릿으로 구성되어 있고…\"",
+   "\"제품의 최소 품질을 언제나 보장해요.\"",
+   "\"일관성 있는 인터랙션, 애니메이션, 일러스트레이션, 디자인 템플릿을 통해 제품 완성도를 업계 최고 수준으로 끌어올리는 것이 최종 목표에요.\"",
+   "\"Last updated on March 9, 2026\""
+  ],
+  "menus": [
+   {
+    "name": "소개",
+    "ko": "TDS 소개",
+    "url": "https://tossmini-docs.toss.im/tds-mobile/",
+    "what": "TDS 가 무엇이고 무엇을 지향하는지(TDS를 소개해요 · TDS가 지향하는 목표).",
+    "items": [
+     "TDS를 소개해요",
+     "TDS가 지향하는 목표"
+    ]
+   },
+   {
+    "name": "시작하기",
+    "ko": "설치",
+    "url": "https://tossmini-docs.toss.im/tds-mobile/start/",
+    "what": "개발자용 설치 3단계: 필수 패키지 설치(npm · pnpm · yarn · bun, @toss/tds-mobile · @toss/tds-mobile-ait 등) → Provider 설정(TDSMobileAITProvider) → 사용하기(Button 예시).",
+    "items": [
+     "필수 패키지 설치하기",
+     "Provider 설정하기",
+     "사용하기"
+    ]
+   },
+   {
+    "name": "파운데이션",
+    "ko": "기본 토큰",
+    "url": "https://tossmini-docs.toss.im/tds-mobile/foundation/colors/",
+    "what": "Colors: @toss/tds-colors 의 색 이름과 HEX(10색 계열 × 50~900 10단계 + 배경 색상). Typography: 토큰 20단계(Typography 1~7 + sub Typography 1~13)의 글자 크기 · 줄 높이와 「더 큰 텍스트」(접근성 확대) 대응 표.",
+    "items": [
+     "Colors — 기본 색상: Grey · Blue · Red · Grey Opacity · Orange · Yellow · Green · Teal · Purple(각 50~900) / 배경 색상: background #FFFFFF · greyBackground · layeredBackground · floatedBackground. 대표 값: blue500 #3182f6 · grey900 #191f28 · grey700 #4e5968 · grey100 #f2f4f6 · red500 #f04452 · orange500 #fe9800 · yellow500 #ffc342 · green500 #03b26c · teal500 #18a5a5 · purple500 #a234c7",
+     "Typography — Typography 1 30/40 매우 큰 제목 · Typography 2 26/35 큰 제목 · sub Typography 5 24/33 조금 큰 제목 · Typography 3 22/31 일반 제목 · Typography 4 20/29 작은 제목 · sub Typography 8 19/28 조금 큰 본문 · Typography 5 17/25.5 일반 본문 · Typography 6 15/22.5 작은 본문 · Typography 7 13/19.5 \"안 읽어도 됨\" · sub Typography 13 11/16.5 \"아예 안읽어도 됨\"(글자 크기/줄 높이). 더 큰 텍스트 비율: 100% · 110% · 120% · 135% · 160% · 190% · 235% · 275% · 310%"
+    ]
+   },
+   {
+    "name": "컴포넌트",
+    "ko": "화면 부품",
+    "url": "https://tossmini-docs.toss.im/tds-mobile/components/badge/",
+    "what": "사이드 메뉴에 낱개 컴포넌트 35개(세어 봄)와 묶음 8개(Agreement · Asset · BottomCTA · Chart · Dialog · Keypad · ListRow · TextField).",
+    "items": [
+     "Badge",
+     "Board Row",
+     "Border",
+     "Bottom Info",
+     "Bottom Sheet",
+     "Bubble",
+     "Button",
+     "Checkbox",
+     "Grid List",
+     "Highlight",
+     "Icon Button",
+     "List Footer",
+     "List Header",
+     "Loader",
+     "Menu",
+     "Modal",
+     "Numeric Spinner",
+     "Paragraph",
+     "Post",
+     "Progress Bar",
+     "Progress Stepper",
+     "Rating",
+     "Result",
+     "Search Field",
+     "Segmented Control",
+     "Skeleton",
+     "Slider",
+     "Stepper",
+     "Switch",
+     "Tab",
+     "Table Row",
+     "Text Button",
+     "Toast",
+     "Tooltip",
+     "Top",
+     "[Agreement] V3 · V4",
+     "[Asset] Asset 이해하기 · Asset 활용하기 · 래핑한 컴포넌트 활용하기",
+     "[BottomCTA] BottomCTA 이해하기 · Single · Double · FixedBottomCTA",
+     "[Chart] Bar Chart",
+     "[Dialog] Dialog 이해하기 · AlertDialog · ConfirmDialog",
+     "[Keypad] Alphabet Keypad · Full Secure Keypad · Number Keypad",
+     "[ListRow] ListRow 이해하기 · ListRow 영역 구성하기 · [ListRowLegacy] ⚠️ v3에서 제거되는 API",
+     "[TextField] TextField · SplitTextField · TextArea"
+    ]
+   },
+   {
+    "name": "유틸리티",
+    "ko": "보조 기능(코드)",
+    "url": "https://tossmini-docs.toss.im/tds-mobile/hooks/OverlayExtension/check-first/",
+    "what": "창 · 알림을 띄우는 코드 도구(Overlay Extension).",
+    "items": [
+     "[Overlay Extension] Overlay Extension 이해하기 · useDialog · useToast · useBottomSheet"
+    ]
+   },
+   {
+    "name": "마이그레이션",
+    "ko": "옛 판에서 옮기기",
+    "url": "https://tossmini-docs.toss.im/tds-mobile/migration/from-toss-design-system/",
+    "what": "이전 패키지 · 판에서 옮기는 안내.",
+    "items": [
+     "@toss-design-system에서 마이그레이션",
+     "v1에서 v2로 마이그레이션"
+    ]
+   }
+  ],
+  "filters": [
+   "검색(CTRL K)",
+   "각 문서 오른쪽 On This Page 목차"
+  ],
+  "free_scope": "문서는 로그인 없이 열림(확인한 4쪽). 요금 · 유료 표시는 보지 못함. 패키지(@toss/tds-mobile)를 실제로 설치 · 사용할 수 있는 조건은 미확인.",
+  "copy_for_ai": "코드 블록(설치 명령 · import 예시)과 색 이름+HEX 표, 글자 토큰 표를 그대로 복사해 AI 에 줄 수 있음. 프롬프트 · DESIGN.md 제공은 보지 못함.",
+  "use_for_us": [
+   "(판단) 휴대폰 화면용 글자 단계를 정할 때 Typography 표(일반 본문 17 · 작은 본문 15 · 제목 22~30, 줄 높이 약 1.5배)를 기준으로 삼기",
+   "(판단) 회색 10단계(grey50~900)와 강조 파랑 하나(blue500)처럼 \"무채색 단계 + 강조색 하나\" 구성을 업무 화면 색 정리의 본보기로 쓰기",
+   "(판단) 확인 창 · 알림 · 아래 고정 단추 구성은 Dialog · Toast · BottomCTA 문서 이름으로 AI 에게 지시",
+   "(판단) 글자 확대(더 큰 텍스트) 표는 고령 사용자 대상 화면에서 글자를 고정값으로 박지 않는 근거로 활용"
+  ],
+  "howto_steps": [
+   "tossmini-docs.toss.im/tds-mobile 을 열고 왼쪽 「파운데이션」 → 「Colors」에서 색 이름과 HEX 를 본다",
+   "「Typography」에서 토큰 표(글자 크기 · 줄 높이 · 쓰임)를 복사한다",
+   "「컴포넌트」에서 필요한 부품 이름(예: Bottom Sheet, Toast)을 찾아 연다",
+   "복사한 표와 부품 이름을 AI 지시문에 붙인다"
+  ],
+  "picks": [
+   "Colors https://tossmini-docs.toss.im/tds-mobile/foundation/colors/",
+   "Typography https://tossmini-docs.toss.im/tds-mobile/foundation/typography/",
+   "Dialog 이해하기 https://tossmini-docs.toss.im/tds-mobile/components/Dialog/dialog/",
+   "Toast https://tossmini-docs.toss.im/tds-mobile/components/toast/",
+   "Result https://tossmini-docs.toss.im/tds-mobile/components/result/",
+   "Progress Stepper https://tossmini-docs.toss.im/tds-mobile/components/progress-stepper/",
+   "Skeleton https://tossmini-docs.toss.im/tds-mobile/components/skeleton/",
+   "BottomCTA 이해하기 https://tossmini-docs.toss.im/tds-mobile/components/BottomCTA/check-first/"
+  ],
+  "unverified": [
+   "UX 라이팅 문서: 이 사이트의 사이드 메뉴에는 UX 라이팅(글쓰기) 항목이 없음 — 규칙 요약을 적지 못함(문서 글이 모두 \"~해요\"체로 쓰여 있다는 것만 화면에서 확인)",
+   "컴포넌트 개별 페이지의 내용 · 예시 그림(static.toss.im · assets-fe.toss.im 막힘)",
+   "greyBackground 의 실제 HEX(화면 표기는 \"lightThemeGrey100\")",
+   "패키지 사용 조건 · 라이선스"
+  ]
+ },
+ {
+  "id": "m3",
+  "name": "Material Design 3 (M3)",
+  "url": "https://m3.material.io",
+  "checked": "browser",
+  "checked_note": "브라우저로 Home · Get started · Develop · Foundations · Styles · Components · Blog 와 하위 4쪽(Typography type scale · Shape corner radius · Breakpoints · Content design style guide)을 열어 확인. 사이드 메뉴의 묶음 제목은 글로 읽히지 않아 항목의 주소 경로(예: /foundations/content-design/…)로 묶음. 막힌 호스트: www.gstatic.com · lh3.googleusercontent.com · www.googletagmanager.com · www.google-analytics.com · storage.googleapis.com · firebasestorage.googleapis.com(허용 목록 밖 — 그림 · 영상 · 일부 표가 비어 보임, 글과 메뉴는 정상). 확인일 2026-12-24(UTC)",
+  "one_line": "구글의 오픈소스 디자인 시스템 문서(\"Material Design 3 is Google’s open-source design system for building beautiful, usable products.\").",
+  "site_claims": [
+   "\"Material Design 3 is Google’s open-source design system for building beautiful, usable products.\"",
+   "\"All Material 3 content, guidelines, imagery, and resources are available under the Apache 2.0 or CC BY 4.0 license.\"",
+   "\"Material 3 has one type scale containing two sets of type styles: 15 baseline and 15 emphasized.\"",
+   "\"The Material 3 shape system uses a size-based scale with ten styles.\" / \"Expanded: Shape library — New set of 35 shapes\"",
+   "\"There are five main breakpoints: compact, medium, expanded, large, and extra-large\""
+  ],
+  "menus": [
+   {
+    "name": "Home",
+    "ko": "첫 화면",
+    "url": "https://m3.material.io/",
+    "what": "최근 소식(Dec 17, 2026 \"Material 2026 Wrapped!\" 등)과 M3 Expressive 소개, Figma M3 Design Kit · Motion physics · Shape library 바로가기.",
+    "items": [
+     "Material 3 in 2026",
+     "M3 Expressive: Design with emotion",
+     "Updated: Figma M3 Design Kit",
+     "New: Motion physics",
+     "20+ Expressive component updates",
+     "Expanded: Shape library",
+     "Blog: Guide to building with M3 Expressive",
+     "Material Design blog",
+     "Google Design"
+    ]
+   },
+   {
+    "name": "Get started",
+    "ko": "시작하기",
+    "url": "https://m3.material.io/get-started",
+    "what": "Material 이 무엇인지와 자료 안내.",
+    "items": [
+     "What's Material?",
+     "What's Material 3 Expressive?",
+     "Using Material",
+     "Design",
+     "Develop"
+    ]
+   },
+   {
+    "name": "Develop",
+    "ko": "개발(코드)",
+    "url": "https://m3.material.io/develop",
+    "what": "플랫폼별 개발 문서. 화면 문구: Jetpack Compose 가 안드로이드 권장, Android Views(MDC-Android) · Web 은 \"maintenance mode\".",
+    "items": [
+     "Android Views (/develop/android/mdc-android)",
+     "Jetpack Compose (/develop/android/jetpack-compose)",
+     "Flutter (/develop/flutter)",
+     "Web (/develop/web)",
+     "Announcements"
+    ]
+   },
+   {
+    "name": "Foundations",
+    "ko": "기초(접근성 · 글쓰기 · 레이아웃 등)",
+    "url": "https://m3.material.io/foundations",
+    "what": "화면 문구: \"Foundations inform the basis of any great user interface, from accessibility standards to essential patterns for layout and interaction.\"",
+    "items": [
+     "[Accessibility — 주소로 묶음] Overview · Designing · Writing and text · Building for all",
+     "[Content design] Overview · Alt text · Global writing · Notifications · Style guide",
+     "Customizing Material",
+     "[플랫폼 — 묶음 제목 미확인] Desktop · Watches",
+     "[XR] Design · Components",
+     "Design tokens",
+     "[Interaction] Gestures · Inputs · Selection · States",
+     "[Layout] Overview · Scaffold · Grids & spacing · Breakpoints · Bidirectionality & RTL · Canonical examples",
+     "Usability",
+     "Material A-Z"
+    ]
+   },
+   {
+    "name": "Styles",
+    "ko": "스타일(색 · 글자 · 모양 · 움직임)",
+    "url": "https://m3.material.io/styles",
+    "what": "화면 문구: \"Styles are the visual aspects of a UI that give it a distinct look and feel.\" 색 · 높이 · 아이콘 · 모션 · 모양 · 글자.",
+    "items": [
+     "[Color] Color system · Color roles · Choosing a scheme · Static · Dynamic · Advanced · Color resources",
+     "Elevation",
+     "Icons",
+     "[Motion] Motion physics system · Easing and duration · Transitions",
+     "Shape (탭: Overview & principles · Corner radius scale · Shape morph)",
+     "Spacing",
+     "Typography (탭: Overview · Fonts · Type scale & tokens · Applying type · Editorial treatments)"
+    ]
+   },
+   {
+    "name": "Components",
+    "ko": "컴포넌트",
+    "url": "https://m3.material.io/components",
+    "what": "화면 문구: 목적별 분류 \"Action, containment, communication, navigation, selection, and text input\". 사이드 메뉴 항목 38개(세어 봄).",
+    "items": [
+     "App bars",
+     "Badges",
+     "[Buttons] All buttons · Button groups · Buttons · Extended FABs · FAB menu · FABs · Icon buttons · Segmented buttons · Split button",
+     "Cards",
+     "Carousel",
+     "Checkbox",
+     "Chips",
+     "[Date & time pickers] Date pickers · Time pickers",
+     "Dialogs",
+     "Divider",
+     "Lists",
+     "[Loading & progress] Loading indicator · Progress indicators",
+     "Menus",
+     "[Navigation] Navigation bar · Navigation drawer · Navigation rail",
+     "Radio button",
+     "Scroll fields",
+     "Search",
+     "[Sheets] Bottom sheets · Side sheets",
+     "Sliders",
+     "Snackbar",
+     "Switch",
+     "Tabs",
+     "Text fields",
+     "Toolbars",
+     "Tooltips"
+    ]
+   },
+   {
+    "name": "Blog",
+    "ko": "블로그",
+    "url": "https://m3.material.io/blog",
+    "what": "소식 · 튜토리얼. 구획: Featured · Inside Google Design · All Material blog posts(연도별 2026~2018).",
+    "items": [
+     "Featured",
+     "Inside Google Design",
+     "All Material blog posts: 2026 · 2025 · 2024 · 2023 · 2022 · 2021 · 2020 · 2019 · 2018",
+     "최근 글: Material 2026 Wrapped!(Dec 17, 2026) · Compose Material 3 1.5.0 is stable(Nov 18, 2026) · Enhance your component designs with parametric prototyping(Nov 16, 2026) · Material Android is Compose-first(May 19, 2026) · What’s new at Google I/O 2026(May 19, 2026)"
+    ]
+   },
+   {
+    "name": "상단 도구 · 바닥글",
+    "ko": "검색 · 밝기 · 바깥 링크",
+    "url": "https://m3.material.io/",
+    "what": "search(검색) · dark_mode/light_mode(밝기 전환) · 움직임 pause. 바닥글: Social(GitHub · X · YouTube · Blog RSS) · Libraries(Android · Compose · Flutter · Web) · Archived versions(Material Design 1 · 2).",
+    "items": [
+     "search",
+     "dark_mode / light_mode",
+     "pause / play_arrow",
+     "GitHub",
+     "X",
+     "YouTube",
+     "Blog RSS",
+     "Google Design",
+     "Material Design 1",
+     "Material Design 2",
+     "Feedback"
+    ]
+   }
+  ],
+  "filters": [
+   "검색(search)",
+   "각 글의 탭(예: Overview · Specs 류 — Typography 는 Overview · Fonts · Type scale & tokens · Applying type · Editorial treatments)",
+   "On this page 목차",
+   "Blog 연도(2026~2018)"
+  ],
+  "free_scope": "로그인 없이 모두 열림. 화면 문구로 Apache 2.0 또는 CC BY 4.0 라이선스. 유료 범위 없음(표시 없음).",
+  "copy_for_ai": "토큰 이름을 그대로 복사해 쓸 수 있음(예: md.sys.typescale.display-large, md.sys.typescale.emphasized.display-large). 각 제목 옆 \"Copy link\" 로 그 구획 주소 복사. Figma M3 Design Kit 는 외부(figma.com) 링크.",
+  "use_for_us": [
+   "(판단) 모서리 값을 정할 때 Corner radius scale(0 · 4 · 8 · 12 · 16 · 20 · 28 · 32 · 48dp · Full)을 단계표로 사용",
+   "(판단) 화면 크기별 배치는 Breakpoints(Compact 600dp 미만 · Medium 600–839 · Expanded 840–1199 · Large 1200–1599 · Extra-large 1600dp+)로 휴대폰 · 태블릿 · 노트북 · 큰 모니터를 나눠 점검",
+   "(판단) 단추 · 안내 글귀는 Content design → Style guide 규칙(결과를 중립적으로 설명, 훑어보기 쉬운 제목, 약어 줄이기)을 AI 지시문에 넣기",
+   "(판단) 슬라이드 움직임을 정할 때 Styles → Motion(Easing and duration · Transitions)을 기준 문서로 지정"
+  ],
+  "howto_steps": [
+   "m3.material.io 를 열고 왼쪽 「Styles」를 눌러 Color · Typography · Shape · Motion 을 본다",
+   "「Components」에서 만들 부품(예: Dialogs, Snackbar, Progress indicators)을 열어 Overview 를 읽는다",
+   "「Foundations」 → Layout → Breakpoints, Content design → Style guide 를 읽는다",
+   "글 제목과 주소, 토큰 이름을 AI 지시문에 적는다"
+  ],
+  "picks": [
+   "Corner radius scale https://m3.material.io/styles/shape/corner-radius-scale — None 0dp · Extra small 4dp · Small 8dp · Medium 12dp · Large 16dp · Large increased 20dp · Extra large 28dp · Extra large increased 32dp · Extra extra large 48dp · Full",
+   "Type scale & tokens https://m3.material.io/styles/typography/type-scale-tokens — 15 baseline + 15 emphasized, Display Large ~ Label Small",
+   "Breakpoints https://m3.material.io/foundations/layout/breakpoints",
+   "Content design Style guide https://m3.material.io/foundations/content-design/style-guide",
+   "Accessibility https://m3.material.io/foundations/overview",
+   "Color roles https://m3.material.io/styles/color/roles",
+   "Motion https://m3.material.io/styles/motion/overview",
+   "Progress indicators https://m3.material.io/components/progress-indicators",
+   "Dialogs https://m3.material.io/components/dialogs",
+   "Snackbar https://m3.material.io/components/snackbar"
+  ],
+  "unverified": [
+   "Foundations 사이드 메뉴의 묶음 제목 원문(주소 경로로 추정해 묶음) — 특히 Desktop · Watches 의 묶음 이름",
+   "Type scale 의 baseline 글자 크기 수치(표가 접힌 채 · 막힌 호스트 탓에 읽히지 않음)",
+   "Develop 하위 4쪽 · Color · Elevation · Icons · Motion · Spacing 본문",
+   "각 컴포넌트 글의 탭 이름(Overview 외)",
+   "그림 · 영상 예시(www.gstatic.com · lh3.googleusercontent.com 막힘)",
+   "Components 사이드 메뉴의 묶음 제목 중 [Sheets] 는 추정(Buttons · Date & time pickers · Loading & progress · Navigation 은 Components 화면 글에서 확인)"
+  ]
+ },
+ {
+  "id": "hig",
+  "name": "Apple Human Interface Guidelines (HIG)",
+  "url": "https://developer.apple.com/design/human-interface-guidelines",
+  "checked": "browser",
+  "checked_note": "첫 화면은 브라우저(dl/pw/hig.json)로, 여섯 갈래의 하위 항목은 같은 호스트의 데이터 파일(/tutorials/data/index/design--human-interface-guidelines · 한국어 /tutorials/data/index/kr/design--human-interface-guidelines, 각 갈래 /tutorials/data/design/human-interface-guidelines/<갈래>.json)을 curl 로 받아 확인. 개별 글(색 · 타이포그래피 등) 본문은 열지 않음. 막힌 호스트 없음. 확인일 2026-12-24(UTC)",
+  "one_line": "애플 플랫폼(iOS · iPadOS · macOS · tvOS · visionOS · watchOS)용 화면을 설계할 때의 지침과 모범 사례 모음(화면 문구: \"The HIG contains guidance and best practices that can help you design a great experience for any Apple platform.\").",
+  "site_claims": [
+   "\"The HIG contains guidance and best practices that can help you design a great experience for any Apple platform.\"",
+   "한국어판 소개: \"HIG는 모든 Apple 플랫폼에서 탁월한 경험을 제공할 수 있도록 도움을 주는 지침과 모범 사례를 포함합니다.\"",
+   "첫 화면에 \"한국어로 보기\" 링크(/kr/design/human-interface-guidelines)가 있음",
+   "색인 파일 기준 글 수: 158개(세어 봄, 여섯 갈래 아래 글 합계)",
+   "한국어 색인에서 제목이 영어 그대로이거나 없는 항목(세어 봄): 17개 — SF Symbols, AirPlay, Apple Pay, CareKit, CarPlay, Game Center, HealthKit, HomeKit, iCloud, Mac Catalyst, NFC, ResearchKit, SharePlay, ShazamKit, Siri, Tap to Pay on iPhone, VoiceOver"
+  ],
+  "menus": [
+   {
+    "name": "Getting started",
+    "ko": "시작하기",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/getting-started",
+    "what": "플랫폼별 디자인 출발점. 화면 소개: \"Create an app or game that feels at home on every platform you support.\"",
+    "items": [
+     "Design principles (디자인 원칙)",
+     "Designing for iOS (iOS용으로 디자인하기)",
+     "Designing for iPadOS (iPadOS용으로 디자인하기)",
+     "Designing for macOS (macOS용으로 디자인하기)",
+     "Designing for tvOS (tvOS용으로 디자인하기)",
+     "Designing for visionOS (visionOS용으로 디자인하기)",
+     "Designing for watchOS (watchOS용으로 디자인하기)",
+     "Designing for games (게임 설계하기)",
+     "Designing for iPhone Duo (iPhone Duo용으로 디자인하기)"
+    ]
+   },
+   {
+    "name": "Foundations",
+    "ko": "기본 사항",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/foundations",
+    "what": "색 · 글자 · 레이아웃 · 접근성 같은 기본 요소. 화면 소개: \"Understand how fundamental design elements help you create rich experiences.\"",
+    "items": [
+     "Accessibility (손쉬운 사용)",
+     "App icons (앱 아이콘)",
+     "Branding (브랜딩)",
+     "Color (색상)",
+     "Dark Mode (다크 모드)",
+     "Icons (아이콘)",
+     "Images (이미지)",
+     "Immersive experiences (몰입형 경험)",
+     "Inclusion (포용성)",
+     "Layout (레이아웃)",
+     "Materials (머티리얼)",
+     "Motion (동작)",
+     "Privacy (개인정보 보호)",
+     "Right to left (오른쪽에서 왼쪽)",
+     "SF Symbols",
+     "Spatial layout (공간 레이아웃)",
+     "Typography (타이포그래피)",
+     "Writing (글쓰기)"
+    ]
+   },
+   {
+    "name": "Patterns",
+    "ko": "패턴",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/patterns",
+    "what": "자주 나오는 사용자 행동 · 과업별 설계 지침. 화면 소개: \"Get design guidance for supporting common user actions, tasks, and experiences.\"",
+    "items": [
+     "Charting data (차트 데이터)",
+     "Collaboration and sharing (공동 작업 및 공유)",
+     "Drag and drop (드래그 앤 드롭)",
+     "Entering data (데이터 입력하기)",
+     "Feedback (피드백)",
+     "File management (파일 관리)",
+     "Going full screen (전체 화면 사용하기)",
+     "Launching (실행하기)",
+     "Live-viewing apps (라이브 시청 앱)",
+     "Loading (로드하기)",
+     "Managing accounts (계정 관리하기)",
+     "Managing notifications (알림 관리하기)",
+     "Modality (모달 형식)",
+     "Multitasking (멀티태스킹)",
+     "Offering help (도움말 제공하기)",
+     "Onboarding (온보딩)",
+     "Playing audio (오디오 재생하기)",
+     "Playing haptics (햅틱 재생하기)",
+     "Playing video (비디오 재생하기)",
+     "Printing (프린트)",
+     "Ratings and reviews (평가 및 리뷰)",
+     "Searching (검색하기)",
+     "Settings (설정)",
+     "Undo and redo (실행 취소 및 실행 복귀)",
+     "Workouts (운동)"
+    ]
+   },
+   {
+    "name": "Components",
+    "ko": "구성요소",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/components",
+    "what": "시스템 기본 구성요소(버튼 · 목록 · 시트 등) 사용법. 하위 8개 묶음(Content · Layout and organization · Menus and actions · Navigation and search · Presentation · Selection and input · Status · System experiences).",
+    "items": [
+     "[Content (콘텐츠)] Charts (차트) · Image views (이미지 보기) · Text views (텍스트 보기) · Web views (웹 뷰)",
+     "[Layout and organization (레이아웃 및 구성)] Boxes (상자) · Collections (모음) · Column views (계층 보기) · Disclosure controls (펼침 제어기) · Labels (레이블) · Lists and tables (목록 및 표) · Lockups (락업) · Outline views (개요 보기) · Split views (Split View) · Tab views (탭 보기)",
+     "[Menus and actions (메뉴 및 동작)] Activity views (동작 보기) · Buttons (버튼) · Context menus (빠른 메뉴) · Dock menus (Dock 메뉴) · Edit menus (편집 메뉴) · Home Screen quick actions (홈 화면 빠른 동작) · Menus (메뉴) · Ornaments (오너먼트) · Pop-up buttons (팝업 버튼) · Pull-down buttons (풀 다운 버튼) · The menu bar (메뉴 막대) · Toolbars (도구 막대)",
+     "[Navigation and search (탐색 및 검색)] Path controls (경로 제어기) · Search fields (검색 필드) · Sidebars (사이드바) · Tab bars (탭 막대) · Token fields (토큰 필드)",
+     "[Presentation (표시 방식)] Action sheets (동작 시트) · Alerts (경고) · Page controls (페이지 제어기) · Panels (패널) · Popovers (팝오버) · Scroll views (스크롤 보기) · Sheets (시트) · Windows (윈도우)",
+     "[Selection and input (선택 및 입력)] Color wells (색상 저장소) · Combo boxes (콤보 상자) · Digit entry views (숫자 입력 화면) · Image wells (이미지 저장소) · Pickers (선택기) · Segmented controls (구분 제어기) · Sliders (슬라이더) · Steppers (스텝퍼) · Text fields (텍스트 필드) · Toggles (토글) · Virtual keyboards (가상 키보드)",
+     "[Status (상태)] Activity rings (활동 링) · Gauges (게이지) · Progress indicators (진행 과정 표시기) · Rating indicators (평가 표시기)",
+     "[System experiences (시스템 경험)] App Shortcuts (앱 단축어) · Complications (컴플리케이션) · Controls (제어기) · Live Activities (실시간 현황) · Notifications (알림) · Snippets (스니펫) · Status bars (상태 막대) · Top Shelf (상단) · Watch faces (시계 페이스) · Widgets (위젯)"
+    ]
+   },
+   {
+    "name": "Inputs",
+    "ko": "입력",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/inputs",
+    "what": "조작 · 입력 수단(제스처 · 키보드 · 포인터 등). 화면 소개: \"Learn about the various methods people use to control your app or game and enter data.\"",
+    "items": [
+     "Action button (동작 버튼)",
+     "Apple Pencil and Scribble (Apple Pencil 및 손글씨 입력)",
+     "Camera Control (카메라 컨트롤)",
+     "Digital Crown (Digital Crown)",
+     "Eyes (눈)",
+     "Focus and selection (초점 및 선택)",
+     "Game controls (게임 제어기)",
+     "Gestures (제스처)",
+     "Gyroscope and accelerometer (자이로스코프 및 가속도계)",
+     "Keyboards (키보드)",
+     "Nearby interactions (근처 상호 작용)",
+     "Pointing devices (포인팅 장치)",
+     "Remotes (리모컨)"
+    ]
+   },
+   {
+    "name": "Technologies",
+    "ko": "기술",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/technologies",
+    "what": "앱에 넣을 수 있는 애플 기술 · 서비스별 지침. 화면 소개: \"Discover the Apple technologies, features, and services you can integrate into your app or game.\"",
+    "items": [
+     "AirPlay",
+     "Always On (화면 상시표시)",
+     "App Clips (앱 클립)",
+     "Apple In-App Purchase (Apple 앱 내 구입)",
+     "Apple Pay",
+     "Augmented reality (증강 현실)",
+     "CareKit",
+     "CarPlay",
+     "Game Center",
+     "Generative AI (생성형 AI)",
+     "HealthKit",
+     "HomeKit",
+     "iCloud",
+     "ID Verifier (ID 검증자)",
+     "iMessage apps and stickers (iMessage 앱 및 스티커)",
+     "Live Photos (Live Photo)",
+     "Mac Catalyst",
+     "Machine learning (머신 러닝)",
+     "Maps (지도)",
+     "NFC",
+     "Photo editing (사진 편집)",
+     "ResearchKit",
+     "SharePlay",
+     "ShazamKit",
+     "Sign in with Apple (Apple로 로그인)",
+     "Siri",
+     "Tap to Pay on iPhone",
+     "VoiceOver",
+     "Wallet (지갑)"
+    ]
+   },
+   {
+    "name": "상단 줄(Design 영역): Overview · What’s New · Guidelines · Resources",
+    "ko": "개요 · 새 소식 · 지침(=HIG) · 리소스",
+    "url": "https://developer.apple.com/design/",
+    "what": "HIG 위쪽의 Design 영역 메뉴. What’s New(/design/whats-new/) · Resources(/design/resources/)는 이번에 열어 보지 않음.",
+    "items": [
+     "Overview",
+     "What’s New",
+     "Guidelines",
+     "Resources"
+    ]
+   },
+   {
+    "name": "첫 화면 구획",
+    "ko": "HIG 첫 화면에 놓인 묶음",
+    "url": "https://developer.apple.com/design/human-interface-guidelines",
+    "what": "첫 화면은 Design fundamentals · Foundations of design · New and updated · Topics 네 구획.",
+    "items": [
+     "Design fundamentals: Design principles · Designing for macOS · Designing for iPhone Duo",
+     "Foundations of design: Accessibility · App icons · Color · Layout · Materials · Typography",
+     "New and updated: Designing for macOS · Gestures · Pointing devices · Designing for iPhone Duo · Layout · Widgets",
+     "Topics: Getting started · Foundations · Patterns · Components · Inputs · Technologies"
+    ]
+   }
+  ],
+  "filters": [
+   "사이드 메뉴 위 검색(Filter) 칸 — 글 제목 거르기(첫 화면 글: \"6 items were found\")",
+   "갈래 6개: Getting started · Foundations · Patterns · Components · Inputs · Technologies"
+  ],
+  "free_scope": "HIG 글은 로그인 없이 열림(첫 화면 · 데이터 파일 모두 로그인 없이 받음). 상단에 Sign in 이 있으나 지침 읽기에는 쓰지 않았음. 유료 범위 표시는 보지 못함.",
+  "copy_for_ai": "복사 단추 · 프롬프트 제공은 보지 못함. 글 주소(예: …/typography, …/color)와 글 제목을 AI 에게 기준으로 지정하는 방식으로 씀. 한국어판 제목을 함께 쓰면 지시가 쉬움(예: \"HIG 「타이포그래피」 · 「색상」 · 「레이아웃」 기준\").",
+  "use_for_us": [
+   "(판단) 교안 슬라이드의 글자 위계 · 여백 · 색 대비를 점검할 때 Foundations 의 Typography · Color · Layout · Accessibility 글을 기준 문서로 지정",
+   "(판단) 업무 화면(TAESTEP 앱)의 팝업 · 시트 · 알림 · 빈 화면 동작은 Components → Presentation(Alerts · Sheets · Popovers), Patterns 의 Loading · Feedback · Onboarding · Searching 을 참고",
+   "(판단) 버튼 · 메뉴 글귀를 다듬을 때 Foundations → Writing (글쓰기) 글을 AI 지시문에 넣기",
+   "(판단) 숫자 · 그래프 장은 Patterns → Charting data, Components → Charts 참고"
+  ],
+  "howto_steps": [
+   "developer.apple.com/design/human-interface-guidelines 를 열고 오른쪽 위 「한국어로 보기」를 누른다",
+   "왼쪽 메뉴에서 「Foundations(기본 사항)」를 펼쳐 Color · Typography · Layout · Accessibility 를 차례로 읽는다",
+   "만들 화면에 맞는 구성요소를 「Components(구성요소)」의 8개 묶음에서 찾는다(예: 알림 → Presentation → Alerts)",
+   "읽은 글의 제목과 주소를 AI 지시문에 \"이 기준을 따를 것\"으로 적는다"
+  ],
+  "picks": [
+   "Design principles (디자인 원칙) — https://developer.apple.com/design/human-interface-guidelines/design-principles",
+   "Accessibility (손쉬운 사용) — https://developer.apple.com/design/human-interface-guidelines/accessibility",
+   "Color (색상) — https://developer.apple.com/design/human-interface-guidelines/color",
+   "Dark Mode (다크 모드) — https://developer.apple.com/design/human-interface-guidelines/dark-mode",
+   "Layout (레이아웃) — https://developer.apple.com/design/human-interface-guidelines/layout",
+   "Motion (동작) — https://developer.apple.com/design/human-interface-guidelines/motion",
+   "Typography (타이포그래피) — https://developer.apple.com/design/human-interface-guidelines/typography",
+   "Writing (글쓰기) — https://developer.apple.com/design/human-interface-guidelines/writing",
+   "Charting data (차트 데이터) — https://developer.apple.com/design/human-interface-guidelines/charting-data",
+   "Feedback (피드백) — https://developer.apple.com/design/human-interface-guidelines/feedback",
+   "Loading (로드하기) — https://developer.apple.com/design/human-interface-guidelines/loading",
+   "Onboarding (온보딩) — https://developer.apple.com/design/human-interface-guidelines/onboarding",
+   "Components → Presentation → Alerts — https://developer.apple.com/design/human-interface-guidelines/alerts",
+   "Components → Content → Charts — https://developer.apple.com/design/human-interface-guidelines/charts"
+  ],
+  "unverified": [
+   "개별 글 본문의 수치(글자 크기 표 · 색 값 등)는 열어 보지 않아 적지 않음",
+   "Design 영역의 What’s New · Resources 페이지 내용(내려받기 자료 종류)",
+   "한국어판 각 글이 본문까지 모두 번역돼 있는지(색인의 한국어 제목만 확인)"
+  ]
+ }
+]
