@@ -204,6 +204,7 @@ input.t{min-height:42px;padding:0 12px;border-radius:8px;border:1px solid var(--
       <button data-mode="" aria-pressed="true">전체</button><button data-mode="l" aria-pressed="false">밝은 바탕</button><button data-mode="d" aria-pressed="false">어두운 바탕</button>
     </div>
     <select class="sel" id="sort" aria-label="정렬"><option value="">묶음 순</option><option value="cr">본문 대비 높은 순</option><option value="name">이름 순</option></select>
+    <select class="sel" id="env" aria-label="보는 환경으로 걸러 보기"><option value="">보는 환경: 걸러 보지 않음</option><option value="proj">빔프로젝터에서도 읽히는 것만</option><option value="gray">흑백 인쇄에서도 읽히는 것만</option><option value="cvd">적록 색각에서도 읽히는 것만</option></select>
     <button class="chip" id="favOnly" aria-pressed="false">즐겨찾기만</button>
   </div>
   <div class="chips" id="chips" role="group" aria-label="쓰는 곳"></div>
@@ -233,8 +234,9 @@ input.t{min-height:42px;padding:0 12px;border-radius:8px;border:1px solid var(--
       <h4 class="t">쓰는 비율 (바탕 60 · 면과 글 30 · 강조 10)</h4>
       <div class="ratio" id="ratio"></div>
       <p class="cap">강조색은 한 장에 한 곳. 둘째 강조는 주의 · 증감 표시에만 씁니다.</p>
-      <h4 class="t">글자 대비 (계산값)</h4>
+      <h4 class="t">글자 대비 (계산값)<span id="ckEnv"></span></h4>
       <table class="ck" id="ck"></table>
+      <p class="cap" id="simck"></p>
       <p class="cap" id="moved"></p>
       <h4 class="t">처방</h4>
       <dl class="rx" id="rx"></dl>
@@ -277,7 +279,7 @@ input.t{min-height:42px;padding:0 12px;border-radius:8px;border:1px solid var(--
   const ls = { get: (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 저장 못 해도 화면은 그대로 쓴다 */ } } };
   let fav = new Set(ls.get('taestep:skin-fav', [])), cmp = [], mine = ls.get('taestep:skin-mine', []).filter(m => m && K.isHex(m.a)).map(m => K.fromAccent(m.a, !!m.d));
   const all = () => mine.concat(K.SKINS), byId = id => all().find(s => s.id === id);
-  const F = { q: '', mode: '', g: '', fav: false, sort: '' };
+  const F = { q: '', mode: '', g: '', fav: false, sort: '', env: '' };
   const TYPES = [['cover', '표지'], ['sec', '구역'], ['cards', '본문'], ['num', '숫자'], ['chart', '그래프'], ['flow', '절차']];
   const tw = s => ({ rep: 800, lec: 800, cmd: 900, drn: 700, saf: 900, evt: 700, pub: 800, nat: 700, mono: 900, kor: 700, my: 800 }[s.g] || 800);
   const lsp = s => ({ cmd: '-.03em', mono: '-.03em', rep: '-.02em', evt: '.01em' }[s.g] || '-.015em');
@@ -296,7 +298,8 @@ input.t{min-height:42px;padding:0 12px;border-radius:8px;border:1px solid var(--
   };
 
   /* ── 목록 ── */
-  const hit = s => { const q = F.q.trim().toLowerCase(); if (F.mode && (F.mode === 'd') !== s.dark) return false; if (F.g && s.g !== F.g) return false; if (F.fav && !fav.has(s.id)) return false; if (!q) return true;
+  const ENVN = { proj: '빔프로젝터', gray: '흑백 인쇄', cvd: '적록 색각' };
+  const hit = s => { const q = F.q.trim().toLowerCase(); if (F.mode && (F.mode === 'd') !== s.dark) return false; if (F.g && s.g !== F.g) return false; if (F.fav && !fav.has(s.id)) return false; if (F.env && !K.envOk(s, F.env)) return false; if (!q) return true;
     return [s.n, s.d, s.use, s.avoid, (G[s.g] || [])[1] || '내 색', s.bg, s.bg2, s.title, s.fg, s.muted, s.accent, s.a2].join(' ').toLowerCase().includes(q.replace(/^#/, '#')); };
   const list = () => { let a = all().filter(hit); if (F.sort === 'cr') a = a.slice().sort((x, y) => K.bodyCr(y) - K.bodyCr(x)); if (F.sort === 'name') a = a.slice().sort((x, y) => x.n.localeCompare(y.n, 'ko')); return a; };
   const gname = s => s.g === 'my' ? '내 색' : G[s.g][1];
@@ -304,7 +307,7 @@ input.t{min-height:42px;padding:0 12px;border-radius:8px;border:1px solid var(--
     const it = [['', '전체']].concat(mine.length ? [['my', '내 색']] : [], K.GROUPS.map(g => [g[0], g[1]]));
     $('#chips').innerHTML = it.map(([k, t]) => `<button class="chip" data-g="${k}" aria-pressed="${F.g === k}">${t}<span class="n">${n(k)}</span></button>`).join(''); };
   const paint = () => { chips(); const a = list(); $('#grid').hidden = !a.length; $('#empty').hidden = !!a.length;
-    $('#count').textContent = a.length ? `${a.length}개` + (a.length < all().length ? ` (전체 ${all().length}개 중)` : '') : '';
+    $('#count').textContent = a.length ? `${a.length}개` + (a.length < all().length ? ` (전체 ${all().length}개 중)` : '') + (F.env ? ` — ${ENVN[F.env]} 흉내에서 제목 · 본문 4.5, 보조 글 · 강조 3 이상인 스킨` : '') : '';
     if (!a.length) $('#emptyWhy').textContent = F.fav && !fav.size ? '아직 즐겨찾기한 스킨이 없습니다. 카드의 [즐겨찾기]를 눌러 담아 두세요.' : '찾는 말이나 조건을 바꿔 보세요.';
     $('#grid').innerHTML = a.map(s => `<article class="card"><button class="open" data-open="${s.id}" aria-label="${esc(s.n)} 자세히 보기">${slide(s, 'cover')}<div class="band" aria-hidden="true">${[s.bg, s.bg2, s.title, s.fg, s.muted, s.accent, s.a2].map(c => `<i style="background:${c}"></i>`).join('')}</div><div class="body"><h3>${esc(s.n)}</h3><div class="meta">${gname(s)} · ${s.dark ? '어두운 바탕' : '밝은 바탕'} · 본문 대비 ${K.bodyCr(s).toFixed(1)}:1</div></div></button><div class="acts"><button data-fav="${s.id}" aria-pressed="${fav.has(s.id)}">${fav.has(s.id) ? '즐겨찾기 됨' : '즐겨찾기'}</button><button data-cmp="${s.id}" aria-pressed="${cmp.includes(s.id)}">${cmp.includes(s.id) ? '비교에 담김' : '비교에 담기'}</button></div></article>`).join('');
     tray(); };
@@ -319,6 +322,13 @@ input.t{min-height:42px;padding:0 12px;border-radius:8px;border:1px solid var(--
   let cur = null, type = 'cover', sim = '', myT = ls.get('taestep:skin-title', '');
   const SIM = { '': ['none', ''], proj: ['contrast(.7) brightness(1.14) saturate(.78)', '빔프로젝터: 밝은 방에서 색이 바래고 대비가 낮아진 화면을 흉내 냅니다(근사치). 보조 글과 선이 사라지지 않는지 보세요.'], gray: ['grayscale(1)', '흑백 인쇄: 강조색과 본문이 밝기만으로 구분되는지 보세요. 구분되지 않으면 굵기 · 밑줄을 함께 씁니다.'], cvd: ['url(#cvd)', '적록 색각(근사치): 강조와 둘째 강조가 비슷해 보이면 색과 함께 글자 · 모양으로도 알려야 합니다.'] };
   const TOK = [['bg', '바탕'], ['bg2', '면 · 카드'], ['title', '제목'], ['fg', '본문'], ['muted', '보조 글'], ['accent', '강조'], ['ink', '강조 위 글자'], ['a2', '둘째 강조'], ['line', '선']];
+  /* 대비 표 — 고른 「보는 환경」의 색으로 다시 계산한다(보통이면 원래 색) */
+  const ckPaint = () => { if (!cur) return; const s = cur, sp = K.split(s, sim), nm = ENVN[sim];
+    $('#ckEnv').textContent = nm ? ` — ${nm} 흉내에서 다시 계산` : '';
+    $('#ck').innerHTML = (sim ? K.checksIn(s, sim) : K.checks(s)).map(c => `<tr><td>${c.n}</td><td><span class="sw" style="background:${c.b};color:${c.f}">가나 Aa</span></td><td class="v">${c.v.toFixed(1)} : 1</td><td class="v g-${c.g[1]}">${c.g[0]}</td></tr>`).join('');
+    const where = nm ? nm + ' 흉내에서는 ' : '';
+    $('#simck').textContent = (sp.a2 < 15 ? `${where}강조와 둘째 강조가 거의 같은 색으로 보입니다(색 차이 ${sp.a2.toFixed(0)}). 색과 함께 글자 · 모양으로 알려야 합니다.` : `${where}강조와 둘째 강조가 색으로 갈립니다(색 차이 ${sp.a2.toFixed(0)}).`)
+      + (sim === 'gray' ? (sp.fg < 15 ? ` 강조와 본문 글자도 밝기가 비슷합니다(${sp.fg.toFixed(0)}) — 강조는 굵기 · 밑줄 · 면으로 함께 표시하세요.` : ` 강조와 본문 글자는 밝기로 갈립니다(${sp.fg.toFixed(0)}).`) : ''); };
   const stage = () => { $('#stage').innerHTML = slide(cur, type, myT); $('#stage').style.setProperty('--sim', SIM[sim][0]); $('#simnote').textContent = SIM[sim][1];
     $('#thumbs').innerHTML = TYPES.map(([k, t]) => `<button data-type="${k}" aria-pressed="${k === type}" aria-label="${t} 장">${slide(cur, k, myT)}<span>${t}</span></button>`).join(''); };
   const near = s => { if (!s.dark) return ['paper', '페이퍼']; const h = K.rgb2hsl(s.accent)[0]; return (h < 70 || h > 320) ? ['ember', '엠버'] : ['midnight', '미드나잇']; };
@@ -336,7 +346,7 @@ input.t{min-height:42px;padding:0 12px;border-radius:8px;border:1px solid var(--
     stage();
     $('#toks').innerHTML = TOK.map(([k, t]) => `<button class="tok" data-hex="${s[k]}" aria-label="${t} ${s[k]} 복사"><i style="background:${s[k]}"></i><span><b>${t}</b><code>${s[k]}</code></span></button>`).join('');
     $('#ratio').innerHTML = [[s.bg, 60], [s.bg2, 14], [s.fg, 10], [s.muted, 6], [s.accent, 8], [s.a2, 2]].map(([c, w]) => `<i style="background:${c};width:${w}%"></i>`).join('');
-    $('#ck').innerHTML = K.checks(s).map(c => `<tr><td>${c.n}</td><td><span class="sw" style="background:${c.b};color:${c.f}">가나 Aa</span></td><td class="v">${c.v.toFixed(1)} : 1</td><td class="v g-${c.g[1]}">${c.g[0]}</td></tr>`).join('');
+    ckPaint();
     $('#moved').textContent = s.moved.length ? `대비 기준에 맞추려고 처음 고른 색에서 조금 옮긴 칸: ${s.moved.map(k => (TOK.find(t => t[0] === k) || [])[1]).join(' · ')}.` : '처음 고른 색 그대로 기준을 통과했습니다.';
     const g = s.g === 'my' ? null : G[s.g];
     $('#rx').innerHTML = [['쓰는 곳', s.use], ['피할 곳', s.avoid], ['글자', g ? g[2] : '제목 굵기 800 · 본문 24 이상(1920 기준).'], ['모션', g ? g[3] : '차분하게. 결론 띠는 마지막 클릭.'], ['모서리', s.r ? s.r + 'px' : '각진 모서리(0)']].map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
@@ -367,7 +377,7 @@ input.t{min-height:42px;padding:0 12px;border-radius:8px;border:1px solid var(--
     if (d.g != null && t.closest('#chips')) { F.g = d.g; return paint(); }
     if (d.mode != null) { F.mode = d.mode; t.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === t)); if (F.g && !all().some(s => s.g === F.g && (!F.mode || (F.mode === 'd') === s.dark))) F.g = ''; return paint(); }
     if (d.type) { type = d.type; return stage(); }
-    if (d.sim != null) { sim = d.sim; t.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === t)); return stage(); }
+    if (d.sim != null) { sim = d.sim; t.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === t)); ckPaint(); return stage(); }
     if (d.hex) return copy(d.hex, d.hex + ' 복사했습니다');
     if (d.copy) return copy(texts(cur)[d.copy], { claude: 'Claude 에게 줄 지시문을 복사했습니다', ai: '지시문을 복사했습니다', hex: '색값 9개를 복사했습니다', css: 'CSS 변수를 복사했습니다', img: '배경 그림 지시문을 복사했습니다', link: '이 스킨 주소를 복사했습니다' }[d.copy]);
     if (d.ct) { ctype = d.ct; return paintCmp(); }
@@ -375,7 +385,7 @@ input.t{min-height:42px;padding:0 12px;border-radius:8px;border:1px solid var(--
     if (d.d != null && t.closest('#mkMode')) { mkD = d.d === '1'; t.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === t)); return mkPaint(); }
     switch (t.id) {
       case 'favOnly': F.fav = !F.fav; t.setAttribute('aria-pressed', F.fav); return paint();
-      case 'btnReset': F.q = ''; F.g = ''; F.mode = ''; F.fav = false; $('#q').value = ''; $('#favOnly').setAttribute('aria-pressed', false); document.querySelectorAll('.bar .seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === '')); return paint();
+      case 'btnReset': F.q = ''; F.g = ''; F.mode = ''; F.fav = false; F.env = ''; $('#env').value = ''; $('#q').value = ''; $('#favOnly').setAttribute('aria-pressed', false); document.querySelectorAll('.bar .seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === '')); return paint();
       case 'dClose': case 'dClose2': return closeD();
       case 'dPrev': return step(-1); case 'dNext': return step(1);
       case 'dFav': togFav(cur.id); return open(cur.id, true);
@@ -390,6 +400,8 @@ input.t{min-height:42px;padding:0 12px;border-radius:8px;border:1px solid var(--
     } });
   $('#q').addEventListener('input', e => { F.q = e.target.value; paint(); });
   $('#sort').addEventListener('change', e => { F.sort = e.target.value; paint(); });
+  /* 걸러 본 환경은 스킨을 열었을 때의 「보는 환경」에도 그대로 켜 둔다 */
+  $('#env').addEventListener('change', e => { F.env = e.target.value; sim = F.env; document.querySelectorAll('#sims button').forEach(b => b.setAttribute('aria-pressed', b.dataset.sim === sim)); paint(); });
   $('#myTitle').value = myT; $('#myTitle').addEventListener('input', e => { myT = e.target.value; ls.set('taestep:skin-title', myT); stage(); });
   $('#mkColor').addEventListener('input', e => { $('#mkHex').value = e.target.value.toUpperCase(); mkPaint(); });
   $('#mkHex').addEventListener('input', e => { const v = e.target.value.trim(); if (K.isHex(v)) $('#mkColor').value = '#' + v.replace('#', '').toLowerCase(); mkPaint(); });

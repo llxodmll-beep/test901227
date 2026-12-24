@@ -16,15 +16,75 @@
 html.is-guest .tsm{flex:0 0 auto;width:auto;max-width:max-content}html.is-guest .tsm a{flex:none;padding:0 14px}
 html.field .tsm{display:none}
 @media print{.tsm{display:none!important}}
-.tsm a{transition:background .15s,color .15s}.tsm a:focus-visible{outline:2px solid #E2E2E0;outline-offset:2px}`;
+.tsm a{transition:background .15s,color .15s}.tsm a:focus-visible{outline:2px solid #E2E2E0;outline-offset:2px}
+.tsm-all{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 11px 0 9px;margin:0;border:0;border-radius:999px;background:none;color:#E2E2E0;font:inherit;font-size:13px;font-weight:700;letter-spacing:0;cursor:pointer;flex:none}
+.tsm-all svg,.tsm-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.tsm-all:hover,.tsm-all[aria-expanded="true"]{color:#fff;background:rgba(221,221,219,.14)}.tsm-all:focus-visible,.tsm-x:focus-visible,.tsm-it:focus-visible{outline:2px solid #E2E2E0;outline-offset:2px}
+.tsm-sep{flex:none;width:1px;height:16px;margin:0 5px;background:rgba(221,221,219,.24)}.tsm-sep[data-adm]{display:none}html.is-admin .tsm-sep[data-adm]{display:block}
+@media (pointer:coarse){.tsm-all{min-height:38px}}
+@media (max-width:599px){.tsm-all{padding:0 8px}.tsm-all span{display:none}.tsm-sep{margin:0 2px}}
+@media (max-width:380px){.tsm-all{padding:0 5px}.tsm-sep{margin:0}.tsm a{padding:0 2px}}
+@media (min-width:600px) and (max-width:1480px){.hm-top .tsm-all{padding:0 8px}.hm-top .tsm-all span{display:none}}
+.tsm-side{position:fixed;inset:0;z-index:9000;font-family:inherit}.tsm-side[hidden]{display:none}
+.tsm-dim{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;background:rgba(0,0,0,.56);opacity:0;transition:opacity .2s;cursor:default}
+.tsm-pan{position:absolute;left:0;top:0;bottom:0;width:min(332px,88vw);display:flex;flex-direction:column;background:#1A1A1B;border-right:1px solid rgba(221,221,219,.18);box-shadow:12px 0 40px -12px rgba(0,0,0,.7);color:#F8F8F6;transform:translateX(-100%);transition:transform .2s ease;padding-left:env(safe-area-inset-left)}
+.tsm-side.open .tsm-dim{opacity:1}.tsm-side.open .tsm-pan{transform:none}
+.tsm-hd{display:flex;align-items:center;justify-content:space-between;flex:none;height:56px;padding:0 10px 0 20px;border-bottom:1px solid rgba(221,221,219,.14)}.tsm-hd b{font-size:15px;font-weight:800;letter-spacing:.14em}
+.tsm-x{display:grid;place-items:center;width:40px;height:40px;margin:0;padding:0;border:0;border-radius:8px;background:none;color:#C2C2C2;cursor:pointer}.tsm-x:hover{color:#fff;background:rgba(221,221,219,.12)}
+.tsm-ls{flex:1;min-height:0;overflow-y:auto;padding:10px 10px 14px}
+.tsm-grp[data-adm],.tsm-it[data-adm]{display:none}html.is-admin .tsm-grp[data-adm]{display:block}html.is-admin .tsm-it[data-adm]{display:flex}
+.tsm-gt{margin:16px 10px 6px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#9A9A9A}
+.tsm-it{display:flex;align-items:center;gap:12px;min-height:52px;padding:7px 10px;border-radius:8px;color:#E2E2E0;text-decoration:none;transition:background .15s}
+.tsm-it:hover{background:rgba(221,221,219,.09);color:#fff}
+.tsm-n{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;border:1px solid rgba(221,221,219,.34);font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;color:#C2C2C2}
+.tsm-n svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.tsm-tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.tsm-tx b{font-size:15px;font-weight:700;letter-spacing:.01em;line-height:1.25}.tsm-tx small{font-size:12.5px;line-height:1.35;color:#9A9A9A}
+.tsm-it em{flex:none;font-style:normal;font-size:11.5px;font-weight:700;color:#5A5A5A}
+.tsm-it.on{background:#F8F8F6;color:#121314}.tsm-it.on .tsm-n{background:#F0863A;border-color:#F0863A;color:#121314}.tsm-it.on small{color:#5A5A5A}
+.tsm-ft{flex:none;margin:0;padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid rgba(221,221,219,.14);font-size:12.5px;color:#8A8A8A}
+@media (pointer:coarse){.tsm-ft{display:none}}
+html.is-guest .tsm-ft{display:none}
+@media (prefers-reduced-motion:reduce){.tsm-pan,.tsm-dim{transition:none}}
+html.field .tsm-side{display:none}@media print{.tsm-side{display:none!important}}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-  const it = [['home', '홈', './', 0, 'TAESTEP 첫 화면'], ['deck', '교안', './#slides', 0, 'COMMAND DECK — 교안 만들기 · 발표'], ['drone', '드론', 'drone.html', 1, 'DRONE MASTER — 드론교육 운영 · 지정 준비'], ['doc', '문서', 'doc.html', 1, 'DOC MASTER — 보고서 · 계획서 보관'], ['indoor', '지도', 'indoor.html', 1, 'INDOOR MAP — 실내 드론 투입 지도'], ['ictc', '센터', 'ictc.html', 1, 'ICTC BOARD — 자격인증 교육 · 평가 현황'], ['send', '전송', 'send.html', 1, 'FILE SEND — 업무 PC ↔ 휴대폰 파일 주고받기'], ['library', '자료실', 'library.html', 0, '자료실 — 교육 자료 보기 · 내려받기']];
+  /* 묶음 · 순서 · 숫자는 메인 화면(가운데 인물의 메뉴 가지 · 숫자 1~8)과 같다.
+     [키, 줄에 쓰는 짧은 이름, 주소, 관리자 전용, 정식 이름, 하는 일, 숫자] */
+  const groups = [
+    ['', [['home', '홈', './', 0, 'TAESTEP 홈', '첫 화면으로', '']]],
+    ['훈련 · 교육', [['deck', '교안', './#slides', 0, 'COMMAND DECK', '교안 만들기 · 고치기 · 발표', '1'], ['drone', '드론', 'drone.html', 1, 'DRONE MASTER', '드론교육 운영 · 지정 준비', '2'], ['library', '자료실', 'library.html', 0, '자료실', '교육 자료 보기 · 내려받기', '3']]],
+    ['현장지휘', [['indoor', '지도', 'indoor.html', 1, 'INDOOR MAP', '실내 드론 투입 지도', '4'], ['ictc', '센터', 'ictc.html', 1, 'ICTC BOARD', '자격인증 교육 · 평가 현황', '5']]],
+    ['업무', [['doc', '문서', 'doc.html', 1, 'DOC MASTER', '보고서 · 계획서 보관 · 찾기', '6'], ['send', '전송', 'send.html', 1, 'FILE SEND', '업무 PC ↔ 휴대폰 파일', '7'], ['meet', '', 'https://claude.ai/artifact/T8c6XeZWqZsXo98U24Lv8P', 1, 'MEETING NOTE', '회의 받아쓰기 · 회의록(새 창)', '8']]]
+  ];
+  const HOME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>';
   const nav = document.createElement('nav'); nav.className = 'tsm'; nav.setAttribute('aria-label', 'TAESTEP 메뉴');
-  nav.innerHTML = it.map(([k, t, h, adm, tip]) => `<a href="${h}" title="${tip}"${k === cur ? ' class="on" aria-current="page"' : ''}${adm ? ' data-adm' : ''}>${t}</a>`).join('');
+  nav.innerHTML = '<button type="button" class="tsm-all" aria-haspopup="dialog" aria-expanded="false" aria-controls="tsmSide" title="전체 메뉴 — 묶음별로 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>메뉴</span></button>'
+    + groups.map(([g, l], gi) => (gi ? `<i class="tsm-sep"${l.every(x => x[3]) ? ' data-adm' : ''}></i>` : '')
+      + l.filter(x => x[1]).map(([k, t, h, adm, nm, ds]) => `<a href="${h}" title="${nm} — ${ds}"${k === cur ? ' class="on" aria-current="page"' : ''}${adm ? ' data-adm' : ''}>${t}</a>`).join('')).join('');
+  /* 전체 메뉴(왼쪽에서 나오는 판) — 묶음 제목 · 숫자 · 정식 이름 · 하는 일 · 지금 있는 곳 */
+  const side = document.createElement('div'); side.className = 'tsm-side'; side.id = 'tsmSide'; side.hidden = true;
+  side.innerHTML = '<button type="button" class="tsm-dim" tabindex="-1" aria-label="메뉴 닫기"></button><div class="tsm-pan" role="dialog" aria-modal="true" aria-label="TAESTEP 전체 메뉴"><div class="tsm-hd"><b>TAESTEP</b><button type="button" class="tsm-x" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="tsm-ls">'
+    + groups.map(([g, l]) => `<div class="tsm-grp"${l.every(x => x[3]) ? ' data-adm' : ''}>${g ? `<p class="tsm-gt">${g}</p>` : ''}`
+      + l.map(([k, t, h, adm, nm, ds, n]) => `<a class="tsm-it${k === cur ? ' on' : ''}" href="${h}"${k === cur ? ' aria-current="page"' : ''}${adm ? ' data-adm' : ''}${n ? ` data-n="${n}"` : ''}${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}><span class="tsm-n">${n || HOME}</span><span class="tsm-tx"><b>${nm}</b><small>${ds}</small></span>${k === cur ? '<em>지금 화면</em>' : ''}</a>`).join('') + '</div>').join('')
+    + '</div><p class="tsm-ft">숫자 글쇠 1~8 로 바로 갑니다 · Esc 닫기</p></div>';
+  const bt = nav.querySelector('.tsm-all');
+  const shut = back => { if (side.hidden) return; side.classList.remove('open'); bt.setAttribute('aria-expanded', 'false'); setTimeout(() => { if (!side.classList.contains('open')) side.hidden = true; }, 200); if (back !== false) bt.focus(); };
+  const open = () => { if (!side.isConnected) document.body.appendChild(side); side.hidden = false; side.offsetWidth; side.classList.add('open'); bt.setAttribute('aria-expanded', 'true'); const f = shown().find(a => a.classList.contains('on')) || shown()[0]; if (f) f.focus({ preventScroll: true }); };
+  const shown = () => [...side.querySelectorAll('a.tsm-it')].filter(a => a.offsetParent);
+  bt.addEventListener('click', () => side.classList.contains('open') ? shut() : open());
+  side.addEventListener('click', e => { if (e.target.closest('.tsm-dim, .tsm-x')) shut(); else if (e.target.closest('a.tsm-it')) shut(false); });
+  side.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); shut(); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const l = shown(), i = l.indexOf(document.activeElement), x = side.querySelector('.tsm-x');
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); l[(i + (e.key === 'ArrowDown' ? 1 : l.length - 1)) % l.length].focus(); }
+    else if (e.key === 'Tab') { const all = [x, ...l], j = all.indexOf(document.activeElement); if (e.shiftKey ? j <= 0 : j === all.length - 1) { e.preventDefault(); all[e.shiftKey ? all.length - 1 : 0].focus(); } }
+    else if (/^[1-8]$/.test(e.key)) { const a = l.find(a => a.dataset.n === e.key); if (a) { e.preventDefault(); a.click(); } }
+  });
+  addEventListener('pageshow', () => { side.classList.remove('open'); side.hidden = true; bt.setAttribute('aria-expanded', 'false'); });
   const put = () => { const back = document.querySelector('header.top a.back'); if (back) { back.replaceWith(nav); return; } const b = document.querySelector('.hm-top .brand'); if (b) b.after(nav); };
   /* 다른 메뉴 화면을 미리 받아 둔다 — 마우스를 올리거나 손가락을 대는 순간 받기 시작해, 눌렀을 때 바로 뜬다(화면 글만 받는다. 자료는 열 때 받는다) */
   const seen = new Set(), warm = h => { if (!h || h.startsWith('./') || /^https?:/.test(h) || seen.has(h) || (navigator.connection || {}).saveData) return; seen.add(h); const l = document.createElement('link'); l.rel = 'prefetch'; l.href = h; document.head.appendChild(l); };
-  const hot = e => { const a = e.target.closest && e.target.closest('.tsm a, a.gate-card, a.hub-node'); if (a) warm(a.getAttribute('href')); };
+  const hot = e => { const a = e.target.closest && e.target.closest('.tsm a, a.tsm-it, a.gate-card, a.hub-node'); if (a) warm(a.getAttribute('href')); };
   addEventListener('pointerover', hot, { passive: true }); addEventListener('touchstart', hot, { passive: true });
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', put); else put();
 })();
