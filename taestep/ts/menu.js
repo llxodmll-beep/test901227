@@ -4,10 +4,10 @@
 'use strict';
 (() => {
   const cur = (document.currentScript && document.currentScript.dataset.cur) || '';
-  const css = `.tsm{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(150,190,255,.08);border:1px solid rgba(150,190,255,.16);flex:none;white-space:nowrap}
-.tsm a{display:inline-flex;align-items:center;min-height:28px;padding:0 11px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:0;color:#B4C3E2;text-decoration:none}
+  const css = `.tsm{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(221,221,219,.08);border:1px solid rgba(221,221,219,.16);flex:none;white-space:nowrap}
+.tsm a{display:inline-flex;align-items:center;min-height:28px;padding:0 11px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:0;color:#C2C2C2;text-decoration:none}
 @media (pointer:coarse){.tsm a{min-height:38px;padding:0 13px}}
-.tsm a:hover{color:#fff;background:rgba(150,190,255,.14)}.tsm a.on{color:#0A1423;background:#EAF1FF}
+.tsm a:hover{color:#fff;background:rgba(221,221,219,.14)}.tsm a.on{color:#121314;background:#F8F8F6}
 .tsm a[data-adm]{display:none}html.is-admin .tsm a[data-adm]{display:inline-flex}
 .tsm a{flex:none}
 @media (max-width:599px){.tsm{display:flex;flex:1 0 100%;width:100%;max-width:100%;box-sizing:border-box;overflow-x:auto;scrollbar-width:none}.tsm::-webkit-scrollbar{display:none}.tsm a{flex:1 0 auto;justify-content:center;padding:0 4px}header.top>:has(>.tsm){flex:1 0 100%;min-width:0;max-width:100%;box-sizing:border-box}}
@@ -16,7 +16,7 @@
 html.is-guest .tsm{flex:0 0 auto;width:auto;max-width:max-content}html.is-guest .tsm a{flex:none;padding:0 14px}
 html.field .tsm{display:none}
 @media print{.tsm{display:none!important}}
-.tsm a{transition:background .15s,color .15s}.tsm a:focus-visible{outline:2px solid #5FD4FF;outline-offset:2px}`;
+.tsm a{transition:background .15s,color .15s}.tsm a:focus-visible{outline:2px solid #E2E2E0;outline-offset:2px}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   const it = [['home', '홈', './', 0, 'TAESTEP 첫 화면'], ['deck', '교안', './#slides', 0, 'COMMAND DECK — 교안 만들기 · 발표'], ['drone', '드론', 'drone.html', 1, 'DRONE MASTER — 드론교육 운영 · 지정 준비'], ['doc', '문서', 'doc.html', 1, 'DOC MASTER — 보고서 · 계획서 보관'], ['indoor', '지도', 'indoor.html', 1, 'INDOOR MAP — 실내 드론 투입 지도'], ['ictc', '센터', 'ictc.html', 1, 'ICTC BOARD — 자격인증 교육 · 평가 현황'], ['send', '전송', 'send.html', 1, 'FILE SEND — 업무 PC ↔ 휴대폰 파일 주고받기'], ['library', '자료실', 'library.html', 0, '자료실 — 교육 자료 보기 · 내려받기']];
   const nav = document.createElement('nav'); nav.className = 'tsm'; nav.setAttribute('aria-label', 'TAESTEP 메뉴');
