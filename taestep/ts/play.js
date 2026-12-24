@@ -137,13 +137,14 @@
     n = Math.max(0, Math.min(N - 1, n)); if (n === cur) return; tick(); VS[n]++;
     const old = els[cur], el = els[n]; const still = stage.classList.contains('no-motion');
     const tr = !old || still ? 'none' : TS.trOf(deck, fromBack ? S[cur] : S[n]);
+    const late = !!(fromBack ? S[cur] : S[n]).trLate; // 모핑: 새로 나오는 것은 조금 늦게
     const te = tr === 'none' ? '' : TS.trEaseOf(deck, fromBack ? S[cur] : S[n]); // 장 넘김의 가속 곡선
     if (old) { if (te) old.dataset.leaveEase = te; else delete old.dataset.leaveEase; } if (te) el.dataset.trEase = te; else delete el.dataset.trEase;
     if (old) { old.classList.remove('is-active', 'morphing'); old.dataset.leave = tr; old.classList.toggle('back', !!fromBack); old.classList.add('is-leaving'); clearTimeout(old._lt); old._lt = setTimeout(() => old.classList.remove('is-leaving'), 920); old.querySelectorAll('.ts-bg video, video.ts-vid').forEach(v => v.pause()); }
     el.classList.remove('is-leaving'); clearTimeout(el._lt); el.dataset.tr = tr; el.classList.toggle('back', !!fromBack);
     const c = TS.live(el); c.reset(!!fromBack); cur = n; step = c.step;
-    const mo = tr === 'morph' && old ? TS.morph(old, el) : null; // 같은 요소의 자리를 재 둔다 (장을 바꾸기 전에)
-    el.classList.toggle('morphing', !!mo); void el.offsetWidth; el.classList.add('is-active'); if (mo) mo.run();
+    TS.morphClear(el); const mo = tr === 'morph' && old ? TS.morph(old, el) : null; // 같은 요소의 자리를 재 둔다 (장을 바꾸기 전에)
+    el.classList.toggle('morphing', !!mo); void el.offsetWidth; el.classList.add('is-active'); if (mo) mo.run(0, late);
     VW.enter(n);
     el.querySelectorAll('.ts-bg video, video.ts-vid').forEach(v => { try { v.currentTime = 0; const pl = v.play(); if (pl && pl.catch) pl.catch(() => { }); } catch (e) { } });
     embeds(old, false); embeds(el, true);
