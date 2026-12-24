@@ -6,7 +6,7 @@
 다시 돌리면 교안 파일을 새로 쓴다 — 웹 편집기에서 고친 내용이 사라지므로 돌리기 전에 사용자에게 묻는다.
 근거: 선착대장 실기평가표 해설집 · 현장지휘관 자격인증 운영매뉴얼(개정안) · 현장지휘론(중앙소방학교).
 """
-import json, os, datetime
+import json, os, datetime, math
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 NAME = '실기평가표 해설 (선착대장)'
@@ -59,7 +59,7 @@ def orbit_bg():
 
 def head(kicker, title, right=''):
     els = [T(96, 56, 1100, 40, kicker, 26, OR, 800, ls=0.04, anim='fade'),
-           T(96, 98, 1500, 80, title, 54, INK, 800, lh=1.2, ls=-0.02),
+           T(96, 98, 1500, 80, title, 54, INK, 800, lh=1.2, ls=-0.02, anim='flap'),
            S(96, 186, 72, 6, OR, shape='rect', radius=0, anim='wipe', delay=0.15)]
     if right:
         els.append(T(1324, 70, 500, 50, right, 28, SUB, 700, 'right', anim='fade'))
@@ -282,28 +282,38 @@ def scene_slide(i):
 
 
 def explain_slide(i):
+    """해설 장 — 앞 장의 3D 현장을 그대로 배경에 두고(해설 모드: 카메라가 물러나며 돌아 왼쪽에 자리 잡음),
+    카드는 문처럼 돌아 들어온다. 클릭마다 카메라가 조금씩 돌고 당긴다."""
     g = GROUPS[i['g'] - 1]
     right = ('<span style="color:%s;font-weight:800">★ 주요행동지표</span>　' % OR if i['star'] else '') + '배점 <b style="color:%s;font-size:44px">%d</b>점' % (INK, i['pt'])
-    els = head('%s %s　·　지표 %s' % (CIRC[i['g'] - 1], g[1], code(i)), i['name'], right)
-    els.append(S(96, 232, 560, 660, CARD, shape='round', radius=16, stroke=LINE, sw=2, anim='fade'))
-    els.append(T(128, 256, 500, 40, '평가표 세부지표', 26, TEAL, 800, anim='fade'))
-    ns = len(i['sub'])
-    fs = 34 if ns <= 3 else 28
-    yy = 316
-    gap = min(150, 540 // ns)
-    for s in i['sub']:
-        els.append(S(128, yy + 14, 12, 12, OR, shape='ellipse', radius=5, anim='fade'))
-        els.append(T(154, yy - 4, 476, gap - 6, s, fs, INK, 700, lh=1.36, ls=-0.02, anim='fade'))
-        yy += gap
+    els = [W(i['shot'], view='talk', tcx=372, tcy=640, gl='%s · %d점' % (code(i), i['pt']))]
+    els += head('%s %s　·　지표 %s' % (CIRC[i['g'] - 1], g[1], code(i)), i['name'], right)
+    # 왼쪽 위: 평가표 세부지표(현장 위에 뜬 판)
+    subs = [x.replace('<br>', ' ') for x in i['sub']]
+    lines = [max(1, math.ceil(len(x) / 20.0)) for x in subs]
+    SX, SY, SW = 56, 216, 600
+    sh = 74 + sum(lines) * 36 + (len(subs) - 1) * 14 + 22
+    ao = [SX, SY]
+    els.append(S(SX, SY, SW, sh, 'rgba(255,255,255,.93)', shape='round', radius=16, stroke=LINE, sw=2, anim='fold', ao=ao, dur=.9, delay=.5))
+    els.append(T(SX + 28, SY + 20, 500, 38, '평가표 세부지표', 26, TEAL, 800, anim='fold', ao=ao, dur=.9, delay=.5))
+    yy = SY + 72
+    for x, n in zip(subs, lines):
+        els.append(S(SX + 28, yy + 13, 12, 12, OR, shape='ellipse', radius=5, anim='fold', ao=ao, dur=.9, delay=.5))
+        els.append(T(SX + 54, yy, SW - 80, n * 36 + 4, x, 26, INK, 700, lh=1.38, ls=-0.02, anim='fold', ao=ao, dur=.9, delay=.5))
+        yy += n * 36 + 14
+    # 오른쪽: 핵심 세 가지 — 왼쪽 모서리를 축으로 문처럼 돌아 들어온다
+    CX, CW = 716, 1108
     y = 232
     for k, (h, b) in enumerate(i['cards']):
-        els.append(S(690, y, 1134, 204, CARD, shape='round', radius=16, stroke=LINE, sw=2, step=k + 1))
-        els.append(S(690, y, 10, 204, [TEAL, BLU, OR][k], shape='rect', radius=0, step=k + 1))
-        els.append(T(730, y + 20, 1060, 54, h, 38, INK, 800, ls=-0.02, step=k + 1))
-        els.append(T(730, y + 84, 1064, 112, b, 30, SUB, 600, lh=1.4, ls=-0.02, step=k + 1))
+        ao = [CX, y + 102]
+        kw = dict(step=k + 1, anim='swing', ao=ao, dur=.95)
+        els.append(S(CX, y, CW, 204, CARD, shape='round', radius=16, stroke=LINE, sw=2, **kw))
+        els.append(S(CX, y, 10, 204, [TEAL, BLU, OR][k], shape='rect', radius=0, **kw))
+        els.append(T(CX + 40, y + 20, CW - 74, 54, h, 38, INK, 800, ls=-0.02, **kw))
+        els.append(T(CX + 40, y + 84, CW - 70, 112, b, 30, SUB, 600, lh=1.4, ls=-0.02, **kw))
         y += 228
-    els.append(band(i['band'], 4, 916))
-    els.append(src('출처: ' + i['src'], 1012))
+    els.append(S(96, 916, 1728, 84, INK, i['band'], 32, '#FFFFFF', radius=14, step=4, anim='fold', ao=[96, 916], dur=.9))
+    els.append(src('출처: ' + i['src'] + '　·　배경: 교육용 가상 장면(축척 아님)', 1012))
     extra = ''
     if i['shot'] == 'sizeup':
         extra = '\n[확인 필요] 방면을 "주출입구가 있는 면 = A, 시계 방향"으로 부르는 것은 현장지휘론의 분대 명명 방식(주출입구 면부터 시계 방향)에 맞춘 설명이다. 해설집에는 "방면 지정(A·B·C·D)"만 있다 — 우리 본부의 방면 지정 기준을 확인해 맞춘다.'
@@ -313,7 +323,7 @@ def explain_slide(i):
         extra = '\n[확인 필요] "무전 불능 시 조치"의 구체적 방법은 해설집에 없다 — 우리 본부 표준작전절차로 설명한다.'
     if i['shot'] == 'qa':
         extra = '\n"어떻게 답하는가" 칸은 강사 의견이다(문서의 기준이 아님).'
-    notes = ('[시간] 약 %s분 · 클릭 4번\n왼쪽은 평가표 해설집의 세부지표 그대로다. (클릭 1~3) 현장지휘론에서 뽑은 핵심 세 가지를 하나씩 설명한다. (클릭 4) 아래 띠로 한 줄 정리.\n%s%s\n[출처] 선착대장 실기평가표 해설집 · %s'
+    notes = ('[시간] 약 %s분 · 클릭 4번\n앞 장의 현장이 그대로 배경에 남고, 카메라가 물러나며 돌아 왼쪽에 자리 잡는다(바닥의 글자 = 지표 번호 · 배점). 왼쪽 위는 평가표 해설집의 세부지표 그대로다. (클릭 1~3) 현장지휘론에서 뽑은 핵심 세 가지가 하나씩 돌아 들어오고, 그때마다 카메라가 조금씩 돌며 당긴다. (클릭 4) 카메라가 다시 물러나고 아래 띠로 한 줄 정리.\n%s%s\n[화면] 배경 현장은 교육용 가상 장면이고 축척이 아니다.\n[출처] 선착대장 실기평가표 해설집 · %s'
              % ('2' if i['pt'] == 5 else '3', i['say'], extra, i['src']))
     return slide('ex-' + i['shot'], els, notes, '2분' if i['pt'] == 5 else '3분', '%s %s' % (CIRC[i['g'] - 1], g[1]))
 
