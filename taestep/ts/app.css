@@ -830,3 +830,19 @@ body.home .hm-empty p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.6; }
 .gate-art.a2, .gate-art.a3 { transition: opacity 2.4s ease !important; }
 .gate.run .gate-scene button.on i::after { animation-duration: 10s; }
 @media (max-height: 480px) and (orientation: landscape) { .gate-scene { display: none; } }
+/* ICTC BOARD 카드(2026-12-24): 아래 줄 카드가 세 개가 되어 한 줄에 셋씩 놓는다 */
+.gate-card.ictc { --c: #5CCBF7; --cr: 92, 203, 247; }
+@media (min-aspect-ratio: 13/10) and (min-width: 761px) { html.is-guest .gate-card.ictc .gate-go { display: none; } }
+@media (min-aspect-ratio: 13/10) and (min-width: 761px) and (min-height: 521px) {
+  .gate-cards.c6 > .gate-card.wide { grid-column: span 2; flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 5px; padding: 15px 18px 15px; min-height: 0; }
+  .gate-cards.c6 > .gate-card.wide .gate-ic { width: 34px; height: 34px; margin: 0 0 3px; }
+  .gate-cards.c6 > .gate-card.wide b { flex: none; display: block; min-width: 0; max-width: 100%; white-space: normal; word-spacing: normal; line-height: 1.25; font-size: clamp(13px, calc(((100cqi - 28px) / 3 - 40px) / 10.5), 17px); }
+  .gate-cards.c6 > .gate-card.wide .gate-new { display: inline-block; margin-left: 6px; vertical-align: 2px; font-size: 10.5px; padding: 0 7px; white-space: nowrap; }
+  .gate-cards.c6 > .gate-card.wide .gate-d { flex: none; padding-left: 0; margin-top: 0; min-height: 0; font-size: 12.5px; line-height: 1.45; }
+  .gate-cards.c6 > .gate-card.wide .gate-go { top: 15px; margin-top: 0; }
+  .gate-cards.c6 > .gate-card.wide .gate-lock { top: 12px; right: 10px; transform: none; }
+  @container (max-width: 640px) { .gate-cards.c6 > .gate-card.wide { padding: 12px 12px; } .gate-cards.c6 > .gate-card.wide .gate-new { display: none; } .gate-cards.c6 > .gate-card.wide .gate-ic { width: 30px; height: 30px; } .gate-cards.c6 > .gate-card.wide .gate-d { font-size: 11.5px; } }
+  @media (max-height: 700px) { @container (max-width: 640px) { .gate-cards.c6 > .gate-card.wide .gate-d { display: none; } .gate-cards.c6 > .gate-card.wide .gate-lock { font-size: 0; gap: 0; padding: 3px 5px; } } }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 13/10) and (min-width: 761px) { .gate-cards.c6 { grid-template-columns: repeat(6, minmax(0, 1fr)); } .gate-cards.c6 > .gate-card, .gate-cards.c6 > .gate-card.wide { grid-column: auto; } .gate-in:has(.c6) { width: 68vw; } .gate-cards.c6 { gap: 8px; } .gate-cards.c6 > .gate-card, .gate-cards.c6 > .gate-card.wide { padding: 12px 8px; } .gate-cards.c6 > .gate-card b, .gate-cards.c6 > .gate-card.wide b { font-size: 11px; } }
+@media (max-aspect-ratio: 13/10), (max-width: 760px) { .gate-card.ictc { overflow: visible; } .gate-card.ictc::before { left: 18px; right: 18px; } .gate-card.ictc::after { display: none; } }

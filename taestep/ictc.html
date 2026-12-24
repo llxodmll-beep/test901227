@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A1423">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="ts/fonts.css">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>ICTC BOARD — TAESTEP</title>
+<style>
+/* ICTC BOARD — 지휘역량강화센터 대시보드(현장지휘관 자격인증 교육 · 평가 · 보직 · 연간 일정). 관리자 전용.
+   자료(명단 · 평가 결과 · 보직 · 일정)는 모두 관리자 열쇠로 암호화해 taestep/ictc/data.json 한 파일에 둔다. 화면 꾸밈은 앱 기준(단색 남색 · 평평한 카드 · 강조색 하나). */
+:root{--bg:#0A1423;--s1:#101C30;--s2:#17263F;--line:rgba(150,190,255,.14);--line2:rgba(150,190,255,.28);--ink:#EAF1FF;--mut:#9FB1D3;--cy:#5CCBF7;--or:#F0A24A;--pass:#3D93E0;--fail:#E07B2E;--gray:#5A6B8C;
+  --sans:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--sans);-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.num{font-variant-numeric:tabular-nums}
+.mut{color:var(--mut)}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);background:var(--bg)}
+header.top .hl{display:flex;align-items:center;gap:14px;min-width:0;flex-wrap:wrap}
+header.top h1{font-size:17px;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+header.top h1 .sub{font-size:13px;font-weight:500;color:var(--mut);margin-left:8px;letter-spacing:0}
+header.top a.back{color:var(--mut);text-decoration:none;font-size:13px}
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#saveState{font-size:13px;color:var(--mut)}#saveState.bad{color:var(--or)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line2);background:transparent;color:var(--ink);font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{background:rgba(150,190,255,.1)}.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--cy);border-color:var(--cy);color:#0A1423}.btn.primary:hover{background:#7DD7F9}
+.btn.sm{min-height:30px;padding:0 10px;font-size:13px}.btn.warn{border-color:rgba(240,162,74,.6);color:var(--or)}
+.hm-mode[hidden]{display:none}
+.hm-mode{display:inline-flex;flex:none;padding:3px;gap:2px;border-radius:999px;background:rgba(10,20,35,.5);border:1px solid var(--line2)}
+.hm-mode button{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border:0;border-radius:999px;background:none;font-size:13px;font-weight:700;color:var(--mut);cursor:pointer;white-space:nowrap}
+.hm-mode svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hm-mode.is-gst button.on{background:#EAF1FF;color:#0A1423}.hm-mode.is-adm button.on{background:var(--or);color:#0A1423}
+.banner{margin:12px 16px 0;padding:10px 14px;border:1px solid rgba(240,162,74,.5);border-radius:8px;background:rgba(240,162,74,.08);font-size:14px}
+.banner input{padding:5px 8px;border:1px solid var(--line2);border-radius:6px;background:var(--s1);min-width:200px;-webkit-text-security:disc}
+nav.tabs{display:flex;gap:4px;padding:10px 16px 0;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:none;min-height:40px;padding:0 14px;border:0;border-bottom:2px solid transparent;background:none;color:var(--mut);font-weight:600;font-size:15px;cursor:pointer;white-space:nowrap}
+nav.tabs button:hover{color:var(--ink)}nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--cy)}
+nav.tabs button .cnt{margin-left:6px;font-size:12px;color:var(--or);font-weight:700}
+main{padding:16px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px));max-width:1480px;margin:0 auto}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.c12{grid-column:span 12}.c8{grid-column:span 8}.c7{grid-column:span 7}.c6{grid-column:span 6}.c5{grid-column:span 5}.c4{grid-column:span 4}
+@media (max-width:1000px){.c8,.c7,.c6,.c5,.c4{grid-column:span 12}}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
+.card>h2{font-size:16px;font-weight:700;margin-bottom:4px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card>h2 small{font-size:13px;font-weight:500;color:var(--mut)}
+.card>.desc{font-size:13px;color:var(--mut);margin-bottom:12px}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:14px}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--s1);border:1px solid var(--line);border-radius:8px;padding:14px 16px;min-width:0}
+.kpi .l{font-size:13px;color:var(--mut);font-weight:600}
+.kpi .v{font-size:34px;font-weight:800;line-height:1.15;letter-spacing:-.01em;margin-top:2px}
+.kpi .v small{font-size:15px;font-weight:600;color:var(--mut);margin-left:3px}
+.kpi .s{font-size:13px;color:var(--mut);margin-top:2px}
+.kpi.hi .v{color:var(--cy)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12.5px;font-weight:600;color:var(--mut);white-space:nowrap}
+td{white-space:nowrap}td.wr,.plist td{white-space:normal}td.wr{min-width:200px}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tr.sum td{font-weight:700;border-top:1px solid var(--line2);border-bottom:0}
+.tw{overflow-x:auto;margin:0 -4px;padding:0 4px}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;border:1px solid var(--line2);font-size:12px;font-weight:600;white-space:nowrap}
+.tag.ok{border-color:rgba(61,147,224,.7);color:#8EC3F4}.tag.no{border-color:rgba(224,123,46,.7);color:#F0A873}.tag.cy{border-color:rgba(92,203,247,.6);color:var(--cy)}
+.hb{display:grid;grid-template-columns:minmax(84px,150px) 1fr auto;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.hb .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .tr{height:14px;border-radius:3px;background:rgba(150,190,255,.08);display:flex;overflow:hidden}
+.hb .tr i{display:block;height:100%}.hb .tr i+i{border-left:1px solid var(--s1)}
+.hb .vl{font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap;min-width:64px;text-align:right}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-bottom:8px}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.fn{display:grid;gap:14px}
+.fn .lv{display:grid;grid-template-columns:54px 1fr;gap:12px;align-items:center}
+.fn .lv>b{font-size:15px}
+.fn .st{display:grid;grid-template-columns:72px 1fr 92px;gap:8px;align-items:center;font-size:13.5px;padding:2px 0}
+.fn .st .tr{height:16px;border-radius:3px;background:rgba(150,190,255,.08)}.fn .st .tr i{display:block;height:100%;border-radius:3px}
+.fn .st .vl{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.todo{display:grid;gap:8px}
+.todo button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--s2);cursor:pointer}
+.todo button:hover{border-color:var(--line2)}.todo button b{font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}.todo button span small{display:block;color:var(--mut);font-size:12.5px}
+.note{font-size:13px;color:var(--mut);margin-top:10px}.note.w{color:#F0C08A}
+.note ul{margin:4px 0 0;padding-left:18px}
+.empty{padding:36px 16px;text-align:center}.empty h3{font-size:17px;margin-bottom:6px}.empty p{color:var(--mut);max-width:560px;margin:0 auto 14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.filters input[type=search],.filters select{min-height:38px;padding:0 12px;border-radius:8px;border:1px solid var(--line2);background:var(--s1);min-width:0}
+.filters input[type=search]{flex:1 1 200px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:none;font-size:13.5px;font-weight:600;color:var(--mut);cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--cy);border-color:var(--cy);color:#0A1423}
+.chip .n{margin-left:5px;font-variant-numeric:tabular-nums;opacity:.8}
+.plist td .sub{display:block;font-size:12.5px;color:var(--mut)}
+@media (max-width:720px){.plist thead{display:none}.plist tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.plist td{display:block;border:0;padding:2px 0}.plist td:empty{display:none}.plist td[data-l]::before{content:attr(data-l) " ";color:var(--mut);font-size:12.5px}}
+.tl{position:relative;min-width:860px}
+.tl .mh{display:grid;grid-template-columns:120px repeat(12,1fr);font-size:12.5px;color:var(--mut);border-bottom:1px solid var(--line)}
+.tl .mh span{padding:4px 6px;border-left:1px solid var(--line)}.tl .mh span:first-child{border-left:0}
+.tl .gr{display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--line);align-items:stretch}
+.tl .gr>b{font-size:13.5px;font-weight:600;padding:8px 8px 8px 0;align-self:center}
+.tl .ln{position:relative;background:repeating-linear-gradient(to right,transparent 0,transparent calc(100%/12 - 1px),var(--line) calc(100%/12 - 1px),var(--line) calc(100%/12))}
+.tl .bar{position:absolute;height:20px;border-radius:3px;font-size:11.5px;font-weight:700;color:#0A1423;line-height:20px;padding:0 4px;white-space:nowrap;overflow:hidden}
+.tl .bar.edu{background:var(--cy)}.tl .bar.exam{background:var(--or)}.tl .bar.special{background:#B9C7E6}
+.tl .now{position:absolute;top:0;bottom:0;width:2px;background:#fff;opacity:.7}
+.mlist{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:14px}
+.mlist .m{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--s2)}
+.mlist .m h3{font-size:14px;margin-bottom:6px}.mlist .m.none{opacity:.5}
+.mlist .it{display:grid;grid-template-columns:auto 1fr;gap:8px;font-size:13.5px;padding:3px 0}
+.mlist .it i{width:8px;height:8px;border-radius:2px;margin-top:7px}
+.mlist .it small{display:block;color:var(--mut);font-size:12.5px}
+.next{display:grid;gap:8px}
+.next .it{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--s2)}
+.next .it b{font-size:15px;color:var(--cy);font-variant-numeric:tabular-nums}.next .it small{display:block;color:var(--mut);font-size:12.5px}
+.dropzone{border:1.5px dashed var(--line2);border-radius:8px;padding:26px 16px;text-align:center;background:var(--s1)}
+.dropzone p{color:var(--mut);margin:6px auto 14px;max-width:640px}
+#drop{position:fixed;inset:0;z-index:50;background:rgba(10,20,35,.86);border:3px dashed var(--cy);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
+#drop[hidden]{display:none}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;max-width:min(92vw,640px);padding:11px 16px;border-radius:8px;background:#EAF1FF;color:#0A1423;font-weight:600;font-size:14px}
+#toast[hidden]{display:none}
+@media (pointer:coarse){.btn{min-height:42px}.btn.sm{min-height:40px}.chip{min-height:40px}nav.tabs button{min-height:44px}}
+@media (max-width:560px){header.top h1 .sub{display:none}.kpi .v{font-size:28px}.fn .lv{grid-template-columns:1fr}.hb{grid-template-columns:minmax(70px,96px) 1fr auto}}
+@media print{header.top .tools,nav.tabs,.filters,.dropzone{display:none}body{background:#fff;color:#000}}
+</style>
+<script src="ts/store.js"></script>
+<script src="ts/access.js"></script>
+<script src="ts/menu.js" data-cur="ictc"></script>
+<script src="ts/ictc-parse.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="hl"><a class="back" href="./">← TAESTEP</a><h1>ICTC BOARD <span class="sub">지휘역량강화센터 · 현장지휘관 자격인증</span></h1></div>
+  <div class="tools"><span id="saveState" role="status">불러오는 중…</span><button class="btn primary" id="saveBtn" disabled>저장</button><div id="modeSw" class="hm-mode" hidden></div></div>
+</header>
+<div class="banner" id="banner" hidden></div>
+<nav class="tabs" id="tabs" role="tablist" aria-label="화면" hidden></nav>
+<main id="main"><p class="mut">불러오는 중…</p></main>
+<input type="file" id="pick" multiple hidden accept=".xlsx,.xls,.zip,.hwpx">
+<div id="drop" hidden>여기에 놓으면 읽어 들입니다</div>
+<div id="toast" role="status" hidden></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DATA='ictc/data.json', LSS='ictc:saved', LEVELS=['초급','중급','고급','선착대장','지휘대장'];
+const LVC={초급:'#5CCBF7',중급:'#3D93E0',고급:'#B9C7E6',선착대장:'#5CCBF7',지휘대장:'#3D93E0'};
+const lsget=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}, lsset=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let S={sets:[],plan:null}, D=null, dirty=false, baseRev='', lockedOut=false, tab='home', toastT=0;
+let pf={q:'',f:'all',lv:'',org:'',lim:60};
+const fmt=n=>(n==null||isNaN(n))?'–':Number(n).toLocaleString('ko-KR'), pct=(a,b)=>b?(a/b*100).toFixed(1)+'%':'–';
+const lvi=l=>{const i=LEVELS.indexOf(l);return i<0?9:i}, ord=s=>(s.year||0)*100+(s.month||0);
+const setKey=s=>s.kind==='post'?'post':[s.kind,s.level,s.no].join('|');
+function setSave(t,bad){const e=$('#saveState');e.textContent=t;e.classList.toggle('bad',!!bad)}
+function banner(h){const b=$('#banner');b.hidden=!h;b.innerHTML=h||''}
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,5200)}
+
+/* ── 계산: 명단 여러 개를 사람 단위로 잇고(성명 + 생년월일), 과정 · 회차 · 소속별로 센다 ── */
+function calc(){
+  const sets=S.sets.filter(s=>/^(edu|apply|result)$/.test(s.kind)).slice().sort((a,b)=>ord(a)-ord(b));
+  const P=new Map(), byName=new Map(), amb=new Set();
+  const mk=(k,r)=>{const p={k,name:r.name,birth:r.birth||'',org:'',dept:'',rank:'',t:-1,edu:[],apply:[],pass:[]};P.set(k,p);(byName.get(r.name)||byName.set(r.name,[]).get(r.name)).push(p);return p};
+  const link=new Map();
+  for(const s of sets)for(const r of s.rows)if(r.birth){const k=r.name+'|'+r.birth,p=P.get(k)||mk(k,r);link.set(r,p);(p.orgs||(p.orgs=new Set())).add(r.org)}
+  for(const s of sets)for(const r of s.rows)if(!r.birth){let c=byName.get(r.name)||[];if(c.length>1){const o=c.filter(p=>p.orgs&&p.orgs.has(r.org));if(o.length===1)c=o}
+    if(c.length===1)link.set(r,c[0]);else if(!c.length)link.set(r,mk(r.name+'|',r));else{amb.add(r.name);const k=r.name+'|?';link.set(r,P.get(k)||mk(k,r))}}
+  for(const s of sets)for(const r of s.rows){const p=link.get(r);if(!p)continue;(p.orgs||(p.orgs=new Set())).add(r.org);
+    if(ord(s)>=p.t){p.t=ord(s);if(r.org)p.org=r.org;if(r.dept)p.dept=r.dept;if(r.rank)p.rank=r.rank}
+    if(s.kind==='edu')p.edu.push({level:s.level,no:s.no,y:s.year,m:s.month});
+    else if(s.kind==='apply')p.apply.push({level:s.level,no:s.no,date:r.date||''});
+    else if(r.result==='합격')p.pass.push({level:s.level,no:s.no,cert:r.cert||'',date:r.date||''});}
+  const people=[...P.values()];
+  /* 회차 */
+  const rm=new Map();
+  for(const s of sets){if(s.kind==='edu')continue;const k=s.level+'|'+s.no;const o=rm.get(k)||rm.set(k,{level:s.level,no:s.no,year:s.year,month:s.month,note:[]}).get(k);o[s.kind]=s;if(s.kind==='result'||!o.year){o.year=s.year;o.month=s.month}}
+  const rounds=[...rm.values()].sort((a,b)=>lvi(a.level)-lvi(b.level)||a.no-b.no);
+  for(const o of rounds){const sm=o.result&&o.result.summary,rn=o.apply?o.apply.rows.length:null,pn=o.result?o.result.rows.filter(r=>r.result==='합격').length:null;
+    o.rosterN=rn;o.applied=sm&&sm.applied!=null?sm.applied:rn;o.sat=sm&&sm.sat!=null?sm.sat:o.applied;o.pass=sm&&sm.pass!=null?sm.pass:pn;o.absent=(o.applied!=null&&o.sat!=null)?o.applied-o.sat:null;o.fail=(o.pass!=null&&o.sat!=null)?o.sat-o.pass:null;
+    if(!o.result)o.note.push('평가 결과(합격자 명단)가 아직 없습니다');
+    else if(!sm)o.note.push('합격자 명단에 요약표(접수 · 응시 인원)가 없어 접수 명단 인원을 응시 인원으로 봤습니다');
+    if(!o.apply)o.note.push('접수(응시자) 명단이 없습니다');
+    if(sm&&rn!=null&&sm.applied!=null&&rn!==sm.applied)o.note.push(`접수 명단은 ${rn}명, 결과표의 접수 인원은 ${sm.applied}명입니다(결과표 기준으로 셈)`);
+    if(sm&&pn!=null&&sm.pass!=null&&pn!==sm.pass)o.note.push(`합격자 명단은 ${pn}명, 결과표의 합격 인원은 ${sm.pass}명입니다`);
+    o.partial=o.applied!=null&&(rn==null||rn<o.applied*0.9);}
+  /* 과정 */
+  const lvSet=[...new Set(sets.map(s=>s.level))].sort((a,b)=>lvi(a)-lvi(b));
+  const hasEx=l=>rounds.some(r=>r.level===l);
+  const levels=lvSet.map(l=>{const es=sets.filter(s=>s.kind==='edu'&&s.level===l);const rs=rounds.filter(r=>r.level===l);
+    const eduP=people.filter(p=>p.edu.some(e=>e.level===l)),apP=people.filter(p=>p.apply.some(e=>e.level===l)||p.pass.some(e=>e.level===l)),paP=people.filter(p=>p.pass.some(e=>e.level===l));
+    return {level:l,eduSets:es.length,eduN:es.reduce((a,s)=>a+s.rows.length,0),eduP:eduP.length,applied:rs.reduce((a,r)=>a+(r.applied||0),0),sat:rs.reduce((a,r)=>a+(r.sat||0),0),pass:rs.reduce((a,r)=>a+(r.pass||0),0),applyP:apP.length,passP:paP.length,rounds:rs.length,partial:rs.some(r=>r.partial)}});
+  for(const p of people){p.f={pass:p.pass.length>0,noApply:false,noPass:false,noEdu:false};
+    for(const l of lvSet){if(!hasEx(l))continue;const e=p.edu.some(x=>x.level===l),a=p.apply.some(x=>x.level===l)||p.pass.some(x=>x.level===l),ok=p.pass.some(x=>x.level===l);
+      if(e&&!a)p.f.noApply=true;if(a&&!ok)p.f.noPass=true;if(a&&!e)p.f.noEdu=true}}
+  const om=new Map();
+  for(const p of people){const o=om.get(p.org||'(소속 없음)')||om.set(p.org||'(소속 없음)',{org:p.org||'(소속 없음)',edu:0,pass:0,pl:{}}).get(p.org||'(소속 없음)');if(p.edu.length)o.edu++;if(p.pass.length)o.pass++;for(const x of p.pass)o.pl[x.level]=(o.pl[x.level]||0)+1}
+  const orgs=[...om.values()].sort((a,b)=>b.pass-a.pass||b.edu-a.edu||a.org.localeCompare(b.org,'ko'));
+  const eduSets=sets.filter(s=>s.kind==='edu').sort((a,b)=>lvi(a.level)-lvi(b.level)||a.no-b.no);
+  const tot={eduN:levels.reduce((a,l)=>a+l.eduN,0),eduSets:eduSets.length,eduP:people.filter(p=>p.edu.length).length,applied:rounds.reduce((a,r)=>a+(r.applied||0),0),sat:rounds.reduce((a,r)=>a+(r.sat||0),0),pass:rounds.reduce((a,r)=>a+(r.pass||0),0),passP:people.filter(p=>p.pass.length).length};
+  const cnt={noApply:people.filter(p=>p.f.noApply).length,noPass:people.filter(p=>p.f.noPass).length,noEdu:people.filter(p=>p.f.noEdu).length};
+  const warn=[];for(const s of S.sets)for(const w of s.warn||[])warn.push(`${label(s)}: ${w}`);for(const r of rounds)for(const n of r.note)warn.push(`${r.level} 제${r.no}회 평가: ${n}`);
+  if(amb.size)warn.push(`이름이 같은 사람이 있어 생년월일 없는 명단과 잇지 못한 이름 ${amb.size}건이 있습니다`);
+  const post=S.sets.find(s=>s.kind==='post')||null;
+  D={people,rounds,levels,orgs,eduSets,tot,cnt,warn,post,partial:rounds.filter(r=>r.partial)};
+}
+const KN={edu:'교육 수료자',apply:'평가 접수(응시자)',result:'평가 합격자',post:'보직자 근무 현황'};
+function label(s){return s.kind==='post'?'보직자 근무 현황':`${s.level||'?'} 제${s.no||'?'}${s.kind==='edu'?'기':'회'} ${KN[s.kind]||''}`}
+const periodShort=p=>{const m=String(p||'').match(/'?\d{2}\.\s*\d{1,2}\.\s*\d{1,2}\.?\s*~\s*(?:'?\d{2}\.\s*)?\d{1,2}\.\s*\d{1,2}\.?/);return m?m[0].replace(/\s+/g,' '):''};
+
+/* ── 화면 ── */
+const TABS=[['home','종합'],['edu','교육'],['exam','평가'],['people','인원 찾기'],['post','보직 현황'],['plan','연간 일정'],['data','자료']];
+function drawTabs(){const t=$('#tabs');t.hidden=false;t.innerHTML=TABS.map(([k,l])=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${l}${k==='data'&&D&&D.warn.length?`<span class="cnt">${D.warn.length}</span>`:''}</button>`).join('')}
+function go(t,o){tab=t;if(o)Object.assign(pf,{q:'',f:'all',lv:'',org:'',lim:60},o);render();scrollTo(0,0)}
+function render(){calc();drawTabs();$('#saveBtn').disabled=!dirty||lockedOut;const m=$('#main');
+  if(lockedOut){m.innerHTML=`<section class="card empty"><h3>저장된 자료를 열 수 없습니다</h3><p>이 기기의 관리자 열쇠가 자료를 잠근 열쇠와 다릅니다. TAESTEP 메인에서 관리자로 다시 들어가거나 복구 키로 열쇠를 맞춘 뒤 새로 고쳐 주세요. 덮어쓰지 않도록 저장은 막아 두었습니다.</p></section>`;return}
+  const has=S.sets.length||S.plan;
+  if(!has&&tab!=='data'){m.innerHTML=emptyAll();return}
+  m.innerHTML=({home:vHome,edu:vEdu,exam:vExam,people:vPeople,post:vPost,plan:vPlan,data:vData}[tab]||vHome)();
+}
+const emptyAll=()=>`<section class="card empty"><h3>아직 넣은 자료가 없습니다</h3><p>교육 수료자 명단 · 평가 응시자 명단 · 평가 합격자 명단 엑셀(.xlsx · .xls)과 연간 운영계획(.hwpx)을 넣으면 현황이 계산됩니다. 폴더째 묶은 ZIP 도 그대로 넣을 수 있습니다.</p><button class="btn primary" data-act="pick">파일 고르기</button><p class="note" style="margin-top:14px">넣은 자료는 이 화면에서만 읽고, [저장]을 누르면 관리자 열쇠로 암호화해 올립니다.</p></section>`;
+const hbar=(nm,parts,max,val)=>`<div class="hb"><span class="nm" title="${esc(nm)}">${esc(nm)}</span><span class="tr">${parts.map(([v,c])=>v>0?`<i style="width:${(v/max*100).toFixed(2)}%;background:${c}"></i>`:'').join('')}</span><span class="vl">${val}</span></div>`;
+
+function vHome(){const t=D.tot,lv=D.levels;
+  const k=`<div class="kpis">
+    <div class="kpi"><div class="l">교육 수료</div><div class="v num">${fmt(t.eduN)}<small>명</small></div><div class="s">${t.eduSets}개 기수 · 실인원 ${fmt(t.eduP)}명</div></div>
+    <div class="kpi"><div class="l">평가 접수</div><div class="v num">${fmt(t.applied)}<small>명</small></div><div class="s">${D.rounds.length}회 실시</div></div>
+    <div class="kpi"><div class="l">평가 응시</div><div class="v num">${fmt(t.sat)}<small>명</small></div><div class="s">결시 ${fmt(t.applied-t.sat)}명</div></div>
+    <div class="kpi hi"><div class="l">합격</div><div class="v num">${fmt(t.pass)}<small>명</small></div><div class="s">합격률 ${pct(t.pass,t.sat)} (합격 ÷ 응시)</div></div>
+    <div class="kpi"><div class="l">자격 보유</div><div class="v num">${fmt(t.passP)}<small>명</small></div><div class="s">${lv.filter(l=>l.passP).map(l=>`${l.level} ${l.passP}`).join(' · ')||'–'}</div></div></div>`;
+  const fmax=Math.max(1,...lv.map(l=>Math.max(l.eduN,l.applied)));
+  const fn=`<section class="card c7"><h2>과정별 흐름 <small>수료 → 접수 → 응시 → 합격(연인원)</small></h2><div class="fn" style="margin-top:10px">${lv.map(l=>`<div class="lv"><b>${esc(l.level)}</b><div>
+    <div class="st"><span class="mut">교육 수료</span><span class="tr"><i style="width:${l.eduN/fmax*100}%;background:var(--gray)"></i></span><span class="vl">${fmt(l.eduN)}명 · ${l.eduSets}기</span></div>
+    ${l.rounds?`<div class="st"><span class="mut">평가 접수</span><span class="tr"><i style="width:${l.applied/fmax*100}%;background:#7C8FB5"></i></span><span class="vl">${fmt(l.applied)}명 · ${l.rounds}회</span></div>
+    <div class="st"><span class="mut">응시</span><span class="tr"><i style="width:${l.sat/fmax*100}%;background:#9FB1D3"></i></span><span class="vl">${fmt(l.sat)}명</span></div>
+    <div class="st"><span class="mut">합격</span><span class="tr"><i style="width:${l.pass/fmax*100}%;background:var(--pass)"></i></span><span class="vl"><b>${fmt(l.pass)}명</b> · ${pct(l.pass,l.sat)}</span></div>`:`<div class="st"><span class="mut">평가</span><span class="mut" style="grid-column:span 2">넣은 평가 자료가 없습니다</span></div>`}</div></div>`).join('')}</div></section>`;
+  const td=`<section class="card c5"><h2>확인할 인원</h2><p class="desc">누르면 명단으로 갑니다.</p><div class="todo">
+    <button data-go="noApply"><span>교육을 마쳤지만 평가 접수 기록이 없음<small>같은 과정 기준</small></span><b>${fmt(D.cnt.noApply)}명</b></button>
+    <button data-go="noPass"><span>평가에 접수했지만 합격 기록이 없음<small>불합격 · 결시 포함</small></span><b>${fmt(D.cnt.noPass)}명</b></button>
+    <button data-go="noEdu"><span>교육 수료 기록 없이 평가에 접수<small>넣은 수료자 명단 기준</small></span><b>${fmt(D.cnt.noEdu)}명</b></button></div>
+    ${D.partial.length?`<p class="note w">${D.partial.map(r=>`${esc(r.level)} 제${r.no}회`).join(' · ')}는 접수 명단이 일부만 들어 있어, 위 세 인원은 실제와 다를 수 있습니다.</p>`:''}</section>`;
+  const rd=`<section class="card c7"><h2>회차별 평가 결과</h2><div class="tw">${roundTable()}</div></section>`;
+  const nx=`<section class="card c5"><h2>다가오는 일정 <small>${S.plan?S.plan.year+'년 운영계획':''}</small></h2>${nextList(5)}</section>`;
+  const og=`<section class="card c12"><h2>소속별 현황 <small>가장 최근 명단의 소속 기준 · 실인원</small></h2>${orgBars()}</section>`;
+  return k+`<div class="grid">${fn}${td}${rd}${nx}${og}</div><p class="note" style="text-align:right;margin-top:12px"><button class="btn sm" data-act="copy">현황 글로 복사</button></p>`;
+}
+function roundTable(){if(!D.rounds.length)return '<p class="mut">넣은 평가 자료가 없습니다.</p>';const t=D.tot;
+  return `<table><thead><tr><th>과정</th><th>회차</th><th>시기</th><th class="r">접수</th><th class="r">응시</th><th class="r">결시</th><th class="r">합격</th><th class="r">불합격</th><th class="r">합격률</th><th style="min-width:110px"></th></tr></thead><tbody>${D.rounds.map(r=>`<tr><td>${esc(r.level)}</td><td>제${r.no}회</td><td class="num">${r.year?`${r.year}. ${r.month}.`:''}</td><td class="r">${fmt(r.applied)}</td><td class="r">${fmt(r.sat)}</td><td class="r">${fmt(r.absent)}</td><td class="r"><b>${fmt(r.pass)}</b></td><td class="r">${fmt(r.fail)}</td><td class="r">${pct(r.pass,r.sat)}</td><td>${r.sat&&r.pass!=null?`<span class="hb" style="display:block;padding:0"><span class="tr"><i style="width:${r.pass/r.sat*100}%;background:var(--pass)"></i><i style="width:${r.fail/r.sat*100}%;background:var(--fail)"></i></span></span>`:''}</td></tr>`).join('')}
+  <tr class="sum"><td colspan="3">합계</td><td class="r">${fmt(t.applied)}</td><td class="r">${fmt(t.sat)}</td><td class="r">${fmt(t.applied-t.sat)}</td><td class="r">${fmt(t.pass)}</td><td class="r">${fmt(t.sat-t.pass)}</td><td class="r">${pct(t.pass,t.sat)}</td><td></td></tr></tbody></table>`}
+function orgBars(){const o=D.orgs.filter(x=>x.edu||x.pass);if(!o.length)return '<p class="mut">자료가 없습니다.</p>';const max=Math.max(1,...o.map(x=>Math.max(x.edu,x.pass)));const lv=D.levels.filter(l=>l.passP).map(l=>l.level);
+  return `<div class="lg"><span><i style="background:var(--gray)"></i>교육 수료</span>${lv.map(l=>`<span><i style="background:${LVC[l]||'#5CCBF7'}"></i>${esc(l)} 자격</span>`).join('')}</div><div style="display:grid;gap:0 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">${o.map(x=>`<div>${hbar(x.org,[[x.edu,'var(--gray)']],max,`수료 ${x.edu}`)}${hbar('',lv.map(l=>[x.pl[l]||0,LVC[l]||'#5CCBF7']),max,`자격 ${x.pass}`)}</div>`).join('')}</div>`}
+
+function vEdu(){const es=D.eduSets;if(!es.length)return '<section class="card empty"><h3>넣은 교육 수료자 명단이 없습니다</h3><button class="btn primary" data-act="pick">파일 고르기</button></section>';
+  const pk=p=>p.k,by=new Map(D.people.map(p=>[p.k,p]));const row=s=>{const ps=D.people.filter(p=>p.edu.some(e=>e.level===s.level&&e.no===s.no));const ap=ps.filter(p=>p.apply.some(e=>e.level===s.level)||p.pass.some(e=>e.level===s.level)).length,ok=ps.filter(p=>p.pass.some(e=>e.level===s.level)).length;const ex=D.rounds.some(r=>r.level===s.level);
+    return `<tr><td>${esc(s.level)}</td><td>제${s.no}기</td><td class="num">${esc(periodShort(s.period)||`${s.year}. ${s.month}.`)}</td><td class="r"><b>${s.rows.length}</b></td><td class="r">${ex?ap:'–'}</td><td class="r">${ex?ok:'–'}</td><td class="r">${ex?pct(ok,s.rows.length):'–'}</td><td style="min-width:120px">${ex?`<span class="hb" style="display:block;padding:0"><span class="tr"><i style="width:${ok/s.rows.length*100}%;background:var(--pass)"></i><i style="width:${(ap-ok)/s.rows.length*100}%;background:var(--fail)"></i></span></span>`:''}</td></tr>`};
+  const yrs=[...new Set(es.map(s=>s.year))].sort();const lv=D.levels.filter(l=>l.eduN);
+  const ytab=`<table><thead><tr><th>연도</th>${lv.map(l=>`<th class="r">${esc(l.level)}</th>`).join('')}<th class="r">합계</th></tr></thead><tbody>${yrs.map(y=>`<tr><td>${y}년</td>${lv.map(l=>{const ss=es.filter(s=>s.year===y&&s.level===l.level);return `<td class="r">${ss.length?`${ss.reduce((a,s)=>a+s.rows.length,0)}명 <span class="mut">(${ss.length}기)</span>`:'–'}</td>`}).join('')}<td class="r"><b>${es.filter(s=>s.year===y).reduce((a,s)=>a+s.rows.length,0)}명</b></td></tr>`).join('')}<tr class="sum"><td>합계</td>${lv.map(l=>`<td class="r">${l.eduN}명 <span class="mut">(${l.eduSets}기)</span></td>`).join('')}<td class="r">${D.tot.eduN}명</td></tr></tbody></table>`;
+  const orgs=[...new Set(D.people.filter(p=>p.edu.length).map(p=>p.org||'(소속 없음)'))];const cell=(o,l)=>D.people.filter(p=>(p.org||'(소속 없음)')===o&&p.edu.some(e=>e.level===l)).length;
+  const om=orgs.map(o=>({o,v:lv.map(l=>cell(o,l.level))})).map(x=>(x.t=x.v.reduce((a,b)=>a+b,0),x)).sort((a,b)=>b.t-a.t);const mx=Math.max(1,...om.map(x=>x.t));
+  return `<div class="kpis">${lv.map(l=>`<div class="kpi"><div class="l">${esc(l.level)} 과정 수료</div><div class="v num">${l.eduN}<small>명</small></div><div class="s">${l.eduSets}개 기수${l.passP?` · 자격 취득 ${l.passP}명`:''}</div></div>`).join('')}<div class="kpi hi"><div class="l">전체 수료</div><div class="v num">${D.tot.eduN}<small>명</small></div><div class="s">실인원 ${D.tot.eduP}명</div></div></div>
+  <div class="grid"><section class="card c8"><h2>기수별 수료 현황 <small>접수 · 합격은 같은 과정 평가 기준</small></h2><div class="lg" style="margin-top:6px"><span><i style="background:var(--pass)"></i>수료자 중 합격</span><span><i style="background:var(--fail)"></i>접수했지만 합격 기록 없음</span></div><div class="tw"><table><thead><tr><th>과정</th><th>기수</th><th>교육기간</th><th class="r">수료</th><th class="r">평가 접수</th><th class="r">합격</th><th class="r">수료자 합격 비율</th><th></th></tr></thead><tbody>${es.map(row).join('')}</tbody></table></div>${D.partial.length?`<p class="note w">${D.partial.map(r=>`${esc(r.level)} 제${r.no}회`).join(' · ')}는 접수 명단이 일부만 들어 있어 「평가 접수」 인원이 실제보다 적게 나올 수 있습니다(합격 인원은 합격자 명단 기준이라 맞습니다).</p>`:''}</section>
+  <section class="card c4"><h2>연도별 수료 인원</h2><div class="tw">${ytab}</div></section>
+  <section class="card c12"><h2>소속별 수료 인원 <small>실인원 · 가장 최근 명단의 소속</small></h2><div class="lg">${lv.map(l=>`<span><i style="background:${LVC[l.level]||'#5CCBF7'}"></i>${esc(l.level)}</span>`).join('')}</div><div style="display:grid;gap:0 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">${om.map(x=>hbar(x.o,x.v.map((v,i)=>[v,LVC[lv[i].level]||'#5CCBF7']),mx,lv.map((l,i)=>x.v[i]).join(' · ')+` = ${x.t}`)).join('')}</div><p class="note">한 사람이 두 과정을 수료했으면 과정마다 한 번씩 셉니다.</p></section></div>`;
+}
+function vExam(){if(!D.rounds.length)return '<section class="card empty"><h3>넣은 평가 자료가 없습니다</h3><button class="btn primary" data-act="pick">파일 고르기</button></section>';
+  const lv=D.levels.filter(l=>l.rounds);const notes=D.rounds.filter(r=>r.note.length);
+  const orgs=new Map();for(const p of D.people)for(const l of lv){const a=p.apply.some(x=>x.level===l.level)||p.pass.some(x=>x.level===l.level),ok=p.pass.some(x=>x.level===l.level);if(!a)continue;const o=orgs.get(p.org)||orgs.set(p.org,{org:p.org||'(소속 없음)',a:0,ok:0}).get(p.org);o.a++;if(ok)o.ok++}
+  const ol=[...orgs.values()].sort((a,b)=>b.ok-a.ok||b.a-a.a);const mx=Math.max(1,...ol.map(o=>o.a));
+  return `<div class="kpis">${lv.map(l=>`<div class="kpi"><div class="l">${esc(l.level)} 평가</div><div class="v num">${fmt(l.pass)}<small>/ ${fmt(l.sat)}명 합격</small></div><div class="s">합격률 ${pct(l.pass,l.sat)} · ${l.rounds}회 · 접수 ${fmt(l.applied)}명</div></div>`).join('')}<div class="kpi hi"><div class="l">전체 합격률</div><div class="v num">${pct(D.tot.pass,D.tot.sat)}</div><div class="s">합격 ${fmt(D.tot.pass)} ÷ 응시 ${fmt(D.tot.sat)}</div></div></div>
+  <div class="grid"><section class="card c12"><h2>회차별 평가 결과 <small>접수 · 응시 인원은 합격자 명단의 요약표 기준</small></h2><div class="lg" style="margin-top:6px"><span><i style="background:var(--pass)"></i>합격</span><span><i style="background:var(--fail)"></i>불합격</span></div><div class="tw">${roundTable()}</div>${notes.length?`<div class="note w">확인 필요<ul>${notes.map(r=>r.note.map(n=>`<li>${esc(r.level)} 제${r.no}회: ${esc(n)}</li>`).join('')).join('')}</ul></div>`:''}</section>
+  <section class="card c12"><h2>소속별 합격 현황 <small>명단에 이름이 있는 사람 기준 · 실인원</small></h2><div class="lg"><span><i style="background:var(--pass)"></i>합격</span><span><i style="background:var(--fail)"></i>접수했지만 합격 기록 없음</span></div><div style="display:grid;gap:0 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">${ol.map(o=>hbar(o.org,[[o.ok,'var(--pass)'],[o.a-o.ok,'var(--fail)']],mx,`${o.ok} / ${o.a}명`)).join('')}</div>${D.partial.length?`<p class="note w">${D.partial.map(r=>`${esc(r.level)} 제${r.no}회`).join(' · ')}는 접수 명단이 일부만 들어 있어, 불합격자가 이 그래프에 빠져 있습니다.</p>`:''}</section></div>`;
+}
+const FL=[['all','전체'],['pass','자격 보유'],['noApply','수료 · 평가 접수 없음'],['noPass','접수 · 합격 기록 없음'],['noEdu','수료 기록 없이 접수']];
+function vPeople(){const q=pf.q.trim().toLowerCase();const orgs=[...new Set(D.people.map(p=>p.org).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko'));const lvs=D.levels.map(l=>l.level);
+  const inLv=p=>!pf.lv||p.edu.some(e=>e.level===pf.lv)||p.apply.some(e=>e.level===pf.lv)||p.pass.some(e=>e.level===pf.lv);
+  const base=D.people.filter(p=>inLv(p)&&(!pf.org||p.org===pf.org)&&(!q||(p.name+' '+p.org+' '+p.dept+' '+p.rank+' '+p.pass.map(x=>x.cert).join(' ')).toLowerCase().includes(q)));
+  const cn=f=>base.filter(p=>f==='all'||p.f[f]).length;const list=base.filter(p=>pf.f==='all'||p.f[pf.f]).sort((a,b)=>a.name.localeCompare(b.name,'ko'));
+  const eduT=p=>p.edu.slice().sort((a,b)=>lvi(a.level)-lvi(b.level)||a.no-b.no).map(e=>`<span class="tag">${esc(e.level)} ${e.no}기</span>`).join(' ');
+  const exT=p=>{const ks=new Map();for(const a of p.apply)ks.set(a.level+'|'+a.no,{level:a.level,no:a.no,ok:false});for(const a of p.pass)ks.set(a.level+'|'+a.no,{level:a.level,no:a.no,ok:true});return [...ks.values()].sort((a,b)=>lvi(a.level)-lvi(b.level)||a.no-b.no).map(e=>`<span class="tag ${e.ok?'ok':'no'}">${esc(e.level)} ${e.no}회 ${e.ok?'합격':'합격 기록 없음'}</span>`).join(' ')};
+  return `<div class="filters"><input type="search" id="pq" placeholder="이름 · 소속 · 인증번호로 찾기" value="${esc(pf.q)}" aria-label="찾기"><select id="plv" aria-label="과정"><option value="">과정 전체</option>${lvs.map(l=>`<option${pf.lv===l?' selected':''}>${esc(l)}</option>`).join('')}</select><select id="porg" aria-label="소속"><option value="">소속 전체</option>${orgs.map(o=>`<option${pf.org===o?' selected':''}>${esc(o)}</option>`).join('')}</select></div>
+  <div class="chips" style="margin-bottom:12px">${FL.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${pf.f===k}">${l}<span class="n">${cn(k)}</span></button>`).join('')}</div>
+  <section class="card"><h2>${esc((FL.find(x=>x[0]===pf.f)||[])[1])} <small>${list.length}명</small></h2>${list.length?`<div class="tw"><table class="plist"><thead><tr><th>성명</th><th>소속</th><th>계급</th><th>교육 수료</th><th>평가</th><th>인증번호</th></tr></thead><tbody>${list.slice(0,pf.lim).map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.org)}<span class="sub">${esc(p.dept)}</span></td><td>${esc(p.rank)}</td><td data-l="교육">${eduT(p)}</td><td data-l="평가">${exT(p)}</td><td data-l="인증번호" class="num">${esc(p.pass.map(x=>x.cert).filter(Boolean).join(', '))}</td></tr>`).join('')}</tbody></table></div>${list.length>pf.lim?`<p style="text-align:center;margin-top:12px"><button class="btn" data-act="more">더 보기 (${list.length-pf.lim}명 남음)</button></p>`:''}`:'<p class="mut" style="padding:20px 0">조건에 맞는 사람이 없습니다.</p>'}
+  <p class="note">소속 · 계급은 그 사람이 나온 가장 최근 명단의 값입니다(지금 근무지와 다를 수 있습니다). 같은 사람은 성명 + 생년월일로 잇습니다.${D.partial.length?` ${D.partial.map(r=>`${esc(r.level)} 제${r.no}회`).join(' · ')}는 접수 명단이 일부만 있어 「접수 없음」으로 잘못 나오는 사람이 있을 수 있습니다.`:''}</p></section>`;
+}
+function vPost(){const s=D.post;
+  if(!s)return `<section class="card empty"><h3>보직자 근무 현황 자료가 아직 없습니다</h3><p>지휘 보직자 명단 엑셀을 넣으면, 보직자 가운데 자격 보유 · 교육 수료 인원과 소속별 현황을 보여 줍니다.<br>파일 이름에 「보직」 또는 「근무 현황」이 들어 있고, 첫 줄(머리글)에 <b>소속 · 성명</b>이 있어야 읽습니다. <b>부서 · 계급 · 보직(직위) · 생년월일 · 발령일</b> 칸은 있으면 함께 읽습니다.</p><button class="btn primary" data-act="pick">파일 고르기</button><p class="note" style="margin-top:14px">실제 양식을 받아 보고 칸 이름을 맞추겠습니다 — 지금은 위 머리글 기준입니다.</p></section>`;
+  const find=r=>{let c=D.people.filter(p=>p.name===r.name);if(r.birth)c=c.filter(p=>!p.birth||p.birth===r.birth);if(c.length>1){const o=c.filter(p=>p.org===r.org);if(o.length)c=o}return c.length===1?c[0]:null};
+  const rows=s.rows.map(r=>{const p=find(r);return {r,p,edu:!!(p&&p.edu.length),pass:!!(p&&p.pass.length)}});const n=rows.length,np=rows.filter(x=>x.pass).length,ne=rows.filter(x=>x.edu).length;
+  const grp=(key)=>{const m=new Map();for(const x of rows){const k=x.r[key]||'(없음)';const o=m.get(k)||m.set(k,{k,n:0,p:0,e:0}).get(k);o.n++;if(x.pass)o.p++;else if(x.edu)o.e++}return [...m.values()].sort((a,b)=>b.n-a.n)};
+  const bars=g=>{const mx=Math.max(1,...g.map(o=>o.n));return g.map(o=>hbar(o.k,[[o.p,'var(--pass)'],[o.e,'#9FB1D3'],[o.n-o.p-o.e,'var(--fail)']],mx,`${o.p} / ${o.n}명`)).join('')};
+  return `<div class="kpis"><div class="kpi"><div class="l">보직자</div><div class="v num">${n}<small>명</small></div><div class="s">${esc(s.file||'')}</div></div><div class="kpi hi"><div class="l">자격 보유</div><div class="v num">${np}<small>명</small></div><div class="s">${pct(np,n)}</div></div><div class="kpi"><div class="l">교육만 수료</div><div class="v num">${ne-rows.filter(x=>x.pass&&x.edu).length}<small>명</small></div><div class="s">합격 기록 없음</div></div><div class="kpi"><div class="l">교육 · 자격 기록 없음</div><div class="v num">${rows.filter(x=>!x.edu&&!x.pass).length}<small>명</small></div><div class="s">넣은 명단 기준</div></div></div>
+  <div class="grid"><section class="card c6"><h2>소속별</h2><div class="lg"><span><i style="background:var(--pass)"></i>자격 보유</span><span><i style="background:#9FB1D3"></i>교육만 수료</span><span><i style="background:var(--fail)"></i>기록 없음</span></div>${bars(grp('org'))}</section><section class="card c6"><h2>보직별</h2>${bars(grp('post'))}</section>
+  <section class="card c12"><h2>보직자 명단</h2><div class="tw"><table class="plist"><thead><tr><th>성명</th><th>소속</th><th>계급</th><th>보직</th><th>교육 수료</th><th>자격</th></tr></thead><tbody>${rows.map(x=>`<tr><td><b>${esc(x.r.name)}</b></td><td>${esc(x.r.org)}<span class="sub">${esc(x.r.dept)}</span></td><td>${esc(x.r.rank)}</td><td data-l="보직">${esc(x.r.post||'')}</td><td data-l="교육">${x.p?x.p.edu.map(e=>`<span class="tag">${esc(e.level)} ${e.no}기</span>`).join(' '):''}</td><td data-l="자격">${x.pass?x.p.pass.map(e=>`<span class="tag ok">${esc(e.level)} ${esc(e.cert)}</span>`).join(' '):'<span class="tag no">기록 없음</span>'}</td></tr>`).join('')}</tbody></table></div><p class="note">자격 · 교육은 넣은 수료자 · 합격자 명단과 이름(생년월일이 있으면 함께)으로 이은 것입니다. 다른 시 · 도에서 받은 자격은 여기에 나오지 않습니다.</p></section></div>`;
+}
+const KC={edu:'var(--cy)',exam:'var(--or)',special:'#B9C7E6'}, KL={edu:'자격인증 교육',exam:'인증평가',special:'특성화 과정'};
+const md=d=>{const a=d.split('-');return `${+a[1]}. ${+a[2]}.`}, today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const itName=x=>`${x.course}${x.target?` (${x.target})`:''} 제${x.no}${x.unit||'기'}`;
+function nextList(n){if(!S.plan||!S.plan.items.length)return '<p class="mut">연간 운영계획(.hwpx)을 넣으면 일정이 나옵니다.</p>';const t=today();const up=S.plan.items.filter(x=>x.e>=t).slice(0,n);
+  if(!up.length)return '<p class="mut">남은 일정이 없습니다.</p>';const dd=x=>{if(x.s<=t)return '진행 중';const d=Math.round((Date.parse(x.s)-Date.parse(t))/864e5);return 'D-'+d};
+  return `<div class="next">${up.map(x=>`<div class="it"><b>${dd(x)}</b><span>${esc(itName(x))}<small>${md(x.s)} ~ ${md(x.e)}${x.n?` · ${esc(x.n)}명`:''} · ${KL[x.kind]}</small></span></div>`).join('')}</div>`}
+function vPlan(){const pl=S.plan;if(!pl||!pl.items.length)return `<section class="card empty"><h3>연간 일정 자료가 없습니다</h3><p>「현장지휘관 자격인증제 운영계획」 한글 파일(.hwpx)을 넣으면 붙임의 교육 및 평가 일정표를 읽어 옵니다.</p><button class="btn primary" data-act="pick">파일 고르기</button></section>`;
+  const y=pl.year,d0=Date.UTC(y,0,1),tot=(Date.UTC(y+1,0,1)-d0)/864e5,pos=d=>{const a=d.split('-');return (Date.UTC(+a[0],a[1]-1,+a[2])-d0)/864e5/tot*100};
+  const gk=x=>x.kind==='exam'?'인증평가':x.course.replace(/ 양성반$/,'')+(x.target?` (${x.target})`:'');const gm=new Map();for(const x of pl.items){const k=gk(x);(gm.get(k)||gm.set(k,[]).get(k)).push(x)}
+  const ko={edu:0,special:1,exam:2};const groups=[...gm.entries()].sort((a,b)=>ko[a[1][0].kind]-ko[b[1][0].kind]);
+  const row=([k,its])=>{const lanes=[];const pl2=its.map(x=>{let i=lanes.findIndex(e=>e<x.s);if(i<0){i=lanes.length;lanes.push('')}lanes[i]=x.e;return [x,i]});
+    return `<div class="gr"><b>${esc(k)}</b><div class="ln" style="height:${lanes.length*24+8}px">${pl2.map(([x,i])=>{const l=pos(x.s),w=Math.max(.9,pos(x.e)-l+100/tot);return `<span class="bar ${x.kind}" style="left:${l.toFixed(3)}%;width:${w.toFixed(3)}%;top:${4+i*24}px" title="${esc(itName(x))} · ${md(x.s)} ~ ${md(x.e)}${x.n?` · ${esc(x.n)}명`:''}">${x.no}${x.unit||'기'}</span>`}).join('')}${String(y)===today().slice(0,4)?`<span class="now" style="left:${pos(today()).toFixed(3)}%"></span>`:''}</div></div>`};
+  const sum=k=>{const a=pl.items.filter(x=>x.kind===k);const nums=a.map(x=>parseInt(x.n,10)).filter(n=>!isNaN(n));return {c:a.length,n:nums.reduce((p,c)=>p+c,0),raw:a.map(x=>x.n)}};const e=sum('edu'),sp=sum('special'),ex=sum('exam');
+  const tg=[...new Set(pl.items.filter(x=>x.kind==='edu').map(x=>x.target))].filter(Boolean).map(t=>{const a=pl.items.filter(x=>x.kind==='edu'&&x.target===t);return `${t} ${a.reduce((p,c)=>p+(parseInt(c.n,10)||0),0)}명`}).join(' · ');
+  const months=Array.from({length:12},(_,i)=>i+1).map(m=>{const its=pl.items.filter(x=>+x.s.slice(5,7)===m);return `<div class="m${its.length?'':' none'}"><h3>${m}월</h3>${its.length?its.map(x=>`<div class="it"><i style="background:${KC[x.kind]}"></i><span>${esc(itName(x))}<small>${md(x.s)} ~ ${md(x.e)}${x.n?` · ${esc(x.n)}명`:''}${x.memo?` · ${esc(x.memo)}`:''}</small></span></div>`).join(''):'<span class="mut" style="font-size:13px">일정 없음</span>'}</div>`}).join('');
+  return `<div class="kpis"><div class="kpi hi"><div class="l">${y}년 자격인증 교육</div><div class="v num">${e.c}<small>기수 · ${e.n}명</small></div><div class="s">${esc(tg)}</div></div><div class="kpi"><div class="l">특성화 과정</div><div class="v num">${sp.c}<small>기수 · ${sp.n}명</small></div><div class="s">드론활용 지휘 전술 등</div></div><div class="kpi"><div class="l">인증평가</div><div class="v num">${ex.c}<small>회</small></div><div class="s">회차별 ${esc([...new Set(ex.raw)].join(', '))}명</div></div><div class="kpi" style="grid-column:span 2"><div class="l">다음 일정</div><div style="margin-top:6px">${nextList(2)}</div></div></div>
+  <section class="card"><h2>${y}년 교육 · 평가 일정 <small>${esc(pl.file||'')}</small></h2><div class="lg" style="margin-top:6px">${Object.keys(KL).map(k=>`<span><i style="background:${KC[k]}"></i>${KL[k]}</span>`).join('')}</div><div class="tw"><div class="tl"><div class="mh"><span></span>${Array.from({length:12},(_,i)=>`<span>${i+1}월</span>`).join('')}</div>${groups.map(row).join('')}</div></div><div class="mlist">${months}</div><p class="note">운영계획 문서의 일정표를 그대로 옮긴 것입니다(계획(안) 단계면 바뀔 수 있습니다). 문서를 고치면 새 파일을 다시 넣으세요.</p></section>`;
+}
+function vData(){const sets=S.sets.slice().sort((a,b)=>'edu apply result post'.split(' ').indexOf(a.kind)-'edu apply result post'.split(' ').indexOf(b.kind)||lvi(a.level)-lvi(b.level)||a.no-b.no);
+  return `<section class="dropzone"><h2 style="font-size:17px">자료 넣기</h2><p>엑셀(.xlsx · .xls) · 운영계획(.hwpx) · 폴더째 묶은 ZIP 을 여기에 끌어다 놓거나 골라 주세요. 같은 과정 · 기수(회차)의 명단을 다시 넣으면 새 것으로 바뀝니다.</p><button class="btn primary" data-act="pick">파일 고르기</button></section>
+  ${D.warn.length?`<section class="card" style="margin-top:14px"><h2>확인 필요 <small>${D.warn.length}건</small></h2><div class="note w" style="margin-top:0"><ul>${D.warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div></section>`:''}
+  <section class="card" style="margin-top:14px"><h2>넣은 자료 <small>명단 ${sets.length}개${S.plan?' · 연간 일정 1개':''}</small></h2>${sets.length||S.plan?`<div class="tw"><table><thead><tr><th>종류</th><th>과정</th><th>기수 · 회차</th><th>시기</th><th class="r">인원</th><th>파일</th><th></th></tr></thead><tbody>${sets.map(s=>`<tr><td>${KN[s.kind]||'?'}</td><td>${esc(s.level||'')}</td><td>${s.kind==='post'?'':`제${s.no}${s.kind==='edu'?'기':'회'}`}</td><td class="num">${s.year?`${s.year}. ${s.month}.`:''}</td><td class="r">${s.rows.length}</td><td class="mut wr" style="font-size:12.5px;max-width:360px;overflow-wrap:anywhere">${esc(s.file||'')}</td><td class="r"><button class="btn sm" data-del="${esc(setKey(s))}">빼기</button></td></tr>`).join('')}${S.plan?`<tr><td>연간 일정</td><td></td><td>${S.plan.items.length}건</td><td class="num">${S.plan.year}년</td><td class="r"></td><td class="mut wr" style="font-size:12.5px;max-width:360px;overflow-wrap:anywhere">${esc(S.plan.file||'')}</td><td class="r"><button class="btn sm" data-del="plan">빼기</button></td></tr>`:''}</tbody></table></div><p style="margin-top:12px"><button class="btn sm warn" data-act="clear">모두 빼기</button></p>`:'<p class="mut">아직 없습니다.</p>'}
+  <p class="note">명단은 성명 · 소속 · 부서 · 계급 · 생년월일 · 응시일 · 인증번호만 읽고 전화번호는 읽지 않습니다. [저장]을 누르면 관리자 열쇠로 암호화해 저장소에 올리고, 다른 기기에서도 관리자로 들어오면 같은 화면이 보입니다. 뺀 자료도 저장소의 지난 저장 이력에는 암호화된 채 남습니다.</p></section>`;
+}
+function summaryText(){const t=D.tot,L=[];L.push(`지휘역량강화센터 현장지휘관 자격인증 현황 (${today()} 기준)`);
+  L.push(`· 교육 수료: ${t.eduSets}개 기수 ${t.eduN}명 (${D.levels.filter(l=>l.eduN).map(l=>`${l.level} ${l.eduSets}기 ${l.eduN}명`).join(', ')})`);
+  L.push(`· 인증평가: ${D.rounds.length}회, 접수 ${t.applied}명 · 응시 ${t.sat}명 · 합격 ${t.pass}명 (합격률 ${pct(t.pass,t.sat)})`);
+  for(const l of D.levels.filter(x=>x.rounds))L.push(`  - ${l.level}: 접수 ${l.applied} · 응시 ${l.sat} · 합격 ${l.pass} (${pct(l.pass,l.sat)})`);
+  for(const r of D.rounds)L.push(`  - ${r.level} 제${r.no}회(${r.year}. ${r.month}.): 접수 ${fmt(r.applied)} · 응시 ${fmt(r.sat)} · 합격 ${fmt(r.pass)} (${pct(r.pass,r.sat)})`);
+  return L.join('\n')}
+
+/* ── 자료 넣기 ── */
+let xlsxP=null;const loadXLSX=()=>xlsxP||(xlsxP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='ts/vendor/sheetjs/xlsx.full.min.js';s.onload=()=>ok(window.XLSX);s.onerror=()=>{xlsxP=null;no(new Error('엑셀 읽기 도구를 받지 못했습니다(인터넷 연결 확인)'))};document.head.appendChild(s)}));
+async function importFiles(files){if(!files.length)return;setSave('읽는 중…');const rep={add:0,rep:0,same:0,plan:0,bad:[]};
+  const one=async(name,buf)=>{try{if(/\.hwpx$/i.test(name)){const p=await ICTCParse.parsePlan(name,buf);if(!p.items.length)return rep.bad.push(name+' (일정표를 찾지 못함)');S.plan=p;rep.plan++;return}
+      if(/\.zip$/i.test(name)){const fl=await ICTCParse.unzip(buf);for(const f of fl)if(/\.(xlsx|xls|hwpx)$/i.test(f.name))await one(f.name,f.data.buffer.slice(f.data.byteOffset,f.data.byteOffset+f.data.byteLength));return}
+      if(!/\.(xlsx|xls)$/i.test(name))return rep.bad.push(name+' (지원하지 않는 형식)');
+      const X=await loadXLSX();const sets=ICTCParse.parseBook(X,name,buf).filter(s=>/^(edu|apply|result|post)$/.test(s.kind)&&(s.kind==='post'||(s.level&&s.no)));
+      if(!sets.length)return rep.bad.push(name+' (명단을 알아보지 못함)');
+      for(const s of sets){delete s.title;delete s.sheet;const k=setKey(s),i=S.sets.findIndex(x=>setKey(x)===k);if(i<0){S.sets.push(s);rep.add++}else if(JSON.stringify(S.sets[i].rows)===JSON.stringify(s.rows)&&JSON.stringify(S.sets[i].summary||null)===JSON.stringify(s.summary||null))rep.same++;else{S.sets[i]=s;rep.rep++}}
+    }catch(e){rep.bad.push(name+' ('+(e&&e.message||'읽지 못함')+')')}};
+  for(const f of files)await one(f.name,await f.arrayBuffer());
+  if(rep.add||rep.rep||rep.plan){dirty=true;setSave('저장하지 않은 변경이 있습니다',true)}else setSave(dirty?'저장하지 않은 변경이 있습니다':'바뀐 것이 없습니다',dirty);
+  const msg=[rep.add?`새 명단 ${rep.add}개`:'',rep.rep?`바뀐 명단 ${rep.rep}개`:'',rep.same?`같은 내용 ${rep.same}개 건너뜀`:'',rep.plan?'연간 일정 1개':'',rep.bad.length?`못 읽은 파일 ${rep.bad.length}개`:''].filter(Boolean).join(' · ');
+  toast(msg||'읽을 수 있는 자료가 없습니다');if(rep.bad.length)banner('읽지 못한 파일: '+rep.bad.map(esc).join(' / ')+' <button class="btn sm" data-act="hide-banner">닫기</button>');
+  if(tab==='data'||(!rep.add&&!rep.rep&&!rep.plan))render();else go(tab==='home'||tab==='data'?'home':tab);
+}
+
+/* ── 저장 · 불러오기 ── */
+async function fetchPublic(){try{const r=await fetch(DATA+'?t='+Date.now(),{cache:'no-store'});if(r.ok)return await r.json();if(r.status===404)return null}catch{}return undefined}
+async function loadFile(){let f=await fetchPublic();const mine=lsget(LSS);if(mine&&mine.file&&Date.now()-mine.at<20*60000&&(!f||(mine.file.modified||'')>(f.modified||'')))f=mine.file;return f}
+async function remoteFile(){const c=TSStore.repo();let r;try{r=await fetch(`https://api.github.com/repos/${c.owner}/${c.repo}/contents/taestep/${DATA}?ref=${encodeURIComponent(c.branch)}&t=${Date.now()}`,{headers:Object.assign({Accept:'application/vnd.github.raw+json'},c.token?{Authorization:'Bearer '+c.token}:{})})}catch{throw Object.assign(new Error('인터넷 연결을 확인해 주세요'),{code:'offline'})}
+  if(r.status===404)return null;if(!r.ok)throw Object.assign(new Error(r.status===401?'GitHub 토큰이 만료되었거나 틀렸습니다':'GitHub 에서 최신 내용을 읽지 못했습니다'),{code:r.status===401?'notoken':'net'});return r.json()}
+async function applyFile(f){baseRev=f?(f.modified||''):'';if(!f||!f.secret){S={sets:[],plan:null};return}
+  const o=await TSAccess.decryptJson(f.secret);if(!o){lockedOut=true;return}S={sets:Array.isArray(o.sets)?o.sets:[],plan:o.plan||null}}
+async function ensureKey(){if(TSAccess.hasKey)return;await TSAccess.setLocked(TSAccess.locked());await new Promise(r=>TSAccess.showKey(r))}
+async function saveNow(){if(!dirty||lockedOut)return;const btn=$('#saveBtn');btn.disabled=true;setSave('저장 중…');
+  try{if(!TSStore.repo().token)throw Object.assign(new Error('GitHub 연결이 필요합니다'),{code:'notoken'});
+    const remote=await remoteFile();
+    if(remote&&(remote.modified||'')!==baseRev&&!confirm('다른 기기에서 먼저 저장한 내용이 있습니다.\n지금 화면의 내용으로 덮어쓸까요?\n\n[취소]를 누르면 저장하지 않습니다(새로 고치면 그쪽 내용을 받습니다).')){setSave('저장하지 않았습니다',true);btn.disabled=false;return}
+    await ensureKey();
+    const file={app:'taestep-ictc',v:1,modified:new Date().toISOString(),n:S.sets.length,secret:await TSAccess.encryptJson({sets:S.sets,plan:S.plan})};
+    await TSStore.filePut(DATA,JSON.stringify(file)+'\n','ICTC BOARD 저장');
+    lsset(LSS,{at:Date.now(),file});baseRev=file.modified;dirty=false;banner('');render();setSave('저장됨 '+new Date().toTimeString().slice(0,5)+' · 다른 기기에는 1~2분 뒤 보입니다');
+  }catch(e){btn.disabled=false;
+    if(e&&e.code==='notoken')banner('저장하려면 이 기기에 GitHub 연결이 필요합니다(교안 저장과 같은 토큰). <input id="tkIn" type="text" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore aria-label="GitHub 토큰"> <button class="btn sm" data-act="settoken">연결하고 저장</button>');
+    setSave('저장 실패: '+(e&&e.message||'잠시 후 다시 해 주세요'),true)}}
+
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data-act],[data-go],[data-f],[data-del]');if(!t)return;
+  if(t.dataset.tab)return go(t.dataset.tab);
+  if(t.dataset.go)return go('people',{f:t.dataset.go});
+  if(t.dataset.f){pf.f=t.dataset.f;pf.lim=60;return render()}
+  if(t.dataset.del){const k=t.dataset.del;if(!confirm('이 자료를 화면에서 뺄까요?\n[저장]을 눌러야 저장된 내용에서도 빠집니다.'))return;if(k==='plan')S.plan=null;else S.sets=S.sets.filter(s=>setKey(s)!==k);dirty=true;setSave('저장하지 않은 변경이 있습니다',true);return render()}
+  switch(t.dataset.act){
+    case 'pick':$('#pick').click();break;
+    case 'more':pf.lim+=100;render();break;
+    case 'clear':if(confirm('넣은 자료를 모두 뺄까요?\n[저장]을 눌러야 저장된 내용에서도 빠집니다.')){S={sets:[],plan:null};dirty=true;setSave('저장하지 않은 변경이 있습니다',true);render()}break;
+    case 'copy':navigator.clipboard.writeText(summaryText()).then(()=>toast('현황을 복사했습니다(이름 없이 숫자만)'),()=>toast('복사하지 못했습니다'));break;
+    case 'hide-banner':banner('');break;
+    case 'settoken':{const v=($('#tkIn')||{}).value;if(v&&v.trim()){TSStore.setToken(v.trim());banner('');saveNow()}break}
+  }});
+document.addEventListener('input',e=>{if(e.target.id==='pq'){pf.q=e.target.value;pf.lim=60;const pos=e.target.selectionStart;render();const n=$('#pq');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch{}}}});
+document.addEventListener('change',e=>{if(e.target.id==='plv'){pf.lv=e.target.value;render()}else if(e.target.id==='porg'){pf.org=e.target.value;render()}else if(e.target.id==='pick'){const f=[...e.target.files];e.target.value='';importFiles(f)}});
+$('#saveBtn').onclick=()=>saveNow();
+
+async function boot(){
+  await TSAccess.ready;
+  TSAccess.modeSwitch($('#modeSw'),{say:t=>setSave(t),toGuest:()=>{if(dirty&&!confirm('저장하지 않은 변경이 있습니다. 게스트로 바꾸면 사라집니다.\n바꿀까요?'))return;dirty=false;TSAccess.lock();location.reload()}});
+  if(TSAccess.isGuest){document.querySelectorAll('header.top .tools > :not(#modeSw)').forEach(x=>x.hidden=true);
+    $('#main').innerHTML='<section class="card empty" style="width:min(100%,520px);margin:48px auto 0"><h3>관리자만 볼 수 있습니다</h3><p>ICTC BOARD 는 교육 · 평가 명단을 다루는 화면이라 관리자에게만 열립니다.</p><p><button class="btn primary" id="inBtn">관리자로 들어가기</button> <a class="btn" href="./">TAESTEP 메인으로</a></p></section>';
+    $('#inBtn').onclick=()=>TSAccess.askLogin(()=>location.reload());return}
+  const f=await loadFile();
+  if(f===undefined){$('#main').innerHTML='<section class="card empty"><h3>내용을 불러오지 못했습니다</h3><p>인터넷 연결을 확인한 뒤 새로 고쳐 주세요.</p></section>';setSave('연결 실패',true);return}
+  await applyFile(f);render();setSave(lockedOut?'열쇠가 맞지 않습니다':(S.sets.length||S.plan?'관리자 · 자료를 넣은 뒤 [저장]':'자료를 넣어 주세요'),lockedOut);
+  let dragN=0;const hasF=e=>e.dataTransfer&&[...e.dataTransfer.types].includes('Files');
+  addEventListener('dragenter',e=>{if(!hasF(e)||lockedOut)return;e.preventDefault();dragN++;$('#drop').hidden=false});
+  addEventListener('dragover',e=>{if(hasF(e)&&!lockedOut)e.preventDefault()});
+  addEventListener('dragleave',e=>{if(!hasF(e))return;dragN=Math.max(0,dragN-1);if(!dragN)$('#drop').hidden=true});
+  addEventListener('drop',e=>{if(!hasF(e)||lockedOut)return;e.preventDefault();dragN=0;$('#drop').hidden=true;importFiles([...e.dataTransfer.files])});
+  addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+}
+boot();
+</script>
+</body>
+</html>
