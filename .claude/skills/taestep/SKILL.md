@@ -49,7 +49,7 @@ DPV(`app/` · `decks/`)와는 따로 만든 앱이다. 코드를 서로 섞지 �
 - 색은 테마 이름표(`title · fg · muted · accent · ink · bg2 · card · line`)를 쓴다(테마를 바꾸면 함께 바뀜). 꼭 필요할 때만 `#색`.
 - text: { html, fs, color, align, lh, weight, valign, font(body·mono·serif — serif 는 교안 `fonts` 에 'Noto Serif KR' 을 넣어야 굵은 명조로 보임), metal?(gold·silver — 금속 질감 글자, 발표 화면에서 빛이 천천히 흐름), fill?, pad?, radius? } — html 은 b · i · u · mark · span(style) · br · ul/ol/li 만.
 - image: { src, zoom(1~), px, py(보여 줄 곳 0~100), mask(none·round·circle·hexagon·arch·diamond), radius, br, ct, sat, gray, stroke, sw, shadow, shine?(true — 발표 화면에서 사진 위를 11초마다 빛줄기가 지나감) }
-- shape: { shape(rect·round·ellipse·card·triangle·diamond·hexagon·pentagon·star·arrow·chevron·speech), fill, stroke, sw, radius, dash, op, html(도형 안 글), fs, color }
+- shape: { shape(rect·round·ellipse·card·triangle·diamond·hexagon·pentagon·star·arrow·chevron·speech·block — block 은 입체 블록: 앞면 + 밝은 윗면 + 어두운 옆면, `depth` = 두께 px, 막대 · 계단 · 받침에), fill, stroke, sw, radius, dash, op, html(도형 안 글), fs, color }
 - line: { stroke, sw, arrow(none·end·both), dash, flip, rev } · icon: { name(`ts/icons.js` 의 이름), color, sw }
 - table: { rows[[칸]], head, stripe, plain, fs } · chart: { kind(bar·hbar·line·pie·donut), data[[항목, 값]], unit, values, pct, fs, color }
 - embed(영상 · 웹): { url(mp4 · YouTube · Vimeo · 웹 주소 · `../bigvideo/…` 큰 영상), poster, start, end, autoplay, muted, loop, radius } — 발표 화면에서 누르면 재생, `autoplay` 면 장이 열릴 때.
