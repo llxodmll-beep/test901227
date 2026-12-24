@@ -60,7 +60,7 @@ def group(sid, kicker, h1, band, rows, note, **kw):
 def cover(n, N):
     p = "cv"
     els = [T(p, 110, 130, 1500, 44, "레퍼런스 · 011 · 2026. 12. 25.", fs=26, color="#FFB37A", weight=700, anim="fade", dur=0.5),
-           T(p, 110, 196, 1700, 250, "같은 말도 글꼴이 바뀌면<br>다르게 들립니다", fs=96, color=WHITE, weight=900, lh=1.16, anim="blur", dur=0.8, delay=0.15),
+           T(p, 110, 196, 1700, 250, "같은 말도 글꼴이 바뀌면<br>다르게 들립니다", fs=96, color=WHITE, weight=400, font="Black Han Sans", ls=0.01, lh=1.16, anim="blur", dur=0.8, delay=0.15)  # 05번 조합(2026-12-25 사용자 지시),
            T(p, 110, 470, 1600, 56, "한글 교안에 바로 쓰는 제목 + 본문 조합 24가지 — 실제 글꼴로 견주기", fs=32, color="#C9D3E3", weight=500, lh=1.5, anim="fade", delay=0.5)]
     show = [("Pretendard", 900, "차분하게"), ("Black Han Sans", 400, "힘 있게"), ("Jua", 400, "부드럽게"), ("Nanum Pen Script", 400, "사람 목소리로")]
     for k, (f, w, t) in enumerate(show):
