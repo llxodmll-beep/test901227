@@ -942,3 +942,15 @@ body.home .hm-empty p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.6; }
   .gate.hub::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse 75% 70% at 50% 46%, transparent 55%, rgba(0, 0, 0, .34) 100%); }
 }
 @media (prefers-reduced-motion: reduce) { .gate.hub .hub-node { transition: none; } .gate.hub .hub-col.l .hub-node:hover, .gate.hub .hub-col.r .hub-node:hover { translate: none; } }
+
+/* ===== 편집 · 발표 도구 정리(2026-12-25) — 전체 메뉴 판과 같은 형식: 묶음 제목 · 켠 것/지금 탭 = 흰 바탕 ===== */
+body.studio .tlab { flex: none; margin: 0 4px 0 2px; font-size: 12.5px; font-weight: 700; letter-spacing: .04em; color: #9A9A9A; white-space: nowrap; }
+body.studio .canvas-bar { align-items: center; }
+body.studio .tools button.on, body.studio .tb.on, body.studio .tools button.on:hover, body.studio .tb.on:hover { background: #F8F8F6; border-color: #F8F8F6; color: #121314; font-weight: 700; }
+body.studio .panel > .tabs { gap: 4px; padding: 6px 8px; }
+body.studio .panel > .tabs button { height: 36px; min-height: 36px; border-bottom: 0; border-radius: 8px; transition: background .15s, color .15s; }
+body.studio .panel > .tabs button:hover { background: rgba(221, 221, 219, .09); color: #fff; }
+body.studio .panel > .tabs button.on, body.studio .panel > .tabs button.on:hover { background: #F8F8F6; color: #121314; font-weight: 700; }
+body.play .play-bar button.on, body.play .play-bar #btPg.on, body.play:has(#notes:not([hidden])) .play-bar #btNotes, body.play .play-bar button.on:hover, body.play:has(#notes:not([hidden])) .play-bar #btNotes:hover { background: #F8F8F6; color: #121314; font-weight: 700; }
+@media (pointer: coarse) { body.studio .panel > .tabs button { height: 44px; min-height: 44px; } }
+@media (max-width: 480px) { body.play .play-bar i.gs { display: none; } }
