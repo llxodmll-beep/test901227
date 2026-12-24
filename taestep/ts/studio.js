@@ -211,7 +211,7 @@
     const row = (e, kind) => `<div class="tl-r k-${kind}${picked.includes(e) ? ' cur' : ''}" draggable="true" data-id="${e.id}" data-kind="${kind}"><b>${kind === 'in' ? '등장' : kind === 'em' ? '강조' : '사라짐'}</b><span>${elName(e)}</span><small>${kind === 'in' ? TS.ANIMS[TS.ANIMS[e.anim] ? e.anim : 'rise'] : kind === 'em' ? TS.EMPHS[e.emph] : TS.EXITS[TS.EXITS[e.exitAnim] ? e.exitAnim : 'fade']}</small></div>`;
     let h = `<label class="f"><span>이 장으로 넘어올 때 (장 넘김)</span><select id="mTr"><option value="">교안 기본값 — ${TS.TRANSITIONS[TS.trOf(deck, {})]}</option>${Object.entries(TS.TRANSITIONS).map(([k, v]) => `<option value="${k}"${s.tr === k ? ' selected' : ''}>${v}</option>`).join('')}</select><small>모핑: 장을 복제(Ctrl+Shift+D)한 뒤 요소를 옮기거나 크기를 바꾸면, 넘어올 때 같은 요소가 부드럽게 이동합니다. 발표(▶)에서 확인하세요.</small></label>
       <label class="f"><span>장 넘김의 빠르기 변화 <small>출발 · 멈춤의 가속</small></span><select id="mTrEase"${TS.trOf(deck, s) === 'none' ? ' disabled' : ''}><option value="">${TS.EASES[deck.transitionEase] && deck.transitionEase !== 'back' ? '교안 기본값 — ' + TS.EASES[deck.transitionEase] : '효과 기본'}</option>${Object.entries(TS.EASES).filter(([k]) => k !== 'back').map(([k, v]) => `<option value="${k}"${s.trEase === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
-      ${n ? `<label class="f"><span>장 유형 항목의 등장 효과 <small>클릭마다 나오는 카드 · 항목 · 숫자</small></span><select id="mIa"><option value="">기본 (튀어 오르듯)</option>${Object.entries(TS.ANIMS).map(([k, v]) => `<option value="${k}"${s.itemAnim === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>` : ''}
+      ${n ? `<label class="f"><span>장 유형 항목의 등장 효과 <small>클릭마다 나오는 카드 · 항목 · 숫자</small></span><select id="mIa"><option value="">기본 (튀어 오르듯)</option>${Object.entries(TS.ANIMS).map(([k, v]) => `<option value="${k}"${s.itemAnim === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label><label class="f"><span>항목이 나올 때 빠르기 변화 <small>출발 · 멈춤의 가속</small></span><select id="mIe"${s.itemAnim === 'none' ? ' disabled' : ''}><option value="">효과 기본</option>${Object.entries(TS.EASES).map(([k, v]) => `<option value="${k}"${s.itemEase === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>` : ''}
       <div class="bar"><button class="tb" data-mp="play">▶ 처음부터 재생</button><button class="tb" data-mp="step">한 단계 ▶</button><button class="tb" data-mp="stop">■ 멈춤</button><button class="tb" data-mp="tr" title="앞 장에서 이 장으로 넘어오는 모습을 그 자리에서 봅니다">장 넘김 보기</button></div>
       <div class="sub-h">등장 순서 <small>줄을 끌어 다른 클릭으로 옮깁니다 · 같은 클릭 안의 것은 함께 나옵니다</small></div><div id="tl" class="tl">`;
     for (let st = 0; st <= max; st++) {
@@ -294,7 +294,8 @@
     else if (t.id === 'bgOff') { s.bg = s.bg || {}; if (t.checked) s.bg.off = true; else delete s.bg.off; changed(); }
     else if (t.id === 'mTr') { if (t.value) s.tr = t.value; else delete s.tr; changed(); panel(); }
     else if (t.id === 'mTrEase') { if (t.value) s.trEase = t.value; else delete s.trEase; changed(); }
-    else if (t.id === 'mIa') { if (t.value) s.itemAnim = t.value; else delete s.itemAnim; changed(); }
+    else if (t.id === 'mIa') { if (t.value) s.itemAnim = t.value; else delete s.itemAnim; changed(); panel(); }
+    else if (t.id === 'mIe') { if (t.value) s.itemEase = t.value; else delete s.itemEase; changed(); }
     else if (t.dataset.ps) { const k = t.dataset.ps; const num = /^(weight|step|emphAt|exit)$/.test(k); TSEdit.setProp({ [k]: t.value === '' ? undefined : num ? +t.value : t.value }); if (/^(step|emphAt|exit)$/.test(k)) { normSteps(); commit(true); } panel(); }
     else if (t.dataset.pb) { const k = t.dataset.pb; TSEdit.setProp({ [k]: ['head', 'values'].includes(k) ? t.checked : (t.checked ? true : undefined) }); panel(); }
     else if (t.dataset.pt === 'url') panel();
