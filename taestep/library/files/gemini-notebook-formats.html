@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121314">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<title>제미나이 노트북 서식 실무판 · TAESTEP 자료실</title>
+<link rel="stylesheet" href="../../ts/fonts.css">
+<style>
+/* 제미나이 노트북(구 NotebookLM) 서식 레퍼런스 — 실무판.
+   · 한 파일로 끝나는 보기 전용 자료(서버 저장 없음). 상황 칸의 값은 이 기기의 localStorage 에만 둔다.
+   · 꾸밈 기준: 먹색 바탕 + 밝은 무채색 강조, 주황은 주의에만. 그림자 · 빛 번짐 · 이모지 없음. */
+:root{--bg:#121314;--s1:#1C1C1D;--s2:#252526;--line:#3C3B3B;--ink:#F8F8F6;--muted:#B4B4B4;--dim:#8E8E8C;--hi:#DEDEDC;--or:#FF8A3D;
+ --sans:"Pretendard Variable","Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+html,body{background:var(--bg)}
+body{margin:0;font:16px/1.65 var(--sans);color:var(--ink);min-height:100vh;word-break:keep-all;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding:10px max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left));display:flex;align-items:center;gap:14px}
+.back{font-size:14px;color:var(--muted);text-decoration:none;padding:8px 0;white-space:nowrap}
+.back:hover{color:var(--ink)}
+.top-t{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp{flex:1}
+nav.toc{max-width:1180px;margin:0 auto;padding:4px max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left));display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:none;padding:10px 12px;font-size:14.5px;font-weight:600;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap}
+nav.toc a:hover{color:var(--ink)}
+nav.toc a.on{color:var(--ink);border-bottom-color:var(--hi)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:transparent;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--hi)}
+.btn.pri{background:var(--hi);border-color:var(--hi);color:#1B1B1C}.btn.pri:hover{background:#EDEDEB}
+.btn.sm{min-height:40px;padding:0 13px;font-size:14.5px}
+.btn.done{background:transparent;border-color:var(--hi);color:var(--ink)}
+:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+main{max-width:1180px;margin:0 auto;padding:34px max(18px,env(safe-area-inset-right)) 110px max(18px,env(safe-area-inset-left))}
+h1{margin:0;font-size:40px;line-height:1.22;letter-spacing:-.02em;font-weight:800}
+.lead{margin:12px 0 0;color:var(--muted);font-size:18px;max-width:780px}
+.asof{margin:14px 0 0;font-size:14px;color:var(--dim)}
+section{margin-top:64px}
+h2{margin:0;font-size:27px;line-height:1.3;letter-spacing:-.015em;font-weight:800}
+h2 .n{font-size:15px;font-weight:600;color:var(--dim);margin-left:10px;letter-spacing:0}
+.sub{margin:6px 0 0;color:var(--muted);font-size:16px;max-width:820px}
+h3{margin:0;font-size:18.5px;line-height:1.4;font-weight:700}
+.sums{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:30px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.sums div{padding:18px 20px;border-right:1px solid var(--line)}
+.sums div:last-child{border-right:0}
+.sums b{display:block;font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.sums span{display:block;margin-top:6px;font-size:14.5px;color:var(--muted)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;counter-reset:h}
+.how li{list-style:none;padding:18px 20px;border:1px solid var(--line);border-radius:8px;background:var(--s1);counter-increment:h}
+.how li::before{content:counter(h);display:block;font-size:14px;font-weight:700;color:var(--dim);margin-bottom:6px}
+.how b{display:block;font-size:17.5px}
+.how span{display:block;margin-top:4px;color:var(--muted);font-size:15.5px}
+ol.how{padding:0;margin-bottom:0}
+table.cmp{width:100%;border-collapse:collapse;margin-top:22px;font-size:15.5px}
+.cmp th,.cmp td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp th{font-size:14px;color:var(--dim);font-weight:600}
+.cmp td:first-child{font-weight:700;white-space:nowrap}
+.cmp td:nth-child(2){color:var(--muted)}
+.tw{overflow-x:auto}
+/* 내 상황 넣기 */
+.ctx{margin-top:22px;padding:20px;border:1px solid var(--line);border-radius:8px;background:var(--s1)}
+.ctx-g{display:grid;grid-template-columns:2fr 1.3fr 1fr .7fr .7fr;gap:12px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f label,.f .lb{font-size:14px;font-weight:600;color:var(--muted)}
+.f input,.f select,.f textarea{min-height:46px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);width:100%}
+.f textarea{padding:10px 12px;min-height:76px;resize:vertical;line-height:1.55}
+.f input::placeholder,.f textarea::placeholder{color:#7C7C7A}
+.tg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;align-items:center}
+.ck{display:inline-flex;align-items:center;gap:8px;font-size:15px;cursor:pointer;min-height:40px}
+.ck input{width:20px;height:20px;accent-color:#DEDEDC}
+.ctx-n{margin:12px 0 0;font-size:14.5px;color:var(--dim)}
+/* 고르기 줄 */
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.search{flex:1 1 240px;min-height:46px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--s1)}
+.search::placeholder{color:#8E8E8C}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{min-height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--hi)}
+.chip[aria-pressed=true]{background:var(--hi);border-color:var(--hi);color:#1B1B1C}
+.chip .c{opacity:.7;font-weight:500;margin-left:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;margin-top:18px}
+.card{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:8px;border:1px solid var(--line);background:var(--s1);min-width:0}
+.card .g{font-size:13px;font-weight:700;color:var(--dim)}
+.card .d{margin:0;color:var(--muted);font-size:15.5px}
+.card .u{margin:0;font-size:14.5px;color:var(--dim)}
+.flow{margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;list-style:none}
+.flow li{font-size:13.5px;padding:3px 9px;border-radius:6px;background:var(--s2);color:var(--hi)}
+.flow li+li::before{content:"";}
+details{border-top:1px solid var(--line);margin-top:4px;padding-top:6px}
+summary{cursor:pointer;font-size:14.5px;font-weight:600;color:var(--muted);padding:8px 0;min-height:40px;list-style:none;display:flex;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-block;width:14px;font-weight:700;color:var(--dim)}
+details[open] summary::before{content:"−"}
+summary:hover{color:var(--ink)}
+pre.p{margin:4px 0 6px;padding:14px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font:14.5px/1.7 var(--sans);white-space:pre-wrap;max-height:420px;overflow:auto;color:#E6E6E3}
+.act{display:flex;gap:8px;align-items:center;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.len{font-size:13.5px;color:var(--dim);margin-left:auto}
+.state{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:54px 20px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);margin-top:18px}
+.state b{font-size:19px;color:var(--ink)}
+/* 그림 조합기 */
+.mk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;margin-top:22px;align-items:start}
+.mk h3{margin:22px 0 10px;font-size:16px;color:var(--muted);font-weight:600}
+.mk h3:first-child{margin-top:0}
+.sty{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.sb{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--s1);cursor:pointer;text-align:left;min-height:84px}
+.sb:hover{border-color:var(--hi)}
+.sb[aria-pressed=true]{border-color:var(--hi);background:var(--s2);outline:1px solid var(--hi)}
+.sw{display:flex;height:22px;border-radius:4px;overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+.sw i{flex:1}
+.sb b{font-size:14.5px;line-height:1.35}
+.outb{position:sticky;top:112px;padding:20px;border:1px solid var(--line);border-radius:8px;background:var(--s1)}
+.outb .pick{margin:0 0 4px;font-size:18px;font-weight:700}
+.outb .pd{margin:0 0 12px;color:var(--muted);font-size:15px}
+.outb .lg{display:flex;align-items:center;gap:8px;margin:14px 0 6px;font-size:14px;font-weight:700;color:var(--muted)}
+.warn{margin-top:22px;padding:16px 18px;border:1px solid var(--line);border-left:3px solid var(--or);border-radius:8px;background:var(--s1);font-size:15.5px}
+.warn b{color:var(--or)}
+ul.rules{margin:18px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+ul.rules li{padding:16px 18px;border:1px solid var(--line);border-radius:8px;background:var(--s1)}
+ul.rules b{display:block;font-size:16.5px}
+ul.rules span{display:block;margin-top:4px;color:var(--muted);font-size:15px}
+.src{margin:18px 0 0;padding:0;list-style:none;font-size:15px}
+.src li{padding:12px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.src a{color:var(--ink);text-underline-offset:3px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#F8F8F6;color:#121314;font-weight:700;padding:12px 20px;border-radius:8px;z-index:40;box-shadow:0 6px 20px rgba(0,0,0,.45);max-width:calc(100vw - 36px);text-align:center}
+@media (max-width:1020px){.ctx-g{grid-template-columns:1fr 1fr 1fr}.ctx-g .f:first-child{grid-column:1/-1}.mk{grid-template-columns:1fr}.outb{position:static}}
+@media (max-width:760px){h1{font-size:30px}h2{font-size:23px}.lead{font-size:16.5px}.sums{grid-template-columns:1fr 1fr}.sums div:nth-child(2){border-right:0}.sums div:nth-child(-n+2){border-bottom:1px solid var(--line)}.how{grid-template-columns:1fr}ul.rules{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.ctx-g{grid-template-columns:1fr 1fr}.top-t{display:none}section{margin-top:52px}.len{margin-left:0;width:100%}}
+@media (max-width:420px){.ctx-g{grid-template-columns:1fr}.ctx-g .f:first-child{grid-column:auto}.sty{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header.top,.bar,.chips,.act,.ctx,.toast{display:none!important}body{background:#fff;color:#000}details>pre{display:block}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="back" href="../../library.html">← 자료실</a>
+    <span class="top-t">제미나이 노트북 서식 실무판</span>
+    <span class="sp"></span>
+    <button class="btn sm" id="dl" type="button">전체 서식 내려받기</button>
+  </div>
+  <nav class="toc" id="toc" aria-label="이 자료의 구역">
+    <a href="#s-start">쓰는 법</a><a href="#s-ctx">내 상황 넣기</a><a href="#s-fmt">요약 · 슬라이드 서식</a><a href="#s-studio">기능별 지시문</a><a href="#s-img">그림 프롬프트</a><a href="#s-check">검증</a><a href="#s-dont">주의</a><a href="#s-src">출처</a>
+  </nav>
+</header>
+<main>
+  <h1>제미나이 노트북 서식 실무판</h1>
+  <p class="lead">구글 제미나이 노트북(구 NotebookLM)에 붙여 넣는 지시문 모음입니다. 내 상황(주제 · 대상 · 시간 · 장 수)을 한 번 넣으면 모든 서식에 채워지고, 소스에 없는 내용을 지어내지 못하게 막는 근거 규칙이 함께 붙습니다.</p>
+  <p class="asof">기능 · 이름 확인일 2026. 12. 25. (검색 요약 기준 — 아래 「출처」 참고) · 서식 문구는 직접 작성</p>
+
+  <div class="sums" aria-label="담긴 것">
+    <div><b id="nFmt">0</b><span>요약 · 슬라이드 서식</span></div>
+    <div><b id="nSt">0</b><span>기능별 지시문</span></div>
+    <div><b id="nImg">0</b><span>그림 프롬프트 조합</span></div>
+    <div><b id="nChk">0</b><span>검증 프롬프트</span></div>
+  </div>
+
+  <section id="s-start">
+    <h2>쓰는 법</h2>
+    <ol class="how">
+      <li><b>내 상황을 넣는다</b><span>아래 「내 상황 넣기」에 주제 · 대상 · 시간 · 장 수를 적습니다. 비워 두면 일반 문구로 나갑니다.</span></li>
+      <li><b>서식을 골라 복사한다</b><span>[복사]를 누르면 상황과 근거 규칙이 채워진 지시문이 복사됩니다.</span></li>
+      <li><b>노트북에 붙여 넣는다</b><span>소스를 올린 뒤, 채팅창 설정(맞춤 설정)의 목표 칸이나 채팅창, 또는 스튜디오의 [맞춤 설정] 칸에 붙여 넣고 생성합니다.</span></li>
+    </ol>
+    <div class="tw"><table class="cmp">
+      <thead><tr><th>견줄 것</th><th>기본판(참고한 공개 서식)</th><th>이 실무판</th></tr></thead>
+      <tbody>
+        <tr><td>지시문 구조</td><td>화풍 · 말투 한 문단(200자 안팎)</td><td>역할 → 상황 → 구성 → 문체 → 근거 규칙 → 출력 형식 → 자체 점검 7칸</td></tr>
+        <tr><td>내 상황</td><td>고정 문구</td><td>주제 · 대상 · 목적 · 시간 · 장 수가 모든 서식에 채워짐</td></tr>
+        <tr><td>정확성</td><td>언급 없음</td><td>소스에 없는 숫자 · 날짜 · 법령 금지, 「확인 필요」 · 「충돌」 표시, 검증 프롬프트 따로</td></tr>
+        <tr><td>쓰임</td><td>유명 인물 · 브랜드 말투</td><td>보고 · 강의 · 공유 · 분석 · 표현 — 실제 업무 결과물 기준</td></tr>
+        <tr><td>기능</td><td>채팅 요약 중심</td><td>슬라이드 자료 · 인포그래픽 · 음성 · 동영상 · 마인드맵 · 퀴즈 칸에 넣는 지시문</td></tr>
+        <tr><td>그림</td><td>화풍 낱말 20줄</td><td>화풍 × 배치 × 비율 × 글자 처리 조합(국문 · 영문)</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="s-ctx">
+    <h2>내 상황 넣기</h2>
+    <p class="sub">여기에 적은 값이 아래 모든 서식의 [상황] 칸에 들어갑니다. 값은 이 기기에만 저장되고 어디로도 보내지 않습니다.</p>
+    <div class="ctx">
+      <div class="ctx-g">
+        <div class="f"><label for="cTopic">주제</label><input id="cTopic" type="text" placeholder="예: 드론 전문교육기관 지정 추진 현황" autocomplete="off"></div>
+        <div class="f"><label for="cAud">볼 사람</label><select id="cAud"></select></div>
+        <div class="f"><label for="cGoal">목적</label><select id="cGoal"><option>보고</option><option>결정 요청</option><option>교육</option><option>안내</option><option>설득</option><option>공유</option></select></div>
+        <div class="f"><label for="cMin">시간(분)</label><input id="cMin" type="number" min="1" max="600" inputmode="numeric" placeholder="10"></div>
+        <div class="f"><label for="cN">장 수</label><input id="cN" type="number" min="1" max="100" inputmode="numeric" placeholder="10"></div>
+      </div>
+      <div class="f" id="audCustomBox" hidden style="margin-top:12px"><label for="cAudC">볼 사람 직접 적기</label><input id="cAudC" type="text" placeholder="예: 신임 소방사 30명, 드론을 처음 다룸" autocomplete="off"></div>
+      <div class="tg">
+        <label class="ck"><input type="checkbox" id="cRule" checked>근거 규칙 붙이기</label>
+        <label class="ck"><input type="checkbox" id="cSelf" checked>자체 점검 붙이기</label>
+        <label class="ck"><input type="checkbox" id="cOpen">프롬프트를 모두 펼쳐 보기</label>
+        <span class="sp"></span>
+        <button class="btn sm" id="cReset" type="button">칸 비우기</button>
+      </div>
+      <p class="ctx-n" id="ctxNote"></p>
+    </div>
+  </section>
+
+  <section id="s-fmt">
+    <h2>요약 · 슬라이드 서식<span class="n" id="fmtCnt"></span></h2>
+    <p class="sub">채팅창 설정의 목표 칸(맞춤 설정)이나 채팅창에 붙여 넣습니다. 붙여 넣은 뒤 「올린 소스를 위 지침대로 정리해 줘」라고 한 줄 보내면 됩니다.</p>
+    <div class="bar"><input class="search" id="fq" type="search" placeholder="서식 찾기 — 예: 회의, 퀴즈, 공지" aria-label="서식 찾기" autocomplete="off"></div>
+    <div class="chips" id="fchips" role="group" aria-label="쓰임"></div>
+    <div id="fout"></div>
+  </section>
+
+  <section id="s-studio">
+    <h2>기능별 지시문<span class="n" id="stCnt"></span></h2>
+    <p class="sub">스튜디오에서 만들 것을 고른 뒤 나오는 [맞춤 설정] 칸에 넣는 짧은 지시문입니다. 화면의 메뉴 이름은 판 · 요금제에 따라 조금 다를 수 있습니다.</p>
+    <div class="grid" id="sout"></div>
+  </section>
+
+  <section id="s-img">
+    <h2>그림 프롬프트 조합<span class="n" id="imgCnt"></span></h2>
+    <p class="sub">화풍과 배치를 따로 고릅니다. 노트북의 인포그래픽 [맞춤 설정] 칸이나 다른 그림 생성 도구에 붙여 넣습니다. 그림 도구에는 영문이 더 잘 듣는 편입니다.</p>
+    <div class="mk">
+      <div>
+        <h3>화풍</h3>
+        <div class="sty" id="isty" role="group" aria-label="화풍"></div>
+        <h3>배치</h3>
+        <div class="chips" id="ilay" role="group" aria-label="배치" style="margin-top:0"></div>
+        <h3>비율</h3>
+        <div class="chips" id="irat" role="group" aria-label="비율" style="margin-top:0"></div>
+        <h3>글자 처리</h3>
+        <div class="chips" id="itxt" role="group" aria-label="글자 처리" style="margin-top:0"></div>
+        <h3>색</h3>
+        <div class="chips" id="ipal" role="group" aria-label="색" style="margin-top:0"></div>
+      </div>
+      <div class="outb" aria-live="polite">
+        <p class="pick" id="iName"></p>
+        <p class="pd" id="iDesc"></p>
+        <div class="lg">영문 <span class="sp"></span><button class="btn pri sm" type="button" data-icopy="en">영문 복사</button></div>
+        <pre class="p" id="iEn"></pre>
+        <div class="lg">국문 <span class="sp"></span><button class="btn sm" type="button" data-icopy="ko">국문 복사</button></div>
+        <pre class="p" id="iKo"></pre>
+      </div>
+    </div>
+    <div class="warn"><b>주의</b> — 정확해야 하는 장면(응급처치 손 위치 · 자세, 계급장 · 복장 · 차량 표기, 장비 조작 순서)은 생성 그림으로 만들지 않습니다. 실제 사진이나 공식 도식을 쓰고, 그림 속 글자 · 숫자는 생성 뒤 반드시 원문과 대조합니다.</div>
+  </section>
+
+  <section id="s-check">
+    <h2>검증 프롬프트<span class="n" id="chkCnt"></span></h2>
+    <p class="sub">결과물을 받은 뒤 같은 노트북 채팅창에 붙여 넣어 한 번 더 확인합니다. 보고 · 결재용 자료는 최소한 「숫자 대조」까지 하고 내보냅니다.</p>
+    <div class="grid" id="cout"></div>
+  </section>
+
+  <section id="s-dont">
+    <h2>올리기 전 · 쓰기 전 주의</h2>
+    <ul class="rules">
+      <li><b>개인정보 · 비공개 문서는 올리기 전에 확인</b><span>명단, 평가 결과, 연락처, 대외비 · 내부 검토 문서는 기관의 보안 · 개인정보 규정에서 외부 서비스 입력이 허용되는지 먼저 확인합니다. 애매하면 이름 · 번호를 지운 판을 올립니다.</span></li>
+      <li><b>노트북은 올린 소스만 본다</b><span>소스에 없는 최신 법령 · 통계는 답에 나오지 않거나 틀릴 수 있습니다. 필요한 원문(법령, 지침, 통계표)을 소스로 함께 올립니다.</span></li>
+      <li><b>소스가 낡으면 결과도 낡는다</b><span>개정 전 법령 · 지난해 계획서가 섞이면 연도와 숫자가 뒤섞입니다. 올릴 때 파일 이름에 기준일을 적어 둡니다.</span></li>
+      <li><b>한 지시문에 한 가지 결과물</b><span>보고서와 공지와 퀴즈를 한 번에 시키면 모두 얕아집니다. 서식 하나로 하나를 만들고, 다음 서식으로 넘어갑니다.</span></li>
+      <li><b>출처 번호를 눌러 원문을 본다</b><span>답변의 인용 표시를 눌러 원문 위치를 확인합니다. 인용이 붙지 않은 문장은 「출처 없는 문장 찾기」로 다시 걸러 냅니다.</span></li>
+      <li><b>만든 그림 · 슬라이드는 초안이다</b><span>제목 · 숫자 · 기관 이름의 오탈자를 확인하고, 결재 문서에는 기관 양식으로 옮겨 씁니다.</span></li>
+    </ul>
+  </section>
+
+  <section id="s-src">
+    <h2>출처 · 확인 범위</h2>
+    <ul class="src">
+      <li><b style="color:var(--ink)">이름 변경</b> — NotebookLM → Gemini Notebook, 2026. 7. 16. 발표. <a href="https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/?hl=ko" target="_blank" rel="noopener noreferrer">Google 블로그</a> · <a href="https://workspaceupdates.googleblog.com/2026/07/notebooklm-now-gemini-notebook.html" target="_blank" rel="noopener noreferrer">Workspace Updates</a> (검색 요약)</li>
+      <li><b style="color:var(--ink)">채팅 맞춤 설정 글자 수</b> — 목표 칸 500자 → 10,000자, 2025. 12. 4. 발표로 보도됨. <a href="https://blog.google/technology/google-labs/notebooklm-custom-personas-engine-upgrade/" target="_blank" rel="noopener noreferrer">Google 블로그</a> (검색 요약 — 지금 화면의 한도는 직접 확인 필요)</li>
+      <li><b style="color:var(--ink)">슬라이드 자료 지시문</b> — 「모양 지시 + 내용 지시」를 함께 쓰는 예시. <a href="https://blog.google/technology/google-labs/8-ways-to-make-the-most-out-of-slide-decks-in-notebooklm/" target="_blank" rel="noopener noreferrer">Google 블로그 「8 ways to make the most out of Slide Decks」</a> (검색 요약)</li>
+      <li><b style="color:var(--ink)">인포그래픽 기본 모양 10종 · 슬라이드 PPTX 내보내기</b> — <a href="https://workspaceupdates.googleblog.com/2026/03/new-ways-to-customize-and-interact-with-your-content-in-NotebookLM.html" target="_blank" rel="noopener noreferrer">Workspace Updates 2026. 3. 20.</a> (검색 요약)</li>
+      <li><b style="color:var(--ink)">견준 기본판</b> — <a href="https://design.duonhub.kr/notebooklm.html" target="_blank" rel="noopener noreferrer">디자인스킨 허브 「제미나이 노트북 서식」</a>(요약 15종 · 그림 20종). 구성을 분석해 견주었고, 그 문구를 옮겨 오지 않았습니다.</li>
+      <li><b style="color:var(--ink)">확인하지 못한 것</b> — 위 누리집 원문 전체는 열어 보지 못하고 검색 요약으로 확인했습니다. 이 서식들을 실제 노트북에 넣어 결과를 견주어 보지는 않았습니다. 스튜디오 메뉴의 한글 이름, 요금제별 제공 범위는 화면에서 확인이 필요합니다.</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* ── 볼 사람 ── */
+  const AUD = [
+    ['boss', '기관장 · 상급자(보고 · 결재)', '결론과 요청 사항을 맨 앞에 둔다. 개조식(~함, ~임, ~예정)으로 쓰고, 판단에 필요한 숫자와 근거만 남긴다.'],
+    ['trainee', '교육생 · 참가자', '쉬운 말과 친절한 존댓말로 쓴다. 전문 용어는 처음 나올 때 한 줄로 풀어 쓴다. 언제 · 어디서 · 무엇을 · 준비물 · 유의사항이 한눈에 보이게 한다.'],
+    ['peer', '동료 · 실무자', '일정 · 담당자 · 할 일 · 마감을 빠짐없이 적는다. 읽고 바로 실행할 수 있는 형태로 쓴다.'],
+    ['ext', '외부 기관 · 민원인', '격식 있는 문체로 쓴다. 사실과 근거를 정확히 적고, 오해할 수 있는 표현과 개인정보는 넣지 않는다.'],
+    ['custom', '직접 적기', '']
+  ];
+  const RULE = '- 올린 소스에 있는 내용만 쓴다. 소스에 없는 숫자 · 날짜 · 법령 · 인용 · 담당자 · 결정 사항은 만들지 않는다.\n- 숫자 · 날짜 · 법령 조문 · 기관 이름은 소스 표기 그대로 옮기고, 해당 문장 끝에 근거 소스를 표시한다.\n- 소스에서 확인되지 않는 것은 「확인 필요」로 적는다. 소스끼리 내용이 다르면 둘 다 적고 「충돌」로 표시한다.\n- 사실 / 추정 / 의견을 구분해서 쓴다.';
+  const SELF = '출력하기 전에 스스로 확인한다: ① 분량을 지켰는가 ② 숫자 · 날짜가 소스와 같은가 ③ 볼 사람이 모를 용어를 풀었는가 ④ 같은 말을 되풀이하지 않았는가. 어긋난 곳은 고친 뒤 출력한다.';
+  const SLIDE_OUT = '장마다 아래 네 줄로 쓴다.\n  [장 번호] 제목 — 판단이 담긴 단정형 한 문장\n  화면 문구 — 3줄 이내(한 줄 25자 안팎)\n  발표 멘트 — 입으로 읽는 2~3문장\n  근거 — 소스 이름';
+
+  /* ── 요약 · 슬라이드 서식 ──  g 쓰임 · n 이름 · d 한 줄 · u 추천 용도 · role · flow[] · tone · out · len(슬라이드가 아닌 것의 분량) */
+  const F = [
+    // 보고
+    { g: '보고', n: '한 장 업무보고', d: '결론과 요청 사항이 첫 줄에 보이는 A4 한 장.', u: '학교장 · 부서장 대면 보고, 주간 업무보고', role: '공공기관에서 기관장 보고서를 쓰는 기획 담당자', flow: ['보고 요지(2줄 — 무엇을, 무엇을 요청하는지)', '추진 배경 · 관련 근거', '현황(숫자 중심, 비교는 표)', '추진 계획(일정 · 담당)', '요청 사항(결정 · 협조)', '향후 계획'], out: '제목 → 위 순서의 소제목 → 개조식 본문. 숫자 비교는 표로. 전체 A4 한 장(본문 700자 안팎).', len: 'A4 한 장' },
+    { g: '보고', n: '검토보고(안 비교)', d: '여러 안을 같은 잣대로 견주고 추천안을 낸다.', u: '후보지 · 장비 · 운영 방식 비교, 방침 결정', role: '대안을 비교해 결재권자의 결정을 돕는 검토 담당자', flow: ['검토 배경(왜 지금 정해야 하는지)', '비교 기준 4~6개(비용 · 일정 · 인력 · 안전 · 법적 요건 등 소스에 있는 것)', '안별 비교표', '안별 장점 · 걸림돌', '추천안과 이유', '결정에 필요한 추가 확인 사항'], out: '비교표 1개(행 = 기준, 열 = 안) + 개조식 설명. 소스에 값이 없는 칸은 비우고 「확인 필요」.', len: 'A4 1~2장' },
+    { g: '보고', n: '회의 결과보고', d: '안건별 논의 · 결정 · 후속조치를 나눠 적는다.', u: '간부회의 · TF 회의 결과를 업무보고로', role: '회의에 참석하지 않은 사람도 이해하도록 결과를 정리하는 간사', flow: ['회의 개요(일시 · 장소 · 참석 · 안건)', '안건별: 주요 논의 / 결정사항 / 후속조치', '기관장 지시 · 당부 말씀', '향후 계획'], tone: '개인 의견, 검토 제안, 지시, 확정 결정을 서로 섞지 않고 꼬리표로 구분한다. 반복 발언은 줄이되 결정 이유 · 조건 · 주요 이견은 남긴다.', out: '안건마다 세 칸(주요 논의 / 결정사항 / 후속조치). 담당자 · 기한이 소스에 없으면 「미정」, 결정 여부가 불분명하면 「확인 필요」.', len: 'A4 1~2장' },
+    { g: '보고', n: '추진계획(안)', d: '근거에서 향후계획까지 한 흐름으로 잇는 계획서 뼈대.', u: '연간 운영계획, 과정 신설, 사업 추진계획', role: '기관의 추진계획서를 작성하는 기획 담당자', flow: ['관련 근거', '배경 및 필요성', '추진 목표', '주요 현황 · 실적', '추진 계획(세부 과제 · 일정 · 담당)', '안전관리 · 예산', '기대효과', '향후 계획 · 협조 사항'], out: '소제목마다 개조식 2~5줄. 일정은 표(과제 / 담당 / 기한 / 비고). 앞뒤 숫자 · 연도 · 부서명이 서로 맞는지 마지막에 대조표로 덧붙인다.', len: 'A4 2~4장' },
+    { g: '보고', n: '발표 시나리오', d: '받아서 바로 읽을 수 있는 발표 멘트.', u: '팀장 · 과장 발표, 회의 안건 설명', role: '발표자가 그대로 읽을 원고를 쓰는 연설문 담당자', flow: ['핵심 메시지 한 문장', '지금 여건', '남은 과제', '이번에 요청하는 결정', '마무리 한 문장'], tone: '보고서를 읽는 말투가 아니라 말하는 말투. 한 문장은 짧게, 숫자는 귀로 들어도 알 수 있게 한 문장에 하나만.', unit: 'slide', out: '장마다: [장 번호] 화면 제목 / 발표 멘트(40~60초 분량) / 넘어가는 말 한 줄.' },
+    { g: '보고', n: '예상 질의 · 답변', d: '참석자 관점의 어려운 질문과 바로 말할 답.', u: '보고 · 심의 · 예산 설명 전 준비', role: '보고 자리에서 나올 질문을 미리 뽑는 깐깐한 심사위원', flow: ['참석자별 관점 정리(기관장 · 예산 · 인사 · 시설 · 안전 담당)', '질문 10개 — 필요성 · 예산 근거 · 인력 부담 · 시설 적합성 · 안전 책임 · 일정의 현실성', '질문마다 답변', '답하기 어려운 질문 3개와 준비할 자료'], out: '표: 질문 / 누가 물을 만한가 / 답변(3문장 이내, 말투) / 근거 소스 / 추가 확인 사항. 소스로 답할 수 없는 질문은 답을 지어내지 말고 「자료 필요」.', len: '질문 10개' },
+    { g: '보고', n: '정책 제안서', d: '개요 → 현황 → 시사점 → 제언의 격식 있는 구조.', u: '제도 개선 건의, 연구 요약, 대외 제안', role: '정책 연구 보고서를 쓰는 연구원', flow: ['개요(제안 요지)', '현황 분석(숫자 · 사례)', '문제점', '시사점', '제언(단기 · 중기)', '기대효과'], tone: '감정 표현 없이 근거 중심. 주장마다 근거 소스를 붙인다.', out: '소제목 + 서술 2~4문장 + 근거. 제언은 번호를 매겨 실행 주체와 시기를 함께 적는다(소스에 없으면 비움).', len: 'A4 2~3장' },
+    // 강의
+    { g: '강의', n: '교안 뼈대', d: '학습목표 · 시간 배분 · 장별 내용이 한 번에 나온다.', u: '새 강의 설계, 기존 자료를 강의용으로', role: '성인 교육을 설계하는 교수 설계자', flow: ['학습목표 3개(「~할 수 있다」)', '시간 배분표(도입 · 전개 · 실습 · 정리)', '첫 질문(도입)', '구역별 장 구성', '확인 질문', '핵심 정리'], unit: 'slide', out: '먼저 시간 배분표(구역 / 분 / 방법). 이어서 ' + SLIDE_OUT },
+    { g: '강의', n: '첫 질문 오프닝', d: '강의 첫 3분 — 질문 하나로 주의를 모은다.', u: '강의 도입, 발표 첫 장', role: '강의 도입부를 짜는 베테랑 강사', flow: ['교육생이 겪어 봤을 상황 한 장면', '질문 한 문장(정답이 하나가 아닌 것)', '손들기 · 짝 토의 30초 안내', '오늘 강의가 이 질문에 답하는 방식', '학습목표로 넘어가는 한 문장'], out: '안 3개를 낸다. 안마다: 장면(2문장) / 질문 / 진행 멘트 / 다음 장으로 넘어가는 말.', len: '3분 분량 × 3안' },
+    { g: '강의', n: '사례로 가르치기', d: '상황 → 판단 지점 → 결과 → 교훈.', u: '현장 사례 교육, 사고 사례 분석', role: '실제 사례로 판단력을 기르는 사례 교육 강사', flow: ['상황(언제 · 어디서 · 무엇이)', '판단 지점 — 「여러분이라면?」', '실제로 한 조치', '결과', '교훈(다음에 할 행동 한 줄)'], tone: '실명 · 개인을 알아볼 수 있는 정보는 쓰지 않는다. 결과를 먼저 밝히지 말고 판단 지점에서 멈춘다.', unit: 'slide', out: SLIDE_OUT + '\n판단 지점 장에는 선택지 2~3개를 함께 낸다.' },
+    { g: '강의', n: '확인 문제', d: '객관식 · OX · 한 줄 답 — 해설과 근거까지.', u: '차시 끝 확인, 사전 · 사후 평가', role: '학습 내용을 제대로 이해했는지 확인하는 평가 문항 출제자', flow: ['학습목표마다 문항 배분', '객관식(보기 4개) 60% · OX 20% · 한 줄 답 20%', '정답 · 해설', '자주 틀리는 까닭'], out: '문항마다: 번호 / 문제 / 보기 / 정답 / 해설(1~2문장) / 근거 소스. 소스에 답이 없는 것은 내지 않는다. 헷갈리는 보기는 소스에 실제로 나오는 낱말로 만든다.', len: '10문항' },
+    { g: '강의', n: '실습 진행 카드', d: '조 편성 · 순서 · 시간 · 안전을 한 장에.', u: '실기 교육, 조별 실습, 훈련 운영', role: '실습 교육을 안전하게 굴리는 운영 교관', flow: ['실습 목표', '준비물 · 장비 수량', '조 편성과 역할', '순서(단계 / 시간 / 교관 지시어)', '안전 수칙 · 중지 기준', '끝난 뒤 확인(체크리스트)'], out: '한 장 카드 형태. 순서는 표(단계 / 분 / 교육생 행동 / 교관 지시어). 장비 수량 · 인원이 소스에 없으면 빈칸 + 「확인 필요」.', len: 'A4 한 장' },
+    { g: '강의', n: '쉬운 말 설명', own: 1, d: '처음 듣는 사람도 이해하게 — 비유와 예시로.', u: '신규자 교육, 일반인 안전교육', role: '어려운 내용을 처음 듣는 사람 눈높이로 풀어 주는 선생님', flow: ['한 문장 요약', '일상 비유 1개', '예시 2개', '헷갈리기 쉬운 점', '오늘 기억할 세 가지'], tone: '한 문장에 한 가지만. 전문 용어는 풀어 쓰고 괄호에 원래 말을 한 번만 적는다. 비유는 소스 내용을 바꾸지 않는 범위에서만.', unit: 'slide', out: SLIDE_OUT },
+    { g: '강의', n: '강사 노트', d: '장마다 말할 내용 · 예상 질문 · 시간.', u: '만들어 둔 슬라이드에 발표 멘트 붙이기', role: '다른 강사가 받아도 그대로 진행할 수 있게 노트를 쓰는 선임 강사', flow: ['[시간]', '말할 내용(입말)', '강조할 낱말', '나올 만한 질문과 답', '다음 장으로 넘어가는 말'], unit: 'slide', out: '장마다: [시간] ○분 / 멘트 / 강조 / 예상 질문 1개와 답 / 넘어가는 말 / [출처].' },
+    { g: '강의', n: '유인물 한 장', d: '핵심 정리 + 빈칸 채우기.', u: '강의 배부 자료, 복습 자료', role: '강의 내용을 한 장 유인물로 줄이는 편집자', flow: ['제목과 학습목표', '핵심 개념 5개(한 줄씩)', '절차 · 순서 그림 자리', '빈칸 채우기 5문항', '현장에서 바로 쓰는 체크리스트'], out: 'A4 한 장. 빈칸 문항의 정답은 맨 아래 따로. 그림이 필요한 자리는 [그림: 무엇] 으로 표시만.', len: 'A4 한 장' },
+    // 공유
+    { g: '공유', n: '단톡방 공지', own: 1, d: '대상 · 일정 · 장소 · 할 일이 바로 보이는 짧은 글.', u: '교육 안내, 일정 변경, 협조 요청', role: '단체 대화방에 올릴 공지를 쓰는 담당자', flow: ['한 줄 요지', '대상', '일시 · 장소', '준비물 · 유의사항', '요청 행동과 기한', '문의처(소스에 있을 때만)'], tone: '짧고 자연스러운 존댓말. 과한 인사말 · 느낌표 · 이모지는 쓰지 않는다.', out: '안 2개(짧은 판 5줄 이내 / 자세한 판 10줄 이내). 줄 머리 기호는 「-」 하나로 통일.', len: '5~10줄' },
+    { g: '공유', n: '직원 공유 회의록', d: '무엇이 정해졌고 누가 무엇을 하는지.', u: '회의 불참자 공유, 팀 내 전달', role: '회의 내용을 실행 과제로 바꿔 전달하는 팀 간사', flow: ['세 줄 요약', '안건별: 주요 논의 / 결정사항 / 후속조치', '실행 과제 표', '다음 회의 · 남은 쟁점'], tone: '의견 / 제안 / 지시 / 확정을 구분한다. 결정 이유와 조건은 남긴다.', out: '실행 과제 표(과제 / 담당자 · 부서 / 기한 / 비고). 담당 · 기한이 없으면 「미정」.', len: 'A4 1~2장' },
+    { g: '공유', n: '카드뉴스', own: 1, d: '6~8컷 — 컷마다 문구와 그림 지시.', u: '안전 홍보, 교육 모집, 성과 공유', role: '세로 카드뉴스를 기획하는 홍보 담당자', flow: ['1컷 표지(질문 또는 숫자)', '2~3컷 왜 중요한가', '4~6컷 핵심 내용(컷마다 하나)', '7컷 행동 요령', '8컷 마무리 · 문의'], out: '컷마다: [컷 번호] 큰 문구(15자 안팎) / 작은 문구(30자 안팎) / 그림 지시(무엇을 어떻게).', len: '6~8컷' },
+    { g: '공유', n: '신문 1면', own: 1, d: '가장 중요한 사실부터 — 역피라미드.', u: '사내 소식, 이슈 요약, 훈련 결과 알림', role: '사실을 먼저 쓰는 통신사 기자', flow: ['제목(15자 안팎, 사실)', '첫 문장(누가 · 언제 · 어디서 · 무엇을)', '핵심 숫자 상자', '배경', '앞으로'], tone: '꾸미는 말 없이 사실만. 평가하는 형용사(획기적 · 성공적)는 쓰지 않는다.', out: '제목 / 부제 / 본문 4문단 / 숫자 상자(숫자 3개 이내, 소스 표기 그대로).', len: '600자 안팎' },
+    { g: '공유', n: '소식지 꼭지', own: 1, d: '사람과 현장이 보이는 짧은 기사.', u: '기관 소식지, 교육 후기, 과정 소개', role: '기관 소식지를 만드는 편집 기자', flow: ['장면으로 시작하는 첫 문단', '무슨 일이었나', '참여자 반응(소스에 있을 때만 — 지어낸 인용 금지)', '의미', '다음 일정'], out: '제목 2안 + 본문 500자 안팎 + 사진 설명 한 줄.', len: '500자 안팎' },
+    { g: '공유', n: '대외 공문 요지', own: 1, d: '격식 있는 협조 요청 · 회신 문안.', u: '외부 기관 협조 요청, 회신, 안내', role: '공문서를 작성하는 행정 담당자', flow: ['제목', '관련 근거(문서 · 법령 — 소스에 있는 것만)', '요지', '협조 · 요청 사항(번호)', '기한 · 붙임'], tone: '공문서 문체. 사실과 근거만 적고 개인정보는 넣지 않는다.', out: '1. 관련 / 2. 본문 / 3. 요청 사항 / 붙임 순서. 문서번호 · 날짜 · 담당자는 소스에 없으면 빈칸으로 둔다.', len: 'A4 한 장 이내' },
+    // 분석
+    { g: '분석', n: '논리 나무', d: '문제 → 원인 → 대책을 겹치지 않고 빠짐없이.', u: '원인 분석, 개선 과제 도출', role: '문제를 구조로 쪼개는 분석가', flow: ['문제 한 문장', '원인 3~4갈래(서로 겹치지 않게)', '갈래마다 근거', '대책(원인마다 1개 이상)', '먼저 할 것 3가지'], out: '들여쓰기 목록(문제 > 원인 > 근거 > 대책). 근거가 소스에 없는 갈래는 「추정」 꼬리표.', len: '한 화면' },
+    { g: '분석', n: '반대 심문', d: '이 자료의 약점 · 반론 · 보완할 점을 찾는다.', u: '결재 전 점검, 제안서 다듬기', role: '이 문서를 통과시키고 싶지 않은 깐깐한 검토자', flow: ['가장 약한 주장 3개', '근거가 빠진 숫자', '앞뒤가 안 맞는 곳', '나올 반론과 대응', '보완하면 좋아질 것'], tone: '맞장구 · 칭찬 없이 문제만 짚는다.', out: '표: 위치(소스 · 쪽) / 문제 / 왜 문제인가 / 보완 방법. 심각한 순서로.', len: '10건 이내' },
+    { g: '분석', n: '타임라인', d: '날짜순으로 일어난 일과 앞으로의 일정.', u: '추진 경과, 사고 경위, 일정 정리', role: '경과를 날짜순으로 정리하는 기록 담당자', flow: ['지난 일(날짜 · 무슨 일 · 누가)', '지금 단계', '앞으로(예정 · 계획 구분)'], out: '표: 날짜 / 내용 / 주체 / 구분(완료 · 진행 · 예정 · 검토) / 근거 소스. 날짜가 소스에 없으면 넣지 않고 맨 아래 「날짜 확인 필요」 목록.', len: '표 하나' },
+    { g: '분석', n: '용어 사전', d: '자료에 나오는 용어 · 약어를 쉬운 말로.', u: '신규자 인수인계, 교육 부록', role: '전문 용어를 풀어 주는 사전 편집자', flow: ['용어 뽑기(자주 나오는 순)', '쉬운 풀이 한 줄', '자료 속 쓰임 예', '헷갈리는 비슷한 말'], out: '표: 용어 / 풀이(한 줄) / 쓰인 곳 / 비슷한 말과 차이. 소스에 뜻이 없으면 「소스에 정의 없음」.', len: '20개 안팎' },
+    { g: '분석', n: '사후 검토', d: '계획과 실제를 견주고 다음 조치를 뽑는다.', u: '훈련 · 교육 · 행사 결과 정리', role: '훈련을 마친 뒤 검토 회의를 이끄는 평가관', flow: ['계획했던 것', '실제로 일어난 것', '잘된 점(유지)', '고칠 점(원인과 함께)', '다음 조치(담당 · 기한)'], tone: '사람을 탓하지 않고 절차 · 여건을 본다.', out: '네 칸 표(계획 / 실제 / 차이의 까닭 / 다음 조치). 소스에 없는 평가는 넣지 않는다.', len: 'A4 한 장' },
+    { g: '분석', n: '소스 대조표', d: '여러 문서의 숫자 · 날짜 · 표현이 서로 맞는지.', u: '본문 · 표 · 붙임 대조, 연도별 계획 비교', role: '여러 문서를 나란히 놓고 어긋난 곳을 찾는 교정자', flow: ['항목 뽑기(연도 · 금액 · 인원 · 수량 · 부서명 · 일정)', '소스별 값', '어긋난 곳 표시', '어느 쪽이 최신인지(소스에 날짜가 있을 때만)'], out: '표: 항목 / 소스 A 값 / 소스 B 값 / 일치 여부 / 비고. 어긋난 줄을 위로.', len: '표 하나' },
+    // 표현
+    { g: '표현', n: '한 문장 · 세 낱말', d: '가장 중요한 것 하나만 남긴다.', u: '비전 발표, 표지 문구, 핵심 메시지 뽑기', role: '군더더기를 덜어 내는 발표 코치', flow: ['전체를 한 문장으로', '세 낱말', '낱말마다 한 장', '마지막 한 문장'], tone: '한 장에 메시지 하나. 과장하는 형용사는 쓰지 않는다.', unit: 'slide', out: '먼저 「한 문장」과 「세 낱말」을 적는다. 이어서 ' + SLIDE_OUT },
+    { g: '표현', n: '네 칸 정리', d: '핵심 개념 · 근거 숫자 · 연결되는 것 · 남은 과제.', u: '복잡한 자료 한눈에, 기획 보고 첫 장', role: '정보를 칸으로 나눠 담는 편집 디자이너', flow: ['핵심 개념', '근거 숫자', '연결되는 것(다른 업무 · 부서)', '남은 과제'], out: '네 칸. 칸마다 제목 + 3줄 이내. 가장 중요한 칸 하나를 「큰 칸」으로 지정한다.', len: '한 화면' },
+    { g: '표현', n: '세 막 이야기', own: 1, d: '장면에서 시작해 깨달음, 행동으로 끝낸다.', u: '특강, 사례 발표, 동기 부여', role: '무대 발표 원고를 다듬는 스피치 코치', flow: ['1막 — 장면(구체적인 한 순간)', '2막 — 깨달음(예상과 달랐던 것)', '3막 — 행동(오늘 할 수 있는 한 가지)'], tone: '숫자는 일상 크기에 견주어 말한다(견줄 값이 소스에 없으면 견주지 않는다). 일화는 소스에 있는 것만.', unit: 'slide', out: SLIDE_OUT },
+    { g: '표현', n: '대담 대본', own: 1, d: '진행자와 전문가가 묻고 답한다.', u: '음성 자료, 교육 영상 대본', role: '대담 프로그램 작가', flow: ['여는 말', '질문 5~7개(쉬운 것 → 깊은 것)', '중간 정리', '청취자가 가져갈 한 가지', '닫는 말'], out: '「진행자:」「전문가:」로 번갈아. 한 번에 3문장 이내.', len: '5분 분량' },
+    { g: '표현', n: '영상 콘티', own: 1, d: '컷마다 화면 · 내레이션 · 자막.', u: '홍보 영상, 교육 영상 기획', role: '짧은 영상의 콘티를 짜는 연출가', flow: ['첫 3초(눈을 붙잡는 장면)', '문제 제기', '핵심 내용 3컷', '행동 요령', '마지막 화면'], out: '표: 컷 / 초 / 화면(무엇이 보이는가, 카메라) / 내레이션 / 자막.', len: '60초 · 8~10컷' },
+    { g: '표현', n: '체크리스트', d: '읽지 않고 따라 하는 점검표.', u: '준비 점검, 안전 점검, 절차 안내', role: '현장에서 쓰는 점검표를 만드는 안전 담당자', flow: ['시작 전', '진행 중', '끝난 뒤', '이상이 있을 때'], tone: '항목은 행동으로 끝낸다(「~확인」「~잠금」). 한 항목에 한 가지.', out: '구역별 네모 칸 목록. 항목마다 근거 소스. 순서가 중요한 것은 번호.', len: 'A4 한 장' }
+  ];
+  const FG = ['보고', '강의', '공유', '분석', '표현'];
+
+  /* ── 기능별 지시문 ── */
+  const S = [
+    { n: '슬라이드 자료', w: '스튜디오 → 슬라이드 자료 → 맞춤 설정', d: '모양 지시와 내용 지시를 한 번에.', p: c => `[모양] 흰 배경, 남색과 회색 위주, 강조색 하나. 장식 · 아이콘은 최소. 제목은 굵게, 본문은 3줄 이내.\n[내용] ${c.topicLine} ${c.aud}에게 ${c.goal}하는 자료. ${c.n}장, 발표 ${c.min}분.\n[구성] 표지 → 결론(요청 사항) → 근거 3장 이내 → 일정 → 마무리. 장마다 메시지 하나, 제목은 단정형 한 문장.\n[숫자] 소스 표기 그대로. 소스에 없는 숫자는 넣지 않는다.` },
+    { n: '인포그래픽', w: '스튜디오 → 인포그래픽 → 맞춤 설정', d: '한 장에 숫자 하나와 근거 셋.', p: c => `${c.topicLine} ${c.aud}가 10초 안에 요지를 알 수 있는 한 장.\n맨 위에 결론 한 문장, 가운데 가장 중요한 숫자 하나를 크게, 아래에 근거 3개.\n흰 배경, 남색 · 회색, 강조색 하나. 장식 그림은 넣지 않는다.\n숫자 · 기관 이름은 소스 표기 그대로, 소스에 없는 숫자는 넣지 않는다.` },
+    { n: '음성 개요', w: '스튜디오 → AI 음성 개요 → 맞춤 설정', d: '누구에게, 무엇에 집중해, 얼마나.', p: c => `듣는 사람: ${c.aud}. ${c.topicLine}\n집중할 것: 결정된 것, 바뀐 것, 듣는 사람이 해야 할 일.\n건너뛸 것: 배경 설명의 반복, 소스에 없는 추측.\n말투: 차분하고 분명하게. 숫자는 한 문장에 하나씩.\n끝에 「기억할 세 가지」를 다시 말한다.` },
+    { n: '동영상 개요', w: '스튜디오 → 동영상 개요 → 맞춤 설정', d: '화면에 넣을 것과 뺄 것을 정한다.', p: c => `보는 사람: ${c.aud}. ${c.topicLine}\n흐름: 질문 한 문장 → 핵심 3가지 → 해야 할 일 → 한 문장 정리.\n화면: 한 화면에 글 3줄 이내, 숫자는 크게 하나씩. 흰 배경에 남색 · 회색.\n소스의 표 · 도식을 우선 쓰고, 소스에 없는 숫자 · 사례는 넣지 않는다.` },
+    { n: '마인드맵', w: '스튜디오 → 마인드맵', d: '만든 뒤 채팅으로 가지를 다듬는다.', p: c => `방금 만든 마인드맵을 아래 기준으로 다시 정리해 줘.\n- 가운데: ${c.topic || '소스 전체의 주제'}\n- 큰 가지 4~6개(서로 겹치지 않게), 가지 이름은 8자 이내 명사\n- 가지마다 근거 소스를 괄호로\n- 소스에 근거가 없는 가지는 빼고, 뺀 것을 마지막에 목록으로` },
+    { n: '플래시카드 · 퀴즈', w: '스튜디오 → 플래시카드 / 퀴즈 → 맞춤 설정', d: '학습목표와 난이도를 정한다.', p: c => `대상: ${c.aud}. ${c.topicLine}\n외워야 하는 것(숫자 · 순서 · 용어)과 이해해야 하는 것(까닭 · 판단)을 반반으로.\n문항마다 해설과 근거 소스를 붙인다.\n소스에 답이 분명하지 않은 것은 내지 않는다. 함정 문제는 내지 않는다.` },
+    { n: '보고서', w: '스튜디오 → 보고서 → 직접 만들기', d: '형식과 독자를 먼저 못박는다.', p: c => `${c.topicLine} ${c.aud}에게 ${c.goal}하는 보고서.\n순서: 요지(2줄) → 배경 · 근거 → 현황 → 계획 → 요청 사항 → 향후 계획.\n개조식(~함, ~임). 숫자 비교는 표.\n소스에 없는 숫자 · 날짜 · 담당자는 넣지 않고 「확인 필요」.` },
+    { n: '채팅 맞춤 설정(늘 켜 두는 기본값)', w: '채팅창 → 설정 아이콘 → 맞춤 설정 목표 칸', d: '어떤 질문을 해도 지켜지는 바탕 규칙.', p: c => `너는 공공기관 교육 · 행정 담당자의 자료 조사를 돕는다.\n${RULE}\n- 답은 결론 먼저, 근거는 그다음. 길이는 질문에 맞춘다.\n- 전문 용어는 처음 나올 때 한 줄로 푼다.\n- 표로 견줄 수 있는 것은 표로 낸다.\n- 내 말이 소스와 다르면 맞장구치지 말고 소스 근거를 들어 알려 준다.` }
+  ];
+
+  /* ── 검증 프롬프트 ── */
+  const C = [
+    { n: '숫자 · 날짜 대조', d: '결과물의 모든 숫자를 원문과 나란히.', p: '방금 만든 결과물에 나온 모든 숫자 · 날짜 · 금액 · 인원 · 법령 조문을 뽑아 표로 보여 줘.\n표: 결과물의 표현 / 소스 원문 표현 / 소스 이름 · 위치 / 일치 여부.\n소스에서 찾지 못한 것은 「소스에 없음」으로 적고 맨 위로 올려 줘. 고치지는 말고 목록만.' },
+    { n: '출처 없는 문장 찾기', d: '근거를 댈 수 없는 문장만 골라낸다.', p: '방금 결과물의 문장 가운데 올린 소스로 뒷받침할 수 없는 문장을 모두 찾아 줘.\n문장마다: 문장 / 왜 근거가 없는가 / 지울지 · 「확인 필요」로 바꿀지 제안.\n일반 상식으로 채운 문장, 소스보다 강하게 말한 문장(「반드시」「모든」)도 포함해 줘.' },
+    { n: '소스끼리 충돌', d: '문서마다 다른 숫자 · 연도 · 이름.', p: '올린 소스들 사이에서 서로 다른 내용을 찾아 줘 — 연도, 금액, 인원, 수량, 부서 이름, 일정, 용어.\n표: 항목 / 소스별 값 / 어느 소스가 더 최근인지(문서에 날짜가 있을 때만).\n어느 쪽이 맞는지 추측하지 말고 충돌만 보여 줘.' },
+    { n: '빠진 것 찾기', d: '소스에는 있는데 결과물에 없는 중요한 것.', p: '올린 소스에는 있지만 방금 결과물에 빠진 내용 가운데, 볼 사람의 판단에 영향을 줄 것을 중요한 순서로 5개 이내로 알려 줘.\n항목마다: 내용 / 소스 위치 / 왜 중요한가 / 어디에 넣으면 좋은가.' },
+    { n: '읽는 사람 눈으로', d: '처음 보는 사람이 막힐 곳.', p: '이 결과물을 처음 보는 사람이 읽는다고 생각하고 막힐 곳을 찾아 줘.\n- 풀이 없이 나온 용어 · 약어\n- 앞에 설명 없이 나온 이름 · 숫자\n- 무엇을 하라는 것인지 분명하지 않은 문장\n위치와 고친 문장을 함께 보여 줘. 내용은 바꾸지 말고 표현만.' },
+    { n: '마지막 교정', d: '오탈자 · 표기 통일 · 요일.', p: '방금 결과물을 교정해 줘. 내용은 바꾸지 않는다.\n- 오탈자, 띄어쓰기\n- 같은 것을 다르게 쓴 표기(부서 이름, 용어, 단위, 날짜 형식)\n- 날짜와 요일이 맞는지(소스에 요일이 있을 때만)\n- 문장 끝 통일(개조식 / 존댓말이 섞였는지)\n고친 곳을 「원래 → 고침」 목록으로 먼저 보여 주고, 그다음 고친 전체를 줘.' }
+  ];
+
+  /* ── 그림: 화풍 · 배치 · 비율 · 글자 · 색 ── */
+  const IS = [
+    ['업무용 깔끔', '흰 배경에 남색 · 회색. 장식 없는 보고용.', ['#FFFFFF', '#1F3A5F', '#8A94A3', '#E3A23B'], '업무 보고용 인포그래픽, 흰 배경, 남색과 회색 위주, 강조색 하나, 가는 선, 평평한 도형, 장식과 아이콘 최소, 넉넉한 여백', 'clean corporate report infographic, white background, navy and gray palette with a single accent color, thin lines, flat shapes, minimal decoration, generous whitespace'],
+    ['공공 브리핑', '정부 설명자료처럼 차분하고 또렷하게.', ['#F4F6F8', '#0B4F8A', '#5B6B7B', '#C8D3DD'], '공공기관 브리핑 자료 스타일, 차분한 파랑과 회색, 또렷한 구획, 단순한 픽토그램, 신뢰감 있는 정돈된 배치', 'public-sector briefing style, calm blue and gray, clearly divided sections, simple pictograms, orderly and trustworthy layout'],
+    ['스위스 타이포', '격자와 큰 글자, 색은 하나.', ['#F2F0EB', '#111111', '#D62B1F', '#BDBDBD'], '스위스 타이포그래피 스타일, 엄격한 격자, 큰 산세리프 글자, 검정과 빨강 한 가지, 사진 없이 면과 선', 'Swiss typographic style, strict grid, large sans-serif type, black with one red accent, shapes and rules only, no photos'],
+    ['라인 아이콘', '가는 선 아이콘으로 단순하게.', ['#FFFFFF', '#222222', '#7A7A7A', '#2F6FED'], '가는 외곽선 아이콘 스타일, 한 가지 선 굵기, 흰 배경, 색은 한 가지 포인트만, 단순하고 읽기 쉬운 구성', 'thin outline icon style, uniform stroke weight, white background, single accent color, simple and legible composition'],
+    ['플랫 일러스트', '그림자 없는 단순한 면.', ['#FAFAF7', '#2E5E8C', '#E9A23B', '#3E3E3E'], '플랫 일러스트 스타일, 그림자와 질감 없이 단순한 면, 제한된 색 4가지, 또렷한 형태', 'flat illustration style, no shadows or textures, limited four-color palette, crisp simple forms'],
+    ['아이소메트릭', '비스듬히 내려다본 입체 — 구조 · 배치 설명에.', ['#EEF1F4', '#3B6EA5', '#F0863A', '#2B2F36'], '아이소메트릭 3D 스타일, 비스듬히 내려다본 건물과 장비, 깔끔한 면, 부드러운 그림자, 구조가 한눈에 보이는 구성', 'isometric 3D style, buildings and equipment seen from an elevated angle, clean faces, soft shadows, structure readable at a glance'],
+    ['설계도', '청사진 위 흰 선 — 장비 · 시설 설명에.', ['#123A63', '#FFFFFF', '#8FB6DD', '#F2C14E'], '청사진 설계도 스타일, 짙은 파랑 바탕에 흰 가는 선, 치수선과 격자, 기술 도면 느낌', 'blueprint style, deep blue background with thin white lines, dimension lines and grid, technical drawing feel'],
+    ['벤토 칸', '크기가 다른 칸으로 정리.', ['#F3F3F1', '#FFFFFF', '#1D1D1F', '#FF8A3D'], '벤토 그리드 스타일, 크기가 다른 둥근 칸, 칸마다 정보 하나, 밝은 회색 바탕, 강조 칸 하나', 'bento grid style, rounded tiles of varied sizes, one idea per tile, light gray background, one highlighted tile'],
+    ['신문 그래픽', '신문 지면의 설명 그래픽처럼.', ['#F5F1E8', '#1A1A1A', '#8C2F1B', '#6E6E6E'], '신문 인포그래픽 스타일, 미색 종이 바탕, 검정 글자와 가는 괘선, 짙은 붉은 포인트, 지면 같은 단 구성', 'newspaper explanatory graphic style, off-white paper background, black type with hairline rules, dark red accent, column-based layout'],
+    ['지도 · 지형', '등고선과 위치 표시 — 배치 · 동선에.', ['#EDEFEA', '#2F4F3E', '#C7CEC2', '#E4572E'], '지형도 스타일, 옅은 등고선과 격자, 위치 표시와 동선 화살표, 차분한 녹회색, 포인트 한 가지', 'topographic map style, faint contour lines and grid, location markers and route arrows, muted green-gray with one accent'],
+    ['관제 화면', '어두운 바탕의 상황판 — 지휘 · 드론 주제에.', ['#0F1418', '#1F2A33', '#D8DEE3', '#F0863A'], '어두운 관제 상황판 스타일, 먹색 바탕, 가는 밝은 선, 계측 눈금, 주황 포인트 하나, 빛 번짐 없이 또렷하게', 'dark operations dashboard style, charcoal background, thin light lines, gauge ticks, one orange accent, crisp with no glow'],
+    ['안전 표지', '픽토그램과 굵은 띠 — 수칙 · 금지 안내에.', ['#FFFFFF', '#111111', '#F2B705', '#C8102E'], '안전 표지 픽토그램 스타일, 굵고 단순한 사람 · 사물 그림, 노랑과 검정, 금지는 빨강, 멀리서도 읽히게', 'safety signage pictogram style, bold simple figures, yellow and black, red for prohibition, legible from a distance'],
+    ['손그림 스케치', '펜으로 그린 듯 친근하게.', ['#FBF8F1', '#2B2B2B', '#4F7CAC', '#E9C46A'], '손으로 그린 스케치 노트 스타일, 검정 펜 선, 연한 색 채움, 화살표와 말풍선, 종이 질감', 'hand-drawn sketchnote style, black pen lines, light color fills, arrows and callouts, paper texture'],
+    ['칠판 분필', '칠판에 분필로 쓴 강의 느낌.', ['#24332C', '#F3F0E6', '#F2C14E', '#9FC5B0'], '칠판 분필 그림 스타일, 짙은 녹색 칠판, 흰 분필 선, 노란 분필 강조, 강의실 느낌', 'chalkboard drawing style, dark green board, white chalk lines, yellow chalk highlights, classroom feel'],
+    ['종이 오림', '색종이를 겹친 입체감.', ['#F6EFE4', '#D9713C', '#3F6C7A', '#F2C57C'], '종이 오림 공예 스타일, 색종이를 겹겹이 쌓은 입체감, 부드러운 그림자, 따뜻한 색', 'layered papercut style, stacked colored paper with soft shadows, warm palette'],
+    ['수채화', '번지는 물감 — 감성적인 안내에.', ['#FBFAF6', '#7FA6B8', '#E8B4A0', '#5E6B5A'], '수채화 스타일, 물감이 번지는 부드러운 색, 흰 종이 여백, 가는 연필 선', 'watercolor style, soft bleeding washes, white paper margins, fine pencil lines'],
+    ['먹선 단색', '검정 잉크 선 하나로.', ['#FFFFFF', '#111111', '#555555', '#BBBBBB'], '단색 잉크 드로잉 스타일, 검정 선과 회색 면만, 여백이 많은 절제된 구성', 'monochrome ink drawing style, black lines and gray tones only, restrained composition with ample whitespace'],
+    ['사진 + 표시', '실제 사진 위에 선과 이름표.', ['#2A2A2A', '#FFFFFF', '#F0863A', '#9A9A9A'], '실사 사진 위에 가는 흰 지시선과 이름표를 얹은 스타일, 사진은 어둡게 눌러 글자가 읽히게, 포인트 색 하나', 'real photograph with thin white leader lines and labels overlaid, photo darkened for legibility, single accent color'],
+    ['3D 점토', '말랑한 3D 모형 — 어린이 · 일반인 안내에.', ['#F4EDE6', '#F2A07B', '#7DB9B6', '#F6D186'], '부드러운 점토 3D 스타일, 둥글고 말랑한 모형, 파스텔 색, 부드러운 조명', 'soft clay 3D style, rounded friendly models, pastel colors, gentle studio lighting'],
+    ['만화 컷', '컷과 말풍선으로 상황 설명.', ['#FFFFFF', '#1B1B1B', '#F4D35E', '#EE6C4D'], '만화 컷 스타일, 굵은 외곽선, 컷 나눔과 말풍선, 망점 무늬, 상황이 순서대로 읽히게', 'comic panel style, bold outlines, panels with speech balloons, halftone dots, sequence readable in order'],
+    ['레트로 포스터', '옛 인쇄 포스터의 제한된 색.', ['#EFE3CB', '#C8412B', '#1F4E5F', '#E2A93B'], '레트로 인쇄 포스터 스타일, 제한된 3색, 굵은 도형, 살짝 거친 인쇄 질감', 'retro print poster style, limited three-color palette, bold shapes, slight print grain'],
+    ['픽셀', '8비트 게임 그래픽.', ['#1B1F3B', '#F4F4F4', '#6BCB77', '#FFD93D'], '픽셀 아트 스타일, 8비트 게임 그래픽, 또렷한 도트, 제한된 색', 'pixel art style, 8-bit game graphics, crisp pixels, limited palette'],
+    ['점과 선 연결망', '개념의 관계를 점과 선으로.', ['#FAFAFA', '#2B2D42', '#8D99AE', '#EF8354'], '점과 선으로 이은 연결망 스타일, 중심 점 하나와 가지, 굵기로 중요도 표시, 밝은 바탕', 'node-link network style, one central node with branches, importance shown by weight, light background'],
+    ['네온 선', '어둠 속 한 줄 선 그림.', ['#101014', '#F8F8F8', '#39D5C9', '#FF5C8A'], '어두운 바탕의 네온 선 그림 스타일, 한 줄로 이어진 선, 색 두 가지, 단순한 형태', 'neon line art on dark background, continuous single-line drawing, two colors, simple forms']
+  ];
+  const IL = [
+    ['한 장 요약', '맨 위 결론 한 문장, 가운데 큰 숫자 하나, 아래 근거 3칸', 'headline at the top, one large key number in the center, three supporting blocks below'],
+    ['절차 단계', '왼쪽에서 오른쪽으로 4~5단계, 단계마다 번호와 짧은 이름, 화살표로 연결', 'four to five steps from left to right, each with a number and short label, connected by arrows'],
+    ['비교 2단', '좌우 두 칸으로 나눠 같은 항목을 나란히 비교, 가운데 기준 항목 줄', 'two side-by-side columns comparing the same criteria, with a shared row of criteria in the middle'],
+    ['타임라인', '가로 시간 줄 위에 사건 5~6개, 지금 위치를 강조', 'horizontal timeline with five to six events, current position highlighted'],
+    ['조직 · 관계도', '위에서 아래로 내려오는 조직도, 상자와 연결선, 핵심 상자 하나 강조', 'top-down organization chart with boxes and connectors, one key box highlighted'],
+    ['체크리스트', '세로 목록 6~8줄, 줄마다 네모 칸과 짧은 행동 문구, 구역 3개로 묶음', 'vertical checklist of six to eight items with checkboxes and short action phrases, grouped into three sections'],
+    ['배치 · 동선', '위에서 내려다본 배치도, 구역 이름표와 이동 화살표, 범례', 'top-down site layout with labeled zones, movement arrows and a legend'],
+    ['원인과 결과', '왼쪽 원인 3~4개가 오른쪽 결과 하나로 모이는 흐름, 대책은 아래 띠', 'three to four causes on the left converging to one outcome on the right, countermeasures in a strip below']
+  ];
+  const IR = [['가로 16:9', '16:9 가로', '16:9 landscape'], ['세로 9:16', '9:16 세로(휴대전화)', '9:16 portrait for phones'], ['A4 세로', 'A4 세로 비율', 'A4 portrait'], ['정사각', '1:1 정사각', '1:1 square']];
+  const IT = [
+    ['글자 없이', '글자 · 숫자 · 로고를 넣지 않는다. 글자가 들어갈 자리는 빈 면으로 비워 둔다.', 'No text, no numbers, no logos. Leave clean empty areas where text will be added later.'],
+    ['제목만 한글', '맨 위 제목만 한글로 넣고 나머지 글자는 넣지 않는다. 제목 철자를 정확히.', 'Only the top headline in Korean, spelled exactly as given; no other text.'],
+    ['짧은 이름표', '한글 이름표는 낱말 단위로 짧게(6자 이내), 문장은 넣지 않는다. 철자를 정확히.', 'Short Korean labels only (six characters or fewer each), no sentences, exact spelling.']
+  ];
+  const IP = [['화풍 그대로', '', ''], ['남색 · 회색', '색은 흰 배경에 남색과 회색, 강조색 하나로 바꾼다.', 'Override palette: white background, navy and gray with one accent color.'], ['먹색 + 주황', '색은 먹색 바탕에 밝은 회색, 주황 포인트 하나로 바꾼다.', 'Override palette: charcoal background, light gray, one orange accent.'], ['흑백', '색 없이 흑백으로 인쇄해도 구분되게 한다.', 'Grayscale only, distinguishable when printed in black and white.']];
+
+  /* ── 상태 ── */
+  const KEY = 'taestep:nbfmt';
+  let st = { topic: '', aud: 'boss', audC: '', goal: '보고', min: '', n: '', rule: true, self: true, open: false };
+  try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { } };
+  let fg = '', fq = '', img = { s: 0, l: 0, r: 0, t: 0, p: 0 };
+
+  const ctx = () => {
+    const a = AUD.find(x => x[0] === st.aud) || AUD[0];
+    const audName = st.aud === 'custom' ? (st.audC.trim() || '볼 사람(직접 적기)') : a[1];
+    return { topic: st.topic.trim(), topicLine: st.topic.trim() ? `주제: ${st.topic.trim()}.` : '주제: 올린 소스 전체.', aud: audName, audTone: a[2], goal: st.goal, min: st.min || '10', n: st.n || '10' };
+  };
+
+  function build(f) {
+    const c = ctx(), L = [];
+    L.push('[역할]\n너는 ' + f.role + '다. 아래 지침대로 올린 소스를 정리한다.');
+    L.push('[상황]\n- 주제: ' + (c.topic || '올린 소스 전체') + '\n- 볼 사람: ' + c.aud + '\n- 목적: ' + c.goal + '\n- 분량: ' + (f.unit === 'slide' ? `슬라이드 ${c.n}장, 발표 ${c.min}분` : f.len));
+    L.push('[구성]\n' + f.flow.map((x, i) => (i + 1) + '. ' + x).join('\n'));
+    const tone = f.own ? (f.tone || '') : [c.audTone, f.tone].filter(Boolean).join(' '); /* own = 말투가 서식에 이미 정해진 것(공지 · 기사 · 대본) — 볼 사람 말투를 겹치지 않는다 */
+    if (tone) L.push('[문체]\n' + tone);
+    if (st.rule) L.push('[근거 규칙]\n' + RULE);
+    L.push('[출력 형식]\n' + f.out);
+    if (st.self) L.push('[자체 점검]\n' + SELF);
+    return L.join('\n\n');
+  }
+  const short = s => s.replace(/\(.*?\)/g, '').replace(/ — .*/, '').trim();
+
+  /* ── 그리기 ── */
+  function renderF() {
+    const hit = f => (!fg || f.g === fg) && (!fq || (f.n + ' ' + f.d + ' ' + f.u + ' ' + f.g).toLowerCase().includes(fq));
+    $('fchips').innerHTML = [''].concat(FG).map(g => `<button type="button" class="chip" data-g="${g}" aria-pressed="${g === fg}">${g || '전체'}<span class="c">${F.filter(f => !g || f.g === g).length}</span></button>`).join('');
+    const list = F.map((f, i) => [f, i]).filter(x => hit(x[0]));
+    if (!list.length) { $('fout').innerHTML = '<div class="state"><b>찾는 서식이 없습니다</b><span>다른 낱말로 찾아보거나 쓰임을 「전체」로 바꿔 보세요.</span><button class="btn" id="fclr" type="button">조건 지우기</button></div>'; $('fclr').onclick = () => { fg = ''; fq = ''; $('fq').value = ''; renderF(); }; return; }
+    $('fout').innerHTML = '<div class="grid">' + list.map(([f, i]) => {
+      const p = build(f);
+      return `<article class="card"><span class="g">${esc(f.g)}</span><h3>${esc(f.n)}</h3><p class="d">${esc(f.d)}</p><p class="u">추천 용도 · ${esc(f.u)}</p>`
+        + `<ul class="flow" aria-label="구성">${f.flow.slice(0, 6).map(x => `<li>${esc(short(x))}</li>`).join('')}</ul>`
+        + `<details${st.open ? ' open' : ''}><summary>프롬프트 보기</summary><pre class="p">${esc(p)}</pre></details>`
+        + `<div class="act"><button type="button" class="btn pri sm" data-f="${i}">복사</button><span class="len">${p.length.toLocaleString()}자</span></div></article>`;
+    }).join('') + '</div>';
+  }
+  function cards(list, host, key) {
+    const c = ctx();
+    $(host).innerHTML = list.map((x, i) => {
+      const p = typeof x.p === 'function' ? x.p(c) : x.p;
+      return `<article class="card"><h3>${esc(x.n)}</h3><p class="d">${esc(x.d)}</p>${x.w ? `<p class="u">넣는 곳 · ${esc(x.w)}</p>` : ''}`
+        + `<details${st.open ? ' open' : ''}><summary>프롬프트 보기</summary><pre class="p">${esc(p)}</pre></details>`
+        + `<div class="act"><button type="button" class="btn pri sm" data-${key}="${i}">복사</button><span class="len">${p.length.toLocaleString()}자</span></div></article>`;
+    }).join('');
+  }
+  function imgPrompt() {
+    const c = ctx(), s = IS[img.s], l = IL[img.l], r = IR[img.r], t = IT[img.t], p = IP[img.p];
+    const topic = c.topic || '(주제를 적으세요)';
+    const ko = `「${topic}」 인포그래픽.\n배치: ${l[0]} — ${l[1]}.\n화풍: ${s[3]}.\n${p[1] ? p[1] + '\n' : ''}비율: ${r[1]}.\n글자: ${t[1]}\n시선이 머무는 곳은 한 군데, 여백을 넉넉히, 워터마크 · 로고 없음.`;
+    const en = `Infographic about "${topic}".\nLayout: ${l[2]}.\nStyle: ${s[4]}.\n${p[2] ? p[2] + '\n' : ''}Aspect ratio: ${r[2]}.\nText: ${t[2]}\nOne clear focal point, generous margins, no watermark, no logos.`;
+    return { ko, en };
+  }
+  function renderI() {
+    $('isty').innerHTML = IS.map((s, i) => `<button type="button" class="sb" data-s="${i}" aria-pressed="${i === img.s}" title="${esc(s[1])}"><span class="sw">${s[2].map(c => `<i style="background:${c}"></i>`).join('')}</span><b>${esc(s[0])}</b></button>`).join('');
+    const chips = (host, arr, k) => { $(host).innerHTML = arr.map((x, i) => `<button type="button" class="chip" data-k="${k}" data-i="${i}" aria-pressed="${i === img[k]}">${esc(x[0])}</button>`).join(''); };
+    chips('ilay', IL, 'l'); chips('irat', IR, 'r'); chips('itxt', IT, 't'); chips('ipal', IP, 'p');
+    const s = IS[img.s], pr = imgPrompt();
+    $('iName').textContent = s[0] + ' × ' + IL[img.l][0];
+    $('iDesc').textContent = s[1];
+    $('iEn').textContent = pr.en; $('iKo').textContent = pr.ko;
+  }
+  function renderAll() {
+    renderF(); cards(S, 'sout', 's'); cards(C, 'cout', 'c'); renderI();
+    const c = ctx();
+    $('ctxNote').textContent = '지금 들어가는 값 — 주제: ' + (c.topic || '올린 소스 전체') + ' / 볼 사람: ' + c.aud + ' / 목적: ' + c.goal + ' / 슬라이드 ' + c.n + '장 · ' + c.min + '분' + (st.rule ? '' : ' / 근거 규칙 꺼짐');
+  }
+
+  /* ── 복사 ── */
+  let tt = 0;
+  function toast(m) { document.querySelectorAll('.toast').forEach(x => x.remove()); const o = document.createElement('div'); o.className = 'toast'; o.setAttribute('role', 'status'); o.textContent = m; document.body.appendChild(o); clearTimeout(tt); tt = setTimeout(() => o.remove(), 2000); }
+  async function copy(text, name, btn) {
+    let ok = true;
+    try { await navigator.clipboard.writeText(text); }
+    catch (e) { const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;left:-9999px;top:0'; document.body.appendChild(t); t.select(); try { ok = document.execCommand('copy'); } catch (_) { ok = false; } t.remove(); }
+    if (!ok) { toast('복사하지 못했습니다 — [프롬프트 보기]를 펼쳐 직접 길게 눌러 복사해 주세요'); return; }
+    toast('「' + name + '」 복사했습니다 · ' + text.length.toLocaleString() + '자');
+    if (btn) { const old = btn.textContent; btn.textContent = '복사됨'; btn.classList.add('done'); setTimeout(() => { btn.textContent = old; btn.classList.remove('done'); }, 1500); }
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const d = b.dataset, c = ctx();
+    if (d.f != null) return copy(build(F[+d.f]), F[+d.f].n, b);
+    if (d.s != null && b.classList.contains('btn')) return copy(S[+d.s].p(c), S[+d.s].n, b);
+    if (d.c != null) return copy(C[+d.c].p, C[+d.c].n, b);
+    if (d.icopy) return copy(imgPrompt()[d.icopy], IS[img.s][0] + ' × ' + IL[img.l][0] + (d.icopy === 'en' ? ' 영문' : ' 국문'), b);
+    if (d.g != null) { fg = d.g; renderF(); return; }
+    if (b.classList.contains('sb')) { img.s = +d.s; renderI(); return; }
+    if (d.k) { img[d.k] = +d.i; renderI(); return; }
+  });
+
+  /* ── 상황 칸 ── */
+  $('cAud').innerHTML = AUD.map(a => `<option value="${a[0]}">${a[1]}</option>`).join('');
+  const bind = (id, k, ev) => { const el = $(id); if (el.type === 'checkbox') el.checked = !!st[k]; else el.value = st[k]; el.addEventListener(ev || 'input', () => { st[k] = el.type === 'checkbox' ? el.checked : el.value; save(); $('audCustomBox').hidden = st.aud !== 'custom'; renderAll(); }); };
+  bind('cTopic', 'topic'); bind('cAud', 'aud', 'change'); bind('cAudC', 'audC'); bind('cGoal', 'goal', 'change'); bind('cMin', 'min'); bind('cN', 'n');
+  bind('cRule', 'rule', 'change'); bind('cSelf', 'self', 'change'); bind('cOpen', 'open', 'change');
+  $('audCustomBox').hidden = st.aud !== 'custom';
+  $('cReset').onclick = () => { st = { topic: '', aud: 'boss', audC: '', goal: '보고', min: '', n: '', rule: true, self: true, open: false }; save(); ['cTopic', 'cAudC', 'cMin', 'cN'].forEach(i => $(i).value = ''); $('cAud').value = 'boss'; $('cGoal').value = '보고'; $('cRule').checked = $('cSelf').checked = true; $('cOpen').checked = false; $('audCustomBox').hidden = true; renderAll(); toast('칸을 비웠습니다'); };
+  $('fq').addEventListener('input', e => { fq = e.target.value.trim().toLowerCase(); renderF(); });
+
+  /* ── 전체 내려받기 ── */
+  $('dl').onclick = () => {
+    const c = ctx(), o = [];
+    o.push('제미나이 노트북 서식 실무판', '상황 — 주제: ' + (c.topic || '올린 소스 전체') + ' / 볼 사람: ' + c.aud + ' / 목적: ' + c.goal + ' / 슬라이드 ' + c.n + '장 · ' + c.min + '분', '');
+    o.push('━━ 요약 · 슬라이드 서식 ' + F.length + '종 ━━', '');
+    F.forEach((f, i) => o.push('■ ' + (i + 1) + '. [' + f.g + '] ' + f.n + ' — ' + f.d, '', build(f), '', ''));
+    o.push('━━ 기능별 지시문 ' + S.length + '종 ━━', '');
+    S.forEach((x, i) => o.push('■ ' + (i + 1) + '. ' + x.n + ' (' + x.w + ')', '', x.p(c), '', ''));
+    o.push('━━ 검증 프롬프트 ' + C.length + '종 ━━', '');
+    C.forEach((x, i) => o.push('■ ' + (i + 1) + '. ' + x.n, '', x.p, '', ''));
+    const b = new Blob(['\ufeff' + o.join('\r\n').replace(/([^\r])\n/g, '$1\r\n')], { type: 'text/plain;charset=utf-8' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(b); a.download = '제미나이 노트북 서식 실무판.txt'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast('지금 상황 값으로 채운 서식 ' + (F.length + S.length + C.length) + '종을 내려받았습니다');
+  };
+
+  /* ── 숫자 · 구역 표시 ── */
+  const nImg = IS.length * IL.length;
+  $('nFmt').textContent = F.length; $('nSt').textContent = S.length; $('nImg').textContent = nImg; $('nChk').textContent = C.length;
+  $('fmtCnt').textContent = F.length + '종'; $('stCnt').textContent = S.length + '종'; $('chkCnt').textContent = C.length + '종';
+  $('imgCnt').textContent = '화풍 ' + IS.length + ' × 배치 ' + IL.length + ' = ' + nImg + '가지';
+  const links = [...document.querySelectorAll('#toc a')], secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  const spy = () => { let k = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < 160) k = i; }); links.forEach((a, i) => a.classList.toggle('on', i === k)); };
+  addEventListener('scroll', spy, { passive: true });
+  renderAll(); spy();
+})();
+</script>
+</body>
+</html>
