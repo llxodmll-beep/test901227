@@ -236,7 +236,7 @@ const TS = (() => {
     f.src = p.kind === 'youtube' ? `https://www.youtube-nocookie.com/embed/${p.id}?rel=0&modestbranding=1&playsinline=1${st ? '&start=' + st : ''}${en ? '&end=' + en : ''}${autoplay ? '&autoplay=1' : ''}${e.muted ? '&mute=1' : ''}${e.loop ? '&loop=1&playlist=' + p.id : ''}` : p.kind === 'vimeo' ? `https://player.vimeo.com/video/${p.id}${autoplay ? '?autoplay=1' : ''}` : p.src;
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; return f;
   }
-  const SHAPES = { rect: '사각형', round: '둥근 사각형', ellipse: '원', card: '카드(유리)', triangle: '삼각형', diamond: '마름모', hexagon: '육각형', pentagon: '오각형', star: '별', arrow: '화살 블록', chevron: '갈매기', speech: '말풍선' };
+  const SHAPES = { rect: '사각형', round: '둥근 사각형', ellipse: '원', card: '카드(유리)', triangle: '삼각형', diamond: '마름모', hexagon: '육각형', pentagon: '오각형', star: '별', arrow: '화살 블록', chevron: '갈매기', speech: '말풍선', block: '입체 블록' };
   const POLY = {
     triangle: '50,0 100,100 0,100', diamond: '50,0 100,50 50,100 0,50', hexagon: '25,0 75,0 100,50 75,100 25,100 0,50', pentagon: '50,0 100,38 81,100 19,100 0,38',
     star: '50,0 61,35 98,35 68,57 79,91 50,70 21,91 32,57 2,35 39,35', arrow: '0,28 60,28 60,0 100,50 60,100 60,72 0,72', chevron: '0,0 72,0 100,50 72,100 0,100 28,50', speech: '0,0 100,0 100,74 46,74 24,100 26,74 0,74',
@@ -919,6 +919,10 @@ const TS = (() => {
     if (e.type === 'shape') {
       const sh = SHAPES[e.shape] ? e.shape : 'rect';
       const tx = `<div class="tx sh-tx" style="font-size:${+e.fs || 30}px;color:${col(e.color || 'title')};text-align:${E(e.align || 'center')};font-weight:${+e.weight || 600};line-height:${+e.lh || 1.35}"><div class="tx-in">${clean(e.html)}</div></div>`;
+      if (sh === 'block') {   /* 입체 블록(2026-12-24): 앞면 + 윗면(밝게) + 옆면(어둡게). depth = 두께(px). 막대 · 계단 · 받침에 쓴다 */
+        const W = Math.max(8, +e.w || 100), H = Math.max(8, +e.h || 100), d = Math.max(2, Math.min(+e.depth || 16, W / 2, H / 2)), f = col(e.fill || 'accent');
+        return `<svg class="ts-shp ts-blk" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"${e.op != null ? ` opacity="${+e.op}"` : ''}><polygon points="0,${d} ${d},0 ${W},0 ${W - d},${d}" fill="${f}"/><polygon points="0,${d} ${d},0 ${W},0 ${W - d},${d}" fill="#fff" opacity=".26"/><polygon points="${W - d},${d} ${W},0 ${W},${H - d} ${W - d},${H}" fill="${f}"/><polygon points="${W - d},${d} ${W},0 ${W},${H - d} ${W - d},${H}" fill="#000" opacity=".34"/><rect x="0" y="${d}" width="${W - d}" height="${H - d}" fill="${f}"/></svg><div class="tx sh-tx" style="inset:${d}px ${d}px 0 0;font-size:${+e.fs || 30}px;color:${col(e.color || 'title')};text-align:${E(e.align || 'center')};font-weight:${+e.weight || 600};line-height:${+e.lh || 1.35}"><div class="tx-in">${clean(e.html)}</div></div>`;
+      }
       if (POLY[sh]) return `<svg class="ts-shp" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="${POLY[sh]}" fill="${col(e.fill || 'accent')}" stroke="${col(e.stroke)}" stroke-width="${+e.sw || 0}" vector-effect="non-scaling-stroke" stroke-linejoin="round"${e.op != null ? ` opacity="${+e.op}"` : ''}/></svg>${tx}`;
       const rad = sh === 'ellipse' ? '50%' : sh === 'rect' ? '0' : `${e.radius == null ? 22 : +e.radius}px`;
       return `<div class="ts-shp${sh === 'card' ? ' ts-card' : ''}${e.look ? ' lk-' + String(e.look).replace(/[^a-z]/g, '') : ''}" style="border-radius:${rad};${sh === 'card' ? '' : `background:${col(e.fill || 'accent')};`}${e.stroke && +e.sw ? `border:${+e.sw}px ${e.dash ? 'dashed' : 'solid'} ${col(e.stroke)};` : sh === 'card' ? '' : 'border:0;'}${e.op != null ? `opacity:${+e.op};` : ''}${+e.spot > 0 ? `box-shadow:0 0 0 6000px rgba(4,10,22,${Math.min(.95, +e.spot)});` : ''}"></div>${tx}`;   /* spot(0~0.95): 도형 바깥을 어둡게 덮는 스포트라이트 — 도형 자리만 밝게 남는다 */
