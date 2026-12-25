@@ -973,3 +973,13 @@ body.home .hm-seg { border-radius: 8px; } body.home .hm-seg button:hover { color
 body.home .hm-seg button.on, body.home .hm-seg button.on:hover, body.home .hm-seg button[aria-pressed="true"] { background: #F8F8F6; color: #121314; }
 body.home .hm-pop button:focus-visible { outline: 2px solid #F8F8F6; outline-offset: -2px; }
 @media (max-width: 980px) { body.home .hm-lab { display: none; } }
+
+/* ===== 교안 목록 표 보기: 머리글과 아래 칸의 열 맞추기(2026-12-25) — 마지막 열(단추) 너비가 줄마다 달라 머리글이 밀렸다. 열을 표 전체에서 한 번만 정한다 ===== */
+@supports (grid-template-columns: subgrid) {
+  @media (min-width: 861px) {
+    .deck-table { display: grid; grid-template-columns: minmax(220px, 1fr) 120px 64px 104px 150px auto; column-gap: 16px; }
+    .deck-table > .hm-th, .deck-table > .deck { grid-column: 1 / -1; grid-template-columns: subgrid; }
+    .deck-table > :not(.hm-th):not(.deck) { grid-column: 1 / -1; }
+  }
+  @media (min-width: 861px) and (max-width: 1180px) { .deck-table { grid-template-columns: minmax(180px, 1fr) 64px 104px auto; } }
+}
