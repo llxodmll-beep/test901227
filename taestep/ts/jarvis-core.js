@@ -1,5 +1,5 @@
 /* TAESTEP 메인 오른쪽 위의 자비스(2026-12-25 사용자 요청 「우측상단에 정말 고퀄리티 자비스」)
-   WebGL 로 그때그때 그린다(그림 파일 없음). 안에서부터 — 빛나는 심 · 회로 껍질 세 겹(호 · 점) · 심과 껍질을 잇는 신호 · 눈금 고리 세 개.
+   WebGL 로 그때그때 그린다(그림 파일 없음). 소방용(사용자 요청): 안에서부터 — 살아 있는 불꽃 · 회로 껍질 세 겹 · 오르는 불티 · 소방호스 결합구 모양 고리 · 천천히 도는 경광등 빛줄기.
    듣는 동안에는 안으로 모이고 말하는 동안에는 물결친다(en · mode 는 jarvis.js 가 준다). 뜻 없는 숫자 · 글자는 없다.
    느린 기기에서는 스스로 가볍게 바꾼다(또렷함 → 번짐 → 초당 장수). WebGL 이 없으면 false 를 돌려주고 자리를 비운다 */
 'use strict';
@@ -21,28 +21,44 @@ window.TSCore = cv => {
       void main(){ float u=vm.x,k=vm.z,sd=vm.w,a; float edge=G>1.5?pow(1.-abs(ve),2.2):smoothstep(1.,.45,abs(ve));
         if(k<.5){ float run=fract(u-T*(.10+sd*.22)*(1.+E*2.)+sd*7.); a=.30+pow(run,9.)*1.35; a*=smoothstep(0.,.05,u)*smoothstep(1.,.95,u); a*=.72+.28*sin(T*(1.+sd*3.)+sd*40.); }
         else if(k<1.5){ float run=fract(u*1.-T*(.35+sd*.5)*(1.+E*1.5)+sd*9.); a=.05+pow(run,14.)*1.7; }
+        else if(k>4.5){ a=.46; } else if(k>3.5){ a=.72+.5*pow(fract(u*2.-T*.2),8.); }
         else if(k<2.5){ float c=fract(u*120.); a=(step(.5,c)*.75+.12)*(.55+.45*step(.35,fract(u*3.+T*.02))); }
         else { a=step(fract(u*3.-T*.03),.62)*(.62+.5*pow(fract(u*3.-T*.25),6.)); }
-        a*=mix(.16,1.,vz)*(1.+E*.7)*O; if(G>1.5)a*=.13; vec3 c=hot(a*.95+E*.12)*a*edge; gl_FragColor=vec4(c,max(c.r,max(c.g,c.b))*.55); }`);
-    dotP = prog(`attribute vec3 a; attribute vec4 ax; attribute vec2 sd; varying float vz,vs; ${COM} void main(){ vec3 p=place(a,ax,sd.y); gl_Position=proj(p); vz=smoothstep(-1.1,1.1,p.z); vs=.55+.45*sin(T*(.8+sd.y*3.)+sd.y*60.); gl_PointSize=max(1.,sd.x*S*(.55+vz*.8)*(1.+E*.5)); }`,
-      `precision highp float; varying float vz,vs; uniform float O,E; ${HOT} void main(){ float d=length(gl_PointCoord-.5)*2.; float a=smoothstep(1.,.1,d)*mix(.1,.95,vz)*vs*O*(1.+E*.6); vec3 c=hot(a)*a; gl_FragColor=vec4(c,max(c.r,max(c.g,c.b))*.55); }`);
+        a*=mix(.2,1.18,vz)*(1.12+E*.8)*O; if(G>1.5)a*=.21; vec3 c=hot(a*.95+E*.12)*a*edge; gl_FragColor=vec4(c,max(c.r,max(c.g,c.b))*.55); }`);
+    dotP = prog(`attribute vec3 a; attribute vec4 ax; attribute vec2 sd; varying float vz,vs; ${COM} void main(){ vec3 p; float z=1.; if(ax.w>50.){ float l=fract(a.y+T*(.10+a.z*.16)*(1.+E*.8)); float q=.05+l*(.16+a.z*.42); p=vec3(cos(a.x+l*2.2+sin(T*.7+a.x)*.4)*q,-.25+l*1.3,sin(a.x+l*2.2)*q); z=smoothstep(0.,.08,l)*pow(1.-l,1.3)*1.7; } else p=place(a,ax,sd.y);
+      gl_Position=proj(p); vz=smoothstep(-1.1,1.1,p.z)*z; vs=.55+.45*sin(T*(.8+sd.y*3.)+sd.y*60.); gl_PointSize=max(1.,sd.x*S*(.55+vz*.8)*(1.+E*.5)); }`,
+      `precision highp float; varying float vz,vs; uniform float O,E; ${HOT} void main(){ float d=length(gl_PointCoord-.5)*2.; float a=smoothstep(1.,.1,d)*mix(.1,1.2,vz)*vs*O*(1.+E*.6); vec3 c=hot(a)*a; gl_FragColor=vec4(c,max(c.r,max(c.g,c.b))*.55); }`);
     coreP = prog(`attribute vec2 a; varying vec2 v; void main(){ v=a; gl_Position=vec4(a,0.,1.); }`,
       `precision highp float; varying vec2 v; uniform float T,E,O,M; ${HOT}
       float h(vec3 p){ return fract(sin(dot(p,vec3(17.1,113.7,71.3)))*43758.5); } float ns(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z); }
-      void main(){ float r=length(v); float R=.215*(1.+E*.16*sin(T*7.)*M); vec3 c=vec3(0.); c+=vec3(1.,.5,.17)*exp(-r*3.7)*(.30+E*.34); c+=vec3(1.,.72,.42)*exp(-r*11.)*(.55+E*.5);
-        if(r<R){ float z=sqrt(R*R-r*r); vec3 n=vec3(v,z)/R; float a=T*.35; n.xz=mat2(cos(a),-sin(a),sin(a),cos(a))*n.xz; float q=ns(n*3.4+T*.22)+.5*ns(n*7.5-T*.3)+.25*ns(n*15.); float fil=pow(1.-abs(q-.86)*1.6,7.); float rim=pow(1.-z/R,2.3); c+=hot(fil*.9+.2)*clamp(fil,0.,1.2)*.85+vec3(1.,.62,.28)*rim*.75; }
-        c*=O*smoothstep(1.,.62,r); gl_FragColor=vec4(c,max(c.r,max(c.g,c.b))*.6); }`);
+      void main(){ float r=length(v); vec3 c=vec3(1.,.44,.12)*exp(-r*2.7)*(.42+E*.4);
+        /* 경광등: 두 갈래 빛이 돌고, 이쪽을 볼 때 밝아진다 */
+        for(int i=0;i<2;i++){ float a=T*.95+float(i)*3.14159; float sx=sin(a),cz=cos(a); vec2 q=vec2(v.x*sign(sx),v.y+.02+v.x*sx*.10); float w=.035+q.x*.36; float b=smoothstep(w,0.,abs(q.y))*smoothstep(.02,.22,q.x)*abs(sx)*(.5+.5*cz*.8); c+=vec3(1.,.52,.18)*b*exp(-r*1.25)*(.62+E*.35); c+=vec3(1.,.6,.26)*pow(max(cz,0.),6.)*exp(-r*4.2)*.32; }
+        /* 불꽃: 아래가 둥글고 위로 갈라지는 혀 */
+        float H1=.74*(1.+E*.34*(M>.5?.6+.4*sin(T*9.):.25)); vec2 f=vec2(v.x,(v.y+.34)/H1); float up=clamp(f.y,0.,1.4);
+        float n1=ns(vec3(v.x*4.2,v.y*3.2-T*1.25,T*.32)),n2=ns(vec3(v.x*9.,v.y*7.-T*2.3,T*.5+7.)),n3=ns(vec3(v.x*19.,v.y*14.-T*3.6,T*.8+3.));
+        float x=v.x+(n1-.5)*.36*up+(n2-.5)*.17*up; float w=.235*sqrt(max(0.,f.y+.02))*pow(max(0.,1.06-f.y),.72)*2.35; float d=(w-abs(x))/.30-(n2-.5)*.55*up-(n3-.5)*.22;
+        float body=smoothstep(-.06,.30,d)*step(0.,f.y+.02)*smoothstep(1.12,.78,f.y); float hotv=clamp(d*.92+.12-up*.36+(n2-.5)*.55,0.,1.4);
+        float inn=smoothstep(.02,.5,d-.30*up-(n3-.4)*.4);
+        vec3 fl=mix(vec3(.78,.17,.02),vec3(1.,.46,.09),smoothstep(.05,.5,hotv)); fl=mix(fl,vec3(1.,.78,.36),smoothstep(.45,.85,hotv)); fl=mix(fl,vec3(1.,.97,.86),smoothstep(.85,1.25,hotv)); c+=fl*body*(.62+inn*.55)*(1.+E*.35);
+        c*=O*smoothstep(1.,.6,r); gl_FragColor=vec4(c,max(c.r,max(c.g,c.b))*.6); }`);
   } catch (e) { return false; }
   /* ── 모양 ── 같은 모양이 나오게 씨앗을 고정한다 */
   let s = 20261225; const R = () => (s = (s * 16807) % 2147483647) / 2147483647, TAU = 6.283185, norm = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); }, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   const AX = [[0, 1, 0], [1, .25, 0], [.2, .3, 1], [.7, .7, 0], [-.6, .7, .4]].map(norm), LN = [], DT = [];
   const strip = (pts, ax, w, k) => { const sd = R(); for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1], c = pts[i + 2] || b.map((x, j) => 2 * x - a[j]), n = pts.length - 1, u0 = i / n, u1 = (i + 1) / n; const P = (p, q, u, e) => LN.push(...p, ...q, ...ax, u, w, k, sd, e, sd); P(a, b, u0, -1); P(a, b, u0, 1); P(b, c, u1, -1); P(b, c, u1, -1); P(a, b, u0, 1); P(b, c, u1, 1); } };
   const arc = (n, r, lat, t0, len, sp, w, k, seg) => { const u = norm(cross(n, Math.abs(n[1]) > .9 ? [1, 0, 0] : [0, 1, 0])), v = cross(n, u), rr = Math.cos(lat) * r, h = Math.sin(lat) * r, l = []; for (let i = 0; i <= seg; i++) { const e = t0 + len * i / seg; l.push([0, 1, 2].map(j => u[j] * Math.cos(e) * rr + v[j] * Math.sin(e) * rr + n[j] * h)); } strip(l, [...n, sp], w, k); return l; };
-  [[.40, 46, .30], [.63, 84, -.17], [.86, 120, .11]].forEach(([r, n, sp], q) => { for (let i = 0; i < n; i++) { const a = AX[(R() * 5) | 0], lat = (Math.round((R() - .5) * 13) / 13) * 2.4, len = .25 + Math.pow(R(), 2) * 3.4, r2 = r + (R() - .5) * .07; if (Math.abs(lat) > 1.35) continue; const l = arc(a, r2, lat, R() * TAU, len, sp * (.6 + R() * .8) * (R() < .5 ? -1 : 1), .0032 + R() * .0032, 0, 8 + (len * 9 | 0)); if (q && R() < .45) { const e = l[l.length - 1], o = 1 + .05 + R() * .08; strip([e, e.map(x => x * o)], [...a, 0], .004, 0); } } });
-  for (let i = 0; i < 70; i++) { const y = R() * 2 - 1, e = R() * TAU, c = Math.sqrt(1 - y * y), d = [c * Math.cos(e), y, c * Math.sin(e)], l = []; for (let k = 0; k <= 6; k++) { const r = .23 + (.63 + R() * .02) * k / 6; l.push(d.map(x => x * r)); } strip(l, [0, 1, 0, .11], .0036, 1); }
-  /* 바깥 고리 셋: 눈금 고리 · 끊긴 굵은 고리 · 가는 고리 */
-  arc(norm([.28, 1, .1]), 1.06, 0, 0, TAU, .1, .026, 2, 150); arc(norm([-.55, 1, .35]), 1.13, 0, 0, TAU, -.16, .013, 3, 150); arc(norm([1, .35, .2]), 1.02, 0, 0, TAU, .13, .0045, 3, 140);
-  for (let i = 0; i < 3400; i++) { const q = R(), r = q < .3 ? .40 : q < .62 ? .63 : .87, a = AX[(R() * 5) | 0]; let p; if (R() < .55) { const lat = Math.round((R() - .5) * 15) / 15 * 2.5, e = R() * TAU, u = norm(cross(a, Math.abs(a[1]) > .9 ? [1, 0, 0] : [0, 1, 0])), v = cross(a, u); p = [0, 1, 2].map(j => (u[j] * Math.cos(e) + v[j] * Math.sin(e)) * Math.cos(lat) * r + a[j] * Math.sin(lat) * r); } else { const y = R() * 2 - 1, e = R() * TAU, c = Math.sqrt(1 - y * y), o = r * (.97 + R() * .1); p = [c * Math.cos(e) * o, y * o, c * Math.sin(e) * o]; } DT.push(...p, ...a, (r < .5 ? .22 : r < .7 ? -.14 : .09), .006 + Math.pow(R(), 5) * .022, R()); }
+  [[.50, 26, .30], [.68, 84, -.17], [.88, 128, .11]].forEach(([r, n, sp], q) => { for (let i = 0; i < n; i++) { const a = AX[(R() * 5) | 0], lat = (Math.round((R() - .5) * 13) / 13) * 2.4, len = .25 + Math.pow(R(), 2) * 3.4, r2 = r + (R() - .5) * .07; if (Math.abs(lat) > 1.35) continue; const l = arc(a, r2, lat, R() * TAU, len, sp * (.6 + R() * .8) * (R() < .5 ? -1 : 1), .0032 + R() * .0032, 0, 8 + (len * 9 | 0)); if (q && R() < .45) { const e = l[l.length - 1], o = 1 + .05 + R() * .08; strip([e, e.map(x => x * o)], [...a, 0], .004, 0); } } });
+  for (let i = 0; i < 70; i++) { const y = R() * 2 - 1, e = R() * TAU, c = Math.sqrt(1 - y * y), d = [c * Math.cos(e), y, c * Math.sin(e)], l = []; for (let k = 0; k <= 6; k++) { const r = .42 + (.46 + R() * .02) * k / 6; l.push(d.map(x => x * r)); } strip(l, [0, 1, 0, .11], .0036, 1); }
+  /* 바깥: 소방호스 결합구 — 테두리 두 줄 + 미끄럼막이 골 + 맞물림 돌기 여섯, 그 밖으로 굵은 고리 · 가는 고리 */
+  const ring = (n, r, sp) => { n = norm(n); const u = norm(cross(n, Math.abs(n[1]) > .9 ? [1, 0, 0] : [0, 1, 0])), v = cross(n, u), ax = [...n, sp], at3 = (e, q, h) => [0, 1, 2].map(j => (u[j] * Math.cos(e) + v[j] * Math.sin(e)) * q + n[j] * h);
+    for (const [q, h, w] of [[r, .075, .011], [r, -.075, .011], [r * .955, .075, .005], [r * .955, -.075, .005]]) arc(n, Math.hypot(q, h), Math.atan2(h, q), 0, TAU, sp, w, 4, 150);
+    for (let i = 0; i < 132; i++) { const e = i / 132 * TAU; strip([at3(e, r, -.06), at3(e, r, .06)], ax, .006, 5); }
+    for (let i = 0; i < 6; i++) { const e = i / 6 * TAU, b = .085, o = r * 1.075, P = [[e - b, r], [e - b, o], [e - b / 3, o], [e + b / 3, o], [e + b, o], [e + b, r]]; for (const h of [.055, -.055]) strip(P.map(([a, q]) => at3(a, q, h)), ax, .011, 4); for (const a of [e - b, e + b]) strip([at3(a, o, -.055), at3(a, o, .055)], ax, .011, 4); } };
+  ring([.26, 1, .1], 1.03, .16); arc(norm([-.55, 1, .35]), 1.13, 0, 0, TAU, -.16, .014, 3, 150); arc(norm([1, .35, .2]), 1.0, 0, 0, TAU, .13, .005, 3, 140);
+  for (let i = 0; i < 3400; i++) { const q = R(), r = q < .1 ? .50 : q < .5 ? .68 : .89, a = AX[(R() * 5) | 0]; let p; if (R() < .55) { const lat = Math.round((R() - .5) * 15) / 15 * 2.5, e = R() * TAU, u = norm(cross(a, Math.abs(a[1]) > .9 ? [1, 0, 0] : [0, 1, 0])), v = cross(a, u); p = [0, 1, 2].map(j => (u[j] * Math.cos(e) + v[j] * Math.sin(e)) * Math.cos(lat) * r + a[j] * Math.sin(lat) * r); } else { const y = R() * 2 - 1, e = R() * TAU, c = Math.sqrt(1 - y * y), o = r * (.97 + R() * .1); p = [c * Math.cos(e) * o, y * o, c * Math.sin(e) * o]; } DT.push(...p, ...a, (r < .5 ? .22 : r < .7 ? -.14 : .09), .006 + Math.pow(R(), 5) * .022, R()); }
+  /* 불티: 불꽃에서 올라 껍질 밖으로 흩어진다(ax.w = 99) */
+  for (let i = 0; i < 260; i++) DT.push(R() * TAU, R(), R(), 0, 1, 0, 99, .012 + Math.pow(R(), 3) * .03, R());
   const buf = d => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(d), gl.STATIC_DRAW); return b; }, B1 = buf(LN), B2 = buf(DT), B3 = buf([-1, -1, 1, -1, -1, 1, 1, 1]);
   const at = (P, n, c, st, off) => { const l = gl.getAttribLocation(P.p, n); if (l < 0) return; gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, c, gl.FLOAT, false, st * 4, off * 4); };
   let px = 0, dpr = 1, lvl = 0, slow = 0, last = 0, lost = false, skip = 0; cv.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; cv.style.visibility = 'hidden'; });
