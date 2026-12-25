@@ -80,6 +80,8 @@ const TS = (() => {
     return list.slice(0, 40).map((f, i) => { if (!f || typeof f !== 'object') return '';
       const t = String(f.t || ''), x = n(f.x, 50, -20, 120), y = n(f.y, 50, -20, 120), r = n(f.r, 10, 1, 120), c = FXC[f.c] || FXC[t === 'smoke' ? 'smoke' : 'amber'], d = n(f.d, 0, 0, 30), sp = n(f.s, 1, .2, 5), a = n(f.a, 1, .05, 1);
       const at = `left:${x}%;top:${y}%;width:${r}%;--c:${c};--d:${d}s;--s:${sp};--a:${a}`;
+      /* flame(2026-12-25): 움직이는 불꽃 그림(투명 배경의 반복 재생 그림, f.src) — x · y = 불꽃 밑동 가운데, r = 너비 */
+      if (t === 'flame' && f.src) return `<i class="ts-fxl ts-fx-flame" style="${at}"><img src="${E(String(f.src))}" alt="" draggable="false"></i>`;
       if (t === 'beacon' || t === 'glow' || t === 'smoke' || t === 'aura') return `<i class="ts-fxl ts-fx-${t}" style="${at}"></i>`;
       if (t === 'embers') { const k = Math.round(n(f.n, 10, 1, 24)); let o = '';
         for (let j = 0; j < k; j++) { const q = ((i + 1) * 7919 + j * 104729) % 1000 / 1000, q2 = ((i + 3) * 6151 + j * 15485863) % 1000 / 1000; o += `<b style="left:${Math.round(q * 100)}%;--d:${(d + q2 * 9).toFixed(2)}s;--u:${(5 + q * 6).toFixed(1)}s;--w:${Math.round((q2 - .5) * 160)}%;--z:${(.5 + q * .9).toFixed(2)}"></b>`; }
