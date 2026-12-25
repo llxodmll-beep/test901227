@@ -219,6 +219,45 @@ Check ([LT]::FindWindow('#32770', 'TAE 업무 도구') -eq [IntPtr]::Zero) 'no b
 "--- error.log (crashtest) ---"; $el
 Start-Process $app -ArgumentList '--quit'; Start-Sleep 5
 
+# ── 10. 3.17 화면 쪽 오류: 오류 창([확인]) 없이 단추가 그대로 보인다 ──
+KillAll
+Remove-Item (Join-Path $data 'error.log') -ErrorAction SilentlyContinue
+Remove-Item (Join-Path $data 'update.log') -ErrorAction SilentlyContinue
+Start-Process $app -ArgumentList '--crashtest-ui'; Start-Sleep 3
+$pid0 = @(Main | ForEach-Object { $_.Id })
+$box = $false; $seen = @()
+$plog = @()
+for ($i = 0; $i -lt 24; $i++) {
+  if ([LT]::FindWindow('#32770', 'TAE 업무 도구') -ne [IntPtr]::Zero) { $box = $true }
+  $seen += ('' + ($i / 2) + 's:' + ((Main | ForEach-Object { $_.Id }) -join ','))
+  Get-CimInstance Win32_Process -Filter "Name like 'TaeTools%'" | ForEach-Object { $k = "$($_.ProcessId) parent=$($_.ParentProcessId) :: $($_.CommandLine)"; if ($plog -notcontains $k) { $plog += $k } }
+  Start-Sleep -Milliseconds 500
+}
+$plog | ForEach-Object { "  [ui error] seen proc $_" }
+"  [ui error] main pids over time: $($seen -join ' ')"
+Get-CimInstance Win32_Process | Where-Object { $_.Name -like 'TaeTools*' -or $_.Name -like 'Wer*' } | ForEach-Object { "  [ui error] proc $($_.ProcessId) parent=$($_.ParentProcessId) $($_.Name) :: $($_.CommandLine)" }
+Get-WinEvent -FilterHashtable @{ LogName = 'Application'; StartTime = (Get-Date).AddMinutes(-1) } -ErrorAction SilentlyContinue | Where-Object { $_.Message -match 'TaeTools' } | Select-Object -First 4 | ForEach-Object { "  [ui error] event $($_.Id) $($_.ProviderName): " + ($_.Message -replace '\s+', ' ').Substring(0, [Math]::Min(600, ($_.Message -replace '\s+', ' ').Length)) }
+"--- update.log (ui error) ---"; Get-Content (Join-Path $data 'update.log') -Encoding utf8 -ErrorAction SilentlyContinue
+$el = Get-Content (Join-Path $data 'error.log') -Raw -Encoding utf8 -ErrorAction SilentlyContinue
+$pid1 = @(Main | ForEach-Object { $_.Id })
+Check ($el -match 'crashtest ui') 'ui error is written to error.log'
+Check (-not $box) 'ui error: no blocking error box'
+Check ($pid0.Count -eq 1 -and $pid1.Count -eq 1 -and $pid0[0] -eq $pid1[0]) "ui error: program keeps running (before=$pid0 after=$pid1)"
+Start-Process $app -ArgumentList '--quit'; Start-Sleep 5
+
+# ── 11. 3.17 문서 안 글 읽기(윈도우 검색 필터)를 여러 번 — 메모리가 깨져 강제로 꺼지던 문제(0xc0000374) ──
+$fdir = Join-Path $env:TEMP 'filtertest'; New-Item -ItemType Directory -Force $fdir | Out-Null
+$big = (1..4000 | ForEach-Object { "줄 $_ 소방 드론 교육 훈련 현장지휘 Line text for the search filter $_" }) -join "`r`n"
+Set-Content (Join-Path $fdir 'big.txt') $big -Encoding utf8
+Set-Content (Join-Path $fdir 'big.rtf') ('{\rtf1\ansi ' + ((1..3000 | ForEach-Object { "Drone training line $_ \par" }) -join ' ') + '}') -Encoding ascii
+$ffiles = @((Join-Path $fdir 'big.txt'), (Join-Path $fdir 'big.rtf'))
+foreach ($c in @('taestep/media/promo-ryu-voucher-A4.pdf', 'tools/file-finder/test/body.pdf', 'tools/file-finder/test/sample.pdf', 'tools/file-finder/test/body.hwp', 'tools/file-finder/test/sample.hwp')) { if (Test-Path $c) { $ffiles += (Resolve-Path $c).Path } }
+$fp = Start-Process $app -ArgumentList (@('--filtertest', '20') + ($ffiles | ForEach-Object { '"' + $_ + '"' })) -PassThru -Wait
+$ft = Get-Content (Join-Path $env:TEMP 'filtertest.txt') -Raw -Encoding utf8 -ErrorAction SilentlyContinue
+$ft
+Check ($fp.ExitCode -eq 0 -and $ft -match 'FILTERTEST done') "document text reader (search filter) x20 per file does not crash (exit=$($fp.ExitCode))"
+Check ($ft -match 'big\.txt chars=([1-9]\d+)') 'search filter really read the long text file'
+
 KillAll
 "--- error.log ---\"; Get-Content (Join-Path $data 'error.log') -ErrorAction SilentlyContinue
 "LATESTTEST fails=$fails"

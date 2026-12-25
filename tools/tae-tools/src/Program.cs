@@ -104,9 +104,25 @@ namespace TaeTools
                 if (of != null) File.WriteAllText(of, o.ToString(), new UTF8Encoding(false)); else Console.Write(o.ToString());
                 return dd == null ? 1 : 0;
             }
+            if (args.Length >= 3 && args[0] == "--filtertest")
+            {
+                // 시험용: 윈도우 검색 필터로 문서 안 글을 여러 번 읽어 본다(메모리가 깨지면 프로그램이 강제로 꺼짐)
+                int times = int.Parse(args[1]); var o = new StringBuilder();
+                for (int a2 = 2; a2 < args.Length; a2++)
+                {
+                    int len = -1;
+                    for (int k = 0; k < times; k++) { var t = QuickFind.ContentText.ReadWithFilter(args[a2], 200000); len = t == null ? -1 : t.Length; }
+                    o.AppendLine("FILTERTEST " + Path.GetFileName(args[a2]) + " chars=" + len);
+                }
+                GC.Collect(); GC.WaitForPendingFinalizers();
+                o.AppendLine("FILTERTEST done");
+                Console.Write(o.ToString());
+                try { File.WriteAllText(Path.Combine(Path.GetTempPath(), "filtertest.txt"), o.ToString(), new UTF8Encoding(false)); } catch { }
+                return 0;
+            }
             try { QuickFind.Native.SetProcessDPIAware(); } catch { }
             Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
-            Application.ThreadException += (s, e) => LogError(e.Exception);
+            Application.ThreadException += (s, e) => { LogError(e.Exception); AfterUiError(); };
             // 화면 쪽이 아닌 스레드의 오류: 예전에는 오류 창 → [확인] 뒤 프로그램이 꺼져 단추가 사라졌다(2026-12-23).
             // 이제는 창을 띄우지 않고 적어만 둔다. 설정 파일(legacyUnhandledExceptionPolicy)이 있으면 프로그램은 그대로 돌고,
             // 그래도 꺼지는 경우라면 바로 다시 켠다.
@@ -155,7 +171,7 @@ namespace TaeTools
                     {
                         int w = WaitHandle.WaitAny(hs);
                         if (w == 0) host.Post(() => host.Dock.SetExpanded(true));
-                        else { host.Post(() => host.Quit()); return; }
+                        else { Log("끝내기 신호를 받아 끝냄"); host.Post(() => host.Quit()); return; }
                     }
                 }));
                 th.IsBackground = true;
@@ -195,6 +211,13 @@ namespace TaeTools
                     tc.Tick += (s, e) => { tc.Stop(); var bt = new Thread(() => { throw new InvalidOperationException("crashtest background"); }); bt.IsBackground = true; bt.Start(); };
                     tc.Start();
                 }
+                if (args.Contains("--crashtest-ui"))
+                {
+                    // 시험용: 화면 쪽에서 오류를 내 본다(오류 창 없이, 단추가 그대로 남아야 함)
+                    var tu = new System.Windows.Forms.Timer { Interval = 4000 };
+                    tu.Tick += (s, e) => { tu.Stop(); throw new InvalidOperationException("crashtest ui"); };
+                    tu.Start();
+                }
                 if (args.Contains("--offscreen")) { var to = new System.Windows.Forms.Timer { Interval = 3000 }; to.Tick += (s, e) => { to.Stop(); host.Dock.PushOffscreen(); }; to.Start(); }
                 if (updated)
                 {
@@ -202,12 +225,33 @@ namespace TaeTools
                     tt.Tick += (s, e) => { tt.Stop(); try { TaePlan.Toast.Show(host.Plan, "새 판 " + Host.Version + " 로 바꿨습니다", "TAE 업무 도구가 저절로 최신 판이 되었습니다.", System.Drawing.Color.FromArgb(61, 147, 224), null); } catch { } };
                     tt.Start();
                 }
+                AppDomain.CurrentDomain.ProcessExit += (s, e) => { if (!quitLogged) Log("프로그램 끝남 (코드 " + Environment.ExitCode + ")"); };
                 Application.Run(host);
+                quitLogged = true; Log("프로그램 끝남 (보통 끝내기)");
                 GC.KeepAlive(mutex);
             }
             return 0;
         }
 
+        /// <summary>화면 쪽 오류 뒤: 단추가 보이는지 다시 맞추고, 단추 창이 망가졌으면 새로 켠다(2026-12-24)</summary>
+        static void AfterUiError()
+        {
+            var h = Host.Current;
+            if (h == null) return;
+            h.Post(() =>
+            {
+                try
+                {
+                    var d = h.Dock;
+                    if (d == null || d.IsDisposed || !d.IsHandleCreated) { Log("오류 뒤 단추 창이 없어 다시 켬"); Revive(); Environment.Exit(3); return; }
+                    d.Heal("error");
+                    Log("화면 쪽 오류 뒤 단추 다시 맞춤 (보임=" + d.Visible + ")");
+                }
+                catch (Exception ex) { LogError(ex, false); }
+            });
+        }
+
+        static volatile bool quitLogged;
         static int revivedOnce;
         /// <summary>오류로 꺼지기 직전: 설치된 판을 바로 다시 켠다(새 판은 이 판이 자리를 놓을 때까지 기다림)</summary>
         static void Revive()
@@ -528,15 +572,13 @@ namespace TaeTools
             catch { }
             if (show && Interlocked.Exchange(ref errorShown, 1) == 0)
             {
-                // 막는 창(확인 단추) 대신 잠깐 뜨는 알림 — 하던 일을 끊지 않는다
-                bool shown = false;
+                // 막는 창([확인] 단추)은 띄우지 않는다 — 잠깐 뜨는 알림만. 단추 프로그램이 아직 안 떴으면(지킴이 · 설치 중) 적어만 둔다
                 try
                 {
                     var h = Host.Current;
-                    if (h != null) { h.Post(() => { try { TaePlan.Toast.Show(h.Plan, "작은 오류가 있었지만 계속 쓸 수 있습니다", "내용은 " + Path.Combine(Host.DataDir, "error.log") + " 에 적어 두었습니다.", System.Drawing.Color.FromArgb(224, 123, 46), null); } catch { } }); shown = true; }
+                    if (h != null) h.Post(() => { try { TaePlan.Toast.Show(h.Plan, "작은 오류가 있었지만 계속 쓸 수 있습니다", "내용은 " + Path.Combine(Host.DataDir, "error.log") + " 에 적어 두었습니다.", System.Drawing.Color.FromArgb(224, 123, 46), null); } catch { } });
                 }
                 catch { }
-                if (!shown) try { MessageBox.Show("작은 오류가 있었지만 계속 쓸 수 있습니다.\n\n내용은 아래 파일에 적어 두었습니다.\n" + Path.Combine(Host.DataDir, "error.log"), Host.Title); } catch { }
             }
         }
 

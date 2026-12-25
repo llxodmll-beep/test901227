@@ -14,7 +14,7 @@ using System.Xml;
 
 namespace QuickFind
 {
-    static class ContentText
+    public static class ContentText
     {
         public const int MaxChars = 150000;     // 파일 하나에서 담는 글 (A4 100쪽 남짓)
         public static readonly HashSet<string> Ext = new HashSet<string>(new[] { "hwp", "hwpx", "hwt", "docx", "xlsx", "xlsm", "pptx", "pdf", "txt", "md", "csv", "log", "doc", "xls", "ppt", "rtf" }, StringComparer.OrdinalIgnoreCase);
@@ -45,6 +45,9 @@ namespace QuickFind
         }
 
         /// <summary>찾기 좋게: 빈칸 · 줄을 하나로, 보이지 않는 글자 빼기</summary>
+        /// <summary>시험용: 윈도우 검색 필터로만 읽기</summary>
+        public static string ReadWithFilter(string path, int max) { return Filter.Read(path, max); }
+
         public static string Tidy(string s)
         {
             if (string.IsNullOrEmpty(s)) return null;
@@ -175,7 +178,9 @@ namespace QuickFind
             [StructLayout(LayoutKind.Sequential)] struct STAT_CHUNK { public uint idChunk; public int breakType; public int flags; public uint locale; public Guid guid; public uint ulKind; public IntPtr lpwstr; public uint idChunkSource; public uint cwcStartSource; public uint cwcLenSource; }
             [UnmanagedFunctionPointer(CallingConvention.StdCall)] delegate int InitFn(IntPtr self, uint flags, uint cAttr, IntPtr attrs, out uint pFlags);
             [UnmanagedFunctionPointer(CallingConvention.StdCall)] delegate int ChunkFn(IntPtr self, out STAT_CHUNK st);
-            [UnmanagedFunctionPointer(CallingConvention.StdCall)] delegate int TextFn(IntPtr self, ref uint cwc, [Out] char[] buf);
+            // 글을 받을 칸은 직접 잡은 메모리로 준다. 예전에는 char[] 를 넘겨 1바이트 글자 칸(8KB)으로 바뀌었는데
+            // 필터는 2바이트 글자(16KB)를 써 넣어 메모리가 깨지고 프로그램이 강제로 꺼졌다(0xc0000374 · 2026-12-25 발견).
+            [UnmanagedFunctionPointer(CallingConvention.StdCall)] delegate int TextFn(IntPtr self, ref uint cwc, IntPtr buf);
             static T Slot<T>(IntPtr o, int i) where T : class { return Marshal.GetDelegateForFunctionPointer(Marshal.ReadIntPtr(Marshal.ReadIntPtr(o), i * IntPtr.Size), typeof(T)) as T; }
             public static string Read(string path, int max)
             {
@@ -196,24 +201,32 @@ namespace QuickFind
                     uint fl;
                     // IFILTER_INIT_CANON_PARAGRAPHS | HARD_LINE_BREAKS | CANON_HYPHENS | CANON_SPACES | APPLY_INDEX_ATTRIBUTES
                     if (Slot<InitFn>(f, 3)(f, 1 | 2 | 4 | 8 | 16, 0, IntPtr.Zero, out fl) < 0) return null;
-                    var sb = new StringBuilder(); var buf = new char[8192];
-                    var getChunk = Slot<ChunkFn>(f, 4); var getText = Slot<TextFn>(f, 5);
-                    for (int guard = 0; guard < 100000 && sb.Length < max; guard++)
+                    var sb = new StringBuilder();
+                    const int Cap = 8192;                                   // 글자 수
+                    var buf = new char[Cap];
+                    // 필터가 끝에 0 을 하나 더 쓰는 일이 있어 한 칸 넉넉히(+ 여유 64바이트)
+                    IntPtr nbuf = Marshal.AllocHGlobal((Cap + 1) * 2 + 64);
+                    try
                     {
-                        STAT_CHUNK st;
-                        int hr = getChunk(f, out st);
-                        if (hr != 0) break;                         // FILTER_E_END_OF_CHUNKS 등
-                        if ((st.flags & 1) == 0) continue;           // CHUNK_TEXT 만
-                        for (int g2 = 0; g2 < 100000 && sb.Length < max; g2++)
+                        var getChunk = Slot<ChunkFn>(f, 4); var getText = Slot<TextFn>(f, 5);
+                        for (int guard = 0; guard < 100000 && sb.Length < max; guard++)
                         {
-                            uint n = (uint)buf.Length;
-                            int tr = getText(f, ref n, buf);
-                            if (n > 0) sb.Append(buf, 0, (int)Math.Min(n, (uint)buf.Length));
-                            if (tr != 0 && tr != 0x00041709) break;   // FILTER_S_LAST_TEXT 이면 이 조각 끝
-                            if (tr == 0x00041709) break;
+                            STAT_CHUNK st;
+                            int hr = getChunk(f, out st);
+                            if (hr != 0) break;                         // FILTER_E_END_OF_CHUNKS 등
+                            if ((st.flags & 1) == 0) continue;           // CHUNK_TEXT 만
+                            for (int g2 = 0; g2 < 100000 && sb.Length < max; g2++)
+                            {
+                                uint n = Cap;
+                                int tr = getText(f, ref n, nbuf);
+                                int got = (int)Math.Min(n, (uint)Cap);
+                                if (got > 0) { Marshal.Copy(nbuf, buf, 0, got); sb.Append(buf, 0, got); }
+                                if (tr != 0) break;                     // FILTER_S_LAST_TEXT · 오류 → 이 조각 끝
+                            }
+                            sb.Append('\n');
                         }
-                        sb.Append('\n');
                     }
+                    finally { Marshal.FreeHGlobal(nbuf); }
                     return sb.ToString();
                 }
                 finally { Marshal.Release(f); }
