@@ -954,3 +954,14 @@ body.studio .panel > .tabs button.on, body.studio .panel > .tabs button.on:hover
 body.play .play-bar button.on, body.play .play-bar #btPg.on, body.play:has(#notes:not([hidden])) .play-bar #btNotes, body.play .play-bar button.on:hover, body.play:has(#notes:not([hidden])) .play-bar #btNotes:hover { background: #F8F8F6; color: #121314; font-weight: 700; }
 @media (pointer: coarse) { body.studio .panel > .tabs button { height: 44px; min-height: 44px; } }
 @media (max-width: 480px) { body.play .play-bar i.gs { display: none; } }
+
+/* ===== 메인 화면 정리(2026-12-25) — 전체 메뉴 판과 같은 형식: 둥근 표시 · 가리킨 메뉴 = 흰 바탕 + 주황 표시 ===== */
+.gate.hub .hub-ic { border-radius: 50%; } .gate.hub .hub-grp { letter-spacing: .04em; } .gate.hub .hub-tabs button { border-radius: 8px; }
+.gate.hub .hub-node:focus-visible { background: #F8F8F6; border-color: #F8F8F6; color: #121314; }
+.gate.hub .hub-node:focus-visible .hub-ic { background: #F0863A; border-color: #F0863A; color: #121314; box-shadow: none; }
+.gate.hub .hub-node:focus-visible .hub-tx span { color: #4A4A48; } .gate.hub .hub-node:focus-visible .hub-lock { color: #8A4B14; }
+@media (hover: hover) {
+  .gate.hub .hub-node:hover { background: #F8F8F6; border-color: #F8F8F6; color: #121314; }
+  .gate.hub .hub-node:hover .hub-ic { background: #F0863A; border-color: #F0863A; color: #121314; box-shadow: none; }
+  .gate.hub .hub-node:hover .hub-tx span { color: #4A4A48; } .gate.hub .hub-node:hover .hub-lock { color: #8A4B14; }
+}
