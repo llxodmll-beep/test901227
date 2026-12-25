@@ -98,9 +98,9 @@
     const token = draw.token = {}; const pics = [...rb.querySelectorAll('.hm-rc'), ...box.querySelectorAll('.deck')];
     /* 카드마다 4장(표지 + 교안 전체에서 고르게 3장). 미리 만들어 둔 작은 그림 한 장(decks-thumb)을 바로 보이고,
        그 뒤에 고친 교안 · 잠긴 교안 · 이 기기의 작업본만 교안을 받아 그린다(한 번에 하나씩, 그림까지 다 준비된 뒤에 한꺼번에 보인다) */
-    const byId = new Map(items.map(x => [x.id, x]));
+    const byId = new Map(items.map(x => [x.id, x])); let near = 9; /* 앞쪽 카드는 메인 화면에 있는 동안 미리 받아 둔다 */
     box.querySelectorAll('.deck').forEach(a => { const x = byId.get(a.dataset.id); a._key = keyOf(x); const old = keep.get(a._key), h = a.querySelector('.pic'); if (old) { h.replaceWith(old); a._done = 1; return; }
-      const t = A && A.isLocked(x.folder) ? null : TH[x.id]; if (!t) return; const im = new Image(); im.className = 'thm' + (t.n.length > 1 ? '' : ' solo'); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.draggable = false; im.onerror = () => { im.remove(); a._done = 0; a._late = 1; if (draw.io) draw.io.observe(a); }; im.src = TSStore.thumbUrl(x.id, t.h || t.m); h.prepend(im);
+      const t = A && A.isLocked(x.folder) ? null : TH[x.id]; if (!t) return; const im = new Image(); im.className = 'thm' + (t.n.length > 1 ? '' : ' solo'); im.alt = ''; im.loading = near-- > 0 ? 'eager' : 'lazy'; im.fetchPriority = 'low'; im.decoding = 'async'; im.draggable = false; im.onerror = () => { im.remove(); a._done = 0; a._late = 1; if (draw.io) draw.io.observe(a); }; im.src = TSStore.thumbUrl(x.id, t.h || t.m); h.prepend(im);
       h.querySelectorAll('.q').forEach((q, k) => { if (t.n[k]) q.dataset.n = t.n[k]; }); if (t.n.length === 1) h.classList.add('one'); if (t.m === x.modified && x.where === 'repo') a._done = 1; });
     const jobs = []; let busy = false; const pump = async () => { if (busy) return; busy = true; while (jobs.length && draw.token === token) { const a = jobs.shift(); try { await paint(a); } catch (e) { } await new Promise(r => setTimeout(r, 30)); } busy = false; };
     const paint = async a => { if (a._done || draw.token !== token) return; a._done = 1; const d = await TSStore.load(a.dataset.id || a.dataset.rid); const host = a.querySelector('.pic'); if (!d || !d.slides || !d.slides[0] || !host || draw.token !== token || !host.isConnected) { a._done = 0; return; }
