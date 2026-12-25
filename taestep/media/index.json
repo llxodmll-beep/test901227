@@ -2611,6 +2611,122 @@
   {
    "src": "media/iso/mci-4-transport.jpg",
    "name": "입체 미니어처 다수사상자 · 4 의료소 · 이송"
+  },
+  {
+   "src": "media/iso/obj-aerial.jpg",
+   "name": "입체 미니어처 품목 · 고가사다리차"
+  },
+  {
+   "src": "media/iso/obj-snorkel.jpg",
+   "name": "입체 미니어처 품목 · 굴절차"
+  },
+  {
+   "src": "media/iso/obj-rescue.jpg",
+   "name": "입체 미니어처 품목 · 구조공작차"
+  },
+  {
+   "src": "media/iso/obj-amb.jpg",
+   "name": "입체 미니어처 품목 · 119 구급차"
+  },
+  {
+   "src": "media/iso/obj-chem.jpg",
+   "name": "입체 미니어처 품목 · 화학차"
+  },
+  {
+   "src": "media/iso/obj-cmdbus.jpg",
+   "name": "입체 미니어처 품목 · 현장지휘차"
+  },
+  {
+   "src": "media/iso/obj-heli.jpg",
+   "name": "입체 미니어처 품목 · 소방헬기"
+  },
+  {
+   "src": "media/iso/obj-boat.jpg",
+   "name": "입체 미니어처 품목 · 소방정"
+  },
+  {
+   "src": "media/iso/obj-p-cmdr.jpg",
+   "name": "입체 미니어처 품목 · 현장지휘관"
+  },
+  {
+   "src": "media/iso/obj-p-crew.jpg",
+   "name": "입체 미니어처 품목 · 진압대원"
+  },
+  {
+   "src": "media/iso/obj-p-rescue.jpg",
+   "name": "입체 미니어처 품목 · 구조대원"
+  },
+  {
+   "src": "media/iso/obj-p-ems.jpg",
+   "name": "입체 미니어처 품목 · 구급대원"
+  },
+  {
+   "src": "media/iso/obj-p-mobile.jpg",
+   "name": "입체 미니어처 품목 · 기동복"
+  },
+  {
+   "src": "media/iso/obj-p-active.jpg",
+   "name": "입체 미니어처 품목 · 활동복"
+  },
+  {
+   "src": "media/iso/obj-p-duty.jpg",
+   "name": "입체 미니어처 품목 · 근무복"
+  },
+  {
+   "src": "media/iso/obj-p-dress.jpg",
+   "name": "입체 미니어처 품목 · 정복"
+  },
+  {
+   "src": "media/iso/obj-d-m300.jpg",
+   "name": "입체 미니어처 품목 · 드론 M300"
+  },
+  {
+   "src": "media/iso/obj-d-pilot.jpg",
+   "name": "입체 미니어처 품목 · 드론 조종자"
+  },
+  {
+   "src": "media/iso/obj-d-eq1.jpg",
+   "name": "입체 미니어처 품목 · 드론 열화상 · 줌 카메라"
+  },
+  {
+   "src": "media/iso/obj-d-eq2.jpg",
+   "name": "입체 미니어처 품목 · 드론 스포트라이트"
+  },
+  {
+   "src": "media/iso/obj-d-eq3.jpg",
+   "name": "입체 미니어처 품목 · 드론 스피커"
+  },
+  {
+   "src": "media/iso/obj-d-s-recon.jpg",
+   "name": "입체 미니어처 품목 · 드론 장면 · 정찰"
+  },
+  {
+   "src": "media/iso/obj-d-s-monitor.jpg",
+   "name": "입체 미니어처 품목 · 드론 장면 · 지휘차 화면"
+  },
+  {
+   "src": "media/iso/obj-e-stretcher.jpg",
+   "name": "입체 미니어처 품목 · 주들것"
+  },
+  {
+   "src": "media/iso/mci-5-handover.jpg",
+   "name": "입체 미니어처 장면 · 버스 전복 5 지휘권 인수인계"
+  },
+  {
+   "src": "media/iso/x-xvr-room.jpg",
+   "name": "입체 미니어처 장면 · XVR 훈련실(평가관실)"
+  },
+  {
+   "src": "media/iso/x-terminal.jpg",
+   "name": "입체 미니어처 장면 · 터미널 화재 · 대피"
+  },
+  {
+   "src": "media/iso/x-d-light.jpg",
+   "name": "입체 미니어처 품목 · 조명 드론(일반형)"
+  },
+  {
+   "src": "media/iso/x-d-tether.jpg",
+   "name": "입체 미니어처 품목 · 유선 드론"
   }
  ]
 }
