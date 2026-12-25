@@ -370,7 +370,7 @@ EXPL = dict(enroute='enroute', declare='cmd', sizeup='cmd', strategy='entry', pr
 
 
 # ── 움직이는 조각(시안): 그림에서 오려 낸 차량 · 대원을 빈 거리 그림 위에서 길 따라 움직인다 ──
-SPR = {'pump': (411, 319), 'tank': (391, 277), 'pump-b': (419, 278), 'tank-b': (428, 230), 'c1': (97, 175), 'c2': (100, 168), 'cmdr': (96, 207), 'cmdr2': (135, 264), 'van': (345, 221), 'flame': (248, 166), 'victim': (114, 104), 'ff': (124, 166), 'ffs': (124, 166), 'drone': (360, 175), 'pilot': (103, 260)}
+SPR = {'pump': (411, 319), 'tank': (391, 277), 'pump-b': (419, 278), 'tank-b': (428, 230), 'c1': (97, 175), 'c2': (100, 168), 'cmdr': (96, 207), 'cmdr2': (135, 264), 'van': (345, 221), 'flame': (248, 166), 'victim': (114, 104), 'ff2': (124, 166), 'ffs2': (124, 166), 'drone': (360, 175), 'pilot': (103, 260)}
 
 
 def spr(name, cx, cy, frm=None, **k):
@@ -388,7 +388,7 @@ def spr(name, cx, cy, frm=None, **k):
 
 
 def walker(name, to, frm, **k):
-    """걸어서 가는 사람 조각. 대원(c1 · c2)은 걷기 컷(firstin-s-ff.png: 서 있는 컷 1 + 걷는 컷 8 — 무릎이 굽고 발을 들어 내딛는다)을 쓴다.
+    """걸어서 가는 사람 조각. 대원(c1 · c2)은 걷기 컷(firstin-s-ff2.png: 서 있는 컷 1 + 걷는 컷 8 — 무릎이 굽고 발을 들어 내딛는다)을 쓴다.
     한 걸음 너비에 맞춰 걸리는 시간을 정해 발이 미끄러지지 않게 한다."""
     pts = (frm if isinstance(frm, list) else [frm]) + [to]
     dist = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:]))
@@ -399,7 +399,7 @@ def walker(name, to, frm, **k):
         stride = 41.8 * sc                           # 한 걸음(다리 길이 46 · 벌림 27도)
         k.setdefault('dur', round(max(.8, dist / stride * wt), 2))
         k['flip'] = not k.get('flip', False)         # 걷기 컷은 오른쪽을 본다(예전 조각은 왼쪽)
-        return spr('ff', to[0], to[1], frm=frm, ease='linear', walk=True, sheet=8, walkT=wt, fit='fill', **k)
+        return spr('ff2', to[0], to[1], frm=frm, ease='linear', walk=True, sheet=8, walkT=wt, fit='fill', **k)
     wt = k.pop('walkT', .36)
     stride = SPR[name][1] * .42 * k.get('sc', 1)
     k.setdefault('dur', round(max(.8, dist / stride * wt), 2))
@@ -409,7 +409,7 @@ def walker(name, to, frm, **k):
 def crew(x, y, right=False, **k):
     """서 있는 대원(걷기 컷과 같은 사람)"""
     k['sc'] = k.get('sc', 1) * (175 / 150.)
-    return spr('ffs', x, y, flip=not right, **k)
+    return spr('ffs2', x, y, flip=not right, **k)
 
 
 STBY = (1985, 985)   # 후착 펌프차가 대기하는 자리(그림 오른쪽 끝)

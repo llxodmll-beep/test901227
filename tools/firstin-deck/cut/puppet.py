@@ -38,11 +38,17 @@ armp=polymask([(70,40),(84,45),(93,68),(101,88),(98,99),(88,97),(81,80),(75,64)]
 arm=A.copy(); arm[:,:,3]*=armp
 SH=np.array([77.,47.])
 # 몸통: 다리 · 팔을 뺀 윗몸. 팔이 가리던 자리는 주변 색으로 메운다
-tmask=alpha*(Y<99.5)
+tmask=alpha*(Y<99.5)*(1-armp*(X>83.5))
 torso=A.copy()
-hole=(armp*(X<=80)*alpha>0.5).astype(np.uint8)*255
-rgb=cv2.inpaint(A[:,:,:3].astype(np.uint8),cv2.dilate(hole,np.ones((5,5),np.uint8)),6,cv2.INPAINT_TELEA).astype(np.float32)
-torso[:,:,3]=255*np.clip(tmask,0,1)
+hole=(armp*alpha>0.5).astype(np.uint8)*255
+jc=A[int(52*S):int(60*S),int(78*S):int(84*S),:3].reshape(-1,3).mean(0)*.93
+hm=cv2.GaussianBlur(cv2.dilate(hole,np.ones((5,5),np.uint8)).astype(np.float32)/255.,(0,0),2.0)[...,None]
+rgb=A[:,:,:3]*(1-hm)+jc*hm   # 팔이 가리던 자리는 윗옷 색으로 메운다
+torso[:,:,:3]=rgb; torso[:,:,3]=255*np.clip(tmask,0,1)
+# 어깨 이음매: 팔 위쪽을 둥글게 늘려 돌려도 틈이 안 보이게
+acol=A[int(52*S):int(60*S),int(78*S):int(84*S),:3].reshape(-1,3).mean(0)
+sd_=np.clip((7.5-np.hypot(X-SH[0],Y-SH[1]))/1.0,0,1)
+arm[:,:,:3]=np.where(arm[:,:,3:4]>128,arm[:,:,:3],acol); arm[:,:,3]=np.maximum(arm[:,:,3],255*sd_*alpha)
 # ── 공기호흡기 용기: 용기가 보이는 대원 그림(c1)에서 은색 용기만 떼어 등(왼쪽)에 멘다 ──
 C1=np.array(Image.open('/home/user/test901227/taestep/media/firstin-s-c1.png').convert('RGBA'))
 c1=cv2.resize(C1,(C1.shape[1]*S,C1.shape[0]*S),interpolation=cv2.INTER_CUBIC).astype(np.float32)
@@ -95,11 +101,13 @@ def frame(pf,pr,armdeg,lean=0.,dy=None):
     over(c,warp(foot,Rf,tf+off)); over(c,warp(shin,Rs,ts+off)); over(c,warp(thigh,Rt,tt+off))
     Rl=R(lean); tl=HIP-Rl@HIP
     over(c,warp(tank,Rl,tl+off)); over(c,warp(torso,Rl,tl+off))
+    Ra=R(armdeg+lean); ta=(HIP+Rl@(SH-HIP))-Ra@SH
+    over(c,warp(arm,Ra,ta+off))
     return c
 N=8
 frames=[frame((4,1,0),(-5,-8,0),-6)]                                    # 0: 서 있는 자세
 for i in range(N):
-    p=i/float(N); frames.append(frame(pose(p),pose(p+.5),-6-17*math.cos(2*math.pi*p),lean=1.5))
+    p=i/float(N); frames.append(frame(pose(p),pose(p+.5),-4-20*math.cos(2*math.pi*p),lean=1.5))
 # 발밑 그림자
 out=[]
 for c in frames:
@@ -108,6 +116,6 @@ for c in frames:
 sheet=np.concatenate(out,axis=1)
 K=2   # 내보내는 배율(선명도)
 def save(arr,path): Image.fromarray(np.clip(arr,0,255).astype(np.uint8)).resize((arr.shape[1]*K//S,arr.shape[0]*K//S),Image.LANCZOS).save(path)
-save(sheet,'/home/user/test901227/taestep/media/firstin-s-ff.png'); save(out[0],'/home/user/test901227/taestep/media/firstin-s-ffs.png')
+save(sheet,'/home/user/test901227/taestep/media/firstin-s-ff2.png'); save(out[0],'/home/user/test901227/taestep/media/firstin-s-ffs2.png')
 prev=Image.fromarray(np.clip(sheet,0,255).astype(np.uint8)); bg=Image.new('RGB',prev.size,(120,170,200)); bg.paste(prev,(0,0),prev); bg.crop((0,0,bg.width*5//9,bg.height)).resize((1900,int(bg.height*1900/(bg.width*5/9.)))).save('sheet.jpg',quality=90); bg.crop((bg.width*5//9,0,bg.width,bg.height)).resize((1520,int(bg.height*1520/(bg.width*4/9.)))).save('sheet2.jpg',quality=90)
 print(sheet.shape)
