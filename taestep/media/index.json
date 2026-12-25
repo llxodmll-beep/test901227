@@ -2771,6 +2771,42 @@
   {
    "src": "media/firstin-g-qa.jpg",
    "name": "실기평가표 해설 · 질의응답(평가실 — 레퍼런스 XVR 실 그림에 빌라 화재 화면 합성)"
+  },
+  {
+   "src": "media/firstin-g-road.jpg",
+   "name": "실기평가표 해설 · 출동 — 차량을 지운 빈 도로 배경"
+  },
+  {
+   "src": "media/firstin-g-street.jpg",
+   "name": "실기평가표 해설 · 도착 — 차량 · 대원을 지운 빌라 앞 빈 도로 배경"
+  },
+  {
+   "src": "media/firstin-s-pump.png",
+   "name": "실기평가표 해설 · 조각: 펌프차(출동 각도)"
+  },
+  {
+   "src": "media/firstin-s-tank.png",
+   "name": "실기평가표 해설 · 조각: 물탱크차(출동 각도)"
+  },
+  {
+   "src": "media/firstin-s-pump-b.png",
+   "name": "실기평가표 해설 · 조각: 펌프차(도착 각도)"
+  },
+  {
+   "src": "media/firstin-s-tank-b.png",
+   "name": "실기평가표 해설 · 조각: 물탱크차(도착 각도)"
+  },
+  {
+   "src": "media/firstin-s-c1.png",
+   "name": "실기평가표 해설 · 조각: 대원 1"
+  },
+  {
+   "src": "media/firstin-s-c2.png",
+   "name": "실기평가표 해설 · 조각: 대원 2"
+  },
+  {
+   "src": "media/firstin-s-cmdr.png",
+   "name": "실기평가표 해설 · 조각: 현장지휘관"
   }
  ]
 }
