@@ -14,7 +14,7 @@
  "footer": "실기평가표 해설",
  "folder": "I.C.T.C 교육안",
  "created": "2026-12-24T00:00:00.000Z",
- "modified": "2026-12-25T15:44:06.000Z",
+ "modified": "2026-12-25T22:16:13.000Z",
  "slides": [
   {
    "id": "opening",
@@ -32,8 +32,8 @@
      "y": 0,
      "w": 1920,
      "h": 1080,
-     "url": "media/mbrief/opening-icc-action-g.mp4",
-     "poster": "media/mbrief/poster-icc-action-g.jpg",
+     "url": "media/mbrief/opening-icc-action-h.mp4",
+     "poster": "media/mbrief/poster-icc-action-h.jpg",
      "autoplay": true,
      "controls": false,
      "radius": 0,
