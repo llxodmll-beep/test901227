@@ -42,7 +42,7 @@ WAIT_V = [
  ("rescue", "구조공작차", "media/ref-blog/rescue.jpg", "a Korean rescue truck with a small crane at the rear, many large side equipment shutters, front winch"),
  ("amb", "119 구급차", "media/ref-blog/amb.jpg", "a Korean 119 ambulance van exactly like the reference photo (follow its colours and stripes), light bar on roof"),
  ("chem", "화학차", "media/ref-blog/chem.jpg", "a Korean chemical fire truck with a large roof-mounted foam monitor nozzle and foam tank"),
- ("cmdbus", "현장지휘차(버스)", "media/ref-blog/cmd-s.jpg", "a Korean incident command vehicle like the reference photo (follow its colours), roof antennas and a mast light"),
+ ("cmdbus", "재난지휘차(소형)", "media/ref-blog/cmd-s.jpg", "a Korean incident command vehicle like the reference photo (follow its colours), roof antennas and a mast light"),
  ("heli", "소방헬기", "media/ref-blog/heli.jpg", "a Korean fire service helicopter like the reference photo, red-orange-white livery, 119 on the side, rescue hoist, on a small round helipad slab"),
  ("boat", "소방정", "media/ref-blog/fboat.jpg", "a Korean fire boat like the reference photo with water monitors on the wheelhouse roof and bow, on a small slab of blue water"),
 ]
@@ -110,12 +110,21 @@ def pic(p, x, y, w, h, src, cap=None, fit="cover", **kw):
                        **{k: v for k, v in o.items() if k in ("step", "delay")}, anim="fade"))
     return els
 
+def sidepic(p, x, y, w, h, src, iw, nm, desc, fs=26, **kw):
+    """그림을 왼쪽에 위아래 안 잘리게(장면은 오른쪽 60%라 왼쪽 빈 곳만 덜어냄), 오른쪽에 이름 + 바뀐 것"""
+    t = {k: v for k, v in kw.items() if k in ("step", "delay")}
+    tx = x + iw + 28; tw = w - iw - 42
+    return [D.S(p, x, y, w, h, WHITE, radius=18, stroke=LINE, sw=2, **t),
+            D.I(p, x + 10, y + 10, iw, h - 20, src, fit="cover", px=100, radius=10, anim="zoom", dur=0.6, **t),
+            D.T(p, tx, y + 18, tw, 84, nm, fs=30, color=NAVY, weight=800, lh=1.25, valign="middle", anim="fade", **t),
+            D.T(p, tx, y + 112, tw, h - 128, desc, fs=fs, color=INK, weight=500, lh=1.4, anim="fade", **t)]
+
 def points(p, x, y, w, rows, step=0, gap=92, fs=28):
     """왼쪽 꼬리표 + 한 줄 설명"""
     els = []
     for i, (tag, col, txt) in enumerate(rows):
         yy = y + i * gap
-        els.append(D.tag(p, x, yy + 4, 150, tag, fill=col, step=step, anim="rise", delay=0.12 * i))
+        els.append(D.tag(p, x, yy - 8 + (gap - 8) / 2 - 20, 150, tag, fill=col, step=step, anim="rise", delay=0.12 * i))
         els.append(D.T(p, x + 170, yy - 8, w - 170, gap - 8, txt, fs=fs, valign="middle", lh=1.3, step=step, anim="rise", delay=0.12 * i))
     return els
 
@@ -162,7 +171,7 @@ def waitgrid(sid, kicker, title, lst, band, notes, cols=4):
             if not ok:
                 els.append(D.tag("ct", x + cw - 158, (y + 18) if cols > 4 else (y + ch - 56), 144, "그림 대기", fill=GRAY, anim="fade", delay=0.06 * i))
         els += D.band("b", band, 1)
-        return D.slide(sid, els, D.light_bg(n), notes + "\n[상태] 이 장의 %d칸 중 %d칸이 이 그림체 그림. 나머지는 기존 레퍼런스의 기준 사진(흐리게)이며, tools/iso-ref/codex-지시문.md 로 받아 넣는다." % (len(lst), done))
+        return D.slide(sid, els, D.light_bg(n), notes + ("\n[상태] 이 장의 %d칸 모두 이 그림체 그림." % len(lst) if done == len(lst) else "\n[상태] 이 장의 %d칸 중 %d칸이 이 그림체 그림. 나머지는 기존 레퍼런스의 기준 사진이며, tools/iso-ref/codex-지시문.md 로 받아 넣는다." % (len(lst), done)))
     return f
 
 # ═════════ 1 표지 ═════════
@@ -237,7 +246,7 @@ def s_color(n, total):
     return D.slide("color", els, D.light_bg(n), "[판단] 색 값은 받은 그림 7장에서 눈으로 골라 잡은 값이다(규격 색 아님). 차량 · 복장의 규격 색은 사진 레퍼런스 교안을 따른다.\n[확인 필요] 소방주황의 규격 색상값(KFS-1-0006).")
 
 # ═════════ 차량 ═════════
-D.add(section("sec-v", "01", "차량", "지금 있는 3종 — 펌프차 · 물탱크차 · 지휘차<br>받을 8종 — 사다리 · 굴절 · 구조 · 구급 · 화학 · 지휘버스 · 헬기 · 소방정", M + "c-pump-run.jpg"))
+D.add(section("sec-v", "01", "차량", "장면에서 오린 3종 — 펌프차 · 물탱크차 · 지휘차<br>따로 받은 8종 — 사다리 · 굴절 · 구조 · 구급 · 화학<br>재난지휘차(소형) · 헬기 · 소방정", M + "c-pump-run.jpg"))
 D.add(item("v-pump", "01 차량", "펌프차 — 2열 운전실 · 은색 셔터 · 지붕 사다리", M + "c-pump.jpg",
            "화재진압에 가장 먼저 나가는 주력 차량. 모든 장면의 기본 차량.",
            [("차체", ORG, "소방주황 + 노랑 · 빨강 체크 띠(아래 · 위 두 줄)"), ("옆면", NAVY, "은색 셔터 2칸, 빨간 기울임 숫자 119"),
@@ -259,12 +268,12 @@ D.add(item("v-cmd", "01 차량", "지휘차 — 승합형 · 지붕 경광등 ·
            "a Korean fire command van: mid-size van, roof light bar and antenna box, 119 on the side (follow the colours of the attached reference photo of the real vehicle)",
            "지휘차만은 '그림 기준' — 실제 색을 확인하기 전에는 근거로 쓰지 않는다",
            "[그림] 생성 그림 5번에서 오려 냄.\n[확인 필요] 사진 레퍼런스 31장: 지휘차 현행 색(주황 · 흰색 · 검정) 확인 필요. 30장: 도색 개정안 방향은 현장지원 차량 = 검정, 행정지원 = 흰색(개정안 — 확인 필요). 이 그림의 적색 · 흰색은 근거가 없다.", imgw=820))
-D.add(waitgrid("v-wait", "01 차량", "받을 차량 8종 — 기준 사진을 붙여 같은 그림체로", WAIT_V,
+D.add(waitgrid("v-wait", "01 차량", "따로 받은 차량 8종 — 기준 사진을 붙여 같은 그림체로", WAIT_V,
                "차종마다 기준 사진 1장 + 공통 문장 — 그림체는 같게, 생김새는 사진대로",
-               "[말할 것] 흐린 그림은 기존 사진 레퍼런스의 기준 사진이다. Codex 에 이 사진을 참고로 붙여 같은 그림체로 받는다.\n[사진] 블로그 FIRE ALARM 「소방차의 종류 (한국 2)」(기존 교안에 실린 것)."))
+               "[말할 것] 사진 레퍼런스의 기준 사진을 Codex 에 참고로 붙여 같은 그림체로 받았다. 새 차종도 같은 방법으로 받는다. 재난지휘차(소형)는 승합형이다(기준 사진 = 사진 레퍼런스 30장의 충북소방 차량). 버스형 현장지휘차 그림은 아직 없다.\n[사진] 블로그 FIRE ALARM 「소방차의 종류 (한국 2)」(기존 교안에 실린 것)."))
 
 # ═════════ 인물 ═════════
-D.add(section("sec-p", "02", "인물 · 복장", "방화복 두 가지(지휘관 · 대원)와 동작 여섯 가지<br>받을 8종 — 구조 · 구급 · 기동복 · 활동복 · 근무복 · 정복", M + "c-handover.jpg"))
+D.add(section("sec-p", "02", "인물 · 복장", "방화복 두 가지(지휘관 · 대원)와 동작 여섯 가지<br>복장 8종 — 지휘관 · 진압 · 구조 · 구급<br>기동복 · 활동복 · 근무복 · 정복", M + "c-handover.jpg"))
 D.add(item("p-cmdr", "02 인물 · 복장", "현장지휘관 — 청록 헬멧 · 형광주황 띠", zsrc("p-cmdr", "w") if have("p-cmdr") else M + "c-cmdr-radio.jpg",
            "장면마다 한 명. 건물을 올려다보거나 무전기를 든 모습.",
            [("헬멧", TEAL, "<b>청록</b> · 챙 없는 둥근 유광 헬멧"), ("띠", ORG, "형광주황 — 소매 2줄 · 가슴 · 밑단 · 무릎 아래"),
@@ -390,16 +399,17 @@ def s_eprops(n, total):
         els += pic("a", x, y, 546, 306, M + k + ".jpg", "%d  %s" % (i + 1, nm), delay=0.08 * i)
     els += D.band("b", "천막 · 깔개 · 상황판이 보이면 '체계가 섰다'는 뜻 — 도착 컷에는 넣지 않는다", 1)
     return D.slide("eprops", els, D.light_bg(n), "[그림] 다수사상자 장면 2 · 4번에서 오려 냄.\n[말할 것] 도착 컷(혼란)과 뒤 컷(체계)의 차이는 소품으로 만든다: 깔개 · 천막 · 상황판 · 구급차 줄.")
-ECUTS = [("mci-1-arrive", "1 도착 — 흩어진 사람들"), ("mci-2-setup", "2 구역 설치 · 안내"), ("mci-3-triage", "3 분류 · 처치"), ("mci-4-transport", "4 의료소 · 이송")]
+ECUTS = [("mci-1-arrive", "1 도착", "구급차 한 대<br>흩어진 사람들<br>지휘관이 방향 지시"), ("mci-2-setup", "2 구역 설치 · 안내", "네 색 깔개를 편다<br>걷는 사람 안내<br>지휘차 도착"),
+         ("mci-3-triage", "3 분류 · 처치", "색마다 환자를 나눈다<br>빨강에 구급대원 둘<br>상황판이 선다"), ("mci-4-transport", "4 의료소 · 이송", "흰 천막 의료소<br>구급차 세 대가 줄<br>빨강부터 비었다")]
 @D.add
 def s_ecuts(n, total):
     els = base(n, total, "05 구급 · 다수사상자", "네 컷이면 혼란이 체계로 바뀌는 과정이 보인다")
-    for i, (k, nm) in enumerate(ECUTS):
+    for i, (k, nm, d) in enumerate(ECUTS):
         x = 110 + (i % 2) * 865; y = 232 + (i // 2) * 326
-        els += pic("a", x, y, 835, 306, M + k + ".jpg", nm, px=100, zoom=1.45, py=55, step=i)
+        els += sidepic("a", x, y, 835, 306, M + k + ".jpg", 420, nm, d, fs=28, step=i)
     els += D.band("b", "버스 · 도로 · 카메라는 네 컷 모두 같다 — 늘어나는 것은 구급차와 질서다", 4)
-    return D.slide("ecuts", els, D.light_bg(n), "[클릭 1~3] 2~4컷 [클릭 4] 결론.\n[그림] Codex $imagegen 으로 받은 장면 4장(2026-12-25 사용자 제공). 칸에는 오른쪽 장면 부분을 키워 보였다 — 원본은 왼쪽 40%가 비어 있다.\n[쓰임] 「다수사상자 현장, 지휘관은 무엇을 세는가」 교안의 장 배경 · 삽화.")
-D.add(waitgrid("e-wait", "05 구급 · 다수사상자", "더 받을 구급 8컷 — 장비 4 · 장면 4", WAIT_E,
+    return D.slide("ecuts", els, D.light_bg(n), "[클릭 1~3] 2~4컷 [클릭 4] 결론.\n[그림] Codex $imagegen 으로 받은 장면 4장(2026-12-25 사용자 제공). 칸에는 왼쪽 빈 곳만 덜어 내고 장면은 위아래를 자르지 않았다 — 원본은 왼쪽 40%가 비어 있다.\n[쓰임] 「다수사상자 현장, 지휘관은 무엇을 세는가」 교안의 장 배경 · 삽화.")
+D.add(waitgrid("e-wait", "05 구급 · 다수사상자", "따로 받은 구급 8컷 — 장비 4 · 장면 4", WAIT_E,
                "장비는 하나씩, 장면은 받은 4컷과 같은 도로 위에 — 그래야 이어 붙는다",
                "[판단] 받은 4장에 없는 것 가운데 구급 교안에서 자주 쓰일 것을 골랐다(주들것 · 장비 세트 · 분류표 · 특수구급차 · 의료소 안 · 구급차 대기 · 헬기 이송 · 병원 인계).\n[주의] 분류표(태그)는 글자 없이 색만. 병원 간판은 녹십자 표시만.\n[확인 필요] 음압 · 특수구급차의 겉모습 구분(사진 레퍼런스 27 · 28장에서도 확인 필요)."))
 # 받을 목록(칸)에 없지만 같은 그림체로 그려 둔 것 — 2026-12-25 사용자 지시("다 넣어줘")
@@ -414,27 +424,29 @@ def s_extra(n, total):
         els += pic("x", x, y, 547, 306, M + k + ".jpg", nm, **kw)
     els += [D.S("xu", 110 + 2 * 577, 232 + 326, 547, 306, PALE, radius=18, stroke=LINE, sw=2, anim="rise"),
             D.T("xt", 140 + 2 * 577, 232 + 326 + 30, 487, 246, "<b>쓰는 법</b><br>그림 보관함에서 「입체 미니어처」로 찾는다.<br>장면 컷은 왼쪽 40%가 비어 있어 제목을 그대로 얹는다.", fs=28, color=INK, weight=500, lh=1.45, valign="middle", anim="fade")]
-    els += D.band("b", "받을 목록에는 없지만 같은 그림체 — 필요한 교안에서 그대로 가져다 쓴다", 1)
+    els += D.band("b", "42컷 목록 밖이지만 같은 그림체 — 필요한 교안에서 그대로 가져다 쓴다", 1)
     return D.slide("extra", els, D.light_bg(n), "[그림] 버스 전복 5컷째 · XVR 훈련실 · 터미널 대피는 「다수사상자 교육」 그림 세션(ChatGPT), 드론 2컷은 Codex $imagegen (2026-12-25).\n[확인 필요] 조명 · 유선 드론은 기종 사진 없이 그린 일반형이다.")
 
 # ═════════ 장면 ═════════
 D.add(section("sec-s", "06", "6컷 장면", "출동부터 정리까지 — 같은 건물 · 같은 카메라로 잇는다", M + "scene-handover.jpg"))
-CUTS = [("scene-enroute", "1 출동"), ("scene-dismount", "2 도착 · 하차"), ("scene-sizeup", "3 상황 파악"), ("scene-entry", "4 진입 · 방수"), ("scene-handover", "5 지휘권 인수인계"), ("scene-overhaul", "6 진화 · 정리")]
+CUTS = [("scene-enroute", "1 출동", "펌프차<br>물탱크차<br>먼 검은 연기"), ("scene-dismount", "2 도착<br>하차", "대원 네 명<br>지휘관 한 명"),
+        ("scene-sizeup", "3 상황<br>파악", "지휘관이<br>올려다보며<br>무전"), ("scene-entry", "4 진입<br>방수", "출입문 열림<br>호스 한 줄<br>펌프 조작"),
+        ("scene-handover", "5 지휘권<br>인수인계", "지휘차 도착<br>지휘관 두 명"), ("scene-overhaul", "6 진화<br>정리", "그을음 · 흰 연기<br>호스 말기")]
 @D.add
 def s_cuts(n, total):
     els = base(n, total, "06 6컷 장면", "여섯 컷이면 한 출동이 처음부터 끝까지 이어진다")
-    for i, (k, nm) in enumerate(CUTS):
+    for i, (k, nm, d) in enumerate(CUTS):
         x = 110 + (i % 3) * 577; y = 232 + (i // 3) * 326
-        els += pic("a", x, y, 546, 306, M + k + ".jpg", nm, px=100, zoom=1.5, py=60, step=0 if i < 3 else 1, delay=0.1 * (i % 3))
+        els += sidepic("a", x, y, 546, 306, M + k + ".jpg", 320, nm, d, step=0 if i < 3 else 1, delay=0.1 * (i % 3))
     els += D.band("b", "한 컷 = 한 행동. 차량 · 사람 수는 컷마다 한두 가지만 바꾼다", 2)
-    return D.slide("cuts", els, D.light_bg(n), "[클릭 1] 4~6컷 [클릭 2] 결론.\n[그림] Codex $imagegen 으로 받은 장면(2026-12-24). 칸에는 오른쪽 장면 부분을 키워 보였다 — 원본은 왼쪽 40%가 비어 있다.")
+    return D.slide("cuts", els, D.light_bg(n), "[클릭 1] 4~6컷 [클릭 2] 결론.\n[그림] Codex $imagegen 으로 받은 장면(2026-12-24). 칸에는 왼쪽 빈 곳만 덜어 내고 장면은 위아래를 자르지 않았다 — 원본은 왼쪽 40%가 비어 있다.")
 
 @D.add
 def s_keep(n, total):
     els = base(n, total, "06 6컷 장면", "건물과 카메라는 그대로, 바뀌는 것만 적는다")
-    for i, (k, nm, d) in enumerate([("scene-sizeup", "3컷", "지휘관 혼자 무전"), ("scene-entry", "4컷", "+ 호스 · 출입문 열림 · 펌프 조작"), ("scene-handover", "5컷", "+ 지휘차 · 지휘관 2명")]):
+    for i, (k, nm, d) in enumerate([("scene-sizeup", "3컷", "지휘관<br>혼자 무전"), ("scene-entry", "4컷", "+ 호스<br>+ 문 열림<br>+ 펌프 조작"), ("scene-handover", "5컷", "+ 지휘차<br>지휘관 두 명")]):
         x = 110 + i * 577
-        els += pic("f", x, 232, 546, 330, M + k + ".jpg", nm + " — " + d, px=100, zoom=1.5, py=55, step=0)
+        els += sidepic("f", x, 232, 546, 330, M + k + ".jpg", 346, nm, d, step=0)
     els += [code("fx", 110, 590, 1700, 176, "Use the attached image as the base. Keep the building, the street, the camera angle, the lighting and the empty left 40% EXACTLY the same.<br>Change only: (1) … (2) …<br>Do not add text. Do not change the art style.", fs=26, step=1, anim="rise", lh=1.4),
             D.T("fn", 110, 796, 1700, 80, "앞 컷의 그림을 <b>첨부</b>하고 이 세 줄로 시작한다. 건물이 달라지면 그 컷만 다시 받는다(최대 3번).", fs=28, color=INK, weight=600, lh=1.35, step=1, anim="rise", delay=0.2)]
     els += D.band("b", "새로 그리지 말고 '앞 컷을 고친다' — 이어지는 장면의 요령은 이것 하나", 2, y=900)
@@ -560,16 +572,16 @@ def s_check(n, total):
 
 @D.add
 def s_next(n, total):
-    els = base(n, total, "다음에 채울 것 · 확인 범위", "지금은 장면 11장 기준 — 품목 그림 %d컷을 받아 채운다" % len(ALL_WAIT))
-    done = sum(have(k) for k, *_ in ALL_WAIT)
-    rows = [("지금", GRN, "화재 장면 7장 + 다수사상자 장면 4장, 거기서 오려 낸 차량 · 인물 · 소품"),
-            ("받을 것", ORG, "차량 8 · 인물 8 · 드론 18 · 구급 8 = %d컷 (받은 것 %d컷)" % (len(ALL_WAIT), done)),
-            ("방법", NAVY, "PC 의 Claude Code 에 지시문 주소 한 줄 → Codex 가 그림 → 채팅에 올리면 교안에 넣음"),
+    done = sum(have(k) for k, *_ in ALL_WAIT); left = len(ALL_WAIT) - done
+    els = base(n, total, "받은 것 · 확인 범위", ("품목 그림 %d컷을 모두 받았다 — 남은 것은 실물 확인 네 가지" % done) if not left else "품목 그림 %d컷 가운데 %d컷이 남았다" % (len(ALL_WAIT), left))
+    rows = [("장면", GRN, "화재 7장 + 다수사상자 4장, 거기서 오려 낸 차량 · 인물 · 소품"),
+            ("품목", GRN, "차량 8 · 인물 8 · 드론 18 · 구급 8 = %d컷 (받은 것 %d컷)" % (len(ALL_WAIT), done)),
+            ("더 받기", NAVY, "PC 의 Claude Code 에 지시문 주소 한 줄 → Codex 가 그림 → 채팅에 올리기"),
             ("확인 필요", RED, "지휘차 색 · 지휘관 띠 근거 · 체크 띠 규격 · 구급차 현행 도색"),
             ("근거", NAVY, "색 · 표기 · 복장은 「소방 레퍼런스 — 차량 · 항공 · 복장 · 계급장 · 헬멧」을 따른다")]
     els += points("p", 110, 250, 1100, rows, gap=124, fs=28)
     els += pic("im", 1250, 250, 560, 600, M + "scene-overhaul.jpg", "6컷 — 진화 · 정리", px=100, zoom=1.9, py=70)
-    els += D.band("b", "그림체는 정해졌다 — 남은 일은 품목을 한 컷씩 같은 문장으로 받는 것", 1)
+    els += D.band("b", "그림은 갖췄다 — 색 · 규격은 실물과 사진 레퍼런스로 확인한 뒤 근거로 쓴다", 1)
     return D.slide("next", els, D.light_bg(n), "[출처] 그림: Codex $imagegen 생성(2026-12-24, 사용자 PC) 7장. 사진: 블로그 FIRE ALARM · ㈜다원 · 한컴라이프케어(기존 사진 레퍼런스 교안에 실린 것).\n[확인 범위] 이 교안의 색 · 각도 · 포인트는 받은 그림을 보고 적은 '그림 기준'이다. 규격 · 법령 근거가 아니다.")
 
 # ───────── Codex 지시문 파일 ─────────
