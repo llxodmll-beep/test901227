@@ -2971,6 +2971,18 @@
   {
    "src": "media/firstin-s-flamea.webp",
    "name": "실기평가표 해설 · 움직이는 불꽃(투명 배경 · 2초 반복)"
+  },
+  {
+   "src": "media/firstin-g-street-w.jpg",
+   "name": "실기평가표 해설 · 넓힌 배경: 빌라 앞(빈 거리)(Codex 생성)"
+  },
+  {
+   "src": "media/firstin-g-entry-w.jpg",
+   "name": "실기평가표 해설 · 넓힌 배경: 진입(Codex 생성)"
+  },
+  {
+   "src": "media/firstin-g-cmd-w.jpg",
+   "name": "실기평가표 해설 · 넓힌 배경: 지휘(Codex 생성)"
   }
  ]
 }

@@ -296,6 +296,7 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 @keyframes a-drop { from { opacity: 0; transform: translate3d(0, -60px, 0); } to { opacity: 1; transform: none; } }
 @keyframes a-left { from { opacity: 0; transform: translate3d(-120px, 0, 0); } to { opacity: 1; transform: none; } }
 @keyframes a-right { from { opacity: 0; transform: translate3d(120px, 0, 0); } to { opacity: 1; transform: none; } }
+@keyframes a-pull { 0% { opacity: 0; transform: translate(var(--pfx, 0px), var(--pfy, 0px)) scale(var(--pfs, 1)); } 8%, 30% { opacity: 1; transform: translate(var(--pfx, 0px), var(--pfy, 0px)) scale(var(--pfs, 1)); } 100% { opacity: 1; transform: none; } }
 @keyframes a-zoom { from { opacity: 0; transform: scale(.72); } to { opacity: 1; transform: none; } }
 @keyframes a-pop { 0% { opacity: 0; transform: scale(.5); } 62% { opacity: 1; transform: scale(1.08); } 100% { opacity: 1; transform: none; } }
 @keyframes a-wipe { from { opacity: 1; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 -20% 0 0); } }
@@ -348,6 +349,7 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 .ts-live .ts-slide.is-active .ts-el[data-anim="left"].in, .ts-live .ts-slide.is-active .ts-el[data-anim="left"].on { animation-name: a-left; }
 .ts-live .ts-slide.is-active .ts-el[data-anim="right"].in, .ts-live .ts-slide.is-active .ts-el[data-anim="right"].on { animation-name: a-right; }
 .ts-live .ts-slide.is-active .ts-el[data-anim="zoom"].in, .ts-live .ts-slide.is-active .ts-el[data-anim="zoom"].on { animation-name: a-zoom; }
+.ts-live .ts-slide.is-active .ts-el[data-anim="pull"].in, .ts-live .ts-slide.is-active .ts-el[data-anim="pull"].on { animation-name: a-pull; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
 .ts-live .ts-slide.is-active .ts-el[data-anim="pop"].in, .ts-live .ts-slide.is-active .ts-el[data-anim="pop"].on { animation-name: a-pop; animation-timing-function: ease-out; }
 .ts-live .ts-slide.is-active .ts-el[data-anim="wipe"].in, .ts-live .ts-slide.is-active .ts-el[data-anim="wipe"].on { animation-name: a-wipe; animation-timing-function: cubic-bezier(.4, .6, .2, 1); }
 .ts-live .ts-slide.is-active .ts-el[data-anim="blur"].in, .ts-live .ts-slide.is-active .ts-el[data-anim="blur"].on { animation-name: a-blur; animation-timing-function: ease; }
