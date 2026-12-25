@@ -605,14 +605,17 @@ SL.append(slide('p1', [plate('arrive', kb='zoom-in')] + [T(96, 330, 400, 60, '1�
 
 els = lhead('1부 평가 방법', '선착대장은 가장 먼저 도착한 지휘관이다', 'arrive')
 els += ftag(88.5, 79, '선착대장(소방위)', w=270, delay=.6) + ftag(59, 74, '가장 먼저 도착한 출동대', '#3A4A63', w=330, delay=.8)
-els += [S(96, 262, 760, 170, CARD, shape='round', radius=16, stroke=LINE, sw=2, anim='fade'),
-        T(124, 276, 300, 40, '누구인가', 26, TEAL, 800, anim='fade'),
-        T(124, 316, 300, 100, '<b style="color:%s">소방위</b>' % OR, 76, INK, 800, lh=1.15),
-        T(400, 312, 436, 100, '119안전센터 · 구조대 · 지역대의<br>출동대를 지휘하는 <b>팀장</b>', 27, INK, 700, lh=1.5, ls=-0.02, delay=0.15)]
+els += [S(96, 262, 760, 170, CARD, shape='round', radius=14, stroke=LINE, sw=2, anim='rise'), S(96, 262, 10, 170, TEAL, shape='rect', radius=0, anim='rise'),
+        T(130, 276, 300, 40, '누구인가', 24, TEAL, 800, anim='rise'),
+        T(130, 316, 300, 100, '<b style="color:%s">소방위</b>' % OR, 76, INK, 800, lh=1.15, anim='rise'),
+        T(400, 312, 436, 100, '119안전센터 · 구조대 · 지역대의<br>출동대를 지휘하는 <b>팀장</b>', 27, INK, 700, lh=1.5, ls=-0.02, anim='rise', delay=0.15)]
 for k, (a, b) in enumerate([('평가의 초점', '신속한 상황대처 · 초기현장 장악 및 보고'), ('평가의 목적', '팀장, 단일 출동대의 장으로서 직무수행능력을 높인다'), ('평가 방식', '<b style="color:%s">실기평가만</b> 본다 — 면접평가 없음' % OR)]):
     y = 446 + k * 142
-    els += [S(96, y, 760, 130, CARD, shape='round', radius=16, stroke=LINE, sw=2, step=k + 1), T(124, y + 14, 700, 40, a, 26, TEAL, 800, step=k + 1),
-            T(124, y + 56, 712, 66, b, 28, INK, 700, lh=1.3, ls=-0.02, step=k + 1)]
+    key = k == 2   # 마지막 칸(실기평가만)이 이 장의 핵심
+    els += [S(96, y, 760, 130, ORL if key else CARD, shape='round', radius=14, stroke=OR if key else LINE, sw=3 if key else 2, step=k + 1, anim='rise'),
+            S(96, y, 10, 130, OR if key else TEAL, shape='rect', radius=0, step=k + 1, anim='rise'),
+            T(130, y + 14, 700, 40, a, 24, OR if key else TEAL, 800, step=k + 1, anim='rise'),
+            T(130, y + 54, 706, 66, b, 29, INK, 700, lh=1.3, ls=-0.02, step=k + 1, anim='rise', delay=.1)]
 els.append(lband('지휘팀이 오기 전 몇 분 —<br>그 시간을 지휘하는 사람을 평가한다', 4, 886))
 SL.append(slide('who', els, '[시간] 2분 · 클릭 4번\n오른쪽 그림 = 가장 먼저 도착한 출동대와 선착대장(미니어처 그림). "선착대장 자격인증의 대상은 소방위, 출동대를 지휘하는 팀장입니다." (클릭) 평가의 초점 — 신속한 상황대처, 초기현장 장악 및 보고. (클릭) 목적. (클릭) 면접 없이 실기평가만. (클릭) 띠.\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 평가과정 설계 ➊ 선착대장, 선착대장 자격인증 과정(교육대상 소방위).\n[확인 필요] 근거로 삼은 운영매뉴얼은 개정안이다(시행일이 정해지지 않음). 확정본이 나오면 숫자 · 표현을 대조한다.', '2분', SEC1))
 
@@ -701,10 +704,13 @@ HOW = [('가상환경 추첨', '5개 가상 재난환경 가운데 <b>1개를 �
 TAGS = [ftag(66, 18, '추첨된 가상 재난환경', '#3A4A63', w=310, step=1, delay=.3), ftag(69.7, 72.5, '무전으로 말한다', w=250, step=2, delay=.3), ftag(65.2, 42, '돌발 위기 상황', OR, w=240, step=3, delay=.3), []]
 for k, (a, b) in enumerate(HOW):
     y = 262 + k * 156
-    els.append(S(96, y, 760, 146, CARD, shape='round', radius=16, stroke=LINE, sw=2, step=k + 1))
-    els.append(S(116, y + 14, 40, 40, INK, str(k + 1), 26, '#FFFFFF', shape='ellipse', radius=20, step=k + 1))
-    els.append(T(170, y + 12, 660, 44, a, 30, INK, 800, step=k + 1))
-    els.append(T(120, y + 62, 716, 80, b, 24, SUB, 600, lh=1.4, ls=-0.03, step=k + 1))
+    key = k == 2   # 돌발 상황 = 주황
+    els.append(S(96, y, 760, 146, ORL if key else CARD, shape='round', radius=14, stroke=OR if key else LINE, sw=3 if key else 2, step=k + 1, anim='rise'))
+    els.append(S(96, y, 10, 146, OR if key else INK, shape='rect', radius=0, step=k + 1, anim='rise'))
+    els.append(S(126, y + 14, 40, 40, OR if key else INK, shape='ellipse', radius=20, step=k + 1, anim='pop', delay=.15))
+    els.append(T(126, y + 15, 40, 38, str(k + 1), 26, '#FFFFFF', 800, 'center', lh=1.4, step=k + 1, anim='pop', delay=.15))
+    els.append(T(180, y + 12, 650, 44, a, 30, OR if key else INK, 800, step=k + 1, anim='rise'))
+    els.append(T(130, y + 62, 706, 80, b, 24, SUB, 600, lh=1.4, ls=-0.03, step=k + 1, anim='rise', delay=.1))
     els += TAGS[k]
 els.append(lband('말하지 않은 판단은 평가관에게 보이지 않는다<br>— 무전으로 말해야 점수다', 5, 890))
 SL.append(slide('how', els, '[시간] 3분 · 클릭 5번\n(클릭) 가상환경 5개 중 1개 추첨. (클릭) VR 화면 · 무전 음성으로 관찰, 음성 인터뷰는 상호 블라인드. (클릭) 돌발 위기 상황 부여. (클릭) 실기평가관 3명 이상. (클릭) 띠.\n"머릿속으로만 판단하면 평가관은 알 수 없습니다. 오늘 3부에서 장면마다 무전 예시를 함께 보는 이유입니다."\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 제5장 인증평가 공통사항(가상재난 시뮬레이션 평가방법, 평가관 구성). 가상환경 다섯 가지는 매뉴얼의 예시다.', '3분', SEC1))
@@ -832,11 +838,12 @@ TG4 = [ftag(69.7, 72.5, '① 본 것을 보고한다', w=290, step=1, delay=.3),
        ftag(87.5, 68, '③ 지시하고 확인한다', '#3A4A63', w=300, step=3, delay=.3), ftag(66, 27, '④ 구하고, 지킨다', OR, w=270, step=4, delay=.3)]
 for k, i in enumerate(ST4):
     y = 262 + k * 156
-    els.append(S(96, y, 760, 146, CARD, shape='round', radius=16, stroke=OR, sw=3, step=k + 1))
-    els.append(T(124, y + 12, 560, 40, '<span style="color:%s">★</span> %s %s' % (OR, CIRC[i['g'] - 1], GROUPS[i['g'] - 1][1]), 25, SUB, 700, step=k + 1))
-    els.append(T(686, y + 6, 150, 50, '10<span style="font-size:26px">점</span>', 40, OR, 800, 'right', step=k + 1))
-    els.append(T(124, y + 50, 712, 48, i['name'], 33, INK, 800, lh=1.25, ls=-0.03, step=k + 1))
-    els.append(T(124, y + 100, 712, 40, WHY[k], 26, TEAL, 700, step=k + 1))
+    els.append(S(96, y, 760, 146, CARD, shape='round', radius=14, stroke=LINE, sw=2, step=k + 1, anim='rise'))
+    els.append(S(96, y, 10, 146, OR, shape='rect', radius=0, step=k + 1, anim='rise'))
+    els.append(T(130, y + 12, 560, 40, '<span style="color:%s">★</span> %s %s' % (OR, CIRC[i['g'] - 1], GROUPS[i['g'] - 1][1]), 25, SUB, 700, step=k + 1, anim='rise'))
+    els.append(T(686, y + 6, 150, 50, '<span data-count="10">10</span><span style="font-size:26px">점</span>', 40, OR, 800, 'right', step=k + 1, anim='rise'))
+    els.append(T(130, y + 50, 706, 48, i['name'], 33, INK, 800, lh=1.25, ls=-0.03, step=k + 1, anim='rise'))
+    els.append(T(130, y + 100, 706, 40, WHY[k], 26, TEAL, 700, step=k + 1, anim='rise', delay=.1))
     els += TG4[k]
 els.append(lband('4개 × 10점 = 40점 — 그리고 하나라도<br>과반수 최저점이면 불합격', 5, 890))
 SL.append(slide('star4', els, '[시간] 3분 · 클릭 5번\n(클릭) ② 최초 상황평가 및 보고. (클릭) ③ 전술 우선순위 관리 및 대응. (클릭) ③ 출동대 임무 지시 및 진행상황 관리. (클릭) ③ 인명구조 적절성 및 대원 안전관리. (클릭) 띠.\n카드 아래 청록색 한 줄은 지표의 뜻을 강사가 풀어 쓴 말이다(문서의 표현이 아님).\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 평가세부지표(주요행동지표 4개) · 합격기준.', '3분', SEC2))
