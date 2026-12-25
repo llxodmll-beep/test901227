@@ -278,7 +278,7 @@
      "w": 800,
      "h": 50,
      "html": "기존 「소방 레퍼런스」 157장 — 사진 · 근거",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -325,7 +325,7 @@
      "w": 800,
      "h": 50,
      "html": "이 교안 — 같은 펌프차를 입체 미니어처로",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -598,7 +598,7 @@
      "w": 590,
      "h": 74,
      "html": "위에서 비스듬히 내려다본 등각(약 35°)",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -637,7 +637,7 @@
      "w": 590,
      "h": 74,
      "html": "점토 모형 같은 3D · 외곽선 없음",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -676,7 +676,7 @@
      "w": 590,
      "h": 74,
      "html": "도로 · 인도가 잘린 미니어처 판 위",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -715,7 +715,7 @@
      "w": 590,
      "h": 74,
      "html": "하늘색 → 연보라, 아래는 옅은 회색",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -754,7 +754,7 @@
      "w": 590,
      "h": 74,
      "html": "<b>왼쪽 40% 는 비운다</b>(글자 자리)",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -793,7 +793,7 @@
      "w": 590,
      "h": 74,
      "html": "차량의 119 만. 간판 · 이름표 없음",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -1116,7 +1116,7 @@
      "w": 350,
      "h": 142,
      "html": "\"keep the left 40% of the frame empty: plain sky and plain road\"",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -1155,7 +1155,7 @@
      "w": 350,
      "h": 142,
      "html": "표지 · 장 구분 · 한 문장 장의 전면 배경",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -1194,7 +1194,7 @@
      "w": 350,
      "h": 142,
      "html": "차량 · 연기가 왼쪽으로 넘어오면 다시 받는다",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -1233,7 +1233,7 @@
      "w": 350,
      "h": 142,
      "html": "글이 오른쪽이면 \"right 40%\" 로 바꾼다",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -2186,13 +2186,13 @@
      "id": "ss-094",
      "type": "text",
      "x": 110,
-     "y": 590,
-     "w": 760,
-     "h": 120,
+     "y": 596,
+     "w": 800,
+     "h": 150,
      "html": "지금 있는 3종 — 펌프차 · 물탱크차 · 지휘차<br>받을 8종 — 사다리 · 굴절 · 구조 · 구급 · 화학 · 지휘버스 · 헬기 · 소방정",
-     "fs": 30,
-     "color": "#4A5A75",
-     "weight": 500,
+     "fs": 34,
+     "color": "#1B2B44",
+     "weight": 600,
      "align": "left",
      "lh": 1.4,
      "anim": "rise",
@@ -2391,7 +2391,7 @@
      "w": 890,
      "h": 84,
      "html": "화재진압에 가장 먼저 나가는 주력 차량. 모든 장면의 기본 차량.",
-     "fs": 28,
+     "fs": 30,
      "color": "#0B1B33",
      "weight": 700,
      "align": "left",
@@ -2427,7 +2427,7 @@
      "w": 720,
      "h": 74,
      "html": "소방주황 + 노랑 · 빨강 체크 띠(아래 · 위 두 줄)",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -2466,7 +2466,7 @@
      "w": 720,
      "h": 74,
      "html": "은색 셔터 2칸, 빨간 기울임 숫자 119",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -2505,7 +2505,7 @@
      "w": 720,
      "h": 74,
      "html": "빨간 경광등 바, 접은 사다리 · 흡수관",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -2544,7 +2544,7 @@
      "w": 720,
      "h": 74,
      "html": "셔터를 열면 계기판 · 방수구(4컷 진입 장면)",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -2789,7 +2789,7 @@
      "w": 890,
      "h": 84,
      "html": "펌프차에 물을 대 주는 차량. 펌프차 뒤 · 옆에 한 대 더 세울 때 쓴다.",
-     "fs": 28,
+     "fs": 30,
      "color": "#0B1B33",
      "weight": 700,
      "align": "left",
@@ -2825,7 +2825,7 @@
      "w": 720,
      "h": 74,
      "html": "주황 둥근 탱크가 차 길이의 대부분",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -2864,7 +2864,7 @@
      "w": 720,
      "h": 74,
      "html": "뒤 2축(바퀴 3줄) — 펌프차보다 길다",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -2903,7 +2903,7 @@
      "w": 720,
      "h": 74,
      "html": "탱크 아래에 낮은 은색 셔터, 119",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -2942,7 +2942,7 @@
      "w": 720,
      "h": 74,
      "html": "지붕에 사다리가 없고 탱크 뚜껑이 보인다",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -3187,7 +3187,7 @@
      "w": 830,
      "h": 84,
      "html": "지휘관이 타고 오는 차량. 지휘권 인수인계 장면(5컷)에 한 번 나온다.",
-     "fs": 28,
+     "fs": 30,
      "color": "#0B1B33",
      "weight": 700,
      "align": "left",
@@ -3223,7 +3223,7 @@
      "w": 660,
      "h": 74,
      "html": "승합형 · 지붕에 경광등 바와 안테나 상자",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -3262,7 +3262,7 @@
      "w": 660,
      "h": 74,
      "html": "적색 + 흰 띠 + 119(받은 그림 그대로)",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -3301,7 +3301,7 @@
      "w": 660,
      "h": 74,
      "html": "<b>현행 지휘차 색은 사진 레퍼런스에서도 확인 필요</b>",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -3340,7 +3340,7 @@
      "w": 660,
      "h": 74,
      "html": "실차 사진을 받으면 그 색으로 다시 그린다",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -3573,7 +3573,7 @@
      "y": 242,
      "w": 382,
      "h": 234,
-     "src": "media/iso/obj-aerial.jpg",
+     "src": "media/iso/objz-aerial.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -3587,7 +3587,7 @@
      "w": 374,
      "h": 52,
      "html": "고가사다리차",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -3621,7 +3621,7 @@
      "y": 242,
      "w": 382,
      "h": 234,
-     "src": "media/iso/obj-snorkel.jpg",
+     "src": "media/iso/objz-snorkel.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -3635,7 +3635,7 @@
      "w": 374,
      "h": 52,
      "html": "굴절차",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -3669,7 +3669,7 @@
      "y": 242,
      "w": 382,
      "h": 234,
-     "src": "media/iso/obj-rescue.jpg",
+     "src": "media/iso/objz-rescue.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -3683,7 +3683,7 @@
      "w": 374,
      "h": 52,
      "html": "구조공작차",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -3717,7 +3717,7 @@
      "y": 242,
      "w": 382,
      "h": 234,
-     "src": "media/iso/obj-amb.jpg",
+     "src": "media/iso/objz-amb.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -3731,7 +3731,7 @@
      "w": 374,
      "h": 52,
      "html": "119 구급차",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -3765,7 +3765,7 @@
      "y": 574,
      "w": 382,
      "h": 234,
-     "src": "media/iso/obj-chem.jpg",
+     "src": "media/iso/objz-chem.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -3779,7 +3779,7 @@
      "w": 374,
      "h": 52,
      "html": "화학차",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -3813,7 +3813,7 @@
      "y": 574,
      "w": 382,
      "h": 234,
-     "src": "media/iso/obj-cmdbus.jpg",
+     "src": "media/iso/objz-cmdbus.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -3827,7 +3827,7 @@
      "w": 374,
      "h": 52,
      "html": "현장지휘차(버스)",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -3861,7 +3861,7 @@
      "y": 574,
      "w": 382,
      "h": 234,
-     "src": "media/iso/obj-heli.jpg",
+     "src": "media/iso/objz-heli.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -3875,7 +3875,7 @@
      "w": 374,
      "h": 52,
      "html": "소방헬기",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -3909,7 +3909,7 @@
      "y": 574,
      "w": 382,
      "h": 234,
-     "src": "media/iso/obj-boat.jpg",
+     "src": "media/iso/objz-boat.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -3923,7 +3923,7 @@
      "w": 374,
      "h": 52,
      "html": "소방정",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -4113,13 +4113,13 @@
      "id": "ss-174",
      "type": "text",
      "x": 110,
-     "y": 590,
-     "w": 760,
-     "h": 120,
+     "y": 596,
+     "w": 800,
+     "h": 150,
      "html": "방화복 두 가지(지휘관 · 대원)와 동작 여섯 가지<br>받을 8종 — 구조 · 구급 · 기동복 · 활동복 · 근무복 · 정복",
-     "fs": 30,
-     "color": "#4A5A75",
-     "weight": 500,
+     "fs": 34,
+     "color": "#1B2B44",
+     "weight": 600,
      "align": "left",
      "lh": 1.4,
      "anim": "rise",
@@ -4304,7 +4304,7 @@
      "y": 242,
      "w": 540,
      "h": 620,
-     "src": "media/iso/c-cmdr-radio.jpg",
+     "src": "media/iso/objw-p-cmdr.jpg",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -4317,8 +4317,8 @@
      "y": 232,
      "w": 1090,
      "h": 84,
-     "html": "장면마다 한 명. 건물을 올려다보거나 무전기를 든 뒷모습 · 옆모습.",
-     "fs": 28,
+     "html": "장면마다 한 명. 건물을 올려다보거나 무전기를 든 모습.",
+     "fs": 30,
      "color": "#0B1B33",
      "weight": 700,
      "align": "left",
@@ -4354,7 +4354,7 @@
      "w": 920,
      "h": 74,
      "html": "<b>청록</b> · 챙 없는 둥근 유광 헬멧",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -4393,7 +4393,7 @@
      "w": 920,
      "h": 74,
      "html": "형광주황 — 소매 2줄 · 가슴 · 밑단 · 무릎 아래",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -4432,7 +4432,7 @@
      "w": 920,
      "h": 74,
      "html": "검정 멜빵 + 은색 공기통, 손에 무전기",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -4471,7 +4471,7 @@
      "w": 920,
      "h": 74,
      "html": "차량 앞 도로 가운데 — 화면 아래 중앙",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -4716,7 +4716,7 @@
      "w": 890,
      "h": 84,
      "html": "두세 명이 함께 움직인다. 얼굴은 작게, 이름표는 없다.",
-     "fs": 28,
+     "fs": 30,
      "color": "#0B1B33",
      "weight": 700,
      "align": "left",
@@ -4752,7 +4752,7 @@
      "w": 720,
      "h": 74,
      "html": "검정 유광 · 챙 없는 둥근 셸",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -4791,7 +4791,7 @@
      "w": 720,
      "h": 74,
      "html": "형광연두 — 소매 · 가슴 · 밑단 · 무릎 아래",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -4830,7 +4830,7 @@
      "w": 720,
      "h": 74,
      "html": "등에 은색 공기통, 검정 장갑 · 장화",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -4869,7 +4869,7 @@
      "w": 720,
      "h": 74,
      "html": "뛰지 않고 빠르게 걷는 자세",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -5116,7 +5116,7 @@
      "w": 526,
      "h": 50,
      "html": "1  하차",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -5164,7 +5164,7 @@
      "w": 526,
      "h": 50,
      "html": "2  이동",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -5212,7 +5212,7 @@
      "w": 526,
      "h": 50,
      "html": "3  호스 끌고 진입",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -5260,7 +5260,7 @@
      "w": 526,
      "h": 50,
      "html": "4  펌프 조작",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -5308,7 +5308,7 @@
      "w": 526,
      "h": 50,
      "html": "5  지휘권 인수인계",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -5356,7 +5356,7 @@
      "w": 526,
      "h": 50,
      "html": "6  호스 정리",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -5518,7 +5518,7 @@
      "y": 116,
      "w": 1700,
      "h": 90,
-     "html": "받을 인물 8종 — 복장은 사진 레퍼런스 그대로",
+     "html": "인물 여덟 가지 — 복장은 사진 레퍼런스 그대로",
      "fs": 54,
      "color": "#0B1B33",
      "weight": 800,
@@ -5532,14 +5532,14 @@
      "type": "shape",
      "x": 110,
      "y": 232,
-     "w": 402,
-     "h": 308,
+     "w": 198,
+     "h": 640,
      "shape": "round",
      "fill": "#FFFFFF",
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "radius": 18,
+     "radius": 16,
      "stroke": "#B8C2D3",
      "sw": 2,
      "anim": "rise",
@@ -5548,11 +5548,11 @@
     {
      "id": "ci-232",
      "type": "image",
-     "x": 120,
-     "y": 242,
-     "w": 382,
-     "h": 234,
-     "src": "media/iso/obj-p-cmdr.jpg",
+     "x": 118,
+     "y": 240,
+     "w": 182,
+     "h": 440,
+     "src": "media/iso/objz-p-cmdr.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -5561,358 +5561,486 @@
     {
      "id": "cn-233",
      "type": "text",
-     "x": 124,
-     "y": 478,
-     "w": 374,
+     "x": 114,
+     "y": 690,
+     "w": 190,
      "h": 52,
      "html": "현장지휘관",
-     "fs": 26,
+     "fs": 30,
      "color": "#0B1B33",
      "weight": 800,
-     "align": "left",
+     "align": "center",
      "lh": 1.1,
      "valign": "middle",
      "anim": "fade",
      "delay": 0.0
     },
     {
-     "id": "c-234",
+     "id": "ck-234",
+     "type": "text",
+     "x": 114,
+     "y": 746,
+     "w": 190,
+     "h": 110,
+     "html": "청록 헬멧<br>주황 띠",
+     "fs": 26,
+     "color": "#1B2B44",
+     "weight": 600,
+     "align": "center",
+     "lh": 1.35,
+     "anim": "fade",
+     "delay": 0.0
+    },
+    {
+     "id": "c-235",
      "type": "shape",
-     "x": 542,
+     "x": 324,
      "y": 232,
-     "w": 402,
-     "h": 308,
+     "w": 198,
+     "h": 640,
      "shape": "round",
      "fill": "#FFFFFF",
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "radius": 18,
+     "radius": 16,
      "stroke": "#B8C2D3",
      "sw": 2,
      "anim": "rise",
      "delay": 0.06
     },
     {
-     "id": "ci-235",
+     "id": "ci-236",
      "type": "image",
-     "x": 552,
-     "y": 242,
-     "w": 382,
-     "h": 234,
-     "src": "media/iso/obj-p-crew.jpg",
+     "x": 332,
+     "y": 240,
+     "w": 182,
+     "h": 440,
+     "src": "media/iso/objz-p-crew.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
      "delay": 0.06
     },
     {
-     "id": "cn-236",
+     "id": "cn-237",
      "type": "text",
-     "x": 556,
-     "y": 478,
-     "w": 374,
+     "x": 328,
+     "y": 690,
+     "w": 190,
      "h": 52,
      "html": "진압대원",
-     "fs": 26,
+     "fs": 30,
      "color": "#0B1B33",
      "weight": 800,
-     "align": "left",
+     "align": "center",
      "lh": 1.1,
      "valign": "middle",
      "anim": "fade",
      "delay": 0.06
     },
     {
-     "id": "c-237",
+     "id": "ck-238",
+     "type": "text",
+     "x": 328,
+     "y": 746,
+     "w": 190,
+     "h": 110,
+     "html": "검정 헬멧<br>연두 띠",
+     "fs": 26,
+     "color": "#1B2B44",
+     "weight": 600,
+     "align": "center",
+     "lh": 1.35,
+     "anim": "fade",
+     "delay": 0.06
+    },
+    {
+     "id": "c-239",
      "type": "shape",
-     "x": 974,
+     "x": 538,
      "y": 232,
-     "w": 402,
-     "h": 308,
+     "w": 198,
+     "h": 640,
      "shape": "round",
      "fill": "#FFFFFF",
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "radius": 18,
+     "radius": 16,
      "stroke": "#B8C2D3",
      "sw": 2,
      "anim": "rise",
      "delay": 0.12
     },
     {
-     "id": "ci-238",
+     "id": "ci-240",
      "type": "image",
-     "x": 984,
-     "y": 242,
-     "w": 382,
-     "h": 234,
-     "src": "media/iso/obj-p-rescue.jpg",
+     "x": 546,
+     "y": 240,
+     "w": 182,
+     "h": 440,
+     "src": "media/iso/objz-p-rescue.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
      "delay": 0.12
     },
     {
-     "id": "cn-239",
+     "id": "cn-241",
      "type": "text",
-     "x": 988,
-     "y": 478,
-     "w": 374,
+     "x": 542,
+     "y": 690,
+     "w": 190,
      "h": 52,
      "html": "구조대원",
-     "fs": 26,
+     "fs": 30,
      "color": "#0B1B33",
      "weight": 800,
-     "align": "left",
+     "align": "center",
      "lh": 1.1,
      "valign": "middle",
      "anim": "fade",
      "delay": 0.12
     },
     {
-     "id": "c-240",
-     "type": "shape",
-     "x": 1406,
-     "y": 232,
-     "w": 402,
-     "h": 308,
-     "shape": "round",
-     "fill": "#FFFFFF",
-     "html": "",
-     "fs": 26,
-     "color": "#FFFFFF",
-     "radius": 18,
-     "stroke": "#B8C2D3",
-     "sw": 2,
-     "anim": "rise",
-     "delay": 0.18
-    },
-    {
-     "id": "ci-241",
-     "type": "image",
-     "x": 1416,
-     "y": 242,
-     "w": 382,
-     "h": 234,
-     "src": "media/iso/obj-p-ems.jpg",
-     "fit": "cover",
-     "radius": 10,
-     "anim": "zoom",
-     "delay": 0.18
-    },
-    {
-     "id": "cn-242",
+     "id": "ck-242",
      "type": "text",
-     "x": 1420,
-     "y": 478,
-     "w": 374,
-     "h": 52,
-     "html": "구급대원",
+     "x": 542,
+     "y": 746,
+     "w": 190,
+     "h": 110,
+     "html": "하네스<br>로프",
      "fs": 26,
-     "color": "#0B1B33",
-     "weight": 800,
-     "align": "left",
-     "lh": 1.1,
-     "valign": "middle",
+     "color": "#1B2B44",
+     "weight": 600,
+     "align": "center",
+     "lh": 1.35,
      "anim": "fade",
-     "delay": 0.18
+     "delay": 0.12
     },
     {
      "id": "c-243",
      "type": "shape",
-     "x": 110,
-     "y": 564,
-     "w": 402,
-     "h": 308,
+     "x": 752,
+     "y": 232,
+     "w": 198,
+     "h": 640,
      "shape": "round",
      "fill": "#FFFFFF",
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "radius": 18,
+     "radius": 16,
      "stroke": "#B8C2D3",
      "sw": 2,
      "anim": "rise",
-     "delay": 0.24
+     "delay": 0.18
     },
     {
      "id": "ci-244",
      "type": "image",
-     "x": 120,
-     "y": 574,
-     "w": 382,
-     "h": 234,
-     "src": "media/iso/obj-p-mobile.jpg",
+     "x": 760,
+     "y": 240,
+     "w": 182,
+     "h": 440,
+     "src": "media/iso/objz-p-ems.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
-     "delay": 0.24
+     "delay": 0.18
     },
     {
      "id": "cn-245",
      "type": "text",
-     "x": 124,
-     "y": 810,
-     "w": 374,
+     "x": 756,
+     "y": 690,
+     "w": 190,
      "h": 52,
-     "html": "기동복",
-     "fs": 26,
+     "html": "구급대원",
+     "fs": 30,
      "color": "#0B1B33",
      "weight": 800,
-     "align": "left",
+     "align": "center",
+     "lh": 1.1,
+     "valign": "middle",
+     "anim": "fade",
+     "delay": 0.18
+    },
+    {
+     "id": "ck-246",
+     "type": "text",
+     "x": 756,
+     "y": 746,
+     "w": 190,
+     "h": 110,
+     "html": "흰 헬멧<br>구급가방",
+     "fs": 26,
+     "color": "#1B2B44",
+     "weight": 600,
+     "align": "center",
+     "lh": 1.35,
+     "anim": "fade",
+     "delay": 0.18
+    },
+    {
+     "id": "c-247",
+     "type": "shape",
+     "x": 966,
+     "y": 232,
+     "w": 198,
+     "h": 640,
+     "shape": "round",
+     "fill": "#FFFFFF",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "radius": 16,
+     "stroke": "#B8C2D3",
+     "sw": 2,
+     "anim": "rise",
+     "delay": 0.24
+    },
+    {
+     "id": "ci-248",
+     "type": "image",
+     "x": 974,
+     "y": 240,
+     "w": 182,
+     "h": 440,
+     "src": "media/iso/objz-p-mobile.jpg",
+     "fit": "cover",
+     "radius": 10,
+     "anim": "zoom",
+     "delay": 0.24
+    },
+    {
+     "id": "cn-249",
+     "type": "text",
+     "x": 970,
+     "y": 690,
+     "w": 190,
+     "h": 52,
+     "html": "기동복",
+     "fs": 30,
+     "color": "#0B1B33",
+     "weight": 800,
+     "align": "center",
      "lh": 1.1,
      "valign": "middle",
      "anim": "fade",
      "delay": 0.24
     },
     {
-     "id": "c-246",
+     "id": "ck-250",
+     "type": "text",
+     "x": 970,
+     "y": 746,
+     "w": 190,
+     "h": 110,
+     "html": "주황 + 남색<br>긴소매",
+     "fs": 26,
+     "color": "#1B2B44",
+     "weight": 600,
+     "align": "center",
+     "lh": 1.35,
+     "anim": "fade",
+     "delay": 0.24
+    },
+    {
+     "id": "c-251",
      "type": "shape",
-     "x": 542,
-     "y": 564,
-     "w": 402,
-     "h": 308,
+     "x": 1180,
+     "y": 232,
+     "w": 198,
+     "h": 640,
      "shape": "round",
      "fill": "#FFFFFF",
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "radius": 18,
+     "radius": 16,
      "stroke": "#B8C2D3",
      "sw": 2,
      "anim": "rise",
      "delay": 0.3
     },
     {
-     "id": "ci-247",
+     "id": "ci-252",
      "type": "image",
-     "x": 552,
-     "y": 574,
-     "w": 382,
-     "h": 234,
-     "src": "media/iso/obj-p-active.jpg",
+     "x": 1188,
+     "y": 240,
+     "w": 182,
+     "h": 440,
+     "src": "media/iso/objz-p-active.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
      "delay": 0.3
     },
     {
-     "id": "cn-248",
+     "id": "cn-253",
      "type": "text",
-     "x": 556,
-     "y": 810,
-     "w": 374,
+     "x": 1184,
+     "y": 690,
+     "w": 190,
      "h": 52,
      "html": "활동복",
-     "fs": 26,
+     "fs": 30,
      "color": "#0B1B33",
      "weight": 800,
-     "align": "left",
+     "align": "center",
      "lh": 1.1,
      "valign": "middle",
      "anim": "fade",
      "delay": 0.3
     },
     {
-     "id": "c-249",
+     "id": "ck-254",
+     "type": "text",
+     "x": 1184,
+     "y": 746,
+     "w": 190,
+     "h": 110,
+     "html": "주황<br>반소매",
+     "fs": 26,
+     "color": "#1B2B44",
+     "weight": 600,
+     "align": "center",
+     "lh": 1.35,
+     "anim": "fade",
+     "delay": 0.3
+    },
+    {
+     "id": "c-255",
      "type": "shape",
-     "x": 974,
-     "y": 564,
-     "w": 402,
-     "h": 308,
+     "x": 1394,
+     "y": 232,
+     "w": 198,
+     "h": 640,
      "shape": "round",
      "fill": "#FFFFFF",
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "radius": 18,
+     "radius": 16,
      "stroke": "#B8C2D3",
      "sw": 2,
      "anim": "rise",
      "delay": 0.36
     },
     {
-     "id": "ci-250",
+     "id": "ci-256",
      "type": "image",
-     "x": 984,
-     "y": 574,
-     "w": 382,
-     "h": 234,
-     "src": "media/iso/obj-p-duty.jpg",
+     "x": 1402,
+     "y": 240,
+     "w": 182,
+     "h": 440,
+     "src": "media/iso/objz-p-duty.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
      "delay": 0.36
     },
     {
-     "id": "cn-251",
+     "id": "cn-257",
      "type": "text",
-     "x": 988,
-     "y": 810,
-     "w": 374,
+     "x": 1398,
+     "y": 690,
+     "w": 190,
      "h": 52,
      "html": "근무복",
-     "fs": 26,
+     "fs": 30,
      "color": "#0B1B33",
      "weight": 800,
-     "align": "left",
+     "align": "center",
      "lh": 1.1,
      "valign": "middle",
      "anim": "fade",
      "delay": 0.36
     },
     {
-     "id": "c-252",
+     "id": "ck-258",
+     "type": "text",
+     "x": 1398,
+     "y": 746,
+     "w": 190,
+     "h": 110,
+     "html": "셔츠<br>넥타이",
+     "fs": 26,
+     "color": "#1B2B44",
+     "weight": 600,
+     "align": "center",
+     "lh": 1.35,
+     "anim": "fade",
+     "delay": 0.36
+    },
+    {
+     "id": "c-259",
      "type": "shape",
-     "x": 1406,
-     "y": 564,
-     "w": 402,
-     "h": 308,
+     "x": 1608,
+     "y": 232,
+     "w": 198,
+     "h": 640,
      "shape": "round",
      "fill": "#FFFFFF",
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "radius": 18,
+     "radius": 16,
      "stroke": "#B8C2D3",
      "sw": 2,
      "anim": "rise",
      "delay": 0.42
     },
     {
-     "id": "ci-253",
+     "id": "ci-260",
      "type": "image",
-     "x": 1416,
-     "y": 574,
-     "w": 382,
-     "h": 234,
-     "src": "media/iso/obj-p-dress.jpg",
+     "x": 1616,
+     "y": 240,
+     "w": 182,
+     "h": 440,
+     "src": "media/iso/objz-p-dress.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
      "delay": 0.42
     },
     {
-     "id": "cn-254",
+     "id": "cn-261",
      "type": "text",
-     "x": 1420,
-     "y": 810,
-     "w": 374,
+     "x": 1612,
+     "y": 690,
+     "w": 190,
      "h": 52,
      "html": "정복",
-     "fs": 26,
+     "fs": 30,
      "color": "#0B1B33",
      "weight": 800,
-     "align": "left",
+     "align": "center",
      "lh": 1.1,
      "valign": "middle",
      "anim": "fade",
      "delay": 0.42
     },
     {
-     "id": "b-255",
+     "id": "ck-262",
+     "type": "text",
+     "x": 1612,
+     "y": 746,
+     "w": 190,
+     "h": 110,
+     "html": "짙은 정복<br>정모",
+     "fs": 26,
+     "color": "#1B2B44",
+     "weight": 600,
+     "align": "center",
+     "lh": 1.35,
+     "anim": "fade",
+     "delay": 0.42
+    },
+    {
+     "id": "b-263",
      "type": "shape",
      "x": 110,
      "y": 900,
@@ -5929,7 +6057,7 @@
      "dur": 0.7
     },
     {
-     "id": "b-256",
+     "id": "b-264",
      "type": "text",
      "x": 140,
      "y": 900,
@@ -5973,7 +6101,7 @@
      }
     ]
    },
-   "notes": "[사진] ㈜다원 상품 사진 · 기존 교안 008 그림(사진 레퍼런스 교안에 실린 것).\n[기동복] 주황 몸판 + 남색 칼라 · 어깨 · 옆판 · 소매 끝, 왼팔 소방 엠블럼 · 오른팔 태극기 KOREA, 등판 「소방 119」(2026-12-22 사용자 결정).\n[확인 필요] 구조대원 헬멧: 소방청 2021 = 적색 · 형광오렌지, 구급대원 = 흰색.\n[상태] 이 장의 8칸 중 8칸이 이 그림체 그림. 나머지는 기존 레퍼런스의 기준 사진(흐리게)이며, tools/iso-ref/codex-지시문.md 로 받아 넣는다.",
+   "notes": "[그림] Codex $imagegen 으로 받은 인물 8종(2026-12-25). 칸에는 인물 둘레로 오려 키워 보였다 — 원본(obj-p-*.jpg)은 16:9 그대로 있다.\n[주의] 칸 아래 두 줄은 이 그림에 보이는 특징을 적은 것이다(규정 요약 아님). 복장의 근거는 사진 레퍼런스 교안에서 확인한다.\n[확인 필요] 구조대원 헬멧 색 · 근무복 셔츠 색은 사진 레퍼런스와 대조하지 않았다.\n[상태] 8칸 중 8칸이 이 그림체 그림.",
    "tr": "morph"
   },
   {
@@ -6058,7 +6186,7 @@
      "html": ""
     },
     {
-     "id": "sk-257",
+     "id": "sk-265",
      "type": "text",
      "x": 110,
      "y": 300,
@@ -6073,7 +6201,7 @@
      "anim": "rise"
     },
     {
-     "id": "st-258",
+     "id": "st-266",
      "type": "text",
      "x": 110,
      "y": 470,
@@ -6089,23 +6217,23 @@
      "dur": 0.6
     },
     {
-     "id": "ss-259",
+     "id": "ss-267",
      "type": "text",
      "x": 110,
-     "y": 590,
-     "w": 760,
-     "h": 120,
+     "y": 596,
+     "w": 800,
+     "h": 150,
      "html": "같은 건물을 끝까지 쓴다 — 바뀌는 것은 불과 연기뿐",
-     "fs": 30,
-     "color": "#4A5A75",
-     "weight": 500,
+     "fs": 34,
+     "color": "#1B2B44",
+     "weight": 600,
      "align": "left",
      "lh": 1.4,
      "anim": "rise",
      "delay": 0.2
     },
     {
-     "id": "sp-260",
+     "id": "sp-268",
      "type": "shape",
      "x": 960,
      "y": 232,
@@ -6121,7 +6249,7 @@
      "sw": 2
     },
     {
-     "id": "sp-261",
+     "id": "sp-269",
      "type": "image",
      "x": 970,
      "y": 242,
@@ -6245,7 +6373,7 @@
      "html": ""
     },
     {
-     "id": "h17-262",
+     "id": "h17-270",
      "type": "text",
      "x": 110,
      "y": 116,
@@ -6261,7 +6389,7 @@
      "dur": 0.6
     },
     {
-     "id": "f-263",
+     "id": "f-271",
      "type": "shape",
      "x": 110,
      "y": 232,
@@ -6279,7 +6407,7 @@
      "delay": 0
     },
     {
-     "id": "f-264",
+     "id": "f-272",
      "type": "image",
      "x": 120,
      "y": 242,
@@ -6294,14 +6422,14 @@
      "delay": 0
     },
     {
-     "id": "f-265",
+     "id": "f-273",
      "type": "text",
      "x": 120,
      "y": 594,
      "w": 526,
      "h": 50,
      "html": "1 출동 중",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -6312,7 +6440,7 @@
      "anim": "fade"
     },
     {
-     "id": "fd-266",
+     "id": "fd-274",
      "type": "text",
      "x": 110,
      "y": 668,
@@ -6328,7 +6456,7 @@
      "anim": "rise"
     },
     {
-     "id": "f-267",
+     "id": "f-275",
      "type": "shape",
      "x": 687,
      "y": 232,
@@ -6346,7 +6474,7 @@
      "delay": 0
     },
     {
-     "id": "f-268",
+     "id": "f-276",
      "type": "image",
      "x": 697,
      "y": 242,
@@ -6361,14 +6489,14 @@
      "delay": 0
     },
     {
-     "id": "f-269",
+     "id": "f-277",
      "type": "text",
      "x": 697,
      "y": 594,
      "w": 526,
      "h": 50,
      "html": "2 도착 ~ 진압",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -6379,7 +6507,7 @@
      "anim": "fade"
     },
     {
-     "id": "fd-270",
+     "id": "fd-278",
      "type": "text",
      "x": 687,
      "y": 668,
@@ -6395,7 +6523,7 @@
      "anim": "rise"
     },
     {
-     "id": "f-271",
+     "id": "f-279",
      "type": "shape",
      "x": 1264,
      "y": 232,
@@ -6413,7 +6541,7 @@
      "delay": 0
     },
     {
-     "id": "f-272",
+     "id": "f-280",
      "type": "image",
      "x": 1274,
      "y": 242,
@@ -6428,14 +6556,14 @@
      "delay": 0
     },
     {
-     "id": "f-273",
+     "id": "f-281",
      "type": "text",
      "x": 1274,
      "y": 594,
      "w": 526,
      "h": 50,
      "html": "3 진화 뒤",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -6446,7 +6574,7 @@
      "anim": "fade"
     },
     {
-     "id": "fd-274",
+     "id": "fd-282",
      "type": "text",
      "x": 1264,
      "y": 668,
@@ -6462,7 +6590,7 @@
      "anim": "rise"
     },
     {
-     "id": "fx-275",
+     "id": "fx-283",
      "type": "text",
      "x": 110,
      "y": 770,
@@ -6482,7 +6610,7 @@
      "anim": "rise"
     },
     {
-     "id": "b-276",
+     "id": "b-284",
      "type": "shape",
      "x": 110,
      "y": 892,
@@ -6499,7 +6627,7 @@
      "dur": 0.7
     },
     {
-     "id": "b-277",
+     "id": "b-285",
      "type": "text",
      "x": 140,
      "y": 892,
@@ -6628,7 +6756,7 @@
      "html": ""
     },
     {
-     "id": "h18-278",
+     "id": "h18-286",
      "type": "text",
      "x": 110,
      "y": 116,
@@ -6644,7 +6772,7 @@
      "dur": 0.6
     },
     {
-     "id": "f-279",
+     "id": "f-287",
      "type": "shape",
      "x": 110,
      "y": 232,
@@ -6661,7 +6789,7 @@
      "step": 0
     },
     {
-     "id": "f-280",
+     "id": "f-288",
      "type": "image",
      "x": 120,
      "y": 242,
@@ -6675,14 +6803,14 @@
      "step": 0
     },
     {
-     "id": "f-281",
+     "id": "f-289",
      "type": "text",
      "x": 120,
      "y": 614,
      "w": 526,
      "h": 50,
      "html": "건물",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -6692,7 +6820,7 @@
      "anim": "fade"
     },
     {
-     "id": "fd-282",
+     "id": "fd-290",
      "type": "text",
      "x": 110,
      "y": 690,
@@ -6708,7 +6836,7 @@
      "anim": "rise"
     },
     {
-     "id": "f-283",
+     "id": "f-291",
      "type": "shape",
      "x": 687,
      "y": 232,
@@ -6725,7 +6853,7 @@
      "step": 1
     },
     {
-     "id": "f-284",
+     "id": "f-292",
      "type": "image",
      "x": 697,
      "y": 242,
@@ -6739,14 +6867,14 @@
      "step": 1
     },
     {
-     "id": "f-285",
+     "id": "f-293",
      "type": "text",
      "x": 697,
      "y": 614,
      "w": 526,
      "h": 50,
      "html": "구조 대상자",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -6756,7 +6884,7 @@
      "anim": "fade"
     },
     {
-     "id": "fd-286",
+     "id": "fd-294",
      "type": "text",
      "x": 687,
      "y": 690,
@@ -6772,7 +6900,7 @@
      "anim": "rise"
     },
     {
-     "id": "f-287",
+     "id": "f-295",
      "type": "shape",
      "x": 1264,
      "y": 232,
@@ -6789,7 +6917,7 @@
      "step": 2
     },
     {
-     "id": "f-288",
+     "id": "f-296",
      "type": "image",
      "x": 1274,
      "y": 242,
@@ -6803,14 +6931,14 @@
      "step": 2
     },
     {
-     "id": "f-289",
+     "id": "f-297",
      "type": "text",
      "x": 1274,
      "y": 614,
      "w": 526,
      "h": 50,
      "html": "호스",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -6820,7 +6948,7 @@
      "anim": "fade"
     },
     {
-     "id": "fd-290",
+     "id": "fd-298",
      "type": "text",
      "x": 1264,
      "y": 690,
@@ -6836,7 +6964,7 @@
      "anim": "rise"
     },
     {
-     "id": "b-291",
+     "id": "b-299",
      "type": "shape",
      "x": 110,
      "y": 900,
@@ -6853,7 +6981,7 @@
      "dur": 0.7
     },
     {
-     "id": "b-292",
+     "id": "b-300",
      "type": "text",
      "x": 140,
      "y": 900,
@@ -6982,7 +7110,7 @@
      "html": ""
     },
     {
-     "id": "sk-293",
+     "id": "sk-301",
      "type": "text",
      "x": 110,
      "y": 300,
@@ -6997,7 +7125,7 @@
      "anim": "rise"
     },
     {
-     "id": "st-294",
+     "id": "st-302",
      "type": "text",
      "x": 110,
      "y": 470,
@@ -7013,23 +7141,23 @@
      "dur": 0.6
     },
     {
-     "id": "ss-295",
+     "id": "ss-303",
      "type": "text",
      "x": 110,
-     "y": 590,
-     "w": 760,
-     "h": 120,
+     "y": 596,
+     "w": 800,
+     "h": 150,
      "html": "드론 교안의 기종 7 · 임무장비 4 · 활용 장면 6을<br>같은 그림체로 옮긴다 — 조종자까지 18컷",
-     "fs": 30,
-     "color": "#4A5A75",
-     "weight": 500,
+     "fs": 34,
+     "color": "#1B2B44",
+     "weight": 600,
      "align": "left",
      "lh": 1.4,
      "anim": "rise",
      "delay": 0.2
     },
     {
-     "id": "sp-296",
+     "id": "sp-304",
      "type": "shape",
      "x": 960,
      "y": 232,
@@ -7045,7 +7173,7 @@
      "sw": 2
     },
     {
-     "id": "sp-297",
+     "id": "sp-305",
      "type": "image",
      "x": 970,
      "y": 242,
@@ -7169,7 +7297,7 @@
      "html": ""
     },
     {
-     "id": "h20-298",
+     "id": "h20-306",
      "type": "text",
      "x": 110,
      "y": 116,
@@ -7185,7 +7313,7 @@
      "dur": 0.6
     },
     {
-     "id": "c-299",
+     "id": "c-307",
      "type": "shape",
      "x": 110,
      "y": 232,
@@ -7203,27 +7331,27 @@
      "delay": 0.0
     },
     {
-     "id": "ci-300",
+     "id": "ci-308",
      "type": "image",
      "x": 120,
      "y": 242,
      "w": 382,
      "h": 234,
-     "src": "media/iso/obj-d-m300.jpg",
+     "src": "media/iso/objz-d-m300.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
      "delay": 0.0
     },
     {
-     "id": "cn-301",
+     "id": "cn-309",
      "type": "text",
      "x": 124,
      "y": 478,
      "w": 374,
      "h": 52,
      "html": "M300",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -7233,7 +7361,7 @@
      "delay": 0.0
     },
     {
-     "id": "c-302",
+     "id": "c-310",
      "type": "shape",
      "x": 542,
      "y": 232,
@@ -7251,7 +7379,7 @@
      "delay": 0.06
     },
     {
-     "id": "ci-303",
+     "id": "ci-311",
      "type": "image",
      "x": 552,
      "y": 242,
@@ -7264,14 +7392,14 @@
      "delay": 0.06
     },
     {
-     "id": "cn-304",
+     "id": "cn-312",
      "type": "text",
      "x": 556,
      "y": 478,
      "w": 224,
      "h": 52,
      "html": "M30T",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -7281,7 +7409,7 @@
      "delay": 0.06
     },
     {
-     "id": "ct-305",
+     "id": "ct-313",
      "type": "text",
      "x": 786,
      "y": 484,
@@ -7301,7 +7429,7 @@
      "delay": 0.06
     },
     {
-     "id": "c-306",
+     "id": "c-314",
      "type": "shape",
      "x": 974,
      "y": 232,
@@ -7319,7 +7447,7 @@
      "delay": 0.12
     },
     {
-     "id": "ci-307",
+     "id": "ci-315",
      "type": "image",
      "x": 984,
      "y": 242,
@@ -7332,14 +7460,14 @@
      "delay": 0.12
     },
     {
-     "id": "cn-308",
+     "id": "cn-316",
      "type": "text",
      "x": 988,
      "y": 478,
      "w": 224,
      "h": 52,
      "html": "M4T",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -7349,7 +7477,7 @@
      "delay": 0.12
     },
     {
-     "id": "ct-309",
+     "id": "ct-317",
      "type": "text",
      "x": 1218,
      "y": 484,
@@ -7369,7 +7497,7 @@
      "delay": 0.12
     },
     {
-     "id": "c-310",
+     "id": "c-318",
      "type": "shape",
      "x": 1406,
      "y": 232,
@@ -7387,7 +7515,7 @@
      "delay": 0.18
     },
     {
-     "id": "ci-311",
+     "id": "ci-319",
      "type": "image",
      "x": 1416,
      "y": 242,
@@ -7400,14 +7528,14 @@
      "delay": 0.18
     },
     {
-     "id": "cn-312",
+     "id": "cn-320",
      "type": "text",
      "x": 1420,
      "y": 478,
      "w": 224,
      "h": 52,
      "html": "M200",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -7417,7 +7545,7 @@
      "delay": 0.18
     },
     {
-     "id": "ct-313",
+     "id": "ct-321",
      "type": "text",
      "x": 1650,
      "y": 484,
@@ -7437,7 +7565,7 @@
      "delay": 0.18
     },
     {
-     "id": "c-314",
+     "id": "c-322",
      "type": "shape",
      "x": 110,
      "y": 564,
@@ -7455,7 +7583,7 @@
      "delay": 0.24
     },
     {
-     "id": "ci-315",
+     "id": "ci-323",
      "type": "image",
      "x": 120,
      "y": 574,
@@ -7468,14 +7596,14 @@
      "delay": 0.24
     },
     {
-     "id": "cn-316",
+     "id": "cn-324",
      "type": "text",
      "x": 124,
      "y": 810,
      "w": 224,
      "h": 52,
      "html": "Mini 4",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -7485,7 +7613,7 @@
      "delay": 0.24
     },
     {
-     "id": "ct-317",
+     "id": "ct-325",
      "type": "text",
      "x": 354,
      "y": 816,
@@ -7505,7 +7633,7 @@
      "delay": 0.24
     },
     {
-     "id": "c-318",
+     "id": "c-326",
      "type": "shape",
      "x": 542,
      "y": 564,
@@ -7523,7 +7651,7 @@
      "delay": 0.3
     },
     {
-     "id": "ci-319",
+     "id": "ci-327",
      "type": "image",
      "x": 552,
      "y": 574,
@@ -7536,14 +7664,14 @@
      "delay": 0.3
     },
     {
-     "id": "cn-320",
+     "id": "cn-328",
      "type": "text",
      "x": 556,
      "y": 810,
      "w": 224,
      "h": 52,
      "html": "Avata2",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -7553,7 +7681,7 @@
      "delay": 0.3
     },
     {
-     "id": "ct-321",
+     "id": "ct-329",
      "type": "text",
      "x": 786,
      "y": 816,
@@ -7573,7 +7701,7 @@
      "delay": 0.3
     },
     {
-     "id": "c-322",
+     "id": "c-330",
      "type": "shape",
      "x": 974,
      "y": 564,
@@ -7591,7 +7719,7 @@
      "delay": 0.36
     },
     {
-     "id": "ci-323",
+     "id": "ci-331",
      "type": "image",
      "x": 984,
      "y": 574,
@@ -7604,14 +7732,14 @@
      "delay": 0.36
     },
     {
-     "id": "cn-324",
+     "id": "cn-332",
      "type": "text",
      "x": 988,
      "y": 810,
      "w": 224,
      "h": 52,
      "html": "ELIOS 3(실내)",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -7621,7 +7749,7 @@
      "delay": 0.36
     },
     {
-     "id": "ct-325",
+     "id": "ct-333",
      "type": "text",
      "x": 1218,
      "y": 816,
@@ -7641,7 +7769,7 @@
      "delay": 0.36
     },
     {
-     "id": "c-326",
+     "id": "c-334",
      "type": "shape",
      "x": 1406,
      "y": 564,
@@ -7659,27 +7787,27 @@
      "delay": 0.42
     },
     {
-     "id": "ci-327",
+     "id": "ci-335",
      "type": "image",
      "x": 1416,
      "y": 574,
      "w": 382,
      "h": 234,
-     "src": "media/iso/obj-d-pilot.jpg",
+     "src": "media/iso/objz-d-pilot.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
      "delay": 0.42
     },
     {
-     "id": "cn-328",
+     "id": "cn-336",
      "type": "text",
      "x": 1420,
      "y": 810,
      "w": 374,
      "h": 52,
      "html": "드론 조종자",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -7689,7 +7817,7 @@
      "delay": 0.42
     },
     {
-     "id": "b-329",
+     "id": "b-337",
      "type": "shape",
      "x": 110,
      "y": 900,
@@ -7706,7 +7834,7 @@
      "dur": 0.7
     },
     {
-     "id": "b-330",
+     "id": "b-338",
      "type": "text",
      "x": 140,
      "y": 900,
@@ -7835,7 +7963,7 @@
      "html": ""
     },
     {
-     "id": "h21-331",
+     "id": "h21-339",
      "type": "text",
      "x": 110,
      "y": 116,
@@ -7851,7 +7979,7 @@
      "dur": 0.6
     },
     {
-     "id": "c-332",
+     "id": "c-340",
      "type": "shape",
      "x": 110,
      "y": 232,
@@ -7869,27 +7997,27 @@
      "delay": 0.0
     },
     {
-     "id": "ci-333",
+     "id": "ci-341",
      "type": "image",
      "x": 120,
      "y": 242,
      "w": 296,
      "h": 234,
-     "src": "media/iso/obj-d-eq1.jpg",
+     "src": "media/iso/objz-d-eq1.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
      "delay": 0.0
     },
     {
-     "id": "cn-334",
+     "id": "cn-342",
      "type": "text",
      "x": 124,
      "y": 478,
      "w": 288,
      "h": 52,
      "html": "열화상 · 줌 카메라",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -7899,7 +8027,7 @@
      "delay": 0.0
     },
     {
-     "id": "c-335",
+     "id": "c-343",
      "type": "shape",
      "x": 456,
      "y": 232,
@@ -7917,27 +8045,27 @@
      "delay": 0.06
     },
     {
-     "id": "ci-336",
+     "id": "ci-344",
      "type": "image",
      "x": 466,
      "y": 242,
      "w": 296,
      "h": 234,
-     "src": "media/iso/obj-d-eq2.jpg",
+     "src": "media/iso/objz-d-eq2.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
      "delay": 0.06
     },
     {
-     "id": "cn-337",
+     "id": "cn-345",
      "type": "text",
      "x": 470,
      "y": 478,
      "w": 288,
      "h": 52,
      "html": "스포트라이트",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -7947,7 +8075,7 @@
      "delay": 0.06
     },
     {
-     "id": "c-338",
+     "id": "c-346",
      "type": "shape",
      "x": 802,
      "y": 232,
@@ -7965,27 +8093,27 @@
      "delay": 0.12
     },
     {
-     "id": "ci-339",
+     "id": "ci-347",
      "type": "image",
      "x": 812,
      "y": 242,
      "w": 296,
      "h": 234,
-     "src": "media/iso/obj-d-eq3.jpg",
+     "src": "media/iso/objz-d-eq3.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
      "delay": 0.12
     },
     {
-     "id": "cn-340",
+     "id": "cn-348",
      "type": "text",
      "x": 816,
      "y": 478,
      "w": 288,
      "h": 52,
      "html": "스피커",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -7995,7 +8123,7 @@
      "delay": 0.12
     },
     {
-     "id": "c-341",
+     "id": "c-349",
      "type": "shape",
      "x": 1148,
      "y": 232,
@@ -8013,7 +8141,7 @@
      "delay": 0.18
     },
     {
-     "id": "ci-342",
+     "id": "ci-350",
      "type": "image",
      "x": 1158,
      "y": 242,
@@ -8026,14 +8154,14 @@
      "delay": 0.18
     },
     {
-     "id": "cn-343",
+     "id": "cn-351",
      "type": "text",
      "x": 1162,
      "y": 478,
      "w": 288,
      "h": 52,
      "html": "장비투하장치",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -8043,7 +8171,7 @@
      "delay": 0.18
     },
     {
-     "id": "ct-344",
+     "id": "ct-352",
      "type": "text",
      "x": 1306,
      "y": 250,
@@ -8063,7 +8191,7 @@
      "delay": 0.18
     },
     {
-     "id": "c-345",
+     "id": "c-353",
      "type": "shape",
      "x": 1494,
      "y": 232,
@@ -8081,7 +8209,7 @@
      "delay": 0.24
     },
     {
-     "id": "ci-346",
+     "id": "ci-354",
      "type": "image",
      "x": 1504,
      "y": 242,
@@ -8094,14 +8222,14 @@
      "delay": 0.24
     },
     {
-     "id": "cn-347",
+     "id": "cn-355",
      "type": "text",
      "x": 1508,
      "y": 478,
      "w": 288,
      "h": 52,
      "html": "정찰(열화상)",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -8111,7 +8239,7 @@
      "delay": 0.24
     },
     {
-     "id": "c-348",
+     "id": "c-356",
      "type": "shape",
      "x": 110,
      "y": 564,
@@ -8129,7 +8257,7 @@
      "delay": 0.3
     },
     {
-     "id": "ci-349",
+     "id": "ci-357",
      "type": "image",
      "x": 120,
      "y": 574,
@@ -8142,14 +8270,14 @@
      "delay": 0.3
     },
     {
-     "id": "cn-350",
+     "id": "cn-358",
      "type": "text",
      "x": 124,
      "y": 810,
      "w": 288,
      "h": 52,
      "html": "방수지점 조정",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -8159,7 +8287,7 @@
      "delay": 0.3
     },
     {
-     "id": "ct-351",
+     "id": "ct-359",
      "type": "text",
      "x": 268,
      "y": 582,
@@ -8179,7 +8307,7 @@
      "delay": 0.3
     },
     {
-     "id": "c-352",
+     "id": "c-360",
      "type": "shape",
      "x": 456,
      "y": 564,
@@ -8197,7 +8325,7 @@
      "delay": 0.36
     },
     {
-     "id": "ci-353",
+     "id": "ci-361",
      "type": "image",
      "x": 466,
      "y": 574,
@@ -8210,14 +8338,14 @@
      "delay": 0.36
     },
     {
-     "id": "cn-354",
+     "id": "cn-362",
      "type": "text",
      "x": 470,
      "y": 810,
      "w": 288,
      "h": 52,
      "html": "조명 지원",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -8227,7 +8355,7 @@
      "delay": 0.36
     },
     {
-     "id": "ct-355",
+     "id": "ct-363",
      "type": "text",
      "x": 614,
      "y": 582,
@@ -8247,7 +8375,7 @@
      "delay": 0.36
     },
     {
-     "id": "c-356",
+     "id": "c-364",
      "type": "shape",
      "x": 802,
      "y": 564,
@@ -8265,7 +8393,7 @@
      "delay": 0.42
     },
     {
-     "id": "cx-357",
+     "id": "cx-365",
      "type": "shape",
      "x": 812,
      "y": 574,
@@ -8281,14 +8409,14 @@
      "delay": 0.42
     },
     {
-     "id": "cn-358",
+     "id": "cn-366",
      "type": "text",
      "x": 816,
      "y": 810,
      "w": 288,
      "h": 52,
      "html": "투하 · 방송",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -8298,7 +8426,7 @@
      "delay": 0.42
     },
     {
-     "id": "ct-359",
+     "id": "ct-367",
      "type": "text",
      "x": 960,
      "y": 582,
@@ -8318,7 +8446,7 @@
      "delay": 0.42
     },
     {
-     "id": "c-360",
+     "id": "c-368",
      "type": "shape",
      "x": 1148,
      "y": 564,
@@ -8336,7 +8464,7 @@
      "delay": 0.48
     },
     {
-     "id": "ci-361",
+     "id": "ci-369",
      "type": "image",
      "x": 1158,
      "y": 574,
@@ -8349,14 +8477,14 @@
      "delay": 0.48
     },
     {
-     "id": "cn-362",
+     "id": "cn-370",
      "type": "text",
      "x": 1162,
      "y": 810,
      "w": 288,
      "h": 52,
      "html": "이착륙 장소",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -8366,7 +8494,7 @@
      "delay": 0.48
     },
     {
-     "id": "ct-363",
+     "id": "ct-371",
      "type": "text",
      "x": 1306,
      "y": 582,
@@ -8386,7 +8514,7 @@
      "delay": 0.48
     },
     {
-     "id": "c-364",
+     "id": "c-372",
      "type": "shape",
      "x": 1494,
      "y": 564,
@@ -8404,7 +8532,7 @@
      "delay": 0.54
     },
     {
-     "id": "ci-365",
+     "id": "ci-373",
      "type": "image",
      "x": 1504,
      "y": 574,
@@ -8417,14 +8545,14 @@
      "delay": 0.54
     },
     {
-     "id": "cn-366",
+     "id": "cn-374",
      "type": "text",
      "x": 1508,
      "y": 810,
      "w": 288,
      "h": 52,
      "html": "지휘차 화면",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -8434,7 +8562,7 @@
      "delay": 0.54
     },
     {
-     "id": "b-367",
+     "id": "b-375",
      "type": "shape",
      "x": 110,
      "y": 900,
@@ -8451,7 +8579,7 @@
      "dur": 0.7
     },
     {
-     "id": "b-368",
+     "id": "b-376",
      "type": "text",
      "x": 140,
      "y": 900,
@@ -8580,7 +8708,7 @@
      "html": ""
     },
     {
-     "id": "h22-369",
+     "id": "h22-377",
      "type": "text",
      "x": 110,
      "y": 116,
@@ -8596,7 +8724,7 @@
      "dur": 0.6
     },
     {
-     "id": "im-370",
+     "id": "im-378",
      "type": "shape",
      "x": 110,
      "y": 232,
@@ -8612,7 +8740,7 @@
      "sw": 2
     },
     {
-     "id": "im-371",
+     "id": "im-379",
      "type": "image",
      "x": 120,
      "y": 242,
@@ -8625,7 +8753,7 @@
      "dur": 0.6
     },
     {
-     "id": "dz-372",
+     "id": "dz-380",
      "type": "shape",
      "x": 140,
      "y": 300,
@@ -8645,7 +8773,7 @@
      "anim": "wipe"
     },
     {
-     "id": "dt-373",
+     "id": "dt-381",
      "type": "text",
      "x": 140,
      "y": 300,
@@ -8663,7 +8791,7 @@
      "delay": 0.2
     },
     {
-     "id": "p-374",
+     "id": "p-382",
      "type": "text",
      "x": 980,
      "y": 254,
@@ -8684,7 +8812,7 @@
      "delay": 0.0
     },
     {
-     "id": "p-375",
+     "id": "p-383",
      "type": "text",
      "x": 1150,
      "y": 242,
@@ -8702,7 +8830,7 @@
      "delay": 0.0
     },
     {
-     "id": "p-376",
+     "id": "p-384",
      "type": "text",
      "x": 980,
      "y": 376,
@@ -8723,7 +8851,7 @@
      "delay": 0.12
     },
     {
-     "id": "p-377",
+     "id": "p-385",
      "type": "text",
      "x": 1150,
      "y": 364,
@@ -8741,7 +8869,7 @@
      "delay": 0.12
     },
     {
-     "id": "p-378",
+     "id": "p-386",
      "type": "text",
      "x": 980,
      "y": 498,
@@ -8762,7 +8890,7 @@
      "delay": 0.24
     },
     {
-     "id": "p-379",
+     "id": "p-387",
      "type": "text",
      "x": 1150,
      "y": 486,
@@ -8780,7 +8908,7 @@
      "delay": 0.24
     },
     {
-     "id": "p-380",
+     "id": "p-388",
      "type": "text",
      "x": 980,
      "y": 620,
@@ -8801,7 +8929,7 @@
      "delay": 0.36
     },
     {
-     "id": "p-381",
+     "id": "p-389",
      "type": "text",
      "x": 1150,
      "y": 608,
@@ -8819,7 +8947,7 @@
      "delay": 0.36
     },
     {
-     "id": "p-382",
+     "id": "p-390",
      "type": "text",
      "x": 980,
      "y": 742,
@@ -8840,7 +8968,7 @@
      "delay": 0.48
     },
     {
-     "id": "p-383",
+     "id": "p-391",
      "type": "text",
      "x": 1150,
      "y": 730,
@@ -8858,7 +8986,7 @@
      "delay": 0.48
     },
     {
-     "id": "b-384",
+     "id": "b-392",
      "type": "shape",
      "x": 110,
      "y": 900,
@@ -8875,7 +9003,7 @@
      "dur": 0.7
     },
     {
-     "id": "b-385",
+     "id": "b-393",
      "type": "text",
      "x": 140,
      "y": 900,
@@ -9004,7 +9132,7 @@
      "html": ""
     },
     {
-     "id": "sk-386",
+     "id": "sk-394",
      "type": "text",
      "x": 110,
      "y": 300,
@@ -9019,7 +9147,7 @@
      "anim": "rise"
     },
     {
-     "id": "st-387",
+     "id": "st-395",
      "type": "text",
      "x": 110,
      "y": 470,
@@ -9035,23 +9163,23 @@
      "dur": 0.6
     },
     {
-     "id": "ss-388",
+     "id": "ss-396",
      "type": "text",
      "x": 110,
-     "y": 590,
-     "w": 760,
-     "h": 120,
+     "y": 596,
+     "w": 800,
+     "h": 150,
      "html": "구급차 · 구급대원 · 분류 구역 4색 · 임시의료소<br>버스 사고 4컷 — 도착부터 이송까지",
-     "fs": 30,
-     "color": "#4A5A75",
-     "weight": 500,
+     "fs": 34,
+     "color": "#1B2B44",
+     "weight": 600,
      "align": "left",
      "lh": 1.4,
      "anim": "rise",
      "delay": 0.2
     },
     {
-     "id": "sp-389",
+     "id": "sp-397",
      "type": "shape",
      "x": 960,
      "y": 232,
@@ -9067,7 +9195,7 @@
      "sw": 2
     },
     {
-     "id": "sp-390",
+     "id": "sp-398",
      "type": "image",
      "x": 970,
      "y": 242,
@@ -9191,7 +9319,7 @@
      "html": ""
     },
     {
-     "id": "h24-391",
+     "id": "h24-399",
      "type": "text",
      "x": 110,
      "y": 116,
@@ -9207,7 +9335,7 @@
      "dur": 0.6
     },
     {
-     "id": "im-392",
+     "id": "im-400",
      "type": "shape",
      "x": 110,
      "y": 232,
@@ -9223,7 +9351,7 @@
      "sw": 2
     },
     {
-     "id": "im-393",
+     "id": "im-401",
      "type": "image",
      "x": 120,
      "y": 242,
@@ -9236,14 +9364,14 @@
      "dur": 0.6
     },
     {
-     "id": "w-394",
+     "id": "w-402",
      "type": "text",
      "x": 920,
      "y": 232,
      "w": 890,
      "h": 84,
      "html": "환자를 처치하며 옮기는 승합형 차량. 소방차의 주황과 한눈에 구분된다.",
-     "fs": 28,
+     "fs": 30,
      "color": "#0B1B33",
      "weight": 700,
      "align": "left",
@@ -9251,7 +9379,7 @@
      "anim": "rise"
     },
     {
-     "id": "p-395",
+     "id": "p-403",
      "type": "text",
      "x": 920,
      "y": 334,
@@ -9272,14 +9400,14 @@
      "delay": 0.0
     },
     {
-     "id": "p-396",
+     "id": "p-404",
      "type": "text",
      "x": 1090,
      "y": 322,
      "w": 720,
      "h": 74,
      "html": "아래 형광연두 + 위 흰색, 가운데 빨간 띠",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -9290,7 +9418,7 @@
      "delay": 0.0
     },
     {
-     "id": "p-397",
+     "id": "p-405",
      "type": "text",
      "x": 920,
      "y": 416,
@@ -9311,14 +9439,14 @@
      "delay": 0.12
     },
     {
-     "id": "p-398",
+     "id": "p-406",
      "type": "text",
      "x": 1090,
      "y": 404,
      "w": 720,
      "h": 74,
      "html": "빨간 119, 옆면 심전도(맥박) 선, 금색 새매",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -9329,7 +9457,7 @@
      "delay": 0.12
     },
     {
-     "id": "p-399",
+     "id": "p-407",
      "type": "text",
      "x": 920,
      "y": 498,
@@ -9350,14 +9478,14 @@
      "delay": 0.24
     },
     {
-     "id": "p-400",
+     "id": "p-408",
      "type": "text",
      "x": 1090,
      "y": 486,
      "w": 720,
      "h": 74,
      "html": "빨간 경광등 바, 높은 지붕(하이루프)",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -9368,7 +9496,7 @@
      "delay": 0.24
     },
     {
-     "id": "p-401",
+     "id": "p-409",
      "type": "text",
      "x": 920,
      "y": 580,
@@ -9389,14 +9517,14 @@
      "delay": 0.36
     },
     {
-     "id": "p-402",
+     "id": "p-410",
      "type": "text",
      "x": 1090,
      "y": 568,
      "w": 720,
      "h": 74,
      "html": "뒤가 열리면 주들것이 드나든다(이송 컷)",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -9407,7 +9535,7 @@
      "delay": 0.36
     },
     {
-     "id": "fl-403",
+     "id": "fl-411",
      "type": "text",
      "x": 920,
      "y": 662,
@@ -9423,7 +9551,7 @@
      "anim": "fade"
     },
     {
-     "id": "fx-404",
+     "id": "fx-412",
      "type": "text",
      "x": 920,
      "y": 700,
@@ -9443,7 +9571,7 @@
      "anim": "rise"
     },
     {
-     "id": "b-405",
+     "id": "b-413",
      "type": "shape",
      "x": 110,
      "y": 900,
@@ -9460,7 +9588,7 @@
      "dur": 0.7
     },
     {
-     "id": "b-406",
+     "id": "b-414",
      "type": "text",
      "x": 140,
      "y": 900,
@@ -9589,7 +9717,7 @@
      "html": ""
     },
     {
-     "id": "h25-407",
+     "id": "h25-415",
      "type": "text",
      "x": 110,
      "y": 116,
@@ -9605,7 +9733,7 @@
      "dur": 0.6
     },
     {
-     "id": "im-408",
+     "id": "im-416",
      "type": "shape",
      "x": 110,
      "y": 232,
@@ -9621,7 +9749,7 @@
      "sw": 2
     },
     {
-     "id": "im-409",
+     "id": "im-417",
      "type": "image",
      "x": 120,
      "y": 242,
@@ -9634,14 +9762,14 @@
      "dur": 0.6
     },
     {
-     "id": "w-410",
+     "id": "w-418",
      "type": "text",
      "x": 920,
      "y": 232,
      "w": 890,
      "h": 84,
      "html": "두 명이 한 조. 가방을 들고 뛰거나, 무릎을 꿇고 처치한다.",
-     "fs": 28,
+     "fs": 30,
      "color": "#0B1B33",
      "weight": 700,
      "align": "left",
@@ -9649,7 +9777,7 @@
      "anim": "rise"
     },
     {
-     "id": "p-411",
+     "id": "p-419",
      "type": "text",
      "x": 920,
      "y": 334,
@@ -9670,14 +9798,14 @@
      "delay": 0.0
     },
     {
-     "id": "p-412",
+     "id": "p-420",
      "type": "text",
      "x": 1090,
      "y": 322,
      "w": 720,
      "h": 74,
      "html": "흰색 안전모형 — 방화헬멧과 모양이 다르다",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -9688,7 +9816,7 @@
      "delay": 0.0
     },
     {
-     "id": "p-413",
+     "id": "p-421",
      "type": "text",
      "x": 920,
      "y": 416,
@@ -9709,14 +9837,14 @@
      "delay": 0.12
     },
     {
-     "id": "p-414",
+     "id": "p-422",
      "type": "text",
      "x": 1090,
      "y": 404,
      "w": 720,
      "h": 74,
      "html": "주황 몸판 + 남색 어깨 · 옆판, 등에 흰 119",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -9727,7 +9855,7 @@
      "delay": 0.12
     },
     {
-     "id": "p-415",
+     "id": "p-423",
      "type": "text",
      "x": 920,
      "y": 498,
@@ -9748,14 +9876,14 @@
      "delay": 0.24
     },
     {
-     "id": "p-416",
+     "id": "p-424",
      "type": "text",
      "x": 1090,
      "y": 486,
      "w": 720,
      "h": 74,
      "html": "남색 바지 · 검정 신발, 흰 장갑",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -9766,7 +9894,7 @@
      "delay": 0.24
     },
     {
-     "id": "p-417",
+     "id": "p-425",
      "type": "text",
      "x": 920,
      "y": 580,
@@ -9787,14 +9915,14 @@
      "delay": 0.36
     },
     {
-     "id": "p-418",
+     "id": "p-426",
      "type": "text",
      "x": 1090,
      "y": 568,
      "w": 720,
      "h": 74,
      "html": "빨간 구급가방 · 검정 장비 가방",
-     "fs": 26,
+     "fs": 28,
      "color": "#1B2B44",
      "weight": 500,
      "align": "left",
@@ -9805,7 +9933,7 @@
      "delay": 0.36
     },
     {
-     "id": "fl-419",
+     "id": "fl-427",
      "type": "text",
      "x": 920,
      "y": 662,
@@ -9821,7 +9949,7 @@
      "anim": "fade"
     },
     {
-     "id": "fx-420",
+     "id": "fx-428",
      "type": "text",
      "x": 920,
      "y": 700,
@@ -9841,7 +9969,7 @@
      "anim": "rise"
     },
     {
-     "id": "b-421",
+     "id": "b-429",
      "type": "shape",
      "x": 110,
      "y": 900,
@@ -9858,7 +9986,7 @@
      "dur": 0.7
     },
     {
-     "id": "b-422",
+     "id": "b-430",
      "type": "text",
      "x": 140,
      "y": 900,
@@ -9987,7 +10115,7 @@
      "html": ""
     },
     {
-     "id": "h26-423",
+     "id": "h26-431",
      "type": "text",
      "x": 110,
      "y": 116,
@@ -10003,7 +10131,7 @@
      "dur": 0.6
     },
     {
-     "id": "t-424",
+     "id": "t-432",
      "type": "shape",
      "x": 110,
      "y": 232,
@@ -10020,7 +10148,7 @@
      "step": 0
     },
     {
-     "id": "t-425",
+     "id": "t-433",
      "type": "image",
      "x": 120,
      "y": 242,
@@ -10034,7 +10162,7 @@
      "step": 0
     },
     {
-     "id": "tt-426",
+     "id": "tt-434",
      "type": "text",
      "x": 110,
      "y": 580,
@@ -10054,7 +10182,7 @@
      "anim": "rise"
     },
     {
-     "id": "td-427",
+     "id": "td-435",
      "type": "text",
      "x": 110,
      "y": 634,
@@ -10070,7 +10198,7 @@
      "anim": "rise"
     },
     {
-     "id": "t-428",
+     "id": "t-436",
      "type": "shape",
      "x": 542,
      "y": 232,
@@ -10087,7 +10215,7 @@
      "step": 1
     },
     {
-     "id": "t-429",
+     "id": "t-437",
      "type": "image",
      "x": 552,
      "y": 242,
@@ -10101,7 +10229,7 @@
      "step": 1
     },
     {
-     "id": "tt-430",
+     "id": "tt-438",
      "type": "text",
      "x": 542,
      "y": 580,
@@ -10121,7 +10249,7 @@
      "anim": "rise"
     },
     {
-     "id": "td-431",
+     "id": "td-439",
      "type": "text",
      "x": 542,
      "y": 634,
@@ -10137,7 +10265,7 @@
      "anim": "rise"
     },
     {
-     "id": "t-432",
+     "id": "t-440",
      "type": "shape",
      "x": 974,
      "y": 232,
@@ -10154,7 +10282,7 @@
      "step": 2
     },
     {
-     "id": "t-433",
+     "id": "t-441",
      "type": "image",
      "x": 984,
      "y": 242,
@@ -10168,7 +10296,7 @@
      "step": 2
     },
     {
-     "id": "tt-434",
+     "id": "tt-442",
      "type": "text",
      "x": 974,
      "y": 580,
@@ -10188,7 +10316,7 @@
      "anim": "rise"
     },
     {
-     "id": "td-435",
+     "id": "td-443",
      "type": "text",
      "x": 974,
      "y": 634,
@@ -10204,7 +10332,7 @@
      "anim": "rise"
     },
     {
-     "id": "t-436",
+     "id": "t-444",
      "type": "shape",
      "x": 1406,
      "y": 232,
@@ -10221,7 +10349,7 @@
      "step": 3
     },
     {
-     "id": "t-437",
+     "id": "t-445",
      "type": "image",
      "x": 1416,
      "y": 242,
@@ -10235,7 +10363,7 @@
      "step": 3
     },
     {
-     "id": "tt-438",
+     "id": "tt-446",
      "type": "text",
      "x": 1406,
      "y": 580,
@@ -10255,7 +10383,7 @@
      "anim": "rise"
     },
     {
-     "id": "td-439",
+     "id": "td-447",
      "type": "text",
      "x": 1406,
      "y": 634,
@@ -10271,7 +10399,7 @@
      "anim": "rise"
     },
     {
-     "id": "fx-440",
+     "id": "fx-448",
      "type": "text",
      "x": 110,
      "y": 762,
@@ -10291,7 +10419,7 @@
      "anim": "rise"
     },
     {
-     "id": "b-441",
+     "id": "b-449",
      "type": "shape",
      "x": 110,
      "y": 896,
@@ -10308,7 +10436,7 @@
      "dur": 0.7
     },
     {
-     "id": "b-442",
+     "id": "b-450",
      "type": "text",
      "x": 140,
      "y": 896,
@@ -10437,7 +10565,7 @@
      "html": ""
     },
     {
-     "id": "h27-443",
+     "id": "h27-451",
      "type": "text",
      "x": 110,
      "y": 116,
@@ -10453,7 +10581,7 @@
      "dur": 0.6
     },
     {
-     "id": "a-444",
+     "id": "a-452",
      "type": "shape",
      "x": 110,
      "y": 232,
@@ -10470,7 +10598,7 @@
      "delay": 0.0
     },
     {
-     "id": "a-445",
+     "id": "a-453",
      "type": "image",
      "x": 120,
      "y": 242,
@@ -10484,14 +10612,14 @@
      "delay": 0.0
     },
     {
-     "id": "a-446",
+     "id": "a-454",
      "type": "text",
      "x": 120,
      "y": 480,
      "w": 526,
      "h": 50,
      "html": "1  임시의료소(천막)",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -10501,7 +10629,7 @@
      "anim": "fade"
     },
     {
-     "id": "a-447",
+     "id": "a-455",
      "type": "shape",
      "x": 687,
      "y": 232,
@@ -10518,7 +10646,7 @@
      "delay": 0.08
     },
     {
-     "id": "a-448",
+     "id": "a-456",
      "type": "image",
      "x": 697,
      "y": 242,
@@ -10532,14 +10660,14 @@
      "delay": 0.08
     },
     {
-     "id": "a-449",
+     "id": "a-457",
      "type": "text",
      "x": 697,
      "y": 480,
      "w": 526,
      "h": 50,
      "html": "2  주들것 적재",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -10549,7 +10677,7 @@
      "anim": "fade"
     },
     {
-     "id": "a-450",
+     "id": "a-458",
      "type": "shape",
      "x": 1264,
      "y": 232,
@@ -10566,7 +10694,7 @@
      "delay": 0.16
     },
     {
-     "id": "a-451",
+     "id": "a-459",
      "type": "image",
      "x": 1274,
      "y": 242,
@@ -10580,14 +10708,14 @@
      "delay": 0.16
     },
     {
-     "id": "a-452",
+     "id": "a-460",
      "type": "text",
      "x": 1274,
      "y": 480,
      "w": 526,
      "h": 50,
      "html": "3  들것 운반",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -10597,7 +10725,7 @@
      "anim": "fade"
     },
     {
-     "id": "a-453",
+     "id": "a-461",
      "type": "shape",
      "x": 110,
      "y": 558,
@@ -10614,7 +10742,7 @@
      "delay": 0.24
     },
     {
-     "id": "a-454",
+     "id": "a-462",
      "type": "image",
      "x": 120,
      "y": 568,
@@ -10628,14 +10756,14 @@
      "delay": 0.24
     },
     {
-     "id": "a-455",
+     "id": "a-463",
      "type": "text",
      "x": 120,
      "y": 806,
      "w": 526,
      "h": 50,
      "html": "4  걸을 수 있는 사람 안내",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -10645,7 +10773,7 @@
      "anim": "fade"
     },
     {
-     "id": "a-456",
+     "id": "a-464",
      "type": "shape",
      "x": 687,
      "y": 558,
@@ -10662,7 +10790,7 @@
      "delay": 0.32
     },
     {
-     "id": "a-457",
+     "id": "a-465",
      "type": "image",
      "x": 697,
      "y": 568,
@@ -10676,14 +10804,14 @@
      "delay": 0.32
     },
     {
-     "id": "a-458",
+     "id": "a-466",
      "type": "text",
      "x": 697,
      "y": 806,
      "w": 526,
      "h": 50,
      "html": "5  분류 깔개 펴기",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -10693,7 +10821,7 @@
      "anim": "fade"
     },
     {
-     "id": "a-459",
+     "id": "a-467",
      "type": "shape",
      "x": 1264,
      "y": 558,
@@ -10710,7 +10838,7 @@
      "delay": 0.4
     },
     {
-     "id": "a-460",
+     "id": "a-468",
      "type": "image",
      "x": 1274,
      "y": 568,
@@ -10724,14 +10852,14 @@
      "delay": 0.4
     },
     {
-     "id": "a-461",
+     "id": "a-469",
      "type": "text",
      "x": 1274,
      "y": 806,
      "w": 526,
      "h": 50,
      "html": "6  지휘차 · 상황판",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -10741,7 +10869,7 @@
      "anim": "fade"
     },
     {
-     "id": "b-462",
+     "id": "b-470",
      "type": "shape",
      "x": 110,
      "y": 900,
@@ -10758,7 +10886,7 @@
      "dur": 0.7
     },
     {
-     "id": "b-463",
+     "id": "b-471",
      "type": "text",
      "x": 140,
      "y": 900,
@@ -10887,7 +11015,7 @@
      "html": ""
     },
     {
-     "id": "h28-464",
+     "id": "h28-472",
      "type": "text",
      "x": 110,
      "y": 116,
@@ -10903,7 +11031,7 @@
      "dur": 0.6
     },
     {
-     "id": "a-465",
+     "id": "a-473",
      "type": "shape",
      "x": 110,
      "y": 232,
@@ -10920,7 +11048,7 @@
      "step": 0
     },
     {
-     "id": "a-466",
+     "id": "a-474",
      "type": "image",
      "x": 120,
      "y": 242,
@@ -10937,14 +11065,14 @@
      "step": 0
     },
     {
-     "id": "a-467",
+     "id": "a-475",
      "type": "text",
      "x": 120,
      "y": 480,
      "w": 815,
      "h": 50,
      "html": "1 도착 — 흩어진 사람들",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -10954,7 +11082,7 @@
      "anim": "fade"
     },
     {
-     "id": "a-468",
+     "id": "a-476",
      "type": "shape",
      "x": 975,
      "y": 232,
@@ -10971,7 +11099,7 @@
      "step": 1
     },
     {
-     "id": "a-469",
+     "id": "a-477",
      "type": "image",
      "x": 985,
      "y": 242,
@@ -10988,14 +11116,14 @@
      "step": 1
     },
     {
-     "id": "a-470",
+     "id": "a-478",
      "type": "text",
      "x": 985,
      "y": 480,
      "w": 815,
      "h": 50,
      "html": "2 구역 설치 · 안내",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -11005,7 +11133,7 @@
      "anim": "fade"
     },
     {
-     "id": "a-471",
+     "id": "a-479",
      "type": "shape",
      "x": 110,
      "y": 558,
@@ -11022,7 +11150,7 @@
      "step": 2
     },
     {
-     "id": "a-472",
+     "id": "a-480",
      "type": "image",
      "x": 120,
      "y": 568,
@@ -11039,14 +11167,14 @@
      "step": 2
     },
     {
-     "id": "a-473",
+     "id": "a-481",
      "type": "text",
      "x": 120,
      "y": 806,
      "w": 815,
      "h": 50,
      "html": "3 분류 · 처치",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -11056,7 +11184,7 @@
      "anim": "fade"
     },
     {
-     "id": "a-474",
+     "id": "a-482",
      "type": "shape",
      "x": 975,
      "y": 558,
@@ -11073,7 +11201,7 @@
      "step": 3
     },
     {
-     "id": "a-475",
+     "id": "a-483",
      "type": "image",
      "x": 985,
      "y": 568,
@@ -11090,14 +11218,14 @@
      "step": 3
     },
     {
-     "id": "a-476",
+     "id": "a-484",
      "type": "text",
      "x": 985,
      "y": 806,
      "w": 815,
      "h": 50,
      "html": "4 의료소 · 이송",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -11107,7 +11235,7 @@
      "anim": "fade"
     },
     {
-     "id": "b-477",
+     "id": "b-485",
      "type": "shape",
      "x": 110,
      "y": 900,
@@ -11124,7 +11252,7 @@
      "dur": 0.7
     },
     {
-     "id": "b-478",
+     "id": "b-486",
      "type": "text",
      "x": 140,
      "y": 900,
@@ -11253,7 +11381,7 @@
      "html": ""
     },
     {
-     "id": "h29-479",
+     "id": "h29-487",
      "type": "text",
      "x": 110,
      "y": 116,
@@ -11269,7 +11397,7 @@
      "dur": 0.6
     },
     {
-     "id": "c-480",
+     "id": "c-488",
      "type": "shape",
      "x": 110,
      "y": 232,
@@ -11287,27 +11415,27 @@
      "delay": 0.0
     },
     {
-     "id": "ci-481",
+     "id": "ci-489",
      "type": "image",
      "x": 120,
      "y": 242,
      "w": 382,
      "h": 234,
-     "src": "media/iso/obj-e-stretcher.jpg",
+     "src": "media/iso/objz-e-stretcher.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
      "delay": 0.0
     },
     {
-     "id": "cn-482",
+     "id": "cn-490",
      "type": "text",
      "x": 124,
      "y": 478,
      "w": 374,
      "h": 52,
      "html": "주들것",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -11317,7 +11445,7 @@
      "delay": 0.0
     },
     {
-     "id": "c-483",
+     "id": "c-491",
      "type": "shape",
      "x": 542,
      "y": 232,
@@ -11335,7 +11463,7 @@
      "delay": 0.06
     },
     {
-     "id": "cx-484",
+     "id": "cx-492",
      "type": "shape",
      "x": 552,
      "y": 242,
@@ -11351,14 +11479,14 @@
      "delay": 0.06
     },
     {
-     "id": "cn-485",
+     "id": "cn-493",
      "type": "text",
      "x": 556,
      "y": 478,
      "w": 224,
      "h": 52,
      "html": "구급 장비 세트",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -11368,7 +11496,7 @@
      "delay": 0.06
     },
     {
-     "id": "ct-486",
+     "id": "ct-494",
      "type": "text",
      "x": 786,
      "y": 484,
@@ -11388,7 +11516,7 @@
      "delay": 0.06
     },
     {
-     "id": "c-487",
+     "id": "c-495",
      "type": "shape",
      "x": 974,
      "y": 232,
@@ -11406,7 +11534,7 @@
      "delay": 0.12
     },
     {
-     "id": "cx-488",
+     "id": "cx-496",
      "type": "shape",
      "x": 984,
      "y": 242,
@@ -11422,14 +11550,14 @@
      "delay": 0.12
     },
     {
-     "id": "cn-489",
+     "id": "cn-497",
      "type": "text",
      "x": 988,
      "y": 478,
      "w": 224,
      "h": 52,
      "html": "중증도 분류표 4색",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -11439,7 +11567,7 @@
      "delay": 0.12
     },
     {
-     "id": "ct-490",
+     "id": "ct-498",
      "type": "text",
      "x": 1218,
      "y": 484,
@@ -11459,7 +11587,7 @@
      "delay": 0.12
     },
     {
-     "id": "c-491",
+     "id": "c-499",
      "type": "shape",
      "x": 1406,
      "y": 232,
@@ -11477,7 +11605,7 @@
      "delay": 0.18
     },
     {
-     "id": "ci-492",
+     "id": "ci-500",
      "type": "image",
      "x": 1416,
      "y": 242,
@@ -11490,14 +11618,14 @@
      "delay": 0.18
     },
     {
-     "id": "cn-493",
+     "id": "cn-501",
      "type": "text",
      "x": 1420,
      "y": 478,
      "w": 224,
      "h": 52,
      "html": "음압 · 특수구급차",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -11507,7 +11635,7 @@
      "delay": 0.18
     },
     {
-     "id": "ct-494",
+     "id": "ct-502",
      "type": "text",
      "x": 1650,
      "y": 484,
@@ -11527,7 +11655,7 @@
      "delay": 0.18
     },
     {
-     "id": "c-495",
+     "id": "c-503",
      "type": "shape",
      "x": 110,
      "y": 564,
@@ -11545,7 +11673,7 @@
      "delay": 0.24
     },
     {
-     "id": "ci-496",
+     "id": "ci-504",
      "type": "image",
      "x": 120,
      "y": 574,
@@ -11558,14 +11686,14 @@
      "delay": 0.24
     },
     {
-     "id": "cn-497",
+     "id": "cn-505",
      "type": "text",
      "x": 124,
      "y": 810,
      "w": 224,
      "h": 52,
      "html": "임시의료소 안",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -11575,7 +11703,7 @@
      "delay": 0.24
     },
     {
-     "id": "ct-498",
+     "id": "ct-506",
      "type": "text",
      "x": 354,
      "y": 816,
@@ -11595,7 +11723,7 @@
      "delay": 0.24
     },
     {
-     "id": "c-499",
+     "id": "c-507",
      "type": "shape",
      "x": 542,
      "y": 564,
@@ -11613,7 +11741,7 @@
      "delay": 0.3
     },
     {
-     "id": "ci-500",
+     "id": "ci-508",
      "type": "image",
      "x": 552,
      "y": 574,
@@ -11626,14 +11754,14 @@
      "delay": 0.3
     },
     {
-     "id": "cn-501",
+     "id": "cn-509",
      "type": "text",
      "x": 556,
      "y": 810,
      "w": 224,
      "h": 52,
      "html": "구급차 대기 줄",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -11643,7 +11771,7 @@
      "delay": 0.3
     },
     {
-     "id": "ct-502",
+     "id": "ct-510",
      "type": "text",
      "x": 786,
      "y": 816,
@@ -11663,7 +11791,7 @@
      "delay": 0.3
     },
     {
-     "id": "c-503",
+     "id": "c-511",
      "type": "shape",
      "x": 974,
      "y": 564,
@@ -11681,7 +11809,7 @@
      "delay": 0.36
     },
     {
-     "id": "ci-504",
+     "id": "ci-512",
      "type": "image",
      "x": 984,
      "y": 574,
@@ -11694,14 +11822,14 @@
      "delay": 0.36
     },
     {
-     "id": "cn-505",
+     "id": "cn-513",
      "type": "text",
      "x": 988,
      "y": 810,
      "w": 224,
      "h": 52,
      "html": "헬기 이송",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -11711,7 +11839,7 @@
      "delay": 0.36
     },
     {
-     "id": "ct-506",
+     "id": "ct-514",
      "type": "text",
      "x": 1218,
      "y": 816,
@@ -11731,7 +11859,7 @@
      "delay": 0.36
     },
     {
-     "id": "c-507",
+     "id": "c-515",
      "type": "shape",
      "x": 1406,
      "y": 564,
@@ -11749,7 +11877,7 @@
      "delay": 0.42
     },
     {
-     "id": "cx-508",
+     "id": "cx-516",
      "type": "shape",
      "x": 1416,
      "y": 574,
@@ -11765,14 +11893,14 @@
      "delay": 0.42
     },
     {
-     "id": "cn-509",
+     "id": "cn-517",
      "type": "text",
      "x": 1420,
      "y": 810,
      "w": 224,
      "h": 52,
      "html": "병원 인계",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "left",
@@ -11782,7 +11910,7 @@
      "delay": 0.42
     },
     {
-     "id": "ct-510",
+     "id": "ct-518",
      "type": "text",
      "x": 1650,
      "y": 816,
@@ -11802,7 +11930,7 @@
      "delay": 0.42
     },
     {
-     "id": "b-511",
+     "id": "b-519",
      "type": "shape",
      "x": 110,
      "y": 900,
@@ -11819,7 +11947,7 @@
      "dur": 0.7
     },
     {
-     "id": "b-512",
+     "id": "b-520",
      "type": "text",
      "x": 140,
      "y": 900,
@@ -11948,7 +12076,7 @@
      "html": ""
     },
     {
-     "id": "h30-513",
+     "id": "h30-521",
      "type": "text",
      "x": 110,
      "y": 116,
@@ -11964,7 +12092,7 @@
      "dur": 0.6
     },
     {
-     "id": "x-514",
+     "id": "x-522",
      "type": "shape",
      "x": 110,
      "y": 232,
@@ -11980,7 +12108,7 @@
      "sw": 2
     },
     {
-     "id": "x-515",
+     "id": "x-523",
      "type": "image",
      "x": 120,
      "y": 242,
@@ -11990,17 +12118,20 @@
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
-     "dur": 0.6
+     "dur": 0.6,
+     "px": 100,
+     "zoom": 1.45,
+     "py": 55
     },
     {
-     "id": "x-516",
+     "id": "x-524",
      "type": "text",
      "x": 120,
      "y": 480,
      "w": 527,
      "h": 50,
      "html": "버스 전복 5 — 지휘권 인수인계",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -12009,7 +12140,7 @@
      "anim": "fade"
     },
     {
-     "id": "x-517",
+     "id": "x-525",
      "type": "shape",
      "x": 687,
      "y": 232,
@@ -12025,7 +12156,7 @@
      "sw": 2
     },
     {
-     "id": "x-518",
+     "id": "x-526",
      "type": "image",
      "x": 697,
      "y": 242,
@@ -12035,17 +12166,20 @@
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
-     "dur": 0.6
+     "dur": 0.6,
+     "px": 100,
+     "zoom": 1.45,
+     "py": 55
     },
     {
-     "id": "x-519",
+     "id": "x-527",
      "type": "text",
      "x": 697,
      "y": 480,
      "w": 527,
      "h": 50,
      "html": "XVR 훈련실(평가관실)",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -12054,7 +12188,7 @@
      "anim": "fade"
     },
     {
-     "id": "x-520",
+     "id": "x-528",
      "type": "shape",
      "x": 1264,
      "y": 232,
@@ -12070,7 +12204,7 @@
      "sw": 2
     },
     {
-     "id": "x-521",
+     "id": "x-529",
      "type": "image",
      "x": 1274,
      "y": 242,
@@ -12080,17 +12214,20 @@
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
-     "dur": 0.6
+     "dur": 0.6,
+     "px": 100,
+     "zoom": 1.45,
+     "py": 55
     },
     {
-     "id": "x-522",
+     "id": "x-530",
      "type": "text",
      "x": 1274,
      "y": 480,
      "w": 527,
      "h": 50,
      "html": "터미널 화재 · 대피",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -12099,7 +12236,7 @@
      "anim": "fade"
     },
     {
-     "id": "x-523",
+     "id": "x-531",
      "type": "shape",
      "x": 110,
      "y": 558,
@@ -12115,7 +12252,7 @@
      "sw": 2
     },
     {
-     "id": "x-524",
+     "id": "x-532",
      "type": "image",
      "x": 120,
      "y": 568,
@@ -12125,17 +12262,18 @@
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
-     "dur": 0.6
+     "dur": 0.6,
+     "zoom": 1.5
     },
     {
-     "id": "x-525",
+     "id": "x-533",
      "type": "text",
      "x": 120,
      "y": 806,
      "w": 527,
      "h": 50,
      "html": "조명 드론(일반형)",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -12144,7 +12282,7 @@
      "anim": "fade"
     },
     {
-     "id": "x-526",
+     "id": "x-534",
      "type": "shape",
      "x": 687,
      "y": 558,
@@ -12160,7 +12298,7 @@
      "sw": 2
     },
     {
-     "id": "x-527",
+     "id": "x-535",
      "type": "image",
      "x": 697,
      "y": 568,
@@ -12170,17 +12308,18 @@
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
-     "dur": 0.6
+     "dur": 0.6,
+     "zoom": 1.5
     },
     {
-     "id": "x-528",
+     "id": "x-536",
      "type": "text",
      "x": 697,
      "y": 806,
      "w": 527,
      "h": 50,
      "html": "유선 드론",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -12189,7 +12328,40 @@
      "anim": "fade"
     },
     {
-     "id": "b-529",
+     "id": "xu-537",
+     "type": "shape",
+     "x": 1264,
+     "y": 558,
+     "w": 547,
+     "h": 306,
+     "shape": "round",
+     "fill": "#EEF2F8",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "radius": 18,
+     "stroke": "#B8C2D3",
+     "sw": 2,
+     "anim": "rise"
+    },
+    {
+     "id": "xt-538",
+     "type": "text",
+     "x": 1294,
+     "y": 588,
+     "w": 487,
+     "h": 246,
+     "html": "<b>쓰는 법</b><br>그림 보관함에서 「입체 미니어처」로 찾는다.<br>장면 컷은 왼쪽 40%가 비어 있어 제목을 그대로 얹는다.",
+     "fs": 28,
+     "color": "#1B2B44",
+     "weight": 500,
+     "align": "left",
+     "lh": 1.45,
+     "valign": "middle",
+     "anim": "fade"
+    },
+    {
+     "id": "b-539",
      "type": "shape",
      "x": 110,
      "y": 900,
@@ -12206,7 +12378,7 @@
      "dur": 0.7
     },
     {
-     "id": "b-530",
+     "id": "b-540",
      "type": "text",
      "x": 140,
      "y": 900,
@@ -12335,7 +12507,7 @@
      "html": ""
     },
     {
-     "id": "sk-531",
+     "id": "sk-541",
      "type": "text",
      "x": 110,
      "y": 300,
@@ -12350,7 +12522,7 @@
      "anim": "rise"
     },
     {
-     "id": "st-532",
+     "id": "st-542",
      "type": "text",
      "x": 110,
      "y": 470,
@@ -12366,23 +12538,23 @@
      "dur": 0.6
     },
     {
-     "id": "ss-533",
+     "id": "ss-543",
      "type": "text",
      "x": 110,
-     "y": 590,
-     "w": 760,
-     "h": 120,
+     "y": 596,
+     "w": 800,
+     "h": 150,
      "html": "출동부터 정리까지 — 같은 건물 · 같은 카메라로 잇는다",
-     "fs": 30,
-     "color": "#4A5A75",
-     "weight": 500,
+     "fs": 34,
+     "color": "#1B2B44",
+     "weight": 600,
      "align": "left",
      "lh": 1.4,
      "anim": "rise",
      "delay": 0.2
     },
     {
-     "id": "sp-534",
+     "id": "sp-544",
      "type": "shape",
      "x": 960,
      "y": 232,
@@ -12398,7 +12570,7 @@
      "sw": 2
     },
     {
-     "id": "sp-535",
+     "id": "sp-545",
      "type": "image",
      "x": 970,
      "y": 242,
@@ -12522,7 +12694,7 @@
      "html": ""
     },
     {
-     "id": "h32-536",
+     "id": "h32-546",
      "type": "text",
      "x": 110,
      "y": 116,
@@ -12538,7 +12710,7 @@
      "dur": 0.6
     },
     {
-     "id": "a-537",
+     "id": "a-547",
      "type": "shape",
      "x": 110,
      "y": 232,
@@ -12556,7 +12728,7 @@
      "delay": 0.0
     },
     {
-     "id": "a-538",
+     "id": "a-548",
      "type": "image",
      "x": 120,
      "y": 242,
@@ -12574,14 +12746,14 @@
      "delay": 0.0
     },
     {
-     "id": "a-539",
+     "id": "a-549",
      "type": "text",
      "x": 120,
      "y": 480,
      "w": 526,
      "h": 50,
      "html": "1 출동",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -12592,7 +12764,7 @@
      "anim": "fade"
     },
     {
-     "id": "a-540",
+     "id": "a-550",
      "type": "shape",
      "x": 687,
      "y": 232,
@@ -12610,7 +12782,7 @@
      "delay": 0.1
     },
     {
-     "id": "a-541",
+     "id": "a-551",
      "type": "image",
      "x": 697,
      "y": 242,
@@ -12628,14 +12800,14 @@
      "delay": 0.1
     },
     {
-     "id": "a-542",
+     "id": "a-552",
      "type": "text",
      "x": 697,
      "y": 480,
      "w": 526,
      "h": 50,
      "html": "2 도착 · 하차",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -12646,7 +12818,7 @@
      "anim": "fade"
     },
     {
-     "id": "a-543",
+     "id": "a-553",
      "type": "shape",
      "x": 1264,
      "y": 232,
@@ -12664,7 +12836,7 @@
      "delay": 0.2
     },
     {
-     "id": "a-544",
+     "id": "a-554",
      "type": "image",
      "x": 1274,
      "y": 242,
@@ -12682,14 +12854,14 @@
      "delay": 0.2
     },
     {
-     "id": "a-545",
+     "id": "a-555",
      "type": "text",
      "x": 1274,
      "y": 480,
      "w": 526,
      "h": 50,
      "html": "3 상황 파악",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -12700,7 +12872,7 @@
      "anim": "fade"
     },
     {
-     "id": "a-546",
+     "id": "a-556",
      "type": "shape",
      "x": 110,
      "y": 558,
@@ -12718,7 +12890,7 @@
      "delay": 0.0
     },
     {
-     "id": "a-547",
+     "id": "a-557",
      "type": "image",
      "x": 120,
      "y": 568,
@@ -12736,14 +12908,14 @@
      "delay": 0.0
     },
     {
-     "id": "a-548",
+     "id": "a-558",
      "type": "text",
      "x": 120,
      "y": 806,
      "w": 526,
      "h": 50,
      "html": "4 진입 · 방수",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -12754,7 +12926,7 @@
      "anim": "fade"
     },
     {
-     "id": "a-549",
+     "id": "a-559",
      "type": "shape",
      "x": 687,
      "y": 558,
@@ -12772,7 +12944,7 @@
      "delay": 0.1
     },
     {
-     "id": "a-550",
+     "id": "a-560",
      "type": "image",
      "x": 697,
      "y": 568,
@@ -12790,14 +12962,14 @@
      "delay": 0.1
     },
     {
-     "id": "a-551",
+     "id": "a-561",
      "type": "text",
      "x": 697,
      "y": 806,
      "w": 526,
      "h": 50,
      "html": "5 지휘권 인수인계",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -12808,7 +12980,7 @@
      "anim": "fade"
     },
     {
-     "id": "a-552",
+     "id": "a-562",
      "type": "shape",
      "x": 1264,
      "y": 558,
@@ -12826,7 +12998,7 @@
      "delay": 0.2
     },
     {
-     "id": "a-553",
+     "id": "a-563",
      "type": "image",
      "x": 1274,
      "y": 568,
@@ -12844,14 +13016,14 @@
      "delay": 0.2
     },
     {
-     "id": "a-554",
+     "id": "a-564",
      "type": "text",
      "x": 1274,
      "y": 806,
      "w": 526,
      "h": 50,
      "html": "6 진화 · 정리",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -12862,7 +13034,7 @@
      "anim": "fade"
     },
     {
-     "id": "b-555",
+     "id": "b-565",
      "type": "shape",
      "x": 110,
      "y": 900,
@@ -12879,7 +13051,7 @@
      "dur": 0.7
     },
     {
-     "id": "b-556",
+     "id": "b-566",
      "type": "text",
      "x": 140,
      "y": 900,
@@ -13008,7 +13180,7 @@
      "html": ""
     },
     {
-     "id": "h33-557",
+     "id": "h33-567",
      "type": "text",
      "x": 110,
      "y": 116,
@@ -13024,7 +13196,7 @@
      "dur": 0.6
     },
     {
-     "id": "f-558",
+     "id": "f-568",
      "type": "shape",
      "x": 110,
      "y": 232,
@@ -13041,7 +13213,7 @@
      "step": 0
     },
     {
-     "id": "f-559",
+     "id": "f-569",
      "type": "image",
      "x": 120,
      "y": 242,
@@ -13058,14 +13230,14 @@
      "step": 0
     },
     {
-     "id": "f-560",
+     "id": "f-570",
      "type": "text",
      "x": 120,
      "y": 504,
      "w": 526,
      "h": 50,
      "html": "3컷 — 지휘관 혼자 무전",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -13075,7 +13247,7 @@
      "anim": "fade"
     },
     {
-     "id": "f-561",
+     "id": "f-571",
      "type": "shape",
      "x": 687,
      "y": 232,
@@ -13092,7 +13264,7 @@
      "step": 0
     },
     {
-     "id": "f-562",
+     "id": "f-572",
      "type": "image",
      "x": 697,
      "y": 242,
@@ -13109,14 +13281,14 @@
      "step": 0
     },
     {
-     "id": "f-563",
+     "id": "f-573",
      "type": "text",
      "x": 697,
      "y": 504,
      "w": 526,
      "h": 50,
      "html": "4컷 — + 호스 · 출입문 열림 · 펌프 조작",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -13126,7 +13298,7 @@
      "anim": "fade"
     },
     {
-     "id": "f-564",
+     "id": "f-574",
      "type": "shape",
      "x": 1264,
      "y": 232,
@@ -13143,7 +13315,7 @@
      "step": 0
     },
     {
-     "id": "f-565",
+     "id": "f-575",
      "type": "image",
      "x": 1274,
      "y": 242,
@@ -13160,14 +13332,14 @@
      "step": 0
     },
     {
-     "id": "f-566",
+     "id": "f-576",
      "type": "text",
      "x": 1274,
      "y": 504,
      "w": 526,
      "h": 50,
      "html": "5컷 — + 지휘차 · 지휘관 2명",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -13177,7 +13349,7 @@
      "anim": "fade"
     },
     {
-     "id": "fx-567",
+     "id": "fx-577",
      "type": "text",
      "x": 110,
      "y": 590,
@@ -13197,7 +13369,7 @@
      "anim": "rise"
     },
     {
-     "id": "fn-568",
+     "id": "fn-578",
      "type": "text",
      "x": 110,
      "y": 796,
@@ -13214,7 +13386,7 @@
      "delay": 0.2
     },
     {
-     "id": "b-569",
+     "id": "b-579",
      "type": "shape",
      "x": 110,
      "y": 900,
@@ -13231,7 +13403,7 @@
      "dur": 0.7
     },
     {
-     "id": "b-570",
+     "id": "b-580",
      "type": "text",
      "x": 140,
      "y": 900,
@@ -13360,7 +13532,7 @@
      "html": ""
     },
     {
-     "id": "h34-571",
+     "id": "h34-581",
      "type": "text",
      "x": 110,
      "y": 116,
@@ -13376,7 +13548,7 @@
      "dur": 0.6
     },
     {
-     "id": "pt-572",
+     "id": "pt-582",
      "type": "text",
      "x": 110,
      "y": 238,
@@ -13396,7 +13568,7 @@
      "anim": "rise"
     },
     {
-     "id": "pc-573",
+     "id": "pc-583",
      "type": "text",
      "x": 320,
      "y": 232,
@@ -13416,7 +13588,7 @@
      "anim": "rise"
     },
     {
-     "id": "pt-574",
+     "id": "pt-584",
      "type": "text",
      "x": 110,
      "y": 384,
@@ -13436,7 +13608,7 @@
      "anim": "rise"
     },
     {
-     "id": "pc-575",
+     "id": "pc-585",
      "type": "text",
      "x": 320,
      "y": 378,
@@ -13456,7 +13628,7 @@
      "anim": "rise"
     },
     {
-     "id": "pt-576",
+     "id": "pt-586",
      "type": "text",
      "x": 110,
      "y": 570,
@@ -13476,7 +13648,7 @@
      "anim": "rise"
     },
     {
-     "id": "pc-577",
+     "id": "pc-587",
      "type": "text",
      "x": 320,
      "y": 564,
@@ -13496,7 +13668,7 @@
      "anim": "rise"
     },
     {
-     "id": "pt-578",
+     "id": "pt-588",
      "type": "text",
      "x": 110,
      "y": 656,
@@ -13516,7 +13688,7 @@
      "anim": "rise"
     },
     {
-     "id": "pc-579",
+     "id": "pc-589",
      "type": "text",
      "x": 320,
      "y": 650,
@@ -13536,7 +13708,7 @@
      "anim": "rise"
     },
     {
-     "id": "b-580",
+     "id": "b-590",
      "type": "shape",
      "x": 110,
      "y": 900,
@@ -13553,7 +13725,7 @@
      "dur": 0.7
     },
     {
-     "id": "b-581",
+     "id": "b-591",
      "type": "text",
      "x": 140,
      "y": 900,
@@ -13682,7 +13854,7 @@
      "html": ""
     },
     {
-     "id": "h35-582",
+     "id": "h35-592",
      "type": "text",
      "x": 110,
      "y": 116,
@@ -13698,7 +13870,7 @@
      "dur": 0.6
     },
     {
-     "id": "im-583",
+     "id": "im-593",
      "type": "shape",
      "x": 110,
      "y": 232,
@@ -13714,7 +13886,7 @@
      "sw": 2
     },
     {
-     "id": "im-584",
+     "id": "im-594",
      "type": "image",
      "x": 120,
      "y": 242,
@@ -13727,14 +13899,14 @@
      "dur": 0.6
     },
     {
-     "id": "im-585",
+     "id": "im-595",
      "type": "text",
      "x": 120,
      "y": 814,
      "w": 540,
      "h": 50,
      "html": "실제 예 — 1번 그림의 지휘관은 파란 헬멧",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -13743,7 +13915,7 @@
      "anim": "fade"
     },
     {
-     "id": "p-586",
+     "id": "p-596",
      "type": "text",
      "x": 720,
      "y": 244,
@@ -13764,7 +13936,7 @@
      "delay": 0.0
     },
     {
-     "id": "p-587",
+     "id": "p-597",
      "type": "text",
      "x": 890,
      "y": 232,
@@ -13782,7 +13954,7 @@
      "delay": 0.0
     },
     {
-     "id": "p-588",
+     "id": "p-598",
      "type": "text",
      "x": 720,
      "y": 368,
@@ -13803,7 +13975,7 @@
      "delay": 0.12
     },
     {
-     "id": "p-589",
+     "id": "p-599",
      "type": "text",
      "x": 890,
      "y": 356,
@@ -13821,7 +13993,7 @@
      "delay": 0.12
     },
     {
-     "id": "p-590",
+     "id": "p-600",
      "type": "text",
      "x": 720,
      "y": 492,
@@ -13842,7 +14014,7 @@
      "delay": 0.24
     },
     {
-     "id": "p-591",
+     "id": "p-601",
      "type": "text",
      "x": 890,
      "y": 480,
@@ -13860,7 +14032,7 @@
      "delay": 0.24
     },
     {
-     "id": "p-592",
+     "id": "p-602",
      "type": "text",
      "x": 720,
      "y": 616,
@@ -13881,7 +14053,7 @@
      "delay": 0.36
     },
     {
-     "id": "p-593",
+     "id": "p-603",
      "type": "text",
      "x": 890,
      "y": 604,
@@ -13899,7 +14071,7 @@
      "delay": 0.36
     },
     {
-     "id": "p-594",
+     "id": "p-604",
      "type": "text",
      "x": 720,
      "y": 740,
@@ -13920,7 +14092,7 @@
      "delay": 0.48
     },
     {
-     "id": "p-595",
+     "id": "p-605",
      "type": "text",
      "x": 890,
      "y": 728,
@@ -13938,7 +14110,7 @@
      "delay": 0.48
     },
     {
-     "id": "b-596",
+     "id": "b-606",
      "type": "shape",
      "x": 110,
      "y": 900,
@@ -13955,7 +14127,7 @@
      "dur": 0.7
     },
     {
-     "id": "b-597",
+     "id": "b-607",
      "type": "text",
      "x": 140,
      "y": 900,
@@ -14084,7 +14256,7 @@
      "html": ""
     },
     {
-     "id": "h36-598",
+     "id": "h36-608",
      "type": "text",
      "x": 110,
      "y": 116,
@@ -14100,7 +14272,7 @@
      "dur": 0.6
     },
     {
-     "id": "q-599",
+     "id": "q-609",
      "type": "shape",
      "x": 110,
      "y": 240,
@@ -14118,7 +14290,7 @@
      "delay": 0.0
     },
     {
-     "id": "qn-600",
+     "id": "qn-610",
      "type": "text",
      "x": 138,
      "y": 270,
@@ -14135,7 +14307,7 @@
      "delay": 0.0
     },
     {
-     "id": "qt-601",
+     "id": "qt-611",
      "type": "text",
      "x": 250,
      "y": 260,
@@ -14152,7 +14324,7 @@
      "delay": 0.0
     },
     {
-     "id": "q-602",
+     "id": "q-612",
      "type": "shape",
      "x": 975,
      "y": 240,
@@ -14170,7 +14342,7 @@
      "delay": 0.07
     },
     {
-     "id": "qn-603",
+     "id": "qn-613",
      "type": "text",
      "x": 1003,
      "y": 270,
@@ -14187,7 +14359,7 @@
      "delay": 0.07
     },
     {
-     "id": "qt-604",
+     "id": "qt-614",
      "type": "text",
      "x": 1115,
      "y": 260,
@@ -14204,7 +14376,7 @@
      "delay": 0.07
     },
     {
-     "id": "q-605",
+     "id": "q-615",
      "type": "shape",
      "x": 110,
      "y": 448,
@@ -14222,7 +14394,7 @@
      "delay": 0.14
     },
     {
-     "id": "qn-606",
+     "id": "qn-616",
      "type": "text",
      "x": 138,
      "y": 478,
@@ -14239,7 +14411,7 @@
      "delay": 0.14
     },
     {
-     "id": "qt-607",
+     "id": "qt-617",
      "type": "text",
      "x": 250,
      "y": 468,
@@ -14256,7 +14428,7 @@
      "delay": 0.14
     },
     {
-     "id": "q-608",
+     "id": "q-618",
      "type": "shape",
      "x": 975,
      "y": 448,
@@ -14274,7 +14446,7 @@
      "delay": 0.21000000000000002
     },
     {
-     "id": "qn-609",
+     "id": "qn-619",
      "type": "text",
      "x": 1003,
      "y": 478,
@@ -14291,7 +14463,7 @@
      "delay": 0.21000000000000002
     },
     {
-     "id": "qt-610",
+     "id": "qt-620",
      "type": "text",
      "x": 1115,
      "y": 468,
@@ -14308,7 +14480,7 @@
      "delay": 0.21000000000000002
     },
     {
-     "id": "q-611",
+     "id": "q-621",
      "type": "shape",
      "x": 110,
      "y": 656,
@@ -14326,7 +14498,7 @@
      "delay": 0.28
     },
     {
-     "id": "qn-612",
+     "id": "qn-622",
      "type": "text",
      "x": 138,
      "y": 686,
@@ -14343,7 +14515,7 @@
      "delay": 0.28
     },
     {
-     "id": "qt-613",
+     "id": "qt-623",
      "type": "text",
      "x": 250,
      "y": 676,
@@ -14360,7 +14532,7 @@
      "delay": 0.28
     },
     {
-     "id": "q-614",
+     "id": "q-624",
      "type": "shape",
      "x": 975,
      "y": 656,
@@ -14378,7 +14550,7 @@
      "delay": 0.35000000000000003
     },
     {
-     "id": "qn-615",
+     "id": "qn-625",
      "type": "text",
      "x": 1003,
      "y": 686,
@@ -14395,7 +14567,7 @@
      "delay": 0.35000000000000003
     },
     {
-     "id": "qt-616",
+     "id": "qt-626",
      "type": "text",
      "x": 1115,
      "y": 676,
@@ -14412,7 +14584,7 @@
      "delay": 0.35000000000000003
     },
     {
-     "id": "b-617",
+     "id": "b-627",
      "type": "shape",
      "x": 110,
      "y": 900,
@@ -14429,7 +14601,7 @@
      "dur": 0.7
     },
     {
-     "id": "b-618",
+     "id": "b-628",
      "type": "text",
      "x": 140,
      "y": 900,
@@ -14558,7 +14730,7 @@
      "html": ""
     },
     {
-     "id": "h37-619",
+     "id": "h37-629",
      "type": "text",
      "x": 110,
      "y": 116,
@@ -14574,7 +14746,7 @@
      "dur": 0.6
     },
     {
-     "id": "p-620",
+     "id": "p-630",
      "type": "text",
      "x": 110,
      "y": 254,
@@ -14595,7 +14767,7 @@
      "delay": 0.0
     },
     {
-     "id": "p-621",
+     "id": "p-631",
      "type": "text",
      "x": 280,
      "y": 242,
@@ -14613,7 +14785,7 @@
      "delay": 0.0
     },
     {
-     "id": "p-622",
+     "id": "p-632",
      "type": "text",
      "x": 110,
      "y": 378,
@@ -14634,7 +14806,7 @@
      "delay": 0.12
     },
     {
-     "id": "p-623",
+     "id": "p-633",
      "type": "text",
      "x": 280,
      "y": 366,
@@ -14652,7 +14824,7 @@
      "delay": 0.12
     },
     {
-     "id": "p-624",
+     "id": "p-634",
      "type": "text",
      "x": 110,
      "y": 502,
@@ -14673,7 +14845,7 @@
      "delay": 0.24
     },
     {
-     "id": "p-625",
+     "id": "p-635",
      "type": "text",
      "x": 280,
      "y": 490,
@@ -14691,7 +14863,7 @@
      "delay": 0.24
     },
     {
-     "id": "p-626",
+     "id": "p-636",
      "type": "text",
      "x": 110,
      "y": 626,
@@ -14712,7 +14884,7 @@
      "delay": 0.36
     },
     {
-     "id": "p-627",
+     "id": "p-637",
      "type": "text",
      "x": 280,
      "y": 614,
@@ -14730,7 +14902,7 @@
      "delay": 0.36
     },
     {
-     "id": "p-628",
+     "id": "p-638",
      "type": "text",
      "x": 110,
      "y": 750,
@@ -14751,7 +14923,7 @@
      "delay": 0.48
     },
     {
-     "id": "p-629",
+     "id": "p-639",
      "type": "text",
      "x": 280,
      "y": 738,
@@ -14769,7 +14941,7 @@
      "delay": 0.48
     },
     {
-     "id": "im-630",
+     "id": "im-640",
      "type": "shape",
      "x": 1250,
      "y": 250,
@@ -14785,7 +14957,7 @@
      "sw": 2
     },
     {
-     "id": "im-631",
+     "id": "im-641",
      "type": "image",
      "x": 1260,
      "y": 260,
@@ -14801,14 +14973,14 @@
      "py": 70
     },
     {
-     "id": "im-632",
+     "id": "im-642",
      "type": "text",
      "x": 1260,
      "y": 792,
      "w": 540,
      "h": 50,
      "html": "6컷 — 진화 · 정리",
-     "fs": 26,
+     "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
@@ -14817,7 +14989,7 @@
      "anim": "fade"
     },
     {
-     "id": "b-633",
+     "id": "b-643",
      "type": "shape",
      "x": 110,
      "y": 900,
@@ -14834,7 +15006,7 @@
      "dur": 0.7
     },
     {
-     "id": "b-634",
+     "id": "b-644",
      "type": "text",
      "x": 140,
      "y": 900,
@@ -14882,5 +15054,5 @@
    "tr": "morph"
   }
  ],
- "modified": "2026-12-25T00:15:42.000Z"
+ "modified": "2026-12-25T01:30:55.000Z"
 }
