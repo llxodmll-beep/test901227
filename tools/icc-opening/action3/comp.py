@@ -61,7 +61,7 @@ def hero(t):   # 그림 이름, 배율, 허리 자리(x,y), 기울기(rad), 가�
     m=ss(RISE,POINT,t); s=(1046-126*m)/TOP; x=865-265*m; g=1000-8*m
     if t<POINT:
         q=lin(RISE,RISE+.20,t); st=1+(-.10*(1-q)**2 if t<RISE+.2 else 0)-.05*ss(POINT-.16,POINT,t); return 'rise',s,x,g-off('rise')*s*st,np.deg2rad(-3.0*ss(POINT-.2,POINT,t)),1-(st-1)*.4,st,g,None
-    q=back(POINT,POINT+.20,t,2.2); b=np.sin((t-POINT)*2.1)*ss(HIT+.3,HIT+1,t); st=1+.05*(q-1)+.0035*b; arm=.42*(1-q)-.05*np.exp(-(t-HIT)*7)*np.cos((t-HIT)*26)*(t>HIT)+.004*b
+    q=back(POINT,POINT+.20,t,2.2); b=np.sin((t-POINT)*2.1)*ss(HIT+.3,HIT+1,t); st=1+.05*(q-1)+.0035*b; arm=.42*(1-q)-.05*np.exp(-(t-HIT)*7)*np.cos((t-HIT)*26)*(t>HIT)
     return 'point',s,x,g-off('point')*s*st,np.deg2rad(-4*(1-q)),1,st,g,('a',arm)
 def mat(h):
     n,s,x,y,ro,wx,wy,g,sp=h; (ax,ay),ft,k=INFO[n]; c,q=np.cos(ro)*s*k,np.sin(ro)*s*k; M=np.float32([[c*wx,-q*wy],[q*wx,c*wy]]); return np.float32(np.c_[M,np.float32([x,y])-M@np.float32([ax,ay])])
@@ -171,7 +171,7 @@ def frame(f):
         # 손끝에서 고리까지 뻗는 빛줄기
         be=ss(T0-.02,T0+.14,t)*(1-.82*ss(HIT+.1,HIT+.7,t))*(1-ss(HIT+.9,HIT+1.5,t))
         if be>.01:
-            h=hero(t); tip=mat(h)@np.float32([974,355,1]); end=np.array([LX-hud_r(t),LY-34]); e=tip+(end-tip)*ss(T0-.02,T0+.16,t); b=np.zeros((H,W,3),np.float32); P=lambda v:(int(v[0]*16),int(v[1]*16)); tip=tip+np.array([12,-2]); cv2.line(b,P(tip),P(e),tuple(float(v) for v in hud.AMB*be),2,cv2.LINE_AA,4)
+            h=hero(t); tip=mat(h)@np.float32([cast.SH+(cast.TIP[0]-cast.SH)*(1-.9*h[8][1]),cast.TIP[1],1]); end=np.array([LX-hud_r(t),LY-34]); e=tip+(end-tip)*ss(T0-.02,T0+.16,t); b=np.zeros((H,W,3),np.float32); P=lambda v:(int(v[0]*16),int(v[1]*16)); tip=tip+np.array([12,-2]); cv2.line(b,P(tip),P(e),tuple(float(v) for v in hud.AMB*be),2,cv2.LINE_AA,4)
             for k in range(3): u=(t*1.9+k/3)%1; cv2.circle(b,P(tip+(e-tip)*u),4*16,tuple(float(v) for v in hud.WHT*be*1.3),-1,cv2.LINE_AA,4)
             cv2.circle(b,P(tip),7*16,tuple(float(v) for v in hud.WHT*be),-1,cv2.LINE_AA,4); c+=b+cv2.GaussianBlur(b,(0,0),6)*1.6
         c[Y0:Y1,X0:X1]*=(1-.55*on*np.exp(-(np.hypot(XX[:,X0:X1]-LX,YY[Y0:Y1]-LY)/300)**4))[...,None]
