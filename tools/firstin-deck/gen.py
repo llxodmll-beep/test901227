@@ -10,6 +10,8 @@ import json, math, os, datetime, math
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 NAME = '실기평가표 해설 (선착대장)'
+MOVE = bool(os.environ.get('FIRSTIN_SAMPLE'))   # 시안: 미니어처 조각이 움직이는 장면(출동 · 도착)
+if MOVE: NAME = 'zz-firstin-move'
 OUT = os.path.join(ROOT, 'taestep', 'decks', NAME + '.json')
 
 BG, INK, SUB, MUTE, LINE = '#F3F5F9', '#12233D', '#44546B', '#8791A3', '#D5DBE5'
@@ -366,8 +368,59 @@ PSHOT = ('enroute', 'declare', 'sizeup', 'strategy', 'priority', 'deploy', 'assi
 EXPL = dict(enroute='enroute', declare='cmd', sizeup='cmd', strategy='entry', priority='entry', deploy='entry', assign='entry', request='entry', risk='entry', safety='entry', radio='cmd', handover='handover', qa='qa')
 
 
+
+# ── 움직이는 조각(시안): 그림에서 오려 낸 차량 · 대원을 빈 거리 그림 위에서 길 따라 움직인다 ──
+SPR = {'pump': (411, 319), 'tank': (391, 277), 'pump-b': (419, 278), 'tank-b': (428, 230), 'c1': (97, 175), 'c2': (100, 168), 'cmdr': (96, 207)}
+
+
+def spr(name, cx, cy, frm=None, **k):
+    """조각 하나. cx · cy = 그림(1920×1080) 안에서 멈출 자리(가운데), frm = 출발 자리 — 있으면 길 따라 움직인다."""
+    w, h = SPR[name]
+    sx, sy = PX0 + cx * PSC, cy * PSC
+    e = {'id': _id('i'), 'type': 'image', 'x': round(sx - w * PSC / 2, 1), 'y': round(sy - h * PSC / 2, 1), 'w': round(w * PSC, 1), 'h': round(h * PSC, 1),
+         'src': 'media/firstin-s-%s.png' % name, 'fit': 'contain', 'px': 50, 'py': 50, 'zoom': 1, 'mask': 'none', 'radius': 0, 'anim': 'none'}
+    if frm:
+        fx, fy = PX0 + frm[0] * PSC, frm[1] * PSC
+        e.update(anim='path', path='M %.1f %.1f L %.1f %.1f' % (fx, fy, sx, sy))
+    e.update(k)
+    return e
+
+
+def along(p, d, slope):
+    """길 방향으로 d 만큼(그림 x 기준) 떨어진 자리"""
+    return (p[0] + d, p[1] + d * slope)
+
+
+def plates_move(shot, n):
+    if shot == 'enroute':
+        P, Tk, sl = (1213.5, 807.5), (1681.5, 597.5), -.444
+        e = [splate('road')]
+        e += [spr('tank', *Tk, frm=along(Tk, 760, sl), delay=1.5, dur=4.6, ease='out', exit=n, exitAnim='none'),
+              spr('pump', *P, frm=along(P, 960, sl), delay=.5, dur=4.6, ease='out', exit=n, exitAnim='none')]
+        # 마지막 클릭: 현장으로 다시 출발(길 따라 화면 밖으로)
+        e += [spr('tank', *along(Tk, -1500, sl), frm=Tk, step=n, delay=.7, dur=4.2, ease='in'),
+              spr('pump', *along(P, -1000, sl), frm=P, step=n, delay=0, dur=3.4, ease='in')]
+        e += ptag(63, 66, '가람1펌프', step=1, exit=n) + ptag(88, 45, '가람탱크', step=1, delay=.2, exit=n)
+        e += ptag(74, 20, '현장 — 4층 빌라 3층 화재', '#C8452C', step=2)
+        return e
+    if shot == 'declare':
+        P, Tk, sl = (1140, 870), (1690, 770), -.2
+        e = [splate('street')]
+        e += [spr('tank-b', *Tk, frm=along(Tk, 900, sl), delay=1.4, dur=4.4, ease='out'),
+              spr('pump-b', *P, frm=along(P, 1150, sl), delay=.4, dur=4.4, ease='out')]
+        # 클릭 1: 하차 — 대원 · 지휘관이 걸어 나온다
+        e += [spr('c1', 1188.5, 972.5, frm=(1075, 950), step=1, delay=.2, dur=1.5, ease='linear', walk=True, walkHip=52, walkT=.34, walkAmp=1.4),
+              spr('c2', 1345, 941, frm=(1090, 948), step=1, delay=.9, dur=3.0, ease='linear', walk=True, walkHip=52, walkT=.34, walkAmp=1.4),
+              spr('cmdr', 1698, 946.5, frm=(1560, 905), step=1, delay=.4, dur=2.2, ease='linear', walk=True, walkHip=55, walkT=.36, walkAmp=1.3)]
+        e += ptag(88.4, 80, '현장지휘관', step=1, delay=2.8, exit=2)
+        e += [splate('cmd', 2)] + ptag(69.7, 72, '현장지휘관', step=2, delay=.6) + ptag(55, 30, '지휘권 선언', OR, step=2, delay=1.0)
+        return e
+    return None
+
+
 def scene_slide(i):
-    els = plates(i['shot']) + [T(40, 1030, 900, 36, '그림: 교육용 가상 장면 · 축척 아님', 24, MUTE, 600, anim='none')] if i['shot'] in PSHOT else [W(i['shot'])]
+    mv = plates_move(i['shot'], len(i['caps']) + (1 if i['shot'] == 'enroute' else 0)) if MOVE else None
+    els = (mv or plates(i['shot'])) + [T(40, 1030, 900, 36, '그림: 교육용 가상 장면 · 축척 아님', 24, MUTE, 600, anim='none')] if i['shot'] in PSHOT else [W(i['shot'])]
     els.append(S(40, 28, 1262, 88, 'rgba(255,255,255,.95)', shape='round', radius=14, stroke=LINE, sw=2, anim='none'))
     els.append(S(58, 44, 104, 56, INK, code(i), 30, '#FFFFFF', radius=10, anim='none'))
     els.append(T(182, 46, 760, 56, i['name'], 38, INK, 800, lh=1.3, ls=-0.02, anim='none'))
@@ -473,6 +526,8 @@ GFX = {'front': [('glow', 64.9, 32, 5.5, 'fire', .55), ('smoke', 73, 12, 9, None
        'handover': [('glow', FIRE[0], FIRE[1], 5.5, 'fire', .55), ('smoke', SMK[0], SMK[1], 10, None, .5), ('beacon', 54, 74.6, 1.1, 'red', .85), ('beacon', 89.6, 62.6, 1.0, 'red', .85)],
        'after': [('smoke', 65.5, 33, 3, None, .3)],
        'qa': [],
+       'road': [('smoke', 74, 11, 5, None, .4)],
+       'street': [('glow', FIRE[0], 40.5, 5, 'fire', .55), ('smoke', 69, 29, 6, None, .45)],
        'arrive': [('glow', FIRE[0], 40.5, 5, 'fire', .55), ('smoke', 69, 29, 6, None, .45), ('beacon', 54, 74.6, 1.1, 'red', .85), ('beacon', 95.8, 61, 1.0, 'red', .85)]}
 
 
@@ -959,6 +1014,7 @@ for s in SL:
 small = [(s['id'], e['fs']) for s in SL for e in s['els'] if e.get('fs') and e['fs'] < 24]
 print(len(SL), '장 · 시간 합', tot, '분 · 24 미만 글자', small)
 
+if MOVE: raise SystemExit
 # 목록
 IDX = os.path.join(ROOT, 'taestep', 'decks', 'index.json')
 ix = json.load(open(IDX, encoding='utf-8'))
