@@ -2875,6 +2875,78 @@
   {
    "src": "media/firstin-g-cutz2.jpg",
    "name": "실기평가표 해설 · 건물 단면(미니어처 그림 — Codex 생성, 1.8배 확대)"
+  },
+  {
+   "src": "media/iso/obj-d-m30t.jpg",
+   "name": "입체 미니어처 품목 · 드론 M30T"
+  },
+  {
+   "src": "media/iso/obj-d-m4t.jpg",
+   "name": "입체 미니어처 품목 · 드론 M4T"
+  },
+  {
+   "src": "media/iso/obj-d-m200.jpg",
+   "name": "입체 미니어처 품목 · 드론 M200"
+  },
+  {
+   "src": "media/iso/obj-d-mini4.jpg",
+   "name": "입체 미니어처 품목 · 드론 Mini 4"
+  },
+  {
+   "src": "media/iso/obj-d-avata2.jpg",
+   "name": "입체 미니어처 품목 · 드론 Avata2"
+  },
+  {
+   "src": "media/iso/obj-d-elios.jpg",
+   "name": "입체 미니어처 품목 · 드론 ELIOS 3(실내)"
+  },
+  {
+   "src": "media/iso/obj-d-eq4.jpg",
+   "name": "입체 미니어처 품목 · 드론 장비투하장치"
+  },
+  {
+   "src": "media/iso/obj-d-s-nozzle.jpg",
+   "name": "입체 미니어처 품목 · 드론 장면 · 방수지점 조정"
+  },
+  {
+   "src": "media/iso/obj-d-s-light.jpg",
+   "name": "입체 미니어처 품목 · 드론 장면 · 조명 지원"
+  },
+  {
+   "src": "media/iso/obj-d-s-drop.jpg",
+   "name": "입체 미니어처 품목 · 드론 장면 · 투하 · 방송"
+  },
+  {
+   "src": "media/iso/obj-d-s-lz.jpg",
+   "name": "입체 미니어처 품목 · 드론 장면 · 이착륙 장소"
+  },
+  {
+   "src": "media/iso/obj-e-bagset.jpg",
+   "name": "입체 미니어처 품목 · 구급 장비 세트"
+  },
+  {
+   "src": "media/iso/obj-e-tags.jpg",
+   "name": "입체 미니어처 품목 · 중증도 분류표 4색"
+  },
+  {
+   "src": "media/iso/obj-e-ambnp.jpg",
+   "name": "입체 미니어처 품목 · 음압 · 특수구급차"
+  },
+  {
+   "src": "media/iso/obj-e-s-inside.jpg",
+   "name": "입체 미니어처 품목 · 구급 장면 · 임시의료소 안"
+  },
+  {
+   "src": "media/iso/obj-e-s-queue.jpg",
+   "name": "입체 미니어처 품목 · 구급 장면 · 구급차 대기 줄"
+  },
+  {
+   "src": "media/iso/obj-e-s-heli.jpg",
+   "name": "입체 미니어처 품목 · 구급 장면 · 헬기 이송"
+  },
+  {
+   "src": "media/iso/obj-e-s-hospital.jpg",
+   "name": "입체 미니어처 품목 · 구급 장면 · 병원 인계"
   }
  ]
 }
