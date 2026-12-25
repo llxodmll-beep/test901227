@@ -324,7 +324,7 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 .ts-live .ts-slide.is-leaving[data-leave="up"] { animation: t-to-top .85s cubic-bezier(.3, .7, .2, 1) both; } .ts-live .ts-slide.is-leaving.back[data-leave="up"] { animation-name: t-to-bottom; }
 .ts-live .ts-slide.is-active[data-tr="cover"] { animation: t-from-right .8s cubic-bezier(.3, .7, .2, 1) both; box-shadow: -40px 0 80px rgba(0, 0, 0, .5); } .ts-live .ts-slide.is-active.back[data-tr="cover"] { animation-name: t-from-left; }
 .ts-live .ts-slide.is-active[data-tr="wipe"] { animation: t-wipe .9s cubic-bezier(.4, .6, .2, 1) both; } .ts-live .ts-slide.is-active.back[data-tr="wipe"] { animation-name: t-wipe-back; }
-.ts-live .ts-slide.is-leaving[data-leave="cover"], .ts-live .ts-slide.is-leaving[data-leave="wipe"] { animation: t-hold .9s linear both; }
+.ts-live .ts-slide.is-leaving[data-leave="cover"], .ts-live .ts-slide.is-leaving[data-leave="wipe"], .ts-live .ts-slide.is-leaving[data-leave="iris"] { animation: t-hold .9s linear both; }
 .ts-live .ts-slide.is-active[data-tr="zoom"] { animation: t-zoom-in .8s cubic-bezier(.3, .7, .2, 1) both; } .ts-live .ts-slide.is-leaving[data-leave="zoom"] { animation: t-zoom-out .8s ease both; }
 .ts-live .ts-slide.is-active[data-tr="blur"] { animation: t-blur-in .9s ease both; } .ts-live .ts-slide.is-leaving[data-leave="blur"] { animation: t-blur-out .9s ease both; }
 /* 장 넘김의 가속 곡선(장의 trEase · 교안의 transitionEase, 2026-12-25) — 들어오는 장 data-tr-ease · 나가는 장 data-leave-ease. 모핑은 engine.js morph() 가 같은 값을 읽는다 */
@@ -1194,3 +1194,33 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 @keyframes wk-top { 0%, 50%, 100% { transform: translateY(calc(1.6% * var(--wa, 1))) rotate(calc(1.2deg * var(--wa, 1))); } 25% { transform: translateY(0) rotate(calc(-.8deg * var(--wa, 1))); } 75% { transform: translateY(0) rotate(calc(-.8deg * var(--wa, 1))); } }
 @keyframes wk-leg { 0%, 100% { transform: rotate(calc(6deg * var(--wa, 1))) scaleY(1); } 25% { transform: rotate(0deg) scaleY(calc(1 - .1 * var(--wa, 1))); } 50% { transform: rotate(calc(-6deg * var(--wa, 1))) scaleY(1); } 75% { transform: rotate(0deg) scaleY(1); } }
 .no-motion .ts-walk > i { animation: none !important; }
+
+/* ===== 2026-12-25 · 레퍼런스 022 의 움직임 다섯 가지 — slice · stack · iris · track · 층 빠르기(par) ===== */
+/* A19 slice: 세로 줄무늬가 홀수 줄은 위에서, 짝수 줄은 아래에서 내려와 맞물린다(가림 두 겹의 자리를 옮김). 줄 너비 --slw · 높이 --slh 는 engine.js elStyle */
+.ts-live .ts-slide.is-active .ts-el[data-anim="slice"]:is(.in, .on) { animation-name: a-slice; animation-timing-function: cubic-bezier(.3, .7, .2, 1); }
+.ts-live .ts-slide.is-active .ts-el[data-anim="slice"]:is(.in, .on):not(.done, .quick) {
+  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 calc(var(--slw) + .6px), transparent calc(var(--slw) + .6px) calc(var(--slw) * 2)), repeating-linear-gradient(90deg, #000 0 calc(var(--slw) + .6px), transparent calc(var(--slw) + .6px) calc(var(--slw) * 2)); mask-image: repeating-linear-gradient(90deg, #000 0 calc(var(--slw) + .6px), transparent calc(var(--slw) + .6px) calc(var(--slw) * 2)), repeating-linear-gradient(90deg, #000 0 calc(var(--slw) + .6px), transparent calc(var(--slw) + .6px) calc(var(--slw) * 2));
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: 100% var(--slh); mask-size: 100% var(--slh); }
+@keyframes a-slice { from { opacity: 1; -webkit-mask-position: 0 calc(var(--slh) * -1), var(--slw) var(--slh); mask-position: 0 calc(var(--slh) * -1), var(--slw) var(--slh); } to { opacity: 1; -webkit-mask-position: 0 0, var(--slw) 0; mask-position: 0 0, var(--slw) 0; } }
+/* A20 stack: 눕힌 판이 위에서 떨어져 내려앉고, 잠깐 머문 뒤 정면으로 일어선다 — 겹쳐 놓은 카드에 delay 를 차례로 주면 판이 쌓인다 */
+.ts-live .ts-slide.is-active .ts-el[data-anim="stack"]:is(.in, .on) { animation-name: a-stack; animation-timing-function: cubic-bezier(.3, .7, .25, 1); }
+@keyframes a-stack { 0% { opacity: 0; transform: translate3d(0, -240px, 0) perspective(1600px) rotateX(64deg); } 42% { opacity: 1; transform: translate3d(0, 0, 0) perspective(1600px) rotateX(64deg); } 62% { opacity: 1; transform: translate3d(0, 0, 0) perspective(1600px) rotateX(64deg); } 100% { opacity: 1; transform: translate3d(0, 0, 0) perspective(1600px) rotateX(0deg); } }
+/* A21 iris: 가운데에서 원이 커지며 열린다 */
+.ts-live .ts-slide.is-active .ts-el[data-anim="iris"]:is(.in, .on) { animation-name: a-iris; animation-timing-function: cubic-bezier(.4, .6, .2, 1); }
+@keyframes a-iris { from { opacity: 1; clip-path: circle(0% at 50% 50%); } to { opacity: 1; clip-path: circle(75% at 50% 50%); } }
+/* T12 iris: 새 장이 가운데에서 원형으로 열린다(앞 장은 그대로 깔려 있음) */
+.ts-live .ts-slide.is-active[data-tr="iris"] { animation: t-iris 1s cubic-bezier(.45, .5, .2, 1) both; }
+@keyframes t-iris { from { clip-path: circle(0% at 50% 50%); } to { clip-path: circle(75% at 50% 50%); } }
+/* A22 track: 글자 사이가 좁게 붙어 있다가 제 자간(요소의 ls)으로 벌어진다 — 안쪽 글에 자간, 바깥은 서서히 */
+.ts-live .ts-slide.is-active .ts-el[data-anim="track"]:is(.in, .on) { animation-name: a-fade; animation-timing-function: ease; }
+.ts-live .ts-slide.is-active .ts-el[data-anim="track"].in .tx { animation: k-track var(--dur, .8s) cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * var(--stg, 95ms) + 220ms + var(--delay, 0s)); }
+.ts-live .ts-slide.is-active .ts-el[data-anim="track"][data-step].on .tx { animation: k-track var(--dur, .8s) cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--delay, 0s); }
+@keyframes k-track { from { letter-spacing: -.12em; filter: blur(6px); } }
+.ts-live .ts-slide .ts-el[data-anim="track"].quick .tx, .ts-live.no-motion .ts-el[data-anim="track"] .tx { animation: none !important; }
+/* 층 빠르기(par): 요소가 장이 열릴 때 par × 거리만큼 떨어진 곳에서 제자리로 천천히 온다 — 층마다 par 를 다르게 주면 가까운 것은 많이, 먼 것은 조금 움직인다. 거리 --pamt · 시간 --pdur 는 장의 parAmt · parDur */
+.ts-live .ts-slide .ts-el[data-par="x"] { translate: calc(var(--par, 0) * var(--pamt, 120px)) 0; }
+.ts-live .ts-slide .ts-el[data-par="y"] { translate: 0 calc(var(--par, 0) * var(--pamt, 120px)); }
+.ts-live .ts-slide:is(.is-active, .is-leaving) .ts-el[data-par] { translate: 0 0; }
+.ts-live .ts-slide.is-active .ts-el[data-par] { transition: translate var(--pdur, 8s) cubic-bezier(.2, .6, .2, 1); }
+.ts-live.no-motion .ts-slide .ts-el[data-par] { translate: 0 0; transition: none; }
+@media (prefers-reduced-motion: reduce) { .ts-live .ts-slide .ts-el[data-par] { translate: 0 0; transition: none; } .ts-live .ts-slide.is-active .ts-el[data-anim="track"] .tx { animation: none !important; } }
