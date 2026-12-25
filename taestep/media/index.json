@@ -4051,6 +4051,34 @@
   {
    "src": "media/firstin-s-rb0-d.png",
    "name": "실기평가표 해설 · 장면 조각"
+  },
+  {
+   "src": "media/firstin-v-povgo.mp4",
+   "name": "실기평가표 해설 · 운전실에서 본 출동길(반복 영상)"
+  },
+  {
+   "src": "media/firstin-v-povarr.mp4",
+   "name": "실기평가표 해설 · 운전실에서 본 현장 도착(한 번 재생)"
+  },
+  {
+   "src": "media/firstin-v-povgo.jpg",
+   "name": "실기평가표 해설 · 운전실에서 본 출동길 첫 화면"
+  },
+  {
+   "src": "media/firstin-g-pov1.jpg",
+   "name": "실기평가표 해설 · 소방차 시점 주택가 곧은 길"
+  },
+  {
+   "src": "media/firstin-g-pov2.jpg",
+   "name": "실기평가표 해설 · 소방차 시점 굽은 길 · 연기"
+  },
+  {
+   "src": "media/firstin-g-pov3.jpg",
+   "name": "실기평가표 해설 · 소방차 시점 불난 빌라 정면"
+  },
+  {
+   "src": "media/firstin-o-cab.png",
+   "name": "실기평가표 해설 · 펌프차 운전실 앞 유리 틀"
   }
  ]
 }

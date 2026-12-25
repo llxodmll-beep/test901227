@@ -639,17 +639,14 @@ RED_ = '#D9342B'
 
 def _plates_move(shot, n):
     if shot == 'enroute':
-        P, Tk, sl = (790, 765), (1330, 604), -.33
-        BEND = [(2380, 540), (2150, 520), (1960, 514), (1800, 526), (1600, 556)]      # 오른쪽 길에서 나와 굽은 길을 따라 들어온다(집을 뚫고 나오던 것을 2026-12-25 고침)
-        e = [splate('road2')]
-        e += [spr('tank-c', *Tk, sc=1.15, frm=BEND, delay=1.9, dur=4.6, ease='out', exit=n, exitAnim='none'),
-              spr('pump-c', *P, sc=1.15, frm=BEND + [(1330, 604), (1060, 684)], delay=.5, dur=5.4, ease='out', exit=n, exitAnim='none', sfx='siren', sfxVol=.5, sfxDur=6)]
-        # 마지막 클릭: 현장으로 다시 출발(길 따라 화면 밖으로)
-        e += [spr('tank-c', *along(Tk, -1500, sl), sc=1.15, frm=Tk, step=n, delay=.7, dur=5.0, ease='in'),
-              spr('pump-c', *along(P, -1000, sl), sc=1.15, frm=P, step=n, delay=0, dur=4.4, ease='in', sfx='siren', sfxVol=.5, sfxDur=6, sfxDir='out')]
-        top = splate('road2'); top.update(w=int(1920 * PSC), src='media/firstin-g-road2-top.png'); top.pop('fx', None); e.append(top)   # 길 앞쪽 집 · 나무는 차보다 앞
-        e += otag(770, 640, '펌프차', OR, step=1, exit=n) + otag(1300, 510, '물탱크차', OR, step=1, delay=.2, exit=n)
-        e += [S(60, 64, 620, 70, NAVY, '←　현장　4층 빌라 · 3층 화재', 32, '#FFFFFF', radius=8, step=2, anim='wipe'), S(60, 64, 10, 70, RED_, shape='rect', radius=0, step=2, anim='fade')]
+        # 운전실에서 본 출동(2026-12-25 사용자 요청): 주택가를 달리는 반복 영상 → 마지막 클릭에 불난 빌라 앞 도착. 만든 도구: cut/r3_pov.py
+        e = [img('v-povgo.jpg', -205, 0, 1920, 1080, vsrc='media/firstin-v-povgo.mp4', anim='none', exit=n + 0, exitAnim='none', sfx='siren', sfxVol=.5, sfxDur=8),
+             img('v-povgo.jpg', -205, 0, 1920, 1080, vsrc='media/firstin-v-povarr.mp4', loop=False, step=n, anim='fade', dur=.4, sfx='siren', sfxVol=.5, sfxDur=7)]
+        e[0].pop('exit'); e[0].pop('exitAnim')      # 도착 영상이 겹쳐 나타날 때 빈 화면이 비치지 않게 그대로 둔다
+        e.append(S(1456, 0, 464, 1080, '#14161D', shape='rect', radius=0, anim='none'))      # 평가표 판 뒤
+        e += [S(60, 64, 520, 70, NAVY, '펌프차 운전실에서 본 출동길', 30, '#FFFFFF', radius=8, exit=2, delay=.6, anim='wipe'), S(60, 64, 10, 70, TEAL, shape='rect', radius=0, exit=2, delay=.6, anim='fade')]
+        e += [S(60, 64, 560, 70, NAVY, '현장　4층 빌라 · 3층 화재', 32, '#FFFFFF', radius=8, step=2, exit=n, anim='wipe'), S(60, 64, 10, 70, RED_, shape='rect', radius=0, step=2, exit=n, anim='fade')]
+        e += tagat(650, 372, '3층 화재', RED_, side='l', step=n, delay=7.6) + tagat(655, 222, '4층 구조대상자', OR, side='l', step=n, delay=8.2)
         return e
     if shot == 'declare':
         P, Tk, sl = (1140, 870), (1690, 770), -.24
@@ -817,7 +814,7 @@ def _plates_move(shot, n):
 
 
 MVNOTE = dict(
-    enroute='장이 열리면 펌프차 · 물탱크차가 오른쪽 굽은 길을 따라 돌아 들어온다(약 6초, 클릭 없이). 클릭 3에 두 대가 현장 쪽으로 다시 달려 나간다.',
+    enroute='장이 열리면 펌프차 운전실에서 본 주택가 출동길이 계속 흐른다(약 13초마다 이어서 되풀이, 멀리 연기가 보인다). 클릭 3에 불난 빌라가 정면으로 다가오고 약 8초 뒤 그 앞에 멈춘다. 멈추면 3층 화재 · 4층 구조대상자 꼬리표가 붙는다 — 그때까지 말없이 화면을 보게 한다.',
     declare='장이 열리면 펌프차 · 물탱크차가 빌라 앞에 차례로 들어와 선다(약 6초). 클릭 1에 진압대원과 현장지휘관이 내려 불이 난 건물을 바라보고 서고, A방면과 B방면 모서리 길가에 임시의료소와 구급차가 자리 잡는다(평가표에는 없는 배경 요소). 클릭 2에 지휘권 선언 그림으로 넘어간다.',
     sizeup='장이 열리면 현장지휘관이 건물이 다 보이는 자리에 서서 건물을 바라본다. 클릭 2에 방면 글자와 함께 B방면 골목의 전기차가 돋보기로 뜬다(하늘색 전기차 번호판 — 번호는 가상). 전기차는 상황평가에서 놓치기 쉬운 것을 보여 주려고 넣은 배경 요소이며, 평가표 세부지표에 적혀 있는 것은 아니다.',
     strategy='클릭 1에 진압대원 2명이 출입구로 걸어간 뒤 건물 안(단면)으로 넘어가 계단으로 3층까지 올라가 물을 뿌린다(약 15초). 클릭 2에 불이 커지고 진입조가 계단으로 물러난다. 단면은 설명용 가상 구조다.',
