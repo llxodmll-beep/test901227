@@ -16,7 +16,8 @@ RUN,LEAP,LAND,RISE,POINT,HIT=1.20,2.55,3.50,4.12,4.86,5.72
 def tau(t):   # 뛰어오르는 동안 불길을 느리게
     if t>7: return tau(7)+(t-7)*.5
     return t if t<LEAP else LEAP+(t-LEAP)*.45 if t<LAND else LEAP+(LAND-LEAP)*.45+(t-LAND)
-LX,LY,LS=1370,348,.425
+SX=-120          # 마지막 구도를 왼쪽으로 옮긴 만큼(2026-12-25)
+LX,LY,LS=1370+SX,348,.425
 def smp(A,t):
     x=min(tau(t)*FPS,NF-1.001); i=int(x); q=x-i; return (A[i]*(1-q)+A[i+1]*q)[:352].astype(np.float32)/180
 def fire(T): i=cv2.GaussianBlur(T,(0,0),.9); return np.dstack([.42*i**4.4,1.75*i**2.7,5.2*i**1.7])
@@ -58,7 +59,7 @@ def hero(t):   # 그림 이름, 배율, 허리 자리(x,y), 기울기(rad), 가�
         q=lin(LEAP,LAND,t); e=1-(1-q)**1.6; s=(850+300*e-70*ss(.72,1,q))/TOP; cy=(962-off('run3')*850/TOP)*(1-q)+(1010-off('leap')*1080/TOP)*q-104*(4*q*(1-q))**.8; return 'leap',s,960-95*q,cy,np.deg2rad(-7+11*e),1,1+.05*ss(.85,1,q),1000,('b',-.10+.26*e)
     if t<RISE:
         q=t-LAND; sq=-.10*np.exp(-q*9)*np.cos(q*24); s=(1080-34*(1-np.exp(-q*5)))/TOP; return 'land',s,865,1000-off('land')*s*(1+sq),0,1-sq*.5,1+sq,1000,None
-    m=ss(RISE,POINT,t); s=(1046-126*m)/TOP; x=865-265*m; g=1000-8*m
+    m=ss(RISE,POINT,t); s=(1046-126*m)/TOP; x=865+(SX-265)*m; g=1000-8*m
     if t<POINT:
         q=lin(RISE,RISE+.20,t); st=1+(-.10*(1-q)**2 if t<RISE+.2 else 0)-.05*ss(POINT-.16,POINT,t); return 'rise',s,x,g-off('rise')*s*st,np.deg2rad(-3.0*ss(POINT-.2,POINT,t)),1-(st-1)*.4,st,g,None
     q=back(POINT,POINT+.20,t,2.2); b=np.sin((t-POINT)*2.1)*ss(HIT+.3,HIT+1,t); st=1+.05*(q-1)+.0035*b; arm=.42*(1-q)-.05*np.exp(-(t-HIT)*7)*np.cos((t-HIT)*26)*(t>HIT)
@@ -105,7 +106,7 @@ def frame(f):
     glow=cv2.resize(cv2.GaussianBlur(cv2.resize(fb,(240,135),interpolation=cv2.INTER_AREA),(0,0),13),(W,H))
     c+=fb+glow*.55
     kd=ss(4.35,5.05,t)
-    dark=(1-kd*.93*np.clip(1.25-((XX-1370)/700)**4-((YY-400)/480)**4,0,1))[...,None]; c*=dark
+    dark=(1-kd*.93*np.clip(1.25-((XX-LX)/700)**4-((YY-400)/480)**4,0,1))[...,None]; c*=dark
     em=np.zeros((H,W,3),np.float32); far=np.zeros((H//2,W//2,3),np.float32); amp=ss(.3,1.2,t)*(1-.45*ss(5.2,7,t)); te=tau(t)
     for i in range(ne):
         q=te-E['t0'][i]
@@ -168,7 +169,7 @@ def frame(f):
         sw=.17*np.sin(d*1.05)*ss(0,1.2,d); th=.42*(1-q)**2+.05*np.sin(d*.8)*ss(0,1,d); wob=.10*np.exp(-d*7)*np.sin(d*30) if t>=HIT else 0
         ph=-2*np.pi*(1-q)**2.1+sw+wob; sc=LS*(.35+.65*(1-(1-q)**3)*(1+.10*np.sin(np.pi*q)))*(1+.07*np.exp(-d*8)*np.cos(d*26)*(t>=HIT))
         X0,X1,Y0,Y1=LX-420,min(LX+420,W),0,LY+400; sh=(Y1-Y0,X1-X0); lx,ly=LX-X0,LY-Y0
-        for j,(i,gx,gy,dx,dy) in enumerate(((1,932,428,1052,412),(0,1808,428,1688,412),(2,932,660,1038,522),(3,1808,660,1702,522),(4,932,892,1038,754),(5,1808,892,1702,754))): gear.put(c,i,gx,gy,t,t-(HIT+1.05+.22*j),(dx,dy))
+        for j,(i,gx,gy,dx,dy) in enumerate(((1,932,428,1052,412),(0,1808,428,1688,412),(2,932,660,1038,522),(3,1808,660,1702,522),(4,932,892,1038,754),(5,1808,892,1702,754))): gear.put(c,i,gx+SX,gy,t,t-(HIT+1.05+.22*j),(dx+SX,dy))
         # 손끝에서 고리까지 뻗는 빛줄기
         be=ss(T0-.02,T0+.14,t)*(1-.82*ss(HIT+.1,HIT+.7,t))*(1-ss(HIT+.9,HIT+1.5,t))
         if be>.01:
