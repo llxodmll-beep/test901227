@@ -211,7 +211,7 @@ body.presenter { overflow: hidden; }
 .cp-pic { border-radius: 8px; overflow: hidden; border: 1px solid var(--a-line); pointer-events: none; }
 .warn-t { color: var(--a-warn); } .row.leave { gap: 8px; }
 .hrow { display: flex; align-items: center; gap: 6px; padding: 8px 4px; border-bottom: 1px solid var(--a-line); } .hrow > div { flex: 1; min-width: 0; } .hrow b { display: block; font-size: 14px; } .hrow small { display: block; font-size: 12.5px; color: var(--a-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.lay-grid.pv { max-height: 56vh; overflow: auto; } .lay-grid.pv .lay-item { cursor: default; }
+.lay-grid.vgrid { max-height: 56vh; overflow: auto; } .lay-grid.vgrid .lay-item { cursor: default; } .lay-grid.vgrid .pic { aspect-ratio: 16 / 9; }
 .play-frame { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; z-index: 300; background: #000; }
 body.standalone #btPres, body.standalone #btExit { display: none; }
 @media (max-width: 760px) { .cp-cards { grid-template-columns: 1fr; } }
@@ -1145,3 +1145,14 @@ html.is-guest .hub-node:has(.hub-lock) .ts-spin, .hub-holo.dim .ts-spin { filter
 html body .modal .sheet .f > span { font-size: 13.5px; letter-spacing: 0; } .modal .sheet .f small, .modal .sheet .muted.small, .modal .sheet small, .menu small { font-size: 13px; opacity: 1; } .crow b { font-size: 13px; } .crow .btn { min-height: 34px; }
 @media (pointer: coarse), (max-width: 760px) { .crow .btn { min-height: 40px; } }
 @media (pointer: coarse) { html body.home .hm-top :is(#btInstall, #btRepo, #btAdmin, #btNew) { min-width: 40px; } }
+
+/* 그림 고르기(2026-12-26): 찾기 · 묶음 · 이름이 붙은 칸. 저장 이력은 휴대전화에서 단추를 아랫줄로 */
+.lib-top { gap: 10px; } .lib-q { flex: 1 1 220px; min-width: 0; height: 40px; padding: 0 12px; border: 1px solid var(--a-line); border-radius: 8px; background: var(--a-field); color: inherit; font-size: 15px; }
+.lib-tabs { gap: 12px; margin-top: 12px; align-items: center; } .lib-seg { display: flex; flex-wrap: wrap; gap: 6px; } .lib-seg button { height: 34px; padding: 0 12px; border: 1px solid var(--a-line); border-radius: 8px; background: none; color: inherit; font-size: 14px; font-weight: 600; cursor: pointer; } .lib-seg small { margin-left: 3px; font-weight: 500; color: var(--a-muted); }
+.lib-seg button:hover { background: var(--a-hover); } .lib-seg button[aria-pressed=true] { background: #F8F8F6; border-color: #F8F8F6; color: #121314; } .lib-seg button[aria-pressed=true] small { color: #545454; }
+.lib { grid-auto-rows: max-content; margin-top: 12px; } .lib > p { grid-column: 1 / -1; } .lib .lib-item { display: block; aspect-ratio: auto; padding: 0; overflow: hidden; border: 1px solid var(--a-line); border-radius: 8px; background: #1B1C1D; color: inherit; text-align: left; } .lib .lib-item:hover { border-color: #DDDDDB; } .lib .lib-item:focus-visible { outline: 2px solid #F8F8F6; outline-offset: -2px; } .lib .lib-item:disabled { opacity: .5; cursor: default; }
+.lib-pic { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; background: #3A3B3D; font-size: 13px; } .lib-pic img, .lib-pic video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; } .lib-pic i { position: absolute; left: 6px; bottom: 6px; padding: 1px 7px; border-radius: 5px; background: rgba(12, 12, 13, .8); color: #fff; font-size: 12.5px; font-style: normal; font-weight: 600; }
+.lib-nm { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 7px 9px 8px; font-size: 13px; line-height: 1.4; min-height: 2.8em; overflow-wrap: anywhere; } .lib-note { flex: 1; min-width: 0; }
+.modal .sheet .sub-h { font-size: 14px; letter-spacing: 0; color: var(--a-fg); }
+@media (max-width: 760px) { .lib { grid-template-columns: 1fr 1fr; } .lib-q { font-size: 16px; } .lib-seg button { height: 40px; } .hrow { flex-wrap: wrap; padding: 12px 4px; } .hrow > div { flex: 1 0 100%; margin-bottom: 4px; } .hrow small { white-space: normal; } .lay-grid.vgrid { grid-template-columns: 1fr 1fr; } .lib-note { flex-basis: 100%; } .modal .sheet .row.end { flex-wrap: wrap; } }
+@media (max-height: 480px) { .lib, .lay-grid.vgrid { max-height: none; } }
