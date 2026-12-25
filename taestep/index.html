@@ -15,6 +15,7 @@
     <canvas id="jv-ob" aria-hidden="true"></canvas>
     <div class="jv-nm" id="jv-nm" aria-hidden="true"><b></b><span></span></div>
   </div>
+  <button type="button" class="jv-ai" id="jv-ai" aria-label="말로 시키기" title="눌러서 말하기 (V)"><canvas id="jv-core" aria-hidden="true"></canvas><span id="jv-as">눌러서 말하기</span></button>
   <header class="jv-hd"><img src="icon.svg" alt=""><b>TAESTEP</b><i class="sp"></i><button type="button" class="jv-vo" id="jv-vo">목소리 켬</button><div id="gateSw" class="hm-mode gate-sw" hidden></div></header>
   <h1 class="jv-tt"><span>AI 미래형</span> 현장지휘 교육체계</h1>
   <div class="jv-ck" id="jv-ck" aria-hidden="true"></div>
@@ -29,7 +30,7 @@
 const f=()=>{const on=location.hash!=='#slides';g.hidden=!on;g.classList.remove('leaving');H.classList.toggle('at-gate',on);document.querySelectorAll('.hm-top,.hm-wrap').forEach(e=>e.hidden=on)};f();addEventListener('hashchange',f);addEventListener('pageshow',f);
 addEventListener('DOMContentLoaded',()=>{f();if(window.TSAccess||typeof TSAccess!=='undefined')TSAccess.modeSwitch(document.getElementById('gateSw'),{cls:'gate-sw'})})})();
 </script>
-<script src="ts/jarvis.js" defer></script><script src="ts/holo.js" defer></script>
+<script src="ts/jarvis-core.js" defer></script><script src="ts/jarvis.js" defer></script><script src="ts/holo.js" defer></script>
 <header class="top hm-top">
   <a class="brand" href="./"><img src="icon.svg" alt=""><b>TAESTEP</b></a>
   <label class="hm-search"><svg class="hi" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="교안 제목 · 폴더 검색" autocomplete="off"><kbd>/</kbd></label>
