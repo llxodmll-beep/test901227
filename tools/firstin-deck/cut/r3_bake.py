@@ -2,6 +2,7 @@
 # 조각도 만든다: 구급차 · 의료소 천막 · 드론 이착륙장(조종자 · 라바콘 · 장비함) · 옥상 구조대상자 · 드론 조명이 비춘 자리(밝은 그림)
 #   python3 tools/firstin-deck/cut/r3_bake.py
 import cv2, numpy as np, sys
+ARGV = sys.argv[1:]
 sys.argv = ['x', '/tmp/claude-0/s/007334237680/scratchpad/w8/o']; exec(open('tools/firstin-deck/cut/dusk.py', encoding='utf-8').read().split("if __name__")[0])
 RM = 'taestep/media/'
 def cutc(a, poly, seed=(), bg=(), it=6, close=7, er=3):
@@ -26,13 +27,16 @@ t = cv2.imread(RM + 'iso/e-tent.jpg'); q = np.zeros(t.shape[:2], np.uint8)
 cv2.fillPoly(q, [np.int32(np.float32([(15, 80), (22, 60), (125, 5), (152, 26), (226, 47), (262, 82), (281, 98), (286, 140), (298, 192), (291, 201), (281, 176), (240, 200), (205, 208), (150, 210), (24, 206), (20, 186), (4, 148), (12, 110)]) * 16)], 255, cv2.LINE_AA, 4); al = cv2.GaussianBlur(q.astype(np.float32), (0, 0), .7); tent = np.dstack([t.astype(np.float32), al])
 # 전기차: 사용자 PC 가 그린 조각(하늘색 전기차 번호판, r3_new9.py 가 만든 firstin-s-ev.png)
 ev = cv2.imread(M + 's-ev.png', -1).astype(np.float32)
-def put(a, k, ox, oy, aid=True, only_ev=False):
+POLE = [(754.5, 420), (776.5, 420), (777.5, 760), (753.5, 760)]
+def put(a, k, ox, oy, aid=True, car=True):
     """예전 좌표(x, y) → 그림 좌표 k·x+ox, k·y+oy"""
-    a = paste(a, ev, 826 * k + ox, 634 * k + oy, 172 * k, .34)
-    if aid: a = paste(a, amb, AMB[0] * k + ox, AMB[1] * k + oy, AMB[2] * k); a = paste(a, tent, TENT[0] * k + ox, TENT[1] * k + oy, TENT[2] * k, .3)
+    o = a.astype(np.float32); a = paste(a, ev, 826 * k + ox, 634 * k + oy, 172 * k, .34)
+    pm = np.zeros(o.shape[:2], np.uint8); cv2.fillPoly(pm, [np.int32([((x * k + ox) * 16, (y * k + oy) * 16) for x, y in POLE])], 255, cv2.LINE_AA, 4); pm = cv2.GaussianBlur(pm.astype(np.float32) / 255, (0, 0), .6 * k)[..., None]; a = (a * (1 - pm) + o * pm).clip(0, 255).astype(np.uint8)   # 전봇대가 전기차를 가린다(차 앞에 서 있음)
+    if aid and car: a = paste(a, amb, AMB[0] * k + ox, AMB[1] * k + oy, AMB[2] * k)
+    if aid: a = paste(a, tent, TENT[0] * k + ox, TENT[1] * k + oy, TENT[2] * k, .3)
     return a
-AMB, TENT = (372, 1040, 322), (712, 938, 262)
-def we(n, a, q=88): cv2.imwrite(M + 'g-%s-e.jpg' % n, a, [1, q])
+AMB, TENT = (462, 1012, 322), (752, 926, 262)   # 구급차가 화면 왼쪽 끝에서 잘리지 않는 자리(2026-12-25 사용자 지적). 넓게 보는 -nw 판은 화면이 더 오른쪽에서 시작해 구급차를 넣지 않는다
+def we(n, a, q=88): cv2.imwrite(M + 'g-%s-h.jpg' % n, a, [1, q])
 def tentkeep(sh, k, ox, oy):
     m = np.zeros(sh[:2], np.uint8); s = TENT[2] / 310.; f = lambda x, y: ((TENT[0] - TENT[2] / 2 + x * s) * k + ox, (TENT[1] - 107.5 * s + y * s) * k + oy); cv2.fillPoly(m, [np.int32([f(*p) for p in ((30, 80), (260, 85), (285, 190), (30, 200))])], 1); return soft(m, 5 * k) * .78
 N = I3(1, 0, -(Y0 - 5)); F = lambda A, k: [(A[0, 0] * 1240 + A[0, 2], A[1, 1] * (450 + Y0) + A[1, 2], 88 * k)]; day = {}
@@ -41,9 +45,10 @@ for n in ('street', 'arrive2', 'cmd', 'entry', 'handover2', 'rescue', 'after'):
     d = dusk(a, N, [] if n in ('after', 'rescue') else F(N, 1), keep=tentkeep(a.shape, 1, 0, 5) if aid else None, off=(985, 30, 1600, 770) if n == 'after' else None); we(n + '-n', d); day[n + 'd'] = d
     if n in ('cmd', 'entry', 'handover2'): we(n, d[5:1085, :1920])
 kw = 2500 / (SW - 290); NW = I3(kw, -290 * kw, 0)
-for n in ('cmd0', 'entry', 'deploy', 'assign', 'request'): a = put(rd(n + '-nw'), kw, -290 * kw, 205 * kw); we(n + '-nw', dusk(a, NW, F(NW, kw), keep=tentkeep(a.shape, kw, -290 * kw, 205 * kw)))
+for n in ('cmd0', 'entry', 'deploy', 'assign', 'request'): a = put(rd(n + '-nw'), kw, -290 * kw, 205 * kw, car=False); we(n + '-nw', dusk(a, NW, F(NW, kw), keep=tentkeep(a.shape, kw, -290 * kw, 205 * kw)))
 kf = .683 * 1672 / 1920; WF = I3(kf, -79 * 1672 / 1920, 87 * 1672 / 1920 - kf * Y0)
 for n in ('cmd', 'entry', 'street'): a = put(rd(n + '-w-f'), kf, WF[0, 2], 87 * 1672 / 1920, n != 'street'); we(n + '-w-f', dusk(a, WF, F(WF, kf), keep=tentkeep(a.shape, kf, WF[0, 2], 87 * 1672 / 1920) if n != 'street' else None))
+if 'plates' in ARGV: raise SystemExit   # 현장 그림만 다시 구울 때
 # 장면에서 움직이는 구급차 · 천막 조각
 def spd(s, k, kp=0): f = s[..., :3]; d = grade(f.clip(0, 255).astype(np.uint8), k) * 255; return np.dstack([d * (1 - kp) + f * kp, s[..., 3]]).clip(0, 255).astype(np.uint8)
 cv2.imwrite(M + 's-amb-dl.png', cv2.copyMakeBorder(spd(amb, 1.08), 150, 150, 150, 150, cv2.BORDER_CONSTANT, value=(0, 0, 0, 0))); cv2.imwrite(M + 's-tent-d.png', spd(tent, 1.1, .45)); print('구급차', amb.shape, '천막', tent.shape, '전기차', ev.shape)
