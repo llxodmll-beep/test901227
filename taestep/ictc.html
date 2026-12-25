@@ -231,8 +231,8 @@ function vHome(){const t=D.tot,lv=D.levels;
   const k=`<div class="kpis">
     <div class="kpi"><div class="l">교육 수료</div><div class="v num">${fmt(t.eduN)}<small>명</small></div><div class="s">${t.eduSets}개 기수 · 실인원 ${fmt(t.eduP)}명</div></div>
     <div class="kpi"><div class="l">평가 접수</div><div class="v num">${fmt(t.applied)}<small>명</small></div><div class="s">${D.rounds.length}회 실시</div></div>
-    <div class="kpi"><div class="l">평가 응시</div><div class="v num">${fmt(t.sat)}<small>명</small></div><div class="s">결시 ${fmt(t.applied-t.sat)}명</div></div>
-    <div class="kpi hi"><div class="l">합격</div><div class="v num">${fmt(t.pass)}<small>명</small></div><div class="s">합격률 ${pct(t.pass,t.sat)} (합격 ÷ 응시)</div></div>
+    <div class="kpi${t.applied?' ts-has-dial':''}">${t.applied?TSDial(t.sat/t.applied*100):''}<div class="l">평가 응시</div><div class="v num">${fmt(t.sat)}<small>명</small></div><div class="s">응시율 ${pct(t.sat,t.applied)} · 결시 ${fmt(t.applied-t.sat)}명</div></div>
+    <div class="kpi hi${t.sat?' ts-has-dial':''}">${t.sat?TSDial(t.pass/t.sat*100):''}<div class="l">합격</div><div class="v num">${fmt(t.pass)}<small>명</small></div><div class="s" title="합격률 = 합격 ÷ 응시">응시 대비 ${pct(t.pass,t.sat)}</div></div>
     <div class="kpi"><div class="l">자격 보유</div><div class="v num">${fmt(t.passP)}<small>명</small></div><div class="s">${lv.filter(l=>l.passP).map(l=>`${l.level} ${l.passP}`).join(' · ')||'–'}</div></div></div>`;
   const fmax=Math.max(1,...lv.map(l=>Math.max(l.eduN,l.applied)));
   const fn=`<section class="card c7"><h2>과정별 흐름 <small>수료 → 접수 → 응시 → 합격(연인원)</small></h2><div class="fn" style="margin-top:10px">${lv.map(l=>`<div class="lv"><b>${esc(l.level)}</b><div>
