@@ -37,8 +37,14 @@
   await test('나갈 때 경고', () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? { ok: false, note: '아이폰 · 아이패드의 브라우저는 창을 닫을 때 경고를 띄우지 않습니다 — 대신 고친 내용은 자동으로 이 기기에 작업본으로 남고, 앱 안의 [← 목록] 에서는 저장할지 묻습니다' } : true, false);
   host.innerHTML = '';
   const bad = rows.filter(r => r.state === 'no').length, warn = rows.filter(r => r.state === 'warn').length;
-  document.getElementById('sum').innerHTML = bad ? `<b style="color:var(--a-danger)">꼭 필요한 기능 ${bad}가지가 이 기기에서 되지 않습니다.</b> 아래 빨간 항목을 확인해 주세요.` : warn ? `<b style="color:#15803D">쓰는 데 필요한 기능은 모두 됩니다.</b> 다만 ${warn}가지는 이 기기에서 다르게 동작합니다(노란 항목).` : '<b style="color:#15803D">모든 항목이 정상입니다.</b> 이 기기에서 그대로 쓰시면 됩니다.';
+  document.getElementById('sum').innerHTML = bad ? `<b class="bad">꼭 필요한 기능 ${bad}가지가 이 기기에서 되지 않습니다.</b> 아래 빨간 항목을 확인해 주세요.` : warn ? `<b>쓰는 데 필요한 기능은 모두 됩니다.</b> 다만 ${warn}가지는 이 기기에서 다르게 동작합니다(주황 항목).` : '<b>모든 항목이 정상입니다.</b> 이 기기에서 그대로 쓰시면 됩니다.';
+  /* 요약 숫자 세 칸 + 결과 건수(둥근 표시) */
+  const okN = rows.length - bad - warn, cnt = document.getElementById('cnt'), rc = document.getElementById('rowsN');
+  if (cnt) cnt.innerHTML = `<span class="ok"><i>${okN}</i>정상</span><span class="warn${warn ? '' : ' z'}"><i>${warn}</i>다름</span><span class="no${bad ? '' : ' z'}"><i>${bad}</i>안 됨</span>`;
+  if (rc) rc.textContent = rows.length;
   document.getElementById('rows').innerHTML = rows.map(r => `<tr class="${r.state}"><td>${r.state === 'ok' ? '정상' : r.state === 'warn' ? '다름' : '안 됨'}</td><td>${TS.E(r.name)}${r.note ? `<small>${TS.E(r.note)}</small>` : ''}</td></tr>`).join('');
   document.getElementById('copy').value = `TAESTEP 기기 점검 ${new Date().toLocaleString('ko-KR')}\n${navigator.userAgent}\n화면 ${innerWidth}×${innerHeight} · 배율 ${devicePixelRatio}\n` + rows.map(r => `[${r.state === 'ok' ? '정상' : r.state === 'warn' ? '다름' : '안 됨'}] ${r.name}${r.note ? ' — ' + r.note : ''}`).join('\n');
+  const cb = document.getElementById('copyBtn');
+  if (cb) cb.onclick = () => { const t = document.getElementById('copy'), done = ok => { cb.textContent = ok ? '복사했습니다' : '글을 골랐습니다. 길게 눌러 복사하세요'; setTimeout(() => { cb.textContent = '결과 복사'; }, 1800); }, fb = () => { t.focus(); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} done(ok); }; try { navigator.clipboard.writeText(t.value).then(() => done(true), fb); } catch (e) { fb(); } };
   window.__deviceRows = rows;
 })();
