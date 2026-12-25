@@ -17,6 +17,11 @@ TEAL = "#0E9AA8"; GRN = "#2E7D4F"; RED = "#C8372D"; GRAY = "#6B7688"
 def code(p, x, y, w, h, txt, fs=24, lh=1.35, **kw):
     return D.T(p, x, y, w, h, txt, fs=fs, color=INK, weight=600, font="mono", fill=PALE, radius=10, pad=14, lh=lh, **kw)
 
+def zsrc(key, kind="z"):
+    """대상 둘레로 오려 키운 판(tools/iso-ref/crop.py)이 있으면 그것을, 없으면 원본을"""
+    f = "obj%s-%s.jpg" % (kind, key)
+    return M + (f if os.path.exists(os.path.join(ROOT, "taestep", M, f)) else "obj-%s.jpg" % key)
+
 def have(key):
     return os.path.exists(os.path.join(ROOT, "taestep", M, "obj-%s.jpg" % key))
 
@@ -101,11 +106,11 @@ def pic(p, x, y, w, h, src, cap=None, fit="cover", **kw):
     els = [D.S(p, x, y, w, h, WHITE, radius=18, stroke=LINE, sw=2, **{k: v for k, v in o.items() if k in ("step", "delay")}),
            D.I(p, x + 10, y + 10, w - 20, h - 20 - (54 if cap else 0), src, fit=fit, radius=10, **o)]
     if cap:
-        els.append(D.T(p, x + 10, y + h - 58, w - 20, 50, cap, fs=26, color=NAVY, weight=800, align="center", valign="middle", lh=1.1,
+        els.append(D.T(p, x + 10, y + h - 58, w - 20, 50, cap, fs=28, color=NAVY, weight=800, align="center", valign="middle", lh=1.1,
                        **{k: v for k, v in o.items() if k in ("step", "delay")}, anim="fade"))
     return els
 
-def points(p, x, y, w, rows, step=0, gap=92, fs=26):
+def points(p, x, y, w, rows, step=0, gap=92, fs=28):
     """왼쪽 꼬리표 + 한 줄 설명"""
     els = []
     for i, (tag, col, txt) in enumerate(rows):
@@ -119,7 +124,7 @@ def item(sid, kicker, title, src, what, rows, fixed, band, notes, fit="cover", i
         x2 = 110 + imgw + 50; w2 = 1810 - x2
         els = base(n, total, kicker, title)
         els += pic("im", 110, 232, imgw, 640, src, fit=fit)
-        els += [D.T("w", x2, 232, w2, 84, what, fs=28, color=NAVY, weight=700, lh=1.3, anim="rise")]
+        els += [D.T("w", x2, 232, w2, 84, what, fs=30, color=NAVY, weight=700, lh=1.3, anim="rise")]
         els += points("p", x2, 330, w2, rows, gap=82)
         els += [D.T("fl", x2, 330 + len(rows) * 82 + 4, w2, 36, "고정 문장(그대로 붙여 넣기)", fs=24, color=MUT, weight=700, step=1, anim="fade"),
                 code("fx", x2, 330 + len(rows) * 82 + 42, w2, 874 - (330 + len(rows) * 82 + 42), fixed, fs=24, step=1, anim="rise")]
@@ -132,7 +137,7 @@ def section(sid, k, title, sub, src, notes=""):
         els = D.chrome(n, total, "소방 레퍼런스 · 입체 미니어처 그림체")
         els += [D.T("sk", 110, 300, 400, 150, k, fs=140, color=ORG, weight=800, lh=1.0, anim="rise"),
                 D.T("st", 110, 470, 800, 100, title, fs=76, color=NAVY, weight=800, lh=1.15, anim="blur", dur=0.6),
-                D.T("ss", 110, 590, 760, 120, sub, fs=30, color=MUT, weight=500, lh=1.4, anim="rise", delay=0.2)]
+                D.T("ss", 110, 596, 800, 150, sub, fs=34, color=INK, weight=600, lh=1.4, anim="rise", delay=0.2)]
         els += pic("sp", 960, 232, 850, 640, src)
         return D.slide(sid, els, D.light_bg(n), notes, tr="zoom")
     return f
@@ -146,14 +151,14 @@ def waitgrid(sid, kicker, title, lst, band, notes, cols=4):
         for i, (key, name, ref, _) in enumerate(lst):
             x = 110 + (i % cols) * (cw + gw); y = 232 + (i // cols) * (ch + 24)
             ok = have(key); done += ok
-            src = M + "obj-%s.jpg" % key if ok else (ref if ref.startswith(("media/", "../assets/")) else "")
+            src = zsrc(key) if ok else (ref if ref.startswith(("media/", "../assets/")) else "")
             els.append(D.S("c", x, y, cw, ch, WHITE, radius=18, stroke=LINE, sw=2, anim="rise", delay=0.06 * i))
             if src:
                 els.append(D.I("ci", x + 10, y + 10, cw - 20, ch - 74, src, fit="cover" if ok else "contain", radius=10, anim="zoom", delay=0.06 * i,
                                ))
             else:
                 els.append(D.S("cx", x + 10, y + 10, cw - 20, ch - 74, PALE, radius=10, html="기준 사진 없음<br>설명으로 그림", fs=24, color=MUT, anim="fade", delay=0.06 * i))
-            els.append(D.T("cn", x + 14, y + ch - 62, cw - 28 - (0 if ok or cols > 4 else 150), 52, name, fs=26, color=NAVY, weight=800, valign="middle", lh=1.1, anim="fade", delay=0.06 * i))
+            els.append(D.T("cn", x + 14, y + ch - 62, cw - 28 - (0 if ok or cols > 4 else 150), 52, name, fs=28, color=NAVY, weight=800, valign="middle", lh=1.1, anim="fade", delay=0.06 * i))
             if not ok:
                 els.append(D.tag("ct", x + cw - 158, (y + 18) if cols > 4 else (y + ch - 56), 144, "그림 대기", fill=GRAY, anim="fade", delay=0.06 * i))
         els += D.band("b", band, 1)
@@ -212,7 +217,7 @@ def s_left(n, total):
             ("쓰임", NAVY, "표지 · 장 구분 · 한 문장 장의 전면 배경"),
             ("주의", RED, "차량 · 연기가 왼쪽으로 넘어오면 다시 받는다"),
             ("반대", NAVY, "글이 오른쪽이면 \"right 40%\" 로 바꾼다")]
-    els += points("p", 1290, 250, 520, rows, gap=150, fs=26)
+    els += points("p", 1290, 250, 520, rows, gap=150, fs=28)
     els += D.band("b", "그림을 자르거나 밀지 않는다 — 처음부터 글자 자리를 비워 받는다", 2)
     return D.slide("left", els, D.light_bg(n), "[클릭 1] 40% 표시 [클릭 2] 결론.\n[근거] CLAUDE.md 「기기별 시인성 점검」 — 전면 그림 장은 글의 줄바꿈 · 폭 · 위치를 먼저 고치고 그림은 받은 구도 그대로.")
 
@@ -260,8 +265,8 @@ D.add(waitgrid("v-wait", "01 차량", "받을 차량 8종 — 기준 사진을 �
 
 # ═════════ 인물 ═════════
 D.add(section("sec-p", "02", "인물 · 복장", "방화복 두 가지(지휘관 · 대원)와 동작 여섯 가지<br>받을 8종 — 구조 · 구급 · 기동복 · 활동복 · 근무복 · 정복", M + "c-handover.jpg"))
-D.add(item("p-cmdr", "02 인물 · 복장", "현장지휘관 — 청록 헬멧 · 형광주황 띠", M + "c-cmdr-radio.jpg",
-           "장면마다 한 명. 건물을 올려다보거나 무전기를 든 뒷모습 · 옆모습.",
+D.add(item("p-cmdr", "02 인물 · 복장", "현장지휘관 — 청록 헬멧 · 형광주황 띠", zsrc("p-cmdr", "w") if have("p-cmdr") else M + "c-cmdr-radio.jpg",
+           "장면마다 한 명. 건물을 올려다보거나 무전기를 든 모습.",
            [("헬멧", TEAL, "<b>청록</b> · 챙 없는 둥근 유광 헬멧"), ("띠", ORG, "형광주황 — 소매 2줄 · 가슴 · 밑단 · 무릎 아래"),
             ("장비", NAVY, "검정 멜빵 + 은색 공기통, 손에 무전기"), ("자리", NAVY, "차량 앞 도로 가운데 — 화면 아래 중앙")],
            "the incident commander: tan turnout gear with fluorescent ORANGE reflective stripes, TEAL (not royal blue) round brimless glossy helmet, black SCBA harness with a silver cylinder, holding a radio",
@@ -285,9 +290,21 @@ def s_acts(n, total):
     els += D.band("b", "새 동작을 지어내기 전에 — 이 여섯 가지를 장면 순서대로 먼저 쓴다", 1)
     return D.slide("acts", els, D.light_bg(n), "[그림] 생성 그림 1 · 7 · 4 · 4 · 5 · 6번에서 오려 냄.\n[말할 것] 하차 → 이동 → 진입 · 펌프 조작 → 인수인계 → 정리. 6컷 장면의 순서와 같다.")
 
-D.add(waitgrid("p-wait", "02 인물 · 복장", "받을 인물 8종 — 복장은 사진 레퍼런스 그대로", WAIT_P,
-               "복장 색 · 배색 · 패치 자리는 사진 레퍼런스가 기준 — 그림체만 바꾼다",
-               "[사진] ㈜다원 상품 사진 · 기존 교안 008 그림(사진 레퍼런스 교안에 실린 것).\n[기동복] 주황 몸판 + 남색 칼라 · 어깨 · 옆판 · 소매 끝, 왼팔 소방 엠블럼 · 오른팔 태극기 KOREA, 등판 「소방 119」(2026-12-22 사용자 결정).\n[확인 필요] 구조대원 헬멧: 소방청 2021 = 적색 · 형광오렌지, 구급대원 = 흰색."))
+PKEY = {"p-cmdr": "청록 헬멧<br>주황 띠", "p-crew": "검정 헬멧<br>연두 띠", "p-rescue": "하네스<br>로프", "p-ems": "흰 헬멧<br>구급가방",
+        "p-mobile": "주황 + 남색<br>긴소매", "p-active": "주황<br>반소매", "p-duty": "셔츠<br>넥타이", "p-dress": "짙은 정복<br>정모"}
+@D.add
+def s_pwait(n, total):
+    """인물 8종 — 세로로 오린 그림을 한 줄로 세워 크게 보인다(2026-12-25 사용자 지시: 작은 것 키우기)"""
+    els = base(n, total, "02 인물 · 복장", "인물 여덟 가지 — 복장은 사진 레퍼런스 그대로")
+    gw = 16; cw = (1700 - gw * 7) // 8; done = 0
+    for i, (key, name, ref, _) in enumerate(WAIT_P):
+        x = 110 + i * (cw + gw); ok = have(key); done += ok
+        els.append(D.S("c", x, 232, cw, 640, WHITE, radius=16, stroke=LINE, sw=2, anim="rise", delay=0.06 * i))
+        els.append(D.I("ci", x + 8, 240, cw - 16, 440, zsrc(key) if ok else ref, fit="cover" if ok else "contain", radius=10, anim="zoom", delay=0.06 * i))
+        els.append(D.T("cn", x + 4, 690, cw - 8, 52, name, fs=30, color=NAVY, weight=800, align="center", valign="middle", lh=1.1, anim="fade", delay=0.06 * i))
+        els.append(D.T("ck", x + 4, 746, cw - 8, 110, PKEY[key] if ok else "그림 대기", fs=26, color=INK, weight=600, align="center", lh=1.35, anim="fade", delay=0.06 * i))
+    els += D.band("b", "복장 색 · 배색 · 패치 자리는 사진 레퍼런스가 기준 — 그림체만 바꾼다", 1)
+    return D.slide("p-wait", els, D.light_bg(n), "[그림] Codex $imagegen 으로 받은 인물 8종(2026-12-25). 칸에는 인물 둘레로 오려 키워 보였다 — 원본(obj-p-*.jpg)은 16:9 그대로 있다.\n[주의] 칸 아래 두 줄은 이 그림에 보이는 특징을 적은 것이다(규정 요약 아님). 복장의 근거는 사진 레퍼런스 교안에서 확인한다.\n[확인 필요] 구조대원 헬멧 색 · 근무복 셔츠 색은 사진 레퍼런스와 대조하지 않았다.\n[상태] 8칸 중 %d칸이 이 그림체 그림." % done)
 
 # ═════════ 건물 · 불 ═════════
 D.add(section("sec-b", "03", "건물 · 불 · 연기", "같은 건물을 끝까지 쓴다 — 바뀌는 것은 불과 연기뿐", M + "c-bldg.jpg"))
@@ -393,7 +410,10 @@ def s_extra(n, total):
     els = base(n, total, "05 구급 · 다수사상자 · 그 밖", "칸 밖에 더 그려 둔 다섯 컷")
     for i, (k, nm) in enumerate(EXTRA):
         x = 110 + (i % 3) * 577; y = 232 + (i // 3) * 326
-        els += pic("x", x, y, 547, 306, M + k + ".jpg", nm)
+        kw = dict(zoom=1.5) if k.startswith("x-d-") else dict(px=100, zoom=1.45, py=55)
+        els += pic("x", x, y, 547, 306, M + k + ".jpg", nm, **kw)
+    els += [D.S("xu", 110 + 2 * 577, 232 + 326, 547, 306, PALE, radius=18, stroke=LINE, sw=2, anim="rise"),
+            D.T("xt", 140 + 2 * 577, 232 + 326 + 30, 487, 246, "<b>쓰는 법</b><br>그림 보관함에서 「입체 미니어처」로 찾는다.<br>장면 컷은 왼쪽 40%가 비어 있어 제목을 그대로 얹는다.", fs=28, color=INK, weight=500, lh=1.45, valign="middle", anim="fade")]
     els += D.band("b", "받을 목록에는 없지만 같은 그림체 — 필요한 교안에서 그대로 가져다 쓴다", 1)
     return D.slide("extra", els, D.light_bg(n), "[그림] 버스 전복 5컷째 · XVR 훈련실 · 터미널 대피는 「다수사상자 교육」 그림 세션(ChatGPT), 드론 2컷은 Codex $imagegen (2026-12-25).\n[확인 필요] 조명 · 유선 드론은 기종 사진 없이 그린 일반형이다.")
 
