@@ -331,12 +331,12 @@ def s_fire(n, total):
 @D.add
 def s_props(n, total):
     els = base(n, total, "03 건물 · 불 · 연기", "건물 · 사람 · 호스 — 장면을 읽게 하는 세 가지 소품")
-    for i, (k, nm, d) in enumerate([("c-bldg", "건물", "4층 · 베이지 석재 · 회색 띠 · 옥상 계단실<br>— 층수를 셀 수 있게 창을 줄 맞춰"), ("c-victim", "구조 대상자", "불 난 층 바로 위 창에서 손을 흔든다<br>— 얼굴은 작게, 한 명만"), ("c-hose", "호스", "펌프차 방수구 → 출입구, 느슨한 곡선<br>— 베이지색 굵은 한 줄")]):
+    for i, (k, nm, d) in enumerate([("c-bldg", "건물", "4층 · 베이지 석재 · 회색 띠 · 옥상 계단실<br>— 층수를 셀 수 있게 창을 줄 맞춰"), ("obj-victim-window", "구조 대상자", "불 난 층 바로 위 창에서 손을 흔든다<br>— 장면에서는 작게, 한 명만"), ("c-hose", "호스", "펌프차 방수구 → 출입구, 느슨한 곡선<br>— 베이지색 굵은 한 줄")]):
         x = 110 + i * 577
         els += pic("f", x, 232, 546, 440, M + k + ".jpg", nm, fit="contain" if k == "c-bldg" else "cover", step=i)
         els += [D.T("fd", x, 690, 546, 130, d, fs=26, color=INK, weight=500, align="center", lh=1.35, step=i, anim="rise")]
     els += D.band("b", "소품은 '몇 층 · 누가 · 어디로'를 말해 줄 때만 넣는다", 3)
-    return D.slide("props", els, D.light_bg(n), "[그림] 생성 그림 6 · 3 · 4번에서 오려 냄.\n[말할 것] 건물은 층수가 읽혀야 '3층 화재 · 4층 구조 대상자'라는 상황 설명이 된다.")
+    return D.slide("props", els, D.light_bg(n), "[그림] 건물 · 호스는 생성 그림 6 · 4번에서 오려 냄. 구조 대상자는 Codex $imagegen 으로 새로 받은 컷(2026-12-25 — 그전의 오린 컷은 가로 130px 이라 흐렸다).\n[말할 것] 건물은 층수가 읽혀야 '3층 화재 · 4층 구조 대상자'라는 상황 설명이 된다.")
 
 # ═════════ 드론 ═════════
 D.add(section("sec-d", "04", "드론", "드론 교안의 기종 7 · 임무장비 4 · 활용 장면 6을<br>같은 그림체로 옮긴다 — 조종자까지 18컷", M + "scene-sizeup.jpg",
@@ -491,9 +491,9 @@ D.add(grid("k-scene", "07 장면", "장면 열 컷 — 출동부터 정리까지
     FI + "\n[말할 것] 06의 여섯 컷과 같은 건물 · 같은 카메라다. 임무 지시 · 소방력 배치 · 추가 소방력 요청 · 구조 후가 더해졌다.\n[확인 필요] 컷 이름은 그림 보관함의 이름을 줄인 것이다 — 평가표의 항목 이름과 글자까지 같은지는 대조하지 않았다."))
 D.add(grid("k-piece", "07 조각", "차 · 드론 · 불은 투명 조각 — 배경 위에서 따로 움직인다",
     [(M + "car-pump.png", "펌프차 · 출동", {}), (M + "car-pump.png", "펌프차 · 도착", {}), (MM + "firstin-s-tank.png", "물탱크차 · 출동", {}), (MM + "firstin-s-tank.png", "물탱크차 · 도착", {}), (MM + "firstin-s-van.png", "지휘차", {}),
-     (MM + "firstin-s-drone.png", "드론", {}), (MM + "firstin-s-flame.png", "불꽃", {}), (MM + "firstin-s-flamea.webp", "움직이는 불꽃", {}), (MM + "firstin-s-victim.png", "구조대상자", {}), (MM + "firstin-patch-iic.png", "지휘관 패치", {})], 5,
+     (MM + "firstin-s-drone.png", "드론", {}), (MM + "firstin-s-flame.png", "불꽃", {}), (MM + "firstin-s-flamea.webp", "움직이는 불꽃", {}), (M + "fig-victim.png", "구조대상자", {}), (MM + "firstin-patch-iic.png", "지휘관 패치", {})], 5,
     "출동도 도착도 같은 차 — 자리에 맞추려고 비틀거나 눌러 늘이지 않는다",
-    FI + "\n[차량] 도착 칸도 출동과 같은 그림이다. 그전의 도착 조각(firstin-s-pump-b · tank-b)은 출동 차량을 비틀어 만들어 넓적해 보여 뺐다(2026-12-25). 펌프차는 뚫려 있던 지붕도 메웠다(car-pump.png · tools/iso-ref/carfix.py).\n[쓰는 법] 모두 배경이 투명한 조각이다. 빈 배경(07 배경) 위에 얹고 길 따라 움직이기(path)로 옮긴다.\n[주의] 조각은 작다(가로 100~430px) — 화면에서 원래 크기보다 크게 키우면 흐려진다.", fit="contain"))
+    FI + "\n[구조대상자] Codex $imagegen 으로 새로 받아 초록 바탕을 뺀 조각(fig-victim.png, 2026-12-25) — 그전 조각은 가로 114px 이라 흐리고 머리카락 · 손끝이 잘려 있었다. 허리 아래가 없는 상반신이라 창틀 뒤에 놓고 쓴다.\n[차량] 도착 칸도 출동과 같은 그림이다. 그전의 도착 조각(firstin-s-pump-b · tank-b)은 출동 차량을 비틀어 만들어 넓적해 보여 뺐다(2026-12-25). 펌프차는 뚫려 있던 지붕도 메웠다(car-pump.png · tools/iso-ref/carfix.py).\n[쓰는 법] 모두 배경이 투명한 조각이다. 빈 배경(07 배경) 위에 얹고 길 따라 움직이기(path)로 옮긴다.\n[주의] 조각은 작다(가로 100~430px) — 화면에서 원래 크기보다 크게 키우면 흐려진다.", fit="contain"))
 FIGS = [("fig-cmdr-b", "현장지휘관"), ("fig-crew-b", "진압대원"), ("fig-rescue-b", "구조대원"), ("fig-medic", "구급대원"), ("fig-mobile-b", "기동복"), ("fig-active-b", "활동복"), ("fig-duty-b", "근무복"), ("fig-dress-b", "정복")]
 @D.add
 def s_kfig(n, total):
