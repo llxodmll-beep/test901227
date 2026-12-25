@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모션 브리프 예시 ① OO119안전센터 (8초 · 16:9)</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  /* 브리프: OO119안전센터 · 8초 · 16:9 · 남색 #0B1B34 바탕, 흰 글자, 빨강 #C8102E 포인트 1곳 · 사운드 없음
+     가는 선 하나 → 사이렌 불빛처럼 한 번 퍼짐 → 센터 이름 → 한 줄 소개 → 멈춤. 흔들림 · 플래시 · 쿵 하는 임팩트 · 이모지 없음 */
+  @font-face { font-family: 'Pretendard Variable'; font-weight: 45 920; font-display: swap; src: url('../../ts/fonts/PretendardVariable.woff2') format('woff2-variations'); }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; display: grid; place-items: center; background: #0E0F11; font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif; overflow: hidden; }
+  .frame { position: relative; overflow: hidden; container-type: size; cursor: pointer; }
+  .again { position: fixed; right: 2.2vmin; bottom: 2.2vmin; min-height: 40px; padding: 0 16px; border: 1px solid rgba(255,255,255,.7); border-radius: 8px; background: rgba(14,15,17,.72); color: #fff; font: inherit; font-weight: 700; font-size: max(13px, 2vmin); cursor: pointer; opacity: 0; transition: opacity .4s; }
+  .done .again { opacity: 1; }
+  .again:focus-visible { outline: 3px solid #F2B705; outline-offset: 2px; }
+
+  .frame { width: min(100vw, 177.78vh); aspect-ratio: 16 / 9; background: #0B1B34; color: #fff; }
+  .ln { position: absolute; left: 50%; top: 50%; width: 44cqw; height: .22cqw; margin-left: -22cqw; background: #fff; transform: scaleX(0); }
+  .wave { position: absolute; left: 50%; top: 50%; width: 30cqw; height: 30cqw; margin: -15cqw 0 0 -15cqw; border-radius: 50%; background: radial-gradient(circle, rgba(200,16,46,.5) 0, rgba(200,16,46,.18) 42%, rgba(200,16,46,0) 68%); opacity: 0; transform: scale(.1); }
+  .nm { position: absolute; left: 0; right: 0; top: 37cqh; margin: 0; text-align: center; font-weight: 800; font-size: 8.2cqw; letter-spacing: -.02em; line-height: 1.2; }
+  .nm span { display: inline-block; opacity: 0; transform: translateY(1.6cqw); }
+  .nm b { color: #fff; font-weight: 800; }
+  .dot { position: absolute; left: 50%; top: 60cqh; width: 1.1cqw; height: 1.1cqw; margin-left: -.55cqw; border-radius: 50%; background: #C8102E; opacity: 0; transform: scale(.2); }
+  .intro { position: absolute; left: 0; right: 0; top: 66cqh; margin: 0; text-align: center; font-size: 2.5cqw; font-weight: 500; color: #C9D0DB; opacity: 0; transform: translateY(.8cqw); }
+  .play .ln { animation: draw 1.2s cubic-bezier(.65,0,.35,1) .3s forwards, gone .7s ease 2.5s forwards; }
+  .play .wave { animation: wave 1.6s ease-out 1.4s forwards; }
+  .play .nm span { animation: up .7s cubic-bezier(.2,.7,.2,1) forwards; }
+  .play .nm span:nth-child(1) { animation-delay: 2.7s; } .play .nm span:nth-child(2) { animation-delay: 2.95s; } .play .nm span:nth-child(3) { animation-delay: 3.2s; }
+  .play .dot { animation: pop .5s ease-out 4.2s forwards; }
+  .play .intro { animation: up .9s ease-out 4.8s forwards; }
+  .still .nm span, .still .intro, .still .dot { opacity: 1; transform: none; }
+  @keyframes draw { to { transform: scaleX(1); } }
+  @keyframes gone { to { opacity: 0; } }
+  @keyframes wave { 0% { opacity: 0; transform: scale(.1); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(3.4); } }
+  @keyframes up { to { opacity: 1; transform: none; } }
+  @keyframes pop { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .play .ln, .play .wave { animation: none; } .play .nm span, .play .intro, .play .dot { animation: none; opacity: 1; transform: none; } }
+
+</style>
+</head>
+<body>
+<div class="frame" id="frame" role="img" aria-label="남색 화면에 가는 선이 그어지고 붉은 빛이 한 번 퍼진 뒤 OO119안전센터 이름과 한 줄 소개가 나타나 멈추는 8초 애니메이션">
+  <div class="ln"></div><div class="wave"></div>
+  <p class="nm"><span>OO</span><span>119</span><span>안전센터</span></p>
+  <div class="dot"></div>
+  <p class="intro">우리 동네를 24시간 지키는 119안전센터</p>
+</div>
+<button type="button" class="again" id="again">다시 보기</button>
+<script>var LEN = 8;</script>
+<script>
+  /* 다시 보기 · 끝나면 단추 보이기 · 교안(바깥 화면)으로 글쇠 넘겨 주기 */
+  (function () {
+    var f = document.getElementById('frame'), t = 0, still = /[?&]still=1/.test(location.search);
+    function run() { clearTimeout(t); document.body.classList.remove('done'); f.classList.remove('play'); void f.offsetWidth; f.classList.add('play'); t = setTimeout(function () { document.body.classList.add('done'); }, LEN * 1000); }
+    if (still) { f.classList.add('still'); document.body.classList.add('done'); } else run();
+    function again() { f.classList.remove('still'); run(); try { parent.focus(); } catch (e) { } }
+    document.getElementById('again').addEventListener('click', function (e) { e.stopPropagation(); again(); });
+    f.addEventListener('click', again);
+    document.addEventListener('keydown', function (e) {
+      if (window.parent === window) return;
+      try { parent.document.dispatchEvent(new KeyboardEvent('keydown', { key: e.key, code: e.code, keyCode: e.keyCode, which: e.which, bubbles: true })); parent.focus(); } catch (err) { }
+    });
+  })();
+</script>
+</body>
+</html>

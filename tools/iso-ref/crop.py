@@ -6,7 +6,7 @@ import glob, os
 import numpy as np
 from PIL import Image, ImageFilter
 ISO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "taestep", "media", "iso")
-WIDE = {"p-cmdr": 0.87}
+WIDE = {"p-cmdr": 0.87, "p-crew": 1.19}
 def person(k): return k.startswith("p-")
 def box(im):
     a = np.asarray(im.filter(ImageFilter.GaussianBlur(3))).astype(int)
