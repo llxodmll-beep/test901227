@@ -369,7 +369,7 @@ EXPL = dict(enroute='enroute', declare='cmd', sizeup='cmd', strategy='entry', pr
 
 
 # ── 움직이는 조각(시안): 그림에서 오려 낸 차량 · 대원을 빈 거리 그림 위에서 길 따라 움직인다 ──
-SPR = {'pump': (411, 319), 'tank': (391, 277), 'pump-b': (419, 278), 'tank-b': (428, 230), 'c1': (97, 175), 'c2': (100, 168), 'cmdr': (96, 207)}
+SPR = {'pump': (411, 319), 'tank': (391, 277), 'pump-b': (419, 278), 'tank-b': (428, 230), 'c1': (97, 175), 'c2': (100, 168), 'cmdr': (96, 207), 'cmdr2': (135, 264), 'van': (345, 221)}
 
 
 def spr(name, cx, cy, frm=None, **k):
@@ -379,10 +379,22 @@ def spr(name, cx, cy, frm=None, **k):
     e = {'id': _id('i'), 'type': 'image', 'x': round(sx - w * PSC / 2, 1), 'y': round(sy - h * PSC / 2, 1), 'w': round(w * PSC, 1), 'h': round(h * PSC, 1),
          'src': 'media/firstin-s-%s.png' % name, 'fit': 'contain', 'px': 50, 'py': 50, 'zoom': 1, 'mask': 'none', 'radius': 0, 'anim': 'none'}
     if frm:
-        fx, fy = PX0 + frm[0] * PSC, frm[1] * PSC
-        e.update(anim='path', path='M %.1f %.1f L %.1f %.1f' % (fx, fy, sx, sy))
+        pts = frm if isinstance(frm, list) else [frm]
+        e.update(anim='path', path='M ' + ' L '.join('%.1f %.1f' % (PX0 + a * PSC, b * PSC) for a, b in pts + [(cx, cy)]))
     e.update(k)
     return e
+
+
+def walker(name, to, frm, **k):
+    """걸어서 가는 사람 조각 — 걸음 너비(키의 0.42배)에 맞춰 걸리는 시간을 정해 발이 미끄러지지 않게 한다."""
+    wt = k.pop('walkT', .36)
+    pts = (frm if isinstance(frm, list) else [frm]) + [to]
+    dist = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:])); stride = SPR[name][1] * .42
+    k.setdefault('dur', round(max(.8, dist / stride * wt), 2))
+    return spr(name, to[0], to[1], frm=frm, ease='linear', walk=True, walkHip=k.pop('walkHip', 52), walkT=wt, walkAmp=k.pop('walkAmp', 1.3), **k)
+
+
+STBY = (1985, 985)   # 후착 펌프차가 대기하는 자리(그림 오른쪽 끝)
 
 
 def along(p, d, slope):
@@ -408,17 +420,69 @@ def plates_move(shot, n):
         e += [spr('tank-b', *Tk, frm=along(Tk, 900, sl), delay=1.4, dur=4.4, ease='out'),
               spr('pump-b', *P, frm=along(P, 1150, sl), delay=.4, dur=4.4, ease='out')]
         # 클릭 1: 하차 — 대원 · 지휘관이 걸어 나온다
-        e += [spr('c1', 1188.5, 972.5, frm=(1075, 950), step=1, delay=.2, dur=1.5, ease='linear', walk=True, walkHip=52, walkT=.34, walkAmp=1.4),
-              spr('c2', 1345, 941, frm=(1090, 948), step=1, delay=.9, dur=3.0, ease='linear', walk=True, walkHip=52, walkT=.34, walkAmp=1.4),
-              spr('cmdr', 1698, 946.5, frm=(1560, 905), step=1, delay=.4, dur=2.2, ease='linear', walk=True, walkHip=55, walkT=.36, walkAmp=1.3)]
+        e += [walker('c1', (1188.5, 972.5), (1075, 950), step=1, delay=.2, flip=True),
+              walker('c2', (1345, 941), (1090, 948), step=1, delay=.9, flip=True),
+              walker('cmdr', (1698, 946.5), (1560, 905), step=1, delay=.4, walkHip=55)]
         e += ptag(88.4, 80, '현장지휘관', step=1, delay=2.8, exit=2)
         e += [splate('cmd', 2)] + ptag(69.7, 72, '현장지휘관', step=2, delay=.6) + ptag(55, 30, '지휘권 선언', OR, step=2, delay=1.0)
+        return e
+    FIRE4, FIRE3, DOOR, CMD = (64.8, 25), (64.8, 38), (70.5, 62), (69.7, 72)
+    stby = [spr('pump-b', *STBY)]
+    if shot == 'sizeup':
+        # 현장지휘관이 차에서 걸어 나와 건물이 다 보이는 자리에 선다
+        e = [splate('cmd0'), walker('cmdr2', (1327.5, 918), (1530, 890), delay=.5, walkHip=55)] + ptag(69.7, 72, '현장지휘관', delay=3.2)
+        e += ptag(64.8, 37, '3층 화염 · 연기', '#C8452C', step=1, exit=2) + ptag(64.8, 25, '4층 구조대상자 1명', OR, step=1, exit=2, delay=.3)
+        e += pdot(60.5, 68, 'A', step=2, exit=3) + pdot(49.5, 55, 'B', step=2, delay=.15, exit=3) + pdot(74, 20.5, 'C', step=2, delay=.3, exit=3) + pdot(83.4, 40, 'D', step=2, delay=.45, exit=3)
+        cx, cy = pp(69.7, 88.5)
+        e += [S(cx - 96, cy - 30, 192, 60, 'rgba(22,160,170,.22)', shape='ellipse', radius=30, stroke=TEAL, sw=4, anim='pop', step=3)]
+        e += ptag(57, 80, '고정지휘 위치', TEAL, step=3, delay=.3)
+        return e
+    if shot == 'strategy':
+        # 클릭 1: 진입조 2명이 차에서 출입구로 걸어간 뒤, 호스를 편 그림으로 넘어간다
+        w1 = walker('c1', (1385, 775), (1650, 915), step=1, delay=.1); w2 = walker('c2', (1440, 790), (1715, 925), step=1, delay=.5)
+        t = max(w1['dur'] + .1, w2['dur'] + .5)
+        ent = splate('entry', 1); ent['delay'] = round(t, 2)
+        return ([splate('cmd')] + ptag(*CMD, '현장지휘관', exit=1) + [w1, w2, ent] + ptag(*DOOR, '공격전략 — 3층 진입', OR, step=1, delay=round(t + .8, 2), exit=2)
+                + ptag(*FIRE3, '전환 신호 — 화세 확대 · 붕괴 징후', '#C8452C', step=2) + ptag(*DOOR, '방어 전환 = 대원 철수 먼저', INK, step=2, delay=.3))
+    if shot == 'deploy':
+        cx, cy = pp(69, 76)
+        return ([splate('entry')] + ptag(*FIRE3, '발화층(3층)', '#C8452C', step=1, exit=2) + ptag(*FIRE4, '직상층(4층)', OR, step=1, delay=.2, exit=2)
+                + [S(cx - 330, cy - 120, 660, 240, 'rgba(200,69,44,.10)', shape='ellipse', radius=120, stroke='#C8452C', sw=4, dash=1, anim='pop', step=2, exit=4)]
+                + ptag(60, 60, '① 위험구역', '#C8452C', step=2, exit=4) + ptag(78, 88, '② 직전대기', OR, step=2, delay=.2, exit=4)
+                + ptag(90, 57, '③ 자원대기소', TEAL, step=2, delay=.4, exit=3)
+                + [spr('pump-b', *STBY, frm=along(STBY, 620, -.2), step=3, dur=3.6, ease='out')] + ptag(90, 76, '후착 펌프차 — 대기 1단계', TEAL, step=3, delay=3.2, exit=4)
+                + ptag(87, 66, '1선 펌프', OR, step=4) + ptag(54, 60, '소화전 → 급수', TEAL, step=5))
+    if shot == 'assign':
+        return ([splate('entry')] + stby + ptag(84, 40, 'D방면 — 연소 확대 방지', OR, step=1) + ptag(*FIRE4, '효과 확인 → 직상층 조정', TEAL, step=2))
+    if shot == 'request':
+        return ([splate('entry')] + stby + ptag(89, 57, '구급 · 구조 추가 요청', TEAL, step=1) + ptag(54, 58, '전기 · 가스 차단', INK, step=1, delay=.3)
+                + ptag(67, 22, '대응단계 발령 건의', '#C8452C', step=2))
+    if shot == 'risk':
+        cx, cy = pp(54, 74)
+        return ([splate('entry')] + stby + ptag(56, 42, '낙하물 — 유리 · 외장재', OR, step=1) + ptag(66, 36, '연소 확대 징후', '#C8452C', step=1, delay=.3, exit=2)
+                + [S(cx - 150, cy - 70, 300, 140, 'rgba(200,69,44,.16)', shape='ellipse', radius=70, stroke='#C8452C', sw=4, dash=1, anim='pop', step=2)]
+                + ptag(54, 68, '진입 금지', '#C8452C', step=2, delay=.3))
+    if shot == 'safety':
+        cx, cy = pp(79, 90)
+        # 클릭 2: 후착 펌프차 대원 2명(RIT)이 출입구 옆으로 걸어가 대기한다
+        r1 = walker('c1', (1215, 815), [(1800, 1020), (1420, 985)], step=2, delay=.1, exit=3, exitAnim='fade'); r2 = walker('c2', (1275, 800), [(1860, 1025), (1480, 990)], step=2, delay=.5, exit=3, exitAnim='fade')
+        return ([splate('entry')] + stby + ptag(*FIRE4, '구조대상자 1명', OR, step=1, exit=3) + [r1, r2] + ptag(65, 67, '비상탈출로 · RIT 2명', TEAL, step=2, delay=round(r2['dur'] + .6, 2), exit=3)
+                + [S(cx - 130, cy - 44, 260, 88, 'rgba(22,160,170,.2)', shape='ellipse', radius=44, stroke=TEAL, sw=4, anim='pop', step=3)]
+                + ptag(79, 84, '긴급탈출 → 집결 · 인원점검', '#C8452C', step=3, delay=.3))
+    if shot == 'handover':
+        V = (1330, 965)
+        hv = splate('handover', 1); hv['delay'] = 3.6
+        e = [splate('entry')] + stby + [spr('van', *V, frm=along(V, 900, -.2), step=1, dur=3.4, ease='out'), hv]
+        e += ptag(92, 59, '지휘차 도착', TEAL, step=1, exit=2, delay=4.4)
+        e += ptag(80.3, 76, '대면 인수인계', OR, step=2, exit=3)
+        e += ptag(80.3, 76, '지휘권 이양 알림', TEAL, step=3)
         return e
     return None
 
 
 def scene_slide(i):
     mv = plates_move(i['shot'], len(i['caps']) + (1 if i['shot'] == 'enroute' else 0)) if MOVE else None
+    MVNOTE = dict(sizeup='장이 열리면 현장지휘관이 차에서 걸어 나와 자리에 선다(약 3초).', strategy='클릭 1에 진입조 2명이 출입구로 걸어간 뒤 호스를 편 그림으로 넘어간다.', deploy='클릭 3에 후착 펌프차가 달려 들어와 화면 오른쪽 끝에 대기한다.', safety='클릭 2에 대원 2명(RIT)이 출입구 옆으로 걸어가 대기한다.', handover='클릭 1에 지휘차가 달려 들어온 뒤 인수인계 그림으로 넘어간다.')
     els = (mv or plates(i['shot'])) + [T(40, 1030, 900, 36, '그림: 교육용 가상 장면 · 축척 아님', 24, MUTE, 600, anim='none')] if i['shot'] in PSHOT else [W(i['shot'])]
     els.append(S(40, 28, 1262, 88, 'rgba(255,255,255,.95)', shape='round', radius=14, stroke=LINE, sw=2, anim='none'))
     els.append(S(58, 44, 104, 56, INK, code(i), 30, '#FFFFFF', radius=10, anim='none'))
@@ -444,6 +508,7 @@ def scene_slide(i):
     if MOVE and i['shot'] == 'enroute': walk = '장이 열리면 펌프차 · 물탱크차가 도로를 달려 들어온다(약 6초, 클릭 없이). ' + walk + ' (클릭 3) 두 대가 현장 쪽으로 다시 달려 나간다.'
     if MOVE and i['shot'] == 'declare': walk = '장이 열리면 펌프차 · 물탱크차가 빌라 앞에 차례로 들어와 선다(약 6초, 클릭 없이). (클릭 1) 대원과 현장지휘관이 차에서 걸어 나오고 무전 예시가 나온다. (클릭 2) 지휘권 선언 그림으로 넘어간다. [그림] 차량 · 대원은 기존 미니어처 그림에서 오려 낸 조각, 빈 거리 배경은 그 그림에서 차량을 지워 만든 것.'
     nclk = n + (1 if MOVE and i['shot'] in ('enroute', 'declare') else 0)
+    if MOVE and i['shot'] in MVNOTE: walk = '[움직임] ' + MVNOTE[i['shot']] + ' ' + walk
     notes = ('[시간] 약 %s분 · 클릭 %d번\n%s\n화면 왼쪽 = 가상 화재 현장(3D), 오른쪽 = 실기평가표(지금 지표가 주황색), 아래 = 세부지표 → 클릭마다 예시.\n%s\n'
              '[주의] 무전 · 브리핑 문구는 이해를 돕는 예시이며 표준 문구가 아니다. 차량 편성은 가상이다. 장면은 축척이 아니다.\n[출처] 선착대장 실기평가표 해설집 · %s'
              % ('3' if n >= 3 else '2', nclk if MOVE else n, i['say'], walk or '클릭 없음 — 질의응답 장면.', i['src']))
@@ -528,6 +593,7 @@ GFX = {'front': [('glow', 64.9, 32, 5.5, 'fire', .55), ('smoke', 73, 12, 9, None
        'handover': [('glow', FIRE[0], FIRE[1], 5.5, 'fire', .55), ('smoke', SMK[0], SMK[1], 10, None, .5), ('beacon', 54, 74.6, 1.1, 'red', .85), ('beacon', 89.6, 62.6, 1.0, 'red', .85)],
        'after': [('smoke', 65.5, 33, 3, None, .3)],
        'qa': [],
+       'cmd0': [('glow', FIRE[0], FIRE[1], 5.5, 'fire', .55), ('smoke', SMK[0], SMK[1], 10, None, .5), ('beacon', 80.3, 66.8, 1.1, 'red', .85)],
        'road': [('smoke', 74, 11, 5, None, .4)],
        'street': [('glow', FIRE[0], 40.5, 5, 'fire', .55), ('smoke', 69, 29, 6, None, .45)],
        'arrive': [('glow', FIRE[0], 40.5, 5, 'fire', .55), ('smoke', 69, 29, 6, None, .45), ('beacon', 54, 74.6, 1.1, 'red', .85), ('beacon', 95.8, 61, 1.0, 'red', .85)]}
