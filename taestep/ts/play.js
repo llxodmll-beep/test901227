@@ -190,7 +190,7 @@
     }
     const sec = +a; if (sec > 0) autoT = setTimeout(go, sec * 1000);
   }
-  function next() { if (ended) return; const c = TS.live(els[cur]); if (c.next()) { step = c.step; tell(); } else { const n = seek(cur, 1); if (n >= 0) show(n); else endOpen(); } }
+  function next() { if (ended) return; const c = TS.live(els[cur]); if (c.next()) { step = c.step; tell(); els[cur].querySelectorAll(`[data-step="${step}"] video.ts-vid:not([loop])`).forEach(v => { try { v.currentTime = 0; const pl = v.play(); if (pl && pl.catch) pl.catch(() => { }); } catch (e) { } }); /* 한 번만 도는 영상은 클릭으로 나타날 때 처음부터 */ } else { const n = seek(cur, 1); if (n >= 0) show(n); else endOpen(); } }
   function prev() { if (ended) return endClose(); const c = TS.live(els[cur]); if (c.prev()) { step = c.step; tell(); } else { const n = seek(cur, -1); if (n >= 0) show(n, true); } }
   $('pgAll').textContent = N;
   show(Math.max(1, parseInt(location.hash.slice(1), 10) || 1) - 1);
