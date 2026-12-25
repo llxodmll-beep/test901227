@@ -15,32 +15,36 @@ window.TSCore = cv => {
     vec4 proj(vec3 q){ float z=3.4-q.z; return vec4(q.xy*2.98/z,0.,1.)*vec4(.94,.94,1.,1.); }`;
   const HOT = `vec3 hot(float v){ return mix(vec3(.86,.34,.08),mix(vec3(1.,.6,.24),vec3(1.,.93,.82),smoothstep(.55,1.25,v)),smoothstep(.05,.6,v)); }`;
   let lineP, dotP, coreP; try {
-    lineP = prog(`attribute vec3 a,b; attribute vec4 ax; attribute vec4 m; attribute vec2 sd; varying vec4 vm; varying float vz,ve; ${COM} uniform float G;
-      void main(){ vec3 p=place(a,ax,sd.y),q=place(b,ax,sd.y); vec4 P=proj(p),Q=proj(q); vec2 d=(Q.xy-P.xy)*V; d=length(d)>.0001?normalize(d):vec2(1.,0.); vec2 n=vec2(-d.y,d.x); float w=m.y*S*G; P.xy+=n*sd.x*w/V; vz=smoothstep(-1.1,1.1,p.z); ve=sd.x; vm=m; gl_Position=P; }`,
-      `precision highp float; varying vec4 vm; varying float vz,ve; uniform float T,E,O,G; ${HOT}
+    lineP = prog(`attribute vec3 a,b; attribute vec4 ax; attribute vec4 m; attribute vec2 sd; varying vec4 vm; varying float vz,ve,vf; ${COM} uniform float G;
+      void main(){ vec3 p=place(a,ax,sd.y),q=place(b,ax,sd.y); vec4 P=proj(p),Q=proj(q); vec2 d=(Q.xy-P.xy)*V; d=length(d)>.0001?normalize(d):vec2(1.,0.); vec2 n=vec2(-d.y,d.x); float w=m.y*S*G; P.xy+=n*sd.x*w/V; vz=smoothstep(-1.1,1.1,p.z); ve=sd.x; vm=m; vf=m.z<2.?mix(.34,1.,smoothstep(.22,.66,length(P.xy*vec2(1.25,.8)))):1.; gl_Position=P; }`,
+      `precision highp float; varying vec4 vm; varying float vz,ve,vf; uniform float T,E,O,G; ${HOT}
       void main(){ float u=vm.x,k=vm.z,sd=vm.w,a; float edge=G>1.5?pow(1.-abs(ve),2.2):smoothstep(1.,.45,abs(ve));
         if(k<.5){ float run=fract(u-T*(.10+sd*.22)*(1.+E*2.)+sd*7.); a=.30+pow(run,9.)*1.35; a*=smoothstep(0.,.05,u)*smoothstep(1.,.95,u); a*=.72+.28*sin(T*(1.+sd*3.)+sd*40.); }
         else if(k<1.5){ float run=fract(u*1.-T*(.35+sd*.5)*(1.+E*1.5)+sd*9.); a=.05+pow(run,14.)*1.7; }
         else if(k>4.5){ a=.46; } else if(k>3.5){ a=.72+.5*pow(fract(u*2.-T*.2),8.); }
         else if(k<2.5){ float c=fract(u*120.); a=(step(.5,c)*.75+.12)*(.55+.45*step(.35,fract(u*3.+T*.02))); }
         else { a=step(fract(u*3.-T*.03),.62)*(.62+.5*pow(fract(u*3.-T*.25),6.)); }
-        a*=mix(.2,1.18,vz)*(1.12+E*.8)*O; if(G>1.5)a*=.21; vec3 c=hot(a*.95+E*.12)*a*edge; gl_FragColor=vec4(c,max(c.r,max(c.g,c.b))*.55); }`);
+        a*=mix(.2,1.18,vz)*(1.12+E*.8)*O*vf; if(G>1.5)a*=.21; vec3 c=hot(a*.95+E*.12)*a*edge; gl_FragColor=vec4(c,max(c.r,max(c.g,c.b))*.55); }`);
     dotP = prog(`attribute vec3 a; attribute vec4 ax; attribute vec2 sd; varying float vz,vs; ${COM} void main(){ vec3 p; float z=1.; if(ax.w>50.){ float l=fract(a.y+T*(.10+a.z*.16)*(1.+E*.8)); float q=.05+l*(.16+a.z*.42); p=vec3(cos(a.x+l*2.2+sin(T*.7+a.x)*.4)*q,-.25+l*1.3,sin(a.x+l*2.2)*q); z=smoothstep(0.,.08,l)*pow(1.-l,1.3)*1.7; } else p=place(a,ax,sd.y);
       gl_Position=proj(p); vz=smoothstep(-1.1,1.1,p.z)*z; vs=.55+.45*sin(T*(.8+sd.y*3.)+sd.y*60.); gl_PointSize=max(1.,sd.x*S*(.55+vz*.8)*(1.+E*.5)); }`,
       `precision highp float; varying float vz,vs; uniform float O,E; ${HOT} void main(){ float d=length(gl_PointCoord-.5)*2.; float a=smoothstep(1.,.1,d)*mix(.1,1.2,vz)*vs*O*(1.+E*.6); vec3 c=hot(a)*a; gl_FragColor=vec4(c,max(c.r,max(c.g,c.b))*.55); }`);
     coreP = prog(`attribute vec2 a; varying vec2 v; void main(){ v=a; gl_Position=vec4(a,0.,1.); }`,
       `precision highp float; varying vec2 v; uniform float T,E,O,M; ${HOT}
-      float h(vec3 p){ return fract(sin(dot(p,vec3(17.1,113.7,71.3)))*43758.5); } float ns(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z); }
+      float h2(vec2 p){ p=fract(p*vec2(.1031,.1030)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x*7.13+p.y*3.7); } float n2(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*f*(f*(f*6.-15.)+10.); return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+vec2(1.,1.)),f.x),f.y); }
+      float fb(vec2 p){ float a=.5,s=0.; for(int i=0;i<4;i++){ s+=a*n2(p); p=mat2(1.6,1.2,-1.2,1.6)*p; a*=.5; } return s/.9375; }
       void main(){ float r=length(v); vec3 c=vec3(1.,.44,.12)*exp(-r*2.7)*(.42+E*.4);
         /* 경광등: 두 갈래 빛이 돌고, 이쪽을 볼 때 밝아진다 */
         for(int i=0;i<2;i++){ float a=T*.95+float(i)*3.14159; float sx=sin(a),cz=cos(a); vec2 q=vec2(v.x*sign(sx),v.y+.02+v.x*sx*.10); float w=.035+q.x*.36; float b=smoothstep(w,0.,abs(q.y))*smoothstep(.02,.22,q.x)*abs(sx)*(.5+.5*cz*.8); c+=vec3(1.,.52,.18)*b*exp(-r*1.25)*(.62+E*.35); c+=vec3(1.,.6,.26)*pow(max(cz,0.),6.)*exp(-r*4.2)*.32; }
-        /* 불꽃: 아래가 둥글고 위로 갈라지는 혀 */
-        float H1=.74*(1.+E*.34*(M>.5?.6+.4*sin(T*9.):.25)); vec2 f=vec2(v.x,(v.y+.34)/H1); float up=clamp(f.y,0.,1.4);
-        float n1=ns(vec3(v.x*4.2,v.y*3.2-T*1.25,T*.32)),n2=ns(vec3(v.x*9.,v.y*7.-T*2.3,T*.5+7.)),n3=ns(vec3(v.x*19.,v.y*14.-T*3.6,T*.8+3.));
-        float x=v.x+(n1-.5)*.36*up+(n2-.5)*.17*up; float w=.235*sqrt(max(0.,f.y+.02))*pow(max(0.,1.06-f.y),.72)*2.35; float d=(w-abs(x))/.30-(n2-.5)*.55*up-(n3-.5)*.22;
-        float body=smoothstep(-.06,.30,d)*step(0.,f.y+.02)*smoothstep(1.12,.78,f.y); float hotv=clamp(d*.92+.12-up*.36+(n2-.5)*.55,0.,1.4);
-        float inn=smoothstep(.02,.5,d-.30*up-(n3-.4)*.4);
-        vec3 fl=mix(vec3(.78,.17,.02),vec3(1.,.46,.09),smoothstep(.05,.5,hotv)); fl=mix(fl,vec3(1.,.78,.36),smoothstep(.45,.85,hotv)); fl=mix(fl,vec3(1.,.97,.86),smoothstep(.85,1.25,hotv)); c+=fl*body*(.62+inn*.55)*(1.+E*.35);
+        /* 불꽃: 일그러뜨린 잡음을 위로 흘려 혀가 말려 오르고 끝이 끊겨 나간다. 뒤 · 앞 두 겹, 색은 온도 순서(검붉음 → 주황 → 노랑 → 흰빛) */
+        float gust=1.+E*(M>.5?.22+.16*sin(T*8.):.08); vec2 f=vec2(v.x,(v.y+.62)/(1.44*gust));
+        if(abs(f.x)<.8&&f.y>-.06&&f.y<1.1){ vec3 fl=vec3(0.); float up=clamp(f.y,0.,1.);
+          for(int i=0;i<2;i++){ float k=float(i),t=T*(1.05+k*.35)+k*37.; vec2 q=vec2(f.x*(3.1+k*.9),f.y*(2.5+k*.6));
+            vec2 wv=vec2(fb(q*.9+vec2(k*5.,-t*.9)),fb(q*.9+vec2(9.2,-t*1.05)))-.5; q+=wv*(.5+up*1.7); float n=fb(vec2(q.x*1.25,q.y-t*1.75)); float m=fb(vec2(q.x*2.9+4.,q.y*1.5-t*2.9));
+            float x=f.x+(wv.x*.34+sin(t*1.3+f.y*4.)*.03)*up; float w=(.40-k*.07)*pow(max(0.,f.y+.05),.34)*pow(max(0.,1.03-f.y),.72)*1.72; float e=1.-abs(x)/max(w,.001);
+            float h=e*1.05+(n-.52)*(1.1+up*2.5)+(m-.5)*(.45+up*.7)-up*.36; h*=smoothstep(-.05,.07,f.y);
+            float a=smoothstep(.02,.40,h); float tt=clamp(h*.95+.04-up*up*.62,0.,1.25); vec3 z=mix(vec3(.30,.03,.0),vec3(.90,.20,.02),smoothstep(.02,.32,tt)); z=mix(z,vec3(1.,.47,.08),smoothstep(.28,.56,tt)); z=mix(z,vec3(1.,.74,.27),smoothstep(.55,.86,tt)); z=mix(z,vec3(1.,.95,.78),smoothstep(.86,1.18,tt));
+            z*=a*(.72+.5*m); fl=k<.5?z*vec3(.78,.42,.22):mix(fl,z,a*.86); }
+          c=mix(c,c*.35,clamp(max(fl.r,fl.g)*1.4,0.,1.))+fl*(1.+E*.35); }
         c*=O*smoothstep(1.,.6,r); gl_FragColor=vec4(c,max(c.r,max(c.g,c.b))*.6); }`);
   } catch (e) { return false; }
   /* ── 모양 ── 같은 모양이 나오게 씨앗을 고정한다 */
