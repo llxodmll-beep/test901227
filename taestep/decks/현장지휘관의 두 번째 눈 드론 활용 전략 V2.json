@@ -7,7 +7,7 @@
  "transition": "fade",
  "from": "dpv",
  "created": "2026-12-25T02:39:52.000Z",
- "modified": "2026-12-25T09:50:42.000Z",
+ "modified": "2026-12-25T11:29:01.000Z",
  "slides": [
   {
    "id": "zib2omm0k",
@@ -47080,7 +47080,7 @@
    "id": "geihysaqp",
    "layout": "free",
    "bare": true,
-   "notes": "[영상 12] 인천소방학교 지휘역량강화센터 항공 영상(교육과정 기획·제작 김태의).\n[영상] 장이 열리면 정지 상태 — 화면의 ▶를 눌러 재생.",
+   "notes": "[영상 12] 인천소방학교 지휘역량강화센터 항공 영상(교육과정 기획·제작 김태의).\n[영상] 장이 열리면 정지 상태 — 화면의 ▶를 눌러 재생.\n[V2 — 마무리 다듬기] 제작 표시를 오른쪽 위에서 제목 바로 아래 왼쪽으로 옮김(글자 크기는 그대로 24).",
    "els": [
     {
      "id": "q59dbar",
@@ -47126,8 +47126,8 @@
     },
     {
      "id": "q59dsub",
-     "x": 998,
-     "y": 130,
+     "x": 222,
+     "y": 160,
      "w": 700,
      "h": 36,
      "anim": "none",
@@ -47135,7 +47135,7 @@
      "kind": "text",
      "bw": 700,
      "bh": 36,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:700px;height:36px;color:rgb(154, 167, 184);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.3;letter-spacing:normal;word-spacing:0px;text-align:right;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:22px;box-sizing:border-box\">인천소방학교 지휘역량강화센터 · 기획 · 제작 김태의</div></div>"
+     "html": "<div style=\"position:absolute;left:0;top:0;width:700px;height:36px;color:rgb(154, 167, 184);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.3;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:22px;box-sizing:border-box\">인천소방학교 지휘역량강화센터 · 기획 · 제작 김태의</div></div>"
     },
     {
      "id": "v63bg",
@@ -47222,7 +47222,7 @@
    "id": "s2ct1ff6k",
    "layout": "free",
    "bare": true,
-   "notes": "[클로징 · 1분] 첫 장과 10페이지 명제를 회수하며 닫습니다. 표지와 같은 글씨 · 주황 강조로 처음과 끝을 맞춤.\n클릭 전: \"드론은 현장지휘관의 두 번째 눈\" — 1페이지 제목 회수. 하늘에서 보면, 판단이 빨라집니다.\n클릭①: \"비행이 아니라, 정보다\" — 10페이지 명제 회수. 열화상 · 3D 매핑 · 전체 조망, 모두 지휘관이 판단에 쓰는 정보.\n클릭②: 감사합니다 · 질의응답.\n[예전 문장] 보이지 않는 곳을 보고, 전체를 조망한다 — 드론은 현장지휘관의 시야를 확장하는 정보수집 수단(말로 덧붙일 때 사용).\n[그림] Codex $imagegen — 화재 현장 상공의 정찰 드론 (연출 이미지)",
+   "notes": "[클로징 · 1분] 첫 장과 10페이지 명제를 회수하며 닫습니다. 표지와 같은 글씨 · 주황 강조로 처음과 끝을 맞춤.\n클릭 전: \"드론은 현장지휘관의 두 번째 눈\" — 1페이지 제목 회수. 하늘에서 보면, 판단이 빨라집니다.\n클릭①: \"비행이 아니라, 정보다\" — 10페이지 명제 회수. 열화상 · 3D 매핑 · 전체 조망, 모두 지휘관이 판단에 쓰는 정보.\n클릭②: 감사합니다 · 질의응답.\n[예전 문장] 보이지 않는 곳을 보고, 전체를 조망한다 — 드론은 현장지휘관의 시야를 확장하는 정보수집 수단(말로 덧붙일 때 사용).\n[그림] Codex $imagegen — 화재 현장 상공의 정찰 드론 (연출 이미지)\n[V2 — 마무리 다듬기] 작은 그림 이름표 20 → 24, '질의응답 · Q&A' → '질의응답', 배경에 '연출 이미지' 표시. 66장 띠의 '두 번째 눈'은 말로 예고, 이 장에서 화면으로 닫음.",
    "els": [
     {
      "id": "1hah075yj",
@@ -47242,6 +47242,23 @@
      "kb": "zoom-in",
      "kbAmt": 0.025,
      "kbSpeed": 0.4
+    },
+    {
+     "id": "v2-68g",
+     "type": "text",
+     "x": 1610,
+     "y": 838,
+     "w": 200,
+     "h": 28,
+     "html": "연출 이미지",
+     "fs": 20,
+     "color": "#E5EAF0",
+     "weight": 600,
+     "align": "right",
+     "lh": 1.4,
+     "step": 0,
+     "anim": "fade",
+     "dur": 0.6
     },
     {
      "id": "edlbl",
@@ -47356,11 +47373,11 @@
      "id": "edl0",
      "type": "text",
      "x": 110,
-     "y": 794,
+     "y": 790,
      "w": 232,
-     "h": 26,
+     "h": 32,
      "html": "열화상",
-     "fs": 20,
+     "fs": 24,
      "weight": 700,
      "color": "#C3CDDA",
      "ls": 0.04,
@@ -47396,11 +47413,11 @@
      "id": "edl1",
      "type": "text",
      "x": 360,
-     "y": 794,
+     "y": 790,
      "w": 232,
-     "h": 26,
+     "h": 32,
      "html": "3D 지도",
-     "fs": 20,
+     "fs": 24,
      "weight": 700,
      "color": "#C3CDDA",
      "ls": 0.04,
@@ -47436,11 +47453,11 @@
      "id": "edl2",
      "type": "text",
      "x": 610,
-     "y": 794,
+     "y": 790,
      "w": 232,
-     "h": 26,
+     "h": 32,
      "html": "전경",
-     "fs": 20,
+     "fs": 24,
      "weight": 700,
      "color": "#C3CDDA",
      "ls": 0.04,
@@ -47511,7 +47528,7 @@
      "kind": "text",
      "bw": 700,
      "bh": 36,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:700px;height:36px;color:rgb(255, 106, 19);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:2px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">질의응답 · Q&amp;A</div></div>",
+     "html": "<div style=\"position:absolute;left:0;top:0;width:700px;height:36px;color:rgb(255, 106, 19);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:2px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">질의응답</div></div>",
      "delay": 0,
      "dur": 0.44
     },
