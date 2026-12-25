@@ -3943,6 +3943,26 @@
   {
    "src": "media/firstin-g-street-w-f-h.jpg",
    "name": "실기평가표 해설 · 현장 그림(저녁)"
+  },
+  {
+   "src": "media/firstin-s-view360.webp",
+   "name": "실기평가표 해설 · 드론 360도 영상"
+  },
+  {
+   "src": "media/firstin-s-mon.webp",
+   "name": "실기평가표 해설 · 드론 영상송출장비"
+  },
+  {
+   "src": "media/firstin-s-monl.webp",
+   "name": "실기평가표 해설 · 드론 영상송출장비(계속 돎)"
+  },
+  {
+   "src": "media/firstin-s-orbit3.webp",
+   "name": "실기평가표 해설 · 드론 비행"
+  },
+  {
+   "src": "media/firstin-s-roofman2.png",
+   "name": "실기평가표 해설 · 옥상 구조대상자"
   }
  ]
 }
