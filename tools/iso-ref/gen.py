@@ -553,11 +553,11 @@ T8 = "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-re
 def cells(g): return [(AP.t(s), nm, {}) for s, nm in g]
 def org(*gs): return T8 + " · ".join("%s = %s" % (nm, s) for g in gs for s, nm in g)
 def g8(sid, k, title, g, cols, band, more="", **kw): D.add(grid(sid, "08 " + k, title, cells(g), cols, band, org(g) + ("\n" + more if more else ""), **kw))
-D.add(section("sec-r", "08", "평가실 · 저녁 · 움직임", "평가실 두 칸 — 평가받는 사람과 평가관<br>주택가 낮 · 저녁, 운전실 시점, 움직이는 조각", MM + "firstin-g-evalroom2.jpg", fit="contain"))
+D.add(section("sec-r", "08", "평가실 · 저녁 · 움직임", "평가실 두 칸 — 평가받는 사람과 평가관<br>주택가 낮 · 저녁, 운전실 시점, 움직이는 조각", M + "evalroom2-b.jpg", fit="contain"))
 @D.add
 def r_room(n, total):
     els = base(n, total, "08 평가실", "평가실은 두 칸이다 — 벽 하나로 평가받는 사람과 평가관을 나눈다")
-    els += [D.S("im", 110, 232, 1080, 640, WHITE, radius=18, stroke=LINE, sw=2), D.I("im", 120, 242, 1060, 596, MM + "firstin-g-evalroom2.jpg", fit="cover", radius=10, anim="zoom", dur=0.6)]
+    els += [D.S("im", 110, 232, 1080, 640, WHITE, radius=18, stroke=LINE, sw=2), D.I("im", 120, 242, 1060, 596, M + "evalroom2-b.jpg", fit="cover", radius=10, anim="zoom", dur=0.6)]
     rows = [("왼쪽 칸", ORG, "평가받는 사람", "혼자 서서 무전기로 지휘한다.<br>큰 화면 · 마이크 · 상황판 · 펜"),
             ("오른쪽 칸", NAVY, "평가관 3명", "나란히 앉아 기록한다.<br>화면 3대 · 기록판 3개"),
             ("가운데", TEAL, "벽", "서로 얼굴을 보지 않는다.<br>목소리로만 묻고 답한다")]
@@ -566,7 +566,7 @@ def r_room(n, total):
         els += [D.S("rc", 1220, y, 590, 206, WHITE, radius=18, stroke=LINE, sw=2, step=i, anim="rise"), D.tag("rt", 1246, y + 24, 150, tg, fill=col, step=i, anim="rise"),
                 D.T("rh", 1414, y + 16, 380, 56, h, fs=34, color=NAVY, weight=800, valign="middle", lh=1.2, step=i, anim="rise"), D.T("rb", 1246, y + 86, 544, 104, b, fs=28, color=INK, lh=1.4, step=i, anim="fade")]
     els += D.band("b", "평가 장면을 새로 그릴 때는 이 두 칸을 그대로 쓴다 — 사람 수와 벽을 바꾸지 않는다", 3)
-    return D.slide("r-room", els, D.light_bg(n), "[클릭 1 · 2] 오른쪽 칸 · 벽 [클릭 3] 결론.\n[그림] media/firstin-g-evalroom2.jpg(1672×941) — 「실기평가표 해설」 49장(⑤ 질의응답)에 쓴 판.\n[용어] 그 교안에서 왼쪽은 「선착대장 — 혼자」, 오른쪽은 「평가관 3명 — 다른 칸」이다. 벽으로 나눠 서로 얼굴을 보지 않는다(상호 블라인드)는 것도 그 교안의 노트에서 옮겼다.\n[주의] 등판은 「119」만 있다 — 기준 사진의 작은 「소방」 글자는 없다.\n[확인 필요] 실제 평가실의 모습 · 평가관 자리는 운영기관마다 다를 수 있다(교육용 그림).")
+    return D.slide("r-room", els, D.light_bg(n), "[클릭 1 · 2] 오른쪽 칸 · 벽 [클릭 3] 결론.\n[그림] media/iso/evalroom2-b.jpg(3344×1882) — 「실기평가표 해설」의 질의응답 장에 쓴 firstin-g-evalroom2.jpg 에 등판 「소방」을 얹은 판(tools/iso-ref/evalback.py).\n[용어] 그 교안에서 왼쪽은 「선착대장 — 혼자」, 오른쪽은 「평가관 3명 — 다른 칸」이다. 벽으로 나눠 서로 얼굴을 보지 않는다(상호 블라인드)는 것도 그 교안의 노트에서 옮겼다.\n[복장] 등판은 「소방 119」 — 큰 119 위에 작은 소방(기준 사진과 같은 배치).\n[확인 필요] 실제 평가실의 모습 · 평가관 자리는 운영기관마다 다를 수 있다(교육용 그림).")
 D.add(grid("r-rooms", "08 실내 배경", "실내 다섯 컷 — 평가실 · 훈련실 · 상황실 · 병원",
     [(M + "t-qa.jpg", "평가실 한 칸 · 낮 화면", {}), (M + "t-qa-d.jpg", "평가실 한 칸 · 저녁 화면", {}), (M + "t-xvr-room.jpg", "XVR 훈련실", {}),
      (MM + "firstin-g-control2.jpg", "119종합상황실", {}), (M + "mci-hospital-soft.webp", "병원 응급실 앞", {})], 3,
