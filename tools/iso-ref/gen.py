@@ -490,10 +490,10 @@ D.add(grid("k-scene", "07 장면", "장면 열 컷 — 출동부터 정리까지
     "6컷 장면(06)보다 촘촘한 열 컷 — 평가표의 순서대로 한 컷씩 넘긴다",
     FI + "\n[말할 것] 06의 여섯 컷과 같은 건물 · 같은 카메라다. 임무 지시 · 소방력 배치 · 추가 소방력 요청 · 구조 후가 더해졌다.\n[확인 필요] 컷 이름은 그림 보관함의 이름을 줄인 것이다 — 평가표의 항목 이름과 글자까지 같은지는 대조하지 않았다."))
 D.add(grid("k-piece", "07 조각", "차 · 드론 · 불은 투명 조각 — 배경 위에서 따로 움직인다",
-    [(MM + "firstin-s-pump.png", "펌프차 · 출동", {}), (MM + "firstin-s-pump-b.png", "펌프차 · 도착", {}), (MM + "firstin-s-tank.png", "물탱크차 · 출동", {}), (MM + "firstin-s-tank-b.png", "물탱크차 · 도착", {}), (MM + "firstin-s-van.png", "지휘차", {}),
+    [(M + "car-pump.png", "펌프차 · 출동", {}), (M + "car-pump.png", "펌프차 · 도착", {}), (MM + "firstin-s-tank.png", "물탱크차 · 출동", {}), (MM + "firstin-s-tank.png", "물탱크차 · 도착", {}), (MM + "firstin-s-van.png", "지휘차", {}),
      (MM + "firstin-s-drone.png", "드론", {}), (MM + "firstin-s-flame.png", "불꽃", {}), (MM + "firstin-s-flamea.webp", "움직이는 불꽃", {}), (MM + "firstin-s-victim.png", "구조대상자", {}), (MM + "firstin-patch-iic.png", "지휘관 패치", {})], 5,
-    "같은 차도 각도가 둘 — 달리는 길에는 출동 각도, 세운 자리에는 도착 각도",
-    FI + "\n[쓰는 법] 모두 배경이 투명한 조각이다. 빈 배경(07 배경) 위에 얹고 길 따라 움직이기(path)로 옮긴다.\n[주의] 조각은 작다(가로 100~430px) — 화면에서 원래 크기보다 크게 키우면 흐려진다.", fit="contain"))
+    "출동도 도착도 같은 차 — 자리에 맞추려고 비틀거나 눌러 늘이지 않는다",
+    FI + "\n[차량] 도착 칸도 출동과 같은 그림이다. 그전의 도착 조각(firstin-s-pump-b · tank-b)은 출동 차량을 비틀어 만들어 넓적해 보여 뺐다(2026-12-25). 펌프차는 뚫려 있던 지붕도 메웠다(car-pump.png · tools/iso-ref/carfix.py).\n[쓰는 법] 모두 배경이 투명한 조각이다. 빈 배경(07 배경) 위에 얹고 길 따라 움직이기(path)로 옮긴다.\n[주의] 조각은 작다(가로 100~430px) — 화면에서 원래 크기보다 크게 키우면 흐려진다.", fit="contain"))
 FIGS = [("fig-cmdr-b", "현장지휘관"), ("fig-crew-b", "진압대원"), ("fig-rescue-b", "구조대원"), ("fig-medic", "구급대원"), ("fig-mobile-b", "기동복"), ("fig-active-b", "활동복"), ("fig-duty-b", "근무복"), ("fig-dress-b", "정복")]
 @D.add
 def s_kfig(n, total):
