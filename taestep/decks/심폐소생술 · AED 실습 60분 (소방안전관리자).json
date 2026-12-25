@@ -7,7 +7,7 @@
  "transition": "fade",
  "from": "dpv",
  "created": "2026-11-18T22:18:05.000Z",
- "modified": "2026-12-24T23:10:13.000Z",
+ "modified": "2026-12-25T09:50:42.000Z",
  "slides": [
   {
    "id": "cpr01",
@@ -18834,7 +18834,7 @@
      "h": 98,
      "anim": "none",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "fit": "contain",
      "px": 50,
      "py": 50,

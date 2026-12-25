@@ -7,7 +7,7 @@
  "transition": "fade",
  "from": "dpv",
  "created": "2026-12-24T23:50:09.000Z",
- "modified": "2026-12-25T04:05:57.000Z",
+ "modified": "2026-12-25T09:50:42.000Z",
  "slides": [
   {
    "id": "zib2omm0k",
@@ -279,7 +279,7 @@
      "h": 104,
      "anim": "none",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -1725,7 +1725,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -3026,7 +3026,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -3738,7 +3738,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -4621,7 +4621,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -5428,7 +5428,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -6192,7 +6192,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -6791,7 +6791,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -7440,7 +7440,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -8131,7 +8131,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -9159,7 +9159,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -9462,7 +9462,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -9994,7 +9994,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -10991,7 +10991,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -11622,7 +11622,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -12817,7 +12817,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -13874,7 +13874,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -14459,7 +14459,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -15285,7 +15285,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -16043,7 +16043,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -16635,7 +16635,7 @@
      "h": 72,
      "anim": "none",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -16646,7 +16646,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -17493,7 +17493,7 @@
      "h": 72,
      "anim": "none",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -17504,7 +17504,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -18288,7 +18288,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -19333,7 +19333,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -20224,7 +20224,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -21328,7 +21328,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -22019,7 +22019,7 @@
      "h": 72,
      "anim": "none",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -22030,7 +22030,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -22341,7 +22341,7 @@
      "h": 72,
      "anim": "none",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -22352,7 +22352,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -23554,7 +23554,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -24441,7 +24441,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -25311,7 +25311,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -25887,7 +25887,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -26760,7 +26760,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -27630,7 +27630,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -28216,7 +28216,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -29463,7 +29463,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -30827,7 +30827,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -31133,7 +31133,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -31710,7 +31710,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -32543,7 +32543,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -33020,7 +33020,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -33462,7 +33462,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -33917,7 +33917,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -34780,7 +34780,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -35235,7 +35235,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -35660,7 +35660,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -36162,7 +36162,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -36614,7 +36614,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -37091,7 +37091,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -37505,7 +37505,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -37934,7 +37934,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -38254,7 +38254,7 @@
      "h": 72,
      "anim": "none",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -38265,7 +38265,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -38568,7 +38568,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -38857,7 +38857,7 @@
      "h": 72,
      "anim": "none",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -38868,7 +38868,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -39705,7 +39705,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -40323,7 +40323,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -40957,7 +40957,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -41583,7 +41583,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -42274,7 +42274,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -42609,7 +42609,7 @@
      "h": 72,
      "anim": "none",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -42620,7 +42620,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -43026,7 +43026,7 @@
      "h": 72,
      "anim": "none",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -43037,7 +43037,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -43604,7 +43604,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -44052,7 +44052,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -44506,7 +44506,7 @@
      "h": 72,
      "anim": "none",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -44517,7 +44517,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -45165,7 +45165,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -46083,7 +46083,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -46253,7 +46253,7 @@
      "h": 72,
      "anim": "none",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -46264,7 +46264,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,
@@ -46673,7 +46673,7 @@
     {
      "id": "centerSeal",
      "type": "image",
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "x": 1826,
      "y": 38,
      "w": 54,

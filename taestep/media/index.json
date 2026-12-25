@@ -3347,6 +3347,10 @@
   {
    "src": "media/mbrief/icc-patch.png",
    "name": "지휘역량강화센터 로고 (배경 투명 · 테두리 깨끗한 판)"
+  },
+  {
+   "src": "media/ref-logo/cmd-center-patch-clear.png",
+   "name": "지휘역량강화센터 로고 (배경 투명 · 512)"
   }
  ]
 }
