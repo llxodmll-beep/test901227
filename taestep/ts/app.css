@@ -989,3 +989,15 @@ body.home .hm-pop button:focus-visible { outline: 2px solid #F8F8F6; outline-off
 html.no-has.pg-home { height: 100%; background: #121314; }
 @media (max-width: 860px) { html.no-has.pg-home { height: auto; } }
 html.no-has.pg-studio { background: #121314; }
+
+/* ===== 팝업 창 공통 꾸밈(2026-12-25) — ts/menu.js 의 popCss 와 같은 내용(편집 · 발표 화면은 menu.js 를 쓰지 않는다). 고치면 둘 다 고친다 ===== */
+html body .modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,12,13,.74)}
+html body dialog::backdrop{background:rgba(12,12,13,.74)}
+html body .modal .sheet{border-radius:8px}
+@media (min-width:561px) and (min-height:481px){html body dialog{border-radius:8px}}
+html body .modal .sheet h3,html body dialog h3{font-size:19px;font-weight:800;letter-spacing:-.01em}
+html body .modal .sheet .f>span,html body dialog .f>span{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#9A9A9A}
+html body .modal .sheet .f>span small,html body dialog .f>span small{font-weight:500;letter-spacing:0}
+html body .modal .sheet .btn.pri,html body .modal .sheet .btn.primary,html body dialog .btn.pri,html body dialog .btn.primary{background:#F8F8F6;border-color:#F8F8F6;color:#121314;filter:none}
+html body .modal .sheet .btn.pri:hover,html body .modal .sheet .btn.primary:hover,html body dialog .btn.pri:hover,html body dialog .btn.primary:hover{background:#fff}
+html body .modal .sheet input:focus-visible,html body .modal .sheet textarea:focus-visible,html body .modal .sheet select:focus-visible,html body dialog input:focus-visible,html body dialog textarea:focus-visible,html body dialog select:focus-visible{outline:2px solid #F8F8F6;outline-offset:1px}
