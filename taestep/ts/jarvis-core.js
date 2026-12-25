@@ -1,0 +1,57 @@
+/* TAESTEP 메인 오른쪽 위의 자비스(2026-12-25 사용자 요청 「우측상단에 정말 고퀄리티 자비스」)
+   WebGL 로 그때그때 그린다(그림 파일 없음). 안에서부터 — 빛나는 심 · 회로 껍질 세 겹(호 · 점) · 심과 껍질을 잇는 신호 · 눈금 고리 세 개.
+   듣는 동안에는 안으로 모이고 말하는 동안에는 물결친다(en · mode 는 jarvis.js 가 준다). 뜻 없는 숫자 · 글자는 없다.
+   느린 기기에서는 스스로 가볍게 바꾼다(또렷함 → 번짐 → 초당 장수). WebGL 이 없으면 false 를 돌려주고 자리를 비운다 */
+'use strict';
+window.TSCore = cv => {
+  let gl; try { gl = cv.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'low-power' }); } catch (e) { } if (!gl) return false;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+  const prog = (v, f) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, v)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('link'); const L = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const k = gl.getActiveUniform(p, i).name; L[k] = gl.getUniformLocation(p, k); } return { p, L }; };
+  const COM = `precision highp float; uniform float T,E,O,S,M; uniform vec2 V;
+    vec3 rot(vec3 p, vec3 k, float a){ float c=cos(a),s=sin(a); return p*c+cross(k,p)*s+k*dot(k,p)*(1.-c); }
+    vec3 place(vec3 p, vec4 ax, float sd){ vec3 q=rot(p,ax.xyz,T*ax.w*(1.+E*.9)); float r=length(q); vec3 n=q/max(r,.001);
+      float w=sin(n.y*7.+T*5.+sd*2.)*cos(n.x*5.-T*3.6); q*=1.+w*E*M*.13-(1.-M)*E*.1*step(.5,r)+(1.-O)*(1.2+sd*2.4);
+      q=rot(q,normalize(vec3(.12,1.,.05)),T*.16); return rot(q,vec3(1.,0.,0.),.36+sin(T*.21)*.1); }
+    vec4 proj(vec3 q){ float z=3.4-q.z; return vec4(q.xy*2.98/z,0.,1.)*vec4(.94,.94,1.,1.); }`;
+  const HOT = `vec3 hot(float v){ return mix(vec3(.86,.34,.08),mix(vec3(1.,.6,.24),vec3(1.,.93,.82),smoothstep(.55,1.25,v)),smoothstep(.05,.6,v)); }`;
+  let lineP, dotP, coreP; try {
+    lineP = prog(`attribute vec3 a,b; attribute vec4 ax; attribute vec4 m; attribute vec2 sd; varying vec4 vm; varying float vz,ve; ${COM} uniform float G;
+      void main(){ vec3 p=place(a,ax,sd.y),q=place(b,ax,sd.y); vec4 P=proj(p),Q=proj(q); vec2 d=(Q.xy-P.xy)*V; d=length(d)>.0001?normalize(d):vec2(1.,0.); vec2 n=vec2(-d.y,d.x); float w=m.y*S*G; P.xy+=n*sd.x*w/V; vz=smoothstep(-1.1,1.1,p.z); ve=sd.x; vm=m; gl_Position=P; }`,
+      `precision highp float; varying vec4 vm; varying float vz,ve; uniform float T,E,O,G; ${HOT}
+      void main(){ float u=vm.x,k=vm.z,sd=vm.w,a; float edge=G>1.5?pow(1.-abs(ve),2.2):smoothstep(1.,.45,abs(ve));
+        if(k<.5){ float run=fract(u-T*(.10+sd*.22)*(1.+E*2.)+sd*7.); a=.30+pow(run,9.)*1.35; a*=smoothstep(0.,.05,u)*smoothstep(1.,.95,u); a*=.72+.28*sin(T*(1.+sd*3.)+sd*40.); }
+        else if(k<1.5){ float run=fract(u*1.-T*(.35+sd*.5)*(1.+E*1.5)+sd*9.); a=.05+pow(run,14.)*1.7; }
+        else if(k<2.5){ float c=fract(u*120.); a=(step(.5,c)*.75+.12)*(.55+.45*step(.35,fract(u*3.+T*.02))); }
+        else { a=step(fract(u*3.-T*.03),.62)*(.62+.5*pow(fract(u*3.-T*.25),6.)); }
+        a*=mix(.16,1.,vz)*(1.+E*.7)*O; if(G>1.5)a*=.13; vec3 c=hot(a*.95+E*.12)*a*edge; gl_FragColor=vec4(c,max(c.r,max(c.g,c.b))*.55); }`);
+    dotP = prog(`attribute vec3 a; attribute vec4 ax; attribute vec2 sd; varying float vz,vs; ${COM} void main(){ vec3 p=place(a,ax,sd.y); gl_Position=proj(p); vz=smoothstep(-1.1,1.1,p.z); vs=.55+.45*sin(T*(.8+sd.y*3.)+sd.y*60.); gl_PointSize=max(1.,sd.x*S*(.55+vz*.8)*(1.+E*.5)); }`,
+      `precision highp float; varying float vz,vs; uniform float O,E; ${HOT} void main(){ float d=length(gl_PointCoord-.5)*2.; float a=smoothstep(1.,.1,d)*mix(.1,.95,vz)*vs*O*(1.+E*.6); vec3 c=hot(a)*a; gl_FragColor=vec4(c,max(c.r,max(c.g,c.b))*.55); }`);
+    coreP = prog(`attribute vec2 a; varying vec2 v; void main(){ v=a; gl_Position=vec4(a,0.,1.); }`,
+      `precision highp float; varying vec2 v; uniform float T,E,O,M; ${HOT}
+      float h(vec3 p){ return fract(sin(dot(p,vec3(17.1,113.7,71.3)))*43758.5); } float ns(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z); }
+      void main(){ float r=length(v); float R=.215*(1.+E*.16*sin(T*7.)*M); vec3 c=vec3(0.); c+=vec3(1.,.5,.17)*exp(-r*3.7)*(.30+E*.34); c+=vec3(1.,.72,.42)*exp(-r*11.)*(.55+E*.5);
+        if(r<R){ float z=sqrt(R*R-r*r); vec3 n=vec3(v,z)/R; float a=T*.35; n.xz=mat2(cos(a),-sin(a),sin(a),cos(a))*n.xz; float q=ns(n*3.4+T*.22)+.5*ns(n*7.5-T*.3)+.25*ns(n*15.); float fil=pow(1.-abs(q-.86)*1.6,7.); float rim=pow(1.-z/R,2.3); c+=hot(fil*.9+.2)*clamp(fil,0.,1.2)*.85+vec3(1.,.62,.28)*rim*.75; }
+        c*=O*smoothstep(1.,.62,r); gl_FragColor=vec4(c,max(c.r,max(c.g,c.b))*.6); }`);
+  } catch (e) { return false; }
+  /* ── 모양 ── 같은 모양이 나오게 씨앗을 고정한다 */
+  let s = 20261225; const R = () => (s = (s * 16807) % 2147483647) / 2147483647, TAU = 6.283185, norm = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); }, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const AX = [[0, 1, 0], [1, .25, 0], [.2, .3, 1], [.7, .7, 0], [-.6, .7, .4]].map(norm), LN = [], DT = [];
+  const strip = (pts, ax, w, k) => { const sd = R(); for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1], c = pts[i + 2] || b.map((x, j) => 2 * x - a[j]), n = pts.length - 1, u0 = i / n, u1 = (i + 1) / n; const P = (p, q, u, e) => LN.push(...p, ...q, ...ax, u, w, k, sd, e, sd); P(a, b, u0, -1); P(a, b, u0, 1); P(b, c, u1, -1); P(b, c, u1, -1); P(a, b, u0, 1); P(b, c, u1, 1); } };
+  const arc = (n, r, lat, t0, len, sp, w, k, seg) => { const u = norm(cross(n, Math.abs(n[1]) > .9 ? [1, 0, 0] : [0, 1, 0])), v = cross(n, u), rr = Math.cos(lat) * r, h = Math.sin(lat) * r, l = []; for (let i = 0; i <= seg; i++) { const e = t0 + len * i / seg; l.push([0, 1, 2].map(j => u[j] * Math.cos(e) * rr + v[j] * Math.sin(e) * rr + n[j] * h)); } strip(l, [...n, sp], w, k); return l; };
+  [[.40, 46, .30], [.63, 84, -.17], [.86, 120, .11]].forEach(([r, n, sp], q) => { for (let i = 0; i < n; i++) { const a = AX[(R() * 5) | 0], lat = (Math.round((R() - .5) * 13) / 13) * 2.4, len = .25 + Math.pow(R(), 2) * 3.4, r2 = r + (R() - .5) * .07; if (Math.abs(lat) > 1.35) continue; const l = arc(a, r2, lat, R() * TAU, len, sp * (.6 + R() * .8) * (R() < .5 ? -1 : 1), .0032 + R() * .0032, 0, 8 + (len * 9 | 0)); if (q && R() < .45) { const e = l[l.length - 1], o = 1 + .05 + R() * .08; strip([e, e.map(x => x * o)], [...a, 0], .004, 0); } } });
+  for (let i = 0; i < 70; i++) { const y = R() * 2 - 1, e = R() * TAU, c = Math.sqrt(1 - y * y), d = [c * Math.cos(e), y, c * Math.sin(e)], l = []; for (let k = 0; k <= 6; k++) { const r = .23 + (.63 + R() * .02) * k / 6; l.push(d.map(x => x * r)); } strip(l, [0, 1, 0, .11], .0036, 1); }
+  /* 바깥 고리 셋: 눈금 고리 · 끊긴 굵은 고리 · 가는 고리 */
+  arc(norm([.28, 1, .1]), 1.06, 0, 0, TAU, .1, .026, 2, 150); arc(norm([-.55, 1, .35]), 1.13, 0, 0, TAU, -.16, .013, 3, 150); arc(norm([1, .35, .2]), 1.02, 0, 0, TAU, .13, .0045, 3, 140);
+  for (let i = 0; i < 3400; i++) { const q = R(), r = q < .3 ? .40 : q < .62 ? .63 : .87, a = AX[(R() * 5) | 0]; let p; if (R() < .55) { const lat = Math.round((R() - .5) * 15) / 15 * 2.5, e = R() * TAU, u = norm(cross(a, Math.abs(a[1]) > .9 ? [1, 0, 0] : [0, 1, 0])), v = cross(a, u); p = [0, 1, 2].map(j => (u[j] * Math.cos(e) + v[j] * Math.sin(e)) * Math.cos(lat) * r + a[j] * Math.sin(lat) * r); } else { const y = R() * 2 - 1, e = R() * TAU, c = Math.sqrt(1 - y * y), o = r * (.97 + R() * .1); p = [c * Math.cos(e) * o, y * o, c * Math.sin(e) * o]; } DT.push(...p, ...a, (r < .5 ? .22 : r < .7 ? -.14 : .09), .006 + Math.pow(R(), 5) * .022, R()); }
+  const buf = d => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(d), gl.STATIC_DRAW); return b; }, B1 = buf(LN), B2 = buf(DT), B3 = buf([-1, -1, 1, -1, -1, 1, 1, 1]);
+  const at = (P, n, c, st, off) => { const l = gl.getAttribLocation(P.p, n); if (l < 0) return; gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, c, gl.FLOAT, false, st * 4, off * 4); };
+  let px = 0, dpr = 1, lvl = 0, slow = 0, last = 0, lost = false, skip = 0; cv.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; cv.style.visibility = 'hidden'; });
+  const size = (p, d) => { px = p; dpr = d; const n = Math.round(p * (lvl > 0 ? 1 : d)); if (cv.width !== n) cv.width = cv.height = n; };
+  const draw = (t, en, say, o) => { if (lost || !px) return; const dt = t - last; last = t; if (dt > 0 && dt < 400) { slow = slow * .95 + dt * .05; if (slow > 30 && t > 4000 && lvl < 3) { lvl++; slow = 16; size(px, dpr); } } if (lvl > 2 && (skip ^= 1)) return;
+    const n = cv.width, set = P => { gl.useProgram(P.p); const L = P.L; L.T && gl.uniform1f(L.T, t / 1000 % 3600); L.E && gl.uniform1f(L.E, Math.min(1, en)); L.O && gl.uniform1f(L.O, o); L.S && gl.uniform1f(L.S, n / 2); L.M && gl.uniform1f(L.M, say ? 1 : 0); L.V && gl.uniform2f(L.V, n / 2, n / 2); return L; };
+    gl.viewport(0, 0, n, n); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+    set(coreP); gl.bindBuffer(gl.ARRAY_BUFFER, B3); at(coreP, 'a', 2, 2, 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    const L = set(lineP); gl.bindBuffer(gl.ARRAY_BUFFER, B1); at(lineP, 'a', 3, 16, 0); at(lineP, 'b', 3, 16, 3); at(lineP, 'ax', 4, 16, 6); at(lineP, 'm', 4, 16, 10); at(lineP, 'sd', 2, 16, 14); if (lvl < 2) { gl.uniform1f(L.G, 5); gl.drawArrays(gl.TRIANGLES, 0, LN.length / 16); } gl.uniform1f(L.G, 1); gl.drawArrays(gl.TRIANGLES, 0, LN.length / 16);
+    set(dotP); gl.bindBuffer(gl.ARRAY_BUFFER, B2); at(dotP, 'a', 3, 9, 0); at(dotP, 'ax', 4, 9, 3); at(dotP, 'sd', 2, 9, 7); gl.drawArrays(gl.POINTS, 0, DT.length / 9); };
+  return { size, draw, get level() { return lvl; } };
+};
