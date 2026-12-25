@@ -466,15 +466,45 @@ def along(p, d, slope):
     return (p[0] + d, p[1] + d * slope)
 
 
+WIDE = {'street': (.6035, 15.2, 154.3), 'cmd': (.6804, -76.5, 89.6), 'entry': (.6803, -77.0, 92.8)}   # 넓힌 그림 ↔ 예전 그림: (배율, x, y) — 건물 기준으로 잰 값
+OPEN_T = 3.4   # 전경에서 당겨 들어오는 데 걸리는 시간(초)
+
+
+def opening(els, name):
+    """장면 열기(2026-12-25 사용자 요청 '배경 넓히기 · 돋보기'): 넓힌 그림으로 주변 전경을 먼저 보여 주고, 지표의 자리로 당겨 들어간 뒤 원래 장면이 이어진다.
+    els 의 클릭 0 요소는 그만큼 늦게 나온다."""
+    sc, tx, ty = WIDE[name]
+    k = PSC / sc
+    x0, y0 = PX0 - k * tx, -k * ty
+    w = {'id': _id('i'), 'type': 'image', 'x': round(x0, 1), 'y': round(y0, 1), 'w': round(1920 * k, 1), 'h': round(1080 * k, 1), 'src': 'media/firstin-g-%s-w.jpg' % name,
+         'fit': 'fill', 'px': 50, 'py': 50, 'zoom': 1, 'mask': 'none', 'radius': 0, 'anim': 'pull', 'dur': OPEN_T, 'ease': 'inout',
+         'pull': [round(-110 - x0, 1), round(45 - y0, 1), round(.9 / k, 4)]}
+    for e in els:
+        if not e.get('step'):
+            if e.get('anim', 'none') == 'none': e['anim'] = 'fade'; e.setdefault('dur', .9)
+            e['delay'] = round(e.get('delay', 0) + OPEN_T - .3, 2)
+    return [w] + els
+
+
 def plates_move(shot, n):
+    return _opened(shot, _plates_move(shot, n))
+
+
+def _opened(shot, e):
+    # 묶음(지휘권 확립 · 대응활동 · 의사소통)의 첫 장면에서만 전경 → 당겨 들어가기를 쓴다(매 장면마다 쓰면 어지럽다)
+    o = dict(declare='street', priority='entry', radio='cmd').get(shot)
+    return opening(e, o) if (e and o) else e
+
+
+def _plates_move(shot, n):
     if shot == 'enroute':
         P, Tk, sl = (1213.5, 807.5), (1681.5, 597.5), -.444
         e = [splate('road')]
         e += [spr('tank', *Tk, frm=along(Tk, 760, sl), delay=1.5, dur=4.6, ease='out', exit=n, exitAnim='none'),
-              spr('pump', *P, frm=along(P, 960, sl), delay=.5, dur=4.6, ease='out', exit=n, exitAnim='none')]
+              spr('pump', *P, frm=along(P, 960, sl), delay=.5, dur=4.6, ease='out', exit=n, exitAnim='none', sfx='siren', sfxVol=.5)]
         # 마지막 클릭: 현장으로 다시 출발(길 따라 화면 밖으로)
         e += [spr('tank', *along(Tk, -2300, sl), frm=Tk, step=n, delay=.7, dur=5.0, ease='in'),
-              spr('pump', *along(P, -1800, sl), frm=P, step=n, delay=0, dur=4.4, ease='in')]
+              spr('pump', *along(P, -1800, sl), frm=P, step=n, delay=0, dur=4.4, ease='in', sfx='siren', sfxVol=.5)]
         e += ptag(63, 66, '펌프차', step=1, exit=n) + ptag(88, 45, '물탱크차', step=1, delay=.2, exit=n)
         e += ptag(74, 20, '현장 — 4층 빌라 3층 화재', '#C8452C', step=2)
         return e
@@ -482,7 +512,7 @@ def plates_move(shot, n):
         P, Tk, sl = (1140, 870), (1690, 770), -.2
         e = [splate('street')]
         e += [spr('tank-b', *Tk, frm=along(Tk, 900, sl), delay=1.4, dur=4.4, ease='out'),
-              spr('pump-b', *P, frm=along(P, 1150, sl), delay=.4, dur=4.4, ease='out')]
+              spr('pump-b', *P, frm=along(P, 1150, sl), delay=.4, dur=4.4, ease='out', sfx='siren', sfxVol=.4)]
         # 클릭 1: 하차 — 대원 · 지휘관이 걸어 나온다
         e += [walker('c1', (1188.5, 972.5), (1075, 950), step=1, delay=.2, flip=True),
               walker('c2', (1345, 941), (1090, 948), step=1, delay=.9, flip=True),

@@ -32,7 +32,7 @@ const TS = (() => {
   const ITEM_LABEL = { k: '꼬리표', v: '숫자', u: '단위', t: '제목', d: '설명' };
   const MOTIONS = { 'zoom-in': '천천히 다가가기', 'zoom-out': '천천히 물러나기', 'pan-left': '왼쪽으로 흐르기', 'pan-right': '오른쪽으로 흐르기', rise: '위로 떠오르기', fall: '아래로 내려가기', none: '움직임 없음' };
   /* 모션: 요소가 나타나는 효과 · 강조 · 사라지는 효과 · 장 넘김 */
-  const ANIMS = { swing: '문처럼 돌아 들어오기(3D)', swingr: '오른쪽을 축으로 돌아 들어오기(3D)', fold: '위에서 접혀 내려오기(3D)', flap: '글자가 한 자씩 돌아서 서기(3D)', rise: '아래에서 떠오르기', fade: '서서히 나타나기', drop: '위에서 내려오기', left: '왼쪽에서', right: '오른쪽에서', zoom: '커지며 나타나기', pop: '튀어나오기', wipe: '닦아내듯', blur: '흐림에서 선명하게', flip: '넘기듯', chars: '글자마다 차례로', type: '타자기(한 자씩 찍힘)', scramble: '글자 해독(암호가 풀리듯)', mask: '가림막에서 올라오기', path: '경로 따라 움직이기(모션 패스)', turn: '3D 돌아 들어오기', pin: '핀 떨어지기 + 파문', none: '효과 없이 바로' };   /* path · turn · pin(2026-12-14): 경로는 요소의 path(장 기준 좌표의 SVG 경로 — 요소 가운데가 따라감) */   /* type · scramble · mask: 2026-12-14 모션 레퍼런스 교안과 함께 더함 */
+  const ANIMS = { swing: '문처럼 돌아 들어오기(3D)', swingr: '오른쪽을 축으로 돌아 들어오기(3D)', fold: '위에서 접혀 내려오기(3D)', flap: '글자가 한 자씩 돌아서 서기(3D)', rise: '아래에서 떠오르기', fade: '서서히 나타나기', drop: '위에서 내려오기', left: '왼쪽에서', right: '오른쪽에서', zoom: '커지며 나타나기', pop: '튀어나오기', wipe: '닦아내듯', blur: '흐림에서 선명하게', flip: '넘기듯', chars: '글자마다 차례로', type: '타자기(한 자씩 찍힘)', scramble: '글자 해독(암호가 풀리듯)', mask: '가림막에서 올라오기', path: '경로 따라 움직이기(모션 패스)', pull: '멀리서 당겨 들어오기(전경 → 확대)', turn: '3D 돌아 들어오기', pin: '핀 떨어지기 + 파문', none: '효과 없이 바로' };   /* path · turn · pin(2026-12-14): 경로는 요소의 path(장 기준 좌표의 SVG 경로 — 요소 가운데가 따라감) */   /* type · scramble · mask: 2026-12-14 모션 레퍼런스 교안과 함께 더함 */
   const EMPHS = { pulse: '두근(커졌다 돌아옴)', shake: '흔들기', glow: '빛나기', blink: '깜빡임', mark: '형광펜 칠하기(글 안의 ==형광== · mark)', under: '밑줄 긋기(글 안의 밑줄 u)' };
   const KEEP = { mark: 1, under: 1 }; /* 한 번 칠하면 그대로 남는 강조(되돌아와도 칠해진 채) */
   const EXITS = { fade: '서서히 사라지기', fall: '아래로 떨어지기', zoom: '작아지며 사라지기', none: '바로 사라지기' };
@@ -963,7 +963,8 @@ const TS = (() => {
     const d = `M${a + q} ${b}H${W - q}${q ? `A${q} ${q} 0 0 1 ${W} ${b + q}` : ''}V${H - q}${q ? `A${q} ${q} 0 0 1 ${W - q} ${H}` : ''}H${a + q}${q ? `A${q} ${q} 0 0 1 ${a} ${H - q}` : ''}V${b + q}${q ? `A${q} ${q} 0 0 1 ${a + q} ${b}` : ''}Z`;
     return `<svg class="ts-trace" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path class="t1" d="${d}" pathLength="100"/><path class="t3" d="${d}" pathLength="100"/><path class="t2" d="${d}" pathLength="100"/></svg>`;
   };
-  const elStyle = e => `${e.alpha != null && +e.alpha < 1 ? `--op:${+e.alpha};` : ''}left:${+e.x || 0}px;top:${+e.y || 0}px;width:${Math.max(0, +e.w || 0)}px;height:${Math.max(0, +e.h || 0)}px;${e.rot ? `rotate:${+e.rot}deg;` : ''}${Array.isArray(e.ao) ? `transform-origin:${(+e.ao[0] || 0) - (+e.x || 0)}px ${(+e.ao[1] || 0) - (+e.y || 0)}px;` : ''}${e.shadow ? 'filter:drop-shadow(0 18px 34px rgba(0,0,0,.45));' : ''}`;
+  /* pull(2026-12-25): 요소가 e.pull = [dx, dy, 배율] 만큼 옮겨지고 줄어든 모습(전경)에서 시작해 제자리로 당겨 들어온다 */
+  const elStyle = e => `${e.anim === 'pull' && Array.isArray(e.pull) ? `--pfx:${+e.pull[0] || 0}px;--pfy:${+e.pull[1] || 0}px;--pfs:${+e.pull[2] || 1};transform-origin:0 0;` : ''}${e.alpha != null && +e.alpha < 1 ? `--op:${+e.alpha};` : ''}left:${+e.x || 0}px;top:${+e.y || 0}px;width:${Math.max(0, +e.w || 0)}px;height:${Math.max(0, +e.h || 0)}px;${e.rot ? `rotate:${+e.rot}deg;` : ''}${Array.isArray(e.ao) ? `transform-origin:${(+e.ao[0] || 0) - (+e.x || 0)}px ${(+e.ao[1] || 0) - (+e.y || 0)}px;` : ''}${e.shadow ? 'filter:drop-shadow(0 18px 34px rgba(0,0,0,.45));' : ''}`;
   function elHtml(e, c, opts) {
     if (e.hide && !(opts && opts.edit)) return '';
     // 한 번만 트는 도입 영상은 발표 이외의 화면과 동작 줄이기에서 원본 사진을 쓴다.
