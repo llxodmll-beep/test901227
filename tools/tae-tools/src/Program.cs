@@ -104,6 +104,22 @@ namespace TaeTools
                 if (of != null) File.WriteAllText(of, o.ToString(), new UTF8Encoding(false)); else Console.Write(o.ToString());
                 return dd == null ? 1 : 0;
             }
+            if (args.Length >= 3 && args[0] == "--filtertest")
+            {
+                // 시험용: 윈도우 검색 필터로 문서 안 글을 여러 번 읽어 본다(메모리가 깨지면 프로그램이 강제로 꺼짐)
+                int times = int.Parse(args[1]); var o = new StringBuilder();
+                for (int a2 = 2; a2 < args.Length; a2++)
+                {
+                    int len = -1;
+                    for (int k = 0; k < times; k++) { var t = QuickFind.ContentText.ReadWithFilter(args[a2], 200000); len = t == null ? -1 : t.Length; }
+                    o.AppendLine("FILTERTEST " + Path.GetFileName(args[a2]) + " chars=" + len);
+                }
+                GC.Collect(); GC.WaitForPendingFinalizers();
+                o.AppendLine("FILTERTEST done");
+                Console.Write(o.ToString());
+                try { File.WriteAllText(Path.Combine(Path.GetTempPath(), "filtertest.txt"), o.ToString(), new UTF8Encoding(false)); } catch { }
+                return 0;
+            }
             try { QuickFind.Native.SetProcessDPIAware(); } catch { }
             Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
             Application.ThreadException += (s, e) => { LogError(e.Exception); AfterUiError(); };

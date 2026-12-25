@@ -245,6 +245,19 @@ Check (-not $box) 'ui error: no blocking error box'
 Check ($pid0.Count -eq 1 -and $pid1.Count -eq 1 -and $pid0[0] -eq $pid1[0]) "ui error: program keeps running (before=$pid0 after=$pid1)"
 Start-Process $app -ArgumentList '--quit'; Start-Sleep 5
 
+# ── 11. 3.17 문서 안 글 읽기(윈도우 검색 필터)를 여러 번 — 메모리가 깨져 강제로 꺼지던 문제(0xc0000374) ──
+$fdir = Join-Path $env:TEMP 'filtertest'; New-Item -ItemType Directory -Force $fdir | Out-Null
+$big = (1..4000 | ForEach-Object { "줄 $_ 소방 드론 교육 훈련 현장지휘 Line text for the search filter $_" }) -join "`r`n"
+Set-Content (Join-Path $fdir 'big.txt') $big -Encoding utf8
+Set-Content (Join-Path $fdir 'big.rtf') ('{\rtf1\ansi ' + ((1..3000 | ForEach-Object { "Drone training line $_ \par" }) -join ' ') + '}') -Encoding ascii
+$ffiles = @((Join-Path $fdir 'big.txt'), (Join-Path $fdir 'big.rtf'))
+foreach ($c in @('taestep/media/promo-ryu-voucher-A4.pdf', 'tools/file-finder/test/body.pdf', 'tools/file-finder/test/sample.pdf', 'tools/file-finder/test/body.hwp', 'tools/file-finder/test/sample.hwp')) { if (Test-Path $c) { $ffiles += (Resolve-Path $c).Path } }
+$fp = Start-Process $app -ArgumentList (@('--filtertest', '20') + ($ffiles | ForEach-Object { '"' + $_ + '"' })) -PassThru -Wait
+$ft = Get-Content (Join-Path $env:TEMP 'filtertest.txt') -Raw -Encoding utf8 -ErrorAction SilentlyContinue
+$ft
+Check ($fp.ExitCode -eq 0 -and $ft -match 'FILTERTEST done') "document text reader (search filter) x20 per file does not crash (exit=$($fp.ExitCode))"
+Check ($ft -match 'big\.txt chars=([1-9]\d+)') 'search filter really read the long text file'
+
 KillAll
 "--- error.log ---\"; Get-Content (Join-Path $data 'error.log') -ErrorAction SilentlyContinue
 "LATESTTEST fails=$fails"
