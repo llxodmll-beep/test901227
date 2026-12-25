@@ -369,7 +369,7 @@ EXPL = dict(enroute='enroute', declare='cmd', sizeup='cmd', strategy='entry', pr
 
 
 # ── 움직이는 조각(시안): 그림에서 오려 낸 차량 · 대원을 빈 거리 그림 위에서 길 따라 움직인다 ──
-SPR = {'pump': (411, 319), 'tank': (391, 277), 'pump-b': (419, 278), 'tank-b': (428, 230), 'c1': (97, 175), 'c2': (100, 168), 'cmdr': (96, 207), 'cmdr2': (135, 264), 'van': (345, 221)}
+SPR = {'pump': (411, 319), 'tank': (391, 277), 'pump-b': (419, 278), 'tank-b': (428, 230), 'c1': (97, 175), 'c2': (100, 168), 'cmdr': (96, 207), 'cmdr2': (135, 264), 'van': (345, 221), 'flame': (248, 166), 'victim': (114, 104)}
 
 
 def spr(name, cx, cy, frm=None, **k):
@@ -390,7 +390,7 @@ def walker(name, to, frm, **k):
     """걸어서 가는 사람 조각 — 걸음 너비(키의 0.42배)에 맞춰 걸리는 시간을 정해 발이 미끄러지지 않게 한다."""
     wt = k.pop('walkT', .36)
     pts = (frm if isinstance(frm, list) else [frm]) + [to]
-    dist = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:])); stride = SPR[name][1] * .42
+    dist = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:])); stride = SPR[name][1] * .42 * k.get('sc', 1)
     k.setdefault('dur', round(max(.8, dist / stride * wt), 2))
     return spr(name, to[0], to[1], frm=frm, ease='linear', walk=True, walkHip=k.pop('walkHip', 52), walkT=wt, walkAmp=k.pop('walkAmp', 1.3), **k)
 
@@ -476,14 +476,19 @@ def plates_move(shot, n):
                 + [spr('pump-b', *STBY, frm=along(STBY, 620, -.2), step=3, dur=3.6, ease='out')] + ptag(90, 76, '후착 펌프차 — 대기 1단계', TEAL, step=3, delay=3.2, exit=4)
                 + ptag(87, 66, '1선 펌프', OR, step=4) + ptag(54, 60, '소화전 → 급수', TEAL, step=5))
     if shot == 'priority':
-        # 클릭마다 우선순위가 건물 위에 차례로 찍힌다: 출입구(대원안전) → 4층(인명구조, 구조 경로 선) → 3층(화점)
-        dx, dy = pp(70.8, 57); fx, fy = pp(70.8, 30.5); wx, wy = pp(67.2, 30.5)
-        return ([splate('entry')] + cmdr_at() + [ring(1360, 700, TEALC, step=1, exit=2)] + ptag(*DOOR, '① 대원안전 — 2인 1조', TEAL, step=1)
-                + [S(dx - 4, fy, 8, dy - fy, OR, shape='rect', radius=4, anim='fade', dur=.7, step=2, exit=3),
-                   S(wx, fy - 4, fx - wx + 4, 8, OR, shape='rect', radius=4, anim='fade', dur=.5, delay=.6, step=2, exit=3),
-                   ring(1255, 325, ORC, step=2, delay=1.0, exit=3)]
-                + ptag(*FIRE4, '② 인명구조 — 4층', OR, step=2, delay=1.0)
-                + [ring(1240, 450, REDC, r=56, step=3)] + ptag(*FIRE3, '③ 화점 진압 — 3층', '#C8452C', step=3))
+        # 클릭 1: 출입구(대원안전). 클릭 2: 정면 벽이 걷히며 건물 안이 보이고, 구조조 2명이 계단으로 4층까지 올라가 구조대상자에게 간다.
+        # 클릭 3: 진압조 1명이 3층 불 난 방으로 들어가 물을 뿌린다.
+        FH = 39   # 안에 있는 대원(0.45배)의 키 절반 — 발 자리에서 가운데까지
+        up = lambda pts: [(x, y - FH) for x, y in pts]
+        r1 = walker('c1', (1238, 345 - FH), up([(1400, 558), (1295, 461), (1400, 448), (1295, 331)]), sc=.45, step=2, delay=1.3, walkT=.3)
+        r2 = walker('c2', (1272, 349 - FH), up([(1400, 558), (1295, 461), (1400, 448), (1295, 331)]), sc=.45, step=2, delay=2.6, walkT=.3)
+        f1 = walker('c2', (1250, 472 - FH), up([(1400, 558), (1295, 461)]), sc=.45, step=3, delay=.2, walkT=.3)
+        jx, jy = PX0 + 1200 * PSC, 452 * PSC
+        jet = S(jx, jy, 36 * PSC, 5, '#BFE6FF', shape='rect', radius=3, rot=-8, anim='wipe', dur=.5, delay=round(f1['dur'] + .4, 2), step=3)
+        return ([splate('entry'), splate('cut', 2)] + cmdr_at() + [ring(1360, 700, TEALC, step=1, exit=2)] + ptag(*DOOR, '① 대원안전 — 2인 1조', TEAL, step=1, exit=2)
+                + [spr('flame', 1186, 452, sc=.5, step=2, anim='fade', delay=.8, idle='glow'), spr('victim', 1180, 322, sc=.5, step=2, anim='fade', delay=.8), r1, r2]
+                + ptag(62, 25.5, '② 인명구조 — 4층', OR, step=2, delay=1.0)
+                + [f1, jet] + ptag(61.5, 38, '③ 화점 진압 — 3층', '#C8452C', step=3, delay=.3))
     if shot == 'assign':
         # 클릭 1: 무전이 후착 펌프차로 날아가고, 후착 대원 2명이 D방면으로 이동한다. 클릭 2: 결과 보고가 돌아온다
         a1 = walker('c1', (1905, 800), (1880, 1040), step=1, delay=1.2, exit=2, exitAnim='fade'); a2 = walker('c2', (1850, 815), (1830, 1045), step=1, delay=1.7, exit=2, exitAnim='fade')
@@ -540,7 +545,7 @@ def plates_move(shot, n):
 
 def scene_slide(i):
     mv = plates_move(i['shot'], len(i['caps']) + (1 if i['shot'] == 'enroute' else 0)) if MOVE else None
-    MVNOTE = dict(sizeup='장이 열리면 현장지휘관이 차에서 걸어 나와 자리에 선다(약 3초).', strategy='클릭 1에 진입조 2명이 출입구로 걸어간 뒤 호스를 편 그림으로 넘어간다.', priority='클릭마다 우선순위가 건물 위에 찍힌다(출입구 고리 → 4층까지 구조 경로 선 → 3층 고리).', assign='클릭 1에 무전 점이 후착 펌프차로 날아가고 후착 대원 2명이 D방면으로 이동한다. 클릭 2에 결과 보고 점이 돌아온다.', request='클릭 1 · 2에 현장지휘관의 무전 점이 상황실(화면 위)로 올라간다.', risk='클릭 1에 외장재 조각이 떨어지고, 클릭 2에 그 자리에 있던 대원이 진입 금지 구역 밖으로 물러난다.', radio='클릭 1에 지시(청록 점)가 가고 복창(주황 점)이 돌아온다. 클릭 3에 4층에서 우선순위보고(빨강 점)가 날아온다.', deploy='클릭 3에 후착 펌프차가 달려 들어와 화면 오른쪽 끝에 대기한다.', safety='클릭 2에 대원 2명(RIT)이 출입구 옆으로 걸어가 대기한다.', handover='클릭 1에 지휘차가 달려 들어온 뒤 인수인계 그림으로 넘어간다.')
+    MVNOTE = dict(sizeup='장이 열리면 현장지휘관이 차에서 걸어 나와 자리에 선다(약 3초).', strategy='클릭 1에 진입조 2명이 출입구로 걸어간 뒤 호스를 편 그림으로 넘어간다.', priority='클릭 2에 건물 정면 벽이 걷히며 안(방 · 계단)이 보이고, 구조조 2명이 계단으로 4층까지 올라가 구조대상자에게 간다(약 7초). 클릭 3에 진압조 1명이 3층 불 난 방으로 들어가 물을 뿌린다. 단면은 설명용으로 그린 가상 구조다.', assign='클릭 1에 무전 점이 후착 펌프차로 날아가고 후착 대원 2명이 D방면으로 이동한다. 클릭 2에 결과 보고 점이 돌아온다.', request='클릭 1 · 2에 현장지휘관의 무전 점이 상황실(화면 위)로 올라간다.', risk='클릭 1에 외장재 조각이 떨어지고, 클릭 2에 그 자리에 있던 대원이 진입 금지 구역 밖으로 물러난다.', radio='클릭 1에 지시(청록 점)가 가고 복창(주황 점)이 돌아온다. 클릭 3에 4층에서 우선순위보고(빨강 점)가 날아온다.', deploy='클릭 3에 후착 펌프차가 달려 들어와 화면 오른쪽 끝에 대기한다.', safety='클릭 2에 대원 2명(RIT)이 출입구 옆으로 걸어가 대기한다.', handover='클릭 1에 지휘차가 달려 들어온 뒤 인수인계 그림으로 넘어간다.')
     els = (mv or plates(i['shot'])) + [T(40, 1030, 900, 36, '그림: 교육용 가상 장면 · 축척 아님', 24, MUTE, 600, anim='none')] if i['shot'] in PSHOT else [W(i['shot'])]
     els.append(S(40, 28, 1262, 88, 'rgba(255,255,255,.95)', shape='round', radius=14, stroke=LINE, sw=2, anim='none'))
     els.append(S(58, 44, 104, 56, INK, code(i), 30, '#FFFFFF', radius=10, anim='none'))
@@ -678,6 +683,7 @@ GFX = {'front': [('glow', 64.9, 32, 5.5, 'fire', .55), ('smoke', 73, 12, 9, None
        'enroute': [('beacon', 58.8, 68.4, 1.1, 'red', .9), ('beacon', 81.6, 50.8, 1.0, 'red', .9), ('glow', 58.8, 68.4, 3.4, 'red', .4), ('glow', 81.6, 50.8, 3.2, 'red', .4), ('smoke', 74, 11, 5, None, .4)],
        'cmd': [('glow', FIRE[0], FIRE[1], 5.5, 'fire', .55), ('smoke', SMK[0], SMK[1], 10, None, .5), ('beacon', 80.3, 66.8, 1.1, 'red', .85)],
        'entry': [('glow', FIRE[0], FIRE[1], 5.5, 'fire', .55), ('smoke', SMK[0], SMK[1], 10, None, .5), ('beacon', 80.3, 66.8, 1.1, 'red', .85)],
+       'cut': [('glow', FIRE[0], FIRE[1], 5.5, 'fire', .55), ('smoke', SMK[0], SMK[1], 10, None, .5), ('beacon', 80.3, 66.8, 1.1, 'red', .85)],
        'handover': [('glow', FIRE[0], FIRE[1], 5.5, 'fire', .55), ('smoke', SMK[0], SMK[1], 10, None, .5), ('beacon', 54, 74.6, 1.1, 'red', .85), ('beacon', 89.6, 62.6, 1.0, 'red', .85)],
        'after': [('smoke', 65.5, 33, 3, None, .3)],
        'qa': [],

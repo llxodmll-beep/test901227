@@ -2819,6 +2819,18 @@
   {
    "src": "media/firstin-s-van.png",
    "name": "실기평가표 해설 · 조각: 지휘차"
+  },
+  {
+   "src": "media/firstin-g-cut.jpg",
+   "name": "실기평가표 해설 · 단면 — 정면 벽을 걷어 낸 빌라(방 · 계단)"
+  },
+  {
+   "src": "media/firstin-s-flame.png",
+   "name": "실기평가표 해설 · 조각: 불꽃"
+  },
+  {
+   "src": "media/firstin-s-victim.png",
+   "name": "실기평가표 해설 · 조각: 구조대상자"
   }
  ]
 }
