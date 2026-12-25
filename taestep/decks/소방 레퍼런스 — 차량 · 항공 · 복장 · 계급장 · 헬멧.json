@@ -14,7 +14,7 @@
  "footer": "소방 레퍼런스 — 차량 · 항공 · 복장 · 계급장 · 헬멧",
  "folder": "게스트 공유",
  "created": "2026-12-09T02:28:11.000Z",
- "modified": "2026-12-25T07:31:51.009Z",
+ "modified": "2026-12-25T07:50:05.527Z",
  "slides": [
   {
    "id": "cover",
@@ -32223,7 +32223,7 @@
      "y": 464,
      "w": 528,
      "h": 420,
-     "html": "<ul><li><b><span style=\"color:#0E7C70\">[기존교안]</span></b> 어깨견장에 자수 계급장</li><li><b><span style=\"color:#0E7C70\">[기존교안]</span></b> 양가슴 주머니 0.5cm 위 새매 · 이름표</li><li><b><span style=\"color:#0E7C70\">[기존교안]</span></b> 소매표장 · 태극기장 = 어깨 끝 3cm 아래</li><li><b><span style=\"color:#E8590C\">[확인]</span></b> 태극기 소매: 008 = 오른소매, 교안 그림 규칙 = 왼팔</li></ul>",
+     "html": "<ul><li><b><span style=\"color:#0E7C70\">[기존교안]</span></b> 어깨견장에 자수 계급장</li><li><b><span style=\"color:#0E7C70\">[기존교안]</span></b> 양가슴 주머니 0.5cm 위 새매 · 이름표</li><li><b><span style=\"color:#0E7C70\">[기존교안]</span></b> 소매표장 · 태극기장 = 어깨 끝 3cm 아래</li><li><b><span style=\"color:#2B8A3E\">[기준]</span></b> 왼팔 소방마크 · 오른팔 태극기 (착용자 기준 · 2026-12-22 결정)</li></ul>",
      "fs": 24,
      "color": "#1B2B44",
      "weight": 500,
