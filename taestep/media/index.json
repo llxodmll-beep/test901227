@@ -4311,6 +4311,18 @@
   {
    "src": "media/firstin-o-cab.png",
    "name": "실기평가표 해설 · 펌프차 운전실 앞 유리 틀"
+  },
+  {
+   "src": "media/mbrief/opening-icc-action-h.mp4",
+   "name": "지휘역량강화센터 오프닝 영상 · 지휘관 액션 8판 · 장비 없음 · 음악 있음 (11.5초)"
+  },
+  {
+   "src": "media/mbrief/opening-icc-action-h-mute.mp4",
+   "name": "지휘역량강화센터 오프닝 영상 · 지휘관 액션 8판 · 장비 없음 · 소리 없음 (11.5초)"
+  },
+  {
+   "src": "media/mbrief/poster-icc-action-h.jpg",
+   "name": "지휘역량강화센터 오프닝 · 액션 8판 마지막 장면"
   }
  ]
 }

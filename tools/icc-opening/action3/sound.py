@@ -87,7 +87,7 @@ x=flt(nz(1.8),2500,11000)*np.exp(-T(1.8)*3.2); add('fx',x,HIT,.12,0,.5)
 d=.67; add('fx',flt(nz(d),2200,9000)*np.sin(np.pi*T(d)/d)**2,HIT+.18,.10,.3,.4)
 for k in range(32):   # 영어 이름 찍히는 소리
     x=np.sin(2*np.pi*(2300+140*(k%3))*T(.022))*np.exp(-T(.022)*230); add('fx',x,HIT+.95+k/32,.040,.1+.3*k/32,.3)
-for j,(m,p) in enumerate(((74,-.35),(77,.8),(81,-.35),(82,.8),(86,-.35),(90,.8))):      # 장비 6개가 켜지는 소리
+for j,(m,p) in () if __import__('os').environ.get('NOGEAR')=='1' else enumerate(((74,-.35),(77,.8),(81,-.35),(82,.8),(86,-.35),(90,.8))):      # 장비 6개가 켜지는 소리
     s=HIT+1.05+.22*j; d=.5; q=T(d); f=hz(m); x=np.sin(2*np.pi*f*q+1.6*np.sin(2*np.pi*f*2.01*q)*np.exp(-q*16))*np.exp(-q*8)+.35*np.sin(2*np.pi*f*2*q)*np.exp(-q*13); add('fx',x*np.minimum(q/.003,1),s,.115,p,.6)
     d=.24; q=T(d)/d; add('fx',np.sin(2*np.pi*np.cumsum(260+1500*q**2)/SR)*np.sin(np.pi*q)**2,s,.050,p,.4)
 # 5) 울림 · 균형 · 마무리
