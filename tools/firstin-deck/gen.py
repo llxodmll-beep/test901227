@@ -494,7 +494,7 @@ def depth3d(sl):
     """클릭으로 나오는 카드를 한 장의 판처럼 돌려 들인다 — 카드 안의 요소에 같은 회전축(ao)을 준다.
     넓은 줄 · 결론 띠 = 위에서 접혀 내려옴(fold), 왼쪽 카드 = 왼쪽 모서리를 축으로(swing), 오른쪽 카드 = 오른쪽 모서리를 축으로(swingr)."""
     els = sl['els']
-    cards = [e for e in els if e['type'] == 'shape' and e.get('step', 0) >= 1 and e['w'] >= 200 and e['h'] >= 80 and e.get('anim') != 'none']
+    cards = [e for e in els if e['type'] == 'shape' and e.get('shape') != 'block' and e.get('step', 0) >= 1 and e['w'] >= 200 and e['h'] >= 80 and e.get('anim') != 'none']
     inside = lambda a, b: a is not b and a['x'] >= b['x'] - 2 and a['y'] >= b['y'] - 2 and a['x'] + a['w'] <= b['x'] + b['w'] + 2 and a['y'] + a['h'] <= b['y'] + b['h'] + 2
     outer = [c for c in cards if not any(inside(c, o) and (o['w'] * o['h'] > c['w'] * c['h']) for o in cards)]
     for c in outer:
@@ -577,7 +577,12 @@ els = head('1부 평가 방법', '인증은 3단계, 마지막이 실기평가�
 ST = [('1단계', '사이버교육', '나라배움터(중앙소방학교)', '60점 이상', '각 과목 40점 이상 ·<br>전 과목 평균 60점 이상'),
       ('2단계', '집합교육', '35시간 이상', '60점 이상', '교육 수료 기준'),
       ('3단계', '실기평가', '가상재난(VR) 현장지휘', '70점 이상', '과정평가형으로<br>운영 가능')]
-els.append(W('steps3', cx=960, cy=405))
+SH, SC = [120, 200, 280], ['#5C7CA8', TEAL, OR]
+for k in range(3):
+    x = 96 + k * 592
+    els.append(S(x, 626 - SH[k] - 30, 574, SH[k] + 30, SC[k], '<span style="font-size:96px;opacity:.95">%d</span><span style="font-size:34px">단계</span>' % (k + 1), 34, '#FFFFFF', shape='block', depth=30, step=k + 1, anim='rise', dur=.8))
+    els.append(S(x + (40 if k == 2 else 150), 626 - SH[k] - 96, 244, 54, INK, ST[k][3], 30, '#FFFFFF', radius=27, step=k + 1, anim='pop', delay=.45))
+els.append(dict(plate('cmd', kb='zoom-in', anim='zoom'), x=1630, y=206, w=150, h=150, px=69.5, py=92, zoom=3.6, mask='circle', stroke='#FFFFFF', sw=6, step=3, delay=0.7))
 for k, (a, b, c, d, e) in enumerate(ST):
     x = 96 + k * 592
     last = k == 2
@@ -588,11 +593,19 @@ for k, (a, b, c, d, e) in enumerate(ST):
     els.append(T(x + 32, 768, 480, 40, c, 26, SUB, 700, step=k + 1))
     els.append(T(x + 32, 808, 480, 80, e, 25, SUB, 600, lh=1.35, ls=-0.02, step=k + 1))
 els.append(band('오늘 교육은 3단계 — 실기평가 70점을 넘기 위한 해설이다', 4))
-SL.append(slide('stage3', els, '[시간] 2분 · 클릭 4번\n위쪽 입체 도식: 클릭할 때마다 계단이 하나씩 솟고 대원이 올라간다. 3단계에 오르면 지휘관(청록 헬멧)으로 바뀐다.\n(클릭) 1단계 사이버교육 — 60점 이상. (클릭) 2단계 집합교육 35시간 이상 — 60점 이상. (클릭) 3단계 실기평가 — 70점 이상. (클릭) 띠.\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 과정(평가절차: 사이버교육 → 집합교육 → 실기평가, 교육시간 35시간 이상), 사이버교육 합격기준(각 과목 40점 이상, 전 과목 평균 60점 이상).', '2분', SEC1))
+SL.append(slide('stage3', els, '[시간] 2분 · 클릭 4번\n위쪽 입체 계단: 클릭할 때마다 한 단씩 솟는다(높이 = 단계). 3단계 위의 동그란 그림 = 현장지휘관(미니어처 그림).\n(클릭) 1단계 사이버교육 — 60점 이상. (클릭) 2단계 집합교육 35시간 이상 — 60점 이상. (클릭) 3단계 실기평가 — 70점 이상. (클릭) 띠.\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 과정(평가절차: 사이버교육 → 집합교육 → 실기평가, 교육시간 35시간 이상), 사이버교육 합격기준(각 과목 40점 이상, 전 과목 평균 60점 이상).', '2분', SEC1))
 
 els = head('1부 평가 방법', '실기평가는 한 사람에 약 30분이다')
 TL = [('5분', '평가 안내', '가상환경 추첨', 5, '#5C7CA8'), ('20분', '가상(VR) 현장지휘', '상황관리 · 대응활동 · 인명구조 및 대원 안전', 20, OR), ('5분', '질의응답', '확인하지 못한 역량을 추가 평가', 5, '#55627A')]
-els.append(W('time30', cx=960, cy=470))
+bx = 96
+els.append(dict(plate('entry', kb='zoom-in', anim='zoom'), x=384, y=204, w=1124, h=196, px=72, py=60, zoom=1.9, radius=16, step=2, delay=0.3))
+for k, (m, a, b, n, col) in enumerate(TL):
+    w = 1728 * n / 30
+    els.append(S(bx, 414, w + (26 if k < 2 else 0), 150, col, '<span style="font-size:60px">%s</span>' % m, 60, '#FFFFFF', shape='block', depth=26, step=k + 1, anim='wipe', dur=.9))
+    els.append(T(bx, 356 if k != 1 else 572, w, 40, a, 26, INK if k != 1 else OR, 800, 'center', step=k + 1, anim='fade', delay=.4))
+    bx += w
+for t, x in ((0, 96), (5, 384), (25, 1536), (30, 1824)):
+    els.append(T(x - 60, 572, 120, 36, '%d분' % t, 24, MUTE, 700, 'center', anim='fade'))
 for k, (m, a, b, n, col) in enumerate(TL):
     kw = {'step': k + 1}
     if k < 2: kw['exit'] = k + 2
@@ -601,7 +614,7 @@ els.append(S(96, 690, 1728, 180, CARD, shape='round', radius=16, stroke=LINE, sw
 els.append(T(136, 716, 1650, 44, '평가표로 보면', 28, TEAL, 800, step=4))
 els.append(T(136, 770, 1650, 90, '가상 현장지휘 20분 = 평가항목 ①~④ <b style="color:%s">90점</b>　·　질의응답 5분 = 평가항목 ⑤ <b style="color:%s">10점</b>' % (OR, OR), 34, INK, 700, step=4))
 els.append(band('20분 안에 12개 지표를 보여 줘야 한다 — 순서를 몸에 익혀야 하는 이유', 5))
-SL.append(slide('time30', els, '[시간] 2분 · 클릭 5번\n위쪽 입체 도식: 30분을 길이로 나눈 띠(5 · 20 · 5)가 클릭마다 자라고, 지휘관이 다음 구간으로 넘어간다.\n(클릭) 평가 안내 5분 — 가상환경을 추첨한다. (클릭) 가상(VR) 현장지휘 20분. (클릭) 질의응답 5분. (클릭) 평가표와 잇기: ①~④ 항목 90점(7+20+49+14)은 현장지휘에서, ⑤ 질의응답 10점. (클릭) 띠.\n"20분에 지표 12개입니다. 하나에 2분이 채 안 됩니다."\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 평가방법: 평가안내 5분 → 현장지휘 20분 → 질의응답 5분. 「약 30분」은 세 시간을 더한 값이다.', '2분', SEC1))
+SL.append(slide('time30', els, '[시간] 2분 · 클릭 5번\n위쪽 입체 띠: 30분을 길이로 나눈 띠(5 · 20 · 5)가 클릭마다 자란다. 20분 구간 위 그림 = 가상 현장지휘 장면(미니어처 그림).\n(클릭) 평가 안내 5분 — 가상환경을 추첨한다. (클릭) 가상(VR) 현장지휘 20분. (클릭) 질의응답 5분. (클릭) 평가표와 잇기: ①~④ 항목 90점(7+20+49+14)은 현장지휘에서, ⑤ 질의응답 10점. (클릭) 띠.\n"20분에 지표 12개입니다. 하나에 2분이 채 안 됩니다."\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 평가방법: 평가안내 5분 → 현장지휘 20분 → 질의응답 5분. 「약 30분」은 세 시간을 더한 값이다.', '2분', SEC1))
 
 els = head('1부 평가 방법', '가상 재난 현장에서, 무전으로 평가받는다')
 HOW = [('가상환경 추첨', '5개 가상 재난환경 가운데 <b>1개를 추첨</b>한 뒤 시작<br>예시: 노래방 · 고시원 · 공사장 · 빌라 · 아파트'),
@@ -651,7 +664,17 @@ els.append(band('5개 항목 안에 13개 지표, 그 가운데 4개가 합격�
 SL.append(slide('four', els, '[시간] 2분 · 클릭 5번\n(클릭) 평가항목 5개. (클릭) 100점 만점. (클릭) 행동지표 13개. (클릭) 주요행동지표 4개. (클릭) 띠.\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 평가세부지표(5개 평가항목 13개 행동지표, 주요행동지표 4개).', '2분', SEC2))
 
 els = head('2부 평가 세부지표', '100점의 절반이 대응활동이다')
-els.append(W('bar100', cx=590, cy=640))
+U, BD, BASE = 10, 22, 872
+GS = ['출동중', '지휘권', '대응활동', '소통 · 이양', '질의응답']
+GL = ['#8FA6C6', '#7CC3C9', '#F2C7A2', '#B9A8DC', '#9AA3B5']
+for gi, (g, gname, gpt) in enumerate(GROUPS):
+    x, cum = 110 + gi * 204, 0
+    for i in [i for i in IND if i['g'] == g]:
+        h = i['pt'] * U
+        els.append(S(x, BASE - cum - h - BD, 172 + BD, h + BD, OR if i['star'] else GL[gi], ('★ ' if i['star'] else '') + '%d' % i['pt'], 28, '#FFFFFF' if i['star'] else INK, shape='block', depth=BD, step=1, anim='rise', delay=round(.1 * gi + .05 * cum / 60, 2), dur=.7))
+        cum += h
+    els.append(S(x + 16, BASE - cum - BD - 62, 140, 48, INK, '%d점' % gpt, 28, '#FFFFFF', radius=24, step=1, anim='pop', delay=.9 + .1 * gi))
+    els.append(T(x - 14, BASE + 6, 200, 36, '%s %s' % (CIRC[gi], GS[gi]), 24, INK, 800, 'center', step=1, anim='fade', delay=.3))
 els.append(T(96, 222, 1000, 40, '탑 하나 = 평가항목, 한 층 = 지표 하나(높이 = 배점) · <b style="color:%s">주황 ★ = 주요행동지표</b>' % OR, 25, SUB, 600, step=1, anim='fade'))
 B3 = [('도착 전 · 도착 직후', '27', '① 출동중 상황관리 7<br>② 지휘권 확립 20', False), ('현장 대응', '49', '③ 대응활동 — 지표 6개<br>주요행동지표 3개가 여기에', True), ('소통 · 마무리', '24', '④ 의사소통, 지휘권 이양 14<br>⑤ 질의응답 10', False)]
 for k, (a, n, b, hot) in enumerate(B3):
@@ -662,7 +685,7 @@ for k, (a, n, b, hot) in enumerate(B3):
             T(1212, y + 104, 590, 80, b, 26, SUB, 600, lh=1.35, ls=-0.02, step=k + 2)]
 els += [
         band('도착해서 선언하고 보고한 뒤 — 대응활동 49점이 승부처', 5)]
-SL.append(slide('bar100', els, '[시간] 2분 · 클릭 5번\n왼쪽 입체 도식: 평가항목 5개가 탑, 지표 13개가 층이다. 층의 높이가 배점이고 주황 ★ 층이 주요행동지표 4개다.\n(클릭) 100점 탑 — 7 · 20 · 49 · 14 · 10. (클릭) 도착 전후 27점. (클릭) 대응활동 49점 — 지표 6개, 주요행동지표 4개 중 3개. (클릭) 소통 · 마무리 24점. (클릭) 띠.\n계산: 7+20=27, 14+10=24, 27+49+24=100.\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 평가세부지표.', '2분', SEC2))
+SL.append(slide('bar100', els, '[시간] 2분 · 클릭 5번\n왼쪽 입체 탑: 평가항목 5개가 탑, 지표 13개가 층이다. 층의 높이가 배점이고 주황 ★ 층이 주요행동지표 4개다(층 안 숫자 = 배점).\n(클릭) 100점 탑 — 7 · 20 · 49 · 14 · 10. (클릭) 도착 전후 27점. (클릭) 대응활동 49점 — 지표 6개, 주요행동지표 4개 중 3개. (클릭) 소통 · 마무리 24점. (클릭) 띠.\n계산: 7+20=27, 14+10=24, 27+49+24=100.\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 평가세부지표.', '2분', SEC2))
 
 els = head('2부 평가 세부지표', '13개 지표를 한 장으로 본다', '★ = 주요행동지표')
 colx = [96, 968]
