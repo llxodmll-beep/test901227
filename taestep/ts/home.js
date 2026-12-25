@@ -2,8 +2,9 @@
 'use strict';
 (async () => {
   const $ = id => document.getElementById(id); const E = TS.E;
-  const modal = html => { const m = $('modal'); m.innerHTML = `<div class="sheet">${html}</div>`; m.hidden = false; m.onclick = e => { if (e.target === m) close(); }; return m.firstChild; };
-  const close = () => { $('modal').hidden = true; $('modal').innerHTML = ''; };
+  let opener = null; // 팝업을 연 단추 — 닫으면 그 자리로 초점이 돌아간다
+  const modal = html => { const m = $('modal'); if (m.hidden) opener = document.activeElement; m.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" tabindex="-1"><button type="button" class="m-x" aria-label="닫기" title="닫기 (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>${html}</div>`; m.hidden = false; m.onclick = e => { if (e.target === m || e.target.closest('.m-x')) close(); }; const sh = m.firstChild; setTimeout(() => { if (sh.isConnected && !sh.contains(document.activeElement)) (sh.querySelector('[autofocus]') || sh).focus({ preventScroll: true }); }, 0); return sh; };
+  const close = () => { $('modal').hidden = true; $('modal').innerHTML = ''; const o = opener; opener = null; if (o && o !== document.body && o.isConnected) o.focus({ preventScroll: true }); };
   let toastT = 0; const toast = (t, bad, ms) => { const o = $('toast'); o.textContent = t; o.className = 'toast' + (bad ? ' bad' : ''); o.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { o.hidden = true; }, ms || 3600); };
   const when = iso => { if (!iso) return ''; const d = new Date(iso); return isNaN(d) ? '' : `${d.getFullYear()}.${TS.pad(d.getMonth() + 1)}.${TS.pad(d.getDate())}`; };
 

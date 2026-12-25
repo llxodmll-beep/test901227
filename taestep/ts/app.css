@@ -258,7 +258,7 @@ body.play .toast, body.presenter .toast { background: #333232; }
 .frow b { flex: none; width: 44px; } .frow small { flex: none; width: 76px; color: var(--a-muted); } .frow span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .frow mark, .flist mark { background: #FFE08A; color: #111; border-radius: 3px; padding: 0 2px; }
 .chead { display: flex; align-items: baseline; gap: 10px; width: 100%; padding: 9px 12px; border: 0; background: var(--a-sunken); cursor: pointer; text-align: left; font-size: 14px; } .chead span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .chead small { color: var(--a-accent); }
 .crow { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-top: 1px solid var(--a-line); font-size: 13.5px; } .crow span { flex: 1; } .crow small { color: var(--a-muted); white-space: nowrap; }
-.crow b { flex: none; padding: 1px 8px; border-radius: 6px; font-size: 12px; color: #fff; background: #545454; } .crow .k-o { background: #B45309; } .crow .k-c { background: #9333EA; } .crow .k-s { background: #6B6B6B; } .crow .k-m { background: #545454; }
+.crow b { flex: none; padding: 1px 8px; border-radius: 6px; font-size: 12px; color: #fff; background: #545454; } .crow .k-o { background: #B45309; } .crow .k-c { background: #A33B32; } .crow .k-s { background: #6B6B6B; } .crow .k-m { background: #545454; }
 /* 휴대폰 · 태블릿 */
 @media (max-width: 760px) {
   html, body.studio { height: auto; min-height: 100%; } body.studio { display: block; overflow: auto; } .studio-main { display: block; } .rail, .canvas, .panel { display: block; min-height: 0; } #rail { padding: 8px 10px; } .rail .btn.add { margin: 0 10px 8px; }
@@ -1138,3 +1138,10 @@ html.is-guest .hub-node:has(.hub-lock) .ts-spin, .hub-holo.dim .ts-spin { filter
 @keyframes holoDisc { from { scale: .2; opacity: 0; } } @keyframes holoBeam { from { opacity: 0; } }
 @keyframes hubScan { 0% { top: 4%; opacity: 0; } 12%, 80% { opacity: .9; } 100% { top: 88%; opacity: 0; } }
 @keyframes micOn { from { box-shadow: 0 0 0 0 rgba(240, 134, 58, .6); } to { box-shadow: 0 0 0 18px rgba(240, 134, 58, 0); } } @keyframes micBar { to { height: 20px; } }
+
+/* 팝업 닫기 단추(2026-12-26 정기 개선): 긴 팝업을 내려도 오른쪽 위에 남는다. 꼭 골라야 하는 창에는 없다 */
+.sheet:focus { outline: none; } .sheet > .m-x { position: sticky; top: -8px; z-index: 5; float: right; display: grid; place-items: center; width: 40px; height: 40px; margin: -10px -10px 0 8px; padding: 0; border: 1px solid rgba(221, 221, 219, .18); border-radius: 8px; background: #282728; color: #DDDDDB; cursor: pointer; }
+.sheet > .m-x svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; } .sheet > .m-x:hover { background: #3A393A; color: #fff; } .sheet > .m-x:focus-visible { outline: 2px solid #F8F8F6; outline-offset: -2px; }
+html body .modal .sheet .f > span { font-size: 13.5px; letter-spacing: 0; } .modal .sheet .f small, .modal .sheet .muted.small, .modal .sheet small, .menu small { font-size: 13px; opacity: 1; } .crow b { font-size: 13px; } .crow .btn { min-height: 34px; }
+@media (pointer: coarse), (max-width: 760px) { .crow .btn { min-height: 40px; } }
+@media (pointer: coarse) { html body.home .hm-top :is(#btInstall, #btRepo, #btAdmin, #btNew) { min-width: 40px; } }

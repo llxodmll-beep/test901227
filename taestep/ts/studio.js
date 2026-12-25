@@ -11,9 +11,10 @@
   /* ---------- 알림 · 창 ---------- */
   let toastT = 0;
   const toast = (t, bad, ms) => { const o = $('toast'); o.textContent = t; o.className = 'toast' + (bad ? ' bad' : ''); o.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { o.hidden = true; }, ms || 3600); };
+  let opener = null; // 팝업을 연 단추 — 닫으면 그 자리로 초점이 돌아간다
   let sticky = false; // 꼭 골라야 하는 창은 바깥을 눌러도 · Esc 로도 닫히지 않음
-  const modal = (html, cls, keep) => { const m = $('modal'); sticky = !!keep; m.innerHTML = `<div class="sheet ${cls || ''}">${html}</div>`; m.hidden = false; m.onclick = e => { if (e.target === m && !sticky) closeModal(); }; return m.firstChild; };
-  const closeModal = () => { sticky = false; $('modal').hidden = true; $('modal').innerHTML = ''; };
+  const modal = (html, cls, keep) => { const m = $('modal'); sticky = !!keep; if (m.hidden) opener = document.activeElement; m.innerHTML = `<div class="sheet ${cls || ''}" role="dialog" aria-modal="true" tabindex="-1">${keep ? '' : '<button type="button" class="m-x" aria-label="닫기" title="닫기 (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'}${html}</div>`; m.hidden = false; m.onclick = e => { if (!sticky && (e.target === m || e.target.closest('.m-x'))) closeModal(); }; const sh = m.firstChild; setTimeout(() => { if (sh.isConnected && !sh.contains(document.activeElement)) (sh.querySelector('[autofocus]') || sh).focus({ preventScroll: true }); }, 0); return sh; };
+  const closeModal = () => { sticky = false; $('modal').hidden = true; $('modal').innerHTML = ''; const o = opener; opener = null; if (o && o !== document.body && o.isConnected) o.focus({ preventScroll: true }); };
   const whenFull = iso => { const d = new Date(iso); return !iso || isNaN(d) ? '알 수 없음' : d.toLocaleString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' }); };
   const whenShort = iso => { const d = new Date(iso); if (!iso || isNaN(d)) return ''; return d.toDateString() === new Date().toDateString() ? d.toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit' }) : d.toLocaleDateString('ko-KR', { month: 'long', day: 'numeric' }); };
 
