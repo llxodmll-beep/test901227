@@ -331,12 +331,12 @@ def s_fire(n, total):
 @D.add
 def s_props(n, total):
     els = base(n, total, "03 건물 · 불 · 연기", "건물 · 사람 · 호스 — 장면을 읽게 하는 세 가지 소품")
-    for i, (k, nm, d) in enumerate([("c-bldg", "건물", "4층 · 베이지 석재 · 회색 띠 · 옥상 계단실<br>— 층수를 셀 수 있게 창을 줄 맞춰"), ("obj-victim-window", "구조 대상자", "불 난 층 바로 위 창에서 손을 흔든다<br>— 장면에서는 작게, 한 명만"), ("c-hose", "호스", "펌프차 방수구 → 출입구, 느슨한 곡선<br>— 베이지색 굵은 한 줄")]):
+    for i, (k, nm, d) in enumerate([("c-bldg", "건물", "4층 · 베이지 석재 · 회색 띠 · 옥상 계단실<br>— 층수를 셀 수 있게 창을 줄 맞춰"), ("obj-victim-window", "구조 대상자", "불 난 층 바로 위 창에서 손을 흔든다<br>— 장면에서는 작게, 한 명만"), ("c-hose-b", "호스", "펌프차 방수구 → 출입구, 느슨한 곡선<br>— 베이지색 굵은 한 줄")]):
         x = 110 + i * 577
         els += pic("f", x, 232, 546, 440, M + k + ".jpg", nm, fit="contain" if k == "c-bldg" else "cover", step=i)
         els += [D.T("fd", x, 690, 546, 130, d, fs=26, color=INK, weight=500, align="center", lh=1.35, step=i, anim="rise")]
     els += D.band("b", "소품은 '몇 층 · 누가 · 어디로'를 말해 줄 때만 넣는다", 3)
-    return D.slide("props", els, D.light_bg(n), "[그림] 건물 · 호스는 생성 그림 6 · 4번에서 오려 냄. 구조 대상자는 Codex $imagegen 으로 새로 받은 컷(2026-12-25 — 그전의 오린 컷은 가로 130px 이라 흐렸다).\n[말할 것] 건물은 층수가 읽혀야 '3층 화재 · 4층 구조 대상자'라는 상황 설명이 된다.")
+    return D.slide("props", els, D.light_bg(n), "[그림] 건물은 생성 그림 6번에서, 호스는 진입 장면(firstin-g-entry.jpg)에서 방수구부터 출입구까지 다 보이게 오려 냄(2026-12-25). 구조 대상자는 Codex $imagegen 으로 새로 받은 컷(2026-12-25 — 그전의 오린 컷은 가로 130px 이라 흐렸다).\n[말할 것] 건물은 층수가 읽혀야 '3층 화재 · 4층 구조 대상자'라는 상황 설명이 된다.")
 
 # ═════════ 드론 ═════════
 D.add(section("sec-d", "04", "드론", "드론 교안의 기종 7 · 임무장비 4 · 활용 장면 6을<br>같은 그림체로 옮긴다 — 조종자까지 18컷", M + "scene-sizeup.jpg",
