@@ -1,0 +1,8 @@
+# 화재 건물을 바라보는 사람 조각(2026-12-25 사용자 요청): 구조대원 RIT = 진압대원 뒷모습(ffs3)에 빨간 헬멧(rb0) · 드론 조종자는 건물 쪽(오른쪽)을 보게 뒤집음(lz2)
+import cv2, numpy as np
+M = 'taestep/media/firstin-s-'
+a = cv2.imread(M + 'ffs3-d.png', -1); f = a.astype(np.float32); V = f[..., :3].max(2); ys, xs = np.nonzero(f[..., 3] > 128); y0 = ys.min(); H = ys.max() - y0
+m = ((V < 105) & (f[..., 3] > 40)).astype(np.uint8); m[y0 + int(H * .165):] = 0; k, lab, s, _ = cv2.connectedComponentsWithStats(m); m = (lab == 1 + np.argmax(s[1:, 4])).astype(np.uint8); m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((9, 9)))
+L = np.clip(.42 + (f[..., :3].mean(2) - 22) / 75, .35, 1.25); c = (np.float32((48, 38, 200)) * L[..., None]).clip(0, 240); w = cv2.GaussianBlur(m.astype(np.float32), (0, 0), .8)[..., None]; f[..., :3] = f[..., :3] * (1 - w) + c * w; cv2.imwrite(M + 'rb0-d.png', f.clip(0, 255).astype(np.uint8))
+z = cv2.imread(M + 'lz-d.png', -1); k, lab, s, _ = cv2.connectedComponentsWithStats((z[..., 3] > 60).astype(np.uint8)); i = [j for j in range(1, k) if 700 < s[j, 0] < 860 and s[j, 3] > 250][0]; x, y, w_, h = s[i, :4]; lab[178:, 905:] = 0; lab[:, 930:] = 0; sh = np.zeros_like(lab); sh[312:, :799] = 1; z[(lab == i) & (sh > 0)] = 0; lab[sh > 0] = 0; w_ = 158; print('조종자', s[i])
+q = cv2.dilate((lab == i).astype(np.uint8), np.ones((3, 3))) > 0; p = np.where(q[..., None], z, 0); z[q] = 0; x0, x1 = x - 2, x + w_ + 2; fl = np.zeros_like(p); fl[:, x0:x1] = p[:, x0:x1][:, ::-1]; al = fl[..., 3:] / 255.; r = z.astype(np.float32); oa = np.maximum(r[..., 3:], fl[..., 3:]); r[..., :3] = r[..., :3] * (1 - al) + fl[..., :3] * al; r[..., 3:] = oa; cv2.imwrite(M + 'lz2-d.png', r.clip(0, 255).astype(np.uint8))

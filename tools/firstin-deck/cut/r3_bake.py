@@ -21,7 +21,7 @@ def paste(d, s, cx, cy, w, shadow=.36, sdx=-6, sdy=7):
 st, rq = rd('street-n'), rd('request-n')
 # 구급차(추가 자원 도착 그림에서): 빈 거리와 다른 곳
 x0, y0, x1, y1 = 945, 800, 1300, 1020; c = rq[y0:y1, x0:x1]
-amb = cutc(c, [(10, 140), (46, 95), (112, 18), (133, 6), (305, 0), (320, 30), (342, 118), (337, 142), (318, 174), (275, 178), (125, 184), (112, 207), (74, 207), (58, 188), (16, 168)], seed=[[(110, 60), (150, 40), (300, 25), (325, 120), (140, 160), (60, 150)], [(80, 170), (110, 170), (110, 200), (80, 200)], [(280, 140), (310, 135), (315, 165), (285, 172)]])
+sys.path.insert(0, 'tools/firstin-deck/cut'); from r3_amb import ambcut; amb = ambcut()   # 온전한 구급차(예전 조각은 범퍼 · 지붕이 깎여 있었음)
 # 의료소 천막
 t = cv2.imread(RM + 'iso/e-tent.jpg'); q = np.zeros(t.shape[:2], np.uint8)
 cv2.fillPoly(q, [np.int32(np.float32([(15, 80), (22, 60), (125, 5), (152, 26), (226, 47), (262, 82), (281, 98), (286, 140), (298, 192), (291, 201), (281, 176), (240, 200), (205, 208), (150, 210), (24, 206), (20, 186), (4, 148), (12, 110)]) * 16)], 255, cv2.LINE_AA, 4); al = cv2.GaussianBlur(q.astype(np.float32), (0, 0), .7); tent = np.dstack([t.astype(np.float32), al])
@@ -35,8 +35,9 @@ def put(a, k, ox, oy, aid=True, car=True):
     if aid and car: a = paste(a, amb, AMB[0] * k + ox, AMB[1] * k + oy, AMB[2] * k)
     if aid: a = paste(a, tent, TENT[0] * k + ox, TENT[1] * k + oy, TENT[2] * k, .3)
     return a
-AMB, TENT = (462, 1012, 322), (752, 926, 262)   # 구급차가 화면 왼쪽 끝에서 잘리지 않는 자리(2026-12-25 사용자 지적). 넓게 보는 -nw 판은 화면이 더 오른쪽에서 시작해 구급차를 넣지 않는다
-def we(n, a, q=88): cv2.imwrite(M + 'g-%s-h.jpg' % n, a, [1, q])
+AMB, TENT = (470, 1004, 290), (752, 926, 262)   # 구급차가 화면 왼쪽 끝에서 잘리지 않는 자리(2026-12-25 사용자 지적). 넓게 보는 -nw 판은 화면이 더 오른쪽에서 시작해 구급차를 넣지 않는다
+WAMB = ('cmd', 'entry', 'handover2', 'rescue', 'after')      # 구급차가 있는 그림 = -i
+def we(n, a, q=88): cv2.imwrite(M + 'g-%s-%s.jpg' % (n, 'i' if n.split('-')[0] in WAMB and not n.endswith('-nw') else 'h'), a, [1, q])
 def tentkeep(sh, k, ox, oy):
     m = np.zeros(sh[:2], np.uint8); s = TENT[2] / 310.; f = lambda x, y: ((TENT[0] - TENT[2] / 2 + x * s) * k + ox, (TENT[1] - 107.5 * s + y * s) * k + oy); cv2.fillPoly(m, [np.int32([f(*p) for p in ((30, 80), (260, 85), (285, 190), (30, 200))])], 1); return soft(m, 5 * k) * .78
 N = I3(1, 0, -(Y0 - 5)); F = lambda A, k: [(A[0, 0] * 1240 + A[0, 2], A[1, 1] * (450 + Y0) + A[1, 2], 88 * k)]; day = {}
@@ -51,7 +52,9 @@ for n in ('cmd', 'entry', 'street'): a = put(rd(n + '-w-f'), kf, WF[0, 2], 87 * 
 if 'plates' in ARGV: raise SystemExit   # 현장 그림만 다시 구울 때
 # 장면에서 움직이는 구급차 · 천막 조각
 def spd(s, k, kp=0): f = s[..., :3]; d = grade(f.clip(0, 255).astype(np.uint8), k) * 255; return np.dstack([d * (1 - kp) + f * kp, s[..., 3]]).clip(0, 255).astype(np.uint8)
-cv2.imwrite(M + 's-amb-dl.png', cv2.copyMakeBorder(spd(amb, 1.08), 150, 150, 150, 150, cv2.BORDER_CONSTANT, value=(0, 0, 0, 0))); cv2.imwrite(M + 's-tent-d.png', spd(tent, 1.1, .45)); print('구급차', amb.shape, '천막', tent.shape, '전기차', ev.shape)
+cv2.imwrite(M + 's-amb2-dl.png', cv2.copyMakeBorder(spd(cv2.resize(amb, (290, 225), interpolation=cv2.INTER_AREA), 1.08), 150, 150, 150, 150, cv2.BORDER_CONSTANT, value=(0, 0, 0, 0)))
+if 'amb' in ARGV: raise SystemExit
+cv2.imwrite(M + 's-tent-d.png', spd(tent, 1.1, .45)); print('구급차', amb.shape, '천막', tent.shape, '전기차', ev.shape)
 # 드론 이착륙장(iso/obj-d-s-lz.jpg)
 z = cv2.imread(RM + 'iso/obj-d-s-lz.jpg'); s = 832 / 1500.; ox, oy = int(z.shape[1] * .5), int(z.shape[0] * .6); X0, Y0_, X1, Y1 = [int(v * s) for v in (255, 250, 1240, 662)]; c = z[oy + Y0_:oy + Y1, ox + X0:ox + X1]; c = cv2.resize(c, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC); q2 = lambda L: np.int32([((x * s - X0) * 2, (y * s - Y0_) * 2) for x, y in L])
 hs = cv2.cvtColor(c, cv2.COLOR_BGR2HSV); road = cv2.GaussianBlur(c, (0, 0), 1.2).astype(np.float32); rc = np.median(c.reshape(-1, 3), 0); print('길 색', rc); far = (np.abs(road - rc).max(2) > 26).astype(np.uint8)
