@@ -20719,7 +20719,7 @@
      "y": 568,
      "w": 533.3333333333334,
      "h": 232,
-     "src": "media/firstin-g-control2.jpg",
+     "src": "media/iso/control2-b.jpg",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -20886,7 +20886,7 @@
      }
     ]
    },
-   "notes": "[그림] media/firstin-g-qa.jpg · firstin-g-qa-d.jpg · iso/x-xvr-room.jpg · firstin-g-control2.jpg · iso/mci-hospital-soft.webp(다수사상자 교안 미니어처 판 4장).\n[판단] 평가실은 한 칸 판보다 앞 장의 두 칸 판이 나중 것이다.",
+   "notes": "[그림] media/firstin-g-qa.jpg · firstin-g-qa-d.jpg · iso/x-xvr-room.jpg · iso/control2-b.jpg(firstin-g-control2.jpg 의 등판에 「소방」을 얹은 판, tools/iso-ref/evalback.py) · iso/mci-hospital-soft.webp(다수사상자 교안 미니어처 판 4장).\n[복장] 네 그림 모두 등판 「소방 119」.\n[판단] 평가실은 한 칸 판보다 앞 장의 두 칸 판이 나중 것이다.",
    "tr": "morph"
   },
   {
@@ -35225,5 +35225,5 @@
    "tr": "morph"
   }
  ],
- "modified": "2026-12-25T22:34:52.000Z"
+ "modified": "2026-12-25T22:38:41.000Z"
 }

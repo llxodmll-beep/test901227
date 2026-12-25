@@ -569,9 +569,9 @@ def r_room(n, total):
     return D.slide("r-room", els, D.light_bg(n), "[클릭 1 · 2] 오른쪽 칸 · 벽 [클릭 3] 결론.\n[그림] media/iso/evalroom2-b.jpg(3344×1882) — 「실기평가표 해설」의 질의응답 장에 쓴 firstin-g-evalroom2.jpg 에 등판 「소방」을 얹은 판(tools/iso-ref/evalback.py).\n[용어] 그 교안에서 왼쪽은 「선착대장 — 혼자」, 오른쪽은 「평가관 3명 — 다른 칸」이다. 벽으로 나눠 서로 얼굴을 보지 않는다(상호 블라인드)는 것도 그 교안의 노트에서 옮겼다.\n[복장] 등판은 「소방 119」 — 큰 119 위에 작은 소방(기준 사진과 같은 배치).\n[확인 필요] 실제 평가실의 모습 · 평가관 자리는 운영기관마다 다를 수 있다(교육용 그림).")
 D.add(grid("r-rooms", "08 실내 배경", "실내 다섯 컷 — 평가실 · 훈련실 · 상황실 · 병원",
     [(M + "t-qa.jpg", "평가실 한 칸 · 낮 화면", {}), (M + "t-qa-d.jpg", "평가실 한 칸 · 저녁 화면", {}), (M + "t-xvr-room.jpg", "XVR 훈련실", {}),
-     (MM + "firstin-g-control2.jpg", "119종합상황실", {}), (M + "mci-hospital-soft.webp", "병원 응급실 앞", {})], 3,
+     (M + "control2-b.jpg", "119종합상황실", {}), (M + "mci-hospital-soft.webp", "병원 응급실 앞", {})], 3,
     "실내는 벽 두 면을 덜어 낸 상자로 그린다 — 안이 한눈에 보인다",
-    "[그림] media/firstin-g-qa.jpg · firstin-g-qa-d.jpg · iso/x-xvr-room.jpg · firstin-g-control2.jpg · iso/mci-hospital-soft.webp(다수사상자 교안 미니어처 판 4장).\n[판단] 평가실은 한 칸 판보다 앞 장의 두 칸 판이 나중 것이다.",
+    "[그림] media/firstin-g-qa.jpg · firstin-g-qa-d.jpg · iso/x-xvr-room.jpg · iso/control2-b.jpg(firstin-g-control2.jpg 의 등판에 「소방」을 얹은 판, tools/iso-ref/evalback.py) · iso/mci-hospital-soft.webp(다수사상자 교안 미니어처 판 4장).\n[복장] 네 그림 모두 등판 「소방 119」.\n[판단] 평가실은 한 칸 판보다 앞 장의 두 칸 판이 나중 것이다.",
     tip="<b>평가실 두 판</b><br>한 칸 판은 평가관과 평가받는 사람이 같은 방에 있다. 칸을 나눈 앞 장의 그림이 나중 판이다.", fit="contain"))
 NN = "[판] 같은 장면을 시간대별로 만들었다: 낮(-n) → 해 질 녘(-d) → 저녁 · 구급차와 임시의료소까지(-e → -h → -i). 넓게 본 판은 -nw · -w-f."
 g8("r-day1", "주택가 · 낮 ①", "주택가 배경 낮 ① — 빈 거리에서 임무 지시까지", AP.DAY1, 4, "빈 거리 하나에 차와 사람을 차례로 얹어 여덟 장면을 만들었다", NN)
