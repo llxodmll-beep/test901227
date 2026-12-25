@@ -3363,6 +3363,54 @@
   {
    "src": "media/mbrief/poster-icc-fire.jpg",
    "name": "지휘역량강화센터 오프닝 · 화염 판 마지막 장면"
+  },
+  {
+   "src": "media/iso/obj-p-medic.jpg",
+   "name": "입체 미니어처 품목 · 구급대원 2명(기동복 배색 · 앞뒤)"
+  },
+  {
+   "src": "media/firstin-g-arrive2-n.jpg",
+   "name": "실기평가표 해설 · 주택가 배경 장면 도착(지휘관 자리 고침)"
+  },
+  {
+   "src": "media/firstin-s-nozzle.png",
+   "name": "실기평가표 해설 · 방수조 2인(레퍼런스 진압대원)"
+  },
+  {
+   "src": "media/firstin-s-water.webp",
+   "name": "실기평가표 해설 · 움직이는 물줄기"
+  },
+  {
+   "src": "media/firstin-s-flame2.png",
+   "name": "실기평가표 해설 · 커지는 불(가장자리 부드럽게)"
+  },
+  {
+   "src": "media/firstin-g-road2.jpg",
+   "name": "실기평가표 해설 · 주택가 배경 출동 길"
+  },
+  {
+   "src": "media/firstin-g-road2-top.png",
+   "name": "실기평가표 해설 · 출동 길 앞쪽 집 · 나무"
+  },
+  {
+   "src": "media/firstin-g-enroute2.jpg",
+   "name": "실기평가표 해설 · 주택가 배경 출동 중"
+  },
+  {
+   "src": "media/firstin-g-after-n.jpg",
+   "name": "실기평가표 해설 · 주택가 배경 진압 뒤"
+  },
+  {
+   "src": "media/firstin-s-orbit.webp",
+   "name": "실기평가표 해설 · 스포트라이트 드론 360도 촬영"
+  },
+  {
+   "src": "media/firstin-s-drone2.png",
+   "name": "실기평가표 해설 · 스포트라이트 드론 조각"
+  },
+  {
+   "src": "media/firstin-s-ff4.png",
+   "name": "실기평가표 해설 · 걷는 진압대원(레퍼런스)"
   }
  ]
 }
