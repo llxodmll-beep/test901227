@@ -44,7 +44,7 @@ def skin(s, mi, keep=()):
     hd = [dict(id='v4-ml', type='shape', shape='rect', x=128, y=92, w=1664, h=1, fill='rgba(236,233,226,0.16)', html='', fs=24, color=INK, anim='none')]
     for k, t in enumerate(MENU):
         on = mi is not None and k == mi
-        hd.append(dict(id=f'v4-m{k}', type='text', x=MX[k], y=48, w=MW[k] + 8, h=40, html=t, fs=24, color=HEAD if on else '#8F8B83', weight=700 if on else 500, anim='none'))
+        hd.append(dict(id=f'v4-m{k}', type='text', x=MX[k], y=48, w=MW[k] + 8, h=40, html=t, fs=24, color=HEAD if on else '#A9A59C', weight=700 if on else 500, anim='none'))
     if mi is not None: hd.append(dict(id='v4-mu', type='shape', shape='rect', x=MX[mi], y=90, w=MW[mi], h=4, fill=AMB, html='', fs=24, color=INK, anim='none'))
     if tail and not any(e['type'] == 'text' and e['y'] < 90 and e['x'] > 900 for e in out):
         hd.append(dict(id='v4-tail', type='text', x=1132, y=48, w=660, h=40, html=tail, fs=24, color=SUB, weight=500, align='right', anim='fade'))
@@ -108,14 +108,53 @@ SEC = [(1, 5, 0), (6, 9, 1), (10, 13, 2), (14, 18, 3), (19, 26, 4), (27, 31, 5),
 PHOTO = {1, 2, 3, 6, 10, 14, 16, 19, 31}          # 사진 · 영상이 주인공인 장은 V3 그대로
 HOOK = {4: p4, 5: p5, 7: p7, 8: p8, 12: p12, 15: p15, 30: p30}
 def sec(n): return next(m for a, b, m in SEC if a <= n <= b)
+RC = {'#FFFFFF': INK, '#AEB8C6': SUB, '#9AA7BA': SUB, '#C9D3E3': '#D6D2C9', '#7C8AA0': SUB}
+def menu(mi):
+    hd = [dict(id='v4-ml', type='shape', shape='rect', x=128, y=92, w=1664, h=1, fill='rgba(236,233,226,0.16)', html='', fs=24, color=INK, anim='none')]
+    for k, t in enumerate(MENU):
+        on = k == mi
+        hd.append(dict(id=f'v4-m{k}', type='text', x=MX[k], y=48, w=MW[k] + 8, h=40, html=t, fs=24, color=HEAD if on else '#A9A59C', weight=700 if on else 500, anim='none'))
+    hd.append(dict(id='v4-mu', type='shape', shape='rect', x=MX[mi], y=90, w=MW[mi], h=4, fill=AMB, html='', fs=24, color=INK, anim='none'))
+    return hd
+
+def photo(s, n, mi):
+    """사진 · 영상이 주인공인 장: 그림 · 구도 · 문구는 그대로 두고 글자 색 · 숫자 글꼴 · 메뉴 줄만 맞춘다."""
+    for e in s['els']:
+        c = (e.get('color') or '').upper()
+        if c in RC: e['color'] = RC[c]
+        if e.get('html'):
+            for k, v in RC.items(): e['html'] = e['html'].replace(k, HEAD if k == '#FFFFFF' else v)
+        if e['type'] == 'text' and (e.get('fs') or 0) >= 60 and (e.get('weight') or 0) >= 800: e.update(color=HEAD, ls=-0.03)
+        f = e.get('fill')
+        if f == '#0A0F17': e['fill'] = BG
+        if isinstance(f, str) and f.startswith('rgba(255,255,255'): e['fill'] = f.replace('rgba(255,255,255', 'rgba(236,233,226')
+    if n == 2:
+        s['bg'] = {'off': True, 'fill': BG}
+        for k in range(3):                                        # 숫자 줄: 숫자만 숫자 글꼴(한글 단위는 기본 글꼴로 나온다)
+            e = el(s, f's2-stat-{k}'); m = re.match(r'<span[^>]*>(<span data-count="\d+">\d+</span>)(.)</span>(.*)', e['html'])
+            e['html'] = f'<span style="font-size:72px;font-weight:400;color:{HEAD};letter-spacing:0.01em">{m.group(1)}</span><span style="font-size:30px;font-weight:700;color:{HEAD}"> {m.group(2)}</span>{m.group(3)}'
+            e.update(font=NUM, y=e['y'] - 12, h=e['h'] + 12)
+    if n in (6, 10, 14, 19):                                      # 부 표지: 차례 숫자를 숫자 글꼴로
+        k = {6: 1, 10: 2, 14: 3, 19: 4}[n]
+        el(s, f'c{k}-n').update(font=NUM, fs=54, weight=400, y=276, h=64, ls=0.02)
+        el(s, f'c{k}-of').update(font=NUM, fs=54, weight=400, y=276, h=64, ls=0.02, x=188)
+        el(s, f'c{k}-p').update(x=318, fs=26)
+    if n == 16:                                                   # 경보 55: 12장과 같은 경고색 · 숫자 글꼴
+        s['els'] = [e for e in s['els'] if e['id'] != 's16-k']
+        el(s, 's16-n').update(font=NUM, fs=190, weight=400, color=WARN, ls=0.01, lh=1, x=124, y=170, w=240, h=180)
+    if mi is not None and n not in (1, 2): s['els'] = menu(mi) + s['els']
+    return s
+
 PLAN = {}
 for n in range(1, 34):
     if n in PHOTO: continue
-    prev_flat = (n - 1) not in PHOTO and n > 1 and sec(n - 1) == sec(n)
-    PLAN[n] = (sec(n), HOOK.get(n, none), 'morph' if prev_flat else 'fade')
+    same = n > 1 and sec(n - 1) == sec(n) and (n - 1) not in (1, 2)
+    PLAN[n] = (sec(n), HOOK.get(n, none), 'morph' if same else 'fade')
+PTR = {1: 'fade', 2: 'fade', 3: 'fade', 6: 'fade', 10: 'fade', 14: 'fade', 16: 'morph', 19: 'fade', 31: 'morph'}
 import os
 KEEP = json.load(open(os.path.join(os.path.dirname(__file__), 'v4_keep.json'))) if os.path.exists(os.path.join(os.path.dirname(__file__), 'v4_keep.json')) else {}
 NOTE = '[V4] 레퍼런스 처방 적용 — 색 「현장 마감」(010) · 글자 5단계와 숫자 글꼴 Bebas Neue(011, 인터넷이 없으면 기본 글꼴) · 평면 도식(017 · 013) · 위쪽 메뉴 줄(004). 문구 · 수치 · 근거 · 클릭 수는 V3 그대로(2026-12-25)'
+NOTE_P = '[V4] 사진 · 영상 장 — 그림 · 구도 · 문구는 V3 그대로, 글자 색(현장 마감) · 숫자 글꼴 · 위쪽 메뉴 줄만 맞춤(2026-12-25)'
 
 def main():
     v3 = json.load(open(V3, encoding='utf-8'))
@@ -126,6 +165,10 @@ def main():
     for n, (mi, fn, tr) in PLAN.items():
         s = json.loads(json.dumps(v3['slides'][n - 1])); skin(s, mi, set(KEEP.get(str(n), []))); fn(s); s['tr'] = tr
         s['notes'] = (s.get('notes') or '') + '\n' + NOTE
+        d['slides'][n - 1] = s
+    for n, tr in PTR.items():
+        s = json.loads(json.dumps(v3['slides'][n - 1])); photo(s, n, sec(n)); s['tr'] = tr
+        s['notes'] = (s.get('notes') or '') + '\n' + NOTE_P
         d['slides'][n - 1] = s
     d['modified'] = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
     open(V4, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
