@@ -51,6 +51,13 @@ def moved(o, r, base, thr=9, cut=None):
     return mix(o, base, soft(q, 2.5))
 O = {n: sheet(rd(M + n + '.jpg')) for n in ('arrive', 'street', 'request', 'cmd', 'rescue')}
 R['arrive'] = moved(O['arrive'], O['street'], R['street'])
+# 현장지휘관은 주택가 그림의 가로수 자리에 서 있게 되므로 두 소방차 사이 빈 도로로 옮긴다. 앞쪽 가로수는 대원보다 앞에 온다
+a = R['arrive']; g = np.zeros((H, W)); g[Y0 + 880:, 1625:] = 1; g[Y0 + 840:, 1672:1745] = 1; a = mix(R['street'], a, soft(g, 2))
+hs = cv2.cvtColor(R['street'], cv2.COLOR_BGR2HSV); g = ((hs[..., 0] > 28) & (hs[..., 0] < 62) & (hs[..., 1] > 95)).astype(np.uint8); g[:Y0 + 950] = 0; g[:, :1225] = 0; g[:, 1445:] = 0
+a = mix(R['street'], a, soft(cv2.morphologyEx(g, cv2.MORPH_CLOSE, E(9)), 1))
+cm = cv2.imread('taestep/media/firstin-s-cmdr.png', -1); cm = cv2.resize(cm, (96, 207), interpolation=cv2.INTER_AREA); cx, cy = 1475, Y0 + 905
+g = np.zeros((H, W), np.uint8); cv2.ellipse(g, (cx - 30, cy + 90), (62, 13), -8, 0, 360, 1, -1); a = (a * (1 - soft(g, 7) * .38)).astype(np.uint8)
+r = np.s_[cy - 103:cy + 104, cx - 48:cx + 48]; m = cm[..., 3:] / 255.; a[r] = (cm[..., :3] * m + a[r] * (1 - m)).astype(np.uint8); R['arrive'] = a
 b = R['cmd'].copy(); b[:Y0 + 225] = R['street'][:Y0 + 225]; R['rescue'] = moved(O['rescue'], O['cmd'], b)
 # 인계: 위층(불 · 연기)은 진입 판, 아래(도로)는 빈 거리 + 인계 판에서 달라진 차량 · 사람 · 문
 b = mix(R['entry'], R['street'], soft((np.arange(H) < Y0 + 590)[:, None] * np.ones((1, W)), 6))
@@ -68,9 +75,11 @@ k = .5; a2 = cv2.resize(a, None, fx=k, fy=k, interpolation=cv2.INTER_AREA); q2 =
 ys, xs = np.where(q2 > .5); X1, Y1 = 1905, Y0 + 742                  # 조각의 왼쪽 끝 · 아래 끝이 놓일 자리(펌프차 뒤 도로)
 ox, oy = X1 - xs.min(), Y1 - ys.max(); s = np.zeros((H, W), np.float32); L = np.zeros((H, W, 3), np.uint8)
 s[oy:oy + a2.shape[0], ox:ox + a2.shape[1]] = q2; L[oy:oy + a2.shape[0], ox:ox + a2.shape[1]] = a2; rq = mix(L, rq, soft(s, 1.2)); R['request'] = rq
-for n, im in R.items(): cv2.imwrite(OUT + '/%s-n.jpg' % n, im[Y0 - 5:Y0 + 1355, :2660], [cv2.IMWRITE_JPEG_QUALITY, 82])
+for n, im in R.items(): cv2.imwrite(OUT + '/%s-n.jpg' % ('arrive2' if n == 'arrive' else n),   # 고친 판은 새 이름
+                                           im[Y0 - 5:Y0 + 1355, :2660], [cv2.IMWRITE_JPEG_QUALITY, 82])
 Z = np.float64([[1.8011, 0, -1240.6], [0, 1.8011, -277.0 + Y0 - 1.8011 * Y0]]); z = sheet(rd(M + 'cutz2.jpg'))
 G = cv2.warpAffine(R['entry'], Z, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT_101)
 q = 1 - comps(cv2.dilate(blue(z).astype(np.uint8), np.ones((9, 9))), 700); q[:Y0 + 2] = 0; q[Y0 + 1076:] = 0; q[:, 1914:] = 0
 R['cutz2'] = mix(z, G, soft(cv2.erode(q, np.ones((9, 9))), 3)); cv2.imwrite(OUT + '/cutz2-n.jpg', R['cutz2'][Y0 - 5:Y0 + 1355, :2660], [cv2.IMWRITE_JPEG_QUALITY, 82])
 for n in ('cmd0', 'cmd', 'entry', 'deploy', 'assign', 'request'): cv2.imwrite(OUT + '/%s-nw.jpg' % n, cv2.resize(R[n][:, 290:], (2500, round(2500 * H / (W - 290))), interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 82])
+np.savez(OUT + '/R.npz', street=R['street'], cmd=R['cmd'])   # fill_bg2.py 가 쓴다
