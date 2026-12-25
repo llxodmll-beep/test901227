@@ -1024,3 +1024,7 @@ body.play .play-bar { background: #1B1B1C; -webkit-backdrop-filter: none; backdr
 body.play .play-bar::before { content: none; }
 @media (pointer: coarse) { body.play .play-bar button { min-width: 40px; height: 40px; } }
 @media (pointer: coarse) and (max-width: 480px) { body.play .play-bar { gap: 0; padding: 5px 4px; } body.play .play-bar button { padding: 0 5px; } body.play .play-bar i { margin: 0 1px; } body.play .play-bar .pg { padding: 0 1px; } }
+
+/* 2026-12-25 UI · UX 보강: 터치 화면의 누르는 곳은 40px 이상, 발표 화면 안내 말풍선은 조작 줄 위로 */
+@media (pointer: coarse) { .hub-tabs button, .gate.hub .hub-tabs button { height: 40px; padding: 0 16px; } .hm-mode button, .hm-top .hm-mode button { height: 40px; } body.studio #btHome, body.studio .brand { min-height: 40px; min-width: 40px; } body.studio #deckTitle { height: 40px; } }
+body.play .play-tip { bottom: max(14%, calc(92px + env(safe-area-inset-bottom, 0px))); }

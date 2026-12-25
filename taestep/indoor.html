@@ -6,7 +6,7 @@
 <script src="ts/compat.js"></script>
 <meta name="theme-color" content="#121314">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>실내 드론 투입 지도 — TAESTEP</title>
+<title>INDOOR MAP · TAESTEP</title>
 <link rel="stylesheet" href="ts/fonts.css">
 <style>
 /* 실내 드론 투입 지도 (시제품 v0.6)
@@ -128,6 +128,11 @@ html:not(.ready) main.wrap, html:not(.ready) .bar{visibility:hidden}
 .guestbox{max-width:560px;margin:12vh max(16px,calc((100% - 560px) / 2));padding:28px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px}
 .guestbox h2{margin:0 0 10px;font-size:22px} .guestbox p{color:var(--muted);margin:0 0 18px}
 .guestbox .row{justify-content:center;flex-wrap:wrap}
+/* 2026-12-25 UI · UX 보강: 안내 화면 단추를 다른 화면과 같은 색으로, 터치 단추 40px, 휴대전화에서는 자주 안 쓰는 도구를 접어 둔다 */
+.guestbox{border-radius:8px} .guestbox .btn{min-height:40px;display:inline-flex;align-items:center} .guestbox .btn.pri{background:#F8F8F6;border-color:#F8F8F6;color:#121314}
+@media (pointer:coarse){.btn,.seg button,.floors button{min-height:40px}}
+#bMore{display:none}
+@media (max-width:700px){html.is-admin #bMore{display:inline-flex;align-items:center} .htools:not(.open) #bSample,.htools:not(.open) #bFloor,.htools:not(.open) #bReport,.htools:not(.open) #bCsv,.htools:not(.open) #bBackup,.htools:not(.open) #bRestore,.htools:not(.open) #bMore~.hlab{display:none!important}}
 a.btn{text-decoration:none;display:inline-block;color:var(--ink)}
 .hi{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .hm-mode{display:inline-flex;flex:none;padding:3px;gap:2px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
@@ -312,6 +317,7 @@ html.field .hlab{display:none}
     <span class="hlab" data-admin>기록</span>
     <button class="btn field" id="bField" data-admin>현장 기록 모드</button>
     <button class="btn pri" id="bDemo" data-admin>▶ 시연 재생</button>
+    <button class="btn" id="bMore" data-admin aria-expanded="false" aria-controls="hMore">도구 더 보기</button>
     <span class="hlab" data-admin>자료</span>
     <button class="btn" id="bSample" data-admin>예시 자료 보기</button>
     <button class="btn" id="bFloor" data-admin>층·도면 관리</button>
@@ -798,6 +804,7 @@ $('#floorTabs').addEventListener('click', e => { const b = e.target.closest('but
 $('#segView').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ui.view = b.dataset.v; renderAll(); });
 $('#segShow').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ui.show = b.dataset.v; renderAll(); });
 $('#segMode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ui.mode = b.dataset.v; if (ui.view !== '2d' && ui.mode !== 'off') ui.view = '2d'; renderAll(); });
+{ const m = document.getElementById('bMore'); if (m) m.onclick = () => { const o = m.parentNode.classList.toggle('open'); m.setAttribute('aria-expanded', o); m.textContent = o ? '도구 접기' : '도구 더 보기'; }; }
 addEventListener('resize', () => { if (!P) return; /* 자료를 받기 전에 창 크기가 바뀌는 휴대전화(주소창 접힘) */ if (ui.view === '3d') render3d(); else drawOv(); });
 
 $('#bSample').onclick = () => {
