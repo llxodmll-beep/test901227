@@ -295,7 +295,7 @@ def s_acts(n, total):
     els = base(n, total, "02 인물 · 복장", "동작은 여섯 가지면 한 현장이 그려진다")
     for i, (k, nm) in enumerate(ACTS):
         x = 110 + (i % 3) * 577; y = 232 + (i // 3) * 326
-        els += pic("a", x, y, 546, 306, M + k + ".jpg", "%d  %s" % (i + 1, nm), delay=0.08 * i)
+        els += pic("a", x, y, 546, 306, M + k + ".jpg", "%d  %s" % (i + 1, nm), delay=0.08 * i, **({"py": 0} if k == "act-handover" else {}))   # 위쪽 맞춤 — 가운데로 두면 머리가 잘린다
     els += D.band("b", "새 동작을 지어내기 전에 — 이 여섯 가지를 장면 순서대로 먼저 쓴다", 1)
     return D.slide("acts", els, D.light_bg(n), "[그림] 07 장면 열 컷에서 오려 낸 선명한 판(act-*.jpg)으로 바꿨다(2026-12-25 — 그전 것은 작게 오려 흐렸다). 동작 하나씩은 07 동작 ① · ②.\n[말할 것] 하차 → 이동 → 진입 · 펌프 조작 → 인수인계 → 정리. 6컷 장면의 순서와 같다.")
 
