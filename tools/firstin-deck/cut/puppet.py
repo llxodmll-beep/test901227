@@ -66,7 +66,15 @@ def tank_layer():
     M=np.zeros((2,3),np.float32); M[:,:2]=Rm; M[:,2]=np.array(TC)*S-Rm@np.array([cx,cy])
     return cv2.warpAffine(fl,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=(0,0,0,0))
 tank=tank_layer()
-FW,FH=124,166; OX,OY=18,0          # 한 컷의 크기 · 원래 그림을 놓는 자리
+# 팔꿈치: 팔을 위팔 · 아래팔(+손)로 나눈다
+HAND=np.array([96.,92.]); aax=(HAND-SH)/np.linalg.norm(HAND-SH); LA=np.linalg.norm(HAND-SH)*.47
+EL=SH+aax*LA; aproj=(X-SH[0])*aax[0]+(Y-SH[1])*aax[1]
+uarm=arm.copy(); uarm[:,:,3]*=np.clip((LA+2.5-aproj)/1.5,0,1)
+farm=arm.copy(); farm[:,:,3]*=np.clip((aproj-(LA-2.5))/1.5,0,1)
+for lay in (uarm,farm):
+    dsc=np.clip((4.3-np.hypot(X-EL[0]+.8,Y-EL[1]))/1.0,0,1)
+    lay[:,:,:3]=np.where(lay[:,:,3:4]>128,lay[:,:,:3],acol*.97); lay[:,:,3]=np.maximum(lay[:,:,3],255*dsc)
+FW,FH=124,166; OX,OY=10,0          # 한 컷의 크기 · 원래 그림을 놓는 자리
 def R(deg):
     d=math.radians(deg); return np.array([[math.cos(d),math.sin(d)],[-math.sin(d),math.cos(d)]])
 def warp(layer,Rm,t):
@@ -101,13 +109,15 @@ def frame(pf,pr,armdeg,lean=0.,dy=None):
     over(c,warp(foot,Rf,tf+off)); over(c,warp(shin,Rs,ts+off)); over(c,warp(thigh,Rt,tt+off))
     Rl=R(lean); tl=HIP-Rl@HIP
     over(c,warp(tank,Rl,tl+off)); over(c,warp(torso,Rl,tl+off))
-    Ra=R(armdeg+lean); ta=(HIP+Rl@(SH-HIP))-Ra@SH
-    over(c,warp(arm,Ra,ta+off))
+    ad,fx=armdeg if isinstance(armdeg,tuple) else (armdeg,0.)
+    Ra=R(ad+lean); shp=HIP+Rl@(SH-HIP); ta=shp-Ra@SH
+    elp=shp+Ra@(EL-SH); Rf=R(ad+lean+fx); tf=elp-Rf@EL
+    over(c,warp(uarm,Ra,ta+off)); over(c,warp(farm,Rf,tf+off))
     return c
 N=8
 frames=[frame((4,1,0),(-5,-8,0),-6)]                                    # 0: 서 있는 자세
 for i in range(N):
-    p=i/float(N); frames.append(frame(pose(p),pose(p+.5),-4-20*math.cos(2*math.pi*p),lean=1.5))
+    p=i/float(N); frames.append(frame(pose(p),pose(p+.5),(-6-20*math.cos(2*math.pi*p), 6+26*(.5-.5*math.cos(2*math.pi*p))),lean=1.5))
 # 발밑 그림자
 out=[]
 for c in frames:
@@ -116,6 +126,6 @@ for c in frames:
 sheet=np.concatenate(out,axis=1)
 K=2   # 내보내는 배율(선명도)
 def save(arr,path): Image.fromarray(np.clip(arr,0,255).astype(np.uint8)).resize((arr.shape[1]*K//S,arr.shape[0]*K//S),Image.LANCZOS).save(path)
-save(sheet,'/home/user/test901227/taestep/media/firstin-s-ff2.png'); save(out[0],'/home/user/test901227/taestep/media/firstin-s-ffs2.png')
+save(sheet,'/home/user/test901227/taestep/media/firstin-s-ff3.png'); save(out[0],'/home/user/test901227/taestep/media/firstin-s-ffs3.png')
 prev=Image.fromarray(np.clip(sheet,0,255).astype(np.uint8)); bg=Image.new('RGB',prev.size,(120,170,200)); bg.paste(prev,(0,0),prev); bg.crop((0,0,bg.width*5//9,bg.height)).resize((1900,int(bg.height*1900/(bg.width*5/9.)))).save('sheet.jpg',quality=90); bg.crop((bg.width*5//9,0,bg.width,bg.height)).resize((1520,int(bg.height*1520/(bg.width*4/9.)))).save('sheet2.jpg',quality=90)
 print(sheet.shape)
