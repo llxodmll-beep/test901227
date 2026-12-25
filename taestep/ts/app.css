@@ -1072,3 +1072,8 @@ body.play .play-tip { bottom: max(14%, calc(92px + env(safe-area-inset-bottom, 0
 
 /* 작은 휴대폰 가로(2026-12-25): 아래 탭 줄을 왼쪽 칸 너비 안에 맞춘다 — 넘쳐서 메뉴 칸과 겹치고 왼쪽이 잘리던 것 */
 @media (pointer: coarse) and (max-height: 559px) and (min-width: 640px) and (max-width: 843px) { .gate.hub .hub-tabs { width: 100%; min-width: 0; box-sizing: border-box; padding-left: 0; padding-right: 0; } .gate.hub .hub-tabs button { flex: 1 1 auto; min-width: 40px; padding: 0 3px; letter-spacing: -.02em; } }
+
+/* 정기 개선 5회(2026-12-25): 장식 격자 바탕을 뺀다 — 편집 화면에서는 [격자]를 켠 것처럼 보였다. 옆으로 미는 도구 줄은 뒤에 더 있으면 끝을 흐려 알린다(.more 는 studio.js) */
+body.home, body.studio .canvas { background-image: none; background-color: #121314; }
+body.studio .tools.more, body.studio .canvas-bar.more { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); }
+@media (pointer: coarse) { body.home .top .brand { min-height: 40px; min-width: 40px; } }

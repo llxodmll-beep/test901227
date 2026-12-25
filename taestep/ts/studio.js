@@ -758,4 +758,6 @@
   dirty = startDirty; if (dirty) putDraft();
   state(); rail(); view(); panel(); markTools(); if (openNote) toast(openNote, false, 9000);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { rail(); view(); });
+  /* 좁은 화면에서 옆으로 미는 도구 줄: 뒤에 더 있으면 끝을 흐린다 */
+  document.querySelectorAll('.tools, .canvas-bar').forEach(e => { const edge = () => e.classList.toggle('more', e.scrollWidth - e.clientWidth - e.scrollLeft > 6); e.addEventListener('scroll', edge, { passive: true }); addEventListener('resize', edge); setTimeout(edge, 400); edge(); });
 })();
