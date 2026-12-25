@@ -124,7 +124,13 @@ html body .modal .sheet input:focus-visible,html body .modal .sheet textarea:foc
 @media (min-width:600px) and (max-width:1679px){.tsm{padding:2px;border-radius:14px;align-items:stretch;gap:1px}.tsm a,html.is-guest .tsm a{flex-direction:column;justify-content:center;gap:0;min-width:46px;min-height:46px;box-sizing:border-box;padding:1px 6px 3px;border-radius:12px;font-size:12.5px;line-height:1.2}.tsm a i{width:27px;height:27px}.tsm a i img{width:28px}.tsm a.on i{background:none}.tsm a.on i img{width:28px;filter:drop-shadow(0 0 1px rgba(0,0,0,.75))}.tsm .tsm-all{min-width:42px;min-height:46px;padding:0 9px;justify-content:center;border-radius:12px}.tsm .tsm-all span{display:none}header.top .tsm{margin:-4px 0}.hm-top .tsm a,html.is-guest .hm-top .tsm a,.hm-top .tsm .tsm-all{min-height:42px;padding-top:0;padding-bottom:1px}.hm-top .tsm a i{height:25px}.hm-top .tsm a i img{width:26px}.hm-top .btn{flex:none}}
 @media (min-width:981px) and (max-width:1200px){html .hm-top .hm-search{flex:1 1 90px;min-width:90px;width:auto}html .hm-top .hm-search .kb,html .hm-top .hm-search kbd{display:none}html .hm-top{gap:8px}}
 @media (max-width:599px){.tsm{border-radius:16px;align-items:stretch}html .tsm a,html.is-admin .tsm a,html.is-guest .tsm a{flex:none;flex-direction:column;justify-content:center;gap:1px;min-width:52px;min-height:54px;padding:3px 6px 4px;border-radius:12px;font-size:12.5px;line-height:1.25}.tsm a i{width:32px;height:32px}.tsm a i img{width:32px}.tsm a.on i{background:none}.tsm a.on i img{width:32px;filter:drop-shadow(0 0 1px rgba(0,0,0,.75))}html .tsm .tsm-all{min-height:54px;border-radius:12px}}
-@media (prefers-reduced-motion:reduce){.tsm-n img{transition:none}}`; document.head.appendChild(st5);
+@media (prefers-reduced-motion:reduce){.tsm-n img{transition:none}}
+/* 낮은 화면(노트북 1366×768 · 1280×800 등): 전체 메뉴 판의 줄 높이를 줄여 메뉴가 스크롤 없이 다 보이게 한다(2026-12-25 — 768 높이에서 FILE SEND · MEETING NOTE 가 아래로 숨었다) */
+@media (max-height:820px){.tsm-ls{padding:6px 10px 8px}.tsm-gt{margin:10px 10px 3px}.tsm-it{min-height:54px;padding:4px 10px}.tsm-n{width:44px;height:44px}.tsm-n img{width:48px}}
+@media (max-height:740px){.tsm-it{min-height:50px;padding:3px 10px}.tsm-n{width:42px;height:42px}.tsm-n img{width:46px}.tsm-tx small{line-height:1.3}}
+/* 그래도 다 안 들어가는 화면(휴대전화 가로 등): 아래에 더 있다는 것을 아래 줄에 알린다 */
+.tsm-ls.more+.tsm-ft{display:block;border-top-color:rgba(221,221,219,.34)}.tsm-ls.more+.tsm-ft::before{content:'↓ 아래에 메뉴가 더 있습니다 · ';color:#F8F8F6;font-weight:700}
+@media (pointer:coarse){.tsm-ls.more+.tsm-ft{font-size:0}.tsm-ls.more+.tsm-ft::before{content:'↓ 아래에 메뉴가 더 있습니다';font-size:12.5px}}`; document.head.appendChild(st5);
   const nav = document.createElement('nav'); nav.className = 'tsm'; nav.setAttribute('aria-label', 'TAESTEP 메뉴');
   nav.innerHTML = '<button type="button" class="tsm-all" aria-haspopup="dialog" aria-expanded="false" aria-controls="tsmSide" title="전체 메뉴 — 묶음별로 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>메뉴</span></button>'
     + ['home', 'deck', 'drone', 'doc', 'indoor', 'ictc', 'send', 'library', 'skin'].map(k => groups.flatMap(g => g[1]).find(x => x[0] === k)).map(([k, t, h, adm, nm, ds]) => `<a href="${h}" title="${nm} — ${ds}"${k === cur ? ' class="on" aria-current="page"' : ''}${adm ? ' data-adm' : ''}><i>${mini(k)}</i>${t}</a>`).join('');
@@ -135,6 +141,9 @@ html body .modal .sheet input:focus-visible,html body .modal .sheet textarea:foc
       + l.map(([k, t, h, adm, nm, ds, n]) => `<a class="tsm-it${k === cur ? ' on' : ''}" href="${h}"${k === cur ? ' aria-current="page"' : ''}${adm ? ' data-adm' : ''}${n ? ` data-n="${n}"` : ''}${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}><span class="tsm-n">${mini(k, 1)}</span><span class="tsm-tx"><b>${nm}</b><small>${ds}</small></span>${k === cur ? '<em>지금 화면</em>' : ''}${n ? `<span class="tsm-k" aria-hidden="true">${n}</span>` : ''}</a>`).join('') + '</div>').join('')
     + '</div><p class="tsm-ft">숫자 글쇠 1~9 로 바로 갑니다 · Esc 닫기</p></div>';
   const bt = nav.querySelector('.tsm-all');
+  /* 전체 메뉴 판: 목록이 판보다 길면 아래 줄에 알린다 */
+  const ls = side.querySelector('.tsm-ls'), more = () => ls.classList.toggle('more', ls.scrollHeight - ls.scrollTop - ls.clientHeight > 8);
+  ls.addEventListener('scroll', more, { passive: true }); addEventListener('resize', more);
   const edge = () => { const m = nav.scrollWidth - nav.clientWidth; nav.classList.toggle('more', m > 4 && nav.scrollLeft < m - 4); nav.classList.toggle('less', m > 4 && nav.scrollLeft > 4); };
   const aim = () => { const on = nav.querySelector('a.on'); if (on && nav.scrollWidth > nav.clientWidth + 4) nav.scrollLeft = Math.max(0, on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2); edge(); };
   nav.addEventListener('scroll', edge, { passive: true }); addEventListener('resize', aim); addEventListener('load', () => { aim(); setTimeout(aim, 600); });
@@ -147,7 +156,7 @@ html body .modal .sheet input:focus-visible,html body .modal .sheet textarea:foc
   const dress = () => { const h = nav.closest('header'); if (h && !rule.isConnected) { if (getComputedStyle(h).position === 'static') h.style.position = 'relative'; h.appendChild(rule); mark(); }
     const w = document.querySelector('main > p:only-child, #decks > p:only-child'); if (w && /^불러오는 중/.test(w.textContent)) { w.classList.add('ts-wait'); w.insertAdjacentHTML('afterbegin', TSDial(null)); } };
   const shut = back => { if (side.hidden) return; side.classList.remove('open'); bt.setAttribute('aria-expanded', 'false'); setTimeout(() => { if (!side.classList.contains('open')) side.hidden = true; }, 200); if (back !== false) bt.focus(); };
-  const open = () => { if (!side.isConnected) document.body.appendChild(side); side.hidden = false; side.offsetWidth; side.classList.add('open'); bt.setAttribute('aria-expanded', 'true'); const f = shown().find(a => a.classList.contains('on')) || shown()[0]; if (f) f.focus({ preventScroll: true }); };
+  const open = () => { if (!side.isConnected) document.body.appendChild(side); side.hidden = false; side.offsetWidth; side.classList.add('open'); bt.setAttribute('aria-expanded', 'true'); const f = shown().find(a => a.classList.contains('on')) || shown()[0]; more(); /* 아래 안내 줄이 먼저 자리를 잡은 뒤에 지금 화면 칸을 보이게 한다 */ if (f) { f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest' }); } more(); };
   const shown = () => [...side.querySelectorAll('a.tsm-it')].filter(a => a.offsetParent);
   bt.addEventListener('click', () => side.classList.contains('open') ? shut() : open());
   side.addEventListener('click', e => { if (e.target.closest('.tsm-dim, .tsm-x')) shut(); else if (e.target.closest('a.tsm-it')) shut(false); });
