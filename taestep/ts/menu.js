@@ -163,7 +163,7 @@ html body .modal .sheet input:focus-visible,html body .modal .sheet textarea:foc
   const put = () => { const back = document.querySelector('header.top a.back'); if (back) { back.replaceWith(nav); return; } const b = document.querySelector('.hm-top .brand'); if (b) b.after(nav); };
   /* 다른 메뉴 화면을 미리 받아 둔다 — 마우스를 올리거나 손가락을 대는 순간 받기 시작해, 눌렀을 때 바로 뜬다(화면 글만 받는다. 자료는 열 때 받는다) */
   const seen = new Set(), warm = h => { if (!h || h.startsWith('./') || /^https?:/.test(h) || seen.has(h) || (navigator.connection || {}).saveData) return; seen.add(h); const l = document.createElement('link'); l.rel = 'prefetch'; l.href = h; document.head.appendChild(l); };
-  const hot = e => { const a = e.target.closest && e.target.closest('.tsm a, a.tsm-it, a.gate-card, a.hub-node'); if (a) warm(a.getAttribute('href')); };
+  const hot = e => { const a = e.target.closest && e.target.closest('.tsm a, a.tsm-it, a.gate-card, .jv-dk a'); if (a) warm(a.getAttribute('href')); };
   addEventListener('pointerover', hot, { passive: true }); addEventListener('touchstart', hot, { passive: true });
   const go = () => { put(); dress(); };
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', go); else go();
