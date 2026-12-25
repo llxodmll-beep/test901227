@@ -7,7 +7,7 @@
  "transition": "fade",
  "from": "dpv",
  "created": "2026-12-25T02:39:52.000Z",
- "modified": "2026-12-25T05:32:04.000Z",
+ "modified": "2026-12-25T06:08:40.000Z",
  "slides": [
   {
    "id": "zib2omm0k",
@@ -41443,7 +41443,7 @@
    "id": "yjtke0gr0",
    "layout": "free",
    "bare": true,
-   "notes": "[사고 3 · 2017 봉화] 군중 상공 비행 금지 원칙. 현장에도 구경꾼·대원 머리 위 비행은 같은 위험.\n[영상] 사고 당시 영상(세로) — 장이 열리면 정지, ▶로 재생.\n[디자인] 사고 조사 보고서형 — CASE 번호 · 심각도 표지 · 핵심 피해 크게 · 경위(상황 → 원인 → 결과) · 현장 체크리스트 교훈. 클릭: 경위 → 교훈 3개.",
+   "notes": "[사고 3 · 2017 봉화] 군중 상공 비행 금지 원칙. 현장에도 구경꾼·대원 머리 위 비행은 같은 위험.\n[영상] 사고 당시 영상(세로) — 장이 열리면 정지, ▶로 재생.\n[디자인] 사고 조사 보고서형 — CASE 번호 · 심각도 표지 · 핵심 피해 크게 · 경위(상황 → 원인 → 결과) · 현장 체크리스트 교훈. 클릭: 경위 → 교훈 3개.\n[V2 — 지휘관 지시형] '교훈 · 지휘관 지시': 사람 머리 위로는 띄우지 않는다(구경꾼 · 대원 모두) / 비행 경로 아래를 먼저 통제한다 / 투하는 아래가 비었을 때만 한다(47p). 영상 왼쪽 빈 곳에 '군중 위 비행 — 떨어지면 피할 수 없다'.\n[내부 판단] 셋째 지시(투하)는 이 사고가 사탕 투하 행사였다는 점에서 47장과 이은 것.\n[확인 필요] 피해 숫자 — 화면은 '어린이 4명'(큰 글자) · '2명 중상' · '어린이 4명 · 어른 2명 중경상'(결과)로 서로 읽기가 다르다. 2026-12-25 검색에서 1차 보도는 찾지 못했고, 블로그 글(brunch.co.kr/@dronestarting/284) 한 건은 '사탕을 줍던 아이 3명과 어른 1명 부상, 원인 기체 결함'으로 적고 있어 화면과 다르다. 당시 기사 · 원 자료로 확인하기 전에는 화면 숫자를 바꾸지 않았다. 영상 출처도 확인 필요.",
    "els": [
     {
      "id": "elmzsawgi",
@@ -41955,7 +41955,7 @@
      "kind": "text",
      "bw": 190,
      "bh": 50,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:190px;height:50px;color:rgb(9, 13, 20);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:30px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:center;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:30px;box-sizing:border-box\">현장 체크</div></div>",
+     "html": "<div style=\"position:absolute;left:0;top:0;width:190px;height:50px;color:rgb(9, 13, 20);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:30px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:center;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:30px;box-sizing:border-box\">지휘관 지시</div></div>",
      "dur": 0.6,
      "ao": [
       110,
@@ -41993,7 +41993,7 @@
      "kind": "text",
      "bw": 410,
      "bh": 92,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:410px;height:92px;color:rgb(195, 205, 218);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">이륙 전 드론 점검 및 비행 전<br style=\"box-sizing:border-box\"><b style=\"font-weight:800;box-sizing:border-box\">세부 설정 상태 확인 필수</b></div></div>",
+     "html": "<div style=\"position:absolute;left:0;top:0;width:410px;height:92px;color:rgb(195, 205, 218);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">사람 머리 위로는 띄우지 않는다<br style=\"box-sizing:border-box\"><b style=\"font-weight:800;box-sizing:border-box\">구경꾼 · 대원 모두</b></div></div>",
      "dur": 0.6,
      "ao": [
       110,
@@ -42028,7 +42028,7 @@
      "kind": "text",
      "bw": 410,
      "bh": 92,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:410px;height:92px;color:rgb(195, 205, 218);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">행사장 주변 통제구역 설정 및<br style=\"box-sizing:border-box\"><b style=\"font-weight:800;box-sizing:border-box\">비행 전 안전거리 확보 필수</b></div></div>",
+     "html": "<div style=\"position:absolute;left:0;top:0;width:410px;height:92px;color:rgb(195, 205, 218);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">비행 경로 아래를<br style=\"box-sizing:border-box\"><b style=\"font-weight:800;box-sizing:border-box\">먼저 통제한다</b></div></div>",
      "dur": 0.6,
      "ao": [
       1301,
@@ -42063,12 +42063,40 @@
      "kind": "text",
      "bw": 410,
      "bh": 92,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:410px;height:92px;color:rgb(195, 205, 218);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">조종자 준수사항 철저 준수 및<br style=\"box-sizing:border-box\"><b style=\"font-weight:800;box-sizing:border-box\">안전관리 체계 강화</b></div></div>",
+     "html": "<div style=\"position:absolute;left:0;top:0;width:410px;height:92px;color:rgb(195, 205, 218);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">투하는 아래가<br style=\"box-sizing:border-box\"><b style=\"font-weight:800;box-sizing:border-box\">비었을 때만 한다 (47p)</b></div></div>",
      "dur": 0.6,
      "ao": [
       1796,
       964.0
      ]
+    },
+    {
+     "id": "v2-58a",
+     "type": "text",
+     "x": 994,
+     "y": 300,
+     "w": 150,
+     "h": 30,
+     "html": "군중 위 비행",
+     "fs": 20,
+     "color": "#FF7625",
+     "weight": 800,
+     "align": "left",
+     "lh": 1.4
+    },
+    {
+     "id": "v2-58b",
+     "type": "text",
+     "x": 994,
+     "y": 334,
+     "w": 150,
+     "h": 150,
+     "html": "떨어지면<br>피할 수<br>없다",
+     "fs": 30,
+     "color": "#FFFFFF",
+     "weight": 800,
+     "align": "left",
+     "lh": 1.3
     },
     {
      "id": "centerSeal",
