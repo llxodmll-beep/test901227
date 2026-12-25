@@ -757,7 +757,7 @@ def _plates_move(shot, n):
     if shot == 'radio':
         C0 = (1327, 850)
         # 클릭 1: 지시(청록)가 가고 복창(주황)이 돌아온다. 클릭 3: 4층에서 우선순위보고(빨강)가 날아온다
-        return ([splate('cmd')] + spot('cmd') + [monitor(1185, 975, live=True)] + ptag(*CMD, '현장지휘관', exit=1)
+        return ([splate('cmd')] + spot('cmd') + [oimg('s-roofman2.png', 1202, 62, 102, 142), monitor(1185, 975, live=True)] + ptag(*CMD, '현장지휘관', exit=1)
                 + [sig(C0, (1360, 690), '#2FB4C2', step=1, dur=.9, exit=2, exitAnim='fade'), sig((1360, 690), C0, OR, step=1, dur=.9, delay=1.5, exit=2, exitAnim='fade')]
                 + ptag(70.5, 61, '지시 → 복창', TEAL, step=1, exit=2)
                 + [ring(C0[0], C0[1], TEALC, r=70, step=2, exit=3)] + ptag(*CMD, '무전 통제 — 지휘관 중심', TEAL, step=2, exit=3)
@@ -793,7 +793,7 @@ def _plates_move(shot, n):
         V = (1330, 965)
         hv = splate('handover', 1); hv['delay'] = 3.6
         lt = spot('hand', step=1, delay=3.6, dur=1.0)
-        e = [splate('entry')] + spot('entry') + [spr('van', *V, frm=along(V, 900, -.2), step=1, dur=3.4, ease='out', sfx='siren', sfxVol=.3, sfxDur=3.8), hv] + lt + [monitor(1150, 1032, 150, live=True, exit=1), monitor(1728, 921, 130, live=True, step=1, delay=3.6, dur=1.0)]
+        e = [splate('entry')] + spot('entry') + [spr('van', *V, frm=along(V, 900, -.2), step=1, dur=3.4, ease='out', sfx='siren', sfxVol=.3, sfxDur=3.8), hv] + lt + [oimg('s-roofman2.png', 1202, 62, 102, 142), monitor(1150, 1032, 150, live=True, exit=1), monitor(1728, 921, 130, live=True, step=1, delay=3.6, dur=1.0)]
         e += ptag(90, 58, '지휘팀장 도착', RED_, step=1, exit=2, delay=4.4)
         e += otag(1545, 785, '대면 인수인계', OR, step=2, exit=3)
         e += otag(1590, 785, '지휘권 인수 — 빨간 헬멧', RED_, step=3)
