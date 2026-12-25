@@ -7,7 +7,7 @@
  "transition": "fade",
  "from": "dpv",
  "created": "2026-12-25T02:39:52.000Z",
- "modified": "2026-12-25T08:10:46.000Z",
+ "modified": "2026-12-25T08:19:32.000Z",
  "slides": [
   {
    "id": "zib2omm0k",
@@ -44352,7 +44352,7 @@
    "id": "eh4f1w1do",
    "layout": "free",
    "bare": true,
-   "notes": "[산림청 기준 · 1분] 산불현장 공역 내 산불 진화헬기 운항 시 드론 운용 금지(클릭①). 진화헬기 미운항 시 운용 가능(클릭②): (주간) 산불피해지 조사 및 감시 / (야간) 야간 산불 현장상황 파악 / (주·야간) 열화상카메라 드론 잔불 감시, 소화탄 투하 및 소화약제 살수 — 반드시 해당 산불현장통합지휘본부 승인 후. 클릭③ 결론.\n[참고] '24.10.25. 09시경 소방헬기↔드론 충돌 위험상황(화재진압 중 소방헬기가 방수 후 이탈 과정, 고도 150m) — 57페이지에서 다룸.\n[그림] 원래 59의 충돌 그림(drone2nd-collide.jpg)과 위험 4가지는 58로 옮김.",
+   "notes": "[산림청 기준 · 1분] 산불현장 공역 내 산불 진화헬기 운항 시 드론 운용 금지(클릭①). 진화헬기 미운항 시 운용 가능(클릭②): (주간) 산불피해지 조사 및 감시 / (야간) 야간 산불 현장상황 파악 / (주·야간) 열화상카메라 드론 잔불 감시, 소화탄 투하 및 소화약제 살수 — 반드시 해당 산불현장통합지휘본부 승인 후. 클릭③ 결론.\n[참고] '24.10.25. 09시경 소방헬기↔드론 충돌 위험상황(화재진압 중 소방헬기가 방수 후 이탈 과정, 고도 150m) — 60페이지에서 다룸.\n[그림] 원래 59의 충돌 그림(drone2nd-collide.jpg)과 위험 4가지는 58로 옮김.\n[V2 — 지휘관 확인 순서] 제목 '산불현장 드론은 진화헬기 운항 여부로 갈린다'. 왼쪽 '절대 금지' → '드론 운용 금지', '어떤 임무라도' 삭제(문서 문장 '드론 운용 금지'에 맞춤). 왼쪽 아래 '지휘관 확인 ① 진화헬기가 운항 중인가 ② 통합지휘본부 승인을 받았는가'. 결론 띠 '헬기가 뜨면 금지 — 헬기가 없어도 통합지휘본부 승인 후에만'.\n[내부 판단] '지휘관 확인' 두 줄은 문서의 두 조건(헬기 운항 시 금지 / 미운항 시 통합지휘본부 승인 후)을 확인 순서로 옮긴 것 — 문서 원문 표현 아님.",
    "els": [
     {
      "id": "gszxa8lqk",
@@ -44406,7 +44406,7 @@
      "kind": "text",
      "bw": 1700,
      "bh": 84,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:1700px;height:84px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:50px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.25;letter-spacing:-1.5px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:50px;box-sizing:border-box\">산불현장의 드론 통제는 선택이 아니라 필수다</div></div>",
+     "html": "<div style=\"position:absolute;left:0;top:0;width:1700px;height:84px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:50px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.25;letter-spacing:-1.5px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:50px;box-sizing:border-box\">산불현장 드론은 진화헬기 운항 여부로 갈린다</div></div>",
      "dur": 0.75,
      "delay": 0.1
     },
@@ -44492,7 +44492,7 @@
      "kind": "text",
      "bw": 580,
      "bh": 180,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:580px;height:180px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:72px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.15;letter-spacing:-2px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:72px;box-sizing:border-box\">드론 운용<br style=\"box-sizing:border-box\">절대 금지</div></div>",
+     "html": "<div style=\"position:absolute;left:0;top:0;width:580px;height:180px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:72px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.15;letter-spacing:-2px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:72px;box-sizing:border-box\">드론 운용<br style=\"box-sizing:border-box\">금지</div></div>",
      "dur": 0.6,
      "ao": [
       110,
@@ -44511,12 +44511,61 @@
      "kind": "text",
      "bw": 560,
      "bh": 90,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:560px;height:90px;color:rgb(195, 205, 218);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.5;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">산불현장 공역 안에 <b style=\"color:rgb(255, 255, 255);font-weight:800;box-sizing:border-box\">진화헬기가 운항 중</b>이면 어떤 임무라도 드론은 뜨지 않는다</div></div>",
+     "html": "<div style=\"position:absolute;left:0;top:0;width:560px;height:90px;color:rgb(195, 205, 218);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.5;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">산불현장 공역 안에 <b style=\"color:rgb(255, 255, 255);font-weight:800;box-sizing:border-box\">진화헬기가 운항 중</b>이면<br style=\"box-sizing:border-box\">드론은 뜨지 않는다</div></div>",
      "dur": 0.6,
      "ao": [
       110,
       570.0
      ]
+    },
+    {
+     "id": "v2-63d",
+     "type": "shape",
+     "shape": "rect",
+     "x": 150,
+     "y": 742,
+     "w": 560,
+     "h": 1,
+     "fill": "rgba(255,255,255,0.16)",
+     "step": 1,
+     "anim": "fade",
+     "dur": 0.6
+    },
+    {
+     "id": "v2-63l",
+     "type": "text",
+     "x": 150,
+     "y": 756,
+     "w": 560,
+     "h": 30,
+     "html": "지휘관 확인",
+     "fs": 20,
+     "color": "#FF7625",
+     "weight": 800,
+     "align": "left",
+     "lh": 1.4,
+     "step": 1,
+     "anim": "rise",
+     "dur": 0.6,
+     "delay": 0.15
+    },
+    {
+     "id": "v2-63c",
+     "type": "text",
+     "x": 150,
+     "y": 790,
+     "w": 570,
+     "h": 80,
+     "html": "<span style=\"color:#9AA7B8\">①</span> 진화헬기가 운항 중인가<br><span style=\"color:#9AA7B8\">②</span> 통합지휘본부 승인을 받았는가",
+     "fs": 24,
+     "color": "#FFFFFF",
+     "weight": 700,
+     "align": "left",
+     "lh": 1.6,
+     "step": 1,
+     "anim": "rise",
+     "dur": 0.6,
+     "delay": 0.15
     },
     {
      "id": "n9b",
@@ -44730,7 +44779,7 @@
     {
      "id": "n9dl",
      "x": 1450,
-     "y": 222,
+     "y": 206,
      "w": 360,
      "h": 32,
      "anim": "none",
@@ -44807,7 +44856,7 @@
      "y": 933,
      "w": 1660,
      "h": 74,
-     "html": "모든 산불현장 — <span style=\"color:#FF7625\">통합지휘본부의 사전 승인 없이는 드론 운용 불가</span>",
+     "html": "헬기가 뜨면 금지 — <span style=\"color:#FF7625\">헬기가 없어도 통합지휘본부 승인 후에만</span>",
      "fs": 28,
      "color": "#FFFFFF",
      "weight": 800,
