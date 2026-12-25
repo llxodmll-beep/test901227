@@ -14,8 +14,52 @@
  "footer": "실기평가표 해설",
  "folder": "I.C.T.C 교육안",
  "created": "2026-12-24T00:00:00.000Z",
- "modified": "2026-12-25T14:03:09.000Z",
+ "modified": "2026-12-25T14:11:40.000Z",
  "slides": [
+  {
+   "id": "opening",
+   "layout": "free",
+   "bare": true,
+   "bg": {
+    "fill": "#0B0B0C",
+    "off": true
+   },
+   "els": [
+    {
+     "id": "opvid",
+     "type": "embed",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "url": "media/mbrief/opening-icc-action-g.mp4",
+     "poster": "media/mbrief/poster-icc-action-g.jpg",
+     "autoplay": true,
+     "controls": false,
+     "radius": 0,
+     "anim": "none"
+    },
+    {
+     "id": "opcover",
+     "type": "shape",
+     "x": 0,
+     "y": 0,
+     "w": 1920,
+     "h": 1080,
+     "shape": "rect",
+     "fill": "rgba(0,0,0,0)",
+     "html": "",
+     "fs": 28,
+     "color": "#FFFFFF",
+     "radius": 0,
+     "weight": 800,
+     "align": "center",
+     "anim": "none"
+    }
+   ],
+   "notes": "[시간] 11.5초 · 클릭 없음(120분에는 넣지 않음)\n지휘역량강화센터 오프닝 영상 — 장이 열리면 음악과 함께 저절로 재생되고 마지막 장면에서 멈춘다. 다음으로 넘기면 표지가 나온다.\n발표 전에 컴퓨터 · 강의실 스피커 소리 크기를 확인한다. 소리 크기는 발표 막대의 [소리]로 조절한다. 다시 보려면 다음 장으로 갔다가 이전 장으로 돌아온다.\n[출처] 영상 = 교육용 연출 장면(코덱스로 그린 미니어처 그림 + 계산으로 만든 불길 · 음악). 영문 이름 표기는 공식 명칭인지 확인 필요.",
+   "section": "도입"
+  },
   {
    "id": "cover",
    "layout": "free",
