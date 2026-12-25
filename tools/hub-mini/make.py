@@ -101,7 +101,13 @@ def note():      # 회의록: 마이크(가로살 + 세로테 — 지구본처�
     box(0, 0, 1.62, 1.8, 1.42, .26, O, .12); box(0, 0, 1.2, 1.2, 1.0, .7, W, .2); box(0, -.52, 1.2, .34, .08, .26, O, .04)
     cyl(0, 0, .62, .19, .6, L, .03); cyl(0, 0, .16, 1.0, .28, G, .1); tor(0, 0, .3, .82, .05, O)
 
-ITEMS = dict(deck=(deck, -24), drone=(drone, -28), library=(library, -30), skins=(skins, -16), indoor=(indoor, -30), ictc=(ictc, -22), doc=(doc, -24), send=(send, -18), note=(note, -20))
+def home():      # 홈: 작은 집
+    box(0, 0, .1, 2.9, 2.5, .2, G, .08); box(0, .05, .95, 2.0, 1.7, 1.5, W, .06)
+    poly([(-1.0, 0), (1.0, 0), (0, .95)], 1.68, W, (0, .05, 1.68), bev=.02)
+    for k in (-1, 1): box(k*.68, .05, 2.2, 1.75, 2.1, .2, O, .07, (0, k*43.5, 0))
+    box(.62, .4, 2.55, .3, .3, .75, G, .05); box(-.35, -.83, .78, .62, .1, 1.15, G, .05); cyl(-.16, -.9, .78, .05, .06, O, .01, (90, 0, 0)); box(.48, -.82, 1.05, .56, .1, .56, O, .04); box(.48, -.87, 1.05, .42, .06, .42, L, .02)
+
+ITEMS = dict(home=(home, -30), deck=(deck, -24), drone=(drone, -28), library=(library, -30), skins=(skins, -16), indoor=(indoor, -30), ictc=(ictc, -22), doc=(doc, -24), send=(send, -18), note=(note, -20))
 def light(loc, size, power, col=(1, 1, 1)):
     l = bpy.data.lights.new('l', 'AREA'); l.size = size; l.energy = power; l.color = col; o = bpy.data.objects.new('l', l); bpy.context.collection.objects.link(o); o.location = loc; o.rotation_euler = (Vector((0, 0, 1.2))-Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
 for k, (f, yaw) in ITEMS.items():
