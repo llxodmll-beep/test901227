@@ -9,7 +9,7 @@ def rd(p):
     i=cv2.imread(p,-1).astype(np.float32); a=i[...,3:]/255; return np.dstack([(i[...,:3]/255)**2.2*a,a])
 logo=rd('logo.png'); nm=rd('nm.png'); sub=rd('sub.png')
 import rig
-from rig import POSE,mix,render
+from rig import POSE,mix,render,joints
 # 시간표
 RUN,LEAP,LAND,RISE,POINT,HIT=1.20,2.55,3.50,4.12,4.86,5.10
 def tau(t):   # 뛰어오르는 동안 불길을 느리게
@@ -41,11 +41,12 @@ RIP=cv2.GaussianBlur(rng.standard_normal((H,W)).astype(np.float32),(0,0),sigmaX=
 PUD=cv2.GaussianBlur(rng.standard_normal((H,W)).astype(np.float32),(0,0),sigmaX=120,sigmaY=16); PUD=np.clip(PUD/PUD.std()*.35+.62,.25,1)
 def streak(c,x,y,dx,dy,r,k):
     if k>0: cv2.line(c,(int(x*8),int(y*8)),(int((x-dx)*8),int((y-dy)*8)),(.10*k,.75*k,3.6*k),max(1,int(round(r))),cv2.LINE_AA,3)
+ZD=rng.uniform(20,330,nz); GD=rng.uniform(15,260,ng)
 STEP=.165
 def back(a,b,t,k=1.4): x=float(np.clip((t-a)/(b-a),0,1))-1; return 1+x*x*((k+1)*x+k)
 def runp(t): u=(t-RUN)/STEP; m=.5-.5*np.cos(np.pi*u); m=m*m*(3-2*m); return mix(POSE['runA'],POSE['runB'],m),u
-DEEP={**POSE['land'],'ty':.72,'lean':21,'rk':(-112,26),'ra':(-2,118),'lk':(108,86),'la':(30,48)}
-WIND={**POSE['stand'],'lean':7,'ty':.975,'rk':(-34,166),'ra':(-30,205),'lk':(36,158),'la':(4,190),'lF':(-10,1.),'lU':(18,.8),'rU':(-8,1.)}
+DEEP=mix(POSE['land'],{**POSE['land'],'ty':.76,'lean':20,'rk':(-110,40),'ra':(-2,100),'lk':(108,92),'la':(30,36)},1.)
+WIND={**POSE['stand'],'lean':6,'ty':.975,'rk':(-34,166),'ra':(-30,205),'lk':(36,158),'la':(4,190),'lF':(-8,1.),'lU':(6,.94),'rU':(-6,1.)}
 END={**POSE['stand'],'rk':(-20,174),'ra':(-32,211),'lk':(30,166),'la':(0,195)}
 def hero(t):   # 자세값, x, 바닥 y, 선 키, 기울기, 땅에 붙었나
     if t<LEAP:
@@ -58,17 +59,22 @@ def hero(t):   # 자세값, x, 바닥 y, 선 키, 기울기, 땅에 붙었나
     else: p=mix(WIND,POSE['thrust'],back(POINT,POINT+.22,t,2.0)); p=mix(p,END,ss(6.5,7.15,t))
     b=np.sin((t-POINT)*2.3)*ss(HIT+.3,HIT+1,t); p={**p,'ty':p['ty']*(1+.006*b),'lean':p['lean']+.5*b}
     return p,x,984,st,0,True
+def foot(p): 
+    p={**rig.BASE,**p}; return max(p[x+'k'][1]+p[x+'a'][1]+(112 if x=='r' else 116)*p[x+'b'][1]+J0[x] for x in 'rl')
+J0={x:float((rig.J[x+'Hip']-rig.J['pel'])[1]) for x in 'rl'}
+def setup(t):
+    p,x,y,st,ro,gr=hero(t); s=st/1200; o=foot(p)
+    if not gr: w=max(1-ss(LEAP,LEAP+.22,t),ss(LAND-.17,LAND,t)); o=o*w+425*(1-w)
+    return p,(x,y-o*s),s,np.rad2deg(ro),x,y,st
 def drawhero(t):
-    L=np.zeros((H,W,4),np.float32); n=1 if t>HIT+.4 and not 6.4<t<7.2 else 7; tt=[t] if n==1 else [max(t+(k/(n-1)-.5)*.5/FPS,RUN) for k in range(n)]
-    for q in tt:
-        if (t<LAND)!=(q<LAND): q=t      # 착지 순간은 흐리지 않게
-        p,x,y,st,ro,gr=hero(q); im=render(p); s=st/1200
-        ay=rig.OY+495*.86
-        if gr: ay=np.nonzero(im[...,3].max(1)>.5)[0][-1]-10
-        if RUN<=t<LAND and not gr: ay=rig.OY+425
-        L+=place(im,x,y,s,0,rig.OX,ay,ro)/n
-    a=L[...,3]; inn=cv2.GaussianBlur(cv2.erode(a,np.ones((3,3))),(0,0),max(1.6,st/300)); return L,np.clip(a-inn,0,1)*a,x,y,st
+    a,b=max(t-.19/FPS,RUN),t+.19/FPS
+    if (a<LAND)!=(b<LAND): a=b=t      # 착지 순간은 흐리지 않게
+    ja,jb=[joints({**rig.BASE,**u[0]},np.float32(u[1]),u[2],u[3])[0] for u in(setup(a),setup(b))]
+    n=int(np.clip(max(np.hypot(*(ja[k]-jb[k])) for k in ja)/2.2,1,22)); L=np.zeros((H,W,4),np.float32)
+    for q in ([t] if n==1 else np.linspace(a,b,n)): u=setup(q); L+=render(u[0],u[1],u[2],(H,W),u[3])[0]/n
+    x,y,st=setup(t)[4:]; A=L[...,3]; inn=cv2.GaussianBlur(cv2.erode(A,np.ones((3,3))),(0,0),max(1.6,st/300)); return L,np.clip(A-inn,0,1)*A,x,y,st
 def frame(f):
+    A=np.zeros((H,W),np.float32)
     t=f/FPS; flick=.86+.14*np.sin(t*21)+.09*np.sin(t*33.7+1)
     jx=jy=0.
     for h0,amp,dc in((LAND,17,7),(HIT,9,9)):
@@ -108,7 +114,7 @@ def frame(f):
         sh=np.exp(-((XX-x)/(st*.26*(1+air*.5)))**2-((YY-shy)/(st*.030*(1+air)))**2); c*=(1-op*.75*(1-.65*air)*sh)[...,None]
         if t>LAND-.2 or t<LEAP: rf=floor(L2,min(y+2,H-2),.30,.8)*mk; rf*=(YY>y)[...,None]; c=c*(1-np.clip(rf[...,3:],0,1)*op)+rf[...,:3]*op
         c=over(c,L2,op)
-        c+=np.minimum(R,1)[...,None]*np.array([.05,.55,2.6],np.float32)*(.30+.70*ss(LEAP-.2,LEAP+.3,t))*op*flick*1.0*gl**1.2
+        c+=np.minimum(R,1)[...,None]*np.array([.05,.55,2.6],np.float32)*(.22+.30*ss(LEAP-.2,LEAP+.3,t))*op*flick*gl**1.2
         # 뛰어나올 때 몸에서 불꼬리
         w=ss(LEAP-.02,LEAP+.10,t)*(1-ss(LAND-.30,LAND+.03,t))
         if w>0:
@@ -116,15 +122,15 @@ def frame(f):
             for j in range(1,15):
                 z=1-.028*j; M=np.float32([[z,0,(1-z)*250/1],[0,z,(1-z)*190]]); wob=np.sin(j*.9+t*13)*j*.5; M[0,2]+=wob; acc=np.maximum(acc,cv2.warpAffine(sm,M,(480,270))*(1-j/15)**1.1)
             nz_=cv2.resize(np.clip(smp(B,max(t-.9,0))*1.7,0,1.4),(480,270)); acc=cv2.GaussianBlur(acc*nz_,(0,0),1.5); tr=fire(cv2.resize(np.minimum(acc,1.1),(W,H),interpolation=cv2.INTER_CUBIC).clip(0))
-            c+=tr*(w*.55)*(1-A[...,None]*.85)
+            c+=tr*(w*.55)*(1-A[...,None]*.98)
     # 뚫고 나오는 순간: 불티 폭발
     if LEAP-.02<t<LEAP+1.2:
         q=tau(t)-LEAP+max(0,t-LEAP)*.35; bu=np.zeros((H,W,3),np.float32)
         for i in range(nz):
-            if q<ZL[i]: d=60+ZV[i]*(1-np.exp(-q*2.2))/2.2; vv=ZV[i]*np.exp(-q*2.2)*.05; ca,sa=np.cos(ZA[i]),np.sin(ZA[i]); streak(bu,950+ca*d*1.25,600+sa*d*.85+160*q*q,ca*vv,sa*vv,ZR[i],(1-q/ZL[i])**1.1)
-        c+=bu
+            if q<ZL[i]: d=ZD[i]+ZV[i]*(1-np.exp(-q*2.2))/2.2; vv=ZV[i]*np.exp(-q*2.2)*.05; ca,sa=np.cos(ZA[i]),np.sin(ZA[i]); streak(bu,950+ca*d*1.25,600+sa*d*.85+160*q*q,ca*vv,sa*vv,ZR[i],(1-q/ZL[i])**1.1)
+        c+=bu*(1-.9*A[...,None])
     # 앞 불길
-    Tf=big(smp(F,t),1.2,1.10+.32*ss(2.1,2.9,t),H+30+120*ss(2.7,3.4,t))*(1-ss(LAND-.45,LAND-.02,t)); ff=fire(np.minimum(Tf,1.2))*.80*(1+fl); al=np.clip(Tf*1.5-.12,0,.88)[...,None]; c=c*(1-al)+ff
+    Tf=big(smp(F,t),1.2,1.10+.32*ss(2.1,2.9,t),H+30+120*ss(2.7,3.4,t))*(1-ss(LAND-.45,LAND-.02,t)); ff=fire(np.minimum(Tf,1.2))*.80*(1+fl); kf=(1-.96*A*ss(1.42,1.86,t))[...,None]; ff=ff*kf; al=np.clip(Tf*1.5-.12,0,.88)[...,None]*kf; c=c*(1-al)+ff
     # 착지 충격: 바닥 물결 · 불티 · 물안개
     if t>LAND:
         q=t-LAND; x0,y0=790,985; rr=90+1500*(1-np.exp(-q*2.1)); D=np.sqrt((XX-x0)**2+((YY-y0)/.17)**2); wv=np.exp(-((D-rr)/(26+60*q))**2)*np.exp(-q*3.4)*ss(HZ+4,HZ+70,YY)*(1-.95*A); c+=wv[...,None]*np.array([.10,.55,1.7],np.float32)*.85
@@ -132,7 +138,7 @@ def frame(f):
         if q<1.3:
             bu=np.zeros((H,W,3),np.float32)
             for i in range(ng):
-                if q<GL[i]: ca,sa=np.cos(GA[i]),np.sin(GA[i])*.62; e=np.exp(-q*2.4); d=105+GV[i]*(1-e)/2.4; streak(bu,x0+ca*d*1.2,y0+sa*d+620*q*q,ca*GV[i]*e*.04,sa*GV[i]*e*.04+1240*q*.03,GR[i],(1-q/GL[i])**1.1)
+                if q<GL[i]: ca,sa=np.cos(GA[i]),np.sin(GA[i])*.62; e=np.exp(-q*2.4); d=GD[i]+GV[i]*(1-e)/2.4; streak(bu,x0+ca*d*1.2,y0+sa*d+620*q*q,ca*GV[i]*e*.04,sa*GV[i]*e*.04+1240*q*.03,GR[i],(1-q/GL[i])**1.1)
             c+=bu
         if q<1.6:
             m=np.zeros((135,240),np.float32); r2=np.random.default_rng(9)
@@ -167,7 +173,7 @@ def frame(f):
 if __name__=='__main__':
     if sys.argv[1]=='t':
         L=[int(x) for x in sys.argv[2].split(',')]; k=int(sys.argv[3])
-        for f in L[k::4]: cv2.imwrite(f'p{f:04d}.png',frame(f))
+        for f in L[k::4]: cv2.imwrite((sys.argv[4] if len(sys.argv)>4 else 'p')+f'{f:04d}.png',frame(f))
     else:
         k=int(sys.argv[2]); os.makedirs('fr',exist_ok=True)
         for f in range(k,N,4): cv2.imwrite(f'fr/f{f:04d}.png',frame(f),[cv2.IMWRITE_PNG_COMPRESSION,1])
