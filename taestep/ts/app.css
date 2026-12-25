@@ -1018,3 +1018,9 @@ body.home .dev td:first-child { width: 76px; white-space: nowrap; }
 body.home .dev td:first-child::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: currentColor; vertical-align: 1px; }
 body.home .dev .ok td:first-child { color: #9A9A9A; } body.home .dev .warn td:first-child { color: #F0863A; } body.home .dev .no td:first-child { color: #FF9B8A; }
 body.home .dev textarea { margin-top: 0; border-radius: 8px; border-color: rgba(221, 221, 219, .18); background: #161718; color: #C7C7C7; }
+
+/* 발표 조작 줄(2026-12-25 정기 개선 4회): 유리 흐림 · 큰 그림자 · 위쪽 빛 줄을 빼고 평평한 판으로, 터치 화면의 단추는 40px */
+body.play .play-bar { background: #1B1B1C; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 4px 14px rgba(0, 0, 0, .4); }
+body.play .play-bar::before { content: none; }
+@media (pointer: coarse) { body.play .play-bar button { min-width: 40px; height: 40px; } }
+@media (pointer: coarse) and (max-width: 480px) { body.play .play-bar { gap: 0; padding: 5px 4px; } body.play .play-bar button { padding: 0 5px; } body.play .play-bar i { margin: 0 1px; } body.play .play-bar .pg { padding: 0 1px; } }
