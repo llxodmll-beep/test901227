@@ -327,7 +327,9 @@ def shade(kind, x, y, w, h, **k):
 
 def bleed(name, box):
     """전면 장: 현장 그림이 화면 전체에 보이고, 글이 놓이는 왼쪽만 어두워진다(2026-12-25 — 전에는 흰 받침이 그림을 가렸다)"""
-    e = plate(name + '-n', kb='zoom-in'); bx = NBOX
+    if name == 'after':   # 진압 뒤: 조각을 붙인 판은 펌프차 꼬리가 잘려 있어(2026-12-25 사용자 지적) 한 장으로 그린 그림을 그대로 쓴다
+        e = plate('after'); e['src'] = 'media/firstin-g-after-f.jpg'; bx = (0, 0, 1920, 1080)
+    else: e = plate(name + '-n', kb='zoom-in'); bx = NBOX
     e.update(x=bx[0], y=bx[1], w=bx[2], h=bx[3], fit='fill'); e.pop('kb'); e.pop('kbSpeed'); e.pop('kbAmt')
     x1 = box[0] + box[2]
     return [e, shade('left', 0, 0, round(x1 * 1.42), 1080)]
@@ -619,9 +621,10 @@ RED_ = '#D9342B'
 def _plates_move(shot, n):
     if shot == 'enroute':
         P, Tk, sl = (790, 765), (1330, 604), -.33
+        BEND = [(2380, 540), (2150, 520), (1960, 514), (1800, 526), (1600, 556)]      # 오른쪽 길에서 나와 굽은 길을 따라 들어온다(집을 뚫고 나오던 것을 2026-12-25 고침)
         e = [splate('road2')]
-        e += [spr('tank-c', *Tk, sc=1.15, frm=along(Tk, 900, sl), delay=1.5, dur=4.6, ease='out', exit=n, exitAnim='none'),
-              spr('pump-c', *P, sc=1.15, frm=along(P, 1150, sl), delay=.5, dur=4.6, ease='out', exit=n, exitAnim='none', sfx='siren', sfxVol=.5, sfxDur=6)]
+        e += [spr('tank-c', *Tk, sc=1.15, frm=BEND, delay=1.9, dur=4.6, ease='out', exit=n, exitAnim='none'),
+              spr('pump-c', *P, sc=1.15, frm=BEND + [(1330, 604), (1060, 684)], delay=.5, dur=5.4, ease='out', exit=n, exitAnim='none', sfx='siren', sfxVol=.5, sfxDur=6)]
         # 마지막 클릭: 현장으로 다시 출발(길 따라 화면 밖으로)
         e += [spr('tank-c', *along(Tk, -1500, sl), sc=1.15, frm=Tk, step=n, delay=.7, dur=5.0, ease='in'),
               spr('pump-c', *along(P, -1000, sl), sc=1.15, frm=P, step=n, delay=0, dur=4.4, ease='in', sfx='siren', sfxVol=.5, sfxDur=6, sfxDir='out')]
@@ -795,7 +798,7 @@ def _plates_move(shot, n):
 
 
 MVNOTE = dict(
-    enroute='장이 열리면 펌프차 · 물탱크차가 도로를 달려 들어온다(약 6초, 클릭 없이). 클릭 3에 두 대가 현장 쪽으로 다시 달려 나간다.',
+    enroute='장이 열리면 펌프차 · 물탱크차가 오른쪽 굽은 길을 따라 돌아 들어온다(약 6초, 클릭 없이). 클릭 3에 두 대가 현장 쪽으로 다시 달려 나간다.',
     declare='장이 열리면 펌프차 · 물탱크차가 빌라 앞에 차례로 들어와 선다(약 6초). 클릭 1에 진압대원과 현장지휘관이 걸어 나오고, A방면과 B방면 모서리 길가에 임시의료소와 구급차가 자리 잡는다(평가표에는 없는 배경 요소). 클릭 2에 지휘권 선언 그림으로 넘어간다.',
     sizeup='장이 열리면 현장지휘관이 차에서 걸어 나와 자리에 선다(약 3초). 클릭 2에 방면 글자와 함께 B방면 골목의 전기차가 돋보기로 뜬다(하늘색 전기차 번호판 — 번호는 가상). 전기차는 상황평가에서 놓치기 쉬운 것을 보여 주려고 넣은 배경 요소이며, 평가표 세부지표에 적혀 있는 것은 아니다.',
     strategy='클릭 1에 진압대원 2명이 출입구로 걸어간 뒤 건물 안(단면)으로 넘어가 계단으로 3층까지 올라가 물을 뿌린다(약 15초). 클릭 2에 불이 커지고 진입조가 계단으로 물러난다. 단면은 설명용 가상 구조다.',
@@ -1480,7 +1483,7 @@ for _s in SL:
     if _s['id'] == 'cover' or _s['id'].startswith('sc-') or _s['id'] == 'scenario': continue
     noir(_s)
 # 해 질 녘(2026-12-25 사용자 결정): 현장 그림을 저녁 판으로 바꾼다. -e = 3차 보완 판(전기차 · 임시의료소까지 심은 것, cut/r3_bake.py), 없으면 -d(cut/dusk.py). 평가실 · 상황실은 실내라 그대로
-REN = {'handover': 'handover2', 'handover-n': 'handover2-n', 'qa': 'evalroom2'}
+REN = {'request-nw': 'request2-nw', 'handover': 'handover2', 'handover-n': 'handover2-n', 'qa': 'evalroom2'}
 for _s in SL:
     for _e in _s['els']:
         m = re.match(r'media/firstin-g-(.+)\.(jpg|png)$', str(_e.get('src', '')))
