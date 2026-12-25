@@ -361,13 +361,13 @@ D.add(item("e-amb", "05 구급 · 다수사상자", "119 구급차 — 형광연
            "a Korean 119 ambulance van: lime yellow-green lower body, white upper body and high roof, a red stripe with a heartbeat line along the side, red italic 119, red light bar",
            "주황 = 진압 · 구조, 형광연두 = 구급 — 차 색만으로 역할이 갈린다",
            "[그림] 다수사상자 장면 1번(도착)에서 오려 냄.\n[기준] 사진 레퍼런스 26장: 현행 색 · 띠 · 표식은 「119구급차 제작규격」(2020) 확인 필요. 이 그림의 배색은 기존 교안의 블로그 사진(형광연두 · 흰색)과 같은 계열이다.\n[확인 필요] 심전도 선 · 새매 표식의 정확한 모양과 자리."))
-D.add(item("e-medic", "05 구급 · 다수사상자", "구급대원 — 흰 헬멧 · 주황과 남색 · 등에 119", M + "e-medics.jpg",
+D.add(item("e-medic", "05 구급 · 다수사상자", "구급대원 — 흰 헬멧 · 주황과 남색 · 등에 119", M + "obj-p-medic.jpg",
            "두 명이 한 조. 가방을 들고 뛰거나, 무릎을 꿇고 처치한다.",
            [("헬멧", NAVY, "흰색 안전모형 — 방화헬멧과 모양이 다르다"), ("상의", ORG, "주황 몸판 + 남색 어깨 · 옆판, 등에 흰 119"),
             ("하의", NAVY, "남색 바지 · 검정 신발, 흰 장갑"), ("손", RED, "빨간 구급가방 · 검정 장비 가방")],
            "Korean 119 paramedics: WHITE safety helmet, orange jacket with dark navy shoulder yoke and side panels, white 119 on the navy upper back, navy trousers, white medical gloves, carrying a red medical bag",
            "흰 헬멧이면 구급 — 방화복 대원 · 청록 지휘관과 섞여 있어도 바로 찾는다",
-           "[그림] 다수사상자 장면 1번에서 오려 냄.\n[기준] 사진 레퍼런스 145장: 구급대원 헬멧 = 흰색(소방청 2021) · 흰색 안전모형(그림 기준). 상의는 기동복 배색(주황 + 남색)과 같다.\n[확인 필요] 구급대원의 현장 복장(감염보호복 · 구급 조끼 등)은 상황에 따라 다르다 — 실제 사진으로 대조.", imgw=760))
+           "[그림] Codex $imagegen 으로 새로 받은 구급대원 2명(앞 · 뒤, 2026-12-25) — 그전의 장면에서 오린 컷은 머리가 잘리고 흐려서 바꿨다.\n[기준] 사진 레퍼런스 145장: 구급대원 헬멧 = 흰색(소방청 2021) · 흰색 안전모형(그림 기준). 상의는 기동복 배색(주황 + 남색)과 같다.\n[확인 필요] 구급대원의 현장 복장(감염보호복 · 구급 조끼 등)은 상황에 따라 다르다 — 실제 사진으로 대조.", imgw=760))
 TRI = [("e-red", "긴급", "#C8372D", "빨강 — 구급대원이 붙어 처치한다"), ("e-yellow", "응급", "#D9A400", "노랑 — 은박 보온포를 두르고 앉아 대기"),
        ("e-green", "비응급", "#2E7D4F", "초록 — 스스로 걷고 서 있다"), ("e-black", "사망", "#2B2B2E", "검정 — 회색 덮개만, 사람 모습은 그리지 않는다")]
 @D.add
