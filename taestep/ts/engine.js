@@ -316,11 +316,12 @@ const TS = (() => {
   /* countdown(2026-12-15): 생각할 시간을 재는 초시계 — sec 초(기본 10)부터 0까지, 둘레 띠가 줄어든다. 요소가 나타나는 클릭(step, 또는 at)에 시작하고, 그 앞 클릭으로 돌아가면 처음으로.
      마지막 3초는 붉게, 0이 되면 「끝」 표시. snd 면 마지막 3초 째깍 + 끝 소리. 편집 화면 · 미리보기 그림에서는 시작 숫자 그대로 */
   WG.countdown = {
+    txt: (c, k) => c.mmss ? Math.floor(k / 60) + ':' + String(k % 60).padStart(2, '0') : String(k),   /* mmss: 쉬는 시간처럼 긴 시계는 분:초로 · look:'dark' 는 어두운 장용 */
     html(e) { const s = Math.max(1, Math.min(3600, Math.round(+e.sec || 10)));
-      return `<div class="wcd"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="wcd-bg" cx="100" cy="100" r="90"/><circle class="wcd-ring" cx="100" cy="100" r="90" pathLength="100"/></svg><div class="wcd-n"><b>${s}</b><span>${E(e.unit || '초')}</span></div></div>`; },
+      return `<div class="wcd${e.mmss ? ' mmss' : ''}${e.look === 'dark' ? ' dk' : ''}"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="wcd-bg" cx="100" cy="100" r="90"/><circle class="wcd-ring" cx="100" cy="100" r="90" pathLength="100"/></svg><div class="wcd-n"><b>${WG.countdown.txt(e, s)}</b><span>${E(e.unit || '초')}</span></div></div>`; },
     stop(n) { if (n._cdRaf) cancelAnimationFrame(n._cdRaf); n._cdRaf = 0; },
     show(n, c, left) { const s = Math.max(1, Math.round(+c.sec || 10)); const b = n.querySelector('.wcd-n b'), r = n.querySelector('.wcd-ring'); const k = Math.ceil(left - 1e-6);
-      if (b && b.textContent !== String(k)) { b.textContent = k; if (n._cdOn && c.snd && k > 0 && k <= 3) sfx('tick', .6); }
+      const tx = WG.countdown.txt(c, k); if (b && b.textContent !== tx) { b.textContent = tx; if (n._cdOn && c.snd && k > 0 && k <= 3) sfx('tick', .6); }
       if (r) r.style.strokeDashoffset = String(100 * (1 - left / s)); n.classList.toggle('warn', left > 0 && left <= 3); },
     sync(n, c, step) { const at = Math.max(0, Math.round(+(c.at != null ? c.at : c.step) || 0)); const s = Math.max(1, Math.round(+c.sec || 10)); const W = WG.countdown;
       if (!n.closest || !n.closest('.ts-live')) return;

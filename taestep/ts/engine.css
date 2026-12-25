@@ -257,6 +257,7 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 .ts-embed-ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: rgba(0, 0, 0, .35); color: #fff; font-size: 30px; text-align: center; }
 .ts-embed-ph b { width: 110px; height: 110px; border-radius: 50%; background: #F03; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 46px; padding-left: 8px; }
 .ts-embed video, .ts-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; object-fit: contain; }
+.ts-embed-snd { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); padding: 20px 34px; border: 0; border-radius: 10px; background: #F8F8F6; color: #121314; font-family: inherit; font-size: 32px; font-weight: 800; line-height: 1.3; cursor: pointer; z-index: 3; }
 .ts-embed-wait { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px; background: rgba(0, 0, 0, .7); color: #fff; font-size: 26px; text-align: center; }
 .ts-live .ts-el.has-link, .ts-live .ts-el-embed { cursor: pointer; }
 .ts-slide.is-bare > .ts-foot, .ts-slide.is-bare > .ts-prog, .ts-slide.is-bare .ts-bg-fx { display: none; }
@@ -632,6 +633,10 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .wg-countdown.warn .wcd-n b { color: #FF5A4D; animation: wcd-beat 1s ease-in-out infinite; }
 .wg-countdown.end .wcd-ring { stroke: color-mix(in srgb, var(--fg) 16%, transparent); }
 .wg-countdown.end .wcd-n b { color: var(--muted); }
+.wg-countdown .wcd.mmss .wcd-n b { font-size: 34cqh; }
+.wg-countdown .wcd.dk .wcd-bg { fill: rgba(11, 17, 33, .82); stroke: rgba(255, 255, 255, .2); }
+.wg-countdown .wcd.dk .wcd-n b { color: #fff; }
+.wg-countdown .wcd.dk .wcd-n span { color: #C3CBDB; }
 @keyframes wcd-beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.12); } }
 .wg-gauge .wg-gsvg { overflow: visible; display: block; }
 .wg-gauge .wg-ndl, .wg-gauge .wg-ndl-q { transform-origin: 200px 200px; transform-box: view-box; }
