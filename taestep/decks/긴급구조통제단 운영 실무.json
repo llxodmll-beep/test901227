@@ -12,7 +12,7 @@
  "org": "인천소방학교 지휘역량강화센터",
  "footer": "긴급구조통제단 운영 실무 — 현장지휘관이 알아야 할 것",
  "created": "2026-12-02T15:49:35.000Z",
- "modified": "2026-12-25T02:55:40.000Z",
+ "modified": "2026-12-25T04:09:18.000Z",
  "bg": {
   "src": "media/tongje-base.jpg",
   "motion": "none",
@@ -11584,7 +11584,7 @@
      "y": 762,
      "w": 600,
      "h": 100,
-     "html": "단계가 아니라 필요로 판단합니다 — 여러 기관의 자원과 활동을 통합 지휘해야 하는가.",
+     "html": "<span style=\"color:#FFB183;font-weight:800\">단계가 아니라 필요로 판단합니다</span><br><span style=\"font-weight:500;font-size:28px\">여러 기관의 자원과 활동을 통합 지휘해야 하는가</span>",
      "fs": 32,
      "color": "#FFFFFF",
      "weight": 600,
