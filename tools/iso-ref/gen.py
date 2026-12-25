@@ -478,7 +478,7 @@ D.add(grid("k-bg", "07 배경", "빈 배경 여섯 — 차와 사람을 지운 �
     [(MM + "firstin-g-street.jpg", "빌라 앞 빈 도로", SC), (MM + "firstin-g-road.jpg", "출동 길 빈 도로", SC), (MM + "firstin-g-cmd0.jpg", "지휘관만 지운 판", SC),
      (MM + "firstin-g-street-w.jpg", "넓힌 판 · 빈 거리", {}), (MM + "firstin-g-cmd-w.jpg", "넓힌 판 · 지휘", {}), (MM + "firstin-g-entry-w.jpg", "넓힌 판 · 진입", {})], 3,
     "배경은 한 번 받아 두고 — 움직이는 것(차 · 사람 · 불)은 조각으로 얹어 옮긴다",
-    FI + "\n[쓰는 법] 윗줄 = 1920×1080(왼쪽 40% 비움, 칸에는 오른쪽을 키워 보임). 아랫줄 = 3840×2160 넓힌 판 — 카메라를 당기거나 옮기는 장에 쓴다.\n[판단] 차 · 사람을 지운 판은 지운 자리에 흔적이 남을 수 있다 — 조각을 얹어 가린다."))
+    FI + "\n[쓰는 법] 윗줄 = 1920×1080(왼쪽 40% 비움). 아랫줄 = 3840×2160 넓힌 판 — 카메라를 당기거나 옮기는 장에 쓴다.\n[판단] 차 · 사람을 지운 판은 지운 자리에 흔적이 남을 수 있다 — 조각을 얹어 가린다."))
 D.add(grid("k-cut", "07 배경 · 단면", "건물 속을 보여 줄 때는 단면 판 — 겉 → 유리벽 → 걷어 낸 벽",
     [(MM + "firstin-g-cut.jpg", "단면 · 유리벽", SC), (MM + "firstin-g-cutz.jpg", "단면 확대 · 방과 계단", {}), (MM + "firstin-g-cutz2.jpg", "단면 · 층별 불과 사람", {}),
      (MM + "firstin-g-entry-top.png", "건물 윗부분(덮개)", dict(fit="contain")), (MM + "firstin-g-front.jpg", "정면 판(표지)", {}), (MM + "firstin-g-qa.jpg", "평가실", dict(px=85, zoom=1.5, py=60))], 3,
@@ -633,6 +633,17 @@ def codex_md():
           "- 구급: 구급차는 형광연두 + 흰색(주황 아님), 구급대원은 흰 헬멧 + 주황 · 남색 상의. 분류표 · 깔개에 글자 없음, 깔개 색 순서 빨강 · 노랑 · 초록 · 검정",
           "- 품목 그림은 대상 하나만, 장면 컷(key 가 d-s- 로 시작)은 왼쪽 40% 가 비어 있고 건물이 기준 그림과 같은가", ""]
     open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "codex-지시문.md"), "w", encoding="utf-8").write("\n".join(L))
+
+# 장마다 다시 만든 그림(recrop.py · whole.py)이 있으면 그 장에서만 바꿔 쓴다: iso/s-<장 id>-<원본 이름>.jpg (2026-12-25 흐리거나 잘린 그림)
+_slide = D.slide
+def slide(sid, els, *a, **k):
+    for e in els:
+        s = e.get("src") or ""; n = M + "s-%s-%s.jpg" % (sid, os.path.basename(s).rsplit(".", 1)[0])
+        if s.startswith("media/") and os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "taestep", n)): 
+            e["src"] = n; e["fit"] = "cover"; [e.pop(z, 0) for z in ("zoom", "px", "py")]                          # 칸에 맞춰 만든 그림이라 확대하지 않는다
+        elif sid in ("d-use", "e-wait", "k-scene") and ("-s-" in s or "firstin-g-" in s): e.pop("zoom", 0); e["px"] = 100        # 장면은 오른쪽 60% — 오른쪽이 잘리지 않게
+    return _slide(sid, els, *a, **k)
+D.slide = slide
 
 if __name__ == "__main__":
     D.save(audience="교안 · 이미지 제작(본인 · 팀 참고)", folder="레퍼런스")

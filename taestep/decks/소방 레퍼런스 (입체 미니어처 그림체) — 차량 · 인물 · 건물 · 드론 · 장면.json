@@ -310,7 +310,7 @@
      "y": 260,
      "w": 800,
      "h": 396,
-     "src": "media/iso/c-pump.jpg",
+     "src": "media/iso/s-two-c-pump.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -2221,7 +2221,7 @@
      "y": 242,
      "w": 830,
      "h": 620,
-     "src": "media/iso/c-pump-run.jpg",
+     "src": "media/iso/s-sec-v-c-pump-run.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -2377,7 +2377,7 @@
      "y": 242,
      "w": 740,
      "h": 620,
-     "src": "media/iso/c-pump.jpg",
+     "src": "media/iso/s-v-pump-c-pump.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -2775,7 +2775,7 @@
      "y": 242,
      "w": 740,
      "h": 620,
-     "src": "media/iso/c-tank-run.jpg",
+     "src": "media/iso/s-v-tank-c-tank-run.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -3173,7 +3173,7 @@
      "y": 242,
      "w": 800,
      "h": 620,
-     "src": "media/iso/c-cmdcar.jpg",
+     "src": "media/iso/s-v-cmd-c-cmdcar.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -4148,7 +4148,7 @@
      "y": 242,
      "w": 830,
      "h": 620,
-     "src": "media/iso/c-handover.jpg",
+     "src": "media/iso/s-sec-p-c-handover.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -6256,7 +6256,7 @@
      "y": 242,
      "w": 830,
      "h": 620,
-     "src": "media/iso/c-bldg.jpg",
+     "src": "media/iso/s-sec-b-c-bldg.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -6414,7 +6414,7 @@
      "y": 242,
      "w": 526,
      "h": 346,
-     "src": "media/iso/c-far.jpg",
+     "src": "media/iso/s-fire-c-far.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -6481,7 +6481,7 @@
      "y": 242,
      "w": 526,
      "h": 346,
-     "src": "media/iso/c-fire.jpg",
+     "src": "media/iso/s-fire-c-fire.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -6548,7 +6548,7 @@
      "y": 242,
      "w": 526,
      "h": 346,
-     "src": "media/iso/c-burnt.jpg",
+     "src": "media/iso/s-fire-c-burnt.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -7338,7 +7338,7 @@
      "y": 242,
      "w": 382,
      "h": 234,
-     "src": "media/iso/objz-d-m300.jpg",
+     "src": "media/iso/s-d-fleet-objz-d-m300.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -7386,7 +7386,7 @@
      "y": 242,
      "w": 382,
      "h": 234,
-     "src": "media/iso/objz-d-m30t.jpg",
+     "src": "media/iso/s-d-fleet-objz-d-m30t.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -7434,7 +7434,7 @@
      "y": 242,
      "w": 382,
      "h": 234,
-     "src": "media/iso/objz-d-m4t.jpg",
+     "src": "media/iso/s-d-fleet-objz-d-m4t.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -7482,7 +7482,7 @@
      "y": 242,
      "w": 382,
      "h": 234,
-     "src": "media/iso/objz-d-m200.jpg",
+     "src": "media/iso/s-d-fleet-objz-d-m200.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -7530,7 +7530,7 @@
      "y": 574,
      "w": 382,
      "h": 234,
-     "src": "media/iso/objz-d-mini4.jpg",
+     "src": "media/iso/s-d-fleet-objz-d-mini4.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -7578,7 +7578,7 @@
      "y": 574,
      "w": 382,
      "h": 234,
-     "src": "media/iso/objz-d-avata2.jpg",
+     "src": "media/iso/s-d-fleet-objz-d-avata2.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -7626,7 +7626,7 @@
      "y": 574,
      "w": 382,
      "h": 234,
-     "src": "media/iso/objz-d-elios.jpg",
+     "src": "media/iso/s-d-fleet-objz-d-elios.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -7674,7 +7674,7 @@
      "y": 574,
      "w": 382,
      "h": 234,
-     "src": "media/iso/objz-d-pilot.jpg",
+     "src": "media/iso/s-d-fleet-objz-d-pilot.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -7884,7 +7884,7 @@
      "y": 242,
      "w": 296,
      "h": 234,
-     "src": "media/iso/objz-d-eq1.jpg",
+     "src": "media/iso/s-d-use-objz-d-eq1.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -7932,7 +7932,7 @@
      "y": 242,
      "w": 296,
      "h": 234,
-     "src": "media/iso/objz-d-eq2.jpg",
+     "src": "media/iso/s-d-use-objz-d-eq2.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -7980,7 +7980,7 @@
      "y": 242,
      "w": 296,
      "h": 234,
-     "src": "media/iso/objz-d-eq3.jpg",
+     "src": "media/iso/s-d-use-objz-d-eq3.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -8028,7 +8028,7 @@
      "y": 242,
      "w": 296,
      "h": 234,
-     "src": "media/iso/objz-d-eq4.jpg",
+     "src": "media/iso/s-d-use-objz-d-eq4.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -8080,7 +8080,8 @@
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
-     "delay": 0.24
+     "delay": 0.24,
+     "px": 100
     },
     {
      "id": "cn-348",
@@ -8128,7 +8129,8 @@
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
-     "delay": 0.3
+     "delay": 0.3,
+     "px": 100
     },
     {
      "id": "cn-351",
@@ -8176,7 +8178,8 @@
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
-     "delay": 0.36
+     "delay": 0.36,
+     "px": 100
     },
     {
      "id": "cn-354",
@@ -8224,7 +8227,8 @@
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
-     "delay": 0.42
+     "delay": 0.42,
+     "px": 100
     },
     {
      "id": "cn-357",
@@ -8272,7 +8276,8 @@
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
-     "delay": 0.48
+     "delay": 0.48,
+     "px": 100
     },
     {
      "id": "cn-360",
@@ -8320,7 +8325,8 @@
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
-     "delay": 0.54
+     "delay": 0.54,
+     "px": 100
     },
     {
      "id": "cn-363",
@@ -8979,7 +8985,7 @@
      "y": 242,
      "w": 830,
      "h": 620,
-     "src": "media/iso/e-red.jpg",
+     "src": "media/iso/s-sec-e-e-red.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -9135,7 +9141,7 @@
      "y": 242,
      "w": 740,
      "h": 620,
-     "src": "media/iso/e-amb.jpg",
+     "src": "media/iso/s-e-amb-e-amb.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -9932,7 +9938,7 @@
      "y": 242,
      "w": 384,
      "h": 310,
-     "src": "media/iso/e-red.jpg",
+     "src": "media/iso/s-triage-e-red.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -9999,7 +10005,7 @@
      "y": 242,
      "w": 384,
      "h": 310,
-     "src": "media/iso/e-yellow.jpg",
+     "src": "media/iso/s-triage-e-yellow.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -10066,7 +10072,7 @@
      "y": 242,
      "w": 384,
      "h": 310,
-     "src": "media/iso/e-green.jpg",
+     "src": "media/iso/s-triage-e-green.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -10133,7 +10139,7 @@
      "y": 242,
      "w": 384,
      "h": 310,
-     "src": "media/iso/e-black.jpg",
+     "src": "media/iso/s-triage-e-black.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -10382,7 +10388,7 @@
      "y": 242,
      "w": 526,
      "h": 232,
-     "src": "media/iso/e-tent.jpg",
+     "src": "media/iso/s-eprops-e-tent.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -10430,7 +10436,7 @@
      "y": 242,
      "w": 526,
      "h": 232,
-     "src": "media/iso/e-load.jpg",
+     "src": "media/iso/s-eprops-e-load.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -10478,7 +10484,7 @@
      "y": 242,
      "w": 526,
      "h": 232,
-     "src": "media/iso/e-carry.jpg",
+     "src": "media/iso/s-eprops-e-carry.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -10526,7 +10532,7 @@
      "y": 568,
      "w": 526,
      "h": 232,
-     "src": "media/iso/e-guide.jpg",
+     "src": "media/iso/s-eprops-e-guide.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -10574,7 +10580,7 @@
      "y": 568,
      "w": 526,
      "h": 232,
-     "src": "media/iso/e-roll.jpg",
+     "src": "media/iso/s-eprops-e-roll.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -10622,7 +10628,7 @@
      "y": 568,
      "w": 526,
      "h": 232,
-     "src": "media/iso/e-cmd.jpg",
+     "src": "media/iso/s-eprops-e-cmd.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -11451,7 +11457,8 @@
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
-     "delay": 0.24
+     "delay": 0.24,
+     "px": 100
     },
     {
      "id": "cn-495",
@@ -11499,7 +11506,8 @@
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
-     "delay": 0.3
+     "delay": 0.3,
+     "px": 100
     },
     {
      "id": "cn-498",
@@ -11547,7 +11555,8 @@
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
-     "delay": 0.36
+     "delay": 0.36,
+     "px": 100
     },
     {
      "id": "cn-501",
@@ -11595,7 +11604,8 @@
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
-     "delay": 0.42
+     "delay": 0.42,
+     "px": 100
     },
     {
      "id": "cn-504",
@@ -11799,14 +11809,11 @@
      "y": 242,
      "w": 527,
      "h": 232,
-     "src": "media/iso/mci-5-handover.jpg",
+     "src": "media/iso/s-extra-mci-5-handover.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
-     "dur": 0.6,
-     "px": 100,
-     "zoom": 1.45,
-     "py": 55
+     "dur": 0.6
     },
     {
      "id": "x-510",
@@ -11847,14 +11854,11 @@
      "y": 242,
      "w": 527,
      "h": 232,
-     "src": "media/iso/x-xvr-room.jpg",
+     "src": "media/iso/s-extra-x-xvr-room.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
-     "dur": 0.6,
-     "px": 100,
-     "zoom": 1.45,
-     "py": 55
+     "dur": 0.6
     },
     {
      "id": "x-513",
@@ -11895,14 +11899,11 @@
      "y": 242,
      "w": 527,
      "h": 232,
-     "src": "media/iso/x-terminal.jpg",
+     "src": "media/iso/s-extra-x-terminal.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
-     "dur": 0.6,
-     "px": 100,
-     "zoom": 1.45,
-     "py": 55
+     "dur": 0.6
     },
     {
      "id": "x-516",
@@ -11943,12 +11944,11 @@
      "y": 568,
      "w": 527,
      "h": 232,
-     "src": "media/iso/x-d-light.jpg",
+     "src": "media/iso/s-extra-x-d-light.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
-     "dur": 0.6,
-     "zoom": 1.5
+     "dur": 0.6
     },
     {
      "id": "x-519",
@@ -11989,12 +11989,11 @@
      "y": 568,
      "w": 527,
      "h": 232,
-     "src": "media/iso/x-d-tether.jpg",
+     "src": "media/iso/s-extra-x-d-tether.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
-     "dur": 0.6,
-     "zoom": 1.5
+     "dur": 0.6
     },
     {
      "id": "x-522",
@@ -13575,15 +13574,12 @@
      "y": 242,
      "w": 533.3333333333334,
      "h": 232,
-     "src": "media/firstin-g-street.jpg",
+     "src": "media/iso/s-k-bg-firstin-g-street.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
      "dur": 0.6,
-     "delay": 0.0,
-     "px": 100,
-     "zoom": 1.5,
-     "py": 62
+     "delay": 0.0
     },
     {
      "id": "g-584",
@@ -13626,15 +13622,12 @@
      "y": 242,
      "w": 533.3333333333334,
      "h": 232,
-     "src": "media/firstin-g-road.jpg",
+     "src": "media/iso/s-k-bg-firstin-g-road.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
      "dur": 0.6,
-     "delay": 0.05,
-     "px": 100,
-     "zoom": 1.5,
-     "py": 62
+     "delay": 0.05
     },
     {
      "id": "g-587",
@@ -13677,15 +13670,12 @@
      "y": 242,
      "w": 533.3333333333334,
      "h": 232,
-     "src": "media/firstin-g-cmd0.jpg",
+     "src": "media/iso/s-k-bg-firstin-g-cmd0.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
      "dur": 0.6,
-     "delay": 0.1,
-     "px": 100,
-     "zoom": 1.5,
-     "py": 62
+     "delay": 0.1
     },
     {
      "id": "g-590",
@@ -13728,7 +13718,7 @@
      "y": 568,
      "w": 533.3333333333334,
      "h": 232,
-     "src": "media/firstin-g-street-w.jpg",
+     "src": "media/iso/s-k-bg-firstin-g-street-w.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -13776,7 +13766,7 @@
      "y": 568,
      "w": 533.3333333333334,
      "h": 232,
-     "src": "media/firstin-g-cmd-w.jpg",
+     "src": "media/iso/s-k-bg-firstin-g-cmd-w.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -13824,7 +13814,7 @@
      "y": 568,
      "w": 533.3333333333334,
      "h": 232,
-     "src": "media/firstin-g-entry-w.jpg",
+     "src": "media/iso/s-k-bg-firstin-g-entry-w.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -13910,7 +13900,7 @@
      }
     ]
    },
-   "notes": "[그림] 「현장지휘관 실기평가표 해설」 교안을 만들며 받은 미니어처 그림(Codex $imagegen · 2026-12-25) — 그림 보관함에서 「실기평가표 해설」로 찾는다.\n[쓰는 법] 윗줄 = 1920×1080(왼쪽 40% 비움, 칸에는 오른쪽을 키워 보임). 아랫줄 = 3840×2160 넓힌 판 — 카메라를 당기거나 옮기는 장에 쓴다.\n[판단] 차 · 사람을 지운 판은 지운 자리에 흔적이 남을 수 있다 — 조각을 얹어 가린다.",
+   "notes": "[그림] 「현장지휘관 실기평가표 해설」 교안을 만들며 받은 미니어처 그림(Codex $imagegen · 2026-12-25) — 그림 보관함에서 「실기평가표 해설」로 찾는다.\n[쓰는 법] 윗줄 = 1920×1080(왼쪽 40% 비움). 아랫줄 = 3840×2160 넓힌 판 — 카메라를 당기거나 옮기는 장에 쓴다.\n[판단] 차 · 사람을 지운 판은 지운 자리에 흔적이 남을 수 있다 — 조각을 얹어 가린다.",
    "tr": "morph"
   },
   {
@@ -14034,15 +14024,12 @@
      "y": 242,
      "w": 533.3333333333334,
      "h": 232,
-     "src": "media/firstin-g-cut.jpg",
+     "src": "media/iso/s-k-cut-firstin-g-cut.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
      "dur": 0.6,
-     "delay": 0.0,
-     "px": 100,
-     "zoom": 1.5,
-     "py": 62
+     "delay": 0.0
     },
     {
      "id": "g-605",
@@ -14085,7 +14072,7 @@
      "y": 242,
      "w": 533.3333333333334,
      "h": 232,
-     "src": "media/firstin-g-cutz.jpg",
+     "src": "media/iso/s-k-cut-firstin-g-cutz.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -14133,7 +14120,7 @@
      "y": 242,
      "w": 533.3333333333334,
      "h": 232,
-     "src": "media/firstin-g-cutz2.jpg",
+     "src": "media/iso/s-k-cut-firstin-g-cutz2.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -14229,7 +14216,7 @@
      "y": 568,
      "w": 533.3333333333334,
      "h": 232,
-     "src": "media/firstin-g-front.jpg",
+     "src": "media/iso/s-k-cut-firstin-g-front.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -14277,15 +14264,12 @@
      "y": 568,
      "w": 533.3333333333334,
      "h": 232,
-     "src": "media/firstin-g-qa.jpg",
+     "src": "media/iso/s-k-cut-firstin-g-qa.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
      "dur": 0.6,
-     "delay": 0.25,
-     "px": 85,
-     "zoom": 1.5,
-     "py": 60
+     "delay": 0.25
     },
     {
      "id": "g-620",
@@ -14497,7 +14481,6 @@
      "dur": 0.6,
      "delay": 0.0,
      "px": 100,
-     "zoom": 1.5,
      "py": 62
     },
     {
@@ -14548,7 +14531,6 @@
      "dur": 0.6,
      "delay": 0.05,
      "px": 100,
-     "zoom": 1.5,
      "py": 62
     },
     {
@@ -14599,7 +14581,6 @@
      "dur": 0.6,
      "delay": 0.1,
      "px": 100,
-     "zoom": 1.5,
      "py": 62
     },
     {
@@ -14650,7 +14631,6 @@
      "dur": 0.6,
      "delay": 0.15000000000000002,
      "px": 100,
-     "zoom": 1.5,
      "py": 62
     },
     {
@@ -14701,7 +14681,6 @@
      "dur": 0.6,
      "delay": 0.2,
      "px": 100,
-     "zoom": 1.5,
      "py": 62
     },
     {
@@ -14752,7 +14731,6 @@
      "dur": 0.6,
      "delay": 0.25,
      "px": 100,
-     "zoom": 1.5,
      "py": 62
     },
     {
@@ -14803,7 +14781,6 @@
      "dur": 0.6,
      "delay": 0.30000000000000004,
      "px": 100,
-     "zoom": 1.5,
      "py": 62
     },
     {
@@ -14854,7 +14831,6 @@
      "dur": 0.6,
      "delay": 0.35000000000000003,
      "px": 100,
-     "zoom": 1.5,
      "py": 62
     },
     {
@@ -14905,7 +14881,6 @@
      "dur": 0.6,
      "delay": 0.4,
      "px": 100,
-     "zoom": 1.5,
      "py": 62
     },
     {
@@ -14956,7 +14931,6 @@
      "dur": 0.6,
      "delay": 0.45,
      "px": 100,
-     "zoom": 1.5,
      "py": 62
     },
     {
@@ -19368,7 +19342,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/c-cmdr-radio.jpg",
+     "src": "media/iso/s-k-more-c-cmdr-radio.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -19464,7 +19438,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/c-pump-b.jpg",
+     "src": "media/iso/s-k-more-c-pump-b.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -19512,7 +19486,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/c-stow.jpg",
+     "src": "media/iso/s-k-more-c-stow.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -19560,7 +19534,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/c-tank.jpg",
+     "src": "media/iso/s-k-more-c-tank.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -19704,7 +19678,7 @@
      "y": 568,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/e-kit.jpg",
+     "src": "media/iso/s-k-more-e-kit.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -19800,7 +19774,7 @@
      "y": 568,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/e-walk.jpg",
+     "src": "media/iso/s-k-more-e-walk.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -20331,8 +20305,8 @@
      "y": 242,
      "w": 540,
      "h": 566,
-     "src": "media/iso/c-cmdr.jpg",
-     "fit": "contain",
+     "src": "media/iso/s-dont-c-cmdr.jpg",
+     "fit": "cover",
      "radius": 10,
      "anim": "zoom",
      "dur": 0.6
@@ -21493,5 +21467,5 @@
    "tr": "morph"
   }
  ],
- "modified": "2026-12-25T15:37:08.000Z"
+ "modified": "2026-12-25T15:52:39.000Z"
 }
