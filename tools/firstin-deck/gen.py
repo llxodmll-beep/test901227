@@ -374,7 +374,8 @@ SPR = {'pump': (411, 319), 'tank': (391, 277), 'pump-b': (419, 278), 'tank-b': (
 
 def spr(name, cx, cy, frm=None, **k):
     """조각 하나. cx · cy = 그림(1920×1080) 안에서 멈출 자리(가운데), frm = 출발 자리 — 있으면 길 따라 움직인다."""
-    w, h = SPR[name]
+    sc = k.pop('sc', 1)
+    w, h = SPR[name][0] * sc, SPR[name][1] * sc
     sx, sy = PX0 + cx * PSC, cy * PSC
     e = {'id': _id('i'), 'type': 'image', 'x': round(sx - w * PSC / 2, 1), 'y': round(sy - h * PSC / 2, 1), 'w': round(w * PSC, 1), 'h': round(h * PSC, 1),
          'src': 'media/firstin-s-%s.png' % name, 'fit': 'contain', 'px': 50, 'py': 50, 'zoom': 1, 'mask': 'none', 'radius': 0, 'anim': 'none'}
@@ -395,6 +396,28 @@ def walker(name, to, frm, **k):
 
 
 STBY = (1985, 985)   # 후착 펌프차가 대기하는 자리(그림 오른쪽 끝)
+
+
+def ring(x, y, rgb, r=46, **k):
+    """그림 속 자리(px)에서 퍼지는 고리 — 무전 · 주목"""
+    cx, cy = PX0 + x * PSC, y * PSC
+    return S(cx - r, cy - r, 2 * r, 2 * r, 'rgba(%s,.0)' % rgb, shape='ellipse', radius=r, stroke='rgb(%s)' % rgb, sw=4, anim='fade', idle='ripple', idleC=rgb, idleP=2.0, **k)
+
+
+def sig(frm, to, col, **k):
+    """무전 신호 점 — frm 에서 to 로 날아간다(그림 px)"""
+    e = S(PX0 + to[0] * PSC - 13, to[1] * PSC - 13, 26, 26, col, shape='ellipse', radius=13, stroke='#FFFFFF', sw=3)
+    e.update(anim='path', path='M %.1f %.1f L %.1f %.1f' % (PX0 + frm[0] * PSC, frm[1] * PSC, PX0 + to[0] * PSC, to[1] * PSC), ease='out')
+    e.update(k)
+    return e
+
+
+TEALC, ORC, REDC = '22,160,170', '232,89,12', '200,69,44'
+CM = (1255, 950)   # 진입 그림에서 현장지휘관이 서는 자리(출입구 앞 도로, 호스 왼쪽)
+
+
+def cmdr_at(**k):
+    return [spr('cmdr2', *CM, sc=.8, **k)] + ptag(CM[0] / 19.2, (CM[1] - 105) / 10.8, '현장지휘관', **k)
 
 
 def along(p, d, slope):
@@ -452,16 +475,51 @@ def plates_move(shot, n):
                 + ptag(90, 57, '③ 자원대기소', TEAL, step=2, delay=.4, exit=3)
                 + [spr('pump-b', *STBY, frm=along(STBY, 620, -.2), step=3, dur=3.6, ease='out')] + ptag(90, 76, '후착 펌프차 — 대기 1단계', TEAL, step=3, delay=3.2, exit=4)
                 + ptag(87, 66, '1선 펌프', OR, step=4) + ptag(54, 60, '소화전 → 급수', TEAL, step=5))
+    if shot == 'priority':
+        # 클릭마다 우선순위가 건물 위에 차례로 찍힌다: 출입구(대원안전) → 4층(인명구조, 구조 경로 선) → 3층(화점)
+        dx, dy = pp(70.8, 57); fx, fy = pp(70.8, 30.5); wx, wy = pp(67.2, 30.5)
+        return ([splate('entry')] + cmdr_at() + [ring(1360, 700, TEALC, step=1, exit=2)] + ptag(*DOOR, '① 대원안전 — 2인 1조', TEAL, step=1)
+                + [S(dx - 4, fy, 8, dy - fy, OR, shape='rect', radius=4, anim='fade', dur=.7, step=2, exit=3),
+                   S(wx, fy - 4, fx - wx + 4, 8, OR, shape='rect', radius=4, anim='fade', dur=.5, delay=.6, step=2, exit=3),
+                   ring(1255, 325, ORC, step=2, delay=1.0, exit=3)]
+                + ptag(*FIRE4, '② 인명구조 — 4층', OR, step=2, delay=1.0)
+                + [ring(1240, 450, REDC, r=56, step=3)] + ptag(*FIRE3, '③ 화점 진압 — 3층', '#C8452C', step=3))
     if shot == 'assign':
-        return ([splate('entry')] + stby + ptag(84, 40, 'D방면 — 연소 확대 방지', OR, step=1) + ptag(*FIRE4, '효과 확인 → 직상층 조정', TEAL, step=2))
+        # 클릭 1: 무전이 후착 펌프차로 날아가고, 후착 대원 2명이 D방면으로 이동한다. 클릭 2: 결과 보고가 돌아온다
+        a1 = walker('c1', (1905, 800), (1880, 1040), step=1, delay=1.2, exit=2, exitAnim='fade'); a2 = walker('c2', (1850, 815), (1830, 1045), step=1, delay=1.7, exit=2, exitAnim='fade')
+        return ([splate('entry')] + stby + cmdr_at() + [ring(CM[0], CM[1] - 70, TEALC, step=1, exit=2), sig((CM[0], CM[1] - 70), (1860, 960), TEAL, step=1, dur=1.0, exit=2, exitAnim='fade'), a1, a2]
+                + ptag(84, 40, 'D방면 — 연소 확대 방지', OR, step=1, delay=1.0)
+                + [sig((1880, 800), (CM[0], CM[1] - 70), OR, step=2, dur=1.1), ring(1255, 325, TEALC, step=2, delay=1.0)]
+                + ptag(*FIRE4, '효과 확인 → 직상층 조정', TEAL, step=2, delay=1.0))
     if shot == 'request':
-        return ([splate('entry')] + stby + ptag(89, 57, '구급 · 구조 추가 요청', TEAL, step=1) + ptag(54, 58, '전기 · 가스 차단', INK, step=1, delay=.3)
-                + ptag(67, 22, '대응단계 발령 건의', '#C8452C', step=2))
+        # 클릭 1: 현장지휘관의 무전이 상황실로 올라간다(화면 위로). 클릭 2: 한 번 더 — 대응단계 건의
+        up = (930, 400)
+        return ([splate('entry')] + stby + cmdr_at() + [ring(CM[0], CM[1] - 70, TEALC, step=1), sig((CM[0], CM[1] - 70), up, TEAL, step=1, dur=1.3, exit=2, exitAnim='fade')]
+                + ptag(up[0] / 19.2, up[1] / 10.8 - 1.5, '상황실', INK, step=1, delay=1.2)
+                + ptag(89, 57, '구급 · 구조 추가 요청', TEAL, step=1, delay=1.4) + ptag(54, 58, '전기 · 가스 차단', INK, step=1, delay=1.7)
+                + [sig((CM[0], CM[1] - 70), up, '#C8452C', step=2, dur=1.3)] + ptag(67, 22, '대응단계 발령 건의', '#C8452C', step=2, delay=1.2))
     if shot == 'risk':
         cx, cy = pp(54, 74)
-        return ([splate('entry')] + stby + ptag(56, 42, '낙하물 — 유리 · 외장재', OR, step=1) + ptag(66, 36, '연소 확대 징후', '#C8452C', step=1, delay=.3, exit=2)
-                + [S(cx - 150, cy - 70, 300, 140, 'rgba(200,69,44,.16)', shape='ellipse', radius=70, stroke='#C8452C', sw=4, dash=1, anim='pop', step=2)]
+        # 클릭 1: 외장재 조각이 B방면 인도로 떨어진다. 클릭 2: 진입 금지 구역이 쳐지고, 거기 있던 대원이 물러난다
+        deb = []
+        for j, (a, b_, w) in enumerate([((1085, 420), (1060, 812), 20), ((1120, 470), (1125, 826), 15), ((1050, 500), (1010, 838), 17), ((1100, 440), (1085, 846), 12)]):
+            d = S(PX0 + b_[0] * PSC - w / 2, b_[1] * PSC - w / 2, w, w * .7, '#8E8A84', shape='rect', radius=2, stroke='#5E5A55', sw=1, rot=20 + 35 * j, step=1)
+            d.update(anim='path', path='M %.1f %.1f L %.1f %.1f' % (PX0 + a[0] * PSC, a[1] * PSC, PX0 + b_[0] * PSC, b_[1] * PSC), ease='in', dur=.85, delay=.5 + .28 * j)
+            deb.append(d)
+        man = (1000, 800)
+        return ([splate('entry')] + stby + cmdr_at() + [spr('c1', *man, exit=2, exitAnim='none'), walker('c1', (1165, 915), man, step=2, delay=.5, flip=True)]
+                + deb + ptag(56, 42, '낙하물 — 유리 · 외장재', OR, step=1) + ptag(66, 36, '연소 확대 징후', '#C8452C', step=1, delay=.3, exit=2)
+                + [S(cx - 150, cy - 70, 300, 140, 'rgba(200,69,44,.16)', shape='ellipse', radius=70, stroke='#C8452C', sw=4, dash=1, anim='pop', step=2), ring(CM[0], CM[1] - 70, REDC, step=2)]
                 + ptag(54, 68, '진입 금지', '#C8452C', step=2, delay=.3))
+    if shot == 'radio':
+        C0 = (1327, 850)
+        # 클릭 1: 지시(청록)가 가고 복창(주황)이 돌아온다. 클릭 3: 4층에서 우선순위보고(빨강)가 날아온다
+        return ([splate('cmd')] + ptag(*CMD, '현장지휘관')
+                + [sig(C0, (1360, 690), TEAL, step=1, dur=.9, exit=2, exitAnim='fade'), sig((1360, 690), C0, OR, step=1, dur=.9, delay=1.5, exit=2, exitAnim='fade')]
+                + ptag(70.5, 60, '지시 → 복창', TEAL, step=1, exit=2)
+                + [ring(C0[0], C0[1], TEALC, r=70, step=2, exit=3)] + ptag(57, 82, '무전 통제 — 지휘관 중심', INK, step=2, exit=3)
+                + [ring(1255, 325, REDC, step=3), sig((1255, 325), C0, '#C8452C', step=3, dur=1.1, delay=.4), ring(C0[0], C0[1], REDC, r=60, step=3, delay=1.5)]
+                + ptag(*FIRE4, '우선순위보고 — 구조대상자 발견', '#C8452C', step=3))
     if shot == 'safety':
         cx, cy = pp(79, 90)
         # 클릭 2: 후착 펌프차 대원 2명(RIT)이 출입구 옆으로 걸어가 대기한다
@@ -482,7 +540,7 @@ def plates_move(shot, n):
 
 def scene_slide(i):
     mv = plates_move(i['shot'], len(i['caps']) + (1 if i['shot'] == 'enroute' else 0)) if MOVE else None
-    MVNOTE = dict(sizeup='장이 열리면 현장지휘관이 차에서 걸어 나와 자리에 선다(약 3초).', strategy='클릭 1에 진입조 2명이 출입구로 걸어간 뒤 호스를 편 그림으로 넘어간다.', deploy='클릭 3에 후착 펌프차가 달려 들어와 화면 오른쪽 끝에 대기한다.', safety='클릭 2에 대원 2명(RIT)이 출입구 옆으로 걸어가 대기한다.', handover='클릭 1에 지휘차가 달려 들어온 뒤 인수인계 그림으로 넘어간다.')
+    MVNOTE = dict(sizeup='장이 열리면 현장지휘관이 차에서 걸어 나와 자리에 선다(약 3초).', strategy='클릭 1에 진입조 2명이 출입구로 걸어간 뒤 호스를 편 그림으로 넘어간다.', priority='클릭마다 우선순위가 건물 위에 찍힌다(출입구 고리 → 4층까지 구조 경로 선 → 3층 고리).', assign='클릭 1에 무전 점이 후착 펌프차로 날아가고 후착 대원 2명이 D방면으로 이동한다. 클릭 2에 결과 보고 점이 돌아온다.', request='클릭 1 · 2에 현장지휘관의 무전 점이 상황실(화면 위)로 올라간다.', risk='클릭 1에 외장재 조각이 떨어지고, 클릭 2에 그 자리에 있던 대원이 진입 금지 구역 밖으로 물러난다.', radio='클릭 1에 지시(청록 점)가 가고 복창(주황 점)이 돌아온다. 클릭 3에 4층에서 우선순위보고(빨강 점)가 날아온다.', deploy='클릭 3에 후착 펌프차가 달려 들어와 화면 오른쪽 끝에 대기한다.', safety='클릭 2에 대원 2명(RIT)이 출입구 옆으로 걸어가 대기한다.', handover='클릭 1에 지휘차가 달려 들어온 뒤 인수인계 그림으로 넘어간다.')
     els = (mv or plates(i['shot'])) + [T(40, 1030, 900, 36, '그림: 교육용 가상 장면 · 축척 아님', 24, MUTE, 600, anim='none')] if i['shot'] in PSHOT else [W(i['shot'])]
     els.append(S(40, 28, 1262, 88, 'rgba(255,255,255,.95)', shape='round', radius=14, stroke=LINE, sw=2, anim='none'))
     els.append(S(58, 44, 104, 56, INK, code(i), 30, '#FFFFFF', radius=10, anim='none'))
