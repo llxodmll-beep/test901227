@@ -96,6 +96,23 @@ html body .modal .sheet input:focus-visible,html body .modal .sheet textarea:foc
 @media (pointer:coarse){.tsm a,.tsm-all{min-height:40px}.tsm a{min-width:40px;justify-content:center;box-sizing:border-box}.hm-mode button{min-height:40px}}
 @media (max-width:599px){html.is-admin .tsm a{flex:none;min-height:40px;padding:0 13px}html .tsm .tsm-all{min-width:40px;min-height:40px;padding:0;justify-content:center}html.is-admin .tsm{scroll-behavior:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 .tsm.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}html.is-admin .tsm .tsm-all{position:sticky;left:0;z-index:1;background:#29292A;box-shadow:-8px 0 0 #29292A,8px 0 10px -6px rgba(0,0,0,.7)}}`; document.head.appendChild(st3);
+  const st4 = document.createElement('style'); st4.textContent = `/* 계기판(2026-12-25 사용자 요청): 메인의 눈금 링을 다른 화면에도 — ① 머리줄 아래 눈금자와 지금 메뉴를 가리키는 주황 표시 ② 실제 비율이 있는 칸의 계기(TSDial) ③ 불러오는 중 · 안내 화면의 링. 무채색 + 주황 하나, 뜻 없는 숫자는 넣지 않는다 */
+.ts-rule{position:absolute;left:0;right:0;bottom:0;height:5px;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.2) 0 1px,transparent 1px 10px) 0 100%/100% 3px no-repeat,repeating-linear-gradient(90deg,rgba(255,255,255,.34) 0 1px,transparent 1px 50px) 0 100%/100% 5px no-repeat}
+.ts-rule i{position:absolute;left:0;bottom:0;height:3px;width:0;background:#F0863A;transition:transform .35s cubic-bezier(.2,.8,.2,1),width .35s}
+.ts-dial{display:block;flex:none;overflow:visible;fill:none}.ts-dial .t{stroke:rgba(255,255,255,.26);stroke-width:2}.ts-dial .o{stroke:#F0863A;stroke-width:2.6}.ts-dial .r{stroke:rgba(255,255,255,.14);stroke-width:1.5}.ts-dial .n{stroke:#F0863A;stroke-width:5}
+.ts-has-dial{position:relative;padding-right:104px!important}.ts-has-dial>.ts-dial{position:absolute;right:16px;top:50%;margin-top:-38px;width:76px;height:76px}
+.ts-wait{display:flex!important;align-items:center;gap:14px;margin:clamp(40px,16vh,180px) auto 0!important;width:max-content;max-width:100%}.ts-wait .ts-dial{width:44px;height:44px}
+.ts-notice::before,.acc-box::before{content:'';display:block;width:64px;height:64px;margin:0 auto 14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none'%3E%3Cpath stroke='%23fff' stroke-opacity='.34' stroke-width='1.6' d='M50.0 8.0L50.0 2.0M55.5 8.4L56.3 2.4M60.9 9.4L62.4 3.6M66.1 11.2L68.4 5.7M71.0 13.6L74.0 8.4M75.6 16.7L79.2 11.9M79.7 20.3L83.9 16.1M83.3 24.4L88.1 20.8M86.4 29.0L91.6 26.0M88.8 33.9L94.3 31.6M90.6 39.1L96.4 37.6M91.6 44.5L97.6 43.7M92.0 50.0L98.0 50.0M91.6 55.5L97.6 56.3M90.6 60.9L96.4 62.4M88.8 66.1L94.3 68.4M86.4 71.0L91.6 74.0M83.3 75.6L88.1 79.2M79.7 79.7L83.9 83.9M75.6 83.3L79.2 88.1M71.0 86.4L74.0 91.6M66.1 88.8L68.4 94.3M60.9 90.6L62.4 96.4M55.5 91.6L56.3 97.6M50.0 92.0L50.0 98.0M44.5 91.6L43.7 97.6M39.1 90.6L37.6 96.4M33.9 88.8L31.6 94.3M29.0 86.4L26.0 91.6M24.4 83.3L20.8 88.1M20.3 79.7L16.1 83.9M16.7 75.6L11.9 79.2M13.6 71.0L8.4 74.0M11.2 66.1L5.7 68.4M9.4 60.9L3.6 62.4M8.4 55.5L2.4 56.3M8.0 50.0L2.0 50.0M8.4 44.5L2.4 43.7M9.4 39.1L3.6 37.6M11.2 33.9L5.7 31.6M13.6 29.0L8.4 26.0M16.7 24.4L11.9 20.8M20.3 20.3L16.1 16.1M24.4 16.7L20.8 11.9M29.0 13.6L26.0 8.4M33.9 11.2L31.6 5.7M39.1 9.4L37.6 3.6M44.5 8.4L43.7 2.4'/%3E%3Cpath stroke='%23F0863A' stroke-width='3' d='M50 14A36 36 0 0 1 81.2 32'/%3E%3Cpath stroke='%23fff' stroke-opacity='.3' stroke-width='3' d='M18.8 68A36 36 0 0 1 14 50'/%3E%3Crect x='36' y='47' width='28' height='21' rx='3' stroke='%23E4E4E0' stroke-width='3'/%3E%3Cpath d='M42 47v-7a8 8 0 0 1 16 0v7' stroke='%23E4E4E0' stroke-width='3'/%3E%3C/svg%3E") center/contain no-repeat}
+@media (prefers-reduced-motion:no-preference){.ts-wait .ts-dial .s{animation:tsDialSpin 1.6s linear infinite;transform-origin:50px 50px}.ts-dial .o{animation:tsDialOn .7s cubic-bezier(.2,.8,.2,1) both;transform-origin:50px 50px}}
+@keyframes tsDialSpin{to{transform:rotate(360deg)}}@keyframes tsDialOn{from{opacity:0;transform:rotate(-70deg)}}
+@media (max-width:1240px){.ts-has-dial{padding-right:82px!important}.ts-has-dial>.ts-dial{width:58px;height:58px;margin-top:-29px;right:14px}}
+@media (max-width:420px){.ts-has-dial{padding-right:14px!important}.ts-has-dial>.ts-dial{top:12px;right:10px;margin:0;width:40px;height:40px}}
+`; document.head.appendChild(st4);
+  /* 계기: 눈금 60칸 가운데 값만큼 주황. 값은 화면이 계산한 실제 비율(0~100)만 받는다. p 가 null 이면 불러오는 중 */
+  const tick = (i, a, b) => { const t = (i * 6 - 90) * Math.PI / 180, f = r => (50 + r * Math.cos(t)).toFixed(1) + ' ' + (50 + r * Math.sin(t)).toFixed(1); return `M${f(a)}L${f(b)}`; };
+  window.TSDial = p => { const wait = p === null, v = wait ? 9 : Math.max(0, Math.min(100, +p || 0)), k = wait ? 9 : v > 0 ? Math.max(1, Math.round(v * .6)) : 0; let on = '', off = '';
+    for (let i = 0; i < 60; i++) if (i < k) on += tick(i, 37, 48); else off += tick(i, i % 15 ? 41 : 37, 48);
+    return `<svg class="ts-dial" viewBox="0 0 100 100" aria-hidden="true"><path class="t" d="${off}"/><circle class="r" cx="50" cy="50" r="30"/>${on ? `<path class="${wait ? 'o s' : 'o'}" d="${on}"/>` : ''}</svg>`; };
   const HOME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>';
   const nav = document.createElement('nav'); nav.className = 'tsm'; nav.setAttribute('aria-label', 'TAESTEP 메뉴');
   nav.innerHTML = '<button type="button" class="tsm-all" aria-haspopup="dialog" aria-expanded="false" aria-controls="tsmSide" title="전체 메뉴 — 묶음별로 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>메뉴</span></button>'
@@ -111,6 +128,13 @@ html body .modal .sheet input:focus-visible,html body .modal .sheet textarea:foc
   const aim = () => { const on = nav.querySelector('a.on'); if (on && nav.scrollWidth > nav.clientWidth + 4) nav.scrollLeft = Math.max(0, on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2); edge(); };
   nav.addEventListener('scroll', edge, { passive: true }); addEventListener('resize', aim); addEventListener('load', () => { aim(); setTimeout(aim, 600); });
   if (window.ResizeObserver) new ResizeObserver(aim).observe(nav);
+  const rule = document.createElement('i'); rule.className = 'ts-rule'; rule.setAttribute('aria-hidden', 'true'); rule.appendChild(document.createElement('i'));
+  const mark = () => { const h = rule.parentElement; if (!h) return; const on = nav.querySelector('a.on'), m = rule.firstChild, H = h.getBoundingClientRect(), N = nav.getBoundingClientRect(), r = on && on.getBoundingClientRect();
+    if (!r || r.width < 4 || N.bottom < H.bottom - 26) { m.style.width = '0'; return; } /* 게스트에게 없는 메뉴이거나, 메뉴 줄이 머리줄 맨 아래에 있지 않으면(휴대전화의 여러 줄 머리) 표시하지 않는다 */
+    const l = Math.max(r.left, N.left), w = Math.min(r.right, N.right) - l; m.style.width = Math.max(0, w).toFixed(0) + 'px'; m.style.transform = `translateX(${(l - H.left).toFixed(0)}px)`; };
+  nav.addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); addEventListener('load', () => { mark(); setTimeout(mark, 700); }); if (window.ResizeObserver) new ResizeObserver(mark).observe(nav);
+  const dress = () => { const h = nav.closest('header'); if (h && !rule.isConnected) { if (getComputedStyle(h).position === 'static') h.style.position = 'relative'; h.appendChild(rule); mark(); }
+    const w = document.querySelector('main > p:only-child, #decks > p:only-child'); if (w && /^불러오는 중/.test(w.textContent)) { w.classList.add('ts-wait'); w.insertAdjacentHTML('afterbegin', TSDial(null)); } };
   const shut = back => { if (side.hidden) return; side.classList.remove('open'); bt.setAttribute('aria-expanded', 'false'); setTimeout(() => { if (!side.classList.contains('open')) side.hidden = true; }, 200); if (back !== false) bt.focus(); };
   const open = () => { if (!side.isConnected) document.body.appendChild(side); side.hidden = false; side.offsetWidth; side.classList.add('open'); bt.setAttribute('aria-expanded', 'true'); const f = shown().find(a => a.classList.contains('on')) || shown()[0]; if (f) f.focus({ preventScroll: true }); };
   const shown = () => [...side.querySelectorAll('a.tsm-it')].filter(a => a.offsetParent);
@@ -130,5 +154,6 @@ html body .modal .sheet input:focus-visible,html body .modal .sheet textarea:foc
   const seen = new Set(), warm = h => { if (!h || h.startsWith('./') || /^https?:/.test(h) || seen.has(h) || (navigator.connection || {}).saveData) return; seen.add(h); const l = document.createElement('link'); l.rel = 'prefetch'; l.href = h; document.head.appendChild(l); };
   const hot = e => { const a = e.target.closest && e.target.closest('.tsm a, a.tsm-it, a.gate-card, a.hub-node'); if (a) warm(a.getAttribute('href')); };
   addEventListener('pointerover', hot, { passive: true }); addEventListener('touchstart', hot, { passive: true });
-  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', put); else put();
+  const go = () => { put(); dress(); };
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', go); else go();
 })();
