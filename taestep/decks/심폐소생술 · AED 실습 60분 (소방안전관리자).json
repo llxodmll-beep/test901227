@@ -7,7 +7,7 @@
  "transition": "fade",
  "from": "dpv",
  "created": "2026-11-18T22:18:05.000Z",
- "modified": "2026-12-25T09:50:42.000Z",
+ "modified": "2026-12-25T23:39:39.000Z",
  "slides": [
   {
    "id": "cpr01",
@@ -187,6 +187,7 @@
    "bg": {
     "fill": "radial-gradient(1200px 700px at 100% 0%, rgba(215,38,61,0.07), rgba(215,38,61,0) 60%), radial-gradient(1100px 800px at 0% 100%, rgba(31,56,100,0.10), rgba(31,56,100,0) 60%), repeating-linear-gradient(135deg, rgba(15,23,42,0.018) 0px, rgba(15,23,42,0.018) 2px, rgba(0,0,0,0) 2px, rgba(0,0,0,0) 14px), linear-gradient(160deg, #FFFFFF 0%, #F3F6FA 55%, #E9EEF5 100%)",
     "src": "../assets/cpr-bgv-cover2.mp4",
+    "poster": "media/cpr-poster-cover2.jpg",
     "tone": "none",
     "dim": 0
    },
@@ -1405,6 +1406,7 @@
    "bg": {
     "fill": "linear-gradient(135deg, rgb(11, 31, 58) 0%, rgb(31, 56, 100) 100%)",
     "src": "../assets/cpr-bgv-4min.mp4",
+    "poster": "media/cpr-poster-4min.jpg",
     "tone": "none",
     "dim": 0
    },
@@ -2047,6 +2049,7 @@
    "bg": {
     "fill": "linear-gradient(135deg, rgb(11, 31, 58) 0%, rgb(31, 56, 100) 100%)",
     "src": "../assets/cpr-bgv-collapse.mp4",
+    "poster": "media/cpr-poster-collapse.jpg",
     "tone": "none",
     "dim": 0
    },
@@ -4357,6 +4360,7 @@
    "bg": {
     "fill": "linear-gradient(135deg, rgb(11, 31, 58) 0%, rgb(31, 56, 100) 100%)",
     "src": "../assets/cpr-bgv-part1.mp4",
+    "poster": "media/cpr-poster-part1.jpg",
     "tone": "none",
     "dim": 0
    },
@@ -8649,6 +8653,7 @@
    "bg": {
     "fill": "linear-gradient(135deg, rgb(11, 31, 58) 0%, rgb(31, 56, 100) 100%)",
     "src": "../assets/cpr-bgv-part2.mp4",
+    "poster": "media/cpr-poster-part2.jpg",
     "tone": "none",
     "dim": 0
    },
@@ -11404,6 +11409,7 @@
    "bg": {
     "fill": "linear-gradient(135deg, rgb(11, 31, 58) 0%, rgb(31, 56, 100) 100%)",
     "src": "../assets/cpr-bgv-break.mp4",
+    "poster": "media/cpr-poster-break.jpg",
     "tone": "none",
     "dim": 0
    },
@@ -13240,6 +13246,7 @@
    "bg": {
     "fill": "linear-gradient(135deg, rgb(11, 31, 58) 0%, rgb(31, 56, 100) 100%)",
     "src": "../assets/cpr-bgv-again.mp4",
+    "poster": "media/cpr-poster-again.jpg",
     "tone": "none",
     "dim": 0
    },
@@ -18860,6 +18867,7 @@
    "bg": {
     "fill": "linear-gradient(135deg, rgb(11, 31, 58) 0%, rgb(31, 56, 100) 100%)",
     "src": "../assets/cpr-bgv-closing.mp4",
+    "poster": "media/cpr-poster-closing.jpg",
     "tone": "none",
     "dim": 0
    },
