@@ -272,15 +272,15 @@ D.add(item("p-cmdr", "02 인물 · 복장", "현장지휘관 — 청록 헬멧 �
            "the incident commander: tan turnout gear with fluorescent ORANGE reflective stripes, TEAL (not royal blue) round brimless glossy helmet, black SCBA harness with a silver cylinder, holding a radio",
            "청록 헬멧과 주황 띠 — 작게 그려도 '지휘관'이 한눈에 읽힌다",
            "[그림] 생성 그림 3번에서 오려 냄.\n[기준] 사진 레퍼런스 139 · 145장: 지휘관 = 청록 헬멧(그림 기준) · 형광주황 띠(그림 기준). 소방청 2021 발표는 '청색'.\n[확인 필요] 지휘관 형광주황 띠의 공식 근거, 청록 ↔ 청색.", fit="contain", imgw=560))
-D.add(item("p-crew", "02 인물 · 복장", "진압대원 — 검정 헬멧 · 형광연두 띠 · 공기호흡기", M + "c-walk.jpg",
+D.add(item("p-crew", "02 인물 · 복장", "진압대원 — 검정 헬멧 · 형광연두 띠 · 공기호흡기", zsrc("p-crew", "w") if have("p-crew") else M + "c-walk.jpg",
            "두세 명이 함께 움직인다. 얼굴은 작게, 이름표는 없다.",
            [("헬멧", NAVY, "검정 유광 · 챙 없는 둥근 셸"), ("띠", GRN, "형광연두 — 소매 · 가슴 · 밑단 · 무릎 아래"),
-            ("장비", NAVY, "등에 은색 공기통, 검정 장갑 · 장화"), ("동작", NAVY, "뛰지 않고 빠르게 걷는 자세")],
+            ("장비", NAVY, "등에 은색 공기통, 검정 장갑 · 장화"), ("동작", NAVY, "관창을 두 손으로 — 이동은 빠른 걸음")],
            "Korean firefighters: tan turnout gear with fluorescent YELLOW-GREEN reflective stripes, BLACK round brimless glossy helmets, black SCBA harness with a silver cylinder, black gloves and boots, small faces, no name tags",
            "황갈색 방화복은 같고, 띠와 헬멧 색으로만 지휘관과 대원을 가른다",
-           "[그림] 생성 그림 7번에서 오려 냄.\n[기준] 사진 레퍼런스 137 · 139장: 방화복은 모두 황갈색, 대원 = 형광연두 띠. 실물은 형광연두 – 은색 – 형광연두 3줄 묶음.", imgw=760))
+           "[그림] 받은 진압대원 그림(obj-p-crew)을 인물 둘레로 오린 판 — 그전의 작게 오린 걷는 컷은 흐려서 바꿨다(2026-12-25).\n[기준] 사진 레퍼런스 137 · 139장: 방화복은 모두 황갈색, 대원 = 형광연두 띠. 실물은 형광연두 – 은색 – 형광연두 3줄 묶음.", imgw=760))
 
-ACTS = [("c-crew-dismount", "하차"), ("c-walk", "이동"), ("c-entry", "호스 끌고 진입"), ("c-pumpop", "펌프 조작"), ("c-handover", "지휘권 인수인계"), ("c-roll", "호스 정리")]
+ACTS = [("act-dismount", "하차"), ("act-run", "이동"), ("act-hose-in", "호스 끌고 진입"), ("act-pump", "펌프 조작"), ("act-handover", "지휘권 인수인계"), ("act-roll", "호스 정리")]
 @D.add
 def s_acts(n, total):
     els = base(n, total, "02 인물 · 복장", "동작은 여섯 가지면 한 현장이 그려진다")
@@ -288,7 +288,7 @@ def s_acts(n, total):
         x = 110 + (i % 3) * 577; y = 232 + (i // 3) * 326
         els += pic("a", x, y, 546, 306, M + k + ".jpg", "%d  %s" % (i + 1, nm), delay=0.08 * i)
     els += D.band("b", "새 동작을 지어내기 전에 — 이 여섯 가지를 장면 순서대로 먼저 쓴다", 1)
-    return D.slide("acts", els, D.light_bg(n), "[그림] 생성 그림 1 · 7 · 4 · 4 · 5 · 6번에서 오려 냄.\n[말할 것] 하차 → 이동 → 진입 · 펌프 조작 → 인수인계 → 정리. 6컷 장면의 순서와 같다.")
+    return D.slide("acts", els, D.light_bg(n), "[그림] 07 장면 열 컷에서 오려 낸 선명한 판(act-*.jpg)으로 바꿨다(2026-12-25 — 그전 것은 작게 오려 흐렸다). 동작 하나씩은 07 동작 ① · ②.\n[말할 것] 하차 → 이동 → 진입 · 펌프 조작 → 인수인계 → 정리. 6컷 장면의 순서와 같다.")
 
 PKEY = {"p-cmdr": "청록 헬멧<br>주황 띠", "p-crew": "검정 헬멧<br>연두 띠", "p-rescue": "하네스<br>로프", "p-ems": "흰 헬멧<br>구급가방",
         "p-mobile": "주황 + 남색<br>긴소매", "p-active": "주황<br>반소매", "p-duty": "셔츠<br>넥타이", "p-dress": "짙은 정복<br>정모"}
@@ -439,6 +439,82 @@ def s_keep(n, total):
             D.T("fn", 110, 796, 1700, 80, "앞 컷의 그림을 <b>첨부</b>하고 이 세 줄로 시작한다. 건물이 달라지면 그 컷만 다시 받는다(최대 3번).", fs=28, color=INK, weight=600, lh=1.35, step=1, anim="rise", delay=0.2)]
     els += D.band("b", "새로 그리지 말고 '앞 컷을 고친다' — 이어지는 장면의 요령은 이것 하나", 2, y=900)
     return D.slide("keep", els, D.light_bg(n), "[클릭 1] 지시문 [클릭 2] 결론.\n[주의] 받은 7장 가운데 1번(표지용 도착 장면)은 건물 · 카메라가 다른 컷과 다르다. 그래서 6컷 흐름에는 7번(하차)을 넣고 1번은 표지에만 썼다.")
+
+# ═════════ 07 배경 · 조각 · 동작 — 「실기평가표 해설」 교안에서 새로 만든 미니어처(2026-12-25 사용자 지시 "새로 생산된 모든 것 · 배경부터 동작 하나하나까지") ═════════
+MM = "media/"
+def grid(sid, kicker, title, cells, cols, band, notes, fit="cover", tip=None):
+    """그림 칸 격자 — cells = [(주소, 이름, {그림 옵션})]. tip 이 있으면 마지막 빈 칸에 안내 글."""
+    def f(n, total):
+        rows = (len(cells) + (1 if tip else 0) + cols - 1) // cols
+        gap = 20; cw = (1700 - gap * (cols - 1)) / cols; ch = 632 if rows == 1 else 306
+        els = base(n, total, kicker, title)
+        for i, (src, nm, kw) in enumerate(cells):
+            x = 110 + (i % cols) * (cw + gap); y = 232 + (i // cols) * (ch + gap)
+            o = dict(fit=fit, delay=0.05 * i); o.update(kw)
+            els += pic("g", x, y, cw, ch, src, nm, **o)
+        if tip:
+            i = len(cells); x = 110 + (i % cols) * (cw + gap); y = 232 + (i // cols) * (ch + gap)
+            els += [D.S("gu", x, y, cw, ch, PALE, radius=18, stroke=LINE, sw=2, anim="rise"),
+                    D.T("gt", x + 22, y + 16, cw - 44, ch - 32, tip, fs=26, color=INK, weight=500, lh=1.4, valign="middle", anim="fade")]
+        els += D.band("b", band, 1)
+        return D.slide(sid, els, D.light_bg(n), notes)
+    return f
+FI = "[그림] 「현장지휘관 실기평가표 해설」 교안을 만들며 받은 미니어처 그림(Codex $imagegen · 2026-12-25) — 그림 보관함에서 「실기평가표 해설」로 찾는다."
+SC = dict(px=100, zoom=1.5, py=62)
+D.add(section("sec-k", "07", "배경 · 조각 · 동작", "새로 만든 것 전부 — 빈 배경 · 단면 · 장면 10컷 · 오려 낸 조각<br>걷기 8걸음 · 동작 20가지를 하나씩", MM + "firstin-g-assign.jpg"))
+D.add(grid("k-bg", "07 배경", "빈 배경 여섯 — 차와 사람을 지운 판 위에 조각을 얹는다",
+    [(MM + "firstin-g-street.jpg", "빌라 앞 빈 도로", SC), (MM + "firstin-g-road.jpg", "출동 길 빈 도로", SC), (MM + "firstin-g-cmd0.jpg", "지휘관만 지운 판", SC),
+     (MM + "firstin-g-street-w.jpg", "넓힌 판 · 빈 거리", {}), (MM + "firstin-g-cmd-w.jpg", "넓힌 판 · 지휘", {}), (MM + "firstin-g-entry-w.jpg", "넓힌 판 · 진입", {})], 3,
+    "배경은 한 번 받아 두고 — 움직이는 것(차 · 사람 · 불)은 조각으로 얹어 옮긴다",
+    FI + "\n[쓰는 법] 윗줄 = 1920×1080(왼쪽 40% 비움, 칸에는 오른쪽을 키워 보임). 아랫줄 = 3840×2160 넓힌 판 — 카메라를 당기거나 옮기는 장에 쓴다.\n[판단] 차 · 사람을 지운 판은 지운 자리에 흔적이 남을 수 있다 — 조각을 얹어 가린다."))
+D.add(grid("k-cut", "07 배경 · 단면", "건물 속을 보여 줄 때는 단면 판 — 겉 → 유리벽 → 걷어 낸 벽",
+    [(MM + "firstin-g-cut.jpg", "단면 · 유리벽", SC), (MM + "firstin-g-cutz.jpg", "단면 확대 · 방과 계단", {}), (MM + "firstin-g-cutz2.jpg", "단면 · 층별 불과 사람", {}),
+     (MM + "firstin-g-entry-top.png", "건물 윗부분(덮개)", dict(fit="contain")), (MM + "firstin-g-front.jpg", "정면 판(표지)", {}), (MM + "firstin-g-qa.jpg", "평가실", dict(px=85, zoom=1.5, py=60))], 3,
+    "속을 보여 주는 장은 단면 판으로 바꾸고 — 드론이 건물 뒤로 돌 때는 윗부분 덮개를 얹는다",
+    FI + "\n[쓰는 법] 「건물 윗부분」은 투명 배경 조각이다 — 진입 그림 위에 겹쳐, 드론 조각이 건물 뒤로 지나갈 때 가린다.\n[주의] 단면 속 방 배치 · 계단 위치는 그린 것이지 실제 도면이 아니다."))
+D.add(grid("k-scene", "07 장면", "장면 열 컷 — 출동부터 정리까지 한 건물로 잇는다",
+    [(MM + "firstin-g-%s.jpg" % k, nm, SC) for k, nm in [("enroute", "1 출동"), ("arrive", "2 도착 · 하차"), ("cmd", "3 지휘권 확립"), ("assign", "4 임무 지시"), ("deploy", "5 소방력 배치"),
+     ("entry", "6 진입 · 방수"), ("request", "7 추가 소방력"), ("rescue", "8 구조 후"), ("handover", "9 지휘권 이양"), ("after", "10 정리")]], 5,
+    "6컷 장면(06)보다 촘촘한 열 컷 — 평가표의 순서대로 한 컷씩 넘긴다",
+    FI + "\n[말할 것] 06의 여섯 컷과 같은 건물 · 같은 카메라다. 임무 지시 · 소방력 배치 · 추가 소방력 요청 · 구조 후가 더해졌다.\n[확인 필요] 컷 이름은 그림 보관함의 이름을 줄인 것이다 — 평가표의 항목 이름과 글자까지 같은지는 대조하지 않았다."))
+D.add(grid("k-piece", "07 조각", "차 · 드론 · 불은 투명 조각 — 배경 위에서 따로 움직인다",
+    [(MM + "firstin-s-pump.png", "펌프차 · 출동", {}), (MM + "firstin-s-pump-b.png", "펌프차 · 도착", {}), (MM + "firstin-s-tank.png", "물탱크차 · 출동", {}), (MM + "firstin-s-tank-b.png", "물탱크차 · 도착", {}), (MM + "firstin-s-van.png", "지휘차", {}),
+     (MM + "firstin-s-drone.png", "드론", {}), (MM + "firstin-s-flame.png", "불꽃", {}), (MM + "firstin-s-flamea.webp", "움직이는 불꽃", {}), (MM + "firstin-s-victim.png", "구조대상자", {}), (MM + "firstin-patch-iic.png", "지휘관 패치", {})], 5,
+    "같은 차도 각도가 둘 — 달리는 길에는 출동 각도, 세운 자리에는 도착 각도",
+    FI + "\n[쓰는 법] 모두 배경이 투명한 조각이다. 빈 배경(07 배경) 위에 얹고 길 따라 움직이기(path)로 옮긴다.\n[주의] 조각은 작다(가로 100~430px) — 화면에서 원래 크기보다 크게 키우면 흐려진다.", fit="contain"))
+D.add(grid("k-fig", "07 조각 · 인물", "복장 여덟 — 받침을 지운 정면 인물, 그대로 걸어 다닌다",
+    [(M + "fig-%s-b.png" % k, nm, {}) for k, nm in [("cmdr", "현장지휘관"), ("crew", "진압대원"), ("rescue", "구조대원"), ("ems", "구급대원"), ("mobile", "기동복"), ("active", "활동복"), ("duty", "근무복"), ("dress", "정복")]], 8,
+    "정면으로 선 한 장이면 된다 — 걷는 인물 기능이 다리를 번갈아 든다",
+    "[그림] 02의 「복장 여덟」(obj-p-*)에서 받침을 지운 투명 조각(media/iso/fig-*-b.png, 높이 600). 처음 판(fig-*.png)은 장화 · 반사띠가 반쯤 비쳐서 메운 판(-b)을 새로 만들었다(tools/iso-ref/figfix.py).\n[쓰는 법] 그림 요소에 걷는 인물(walk)을 켜고 길 따라 움직이면, 움직이는 동안 다리를 번갈아 든다.\n[한계] 다리 관절까지 굽는 걸음은 아니다 — 옆모습 · 뒷모습 그림에는 어색하다(TAESTEP 스킬 문서).", fit="contain"))
+D.add(grid("k-fig2", "07 조각 · 인물", "장면 속 인물 아홉 — 뒷모습 · 옆모습은 장면에서 오렸다",
+    [(MM + "firstin-s-cmdr.png", "지휘관 · 뒷모습", {}), (MM + "firstin-s-cmdr2.png", "지휘관 · 무전", {}), (MM + "firstin-fig-cmd.png", "지휘관 · 큰 판", {}), (MM + "firstin-s-c1.png", "대원 · 걷는 중 ①", {}), (MM + "firstin-s-c2.png", "대원 · 걷는 중 ②", {}),
+     (MM + "firstin-s-ffs.png", "대원 · 선 자세", {}), (MM + "firstin-s-ffs2.png", "대원 · 용기 착용", {}), (MM + "firstin-s-ffs3.png", "대원 · 걷기 짝", {}), (MM + "firstin-s-pilot.png", "드론 조종자", {})], 5,
+    "장면 속 사람을 바꿀 때 — 같은 각도의 조각으로 바꿔야 발이 땅에 붙는다",
+    FI + "\n[주의] 장면에서 오린 조각은 작다(높이 170~330px). 장면과 같은 크기로만 쓴다.\n[쓰는 법] 「대원 · 걷기 짝」은 다음 장의 걷기 여덟 걸음과 같은 사람 · 같은 크기다 — 멈출 때 이 조각으로 바꾼다.", fit="contain",
+    tip="<b>주의</b><br>장면에서 오린 작은 조각이다. 크게 키우면 흐려진다 — 장면 속 크기 그대로 쓴다."))
+D.add(grid("k-walk", "07 동작 · 걷기", "걷기는 여덟 걸음 — 선 자세에서 시작해 한 걸음씩",
+    [(M + "walk3b-%d.png" % i, "선 자세" if i == 0 else "걸음 %d" % i, {}) for i in range(9)], 9,
+    "선 자세 1 + 걸음 8 = 한 줄 그림 한 장 — 차례로 넘기면 걷는다",
+    FI + "\n[그림] 한 줄 그림(firstin-s-ff3.png, 9칸 × 248px)을 칸마다 나눠 보였다(media/iso/walk3b-0~8.png, 여백을 잘라 키운 판).\n[판] 걷기 컷은 세 판이다: ff(기본) · ff2(팔 흔들기) · ff3(팔꿈치 굽힘 · 용기 착용, 가장 나중 판). 이 장은 ff3.\n[판단] 어느 판이 가장 자연스러운지는 발표 화면에서 움직여 보고 고른다.", fit="contain"))
+ACT1 = [("dismount", "하차 · 운전석"), ("dismount-front", "하차 · 정면"), ("dismount-tank", "하차 · 물탱크차"), ("run", "뛰어서 이동"), ("sizeup", "상황 파악"),
+        ("radio", "무전 보고"), ("standby", "차 옆 대기"), ("assign", "임무 지시"), ("door", "출입구 앞 대기"), ("hose-in", "호스 끌고 진입")]
+ACT2 = [("pump", "펌프 조작"), ("request", "구급차 유도"), ("rescue", "구조대상자 부축"), ("handover", "지휘권 인수인계"), ("roll", "호스 말기"),
+        ("stow", "장비 싣기"), ("check", "뒷짐 지고 확인"), ("eval-radio", "평가관 · 무전"), ("eval-desk", "평가관 · 기록"), ("eval-tablet", "평가관 · 태블릿")]
+AN = "[그림] 07 장면의 열 컷과 평가실 그림에서 동작 하나씩 오려 냄(media/iso/act-*.jpg, 원본 좌표는 tools/iso-ref/acts.py).\n[쓰는 법] 새 그림을 받을 때 이 칸을 참고 그림으로 붙이고 「이 동작 그대로」라고 적는다.\n[판단] 동작 이름은 그림을 보고 붙인 것이다 — 규정의 용어가 아니다."
+D.add(grid("k-act1", "07 동작 ①", "동작 하나씩 ① — 내리고, 보고, 알리고, 시킨다", [(M + "act-%s.jpg" % k, nm, {}) for k, nm in ACT1], 5,
+    "도착해서 진입하기까지 열 가지 — 한 칸이 한 동작이다", AN))
+D.add(grid("k-act2", "07 동작 ②", "동작 하나씩 ② — 물 보내고, 구하고, 넘기고, 정리한다", [(M + "act-%s.jpg" % k, nm, dict(fit="contain") if k == "eval-tablet" else {}) for k, nm in ACT2], 5,
+    "진압부터 정리까지 일곱 가지 + 평가실 세 가지", AN + "\n[주의] 평가실 세 칸은 기동복(주황 + 남색 · 등에 「소방 119」)이다."))
+D.add(grid("k-icon", "07 조각 · 아이콘", "입체 아이콘 아홉 — 도식 장에 그대로 얹는다",
+    [(MM + "tongje-ic-%s.png" % k, nm, {}) for k, nm in [("01", "펌프차"), ("06", "구급차"), ("16", "상황판"), ("18", "지휘 천막"), ("21", "확성기"), ("23", "반사 조끼"), ("25", "현장지휘관"), ("26", "검정 천막"), ("27", "출입증")]], 5,
+    "글자 대신 아이콘 하나 — 조직도 · 절차 도식의 칸 머리에 쓴다",
+    "[그림] 「긴급구조통제단」 교안에서 만든 입체 아이콘(media/tongje-ic-*.png, 320×320, 투명 배경).\n[확인 필요] 번호가 01~27 사이에서 비어 있다 — 보관함에는 이 아홉 개만 있다.", fit="contain",
+    tip="<b>쓰는 법</b><br>그림 보관함에서 「통제단 입체 아이콘」으로 찾는다. 320px 조각이라 작게(칸 머리 · 표 옆) 쓴다."))
+D.add(grid("k-more", "07 조각 · 그 밖", "오려 두고 아직 안 쓴 열 컷 — 화재 5 · 다수사상자 5",
+    [(M + k + ".jpg", nm, {}) for k, nm in [("c-cmdr-radio", "지휘관 무전"), ("c-house", "옆 건물"), ("c-pump-b", "펌프차 · 뒤"), ("c-stow", "장비 싣기"), ("c-tank", "물탱크차"),
+     ("e-ambrow", "구급차 대열"), ("e-bus", "전도 버스"), ("e-kit", "구급 장비"), ("e-tarps", "분류 방수포"), ("e-walk", "걸어 나오는 경상자")]], 5,
+    "앞 장들에 못 실은 조각도 여기 모았다 — 보관함에 있는 미니어처는 이것이 전부다",
+    "[그림] 06 장면 6컷과 05 버스 사고 4컷에서 오려 낸 것 가운데 앞 장에 쓰지 않은 것(media/iso/c-*.jpg · e-*.jpg).\n[기준일] 2026-12-25 그림 보관함 기준 — 그 뒤 들어온 그림은 정기 보완 때 더한다."))
 
 # ═════════ 지시문 · 금지 · 점검 ═════════
 @D.add
