@@ -1023,6 +1023,15 @@ const TS = (() => {
     if (window.ResizeObserver && !host._ro) { host._ro = new ResizeObserver(apply); host._ro.observe(host); }
     return el;
   }
+  /* 목록 카드에 보일 4장: 표지 + 교안 전체에서 고르게 3장(숨긴 장 제외) */
+  const pick4 = d => { const v = d.slides.map((s, i) => [s, i]).filter(x => !x[0].hidden), L = v.length ? v : d.slides.map((s, i) => [s, i]), n = L.length; if (n <= 4) return L; return [0, Math.round(n * .25), Math.round(n * .5), Math.round(n * .75)].map(i => L[Math.min(n - 1, i)]); };
+  /* 안의 그림 · 배경 그림이 모두 준비될 때까지 기다린다(길어도 ms) — 글이 먼저 뜨고 그림이 뒤늦게 튀어나오지 않게 */
+  function settled(host, ms) {
+    const us = new Set(); host.querySelectorAll('img').forEach(i => { i.loading = 'eager'; if (i.src) us.add(i.src); }); host.querySelectorAll('video[poster]').forEach(v => us.add(v.poster));
+    host.querySelectorAll('[style*="url("]').forEach(x => { for (const m of (x.style.backgroundImage || '').matchAll(/url\(["']?([^"')]+)["']?\)/g)) us.add(m[1]); });
+    const all = [...us].map(u => { const i = new Image(); i.src = u; return i.decode ? i.decode().catch(() => { }) : new Promise(r => { i.onload = i.onerror = r; }); }); if (document.fonts && document.fonts.ready) all.push(document.fonts.ready);
+    return Promise.race([Promise.all(all), new Promise(r => setTimeout(r, ms || 4000))]);
+  }
   /* 글자 해독(scramble): 글자마다 무작위 글자(한글은 한글, 숫자는 숫자)로 돌다가 앞에서부터 차례로 제 글자로 멈춘다. 글자 폭은 제 글자 폭으로 묶어 줄이 흔들리지 않게 */
   const HANG = () => String.fromCharCode(0xAC00 + Math.floor(Math.random() * 11172)), PICK = s => s[Math.floor(Math.random() * s.length)];
   function scramble(host) {
@@ -1262,5 +1271,5 @@ const TS = (() => {
     visit(el.querySelector('.ts-body')); host.remove();
     return out;
   }
-  return { cleanRaw, embedKind, embedPlayer, E, F, pad, MARK, LAYOUTS, FIELD_LABEL, ITEM_LABEL, MOTIONS, TONES, THEMES, themeOf, isLight, ANIMS, EMPHS, EXITS, EASES, morphClear, TRANSITIONS, SFX, sfx, trOf, trEaseOf, live, morph, PALETTE, palette, TOKENS, col, SHAPES, MASKS, CHARTS, FONTS, slideEl, fit, thumb, countUp, uid, blank, isVideo, newEl, elInner, elStyle, elHtml, clean, explode, bgOf, cssUrl };
+  return { cleanRaw, embedKind, embedPlayer, E, F, pad, MARK, LAYOUTS, FIELD_LABEL, ITEM_LABEL, MOTIONS, TONES, THEMES, themeOf, isLight, ANIMS, EMPHS, EXITS, EASES, morphClear, TRANSITIONS, SFX, sfx, trOf, trEaseOf, live, morph, PALETTE, palette, TOKENS, col, SHAPES, MASKS, CHARTS, FONTS, slideEl, fit, thumb, pick4, settled, countUp, uid, blank, isVideo, newEl, elInner, elStyle, elHtml, clean, explode, bgOf, cssUrl };
 })();

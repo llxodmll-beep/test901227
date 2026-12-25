@@ -89,7 +89,9 @@
   }, true);
   if (q.get('motion') === '0') stage.classList.add('no-motion');
   const motion = !stage.classList.contains('no-motion') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const els = S.map((s, i) => { const el = TS.slideEl(deck, s, i, N, { motion }); stage.appendChild(el); return el; });
+  /* 첫 장이 그림까지 준비된 뒤에 보인다(회색 빈 화면이 번쩍이지 않게). 그동안 다른 장의 그림은 뒤로 미뤄 첫 장이 회선을 먼저 쓴다 */
+  const at0 = Math.min(N, Math.max(1, parseInt(location.hash.slice(1), 10) || 1)) - 1; stage.classList.add('opening');
+  const els = S.map((s, i) => { const el = TS.slideEl(deck, s, i, N, { motion }); if (i === at0) el.classList.add('near'); else el.querySelectorAll('img').forEach(m => { m.fetchPriority = 'low'; }); stage.appendChild(el); return el; });
   /* ---------- 영상 미리 받기(2026-12-14) ----------
      장을 넘긴 순간부터 영상을 받으면 인터넷이 느릴 때 멈칫거린다. 그래서 지금 장을 보여 주는 동안 **남는 회선으로** 다음 장(· 그다음 장 · 앞 장)의 영상을
      통째로 받아 두고(같은 사이트의 24MB 이하 파일), 받아 둔 것(blob)으로 튼다 — 넘기자마자 바로 돌고, 도는 중에 멈추지 않고, 되풀이할 때도 다시 받지 않는다.
@@ -196,7 +198,8 @@
   function next() { if (ended) return; const c = TS.live(els[cur]); if (c.next()) { step = c.step; tell(); els[cur].querySelectorAll(`[data-step="${step}"] video.ts-vid:not([loop])`).forEach(v => { try { v.currentTime = 0; const pl = v.play(); if (pl && pl.catch) pl.catch(() => { }); } catch (e) { } }); /* 한 번만 도는 영상은 클릭으로 나타날 때 처음부터 */ } else { const n = seek(cur, 1); if (n >= 0) show(n); else endOpen(); } }
   function prev() { if (ended) return endClose(); const c = TS.live(els[cur]); if (c.prev()) { step = c.step; tell(); } else { const n = seek(cur, -1); if (n >= 0) show(n, true); } }
   $('pgAll').textContent = N;
-  show(Math.max(1, parseInt(location.hash.slice(1), 10) || 1) - 1);
+  await TS.settled(els[at0], 3500); stage.classList.remove('opening'); { const op = $('opening'); if (op) op.remove(); }
+  show(at0);
 
   /* 도구 · 목록 · 노트 */
   const full = () => { const d = document, el = d.documentElement; try { if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else if (el.requestFullscreen) el.requestFullscreen().catch(() => { }); else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen(); else alert('이 기기의 브라우저는 전체 화면을 지원하지 않습니다.\n아이폰은 공유 → "홈 화면에 추가"로 앱처럼 열면 주소창 없이 볼 수 있습니다.'); } catch (e) { } };
