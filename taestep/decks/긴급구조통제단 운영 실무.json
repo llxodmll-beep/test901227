@@ -12,7 +12,7 @@
  "org": "인천소방학교 지휘역량강화센터",
  "footer": "긴급구조통제단 운영 실무 — 현장지휘관이 알아야 할 것",
  "created": "2026-12-02T15:49:35.000Z",
- "modified": "2026-12-25T09:36:04.000Z",
+ "modified": "2026-12-25T09:50:42.000Z",
  "bg": {
   "src": "media/tongje-base.jpg",
   "motion": "none",
@@ -140,7 +140,7 @@
      "y": 916,
      "w": 112,
      "h": 112,
-     "src": "../assets/cpr-center-patch.png",
+     "src": "media/ref-logo/cmd-center-patch-clear.png",
      "fit": "contain",
      "mask": "none",
      "radius": 0,
@@ -180,7 +180,7 @@
      "delay": 1.36
     }
    ],
-   "notes": "[시간] 교육 시작 전\n교육 시작 전에 띄워 두는 표지입니다. 일시 · 장소는 빈칸이며, 편집 화면에서 글상자를 눌러 채웁니다. 왼쪽 아래에 센터 로고 · 소속 · 강사(교수요원 김태의).\n[출처] 표지 문구는 강사 의견\n[그림] 사용자가 ChatGPT로 만든 그림 — 야간 재난현장, 현장지휘소 옆에 선 소방 기동복 지휘관(등 모습). 팔 패치 글자는 「KOREA」로 바로잡음\n[배경 영상] media/tongje-v-cover.mp4 — 힉스필드 Hailuo 2.3로 그림(media/tongje-cover-c.jpg)을 움직인 반복 영상(카메라 고정). 영상이 안 되는 기기는 그림이 보임\n[로고] ../assets/cpr-center-patch.png — 지휘역량강화센터 패치(드론 교안 표지와 같은 그림)",
+   "notes": "[시간] 교육 시작 전\n교육 시작 전에 띄워 두는 표지입니다. 일시 · 장소는 빈칸이며, 편집 화면에서 글상자를 눌러 채웁니다. 왼쪽 아래에 센터 로고 · 소속 · 강사(교수요원 김태의).\n[출처] 표지 문구는 강사 의견\n[그림] 사용자가 ChatGPT로 만든 그림 — 야간 재난현장, 현장지휘소 옆에 선 소방 기동복 지휘관(등 모습). 팔 패치 글자는 「KOREA」로 바로잡음\n[배경 영상] media/tongje-v-cover.mp4 — 힉스필드 Hailuo 2.3로 그림(media/tongje-cover-c.jpg)을 움직인 반복 영상(카메라 고정). 영상이 안 되는 기기는 그림이 보임\n[로고] media/ref-logo/cmd-center-patch-clear.png — 지휘역량강화센터 패치(드론 교안 표지와 같은 그림)",
    "bare": true,
    "tr": "fade",
    "bg": {
