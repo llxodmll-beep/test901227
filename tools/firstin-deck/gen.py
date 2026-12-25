@@ -8,7 +8,7 @@
 """
 import json, math, os, datetime, re
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = '실기평가표 해설 (선착대장)'
 MOVE = True   # 미니어처 조각이 움직이는 장면(출동 · 도착)
 OUT = os.path.join(ROOT, 'taestep', 'decks', NAME + '.json')
@@ -622,10 +622,10 @@ def outjet(x, y, to, h=160, **k):
 def zfire(w=230, **k):
     """단면 안에서 불이 옆으로 번진다(전략 전환 신호): 움직이는 불꽃 셋 + 검은 연기"""
     o = []
-    for q, (px_, kw_) in enumerate(((1196, .86), (1296, 1.0), (1352, .8))):
-        x, y = zz(px_, 455); a = w * kw_
-        kk = dict(k, delay=round(k.get('delay', 0) + .5 * q, 2))
-        o += [img('s-smokev.webp', PX0 + (x - a * .1) * PSC, (y - a * 1.36) * PSC, a * .95 * PSC, a * 1.06 * PSC, **kk), img('s-flamev.webp', PX0 + (x - a / 2) * PSC, (y - a * .95) * PSC, a * PSC, a * PSC, **kk)]
+    for q, (px_, kw_, up) in enumerate(((1296, 1.25, 1.5), (1352, 1.05, 1.25))):      # 바닥에 붙은 넓은 불이 옆 · 위로 번진다
+        x, y = zz(px_, 455); a = w * kw_; y += 66 - q * 5
+        kk = dict(k, delay=round(k.get('delay', 0) + .7 * q, 2))
+        o += [img('s-smokev.webp', PX0 + (x + a * .05) * PSC, (y - a * .95) * PSC, a * .78 * PSC, a * .87 * PSC, **kk), img('s-roomfire.webp', PX0 + (x - a / 2) * PSC, (y - a * .589 * up) * PSC, a * PSC, a * .589 * up * PSC, fit='fill', **kk)]
     return o
 
 
@@ -639,14 +639,17 @@ RED_ = '#D9342B'
 
 def _plates_move(shot, n):
     if shot == 'enroute':
-        # 운전실에서 본 출동(2026-12-25 사용자 요청): 주택가를 달리는 반복 영상 → 마지막 클릭에 불난 빌라 앞 도착. 만든 도구: cut/r3_pov.py
-        e = [img('v-povgo.jpg', -205, 0, 1920, 1080, vsrc='media/firstin-v-povgo.mp4', anim='none', exit=n + 0, exitAnim='none', sfx='siren', sfxVol=.5, sfxDur=8),
-             img('v-povgo.jpg', -205, 0, 1920, 1080, vsrc='media/firstin-v-povarr.mp4', loop=False, step=n, anim='fade', dur=.4, sfx='siren', sfxVol=.5, sfxDur=7)]
-        e[0].pop('exit'); e[0].pop('exitAnim')      # 도착 영상이 겹쳐 나타날 때 빈 화면이 비치지 않게 그대로 둔다
+        # 드론이 뒤따르며 찍은 출동(2026-12-26 사용자 요청): 펌프차 · 물탱크차 · 구급차가 함께 달리고 가는 길이 주황 띠로 보인다(town/town.py loop) → 클릭 2 = 펌프차 운전실 시점(좁은 길) → 마지막 클릭 = 네거리를 돌아 불난 빌라 앞에 섬(town.py arr)
+        FX0 = -232
+        e = [img('v-follow.jpg', FX0, 0, 1920, 1080, vsrc='media/firstin-v-follow.mp4', anim='none', sfx='siren', sfxVol=.5, sfxDur=8),
+             img('v-povgo.jpg', -205, 0, 1920, 1080, vsrc='media/firstin-v-povgo.mp4', step=2, anim='fade', dur=.6, sfx='siren', sfxVol=.4, sfxDur=6),
+             img('v-follow-arr.jpg', FX0, 0, 1920, 1080, vsrc='media/firstin-v-follow-arr.mp4', loop=False, step=n, anim='fade', dur=.5, sfx='siren', sfxVol=.5, sfxDur=11)]
         e.append(S(1456, 0, 464, 1080, '#14161D', shape='rect', radius=0, anim='none'))      # 평가표 판 뒤
-        e += [S(60, 64, 520, 70, NAVY, '펌프차 운전실에서 본 출동길', 30, '#FFFFFF', radius=8, exit=2, delay=.6, anim='wipe'), S(60, 64, 10, 70, TEAL, shape='rect', radius=0, exit=2, delay=.6, anim='fade')]
-        e += [S(60, 64, 560, 70, NAVY, '현장　4층 빌라 · 3층 화재', 32, '#FFFFFF', radius=8, step=2, exit=n, anim='wipe'), S(60, 64, 10, 70, RED_, shape='rect', radius=0, step=2, exit=n, anim='fade')]
-        e += tagat(650, 372, '3층 화재', RED_, side='l', step=n, delay=7.6) + tagat(655, 222, '4층 구조대상자', OR, side='l', step=n, delay=8.2)
+        e += [S(60, 64, 560, 70, NAVY, '드론이 뒤따르며 본 출동 행렬', 30, '#FFFFFF', radius=8, exit=2, delay=.6, anim='wipe'), S(60, 64, 10, 70, TEAL, shape='rect', radius=0, exit=2, delay=.6, anim='fade')]
+        e += [S(60, 916, 330, 60, NAVY, '주황 띠 = 가는 길', 28, '#FFFFFF', radius=8, exit=2, delay=1.4, anim='wipe'), S(60, 916, 10, 60, OR, shape='rect', radius=0, exit=2, delay=1.4, anim='fade')]
+        e += [S(60, 64, 700, 70, NAVY, '펌프차 운전실　4층 빌라 · 3층 화재', 32, '#FFFFFF', radius=8, step=2, exit=n, anim='wipe'), S(60, 64, 10, 70, RED_, shape='rect', radius=0, step=2, exit=n, anim='fade')]
+        (wx, wy), (vx, vy) = ARRQ(-3.4, -4.8, 7.7), ARRQ(-3.0, -4.66, 10.7)
+        e += tagat(FX0 + wx, wy, '3층 화재', RED_, side='l', step=n, delay=12.2) + tagat(FX0 + vx, vy, '4층 구조대상자', OR, side='l', step=n, delay=12.8)
         return e
     if shot == 'declare':
         P, Tk, sl = (1140, 870), (1690, 770), -.24
@@ -664,8 +667,7 @@ def _plates_move(shot, n):
         # 현장지휘관이 차에서 걸어 나와 건물이 다 보이는 자리에 선다
         e = [splate('cmd0'), chief(1235, 900, delay=.6, anim='fade', dur=.8)] + otag(1235, 795, '현장지휘관', delay=1.4, exit=1)
         e += ptag(63.4, 39, '3층 화염 · 연기', RED_, side='l', step=1, exit=2) + ptag(62.6, 27.5, '4층 구조대상자 1명', OR, side='l', step=1, exit=2, delay=.4)
-        e += pdot(60.5, 68, 'A', OR, step=2, exit=3) + pdot(49.5, 55, 'B', step=2, delay=.2, exit=3) + pdot(74, 20.5, 'C', step=2, delay=.4, exit=3) + pdot(83.4, 40, 'D', step=2, delay=.6, exit=3)
-        e += lens('s-lens-ev.jpg', 40, 600, 380, 270, 'B방면 골목 — 전기차', to=pp(826 / 19.2, 640 / 10.8), col='#5CB8EE', px=70, step=2, delay=1.2, exit=3)
+        # 클릭 2(방면 지정)는 화면 전체 360도 영상(town.py orb → post.py)으로 — 맨 위에 얹으려고 장을 다 만든 뒤 ORB25 에서 넣는다
         cx, cy = PX0 + 1235 * PSC, PY0 + 980 * PSC      # 현장지휘관 발밑
         e += [S(cx - 110, cy - 34, 220, 68, 'rgba(22,160,170,.26)', shape='ellipse', radius=34, stroke='#2FB4C2', sw=5, anim='pop', step=3)]
         e += otag(1235, 792, '고정지휘 위치', TEAL, step=3, delay=.3)
@@ -690,7 +692,7 @@ def _plates_move(shot, n):
                 + [f1, f2, cz2, zteam(step=1, delay=tj, exit=2), zjet(step=1, delay=round(tj + .6, 2), exit=2)]
                 + ztag(1400, 372, '공격전략 — 3층 진입', OR, step=1, delay=round(t + 2.4, 2), exit=2)
                 + [splate('cutz2', 2)] + zfire(step=2) + [b1, b2]
-                + ztag(1330, 372, '전환 신호 — 화세 확대', RED_, step=2, delay=.4) + ztag(1500, 510, '대원 철수 먼저', TEAL, step=2, delay=1.6))
+                + ztag(1462, 380, '전환 신호 — 화세 확대', RED_, step=2, delay=.4) + ztag(1500, 510, '대원 철수 먼저', TEAL, step=2, delay=1.6))
     if shot == 'priority':
         # 클릭 1: 출입구(대원안전). 클릭 2: 건물로 당겨 들어가며 정면 벽이 걷힌다(단면) — 구조대원 2명이 계단으로 4층까지 올라가 구조대상자에게 간다.
         # 클릭 3: 진압대원 2명이 3층 불 난 방으로 들어가 굵은 물줄기를 뿌린다.
@@ -814,9 +816,9 @@ def _plates_move(shot, n):
 
 
 MVNOTE = dict(
-    enroute='장이 열리면 펌프차 운전실에서 본 주택가 출동길이 계속 흐른다(약 13초마다 이어서 되풀이, 멀리 연기가 보인다). 클릭 3에 불난 빌라가 정면으로 다가오고 약 8초 뒤 그 앞에 멈춘다. 멈추면 3층 화재 · 4층 구조대상자 꼬리표가 붙는다 — 그때까지 말없이 화면을 보게 한다.',
+    enroute='장이 열리면 드론이 뒤따르며 찍은 출동 행렬(펌프차 · 물탱크차 · 구급차)이 주택가를 계속 달린다 — 이름표가 차를 따라다니고 주황 띠가 가는 길이다(약 6초마다 이어서 되풀이). 클릭 2에 펌프차 운전실에서 본 좁은 출동길로 바뀐다. 클릭 3에 다시 드론 시점으로 네거리를 돌아 불난 빌라 앞에 세 대가 차례로 선다(약 12초). 멈추면 3층 화재 · 4층 구조대상자 꼬리표가 붙는다 — 그때까지 말없이 화면을 보게 한다. 구급차는 소화전(빨간 기둥) 앞을 비우고 뒤에 선다.',
     declare='장이 열리면 펌프차 · 물탱크차가 빌라 앞에 차례로 들어와 선다(약 6초). 클릭 1에 진압대원과 현장지휘관이 내려 불이 난 건물을 바라보고 서고, A방면과 B방면 모서리 길가에 임시의료소와 구급차가 자리 잡는다(평가표에는 없는 배경 요소). 클릭 2에 지휘권 선언 그림으로 넘어간다.',
-    sizeup='장이 열리면 현장지휘관이 건물이 다 보이는 자리에 서서 건물을 바라본다. 클릭 2에 방면 글자와 함께 B방면 골목의 전기차가 돋보기로 뜬다(하늘색 전기차 번호판 — 번호는 가상). 전기차는 상황평가에서 놓치기 쉬운 것을 보여 주려고 넣은 배경 요소이며, 평가표 세부지표에 적혀 있는 것은 아니다.',
+    sizeup='장이 열리면 현장지휘관이 건물이 다 보이는 자리에 서서 건물을 바라본다. 클릭 2에 화면 전체가 드론 360도 영상으로 바뀐다(약 16초): A방면(주출입구) 앞에서 시작해 시계 방향으로 B · C · D 를 돌고 A 로 돌아온다. 방면마다 느려지므로 그때 방면 이름을 함께 소리 내어 부르게 한다. 오른쪽 아래 나침반 = 위에서 본 건물과 드론 자리. B방면 골목의 전기차는 상황평가에서 놓치기 쉬운 것을 보여 주려고 넣은 배경 요소이며 평가표 세부지표에 적혀 있는 것은 아니다. 클릭 3에 지휘형태로 돌아온다. 드론 영상은 방면을 이해시키려는 설명 화면이다 — 선착대장이 도착 즉시 드론을 띄워야 한다는 뜻이 아니다.',
     strategy='클릭 1에 진압대원 2명이 출입구로 걸어간 뒤 건물 안(단면)으로 넘어가 계단으로 3층까지 올라가 물을 뿌린다(약 15초). 클릭 2에 불이 커지고 진입조가 계단으로 물러난다. 단면은 설명용 가상 구조다.',
     priority='클릭 2에 정면 벽이 걷혀 안이 보이고, 구조대원 2명(빨간 헬멧)이 계단으로 4층까지 올라가 구조대상자에게 간다. 클릭 3에 진압대원 2명이 3층 불 난 방으로 들어가 굵은 물줄기를 뿌린다. 단면은 설명용 가상 구조다.',
     deploy='클릭 2에 점선 원 세 개(위험구역 · 직전대기 · 자원대기소). 클릭 3에 후착 펌프차가 자원대기소로 들어온다. 클릭 5에 1선 펌프의 펌프실 문이 열리고 조작 대원이 서며, 물길이 차례로 이어진다: ① 소화전 → 중요 탱크(물탱크차), ② 중요 탱크 → 1선 펌프. 왼쪽 돋보기 두 개가 위에서부터 그 순서로 연결 자리를 크게 보여 준다(하늘색 = 물이 흐르는 표시).\n[확인 필요] 보수구 · 흡수구의 위치와 결합구 크기는 차량마다 다르다 — 우리 차량 기준으로 설명한다.',
@@ -961,6 +963,13 @@ def lampfx(x, y, k, i=0):
         for r, c, al in ((17, 'red', .8), (4.6, 'red', 1), (1.7, 'white', 1)):
             o.append(('beacon', x + (dx * k if r < 9 else 0), y + (dy * k if r < 9 else 0), r * k, c, al, d + a * .62))
     return o
+
+
+def ARRQ(x, y, z, W=1920, H=1080):
+    """도착 영상(town.py arr)의 마지막 장에서 동네 좌표(m)가 놓이는 화면 자리"""
+    import numpy as np
+    u = (186 / 15 - 9) / 4; u = u * u * (3 - 2 * u); c = np.array([21.5 - 1.6 * u, -46, 20.]); t = np.array([10.6, -6, 4.6]); f = (t - c) / np.linalg.norm(t - c); r_ = np.cross(f, [0, 0, 1]); r_ /= np.linalg.norm(r_); up = np.cross(r_, f); v = np.array([x, y, z]) - c; s_ = 30 / 36 * W / (v @ f)
+    return W / 2 + (v @ r_) * s_, H / 2 - (v @ up) * s_
 
 
 def plate(name, kb='zoom-in', anim='fade'):
@@ -1130,35 +1139,17 @@ ST = [('1단계', '사이버교육', '나라배움터(중앙소방학교)', '60�
       ('2단계', '집합교육', '35시간 이상', '60점 이상', '교육 수료 기준'),
       ('3단계', '실기평가', '가상재난(VR) 현장지휘', '70점 이상', '과정평가형으로<br>운영 가능')]
 SC = ['#4F7DC0', '#168C98', OR]
-EMPTY = '#36435F'                          # 아직 오르지 않은 단
-# 계단 15단(단계마다 5단). 지휘관이 한 걸음에 한 단씩 딛고 오르고(계단 오르는 자세 컷), 디딘 단에 불이 들어온다 — 한 단계가 다 켜지면 합격 기준이 선다.
-NST, SWD, SRS, SB = 15, 1728 / 15., 25, 640
-WT, D0 = .56, 1.0
-CH_, CW_ = 186, 186 * 264 / 384.
-top = lambda j: SB - SRS * (j + 1)
-fx_ = lambda j: 96 + SWD * (j + .5) + 8         # 단 가운데(발)
-cyc = lambda y: y - CH_ * (278 / 384. - .5) - 10     # 발이 닿는 높이 → 그림 가운데
-P0 = (fx_(0) - SWD * 1.0, cyc(SB)); PTS = [P0] + [(fx_(j), cyc(top(j))) for j in range(NST)]
-dpath = 'M %.1f %.1f' % P0
-for (ax, ay), (bx_, by_) in zip(PTS, PTS[1:]):       # 한 단: 먼저 몸이 떠오르고 앞으로 옮겨 간다
-    dpath += ' C %.1f %.1f %.1f %.1f %.1f %.1f' % (ax + (bx_ - ax) * .30, ay + (by_ - ay) * .25, bx_ - (bx_ - ax) * .30, by_ - 7, bx_, by_)
-ton = lambda j: round(D0 + WT * (j + .62), 2)
-TON = [ton(k * 5) for k in range(3)]; TOFF = [ton(k * 5 + 4) for k in range(3)]; TEND = D0 + WT * NST
-for j in range(NST):
-    k = j // 5; x = 96 + SWD * j; h = SRS * (j + 1)
-    els.append(S(round(x, 1), SB - h - 26, round(SWD + 26, 1), h + 26, EMPTY, shape='block', depth=26, anim='rise', dur=.6, delay=round(.05 * j, 2)))
-    els.append(S(round(x, 1), SB - h - 26, round(SWD + 26, 1), h + 26, SC[k], shape='block', depth=26, anim='rise', dur=.28, delay=ton(j)))
+# 입체 영상(2026-12-26 사용자 요청 「좀 더 자연스럽게 · 패치 생성 · 동기부여」): 지휘관이 무릎 · 팔을 움직여 21단(단계마다 7단)을 오르고, 정상에서 돌아서 경례하면 현장지휘관 패치가 날아와 붙는다.
+# 만든 도구: town/climb.py(블렌더) → town/post.py climb. 글(단계 · 합격 기준 · 자격인증)은 영상 위 요소라 고칠 수 있다. 자리 · 시각은 climb.json 에서
+CJ = json.load(open(os.path.join(HERE, 'town/climb.json'))); VX, VY, VW, VH = 96, 190, 1728, 450; cq = lambda p: (VX + p[0] * VW, VY + p[1] * VH)
+TON = [CJ['on'][k * 7] for k in range(3)]
+els.append(img('v-climb.jpg', VX, VY, VW, VH, vsrc='media/firstin-v-climb.mp4', loop=False, anim='fade', dur=.4, radius=14))
 for k in range(3):
-    x = 96 + SWD * 5 * k
-    els.append(T(x + (150 if k == 0 else 20), SB - 56, 420, 50, '%d단계' % (k + 1), 38, '#FFFFFF', 700, ls=-0.02, anim='fade', delay=.9))
-    px_, py_ = (x + SWD * 5 - 236, top(k * 5 + 4) - 118) if k < 2 else (1386, 176)
-    els += [S(px_, py_, 214, 56, '#F7F9FC', '<span data-count="%s">%s</span>점 이상' % (ST[k][3][:2], ST[k][3][:2]), 31, INK, radius=8, anim='pop', delay=round(TOFF[k] + (WT * 1.6 if k < 2 else .3), 2), emph='pulse'),
-            S(px_, py_, 9, 56, SC[k], shape='rect', radius=0, anim='pop', delay=round(TOFF[k] + (WT * 1.6 if k < 2 else .3), 2))]
-ex_, ey_ = PTS[-1]
-els.append(dict(type='image', src='media/firstin-s-climb.png', x=round(ex_ - CW_ / 2, 1), y=round(ey_ - CH_ / 2, 1), w=round(CW_, 1), h=CH_, fit='fill', anim='path', path=dpath, delay=D0, dur=round(WT * NST, 2), ease='linear', walk=True, sheet=8, walkT=WT))
-els.append(dict(type='image', src='media/firstin-patch-iic.png', x=round(ex_ - 50, 1), y=round(ey_ - 24, 1), w=72, h=23, fit='contain', anim='pop', delay=round(TEND + .3, 2)))
-els.append(dict(type='image', src='media/firstin-patch-iic.png', x=1386, y=244, w=214, h=67, fit='contain', anim='pop', delay=round(TEND + .3, 2)))   # 가슴에 붙는 패치를 크게 한 번 더
-els.append(S(1386, 104, 214, 58, OR, '자격인증', 32, '#FFFFFF', radius=8, anim='pop', delay=round(TEND + .8, 2), idle='ripple', idleC='255,154,77', idleP=2.4))
+    tx, ty = cq(CJ['front'][k * 7 + 4]); by = cq(CJ['base'][k * 7 + 4])[1]
+    els.append(T(tx - 120, (ty + by) / 2 - (25 if k else 17), 240, 50 if k else 40, '%d단계' % (k + 1), 40 if k else 30, '#FFFFFF', 800, 'center', ls=-0.02, anim='fade', delay=.6))
+    fx0, fy0 = cq(CJ['front'][k * 7 + 5]); dl = round(CJ['on'][k * 7 + 6] + 1.0, 2)
+    els += [S(fx0 - 214, fy0 - 134, 214, 58, '#F7F9FC', '<span data-count="%s">%s</span>점 이상' % (ST[k][3][:2], ST[k][3][:2]), 32, INK, radius=8, anim='pop', delay=dl, emph='pulse'), S(fx0 - 214, fy0 - 134, 9, 58, SC[k], shape='rect', radius=0, anim='pop', delay=dl)]
+mx, my = cq(CJ['man']); els.append(S(mx + 78, my + 34, 236, 62, OR, '자격인증', 36, '#FFFFFF', radius=8, anim='pop', delay=round(CJ['TL'] + .7, 2), idle='ripple', idleC='255,154,77', idleP=2.4))
 for k, (a, b, c, d_, e) in enumerate(ST):
     x = 96 + k * 592
     last = k == 2
@@ -1170,8 +1161,7 @@ for k, (a, b, c, d_, e) in enumerate(ST):
     els.append(T(x + 32, 768, 480, 40, c, 26, SUB, 700, **kw))
     els.append(T(x + 32, 808, 480, 80, e, 25, SUB, 600, lh=1.35, ls=-0.02, **kw))
 els.append(band('오늘 교육은 3단계 — 실기평가 70점을 넘기 위한 해설이다', 1))
-print('6장 걷는 시간', TON, TOFF)
-SL.append(slide('stage3', els, '[시간] 2분 · 클릭 1번\n장에 들어오면 저절로 시작한다(약 10초): 미니어처 현장지휘관이 무릎을 들어 한 걸음에 한 단씩 15단(단계마다 5단)을 끝까지 걸어 오른다. 디딘 단에 색이 들어오고, 한 단계 다섯 단이 다 켜지면 합격 기준(60 · 60 · 70점)이 선다. 3단계 끝에 닿으면 가슴에 「현장지휘관 Ⅰ」 패치가 붙고 「자격인증」 표시가 뜬다(패치는 사용자가 준 사진을 보고 그린 그림). 지휘관이 걷는 동안 단계 설명을 이어서 말한다.\n1단계 사이버교육 — 60점 이상 → 2단계 집합교육 35시간 이상 — 60점 이상 → 3단계 실기평가 — 70점 이상. (클릭) 띠.\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 과정(평가절차: 사이버교육 → 집합교육 → 실기평가, 교육시간 35시간 이상), 사이버교육 합격기준(각 과목 40점 이상, 전 과목 평균 60점 이상).', '2분', SEC1))
+SL.append(slide('stage3', els, '[시간] 2분 · 클릭 1번\n장에 들어오면 저절로 시작한다(약 16초, 입체 영상): 현장지휘관이 한 걸음에 한 단씩 21단(단계마다 7단)을 걸어 오른다. 디딘 단에 색이 들어오고, 한 단계가 끝날 때마다 합격 기준(60 · 60 · 70점)이 선다. 정상에 오르면 이쪽으로 돌아서 경례하고, 「현장지휘관 Ⅰ」 패치가 날아와 붙으며 「자격인증」 표시가 뜬다(패치는 사용자가 준 사진을 보고 그린 그림). 패치가 붙는 순간에는 말을 멈추고 보게 한다 — "오늘 교육이 끝나면 여러분이 받을 표시입니다"처럼 단정하지 말고 "여러분이 향하는 자리"로 말한다. 지휘관이 걷는 동안 단계 설명을 이어서 말한다.\n1단계 사이버교육 — 60점 이상 → 2단계 집합교육 35시간 이상 — 60점 이상 → 3단계 실기평가 — 70점 이상. (클릭) 띠.\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 과정(평가절차: 사이버교육 → 집합교육 → 실기평가, 교육시간 35시간 이상), 사이버교육 합격기준(각 과목 40점 이상, 전 과목 평균 60점 이상).', '2분', SEC1))
 
 els = head('1부 평가 방법', '실기평가는 한 사람에 약 30분이다')
 TL = [('5분', '평가 안내', '가상환경 추첨', 5, '#5C7CA8'), ('20분', '가상(VR) 현장지휘', '상황관리 · 대응활동 · 인명구조 및 대원 안전', 20, OR), ('5분', '질의응답', '확인하지 못한 역량을 추가 평가', 5, '#55627A')]
@@ -1179,8 +1169,9 @@ bx = 96
 els.append(dict(img('g-evalroom2.jpg', 96, 204, 274, 144, fit='cover', px=9, py=52, radius=12, anim='zoom', step=1, delay=.3), zoom=1.9))   # 평가 안내: 선착대장이 있는 칸
 els.append(dict(img('g-evalroom2.jpg', 1550, 204, 274, 144, fit='cover', px=93, py=52, radius=12, anim='zoom', step=3, delay=.3), zoom=1.9))   # 질의응답: 평가관 3명이 있는 칸
 els.append(dict(plate('entry', kb='zoom-in', anim='zoom'), x=384, y=204, w=1124, h=196, px=100, py=80, zoom=1.15, radius=16, step=2, delay=0.3))
-els.append(S(404, 238, 400, 128, 'rgba(11,17,33,.86)', shape='round', radius=12, step=2, anim='fade', delay=.6))
-els.append(T(430, 252, 440, 100, '펌프차가 물을 보내고,<br>대원이 건물로 진입한다', 28, '#FFFFFF', 800, lh=1.45, ls=-0.02, step=2, anim='fade', delay=.7))
+els.append(S(404, 268, 430, 72, 'rgba(10,17,38,.90)', shape='round', radius=10, step=2, anim='wipe', dur=.6, delay=.6))
+els.append(S(404, 268, 8, 72, OR, shape='rect', radius=0, step=2, anim='fade', delay=.6))
+els.append(T(434, 268, 396, 72, '혼자 지휘하는 <span style="color:#FFA45C">20분</span>', 36, '#FFFFFF', 800, lh=1.2, ls=-0.02, step=2, anim='mask', delay=.8, valign='middle'))
 for k, (m, a, b, n, col) in enumerate(TL):
     w = 1728 * n / 30
     els.append(S(bx, 414, w + (26 if k < 2 else 0), 150, col, '<span style="font-size:60px"><span data-count="%d">%d</span>분</span>' % (n, n), 60, '#FFFFFF', shape='block', depth=26, step=k + 1, anim='wipe', dur=.9))
@@ -1513,12 +1504,37 @@ for _s in SL:
             if os.path.exists(os.path.join(ROOT, 'taestep', q)): break
         else: print('그림 없음', _s['id'], n)
         _e['src'] = q
+# 4차 보완(2026-12-26 사용자 요청): 그림에 그려져 있던 멈춘 불 · 연기를 지운 판(-c, cut/r4_clean.py)으로 바꾸고, 창에 딱 맞춘 움직이는 불 + 두껍고 긴 연기(cut/r4_fx.py)만 남긴다
+def fire_c(e):
+    m = re.match(r'media/firstin-g-(.+)\.jpg$', str(e.get('src', '')))
+    if not m or not os.path.exists(os.path.join(ROOT, 'taestep/media/firstin-g-%s-c.jpg' % m.group(1))): return
+    n = m.group(1); e['src'] = 'media/firstin-g-%s-c.jpg' % n; fx = [f for f in e.get('fx') or [] if f['t'] not in ('flame', 'smoke')]
+    if n == 'cutz2-n-h': q = lambda x, y: (x / 26.60, y / 13.60); w = lambda v: v / 26.60; fire, plume = None, None
+    if n == 'front-d': q = lambda x, y: (x / 19.2, y / 10.8); w = lambda v: v / 19.2; fire, plume = (1245.5, 378.5, 168), (1500, 335, 520)
+    elif n == 'cutz2-n-h': pass
+    else:
+        fire, plume = (1245, 494, 170), (1455, 450, 470)
+        if '-n-' in n: q = lambda x, y: ((x - NBOX[0]) / NBOX[2] * 100, (y - NBOX[1]) / NBOX[3] * 100); w = lambda v: v / NBOX[2] * 100
+        elif '-nw-' in n: q = lambda x, y: ((x - NWBOX[0]) / NWBOX[2] * 100, (y - NWBOX[1]) / NWBOX[3] * 100); w = lambda v: v / NWBOX[2] * 100
+        elif '-w-f-' in n: q = lambda x, y: ((x * .683 - 79) / 19.2, (y * .683 + 87) / 10.8); w = lambda v: v * .683 / 19.2
+        else: q = lambda x, y: (x / 19.2, y / 10.8); w = lambda v: v / 19.2
+    add = []; F = lambda src, x, y, v, a=1: {'t': 'flame', 'x': round(q(x, y)[0], 2), 'y': round(q(x, y)[1], 2), 'r': round(w(v), 2), 'a': a, 'src': 'media/firstin-s-%s.webp' % src}
+    if 'rescue' in n: e['fx'] = [f for f in fx if f['t'] != 'embers' and not (f['t'] == 'glow' and f.get('c') == 'fire')]; return      # 불을 끈 뒤의 장면
+    if fire:
+        if not any(f['t'] == 'glow' and f.get('c') == 'fire' for f in fx): add += [{'t': 'glow', 'x': round(q(fire[0], 0)[0], 2), 'y': round(q(0, fire[1] - 55)[1], 2), 'r': round(w(150), 2), 'c': 'fire', 'a': .55, 's': 1.1, 'd': 0}]
+        add += [F('plume', *plume, .96), F('winfire', *fire)]
+    else: add += [F('smokev', 975, 598, 166, .85), F('smokev', 1110, 586, 152, .75), F('roomfire', 935, 618, 330)]
+    e['fx'] = add[:1] + fx + add[1:]
+
+
+for _s in SL:
+    for _e in _s['els']: fire_c(_e)
 # 잘라 확대한 그림(해설 장 · 7장 · 15장): 불 · 연기 · 경광등 자리는 원래 그림 % 라서, 화면에 보이는 자리로 옮긴다(엉뚱한 곳에 불꽃이 떠 있던 것)
 for _s in SL:
     for _e in _s['els']:
         if not (_e.get('fx') and _e.get('fit') == 'cover' and '/firstin-g-' in _e.get('src', '')): continue
         W, H, z, qx, qy = _e['w'], _e['h'], _e.get('zoom', 1), _e['px'] / 100, _e['py'] / 100
-        gw, gh = (2660, 1360) if re.search(r'-n(-[deh])?\.jpg$', _e['src']) else (2660, 1350) if 'enroute3' in _e['src'] else (1920, 1080)
+        gw, gh = (3130, 1765) if '-nw-' in _e['src'] else (2660, 1360) if re.search(r'-n(-[dehic])*\.jpg$', _e['src']) else (2660, 1350) if 'enroute3' in _e['src'] else (1920, 1080)
         sc = max(W / gw, H / gh); iw, ih = gw * sc, gh * sc
         if z == 1 and abs(iw - W) < 1 and abs(ih - H) < 1: continue
         out = []
@@ -1526,16 +1542,38 @@ for _s in SL:
             x = ((W - iw) * qx + f['x'] / 100 * iw - qx * W) * z + qx * W; y = ((H - ih) * qy + f['y'] / 100 * ih - qy * H) * z + qy * H; r = f['r'] / 100 * iw * z
             if x + r < 0 or x - r > W or y + r < 0 or y - r > H * 1.05: continue
             g = dict(f, x=round(x / W * 100, 1), y=round(y / H * 100, 1), r=round(r / W * 100, 1))
-            if -20 <= g['x'] <= 120 and -20 <= g['y'] <= 120 and g['r'] <= 120: out.append(g)
+            if -20 <= g['x'] <= 120 and -20 <= g['y'] <= 120 and (g['r'] <= 120): out.append(g)
         _e['fx'] = out
 # 동네 전체에서 다가가는 첫 장면(22 · 26 · 43장): 그림 바깥이 하얗게 비치지 않게 저녁 색을 깔아 둔다
 for _s in SL:
-    if _s['id'].startswith('sc-') and any(str(_e.get('src', '')).endswith(('-w-f-e.jpg', '-w-f-h.jpg', '-w-f-i.jpg')) for _e in _s['els']): _s['els'].insert(0, S(0, 0, 1920, 1080, '#3A3753', shape='rect', radius=0, anim='none'))
+    if _s['id'].startswith('sc-') and any(str(_e.get('src', '')).endswith(('-w-f-e.jpg', '-w-f-h.jpg', '-w-f-i.jpg', '-w-f-h-c.jpg', '-w-f-i-c.jpg')) for _e in _s['els']): _s['els'].insert(0, S(0, 0, 1920, 1080, '#3A3753', shape='rect', radius=0, anim='none'))
 # 맨 앞 오프닝(2026-12-25 사용자 지시 「첫 스타트로 넣어줘」): 센터 오프닝 영상(장비 홀로그램 없는 판 · 음악 있음). 영상 위 투명한 판 = 화면을 눌러도 다음 장으로 넘어가게
 SL.insert(0, slide('opening', [
     {'id': 'opvid', 'type': 'embed', 'x': 0, 'y': 0, 'w': 1920, 'h': 1080, 'url': 'media/mbrief/opening-icc-action-i.mp4', 'poster': 'media/mbrief/poster-icc-action-h.jpg', 'autoplay': True, 'controls': False, 'radius': 0, 'anim': 'none'},
     dict(S(0, 0, 1920, 1080, 'rgba(0,0,0,0)', shape='rect', radius=0, anim='none'), id='opcover')],
     '[시간] 11.5초 · 클릭 없음(120분에는 넣지 않음)\n지휘역량강화센터 오프닝 영상 — 장이 열리면 음악과 함께 저절로 재생되고 마지막 장면에서 멈춘다. 다음으로 넘기면 표지가 나온다. 주소로 바로 열어 소리가 막히면 소리 없이 먼저 돌고 [▶ 소리와 함께 처음부터] 단추가 나온다 — 누르면 음악과 함께 다시 시작한다.\n발표 전에 컴퓨터 · 강의실 스피커 소리 크기를 확인한다. 소리 크기는 발표 막대의 [소리]로 조절한다. 다시 보려면 다음 장으로 갔다가 이전 장으로 돌아온다.\n[출처] 영상 = 교육용 연출 장면(코덱스로 그린 미니어처 그림 + 계산으로 만든 불길 · 효과음, 음악은 공개 악기 음원 MuseScore General SoundFont(MIT)로 연주). 영문 이름 표기는 공식 명칭인지 확인 필요.', section='도입', bg={'fill': '#0B0B0C', 'off': True}))
+# 결론 띠(2026-12-26 사용자 요청 「맨아래 주황색 박스 · 전체 페이지」): 모션 · 효과 레퍼런스 61장 「결론 띠 레시피」 + 17장 형광펜 + 테두리 빛(trace)을 합친 자막 판 — 핵심 낱말 하나만 칠한다
+KEYW = {'ask': '현장 순서대로', 'who': '그 시간을 지휘하는 사람', 'stage3': '70점', 'time30': '12개 지표', 'how': '무전으로 말해야', 'pass': '주요행동지표 하나', 'four': '4개', 'bar100': '대응활동 49점', 'table13': '별표 넷', 'star4': '하나라도', 'tier': '50점',
+        'ex-enroute': '이미 시작', 'ex-declare': '내가 지휘한다', 'ex-sizeup': '방면으로', 'ex-strategy': '상황이 바뀌면 바꾼다', 'ex-priority': '순서가 곧 판단', 'ex-deploy': '구역을 나누고', 'ex-assign': '누가 · 어디서 · 무엇을', 'ex-request': '빠를수록', 'ex-risk': '보이면 막는다',
+        'ex-safety': '미리 정해 둔 절차', 'ex-radio': '되받아 확인', 'ex-handover': '넘겨줄 때까지', 'ex-qa': '마지막 5분 · 10점', 'flow': '현장에서 일어나는 순서', 'keep3': '최저점 없이'}
+for _s in SL:
+    hit = [e for e in _s['els'] if e['type'] == 'shape' and e['y'] >= 880 and e['w'] >= 700 and e['h'] in (84, 110) and str(e.get('fill', '')).upper() == OR.upper() and e.get('html')]
+    if not hit: continue
+    e = hit[-1]; i = _s['els'].index(e); h = e['html']; k = KEYW.get(_s['id'])
+    if not k or k not in h: print('결론 띠 핵심 낱말 확인', _s['id'], h); k = None
+    star = h.startswith('★ '); h = h[2:] if star else h
+    if k: h = h.replace(k, '<span style="color:#FFA45C">%s</span>' % k, 1)
+    x, y, w, hh, st = e['x'], e['y'], e['w'], e['h'], e['step']; lab = '★ 핵심' if star else '핵심'; lw = 164 if star else 132
+    c = dict(step=st)
+    _s['els'][i:i + 1] = [
+        S(x, y, w, hh, 'rgba(10,17,38,.95)', shape='round', radius=10, stroke='rgba(255,164,92,.42)', sw=1.5, anim='wipe', dur=.6, idle='trace', idleC='255,164,92', idleA=.55, idleP=6, **c),
+        S(x, y, lw, hh, OR, lab, 26, '#FFFFFF', shape='round', radius=10, anim='left', dur=.4, **c),
+        T(x + lw + 28, y, w - lw - 52, hh, h, e['fs'] + (2 if hh == 84 else 0), '#FFFFFF', 800, lh=1.36, anim='mask', dur=.6, delay=.25, **c)]
+    _s['els'][i + 2]['valign'] = 'middle'
+# 25쪽 클릭 2 = 화면 전체로 드론 360도 회전(2026-12-26 사용자 요청): A 앞에서 시작해 시계 방향으로 B · C · D 를 돌고 A 로 돌아온다. 방면 글자 · 자막 · 나침반은 영상에 들어 있다
+for _s in SL:
+    if _s['id'] != 'sc-sizeup': continue
+    _s['els'] += [img('v-orbit.jpg', 0, 0, 1920, 1080, vsrc='media/firstin-v-orbit.mp4', loop=False, step=2, exit=3, anim='zoom', dur=.7), S(60, 56, 660, 78, 'rgba(10,17,38,.92)', '방면 지정 — 드론으로 한 바퀴', 36, '#FFFFFF', radius=10, step=2, exit=3, anim='wipe', delay=.5), S(60, 56, 10, 78, OR, shape='rect', radius=0, step=2, exit=3, anim='fade', delay=.5)]
 ids = [s['id'] for s in SL]
 assert len(ids) == len(set(ids)), 'dup slide id'
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
