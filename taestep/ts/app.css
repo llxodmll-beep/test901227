@@ -543,8 +543,8 @@ body.hm-dragging #folders [data-drop] { box-shadow: inset 0 0 0 1px dashed; outl
 body.home .hm-row.drop { background: rgba(255, 138, 61, .2) !important; outline: 2px solid #FF8A3D !important; outline-offset: -2px; color: #fff; box-shadow: none; }
 .hm-newf { color: #858585 !important; font-size: 13px !important; } body:not(.hm-dragging) .hm-newf { opacity: .75; }
 .hm-ren { display: none; margin-left: auto; width: 24px; height: 24px; border-radius: 6px; align-items: center; justify-content: center; color: #B0B0B0; flex: none; } .hm-ren .hi { width: 13px; height: 13px; }
-.hm-row:hover .hm-ren, .hm-row:focus-within .hm-ren { display: inline-flex; } .hm-ren:hover { background: rgba(226, 226, 224, .2); color: #fff; } .hm-ren + small { margin-left: 4px; }
-@media (hover: none) { .hm-ren { display: inline-flex; } }
+.hm-row:hover .hm-ren, .hm-row:focus-within .hm-ren { display: inline-flex; } .hm-ren:hover { background: rgba(226, 226, 224, .2); color: #fff; } .hm-row:hover .hm-ren + small, .hm-row:focus-within .hm-ren + small { margin-left: 4px; }
+@media (hover: none) { .hm-ren { display: inline-flex; } .hm-ren + small { margin-left: 4px; } }
 .tk-mask { -webkit-text-security: disc; font-family: ui-monospace, monospace; letter-spacing: .04em; }
 /* ===== 편집 화면(studio): 메인 화면 · 교안 목록과 같은 결(남색 바탕 · 청록/주황) — 2026-12 사용자 요청 =====
    앱 화면의 색 변수만 어두운 값으로 바꾼다. 가운데 슬라이드(교안의 테마)는 손대지 않는다. */
