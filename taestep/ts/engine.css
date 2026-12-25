@@ -541,6 +541,8 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 .ts-live.no-motion .ts-slide.is-active *, .ts-live.no-motion .ts-slide.is-active { animation: none !important; }
 .ts-live.no-motion .ts-slide .in, .ts-live.no-motion .ts-slide [data-step].on { opacity: 1; }
 .ts-live.no-motion .ts-slide .ts-el.out { opacity: 0; }
+/* 나가는 장: 이미 사라진 요소(.out)가 장이 넘어가는 동안 다시 보이지 않게 한다(2026-12-25 — 계단을 오른 인물 세 명이 한꺼번에 보였다) */
+.ts-live .ts-slide.is-leaving .ts-el.ts-el.out[data-exit] { animation: none !important; opacity: 0 !important; }
 @media (prefers-reduced-motion: reduce) {
   .ts-live .ts-slide.is-active .ts-bg-img, .ts-live .ts-slide.is-active .ts-bg-fx::before, .ts-live .ts-slide.is-active .ts-fxl, .ts-live .ts-slide.is-active .ts-fxl > b, .ts-live .ts-slide.is-active .ts-fxl::before, .ts-live .ts-slide.is-active .ts-kb, .ts-live .ts-slide.is-active .ts-el[data-idle]::after, .ts-live .ts-slide.is-active .ts-trv, .ts-live .ts-slide.is-active .ts-el[data-idle="float"] > *, .ts-live .ts-slide.is-active .ts-trace path { animation: none !important; }
   .ts-live .ts-slide .ts-trace .t1 { stroke-dashoffset: 0; }
@@ -1181,6 +1183,6 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .ts-live .ts-slide.is-active .ts-el.walking .w-t, .ts-live .ts-slide.is-active .ts-el[data-walk="always"] .w-t { animation: wk-top calc(var(--wk) * 2) ease-in-out infinite; }
 .ts-live .ts-slide.is-active .ts-el.walking .w-l, .ts-live .ts-slide.is-active .ts-el[data-walk="always"] .w-l { animation: wk-leg calc(var(--wk) * 2) ease-in-out infinite; }
 .ts-live .ts-slide.is-active .ts-el.walking .w-r, .ts-live .ts-slide.is-active .ts-el[data-walk="always"] .w-r { animation: wk-leg calc(var(--wk) * 2) ease-in-out calc(var(--wk) * -1) infinite; }
-@keyframes wk-top { 0%, 100% { transform: translateY(0) rotate(-1deg); } 25% { transform: translateY(1.4%) rotate(0deg); } 50% { transform: translateY(0) rotate(1deg); } 75% { transform: translateY(1.4%) rotate(0deg); } }
-@keyframes wk-leg { 0%, 50%, 100% { transform: scaleY(1) skewX(0deg); } 22% { transform: scaleY(.86) skewX(-3deg); } 36% { transform: scaleY(.9) skewX(2deg); } }
+@keyframes wk-top { 0%, 100% { transform: translateY(0) rotate(calc(-1deg * var(--wa, 1))); } 25% { transform: translateY(calc(1.4% * var(--wa, 1))) rotate(0deg); } 50% { transform: translateY(0) rotate(calc(1deg * var(--wa, 1))); } 75% { transform: translateY(calc(1.4% * var(--wa, 1))) rotate(0deg); } }
+@keyframes wk-leg { 0%, 50%, 100% { transform: scaleY(1) skewX(0deg); } 22% { transform: scaleY(calc(1 - .14 * var(--wa, 1))) skewX(-3deg); } 36% { transform: scaleY(calc(1 - .1 * var(--wa, 1))) skewX(2deg); } }
 .no-motion .ts-walk > i { animation: none !important; }

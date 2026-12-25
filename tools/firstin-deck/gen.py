@@ -6,7 +6,7 @@
 다시 돌리면 교안 파일을 새로 쓴다 — 웹 편집기에서 고친 내용이 사라지므로 돌리기 전에 사용자에게 묻는다.
 근거: 선착대장 실기평가표 해설집 · 현장지휘관 자격인증 운영매뉴얼(개정안) · 현장지휘론(중앙소방학교).
 """
-import json, os, datetime, math
+import json, math, os, datetime, math
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 NAME = '실기평가표 해설 (선착대장)'
@@ -560,11 +560,22 @@ SL.append(slide('ask', [plate('cmd', kb='zoom-in')] + head('도입', '평가관�
     S(244, 404, 124, 124, INK, '평가관', 26, '#FFFFFF', shape='ellipse', radius=62, anim='pop', delay=1.05, idle='ripple', idleC='18,35,61', idleP=2.6, idleAt=.5),
     S(392, 404, 124, 124, INK, '평가관', 26, '#FFFFFF', shape='ellipse', radius=62, anim='pop', delay=1.2, idle='ripple', idleC='18,35,61', idleP=2.6, idleAt=1),
     T(544, 420, 420, 100, '화면과 무전 음성으로<br>내 행동을 관찰합니다', 28, SUB, 700, lh=1.45, anim='fade', delay=1.3),
-    S(96, 584, 388, 150, CARD, '불을 얼마나<br>빨리 껐는가?', 30, SUB, radius=16, stroke=LINE, sw=2, step=1),
-    S(508, 584, 388, 150, CARD, '지시를 얼마나<br>많이 했는가?', 30, SUB, radius=16, stroke=LINE, sw=2, step=1, delay=0.12),
-    S(96, 758, 800, 104, ORL, '정해진 13가지를 말과 행동으로 보여 주었는가', 32, OR, radius=16, stroke=OR, sw=3, step=2, anim='pop'),
-    S(96, 890, 800, 118, INK, '평가표에 있는 것을 하면 점수,<br>없는 것은 아무리 잘해도 점수가 아니다', 30, '#FFFFFF', radius=14, step=3, lh=1.4),
-], '[시간] 2분 · 클릭 3번\n"가상 화재 현장에 혼자 도착했다고 생각해 보십시오. 평가관은 무엇을 볼까요?" 화면 오른쪽 그림 = 불이 난 빌라 앞에 혼자 선 현장지휘관(나), 왼쪽 동그라미 셋 = 무전을 듣는 평가관. (클릭) 두 가지 흔한 생각. (클릭) 답 — 평가표에 정해진 13가지 지표. (클릭) 띠.\n"그래서 오늘은 평가표를 외우는 것이 아니라, 평가표가 현장의 어느 순간에 해당하는지를 눈으로 봅니다."\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 평가방법(가상 현장지휘 20분, 실기평가관 3명 이상, VR화면 · 무전음성으로 행동 관찰)', '2분', '도입'))
+    T(96, 556, 400, 34, '흔히 하는 생각', 24, MUTE, 800, step=1, anim='fade'),
+    S(96, 596, 388, 128, CARD, shape='round', radius=14, stroke=LINE, sw=2, step=1, anim='rise'),
+    S(96, 596, 10, 128, '#9AA3B5', shape='rect', radius=0, step=1, anim='rise'),
+    T(130, 610, 340, 100, '불을 얼마나<br>빨리 껐는가?', 30, SUB, 700, lh=1.4, step=1, anim='rise'),
+    S(508, 596, 388, 128, CARD, shape='round', radius=14, stroke=LINE, sw=2, step=1, anim='rise', delay=.15),
+    S(508, 596, 10, 128, '#9AA3B5', shape='rect', radius=0, step=1, anim='rise', delay=.15),
+    T(542, 610, 340, 100, '지시를 얼마나<br>많이 했는가?', 30, SUB, 700, lh=1.4, step=1, anim='rise', delay=.15),
+    S(424, 576, 52, 52, RED, '✕', 28, '#FFFFFF', shape='ellipse', radius=26, step=2, anim='pop'),
+    S(836, 576, 52, 52, RED, '✕', 28, '#FFFFFF', shape='ellipse', radius=26, step=2, anim='pop', delay=.15),
+    T(96, 740, 400, 34, '평가관이 보는 것', 24, OR, 800, step=2, anim='fade', delay=.35),
+    S(96, 780, 800, 124, ORL, shape='round', radius=14, stroke=OR, sw=3, step=2, anim='rise', delay=.35),
+    S(96, 780, 10, 124, OR, shape='rect', radius=0, step=2, anim='rise', delay=.35),
+    T(126, 790, 190, 104, '<span data-count="13">13</span><span style="font-size:32px">가지</span>', 84, OR, 800, lh=1.2, step=2, anim='rise', delay=.35),
+    T(330, 800, 550, 90, '정해진 지표를 <b>말과 행동</b>으로<br>보여 주었는가', 30, INK, 700, lh=1.4, ls=-0.02, step=2, anim='rise', delay=.35),
+    S(96, 926, 800, 84, INK, '오늘은 그 13가지를 현장 순서대로 봅니다', 30, '#FFFFFF', radius=14, step=3),
+], '[시간] 2분 · 클릭 3번\n"가상 화재 현장에 혼자 도착했다고 생각해 보십시오. 평가관은 무엇을 볼까요?" 화면 오른쪽 그림 = 불이 난 빌라 앞에 혼자 선 현장지휘관(나), 왼쪽 동그라미 셋 = 무전을 듣는 평가관. (클릭) 두 가지 흔한 생각. (클릭) 두 생각에 ✕ 가 붙고 답이 나온다 — 평가표에 정해진 13가지 지표. (클릭) 띠.\n"그래서 오늘은 평가표를 외우는 것이 아니라, 평가표가 현장의 어느 순간에 해당하는지를 눈으로 봅니다."\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 평가방법(가상 현장지휘 20분, 실기평가관 3명 이상, VR화면 · 무전음성으로 행동 관찰)', '2분', '도입'))
 
 # 진행 순서
 AG = [('1부', '평가 방법', '어떻게 평가받는가', '12분'), ('2부', '평가 세부지표', '5항목 · 100점 · 13지표 · ★4', '13분'),
@@ -607,22 +618,44 @@ ST = [('1단계', '사이버교육', '나라배움터(중앙소방학교)', '60�
       ('2단계', '집합교육', '35시간 이상', '60점 이상', '교육 수료 기준'),
       ('3단계', '실기평가', '가상재난(VR) 현장지휘', '70점 이상', '과정평가형으로<br>운영 가능')]
 SH, SC = [120, 200, 280], ['#5C7CA8', TEAL, OR]
+SCL = ['#7F99BD', '#3F9AA0', '#F08A4B']   # 디딤판(조금 밝게)
+def _treads(k):
+    """k단으로 오르는 디딤판: (앞면 왼쪽 x, 너비, 높이) — 아랫단(또는 바닥) 위에 놓인다."""
+    bx = 96 + k * 592
+    return [(bx - 96, 96, 41), (bx - 48, 48, 83)] if k == 0 else [(bx - 132, 132, 27), (bx - 66, 66, 54)]
 for k in range(3):
     x = 96 + k * 592
+    base = 626 - (SH[k - 1] if k else 0)
+    for (tx, tw, th) in _treads(k):
+        els.append(S(tx, base - th - 30, tw + 30, th + 30, SCL[k], shape='block', depth=30, step=k + 1, anim='rise', dur=.8))
     els.append(S(x, 626 - SH[k] - 30, 574, SH[k] + 30, SC[k], '<span style="font-size:96px;opacity:.95">%d</span><span style="font-size:34px">단계</span>' % (k + 1), 34, '#FFFFFF', shape='block', depth=30, step=k + 1, anim='rise', dur=.8))
     els.append(S(x + (40 if k == 2 else 150), 626 - SH[k] - 96, 244, 54, INK, ST[k][3], 30, '#FFFFFF', radius=27, step=k + 1, anim='pop', delay=.45))
-prev = (-70, 626 - 6 - 125)   # 화면 왼쪽 바깥 · 바닥
-for k in range(3):   # 정면 미니어처 현장지휘관(소방 레퍼런스 인물 media/iso/fig-cmdr.png)이 걸어와 한 단씩 올라선다 — 엔진의 walk(다리를 번갈아 디딤). 다른 세션이 2026-12-25 에 교안에 넣은 것과 같게 맞춤
+# 정면 미니어처 현장지휘관(media/iso/fig-cmdr.png)이 디딤판을 한 칸씩 딛고 올라선다 — 엔진의 walk(다리 번갈아 들기) + 경로(칸마다 발을 들어 올렸다 내려놓는 작은 호).
+# 한 걸음 = STRIDE px = walkT 초가 되게 속도를 맞춰, 다리 드는 박자와 디딤판을 딛는 박자가 같다.
+STRIDE, WT = 68, .38
+def _plen(pts):
+    return sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:]))
+prev = None
+for k in range(3):
     bx = 96 + k * 592
+    base = 626 - (SH[k - 1] if k else 0)
     fx, fy = bx + 424, 626 - SH[k] - 30 + 20 - 250
     cx, cy = fx + 55, fy + 125
-    path = 'M %d %d L %.1f %d C %.1f %d %.1f %d %d %d L %.1f %d' % (prev[0], prev[1], bx + 6.2, prev[1], bx + 14.2, cy - 16, bx + 44, cy - 16, bx + 70, cy, cx - .2, cy)
-    f = dict(type='image', src='media/iso/fig-cmdr.png', x=fx, y=fy, w=110, h=250, fit='contain', step=k + 1, anim='path', path=path, delay=.5, dur=3.0, ease='linear')
+    stops = [(tx + 15 + min(tw, 66) / 2, base - th - 10 - 125) for (tx, tw, th) in _treads(k)] + [(bx + 52, cy)]
+    start = prev or (stops[0][0] - STRIDE * 2, 626 - 10 - 125)   # 처음에는 화면 왼쪽 바깥에서 두 걸음 걸어 들어온다
+    d, pts, cur = 'M %.1f %.1f' % start, [start], start
+    if not prev:
+        cur = (stops[0][0] - STRIDE, start[1]); d += ' L %.1f %.1f' % cur; pts.append(cur)
+    for (sx, sy) in stops:   # 한 칸: 발을 먼저 들어(위로) 앞으로 내딛는다
+        d += ' C %.1f %.1f %.1f %.1f %.1f %.1f' % (cur[0] + 4, sy - 12, cur[0] + (sx - cur[0]) * .55, sy - 16, sx, sy)
+        pts += [(cur[0] + 4, sy - 12), (sx, sy)]; cur = (sx, sy)
+    d += ' L %.1f %.1f' % (cx, cy); pts.append((cx, cy))
+    f = dict(type='image', src='media/iso/fig-cmdr.png', x=fx, y=fy, w=110, h=250, fit='contain', step=k + 1, anim='path', path=d, delay=.7, dur=round(_plen(pts) / STRIDE * WT, 2), ease='linear')
     if k < 2: f.update(exit=k + 2, exitAnim='none')
-    f.update(walk=True, walkHip=55, walkT=.42)
+    f.update(walk=True, walkHip=55, walkT=WT, walkAmp=1.9)
     els.append(f)
     prev = (cx, cy)
-els.append(dict(type='image', src='media/firstin-patch-iic.png', x=1659, y=170, w=200, h=63, fit='contain', step=3, anim='pop', delay=3.3))
+els.append(dict(type='image', src='media/firstin-patch-iic.png', x=1659, y=170, w=200, h=63, fit='contain', step=3, anim='pop', delay=4.6))
 for k, (a, b, c, d, e) in enumerate(ST):
     x = 96 + k * 592
     last = k == 2
@@ -633,7 +666,7 @@ for k, (a, b, c, d, e) in enumerate(ST):
     els.append(T(x + 32, 768, 480, 40, c, 26, SUB, 700, step=k + 1))
     els.append(T(x + 32, 808, 480, 80, e, 25, SUB, 600, lh=1.35, ls=-0.02, step=k + 1))
 els.append(band('오늘 교육은 3단계 — 실기평가 70점을 넘기 위한 해설이다', 4))
-SL.append(slide('stage3', els, '[시간] 2분 · 클릭 4번\n위쪽 입체 계단: 클릭할 때마다 한 단씩 솟는다(높이 = 단계). 정면을 보는 미니어처 현장지휘관(소방 레퍼런스의 인물)이 클릭마다 다리를 번갈아 디디며 걸어와 한 단씩 올라서고(약 3초), 3단계에 오르면 가슴에 「현장지휘관 Ⅰ · INITIAL INCIDENT COMMANDER」 패치가 붙는다(사용자가 준 패치 사진을 보고 그린 그림).\n(클릭) 1단계 사이버교육 — 60점 이상. (클릭) 2단계 집합교육 35시간 이상 — 60점 이상. (클릭) 3단계 실기평가 — 70점 이상. (클릭) 띠.\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 과정(평가절차: 사이버교육 → 집합교육 → 실기평가, 교육시간 35시간 이상), 사이버교육 합격기준(각 과목 40점 이상, 전 과목 평균 60점 이상).', '2분', SEC1))
+SL.append(slide('stage3', els, '[시간] 2분 · 클릭 4번\n위쪽 입체 계단: 클릭할 때마다 한 단씩 솟는다(높이 = 단계). 정면을 보는 미니어처 현장지휘관(소방 레퍼런스의 인물)이 클릭마다 디딤판을 한 칸씩 딛고(다리를 번갈아 들며) 한 단씩 올라서고(약 4초), 3단계에 오르면 가슴에 「현장지휘관 Ⅰ · INITIAL INCIDENT COMMANDER」 패치가 붙는다(사용자가 준 패치 사진을 보고 그린 그림).\n(클릭) 1단계 사이버교육 — 60점 이상. (클릭) 2단계 집합교육 35시간 이상 — 60점 이상. (클릭) 3단계 실기평가 — 70점 이상. (클릭) 띠.\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 과정(평가절차: 사이버교육 → 집합교육 → 실기평가, 교육시간 35시간 이상), 사이버교육 합격기준(각 과목 40점 이상, 전 과목 평균 60점 이상).', '2분', SEC1))
 
 els = head('1부 평가 방법', '실기평가는 한 사람에 약 30분이다')
 TL = [('5분', '평가 안내', '가상환경 추첨', 5, '#5C7CA8'), ('20분', '가상(VR) 현장지휘', '상황관리 · 대응활동 · 인명구조 및 대원 안전', 20, OR), ('5분', '질의응답', '확인하지 못한 역량을 추가 평가', 5, '#55627A')]

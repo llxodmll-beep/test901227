@@ -917,7 +917,7 @@ const TS = (() => {
       const KB = { 'zoom-in': 1, 'zoom-out': 1, 'pan-left': 1, 'pan-right': 1, rise: 1, fall: 1 };   /* 그림 요소의 살아 있는 움직임: kb(천천히 밀고 당기기) + fx(불빛 · 연기 등, 그림 기준 %) */
       const live = e.src && (KB[e.kb] || (Array.isArray(e.fx) && e.fx.length)) ? `<div class="ts-kb${KB[e.kb] ? ' kb-' + e.kb : ''}" style="--kb-dur:${Math.round(300 / Math.max(.25, Math.min(4, +e.kbSpeed || 1))) / 10}s;--kb-amt:${Math.max(.2, Math.min(2.5, +e.kbAmt || .6))}">${imgInner(e)}${fxHtml(e.fx)}</div>` : '';
       /* 걷는 인물(walk): 한 장짜리 인물 그림을 윗몸 · 왼다리 · 오른다리로 나눠 겹쳐 놓고, 경로를 따라 움직이는 동안(.walking) 다리를 번갈아 든다. 멈추면 원래 그림과 똑같다. */
-      const wk = e.walk && e.src && !e.vsrc ? `<div class="ts-walk" style="--hip:${Math.max(30, Math.min(75, +e.walkHip || 53))}%;--wcx:${Math.max(25, Math.min(75, +e.walkC || 50))}%;--wk:${Math.max(.25, Math.min(1.2, +e.walkT || .5))}s"><i class="w-l">${imgInner(e)}</i><i class="w-r">${imgInner(e)}</i><i class="w-t">${imgInner(e)}</i></div>` : '';
+      const wk = e.walk && e.src && !e.vsrc ? `<div class="ts-walk" style="--hip:${Math.max(30, Math.min(75, +e.walkHip || 53))}%;--wcx:${Math.max(25, Math.min(75, +e.walkC || 50))}%;--wk:${Math.max(.25, Math.min(1.2, +e.walkT || .5))}s;--wa:${Math.max(.5, Math.min(2.5, +e.walkAmp || 1))}"><i class="w-l">${imgInner(e)}</i><i class="w-r">${imgInner(e)}</i><i class="w-t">${imgInner(e)}</i></div>` : '';
       return `<div class="ts-imgbox${e.fit === 'contain' || e.fit === 'fill' ? ' fit' : ''}" style="${r}">${wk || live || (e.src ? imgInner(e) : '<span class="ts-ph">그림을 넣으세요</span>')}${e.shine ? '<i class="ts-shine"></i>' : ''}${e.stroke && +e.sw && !/clip-path/.test(r) ? `<i style="position:absolute;inset:0;border:${+e.sw}px solid ${col(e.stroke)};border-radius:inherit;pointer-events:none"></i>` : ''}</div>`;
     }
     if (e.type === 'shape') {
@@ -1039,7 +1039,7 @@ const TS = (() => {
     const d = x.dataset.path; if (!d) return; if (x._pa) { x._pa.cancel(); x._pa = null; }
     if (!PSVG) { PSVG = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); PSVG.setAttribute('style', 'position:fixed;left:-9999px;top:0;width:10px;height:10px'); PSVG.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'path')); document.body.appendChild(PSVG); }
     const p = PSVG.firstChild; p.setAttribute('d', d); let L = 0; try { L = p.getTotalLength(); } catch (e) { } if (!L || !x.animate) return;
-    const cx = x.offsetLeft + x.offsetWidth / 2, cy = x.offsetTop + x.offsetHeight / 2, rot = !!x.dataset.prot, n = 72; const kf = [];
+    const cx = x.offsetLeft + x.offsetWidth / 2, cy = x.offsetTop + x.offsetHeight / 2, rot = !!x.dataset.prot, n = Math.max(72, Math.min(240, Math.round(L / 5))); const kf = [];
     for (let i = 0; i <= n; i++) { const a = p.getPointAtLength(L * i / n), b = p.getPointAtLength(Math.min(L, L * i / n + 1)), c = p.getPointAtLength(Math.max(0, L * i / n - 1));
       kf.push({ transform: `translate(${a.x - cx}px, ${a.y - cy}px)${rot ? ` rotate(${Math.atan2(b.y - c.y, b.x - c.x) * 180 / Math.PI}deg)` : ''}` }); }
     const fast = x.classList.contains('quick') || x.closest('.no-motion');
