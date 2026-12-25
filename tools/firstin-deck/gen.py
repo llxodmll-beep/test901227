@@ -275,17 +275,42 @@ def panel(cur):
     return els
 
 
-PX0, PSC = -205, .8
+PX0, PSC, PY0 = -205, .8, 0
+WMODE = False
+WSC, WTX, WTY = .683, -79, 87      # 넓은 구도 판(-w) ↔ 예전 그림: 건물 기준으로 잰 배율 · 옮김(1920 기준)
+WK, WX, WY = .9, -110, 45          # 넓은 구도 판을 장면 장에 놓는 배율 · 자리
+
+
+def cam(wide):
+    """장면의 카메라: 넓은 구도(주변 동네가 보임 — 2026-12-25 사용자 요청 '배경이 늘어난 걸로') ↔ 예전 구도. 좌표는 늘 예전 그림 기준으로 쓴다."""
+    global PX0, PSC, PY0, WMODE
+    WMODE = wide
+    PX0, PSC, PY0 = (WX + WK * WTX, WK * WSC, WY + WK * WTY) if wide else (-205, .8, 0)
+
+
+def wq(x, y):
+    """넓은 구도 판에서 잰 자리(1920×1080 px) → 예전 그림 기준 px"""
+    return ((x - WTX) / WSC, (y - WTY) / WSC)
+
+
+def wtag(x, y, *a, **k):
+    q = wq(x, y)
+    return ptag(q[0] / 19.2, q[1] / 10.8, *a, **k)
+
 
 
 def pp(x, y):
     """그림 속 자리(1920×1080 기준 %) → 장면 장 좌표"""
-    return PX0 + x * 19.2 * PSC, y * 10.8 * PSC
+    return PX0 + x * 19.2 * PSC, PY0 + y * 10.8 * PSC
 
 
 def splate(name, step=0, kb=None):
-    e = plate(name, kb=kb, anim='fade' if step else 'none')
-    e.update(x=PX0, y=0, w=int(1920 * PSC), h=int(1080 * PSC), dur=1.2)
+    if WMODE:
+        e = plate(name + '-w', kb=kb, anim='fade' if step else 'none')
+        e.update(x=WX, y=WY, w=int(1920 * WK), h=int(1080 * WK), dur=1.2)
+    else:
+        e = plate(name, kb=kb, anim='fade' if step else 'none')
+        e.update(x=PX0, y=0, w=int(1920 * PSC), h=int(1080 * PSC), dur=1.2)
     if not kb: e.pop('kb'); e.pop('kbSpeed'); e.pop('kbAmt')
     if step: e['step'] = step
     return e
@@ -377,12 +402,12 @@ def spr(name, cx, cy, frm=None, **k):
     """조각 하나. cx · cy = 그림(1920×1080) 안에서 멈출 자리(가운데), frm = 출발 자리 — 있으면 길 따라 움직인다."""
     sc = k.pop('sc', 1)
     w, h = SPR[name][0] * sc, SPR[name][1] * sc
-    sx, sy = PX0 + cx * PSC, cy * PSC
+    sx, sy = PX0 + cx * PSC, PY0 + cy * PSC
     e = {'id': _id('i'), 'type': 'image', 'x': round(sx - w * PSC / 2, 1), 'y': round(sy - h * PSC / 2, 1), 'w': round(w * PSC, 1), 'h': round(h * PSC, 1),
          'src': 'media/firstin-s-%s.png' % name, 'fit': 'contain', 'px': 50, 'py': 50, 'zoom': 1, 'mask': 'none', 'radius': 0, 'anim': 'none'}
     if frm:
         pts = frm if isinstance(frm, list) else [frm]
-        e.update(anim='path', path='M ' + ' L '.join('%.1f %.1f' % (PX0 + a * PSC, b * PSC) for a, b in pts + [(cx, cy)]))
+        e.update(anim='path', path='M ' + ' L '.join('%.1f %.1f' % (PX0 + a * PSC, PY0 + b * PSC) for a, b in pts + [(cx, cy)]))
     e.update(k)
     return e
 
@@ -417,14 +442,14 @@ STBY = (1985, 985)   # 후착 펌프차가 대기하는 자리(그림 오른쪽 
 
 def ring(x, y, rgb, r=46, **k):
     """그림 속 자리(px)에서 퍼지는 고리 — 무전 · 주목"""
-    cx, cy = PX0 + x * PSC, y * PSC
+    cx, cy = PX0 + x * PSC, PY0 + y * PSC
     return S(cx - r, cy - r, 2 * r, 2 * r, 'rgba(%s,.0)' % rgb, shape='ellipse', radius=r, stroke='rgb(%s)' % rgb, sw=4, anim='fade', idle='ripple', idleC=rgb, idleP=2.0, **k)
 
 
 def sig(frm, to, col, **k):
     """무전 신호 점 — frm 에서 to 로 날아간다(그림 px)"""
-    e = S(PX0 + to[0] * PSC - 13, to[1] * PSC - 13, 26, 26, col, shape='ellipse', radius=13, stroke='#FFFFFF', sw=3)
-    e.update(anim='path', path='M %.1f %.1f L %.1f %.1f' % (PX0 + frm[0] * PSC, frm[1] * PSC, PX0 + to[0] * PSC, to[1] * PSC), ease='out')
+    e = S(PX0 + to[0] * PSC - 13, PY0 + to[1] * PSC - 13, 26, 26, col, shape='ellipse', radius=13, stroke='#FFFFFF', sw=3)
+    e.update(anim='path', path='M %.1f %.1f L %.1f %.1f' % (PX0 + frm[0] * PSC, PY0 + frm[1] * PSC, PX0 + to[0] * PSC, PY0 + to[1] * PSC), ease='out')
     e.update(k)
     return e
 
@@ -486,8 +511,15 @@ def opening(els, name):
     return [w] + els
 
 
+WSHOTS = ('sizeup', 'deploy', 'assign')   # 넓은 구도 판이 있는 장면
+
+
 def plates_move(shot, n):
-    return _opened(shot, _plates_move(shot, n))
+    cam(shot in WSHOTS)
+    try:
+        return _opened(shot, _plates_move(shot, n))
+    finally:
+        cam(False)
 
 
 def _opened(shot, e):
@@ -561,22 +593,23 @@ def _plates_move(shot, n):
                 + ztag(1410, 298, '② 인명구조 — 4층', OR, step=2, delay=1.2)
                 + [f1, zjet(step=3, delay=round(f1['dur'] + .4, 2))] + ztag(1400, 405, '③ 화점 진압 — 3층', '#C8452C', step=3, delay=.3))
     if shot == 'deploy':
-        # 그림: 펌프차(1선) 뒤에 물탱크차, 출입구 앞 진입조 2명, 도로의 현장지휘관. 클릭 3에 후착 펌프차가 들어와 대기한다
-        cx, cy = pp(69, 76)
-        late = spr('pump-b', *STBY, frm=along(STBY, 760, -.2), step=3, dur=3.2, ease='out')
-        return ([splate('deploy')] + ptag(69.6, 73.5, '현장지휘관', exit=2) + ptag(*FIRE3, '발화층(3층)', '#C8452C', step=1, exit=2) + ptag(*FIRE4, '직상층(4층)', OR, step=1, delay=.2, exit=2)
-                + [S(cx - 330, cy - 120, 660, 240, 'rgba(200,69,44,.10)', shape='ellipse', radius=120, stroke='#C8452C', sw=4, dash=1, anim='pop', step=2, exit=4)]
-                + ptag(60, 60, '① 위험구역', '#C8452C', step=2, exit=4) + ptag(78, 90, '② 직전대기', OR, step=2, delay=.2, exit=3)
-                + ptag(86, 50, '③ 자원대기소', TEAL, step=2, delay=.4, exit=3) + [late] + ptag(84, 84, '후착 펌프차 — 대기 1단계', TEAL, step=3, delay=3.0, exit=4)
-                + ptag(82, 64, '1선 펌프', OR, step=4) + ptag(54, 60, '소화전 → 급수', TEAL, step=5) + ptag(86, 50, '물탱크차 → 펌프차 급수', TEAL, step=5, delay=.3))
+        # 넓은 구도 그림: 펌프차(1선) 뒤에 물탱크차, 출입구 앞 진입조 2명, 도로의 현장지휘관, 길 건너 소화전. 클릭 3에 후착 펌프차가 들어와 대기한다
+        cx, cy = PX0 + wq(1010, 640)[0] * PSC, PY0 + wq(1010, 640)[1] * PSC
+        LP = wq(1470, 400)
+        late = spr('pump-b', *LP, frm=along(LP, 620, -.375), step=3, dur=3.2, ease='out')
+        return ([splate('deploy')] + wtag(840, 618, '현장지휘관', exit=2) + ptag(*FIRE3, '발화층(3층)', '#C8452C', step=1, exit=2) + ptag(*FIRE4, '직상층(4층)', OR, step=1, delay=.2, exit=2)
+                + [S(cx - 290, cy - 105, 580, 210, 'rgba(200,69,44,.10)', shape='ellipse', radius=105, stroke='#C8452C', sw=4, dash=1, anim='pop', step=2, exit=4)]
+                + wtag(760, 520, '① 위험구역', '#C8452C', step=2, exit=4) + wtag(1010, 800, '② 직전대기', OR, step=2, delay=.2, exit=3)
+                + wtag(1420, 330, '③ 자원대기소', TEAL, step=2, delay=.4, exit=3) + [late] + wtag(1400, 330, '후착 펌프차 — 대기 1단계', TEAL, step=3, delay=3.0, exit=4)
+                + wtag(1050, 560, '1선 펌프', OR, step=4) + wtag(1458, 372, '소화전 → 급수', TEAL, step=5) + wtag(1270, 445, '물탱크차 → 펌프차 급수', TEAL, step=5, delay=.3))
     if shot == 'assign':
-        # 그림: 현장지휘관이 대원 2명에게 손으로 가리키며 지시한다. 클릭 1: 무전이 후착 펌프차로, 후착 대원 2명이 D방면으로. 클릭 2: 결과 보고가 돌아온다
-        C2 = (1200, 860)
-        a1 = walker('c1', (1905, 800), (1880, 1040), step=1, delay=1.2, exit=2, exitAnim='fade'); a2 = walker('c2', (1850, 815), (1830, 1045), step=1, delay=1.7, exit=2, exitAnim='fade')
-        return ([splate('assign')] + stby + ptag(62.5, 76, '현장지휘관') + ptag(72, 69.5, '대면 지시 — 목표 · 위치 · 임무', OR, delay=.4, exit=1)
-                + [ring(C2[0], C2[1], TEALC, step=1, exit=2), sig(C2, (1860, 960), TEAL, step=1, dur=1.0, exit=2, exitAnim='fade'), a1, a2]
-                + ptag(84, 40, 'D방면 — 연소 확대 방지', OR, step=1, delay=1.0)
-                + [sig((1880, 800), C2, OR, step=2, dur=1.1), ring(1255, 325, TEALC, step=2, delay=1.0)]
+        # 넓은 구도 그림: 현장지휘관이 대원 2명에게 손으로 가리키며 지시한다. 클릭 1: 무전이 후착 펌프차로, 후착 대원 2명이 D방면(건물 오른쪽 골목)으로. 클릭 2: 결과 보고가 돌아온다
+        C2 = wq(700, 640); LP = wq(1470, 400)
+        a1 = walker('c1', wq(1090, 500), wq(1400, 440), step=1, delay=1.2, exit=2, exitAnim='fade'); a2 = walker('c2', wq(1135, 480), wq(1440, 420), step=1, delay=1.7, exit=2, exitAnim='fade')
+        return ([splate('assign'), spr('pump-b', *LP)] + wtag(700, 615, '현장지휘관') + wtag(800, 800, '대면 지시 — 목표 · 위치 · 임무', OR, delay=.4, exit=1)
+                + [ring(C2[0], C2[1], TEALC, step=1, exit=2), sig(C2, LP, TEAL, step=1, dur=1.0, exit=2, exitAnim='fade'), a1, a2]
+                + wtag(1120, 440, 'D방면 — 연소 확대 방지', OR, step=1, delay=1.0)
+                + [sig(wq(1110, 470), C2, OR, step=2, dur=1.1), ring(1255, 325, TEALC, step=2, delay=1.0)]
                 + ptag(*FIRE4, '효과 확인 → 직상층 조정', TEAL, step=2, delay=1.0))
     if shot == 'request':
         # 클릭 1: 현장지휘관의 무전이 상황실로 올라간다. 클릭 2: 한 번 더(대응단계 건의) → 요청한 구급차 · 사다리차가 도착한 그림으로 넘어간다
@@ -602,9 +635,9 @@ def _plates_move(shot, n):
                'px': 50, 'py': 50, 'zoom': 1, 'mask': 'none', 'radius': 0, 'anim': 'none'}
         VX, VY, VW, VH = 40, 502, 372, 282
         view = [S(VX, VY, VW, VH + 52, '#12233D', shape='round', radius=14, anim='rise', step=1, delay=5.5, exit=2),
-                {'id': _id('i'), 'type': 'image', 'x': VX + 8, 'y': VY + 8, 'w': VW - 16, 'h': VH - 8, 'src': 'media/iso/c-roof.jpg', 'fit': 'cover', 'px': 50, 'py': 40, 'zoom': 1,
+                {'id': _id('i'), 'type': 'image', 'x': VX + 8, 'y': VY + 8, 'w': VW - 16, 'h': VH - 8, 'src': 'media/firstin-g-roof-r.jpg', 'fit': 'cover', 'px': 42, 'py': 30, 'zoom': 1,
                  'mask': 'none', 'radius': 8, 'anim': 'fade', 'step': 1, 'delay': 5.8, 'exit': 2, 'kb': 'in', 'kbSpeed': 14, 'kbAmt': 8},
-                T(VX, VY + VH + 6, VW, 40, '드론 화면(예시) — 옥상 · 외벽', 24, '#FFFFFF', 700, 'center', anim='fade', step=1, delay=5.8, exit=2)]
+                T(VX, VY + VH + 6, VW, 40, '드론 화면(예시) — 옥상에 사람', 24, '#FFFFFF', 700, 'center', anim='fade', step=1, delay=5.8, exit=2)]
         deb = []
         for j, (a, b_, w) in enumerate([((1085, 420), (1060, 812), 20), ((1120, 470), (1125, 826), 15), ((1050, 500), (1010, 838), 17), ((1100, 440), (1085, 846), 12)]):
             d = S(PX0 + b_[0] * PSC - w / 2, b_[1] * PSC - w / 2, w, w * .7, '#8E8A84', shape='rect', radius=2, stroke='#5E5A55', sw=1, rot=20 + 35 * j, step=2)
@@ -820,9 +853,9 @@ def plate(name, kb='zoom-in', anim='fade'):
     """생성 그림(사용자가 준 미니어처 그림체) 한 장 — 천천히 움직이고, 그림 속 불 · 연기 · 경광등 자리에 살아 있는 효과를 얹는다."""
     fx = []
     # 넓힌 배경(전면 장용, 이름 끝 -wr — 2026-12-25 사용자 요청 "배경이 늘어난 걸로"): 건물이 0.5715배로 작아지고 주변 동네가 보인다. 불 · 연기 자리는 예전 그림의 자리를 옮겨 쓴다
-    wr = name.endswith('-wr'); base = name[:-3] if wr else name
-    K = .5715
-    tw = (lambda x, y: (round((K * x * 19.2 + 383.7) / 19.2, 2), round((K * y * 10.8 + 170.3) / 10.8, 2))) if wr else (lambda x, y: (x, y))
+    wr = name.endswith('-wr') or name.endswith('-w'); base = name[:-3] if name.endswith('-wr') else (name[:-2] if wr else name)
+    K, OX, OY = (.5715, 383.7, 170.3) if name.endswith('-wr') else (WSC, WTX, WTY)
+    tw = (lambda x, y: (round((K * x * 19.2 + OX) / 19.2, 2), round((K * y * 10.8 + OY) / 10.8, 2))) if wr else (lambda x, y: (x, y))
     G = [(t,) + tw(x, y) + (round(r * (K if wr else 1), 2), c, a) for (t, x, y, r, c, a) in GFX[base]]
     for k, (t, x, y, r, c, a) in enumerate(G):
         f = {'t': t, 'x': x, 'y': y, 'r': r, 'a': a, 's': .6, 'd': round(k * .23, 2)}
