@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모션 브리프 예시 ② 겨울철 화재예방 캠페인 (10초 · 9:16)</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  /* 브리프: 겨울철 화재예방 캠페인 · 10초 · 9:16 · 바탕 #F6F4EF, 글자 남색 #12284C, 강조 주황 1곳 · 잔잔한 배경음(이 파일에는 소리를 넣지 않음)
+     아이디어 칸을 비워 스토리라인 3개를 제안 → 2번 「자기 전 세 가지」로 만듦. 불타는 장면 · 공포감 · 깜빡임 없음 */
+  @font-face { font-family: 'Pretendard Variable'; font-weight: 45 920; font-display: swap; src: url('../../ts/fonts/PretendardVariable.woff2') format('woff2-variations'); }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; display: grid; place-items: center; background: #0E0F11; font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif; overflow: hidden; }
+  .frame { position: relative; overflow: hidden; container-type: size; cursor: pointer; }
+  .again { position: fixed; right: 2.2vmin; bottom: 2.2vmin; min-height: 40px; padding: 0 16px; border: 1px solid rgba(255,255,255,.7); border-radius: 8px; background: rgba(14,15,17,.72); color: #fff; font: inherit; font-weight: 700; font-size: max(13px, 2vmin); cursor: pointer; opacity: 0; transition: opacity .4s; }
+  .done .again { opacity: 1; }
+  .again:focus-visible { outline: 3px solid #F2B705; outline-offset: 2px; }
+
+  .frame { height: min(100vh, 177.78vw); aspect-ratio: 9 / 16; background: #F6F4EF; color: #12284C; }
+  .k { position: absolute; left: 10cqw; top: 13cqh; margin: 0; font-size: 4.6cqw; font-weight: 700; letter-spacing: .02em; opacity: 0; }
+  .row { position: absolute; left: 10cqw; right: 8cqw; display: flex; align-items: center; gap: 4.5cqw; opacity: 0; transform: translateY(2cqw); }
+  .r1 { top: 22cqh; } .r2 { top: 33cqh; } .r3 { top: 44cqh; }
+  .bx { flex: none; width: 11cqw; height: 11cqw; border: .7cqw solid #12284C; border-radius: 2cqw; }
+  .bx svg { display: block; width: 100%; height: 100%; }
+  .bx path { fill: none; stroke: #12284C; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+  .row b { font-size: 7.6cqw; font-weight: 800; letter-spacing: -.02em; }
+  .rule { position: absolute; left: 10cqw; top: 59cqh; width: 80cqw; height: .5cqw; background: #12284C; transform: scaleX(0); transform-origin: 0 50%; }
+  .ttl { position: absolute; left: 10cqw; right: 6cqw; top: 62cqh; margin: 0; font-size: 10.4cqw; font-weight: 900; line-height: 1.22; letter-spacing: -.03em; opacity: 0; transform: translateY(2cqw); }
+  .ttl i { font-style: normal; box-shadow: inset 0 -3.4cqw 0 0 rgba(232,116,26,0); }
+  .sub { position: absolute; left: 10cqw; right: 8cqw; top: 80cqh; margin: 0; font-size: 4.5cqw; font-weight: 600; line-height: 1.5; opacity: 0; }
+  .play .k { animation: in .8s ease-out .3s forwards; }
+  .play .row { animation: up .7s cubic-bezier(.2,.7,.2,1) forwards; }
+  .play .r1 { animation-delay: 1s; } .play .r2 { animation-delay: 2.3s; } .play .r3 { animation-delay: 3.6s; }
+  .play .bx path { animation: chk .5s ease-out forwards; }
+  .play .r1 path { animation-delay: 1.6s; } .play .r2 path { animation-delay: 2.9s; } .play .r3 path { animation-delay: 4.2s; }
+  .play .rule { animation: draw .9s cubic-bezier(.65,0,.35,1) 5.3s forwards; }
+  .play .ttl { animation: up .9s cubic-bezier(.2,.7,.2,1) 6s forwards; }
+  .play .ttl i { animation: hl .8s ease-out 7.1s forwards; }
+  .play .sub { animation: in 1s ease-out 8s forwards; }
+  .still .k, .still .row, .still .ttl, .still .sub { opacity: 1; transform: none; }
+  .still .bx path { stroke-dashoffset: 0; } .still .rule { transform: none; } .still .ttl i { box-shadow: inset 0 -3.4cqw 0 0 rgba(232,116,26,.55); }
+  @keyframes in { to { opacity: 1; } }
+  @keyframes up { to { opacity: 1; transform: none; } }
+  @keyframes chk { to { stroke-dashoffset: 0; } }
+  @keyframes draw { to { transform: scaleX(1); } }
+  @keyframes hl { to { box-shadow: inset 0 -3.4cqw 0 0 rgba(232,116,26,.55); } }
+  @media (prefers-reduced-motion: reduce) { .play * { animation: none !important; } .play .k, .play .row, .play .ttl, .play .sub { opacity: 1; transform: none; } .play .bx path { stroke-dashoffset: 0; } .play .rule { transform: none; } }
+
+</style>
+</head>
+<body>
+<div class="frame" id="frame" role="img" aria-label="밝은 바탕에 자기 전 확인 세 가지가 차례로 체크되고 겨울철 화재예방 캠페인 이름과 문구가 나타나 멈추는 10초 세로 애니메이션">
+  <p class="k">자기 전, 세 가지</p>
+  <div class="row r1"><span class="bx"><svg viewBox="0 0 100 100"><path pathLength="100" d="M22 52 L43 72 L80 30"/></svg></span><b>난방기 전원 끄기</b></div>
+  <div class="row r2"><span class="bx"><svg viewBox="0 0 100 100"><path pathLength="100" d="M22 52 L43 72 L80 30"/></svg></span><b>플러그 뽑기</b></div>
+  <div class="row r3"><span class="bx"><svg viewBox="0 0 100 100"><path pathLength="100" d="M22 52 L43 72 L80 30"/></svg></span><b>주변 물건 치우기</b></div>
+  <div class="rule"></div>
+  <p class="ttl">겨울철<br><i>화재예방</i> 캠페인</p>
+  <p class="sub">난방기 사용이 늘어나는 겨울,<br>작은 습관이 큰 불을 막습니다</p>
+</div>
+<button type="button" class="again" id="again">다시 보기</button>
+<script>var LEN = 10;</script>
+<script>
+  /* 다시 보기 · 끝나면 단추 보이기 · 교안(바깥 화면)으로 글쇠 넘겨 주기 */
+  (function () {
+    var f = document.getElementById('frame'), t = 0, still = /[?&]still=1/.test(location.search);
+    function run() { clearTimeout(t); document.body.classList.remove('done'); f.classList.remove('play'); void f.offsetWidth; f.classList.add('play'); t = setTimeout(function () { document.body.classList.add('done'); }, LEN * 1000); }
+    if (still) { f.classList.add('still'); document.body.classList.add('done'); } else run();
+    function again() { f.classList.remove('still'); run(); try { parent.focus(); } catch (e) { } }
+    document.getElementById('again').addEventListener('click', function (e) { e.stopPropagation(); again(); });
+    f.addEventListener('click', again);
+    document.addEventListener('keydown', function (e) {
+      if (window.parent === window) return;
+      try { parent.document.dispatchEvent(new KeyboardEvent('keydown', { key: e.key, code: e.code, keyCode: e.keyCode, which: e.which, bubbles: true })); parent.focus(); } catch (err) { }
+    });
+  })();
+</script>
+</body>
+</html>
