@@ -1,6 +1,22 @@
 {
  "items": [
   {
+   "src": "media/iso/control2-b.jpg",
+   "name": "입체 미니어처 장면 · 119종합상황실(등판 소방 119)"
+  },
+  {
+   "src": "media/iso/evalroom2-b.jpg",
+   "name": "입체 미니어처 장면 · 평가실 두 칸(등판 소방 119)"
+  },
+  {
+   "src": "media/iso/fig-walk1.png",
+   "name": "미니어처 인물(오린 것) · 걷는 진압대원 ①"
+  },
+  {
+   "src": "media/iso/fig-walk2.png",
+   "name": "미니어처 인물(오린 것) · 걷는 진압대원 ②"
+  },
+  {
    "src": "media/instructor-01-b.jpg",
    "name": "훈련 교관 소개 · 표지 교관단"
   },
@@ -4311,6 +4327,22 @@
   {
    "src": "media/firstin-o-cab.png",
    "name": "실기평가표 해설 · 펌프차 운전실 앞 유리 틀"
+  },
+  {
+   "src": "media/mbrief/opening-icc-action-h.mp4",
+   "name": "지휘역량강화센터 오프닝 영상 · 지휘관 액션 8판 · 장비 없음 · 음악 있음 (11.5초)"
+  },
+  {
+   "src": "media/mbrief/opening-icc-action-h-mute.mp4",
+   "name": "지휘역량강화센터 오프닝 영상 · 지휘관 액션 8판 · 장비 없음 · 소리 없음 (11.5초)"
+  },
+  {
+   "src": "media/mbrief/poster-icc-action-h.jpg",
+   "name": "지휘역량강화센터 오프닝 · 액션 8판 마지막 장면"
+  },
+  {
+   "src": "media/mbrief/opening-icc-action-i.mp4",
+   "name": "지휘역량강화센터 오프닝 영상 · 지휘관 액션 9판 · 장비 없음 · 웅장한 음악 (11.5초)"
   },
   {
    "src": "media/firstin-g-arrive2-n-h-c.jpg",

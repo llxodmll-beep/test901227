@@ -16,6 +16,7 @@ RUN,LEAP,LAND,RISE,POINT,HIT=1.20,2.55,3.50,4.12,4.86,5.72
 def tau(t):   # 뛰어오르는 동안 불길을 느리게
     if t>7: return tau(7)+(t-7)*.5
     return t if t<LEAP else LEAP+(t-LEAP)*.45 if t<LAND else LEAP+(LAND-LEAP)*.45+(t-LAND)
+NOGEAR=__import__('os').environ.get('NOGEAR')=='1'      # 장비 홀로그램 6개 빼기
 SX=-120          # 마지막 구도를 왼쪽으로 옮긴 만큼(2026-12-25)
 LX,LY,LS=1370+SX,348,.425
 def smp(A,t):
@@ -169,7 +170,7 @@ def frame(f):
         sw=.17*np.sin(d*1.05)*ss(0,1.2,d); th=.42*(1-q)**2+.05*np.sin(d*.8)*ss(0,1,d); wob=.10*np.exp(-d*7)*np.sin(d*30) if t>=HIT else 0
         ph=-2*np.pi*(1-q)**2.1+sw+wob; sc=LS*(.35+.65*(1-(1-q)**3)*(1+.10*np.sin(np.pi*q)))*(1+.07*np.exp(-d*8)*np.cos(d*26)*(t>=HIT))
         X0,X1,Y0,Y1=LX-420,min(LX+420,W),0,LY+400; sh=(Y1-Y0,X1-X0); lx,ly=LX-X0,LY-Y0
-        for j,(i,gx,gy,dx,dy) in enumerate(((1,932,428,1052,412),(0,1808,428,1688,412),(2,932,660,1038,522),(3,1808,660,1702,522),(4,932,892,1038,754),(5,1808,892,1702,754))): gear.put(c,i,gx+SX,gy,t,t-(HIT+1.05+.22*j),(dx+SX,dy))
+        for j,(i,gx,gy,dx,dy) in () if NOGEAR else enumerate(((1,932,428,1052,412),(0,1808,428,1688,412),(2,932,660,1038,522),(3,1808,660,1702,522),(4,932,892,1038,754),(5,1808,892,1702,754))): gear.put(c,i,gx+SX,gy,t,t-(HIT+1.05+.22*j),(dx+SX,dy))
         # 손끝에서 고리까지 뻗는 빛줄기
         be=ss(T0-.02,T0+.14,t)*(1-.82*ss(HIT+.1,HIT+.7,t))*(1-ss(HIT+.9,HIT+1.5,t))
         if be>.01:
