@@ -43,6 +43,24 @@ header::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;back
 header small,header p{color:#B0B0B0}
 .card{background:linear-gradient(rgba(255,255,255,.05),rgba(255,255,255,.05)),#242324;border-color:rgba(221,221,219,.18);box-shadow:0 10px 30px rgba(13,12,13,.35)}
 .copy a{color:#F1F1EF}
+
+/* 같은 형식으로 정리(2026-12-25): 먹색 단색 바탕 · 그림자 없는 카드 · 모서리 8px · 묶음 제목 + 둥근 건수 · 종류 표시 · 상태 안내 */
+body{background:#121314}
+header::before{display:none}
+header small{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#9A9A9A}
+header h1{font-weight:800}
+.card{border-radius:8px;box-shadow:none;background:#1C1D1F}
+.sec{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#9A9A9A}
+.sec+.grid{margin-bottom:32px}
+.sec i{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:13px;border:1px solid rgba(221,221,219,.34);font-style:normal;font-size:12.5px;font-variant-numeric:tabular-nums;letter-spacing:0;color:#C2C2C2}
+.copy a,.state button{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid rgba(221,221,219,.34);background:none;color:#F3F3F1;font:inherit;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer}
+.copy b+a{margin-top:8px}
+.copy a:hover,.state button:hover{background:rgba(221,221,219,.09)}
+.copy a:focus-visible,.state button:focus-visible{outline:2px solid #F8F8F6;outline-offset:1px}
+.state{max-width:520px;margin:32px auto;padding:28px 22px;border:1px solid rgba(221,221,219,.18);border-radius:8px;background:#1C1D1F;text-align:center}
+.state b{display:block;font-size:18px;margin-bottom:6px}
+.state p{margin:0 0 14px;color:#B0B0B0;word-break:keep-all}
+.state p:last-child{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -56,18 +74,23 @@ const dot=d=>String(d||'').replace(/-/g,'.');
 (async()=>{
   const id=new URLSearchParams(location.search).get('c')||'';
   let d=null;try{const r=await fetch('drone/data.json?t='+Date.now(),{cache:'no-store'});if(r.ok)d=await r.json()}catch{}
-  const c=d&&d.courses&&Object.prototype.hasOwnProperty.call(d.courses,id)?d.courses[id]:null;
-  if(!c){$('#sub').textContent='공유 자료를 찾지 못했습니다. 링크를 다시 확인해 주세요.';return}
+  /* 불러오지 못한 것과 링크가 틀린 것을 따로 보여 준다 */
+  if(!d){$('#sub').textContent='불러오지 못했습니다';$('#main').innerHTML='<div class="state"><b>자료를 불러오지 못했습니다</b><p>인터넷 연결을 확인한 뒤 다시 시도해 주세요.</p><button type="button" id="again">다시 시도</button></div>';$('#again').onclick=()=>location.reload();return}
+  const c=d.courses&&Object.prototype.hasOwnProperty.call(d.courses,id)?d.courses[id]:null;
+  if(!c){$('#sub').textContent='공유 자료를 찾지 못했습니다';$('#main').innerHTML='<div class="state"><b>공유 자료를 찾지 못했습니다</b><p>링크가 잘렸거나 바뀌었을 수 있습니다. 받은 링크를 다시 확인하거나 보낸 사람에게 새 링크를 요청해 주세요.</p></div>';return}
   document.title=`${c.name} 사진·영상 — ${c.title||'드론교육'}`;
   $('#ttl').textContent=`${c.name} ${c.title||''} 사진·영상`;
   $('#sub').textContent=c.start?`교육 기간 ${dot(c.start)} ~ ${dot(c.end)}`:'교육 기간 확인 중';
   const items=(c.media||[]).filter(r=>r.share==='공유'&&(r.file||https(r.url)));
-  $('#main').innerHTML=items.length?`<div class="grid">${items.map(r=>{
+  const card=r=>{
     const src=r.file?'drone/media/'+encodeURIComponent(r.file):https(r.url),vid=r.kind==='동영상';
     const frame=vid&&(r.file||/\.(mp4|webm|ogv|mov)(\?|$)/i.test(src))?`<video controls playsinline preload="metadata" src="${esc(src)}" aria-label="${esc(r.title)}"></video>`
-      :!vid?`<img loading="lazy" src="${esc(src)}" alt="${esc(r.title)}">`:'<span>영상은 아래 링크에서 봅니다</span>';
-    return `<article class="card"><div class="frame">${frame}</div><div class="copy"><b>${esc(r.title)}</b>${r.note?`<p>${esc(r.note)}</p>`:''}<a href="${esc(src)}" target="_blank" rel="noopener noreferrer">원본 열기</a></div></article>`}).join('')}</div>`
-    :'<p class="empty">아직 공유된 사진·영상이 없습니다.</p>';
+      :!vid?`<img loading="lazy" src="${esc(src)}" alt="${esc(r.title)}">`:'<span>영상은 아래 [원본 열기]에서 봅니다</span>';
+    return `<article class="card"><div class="frame">${frame}</div><div class="copy"><b>${esc(r.title)}</b>${r.note?`<p>${esc(r.note)}</p>`:''}<a href="${esc(src)}" target="_blank" rel="noopener noreferrer">원본 열기</a></div></article>`};
+  /* 사진 · 영상 묶음으로 나눠 보여 준다(순서는 묶음 안에서 그대로) */
+  const sec=(t,L)=>L.length?`<h2 class="sec">${t}<i>${L.length}</i></h2><div class="grid">${L.map(card).join('')}</div>`:'';
+  $('#main').innerHTML=items.length?sec('사진',items.filter(r=>r.kind!=='동영상'))+sec('영상',items.filter(r=>r.kind==='동영상'))
+    :'<div class="state"><b>아직 공유된 사진 · 영상이 없습니다</b><p>자료가 올라오면 이 주소에서 바로 볼 수 있습니다.</p></div>';
 })();
 </script>
 </body>
