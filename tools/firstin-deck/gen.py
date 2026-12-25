@@ -1525,6 +1525,11 @@ for _s in SL:
 # 동네 전체에서 다가가는 첫 장면(22 · 26 · 43장): 그림 바깥이 하얗게 비치지 않게 저녁 색을 깔아 둔다
 for _s in SL:
     if _s['id'].startswith('sc-') and any(str(_e.get('src', '')).endswith(('-w-f-e.jpg', '-w-f-h.jpg')) for _e in _s['els']): _s['els'].insert(0, S(0, 0, 1920, 1080, '#3A3753', shape='rect', radius=0, anim='none'))
+# 맨 앞 오프닝(2026-12-25 사용자 지시 「첫 스타트로 넣어줘」): 센터 오프닝 영상(음악 있음). 영상 위 투명한 판 = 화면을 눌러도 다음 장으로 넘어가게
+SL.insert(0, slide('opening', [
+    {'id': 'opvid', 'type': 'embed', 'x': 0, 'y': 0, 'w': 1920, 'h': 1080, 'url': 'media/mbrief/opening-icc-action-g.mp4', 'poster': 'media/mbrief/poster-icc-action-g.jpg', 'autoplay': True, 'controls': False, 'radius': 0, 'anim': 'none'},
+    dict(S(0, 0, 1920, 1080, 'rgba(0,0,0,0)', shape='rect', radius=0, anim='none'), id='opcover')],
+    '[시간] 11.5초 · 클릭 없음(120분에는 넣지 않음)\n지휘역량강화센터 오프닝 영상 — 장이 열리면 음악과 함께 저절로 재생되고 마지막 장면에서 멈춘다. 다음으로 넘기면 표지가 나온다.\n발표 전에 컴퓨터 · 강의실 스피커 소리 크기를 확인한다. 소리 크기는 발표 막대의 [소리]로 조절한다. 다시 보려면 다음 장으로 갔다가 이전 장으로 돌아온다.\n[출처] 영상 = 교육용 연출 장면(코덱스로 그린 미니어처 그림 + 계산으로 만든 불길 · 음악). 영문 이름 표기는 공식 명칭인지 확인 필요.', section='도입', bg={'fill': '#0B0B0C', 'off': True}))
 ids = [s['id'] for s in SL]
 assert len(ids) == len(set(ids)), 'dup slide id'
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
