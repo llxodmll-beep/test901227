@@ -246,6 +246,13 @@ GitHub 로그인이나 `gh` 설치를 사용자에게 부탁하지 않는다.
 - 「보직 현황」은 보직자 명단 엑셀(파일 이름에 「보직」 · 「근무 현황」, 머리글 소속 · 성명 · 보직)을 넣어야 나온다. 실제 양식을 아직 받지 못해 머리글은 임시 기준이다(2026-12-24).
 - 메인 화면 아래 줄 카드가 세 개(INDOOR MAP · ICTC BOARD · FILE SEND)가 되어 넓은 화면에서 한 줄에 셋씩 놓는다(`app.css` 끝). 카드를 더하면 900×640 · 844×390 까지 띄워 잘리지 않는지 본다.
 
+## TAESTEP 브라우저 호환 (`taestep/ts/compat.js` · 2026-12-25)
+
+- 모든 화면(`taestep/*.html`)의 `<head>` 에서 **가장 먼저** `ts/compat.js` 를 불러온다. 옛 브라우저에서도 읽히도록 ES5 로만 쓴다(화살표 함수 · const · 템플릿 글자 금지). 새 화면을 만들면 이 줄을 넣는다.
+- 하는 일: 꼭 필요한 기능(최신 문법 · fetch · CSS 격자/변수)이 없으면 빈 화면 대신 위쪽에 주황 안내 띠, `:has()` 가 없으면 html 에 `no-has` · `pg-home` · `pg-studio` 를 붙여 `app.css` 끝의 대체 규칙이 먹게 하고 닫을 수 있는 안내(발표 화면에서는 띄우지 않음). 결과는 `window.TSCompat`.
+- 검사 환경에는 크롬 계열만 있다. 파이어폭스 · 사파리 · 실제 휴대전화는 확인하지 못했다고 말한다. 사용자의 기기 문제는 `taestep/device.html`(기기 점검) 결과를 받아서 고친다.
+- `html:has(body.…)` 같은 규칙을 새로 쓰면 `html.no-has.pg-…` 대체 규칙을 함께 쓴다. `-webkit-` 접두사가 필요한 속성(mask · background-clip:text · backdrop-filter · user-select)은 두 줄 다 쓴다.
+
 ## DOC MASTER (`taestep/doc.html`) — 문서 작업 공간 (2026-12-05 1단계)
 
 - TAESTEP 메인의 셋째 메뉴. 관리자 전용(게스트는 열지 못한다). 한 파일(`taestep/doc.html`)이고 DPV 의 `app/hwp/` 코드와 섞지 않는다.

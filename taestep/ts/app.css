@@ -983,3 +983,9 @@ body.home .hm-pop button:focus-visible { outline: 2px solid #F8F8F6; outline-off
   }
   @media (min-width: 861px) and (max-width: 1180px) { .deck-table { grid-template-columns: minmax(180px, 1fr) 64px 104px auto; } }
 }
+
+
+/* :has() 가 없는 브라우저(compat.js 가 html 에 no-has · pg-* 를 붙임) — 위의 html:has(body.…) 규칙과 같은 값 */
+html.no-has.pg-home { height: 100%; background: #121314; }
+@media (max-width: 860px) { html.no-has.pg-home { height: auto; } }
+html.no-has.pg-studio { background: #121314; }
