@@ -390,7 +390,7 @@ def sources(n, N):
         y = 240 + i * 124
         els += [T(p, 110, y + 6, 250, 60, a, fs=28, color=WHITE, weight=800, align="center", valign="middle", fill=ORG if i == 4 else NAVY, radius=30, pad=0, lh=1.0, anim="rise", dur=0.5, delay=i * 0.08),
                 T(p, 390, y - 6, 1420, 110, c, fs=26, color=INK, weight=500, valign="middle", lh=1.45, anim="fade", delay=0.15 + i * 0.08)]
-    els += D.band(p, "함께 보기 — 005 스타일 사전 · 006 처방전 · 007 차트 · 008 글꼴 · 010 색과 대비", 1, y=884)
+    els += D.band(p, "함께 보기 — 005 스타일 사전 · 006 처방전 · 007 차트 · 011 글꼴 · 010 색과 대비 · 012 심화", 1, y=884)
     return D.slide("sources", els, D.light_bg(n),
         "[클릭] 1 결론 띠(함께 보는 교안).\n[엔진에 없는 효과(제안)] 없음 — 이 교안은 지금 엔진의 효과(rise · fade · wipe · pop · zoom · left · blur)만 썼다.\n" + SRCNOTE)
 
