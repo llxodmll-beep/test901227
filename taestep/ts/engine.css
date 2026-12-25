@@ -842,7 +842,7 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 /* ===== 2026-12-14 · 아직 없던 효과 4가지 — 경로 따라 움직이기 · 3D · 지도 핀 + 파문 · (효과음은 engine.js) ===== */
 /* 경로 따라 움직이기(path): 움직임은 engine.js 가 Web Animations 로, 여기서는 나타나기만. 장이 열릴 때 나오는 것은 경로 시작점에 놓인 뒤 보이도록 0.3초 늦춤 */
 .ts-live .ts-slide.is-active .ts-el[data-anim="path"]:is(.in, .on) { animation-name: a-fade; animation-duration: .35s; animation-timing-function: ease; }
-.ts-live .ts-slide.is-active .ts-el[data-anim="path"].in { animation-delay: calc(var(--i, 0) * var(--stg, 95ms) + 520ms + var(--delay, 0s)); }
+.ts-live .ts-slide.is-active .ts-el[data-anim="path"].in { animation-delay: var(--delay, 0s); }   /* 경로 이동은 --delay 에만 맞춰 떠난다 — 차례 늦춤(--i)을 더하면 보이기 전에 움직임이 끝난다 */
 .ts-ptrail { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
 .ts-ptrail svg { width: 100%; height: 100%; overflow: visible; }
 .ts-ptrail path { fill: none; stroke-width: 5; stroke-linecap: round; stroke-dasharray: .012 .01; opacity: .75; }
