@@ -3355,6 +3355,14 @@
   {
    "src": "media/ref-logo/cmd-center-patch-clear.png",
    "name": "지휘역량강화센터 로고 (배경 투명 · 512)"
+  },
+  {
+   "src": "media/mbrief/opening-icc-fire.mp4",
+   "name": "지휘역량강화센터 오프닝 영상 · 화염 속 미니어처 지휘관 (9.5초 · 소리 없음)"
+  },
+  {
+   "src": "media/mbrief/poster-icc-fire.jpg",
+   "name": "지휘역량강화센터 오프닝 · 화염 판 마지막 장면"
   }
  ]
 }
