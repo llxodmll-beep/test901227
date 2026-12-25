@@ -666,9 +666,9 @@ def _plates_move(shot, n):
         e += ptag(63.4, 39, '3층 화염 · 연기', RED_, side='l', step=1, exit=2) + ptag(62.6, 27.5, '4층 구조대상자 1명', OR, side='l', step=1, exit=2, delay=.4)
         e += pdot(60.5, 68, 'A', OR, step=2, exit=3) + pdot(49.5, 55, 'B', step=2, delay=.2, exit=3) + pdot(74, 20.5, 'C', step=2, delay=.4, exit=3) + pdot(83.4, 40, 'D', step=2, delay=.6, exit=3)
         e += lens('s-lens-ev.jpg', 40, 600, 380, 270, 'B방면 골목 — 전기차', to=pp(826 / 19.2, 640 / 10.8), col='#5CB8EE', px=70, step=2, delay=1.2, exit=3)
-        cx, cy = pp(69.2, 90.5)
+        cx, cy = PX0 + 1235 * PSC, PY0 + 980 * PSC      # 현장지휘관 발밑
         e += [S(cx - 110, cy - 34, 220, 68, 'rgba(22,160,170,.26)', shape='ellipse', radius=34, stroke='#2FB4C2', sw=5, anim='pop', step=3)]
-        e += otag(1327, 800, '고정지휘 위치', TEAL, step=3, delay=.3)
+        e += otag(1235, 792, '고정지휘 위치', TEAL, step=3, delay=.3)
         return e
     if shot == 'strategy':
         # 클릭 1: 진입조 2명이 차에서 출입구로 걸어간다 → 호스를 편 그림 → 건물 안(단면)으로 들어가 계단으로 3층까지 올라가 물을 뿌린다.
@@ -723,8 +723,8 @@ def _plates_move(shot, n):
                 + lens('s-lens-pump.webp', 34, 560, 440, 400, '② 중요 탱크 → 1선 펌프', to=pp(1655 / 19.2, 868 / 10.8), step=5, delay=4.6))
     if shot == 'assign':
         # 현장지휘관이 대원 2명에게 손으로 가리키며 지시한다. 클릭 1: 무전이 후착 펌프차로 → 후착 진압대원 2명이 D방면(인접 건물 쪽)에서 방수한다. 클릭 2: 결과 보고가 돌아온다
-        C2 = (1180, 860); LP = (2395, 560); TM = (1975, 738)      # 후착 펌프차는 뒤로, 방수조는 두 펌프차 사이 빈 도로에(차 · 서 있는 대원과 겹치던 것을 2026-12-25 고침). 방수하는 동안 서 있는 대원은 두지 않는다
-        return ([splate('assign'), spr('pump-c', *LP)] + otag(1180, 790, '현장지휘관')
+        C2 = (1136, 885); LP = (2395, 560); TM = (1975, 738)      # 후착 펌프차는 뒤로, 방수조는 두 펌프차 사이 빈 도로에(차 · 서 있는 대원과 겹치던 것을 2026-12-25 고침). 방수하는 동안 서 있는 대원은 두지 않는다
+        return ([splate('assign'), spr('pump-c', *LP)] + otag(1138, 795, '현장지휘관')
                 + [ring(C2[0], C2[1], TEALC, step=1, exit=2), sig(C2, (2240, 600), '#2FB4C2', step=1, dur=1.0, exit=2, exitAnim='fade'),
                    outjet(*TM, (1690, 430), step=1, delay=2.6), outteam(*TM, step=1, delay=1.9)]
                 + otag(1700, 390, 'D방면 — 연소확대 방지', OR, step=1, delay=3.0)
@@ -732,7 +732,7 @@ def _plates_move(shot, n):
                 + ptag(62.6, 27.5, '직상층 확인으로 조정', TEAL, side='l', step=2, delay=1.2))
     if shot == 'request':
         # 클릭 1: 현장지휘관의 무전이 119종합상황실(왼쪽 위 미니어처)로 간다. 클릭 2: 한 번 더(대응단계 건의) → 요청한 구급차 · 사다리차가 도착한 그림으로 넘어간다
-        RX, RY, RW, RH = 40, 40, 470, 274
+        RX, RY, RW, RH = 30, 34, 340, 199      # 건물(구조대상자 창)을 가리지 않는 크기
         room = ((RX + RW / 2 - PX0) / PSC, (RY + RH - PY0) / PSC)
         arr = splate('request', 2); arr.update(delay=2.4, sfx='siren', sfxVol=.3, sfxDur=4)
         box = [S(RX - 6, RY - 6, RW + 12, RH + 62, '#0F1830', shape='round', radius=12, stroke='#FFFFFF', sw=3, anim='fade'), img('g-control2.jpg', RX, RY, RW, RH, fit='cover', radius=7),
@@ -875,8 +875,8 @@ def explain_slide(i):
     els += head('%s %s　·　지표 %s' % (CIRC[i['g'] - 1], g[1], code(i)), i['name'], right)
     # 왼쪽 아래: 평가표 세부지표(현장 그림 위에 얹는다)
     subs = [x.replace('<br>', ' ') for x in i['sub']]
-    lines = [max(1, math.ceil(len(x) / 20.0)) for x in subs]
     SW = 580
+    lines = [max(1, math.ceil(uw(x) * 27 * .93 / (SW - 28))) for x in subs]
     sh = sum(lines) * 38 + (len(subs) - 1) * 12
     yy = 884 - sh
     els.append(S(56, yy - 58, 230, 42, TEAL, '평가표 세부지표', 25, '#FFFFFF', radius=6, anim='wipe', delay=.4))
@@ -1218,7 +1218,7 @@ els.append(lband('말하지 않은 판단은 평가관에게 보이지 않는다
 SL.append(slide('how', els, '[시간] 3분 · 클릭 5번\n(클릭) 가상환경 5개 중 1개 추첨. (클릭) VR 화면 · 무전 음성으로 관찰, 음성 인터뷰는 상호 블라인드. (클릭) 돌발 위기 상황 부여. (클릭) 실기평가관 3명 이상. (클릭) 띠.\n"머릿속으로만 판단하면 평가관은 알 수 없습니다. 오늘 3부에서 장면마다 말해야 할 핵심 단어를 함께 보는 이유입니다."\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 제5장 인증평가 공통사항(가상재난 시뮬레이션 평가방법, 평가관 구성). 가상환경 다섯 가지는 매뉴얼의 예시다.', '3분', SEC1))
 
 els = lhead('1부 평가 방법', '합격은 두 조건을 모두 채워야 한다', 'after', city=True)
-GX, GW, GY = 124, 712, 404   # 70점 합격선 게이지(0~100)
+GX, GW, GY = 124, 712, 397   # 70점 합격선 게이지(0~100)
 els += [S(96, 262, 760, 196, CARD, shape='round', radius=16, stroke=LINE, sw=2, step=1), T(124, 274, 300, 40, '조건 1', 26, TEAL, 800, step=1),
         T(124, 306, 420, 96, '<span data-count="70">70</span>점 이상', 72, INK, 800, lh=1.15, step=1), T(540, 316, 296, 80, '100점 만점에서<br>70점 이상 득점', 26, SUB, 600, 'right', lh=1.4, step=1),
         S(GX, GY, GW, 20, '#DCE2EA', shape='round', radius=10, step=1, anim='fade'),
@@ -1250,7 +1250,7 @@ for k, (n, u, a, col) in enumerate(N4):
     x = 96 + k * 438
     star = k == 3
     els.append(S(x, 236, 414, 150, ORL if star else CARD, shape='round', radius=14, stroke=OR if star else LINE, sw=3 if star else 2, step=k + 1, anim='rise'))
-    els.append(T(x + 24, 246, 190, 130, '<span data-count="%s">%s</span><span style="font-size:34px">%s</span>' % (n, n, u), 92, col, 800, lh=1.3, step=k + 1, anim='rise'))
+    els.append(T(x + 24, 246, 300, 130, '<span data-count="%s">%s</span><span style="font-size:34px">%s</span>' % (n, n, u), 92, col, 800, lh=1.3, step=k + 1, anim='rise'))
     els.append(T(x + 196, 282, 204, 70, a.replace(' · ', '<br>'), 26, col if star else SUB, 800, 'right', lh=1.3, ls=-0.03, step=k + 1, anim='rise'))
 # 배점 색 격자(히트맵): 줄 = 평가항목 5개, 칸 = 지표 13개, 색 = 배점(5 · 7 · 10), 주황 테두리 = 주요행동지표
 HEAT = {5: ('#34486E', '#FFFFFF'), 7: ('#6F97D8', '#0B1121'), 10: ('#D5E4FF', '#0B1121')}
@@ -1391,7 +1391,7 @@ for g, _, _ in GROUPS:
     if g == 3:
         SL.append(slide('break', [T(96, 360, 1728, 150, '쉬는 시간', 120, INK, 800, 'center', lh=1.2),
                                   T(96, 540, 1728, 60, '10분 뒤, ③ 대응활동 49점부터 이어 갑니다', 36, SUB, 600, 'center', delay=0.2),
-                                  {'id': 'brk-clock', 'type': 'widget', 'kind': 'countdown', 'sec': 600, 'x': 870, 'y': 680, 'w': 180, 'h': 180, 'anim': 'fade'}],
+                                  {'id': 'brk-clock', 'type': 'widget', 'kind': 'countdown', 'sec': 600, 'mmss': 1, 'look': 'dark', 'unit': '남음', 'x': 840, 'y': 650, 'w': 240, 'h': 240, 'anim': 'fade'}],
                         '[시간] 10분\n쉬는 시간 10분은 가정이다. 필요 없으면 이 장을 숨기거나 지운다. 화면의 시계는 10분 카운트다운이다.', '10분', '쉬는 시간'))
     SL.append(divider(g))
     for i in IND:
@@ -1535,7 +1535,7 @@ for _s in SL:
 SL.insert(0, slide('opening', [
     {'id': 'opvid', 'type': 'embed', 'x': 0, 'y': 0, 'w': 1920, 'h': 1080, 'url': 'media/mbrief/opening-icc-action-g.mp4', 'poster': 'media/mbrief/poster-icc-action-g.jpg', 'autoplay': True, 'controls': False, 'radius': 0, 'anim': 'none'},
     dict(S(0, 0, 1920, 1080, 'rgba(0,0,0,0)', shape='rect', radius=0, anim='none'), id='opcover')],
-    '[시간] 11.5초 · 클릭 없음(120분에는 넣지 않음)\n지휘역량강화센터 오프닝 영상 — 장이 열리면 음악과 함께 저절로 재생되고 마지막 장면에서 멈춘다. 다음으로 넘기면 표지가 나온다.\n발표 전에 컴퓨터 · 강의실 스피커 소리 크기를 확인한다. 소리 크기는 발표 막대의 [소리]로 조절한다. 다시 보려면 다음 장으로 갔다가 이전 장으로 돌아온다.\n[출처] 영상 = 교육용 연출 장면(코덱스로 그린 미니어처 그림 + 계산으로 만든 불길 · 음악). 영문 이름 표기는 공식 명칭인지 확인 필요.', section='도입', bg={'fill': '#0B0B0C', 'off': True}))
+    '[시간] 11.5초 · 클릭 없음(120분에는 넣지 않음)\n지휘역량강화센터 오프닝 영상 — 장이 열리면 음악과 함께 저절로 재생되고 마지막 장면에서 멈춘다. 다음으로 넘기면 표지가 나온다. 주소로 바로 열어 소리가 막히면 소리 없이 먼저 돌고 [▶ 소리와 함께 처음부터] 단추가 나온다 — 누르면 음악과 함께 다시 시작한다.\n발표 전에 컴퓨터 · 강의실 스피커 소리 크기를 확인한다. 소리 크기는 발표 막대의 [소리]로 조절한다. 다시 보려면 다음 장으로 갔다가 이전 장으로 돌아온다.\n[출처] 영상 = 교육용 연출 장면(코덱스로 그린 미니어처 그림 + 계산으로 만든 불길 · 음악). 영문 이름 표기는 공식 명칭인지 확인 필요.', section='도입', bg={'fill': '#0B0B0C', 'off': True}))
 ids = [s['id'] for s in SL]
 assert len(ids) == len(set(ids)), 'dup slide id'
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
