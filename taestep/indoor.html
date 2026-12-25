@@ -131,6 +131,7 @@ html:not(.ready) main.wrap, html:not(.ready) .bar{visibility:hidden}
 /* 2026-12-25 UI · UX 보강: 안내 화면 단추를 다른 화면과 같은 색으로, 터치 단추 40px, 휴대전화에서는 자주 안 쓰는 도구를 접어 둔다 */
 .guestbox{border-radius:8px} .guestbox .btn{min-height:40px;display:inline-flex;align-items:center} .guestbox .btn.pri{background:#F8F8F6;border-color:#F8F8F6;color:#121314}
 @media (pointer:coarse){.btn,.seg button,.floors button{min-height:40px}}
+@media (max-width:599px){.guestbox.ts-notice{width:calc(100% - 32px)!important}}
 #bMore{display:none}
 @media (max-width:700px){html.is-admin #bMore{display:inline-flex;align-items:center} .htools:not(.open) #bSample,.htools:not(.open) #bFloor,.htools:not(.open) #bReport,.htools:not(.open) #bCsv,.htools:not(.open) #bBackup,.htools:not(.open) #bRestore,.htools:not(.open) #bMore~.hlab{display:none!important}}
 a.btn{text-decoration:none;display:inline-block;color:var(--ink)}
@@ -1428,7 +1429,7 @@ $('#bRepOk').onclick = async () => {
   TSAccess.modeSwitch($('#modeSw'), { say: toast, toGuest: () => { TSAccess.lock(); location.reload(); } });
   if (TSAccess.isGuest) {
     document.querySelector('.bar').remove();
-    document.querySelector('main.wrap').outerHTML = '<section class="guestbox"><h2>관리자만 볼 수 있습니다</h2><p>실내 드론 투입 지도는 시제품이라 관리자에게만 열려 있습니다.</p><div class="row"><button class="btn pri" id="gIn">관리자로 들어가기</button><a class="btn" href="./">TAESTEP 메인으로</a></div></section>';
+    document.querySelector('main.wrap').outerHTML = '<section class="guestbox ts-notice"><h2>관리자만 볼 수 있습니다</h2><p>실내 드론 투입 지도는 시제품이라 관리자에게만 열려 있습니다.</p><div class="row"><button class="btn pri" id="gIn">관리자로 들어가기</button><a class="btn" href="./">TAESTEP 메인으로</a></div></section>';
     $('#gIn').onclick = () => TSAccess.askLogin(() => location.reload());
     document.documentElement.classList.add('ready');
     return;

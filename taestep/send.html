@@ -335,7 +335,7 @@ async function takeShared(){try{const db=await shareDb();const all=await new Pro
   await TSAccess.ready;
   TSAccess.modeSwitch($('#modeSw'),{say:toast,toGuest:()=>{TSAccess.lock();location.reload()}});
   if(!await TSAccess.gate('전송함을 쓸'))return;
-  if(!TSAccess.hasKey){$('#main').innerHTML=`<section class="card lockbox"><h2 style="justify-content:center">열쇠가 필요합니다</h2><p class="muted">${TSAccess.isSet?'이 기기에 암호화 열쇠가 없습니다. 위의 [게스트]를 눌러 잠근 뒤, 관리자 비밀번호로 다시 들어가 주세요.':'먼저 TAESTEP 첫 화면에서 관리자 비밀번호를 정해 주세요 — 파일은 그 열쇠로 암호화합니다.'}</p></section>`;return}
+  if(!TSAccess.hasKey){$('#main').innerHTML=`<section class="card lockbox ts-notice"><h2>열쇠가 필요합니다</h2><p class="muted">${TSAccess.isSet?'이 기기에 암호화 열쇠가 없습니다. 위의 [게스트]를 눌러 잠근 뒤, 관리자 비밀번호로 다시 들어가 주세요.':'먼저 TAESTEP 첫 화면에서 관리자 비밀번호를 정해 주세요 — 파일은 그 열쇠로 암호화합니다.'}</p></section>`;return}
   $('#devBtn').hidden=false;$('#devName').textContent=DEV.name;
   $('#devBtn').onclick=()=>{const v=prompt('이 기기의 이름 (다른 기기에서 「○○에서 보냄」으로 보입니다)',DEV.name);if(v&&v.trim()){DEV.name=v.trim().slice(0,20);lsset('taestep:sendDev',DEV);$('#devName').textContent=DEV.name}};
   shell();await refresh(true);await takeShared();
