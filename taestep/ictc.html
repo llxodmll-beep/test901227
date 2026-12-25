@@ -125,6 +125,11 @@ tr.sum td{font-weight:700;border-top:1px solid var(--line2);border-bottom:0}
 @media (pointer:coarse){.btn{min-height:42px}.btn.sm{min-height:40px}.chip{min-height:40px}nav.tabs button{min-height:44px}}
 @media (max-width:560px){header.top h1 .sub{display:none}.kpi .v{font-size:28px}.fn .lv{grid-template-columns:1fr}.hb{grid-template-columns:minmax(70px,96px) 1fr auto}}
 @media print{header.top .tools,nav.tabs,.filters,.dropzone{display:none}body{background:#fff;color:#000}}
+/* 안쪽 화면 정리(2026-12-25) — 전체 메뉴 판과 같은 형식: 묶음 제목 · 고른 칸 = 흰 바탕 */
+.chips{align-items:center}.chips:has(.chip[data-f])::before{content:'걸러 보기';margin-right:4px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#9A9A9A;white-space:nowrap}
+.chip{border-radius:8px;transition:background .15s,color .15s}.chip:hover{color:#fff;background:rgba(221,221,219,.09)}
+.chip[aria-pressed="true"],.chip[aria-pressed="true"]:hover{background:#F8F8F6;border-color:#F8F8F6;color:#121314;font-weight:700}
+@media (max-width:600px){.chips:has(.chip[data-f])::before{flex-basis:100%}}
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
