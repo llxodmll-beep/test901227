@@ -809,7 +809,7 @@ def _plates_move(shot, n):
     if shot == 'qa':
         # 평가실(사용자 PC 가 그린 그림): 왼쪽 칸 = 선착대장 혼자, 오른쪽 칸 = 평가관 3명 — 벽으로 나뉘어 서로 얼굴을 보지 않는다
         w = 1452; h = w * 941 / 1672; y = 130
-        return ([S(0, 0, 1920, 1080, '#CDD1FD', shape='rect', radius=0, anim='none'), img('g-evalroom2.jpg', 0, y, w, h, anim='fade', dur=1.0)]
+        return ([S(0, 0, 1920, 1080, '#CDD1FD', shape='rect', radius=0, anim='none'), img('g-evalroom3.jpg', 0, y, w, h, anim='fade', dur=1.0)]
                 + tagat(300, y + 255, '선착대장 — 혼자', OR, delay=.7) + tagat(1040, y + 262, '평가관 3명 — 다른 칸', TEAL, delay=1.2)
                 + [S(330, y + h + 14, 800, 60, NAVY, '서로 얼굴을 보지 않고, 목소리로 묻고 답한다', 30, '#FFFFFF', radius=8, anim='wipe', delay=1.8)])
     return None
@@ -1085,7 +1085,7 @@ AG = [('1부', '평가 방법', '어떻게 평가받는가', '12분'), ('2부', 
       ('3부', '표준 해설 ③ ④ ⑤', '대응활동 · 의사소통, 지휘권 이양 · 질의응답', '52분'), ('', '핵심 정리', '', '4분')]
 els = [img('g-enroute-f.jpg', 0, 0, 1920, 1080, fit='cover', kb='zoom-in', kbSpeed=.5, kbAmt=.4), S(0, 0, 1920, 1080, 'rgba(9,14,29,.80)', shape='rect', radius=0, anim='none')] + head('도입', '오늘의 진행 순서', '120분 · 강의')
 # 이야기판: 부마다 실제 장면 그림이 한 장씩 넘어오며 펼쳐지고, 아래 띠가 120분을 길이로 보여 준다(2026-12-25 사용자 요청 "레퍼런스 중 제격인 것으로")
-AGP = [('g-evalroom2.jpg', 14, 60, 1.0), ('g-evalroom2.jpg', 92, 40, 1.15), ('g-street-w-f.jpg', 62, 70, 1.3), ('g-after-f.jpg', 92, 96, 1.5), ('g-cutz2-n.jpg', 38, 30, 1.25), ('g-handover2.jpg', 84, 92, 1.5)]
+AGP = [('g-evalroom3.jpg', 14, 60, 1.0), ('g-evalroom3.jpg', 92, 40, 1.15), ('g-street-w-f.jpg', 62, 70, 1.3), ('g-after-f.jpg', 92, 96, 1.5), ('g-cutz2-n.jpg', 38, 30, 1.25), ('g-handover2.jpg', 84, 92, 1.5)]
 AGT = [('평가 방법', '어떻게<br>평가받는가'), ('세부지표', '5항목 · 100점<br>13지표 · ★ 4'), ('표준 해설 ① ②', '출동중 상황관리<br>지휘권 확립'), ('쉬는 시간', '물 한 잔,<br>질문 받기'), ('표준 해설 ③ ④ ⑤', '대응활동 · 소통과<br>이양 · 질의응답'), ('핵심 정리', '가져갈<br>세 가지')]
 AGC = ['#5C8FD6', '#5C8FD6', OR, '#6B7690', OR, '#2FA4B0']
 for k, (p, a, b, m) in enumerate(AG):
@@ -1166,8 +1166,8 @@ SL.append(slide('stage3', els, '[시간] 2분 · 클릭 1번\n장에 들어오�
 els = head('1부 평가 방법', '실기평가는 한 사람에 약 30분이다')
 TL = [('5분', '평가 안내', '가상환경 추첨', 5, '#5C7CA8'), ('20분', '가상(VR) 현장지휘', '상황관리 · 대응활동 · 인명구조 및 대원 안전', 20, OR), ('5분', '질의응답', '확인하지 못한 역량을 추가 평가', 5, '#55627A')]
 bx = 96
-els.append(dict(img('g-evalroom2.jpg', 96, 204, 274, 144, fit='cover', px=9, py=52, radius=12, anim='zoom', step=1, delay=.3), zoom=1.9))   # 평가 안내: 선착대장이 있는 칸
-els.append(dict(img('g-evalroom2.jpg', 1550, 204, 274, 144, fit='cover', px=93, py=52, radius=12, anim='zoom', step=3, delay=.3), zoom=1.9))   # 질의응답: 평가관 3명이 있는 칸
+els.append(dict(img('g-evalroom3.jpg', 96, 204, 274, 144, fit='cover', px=9, py=52, radius=12, anim='zoom', step=1, delay=.3), zoom=1.9))   # 평가 안내: 선착대장이 있는 칸
+els.append(dict(img('g-evalroom3.jpg', 1550, 204, 274, 144, fit='cover', px=93, py=52, radius=12, anim='zoom', step=3, delay=.3), zoom=1.9))   # 질의응답: 평가관 3명이 있는 칸
 els.append(dict(plate('entry', kb='zoom-in', anim='zoom'), x=384, y=204, w=1124, h=196, px=100, py=80, zoom=1.15, radius=16, step=2, delay=0.3))
 els.append(S(404, 268, 430, 72, 'rgba(10,17,38,.90)', shape='round', radius=10, step=2, anim='wipe', dur=.6, delay=.6))
 els.append(S(404, 268, 8, 72, OR, shape='rect', radius=0, step=2, anim='fade', delay=.6))
@@ -1493,13 +1493,13 @@ for _s in SL:
     if _s['id'] == 'cover' or _s['id'].startswith('sc-') or _s['id'] == 'scenario': continue
     noir(_s)
 # 해 질 녘(2026-12-25 사용자 결정): 현장 그림을 저녁 판으로 바꾼다. -e = 3차 보완 판(전기차 · 임시의료소까지 심은 것, cut/r3_bake.py), 없으면 -d(cut/dusk.py). 평가실 · 상황실은 실내라 그대로
-REN = {'request-nw': 'request2-nw', 'handover': 'handover2', 'handover-n': 'handover2-n', 'qa': 'evalroom2'}
+REN = {'request-nw': 'request2-nw', 'handover': 'handover2', 'handover-n': 'handover2-n', 'qa': 'evalroom3'}
 for _s in SL:
     for _e in _s['els']:
         m = re.match(r'media/firstin-g-(.+)\.(jpg|png)$', str(_e.get('src', '')))
         if not m or m.group(1).endswith(('-d', '-e', '-h', '-i')): continue
         n = REN.get(m.group(1), m.group(1))
-        for sf in (('',) if n in ('evalroom2', 'control2') else ('-i', '-h', '-e', '-d', '')):
+        for sf in (('',) if n in ('evalroom2', 'evalroom3', 'control2') else ('-i', '-h', '-e', '-d', '')):
             q = 'media/firstin-g-%s%s.%s' % (n, sf, m.group(2))
             if os.path.exists(os.path.join(ROOT, 'taestep', q)): break
         else: print('그림 없음', _s['id'], n)
