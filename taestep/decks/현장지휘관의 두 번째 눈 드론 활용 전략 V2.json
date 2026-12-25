@@ -7,7 +7,7 @@
  "transition": "fade",
  "from": "dpv",
  "created": "2026-12-25T02:39:52.000Z",
- "modified": "2026-12-25T08:19:32.000Z",
+ "modified": "2026-12-25T08:27:00.000Z",
  "slides": [
   {
    "id": "zib2omm0k",
@@ -44914,7 +44914,7 @@
    "id": "o4kf5lloh",
    "layout": "free",
    "bare": true,
-   "notes": "[현장지휘관이 할 일 · 1분] 근거: 「소방헬기↔드론, 충돌 위험상황」 발생 재발방지 대책. 원칙 — 헬기 동원할 경우 소방 드론 재난현장 비행 금지.\n클릭① 현장지휘관(바로 여러분): 드론비행 통제, 헬기 투입계획 실시간 공유 — 헬기투입 시간·진입 경로 등 종합상황실과 수시 교신, 정보 공유 및 확보.\n클릭② 드론운용자: 헬기투입 정보 확인 시 즉시 철수(헬기 동원 유무 실시간 확인). 클릭③ 헬기조종사: 임무수행 전 현장 드론투입 여부 확인 및 철수 요청(→상황실). 클릭④ 종합상황실: 헬기·드론 투입계획 등 실시간 정보전파·공유(지휘·통제·지원).\n[정리] 원래 표의 '조치 사항' 중 문서에서 확인되지 않은 표현(헬기 '횟수', '지휘관·항공대 등 전파')은 뺌.",
+   "notes": "[현장지휘관이 할 일 · 1분] 근거: 「소방헬기↔드론, 충돌 위험상황」 발생 재발방지 대책. 원칙 — 헬기 동원할 경우 소방 드론 재난현장 비행 금지.\n클릭① 현장지휘관(바로 여러분): 드론비행 통제, 헬기 투입계획 실시간 공유 — 헬기투입 시간·진입 경로 등 종합상황실과 수시 교신, 정보 공유 및 확보.\n클릭② 드론운용자: 헬기투입 정보 확인 시 즉시 철수(헬기 동원 유무 실시간 확인). 클릭③ 헬기조종사: 임무수행 전 현장 드론투입 여부 확인 및 철수 요청(→상황실). 클릭④ 종합상황실: 헬기·드론 투입계획 등 실시간 정보전파·공유(지휘·통제·지원).\n[정리] 원래 표의 '조치 사항' 중 문서에서 확인되지 않은 표현(헬기 '횟수', '지휘관·항공대 등 전파')은 뺌.\n[V2 — 지휘관 무전 한 줄] 클릭① 현장지휘관 → 클릭② 나머지 세 역할 한꺼번에 → 클릭③ 띠: 지휘관 무전 (예시) \"헬기 투입 예정, 드론 즉시 철수 · 착륙\". 붉은 띠('생명 · 재산 피해')는 62장과 겹쳐 뺌.\n[내부 판단] 무전 문구는 문서 원문이 아닌 예시 — 문서의 '드론비행 통제 / 헬기투입 정보 확인 시 즉시 철수'를 말로 옮긴 것. 실제 쓰는 무전 문구가 있으면 그것으로 바꿀 것.",
    "els": [
     {
      "id": "fgnxtb8dg",
@@ -45040,11 +45040,7 @@
      "bw": 1240,
      "bh": 120,
      "html": "<div style=\"position:absolute;left:0;top:0;width:1240px;height:120px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"1240\" height=\"120\" viewBox=\"0 0 1240 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"1\" y=\"1\" width=\"1238\" height=\"118\" rx=\"0\" fill=\"#1C1410\" stroke=\"#DBE4ED\" stroke-width=\"2\" style=\"fill:rgb(28, 20, 16);stroke:#E5EAF0;stroke-width:2px;width:1238px;height:118px;box-sizing:border-box\"/></svg></div>",
-     "dur": 0.6,
-     "ao": [
-      110,
-      400.0
-     ]
+     "dur": 0.6
     },
     {
      "id": "p0r0r",
@@ -45059,11 +45055,7 @@
      "bw": 230,
      "bh": 40,
      "html": "<div style=\"position:absolute;left:0;top:0;width:230px;height:40px;color:#E5EAF0;font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:30px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:-1px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:30px;box-sizing:border-box\">현장지휘관</div></div>",
-     "dur": 0.6,
-     "ao": [
-      110,
-      400.0
-     ]
+     "dur": 0.6
     },
     {
      "id": "p0r0w",
@@ -45078,11 +45070,7 @@
      "bw": 920,
      "bh": 40,
      "html": "<div style=\"position:absolute;left:0;top:0;width:920px;height:40px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:-0.5px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">드론 비행 통제 · 헬기 투입계획 실시간 공유</div></div>",
-     "dur": 0.6,
-     "ao": [
-      110,
-      400.0
-     ]
+     "dur": 0.6
     },
     {
      "id": "p0r0h",
@@ -45097,11 +45085,7 @@
      "bw": 920,
      "bh": 34,
      "html": "<div style=\"position:absolute;left:0;top:0;width:920px;height:34px;color:rgb(154, 167, 184);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:20px;box-sizing:border-box\">→ 헬기 투입 시간 · 진입 경로 등 종합상황실과 수시 교신</div></div>",
-     "dur": 0.6,
-     "ao": [
-      110,
-      400.0
-     ]
+     "dur": 0.6
     },
     {
      "id": "p0r0me",
@@ -45116,11 +45100,7 @@
      "bw": 110,
      "bh": 30,
      "html": "<div style=\"position:absolute;left:0;top:0;width:110px;height:30px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"110\" height=\"30\" viewBox=\"0 0 110 30\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"110\" height=\"30\" rx=\"0\" fill=\"#DBE4ED\" stroke=\"none\" style=\"fill:#E5EAF0;width:110px;height:30px;box-sizing:border-box\"/></svg><div style=\"color:rgb(9, 13, 20);font-size:15px;font-weight:700;line-height:1.3;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:flex;position:absolute;left:0px;top:0px;right:0px;bottom:0px;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:15px;box-sizing:border-box\">바로 여러분</div></div></div>",
-     "dur": 0.6,
-     "ao": [
-      110,
-      400.0
-     ]
+     "dur": 0.6
     },
     {
      "id": "p0r1c",
@@ -45135,11 +45115,7 @@
      "bw": 1240,
      "bh": 120,
      "html": "<div style=\"position:absolute;left:0;top:0;width:1240px;height:120px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"1240\" height=\"120\" viewBox=\"0 0 1240 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0.5\" y=\"0.5\" width=\"1239\" height=\"119\" rx=\"0\" fill=\"#111824\" stroke=\"#253246\" stroke-width=\"1\" style=\"fill:rgb(17, 24, 36);stroke:rgb(37, 50, 70);width:1239px;height:119px;box-sizing:border-box\"/></svg></div>",
-     "dur": 0.6,
-     "ao": [
-      110,
-      536.0
-     ]
+     "dur": 0.6
     },
     {
      "id": "p0r1r",
@@ -45154,11 +45130,7 @@
      "bw": 230,
      "bh": 40,
      "html": "<div style=\"position:absolute;left:0;top:0;width:230px;height:40px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:30px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:-1px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:30px;box-sizing:border-box\">드론 운용자</div></div>",
-     "dur": 0.6,
-     "ao": [
-      110,
-      536.0
-     ]
+     "dur": 0.6
     },
     {
      "id": "p0r1w",
@@ -45173,11 +45145,7 @@
      "bw": 920,
      "bh": 40,
      "html": "<div style=\"position:absolute;left:0;top:0;width:920px;height:40px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:-0.5px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">헬기 투입 정보 확인 시 즉시 철수</div></div>",
-     "dur": 0.6,
-     "ao": [
-      110,
-      536.0
-     ]
+     "dur": 0.6
     },
     {
      "id": "p0r1h",
@@ -45192,11 +45160,7 @@
      "bw": 920,
      "bh": 34,
      "html": "<div style=\"position:absolute;left:0;top:0;width:920px;height:34px;color:rgb(154, 167, 184);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:20px;box-sizing:border-box\">→ 헬기 동원 유무 실시간 확인</div></div>",
-     "dur": 0.6,
-     "ao": [
-      110,
-      536.0
-     ]
+     "dur": 0.6
     },
     {
      "id": "p0r2c",
@@ -45204,7 +45168,7 @@
      "y": 612,
      "w": 1240,
      "h": 120,
-     "step": 3,
+     "step": 2,
      "anim": "fade",
      "type": "dpv",
      "kind": "shape",
@@ -45212,10 +45176,7 @@
      "bh": 120,
      "html": "<div style=\"position:absolute;left:0;top:0;width:1240px;height:120px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"1240\" height=\"120\" viewBox=\"0 0 1240 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0.5\" y=\"0.5\" width=\"1239\" height=\"119\" rx=\"0\" fill=\"#111824\" stroke=\"#253246\" stroke-width=\"1\" style=\"fill:rgb(17, 24, 36);stroke:rgb(37, 50, 70);width:1239px;height:119px;box-sizing:border-box\"/></svg></div>",
      "dur": 0.6,
-     "ao": [
-      110,
-      672.0
-     ]
+     "delay": 0.12
     },
     {
      "id": "p0r2r",
@@ -45223,7 +45184,7 @@
      "y": 634,
      "w": 230,
      "h": 40,
-     "step": 3,
+     "step": 2,
      "anim": "rise",
      "type": "dpv",
      "kind": "text",
@@ -45231,10 +45192,7 @@
      "bh": 40,
      "html": "<div style=\"position:absolute;left:0;top:0;width:230px;height:40px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:30px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:-1px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:30px;box-sizing:border-box\">헬기 조종사</div></div>",
      "dur": 0.6,
-     "ao": [
-      110,
-      672.0
-     ]
+     "delay": 0.12
     },
     {
      "id": "p0r2w",
@@ -45242,7 +45200,7 @@
      "y": 632,
      "w": 920,
      "h": 40,
-     "step": 3,
+     "step": 2,
      "anim": "rise",
      "type": "dpv",
      "kind": "text",
@@ -45250,10 +45208,7 @@
      "bh": 40,
      "html": "<div style=\"position:absolute;left:0;top:0;width:920px;height:40px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:-0.5px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">임무 수행 전 현장 드론 투입 여부 확인</div></div>",
      "dur": 0.6,
-     "ao": [
-      110,
-      672.0
-     ]
+     "delay": 0.12
     },
     {
      "id": "p0r2h",
@@ -45261,7 +45216,7 @@
      "y": 678,
      "w": 920,
      "h": 34,
-     "step": 3,
+     "step": 2,
      "anim": "rise",
      "type": "dpv",
      "kind": "text",
@@ -45269,10 +45224,7 @@
      "bh": 34,
      "html": "<div style=\"position:absolute;left:0;top:0;width:920px;height:34px;color:rgb(154, 167, 184);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:20px;box-sizing:border-box\">→ 드론 철수 요청 → 종합상황실</div></div>",
      "dur": 0.6,
-     "ao": [
-      110,
-      672.0
-     ]
+     "delay": 0.12
     },
     {
      "id": "p0r3c",
@@ -45280,7 +45232,7 @@
      "y": 748,
      "w": 1240,
      "h": 120,
-     "step": 4,
+     "step": 2,
      "anim": "fade",
      "type": "dpv",
      "kind": "shape",
@@ -45288,10 +45240,7 @@
      "bh": 120,
      "html": "<div style=\"position:absolute;left:0;top:0;width:1240px;height:120px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"1240\" height=\"120\" viewBox=\"0 0 1240 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0.5\" y=\"0.5\" width=\"1239\" height=\"119\" rx=\"0\" fill=\"#111824\" stroke=\"#253246\" stroke-width=\"1\" style=\"fill:rgb(17, 24, 36);stroke:rgb(37, 50, 70);width:1239px;height:119px;box-sizing:border-box\"/></svg></div>",
      "dur": 0.6,
-     "ao": [
-      110,
-      808.0
-     ]
+     "delay": 0.24
     },
     {
      "id": "p0r3r",
@@ -45299,7 +45248,7 @@
      "y": 770,
      "w": 230,
      "h": 40,
-     "step": 4,
+     "step": 2,
      "anim": "rise",
      "type": "dpv",
      "kind": "text",
@@ -45307,10 +45256,7 @@
      "bh": 40,
      "html": "<div style=\"position:absolute;left:0;top:0;width:230px;height:40px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:30px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:-1px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:30px;box-sizing:border-box\">종합상황실</div></div>",
      "dur": 0.6,
-     "ao": [
-      110,
-      808.0
-     ]
+     "delay": 0.24
     },
     {
      "id": "p0r3w",
@@ -45318,7 +45264,7 @@
      "y": 768,
      "w": 920,
      "h": 40,
-     "step": 4,
+     "step": 2,
      "anim": "rise",
      "type": "dpv",
      "kind": "text",
@@ -45326,10 +45272,7 @@
      "bh": 40,
      "html": "<div style=\"position:absolute;left:0;top:0;width:920px;height:40px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:-0.5px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">헬기 · 드론 투입계획 실시간 정보 전파 · 공유</div></div>",
      "dur": 0.6,
-     "ao": [
-      110,
-      808.0
-     ]
+     "delay": 0.24
     },
     {
      "id": "p0r3h",
@@ -45337,7 +45280,7 @@
      "y": 814,
      "w": 920,
      "h": 34,
-     "step": 4,
+     "step": 2,
      "anim": "rise",
      "type": "dpv",
      "kind": "text",
@@ -45345,48 +45288,40 @@
      "bh": 34,
      "html": "<div style=\"position:absolute;left:0;top:0;width:920px;height:34px;color:rgb(154, 167, 184);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:20px;box-sizing:border-box\">→ 지휘 · 통제 · 지원</div></div>",
      "dur": 0.6,
-     "ao": [
-      110,
-      808.0
-     ]
+     "delay": 0.24
     },
     {
-     "id": "p0kb",
+     "id": "v2-band",
+     "type": "shape",
+     "shape": "rect",
      "x": 110,
-     "y": 900,
+     "y": 920,
      "w": 1240,
-     "h": 120,
-     "step": 5,
-     "anim": "fade",
-     "type": "dpv",
-     "kind": "shape",
-     "bw": 1240,
-     "bh": 120,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:1240px;height:120px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"1240\" height=\"120\" viewBox=\"0 0 1240 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"1240\" height=\"120\" rx=\"0\" fill=\"#D1DBE5\" stroke=\"none\" style=\"fill:rgb(255, 70, 70);width:1240px;height:120px;box-sizing:border-box\"/></svg></div>",
-     "dur": 0.6,
-     "ao": [
-      110,
-      960.0
-     ]
+     "h": 74,
+     "fill": "rgba(255,118,37,0.14)",
+     "stroke": "rgba(255,118,37,0.55)",
+     "sw": 1,
+     "step": 3,
+     "anim": "wipe",
+     "dur": 0.6
     },
     {
-     "id": "p0k",
-     "x": 140,
-     "y": 900,
-     "w": 1180,
-     "h": 120,
-     "step": 5,
+     "id": "v2-bt",
+     "type": "text",
+     "x": 142,
+     "y": 920,
+     "w": 1200,
+     "h": 74,
+     "html": "<span style=\"color:#9AA7B8;font-weight:700\">지휘관 무전 (예시)</span>&nbsp;&nbsp;<span style=\"color:#FF7625\">\"헬기 투입 예정, 드론 즉시 철수 · 착륙\"</span>",
+     "fs": 28,
+     "color": "#FFFFFF",
+     "weight": 800,
+     "align": "left",
+     "lh": 2.65,
+     "step": 3,
      "anim": "rise",
-     "type": "dpv",
-     "kind": "text",
-     "bw": 1180,
-     "bh": 120,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:1180px;height:120px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:30px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:30px;box-sizing:border-box\">헬기 비행 중 드론 운용은 충돌로 인한<br style=\"box-sizing:border-box\"><b style=\"font-weight:800;box-sizing:border-box\">생명 · 재산 피해</b>로 이어질 수 있습니다.</div></div>",
      "dur": 0.6,
-     "ao": [
-      110,
-      960.0
-     ]
+     "delay": 0.15
     },
     {
      "id": "centerBase",
