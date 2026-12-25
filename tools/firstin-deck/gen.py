@@ -205,7 +205,7 @@ KEY = dict(
     strategy=[(0, '전략 결정', ['공격전략', '진입 위치', '진입 인원']), (1, '전략 전환', ['방어 전환', '대원 철수', '상황 전파'])],
     priority=[(0, '① 대원안전', ['2인 1조', '안전장비 확인', '진입 인원']), (0, '② 인명구조', ['구조 최우선', '4층 검색']), (0, '③ 재산보호 → 안정화', ['화점 진압', '잔화 정리'])],
     deploy=[(0, '우선대응구역', ['발화층 3층', '직상층 4층']), (1, '배치 3단계', ['위험구역', '직전대기', '자원대기소']), (2, '대기 1단계', ['대 명칭', '도착 위치', '임무 대기']),
-            (3, '차량 임무', ['1선 펌프', '중요 탱크']), (4, '급수체계', ['소화전 점령', '보수구 연결', '급수 확보'])],
+            (3, '차량 임무', ['1선 펌프', '중요 탱크']), (4, '급수체계', ['소화전 점령', '소화전 → 중요 탱크', '중요 탱크 → 1선 펌프'])],
     assign=[(0, '임무 지시', ['누가', '어디서 — D방면', '무엇을 — 연소확대 방지']), (1, '유효성 평가', ['효과 확인', '임무 조정'])],
     request=[(0, '추가 자원', ['구급대', '구조대', '사다리차', '전기 · 가스 차단']), (1, '건의', ['대응단계 발령', '통제단 가동'])],
     risk=[(0, '계속 살핀다', ['옥상 확인', '구조대상자 추가 발견']), (0, '외부 · 내부 위험', ['낙하물', '급격한 연소 확대']), (1, '명령', ['진입 금지', '금지 위치', '복창 확인'])],
@@ -640,8 +640,8 @@ def _plates_move(shot, n):
         # 클릭 1: 하차 — 진압대원 · 지휘관이 걸어 나오고, A · B방면 모서리 길가에 임시의료소와 구급차가 자리 잡는다
         e += [walker('ff4', (1240, 990), (1100, 960), step=1, delay=.2), walker('ff4', (1360, 955), (1130, 955), step=1, delay=.9),
               walker('cm', (1475, 905), (1600, 880), step=1, delay=.4, flip=True)]
-        e += [oimg('s-tent-d.png', 712 - 131, 938 - 91, 262, 182, step=1, delay=3.0, anim='drop', dur=.7), spr('amb', 372, 1040, sc=.907, step=1, delay=3.8, anim='fade', dur=.7)]
-        e += otag(1475, 815, '현장지휘관', step=1, delay=2.8, exit=2) + otag(640, 850, '임시의료소 · 구급차', '#5C7CA8', step=1, delay=4.3)
+        e += [oimg('s-tent-d.png', 752 - 131, 926 - 91, 262, 182, step=1, delay=3.0, anim='drop', dur=.7), spr('amb', 462, 1012, sc=.907, step=1, delay=3.8, anim='fade', dur=.7)]
+        e += otag(1475, 815, '현장지휘관', step=1, delay=2.8, exit=2) + otag(690, 836, '임시의료소 · 구급차', '#5C7CA8', step=1, delay=4.3)
         e += [splate('cmd', 2)] + ptag(69.7, 71, '지휘권 선언', OR, step=2, delay=.8)
         return e
     FIRE4, FIRE3, DOOR, CMD = (64.8, 25), (64.8, 38), (70.5, 62), (69.7, 71)
@@ -701,18 +701,19 @@ def _plates_move(shot, n):
                 + otag(1210, 650, '① 위험구역', RED_, step=2, exit=4) + otag(1085, 850, '② 직전대기', OR, step=2, delay=.35, exit=4)
                 + otag(2395, 500, '③ 자원대기소', TEAL, step=2, delay=.7, exit=3) + [late] + otag(2380, 420, '후착 펌프차 — 대기 1단계', TEAL, step=3, delay=2.8, exit=4)
                 + otag(1660, 690, '1선 펌프', OR, step=4, exit=5) + otag(1985, 535, '중요 탱크', OR, step=4, delay=.4, exit=5)
-                + [d2, oimg('s-sup2.webp', 1609, 636, 446, 291, step=5, delay=1.0, anim='fade', dur=.8), oimg('s-sup1.webp', 1633, 430, 671, 522, step=5, delay=1.6, anim='fade', dur=.8)]
-                + otag(2252, 425, '소화전', RED_, step=5, delay=1.6) + otag(1975, 535, '중요 탱크', OR, step=5, delay=1.0)
-                + lens('s-lens-pump.webp', 34, 560, 440, 400, '펌프실 문 열고 보수구 연결', to=pp(1655 / 19.2, 868 / 10.8), step=5, delay=2.4))
+                + [d2, ring(2252, 470, REDC, r=58, step=5, delay=.5), oimg('s-sup3.webp', 2070, 410, 222, 272, step=5, delay=.9, anim='fade', dur=.9), sig((2254, 470), (2106, 622), '#2FB4C2', step=5, delay=1.5, dur=1.0), ring(2106, 612, TEALC, r=52, step=5, delay=2.4)]
+                + lens('s-lens-tank.webp', 34, 96, 440, 400, '① 소화전 → 중요 탱크', step=5, delay=1.7)
+                + [oimg('s-sup2.webp', 1609, 636, 446, 291, step=5, delay=3.6, anim='fade', dur=.9), sig((1990, 666), (1690, 897), '#2FB4C2', step=5, delay=4.2, dur=1.1)]
+                + otag(2262, 425, '소화전', RED_, step=5, delay=.6) + otag(1975, 535, '중요 탱크', OR, step=5, delay=.9) + otag(1560, 690, '1선 펌프', OR, step=5, delay=3.6)
+                + lens('s-lens-pump.webp', 34, 560, 440, 400, '② 중요 탱크 → 1선 펌프', to=pp(1655 / 19.2, 868 / 10.8), step=5, delay=4.6))
     if shot == 'assign':
         # 현장지휘관이 대원 2명에게 손으로 가리키며 지시한다. 클릭 1: 무전이 후착 펌프차로 → 후착 진압대원 2명이 D방면(인접 건물 쪽)에서 방수한다. 클릭 2: 결과 보고가 돌아온다
-        C2 = (1180, 860); LP = (2240, 610); TM = (1985, 712)
-        a1 = walker('ff4', (2060, 660), (2150, 640), step=1, delay=1.2)
+        C2 = (1180, 860); LP = (2395, 560); TM = (1975, 738)      # 후착 펌프차는 뒤로, 방수조는 두 펌프차 사이 빈 도로에(차 · 서 있는 대원과 겹치던 것을 2026-12-25 고침). 방수하는 동안 서 있는 대원은 두지 않는다
         return ([splate('assign'), spr('pump-c', *LP)] + otag(1180, 790, '현장지휘관')
-                + [ring(C2[0], C2[1], TEALC, step=1, exit=2), sig(C2, (2080, 640), '#2FB4C2', step=1, dur=1.0, exit=2, exitAnim='fade'), a1,
+                + [ring(C2[0], C2[1], TEALC, step=1, exit=2), sig(C2, (2240, 600), '#2FB4C2', step=1, dur=1.0, exit=2, exitAnim='fade'),
                    outjet(*TM, (1690, 430), step=1, delay=2.6), outteam(*TM, step=1, delay=1.9)]
                 + otag(1700, 390, 'D방면 — 연소확대 방지', OR, step=1, delay=3.0)
-                + [sig((1960, 640), C2, OR, step=2, dur=1.1), ring(C2[0], C2[1], ORC, step=2, delay=1.1)]
+                + [sig((1960, 660), C2, OR, step=2, dur=1.1), ring(C2[0], C2[1], ORC, step=2, delay=1.1)]
                 + ptag(62.6, 27.5, '직상층 확인으로 조정', TEAL, side='l', step=2, delay=1.2))
     if shot == 'request':
         # 클릭 1: 현장지휘관의 무전이 119종합상황실(왼쪽 위 미니어처)로 간다. 클릭 2: 한 번 더(대응단계 건의) → 요청한 구급차 · 사다리차가 도착한 그림으로 넘어간다
@@ -738,7 +739,7 @@ def _plates_move(shot, n):
         return ([splate('entry')] + spot('entry', step=2, dur=.6)[:1] + [oimg('s-lz-d.png', 790, 902, 440, 184.6), oimg('s-lit-roof.webp', 1000, 0, 600, 240, step=1, delay=LT - .4, dur=.8), man]
                 + [crew(CM[0] + 35, CM[1], 'cm0')] + otag(CM[0] + 35, CM[1] - 100, '현장지휘관', exit=1)
                 + [crew(*G1, step=0, exit=3, exitAnim='none'), crew(*G2, step=0, exit=3, exitAnim='none')]
-                + otag(1140, 905, '드론 조종자', TEAL, step=1, exit=2) + otag(1310, 60, '옥상 구조대상자 1명', OR, step=1, delay=LT + .8, exit=2)
+                + otag(1140, 905, '드론 조종자', TEAL, side='l', step=1, exit=2) + otag(1310, 60, '옥상 구조대상자 1명', OR, step=1, delay=LT + .8, exit=2)
                 + [orb, spot('entry', step=2, dur=.4)[1]]
                 + lens('g-roof-r-d.jpg', 34, 96, 430, 300, '드론 영상 — 옥상 확인', to=pp((CM[0] + 35) / 19.2, (CM[1] - 40) / 10.8), step=1, delay=LT + 1.4, exit=2, kb='zoom-in', kbSpeed=1, kbAmt=.8)
                 + [oimg('s-debris.webp', 850, 368, 420, 560, step=2, delay=.5, dur=.1)] + otag(1010, 560, '낙하물 — 외장재 · 유리', RED_, side='l', step=2, delay=.2, exit=3)
@@ -803,7 +804,7 @@ MVNOTE = dict(
     sizeup='장이 열리면 현장지휘관이 차에서 걸어 나와 자리에 선다(약 3초). 클릭 2에 방면 글자와 함께 B방면 골목의 전기차가 돋보기로 뜬다(하늘색 전기차 번호판 — 번호는 가상). 전기차는 상황평가에서 놓치기 쉬운 것을 보여 주려고 넣은 배경 요소이며, 평가표 세부지표에 적혀 있는 것은 아니다.',
     strategy='클릭 1에 진압대원 2명이 출입구로 걸어간 뒤 건물 안(단면)으로 넘어가 계단으로 3층까지 올라가 물을 뿌린다(약 15초). 클릭 2에 불이 커지고 진입조가 계단으로 물러난다. 단면은 설명용 가상 구조다.',
     priority='클릭 2에 정면 벽이 걷혀 안이 보이고, 구조대원 2명(빨간 헬멧)이 계단으로 4층까지 올라가 구조대상자에게 간다. 클릭 3에 진압대원 2명이 3층 불 난 방으로 들어가 굵은 물줄기를 뿌린다. 단면은 설명용 가상 구조다.',
-    deploy='클릭 2에 점선 원 세 개(위험구역 · 직전대기 · 자원대기소). 클릭 3에 후착 펌프차가 자원대기소로 들어온다. 클릭 5에 1선 펌프의 펌프실 문이 열리고 조작 대원이 서며, 소화전과 물탱크차에서 온 호스가 보수구에 물린다 — 왼쪽 돋보기가 그 자리를 크게 보여 준다(하늘색 = 물이 흐르는 표시).\n[확인 필요] 보수구 · 흡수구의 위치와 결합구 크기는 차량마다 다르다 — 우리 차량 기준으로 설명한다.',
+    deploy='클릭 2에 점선 원 세 개(위험구역 · 직전대기 · 자원대기소). 클릭 3에 후착 펌프차가 자원대기소로 들어온다. 클릭 5에 1선 펌프의 펌프실 문이 열리고 조작 대원이 서며, 물길이 차례로 이어진다: ① 소화전 → 중요 탱크(물탱크차), ② 중요 탱크 → 1선 펌프. 왼쪽 돋보기 두 개가 위에서부터 그 순서로 연결 자리를 크게 보여 준다(하늘색 = 물이 흐르는 표시).\n[확인 필요] 보수구 · 흡수구의 위치와 결합구 크기는 차량마다 다르다 — 우리 차량 기준으로 설명한다.',
     assign='클릭 1에 무전 점이 후착 펌프차로 날아가고 후착 진압대원 2명이 인접 건물 쪽(D방면)에 방수해 연소 확대를 막는다. 클릭 2에 결과 보고 점이 돌아온다.',
     request='왼쪽 위 = 119종합상황실 미니어처(무전을 받는 곳). 클릭 1 · 2에 현장지휘관의 무전 점이 상황실로 간다. 클릭 2 끝에 요청한 구급차 · 사다리차가 도착한 그림으로 넘어간다(약 3초 뒤).',
     risk='클릭 1에 드론이 이착륙장에서 떠올라 건물을 한 바퀴 돌고(약 8초) 옥상 높이에 멈춰 조명으로 옥상을 비춘다. 이어 지휘관 앞에 드론 영상 화면이 떠 옥상의 구조대상자 1명을 보여 준다(시나리오의 둘째 구조대상자). 클릭 2에 조명이 건물 앞을 비추고 외장재 · 유리가 떨어져 부서진다. 클릭 3에 진입 금지 구역이 쳐지고 그 자리의 대원이 물러난다. 조명은 이어지는 대원안전 · 무전 · 인계 장면까지 켜져 있다. (도는 동안의 하늘색 삼각형 빛은 드론이 지금 어디를 찍는지 보여 주는 표시다 — 실제 장비가 레이저를 쏘는 모습이 아니다.) 드론은 위험요인을 찾는 수단의 예시이며 평가표 세부지표에 드론이 적혀 있는 것은 아니다.',
@@ -827,27 +828,30 @@ def scene_slide(i):
 
 
 # 해설 장 그림: (그림, 가운데 x%, y%, 당기는 배율, 이름표) — 그 지표에서 눈이 가야 할 대상
-FOCUS = dict(enroute=('enroute2', 54, 62, 1.12, '출동 중인 펌프차 · 물탱크차'), declare=('cmd', 72, 72, 2.2, '도착 직후의 현장지휘관'),
-             sizeup=('cmd', 67, 36, 2.3, '3층 화염 · 4층 구조대상자'), strategy=('entry', 76, 66, 2.1, '출입구로 진입하는 대원'),
-             priority=('entry', 65, 30, 2.6, '4층 창가의 구조대상자'), deploy=('entry', 84, 70, 2.0, '1선 펌프와 호스'),
-             assign=('entry', 76, 66, 2.3, '임무를 받은 진입조'), request=('cmd', 72, 72, 2.2, '추가 자원을 요청하는 현장지휘관'),
-             risk=('entry', 68, 34, 2.0, '연기 · 화염 — 위험 징후'), safety=('entry', 73, 64, 2.6, '출입구 = 비상탈출로'),
-             radio=('cmd', 72, 72, 2.4, '무전하는 현장지휘관'), handover=('handover', 81, 80, 2.0, '대면 인수인계'), qa=('qa', 26, 50, 1.0, '평가실 — 선착대장이 있는 칸'))
+FOCUS = dict(enroute=('enroute3', 40, 58, 1.12, '출동 중인 펌프차 · 물탱크차'), declare=('cmd', 71, 71, 1.35, '도착 직후의 현장지휘관'),
+             sizeup=('cmd', 67, 40, 1.35, '3층 화염 · 4층 구조대상자'), strategy=('entry', 76, 66, 1.4, '출입구로 진입하는 대원'),
+             priority=('entry', 65, 34, 1.5, '4층 창가의 구조대상자'), deploy=('entry', 80, 74, 1.25, '1선 펌프와 호스'),
+             assign=('entry', 76, 66, 1.45, '임무를 받은 진입조'), request=('cmd', 73, 70, 1.3, '추가 자원을 요청하는 현장지휘관'),
+             risk=('entry', 67, 40, 1.3, '연기 · 화염 — 위험 징후'), safety=('entry', 73, 62, 1.6, '출입구 = 비상탈출로'),
+             radio=('cmd', 71, 71, 1.45, '무전하는 현장지휘관'), handover=('handover', 72.9, 78, 1.0, '대면 인수인계'), qa=('qa', 26, 50, 1.0, '평가실 — 선착대장이 있는 칸'))
 
 
 def explain_slide(i):
     """해설 장 — 왼쪽은 그 지표의 현장 그림이 화면 끝까지 꽉 차고 오른쪽으로 갈수록 어두워진다. 카드는 어두운 쪽에서 하나씩 열린다."""
     g = GROUPS[i['g'] - 1]
     fplate, fcx, fcy, fz, flab = FOCUS[i['shot']]
-    pic = plate(fplate, kb='zoom-in', anim='fade')
+    wide = fplate in ('cmd', 'entry', 'handover')      # 넓은 판을 덜 당겨 주변 건물 · 길까지 보여 준다(2026-12-25 사용자 요청). 배율 = 그림 1배 기준
+    pic = plate(fplate + '-n' if wide else fplate, kb='zoom-in', anim='fade')
     if i['shot'] in ('sizeup', 'priority', 'risk'): pic['fx'] = [f for f in pic['fx'] if 'smoke' not in f.get('src', '')]   # 창가의 구조대상자가 움직이는 연기에 가리지 않게(그림 속 연기는 그대로)
     pw, ph = 1000, 1080
-    hv = 1.0; wv = (pw / float(ph)) / (16 / 9.0)
+    iw, ih = (2660, 1360) if wide else (2660, 1350) if fplate == 'enroute3' else (1920, 1080)
+    hv = 1.0; wv = (pw / float(ph)) / (iw / float(ih)); ax, ay = (.42, .45) if wide else (.5, .5)      # 볼 대상을 어두워지는 오른쪽 · 글이 놓이는 아래쪽에서 조금 비켜 둔다
+    if wide: fcx, fcy, fz = fcx * 1920 / iw, (fcy * 10.8 + 5) / ih * 100, fz * ih / 1080.0
 
-    def _p(c, v):   # 그림의 c(0~1) 지점이 가운데에 오게 하는 object-position
+    def _p(c, v, a=.5):   # 그림의 c(0~1) 지점이 가운데에 오게 하는 object-position
         q = v / fz
-        return max(0, min(100, round((c - .5 * q) / (1 - q) * 100, 1))) if q < 1 else 50
-    pic.update(x=0, y=0, w=pw, h=ph, px=_p(fcx / 100.0, wv), py=_p(fcy / 100.0, hv), zoom=fz, kbAmt=.25)
+        return max(0, min(100, round((c - a * q) / (1 - q) * 100, 1))) if q < 1 else 50
+    pic.update(x=0, y=0, w=pw, h=ph, px=_p(fcx / 100.0, wv, ax), py=_p(fcy / 100.0, hv, ay), zoom=fz, kbAmt=.25)
     els = [S(0, 0, 1920, 1080, '#0B1121', shape='rect', radius=0, anim='none'), pic,
            shade('right', 420, 0, 584, 1080),
            shade('top', 0, 0, 1002, 300),
@@ -925,13 +929,13 @@ GFX = {'front': [('glow', 64.9, 32, 5.5, 'fire', .55), ('smoke', 73, 12, 9, None
        'qa': [],
        'cmd0': [('glow', FIRE[0], FIRE[1], 5.5, 'fire', .55), ('smoke', SMK[0], SMK[1], 10, None, .5)],
        'enroute2': [('smoke', 3, 14, 5, None, .4)],
-       'road2': [],
+       'road2': [], 'enroute3': [],
        'road': [('smoke', 74, 11, 5, None, .4)],
        'street': [('glow', FIRE[0], 40.5, 5, 'fire', .55), ('smoke', 69, 29, 6, None, .45)],
        'arrive': [('glow', FIRE[0], 40.5, 5, 'fire', .55), ('smoke', 69, 29, 6, None, .45)]}
 # 소방차 경광등(2026-12-25 사용자 요청 "소방차 조명 사이렌 취명"): 예전 그림 좌표 %로 (램프 가운데 x, y, 크기). 두 등이 번갈아 번쩍이고 둘레 길 · 차에 붉은 빛이 번진다
 _P = [(80.1, 65.2, 1)]
-LAMPS = {'front': [(40, 62.3, 1), (78.1, 60.9, 1)], 'enroute2': [(47.6, 56.3, 1.8), (74.9, 43, 1.7)], 'cmd': _P, 'cmd0': _P, 'entry': _P, 'rescue': _P,
+LAMPS = {'front': [(40, 62.3, 1), (78.1, 60.9, 1)], 'enroute2': [(47.6, 56.3, 1.8), (74.9, 43, 1.7)], 'enroute3': [(25.1, 48.6, 1.1), (45.8, 37, 1.1)], 'cmd': _P, 'cmd0': _P, 'entry': _P, 'rescue': _P,
          'request': _P + [(60, 75.4, .9), (98.6, 46.6, 1)], 'deploy': [(80, 69.1, 1), (98.6, 50.6, .8)], 'assign': [(80.5, 65.7, 1)], 'cutz2': [(80.2, 95.2, 1.8)],
          'handover': [(56.6, 71.2, .95), (89.1, 57.8, .9)], 'arrive': [(54, 74.9, 1), (81.4, 65.5, 1)], 'after': [(54.1, 74.8, 1), (81.6, 65, 1)]}
 
@@ -1487,9 +1491,9 @@ REN = {'request-nw': 'request2-nw', 'handover': 'handover2', 'handover-n': 'hand
 for _s in SL:
     for _e in _s['els']:
         m = re.match(r'media/firstin-g-(.+)\.(jpg|png)$', str(_e.get('src', '')))
-        if not m or m.group(1).endswith(('-d', '-e')): continue
+        if not m or m.group(1).endswith(('-d', '-e', '-h')): continue
         n = REN.get(m.group(1), m.group(1))
-        for sf in (('',) if n in ('evalroom2', 'control2') else ('-e', '-d', '')):
+        for sf in (('',) if n in ('evalroom2', 'control2') else ('-h', '-e', '-d', '')):
             q = 'media/firstin-g-%s%s.%s' % (n, sf, m.group(2))
             if os.path.exists(os.path.join(ROOT, 'taestep', q)): break
         else: print('그림 없음', _s['id'], n)
@@ -1499,7 +1503,8 @@ for _s in SL:
     for _e in _s['els']:
         if not (_e.get('fx') and _e.get('fit') == 'cover' and '/firstin-g-' in _e.get('src', '')): continue
         W, H, z, qx, qy = _e['w'], _e['h'], _e.get('zoom', 1), _e['px'] / 100, _e['py'] / 100
-        sc = max(W / 1920, H / 1080); iw, ih = 1920 * sc, 1080 * sc
+        gw, gh = (2660, 1360) if re.search(r'-n(-[deh])?\.jpg$', _e['src']) else (2660, 1350) if 'enroute3' in _e['src'] else (1920, 1080)
+        sc = max(W / gw, H / gh); iw, ih = gw * sc, gh * sc
         if z == 1 and abs(iw - W) < 1 and abs(ih - H) < 1: continue
         out = []
         for f in _e['fx']:
@@ -1510,7 +1515,7 @@ for _s in SL:
         _e['fx'] = out
 # 동네 전체에서 다가가는 첫 장면(22 · 26 · 43장): 그림 바깥이 하얗게 비치지 않게 저녁 색을 깔아 둔다
 for _s in SL:
-    if _s['id'].startswith('sc-') and any(str(_e.get('src', '')).endswith('-w-f-e.jpg') for _e in _s['els']): _s['els'].insert(0, S(0, 0, 1920, 1080, '#3A3753', shape='rect', radius=0, anim='none'))
+    if _s['id'].startswith('sc-') and any(str(_e.get('src', '')).endswith(('-w-f-e.jpg', '-w-f-h.jpg')) for _e in _s['els']): _s['els'].insert(0, S(0, 0, 1920, 1080, '#3A3753', shape='rect', radius=0, anim='none'))
 ids = [s['id'] for s in SL]
 assert len(ids) == len(set(ids)), 'dup slide id'
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
