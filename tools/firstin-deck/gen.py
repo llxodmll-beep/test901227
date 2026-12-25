@@ -625,54 +625,62 @@ ST = [('1단계', '사이버교육', '나라배움터(중앙소방학교)', '60�
       ('3단계', '실기평가', '가상재난(VR) 현장지휘', '70점 이상', '과정평가형으로<br>운영 가능')]
 SH, SC = [120, 200, 280], ['#5C7CA8', TEAL, OR]
 SCL = ['#7F99BD', '#3F9AA0', '#F08A4B']   # 디딤판(조금 밝게)
+EMPTY = '#C3CBD8'                          # 아직 채워지지 않은 단
 def _treads(k):
     """k단으로 오르는 디딤판: (앞면 왼쪽 x, 너비, 높이) — 아랫단(또는 바닥) 위에 놓인다."""
     bx = 96 + k * 592
     return [(bx - 96, 96, 41), (bx - 48, 48, 83)] if k == 0 else [(bx - 132, 132, 27), (bx - 66, 66, 54)]
+# 한 사람이 처음부터 끝까지 걸어간다(2026-12-25 사용자 요청): 지휘관이 단 위를 걷는 속도에 맞춰 그 단이 왼쪽부터 색으로 차오르고(게이지),
+# 다 차면 다음 단으로 디딤판을 딛고 오른다. 3단계 끝에 닿으면 가슴에 패치가 붙고 「자격인증」 표시가 뜬다. 클릭 없이 장에 들어오면 시작한다.
+STRIDE, WT, D0 = 72, .36, .8
+SPEED = STRIDE / WT
+def _bez(p0, c1, c2, p3, n=24):
+    return [tuple((1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t * t * c + t ** 3 * d for a, b, c, d in zip(p0, c1, c2, p3)) for t in [q / n for q in range(1, n + 1)]]
+def _plen(pts):
+    return sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:]))
+cur = None; dpath = ''; PL = 0.0; TON, TOFF = [], []
+for k in range(3):
+    bx = 96 + k * 592
+    base = 626 - (SH[k - 1] if k else 0)
+    cy = 626 - SH[k] - 10 - 125
+    stops = [(tx + 15 + min(tw, 66) / 2, base - th - 10 - 125) for (tx, tw, th) in _treads(k)] + [(bx + 52, cy)]
+    if cur is None:
+        cur = (stops[0][0] - STRIDE * 2, 626 - 10 - 125); dpath = 'M %.1f %.1f' % cur
+        nx = (stops[0][0] - STRIDE, cur[1]); dpath += ' L %.1f %.1f' % nx; PL += _plen([cur, nx]); cur = nx
+    for (sx, sy) in stops:   # 한 칸: 발을 먼저 들어(위로) 앞으로 내딛는다
+        c1, c2 = (cur[0] + 4, sy - 12), (cur[0] + (sx - cur[0]) * .55, sy - 16)
+        dpath += ' C %.1f %.1f %.1f %.1f %.1f %.1f' % (c1 + c2 + (sx, sy)); PL += _plen([cur] + _bez(cur, c1, c2, (sx, sy))); cur = (sx, sy)
+    TON.append(round(D0 + PL / SPEED, 2))
+    end = (bx + 479, cy) if k == 2 else (bx + 592 - 132 + 15 + 33 - 26, cy)   # 마지막 단은 오른쪽 끝에 서고, 그 앞 단은 다음 디딤판 앞까지
+    dpath += ' L %.1f %.1f' % end; PL += _plen([cur, end]); cur = end
+    TOFF.append(round(D0 + PL / SPEED, 2))
+TEND = TOFF[2]
 for k in range(3):
     x = 96 + k * 592
     base = 626 - (SH[k - 1] if k else 0)
     for (tx, tw, th) in _treads(k):
-        els.append(S(tx, base - th - 30, tw + 30, th + 30, SCL[k], shape='block', depth=30, step=k + 1, anim='rise', dur=.8))
-    els.append(S(x, 626 - SH[k] - 30, 574, SH[k] + 30, SC[k], '<span style="font-size:96px;opacity:.95">%d</span><span style="font-size:34px">단계</span>' % (k + 1), 34, '#FFFFFF', shape='block', depth=30, step=k + 1, anim='rise', dur=.8))
-    els.append(S(x + (40 if k == 2 else 150), 626 - SH[k] - 96, 244, 54, INK, ST[k][3], 30, '#FFFFFF', radius=27, step=k + 1, anim='pop', delay=.45))
-# 정면 미니어처 현장지휘관(media/iso/fig-cmdr.png)이 디딤판을 한 칸씩 딛고 올라선다 — 엔진의 walk(다리 번갈아 들기) + 경로(칸마다 발을 들어 올렸다 내려놓는 작은 호).
-# 한 걸음 = STRIDE px = walkT 초가 되게 속도를 맞춰, 다리 드는 박자와 디딤판을 딛는 박자가 같다.
-STRIDE, WT = 68, .38
-def _plen(pts):
-    return sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:]))
-prev = None
-for k in range(3):
-    bx = 96 + k * 592
-    base = 626 - (SH[k - 1] if k else 0)
-    fx, fy = bx + 424, 626 - SH[k] - 30 + 20 - 250
-    cx, cy = fx + 55, fy + 125
-    stops = [(tx + 15 + min(tw, 66) / 2, base - th - 10 - 125) for (tx, tw, th) in _treads(k)] + [(bx + 52, cy)]
-    start = prev or (stops[0][0] - STRIDE * 2, 626 - 10 - 125)   # 처음에는 화면 왼쪽 바깥에서 두 걸음 걸어 들어온다
-    d, pts, cur = 'M %.1f %.1f' % start, [start], start
-    if not prev:
-        cur = (stops[0][0] - STRIDE, start[1]); d += ' L %.1f %.1f' % cur; pts.append(cur)
-    for (sx, sy) in stops:   # 한 칸: 발을 먼저 들어(위로) 앞으로 내딛는다
-        d += ' C %.1f %.1f %.1f %.1f %.1f %.1f' % (cur[0] + 4, sy - 12, cur[0] + (sx - cur[0]) * .55, sy - 16, sx, sy)
-        pts += [(cur[0] + 4, sy - 12), (sx, sy)]; cur = (sx, sy)
-    d += ' L %.1f %.1f' % (cx, cy); pts.append((cx, cy))
-    f = dict(type='image', src='media/iso/fig-cmdr.png', x=fx, y=fy, w=110, h=250, fit='contain', step=k + 1, anim='path', path=d, delay=.7, dur=round(_plen(pts) / STRIDE * WT, 2), ease='linear')
-    if k < 2: f.update(exit=k + 2, exitAnim='none')
-    f.update(walk=True, walkHip=55, walkT=WT, walkAmp=1.9)
-    els.append(f)
-    prev = (cx, cy)
-els.append(dict(type='image', src='media/firstin-patch-iic.png', x=1659, y=170, w=200, h=63, fit='contain', step=3, anim='pop', delay=4.6))
-for k, (a, b, c, d, e) in enumerate(ST):
+        els.append(S(tx, base - th - 30, tw + 30, th + 30, EMPTY, shape='block', depth=30, anim='rise', dur=.7, delay=.1 * k))
+        els.append(S(tx, base - th - 30, tw + 30, th + 30, SCL[k], shape='block', depth=30, anim='fade', dur=.5, delay=round(TON[k] - .9, 2)))
+    els.append(S(x, 626 - SH[k] - 30, 574, SH[k] + 30, EMPTY, shape='block', depth=30, anim='rise', dur=.7, delay=.1 * k))
+    els.append(S(x, 626 - SH[k] - 30, 574, SH[k] + 30, SC[k], shape='block', depth=30, anim='wipe', ease='linear', delay=TON[k], dur=round(TOFF[k] - TON[k], 2)))
+    els.append(T(x, 626 - SH[k] + (SH[k] - 120) / 2, 544, 120, '<span style="font-size:96px;opacity:.95">%d</span><span style="font-size:34px">단계</span>' % (k + 1), 34, '#FFFFFF', 600, 'center', lh=1.25, anim='fade', delay=.1 * k + .3))
+    els.append(S(x + (40 if k == 2 else 150), 626 - SH[k] - 96, 244, 54, INK, '<span data-count="%s">%s</span>점 이상' % (ST[k][3][:2], ST[k][3][:2]), 30, '#FFFFFF', radius=27, anim='pop', delay=TOFF[k], emph='pulse'))
+els.append(dict(type='image', src='media/iso/fig-cmdr.png', x=cur[0] - 55, y=cur[1] - 125, w=110, h=250, fit='contain', anim='path', path=dpath, delay=D0, dur=round(PL / SPEED, 2), ease='linear', walk=True, walkHip=55, walkT=WT, walkAmp=1.9))
+els.append(dict(type='image', src='media/firstin-patch-iic.png', x=1659, y=170, w=200, h=63, fit='contain', anim='pop', delay=round(TEND + .3, 2)))
+els.append(S(1390, 96, 250, 56, OR, '자격인증', 30, '#FFFFFF', radius=28, anim='pop', delay=round(TEND + .8, 2), idle='ripple', idleC='232,89,12', idleP=2.4))
+for k, (a, b, c, d_, e) in enumerate(ST):
     x = 96 + k * 592
     last = k == 2
-    els.append(S(x, 650, 544, 250, ORL if last else CARD, shape='round', radius=16, stroke=OR if last else LINE, sw=3 if last else 2, step=k + 1))
-    els.append(T(x + 32, 668, 300, 40, a, 26, OR if last else TEAL, 800, step=k + 1))
-    els.append(T(x + 32, 706, 300, 60, b, 42, INK, 800, lh=1.2, step=k + 1))
-    els.append(T(x + 300, 676, 214, 70, d, 40, OR if last else INK, 800, 'right', lh=1.2, ls=-0.02, step=k + 1))
-    els.append(T(x + 32, 768, 480, 40, c, 26, SUB, 700, step=k + 1))
-    els.append(T(x + 32, 808, 480, 80, e, 25, SUB, 600, lh=1.35, ls=-0.02, step=k + 1))
-els.append(band('오늘 교육은 3단계 — 실기평가 70점을 넘기 위한 해설이다', 4))
-SL.append(slide('stage3', els, '[시간] 2분 · 클릭 4번\n위쪽 입체 계단: 클릭할 때마다 한 단씩 솟는다(높이 = 단계). 정면을 보는 미니어처 현장지휘관(소방 레퍼런스의 인물)이 클릭마다 디딤판을 한 칸씩 딛고(다리를 번갈아 들며) 한 단씩 올라서고(약 4초), 3단계에 오르면 가슴에 「현장지휘관 Ⅰ · INITIAL INCIDENT COMMANDER」 패치가 붙는다(사용자가 준 패치 사진을 보고 그린 그림).\n(클릭) 1단계 사이버교육 — 60점 이상. (클릭) 2단계 집합교육 35시간 이상 — 60점 이상. (클릭) 3단계 실기평가 — 70점 이상. (클릭) 띠.\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 과정(평가절차: 사이버교육 → 집합교육 → 실기평가, 교육시간 35시간 이상), 사이버교육 합격기준(각 과목 40점 이상, 전 과목 평균 60점 이상).', '2분', SEC1))
+    kw = dict(anim='rise', delay=TON[k])
+    els.append(S(x, 650, 544, 250, ORL if last else CARD, shape='round', radius=16, stroke=OR if last else LINE, sw=3 if last else 2, **kw))
+    els.append(T(x + 32, 668, 300, 40, a, 26, OR if last else TEAL, 800, **kw))
+    els.append(T(x + 32, 706, 300, 60, b, 42, INK, 800, lh=1.2, **kw))
+    els.append(T(x + 300, 676, 214, 70, d_, 40, OR if last else INK, 800, 'right', lh=1.2, ls=-0.02, **kw))
+    els.append(T(x + 32, 768, 480, 40, c, 26, SUB, 700, **kw))
+    els.append(T(x + 32, 808, 480, 80, e, 25, SUB, 600, lh=1.35, ls=-0.02, **kw))
+els.append(band('오늘 교육은 3단계 — 실기평가 70점을 넘기 위한 해설이다', 1))
+print('6장 걷는 시간', TON, TOFF)
+SL.append(slide('stage3', els, '[시간] 2분 · 클릭 1번\n장에 들어오면 저절로 시작한다(약 12초): 정면을 보는 미니어처 현장지휘관 한 사람이 왼쪽에서 걸어 들어와 디딤판을 딛고 1 → 2 → 3단계를 끝까지 걸어 오른다. 지휘관이 단 위를 걷는 속도에 맞춰 그 단이 왼쪽부터 색으로 차오르고(게이지), 다 차면 합격 기준(60 · 60 · 70점)이 뜬다. 3단계 끝에 닿으면 가슴에 「현장지휘관 Ⅰ」 패치가 붙고 「자격인증」 표시가 뜬다(패치는 사용자가 준 사진을 보고 그린 그림). 지휘관이 걷는 동안 단계 설명을 이어서 말한다.\n1단계 사이버교육 — 60점 이상 → 2단계 집합교육 35시간 이상 — 60점 이상 → 3단계 실기평가 — 70점 이상. (클릭) 띠.\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 과정(평가절차: 사이버교육 → 집합교육 → 실기평가, 교육시간 35시간 이상), 사이버교육 합격기준(각 과목 40점 이상, 전 과목 평균 60점 이상).', '2분', SEC1))
 
 els = head('1부 평가 방법', '실기평가는 한 사람에 약 30분이다')
 TL = [('5분', '평가 안내', '가상환경 추첨', 5, '#5C7CA8'), ('20분', '가상(VR) 현장지휘', '상황관리 · 대응활동 · 인명구조 및 대원 안전', 20, OR), ('5분', '질의응답', '확인하지 못한 역량을 추가 평가', 5, '#55627A')]
