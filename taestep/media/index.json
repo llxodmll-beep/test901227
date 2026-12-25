@@ -2735,6 +2735,38 @@
   {
    "src": "media/firstin-patch-iic.png",
    "name": "실기평가표 해설 — 현장지휘관 Ⅰ 패치(그린 것)"
+  },
+  {
+   "src": "media/iso/fig-cmdr.png",
+   "name": "미니어처 인물(오린 것) · 현장지휘관(정면 · 무전)"
+  },
+  {
+   "src": "media/iso/fig-crew.png",
+   "name": "미니어처 인물(오린 것) · 진압대원(관창)"
+  },
+  {
+   "src": "media/iso/fig-rescue.png",
+   "name": "미니어처 인물(오린 것) · 구조대원"
+  },
+  {
+   "src": "media/iso/fig-ems.png",
+   "name": "미니어처 인물(오린 것) · 구급대원"
+  },
+  {
+   "src": "media/iso/fig-mobile.png",
+   "name": "미니어처 인물(오린 것) · 기동복"
+  },
+  {
+   "src": "media/iso/fig-active.png",
+   "name": "미니어처 인물(오린 것) · 활동복"
+  },
+  {
+   "src": "media/iso/fig-duty.png",
+   "name": "미니어처 인물(오린 것) · 근무복"
+  },
+  {
+   "src": "media/iso/fig-dress.png",
+   "name": "미니어처 인물(오린 것) · 정복"
   }
  ]
 }

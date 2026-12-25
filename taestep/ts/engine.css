@@ -1170,3 +1170,17 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 
 /* 현장 마감(plain) + 그림 없는 색 바탕 장: 떠다니는 색 번짐을 끈다 (공기호흡기 V4 · 레퍼런스 010 「현장 마감」) */
 .ts-slide.F-plain:not(.has-img) .ts-bg-fx { display: none; }
+
+
+/* ── 걷는 인물(그림 요소 walk): 윗몸 · 왼다리 · 오른다리 세 조각. 경로를 따라 움직이는 동안(.walking)만 다리를 번갈아 들고, 멈추면 한 장 그림과 같다. */
+.ts-walk { position: absolute; inset: 0; }
+.ts-walk > i { position: absolute; inset: 0; display: block; will-change: transform; }
+.ts-walk .w-t { clip-path: inset(0 0 calc(100% - var(--hip) - .6%) 0); -webkit-clip-path: inset(0 0 calc(100% - var(--hip) - .6%) 0); transform-origin: var(--wcx) var(--hip); }
+.ts-walk .w-l { clip-path: inset(var(--hip) calc(100% - var(--wcx)) 0 0); -webkit-clip-path: inset(var(--hip) calc(100% - var(--wcx)) 0 0); transform-origin: calc(var(--wcx) - 12%) var(--hip); }
+.ts-walk .w-r { clip-path: inset(var(--hip) 0 0 var(--wcx)); -webkit-clip-path: inset(var(--hip) 0 0 var(--wcx)); transform-origin: calc(var(--wcx) + 12%) var(--hip); }
+.ts-live .ts-slide.is-active .ts-el.walking .w-t, .ts-live .ts-slide.is-active .ts-el[data-walk="always"] .w-t { animation: wk-top calc(var(--wk) * 2) ease-in-out infinite; }
+.ts-live .ts-slide.is-active .ts-el.walking .w-l, .ts-live .ts-slide.is-active .ts-el[data-walk="always"] .w-l { animation: wk-leg calc(var(--wk) * 2) ease-in-out infinite; }
+.ts-live .ts-slide.is-active .ts-el.walking .w-r, .ts-live .ts-slide.is-active .ts-el[data-walk="always"] .w-r { animation: wk-leg calc(var(--wk) * 2) ease-in-out calc(var(--wk) * -1) infinite; }
+@keyframes wk-top { 0%, 100% { transform: translateY(0) rotate(-1deg); } 25% { transform: translateY(1.4%) rotate(0deg); } 50% { transform: translateY(0) rotate(1deg); } 75% { transform: translateY(1.4%) rotate(0deg); } }
+@keyframes wk-leg { 0%, 50%, 100% { transform: scaleY(1) skewX(0deg); } 22% { transform: scaleY(.86) skewX(-3deg); } 36% { transform: scaleY(.9) skewX(2deg); } }
+.no-motion .ts-walk > i { animation: none !important; }
