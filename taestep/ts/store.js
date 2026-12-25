@@ -35,6 +35,11 @@ const TSStore = (() => {
   async function index() { try { const r = await fetch(bust('decks/index.json'), { cache: 'no-store' }); if (r.ok) { const j = await r.json(); ixFail = false; return j; } } catch (e) { } ixFail = true; return { items: [] }; }
   const meta = d => ({ id: d.id, title: d.title || d.id, subtitle: d.subtitle || '', audience: d.audience || '', minutes: d.minutes || 0, slides: d.locked ? (d.n || 0) : (d.slides || []).length, theme: d.theme || 'midnight', modified: d.modified || '', folder: d.folder || '' });
   const pending = (d, r) => !!d && !d._synced && (!r || (d.modified || '') > (r.modified || '')); // 저장 안 한 변경이 있는 작업본
+  /* 목록 카드용 작은 그림(tools/deck-thumb/make.js 가 만든다): { 교안: { m: 만든 때의 수정 시각, n: [장 번호] } } */
+  let thP = null; const thumbs = () => thP || (thP = fetch(bust('decks-thumb/index.json'), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({})));
+  const thumbUrl = (id, m) => `decks-thumb/${encodeURIComponent(id)}.webp?m=${encodeURIComponent(m || '')}`;
+  /* 잠근 폴더로 옮기거나 지운 교안의 작은 그림은 저장소에서도 뺀다(저장 이력에는 남는다) */
+  async function thumbDrop(id) { try { if (!(await thumbs())[id]) return; const path = `${ROOT}decks-thumb/${id}.webp`, f = await getFile(path); if (f) await api(cUrl(path), { method: 'DELETE', body: JSON.stringify({ message: 'TAESTEP 목록 그림 빼기', sha: f.sha, branch: repo().branch }) }, true); } catch (e) { console.warn('목록 그림을 빼지 못함', e); } }
   async function list() {
     const [ix, drafts] = await Promise.all([index(), draftAll()]);
     const map = new Map((ix.items || []).map(x => [x.id, Object.assign({}, x, { where: 'repo' })]));
@@ -116,6 +121,7 @@ const TSStore = (() => {
     const A = typeof TSAccess !== 'undefined' ? TSAccess : null; let body = out;
     if (A && A.isLocked(out.folder)) { const c = await A.encryptJson(out); body = { app: 'taestep', v: 1, enc: 1, id: out.id, title: out.title, folder: out.folder, theme: out.theme, modified: out.modified, n: out.slides.length, iv: c.iv, ct: c.ct }; }
     await putFile(path, b64(JSON.stringify(body, null, 1)), `TAESTEP 교안 저장: ${deck.title}`, cur && cur.sha);
+    if (body.enc) await thumbDrop(deck.id);
     deck.modified = out.modified; deck._base = out.modified;
     if (opt && opt.noIndex) return deck; // 여러 교안을 이어서 저장할 때는 목록을 끝에 한 번만 고친다(indexPatch)
     say('목록 고치는 중…');
@@ -132,7 +138,7 @@ const TSStore = (() => {
     const path = `${ROOT}decks/${id}.json`; const f = await getFile(path);
     if (f) await api(cUrl(path), { method: 'DELETE', body: JSON.stringify({ message: `TAESTEP 교안 삭제: ${title || id}`, sha: f.sha, branch: repo().branch }) }, true);
     await indexPatch(items => items.filter(x => x.id !== id), `TAESTEP 목록(삭제): ${title || id}`);
-    await draftDel(id); return !!f;
+    await thumbDrop(id); await draftDel(id); return !!f;
   }
   /* 저장 이력(판 목록) · 그때의 교안 */
   async function history(id) { const c = repo(); const a = await api(`${base()}/commits?sha=${encodeURIComponent(c.branch)}&path=${encodeURIComponent(`${ROOT}decks/${id}.json`)}&per_page=30&t=${Date.now()}`); return (a || []).map(x => ({ sha: x.sha, at: x.commit.committer.date, msg: x.commit.message.split('\n')[0] })); }
@@ -144,5 +150,5 @@ const TSStore = (() => {
   const filePut = (name, text, message) => put(ROOT + name, b64(text), message);
   /* 보기 전용(게스트)에서는 저장소에 쓰지 않는다 (화면에서 단추를 감추는 것과 따로, 한 번 더 막는다) */
   const guard = () => { if (typeof TSAccess !== 'undefined' && TSAccess.isGuest) throw err('보기 전용(게스트)이라 저장할 수 없습니다 — 관리자로 들어가 주세요', { code: 'guest' }); };
-  return { listFailed: () => ixFail, remove, indexPatch, recrypt, filePut, fileId, list, load, open, repoDeck, draftGet, draftPut, draftDel, keepPut, keepList, keepDel, save, remote, history, version, repo, setToken, media, meta, same, diff, pending };
+  return { listFailed: () => ixFail, remove, indexPatch, recrypt, filePut, fileId, thumbs, thumbUrl, list, load, open, repoDeck, draftGet, draftPut, draftDel, keepPut, keepList, keepDel, save, remote, history, version, repo, setToken, media, meta, same, diff, pending };
 })();

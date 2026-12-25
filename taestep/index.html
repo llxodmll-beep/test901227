@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script src="ts/compat.js"></script><meta name="theme-color" content="#121314"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TAESTEP"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="manifest.webmanifest"><link rel="preload" href="ts/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="ts/fonts.css"><link rel="stylesheet" href="ts/engine.css"><link rel="stylesheet" href="ts/app.css?v=50"><link rel="stylesheet" href="ts/jarvis.css">
+<script src="ts/compat.js"></script><meta name="theme-color" content="#121314"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TAESTEP"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="manifest.webmanifest"><link rel="preload" href="ts/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="ts/fonts.css"><link rel="stylesheet" href="ts/engine.css"><link rel="stylesheet" href="ts/app.css?v=51"><link rel="stylesheet" href="ts/jarvis.css">
 <title>TAESTEP</title>
 <meta name="description" content="AI 미래형 현장지휘 교육체계 — 인천소방학교 지휘역량강화센터">
 <meta property="og:type" content="website"><meta property="og:site_name" content="TAESTEP"><meta property="og:title" content="TAESTEP — AI 미래형 현장지휘 교육체계"><meta property="og:description" content="인천소방학교 지휘역량강화센터"><meta property="og:url" content="https://llxodmll-beep.github.io/test901227/taestep/"><meta property="og:image" content="https://llxodmll-beep.github.io/test901227/taestep/ts/art/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
@@ -27,7 +27,7 @@
 </section>
 <script>/* 첫 화면: 주소 끝이 #slides 면 교안 목록, 아니면 메인 화면(동작은 ts/jarvis.js) */
 (function(){const g=document.getElementById('gate'),H=document.documentElement;
-const f=()=>{const on=location.hash!=='#slides';g.hidden=!on;g.classList.remove('leaving');H.classList.toggle('at-gate',on);document.querySelectorAll('.hm-top,.hm-wrap').forEach(e=>e.hidden=on)};f();addEventListener('hashchange',f);addEventListener('pageshow',f);
+const f=()=>{const on=location.hash!=='#slides';g.hidden=!on;g.classList.remove('leaving');H.classList.toggle('at-gate',on);document.querySelectorAll('.hm-top,.hm-wrap').forEach(e=>e.hidden=on)};f();addEventListener('hashchange',()=>{if(document.startViewTransition&&!document.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const t=document.startViewTransition(f);[t.ready,t.finished,t.updateCallbackDone].forEach(p=>p.catch(()=>{}))}else f()});addEventListener('pageshow',f);
 addEventListener('DOMContentLoaded',()=>{f();if(window.TSAccess||typeof TSAccess!=='undefined')TSAccess.modeSwitch(document.getElementById('gateSw'),{cls:'gate-sw'})})})();
 </script>
 <script src="ts/jarvis-core.js" defer></script><script src="ts/jarvis.js" defer></script><script src="ts/holo.js" defer></script>
@@ -55,7 +55,7 @@ addEventListener('DOMContentLoaded',()=>{f();if(window.TSAccess||typeof TSAccess
     <div id="accNote" class="acc-note" hidden></div>
     <div id="offNote" class="acc-note plain" hidden></div>
     <div id="recent" hidden></div>
-    <div id="decks" class="deck-grid"><p class="muted">불러오는 중…</p></div>
+    <div id="decks" class="deck-grid" aria-busy="true"><div class="deck sk" aria-hidden="true"><div class="pic q4"></div><div class="info"></div></div><div class="deck sk" aria-hidden="true"><div class="pic q4"></div><div class="info"></div></div><div class="deck sk" aria-hidden="true"><div class="pic q4"></div><div class="info"></div></div><div class="deck sk" aria-hidden="true"><div class="pic q4"></div><div class="info"></div></div><div class="deck sk" aria-hidden="true"><div class="pic q4"></div><div class="info"></div></div><div class="deck sk" aria-hidden="true"><div class="pic q4"></div><div class="info"></div></div></div>
   </main>
 </div>
 <div id="modal" class="modal" hidden></div>

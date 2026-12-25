@@ -469,7 +469,7 @@ html.at-gate, html.at-gate body.home { background: #121314; height: 100%; overfl
 @keyframes gateBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes gateFire { 0%, 100% { opacity: .45; transform: scale(.96); } 30% { opacity: 1; transform: scale(1.04); } 55% { opacity: .6; } 75% { opacity: .95; transform: scale(1.01); } }
 @supports not (aspect-ratio: 1) { .gate-art { width: 150vh; } .gate-art .gl, .gate-art .nd, .gate-art .sb, .gate-art .gate-glow, .gate-art .gate-fire { display: none; } }
-html:not(.at-gate) .hm-top, html:not(.at-gate) .hm-wrap { animation: gateIn .3s ease both; }
+
 @keyframes gateArt { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: scale(1); } }
 @keyframes gateDrift { from { transform: scale(1); } to { transform: scale(1.035); } }
 @keyframes gateUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
@@ -1156,3 +1156,16 @@ html body .modal .sheet .f > span { font-size: 13.5px; letter-spacing: 0; } .mod
 .modal .sheet .sub-h { font-size: 14px; letter-spacing: 0; color: var(--a-fg); }
 @media (max-width: 760px) { .lib { grid-template-columns: 1fr 1fr; } .lib-q { font-size: 16px; } .lib-seg button { height: 40px; } .hrow { flex-wrap: wrap; padding: 12px 4px; } .hrow > div { flex: 1 0 100%; margin-bottom: 4px; } .hrow small { white-space: normal; } .lay-grid.vgrid { grid-template-columns: 1fr 1fr; } .lib-note { flex-basis: 100%; } .modal .sheet .row.end { flex-wrap: wrap; } }
 @media (max-height: 480px) { .lib, .lay-grid.vgrid { max-height: none; } }
+
+/* 화면이 비었다 나타나지 않게(2026-12-26): 화면끼리는 겹쳐 바뀌고, 카드 그림은 미리 만든 한 장(.thm)을 바로 보인다 */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+body.home .deck .pic { position: relative; } .pic > .thm { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .pic > .thm ~ .q { background: none; }
+.deck-table .pic > .thm:not(.solo) { width: 200%; height: 200%; max-width: none; } .deck-table .pic { overflow: hidden; }
+.pic .ts-slide { transition: opacity .2s; } .pic.making .ts-slide { opacity: 0; }
+body.home .deck-grid .deck { content-visibility: auto; contain-intrinsic-size: auto 340px; }
+.deck.sk { pointer-events: none; } .deck.sk .info { min-height: 118px; } .deck.sk .pic { background: #1B1C1D; }
+.ts-stage.opening { visibility: hidden; } .ts-stage.opening .ts-slide:not(.near) .ts-bg-img { background-image: none !important; }
+.play-open { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; color: #C9C9C6; font-size: 15px; pointer-events: none; animation: gateIn .3s .5s ease both; } .play-open i { width: 26px; height: 26px; border: 2px solid rgba(255, 255, 255, .2); border-top-color: #F8F8F6; border-radius: 50%; animation: opSpin .9s linear infinite; }
+@keyframes opSpin { to { transform: rotate(360deg); } }

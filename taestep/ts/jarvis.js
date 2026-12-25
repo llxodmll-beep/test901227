@@ -86,7 +86,8 @@
   addEventListener('resize', () => { size(); front = -1; wake(); }); document.addEventListener('visibilitychange', () => { idle = performance.now(); wake(); });
   /* ── 돌리기 · 누르기 ── */
   const open = i => { if (locked(i)) { face(i); byVoice = false; reply(`${M[i][6]} 메뉴는 관리자만 열 수 있습니다.`, '[관리자]를 눌러 비밀번호를 넣으면 열립니다.'); return; } face(i); kick = .8; wake(); const u = M[i][2];
-    if (/^http/.test(u)) { const w = window.open(u, '_blank'); if (w) { try { w.opener = null; } catch (e) { } return; } } setTimeout(() => g.classList.add('leaving'), still.matches ? 0 : 120); setTimeout(() => { if (u[0] === '#') location.hash = u; else location.href = u; }, still.matches ? 0 : 340); };
+    if (/^http/.test(u)) { const w = window.open(u, '_blank'); if (w) { try { w.opener = null; } catch (e) { } return; } } /* 화면을 먼저 끄지 않는다(빈 화면이 생긴다) — 다음 화면이 준비된 순간에 이어 바꾼다 */
+    setTimeout(() => { if (u[0] === '#') location.hash = u; else location.href = u; }, still.matches ? 0 : 90); };
   /* 교안 목록으로 가면 멈추고, 돌아오면 이어서 돈다 */
   const turn = () => { if (g.hidden) { if (rec) rec.abort(); talk++; mode = 'idle'; try { speechSynthesis.cancel(); } catch (e) { } return; } byVoice = false; clearList(); size(); front = -1; idle = performance.now(); wake(); }; addEventListener('hashchange', () => setTimeout(turn, 0)); addEventListener('pageshow', () => setTimeout(turn, 0));
   st.addEventListener('pointerdown', e => { if (e.button) return; clearList(); drag = { x: e.clientX, g: goal, m: 0, t: e.target.closest('.jv-it') }; try { st.setPointerCapture(e.pointerId); } catch (_) { } wake(); });

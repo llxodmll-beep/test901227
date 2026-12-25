@@ -2,7 +2,7 @@
 const CACHE = 'taestep-v248';
 const safe = p => { try { return decodeURIComponent(p); } catch (e) { return p; } };
 const DCACHE = 'tsdata-v1'; // 교안 · 그림 보관 (앱 판이 바뀌어도 지우지 않는다)
-const DATA = /\/taestep\/(decks\/[^/]+\.json|media\/.+\.(json|png|jpe?g|webp|gif|svg))$|\/assets\/.+\.(png|jpe?g|webp|gif|svg)$/i;
+const DATA = /\/taestep\/(decks\/[^/]+\.json|decks-thumb\/index\.json|media\/.+\.(json|png|jpe?g|webp|gif|svg))$|\/assets\/.+\.(png|jpe?g|webp|gif|svg)$/i;
 const CORE = ['./', 'index.html', 'studio.html', 'play.html', 'doc.html', 'ictc.html', 'ts/ictc-parse.js', 'send.html', 'library.html', 'skins.html', 'ts/skins.js', 'indoor.html', 'device.html', 'ts/device.js', 'ts/menu.js', 'ts/holo.js', 'ts/jarvis.js', 'ts/jarvis-core.js', 'ts/jarvis.css', 'ts/compat.js', 'ts/send-preview.js', 'ts/engine.css', 'ts/app.css', 'ts/art/hub-f1.webp', 'ts/art/hub-f2.webp', 'ts/art/hub-f3.webp', 'ts/art/mini-home-r.webp', 'ts/art/mini-deck-r.webp', 'ts/art/mini-drone-r.webp', 'ts/art/mini-library-r.webp', 'ts/art/mini-skins-r.webp', 'ts/art/mini-indoor-r.webp', 'ts/art/mini-ictc-r.webp', 'ts/art/mini-doc-r.webp', 'ts/art/mini-send-r.webp', 'ts/art/mini-note-r.webp', 'ts/art/hub-bg1.jpg', 'ts/art/emblem.webp', 'ts/art/epaulette.webp', 'ts/art/gate-hero2.jpg', 'ts/art/gate-hero3c.jpg', 'ts/art/emblem-ifa.png', 'ts/art/emblem-center.png', 'ts/fonts.css', 'ts/icons.js', 'ts/engine.js', 'ts/store.js', 'ts/access.js', 'ts/hwpx-report.js', 'ts/edit.js', 'ts/export.js', 'ts/outline.js', 'ts/check.js', 'ts/pptx.js', 'ts/home.js', 'ts/studio.js', 'ts/play.js', 'icon.svg', 'manifest.webmanifest', 'ts/fonts-serif.css', 'ts/vendor/katex/katex.min.css'];
 /* 명조 글꼴 조각(3MB 남짓)은 설치를 막지 않고 뒤에서 받아 둔다 */
 const extras = () => fetch('ts/fonts/serif700/index.json').then(r => r.ok ? r.json() : []).then(l => caches.open(CACHE).then(c => l.reduce((p, u) => p.then(() => c.match(u)).then(m => m || fetch(u).then(r => r.ok ? c.put(u, r) : null)).catch(() => null), Promise.resolve()))).catch(() => null);
@@ -44,6 +44,9 @@ function bigVideo(req, m) {
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   const big = e.request.method === 'GET' && u.origin === location.origin && BIG.exec(decodeURIComponent(u.pathname)); if (big) { e.respondWith(bigVideo(e.request, big)); return; }
+  /* 목록 카드의 작은 그림: 주소에 판(?m=)이 붙어 내용이 바뀌면 주소도 바뀐다 → 받아 둔 것을 바로 쓴다. 옛 판은 새로 받을 때 치운다 */
+  if (e.request.method === 'GET' && u.origin === location.origin && /\/taestep\/decks-thumb\/[^/]+\.webp$/.test(u.pathname)) {
+    e.respondWith(caches.open(DCACHE).then(k => k.match(u.href).then(m => m || fetch(e.request).then(r => { if (r.ok) { const c = r.clone(); k.delete(u.href, { ignoreSearch: true }).then(() => k.put(u.href, c)).catch(() => { }); } return r; })))); return; }
   /* 교안 · 그림: 인터넷이 되면 늘 새것을 받고(브라우저가 붙들고 있는 사본을 쓰지 않고 서버에 물어본다) 받아 둔다. 끊겼을 때만 받아 둔 것으로 (인터넷 없이 발표) — 영상은 담지 않는다 */
   if (e.request.method === 'GET' && u.origin === location.origin && !e.request.headers.get('range') && DATA.test(safe(u.pathname))) { const key = u.origin + u.pathname;
     e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(r => { if (r.ok && r.status === 200) { const c = r.clone(); caches.open(DCACHE).then(k => k.put(key, c)).catch(() => { }); } return r; }).catch(() => caches.open(DCACHE).then(k => k.match(key)).then(m => m || Response.error()))); return; }
