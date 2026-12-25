@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지휘역량강화센터 오프닝 · 로고 판 (8초 · 16:9)</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  /* 브리프: 지휘역량강화센터 · 8초 · 16:9 · 먹색 #121314 바탕, 흰 글자, 주황 #F0863A 포인트 1곳 · 사운드 없음
+     무전 파형 같은 가는 선이 왼쪽에서 오른쪽으로 한 번 지나감 → 선이 잦아든 자리에서 센터 이름 → 아래 한 줄 → 멈춤
+     피할 것: 불 · 폭발 장면, 화면 흔들림, 플래시, 이모지.
+     로고 판(2026-12-25 사용자 요청): 센터 패치는 「소방 레퍼런스」 교안의 로고(media/ref-logo/cmd-center-patch.jpg)에서 바깥 검정만 투명하게 한 것(icc-patch.png) — 새로 그리지 않음.
+     시간은 seek(t) 하나로 그린다 — 같은 함수로 화면 재생과 MP4 뽑기를 함께 한다. */
+  @font-face { font-family: 'Pretendard Variable'; font-weight: 45 920; font-display: block; src: url('../../ts/fonts/PretendardVariable.woff2') format('woff2-variations'); }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; display: grid; place-items: center; background: #0A0A0B; font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif; overflow: hidden; }
+  .frame { position: relative; width: min(100vw, 177.78vh); aspect-ratio: 16 / 9; background: #121314; color: #fff; overflow: hidden; container-type: size; cursor: pointer; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .logo { position: absolute; left: 50%; top: 11cqh; height: 36cqh; aspect-ratio: 938 / 951; margin-left: -17.75cqh; opacity: 0; will-change: transform, opacity; }
+  .nm { position: absolute; left: 0; right: 0; top: 52cqh; margin: 0; text-align: center; font-weight: 800; font-size: 6.2cqw; letter-spacing: -.025em; line-height: 1.2; white-space: nowrap; }
+  .nm span { display: inline-block; opacity: 0; will-change: transform, opacity, filter; }
+  .sub { position: absolute; left: 0; right: 0; top: 76cqh; margin: 0; text-align: center; font-size: 2.7cqw; font-weight: 600; letter-spacing: .32em; text-indent: .32em; color: #C9C9C6; opacity: 0; }
+  .again { position: fixed; right: 2.2vmin; bottom: 2.2vmin; min-height: 40px; padding: 0 16px; border: 1px solid rgba(255,255,255,.7); border-radius: 8px; background: rgba(14,15,17,.72); color: #fff; font: inherit; font-weight: 700; font-size: max(13px, 2vmin); cursor: pointer; opacity: 0; transition: opacity .4s; }
+  .done .again { opacity: 1; }
+  .again:focus-visible { outline: 3px solid #F0863A; outline-offset: 2px; }
+  .cap .again { display: none; }
+</style>
+</head>
+<body>
+<div class="frame" id="frame" role="img" aria-label="먹색 화면에 무전 파형 같은 가는 선이 왼쪽에서 오른쪽으로 한 번 지나가고, 선이 잦아든 자리에서 센터 패치와 지휘역량강화센터 이름이 나타난 뒤 아래에 인천소방학교가 떠오르고 멈추는 8초 영상">
+  <canvas id="cv"></canvas>
+  <img class="logo" id="logo" src="icc-patch.png" alt="">
+  <p class="nm" id="nm"></p>
+  <p class="sub" id="sub">인천소방학교</p>
+</div>
+<button type="button" class="again" id="again">다시 보기</button>
+<script>
+(function () {
+  var LEN = 8, NAME = '지휘역량강화센터', ORG = [240, 134, 58];
+  var frame = document.getElementById('frame'), cv = document.getElementById('cv'), g = cv.getContext('2d');
+  var logo = document.getElementById('logo'), nm = document.getElementById('nm'), sub = document.getElementById('sub');
+  NAME.split('').forEach(function (c) { var s = document.createElement('span'); s.textContent = c; nm.appendChild(s); });
+  var chars = [].slice.call(nm.children);
+  function cl(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function seg(t, a, b) { return cl((t - a) / (b - a)); }
+  function eo(x) { return 1 - Math.pow(1 - x, 3); }                       /* 끝에서 느려짐 */
+  function eio(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function size() { var r = frame.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); }
+  function seek(t) {
+    var W = cv.width, H = cv.height; g.clearRect(0, 0, W, H);
+    /* 1) 파형: 0.3~2.7초에 머리가 왼쪽 → 오른쪽. 머리 둘레에서만 떨리고 지나간 자리는 가는 선으로 남는다 */
+    var hp = eio(seg(t, 0.3, 2.7)), x0 = W * 0.08, x1 = W * 0.92, head = x0 + (x1 - x0) * hp;
+    var shrink = eio(seg(t, 2.8, 3.7));                                   /* 2) 선이 가운데로 잦아든다 */
+    var cx = W / 2, half = (x1 - x0) / 2 * (1 - shrink) + W * 0.035 * shrink;
+    var yLine = H * (0.5 + 0.21 * shrink);                               /* 이름 아래로 내려앉는다 */
+    var amp = H * 0.085 * (1 - seg(t, 2.3, 2.9));
+    var mix = seg(t, 3.1, 3.9);                                           /* 흰 선 → 주황(강조 1곳) */
+    var col = 'rgb(' + [0, 1, 2].map(function (i) { return Math.round(255 + (ORG[i] - 255) * mix); }).join(',') + ')';
+    if (t >= 0.3) {
+      var L = Math.max(x0, cx - half), R = Math.min(t < 2.8 ? head : x1, cx + half);
+      g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = col; g.lineWidth = Math.max(1.5, W * (0.0016 + 0.0016 * shrink));
+      g.globalAlpha = 0.55 + 0.45 * Math.max(shrink, seg(t, 0.3, 0.6) * (1 - seg(t, 2.6, 2.8)) * 0 + 0) + 0.0;
+      g.globalAlpha = t < 2.8 ? 0.9 : 0.9 + 0.1 * shrink;
+      g.beginPath();
+      for (var x = L; x <= R; x += Math.max(1, W / 960)) {
+        var d = (head - x) / (W * 0.09), env = Math.exp(-d * d * 1.4) * (t < 2.9 ? 1 : 0);
+        var w = Math.sin(x / W * 96 - t * 22) * 0.62 + Math.sin(x / W * 211 + t * 31) * 0.26 + Math.sin(x / W * 47 - t * 9) * 0.3;
+        var y = yLine + w * env * amp;
+        if (x === L) g.moveTo(x, y); else g.lineTo(x, y);
+      }
+      g.stroke(); g.globalAlpha = 1;
+    }
+    /* 3) 센터 패치: 3.0초부터 천천히 또렷해진다(번쩍임 없이) */
+    var lp = eo(seg(t, 3.0, 4.1)); logo.style.opacity = lp; logo.style.transform = 'scale(' + (0.94 + 0.06 * lp) + ')';
+    /* 4) 이름: 3.7초부터 한 글자씩 */
+    chars.forEach(function (c, i) {
+      var p = eo(seg(t, 3.7 + i * 0.07, 4.45 + i * 0.07));
+      c.style.opacity = p; c.style.transform = 'translateY(' + (1 - p) * 0.22 + 'em)'; c.style.filter = p < 1 ? 'blur(' + (1 - p) * 0.09 + 'em)' : 'none';
+    });
+    /* 5) 아래 한 줄: 5.2초 */
+    var q = eo(seg(t, 5.2, 6.1)); sub.style.opacity = q; sub.style.transform = 'translateY(' + (1 - q) * 0.5 + 'em)';
+  }
+  window.seek = seek; window.LEN = LEN;
+  var raf = 0, t0 = 0, still = /[?&]still=1/.test(location.search), cap = /[?&]cap=1/.test(location.search);
+  function tick(now) { var t = (now - t0) / 1000; if (t >= LEN) { seek(LEN); document.body.classList.add('done'); return; } seek(t); raf = requestAnimationFrame(tick); }
+  function run() { cancelAnimationFrame(raf); document.body.classList.remove('done'); t0 = performance.now(); raf = requestAnimationFrame(tick); }
+  function start() { size(); if (cap) { document.body.classList.add('cap'); seek(0); window.READY = 1; return; } if (still || matchMedia('(prefers-reduced-motion: reduce)').matches) { seek(LEN); document.body.classList.add('done'); } else run(); }
+  Promise.all([document.fonts && document.fonts.ready ? document.fonts.ready : 0, logo.decode ? logo.decode().catch(function () { }) : 0]).then(start);
+  addEventListener('resize', function () { size(); if (document.body.classList.contains('done')) seek(LEN); });
+  function again() { run(); try { parent.focus(); } catch (e) { } }
+  document.getElementById('again').addEventListener('click', function (e) { e.stopPropagation(); again(); });
+  frame.addEventListener('click', again);
+  document.addEventListener('keydown', function (e) {
+    if (window.parent === window) return;
+    try { parent.document.dispatchEvent(new KeyboardEvent('keydown', { key: e.key, code: e.code, keyCode: e.keyCode, which: e.which, bubbles: true })); parent.focus(); } catch (err) { }
+  });
+})();
+</script>
+</body>
+</html>
