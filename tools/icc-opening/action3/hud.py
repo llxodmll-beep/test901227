@@ -6,17 +6,29 @@ def rd(p): i=cv2.imread(p,-1).astype(F); a=i[...,3:]/255; return np.dstack([(i[.
 LG=rd('logo.png'); hh,ww=LG.shape[:2]; CX,CY,R0=ww/2,hh/2,472.
 yy,xx=np.mgrid[0:hh,0:ww].astype(F); RR=np.hypot(xx-CX,yy-CY); al=np.clip(R0-3-RR,0,1); LG=np.dstack([LG[...,:3]*al[...,None],al]).astype(F)
 lum=cv2.cvtColor(np.clip(LG[...,:3],0,1)**F(1/2.2),cv2.COLOR_BGR2GRAY)
-# 높낮이: 밝은 그림일수록 도드라지고, 테두리는 둥글게 솟는다
-hgt=cv2.GaussianBlur(lum,(0,0),2.0)*9+cv2.GaussianBlur(lum,(0,0),6)*8+16*np.exp(-((RR-452)/13)**2)-10*np.exp(-((RR-428)/7)**2)
-gx=cv2.Sobel(hgt,cv2.CV_32F,1,0,ksize=3)/8; gy=cv2.Sobel(hgt,cv2.CV_32F,0,1,ksize=3)/8; nz=1/np.sqrt(1+(gx*1.5)**2+(gy*1.5)**2); NX,NY=-gx*1.5*nz,-gy*1.5*nz; RIMM=np.exp(-((RR-452)/16)**2)
-BR=(np.random.default_rng(2).normal(0,1,(hh,ww)).astype(F)); BR=cv2.GaussianBlur(BR,(0,0),sigmaX=14,sigmaY=.8); BR/=BR.std()
+# 높낮이: 색 조각마다 가장자리를 둥글게 깎아 도드라지게(결 · 홈 없이 매끈하게)
+G=lambda a,k:cv2.GaussianBlur(a,(0,0),k)
+def dome(m,w,h): d=np.clip(cv2.distanceTransform((m>.5).astype(np.uint8),cv2.DIST_L2,5)/w,0,1); return G(np.sqrt(1-(1-d)**2).astype(F),1.3)*h
+def ring(c,w,h): return h*np.sqrt(np.clip(1-((RR-c)/w)**2,0,1))
+_g=np.clip(LG[...,:3],0,1)**F(1/2.2); _c=cv2.bilateralFilter(_g.astype(F),9,.08,5); LG=np.dstack([_c**2.2,al]).astype(F); lum=cv2.cvtColor(_c.astype(F),cv2.COLOR_BGR2GRAY); hsv=cv2.cvtColor(_c.astype(F),cv2.COLOR_BGR2HSV)
+CHR=np.clip(1-np.abs(RR-461)/13,0,1); CHR=np.clip(CHR*4,0,1); CH2=np.clip((1-np.abs(RR-331)/9)*4,0,1)          # 바깥 · 안쪽 금속 고리
+band=(RR>342)&(RR<447); art=RR<321
+LET=((lum>.45)&band).astype(F); MET=((lum>.60)&(hsv[...,1]<.2)&art).astype(F); RED=((hsv[...,1]>.6)&(hsv[...,2]>.6)&art).astype(F); SUIT=((hsv[...,1]>.2)&(hsv[...,1]<=.6)&(lum>.3)&art).astype(F); BLK=((lum<.12)&art).astype(F)
+hgt=dome(LET,9,11)+dome(MET,10,9)+dome(RED,9,6)+dome(SUIT,14,5)+dome(BLK,26,11)+ring(461,13,20)+ring(331,10,13)
+hgt=G(hgt.astype(F),.9); gx=cv2.Sobel(hgt,cv2.CV_32F,1,0,ksize=3)/8; gy=cv2.Sobel(hgt,cv2.CV_32F,0,1,ksize=3)/8; nz=1/np.sqrt(1+(gx*1.25)**2+(gy*1.25)**2); NX,NY=-gx*1.25*nz,-gy*1.25*nz
+SHD=np.exp(-np.clip(G(hgt,9)-hgt,0,9)*.10)          # 도드라진 것 둘레의 옅은 그늘
+MM=np.clip(CHR+CH2+G(LET,.8)+G(MET,.8)*.55,0,1)*al; ENA=np.clip(1-MM,0,1)*al
+def env(rx,ry):                   # 비치는 둘레: 위는 밝은 조명 두 줄, 가운데는 어둡고, 아래는 불빛
+    y=-ry; sky=.03+1.15*np.exp(-((y-.62)/.20)**2)+.55*np.exp(-((y-.12)/.07)**2)+.25*np.clip(y,0,1); side=.55*np.exp(-((rx+.62)/.16)**2)+.30*np.exp(-((rx-.70)/.12)**2); o=(sky+side)[...,None]*np.array([1.05,1.0,.95],F); return o+(np.exp(-((y+.62)/.28)**2)*.75)[...,None]*np.array([.06,.36,1.0],F)
 def face(phi,th,sweep):
-    """기울기에 따라 빛이 달라지는 앞면"""
-    lx,ly,lz=-.52-phi*1.5,-.62+th*1.2,.62; n=np.sqrt(lx*lx+ly*ly+lz*lz); lx,ly,lz=lx/n,ly/n,lz/n; d=NX*lx+NY*ly+nz*lz; hx,hy,hz=lx,ly,lz+1; n=np.sqrt(hx*hx+hy*hy+hz*hz); sp=np.clip((NX*hx+NY*hy+nz*hz)/n,0,1)**46
-    o=LG[...,:3]*(.42+1.02*np.clip(d,0,1.2))[...,None]*(1+.03*BR)[...,None]
-    o+=(np.clip(sp,0,1)*(.10+.40*lum+.35*RIMM)*al)[...,None]*np.array([.80,.90,1.0],F)*.75
-    u=(xx-CX)*.86+(yy-CY)*.5; g=np.exp(-((u-sweep)/70)**2)+.5*np.exp(-((u-sweep+150)/22)**2); o+=(g*al*(.05+.30*lum+.30*RIMM))[...,None]*np.array([.75,.9,1.],F)
-    return np.dstack([o,al]).astype(F)
+    """기울기에 따라 반사가 미끄러지는 앞면"""
+    nx=NX*np.cos(phi)+nz*np.sin(phi); n3=nz*np.cos(phi)-NX*np.sin(phi); ny=NY*np.cos(th)-n3*np.sin(th); n3=n3*np.cos(th)+NY*np.sin(th); k=2*np.clip(n3,0,1); rx,ry=nx*k*.98,ny*k*.98
+    lx,ly,lz=-.50,-.62,.60; d=np.clip(nx*lx+ny*ly+n3*lz,0,1); hx,hy,hz=lx,ly,lz+1; n=np.sqrt(hx*hx+hy*hy+hz*hz); q=np.clip((nx*hx+ny*hy+n3*hz)/n,0,1); fx,fy,fz=np.sin(phi),-np.sin(th)*np.cos(phi),np.cos(phi)*np.cos(th); q0=max((fx*hx+fy*hy+fz*hz)/n,0); sp=np.clip(q**60-.94*q0**60,0,1); d=np.clip(d+.60-(fx*lx+fy*ly+fz*lz),0,1.1); base=LG[...,:3]
+    met=np.clip(env(rx,ry),0,2.2)*(.30+.85*np.maximum(base.mean(2),.35*(CHR+CH2)))[...,None]+base*(.42*(1-np.clip(CHR+CH2,0,1))+.10)[...,None]; ena=base*(.52+.85*d)[...,None]+(sp*.55)[...,None]*np.array([.85,.95,1.],F)
+    gl=np.clip(1-((xx-CX+R0*.18+phi*520)**2/(R0*1.02)**2+(yy-CY+R0*.98)**2/(R0*.92)**2),0,1)**.5*np.clip((RR<446)*1.,0,1); ena+=(G(gl.astype(F),5)*.030)[...,None]*np.array([1.,.95,.9],F)      # 매끈한 유리질 윗면 반사
+    o=(met*MM[...,None]+ena*ENA[...,None])*(.45+.55*SHD)[...,None]
+    u=(xx-CX)*.86+(yy-CY)*.5; g=np.exp(-((u-sweep)/60)**2)+.45*np.exp(-((u-sweep+130)/18)**2); o+=(g*al*(.05+.55*MM))[...,None]*np.array([.80,.92,1.],F)
+    return np.dstack([np.maximum(o,0),al]).astype(F)
 def rmat(phi,th): c,s=np.cos(phi),np.sin(phi); C,S=np.cos(th),np.sin(th); return np.array([[1,0,0],[0,C,-S],[0,S,C]])@np.array([[c,0,s],[0,1,0],[-s,0,c]])
 D=1500.
 def proj(P,M,cx,cy,s): Q=np.asarray(P)@M.T; k=D/(D-Q[...,2]); return np.stack([cx+Q[...,0]*k*s,cy+Q[...,1]*k*s],-1)
@@ -26,9 +38,9 @@ def warp(L,M,z,cx,cy,s,mir,shape):
 _b={}
 def coin(shape,cx,cy,s,phi,th,sweep):
     """두께 있는 메달. 돌려준 값 = 곱해진 색+투명도"""
-    M=rmat(phi,th); T=40.; front=(M@np.array([0,0,1.]))[2]>0; f=face((phi+np.pi/2)%np.pi-np.pi/2,th,sweep); f=cv2.GaussianBlur(f,(0,0),.36/s) if s<.8 else f
+    M=rmat(phi,th); T=62.; front=(M@np.array([0,0,1.]))[2]>0; f=face((phi+np.pi/2)%np.pi-np.pi/2,th,sweep); f=cv2.GaussianBlur(f,(0,0),.36/s) if s<.8 else f
     zs=np.linspace(-T/2,T/2,int(max(6,T*s*1.6))); zs=zs if front else zs[::-1]; out=np.zeros((*shape,4),F); e=np.dstack([al,al,al,al]); e=cv2.GaussianBlur(e,(0,0),.36/s) if s<.8 else e
-    ang=np.arctan2(yy-CY,xx-CX); a0=np.arctan2(-.62,-.52); w=(.05+.60*np.clip(np.cos(ang-a0),0,1)**2+.10*(np.sin(ang*90)>0)+.22*np.clip(np.cos(ang-a0-2.6),0,1)**6); edge=(e*np.dstack([w*.80,w*.90,w,np.ones_like(w)])).astype(F)
+    ang=np.arctan2(yy-CY,xx-CX); a0=np.arctan2(-.62,-.52); w=(.06+.75*np.clip(np.cos(ang-a0),0,1)**2+.05+.22*np.clip(np.cos(ang-a0-2.6),0,1)**6); edge=(e*np.dstack([w*.80,w*.90,w,np.ones_like(w)])).astype(F)
     for i,z in enumerate(zs[:-1]): k=1.15 if i%len(zs) in(0,len(zs)-2) else 1.; L=warp(edge,M,z,cx,cy,s,not front,shape); out=out*(1-L[...,3:])+L*F([k,k,k,1])
     L=warp(f,M,zs[-1],cx,cy,s,not front,shape); return out*(1-L[...,3:])+L
 AMB=np.array([.06,.42,1.45],F); WHT=np.array([.55,.80,1.05],F)
