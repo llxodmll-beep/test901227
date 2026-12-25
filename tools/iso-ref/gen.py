@@ -141,13 +141,13 @@ def item(sid, kicker, title, src, what, rows, fixed, band, notes, fit="cover", i
         return D.slide(sid, els, D.light_bg(n), notes)
     return f
 
-def section(sid, k, title, sub, src, notes=""):
+def section(sid, k, title, sub, src, notes="", fit="cover"):
     def f(n, total):
         els = D.chrome(n, total, "소방 레퍼런스 · 입체 미니어처 그림체")
         els += [D.T("sk", 110, 300, 400, 150, k, fs=140, color=ORG, weight=800, lh=1.0, anim="rise"),
                 D.T("st", 110, 470, 800, 100, title, fs=76, color=NAVY, weight=800, lh=1.15, anim="blur", dur=0.6),
                 D.T("ss", 110, 596, 800, 150, sub, fs=34, color=INK, weight=600, lh=1.4, anim="rise", delay=0.2)]
-        els += pic("sp", 960, 232, 850, 640, src)
+        els += pic("sp", 960, 232, 850, 640 if fit == "cover" else 498, src, fit=fit)
         return D.slide(sid, els, D.light_bg(n), notes, tr="zoom")
     return f
 
@@ -461,9 +461,12 @@ def grid(sid, kicker, title, cells, cols, band, notes, fit="cover", tip=None):
         gap = 20; cw = (1700 - gap * (cols - 1)) / cols; ch = 632 if rows == 1 else 306
         els = base(n, total, kicker, title)
         for i, (src, nm, kw) in enumerate(cells):
+            kw = dict(kw); dark = kw.pop("dark", 0)
             x = 110 + (i % cols) * (cw + gap); y = 232 + (i // cols) * (ch + gap)
             o = dict(fit=fit, delay=0.05 * i); o.update(kw)
-            els += pic("g", x, y, cw, ch, src, nm, **o)
+            q = pic("g", x, y, cw, ch, src, nm, **o)
+            if dark: q.insert(1, D.S("gd", x + 10, y + 10, cw - 20, ch - 74, "#2B3A55", radius=10, delay=0.05 * i))
+            els += q
         if tip:
             i = len(cells); x = 110 + (i % cols) * (cw + gap); y = 232 + (i // cols) * (ch + gap)
             els += [D.S("gu", x, y, cw, ch, PALE, radius=18, stroke=LINE, sw=2, anim="rise"),
@@ -514,11 +517,11 @@ def s_kfig(n, total):
     els += D.band("b", "정면으로 선 한 장이면 된다 — 걷는 인물 기능이 다리를 번갈아 든다", 1)
     return D.slide("k-fig", els, D.light_bg(n), "[그림] 02의 「복장 여덟」(obj-p-*)에서 받침을 지운 투명 조각(media/iso/fig-*-b.png, 높이 600). 처음 판(fig-*.png)은 장화 · 반사띠가 반쯤 비쳐서 메운 판(-b)을 새로 만들었다(tools/iso-ref/figfix.py). 구급대원만 25장 복장의 조각(fig-medic.png · tools/iso-ref/medic.py).\n[쓰는 법] 그림 요소에 걷는 인물(walk)을 켜고 길 따라 움직이면, 움직이는 동안 다리를 번갈아 든다.\n[한계] 다리 관절까지 굽는 걸음은 아니다 — 옆모습 · 뒷모습 그림에는 어색하다(TAESTEP 스킬 문서).")
 D.add(grid("k-fig2", "07 조각 · 인물", "장면 속 인물 아홉 — 뒷모습 · 옆모습은 장면에서 오렸다",
-    [(MM + "firstin-s-cmdr.png", "지휘관 · 뒷모습", {}), (MM + "firstin-s-cmdr2.png", "지휘관 · 무전", {}), (MM + "firstin-fig-cmd.png", "지휘관 · 큰 판", {}), (MM + "firstin-s-c1.png", "대원 · 걷는 중 ①", {}), (MM + "firstin-s-c2.png", "대원 · 걷는 중 ②", {}),
+    [(MM + "firstin-s-cmdr.png", "지휘관 · 뒷모습", {}), (MM + "firstin-s-cmdr2.png", "지휘관 · 무전", {}), (MM + "firstin-fig-cmd.png", "지휘관 · 큰 판", {}), (M + "fig-walk1.png", "대원 · 걷는 중 ①", {}), (M + "fig-walk2.png", "대원 · 걷는 중 ②", {}),
      (MM + "firstin-s-ffs.png", "대원 · 선 자세", {}), (MM + "firstin-s-ffs2.png", "대원 · 용기 착용", {}), (MM + "firstin-s-ffs3.png", "대원 · 걷기 짝", {}), (MM + "firstin-s-pilot.png", "드론 조종자", {})], 5,
     "장면 속 사람을 바꿀 때 — 같은 각도의 조각으로 바꿔야 발이 땅에 붙는다",
-    FI + "\n[주의] 장면에서 오린 조각은 작다(높이 170~330px). 장면과 같은 크기로만 쓴다.\n[쓰는 법] 「대원 · 걷기 짝」은 다음 장의 걷기 여덟 걸음과 같은 사람 · 같은 크기다 — 멈출 때 이 조각으로 바꾼다.", fit="contain",
-    tip="<b>주의</b><br>장면에서 오린 작은 조각이다. 크게 키우면 흐려진다 — 장면 속 크기 그대로 쓴다."))
+    FI + "\n[주의] 장면에서 오린 조각은 작다(높이 170~330px). 장면과 같은 크기로만 쓴다. 「걷는 중 ①②」만 원본 장면에서 다시 오리고 화질을 올린 판(fig-walk1 · 2.png · tools/iso-ref/walkfix.py)이라 두세 배 키워도 된다.\n[쓰는 법] 「대원 · 걷기 짝」은 다음 장의 걷기 여덟 걸음과 같은 사람 · 같은 크기다 — 멈출 때 이 조각으로 바꾼다.", fit="contain",
+    tip="<b>주의</b><br>장면에서 오린 작은 조각이다. 크게 키우면 흐려진다. 「걷는 중」 두 칸만 다시 오려 키워도 된다."))
 D.add(grid("k-walk", "07 동작 · 걷기", "걷기는 여덟 걸음 — 선 자세에서 시작해 한 걸음씩",
     [(M + "walk3b-%d.png" % i, "선 자세" if i == 0 else "걸음 %d" % i, {}) for i in range(9)], 9,
     "선 자세 1 + 걸음 8 = 한 줄 그림 한 장 — 차례로 넘기면 걷는다",
@@ -540,8 +543,91 @@ D.add(grid("k-icon", "07 조각 · 아이콘", "입체 아이콘 아홉 — 도�
 D.add(grid("k-more", "07 조각 · 그 밖", "오려 두고 아직 안 쓴 열 컷 — 화재 5 · 다수사상자 5",
     [(M + k + ".jpg", nm, {}) for k, nm in [("c-cmdr-radio", "지휘관 무전"), ("c-house", "옆 건물"), ("c-pump-b", "펌프차 · 뒤"), ("c-stow", "장비 싣기"), ("c-tank", "물탱크차"),
      ("e-ambrow", "구급차 대열"), ("e-bus", "전도 버스"), ("e-kit", "구급 장비"), ("e-tarps", "분류 방수포"), ("e-walk", "걸어 나오는 경상자")]], 5,
-    "앞 장들에 못 실은 조각도 여기 모았다 — 보관함에 있는 미니어처는 이것이 전부다",
+    "앞 장들에 못 실은 조각도 여기 모았다 — 시간대 · 움직임 판은 08에 모았다",
     "[그림] 06 장면 6컷과 05 버스 사고 4컷에서 오려 낸 것 가운데 앞 장에 쓰지 않은 것(media/iso/c-*.jpg · e-*.jpg).\n[기준일] 2026-12-25 그림 보관함 기준 — 그 뒤 들어온 그림은 정기 보완 때 더한다."))
+
+# ═════════ 08 평가실 · 저녁 · 움직임 — 빠져 있던 미니어처 모두(2026-12-25 사용자 요청 "평가관과 평가자 구획해 놓은 것도 · 모든 결과물은 담아") ═════════
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import allpics as AP
+T8 = "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] "
+def cells(g): return [(AP.t(s), nm, {}) for s, nm in g]
+def org(*gs): return T8 + " · ".join("%s = %s" % (nm, s) for g in gs for s, nm in g)
+def g8(sid, k, title, g, cols, band, more="", **kw): D.add(grid(sid, "08 " + k, title, cells(g), cols, band, org(g) + ("\n" + more if more else ""), **kw))
+D.add(section("sec-r", "08", "평가실 · 저녁 · 움직임", "평가실 두 칸 — 평가받는 사람과 평가관<br>주택가 낮 · 저녁, 운전실 시점, 움직이는 조각", MM + "firstin-g-evalroom2.jpg", fit="contain"))
+@D.add
+def r_room(n, total):
+    els = base(n, total, "08 평가실", "평가실은 두 칸이다 — 벽 하나로 평가받는 사람과 평가관을 나눈다")
+    els += [D.S("im", 110, 232, 1080, 640, WHITE, radius=18, stroke=LINE, sw=2), D.I("im", 120, 242, 1060, 596, MM + "firstin-g-evalroom2.jpg", fit="cover", radius=10, anim="zoom", dur=0.6)]
+    rows = [("왼쪽 칸", ORG, "평가받는 사람", "혼자 서서 무전기로 지휘한다.<br>큰 화면 · 마이크 · 상황판 · 펜"),
+            ("오른쪽 칸", NAVY, "평가관 3명", "나란히 앉아 기록한다.<br>화면 3대 · 기록판 3개"),
+            ("가운데", TEAL, "벽", "서로 얼굴을 보지 않는다.<br>목소리로만 묻고 답한다")]
+    for i, (tg, col, h, b) in enumerate(rows):
+        y = 232 + i * 217
+        els += [D.S("rc", 1220, y, 590, 206, WHITE, radius=18, stroke=LINE, sw=2, step=i, anim="rise"), D.tag("rt", 1246, y + 24, 150, tg, fill=col, step=i, anim="rise"),
+                D.T("rh", 1414, y + 16, 380, 56, h, fs=34, color=NAVY, weight=800, valign="middle", lh=1.2, step=i, anim="rise"), D.T("rb", 1246, y + 86, 544, 104, b, fs=28, color=INK, lh=1.4, step=i, anim="fade")]
+    els += D.band("b", "평가 장면을 새로 그릴 때는 이 두 칸을 그대로 쓴다 — 사람 수와 벽을 바꾸지 않는다", 3)
+    return D.slide("r-room", els, D.light_bg(n), "[클릭 1 · 2] 오른쪽 칸 · 벽 [클릭 3] 결론.\n[그림] media/firstin-g-evalroom2.jpg(1672×941) — 「실기평가표 해설」 49장(⑤ 질의응답)에 쓴 판.\n[용어] 그 교안에서 왼쪽은 「선착대장 — 혼자」, 오른쪽은 「평가관 3명 — 다른 칸」이다. 벽으로 나눠 서로 얼굴을 보지 않는다(상호 블라인드)는 것도 그 교안의 노트에서 옮겼다.\n[주의] 등판은 「119」만 있다 — 기준 사진의 작은 「소방」 글자는 없다.\n[확인 필요] 실제 평가실의 모습 · 평가관 자리는 운영기관마다 다를 수 있다(교육용 그림).")
+D.add(grid("r-rooms", "08 실내 배경", "실내 다섯 컷 — 평가실 · 훈련실 · 상황실 · 병원",
+    [(M + "t-qa.jpg", "평가실 한 칸 · 낮 화면", {}), (M + "t-qa-d.jpg", "평가실 한 칸 · 저녁 화면", {}), (M + "t-xvr-room.jpg", "XVR 훈련실", {}),
+     (MM + "firstin-g-control2.jpg", "119종합상황실", {}), (M + "mci-hospital-soft.webp", "병원 응급실 앞", {})], 3,
+    "실내는 벽 두 면을 덜어 낸 상자로 그린다 — 안이 한눈에 보인다",
+    "[그림] media/firstin-g-qa.jpg · firstin-g-qa-d.jpg · iso/x-xvr-room.jpg · firstin-g-control2.jpg · iso/mci-hospital-soft.webp(다수사상자 교안 미니어처 판 4장).\n[판단] 평가실은 한 칸 판보다 앞 장의 두 칸 판이 나중 것이다.",
+    tip="<b>평가실 두 판</b><br>한 칸 판은 평가관과 평가받는 사람이 같은 방에 있다. 칸을 나눈 앞 장의 그림이 나중 판이다.", fit="contain"))
+NN = "[판] 같은 장면을 시간대별로 만들었다: 낮(-n) → 해 질 녘(-d) → 저녁 · 구급차와 임시의료소까지(-e → -h → -i). 넓게 본 판은 -nw · -w-f."
+g8("r-day1", "주택가 · 낮 ①", "주택가 배경 낮 ① — 빈 거리에서 임무 지시까지", AP.DAY1, 4, "빈 거리 하나에 차와 사람을 차례로 얹어 여덟 장면을 만들었다", NN)
+g8("r-day2", "주택가 · 낮 ②", "주택가 배경 낮 ② — 차량 도착에서 정리까지", AP.DAY2, 4, "카메라를 움직이지 않는다 — 그래서 앞뒤 장면이 이어진다", NN)
+g8("r-wide1", "넓은 구도 ①", "넓은 구도 ① — 동네가 화면 끝까지 채워진 판", AP.WIDE1, 4, "빈 바탕이 싫은 전면 장에는 끝까지 채운 판을 쓴다", NN)
+g8("r-wide2", "넓은 구도 ②", "넓은 구도 ② — 받침 위에 올린 여섯 컷, 그 밖의 두 컷", AP.WIDE2, 4, "글을 함께 놓을 장에는 받침 판 — 빈 하늘이 글 자리다", NN)
+D.add(grid("r-w2", "08 동네 전체", "동네 전체 네 컷 — 현장이 어디인지 먼저 보여 준다", [(a, b, {}) for a, b, _ in cells(AP.W2)], 2, "첫 장은 넓게, 다음 장은 가까이 — 위치를 알려 주고 들어간다", org(AP.W2)))
+g8("r-dusk1", "해 질 녘 ①", "해 질 녘 ① — 불빛이 살아나는 시간", AP.DUSK1, 4, "저녁 판에서는 창문 불빛과 불이 먼저 눈에 들어온다", NN)
+g8("r-dusk2", "해 질 녘 ②", "해 질 녘 ② — 차량 도착에서 정리까지", AP.DUSK2, 4, "낮 판과 구도가 같다 — 낮에서 저녁으로 바꿔 보여 줄 수 있다", NN)
+g8("r-dusk3", "해 질 녘 ③", "해 질 녘 ③ — 가까이 본 네 컷, 넓게 본 네 컷", AP.DUSK3, 4, "같은 순간을 가까이와 넓게 — 장을 넘기며 다가가는 효과에 쓴다", NN)
+OLD = "[앞 판] 구급차를 고치기 전 판(-e, 일부 -h)도 보관함에 남아 있다. 화면에는 장면마다 가장 나중 판만 실었다."
+g8("r-eve1", "저녁 완성판 ①", "저녁 완성판 ① — 뒤로 갈수록 구급차 · 임시의료소가 는다", AP.EVE1, 4, "저녁 장면은 이 판을 먼저 쓴다 — 장면마다 가장 나중에 고친 것이다", NN + "\n" + OLD)
+g8("r-eve2", "저녁 완성판 ②", "저녁 완성판 ② — 단면에서 정리까지, 넓은 구도", AP.EVE2, 4, "지휘 장면부터는 구급차와 임시의료소가 늘 같은 자리에 있다", NN + "\n" + OLD)
+g8("r-eve3", "저녁 완성판 ③", "저녁 완성판 ③ — 가까이 본 다섯 컷", AP.EVE3, 3, "글을 얹는 전면 장에는 가까운 판이 맞다", OLD,
+   tip="<b>고르는 순서</b><br>① 저녁 완성판 ② 해 질 녘 ③ 낮.<br>한 교안 안에서는 시간대를 섞지 않는다.")
+def vid(p, x, y, w, h, src, nm, i):
+    a = AP.t(src, "mp4")
+    return [D.S(p, x, y, w, h, WHITE, radius=18, stroke=LINE, sw=2, delay=0.05 * i), D.I(p, x + 10, y + 10, w - 20, h - 74, a[:-4] + "-p.jpg", vsrc=a, fit="cover", radius=10, anim="fade"),
+            D.T(p, x + 10, y + h - 58, w - 20, 50, nm, fs=28, color=NAVY, weight=800, align="center", valign="middle", lh=1.1, anim="fade", delay=0.05 * i)]
+@D.add
+def r_pov(n, total):
+    els = base(n, total, "08 운전실 시점", "운전실에서 본 여섯 컷 — 출동부터 현장 도착까지"); cw, ch, g = 553.3, 306, 20
+    c = [(a, b) for a, b, _ in cells(AP.POV)] + [(AP.t("firstin-o-cab.png"), "운전실 앞 유리 틀")]
+    for i, (s, nm) in enumerate(c): els += pic("g", 110 + (i % 3) * (cw + g), 232 + (i // 3) * (ch + g), cw, ch, s, nm, delay=0.05 * i, fit="contain" if "cab" in s else "cover")
+    for i, (s, nm) in ((4, ("firstin-v-povgo.mp4", "영상 · 달리는 길")), (5, ("firstin-v-povarr.mp4", "영상 · 현장 도착"))): els += vid("v", 110 + (i % 3) * (cw + g), 232 + (i // 3) * (ch + g), cw, ch, s, nm, i)
+    els += D.band("b", "앞 유리 틀은 한 장, 바깥 풍경만 바꾼다 — 그래서 달리는 것처럼 보인다", 1)
+    return D.slide("r-pov", els, D.light_bg(n), org(AP.POV) + " · 운전실 앞 유리 틀 = firstin-o-cab.png · 달리는 길 = firstin-v-povgo.mp4(반복) · 현장 도착 = firstin-v-povarr.mp4(원래는 한 번 재생).\n[화면] 영상 두 칸은 저절로 돌고 소리가 없다.")
+@D.add
+def r_vid(n, total):
+    els = base(n, total, "08 영상", "움직이는 표지 · 장면 다섯 — 카메라가 돌고, 불길이 인다"); cw, ch, g = 553.3, 306, 20
+    c = [("firstin-cover.mp4", "표지 · 처음 판"), ("firstin-cover-c.mp4", "표지 · 보강판"), ("firstin-cover-d.mp4", "표지 · 글 자리 비움"), ("mbrief/opening-icc-fire.mp4", "화염 속 지휘관")]
+    for i, (s, nm) in enumerate(c): els += vid("v", 110 + (i % 3) * (cw + g), 232 + (i // 3) * (ch + g), cw, ch, s, nm, i)
+    els += pic("g", 110 + cw + g, 232 + ch + g, cw, ch, AP.t("firstin-s-view360.webp"), "드론 360도 영상", fit="contain") + pic("g", 110 + 2 * (cw + g), 232 + ch + g, cw, ch, MM + "firstin-cover-b.jpg", "표지 · 생성 그림(정지)")
+    els += D.band("b", "표지는 한 번 재생하고 멈춘다 — 본문에서는 작은 칸에서만 돌린다", 1)
+    return D.slide("r-vid", els, D.light_bg(n), T8 + " · ".join("%s = %s" % (b, a) for a, b in c) + " · 드론 360도 영상 = firstin-s-view360.webp · 표지 정지 그림 = firstin-cover-b.jpg.\n[화면] 이 장은 보기용이라 영상이 모두 반복된다. 소리 없음.")
+D.add(grid("r-fig", "08 인물 조각", "새로 오린 인물 여덟 — 앞모습 · 진입 자세 · 방수조", [(a, b, {}) for a, b, _ in cells(AP.FIG)], 4, "장면 속 인물은 이 여덟을 먼저 쓴다 — 앞의 뒷모습 조각보다 또렷하다", org(AP.FIG), fit="contain"))
+D.add(grid("r-figd", "08 인물 조각 · 저녁", "저녁 색 인물 열둘 — 저녁 배경에 얹어도 떠 보이지 않는다", [(a, b, {}) for a, b, _ in cells(AP.FIGD)], 6, "배경이 저녁이면 사람도 저녁 색으로 — 낮 조각을 그대로 얹지 않는다", org(AP.FIGD), fit="contain"))
+def walks(sid, title, g, band):
+    @D.add
+    def f(n, total):
+        els = base(n, total, "08 걷기 컷", title); rh = 640 / ((len(g) + 1) // 2)
+        for i, (s, nm) in enumerate(g):
+            x = 110 + (i % 2) * 860; y = 232 + (i // 2) * rh; h = rh - 14
+            els += [D.S("w", x, y, 840, h, WHITE, radius=18, stroke=LINE, sw=2, delay=0.05 * i), D.T("wt", x + 20, y, 190, h, nm, fs=28, color=NAVY, weight=800, valign="middle", lh=1.2, anim="fade", delay=0.05 * i),
+                    D.I("wi", x + 214, y + 8, 612, h - 16, AP.t(s), fit="contain", radius=0, anim="wipe", dur=0.8, delay=0.1 * i)]
+        els += D.band("b", band, 1)
+        return D.slide(sid, els, D.light_bg(n), org(g) + "\n[쓰는 법] 한 줄 그림 한 장을 이미지 요소에 넣고 걷기(walk · sheet)를 켜면 길을 따라 걷는다. 칸 수 - 1 이 sheet 값이다(9칸 → 8, 5칸 → 4).")
+walks("r-walk", "걷기 컷 여덟 줄 — 지휘관 · 진압 · 구조 · 진입 · 계단", AP.WALK, "한 줄이 한 사람의 걸음이다 — 이 한 장만 넣으면 길을 따라 걷는다")
+walks("r-walkd", "걷기 컷 저녁 여섯 줄 — 저녁 장면에서 걷는 사람", AP.WALKD, "낮 컷과 걸음이 같다 — 시간대만 바꿔 끼운다")
+D.add(grid("r-car", "08 차량 · 장비 조각", "차량과 장비 열 — 투명 조각이라 어디든 얹는다", [(a, b, {}) for a, b, _ in cells(AP.CAR)], 5, "장면에 하나씩 더한다 — 구급차 · 의료소 · 이착륙장이 자리를 잡는다", org(AP.CAR), fit="contain"))
+g8("r-lens", "확대 · 조명", "확대 그림 넷, 조명이 비춘 자리 다섯, 건물 윗부분 하나", AP.LENS, 5, "작아서 안 보이는 것은 확대 그림으로, 봐야 할 곳은 조명으로 알려 준다", "[쓰는 법] 「조명」 다섯은 저녁 장면 위 같은 자리에 겹치면 그곳만 밝아진다. 건물 윗부분은 드론을 가리는 덮개다.")
+D.add(grid("r-move", "08 움직이는 조각", "저절로 움직이는 조각 열 — 불 · 연기 · 물 · 드론", [(a, b, dict(dark=any(q in a for q in ("water", "spot", "orbit", "debris")))) for a, b, _ in cells(AP.MOVE)], 5, "그림 위에 얹기만 하면 움직인다 — 한 장에 둘까지만 쓴다",
+    org(AP.MOVE) + "\n[앞 판] firstin-s-flamea · smokea · sup1 · mon · orbit · orbit2.webp 는 고치기 전 판이라 화면에 싣지 않았다.\n[판단] 「한 장에 둘까지」는 눈이 흩어지지 않게 하려는 내 의견이다.", fit="contain"))
+D.add(grid("r-icon", "08 아이콘", "입체 아이콘 열둘 — 통제단 일곱 반 · 별 · 차량", [(a, b, {}) for a, b, _ in cells(AP.ICON)], 6, "조직도 칸 머리에 하나씩 — 반 이름을 읽기 전에 알아본다", org(AP.ICON) + "\n[그림] 「긴급구조통제단」 교안과 다수사상자 교안에서 만든 것.", fit="contain"))
+D.add(grid("r-menu", "08 메뉴 그림", "앱 메뉴 입체 그림 — 윗줄이 지금 판, 아랫줄이 처음 판", [("ts/art/mini-%s-r.webp" % k, nm, {}) for k, nm in AP.MENU] + [("ts/art/mini-%s-%s.webp" % (k, "b" if k in ("indoor", "note") else "a"), nm, {}) for k, nm in AP.MENU], 10,
+    "색은 회색 · 흰색 · 주황 셋뿐 — 그래서 열 개가 한 세트로 보인다", "[그림] taestep/ts/art/mini-*-r.webp(지금 메뉴에 쓰는 판) · mini-*-a · -b.webp(처음 판). 돌아가는 판은 spin-*.webp(한 줄 그림 25칸)로 앱에서만 쓴다.", fit="contain"))
 
 # ═════════ 지시문 · 금지 · 점검 ═════════
 @D.add
