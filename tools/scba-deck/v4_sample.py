@@ -3,7 +3,8 @@
 색: 레퍼런스 010 「현장 마감」(#17181A · #ECE9E2 · #B9B4AA · #E8A45C · #F2705F) / 글자 크기 5단계 96·54·40·30·24(011) /
 숫자 글꼴 Bebas Neue(011 조합 13) / 평면 도식(017 · 013: 입체 · 그림자 없음) / 위쪽 메뉴 줄 + 모핑(004).
 쓰기: python3 tools/scba-deck/v4_sample.py   (V4 가 없으면 V3 에서 새로 만들고, 있으면 5장만 V3 에서 다시 만든다)"""
-import json, re, colorsys, datetime
+import json, re, colorsys, datetime, sys
+# 2026-12-25 V4 가 최종본이 됐다. 이 도구는 V3 에서 V4 를 통째로 다시 만들므로 그 뒤 고친 V4 내용이 사라진다 — --force 없이는 돌지 않는다.
 D = 'taestep/decks/'
 V3 = D + '공기호흡기 착용 이론 · 실습 (소방안전관리자 120분) V3.json'
 N4 = '공기호흡기 착용 이론 · 실습 (소방안전관리자 120분) V4'
@@ -157,6 +158,7 @@ NOTE = '[V4] 레퍼런스 처방 적용 — 색 「현장 마감」(010) · 글�
 NOTE_P = '[V4] 사진 · 영상 장 — 그림 · 구도 · 문구는 V3 그대로, 글자 색(현장 마감) · 숫자 글꼴 · 위쪽 메뉴 줄만 맞춤(2026-12-25)'
 
 def main():
+    if '--force' not in sys.argv: sys.exit('V4 는 최종본입니다. 이 도구는 V4 를 V3 에서 다시 만들어 덮어씁니다. 정말 필요하면 사용자에게 먼저 묻고 --force 로 돌리세요.')
     v3 = json.load(open(V3, encoding='utf-8'))
     try: d = json.load(open(V4, encoding='utf-8'))
     except FileNotFoundError:
