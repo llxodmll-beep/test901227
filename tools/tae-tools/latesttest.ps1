@@ -226,8 +226,17 @@ Remove-Item (Join-Path $data 'update.log') -ErrorAction SilentlyContinue
 Start-Process $app -ArgumentList '--crashtest-ui'; Start-Sleep 3
 $pid0 = @(Main | ForEach-Object { $_.Id })
 $box = $false; $seen = @()
-for ($i = 0; $i -lt 24; $i++) { if ([LT]::FindWindow('#32770', 'TAE 업무 도구') -ne [IntPtr]::Zero) { $box = $true }; $seen += ('' + ($i / 2) + 's:' + ((Main | ForEach-Object { $_.Id }) -join ',')); Start-Sleep -Milliseconds 500 }
+$plog = @()
+for ($i = 0; $i -lt 24; $i++) {
+  if ([LT]::FindWindow('#32770', 'TAE 업무 도구') -ne [IntPtr]::Zero) { $box = $true }
+  $seen += ('' + ($i / 2) + 's:' + ((Main | ForEach-Object { $_.Id }) -join ','))
+  Get-CimInstance Win32_Process -Filter "Name like 'TaeTools%'" | ForEach-Object { $k = "$($_.ProcessId) parent=$($_.ParentProcessId) :: $($_.CommandLine)"; if ($plog -notcontains $k) { $plog += $k } }
+  Start-Sleep -Milliseconds 500
+}
+$plog | ForEach-Object { "  [ui error] seen proc $_" }
 "  [ui error] main pids over time: $($seen -join ' ')"
+Get-CimInstance Win32_Process | Where-Object { $_.Name -like 'TaeTools*' -or $_.Name -like 'Wer*' } | ForEach-Object { "  [ui error] proc $($_.ProcessId) parent=$($_.ParentProcessId) $($_.Name) :: $($_.CommandLine)" }
+Get-WinEvent -FilterHashtable @{ LogName = 'Application'; StartTime = (Get-Date).AddMinutes(-1) } -ErrorAction SilentlyContinue | Where-Object { $_.Message -match 'TaeTools' } | Select-Object -First 4 | ForEach-Object { "  [ui error] event $($_.Id) $($_.ProviderName): " + ($_.Message -replace '\s+', ' ').Substring(0, [Math]::Min(600, ($_.Message -replace '\s+', ' ').Length)) }
 "--- update.log (ui error) ---"; Get-Content (Join-Path $data 'update.log') -Encoding utf8 -ErrorAction SilentlyContinue
 $el = Get-Content (Join-Path $data 'error.log') -Raw -Encoding utf8 -ErrorAction SilentlyContinue
 $pid1 = @(Main | ForEach-Object { $_.Id })
