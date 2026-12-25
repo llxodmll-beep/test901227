@@ -493,7 +493,13 @@ def lens(src_, x, y, w, h, cap, to=None, col='#FF9A4D', **k):
 
 def spot(tag, **k):
     """드론 조명(38쪽 뒤로 이어짐): 비춘 자리는 밝은 그림이 드러나고, 드론은 옥상 높이에 떠 있다"""
-    return [oimg('s-lit-%s.webp' % tag, 900, 640, 1000, 435, **k), img('s-spot.webp', 380, 0, 910, 860, **k)]
+    return [oimg('s-lit-%s.webp' % tag, 900, 640, 1000, 435, **k), oimg('s-spot.webp', 731.25, 0, 1137.5, 1075, **k)]
+
+
+def monitor(x, y, w=170, live=False, **k):
+    """드론 영상송출장비(모니터 + 받침대) — 화면에 360도 영상이 나온다. x · y = 받침대 발 가운데(예전 그림 px)"""
+    h = w * 400 / 324.0
+    return oimg('s-monl.webp' if live else 's-mon.webp', x - w / 2, y - h, w, h, **k)
 
 
 # ── 단면 확대 그림(cutz) 안의 자리: 원래 그림 px → 확대 그림 px (tools/firstin-deck/cut/cutz.py 와 같은 값) ──
@@ -559,7 +565,10 @@ WSHOTS = ('sizeup', 'deploy', 'assign', 'request')   # 넓은 구도 판이 있�
 
 
 def plates_move(shot, n):
-    cam(shot in WSHOTS)
+    cam(shot in WSHOTS or shot == 'risk')
+    if shot == 'risk':      # 38장: 옥상 전체 · 드론 · 구조대상자가 화면 안에 들어오게 카메라를 위로(2026-12-25 사용자 요청)
+        global PX0, PSC, PY0
+        PX0, PSC, PY0 = -296, .74, 111
     try:
         return _opened(shot, _plates_move(shot, n))
     finally:
@@ -731,24 +740,24 @@ def _plates_move(shot, n):
         # 클릭 1: 드론이 이착륙장에서 떠올라 건물을 한 바퀴 돌고(약 8초), 옥상 높이에 멈춰 조명으로 옥상을 비춘다 → 지휘관 앞 화면에 옥상의 구조대상자가 보인다
         # 클릭 2: 조명이 건물 앞을 비추고 외장재 · 유리가 떨어져 부서진다. 클릭 3: 진입 금지 구역, 그 자리의 대원이 물러난다
         LT = 12.0
-        orb = img('s-orbit2.webp', 380, 0, 910, 860, step=1, delay=.4, dur=.3, exit=2)
-        man = oimg('s-roofman.png', 1272, 52, 78, 110, step=1, delay=LT, anim='fade')
+        orb = oimg('s-orbit3.webp', 731.25, 0, 1137.5, 1075, step=1, delay=.4, dur=.3, exit=2)
+        man = oimg('s-roofman2.png', 1202, 62, 102, 142, step=1, delay=LT, anim='fade')
         G1, G2 = (1165, 832), (1218, 840)
         cx, cy = 1050, 800
         away = [walker('ff4', (1170, 912), G1, step=3, delay=.4, flip=True), walker('ff4', (1224, 920), G2, step=3, delay=.7, flip=True)]
         return ([splate('entry')] + spot('entry', step=2, dur=.6)[:1] + [oimg('s-lz-d.png', 790, 902, 440, 184.6), oimg('s-lit-roof.webp', 1000, 0, 600, 240, step=1, delay=LT - .4, dur=.8), man]
                 + [crew(CM[0] + 35, CM[1], 'cm0')] + otag(CM[0] + 35, CM[1] - 100, '현장지휘관', exit=1)
                 + [crew(*G1, step=0, exit=3, exitAnim='none'), crew(*G2, step=0, exit=3, exitAnim='none')]
-                + otag(1140, 905, '드론 조종자', TEAL, side='l', step=1, exit=2) + otag(1310, 60, '옥상 구조대상자 1명', OR, step=1, delay=LT + .8, exit=2)
+                + otag(1140, 905, '드론 조종자', TEAL, side='l', step=1, exit=2) + otag(1251, 78, '옥상 구조대상자 1명', OR, step=1, delay=LT + .8, exit=2)
                 + [orb, spot('entry', step=2, dur=.4)[1]]
-                + lens('g-roof-r-d.jpg', 34, 96, 430, 300, '드론 영상 — 옥상 확인', to=pp((CM[0] + 35) / 19.2, (CM[1] - 40) / 10.8), step=1, delay=LT + 1.4, exit=2, kb='zoom-in', kbSpeed=1, kbAmt=.8)
+                + [monitor(1400, 972, step=1, delay=.3, dur=.3)] + lens('s-view360.webp', 960, 40, 470, 316, '드론 영상 — 360도 · 옥상층', to=pp(1478 / 19.2, 768 / 10.8), step=1, delay=.3, exit=2)
                 + [oimg('s-debris.webp', 850, 368, 420, 560, step=2, delay=.5, dur=.1)] + otag(1010, 560, '낙하물 — 외장재 · 유리', RED_, side='l', step=2, delay=.2, exit=3)
                 + ptag(66.6, 41, '연소 확대 징후', OR, side='r', step=2, delay=1.6, exit=3)
                 + [zone(cx, cy + 45, 190, 84, '217,52,43', step=3), ring(CM[0] + 35, CM[1] - 70, REDC, step=3)] + away + otag(cx, 800, '진입 금지', RED_, step=3, delay=.4))
     if shot == 'radio':
         C0 = (1327, 850)
         # 클릭 1: 지시(청록)가 가고 복창(주황)이 돌아온다. 클릭 3: 4층에서 우선순위보고(빨강)가 날아온다
-        return ([splate('cmd')] + spot('cmd') + ptag(*CMD, '현장지휘관', exit=1)
+        return ([splate('cmd')] + spot('cmd') + [monitor(1185, 975, live=True)] + ptag(*CMD, '현장지휘관', exit=1)
                 + [sig(C0, (1360, 690), '#2FB4C2', step=1, dur=.9, exit=2, exitAnim='fade'), sig((1360, 690), C0, OR, step=1, dur=.9, delay=1.5, exit=2, exitAnim='fade')]
                 + ptag(70.5, 61, '지시 → 복창', TEAL, step=1, exit=2)
                 + [ring(C0[0], C0[1], TEALC, r=70, step=2, exit=3)] + ptag(*CMD, '무전 통제 — 지휘관 중심', TEAL, step=2, exit=3)
@@ -773,8 +782,8 @@ def _plates_move(shot, n):
         out3 = splate('rescue', 3); out3['delay'] = T3
         o2 = dict(step=2, exit=3)
         cx, cy = pp(79, 90)
-        return ([splate('entry')] + spot('entry') + [oimg('s-roofman.png', 1272, 52, 78, 110), c1] + inside + ztag(1380, 262, '4층 구조대상자', OR, step=1, delay=1.4, exit=2)
-                + [splate('entry', 2)] + spot('entry', **o2) + [oimg('s-roofman.png', 1272, 52, 78, 110, **o2), oimg('s-ladder.png', 1420, 408, 110, 350, step=2, delay=.5, anim='rise', dur=.9), r1, r2]
+        return ([splate('entry')] + spot('entry') + [oimg('s-roofman2.png', 1202, 62, 102, 142), monitor(1130, 975, live=True, exit=1), c1] + inside + ztag(1380, 262, '4층 구조대상자', OR, step=1, delay=1.4, exit=2)
+                + [splate('entry', 2)] + spot('entry', **o2) + [oimg('s-roofman2.png', 1202, 62, 102, 142, **o2), monitor(1130, 975, live=True, **o2), oimg('s-ladder.png', 1420, 408, 110, 350, step=2, delay=.5, anim='rise', dur=.9), r1, r2]
                 + otag(1482, 560, '비상탈출로', TEAL, side='r', step=2, delay=1.4, exit=3) + otag(1190, 740, 'RIT — 구조대원 2명', RED_, side='l', step=2, delay=round(r2['dur'] + 1.1, 2), exit=3)
                 + lens('s-lens-ladder.jpg', 1150, 36, 280, 330, '복식사다리', to=pp(1487 / 19.2, 470 / 10.8), step=2, delay=2.2, exit=3)
                 + [splate('cutz2', 3)] + zfire(230, step=3, delay=.6) + [e1, e2, e3, e4] + ztag(1330, 372, '긴급탈출 — 계단으로 철수', RED_, step=3, delay=.8)
@@ -784,7 +793,7 @@ def _plates_move(shot, n):
         V = (1330, 965)
         hv = splate('handover', 1); hv['delay'] = 3.6
         lt = spot('hand', step=1, delay=3.6, dur=1.0)
-        e = [splate('entry')] + spot('entry') + [spr('van', *V, frm=along(V, 900, -.2), step=1, dur=3.4, ease='out', sfx='siren', sfxVol=.3, sfxDur=3.8), hv] + lt
+        e = [splate('entry')] + spot('entry') + [spr('van', *V, frm=along(V, 900, -.2), step=1, dur=3.4, ease='out', sfx='siren', sfxVol=.3, sfxDur=3.8), hv] + lt + [monitor(1150, 1032, 150, live=True, exit=1), monitor(1728, 921, 130, live=True, step=1, delay=3.6, dur=1.0)]
         e += ptag(90, 58, '지휘팀장 도착', RED_, step=1, exit=2, delay=4.4)
         e += otag(1545, 785, '대면 인수인계', OR, step=2, exit=3)
         e += otag(1590, 785, '지휘권 인수 — 빨간 헬멧', RED_, step=3)
@@ -807,7 +816,7 @@ MVNOTE = dict(
     deploy='클릭 2에 점선 원 세 개(위험구역 · 직전대기 · 자원대기소). 클릭 3에 후착 펌프차가 자원대기소로 들어온다. 클릭 5에 1선 펌프의 펌프실 문이 열리고 조작 대원이 서며, 물길이 차례로 이어진다: ① 소화전 → 중요 탱크(물탱크차), ② 중요 탱크 → 1선 펌프. 왼쪽 돋보기 두 개가 위에서부터 그 순서로 연결 자리를 크게 보여 준다(하늘색 = 물이 흐르는 표시).\n[확인 필요] 보수구 · 흡수구의 위치와 결합구 크기는 차량마다 다르다 — 우리 차량 기준으로 설명한다.',
     assign='클릭 1에 무전 점이 후착 펌프차로 날아가고 후착 진압대원 2명이 인접 건물 쪽(D방면)에 방수해 연소 확대를 막는다. 클릭 2에 결과 보고 점이 돌아온다.',
     request='왼쪽 위 = 119종합상황실 미니어처(무전을 받는 곳). 클릭 1 · 2에 현장지휘관의 무전 점이 상황실로 간다. 클릭 2 끝에 요청한 구급차 · 사다리차가 도착한 그림으로 넘어간다(약 3초 뒤).',
-    risk='클릭 1에 드론이 이착륙장에서 떠올라 건물을 한 바퀴 돌고(약 8초) 옥상 높이에 멈춰 조명으로 옥상을 비춘다. 이어 지휘관 앞에 드론 영상 화면이 떠 옥상의 구조대상자 1명을 보여 준다(시나리오의 둘째 구조대상자). 클릭 2에 조명이 건물 앞을 비추고 외장재 · 유리가 떨어져 부서진다. 클릭 3에 진입 금지 구역이 쳐지고 그 자리의 대원이 물러난다. 조명은 이어지는 대원안전 · 무전 · 인계 장면까지 켜져 있다. (도는 동안의 하늘색 삼각형 빛은 드론이 지금 어디를 찍는지 보여 주는 표시다 — 실제 장비가 레이저를 쏘는 모습이 아니다.) 드론은 위험요인을 찾는 수단의 예시이며 평가표 세부지표에 드론이 적혀 있는 것은 아니다.',
+    risk='클릭 1에 드론이 이착륙장에서 떠올라 건물을 한 바퀴 돌고(약 8초) 옥상 높이에 멈춰 조명으로 옥상을 비춘다. 현장지휘관 옆 영상송출장비(모니터 + 받침대)와 오른쪽 큰 화면에 드론 영상이 같은 순서로 나온다: A → B → C → D방면 → 옥상층(구조대상자 1명 — 시나리오의 둘째 구조대상자). 이 모니터는 이어지는 장면에도 켜져 있다. [주의] 영상은 우리 현장 그림의 벽면으로 만든 가상 영상이며, 그림에 없는 C · D방면은 A · B방면 벽을 응용한 모습이다. 클릭 2에 조명이 건물 앞을 비추고 외장재 · 유리가 떨어져 부서진다. 클릭 3에 진입 금지 구역이 쳐지고 그 자리의 대원이 물러난다. 조명은 이어지는 대원안전 · 무전 · 인계 장면까지 켜져 있다. (도는 동안의 하늘색 삼각형 빛은 드론이 지금 어디를 찍는지 보여 주는 표시다 — 실제 장비가 레이저를 쏘는 모습이 아니다.) 드론은 위험요인을 찾는 수단의 예시이며 평가표 세부지표에 드론이 적혀 있는 것은 아니다.',
     radio='클릭 1에 지시(청록 점)가 가고 복창(주황 점)이 돌아온다. 클릭 3에 4층에서 우선순위보고(빨강 점)가 날아온다.',
     safety='클릭 1에 건물 안(단면) — 4층 구조대원과 구조대상자(밝은 곳), 3층 진압조. 클릭 2에 밖에서 복식사다리를 3층 창에 걸어 비상탈출로를 하나 더 만들고, 구조대원 2명(RIT)이 그 앞에 대기한다. 클릭 3에 다시 안 — 대원 4명이 계단으로 내려온 뒤(긴급탈출) 밖의 집결지 그림으로 넘어간다. 단면은 설명용 가상 구조다.\n긴급탈출 숫자(현장지휘론): "긴급탈출" 5회 반복, 사이렌 5초 취명 · 3초 간격, 1차 전파 뒤 2분 안에 2차 전파, 2차 뒤 5분 안에 인원점검.',
     handover='클릭 1에 지휘차가 달려 들어온 뒤 인수인계 그림으로 넘어간다. 지휘권을 받는 지휘팀장은 빨간 헬멧이다.',

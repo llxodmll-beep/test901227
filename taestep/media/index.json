@@ -3955,6 +3955,26 @@
   {
    "src": "media/mbrief/poster-icc-action-g.jpg",
    "name": "지휘역량강화센터 오프닝 · 액션 7판 마지막 장면"
+  },
+  {
+   "src": "media/firstin-s-view360.webp",
+   "name": "실기평가표 해설 · 드론 360도 영상"
+  },
+  {
+   "src": "media/firstin-s-mon.webp",
+   "name": "실기평가표 해설 · 드론 영상송출장비"
+  },
+  {
+   "src": "media/firstin-s-monl.webp",
+   "name": "실기평가표 해설 · 드론 영상송출장비(계속 돎)"
+  },
+  {
+   "src": "media/firstin-s-orbit3.webp",
+   "name": "실기평가표 해설 · 드론 비행"
+  },
+  {
+   "src": "media/firstin-s-roofman2.png",
+   "name": "실기평가표 해설 · 옥상 구조대상자"
   }
  ]
 }
