@@ -387,7 +387,7 @@ async function boot(){
   await TSAccess.ready;
   TSAccess.modeSwitch($('#modeSw'),{say:t=>setSave(t),toGuest:()=>{if(dirty&&!confirm('저장하지 않은 변경이 있습니다. 게스트로 바꾸면 사라집니다.\n바꿀까요?'))return;dirty=false;TSAccess.lock();location.reload()}});
   if(TSAccess.isGuest){document.querySelectorAll('header.top .tools > :not(#modeSw)').forEach(x=>x.hidden=true);
-    $('#main').innerHTML='<section class="card empty" style="width:min(100%,520px);margin:48px auto 0"><h3>관리자만 볼 수 있습니다</h3><p>ICTC BOARD 는 교육 · 평가 명단을 다루는 화면이라 관리자에게만 열립니다.</p><p><button class="btn primary" id="inBtn">관리자로 들어가기</button> <a class="btn" href="./">TAESTEP 메인으로</a></p></section>';
+    $('#main').innerHTML='<section class="card empty ts-notice"><h3>관리자만 볼 수 있습니다</h3><p>ICTC BOARD 는 교육 · 평가 명단을 다루는 화면이라 관리자에게만 열립니다.</p><p><button class="btn primary" id="inBtn">관리자로 들어가기</button> <a class="btn" href="./">TAESTEP 메인으로</a></p></section>';
     $('#inBtn').onclick=()=>TSAccess.askLogin(()=>location.reload());return}
   const f=await loadFile();
   if(f===undefined){$('#main').innerHTML='<section class="card empty"><h3>내용을 불러오지 못했습니다</h3><p>인터넷 연결을 확인한 뒤 새로 고쳐 주세요.</p></section>';setSave('연결 실패',true);return}

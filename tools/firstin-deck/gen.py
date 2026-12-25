@@ -466,8 +466,8 @@ def along(p, d, slope):
     return (p[0] + d, p[1] + d * slope)
 
 
-WIDE = {'street': (.6035, 15.2, 154.3), 'cmd': (.6804, -76.5, 89.6), 'entry': (.6803, -77.0, 92.8)}   # 넓힌 그림 ↔ 예전 그림: (배율, x, y) — 건물 기준으로 잰 값
-OPEN_T = 3.4   # 전경에서 당겨 들어오는 데 걸리는 시간(초)
+WIDE = {'street': (.4676, 137.8, 285.5), 'cmd': (.4590, 151.1, 255.9), 'entry': (.4562, 151.0, 278.0)}   # 동네 전체 판(-w2) ↔ 예전 그림: (배율, x, y) — 건물 기준으로 잰 값
+OPEN_T = 4.2   # 전경에서 당겨 들어오는 데 걸리는 시간(초)
 
 
 def opening(els, name):
@@ -476,9 +476,9 @@ def opening(els, name):
     sc, tx, ty = WIDE[name]
     k = PSC / sc
     x0, y0 = PX0 - k * tx, -k * ty
-    w = {'id': _id('i'), 'type': 'image', 'x': round(x0, 1), 'y': round(y0, 1), 'w': round(1920 * k, 1), 'h': round(1080 * k, 1), 'src': 'media/firstin-g-%s-w.jpg' % name,
+    w = {'id': _id('i'), 'type': 'image', 'x': round(x0, 1), 'y': round(y0, 1), 'w': round(1920 * k, 1), 'h': round(1080 * k, 1), 'src': 'media/firstin-g-%s-w2.jpg' % name,
          'fit': 'fill', 'px': 50, 'py': 50, 'zoom': 1, 'mask': 'none', 'radius': 0, 'anim': 'pull', 'dur': OPEN_T, 'ease': 'inout',
-         'pull': [round(-110 - x0, 1), round(45 - y0, 1), round(.9 / k, 4)]}
+         'pull': [round(0 - x0, 1), round(112 - y0, 1), round(.7 / k, 4)]}
     for e in els:
         if not e.get('step'):
             if e.get('anim', 'none') == 'none': e['anim'] = 'fade'; e.setdefault('dur', .9)
@@ -827,6 +827,8 @@ def plate(name, kb='zoom-in', anim='fade'):
     FLAME = {'cmd': (64.3, 44.8, 7.4), 'cmd0': (64.3, 44.8, 7.4), 'entry': (64.3, 44.8, 7.4), 'deploy': (64.3, 44.8, 7.4), 'assign': (64.3, 44.8, 7.4), 'request': (64.3, 44.8, 7.4),
              'handover': (64.3, 44.8, 7.4), 'street': (64.3, 43.6, 6.6), 'arrive': (64.3, 43.6, 6.6), 'cutz2': (50.9, 51.6, 14)}
     if name in FLAME:
+        fr = FLAME[name][2]   # 검은 연기(움직이는 그림): 창 위에서 오른쪽 위로 피어오른다 — 불꽃보다 먼저 그려 불꽃이 앞에 온다
+        fx.append({'t': 'flame', 'x': round(FLAME[name][0] + fr * .33, 1), 'y': round(FLAME[name][1] - fr * .62, 1), 'r': round(fr * 1.65, 1), 'a': .78, 'src': 'media/firstin-s-smokea.webp'})
         fx.append({'t': 'flame', 'x': FLAME[name][0], 'y': FLAME[name][1], 'r': FLAME[name][2], 'a': .95, 'src': 'media/firstin-s-flamea.webp'})
     # 모션 레퍼런스 44장 「불 · 연기 · 불티」 조합: 불빛 일렁임을 두 겹으로, 불티, 연기를 두 겹(느리게 · 엇박자)으로
     for t, x, y, r, c, al in list(GFX[name]):

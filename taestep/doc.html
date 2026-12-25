@@ -908,7 +908,7 @@ $('#palBtn').addEventListener('click',()=>palOpen());
 (async function boot(){
   await TSAccess.ready;EDIT=TSAccess.isAdmin;
   TSAccess.modeSwitch($('#modeSw'),{say:t=>setSave(t),toGuest:()=>{TSAccess.lock();location.reload()}});
-  const lock=(h,p)=>{$('#nav').hidden=true;$$('[data-admin]').forEach(x=>x.hidden=true);$('#main').innerHTML=`<section class="card" style="text-align:center;padding:40px 20px"><h3 style="justify-content:center">${h}</h3><p class="muted">${p}</p><div class="row" style="justify-content:center"><button class="btn pri" id="inBtn">관리자로 들어가기</button><a class="btn" href="./">TAESTEP 메인으로</a></div></section>`;$('#inBtn').onclick=()=>TSAccess.askLogin(()=>location.reload());setSave('')};
+  const lock=(h,p)=>{$('#nav').hidden=true;$$('[data-admin]').forEach(x=>x.hidden=true);$('#main').innerHTML=`<section class="card ts-notice"><h3>${h}</h3><p class="muted">${p}</p><div class="row" style="justify-content:center"><button class="btn pri" id="inBtn">관리자로 들어가기</button><a class="btn" href="./">TAESTEP 메인으로</a></div></section>`;$('#inBtn').onclick=()=>TSAccess.askLogin(()=>location.reload());setSave('')};
   if(TSAccess.isGuest)return lock('관리자만 볼 수 있습니다','DOC MASTER 의 문서는 모두 암호화되어 있습니다. 관리자로 들어가면 열립니다.');
   const f=await readRemote(INDEX);
   if(f===undefined){$('#main').innerHTML='<section class="card"><h3>내용을 불러오지 못했습니다</h3><p class="muted">인터넷 연결을 확인한 뒤 새로고침하세요.</p></section>';setSave('연결 실패',true);return}
