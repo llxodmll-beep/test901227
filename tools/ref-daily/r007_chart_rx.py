@@ -262,10 +262,10 @@ def cover(n, N):
            T(p, 110, 490, 1600, 100, "상황 25가지 · 이럴 때 · 피할 때<br>색에 기대지 않고 누구나 읽게 하는 법", fs=32, color="#C9D3E3", weight=500, lh=1.5, anim="fade", delay=0.5)]
     for k, no in enumerate([2, 1, 7, 18, 19, 5]):
         els.append(D.I(p, 110 + k * 286, 650, 270, 103, img(no), radius=10, anim="rise", dur=0.6, delay=0.8 + k * 0.1, stroke=ORG if k == 0 else "#35507F", sw=3))
-    els += [T(p, 110, 780, 1700, 44, "막대 · 꺾은선 · 깔때기 · 불릿 · 와플 · 히트맵 — 우리 자료에서 가장 자주 쓰는 여섯", fs=26, color="#C9D3E3", weight=600, anim="fade", delay=1.4),
+    els += [T(p, 110, 780, 1700, 44, "막대 · 꺾은선 · 깔때기 · 불릿 · 와플 · 히트맵 — 자주 쓰는 아홉 가지 가운데 여섯", fs=26, color="#C9D3E3", weight=600, anim="fade", delay=1.4),
             T(p, 110, 960, 1500, 40, "인천소방학교 지휘역량강화센터 · 교안 제작 참고 · 견본 그림의 모양과 숫자는 가상", fs=24, color="#C9D3E3", weight=600, anim="fade", delay=0.9)]
     return D.slide("cover", els, D.dark_bg(),
-        "[표지] 아래 여섯 견본 = 13장에서 고른 「우리가 자주 쓰는 여섯」.\n[이 교안] 갈래 D(숫자 · 그래프 · 도식). 사용자 요청(2026-12-25): design.duonhub.kr 의 레퍼런스를 내 것으로. 그래프 고르기 · 덜어내기 · 차례로 보여 주기는 레퍼런스 003 이 다루고, 이 교안은 상황 25가지 도감이다.\n" + SRCNOTE + "\n" + ORIGIN, tr="fade")
+        "[표지] 아래 여섯 견본 = 13장 「자주 쓰는 아홉」 가운데 여섯.\n[이 교안] 갈래 D(숫자 · 그래프 · 도식). 사용자 요청(2026-12-25): design.duonhub.kr 의 레퍼런스를 내 것으로. 그래프 고르기 · 덜어내기 · 차례로 보여 주기는 레퍼런스 003 이 다루고, 이 교안은 상황 25가지 도감이다.\n" + SRCNOTE + "\n" + ORIGIN, tr="fade")
 
 @D.add
 def summary(n, N):
@@ -330,27 +330,24 @@ group("g_misc", "도감 ⑨ — 실시간과 특수", "실시간 · 금융 · �
 
 @D.add
 def ours(n, N):
-    p = "ou"; els = D.chrome(n, N, "우리 자료에 맞추기 — 우리 판단") + [D.H1(p, "우리 자료는 여섯 가지면 거의 다 그립니다")]
-    six = [(2, "막대", "기수 · 계급 · 부서 비교"), (1, "꺾은선", "연도 · 월별 추이"), (7, "깔때기", "접수 → 응시 → 합격"), (18, "불릿", "계획 대비 실적"), (19, "와플", "수료율 · 집행률 하나"), (5, "히트맵", "요일 × 시간대 몰림")]
-    for k, (no, t, d) in enumerate(six):
-        r, c = divmod(k, 3); x = 110 + c * 390; y = 240 + r * 318
-        els += [D.card(p, x, y, 370, 298, step=r + 1, anim="rise", dur=0.5, delay=c * 0.1),
-                D.I(p, x + 16, y + 16, 338, 128, img(no), radius=10, step=r + 1, anim="fade", delay=0.1 + c * 0.1),
-                T(p, x + 20, y + 156, 330, 48, t, fs=34, color=NAVY, weight=800, lh=1.2, step=r + 1, anim="fade", delay=0.15 + c * 0.1),
-                T(p, x + 20, y + 208, 340, 76, d, fs=24, color=INK, weight=500, lh=1.4, step=r + 1, anim="fade", delay=0.2 + c * 0.1)]
-    els += [S(p, 1300, 240, 510, 616, PALE, radius=18, stroke=LINE, sw=2, step=3, anim="rise", dur=0.5),
-            T(p, 1332, 264, 450, 44, "거의 쓰지 않는 것", fs=30, color=NAVY, weight=800, step=3, anim="fade", delay=0.1)]
-    rare = [("캔들", "금융 전용"), ("3D 점 · 곡면", "평면으로 충분"), ("연결망", "조직도가 낫다"), ("선버스트", "들여쓰기 표로"), ("낱말 구름", "횟수 표가 정확"), ("실시간 영역", "감시 화면에서만")]
-    for i, (a, b) in enumerate(rare):
-        y = 330 + i * 84
-        els += [T(p, 1332, y, 230, 60, a, fs=28, color=INK, weight=700, valign="middle", lh=1.2, step=3, anim="fade", delay=0.15 + i * 0.06),
-                T(p, 1560, y, 230, 60, b, fs=24, color=MUT, weight=600, valign="middle", align="right", lh=1.2, step=3, anim="fade", delay=0.15 + i * 0.06),
-                S(p, 1332, y + 66, 446, 2, LINE, shape="rect", radius=0, step=3, anim="fade", delay=0.15 + i * 0.06)]
-    els += D.band(p, "새 그래프를 배우기보다 여섯 가지를 덜어내고 정확히 그립니다", 4)
+    p = "ou"; els = D.chrome(n, N, "우리 자료에 맞추기 — 우리 판단") + [D.H1(p, "우리 자료는 아홉 가지면 거의 다 그립니다")]
+    nine = [(2, "막대", "기수 · 계급 · 부서 비교"), (1, "꺾은선", "연도 · 월별 추이"), (7, "깔때기", "접수 → 응시 → 합격"), (18, "불릿", "계획 대비 실적"), (19, "와플", "수료율 · 집행률 하나"),
+            (5, "히트맵", "요일 × 시간대 몰림"), (13, "폭포", "예산 증감 내역"), (6, "지도", "군 · 구별 건수"), (10, "튀는 값 표시", "출동이 몰린 날 짚기")]
+    for k, (no, t, d) in enumerate(nine):
+        r, c = divmod(k, 5); x = 110 + c * 342; y = 240 + r * 318
+        els += [D.card(p, x, y, 332, 298, step=r + 1, anim="rise", dur=0.5, delay=c * 0.08),
+                D.I(p, x + 16, y + 16, 300, 114, img(no), radius=10, step=r + 1, anim="fade", delay=0.1 + c * 0.08),
+                T(p, x + 20, y + 146, 296, 48, t, fs=34, color=NAVY, weight=800, lh=1.2, step=r + 1, anim="fade", delay=0.15 + c * 0.08),
+                T(p, x + 20, y + 200, 296, 80, d, fs=24, color=INK, weight=500, lh=1.4, step=r + 1, anim="fade", delay=0.2 + c * 0.08)]
+    x = 110 + 4 * 342; y = 240 + 318
+    els += [S(p, x, y, 332, 298, PALE, radius=18, stroke=LINE, sw=2, step=2, anim="rise", dur=0.5, delay=0.32),
+            T(p, x + 20, y + 24, 296, 48, "이어 보기", fs=30, color=ORG, weight=800, lh=1.2, step=2, anim="fade", delay=0.4),
+            T(p, x + 20, y + 84, 296, 190, "발표 화면용 고침 · 흑백 검사 · 지시어 · 쓰지 않는 여섯 가지는 <b>레퍼런스 013</b>", fs=24, color=INK, weight=500, lh=1.45, step=2, anim="fade", delay=0.45)]
+    els += D.band(p, "새 그래프를 배우기보다 아홉 가지를 덜어내고 정확히 그립니다", 3)
     return D.slide("ours", els, D.light_bg(n),
-        "[클릭] 1 윗줄 셋, 2 아랫줄 셋, 3 거의 쓰지 않는 것, 4 결론 띠.\n[우리 판단] 이 장 전체가 우리 판단이다 — 교육 운영 · 학교장 보고에서 실제로 나오는 자료(기수 · 계급 · 연도 · 단계 · 계획 대비 · 비율 · 요일 × 시간)에 맞춰 고른 것. 바탕 자료의 등급으로는 막대 · 꺾은선 · 깔때기 · 불릿 · 와플이 「누구나 쉬움」, 히트맵이 「무난」.\n[덧붙임] 지도(06)는 관할 · 출동처럼 위치가 핵심일 때 일곱째로 쓴다.\n" + SRCNOTE + "\n" + ORIGIN)
+        "[클릭] 1 윗줄 다섯, 2 아랫줄 넷과 이어 보기, 3 결론 띠.\n[우리 판단] 이 장 전체가 우리 판단이다 — 교육 운영 · 학교장 보고에서 실제로 나오는 자료(기수 · 계급 · 연도 · 단계 · 계획 대비 · 비율 · 요일 × 시간 · 증감 · 지역 · 튀는 날)에 맞춰 고른 것.\n"
+        "[맞춤 · 2026-12-25] 처음에는 여섯 가지였으나 「레퍼런스 013 · 그래프 처방 그 이상」의 ‘자주 쓰는 아홉’(여섯 + 폭포 · 지도 · 튀는 값 표시)에 맞춰 아홉으로 고쳤다. 겹치던 「흑백 검사」 · 「지시어」 장은 013 에만 남겼다(사용자 결정).\n" + ORIGIN)
 
-@D.add
 def nocolor(n, N):
     p = "nc"; els = D.chrome(n, N, "누구나 읽게 — 색에만 기대지 않기") + [D.H1(p, "흑백으로 뽑아도 읽히면 누구나 읽습니다")]
     els += [D.card(p, 110, 236, 830, 440, anim="fade", dur=0.4),
@@ -373,7 +370,6 @@ def nocolor(n, N):
         "[출처 — 검색 요약] 한국인 선천 색각 이상: 남성 5.90%, 여성 0.44%(Kim HB 외, 1989, Journal of Korean Medical Science, H-R-R 색판 검사 · PMC3053695). 2011년 경기도 성인 935명 조사는 선천 색각 이상 남성 3.54%(한국안광학회지). 원문 전체는 읽지 못했고 검색 요약으로 확인 — 조사 대상 · 검사법에 따라 값이 다르다. 바탕 자료는 「남성 20명 중 1명」이라고 적음. 가장 흔한 것은 녹색 계열, 다음이 적색 계열(질병관리청 건강정보 · 검색 요약).\n"
         "[주의] 흑백으로 바꾼 왼쪽 그림은 ‘색 정보가 사라졌을 때’를 보이는 시연이지, 색각 이상인 사람이 보는 모습을 그대로 흉내 낸 것은 아니다.\n[그림] 두 그래프의 숫자는 가상.\n" + SRCNOTE + "\n" + ORIGIN)
 
-@D.add
 def prompts(n, N):
     p = "pr"; els = D.chrome(n, N, "바로 쓰는 지시문 — Claude 에게 이렇게 시킵니다") + [D.H1(p, "상황 · 피할 것 · 읽게 하는 법을 함께 적어 시킵니다")]
     ps = [("상황으로 시키기", "기수별 수료 인원을 ‘항목 비교’로 보여 줘. 큰 순서 막대, 가장 많은 기수만 주황, 값은 막대 위에."),
@@ -394,8 +390,8 @@ def sources(n, N):
     p = "sc"; els = D.chrome(n, N, "출처 · 확인 범위") + [D.H1(p, "무엇을 어디서 가져왔고, 어디까지 확인했는지 밝힙니다")]
     rows = [("바탕 자료", "디자인스킨 허브 「차트 처방 25」(design.duonhub.kr) — 상황 25가지 · 좋을 때 · 피할 때 · 등급", "페이지 원문 확인"),
             ("원자료", "nextlevelbuilder/ui-ux-pro-max-skill (MIT License) 의 차트 자료", "바탕 자료의 표기로 확인"),
-            ("색각 이상", "Kim HB 외(1989) J Korean Med Sci — 남성 5.90%, 여성 0.44%", "검색 요약 · 원문 미열람"),
-            ("우리 판단", "우리 자료 예 · 자주 쓰는 여섯 · 결론 띠 · 지시문", "이 교안에서 새로 씀"),
+            ("이어 보기", "레퍼런스 013 · 그래프 처방 그 이상 — 발표 화면용 고침 · 흑백 검사 · 지시어", "겹치는 장은 013 에만 둠"),
+            ("우리 판단", "우리 자료 예 · 자주 쓰는 아홉 · 결론 띠", "이 교안에서 새로 씀"),
             ("견본 그림", "25가지 견본과 전 · 후 그래프 — 모양과 숫자 모두 가상", "직접 그림")]
     for i, (a, b, c) in enumerate(rows):
         y = 240 + i * 124
@@ -403,9 +399,9 @@ def sources(n, N):
                 T(p, 140, y, 220, 108, a, fs=28, color=ORG if i == 3 else NAVY, weight=800, valign="middle", lh=1.2, step=1, anim="fade", delay=0.1 + i * 0.08),
                 T(p, 370, y, 1040, 108, b, fs=26, color=INK, weight=500, valign="middle", lh=1.35, step=1, anim="fade", delay=0.1 + i * 0.08),
                 T(p, 1420, y, 370, 108, c, fs=24, color=MUT, weight=700, valign="middle", align="right", lh=1.3, step=1, anim="fade", delay=0.1 + i * 0.08)]
-    els += D.band(p, "문장은 모두 새로 썼고, 검색 요약으로만 확인한 숫자는 그렇게 적었습니다", 2)
+    els += D.band(p, "문장은 모두 새로 썼고, 견본 그림의 모양과 숫자는 가상입니다", 2)
     return D.slide("sources", els, D.light_bg(n),
-        "[클릭] 1 표, 2 결론 띠.\n[확인하지 못한 것] 원자료(GitHub 저장소)의 CSV 는 직접 열지 못했다 — 바탕 자료 페이지가 밝힌 출처 표기로만 확인. 색각 이상 논문은 검색 요약.\n[함께 보기] 레퍼런스 003 · 그래프와 도표(고르기 · 덜어내기 · 차례로 보여 주기).\n" + SRCNOTE + "\n" + ORIGIN)
+        "[클릭] 1 표, 2 결론 띠.\n[확인하지 못한 것] 원자료(GitHub 저장소)의 CSV 는 직접 열지 못했다 — 바탕 자료 페이지가 밝힌 출처 표기로만 확인.\n[함께 보기] 레퍼런스 003 · 그래프와 도표(고르기 · 덜어내기 · 차례로 보여 주기).\n" + SRCNOTE + "\n" + ORIGIN)
 
 if __name__ == "__main__":
     if "--no-tiles" not in sys.argv: make_tiles()
