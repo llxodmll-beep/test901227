@@ -1,0 +1,410 @@
+{
+ "qf83n8t8l": [
+  "s2-instructor",
+  "s2-field",
+  "s2-kicker",
+  "s2-award-date",
+  "s2-career-label",
+  "s2-achievement-label",
+  "s2-ai-sub",
+  "s2-drone-sub",
+  "s2-lic-label"
+ ],
+ "kcu3320jz": [
+  "s3-kicker",
+  "s3-hh",
+  "s3g-hh",
+  "s3-hh2",
+  "s3g-hh2",
+  "s3-hh3",
+  "s3g-hh3",
+  "s3-rc0",
+  "s3g-rc0",
+  "s3-rc1",
+  "s3g-rc1",
+  "s3-rc2",
+  "s3g-rc2",
+  "s3-rc3",
+  "s3g-rc3",
+  "s3-rc4",
+  "s3g-rc4",
+  "s3-rc5",
+  "s3-ans-k"
+ ],
+ "in4side": [
+  "in4-kicker",
+  "in4-cn0",
+  "in4-cs0",
+  "in4-cn1",
+  "in4-cs1",
+  "in4-cn2",
+  "in4-cs2",
+  "in4-cn3",
+  "in4-cs3"
+ ],
+ "p99osw5aa": [
+  "v5-m-k",
+  "v5-d-k",
+  "v5-cn0",
+  "v5-cn1",
+  "v5-cn2",
+  "v5-cn3",
+  "v5-x0k",
+  "v5-x1k"
+ ],
+ "7ozxmfcn7": [
+  "v6-m-k",
+  "v6-d-k",
+  "v6-cn0",
+  "v6-cn1",
+  "v6-cn2",
+  "v6-cn3",
+  "v6-x0k"
+ ],
+ "u4zyhznkc": [
+  "el7lbl"
+ ],
+ "jh9t3on1d": [
+  "t8-k",
+  "t8-pk",
+  "t8-b0",
+  "t8-b1",
+  "t8-b2"
+ ],
+ "l39e7r3uf": [
+  "v9-m-k",
+  "v9-d-k",
+  "v9-cn0",
+  "v9-cn1",
+  "v9-cn2"
+ ],
+ "kft6c3i37": [
+  "s10-k",
+  "s10-bd1",
+  "s10-bd2",
+  "s10-bd4"
+ ],
+ "2burpmu8n": [
+  "f11-k",
+  "f11-tol",
+  "f11-ldl",
+  "f11-kw0",
+  "f11-kw1",
+  "f11-kw2",
+  "f11-kw3"
+ ],
+ "bb5d4i7c6": [
+  "fpg-t"
+ ],
+ "law1def": [
+  "d13-defs",
+  "d13-ba",
+  "d13-sb",
+  "d13-bb",
+  "d13-lawl"
+ ],
+ "law2sys": [
+  "d14-ld00",
+  "d14-ld01",
+  "d14-ld02",
+  "d14-ld03",
+  "d14-ld10",
+  "d14-ld11",
+  "d14-ld20",
+  "d14-ld21"
+ ],
+ "law3sec": [
+  "d15-l0",
+  "d15-a0",
+  "d15-l1",
+  "d15-a1",
+  "d15-l2",
+  "d15-a2"
+ ],
+ "vqxuawygz": [
+  "d16-s0",
+  "d16-s1",
+  "d16-s2",
+  "d16-s3",
+  "d16-s4",
+  "d16-tgt",
+  "d16-law",
+  "d16-fl0",
+  "d16-fl1",
+  "d16-fl2"
+ ],
+ "210qjpfqk": [
+  "d17-tt0",
+  "d17-tt1",
+  "d17-c3",
+  "d17-bt"
+ ],
+ "apvdbm42c": [
+  "d18-c3",
+  "d18-c4"
+ ],
+ "xgy2m5ww7": [
+  "d19-cd0",
+  "d19-cf0",
+  "d19-cd1",
+  "d19-cf1",
+  "d19-cd2",
+  "d19-cf2"
+ ],
+ "0mto0zime": [
+  "d20-lk"
+ ],
+ "nx3pre9mm": [
+  "d21-pk",
+  "d21-xl"
+ ],
+ "penalty917": [
+  "d22-w0",
+  "d22-pt0",
+  "d22-lw0",
+  "d22-w1",
+  "d22-pt1",
+  "d22-lw1",
+  "d22-w2",
+  "d22-pt2",
+  "d22-lw2",
+  "d22-x2",
+  "d22-bdt",
+  "d22-at",
+  "d22-cap"
+ ],
+ "z15pnj2k2": [
+  "d23-hb0",
+  "d23-hb1",
+  "d23-rb0",
+  "d23-rb1",
+  "d23-cl00",
+  "d23-cl01",
+  "d23-cl10",
+  "d23-cl11",
+  "d23-tgt"
+ ],
+ "0134y7oy0": [
+  "d24-lb0",
+  "d24-qs0",
+  "d24-ytt0",
+  "d24-ys0",
+  "d24-npt0",
+  "d24-no0",
+  "d24-lb1",
+  "d24-qs1",
+  "d24-ytt1",
+  "d24-ys1",
+  "d24-npt1",
+  "d24-no1",
+  "d24-lb2",
+  "d24-qs2",
+  "d24-ytt2",
+  "d24-ys2",
+  "d24-npt2",
+  "d24-no2"
+ ],
+ "onestop4": [
+  "d25-sb0",
+  "d25-sb1",
+  "d25-sb2",
+  "d25-q0",
+  "d25-d0",
+  "d25-q1",
+  "d25-d1",
+  "d25-q2",
+  "d25-d2",
+  "d25-q3",
+  "d25-d3",
+  "d25-fl"
+ ],
+ "rules2026": [
+  "d26-pt0",
+  "d26-s0",
+  "d26-fl0",
+  "d26-pt1",
+  "d26-s1",
+  "d26-fl1",
+  "d26-pt2",
+  "d26-s2",
+  "d26-fl2",
+  "d26-pt3",
+  "d26-s3",
+  "d26-fl3",
+  "d26-pt4",
+  "d26-s4",
+  "d26-fl4"
+ ],
+ "hxau7besq": [
+  "d27-l0",
+  "d27-l1",
+  "d27-l2",
+  "d27-fl",
+  "d27-bb0",
+  "d27-bb1",
+  "d27-bb2",
+  "d27-fn",
+  "d27-bs"
+ ],
+ "b4vlvgn0q": [
+  "fpg-t"
+ ],
+ "8rwyl3lct": [
+  "d29-sl",
+  "d29-st0",
+  "d29-st1",
+  "d29-st2",
+  "d29-an2",
+  "d29-g0r0",
+  "d29-g0r1",
+  "d29-g0r2",
+  "d29-g1r0",
+  "d29-g1r1",
+  "d29-g1r2",
+  "d29-g1r3",
+  "d29-g1r4",
+  "d29-g1r5",
+  "d29-cd"
+ ],
+ "ah5h2tasp": [
+  "d30-t0",
+  "d30-l0",
+  "d30-t1",
+  "d30-l1",
+  "d30-t2",
+  "d30-l2",
+  "d30-t3",
+  "d30-l3"
+ ],
+ "um0lgjbsd": [
+  "d31-t0",
+  "d31-l0",
+  "d31-t1",
+  "d31-l1",
+  "d31-t2",
+  "d31-l2",
+  "d31-t3",
+  "d31-l3"
+ ],
+ "yrd5do58a": [
+  "d33-t0",
+  "d33-l0",
+  "d33-t1",
+  "d33-l1",
+  "d33-t2",
+  "d33-l2",
+  "d33-t3",
+  "d33-l3"
+ ],
+ "avde6a5hs": [
+  "d34-t0",
+  "d34-l0",
+  "d34-t1",
+  "d34-l1",
+  "d34-t2",
+  "d34-l2",
+  "d34-t3",
+  "d34-l3"
+ ],
+ "7m6uszjew": [
+  "d35-s0",
+  "d35-lb00",
+  "d35-lb01",
+  "d35-lb02",
+  "d35-s1",
+  "d35-lb10",
+  "d35-lb11",
+  "d35-lb12"
+ ],
+ "ffc4fv50x": [
+  "d36-lg0t",
+  "d36-lg1t",
+  "d36-c0",
+  "d36-c2",
+  "d36-c3",
+  "d36-c5",
+  "d36-ax0",
+  "d36-ax20",
+  "d36-ax40",
+  "d36-ax60",
+  "d36-ph",
+  "d36-pf"
+ ],
+ "hasxv62qy": [
+  "d37-l0",
+  "d37-l2",
+  "d37-l3",
+  "d37-l4"
+ ],
+ "opc4iras0": [
+  "fpg-t"
+ ],
+ "6xems1dat": [
+  "d39-s0",
+  "d39-s1"
+ ],
+ "4gn9o26i8": [
+  "d40-bn0",
+  "d40-bn1",
+  "d40-bn2",
+  "d40-bn3",
+  "d40-bn4",
+  "d40-ph",
+  "d40-qa0",
+  "d40-qa1",
+  "d40-qa2",
+  "d40-qa3"
+ ],
+ "rwbkem1oj": [
+  "vbrwbpl",
+  "d41-a0",
+  "d41-a1",
+  "d41-a2"
+ ],
+ "er750dm6t": [
+  "vber7pl",
+  "d43-a0",
+  "d43-a1",
+  "d43-a2"
+ ],
+ "chtae44": [
+  "c44-lb",
+  "d44-t0",
+  "d44-t1",
+  "d44-t2"
+ ],
+ "xhr6dw5eb": [
+  "vbxhrpl",
+  "d45-a0",
+  "d45-a1",
+  "d45-a2"
+ ],
+ "ucddayq3q": [
+  "vbucdpl",
+  "d47-a0",
+  "d47-a1",
+  "d47-a2"
+ ],
+ "2nz2pvoy8": [
+  "vb2nzpl",
+  "d48-a0",
+  "d48-a1",
+  "d48-a2"
+ ],
+ "vizd5bzzz": [
+  "vbvizpl",
+  "d49-a0",
+  "d49-a1",
+  "d49-a2"
+ ],
+ "vchmuq7n4": [
+  "fpg-t"
+ ],
+ "dronenews": [],
+ "s2ct1ff6k": [
+  "edlbl",
+  "edl0",
+  "edl1",
+  "edl2"
+ ]
+}
