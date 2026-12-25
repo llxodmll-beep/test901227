@@ -5295,6 +5295,7 @@
      "h": 232,
      "src": "media/iso/act-handover.jpg",
      "fit": "cover",
+     "py": 0,
      "radius": 10,
      "anim": "zoom",
      "dur": 0.6,
@@ -21492,5 +21493,5 @@
    "tr": "morph"
   }
  ],
- "modified": "2026-12-25T15:17:23.000Z"
+ "modified": "2026-12-25T15:21:33.000Z"
 }
