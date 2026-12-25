@@ -15,34 +15,39 @@ NUM = 'Bebas Neue'
 
 def grey(hexv):
     h = hexv.lstrip('#'); r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
-    l = 0.2126 * r + 0.7152 * g + 0.0722 * b; v = min(255, round((l * 1.25 + 0.04) * 255))
-    return '#%02X%02X%02X' % (v, v, max(0, v - 3) + 4)
+    l = (max(r, g, b) + min(r, g, b)) / 2; hh = colorsys.rgb_to_hls(r, g, b)[0] * 360
+    if l >= 0.45 or not (190 <= hh <= 250) and (max(r, g, b) - min(r, g, b)) > 0.08: return hexv      # 뜻이 있는 색(주황 · 파랑 · 초록)은 그대로, 남색 면만 무채색으로
+    v = round(max(0.15, min(0.34, l * 0.8)) * 255)
+    return '#%02X%02X%02X' % (v, v, v + 3)
 
 def scale(fs):
     return 54 if fs >= 56 and fs < 90 else 40 if 34 <= fs < 56 else 30 if 26 <= fs < 34 else fs
 
-def skin(s, mi):
-    out = []
+def skin(s, mi, keep=()):
+    out = []; tail = ''
     for e in s['els']:
         e = dict(e)
-        if e['id'].endswith('-k') and e['y'] < 80: continue          # 꼬리표(1부 · …) → 메뉴 줄이 대신한다
+        if e['type'] == 'text' and e['x'] == 128 and e['y'] < 80:      # 꼬리표(1부 · …) → 메뉴 줄이 대신하고, 뒷말만 오른쪽에 남긴다
+            t = re.sub('<[^>]+>', '', e.get('html') or ''); tail = t.split(' · ', 1)[1] if ' · ' in t else ''; continue
         if e['type'] == 'shape' and e.get('shape') == 'block':          # 입체 블록 → 평면
             d = max(2, min(e.get('depth') or 16, e['w'] / 2, e['h'] / 2))
             e.update(shape='rect', x=e['x'], y=e['y'] + d, w=e['w'] - d, h=e['h'] - d); e.pop('depth', None)
         f = e.get('fill')
-        if isinstance(f, str) and re.match(r'^#[0-9A-Fa-f]{6}$', f) and f.upper() != AMB: e['fill'] = '#3A3B3E'
+        if isinstance(f, str) and re.match(r'^#[0-9A-Fa-f]{6}$', f) and f.upper() != AMB: e['fill'] = grey(f)
         c = (e.get('color') or '').upper()
         e['color'] = {'#FFFFFF': INK, '#AEB8C6': SUB, '#C9D3E3': '#D6D2C9', '#7C8AA0': SUB}.get(c, e.get('color'))
         if e['type'] == 'text':
-            e['fs'] = scale(e.get('fs') or 32)
+            if e['id'] not in keep: e['fs'] = scale(e.get('fs') or 32)
             e['html'] = (e.get('html') or '').replace('#FFFFFF', HEAD).replace('#AEB8C6', SUB)
-            if e['id'].endswith('-t') and e['y'] < 120: e.update(y=116, h=84, fs=54, weight=800, ls=-0.03, color=HEAD)
+            if e['x'] == 128 and 96 <= e['y'] <= 116 and (e.get('fs') or 0) >= 50: e.update(y=116, h=84 if e['h'] <= 100 else e['h'], fs=54, weight=800, ls=-0.03, color=HEAD)
         out.append(e)
     hd = [dict(id='v4-ml', type='shape', shape='rect', x=128, y=92, w=1664, h=1, fill='rgba(236,233,226,0.16)', html='', fs=24, color=INK, anim='none')]
     for k, t in enumerate(MENU):
-        on = k == mi
+        on = mi is not None and k == mi
         hd.append(dict(id=f'v4-m{k}', type='text', x=MX[k], y=48, w=MW[k] + 8, h=40, html=t, fs=24, color=HEAD if on else '#8F8B83', weight=700 if on else 500, anim='none'))
-    hd.append(dict(id='v4-mu', type='shape', shape='rect', x=MX[mi], y=90, w=MW[mi], h=4, fill=AMB, html='', fs=24, color=INK, anim='none'))
+    if mi is not None: hd.append(dict(id='v4-mu', type='shape', shape='rect', x=MX[mi], y=90, w=MW[mi], h=4, fill=AMB, html='', fs=24, color=INK, anim='none'))
+    if tail and not any(e['type'] == 'text' and e['y'] < 90 and e['x'] > 900 for e in out):
+        hd.append(dict(id='v4-tail', type='text', x=1132, y=48, w=660, h=40, html=tail, fs=24, color=SUB, weight=500, align='right', anim='fade'))
     s['els'] = hd + out
     s['bg'] = {'fill': BG, 'off': True}; s['finish'] = 'plain'
     return s
@@ -90,8 +95,27 @@ def p12(s):
     el(s, 's12-pt1').update(html='▲ 55 · 경보', color=WARN, weight=700); el(s, 's12-pt2')['html'] = '270 · 착용 전(교재 예시)'
     el(s, 's12-pb')['fill'] = '#2E2F33'; el(s, 's12-p270')['fill'] = INK
 
-PLAN = {4: (0, p4, 'fade'), 5: (0, p5, 'morph'), 7: (1, p7, 'fade'), 8: (1, p8, 'morph'), 12: (2, p12, 'fade')}
-NOTE = '[V4 시안] 레퍼런스 처방 적용 — 색 「현장 마감」(010) · 글자 5단계와 숫자 글꼴 Bebas Neue(011, 인터넷이 없으면 기본 글꼴) · 평면 도식(017 · 013) · 위쪽 메뉴 줄(004). 문구 · 수치 · 근거 · 클릭 수는 V3 그대로(2026-12-25)'
+def p30(s):
+    # 숫자만 숫자 글꼴로, 단위는 옆에 따로(숫자 글꼴에는 소문자가 없어 bar 가 BAR 로 보이므로)
+    for g in (0, 1):
+        for k in range(4):
+            n = el(s, f'nm{g}n{k}'); m = re.match(r'([\d,]+)<span[^>]*>\s*(.*?)</span>', n['html']); num, unit = m.group(1), m.group(2)
+            n.update(html=num, fs=96, font=NUM, weight=400, lh=1, ls=0.01, y=n['y'] - 6)
+            s['els'].append(dict(id=f'nm{g}u{k}', type='text', x=n['x'] + 40 * len(num) + 14, y=n['y'] + 46, w=200, h=40, html=unit, fs=28, color=SUB, weight=700, anim=n.get('anim', 'rise'), step=n.get('step'), delay=n.get('delay', 0)))
+def p15(s): el(s, 's15-za')['fill'] = '#4A4B4F'; el(s, 's15-zb')['fill'] = '#232427'
+def none(s): pass
+SEC = [(1, 5, 0), (6, 9, 1), (10, 13, 2), (14, 18, 3), (19, 26, 4), (27, 31, 5), (32, 33, None)]
+PHOTO = {1, 2, 3, 6, 10, 14, 16, 19, 31}          # 사진 · 영상이 주인공인 장은 V3 그대로
+HOOK = {4: p4, 5: p5, 7: p7, 8: p8, 12: p12, 15: p15, 30: p30}
+def sec(n): return next(m for a, b, m in SEC if a <= n <= b)
+PLAN = {}
+for n in range(1, 34):
+    if n in PHOTO: continue
+    prev_flat = (n - 1) not in PHOTO and n > 1 and sec(n - 1) == sec(n)
+    PLAN[n] = (sec(n), HOOK.get(n, none), 'morph' if prev_flat else 'fade')
+import os
+KEEP = json.load(open(os.path.join(os.path.dirname(__file__), 'v4_keep.json'))) if os.path.exists(os.path.join(os.path.dirname(__file__), 'v4_keep.json')) else {}
+NOTE = '[V4] 레퍼런스 처방 적용 — 색 「현장 마감」(010) · 글자 5단계와 숫자 글꼴 Bebas Neue(011, 인터넷이 없으면 기본 글꼴) · 평면 도식(017 · 013) · 위쪽 메뉴 줄(004). 문구 · 수치 · 근거 · 클릭 수는 V3 그대로(2026-12-25)'
 
 def main():
     v3 = json.load(open(V3, encoding='utf-8'))
@@ -100,7 +124,7 @@ def main():
         d = json.loads(json.dumps(v3)); d['id'] = d['title'] = N4; d['created'] = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
     d['fonts'] = [NUM]; d['accent'] = AMB
     for n, (mi, fn, tr) in PLAN.items():
-        s = json.loads(json.dumps(v3['slides'][n - 1])); skin(s, mi); fn(s); s['tr'] = tr
+        s = json.loads(json.dumps(v3['slides'][n - 1])); skin(s, mi, set(KEEP.get(str(n), []))); fn(s); s['tr'] = tr
         s['notes'] = (s.get('notes') or '') + '\n' + NOTE
         d['slides'][n - 1] = s
     d['modified'] = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
