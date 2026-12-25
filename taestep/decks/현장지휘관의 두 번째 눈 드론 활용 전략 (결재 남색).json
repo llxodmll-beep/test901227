@@ -8381,7 +8381,7 @@
     {
      "id": "f11-done",
      "type": "image",
-     "src": "../assets/drone2nd-s11-done.png",
+     "src": "../assets/drone2nd-s11-done-navy.png",
      "x": 0,
      "y": 0,
      "w": 1920,
@@ -9428,7 +9428,7 @@
     {
      "id": "fpg-f",
      "type": "image",
-     "src": "../assets/drone2nd-fp-1-l.png",
+     "src": "../assets/drone2nd-fp-1-l-navy.png",
      "x": 1450,
      "y": 898,
      "w": 360,
@@ -22283,7 +22283,7 @@
     {
      "id": "fpg-f",
      "type": "image",
-     "src": "../assets/drone2nd-fp-2-l.png",
+     "src": "../assets/drone2nd-fp-2-l-navy.png",
      "x": 560,
      "y": 898,
      "w": 360,
@@ -31080,7 +31080,7 @@
     {
      "id": "fpg-f",
      "type": "image",
-     "src": "../assets/drone2nd-fp-3-l.png",
+     "src": "../assets/drone2nd-fp-3-l-navy.png",
      "x": 1450,
      "y": 898,
      "w": 360,
@@ -34036,7 +34036,7 @@
      "y": 236,
      "w": 900,
      "h": 684,
-     "src": "../assets/drone2nd-case-cheontae.svg",
+     "src": "../assets/drone2nd-case-cheontae-navy.svg",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -38515,7 +38515,7 @@
     {
      "id": "fpg-f",
      "type": "image",
-     "src": "../assets/drone2nd-fp-4-l.png",
+     "src": "../assets/drone2nd-fp-4-l-navy.png",
      "x": 1450,
      "y": 898,
      "w": 360,
@@ -45130,7 +45130,7 @@
     {
      "id": "fpg-f",
      "type": "image",
-     "src": "../assets/drone2nd-fp-5-l.png",
+     "src": "../assets/drone2nd-fp-5-l-navy.png",
      "x": 1030,
      "y": 132,
      "w": 360,
