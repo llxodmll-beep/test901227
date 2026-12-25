@@ -827,6 +827,8 @@ def plate(name, kb='zoom-in', anim='fade'):
     FLAME = {'cmd': (64.3, 44.8, 7.4), 'cmd0': (64.3, 44.8, 7.4), 'entry': (64.3, 44.8, 7.4), 'deploy': (64.3, 44.8, 7.4), 'assign': (64.3, 44.8, 7.4), 'request': (64.3, 44.8, 7.4),
              'handover': (64.3, 44.8, 7.4), 'street': (64.3, 43.6, 6.6), 'arrive': (64.3, 43.6, 6.6), 'cutz2': (50.9, 51.6, 14)}
     if name in FLAME:
+        fr = FLAME[name][2]   # 검은 연기(움직이는 그림): 창 위에서 오른쪽 위로 피어오른다 — 불꽃보다 먼저 그려 불꽃이 앞에 온다
+        fx.append({'t': 'flame', 'x': round(FLAME[name][0] + fr * .33, 1), 'y': round(FLAME[name][1] - fr * .62, 1), 'r': round(fr * 1.65, 1), 'a': .78, 'src': 'media/firstin-s-smokea.webp'})
         fx.append({'t': 'flame', 'x': FLAME[name][0], 'y': FLAME[name][1], 'r': FLAME[name][2], 'a': .95, 'src': 'media/firstin-s-flamea.webp'})
     # 모션 레퍼런스 44장 「불 · 연기 · 불티」 조합: 불빛 일렁임을 두 겹으로, 불티, 연기를 두 겹(느리게 · 엇박자)으로
     for t, x, y, r, c, al in list(GFX[name]):
