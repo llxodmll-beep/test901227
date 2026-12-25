@@ -1183,6 +1183,6 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .ts-live .ts-slide.is-active .ts-el.walking .w-t, .ts-live .ts-slide.is-active .ts-el[data-walk="always"] .w-t { animation: wk-top calc(var(--wk) * 2) ease-in-out infinite; }
 .ts-live .ts-slide.is-active .ts-el.walking .w-l, .ts-live .ts-slide.is-active .ts-el[data-walk="always"] .w-l { animation: wk-leg calc(var(--wk) * 2) ease-in-out infinite; }
 .ts-live .ts-slide.is-active .ts-el.walking .w-r, .ts-live .ts-slide.is-active .ts-el[data-walk="always"] .w-r { animation: wk-leg calc(var(--wk) * 2) ease-in-out calc(var(--wk) * -1) infinite; }
-@keyframes wk-top { 0%, 100% { transform: translateY(0) rotate(calc(-1deg * var(--wa, 1))); } 25% { transform: translateY(calc(1.4% * var(--wa, 1))) rotate(0deg); } 50% { transform: translateY(0) rotate(calc(1deg * var(--wa, 1))); } 75% { transform: translateY(calc(1.4% * var(--wa, 1))) rotate(0deg); } }
-@keyframes wk-leg { 0%, 50%, 100% { transform: scaleY(1) skewX(0deg); } 22% { transform: scaleY(calc(1 - .14 * var(--wa, 1))) skewX(-3deg); } 36% { transform: scaleY(calc(1 - .1 * var(--wa, 1))) skewX(2deg); } }
+@keyframes wk-top { 0%, 50%, 100% { transform: translateY(calc(1.6% * var(--wa, 1))) rotate(calc(1.2deg * var(--wa, 1))); } 25% { transform: translateY(0) rotate(calc(-.8deg * var(--wa, 1))); } 75% { transform: translateY(0) rotate(calc(-.8deg * var(--wa, 1))); } }
+@keyframes wk-leg { 0%, 100% { transform: rotate(calc(6deg * var(--wa, 1))) scaleY(1); } 25% { transform: rotate(0deg) scaleY(calc(1 - .1 * var(--wa, 1))); } 50% { transform: rotate(calc(-6deg * var(--wa, 1))) scaleY(1); } 75% { transform: rotate(0deg) scaleY(1); } }
 .no-motion .ts-walk > i { animation: none !important; }

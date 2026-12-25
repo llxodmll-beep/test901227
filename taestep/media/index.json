@@ -2807,6 +2807,18 @@
   {
    "src": "media/firstin-s-cmdr.png",
    "name": "실기평가표 해설 · 조각: 현장지휘관"
+  },
+  {
+   "src": "media/firstin-g-cmd0.jpg",
+   "name": "실기평가표 해설 · 지휘 — 현장지휘관을 지운 배경"
+  },
+  {
+   "src": "media/firstin-s-cmdr2.png",
+   "name": "실기평가표 해설 · 조각: 현장지휘관(무전하는 뒷모습)"
+  },
+  {
+   "src": "media/firstin-s-van.png",
+   "name": "실기평가표 해설 · 조각: 지휘차"
   }
  ]
 }
