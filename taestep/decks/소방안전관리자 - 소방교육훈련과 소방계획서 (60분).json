@@ -11,7 +11,7 @@
  "org": "인천소방학교",
  "footer": "소방교육훈련과 소방계획서",
  "created": "2026-12-09T00:28:12.000Z",
- "modified": "2026-12-24T22:33:14.354Z",
+ "modified": "2026-12-25T00:19:53.000Z",
  "slides": [
   {
    "id": "c01",
@@ -139,9 +139,13 @@
      "lh": 1.4,
      "color": "fg",
      "html": "계획서는 써서 끝이 아니라,<br><b style=\"color:var(--accent)\">훈련으로 돌려 봐야 완성</b>됩니다.",
-     "anim": "rise",
+     "anim": "fold",
      "step": 2,
-     "delay": 0.3
+     "ao": [
+      128,
+      778
+     ],
+     "dur": 0.95
     },
     {
      "id": "asrc",
@@ -1394,8 +1398,13 @@
      "fs": 28,
      "color": "fg",
      "html": "결과서 제출 의무가 특급 · 1급에만 있어서, <span style=\"color:var(--accent)\">오른쪽 과태료도 특급 · 1급에만</span> 해당합니다.",
-     "anim": "rise",
-     "step": 2
+     "anim": "fold",
+     "step": 2,
+     "ao": [
+      120,
+      896
+     ],
+     "dur": 0.95
     },
     {
      "id": "fsrc",
@@ -1767,12 +1776,16 @@
      "w": 1680,
      "h": 150,
      "html": "",
-     "anim": "rise",
+     "anim": "fold",
      "step": 2,
      "radius": 20,
      "fill": "accent",
      "op": 0.08,
-     "delay": 0.3
+     "ao": [
+      120,
+      700
+     ],
+     "dur": 0.95
     },
     {
      "id": "ab0",
@@ -1783,10 +1796,14 @@
      "w": 10,
      "h": 150,
      "html": "",
-     "anim": "rise",
+     "anim": "fold",
      "step": 2,
      "fill": "accent",
-     "delay": 0.3
+     "ao": [
+      120,
+      700
+     ],
+     "dur": 0.95
     },
     {
      "id": "at",
@@ -1798,11 +1815,15 @@
      "fs": 32,
      "color": "fg",
      "html": "2024년 8월 인천 청라의 지하주차장에서는 <span style=\"color:#D93A2F\"><b>1번</b></span>이 눌렸습니다.<br>다음 장에서 그날 방재실의 5분을 봅니다.",
-     "anim": "rise",
+     "anim": "fold",
      "step": 2,
      "lh": 1.45,
-     "delay": 0.3,
-     "valign": "middle"
+     "valign": "middle",
+     "ao": [
+      120,
+      700
+     ],
+     "dur": 0.95
     },
     {
      "id": "asrc",
@@ -2216,11 +2237,16 @@
      "w": 1680,
      "h": 120,
      "html": "",
-     "anim": "rise",
+     "anim": "fold",
      "step": 5,
      "radius": 20,
      "fill": "accent",
-     "op": 0.08
+     "op": 0.08,
+     "ao": [
+      120,
+      800
+     ],
+     "dur": 0.95
     },
     {
      "id": "tx0",
@@ -2231,9 +2257,14 @@
      "w": 10,
      "h": 120,
      "html": "",
-     "anim": "rise",
+     "anim": "fold",
      "step": 5,
-     "fill": "accent"
+     "fill": "accent",
+     "ao": [
+      120,
+      800
+     ],
+     "dur": 0.95
     },
     {
      "id": "txt",
@@ -2245,10 +2276,15 @@
      "fs": 32,
      "color": "fg",
      "html": "스프링클러 <b>연동을 멈춘</b> 것은 <span style=\"color:#D93A2F\"><b>사람의 손</b></span>이었습니다.<br>현장부터 확인하는 절차는 <span style=\"color:var(--accent)\"><b>훈련으로 몸에 익혀야</b></span> 그 순간에 나옵니다.",
-     "anim": "rise",
+     "anim": "fold",
      "step": 5,
      "lh": 1.45,
-     "valign": "middle"
+     "valign": "middle",
+     "ao": [
+      164,
+      800
+     ],
+     "dur": 0.95
     },
     {
      "id": "tsrc",
