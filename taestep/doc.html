@@ -159,6 +159,15 @@ details.vnote[open]>summary{margin-bottom:6px;font-weight:700}
 .tabs,nav.side{scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
 /* 2026-12-17 주 단추 색을 앱 전체와 같은 하늘색 하나로 */
 .btn.pri,.btn.primary{background:#DEDEDC;border-color:#DEDEDC;color:#151415}.btn.pri:hover,.btn.primary:hover{background:#E5E5E3}
+/* 안쪽 화면 정리(2026-12-25) — 전체 메뉴 판과 같은 형식: 묶음 제목 · 고른 칸 = 흰 바탕 · 지금 것 = 주황 표시 */
+.chip{border-radius:8px;transition:background .15s,color .15s,border-color .15s}.chip:hover{color:#fff;background:rgba(221,221,219,.09)}
+.chip[aria-pressed="true"],.chip[aria-pressed="true"]:hover,.btn[aria-pressed=true]{background:#F8F8F6;border-color:#F8F8F6;color:#121314}
+.chips.flt{gap:8px 18px}.chips.flt .fg{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}
+.fl{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#9A9A9A;margin-right:2px;white-space:nowrap}
+.side h5{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#9A9A9A}
+.ver{position:relative;padding-left:24px}.ver::before{content:'';position:absolute;left:8px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;border:1px solid rgba(221,221,219,.34);box-sizing:border-box}
+.ver.on,.ver.on:hover{background:#F8F8F6;border-bottom-color:transparent}.ver.on::before{background:#F0863A;border-color:#F0863A}
+.ver.on b{color:#121314}.ver.on span,.ver.on small{color:#4A4A48}.ver.on .x{color:#121314}
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
@@ -501,7 +510,8 @@ function snippet(d,q){if(!q)return '';const t=TXT[d.id]||'',i=t.toLowerCase().in
 function listTable(L,q){return `<div style="overflow-x:auto"><table class="list"><thead><tr><th>문서</th><th>종류</th><th>업무</th><th>판</th><th>고친 날</th><th>크기</th><th>문서함</th><th></th></tr></thead><tbody>${L.map(d=>`<tr${SEL.has(d.id)?' class="sel"':''} data-go="d-${d.id}" data-doc="${d.id}" draggable="true"><td><b>${d.pin?'<span class="star">★</span> ':''}${hl(d.title,q)}</b>${tagsOf(d).length?` <span class="tg">${tagsOf(d).map(t=>'#'+esc(t)).join(' ')}</span>`:''}${q&&snippet(d,q)?`<div class="sn">${snippet(d,q)}</div>`:d.note?`<div class="sn">${esc(d.note)}</div>`:''}</td><td>${esc(d.kind||'')}</td><td>${esc(d.work||'')}</td><td class="mono">${d.vers.length}</td><td class="mono">${String(d.at||'').slice(0,10)}</td><td class="mono">${fsize(cur(d).size)}</td><td>${esc(boxName(d.box))}</td><td><button type="button" class="x" data-act="carddel" data-id="${d.id}">삭제</button></td></tr>`).join('')}</tbody></table></div>`}
 const match=(d,q)=>!q||[d.title,d.note,d.why,tagsOf(d).join(' '),TXT[d.id]].some(x=>String(x||'').toLowerCase().includes(q.toLowerCase()));
 function filters(L){const uniq=k=>[...new Set(L.map(d=>d[k]).filter(Boolean))].sort(),ch=(k,v,l)=>`<button class="chip" data-act="flt" data-k="${k}" data-v="${esc(v)}" aria-pressed="${ui[k]===v}">${esc(l)}</button>`;
-  return `<div class="chips">${ch('kind','','전체 종류')}${uniq('kind').map(v=>ch('kind',v,v)).join('')}<i></i>${ch('year','','전체 연도')}${uniq('year').map(v=>ch('year',v,v)).join('')}<i></i>${ch('work','','전체 업무')}${uniq('work').map(v=>ch('work',v,v)).join('')}${(tgs=>tgs.length?`<i></i>${ch('tag','','전체 꼬리표')}${tgs.map(v=>ch('tag',v,'#'+v)).join('')}`:'')([...new Set(L.flatMap(tagsOf))].sort())}</div>`}
+  const fg=(t,k,vs,f)=>`<span class="fg"><b class="fl">${t}</b>${ch(k,'','전체')}${vs.map(v=>ch(k,v,f?f(v):v)).join('')}</span>`;
+  return `<div class="chips flt">${fg('종류','kind',uniq('kind'))}${fg('연도','year',uniq('year'))}${fg('업무','work',uniq('work'))}${(tgs=>tgs.length?fg('꼬리표','tag',tgs,v=>'#'+v):'')([...new Set(L.flatMap(tagsOf))].sort())}</div>`}
 let LASTF=[];
 function listView(L,title,sub){
   const q=ui.q.trim(),F=LASTF=L.filter(d=>(!ui.kind||d.kind===ui.kind)&&(!ui.year||d.year===ui.year)&&(!ui.work||d.work===ui.work)&&(!ui.tag||tagsOf(d).includes(ui.tag))&&match(d,q)).sort((a,b)=>String(b.at).localeCompare(String(a.at)));
