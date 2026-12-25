@@ -1069,3 +1069,6 @@ body.play .play-tip { bottom: max(14%, calc(92px + env(safe-area-inset-bottom, 0
 @media (max-width: 639px) and (max-height: 700px) { .gate.hub .hub-node .hub-ic { width: 46px; height: 46px; } .gate.hub .hub-stage { min-height: 380px; } .gate.hub .hub-foot { padding: 8px 16px 10px; } }
 @media (min-width: 900px) and (min-height: 560px) and (max-height: 860px) and (min-aspect-ratio: 1/1) { .hub-clock { position: absolute; left: 190px; top: 24px; margin: 0; white-space: nowrap; } }
 @media (max-height: 559px) and (min-width: 640px) { .hub-clock { display: none; } }
+
+/* 작은 휴대폰 가로(2026-12-25): 아래 탭 줄을 왼쪽 칸 너비 안에 맞춘다 — 넘쳐서 메뉴 칸과 겹치고 왼쪽이 잘리던 것 */
+@media (pointer: coarse) and (max-height: 559px) and (min-width: 640px) and (max-width: 843px) { .gate.hub .hub-tabs { width: 100%; min-width: 0; box-sizing: border-box; padding-left: 0; padding-right: 0; } .gate.hub .hub-tabs button { flex: 1 1 auto; min-width: 40px; padding: 0 3px; letter-spacing: -.02em; } }
