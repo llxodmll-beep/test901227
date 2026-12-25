@@ -309,11 +309,11 @@ def s_pwait(n, total):
     for i, (key, name, ref, _) in enumerate(WAIT_P):
         x = 110 + i * (cw + gw); ok = have(key); done += ok
         els.append(D.S("c", x, 232, cw, 640, WHITE, radius=16, stroke=LINE, sw=2, anim="rise", delay=0.06 * i))
-        els.append(D.I("ci", x + 8, 240, cw - 16, 440, (zsrc("p-medic") if key == "p-ems" else zsrc(key)) if ok else ref, fit="cover" if ok else "contain", radius=10, anim="zoom", delay=0.06 * i))
+        els.append(D.I("ci", x + 8, 240, cw - 16, 440, M + "objs-%s.jpg" % key if ok else ref, fit="cover" if ok else "contain", radius=10, anim="zoom", delay=0.06 * i))
         els.append(D.T("cn", x + 4, 690, cw - 8, 52, name, fs=30, color=NAVY, weight=800, align="center", valign="middle", lh=1.1, anim="fade", delay=0.06 * i))
         els.append(D.T("ck", x + 4, 746, cw - 8, 110, PKEY[key] if ok else "그림 대기", fs=26, color=INK, weight=600, align="center", lh=1.35, anim="fade", delay=0.06 * i))
     els += D.band("b", "복장 색 · 배색 · 패치 자리는 사진 레퍼런스가 기준 — 그림체만 바꾼다", 1)
-    return D.slide("p-wait", els, D.light_bg(n), "[그림] Codex $imagegen 으로 받은 인물 8종(2026-12-25). 구급대원은 25장과 같은 복장(obj-p-medic 의 앞모습)으로 맞췄다. 칸에는 인물 둘레로 오려 키워 보였다 — 원본(obj-p-*.jpg)은 16:9 그대로 있다.\n[주의] 칸 아래 두 줄은 이 그림에 보이는 특징을 적은 것이다(규정 요약 아님). 복장의 근거는 사진 레퍼런스 교안에서 확인한다.\n[확인 필요] 구조대원 헬멧 색 · 근무복 셔츠 색은 사진 레퍼런스와 대조하지 않았다.\n[상태] 8칸 중 %d칸이 이 그림체 그림." % done)
+    return D.slide("p-wait", els, D.light_bg(n), "[그림] Codex $imagegen 으로 받은 인물 8종(2026-12-25). 구급대원은 25장과 같은 복장(obj-p-medic 의 앞모습)으로 맞췄다. 칸에는 여덟 명을 같은 키 · 같은 발 높이로 오려 보였다(objs-p-*.jpg · tools/iso-ref/lineup.py) — 원본(obj-p-*.jpg)은 16:9 그대로 있다.\n[주의] 칸 아래 두 줄은 이 그림에 보이는 특징을 적은 것이다(규정 요약 아님). 복장의 근거는 사진 레퍼런스 교안에서 확인한다.\n[확인 필요] 구조대원 헬멧 색 · 근무복 셔츠 색은 사진 레퍼런스와 대조하지 않았다.\n[상태] 8칸 중 %d칸이 이 그림체 그림." % done)
 
 # ═════════ 건물 · 불 ═════════
 D.add(section("sec-b", "03", "건물 · 불 · 연기", "같은 건물을 끝까지 쓴다 — 바뀌는 것은 불과 연기뿐", M + "c-bldg.jpg"))
@@ -370,13 +370,13 @@ D.add(item("e-amb", "05 구급 · 다수사상자", "119 구급차 — 형광연
            "a Korean 119 ambulance van: lime yellow-green lower body, white upper body and high roof, a red stripe with a heartbeat line along the side, red italic 119, red light bar",
            "주황 = 진압 · 구조, 형광연두 = 구급 — 차 색만으로 역할이 갈린다",
            "[그림] 다수사상자 장면 1번(도착)에서 오려 냄.\n[기준] 사진 레퍼런스 26장: 현행 색 · 띠 · 표식은 「119구급차 제작규격」(2020) 확인 필요. 이 그림의 배색은 기존 교안의 블로그 사진(형광연두 · 흰색)과 같은 계열이다.\n[확인 필요] 심전도 선 · 새매 표식의 정확한 모양과 자리."))
-D.add(item("e-medic", "05 구급 · 다수사상자", "구급대원 — 흰 헬멧 · 주황과 남색 · 등에 119", M + "obj-p-medic.jpg",
+D.add(item("e-medic", "05 구급 · 다수사상자", "구급대원 — 흰 헬멧 · 주황과 남색 · 등에 소방 119", M + "obj-p-medic-b.jpg",
            "두 명이 한 조. 가방을 들고 뛰거나, 무릎을 꿇고 처치한다.",
-           [("헬멧", NAVY, "흰색 안전모형 — 방화헬멧과 모양이 다르다"), ("상의", ORG, "주황 몸판 + 남색 어깨 · 옆판, 등에 흰 119"),
+           [("헬멧", NAVY, "흰색 안전모형 — 방화헬멧과 모양이 다르다"), ("상의", ORG, "주황 몸판 + 남색 어깨 · 옆판, 등에 흰 「소방 119」"),
             ("하의", NAVY, "남색 바지 · 검정 신발, 흰 장갑"), ("손", RED, "빨간 구급가방 · 검정 장비 가방")],
-           "Korean 119 paramedics: WHITE safety helmet, orange jacket with dark navy shoulder yoke and side panels, white 119 on the navy upper back, navy trousers, white medical gloves, carrying a red medical bag",
+           "Korean 119 paramedics: WHITE safety helmet, orange jacket with navy shoulders and side panels, small white \"소방\" above large white \"119\" on the navy back, navy trousers, white gloves, red medical bag",
            "흰 헬멧이면 구급 — 방화복 대원 · 청록 지휘관과 섞여 있어도 바로 찾는다",
-           "[그림] Codex $imagegen 으로 새로 받은 구급대원 2명(앞 · 뒤, 2026-12-25) — 그전의 장면에서 오린 컷은 머리가 잘리고 흐려서 바꿨다.\n[기준] 사진 레퍼런스 145장: 구급대원 헬멧 = 흰색(소방청 2021) · 흰색 안전모형(그림 기준). 상의는 기동복 배색(주황 + 남색)과 같다.\n[확인 필요] 구급대원의 현장 복장(감염보호복 · 구급 조끼 등)은 상황에 따라 다르다 — 실제 사진으로 대조.", imgw=760))
+           "[그림] Codex $imagegen 으로 새로 받은 구급대원 2명(앞 · 뒤, 2026-12-25) — 그전의 장면에서 오린 컷은 머리가 잘리고 흐려서 바꿨다. 등판의 「소방」은 받은 그림(119 만 있음) 위에 기동복 기준 사진대로 얹었다(tools/iso-ref/lineup.py).\n[기준] 사진 레퍼런스 145장: 구급대원 헬멧 = 흰색(소방청 2021) · 흰색 안전모형(그림 기준). 상의는 기동복 배색(주황 + 남색)과 같다.\n[확인 필요] 구급대원의 현장 복장(감염보호복 · 구급 조끼 등)은 상황에 따라 다르다 — 실제 사진으로 대조.", imgw=760))
 TRI = [("e-red", "긴급", "#C8372D", "빨강 — 구급대원이 붙어 처치한다"), ("e-yellow", "응급", "#D9A400", "노랑 — 은박 보온포를 두르고 앉아 대기"),
        ("e-green", "비응급", "#2E7D4F", "초록 — 스스로 걷고 서 있다"), ("e-black", "사망", "#2B2B2E", "검정 — 회색 덮개만, 사람 모습은 그리지 않는다")]
 @D.add
@@ -494,10 +494,25 @@ D.add(grid("k-piece", "07 조각", "차 · 드론 · 불은 투명 조각 — �
      (MM + "firstin-s-drone.png", "드론", {}), (MM + "firstin-s-flame.png", "불꽃", {}), (MM + "firstin-s-flamea.webp", "움직이는 불꽃", {}), (MM + "firstin-s-victim.png", "구조대상자", {}), (MM + "firstin-patch-iic.png", "지휘관 패치", {})], 5,
     "같은 차도 각도가 둘 — 달리는 길에는 출동 각도, 세운 자리에는 도착 각도",
     FI + "\n[쓰는 법] 모두 배경이 투명한 조각이다. 빈 배경(07 배경) 위에 얹고 길 따라 움직이기(path)로 옮긴다.\n[주의] 조각은 작다(가로 100~430px) — 화면에서 원래 크기보다 크게 키우면 흐려진다.", fit="contain"))
-D.add(grid("k-fig", "07 조각 · 인물", "복장 여덟 — 받침을 지운 정면 인물, 그대로 걸어 다닌다",
-    [(M + ("fig-medic.png" if k == "ems" else "fig-%s-b.png" % k), nm, {}) for k, nm in [("cmdr", "현장지휘관"), ("crew", "진압대원"), ("rescue", "구조대원"), ("ems", "구급대원"), ("mobile", "기동복"), ("active", "활동복"), ("duty", "근무복"), ("dress", "정복")]], 8,
-    "정면으로 선 한 장이면 된다 — 걷는 인물 기능이 다리를 번갈아 든다",
-    "[그림] 02의 「복장 여덟」(obj-p-*)에서 받침을 지운 투명 조각(media/iso/fig-*-b.png, 높이 600). 처음 판(fig-*.png)은 장화 · 반사띠가 반쯤 비쳐서 메운 판(-b)을 새로 만들었다(tools/iso-ref/figfix.py). 구급대원만 25장 복장의 조각(fig-medic.png · tools/iso-ref/medic.py).\n[쓰는 법] 그림 요소에 걷는 인물(walk)을 켜고 길 따라 움직이면, 움직이는 동안 다리를 번갈아 든다.\n[한계] 다리 관절까지 굽는 걸음은 아니다 — 옆모습 · 뒷모습 그림에는 어색하다(TAESTEP 스킬 문서).", fit="contain"))
+FIGS = [("fig-cmdr-b", "현장지휘관"), ("fig-crew-b", "진압대원"), ("fig-rescue-b", "구조대원"), ("fig-medic", "구급대원"), ("fig-mobile-b", "기동복"), ("fig-active-b", "활동복"), ("fig-duty-b", "근무복"), ("fig-dress-b", "정복")]
+@D.add
+def s_kfig(n, total):
+    """복장 여덟 — 칸을 나누지 않고 한 줄로 세워 키와 발 높이를 맞춘다(2026-12-25 사용자 지시: 대원들 크기 비슷하게)"""
+    from PIL import Image
+    els = base(n, total, "07 조각 · 인물", "복장 여덟 — 받침을 지운 정면 인물, 그대로 걸어 다닌다")
+    els.append(D.S("g", 110, 232, 1700, 640, WHITE, radius=18, stroke=LINE, sw=2))
+    H = 500; fig = []
+    for f, nm in FIGS:
+        im = Image.open(os.path.join(ROOT, "taestep", M, f + ".png")); b = im.getchannel("A").point(lambda v: 255 * (v > 60)).getbbox()
+        k = H / (b[3] - b[1]); fig.append((f, nm, im.width * k, im.height * k, b[0] * k, b[1] * k, (b[2] - b[0]) * k))
+    gap = (1700 - 40 - sum(t[6] for t in fig)) / len(fig); x = 130 + gap / 2; foot = 790
+    els.append(D.S("gl", 140, foot - 2, 1640, 3, LINE))
+    for i, (f, nm, w, h, bx, by, bw) in enumerate(fig):
+        els.append(D.I("g", round(x - bx, 1), round(foot - H - by, 1), round(w, 1), round(h, 1), M + f + ".png", fit="contain", anim="rise", delay=0.05 * i))
+        els.append(D.T("g", round(x + bw / 2 - 105, 1), 804, 210, 50, nm, fs=28, color=NAVY, weight=800, align="center", valign="middle", lh=1.1, anim="fade", delay=0.05 * i))
+        x += bw + gap
+    els += D.band("b", "정면으로 선 한 장이면 된다 — 걷는 인물 기능이 다리를 번갈아 든다", 1)
+    return D.slide("k-fig", els, D.light_bg(n), "[그림] 02의 「복장 여덟」(obj-p-*)에서 받침을 지운 투명 조각(media/iso/fig-*-b.png, 높이 600). 처음 판(fig-*.png)은 장화 · 반사띠가 반쯤 비쳐서 메운 판(-b)을 새로 만들었다(tools/iso-ref/figfix.py). 구급대원만 25장 복장의 조각(fig-medic.png · tools/iso-ref/medic.py).\n[쓰는 법] 그림 요소에 걷는 인물(walk)을 켜고 길 따라 움직이면, 움직이는 동안 다리를 번갈아 든다.\n[한계] 다리 관절까지 굽는 걸음은 아니다 — 옆모습 · 뒷모습 그림에는 어색하다(TAESTEP 스킬 문서).")
 D.add(grid("k-fig2", "07 조각 · 인물", "장면 속 인물 아홉 — 뒷모습 · 옆모습은 장면에서 오렸다",
     [(MM + "firstin-s-cmdr.png", "지휘관 · 뒷모습", {}), (MM + "firstin-s-cmdr2.png", "지휘관 · 무전", {}), (MM + "firstin-fig-cmd.png", "지휘관 · 큰 판", {}), (MM + "firstin-s-c1.png", "대원 · 걷는 중 ①", {}), (MM + "firstin-s-c2.png", "대원 · 걷는 중 ②", {}),
      (MM + "firstin-s-ffs.png", "대원 · 선 자세", {}), (MM + "firstin-s-ffs2.png", "대원 · 용기 착용", {}), (MM + "firstin-s-ffs3.png", "대원 · 걷기 짝", {}), (MM + "firstin-s-pilot.png", "드론 조종자", {})], 5,

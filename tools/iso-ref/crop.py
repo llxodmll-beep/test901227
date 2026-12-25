@@ -29,7 +29,7 @@ def cut(im, b, R, pad, cx=None):
     return im.crop((int(l), int(t), int(l + w), int(t + h)))
 for f in sorted(glob.glob(os.path.join(ISO, "obj-*.jpg"))):
     k = os.path.basename(f)[4:-4]
-    if k.startswith(("d-s-", "e-s-")) or k == "p-medic": continue   # p-medic 은 두 사람이라 원본 그대로 쓴다
+    if k.startswith(("d-s-", "e-s-")) or k.startswith("p-medic"): continue   # p-medic 은 두 사람이라 원본 그대로 쓴다
     im = Image.open(f).convert("RGB"); b = box(im)
     if not b: print("건너뜀", k); continue
     if person(k): c = cut(im, b, 0.45, 1.10, cx=b[4])
