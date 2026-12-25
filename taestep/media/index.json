@@ -2875,6 +2875,22 @@
   {
    "src": "media/firstin-g-cutz2.jpg",
    "name": "실기평가표 해설 · 건물 단면(미니어처 그림 — Codex 생성, 1.8배 확대)"
+  },
+  {
+   "src": "media/firstin-g-deploy.jpg",
+   "name": "실기평가표 해설 · 장면: 소방력 배치(펌프차 · 물탱크차)(Codex 생성)"
+  },
+  {
+   "src": "media/firstin-g-assign.jpg",
+   "name": "실기평가표 해설 · 장면: 임무 지시(지휘관과 대원 2명)(Codex 생성)"
+  },
+  {
+   "src": "media/firstin-g-request.jpg",
+   "name": "실기평가표 해설 · 장면: 구급차 · 사다리차 도착(Codex 생성)"
+  },
+  {
+   "src": "media/firstin-g-rescue.jpg",
+   "name": "실기평가표 해설 · 장면: 구조대상자 구조 후(Codex 생성)"
   }
  ]
 }
