@@ -309,7 +309,7 @@ input.t{min-height:42px;padding:0 12px;border-radius:8px;border:1px solid var(--
   /* ── 목록 ── */
   const ENVN = { proj: '빔프로젝터', gray: '흑백 인쇄', cvd: '적록 색각' };
   const hit = s => { const q = F.q.trim().toLowerCase(); if (F.mode && (F.mode === 'd') !== s.dark) return false; if (F.g && s.g !== F.g) return false; if (F.fav && !fav.has(s.id)) return false; if (F.env && !K.envOk(s, F.env)) return false; if (!q) return true;
-    return [s.n, s.d, s.use, s.avoid, (G[s.g] || [])[1] || '내 색', s.bg, s.bg2, s.title, s.fg, s.muted, s.accent, s.a2].join(' ').toLowerCase().includes(q.replace(/^#/, '#')); };
+    return [s.n, s.d, s.use, s.avoid, s.ty || '', s.mo || '', (G[s.g] || [])[1] || '내 색', s.bg, s.bg2, s.title, s.fg, s.muted, s.accent, s.a2].join(' ').toLowerCase().includes(q.replace(/^#/, '#')); };
   const list = () => { let a = all().filter(hit); if (F.sort === 'cr') a = a.slice().sort((x, y) => K.bodyCr(y) - K.bodyCr(x)); if (F.sort === 'name') a = a.slice().sort((x, y) => x.n.localeCompare(y.n, 'ko')); return a; };
   const gname = s => s.g === 'my' ? '내 색' : G[s.g][1];
   const chips = () => { const base = all().filter(s => (!F.mode || (F.mode === 'd') === s.dark)); const n = g => base.filter(s => !g || s.g === g).length;
@@ -345,7 +345,7 @@ input.t{min-height:42px;padding:0 12px;border-radius:8px;border:1px solid var(--
     return {
       hex: `${s.n}\n` + TOK.map(([k, t]) => `${t}\t${s[k]}`).join('\n'),
       css: `/* ${s.n} */\n:root{\n` + [['--bg', s.bg], ['--bg2', s.bg2], ['--title', s.title], ['--fg', s.fg], ['--muted', s.muted], ['--accent', s.accent], ['--accent-ink', s.ink], ['--accent2', s.a2], ['--line', s.line]].map(([k, v]) => `  ${k}: ${v};`).join('\n') + '\n}',
-      claude: `TAESTEP 교안을 아래 스킨으로 만들어 줘(또는 지금 교안에 입혀 줘).\n\n스킨: ${s.n} (${s.dark ? '어두운' : '밝은'} 바탕)\n색: ${hexes}\n가까운 기본 테마: ${nr[0]} + accent ${s.accent}\n\n규칙\n- 색 비율은 바탕 60 · 면과 글 30 · 강조 10. 강조색은 한 장에 한 곳만.\n- 둘째 강조(${s.a2})는 주의 · 증감 표시에만, 색과 글자를 함께 써서 알린다.\n- 강조색 면 위의 글자는 ${s.ink}.\n- 글자: ${g ? g[2] : '제목 굵기 800, 본문 24 이상(1920 기준).'}\n- 모션: ${g ? g[3] : '차분하게, 결론 띠는 마지막 클릭.'}\n- 피할 것: ${s.avoid}\n- 다 만든 뒤 1920×1080 · 1366×768 · 844×390 · 390×844 에서 글자 대비와 넘침을 확인해 줘.`,
+      claude: `TAESTEP 교안을 아래 스킨으로 만들어 줘(또는 지금 교안에 입혀 줘).\n\n스킨: ${s.n} (${s.dark ? '어두운' : '밝은'} 바탕)\n색: ${hexes}\n가까운 기본 테마: ${nr[0]} + accent ${s.accent}\n\n규칙\n- 색 비율은 바탕 60 · 면과 글 30 · 강조 10. 강조색은 한 장에 한 곳만.\n- 둘째 강조(${s.a2})는 주의 · 증감 표시에만, 색과 글자를 함께 써서 알린다.\n- 강조색 면 위의 글자는 ${s.ink}.\n- 글자: ${s.ty || (g ? g[2] : '제목 굵기 800, 본문 24 이상(1920 기준).')}\n- 모션: ${s.mo || (g ? g[3] : '차분하게, 결론 띠는 마지막 클릭.')}\n- 피할 것: ${s.avoid}\n- 다 만든 뒤 1920×1080 · 1366×768 · 844×390 · 390×844 에서 글자 대비와 넘침을 확인해 줘.`,
       ai: `아래 색 체계로 16:9 발표 슬라이드를 디자인해 줘.\n\n- 바탕 ${s.bg}, 카드 · 상자 면 ${s.bg2}, 선 ${s.line}\n- 제목 글자 ${s.title}, 본문 글자 ${s.fg}, 보조 글 ${s.muted}\n- 강조색 ${s.accent} (그 위 글자는 ${s.ink}) — 한 장에 한 곳만\n- 둘째 강조 ${s.a2} — 주의 · 증감 표시에만\n- 색 비율: 바탕 60 · 면과 글 30 · 강조 10. 이 밖의 색, 그라데이션, 빛 번짐, 그림자 장식은 쓰지 않는다.\n- 한 장에 메시지 하나. 제목은 단정형 한 문장, 본문 글자는 24pt 이상.\n- 모서리 둥글기 ${s.r}px, 글꼴은 고딕 계열(Pretendard) 한 가지.`,
       img: `발표 슬라이드 배경으로 쓸 16:9 그림. 글자 · 숫자 · 로고는 넣지 않는다.\n전체 색조는 ${s.bg} ${s.dark ? '(어두운 바탕)' : '(밝은 바탕)'}, 보조 색 ${s.bg2}, 아주 작은 면적에만 ${s.accent} 를 쓴다.\n왼쪽 60%는 글자를 얹을 수 있게 ${s.dark ? '어둡고' : '밝고'} 단순하게 비워 두고, 무늬 · 질감은 오른쪽에 옅게 둔다.\n빛 번짐, 반짝이, 과한 그라데이션은 넣지 않는다.`,
       link: location.origin + location.pathname + '#' + s.id,
@@ -358,7 +358,7 @@ input.t{min-height:42px;padding:0 12px;border-radius:8px;border:1px solid var(--
     ckPaint();
     $('#moved').textContent = s.moved.length ? `대비 기준에 맞추려고 처음 고른 색에서 조금 옮긴 칸: ${s.moved.map(k => (TOK.find(t => t[0] === k) || [])[1]).join(' · ')}.` : '처음 고른 색 그대로 기준을 통과했습니다.';
     const g = s.g === 'my' ? null : G[s.g];
-    $('#rx').innerHTML = [['쓰는 곳', s.use], ['피할 곳', s.avoid], ['글자', g ? g[2] : '제목 굵기 800 · 본문 24 이상(1920 기준).'], ['모션', g ? g[3] : '차분하게. 결론 띠는 마지막 클릭.'], ['모서리', s.r ? s.r + 'px' : '각진 모서리(0)']].map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
+    $('#rx').innerHTML = [['쓰는 곳', s.use], ['피할 곳', s.avoid], ['글자', s.ty || (g ? g[2] : '제목 굵기 800 · 본문 24 이상(1920 기준).')], ['모션', s.mo || (g ? g[3] : '차분하게. 결론 띠는 마지막 클릭.')], ['모서리', s.r ? s.r + 'px' : '각진 모서리(0)']].map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
     const nr = near(s); $('#near').textContent = `TAESTEP 편집 화면에서 직접 고를 때 가장 가까운 것: [교안 설정] 테마 「${nr[1]}」 + 강조색 ${s.accent}. 9칸을 모두 입히려면 「Claude 에게 줄 지시문」을 복사해 맡기세요.`;
     $('#dFav').setAttribute('aria-pressed', fav.has(s.id)); $('#dFav').textContent = fav.has(s.id) ? '즐겨찾기 됨' : '즐겨찾기';
     $('#dCmp').setAttribute('aria-pressed', cmp.includes(s.id)); $('#dCmp').textContent = cmp.includes(s.id) ? '비교에 담김' : '비교에 담기';
