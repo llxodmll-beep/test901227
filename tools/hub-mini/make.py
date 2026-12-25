@@ -1,6 +1,7 @@
 """메인 단축키 미니어처 9개를 Blender(bpy)로 그린다.
 쓰는 법: python3.13 -m venv v && v/bin/pip install bpy && v/bin/python tools/hub-mini/make.py <나올 폴더> [이름 …]
-재질은 흰색 · 짙은 회색 · 주황 셋(+ 옅은 회색). 바탕은 투명. 나온 PNG 를 webp 로 줄여 taestep/ts/art/mini-<이름>-<판>.webp 로 넣는다."""
+재질은 흰색 · 짙은 회색 · 주황 셋(+ 옅은 회색). 바탕은 투명. 나온 PNG 를 webp 로 줄여 taestep/ts/art/mini-<이름>-<판>.webp 로 넣는다.
+도는 판: TURN=25 PX=232 SPP=40 로 뽑아 가로로 이어 붙인다(taestep/ts/art/spin-<이름>-<판>.webp, 좌우 42도 왕복)."""
 import bpy, sys, math, os
 from mathutils import Vector
 OUT = sys.argv[1]; ONLY = sys.argv[2:]
@@ -119,8 +120,16 @@ for k, (f, yaw) in ITEMS.items():
     light((-4.5, -5, 7), 4, 540); light((5, -3.5, 3), 4, 190); light((3.5, 5, 5), 3, 720, (1, .93, .86)); light((-5, 3.5, 3), 3, 380, (.95, .97, 1))
     wd = bpy.data.worlds.new('w'); sc.world = wd; wd.use_nodes = True; wd.node_tree.nodes['Background'].inputs[0].default_value = (.5, .5, .5, 1); wd.node_tree.nodes['Background'].inputs[1].default_value = .55
     cam = bpy.data.objects.new('c', bpy.data.cameras.new('c')); sc.collection.objects.link(cam); sc.camera = cam; cam.data.lens = 85; el = 26 if k != 'drone' and k != 'indoor' else 38
-    dv = Vector((0, -math.cos(R(el)), math.sin(R(el)))); cam.rotation_euler = (-dv).to_track_quat('-Z', 'Y').to_euler(); dg = bpy.context.evaluated_depsgraph_get()
-    pts = [o.evaluated_get(dg).matrix_world @ v.co for o in sc.objects if o.type == 'MESH' for v in o.evaluated_get(dg).data.vertices]; q = cam.rotation_euler.to_matrix(); rx, uy = q @ Vector((1, 0, 0)), q @ Vector((0, 1, 0))
-    xs = [p.dot(rx) for p in pts]; ys = [p.dot(uy) for p in pts]; span = max(max(xs)-min(xs), max(ys)-min(ys)); ctr = rx*((max(xs)+min(xs))/2)+uy*((max(ys)+min(ys))/2)
-    cam.location = ctr+dv*(span*1.1*85/36+1.2); r = sc.render; r.engine = 'CYCLES'; sc.cycles.samples = int(os.environ.get('SPP', 96)); sc.cycles.use_denoising = True; sc.cycles.device = 'CPU'
-    r.resolution_x = r.resolution_y = int(os.environ.get('PX', 512)); r.film_transparent = True; r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGBA'; sc.view_settings.view_transform = 'Standard'; r.filepath = os.path.join(OUT, k+'.png'); bpy.ops.render.render(write_still=True)
+    N = int(os.environ.get('TURN', 0)); angs = [max(yaw, -10 if k in ('deck', 'doc', 'send') else -90)+42*math.sin(math.pi*(j/(N-1)-.5)) for j in range(N)] if N > 1 else [yaw]
+    dv = Vector((0, -math.cos(R(el)), math.sin(R(el)))); cam.rotation_euler = (-dv).to_track_quat('-Z', 'Y').to_euler(); q = cam.rotation_euler.to_matrix(); rx, uy = q @ Vector((1, 0, 0)), q @ Vector((0, 1, 0)); xs, ys = [], []
+    for a in angs[::4]+[angs[-1]]:
+        e.rotation_euler = (0, 0, R(a)); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
+        for o in sc.objects:
+            if o.type == 'MESH':
+                ev = o.evaluated_get(dg)
+                for v in ev.data.vertices: p = ev.matrix_world @ v.co; xs.append(p.dot(rx)); ys.append(p.dot(uy))
+    span = max(max(xs)-min(xs), max(ys)-min(ys)); ctr = rx*((max(xs)+min(xs))/2)+uy*((max(ys)+min(ys))/2)
+    cam.location = ctr+dv*(span*1.1*85/36+1.2); r = sc.render; r.engine = 'CYCLES'; sc.cycles.samples = int(os.environ.get('SPP', 96)); sc.cycles.use_denoising = True; sc.cycles.device = 'CPU'; r.use_persistent_data = True
+    r.resolution_x = r.resolution_y = int(os.environ.get('PX', 512)); r.film_transparent = True; r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGBA'; sc.view_settings.view_transform = 'Standard'
+    for j, a in enumerate(angs):
+        e.rotation_euler = (0, 0, R(a)); r.filepath = os.path.join(OUT, f'{k}-{j:02d}.png' if N > 1 else k+'.png'); bpy.ops.render.render(write_still=True)

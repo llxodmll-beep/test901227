@@ -51,7 +51,7 @@ addEventListener('DOMContentLoaded',()=>{if(window.TSAccess||typeof TSAccess!=='
 addEventListener('keydown',e=>{if(g.hidden||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||'')||document.querySelector('.modal:not([hidden])'))return;const a=e.key==='9'?g.querySelector('a.hub-node[href="skins.html"]'):[...g.querySelectorAll('a.hub-node')].filter(n=>n.getAttribute('href')!=='skins.html')[+e.key-1];if(a&&/^[1-9]$/.test(e.key)){e.preventDefault();a.click()}});
 g.addEventListener('click',e=>{const a=e.target.closest('a.hub-node');if(!a||a.target==='_blank'||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;e.preventDefault();g.classList.add('leaving');setTimeout(()=>{location.href=a.href},230)});})();
 </script>
-<script src="ts/gate.js?v=14" defer></script>
+<script src="ts/gate.js?v=14" defer></script><script src="ts/holo.js" defer></script>
 <header class="top hm-top">
   <a class="brand" href="./"><img src="icon.svg" alt=""><b>TAESTEP</b></a>
   <label class="hm-search"><svg class="hi" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="교안 제목 · 폴더 검색" autocomplete="off"><kbd>/</kbd></label>
