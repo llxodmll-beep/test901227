@@ -1033,3 +1033,39 @@ body.play .play-tip { bottom: max(14%, calc(92px + env(safe-area-inset-bottom, 0
 @media (min-width: 900px) and (max-width: 1180px) and (min-height: 560px) { html.is-guest .gate.hub .hub-node:has(.hub-lock) .hub-lock { align-self: flex-start; margin-top: 3px; } html.is-guest .gate.hub .hub-node:has(.hub-lock) .hub-tx span { margin-right: -74px; } }
 @media (max-height: 559px) and (min-width: 640px) { html.is-guest .gate.hub .hub-node:has(.hub-lock) .hub-lock { align-self: flex-start; margin-top: 2px; } html.is-guest .gate.hub .hub-node:has(.hub-lock) .hub-tx span { margin-right: -70px; } }
 @media (max-height: 559px) and (min-width: 640px) and (max-width: 760px) { .gate.hub .hub-tx b { font-size: 15px; } html.is-guest .gate.hub .hub-node:has(.hub-lock) .hub-tx b { font-size: 14px; letter-spacing: 0; } .gate.hub .hub-tx span { font-size: 14px; } }
+
+/* 메인 계기판(2026-12-25 사용자 요청): 인물 뒤 눈금 링 + 가지를 따라 흐르는 신호 + 켜지는 순서. 색은 무채색 + 주황 하나 */
+.hub-hud { position: absolute; left: 50%; top: 50%; height: 96%; aspect-ratio: 1; translate: -50% -50%; overflow: visible; fill: none; stroke: rgba(255, 255, 255, .3); stroke-width: 1; pointer-events: none; }
+.hub-hud g { transform-origin: 200px 200px; } .hub-hud .b { stroke: rgba(255, 255, 255, .55); } .hub-hud .w { stroke: rgba(255, 255, 255, .26); stroke-width: 5; } .hub-hud .o { stroke: var(--hub-ac); stroke-width: 4; } .hub-hud .h-d { stroke-dasharray: 2 7; } .hub-hud .h-e { stroke: var(--hub-ac); stroke-width: 1.5; }
+.hub-st { display: none; }
+.hub-clock { margin: 6px 0 0; font-size: 14px; font-weight: 600; color: #A3A39F; font-variant-numeric: tabular-nums; text-shadow: 0 1px 8px #121314; } .hub-clock b { color: #F2F2F0; font-weight: 700; margin-right: 4px; } .hub-clock i { font-style: normal; color: var(--hub-ac); }
+.gate.hub .hub-links path.run { stroke: var(--hub-ac); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 7 200; stroke-dashoffset: 7; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .hub-hud .h-a { animation: hudSpin 120s linear infinite; } .hub-hud .h-b { animation: hudSpin 46s linear infinite reverse; } .hub-hud .h-c { animation: hudSpin 28s linear infinite; }
+  .gate.hub .hub-links path.run { opacity: 1; animation: hudRun 2.6s cubic-bezier(.4, 0, .5, 1) infinite; }
+  .boot .hub-hud { animation: hudOpen .9s cubic-bezier(.2, .8, .2, 1) both; } .boot .hub-node { animation: hudNode .5s ease-out both; } .boot .hub-node:nth-of-type(2) { animation-delay: .12s; } .boot .hub-node:nth-of-type(3) { animation-delay: .24s; } .boot .hub-node:nth-of-type(4) { animation-delay: .36s; } .boot .hub-node:nth-of-type(5) { animation-delay: .48s; } .boot .hub-links { animation: hudFade .6s .8s both; }
+}
+@keyframes hudSpin { to { transform: rotate(360deg); } }
+@keyframes hudRun { 0% { stroke-dashoffset: 7; } 70%, 100% { stroke-dashoffset: -100; } }
+@keyframes hudOpen { from { opacity: 0; scale: .6; rotate: -50deg; } }
+@keyframes hudNode { from { opacity: 0; } }
+@keyframes hudFade { from { opacity: 0; } }
+/* 휴대전화: 목록 대신 인물 양옆의 상징 단추(단축키). 한 화면에 9개가 다 들어온다 */
+@media (max-width: 639px) {
+  .gate.hub { display: flex; flex-direction: column; } .hub-links { display: block; }
+  .gate.hub .hub-stage { order: 2; display: grid; grid-template-columns: 78px minmax(0, 1fr) 78px; column-gap: 0; align-items: stretch; flex: 1 0 auto; min-height: 420px; padding: 8px max(10px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left)); }
+  .gate.hub .hub-col, .gate.hub .hub-col.r { order: 0; margin: 0; padding: 0; gap: 4px; justify-content: space-evenly; align-items: center; position: relative; z-index: 2; }
+  .gate.hub .hub-fig { order: 0; width: auto; height: auto; min-height: 0; max-height: none; max-width: none; margin: 0 -14px; } .gate.hub .hub-fig img { max-height: 74%; max-width: 80%; bottom: 12%; }
+  .hub-hud { height: auto; width: 128%; top: 46%; } .hub-clock { white-space: nowrap; }
+  .gate.hub .hub-grp, .gate.hub .hub-tx { display: none; }
+  .gate.hub .hub-node, .gate.hub .hub-node:hover, .gate.hub .hub-node:focus-visible, .gate.hub .hub-node:active { flex-direction: column; justify-content: center; gap: 5px; width: 76px; min-height: 0; padding: 2px 0; border: 0; background: none; box-shadow: none; color: #C9C9C5; }
+  .gate.hub .hub-node .hub-ic { width: 52px; height: 52px; background: #1A1B1D; border: 1.5px solid rgba(255, 255, 255, .26); color: #E4E4E0; box-shadow: 0 0 0 4px rgba(18, 19, 20, .75), 0 8px 16px -6px rgba(0, 0, 0, .8); transition: border-color .25s, color .25s; } .gate.hub .hub-node .hub-ic .hi { width: 25px; height: 25px; }
+  .gate.hub .hub-node.grp-on { color: #fff; } .gate.hub .hub-node.grp-on .hub-ic { border-color: var(--hub-ac); }
+  .gate.hub .hub-node:active .hub-ic, .gate.hub .hub-node:focus-visible .hub-ic { background: var(--hub-ac); border-color: var(--hub-ac); color: #121314; }
+  .hub-st { display: block; font-size: 14px; font-weight: 700; line-height: 1.2; white-space: nowrap; text-shadow: 0 1px 5px #121314, 0 0 2px #121314; }
+  html.is-guest .gate.hub .hub-node .hub-lock { position: absolute; right: 9px; top: 0; width: 18px; height: 18px; margin: 0; border-radius: 50%; font-size: 0; background: #2A2B2D url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9A27E' stroke-width='2.6'%3E%3Crect x='5' y='11' width='14' height='9' rx='1.5'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center / 12px no-repeat; }
+  .gate.hub .hub-tabs { order: 3; padding: 10px 16px 0; } .gate.hub .hub-foot { order: 4; padding-top: 12px; }
+}
+@media (max-width: 639px) and (max-height: 700px) { .gate.hub .hub-node .hub-ic { width: 46px; height: 46px; } .gate.hub .hub-stage { min-height: 380px; } .gate.hub .hub-foot { padding: 8px 16px 10px; } }
+@media (min-width: 900px) and (min-height: 560px) and (max-height: 860px) and (min-aspect-ratio: 1/1) { .hub-clock { position: absolute; left: 190px; top: 24px; margin: 0; white-space: nowrap; } }
+@media (max-height: 559px) and (min-width: 640px) { .hub-clock { display: none; } }

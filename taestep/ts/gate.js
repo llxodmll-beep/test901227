@@ -1,7 +1,7 @@
 /* TAESTEP 메인 화면 — 가운데 인물 + 양옆 메뉴 가지(2026-12-24 사용자 결정)
    · 인물 세 장(기동복 = 훈련 · 교육 / 방화복 = 현장지휘 / 근무복 = 업무)은 그림에서 오려 낸 것(ts/art/hub-f1~3.webp).
    · 메뉴에 마우스를 올리거나 초점을 주면 그 묶음의 인물로 바뀌고 그 가지만 켜진다. 가만히 두면 8초마다 다음 인물로 넘어간다.
-   · 가지(선)는 넓은 화면에서만 그린다. 좁은 화면은 인물 아래에 묶음별 목록. 빛 입자 · 마우스 따라 움직임은 없다(차분하게). */
+   · 가지(선)는 넓은 화면에서만 그린다. 휴대전화(639px 이하)는 인물 양옆의 상징 단추 9개와 가지, 그 사이 크기(태블릿 세로 · 휴대전화 가로)는 묶음별 목록. 빛 입자 · 마우스 따라 움직임은 없다(차분하게). */
 'use strict';
 (() => {
   const g = document.getElementById('gate'); if (!g || !g.classList.contains('hub')) return;
@@ -35,10 +35,12 @@
     if (!shown() || !wide()) { svg.innerHTML = ''; return; }
     const G = g.getBoundingClientRect(), h = fig.getBoundingClientRect(), cy = h.top + h.height * .5 - G.top; let o = '';
     svg.setAttribute('viewBox', `0 0 ${G.width} ${G.height}`);
-    nodes.forEach(n => { const r = n.getBoundingClientRect(); if (!r.width) return; const left = r.left + r.width / 2 < h.left + h.width / 2;
+    const mini = matchMedia('(max-width: 639px)').matches;
+    nodes.forEach(n => { const r = (mini ? n.querySelector('.hub-ic') : n).getBoundingClientRect(); if (!r.width) return; const left = r.left + r.width / 2 < h.left + h.width / 2;
       const x1 = (left ? r.right : r.left) - G.left, y1 = r.top + r.height / 2 - G.top, x2 = h.left - G.left + h.width * (left ? .3 : .7), y2 = cy + (y1 - cy) * .25, mx = (x1 + x2) / 2;
       const c = n === hot ? ' class="hot"' : +n.dataset.f === cur ? ' class="on"' : '';
-      o += `<path${c} d="M${x1.toFixed(1)},${y1.toFixed(1)} C${mx.toFixed(1)},${y1.toFixed(1)} ${mx.toFixed(1)},${y2.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}"/><circle${c} cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="3"/>`; });
+      o += `<path${c} d="M${x1.toFixed(1)},${y1.toFixed(1)} C${mx.toFixed(1)},${y1.toFixed(1)} ${mx.toFixed(1)},${y2.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}"/><circle${c} cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="3"/>`;
+      if (c) o += `<path class="run" pathLength="100" d="M${x2.toFixed(1)},${y2.toFixed(1)} C${mx.toFixed(1)},${y2.toFixed(1)} ${mx.toFixed(1)},${y1.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}"/>`; });
     svg.innerHTML = o; }); };
   /* 메뉴 위를 빠르게 훑을 때 장면이 연달아 바뀌지 않게, 0.16초 머문 뒤에 바꾼다(가지의 색은 바로 바뀐다) */
   const enter = n => { hot = n; due = 0; draw(); clearTimeout(dwell); dwell = setTimeout(() => { if (hot === n && +n.dataset.f !== cur) show(+n.dataset.f); }, 160); }, leave = n => { if (hot === n) { hot = null; clearTimeout(dwell); want = 0; due = Date.now() + GAP; draw(); } };
@@ -54,4 +56,8 @@
   fig.querySelectorAll('img').forEach(i => i.classList.toggle('on', +i.dataset.f === 1)); if (bgs) bgs.querySelectorAll('i').forEach(i => i.classList.toggle('on', +i.dataset.f === 1));
   g.querySelectorAll('.hub-node, .hub-grp').forEach(n => n.classList.toggle('grp-on', +n.dataset.f === 1)); draw();
   setTimeout(() => { load(2); load(3); }, 300);
+  /* 계기판(2026-12-25 사용자 요청 「자비스 느낌」): 실제 시각만 적는다(뜻 없는 숫자는 넣지 않는다). 링 · 가지의 신호는 app.css 의 .hub-hud · .run */
+  const ck = document.getElementById('hubClock'), tick = () => { if (!ck || !shown()) return; const d = new Date(), z = n => String(n).padStart(2, '0'); ck.innerHTML = `<b>${z(d.getHours())}:${z(d.getMinutes())}<i>:${z(d.getSeconds())}</i></b> ${d.getMonth() + 1}월 ${d.getDate()}일 ${'일월화수목금토'[d.getDay()]}요일`; };
+  tick(); setInterval(tick, 1000);
+  g.classList.add('boot'); setTimeout(() => { g.classList.remove('boot'); draw(); }, 1500);
 })();
