@@ -6,7 +6,7 @@
 다시 돌리면 교안 파일을 새로 쓴다 — 웹 편집기에서 고친 내용이 사라지므로 돌리기 전에 사용자에게 묻는다.
 근거: 선착대장 실기평가표 해설집 · 현장지휘관 자격인증 운영매뉴얼(개정안) · 현장지휘론(중앙소방학교).
 """
-import json, math, os, datetime, math
+import json, math, os, datetime, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 NAME = '실기평가표 해설 (선착대장)'
@@ -411,16 +411,29 @@ EXPL = dict(enroute='enroute', declare='cmd', sizeup='cmd', strategy='entry', pr
 SPR = {'pump': (411, 319), 'tank': (391, 277), 'pump-b': (419, 278), 'tank-b': (428, 230), 'c1': (97, 175), 'c2': (100, 168), 'cmdr': (96, 207), 'cmdr2': (135, 264), 'van': (345, 221), 'flame': (248, 166), 'flame2': (248, 166), 'victim': (114, 104), 'ff3': (124, 166), 'ffs3': (124, 166), 'ff4': (124, 166), 'drone': (360, 175), 'pilot': (103, 260)}
 
 
+SDUSK = ('cmdr', 'cmdr2', 'ff3', 'ffs3', 'ff4', 'pilot')   # 바깥에 서면 저녁 색 조각(-d), 불 켜진 단면 방 안(ff*, 작은 크기)이면 원래 색
+
+
+SLAMP = {'pump-b': [(101, 45), (146, 74)], 'tank-b': [(90, 27), (143, 52)], 'van': [(142, 27), (177, 45)]}      # 경광등 양 끝(조각 그림 px)
+
+
 def spr(name, cx, cy, frm=None, **k):
     """조각 하나. cx · cy = 그림(1920×1080) 안에서 멈출 자리(가운데), frm = 출발 자리 — 있으면 길 따라 움직인다."""
     sc = k.pop('sc', 1)
     w, h = SPR[name][0] * sc, SPR[name][1] * sc
     sx, sy = PX0 + cx * PSC, PY0 + cy * PSC
     e = {'id': _id('i'), 'type': 'image', 'x': round(sx - w * PSC / 2, 1), 'y': round(sy - h * PSC / 2, 1), 'w': round(w * PSC, 1), 'h': round(h * PSC, 1),
-         'src': 'media/firstin-s-%s.png' % name, 'fit': 'contain', 'px': 50, 'py': 50, 'zoom': 1, 'mask': 'none', 'radius': 0, 'anim': 'none'}
+         'src': 'media/firstin-s-%s%s.png' % (name, '-d' if name in SDUSK and not (name.startswith('ff') and sc < 1) else ''), 'fit': 'contain', 'px': 50, 'py': 50, 'zoom': 1, 'mask': 'none', 'radius': 0, 'anim': 'none'}
     if frm:
         pts = frm if isinstance(frm, list) else [frm]
         e.update(anim='path', path='M ' + ' L '.join('%.1f %.1f' % (PX0 + a * PSC, PY0 + b * PSC) for a, b in pts + [(cx, cy)]))
+    if name in SLAMP:      # 달리는 차: 둘레에 여백(150px)을 둔 조각(-dl) 위에 번쩍이는 경광등을 얹어 차와 함께 움직이게 한다
+        pw, ph = SPR[name][0] + 300, SPR[name][1] + 300
+        e.update(x=round(sx - pw * sc * PSC / 2, 1), y=round(sy - ph * sc * PSC / 2, 1), w=round(pw * sc * PSC, 1), h=round(ph * sc * PSC, 1), src='media/firstin-s-%s-dl.png' % name)
+        i = {'pump-b': 0, 'tank-b': 1, 'van': 2}[name]; e['fx'] = []
+        for a, (lx, ly) in enumerate(SLAMP[name]):
+            for r, c, al in ((290, 'red', .8), (84, 'red', 1), (32, 'white', 1)):
+                e['fx'].append({'t': 'beacon', 'x': round((lx + 150) / pw * 100, 1), 'y': round((ly + 150) / ph * 100, 1), 'r': round(r / pw * 100, 1), 'c': c, 'a': al, 's': 1, 'd': round(i * .31 + a * .62, 2)})
     e.update(k)
     return e
 
@@ -559,10 +572,10 @@ def _plates_move(shot, n):
         P, Tk, sl = (790, 765), (1330, 604), -.27
         e = [splate('road2')]
         e += [spr('tank-b', *Tk, sc=1.15, frm=along(Tk, 900, sl), delay=1.5, dur=4.6, ease='out', exit=n, exitAnim='none'),
-              spr('pump-b', *P, sc=1.15, frm=along(P, 1150, sl), delay=.5, dur=4.6, ease='out', exit=n, exitAnim='none', sfx='siren', sfxVol=.5)]
+              spr('pump-b', *P, sc=1.15, frm=along(P, 1150, sl), delay=.5, dur=4.6, ease='out', exit=n, exitAnim='none', sfx='siren', sfxVol=.5, sfxDur=6)]
         # 마지막 클릭: 현장으로 다시 출발(길 따라 화면 밖으로)
         e += [spr('tank-b', *along(Tk, -1500, sl), sc=1.15, frm=Tk, step=n, delay=.7, dur=5.0, ease='in'),
-              spr('pump-b', *along(P, -1000, sl), sc=1.15, frm=P, step=n, delay=0, dur=4.4, ease='in', sfx='siren', sfxVol=.5)]
+              spr('pump-b', *along(P, -1000, sl), sc=1.15, frm=P, step=n, delay=0, dur=4.4, ease='in', sfx='siren', sfxVol=.5, sfxDur=6, sfxDir='out')]
         top = splate('road2'); top.update(w=int(1920 * PSC), src='media/firstin-g-road2-top.png'); top.pop('fx', None); e.append(top)   # 길 앞쪽 집 · 나무는 차보다 앞
         e += ptag(45.5, 54, '펌프차', step=1, exit=n) + ptag(71, 44, '물탱크차', step=1, delay=.2, exit=n)
         e += ptag(60, 25, '← 현장 — 4층 빌라 3층 화재', '#C8452C', w=430, step=2)[:1]
@@ -571,7 +584,7 @@ def _plates_move(shot, n):
         P, Tk, sl = (1140, 870), (1690, 770), -.2
         e = [splate('street')]
         e += [spr('tank-b', *Tk, frm=along(Tk, 900, sl), delay=1.4, dur=4.4, ease='out'),
-              spr('pump-b', *P, frm=along(P, 1150, sl), delay=.4, dur=4.4, ease='out', sfx='siren', sfxVol=.4)]
+              spr('pump-b', *P, frm=along(P, 1150, sl), delay=.4, dur=4.4, ease='out', sfx='siren', sfxVol=.45, sfxDur=5.4)]
         # 클릭 1: 하차 — 대원 · 지휘관이 걸어 나온다
         e += [walker('c1', (1188.5, 972.5), (1075, 950), step=1, delay=.2, flip=True),
               walker('c2', (1345, 941), (1090, 948), step=1, delay=.9, flip=True),
@@ -625,7 +638,7 @@ def _plates_move(shot, n):
         # 넓은 구도 그림: 펌프차(1선) 뒤에 물탱크차, 출입구 앞 진입조 2명, 도로의 현장지휘관, 길 건너 소화전. 클릭 3에 후착 펌프차가 들어와 대기한다
         cx, cy = PX0 + wq(1010, 640)[0] * PSC, PY0 + wq(1010, 640)[1] * PSC
         LP = wq(1470, 400)
-        late = spr('pump-b', *LP, frm=along(LP, 620, -.375), step=3, dur=3.2, ease='out')
+        late = spr('pump-b', *LP, frm=along(LP, 620, -.375), step=3, dur=3.2, ease='out', sfx='siren', sfxVol=.3, sfxDur=3.6)
         return ([splate('deploy')] + wtag(840, 618, '현장지휘관', exit=2) + ptag(*FIRE3, '발화층(3층)', '#C8452C', step=1, exit=2) + ptag(*FIRE4, '직상층(4층)', OR, step=1, delay=.2, exit=2)
                 + [S(cx - 290, cy - 105, 580, 210, 'rgba(200,69,44,.10)', shape='ellipse', radius=105, stroke='#C8452C', sw=4, dash=1, anim='pop', step=2, exit=4)]
                 + wtag(760, 520, '① 위험구역', '#C8452C', step=2, exit=4) + wtag(1010, 800, '② 직전대기', OR, step=2, delay=.2, exit=3)
@@ -643,7 +656,7 @@ def _plates_move(shot, n):
     if shot == 'request':
         # 클릭 1: 현장지휘관의 무전이 상황실로 올라간다. 클릭 2: 한 번 더(대응단계 건의) → 요청한 구급차 · 사다리차가 도착한 그림으로 넘어간다
         up = (1105, 330)
-        arr = splate('request', 2); arr['delay'] = 2.4
+        arr = splate('request', 2); arr.update(delay=2.4, sfx='siren', sfxVol=.3, sfxDur=4)
         return ([splate('entry')] + stby + cmdr_at(exit=2) + [ring(CM[0], CM[1] - 70, TEALC, step=1, exit=2), sig((CM[0], CM[1] - 70), up, TEAL, step=1, dur=1.3, exit=2, exitAnim='fade')]
                 + ptag(up[0] / 19.2, up[1] / 10.8 - 1.5, '상황실', INK, step=1, delay=1.2)
                 + ptag(89, 57, '구급 · 구조 추가 요청', TEAL, step=1, delay=1.4, exit=2) + ptag(54, 58, '전기 · 가스 차단', INK, step=1, delay=1.7, exit=2)
@@ -710,7 +723,7 @@ def _plates_move(shot, n):
     if shot == 'handover':
         V = (1330, 965)
         hv = splate('handover', 1); hv['delay'] = 3.6
-        e = [splate('entry')] + stby + [spr('van', *V, frm=along(V, 900, -.2), step=1, dur=3.4, ease='out'), hv]
+        e = [splate('entry')] + stby + [spr('van', *V, frm=along(V, 900, -.2), step=1, dur=3.4, ease='out', sfx='siren', sfxVol=.3, sfxDur=3.8), hv]
         e += ptag(92, 59, '지휘차 도착', TEAL, step=1, exit=2, delay=4.4)
         e += ptag(80.3, 76, '대면 인수인계', OR, step=2, exit=3)
         e += ptag(80.3, 76, '지휘권 이양 알림', TEAL, step=3)
@@ -768,7 +781,7 @@ def scene_slide(i):
 
 
 # 해설 장 그림: (그림, 가운데 x%, y%, 당기는 배율, 이름표) — 그 지표에서 눈이 가야 할 대상
-FOCUS = dict(enroute=('enroute', 72, 62, 1.9, '출동 중인 펌프차 · 물탱크차'), declare=('cmd', 72, 72, 2.2, '도착 직후의 현장지휘관'),
+FOCUS = dict(enroute=('enroute2', 66, 57, 1.7, '출동 중인 펌프차 · 물탱크차'), declare=('cmd', 72, 72, 2.2, '도착 직후의 현장지휘관'),
              sizeup=('cmd', 67, 36, 2.3, '3층 화염 · 4층 구조대상자'), strategy=('entry', 76, 66, 2.1, '출입구로 진입하는 대원'),
              priority=('entry', 65, 30, 2.6, '4층 창가의 구조대상자'), deploy=('entry', 84, 70, 2.0, '1선 펌프와 호스'),
              assign=('entry', 76, 66, 2.3, '임무를 받은 진입조'), request=('cmd', 72, 72, 2.2, '추가 자원을 요청하는 현장지휘관'),
@@ -800,6 +813,7 @@ def explain_slide(i):
     py0 = SY + sh + 22
     fplate, fcx, fcy, fz, flab = FOCUS[i['shot']]
     pic = plate(fplate, kb='zoom-in', anim='zoom')
+    if i['shot'] in ('sizeup', 'priority', 'risk'): pic['fx'] = [f for f in pic['fx'] if 'smokea' not in f.get('src', '')]   # 창가의 구조대상자가 움직이는 연기에 가리지 않게(그림 속 연기는 그대로)
     pw, ph = SW, 894 - py0
     af = pw / float(ph)
     wv, hv = (af / (16 / 9.0), 1.0) if af < 16 / 9.0 else (1.0, (16 / 9.0) / af)
@@ -856,26 +870,39 @@ def scorebar(x, y, w, h, cur=None, step=0, labels=True):
 
 
 FIRE, SMK = (64.8, 41.5), (74.5, 22)
-GFX = {'front': [('glow', 64.9, 32, 5.5, 'fire', .55), ('smoke', 73, 12, 9, None, .5), ('beacon', 40, 62.3, 1.1, 'red', .85), ('beacon', 77.6, 61, 1.1, 'red', .85)],
-       'enroute': [('beacon', 58.8, 68.4, 1.1, 'red', .9), ('beacon', 81.6, 50.8, 1.0, 'red', .9), ('glow', 58.8, 68.4, 3.4, 'red', .4), ('glow', 81.6, 50.8, 3.2, 'red', .4), ('smoke', 74, 11, 5, None, .4)],
-       'cmd': [('glow', FIRE[0], FIRE[1], 5.5, 'fire', .55), ('smoke', SMK[0], SMK[1], 10, None, .5), ('beacon', 80.3, 66.8, 1.1, 'red', .85)],
-       'entry': [('glow', FIRE[0], FIRE[1], 5.5, 'fire', .55), ('smoke', SMK[0], SMK[1], 10, None, .5), ('beacon', 80.3, 66.8, 1.1, 'red', .85)],
-       'cut': [('glow', FIRE[0], FIRE[1], 5.5, 'fire', .55), ('smoke', SMK[0], SMK[1], 10, None, .5), ('beacon', 80.3, 66.8, 1.1, 'red', .85)],
+GFX = {'front': [('glow', 64.9, 32, 5.5, 'fire', .55), ('smoke', 73, 12, 9, None, .5)],
+       'enroute': [('smoke', 74, 11, 5, None, .4)],
+       'cmd': [('glow', FIRE[0], FIRE[1], 5.5, 'fire', .55), ('smoke', SMK[0], SMK[1], 10, None, .5)],
+       'entry': [('glow', FIRE[0], FIRE[1], 5.5, 'fire', .55), ('smoke', SMK[0], SMK[1], 10, None, .5)],
+       'cut': [('glow', FIRE[0], FIRE[1], 5.5, 'fire', .55), ('smoke', SMK[0], SMK[1], 10, None, .5)],
        'cutz': [('glow', 46.8, 52.2, 6, 'fire', .5), ('smoke', 64, 8, 9, None, .45)],
        'deploy': [('glow', FIRE[0], FIRE[1], 5.5, 'fire', .55), ('smoke', SMK[0], SMK[1], 10, None, .5)],
        'assign': [('glow', FIRE[0], FIRE[1], 5.5, 'fire', .55), ('smoke', SMK[0], SMK[1], 10, None, .5)],
        'request': [('glow', FIRE[0], FIRE[1], 5.5, 'fire', .55), ('smoke', SMK[0], SMK[1], 10, None, .5)],
        'rescue': [('smoke', 66, 36, 4, None, .3)],
        'cutz2': [('glow', 51.2, 48.7, 7, 'fire', .5), ('smoke', 64.8, 24.5, 9, None, .4)],
-       'handover': [('glow', FIRE[0], FIRE[1], 5.5, 'fire', .55), ('smoke', SMK[0], SMK[1], 10, None, .5), ('beacon', 54, 74.6, 1.1, 'red', .85), ('beacon', 89.6, 62.6, 1.0, 'red', .85)],
+       'handover': [('glow', FIRE[0], FIRE[1], 5.5, 'fire', .55), ('smoke', SMK[0], SMK[1], 10, None, .5)],
        'after': [('smoke', 65.5, 33, 3, None, .3)],
        'qa': [],
-       'cmd0': [('glow', FIRE[0], FIRE[1], 5.5, 'fire', .55), ('smoke', SMK[0], SMK[1], 10, None, .5), ('beacon', 80.3, 66.8, 1.1, 'red', .85)],
-       'enroute2': [('beacon', 48.6, 53.5, 1.1, 'red', .9), ('beacon', 74.7, 43, 1.0, 'red', .9), ('smoke', 3, 14, 5, None, .4)],
+       'cmd0': [('glow', FIRE[0], FIRE[1], 5.5, 'fire', .55), ('smoke', SMK[0], SMK[1], 10, None, .5)],
+       'enroute2': [('smoke', 3, 14, 5, None, .4)],
        'road2': [],
        'road': [('smoke', 74, 11, 5, None, .4)],
        'street': [('glow', FIRE[0], 40.5, 5, 'fire', .55), ('smoke', 69, 29, 6, None, .45)],
-       'arrive': [('glow', FIRE[0], 40.5, 5, 'fire', .55), ('smoke', 69, 29, 6, None, .45), ('beacon', 54, 74.6, 1.1, 'red', .85), ('beacon', 95.8, 61, 1.0, 'red', .85)]}
+       'arrive': [('glow', FIRE[0], 40.5, 5, 'fire', .55), ('smoke', 69, 29, 6, None, .45)]}
+# 소방차 경광등(2026-12-25 사용자 요청 "소방차 조명 사이렌 취명"): 예전 그림 좌표 %로 (램프 가운데 x, y, 크기). 두 등이 번갈아 번쩍이고 둘레 길 · 차에 붉은 빛이 번진다
+_P = [(80.1, 65.2, 1)]
+LAMPS = {'front': [(40, 62.3, 1), (78.1, 60.9, 1)], 'enroute2': [(47.6, 56.3, 1.8), (74.9, 43, 1.7)], 'cmd': _P, 'cmd0': _P, 'entry': _P, 'rescue': _P,
+         'request': _P + [(60, 75.4, .9), (98.6, 46.6, 1)], 'deploy': [(80, 69.1, 1), (98.6, 50.6, .8)], 'assign': [(80.5, 65.7, 1)], 'cutz2': [(80.2, 95.2, 1.8)],
+         'handover': [(56.6, 71.2, .95), (89.1, 57.8, .9)], 'arrive': [(54, 74.9, 1), (81.4, 65.5, 1)], 'after': [(54.1, 74.8, 1), (81.6, 65, 1)]}
+
+
+def lampfx(x, y, k, i=0):
+    d = i * .31; o = []
+    for a, (dx, dy) in enumerate(((-.95, -.85), (.95, 1.0))):
+        for r, c, al in ((17, 'red', .8), (4.6, 'red', 1), (1.7, 'white', 1)):
+            o.append(('beacon', x + (dx * k if r < 9 else 0), y + (dy * k if r < 9 else 0), r * k, c, al, d + a * .62))
+    return o
 
 
 def plate(name, kb='zoom-in', anim='fade'):
@@ -895,6 +922,7 @@ def plate(name, kb='zoom-in', anim='fade'):
         f = {'t': t, 'x': x, 'y': y, 'r': r, 'a': a, 's': .6, 'd': round(k * .23, 2)}
         if c: f['c'] = c
         fx.append(f)
+    LFX = [{'t': t, 'x': tw(x, y)[0], 'y': tw(x, y)[1], 'r': round(r * (K if wr else 1), 2), 'c': c, 'a': a, 's': 1, 'd': round(d, 2)} for i, l in enumerate(LAMPS.get(base, [])) for (t, x, y, r, c, a, d) in lampfx(*l, i)]
     # 모션 레퍼런스 47장처럼 불꽃이 실제로 움직이게: 창의 불 자리에 움직이는 불꽃 그림을 얹는다(자리 = 밑동 가운데, 너비 %)
     FLAME = {'cmd': (64.3, 44.8, 7.4), 'cmd0': (64.3, 44.8, 7.4), 'entry': (64.3, 44.8, 7.4), 'deploy': (64.3, 44.8, 7.4), 'assign': (64.3, 44.8, 7.4), 'request': (64.3, 44.8, 7.4),
              'handover': (64.3, 44.8, 7.4), 'street': (64.3, 43.6, 6.6), 'arrive': (64.3, 43.6, 6.6), 'cutz2': (50.9, 51.6, 14)}
@@ -910,6 +938,7 @@ def plate(name, kb='zoom-in', anim='fade'):
             fx.append({'t': 'embers', 'x': x + r * .3, 'y': y - r * .9, 'r': round(r * 1.7, 1), 'c': 'fire', 'n': 14, 'a': .75, 's': .7})
         if t == 'smoke':
             fx.append({'t': 'smoke', 'x': x + r * .35, 'y': y - r * .7, 'r': round(r * .8, 1), 'a': round(al * .8, 2), 's': .42, 'd': 1.6})
+    fx += LFX
     return {'id': _id('i'), 'type': 'image', 'x': 0, 'y': 0, 'w': 1920, 'h': 1080, 'src': 'media/firstin-g-%s.jpg' % name.replace('arrive-n', 'arrive2-n'), 'fit': 'cover', 'px': 50, 'py': 50, 'zoom': 1,
             'mask': 'none', 'radius': 0, 'anim': anim, 'kb': kb, 'kbSpeed': .55, 'kbAmt': .45, 'fx': fx}
 
@@ -970,12 +999,12 @@ SL = []
 SL.append(slide('cover', [
     dict(plate('front', anim='none'), id='coverbg'),
     {'id': 'logo', 'type': 'image', 'x': 96, 'y': 70, 'w': 52, 'h': 56, 'src': '../assets/cpr-ifa-emblem.png', 'fit': 'contain', 'px': 50, 'py': 50, 'zoom': 1, 'mask': 'none', 'radius': 0, 'anim': 'fade'},
-    T(162, 80, 600, 40, '인천소방학교 지휘역량강화센터', 26, INK, 700, anim='fade'),
-    T(96, 300, 700, 44, '선착대장 자격인증 교육', 30, OR, 800, ls=0.04, anim='fade', delay=0.2),
-    T(96, 352, 760, 250, '실기평가표<br>해설', 112, INK, 800, lh=1.12, ls=-0.03, delay=0.3),
+    T(162, 80, 600, 40, '인천소방학교 지휘역량강화센터', 26, '#FFFFFF', 700, anim='fade'),
+    T(96, 300, 700, 44, '선착대장 자격인증 교육', 30, '#FF9A4D', 800, ls=0.04, anim='fade', delay=0.2),
+    T(96, 352, 760, 250, '실기평가표<br>해설', 112, '#FFFFFF', 800, lh=1.12, ls=-0.03, delay=0.3),
     S(96, 618, 96, 8, OR, shape='rect', radius=0, anim='wipe', delay=0.6),
-    T(96, 652, 720, 120, '출동부터 지휘권 이양까지,<br>13개 지표를 현장 순서대로', 36, SUB, 700, lh=1.4, delay=0.7),
-    T(96, 930, 700, 40, '대상 선착대장(소방위)　·　120분', 26, SUB, 600, anim='fade', delay=0.9),
+    T(96, 652, 720, 120, '출동부터 지휘권 이양까지,<br>13개 지표를 현장 순서대로', 36, '#E6E9F2', 700, lh=1.4, delay=0.7),
+    T(96, 930, 700, 40, '대상 선착대장(소방위)　·　120분', 26, '#E6E9F2', 600, anim='fade', delay=0.9),
 ], '[시간] 1분 · 클릭 없음\n표지 그림(사용자가 만든 생성 그림 · 미니어처 그림체)이 천천히 다가오고, 3층 불빛 · 연기 · 경광등이 움직인다: 펌프차와 물탱크차가 화재가 난 4층 빌라 앞에 막 도착한 장면 — 오늘 교육 전체가 이 한 현장을 따라간다.\n"오늘은 실기평가표 13개 지표를, 출동하는 순간부터 지휘권을 넘겨줄 때까지 현장 순서대로 따라가 보겠습니다."\n[출처] 장면은 교육용 가상 장면이다(코드로 그린 3D 모형, 축척 아님). 차량 색 · 대원 복장은 「소방 레퍼런스」 교안 기준.', '1분', '도입', bg={'fill': '#E8EDF3', 'off': True}))
 
 # 첫 질문
@@ -1113,7 +1142,8 @@ els = head('1부 평가 방법', '실기평가는 한 사람에 약 30분이다'
 TL = [('5분', '평가 안내', '가상환경 추첨', 5, '#5C7CA8'), ('20분', '가상(VR) 현장지휘', '상황관리 · 대응활동 · 인명구조 및 대원 안전', 20, OR), ('5분', '질의응답', '확인하지 못한 역량을 추가 평가', 5, '#55627A')]
 bx = 96
 els.append(dict(plate('entry', kb='zoom-in', anim='zoom'), x=384, y=204, w=1124, h=196, px=100, py=80, zoom=1.15, radius=16, step=2, delay=0.3))
-els.append(T(420, 252, 440, 100, '펌프차가 물을 보내고,<br>대원이 건물로 진입한다', 28, INK, 800, lh=1.45, ls=-0.02, step=2, anim='fade', delay=.7))
+els.append(S(404, 238, 400, 128, 'rgba(18,35,61,.86)', shape='round', radius=12, step=2, anim='fade', delay=.6))
+els.append(T(430, 252, 440, 100, '펌프차가 물을 보내고,<br>대원이 건물로 진입한다', 28, '#FFFFFF', 800, lh=1.45, ls=-0.02, step=2, anim='fade', delay=.7))
 for k, (m, a, b, n, col) in enumerate(TL):
     w = 1728 * n / 30
     els.append(S(bx, 414, w + (26 if k < 2 else 0), 150, col, '<span style="font-size:60px"><span data-count="%d">%d</span>분</span>' % (n, n), 60, '#FFFFFF', shape='block', depth=26, step=k + 1, anim='wipe', dur=.9))
@@ -1377,6 +1407,27 @@ deck = {'app': 'taestep', 'v': 1, 'id': NAME, 'title': '실기평가표 해설',
         'slides': SL}
 for _s in SL:
     if _s['id'] in D3: depth3d(_s)
+# 해 질 녘(2026-12-25 사용자 결정 "현장 장면 전체를 해 질 녘으로"): 현장 그림을 저녁 판(-d, cut/dusk.py)으로 바꾼다. 낮 그림은 지우지 않았다 — 이 두 줄을 빼면 낮으로 돌아간다
+for _s in SL:
+    for _e in _s['els']:
+        if str(_e.get('src', '')).startswith('media/firstin-g-') and '-d.' not in _e['src']: _e['src'] = re.sub(r'\.(jpg|png)$', r'-d.\1', _e['src'])
+# 잘라 확대한 그림(해설 장 · 7장 · 15장): 불 · 연기 · 경광등 자리는 원래 그림 % 라서, 화면에 보이는 자리로 옮긴다(엉뚱한 곳에 불꽃이 떠 있던 것)
+for _s in SL:
+    for _e in _s['els']:
+        if not (_e.get('fx') and _e.get('fit') == 'cover' and '/firstin-g-' in _e.get('src', '')): continue
+        W, H, z, qx, qy = _e['w'], _e['h'], _e.get('zoom', 1), _e['px'] / 100, _e['py'] / 100
+        sc = max(W / 1920, H / 1080); iw, ih = 1920 * sc, 1080 * sc
+        if z == 1 and abs(iw - W) < 1 and abs(ih - H) < 1: continue
+        out = []
+        for f in _e['fx']:
+            x = ((W - iw) * qx + f['x'] / 100 * iw - qx * W) * z + qx * W; y = ((H - ih) * qy + f['y'] / 100 * ih - qy * H) * z + qy * H; r = f['r'] / 100 * iw * z
+            if x + r < 0 or x - r > W or y + r < 0 or y - r > H * 1.05: continue
+            g = dict(f, x=round(x / W * 100, 1), y=round(y / H * 100, 1), r=round(r / W * 100, 1))
+            if -20 <= g['x'] <= 120 and -20 <= g['y'] <= 120 and g['r'] <= 120: out.append(g)
+        _e['fx'] = out
+# 동네 전체에서 다가가는 첫 장면(22 · 26 · 43장): 그림 바깥이 하얗게 비치지 않게 저녁 색을 깔아 둔다
+for _s in SL:
+    if any(str(_e.get('src', '')).endswith('-w-f-d.jpg') for _e in _s['els']): _s['els'].insert(0, S(0, 0, 1920, 1080, '#3A3753', shape='rect', radius=0, anim='none'))
 ids = [s['id'] for s in SL]
 assert len(ids) == len(set(ids)), 'dup slide id'
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

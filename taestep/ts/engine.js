@@ -972,7 +972,7 @@ const TS = (() => {
     const step = Math.max(0, Math.round(+e.step || 0)); const an = ANIMS[e.anim] ? e.anim : 'rise';
     const at = `${step ? ` data-step="${step}"` : ''} data-anim="${an}"${EASES[e.ease] ? ` data-ease="${e.ease}"` : ''}${EMPHS[e.emph] ? ` data-emph="${e.emph}"${EASES[e.emphEase] ? ` data-emph-ease="${e.emphEase}"` : ''}${+e.emphAt > step ? ` data-emph-at="${Math.round(+e.emphAt)}"` : ''}` : ''}${+e.exit > step ? ` data-exit="${Math.round(+e.exit)}" data-exit-anim="${EXITS[e.exitAnim] ? e.exitAnim : 'fade'}"${EASES[e.exitEase] ? ` data-exit-ease="${e.exitEase}"` : ''}` : ''}`;
     const IDLES = { shine: 1, ripple: 1, glow: 1, travel: 1, float: 1, trace: 1, tilt: 1 };   /* tilt(2026-12-14): 카드 · 기기 사진이 천천히 입체로 기울어졌다 돌아옴, idleA = 기울기 세기 */   /* trace(2026-12-14): 글 상자 테두리에 빛나는 선이 쭉 그어진 뒤, 빛 머리가 테두리를 따라 돎 */   /* float(2026-12-14: 이모티콘 · 작은 그림이 둥둥 떠서 살짝 기울어짐, idleA = 높이) */   /* travel(가는 선 · 화살 위로 빛 점이 흐름, idleRev 면 반대 방향) */   /* 등장한 뒤에도 계속 움직임(idle): shine(빛 띠가 지나감) · ripple(테두리 물결) · glow(은은한 빛 숨쉬기) — 색 idleC(r,g,b), 반지름 idleR, 시작 idleAt(초), 주기 idleP(초) */
-    const idle = (e.count === 'odo' ? ' data-cnt="odo"' : '') + (+e.par ? ` data-par="${e.parY ? 'y' : 'x'}"` : '') + (IDLES[e.idle] ? ` data-idle="${e.idle}"` : '') + (e.type === 'image' && e.walk ? ` data-walk="${e.walk === 'always' ? 'always' : '1'}"` : '') + (an === 'path' && e.path ? ` data-path="${E(String(e.path))}"${e.pathRot ? ' data-prot="1"' : ''}${e.pathNear ? ` data-pnear="${E(String(e.pathNear))}"` : ''}` : '') + (SFX[e.sfx] ? ` data-sfx="${e.sfx}"${e.sfxAt === 'emph' ? ' data-sfx-at="emph"' : ''}${+e.sfxVol > 0 ? ` data-sfx-vol="${Math.min(1, +e.sfxVol)}"` : ''}` : '');
+    const idle = (e.count === 'odo' ? ' data-cnt="odo"' : '') + (+e.par ? ` data-par="${e.parY ? 'y' : 'x'}"` : '') + (IDLES[e.idle] ? ` data-idle="${e.idle}"` : '') + (e.type === 'image' && e.walk ? ` data-walk="${e.walk === 'always' ? 'always' : '1'}"` : '') + (an === 'path' && e.path ? ` data-path="${E(String(e.path))}"${e.pathRot ? ' data-prot="1"' : ''}${e.pathNear ? ` data-pnear="${E(String(e.pathNear))}"` : ''}` : '') + (SFX[e.sfx] ? ` data-sfx="${e.sfx}"${e.sfxAt === 'emph' ? ' data-sfx-at="emph"' : ''}${+e.sfxVol > 0 ? ` data-sfx-vol="${Math.min(1, +e.sfxVol)}"` : ''}${+e.sfxDur > 0 ? ` data-sfx-dur="${Math.min(12, +e.sfxDur)}"${e.sfxDir === 'out' ? ' data-sfx-dir="out"' : ''}` : ''}` : '');
     const idleSt = idle ? `--ir:${Math.max(0, +(e.idleR != null ? e.idleR : e.type === 'shape' ? (e.shape === 'ellipse' ? 9999 : e.shape === 'rect' ? 0 : (e.radius == null ? 22 : e.radius)) : e.radius || 0))}px;--ic:${/^\d{1,3},\s*\d{1,3},\s*\d{1,3}$/.test(e.idleC || '') ? e.idleC : '255,255,255'};--idd:${Math.max(0, +e.idleAt || 0)}s;--idp:${Math.max(1, +e.idleP || 8)}s;--ia:${Math.max(.05, Math.min(1, +e.idleA || .5))};${e.idleRev ? '--idr:reverse;' : ''}` : '';
     return `<div class="ts-el ts-el-${E(e.type)}${step ? '' : ' in'}${e.hide ? ' is-hidden' : ''}${e.lock ? ' is-locked' : ''}${e.link ? ' has-link' : ''}" data-el="${E(e.id)}"${e.link ? ` data-link="${E(e.link)}"` : ''}${at}${idle} style="${elStyle(e)}${idleSt}--dur:${+e.dur > 0 ? +e.dur : .8}s;--delay:${+e.delay > 0 ? +e.delay : 0}s;--i:${c.i++}">${elInner(e)}${e.idle === 'trace' ? traceSvg(e) : ''}${an === 'pin' ? `<i class="ts-pinrip" style="--pc:${col(e.pinC || e.color || 'accent')}"></i><i class="ts-pinrip r2" style="--pc:${col(e.pinC || e.color || 'accent')}"></i>` : ''}</div>`
       + (an === 'path' && e.path && e.pathTrail && !(opts && opts.edit) ? `<div class="ts-ptrail${step ? '' : ' in'}"${step ? ` data-step="${step}"` : ''} style="--dur:${+e.dur > 0 ? +e.dur : .8}s;--delay:${+e.delay > 0 ? +e.delay : 0}s"><svg viewBox="0 0 1920 1080" aria-hidden="true"><path d="${E(String(e.path))}" pathLength="1" stroke="${col(e.pathTrail === true ? 'accent' : e.pathTrail)}"/></svg></div>` : '');
@@ -1056,8 +1056,21 @@ const TS = (() => {
   }
   /* 효과음(sfx): 파일 없이 브라우저에서 합성 — 발표 화면 음량(taestep:vol)을 따른다 */
   const SFX = { siren: '사이렌 · 경보음', radio: '무전(잡음 + 삑)', ding: '딩(정답 · 알림)', buzz: '부저(오답)', whoosh: '휙(지나감)', tick: '딸깍', drum: '두둥(공개)' };
-  let AC = null;
-  function sfx(kind, v) {
+  let AC = null, LONG = [];
+  /* 길게 우는 소방차 사이렌(sfxDur 초 · 2026-12-25): 느리게 오르내리는 소리 + 막판의 빠른 소리. dir in = 다가옴(작게 → 크게), out = 멀어짐. 장을 넘기면 멈춘다 */
+  function sfxStop() { LONG.forEach(o => { try { const t = AC.currentTime; o.g.gain.cancelScheduledValues(t); o.g.gain.setTargetAtTime(0, t, .08); o.n.forEach(x => x.stop(t + .5)); } catch (e) { } }); LONG = []; }
+  function wail(out, t, sec, dir) {
+    const g = AC.createGain(), lp = AC.createBiquadFilter(), far = dir === 'out'; lp.type = 'lowpass'; lp.Q.value = .8;
+    lp.frequency.setValueAtTime(far ? 3000 : 1100, t); lp.frequency.linearRampToValueAtTime(far ? 900 : 3000, t + sec * .8);
+    g.gain.setValueAtTime(0, t);
+    if (far) { g.gain.linearRampToValueAtTime(.7, t + .25); g.gain.setValueAtTime(.7, t + sec * .35); g.gain.linearRampToValueAtTime(0, t + sec); }
+    else { g.gain.linearRampToValueAtTime(.2, t + .3); g.gain.linearRampToValueAtTime(.7, t + sec * .7); g.gain.setValueAtTime(.7, t + sec - .5); g.gain.linearRampToValueAtTime(0, t + sec); }
+    const n = [['sawtooth', 1, .7], ['square', 1.006, .3]].map(([type, k, a]) => { const o = AC.createOscillator(), m = AC.createGain(); o.type = type; m.gain.value = a; o.frequency.setValueAtTime(620 * k, t);
+      let c = t, up = true; while (c < t + sec) { const fast = c > t + sec * .62, d = fast ? .19 : 1.05; c += d; o.frequency.exponentialRampToValueAtTime((up ? 1420 : 620) * k, c); up = !up; }
+      o.connect(m); m.connect(lp); o.start(t); o.stop(t + sec + .1); return o; });
+    lp.connect(g); g.connect(out); LONG.push({ g, n });
+  }
+  function sfx(kind, v, sec, dir) {
     if (!SFX[kind]) return; let o = {}; try { o = JSON.parse(localStorage.getItem('taestep:vol') || '{}') || {}; } catch (e) { } if (o.off) return;
     const vol = Math.max(0, Math.min(1, (typeof o.v === 'number' ? o.v : 1) * (v > 0 ? v : .6))); if (!vol) return;
     try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) { return; }
@@ -1067,6 +1080,7 @@ const TS = (() => {
     const noise = sec => { const b = AC.createBuffer(1, Math.ceil(AC.sampleRate * sec), AC.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const n = AC.createBufferSource(); n.buffer = b; return n; };
     const chain = (src, g, ...fx) => { let a = src; fx.forEach(f => { a.connect(f); a = f; }); a.connect(g); g.connect(out); src.start(t); };
     const bq = (type, f, q) => { const b = AC.createBiquadFilter(); b.type = type; b.frequency.setValueAtTime(f, t); if (q) b.Q.value = q; return b; };
+    if (kind === 'siren' && sec > 0) return wail(out, t, Math.min(12, sec), dir);
     if (kind === 'siren') { const n = osc('sawtooth', 700), g = AC.createGain(); for (let i = 0; i < 4; i++) { n.frequency.linearRampToValueAtTime(1300, t + .4 * i + .2); n.frequency.linearRampToValueAtTime(700, t + .4 * i + .4); } env(g, .05, .5, 1.45, .25); chain(n, g, bq('lowpass', 2400)); n.stop(t + 1.8); }
     else if (kind === 'radio') { const a = noise(.5), g = AC.createGain(); env(g, .005, .55, .08, .06); chain(a, g, bq('bandpass', 1800, .8)); a.stop(t + .2);
       const b = osc('sine', 1250), g2 = AC.createGain(); g2.gain.setValueAtTime(0, t + .17); g2.gain.linearRampToValueAtTime(.45, t + .18); g2.gain.setValueAtTime(.45, t + .3); g2.gain.linearRampToValueAtTime(0, t + .31); b.connect(g2); g2.connect(out); b.start(t); b.stop(t + .4);
@@ -1077,7 +1091,8 @@ const TS = (() => {
     else if (kind === 'tick') { const n = osc('square', 2200), g = AC.createGain(); env(g, .001, .4, .005, .03); chain(n, g, bq('highpass', 1500)); n.stop(t + .06); }
     else if (kind === 'drum') { [0, .22].forEach((d, i) => { const n = AC.createOscillator(), g = AC.createGain(); n.frequency.setValueAtTime(i ? 120 : 95, t + d); n.frequency.exponentialRampToValueAtTime(42, t + d + .35); g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(i ? 1 : .75, t + d + .005); g.gain.exponentialRampToValueAtTime(.0001, t + d + (i ? .9 : .4)); n.connect(g); g.connect(out); n.start(t + d); n.stop(t + d + 1); }); }
   }
-  function sfxOf(x, at) { if (!x.dataset || !x.dataset.sfx || (x.dataset.sfxAt || '') !== at || x.classList.contains('quick')) return; const w = at ? 0 : (parseFloat(x.style.getPropertyValue('--delay')) || 0) * 1000; setTimeout(() => sfx(x.dataset.sfx, +x.dataset.sfxVol || 0), w); }
+  function sfxOf(x, at) { if (!x.dataset || !x.dataset.sfx || (x.dataset.sfxAt || '') !== at || x.classList.contains('quick')) return; const w = at ? 0 : (parseFloat(x.style.getPropertyValue('--delay')) || 0) * 1000; setTimeout(() => { const sl = x.closest('.ts-slide'); if (x.dataset.sfxDur && (!x.isConnected || (sl && !sl.classList.contains('is-active')))) return; sfx(x.dataset.sfx, +x.dataset.sfxVol || 0, +x.dataset.sfxDur || 0, x.dataset.sfxDir);
+    if (x.dataset.sfxDur) { const end = Date.now() + 12500, iv = setInterval(() => { if (Date.now() > end) return clearInterval(iv); if (!x.isConnected || (sl && !sl.classList.contains('is-active'))) { clearInterval(iv); sfxStop(); } }, 120); } }, w); }
   /* 숫자 굴리기(count "odo", 2026-12-19): 기계식 계수기처럼 자리마다 숫자 띠가 위로 굴러 제 숫자에 멈춘다.
      왼쪽 자리는 한 바퀴, 오른쪽으로 갈수록 한 바퀴씩 더 돌고 조금씩 늦게 멈춘다. 쉼표 · 소수점은 그대로 둔다. */
   function odometer(n, raw, wait) {
