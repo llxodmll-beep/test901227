@@ -3423,6 +3423,154 @@
   {
    "src": "media/mbrief/poster-icc-action.jpg",
    "name": "지휘역량강화센터 오프닝 · 액션 판 마지막 장면"
+  },
+  {
+   "src": "media/firstin-g-after-n-d.jpg",
+   "name": "실기평가표 해설 · 주택가 배경 진압 뒤 · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-g-arrive2-n-d.jpg",
+   "name": "실기평가표 해설 · 주택가 배경 장면 도착(지휘관 자리 고침) · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-g-assign-nw-d.jpg",
+   "name": "실기평가표 해설 · 주택가 배경 장면 assign-nw · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-g-cmd-d.jpg",
+   "name": "실기평가표 해설 생성 그림 · 지휘권 확립(무전) · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-g-cmd-n-d.jpg",
+   "name": "실기평가표 해설 · 주택가 배경 장면 cmd-n · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-g-cmd-w-f-d.jpg",
+   "name": "실기평가표 해설 · 지휘(바탕까지 주택가로 채운 판)(Codex 생성) · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-g-cmd0-nw-d.jpg",
+   "name": "실기평가표 해설 · 주택가 배경 장면 cmd0-nw · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-g-cutz2-n-d.jpg",
+   "name": "실기평가표 해설 · 주택가 배경 장면 cutz2-n · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-g-deploy-nw-d.jpg",
+   "name": "실기평가표 해설 · 주택가 배경 장면 deploy-nw · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-g-enroute2-d.jpg",
+   "name": "실기평가표 해설 · 주택가 배경 출동 중 · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-g-entry-d.jpg",
+   "name": "실기평가표 해설 생성 그림 · 대응활동(진입) · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-g-entry-n-d.jpg",
+   "name": "실기평가표 해설 · 주택가 배경 장면 entry-n · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-g-entry-nw-d.jpg",
+   "name": "실기평가표 해설 · 주택가 배경 장면 entry-nw · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-g-entry-w-f-d.jpg",
+   "name": "실기평가표 해설 · 진입(바탕까지 주택가로 채운 판)(Codex 생성) · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-g-front-d.jpg",
+   "name": "실기평가표 해설 생성 그림 · 표지(도착 · 정면) · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-g-handover-d.jpg",
+   "name": "실기평가표 해설 생성 그림 · 지휘권 이양 · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-g-handover-n-d.jpg",
+   "name": "실기평가표 해설 · 주택가 배경 장면 handover-n · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-g-qa-d.jpg",
+   "name": "실기평가표 해설 · 질의응답(평가실 — 레퍼런스 XVR 실 그림에 빌라 화재 화면 합성) · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-g-request-nw-d.jpg",
+   "name": "실기평가표 해설 · 주택가 배경 장면 request-nw · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-g-rescue-n-d.jpg",
+   "name": "실기평가표 해설 · 주택가 배경 장면 rescue-n · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-g-road2-d.jpg",
+   "name": "실기평가표 해설 · 주택가 배경 출동 길 · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-g-road2-top-d.png",
+   "name": "실기평가표 해설 · 출동 길 앞쪽 집 · 나무 · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-g-roof-r-d.jpg",
+   "name": "실기평가표 해설 · 옥상 구조대상자(드론 화면용으로 자른 것)(Codex 생성) · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-g-street-n-d.jpg",
+   "name": "실기평가표 해설 · 주택가 배경 장면 street-n · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-g-street-w-f-d.jpg",
+   "name": "실기평가표 해설 · 빈 거리(바탕까지 주택가로 채운 판)(Codex 생성) · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-s-cmdr-d.png",
+   "name": "실기평가표 해설 · 조각: 현장지휘관 · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-s-cmdr2-d.png",
+   "name": "실기평가표 해설 · 조각: 현장지휘관(무전하는 뒷모습) · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-s-ff3-d.png",
+   "name": "실기평가표 해설 · 조각: 대원 걷기 컷(팔꿈치 굽힘 포함 — 서 있는 컷 1 + 걷는 컷 8) · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-s-ff4-d.png",
+   "name": "실기평가표 해설 · 걷는 진압대원(레퍼런스) · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-s-ffs3-d.png",
+   "name": "실기평가표 해설 · 조각: 대원(서 있는 자세 · 용기 착용, 걷기 컷 3판과 짝) · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-s-pilot-d.png",
+   "name": "실기평가표 해설 · 조각: 드론 조종자(미니어처 레퍼런스에서 오림) · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-s-pump-b-d.png",
+   "name": "실기평가표 해설 · 조각: 펌프차(도착 각도) · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-s-tank-b-d.png",
+   "name": "실기평가표 해설 · 조각: 물탱크차(도착 각도) · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-s-van-d.png",
+   "name": "실기평가표 해설 · 조각: 지휘차 · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-s-pump-b-dl.png",
+   "name": "실기평가표 해설 · 조각: 펌프차(도착 각도) · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-s-tank-b-dl.png",
+   "name": "실기평가표 해설 · 조각: 물탱크차(도착 각도) · 해 질 녘"
+  },
+  {
+   "src": "media/firstin-s-van-dl.png",
+   "name": "실기평가표 해설 · 조각: 지휘차 · 해 질 녘"
   }
  ]
 }
