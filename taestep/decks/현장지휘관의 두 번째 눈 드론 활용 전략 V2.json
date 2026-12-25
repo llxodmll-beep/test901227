@@ -7,7 +7,7 @@
  "transition": "fade",
  "from": "dpv",
  "created": "2026-12-25T02:39:52.000Z",
- "modified": "2026-12-25T08:27:00.000Z",
+ "modified": "2026-12-25T08:47:00.000Z",
  "slides": [
   {
    "id": "zib2omm0k",
@@ -45384,7 +45384,7 @@
    "id": "dronenews",
    "layout": "free",
    "bare": true,
-   "notes": "[최신 동향 · 1분 30초] UPDATE 2026. 12. 24. — 정부·소방 / 군 / 민간 3칸, 새 소식이 오면 그 칸이 밀려남(CLAUDE.md 규칙).\n클릭① 정부·소방: 중앙소방학교 「2026년 전국 소방드론 교수요원 워크숍」(2026.12.21~22, 공주). 전국 소방드론 교수요원 · 외래강사 40여 명. 1일차 — 초경량비행장치 전문교육기관으로 지정된 5개 기관(중앙소방학교 · 충청소방학교 · 경북소방학교 · 경기소방학교 · 전남소방교육대)의 올해 성과와 내년 계획 발표, 충북소방본부 드론 전담부서 운영 사례. 2일차 — 재난 유형별 드론 운용 매뉴얼을 바탕으로 전국 공통 교육 내용과 지역 특성 실습 방안, 전술운용 심화과정 개설 방안 논의. 후속: 내년 교육과정에 재난 유형별 전술운용 실습 확대 '검토', 전국 공통 '소방드론 전술교육 기준' 마련 추진(검토 · 계획 단계). → 드론 교육이 '자격 취득'에서 '현장 전술'로 — 우리 학교 전문교육기관 지정 준비와 같은 방향.\n클릭② 군: 내년(2027) 드론·대드론 역량 강화 예산 7,746억 원, 올해(6,786억 원) 대비 14.1% 증가(뉴스1, 국회 확정 기준). 정부안은 8,061억 원(18.8%↑)으로 보도됨 — 확정액은 국방부 자료로 교육 전 재확인. 근거리 정찰드론·소형 자폭드론 등 저가·소모성 드론을 2028년부터 본격 확보해 2030년까지 2만여 대, 한국형 장거리 자폭무인기(K-LUCAS) 2030년 이전 전력화 계획(계획 단계). → 드론이 '특수 장비'에서 '소모품'처럼 대량으로 쓰이는 시대.\n클릭③ 민간: 한강 '피지컬 AI 기반 인명구조 서비스' 시연회(2026.12.24 14시, 반포대교 세빛섬) — 과기정통부 · 정보통신산업진흥원(NIPA) · 서울시 미래한강본부. 과기정통부 AI 응용제품 신속 상용화 지원사업, 음원 센서 기업 ㈜크랜베리 주관 · 드론 기업 ㈜프리뉴 · CCTV 기업 ㈜제이디원 참여. 교각의 AI 음원 센서가 비명 · 입수음 같은 이상 소리를 감지 → CCTV 영상과 연계해 국산 AI 반도체(NPU) 서버가 위치 분석 → 드론이 자동 출동해 구명튜브 투하 · 야간 조명. 시연을 계기로 반포대교에서 실증 · 기술 고도화(실증 시작 단계 — 상시 운영 아님). 9월 보도 기준 센서 24개 · 열화상으로 구조대상자 탐색 계획. 국비는 보도마다 '총 30억 원(올해~내년)' · '2년간 약 28억 원'으로 달라 화면에는 넣지 않음 — [확인 필요]. '2분 안에 드론 도착'(파이낸셜뉴스 제목)도 원문 미확인이라 화면에 넣지 않음. → 사람이 신고하기 전에 센서가 알아채고 드론이 먼저 가는 방향 — 41(찾고 · 전하고 · 건진다) · 46 · 47장과 연결.\n클릭④ 메시지: 드론이 먼저 들어가는 현장 — 지휘관은 드론이 보낸 정보로 먼저 판단하는 사람.\n[확인] 기사 원문 사이트가 이 작업 환경에서 열리지 않아, 날짜·숫자는 여러 매체의 검색 결과 문장끼리 교차 확인함. 교육 전 원문 한 번 더 확인 권장.\n[사례 출처] ① FPN Daily(2026.12.22) · 스포츠서울(네이트 뉴스 전재 2026.12.22 '중앙소방학교, 전국 소방드론 교수요원 워크숍…실습과 전술운용 심화과정 논의') — 두 매체 일정 · 인원 일치 ② 뉴스1(드론·대드론 7,746억, 14.1%↑) · 딜사이트(8,061억, 18.8%↑ 정부안) · 서울경제(저가 드론 2만대·K-LUCAS) · 한국경제(2026.9.20) ③ 뉴스1 · 디지털투데이 · 파이낸셜뉴스 · 네이트 뉴스 전재(2026.12.23 보도), 서울신문 · 코리아타임스(2026.9.10 구축 계획)\n[이전 소식] ㈜에어빌리티 모선-자선 드론(2026.11.17, 서울경제TV 등 · 정부 R&D 50억 · 개발 단계) — 밀려남(2026.12.24 점검). 소방청 119빅데이터 드론 운용 분석(2026.12.1, 아시아경제 · FPN) — 밀려남(2026.12.22 점검). 울산소방 AI 인명구조 드론(2026.12.11) · 국방드론본부 출범(2026.11.1) · KAIST GCC·㈜지오소나 AI 수상드론(2026.12.7) — 밀려남(2026.12.20 점검). 소방청 가을철 산불 대책(2026.11.2) · ㈜리하이 야간 산불진화 군집 실증 특례(2026.10.27) — 밀려남(2026.12.14 점검). 그 전: 소방의 날 대통령 기념사(2026.11.9) · 국방부 50만 드론전사 정책(2026.6.26) · ETRI 숲속 드론 5대 실증(2026.11).\n[그림] (2026-12-20) 강사가 ChatGPT로 만든 그림: 정부·소방 assets/drone2nd-news9.jpg(산 지휘소 · 태블릿 3D 지형 적합·주의·위험 구역 · 송전탑) · 군 news10.jpg(격납고 저가 드론 대량 보관) · 민간 news11.jpg(섬 앞바다 eVTOL 모선 + 자선 2기 수색). 그 전: 강사가 ChatGPT로 만든 그림: 정부·소방 assets/drone2nd-news7.jpg(강변 AI 수색 드론 + 태블릿 AI 박스) · 군 news5.jpg · 민간 news8.jpg(한강 수상드론 + 소나 관제). 이전 그림 news4·news6은 지우지 않음.\n[그림 2026-12-22] 정부·소방 칸 그림은 새 소식용을 만들기 전까지 news9.jpg(데이터 지휘소)를 임시로 씀 — 새 그림 받으면 news12.jpg 로 교체.\n[그림 2026-12-24] 민간 칸: 강사가 ChatGPT로 만든 그림 assets/drone2nd-news13.jpg(야간 한강 대교 아래 · 교각 센서 · 드론이 조명을 비추며 구명튜브 투하). 정부·소방 칸은 아직 임시(news9).",
+   "notes": "[최신 동향 · 1분 30초] UPDATE 2026. 12. 24. — 정부·소방 / 군 / 민간 3칸, 새 소식이 오면 그 칸이 밀려남(CLAUDE.md 규칙).\n클릭① 정부·소방: 중앙소방학교 「2026년 전국 소방드론 교수요원 워크숍」(2026.12.21~22, 공주). 전국 소방드론 교수요원 · 외래강사 40여 명. 1일차 — 초경량비행장치 전문교육기관으로 지정된 5개 기관(중앙소방학교 · 충청소방학교 · 경북소방학교 · 경기소방학교 · 전남소방교육대)의 올해 성과와 내년 계획 발표, 충북소방본부 드론 전담부서 운영 사례. 2일차 — 재난 유형별 드론 운용 매뉴얼을 바탕으로 전국 공통 교육 내용과 지역 특성 실습 방안, 전술운용 심화과정 개설 방안 논의. 후속: 내년 교육과정에 재난 유형별 전술운용 실습 확대 '검토', 전국 공통 '소방드론 전술교육 기준' 마련 추진(검토 · 계획 단계). → 드론 교육이 '자격 취득'에서 '현장 전술'로 — 우리 학교 전문교육기관 지정 준비와 같은 방향.\n클릭② 군: 내년(2027) 드론·대드론 역량 강화 예산 7,746억 원, 올해(6,786억 원) 대비 14.1% 증가(뉴스1, 국회 확정 기준). 정부안은 8,061억 원(18.8%↑)으로 보도됨 — 확정액은 국방부 자료로 교육 전 재확인. 근거리 정찰드론·소형 자폭드론 등 저가·소모성 드론을 2028년부터 본격 확보해 2030년까지 2만여 대, 한국형 장거리 자폭무인기(K-LUCAS) 2030년 이전 전력화 계획(계획 단계). → 드론이 '특수 장비'에서 '소모품'처럼 대량으로 쓰이는 시대.\n클릭③ 민간: 한강 '피지컬 AI 기반 인명구조 서비스' 시연회(2026.12.24 14시, 반포대교 세빛섬) — 과기정통부 · 정보통신산업진흥원(NIPA) · 서울시 미래한강본부. 과기정통부 AI 응용제품 신속 상용화 지원사업, 음원 센서 기업 ㈜크랜베리 주관 · 드론 기업 ㈜프리뉴 · CCTV 기업 ㈜제이디원 참여. 교각의 AI 음원 센서가 비명 · 입수음 같은 이상 소리를 감지 → CCTV 영상과 연계해 국산 AI 반도체(NPU) 서버가 위치 분석 → 드론이 자동 출동해 구명튜브 투하 · 야간 조명. 시연을 계기로 반포대교에서 실증 · 기술 고도화(실증 시작 단계 — 상시 운영 아님). 9월 보도 기준 센서 24개 · 열화상으로 구조대상자 탐색 계획. 국비는 보도마다 '총 30억 원(올해~내년)' · '2년간 약 28억 원'으로 달라 화면에는 넣지 않음 — [확인 필요]. '2분 안에 드론 도착'(파이낸셜뉴스 제목)도 원문 미확인이라 화면에 넣지 않음. → 사람이 신고하기 전에 센서가 알아채고 드론이 먼저 가는 방향 — 41(찾고 · 전하고 · 건진다) · 46 · 47장과 연결.\n클릭④ 메시지: 드론이 먼저 들어가는 현장 — 지휘관은 드론이 보낸 정보로 먼저 판단하는 사람.\n[확인] 기사 원문 사이트가 이 작업 환경에서 열리지 않아, 날짜·숫자는 여러 매체의 검색 결과 문장끼리 교차 확인함. 교육 전 원문 한 번 더 확인 권장.\n[사례 출처] ① FPN Daily(2026.12.22) · 스포츠서울(네이트 뉴스 전재 2026.12.22 '중앙소방학교, 전국 소방드론 교수요원 워크숍…실습과 전술운용 심화과정 논의') — 두 매체 일정 · 인원 일치 ② 뉴스1(드론·대드론 7,746억, 14.1%↑) · 딜사이트(8,061억, 18.8%↑ 정부안) · 서울경제(저가 드론 2만대·K-LUCAS) · 한국경제(2026.9.20) ③ 뉴스1 · 디지털투데이 · 파이낸셜뉴스 · 네이트 뉴스 전재(2026.12.23 보도), 서울신문 · 코리아타임스(2026.9.10 구축 계획)\n[이전 소식] ㈜에어빌리티 모선-자선 드론(2026.11.17, 서울경제TV 등 · 정부 R&D 50억 · 개발 단계) — 밀려남(2026.12.24 점검). 소방청 119빅데이터 드론 운용 분석(2026.12.1, 아시아경제 · FPN) — 밀려남(2026.12.22 점검). 울산소방 AI 인명구조 드론(2026.12.11) · 국방드론본부 출범(2026.11.1) · KAIST GCC·㈜지오소나 AI 수상드론(2026.12.7) — 밀려남(2026.12.20 점검). 소방청 가을철 산불 대책(2026.11.2) · ㈜리하이 야간 산불진화 군집 실증 특례(2026.10.27) — 밀려남(2026.12.14 점검). 그 전: 소방의 날 대통령 기념사(2026.11.9) · 국방부 50만 드론전사 정책(2026.6.26) · ETRI 숲속 드론 5대 실증(2026.11).\n[그림] (2026-12-20) 강사가 ChatGPT로 만든 그림: 정부·소방 assets/drone2nd-news9.jpg(산 지휘소 · 태블릿 3D 지형 적합·주의·위험 구역 · 송전탑) · 군 news10.jpg(격납고 저가 드론 대량 보관) · 민간 news11.jpg(섬 앞바다 eVTOL 모선 + 자선 2기 수색). 그 전: 강사가 ChatGPT로 만든 그림: 정부·소방 assets/drone2nd-news7.jpg(강변 AI 수색 드론 + 태블릿 AI 박스) · 군 news5.jpg · 민간 news8.jpg(한강 수상드론 + 소나 관제). 이전 그림 news4·news6은 지우지 않음.\n[그림 2026-12-22] 정부·소방 칸 그림은 새 소식용을 만들기 전까지 news9.jpg(데이터 지휘소)를 임시로 씀 — 새 그림 받으면 news12.jpg 로 교체.\n[그림 2026-12-24] 민간 칸: 강사가 ChatGPT로 만든 그림 assets/drone2nd-news13.jpg(야간 한강 대교 아래 · 교각 센서 · 드론이 조명을 비추며 구명튜브 투하). 정부·소방 칸은 아직 임시(news9).\n[V2 — 세 소식 한 줄 정리] 클릭④ 띠 두 줄: '교육은 전술로 · 드론은 대량으로 · 출동은 자동으로' / '드론이 먼저 들어가는 현장 — 지휘관은 드론이 보낸 정보로 먼저 판단한다'. 그림 세 장에 '예시 그림 (생성 이미지)' 표시, 군 칸 날짜 색을 다른 칸과 통일.\n[내부 판단] 윗줄 세 마디는 위 메모의 → 해석(자격 취득에서 현장 전술로 / 소모품처럼 대량으로 / 센서가 알아채고 드론이 먼저)을 줄인 것 — 기사 표현 아님. 세 소식 모두 검토 · 계획 · 실증 단계임을 말로 덧붙일 것.\n[그림] 정부·소방 칸 그림(news9)은 이전 소식(119빅데이터) 그림 — 워크숍 그림으로 교체 예정.",
    "els": [
     {
      "id": "nw0bar",
@@ -45520,6 +45520,36 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:130px;height:36px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"130\" height=\"36\" viewBox=\"0 0 130 36\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"130\" height=\"36\" rx=\"0\" fill=\"#D1DBE5\" stroke=\"none\" style=\"fill:#899CAA;width:130px;height:36px;box-sizing:border-box\"/></svg><div style=\"color:rgb(9, 13, 20);font-size:17px;font-weight:700;line-height:1.3;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:flex;position:absolute;left:0px;top:0px;right:0px;bottom:0px;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:17px;box-sizing:border-box\">정부 · 소방</div></div></div>",
      "delay": 0,
      "dur": 0.34
+    },
+    {
+     "id": "v2-65g1b",
+     "type": "shape",
+     "shape": "rect",
+     "x": 408,
+     "y": 250,
+     "w": 226,
+     "h": 32,
+     "fill": "rgba(13,19,30,0.78)",
+     "step": 1,
+     "anim": "fade",
+     "dur": 0.6
+    },
+    {
+     "id": "v2-65g1",
+     "type": "text",
+     "x": 408,
+     "y": 250,
+     "w": 226,
+     "h": 32,
+     "html": "예시 그림 (생성 이미지)",
+     "fs": 20,
+     "color": "#C3CDDA",
+     "weight": 600,
+     "align": "center",
+     "lh": 1.6,
+     "step": 1,
+     "anim": "fade",
+     "dur": 0.6
     },
     {
      "id": "nw1w",
@@ -45671,6 +45701,36 @@
      "dur": 0.34
     },
     {
+     "id": "v2-65g2b",
+     "type": "shape",
+     "shape": "rect",
+     "x": 984,
+     "y": 250,
+     "w": 226,
+     "h": 32,
+     "fill": "rgba(13,19,30,0.78)",
+     "step": 2,
+     "anim": "fade",
+     "dur": 0.6
+    },
+    {
+     "id": "v2-65g2",
+     "type": "text",
+     "x": 984,
+     "y": 250,
+     "w": 226,
+     "h": 32,
+     "html": "예시 그림 (생성 이미지)",
+     "fs": 20,
+     "color": "#C3CDDA",
+     "weight": 600,
+     "align": "center",
+     "lh": 1.6,
+     "step": 2,
+     "anim": "fade",
+     "dur": 0.6
+    },
+    {
      "id": "nw2w",
      "x": 718,
      "y": 516,
@@ -45682,7 +45742,7 @@
      "kind": "text",
      "bw": 488,
      "bh": 32,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:488px;height:32px;color:rgb(127, 176, 105);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:17px;box-sizing:border-box\">2026.12 · 내년 국방예산 확정</div></div>",
+     "html": "<div style=\"position:absolute;left:0;top:0;width:488px;height:32px;color:#C6D0DB;font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:17px;box-sizing:border-box\">2026.12 · 내년 국방예산 확정</div></div>",
      "delay": 0,
      "dur": 0.44
     },
@@ -45820,6 +45880,36 @@
      "dur": 0.34
     },
     {
+     "id": "v2-65g3b",
+     "type": "shape",
+     "shape": "rect",
+     "x": 1560,
+     "y": 250,
+     "w": 226,
+     "h": 32,
+     "fill": "rgba(13,19,30,0.78)",
+     "step": 3,
+     "anim": "fade",
+     "dur": 0.6
+    },
+    {
+     "id": "v2-65g3",
+     "type": "text",
+     "x": 1560,
+     "y": 250,
+     "w": 226,
+     "h": 32,
+     "html": "예시 그림 (생성 이미지)",
+     "fs": 20,
+     "color": "#C3CDDA",
+     "weight": 600,
+     "align": "center",
+     "lh": 1.6,
+     "step": 3,
+     "anim": "fade",
+     "dur": 0.6
+    },
+    {
      "id": "nw3w",
      "x": 1294,
      "y": 516,
@@ -45902,61 +45992,55 @@
      "dur": 0.44
     },
     {
-     "id": "nw4c",
+     "id": "v2-band",
+     "type": "shape",
+     "shape": "rect",
      "x": 110,
      "y": 842,
      "w": 1700,
-     "h": 128,
+     "h": 132,
+     "fill": "rgba(255,118,37,0.14)",
+     "stroke": "rgba(255,118,37,0.55)",
+     "sw": 1,
      "step": 4,
-     "anim": "fade",
-     "type": "dpv",
-     "kind": "shape",
-     "bw": 1700,
-     "bh": 128,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:1700px;height:128px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"1700\" height=\"128\" viewBox=\"0 0 1700 128\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"1\" y=\"1\" width=\"1698\" height=\"126\" rx=\"0\" fill=\"#1C1410\" stroke=\"#DBE4ED\" stroke-width=\"2\" style=\"fill:rgb(28, 20, 16);stroke:#E5EAF0;stroke-width:2px;width:1698px;height:126px;box-sizing:border-box\"/></svg></div>",
-     "dur": 0.6,
-     "ao": [
-      110,
-      842
-     ]
+     "anim": "wipe",
+     "dur": 0.6
     },
     {
-     "id": "nw4l",
-     "x": 150,
-     "y": 864,
-     "w": 300,
-     "h": 32,
+     "id": "v2-65a",
+     "type": "text",
+     "x": 142,
+     "y": 858,
+     "w": 1640,
+     "h": 44,
+     "html": "교육은 <span style=\"color:#FF7625\">전술로</span> <span style=\"color:#9AA7B8;font-weight:600\">·</span> 드론은 <span style=\"color:#FF7625\">대량으로</span> <span style=\"color:#9AA7B8;font-weight:600\">·</span> 출동은 <span style=\"color:#FF7625\">자동으로</span>",
+     "fs": 30,
+     "color": "#FFFFFF",
+     "weight": 800,
+     "align": "left",
+     "lh": 1.45,
      "step": 4,
      "anim": "rise",
-     "type": "dpv",
-     "kind": "text",
-     "bw": 300,
-     "bh": 32,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:300px;height:32px;color:#E5EAF0;font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:20px;box-sizing:border-box\">그래서, 현장지휘관은</div></div>",
      "dur": 0.6,
-     "ao": [
-      110,
-      842
-     ]
+     "delay": 0.1
     },
     {
-     "id": "nw4m",
-     "x": 150,
-     "y": 898,
-     "w": 1620,
-     "h": 60,
+     "id": "v2-bt",
+     "type": "text",
+     "x": 142,
+     "y": 912,
+     "w": 1640,
+     "h": 44,
+     "html": "드론이 먼저 들어가는 현장 — 지휘관은 드론이 보낸 정보로 <b style=\"color:#FFFFFF;font-weight:800\">먼저 판단한다</b>",
+     "fs": 26,
+     "color": "#C3CDDA",
+     "weight": 600,
+     "align": "left",
+     "lh": 1.6,
      "step": 4,
      "anim": "rise",
-     "type": "dpv",
-     "kind": "text",
-     "bw": 1620,
-     "bh": 60,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:1620px;height:60px;color:rgb(195, 205, 218);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:30px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.3;letter-spacing:-0.5px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:30px;box-sizing:border-box\">드론이 <b style=\"color:rgb(255, 255, 255);font-weight:800;box-sizing:border-box\">먼저 들어가는</b> 현장 — 지휘관은 드론이 보낸 정보로 <b style=\"color:rgb(255, 106, 19);font-weight:800;box-sizing:border-box\">먼저 판단하는 사람</b>이 됩니다.</div></div>",
      "dur": 0.6,
-     "ao": [
-      110,
-      842
-     ]
+     "delay": 0.2
     },
     {
      "id": "fpg-l",

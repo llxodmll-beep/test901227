@@ -3207,6 +3207,38 @@
   {
    "src": "media/firstin-g-cmd-wr.jpg",
    "name": "실기평가표 해설 · 넓힌 배경(전면 장용 — 현장을 오른쪽에 둔 판)"
+  },
+  {
+   "src": "media/mbrief/opening-icc.mp4",
+   "name": "지휘역량강화센터 오프닝 영상 (8초 · 소리 없음)"
+  },
+  {
+   "src": "media/mbrief/poster-icc.jpg",
+   "name": "지휘역량강화센터 오프닝 · 마지막 장면"
+  },
+  {
+   "src": "media/firstin-g-deploy-w.jpg",
+   "name": "실기평가표 해설 · 넓은 구도: 배치(Codex 생성)"
+  },
+  {
+   "src": "media/firstin-g-assign-w.jpg",
+   "name": "실기평가표 해설 · 넓은 구도: 임무 지시(Codex 생성)"
+  },
+  {
+   "src": "media/firstin-g-cmd0-w.jpg",
+   "name": "실기평가표 해설 · 넓은 구도: 지휘관 없는 판(Codex 생성)"
+  },
+  {
+   "src": "media/firstin-g-cut1-w.jpg",
+   "name": "실기평가표 해설 · 넓은 구도: 단면 1(Codex 생성)"
+  },
+  {
+   "src": "media/firstin-g-entry-w-r.jpg",
+   "name": "실기평가표 해설 · 넓은 구도: 진입 + 옥상 구조대상자(Codex 생성)"
+  },
+  {
+   "src": "media/firstin-g-roof-r.jpg",
+   "name": "실기평가표 해설 · 옥상 구조대상자(드론 화면용으로 자른 것)(Codex 생성)"
   }
  ]
 }
