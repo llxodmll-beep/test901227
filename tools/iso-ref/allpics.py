@@ -1,0 +1,63 @@
+"""08 구획(빠진 미니어처 모두)의 목록과 보기용 작은 판(media/iso/t-*). 2026-12-25 사용자 요청 "모든 결과물은 담아".
+원본(한 장 1~2MB)을 그대로 실으면 교안이 무거워 칸 크기의 두 배로 줄인 판을 쓴다. 원본 이름은 장마다 노트에 적는다.
+쓰기: python3 tools/iso-ref/allpics.py (이미 있는 판은 건너뜀) → gen.py"""
+import os, subprocess, sys
+from concurrent.futures import ProcessPoolExecutor
+from PIL import Image, ImageSequence
+MM = "taestep/media/"; OUT = MM + "iso/t-"
+def L(pre, s, suf=".jpg"): return [(pre + a.split("=")[0] + suf, a.split("=")[1]) for a in s.split(" / ")]
+G = "firstin-g-"; P = "firstin-s-"
+DAY1 = L(G, "street-n=빈 거리 / road2=출동 길 / enroute2=출동 중 / arrive-n=현장 도착 / arrive2-n=도착 · 지휘관 하차 / cmd0-n=지휘관 없는 판 / cmd-n=지휘 · 무전 / assign-n=임무 지시")
+DAY2 = L(G, "request-n=추가 차량 도착 / deploy-n=차량 배치 / entry-n=호스 끌고 진입 / cutz2-n=건물 속이 보이는 판 / rescue-n=구조 뒤 / handover-n=지휘권 이양 ① / handover2-n=지휘권 이양 ② / after-n=진압 뒤 정리")
+DUSK1 = L(G, "street-n-d=빈 거리 / road2-d=출동 길 / enroute2-d=출동 중 ① / enroute3-d=출동 중 ② / arrive2-n-d=현장 도착 / cmd0-nw-d=지휘관 없는 판 / cmd-n-d=지휘 · 무전 / assign-nw-d=임무 지시")
+DUSK2 = L(G, "request-nw-d=추가 차량 도착 / deploy-nw-d=차량 배치 / entry-n-d=호스 끌고 진입 / cutz2-n-d=건물 속이 보이는 판 / rescue-n-d=구조 뒤 / handover-n-d=지휘권 이양 / after-n-d=진압 뒤 정리 / roof-r-d=옥상 구조대상자")
+DUSK3 = L(G, "front-d=표지 · 정면 / cmd-d=지휘 · 가까이 / entry-d=진입 · 가까이 / handover-d=이양 · 가까이 / entry-nw-d=진입 · 넓게 / street-w-f-d=빈 거리 · 넓게 / cmd-w-f-d=지휘 · 넓게 / entry-w-f-d=진입 · 옆길까지")
+EVE1 = L(G, "street-n-h=빈 거리 / arrive2-n-h=현장 도착 / cmd0-nw-h=지휘관 없는 판 / cmd-n-i=지휘 · 무전 / assign-nw-h=임무 지시 / request2-nw-h=추가 차량 도착 / deploy2-nw-h=차량 배치 / entry-n-i=호스 끌고 진입")
+EVE2 = L(G, "cutz2-n-h=건물 속이 보이는 판 / rescue-n-i=구조 뒤 / handover2-n-i=지휘권 이양 / after-n-i=진압 뒤 정리 / street-w-f-h=빈 거리 · 넓게 / cmd-w-f-i=지휘 · 넓게 / entry-w-f-i=진입 · 넓게 / entry-nw-h=진입 · 더 넓게")
+EVE3 = L(G, "cmd-i=지휘 · 가까이 / entry-i=진입 · 가까이 / handover2-i=이양 · 가까이 / after-f-e=정리 · 가까이 / enroute-f-e=출동 중 · 가까이")
+WIDE1 = L(G, "cmd0-nw=지휘관 없는 판 / cmd-nw=지휘 / assign-nw=임무 지시 / request-nw=추가 차량 도착 / deploy-nw=차량 배치 / entry-nw=진입 / street-w-f=빈 거리 · 옆길까지 / cmd-w-f=지휘 · 옆길까지")
+WIDE2 = L(G, "entry-w-f=진입 · 옆길까지 / cmd0-w=받침 · 지휘관 없음 / assign-w=받침 · 임무 지시 / deploy-w=받침 · 배치 / cut1-w=받침 · 단면 / entry-w-r=받침 · 옥상 사람 / cmd-wr=받침 · 왼쪽 비움 / roof-r=옥상 가까이")
+W2 = L(G, "street-w2=동네 · 빈 거리 / cmd-w2=동네 · 지휘 / entry-w2=동네 · 진입 / handover-w2=동네 · 이양")
+POV = L("firstin-", "g-pov1=곧은 길 / g-pov2=굽은 길 · 연기 / g-pov3=불난 빌라 정면")
+FIG = L(P, "cm0=현장지휘관 / ff40=진압대원 / rs0=구조대원 / re0=구조대원 · 옆 / en0=진입 자세 / team=방수조 2명 / nozzle=방수조 · 선 자세 / roofman2=옥상 구조대상자", ".png")
+FIGD = L(P, "cm0-d=지휘관 / ff40-d=진압대원 / rs0-d=구조대원 / re0-d=구조 · 옆 / rb0-d=구조 · 등 / en0-d=진입 / team-d=방수조 / nozzle-d=방수조 · 섬 / ffs3-d=대원 · 등 / cmdr-d=지휘관 · 등 / cmdr2-d=지휘 · 무전 / pilot-d=드론 조종", ".png")
+WALK = L(P, "cm=지휘관 / ff4=진압대원 / rs=구조대원 / re=구조 · 옆 / en=진입 · 옆 / climb=계단 오르기 / ff=대원 · 등 ① / ff2=대원 · 등 ②", ".png")
+WALKD = L(P, "cm-d=지휘관 / ff4-d=진압대원 / rs-d=구조대원 / re-d=구조 · 옆 / en-d=진입 · 옆 / ff3-d=대원 · 등", ".png")
+CAR = L(P, "ev=전기차 / amb2-dl=구급차 · 저녁 / pump-c-dl=펌프차 · 저녁 / tank-c-dl=물탱크 · 저녁 / van-dl=지휘차 · 저녁 / drone2=조명 드론 / tent-d=임시의료소 / lz2-d=드론 이착륙장 / ladder=복식사다리", ".png") + [("firstin-o-amb.png", "구급차 · 받침")]
+LENS = [(P + a, b) for a, b in [("lens-ev.jpg", "전기차 확대"), ("lens-ladder.jpg", "사다리 확대"), ("lens-pump.webp", "방수구 확대"), ("lens-tank.webp", "급수 확대"), ("lit-cmd.webp", "조명 · 지휘관"),
+        ("lit-entry.webp", "조명 · 출입구"), ("lit-hand.webp", "조명 · 이양"), ("lit-resc.webp", "조명 · 구조"), ("lit-roof.webp", "조명 · 옥상")]] + [("firstin-g-entry-top-n.png", "건물 윗부분")]
+MOVE = L(P, "flamev=큰 불꽃 / smokev=검은 연기 / waterb=굵은 물줄기 / water=가는 물줄기 / sup2=급수 호스 ① / sup3=급수 호스 ② / debris=떨어지는 물체 / spot=드론 조명 / orbit3=드론 한 바퀴 / monl=드론 영상 화면", ".webp")
+ICON = [("tongje-icp-icon-%d.png" % (i + 1), n) for i, n in enumerate(["상황조사반", "현장지휘반", "안전관리반", "구급지휘반", "통신지원반", "자원지원반", "급수관리반"])] + [("tongje-icp-star.png", "별 · 노랑"), ("tongje-icp-star-b.png", "별 · 주황"), ("tongje-ic-30.png", "펌프차"), ("tongje-ic-29.png", "구급차"), ("mci-amb3d.png", "구급차 · 흰색")]
+MENU = [("deck", "교안"), ("drone", "드론"), ("doc", "문서"), ("indoor", "지도"), ("ictc", "센터"), ("send", "전송"), ("library", "자료실"), ("note", "회의"), ("skins", "스킨"), ("home", "홈")]
+VID = [("firstin-cover.mp4", 5), ("firstin-cover-c.mp4", 5), ("firstin-cover-d.mp4", 5), ("mbrief/opening-icc-fire.mp4", 7), ("firstin-v-povgo.mp4", 1), ("firstin-v-povarr.mp4", 6)]
+def t(src, ext=None):
+    b = os.path.basename(src); n, e = b.rsplit(".", 1); return "media/iso/t-" + n + "." + (ext or ("jpg" if e == "jpg" else "webp"))
+def one(a):
+    src, w, h, fx, fy = a; o = "taestep/" + t(src)
+    if os.path.exists(o): return
+    im = Image.open(MM + src)
+    if src.endswith(".jpg"):
+        im = im.convert("RGB"); W, H = im.size; k = max(w / W, h / H); cw, ch = w / k, h / k; x, y = (W - cw) * fx, (H - ch) * fy
+        im.resize((w, h), Image.LANCZOS, box=(x, y, x + cw, y + ch)).save(o, quality=86, optimize=True, progressive=True); return
+    if getattr(im, "n_frames", 1) > 1:
+        fr = []; du = []
+        for f in ImageSequence.Iterator(im): fr.append(f.convert("RGBA").copy()); du.append(f.info.get("duration", 60))
+        st = 2 if len(fr) > 40 else 1; du = [sum(du[i:i + st]) for i in range(0, len(du), st)]; fr = fr[::st]
+        bb = None
+        for f in fr:
+            q = f.getchannel("A").point(lambda v: 255 if v > 12 else 0).getbbox()
+            if q: bb = q if bb is None else (min(bb[0], q[0]), min(bb[1], q[1]), max(bb[2], q[2]), max(bb[3], q[3]))
+        k = min(1, w / (bb[2] - bb[0]), h / (bb[3] - bb[1])); z = (round((bb[2] - bb[0]) * k), round((bb[3] - bb[1]) * k))
+        fr = [f.crop(bb).resize(z, Image.LANCZOS) for f in fr]; fr[0].save(o, save_all=True, append_images=fr[1:], duration=du, loop=0, quality=70, method=3); return
+    im = im.convert("RGBA"); im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 12 else 0).getbbox()); im.thumbnail((w, h), Image.LANCZOS); im.save(o, quality=88, method=5)
+if __name__ == "__main__":
+    J = [(s, 780, 464, .5, .5) for g in (DAY1, DAY2, DUSK1, DUSK2, DUSK3, EVE1, EVE2, WIDE1, WIDE2) for s, _ in g] + [(s, 1066, 464, .5, .62) for g in (EVE3, POV) for s, _ in g] + [(s, 1066, 464, .5, .5) for s, _ in W2]
+    J += [(s, 700, 464, 0, 0) for g in (FIG, FIGD, CAR, MOVE, ICON) for s, _ in g] + [(s, 608, 464, .5, .5) for s, _ in LENS] + [(s, 1500, 260, 0, 0) for g in (WALK, WALKD) for s, _ in g] + [("firstin-o-cab.png", 1066, 700, 0, 0), ("firstin-s-view360.webp", 640, 430, 0, 0)]
+    with ProcessPoolExecutor() as ex: list(ex.map(one, J))
+    for s, bx, o in (("firstin-g-qa.jpg", (700, 40, 1920, 1040), "qa"), ("firstin-g-qa-d.jpg", (700, 40, 1920, 1040), "qa-d"), ("iso/x-xvr-room.jpg", (601, 0, 1672, 941), "xvr-room")):   # 실내: 왼쪽 빈 바탕을 덜어 냄
+        if not os.path.exists("taestep/media/iso/t-%s.jpg" % o): i = Image.open(MM + s).convert("RGB").crop(bx); i.resize((1066, round(1066 * i.height / i.width)), Image.LANCZOS).save("taestep/media/iso/t-%s.jpg" % o, quality=88, optimize=True)
+    for s, at in VID:
+        o = "taestep/" + t(s, "mp4")
+        if os.path.exists(o): continue
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", MM + s, "-an", "-vf", "scale=848:-2", "-r", "24", "-c:v", "libx264", "-preset", "slow", "-crf", "31", "-pix_fmt", "yuv420p", "-movflags", "+faststart", o], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(at), "-i", o, "-frames:v", "1", "-q:v", "3", o[:-4] + "-p.jpg"], check=True)
