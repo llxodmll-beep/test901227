@@ -611,21 +611,18 @@ for k in range(3):
     x = 96 + k * 592
     els.append(S(x, 626 - SH[k] - 30, 574, SH[k] + 30, SC[k], '<span style="font-size:96px;opacity:.95">%d</span><span style="font-size:34px">단계</span>' % (k + 1), 34, '#FFFFFF', shape='block', depth=30, step=k + 1, anim='rise', dur=.8))
     els.append(S(x + (40 if k == 2 else 150), 626 - SH[k] - 96, 244, 54, INK, ST[k][3], 30, '#FFFFFF', radius=27, step=k + 1, anim='pop', delay=.45))
-def _walk(x1, x2, y):   # 걷는 느낌: 한 걸음마다 살짝 솟았다 내려오는 작은 포물선
-    n = max(1, round(abs(x2 - x1) / 52)); dx = (x2 - x1) / n
-    return ''.join(' q %.1f -13 %.1f 0' % (dx / 2, dx) for _ in range(n))
 prev = (-70, 626 - 6 - 125)   # 화면 왼쪽 바깥 · 바닥
-for k in range(3):   # 계단을 걸어 올라가는 현장지휘관(그림에서 오려 낸 인형) → 다 오르면 패치
+for k in range(3):   # 정면 미니어처 현장지휘관(소방 레퍼런스 인물 media/iso/fig-cmdr.png)이 걸어와 한 단씩 올라선다 — 엔진의 walk(다리를 번갈아 디딤). 다른 세션이 2026-12-25 에 교안에 넣은 것과 같게 맞춤
     bx = 96 + k * 592
     fx, fy = bx + 424, 626 - SH[k] - 30 + 20 - 250
     cx, cy = fx + 55, fy + 125
-    edge = bx - 46
-    path = 'M %d %d' % prev + _walk(prev[0], edge, prev[1]) + ' Q %d %d %d %d' % ((edge + bx + 70) / 2, cy - 110, bx + 70, cy) + _walk(bx + 70, cx, cy)
-    f = dict(type='image', src='media/firstin-fig-cmd.png', x=fx, y=fy, w=110, h=250, fit='contain', step=k + 1, anim='path', path=path, delay=.5, dur=2.6, ease='linear')
+    path = 'M %d %d L %.1f %d C %.1f %d %.1f %d %d %d L %.1f %d' % (prev[0], prev[1], bx + 6.2, prev[1], bx + 14.2, cy - 16, bx + 44, cy - 16, bx + 70, cy, cx - .2, cy)
+    f = dict(type='image', src='media/iso/fig-cmdr.png', x=fx, y=fy, w=110, h=250, fit='contain', step=k + 1, anim='path', path=path, delay=.5, dur=3.0, ease='linear')
     if k < 2: f.update(exit=k + 2, exitAnim='none')
+    f.update(walk=True, walkHip=55, walkT=.42)
     els.append(f)
     prev = (cx, cy)
-els.append(dict(type='image', src='media/firstin-patch-iic.png', x=96 + 2 * 592 + 424 - 80, y=626 - SH[2] - 30 + 20 - 250 + 84, w=270, h=85, fit='contain', step=3, anim='pop', delay=3.3))
+els.append(dict(type='image', src='media/firstin-patch-iic.png', x=1428, y=158, w=270, h=85, fit='contain', step=3, anim='pop', delay=3.3))
 for k, (a, b, c, d, e) in enumerate(ST):
     x = 96 + k * 592
     last = k == 2
@@ -636,7 +633,7 @@ for k, (a, b, c, d, e) in enumerate(ST):
     els.append(T(x + 32, 768, 480, 40, c, 26, SUB, 700, step=k + 1))
     els.append(T(x + 32, 808, 480, 80, e, 25, SUB, 600, lh=1.35, ls=-0.02, step=k + 1))
 els.append(band('오늘 교육은 3단계 — 실기평가 70점을 넘기 위한 해설이다', 4))
-SL.append(slide('stage3', els, '[시간] 2분 · 클릭 4번\n위쪽 입체 계단: 클릭할 때마다 한 단씩 솟는다(높이 = 단계). 미니어처 현장지휘관이 클릭마다 걸어와 한 단씩 뛰어오르고(약 3초), 3단계에 오르면 등에 「현장지휘관 Ⅰ · INITIAL INCIDENT COMMANDER」 패치가 붙는다(사용자가 준 패치 사진을 보고 그린 그림).\n(클릭) 1단계 사이버교육 — 60점 이상. (클릭) 2단계 집합교육 35시간 이상 — 60점 이상. (클릭) 3단계 실기평가 — 70점 이상. (클릭) 띠.\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 과정(평가절차: 사이버교육 → 집합교육 → 실기평가, 교육시간 35시간 이상), 사이버교육 합격기준(각 과목 40점 이상, 전 과목 평균 60점 이상).', '2분', SEC1))
+SL.append(slide('stage3', els, '[시간] 2분 · 클릭 4번\n위쪽 입체 계단: 클릭할 때마다 한 단씩 솟는다(높이 = 단계). 정면을 보는 미니어처 현장지휘관(소방 레퍼런스의 인물)이 클릭마다 다리를 번갈아 디디며 걸어와 한 단씩 올라서고(약 3초), 3단계에 오르면 옆에 「현장지휘관 Ⅰ · INITIAL INCIDENT COMMANDER」 패치가 붙는다(사용자가 준 패치 사진을 보고 그린 그림).\n(클릭) 1단계 사이버교육 — 60점 이상. (클릭) 2단계 집합교육 35시간 이상 — 60점 이상. (클릭) 3단계 실기평가 — 70점 이상. (클릭) 띠.\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 과정(평가절차: 사이버교육 → 집합교육 → 실기평가, 교육시간 35시간 이상), 사이버교육 합격기준(각 과목 40점 이상, 전 과목 평균 60점 이상).', '2분', SEC1))
 
 els = head('1부 평가 방법', '실기평가는 한 사람에 약 30분이다')
 TL = [('5분', '평가 안내', '가상환경 추첨', 5, '#5C7CA8'), ('20분', '가상(VR) 현장지휘', '상황관리 · 대응활동 · 인명구조 및 대원 안전', 20, OR), ('5분', '질의응답', '확인하지 못한 역량을 추가 평가', 5, '#55627A')]
