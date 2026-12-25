@@ -440,7 +440,7 @@ def cmdr_at(**k):
 # ── 단면 확대 그림(cutz) 안의 자리: 원래 그림 px → 확대 그림 px (tools/firstin-deck/cut/cutz.py 와 같은 값) ──
 ZX, ZY, ZZ = 689, 153, 1.8
 ZSC, ZFH = .81, 39                                  # 안에 있는 대원의 크기 · 발에서 가운데까지(원래 그림 px)
-UP = [(1400, 558), (1295, 461), (1400, 448), (1295, 331)]   # 계단: 2층 바닥 → 3층 → (되돌아) → 4층
+UP = [(1540, 596), (1486, 478), (1540, 470), (1486, 356)]   # 계단: 2층 바닥 → 3층 → (되돌아) → 4층
 
 
 def zz(x, y):
@@ -448,7 +448,7 @@ def zz(x, y):
 
 
 def zfeet(pts):
-    return [zz(x + 11, y + 12 - ZFH) for x, y in pts]
+    return [zz(x, y - ZFH) for x, y in pts]
 
 
 def ztag(x, y, *a, **k):
@@ -457,8 +457,8 @@ def ztag(x, y, *a, **k):
 
 
 def zjet(**k):
-    jx, jy = zz(1204, 446)
-    return S(PX0 + jx * PSC, jy * PSC, 36 * ZZ * PSC, 7, '#BFE6FF', shape='rect', radius=3, rot=-10, anim='wipe', dur=.5, **k)
+    jx, jy = zz(1290, 447)
+    return S(PX0 + jx * PSC, jy * PSC, 50 * ZZ * PSC, 7, '#BFE6FF', shape='rect', radius=3, rot=-10, anim='wipe', dur=.5, **k)
 
 
 def along(p, d, slope):
@@ -507,29 +507,29 @@ def plates_move(shot, n):
         w1 = walker('c1', (1385, 775), (1650, 915), step=1, delay=.1); w2 = walker('c2', (1440, 790), (1715, 925), step=1, delay=.5)
         t = max(w1['dur'] + .1, w2['dur'] + .5)
         ent = splate('entry', 1); ent['delay'] = round(t, 2)
-        cz = splate('cutz', 1); cz['delay'] = round(t + 1.6, 2)
-        A1, A2 = (1252, 473), (1284, 476)
+        cz = splate('cutz2', 1); cz['delay'] = round(t + 1.6, 2)
+        A1, A2 = (1352, 472), (1386, 474)
         f1 = walker('c1', zz(A1[0], A1[1] - ZFH), zfeet(UP[:2]), sc=ZSC, step=1, delay=round(t + 2.8, 2), walkT=.3, exit=2, exitAnim='none')
         f2 = walker('c2', zz(A2[0], A2[1] - ZFH), zfeet(UP[:2]), sc=ZSC, step=1, delay=round(t + 3.9, 2), walkT=.3, exit=2, exitAnim='none')
         tj = round(t + 2.8 + f1['dur'] + .4, 2)
         back = lambda a: [zz(a[0], a[1] - ZFH)] + zfeet([UP[1]])
         b1 = walker('c1', zfeet([UP[0]])[0], back(A1), sc=ZSC, step=2, delay=1.6, walkT=.28, flip=True)
-        b2 = walker('c2', zz(1352, 520 - ZFH + 12), back(A2), sc=ZSC, step=2, delay=1.0, walkT=.28, flip=True)
+        b2 = walker('c2', zz(1513, 537 - ZFH), back(A2), sc=ZSC, step=2, delay=1.0, walkT=.28, flip=True)
         return ([splate('cmd')] + ptag(*CMD, '현장지휘관', exit=1) + [w1, w2, ent, cz]
-                + [spr('flame', *zz(1188, 466), sc=.7, step=1, anim='fade', delay=round(t + 2.2, 2), idle='glow', exit=2), f1, f2, zjet(step=1, delay=tj, exit=2)]
-                + ztag(1520, 440, '공격전략 — 3층 진입', OR, step=1, delay=round(t + 2.4, 2), exit=2)
-                + [spr('flame', *zz(1196, 452), sc=1.15, step=2, anim='zoom', dur=1.2, idle='glow'), b1, b2]
-                + ztag(1520, 440, '전환 신호 — 화세 확대 · 붕괴 징후', '#C8452C', step=2) + ztag(1500, 585, '방어 전환 = 대원 철수 먼저', INK, step=2, delay=1.0))
+                + [f1, f2, zjet(step=1, delay=tj, exit=2)]
+                + ztag(1400, 405, '공격전략 — 3층 진입', OR, step=1, delay=round(t + 2.4, 2), exit=2)
+                + [spr('flame', *zz(1232, 430), sc=1.15, step=2, anim='zoom', dur=1.2, idle='glow'), b1, b2]
+                + ztag(1400, 405, '전환 신호 — 화세 확대 · 붕괴 징후', '#C8452C', step=2) + ztag(1330, 560, '방어 전환 = 대원 철수 먼저', INK, step=2, delay=1.0))
     if shot == 'priority':
         # 클릭 1: 출입구(대원안전). 클릭 2: 건물로 당겨 들어가며 정면 벽이 걷힌다(단면 확대 그림) — 구조조 2명이 계단으로 4층까지 올라가 구조대상자에게 간다.
         # 클릭 3: 진압조 1명이 3층 불 난 방으로 들어가 물을 뿌린다.
-        r1 = walker('c1', zz(1246, 345 - ZFH), zfeet(UP), sc=ZSC, step=2, delay=1.6, walkT=.3)
-        r2 = walker('c2', zz(1278, 348 - ZFH), zfeet(UP), sc=ZSC, step=2, delay=3.0, walkT=.3)
-        f1 = walker('c2', zz(1252, 473 - ZFH), zfeet(UP[:2]), sc=ZSC, step=3, delay=.2, walkT=.3)
-        return ([splate('entry'), splate('cutz', 2)] + cmdr_at(exit=2) + [ring(1360, 700, TEALC, step=1, exit=2)] + ptag(*DOOR, '① 대원안전 — 2인 1조', TEAL, step=1, exit=2)
-                + [spr('flame', *zz(1188, 466), sc=.7, step=2, anim='fade', delay=1.0, idle='glow'), spr('victim', *zz(1182, 318), sc=.6, step=2, anim='fade', delay=1.0), r1, r2]
-                + ztag(1520, 318, '② 인명구조 — 4층', OR, step=2, delay=1.2)
-                + [f1, zjet(step=3, delay=round(f1['dur'] + .4, 2))] + ztag(1520, 440, '③ 화점 진압 — 3층', '#C8452C', step=3, delay=.3))
+        r1 = walker('c1', zz(1330, 347 - ZFH), zfeet(UP), sc=ZSC, step=2, delay=1.6, walkT=.3)
+        r2 = walker('c2', zz(1364, 349 - ZFH), zfeet(UP), sc=ZSC, step=2, delay=3.0, walkT=.3)
+        f1 = walker('c2', zz(1352, 472 - ZFH), zfeet(UP[:2]), sc=ZSC, step=3, delay=.2, walkT=.3)
+        return ([splate('entry'), splate('cutz2', 2)] + cmdr_at(exit=2) + [ring(1360, 700, TEALC, step=1, exit=2)] + ptag(*DOOR, '① 대원안전 — 2인 1조', TEAL, step=1, exit=2)
+                + [r1, r2]
+                + ztag(1410, 298, '② 인명구조 — 4층', OR, step=2, delay=1.2)
+                + [f1, zjet(step=3, delay=round(f1['dur'] + .4, 2))] + ztag(1400, 405, '③ 화점 진압 — 3층', '#C8452C', step=3, delay=.3))
     if shot == 'assign':
         # 클릭 1: 무전이 후착 펌프차로 날아가고, 후착 대원 2명이 D방면으로 이동한다. 클릭 2: 결과 보고가 돌아온다
         a1 = walker('c1', (1905, 800), (1880, 1040), step=1, delay=1.2, exit=2, exitAnim='fade'); a2 = walker('c2', (1850, 815), (1830, 1045), step=1, delay=1.7, exit=2, exitAnim='fade')
@@ -588,11 +588,10 @@ def plates_move(shot, n):
         cx, cy = pp(79, 90)
         # 클릭 1: 건물 안(단면) — 4층 구조조와 구조대상자, 3층 진압조. 클릭 2: 밖으로 — 후착 대원 2명(RIT)이 출입구 옆에 대기.
         # 클릭 3: 다시 안 — 긴급탈출: 안의 대원 3명이 계단으로 내려온 뒤, 밖의 집결지 그림으로 넘어간다.
-        R1, R2, A1 = (1246, 345), (1278, 348), (1252, 473)
-        c1 = splate('cutz', 1); c1['exit'] = 2
+        R1, R2, A1 = (1330, 347), (1364, 349), (1352, 472)
+        c1 = splate('cutz2', 1); c1['exit'] = 2
         st = dict(sc=ZSC, step=1, anim='fade', delay=1.0, exit=2)
-        inside = [spr('flame', *zz(1188, 466), sc=.7, idle='glow', **{k: v for k, v in st.items() if k != 'sc'}), spr('victim', *zz(1182, 318), sc=.6, **{k: v for k, v in st.items() if k != 'sc'}),
-                  crew(*zz(R1[0], R1[1] - ZFH), **st), crew(*zz(R2[0], R2[1] - ZFH), **st), crew(*zz(A1[0], A1[1] - ZFH), **st), zjet(step=1, delay=1.4, exit=2)]
+        inside = [crew(*zz(R1[0], R1[1] - ZFH), **st), crew(*zz(R2[0], R2[1] - ZFH), **st), crew(*zz(A1[0], A1[1] - ZFH), **st), zjet(step=1, delay=1.4, exit=2)]
         r1 = walker('c1', (1215, 815), [(1800, 1020), (1420, 985)], step=2, delay=.6, exit=3, exitAnim='fade'); r2 = walker('c2', (1275, 800), [(1860, 1025), (1480, 990)], step=2, delay=1.0, exit=3, exitAnim='fade')
         dn4 = lambda a: [zz(a[0], a[1] - ZFH)] + zfeet([UP[3], UP[2], UP[1]])
         dn3 = lambda a: [zz(a[0], a[1] - ZFH)] + zfeet([UP[1]])
@@ -602,9 +601,9 @@ def plates_move(shot, n):
         T3 = round(max(e1['dur'] + 1.2, e2['dur'] + 1.9) + .5, 2)
         out3 = splate('entry', 3); out3['delay'] = T3
         sb3 = spr('pump-b', *STBY, step=3, anim='fade', delay=T3)
-        return ([splate('entry')] + stby + [c1] + inside + ztag(1520, 318, '구조대상자 1명 — 모든 대가 안다', OR, step=1, delay=1.2, exit=2)
+        return ([splate('entry')] + stby + [c1] + inside + ztag(1410, 298, '구조대상자 1명 — 모든 대가 안다', OR, step=1, delay=1.2, exit=2)
                 + [splate('entry', 2), spr('pump-b', *STBY, step=2, anim='fade'), r1, r2] + ptag(65, 67, '비상탈출로 · RIT 2명', TEAL, step=2, delay=round(r2['dur'] + 1.1, 2), exit=3)
-                + [splate('cutz', 3), spr('flame', *zz(1196, 452), sc=1.1, step=3, anim='fade', delay=.6, idle='glow'), e1, e2, e3] + ztag(1520, 440, '긴급탈출 — 계단으로 철수', '#C8452C', step=3, delay=.8)
+                + [splate('cutz2', 3), spr('flame', *zz(1232, 432), sc=1.1, step=3, anim='fade', delay=.6, idle='glow'), e1, e2, e3] + ztag(1400, 405, '긴급탈출 — 계단으로 철수', '#C8452C', step=3, delay=.8)
                 + [out3, sb3, S(cx - 130, cy - 44, 260, 88, 'rgba(22,160,170,.2)', shape='ellipse', radius=44, stroke=TEAL, sw=4, anim='pop', step=3, delay=round(T3 + .6, 2))]
                 + ptag(79, 84, '집결 · 인원점검', '#C8452C', step=3, delay=round(T3 + .9, 2)))
     if shot == 'handover':
@@ -760,6 +759,7 @@ GFX = {'front': [('glow', 64.9, 32, 5.5, 'fire', .55), ('smoke', 73, 12, 9, None
        'entry': [('glow', FIRE[0], FIRE[1], 5.5, 'fire', .55), ('smoke', SMK[0], SMK[1], 10, None, .5), ('beacon', 80.3, 66.8, 1.1, 'red', .85)],
        'cut': [('glow', FIRE[0], FIRE[1], 5.5, 'fire', .55), ('smoke', SMK[0], SMK[1], 10, None, .5), ('beacon', 80.3, 66.8, 1.1, 'red', .85)],
        'cutz': [('glow', 46.8, 52.2, 6, 'fire', .5), ('smoke', 64, 8, 9, None, .45)],
+       'cutz2': [('glow', 51.2, 48.7, 7, 'fire', .5), ('smoke', 64.8, 24.5, 9, None, .4)],
        'handover': [('glow', FIRE[0], FIRE[1], 5.5, 'fire', .55), ('smoke', SMK[0], SMK[1], 10, None, .5), ('beacon', 54, 74.6, 1.1, 'red', .85), ('beacon', 89.6, 62.6, 1.0, 'red', .85)],
        'after': [('smoke', 65.5, 33, 3, None, .3)],
        'qa': [],
