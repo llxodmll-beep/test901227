@@ -819,19 +819,25 @@ GFX = {'front': [('glow', 64.9, 32, 5.5, 'fire', .55), ('smoke', 73, 12, 9, None
 def plate(name, kb='zoom-in', anim='fade'):
     """생성 그림(사용자가 준 미니어처 그림체) 한 장 — 천천히 움직이고, 그림 속 불 · 연기 · 경광등 자리에 살아 있는 효과를 얹는다."""
     fx = []
-    for k, (t, x, y, r, c, a) in enumerate(GFX[name]):
+    # 넓힌 배경(전면 장용, 이름 끝 -wr — 2026-12-25 사용자 요청 "배경이 늘어난 걸로"): 건물이 0.5715배로 작아지고 주변 동네가 보인다. 불 · 연기 자리는 예전 그림의 자리를 옮겨 쓴다
+    wr = name.endswith('-wr'); base = name[:-3] if wr else name
+    K = .5715
+    tw = (lambda x, y: (round((K * x * 19.2 + 383.7) / 19.2, 2), round((K * y * 10.8 + 170.3) / 10.8, 2))) if wr else (lambda x, y: (x, y))
+    G = [(t,) + tw(x, y) + (round(r * (K if wr else 1), 2), c, a) for (t, x, y, r, c, a) in GFX[base]]
+    for k, (t, x, y, r, c, a) in enumerate(G):
         f = {'t': t, 'x': x, 'y': y, 'r': r, 'a': a, 's': .6, 'd': round(k * .23, 2)}
         if c: f['c'] = c
         fx.append(f)
     # 모션 레퍼런스 47장처럼 불꽃이 실제로 움직이게: 창의 불 자리에 움직이는 불꽃 그림을 얹는다(자리 = 밑동 가운데, 너비 %)
     FLAME = {'cmd': (64.3, 44.8, 7.4), 'cmd0': (64.3, 44.8, 7.4), 'entry': (64.3, 44.8, 7.4), 'deploy': (64.3, 44.8, 7.4), 'assign': (64.3, 44.8, 7.4), 'request': (64.3, 44.8, 7.4),
              'handover': (64.3, 44.8, 7.4), 'street': (64.3, 43.6, 6.6), 'arrive': (64.3, 43.6, 6.6), 'cutz2': (50.9, 51.6, 14)}
-    if name in FLAME:
-        fr = FLAME[name][2]   # 검은 연기(움직이는 그림): 창 위에서 오른쪽 위로 피어오른다 — 불꽃보다 먼저 그려 불꽃이 앞에 온다
-        fx.append({'t': 'flame', 'x': round(FLAME[name][0] + fr * .33, 1), 'y': round(FLAME[name][1] - fr * .62, 1), 'r': round(fr * 1.65, 1), 'a': .78, 'src': 'media/firstin-s-smokea.webp'})
-        fx.append({'t': 'flame', 'x': FLAME[name][0], 'y': FLAME[name][1], 'r': FLAME[name][2], 'a': .95, 'src': 'media/firstin-s-flamea.webp'})
+    if base in FLAME:
+        fq = tw(FLAME[base][0], FLAME[base][1]) + (round(FLAME[base][2] * (K if wr else 1), 2),)
+        fr = fq[2]   # 검은 연기(움직이는 그림): 창 위에서 오른쪽 위로 피어오른다 — 불꽃보다 먼저 그려 불꽃이 앞에 온다
+        fx.append({'t': 'flame', 'x': round(fq[0] + fr * .33, 1), 'y': round(fq[1] - fr * .62, 1), 'r': round(fr * 1.65, 1), 'a': .78, 'src': 'media/firstin-s-smokea.webp'})
+        fx.append({'t': 'flame', 'x': fq[0], 'y': fq[1], 'r': fq[2], 'a': .95, 'src': 'media/firstin-s-flamea.webp'})
     # 모션 레퍼런스 44장 「불 · 연기 · 불티」 조합: 불빛 일렁임을 두 겹으로, 불티, 연기를 두 겹(느리게 · 엇박자)으로
-    for t, x, y, r, c, al in list(GFX[name]):
+    for t, x, y, r, c, al in G:
         if t == 'glow' and c == 'fire':
             fx.append({'t': 'glow', 'x': x + r * .22, 'y': y - r * .12, 'r': round(r * .62, 1), 'c': 'fire', 'a': round(al * .85, 2), 's': 1.25, 'd': .45})
             fx.append({'t': 'embers', 'x': x + r * .3, 'y': y - r * .9, 'r': round(r * 1.7, 1), 'c': 'fire', 'n': 14, 'a': .75, 's': .7})
@@ -1099,7 +1105,7 @@ SL.append(slide('pass', els, '[시간] 2분 · 클릭 4번\n(클릭) 조건 1 �
 
 # ── 2부 세부지표 ──
 SEC2 = '2부 평가 세부지표'
-SL.append(slide('p2', [plate('cmd', kb='zoom-in')] + [T(96, 330, 400, 60, '2부', 44, OR, 800, anim='fade'), T(96, 400, 1600, 130, '실기평가표,<br>숫자 넷으로 읽는다', 88, INK, 800, lh=1.18, ls=-0.03),
+SL.append(slide('p2', [plate('cmd-wr', kb='zoom-in')] + [T(96, 330, 400, 60, '2부', 44, OR, 800, anim='fade'), T(96, 400, 1600, 130, '실기평가표,<br>숫자 넷으로 읽는다', 88, INK, 800, lh=1.18, ls=-0.03),
                        T(96, 660, 1600, 50, '평가항목 5개 · 100점 만점 · 지표 13개 · 주요행동지표 4개', 32, SUB, 600, delay=0.3)],
                 '[시간] 30초 · 클릭 없음\n"이제 평가표 자체를 봅니다. 숫자 네 개만 기억하면 됩니다."', '1분', SEC2, tr='zoom'))
 
