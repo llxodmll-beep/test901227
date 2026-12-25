@@ -491,9 +491,9 @@ D.add(grid("k-scene", "07 장면", "장면 열 컷 — 출동부터 정리까지
     FI + "\n[말할 것] 06의 여섯 컷과 같은 건물 · 같은 카메라다. 임무 지시 · 소방력 배치 · 추가 소방력 요청 · 구조 후가 더해졌다.\n[확인 필요] 컷 이름은 그림 보관함의 이름을 줄인 것이다 — 평가표의 항목 이름과 글자까지 같은지는 대조하지 않았다."))
 D.add(grid("k-piece", "07 조각", "차 · 드론 · 불은 투명 조각 — 배경 위에서 따로 움직인다",
     [(M + "car-pump.png", "펌프차 · 출동", {}), (M + "car-pump.png", "펌프차 · 도착", {}), (MM + "firstin-s-tank.png", "물탱크차 · 출동", {}), (MM + "firstin-s-tank.png", "물탱크차 · 도착", {}), (MM + "firstin-s-van.png", "지휘차", {}),
-     (MM + "firstin-s-drone.png", "드론", {}), (M + "fig-flame.png", "불꽃", {}), (MM + "firstin-s-flamea.webp", "움직이는 불꽃", {}), (M + "fig-victim.png", "구조대상자", {}), (MM + "firstin-patch-iic.png", "지휘관 패치", {})], 5,
+     (MM + "firstin-s-drone.png", "드론", {}), (M + "fig-flame.png", "불꽃", {}), (M + "fig-flame-loop.webp", "움직이는 불꽃", {}), (M + "fig-victim.png", "구조대상자", {}), (MM + "firstin-patch-iic.png", "지휘관 패치", {})], 5,
     "출동도 도착도 같은 차 — 자리에 맞추려고 비틀거나 눌러 늘이지 않는다",
-    FI + "\n[불꽃] 장면에서 오릴 때 딸려 온 창틀 자국을 지운 판(fig-flame.png, 2026-12-25).\n[구조대상자] Codex $imagegen 으로 새로 받아 초록 바탕을 뺀 조각(fig-victim.png, 2026-12-25) — 그전 조각은 가로 114px 이라 흐리고 머리카락 · 손끝이 잘려 있었다. 허리 아래가 없는 상반신이라 창틀 뒤에 놓고 쓴다.\n[차량] 도착 칸도 출동과 같은 그림이다. 그전의 도착 조각(firstin-s-pump-b · tank-b)은 출동 차량을 비틀어 만들어 넓적해 보여 뺐다(2026-12-25). 펌프차는 뚫려 있던 지붕도 메웠다(car-pump.png · tools/iso-ref/carfix.py).\n[쓰는 법] 모두 배경이 투명한 조각이다. 빈 배경(07 배경) 위에 얹고 길 따라 움직이기(path)로 옮긴다.\n[주의] 조각은 작다(가로 100~430px) — 화면에서 원래 크기보다 크게 키우면 흐려진다.", fit="contain"))
+    FI + "\n[움직이는 불꽃] 새로 그린 판(fig-flame-loop.webp · tools/iso-ref/flameloop.py, 2026-12-25) — 약 2초를 끊김 없이 반복. 그전 판은 위가 잘리고 바닥이 일자이며 불길이 아래로 흘렀다.\n[불꽃] 장면에서 오릴 때 딸려 온 창틀 자국을 지운 판(fig-flame.png, 2026-12-25).\n[구조대상자] Codex $imagegen 으로 새로 받아 초록 바탕을 뺀 조각(fig-victim.png, 2026-12-25) — 그전 조각은 가로 114px 이라 흐리고 머리카락 · 손끝이 잘려 있었다. 허리 아래가 없는 상반신이라 창틀 뒤에 놓고 쓴다.\n[차량] 도착 칸도 출동과 같은 그림이다. 그전의 도착 조각(firstin-s-pump-b · tank-b)은 출동 차량을 비틀어 만들어 넓적해 보여 뺐다(2026-12-25). 펌프차는 뚫려 있던 지붕도 메웠다(car-pump.png · tools/iso-ref/carfix.py).\n[쓰는 법] 모두 배경이 투명한 조각이다. 빈 배경(07 배경) 위에 얹고 길 따라 움직이기(path)로 옮긴다.\n[주의] 조각은 작다(가로 100~430px) — 화면에서 원래 크기보다 크게 키우면 흐려진다.", fit="contain"))
 FIGS = [("fig-cmdr-b", "현장지휘관"), ("fig-crew-b", "진압대원"), ("fig-rescue-b", "구조대원"), ("fig-medic", "구급대원"), ("fig-mobile-b", "기동복"), ("fig-active-b", "활동복"), ("fig-duty-b", "근무복"), ("fig-dress-b", "정복")]
 @D.add
 def s_kfig(n, total):
