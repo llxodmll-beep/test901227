@@ -2983,6 +2983,22 @@
   {
    "src": "media/firstin-g-cmd-w.jpg",
    "name": "실기평가표 해설 · 넓힌 배경: 지휘(Codex 생성)"
+  },
+  {
+   "src": "media/firstin-g-street-w2.jpg",
+   "name": "실기평가표 해설 · 동네 전체 판: 빌라 앞(빈 거리)(Codex 생성)"
+  },
+  {
+   "src": "media/firstin-g-entry-w2.jpg",
+   "name": "실기평가표 해설 · 동네 전체 판: 진입(Codex 생성)"
+  },
+  {
+   "src": "media/firstin-g-cmd-w2.jpg",
+   "name": "실기평가표 해설 · 동네 전체 판: 지휘(Codex 생성)"
+  },
+  {
+   "src": "media/firstin-g-handover-w2.jpg",
+   "name": "실기평가표 해설 · 동네 전체 판: 인계(Codex 생성)"
   }
  ]
 }
