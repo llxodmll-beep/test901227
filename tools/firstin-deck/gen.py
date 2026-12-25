@@ -304,16 +304,30 @@ def pp(x, y):
     return PX0 + x * 19.2 * PSC, PY0 + y * 10.8 * PSC
 
 
+# 주택가 배경을 입힌 판(tools/firstin-deck/cut/fill_bg.py · 2026-12-25 사용자 요청 "확대된 화면도 배경이 있는 화면을 기준으로"): 예전 그림 좌표로 (x, y, 너비, 높이)
+NBOX, NWBOX = (0, -5, 2660, 1360), (290, -205, 3130, 1765)
+NSET = ('cmd', 'cmd0', 'entry', 'street', 'arrive', 'deploy', 'assign', 'request', 'rescue', 'handover', 'cutz2')
+
+
 def splate(name, step=0, kb=None):
-    if WMODE:
-        e = plate(name + '-w', kb=kb, anim='fade' if step else 'none')
-        e.update(x=WX, y=WY, w=int(1920 * WK), h=int(1080 * WK), dur=1.2)
+    if name == 'road': name = 'street'
+    if name in NSET:
+        e = plate(name + ('-nw' if WMODE else '-n'), kb=kb, anim='fade' if step else 'none')
+        bx = NWBOX if WMODE else NBOX
+        e.update(x=round(PX0 + bx[0] * PSC, 1), y=round(PY0 + bx[1] * PSC, 1), w=round(bx[2] * PSC, 1), h=round(bx[3] * PSC, 1), fit='fill', dur=1.2)
     else:
         e = plate(name, kb=kb, anim='fade' if step else 'none')
         e.update(x=PX0, y=0, w=int(1920 * PSC), h=int(1080 * PSC), dur=1.2)
     if not kb: e.pop('kb'); e.pop('kbSpeed'); e.pop('kbAmt')
     if step: e['step'] = step
     return e
+
+
+def bleed(name, box):
+    """전면 장: 주택가 배경 그림 + 글 뒤의 흰 받침(x, y, 너비, 높이)"""
+    e = plate(name + '-n', kb='zoom-in'); bx = NBOX
+    e.update(x=bx[0], y=bx[1], w=bx[2], h=bx[3], fit='fill'); e.pop('kb'); e.pop('kbSpeed'); e.pop('kbAmt')
+    return [e, S(*box, 'rgba(255,255,255,.95)', shape='round', radius=16, stroke=LINE, sw=2, anim='fade')]
 
 
 def ptag(x, y, text, col=TEAL, w=None, **k):
@@ -491,7 +505,7 @@ def along(p, d, slope):
     return (p[0] + d, p[1] + d * slope)
 
 
-FILL = {'street': (.6929, -91.0, 86.3), 'cmd': (.6200, 13.3, 116.4), 'entry': (.6211, -6.7, 150.4)}   # 주택가로 채운 판(-w-f) ↔ 예전 그림
+FILL = {k: (.683, -79, 87) for k in ('street', 'cmd', 'entry')}   # 주택가로 채운 판(-w-f) ↔ 예전 그림(세 판이 같은 자리)
 WIDE = FILL     # 동네 전체 판(-w2) ↔ 예전 그림: (배율, x, y) — 건물 기준으로 잰 값
 OPEN_T = 4.2   # 전경에서 당겨 들어오는 데 걸리는 시간(초)
 
@@ -512,7 +526,7 @@ def opening(els, name):
     return [w] + els
 
 
-WSHOTS = ('sizeup', 'deploy', 'assign')   # 넓은 구도 판이 있는 장면
+WSHOTS = ('sizeup', 'deploy', 'assign', 'request')   # 넓은 구도 판이 있는 장면
 
 
 def plates_move(shot, n):
@@ -554,7 +568,7 @@ def _plates_move(shot, n):
         e += [splate('cmd', 2)] + ptag(69.7, 72, '현장지휘관', step=2, delay=.6) + ptag(55, 30, '지휘권 선언', OR, step=2, delay=1.0)
         return e
     FIRE4, FIRE3, DOOR, CMD = (64.8, 25), (64.8, 38), (70.5, 62), (69.7, 72)
-    stby = [spr('pump-b', *STBY)]
+    stby = []   # 후착 펌프차: 주택가 배경에서는 도로 위쪽(화면 밖)에 있어 배치 · 임무 지시 장면에서만 보인다
     if shot == 'sizeup':
         # 현장지휘관이 차에서 걸어 나와 건물이 다 보이는 자리에 선다
         e = [splate('cmd0'), walker('cmdr2', (1327.5, 918), (1530, 890), delay=.5, walkHip=55)] + ptag(69.7, 72, '현장지휘관', delay=3.2)
@@ -614,13 +628,13 @@ def _plates_move(shot, n):
                 + ptag(*FIRE4, '효과 확인 → 직상층 조정', TEAL, step=2, delay=1.0))
     if shot == 'request':
         # 클릭 1: 현장지휘관의 무전이 상황실로 올라간다. 클릭 2: 한 번 더(대응단계 건의) → 요청한 구급차 · 사다리차가 도착한 그림으로 넘어간다
-        up = (930, 400)
+        up = (1105, 330)
         arr = splate('request', 2); arr['delay'] = 2.4
         return ([splate('entry')] + stby + cmdr_at(exit=2) + [ring(CM[0], CM[1] - 70, TEALC, step=1, exit=2), sig((CM[0], CM[1] - 70), up, TEAL, step=1, dur=1.3, exit=2, exitAnim='fade')]
                 + ptag(up[0] / 19.2, up[1] / 10.8 - 1.5, '상황실', INK, step=1, delay=1.2)
                 + ptag(89, 57, '구급 · 구조 추가 요청', TEAL, step=1, delay=1.4, exit=2) + ptag(54, 58, '전기 · 가스 차단', INK, step=1, delay=1.7, exit=2)
                 + [sig((CM[0], CM[1] - 70), up, '#C8452C', step=2, dur=1.3), arr] + ptag(67, 22, '대응단계 발령 건의', '#C8452C', step=2, delay=1.2)
-                + ptag(69.6, 76, '현장지휘관', step=2, delay=3.4) + ptag(57, 79, '구급차 도착', TEAL, step=2, delay=3.6) + ptag(86, 59, '사다리차 도착', TEAL, step=2, delay=3.9))
+                + ptag(69.6, 76, '현장지휘관', step=2, delay=3.4) + ptag(52, 80, '구급차 도착', TEAL, step=2, delay=3.6) + ptag(113, 47, '사다리차 도착', TEAL, step=2, delay=3.9))
     if shot == 'risk':
         cx, cy = pp(54, 74)
         # 클릭 1: 드론 조종자가 드론을 띄워 건물을 한 바퀴 돈다(뒤로 돌 때는 작아지고 건물에 가린다) + 드론 화면(예시)
@@ -632,7 +646,7 @@ def _plates_move(shot, n):
                  'px': 50, 'py': 50, 'zoom': 1, 'mask': 'none', 'radius': 0, 'step': 1, 'anim': 'path', 'ease': 'linear', 'dur': 13.5, 'delay': .9,
                  'path': 'M %.1f %.1f L %.1f %.1f A %d %d 0 1 1 %.1f %.1f A %d %d 0 1 1 %.1f %.1f L %.1f %.1f' % (PAD[0], PAD[1] - 30, OX - RX, OY, RX, RY, OX + RX, OY, RX, RY, OX - RX, OY, HOV[0], HOV[1]),
                  'pathNear': '.55,%d,%d' % (OY - RY, OY + RY)}
-        top = {'id': _id('i'), 'type': 'image', 'x': PX0 + 880 * PSC, 'y': 0, 'w': 840 * PSC, 'h': 560 * PSC, 'src': 'media/firstin-g-entry-top.png', 'fit': 'fill',
+        top = {'id': _id('i'), 'type': 'image', 'x': PX0 + 880 * PSC, 'y': 0, 'w': 840 * PSC, 'h': 560 * PSC, 'src': 'media/firstin-g-entry-top-n.png', 'fit': 'fill',
                'px': 50, 'py': 50, 'zoom': 1, 'mask': 'none', 'radius': 0, 'anim': 'none'}
         VX, VY, VW, VH = 40, 502, 372, 282
         view = [S(VX, VY, VW, VH + 52, '#12233D', shape='round', radius=14, anim='rise', step=1, delay=5.5, exit=2),
@@ -679,9 +693,9 @@ def _plates_move(shot, n):
         out3 = splate('rescue', 3); out3['delay'] = T3
         sb3 = spr('pump-b', *STBY, step=3, anim='fade', delay=T3)
         return ([splate('entry')] + stby + [c1] + inside + ztag(1410, 298, '구조대상자 2명(4층 · 옥상) — 모든 대가 안다', OR, step=1, delay=1.2, exit=2)
-                + [splate('entry', 2), spr('pump-b', *STBY, step=2, anim='fade'), r1, r2] + ptag(65, 67, '비상탈출로 · RIT 2명', TEAL, step=2, delay=round(r2['dur'] + 1.1, 2), exit=3)
+                + [splate('entry', 2), r1, r2] + ptag(65, 67, '비상탈출로 · RIT 2명', TEAL, step=2, delay=round(r2['dur'] + 1.1, 2), exit=3)
                 + [splate('cutz2', 3), spr('flame', *zz(1232, 432), sc=1.1, step=3, anim='fade', delay=.6, idle='glow'), e1, e2, e3] + ztag(1400, 405, '긴급탈출 — 계단으로 철수', '#C8452C', step=3, delay=.8)
-                + [out3, sb3, S(cx - 130, cy - 44, 260, 88, 'rgba(22,160,170,.2)', shape='ellipse', radius=44, stroke=TEAL, sw=4, anim='pop', step=3, delay=round(T3 + .6, 2))]
+                + [out3, S(cx - 130, cy - 44, 260, 88, 'rgba(22,160,170,.2)', shape='ellipse', radius=44, stroke=TEAL, sw=4, anim='pop', step=3, delay=round(T3 + .6, 2))]
                 + ptag(79, 84, '집결 · 인원점검', '#C8452C', step=3, delay=round(T3 + .9, 2)) + ptag(73, 63, '4층 구조대상자 구조', OR, step=3, delay=round(T3 + 1.3, 2)))
     if shot == 'handover':
         V = (1330, 965)
@@ -697,7 +711,7 @@ def _plates_move(shot, n):
 def scene_slide(i):
     mv = plates_move(i['shot'], len(i['caps']) + (1 if i['shot'] == 'enroute' else 0)) if MOVE else None
     MVNOTE = dict(sizeup='장이 열리면 현장지휘관이 차에서 걸어 나와 자리에 선다(약 3초).', strategy='클릭 1에 진입조 2명이 출입구로 걸어간 뒤 건물 안(단면)으로 넘어가 계단으로 3층까지 올라가 물을 뿌린다(약 15초). 클릭 2에 불이 커지고 진입조가 계단으로 물러난다. 단면은 설명용 가상 구조다.', priority='클릭 2에 건물로 당겨 들어가며 정면 벽이 걷혀 안(방 · 가구 · 계단 · 호스)이 크게 보이고, 구조조 2명이 계단으로 4층까지 올라가 구조대상자에게 간다(약 8초). 클릭 3에 진압조 1명이 3층 불 난 방으로 들어가 물을 뿌린다. 단면은 설명용으로 그린 가상 구조다.', assign='클릭 1에 무전 점이 후착 펌프차로 날아가고 후착 대원 2명이 D방면으로 이동한다. 클릭 2에 결과 보고 점이 돌아온다.', request='클릭 1 · 2에 무전 점이 상황실로 올라간다. 클릭 2 끝에 요청한 구급차 · 사다리차가 도착한 그림으로 넘어간다(약 3초 뒤).', deploy='그림에 펌프차(1선) · 물탱크차 · 진입조 2명 · 현장지휘관이 있다. 클릭 3에 후착 펌프차가 들어와 화면 오른쪽 끝에 대기한다.', risk='클릭 1에 드론 조종자가 드론을 띄워 건물을 한 바퀴 돈다(약 14초 — 뒤로 돌 때는 작아지고 건물에 가린다). 왼쪽에 드론 화면(예시)이 뜬다. 드론 화면에 옥상의 구조대상자 1명이 보인다(시나리오의 둘째 구조대상자 — 이후 대원안전 · 인계 장면의 무전 예시가 2명으로 이어진다). 드론은 위험요인을 찾는 수단의 예시이며, 평가표 세부지표에 드론이 적혀 있는 것은 아니다. 클릭 2에 외장재 조각이 떨어지고, 클릭 3에 진입 금지 구역이 쳐지며 그 자리의 대원이 물러난다.', radio='클릭 1에 지시(청록 점)가 가고 복창(주황 점)이 돌아온다. 클릭 3에 4층에서 우선순위보고(빨강 점)가 날아온다.', safety='클릭 1에 건물 안(단면)이 보인다 — 4층 구조조와 구조대상자, 3층 진압조. 클릭 2에 밖으로 나와 후착 대원 2명(RIT)이 출입구 옆에 대기한다. 클릭 3에 다시 안 — 대원 3명이 계단으로 내려온 뒤(긴급탈출) 밖의 집결지 그림으로 넘어간다. 단면은 설명용 가상 구조다.', handover='클릭 1에 지휘차가 달려 들어온 뒤 인수인계 그림으로 넘어간다.')
-    els = (mv or plates(i['shot'])) + [T(40, 1030, 900, 36, '그림: 교육용 가상 장면 · 축척 아님', 24, MUTE, 600, anim='none')] if i['shot'] in PSHOT else [W(i['shot'])]
+    els = (mv or plates(i['shot'])) + [S(40, 1026, 420, 42, 'rgba(255,255,255,.92)', '그림: 교육용 가상 장면 · 축척 아님', 24, SUB, radius=8, weight=600, anim='none')] if i['shot'] in PSHOT else [W(i['shot'])]
     els.append(S(40, 28, 1262, 88, 'rgba(255,255,255,.95)', shape='round', radius=14, stroke=LINE, sw=2, anim='none'))
     els.append(S(58, 44, 104, 56, INK, code(i), 30, '#FFFFFF', radius=10, anim='none'))
     els.append(T(182, 46, 760, 56, i['name'], 38, INK, 800, lh=1.3, ls=-0.02, anim='none'))
@@ -822,7 +836,9 @@ def scorebar(x, y, w, h, cur=None, step=0, labels=True):
         ww = round(w * pt / 100)
         on = cur is None or cur == g
         kw = {'step': step} if step else {}
-        els.append(S(xx, y, ww - 6, h, GCOL[k] if on else '#CBD3DE', ('<span data-count="%d">%d</span>' % (pt, pt)) if on else '%d' % pt, 34 if h >= 70 else 26, '#FFFFFF', shape='round', radius=10, anim='wipe', delay=0.08 * k, **kw))
+        els.append(S(xx, y, ww - 6, h, GCOL[k] if on else '#CBD3DE', ('<span data-count="%d">%d</span>' % (pt, pt)) if on else ('%d' % pt if ww >= 70 else ''), 34 if h >= 70 else (26 if ww >= 70 else 24), '#FFFFFF', shape='round', radius=10, anim='wipe', delay=0.08 * k, **kw))
+        if not on and ww < 70:   # 좁은 칸은 숫자가 두 줄로 꺾여서 글을 따로 얹는다
+            els.append(T(xx - 23, y + (h - 34) / 2, ww + 40, 36, '%d' % pt, 24, '#FFFFFF', 700, 'center', anim='fade', delay=0.08 * k + .2, **kw))
         if labels:
             els.append(T(xx - 30, y + h + 12, ww + 54, 72, name.replace(', ', ' ·<br>') if ww < 300 else name, 24, INK if on else MUTE, 800 if on else 600, 'center', lh=1.25, ls=-0.03, anim='fade', delay=0.08 * k, **kw))
         xx += ww
@@ -859,6 +875,9 @@ def plate(name, kb='zoom-in', anim='fade'):
     if name.endswith('-w-f'):   # 바탕까지 주택가로 채운 판(2026-12-25 사용자 요청 "파란 바탕을 주택가로") — 건물 기준으로 잰 (배율, x, y)
         wr, base = True, name[:-4]; K, OX, OY = FILL[base]
     tw = (lambda x, y: (round((K * x * 19.2 + OX) / 19.2, 2), round((K * y * 10.8 + OY) / 10.8, 2))) if wr else (lambda x, y: (x, y))
+    if name.endswith('-n') or name.endswith('-nw'):
+        bx = NWBOX if name.endswith('-nw') else NBOX; wr, base, K = True, name.rsplit('-', 1)[0], 1920 / bx[2]
+        tw = lambda x, y: (round((x * 19.2 - bx[0]) / bx[2] * 100, 2), round((y * 10.8 - bx[1]) / bx[3] * 100, 2))
     G = [(t,) + tw(x, y) + (round(r * (K if wr else 1), 2), c, a) for (t, x, y, r, c, a) in GFX[base]]
     for k, (t, x, y, r, c, a) in enumerate(G):
         f = {'t': t, 'x': x, 'y': y, 'r': r, 'a': a, 's': .6, 'd': round(k * .23, 2)}
@@ -889,7 +908,7 @@ DIVP = ['enroute', 'cmd', 'entry', 'handover', 'after']
 def divider(g):
     _, name, pt = GROUPS[g - 1]
     inds = [i for i in IND if i['g'] == g]
-    els = [plate(DIVP[g - 1], kb='zoom-in' if g % 2 else 'pan-right'),
+    els = (bleed(DIVP[g - 1], (56, 76, 720, 956)) if DIVP[g - 1] in NSET else [plate(DIVP[g - 1], kb='zoom-in' if g % 2 else 'pan-right')]) + [
            T(96, 110, 200, 130, CIRC[g - 1], 110, GCOL[g - 1], 800, lh=1.1, anim='zoom'),
            T(226, 150, 600, 44, '평가항목 %d / 5' % g, 28, SUB, 700, ls=0.06, anim='fade'),
            T(96, 250, 700, 100, name, 68, INK, 800, lh=1.2, ls=-0.03),
@@ -995,8 +1014,8 @@ SL.append(slide('agenda', els, '[시간] 2분 · 클릭 없음\n도입 5분 + 1�
 
 # ── 1부 평가 방법 ──
 SEC1 = '1부 평가 방법'
-SL.append(slide('p1', [plate('arrive', kb='zoom-in')] + [T(96, 330, 400, 60, '1부', 44, OR, 800, anim='fade'), T(96, 400, 1600, 130, '선착대장 자격인증,<br>어떻게 평가받는가', 88, INK, 800, lh=1.18, ls=-0.03),
-                       T(96, 660, 1600, 50, '선착대장이란 · 인증 3단계 · 실기평가 30분 · 평가 방식 · 합격기준', 32, SUB, 600, delay=0.3)],
+SL.append(slide('p1', bleed('arrive', (56, 296, 900, 482)) + [T(96, 330, 400, 60, '1부', 44, OR, 800, anim='fade'), T(96, 400, 1600, 130, '선착대장 자격인증,<br>어떻게 평가받는가', 88, INK, 800, lh=1.18, ls=-0.03),
+                       T(96, 650, 820, 110, '선착대장이란 · 인증 3단계 · 실기평가 30분<br>평가 방식 · 합격기준', 32, SUB, 600, lh=1.5, delay=0.3)],
                 '[시간] 30초 · 클릭 없음\n"먼저 평가가 어떻게 진행되는지 짧게 봅니다."', '1분', SEC1, tr='zoom'))
 
 els = lhead('1부 평가 방법', '선착대장은 가장 먼저 도착한 지휘관이다', 'arrive')
@@ -1269,7 +1288,7 @@ SL.append(slide('tier', els, '[시간] 2분 · 클릭 4번\n(클릭) 10점 지�
 
 # ── 3부 ──
 SEC3 = '3부 표준 해설'
-SL.append(slide('p3', [plate('entry', kb='zoom-in')] + [T(96, 300, 400, 60, '3부', 44, OR, 800, anim='fade'), T(96, 370, 860, 130, '실기 평가표 표준 해설<br>한 현장을 끝까지', 76, INK, 800, lh=1.18, ls=-0.03),
+SL.append(slide('p3', bleed('entry', (56, 266, 900, 500)) + [T(96, 300, 400, 60, '3부', 44, OR, 800, anim='fade'), T(96, 370, 860, 130, '실기 평가표 표준 해설<br>한 현장을 끝까지', 76, INK, 800, lh=1.18, ls=-0.03),
                        T(96, 630, 1700, 100, '화면 왼쪽은 가상 화재 현장, 오른쪽은 실기평가표.<br>지표마다 멈추고 → 무전 예시 → 해설 순서로 갑니다.', 32, SUB, 600, lh=1.5, delay=0.3)],
                 '[시간] 30초 · 클릭 없음\n"이제 본론입니다. 한 현장을 출동부터 지휘권 이양까지 따라갑니다."', '1분', SEC3, tr='zoom'))
 
