@@ -79,7 +79,18 @@ html nav.tabs button[data-tab="people"],html nav.tabs button[data-tab="plan"]{ma
 html nav.tabs button[data-tab="people"]::before,html nav.tabs button[data-tab="plan"]::before{content:'';position:absolute;left:-9px;top:50%;width:1px;height:16px;margin-top:-8px;background:rgba(221,221,219,.24)}
 @media (max-width:900px){html nav.side a[data-go]::before,html nav.side a[href]::before{display:none}}
 @media (max-width:860px){html body.home .hm-nav .hm-row>svg:first-child{padding:0;border:0;background:none!important;color:inherit}}`;
-  const st2 = document.createElement('style'); st2.textContent = inCss; document.head.appendChild(st2);
+  /* 팝업 창(비밀번호 창 · 각 화면의 창) 공통 꾸밈 — 바탕 흐림 없음 · 모서리 8px · 칸 이름 = 묶음 제목 글꼴 · 주 단추 = 흰 바탕. app.css 끝에도 같은 것이 있다(편집 · 발표 화면용) */
+  const popCss = `html body .modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(12,12,13,.74)}
+html body dialog::backdrop{background:rgba(12,12,13,.74)}
+html body .modal .sheet{border-radius:8px}
+@media (min-width:561px) and (min-height:481px){html body dialog{border-radius:8px}}
+html body .modal .sheet h3,html body dialog h3{font-size:19px;font-weight:800;letter-spacing:-.01em}
+html body .modal .sheet .f>span,html body dialog .f>span{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#9A9A9A}
+html body .modal .sheet .f>span small,html body dialog .f>span small{font-weight:500;letter-spacing:0}
+html body .modal .sheet .btn.pri,html body .modal .sheet .btn.primary,html body dialog .btn.pri,html body dialog .btn.primary{background:#F8F8F6;border-color:#F8F8F6;color:#121314;filter:none}
+html body .modal .sheet .btn.pri:hover,html body .modal .sheet .btn.primary:hover,html body dialog .btn.pri:hover,html body dialog .btn.primary:hover{background:#fff}
+html body .modal .sheet input:focus-visible,html body .modal .sheet textarea:focus-visible,html body .modal .sheet select:focus-visible,html body dialog input:focus-visible,html body dialog textarea:focus-visible,html body dialog select:focus-visible{outline:2px solid #F8F8F6;outline-offset:1px}`;
+  const st2 = document.createElement('style'); st2.textContent = inCss + popCss; document.head.appendChild(st2);
   const HOME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>';
   const nav = document.createElement('nav'); nav.className = 'tsm'; nav.setAttribute('aria-label', 'TAESTEP 메뉴');
   nav.innerHTML = '<button type="button" class="tsm-all" aria-haspopup="dialog" aria-expanded="false" aria-controls="tsmSide" title="전체 메뉴 — 묶음별로 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>메뉴</span></button>'
