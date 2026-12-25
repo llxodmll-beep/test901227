@@ -3239,6 +3239,18 @@
   {
    "src": "media/firstin-g-roof-r.jpg",
    "name": "실기평가표 해설 · 옥상 구조대상자(드론 화면용으로 자른 것)(Codex 생성)"
+  },
+  {
+   "src": "media/firstin-g-cmd-w-f.jpg",
+   "name": "실기평가표 해설 · 지휘(바탕까지 주택가로 채운 판)(Codex 생성)"
+  },
+  {
+   "src": "media/firstin-g-entry-w-f.jpg",
+   "name": "실기평가표 해설 · 진입(바탕까지 주택가로 채운 판)(Codex 생성)"
+  },
+  {
+   "src": "media/firstin-g-street-w-f.jpg",
+   "name": "실기평가표 해설 · 빈 거리(바탕까지 주택가로 채운 판)(Codex 생성)"
   }
  ]
 }
