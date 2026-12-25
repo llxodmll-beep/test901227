@@ -456,7 +456,7 @@ def scorebar(x, y, w, h, cur=None, step=0, labels=True):
         ww = round(w * pt / 100)
         on = cur is None or cur == g
         kw = {'step': step} if step else {}
-        els.append(S(xx, y, ww - 6, h, GCOL[k] if on else '#CBD3DE', '%d' % pt, 34 if h >= 70 else 26, '#FFFFFF', shape='round', radius=10, anim='wipe', delay=0.08 * k, **kw))
+        els.append(S(xx, y, ww - 6, h, GCOL[k] if on else '#CBD3DE', ('<span data-count="%d">%d</span>' % (pt, pt)) if on else '%d' % pt, 34 if h >= 70 else 26, '#FFFFFF', shape='round', radius=10, anim='wipe', delay=0.08 * k, **kw))
         if labels:
             els.append(T(xx - 30, y + h + 12, ww + 54, 72, name.replace(', ', ' ·<br>') if ww < 300 else name, 24, INK if on else MUTE, 800 if on else 600, 'center', lh=1.25, ls=-0.03, anim='fade', delay=0.08 * k, **kw))
         xx += ww
@@ -641,7 +641,7 @@ bx = 96
 els.append(dict(plate('entry', kb='zoom-in', anim='zoom'), x=384, y=204, w=1124, h=196, px=72, py=60, zoom=1.9, radius=16, step=2, delay=0.3))
 for k, (m, a, b, n, col) in enumerate(TL):
     w = 1728 * n / 30
-    els.append(S(bx, 414, w + (26 if k < 2 else 0), 150, col, '<span style="font-size:60px">%s</span>' % m, 60, '#FFFFFF', shape='block', depth=26, step=k + 1, anim='wipe', dur=.9))
+    els.append(S(bx, 414, w + (26 if k < 2 else 0), 150, col, '<span style="font-size:60px"><span data-count="%d">%d</span>분</span>' % (n, n), 60, '#FFFFFF', shape='block', depth=26, step=k + 1, anim='wipe', dur=.9))
     els.append(T(bx, 356 if k != 1 else 572, w, 40, a, 26, INK if k != 1 else OR, 800, 'center', step=k + 1, anim='fade', delay=.4))
     bx += w
 for t, x in ((0, 96), (5, 384), (25, 1536), (30, 1824)):
@@ -707,15 +707,24 @@ els = head('2부 평가 세부지표', '100점의 절반이 대응활동이다')
 U, BD, BASE = 10, 22, 872
 GS = ['출동중', '지휘권', '대응활동', '소통 · 이양', '질의응답']
 GL = ['#8FA6C6', '#7CC3C9', '#F2C7A2', '#B9A8DC', '#9AA3B5']
-for gi, (g, gname, gpt) in enumerate(GROUPS):
-    x, cum = 110 + gi * 204, 0
-    for i in [i for i in IND if i['g'] == g]:
-        h = i['pt'] * U
-        els.append(S(x, BASE - cum - h - BD, 172 + BD, h + BD, OR if i['star'] else GL[gi], ('★ ' if i['star'] else '') + '%d' % i['pt'], 28, '#FFFFFF' if i['star'] else INK, shape='block', depth=BD, step=1, anim='rise', delay=round(.1 * gi + .05 * cum / 60, 2), dur=.7))
-        cum += h
-    els.append(S(x + 16, BASE - cum - BD - 62, 140, 48, INK, '%d점' % gpt, 28, '#FFFFFF', radius=24, step=1, anim='pop', delay=.9 + .1 * gi))
-    els.append(T(x - 14, BASE + 6, 200, 36, '%s %s' % (CIRC[gi], GS[gi]), 24, INK, 800, 'center', step=1, anim='fade', delay=.3))
+GSTEP = [2, 2, 3, 4, 4]   # 탑이 쌓이는 클릭 = 오른쪽 카드와 같은 클릭
 els.append(T(96, 222, 1000, 40, '탑 하나 = 평가항목, 한 층 = 지표 하나(높이 = 배점) · <b style="color:%s">주황 ★ = 주요행동지표</b>' % OR, 25, SUB, 600, step=1, anim='fade'))
+for gi, (g, gname, gpt) in enumerate(GROUPS):
+    x, cum, st = 110 + gi * 204, 0, GSTEP[gi]
+    d0 = .35 if gi in (1, 4) else 0
+    els.append(S(x, BASE, 172, 4, '#B9C2D0', shape='rect', radius=0, step=1, anim='wipe', delay=.08 * gi))
+    for n, i in enumerate([i for i in IND if i['g'] == g]):
+        h = i['pt'] * U
+        els.append(S(x, BASE - cum - h - BD, 172 + BD, h + BD, OR if i['star'] else GL[gi], ('★ ' if i['star'] else '') + '%d' % i['pt'], 28, '#FFFFFF' if i['star'] else INK, shape='block', depth=BD, step=st, anim='drop', delay=round(d0 + .16 * n, 2), dur=.55))
+        cum += h
+    nl = len([i for i in IND if i['g'] == g])
+    els.append(T(x + 16, BASE - cum - BD - 62, 140, 48, '<span data-count="%d">%d</span>점' % (gpt, gpt), 28, '#FFFFFF', 800, 'center', lh=1.7, step=st, anim='pop', delay=round(d0 + .16 * nl + .1, 2)))
+    els.insert(len(els) - 1, S(x + 16, BASE - cum - BD - 62, 140, 48, INK, shape='round', radius=24, step=st, anim='pop', delay=round(d0 + .16 * nl + .1, 2)))
+    els.append(T(x - 14, BASE + 6, 200, 36, '%s %s' % (CIRC[gi], GS[gi]), 24, INK, 800, 'center', step=1, anim='fade', delay=.08 * gi))
+for st, tot, ex in ((2, 27, 3), (3, 76, 4), (4, 100, None)):   # 누적 점수(오른쪽 카드와 같은 클릭)
+    kw = dict(step=st, anim='fade'); 
+    if ex: kw['exit'] = ex
+    els.append(T(700, 268, 420, 60, '누적 <b style="color:%s;font-size:52px"><span data-count="%d">%d</span></b>점' % (OR, tot, tot), 30, INK, 800, 'right', lh=1.1, **kw))
 B3 = [('도착 전 · 도착 직후', '27', '① 출동중 상황관리 7<br>② 지휘권 확립 20', False), ('현장 대응', '49', '③ 대응활동 — 지표 6개<br>주요행동지표 3개가 여기에', True), ('소통 · 마무리', '24', '④ 의사소통, 지휘권 이양 14<br>⑤ 질의응답 10', False)]
 for k, (a, n, b, hot) in enumerate(B3):
     y = 250 + k * 212
@@ -725,7 +734,7 @@ for k, (a, n, b, hot) in enumerate(B3):
             T(1212, y + 104, 590, 80, b, 26, SUB, 600, lh=1.35, ls=-0.02, step=k + 2)]
 els += [
         band('도착해서 선언하고 보고한 뒤 — 대응활동 49점이 승부처', 5)]
-SL.append(slide('bar100', els, '[시간] 2분 · 클릭 5번\n왼쪽 입체 탑: 평가항목 5개가 탑, 지표 13개가 층이다. 층의 높이가 배점이고 주황 ★ 층이 주요행동지표 4개다(층 안 숫자 = 배점).\n(클릭) 100점 탑 — 7 · 20 · 49 · 14 · 10. (클릭) 도착 전후 27점. (클릭) 대응활동 49점 — 지표 6개, 주요행동지표 4개 중 3개. (클릭) 소통 · 마무리 24점. (클릭) 띠.\n계산: 7+20=27, 14+10=24, 27+49+24=100.\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 평가세부지표.', '2분', SEC2))
+SL.append(slide('bar100', els, '[시간] 2분 · 클릭 5번\n왼쪽 입체 탑: 평가항목 5개가 탑, 지표 13개가 층이다. 층의 높이가 배점이고 주황 ★ 층이 주요행동지표 4개다(층 안 숫자 = 배점). 탑은 오른쪽 카드와 같은 클릭에 아래 층부터 쌓이고, 위쪽 「누적」 숫자가 27 → 76 → 100 으로 올라간다.\n(클릭) 탑 다섯 자리와 이름. (클릭) 도착 전후 27점. (클릭) 대응활동 49점 — 지표 6개, 주요행동지표 4개 중 3개. (클릭) 소통 · 마무리 24점. (클릭) 띠.\n계산: 7+20=27, 14+10=24, 27+49+24=100.\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 평가세부지표.', '2분', SEC2))
 
 els = head('2부 평가 세부지표', '13개 지표를 한 장으로 본다', '★ = 주요행동지표')
 colx = [96, 968]
