@@ -1077,3 +1077,14 @@ body.play .play-tip { bottom: max(14%, calc(92px + env(safe-area-inset-bottom, 0
 body.home, body.studio .canvas { background-image: none; background-color: #121314; }
 body.studio .tools.more, body.studio .canvas-bar.more { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); }
 @media (pointer: coarse) { body.home .top .brand { min-height: 40px; min-width: 40px; } }
+
+/* 교안 목록 글자 키움(2026-12-25 화면 품질 점검표 4번): 본문 16px 이상 · 교안 제목 17.5px. 제목은 세 줄까지 보이게 해 좁은 칸에서 잘리지 않는다 */
+body.home .hm-row, body.home .chip.hm-row { font-size: 16px; } body.home .hm-row small { font-size: 15px; }
+body.home .hm-head h1 { font-size: 24px; } body.home .hm-head #count, body.home .hm-sel { font-size: 16px; } body.home .hm-lab { font-size: 14px; }
+body.home .deck h3 { font-size: 17.5px; -webkit-line-clamp: 3; } body.home .deck p .hm-meta { font-size: 16px; }
+body.home .deck .row .btn { height: 36px; font-size: 15px; }
+body.home .deck-table .deck h3 { font-size: 16px; -webkit-line-clamp: 3; } body.home .deck-table .deck .m { font-size: 15px; }
+@media (max-width: 860px) { body.home .hm-head h1 { font-size: 21px; } }
+@media (pointer: coarse) { body.home .deck .row .btn { height: 40px; } }
+@media (max-width: 480px) { body.home .hm-head { gap: 8px; } body.home .hm-head h1 { font-size: 19px; } body.home .hm-head #count { font-size: 15px; flex: none; } body.home .hm-sel { font-size: 15px; padding: 0 4px; } }
+@media (max-width: 380px) { body.home .hm-head h1 { font-size: 18px; letter-spacing: -.03em; } body.home .hm-head { gap: 6px; } body.home .hm-head .sp { display: none; } body.home .hm-head h1 { margin-right: auto; } body.home .hm-seg button { min-width: 40px; width: 40px; } }
