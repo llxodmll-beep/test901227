@@ -371,7 +371,7 @@ D.add(item("e-amb", "05 구급 · 다수사상자", "119 구급차 — 형광연
            "주황 = 진압 · 구조, 형광연두 = 구급 — 차 색만으로 역할이 갈린다",
            "[그림] 다수사상자 장면 1번(도착)에서 오려 냄.\n[기준] 사진 레퍼런스 26장: 현행 색 · 띠 · 표식은 「119구급차 제작규격」(2020) 확인 필요. 이 그림의 배색은 기존 교안의 블로그 사진(형광연두 · 흰색)과 같은 계열이다.\n[확인 필요] 심전도 선 · 새매 표식의 정확한 모양과 자리."))
 D.add(item("e-medic", "05 구급 · 다수사상자", "구급대원 — 흰 헬멧 · 주황과 남색 · 등에 소방 119", M + "obj-p-medic-b.jpg",
-           "두 명이 한 조. 가방을 들고 뛰거나, 무릎을 꿇고 처치한다.",
+           "두 명이 한 조. 구급가방과 장비 가방을 나눠 든다.",
            [("헬멧", NAVY, "흰색 안전모형 — 방화헬멧과 모양이 다르다"), ("상의", ORG, "주황 몸판 + 남색 어깨 · 옆판, 등에 흰 「소방 119」"),
             ("하의", NAVY, "남색 바지 · 검정 신발, 흰 장갑"), ("손", RED, "빨간 구급가방 · 검정 장비 가방")],
            "Korean 119 paramedics: WHITE safety helmet, orange jacket with navy shoulders and side panels, small white \"소방\" above large white \"119\" on the navy back, navy trousers, white gloves, red medical bag",
