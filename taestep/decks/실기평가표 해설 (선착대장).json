@@ -14,7 +14,7 @@
  "footer": "실기평가표 해설",
  "folder": "I.C.T.C 교육안",
  "created": "2026-12-24T00:00:00.000Z",
- "modified": "2026-12-25T07:48:37.000Z",
+ "modified": "2026-12-25T08:01:45.000Z",
  "slides": [
   {
    "id": "cover",
@@ -14140,11 +14140,11 @@
     {
      "id": "i0694",
      "type": "image",
-     "x": -225.1,
-     "y": -204.5,
-     "w": 2545.2,
-     "h": 1431.6,
-     "src": "media/firstin-g-street-w.jpg",
+     "x": -440.8,
+     "y": -488.5,
+     "w": 3284.9,
+     "h": 1847.7,
+     "src": "media/firstin-g-street-w2.jpg",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -14152,12 +14152,12 @@
      "mask": "none",
      "radius": 0,
      "anim": "pull",
-     "dur": 3.4,
+     "dur": 4.2,
      "ease": "inout",
      "pull": [
-      115.1,
-      249.5,
-      0.6789
+      440.8,
+      600.5,
+      0.4091
      ]
     },
     {
@@ -14234,7 +14234,7 @@
       }
      ],
      "dur": 1.2,
-     "delay": 3.1
+     "delay": 3.9
     },
     {
      "id": "i0682",
@@ -14252,7 +14252,7 @@
      "radius": 0,
      "anim": "path",
      "path": "M 1867.0 472.0 L 1147.0 616.0",
-     "delay": 4.5,
+     "delay": 5.3,
      "dur": 4.4,
      "ease": "out"
     },
@@ -14272,7 +14272,7 @@
      "radius": 0,
      "anim": "path",
      "path": "M 1627.0 512.0 L 707.0 696.0",
-     "delay": 3.5,
+     "delay": 4.3,
      "dur": 4.4,
      "ease": "out",
      "sfx": "siren",
@@ -21337,11 +21337,11 @@
     {
      "id": "i1054",
      "type": "image",
-     "x": -114.5,
-     "y": -109.1,
-     "w": 2257.8,
-     "h": 1270.0,
-     "src": "media/firstin-g-entry-w.jpg",
+     "x": -469.8,
+     "y": -487.5,
+     "w": 3366.9,
+     "h": 1893.9,
+     "src": "media/firstin-g-entry-w2.jpg",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -21349,12 +21349,12 @@
      "mask": "none",
      "radius": 0,
      "anim": "pull",
-     "dur": 3.4,
+     "dur": 4.2,
      "ease": "inout",
      "pull": [
-      4.5,
-      154.1,
-      0.7653
+      469.8,
+      599.5,
+      0.3992
      ]
     },
     {
@@ -21441,7 +21441,7 @@
       }
      ],
      "dur": 1.2,
-     "delay": 3.1
+     "delay": 3.9
     },
     {
      "id": "i1042",
@@ -21536,7 +21536,7 @@
      "anim": "fade",
      "exit": 2,
      "dur": 0.9,
-     "delay": 3.1
+     "delay": 3.9
     },
     {
      "id": "s1044",
@@ -21555,7 +21555,7 @@
      "align": "center",
      "anim": "pop",
      "exit": 2,
-     "delay": 3.1
+     "delay": 3.9
     },
     {
      "id": "s1045",
@@ -21574,7 +21574,7 @@
      "align": "center",
      "anim": "fade",
      "exit": 2,
-     "delay": 3.1
+     "delay": 3.9
     },
     {
      "id": "s1046",
@@ -36145,11 +36145,11 @@
     {
      "id": "i1790",
      "type": "image",
-     "x": -115.1,
-     "y": -105.3,
-     "w": 2257.5,
-     "h": 1269.8,
-     "src": "media/firstin-g-cmd-w.jpg",
+     "x": -468.4,
+     "y": -446.0,
+     "w": 3346.4,
+     "h": 1882.4,
+     "src": "media/firstin-g-cmd-w2.jpg",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -36157,12 +36157,12 @@
      "mask": "none",
      "radius": 0,
      "anim": "pull",
-     "dur": 3.4,
+     "dur": 4.2,
      "ease": "inout",
      "pull": [
-      5.1,
-      150.3,
-      0.7654
+      468.4,
+      558.0,
+      0.4016
      ]
     },
     {
@@ -36249,7 +36249,7 @@
       }
      ],
      "dur": 1.2,
-     "delay": 3.1
+     "delay": 3.9
     },
     {
      "id": "s1776",
@@ -36267,7 +36267,7 @@
      "weight": 800,
      "align": "center",
      "anim": "pop",
-     "delay": 3.1
+     "delay": 3.9
     },
     {
      "id": "s1777",
@@ -36285,7 +36285,7 @@
      "weight": 800,
      "align": "center",
      "anim": "fade",
-     "delay": 3.1
+     "delay": 3.9
     },
     {
      "id": "s1778",
