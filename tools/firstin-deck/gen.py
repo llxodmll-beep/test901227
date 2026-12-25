@@ -793,6 +793,11 @@ def plate(name, kb='zoom-in', anim='fade'):
         f = {'t': t, 'x': x, 'y': y, 'r': r, 'a': a, 's': .6, 'd': round(k * .23, 2)}
         if c: f['c'] = c
         fx.append(f)
+    # 모션 레퍼런스 47장처럼 불꽃이 실제로 움직이게: 창의 불 자리에 움직이는 불꽃 그림을 얹는다(자리 = 밑동 가운데, 너비 %)
+    FLAME = {'cmd': (64.3, 44.8, 7.4), 'cmd0': (64.3, 44.8, 7.4), 'entry': (64.3, 44.8, 7.4), 'deploy': (64.3, 44.8, 7.4), 'assign': (64.3, 44.8, 7.4), 'request': (64.3, 44.8, 7.4),
+             'handover': (64.3, 44.8, 7.4), 'street': (64.3, 43.6, 6.6), 'arrive': (64.3, 43.6, 6.6), 'cutz2': (50.9, 51.6, 14)}
+    if name in FLAME:
+        fx.append({'t': 'flame', 'x': FLAME[name][0], 'y': FLAME[name][1], 'r': FLAME[name][2], 'a': .95, 'src': 'media/firstin-s-flamea.webp'})
     # 모션 레퍼런스 44장 「불 · 연기 · 불티」 조합: 불빛 일렁임을 두 겹으로, 불티, 연기를 두 겹(느리게 · 엇박자)으로
     for t, x, y, r, c, al in list(GFX[name]):
         if t == 'glow' and c == 'fire':
