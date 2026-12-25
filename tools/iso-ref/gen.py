@@ -50,7 +50,7 @@ WAIT_P = [
  ("p-cmdr", "현장지휘관", "media/ref-008/coat-lead-teal.webp", "one Korean incident commander standing, tan turnout gear with fluorescent ORANGE reflective stripes, TEAL round brimless helmet with a small gold emblem, radio in hand, SCBA on back; front three-quarter view"),
  ("p-crew", "진압대원", "media/ref-008/coat-crew.webp", "one Korean firefighter standing, tan turnout gear with fluorescent YELLOW-GREEN stripes, BLACK round brimless helmet, SCBA with face mask hanging on chest, holding a nozzle"),
  ("p-rescue", "구조대원", "media/ref-008/helmet-red-front.webp", "one Korean rescue technician, tan turnout gear with yellow-green stripes, RED round brimless helmet like the reference, rope and carabiners on a harness"),
- ("p-ems", "구급대원", "media/ref-008/helmet-white-front.webp", "one Korean paramedic with a WHITE helmet like the reference, medical bag, next to a folded stretcher"),
+ ("p-ems", "구급대원", "media/ref-008/helmet-white-front.webp", "one Korean 119 paramedic: WHITE safety helmet, orange jacket with dark navy shoulder yoke and side panels, navy trousers, black boots, white medical gloves, red medical bag (NOT turnout gear)"),
  ("p-mobile", "기동복", "media/ref-dawon/24-1.jpg", "one Korean firefighter in the field-duty uniform exactly like the reference: bright orange jacket with dark navy collar, shoulder yoke, side panels and cuffs, navy trousers, black cap"),
  ("p-active", "활동복", "media/ref-dawon/28-2.jpg", "one Korean firefighter in the activity uniform like the reference: orange half-zip top with stand collar and black side panels, dark grey trousers"),
  ("p-duty", "근무복", "media/ref-dawon/33-1.jpg", "one Korean fire officer in the office duty uniform like the reference: light sand shirt, navy tie, navy shoulder boards, dark grey trousers"),
@@ -299,7 +299,7 @@ def s_acts(n, total):
     els += D.band("b", "새 동작을 지어내기 전에 — 이 여섯 가지를 장면 순서대로 먼저 쓴다", 1)
     return D.slide("acts", els, D.light_bg(n), "[그림] 07 장면 열 컷에서 오려 낸 선명한 판(act-*.jpg)으로 바꿨다(2026-12-25 — 그전 것은 작게 오려 흐렸다). 동작 하나씩은 07 동작 ① · ②.\n[말할 것] 하차 → 이동 → 진입 · 펌프 조작 → 인수인계 → 정리. 6컷 장면의 순서와 같다.")
 
-PKEY = {"p-cmdr": "청록 헬멧<br>주황 띠", "p-crew": "검정 헬멧<br>연두 띠", "p-rescue": "하네스<br>로프", "p-ems": "흰 헬멧<br>구급가방",
+PKEY = {"p-cmdr": "청록 헬멧<br>주황 띠", "p-crew": "검정 헬멧<br>연두 띠", "p-rescue": "하네스<br>로프", "p-ems": "흰 헬멧<br>주황 + 남색",
         "p-mobile": "주황 + 남색<br>긴소매", "p-active": "주황<br>반소매", "p-duty": "셔츠<br>넥타이", "p-dress": "짙은 정복<br>정모"}
 @D.add
 def s_pwait(n, total):
@@ -309,11 +309,11 @@ def s_pwait(n, total):
     for i, (key, name, ref, _) in enumerate(WAIT_P):
         x = 110 + i * (cw + gw); ok = have(key); done += ok
         els.append(D.S("c", x, 232, cw, 640, WHITE, radius=16, stroke=LINE, sw=2, anim="rise", delay=0.06 * i))
-        els.append(D.I("ci", x + 8, 240, cw - 16, 440, zsrc(key) if ok else ref, fit="cover" if ok else "contain", radius=10, anim="zoom", delay=0.06 * i))
+        els.append(D.I("ci", x + 8, 240, cw - 16, 440, (zsrc("p-medic") if key == "p-ems" else zsrc(key)) if ok else ref, fit="cover" if ok else "contain", radius=10, anim="zoom", delay=0.06 * i))
         els.append(D.T("cn", x + 4, 690, cw - 8, 52, name, fs=30, color=NAVY, weight=800, align="center", valign="middle", lh=1.1, anim="fade", delay=0.06 * i))
         els.append(D.T("ck", x + 4, 746, cw - 8, 110, PKEY[key] if ok else "그림 대기", fs=26, color=INK, weight=600, align="center", lh=1.35, anim="fade", delay=0.06 * i))
     els += D.band("b", "복장 색 · 배색 · 패치 자리는 사진 레퍼런스가 기준 — 그림체만 바꾼다", 1)
-    return D.slide("p-wait", els, D.light_bg(n), "[그림] Codex $imagegen 으로 받은 인물 8종(2026-12-25). 칸에는 인물 둘레로 오려 키워 보였다 — 원본(obj-p-*.jpg)은 16:9 그대로 있다.\n[주의] 칸 아래 두 줄은 이 그림에 보이는 특징을 적은 것이다(규정 요약 아님). 복장의 근거는 사진 레퍼런스 교안에서 확인한다.\n[확인 필요] 구조대원 헬멧 색 · 근무복 셔츠 색은 사진 레퍼런스와 대조하지 않았다.\n[상태] 8칸 중 %d칸이 이 그림체 그림." % done)
+    return D.slide("p-wait", els, D.light_bg(n), "[그림] Codex $imagegen 으로 받은 인물 8종(2026-12-25). 구급대원은 25장과 같은 복장(obj-p-medic 의 앞모습)으로 맞췄다. 칸에는 인물 둘레로 오려 키워 보였다 — 원본(obj-p-*.jpg)은 16:9 그대로 있다.\n[주의] 칸 아래 두 줄은 이 그림에 보이는 특징을 적은 것이다(규정 요약 아님). 복장의 근거는 사진 레퍼런스 교안에서 확인한다.\n[확인 필요] 구조대원 헬멧 색 · 근무복 셔츠 색은 사진 레퍼런스와 대조하지 않았다.\n[상태] 8칸 중 %d칸이 이 그림체 그림." % done)
 
 # ═════════ 건물 · 불 ═════════
 D.add(section("sec-b", "03", "건물 · 불 · 연기", "같은 건물을 끝까지 쓴다 — 바뀌는 것은 불과 연기뿐", M + "c-bldg.jpg"))
@@ -495,9 +495,9 @@ D.add(grid("k-piece", "07 조각", "차 · 드론 · 불은 투명 조각 — �
     "같은 차도 각도가 둘 — 달리는 길에는 출동 각도, 세운 자리에는 도착 각도",
     FI + "\n[쓰는 법] 모두 배경이 투명한 조각이다. 빈 배경(07 배경) 위에 얹고 길 따라 움직이기(path)로 옮긴다.\n[주의] 조각은 작다(가로 100~430px) — 화면에서 원래 크기보다 크게 키우면 흐려진다.", fit="contain"))
 D.add(grid("k-fig", "07 조각 · 인물", "복장 여덟 — 받침을 지운 정면 인물, 그대로 걸어 다닌다",
-    [(M + "fig-%s-b.png" % k, nm, {}) for k, nm in [("cmdr", "현장지휘관"), ("crew", "진압대원"), ("rescue", "구조대원"), ("ems", "구급대원"), ("mobile", "기동복"), ("active", "활동복"), ("duty", "근무복"), ("dress", "정복")]], 8,
+    [(M + ("fig-medic.png" if k == "ems" else "fig-%s-b.png" % k), nm, {}) for k, nm in [("cmdr", "현장지휘관"), ("crew", "진압대원"), ("rescue", "구조대원"), ("ems", "구급대원"), ("mobile", "기동복"), ("active", "활동복"), ("duty", "근무복"), ("dress", "정복")]], 8,
     "정면으로 선 한 장이면 된다 — 걷는 인물 기능이 다리를 번갈아 든다",
-    "[그림] 02의 「복장 여덟」(obj-p-*)에서 받침을 지운 투명 조각(media/iso/fig-*-b.png, 높이 600). 처음 판(fig-*.png)은 장화 · 반사띠가 반쯤 비쳐서 메운 판(-b)을 새로 만들었다(tools/iso-ref/figfix.py).\n[쓰는 법] 그림 요소에 걷는 인물(walk)을 켜고 길 따라 움직이면, 움직이는 동안 다리를 번갈아 든다.\n[한계] 다리 관절까지 굽는 걸음은 아니다 — 옆모습 · 뒷모습 그림에는 어색하다(TAESTEP 스킬 문서).", fit="contain"))
+    "[그림] 02의 「복장 여덟」(obj-p-*)에서 받침을 지운 투명 조각(media/iso/fig-*-b.png, 높이 600). 처음 판(fig-*.png)은 장화 · 반사띠가 반쯤 비쳐서 메운 판(-b)을 새로 만들었다(tools/iso-ref/figfix.py). 구급대원만 25장 복장의 조각(fig-medic.png · tools/iso-ref/medic.py).\n[쓰는 법] 그림 요소에 걷는 인물(walk)을 켜고 길 따라 움직이면, 움직이는 동안 다리를 번갈아 든다.\n[한계] 다리 관절까지 굽는 걸음은 아니다 — 옆모습 · 뒷모습 그림에는 어색하다(TAESTEP 스킬 문서).", fit="contain"))
 D.add(grid("k-fig2", "07 조각 · 인물", "장면 속 인물 아홉 — 뒷모습 · 옆모습은 장면에서 오렸다",
     [(MM + "firstin-s-cmdr.png", "지휘관 · 뒷모습", {}), (MM + "firstin-s-cmdr2.png", "지휘관 · 무전", {}), (MM + "firstin-fig-cmd.png", "지휘관 · 큰 판", {}), (MM + "firstin-s-c1.png", "대원 · 걷는 중 ①", {}), (MM + "firstin-s-c2.png", "대원 · 걷는 중 ②", {}),
      (MM + "firstin-s-ffs.png", "대원 · 선 자세", {}), (MM + "firstin-s-ffs2.png", "대원 · 용기 착용", {}), (MM + "firstin-s-ffs3.png", "대원 · 걷기 짝", {}), (MM + "firstin-s-pilot.png", "드론 조종자", {})], 5,
