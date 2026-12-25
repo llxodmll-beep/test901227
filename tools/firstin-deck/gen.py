@@ -1018,7 +1018,7 @@ SL.append(slide('p1', bleed('arrive', (56, 296, 900, 482)) + [T(96, 330, 400, 60
                        T(96, 650, 820, 110, '선착대장이란 · 인증 3단계 · 실기평가 30분<br>평가 방식 · 합격기준', 32, SUB, 600, lh=1.5, delay=0.3)],
                 '[시간] 30초 · 클릭 없음\n"먼저 평가가 어떻게 진행되는지 짧게 봅니다."', '1분', SEC1, tr='zoom'))
 
-els = lhead('1부 평가 방법', '선착대장은 가장 먼저 도착한 지휘관이다', 'arrive')
+els = lhead('1부 평가 방법', '선착대장은 가장 먼저 도착한 지휘관이다', 'arrive', city=True)
 els += ftag(88.5, 79, '선착대장(소방위)', w=270, delay=.6) + ftag(59, 74, '가장 먼저 도착한 출동대', '#3A4A63', w=330, delay=.8)
 els += [S(96, 262, 760, 170, CARD, shape='round', radius=14, stroke=LINE, sw=2, anim='rise'), S(96, 262, 10, 170, TEAL, shape='rect', radius=0, anim='rise'),
         T(130, 276, 300, 40, '누구인가', 24, TEAL, 800, anim='rise'),
