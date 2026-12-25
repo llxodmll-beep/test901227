@@ -91,6 +91,10 @@ html body .modal .sheet .btn.pri,html body .modal .sheet .btn.primary,html body 
 html body .modal .sheet .btn.pri:hover,html body .modal .sheet .btn.primary:hover,html body dialog .btn.pri:hover,html body dialog .btn.primary:hover{background:#fff}
 html body .modal .sheet input:focus-visible,html body .modal .sheet textarea:focus-visible,html body .modal .sheet select:focus-visible,html body dialog input:focus-visible,html body dialog textarea:focus-visible,html body dialog select:focus-visible{outline:2px solid #F8F8F6;outline-offset:1px}`;
   const st2 = document.createElement('style'); st2.textContent = inCss + popCss; document.head.appendChild(st2);
+  /* 휴대전화(2026-12-25): 메뉴 칸을 눌러 담지 않는다 — 칸마다 40px 넘게 두고 옆으로 민다. 지금 있는 칸이 보이게 맞추고, 더 있으면 오른쪽 끝을 흐리게 */
+  const st3 = document.createElement('style'); st3.textContent = `@media (pointer:coarse){.tsm a,.tsm-all{min-height:40px}.tsm a{min-width:40px;justify-content:center;box-sizing:border-box}.hm-mode button{min-height:40px}}
+@media (max-width:599px){html.is-admin .tsm a{flex:none;min-height:40px;padding:0 13px}html .tsm .tsm-all{min-width:40px;min-height:40px;padding:0;justify-content:center}html.is-admin .tsm{scroll-behavior:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.tsm.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}html.is-admin .tsm .tsm-all{position:sticky;left:0;z-index:1;background:#29292A;box-shadow:-8px 0 0 #29292A,8px 0 10px -6px rgba(0,0,0,.7)}}`; document.head.appendChild(st3);
   const HOME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>';
   const nav = document.createElement('nav'); nav.className = 'tsm'; nav.setAttribute('aria-label', 'TAESTEP 메뉴');
   nav.innerHTML = '<button type="button" class="tsm-all" aria-haspopup="dialog" aria-expanded="false" aria-controls="tsmSide" title="전체 메뉴 — 묶음별로 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>메뉴</span></button>'
@@ -102,6 +106,10 @@ html body .modal .sheet input:focus-visible,html body .modal .sheet textarea:foc
       + l.map(([k, t, h, adm, nm, ds, n]) => `<a class="tsm-it${k === cur ? ' on' : ''}" href="${h}"${k === cur ? ' aria-current="page"' : ''}${adm ? ' data-adm' : ''}${n ? ` data-n="${n}"` : ''}${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}><span class="tsm-n">${n || HOME}</span><span class="tsm-tx"><b>${nm}</b><small>${ds}</small></span>${k === cur ? '<em>지금 화면</em>' : ''}</a>`).join('') + '</div>').join('')
     + '</div><p class="tsm-ft">숫자 글쇠 1~9 로 바로 갑니다 · Esc 닫기</p></div>';
   const bt = nav.querySelector('.tsm-all');
+  const edge = () => { const m = nav.scrollWidth - nav.clientWidth; nav.classList.toggle('more', m > 4 && nav.scrollLeft < m - 4); nav.classList.toggle('less', m > 4 && nav.scrollLeft > 4); };
+  const aim = () => { const on = nav.querySelector('a.on'); if (on && nav.scrollWidth > nav.clientWidth + 4) nav.scrollLeft = Math.max(0, on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2); edge(); };
+  nav.addEventListener('scroll', edge, { passive: true }); addEventListener('resize', aim); addEventListener('load', () => { aim(); setTimeout(aim, 600); });
+  if (window.ResizeObserver) new ResizeObserver(aim).observe(nav);
   const shut = back => { if (side.hidden) return; side.classList.remove('open'); bt.setAttribute('aria-expanded', 'false'); setTimeout(() => { if (!side.classList.contains('open')) side.hidden = true; }, 200); if (back !== false) bt.focus(); };
   const open = () => { if (!side.isConnected) document.body.appendChild(side); side.hidden = false; side.offsetWidth; side.classList.add('open'); bt.setAttribute('aria-expanded', 'true'); const f = shown().find(a => a.classList.contains('on')) || shown()[0]; if (f) f.focus({ preventScroll: true }); };
   const shown = () => [...side.querySelectorAll('a.tsm-it')].filter(a => a.offsetParent);
