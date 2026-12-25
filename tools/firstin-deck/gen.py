@@ -409,8 +409,8 @@ def plates_move(shot, n):
         e += [spr('tank', *Tk, frm=along(Tk, 760, sl), delay=1.5, dur=4.6, ease='out', exit=n, exitAnim='none'),
               spr('pump', *P, frm=along(P, 960, sl), delay=.5, dur=4.6, ease='out', exit=n, exitAnim='none')]
         # 마지막 클릭: 현장으로 다시 출발(길 따라 화면 밖으로)
-        e += [spr('tank', *along(Tk, -1500, sl), frm=Tk, step=n, delay=.7, dur=4.2, ease='in'),
-              spr('pump', *along(P, -1000, sl), frm=P, step=n, delay=0, dur=3.4, ease='in')]
+        e += [spr('tank', *along(Tk, -2300, sl), frm=Tk, step=n, delay=.7, dur=5.0, ease='in'),
+              spr('pump', *along(P, -1800, sl), frm=P, step=n, delay=0, dur=4.4, ease='in')]
         e += ptag(63, 66, '펌프차', step=1, exit=n) + ptag(88, 45, '물탱크차', step=1, delay=.2, exit=n)
         e += ptag(74, 20, '현장 — 4층 빌라 3층 화재', '#C8452C', step=2)
         return e
@@ -494,27 +494,48 @@ def scene_slide(i):
     els.append(S(40, 868, 1262, 150, 'rgba(18,35,61,.95)', shape='round', radius=14, anim='none'))
     n = len(i['caps'])
 
-    def cap(label, text, col, step):
-        k = {}
-        if step: k['step'] = step
-        if step < n: k['exit'] = step + 1
-        fs = 28 if len(text) <= 74 else 26
-        return T(68, 884, 1206, 120, '<span style="color:%s;font-weight:800">%s</span>　%s' % (col, label, text), fs, '#FFFFFF', 600, lh=1.42, anim='fade', **k)
+    els.append(T(68, 884, 1206, 120, '<span style="color:#8FDCE6;font-weight:800">세부지표</span>　%s' % ' · '.join(s.replace('<br>', ' ') for s in i['sub']), 28, '#FFFFFF', 600, lh=1.42, anim='fade'))
 
-    els.append(cap('세부지표', ' · '.join(s.replace('<br>', ' ') for s in i['sub']), '#8FDCE6', 0))
+    def bubble(label, text, step):
+        """왼쪽 빈 하늘에 뜨는 말풍선 — 무전 · 브리핑은 주황(글자가 찍히듯), 행동 · 판단 기준은 청록"""
+        radio = label in ('무전 예시', '브리핑 예시')
+        col = OR if radio else TEAL
+        BX, BY, BW = 40, 140, 372
+        plain = text.replace('<br>', ' ')
+        lines = max(2, math.ceil(len(plain) / 12.6))
+        bh = 70 + lines * 37 + 22
+        k = dict(step=step)
+        if step < n: k['exit'] = step + 1
+        out = [S(BX, BY, BW, bh, 'rgba(255,255,255,.97)', shape='round', radius=18, stroke=col, sw=3, anim='pop', **k),
+               S(BX + 18, BY + 16, 150 if radio else 124, 40, col, label, 24, '#FFFFFF', radius=20, anim='pop', **k),
+               T(BX + 22, BY + 68, BW - 50, lines * 37 + 8, text, 26, INK, 700, lh=1.42, ls=-0.02, anim='type' if radio else 'fade', dur=min(3.2, max(1.2, len(plain) * .035)) if radio else .5, delay=.25, **k)]
+        if radio:   # 말하는 쪽을 가리키는 꼬리
+            out.append(S(BX + BW - 6, BY + 60, 26, 26, 'rgba(255,255,255,.97)', shape='rect', radius=4, stroke=col, sw=3, rot=45, anim='pop', **k))
+            out.append(S(BX + BW - 22, BY + 50, 20, 46, 'rgba(255,255,255,.97)', shape='rect', radius=0, anim='pop', **k))
+        return out
+
     for k, (lab, tx) in enumerate(i['caps']):
-        els.append(cap(lab, tx, '#FFB877' if lab == '무전 예시' or lab == '브리핑 예시' else '#B9F0C2', k + 1))
+        els += bubble(lab, tx, k + 1)
     walk = ' '.join('(클릭 %d) %s' % (k + 1, tx) for k, (lab, tx) in enumerate(i['caps']))
     if MOVE and i['shot'] == 'enroute': walk = '장이 열리면 펌프차 · 물탱크차가 도로를 달려 들어온다(약 6초, 클릭 없이). ' + walk + ' (클릭 3) 두 대가 현장 쪽으로 다시 달려 나간다.'
     if MOVE and i['shot'] == 'declare': walk = '장이 열리면 펌프차 · 물탱크차가 빌라 앞에 차례로 들어와 선다(약 6초, 클릭 없이). (클릭 1) 대원과 현장지휘관이 차에서 걸어 나오고 무전 예시가 나온다. (클릭 2) 지휘권 선언 그림으로 넘어간다. [그림] 차량 · 대원은 기존 미니어처 그림에서 오려 낸 조각, 빈 거리 배경은 그 그림에서 차량을 지워 만든 것.'
     nclk = n + (1 if MOVE and i['shot'] in ('enroute', 'declare') else 0)
     if MOVE and i['shot'] in MVNOTE: walk = '[움직임] ' + MVNOTE[i['shot']] + ' ' + walk
-    notes = ('[시간] 약 %s분 · 클릭 %d번\n%s\n화면 왼쪽 = 가상 화재 현장(3D), 오른쪽 = 실기평가표(지금 지표가 주황색), 아래 = 세부지표 → 클릭마다 예시.\n%s\n'
+    notes = ('[시간] 약 %s분 · 클릭 %d번\n%s\n화면 왼쪽 = 가상 화재 현장(3D), 오른쪽 = 실기평가표(지금 지표가 주황색), 아래 = 세부지표(계속 보임), 왼쪽 위 말풍선 = 클릭마다 나오는 무전 · 행동 예시(무전은 글자가 찍히듯 나온다).\n%s\n'
              '[주의] 무전 · 브리핑 문구는 이해를 돕는 예시이며 표준 문구가 아니다. 차량 편성은 가상이다. 장면은 축척이 아니다.\n[출처] 선착대장 실기평가표 해설집 · %s'
              % ('3' if n >= 3 else '2', nclk if MOVE else n, i['say'], walk or '클릭 없음 — 질의응답 장면.', i['src']))
     if i['shot'] in PSHOT:
         notes = notes.replace('가상 화재 현장(3D)', '가상 화재 현장(사용자가 만든 미니어처 그림 — 같은 자리에서 그림이 겹쳐 넘어가며 움직인다)') + '\n[그림] 사용자 제공 생성 그림(firstin-g-*.jpg). 꼬리표 · 방면 글자는 화면에서 얹은 것이다.'
     return slide('sc-' + i['shot'], els, notes, '%d분' % (3 if n >= 3 else 2), '%s %s' % (CIRC[i['g'] - 1], GROUPS[i['g'] - 1][1]), bg={'fill': '#D0D0E2' if i['shot'] in PSHOT else '#E8EDF3', 'off': True})
+
+
+# 해설 장 그림: (그림, 가운데 x%, y%, 당기는 배율, 이름표) — 그 지표에서 눈이 가야 할 대상
+FOCUS = dict(enroute=('enroute', 72, 62, 1.9, '출동 중인 펌프차 · 물탱크차'), declare=('cmd', 72, 72, 2.2, '도착 직후의 현장지휘관'),
+             sizeup=('cmd', 67, 36, 2.3, '3층 화염 · 4층 구조대상자'), strategy=('entry', 76, 66, 2.1, '출입구로 진입하는 대원'),
+             priority=('entry', 65, 30, 2.6, '4층 창가의 구조대상자'), deploy=('entry', 84, 70, 2.0, '1선 펌프와 호스'),
+             assign=('entry', 76, 66, 2.3, '임무를 받은 진입조'), request=('cmd', 72, 72, 2.2, '추가 자원을 요청하는 현장지휘관'),
+             risk=('entry', 68, 34, 2.0, '연기 · 화염 — 위험 징후'), safety=('entry', 73, 64, 2.6, '출입구 = 비상탈출로'),
+             radio=('cmd', 72, 72, 2.4, '무전하는 현장지휘관'), handover=('handover', 81, 86, 2.3, '대면 인수인계'), qa=('qa', 55, 42, 1.5, '평가실 — 질의응답'))
 
 
 def explain_slide(i):
@@ -539,9 +560,18 @@ def explain_slide(i):
         yy += n * 36 + 14
     # 왼쪽 아래: 이 지표의 현장 그림(액자)
     py0 = SY + sh + 22
-    pic = plate(EXPL[i['shot']], kb='zoom-in', anim='zoom')
-    foc = (62, 70) if i['shot'] == 'enroute' else (70, 52)
-    pic.update(x=SX, y=py0, w=SW, h=894 - py0, px=foc[0], py=foc[1], zoom=1.5, radius=16, delay=.2)
+    fplate, fcx, fcy, fz, flab = FOCUS[i['shot']]
+    pic = plate(fplate, kb='zoom-in', anim='zoom')
+    pw, ph = SW, 894 - py0
+    af = pw / float(ph)
+    wv, hv = (af / (16 / 9.0), 1.0) if af < 16 / 9.0 else (1.0, (16 / 9.0) / af)
+
+    def _p(c, v):   # 그림의 c(0~1) 지점이 액자 가운데에 오게 하는 object-position
+        r = v / fz
+        return max(0, min(100, round((c - .5 * r) / (1 - r) * 100, 1))) if r < 1 else 50
+    pic.update(x=SX, y=py0, w=pw, h=ph, px=_p(fcx / 100.0, wv), py=_p(fcy / 100.0, hv), zoom=fz, radius=16, delay=.2, kbAmt=.25)
+    if i['star']: els.append(S(SX - 3, py0 - 3, pw + 6, ph + 6, 'rgba(0,0,0,0)', shape='round', radius=18, stroke=OR, sw=6, anim='fade', delay=.6))
+    els.append(S(SX + 14, py0 + ph - 60, len(flab) * 25 + 44, 46, 'rgba(18,35,61,.9)', flab, 24, '#FFFFFF', radius=10, anim='fade', delay=.9))
     els.insert(0, pic)
     # 오른쪽: 핵심 세 가지 — 왼쪽 모서리를 축으로 문처럼 돌아 들어온다
     CX, CW = 716, 1108
@@ -554,7 +584,7 @@ def explain_slide(i):
         els.append(T(CX + 40, y + 20, CW - 74, 54, h, 38, INK, 800, ls=-0.02, **kw))
         els.append(T(CX + 40, y + 84, CW - 70, 112, b, 30, SUB, 600, lh=1.4, ls=-0.02, **kw))
         y += 228
-    els.append(S(96, 916, 1728, 84, INK, i['band'], 32, '#FFFFFF', radius=14, step=4, anim='fold', ao=[96, 916], dur=.9))
+    els.append(S(96, 916, 1728, 84, OR if i['star'] else INK, ('★ ' if i['star'] else '') + i['band'], 32, '#FFFFFF', radius=14, step=4, anim='fold', ao=[96, 916], dur=.9))
     els.append(src('출처: ' + i['src'] + '　·　그림: 교육용 가상 장면(축척 아님)', 1012))
     extra = ''
     if i['shot'] == 'sizeup':
