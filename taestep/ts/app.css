@@ -1166,6 +1166,6 @@ body.home .deck .pic { position: relative; } .pic > .thm { position: absolute; i
 .pic .ts-slide { transition: opacity .2s; } .pic.making .ts-slide { opacity: 0; }
 body.home .deck-grid .deck { content-visibility: auto; contain-intrinsic-size: auto 340px; }
 .deck.sk { pointer-events: none; } .deck.sk .info { min-height: 118px; } .deck.sk .pic { background: #1B1C1D; }
-.ts-stage.opening { visibility: hidden; } .ts-stage.opening .ts-slide:not(.near) .ts-bg-img { background-image: none !important; }
+.ts-stage.opening { visibility: hidden; } .ts-stage.opening .ts-slide:not(.near) :is(.ts-bg-img, .ts-bg-zoom) { background-image: none !important; }
 .play-open { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; color: #C9C9C6; font-size: 15px; pointer-events: none; animation: gateIn .3s .5s ease both; } .play-open i { width: 26px; height: 26px; border: 2px solid rgba(255, 255, 255, .2); border-top-color: #F8F8F6; border-radius: 50%; animation: opSpin .9s linear infinite; }
 @keyframes opSpin { to { transform: rotate(360deg); } }

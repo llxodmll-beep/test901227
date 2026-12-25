@@ -198,7 +198,9 @@
   function next() { if (ended) return; const c = TS.live(els[cur]); if (c.next()) { step = c.step; tell(); els[cur].querySelectorAll(`[data-step="${step}"] video.ts-vid:not([loop])`).forEach(v => { try { v.currentTime = 0; const pl = v.play(); if (pl && pl.catch) pl.catch(() => { }); } catch (e) { } }); /* 한 번만 도는 영상은 클릭으로 나타날 때 처음부터 */ } else { const n = seek(cur, 1); if (n >= 0) show(n); else endOpen(); } }
   function prev() { if (ended) return endClose(); const c = TS.live(els[cur]); if (c.prev()) { step = c.step; tell(); } else { const n = seek(cur, -1); if (n >= 0) show(n, true); } }
   $('pgAll').textContent = N;
-  await TS.settled(els[at0], 3500); stage.classList.remove('opening'); { const op = $('opening'); if (op) op.remove(); }
+  { const nv = [...els[at0].querySelectorAll('.ts-bg video:not([poster])')].map(v => v.readyState >= 2 ? 0 : new Promise(r => { v.preload = 'auto'; v.addEventListener('loadeddata', r, { once: true }); v.addEventListener('error', r, { once: true }); })); /* 대표 그림이 없는 배경 영상은 첫 화면이 나올 때까지 */
+    await Promise.all([TS.settled(els[at0], 3500), Promise.race([Promise.all(nv), new Promise(r => setTimeout(r, 3500))])]); }
+  stage.classList.remove('opening'); { const op = $('opening'); if (op) op.remove(); }
   show(at0);
 
   /* 도구 · 목록 · 노트 */
