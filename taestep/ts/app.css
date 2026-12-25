@@ -1001,3 +1001,20 @@ html body .modal .sheet .f>span small,html body dialog .f>span small{font-weight
 html body .modal .sheet .btn.pri,html body .modal .sheet .btn.primary,html body dialog .btn.pri,html body dialog .btn.primary{background:#F8F8F6;border-color:#F8F8F6;color:#121314;filter:none}
 html body .modal .sheet .btn.pri:hover,html body .modal .sheet .btn.primary:hover,html body dialog .btn.pri:hover,html body dialog .btn.primary:hover{background:#fff}
 html body .modal .sheet input:focus-visible,html body .modal .sheet textarea:focus-visible,html body .modal .sheet select:focus-visible,html body dialog input:focus-visible,html body dialog textarea:focus-visible,html body dialog select:focus-visible{outline:2px solid #F8F8F6;outline-offset:1px}
+
+/* ===== 기기 점검 화면 정리(2026-12-25) — 요약 숫자 세 칸 · 묶음 제목 + 둥근 건수 · 그림자 없는 표 · 상태는 점 + 글 ===== */
+body.home .dev table, body.home .dev .sum { box-shadow: none; border: 1px solid rgba(221, 221, 219, .18); background: #1C1D1F; }
+body.home .dev table { border-collapse: separate; border-spacing: 0; margin-top: 0; }
+body.home .dev tr:last-child td { border-bottom: 0; }
+body.home .dev .sum b.bad { color: #FF9B8A; }
+.dev .cnt { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+.dev .cnt span { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid rgba(221, 221, 219, .18); border-radius: 8px; background: #1C1D1F; font-size: 14.5px; font-weight: 700; color: #C7C7C7; }
+.dev .cnt i { display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 8px; border-radius: 15px; border: 1px solid rgba(221, 221, 219, .34); font-style: normal; font-size: 15px; font-variant-numeric: tabular-nums; color: #F8F8F6; }
+.dev .cnt .warn:not(.z) i { border-color: #F0863A; color: #F0863A; } .dev .cnt .no:not(.z) i { border-color: #FF9B8A; color: #FF9B8A; } .dev .cnt .z { color: #8A8A8A; } .dev .cnt .z i { color: #8A8A8A; }
+.dev .dlab { display: flex; align-items: center; gap: 10px; margin: 26px 0 10px; font-size: 12.5px; font-weight: 700; letter-spacing: .04em; color: #9A9A9A; }
+.dev .dlab i { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 13px; border: 1px solid rgba(221, 221, 219, .34); font-style: normal; letter-spacing: 0; font-variant-numeric: tabular-nums; color: #C2C2C2; }
+.dev .dlab i:empty { display: none; } .dev .dlab .btn { margin-left: auto; letter-spacing: 0; }
+body.home .dev td:first-child { width: 76px; white-space: nowrap; }
+body.home .dev td:first-child::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: currentColor; vertical-align: 1px; }
+body.home .dev .ok td:first-child { color: #9A9A9A; } body.home .dev .warn td:first-child { color: #F0863A; } body.home .dev .no td:first-child { color: #FF9B8A; }
+body.home .dev textarea { margin-top: 0; border-radius: 8px; border-color: rgba(221, 221, 219, .18); background: #161718; color: #C7C7C7; }

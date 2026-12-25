@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script src="ts/compat.js"></script><meta name="theme-color" content="#FFFFFF"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="preload" href="ts/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="ts/fonts.css"><link rel="stylesheet" href="ts/engine.css"><link rel="stylesheet" href="ts/app.css">
+<script src="ts/compat.js"></script><meta name="theme-color" content="#FFFFFF"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="preload" href="ts/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="ts/fonts.css"><link rel="stylesheet" href="ts/engine.css"><link rel="stylesheet" href="ts/app.css?v=50">
 <title>TAESTEP 기기 점검</title>
 </head>
 <body class="home">
@@ -11,10 +11,13 @@
   <h1>이 기기에서 잘 되는지 점검</h1>
   <p class="muted">이 기기의 브라우저로 TAESTEP 의 주요 동작을 실제로 돌려 봅니다. 10초쯤 걸립니다. 결과가 이상하면 아래 글을 복사해 알려 주세요.</p>
   <div id="sum" class="sum">점검 중…</div>
+  <div id="cnt" class="cnt" aria-label="점검 결과 요약"></div>
+  <h2 class="dlab">점검 결과<i id="rowsN"></i></h2>
   <table id="rows"></table>
-  <textarea id="copy" rows="6" readonly></textarea>
+  <h2 class="dlab">알려 줄 글<button type="button" class="btn" id="copyBtn">결과 복사</button></h2>
+  <textarea id="copy" rows="6" readonly aria-label="점검 결과 글"></textarea>
   <div id="stageHost" style="position:fixed;left:-99999px;top:0;width:1920px;height:1080px;overflow:hidden"></div>
 </main>
-<script src="ts/icons.js"></script><script src="ts/engine.js"></script><script src="ts/store.js"></script><script src="ts/outline.js"></script><script src="ts/device.js"></script>
+<script src="ts/icons.js"></script><script src="ts/engine.js"></script><script src="ts/store.js"></script><script src="ts/outline.js"></script><script src="ts/device.js?v=2"></script>
 </body>
 </html>
