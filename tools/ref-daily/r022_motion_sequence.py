@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-# 레퍼런스 019 — 표지 모션 시퀀스(2026-12-25 사용자 요청: 「이런 모션을 레퍼런스에 모으고 싶어 · 더 찾아서 · 효과가 보이게」).
+# 레퍼런스 022 — 표지 모션 시퀀스(2026-12-25 사용자 요청: 「이런 모션을 레퍼런스에 모으고 싶어 · 더 찾아서 · 효과가 보이게」).
 # 예시: 사용자가 준 강의 슬라이드의 15초 표지 모션. 그 영상 · 화면은 싣지 않고, 장면을 뜯어 우리 식으로 다시 그렸다.
 # 시연 영상: tools/motion-seq/demos.html → render.mjs → taestep/media/mseq/*.mp4 (+ 정지 그림 .jpg)
-# 돌리기: python3 tools/ref-daily/r019_motion_sequence.py  (이미 올라간 뒤에는 다시 돌리기 전에 묻는다 — 웹에서 고친 내용이 사라진다)
+# 돌리기: python3 tools/ref-daily/r022_motion_sequence.py  (이미 올라간 뒤에는 다시 돌리기 전에 묻는다 — 웹에서 고친 내용이 사라진다)
 import json, os
 from lib import *
 
-D = Deck(19, "레퍼런스 019 · 표지 모션 시퀀스 — 15초 영상을 장면으로 뜯어 다시 만들기",
+D = Deck(22, "레퍼런스 022 · 표지 모션 시퀀스 — 15초 영상을 장면으로 뜯어 다시 만들기",
          "예시 영상의 아홉 장면 + 더 찾은 기법 열세 가지 — 장마다 되풀이해 도는 시연",
-         "레퍼런스 019 · 표지 모션 시퀀스")
+         "레퍼런스 022 · 표지 모션 시퀀스")
 T, S, I, L = D.T, D.S, D.I, D.L
 M = "media/mseq/"
 INKBG = "#121314"; AC = "#F0863A"
@@ -166,7 +166,7 @@ SHORT = {"p1": "튀어나오기", "p2": "취소선", "p3": "썰어 격자로", "
 def cover(n, N):
     p = "cv"; els = [
         dict(id="day", type="image", src=M + "cover.jpg", vsrc=M + "cover.mp4", loop=False, x=0, y=0, w=1920, h=1080, fit="cover", px=50, py=50, step=0, delay=0, anim="none", dur=0.55),
-        T(p, 110, 170, 700, 40, "레퍼런스 019 · 2026. 12. 25.", fs=26, color=AC, weight=800, anim="fade"),
+        T(p, 110, 170, 700, 40, "레퍼런스 022 · 2026. 12. 25.", fs=26, color=AC, weight=800, anim="fade"),
         T(p, 110, 250, 720, 300, "표지 모션<br><span style=\"color:#F0863A\">시퀀스</span>", fs=124, color="#F4F2EC", weight=900, lh=1.14, anim="mask", dur=0.8),
         T(p, 110, 590, 680, 150, "15초 영상 한 편을<br>장면으로 뜯어 다시 만들기", fs=40, color="#D9D6CE", weight=600, lh=1.45, anim="fade", delay=0.5),
         T(p, 110, 800, 680, 90, "예시 영상의 아홉 장면 +<br>더 찾은 기법 열세 가지", fs=28, color="#B4B1AA", weight=500, lh=1.5, anim="fade", delay=0.7),
@@ -324,12 +324,12 @@ def ask(n, N):
     for k, (a, d) in enumerate(tips):
         els += [T(p, 110 + k * 860, 730, 150, 44, a, fs=26, color=WHITE, weight=800, align="center", valign="middle", fill=NAVY, radius=22, pad=0, lh=1.0, step=2, anim="fade", delay=k * 0.1),
                 T(p, 280 + k * 860, 730, 660, 44, d, fs=27, color=INK, weight=600, valign="middle", lh=1.2, step=2, anim="fade", delay=0.05 + k * 0.1)]
-    els.append(T(p, 110, 800, 1700, 80, "이 교안의 시연 스물다섯 편이 맨 아래 [만들기] 방식으로 만든 것이다 — 그림 · 글을 직접 그렸고 남의 영상은 쓰지 않았다.", fs=25, color=MUT, weight=600, lh=1.5, step=2, anim="fade", delay=0.25))
+    els.append(T(p, 110, 800, 1700, 80, "칸을 더 자세히 쓰는 법은 「레퍼런스 020 · 모션 브리프」. 이 교안의 시연 스물다섯 편이 [만들기] 방식으로 직접 그린 것이다(남의 영상은 쓰지 않음).", fs=25, color=MUT, weight=600, lh=1.5, step=2, anim="fade", delay=0.25))
     els += D.band(p, "길이 · 색 · 장면 · 가속 · 금지 · 끝 · 만들기 — 일곱 칸을 채워 시킵니다", 3, y=912)
     return D.slide("ask", els, D.light_bg(n),
         "[말할 내용] 왼쪽처럼 시키면 흔한 결과가 나온다. 오른쪽 일곱 칸은 복사해서 장면만 바꿔 쓴다.\n[클릭] 1 일곱 칸, 2 고칠 때 · 넣을 때, 3 결론 띠.\n"
         "[근거] 일곱 칸의 뼈대(재료 → 방향 → 구성 → 만들기 → 주의 → 시작, 초 단위 표, 금지 목록, 모든 값을 시간의 함수로)는 prompt-motion.com 설계서형 프롬프트의 구조에서 가져왔고(원문 확인), 칸 이름 · 예문은 우리가 썼다.\n"
-        "[만든 도구] tools/motion-seq/demos.html(시연 그리기) · render.mjs(프레임 찍어 mp4).")
+        "[만든 도구] tools/motion-seq/demos.html(시연 그리기) · render.mjs(프레임 찍어 mp4).\n[다른 편] 화면(UI) 움직임을 주문하는 열한 칸은 레퍼런스 020 — 이 장의 일곱 칸은 표지 영상 한 편을 주문할 때 쓰는 짧은 판이다.")
 
 @D.add
 def dont(n, N):
