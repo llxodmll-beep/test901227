@@ -435,6 +435,16 @@ header.top::before{background:rgba(226,226,224,.55);height:2px}
 .bar>i{background:var(--cy)}.bar.red>i{background:var(--or)}
 nav.side a[aria-current="page"],.qaone{background:rgba(226,226,224,.1)}
 a.btn,a.btn:visited{color:inherit;text-decoration:none}
+/* 안쪽 화면 정리(2026-12-25) — 전체 메뉴 판과 같은 형식: 탭 = 칸 모양 · 고른 칸 = 흰 바탕 */
+#main .tabs{gap:6px;border-bottom:0;padding:2px 0 8px;align-items:center}.stdbar .tabs{padding-bottom:2px}
+#main .tabs button{border:1px solid transparent;border-radius:8px;padding:8px 13px;font-weight:600;transition:background .15s,color .15s}
+#main .tabs button:hover{background:rgba(221,221,219,.09);color:#fff}
+#main .tabs button[aria-selected="true"],#main .tabs button[aria-selected="true"]:hover{background:#F8F8F6;border-color:#F8F8F6;color:#121314;font-weight:700}
+#main .tabs button[aria-selected="true"] .n{color:#4A4A48}#main .tabs button[aria-selected="true"] .n.alert{color:#B4321F}
+.chip{border-radius:8px;transition:background .15s,color .15s}.chip:hover{color:#fff;background:rgba(221,221,219,.09)}
+.chip[aria-pressed="true"],.chip[aria-pressed="true"]:hover{background:#F8F8F6;border-color:#F8F8F6;color:#121314}
+.bigtabs button[aria-selected="true"],.bigtabs button[aria-selected="true"]:hover{background:#F8F8F6;border-color:#F8F8F6;box-shadow:none}
+.bigtabs button[aria-selected="true"] b{color:#121314}.bigtabs button[aria-selected="true"] span{color:#4A4A48}
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
