@@ -1170,3 +1170,5 @@ body.home .deck-grid .deck { content-visibility: auto; contain-intrinsic-size: a
 .play-open { position: fixed; inset: 0; z-index: 5; display: grid; place-content: center; justify-items: center; gap: 14px; background: #000; color: #C9C9C6; font-size: 15px; pointer-events: none; animation: opTxt .3s .5s ease both; } @keyframes opTxt { from { color: transparent; } } .play-open.ready > i { visibility: hidden; } .play-open.ready { color: transparent; animation: none; opacity: .99; transition: opacity .28s ease; } .play-open.out { opacity: 0; }
 .ts-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; will-change: transform; } .ts-over { opacity: 0; } .ts-over.on { opacity: .99; transition: opacity .35s ease; } /* 1 이면 브라우저가 밑의 그림을 가려진 것으로 보고 준비하지 않아, 영상이 멈칫할 때 빈다 */
 @keyframes opSpin { to { transform: rotate(360deg); } }
+/* 편집 화면 장 목록: 그리기 전에도 칸 높이를 잡아 둔다(보이는 장만 그리므로 — 빈 칸이 접히면 모든 장이 보이는 것으로 잡힌다) */
+body.studio .rail-item { flex: none; } body.studio .rail-item .pic { aspect-ratio: 16 / 9; background: #1C1D1F; }

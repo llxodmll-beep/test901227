@@ -25,7 +25,8 @@ main{max-width:1100px;margin:0 auto;padding:24px max(18px,env(safe-area-inset-ri
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
 .card{background:var(--s1);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .frame{aspect-ratio:16/9;background:var(--s2);display:grid;place-items:center}
-.frame img,.frame video{width:100%;height:100%;object-fit:contain;display:block}
+.frame{position:relative;overflow:hidden}
+.frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .frame span{color:var(--muted);font-size:13px;padding:12px;text-align:center}
 .copy{padding:12px 14px}
 .copy b{display:block;font-size:16px}
@@ -85,7 +86,7 @@ const dot=d=>String(d||'').replace(/-/g,'.');
   const card=r=>{
     const src=r.file?'drone/media/'+encodeURIComponent(r.file):https(r.url),vid=r.kind==='동영상';
     const frame=vid&&(r.file||/\.(mp4|webm|ogv|mov)(\?|$)/i.test(src))?`<video controls playsinline preload="metadata" src="${esc(src)}" aria-label="${esc(r.title)}"></video>`
-      :!vid?`<img loading="lazy" src="${esc(src)}" alt="${esc(r.title)}">`:'<span>영상은 아래 [원본 열기]에서 봅니다</span>';
+      :!vid?`<img loading="lazy" src="${esc(src)}" alt="${esc(r.title)}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'사진을 불러오지 못했습니다 — 아래 [원본 열기]로 확인해 주세요'}))">`:'<span>영상은 아래 [원본 열기]에서 봅니다</span>';
     return `<article class="card"><div class="frame">${frame}</div><div class="copy"><b>${esc(r.title)}</b>${r.note?`<p>${esc(r.note)}</p>`:''}<a href="${esc(src)}" target="_blank" rel="noopener noreferrer">원본 열기</a></div></article>`};
   /* 사진 · 영상 묶음으로 나눠 보여 준다(순서는 묶음 안에서 그대로) */
   const sec=(t,L)=>L.length?`<h2 class="sec">${t}<i>${L.length}</i></h2><div class="grid">${L.map(card).join('')}</div>`:'';
