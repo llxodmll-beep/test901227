@@ -83,6 +83,18 @@ else:
         if CB: z = cv2.resize(z, (W, H), interpolation=cv2.INTER_NEAREST); a = puff.add(puff.soot(a, z, j['loc'], j['rot'], j['lens']), z, j['loc'], j['rot'], j['lens'], q / R + 9)
         return Image.fromarray(a[..., ::-1]).convert('RGBA')
     BARS = {i: bar(i, 1, 0) for i in range(5)}
+    # 드론이 당겨 찍은 작은 화면(2026-12-26 사용자 요청: 골목 전기차 · 뒤쪽 LPG 용기). ZB · ZC = town.py zoomb · zoomc 로 뽑은 폴더
+    INS = [(os.environ.get('ZB'), 'zoomb', 70, 116, (-9.6, 1, 1.6), 'B방면 · 골목 전기차', (63, 160, 224)), (os.environ.get('ZC'), 'zoomc', 158, 206, (1.55, 5.2, 1.6), 'C방면 · LPG 용기 3개', (178, 132, 240))]
+    def inset(im, q, g):
+        for dr, nm, g0, g1, pt, cap, col in INS:
+            if not dr or not g0 < g < g1: continue
+            t0, t1 = when(g0) + .0, when(g1); t = q / R; a = ease((t - t0) / .45) * ease((t1 - t) / .4); fs = sorted(glob.glob('%s/%s_*.jpg' % (dr, nm))); f = Image.open(fs[min(len(fs) - 1, int((t - t0) / max(.1, t1 - t0) * len(fs)))]).convert('RGB'); w, h = 624, 399; X0, Y0 = 60, H - 56 - h - 64
+            f = Image.fromarray(np.clip(cv2.addWeighted(np.asarray(f.resize((w, h), Image.LANCZOS)), 1.25, cv2.GaussianBlur(np.asarray(f.resize((w, h), Image.LANCZOS)), (0, 0), 1.2), -.25, 0), 0, 255).astype(np.uint8)); L_ = Image.new('RGBA', im.size); e = ImageDraw.Draw(L_); x, y = proj(q, pt); u = ease((t - t0) / .45)
+            e.line((X0 + w, Y0 + 60, x, y), fill=col + (235,), width=4); e.ellipse((x - 13, y - 13, x + 13, y + 13), fill=(255, 255, 255, 255)); e.ellipse((x - 8, y - 8, x + 8, y + 8), fill=col + (255,))
+            e.rectangle((X0 - 5, Y0 - 5, X0 + w + 5, Y0 + h + 69), fill=(10, 17, 38, 240)); L_.paste(f, (X0, Y0)); e.rectangle((X0 - 5, Y0 - 5, X0 + w + 4, Y0 + h + 68), outline=col + (255,), width=5); e.rectangle((X0, Y0 + h, X0 + 12, Y0 + h + 63), fill=col + (255,)); e.text((X0 + 32, Y0 + h + 32), cap, font=F(36, 'Bold'), fill=(255, 255, 255, 255), anchor='lm')
+            if a < 1: L_.putalpha(L_.getchannel('A').point(lambda v: int(v * a)))
+            im = Image.alpha_composite(im, L_)
+        return im
     for q in range(int(os.environ.get('FROM', 0)), min(n, int(os.environ.get('UPTO', n)))):
         t = q / R; g0 = DEG[q]; im = frame(q); L = Image.new('RGBA', im.size); i = sum(t >= c for c in CH) - 1; cur = K[i % 4]; seen = K[:min(4, i + 1)]
         for j in range(5):      # 방면 글자: 그 면에 붙어 함께 돌고, 비스듬해지면 옅어진다
@@ -91,7 +103,7 @@ else:
             if a <= .02: continue
             x, y = proj(q, p); rr = 88 * (1 + .22 * (1 - ease((t - CH[j]) / .5 if j else 1))); q_ = Image.new('RGBA', im.size); e = ImageDraw.Draw(q_); al = int(255 * a)
             e.ellipse((x - rr - 9, y - rr - 9, x + rr + 9, y + rr + 9), outline=(255, 255, 255, int(al * .55)), width=4); e.ellipse((x - rr, y - rr, x + rr, y + rr), fill=COL[c] + (int(al * .93),)); e.text((x, y - 2), c, font=F(int(rr * 1.39)), fill=(255, 255, 255, al), anchor='mm'); L = Image.alpha_composite(L, q_)
-        if 74 < g0 < 112:
+        if 74 < g0 < 112 and not INS[0][0]:
             a = ease((g0 - 74) / 6) * ease((112 - g0) / 6); q_ = Image.new('RGBA', im.size); x, y = proj(q, (-9.6, 1, 1.6)); pill(ImageDraw.Draw(q_), x, y, '골목 전기차', (92, 184, 238), 32, 60); q_.putalpha(q_.getchannel('A').point(lambda v: int(v * a))); L = Image.alpha_composite(L, q_)
         u = ease((t - CH[i]) / .35) if i else 1; L = Image.alpha_composite(L, BARS[i] if u >= 1 else bar(i, u, 22 * (1 - u)))
         d = ImageDraw.Draw(L)
@@ -103,8 +115,8 @@ else:
         ph = math.radians(-90 - g0); dx, dy = X + 142 * math.cos(ph), Y - 142 * math.sin(ph); a0 = math.degrees(math.atan2(Y - dy, X - dx)); fan = Image.new('RGBA', im.size); ImageDraw.Draw(fan).pieslice((dx - 120, dy - 120, dx + 120, dy + 120), a0 - 27, a0 + 27, fill=(255, 196, 120, 90)); L = Image.alpha_composite(L, fan); d = ImageDraw.Draw(L)
         d.arc((X - 164, Y - 164, X + 164, Y + 164), 90, 90 + max(.1, g0), fill=(255, 164, 92, 255), width=6)
         d.ellipse((dx - 15, dy - 15, dx + 15, dy + 15), fill=(255, 255, 255, 255)); d.ellipse((dx - 9, dy - 9, dx + 9, dy + 9), fill=(255, 106, 26, 255)); d.text((X, Y - 206), '드론 위치', font=F(28, 'Bold'), fill=(255, 255, 255, 255), anchor='mm', stroke_width=3, stroke_fill=(10, 17, 38, 220))
-        write(Image.alpha_composite(im, L))
+        write(inset(Image.alpha_composite(im, L), q, g0))
     if 'UPTO' in os.environ: sys.exit()
 if os.environ.get("NOSAVE"): sys.exit()
-o = M + 'firstin-v-%s' % OUTN; ff('-framerate', str(R), '-i', T + '/c%05d.jpg', '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-maxrate', '2600k', '-bufsize', '5200k', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', o + '.mp4')
+o = M + 'firstin-v-%s' % OUTN; ff('-framerate', str(R), '-i', T + '/c%05d.jpg', '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', *(('-g', '12', '-bf', '0') if MODE == 'orb' else ()), '-maxrate', '3600k' if MODE == 'orb' else '2600k', '-bufsize', '7200k' if MODE == 'orb' else '5200k', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', o + '.mp4')
 shutil.copy(T + '/c00000.jpg', o + '.jpg'); print(OUTN, out, os.path.getsize(o + '.mp4') // 1024, 'KB')

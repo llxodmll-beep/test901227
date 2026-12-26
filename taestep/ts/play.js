@@ -119,7 +119,7 @@
     const key = u => { try { const x = new URL(u, location.href); if (x.origin !== location.origin || /\/bigvideo\//.test(x.pathname)) return ''; x.hash = ''; return x.href; } catch (e) { return ''; } };
     const src0 = v => v.dataset.src0 || v.getAttribute('src') || '';
     const vidsOf = i => els[i] ? [...els[i].querySelectorAll('.ts-bg video, video.ts-vid')] : [];
-    const urlsOf = i => { const out = vidsOf(i).filter(v => v.loop).map(src0); ((S[i] || {}).els || []).forEach(e => { if (e && e.type === 'embed' && e.url && TS.isVideo(e.url)) out.push(e.url); }); return out.map(key).filter(Boolean); };
+    const urlsOf = i => { const out = vidsOf(i).filter(v => v.loop || v.closest('[data-orbit]')).map(src0); ((S[i] || {}).els || []).forEach(e => { if (e && e.type === 'embed' && e.url && TS.isVideo(e.url)) out.push(e.url); }); return out.map(key).filter(Boolean); };
     const trim = () => { let sum = 0; C.forEach(c => { sum += c.size || 0; }); if (sum <= KEEP) return; const used = new Set(); for (let i = Math.max(0, cur - 2); i <= Math.min(els.length - 1, cur + 2); i++) urlsOf(i).forEach(k => used.add(k));
       [...C.entries()].filter(([k, c]) => c.st === 'ok' && !used.has(k)).sort((a, b) => a[1].at - b[1].at).forEach(([k, c]) => { if (sum <= KEEP) return; stage.querySelectorAll('video').forEach(v => { if (v.dataset.src0 && key(v.dataset.src0) === k) { v.pause(); v.preload = 'metadata'; v.src = v.dataset.src0; delete v.dataset.src0; } }); try { URL.revokeObjectURL(c.blob); } catch (e) { } sum -= c.size; C.delete(k); }); };
     /* 받아 둔 것이 있으면 그 장의 영상을 그것으로 바꾼다. 이미 잘 돌고 있는 영상은 건드리지 않는다(처음으로 튀지 않게) */
@@ -263,7 +263,7 @@
   function clickPlay(el, n) { el.querySelectorAll('.ts-embed').forEach(box => { const e = elOf(+el.dataset.index, box.closest('.ts-el').dataset.el); if (!e || +e.playStep !== n) return; clickArm(box); const v = box.querySelector('video'); if (!v) return; box.querySelectorAll('.ts-embed-snd').forEach(x => x.remove()); try { v.currentTime = 0; } catch (x) { } sndGuard(box, v); }); }
   function embeds(el, on) { if (!el) return; el.querySelectorAll('.ts-embed').forEach(box => { if (on) { const host = box.closest('.ts-el'); const e = elOf(+el.dataset.index, host.dataset.el); if (e && +e.playStep > 0) clickArm(box); else if (e && e.autoplay && !stage.classList.contains('no-motion')) mount(box, true); } else { box.querySelectorAll('video, iframe, .ts-embed-snd').forEach(x => { try { if (x.pause) x.pause(); } catch (err) { } x.remove(); }); const ph = box.querySelector('.ts-embed-ph'); if (ph) ph.hidden = false; } }); }
   /* 링크: slide:<장 id> · next · prev · first · last · url:<주소> */
-  function follow(l) { if (l.startsWith('slide:')) { const i = S.findIndex(s => s.id === l.slice(6)); if (i >= 0) show(i); return; } if (l === 'next') return next(); if (l === 'prev') return prev(); if (l === 'first') return show(0); if (l === 'last') return show(N - 1); const u = l.replace(/^url:/, ''); if (/^https?:\/\//i.test(u)) window.open(u, '_blank', 'noopener'); }
+  function follow(l) { if (l.startsWith('slide:')) { const [id, at] = l.slice(6).split('@'), i = S.findIndex(s => s.id === id); if (i >= 0) show(i, at === 'end'); /* @end = 그 장의 마지막 클릭까지 나온 모습으로 */ return; } if (l === 'next') return next(); if (l === 'prev') return prev(); if (l === 'first') return show(0); if (l === 'last') return show(N - 1); const u = l.replace(/^url:/, ''); if (/^https?:\/\//i.test(u)) window.open(u, '_blank', 'noopener'); }
   addEventListener('blur', () => setTimeout(() => { const a = document.activeElement; if (a && a.tagName === 'IFRAME') { a.blur(); window.focus(); } }, 0)); // 영상을 누른 뒤에도 키보드 · 리모컨이 발표를 넘기게
   /* 숨긴 장은 넘길 때 건너뛴다 (번호를 눌러 직접 갈 수는 있음) */
   /* 교안의 loop = 마지막 장 다음은 첫 장(끝없이 반복) */
@@ -293,7 +293,7 @@
     }
     const sec = +a; if (sec > 0) autoT = setTimeout(go, sec * 1000);
   }
-  function next() { if (ended) return; const c = TS.live(els[cur]); if (c.next()) { step = c.step; tell(); els[cur].querySelectorAll(`[data-step="${step}"] video.ts-vid:not([loop])`).forEach(v => { try { v.currentTime = 0; const pl = v.play(); if (pl && pl.catch) pl.catch(() => { }); } catch (e) { } }); /* 한 번만 도는 영상은 클릭으로 나타날 때 처음부터 */ oncePlay(els[cur], `[data-step="${step}"]`); clickPlay(els[cur], step); } else { const n = seek(cur, 1); if (n >= 0) show(n); else endOpen(); } }
+  function next() { if (ended) return; const c = TS.live(els[cur]); if (c.next()) { step = c.step; tell(); els[cur].querySelectorAll(`[data-step="${step}"] video.ts-vid:not([loop])`).forEach(v => { try { v.currentTime = 0; const pl = v.play(); if (pl && pl.catch) pl.catch(() => { }); } catch (e) { } }); /* 한 번만 도는 영상은 클릭으로 나타날 때 처음부터 */ oncePlay(els[cur], `[data-step="${step}"]`); clickPlay(els[cur], step); } else if (S[cur].then) follow(S[cur].then); /* 갈림길의 결과 장(숨긴 장): 다 보면 정해 둔 장으로 돌아간다 */ else { const n = seek(cur, 1); if (n >= 0) show(n); else endOpen(); } }
   /* 한 번만 도는 움직이는 그림(webp · 반복 횟수 1 이상): 브라우저는 다시 와도 마지막 장면에 멈춰 둔다 → 나타날 때마다 새 주소로 바꿔 처음부터 돌린다 (2026-12-26) */
   const ONCE = new Map();
   function onceLoad(src) { /* → 한 번만 도는 그림이면 Blob, 아니면 null */
@@ -503,12 +503,33 @@
     if (Date.now() < eat || Date.now() - multi < 500) return; // 길게 누른 직후 · 두 손가락 확대 직후의 클릭은 버린다
     if (barOn() || !pop.hidden) { hideBar(); return; } // 막대가 떠 있으면 닫기만
     const act = stage.querySelector('.ts-slide.is-active'); const t = e.target.closest && e.target.closest('.ts-el');
-    if (t && act && act.contains(t)) { if (e.target.closest('video, iframe, a, button, input')) return; const box = t.querySelector('.ts-embed'); if (box) { mount(box, true); return; } if (t.dataset.link && getComputedStyle(t).opacity !== '0') { follow(t.dataset.link); return; } }
+    if (t && act && act.contains(t)) { if (e.target.closest('video:not(.ts-vid), iframe, a, button, input')) return; /* 그림처럼 깔린 영상(ts-vid)은 눌러도 넘어간다 */ const box = t.querySelector('.ts-embed'); if (box) { mount(box, true); return; } if (t.dataset.link && getComputedStyle(t).opacity !== '0') { follow(t.dataset.link); return; } }
     if (e.clientX < innerWidth * .3) prev(); else next(); });
+  /* ---------- 끌어서 돌려 보기(2026-12-26 사용자 요청) ----------
+     장 안의 한 바퀴 영상(요소의 orbit = 같은 각도마다의 영상 시각)을 좌우로 끌면 건물이 따라 돈다. 끄는 동안 영상은 멈추고, 놓으면 그 방향에 머문다. 그냥 누르면 전처럼 다음으로 넘어간다. */
+  const OB = (() => {
+    let o = null, tip = null; const LEFT = new WeakSet();
+    const box = () => { const a = stage.querySelector('.ts-slide.is-active'); if (!a || ended) return null; const list = [...a.querySelectorAll('.ts-el[data-orbit]')].filter(x => !x.classList.contains('out') && +getComputedStyle(x).opacity > .5); return list.pop() || null; };
+    const tab = x => x.dataset.orbit.split(',').map(Number);
+    const g2t = (T, g) => { const n = T.length - 1, u = ((g % 360 + 360) % 360) / 360 * n, i = Math.min(n - 1, Math.floor(u)); return T[i] + (T[i + 1] - T[i]) * (u - i); };
+    const t2g = (T, t) => { const n = T.length - 1; for (let i = 0; i < n; i++) if (t <= T[i + 1]) return (i + (t - T[i]) / Math.max(.001, T[i + 1] - T[i])) / n * 360; return 360; };
+    /* 앞 장면을 다 찾은 뒤에만 다음 장면을 찾는다(빨리 끌어도 밀리지 않는다) */
+    const seek = () => { if (!o || o.want == null) return; if (o.v.seeking) return; const t = o.want; o.want = null; if (Math.abs(o.v.currentTime - t) > .012) o.v.currentTime = t; };
+    const say = (x, on) => { if (!tip) { tip = document.createElement('div'); tip.className = 'ob-tip'; tip.innerHTML = '<svg viewBox="0 0 48 24" aria-hidden="true"><path d="M10 5 3 12l7 7M38 5l7 7-7 7M4 12h40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>좌우로 끌어 돌려 보기</span>'; B.appendChild(tip); } tip.classList.toggle('on', !!on && !LEFT.has(x)); };
+    setInterval(() => { const x = box(); if (x && !o) { const v = x.querySelector('video'); say(x, v && v.readyState > 1 && v.currentTime > 1.2); } else if (tip) tip.classList.remove('on'); }, 400);
+    const start = (x0, y0, e) => { if (e.target.closest && e.target.closest('button, a, input, #bar, .ob-no')) return; const x = box(); if (!x || o) return; const v = x.querySelector('video'); if (!v || !v.duration) return; const T = tab(x); o = { x, v, T, x0, y0, g: t2g(T, v.currentTime), on: false, want: null }; };
+    const move = (px, py, e) => { if (!o) return; const dx = px - o.x0, dy = py - o.y0; if (!o.on) { if (Math.abs(dx) < 9 || Math.abs(dx) < Math.abs(dy) * 1.2) return; o.on = true; clearTimeout(lp); o.v.pause(); o.v.addEventListener('seeked', seek); B.classList.add('ob-drag'); LEFT.add(o.x); say(o.x, false); }
+      if (e.cancelable) e.preventDefault(); const w = o.x.getBoundingClientRect().width || innerWidth; o.want = Math.min(o.v.duration - .04, g2t(o.T, o.g - dx / w * 200)); seek(); };
+    const end = () => { if (!o) return false; const on = o.on, k = o; o = null; if (on) { if (k.want != null) k.v.currentTime = k.want; k.v.removeEventListener('seeked', seek); B.classList.remove('ob-drag'); eat = Date.now() + 350; } return on; };
+    wrap.addEventListener('mousedown', e => { if (e.button === 0) start(e.clientX, e.clientY, e); }); addEventListener('mousemove', e => { if (o) { if (!e.buttons) end(); else move(e.clientX, e.clientY, e); } }); addEventListener('mouseup', () => end());
+    wrap.addEventListener('dragstart', e => { if (o) e.preventDefault(); });
+    wrap.addEventListener('touchstart', e => { if (e.touches.length === 1) start(e.touches[0].clientX, e.touches[0].clientY, e); else end(); }, { passive: true }); wrap.addEventListener('touchmove', e => { if (e.touches.length === 1) move(e.touches[0].clientX, e.touches[0].clientY, e); }, { passive: false }); wrap.addEventListener('touchcancel', () => end());
+    return { end, busy: () => !!(o && o.on) };
+  })();
   wrap.addEventListener('touchstart', e => { if (e.touches.length > 1) { multi = Date.now(); clearTimeout(lp); return; } tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = Date.now();
     clearTimeout(lp); if (!(e.target.closest && e.target.closest('video, iframe'))) lp = setTimeout(() => { eat = Date.now() + 700; showBar(); try { navigator.vibrate && navigator.vibrate(10); } catch (x) { } }, 620); }, { passive: true });
   wrap.addEventListener('touchmove', e => { if (e.touches.length > 1) { multi = Date.now(); clearTimeout(lp); return; } if (Math.hypot(e.touches[0].clientX - tx, e.touches[0].clientY - ty) > 12) clearTimeout(lp); }, { passive: true });
-  wrap.addEventListener('touchend', e => { clearTimeout(lp); if (Date.now() - multi < 500 || e.touches.length) { multi = Date.now(); return; } const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty, ms = Date.now() - tt;
+  wrap.addEventListener('touchend', e => { clearTimeout(lp); if (OB.end()) return; if (Date.now() - multi < 500 || e.touches.length) { multi = Date.now(); return; } const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty, ms = Date.now() - tt;
     if (ty > innerHeight * .82 && dy < -36 && Math.abs(dy) > Math.abs(dx)) { eat = Date.now() + 300; showBar(); return; } // 아래 가장자리에서 밀어 올리기
     if (ms < 900 && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { eat = Date.now() + 400; if (barOn()) hideBar(); if (dx < 0) next(); else prev(); } });
   wrap.addEventListener('touchcancel', () => clearTimeout(lp));
