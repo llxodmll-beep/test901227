@@ -129,10 +129,10 @@ body.play.idle .play-bar { opacity: 0; pointer-events: none; transform: translat
 .play-notes h4 { margin: 0 0 8px; font-size: 13px; color: var(--a-accent); letter-spacing: .08em; }
 .play-ov { position: fixed; inset: 0; z-index: 40; background: rgba(15, 14, 15, .97); overflow: auto; padding: 0 28px 40px; }
 .ov-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 18px 0; background: rgba(15, 14, 15, .97); z-index: 5; font-size: 17px; }
-.ov-head button { height: 34px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--a-line); background: none; cursor: pointer; }
+.ov-head button { height: 40px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--a-line); background: none; cursor: pointer; }
 .ov-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-.ov-item { position: relative; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: none; cursor: pointer; }
-.ov-item .ov-pic { pointer-events: none; } .ov-item span { position: absolute; z-index: 3; left: 8px; top: 8px; padding: 1px 8px; border-radius: 6px; background: rgba(0, 0, 0, .7); font-size: 13px; font-weight: 700; }
+.ov-item { scroll-margin: 90px 0 24px; } .ov-item { position: relative; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: none; cursor: pointer; }
+.ov-item .ov-pic { pointer-events: none; aspect-ratio: 16 / 9; background: #1C1D1F; } .ov-item:focus-visible { outline: 3px solid #F8F8F6; outline-offset: 2px; } .ov-item > span { position: absolute; z-index: 3; right: 8px; bottom: 8px; padding: 1px 8px; border-radius: 6px; background: rgba(0, 0, 0, .7); font-size: 13px; font-weight: 700; }
 .ov-item.cur, .ov-item:hover { border-color: var(--a-accent); }
 @media (max-width: 700px) { #btPres, #btNotes { display: none; } }
 
@@ -144,7 +144,7 @@ body.presenter { overflow: hidden; }
 .pv-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.55fr 1fr; gap: 20px; padding: 20px; }
 .pv-cur { min-width: 0; } .pv-cur > div, #pvNext { border-radius: 10px; border: 1px solid var(--a-line); }
 .pv-side { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
-.pv-label { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--a-accent); margin-top: 6px; }
+.pv-label { font-size: 13px; font-weight: 700; letter-spacing: .1em; color: var(--a-accent); margin-top: 6px; }
 #pvNotes { flex: 1; min-height: 0; overflow: auto; white-space: pre-wrap; font-size: 19px; line-height: 1.65; padding: 14px 16px; border-radius: 10px; background: var(--a-bg2); border: 1px solid var(--a-line); }
 .pv-end { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; color: var(--a-muted); }
 .pv-bar { display: flex; gap: 12px; padding: 0 20px 20px; } .pv-bar button { flex: 1; height: 58px; border-radius: 8px; border: 1px solid var(--a-line); background: var(--a-bg2); font-size: 18px; font-weight: 700; cursor: pointer; }
@@ -223,7 +223,7 @@ body.standalone #btPres, body.standalone #btExit { display: none; }
 .toast { background: #1E1D1E; color: #FFFFFF; border-color: transparent; box-shadow: var(--a-shadow-lg); } .toast.bad { background: #7A1710; border-color: transparent; }
 .deck { box-shadow: var(--a-shadow); } .deck:hover { box-shadow: 0 2px 4px rgba(30, 29, 30, .06), 0 16px 40px rgba(30, 29, 30, .14); }
 .hero h1 { color: var(--a-fg); } .hero .eyebrow { letter-spacing: .3em; }
-.rail { background: var(--a-bg2); } .rail-item { box-shadow: 0 0 0 1px var(--a-line); } .rail-item .no, .rail-item .lay, .ov-item span { color: #FFFFFF; } .rail-item .lay { color: #E2E2E0; }
+.rail { background: var(--a-bg2); } .rail-item { box-shadow: 0 0 0 1px var(--a-line); } .rail-item .no, .rail-item .lay, .ov-item > span { color: #FFFFFF; } .rail-item .lay { color: #E2E2E0; }
 .rail-item.cur { border-color: var(--a-accent); box-shadow: 0 0 0 3px var(--a-accent-soft); }
 .tools { background: var(--a-bg2); } .canvas-bar { background: var(--a-bg2); }
 .panel { background: var(--a-bg2); } .item { background: var(--a-sunken); }
@@ -1188,3 +1188,21 @@ body.play.rd-on #stage { transition: transform .35s; }
 .play-read .rd-nav button { height: 48px; border-radius: 8px; border: 1px solid rgba(221, 221, 219, .34); background: transparent; color: #F8F8F6; font: 700 17px/1 inherit; font-family: inherit; } .play-read .rd-nav .rd-n { background: #F8F8F6; color: #121314; border-color: #F8F8F6; } .play-read .rd-nav button:active { opacity: .7; }
 .play-read .rd-nav span { min-width: 74px; text-align: center; font-size: 15px; color: #B0B0B0; } .play-read .rd-nav b { color: #fff; } .play-read .rd-nav i { display: block; font-style: normal; font-size: 13px; margin-top: 2px; }
 @media (prefers-reduced-motion: reduce) { body.play.rd-on #stage { transition: none; } }
+/* 발표자 화면을 세로로 볼 때(갤럭시탭 · 휴대전화): 지금 장은 위에 화면 폭 그대로, 그 아래 다음 장과 노트. 전에는 두 칸을 그대로 줄여 노트가 한 줄에 서너 글자였다 */
+@media (orientation: portrait) and (max-width: 1000px) {
+  .pv-main { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 12px; padding: 14px; }
+  .pv-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-template-rows: auto auto minmax(0, 1fr); gap: 6px 12px; align-content: start; }
+  .pv-side > .pv-label:first-child { grid-column: 1; grid-row: 1; align-self: center; margin: 0; } .pv-side > #pvNext { grid-column: 2; grid-row: 1; }
+  .pv-side > .pv-label:nth-of-type(3) { grid-column: 1 / -1; grid-row: 2; } .pv-side > #pvNotes { grid-column: 1 / -1; grid-row: 3; min-height: 0; overflow: auto; }
+  .pv-top { gap: 10px; padding: 10px 14px; } .pv-top > b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .pv-top > span { white-space: nowrap; }
+  .pv-bar { gap: 10px; padding: 0 14px 14px; }
+}
+@media (orientation: portrait) and (max-width: 560px) { .pv-top > b { display: none; } }
+/* 휴대전화 가로: 지금 장이 [이전] 단추를 덮고 노트가 30px 만 남던 것 → 지금 장 · 다음 장 · 노트 세 칸 */
+@media (orientation: landscape) and (max-height: 520px) {
+  .pv-top { padding: 4px 14px; } .pv-top #pvTimer { font-size: 22px; } .pv-top #pvClock { font-size: 17px; }
+  .pv-main { grid-template-columns: 1.1fr 1.6fr; gap: 12px; padding: 10px 14px; }
+  .pv-side { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.1fr); grid-template-rows: auto minmax(0, 1fr); gap: 4px 12px; }
+  .pv-side > .pv-label { margin: 0; grid-row: 1; } .pv-side > #pvNext { grid-column: 1; grid-row: 2; align-self: start; } .pv-side > #pvNotes { grid-column: 2; grid-row: 2; font-size: 16px; padding: 10px 12px; }
+  .pv-bar { padding: 0 14px 10px; } .pv-bar button { height: 44px; font-size: 16px; }
+}

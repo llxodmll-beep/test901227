@@ -277,10 +277,31 @@
   const full = () => { const d = document, el = d.documentElement; try { if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else if (el.requestFullscreen) el.requestFullscreen().catch(() => { }); else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen(); else alert('이 기기의 브라우저는 전체 화면을 지원하지 않습니다.\n아이폰은 공유 → "홈 화면에 추가"로 앱처럼 열면 주소창 없이 볼 수 있습니다.'); } catch (e) { } };
   const overview = on => {
     const o = $('overview'); const want = on == null ? o.hidden : on; o.hidden = !want; if (!want) return;
-    if (!o.dataset.ready) { o.dataset.ready = '1'; S.forEach((s, i) => { if (s.section) { const h = document.createElement('div'); h.className = 'ov-sec'; h.textContent = s.section; o.querySelector('.ov-grid').appendChild(h); } const b = document.createElement('button'); b.className = 'ov-item'; b.innerHTML = `<div class="ov-pic"></div><span>${i + 1}${s.hidden ? ' · 숨김' : ''}</span>`; if (s.hidden) b.classList.add('hid'); b.onclick = () => { overview(false); show(i); }; o.querySelector('.ov-grid').appendChild(b); TS.thumb(deck, s, i, N, b.firstChild); }); }
+    if (!o.dataset.ready) { o.dataset.ready = '1'; S.forEach((s, i) => { if (s.section) { const h = document.createElement('div'); h.className = 'ov-sec'; h.textContent = s.section; o.querySelector('.ov-grid').appendChild(h); } const b = document.createElement('button'); b.className = 'ov-item'; b.dataset.i = i; b.setAttribute('aria-label', (i + 1) + '장으로'); b.innerHTML = `<div class="ov-pic"></div><span>${i + 1}${s.hidden ? ' · 숨김' : ''}</span>`; if (s.hidden) b.classList.add('hid'); b.onclick = () => { overview(false); show(i); }; o.querySelector('.ov-grid').appendChild(b); }); }
     o.querySelectorAll('.ov-item').forEach((b, i) => b.classList.toggle('cur', i === cur));
-    const c = o.querySelector('.ov-item.cur'); if (c) c.scrollIntoView({ block: 'center' });
+    const c = o.querySelector('.ov-item.cur'); if (c) { c.scrollIntoView({ block: 'center' }); c.focus({ preventScroll: true }); } ovLazy(o);
   };
+  /* 보이는 곳 둘레의 장만 그린다 — 44장을 한꺼번에 그리면 느린 PC 에서 1.5초 멈추고 그림 26MB 를 받았다 */
+  let ovIO = null;
+  function ovLazy(o) {
+    if (ovIO) ovIO.disconnect();
+    const one = b => { if (b.dataset.on) return; b.dataset.on = '1'; const i = +b.dataset.i; TS.thumb(deck, S[i], i, N, b.firstChild); };
+    const L = [...o.querySelectorAll('.ov-item:not([data-on])')];
+    if (!window.IntersectionObserver) return L.forEach(one);
+    ovIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { ovIO.unobserve(e.target); one(e.target); } }), { root: o, rootMargin: '300px' });
+    L.forEach(b => ovIO.observe(b));
+  }
+  /* 전체 장에서 화살표로 장 고르기(위 · 아래는 같은 칸의 바로 윗줄 · 아랫줄), Enter 로 그 장으로 */
+  function ovKey(k) {
+    const L = [...document.querySelectorAll('#overview .ov-item')], at = L.indexOf(document.activeElement); let to = -1; const n = at < 0 ? cur : at;
+    if (k === 'ArrowRight') to = n + 1; else if (k === 'ArrowLeft') to = n - 1; else if (k === 'Home') to = 0; else if (k === 'End') to = L.length - 1;
+    else if (k === 'ArrowDown' || k === 'ArrowUp') {
+      const d = k === 'ArrowDown' ? 1 : -1, a = L[n].getBoundingClientRect(); let row = null, best = 1e9;
+      for (let j = n + d; L[j]; j += d) { const r = L[j].getBoundingClientRect(); if (Math.abs(r.top - a.top) < 4) continue; if (row === null) row = r.top; if (Math.abs(r.top - row) > 4) break; const g = Math.abs(r.left - a.left); if (g < best) { best = g; to = j; } }
+    } else return false;
+    if (L[to]) { L[to].focus({ preventScroll: true }); L[to].scrollIntoView({ block: 'nearest' }); }
+    return true;
+  }
   const notes = () => { $('notes').hidden = !$('notes').hidden; };
   const presenter = () => window.open(`play.html?deck=${encodeURIComponent(id)}&view=presenter`, 'taestep-presenter', 'width=1100,height=720');
   /* 모드 스위치: 발표 화면에서는 그 자리에서 바뀐다(잠긴 폴더의 교안이면 게스트로 바꿀 때 다시 연다) */
@@ -294,7 +315,7 @@
   addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key;
-    if (!$('overview').hidden) { if (k === 'Escape' || k === 'g' || k === 'G') overview(false); return; }
+    if (!$('overview').hidden) { if (k === 'Escape' || k === 'g' || k === 'G') overview(false); else if (ovKey(k)) e.preventDefault(); return; }
     if (/^\d$/.test(k)) { typed += k; return; }
     if (k === 'Enter' && typed) { show(parseInt(typed, 10) - 1); typed = ''; return; }
     typed = '';
