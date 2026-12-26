@@ -1220,3 +1220,10 @@ body.play.rd-on #wrap { transform: translateY(var(--pt, 0px)); transition: trans
 body.play.rd-on .play-read { margin-top: var(--pt, 0px); transition: margin-top .2s; }
 body.play:not(.rd-on) #stage { transition: transform .2s; }
 @media (prefers-reduced-motion: reduce) { body.play.rd-on #wrap, body.play.rd-on .play-read, body.play #stage { transition: none; } }
+
+/* 끌어서 돌려 보기 안내(2026-12-26 · play.js OB) */
+.ob-tip { position: fixed; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 8px); display: flex; align-items: center; gap: 12px; padding: 11px 20px; border-radius: 8px; background: rgba(18, 19, 20, .9); color: #F8F8F6; font: 600 17px/1.2 Pretendard, sans-serif; white-space: nowrap; opacity: 0; transition: opacity .3s, transform .3s; pointer-events: none; z-index: 60; }
+.ob-tip svg { width: 34px; height: 17px; color: #F0863A; }
+.ob-tip.on { opacity: 1; transform: translate(-50%, 0); }
+body.ob-drag, body.ob-drag * { cursor: grabbing !important; }
+@media (max-height: 480px) { .ob-tip { bottom: 12px; padding: 8px 14px; font-size: 14px; } }
