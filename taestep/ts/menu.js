@@ -170,7 +170,7 @@ html body .modal .sheet input:focus-visible,html body .modal .sheet textarea:foc
   document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('.tsm a, a.tsm-it'); if (!a || a.target || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
     stay(); const u = new URL(a.href), h = location; if (u.pathname.replace(/index\.html$/, '') === h.pathname.replace(/index\.html$/, '') && u.search === h.search && (u.hash || u.href === h.href)) { shut(false); return; } /* 같은 화면 안에서 옮기는 것 */
     a.classList.add('tsm-go'); a.setAttribute('aria-busy', 'true'); const it = a.classList.contains('tsm-it'); if (it) a.insertAdjacentHTML('beforeend', '<span class="tsm-w" role="status">여는 중…</span>');
-    gone = setTimeout(() => { const m = a.querySelector('.tsm-w'); if (m) m.textContent = '회선이 느립니다 · 다시 누르기'; }, 8000); });
+    gone = setTimeout(() => { const m = a.querySelector('.tsm-w'); if (m) m.textContent = '다시 누르기'; }, 8000); });
   addEventListener('beforeunload', e => setTimeout(() => { if (e.defaultPrevented) { stay(); shut(false); } }, 300)); /* 「저장 안 함」 확인에서 머물기를 골랐을 때 */
   addEventListener('pageshow', stay);
   side.addEventListener('keydown', e => {
