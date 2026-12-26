@@ -80,8 +80,16 @@
   function view() { if (typeof pv !== 'undefined' && pv) stopPreview(true); if (typeof trPv !== 'undefined' && trPv) stopTr(); const el = TS.thumb(deck, S(), cur, deck.slides.length, $('view'), { edit: true }); TSEdit.refresh(); return el; }
   let issues = [], folded = new Set(); // 디자인 점검 결과 · 접어 둔 구역(이 화면에서만)
   const railItem = i => $('rail').querySelector(`.rail-item[data-i="${i}"]`);
-  function railOne(i) { const host = railItem(i); if (!host) return; const s = deck.slides[i]; TS.thumb(deck, s, i, deck.slides.length, host.querySelector('.pic')); { const lay = host.querySelector('.lay'); lay.textContent = s.layout === 'free' ? '' : (TS.LAYOUTS[s.layout] || {}).name || ''; lay.hidden = !lay.textContent; } // '빈 장(자유 배치)'는 장 유형 이름일 뿐이라 장 목록에서는 뺀다(옮겨 온 교안은 모든 장이 이 유형) host.classList.toggle('hid', !!s.hidden);
+  function railOne(i) { const host = railItem(i); if (!host) return; const s = deck.slides[i]; TS.thumb(deck, s, i, deck.slides.length, host.querySelector('.pic')); { const lay = host.querySelector('.lay'); lay.textContent = s.layout === 'free' ? '' : (TS.LAYOUTS[s.layout] || {}).name || ''; lay.hidden = !lay.textContent; } /* '빈 장(자유 배치)'는 장 유형 이름일 뿐이라 장 목록에서는 뺀다(옮겨 온 교안은 모든 장이 이 유형) */ host.classList.toggle('hid', !!s.hidden); host.dataset.on = 1;
     const n = issues.filter(x => x.id === s.id).length; host.querySelector('.flags').innerHTML = (s.hidden ? '<b class="f-h">숨김</b>' : '') + (s.memo ? '<b class="f-m" title="메모 있음">메모</b>' : '') + (n ? `<b class="f-w" title="디자인 점검에서 찾은 것">점검 ${n}</b>` : ''); }
+  /* 장 목록은 보이는 곳 둘레만 그린다 — 한꺼번에 그리면 모든 장의 원본 그림(교안 하나에 60MB 넘게)을 열자마자 받는다. 지금 보이는 장은 바로 그려 깜빡이지 않게 한다 */
+  let railIO = null;
+  function railLazy(r) {
+    if (railIO) railIO.disconnect(); const v = r.getBoundingClientRect(), M = 300, L = [...r.querySelectorAll('.rail-item:not([hidden]):not([data-on])')];
+    const on = L.filter(d => { const b = d.getBoundingClientRect(); return b.bottom > v.top - M && b.top < v.bottom + M && b.right > v.left - M && b.left < v.right + M; }); on.forEach(d => railOne(+d.dataset.i));
+    if (!window.IntersectionObserver) { L.forEach(d => { if (!d.dataset.on) railOne(+d.dataset.i); }); return; }
+    railIO = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; railIO.unobserve(e.target); if (!e.target.dataset.on) railOne(+e.target.dataset.i); }), { root: r, rootMargin: '600px' }); L.forEach(d => { if (!d.dataset.on) railIO.observe(d); });
+  }
   function rail() {
     const r = $('rail'); r.innerHTML = ''; let sec = null;
     deck.slides.forEach((s, i) => {
@@ -92,9 +100,9 @@
       d.ondragstart = e => { e.dataTransfer.setData('text/plain', String(i)); e.dataTransfer.effectAllowed = 'move'; };
       d.ondragover = e => { e.preventDefault(); d.classList.add('over'); }; d.ondragleave = () => d.classList.remove('over');
       d.ondrop = e => { e.preventDefault(); d.classList.remove('over'); const from = +e.dataTransfer.getData('text/plain'); if (isNaN(from) || from === i) return; const [m] = deck.slides.splice(from, 1); deck.slides.splice(i, 0, m); cur = i; changed(true); panel(); };
-      r.appendChild(d); if (!d.hidden) railOne(i);
+      r.appendChild(d);
     });
-    const c = r.querySelector('.cur'); if (c) c.scrollIntoView({ block: 'nearest' }); markBar();
+    const c = r.querySelector('.cur'); if (c) c.scrollIntoView({ block: 'nearest' }); railLazy(r); markBar();
   }
   const markBar = () => { const s = S(); $('btHide').textContent = s.hidden ? '숨김 풀기' : '숨기기'; $('btHide').classList.toggle('on', !!s.hidden); $('btSec').classList.toggle('on', !!s.section); };
   function select(i) { cur = Math.max(0, Math.min(deck.slides.length - 1, i)); TSEdit.select([]); const it = railItem(cur); if (it && it.hidden) { rail(); } else { $('rail').querySelectorAll('.rail-item').forEach(d => d.classList.toggle('cur', +d.dataset.i === cur)); if (it) it.scrollIntoView({ block: 'nearest' }); } markBar(); view(); panel(); try { history.replaceState(null, '', '#' + (cur + 1)); } catch (e) { } }
