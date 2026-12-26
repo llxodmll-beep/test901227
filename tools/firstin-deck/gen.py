@@ -803,7 +803,7 @@ def _plates_move(shot, n):
             return [S(x, y, w, 60, 'rgba(11,17,33,.93)', shape='round', radius=8, stroke=col, sw=2, anim='pop', dur=.4, delay=d, **q), S(x, y, 84, 60, col, shape='round', radius=8, anim='pop', dur=.4, delay=d, **q),
                     T(x, y + 12, 84, 36, k, 26, '#FFFFFF', 800, 'center', ls=-0.02, anim='fade', delay=round(d + .1, 2), **q), T(x + 98, y + 12, w - 108, 36, t, 25, '#FFFFFF', 700, 'left', ls=-0.03, anim='mask', dur=.6, delay=round(d + .2, 2), **q)]
         # 클릭 1: 문 앞 인도에 선 진압대원 2인 1조(관창 — r6_radiocrew.py)와 네 박자(호출 → 응답 → 송신 → 복창)를 주고받는다. 클릭 3: 4층에서 우선순위보고(빨강)가 날아온다
-        return ([splate('cmd')] + spot('cmd') + [oimg('s-roofman2.png', 1202, 62, 102, 142), monitor(1108, 975, live=True)] + ptag(*CMD, '현장지휘관', exit=1)
+        return ([splate('cmd')] + spot('cmd') + [monitor(1108, 975, live=True)] + ptag(*CMD, '현장지휘관', exit=1)
                 + [img('s-radiocrew.webp', 744, 504, 240, 148, step=1, anim='fade', dur=.5)]
                 + [sig(a, b, c, step=1, dur=.7, delay=round(.1 + 1.7 * n, 2), exit=2, exitAnim='fade') for n, (a, b, c) in enumerate(((C0, RT, '#2FB4C2'), (RT, C0, OR)) * 2)]
                 + say(960, 742, '호출', '진압1조, 여기 현장지휘관', TEAL, 0) + say(960, 812, '송신', '3층 화점 진압, 2인 1조로 진입하라', TEAL, 2) + say(250, 470, '응답', '여기 진압1조', OR, 1) + say(250, 540, '복창', '3층 화점 진압, 2인 1조 진입', OR, 3)
@@ -844,7 +844,7 @@ def _plates_move(shot, n):
         V = (1330, 965)
         hv = splate('handover', 1); hv['delay'] = 3.6
         lt = spot('hand', step=1, delay=3.6, dur=1.0)
-        e = [splate('entry')] + spot('entry') + [spr('van', *V, frm=along(V, 900, -.2), step=1, dur=3.4, ease='out', sfx='siren', sfxVol=.3, sfxDur=3.8), hv] + lt + [oimg('s-roofman2.png', 1202, 62, 102, 142), monitor(1150, 1032, 150, live=True, exit=1), monitor(1728, 921, 130, live=True, step=1, delay=3.6, dur=1.0)]
+        e = [splate('entry')] + spot('entry') + [spr('van', *V, frm=along(V, 900, -.2), step=1, dur=3.4, ease='out', sfx='siren', sfxVol=.3, sfxDur=3.8), hv] + lt + [monitor(1150, 1032, 150, live=True, exit=1), monitor(1728, 921, 130, live=True, step=1, delay=3.6, dur=1.0)]
         e += ptag(90, 58, '지휘팀장 도착', RED_, step=1, exit=2, delay=4.4)
         e += otag(1545, 785, '대면 인수인계', OR, step=2, exit=3)
         e += otag(1590, 785, '지휘권 인수 — 상급지휘관', RED_, step=3)
@@ -1619,6 +1619,13 @@ for _s in SL:
         if str(_e.get('src', '')).endswith('-c.jpg') and os.path.exists(os.path.join(ROOT, 'taestep', _e['src'][:-6] + '-c2.jpg')): _e['src'] = _e['src'][:-6] + '-c2.jpg'      # 그을음을 넣고 창턱을 맞춘 판(cut/r5_fire.py)
         if _e.get('src') == 'media/firstin-g-rescue-n-i-c2.jpg': _e['src'] = 'media/firstin-g-rescue-n-i-c4.jpg'      # 탄 창문을 제대로 그린 판(cut/r6_fix.py)
         if _e.get('src') == 'media/firstin-g-front-d-c2.jpg': _e['src'] = 'media/firstin-g-front-d-c3.jpg'      # 그려진 지휘관을 지운 판(cut/r7_cover.py)
+# 41쪽에서 구조가 끝났으므로 그 뒤 장에는 창가 · 옥상 · 모니터 속 구조대상자가 없다(2026-12-26 사용자 요청, cut/r11_empty.py · r3_view360.py empty)
+for _s in SL:
+    if _s['id'] in ('div4', 'sc-radio', 'ex-radio', 'sc-handover', 'ex-handover'):
+        for _e in _s['els']:
+            _x = str(_e.get('src', ''))
+            if _x.startswith('media/firstin-g-') and _x.endswith('-i-c2.jpg'): _e['src'] = _x.replace('-c2.jpg', '-c4.jpg')
+            if _x == 'media/firstin-s-monl.webp': _e['src'] = 'media/firstin-s-monl2.webp'
 # 맨 앞 오프닝(2026-12-25 사용자 지시 「첫 스타트로 넣어줘」): 센터 오프닝 영상(장비 홀로그램 없는 판 · 음악 있음). 영상 위 투명한 판 = 화면을 눌러도 다음 장으로 넘어가게
 SL.insert(0, slide('opening', [
     {'id': 'opvid', 'type': 'embed', 'x': 0, 'y': 0, 'w': 1920, 'h': 1080, 'url': 'media/mbrief/opening-icc-action-j.mp4', 'poster': 'media/mbrief/poster-icc-action-j.jpg', 'autoplay': False, 'playStep': 1, 'controls': False, 'radius': 0, 'anim': 'none'},

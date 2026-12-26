@@ -1,7 +1,9 @@
 # 38장부터: 드론 영상송출장비(모니터 + 받침대)와 그 화면에 나오는 360도 영상 — A → B → C → D방면 → 옥상층 (2026-12-25 사용자 요청)
 # 건물은 우리 현장 그림(firstin-g-after-f-e · firstin-g-cmd-n-h)의 벽면을 펴서 상자에 입혀 돌린다. C방면(뒤) · D방면은 그림에 없는 면이라 A · B 벽면을 응용한 가상 모습
 #   python3 tools/firstin-deck/cut/r3_view360.py → firstin-s-view360.webp(한 번 돌고 옥상에서 멈춤) · firstin-s-mon.webp(모니터 + 받침대, 같은 영상) · firstin-s-monl.webp(모니터, 계속 돎)
+#   … r3_view360.py empty → firstin-s-monl2.webp: 구조가 끝난 뒤(44 · 46쪽) — 창가와 옥상에 구조대상자가 없는 판(2026-12-26 사용자 요청)
 import cv2, numpy as np, sys, multiprocessing as mp
+EMPTY = 'empty' in sys.argv
 from PIL import Image, ImageDraw, ImageFont
 M = 'taestep/media/firstin-'; a = cv2.imread(M + 'g-after-f-e.jpg'); n = cv2.imread(M + 'g-cmd-n-h.jpg'); FT = lambda z: ImageFont.truetype('.claude/skills/bookforge/assets/fonts/Pretendard-Black.ttf', z)
 def rect(im, q, w, h): return cv2.warpPerspective(im, cv2.getPerspectiveTransform(np.float32(q), np.float32([(0, 0), (w, 0), (w, h), (0, h)])), (w, h), flags=cv2.INTER_CUBIC)
@@ -9,7 +11,7 @@ FQ = [(976, 199), (1387, 164), (1382, 591), (976, 665)]
 F = rect(a, FQ, 560, 560); S = rect(a, [(867, 93), (975, 199), (975, 665), (869, 535)], 440, 560); V = rect(n, [(x * 1.1495 + .2, y * 1.1495 - 8 + 5) for x, y in FQ], 560, 560)
 F2, S2 = F[312:424].copy(), S[306:428].copy(); S[428:560] = cv2.resize(S2, (440, 132))                              # 화단에 가린 1층은 2층으로
 C = F.copy(); C[165:306] = cv2.resize(F2, (560, 141)); C[424:560] = cv2.resize(F2, (560, 136)); C[128:168, 40:240] = C[128:168, 300:500]; D = S[:, ::-1].copy()     # C(뒤) = 창만 있는 벽 · D = B 를 뒤집은 벽
-A = F.copy(); A[44:150, 60:214] = V[44:150, 60:214]                                                                    # 4층 창가 구조대상자
+A = F.copy(); A[44:150, 60:214] = rect(cv2.imread(M + 'g-cmd-n-i-c4.jpg'), [(x * 1.1495 + .2, y * 1.1495 - 8 + 5) for x, y in FQ], 560, 560)[44:150, 60:214] if EMPTY else V[44:150, 60:214]                                                                    # 4층 창가 구조대상자
 lift = lambda t, k: (t.astype(np.float32) * k).clip(0, 255).astype(np.uint8); A, S, C, D = lift(A, 1.25), lift(S, 1.3), lift(C, 1.12), lift(D, 1.3)
 R = rect(a, [(867, 92), (1222, 55), (1389, 163), (975, 199)], 560, 440); t = R[230:390, 40:300]; fl = np.tile(np.vstack([np.hstack([t, t[:, ::-1]]), np.hstack([t[::-1], t[::-1, ::-1]])]), (2, 2, 1))[:440, :560]; R2 = np.full_like(R, (205, 190, 196)); R2[22:418, 22:538] = fl[22:418, 22:538]; R2 = lift(R2, 1.25)
 P1 = lift(rect(a, [(1091, 70), (1191, 57), (1191, 112), (1092, 121)], 200, 110), 1.25); P2 = np.hstack([P1[:, :70], P1[:, 69::-1], P1[:, :60]]); PT = lift(np.full((60, 60, 3), (150, 128, 130), np.uint8), 1.1)
@@ -78,7 +80,7 @@ def scene(tm):
         bx = (-BW / 2 + BW * 142 / 560); bill(d, SM[q % len(SM)], (bx, -BD / 2 - .1, BH * .60), 3.6, p, ax=.25, al=.75 if c[1] < -2 else .45)
         roof = [(np.hypot(c[0] - .55, c[1] - .75), lambda: box(d, c, p, (.55, .85, BH), (1.6, 1.3, .95), [P1, P2, P2, P2, PT]))]
         for x in (-1.5, -.8): roof.append((np.hypot(c[0] - x, c[1] - .9), lambda x=x: box(d, c, p, (x, .9, BH), (.42, .42, .42), [lift(PT, 1.35)] * 5)))
-        roof.append((np.hypot(c[0] + 1.1, c[1] + 1.35), lambda: bill(d, MAN, (-1.1, -1.35, BH), 1.25, p, al=float(np.clip((tm - T2) / .8, 0, 1)))))
+        if not EMPTY: roof.append((np.hypot(c[0] + 1.1, c[1] + 1.35), lambda: bill(d, MAN, (-1.1, -1.35, BH), 1.25, p, al=float(np.clip((tm - T2) / .8, 0, 1)))))
         [f() for _, f in sorted(roof, key=lambda z: -z[0])] if c[2] > BH - .3 else None
     items.append((dc, main))
     if c[1] < -3: items.append((np.hypot(c[0] + .9, c[1] + 5.6), lambda: bill(d, PUMP, (-.6, -5.9, 0), 2.1, p, al=float(np.clip((-c[1] - 6) / 3, 0, 1)))))
@@ -88,7 +90,7 @@ def hud(im, tm, th):
     dg = np.degrees(th - np.pi / 2) % 360; up = tm > T2 + .7; nm = '옥상층' if up else 'ABCD'[int(((dg + 45) % 360) // 90)] + '방면'
     i = Image.fromarray(im.astype(np.uint8)[..., ::-1]).convert('RGBA'); o = Image.new('RGBA', i.size); g = ImageDraw.Draw(o); f = FT(46); w = g.textlength(nm, f)
     g.rounded_rectangle((16, 14, 16 + w + 40, 80), 8, (10, 14, 26, 215)); g.rectangle((16, 14, 25, 80), fill=(255, 122, 40, 255) if up else (47, 180, 194, 255)); g.text((40, 16), nm, (255, 255, 255, 255), f)
-    if up: s = '구조대상자 1명'; f2 = FT(38); w = g.textlength(s, f2); g.rounded_rectangle((16, H - 72, 16 + w + 32, H - 14), 8, (232, 89, 12, 235)); g.text((32, H - 69), s, (255, 255, 255, 255), f2)
+    if up and not EMPTY: s = '구조대상자 1명'; f2 = FT(38); w = g.textlength(s, f2); g.rounded_rectangle((16, H - 72, 16 + w + 32, H - 14), 8, (232, 89, 12, 235)); g.text((32, H - 69), s, (255, 255, 255, 255), f2)
     # 도는 자리 표시: 네모 = 건물, 점 = 드론
     X, Y = W - 74, H - 74; g.ellipse((X - 62, Y - 62, X + 62, Y + 62), (10, 14, 26, 200)); g.rectangle((X - 24, Y - 19, X + 24, Y + 19), (196, 186, 190, 255)); f3 = FT(26); [g.text((X + x, Y + y), s, (255, 255, 255, 255) if nm[0] == s else (150, 160, 180, 255), f3, anchor='mm') for s, x, y in (('A', 0, 33), ('B', -38, 0), ('C', 0, -34), ('D', 38, 0))]
     q = (X, Y) if up else (X + 60 * np.cos(th), Y + 60 * np.sin(th)); g.ellipse((q[0] - 9, q[1] - 9, q[0] + 9, q[1] + 9), (255, 122, 40, 255), (255, 255, 255, 255), 2); return Image.alpha_composite(i, o).convert('RGB')
@@ -107,4 +109,5 @@ if __name__ == '__main__':
         o = Image.new('RGB', (W * 3, H * 3)); [o.paste(x, ((i % 3) * W, (i // 3) * H)) for i, x in enumerate(L)]; o.save(sys.argv[2]); x = onmon(L[8], *monitor()); z = Image.new('RGBA', x.size, (110, 100, 130, 255)); Image.alpha_composite(z, x).convert('RGB').save(sys.argv[2].replace('.jpg', '-m.jpg')); raise SystemExit
     with mp.Pool() as po: L = po.map(fr, range(int(T4 * FPS)), 4)
     sv = lambda n, L, loop, q: (L[0].save(M + 's-%s.webp' % n, save_all=True, append_images=L[1:], duration=round(1000 / FPS), loop=loop, quality=q, method=4), print(n, len(L), L[0].size))
+    if EMPTY: mo = monitor(); sv('monl2', [onmon(x, *mo) for x in L[int(T1 * FPS):]], 0, 66); raise SystemExit
     mo = monitor(); sv('view360', L, 1, 70); ms = [onmon(x, *mo) for x in L]; sv('mon', ms, 1, 66); sv('monl', ms[int(T1 * FPS):], 0, 66)
