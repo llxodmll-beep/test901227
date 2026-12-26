@@ -32,7 +32,7 @@ if MODE in ('loop', 'arr'):
         im = Image.open(b).convert('RGBA'); L = Image.new('RGBA', im.size); d = ImageDraw.Draw(L)
         for c in ('pump', 'tank', 'amb'):
             x, y, z = pos(c, min(n - 1.001, i / k) if MODE == 'arr' else i / k)
-            if z > 0 and .11 < x < .86 and .06 < y < 1.0: pill(d, x * W, y * H + 6, NAME[c], (255, 106, 26) if c != 'amb' else (198, 224, 17))
+            if z > 0 and .11 < x < .86 and .06 < y < 1.0: pill(d, x * W, y * H + 6 + (1.25 * 31 / 36 * W * .85 / z if c == 'amb' else 0), NAME[c], (255, 106, 26) if c != 'amb' else (198, 224, 17))
         write(Image.alpha_composite(im, L))
 elif MODE == 'climb':
     for b in B:      # 밝은 곳이 은은하게 번지게
@@ -75,5 +75,5 @@ else:
         pr = math.degrees(-math.radians(72) + 2 * math.pi * f / n); st0 = 90; d.arc((X - 164, Y - 164, X + 164, Y + 164), st0, st0 + max(.1, (f - P0['A']) / n * 360), fill=(255, 164, 92, 255), width=6)
         d.ellipse((dx - 15, dy - 15, dx + 15, dy + 15), fill=(255, 255, 255, 255)); d.ellipse((dx - 9, dy - 9, dx + 9, dy + 9), fill=(255, 106, 26, 255)); d.text((X, Y - 206), '드론 위치', font=F(28, 'Bold'), fill=(255, 255, 255, 255), anchor='mm', stroke_width=3, stroke_fill=(10, 17, 38, 220))
         write(Image.alpha_composite(im, L))
-o = M + 'firstin-v-%s' % OUTN; ff('-framerate', str(R), '-i', T + '/c%05d.jpg', '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-maxrate', '3200k', '-bufsize', '6400k', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', o + '.mp4')
+o = M + 'firstin-v-%s' % OUTN; ff('-framerate', str(R), '-i', T + '/c%05d.jpg', '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-maxrate', '2600k', '-bufsize', '5200k', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', o + '.mp4')
 shutil.copy(T + '/c00000.jpg', o + '.jpg'); print(OUTN, out, os.path.getsize(o + '.mp4') // 1024, 'KB')
