@@ -165,6 +165,7 @@ html body .modal .sheet input:focus-visible,html body .modal .sheet textarea:foc
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const l = shown(), i = l.indexOf(document.activeElement), x = side.querySelector('.tsm-x');
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); l[(i + (e.key === 'ArrowDown' ? 1 : l.length - 1)) % l.length].focus(); }
+    else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); l[e.key === 'Home' ? 0 : l.length - 1].focus(); } /* 맨 위 · 맨 아래 메뉴로 한 번에 */
     else if (e.key === 'Tab') { const all = [x, ...l], j = all.indexOf(document.activeElement); if (e.shiftKey ? j <= 0 : j === all.length - 1) { e.preventDefault(); all[e.shiftKey ? all.length - 1 : 0].focus(); } }
     else if (/^[1-9]$/.test(e.key)) { const a = l.find(a => a.dataset.n === e.key); if (a) { e.preventDefault(); a.click(); } }
   });
@@ -173,7 +174,7 @@ html body .modal .sheet input:focus-visible,html body .modal .sheet textarea:foc
   /* 다른 메뉴 화면을 미리 받아 둔다 — 마우스를 올리거나 손가락을 대는 순간 받기 시작해, 눌렀을 때 바로 뜬다(화면 글만 받는다. 자료는 열 때 받는다) */
   const seen = new Set(), warm = h => { if (!h || h.startsWith('./') || /^https?:/.test(h) || seen.has(h) || (navigator.connection || {}).saveData) return; seen.add(h); const l = document.createElement('link'); l.rel = 'prefetch'; l.href = h; document.head.appendChild(l); };
   const hot = e => { const a = e.target.closest && e.target.closest('.tsm a, a.tsm-it, a.gate-card, .jv-dk a'); if (a) warm(a.getAttribute('href')); };
-  addEventListener('pointerover', hot, { passive: true }); addEventListener('touchstart', hot, { passive: true });
+  addEventListener('pointerover', hot, { passive: true }); addEventListener('touchstart', hot, { passive: true }); addEventListener('focusin', hot); /* 글쇠(Tab · 화살표)로 고를 때도 미리 받는다 */
   const go = () => { put(); dress(); };
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', go); else go();
 })();
