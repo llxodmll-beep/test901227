@@ -163,7 +163,7 @@ if HQ:
     e_ = rr.color_ramp.elements; e_[0].position, e_[0].color = .44, (.10,) * 3 + (1,); e_[1].position, e_[1].color = .60, (.46,) * 3 + (1,); t_.links.new(rr.outputs['Color'], b.inputs['Roughness']); b.inputs['Specular IOR Level'].default_value = .62      # 고인 물(매끈) ↔ 마른 노면(거침)
     n2 = t_.nodes.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 26; bp = t_.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .10; bp.inputs['Distance'].default_value = .02; t_.links.new(g_.outputs['Position'], n2.inputs['Vector']); t_.links.new(n2.outputs['Fac'], bp.inputs['Height']); t_.links.new(bp.outputs['Normal'], b.inputs['Normal'])
     for o in [o for o in s.collection.objects if o.data is K['pole']]:      # 전봇대마다 가로등 하나
-        w_ = o.matrix_basis @ Vector((0, 0, 0)); d_ = o.matrix_basis.to_3x3() @ Vector((-1.6, 0, 0)); q = bpy.data.lights.new('st', 'SPOT'); q.energy = 1900; q.color = (1, .76, .46); q.spot_size = R(108); q.spot_blend = 1; q.shadow_soft_size = .3; z = bpy.data.objects.new('st', q); s.collection.objects.link(z); z.location = (w_.x + d_.x, w_.y + d_.y, 6.4)
+        w_ = o.matrix_basis @ Vector((0, 0, 0)); d_ = o.matrix_basis.to_3x3() @ Vector((-1.6, 0, 0)); q = bpy.data.lights.new('st', 'SPOT'); q.energy = 1250; q.color = (1, .76, .46); q.spot_size = R(108); q.spot_blend = 1; q.shadow_soft_size = .3; z = bpy.data.objects.new('st', q); s.collection.objects.link(z); z.location = (w_.x + d_.x, w_.y + d_.y, 6.4)
     cy.max_bounces = 4; cy.glossy_bounces = 3; cy.adaptive_threshold = .05
 # ── 장면별 움직임 ──
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import orbpath
@@ -181,14 +181,14 @@ def frame(f):
     if MODE == 'loop':
         y = V0 * t; u = 2 * math.pi * f / N; X = 1.9; setT('pump', X, y + 13, U); setT('tank', X, y, U); setT('amb', X, y - 11.8, U); CH = 6.6 * t * 2; CH = -(V0 * t) % 3.3 + (3.3 * 6 * f / N); route(lambda d: (X, d, U), y + 18, y + 95)
         look((-9.6 - 1.4 * math.sin(u), y - 28.5 + 2.0 * math.cos(u), 15.0 + .9 * math.sin(u)), (1.0 + .3 * math.sin(u), y + 3.0, 1.0), 31)
-        if HQ: look((-4.6 - 1.2 * math.sin(u), y - 29.6 + 1.8 * math.cos(u), 14.0 + 1.0 * math.sin(u)), (1.7 + .3 * math.sin(u), y + 2.6, 1.0), 30)      # 길 위로 옮겨 빈 옥상 대신 행렬과 거리가 화면을 채운다
+        if HQ: look((-5.0 - 1.2 * math.sin(u), y - 33.0 + 1.6 * math.cos(u), 15.6 + .9 * math.sin(u)), (1.7 + .3 * math.sin(u), y + .6, 1.0), 30)      # 길 위로 옮겨 빈 옥상 대신 행렬과 거리가 화면을 채운다. 맨 뒤 구급차가 화면 아래에서 잘리지 않게 충분히 물러난다
         SB[0].location = (-46, y + 175, 6)
     elif MODE == 'arr':
         d, END = arrd(t); gap = 13 - 1.8 * ease((d - END + 25) / 25); setT('pump', *path(d)); setT('tank', *path(d - gap)); setT('amb', *path(d - gap - 11.8 - 3.0 * ease((d - END + 25) / 25))); CH = (4.5 * t) - d % 3.3 if False else 4.5 * t; route(path, d + 5, END + 1.5)
-        m = path(d - 13); tm = path(d - 11); ah = path(d - 18)[2]; aa = ah; 
+        m = path(d - 13); tm = path(d - 14); ah = path(d - 18)[2]; aa = ah; 
         # 드론: 뒤 · 왼쪽 위에서 따라가다가, 서면 앞으로 올라가 빌라와 두 차를 함께 본다
-        k = ease((d - 102) / (END - 104)); back = Vector((-math.cos(aa), -math.sin(aa), 0)); lf = Vector((-math.sin(aa), math.cos(aa), 0)); up = 5.5 * ease((t - 5.9) / 1.3) * ease((9.6 - t) / 1.5); p = Vector((m[0], m[1], 0)) + back * 29.5 + lf * 10 + Vector((0, 0, 17 + up));      # up: 네거리 모퉁이 건물 지붕이 화면을 가리지 않게 그 순간만 높이 뜬다
-        p2 = Vector((21.5 - 1.6 * ease((t - 9) / 4), -46, 20)); pp = p.lerp(p2, k); q = Vector((tm[0], tm[1], 1.4)).lerp(Vector((10.6, -6.0, 4.6)), k); look(pp, q, 30)
+        k = ease((d - 102) / (END - 104)); back = Vector((-math.cos(aa), -math.sin(aa), 0)); lf = Vector((-math.sin(aa), math.cos(aa), 0)); up = 5.5 * ease((t - 5.9) / 1.3) * ease((9.6 - t) / 1.5); p = Vector((m[0], m[1], 0)) + back * 32.5 + lf * 10 + Vector((0, 0, 18.5 + up));      # up: 네거리 모퉁이 건물 지붕이 화면을 가리지 않게 그 순간만 높이 뜬다
+        p2 = Vector((23.1 - 1.6 * ease((t - 9) / 4), -46, 20)); pp = p.lerp(p2, k); q = Vector((tm[0], tm[1], 1.4)).lerp(Vector((12.3, -6.0, 4.6)), k); mid = 4 * k * (1 - k); am = Vector(path(d - gap - 14.8)[:2] + (1.4,)); look(pp, q.lerp(am, .34 * mid), 30 - 6.5 * mid)      # mid: 빌라 앞으로 돌아 나가는 동안 화각을 넓혀 맨 뒤 구급차까지 담는다
     else:
         setT('pump', -.6, -11.1, math.pi); setT('tank', 11.4, -11.1, math.pi); setT('amb', 26.2, -11.1, math.pi); RO.hide_render = True; [setattr(o, 'hide_render', True) for o in RT]
         look(orbpath.cam(t)[0], (0, -.4, 5.0), 28)
