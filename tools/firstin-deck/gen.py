@@ -1462,25 +1462,58 @@ for g, _, _ in GROUPS:
 
 # ── 정리 ──
 SECE = '정리'
-els = head('정리', '20분의 흐름 — 지표 13개가 한 줄로 이어진다')
+# 51쪽(2026-12-26 사용자 요청 「퀄리티 더 · 레퍼런스 분석해서」): 표 대신 다섯 장면을 되감는다. 클릭마다 그 장면 + 오른쪽 판의 지표 + 아래 100점 길을 달리는 펌프차 + 쌓이는 점수 → 마지막 클릭에 다섯 장면이 한 장 요약으로 모인다
+# 레퍼런스: 022(장면의 줄거리 · 칸이 모여 요약 화면) · 003(말할 숫자 하나는 크게) · 004(같은 것은 같은 자리) · 023-10(막대 하나가 지금 어디쯤) · 002(0.1초씩 차례로)
 FLOW = [('출동 중', [0]), ('도착', [1, 2, 3]), ('대응', [4, 5, 6, 7, 8, 9]), ('소통 · 이양', [10, 11]), ('질의응답', [12])]
-x = 96
-for k, (a, idx) in enumerate(FLOW):
-    ww = [250, 330, 520, 330, 250][k]
-    els.append(S(x, 250, ww - 14, 64, GCOL[k], a, 30, '#FFFFFF', radius=10, step=k + 1, anim='wipe'))
-    y = 330
-    for j in idx:
-        i = IND[j]
-        els.append(S(x, y, ww - 14, 86, ORL if i['star'] else CARD, shape='round', radius=10, stroke=OR if i['star'] else LINE, sw=3 if i['star'] else 2, step=k + 1))
-        nm = {'출동중 정보수집 및 전파': '정보수집 ·<br>전파', '지휘권 선언': '지휘권 선언', '최초 상황평가 및 보고': '★ 최초 상황평가<br>및 보고', '상황평가에 따른 전략 결정': '전략 결정',
-              '전술 우선순위 관리 및 대응': '★ 전술 우선순위 관리 및 대응', '소방력 배치 및 급수체계 운영': '소방력 배치 · 급수체계', '출동대 임무 지시 및 진행상황 관리': '★ 임무 지시 · 진행상황 관리',
-              '추가 자원(소방력 · 유관기관) 요청': '추가 자원 요청', '위험성 평가 및 조치': '위험성 평가 및 조치', '인명구조 적절성 및 대원 안전관리': '★ 인명구조 · 대원 안전관리',
-              '효율적 의사 소통 및 무전통제': '의사소통 ·<br>무전통제', '지휘권 이양': '지휘권 이양', '평가 전반에 관한 사항': '평가 전반<br>질의'}[i['name']]
-        els.append(T(x + 10, y + (8 if '<br>' in nm else 24), ww - 34, 76, nm, 25, INK, 700, 'center', lh=1.3, ls=-0.03, step=k + 1))
-        y += 96
-    x += ww
-els.append(band('평가표는 외우는 표가 아니라, 현장에서 일어나는 순서다', 6))
-SL.append(slide('flow', els, '[시간] 2분 · 클릭 6번\n(클릭) 출동 중 → (클릭) 도착 → (클릭) 대응 → (클릭) 소통 · 이양 → (클릭) 질의응답. (클릭) 띠.\n"오늘 본 13개 지표를 현장 순서로 다시 놓은 것입니다. 별표 넷은 주황 테두리입니다."\n[출처] 선착대장 실기평가표 해설집의 지표 순서.', '2분', SECE))
+FNM = ['정보수집 · 전파', '지휘권 선언', '최초 상황평가 및 보고', '전략 결정', '전술 우선순위 관리 및 대응', '소방력 배치 · 급수체계', '임무 지시 · 진행상황 관리', '추가 자원 요청', '위험성 평가 및 조치', '인명구조 · 대원 안전관리', '의사소통 · 무전통제', '지휘권 이양', '평가 전반 질의']
+WMODE = False
+def recap():
+    PXR, PSR, PYR = PX0, PSC, PY0
+    L, tw = PXL + 28, PWD - 56
+    e = [img('v-follow.jpg', -232, 0, 1920, 1080, vsrc='media/firstin-v-follow.mp4', anim='none', exit=2)]
+    for k, nm in ((2, 'cmd'), (3, 'entry'), (4, 'handover')):
+        q = splate(nm, k); q.update(dur=.9); e.append(q)
+        if nm == 'handover': q['src'] = 'media/firstin-g-handover2-n-i-c7.jpg'; q['fx'] = [f for f in q['fx'] if f['t'] not in ('flame', 'embers') and f.get('c') != 'fire']      # 불은 꺼졌다
+    h5 = 1456 * 941 / 1672; e += [S(0, 0, 1920, 1080, '#CDD1FD', shape='rect', radius=0, anim='fade', dur=.9, step=5), img('g-evalroom3.jpg', 0, 24, 1456, h5, step=5, anim='fade', dur=.9)]
+    e.append(S(1456, 0, 464, 1080, '#14161D', shape='rect', radius=0, anim='none'))
+    # 오른쪽 판
+    e += [S(PXL, 24, PWD, 1032, NAVY, shape='round', radius=14, stroke='rgba(255,255,255,.16)', sw=2, anim='none'), T(L, 42, tw, 36, '정리', 26, '#FFA45C', 800, anim='none'), T(L, 78, tw, 56, '20분의 흐름', 40, '#FFFFFF', 800, ls=-0.03, lh=1.3, anim='none'), S(L, 146, tw, 2, 'rgba(255,255,255,.20)', shape='rect', radius=0, anim='none')]
+    # 아래 100점 길
+    X0, U_, RY_ = 50, 13.6, 944
+    e += [S(24, 838, 1412, 176, 'rgba(11,17,33,.88)', shape='round', radius=14, anim='none')]
+    x = X0; tot = 0; xs = [X0 + 8]
+    for k, (a, idx) in enumerate(FLOW):
+        c = dict(step=k + 1); ex = dict(exit=k + 2) if k < 4 else {}; pt = sum(IND[j]['pt'] for j in idx); w = pt * U_
+        e.append(S(x, RY_, w - 4, 50, 'rgba(255,255,255,.13)', '', 24, shape='round', radius=6, anim='none'))
+        e.append(S(x, RY_, w - 4, 50, GCOL[k], '출동' if k == 0 else a, 25, '#FFFFFF', shape='round', radius=6, anim='wipe', dur=1.5, delay=.15, ls=-0.05, **c)); x += w; xs.append(x)
+        tw_, th_ = 170, 170 * 346 / 672; cx, px_ = max(x - 90, X0 + 85), max(xs[-2] - 90, X0 + 85) if k else -120
+        e.append(dict(img('s-pump-side.png', cx - tw_ / 2, RY_ - th_ + 3, tw_, th_, anim='path', dur=1.6, ease='inout', **c, **ex), path='M %.1f %.1f L %.1f %.1f' % (px_, RY_ - th_ / 2 + 3, cx, RY_ - th_ / 2 + 3), exitAnim='none', fx=[{'t': 'beacon', 'x': 86, 'y': 18, 'r': 34, 'c': 'red', 'a': .75, 's': 1, 'd': .7}, {'t': 'beacon', 'x': 86, 'y': 18, 'r': 8, 'c': 'white', 'a': .9, 's': 1, 'd': .7}]))
+        # 판: 단계 이름 · 지표 · 쌓인 점수
+        e += [S(L, 164, tw, 64, GCOL[k], '', 30, shape='round', radius=8, anim='wipe', dur=.5, **c, **ex), T(L + 20, 176, tw - 130, 44, '%s %s' % (CIRC[k], a), 32, '#FFFFFF', 800, lh=1.25, ls=-0.03, anim='fade', delay=.15, **c, **ex), T(L + tw - 110, 176, 92, 44, '%d점' % pt, 30, '#FFFFFF', 800, 'right', lh=1.3, anim='fade', delay=.15, **c, **ex)]
+        y = 244
+        for m, j in enumerate(idx):
+            st = IND[j]['star']; d = round(.35 + .1 * m, 2)
+            e += [S(L, y, tw, 90, ORL if st else 'rgba(255,255,255,.07)', shape='round', radius=8, stroke=OR if st else 'rgba(255,255,255,.14)', sw=2, anim='rise', dur=.5, delay=d, **c, **ex),
+                  T(L + 18, y, tw - 92, 90, ('★ ' if st else '') + FNM[j], 26, '#FFFFFF', 700, lh=1.35, ls=-0.03, valign='middle', anim='rise', dur=.5, delay=d, **c, **ex), T(L + tw - 72, y + 25, 56, 44, str(IND[j]['pt']), 30, '#FFB98A' if st else '#C9D3E6', 800, 'right', lh=1.3, anim='rise', dur=.5, delay=d, **c, **ex)]
+            y += 100
+        tot += pt
+        e.append(T(L, 896, tw, 130, '<b style="font-size:104px">%d</b> <span style="font-size:34px;color:#A9B7D0">/ 100점</span>' % tot, 34, '#FFFFFF', 800, 'right', lh=1.15, ls=-0.03, anim='mask', dur=.5, delay=.6, **c, **ex))
+    e += [S(L, 868, tw, 2, 'rgba(255,255,255,.20)', shape='rect', radius=0, anim='none'), T(L, 170, tw, 190, '지표 13개가<br>한 줄로 이어진다', 42, '#FFFFFF', 800, lh=1.35, ls=-0.03, anim='none', exit=1), T(L, 304, tw, 90, '아래 길이 100점.<br>펌프차가 나아간 만큼 쌓인다', 27, '#C9D3E6', 600, lh=1.45, ls=-0.02, anim='none', exit=1), T(L, 884, 200, 34, '쌓인 점수', 24, '#A9B7D0', 700, anim='none'), T(L, 896, tw, 130, '<b style="font-size:104px">0</b> <span style="font-size:34px;color:#A9B7D0">/ 100점</span>', 34, '#FFFFFF', 800, 'right', lh=1.15, ls=-0.03, anim='none', exit=1),
+          S(24, 1026, 420, 40, 'rgba(11,17,33,.66)', '그림: 교육용 가상 장면 · 축척 아님', 24, '#D6DDEA', radius=6, weight=600, anim='none')]
+    # 마지막 클릭: 다섯 장면이 한 장으로 모인다
+    c = dict(step=6); e += [S(0, 0, 1920, 1080, '#0B1121', shape='rect', radius=0, anim='fade', dur=.6, **c), T(96, 46, 1100, 40, '정리', 28, '#FFA45C', 800, anim='fade', delay=.3, **c), T(96, 84, 1700, 76, '20분의 흐름 — 지표 13개가 한 줄로 이어진다', 48, INK, 800, lh=1.3, ls=-0.03, anim='fade', delay=.3, **c)]
+    PIC = [('v-follow.jpg', 36, 40, 1.5), ('g-cmd-w-f-i-c6.jpg', 73, 72, 2.1), ('g-entry-w-f-i-c6.jpg', 72, 66, 2.0), ('g-handover2-n-i-c7.jpg', 56, 72, 2.4), ('g-evalroom3.jpg', 50, 42, 1.0)]; x = 96
+    for k, (a, idx) in enumerate(FLOW):
+        w = [284, 356, 450, 350, 288][k] - (14 if k < 4 else 0); d = round(.45 + .12 * k, 2); pt = sum(IND[j]['pt'] for j in idx); n, qx, qy, z = PIC[k]
+        g = img(n, x, 186, w, 190, fit='cover', px=qx, py=qy, radius=10, anim='zoom', dur=.7, delay=d, **c); g['zoom'] = z; e.append(g)
+        e += [S(x, 384, w, 58, GCOL[k], shape='round', radius=8, anim='wipe', dur=.5, delay=d, **c), T(x + 18, 394, w - 100, 40, a, 29, '#FFFFFF', 800, lh=1.3, ls=-0.03, anim='fade', delay=d + .1, **c), T(x + w - 104, 394, 88, 40, '%d점' % pt, 28, '#FFFFFF', 800, 'right', lh=1.35, anim='fade', delay=d + .1, **c)]
+        y = 454
+        for m, j in enumerate(idx):
+            st = IND[j]['star']; dd = round(d + .25 + .06 * m, 2)
+            e += [S(x, y, w, 66, ORL if st else CARD, shape='round', radius=8, stroke=OR if st else LINE, sw=3 if st else 2, anim='rise', dur=.5, delay=dd, **c), T(x + 14, y + 16, w - 28, 40, ('★ ' if st else '') + FNM[j], 26, INK, 700, lh=1.3, ls=-0.035, anim='rise', dur=.5, delay=dd, **c)]; y += 76
+        x += [284, 356, 450, 350, 288][k]
+    q = band('평가표는 외우는 표가 아니라, 현장에서 일어나는 순서다', 6); q['delay'] = 1.7; q['y'] = 932; return e + [q]
+SL.append(slide('flow', recap(), '[시간] 2분 · 클릭 6번\n(클릭) 출동 중 7점 → (클릭) 도착 20점(누적 27) → (클릭) 대응 49점(누적 76) → (클릭) 소통 · 이양 14점(누적 90) → (클릭) 질의응답 10점(100). (클릭) 다섯 장면이 한 장으로 모이고 띠가 나온다.\n"오늘 본 현장을 처음부터 되감아 봅니다. 아래 길이 100점이고, 펌프차가 나아간 만큼이 여러분이 지나온 점수입니다. 주황 칸 넷이 주요행동지표입니다."\n[그림] 앞 장들의 현장 그림 · 드론 추적 영상, 펌프차 옆모습은 3D 모형(town/truck_side.py). 길의 길이 = 배점 비율이며 시간 비율이 아니다.\n[출처] 선착대장 실기평가표 해설집의 지표 순서와 배점.', '2분', SECE))
 
 els = head('정리', '오늘 가져갈 세 가지')
 K3 = [('말해야 점수다', '평가관은 무전 음성으로 관찰한다. 판단은 무전으로 말한다.'),
@@ -1505,7 +1538,7 @@ deck = {'app': 'taestep', 'v': 1, 'id': NAME, 'title': '실기평가표 해설',
 # ── 이론 · 해설 장을 어두운 현장 그림 바탕으로(2026-12-25 사용자 요청 "바탕 그림도 보이게 · 레퍼런스의 더 효과적인 모션") ──
 TXC = {INK: '#FFFFFF', SUB: '#D3DCEC', MUTE: '#A9B7D0', TEAL: '#7ADCE6', OR: '#FF9A4D', RED: '#FF7A6B', BLU: '#8FB4F0', '#7A5AC2': '#BBA2F2', '#55627A': '#B4BFD3', '#5C7CA8': '#8FB4F0'}
 LIGHT = ('#E9EDF3', '#E3E8EF', '#CBD3DE', '#DCE2EA', '#C5CDD9', '#B9C2D0', LINE)
-BGP = dict(stage3='street-w-f', time30='cmd-w-f', four='entry-w-f', bar100='street-w-f', table13='cmd-w-f', tier='entry-w-f', flow='after-f', keep3='after-f')
+BGP = dict(stage3='street-w-f', time30='cmd-w-f', four='entry-w-f', bar100='street-w-f', table13='cmd-w-f', tier='entry-w-f', keep3='after-f')
 BGP['break'] = 'after-f'
 
 

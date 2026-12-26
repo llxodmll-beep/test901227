@@ -15,10 +15,10 @@ def ff(*a): r = subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *a]); asse
 # 30장/초로 잇기(반복 영상은 앞뒤를 한 장씩 더 붙여 이음매까지 이어지게)
 seq = list(range(n)); PAD = 3
 if MODE in ('loop', 'orb'): seq = [(i % n) for i in range(-PAD, n + PAD)]
-for k, i in enumerate(seq if not RE else []): os.symlink(os.path.abspath('%s/%s_%04d.jpg' % (D, MODE, i)), '%s/a%04d.jpg' % (T, k))
+for k, i in enumerate(seq if not RE and MODE != 'orb' else []): os.symlink(os.path.abspath('%s/%s_%04d.jpg' % (D, MODE, i)), '%s/a%04d.jpg' % (T, k))
 UP = 60 if MODE == 'orb' else R
-if not RE: ff('-framerate', str(fps), '-i', T + '/a%04d.jpg', '-vf', 'minterpolate=fps=%d:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,scale=%d:%d:flags=lanczos,unsharp=5:5:.55' % (UP, W, H), '-q:v', '2', T + '/b%05d.jpg')
-B = sorted(glob.glob(T + '/b*.jpg')); k = UP / fps; B = B[int(PAD * k):int((PAD + n) * k)] if MODE in ('loop', 'orb') else B; print('이은 장', len(B))
+if not RE and MODE != 'orb': ff('-framerate', str(fps), '-i', T + '/a%04d.jpg', '-vf', 'minterpolate=fps=%d:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,scale=%d:%d:flags=lanczos,unsharp=5:5:.55' % (UP, W, H), '-q:v', '2', T + '/b%05d.jpg')
+B = sorted(glob.glob(T + '/b*.jpg')); k = UP / fps; B = B[int(PAD * k):int((PAD + n) * k)] if MODE in ('loop', 'orb') and B else B; print('이은 장', len(B))
 NAME = dict(pump='펌프차', tank='물탱크차', amb='구급차')
 def pill(d, x, y, t, col=(255, 164, 92), fs=30, stem=34):
     f = F(fs, 'Bold'); w = d.textlength(t, font=f) + 40; h = fs + 24; x0 = max(12, min(W - w - 12, x - w / 2)); y0 = y - stem - h
@@ -43,42 +43,46 @@ elif MODE == 'climb':
     for b in B:      # 밝은 곳이 은은하게 번지게
         a = cv2.imread(b).astype(np.float32); hi = np.clip(a - 190, 0, 65) * (a.max(2, keepdims=True) > 225); g = cv2.GaussianBlur(hi, (0, 0), 9) * 1.5 + cv2.GaussianBlur(hi, (0, 0), 26) * 1.6; write(Image.fromarray(np.clip(a + g, 0, 255).astype(np.uint8)[..., ::-1]))
 else:
-    # 한 바퀴: A 앞에서 시작해 시계 방향으로 B → C → D → A. 방면마다 느려졌다가(멈추지 않음) 다음으로 넘어간다
-    P0 = dict(A=n * 162 / 360, B=n * 252 / 360, C=n * 342 / 360, D=n * 432 / 360, E=n * 522 / 360); K = 'ABCDE'; DW, MV, DR = 1.7, 1.75, 3.2 * n / 360      # 머무는 초 · 넘어가는 초 · 머무는 동안 흐르는 폭(장)
-    def cam(f):
-        ph = math.radians(90 - 18) - 2 * math.pi * f / n; return np.array([29 * math.cos(ph) + .5, 29 * math.sin(ph), 22.5])
-    def proj(f, p):
-        c = cam(f); t = np.array([0, -.4, 5.6]); z = (t - c) / np.linalg.norm(t - c); x = np.cross(z, [0, 0, 1]); x /= np.linalg.norm(x); y = np.cross(x, z); v = np.array(p) - c; dz = v @ z; s = 28 / 36 * W / dz; return W / 2 + (v @ x) * s, H / 2 - (v @ y) * s
-    FACE = dict(A=(1.1, -4.9, 6.2), B=(-5.6, 0, 6.2), C=(0, 4.9, 6.2), D=(5.6, 0, 6.2)); SUB = dict(A='주출입구 · 도로 쪽', B='왼쪽 옆면 · 골목', C='뒷면', D='오른쪽 옆면'); COL = dict(A=(255, 106, 26), B=(63, 160, 224), C=(178, 132, 240), D=(38, 178, 160))
-    TT = 4 * (DW + MV) + 2.4; N = int(TT * R)
-    def at(t):
-        i = int(t // (DW + MV)); r = t - i * (DW + MV)
-        if i >= 4: i, r = 4, t - 4 * (DW + MV); return P0['E'] - DR + 2 * DR * min(1, r / 2.4) * .5, 4, 1
-        c = P0[K[i]]
-        if r < DW: return c - (DR if i else 0) + (2 * DR if i else DR) * r / DW, i, 1
-        u = (r - DW) / MV; nx = P0[K[i + 1]] - DR; a = c + DR; sl = 2 * DR / DW * MV; h = u * u * (3 - 2 * u); lin = a + (nx - a) * h + sl * (u * (1 - u) * (1 - 2 * u)); return lin, i, 0
-    lab = [-9.] * 4
-    for q in range(N):
-        t = q / R; f, i, st = at(t); im = Image.open(B[int(round(f * k)) % len(B)]).convert('RGBA'); L = Image.new('RGBA', im.size); d = ImageDraw.Draw(L); cur = K[i] if i < 4 else 'A'; seen = K[:min(4, i + 1)]
-        # 방면 글자: 그 면에 붙어 함께 돈다
-        for c in seen if i < 4 else 'A':
-            nrm = dict(A=(0, -1), B=(-1, 0), C=(0, 1), D=(1, 0))[c]; p = FACE[c]; cc = cam(f); v = cc[:2] - np.array(p[:2]); fc = (v @ np.array(nrm)) / np.linalg.norm(v); a = ease((fc - .30) / .35); t0 = K.index(c) * (DW + MV) - .35 if i < 4 else -9; a *= ease((t - t0) / .35)
+    # 한 바퀴: A 앞에서 시작해 시계 방향으로 B → C → D → A. 비행 길은 orbpath.py(그림을 뽑을 때와 같은 것)
+    sys.path.insert(0, HERE); import orbpath; DEG = [orbpath.deg(q / R) for q in range(n)]
+    def cam(q): return np.array(orbpath.cam(q / R)[0])
+    def proj(q, p):
+        c = cam(q); t = np.array([0, -.4, 5.0]); z = (t - c) / np.linalg.norm(t - c); x = np.cross(z, [0, 0, 1]); x /= np.linalg.norm(x); y = np.cross(x, z); v = np.array(p) - c; dz = v @ z; s = 28 / 36 * W / dz; return W / 2 + (v @ x) * s, H / 2 - (v @ y) * s
+    FACE = dict(A=(1.1, -4.9, 6.2), B=(-5.6, 0, 6.2), C=(0, 4.9, 6.2), D=(5.6, 0, 6.2)); SUB = dict(A='주출입구 · 도로 쪽', B='왼쪽 옆면 · 골목', C='뒷면', D='오른쪽 옆면'); COL = dict(A=(255, 106, 26), B=(63, 160, 224), C=(178, 132, 240), D=(38, 178, 160)); K = 'ABCD'
+    when = lambda g: next((q / R for q in range(n) if DEG[q] >= g), n / R); CH = [0] + [when(90 * j - 42) for j in range(1, 5)]      # 다음 방면으로 이름이 바뀌는 때(모서리를 막 돈 순간)
+    def bar(i, a, dy):      # 아래 자막 한 줄(방면 이름 + 설명)
+        c = K[i % 4]; tx = SUB[c] if i < 4 else 'A에서 시계 방향으로 B · C · D'; q_ = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(q_); y = 912 + dy; d.rounded_rectangle((60, y, 268 + F(40, 'Bold').getlength(tx) + 36, y + 108), 12, fill=(10, 17, 38, 232)); d.rounded_rectangle((60, y, 236, y + 108), 12, fill=COL[c] + (255,)); d.text((148, y + 54), c + '방면', font=F(46), fill=(255, 255, 255, 255), anchor='mm'); d.text((268, y + 54), tx, font=F(40, 'Bold'), fill=(255, 255, 255, 255), anchor='lm')
+        if a < 1: q_.putalpha(q_.getchannel('A').point(lambda v: int(v * a)))
+        return q_
+    dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); gx, gy = np.meshgrid(np.arange(1440, dtype=np.float32), np.arange(810, dtype=np.float32)); path = lambda q: '%s/orb_%04d.jpg' % (D, q)
+    def frame(q):      # 느린 구간에서 건너뛴 장은 앞뒤 장의 움직임을 재서 한가운데 장면을 만든다
+        if os.path.exists(path(q)): a = cv2.imread(path(q))
+        else:
+            u, v = cv2.imread(path(q - 1)), cv2.imread(path(q + 1)); g = [cv2.cvtColor(z, cv2.COLOR_BGR2GRAY) for z in (u, v)]; f0, f1 = dis.calc(g[0], g[1], None), dis.calc(g[1], g[0], None)
+            a = cv2.addWeighted(cv2.remap(u, gx - f0[..., 0] / 2, gy - f0[..., 1] / 2, 1, borderMode=cv2.BORDER_REPLICATE), .5, cv2.remap(v, gx - f1[..., 0] / 2, gy - f1[..., 1] / 2, 1, borderMode=cv2.BORDER_REPLICATE), .5, 0)
+        a = cv2.resize(a, (W, H), interpolation=cv2.INTER_LANCZOS4); a = cv2.addWeighted(a, 1.45, cv2.GaussianBlur(a, (0, 0), 1.3), -.45, 0); return Image.fromarray(a[..., ::-1]).convert('RGBA')
+    BARS = {i: bar(i, 1, 0) for i in range(5)}
+    for q in range(int(os.environ.get('FROM', 0)), min(n, int(os.environ.get('UPTO', n)))):
+        t = q / R; g0 = DEG[q]; im = frame(q); L = Image.new('RGBA', im.size); i = sum(t >= c for c in CH) - 1; cur = K[i % 4]; seen = K[:min(4, i + 1)]
+        for j in range(5):      # 방면 글자: 그 면에 붙어 함께 돌고, 비스듬해지면 옅어진다
+            if t < CH[j] or (j == 0 and i > 1): continue
+            c = K[j % 4]; nrm = dict(A=(0, -1), B=(-1, 0), C=(0, 1), D=(1, 0))[c]; p = FACE[c]; v = cam(q)[:2] - np.array(p[:2]); fc = (v @ np.array(nrm)) / np.linalg.norm(v); a = ease((fc - .30) / .35) * ease((t - CH[j]) / .4 if j else 1)
             if a <= .02: continue
-            x, y = proj(f, p); g = 1 + .25 * (1 - ease((t - t0) / .45)); rr = 92 * g; q_ = Image.new('RGBA', im.size); e = ImageDraw.Draw(q_); al = int(255 * a)
-            e.ellipse((x - rr - 9, y - rr - 9, x + rr + 9, y + rr + 9), outline=(255, 255, 255, int(al * .55)), width=4); e.ellipse((x - rr, y - rr, x + rr, y + rr), fill=COL[c] + (int(al * .93),)); e.text((x, y - 2), c, font=F(int(128 * g)), fill=(255, 255, 255, al), anchor='mm')
-            L = Image.alpha_composite(L, q_)
+            x, y = proj(q, p); rr = 88 * (1 + .22 * (1 - ease((t - CH[j]) / .5 if j else 1))); q_ = Image.new('RGBA', im.size); e = ImageDraw.Draw(q_); al = int(255 * a)
+            e.ellipse((x - rr - 9, y - rr - 9, x + rr + 9, y + rr + 9), outline=(255, 255, 255, int(al * .55)), width=4); e.ellipse((x - rr, y - rr, x + rr, y + rr), fill=COL[c] + (int(al * .93),)); e.text((x, y - 2), c, font=F(int(rr * 1.39)), fill=(255, 255, 255, al), anchor='mm'); L = Image.alpha_composite(L, q_)
+        if 74 < g0 < 112:
+            a = ease((g0 - 74) / 6) * ease((112 - g0) / 6); q_ = Image.new('RGBA', im.size); x, y = proj(q, (-9.6, 1, 1.6)); pill(ImageDraw.Draw(q_), x, y, '골목 전기차', (92, 184, 238), 32, 60); q_.putalpha(q_.getchannel('A').point(lambda v: int(v * a))); L = Image.alpha_composite(L, q_)
+        u = ease((t - CH[i]) / .35) if i else 1; L = Image.alpha_composite(L, BARS[i] if u >= 1 else bar(i, u, 22 * (1 - u)))
         d = ImageDraw.Draw(L)
-        if i == 1 and st: x, y = proj(f, (-9.6, 1, 1.6)); pill(d, x, y, '골목 전기차', (92, 184, 238), 32, 60)
-        # 아래 자막: 지금 방면
-        c = cur; st_ = SUB[c] if i < 4 else 'A에서 시계 방향으로 B · C · D'; d.rounded_rectangle((60, 912, 268 + F(40, 'Bold').getlength(st_) + 36, 1020), 12, fill=(10, 17, 38, 232)); d.rounded_rectangle((60, 912, 236, 1020), 12, fill=COL[c] + (255,)); d.text((148, 966), c + '방면', font=F(46), fill=(255, 255, 255, 255), anchor='mm'); d.text((268, 966), st_, font=F(40, 'Bold'), fill=(255, 255, 255, 255), anchor='lm')
         # 나침반: 위에서 본 건물 네 면과 드론 자리
         X, Y, S_ = 1706, 858, 74; d.ellipse((X - 178, Y - 178, X + 178, Y + 178), fill=(10, 17, 38, 226), outline=(255, 255, 255, 70), width=2); d.rectangle((X - S_, Y - S_ * .86, X + S_, Y + S_ * .86), fill=(58, 66, 90, 255), outline=(200, 206, 220, 255), width=2)
         for c, (ux, uy) in dict(A=(0, 1), B=(-1, 0), C=(0, -1), D=(1, 0)).items():
             on = c in seen; g = COL[c] if on else (96, 104, 126); hx, hy = X + ux * S_, Y + uy * S_ * .86
-            d.line((hx - abs(uy) * S_, hy - abs(ux) * S_ * .86, hx + abs(uy) * S_, hy + abs(ux) * S_ * .86), fill=g + (255,), width=12 if c == cur and st else 8); d.text((X + ux * S_ * .55, Y + uy * S_ * .5), c, font=F(38 if c == cur else 32), fill=(255, 255, 255, 255) if on else (150, 158, 178, 255), anchor='mm')
-        ph = math.radians(72) - 2 * math.pi * f / n; dx, dy = X + 142 * math.cos(ph), Y - 142 * math.sin(ph); a0 = math.degrees(math.atan2(Y - dy, X - dx)); fan = Image.new('RGBA', im.size); ImageDraw.Draw(fan).pieslice((dx - 120, dy - 120, dx + 120, dy + 120), a0 - 27, a0 + 27, fill=(255, 196, 120, 90)); L = Image.alpha_composite(L, fan); d = ImageDraw.Draw(L)
-        pr = math.degrees(-math.radians(72) + 2 * math.pi * f / n); st0 = 90; d.arc((X - 164, Y - 164, X + 164, Y + 164), st0, st0 + max(.1, (f - P0['A']) / n * 360), fill=(255, 164, 92, 255), width=6)
+            d.line((hx - abs(uy) * S_, hy - abs(ux) * S_ * .86, hx + abs(uy) * S_, hy + abs(ux) * S_ * .86), fill=g + (255,), width=12 if c == cur else 8); d.text((X + ux * S_ * .55, Y + uy * S_ * .5), c, font=F(38 if c == cur else 32), fill=(255, 255, 255, 255) if on else (150, 158, 178, 255), anchor='mm')
+        ph = math.radians(-90 - g0); dx, dy = X + 142 * math.cos(ph), Y - 142 * math.sin(ph); a0 = math.degrees(math.atan2(Y - dy, X - dx)); fan = Image.new('RGBA', im.size); ImageDraw.Draw(fan).pieslice((dx - 120, dy - 120, dx + 120, dy + 120), a0 - 27, a0 + 27, fill=(255, 196, 120, 90)); L = Image.alpha_composite(L, fan); d = ImageDraw.Draw(L)
+        d.arc((X - 164, Y - 164, X + 164, Y + 164), 90, 90 + max(.1, g0), fill=(255, 164, 92, 255), width=6)
         d.ellipse((dx - 15, dy - 15, dx + 15, dy + 15), fill=(255, 255, 255, 255)); d.ellipse((dx - 9, dy - 9, dx + 9, dy + 9), fill=(255, 106, 26, 255)); d.text((X, Y - 206), '드론 위치', font=F(28, 'Bold'), fill=(255, 255, 255, 255), anchor='mm', stroke_width=3, stroke_fill=(10, 17, 38, 220))
         write(Image.alpha_composite(im, L))
+    if 'UPTO' in os.environ: sys.exit()
 o = M + 'firstin-v-%s' % OUTN; ff('-framerate', str(R), '-i', T + '/c%05d.jpg', '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-maxrate', '2600k', '-bufsize', '5200k', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', o + '.mp4')
 shutil.copy(T + '/c00000.jpg', o + '.jpg'); print(OUTN, out, os.path.getsize(o + '.mp4') // 1024, 'KB')
