@@ -374,6 +374,8 @@ GitHub 로그인이나 `gh` 설치를 사용자에게 부탁하지 않는다.
 - 그림을 만들 때 `gpt-image` 스킬 6장의 고정 문구와 참고 그림(`.claude/skills/gpt-image/ref/fire-uniform-*.jpg`)을 `--ref` 로 반드시 함께 쓴다. 상세: `docs/소방-기동복-레퍼런스.md`.
 
 - **공기용기(등에 멘 공기호흡기 용기)는 은색이다. 검정색 용기는 없다**(2026-12-26 사용자 지적). 그림 · 미니어처를 만들거나 가져다 쓸 때 용기 색을 확대해서 확인한다(멜빵 · 고정 띠 · 밸브는 검정이어도 됨). 검정으로 된 옛 조각을 바꾸는 도구: `tools/firstin-deck/cut/r21_silver.py` · `r21_run.py`, 은색 판은 이름 끝이 `2` 또는 `-v`.
+- **소방새매 로고는 헬멧 앞쪽에만 있다**(2026-12-26 사용자 지시 「기억하고 다신 실수 하지마」). 사람 그림이 든 교안을 고치면 올리기 전에 매번 뒷모습 대원의 헬멧 뒤를 확대해 확인한다. 뒤쪽에 로고가 붙은 옛 조각(`iso/s-rescue-back-c.png` · `-cd.png` · `-cd2.png`)은 쓰지 않는다.
+- **구조대원 헬멧 = 소방 레퍼런스 교안 150쪽**(`media/ref-008/helmet-red-*.webp`): 적색, 옆 = 형광 반사 조각 3개 + 검은 세모 부착대, 뒤 = 능선 양쪽 형광 반사띠 2개, 목 덮개 황갈색. 맞춘 조각: `firstin-s-re3 · re-d3.png` · `iso/s-rescue-back-e3 · ed3.png`(도구 `tools/firstin-deck/cut/r23_helmet.py`).
 
 ## INDOOR MAP (`taestep/indoor.html`) — 실내 드론 투입 지도 (2026-12-12 시제품 v0.1)
 
