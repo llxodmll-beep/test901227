@@ -5163,6 +5163,30 @@
   {
    "src": "media/firstin-s-pump-side.png",
    "name": "실기평가표 해설 · 불 · 호스 조각"
+  },
+  {
+   "src": "media/iso/s-ic06-e.png",
+   "name": "입체 미니어처 조각 · 구급차 · 흰색(오른쪽 앞, 구멍 메운 판)"
+  },
+  {
+   "src": "media/iso/s-amb3d-e.png",
+   "name": "입체 미니어처 조각 · 구급차 · 흰색(왼쪽 앞, 구멍 메운 판)"
+  },
+  {
+   "src": "media/iso/s-sup2-e.webp",
+   "name": "입체 미니어처 조각 · 급수 호스 ①(끊기지 않은 판)"
+  },
+  {
+   "src": "media/iso/s-monl-e.webp",
+   "name": "입체 미니어처 조각 · 드론 영상 화면(다리 채운 판)"
+  },
+  {
+   "src": "media/iso/s-aid-1.png",
+   "name": "입체 미니어처 조각 · 부축해 나오기 · 저녁"
+  },
+  {
+   "src": "media/iso/s-carry-1.png",
+   "name": "입체 미니어처 조각 · 들것 운반 · 저녁"
   }
  ]
 }
