@@ -75,8 +75,28 @@ else:
     for dx, dy, t in ((9.4, 5, 't1'), (-7.2, 6.5, 't1'), (5, 8, 't2'), (-2, 8.6, 't1'), (9, -4.6, 't2')): place(K[t], dx, dy, 0, dx * 40)
     place(K['g1'], 2, 15.5, 0, 180); place(K['g2'], -9.5, 16, 0, 180); place(K['g2'], 13.5, 16, 0, 180); place(K['f2'], 25, 16, 0, 180); place(K['c1'], -9.6, 1, .02, 90); slab(tf(-9.6, 0, U), U, -5.4, 14, -1.9, 1.9, -.1, .02, 'road', 0); place(K['hyd'], 20, -7.9, .14); [place(K[t], x, y, 0, x * 13, k) for x, y, t, k in ((-14, -23.5, 't2', 1), (-4, -23, 't2', .9), (6, -23.5, 't2', 1), (17, -23, 't2', .9), (29, -23.5, 't1', .9), (-9, -31, 't1', .9), (12, -33, 't2', 1), (33, -31, 't1', 1))]; [place(K[c], x, -27, .0, 90) for x, c in ((-1, 'c2'), (3, 'c1'), (24, 'c3'))]
     box(20, -10, -.16, 700, 700, .1, M['ground'], 0)
+if MODE != 'loop':      # 한 바퀴 돌 때 어느 쪽을 봐도 주택가가 이어지게 빈 땅을 집 · 나무로 채운다(드론 바로 앞은 낮은 집만 — 소방차 · 불을 가리지 않게)
+    HS = {K[k]: k for k in ('g1', 'g2', 'f2', 'f3', 'f4', 'villa')}; bpy.context.view_layer.update(); H_ = [(o.location.x, o.location.y) for o in bpy.context.scene.objects if o.data in HS]; rf = random.Random(11)
+    TR_ = [(o.location.x, o.location.y) for o in bpy.context.scene.objects if o.data in (K['t1'], K['t2'], K['c1'], K['c2'], K['c3'])]; far = lambda L, x, y, d: all((x - a) ** 2 + (y - b) ** 2 > d * d for a, b in L); clr = lambda x, y, d: abs(y + 13) > d and abs(x - 62) > d and not (abs(x + 9.6) < 6 and -9 < y < 17) and not (abs(x) < 13 and abs(y) < 12)
+    for x, y, k, f_ in ((47.6, -27.6, 'g1', 180), (76.4, -27.6, 'g2', 180), (47.6, 1.4, 'g2', 0), (76.4, 1.4, 'g1', 0)):      # 네거리 모서리 집 + 담장 · 울타리 · 나무
+        if not far(H_, x, y, 11): print('skip', x, y); continue
+        place(K[k], x, y, 0, f_); H_.append((x, y)); sg = 1 if y > -13 else -1; sx = 1 if x > 62 else -1; yw = -13 + sg * 7.45; place(K['wall'], x, yw, 0, f_); place(K['hd'], x - sx * 2, yw + sg * .9, 0, f_); place(K['wall0'], 62 + sx * 7.5, y, 0, 90)
+        for t, dx, dy in (('t1', -sx * 5.2, -sg * 4.6), ('t2', sx * 5.6, -sg * 4.8), ('t2', -sx * 5.8, sg * 5)): place(K[t], x + dx, y + dy, 0, dx * 31, .85); TR_.append((x + dx, y + dy))
+    for pas, (d0, stp) in enumerate(((12.4, 3.3), (11.2, 2.7))):
+        for iy in range(-46, 46):
+            for ix in range(-44, 30):
+                x, y = ix * stp, iy * stp; r_ = math.hypot(x, y)
+                if r_ > 135 or not clr(x, y, 14.2) or not far(H_, x, y, d0): continue
+                k = rf.choice(('g1', 'g2')) if r_ < 47 else rf.choice(('g1', 'f3', 'g2', 'f4', 'f2')); place(K[k], x, y, 0, (180 if y < -13 else 0) + rf.choice((0, 0, 180)), .94); H_.append((x, y))
+    for iy in range(-60, 60):
+        for ix in range(-60, 40):
+            x, y = ix * 2.1 + rf.uniform(-.5, .5), iy * 2.1 + rf.uniform(-.5, .5)
+            if math.hypot(x, y) < 95 and clr(x, y, 9.2) and far(H_, x, y, 7.6) and far(TR_, x, y, 4.2): place(K[rf.choice(('t1', 't1', 't2'))], x, y, 0, rf.uniform(0, 360), rf.uniform(.72, 1.0)); TR_.append((x, y))
 flush()
 # ── 빛 · 하늘 ──
+for i_ in M['ground'].node_tree.nodes['Principled BSDF'].inputs:      # 마당 바닥이 하늘빛에 하얗게 번들거리지 않게
+    if i_.name == 'Roughness': i_.default_value = 1
+    if i_.name in ('Specular IOR Level', 'Coat Weight'): i_.default_value = 0
 s = bpy.context.scene; s.render.engine = 'CYCLES'; cy = s.cycles; cy.device = 'CPU'; cy.samples = SPP; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.max_bounces = 3; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transparent_max_bounces = 12; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .08; cy.caustics_reflective = cy.caustics_refractive = False; s.render.use_persistent_data = True
 s.render.resolution_x, s.render.resolution_y = PW, PH; s.view_settings.view_transform = 'Standard'; s.view_settings.exposure = .38; s.render.image_settings.file_format = 'JPEG'; s.render.image_settings.quality = 95
 w = bpy.data.worlds.new('w'); s.world = w; w.use_nodes = True; nt = w.node_tree; bg = nt.nodes['Background']; tc = nt.nodes.new('ShaderNodeTexCoord'); sp = nt.nodes.new('ShaderNodeSeparateXYZ'); rp = nt.nodes.new('ShaderNodeValToRGB'); nt.links.new(tc.outputs['Generated'], sp.inputs[0]); nt.links.new(sp.outputs['Z'], rp.inputs['Fac']); nt.links.new(rp.outputs['Color'], bg.inputs[0])
