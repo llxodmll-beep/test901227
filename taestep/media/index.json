@@ -4575,6 +4575,38 @@
   {
    "src": "media/drone-cover-ir-flight-p.jpg",
    "name": "드론 표지 영상 첫 장면"
+  },
+  {
+   "src": "media/iso/fig-cmdr-run1.webp",
+   "name": "입체 미니어처 조각 · 지휘관 달리기 ①"
+  },
+  {
+   "src": "media/iso/fig-cmdr-run2.webp",
+   "name": "입체 미니어처 조각 · 지휘관 달리기 ②"
+  },
+  {
+   "src": "media/iso/fig-cmdr-run3.webp",
+   "name": "입체 미니어처 조각 · 지휘관 달리기 ③"
+  },
+  {
+   "src": "media/iso/fig-cmdr-run4.webp",
+   "name": "입체 미니어처 조각 · 지휘관 달리기 ④"
+  },
+  {
+   "src": "media/iso/fig-cmdr-leap.webp",
+   "name": "입체 미니어처 조각 · 지휘관 뛰어넘기"
+  },
+  {
+   "src": "media/iso/fig-cmdr-land.webp",
+   "name": "입체 미니어처 조각 · 지휘관 착지"
+  },
+  {
+   "src": "media/iso/fig-cmdr-rise.webp",
+   "name": "입체 미니어처 조각 · 지휘관 일어서기"
+  },
+  {
+   "src": "media/iso/fig-cmdr-point.webp",
+   "name": "입체 미니어처 조각 · 지휘관 가리키기"
   }
  ]
 }

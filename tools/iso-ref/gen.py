@@ -476,7 +476,7 @@ def grid(sid, kicker, title, cells, cols, band, notes, fit="cover", tip=None):
     return f
 FI = "[그림] 「현장지휘관 실기평가표 해설」 교안을 만들며 받은 미니어처 그림(Codex $imagegen · 2026-12-25) — 그림 보관함에서 「실기평가표 해설」로 찾는다."
 SC = dict(px=100, zoom=1.5, py=62)
-D.add(section("sec-k", "07", "배경 · 조각 · 동작", "새로 만든 것 전부 — 빈 배경 · 단면 · 장면 10컷 · 오려 낸 조각<br>걷기 8걸음 · 동작 20가지를 하나씩", MM + "firstin-g-assign.jpg"))
+D.add(section("sec-k", "07", "배경 · 조각 · 동작", "새로 만든 것 전부 — 빈 배경 · 단면 · 장면 10컷 · 오려 낸 조각<br>걷기 8걸음 · 동작 28가지를 하나씩", MM + "firstin-g-assign.jpg"))
 D.add(grid("k-bg", "07 배경", "빈 배경 여섯 — 차와 사람을 지운 판 위에 조각을 얹는다",
     [(MM + "firstin-g-street.jpg", "빌라 앞 빈 도로", SC), (MM + "firstin-g-road.jpg", "출동 길 빈 도로", SC), (MM + "firstin-g-cmd0.jpg", "지휘관만 지운 판", SC),
      (MM + "firstin-g-street-w.jpg", "넓힌 판 · 빈 거리", {}), (MM + "firstin-g-cmd-w.jpg", "넓힌 판 · 지휘", {}), (MM + "firstin-g-entry-w.jpg", "넓힌 판 · 진입", {})], 3,
@@ -535,6 +535,10 @@ D.add(grid("k-act1", "07 동작 ①", "동작 하나씩 ① — 내리고, 보�
     "도착해서 진입하기까지 열 가지 — 한 칸이 한 동작이다", AN))
 D.add(grid("k-act2", "07 동작 ②", "동작 하나씩 ② — 물 보내고, 구하고, 넘기고, 정리한다", [(M + "act-%s.jpg" % k, nm, dict(fit="contain") if k == "eval-tablet" else {}) for k, nm in ACT2], 5,
     "진압부터 정리까지 일곱 가지 + 평가실 세 가지", AN + "\n[주의] 평가실 세 칸은 기동복(주황 + 남색 · 등에 「소방 119」)이다."))
+ACT3 = [("run1", "달리기 ①"), ("run2", "달리기 ②"), ("run3", "달리기 ③"), ("run4", "달리기 ④"), ("leap", "뛰어넘기"), ("land", "착지"), ("rise", "일어서기"), ("point", "가리키기")]
+D.add(grid("k-act3", "07 동작 ③", "지휘관 동작 여덟 — 달리고, 뛰어넘고, 가리킨다", [(M + "fig-cmdr-%s.webp" % k, nm, {}) for k, nm in ACT3], 4,
+    "투명 조각이라 어느 배경에나 얹는다 — 장면 속 작은 사람보다 크게 쓴다",
+    "[그림] 초록 배경으로 받은 현장지휘관 여덟 컷의 배경을 지운 투명 조각(media/iso/fig-cmdr-*.webp, 높이 1,230~1,395px, tools/iso-ref/cmdract.py).\n[주의] 눈높이에서 본 그림이다 — 위에서 내려다본 07 · 08 장면 속에 같은 크기로 넣으면 각도가 어긋난다. 표지 · 설명 장에 크게 쓴다.\n[판단] 동작 이름은 그림과 파일 이름을 보고 붙인 것이다 — 규정의 용어가 아니다.", fit="contain"))
 D.add(grid("k-icon", "07 조각 · 아이콘", "입체 아이콘 아홉 — 도식 장에 그대로 얹는다",
     [(MM + "tongje-ic-%s.png" % k, nm, {}) for k, nm in [("01", "펌프차"), ("06", "구급차"), ("16", "상황판"), ("18", "지휘 천막"), ("21", "확성기"), ("23", "반사 조끼"), ("25", "현장지휘관"), ("26", "검정 천막"), ("27", "출입증")]], 5,
     "글자 대신 아이콘 하나 — 조직도 · 절차 도식의 칸 머리에 쓴다",
