@@ -19,13 +19,14 @@ WIDE1 = L(G, "cmd0-nw=지휘관 없는 판 / cmd-nw=지휘 / assign-nw=임무 �
 WIDE2 = L(G, "entry-w-f=진입 · 옆길까지 / cmd0-w=받침 · 지휘관 없음 / assign-w=받침 · 임무 지시 / deploy-w=받침 · 배치 / cut1-w=받침 · 단면 / entry-w-r=받침 · 옥상 사람 / cmd-wr=받침 · 왼쪽 비움 / roof-r=옥상 가까이")
 W2 = L(G, "street-w2=동네 · 빈 거리 / cmd-w2=동네 · 지휘 / entry-w2=동네 · 진입 / handover-w2=동네 · 이양")
 POV = L("firstin-", "g-pov1=곧은 길 / g-pov2=굽은 길 · 연기 / g-pov3=불난 빌라 정면")
+# 등에 멘 공기용기는 은색(2026-12-26 사용자 지적) — 검정이던 조각은 은색 판(이름 끝 2, tools/firstin-deck/cut/r21_silver.py)을 싣는다
 C = "iso/s-"                                                                 # 깨진 곳을 고친 판(clean.py, 2026-12-26)
-FIG = L(C, "cmdr-front-c=현장지휘관 / crew-front-c=진압대원 / rescue-front-c=구조대원", ".png") + L(P, "re0=구조대원 · 옆 / en0=진입 자세 / team=방수조 2명", ".png") + L(C, "nozzle-c=방수조 · 선 자세", ".png") + L(P, "roofman2=옥상 구조대상자", ".png")
-FIGD = L(C, "cmdr-front-cd=지휘관 / crew-front-cd=진압대원 / rescue-front-cd=구조대원", ".png") + L(P, "re0-d=구조 · 옆", ".png") + L(C, "rescue-back-ed=구조 · 등", ".png") + L(P, "en0-d=진입 / team-d=방수조", ".png") + L(C, "nozzle-cd=방수조 · 섬 / crew-back-cd=대원 · 등 / cmdr-back-cd=지휘관 · 등 / cmdr-back2-ed=지휘 · 무전", ".png") + L(P, "pilot-d=드론 조종", ".png")
-WALK = L(C, "walk-cmdr-c=지휘관 / walk-crew-c=진압대원 / walk-rescue-c=구조대원", ".png") + L(P, "re=구조 · 옆 / en=진입 · 옆 / climb=계단 오르기", ".png")
-WALKD = L(C, "walk-cmdr-cd=지휘관 / walk-crew-cd=진압대원 / walk-rescue-cd=구조대원", ".png") + L(P, "re-d=구조 · 옆 / en-d=진입 · 옆", ".png")
+FIG = L(C, "cmdr-front-c=현장지휘관 / crew-front-c=진압대원 / rescue-front-c=구조대원", ".png") + L(P, "re02=구조대원 · 옆 / en02=진입 자세 / team2=방수조 2명", ".png") + L(C, "nozzle-c=방수조 · 선 자세", ".png") + L(P, "roofman2=옥상 구조대상자", ".png")
+FIGD = L(C, "cmdr-front-cd=지휘관 / crew-front-cd=진압대원 / rescue-front-cd=구조대원", ".png") + L(P, "re0-d2=구조 · 옆", ".png") + L(C, "rescue-back-ed2=구조 · 등", ".png") + L(P, "en0-d2=진입 / team-d2=방수조", ".png") + L(C, "nozzle-cd=방수조 · 섬 / crew-back-cd=대원 · 등 / cmdr-back-cd=지휘관 · 등 / cmdr-back2-ed=지휘 · 무전", ".png") + L(P, "pilot-d=드론 조종", ".png")
+WALK = L(C, "walk-cmdr-c=지휘관 / walk-crew-c=진압대원 / walk-rescue-c=구조대원", ".png") + L(P, "re2=구조 · 옆 / en2=진입 · 옆 / climb=계단 오르기", ".png")
+WALKD = L(C, "walk-cmdr-cd=지휘관 / walk-crew-cd=진압대원 / walk-rescue-cd=구조대원", ".png") + L(P, "re-d2=구조 · 옆 / en-d2=진입 · 옆", ".png")
 CAR = L(P, "ev=전기차 / amb2-dl=구급차 · 저녁", ".png") + L(C, "pump-ed=펌프차 · 저녁 / tank-ed=물탱크 · 저녁", ".png") + L(P, "van-dl=지휘차 · 저녁 / tent3-dl=임시의료소", ".png") + L(C, "lz-ed=드론 이착륙장", ".png") + L(P, "ladder=복식사다리", ".png") + [("firstin-o-amb.png", "구급차 · 받침"), ("iso/s-drone2-c.png", "조명 드론")]
-LENS = [(P + a, b) for a, b in [("lens-ev.jpg", "전기차 확대"), ("lens-ladder.jpg", "사다리 확대"), ("lens-pump-b.webp", "방수구 확대"), ("lens-tank.webp", "급수 확대"), ("lit-cmd.webp", "조명 · 지휘관"),
+LENS = [(P + a, b) for a, b in [("lens-ev.jpg", "전기차 확대"), ("lens-ladder2.jpg", "사다리 확대"), ("lens-pump-b.webp", "방수구 확대"), ("lens-tank.webp", "급수 확대"), ("lit-cmd.webp", "조명 · 지휘관"),
         ("lit-entry.webp", "조명 · 출입구"), ("lit-hand.webp", "조명 · 이양"), ("lit-resc.webp", "조명 · 구조"), ("lit-roof.webp", "조명 · 옥상")]] + [("firstin-g-entry-top-n.png", "건물 윗부분")]
 MOVE = L(P, "flamev=큰 불꽃 / smokev=검은 연기 / waterb=굵은 물줄기 / water=가는 물줄기", ".webp") + [("iso/s-sup2-e.webp", "급수 호스 ①")] + L(P, "sup3=급수 호스 ② / debris=떨어지는 물체 / spot=드론 조명 / orbit3=드론 한 바퀴", ".webp") + [("iso/s-monl-e.webp", "드론 영상 화면")]
 NEW = [("iso/mci-goal-02.webp", "지휘소 · 상황판"), ("iso/mci-goal-01.webp", "의료소 · 부드러운 끝"), ("iso/mci-goal-03.webp", "분류 구역 · 부드러운 끝"), ("firstin-s-lens-atk-b.webp", "방수조 확대"),      # 2026-12-26 에 들어온 것
