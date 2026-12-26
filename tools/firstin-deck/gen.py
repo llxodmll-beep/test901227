@@ -1164,16 +1164,17 @@ ST = [('1단계', '사이버교육', '나라배움터(중앙소방학교)', '60�
       ('3단계', '실기평가', '가상재난(VR) 현장지휘', '70점 이상', '과정평가형으로<br>운영 가능')]
 SC = ['#4F7DC0', '#168C98', OR]
 # 입체 영상(2026-12-26 사용자 요청 「좀 더 자연스럽게 · 패치 생성 · 동기부여」): 지휘관이 무릎 · 팔을 움직여 21단(단계마다 7단)을 오르고, 정상에서 돌아서 경례하면 현장지휘관 패치가 날아와 붙는다.
-# 만든 도구: town/climb.py(블렌더) → town/post.py climb. 글(단계 · 합격 기준 · 자격인증)은 영상 위 요소라 고칠 수 있다. 자리 · 시각은 climb.json 에서
+# 2026-12-26 2차(사용자 결정 「7쪽 시험판으로 바꿔줘」): 사용자가 준 지휘관 미니어처 8자세(iso/fig-cmdr-*.webp)가 달리기 → 도약 → 착지 → 일어서기 → 가리키기. 계단 배경 = town/climb_bg.py(블렌더) · 합성 = town/run_comp.py · 글 시각 = town/run.json
+# 1차 판을 만든 도구: town/climb.py(블렌더) → town/post.py climb. 글(단계 · 합격 기준 · 자격인증)은 영상 위 요소라 고칠 수 있다. 자리 · 시각은 climb.json 에서
 CJ = json.load(open(os.path.join(HERE, 'town/climb.json'))); VX, VY, VW, VH = 96, 190, 1728, 450; cq = lambda p: (VX + p[0] * VW, VY + p[1] * VH)
-TON = [CJ['on'][k * 7] for k in range(3)]
-els.append(img('v-climb.jpg', VX, VY, VW, VH, vsrc='media/firstin-v-climb.mp4', loop=False, anim='fade', dur=.4, radius=14))
+RJ = json.load(open(os.path.join(HERE, 'town/run.json'))); TON = RJ['card']
+els.insert(0, img('v-run.jpg', 0, 0, 1920, 640, vsrc='media/firstin-v-run.mp4', loop=False, anim='none'))   # 제목 아래에 깐다(배경까지 함께 담은 영상)
 for k in range(3):
     tx, ty = cq(CJ['front'][k * 7 + 4]); by = cq(CJ['base'][k * 7 + 4])[1]
     els.append(T(tx - 120, (ty + by) / 2 - (25 if k else 17), 240, 50 if k else 40, '%d단계' % (k + 1), 40 if k else 30, '#FFFFFF', 800, 'center', ls=-0.02, anim='fade', delay=.6))
-    fx0, fy0 = cq(CJ['front'][k * 7 + 5]); dl = round(CJ['on'][k * 7 + 6] + 1.0, 2)
+    fx0, fy0 = cq(CJ['front'][k * 7 + 5]); dl = RJ['pill'][k]
     els += [S(fx0 - 214, fy0 - 134, 214, 58, '#F7F9FC', '<span data-count="%s">%s</span>점 이상' % (ST[k][3][:2], ST[k][3][:2]), 32, INK, radius=8, anim='pop', delay=dl, emph='pulse'), S(fx0 - 214, fy0 - 134, 9, 58, SC[k], shape='rect', radius=0, anim='pop', delay=dl)]
-mx, my = cq(CJ['man']); els.append(S(mx + 78, my + 34, 236, 62, OR, '자격인증', 36, '#FFFFFF', radius=8, anim='pop', delay=round(CJ['TL'] + .7, 2), idle='ripple', idleC='255,154,77', idleP=2.4))
+els.append(S(1612, 174, 212, 62, OR, '자격인증', 34, '#FFFFFF', radius=8, anim='pop', delay=RJ['badge'], idle='ripple', idleC='255,154,77', idleP=2.4))
 for k, (a, b, c, d_, e) in enumerate(ST):
     x = 96 + k * 592
     last = k == 2
@@ -1185,7 +1186,7 @@ for k, (a, b, c, d_, e) in enumerate(ST):
     els.append(T(x + 32, 768, 480, 40, c, 26, SUB, 700, **kw))
     els.append(T(x + 32, 808, 480, 80, e, 25, SUB, 600, lh=1.35, ls=-0.02, **kw))
 els.append(band('오늘 교육은 3단계 — 실기평가 70점을 넘기 위한 해설이다', 1))
-SL.append(slide('stage3', els, '[시간] 2분 · 클릭 1번\n장에 들어오면 저절로 시작한다(약 16초, 입체 영상): 현장지휘관이 한 걸음에 한 단씩 21단(단계마다 7단)을 걸어 오른다. 디딘 단에 색이 들어오고, 한 단계가 끝날 때마다 합격 기준(60 · 60 · 70점)이 선다. 정상에 오르면 이쪽으로 돌아서 경례하고, 「현장지휘관 Ⅰ」 패치가 날아와 붙으며 「자격인증」 표시가 뜬다(패치는 사용자가 준 사진을 보고 그린 그림). 패치가 붙는 순간에는 말을 멈추고 보게 한다 — "오늘 교육이 끝나면 여러분이 받을 표시입니다"처럼 단정하지 말고 "여러분이 향하는 자리"로 말한다. 지휘관이 걷는 동안 단계 설명을 이어서 말한다.\n1단계 사이버교육 — 60점 이상 → 2단계 집합교육 35시간 이상 — 60점 이상 → 3단계 실기평가 — 70점 이상. (클릭) 띠.\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 과정(평가절차: 사이버교육 → 집합교육 → 실기평가, 교육시간 35시간 이상), 사이버교육 합격기준(각 과목 40점 이상, 전 과목 평균 60점 이상).', '2분', SEC1))
+SL.append(slide('stage3', els, '[시간] 2분 · 클릭 1번\n장에 들어오면 저절로 시작한다(약 12초): 현장지휘관이 21단(단계마다 7단)을 달려 오르고, 단계가 바뀔 때마다 뛰어넘는다. 디딘 단에 색이 들어오고, 한 단계가 끝날 때마다 합격 기준(60 · 60 · 70점)이 선다. 정상에 착지해 일어나 앞을 가리키면, 「현장지휘관 Ⅰ」 패치가 날아와 붙으며 「자격인증」 표시가 뜬다(패치는 사용자가 준 사진을 보고 그린 그림). 패치가 붙는 순간에는 말을 멈추고 보게 한다 — "오늘 교육이 끝나면 여러분이 받을 표시입니다"처럼 단정하지 말고 "여러분이 향하는 자리"로 말한다. 지휘관이 달리는 동안은 보게 두고, 멈춘 뒤 단계 설명을 한다.\n1단계 사이버교육 — 60점 이상 → 2단계 집합교육 35시간 이상 — 60점 이상 → 3단계 실기평가 — 70점 이상. (클릭) 띠.\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 과정(평가절차: 사이버교육 → 집합교육 → 실기평가, 교육시간 35시간 이상), 사이버교육 합격기준(각 과목 40점 이상, 전 과목 평균 60점 이상).', '2분', SEC1))
 
 els = head('1부 평가 방법', '실기평가는 한 사람에 약 30분이다')
 TL = [('5분', '평가 안내', '가상환경 추첨', 5, '#5C7CA8'), ('20분', '가상(VR) 현장지휘', '상황관리 · 대응활동 · 인명구조 및 대원 안전', 20, OR), ('5분', '질의응답', '확인하지 못한 역량을 추가 평가', 5, '#55627A')]
