@@ -369,6 +369,19 @@ def tagat(X, Y, text, col, w=None, fs=26, side=None, **k):
             T(x0 + 12, Y - 87, w - 16, 42, text, fs, '#FFFFFF', 800, 'center', lh=1.4, ls=-0.02, anim='mask', dur=.6, delay=round(d + .4, 2), **k)]
 
 
+def pin(X, Y, kind, text, col=TEAL, side='r', h=96, **k):
+    """지도 핀(2026-12-26 사용자 요청 — 모션 레퍼런스 A17): 위에서 떨어져 꽂히고 파문이 퍼진 뒤 이름이 나온다. X · Y = 핀 끝(화면 px), kind = 핀 안 그림(fire · person · flag · n1~n3)"""
+    fs = 26; w = round(uw(text) * fs * .9 + 54); d = k.pop('delay', 0); W = round(h * 100 / 124); cy = Y - h * .6; x0 = X + W / 2 + 10 if side == 'r' else X - W / 2 - 10 - w
+    return [S(x0, cy - 27, w, 54, 'rgba(11,17,33,.90)', shape='round', radius=6, anim='wipe', dur=.4, delay=round(d + .6, 2), **k), S(x0, cy - 27, 8, 54, col, shape='rect', radius=0, anim='fade', delay=round(d + .6, 2), **k),
+            T(x0 + 12, cy - 18, w - 16, 42, text, fs, '#FFFFFF', 800, 'center', lh=1.4, ls=-0.02, anim='mask', dur=.5, delay=round(d + .7, 2), **k),
+            img('s-pin-%s.svg' % kind, X - W / 2, Y - h, W, h, anim='pin', pinC=col, dur=1.0, delay=d, sfx='tick', sfxVol=.4, **k)]
+
+
+def opin(x, y, *a, **k):
+    """예전 그림 px 자리에 지도 핀"""
+    return pin(PX0 + x * PSC, PY0 + y * PSC, *a, **k)
+
+
 def ptag(x, y, text, col=TEAL, w=None, **k):
     """그림 속 대상 위에 다는 꼬리표(고리 점이 x · y 를 가리킨다)"""
     return tagat(*pp(x, y), text, col, w, **k)
@@ -667,11 +680,11 @@ def _plates_move(shot, n):
     if shot == 'sizeup':
         # 현장지휘관이 차에서 걸어 나와 건물이 다 보이는 자리에 선다
         e = [splate('cmd0'), chief(1235, 900, delay=.6, anim='fade', dur=.8)] + otag(1235, 795, '현장지휘관', delay=1.4, exit=1)
-        e += ptag(63.4, 39, '3층 화염 · 연기', RED_, side='l', step=1, exit=2) + ptag(62.6, 27.5, '4층 구조대상자 1명', OR, side='l', step=1, exit=2, delay=.4)
+        e += opin(1150, 462, 'fire', '3층 화염 · 연기', RED_, side='l', step=1, exit=2) + opin(1156, 312, 'person', '4층 구조대상자 1명', OR, side='l', step=1, exit=2, delay=.7)
         # 클릭 2(방면 지정)는 화면 전체 360도 영상(town.py orb → post.py)으로 — 맨 위에 얹으려고 장을 다 만든 뒤 ORB25 에서 넣는다
         cx, cy = PX0 + 1235 * PSC, PY0 + 980 * PSC      # 현장지휘관 발밑
         e += [S(cx - 110, cy - 34, 220, 68, 'rgba(22,160,170,.26)', shape='ellipse', radius=34, stroke='#2FB4C2', sw=5, anim='pop', step=3)]
-        e += otag(1235, 792, '고정지휘 위치', TEAL, step=3, delay=.3)
+        e += opin(1235, 772, 'flag', '고정지휘 위치', TEAL, side='l', step=3, delay=.3)
         return e
     if shot == 'strategy':
         # 클릭 1: 진입조 2명이 차에서 출입구로 걸어간다 → 호스를 편 그림 → 건물 안(단면)으로 들어가 계단으로 3층까지 올라가 물을 뿌린다.
@@ -717,8 +730,8 @@ def _plates_move(shot, n):
         return ([splate('deploy')] + otag(1311, 802, '현장지휘관', side='l', exit=1) + ptag(63.4, 39, '발화층(3층)', RED_, side='l', step=1, exit=2) + ptag(62.6, 27.5, '직상층(4층)', OR, side='l', step=1, delay=.3, exit=2)
                 + [zone(1350, 720, 330, 130, '217,52,43', step=2, exit=4), zone(1085, 1000, 210, 78, '240,134,58', step=2, delay=.35, exit=4), zone(2395, 610, 232, 112, GB, step=2, delay=.7, exit=4)]
                 + [rear(1040, 940, step=2, delay=.5, anim='fade', exit=4), rear(1130, 948, step=2, delay=.6, anim='fade', exit=4)]
-                + otag(1210, 650, '① 위험구역', RED_, step=2, exit=4) + otag(1085, 850, '② 직전대기', OR, step=2, delay=.35, exit=4)
-                + otag(2395, 500, '③ 자원대기소', TEAL, step=2, delay=.7, exit=3) + [late] + otag(2380, 420, '후착 펌프차 — 대기 1단계', TEAL, step=3, delay=2.8, exit=4)
+                + opin(1210, 690, 'n1', '위험구역', RED_, side='l', step=2, exit=4) + opin(1085, 850, 'n2', '직전대기', OR, side='l', step=2, delay=.6, exit=4)
+                + opin(2395, 580, 'n3', '자원대기소', TEAL, side='l', step=2, delay=1.2, exit=3) + [late] + otag(2380, 420, '후착 펌프차 — 대기 1단계', TEAL, step=3, delay=2.8, exit=4)
                 + otag(1660, 690, '1선 펌프', OR, step=4, exit=5) + otag(1985, 535, '중요 탱크', OR, step=4, delay=.4, exit=5)
                 + [d2, ring(2252, 470, REDC, r=58, step=5, delay=.5), oimg('s-sup3.webp', 2070, 410, 222, 272, step=5, delay=.9, anim='fade', dur=.9), sig((2254, 470), (2106, 622), '#2FB4C2', step=5, delay=1.5, dur=1.0), ring(2106, 612, TEALC, r=52, step=5, delay=2.4)]
                 + lens('s-lens-tank.webp', 34, 96, 440, 400, '① 소화전 → 중요 탱크', step=5, delay=1.7, exit=6)
