@@ -1091,11 +1091,9 @@ SL = []
 SL.append(slide('cover', [
     dict(plate('front', anim='none'), id='coverbg'),
     # (흐린 지휘관을 밝히던 빛은 지휘관 조각을 새로 세우며 뺐다)
-    # 투입 직전 구조대원 2명(2026-12-26 사용자 요청): 한 명은 무전하며 건물을 보고 서 있고, 한 명은 왼쪽에서 뛰어 들어와 지휘관 옆에 선다
-    dict(img('s-rescue-back-cd.png', 988, 744, 141, 285, fit='fill', anim='fade', dur=.6, delay=.2), src='media/iso/s-rescue-back-cd.png'),
-    strip('rerun12', 325, (-160, 1051), (1172, 1051), flip=True, delay=.5, dur=2.95, walkT=.25, vanish=True),
-    # 멈추면 지휘관에게 손짓하며 보고 → 돌아서 건물을 올려다보며 살핌 → 불난 곳을 가리킴(2026-12-26 사용자 요청 「현장 위험성 평가하듯이」, cut/r17_talk.py — 앞 3.45초는 뛰어오는 동안이라 가려져 있다)
-    img('s-retalk.webp', 1030, 626, 330, 430, fit='fill', anim='fade', dur=.05, delay=3.5),
+    # 구조대원 2명이 차례로 뛰어 들어와(약 4초) 첫째는 지휘관에게 보고 → 돌아서 건물을 살핌 → 불난 곳을 가리킴, 둘째는 뒤 빈자리에서 건물을 살핀다(2026-12-26 사용자 요청 「2명으로 겹쳐 보여」 — 서로 지나치지 않고 한 동작으로 잇는다, cut/r19_in.py)
+    img('s-rescue-in.webp', 0, 626, 1360, 430, fit='fill', anim='none'),
+    img('s-retalk2.webp', 890, 626, 470, 430, fit='fill', anim='fade', dur=.02, delay=5.85),
     {'id': 'logo', 'type': 'image', 'x': 96, 'y': 70, 'w': 52, 'h': 56, 'src': '../assets/cpr-ifa-emblem.png', 'fit': 'contain', 'px': 50, 'py': 50, 'zoom': 1, 'mask': 'none', 'radius': 0, 'anim': 'fade'},
     T(162, 80, 600, 40, '인천소방학교 지휘역량강화센터', 26, '#FFFFFF', 700, anim='fade'),
     T(96, 300, 700, 44, '선착대장 자격인증 교육', 30, '#FF9A4D', 800, ls=0.04, anim='fade', delay=0.2),
@@ -1103,10 +1101,10 @@ SL.append(slide('cover', [
     S(96, 618, 96, 8, OR, shape='rect', radius=0, anim='wipe', delay=0.6),
     T(96, 652, 720, 120, '출동부터 지휘권 이양까지,<br>13개 지표를 현장 순서대로', 36, '#E6E9F2', 700, lh=1.4, delay=0.7),
     T(96, 930, 700, 40, '대상 선착대장(소방위)　·　120분', 26, '#E6E9F2', 600, anim='fade', delay=0.9),
-    dict(img('s-cmdr-listen.webp', 1181, 718, 282, 350, fit='fill', anim='fade', dur=.5, delay=.1), id='covercmdr'),      # 보고를 듣고 건물을 가리키는 지휘관(고화질 뒷모습, cut/r16_cmdr.py · r17_talk.py)
+    dict(img('s-cmdr-listen2.webp', 1181, 718, 282, 350, fit='fill', anim='fade', dur=.5, delay=.1), id='covercmdr'),      # 보고를 듣고 건물을 가리키는 지휘관(고화질 뒷모습, cut/r16_cmdr.py · r17_talk.py)
     # 들것 운반(2026-12-26 사용자 요청 · 미니어처 레퍼런스): 구급대원 2명이 오른쪽에서 걸어 들어와 선다. 환자 발이 가는 쪽(평지 이송). 띠 = cut/r7_carry.py
     dict(img('s-carry8.webp', 1368, 716, 546, 316, fit='fill', anim='path'), path='M 2231.0 874.0 L 1641.0 874.0', ease='linear', walk=True, sheet=8, walkT=.55, delay=.8, dur=4.8),
-], '[시간] 1분 · 클릭 없음\n장이 열리면 구급대원 2명이 들것으로 환자를 옮기며 오른쪽에서 걸어 들어와 멈춘다(약 6초). 구조대원 1명은 왼쪽에서 뛰어 들어와, 무전하는 구조대원과 나란히 지휘관 옆에 선다(투입 직전).\n표지 그림(사용자가 만든 생성 그림 · 미니어처 그림체)이 천천히 다가오고, 3층 불빛 · 연기 · 경광등이 움직인다: 펌프차와 물탱크차가 화재가 난 4층 빌라 앞에 막 도착한 장면 — 오늘 교육 전체가 이 한 현장을 따라간다.\n"오늘은 실기평가표 13개 지표를, 출동하는 순간부터 지휘권을 넘겨줄 때까지 현장 순서대로 따라가 보겠습니다."\n[출처] 장면은 교육용 가상 장면이다(코드로 그린 3D 모형, 축척 아님). 차량 색 · 대원 복장은 「소방 레퍼런스」 교안 기준.', '1분', '도입', bg={'fill': '#E8EDF3', 'off': True}))
+], '[시간] 1분 · 클릭 없음\n장이 열리면 구급대원 2명이 들것으로 환자를 옮기며 오른쪽에서 걸어 들어와 멈춘다(약 6초). 구조대원 2명은 왼쪽에서 차례로 뛰어 들어온다(투입 직전).\n표지 그림(사용자가 만든 생성 그림 · 미니어처 그림체)이 천천히 다가오고, 3층 불빛 · 연기 · 경광등이 움직인다: 펌프차와 물탱크차가 화재가 난 4층 빌라 앞에 막 도착한 장면 — 오늘 교육 전체가 이 한 현장을 따라간다.\n"오늘은 실기평가표 13개 지표를, 출동하는 순간부터 지휘권을 넘겨줄 때까지 현장 순서대로 따라가 보겠습니다."\n[출처] 장면은 교육용 가상 장면이다(코드로 그린 3D 모형, 축척 아님). 차량 색 · 대원 복장은 「소방 레퍼런스」 교안 기준.', '1분', '도입', bg={'fill': '#E8EDF3', 'off': True}))
 
 # 첫 질문
 SL.append(slide('ask', bleed('cmd', (56, 32, 884, 1016)) + head('도입', '평가관은 20분 동안 무엇을 보는가') + [
@@ -1515,19 +1513,47 @@ def recap():
     q = band('평가표는 외우는 표가 아니라, 현장에서 일어나는 순서다', 6); q['delay'] = 1.7; q['y'] = 932; return e + [q]
 SL.append(slide('flow', recap(), '[시간] 2분 · 클릭 6번\n(클릭) 출동 중 7점 → (클릭) 도착 20점(누적 27) → (클릭) 대응 49점(누적 76) → (클릭) 소통 · 이양 14점(누적 90) → (클릭) 질의응답 10점(100). (클릭) 다섯 장면이 한 장으로 모이고 띠가 나온다.\n"오늘 본 현장을 처음부터 되감아 봅니다. 아래 길이 100점이고, 펌프차가 나아간 만큼이 여러분이 지나온 점수입니다. 주황 칸 넷이 주요행동지표입니다."\n[그림] 앞 장들의 현장 그림 · 드론 추적 영상, 펌프차 옆모습은 3D 모형(town/truck_side.py). 길의 길이 = 배점 비율이며 시간 비율이 아니다.\n[출처] 선착대장 실기평가표 해설집의 지표 순서와 배점.', '2분', SECE))
 
-els = head('정리', '오늘 가져갈 세 가지')
-K3 = [('말해야 점수다', '평가관은 무전 음성으로 관찰한다. 판단은 무전으로 말한다.'),
-      ('별표 넷을 먼저', '최초 상황평가 및 보고 · 전술 우선순위 · 임무 지시와 진행 관리 · 인명구조와 대원 안전.'),
-      ('순서를 익힌다', '출동 → 선언 → 평가 · 보고 → 전략 → 대응 → 소통 → 이양. 20분은 짧다.')]
-y = 250
-for k, (a, b) in enumerate(K3):
-    els.append(S(96, y, 1728, 196, CARD, shape='round', radius=16, stroke=LINE, sw=2, step=k + 1))
-    els.append(S(128, y + 48, 100, 100, INK, str(k + 1), 54, '#FFFFFF', shape='ellipse', radius=50, step=k + 1))
-    els.append(T(264, y + 32, 1500, 60, a, 44, INK, 800, step=k + 1))
-    els.append(T(264, y + 104, 1520, 70, b, 32, SUB, 600, lh=1.4, ls=-0.02, step=k + 1))
-    y += 220
-els.append(band('70점 이상, 그리고 주요행동지표에 최저점 없이', 4))
-SL.append(slide('keep3', els, '[시간] 2분 · 클릭 4번\n(클릭) 말해야 점수다. (클릭) 별표 넷을 먼저. (클릭) 순서를 익힌다. (클릭) 띠 — 합격기준을 다시 한 번.\n질문을 받고 마친다.\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 평가방법 · 합격기준.', '2분', SECE))
+# 52쪽(2026-12-26 사용자 요청 「52페이지도 51페이지처럼」): 세 가지를 글 카드 대신 장면으로 — ① 무전이 평가관 칸으로 날아가 기록됨 ② 현장에 별표 넷이 하나씩 켜짐 ③ 펌프차가 일곱 순서를 지나감 → 세 장면이 한 장으로 모이고 합격선 70점
+K3 = [('말해야<br>점수다', '평가관은 무전 음성으로 관찰한다. 판단은 무전으로 말한다.'),
+      ('별표 넷을<br>먼저', '최초 상황평가 및 보고 · 전술 우선순위 · 임무 지시와 진행 관리 · 인명구조와 대원 안전.'),
+      ('순서를<br>익힌다', '출동 → 선언 → 평가 · 보고 → 전략 → 대응 → 소통 → 이양. 20분은 짧다.')]
+def keep3():
+    L, tw = PXL + 28, PWD - 56; COLS = [GCOL[1], OR, GCOL[0]]; h5 = 1456 * 941 / 1672; Y5 = 70
+    sf = lambda x, y: ((x - PX0) / PSC, (y - PY0) / PSC)
+    e = [S(0, 0, 1920, 1080, '#CDD1FD', shape='rect', radius=0, anim='none', exit=2), img('g-evalroom3.jpg', 0, Y5, 1456, h5, anim='none', exit=2)]
+    # ① 말해야 점수다: 무전 말풍선 → 신호가 벽 너머 평가관 셋에게 → 기록 표시
+    k1 = dict(step=1, exit=2); RD = (322, Y5 + 338)
+    e += [S(60, 40, 640, 92, 'rgba(11,17,33,.94)', shape='round', radius=12, stroke=TEAL, sw=3, anim='pop', dur=.45, delay=.3, **k1), T(84, 64, 600, 44, '"3층 화염, 4층 창가에 구조대상자"', 32, '#FFFFFF', 800, lh=1.4, ls=-0.03, anim='mask', dur=.9, delay=.5, **k1), S(RD[0] - 2, 130, 4, RD[1] - 172, TEAL, shape='rect', radius=0, anim='fade', delay=.35, **k1), ring(*sf(*RD), TEALC, r=44, delay=.3, **k1)]
+    for m, (x, xc) in enumerate(((782, 842), (1030, 1024), (1232, 1202))):
+        to = (x, Y5 + 370); e += [dict(sig(sf(*RD), sf(*to), '#2FB4C2', dur=1.1, delay=round(1.3 + .25 * m, 2), **k1), exitAnim='fade'), S(xc - 34, Y5 + 184, 68, 68, OR, '✓', 42, '#FFFFFF', shape='ellipse', radius=34, stroke='#FFFFFF', sw=3, anim='pop', dur=.45, delay=round(2.5 + .3 * m, 2), **k1)]
+    e.append(S(330, 930, 800, 64, NAVY, '화면 너머 평가관은 들은 것만 적는다', 32, '#FFFFFF', radius=8, anim='wipe', delay=3.4, **k1))
+    # ② 별표 넷
+    k2 = dict(step=2, exit=3); q = splate('cmd', 2); q.update(dur=.9, exit=3); e.append(q)
+    for m, (x, y, tx, sd, cl) in enumerate(((872, 622, '★ 최초 상황평가 및 보고', 'l', TEALC), (798, 246, '★ 전술 우선순위', 'l', REDC), (1160, 640, '★ 임무 지시 · 진행상황 관리', None, TEALC), (838, 548, '★ 인명구조 · 대원 안전', 'l', REDC))):
+        e += tagat(x, y, tx, OR, fs=30, side=sd, delay=round(.7 + .75 * m, 2), **k2) + [ring(*sf(x, y), '232,89,12', r=40, delay=round(.7 + .75 * m, 2), **k2)]
+    e.append(S(330, 930, 800, 64, NAVY, '4개 × 10점 = 40점 — 여기서 합격이 갈린다', 32, '#FFFFFF', radius=8, anim='wipe', delay=4.0, **k2))
+    # ③ 순서: 펌프차가 일곱 자리를 지나가며 불이 켜진다
+    k3 = dict(step=3, exit=4); e += [img('v-follow.jpg', -232, 0, 1920, 1080, vsrc='media/firstin-v-follow.mp4', step=3, anim='fade', dur=.8), S(24, 800, 1412, 214, 'rgba(11,17,33,.90)', shape='round', radius=14, anim='fade', **k3), S(60, 936, 1340, 10, 'rgba(255,255,255,.22)', shape='round', radius=5, anim='fade', **k3), S(60, 936, 1340, 10, OR, shape='round', radius=5, anim='wipe', dur=5.6, delay=.8, ease='linear', **k3)]
+    for m, a in enumerate(('출동', '선언', '평가 · 보고', '전략', '대응', '소통', '이양')):
+        x = 120 + 203 * m; d = round(.8 + 5.6 * (x - 60) / 1340, 2); e += [S(x - 17, 924, 34, 34, '#2A3654', shape='ellipse', radius=17, stroke='rgba(255,255,255,.4)', sw=3, anim='fade', **k3), S(x - 17, 924, 34, 34, OR, shape='ellipse', radius=17, stroke='#FFFFFF', sw=3, anim='pop', dur=.4, delay=d, **k3), T(x - 100, 962, 200, 44, a, 30, '#FFFFFF', 800, 'center', lh=1.35, ls=-0.03, anim='rise', dur=.45, delay=d, **k3)]
+    e.append(dict(img('s-pump-side.png', 1338 - 95, 936 - 94, 190, 98, anim='path', dur=5.4, delay=.6, ease='linear', **k3), path='M -120 891 L 1338 891', fx=[{'t': 'beacon', 'x': 86, 'y': 18, 'r': 34, 'c': 'red', 'a': .75, 's': 1, 'd': .7}, {'t': 'beacon', 'x': 86, 'y': 18, 'r': 8, 'c': 'white', 'a': .9, 's': 1, 'd': .7}]))
+    # 오른쪽 판(51쪽과 같은 자리)
+    e += [S(1456, 0, 464, 1080, '#14161D', shape='rect', radius=0, anim='none'), S(PXL, 24, PWD, 1032, NAVY, shape='round', radius=14, stroke='rgba(255,255,255,.16)', sw=2, anim='none'), T(L, 42, tw, 36, '정리', 26, '#FFA45C', 800, anim='none'), T(L, 78, tw, 56, '오늘 가져갈 세 가지', 38, '#FFFFFF', 800, ls=-0.04, lh=1.3, anim='none'), S(L, 146, tw, 2, 'rgba(255,255,255,.20)', shape='rect', radius=0, anim='none'),
+          T(L, 190, tw, 260, '교안을 덮어도<br>이 셋만 남으면<br>됩니다', 46, '#FFFFFF', 800, lh=1.4, ls=-0.03, anim='none', exit=1)]
+    for k, (a, b) in enumerate(K3):
+        c = dict(step=k + 1, exit=k + 2) if k < 2 else dict(step=3); e += [T(L, 176, tw, 190, str(k + 1), 170, ('#4FC3CF', '#FF8A3D', '#8FB4E8')[k], 800, lh=1.0, ls=-0.04, anim='mask', dur=.6, **c), T(L, 384, tw, 170, a, 62, '#FFFFFF', 800, lh=1.25, ls=-0.04, anim='mask', dur=.6, delay=.15, **c), S(L, 564, 72, 6, COLS[k], shape='rect', radius=0, anim='wipe', delay=.3, **c), T(L, 596, tw, 260, b, 30, '#D6DDEA', 600, lh=1.55, ls=-0.025, anim='rise', delay=.4, **c)]
+    for k in range(3): e += [S(L + k * 132, 1000, 120, 10, 'rgba(255,255,255,.16)', shape='round', radius=5, anim='none'), S(L + k * 132, 1000, 120, 10, COLS[k], shape='round', radius=5, anim='wipe', dur=.6, step=k + 1)]
+    # 마지막 클릭: 세 장면이 한 장으로 + 합격선
+    c = dict(step=4); e += [S(0, 0, 1920, 1080, '#0B1121', shape='rect', radius=0, anim='fade', dur=.6, **c), T(96, 46, 1100, 40, '정리', 28, '#FFA45C', 800, anim='fade', delay=.3, **c), T(96, 84, 1700, 76, '오늘 가져갈 세 가지', 48, INK, 800, lh=1.3, ls=-0.03, anim='fade', delay=.3, **c)]
+    for k, (n, qx, qy, z) in enumerate((('g-evalroom3.jpg', 6, 36, 1.7), ('g-cmd-w-f-i-c6.jpg', 68, 30, 1.35), ('v-follow.jpg', 36, 40, 1.3))):
+        x = 96 + 584 * k; d = round(.45 + .15 * k, 2); g = img(n, x, 186, 560, 300, fit='cover', px=qx, py=qy, radius=12, anim='zoom', dur=.7, delay=d, **c); g['zoom'] = z
+        e += [g, S(x, 498, 560, 112, CARD, shape='round', radius=12, stroke=COLS[k], sw=3, anim='rise', dur=.5, delay=d + .15, **c), S(x + 24, 522, 64, 64, COLS[k], str(k + 1), 38, '#FFFFFF', shape='ellipse', radius=32, anim='pop', dur=.4, delay=d + .3, **c), T(x + 112, 498, 430, 112, K3[k][0].replace('<br>', ' '), 44, '#FFFFFF', 800, lh=1.3, ls=-0.03, valign='middle', anim='rise', dur=.5, delay=d + .25, **c)]
+    B0, BW, BY = 96, 1728, 760; m7 = B0 + BW * .7
+    e += [T(96, 652, 700, 48, '합격선', 34, INK, 800, lh=1.35, anim='fade', delay=1.2, **c), S(B0, BY, BW, 56, 'rgba(255,255,255,.12)', shape='round', radius=10, anim='fade', delay=1.2, **c), S(B0, BY, BW * .7, 56, GCOL[0], shape='round', radius=10, anim='wipe', dur=1.2, delay=1.4, **c), S(m7, BY, BW * .3, 56, TEAL, '합격 구간', 28, '#FFFFFF', shape='round', radius=10, anim='wipe', dur=.6, delay=2.5, **c), S(m7 - 4, BY - 26, 8, 108, '#FF8A3D', shape='rect', radius=0, anim='drop', dur=.4, delay=2.4, **c),
+          T(m7 - 200, BY - 92, 400, 60, '70점', 48, '#FF8A3D', 800, 'center', lh=1.25, anim='pop', dur=.4, delay=2.5, **c), T(96, 826, 100, 36, '0', 26, SUB, 700, anim='fade', delay=1.3, **c), T(1724, 826, 100, 36, '100', 26, SUB, 700, 'right', anim='fade', delay=1.3, **c)]
+    q = band('70점 이상, 그리고 주요행동지표에 최저점 없이', 4); q['delay'] = 3.0; q['y'] = 924; return e + [q]
+els = keep3()
+SL.append(slide('keep3', els, '[시간] 2분 · 클릭 4번\n(클릭) 말해야 점수다 — 무전이 평가관 칸으로 날아가 기록된다. (클릭) 별표 넷을 먼저 — 현장에서 하나씩 켜진다. (클릭) 순서를 익힌다 — 펌프차가 일곱 자리를 지나간다(약 6초). (클릭) 세 장면이 한 장으로 모이고 합격선 70점과 띠.\n무전 말풍선은 교육용 예시 문장이다.\n질문을 받고 마친다.\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 평가방법 · 합격기준.', '2분', SECE))
 
 # ───────────────────────── 저장 ─────────────────────────
 now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
@@ -1538,7 +1564,7 @@ deck = {'app': 'taestep', 'v': 1, 'id': NAME, 'title': '실기평가표 해설',
 # ── 이론 · 해설 장을 어두운 현장 그림 바탕으로(2026-12-25 사용자 요청 "바탕 그림도 보이게 · 레퍼런스의 더 효과적인 모션") ──
 TXC = {INK: '#FFFFFF', SUB: '#D3DCEC', MUTE: '#A9B7D0', TEAL: '#7ADCE6', OR: '#FF9A4D', RED: '#FF7A6B', BLU: '#8FB4F0', '#7A5AC2': '#BBA2F2', '#55627A': '#B4BFD3', '#5C7CA8': '#8FB4F0'}
 LIGHT = ('#E9EDF3', '#E3E8EF', '#CBD3DE', '#DCE2EA', '#C5CDD9', '#B9C2D0', LINE)
-BGP = dict(stage3='street-w-f', time30='cmd-w-f', four='entry-w-f', bar100='street-w-f', table13='cmd-w-f', tier='entry-w-f', keep3='after-f')
+BGP = dict(stage3='street-w-f', time30='cmd-w-f', four='entry-w-f', bar100='street-w-f', table13='cmd-w-f', tier='entry-w-f')
 BGP['break'] = 'after-f'
 
 

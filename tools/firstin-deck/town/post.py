@@ -16,9 +16,11 @@ def ff(*a): r = subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *a]); asse
 seq = list(range(n)); PAD = 3
 if MODE in ('loop', 'orb'): seq = [(i % n) for i in range(-PAD, n + PAD)]
 for k, i in enumerate(seq if not RE and MODE != 'orb' else []): os.symlink(os.path.abspath('%s/%s_%04d.jpg' % (D, MODE, i)), '%s/a%04d.jpg' % (T, k))
-UP = 60 if MODE == 'orb' else R
-if not RE and MODE != 'orb': ff('-framerate', str(fps), '-i', T + '/a%04d.jpg', '-vf', 'minterpolate=fps=%d:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,scale=%d:%d:flags=lanczos,unsharp=5:5:.55' % (UP, W, H), '-q:v', '2', T + '/b%05d.jpg')
-B = sorted(glob.glob(T + '/b*.jpg')); k = UP / fps; B = B[int(PAD * k):int((PAD + n) * k)] if MODE in ('loop', 'orb') and B else B; print('이은 장', len(B))
+UP = 60 if MODE == 'orb' else R; RAW = MODE in ('loop', 'arr') and fps == R      # 초당 30장을 다 그린 고화질 판은 잇지 않고 그대로 쓴다
+if not RE and MODE != 'orb' and not RAW: ff('-framerate', str(fps), '-i', T + '/a%04d.jpg', '-vf', 'minterpolate=fps=%d:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,scale=%d:%d:flags=lanczos,unsharp=5:5:.55' % (UP, W, H), '-q:v', '2', T + '/b%05d.jpg')
+B = sorted(glob.glob(T + '/b*.jpg')); k = UP / fps; B = B[int(PAD * k):int((PAD + n) * k)] if MODE in ('loop', 'orb') and B else B
+if RAW: B = ['%s/%s_%04d.jpg' % (D, MODE, i) for i in range(n)]
+print('이은 장', len(B))
 NAME = dict(pump='펌프차', tank='물탱크차', amb='구급차')
 def pill(d, x, y, t, col=(255, 164, 92), fs=30, stem=34):
     f = F(fs, 'Bold'); w = d.textlength(t, font=f) + 40; h = fs + 24; x0 = max(12, min(W - w - 12, x - w / 2)); y0 = y - stem - h
@@ -27,11 +29,15 @@ def pill(d, x, y, t, col=(255, 164, 92), fs=30, stem=34):
     d.rounded_rectangle((x0, y0, x0 + w, y0 + h), 8, fill=(10, 17, 38, 225)); d.rectangle((x0, y0 + 6, x0 + 6, y0 + h - 6), fill=col + (255,)); d.text((x0 + 22, y0 + h / 2), t, font=f, fill=(255, 255, 255, 255), anchor='lm')
 def pos(key, q):
     p = J['pos']; i = int(math.floor(q)); a, b = p[str(i % n)][key], p[str((i + 1) % n if MODE == 'loop' else min(n - 1, i + 1))][key]; u = q - i; return [a[j] + (b[j] - a[j]) * u for j in range(3)]
+def bloom(b):
+    """밝은 불빛이 은은하게 번지고 가장자리가 살짝 어두워진다(고화질 판)"""
+    a = cv2.resize(cv2.imread(b), (W, H), interpolation=cv2.INTER_LANCZOS4).astype(np.float32); hi = np.clip(a - 175, 0, 80) * (a.max(2, keepdims=True) > 215); q = cv2.resize(hi, (W // 4, H // 4), interpolation=cv2.INTER_AREA); g = cv2.resize(cv2.GaussianBlur(q, (0, 0), 3) * .55 + cv2.GaussianBlur(q, (0, 0), 12) * .8, (W, H))
+    a = cv2.addWeighted(a, 1.18, cv2.GaussianBlur(a, (0, 0), 1.1), -.18, 0); y, x = np.mgrid[-1:1:H * 1j, -1:1:W * 1j]; v = 1 - .16 * np.clip((x * x + y * y) - .7, 0, 1)[..., None]; return Image.fromarray(np.clip((a + g) * v, 0, 255).astype(np.uint8)[..., ::-1])
 out = 0
 def write(im): global out; im.convert('RGB').save(T + '/c%05d.jpg' % out, quality=95); out += 1
 if MODE in ('loop', 'arr'):
     for i, b in enumerate(B):
-        im = Image.open(b).convert('RGBA'); L = Image.new('RGBA', im.size); d = ImageDraw.Draw(L)
+        im = (bloom(b) if RAW else Image.open(b)).convert('RGBA'); L = Image.new('RGBA', im.size); d = ImageDraw.Draw(L)
         for c in ('pump', 'tank', 'amb'):
             x, y, z = pos(c, min(n - 1.001, i / k) if MODE == 'arr' else i / k)
             if z > 0 and .11 < x < .86 and .06 < y < 1.0: pill(d, x * W, y * H + 6 + (1.25 * 31 / 36 * W * .85 / z if c == 'amb' else 0), NAME[c], (255, 106, 26) if c != 'amb' else (198, 224, 17))
@@ -84,5 +90,6 @@ else:
         d.ellipse((dx - 15, dy - 15, dx + 15, dy + 15), fill=(255, 255, 255, 255)); d.ellipse((dx - 9, dy - 9, dx + 9, dy + 9), fill=(255, 106, 26, 255)); d.text((X, Y - 206), '드론 위치', font=F(28, 'Bold'), fill=(255, 255, 255, 255), anchor='mm', stroke_width=3, stroke_fill=(10, 17, 38, 220))
         write(Image.alpha_composite(im, L))
     if 'UPTO' in os.environ: sys.exit()
+if os.environ.get("NOSAVE"): sys.exit()
 o = M + 'firstin-v-%s' % OUTN; ff('-framerate', str(R), '-i', T + '/c%05d.jpg', '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-maxrate', '2600k', '-bufsize', '5200k', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', o + '.mp4')
 shutil.copy(T + '/c00000.jpg', o + '.jpg'); print(OUTN, out, os.path.getsize(o + '.mp4') // 1024, 'KB')
