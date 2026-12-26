@@ -9,7 +9,7 @@ def L(pre, s, suf=".jpg"): return [(pre + a.split("=")[0] + suf, a.split("=")[1]
 G = "firstin-g-"; P = "firstin-s-"
 DAY1 = L(G, "street-n=빈 거리 / road2=출동 길 / enroute2=출동 중 / arrive-n=현장 도착 / arrive2-n=도착 · 지휘관 하차 / cmd0-n=지휘관 없는 판 / cmd-n=지휘 · 무전 / assign-n=임무 지시")
 DAY2 = L(G, "request-n=추가 차량 도착 / deploy-n=차량 배치 / entry-n=호스 끌고 진입 / cutz2-n=건물 속이 보이는 판 / rescue-n=구조 뒤 / handover-n=지휘권 이양 ① / handover2-n=지휘권 이양 ② / after-n=진압 뒤 정리")
-DUSK1 = L(G, "street-n-d=빈 거리 / road2-d=출동 길 / enroute2-d=출동 중 ① / enroute3-d=출동 중 ② / arrive2-n-d=현장 도착 / cmd0-nw-d=지휘관 없는 판 / cmd-n-d=지휘 · 무전 / assign-nw-d=임무 지시")
+DUSK1 = L(G, "street-n-d=빈 거리 / road2-d=출동 길 / enroute2-d=출동 중 ① / enroute3-e=출동 중 ② / arrive2-n-d=현장 도착 / cmd0-nw-d=지휘관 없는 판 / cmd-n-d=지휘 · 무전 / assign-nw-d=임무 지시")
 DUSK2 = L(G, "request-nw-d=추가 차량 도착 / deploy-nw-d=차량 배치 / entry-n-d=호스 끌고 진입 / cutz2-n-d=건물 속이 보이는 판 / rescue-n-d=구조 뒤 / handover-n-d=지휘권 이양 / after-n-d=진압 뒤 정리 / roof-r-d=옥상 구조대상자")
 DUSK3 = L(G, "front-d=표지 · 정면 / cmd-d=지휘 · 가까이 / entry-d=진입 · 가까이 / handover-d=이양 · 가까이 / entry-nw-d=진입 · 넓게 / street-w-f-d=빈 거리 · 넓게 / cmd-w-f-d=지휘 · 넓게 / entry-w-f-d=진입 · 옆길까지")
 EVE1 = L(G, "street-n-h=빈 거리 / arrive2-n-h=현장 도착 / cmd0-nw-h=지휘관 없는 판 / cmd-n-i=지휘 · 무전 / assign-nw-h=임무 지시 / request2-nw-h=추가 차량 도착 / deploy2-nw-h=차량 배치 / entry-n-i=호스 끌고 진입")
@@ -25,14 +25,14 @@ FIGD = L(C, "cmdr-front-cd=지휘관 / crew-front-cd=진압대원 / rescue-front
 WALK = L(C, "walk-cmdr-c=지휘관 / walk-crew-c=진압대원 / walk-rescue-c=구조대원", ".png") + L(P, "re=구조 · 옆 / en=진입 · 옆 / climb=계단 오르기", ".png")
 WALKD = L(C, "walk-cmdr-cd=지휘관 / walk-crew-cd=진압대원 / walk-rescue-cd=구조대원", ".png") + L(P, "re-d=구조 · 옆 / en-d=진입 · 옆", ".png")
 CAR = L(P, "ev=전기차 / amb2-dl=구급차 · 저녁", ".png") + L(C, "pump-ed=펌프차 · 저녁 / tank-ed=물탱크 · 저녁", ".png") + L(P, "van-dl=지휘차 · 저녁 / tent-d=임시의료소", ".png") + L(C, "lz-ed=드론 이착륙장", ".png") + L(P, "ladder=복식사다리", ".png") + [("firstin-o-amb.png", "구급차 · 받침"), ("iso/s-drone2-c.png", "조명 드론")]
-LENS = [(P + a, b) for a, b in [("lens-ev.jpg", "전기차 확대"), ("lens-ladder.jpg", "사다리 확대"), ("lens-pump.webp", "방수구 확대"), ("lens-tank.webp", "급수 확대"), ("lit-cmd.webp", "조명 · 지휘관"),
+LENS = [(P + a, b) for a, b in [("lens-ev.jpg", "전기차 확대"), ("lens-ladder.jpg", "사다리 확대"), ("lens-pump-b.webp", "방수구 확대"), ("lens-tank.webp", "급수 확대"), ("lit-cmd.webp", "조명 · 지휘관"),
         ("lit-entry.webp", "조명 · 출입구"), ("lit-hand.webp", "조명 · 이양"), ("lit-resc.webp", "조명 · 구조"), ("lit-roof.webp", "조명 · 옥상")]] + [("firstin-g-entry-top-n.png", "건물 윗부분")]
 MOVE = L(P, "flamev=큰 불꽃 / smokev=검은 연기 / waterb=굵은 물줄기 / water=가는 물줄기 / sup2=급수 호스 ① / sup3=급수 호스 ② / debris=떨어지는 물체 / spot=드론 조명 / orbit3=드론 한 바퀴 / monl=드론 영상 화면", ".webp")
-NEW = [("iso/mci-goal-02.webp", "지휘소 · 상황판"), ("iso/mci-goal-01.webp", "의료소 · 부드러운 끝"), ("iso/mci-goal-03.webp", "분류 구역 · 부드러운 끝"), ("firstin-s-lens-atk.webp", "방수조 확대"),      # 2026-12-26 에 들어온 것
+NEW = [("iso/mci-goal-02.webp", "지휘소 · 상황판"), ("iso/mci-goal-01.webp", "의료소 · 부드러운 끝"), ("iso/mci-goal-03.webp", "분류 구역 · 부드러운 끝"), ("firstin-s-lens-atk-b.webp", "방수조 확대"),      # 2026-12-26 에 들어온 것
        ("firstin-s-roomfire.webp", "방 전체 불길"), ("firstin-s-winfire2f.webp", "창문 불길"), ("firstin-s-plume.webp", "굵은 연기 기둥"), ("firstin-v-follow.jpg", "출동 차량 줄 · 따라가기")]
 ICON = [("tongje-icp-icon-%d.png" % (i + 1), n) for i, n in enumerate(["상황조사반", "현장지휘반", "안전관리반", "구급지휘반", "통신지원반", "자원지원반", "급수관리반"])] + [("tongje-icp-star.png", "별 · 노랑"), ("tongje-icp-star-b.png", "별 · 주황"), ("tongje-ic-30.png", "펌프차"), ("tongje-ic-29.png", "구급차"), ("mci-amb3d.png", "구급차 · 흰색")]
 MENU = [("deck", "교안"), ("drone", "드론"), ("doc", "문서"), ("indoor", "지도"), ("ictc", "센터"), ("send", "전송"), ("library", "자료실"), ("note", "회의"), ("skins", "스킨"), ("home", "홈")]
-VID = [("firstin-cover.mp4", 5), ("firstin-cover-c.mp4", 5), ("firstin-cover-d.mp4", 5), ("mbrief/opening-icc-fire.mp4", 7), ("firstin-v-povgo.mp4", 1), ("firstin-v-povarr.mp4", 6)]
+VID = [("firstin-cover.mp4", 5), ("firstin-cover-c.mp4", 5), ("firstin-cover-d.mp4", 5), ("mbrief/opening-icc-fire.mp4", 7), ("firstin-v-povgo-b.mp4", 1), ("firstin-v-povarr-b.mp4", 6)]
 def t(src, ext=None):
     b = os.path.basename(src); n, e = b.rsplit(".", 1); return "media/iso/t-" + n + "." + (ext or ("jpg" if e == "jpg" else "webp"))
 def one(a):
@@ -62,5 +62,5 @@ if __name__ == "__main__":
     for s, at in VID:
         o = "taestep/" + t(s, "mp4")
         if os.path.exists(o): continue
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", MM + s, "-an", "-vf", "scale=848:-2", "-r", "24", "-c:v", "libx264", "-preset", "slow", "-crf", "31", "-pix_fmt", "yuv420p", "-movflags", "+faststart", o], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", MM + s, "-an", "-vf", "scale=960:-2", "-r", "24", "-c:v", "libx264", "-preset", "slow", "-crf", "31", "-pix_fmt", "yuv420p", "-movflags", "+faststart", o], check=True)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(at), "-i", o, "-frames:v", "1", "-q:v", "3", o[:-4] + "-p.jpg"], check=True)

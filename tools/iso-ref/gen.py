@@ -600,9 +600,9 @@ def r_pov(n, total):
     els = base(n, total, "08 운전실 시점", "운전실에서 본 여섯 컷 — 출동부터 현장 도착까지"); cw, ch, g = 553.3, 306, 20
     c = [(a, b) for a, b, _ in cells(AP.POV)] + [(AP.t("firstin-o-cab.png"), "운전실 앞 유리 틀")]
     for i, (s, nm) in enumerate(c): els += pic("g", 110 + (i % 3) * (cw + g), 232 + (i // 3) * (ch + g), cw, ch, s, nm, delay=0.05 * i, fit="contain" if "cab" in s else "cover")
-    for i, (s, nm) in ((4, ("firstin-v-povgo.mp4", "영상 · 달리는 길")), (5, ("firstin-v-povarr.mp4", "영상 · 현장 도착"))): els += vid("v", 110 + (i % 3) * (cw + g), 232 + (i // 3) * (ch + g), cw, ch, s, nm, i)
+    for i, (s, nm) in ((4, ("firstin-v-povgo-b.mp4", "영상 · 달리는 길")), (5, ("firstin-v-povarr-b.mp4", "영상 · 현장 도착"))): els += vid("v", 110 + (i % 3) * (cw + g), 232 + (i // 3) * (ch + g), cw, ch, s, nm, i)
     els += D.band("b", "앞 유리 틀은 한 장, 바깥 풍경만 바꾼다 — 그래서 달리는 것처럼 보인다", 1)
-    return D.slide("r-pov", els, D.light_bg(n), org(AP.POV) + " · 운전실 앞 유리 틀 = firstin-o-cab.png · 달리는 길 = firstin-v-povgo.mp4(반복) · 현장 도착 = firstin-v-povarr.mp4(원래는 한 번 재생).\n[화면] 영상 두 칸은 저절로 돌고 소리가 없다.")
+    return D.slide("r-pov", els, D.light_bg(n), org(AP.POV) + " · 운전실 앞 유리 틀 = firstin-o-cab.png · 달리는 길 = firstin-v-povgo-b.mp4(반복) · 현장 도착 = firstin-v-povarr-b.mp4(원래는 한 번 재생).\n[화면] 영상 두 칸은 저절로 돌고 소리가 없다.")
 @D.add
 def r_vid(n, total):
     els = base(n, total, "08 영상", "움직이는 표지 · 장면 다섯 — 카메라가 돌고, 불길이 인다"); cw, ch, g = 553.3, 306, 20
