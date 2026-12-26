@@ -22,13 +22,15 @@ for n in ('pov1', 'pov2', 'pov3'):
     CAR[n] = sorted(L, key=lambda t: -t[3])
     # 하늘: 멀어서 움직이지 않는다. 전깃줄 · 집은 앞쪽
     h = cv2.cvtColor(a, cv2.COLOR_BGR2HSV); m = ((h[..., 0] > 112) & (h[..., 0] < 168) & (h[..., 1] > 95) & (h[..., 2] > 60)).astype(np.uint8); m[int(285 * SC):] = 0
-    if n == 'pov2': m[int(70 * SC):int(226 * SC), int(372 * SC):int(522 * SC)] = 1
+    if n == 'pov2': m[int(70 * SC):int(190 * SC), int(372 * SC):int(522 * SC)] = 1; m[int(190 * SC):int(226 * SC), int(372 * SC):int(420 * SC)] = 1      # 연기 자리만(옆집 지붕까지 덮으면 지붕 조각이 하늘에 뜬다)
     m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3))); f = a.copy(); fill = np.float32([np.median(a[y][m[y] > 0], 0) if m[y].sum() > 60 else (np.nan,) * 3 for y in range(H)]); ok = np.nonzero(~np.isnan(fill[:, 0]))[0]; fill = np.stack([np.interp(np.arange(H), ok, fill[ok, j]) for j in range(3)], 1); fill = cv2.GaussianBlur(fill.reshape(H, 1, 3), (1, 61), 0).reshape(H, 3)
     a_ = cv2.GaussianBlur(cv2.morphologyEx(a, cv2.MORPH_CLOSE, np.ones((17, 17))), (0, 0), 3) if n != 'pov2' else cv2.morphologyEx(a, cv2.MORPH_CLOSE, np.ones((9, 9)))      # 끊긴 전깃줄을 하늘에서 지운다
     k = cv2.GaussianBlur(cv2.erode(cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((31, 31))) if n != 'pov2' else m, np.ones((13, 13))).astype(np.float32), (0, 0), 5); w = np.clip(k * 1.0, 0, 1)[..., None]; smooth = cv2.GaussianBlur(a_.astype(np.float32) * w, (0, 0), 14) / np.maximum(cv2.GaussianBlur(w[..., 0], (0, 0), 14), 1e-3)[..., None]; near = np.clip(cv2.GaussianBlur(w[..., 0], (0, 0), 14) * 3, 0, 1)[..., None]
+    if n != 'pov3':      # 가로등 · 전봇대 · 전깃줄이 선 왼쪽 하늘은 색만 남긴다(불빛이 하늘에 떠 있지 않게)
+        q = (np.clip((np.interp(gy, [0, 320, 345, 385, 400], [748, 748, 782, 782, 757]) - gx) / 14, 0, 1) if n == 'pov2' else np.clip((1000 - gx) / 160, 0, 1))[..., None].astype(np.float32); w = w * (1 - q); smooth = smooth * (1 - q) + fill[:, None] * q
     base = fill[:, None] * (1 - near) + smooth * near; SKY[n] = (a_ * w + base * (1 - w)).astype(np.float32)
     if n == 'pov3':      # 빌라와 옆으로 흐르는 연기를 뺀 배경
-        for x0, y0, x1, y1 in (BR, (598 * SC, 40 * SC, 690 * SC, 165 * SC)): X0, Y0, X1, Y1 = int(x0) - 6, int(y0) - 34 * 2, int(x1) + 8, int(min(y1, 318 * SC)); b[Y0:Y1, X0:X1] = fill[Y0:Y1, None]; m[Y0:Y1, X0:X1] = 1; SKY[n][Y0:Y1, X0:X1] = fill[Y0:Y1, None]
+        for x0, y0, x1, y1 in (BR, (598 * SC, 40 * SC, 668 * SC, 165 * SC)): X0, Y0, X1, Y1 = int(x0) - 6, int(y0) - 34 * 2, int(x1) + 8, int(min(y1, 318 * SC)); b[Y0:Y1, X0:X1] = fill[Y0:Y1, None]; m[Y0:Y1, X0:X1] = 1; SKY[n][Y0:Y1, X0:X1] = fill[Y0:Y1, None]
         q = 100; L0, R0 = int(BR[0]) - 6, int(BR[2]) + 8; E = int(326 * SC)
         Q = int(185 * SC)      # 지붕보다 위(전봇대 끝)는 비추지 않는다
         for A in (b, m): A[Q:E, R0 - q:R0] = A[Q:E, R0:R0 + q][:, ::-1]; A[Q:E, L0:L0 + q] = A[Q:E, L0 - q:L0][:, ::-1]
@@ -51,7 +53,7 @@ def layer(n, d, ox, oy, fr, sky):
     if n == 'pov3':
         kb = (ZB - d) / ZB; bx, by = vx + x * kb, vy + y * kb; a = R(IM[n].astype(np.float32), bx, by) if kb < 1.2 else R(cv2.GaussianBlur(IM[n], (0, 0), kb * .35).astype(np.float32), bx, by); e = 1.5 * max(1, kb); box = lambda x0, x1, y0, y1: np.clip((bx - x0 * SC) / e, 0, 1) * np.clip((x1 * SC - bx) / e, 0, 1) * np.clip((by - y0 * SC) / e, 0, 1) * np.clip((y1 * SC - by) / e, 0, 1)
         ib = np.maximum(box(386, 602, 105, 322), np.maximum(box(490, 546, 80, 107), box(444, 480, 95, 107)))
-        sm = np.clip((bx - 596 * SC) / 8, 0, 1) * np.clip((684 * SC - bx) / 40, 0, 1) * np.clip((by - 44 * SC) / 30, 0, 1) * np.clip((165 * SC - by) / 30, 0, 1); sm = cv2.GaussianBlur((sm * np.clip((110 - a[..., 0]) / 60, 0, 1)).astype(np.float32), (0, 0), 2) * (bx > 602 * SC); w = np.maximum(ib, sm)[..., None]; o = o * (1 - w) + a * w
+        sm = np.clip((bx - 596 * SC) / 8, 0, 1) * np.clip((668 * SC - bx) / 40, 0, 1) * np.clip((by - 44 * SC) / 30, 0, 1) * np.clip((165 * SC - by) / 30, 0, 1); sm = cv2.GaussianBlur((sm * np.clip((110 - a[..., 0]) / 60, 0, 1)).astype(np.float32), (0, 0), 2) * (bx > 602 * SC); w = np.maximum(ib, sm)[..., None]; o = o * (1 - w) + a * w
         f = FL[fr // 2 % len(FL)]; f = np.dstack([f[..., :3], f[..., 3] / 255]); s = 62 * SC / f.shape[1] / kb; o = over(o, f, vx + ox + (412 * SC - vx) / kb, vy + oy + (216 * SC - vy) / kb - f.shape[0] * s * .93, s)
     return o, z, zg < zw
 def world(sc, d, px=0., py=0., yaw=0., fr=0, sky=None):
@@ -104,12 +106,12 @@ def job(a): return globals()[a[0]](a[1])
 if __name__ == '__main__':
     cv2.setNumThreads(1)
     if 'test' in sys.argv:
-        with mp.Pool() as po: o = po.map(job, [('go', 0), ('go', 45), ('go', 135), ('go', 240), ('go', 345), ('go', 392), ('go', 401), ('arr', 20), ('arr', 100), ('arr', 170), ('arr', 215), ('arr', NA - 1)])
+        with mp.Pool() as po: o = po.map(job, [('go', 0), ('go', 45), ('go', 135), ('go', 240), ('go', 345), ('go', 300), ('go', 380), ('arr', 150), ('arr', 180), ('arr', 205), ('arr', 230), ('arr', NA - 1)])
         o = [cv2.resize(x, (960, 540), interpolation=cv2.INTER_AREA) for x in o]; cv2.imwrite(sys.argv[2], np.vstack([np.hstack(o[i:i + 3]) for i in range(0, len(o), 3)]), [1, 90]); raise SystemExit
     for nm, fn, N in [v for v in (('povgo', 'go', NGO), ('povarr', 'arr', NA)) if len(sys.argv) < 2 or v[0] in sys.argv]:
-        p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-maxrate', '2600k', '-bufsize', '5200k', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', M + 'v-%s.mp4' % nm], stdin=subprocess.PIPE)
+        p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-maxrate', '2600k', '-bufsize', '5200k', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', M + 'v-%s-b.mp4' % nm], stdin=subprocess.PIPE)
         with mp.Pool() as po:
             for i, f in enumerate(po.imap(job, [(fn, i) for i in range(N)], 2)):
                 p.stdin.write(f.tobytes())
-                if i == (0 if fn == 'go' else N - 1): cv2.imwrite(M + 'v-%s.jpg' % nm, f, [1, 88])
+                if fn == 'go' and i == 0: cv2.imwrite(M + 'v-%s-b.jpg' % nm, f, [1, 88])
         p.stdin.close(); p.wait(); print(nm, N / FPS, '초')

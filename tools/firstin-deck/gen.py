@@ -452,7 +452,7 @@ def crew(x, y, name='ff40', right=False, **k):
     return spr(name, x, y, flip=right if side else not right, **k)
 
 
-ATKBOX = (1427, 725, 217, 240)      # 1선 펌프 → 관창 호스 그림 자리(cut/r5_attack.py 가 알려 준 값)
+ATKBOX = (1427, 721, 217, 244)      # 1선 펌프 → 관창 호스 그림 자리(cut/r5_attack.py 가 알려 준 값)
 STBY = (1985, 985)   # 후착 펌프차가 대기하는 자리(그림 오른쪽 끝)
 
 
@@ -656,7 +656,7 @@ def _plates_move(shot, n):
         # 드론이 뒤따르며 찍은 출동(2026-12-26 사용자 요청): 펌프차 · 물탱크차 · 구급차가 함께 달리고 가는 길이 주황 띠로 보인다(town/town.py loop) → 클릭 2 = 펌프차 운전실 시점(좁은 길) → 마지막 클릭 = 네거리를 돌아 불난 빌라 앞에 섬(town.py arr)
         FX0 = -232
         e = [img('v-follow.jpg', FX0, 0, 1920, 1080, vsrc='media/firstin-v-follow.mp4', anim='none', sfx='siren', sfxVol=.5, sfxDur=8),
-             img('v-povgo.jpg', -205, 0, 1920, 1080, vsrc='media/firstin-v-povgo.mp4', step=2, anim='fade', dur=.6, sfx='siren', sfxVol=.4, sfxDur=6),
+             img('v-povgo-b.jpg', -205, 0, 1920, 1080, vsrc='media/firstin-v-povgo-b.mp4', step=2, anim='fade', dur=.6, sfx='siren', sfxVol=.4, sfxDur=6),
              img('v-follow-arr.jpg', FX0, 0, 1920, 1080, vsrc='media/firstin-v-follow-arr.mp4', loop=False, step=n, anim='fade', dur=.5, sfx='siren', sfxVol=.5, sfxDur=11)]
         e.append(S(1456, 0, 464, 1080, '#14161D', shape='rect', radius=0, anim='none'))      # 평가표 판 뒤
         e += [S(60, 64, 560, 70, NAVY, '드론이 뒤따르며 본 출동 행렬', 30, '#FFFFFF', radius=8, exit=2, delay=.6, anim='wipe'), S(60, 64, 10, 70, TEAL, shape='rect', radius=0, exit=2, delay=.6, anim='fade')]
@@ -737,10 +737,10 @@ def _plates_move(shot, n):
                 + lens('s-lens-tank.webp', 34, 96, 440, 400, '① 소화전 → 중요 탱크', step=5, delay=1.7, exit=6)
                 + [oimg('s-sup2.webp', 1609, 636, 446, 291, step=5, delay=3.6, anim='fade', dur=.9), sig((1990, 666), (1690, 897), '#2FB4C2', step=5, delay=4.2, dur=1.1)]
                 + otag(2262, 425, '소화전', RED_, step=5, delay=.6) + otag(1975, 535, '중요 탱크', OR, step=5, delay=.9) + otag(1560, 690, '1선 펌프', OR, step=5, delay=3.6)
-                + lens('s-lens-pump.webp', 34, 560, 440, 400, '② 중요 탱크 → 1선 펌프', to=pp(1655 / 19.2, 868 / 10.8), step=5, delay=4.6, exit=6)
+                + lens('s-lens-pump-b.webp', 34, 560, 440, 400, '② 중요 탱크 → 1선 펌프', to=pp(1655 / 19.2, 868 / 10.8), step=5, delay=4.6, exit=6)
                 # 클릭 6: 물의 마지막 자리 — 1선 펌프에서 호스를 늘여 대원 2명이 관창을 잡고 문 앞에서 진입 대기(2026-12-26 사용자 요청)
-                + [oimg('s-atkcrew.webp', 1284, 650, 222, 160, step=6, anim='fade', dur=.6), oimg('s-atk.webp', AX, AY, AW, AH, step=6, delay=.5, anim='fade', dur=.8), sig((1634, 862), (1450, 750), '#2FB4C2', step=6, delay=1.0, dur=1.2, exitAnim='fade')]
-                + lens('s-lens-atk.webp', 34, 96, 470, 438, '③ 1선 펌프 → 관창(진입 대기)', to=pp(1326 / 19.2, 722 / 10.8), step=6, delay=2.1))
+                + [oimg('s-atkcrew.webp', 1284, 650, 222, 160, step=6, anim='fade', dur=.6), oimg('s-atk-b.webp', AX, AY, AW, AH, step=6, delay=.5, anim='fade', dur=.8), sig((1634, 862), (1450, 750), '#2FB4C2', step=6, delay=1.0, dur=1.2, exitAnim='fade')]
+                + lens('s-lens-atk-b.webp', 34, 96, 470, 438, '③ 1선 펌프 → 관창(진입 대기)', to=pp(1326 / 19.2, 722 / 10.8), step=6, delay=2.1))
     if shot == 'assign':
         # 현장지휘관이 대원 2명에게 손으로 가리키며 지시한다. 클릭 1: 무전이 후착 펌프차로 → 후착 진압대원 2명이 D방면(인접 건물 쪽)에서 방수한다. 클릭 2: 결과 보고가 돌아온다
         C2 = (1136, 885); LP = (2395, 560); TM = (1975, 738)      # 후착 펌프차는 뒤로, 방수조는 두 펌프차 사이 빈 도로에(차 · 서 있는 대원과 겹치던 것을 2026-12-25 고침). 방수하는 동안 서 있는 대원은 두지 않는다
@@ -1609,7 +1609,7 @@ for _s in SL:
 ids = [s['id'] for s in SL]
 assert len(ids) == len(set(ids)), 'dup slide id'
 # 깨진 뒷모습 조각과 등판 「119」만 있던 상황실 그림을 고친 판으로(2026-12-26 사용자 요청, tools/iso-ref/clean.py · evalback.py) — 판 비율 · 발 자리가 같아 주소만 바꾼다
-FIXED = {'media/firstin-s-ffs3-d.png': 'media/iso/s-back-ff-cd.png', 'media/firstin-s-rb0-d.png': 'media/iso/s-back-rit-cd.png', 'media/firstin-s-cmdr2-d.png': 'media/iso/s-back-cmdr-ed.png',
+FIXED = {'media/firstin-g-enroute3-d.jpg': 'media/firstin-g-enroute3-e.jpg', 'media/firstin-s-ffs3-d.png': 'media/iso/s-back-ff-cd.png', 'media/firstin-s-rb0-d.png': 'media/iso/s-back-rit-cd.png', 'media/firstin-s-cmdr2-d.png': 'media/iso/s-back-cmdr-ed.png',
          'media/firstin-s-tank-c-dl.png': 'media/firstin-s-tank-e-dl.png', 'media/firstin-s-pump-c-dl.png': 'media/firstin-s-pump-e-dl.png', 'media/firstin-s-lz2-d.png': 'media/iso/s-lz-ed.png', 'media/firstin-g-control2.jpg': 'media/firstin-g-control3.jpg'}
 for _s in deck['slides']:
     for _e in _s['els']:
