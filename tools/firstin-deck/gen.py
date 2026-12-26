@@ -507,6 +507,11 @@ def img(src_, x, y, w, h, **k):
             'px': k.pop('px', 50), 'py': k.pop('py', 50), 'zoom': 1, 'mask': 'none', 'radius': k.pop('radius', 0), 'anim': k.pop('anim', 'fade'), **k}
 
 
+def front(name, **k):
+    """길 앞쪽의 나무 · 주차 차 · 집 — 달리는 차보다 앞에 놓아 차가 나무를 밟지 않게 한다(cut/r15_front.py)"""
+    return oimg('s-front-%s.webp' % name, 1180, 555, 1280, 670, **k)
+
+
 def oimg(src_, x, y, w, h, **k):
     """예전 그림 좌표(px)의 상자에 그림을 놓는다"""
     return img(src_, PX0 + x * PSC, PY0 + y * PSC, w * PSC, h * PSC, **k)
@@ -683,7 +688,7 @@ def _plates_move(shot, n):
         P, Tk, sl = (1140, 870), (1690, 770), -.24
         e = [splate('street')]
         e += [spr('tank-c', *Tk, frm=along(Tk, 900, sl), delay=1.4, dur=4.4, ease='out'),
-              spr('pump-c', *P, frm=along(P, 1150, sl), delay=.4, dur=4.4, ease='out', sfx='siren', sfxVol=.45, sfxDur=5.4)]
+              spr('pump-c', *P, frm=along(P, 1150, sl), delay=.4, dur=4.4, ease='out', sfx='siren', sfxVol=.45, sfxDur=5.4), front('street')]
         # 클릭 1: 하차 — 진압대원 · 지휘관이 걸어 나오고, A · B방면 모서리 길가에 임시의료소와 구급차가 자리 잡는다
         e += [rear(1140, 1015, step=1, delay=.4, anim='fade', dur=.7), rear(1222, 1000, step=1, delay=.9, anim='fade', dur=.7), chief(1475, 905, False, step=1, delay=.4, anim='fade', dur=.7)]
         e += [oimg('s-tent-d.png', 752 - 131, 926 - 91, 262, 182, step=1, delay=3.0, anim='drop', dur=.7), spr('amb2', 470, 1004, step=1, delay=3.8, anim='fade', dur=.7)]
@@ -746,7 +751,7 @@ def _plates_move(shot, n):
                 + [strip('en12-d', 116, (-150, 966), (387, 811), step=2, delay=.2, dur=2.9, walkT=.2, flip=True, vanish=True, exit=4), strip('en12-d', 116, (-70, 966), (455, 819), step=2, delay=.2, dur=2.9, walkT=.2, flip=True, vanish=True, exit=4)]      # 길 왼쪽에서 걸어와 선다
                 + [rear(1040, 940, step=2, delay=3.0, dur=.3, anim='fade', exit=4), rear(1130, 948, step=2, delay=3.0, dur=.3, anim='fade', exit=4)]
                 + opin(1210, 690, 'n1', '위험구역', RED_, side='l', step=2, exit=4) + opin(1085, 850, 'n2', '직전대기', OR, side='l', step=2, delay=2.4, exit=4)
-                + opin(2395, 580, 'n3', '자원대기소', TEAL, side='l', step=2, delay=1.2, exit=3) + [late] + otag(2380, 420, '후착 펌프차 — 대기 1단계', TEAL, step=3, delay=2.8, exit=4)
+                + opin(2395, 580, 'n3', '자원대기소', TEAL, side='l', step=2, delay=1.2, exit=3) + [late, front('deploy', step=3, exit=4, exitAnim='fade')] + otag(2380, 420, '후착 펌프차 — 대기 1단계', TEAL, step=3, delay=2.8, exit=4)
                 + otag(1660, 690, '1선 펌프', OR, step=4, exit=5) + otag(1985, 535, '중요 탱크', OR, step=4, delay=.4, exit=5)
                 + [d2, ring(2252, 470, REDC, r=58, step=5, delay=.5), oimg('s-sup3.webp', 2070, 410, 222, 272, step=5, delay=.9, anim='fade', dur=.9), sig((2254, 470), (2106, 622), '#2FB4C2', step=5, delay=1.5, dur=1.0), ring(2106, 612, TEALC, r=52, step=5, delay=2.4)]
                 + lens('s-lens-tank.webp', 34, 96, 440, 400, '① 소화전 → 중요 탱크', step=5, delay=1.7, exit=6)
@@ -759,7 +764,7 @@ def _plates_move(shot, n):
     if shot == 'assign':
         # 현장지휘관이 대원 2명에게 손으로 가리키며 지시한다. 클릭 1: 무전이 후착 펌프차로 → 후착 진압대원 2명이 D방면(인접 건물 쪽)에서 방수한다. 클릭 2: 결과 보고가 돌아온다
         C2 = (1136, 885); LP = (2395, 560); TM = (1975, 738)      # 후착 펌프차는 뒤로, 방수조는 두 펌프차 사이 빈 도로에(차 · 서 있는 대원과 겹치던 것을 2026-12-25 고침). 방수하는 동안 서 있는 대원은 두지 않는다
-        return ([splate('assign'), strip('en12-d', 122, (1262, 560), (1072, 612), step=1, delay=1.1, dur=1.7, walkT=.2, vanish=True), strip('en12-d', 122, (1238, 584), (1004, 630), step=1, delay=1.0, dur=1.8, walkT=.2, vanish=True), spr('pump-c', *LP)] + otag(1104, 817, '현장지휘관', side='l')
+        return ([splate('assign'), strip('en12-d', 122, (1262, 560), (1072, 612), step=1, delay=1.1, dur=1.7, walkT=.2, vanish=True), strip('en12-d', 122, (1238, 584), (1004, 630), step=1, delay=1.0, dur=1.8, walkT=.2, vanish=True), spr('pump-c', *LP), front('assign')] + otag(1104, 817, '현장지휘관', side='l')
                 + [ring(C2[0], C2[1], TEALC, step=1, exit=2), sig(C2, (2240, 600), '#2FB4C2', step=1, dur=1.0, exit=2, exitAnim='fade'),
                    outjet(*TM, (1690, 430), step=1, delay=3.4), outteam(*TM, step=1, delay=2.75, dur=.3)]
                 + otag(1700, 390, 'D방면 — 연소확대 방지', OR, step=1, delay=3.8)
@@ -806,7 +811,7 @@ def _plates_move(shot, n):
         return ([splate('cmd')] + spot('cmd') + [monitor(1108, 975, live=True)] + ptag(*CMD, '현장지휘관', exit=1)
                 + [img('s-radiocrew.webp', 744, 504, 240, 148, step=1, anim='fade', dur=.5)]
                 + [sig(a, b, c, step=1, dur=.7, delay=round(.1 + 1.7 * n, 2), exit=2, exitAnim='fade') for n, (a, b, c) in enumerate(((C0, RT, '#2FB4C2'), (RT, C0, OR)) * 2)]
-                + say(960, 742, '호출', '진압1조, 여기 현장지휘관', TEAL, 0) + say(960, 812, '송신', '3층 화점 진압, 2인 1조로 진입하라', TEAL, 2) + say(250, 470, '응답', '여기 진압1조', OR, 1) + say(250, 540, '복창', '3층 화점 진압, 2인 1조 진입', OR, 3)
+                + say(960, 742, '호출', '진압1조, 여기 현장지휘관', TEAL, 0) + say(960, 812, '송신', '3층 잔불 정리, 2인 1조로 진입하라', TEAL, 2) + say(250, 470, '응답', '여기 진압1조', OR, 1) + say(250, 540, '복창', '3층 잔불 정리, 2인 1조 진입', OR, 3)
                 + [ring(C0[0], C0[1], TEALC, r=70, step=2, exit=3)] + tagat(908, 752, '무전 통제 — 지휘관 중심', TEAL, side='r', step=2, exit=3)
                 + [ring(1255, 325, REDC, step=3), sig((1255, 325), C0, '#FF5A4A', step=3, dur=1.1, delay=.4), ring(C0[0], C0[1], REDC, r=60, step=3, delay=1.5)]
                 + ptag(62.6, 27.5, '우선순위보고', RED_, side='l', step=3))
@@ -844,7 +849,7 @@ def _plates_move(shot, n):
         V = (1330, 965)
         hv = splate('handover', 1); hv['delay'] = 3.6
         lt = spot('hand', step=1, delay=3.6, dur=1.0)
-        e = [splate('entry')] + spot('entry') + [spr('van', *V, frm=along(V, 900, -.2), step=1, dur=3.4, ease='out', sfx='siren', sfxVol=.3, sfxDur=3.8), hv] + lt + [monitor(1150, 1032, 150, live=True, exit=1), monitor(1728, 921, 130, live=True, step=1, delay=3.6, dur=1.0)]
+        e = [splate('entry')] + spot('entry') + [spr('van', *V, frm=along(V, 900, -.2), step=1, dur=3.4, ease='out', sfx='siren', sfxVol=.3, sfxDur=3.8), front('entry', step=1), hv] + lt + [monitor(1150, 1032, 150, live=True, exit=1), monitor(1728, 921, 130, live=True, step=1, delay=3.6, dur=1.0)]
         e += ptag(90, 58, '지휘팀장 도착', RED_, step=1, exit=2, delay=4.4)
         e += otag(1545, 785, '대면 인수인계', OR, step=2, exit=3)
         e += otag(1590, 785, '지휘권 인수 — 상급지휘관', RED_, step=3)
@@ -1617,15 +1622,32 @@ for _s in SL:
 for _s in SL:
     for _e in _s['els']:
         if str(_e.get('src', '')).endswith('-c.jpg') and os.path.exists(os.path.join(ROOT, 'taestep', _e['src'][:-6] + '-c2.jpg')): _e['src'] = _e['src'][:-6] + '-c2.jpg'      # 그을음을 넣고 창턱을 맞춘 판(cut/r5_fire.py)
-        if _e.get('src') == 'media/firstin-g-rescue-n-i-c2.jpg': _e['src'] = 'media/firstin-g-rescue-n-i-c4.jpg'      # 탄 창문을 제대로 그린 판(cut/r6_fix.py)
+        if _e.get('src') == 'media/firstin-g-rescue-n-i-c2.jpg': _e['src'] = 'media/firstin-g-rescue-n-i-c5.jpg'      # 탄 창문을 제대로 그린 판(cut/r6_fix.py)
         if _e.get('src') == 'media/firstin-g-front-d-c2.jpg': _e['src'] = 'media/firstin-g-front-d-c3.jpg'      # 그려진 지휘관을 지운 판(cut/r7_cover.py)
 # 41쪽에서 구조가 끝났으므로 그 뒤 장에는 창가 · 옥상 · 모니터 속 구조대상자가 없다(2026-12-26 사용자 요청, cut/r11_empty.py · r3_view360.py empty)
 for _s in SL:
     if _s['id'] in ('div4', 'sc-radio', 'ex-radio', 'sc-handover', 'ex-handover'):
         for _e in _s['els']:
             _x = str(_e.get('src', ''))
-            if _x.startswith('media/firstin-g-') and _x.endswith('-i-c2.jpg'): _e['src'] = _x.replace('-c2.jpg', '-c4.jpg')
-            if _x == 'media/firstin-s-monl.webp': _e['src'] = 'media/firstin-s-monl2.webp'
+            if _x.startswith('media/firstin-g-') and _x.endswith('-i-c2.jpg'): _e['src'] = _x.replace('-c2.jpg', '-c5.jpg'); _e['fx'] = [f for f in _e.get('fx') or [] if f['t'] not in ('flame', 'embers') and f.get('c') != 'fire']      # 불도 꺼졌다(cut/r12_out.py)
+            if _x in ('media/firstin-s-lit-cmd.webp', 'media/firstin-s-lit-entry.webp', 'media/firstin-s-lit-hand.webp'): _e['src'] = _x.replace('.webp', '2.webp')
+            if _x == 'media/firstin-s-cone-gnd.webp': _e['src'] = 'media/firstin-s-cone-out.webp'
+            if _x == 'media/firstin-s-monl.webp': _e['src'] = 'media/firstin-s-monl3.webp'
+for _s in SL:
+    for _e in _s['els']:
+        if _s['id'] == 'sc-safety' and _e.get('src') == 'media/firstin-s-cone-gnd.webp' and _e.get('step') == 3: _e['src'] = 'media/firstin-s-cone-out.webp'
+for _s in SL:      # 43~47쪽 노트도 불 꺼진 그림에 맞춘다
+    if _s['id'] in ('div4', 'sc-radio', 'sc-handover'):
+        _s['notes'] = _s['notes'].replace('그림 속 불 · 연기 · 경광등 자리에', '불은 41쪽에서 꺼졌으므로 3층 창과 벽에 그을음만 남아 있다. 경광등 자리에').replace(' 불 · 연기는 모션 레퍼런스의 AI 영상에서 옮겼다.', ' 불은 41쪽에서 꺼졌으므로 3층 창과 벽에 그을음만 남아 있다.')
+# 길 · 인도를 바로잡은 새 그림(2026-12-26 사용자 요청, cut/r13_road.py · r14_legs.py)
+import os as _os
+for _s in SL:
+    for _e in _s['els']:
+        _x = str(_e.get('src', ''))
+        if _x.startswith('media/firstin-s-lit-') and _os.path.exists('taestep/' + _x.replace('.webp', '-r.webp')): _e['src'] = _x.replace('.webp', '-r.webp')
+        if _x.startswith('media/firstin-g-'):
+            for _a, _b in (('-c2.jpg', '-c8.jpg'), ('-c2.jpg', '-c6.jpg'), ('-c3.jpg', '-c7.jpg'), ('-c5.jpg', '-c7.jpg')):
+                if _x.endswith(_a) and _os.path.exists('taestep/' + _x.replace(_a, _b)): _e['src'] = _x.replace(_a, _b); break
 # 맨 앞 오프닝(2026-12-25 사용자 지시 「첫 스타트로 넣어줘」): 센터 오프닝 영상(장비 홀로그램 없는 판 · 음악 있음). 영상 위 투명한 판 = 화면을 눌러도 다음 장으로 넘어가게
 SL.insert(0, slide('opening', [
     {'id': 'opvid', 'type': 'embed', 'x': 0, 'y': 0, 'w': 1920, 'h': 1080, 'url': 'media/mbrief/opening-icc-action-j.mp4', 'poster': 'media/mbrief/poster-icc-action-j.jpg', 'autoplay': False, 'playStep': 1, 'controls': False, 'radius': 0, 'anim': 'none'},
