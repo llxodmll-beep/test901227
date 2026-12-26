@@ -1092,8 +1092,8 @@ SL.append(slide('cover', [
     dict(plate('front', anim='none'), id='coverbg'),
     # (흐린 지휘관을 밝히던 빛은 지휘관 조각을 새로 세우며 뺐다)
     # 구조대원 2명이 차례로 뛰어 들어와(약 4초) 첫째는 지휘관에게 보고 → 돌아서 건물을 살핌 → 불난 곳을 가리킴, 둘째는 뒤 빈자리에서 건물을 살핀다(2026-12-26 사용자 요청 「2명으로 겹쳐 보여」 — 서로 지나치지 않고 한 동작으로 잇는다, cut/r19_in.py)
-    img('s-rescue-in.webp', 0, 626, 1360, 430, fit='fill', anim='none'),
-    img('s-retalk2.webp', 890, 626, 470, 430, fit='fill', anim='fade', dur=.02, delay=5.85),
+    img('s-rescue-in2.webp', 0, 626, 1360, 430, fit='fill', anim='none'),
+    img('s-retalk3.webp', 890, 626, 470, 430, fit='fill', anim='fade', dur=.02, delay=5.85),
     {'id': 'logo', 'type': 'image', 'x': 96, 'y': 70, 'w': 52, 'h': 56, 'src': '../assets/cpr-ifa-emblem.png', 'fit': 'contain', 'px': 50, 'py': 50, 'zoom': 1, 'mask': 'none', 'radius': 0, 'anim': 'fade'},
     T(162, 80, 600, 40, '인천소방학교 지휘역량강화센터', 26, '#FFFFFF', 700, anim='fade'),
     T(96, 300, 700, 44, '선착대장 자격인증 교육', 30, '#FF9A4D', 800, ls=0.04, anim='fade', delay=0.2),
@@ -1101,7 +1101,7 @@ SL.append(slide('cover', [
     S(96, 618, 96, 8, OR, shape='rect', radius=0, anim='wipe', delay=0.6),
     T(96, 652, 720, 120, '출동부터 지휘권 이양까지,<br>13개 지표를 현장 순서대로', 36, '#E6E9F2', 700, lh=1.4, delay=0.7),
     T(96, 930, 700, 40, '대상 선착대장(소방위)　·　120분', 26, '#E6E9F2', 600, anim='fade', delay=0.9),
-    dict(img('s-cmdr-listen2.webp', 1181, 718, 282, 350, fit='fill', anim='fade', dur=.5, delay=.1), id='covercmdr'),      # 보고를 듣고 건물을 가리키는 지휘관(고화질 뒷모습, cut/r16_cmdr.py · r17_talk.py)
+    dict(img('s-cmdr-listen3.webp', 1181, 718, 282, 350, fit='fill', anim='fade', dur=.5, delay=.1), id='covercmdr'),      # 보고를 듣고 건물을 가리키는 지휘관(고화질 뒷모습, cut/r16_cmdr.py · r17_talk.py)
     # 들것 운반(2026-12-26 사용자 요청 · 미니어처 레퍼런스): 구급대원 2명이 오른쪽에서 걸어 들어와 선다. 환자 발이 가는 쪽(평지 이송). 띠 = cut/r7_carry.py
     dict(img('s-carry8.webp', 1368, 716, 546, 316, fit='fill', anim='path'), path='M 2231.0 874.0 L 1641.0 874.0', ease='linear', walk=True, sheet=8, walkT=.55, delay=.8, dur=4.8),
 ], '[시간] 1분 · 클릭 없음\n장이 열리면 구급대원 2명이 들것으로 환자를 옮기며 오른쪽에서 걸어 들어와 멈춘다(약 6초). 구조대원 2명은 왼쪽에서 차례로 뛰어 들어온다(투입 직전).\n표지 그림(사용자가 만든 생성 그림 · 미니어처 그림체)이 천천히 다가오고, 3층 불빛 · 연기 · 경광등이 움직인다: 펌프차와 물탱크차가 화재가 난 4층 빌라 앞에 막 도착한 장면 — 오늘 교육 전체가 이 한 현장을 따라간다.\n"오늘은 실기평가표 13개 지표를, 출동하는 순간부터 지휘권을 넘겨줄 때까지 현장 순서대로 따라가 보겠습니다."\n[출처] 장면은 교육용 가상 장면이다(코드로 그린 3D 모형, 축척 아님). 차량 색 · 대원 복장은 「소방 레퍼런스」 교안 기준.', '1분', '도입', bg={'fill': '#E8EDF3', 'off': True}))
@@ -1740,7 +1740,7 @@ for _s in SL:
 ids = [s['id'] for s in SL]
 assert len(ids) == len(set(ids)), 'dup slide id'
 # 깨진 뒷모습 조각과 등판 「119」만 있던 상황실 그림을 고친 판으로(2026-12-26 사용자 요청, tools/iso-ref/clean.py · evalback.py) — 판 비율 · 발 자리가 같아 주소만 바꾼다
-FIXED = {'media/firstin-g-enroute3-d.jpg': 'media/firstin-g-enroute3-e.jpg', 'media/firstin-s-ffs3-d.png': 'media/iso/s-back-ff-cd.png', 'media/firstin-s-rb0-d.png': 'media/iso/s-back-rit-cd.png', 'media/firstin-s-cmdr2-d.png': 'media/firstin-s-cmdr-hd-d.webp',
+FIXED = {'media/firstin-g-enroute3-d.jpg': 'media/firstin-g-enroute3-e.jpg', 'media/firstin-s-ffs3-d.png': 'media/iso/s-back-ff-cd.png', 'media/firstin-s-rb0-d.png': 'media/iso/s-back-rit-cd.png', 'media/firstin-s-cmdr2-d.png': 'media/firstin-s-cmdr-hd2-d.webp',
          'media/firstin-s-tank-c-dl.png': 'media/firstin-s-tank-e-dl.png', 'media/firstin-s-pump-c-dl.png': 'media/firstin-s-pump-e-dl.png', 'media/firstin-s-lz2-d.png': 'media/iso/s-lz-ed.png', 'media/firstin-g-control2.jpg': 'media/firstin-g-control3.jpg'}
 for _s in deck['slides']:
     for _e in _s['els']:
@@ -1749,7 +1749,7 @@ for _s in deck['slides']:
 CMDXY = (1368.0, 992.3, 197.7)      # 지휘관 그림의 바닥 가운데 x · y, 너비(-n- 그림 px)
 def act_box(e):
     """선 지휘관 조각 → 무전하다 손으로 가리키는 움직이는 조각(같은 키 · 같은 발 자리)"""
-    k = e['h'] / 635; e.update(src='media/firstin-s-cmdr-act-d.webp', x=round(e['x'] - 65 * k, 1), y=round(e['y'] - 60 * k, 1), w=round(560 * k, 1), h=round(695 * k, 1), fit='fill')
+    k = e['h'] / 635; e.update(src='media/firstin-s-cmdr-act2-d.webp', x=round(e['x'] - 65 * k, 1), y=round(e['y'] - 60 * k, 1), w=round(560 * k, 1), h=round(695 * k, 1), fit='fill')
 for _i, _s in enumerate(deck['slides']):
     for _e in _s['els']:
         _m = re.match(r'media/firstin-g-(.+)-(c6|c7|c8)\.jpg$', str(_e.get('src', '')))
@@ -1760,8 +1760,8 @@ for _i, _s in enumerate(deck['slides']):
             _f = '-w-f-' in _e['src']; _k = .683 * 1672 / 1920; gx, gy, gr = (CMDXY[0] * _k - 79 * 1672 / 1920, (CMDXY[1] - 5) * _k + 87 * 1672 / 1920, CMDXY[2] * _k) if _f else CMDXY; gw, gh = (1672, 941) if _f else (2660, 1360)
             x, y, r_ = gx / gw, gy / gh, gr / gw; W, H, z = _e['w'], _e['h'], _e.get('zoom') or 1
             if _e.get('fit') == 'cover': sc = max(W / gw, H / gh); iw, ih, qx, qy = gw * sc, gh * sc, _e['px'] / 100, _e['py'] / 100; x, y, r_ = (((W - iw) * qx + x * iw - qx * W) * z + qx * W) / W, (((H - ih) * qy + y * ih - qy * H) * z + qy * H) / H, r_ * iw * z / W
-            if 0 < x < 1.05 and .1 < y < 1.2: _e['fx'] = (_e.get('fx') or []) + [{'t': 'flame', 'x': round(x * 100, 2), 'y': round(y * 100, 2), 'r': round(r_ * 100, 2), 'a': 1, 'src': 'media/firstin-s-cmdr-act-d.webp'}]
-        if _e.get('src') == 'media/firstin-s-cmdr-hd-d.webp' and _i + 1 in (25, 31, 39): act_box(_e)
+            if 0 < x < 1.05 and .1 < y < 1.2: _e['fx'] = (_e.get('fx') or []) + [{'t': 'flame', 'x': round(x * 100, 2), 'y': round(y * 100, 2), 'r': round(r_ * 100, 2), 'a': 1, 'src': 'media/firstin-s-cmdr-act2-d.webp'}]
+        if _e.get('src') == 'media/firstin-s-cmdr-hd2-d.webp' and _i + 1 in (25, 31, 39): act_box(_e)
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 tot = 0
 for s in SL:

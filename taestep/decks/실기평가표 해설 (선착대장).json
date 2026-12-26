@@ -14,7 +14,7 @@
  "footer": "실기평가표 해설",
  "folder": "I.C.T.C 교육안",
  "created": "2026-12-24T00:00:00.000Z",
- "modified": "2026-12-26T07:31:52.000Z",
+ "modified": "2026-12-26T07:36:49.000Z",
  "slides": [
   {
    "id": "opening",
@@ -282,7 +282,7 @@
      "y": 626,
      "w": 1360,
      "h": 430,
-     "src": "media/firstin-s-rescue-in.webp",
+     "src": "media/firstin-s-rescue-in2.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -298,7 +298,7 @@
      "y": 626,
      "w": 470,
      "h": 430,
-     "src": "media/firstin-s-retalk2.webp",
+     "src": "media/firstin-s-retalk3.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -431,7 +431,7 @@
      "y": 718,
      "w": 282,
      "h": 350,
-     "src": "media/firstin-s-cmdr-listen2.webp",
+     "src": "media/firstin-s-cmdr-listen3.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -607,7 +607,7 @@
        "y": 72.96,
        "r": 7.43,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act-d.webp"
+       "src": "media/firstin-s-cmdr-act2-d.webp"
       }
      ]
     },
@@ -4504,7 +4504,7 @@
        "y": 70.47,
        "r": 7.03,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act-d.webp"
+       "src": "media/firstin-s-cmdr-act2-d.webp"
       }
      ]
     },
@@ -5291,7 +5291,7 @@
        "y": 72.96,
        "r": 7.43,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act-d.webp"
+       "src": "media/firstin-s-cmdr-act2-d.webp"
       }
      ]
     },
@@ -6987,7 +6987,7 @@
        "y": 70.47,
        "r": 7.03,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act-d.webp"
+       "src": "media/firstin-s-cmdr-act2-d.webp"
       }
      ]
     },
@@ -10164,7 +10164,7 @@
        "y": 70.47,
        "r": 7.03,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act-d.webp"
+       "src": "media/firstin-s-cmdr-act2-d.webp"
       }
      ]
     },
@@ -12140,7 +12140,7 @@
        "y": 72.96,
        "r": 7.43,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act-d.webp"
+       "src": "media/firstin-s-cmdr-act2-d.webp"
       }
      ]
     },
@@ -17024,7 +17024,7 @@
        "y": 72.96,
        "r": 7.43,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act-d.webp"
+       "src": "media/firstin-s-cmdr-act2-d.webp"
       }
      ]
     },
@@ -17784,7 +17784,7 @@
      "y": 639.5,
      "w": 86.4,
      "h": 169.0,
-     "src": "media/firstin-s-cmdr-hd-d.webp",
+     "src": "media/firstin-s-cmdr-hd2-d.webp",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -18232,7 +18232,7 @@
        "y": 72.96,
        "r": 7.43,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act-d.webp"
+       "src": "media/firstin-s-cmdr-act2-d.webp"
       }
      ],
      "dur": 1.2,
@@ -18922,7 +18922,7 @@
        "y": 72.59,
        "r": 26.69,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act-d.webp"
+       "src": "media/firstin-s-cmdr-act2-d.webp"
       }
      ]
     },
@@ -19558,7 +19558,7 @@
      "y": 655.8,
      "w": 124.8,
      "h": 154.9,
-     "src": "media/firstin-s-cmdr-act-d.webp",
+     "src": "media/firstin-s-cmdr-act2-d.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -20934,7 +20934,7 @@
        "y": 114.38,
        "r": 26.69,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act-d.webp"
+       "src": "media/firstin-s-cmdr-act2-d.webp"
       }
      ]
     },
@@ -21636,7 +21636,7 @@
        "y": 72.96,
        "r": 7.43,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act-d.webp"
+       "src": "media/firstin-s-cmdr-act2-d.webp"
       }
      ],
      "dur": 1.2
@@ -25264,7 +25264,7 @@
      "y": 647.5,
      "w": 149.0,
      "h": 185.0,
-     "src": "media/firstin-s-cmdr-act-d.webp",
+     "src": "media/firstin-s-cmdr-act2-d.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -34203,7 +34203,7 @@
      "y": 692.7,
      "w": 72.4,
      "h": 141.5,
-     "src": "media/firstin-s-cmdr-hd-d.webp",
+     "src": "media/firstin-s-cmdr-hd2-d.webp",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -35789,7 +35789,7 @@
        "y": 72.81,
        "r": 25.7,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act-d.webp"
+       "src": "media/firstin-s-cmdr-act2-d.webp"
       }
      ]
     },
@@ -36531,7 +36531,7 @@
      "y": 673.0,
      "w": 137.8,
      "h": 171.1,
-     "src": "media/firstin-s-cmdr-act-d.webp",
+     "src": "media/firstin-s-cmdr-act2-d.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -43273,7 +43273,7 @@
        "y": 70.46,
        "r": 7.03,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act-d.webp"
+       "src": "media/firstin-s-cmdr-act2-d.webp"
       }
      ]
     },
@@ -43359,7 +43359,7 @@
        "y": 72.96,
        "r": 7.43,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act-d.webp"
+       "src": "media/firstin-s-cmdr-act2-d.webp"
       }
      ],
      "dur": 1.2,
@@ -45223,7 +45223,7 @@
        "y": 74.58,
        "r": 28.67,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act-d.webp"
+       "src": "media/firstin-s-cmdr-act2-d.webp"
       }
      ]
     },
@@ -49729,7 +49729,7 @@
        "y": 72.96,
        "r": 7.43,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act-d.webp"
+       "src": "media/firstin-s-cmdr-act2-d.webp"
       }
      ],
      "dur": 0.9,
@@ -52069,7 +52069,7 @@
        "y": 68.71,
        "r": 14.77,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act-d.webp"
+       "src": "media/firstin-s-cmdr-act2-d.webp"
       }
      ]
     },
@@ -53337,7 +53337,7 @@
        "y": 72.96,
        "r": 7.43,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act-d.webp"
+       "src": "media/firstin-s-cmdr-act2-d.webp"
       }
      ],
      "dur": 0.9,
@@ -55060,7 +55060,7 @@
        "y": 87.38,
        "r": 9.49,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act-d.webp"
+       "src": "media/firstin-s-cmdr-act2-d.webp"
       }
      ]
     },
