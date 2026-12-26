@@ -4807,6 +4807,22 @@
   {
    "src": "media/firstin-v-run.mp4",
    "name": "실기평가표 해설 · 영상"
+  },
+  {
+   "src": "media/tongje-cover-d.jpg",
+   "name": "통제단 · 표지(무전하며 뛰는 지휘관) · 왼팔 엠블럼"
+  },
+  {
+   "src": "media/tongje-v-cover-b.mp4",
+   "name": "통제단 교안 · 1장 표지 배경 영상(힉스필드 반복 영상) · 왼팔 엠블럼"
+  },
+  {
+   "src": "media/tongje-closing-e.jpg",
+   "name": "통제단 교안 · 42장 마무리(왼팔 태극기 · 오른팔 소방마크, Higgsfield 그림) · 왼팔 엠블럼"
+  },
+  {
+   "src": "media/tongje-v-closing-b.mp4",
+   "name": "통제단 교안 · 42장 마무리 배경 영상(힉스필드 반복 영상) · 왼팔 엠블럼"
   }
  ]
 }
