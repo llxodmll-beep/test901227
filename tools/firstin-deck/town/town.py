@@ -156,6 +156,15 @@ if MODE != 'loop':
 else:
     SB = board(SMI, 120 * SR, 120, .5)                                                            # 멀리 보이는 연기 — 드론과 함께 움직여 늘 같은 자리
 chev(26); V0 = 11.0; CH = 0
+# ── 고화질(HQ=1, 2026-12-26 사용자 요청 「출동중 영상 고퀄리티로」): 비 갠 저녁의 젖은 차도 · 가로등 불빛 웅덩이 · 전조등이 비추는 길 ──
+HQ = os.environ.get('HQ') == '1'
+if HQ:
+    t_ = M['road'].node_tree; b = t_.nodes['Principled BSDF']; g_ = t_.nodes.new('ShaderNodeNewGeometry'); n1 = t_.nodes.new('ShaderNodeTexNoise'); n1.inputs['Scale'].default_value = .33; n1.inputs['Detail'].default_value = 4; rr = t_.nodes.new('ShaderNodeValToRGB'); t_.links.new(g_.outputs['Position'], n1.inputs['Vector']); t_.links.new(n1.outputs['Fac'], rr.inputs['Fac'])
+    e_ = rr.color_ramp.elements; e_[0].position, e_[0].color = .44, (.10,) * 3 + (1,); e_[1].position, e_[1].color = .60, (.46,) * 3 + (1,); t_.links.new(rr.outputs['Color'], b.inputs['Roughness']); b.inputs['Specular IOR Level'].default_value = .62      # 고인 물(매끈) ↔ 마른 노면(거침)
+    n2 = t_.nodes.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 26; bp = t_.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .10; bp.inputs['Distance'].default_value = .02; t_.links.new(g_.outputs['Position'], n2.inputs['Vector']); t_.links.new(n2.outputs['Fac'], bp.inputs['Height']); t_.links.new(bp.outputs['Normal'], b.inputs['Normal'])
+    for o in [o for o in s.collection.objects if o.data is K['pole']]:      # 전봇대마다 가로등 하나
+        w_ = o.matrix_basis @ Vector((0, 0, 0)); d_ = o.matrix_basis.to_3x3() @ Vector((-1.6, 0, 0)); q = bpy.data.lights.new('st', 'SPOT'); q.energy = 1900; q.color = (1, .76, .46); q.spot_size = R(108); q.spot_blend = 1; q.shadow_soft_size = .3; z = bpy.data.objects.new('st', q); s.collection.objects.link(z); z.location = (w_.x + d_.x, w_.y + d_.y, 6.4)
+    cy.max_bounces = 4; cy.glossy_bounces = 3; cy.adaptive_threshold = .05
 # ── 장면별 움직임 ──
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import orbpath
 N = {'loop': int(P / V0 * FPS), 'arr': int(12.5 * FPS), 'orb': int(orbpath.TOTAL * FPS) + 1}[MODE]; INFO = {}
@@ -171,7 +180,9 @@ def frame(f):
     M['lampA'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = .5 + 2.6 * max(0, math.sin(4 * math.pi * t)); M['lampB'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = .5 + 2.6 * max(0, -math.sin(4 * math.pi * t))
     if MODE == 'loop':
         y = V0 * t; u = 2 * math.pi * f / N; X = 1.9; setT('pump', X, y + 13, U); setT('tank', X, y, U); setT('amb', X, y - 11.8, U); CH = 6.6 * t * 2; CH = -(V0 * t) % 3.3 + (3.3 * 6 * f / N); route(lambda d: (X, d, U), y + 18, y + 95)
-        look((-9.6 - 1.4 * math.sin(u), y - 28.5 + 2.0 * math.cos(u), 15.0 + .9 * math.sin(u)), (1.0 + .3 * math.sin(u), y + 3.0, 1.0), 31); SB[0].location = (-46, y + 175, 6)
+        look((-9.6 - 1.4 * math.sin(u), y - 28.5 + 2.0 * math.cos(u), 15.0 + .9 * math.sin(u)), (1.0 + .3 * math.sin(u), y + 3.0, 1.0), 31)
+        if HQ: look((-4.6 - 1.2 * math.sin(u), y - 29.6 + 1.8 * math.cos(u), 14.0 + 1.0 * math.sin(u)), (1.7 + .3 * math.sin(u), y + 2.6, 1.0), 30)      # 길 위로 옮겨 빈 옥상 대신 행렬과 거리가 화면을 채운다
+        SB[0].location = (-46, y + 175, 6)
     elif MODE == 'arr':
         d, END = arrd(t); gap = 13 - 1.8 * ease((d - END + 25) / 25); setT('pump', *path(d)); setT('tank', *path(d - gap)); setT('amb', *path(d - gap - 11.8 - 3.0 * ease((d - END + 25) / 25))); CH = (4.5 * t) - d % 3.3 if False else 4.5 * t; route(path, d + 5, END + 1.5)
         m = path(d - 13); tm = path(d - 11); ah = path(d - 18)[2]; aa = ah; 
