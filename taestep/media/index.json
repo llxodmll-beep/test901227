@@ -5375,6 +5375,30 @@
   {
    "src": "media/firstin-s-team2.png",
    "name": "실기평가표 해설 · 불 · 호스 조각"
+  },
+  {
+   "src": "media/firstin-s-re02.png",
+   "name": "미니어처 · 구조대원 · 옆 (은색 용기)"
+  },
+  {
+   "src": "media/firstin-s-re0-d2.png",
+   "name": "미니어처 · 구조대원 · 옆 · 저녁 (은색 용기)"
+  },
+  {
+   "src": "media/firstin-s-en02.png",
+   "name": "미니어처 · 진압대원 · 진입 (은색 용기)"
+  },
+  {
+   "src": "media/firstin-s-en0-d2.png",
+   "name": "미니어처 · 진압대원 · 진입 · 저녁 (은색 용기)"
+  },
+  {
+   "src": "media/iso/s-rescue-back-e2.png",
+   "name": "미니어처 · 구조대원 · 뒷모습 (은색 용기)"
+  },
+  {
+   "src": "media/iso/s-rescue-back-ed2.png",
+   "name": "미니어처 · 구조대원 · 뒷모습 · 저녁 (은색 용기)"
   }
  ]
 }
