@@ -137,43 +137,79 @@
   const fitAll = () => els.forEach(TS.fit);
   fitAll(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
   /* ---------- 휴대폰 세로 「읽기 보기」(2026-12-26) ----------
-     세로로 들면 장이 폭 390px 로 줄어 24 크기 글씨가 5px 이 된다. 교안에 portrait: 'read' 가 있으면 위에는 그림, 아래에는 지금 나와 있는 글을 휴대폰 글씨로 다시 보여 준다.
-     글은 장의 요소에서 그때그때 뽑으므로 교안을 고치면 함께 바뀐다. 장의 pv = 세로에서 보여 줄 그림 폭(오른쪽 글 판을 뺀다), 요소의 rd: 0 = 읽기 글에서 뺀다, rk = 읽는 차례(음수는 앞, 양수는 뒤). */
+     세로로 들면 장이 폭 390px 로 줄어 24 크기 글씨가 5px 이 된다. 그래서 위에는 그림, 아래에는 지금 나와 있는 글을 휴대폰 글씨로 다시 보여 준다.
+     글은 장의 요소에서 그때그때 뽑으므로 교안을 고치면 함께 바뀐다. 모든 교안에 켜져 있고(2026-12-26 사용자 결정) 교안에 portrait: 'off' 를 넣으면 끈다. portrait: 'read' 는 숫자만 있는 칸을 배점(7 → 7점)으로 읽는다는 표시. 장의 pv = 세로에서 보여 줄 그림 폭(오른쪽 글 판을 뺀다), 요소의 rd: 0 = 읽기 글에서 뺀다, rk = 읽는 차례(음수는 앞, 양수는 뒤). */
   const RD = (() => {
-    if (deck.portrait !== 'read' || EMBED) return { on: () => false, paint() { }, k: () => 0 };
+    if (deck.portrait === 'off' || EMBED) return { on: () => false, paint() { }, k: () => 0 };
     const mq = matchMedia('(orientation: portrait) and (max-width: 760px)'); let box = null, list = null, sig = '';
     const seen = e => !e.hide && e.rd !== 0 && (+e.step || 0) <= step && !(+e.exit && step >= +e.exit) && !(+e.rdx && step >= +e.rdx);
-    const plain = h => { const t = document.createElement('template'); t.innerHTML = String(h || '').replace(/<br\s*\/?>/gi, ' '); return t.content.textContent.replace(/\s+/g, ' ').trim(); };
-    const texts = () => (S[cur].els || []).filter(e => (e.type === 'text' || e.type === 'shape') && seen(e)).map(e => ({ e, t: plain(e.html), x: +e.x, y: +e.y, r: +e.x + +e.w, b: +e.y + +e.h, fs: +e.fs || 30 })).filter(o => o.t && !/^(그림:|[✕✓×→+]$)/.test(o.t));
+    const SCORE = deck.portrait === 'read', frag = h => { const t = document.createElement('template'); t.innerHTML = String(h || ''); t.content.querySelectorAll('svg, style, script').forEach(x => x.remove()); return t.content; };
+    const plain = h => frag(String(h || '').replace(/<br\b[^>]*>/gi, ' ').replace(/<\/(div|p|li|tr|td|th)>/gi, ' $&')).textContent.replace(/\s+/g, ' ').trim();
+    /* 표: 한 줄 = 한 묶음. 첫 칸을 굵게, 나머지는 머리글과 함께 */
+    const esc = t => TS.E(String(t == null ? '' : t)), star = t => esc(t).replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+    const rowsOf = (rows, head, base, cell) => { const H = head ? rows[0] : null, B = head ? rows.slice(1) : rows, h = (base.b - base.y) / Math.max(1, B.length); return B.map((c, i) => ({ e: { ...base.e, type: 'text', html: '<b>' + cell(c[0]) + '</b>' + c.slice(1).map((v, k) => plain(cell(v)) ? '<br>' + (H && c.length > 2 && plain(cell(H[k + 1])) ? cell(H[k + 1]) + ': ' : '') + cell(v) : '').join('') }, x: base.x, r: base.r, y: base.y + i * h, b: base.y + (i + 1) * h - 1, fs: 28, row: 1 })); };
+    const KID = new WeakMap(); /* 요소 하나 → 읽을 글(들). 한 번만 뽑아 둔다 */
+    const read = e => { if (KID.has(e)) return KID.get(e); const o = { e, x: +e.x || 0, y: +e.y || 0, r: (+e.x || 0) + (+e.w || 0), b: (+e.y || 0) + (+e.h || 0), fs: +e.fs || 30 }; let out = [];
+      if (e.type === 'text' || e.type === 'shape') out = [o];
+      else if (e.type === 'table' && Array.isArray(e.rows) && e.rows.length) out = rowsOf(e.rows, e.head !== false && e.rows.length > 1, o, star);
+      else if (e.type === 'chart' && Array.isArray(e.data)) out = rowsOf(e.data.map(v => Array.isArray(v) ? [v[0], (v[1] == null ? '' : v[1]) + (e.unit || '')] : [v]), false, o, star);
+      else if (e.type === 'dpv') { const f = frag(e.html), tb = f.querySelector('table'); if (tb) { const rows = [...tb.rows].map(t => [...t.cells].map(c => c.innerHTML)); if (rows.length) out = rowsOf(rows, rows.length > 1, o, h => esc(plain(h))); } else { const k = (+e.w || 1) / (+e.bw || +e.w || 1), z = [...String(e.html).matchAll(/font-size:\s*([\d.]+)px/g)].map(m => +m[1]); const cs = [...String(e.html).matchAll(/[^-]color:\s*(rgb\([^)]*\)|#[0-9a-f]{6})/gi)].map(m => m[1]); out = [{ ...o, e: { ...e, html: e.html, color: cs.length ? cs[cs.length - 1] : '' }, fs: (z.length ? Math.max(...z) : 28) * k }]; } }
+      out.forEach(q2 => { q2.t = plain(q2.e.html); }); out = out.filter(q2 => /[\p{L}\p{N}]/u.test(q2.t) && !/^그림:/.test(q2.t) && !(q2.y > 960 && /^\d+\s*\/\s*\d+$/.test(q2.t))); KID.set(e, out); return out; };
+    /* 장 유형(표지 · 카드 · 표 …)의 칸: 화면 순서대로 */
+    const LAY = new Map(), layout = n => { if (LAY.has(n)) return LAY.get(n); const s = S[n], out = []; if (s.layout && s.layout !== 'free') { const put = (h, fs) => { if (plain(h)) out.push({ e: { type: 'text', html: h, fs }, t: plain(h), x: 96, r: 1824, y: out.length * 2 - 900, b: out.length * 2 - 899, fs }); };
+      put(star(s.kicker), 26); put(star(s.title), 54); put(star(s.subtitle), 34); (Array.isArray(s.items) ? s.items : []).forEach(it => { if (typeof it === 'string') return put(star(it), 28); put((it.k ? '<span style="color:#FFA45C">' + star(it.k) + '</span>　' : '') + '<b>' + star(it.t) + '</b>', 34); put(star(it.d), 28); });
+      if (s.body && s.layout === 'table') { const rows = String(s.body).split('\n').filter(Boolean).map(l => l.split('|')); rowsOf(rows, rows.length > 1, { e: {}, x: 96, r: 1824, y: 0, b: 1 }, star).forEach(o => put(o.e.html, 28)); } else put(star(s.body), 28); put(star(s.meta), 28); put(star(s.source), 24); } LAY.set(n, out); return out; };
+    /* 여러 장의 같은 자리에 되풀이되는 글(메뉴 줄 · 기관 이름 · 바닥글)은 읽기 글에서 뺀다 */
+    let REP = null; const rep = o => { if (!REP) { REP = new Map(); S.forEach(s => new Set((s.els || []).flatMap(read).map(q2 => q2.t + '@' + Math.round(q2.x / 8) + ',' + Math.round(q2.y / 8))).forEach(k => REP.set(k, (REP.get(k) || 0) + 1))); } return N >= 8 && REP.get(o.t + '@' + Math.round(o.x / 8) + ',' + Math.round(o.y / 8)) >= Math.max(4, N * .3); };
+    const texts = () => [...layout(cur), ...(S[cur].els || []).filter(seen).flatMap(read).filter(o => !rep(o))].map(o => ({ ...o })).filter((o, i, a) => !a.slice(0, i).some(p => p.t === o.t && Math.abs(p.x - o.x) < 14 && Math.abs(p.y - o.y) < 14));
     /* 한 줄에 놓인 짧은 것은 옆 글에 붙인다 — 「핵심 · 1 · A · 5개」는 앞에, 「7점 · 지표 1개」는 뒤에 */
     const mid = o => (o.y + o.b) / 2, side = (o, a, d) => a.filter(p => p !== o && !p.gone && !/^\d+\s*[개점분]?$/.test(p.t) && Math.abs(mid(p) - mid(o)) < (/^\d$/.test(o.t) ? 60 : 26) && (d < 0 ? p.x < o.x : p.x > o.x && p.x - o.r < 60)).sort((p, q2) => d * (p.x - q2.x))[0];
-    const join = a => { a.forEach(o => { const m = /핵심$|^[0-9A-F①-⑤]$|^\d+\s*[개점]$|^(호출|응답|송신|복창)$/.test(o.t) && side(o, a, 1);
-      if (o.e.type === 'text' && /^(\d+\s*점?|지표 \d+개)$/.test(o.t) && !(m && m.x < o.r)) { const n = side(o, a, -1); if (n) { (n.suf = n.suf || []).push(o); o.gone = 1; return; } }
-      if (m && !m.pre) { m.pre = o; o.gone = 1; } }); return a.filter(o => !o.gone); };
+    /* 숫자와 단위가 따로 놓인 것(7 + 층 이상)은 한 낱말로 */
+    const UNIT = /^(층|분|명|대|건|회|번|일|년|개|시간|항목|문항|가지|점|초|배|장|쪽|천원|만|억|L|ℓ|bar|dB|MPa|㎡|kg|km|mm|cm|m|%|p)(\s|$|·|\()/;
+    const units = a => { a.forEach(o => { if (!/^[\d.,]+$/.test(o.t)) return; const u = a.filter(p => p !== o && !p.gone && UNIT.test(p.t) && p.t.length <= 9 && p.x > o.x && p.x - o.r < 60 && Math.abs(p.b - o.b) < 60 || (p !== o && !p.gone && UNIT.test(p.t) && p.t.length <= 9 && p.x > o.x && p.x - o.r < 40 && Math.abs(mid(p) - mid(o)) < 70) || (o.fs >= 60 && p !== o && !p.gone && UNIT.test(p.t) && p.t.length <= 9 && Math.abs(p.x - o.x) < 12 && p.y > o.y && p.y - o.b < 40)).sort((p, q2) => p.x - q2.x)[0]; if (!u) return; o.t += u.t; o.e = { ...o.e, html: esc(o.t) }; o.r = Math.max(o.r, u.r); u.gone = 1; }); return a.filter(o => !o.gone); };
+    const join = a => { a = units(a); a.forEach(o => { const m = /핵심$|^[0-9A-F①-⑤]$|^\d+\s*[개점]$|^(호출|응답|송신|복창)$/.test(o.t) && side(o, a, 1);
+      if (o.e.type === 'text' && (SCORE ? /^(\d+\s*점?|지표 \d+개)$/ : /^\d+\s*점$/).test(o.t) && !(m && m.x < o.r)) { const n = side(o, a, -1); if (n) { (n.suf = n.suf || []).push(o); o.gone = 1; return; } }
+      if (m && !m.pre && !(/^\d+$/.test(o.t) && /^\d/.test(m.t) && !SCORE)) { m.pre = o; o.gone = 1; } }); return a.filter(o => !o.gone); };
     /* 읽는 순서: 단으로 갈라지면 왼쪽 단부터. 단을 가로지르는 넓은 글이 있으면 그 글 위 · 그 글 · 아래로 먼저 나눈다 */
     const cut = (a, lo, hi, gap) => { const v = [...a].sort((p, q2) => p[lo] - q2[lo]), g = [[v[0]]]; let m = v[0][hi]; v.slice(1).forEach(o => { if (o[lo] > m - gap) g.push([o]); else g[g.length - 1].push(o); m = Math.max(m, o[hi]); }); return g; };
-    const flow = a => { if (a.length < 2) return a; const c = cut(a, 'x', 'r', 2); if (c.length > 1) return c.flatMap(flow);
+    /* 번호가 세로로 선 목록은 번호마다 한 줄로, 줄이 맞는 표는 가로줄마다 한 묶음으로 읽는다 */
+    const ORD = /^(0?\d|1\d|[①-⑳Ⅰ-Ⅻ])$/;
+    const grid = c => { if (c.length < 2 || !c.every(g => g.length > 2 && g.every(o => !o.pre && !o.suf) && g.slice(1).every(o => o.fs === g[1].fs))) return null; const key = [...c].sort((p, q2) => q2.length - p.length)[0].map(mid).sort((p, q2) => p - q2); if (key.some((k, i) => i && k - key[i - 1] < 30)) return null; const at = o => key.findIndex(k => Math.abs(k - mid(o)) < 22); if (c.some(g => { const z = g.map(at); return z.includes(-1) || new Set(z).size < z.length; })) return null;
+      const w = c.map(g => Math.max(...g.map(o => o.r - o.x))), num = c.slice(1).some(g => g.filter(o => /^[\d.,]+\s*\S{0,2}$/.test(o.t)).length >= g.length / 2); if (!num && Math.max(...w) / Math.min(...w) < 1.25) return null;
+      const T0 = []; c.forEach(g => { const h = g.find(o => at(o) === 0); if (!T0.length || (h && T0[0][0].some(o => at(o) === 0 && o.t === h.t)) || (T0[0][0] !== g && g.filter(o => !/^[\d.,%]+$/.test(o.t) && T0[0][0].some(p => at(p) === at(o) && p.t === o.t)).length > 1)) T0.push([]); T0[T0.length - 1].push(g); });
+      if (T0.some(t => t.length < 2)) return null;
+      return T0.flatMap(t => key.map((k, i) => t.map(g => g.find(o => at(o) === i)).filter(Boolean)).filter(row => row.length).map(row => ({ ...row[0], e: { ...row[0].e, type: 'text', html: '<b>' + esc(row[0].t) + '</b>' + (row.length > 1 ? '　' + row.slice(1).map(o => esc(o.t)).join(' · ') : '') }, t: row.map(o => o.t).join(' '), fs: Math.min(32, Math.max(...row.map(o => o.fs))), row: 1, r: Math.max(...row.map(o => o.r)) }))); };
+    const flow = a => { if (a.length < 2) return a; const c = cut(a, 'x', 'r', 2);
+      if (c.length > 1) { const n = c[0]; if (n.length > 2 && n.every(o => ORD.test(o.t))) { const y = n.map(mid).sort((p, q2) => p - q2), cutY = y.slice(1).map((v, i) => (v + y[i]) / 2); if (y.every((v, i) => !i || v - y[i - 1] > 40)) return y.flatMap((v, i) => { const g = a.filter(o => (!i || mid(o) >= cutY[i - 1]) && (i === y.length - 1 || mid(o) < cutY[i])), h = g.find(o => n.includes(o)), rest = flow(g.filter(o => o !== h)); if (rest[0] && !rest[0].pre) { rest[0].pre = h; return rest; } return [h, ...rest]; }); }
+        const g = grid(c); if (g) return g; return c.flatMap(flow); }
       const W = Math.max(...a.map(o => o.r)) - Math.min(...a.map(o => o.x)), big = a.filter(o => o.r - o.x > W * .72).sort((p, q2) => mid(p) - mid(q2)), sm = a.filter(o => !big.includes(o));
-      if (big.length && sm.length > 1 && cut(sm, 'x', 'r', 2).length > 1) { const out = []; let rest = sm; big.forEach(o => { const up = rest.filter(p => mid(p) < mid(o)); rest = rest.filter(p => !up.includes(p)); out.push(...flow(up), o); }); return [...out, ...flow(rest)]; }
+      if (big.length && sm.length > 1 && cut(sm, 'x', 'r', 2).length > 1) { const out = []; let rest = sm; big.forEach(o => { const up = rest.filter(p => mid(p) < mid(o) - 26 || (mid(p) < mid(o) + 26 && p.x < o.x)); rest = rest.filter(p => !up.includes(p)); out.push(...flow(up), o); }); return [...out, ...flow(rest)]; }
       const w = cut(a, 'y', 'b', 8); if (w.length > 1) return w.flatMap(flow); return a.sort((p, q2) => Math.abs(mid(p) - mid(q2)) < 40 ? p.x - q2.x : mid(p) - mid(q2)); };
     const rk = a => a.sort((p, q2) => (+p.e.rk || 0) - (+q2.e.rk || 0));
     const pv = () => +S[cur].pv && !(+S[cur].pvx && step >= +S[cur].pvx) ? +S[cur].pv : 0;
-    const light = c => { const m = /^#([0-9a-f]{6})$/i.exec(c || ''); if (!m) return ''; const n = parseInt(m[1], 16); return .3 * (n >> 16) + .59 * (n >> 8 & 255) + .11 * (n & 255) > 135 ? c : ''; };
+    const light = c => { const q2 = /^rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c || ''), m = /^#([0-9a-f]{6})$/i.exec(c || ''); if (!m && !q2) return ''; const n = q2 ? (q2[1] << 16) + (q2[2] << 8) + +q2[3] : parseInt(m[1], 16); return .3 * (n >> 16) + .59 * (n >> 8 & 255) + .11 * (n & 255) > 135 ? c : ''; };
     const line = o => { const d = document.createElement('div'); const now = step > 0 && +o.e.step === step; d.className = 'rd-l' + (o.fs >= 44 ? ' h' : o.fs >= 33 ? ' b' : '') + (/^(출처|노트)/.test(o.t) ? ' s' : '') + (o.tag ? ' t' : '') + (now ? ' now' : ''); const c = light(o.e.color); if (c) d.style.color = c;
-      const t = document.createElement('template'); t.innerHTML = String(o.e.html || '').replace(/<br\s*\/?>/gi, (o.fs >= 44 ? o.t.length <= 14 : o.t.length <= 26 && !/[\d·=]/.test(o.t)) ? ' ' : '\n'); (function walk(from, to) { from.childNodes.forEach(n => { if (n.nodeType === 3) to.append(n.textContent); else if (n.nodeType === 1) { const m = document.createElement('span'), cc = light(n.style.color); if (cc) m.style.color = cc; if (/^(B|STRONG)$/.test(n.tagName)) m.style.fontWeight = 800; to.append(m); walk(n, m); } }); })(t.content, d); if (o.pre) { const m = document.createElement('em'); m.className = 'rd-p1'; m.textContent = o.pre.t; d.prepend(m); } (o.suf || []).forEach(q2 => { const m = document.createElement('em'); m.className = 'rd-s1'; m.textContent = q2.t.replace(/^(\d+)$/, '$1점'); d.append(m); }); return d; };
+      const src = frag(String(o.e.html || '').replace(/<br\b[^>]*>/gi, !o.row && (o.fs >= 44 ? o.t.length <= 14 : o.t.length <= 26 && !/[\d·=]/.test(o.t)) ? ' ' : '\n'));
+      (function walk(from, to) { from.childNodes.forEach(n => { if (n.nodeType === 3) to.append(n.textContent); else if (n.nodeType === 1) { const m = document.createElement('span'), cc = light(n.style.color); if (cc) m.style.color = cc; if (/^(B|STRONG)$/.test(n.tagName)) m.style.fontWeight = 800; if (/^(DIV|P|LI|TR)$/.test(n.tagName) && n.previousSibling && /\S$/.test(d.textContent)) to.append('\n'); to.append(m); walk(n, m); } }); })(src, d);
+      if (o.pre) { const m = document.createElement('em'); m.className = 'rd-p1'; m.textContent = o.pre.t; d.prepend(m); } (o.suf || []).forEach(q2 => { const m = document.createElement('em'); m.className = 'rd-s1'; m.textContent = q2.t.replace(/^(\d+)$/, '$1점'); d.append(m); }); return d; };
     function paint() {
       const on = mq.matches && !ended; document.body.classList.toggle('rd-on', on); if (!on || cur < 0) return;
       if (!box) { box = document.createElement('section'); box.className = 'play-read'; box.innerHTML = '<div class="rd-list" aria-live="polite"></div><div class="rd-nav"><button type="button" class="rd-p" aria-label="이전">이전</button><span></span><button type="button" class="rd-n" aria-label="다음">다음</button></div>'; document.body.append(box); list = box.firstChild;
         box.querySelector('.rd-p').onclick = () => prev(); box.querySelector('.rd-n').onclick = () => next();
         let x0 = 0, y0 = 0; list.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true }); list.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { if (dx < 0) next(); else prev(); } }, { passive: true }); }
-      const last = Math.max(0, ...(S[cur].els || []).map(e => Math.max(+e.step || 0, +e.exit || 0)));
+      const last = TS.live(els[cur]).total;
       box.querySelector('.rd-nav span').innerHTML = `<b>${cur + 1}</b> / ${N}` + (last ? `<i>클릭 ${step} / ${last}</i>` : '');
       const key = cur + ':' + step; if (key === sig) return; const same = sig.split(':')[0] === '' + cur; sig = key;
       const P = pv(), every = texts(), tags = every.filter(o => o.e.rd === 't'), all = every.filter(o => o.e.rd !== 't'); tags.forEach(o => { o.tag = 1; }); let a = all;
       if (P) { const R = join(all.filter(o => o.x >= P)), L = join(all.filter(o => o.x < P)), H = L.filter(o => o.y < 120 && o.e.type === 'text' && !+o.e.step); a = [...H, ...rk(flow(R)), ...rk(flow(L.filter(o => !H.includes(o))))]; }
       else { const top = all.filter(o => o.y < 190 && (o.x < 700 || o.y < 130) && !+o.e.step), rest = join(all.filter(o => !top.includes(o))); a = [...top.sort((p, q2) => (p.x > 700) - (q2.x > 700) || p.y - q2.y), ...rk(flow(rest))]; }
       a.push(...tags.filter(o => !a.some(p => p.t === o.t))); if (!a.length) a = [{ e: { html: TS.E(deck.title) }, t: deck.title, fs: 44 }, { e: { html: TS.E(deck.subtitle || '') }, t: ' ', fs: 28 }];
-            a = a.filter((o, i) => !i || o.t !== a[i - 1].t); list.replaceChildren(...a.map(line)); if (!list.querySelector('.rd-l:not(.now)')) list.querySelectorAll('.now').forEach(x => x.classList.remove('now')); if (!same) list.scrollTop = 0;
+      a = a.filter((o, i) => !i || o.t !== a[i - 1].t || /\d/.test(o.t));
+      /* 칸마다 번호가 머리에 붙은 장: 번호 차례로 읽고 번호를 제목 앞에 붙인다. 번호가 이어지지 않거나(표의 값) 번호 뒤 글이 제목이 아니면 그대로 둔다 */
+      if (!SCORE) { const at = a.map((o, i) => /^0?\d{1,2}$/.test(o.t) && !o.pre ? i : -1).filter(i => i >= 0), v = at.map(i => +a[i].t), lo = Math.min(...v), two = lo > 1 ? at.length > 2 && at.every(i => a[i].t.length === 2) : (S[cur].els || []).flatMap(read).some(o => /^0?2$/.test(o.t));
+        if (at.length && lo && two && new Set(v).size === v.length && Math.max(...v) - lo === v.length - 1) { const L = at.length > 1 ? Math.max(...at.slice(1).map((n, i) => n - at[i])) : 2, ch = at.map((n, i) => a.slice(n, i < at.length - 1 ? at[i + 1] : Math.min(a.length, n + L)));
+          if (ch.every(c => c[1] && !c[1].pre && /\p{L}/u.test(c[1].t) && c.slice(1).every(o => o.fs <= c[1].fs))) { const tail = a.slice(at[at.length - 1] + ch[ch.length - 1].length); a = [...a.slice(0, at[0]), ...ch.map((c, i) => [v[i], c]).sort((p, q2) => p[0] - q2[0]).flatMap(([, c]) => { c[1].pre = c[0]; if (c[1].fs < 33) c[1].fs = 33; return c.slice(1); }), ...tail]; } } }
+      list.replaceChildren(...a.map(line)); if (!list.querySelector('.rd-l:not(.now)')) list.querySelectorAll('.now').forEach(x => x.classList.remove('now')); if (!same) list.scrollTop = 0;
       const n1 = list.querySelector('.now'); if (n1) requestAnimationFrame(() => list.scrollTo({ top: Math.max(0, n1.offsetTop - list.offsetTop - 14), behavior: motion ? 'smooth' : 'auto' }));
       scale();
     }
