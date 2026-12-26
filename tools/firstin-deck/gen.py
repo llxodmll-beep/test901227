@@ -663,7 +663,7 @@ def _plates_move(shot, n):
         e += [S(60, 916, 330, 60, NAVY, '주황 띠 = 가는 길', 28, '#FFFFFF', radius=8, exit=2, delay=1.4, anim='wipe'), S(60, 916, 10, 60, OR, shape='rect', radius=0, exit=2, delay=1.4, anim='fade')]
         e += [S(60, 64, 700, 70, NAVY, '펌프차 운전실　4층 빌라 · 3층 화재', 32, '#FFFFFF', radius=8, step=2, exit=n, anim='wipe'), S(60, 64, 10, 70, RED_, shape='rect', radius=0, step=2, exit=n, anim='fade')]
         (wx, wy), (vx, vy) = ARRQ(-3.4, -4.8, 7.7), ARRQ(-3.0, -4.66, 10.7)
-        e += tagat(FX0 + wx, wy, '3층 화재', RED_, side='l', step=n, delay=12.2) + tagat(FX0 + vx, vy, '4층 구조대상자', OR, side='l', step=n, delay=12.8)
+        e += tagat(FX0 - 120 + wx, wy, '3층 화재', RED_, side='r', step=n, delay=12.2) + tagat(FX0 - 120 + vx, vy, '4층 구조대상자', OR, side='r', step=n, delay=12.8)
         return e
     if shot == 'declare':
         P, Tk, sl = (1140, 870), (1690, 770), -.24
@@ -1066,7 +1066,10 @@ SL = []
 # 표지 (시네마틱 표지 — 무음 영상이 한 번 돌고 표지에서 멈춘다)
 SL.append(slide('cover', [
     dict(plate('front', anim='none'), id='coverbg'),
-    shade('glow2', 1060, 590, 480, 560, anim='fade', dur=1.6, delay=.6),   # 지휘관 자리를 살짝 밝게(사용자 요청)
+    # (흐린 지휘관을 밝히던 빛은 지휘관 조각을 새로 세우며 뺐다)
+    # 투입 직전 구조대원 2명(2026-12-26 사용자 요청): 한 명은 무전하며 건물을 보고 서 있고, 한 명은 왼쪽에서 뛰어 들어와 지휘관 옆에 선다
+    dict(img('s-rescue-back-cd.png', 988, 744, 141, 285, fit='fill', anim='fade', dur=.6, delay=.2), src='media/iso/s-rescue-back-cd.png'),
+    dict(img('s-rerun.webp', 1090, 762, 198, 293, fit='fill', anim='path'), path='M -140.0 908.5 L 1189.0 908.5', ease='linear', walk=True, sheet=4, walkT=.17, flip=True, delay=.5, dur=2.95),
     {'id': 'logo', 'type': 'image', 'x': 96, 'y': 70, 'w': 52, 'h': 56, 'src': '../assets/cpr-ifa-emblem.png', 'fit': 'contain', 'px': 50, 'py': 50, 'zoom': 1, 'mask': 'none', 'radius': 0, 'anim': 'fade'},
     T(162, 80, 600, 40, '인천소방학교 지휘역량강화센터', 26, '#FFFFFF', 700, anim='fade'),
     T(96, 300, 700, 44, '선착대장 자격인증 교육', 30, '#FF9A4D', 800, ls=0.04, anim='fade', delay=0.2),
@@ -1074,7 +1077,10 @@ SL.append(slide('cover', [
     S(96, 618, 96, 8, OR, shape='rect', radius=0, anim='wipe', delay=0.6),
     T(96, 652, 720, 120, '출동부터 지휘권 이양까지,<br>13개 지표를 현장 순서대로', 36, '#E6E9F2', 700, lh=1.4, delay=0.7),
     T(96, 930, 700, 40, '대상 선착대장(소방위)　·　120분', 26, '#E6E9F2', 600, anim='fade', delay=0.9),
-], '[시간] 1분 · 클릭 없음\n표지 그림(사용자가 만든 생성 그림 · 미니어처 그림체)이 천천히 다가오고, 3층 불빛 · 연기 · 경광등이 움직인다: 펌프차와 물탱크차가 화재가 난 4층 빌라 앞에 막 도착한 장면 — 오늘 교육 전체가 이 한 현장을 따라간다.\n"오늘은 실기평가표 13개 지표를, 출동하는 순간부터 지휘권을 넘겨줄 때까지 현장 순서대로 따라가 보겠습니다."\n[출처] 장면은 교육용 가상 장면이다(코드로 그린 3D 모형, 축척 아님). 차량 색 · 대원 복장은 「소방 레퍼런스」 교안 기준.', '1분', '도입', bg={'fill': '#E8EDF3', 'off': True}))
+    dict(img('s-cmdr-radio-d.webp', 1216, 758, 156, 313, fit='fill', anim='fade', dur=.5, delay=.1), id='covercmdr'),      # 무전하는 지휘관 뒷모습(cut/r7_cover.py)
+    # 들것 운반(2026-12-26 사용자 요청 · 미니어처 레퍼런스): 구급대원 2명이 오른쪽에서 걸어 들어와 선다. 환자 발이 가는 쪽(평지 이송). 띠 = cut/r7_carry.py
+    dict(img('s-carry8.webp', 1368, 716, 546, 316, fit='fill', anim='path'), path='M 2231.0 874.0 L 1641.0 874.0', ease='linear', walk=True, sheet=8, walkT=.55, delay=.8, dur=4.8),
+], '[시간] 1분 · 클릭 없음\n장이 열리면 구급대원 2명이 들것으로 환자를 옮기며 오른쪽에서 걸어 들어와 멈춘다(약 6초). 구조대원 1명은 왼쪽에서 뛰어 들어와, 무전하는 구조대원과 나란히 지휘관 옆에 선다(투입 직전).\n표지 그림(사용자가 만든 생성 그림 · 미니어처 그림체)이 천천히 다가오고, 3층 불빛 · 연기 · 경광등이 움직인다: 펌프차와 물탱크차가 화재가 난 4층 빌라 앞에 막 도착한 장면 — 오늘 교육 전체가 이 한 현장을 따라간다.\n"오늘은 실기평가표 13개 지표를, 출동하는 순간부터 지휘권을 넘겨줄 때까지 현장 순서대로 따라가 보겠습니다."\n[출처] 장면은 교육용 가상 장면이다(코드로 그린 3D 모형, 축척 아님). 차량 색 · 대원 복장은 「소방 레퍼런스」 교안 기준.', '1분', '도입', bg={'fill': '#E8EDF3', 'off': True}))
 
 # 첫 질문
 SL.append(slide('ask', bleed('cmd', (56, 32, 884, 1016)) + head('도입', '평가관은 20분 동안 무엇을 보는가') + [
@@ -1593,11 +1599,13 @@ for _s in SL:
     for _e in _s['els']:
         if str(_e.get('src', '')).endswith('-c.jpg') and os.path.exists(os.path.join(ROOT, 'taestep', _e['src'][:-6] + '-c2.jpg')): _e['src'] = _e['src'][:-6] + '-c2.jpg'      # 그을음을 넣고 창턱을 맞춘 판(cut/r5_fire.py)
         if _e.get('src') == 'media/firstin-g-rescue-n-i-c2.jpg': _e['src'] = 'media/firstin-g-rescue-n-i-c3.jpg'      # 탄 창문을 제대로 그린 판(cut/r6_fix.py)
+        if _e.get('src') == 'media/firstin-g-front-d-c2.jpg': _e['src'] = 'media/firstin-g-front-d-c3.jpg'      # 그려진 지휘관을 지운 판(cut/r7_cover.py)
 # 맨 앞 오프닝(2026-12-25 사용자 지시 「첫 스타트로 넣어줘」): 센터 오프닝 영상(장비 홀로그램 없는 판 · 음악 있음). 영상 위 투명한 판 = 화면을 눌러도 다음 장으로 넘어가게
 SL.insert(0, slide('opening', [
-    {'id': 'opvid', 'type': 'embed', 'x': 0, 'y': 0, 'w': 1920, 'h': 1080, 'url': 'media/mbrief/opening-icc-action-j.mp4', 'poster': 'media/mbrief/poster-icc-action-j.jpg', 'autoplay': True, 'controls': False, 'radius': 0, 'anim': 'none'},
-    dict(S(0, 0, 1920, 1080, 'rgba(0,0,0,0)', shape='rect', radius=0, anim='none'), id='opcover')],
-    '[시간] 11.5초 · 클릭 없음(120분에는 넣지 않음)\n지휘역량강화센터 오프닝 영상 — 장이 열리면 음악과 함께 저절로 재생되고 마지막 장면에서 멈춘다. 다음으로 넘기면 표지가 나온다. 주소로 바로 열어 소리가 막히면 소리 없이 먼저 돌고 [▶ 소리와 함께 처음부터] 단추가 나온다 — 누르면 음악과 함께 다시 시작한다.\n발표 전에 컴퓨터 · 강의실 스피커 소리 크기를 확인한다. 소리 크기는 발표 막대의 [소리]로 조절한다. 다시 보려면 다음 장으로 갔다가 이전 장으로 돌아온다.\n[출처] 영상 = 교육용 연출 장면(코덱스로 그린 미니어처 그림 + 계산으로 만든 불길 · 효과음, 음악은 공개 악기 음원 MuseScore General SoundFont(MIT)로 연주). 영문 이름 표기는 공식 명칭인지 확인 필요.', section='도입', bg={'fill': '#0B0B0C', 'off': True}))
+    {'id': 'opvid', 'type': 'embed', 'x': 0, 'y': 0, 'w': 1920, 'h': 1080, 'url': 'media/mbrief/opening-icc-action-j.mp4', 'poster': 'media/mbrief/poster-icc-action-j.jpg', 'autoplay': False, 'playStep': 1, 'controls': False, 'radius': 0, 'anim': 'none'},
+    dict(S(0, 0, 1920, 1080, 'rgba(0,0,0,0)', shape='rect', radius=0, anim='none'), id='opcover'),
+    dict(S(0, 0, 8, 8, 'rgba(0,0,0,0)', shape='rect', radius=0, anim='none', step=1), id='opgo')],
+    '[시간] 11.5초 · 클릭 1번(120분에는 넣지 않음)\n지휘역량강화센터 오프닝 영상 — 처음에는 완성된 마지막 장면(지휘관 · 센터 로고)이 멈춘 화면으로 떠 있고, (클릭) 하면 음악과 함께 처음부터 재생되어 같은 장면에서 멈춘다. 한 번 더 다음으로 넘기면 표지가 나온다. 발표 전에 컴퓨터 · 강의실 스피커 소리 크기를 확인한다. 소리 크기는 발표 막대의 [소리]로 조절한다. 다시 보려면 이전(←)을 누른 뒤 다시 다음을 누른다.\n[출처] 영상 = 교육용 연출 장면(코덱스로 그린 미니어처 그림 + 계산으로 만든 불길 · 효과음, 음악은 공개 악기 음원 MuseScore General SoundFont(MIT)로 연주). 영문 이름 표기는 공식 명칭인지 확인 필요.', section='도입', bg={'fill': '#0B0B0C', 'off': True}))
 # 결론 띠(2026-12-26 사용자 요청 「맨아래 주황색 박스 · 전체 페이지」): 모션 · 효과 레퍼런스 61장 「결론 띠 레시피」 + 17장 형광펜 + 테두리 빛(trace)을 합친 자막 판 — 핵심 낱말 하나만 칠한다
 KEYW = {'ask': '현장 순서대로', 'who': '그 시간을 지휘하는 사람', 'stage3': '70점', 'time30': '12개 지표', 'how': '무전으로 말해야', 'pass': '주요행동지표 하나', 'four': '4개', 'bar100': '대응활동 49점', 'table13': '별표 넷', 'star4': '하나라도', 'tier': '50점',
         'ex-enroute': '이미 시작', 'ex-declare': '내가 지휘한다', 'ex-sizeup': '방면으로', 'ex-strategy': '상황이 바뀌면 바꾼다', 'ex-priority': '순서가 곧 판단', 'ex-deploy': '구역을 나누고', 'ex-assign': '누가 · 어디서 · 무엇을', 'ex-request': '빠를수록', 'ex-risk': '보이면 막는다',
