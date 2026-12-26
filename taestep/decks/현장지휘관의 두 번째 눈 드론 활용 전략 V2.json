@@ -7,7 +7,7 @@
  "transition": "fade",
  "from": "dpv",
  "created": "2026-12-25T02:39:52.000Z",
- "modified": "2026-12-25T13:06:23.000Z",
+ "modified": "2026-12-26T00:39:41.000Z",
  "slides": [
   {
    "id": "zib2omm0k",
@@ -18,7 +18,7 @@
     {
      "id": "day",
      "type": "image",
-     "src": "media/drone-command-depth.jpg",
+     "src": "media/drone-cover-ir-flight-p.jpg",
      "x": 0,
      "y": 0,
      "w": 1920,
