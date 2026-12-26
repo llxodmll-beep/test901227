@@ -1873,6 +1873,13 @@ for _s in SL:
         if _f in _FINE and e.get('sheet'): e.update(src=re.sub(r'(12|8)(?=(-d)?\.webp)', str(_FINE[_f]), e['src']), sheet=_FINE[_f], ease='walk', gait=1)
         if e.get('path') and (_f.endswith('-dl.png') or _f == 'pump-side.png'): e['car'] = 1
         if _f and (e.get('sheet') or _f.startswith(_LIVE)) and not e.get('idle') and not e.get('vanish'): _n += 1; e.update(idle='breathe', idleP=round(3.3 + _n * .37 % 1.3, 2), idleAt=round(_n * .77 % 2.1, 2))
+# 공기용기는 은색(2026-12-26 사용자 지적 「공기용기가 검정은 없어」): 등에 멘 용기가 검정이던 조각을 은색 판으로(cut/r21_silver.py · r21_run.py). 원래 그림은 그대로 둔다
+_SILVER = {'%s.webp' % n: '%s-v.webp' % n for n in ('en24', 'en24-d', 're24', 're24-d', 'rerun24', 'rescue-in2', 'retalk3', 'atkcrew')}
+_SILVER.update({'en12s.webp': 'en24s-v.webp', 'en12s-d.webp': 'en24s-d-v.webp', 're12s.webp': 're24s-v.webp', 're12s-d.webp': 're24s-d-v.webp', 'team.png': 'team2.png', 'team-d.png': 'team-d2.png', 'lens-atk-b.webp': 'lens-atk-v.webp', 'lens-ladder.jpg': 'lens-ladder2.jpg'})
+for _s in deck['slides']:
+    for e in _s['els']:
+        _f = str(e.get('src', '')).split('media/firstin-s-')[-1]
+        if _f in _SILVER: e['src'] = 'media/firstin-s-' + _SILVER[_f]
 # 시인성(2026-12-26 사용자 요청 「교안이니까 시인성 좋게」): ① 흰 글을 얹은 주황 · 파랑 판을 한 단계 진하게(대비 3.6 · 4.3 → 4.6 · 5.3) ② 개념 장의 작은 글(34 이하)을 제 자리 안에서 줄 수가 늘지 않는 만큼 키운다(최대 1.25배)
 _DEEP = {'#E8590C': '#CC4A06', '#5C7CA8': '#4F6D98'}
 def grow(sl):
