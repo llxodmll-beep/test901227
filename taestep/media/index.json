@@ -1,6 +1,18 @@
 {
  "items": [
   {
+   "src": "media/iso/s-back-cmdr-ed.png",
+   "name": "실기평가표 해설 · 지휘관 뒷모습 · 저녁(온전한 판)"
+  },
+  {
+   "src": "media/firstin-s-pump-e-dl.png",
+   "name": "실기평가표 해설 · 펌프차 · 저녁(온전한 판)"
+  },
+  {
+   "src": "media/firstin-s-tank-e-dl.png",
+   "name": "실기평가표 해설 · 물탱크차 · 저녁(온전한 판)"
+  },
+  {
    "src": "media/iso/s-drone-e.png",
    "name": "입체 미니어처 조각 · 드론(다시 오린 판)"
   },
