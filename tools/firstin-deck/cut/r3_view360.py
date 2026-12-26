@@ -3,7 +3,8 @@
 #   python3 tools/firstin-deck/cut/r3_view360.py → firstin-s-view360.webp(한 번 돌고 옥상에서 멈춤) · firstin-s-mon.webp(모니터 + 받침대, 같은 영상) · firstin-s-monl.webp(모니터, 계속 돎)
 #   … r3_view360.py empty → firstin-s-monl2.webp: 구조가 끝난 뒤(44 · 46쪽) — 창가와 옥상에 구조대상자가 없는 판(2026-12-26 사용자 요청)
 import cv2, numpy as np, sys, multiprocessing as mp
-EMPTY = 'empty' in sys.argv
+#   … r3_view360.py out → firstin-s-monl3.webp: 불까지 꺼진 뒤(44 · 46쪽)
+OUTF = 'out' in sys.argv; EMPTY = OUTF or 'empty' in sys.argv
 from PIL import Image, ImageDraw, ImageFont
 M = 'taestep/media/firstin-'; a = cv2.imread(M + 'g-after-f-e.jpg'); n = cv2.imread(M + 'g-cmd-n-h.jpg'); FT = lambda z: ImageFont.truetype('.claude/skills/bookforge/assets/fonts/Pretendard-Black.ttf', z)
 def rect(im, q, w, h): return cv2.warpPerspective(im, cv2.getPerspectiveTransform(np.float32(q), np.float32([(0, 0), (w, 0), (w, h), (0, h)])), (w, h), flags=cv2.INTER_CUBIC)
@@ -11,7 +12,8 @@ FQ = [(976, 199), (1387, 164), (1382, 591), (976, 665)]
 F = rect(a, FQ, 560, 560); S = rect(a, [(867, 93), (975, 199), (975, 665), (869, 535)], 440, 560); V = rect(n, [(x * 1.1495 + .2, y * 1.1495 - 8 + 5) for x, y in FQ], 560, 560)
 F2, S2 = F[312:424].copy(), S[306:428].copy(); S[428:560] = cv2.resize(S2, (440, 132))                              # 화단에 가린 1층은 2층으로
 C = F.copy(); C[165:306] = cv2.resize(F2, (560, 141)); C[424:560] = cv2.resize(F2, (560, 136)); C[128:168, 40:240] = C[128:168, 300:500]; D = S[:, ::-1].copy()     # C(뒤) = 창만 있는 벽 · D = B 를 뒤집은 벽
-A = F.copy(); A[44:150, 60:214] = rect(cv2.imread(M + 'g-cmd-n-i-c4.jpg'), [(x * 1.1495 + .2, y * 1.1495 - 8 + 5) for x, y in FQ], 560, 560)[44:150, 60:214] if EMPTY else V[44:150, 60:214]                                                                    # 4층 창가 구조대상자
+A = F.copy(); A[44:150, 60:214] = rect(cv2.imread(M + 'g-cmd-n-i-c4.jpg'), [(x * 1.1495 + .2, y * 1.1495 - 8 + 5) for x, y in FQ], 560, 560)[44:150, 60:214] if EMPTY and not OUTF else F[44:150, 60:214] if OUTF else V[44:150, 60:214]                                                                    # 4층 창가 구조대상자
+if OUTF: A[:430] = rect(cv2.imread(M + 'g-cmd-n-i-c5.jpg'), [(x * 1.1495 + .2, y * 1.1495 - 8 + 5) for x, y in FQ], 560, 560)[:430]      # 크게 번진 그을음
 lift = lambda t, k: (t.astype(np.float32) * k).clip(0, 255).astype(np.uint8); A, S, C, D = lift(A, 1.25), lift(S, 1.3), lift(C, 1.12), lift(D, 1.3)
 R = rect(a, [(867, 92), (1222, 55), (1389, 163), (975, 199)], 560, 440); t = R[230:390, 40:300]; fl = np.tile(np.vstack([np.hstack([t, t[:, ::-1]]), np.hstack([t[::-1], t[::-1, ::-1]])]), (2, 2, 1))[:440, :560]; R2 = np.full_like(R, (205, 190, 196)); R2[22:418, 22:538] = fl[22:418, 22:538]; R2 = lift(R2, 1.25)
 P1 = lift(rect(a, [(1091, 70), (1191, 57), (1191, 112), (1092, 121)], 200, 110), 1.25); P2 = np.hstack([P1[:, :70], P1[:, 69::-1], P1[:, :60]]); PT = lift(np.full((60, 60, 3), (150, 128, 130), np.uint8), 1.1)
@@ -36,8 +38,10 @@ def proj(c, t):
 def quad(d, tex, q, p, al=1.):
     v = np.array([p(x) for x in q])
     if (v[:, 2] < .3).any(): return
-    h, w = tex.shape[:2]; m = cv2.getPerspectiveTransform(np.float32([(0, 0), (w, 0), (w, h), (0, h)]), np.float32(v[:, :2] * 2)); L = cv2.warpPerspective(tex, m, (W * 2, H * 2), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
-    k = np.zeros((H * 2, W * 2), np.uint8); cv2.fillPoly(k, [np.int32(v[:, :2] * 2 * 16)], 255, cv2.LINE_AA, 4); k = k[..., None] / 255. * al; d[:] = d * (1 - k) + L[..., :3] * k
+    h, w = tex.shape[:2]; m = cv2.getPerspectiveTransform(np.float32([(0, 0), (w, 0), (w, h), (0, h)]), np.float32(v[:, :2] * 2)); b = v[:, :2] * 2; x0, y0 = np.maximum(np.floor(b.min(0)) - 3, 0).astype(int); x1, y1 = np.minimum(np.ceil(b.max(0)) + 4, (W * 2, H * 2)).astype(int)      # 그 면이 놓이는 자리만 그린다(빠르게)
+    if x1 <= x0 or y1 <= y0: return
+    L = cv2.warpPerspective(tex, np.float64([[1, 0, -x0], [0, 1, -y0], [0, 0, 1]]) @ m, (int(x1 - x0), int(y1 - y0)), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
+    k = np.zeros((y1 - y0, x1 - x0), np.uint8); cv2.fillPoly(k, [np.int32((b - (x0, y0)) * 16)], 255, cv2.LINE_AA, 4); k = k[..., None] / 255. * al; d[y0:y1, x0:x1] = d[y0:y1, x0:x1] * (1 - k) + L[..., :3] * k
 def box(d, c, p, o, s, tx, al=1.):
     """o = 바닥 가운데, s = (너비, 깊이, 높이), tx = 앞 · 왼쪽 · 뒤 · 오른쪽 · 위"""
     x, y, z = o; a_, b_, h = s[0] / 2, s[1] / 2, s[2]; X0, X1, Y0, Y1 = x - a_, x + a_, y - b_, y + b_; Z = z + h
@@ -75,9 +79,10 @@ def scene(tm):
         dist = np.hypot(c[0] - x, c[1] - y); al = np.clip((dist - dc + 4.6) / 2, 0, 1); items.append((dist, lambda x=x, y=y, al=al: bill(d, TREE, (x, y, 0), 1.9, p, al=al)))
     def main():
         box(d, c, p, (0, 0, 0), (BW, BD, BH), [A, S, C, D, R2]); q = int(tm * 14)
-        if c[1] < -BD / 2 - .5:      # 3층 화점(앞면)
+        if c[1] < -BD / 2 - .5 and not OUTF:      # 3층 화점(앞면)
             vis = float(np.clip((-c[1] - BD / 2) / 3, 0, 1)); fx = -BW / 2 + BW * 142 / 560; bill(d, FL[q % len(FL)], (fx, -BD / 2 - .05, BH * (1 - 276 / 560)), 1.5, p, al=vis)
-        bx = (-BW / 2 + BW * 142 / 560); bill(d, SM[q % len(SM)], (bx, -BD / 2 - .1, BH * .60), 3.6, p, ax=.25, al=.75 if c[1] < -2 else .45)
+        bx = (-BW / 2 + BW * 142 / 560)
+        if not OUTF: bill(d, SM[q % len(SM)], (bx, -BD / 2 - .1, BH * .60), 3.6, p, ax=.25, al=.75 if c[1] < -2 else .45)
         roof = [(np.hypot(c[0] - .55, c[1] - .75), lambda: box(d, c, p, (.55, .85, BH), (1.6, 1.3, .95), [P1, P2, P2, P2, PT]))]
         for x in (-1.5, -.8): roof.append((np.hypot(c[0] - x, c[1] - .9), lambda x=x: box(d, c, p, (x, .9, BH), (.42, .42, .42), [lift(PT, 1.35)] * 5)))
         if not EMPTY: roof.append((np.hypot(c[0] + 1.1, c[1] + 1.35), lambda: bill(d, MAN, (-1.1, -1.35, BH), 1.25, p, al=float(np.clip((tm - T2) / .8, 0, 1)))))
@@ -109,5 +114,5 @@ if __name__ == '__main__':
         o = Image.new('RGB', (W * 3, H * 3)); [o.paste(x, ((i % 3) * W, (i // 3) * H)) for i, x in enumerate(L)]; o.save(sys.argv[2]); x = onmon(L[8], *monitor()); z = Image.new('RGBA', x.size, (110, 100, 130, 255)); Image.alpha_composite(z, x).convert('RGB').save(sys.argv[2].replace('.jpg', '-m.jpg')); raise SystemExit
     with mp.Pool() as po: L = po.map(fr, range(int(T4 * FPS)), 4)
     sv = lambda n, L, loop, q: (L[0].save(M + 's-%s.webp' % n, save_all=True, append_images=L[1:], duration=round(1000 / FPS), loop=loop, quality=q, method=4), print(n, len(L), L[0].size))
-    if EMPTY: mo = monitor(); sv('monl2', [onmon(x, *mo) for x in L[int(T1 * FPS):]], 0, 66); raise SystemExit
+    if EMPTY: mo = monitor(); sv('monl3' if OUTF else 'monl2', [onmon(x, *mo) for x in L[int(T1 * FPS):]], 0, 66); raise SystemExit
     mo = monitor(); sv('view360', L, 1, 70); ms = [onmon(x, *mo) for x in L]; sv('mon', ms, 1, 66); sv('monl', ms[int(T1 * FPS):], 0, 66)
