@@ -1175,7 +1175,7 @@ body.studio .rail-item { flex: none; } body.studio .rail-item .pic { aspect-rati
 
 /* ===== 휴대폰 세로 「읽기 보기」(play.js RD · 교안의 portrait: 'read') — 위 그림 · 아래 큰 글 · 큰 넘김 단추 ===== */
 .play-read { display: none; }
-body.play.rd-on .play-read { display: flex; flex-direction: column; position: fixed; left: 0; right: 0; bottom: 0; top: calc(env(safe-area-inset-top, 0px) + var(--rd-top, 220px)); z-index: 12; background: #121314; color: #F8F8F6; border-top: 1px solid rgba(221, 221, 219, .22); }
+body.play.rd-on .play-read { display: flex; flex-direction: column; position: fixed; left: 0; right: 0; bottom: var(--pb, 0px); top: calc(env(safe-area-inset-top, 0px) + var(--rd-top, 220px)); z-index: 12; background: #121314; color: #F8F8F6; border-top: 1px solid rgba(221, 221, 219, .22); }
 body.play.rd-on #wrap { top: env(safe-area-inset-top, 0px); } body.play.rd-on::before { display: none; } body.play.rd-on .play-pg { display: none; } body.play.rd-on.blackout .play-read { visibility: hidden; }
 body.play.rd-on #stage { transition: transform .35s; }
 .play-read .rd-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px 18px 22px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; }
