@@ -24238,7 +24238,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-enroute3-d.jpg",
+     "src": "media/iso/t-firstin-g-enroute3-e.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -24516,7 +24516,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 빈 거리 = firstin-g-street-n-d.jpg · 출동 길 = firstin-g-road2-d.jpg · 출동 중 ① = firstin-g-enroute2-d.jpg · 출동 중 ② = firstin-g-enroute3-d.jpg · 현장 도착 = firstin-g-arrive2-n-d.jpg · 지휘관 없는 판 = firstin-g-cmd0-nw-d.jpg · 지휘 · 무전 = firstin-g-cmd-n-d.jpg · 임무 지시 = firstin-g-assign-nw-d.jpg\n[판] 같은 장면을 시간대별로 만들었다: 낮(-n) → 해 질 녘(-d) → 저녁 · 구급차와 임시의료소까지(-e → -h → -i). 넓게 본 판은 -nw · -w-f.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 빈 거리 = firstin-g-street-n-d.jpg · 출동 길 = firstin-g-road2-d.jpg · 출동 중 ① = firstin-g-enroute2-d.jpg · 출동 중 ② = firstin-g-enroute3-e.jpg · 현장 도착 = firstin-g-arrive2-n-d.jpg · 지휘관 없는 판 = firstin-g-cmd0-nw-d.jpg · 지휘 · 무전 = firstin-g-cmd-n-d.jpg · 임무 지시 = firstin-g-assign-nw-d.jpg\n[판] 같은 장면을 시간대별로 만들었다: 낮(-n) → 해 질 녘(-d) → 저녁 · 구급차와 임시의료소까지(-e → -h → -i). 넓게 본 판은 -nw · -w-f.",
    "tr": "morph"
   },
   {
@@ -27451,10 +27451,10 @@
      "y": 568,
      "w": 533.3,
      "h": 232,
-     "src": "media/iso/t-firstin-v-povgo-p.jpg",
+     "src": "media/iso/t-firstin-v-povgo-b-p.jpg",
      "fit": "cover",
      "radius": 10,
-     "vsrc": "media/iso/t-firstin-v-povgo.mp4",
+     "vsrc": "media/iso/t-firstin-v-povgo-b.mp4",
      "anim": "fade"
     },
     {
@@ -27498,10 +27498,10 @@
      "y": 568,
      "w": 533.3,
      "h": 232,
-     "src": "media/iso/t-firstin-v-povarr-p.jpg",
+     "src": "media/iso/t-firstin-v-povarr-b-p.jpg",
      "fit": "cover",
      "radius": 10,
-     "vsrc": "media/iso/t-firstin-v-povarr.mp4",
+     "vsrc": "media/iso/t-firstin-v-povarr-b.mp4",
      "anim": "fade"
     },
     {
@@ -27583,7 +27583,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 곧은 길 = firstin-g-pov1.jpg · 굽은 길 · 연기 = firstin-g-pov2.jpg · 불난 빌라 정면 = firstin-g-pov3.jpg · 운전실 앞 유리 틀 = firstin-o-cab.png · 달리는 길 = firstin-v-povgo.mp4(반복) · 현장 도착 = firstin-v-povarr.mp4(원래는 한 번 재생).\n[화면] 영상 두 칸은 저절로 돌고 소리가 없다.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 곧은 길 = firstin-g-pov1.jpg · 굽은 길 · 연기 = firstin-g-pov2.jpg · 불난 빌라 정면 = firstin-g-pov3.jpg · 운전실 앞 유리 틀 = firstin-o-cab.png · 달리는 길 = firstin-v-povgo-b.mp4(반복) · 현장 도착 = firstin-v-povarr-b.mp4(원래는 한 번 재생).\n[화면] 영상 두 칸은 저절로 돌고 소리가 없다.",
    "tr": "morph"
   },
   {
@@ -31021,7 +31021,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/t-firstin-s-lens-pump.webp",
+     "src": "media/iso/t-firstin-s-lens-pump-b.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -31443,7 +31443,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 전기차 확대 = firstin-s-lens-ev.jpg · 사다리 확대 = firstin-s-lens-ladder.jpg · 방수구 확대 = firstin-s-lens-pump.webp · 급수 확대 = firstin-s-lens-tank.webp · 조명 · 지휘관 = firstin-s-lit-cmd.webp · 조명 · 출입구 = firstin-s-lit-entry.webp · 조명 · 이양 = firstin-s-lit-hand.webp · 조명 · 구조 = firstin-s-lit-resc.webp · 조명 · 옥상 = firstin-s-lit-roof.webp · 건물 윗부분 = firstin-g-entry-top-n.png\n[쓰는 법] 「조명」 다섯은 저녁 장면 위 같은 자리에 겹치면 그곳만 밝아진다. 건물 윗부분은 드론을 가리는 덮개다.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 전기차 확대 = firstin-s-lens-ev.jpg · 사다리 확대 = firstin-s-lens-ladder.jpg · 방수구 확대 = firstin-s-lens-pump-b.webp · 급수 확대 = firstin-s-lens-tank.webp · 조명 · 지휘관 = firstin-s-lit-cmd.webp · 조명 · 출입구 = firstin-s-lit-entry.webp · 조명 · 이양 = firstin-s-lit-hand.webp · 조명 · 구조 = firstin-s-lit-resc.webp · 조명 · 옥상 = firstin-s-lit-roof.webp · 건물 윗부분 = firstin-g-entry-top-n.png\n[쓰는 법] 「조명」 다섯은 저녁 장면 위 같은 자리에 겹치면 그곳만 밝아진다. 건물 윗부분은 드론을 가리는 덮개다.",
    "tr": "morph"
   },
   {
@@ -32428,7 +32428,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-s-lens-atk.webp",
+     "src": "media/iso/t-firstin-s-lens-atk-b.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -32706,7 +32706,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 지휘소 · 상황판 = iso/mci-goal-02.webp · 의료소 · 부드러운 끝 = iso/mci-goal-01.webp · 분류 구역 · 부드러운 끝 = iso/mci-goal-03.webp · 방수조 확대 = firstin-s-lens-atk.webp · 방 전체 불길 = firstin-s-roomfire.webp · 창문 불길 = firstin-s-winfire2f.webp · 굵은 연기 기둥 = firstin-s-plume.webp · 출동 차량 줄 · 따라가기 = firstin-v-follow.jpg\n[들어온 날] 2026-12-26 — 다수사상자 교안(미니어처)과 「실기평가표 해설」에서 새로 만든 것.\n[움직임] 방수조 확대 · 방 전체 불길 · 창문 불길 · 굵은 연기 기둥은 저절로 움직인다. 출동 차량 줄은 영상 firstin-v-follow.mp4 의 첫 그림이다.\n[싣지 않은 것] 시민 다섯(iso/mci-civ-*.png)은 가로 82px 로 작아 키우면 흐리다. 저녁 장면의 -c2 판은 58 · 59장과 같은 장면의 색 보정 판이다.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 지휘소 · 상황판 = iso/mci-goal-02.webp · 의료소 · 부드러운 끝 = iso/mci-goal-01.webp · 분류 구역 · 부드러운 끝 = iso/mci-goal-03.webp · 방수조 확대 = firstin-s-lens-atk-b.webp · 방 전체 불길 = firstin-s-roomfire.webp · 창문 불길 = firstin-s-winfire2f.webp · 굵은 연기 기둥 = firstin-s-plume.webp · 출동 차량 줄 · 따라가기 = firstin-v-follow.jpg\n[들어온 날] 2026-12-26 — 다수사상자 교안(미니어처)과 「실기평가표 해설」에서 새로 만든 것.\n[움직임] 방수조 확대 · 방 전체 불길 · 창문 불길 · 굵은 연기 기둥은 저절로 움직인다. 출동 차량 줄은 영상 firstin-v-follow.mp4 의 첫 그림이다.\n[싣지 않은 것] 시민 다섯(iso/mci-civ-*.png)은 가로 82px 로 작아 키우면 흐리다. 저녁 장면의 -c2 판은 58 · 59장과 같은 장면의 색 보정 판이다.",
    "tr": "morph"
   },
   {
@@ -36173,5 +36173,5 @@
    "tr": "morph"
   }
  ],
- "modified": "2026-12-26T01:28:50.000Z"
+ "modified": "2026-12-26T02:25:27.000Z"
 }
