@@ -7,7 +7,7 @@ D = Deck("029", "레퍼런스 029 · 배움이 남는 슬라이드 — 연구가
          "멀티미디어 학습 원리 여섯 가지를 고치기 전 · 뒤 견본으로", "레퍼런스 029 · 배움이 남는 슬라이드")
 T, S = D.T, D.S
 GRY = "#AAB4C8"; GRY2 = "#D5DCE8"; TINT = "#FDEBDD"; RED = "#C0392B"
-SRCNOTE = "[확인 범위] 이번 회차는 원문을 하나도 직접 읽지 못했다 — 모두 검색 요약이다(Mayer 의 요약 자료 · Cambridge 핸드북 장의 소개 글). 효과 크기 숫자는 판(2014 · 2021)마다 다르게 나와 화면에는 범위로 적었다. 견본 화면의 내용(절차 · 낱말)은 본보기로 지어낸 것."
+SRCNOTE = "[확인 범위 · 2026-12-26 원문 대조] 효과 크기와 실험 수는 Mayer(2023) 「Research-Based Principles for Designing Multimedia Instruction」 전문의 표 2 · 표 3 에서 확인했다(표의 값은 Mayer 2021 책의 집계, Cohen’s d 중앙값). 2014년 판 값은 Cambridge 핸드북 장의 초록에서 확인했다(장 본문은 읽지 못함). 견본 화면의 내용(절차 · 낱말)은 본보기로 지어낸 것."
 
 
 def mini(p, x, y, w, h, **kw):
@@ -41,7 +41,7 @@ def summary(n, N):
                 T(p, x + 40, 540, 480, 280, d, fs=30, color=INK, weight=500, lh=1.55, step=k + 1, anim="fade", delay=0.25)]
     els += D.band(p, "사람이 한 번에 머리에 담는 양은 적다 — 여섯 원리는 모두 그 양을 아끼는 방법입니다", 4)
     return D.slide("summary", els, D.light_bg(n),
-        "[클릭] 1 · 2 · 3 카드, 4 결론 띠.\n[출처 · 검색 요약] Mayer 의 멀티미디어 학습 원리 — 쓸데없는 처리를 줄이는 원리(일관성 coherence · 신호 signaling · 중복 redundancy · 공간 근접 spatial contiguity · 시간 근접 temporal contiguity)와 꼭 필요한 처리를 다루는 원리(나누기 segmenting · 사전 훈련 pre-training · 양식 modality).\n"
+        "[클릭] 1 · 2 · 3 카드, 4 결론 띠.\n[출처] Mayer(2023) — 쓸데없는 처리를 줄이는 원리(일관성 coherence · 신호 signaling · 중복 redundancy · 공간 근접 spatial contiguity · 시간 근접 temporal contiguity)와 꼭 필요한 처리를 다루는 원리(나누기 segmenting · 사전 훈련 pre-training · 양식 modality).\n"
         "[우리 판단] ‘머리에 담는 양을 아낀다’는 한 줄은 이 원리들의 바탕(작업 기억의 한계)을 우리말로 줄인 것. 여섯 가지만 고른 것도 우리 선택 — 슬라이드에서 바로 손댈 수 있는 것만.\n" + SRCNOTE)
 
 
@@ -60,11 +60,11 @@ def coherence(n, N):
     for k, (a, b) in enumerate([("1", "곁다리 이야기"), ("2", "뜻 없는 장식"), ("3", "색만 다른 꼬리표")]):
         y = 270 + k * 120
         els += [T(p, 1250, y, 560, 100, "<b>%s</b> · %s — 뺐다" % (a, b), fs=30, color=NAVY, weight=600, valign="middle", fill=PALE, radius=14, pad=24, lh=1.3, step=k + 1, anim="rise", dur=0.45)]
-    els.append(T(p, 1250, 650, 560, 200, "근거가 가장 한결같은 원리.<br>효과 크기 0.86(검색 요약 —<br>두 요약 자료가 같은 값)", fs=26, color=INK, weight=500, lh=1.5, step=4, anim="fade"))
+    els.append(T(p, 1250, 650, 560, 200, "실험 19번 가운데 18번에서<br>뺀 쪽이 더 잘 배웠다.<br>효과 크기 0.86 (메이어 2021)", fs=26, color=INK, weight=500, lh=1.5, step=4, anim="fade"))
     els += D.band(p, "빼도 설명이 되는 것은 전부 뺍니다 — 재미는 말로 채웁니다", 5, y=892)
     return D.slide("coherence", els, D.light_bg(n),
         "[말할 내용] 왼쪽 견본에서 클릭마다 곁다리 글 → 별 장식 → 색 꼬리표가 사라진다. 남는 것은 문장 하나 · 그림 하나 · 행동 하나.\n[클릭] 1~3 빼기, 4 근거, 5 결론 띠.\n"
-        "[출처 · 검색 요약] 일관성 원리(coherence): 관련 없는 글 · 그림 · 소리를 빼면 더 잘 배운다. Mayer 의 요약 자료(2023, UNH 게시)는 19번 가운데 18번에서 긍정 · 효과 크기 0.86, Cambridge 핸드북 장 소개는 23번 가운데 23번 · 중앙값 0.86 으로 적는다(판이 다름). 같은 자료는 효과 크기 0.40 을 넘으면 교육적으로 의미 있다고 봄(Hattie 2009 인용).\n"
+        "[출처] 일관성 원리(coherence): 관련 없는 내용을 빼면 더 깊이 배운다. 19번 가운데 18번, 중앙값 0.86(Mayer 2023, 표 2). 2014년 판도 0.86(23번 가운데 23번). 원문의 예: 감기 바이러스 수업에서 재미있지만 상관없는 사실을 뺀 쪽이 응용 시험을 더 잘 봤다. 0.40 을 넘으면 교육적으로 의미 있다고 본다(Hattie 2009).\n[한계 · 원문] 군더더기가 아주 재미있을 때, 배우는 사람이 속도를 정하지 못할 때 효과가 더 크다.\n"
         "[견본] 55 bar 는 공기호흡기 교안(교재 값)에서 가져온 것. ‘19세기 광산…’ 문장은 ‘곁다리’의 본보기로 지어낸 것 — 사실로 쓰지 않는다.\n" + SRCNOTE)
 
 
@@ -85,8 +85,8 @@ def signaling(n, N):
     els.append(T(p, 1250, 270, 560, 120, "표시는 한 번에 <b>한 곳</b>.<br>전부 굵으면 아무것도 안 굵다.", fs=28, color=INK, weight=500, lh=1.5, step=3, anim="fade"))
     els += D.band(p, "강조색은 장마다 한 곳 — 우리 교안의 주황이 하는 일이 이것입니다", 4, y=892)
     return D.slide("signaling", els, D.light_bg(n),
-        "[클릭] 1 둘째 줄에 표시, 2 화살표, 3 표시 방법 세 가지, 4 결론 띠.\n[출처 · 검색 요약] 신호 원리(signaling): 중요한 것을 눈에 띄게 하면 더 잘 배운다. 효과 크기는 자료마다 다르다 — Cambridge 핸드북 장 소개는 28번 가운데 24번 · 중앙값 0.41, Mayer 2023 요약 자료는 28번 가운데 26번 · 0.70. [확인 필요] 어느 값이 어느 판의 표인지 원문으로 확인하지 못했다.\n"
-        "[우리 판단] ‘한 번에 한 곳’은 우리 기준(드론 · 공기호흡기 교안 규칙: 강조색은 장마다 한 곳).\n[견본] 네 줄은 본보기.\n" + SRCNOTE)
+        "[클릭] 1 둘째 줄에 표시, 2 화살표, 3 표시 방법 세 가지, 4 결론 띠.\n[출처] 신호 원리(signaling): 28번 가운데 26번, 중앙값 0.70(Mayer 2023, 표 2). 2014년 판은 28번 가운데 24번, 0.41 로 더 작았다. 화살표 · 비추기 같은 그림 표시는 12번 가운데 11번, 0.71.\n[한계 · 원문] 표시를 아껴 쓸 때, 처음 배우는 사람에게, 내용이 복잡할 때 효과가 더 크다.\n"
+        "[우리 판단] 원문은 ‘아껴 쓰라’까지만 말한다. ‘한 번에 한 곳’은 우리 기준(드론 · 공기호흡기 교안 규칙: 강조색은 장마다 한 곳).\n[견본] 네 줄은 본보기.\n" + SRCNOTE)
 
 
 @D.add
@@ -106,8 +106,8 @@ def contiguity(n, N):
     els.append(T(p, 110, 794, 1700, 80, "왼쪽은 번호 → 아래 범례 → 다시 그림으로 눈이 세 번 오간다. 오른쪽은 한 번에 읽힌다.", fs=28, color=INK, weight=500, lh=1.4, step=3, anim="fade"))
     els += D.band(p, "범례 · 각주 · 번호표를 그림 옆 이름표로 바꿉니다", 4, y=892)
     return D.slide("contiguity", els, D.light_bg(n),
-        "[클릭] 1 오른쪽 견본, 2 이름표, 3 설명, 4 결론 띠.\n[출처 · 검색 요약] 공간 근접 원리(spatial contiguity): 관련된 글과 그림을 가까이 두면 더 잘 배운다. Mayer 2023 요약 자료는 9번 가운데 9번 · 효과 크기 0.82, Cambridge 핸드북 장 소개는 22번 가운데 22번 · 중앙값 1.10 — 판이 달라 값이 다르지만 둘 다 큰 효과로 본다.\n"
-        "[함께] 시간 근접 원리: 말과 그림을 같은 때에 — 말할 때 그 그림이 화면에 있어야 한다(숫자는 확인하지 못함).\n[우리 자료] 003 회차 ‘범례를 지우고 막대 위에 값’과 같은 이야기. 견본 그림은 도형으로 그린 본보기(실제 장비 그림 아님).\n" + SRCNOTE)
+        "[클릭] 1 오른쪽 견본, 2 이름표, 3 설명, 4 결론 띠.\n[출처] 공간 근접 원리(spatial contiguity): 9번 가운데 9번, 중앙값 0.82(Mayer 2023, 표 2). 2014년 판은 22번 가운데 22번, 1.10. 원문의 예: 번개 애니메이션에서 글을 화면 아래 자막으로 둔 것보다 해당 부분 옆에 둔 쪽이 나았다.\n"
+        "[함께] 시간 근접 원리: 말과 그림을 같은 때에 — 말할 때 그 그림이 화면에 있어야 한다(8번 가운데 8번, 1.31 — 표 2).\n[우리 자료] 003 회차 ‘범례를 지우고 막대 위에 값’과 같은 이야기. 견본 그림은 도형으로 그린 본보기(실제 장비 그림 아님).\n" + SRCNOTE)
 
 
 @D.add
@@ -120,11 +120,10 @@ def redundancy(n, N):
         y = 350 + k * 124
         els += [T(p, 1020, y, 80, 100, str(k + 1), fs=54, color=ORG if k == 2 else NAVY, weight=900, valign="middle", lh=1.0, step=1, anim="fade", delay=0.2 + k * 0.1),
                 T(p, 1110, y, 680, 100, t, fs=40, color=NAVY, weight=800, valign="middle", lh=1.2, step=1, anim="rise", dur=0.45, delay=0.25 + k * 0.1)]
-    els.append(T(p, 110, 772, 1700, 100, "<b>근거는 갈린다.</b> 요약 자료에 따라 효과 크기가 0.10 ~ 0.86 으로 크게 다르다(정의 · 판이 다름 — 확인 필요).<br>그래서 ‘글을 없애라’가 아니라 ‘읽어 줄 문장은 노트로, 화면에는 낱말만’으로 옮겼다.", fs=26, color=INK, weight=500, lh=1.5, step=2, anim="fade"))
+    els.append(T(p, 110, 772, 1700, 100, "<b>근거는 약하다.</b> 실험 12번 가운데 8번, 효과 크기 0.10 (메이어 2021). 2014년 판의 0.86 에서 크게 줄었다.<br>화면 글이 짧거나 청중이 속도를 정하면 효과가 줄거나 뒤집힐 수 있다 — 그래서 짧은 낱말은 화면에 남긴다.", fs=26, color=INK, weight=500, lh=1.5, step=2, anim="fade"))
     els += D.band(p, "읽을 문장은 노트에, 화면에는 낱말 세 개 — 우리 교안 규칙과 같습니다", 3, y=892)
     return D.slide("redundancy", els, D.light_bg(n),
-        "[클릭] 1 오른쪽 견본, 2 근거가 갈린다는 설명, 3 결론 띠.\n[출처 · 검색 요약] 중복 원리(redundancy): 말로 설명하는 그림에 같은 글을 화면에도 띄우면 오히려 방해가 될 수 있다. 숫자가 자료마다 크게 다르다 — Cambridge 핸드북 장 소개는 16번 가운데 16번 · 중앙값 0.86, Mayer 2023 요약 자료(‘말로 설명하는 그림에 화면 자막을 더하지 마라’)는 12번 가운데 8번 · 0.10. 같은 장은 말 중복에 대한 메타분석(Adesope & Nesbit 2012)도 인용하지만 그 결과는 확인하지 못했다.\n"
-        "[확인 필요] 두 값의 차이가 정의(자막 전체 vs 짧은 낱말) 때문인지 판 때문인지 원문으로 확인하지 못했다. 그래서 이 원리는 ‘약한 근거 · 조심해서 적용’으로 적는다.\n"
+        "[클릭] 1 오른쪽 견본, 2 근거가 약하다는 설명, 3 결론 띠.\n[출처] 중복 원리(redundancy): 말로 설명하는 그림에 같은 글을 화면에 더해도 더 깊이 배우지 않는다. 12번 가운데 8번, 중앙값 0.10(Mayer 2023, 표 2) — 의미 있다고 보는 0.40 에 못 미친다. 2014년 판은 16번 가운데 16번, 0.86.\n[한계 · 원문] 진행이 느리거나 배우는 사람이 넘길 때, 화면 글이 짧거나 다른 말로 바꾼 것일 때, 모국어가 아닐 때, 그림이 없을 때는 효과가 줄거나 뒤집힐 수 있다.\n[확인 못 함] 두 판의 값이 크게 달라진 까닭.\n"
         "[우리 판단] 소리가 잘 안 들리는 강의실 · 낯선 용어 · 숫자는 화면에 남겨야 한다(출처 없음, 현장 경험).\n[우리 규칙] 드론 교안 품질 기준: ‘작은 글씨로 채우지 말고 말로 할 것은 notes 로’.\n" + SRCNOTE)
 
 
@@ -145,7 +144,7 @@ def segmenting(n, N):
             T(p, 110, 760, 1700, 100, "TAESTEP 의 <b>클릭 단계</b>가 그대로 이 원리다. 덩어리 하나에는 새 내용 하나만 —<br>한 클릭에 세 줄이 같이 나오면 나눈 것이 아니다.", fs=26, color=INK, weight=500, lh=1.5, step=5, anim="fade")]
     els += D.band(p, "넘기는 때를 강사가 쥡니다 — 자동으로 흘러가는 영상보다 끊어 가는 장이 낫습니다", 6, y=892)
     return D.slide("segmenting", els, D.light_bg(n),
-        "[클릭] 1~4 단계, 5 설명, 6 결론 띠.\n[출처 · 검색 요약] 나누기 원리(segmenting): 이어지는 설명을 배우는 사람 속도에 맞춘 토막으로 나누면 더 잘 배운다 — 꼭 필요한 처리를 다루는 원리의 하나. [확인 필요] 이번 검색에서 이 원리의 효과 크기 숫자는 확인하지 못했다(화면에 숫자를 넣지 않음).\n"
+        "[클릭] 1~4 단계, 5 설명, 6 결론 띠.\n[출처] 나누기 원리(segmenting): 7번 가운데 7번, 중앙값 0.67(Mayer 2023, 표 3). 원문의 예: 번개 애니메이션을 10초짜리 16토막으로 나누고 배우는 사람이 [계속] 단추를 누르게 한 쪽이 나았다.\n[한계 · 원문] 내용이 복잡하고 진행이 빠를 때 효과가 더 크다. 실험은 배우는 사람이 직접 넘긴 것이고, 강사가 넘기는 발표로 옮긴 것은 우리 해석이다.\n"
         "[우리 판단] ‘한 클릭에 새 내용 하나’는 우리 기준. 결론 띠의 ‘영상보다 끊어 가는 장이 낫다’는 이 원리를 발표에 옮긴 우리 해석.\n"
         "[견본] 네 단계는 본보기다 — 실제 착용 순서는 공기호흡기 교안(V3)과 교재를 따른다. 여기 글을 절차로 쓰지 않는다.\n" + SRCNOTE)
 
@@ -165,23 +164,23 @@ def pretrain(n, N):
         x = 110 + k * 432
         els += [T(p, x, 576, 372, 110, t, fs=34, color=WHITE, weight=800, align="center", valign="middle", fill=NAVY, radius=16, pad=0, lh=1.2, step=1, anim="rise", dur=0.45, delay=k * 0.12)]
         if k < 3: els.append(T(p, x + 372, 596, 60, 70, "›", fs=50, color=MUT, weight=800, align="center", valign="middle", lh=1.0, step=1, anim="fade", delay=0.1 + k * 0.12))
-    els.append(T(p, 110, 720, 1700, 130, "흐름을 설명하는 동안 “구역이 뭐지?”에 머리를 쓰지 않게 한다.<br>교안에서는 <b>용어 장을 구역 맨 앞에</b> 두거나, 쉬는 시간 전 장에 다음 시간 용어를 미리 보여 준다.", fs=26, color=INK, weight=500, lh=1.5, step=2, anim="fade"))
+    els.append(T(p, 110, 720, 1700, 130, "흐름을 설명하는 동안 “구역이 뭐지?”에 머리를 쓰지 않게 한다.<br>교안에서는 <b>용어 장을 구역 맨 앞에</b> 둔다. 단, <b>이미 잘 아는 교육생</b>에게는 효과가 없을 수 있다.", fs=26, color=INK, weight=500, lh=1.5, step=2, anim="fade"))
     els += D.band(p, "이름과 흐름을 한 장에서 같이 가르치지 않습니다", 3, y=892)
     return D.slide("pretrain", els, D.light_bg(n),
-        "[클릭] 1 흐름, 2 설명, 3 결론 띠.\n[출처 · 검색 요약] 사전 훈련 원리(pre-training): 핵심 개념의 이름과 특징을 먼저 알고 나서 본 설명을 들으면 더 잘 배운다 — 꼭 필요한 처리를 다루는 원리의 하나. [확인 필요] 이번 검색에서 효과 크기 숫자는 확인하지 못했다.\n"
-        "[우리 판단] ‘용어 장을 구역 맨 앞에’ · ‘쉬는 시간 전 장에 미리’는 우리 적용. 용어 풀이 세 줄은 본보기로 쓴 것(규정의 정의가 아님).\n" + SRCNOTE)
+        "[클릭] 1 흐름, 2 설명, 3 결론 띠.\n[출처] 사전 훈련 원리(pre-training): 10번 가운데 10번, 중앙값 0.78(Mayer 2023, 표 3). 원문의 예: 브레이크 설명 전에 피스톤 같은 부품 이름과 특징을 먼저 알려 준 쪽이 나았다.\n[한계 · 원문] 이미 잘 아는 사람, 쉬운 내용, 천천히 하거나 스스로 넘기는 수업에는 맞지 않을 수 있다 — 경력이 많은 지휘관 과정이면 용어 장을 줄인다(우리 판단).\n"
+        "[우리 판단] ‘용어 장을 구역 맨 앞에’는 우리 적용. 용어 풀이 세 줄은 본보기로 쓴 것(규정의 정의가 아님).\n" + SRCNOTE)
 
 
 @D.add
 def strength(n, N):
     p = "st"; els = D.chrome(n, N, "근거의 세기") + [D.H1(p, "여섯 원리의 근거는 같은 무게가 아닙니다")]
-    rows = [("덜어내기", "0.86", "두 요약 자료가 같은 값", 0.86, ORG),
-            ("가까이 붙이기", "0.82 ~ 1.10", "판마다 다르나 둘 다 큼", 0.96, ORG),
-            ("표시하기", "0.41 ~ 0.70", "판마다 다름", 0.55, NAVY),
-            ("읽어 주지 않기", "0.10 ~ 0.86", "크게 갈림 · 조심해서", 0.3, MUT),
-            ("나누기", "확인 못 함", "숫자를 찾지 못함", 0, GRY),
-            ("이름 먼저", "확인 못 함", "숫자를 찾지 못함", 0, GRY)]
-    els += [T(p, 110, 240, 360, 40, "원리", fs=24, color=MUT, weight=800), T(p, 480, 240, 300, 40, "효과 크기(검색 요약)", fs=24, color=MUT, weight=800), T(p, 1330, 240, 480, 40, "읽는 법", fs=24, color=MUT, weight=800)]
+    rows = [("덜어내기", "0.86", "19번 중 18번 · 2014년 0.86", 0.86, ORG),
+            ("가까이 붙이기", "0.82", "9번 중 9번 · 2014년 1.10", 0.82, ORG),
+            ("이름 먼저", "0.78", "10번 중 10번", 0.78, NAVY),
+            ("표시하기", "0.70", "28번 중 26번 · 2014년 0.41", 0.70, NAVY),
+            ("나누기", "0.67", "7번 중 7번", 0.67, NAVY),
+            ("읽어 주지 않기", "0.10", "12번 중 8번 · 2014년 0.86", 0.10, MUT)]
+    els += [T(p, 110, 240, 360, 40, "원리", fs=24, color=MUT, weight=800), T(p, 480, 240, 300, 40, "효과 크기(2021)", fs=24, color=MUT, weight=800), T(p, 1330, 240, 480, 40, "효과가 나온 실험 · 이전 판", fs=24, color=MUT, weight=800)]
     for k, (a, v, d, w, c) in enumerate(rows):
         y = 290 + k * 92
         els += [S(p, 110, y + 84, 1700, 2, GRY2, shape="rect", radius=0, step=1, anim="fade", delay=k * 0.06),
@@ -189,14 +188,13 @@ def strength(n, N):
                 T(p, 480, y, 300, 80, v, fs=30, color=c if w else MUT, weight=800, valign="middle", lh=1.2, step=1, anim="fade", delay=0.05 + k * 0.06),
                 T(p, 1330, y, 480, 80, d, fs=26, color=INK, weight=500, valign="middle", lh=1.3, step=1, anim="fade", delay=0.1 + k * 0.06)]
         if w: els.append(S(p, 800, y + 24, round(440 * w), 32, c, shape="rect", radius=6, step=1, anim="wipe", dur=0.7, delay=0.2 + k * 0.08))
-    els += [S(p, 800 + 176 - 2, 280, 4, 380, NAVY, shape="rect", radius=0, step=2, anim="wipe", dur=0.5),
+    els += [S(p, 800 + 176 - 2, 280, 4, 556, NAVY, shape="rect", radius=0, step=2, anim="wipe", dur=0.5),
             T(p, 800 + 176 + 14, 250, 330, 36, "0.40 = 의미 있다고 보는 선", fs=24, color=NAVY, weight=800, step=2, anim="fade", delay=0.2)]
-    els.append(T(p, 110, 846, 1700, 40, "막대는 범위의 가운데를 대강 그린 것이다. 값은 모두 검색 요약이며 원문 표로 확인하지 못했다.", fs=24, color=ORG, weight=700, step=2, anim="fade", delay=0.3))
-    els += D.band(p, "덜어내기와 붙이기부터 — 근거가 가장 단단한 두 가지입니다", 3, y=900)
+    els.append(T(p, 110, 846, 1700, 40, "메이어가 자기 연구팀의 실험을 모은 값이다. 다른 연구자의 집계와는 다를 수 있다.", fs=24, color=ORG, weight=700, step=2, anim="fade", delay=0.3))
+    els += D.band(p, "다섯은 기준선을 넘고, ‘읽어 주지 않기’만 못 미칩니다", 3, y=900)
     return D.slide("strength", els, D.light_bg(n),
-        "[클릭] 1 표, 2 기준선 0.40 과 주의, 3 결론 띠.\n[숫자 · 모두 검색 요약] 덜어내기 0.86(Mayer 2023 요약: 18/19, 핸드북 장 소개: 23/23) · 가까이 붙이기 0.82(9/9, 2023 요약) ~ 1.10(22/22, 핸드북 장 소개) · 표시하기 0.41(24/28, 핸드북 장 소개) ~ 0.70(26/28, 2023 요약) · 읽어 주지 않기 0.10(8/12, 2023 요약) ~ 0.86(16/16, 핸드북 장 소개). 0.40 기준은 2023 요약 자료가 Hattie(2009)를 따라 쓴 것.\n"
-        "[막대 길이] 0.86 → 0.86, 0.82~1.10 → 0.96, 0.41~0.70 → 0.55, 0.10~0.86 → 0.3(갈림을 보이려고 낮게 그림 — 계산값 아님). 기준선은 0.40 자리.\n"
-        "[한계 · 확인 필요] 대부분 저자 자신의 정리이고, 실험은 짧은 수업 · 초보 학습자가 많다고 알려져 있다(이번에 원문으로 확인하지 못함). 잘 아는 사람에게는 효과가 줄거나 뒤집힐 수 있다는 이야기도 있다 — 현장 경력이 많은 교육생 과정에는 그대로 옮기지 말고 해 보고 판단한다.\n" + SRCNOTE)
+        "[클릭] 1 표, 2 기준선 0.40 과 주의, 3 결론 띠.\n[숫자] 효과 크기와 실험 수는 Mayer(2023) 표 2 · 표 3(2021년 집계). 막대 길이는 값 그대로다. 2014년 값은 Cambridge 핸드북 장 초록. 나누기 · 이름 먼저의 2014년 값은 찾지 않았다. 0.40 기준은 Hattie(2009).\n"
+        "[한계] 원문이 밝힌 대로 저자와 동료들의 실험을 모은 값이다. 표시하기 · 이름 먼저는 이미 잘 아는 사람에게 약하거나 맞지 않을 수 있다 — 현장 경력이 많은 과정에는 해 보고 판단한다.\n" + SRCNOTE)
 
 
 @D.add
@@ -239,7 +237,7 @@ def donts(n, N):
     bad = [("‘글을 없애라’로 읽는다", "낱말 · 숫자 · 낯선 용어는 화면에 남긴다"),
            ("전부 표시한다", "표시는 한 번에 한 곳"),
            ("잘게만 나눈다", "덩어리 하나에 새 내용 하나, 클릭은 5번 안팎"),
-           ("숫자를 그대로 인용한다", "판마다 다르다 — ‘크다 · 갈린다’로 말한다")]
+           ("효과 크기만 떼어 인용한다", "판마다 다르다 — ‘메이어 2021’처럼 함께 적는다")]
     els += [T(p, 110, 240, 820, 44, "이렇게 하면", fs=28, color=RED, weight=800, anim="fade"), T(p, 990, 240, 820, 44, "이렇게 바꾼다", fs=28, color=ORG, weight=800, anim="fade")]
     for k, (a, b) in enumerate(bad):
         y = 298 + k * 140
@@ -251,26 +249,26 @@ def donts(n, N):
                 T(p, 1020, y, 770, 120, b, fs=30, color=NAVY, weight=700, valign="middle", lh=1.35, step=k + 1, anim="fade", delay=0.3)]
     els += D.band(p, "원리는 방향입니다 — 우리 교육생 앞에서 해 보고 고칩니다", 5, y=892)
     return D.slide("donts", els, D.light_bg(n),
-        "[클릭] 1~4 줄, 5 결론 띠.\n[근거] 첫째 · 넷째 줄은 앞 장(중복 원리의 근거가 갈림 · 판마다 다른 숫자)에서. 둘째 줄은 우리 기준. 셋째 줄의 ‘클릭 5번 안팎’은 우리 기준(출처 없음 — 지난 회차 교안의 클릭 수를 따름).\n" + SRCNOTE)
+        "[클릭] 1~4 줄, 5 결론 띠.\n[근거] 첫째 · 넷째 줄은 앞 장(중복 원리의 한계 · 판마다 다른 숫자)에서. 둘째 줄은 우리 기준. 셋째 줄의 ‘클릭 5번 안팎’은 우리 기준(출처 없음 — 지난 회차 교안의 클릭 수를 따름).\n" + SRCNOTE)
 
 
 @D.add
 def sources(n, N):
-    p = "sr"; els = D.chrome(n, N, "출처 · 확인 범위") + [D.H1(p, "이번 회차는 모두 검색 요약입니다")]
-    rows = [("검색 요약", "Mayer — Research-Based Principles for Designing Multimedia Instruction (UNH 게시 요약 자료)", NAVY),
-            ("검색 요약", "Mayer & Fiorella — Cambridge Handbook of Multimedia Learning 의 ‘쓸데없는 처리 줄이기’ 장", NAVY),
-            ("검색 요약", "PMC 게재 개관 논문 · 대학 교수학습센터의 원리 소개 글", NAVY),
+    p = "sr"; els = D.chrome(n, N, "출처 · 확인 범위") + [D.H1(p, "효과 크기는 원문 표와 대조했습니다")]
+    rows = [("원문 읽음", "Mayer(2023) — Research-Based Principles for Designing Multimedia Instruction · 표 2, 표 3", NAVY),
+            ("초록만", "Mayer & Fiorella(2014) — Cambridge Handbook of Multimedia Learning 12장", NAVY),
+            ("검색 요약", "PMC 개관 논문 · 대학 교수학습센터의 원리 소개 글", MUT),
             ("우리 기준", "여섯 가지 고르기 · 견본 화면 · 지시어 · ‘한 번에 한 곳’ · ‘클릭 5번 안팎’", MUT),
-            ("확인 못 함", "원문의 표(실험 수 · 효과 크기) · 나누기 · 이름 먼저의 숫자 · 숙련자에게서의 효과", MUT)]
+            ("확인 못 함", "‘읽어 주지 않기’ 값이 판마다 크게 달라진 까닭 · 우리 교육생에게서의 효과", MUT)]
     for k, (kind, t, c) in enumerate(rows):
         y = 250 + k * 108
         els += [D.tag(p, 110, y + 22, 190, kind, fill=c, step=1, anim="fade", delay=k * 0.06),
                 T(p, 330, y, 1480, 84, t, fs=27, color=INK, weight=600, valign="middle", lh=1.35, step=1, anim="fade", delay=0.05 + k * 0.06),
                 S(p, 110, y + 94, 1700, 2, GRY2, shape="rect", radius=0, step=1, anim="fade", delay=k * 0.06)]
-    els.append(T(p, 110, 812, 1700, 60, "논문 · 책 누리집이 이 작업 환경에서 열리지 않았습니다. 숫자를 보고서 · 결재 문서에 옮길 때는 원문을 먼저 확인합니다.", fs=24, color=ORG, weight=700, lh=1.4, step=1, anim="fade", delay=0.5))
+    els.append(T(p, 110, 812, 1700, 60, "숫자를 보고서에 옮길 때는 ‘Mayer(2021) 집계, Cohen’s d 중앙값’이라고 함께 적습니다.", fs=24, color=ORG, weight=700, lh=1.4, step=1, anim="fade", delay=0.5))
     els += D.band(p, "다음 회차 후보 — 질문 넣기(인출 연습), 120분 수업의 집중 곡선과 쉬는 시간", 2, y=892)
     return D.slide("sources", els, D.light_bg(n),
-        "[출처 주소 · 모두 검색 요약(원문 미열람)]\n- https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf\n- https://www.cambridge.org/core/books/abs/cambridge-handbook-of-multimedia-learning/principles-for-reducing-extraneous-processing-in-multimedia-learning-coherence-signaling-redundancy-spatial-contiguity-and-temporal-contiguity-principles/C98AB3A6CE760DD63C048936EA0B3B44\n- https://pmc.ncbi.nlm.nih.gov/articles/PMC7940870\n- https://services.dartmouth.edu/TDClient/1806/Portal/KB/PrintArticle?ID=171655\n- https://u.osu.edu/multimedialearning/?p=11\n" + SRCNOTE)
+        "[출처 주소]\n- https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf\n- https://www.cambridge.org/core/services/aop-cambridge-core/content/view/CD5B7AE1279A9AB81F8EEBB53DBEC86E\n- https://pmc.ncbi.nlm.nih.gov/articles/PMC7940870\n- https://services.dartmouth.edu/TDClient/1806/Portal/KB/PrintArticle?ID=171655\n- https://u.osu.edu/multimedialearning/?p=11\n" + SRCNOTE)
 
 
 if __name__ == "__main__":
