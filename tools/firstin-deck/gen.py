@@ -144,7 +144,7 @@ IND = [
          band='먼저 온 차가 다 들어가지 않는다 — 구역을 나누고 물길을 잇는다', src='현장지휘론 p.275~277 (임무대기) · p.290~293 (3단계 배치 · 차량 배치) · p.294~295 (소방용수)',
          say='"세부지표가 다섯 개로 가장 많은 지표입니다. 차를 어디에 세우고, 누가 기다리고, 물이 어디서 오는지를 말로 정리합니다."'),
     dict(g=3, n=3, name='출동대 임무 지시 및 진행상황 관리', pt=10, star=1, shot='assign',
-         sub=['RECEO 기준 임무지시<br>(생명보호 – 외부확대방지 – 내부확대방지 – 화재진압 – 점검 · 조사)', '유효성 평가 및 조정'],
+         sub=['RECEO 기준 임무지시<br>(생명보호 – 외부확대방지 – 내부확대방지 – 화재진압 – 점검 · 조사)', '유효성 평가 및 조정'],
          cards=[('RECEO — 임무를 주는 순서', '생명보호 → 외부확대방지 → 내부확대방지 → 화재진압 → 점검 · 조사'),
                 ('임무에는 네 가지를 담는다', '목표 · 위치 · 수행 임무 · 단위지휘관'),
                 ('시키고 끝이 아니다', '지시한 임무가 효과가 있는지 평가하고, 없으면 조정한다.')],
@@ -743,7 +743,7 @@ def _plates_move(shot, n):
         # 클릭 1: 하차 — 진압대원 · 지휘관이 걸어 나오고, A · B방면 모서리 길가에 임시의료소와 구급차가 자리 잡는다
         e += [rear(1140, 1015, step=1, delay=.4, anim='fade', dur=.7), rear(1222, 1000, step=1, delay=.9, anim='fade', dur=.7), chief(1475, 905, False, step=1, delay=.4, anim='fade', dur=.7)]
         e += [oimg('s-tent3-dl.png', 617, 728, 394.8, 394.8, step=1, delay=3.0, anim='fade', dur=.8), dict(oimg('s-amb3-dl.png', 285, 880, 370, 289.5, step=1, delay=3.8, anim='fade', dur=.7), fx=[{'t': 'beacon', 'x': round((40 + lx) / 370 * 100, 1), 'y': round((10 + ly) / 289.5 * 100, 1), 'r': round(r_ / 370 * 100, 1), 'c': c_, 'a': a_, 's': 1, 'd': round(.62 + .62 * q_, 2)} for q_, (lx, ly) in enumerate(((78, 82), (205, 58))) for r_, c_, a_ in ((290, 'red', .8), (84, 'red', 1), (32, 'white', 1))])]      # 바퀴 · 발판이 온전한 구급차와 3D 천막(cut/r16_med.py)
-        e += otag(1475, 815, '현장지휘관', step=1, delay=2.8, exit=2) + otag(690, 836, '임시의료소 · 구급차', '#5C7CA8', step=1, delay=4.3)
+        e += otag(1475, 815, '현장지휘관', step=1, delay=2.8, exit=2) + otag(690, 836, '임시의료소 · 구급차', '#5C7CA8', step=1, delay=4.3, exit=2)
         e += [splate('cmd', 2)] + ptag(69.7, 71, '지휘권 선언', OR, step=2, delay=.8)
         return e
     FIRE4, FIRE3, DOOR, CMD = (64.8, 25), (64.8, 38), (70.5, 62), (69.7, 71)
@@ -788,9 +788,9 @@ def _plates_move(shot, n):
         gx, gy = pp(*[v / d for v, d in zip(zz(1285, 312), (19.2, 10.8))])
         return ([splate('entry'), splate('cutz2', 2)] + cmdr_at(exit=2) + [ring(1360, 700, TEALC, step=1, exit=2)] + ptag(*DOOR, '① 대원안전 — 2인 1조', TEAL, step=1, exit=2)
                 + [glowat(gx, gy, 230, 96, step=2, delay=2.0), r1, r2]
-                + ztag(1380, 262, '② 인명구조 — 4층', OR, step=2, delay=1.2)
                 + [f1, f2, cz2, glowat(gx, gy, 230, 96, step=3, delay=tj), crew(*zz(1310, 347 - ZFH), name='re0', **st4), crew(*zz(1356, 349 - ZFH), name='re0', **st4), zteam(step=3, delay=tj), zjet(step=3, delay=round(tj + .6, 2))]
-                + ztag(1440, 382, '③ 화점 진압 — 3층', RED_, step=3, delay=.3))
+                + ztag(1380, 262, '② 인명구조 — 4층', OR, step=2, delay=1.2)
+                + ztag(1440, 382, '③ 화점 진압 — 3층', RED_, step=3, delay=.3))      # ② 표시는 나중에 겹쳐 오는 단면 그림보다 위에 있어야 끝까지 보인다
     if shot == 'deploy':
         # 클릭 3: 후착 펌프차가 들어와 자원대기소에 선다. 클릭 5: 1선 펌프의 펌프실 문이 열리고, 소화전 · 물탱크차의 호스가 보수구에 물린다 + 돋보기
         LP, RB, GB = (2395, 560), '200,69,44', '47,180,194'
@@ -1228,8 +1228,25 @@ SL.append(slide('agenda', els, '[시간] 2분 · 클릭 없음(장이 열리면 
 
 # ── 1부 평가 방법 ──
 SEC1 = '1부 평가 방법'
-SL.append(slide('p1', bleed('arrive', (56, 296, 900, 482)) + [T(96, 330, 400, 60, '1부', 44, OR, 800, anim='fade'), T(96, 400, 1600, 130, '선착대장 자격인증,<br>어떻게 평가받는가', 88, INK, 800, lh=1.18, ls=-0.03),
-                       T(96, 650, 820, 110, '선착대장이란 · 인증 3단계 · 실기평가 30분<br>평가 방식 · 합격기준', 32, SUB, 600, lh=1.5, delay=0.3)],
+
+
+def ptitle(no, y, a, b, fs):
+    """부 표지 제목(2026-12-26 사용자 지적 "5페이지 슬라이드 제목이 글씨 효과 별로야"): 예전에는 글줄이 가림막에서 밀려 올라와 글자가 반 토막으로 보였다. 이제 글자를 자르지 않고 한 줄씩 또렷해진다"""
+    h = round(fs * 1.24)
+    return [T(96, y, 120, 60, no, 44, OR, 800, anim='fade', dur=.5), S(196, y + 28, 300, 4, OR, shape='rect', radius=0, anim='wipe', dur=.9, delay=.2),
+            T(96, y + 76, 860, h, a, fs, INK, 800, lh=1.18, ls=-0.03, anim='blur', dur=.9, delay=.35), T(96, y + 76 + h, 860, h, b, fs, INK, 800, lh=1.18, ls=-0.03, anim='blur', dur=.9, delay=.8)]
+
+
+def p1list():
+    r_ = []
+    for k, t in enumerate(('선착대장이란', '인증 3단계', '실기평가 30분', '평가 방식', '합격기준')):
+        y, d = 600 + k * 66, round(1.35 + .14 * k, 2)
+        r_ += [T(96, y, 60, 50, str(k + 1), 34, OR, 800, lh=1.4, anim='rise', dur=.6, delay=d), T(156, y, 640, 50, t, 34, INK, 700, lh=1.4, ls=-0.02, anim='rise', dur=.6, delay=d)]
+        if k < 4: r_.append(S(96, y + 57, 560, 2, 'rgba(255,255,255,.2)', shape='rect', radius=0, anim='wipe', dur=.6, delay=d))
+    return r_
+
+
+SL.append(slide('p1', bleed('arrive', (56, 296, 900, 482)) + [*ptitle('1부', 240, '선착대장 자격인증,', '어떻게 ' + HL('평가받는가'), 88)] + p1list(),
                 '[시간] 30초 · 클릭 없음\n"먼저 평가가 어떻게 진행되는지 짧게 봅니다."', '1분', SEC1, tr='zoom'))
 
 els = lhead('1부 평가 방법', '선착대장은 가장 먼저 도착한 지휘관이다', 'arrive', city=True)
@@ -1238,18 +1255,18 @@ els += [S(96, 262, 760, 170, CARD, shape='round', radius=14, stroke=LINE, sw=2, 
         T(130, 276, 300, 40, '누구인가', 24, TEAL, 800, anim='rise'),
         T(130, 322, 300, 90, '선착대장', 64, OR, 800, lh=1.2, ls=-0.04, anim='chars', delay=.4),
         T(400, 312, 436, 100, '119안전센터 · 구조대 · 지역대의<br>출동대를 지휘하는 ' + HL('팀장') + '', 27, INK, 700, lh=1.5, ls=-0.02, anim='mask', delay=0.9)]
-for k, (a, b) in enumerate([('평가의 초점', '신속한 상황대처 · 초기현장 장악 및 보고'), ('평가의 목적', '팀장, 단일 출동대의 장으로서 직무수행능력을 높인다'), ('평가 방식', HL('실기평가만') + ' 본다 — 면접평가 없음')]):
+for k, (a, b) in enumerate([('평가의 초점', '신속한 상황대처 · 초기현장 장악 및 보고'), ('평가의 목적', '팀장, 단일 출동대의 장으로서 직무수행능력을 높인다'), ('평가 방식', '')]):
     y = 446 + k * 142
     key = k == 2   # 마지막 칸(실기평가만)이 이 장의 핵심
     els += [S(96, y, 760, 130, ORL if key else CARD, shape='round', radius=14, stroke=OR if key else LINE, sw=3 if key else 2, step=k + 1, anim='rise'),
             S(96, y, 10, 130, OR if key else TEAL, shape='rect', radius=0, step=k + 1, anim='rise'),
             T(130, y + 14, 700, 40, a, 24, OR if key else TEAL, 800, step=k + 1, anim='rise'),
-            T(130, y + 54, 706, 66, b, 29, INK, 700, lh=1.3, ls=-0.02, step=k + 1, anim='rise', delay=.1)]
-els.append(lband('지휘팀이 오기 전 몇 분 —<br>그 시간을 지휘하는 사람을 평가한다', 4, 886))
+            *([T(130, y + 54, 706, 66, b, 29, INK, 700, lh=1.3, ls=-0.02, step=k + 1, anim='rise', delay=.1)] if b else [])]
+els.append(lband('지휘팀이 오기 전 몇 분,<br>그 시간을 지휘하는 사람을 평가한다', 4, 886))
 SL.append(slide('who', els, '[시간] 2분 · 클릭 4번\n오른쪽 그림 = 가장 먼저 도착한 출동대와 선착대장(미니어처 그림). "선착대장 자격인증의 대상은 소방위, 출동대를 지휘하는 팀장입니다." (클릭) 평가의 초점 — 신속한 상황대처, 초기현장 장악 및 보고. (클릭) 목적. (클릭) 면접 없이 실기평가만. (클릭) 띠.\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 평가과정 설계 ➊ 선착대장, 선착대장 자격인증 과정(교육대상 소방위).\n[확인 필요] 근거로 삼은 운영매뉴얼은 개정안이다(시행일이 정해지지 않음). 확정본이 나오면 숫자 · 표현을 대조한다.', '2분', SEC1))
 
 els = head('1부 평가 방법', '인증은 3단계, 마지막이 실기평가다')
-ST = [('1단계', '사이버교육', '나라배움터(중앙소방학교)', '60점 이상', '각 과목 40점 이상 ·<br>전 과목 평균 60점 이상'),
+ST = [('1단계', '사이버교육', '나라배움터(중앙소방학교)', '60점 이상', '각 과목 40점 이상,<br>전 과목 평균 60점 이상'),
       ('2단계', '집합교육', '35시간 이상', '60점 이상', '교육 수료 기준'),
       ('3단계', '실기평가', '가상재난(VR) 현장지휘', '70점 이상', '과정평가형으로<br>운영 가능')]
 SC = ['#4F7DC0', '#168C98', OR]
@@ -1310,7 +1327,7 @@ HOW = [('가상환경 추첨', '5개 가상 재난환경 가운데 <b>1개를 �
        ('관찰 방식', 'VR 화면과 <b>무전 음성</b>으로 행동을 관찰<br>음성 인터뷰 — 서로 얼굴을 보지 않는다(상호 블라인드)'),
        ('돌발 상황', '절차대로 지휘하는 중에 <b>위기 상황이 갑자기</b> 주어진다'),
        ('평가관', '실기평가관 <b>3명 이상</b> — 운영기관 밖의 평가관 1명 이상')]
-TAGS = [ftag(66, 18, '추첨된 가상 재난환경', '#3A4A63', w=310, step=1, delay=.3), ftag(69.7, 72.5, '무전으로 말한다', w=250, step=2, delay=.3), ftag(65.2, 42, '돌발 위기 상황', OR, w=240, step=3, delay=.3), []]
+TAGS = [ftag(66, 18, '추첨된 가상 재난환경', '#3A4A63', w=310, step=1, delay=.3), ftag(69.7, 72.5, '무전으로 말한다', w=250, step=2, delay=.3), ftag(65.2, 42, '돌발 위기 상황', OR, w=240, side='l', step=3, delay=.3), []]
 for k, (a, b) in enumerate(HOW):
     y = 262 + k * 156
     key = k == 2   # 돌발 상황 = 주황
@@ -1417,7 +1434,11 @@ for k, (a, n, b, hot) in enumerate(B3):
             T(1212, y + 104, 590, 80, b, 26, SUB, 600, lh=1.35, ls=-0.02, step=k + 2)]
 els += [
         band('도착해서 선언하고 보고한 뒤 — 대응활동 49점이 승부처', 5)]
-SL.append(slide('bar100', els, '[시간] 2분 · 클릭 5번\n왼쪽 입체 탑: 평가항목 5개가 탑, 지표 13개가 층이다. 층의 높이가 배점이고 주황 ★ 층이 주요행동지표 4개다(층 안 숫자 = 배점). 탑은 오른쪽 카드와 같은 클릭에 아래 층부터 쌓이고, 위쪽 「누적」 숫자가 27 → 76 → 100 으로 올라간다.\n(클릭) 탑 다섯 자리와 이름. (클릭) 도착 전후 27점. (클릭) 대응활동 49점 — 지표 6개, 주요행동지표 4개 중 3개. (클릭) 소통 · 마무리 24점. (클릭) 띠.\n계산: 7+20=27, 14+10=24, 27+49+24=100.\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 평가세부지표.', '2분', SEC2))
+for e in els:      # 자리와 이름은 처음부터 보인다 — 첫 화면이 비지 않고, 첫 클릭에 바로 탑이 쌓인다
+    for k in ('step', 'exit'):
+        if e.get(k): e[k] -= 1
+        if e.get(k) == 0: del e[k]
+SL.append(slide('bar100', els, '[시간] 2분 · 클릭 4번\n왼쪽 입체 탑: 평가항목 5개가 탑, 지표 13개가 층이다. 층의 높이가 배점이고 주황 ★ 층이 주요행동지표 4개다(층 안 숫자 = 배점). 탑은 오른쪽 카드와 같은 클릭에 아래 층부터 쌓이고, 위쪽 「누적」 숫자가 27 → 76 → 100 으로 올라간다.\n장에 들어오면 탑 다섯 자리와 이름이 먼저 보인다. (클릭) 도착 전후 27점. (클릭) 대응활동 49점 — 지표 6개, 주요행동지표 4개 중 3개. (클릭) 소통 · 마무리 24점. (클릭) 띠.\n계산: 7+20=27, 14+10=24, 27+49+24=100.\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 평가세부지표.', '2분', SEC2))
 
 els = head('2부 평가 세부지표', '13개 지표를 한 장으로 본다', '왼쪽에서 오른쪽 = 현장 순서')
 WHEN = ['출동', '도착', '대응', '소통 · 이양', '평가 뒤']
@@ -1447,8 +1468,8 @@ SL.append(slide('table13', els, '[시간] 3분 · 클릭 2번\n평가표 전체�
 els = lhead('2부 평가 세부지표', '주요행동지표 4개 — 여기서 합격이 갈린다', 'cmd', city=True)
 ST4 = [i for i in IND if i['star']]
 WHY = ['본 것을 틀에 맞춰 말하는가', '무엇을 먼저 할지 아는가', '지시하고, 되는지 확인하는가', '사람을 구하고, 대원을 지키는가']
-TG4 = [ftag(69.7, 72.5, '★ 본 것을 보고한다', w=290, step=1, delay=.3), ftag(65.2, 42, '★ 무엇을 먼저 할지', OR, w=290, step=2, delay=.3),
-       ftag(87.5, 68, '★ 지시하고 확인한다', '#3A4A63', w=300, step=3, delay=.3), ftag(66, 27, '★ 구하고, 지킨다', OR, w=270, step=4, delay=.3)]
+TG4 = [ftag(69.7, 72.5, '★ 본 것을 보고한다', w=290, step=1, delay=.3), ftag(65.2, 42, '★ 무엇을 먼저 할지', OR, w=290, side='l', step=2, delay=.3),
+       ftag(87.5, 68, '★ 지시하고 확인한다', '#3A4A63', w=300, step=3, delay=.3), ftag(66, 27, '★ 구하고, 지킨다', OR, w=270, side='l', step=4, delay=.3)]
 for k, i in enumerate(ST4):
     y = 262 + k * 156
     els.append(S(96, y, 760, 146, CARD, shape='round', radius=14, stroke=LINE, sw=2, step=k + 1, anim='rise'))
@@ -1473,7 +1494,7 @@ def tierlines(lst):
 els = head('2부 평가 세부지표', '배점은 세 가지 — 10점 · 7점 · 5점')
 TIER = [(10, OR), (7, TEAL), (5, '#5C7CA8')]
 y = 250
-els.append(dict(plate('entry', kb='zoom-in', anim='zoom'), x=1250, y=250, w=574, h=644, px=64.5, py=15, zoom=1.35, radius=16))
+els.append(dict(plate('street-n', kb='zoom-in', anim='zoom'), x=1250, y=250, w=574, h=644, px=47, py=15, zoom=1.35, radius=16))
 for k, (pt, col) in enumerate(TIER):
     lst = [i for i in IND if i['pt'] == pt]
     els.append(S(96, y, 1130, 200, CARD, shape='round', radius=16, stroke=LINE, sw=2, step=k + 1))
@@ -1486,7 +1507,7 @@ SL.append(slide('tier', els, '[시간] 2분 · 클릭 4번\n(클릭) 10점 지�
 
 # ── 3부 ──
 SEC3 = '3부 표준 해설'
-SL.append(slide('p3', bleed('entry', (56, 266, 900, 500)) + [T(96, 300, 400, 60, '3부', 44, OR, 800, anim='fade'), T(96, 370, 860, 130, '실기 평가표 표준 해설<br>한 현장을 끝까지', 76, INK, 800, lh=1.18, ls=-0.03),
+SL.append(slide('p3', bleed('entry', (56, 266, 900, 500)) + [*ptitle('3부', 300, '실기 평가표 표준 해설', '한 현장을 ' + HL('끝까지'), 76),
                        T(96, 630, 860, 160, '화면 왼쪽은 가상 화재 현장, 오른쪽은 실기평가표.<br>지표마다 멈추고 → 핵심 단어 → 해설 순서로 갑니다.', 32, SUB, 600, lh=1.5, delay=0.3)],
                 '[시간] 30초 · 클릭 없음\n"이제 본론입니다. 한 현장을 출동부터 지휘권 이양까지 따라갑니다."', '1분', SEC3, tr='zoom'))
 
@@ -1575,8 +1596,8 @@ SL.append(slide('flow', recap(), '[시간] 2분 · 클릭 6번\n(클릭) 출동 
 
 # 52쪽(2026-12-26 사용자 요청 「52페이지도 51페이지처럼」): 세 가지를 글 카드 대신 장면으로 — ① 무전이 평가관 칸으로 날아가 기록됨 ② 현장에 별표 넷이 하나씩 켜짐 ③ 펌프차가 일곱 순서를 지나감 → 세 장면이 한 장으로 모이고 합격선 70점
 K3 = [('말해야<br>점수다', '평가관은 무전 음성으로 관찰한다. 판단은 무전으로 말한다.'),
-      ('별표 넷을<br>먼저', '최초 상황평가 및 보고 · 전술 우선순위 · 임무 지시와 진행 관리 · 인명구조와 대원 안전.'),
-      ('순서를<br>익힌다', '출동 → 선언 → 평가 · 보고 → 전략 → 대응 → 소통 → 이양. 20분은 짧다.')]
+      ('별표 넷을<br>먼저', '최초 상황평가 및 보고<br>전술 우선순위<br>임무 지시와 진행 관리<br>인명구조와 대원 안전'),
+      ('순서를<br>익힌다', '출동 → 선언 →<br>평가 · 보고 → 전략 →<br>대응 → 소통 → 이양<br>20분은 짧다.')]
 def keep3():
     L, tw = PXL + 28, PWD - 56; COLS = [GCOL[1], OR, GCOL[0]]; h5 = 1456 * 941 / 1672; Y5 = 70
     sf = lambda x, y: ((x - PX0) / PSC, (y - PY0) / PSC)
@@ -1674,13 +1695,28 @@ def unfold(sl):
         for q, e in enumerate(tx):
             if e['anim'] == 'chars' : continue
             e.update(anim='mask' if (q < 2 and e['fs'] >= 25) or 'data-count' in e['html'] else 'blur', dur=.6, delay=round(d0 + .3 + .14 * q, 2))
-    for e in els:   # 장 제목은 가림막 아래에서 올라온다
-        if e['type'] == 'text' and e['fs'] >= 46 and not e.get('step') and e['anim'] in ('rise', 'flap') and e['y'] < 460: e.update(anim='mask', dur=.8)
+    for e in els:   # 장 제목은 글자를 자르지 않고 통째로 또렷해진다(예전 mask 는 글자가 반 토막으로 보였다 — 2026-12-26 사용자 지적)
+        if e['type'] == 'text' and e['fs'] >= 46 and not e.get('step') and e['anim'] in ('rise', 'flap') and e['y'] < 460: e.update(anim='blur', dur=.8)
 
 
 for _s in SL:
     if _s['id'] == 'cover' or _s['id'].startswith('sc-') or _s['id'] == 'scenario': continue
     noir(_s)
+# 6쪽 평가 방식(2026-12-26 사용자 요청 "ㅡ 이표기 말고 다른 더 효과적인 … 기호"): 줄표 대신 ✓ 채운 칸 / ✕ 빈 칸 + 그어지는 취소선. 어두운 바탕 꾸밈(noir)이 다시 칠하지 않게 뒤에 넣는다
+def way6():
+    k = dict(step=3); y, h = 788, 60
+    return [S(130, y, 326, h, '#CC4A06', shape='round', radius=30, anim='wipe', dur=.5, delay=.45, **k),
+            img('s-way-ok.svg', 137, y + 7, 46, 46, anim='pop', dur=.5, delay=.75, **k),
+            T(196, y + 6, 296, 50, '실기평가만 본다', 36, '#FFFFFF', 800, lh=1.36, ls=-0.03, anim='fade', dur=.4, delay=.75, **k),
+            S(472, y, 280, h, 'rgba(11,17,33,.55)', shape='round', radius=30, stroke='rgba(255,255,255,.38)', sw=2, anim='fade', dur=.4, delay=1.25, **k),
+            img('s-way-no.svg', 479, y + 7, 46, 46, anim='pop', dur=.5, delay=1.4, **k),
+            T(540, y + 8, 226, 48, '<span style="color:#C3CCDB">면접평가</span>\u00a0 없음', 34, '#FFFFFF', 800, lh=1.36, ls=-0.03, anim='fade', dur=.4, delay=1.4, **k),
+            S(536, y + 30, 124, 3, '#FF9A4D', shape='rect', radius=0, anim='wipe', dur=.5, delay=1.95, **k)]
+
+
+for _s in SL:
+    if _s['id'] == 'who':
+        i6 = next(i for i, e6 in enumerate(_s["els"]) if e6.get("step") == 4); _s["els"][i6:i6] = way6()
 # 해 질 녘(2026-12-25 사용자 결정): 현장 그림을 저녁 판으로 바꾼다. -e = 3차 보완 판(전기차 · 임시의료소까지 심은 것, cut/r3_bake.py), 없으면 -d(cut/dusk.py). 평가실 · 상황실은 실내라 그대로
 REN = {'request-nw': 'request2-nw', 'handover': 'handover2', 'handover-n': 'handover2-n', 'qa': 'evalroom3'}
 for _s in SL:
