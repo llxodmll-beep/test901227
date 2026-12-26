@@ -1,6 +1,226 @@
 {
  "items": [
   {
+   "src": "media/iso/act2-assign.jpg",
+   "name": "입체 미니어처 · 동작 · assign(새 헬멧)"
+  },
+  {
+   "src": "media/iso/act2-check.jpg",
+   "name": "입체 미니어처 · 동작 · check(새 헬멧)"
+  },
+  {
+   "src": "media/iso/act2-dismount-front.jpg",
+   "name": "입체 미니어처 · 동작 · dismount-front(새 헬멧)"
+  },
+  {
+   "src": "media/iso/act2-dismount-tank.jpg",
+   "name": "입체 미니어처 · 동작 · dismount-tank(새 헬멧)"
+  },
+  {
+   "src": "media/iso/act2-dismount.jpg",
+   "name": "입체 미니어처 · 동작 · dismount(새 헬멧)"
+  },
+  {
+   "src": "media/iso/act2-door.jpg",
+   "name": "입체 미니어처 · 동작 · door(새 헬멧)"
+  },
+  {
+   "src": "media/iso/act2-handover.jpg",
+   "name": "입체 미니어처 · 동작 · handover(새 헬멧)"
+  },
+  {
+   "src": "media/iso/act2-hose-in.jpg",
+   "name": "입체 미니어처 · 동작 · hose-in(새 헬멧)"
+  },
+  {
+   "src": "media/iso/act2-pump.jpg",
+   "name": "입체 미니어처 · 동작 · pump(새 헬멧)"
+  },
+  {
+   "src": "media/iso/act2-radio.jpg",
+   "name": "입체 미니어처 · 동작 · radio(새 헬멧)"
+  },
+  {
+   "src": "media/iso/act2-request.jpg",
+   "name": "입체 미니어처 · 동작 · request(새 헬멧)"
+  },
+  {
+   "src": "media/iso/act2-rescue.jpg",
+   "name": "입체 미니어처 · 동작 · rescue(새 헬멧)"
+  },
+  {
+   "src": "media/iso/act2-roll.jpg",
+   "name": "입체 미니어처 · 동작 · roll(새 헬멧)"
+  },
+  {
+   "src": "media/iso/act2-run.jpg",
+   "name": "입체 미니어처 · 동작 · run(새 헬멧)"
+  },
+  {
+   "src": "media/iso/act2-sizeup.jpg",
+   "name": "입체 미니어처 · 동작 · sizeup(새 헬멧)"
+  },
+  {
+   "src": "media/iso/act2-standby.jpg",
+   "name": "입체 미니어처 · 동작 · standby(새 헬멧)"
+  },
+  {
+   "src": "media/iso/act2-stow.jpg",
+   "name": "입체 미니어처 · 동작 · stow(새 헬멧)"
+  },
+  {
+   "src": "media/iso/c-hose-c.jpg",
+   "name": "입체 미니어처 · 조각 · cose-c(새 헬멧)"
+  },
+  {
+   "src": "media/iso/fig-walk1-h.png",
+   "name": "입체 미니어처 · 조각 · fig-walk1(새 헬멧)"
+  },
+  {
+   "src": "media/iso/fig-walk2-h.png",
+   "name": "입체 미니어처 · 조각 · fig-walk2(새 헬멧)"
+  },
+  {
+   "src": "media/iso/g-after-h.jpg",
+   "name": "입체 미니어처 · 장면 · g-after(새 헬멧)"
+  },
+  {
+   "src": "media/iso/g-arrive-h.jpg",
+   "name": "입체 미니어처 · 장면 · g-arrive(새 헬멧)"
+  },
+  {
+   "src": "media/iso/g-assign-h.jpg",
+   "name": "입체 미니어처 · 장면 · g-assign(새 헬멧)"
+  },
+  {
+   "src": "media/iso/g-cmd-h.jpg",
+   "name": "입체 미니어처 · 장면 · g-cmd(새 헬멧)"
+  },
+  {
+   "src": "media/iso/g-deploy-h.jpg",
+   "name": "입체 미니어처 · 장면 · g-deploy(새 헬멧)"
+  },
+  {
+   "src": "media/iso/g-entry-h.jpg",
+   "name": "입체 미니어처 · 장면 · g-entry(새 헬멧)"
+  },
+  {
+   "src": "media/iso/g-front-h.jpg",
+   "name": "입체 미니어처 · 장면 · g-front(새 헬멧)"
+  },
+  {
+   "src": "media/iso/g-handover-h.jpg",
+   "name": "입체 미니어처 · 장면 · gandover(새 헬멧)"
+  },
+  {
+   "src": "media/iso/g-request-h.jpg",
+   "name": "입체 미니어처 · 장면 · g-request(새 헬멧)"
+  },
+  {
+   "src": "media/iso/g-rescue-h.jpg",
+   "name": "입체 미니어처 · 장면 · g-rescue(새 헬멧)"
+  },
+  {
+   "src": "media/iso/s-cmdr-back-c-h.png",
+   "name": "입체 미니어처 · 조각 · s-cmdr-back-c(새 헬멧)"
+  },
+  {
+   "src": "media/iso/s-cmdr-back-cd-h.png",
+   "name": "입체 미니어처 · 조각 · s-cmdr-back-cd(새 헬멧)"
+  },
+  {
+   "src": "media/iso/s-cmdr-back2-e-h.png",
+   "name": "입체 미니어처 · 조각 · s-cmdr-back2-e(새 헬멧)"
+  },
+  {
+   "src": "media/iso/s-cmdr-back2-ed-h.png",
+   "name": "입체 미니어처 · 조각 · s-cmdr-back2-ed(새 헬멧)"
+  },
+  {
+   "src": "media/iso/s-crew-back-c-h.png",
+   "name": "입체 미니어처 · 조각 · s-crew-back-c(새 헬멧)"
+  },
+  {
+   "src": "media/iso/s-crew-back-cd-h.png",
+   "name": "입체 미니어처 · 조각 · s-crew-back-cd(새 헬멧)"
+  },
+  {
+   "src": "media/iso/s-eprops-tent3.jpg",
+   "name": "입체 미니어처 · 임시의료소 · 낮 · 넓은 바탕"
+  },
+  {
+   "src": "media/iso/s-fire-c-burnt2.jpg",
+   "name": "입체 미니어처 · 진화 뒤 · 위층까지 번진 그을음"
+  },
+  {
+   "src": "media/iso/s-k-more-c-cmdr-radio-h.jpg",
+   "name": "입체 미니어처 · 조각 · s-k-more-c-cmdr-radio(새 헬멧)"
+  },
+  {
+   "src": "media/iso/s-k-more-c-pump-b-h.jpg",
+   "name": "입체 미니어처 · 조각 · s-k-more-c-pump-b(새 헬멧)"
+  },
+  {
+   "src": "media/iso/s-k-more-c-stow-h.jpg",
+   "name": "입체 미니어처 · 조각 · s-k-more-c-stow(새 헬멧)"
+  },
+  {
+   "src": "media/iso/s-k-more-c-tank-h.jpg",
+   "name": "입체 미니어처 · 조각 · s-k-more-c-tank(새 헬멧)"
+  },
+  {
+   "src": "media/iso/s-lens-pump-h.webp",
+   "name": "입체 미니어처 · 조각 · s-lens-pump(새 헬멧)"
+  },
+  {
+   "src": "media/iso/s-lit-cmd-h.webp",
+   "name": "입체 미니어처 · 조각 · s-lit-cmd(새 헬멧)"
+  },
+  {
+   "src": "media/iso/s-lit-entry-h.webp",
+   "name": "입체 미니어처 · 조각 · s-lit-entry(새 헬멧)"
+  },
+  {
+   "src": "media/iso/s-lit-hand-h.webp",
+   "name": "입체 미니어처 · 조각 · s-litand(새 헬멧)"
+  },
+  {
+   "src": "media/iso/s-lit-resc-h.webp",
+   "name": "입체 미니어처 · 조각 · s-lit-resc(새 헬멧)"
+  },
+  {
+   "src": "media/iso/s-sec-e-tent3.jpg",
+   "name": "입체 미니어처 · 임시의료소 · 낮(해설집 천막)"
+  },
+  {
+   "src": "media/iso/s-v-pump-c-pump-h.jpg",
+   "name": "입체 미니어처 · 조각 · s-v-pump-c-pump(새 헬멧)"
+  },
+  {
+   "src": "media/iso/scene-arrive-h.jpg",
+   "name": "입체 미니어처 · 장면 · scene-arrive(새 헬멧)"
+  },
+  {
+   "src": "media/iso/scene-dismount-h.jpg",
+   "name": "입체 미니어처 · 장면 · scene-dismount(새 헬멧)"
+  },
+  {
+   "src": "media/iso/scene-entry-h.jpg",
+   "name": "입체 미니어처 · 장면 · scene-entry(새 헬멧)"
+  },
+  {
+   "src": "media/iso/scene-handover-h.jpg",
+   "name": "입체 미니어처 · 장면 · sceneandover(새 헬멧)"
+  },
+  {
+   "src": "media/iso/scene-overhaul-h.jpg",
+   "name": "입체 미니어처 · 장면 · scene-overhaul(새 헬멧)"
+  },
+  {
+   "src": "media/iso/scene-sizeup-h.jpg",
+   "name": "입체 미니어처 · 장면 · scene-sizeup(새 헬멧)"
+  },
+  {
    "src": "media/firstin-g-enroute3-e.jpg",
    "name": "실기평가표 해설 · 출동 해설 그림(온전한 소방차)"
   },

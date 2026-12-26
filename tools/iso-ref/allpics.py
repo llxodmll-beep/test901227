@@ -14,6 +14,10 @@ DUSK2 = L(G, "request-nw-d=추가 차량 도착 / deploy-nw-d=차량 배치 / en
 DUSK3 = L(G, "front-d=표지 · 정면 / cmd-d=지휘 · 가까이 / entry-d=진입 · 가까이 / handover-d=이양 · 가까이 / entry-nw-d=진입 · 넓게 / street-w-f-d=빈 거리 · 넓게 / cmd-w-f-d=지휘 · 넓게 / entry-w-f-d=진입 · 옆길까지")
 EVE1 = L(G, "street-n-h=빈 거리 / arrive2-n-h=현장 도착 / cmd0-nw-h=지휘관 없는 판 / cmd-n-i=지휘 · 무전 / assign-nw-h=임무 지시 / request2-nw-h=추가 차량 도착 / deploy2-nw-h=차량 배치 / entry-n-i=호스 끌고 진입")
 EVE2 = L(G, "cutz2-n-h=건물 속이 보이는 판 / rescue-n-i=구조 뒤 / handover2-n-i=지휘권 이양 / after-n-i=진압 뒤 정리 / street-w-f-h=빈 거리 · 넓게 / cmd-w-f-i=지휘 · 넓게 / entry-w-f-i=진입 · 넓게 / entry-nw-h=진입 · 더 넓게")
+# 「실기평가표 해설」이 지금 쓰는 배경(2026-12-26 사용자 요청 「50페이지 · 지금 교안 배경처럼」) — 해설집 배경이 바뀌면 여기 이름부터 바꾼다
+CUR1 = L(G, "street-n-h-c6=빈 거리 / arrive2-n-h-c6=현장 도착 / cmd0-nw-h-c9=지휘관 없는 판 / cmd-n-i-c9=지휘 · 무전 / assign-nw-h-c9=임무 지시 / request2-nw-h-c9=추가 차량 도착 / deploy2-nw-h-c9=차량 배치 / entry-n-i-c9=호스 끌고 진입")
+CUR2 = L(G, "cutz2-n-h-c12=건물 속이 보이는 판 / rescue-n-i-c12=구조 뒤 / handover2-n-i-c12=지휘권 이양 / entry-n-i-c12=불 끈 뒤 · 출입구 / street-w-f-h-c6=빈 거리 · 넓게 / cmd-w-f-i-c9=지휘 · 넓게 / entry-w-f-i-c9=진입 · 넓게 / cmd-w-f-i-c12=불 끈 뒤 · 넓게")
+CUR3 = L(G, "front-d-c3=표지 · 정면 / entry-i-c9=진입 · 가까이 / handover2-i-c9=이양 · 가까이 / after-f-e=정리 · 가까이 / enroute-f-e=출동 중 · 가까이")
 EVE3 = L(G, "cmd-i=지휘 · 가까이 / entry-i=진입 · 가까이 / handover2-i=이양 · 가까이 / after-f-e=정리 · 가까이 / enroute-f-e=출동 중 · 가까이")
 WIDE1 = L(G, "cmd0-nw=지휘관 없는 판 / cmd-nw=지휘 / assign-nw=임무 지시 / request-nw=추가 차량 도착 / deploy-nw=차량 배치 / entry-nw=진입 / street-w-f=빈 거리 · 옆길까지 / cmd-w-f=지휘 · 옆길까지")
 WIDE2 = L(G, "entry-w-f=진입 · 옆길까지 / cmd0-w=받침 · 지휘관 없음 / assign-w=받침 · 임무 지시 / deploy-w=받침 · 배치 / cut1-w=받침 · 단면 / entry-w-r=받침 · 옥상 사람 / cmd-wr=받침 · 왼쪽 비움 / roof-r=옥상 가까이")
@@ -22,12 +26,12 @@ POV = L("firstin-", "g-pov1=곧은 길 / g-pov2=굽은 길 · 연기 / g-pov3=�
 # 등에 멘 공기용기는 은색(2026-12-26 사용자 지적) — 검정이던 조각은 은색 판(이름 끝 2, tools/firstin-deck/cut/r21_silver.py)을 싣는다
 C = "iso/s-"                                                                 # 깨진 곳을 고친 판(clean.py, 2026-12-26)
 FIG = L(C, "cmdr-front-c=현장지휘관 / crew-front-c=진압대원 / rescue-front-c=구조대원", ".png") + L(P, "re02=구조대원 · 옆 / en02=진입 자세 / team2=방수조 2명", ".png") + L(C, "nozzle-c=방수조 · 선 자세", ".png") + L(P, "roofman2=옥상 구조대상자", ".png")
-FIGD = L(C, "cmdr-front-cd=지휘관 / crew-front-cd=진압대원 / rescue-front-cd=구조대원", ".png") + L(P, "re0-d2=구조 · 옆", ".png") + L(C, "rescue-back-ed2=구조 · 등", ".png") + L(P, "en0-d2=진입 / team-d2=방수조", ".png") + L(C, "nozzle-cd=방수조 · 섬 / crew-back-cd=대원 · 등 / cmdr-back-cd=지휘관 · 등 / cmdr-back2-ed=지휘 · 무전", ".png") + L(P, "pilot-d=드론 조종", ".png")
+FIGD = L(C, "cmdr-front-cd=지휘관 / crew-front-cd=진압대원 / rescue-front-cd=구조대원", ".png") + L(P, "re0-d2=구조 · 옆", ".png") + L(C, "rescue-back-ed2=구조 · 등", ".png") + L(P, "en0-d2=진입 / team-d2=방수조", ".png") + L(C, "nozzle-cd=방수조 · 섬 / crew-back-cd-h=대원 · 등 / cmdr-back-cd-h=지휘관 · 등 / cmdr-back2-ed-h=지휘 · 무전", ".png") + L(P, "pilot-d=드론 조종", ".png")
 WALK = L(C, "walk-cmdr-c=지휘관 / walk-crew-c=진압대원 / walk-rescue-c=구조대원", ".png") + L(P, "re2=구조 · 옆 / en2=진입 · 옆 / climb=계단 오르기", ".png")
 WALKD = L(C, "walk-cmdr-cd=지휘관 / walk-crew-cd=진압대원 / walk-rescue-cd=구조대원", ".png") + L(P, "re-d2=구조 · 옆 / en-d2=진입 · 옆", ".png")
 CAR = L(P, "ev=전기차 / amb2-dl=구급차 · 저녁", ".png") + L(C, "pump-ed=펌프차 · 저녁 / tank-ed=물탱크 · 저녁", ".png") + L(P, "van-dl=지휘차 · 저녁 / tent3-dl=임시의료소", ".png") + L(C, "lz-ed=드론 이착륙장", ".png") + L(P, "ladder=복식사다리", ".png") + [("firstin-o-amb.png", "구급차 · 받침"), ("iso/s-drone2-c.png", "조명 드론")]
-LENS = [(P + a, b) for a, b in [("lens-ev.jpg", "전기차 확대"), ("lens-ladder2.jpg", "사다리 확대"), ("lens-pump-b.webp", "방수구 확대"), ("lens-tank.webp", "급수 확대"), ("lit-cmd.webp", "조명 · 지휘관"),
-        ("lit-entry.webp", "조명 · 출입구"), ("lit-hand.webp", "조명 · 이양"), ("lit-resc.webp", "조명 · 구조"), ("lit-roof.webp", "조명 · 옥상")]] + [("firstin-g-entry-top-n.png", "건물 윗부분")]
+LENS = [(a if "/" in a else P + a, b) for a, b in [("lens-ev.jpg", "전기차 확대"), ("lens-ladder2.jpg", "사다리 확대"), ("iso/s-lens-pump-h.webp", "방수구 확대"), ("lens-tank.webp", "급수 확대"), ("iso/s-lit-cmd-h.webp", "조명 · 지휘관"),
+        ("iso/s-lit-entry-h.webp", "조명 · 출입구"), ("iso/s-lit-hand-h.webp", "조명 · 이양"), ("iso/s-lit-resc-h.webp", "조명 · 구조"), ("lit-roof.webp", "조명 · 옥상")]] + [("firstin-g-entry-top-n.png", "건물 윗부분")]
 MOVE = L(P, "flamev=큰 불꽃 / smokev=검은 연기 / waterb=굵은 물줄기 / water=가는 물줄기", ".webp") + [("iso/s-sup2-e.webp", "급수 호스 ①")] + L(P, "sup3=급수 호스 ② / debris=떨어지는 물체 / spot=드론 조명 / orbit3=드론 한 바퀴", ".webp") + [("iso/s-monl-e.webp", "드론 영상 화면")]
 NEW = [("iso/mci-goal-02.webp", "지휘소 · 상황판"), ("iso/mci-goal-01.webp", "의료소 · 부드러운 끝"), ("iso/mci-goal-03.webp", "분류 구역 · 부드러운 끝"), ("firstin-s-lens-atk-b.webp", "방수조 확대"),      # 2026-12-26 에 들어온 것
        ("firstin-s-roomfire.webp", "방 전체 불길"), ("firstin-s-winfire2f.webp", "창문 불길"), ("firstin-s-plume.webp", "굵은 연기 기둥"), ("firstin-v-follow.jpg", "출동 차량 줄 · 따라가기")]
@@ -39,11 +43,12 @@ VID = [("firstin-cover.mp4", 5), ("firstin-cover-c.mp4", 5), ("firstin-cover-d.m
 def t(src, ext=None):
     b = os.path.basename(src); n, e = b.rsplit(".", 1); return "media/iso/t-" + n + "." + (ext or ("jpg" if e == "jpg" else "webp"))
 def one(a):
-    src, w, h, fx, fy = a; o = "taestep/" + t(src)
+    src, w, h, fx, fy, *zm = a; o = "taestep/" + t(src)
     if os.path.exists(o): return
     im = Image.open(MM + src)
     if src.endswith(".jpg"):
         im = im.convert("RGB"); W, H = im.size; k = max(w / W, h / H); cw, ch = w / k, h / k; x, y = (W - cw) * fx, (H - ch) * fy
+        if zm: cw, ch = cw / zm[0], ch / zm[0]; x, y = min(max(W * fx - cw / 2, 0), W - cw), min(max(H * fy - ch / 2, 0), H - ch)      # fx · fy = 가운데로 둘 곳
         im.resize((w, h), Image.LANCZOS, box=(x, y, x + cw, y + ch)).save(o, quality=86, optimize=True, progressive=True); return
     if getattr(im, "n_frames", 1) > 1:
         fr = []; du = []
@@ -57,7 +62,8 @@ def one(a):
         fr = [f.crop(bb).resize(z, Image.LANCZOS) for f in fr]; fr[0].save(o, save_all=True, append_images=fr[1:], duration=du, loop=0, quality=70, method=3); return
     im = im.convert("RGBA"); im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 12 else 0).getbbox()); im.thumbnail((w, h), Image.LANCZOS); im.save(o, quality=88, method=5)
 if __name__ == "__main__":
-    J = [(s, 780, 464, .5, .5) for g in (DAY1, DAY2, DUSK1, DUSK2, DUSK3, EVE1, EVE2, WIDE1, WIDE2) for s, _ in g] + [(s, 1066, 464, .5, .62) for g in (EVE3, POV) for s, _ in g] + [(s, 1066, 464, .5, .5) for s, _ in W2]
+    J = [(s, 780, 464, .5, .5) for g in (DAY1, DAY2, DUSK1, DUSK2, DUSK3, WIDE1, WIDE2) for s, _ in g] + [(s, 1066, 464, .5, .62) for g in (CUR3, POV) for s, _ in g] + [(s, 1066, 464, .5, .5) for s, _ in W2]
+    J += [(s, 780, 464, *((.33, .53) if "-nw-" in s else (.45, .48)), 1.35) if "-w-f-" not in s and "cutz" not in s else (s, 780, 464, .5, .5) for g in (CUR1, CUR2) for s, _ in g]      # 작은 칸에서도 건물 앞이 보이게 당겨 자름
     J += [(s, 700, 464, 0, 0) for g in (FIG, FIGD, CAR, MOVE, ICON, NEW, NEW2) for s, _ in g] + [(s, 608, 464, .5, .5) for s, _ in LENS] + [(s, 1500, 260, 0, 0) for g in (WALK, WALKD) for s, _ in g] + [("firstin-o-cab.png", 1066, 700, 0, 0), ("firstin-s-view360.webp", 640, 430, 0, 0)]
     with ProcessPoolExecutor() as ex: list(ex.map(one, J))
     for s, bx, o in (("firstin-g-qa.jpg", (700, 40, 1920, 1040), "qa"), ("firstin-g-qa-d.jpg", (700, 40, 1920, 1040), "qa-d"), ("iso/x-xvr-room.jpg", (601, 0, 1672, 941), "xvr-room")):   # 실내: 왼쪽 빈 바탕을 덜어 냄
