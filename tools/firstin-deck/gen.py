@@ -73,7 +73,7 @@ def lhead(kicker, title, name, city=False):
     return (bleed(name, (56, 32, 840, 1016)) if city else [plate(name, kb='zoom-in')]) + [
             T(96, 56, 780, 40, kicker, 26, OR, 800, ls=0.04, anim='fade'),
             T(96, 98, 780, 130, title, 46, INK, 800, lh=1.25, ls=-0.02, anim='flap'),
-            S(96, 232, 72, 6, OR, shape='rect', radius=0, anim='wipe', delay=0.15)]
+            S(96, 186, 72, 6, OR, shape='rect', radius=0, anim='wipe', delay=0.15)]
 
 
 def ftag(x, y, text, col=None, w=None, **k):
@@ -577,7 +577,7 @@ def opening(els, name):
     x0, y0 = PX0 - k * tx, -k * ty
     w = {'id': _id('i'), 'type': 'image', 'x': round(x0, 1), 'y': round(y0, 1), 'w': round(1920 * k, 1), 'h': round(1080 * k, 1), 'src': 'media/firstin-g-%s-w-f.jpg' % name,
          'fit': 'fill', 'px': 50, 'py': 50, 'zoom': 1, 'mask': 'none', 'radius': 0, 'anim': 'pull', 'dur': OPEN_T, 'ease': 'inout',
-         'pull': [round(0 - x0, 1), round(112 - y0, 1), round(.7 / k, 4)]}
+         'pull': [round(0 - x0, 1), round(0 - y0, 1), round(1 / k, 4)]}      # 처음엔 화면을 꽉 채운 동네 전경(빈 띠가 보이지 않게)
     for e in els:
         if not e.get('step'):
             if e.get('anim', 'none') == 'none': e['anim'] = 'fade'; e.setdefault('dur', .9)
@@ -818,7 +818,7 @@ def _plates_move(shot, n):
                 + [splate('entry', 2)] + spot('entry', **o2) + [oimg('s-roofman2.png', 1202, 62, 102, 142, **o2), monitor(1085, 975, live=True, **o2), oimg('s-ladder.png', 1420, 408, 110, 350, step=2, delay=.5, anim='rise', dur=.9), r1, r2]
                 + otag(1482, 560, '비상탈출로', TEAL, side='r', step=2, delay=1.4, exit=3) + otag(1190, 740, 'RIT — 구조대원 2명', RED_, side='l', step=2, delay=round(r2['dur'] + 1.1, 2), exit=3)
                 + lens('s-lens-ladder.jpg', 1150, 36, 280, 330, '복식사다리', to=pp(1487 / 19.2, 470 / 10.8), step=2, delay=2.2, exit=3)
-                + [splate('cutz2', 3)] + zfire(230, step=3, delay=.6) + [e1, e2, e3, e4] + ztag(1440, 372, '긴급탈출 — 계단으로 철수', RED_, step=3, delay=.8)
+                + [dict(splate('cutz2', 3), src='media/firstin-g-cutz2-n-h-c3.jpg')] + zfire(230, step=3, delay=.6) + [e1, e2, e3, e4] + ztag(1500, 510, '긴급탈출 — 계단으로 철수', RED_, side='r', step=3, delay=.8)
                 + [out3] + spot('resc', step=3, delay=T3, dur=1.0) + [S(cx - 130, cy - 44, 260, 88, 'rgba(47,180,194,.24)', shape='ellipse', radius=44, stroke='#2FB4C2', sw=5, anim='pop', step=3, delay=round(T3 + .6, 2))]
                 + ptag(79, 82, '집결 · 인원점검', TEAL, step=3, delay=round(T3 + .9, 2)) + ptag(71, 63, '구조 완료', OR, step=3, delay=round(T3 + 1.4, 2)))
     if shot == 'handover':
@@ -828,7 +828,7 @@ def _plates_move(shot, n):
         e = [splate('entry')] + spot('entry') + [spr('van', *V, frm=along(V, 900, -.2), step=1, dur=3.4, ease='out', sfx='siren', sfxVol=.3, sfxDur=3.8), hv] + lt + [oimg('s-roofman2.png', 1202, 62, 102, 142), monitor(1150, 1032, 150, live=True, exit=1), monitor(1728, 921, 130, live=True, step=1, delay=3.6, dur=1.0)]
         e += ptag(90, 58, '지휘팀장 도착', RED_, step=1, exit=2, delay=4.4)
         e += otag(1545, 785, '대면 인수인계', OR, step=2, exit=3)
-        e += otag(1590, 785, '지휘권 인수 — 빨간 헬멧', RED_, step=3)
+        e += otag(1590, 785, '지휘권 인수 — 상급지휘관', RED_, step=3)
         return e
     if shot == 'qa':
         # 평가실(사용자 PC 가 그린 그림): 왼쪽 칸 = 선착대장 혼자, 오른쪽 칸 = 평가관 3명 — 벽으로 나뉘어 서로 얼굴을 보지 않는다
@@ -851,7 +851,7 @@ MVNOTE = dict(
     risk='클릭 1에 드론이 이착륙장에서 떠올라 건물을 한 바퀴 돌고(약 8초) 옥상 높이에 멈춰 조명으로 옥상을 비춘다. 현장지휘관 옆 영상송출장비(모니터 + 받침대)와 오른쪽 큰 화면에 드론 영상이 같은 순서로 나온다: A → B → C → D방면 → 옥상층(구조대상자 1명 — 시나리오의 둘째 구조대상자). 이 모니터는 이어지는 장면에도 켜져 있다. [주의] 영상은 우리 현장 그림의 벽면으로 만든 가상 영상이며, 그림에 없는 C · D방면은 A · B방면 벽을 응용한 모습이다. 클릭 2에 조명이 건물 앞을 비추고 외장재 · 유리가 떨어져 부서진다. 클릭 3에 진입 금지 구역이 쳐지고 그 자리의 대원이 화면 밖으로 물러난다. 조명은 이어지는 대원안전 · 무전 · 인계 장면까지 켜져 있다. (도는 동안의 하늘색 삼각형 빛은 드론이 지금 어디를 찍는지 보여 주는 표시다 — 실제 장비가 레이저를 쏘는 모습이 아니다.) 드론은 위험요인을 찾는 수단의 예시이며 평가표 세부지표에 드론이 적혀 있는 것은 아니다.',
     radio='클릭 1에 현장지휘관과 문 앞 진압대원 2명이 호출 → 응답 → 송신 → 복창을 차례로 주고받는다(약 6초, 말은 교육용 예시). 클릭 3에 4층에서 우선순위보고(빨강 점)가 날아온다.',
     safety='클릭 1에 건물 안(단면) — 4층 구조대원과 구조대상자(밝은 곳), 3층 진압조. 클릭 2에 밖에서 복식사다리를 3층 창에 걸어 비상탈출로를 하나 더 만들고, 구조대원 2명(RIT)이 그 앞에 대기한다. 클릭 3에 다시 안 — 대원 4명이 계단으로 내려온 뒤(긴급탈출) 밖의 집결지 그림으로 넘어간다. 단면은 설명용 가상 구조다.\n긴급탈출 숫자(현장지휘론): "긴급탈출" 5회 반복, 사이렌 5초 취명 · 3초 간격, 1차 전파 뒤 2분 안에 2차 전파, 2차 뒤 5분 안에 인원점검.',
-    handover='클릭 1에 지휘차가 달려 들어온 뒤 인수인계 그림으로 넘어간다. 지휘권을 받는 지휘팀장은 빨간 헬멧이다.',
+    handover='클릭 1에 지휘차가 달려 들어온 뒤 인수인계 그림으로 넘어간다. 지휘권을 받는 상급지휘관(지휘팀장)은 빨간 헬멧을 쓴 사람이다.',
     qa='왼쪽 칸 = 선착대장 혼자(무전기), 오른쪽 칸 = 평가관 3명. 벽으로 나뉘어 서로 얼굴을 보지 않는다(상호 블라인드). 평가실의 실제 모습은 운영기관마다 다를 수 있다.')
 
 
@@ -1191,15 +1191,16 @@ SL.append(slide('stage3', els, '[시간] 2분 · 클릭 1번\n장에 들어오�
 els = head('1부 평가 방법', '실기평가는 한 사람에 약 30분이다')
 TL = [('5분', '평가 안내', '가상환경 추첨', 5, '#5C7CA8'), ('20분', '가상(VR) 현장지휘', '상황관리 · 대응활동 · 인명구조 및 대원 안전', 20, OR), ('5분', '질의응답', '확인하지 못한 역량을 추가 평가', 5, '#55627A')]
 bx = 96
-els.append(dict(img('g-evalroom3.jpg', 96, 204, 274, 144, fit='cover', px=9, py=52, radius=12, anim='zoom', step=1, delay=.3), zoom=1.9))   # 평가 안내: 선착대장이 있는 칸
-els.append(dict(img('g-evalroom3.jpg', 1550, 204, 274, 144, fit='cover', px=93, py=52, radius=12, anim='zoom', step=3, delay=.3), zoom=1.9))   # 질의응답: 평가관 3명이 있는 칸
-els.append(dict(plate('entry', kb='zoom-in', anim='zoom'), x=384, y=204, w=1124, h=196, px=100, py=80, zoom=1.15, radius=16, step=2, delay=0.3))
+els.append(dict(img('g-evalroom3.jpg', 96, 214, 274, 134, fit='cover', px=9, py=52, radius=12, anim='zoom', step=1, delay=.3), zoom=1.9))   # 평가 안내: 선착대장이 있는 칸
+els.append(dict(img('g-evalroom3.jpg', 1550, 214, 274, 134, fit='cover', px=93, py=52, radius=12, anim='zoom', step=3, delay=.3), zoom=1.9))   # 질의응답: 평가관 3명이 있는 칸
+els.append(dict(plate('entry', kb='zoom-in', anim='zoom'), x=384, y=214, w=1124, h=186, px=100, py=80, zoom=1.15, radius=16, step=2, delay=0.3))
 els.append(S(404, 268, 430, 72, 'rgba(10,17,38,.90)', shape='round', radius=10, step=2, anim='wipe', dur=.6, delay=.6))
 els.append(S(404, 268, 8, 72, OR, shape='rect', radius=0, step=2, anim='fade', delay=.6))
 els.append(T(434, 268, 396, 72, '혼자 지휘하는 <span style="color:#FFA45C">20분</span>', 36, '#FFFFFF', 800, lh=1.2, ls=-0.02, step=2, anim='mask', delay=.8, valign='middle'))
 for k, (m, a, b, n, col) in enumerate(TL):
     w = 1728 * n / 30
-    els.append(S(bx, 414, w + (26 if k < 2 else 0), 150, col, '<span style="font-size:60px"><span data-count="%d">%d</span>분</span>' % (n, n), 60, '#FFFFFF', shape='block', depth=26, step=k + 1, anim='wipe', dur=.9))
+    els.append(S(bx, 414, w + (26 if k < 2 else 0), 150, col, '', 60, shape='block', depth=26, step=k + 1, anim='wipe', dur=.9))
+    els.append(T(bx, 440, w - (26 if k == 2 else 0), 124, '<span data-count="%d">%d</span>분' % (n, n), 60, '#FFFFFF', 800, 'center', lh=1.1, valign='middle', step=k + 1, anim='fade', delay=.3))
     els.append(T(bx, 356 if k != 1 else 572, w, 40, a, 26, INK if k != 1 else OR, 800, 'center', step=k + 1, anim='fade', delay=.4))
     bx += w
 for t, x in ((0, 96), (5, 384), (25, 1536), (30, 1824)):
@@ -1293,7 +1294,7 @@ els.append(band('5개 항목 안에 13개 지표, 그 가운데 4개가 합격�
 SL.append(slide('four', els, '[시간] 2분 · 클릭 5번\n아래 색 격자: 줄 = 평가항목, 칸 = 지표, 칸의 색 = 배점(5 · 7 · 10점, 밝을수록 큼).\n(클릭) 평가항목 5개 — 다섯 줄과 빈 칸. (클릭) 100점 만점 — 칸마다 배점과 색, 줄 끝에 항목 점수(7 · 20 · 49 · 14 · 10). (클릭) 행동지표 13개 — 줄마다 지표 수(1 · 3 · 6 · 2 · 1). (클릭) 주요행동지표 4개 — 주황 테두리. (클릭) 띠.\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 평가세부지표(5개 평가항목 13개 행동지표, 주요행동지표 4개).', '2분', SEC2))
 
 els = head('2부 평가 세부지표', '100점의 절반이 대응활동이다')
-U, BD, BASE = 10, 22, 872
+U, BD, BASE = 10, 22, 872; INK_D = '#14233F'
 GS = ['출동중', '지휘권', '대응활동', '소통 · 이양', '질의응답']
 GL = ['#8FA6C6', '#7CC3C9', '#F2C7A2', '#B9A8DC', '#9AA3B5']
 GSTEP = [2, 2, 3, 4, 4]   # 탑이 쌓이는 클릭 = 오른쪽 카드와 같은 클릭
@@ -1304,7 +1305,10 @@ for gi, (g, gname, gpt) in enumerate(GROUPS):
     els.append(S(x, BASE, 172, 4, '#B9C2D0', shape='rect', radius=0, step=1, anim='wipe', delay=.08 * gi))
     for n, i in enumerate([i for i in IND if i['g'] == g]):
         h = i['pt'] * U
-        els.append(S(x, BASE - cum - h - BD, 172 + BD, h + BD, OR if i['star'] else GL[gi], ('★ ' if i['star'] else '') + '%d' % i['pt'], 28, '#FFFFFF' if i['star'] else INK, shape='block', depth=BD, step=st, anim='drop', delay=round(d0 + .16 * n, 2), dur=.55))
+        kw = dict(step=st, anim='drop', delay=round(d0 + .16 * n, 2), dur=.55)
+        els.append(S(x, BASE - cum - h - BD, 172 + BD, h + BD, OR if i['star'] else GL[gi], '', 28, shape='block', depth=BD, **kw))
+        els.append(T(x, BASE - cum - h, 172, h, ('★ ' if i['star'] else '') + '%d' % i['pt'], 28, '#FFFFFF' if i['star'] else INK_D, 800, 'center', lh=1.2, valign='middle', **kw))      # 숫자는 앞면 한가운데
+        if n: els.append(S(x, BASE - cum - 1, 172, 3, 'rgba(20,35,63,.45)', shape='rect', radius=0, **dict(kw, anim='fade')))      # 층 사이 금(같은 색 층도 나뉘어 보이게)
         cum += h
     nl = len([i for i in IND if i['g'] == g])
     els.append(T(x + 16, BASE - cum - BD - 62, 140, 48, '<span data-count="%d">%d</span>점' % (gpt, gpt), 28, '#FFFFFF', 800, 'center', lh=1.7, step=st, anim='pop', delay=round(d0 + .16 * nl + .1, 2)))
@@ -1367,6 +1371,15 @@ for k, i in enumerate(ST4):
 els.append(lband('4개 × 10점 = 40점 — 그리고 하나라도<br>과반수 최저점이면 불합격', 5, 890))
 SL.append(slide('star4', els, '[시간] 3분 · 클릭 5번\n(클릭) ② 최초 상황평가 및 보고. (클릭) ③ 전술 우선순위 관리 및 대응. (클릭) ③ 출동대 임무 지시 및 진행상황 관리. (클릭) ③ 인명구조 적절성 및 대원 안전관리. (클릭) 띠.\n카드 아래 청록색 한 줄은 지표의 뜻을 강사가 풀어 쓴 말이다(문서의 표현이 아님).\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 평가세부지표(주요행동지표 4개) · 합격기준.', '3분', SEC2))
 
+def tierlines(lst):
+    """지표 이름이 중간에서 끊기거나 가운뎃점이 줄 끝에 홀로 남지 않게 줄을 나눈다"""
+    nm = [('<span style="color:%s">★</span>' % OR if i['star'] else '') + i['name'] for i in lst]
+    cut = {5: (2, 4) if lst[0]['pt'] == 10 else (3,), 3: ()}[len(nm)]
+    rows, a = [], 0
+    for b in cut + (len(nm),): rows.append('　·　'.join(nm[a:b])); a = b
+    return '<br>'.join(rows)
+
+
 els = head('2부 평가 세부지표', '배점은 세 가지 — 10점 · 7점 · 5점')
 TIER = [(10, OR), (7, TEAL), (5, '#5C7CA8')]
 y = 250
@@ -1376,7 +1389,7 @@ for k, (pt, col) in enumerate(TIER):
     els.append(S(96, y, 1130, 200, CARD, shape='round', radius=16, stroke=LINE, sw=2, step=k + 1))
     els.append(S(96, y, 210, 200, col, '%d<span style="font-size:36px">점</span>' % pt, 84, '#FFFFFF', shape='round', radius=16, step=k + 1))
     els.append(T(334, y + 18, 500, 50, '%d개 지표 = <b style="color:%s">%d점</b>' % (len(lst), col, pt * len(lst)), 32, INK, 800, step=k + 1))
-    els.append(T(334, y + 70, 870, 124, '　·　'.join(('<span style="color:%s">★</span>' % OR if i['star'] else '') + i['name'] for i in lst), 26, SUB, 600, lh=1.45, ls=-0.03, step=k + 1))
+    els.append(T(334, y + 70, 870, 124, tierlines(lst), 26, SUB, 600, lh=1.45, ls=-0.03, step=k + 1))
     y += 222
 els.append(band('10점 지표 다섯 개가 50점 — 주요행동지표 넷과 질의응답', 4))
 SL.append(slide('tier', els, '[시간] 2분 · 클릭 4번\n(클릭) 10점 지표 5개 = 50점(주요행동지표 4개 + 질의응답). (클릭) 7점 지표 5개 = 35점. (클릭) 5점 지표 3개 = 15점. (클릭) 띠.\n계산: 50+35+15=100.\n"배점이 큰 것부터 확실히 하십시오."\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 평가세부지표(배점은 평가표 그대로, 묶음은 교안에서 정리한 것).', '2분', SEC2))
@@ -1579,6 +1592,7 @@ for _s in SL:
 for _s in SL:
     for _e in _s['els']:
         if str(_e.get('src', '')).endswith('-c.jpg') and os.path.exists(os.path.join(ROOT, 'taestep', _e['src'][:-6] + '-c2.jpg')): _e['src'] = _e['src'][:-6] + '-c2.jpg'      # 그을음을 넣고 창턱을 맞춘 판(cut/r5_fire.py)
+        if _e.get('src') == 'media/firstin-g-rescue-n-i-c2.jpg': _e['src'] = 'media/firstin-g-rescue-n-i-c3.jpg'      # 탄 창문을 제대로 그린 판(cut/r6_fix.py)
 # 맨 앞 오프닝(2026-12-25 사용자 지시 「첫 스타트로 넣어줘」): 센터 오프닝 영상(장비 홀로그램 없는 판 · 음악 있음). 영상 위 투명한 판 = 화면을 눌러도 다음 장으로 넘어가게
 SL.insert(0, slide('opening', [
     {'id': 'opvid', 'type': 'embed', 'x': 0, 'y': 0, 'w': 1920, 'h': 1080, 'url': 'media/mbrief/opening-icc-action-j.mp4', 'poster': 'media/mbrief/poster-icc-action-j.jpg', 'autoplay': True, 'controls': False, 'radius': 0, 'anim': 'none'},
