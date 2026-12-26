@@ -157,7 +157,8 @@ else:
     SB = board(SMI, 120 * SR, 120, .5)                                                            # 멀리 보이는 연기 — 드론과 함께 움직여 늘 같은 자리
 chev(26); V0 = 11.0; CH = 0
 # ── 장면별 움직임 ──
-N = {'loop': int(P / V0 * FPS), 'arr': int(12.5 * FPS), 'orb': 12 * FPS}[MODE]; INFO = {}
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import orbpath
+N = {'loop': int(P / V0 * FPS), 'arr': int(12.5 * FPS), 'orb': int(orbpath.TOTAL * FPS) + 1}[MODE]; INFO = {}
 def arrd(t):
     """arr: 시간 → 선두차가 달린 거리. 등속 → 네거리에서 조금 늦춤 → 빌라 앞에 섬"""
     END = 70 + 9 * U + (62 + 1.9 - 9) - 1.0; d = 26.0; tt = 0; h = 1 / 96
@@ -178,12 +179,12 @@ def frame(f):
         k = ease((d - 102) / (END - 104)); back = Vector((-math.cos(aa), -math.sin(aa), 0)); lf = Vector((-math.sin(aa), math.cos(aa), 0)); up = 5.5 * ease((t - 5.9) / 1.3) * ease((9.6 - t) / 1.5); p = Vector((m[0], m[1], 0)) + back * 29.5 + lf * 10 + Vector((0, 0, 17 + up));      # up: 네거리 모퉁이 건물 지붕이 화면을 가리지 않게 그 순간만 높이 뜬다
         p2 = Vector((21.5 - 1.6 * ease((t - 9) / 4), -46, 20)); pp = p.lerp(p2, k); q = Vector((tm[0], tm[1], 1.4)).lerp(Vector((10.6, -6.0, 4.6)), k); look(pp, q, 30)
     else:
-        th = 2 * math.pi * f / N - U + R(18); setT('pump', -.6, -11.1, math.pi); setT('tank', 11.4, -11.1, math.pi); setT('amb', 26.2, -11.1, math.pi); RO.hide_render = True; [setattr(o, 'hide_render', True) for o in RT]
-        look((29 * math.cos(-th) + .5, 29 * math.sin(-th), 22.5), (0, -.4, 5.6), 28)
+        setT('pump', -.6, -11.1, math.pi); setT('tank', 11.4, -11.1, math.pi); setT('amb', 26.2, -11.1, math.pi); RO.hide_render = True; [setattr(o, 'hide_render', True) for o in RT]
+        look(orbpath.cam(t)[0], (0, -.4, 5.0), 28)
     if MODE != 'loop':
-        for j, (o, i, im) in enumerate(FB): i.image = im[int(f * .8 * 24 / FPS + j * 9) % len(im)] if MODE == 'arr' else im[int(round(f * 3 * len(im) / N + j * 9)) % len(im)]
-        FL.energy = 900 + 260 * math.sin(f * 2 * math.pi * 36 / N) + 160 * math.sin(f * 2 * math.pi * 61 / N); toward(VB[0], R(35)); toward(RB[0])
-    im = SB[2]; SB[1].image = im[int(round(f * (3 if MODE != 'loop' else 1) * len(im) / N)) % len(im)]; toward(SB[0])
+        for j, (o, i, im) in enumerate(FB): i.image = im[int(f * .8 * 24 / FPS + j * 9) % len(im)]
+        FL.energy = 900 + 260 * math.sin(t * 2 * math.pi * 2.9) + 160 * math.sin(t * 2 * math.pi * 4.9); toward(VB[0], R(35)); toward(RB[0])
+    im = SB[2]; SB[1].image = im[int(round(t * .24 * len(im) if MODE != 'loop' else f * len(im) / N)) % len(im)]; toward(SB[0])
     if MODE != 'loop':      # 연기는 창에서 나와 도로 쪽으로 눕는다 — 드론이 어디서 보든 같은 쪽
         rt = co.rotation_euler.to_matrix() @ Vector((1, 0, 0)); k_ = max(-1, min(1, rt.x * .85 - rt.y * .53)); me = SB[0].data; w_, h_ = 26 * SR, 26; sh = (k_ - 1) * .60 * w_
         for v_, (x_, z_) in zip(me.vertices, ((-.1 * w_, 0), (.9 * w_, 0), (.9 * w_ + sh, h_), (-.1 * w_ + sh, h_))): v_.co = (x_, 0, z_)
@@ -198,6 +199,7 @@ def frame(f):
 if F0 < 0: [frame(f) for f in range(N)]; json.dump(dict(n=N, fps=FPS, pos=INFO), open(OUT + '/%s.json' % MODE, 'w')); print('N', N); sys.exit()
 print('build ok', N, flush=True)
 for f in range(F0, min(F1, N), ST):
+    if MODE == 'orb' and FPS == 30 and f % 2 and orbpath.speed(f / FPS) < 16: continue      # 느린 구간은 한 장 걸러 그리고 post.py 가 잇는다
     p_ = '%s/%s_%04d.jpg' % (OUT, MODE, f)
     if os.path.exists(p_): continue
     t0 = time.time(); frame(f); tb = time.time(); s.render.filepath = p_; bpy.ops.render.render(write_still=True); print(f, round(time.time() - t0, 1), round(tb - t0, 1), flush=True)

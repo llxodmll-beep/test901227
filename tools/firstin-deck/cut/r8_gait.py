@@ -29,7 +29,7 @@ RIG = {
    farm=dict(sh=(94, 98), a0=-52, p=[(76, 106), (96, 100), (92, 128), (82, 140), (56, 149), (40, 157), (26, 152), (26, 134), (40, 128), (55, 125), (72, 113)])),
 }
 def pitch(f): return np.interp(f, [0, .08, .38, .5, .6, .75, .9, 1], [14, 0, 0, -16, -36, -14, 8, 14])
-def build(k, src, run=False):
+def build(k, src, run=False, talk=None):      # talk = [(먼 팔 각도, 가까운 팔 각도, 고개 각도), …] — 선 자세로 말하는 몸짓(r17_talk.py)
     R = RIG[k]; HP = 24 if run else 0; w0 = R['w']; A = np.asarray(Image.open(M + src).convert('RGBA')).astype(np.float32); H0 = A.shape[0]
     w = w0; fr = lambda n: cv2.resize(np.dstack([A[:, w * n:w * n + w, :3] * A[:, w * n:w * n + w, 3:] / 255, A[:, w * n:w * n + w, 3:] / 255]), None, fx=q, fy=q, interpolation=cv2.INTER_CUBIC)
     pad = lambda x: cv2.copyMakeBorder(x, PAD * q, PAD * q, 0, 0, cv2.BORDER_CONSTANT, value=(0, 0, 0, 0))
@@ -64,7 +64,7 @@ def build(k, src, run=False):
     body = pad(body); H1 = H + 2 * PAD * q; seg = {a: {b: pad(v) for b, v in d.items()} for a, d in seg.items()}
     if 'narm' in R: NA, FA = pad(NA), pad(FA)
     c0, amp, f0, f1 = (10, 36, 16, 78) if run else R['gait']; out = []; ax = []
-    for n in range(-1, N):
+    for t_, n in enumerate(range(-1, N) if talk is None else [-1] * len(talk)):
         o = np.zeros((H1, W, 4), np.float32); info = {}
         for s, off, dk in (('far', .5, .80), ('near', 0, 1)):
             f = (n / N + off) % 1
@@ -72,10 +72,12 @@ def build(k, src, run=False):
             else: th = c0 + amp * math.cos(2 * math.pi * f); fl = f0 + (f1) * math.exp(-((f - .72) / .12) ** 2) + 8 * math.exp(-((f - .13) / .08) ** 2); pt = float(pitch(f))
             info[s] = leg(s, th, fl, pt, dk)
         a = math.cos(2 * math.pi * max(n, 0) / N) if n >= 0 else .15
-        if 'narm' in R: x = tilt(place(FA, R['farm']['sh'], R['farm']['sh'], -30 + (34 if run else 24) * -a)); x[..., :3] *= .85; o = over(o, x)
+        if 'narm' in R: x = tilt(place(FA, R['farm']['sh'], R['farm']['sh'], -30 + (34 if run else 24) * -a if talk is None else talk[t_][0])); x[..., :3] *= .85; o = over(o, x)
         lg = over(info['far'][0], info['near'][0]); low = np.where(lg[..., 3].max(1) > .5)[0].max() / q; o2 = over(o, lg) if k == 'en' else over(info['far'][0], over(o, info['near'][0])); o = o2
         o = over(o, tilt(body))
-        if 'narm' in R: o = over(o, tilt(place(NA, R['narm']['sh'], R['narm']['sh'], 19 - (36 if run else 21) * a)))
+        if 'narm' in R: o = over(o, tilt(place(NA, R['narm']['sh'], R['narm']['sh'], 19 - (36 if run else 21) * a if talk is None else talk[t_][1])))
+        if talk is not None and talk[t_][2]:      # 고개 끄덕임: 목 아래로 갈수록 0
+            yy, xx = np.mgrid[:H1, :W].astype(np.float32); u = np.clip((92 + PAD - yy / q) / 22, 0, 1); u = u * u * (3 - 2 * u); rd = math.radians(talk[t_][2]); o = cv2.remap(o, xx - u * (yy - (88 + PAD) * q) * math.sin(rd), yy + u * (xx - 122 * q) * math.sin(rd), cv2.INTER_LINEAR)
         dy = (H0 + PAD - 4) - low; o = cv2.warpAffine(o, np.float32([[1, 0, 0], [0, 1, dy * q]]), (W, H + PAD * q)); out.append(o); ax.append((round(info['near'][1][0], 1), round(dy, 1)))
     print(k, src, '디딘 발 이동(x, 몸 높이)', [(float(a), float(b)) for a, b in ax]) if '-d' not in src else None
     st = np.hstack([cv2.resize(f, (w, H0 + PAD), interpolation=cv2.INTER_AREA) for f in out]); al = st[..., 3:].clip(0, 1); return np.dstack([st[..., :3] / np.maximum(al, .004), al * 255]).clip(0, 255).astype(np.uint8)
