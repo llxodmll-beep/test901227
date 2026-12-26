@@ -160,6 +160,7 @@
     el.classList.toggle('morphing', !!mo); void el.offsetWidth; el.classList.add('is-active'); if (mo) mo.run(0, late);
     VW.enter(n);
     el.querySelectorAll('.ts-bg video, video.ts-vid').forEach(v => { STILL.wait(v); try { v.currentTime = 0; const pl = v.play(); if (pl && pl.catch) pl.catch(() => { }); } catch (e) { } });
+    onceWarm(el); if (!fromBack) oncePlay(el, '.ts-el.in');
     embeds(old, false); embeds(el, true);
     armAuto(n, el);
     setTimeout(() => { if (cur === n) TS.countUp(fromBack ? el : { querySelectorAll: q2 => [...el.querySelectorAll(q2)].filter(x => !x.closest('[data-step]')) }); }, 450);
@@ -206,8 +207,18 @@
     }
     const sec = +a; if (sec > 0) autoT = setTimeout(go, sec * 1000);
   }
-  function next() { if (ended) return; const c = TS.live(els[cur]); if (c.next()) { step = c.step; tell(); els[cur].querySelectorAll(`[data-step="${step}"] video.ts-vid:not([loop])`).forEach(v => { try { v.currentTime = 0; const pl = v.play(); if (pl && pl.catch) pl.catch(() => { }); } catch (e) { } }); /* 한 번만 도는 영상은 클릭으로 나타날 때 처음부터 */ } else { const n = seek(cur, 1); if (n >= 0) show(n); else endOpen(); } }
-  function prev() { if (ended) return endClose(); const c = TS.live(els[cur]); if (c.prev()) { step = c.step; tell(); } else { const n = seek(cur, -1); if (n >= 0) show(n, true); } }
+  function next() { if (ended) return; const c = TS.live(els[cur]); if (c.next()) { step = c.step; tell(); els[cur].querySelectorAll(`[data-step="${step}"] video.ts-vid:not([loop])`).forEach(v => { try { v.currentTime = 0; const pl = v.play(); if (pl && pl.catch) pl.catch(() => { }); } catch (e) { } }); /* 한 번만 도는 영상은 클릭으로 나타날 때 처음부터 */ oncePlay(els[cur], `[data-step="${step}"]`); } else { const n = seek(cur, 1); if (n >= 0) show(n); else endOpen(); } }
+  /* 한 번만 도는 움직이는 그림(webp · 반복 횟수 1 이상): 브라우저는 다시 와도 마지막 장면에 멈춰 둔다 → 나타날 때마다 새 주소로 바꿔 처음부터 돌린다 (2026-12-26) */
+  const ONCE = new Map();
+  function onceLoad(src) { /* → 한 번만 도는 그림이면 Blob, 아니면 null */
+    if (ONCE.has(src)) return ONCE.get(src); const p = fetch(src).then(x => x.ok ? x.blob() : null).then(async b => { if (!b) return null; const a = new DataView(await b.slice(0, 64).arrayBuffer()); if (a.byteLength < 44 || a.getUint32(0) !== 0x52494646 || a.getUint32(12) !== 0x56503858) return null;
+      for (let i = 30; i + 14 <= a.byteLength; i += 8 + a.getUint32(i + 4, true) + (a.getUint32(i + 4, true) & 1)) if (a.getUint32(i) === 0x414E494D) return a.getUint16(i + 12, true) ? new Blob([b], { type: 'image/webp' }) : null; return null; }).catch(() => { ONCE.delete(src); return null; });
+    ONCE.set(src, p); return p; }
+  const onceImgs = (root, sel) => [...root.querySelectorAll(sel)].flatMap(x => [...x.querySelectorAll(':scope > img.ts-img, :scope > * > img.ts-img')]).map(im => { im._o = im._o || im.getAttribute('src'); return im; }).filter(im => /\.webp(\?|$)/i.test(im._o));
+  function onceWarm(el) { onceImgs(el, '.ts-el').forEach(im => onceLoad(im._o)); }
+  function oncePlay(el, sel) { if (stage.classList.contains('no-motion')) return; const L = onceImgs(el, sel); if (!L.length) return; const at = cur;
+    Promise.all(L.map(im => onceLoad(im._o))).then(B => { if (cur !== at) return; L.forEach((im, i) => { if (!B[i]) return; const u = URL.createObjectURL(B[i]), old = im._u; im._u = u; im.src = u; if (old) setTimeout(() => URL.revokeObjectURL(old), 1500); }); }); }
+  function prev() { if (ended) return endClose(); const c = TS.live(els[cur]); const was = c.step; if (c.prev()) { oncePlay(els[cur], `[data-exit="${was}"]`); step = c.step; tell(); } else { const n = seek(cur, -1); if (n >= 0) show(n, true); } }
   $('pgAll').textContent = N;
   { const nv = [...els[at0].querySelectorAll('.ts-bg video:not([poster])')].map(v => v.readyState >= 2 ? 0 : new Promise(r => { v.preload = 'auto'; v.addEventListener('loadeddata', r, { once: true }); v.addEventListener('error', r, { once: true }); })); /* 대표 그림이 없는 배경 영상은 첫 화면이 나올 때까지 */
     await Promise.all([TS.settled(els[at0], 3500), Promise.race([Promise.all(nv), new Promise(r => setTimeout(r, 3500))])]); }
