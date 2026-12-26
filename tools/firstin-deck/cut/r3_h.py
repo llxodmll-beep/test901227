@@ -13,5 +13,5 @@ a = r('g-road2-d')
 def put(a, n, cx, cy, sc):
     s = cv2.imread(M + 's-' + n + '.png', -1).astype(np.float32); al = s[..., 3:] / 255; p = cv2.resize(np.dstack([s[..., :3] * al, al]), None, fx=sc, fy=sc, interpolation=cv2.INTER_CUBIC); h, w_ = p.shape[:2]
     L = cv2.warpAffine(p, np.float32([[1, 0, cx - w_ / 2], [0, 1, cy - h / 2]]), (a.shape[1], a.shape[0])); k = L[..., 3:].clip(0, 1); return a * (1 - k) + L[..., :3].clip(0, None)
-a = put(a, 'tank-c-dl', 1330, 604, 1.15); a = put(a, 'pump-c-dl', 790, 765, 1.15)
-t = cv2.imread(M + 'g-road2-top-d.png', -1).astype(np.float32); k = t[..., 3:] / 255; a[:, :t.shape[1]] = a[:, :t.shape[1]] * (1 - k) + t[..., :3] * k; w('g-enroute3-d', a)
+a = put(a, 'tank-e-dl', 1330, 604, 1.15); a = put(a, 'pump-e-dl', 790, 765, 1.15)
+t = cv2.imread(M + 'g-road2-top-d.png', -1).astype(np.float32); k = t[..., 3:] / 255; a[:, :t.shape[1]] = a[:, :t.shape[1]] * (1 - k) + t[..., :3] * k; w('g-enroute3-e', a)
