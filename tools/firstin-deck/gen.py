@@ -369,6 +369,17 @@ def tagat(X, Y, text, col, w=None, fs=26, side=None, **k):
             T(x0 + 12, Y - 87, w - 16, 42, text, fs, '#FFFFFF', 800, 'center', lh=1.4, ls=-0.02, anim='mask', dur=.6, delay=round(d + .4, 2), **k)]
 
 
+_tagat = tagat
+
+
+def tagat(*a, **k):
+    """그림 속 표시 — 휴대폰 세로 읽기 글에서는 문장과 섞지 않고 맨 아래 작은 칸으로 모은다(rd: 't')"""
+    r = _tagat(*a, **k)
+    for e in r:
+        if e['type'] == 'text': e['rd'] = 't'
+    return r
+
+
 def pin(X, Y, kind, text, col=TEAL, side='r', h=96, **k):
     """지도 핀(2026-12-26 사용자 요청 — 모션 레퍼런스 A17): 위에서 떨어져 꽂히고 파문이 퍼진 뒤 이름이 나온다. X · Y = 핀 끝(화면 px), kind = 핀 안 그림(fire · person · flag · n1~n3)"""
     fs = 26; w = round(uw(text) * fs * .9 + 54); d = k.pop('delay', 0); W = round(h * 100 / 124); cy = Y - h * .6; x0 = X + W / 2 + 10 if side == 'r' else X - W / 2 - 10 - w
@@ -1809,6 +1820,22 @@ _old = _B['els']; _k = next(i for i, e in enumerate(_old) if e['type'] == 'image
 for e in _sh: e.update(anim='fade', dur=.7, delay=.42 if 'right' in e['src'] else .1)
 _rest = [e for i, e in enumerate(_old) if i > _k and e not in _sh]
 _B['els'] = _old[:_k] + _new + _sh + [dict(_side, x=990, w=930, fill='#0B1121')] + _tagn + _rest; _B['tr'] = 'morph'
+# 휴대폰 세로 「읽기 보기」(play.js RD): 오른쪽 글 판이 있는 장은 그림 쪽만 크게(pv), 눈금 · 탑 안 숫자처럼 글로 읽으면 뜻이 없는 것은 뺀다(rd: 0)
+deck['portrait'] = 'read'
+_RD0 = dict(time30=lambda e: e['y'] == 572 and e['w'] == 120, bar100=lambda e: e['x'] < 1130 and 260 < e['y'] < 900 and e['w'] <= 200, agenda=lambda e: 700 < e['y'] < 900,
+            stage3=lambda e: 200 < e['y'] < 650, **{'pass': lambda e: e.get('fs') == 24 and e['w'] <= 220}, four=lambda e: 415 < e['y'] < 900 and 430 < e['x'] < 1570 and e['w'] < 300, flow=lambda e: e['x'] < 1470 and e['y'] == 944, keep3=lambda e: e['y'] == 826 and e['w'] == 100)
+for _s in SL:
+    if any(e['type'] == 'text' and e['x'] >= 1470 and e['w'] < 400 and e['y'] < 90 for e in _s['els']) and _s['id'].startswith(('sc-', 'keep3', 'scenario', 'flow')): _s['pv'] = 1468
+    _x = dict(flow=6, keep3=4).get(_s['id'])      # 이 클릭부터는 요약 판이 화면을 덮는다
+    if _x: _s['pvx'] = _x
+    for e in _s['els']:
+        if e['type'] not in ('text', 'shape'): continue
+        if _x and (e.get('step') or 0) < _x: e['rdx'] = _x
+        if _s['id'] == 'tier' and 240 < e['y'] < 1000: e['rk'] = e.get('step') or 0
+        if _s['id'] == 'four' and 200 < e['y'] < 400: e['rk'] = -1
+        if _s['id'] == 'keep3' and e.get('step') == 4 and e['y'] >= 640: e['rk'] = e['y'] + (300 if e['y'] < 800 and e['w'] == 518 else 0) - (60 if e['y'] > 900 else 0) + (200 if e['y'] > 900 else 0)
+        if _s['id'] == 'sc-radio' and e.get('step') == 1 and e['x'] < 1470: e['rk'] = (1 if e['x'] > 700 else 2) + (2 if e['y'] in (max(q['y'] for q in _s['els'] if q['type'] == 'text' and q.get('step') == 1 and (q['x'] > 700) == (e['x'] > 700) and q['x'] < 1470),) else 0)
+        if _s['id'] in _RD0 and _RD0[_s['id']](e) or _s['id'].startswith('div') and e['y'] >= 895: e['rd'] = 0
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 tot = 0
 for s in SL:

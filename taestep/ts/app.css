@@ -1172,3 +1172,19 @@ body.home .deck-grid .deck { content-visibility: auto; contain-intrinsic-size: a
 @keyframes opSpin { to { transform: rotate(360deg); } }
 /* 편집 화면 장 목록: 그리기 전에도 칸 높이를 잡아 둔다(보이는 장만 그리므로 — 빈 칸이 접히면 모든 장이 보이는 것으로 잡힌다) */
 body.studio .rail-item { flex: none; } body.studio .rail-item .pic { aspect-ratio: 16 / 9; background: #1C1D1F; }
+
+/* ===== 휴대폰 세로 「읽기 보기」(play.js RD · 교안의 portrait: 'read') — 위 그림 · 아래 큰 글 · 큰 넘김 단추 ===== */
+.play-read { display: none; }
+body.play.rd-on .play-read { display: flex; flex-direction: column; position: fixed; left: 0; right: 0; bottom: 0; top: calc(env(safe-area-inset-top, 0px) + var(--rd-top, 220px)); z-index: 12; background: #121314; color: #F8F8F6; border-top: 1px solid rgba(221, 221, 219, .22); }
+body.play.rd-on #wrap { top: env(safe-area-inset-top, 0px); } body.play.rd-on::before { display: none; } body.play.rd-on .play-pg { display: none; } body.play.rd-on.blackout .play-read { visibility: hidden; }
+body.play.rd-on #stage { transition: transform .35s; }
+.play-read .rd-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px 18px 22px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; }
+.play-read .rd-l { flex: 0 0 100%; box-sizing: border-box; font-size: 17px; line-height: 1.5; font-weight: 500; color: #E4E4E1; white-space: pre-line; word-break: keep-all; overflow-wrap: anywhere; padding-left: 12px; border-left: 3px solid transparent; }
+.play-read .rd-l.b { font-size: 19px; font-weight: 700; color: #fff; } .play-read .rd-l.h { font-size: 23px; line-height: 1.35; font-weight: 800; color: #fff; } .play-read .rd-l.s { font-size: 14px; color: #B0B0B0 !important; }
+.play-read .rd-l.t { flex: 0 1 auto; padding: 5px 10px; border: 1px solid rgba(221, 221, 219, .3); border-radius: 8px; font-size: 16px; }
+.play-read .rd-l.now { border-left-color: #F0863A; } .play-read .rd-l.t.now { border-color: #F0863A; }
+.play-read em { font-style: normal; font-weight: 800; } .play-read .rd-p1 { color: #FFA45C; margin-right: 10px; } .play-read .rd-s1 { color: #FFA45C; margin-left: 10px; white-space: nowrap; }
+.play-read .rd-nav { flex: none; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 8px 14px calc(26px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid rgba(221, 221, 219, .18); }
+.play-read .rd-nav button { height: 48px; border-radius: 8px; border: 1px solid rgba(221, 221, 219, .34); background: transparent; color: #F8F8F6; font: 700 17px/1 inherit; font-family: inherit; } .play-read .rd-nav .rd-n { background: #F8F8F6; color: #121314; border-color: #F8F8F6; } .play-read .rd-nav button:active { opacity: .7; }
+.play-read .rd-nav span { min-width: 74px; text-align: center; font-size: 15px; color: #B0B0B0; } .play-read .rd-nav b { color: #fff; } .play-read .rd-nav i { display: block; font-style: normal; font-size: 13px; margin-top: 2px; }
+@media (prefers-reduced-motion: reduce) { body.play.rd-on #stage { transition: none; } }
