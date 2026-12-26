@@ -498,8 +498,8 @@ def rear(x, y, right=True, name='ffs3', **k):
     return crew(x, y, name, right=right, **k)
 
 
-def cmdr_at(**k):
-    return [chief(CM[0], CM[1], **k)] + otag(CM[0] - 34, CM[1] - 78, '현장지휘관', TEAL, side='l', **k)      # 옆으로 — 위에 달면 문 앞 대원 머리를 가린다
+def cmdr_at(side='l', **k):
+    return [chief(CM[0], CM[1], **k)] + otag(CM[0] + (34 if side == 'r' else -34), CM[1] - (58 if side == 'r' else 78), '현장지휘관', TEAL, side=side, **k)      # 옆으로 — 위에 달면 문 앞 대원 머리를 가린다
 
 
 def img(src_, x, y, w, h, **k):
@@ -782,7 +782,7 @@ def _plates_move(shot, n):
     if shot == 'assign':
         # 현장지휘관이 대원 2명에게 손으로 가리키며 지시한다. 클릭 1: 무전이 후착 펌프차로 → 후착 진압대원 2명이 D방면(인접 건물 쪽)에서 방수한다. 클릭 2: 결과 보고가 돌아온다
         C2 = (1136, 885); LP = (2395, 560); TM = (1975, 738)      # 후착 펌프차는 뒤로, 방수조는 두 펌프차 사이 빈 도로에(차 · 서 있는 대원과 겹치던 것을 2026-12-25 고침). 방수하는 동안 서 있는 대원은 두지 않는다
-        return ([splate('assign'), strip('en12-d', 122, (1262, 560), (1072, 612), step=1, delay=1.1, dur=1.7, walkT=.2, vanish=True), strip('en12-d', 122, (1238, 584), (1004, 630), step=1, delay=1.0, dur=1.8, walkT=.2, vanish=True), spr('pump-c', *LP), front('assign')] + otag(1104, 817, '현장지휘관', side='l')
+        return ([splate('assign'), strip('en12-d', 122, (1262, 560), (1072, 612), step=1, delay=1.1, dur=1.7, walkT=.2, vanish=True), strip('en12-d', 122, (1238, 584), (1004, 630), step=1, delay=1.0, dur=1.8, walkT=.2, vanish=True), spr('pump-c', *LP), front('assign')] + otag(1104, 780, '현장지휘관')
                 + [ring(C2[0], C2[1], TEALC, step=1, exit=2), sig(C2, (2240, 600), '#2FB4C2', step=1, dur=1.0, exit=2, exitAnim='fade'),
                    outjet(*TM, (1690, 430), step=1, delay=3.4), outteam(*TM, step=1, delay=2.75, dur=.3)]
                 + otag(1700, 390, 'D방면 — 연소확대 방지', OR, step=1, delay=3.8)
@@ -796,20 +796,20 @@ def _plates_move(shot, n):
         box = [S(RX - 6, RY - 6, RW + 12, RH + 62, '#0F1830', shape='round', radius=12, stroke='#FFFFFF', sw=3, anim='fade'), img('g-control2.jpg', RX, RY, RW, RH, fit='cover', radius=7),
                S(RX + 8, RY + RH + 12, 8, 34, '#2FB4C2', shape='rect', radius=0, anim='fade'), T(RX + 26, RY + RH + 8, RW - 30, 44, '119종합상황실', 26, '#FFFFFF', 800, lh=1.4, anim='fade')]
         fr = (CM[0], CM[1] - 70)
-        return ([splate('entry')] + cmdr_at(exit=2) + [arr] + box
+        return ([splate('entry')] + cmdr_at('r', exit=2) + [arr] + box
                 + [ring(*fr, TEALC, step=1, exit=2), sig(fr, room, '#2FB4C2', step=1, dur=1.3, exit=2, exitAnim='fade'), sig(fr, room, '#2FB4C2', step=1, dur=1.3, delay=.35, exit=2, exitAnim='fade'), ring(room[0], room[1] - 60, TEALC, r=60, step=1, delay=1.3, exit=2)]
                 + [sig(fr, room, '#FF6A3D', step=2, dur=1.3), sig(fr, room, '#FF6A3D', step=2, dur=1.3, delay=.35), ring(room[0], room[1] - 60, REDC, r=60, step=2, delay=1.3)]
-                + otag(1030, 850, '구급차 도착', TEAL, step=2, delay=3.6) + otag(2160, 420, '사다리차 도착', OR, step=2, delay=3.9))
+                + otag(1030, 850, '구급차 추가 도착', TEAL, step=2, delay=3.6) + otag(2160, 420, '사다리차 도착', OR, step=2, delay=3.9))
     if shot == 'risk':
         # 클릭 1: 드론이 이착륙장에서 떠올라 건물을 한 바퀴 돌고(약 8초), 옥상 높이에 멈춰 조명으로 옥상을 비춘다 → 지휘관 앞 화면에 옥상의 구조대상자가 보인다
         # 클릭 2: 조명이 건물 앞을 비추고 외장재 · 유리가 떨어져 부서진다. 클릭 3: 진입 금지 구역, 그 자리의 대원이 물러난다
         LT = 12.0
         orb = oimg('s-orbit6.webp', 731.25, 0, 1137.5, 1075, step=1, delay=.4, dur=.3, exit=2)
-        man = oimg('s-roofman2.png', 1202, 62, 102, 142, step=1, delay=LT, anim='fade')
+        man = oimg('s-roofman2.png', 1202, 62, 102, 142, step=1, delay=LT, anim='fade', exit=2)      # 드론이 다 돌기 전에 넘겨도 클릭 2부터는 바로 보이게 한 번 더 놓는다
         G1, G2 = (1085, 812), (1145, 818); C38 = (1262, 885)
         cx, cy = 1050, 800
         away = []      # 진입 금지 구역의 대원 2명은 화면 밖으로 물러난다(빈 구역이 뜻을 보여 준다)
-        return ([splate('entry')] + spot('entry', step=2, dur=.6)[:1] + [oimg('s-lz4-d.png', 790, 902, 440, 184.6), oimg('s-lit-roof.webp', 1000, 0, 600, 240, step=1, delay=LT - .4, dur=.8), man]
+        return ([splate('entry')] + spot('entry', step=2, dur=.6)[:1] + [oimg('s-lz4-d.png', 790, 902, 440, 184.6), oimg('s-lit-roof.webp', 1000, 0, 600, 240, step=1, delay=LT - .4, dur=.8), man, oimg('s-roofman2.png', 1202, 62, 102, 142, step=2, anim='fade', dur=.4)]
                 + [chief(*C38)] + otag(C38[0] + 34, C38[1] - 72, '현장지휘관', side='r', exit=1)
                 + [rear(*G1, step=0, exit=5), rear(*G2, step=0, exit=5)]
                 + otag(1128, 1040, '드론 조종자', TEAL, side='r', step=1, delay=1.7, exit=2) + otag(1251, 78, '옥상 구조대상자 1명', OR, step=1, delay=LT + .8, exit=2)
@@ -913,7 +913,7 @@ def scene_slide(i):
 
 
 # 해설 장 그림: (그림, 가운데 x%, y%, 당기는 배율, 이름표) — 그 지표에서 눈이 가야 할 대상
-FOCUS = dict(enroute=('enroute3', 40, 58, 1.12, '출동 중인 펌프차 · 물탱크차'), declare=('cmd', 71, 71, 1.35, '도착 직후의 현장지휘관'),
+FOCUS = dict(enroute=('enroute3', 40, 58, 1.12, '20쪽 마지막 도착 화면이 그대로 이어진다'), declare=('cmd', 71, 71, 1.35, '도착 직후의 현장지휘관'),
              sizeup=('cmd', 67, 40, 1.35, '3층 화염 · 4층 구조대상자'), strategy=('entry', 76, 66, 1.4, '출입구로 진입하는 대원'),
              priority=('entry', 65, 34, 1.5, '4층 창가의 구조대상자'), deploy=('entry', 80, 74, 1.25, '1선 펌프와 호스'),
              assign=('entry', 76, 66, 1.45, '임무를 받은 진입조'), request=('cmd', 73, 70, 1.3, '추가 자원을 요청하는 현장지휘관'),
@@ -1258,7 +1258,7 @@ for t, x in ((0, 96), (5, 384), (25, 1536), (30, 1824)):
 for k, (m, a, b, n, col) in enumerate(TL):
     kw = {'step': k + 1}
     if k < 2: kw['exit'] = k + 2
-    els.append(T(96, 610, 1728, 50, '<b style="color:%s">%s</b>　%s' % (OR if k == 1 else INK, a, b), 30, SUB, 600, 'center', **kw))
+    els.append(T(96, 624, 1728, 50, '<b style="color:%s">%s</b>　%s' % (OR if k == 1 else INK, a, b), 30, SUB, 600, 'center', **kw))
 els.append(S(96, 690, 1728, 180, CARD, shape='round', radius=16, stroke=LINE, sw=2, step=4))
 els.append(T(136, 716, 1650, 44, '평가표로 보면', 28, TEAL, 800, step=4))
 els.append(T(136, 770, 1650, 90, '가상 현장지휘 20분 = 평가항목 ①~④ <b style="color:%s">90점</b>　·　질의응답 5분 = 평가항목 ⑤ <b style="color:%s">10점</b>' % (OR, OR), 34, INK, 700, step=4))
@@ -1407,8 +1407,8 @@ SL.append(slide('table13', els, '[시간] 3분 · 클릭 2번\n평가표 전체�
 els = lhead('2부 평가 세부지표', '주요행동지표 4개 — 여기서 합격이 갈린다', 'cmd', city=True)
 ST4 = [i for i in IND if i['star']]
 WHY = ['본 것을 틀에 맞춰 말하는가', '무엇을 먼저 할지 아는가', '지시하고, 되는지 확인하는가', '사람을 구하고, 대원을 지키는가']
-TG4 = [ftag(69.7, 72.5, '① 본 것을 보고한다', w=290, step=1, delay=.3), ftag(65.2, 42, '② 무엇을 먼저 할지', OR, w=290, step=2, delay=.3),
-       ftag(87.5, 68, '③ 지시하고 확인한다', '#3A4A63', w=300, step=3, delay=.3), ftag(66, 27, '④ 구하고, 지킨다', OR, w=270, step=4, delay=.3)]
+TG4 = [ftag(69.7, 72.5, '★ 본 것을 보고한다', w=290, step=1, delay=.3), ftag(65.2, 42, '★ 무엇을 먼저 할지', OR, w=290, step=2, delay=.3),
+       ftag(87.5, 68, '★ 지시하고 확인한다', '#3A4A63', w=300, step=3, delay=.3), ftag(66, 27, '★ 구하고, 지킨다', OR, w=270, step=4, delay=.3)]
 for k, i in enumerate(ST4):
     y = 262 + k * 156
     els.append(S(96, y, 760, 146, CARD, shape='round', radius=14, stroke=LINE, sw=2, step=k + 1, anim='rise'))
@@ -1549,7 +1549,7 @@ def keep3():
     e.append(S(330, 930, 800, 64, NAVY, '화면 너머 평가관은 들은 것만 적는다', 32, '#FFFFFF', radius=8, anim='wipe', delay=3.4, **k1))
     # ② 별표 넷
     k2 = dict(step=2, exit=3); q = splate('cmd', 2); q.update(dur=.9, exit=3); e.append(q)
-    for m, (x, y, tx, sd, cl) in enumerate(((872, 622, '★ 최초 상황평가 및 보고', 'l', TEALC), (798, 246, '★ 전술 우선순위', 'l', REDC), (1160, 640, '★ 임무 지시 · 진행상황 관리', None, TEALC), (838, 548, '★ 인명구조 · 대원 안전', 'l', REDC))):
+    for m, (x, y, tx, sd, cl) in enumerate(((872, 622, '★ 최초 상황평가 및 보고', 'l', TEALC), (798, 352, '★ 전술 우선순위', 'l', REDC), (1160, 640, '★ 임무 지시 · 진행상황 관리', None, TEALC), (798, 246, '★ 인명구조 · 대원 안전', 'l', REDC))):
         e += tagat(x, y, tx, OR, fs=30, side=sd, delay=round(.7 + .75 * m, 2), **k2) + [ring(*sf(x, y), '232,89,12', r=40, delay=round(.7 + .75 * m, 2), **k2)]
     e.append(S(330, 930, 800, 64, NAVY, '4개 × 10점 = 40점 — 여기서 합격이 갈린다', 32, '#FFFFFF', radius=8, anim='wipe', delay=4.0, **k2))
     # ③ 순서: 펌프차가 일곱 자리를 지나가며 불이 켜진다
@@ -1585,7 +1585,7 @@ deck = {'app': 'taestep', 'v': 1, 'id': NAME, 'title': '실기평가표 해설',
 TXC = {INK: '#FFFFFF', SUB: '#D3DCEC', MUTE: '#A9B7D0', TEAL: '#7ADCE6', OR: '#FF9A4D', RED: '#FF7A6B', BLU: '#8FB4F0', '#7A5AC2': '#BBA2F2', '#55627A': '#B4BFD3', '#5C7CA8': '#8FB4F0'}
 LIGHT = ('#E9EDF3', '#E3E8EF', '#CBD3DE', '#DCE2EA', '#C5CDD9', '#B9C2D0', LINE)
 BGP = dict(stage3='street-w-f', time30='cmd-w-f', four='entry-w-f', bar100='street-w-f', table13='cmd-w-f', tier='entry-w-f')
-BGP['break'] = 'after-f'
+BGP['break'] = 'entry-w-f'      # 쉬는 시간은 불이 나 있는 3부 중간이라 불이 꺼진 그림(after)을 쓰지 않는다
 
 
 def recol(h):
