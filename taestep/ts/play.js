@@ -218,7 +218,7 @@
     mq.addEventListener('change', () => { sig = ''; paint(); scale(); });
     return { on: () => mq.matches && !ended, paint, k: () => cur >= 0 && pv() || 1920 };
   })();
-  let topH = 0; /* 휴대전화에서 게스트 메뉴 줄이 나와 있는 동안의 높이 — 장을 그만큼 내려(가로는 줄여) 그림을 가리지 않는다 */
+  let topH = 0; /* 게스트 메뉴 줄이 나와 있는 동안의 높이 — 장을 그만큼 내려(가로는 줄여) 그림을 가리지 않는다 */
   const scale = () => { document.body.style.setProperty('--pt', topH + 'px'); if (RD.on()) { const k = innerWidth / RD.k(), h = 1080 * k; stage.style.transform = `translate(0px, 0px) scale(${k})`; document.body.style.setProperty('--rd-top', h + 'px'); return; } const H = innerHeight - topH, k = Math.min(innerWidth / 1920, H / 1080); stage.style.transform = `translate(${(innerWidth - 1920 * k) / 2}px, ${topH + (H - 1080 * k) / 2}px) scale(${k})`; };
   scale(); addEventListener('resize', scale);
 
@@ -375,8 +375,7 @@
   const grip = mk('button', 'play-grip'); grip.type = 'button'; grip.title = '메뉴'; grip.setAttribute('aria-label', '메뉴 열기'); grip.innerHTML = '<i></i>'; B.appendChild(grip);
   const corner = mk('div', 'play-pg'); B.appendChild(corner);
   let barT = 0, hold = false, topBar = null; const barOn = () => B.classList.contains('bar-on');
-  const phone = matchMedia('(max-width: 760px) and (orientation: portrait), (max-height: 500px)');
-  const push = () => { const h = topBar && TSAccess.isGuest && barOn() && phone.matches ? topBar.offsetHeight : 0; if (h !== topH) { topH = h; scale(); } };
+  const push = () => { let h = topBar && TSAccess.isGuest && barOn() && !ended ? topBar.offsetHeight : 0; if (!RD.on() && (innerHeight - 1080 * Math.min(innerWidth / 1920, innerHeight / 1080)) / 2 >= h) h = 0; /* 위 여백이 넉넉하면(태블릿 세로) 그대로 */ if (h !== topH) { topH = h; scale(); } };
   const hideBar = () => { clearTimeout(barT); B.classList.remove('bar-on'); pop.hidden = true; push(); };
   const showBar = () => { B.classList.add('bar-on'); push(); clearTimeout(barT); barT = setTimeout(() => { if (hold || !pop.hidden && pop.matches(':hover')) return showBar(); hideBar(); }, 3200); };
   bar.addEventListener('pointerenter', () => { hold = true; }); bar.addEventListener('pointerleave', () => { hold = false; if (barOn()) showBar(); });
