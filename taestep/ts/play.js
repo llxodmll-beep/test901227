@@ -100,6 +100,17 @@
      · 받지 못했거나 큰 영상은 전처럼 그대로 튼다. 데이터 절약 모드 · 2G 에서는 미리 받지 않는다.
      · 받아 둔 양이 한도(PC 120MB · 휴대전화 48MB)를 넘으면 지금 장에서 먼 것부터 버린다(그 영상은 원래 주소로 되돌린다).
      · 영상의 머리 정보는 전처럼 교안을 열 때 모두 받아 둔다(preload metadata). 이것을 미루면(none) 느린 회선에서 장을 넘길 때 시작이 10초 넘게 늦어졌다 — 미루지 않는다. */
+  /* 배경 영상 밑의 정지 그림: 그림은 늘 깔아 두고, 영상이 실제로 돌기 시작한 뒤에 그 위로 옅게 나타난다 — 영상이 시작되거나 받아 둔 것으로 갈아 끼우는 순간 배경이 비던 것을 막는다. 영상이 안 나오면 그림이 그대로 남는다 */
+  const STILL = (() => {
+    els.forEach(el => el.querySelectorAll('.ts-bg video[poster], video.ts-vid[poster]').forEach(v => { if ((v.closest('[data-step]') && !v.loop) || /\.webm(\?|$)/i.test(v.getAttribute('src') || '')) return; // webm 은 바탕이 비치는 영상일 수 있어 밑에 깔지 않는다 · // 클릭으로 처음부터 도는 영상은 그대로
+      const el2 = v.classList.contains('ts-vid'), i = document.createElement('img'); i.src = v.poster; i.alt = ''; i.draggable = false; i.decoding = 'sync'; i.className = (el2 ? 'ts-img ' : '') + 'ts-still';
+      if (el2) { i.style.cssText = v.style.cssText; i.style.background = 'none'; } else i.style.objectPosition = v.style.objectPosition; v.before(i); v._still = i; v.classList.add('ts-over'); }));
+    const wait = v => { const i = v._still; if (!i) return; const k = v._sk = (v._sk || 0) + 1; v.classList.remove('on'); const done = () => { if (v._sk === k) v.classList.add('on'); };
+      /* 첫 장면이 나왔다고 해도 화면에는 조금 늦게 얹힐 수 있다 — 실제로 0.5초 넘게 돌고 있는 것을 본 뒤에 보인다 */
+      let n = 0, t = 0; const seen = () => { if (v._sk !== k) return; const now = performance.now(); t = t || now; if (++n >= 6 && now - t > 600) return done(); again(); };
+      const again = () => { if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(seen); else v.addEventListener('timeupdate', seen, { once: true }); }; if (!v.requestVideoFrameCallback) n = 3; again(); };
+    return { wait };
+  })();
   const VW = (() => {
     const con = navigator.connection || {}, off = !!con.saveData || /(^|-)2g$/.test(con.effectiveType || ''), small = matchMedia('(pointer: coarse)').matches || (navigator.deviceMemory || 8) <= 4;
     const MAX = 24e6, KEEP = small ? 48e6 : 120e6, C = new Map(); let ctl = null, busy = '', timer = 0;
@@ -110,7 +121,7 @@
     const trim = () => { let sum = 0; C.forEach(c => { sum += c.size || 0; }); if (sum <= KEEP) return; const used = new Set(); for (let i = Math.max(0, cur - 2); i <= Math.min(els.length - 1, cur + 2); i++) urlsOf(i).forEach(k => used.add(k));
       [...C.entries()].filter(([k, c]) => c.st === 'ok' && !used.has(k)).sort((a, b) => a[1].at - b[1].at).forEach(([k, c]) => { if (sum <= KEEP) return; stage.querySelectorAll('video').forEach(v => { if (v.dataset.src0 && key(v.dataset.src0) === k) { v.pause(); v.preload = 'metadata'; v.src = v.dataset.src0; delete v.dataset.src0; } }); try { URL.revokeObjectURL(c.blob); } catch (e) { } sum -= c.size; C.delete(k); }); };
     /* 받아 둔 것이 있으면 그 장의 영상을 그것으로 바꾼다. 이미 잘 돌고 있는 영상은 건드리지 않는다(처음으로 튀지 않게) */
-    const apply = i => vidsOf(i).forEach(v => { const o = src0(v), c = C.get(key(o)); if (!c || c.st !== 'ok' || v.dataset.src0) return; c.at = Date.now(); const act = i === cur; if (act && !v.paused && v.readyState >= 3 && v.currentTime > .2) return; v.dataset.src0 = o; v.preload = 'auto'; v.src = c.blob; if (act) { const pl = v.play(); if (pl && pl.catch) pl.catch(() => { }); } });
+    const apply = i => vidsOf(i).forEach(v => { const o = src0(v), c = C.get(key(o)); if (!c || c.st !== 'ok' || v.dataset.src0) return; c.at = Date.now(); const act = i === cur; if (act && !v.paused && v.readyState >= 3 && v.currentTime > .2) return; v.dataset.src0 = o; v.preload = 'auto'; STILL.wait(v); v.src = c.blob; if (act) { const pl = v.play(); if (pl && pl.catch) pl.catch(() => { }); } });
     /* 지금 장의 영상이 넉넉한가 — 받아 둔 것으로 돌고 있거나, 브라우저가 "끝까지 끊김 없이 틀 수 있다"고 본 상태 */
     const comfy = () => vidsOf(cur).every(v => v.dataset.src0 || !src0(v) || v.readyState === 4) && ![...stage.querySelectorAll('.ts-slide.is-active .ts-embed video')].some(v => !v.paused && v.readyState < 4 && !/^blob:/.test(v.currentSrc));
     const next = () => { for (const i of [cur + 1, cur + 2, cur - 1, cur]) { if (i < 0 || i >= els.length) continue; for (const k of urlsOf(i)) if (!C.has(k)) return k; } return ''; };
@@ -148,7 +159,7 @@
     TS.morphClear(el); const mo = tr === 'morph' && old ? TS.morph(old, el) : null; // 같은 요소의 자리를 재 둔다 (장을 바꾸기 전에)
     el.classList.toggle('morphing', !!mo); void el.offsetWidth; el.classList.add('is-active'); if (mo) mo.run(0, late);
     VW.enter(n);
-    el.querySelectorAll('.ts-bg video, video.ts-vid').forEach(v => { try { v.currentTime = 0; const pl = v.play(); if (pl && pl.catch) pl.catch(() => { }); } catch (e) { } });
+    el.querySelectorAll('.ts-bg video, video.ts-vid').forEach(v => { STILL.wait(v); try { v.currentTime = 0; const pl = v.play(); if (pl && pl.catch) pl.catch(() => { }); } catch (e) { } });
     embeds(old, false); embeds(el, true);
     armAuto(n, el);
     setTimeout(() => { if (cur === n) TS.countUp(fromBack ? el : { querySelectorAll: q2 => [...el.querySelectorAll(q2)].filter(x => !x.closest('[data-step]')) }); }, 450);
@@ -200,8 +211,9 @@
   $('pgAll').textContent = N;
   { const nv = [...els[at0].querySelectorAll('.ts-bg video:not([poster])')].map(v => v.readyState >= 2 ? 0 : new Promise(r => { v.preload = 'auto'; v.addEventListener('loadeddata', r, { once: true }); v.addEventListener('error', r, { once: true }); })); /* 대표 그림이 없는 배경 영상은 첫 화면이 나올 때까지 */
     await Promise.all([TS.settled(els[at0], 3500), Promise.race([Promise.all(nv), new Promise(r => setTimeout(r, 3500))])]); }
-  stage.classList.remove('opening'); { const op = $('opening'); if (op) op.remove(); }
-  show(at0);
+  stage.classList.remove('opening'); show(at0);
+  { const op = $('opening'); if (op) { op.classList.add('ready'); const off = () => { op.classList.add('out'); setTimeout(() => op.remove(), 320); }; /* 첫 장이 다 그려진 다음에 덮개를 걷는다 */
+    if (document.hidden) op.remove(); else requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(off, 60))); } }
 
   /* 도구 · 목록 · 노트 */
   const full = () => { const d = document, el = d.documentElement; try { if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else if (el.requestFullscreen) el.requestFullscreen().catch(() => { }); else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen(); else alert('이 기기의 브라우저는 전체 화면을 지원하지 않습니다.\n아이폰은 공유 → "홈 화면에 추가"로 앱처럼 열면 주소창 없이 볼 수 있습니다.'); } catch (e) { } };

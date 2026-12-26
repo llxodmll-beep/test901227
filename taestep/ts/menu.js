@@ -114,7 +114,7 @@ html body .modal .sheet input:focus-visible,html body .modal .sheet textarea:foc
     for (let i = 0; i < 60; i++) if (i < k) on += tick(i, 37, 48); else off += tick(i, i % 15 ? 41 : 37, 48);
     return `<svg class="ts-dial" viewBox="0 0 100 100" aria-hidden="true"><path class="t" d="${off}"/><circle class="r" cx="50" cy="50" r="30"/>${on ? `<path class="${wait ? 'o s' : 'o'}" d="${on}"/>` : ''}</svg>`; };
   /* 메뉴 상징 = 메인과 같은 입체 미니어처(tools/hub-mini/make.py). 그림을 고치면 판 이름(-b, -c)을 올리고 index.html · sw.js 도 함께 바꾼다 */
-  const MINI = { home: 'home-r', deck: 'deck-r', drone: 'drone-r', library: 'library-r', skin: 'skins-r', indoor: 'indoor-r', ictc: 'ictc-r', doc: 'doc-r', send: 'send-r', meet: 'note-r' };
+  const MINI = { home: 'home-s', deck: 'deck-s', drone: 'drone-s', library: 'library-s', skin: 'skins-s', indoor: 'indoor-s', ictc: 'ictc-s', doc: 'doc-s', send: 'send-s', meet: 'note-s' };
   const mini = (k, lazy) => `<img src="ts/art/mini-${MINI[k]}.webp" alt="" width="224" height="224" decoding="async" draggable="false"${lazy ? ' loading="lazy"' : ''}>`;
   const st5 = document.createElement('style'); st5.textContent = `.tsm img,.tsm-n img{display:block;height:auto;pointer-events:none;-webkit-user-drag:none;user-select:none}
 .tsm a{gap:5px;min-height:32px;padding:0 10px 0 6px}.tsm a i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%}.tsm a i img{width:25px}.tsm a.on i{background:#1D1E20}.tsm a.on i img{width:22px}.tsm-all{min-height:32px}

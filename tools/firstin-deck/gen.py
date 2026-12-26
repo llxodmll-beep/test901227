@@ -1594,6 +1594,11 @@ for _s in SL:
     _s['els'] += [img('v-orbit.jpg', 0, 0, 1920, 1080, vsrc='media/firstin-v-orbit.mp4', loop=False, step=2, exit=3, anim='zoom', dur=.7), S(60, 56, 660, 78, 'rgba(10,17,38,.92)', '방면 지정 — 드론으로 한 바퀴', 36, '#FFFFFF', radius=10, step=2, exit=3, anim='wipe', delay=.5), S(60, 56, 10, 78, OR, shape='rect', radius=0, step=2, exit=3, anim='fade', delay=.5)]
 ids = [s['id'] for s in SL]
 assert len(ids) == len(set(ids)), 'dup slide id'
+# 깨진 뒷모습 조각과 등판 「119」만 있던 상황실 그림을 고친 판으로(2026-12-26 사용자 요청, tools/iso-ref/clean.py · evalback.py) — 판 비율 · 발 자리가 같아 주소만 바꾼다
+FIXED = {'media/firstin-s-ffs3-d.png': 'media/iso/s-back-ff-cd.png', 'media/firstin-s-rb0-d.png': 'media/iso/s-back-rit-cd.png', 'media/firstin-s-cmdr2-d.png': 'media/iso/s-back-cmdr-cd.png', 'media/firstin-g-control2.jpg': 'media/firstin-g-control3.jpg'}
+for _s in deck['slides']:
+    for _e in _s['els']:
+        if _e.get('src') in FIXED: _e['src'] = FIXED[_e['src']]
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 tot = 0
 for s in SL:

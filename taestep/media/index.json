@@ -1,6 +1,82 @@
 {
  "items": [
   {
+   "src": "media/firstin-g-control3.jpg",
+   "name": "실기평가표 해설 · 119종합상황실(등판 소방 119)"
+  },
+  {
+   "src": "media/iso/fig-cmdr-c.png",
+   "name": "입체 미니어처 조각 · 현장지휘관(깨끗한 판)"
+  },
+  {
+   "src": "media/iso/fig-crew-c.png",
+   "name": "입체 미니어처 조각 · 진압대원(깨끗한 판)"
+  },
+  {
+   "src": "media/iso/fig-crew2-c.png",
+   "name": "입체 미니어처 조각 · 진압대원 · 면체(깨끗한 판)"
+  },
+  {
+   "src": "media/iso/fig-rescue-c.png",
+   "name": "입체 미니어처 조각 · 구조대원(깨끗한 판)"
+  },
+  {
+   "src": "media/iso/fig-mobile-c.png",
+   "name": "입체 미니어처 조각 · 기동복(깨끗한 판)"
+  },
+  {
+   "src": "media/iso/fig-active-c.png",
+   "name": "입체 미니어처 조각 · 활동복(깨끗한 판)"
+  },
+  {
+   "src": "media/iso/fig-duty-c.png",
+   "name": "입체 미니어처 조각 · 근무복(깨끗한 판)"
+  },
+  {
+   "src": "media/iso/fig-dress-c.png",
+   "name": "입체 미니어처 조각 · 정복(깨끗한 판)"
+  },
+  {
+   "src": "media/iso/s-crew-back-c.png",
+   "name": "입체 미니어처 조각 · 대원 뒷모습"
+  },
+  {
+   "src": "media/iso/s-rescue-back-c.png",
+   "name": "입체 미니어처 조각 · 구조대원 뒷모습"
+  },
+  {
+   "src": "media/iso/s-cmdr-back-c.png",
+   "name": "입체 미니어처 조각 · 지휘관 뒷모습"
+  },
+  {
+   "src": "media/iso/s-cmdr-back2-c.png",
+   "name": "입체 미니어처 조각 · 지휘관 뒷모습 · 무전"
+  },
+  {
+   "src": "media/iso/s-nozzle-c.png",
+   "name": "입체 미니어처 조각 · 방수조 · 선 자세"
+  },
+  {
+   "src": "media/iso/s-walk-crew-c.png",
+   "name": "입체 미니어처 조각 · 걷기 띠 · 진압대원(9칸)"
+  },
+  {
+   "src": "media/iso/s-walk-cmdr-c.png",
+   "name": "입체 미니어처 조각 · 걷기 띠 · 지휘관(9칸)"
+  },
+  {
+   "src": "media/iso/s-walk-rescue-c.png",
+   "name": "입체 미니어처 조각 · 걷기 띠 · 구조대원(9칸)"
+  },
+  {
+   "src": "media/iso/s-drone-c.png",
+   "name": "입체 미니어처 조각 · 드론"
+  },
+  {
+   "src": "media/iso/s-drone2-c.png",
+   "name": "입체 미니어처 조각 · 조명 드론"
+  },
+  {
    "src": "media/firstin-g-evalroom3.jpg",
    "name": "실기평가표 해설 · 평가실 두 칸(등판 소방 119)"
   },
@@ -4563,6 +4639,50 @@
   {
    "src": "media/firstin-v-follow.mp4",
    "name": "실기평가표 해설 · 출동 행렬 영상"
+  },
+  {
+   "src": "media/promo-principal-bg-p.jpg",
+   "name": "승진 임용식 배경 첫 화면 1"
+  },
+  {
+   "src": "media/promo-ryu-bgloop-p.jpg",
+   "name": "승진 임용식 배경 첫 화면 2"
+  },
+  {
+   "src": "media/drone-cover-ir-flight-p.jpg",
+   "name": "드론 표지 영상 첫 장면"
+  },
+  {
+   "src": "media/iso/fig-cmdr-run1.webp",
+   "name": "입체 미니어처 조각 · 지휘관 달리기 ①"
+  },
+  {
+   "src": "media/iso/fig-cmdr-run2.webp",
+   "name": "입체 미니어처 조각 · 지휘관 달리기 ②"
+  },
+  {
+   "src": "media/iso/fig-cmdr-run3.webp",
+   "name": "입체 미니어처 조각 · 지휘관 달리기 ③"
+  },
+  {
+   "src": "media/iso/fig-cmdr-run4.webp",
+   "name": "입체 미니어처 조각 · 지휘관 달리기 ④"
+  },
+  {
+   "src": "media/iso/fig-cmdr-leap.webp",
+   "name": "입체 미니어처 조각 · 지휘관 뛰어넘기"
+  },
+  {
+   "src": "media/iso/fig-cmdr-land.webp",
+   "name": "입체 미니어처 조각 · 지휘관 착지"
+  },
+  {
+   "src": "media/iso/fig-cmdr-rise.webp",
+   "name": "입체 미니어처 조각 · 지휘관 일어서기"
+  },
+  {
+   "src": "media/iso/fig-cmdr-point.webp",
+   "name": "입체 미니어처 조각 · 지휘관 가리키기"
   }
  ]
 }
