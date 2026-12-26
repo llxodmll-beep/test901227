@@ -8,3 +8,4 @@
 - `comp.py` 의 `SX` = 마지막 구도를 왼쪽으로 옮긴 만큼(px). `sound.py` = 음악 · 효과음(녹음이나 남의 음원 없이 계산으로 만듦, 로고가 찍히는 5.72초를 기준으로 박자를 거꾸로 셈), `sound_check.py` = 장면별 소리 크기(전체 · 노트북 스피커 흉내).
 - 장비 홀로그램 6개를 뺀 판(8판): 앞에 `NOGEAR=1` 을 붙여 `comp.py` · `sound.py` 를 돌린다(켜지는 소리도 함께 빠짐).
 - `music2.py`(9판 음악): 공개 악기 녹음 음원 MuseScore General SoundFont(MIT, `apt install fluidsynth musescore-general-soundfont`)로 오케스트라를 연주시키고 `fxlib.py`(효과음)와 섞는다. `python3 music2.py` = 연주부터, `python3 music2.py mix` = 섞기만. `music2_check.py` = 화음 · 시각 · 음색 분포 재기.
+- 10판(균형): `logofix.py` 가 원본 로고(`lo.png` 로 복사)의 두 원 중심을 맞추고 글자를 한 자씩 띠 한가운데 · 같은 간격으로 다시 놓아 `logo.png`(= `logo-balanced.png`)를 만든다. `comp.py` 의 `SX` · `DY` = 로고 묶음의 좌우 · 상하 자리, `SP0` = 마지막에 흰 호가 위아래로 바로 서게 하는 값.
