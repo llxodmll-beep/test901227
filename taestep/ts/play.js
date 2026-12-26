@@ -218,7 +218,8 @@
     mq.addEventListener('change', () => { sig = ''; paint(); scale(); });
     return { on: () => mq.matches && !ended, paint, k: () => cur >= 0 && pv() || 1920 };
   })();
-  const scale = () => { if (RD.on()) { const k = innerWidth / RD.k(), h = 1080 * k; stage.style.transform = `translate(0px, 0px) scale(${k})`; document.body.style.setProperty('--rd-top', h + 'px'); return; } const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(${(innerWidth - 1920 * k) / 2}px, ${(innerHeight - 1080 * k) / 2}px) scale(${k})`; };
+  let topH = 0; /* 휴대전화에서 게스트 메뉴 줄이 나와 있는 동안의 높이 — 장을 그만큼 내려(가로는 줄여) 그림을 가리지 않는다 */
+  const scale = () => { document.body.style.setProperty('--pt', topH + 'px'); if (RD.on()) { const k = innerWidth / RD.k(), h = 1080 * k; stage.style.transform = `translate(0px, 0px) scale(${k})`; document.body.style.setProperty('--rd-top', h + 'px'); return; } const H = innerHeight - topH, k = Math.min(innerWidth / 1920, H / 1080); stage.style.transform = `translate(${(innerWidth - 1920 * k) / 2}px, ${topH + (H - 1080 * k) / 2}px) scale(${k})`; };
   scale(); addEventListener('resize', scale);
 
   /* 장마다 머문 시간(끝 화면에서 쓴다). 창을 가려 두면 멈춘다 */
@@ -373,13 +374,16 @@
   const mk = (tag, cls, html) => { const d = document.createElement(tag); if (cls) d.className = cls; if (html) d.innerHTML = html; return d; };
   const grip = mk('button', 'play-grip'); grip.type = 'button'; grip.title = '메뉴'; grip.setAttribute('aria-label', '메뉴 열기'); grip.innerHTML = '<i></i>'; B.appendChild(grip);
   const corner = mk('div', 'play-pg'); B.appendChild(corner);
-  let barT = 0, hold = false; const barOn = () => B.classList.contains('bar-on');
-  const hideBar = () => { clearTimeout(barT); B.classList.remove('bar-on'); pop.hidden = true; };
-  const showBar = () => { B.classList.add('bar-on'); clearTimeout(barT); barT = setTimeout(() => { if (hold || !pop.hidden && pop.matches(':hover')) return showBar(); hideBar(); }, 3200); };
+  let barT = 0, hold = false, topBar = null; const barOn = () => B.classList.contains('bar-on');
+  const phone = matchMedia('(max-width: 760px) and (orientation: portrait), (max-height: 500px)');
+  const push = () => { const h = topBar && TSAccess.isGuest && barOn() && phone.matches ? topBar.offsetHeight : 0; if (h !== topH) { topH = h; scale(); } };
+  const hideBar = () => { clearTimeout(barT); B.classList.remove('bar-on'); pop.hidden = true; push(); };
+  const showBar = () => { B.classList.add('bar-on'); push(); clearTimeout(barT); barT = setTimeout(() => { if (hold || !pop.hidden && pop.matches(':hover')) return showBar(); hideBar(); }, 3200); };
   bar.addEventListener('pointerenter', () => { hold = true; }); bar.addEventListener('pointerleave', () => { hold = false; if (barOn()) showBar(); });
   bar.addEventListener('click', () => { if (barOn()) showBar(); }, true);
   /* 게스트 메뉴 줄: 아래 막대가 나올 때 위에 함께 나온다(장을 볼 때는 숨김). 관리자로 바뀌면 숨는다 */
-  let topBar = null; const guestTop = () => { if (topBar || ALONE || EMBED || typeof TSAccess === 'undefined' || !TSAccess.isGuest) return; topBar = TSAccess.guestBar({ cur: 'deck', title: deck.title, live: true });
+  const guestTop = () => { if (topBar || ALONE || EMBED || typeof TSAccess === 'undefined' || !TSAccess.isGuest) return; topBar = TSAccess.guestBar({ cur: 'deck', title: deck.title, live: true });
+    if (window.ResizeObserver) new ResizeObserver(push).observe(topBar); addEventListener('resize', push);
     topBar.addEventListener('pointerenter', () => { hold = true; }); topBar.addEventListener('pointerleave', () => { hold = false; if (barOn()) showBar(); }); };
   guestTop();
   grip.addEventListener('click', e => { e.stopPropagation(); barOn() ? hideBar() : showBar(); });
