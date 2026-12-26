@@ -1215,3 +1215,8 @@ body.play .play-top h1 { min-width: 0; overflow: hidden; text-overflow: ellipsis
 body.play .play-top .tsm { flex: none; }
 @media (max-width: 599px) { body.play .play-top h1 { display: none; } }
 @media (prefers-reduced-motion: reduce) { body.play header.top.play-top { transition: none; } }
+/* 휴대전화: 메뉴 줄이 나와 있는 동안 장을 그 높이(--pt, play.js 의 push)만큼 내린다 — 세로는 그림 · 글이 함께 내려가고, 가로는 장이 남은 높이에 맞게 줄어든다 */
+body.play.rd-on #wrap { transform: translateY(var(--pt, 0px)); transition: transform .2s; }
+body.play.rd-on .play-read { margin-top: var(--pt, 0px); transition: margin-top .2s; }
+@media (max-height: 500px) { body.play:not(.rd-on) #stage { transition: transform .2s; } }
+@media (prefers-reduced-motion: reduce) { body.play.rd-on #wrap, body.play.rd-on .play-read, body.play #stage { transition: none; } }
