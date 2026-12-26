@@ -62,8 +62,8 @@ else:
         c = cam(q); t = np.array([0, -.4, 5.0]); z = (t - c) / np.linalg.norm(t - c); x = np.cross(z, [0, 0, 1]); x /= np.linalg.norm(x); y = np.cross(x, z); v = np.array(p) - c; dz = v @ z; s = 28 / 36 * W / dz; return W / 2 + (v @ x) * s, H / 2 - (v @ y) * s
     FACE = dict(A=(1.1, -4.9, 6.2), B=(-5.6, 0, 6.2), C=(0, 4.9, 6.2), D=(5.6, 0, 6.2)); SUB = dict(A='주출입구 · 도로 쪽', B='왼쪽 옆면 · 골목', C='뒷면', D='오른쪽 옆면'); COL = dict(A=(255, 106, 26), B=(63, 160, 224), C=(178, 132, 240), D=(38, 178, 160)); K = 'ABCD'
     when = lambda g: next((q / R for q in range(n) if DEG[q] >= g), n / R); CH = [0] + [when(90 * j - 42) for j in range(1, 5)]      # 다음 방면으로 이름이 바뀌는 때(모서리를 막 돈 순간)
-    def bar(i, a, dy):      # 아래 자막 한 줄(방면 이름 + 설명)
-        c = K[i % 4]; tx = SUB[c] if i < 4 else 'A에서 시계 방향으로 B · C · D'; q_ = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(q_); y = 912 + dy; d.rounded_rectangle((60, y, 268 + F(40, 'Bold').getlength(tx) + 36, y + 108), 12, fill=(10, 17, 38, 232)); d.rounded_rectangle((60, y, 236, y + 108), 12, fill=COL[c] + (255,)); d.text((148, y + 54), c + '방면', font=F(46), fill=(255, 255, 255, 255), anchor='mm'); d.text((268, y + 54), tx, font=F(40, 'Bold'), fill=(255, 255, 255, 255), anchor='lm')
+    def bar(i, a, dy):      # 자막 한 줄(방면 이름 + 설명) — 제목 바로 아래. 화면 아래에 두면 소방차 앞머리를 가린다
+        c = K[i % 4]; tx = SUB[c] if i < 4 else 'A에서 시계 방향으로 B · C · D'; q_ = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(q_); y = 150 + dy; d.rounded_rectangle((60, y, 268 + F(40, 'Bold').getlength(tx) + 36, y + 108), 12, fill=(10, 17, 38, 232)); d.rounded_rectangle((60, y, 236, y + 108), 12, fill=COL[c] + (255,)); d.text((148, y + 54), c + '방면', font=F(46), fill=(255, 255, 255, 255), anchor='mm'); d.text((268, y + 54), tx, font=F(40, 'Bold'), fill=(255, 255, 255, 255), anchor='lm')
         if a < 1: q_.putalpha(q_.getchannel('A').point(lambda v: int(v * a)))
         return q_
     dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); gx, gy = np.meshgrid(np.arange(1440, dtype=np.float32), np.arange(810, dtype=np.float32)); path = lambda q: '%s/orb_%04d.jpg' % (D, q)
@@ -96,7 +96,7 @@ else:
         u = ease((t - CH[i]) / .35) if i else 1; L = Image.alpha_composite(L, BARS[i] if u >= 1 else bar(i, u, 22 * (1 - u)))
         d = ImageDraw.Draw(L)
         # 나침반: 위에서 본 건물 네 면과 드론 자리
-        X, Y, S_ = 1706, 858, 74; d.ellipse((X - 178, Y - 178, X + 178, Y + 178), fill=(10, 17, 38, 226), outline=(255, 255, 255, 70), width=2); d.rectangle((X - S_, Y - S_ * .86, X + S_, Y + S_ * .86), fill=(58, 66, 90, 255), outline=(200, 206, 220, 255), width=2)
+        X, Y, S_ = 1706, 268, 74; d.ellipse((X - 178, Y - 178, X + 178, Y + 178), fill=(10, 17, 38, 226), outline=(255, 255, 255, 70), width=2); d.rectangle((X - S_, Y - S_ * .86, X + S_, Y + S_ * .86), fill=(58, 66, 90, 255), outline=(200, 206, 220, 255), width=2)
         for c, (ux, uy) in dict(A=(0, 1), B=(-1, 0), C=(0, -1), D=(1, 0)).items():
             on = c in seen; g = COL[c] if on else (96, 104, 126); hx, hy = X + ux * S_, Y + uy * S_ * .86
             d.line((hx - abs(uy) * S_, hy - abs(ux) * S_ * .86, hx + abs(uy) * S_, hy + abs(ux) * S_ * .86), fill=g + (255,), width=12 if c == cur else 8); d.text((X + ux * S_ * .55, Y + uy * S_ * .5), c, font=F(38 if c == cur else 32), fill=(255, 255, 255, 255) if on else (150, 158, 178, 255), anchor='mm')
