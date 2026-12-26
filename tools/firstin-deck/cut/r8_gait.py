@@ -3,7 +3,7 @@
 import cv2, numpy as np, os, sys, math
 from PIL import Image
 M = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../taestep/media/'); OUT = sys.argv[1] if len(sys.argv) > 1 else M
-q, N, PAD = 3, 12, 34      # PAD = 다리를 세우면 키가 커지는 만큼 위로 더한 여백(px)
+q, N, PAD = 3, int(os.environ.get('N', 12)), 34      # PAD = 다리를 세우면 키가 커지는 만큼 위로 더한 여백(px)
 RIG = {
  'en': dict(w=265, up=[(0, 0), (265, 0), (265, 182), (228, 182), (196, 168), (190, 166), (181, 177), (140, 184), (121, 181), (119, 170), (106, 167), (96, 161), (78, 157), (0, 152)],
    near=dict(hip=(160, 176), knee=(198, 226), ank=(238, 262),
@@ -91,12 +91,12 @@ from multiprocessing import Pool
 def job(j):
     k, sfx = j
     if 1:
-        a = build(k, 'firstin-s-%s%s.png' % (k, sfx)); Image.fromarray(a).save(OUT + 'firstin-s-%s12%s.webp' % (k, sfx), quality=92, method=4); Image.fromarray(a[:, :RIG[k]['w']]).save(OUT + 'firstin-s-%s12s%s.webp' % (k, sfx), quality=92, method=4)      # s = 선 자세 한 컷
+        a = build(k, 'firstin-s-%s%s.png' % (k, sfx)); Image.fromarray(a).save(OUT + 'firstin-s-%s%d%s.webp' % (k, N, sfx), quality=92, method=4); Image.fromarray(a[:, :RIG[k]['w']]).save(OUT + 'firstin-s-%s%ds%s.webp' % (k, N, sfx), quality=92, method=4)      # s = 선 자세 한 컷
         if (k, sfx) == ('re', '-d'):
             a = build(k, 'firstin-s-re-d.png', True)      # 표지: 발밑 그림자를 더한 판
             h, W = a.shape[:2]; w = W // (N + 1); s = np.zeros((h + 12, W), np.float32); [cv2.ellipse(s, (w * i + 112, h - 4), (78, 11), 0, 0, 360, .45, -1) for i in range(N + 1)]; s = cv2.GaussianBlur(s, (0, 0), 6)
-            o = Image.fromarray(np.dstack([np.full((h + 12, W), v, np.uint8) for v in (8, 10, 26)] + [(s * 255).astype(np.uint8)])); o.alpha_composite(Image.fromarray(a), (0, 0)); o.save(OUT + 'firstin-s-rerun12.webp', quality=92, method=4)
+            o = Image.fromarray(np.dstack([np.full((h + 12, W), v, np.uint8) for v in (8, 10, 26)] + [(s * 255).astype(np.uint8)])); o.alpha_composite(Image.fromarray(a), (0, 0)); o.save(OUT + 'firstin-s-rerun%d.webp' % N, quality=92, method=4)
 
 if __name__ == '__main__':
     cv2.setNumThreads(1)
-    with Pool(4) as P: P.map(job, [(k, x) for k in ('en', 're') for x in ('', '-d')])
+    with Pool(int(os.environ.get('P', 4))) as P: P.map(job, [(k, x) for k in ('en', 're') for x in ('', '-d')])

@@ -31,7 +31,7 @@ up = layer(L_UP); up = over(layer(BED), up); up = over(up, layer(R_UP))
 # (다리, 엉덩이 자리, 원래 각도, 위상, 어두움) — 뒤쪽 다리를 먼저 그린다
 LEG = [(layer(L1, True), (246, 455), -17, 0, 1), (layer(L2, True), (300, 460), 14, math.pi, 1), (layer(R2, True), (1262, 455), 17, 0, 1), (layer(R1, True), (1236, 455), -14, math.pi, 1)]
 PEL = over(layer([(194, 425), (345, 440), (348, 500), (320, 540), (205, 540)], True), layer([(1176, 440), (1320, 440), (1316, 505), (1290, 540), (1172, 540)], True))      # 움직이지 않는 허리
-N = 8; fr = []
+N = int(os.environ.get('N', 8)); fr = []
 sh = np.zeros((H, W, 4), np.float32)
 for cx, rx in ((280, 200), (1230, 195)): cv2.ellipse(sh, (int(cx * q), int(792 * q)), (int(rx * q), int(26 * q)), 0, 0, 360, (0, 0, 0, .42), -1)
 cv2.ellipse(sh, (int(755 * q), int(800 * q)), (int(400 * q), int(20 * q)), 0, 0, 360, (0, 0, 0, .22), -1); sh = cv2.GaussianBlur(sh, (0, 0), 16)
@@ -45,10 +45,11 @@ for n in range(N):
     o = over(o, PEL); bob = 3.0 * abs(math.sin(ph)) * S / 2
     u = cv2.warpAffine(up, np.float32([[1, 0, 0], [0, 1, -bob]]), (W, H)); o = over(o, u)
     o[..., :3] = np.clip(o[..., :3] * G, 0, 255); fr.append(over(sh, o))
-fr = [f[:, ::-1] for f in [fr[0]] + fr]      # [서 있는 컷 + 걷는 8컷], 좌우 뒤집음(왼쪽으로 가며 환자 발이 앞)
+fr = [f[:, ::-1] for f in [fr[0 if N == 8 else N // 4]] + fr]      # [서 있는 컷 + 걷는 8컷], 좌우 뒤집음(왼쪽으로 가며 환자 발이 앞)
 k = .34; w, h = int(W * k), int(H * k); st = np.hstack([cv2.resize(f, (w, h), interpolation=cv2.INTER_AREA) for f in fr]); al = st[..., 3:4]; rgb = np.where(al > .003, st[..., :3] / np.maximum(al, .003), 0)
 from PIL import Image
-Image.fromarray(np.dstack([rgb[..., ::-1], al * 255]).clip(0, 255).astype(np.uint8)).save(OUT + 'firstin-s-carry8.webp', quality=88, method=6); print(w, h, st.shape)
+Image.fromarray(np.dstack([rgb[..., ::-1], al * 255]).clip(0, 255).astype(np.uint8)).save(OUT + 'firstin-s-carry%d.webp' % N, quality=88, method=6); print(w, h, st.shape)
+if N != 8: sys.exit()      # 컷 수만 바꿔 만들 때는 들것 띠만
 # 표지: 뛰어 들어오는 구조대원 띠(발밑 그림자를 더한 판)
 b = Image.open(M + 'firstin-s-re-d.png').convert('RGBA'); cw, ch = b.width // 5, b.height; o = Image.new('RGBA', (b.width, ch + 12))
 from PIL import ImageDraw, ImageFilter
