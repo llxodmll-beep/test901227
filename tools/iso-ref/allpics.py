@@ -24,13 +24,15 @@ FIG = L(C, "cmdr-front-c=현장지휘관 / crew-front-c=진압대원 / rescue-fr
 FIGD = L(C, "cmdr-front-cd=지휘관 / crew-front-cd=진압대원 / rescue-front-cd=구조대원", ".png") + L(P, "re0-d=구조 · 옆", ".png") + L(C, "rescue-back-cd=구조 · 등", ".png") + L(P, "en0-d=진입 / team-d=방수조", ".png") + L(C, "nozzle-cd=방수조 · 섬 / crew-back-cd=대원 · 등 / cmdr-back-cd=지휘관 · 등 / cmdr-back2-ed=지휘 · 무전", ".png") + L(P, "pilot-d=드론 조종", ".png")
 WALK = L(C, "walk-cmdr-c=지휘관 / walk-crew-c=진압대원 / walk-rescue-c=구조대원", ".png") + L(P, "re=구조 · 옆 / en=진입 · 옆 / climb=계단 오르기", ".png")
 WALKD = L(C, "walk-cmdr-cd=지휘관 / walk-crew-cd=진압대원 / walk-rescue-cd=구조대원", ".png") + L(P, "re-d=구조 · 옆 / en-d=진입 · 옆", ".png")
-CAR = L(P, "ev=전기차 / amb2-dl=구급차 · 저녁", ".png") + L(C, "pump-ed=펌프차 · 저녁 / tank-ed=물탱크 · 저녁", ".png") + L(P, "van-dl=지휘차 · 저녁 / tent-d=임시의료소", ".png") + L(C, "lz-ed=드론 이착륙장", ".png") + L(P, "ladder=복식사다리", ".png") + [("firstin-o-amb.png", "구급차 · 받침"), ("iso/s-drone2-c.png", "조명 드론")]
+CAR = L(P, "ev=전기차 / amb2-dl=구급차 · 저녁", ".png") + L(C, "pump-ed=펌프차 · 저녁 / tank-ed=물탱크 · 저녁", ".png") + L(P, "van-dl=지휘차 · 저녁 / tent3-dl=임시의료소", ".png") + L(C, "lz-ed=드론 이착륙장", ".png") + L(P, "ladder=복식사다리", ".png") + [("firstin-o-amb.png", "구급차 · 받침"), ("iso/s-drone2-c.png", "조명 드론")]
 LENS = [(P + a, b) for a, b in [("lens-ev.jpg", "전기차 확대"), ("lens-ladder.jpg", "사다리 확대"), ("lens-pump-b.webp", "방수구 확대"), ("lens-tank.webp", "급수 확대"), ("lit-cmd.webp", "조명 · 지휘관"),
         ("lit-entry.webp", "조명 · 출입구"), ("lit-hand.webp", "조명 · 이양"), ("lit-resc.webp", "조명 · 구조"), ("lit-roof.webp", "조명 · 옥상")]] + [("firstin-g-entry-top-n.png", "건물 윗부분")]
-MOVE = L(P, "flamev=큰 불꽃 / smokev=검은 연기 / waterb=굵은 물줄기 / water=가는 물줄기 / sup2=급수 호스 ① / sup3=급수 호스 ② / debris=떨어지는 물체 / spot=드론 조명 / orbit3=드론 한 바퀴 / monl=드론 영상 화면", ".webp")
+MOVE = L(P, "flamev=큰 불꽃 / smokev=검은 연기 / waterb=굵은 물줄기 / water=가는 물줄기", ".webp") + [("iso/s-sup2-e.webp", "급수 호스 ①")] + L(P, "sup3=급수 호스 ② / debris=떨어지는 물체 / spot=드론 조명 / orbit3=드론 한 바퀴", ".webp") + [("iso/s-monl-e.webp", "드론 영상 화면")]
 NEW = [("iso/mci-goal-02.webp", "지휘소 · 상황판"), ("iso/mci-goal-01.webp", "의료소 · 부드러운 끝"), ("iso/mci-goal-03.webp", "분류 구역 · 부드러운 끝"), ("firstin-s-lens-atk-b.webp", "방수조 확대"),      # 2026-12-26 에 들어온 것
        ("firstin-s-roomfire.webp", "방 전체 불길"), ("firstin-s-winfire2f.webp", "창문 불길"), ("firstin-s-plume.webp", "굵은 연기 기둥"), ("firstin-v-follow.jpg", "출동 차량 줄 · 따라가기")]
-ICON = [("tongje-icp-icon-%d.png" % (i + 1), n) for i, n in enumerate(["상황조사반", "현장지휘반", "안전관리반", "구급지휘반", "통신지원반", "자원지원반", "급수관리반"])] + [("tongje-icp-star.png", "별 · 노랑"), ("tongje-icp-star-b.png", "별 · 주황"), ("tongje-ic-30.png", "펌프차"), ("tongje-ic-29.png", "구급차"), ("mci-amb3d.png", "구급차 · 흰색")]
+NEW2 = [("firstin-s-pump-side.png", "펌프차 · 옆"), ("firstin-s-cmdr-hd-d.webp", "지휘관 · 뒷모습"), ("iso/fig-cmdr-point-l.webp", "지휘관 · 왼팔 가리키기"), ("iso/s-aid-1.png", "부축해 나오기"),      # 정기 3회차(2026-12-26)
+        ("iso/s-carry-1.png", "들것 운반"), ("iso/mci-place-soft.webp", "버스 사고 · 부드러운 끝"), ("firstin-v-follow-arr.jpg", "차량 도착 · 따라가기"), ("firstin-v-orbit.jpg", "드론 한 바퀴 · A방면")]
+ICON = [("tongje-icp-icon-%d.png" % (i + 1), n) for i, n in enumerate(["상황조사반", "현장지휘반", "안전관리반", "구급지휘반", "통신지원반", "자원지원반", "급수관리반"])] + [("tongje-icp-star.png", "별 · 노랑"), ("tongje-icp-star-b.png", "별 · 주황"), ("tongje-ic-30.png", "펌프차"), ("tongje-ic-29.png", "구급차"), ("iso/s-amb3d-e.png", "구급차 · 흰색")]
 MENU = [("deck", "교안"), ("drone", "드론"), ("doc", "문서"), ("indoor", "지도"), ("ictc", "센터"), ("send", "전송"), ("library", "자료실"), ("note", "회의"), ("skins", "스킨"), ("home", "홈")]
 VID = [("firstin-cover.mp4", 5), ("firstin-cover-c.mp4", 5), ("firstin-cover-d.mp4", 5), ("mbrief/opening-icc-fire.mp4", 7), ("firstin-v-povgo-b.mp4", 1), ("firstin-v-povarr-b.mp4", 6)]
 def t(src, ext=None):
@@ -55,7 +57,7 @@ def one(a):
     im = im.convert("RGBA"); im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 12 else 0).getbbox()); im.thumbnail((w, h), Image.LANCZOS); im.save(o, quality=88, method=5)
 if __name__ == "__main__":
     J = [(s, 780, 464, .5, .5) for g in (DAY1, DAY2, DUSK1, DUSK2, DUSK3, EVE1, EVE2, WIDE1, WIDE2) for s, _ in g] + [(s, 1066, 464, .5, .62) for g in (EVE3, POV) for s, _ in g] + [(s, 1066, 464, .5, .5) for s, _ in W2]
-    J += [(s, 700, 464, 0, 0) for g in (FIG, FIGD, CAR, MOVE, ICON, NEW) for s, _ in g] + [(s, 608, 464, .5, .5) for s, _ in LENS] + [(s, 1500, 260, 0, 0) for g in (WALK, WALKD) for s, _ in g] + [("firstin-o-cab.png", 1066, 700, 0, 0), ("firstin-s-view360.webp", 640, 430, 0, 0)]
+    J += [(s, 700, 464, 0, 0) for g in (FIG, FIGD, CAR, MOVE, ICON, NEW, NEW2) for s, _ in g] + [(s, 608, 464, .5, .5) for s, _ in LENS] + [(s, 1500, 260, 0, 0) for g in (WALK, WALKD) for s, _ in g] + [("firstin-o-cab.png", 1066, 700, 0, 0), ("firstin-s-view360.webp", 640, 430, 0, 0)]
     with ProcessPoolExecutor() as ex: list(ex.map(one, J))
     for s, bx, o in (("firstin-g-qa.jpg", (700, 40, 1920, 1040), "qa"), ("firstin-g-qa-d.jpg", (700, 40, 1920, 1040), "qa-d"), ("iso/x-xvr-room.jpg", (601, 0, 1672, 941), "xvr-room")):   # 실내: 왼쪽 빈 바탕을 덜어 냄
         if not os.path.exists("taestep/media/iso/t-%s.jpg" % o): i = Image.open(MM + s).convert("RGB").crop(bx); i.resize((1066, round(1066 * i.height / i.width)), Image.LANCZOS).save("taestep/media/iso/t-%s.jpg" % o, quality=88, optimize=True)
