@@ -1206,3 +1206,12 @@ body.play.rd-on #stage { transition: transform .35s; }
   .pv-side > .pv-label { margin: 0; grid-row: 1; } .pv-side > #pvNext { grid-column: 1; grid-row: 2; align-self: start; } .pv-side > #pvNotes { grid-column: 2; grid-row: 2; font-size: 16px; padding: 10px 12px; }
   .pv-bar { padding: 0 14px 10px; } .pv-bar button { height: 44px; font-size: 16px; }
 }
+
+/* ===== 발표 화면 게스트 메뉴 줄(2026-12-26) — 아래 막대(bar-on)와 함께 위에 나오고, 장을 볼 때는 숨는다. 관리자에게는 나오지 않는다 ===== */
+body.play header.top.play-top { position: fixed; left: 0; right: 0; top: 0; z-index: 30; padding-top: max(6px, env(safe-area-inset-top, 0px)); flex-wrap: nowrap; visibility: hidden; opacity: 0; transform: translateY(-14px); transition: opacity .2s, transform .2s, visibility 0s .2s; }
+body.play.bar-on header.top.play-top { visibility: visible; opacity: 1; transform: none; transition: opacity .2s, transform .2s; }
+html:not(.is-guest) body.play header.top.play-top { display: none; }
+body.play .play-top h1 { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 16px; }
+body.play .play-top .tsm { flex: none; }
+@media (max-width: 599px) { body.play .play-top h1 { display: none; } }
+@media (prefers-reduced-motion: reduce) { body.play header.top.play-top { transition: none; } }
