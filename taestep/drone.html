@@ -446,10 +446,53 @@ a.btn,a.btn:visited{color:inherit;text-decoration:none}
 .chip[aria-pressed="true"],.chip[aria-pressed="true"]:hover{background:#F8F8F6;border-color:#F8F8F6;color:#121314}
 .bigtabs button[aria-selected="true"],.bigtabs button[aria-selected="true"]:hover{background:#F8F8F6;border-color:#F8F8F6;box-shadow:none}
 .bigtabs button[aria-selected="true"] b{color:#121314}.bigtabs button[aria-selected="true"] span{color:#4A4A48}
+/* ===== 사진첩 (2026-12-26 사용자 요청) — 동작은 ts/drone-album.js. 사진이 주인공: 먹색 바탕 · 가는 여백 · 장식 없음 ===== */
+.al-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+#alBody{display:flex;flex-direction:column;gap:28px}
+.al-bar{display:flex;flex-wrap:wrap;gap:10px 28px}
+.al-hero{position:relative;display:block;width:100%;aspect-ratio:21/9;max-height:62vh;padding:0;border:0;border-radius:8px;overflow:hidden;background:#1C1C1C;cursor:zoom-in;text-align:left}
+.al-hero img,.al-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.al-hero img.on,.al-ph img.on{opacity:1}
+.al-cap{position:absolute;left:0;right:0;bottom:0;padding:72px 28px 24px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(transparent,rgba(12,12,12,.82));color:#fff}
+.al-cap b{font-size:26px;line-height:1.3;letter-spacing:-.01em;text-wrap:balance}.al-cap span{font-size:15px;color:#E4E4E2;white-space:pre-wrap}
+.al-group header{display:flex;align-items:baseline;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.al-group h3{font-size:19px}.al-group header span{font-size:14px;color:var(--muted);white-space:pre;font-variant-numeric:tabular-nums}
+.al-row{--h:188px;display:flex;flex-wrap:wrap;gap:6px}.al-row>i{flex:1000 0 0;height:0}
+.al-ph{position:relative;flex:var(--r) 1 calc(var(--r)*var(--h));aspect-ratio:var(--r);min-width:0;padding:0;border:0;border-radius:4px;overflow:hidden;background:#1C1C1C;cursor:zoom-in}
+.al-ph>span{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;font-size:14px;font-weight:600;text-align:left;color:#fff;background:linear-gradient(transparent,rgba(12,12,12,.8));opacity:0;transition:opacity .15s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.al-ph:hover>span,.al-ph:focus-visible>span{opacity:1}
+.al-ph:focus-visible,.al-hero:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.al-no{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:13px;color:var(--muted)}
+.al-empty{border:1px dashed var(--line-strong);border-radius:8px;padding:clamp(48px,11vh,120px) 24px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.al-empty h3{font-size:24px}.al-empty p{margin:0 0 8px;color:var(--muted);line-height:1.7;text-wrap:balance}
+body.al-drag #main{outline:2px dashed var(--act);outline-offset:-10px}body.al-drag .al-drop{border-color:var(--act)}
+dialog.al-box{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;padding:0;background:#0C0C0C;color:#F8F8F6;overflow:hidden}
+dialog.al-box[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}dialog.al-box::backdrop{background:#0C0C0C}
+.al-stage{position:relative;min-height:0}.al-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.al-stage img:not([src]){visibility:hidden}
+.al-wait{position:absolute;inset:auto 16px 20px;margin:0;text-align:center;color:#D0D0CE}
+.al-nav{position:absolute;top:50%;translate:0 -50%;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(12,12,12,.62);color:#fff;display:grid;place-items:center;cursor:pointer}
+.al-nav .hi{width:24px;height:24px}.al-nav:hover{background:#F8F8F6;color:#121314}.al-nav.p{left:20px}.al-nav.n{right:20px}
+.al-info{display:flex;justify-content:space-between;align-items:center;gap:12px 28px;flex-wrap:wrap;padding:16px max(24px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));border-top:1px solid #2E2E2E}
+.al-info>div:first-child{min-width:0;flex:1 1 300px;display:flex;flex-direction:column;gap:3px}.al-info b{font-size:18px}.al-info span{font-size:14px;color:#C2C2C2;white-space:pre-wrap}.al-info p{margin:4px 0 0;line-height:1.6;white-space:pre-wrap;max-height:5em;overflow:auto}
+.al-info .row{gap:8px}
+dialog.al-dlg{width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}.al-dlg h3{font-size:20px}
+.al-drop{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 16px;border:1px dashed var(--line-strong);border-radius:8px;text-align:center;cursor:pointer}.al-drop:hover,.al-drop:focus-within{border-color:var(--act)}
+.al-drop input{position:absolute;width:1px;height:1px;opacity:0}.al-drop b{font-size:16px}.al-drop span{color:var(--muted);font-size:14px}
+.al-picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px;max-height:236px;overflow:auto}.al-picks:empty{display:none}
+.al-picks span{position:relative;aspect-ratio:1;border-radius:4px;overflow:hidden;background:#1C1C1C}.al-picks img{width:100%;height:100%;object-fit:cover;display:block}.al-picks .no{outline:2px solid var(--bad);outline-offset:-2px}
+.al-picks button{position:absolute;right:0;top:0;width:32px;height:32px;border:0;border-radius:0 0 0 8px;background:rgba(12,12,12,.72);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.al-f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.al-f label,.al-tk{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:600;color:var(--muted)}.al-f .wide{grid-column:1/-1}
+.al-f input,.al-f select,.al-f textarea,.al-tk input{width:100%;min-height:42px;padding:8px 10px;border:1px solid var(--line-strong);border-radius:8px;background:#1C1C1C;color:var(--ink);font-size:15px;font-weight:400;color-scheme:dark}
+.al-tip{margin:0;font-size:13.5px;color:var(--muted);line-height:1.6}
+.al-prog{height:4px;border-radius:2px;background:#3D3D3D;overflow:hidden}.al-prog i{display:block;height:100%;width:0;background:var(--act);transition:width .2s}
+.al-end .btn:disabled{opacity:.4;cursor:default}
+.al-end{display:flex;align-items:center;gap:8px}.al-msg{flex:1;margin:0;font-size:14px;color:var(--muted);line-height:1.5}.al-msg.bad{color:var(--bad)}
+@media (max-width:860px){#alBody{gap:22px}.al-hero{aspect-ratio:3/2}.al-cap{padding:56px 16px 16px}.al-cap b{font-size:19px}.al-row{--h:94px;gap:4px}.al-f{grid-template-columns:repeat(2,minmax(0,1fr))}.al-nav{width:44px;height:44px}.al-nav.p{left:8px}.al-nav.n{right:8px}.al-info{padding-inline:16px}.al-info>div:first-child{flex-basis:100%}.al-info .btn{padding-inline:10px}}
+@media (max-height:520px){.al-hero{max-height:78vh}.al-info{padding-block:8px;flex-wrap:nowrap}.al-info>div:first-child{flex:1 1 0}.al-info .row{flex-wrap:nowrap}.al-info p{display:none}.al-info b{font-size:15px}}
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
-<script src="ts/menu.js" data-cur="drone"></script><script src="ts/holo.js" defer></script>
+<script src="ts/menu.js" data-cur="drone"></script><script src="ts/drone-album.js"></script><script src="ts/holo.js" defer></script>
 </head>
 <body>
 <header class="top">
@@ -791,7 +834,7 @@ function navHTML(){
   const prep={standards:()=>link('standards','지정 기준',n(alertsOfApp('standards').length),'prep'),
    sites:()=>link('sites','시설·부지·견적',n(alertsOfApp('sites').length+alertsOfApp('quotes').length),'prep'),
    tf:()=>EDIT?link('tf','TF 보드',n(alertsOfApp('tf').length),'prep'):''};
-  return link('dashboard','통합 대시보드')+
+  return link('dashboard','통합 대시보드')+(EDIT?link('album','사진첩',DAlbum.count()?`<span class="n">${DAlbum.count()}</span>`:''):'')+
    `<div class="grp">교육 운영</div>`+courseIds().map(id=>link('c-'+id,store.courses[id].name||'(이름 없음)',n(alertsOfCourse(id).length),'courses')).join('')+
    `<button class="btn sm add" data-act="newcourse" data-admin>+ 기수 추가</button>`+
    `<div class="grp">지정 준비</div>`+ordered(Object.keys(prep),'prep').map(k=>prep[k]()).join('');
@@ -835,7 +878,8 @@ function render(){
   route=(r.startsWith('c-')&&!store.courses[r.slice(2)])?'dashboard':r;
   $('#nav').innerHTML=navHTML();
   const m=$('#main');
-  m.innerHTML=route.startsWith('c-')?courseView(route.slice(2)):route==='standards'?standardsView():route==='sites'?sitesView():route==='tf'?(EDIT?tfView():`<section class="card empty-state"><h3>TF 기록은 관리자만 볼 수 있습니다</h3><p class="muted">TF 업무 기록은 암호화되어 있습니다. 관리자로 들어가면 볼 수 있습니다.</p></section>`):dashView();
+  m.innerHTML=route==='album'&&EDIT?DAlbum.view():route.startsWith('c-')?courseView(route.slice(2)):route==='standards'?standardsView():route==='sites'?sitesView():route==='tf'?(EDIT?tfView():`<section class="card empty-state"><h3>TF 기록은 관리자만 볼 수 있습니다</h3><p class="muted">TF 업무 기록은 암호화되어 있습니다. 관리자로 들어가면 볼 수 있습니다.</p></section>`):dashView();
+  if(route==='album'&&EDIT)DAlbum.mount();
 }
 
 function overall(){
@@ -1092,6 +1136,7 @@ function mediaView(id,c){
   const L=c.media||[],cols=LISTS.media.cols,path='c:'+id+':media',shared=L.filter(r=>r.share==='공유'&&mediaSrc(r)).length;
   const link=new URL('drone-share.html?c='+encodeURIComponent(id),location.href).href;
   return `<section class="card"><h3>사진·영상 기록 <small>${L.length}건 · 공유 ${shared}건</small></h3>
+   <div class="row" data-admin><button class="btn" data-act="toalbum" data-id="${id}">사진첩에서 이 기수 보기</button><span class="muted">보관만 할 사진은 암호화되는 사진첩에, 링크로 공유할 것만 아래에 넣으세요.</span></div>
    <div class="panel" data-admin><b>사진·영상 추가</b>
     <div class="form"><label>제목<span class="req">*</span><input id="mTitle" placeholder="예: 2기 실외비행 실습"></label>
      <label>형식<select id="mKind"><option>사진</option><option>동영상</option></select></label>
@@ -1499,6 +1544,7 @@ document.addEventListener('click',async e=>{
     case 'statf':{statF=d.f;const y=scrollY;render();scrollTo(0,y)}break;
     case 'dashall':dashAll=!dashAll;render();if(!dashAll){const c=document.getElementById('alertsCard');if(c)c.scrollIntoView({block:'start'})}break;
     case 'toalerts':{const c=document.getElementById('alertsCard');if(c)c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}break;
+    case 'toalbum':DAlbum.pick(d.id);location.hash='album';break;
     case 'media-add':addMedia(d.id,b);break;
     case 'copylink':{const t=d.link;try{await navigator.clipboard.writeText(t);b.textContent='복사됨'}catch{prompt('공유 링크를 복사하세요',t)}setTimeout(()=>b.textContent='공유 링크 복사',2000);break}
     case 'add':{const R=resolveList(d.path);const extra=d.path.includes(':checklist')?{phase:'교육 전'}:{};R.list.push(newRow(R.cols,extra));R.save();render();
