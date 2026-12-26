@@ -7,16 +7,17 @@ window.TSCore = cv => {
   let gl; try { gl = cv.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'low-power' }); } catch (e) { } if (!gl) return false;
   const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
   const prog = (v, f) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, v)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('link'); const L = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const k = gl.getActiveUniform(p, i).name; L[k] = gl.getUniformLocation(p, k); } return { p, L }; };
+  const PAD = 1.2; /* 말할 때 고리가 물결쳐 커져도 잘리지 않게 그림판을 자리보다 크게 둔다(jarvis.css 의 .jv-ai canvas 와 같은 값) */
   const COM = `precision highp float; uniform float T,P1,E,O,S,M; uniform vec2 V;
     vec3 rot(vec3 p, vec3 k, float a){ float c=cos(a),s=sin(a); return p*c+cross(k,p)*s+k*dot(k,p)*(1.-c); }
     vec3 place(vec3 p, vec4 ax, float sd){ vec3 q=rot(p,ax.xyz,P1*ax.w); float r=length(q); vec3 n=q/max(r,.001);
       float w=sin(n.y*7.+T*5.+sd*2.)*cos(n.x*5.-T*3.6); q*=1.+w*E*M*.13-(1.-M)*E*.1*step(.5,r)+(1.-O)*(1.2+sd*2.4);
       q=rot(q,normalize(vec3(.12,1.,.05)),T*.16); return rot(q,vec3(1.,0.,0.),.36+sin(T*.21)*.1); }
-    vec4 proj(vec3 q){ float z=3.4-q.z; return vec4(q.xy*2.98/z,0.,1.)*vec4(.94,.94,1.,1.); }`;
+    vec4 proj(vec3 q){ float z=3.4-q.z; return vec4(q.xy*2.98/z,0.,1.)*vec4(vec2(.94/${PAD}),1.,1.); }`;
   const HOT = `vec3 hot(float v){ return mix(vec3(.86,.34,.08),mix(vec3(1.,.6,.24),vec3(1.,.93,.82),smoothstep(.55,1.25,v)),smoothstep(.05,.6,v)); }`;
   let lineP, dotP, coreP, texP; try {
     lineP = prog(`attribute vec3 a,b; attribute vec4 ax; attribute vec4 m; attribute vec2 sd; varying vec4 vm; varying float vz,ve,vf; ${COM} uniform float G;
-      void main(){ vec3 p=place(a,ax,sd.y),q=place(b,ax,sd.y); vec4 P=proj(p),Q=proj(q); vec2 d=(Q.xy-P.xy)*V; d=length(d)>.0001?normalize(d):vec2(1.,0.); vec2 n=vec2(-d.y,d.x); float w=m.y*S*G; P.xy+=n*sd.x*w/V; vz=smoothstep(-1.1,1.1,p.z); ve=sd.x; vm=m; vf=m.z<2.?mix(.34,1.,smoothstep(.22,.66,length(P.xy*vec2(1.25,.8)))):1.; gl_Position=P; }`,
+      void main(){ vec3 p=place(a,ax,sd.y),q=place(b,ax,sd.y); vec4 P=proj(p),Q=proj(q); vec2 d=(Q.xy-P.xy)*V; d=length(d)>.0001?normalize(d):vec2(1.,0.); vec2 n=vec2(-d.y,d.x); float w=m.y*S*G; P.xy+=n*sd.x*w/V; vz=smoothstep(-1.1,1.1,p.z); ve=sd.x; vm=m; vf=m.z<2.?mix(.34,1.,smoothstep(.22,.66,length(P.xy*${PAD}*vec2(1.25,.8)))):1.; gl_Position=P; }`,
       `precision highp float; varying vec4 vm; varying float vz,ve,vf; uniform float T,P2,E,O,G; ${HOT} float pulse(float x,float n){ return pow(.5+.5*cos(6.2831853*x),n); }
       void main(){ float u=vm.x,k=vm.z,sd=vm.w,a; float edge=G>1.5?pow(1.-abs(ve),2.2):smoothstep(1.,.45,abs(ve));
         if(k<.5){ a=.30+pulse(u-P2*(.10+sd*.22)+sd*7.,12.)*1.35; a*=smoothstep(0.,.22,u)*smoothstep(1.,.78,u); a*=.72+.28*sin(T*(1.+sd*3.)+sd*40.); }
@@ -28,7 +29,7 @@ window.TSCore = cv => {
     dotP = prog(`attribute vec3 a; attribute vec4 ax; attribute vec2 sd; varying float vz,vs; ${COM} void main(){ vec3 p; float z=1.; if(ax.w>50.){ float l=fract(a.y+P1*(.10+a.z*.16)); float q=.05+l*(.16+a.z*.42); p=vec3(cos(a.x+l*2.2+sin(T*.7+a.x)*.4)*q,-.25+l*1.3,sin(a.x+l*2.2)*q); z=smoothstep(0.,.08,l)*pow(1.-l,1.3)*1.7; } else p=place(a,ax,sd.y);
       gl_Position=proj(p); vz=smoothstep(-1.1,1.1,p.z)*z; vs=.55+.45*sin(T*(.8+sd.y*3.)+sd.y*60.); gl_PointSize=max(1.,sd.x*S*(.55+vz*.8)*(1.+E*.5)); }`,
       `precision highp float; varying float vz,vs; uniform float O,E; ${HOT} void main(){ float d=length(gl_PointCoord-.5)*2.; float a=smoothstep(1.,.1,d)*mix(.1,1.2,vz)*vs*O*(1.+E*.6); vec3 c=hot(a)*a; gl_FragColor=vec4(c,max(c.r,max(c.g,c.b))*.55); }`);
-    coreP = prog(`attribute vec2 a; varying vec2 v; void main(){ v=a; gl_Position=vec4(a,0.,1.); }`,
+    coreP = prog(`attribute vec2 a; varying vec2 v; void main(){ v=a*${PAD}; gl_Position=vec4(a,0.,1.); }`,
       `precision highp float; varying vec2 v; uniform float T,E,O,M; ${HOT}
       float h2(vec2 p){ p=fract(p*vec2(.1031,.1030)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x*7.13+p.y*3.7); } float n2(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*f*(f*(f*6.-15.)+10.); return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+vec2(1.,1.)),f.x),f.y); }
       float fb(vec2 p){ float a=.5,s=0.; for(int i=0;i<4;i++){ s+=a*n2(p); p=mat2(1.6,1.2,-1.2,1.6)*p; a*=.5; } return s/.9375; }
@@ -70,13 +71,13 @@ window.TSCore = cv => {
   const buf = d => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(d), gl.STATIC_DRAW); return b; }, B1 = buf(LN), B2 = buf(DT), B3 = buf([-1, -1, 1, -1, -1, 1, 1, 1]);
   const at = (P, n, c, st, off) => { const l = gl.getAttribLocation(P.p, n); if (l < 0) return; gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, c, gl.FLOAT, false, st * 4, off * 4); };
   let px = 0, dpr = 1, lvl = 0, slow = 16, last = 0, lost = false, T = 0, P1 = 0, P2 = 0, M = 0, e = .12, ck = 0, was = 0, stop = false; cv.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; cv.style.visibility = 'hidden'; });
-  const size = (p, d) => { px = p; dpr = d; const n = Math.round(p * [d, Math.min(d, 1.25), 1, .8][lvl]); if (cv.width !== n) cv.width = cv.height = n; };
+  const size = (p, d) => { px = p; dpr = d; const n = Math.round(p * PAD * [d, Math.min(d, 1.25), 1, .8][lvl]); if (cv.width !== n || cv.height !== n) { cv.width = n; cv.height = n; } /* 높이도 함께 본다 — 그림판의 처음 크기가 300×150 이라 폭만 보면 폭이 300 인 휴대전화에서 위아래로 늘어나 잘린다 */ };
   /* 느리면(초당 45장 아래) 한 단계씩 가볍게. 장면을 건너뛰지는 않는다(끊겨 보인다). 가볍게 해도 빨라지지 않으면 원래대로 두고 그만둔다(초당 30장짜리 화면 등) */
   const tune = (t, dt) => { slow += (dt - slow) * .04; if (stop || t < 4000) return; if (was) { if (t - ck < 2500) return; if (slow > was * .9) { lvl--; stop = true; size(px, dpr); } was = 0; ck = t; return; } if (slow > 22 && lvl < 3 && t - ck > 1500) { was = slow; lvl++; ck = t; size(px, dpr); } };
   const draw = (t, en, say, o) => { if (lost || !px) return; const dt = t - last; last = t; if (dt > 0 && dt < 400) tune(t, dt);
     /* 빨라지고 느려지는 것은 지나온 시간에 곱하지 않고 매 장 더해 간다 — 곱하면 말하거나 누를 때 고리가 한 번에 튄다 */
     const d = Math.min(.1, Math.max(0, dt / 1000)), k = Math.min(1, d * 5); e += (Math.min(1, en) - e) * k; T = (T + d) % 3600; P1 = (P1 + d * (1 + e * .9)) % 3600; P2 = (P2 + d * (1 + e * 2)) % 3600; M += ((say ? 1 : 0) - M) * k;
-    const n = cv.width, set = (P, w = n) => { gl.useProgram(P.p); const L = P.L, f = (k, v) => L[k] && gl.uniform1f(L[k], v); f('T', T); f('P1', P1); f('P2', P2); f('E', e); f('O', o); f('S', w / 2); f('M', M); L.V && gl.uniform2f(L.V, w / 2, w / 2); return L; }, quad = P => { gl.bindBuffer(gl.ARRAY_BUFFER, B3); at(P, 'a', 2, 2, 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }, lines = (G, w) => { const L = set(lineP, w); gl.uniform1f(L.G, G); gl.bindBuffer(gl.ARRAY_BUFFER, B1); at(lineP, 'a', 3, 16, 0); at(lineP, 'b', 3, 16, 3); at(lineP, 'ax', 4, 16, 6); at(lineP, 'm', 4, 16, 10); at(lineP, 'sd', 2, 16, 14); gl.drawArrays(gl.TRIANGLES, 0, LN.length / 16); };
+    const n = cv.width, set = (P, w = n) => { gl.useProgram(P.p); const L = P.L, f = (k, v) => L[k] && gl.uniform1f(L[k], v); f('T', T); f('P1', P1); f('P2', P2); f('E', e); f('O', o); f('S', w / 2 / PAD); f('M', M); L.V && gl.uniform2f(L.V, w / 2, w / 2); return L; }, quad = P => { gl.bindBuffer(gl.ARRAY_BUFFER, B3); at(P, 'a', 2, 2, 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }, lines = (G, w) => { const L = set(lineP, w); gl.uniform1f(L.G, G); gl.bindBuffer(gl.ARRAY_BUFFER, B1); at(lineP, 'a', 3, 16, 0); at(lineP, 'b', 3, 16, 3); at(lineP, 'ax', 4, 16, 6); at(lineP, 'm', 4, 16, 10); at(lineP, 'sd', 2, 16, 14); gl.drawArrays(gl.TRIANGLES, 0, LN.length / 16); };
     plate(Math.max(Math.min(n, 160), Math.round(n * (lvl > 1 ? .4 : .5)))); gl.disable(gl.BLEND); gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, tn, tn); set(coreP); quad(coreP); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); if (lvl < 3) lines(5, tn); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, n, n); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.bindTexture(gl.TEXTURE_2D, tex); set(texP); quad(texP);
     lines(1, n);
