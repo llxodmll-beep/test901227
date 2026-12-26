@@ -1,17 +1,17 @@
 # 39쪽 드론을 더 자연스럽게(2026-12-26 사용자 요청): 날개가 실제로 돌고, 가는 쪽으로 기울고, 건물을 바라보게 몸을 돌리고, 땅에 그림자가 진다. 초당 25장.
-# → firstin-s-orbit5.webp(이륙 · 한 바퀴 · 옥상으로) · firstin-s-hover.webp(제자리 비행, 끊김 없이 되풀이) · firstin-s-cone-roof.webp · firstin-s-cone-gnd.webp(빛기둥) — 시간은 모니터 영상(r3_view360.py)과 같다
+# → firstin-s-orbit6.webp(이륙 · 한 바퀴 · 옥상으로) · firstin-s-hover.webp(제자리 비행, 끊김 없이 되풀이) · firstin-s-cone-roof.webp · firstin-s-cone-gnd.webp(빛기둥) — 시간은 모니터 영상(r3_view360.py)과 같다
 import cv2, numpy as np, sys, os
 from PIL import Image
 import multiprocessing as mp
 src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'orbit2.py'), encoding='utf-8').read().split('def frame(i):')[0]; exec(src)      # 빛 · 가림 · 자리 값은 그대로 쓴다
-FPS = 25; TE = 13.3
+FPS = 25; TE = 13.3; PAD = (623, 756)      # 이착륙장을 옮긴 자리(r18_lz.py) — 바닥에서는 멀고 작게, 떠오르며 커진다
 # 드론은 3D 모형(town/drone3d.py)을 자세마다 뽑아 쓴다. 쓰는 법: r9_drone.py pose <자세.json>  →  drone3d.py 로 뽑기  →  r9_drone.py make <뽑은 폴더> <출력 폴더>
 import json
 EL = np.radians(27); PU = 400 / 2.35; SPAN = 325; HY = -2 * np.pi - .55      # 제자리에서는 건물 쪽(오른쪽 앞)을 본다
 # 2) 길: 떠오름 → 한 바퀴 → 옥상 옆. 이음매가 꺾이지 않게 시간 축으로 부드럽게 고른다
 DT = .01; ts = np.arange(0, TE + 1, DT); P = []
 for t in ts:
-    if t < T1: u = np.clip((t - .35) / (T1 - .35), 0, 1); th = np.pi / 2; X = PAD[0] + (ST[0] - PAD[0]) * ease(u ** 1.5); Y = PAD[1] + (ST[1] - PAD[1]) * ease(u); z = 1.
+    if t < T1: u = np.clip((t - .35) / (T1 - .35), 0, 1); th = np.pi / 2; X = PAD[0] + (ST[0] - PAD[0]) * ease(u ** 1.5); Y = PAD[1] + (ST[1] - PAD[1]) * ease(u); z = .6 + .4 * ease(u)
     else:
         u = min(1, (t - T1) / (T2 - T1)); v = u / .36 * .25 if u < .36 else (.25 + (u - .36) / .30 * .5 if u < .66 else .75 + (u - .66) / .34 * .25); th = np.pi / 2 + 2 * np.pi * v; X, Y = OX + RX * np.cos(th), OY + RY * np.sin(th); z = .8 + .22 * np.sin(th)
     if t > T2: u = ease(min(1, (t - T2) / (T3 - T2))); X, Y = ST[0] + (HV[0] - ST[0]) * u, ST[1] + (HV[1] - ST[1]) * u - 60 * np.sin(np.pi * u); z = 1.02 - .22 * u
@@ -33,7 +33,7 @@ def frame(i):
     tm = i / FPS; n = int(tm / DT); d = np.zeros((H, W, 4), np.float32); x, y, z, th = X[n], Y[n], Z[n], TH[n]; air = np.clip((tm - .5) / 1.2, 0, 1); y += air * (2.4 * np.sin(tm * 2.62) + 1.1 * np.sin(tm * 5.1 + 1)); x += air * 1.6 * np.sin(tm * 1.9)
     back = np.sin(th) < -.02 and T1 < tm < T2; w = 212 * z
     if np.sin(th) > .1 or tm < T1:      # 땅 그림자: 낮을수록 진하고 작다
-        hgt = np.clip((PAD[1] - y) / 430, 0, 1); f = (1 if tm < T1 else np.clip((np.sin(th) - .1) / .4, 0, 1)) * (1 - np.clip((tm - T2) / .5, 0, 1)); g = np.zeros((H, W), np.float32); gy = PAD[1] + 44 - 74 * np.clip((x - PAD[0]) / 300, 0, 1); cv2.ellipse(g, (int(x - BOX[0]), int(min(gy, 846))), (int(w * (.36 + .06 * hgt)), int(w * .10)), 0, 0, 360, 1, -1, cv2.LINE_AA); over(d, np.float32([.10, .05, .05]), cv2.GaussianBlur(g, (0, 0), 4 + 7 * hgt) * (.42 - .26 * hgt) * f)
+        hgt = np.clip((PAD[1] - y) / 430, 0, 1); f = (1 if tm < T1 else np.clip((np.sin(th) - .1) / .4, 0, 1)) * (1 - np.clip((tm - T2) / .5, 0, 1)); g = np.zeros((H, W), np.float32); gy = PAD[1] + 26 + 18 * ease(np.clip((tm - .35) / (T1 - .35), 0, 1)) - 74 * np.clip((x - PAD[0]) / 300, 0, 1); cv2.ellipse(g, (int(x - BOX[0]), int(min(gy, 846))), (int(w * (.36 + .06 * hgt)), int(w * .10)), 0, 0, 360, 1, -1, cv2.LINE_AA); over(d, np.float32([.10, .05, .05]), cv2.GaussianBlur(g, (0, 0), 4 + 7 * hgt) * (.42 - .26 * hgt) * f)
     k = np.clip((tm - 1.5) / .5, 0, 1) * (1 - np.clip((tm - T2 + .5) / .5, 0, 1)); k *= np.clip(1 + np.sin(th) / .22, 0, 1) if tm > T1 else 1
     L = lamp(x, y, w, LEANX[n], LEANY[n], YAW[n])
     if k > 0: beam(d, L, th, k, tm)
@@ -55,5 +55,5 @@ if __name__ == '__main__':
     cv2.setNumThreads(1); light(ROOF, 'firstin-s-cone-roof.webp'); light(GND, 'firstin-s-cone-gnd.webp')
     with mp.Pool(4) as po: hv = po.map(hover, range(NH), 4); fr = po.map(frame, range(NF), 6)
     hv[0].save(OUT + 'firstin-s-hover.webp', save_all=True, append_images=hv[1:], duration=40, loop=0, quality=78, method=2)
-    fr[0].save(OUT + 'firstin-s-orbit5.webp', save_all=True, append_images=fr[1:], duration=40, loop=1, quality=58, method=1, minimize_size=False)
+    fr[0].save(OUT + 'firstin-s-orbit6.webp', save_all=True, append_images=fr[1:], duration=40, loop=1, quality=58, method=1, minimize_size=False)
     print(len(fr))

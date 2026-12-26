@@ -685,13 +685,13 @@ def _plates_move(shot, n):
         e += tagat(FX0 - 120 + wx, wy, '3층 화재', RED_, side='r', step=n, delay=12.2) + tagat(FX0 - 120 + vx, vy, '4층 구조대상자', OR, side='r', step=n, delay=12.8)
         return e
     if shot == 'declare':
-        P, Tk, sl = (1140, 870), (1690, 770), -.24
+        P, Tk, sl = (1212, 853), (1730, 760), -.24
         e = [splate('street')]
         e += [spr('tank-c', *Tk, frm=along(Tk, 900, sl), delay=1.4, dur=4.4, ease='out'),
               spr('pump-c', *P, frm=along(P, 1150, sl), delay=.4, dur=4.4, ease='out', sfx='siren', sfxVol=.45, sfxDur=5.4), front('street')]
         # 클릭 1: 하차 — 진압대원 · 지휘관이 걸어 나오고, A · B방면 모서리 길가에 임시의료소와 구급차가 자리 잡는다
         e += [rear(1140, 1015, step=1, delay=.4, anim='fade', dur=.7), rear(1222, 1000, step=1, delay=.9, anim='fade', dur=.7), chief(1475, 905, False, step=1, delay=.4, anim='fade', dur=.7)]
-        e += [oimg('s-tent-d.png', 752 - 131, 926 - 91, 262, 182, step=1, delay=3.0, anim='drop', dur=.7), spr('amb2', 470, 1004, step=1, delay=3.8, anim='fade', dur=.7)]
+        e += [oimg('s-tent3-dl.png', 617, 728, 394.8, 394.8, step=1, delay=3.0, anim='fade', dur=.8), dict(oimg('s-amb3-dl.png', 285, 880, 370, 289.5, step=1, delay=3.8, anim='fade', dur=.7), fx=[{'t': 'beacon', 'x': round((40 + lx) / 370 * 100, 1), 'y': round((10 + ly) / 289.5 * 100, 1), 'r': round(r_ / 370 * 100, 1), 'c': c_, 'a': a_, 's': 1, 'd': round(.62 + .62 * q_, 2)} for q_, (lx, ly) in enumerate(((78, 82), (205, 58))) for r_, c_, a_ in ((290, 'red', .8), (84, 'red', 1), (32, 'white', 1))])]      # 바퀴 · 발판이 온전한 구급차와 3D 천막(cut/r16_med.py)
         e += otag(1475, 815, '현장지휘관', step=1, delay=2.8, exit=2) + otag(690, 836, '임시의료소 · 구급차', '#5C7CA8', step=1, delay=4.3)
         e += [splate('cmd', 2)] + ptag(69.7, 71, '지휘권 선언', OR, step=2, delay=.8)
         return e
@@ -748,7 +748,7 @@ def _plates_move(shot, n):
         d2 = splate('deploy2', 5)
         return ([splate('deploy')] + otag(1311, 802, '현장지휘관', side='l', exit=1) + ptag(63.4, 39, '발화층(3층)', RED_, side='l', step=1, exit=2) + ptag(62.6, 27.5, '직상층(4층)', OR, side='l', step=1, delay=.3, exit=2)
                 + [zone(1350, 720, 330, 130, '217,52,43', step=2, exit=4), zone(1085, 1000, 210, 78, '240,134,58', step=2, delay=.35, exit=4), zone(2395, 610, 232, 112, GB, step=2, delay=.7, exit=4)]
-                + [strip('en12-d', 116, (-150, 966), (387, 811), step=2, delay=.2, dur=2.9, walkT=.2, flip=True, vanish=True, exit=4), strip('en12-d', 116, (-70, 966), (455, 819), step=2, delay=.2, dur=2.9, walkT=.2, flip=True, vanish=True, exit=4)]      # 길 왼쪽에서 걸어와 선다
+                + [strip('en12-d', 116, [(-150, 990), (215, 902)], (387, 811), step=2, delay=.2, dur=2.9, walkT=.2, flip=True, vanish=True, exit=4), strip('en12-d', 116, [(-70, 990), (290, 908)], (455, 819), step=2, delay=.2, dur=2.9, walkT=.2, flip=True, vanish=True, exit=4)]      # 길 왼쪽에서 의료소 앞을 돌아 걸어와 선다
                 + [rear(1040, 940, step=2, delay=3.0, dur=.3, anim='fade', exit=4), rear(1130, 948, step=2, delay=3.0, dur=.3, anim='fade', exit=4)]
                 + opin(1210, 690, 'n1', '위험구역', RED_, side='l', step=2, exit=4) + opin(1085, 850, 'n2', '직전대기', OR, side='l', step=2, delay=2.4, exit=4)
                 + opin(2395, 580, 'n3', '자원대기소', TEAL, side='l', step=2, delay=1.2, exit=3) + [late, front('deploy', step=3, exit=4, exitAnim='fade')] + otag(2380, 420, '후착 펌프차 — 대기 1단계', TEAL, step=3, delay=2.8, exit=4)
@@ -786,15 +786,15 @@ def _plates_move(shot, n):
         # 클릭 1: 드론이 이착륙장에서 떠올라 건물을 한 바퀴 돌고(약 8초), 옥상 높이에 멈춰 조명으로 옥상을 비춘다 → 지휘관 앞 화면에 옥상의 구조대상자가 보인다
         # 클릭 2: 조명이 건물 앞을 비추고 외장재 · 유리가 떨어져 부서진다. 클릭 3: 진입 금지 구역, 그 자리의 대원이 물러난다
         LT = 12.0
-        orb = oimg('s-orbit5.webp', 731.25, 0, 1137.5, 1075, step=1, delay=.4, dur=.3, exit=2)
+        orb = oimg('s-orbit6.webp', 731.25, 0, 1137.5, 1075, step=1, delay=.4, dur=.3, exit=2)
         man = oimg('s-roofman2.png', 1202, 62, 102, 142, step=1, delay=LT, anim='fade')
         G1, G2 = (1085, 812), (1145, 818); C38 = (1262, 885)
         cx, cy = 1050, 800
         away = []      # 진입 금지 구역의 대원 2명은 화면 밖으로 물러난다(빈 구역이 뜻을 보여 준다)
-        return ([splate('entry')] + spot('entry', step=2, dur=.6)[:1] + [oimg('s-lz2-d.png', 790, 902, 440, 184.6), oimg('s-lit-roof.webp', 1000, 0, 600, 240, step=1, delay=LT - .4, dur=.8), man]
+        return ([splate('entry')] + spot('entry', step=2, dur=.6)[:1] + [oimg('s-lz4-d.png', 790, 902, 440, 184.6), oimg('s-lit-roof.webp', 1000, 0, 600, 240, step=1, delay=LT - .4, dur=.8), man]
                 + [chief(*C38)] + otag(C38[0] + 34, C38[1] - 72, '현장지휘관', side='r', exit=1)
                 + [rear(*G1, step=0, exit=3), rear(*G2, step=0, exit=3)]
-                + otag(1140, 905, '드론 조종자', TEAL, side='l', step=1, delay=1.7, exit=2) + otag(1251, 78, '옥상 구조대상자 1명', OR, step=1, delay=LT + .8, exit=2)
+                + otag(1128, 1040, '드론 조종자', TEAL, side='r', step=1, delay=1.7, exit=2) + otag(1251, 78, '옥상 구조대상자 1명', OR, step=1, delay=LT + .8, exit=2)
                 + [orb, oimg('s-hover.webp', 756.25, 0, 300, 187.5, step=1, delay=13.25, dur=.3, exit=2), oimg('s-cone-roof.webp', 731.25, 0, 1137.5, 1075, step=1, delay=LT - .4, dur=.7, exit=2)] + spot('entry', step=2, dur=.4)[1:]
                 + [monitor(1400, 972, step=1, delay=.3, dur=.3)] + lens('s-view360.webp', 960, 40, 470, 316, '드론 영상 — 360도 · 옥상층', to=pp(1478 / 19.2, 768 / 10.8), step=1, delay=.3, exit=2)
                 + [oimg('s-debris.webp', 850, 368, 420, 560, step=2, delay=.5, dur=.1)] + otag(1010, 560, '낙하물 — 외장재 · 유리', RED_, side='l', step=2, delay=.2, exit=3)
@@ -1093,7 +1093,9 @@ SL.append(slide('cover', [
     # (흐린 지휘관을 밝히던 빛은 지휘관 조각을 새로 세우며 뺐다)
     # 투입 직전 구조대원 2명(2026-12-26 사용자 요청): 한 명은 무전하며 건물을 보고 서 있고, 한 명은 왼쪽에서 뛰어 들어와 지휘관 옆에 선다
     dict(img('s-rescue-back-cd.png', 988, 744, 141, 285, fit='fill', anim='fade', dur=.6, delay=.2), src='media/iso/s-rescue-back-cd.png'),
-    strip('rerun12', 325, (-160, 1051), (1189, 1051), flip=True, delay=.5, dur=2.95, walkT=.25),
+    strip('rerun12', 325, (-160, 1051), (1172, 1051), flip=True, delay=.5, dur=2.95, walkT=.25, vanish=True),
+    # 멈추면 지휘관에게 손짓하며 보고 → 돌아서 건물을 올려다보며 살핌 → 불난 곳을 가리킴(2026-12-26 사용자 요청 「현장 위험성 평가하듯이」, cut/r17_talk.py — 앞 3.45초는 뛰어오는 동안이라 가려져 있다)
+    img('s-retalk.webp', 1030, 626, 330, 430, fit='fill', anim='fade', dur=.05, delay=3.5),
     {'id': 'logo', 'type': 'image', 'x': 96, 'y': 70, 'w': 52, 'h': 56, 'src': '../assets/cpr-ifa-emblem.png', 'fit': 'contain', 'px': 50, 'py': 50, 'zoom': 1, 'mask': 'none', 'radius': 0, 'anim': 'fade'},
     T(162, 80, 600, 40, '인천소방학교 지휘역량강화센터', 26, '#FFFFFF', 700, anim='fade'),
     T(96, 300, 700, 44, '선착대장 자격인증 교육', 30, '#FF9A4D', 800, ls=0.04, anim='fade', delay=0.2),
@@ -1101,7 +1103,7 @@ SL.append(slide('cover', [
     S(96, 618, 96, 8, OR, shape='rect', radius=0, anim='wipe', delay=0.6),
     T(96, 652, 720, 120, '출동부터 지휘권 이양까지,<br>13개 지표를 현장 순서대로', 36, '#E6E9F2', 700, lh=1.4, delay=0.7),
     T(96, 930, 700, 40, '대상 선착대장(소방위)　·　120분', 26, '#E6E9F2', 600, anim='fade', delay=0.9),
-    dict(img('s-cmdr-radio-d.webp', 1216, 758, 156, 313, fit='fill', anim='fade', dur=.5, delay=.1), id='covercmdr'),      # 무전하는 지휘관 뒷모습(cut/r7_cover.py)
+    dict(img('s-cmdr-listen.webp', 1181, 718, 282, 350, fit='fill', anim='fade', dur=.5, delay=.1), id='covercmdr'),      # 보고를 듣고 건물을 가리키는 지휘관(고화질 뒷모습, cut/r16_cmdr.py · r17_talk.py)
     # 들것 운반(2026-12-26 사용자 요청 · 미니어처 레퍼런스): 구급대원 2명이 오른쪽에서 걸어 들어와 선다. 환자 발이 가는 쪽(평지 이송). 띠 = cut/r7_carry.py
     dict(img('s-carry8.webp', 1368, 716, 546, 316, fit='fill', anim='path'), path='M 2231.0 874.0 L 1641.0 874.0', ease='linear', walk=True, sheet=8, walkT=.55, delay=.8, dur=4.8),
 ], '[시간] 1분 · 클릭 없음\n장이 열리면 구급대원 2명이 들것으로 환자를 옮기며 오른쪽에서 걸어 들어와 멈춘다(약 6초). 구조대원 1명은 왼쪽에서 뛰어 들어와, 무전하는 구조대원과 나란히 지휘관 옆에 선다(투입 직전).\n표지 그림(사용자가 만든 생성 그림 · 미니어처 그림체)이 천천히 다가오고, 3층 불빛 · 연기 · 경광등이 움직인다: 펌프차와 물탱크차가 화재가 난 4층 빌라 앞에 막 도착한 장면 — 오늘 교육 전체가 이 한 현장을 따라간다.\n"오늘은 실기평가표 13개 지표를, 출동하는 순간부터 지휘권을 넘겨줄 때까지 현장 순서대로 따라가 보겠습니다."\n[출처] 장면은 교육용 가상 장면이다(코드로 그린 3D 모형, 축척 아님). 차량 색 · 대원 복장은 「소방 레퍼런스」 교안 기준.', '1분', '도입', bg={'fill': '#E8EDF3', 'off': True}))
@@ -1679,11 +1681,28 @@ for _s in SL:
 ids = [s['id'] for s in SL]
 assert len(ids) == len(set(ids)), 'dup slide id'
 # 깨진 뒷모습 조각과 등판 「119」만 있던 상황실 그림을 고친 판으로(2026-12-26 사용자 요청, tools/iso-ref/clean.py · evalback.py) — 판 비율 · 발 자리가 같아 주소만 바꾼다
-FIXED = {'media/firstin-g-enroute3-d.jpg': 'media/firstin-g-enroute3-e.jpg', 'media/firstin-s-ffs3-d.png': 'media/iso/s-back-ff-cd.png', 'media/firstin-s-rb0-d.png': 'media/iso/s-back-rit-cd.png', 'media/firstin-s-cmdr2-d.png': 'media/iso/s-back-cmdr-ed.png',
+FIXED = {'media/firstin-g-enroute3-d.jpg': 'media/firstin-g-enroute3-e.jpg', 'media/firstin-s-ffs3-d.png': 'media/iso/s-back-ff-cd.png', 'media/firstin-s-rb0-d.png': 'media/iso/s-back-rit-cd.png', 'media/firstin-s-cmdr2-d.png': 'media/firstin-s-cmdr-hd-d.webp',
          'media/firstin-s-tank-c-dl.png': 'media/firstin-s-tank-e-dl.png', 'media/firstin-s-pump-c-dl.png': 'media/firstin-s-pump-e-dl.png', 'media/firstin-s-lz2-d.png': 'media/iso/s-lz-ed.png', 'media/firstin-g-control2.jpg': 'media/firstin-g-control3.jpg'}
 for _s in deck['slides']:
     for _e in _s['els']:
         if _e.get('src') in FIXED: _e['src'] = FIXED[_e['src']]
+# 구급차 · 임시의료소를 새로 심은 그림 + 움직이는 고화질 지휘관(2026-12-26 사용자 요청 23 · 24쪽, cut/r16_med.py · r17_act.py)
+CMDXY = (1368.0, 992.3, 197.7)      # 지휘관 그림의 바닥 가운데 x · y, 너비(-n- 그림 px)
+def act_box(e):
+    """선 지휘관 조각 → 무전하다 손으로 가리키는 움직이는 조각(같은 키 · 같은 발 자리)"""
+    k = e['h'] / 635; e.update(src='media/firstin-s-cmdr-act-d.webp', x=round(e['x'] - 65 * k, 1), y=round(e['y'] - 60 * k, 1), w=round(560 * k, 1), h=round(695 * k, 1), fit='fill')
+for _i, _s in enumerate(deck['slides']):
+    for _e in _s['els']:
+        _m = re.match(r'media/firstin-g-(.+)-(c6|c7|c8)\.jpg$', str(_e.get('src', '')))
+        if _m:
+            _n = 'media/firstin-g-%s-%s.jpg' % (_m.group(1), {'c6': 'c9', 'c7': 'c10', 'c8': 'c9'}[_m.group(2)])
+            if os.path.exists(os.path.join(ROOT, 'taestep', _n)): _e['src'] = _n
+        if '/firstin-g-cmd-' in str(_e.get('src', '')):
+            _f = '-w-f-' in _e['src']; _k = .683 * 1672 / 1920; gx, gy, gr = (CMDXY[0] * _k - 79 * 1672 / 1920, (CMDXY[1] - 5) * _k + 87 * 1672 / 1920, CMDXY[2] * _k) if _f else CMDXY; gw, gh = (1672, 941) if _f else (2660, 1360)
+            x, y, r_ = gx / gw, gy / gh, gr / gw; W, H, z = _e['w'], _e['h'], _e.get('zoom') or 1
+            if _e.get('fit') == 'cover': sc = max(W / gw, H / gh); iw, ih, qx, qy = gw * sc, gh * sc, _e['px'] / 100, _e['py'] / 100; x, y, r_ = (((W - iw) * qx + x * iw - qx * W) * z + qx * W) / W, (((H - ih) * qy + y * ih - qy * H) * z + qy * H) / H, r_ * iw * z / W
+            if 0 < x < 1.05 and .1 < y < 1.2: _e['fx'] = (_e.get('fx') or []) + [{'t': 'flame', 'x': round(x * 100, 2), 'y': round(y * 100, 2), 'r': round(r_ * 100, 2), 'a': 1, 'src': 'media/firstin-s-cmdr-act-d.webp'}]
+        if _e.get('src') == 'media/firstin-s-cmdr-hd-d.webp' and _i + 1 in (25, 31, 39): act_box(_e)
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 tot = 0
 for s in SL:
