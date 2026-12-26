@@ -1,6 +1,34 @@
 {
  "items": [
   {
+   "src": "media/firstin-g-enroute3-e.jpg",
+   "name": "실기평가표 해설 · 출동 해설 그림(온전한 소방차)"
+  },
+  {
+   "src": "media/firstin-v-povgo-b.mp4",
+   "name": "실기평가표 해설 · 운전실에서 본 출동길(반복 영상 · 하늘 고침)"
+  },
+  {
+   "src": "media/firstin-v-povgo-b.jpg",
+   "name": "실기평가표 해설 · 운전실에서 본 출동길 첫 화면(하늘 고침)"
+  },
+  {
+   "src": "media/firstin-v-povarr-b.mp4",
+   "name": "실기평가표 해설 · 운전실에서 본 현장 도착(지붕 고침)"
+  },
+  {
+   "src": "media/firstin-s-atk-b.webp",
+   "name": "실기평가표 해설 · 1선 펌프 → 관창 호스(이음매 고침)"
+  },
+  {
+   "src": "media/firstin-s-lens-atk-b.webp",
+   "name": "실기평가표 해설 · 방수조 확대(호스 · 지휘관 고침)"
+  },
+  {
+   "src": "media/firstin-s-lens-pump-b.webp",
+   "name": "실기평가표 해설 · 펌프 조작 확대(어깨 고침)"
+  },
+  {
    "src": "media/iso/s-back-cmdr-ed.png",
    "name": "실기평가표 해설 · 지휘관 뒷모습 · 저녁(온전한 판)"
   },
