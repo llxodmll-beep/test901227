@@ -189,6 +189,6 @@ html body .modal .sheet input:focus-visible,html body .modal .sheet textarea:foc
   const seen = new Set(), warm = h => { if (!h || h.startsWith('./') || /^https?:/.test(h) || seen.has(h) || (navigator.connection || {}).saveData) return; seen.add(h); const l = document.createElement('link'); l.rel = 'prefetch'; l.href = h; document.head.appendChild(l); };
   const hot = e => { const a = e.target.closest && e.target.closest('.tsm a, a.tsm-it, a.gate-card, .jv-dk a'); if (a) warm(a.getAttribute('href')); };
   addEventListener('pointerover', hot, { passive: true }); addEventListener('touchstart', hot, { passive: true }); addEventListener('focusin', hot); /* 글쇠(Tab · 화살표)로 고를 때도 미리 받는다 */
-  const go = () => { put(); dress(); };
+  const go = () => { put(); dress(); }; window.TSMenuPut = go; /* access.js 의 gate 가 먼저 부를 수 있다(두 번 불러도 같다) */
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', go); else go();
 })();
