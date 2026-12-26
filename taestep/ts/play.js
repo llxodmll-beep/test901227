@@ -26,7 +26,7 @@
   const S = deck.slides, N = S.length;
   const ch = 'BroadcastChannel' in window && !ALONE ? new BroadcastChannel('taestep:' + id) : null;
   const back = () => { if (ALONE) return; if (EMBED) return parent.postMessage({ type: 'taestep-play-close', slide: cur + 1 }, location.origin); location.href = q.get('from') === 'studio' ? `studio.html?deck=${encodeURIComponent(id)}${location.hash}` : './#slides'; };
-  let cur = -1, step = 0;
+  let cur = -1, step = 0, ended = false;
 
   /* ---------- PDF 인쇄 ---------- */
   if (q.get('print')) {
@@ -136,14 +136,58 @@
   })();
   const fitAll = () => els.forEach(TS.fit);
   fitAll(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
-  const scale = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(${(innerWidth - 1920 * k) / 2}px, ${(innerHeight - 1080 * k) / 2}px) scale(${k})`; };
+  /* ---------- 휴대폰 세로 「읽기 보기」(2026-12-26) ----------
+     세로로 들면 장이 폭 390px 로 줄어 24 크기 글씨가 5px 이 된다. 교안에 portrait: 'read' 가 있으면 위에는 그림, 아래에는 지금 나와 있는 글을 휴대폰 글씨로 다시 보여 준다.
+     글은 장의 요소에서 그때그때 뽑으므로 교안을 고치면 함께 바뀐다. 장의 pv = 세로에서 보여 줄 그림 폭(오른쪽 글 판을 뺀다), 요소의 rd: 0 = 읽기 글에서 뺀다, rk = 읽는 차례(음수는 앞, 양수는 뒤). */
+  const RD = (() => {
+    if (deck.portrait !== 'read' || EMBED) return { on: () => false, paint() { }, k: () => 0 };
+    const mq = matchMedia('(orientation: portrait) and (max-width: 760px)'); let box = null, list = null, sig = '';
+    const seen = e => !e.hide && e.rd !== 0 && (+e.step || 0) <= step && !(+e.exit && step >= +e.exit) && !(+e.rdx && step >= +e.rdx);
+    const plain = h => { const t = document.createElement('template'); t.innerHTML = String(h || '').replace(/<br\s*\/?>/gi, ' '); return t.content.textContent.replace(/\s+/g, ' ').trim(); };
+    const texts = () => (S[cur].els || []).filter(e => (e.type === 'text' || e.type === 'shape') && seen(e)).map(e => ({ e, t: plain(e.html), x: +e.x, y: +e.y, r: +e.x + +e.w, b: +e.y + +e.h, fs: +e.fs || 30 })).filter(o => o.t && !/^(그림:|[✕✓×→+]$)/.test(o.t));
+    /* 한 줄에 놓인 짧은 것은 옆 글에 붙인다 — 「핵심 · 1 · A · 5개」는 앞에, 「7점 · 지표 1개」는 뒤에 */
+    const mid = o => (o.y + o.b) / 2, side = (o, a, d) => a.filter(p => p !== o && !p.gone && !/^\d+\s*[개점분]?$/.test(p.t) && Math.abs(mid(p) - mid(o)) < (/^\d$/.test(o.t) ? 60 : 26) && (d < 0 ? p.x < o.x : p.x > o.x && p.x - o.r < 60)).sort((p, q2) => d * (p.x - q2.x))[0];
+    const join = a => { a.forEach(o => { const m = /핵심$|^[0-9A-F①-⑤]$|^\d+\s*[개점]$|^(호출|응답|송신|복창)$/.test(o.t) && side(o, a, 1);
+      if (o.e.type === 'text' && /^(\d+\s*점?|지표 \d+개)$/.test(o.t) && !(m && m.x < o.r)) { const n = side(o, a, -1); if (n) { (n.suf = n.suf || []).push(o); o.gone = 1; return; } }
+      if (m && !m.pre) { m.pre = o; o.gone = 1; } }); return a.filter(o => !o.gone); };
+    /* 읽는 순서: 단으로 갈라지면 왼쪽 단부터. 단을 가로지르는 넓은 글이 있으면 그 글 위 · 그 글 · 아래로 먼저 나눈다 */
+    const cut = (a, lo, hi, gap) => { const v = [...a].sort((p, q2) => p[lo] - q2[lo]), g = [[v[0]]]; let m = v[0][hi]; v.slice(1).forEach(o => { if (o[lo] > m - gap) g.push([o]); else g[g.length - 1].push(o); m = Math.max(m, o[hi]); }); return g; };
+    const flow = a => { if (a.length < 2) return a; const c = cut(a, 'x', 'r', 2); if (c.length > 1) return c.flatMap(flow);
+      const W = Math.max(...a.map(o => o.r)) - Math.min(...a.map(o => o.x)), big = a.filter(o => o.r - o.x > W * .72).sort((p, q2) => mid(p) - mid(q2)), sm = a.filter(o => !big.includes(o));
+      if (big.length && sm.length > 1 && cut(sm, 'x', 'r', 2).length > 1) { const out = []; let rest = sm; big.forEach(o => { const up = rest.filter(p => mid(p) < mid(o)); rest = rest.filter(p => !up.includes(p)); out.push(...flow(up), o); }); return [...out, ...flow(rest)]; }
+      const w = cut(a, 'y', 'b', 8); if (w.length > 1) return w.flatMap(flow); return a.sort((p, q2) => Math.abs(mid(p) - mid(q2)) < 40 ? p.x - q2.x : mid(p) - mid(q2)); };
+    const rk = a => a.sort((p, q2) => (+p.e.rk || 0) - (+q2.e.rk || 0));
+    const pv = () => +S[cur].pv && !(+S[cur].pvx && step >= +S[cur].pvx) ? +S[cur].pv : 0;
+    const light = c => { const m = /^#([0-9a-f]{6})$/i.exec(c || ''); if (!m) return ''; const n = parseInt(m[1], 16); return .3 * (n >> 16) + .59 * (n >> 8 & 255) + .11 * (n & 255) > 135 ? c : ''; };
+    const line = o => { const d = document.createElement('div'); const now = step > 0 && +o.e.step === step; d.className = 'rd-l' + (o.fs >= 44 ? ' h' : o.fs >= 33 ? ' b' : '') + (/^(출처|노트)/.test(o.t) ? ' s' : '') + (o.tag ? ' t' : '') + (now ? ' now' : ''); const c = light(o.e.color); if (c) d.style.color = c;
+      const t = document.createElement('template'); t.innerHTML = String(o.e.html || '').replace(/<br\s*\/?>/gi, (o.fs >= 44 ? o.t.length <= 14 : o.t.length <= 26 && !/[\d·=]/.test(o.t)) ? ' ' : '\n'); (function walk(from, to) { from.childNodes.forEach(n => { if (n.nodeType === 3) to.append(n.textContent); else if (n.nodeType === 1) { const m = document.createElement('span'), cc = light(n.style.color); if (cc) m.style.color = cc; if (/^(B|STRONG)$/.test(n.tagName)) m.style.fontWeight = 800; to.append(m); walk(n, m); } }); })(t.content, d); if (o.pre) { const m = document.createElement('em'); m.className = 'rd-p1'; m.textContent = o.pre.t; d.prepend(m); } (o.suf || []).forEach(q2 => { const m = document.createElement('em'); m.className = 'rd-s1'; m.textContent = q2.t.replace(/^(\d+)$/, '$1점'); d.append(m); }); return d; };
+    function paint() {
+      const on = mq.matches && !ended; document.body.classList.toggle('rd-on', on); if (!on || cur < 0) return;
+      if (!box) { box = document.createElement('section'); box.className = 'play-read'; box.innerHTML = '<div class="rd-list" aria-live="polite"></div><div class="rd-nav"><button type="button" class="rd-p" aria-label="이전">이전</button><span></span><button type="button" class="rd-n" aria-label="다음">다음</button></div>'; document.body.append(box); list = box.firstChild;
+        box.querySelector('.rd-p').onclick = () => prev(); box.querySelector('.rd-n').onclick = () => next();
+        let x0 = 0, y0 = 0; list.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true }); list.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { if (dx < 0) next(); else prev(); } }, { passive: true }); }
+      const last = Math.max(0, ...(S[cur].els || []).map(e => Math.max(+e.step || 0, +e.exit || 0)));
+      box.querySelector('.rd-nav span').innerHTML = `<b>${cur + 1}</b> / ${N}` + (last ? `<i>클릭 ${step} / ${last}</i>` : '');
+      const key = cur + ':' + step; if (key === sig) return; const same = sig.split(':')[0] === '' + cur; sig = key;
+      const P = pv(), every = texts(), tags = every.filter(o => o.e.rd === 't'), all = every.filter(o => o.e.rd !== 't'); tags.forEach(o => { o.tag = 1; }); let a = all;
+      if (P) { const R = join(all.filter(o => o.x >= P)), L = join(all.filter(o => o.x < P)), H = L.filter(o => o.y < 120 && o.e.type === 'text' && !+o.e.step); a = [...H, ...rk(flow(R)), ...rk(flow(L.filter(o => !H.includes(o))))]; }
+      else { const top = all.filter(o => o.y < 190 && (o.x < 700 || o.y < 130) && !+o.e.step), rest = join(all.filter(o => !top.includes(o))); a = [...top.sort((p, q2) => (p.x > 700) - (q2.x > 700) || p.y - q2.y), ...rk(flow(rest))]; }
+      a.push(...tags.filter(o => !a.some(p => p.t === o.t))); if (!a.length) a = [{ e: { html: TS.E(deck.title) }, t: deck.title, fs: 44 }, { e: { html: TS.E(deck.subtitle || '') }, t: ' ', fs: 28 }];
+            a = a.filter((o, i) => !i || o.t !== a[i - 1].t); list.replaceChildren(...a.map(line)); if (!list.querySelector('.rd-l:not(.now)')) list.querySelectorAll('.now').forEach(x => x.classList.remove('now')); if (!same) list.scrollTop = 0;
+      const n1 = list.querySelector('.now'); if (n1) requestAnimationFrame(() => list.scrollTo({ top: Math.max(0, n1.offsetTop - list.offsetTop - 14), behavior: motion ? 'smooth' : 'auto' }));
+      scale();
+    }
+    mq.addEventListener('change', () => { sig = ''; paint(); scale(); });
+    return { on: () => mq.matches && !ended, paint, k: () => cur >= 0 && pv() || 1920 };
+  })();
+  const scale = () => { if (RD.on()) { const k = innerWidth / RD.k(), h = 1080 * k; stage.style.transform = `translate(0px, 0px) scale(${k})`; document.body.style.setProperty('--rd-top', h + 'px'); return; } const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(${(innerWidth - 1920 * k) / 2}px, ${(innerHeight - 1080 * k) / 2}px) scale(${k})`; };
   scale(); addEventListener('resize', scale);
 
   /* 장마다 머문 시간(끝 화면에서 쓴다). 창을 가려 두면 멈춘다 */
-  const TM = new Array(N).fill(0), VS = new Array(N).fill(0); let t0 = Date.now(), ended = false, endEl = null, qa0 = 0, qaSum = 0, qaT = 0, runAt = new Date().toISOString();
+  const TM = new Array(N).fill(0), VS = new Array(N).fill(0); let t0 = Date.now(), endEl = null, qa0 = 0, qaSum = 0, qaT = 0, runAt = new Date().toISOString();
   const tick = () => { const now = Date.now(); if (cur >= 0 && t0 && !ended) TM[cur] += Math.min(now - t0, 36e5); t0 = document.hidden ? 0 : now; };
   document.addEventListener('visibilitychange', tick);
-  const tell = () => { if (ch) ch.postMessage({ type: 'state', cur, step }); };
+  const tell = () => { RD.paint(); if (ch) ch.postMessage({ type: 'state', cur, step }); };
   /* 장 넘김: 앞으로 갈 때는 들어오는 장의 효과, 뒤로 갈 때는 방금 있던 장의 효과를 거꾸로 */
   function show(n, fromBack) {
     if (ended) endClose();
@@ -277,7 +321,7 @@
   bar.addEventListener('click', () => { if (barOn()) showBar(); }, true);
   grip.addEventListener('click', e => { e.stopPropagation(); barOn() ? hideBar() : showBar(); });
   grip.addEventListener('touchend', e => { e.preventDefault(); showBar(); }); // 손잡이는 눌러도 · 그 위에서 밀어 올려도 열린다
-  addEventListener('mousemove', e => { if (e.clientY > innerHeight - 64) showBar(); }); // PC: 마우스를 맨 아래로
+  addEventListener('mousemove', e => { if (e.clientY > innerHeight - 64 && !RD.on()) showBar(); }); // PC: 마우스를 맨 아래로
   /* 쪽 번호(구석) — 켜고 끄기는 막대의 [쪽 번호] */
   const btPg = mk('button', '', '쪽<span> 번호</span>'); btPg.id = 'btPg'; btPg.title = '구석의 쪽 번호 보이기 · 감추기'; const pgSet = on => { B.classList.toggle('pg-off', !on); btPg.classList.toggle('on', on); LSS('taestep:pg', on ? '1' : '0'); };
   btPg.onclick = () => pgSet(B.classList.contains('pg-off')); pgSet(LS('taestep:pg') !== '0');
@@ -319,7 +363,7 @@
   const nameOf = i => { const s = S[i]; let t = String(s.title || '').replace(/[*_]/g, '').replace(/\s+/g, ' ').trim(); if (!t) { const w = document.createTreeWalker(els[i], NodeFilter.SHOW_TEXT), a = []; let k = 0; while (w.nextNode() && k < 60) { const x = w.currentNode.nodeValue.trim(); if (x && !w.currentNode.parentNode.closest('style, script')) { a.push(x); k += x.length; } } t = a.join(' ').replace(/\s+/g, ' '); } return t.length > 30 ? t.slice(0, 30) + '…' : t; };
   const RUNKEY = 'taestep:runs:' + (id || deck.title || '');
   function endOpen() {
-    if (ended) return; tick(); ended = true; clearTimeout(autoT);
+    if (ended) return; tick(); ended = true; RD.paint(); clearTimeout(autoT);
     const el0 = els[cur]; if (el0) el0.querySelectorAll('video').forEach(v => v.pause());
     const total = TM.reduce((a, b) => a + b, 0), live = S.map((s, i) => i).filter(i => !S[i].hidden), seen = live.filter(i => VS[i] > 0).length, goal = (+deck.minutes || 0) * 60000;
     const top = live.filter(i => TM[i] >= 1000).sort((a, b) => TM[b] - TM[a]).slice(0, 3), max = Math.max(1000, ...TM);
