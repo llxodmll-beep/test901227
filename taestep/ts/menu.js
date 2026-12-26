@@ -116,6 +116,7 @@ html body .modal .sheet input:focus-visible,html body .modal .sheet textarea:foc
   /* 메뉴 상징 = 메인과 같은 입체 미니어처(tools/hub-mini/make.py). 그림을 고치면 판 이름(-b, -c)을 올리고 index.html · sw.js 도 함께 바꾼다 */
   const MINI = { home: 'home-s', deck: 'deck-s', drone: 'drone-s', library: 'library-s', skin: 'skins-s', indoor: 'indoor-s', ictc: 'ictc-s', doc: 'doc-s', send: 'send-s', meet: 'note-s' };
   const mini = (k, lazy) => `<img src="ts/art/mini-${MINI[k]}.webp" alt="" width="224" height="224" decoding="async" draggable="false"${lazy ? ' loading="lazy"' : ''}>`;
+  const st6 = document.createElement('style'); st6.textContent = `.tsm-w{margin-left:auto;flex:none;font-size:12.5px;font-weight:700;color:#FFA35F;white-space:nowrap}.tsm-it.tsm-go{background:rgba(255,138,61,.14)}.tsm-it.on.tsm-go{background:#F8F8F6}.tsm-it.on .tsm-w{color:#A84A08}.tsm-go em,.tsm-go .tsm-k{display:none}.tsm a.tsm-go{animation:tsmGo .8s ease-in-out infinite alternate}@keyframes tsmGo{to{opacity:.45}}@media (prefers-reduced-motion:reduce){.tsm a.tsm-go{animation:none;opacity:.6}}`; document.head.appendChild(st6);
   const st5 = document.createElement('style'); st5.textContent = `.tsm img,.tsm-n img{display:block;height:auto;pointer-events:none;-webkit-user-drag:none;user-select:none}
 .tsm a{gap:5px;min-height:32px;padding:0 10px 0 6px}.tsm a i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%}.tsm a i img{width:25px}.tsm a.on i{background:#1D1E20}.tsm a.on i img{width:22px}.tsm-all{min-height:32px}
 .tsm-it{min-height:58px;gap:14px}.tsm-n{position:relative;width:46px;height:46px;border:1px solid rgba(255,255,255,.16);background:radial-gradient(circle at 50% 30%,#34363A,#17181A 72%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}.tsm-n img{width:50px;max-width:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5));transition:scale .2s cubic-bezier(.2,.8,.2,1)}
@@ -163,7 +164,15 @@ html body .modal .sheet input:focus-visible,html body .modal .sheet textarea:foc
   const open = () => { if (!side.isConnected) document.body.appendChild(side); side.hidden = false; side.offsetWidth; side.classList.add('open'); bt.setAttribute('aria-expanded', 'true'); const f = shown().find(a => a.classList.contains('on')) || shown()[0]; more(); /* 아래 안내 줄이 먼저 자리를 잡은 뒤에 지금 화면 칸을 보이게 한다 */ if (f) { f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest' }); } more(); watch(); };
   const shown = () => [...side.querySelectorAll('a.tsm-it')].filter(a => a.offsetParent);
   bt.addEventListener('click', () => side.classList.contains('open') ? shut() : open());
-  side.addEventListener('click', e => { if (e.target.closest('.tsm-dim, .tsm-x')) shut(); else if (e.target.closest('a.tsm-it')) shut(false); });
+  side.addEventListener('click', e => { if (e.target.closest('.tsm-dim, .tsm-x')) shut(); else { const a = e.target.closest('a.tsm-it'); if (a && (a.target || e.ctrlKey || e.metaKey || e.shiftKey)) shut(false); } });
+  /* 누른 메뉴가 열릴 때까지 「여는 중」을 보인다 — 판만 닫히고 옛 화면이 남아 있으면 안 눌린 것처럼 보인다. 새 화면이 뜨면 이 화면과 함께 사라진다 */
+  let gone = 0; const stay = () => { clearTimeout(gone); document.querySelectorAll('.tsm-go').forEach(a => { a.classList.remove('tsm-go'); a.removeAttribute('aria-busy'); const m = a.querySelector('.tsm-w'); if (m) m.remove(); }); };
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('.tsm a, a.tsm-it'); if (!a || a.target || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    stay(); const u = new URL(a.href), h = location; if (u.pathname.replace(/index\.html$/, '') === h.pathname.replace(/index\.html$/, '') && u.search === h.search && (u.hash || u.href === h.href)) { shut(false); return; } /* 같은 화면 안에서 옮기는 것 */
+    a.classList.add('tsm-go'); a.setAttribute('aria-busy', 'true'); const it = a.classList.contains('tsm-it'); if (it) a.insertAdjacentHTML('beforeend', '<span class="tsm-w" role="status">여는 중…</span>');
+    gone = setTimeout(() => { const m = a.querySelector('.tsm-w'); if (m) m.textContent = '다시 누르기'; }, 8000); });
+  addEventListener('beforeunload', e => setTimeout(() => { if (e.defaultPrevented) { stay(); shut(false); } }, 300)); /* 「저장 안 함」 확인에서 머물기를 골랐을 때 */
+  addEventListener('pageshow', stay);
   side.addEventListener('keydown', e => {
     if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); shut(); return; }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
