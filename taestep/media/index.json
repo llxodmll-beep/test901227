@@ -1,6 +1,30 @@
 {
  "items": [
   {
+   "src": "media/iso/s-drone-e.png",
+   "name": "입체 미니어처 조각 · 드론(다시 오린 판)"
+  },
+  {
+   "src": "media/iso/s-cmdr-back2-e.png",
+   "name": "입체 미니어처 조각 · 지휘관 · 무전(다시 오린 판)"
+  },
+  {
+   "src": "media/iso/s-cmdr-back2-ed.png",
+   "name": "입체 미니어처 조각 · 지휘관 · 무전 · 저녁(다시 오린 판)"
+  },
+  {
+   "src": "media/iso/s-lz-ed.png",
+   "name": "입체 미니어처 조각 · 드론 이착륙장 · 저녁(다시 오린 판)"
+  },
+  {
+   "src": "media/iso/s-tank-ed.png",
+   "name": "입체 미니어처 조각 · 물탱크차 · 저녁(다시 오린 판)"
+  },
+  {
+   "src": "media/iso/s-pump-ed.png",
+   "name": "입체 미니어처 조각 · 펌프차 · 저녁(다시 오린 판)"
+  },
+  {
    "src": "media/firstin-g-control3.jpg",
    "name": "실기평가표 해설 · 119종합상황실(등판 소방 119)"
   },
