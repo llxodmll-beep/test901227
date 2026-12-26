@@ -768,15 +768,15 @@ def _plates_move(shot, n):
                 + ptag(66.6, 41, '연소 확대 징후', OR, side='r', step=2, delay=1.6, exit=3)
                 + [zone(cx, cy + 45, 190, 84, '217,52,43', step=3), ring(C38[0], C38[1] - 70, REDC, step=3)] + away + otag(cx, 800, '진입 금지', RED_, step=3, delay=.4))
     if shot == 'radio':
-        C0 = (1327, 850); RC = [((792 - PX0) / PSC, (532 - PY0) / PSC), ((852 - PX0) / PSC, (526 - PY0) / PSC)]; RT = ((822 - PX0) / PSC, (500 - PY0) / PSC)
+        C0 = (1327, 850); RT = ((808 - PX0) / PSC, (500 - PY0) / PSC)
 
         def say(x, y, k, t, col, n):      # 무전 한 마디: 앞 칸 = 네 박자 가운데 무엇인지, 뒤 = 실제 말
             d = round(.5 + 1.7 * n, 2); q = dict(step=1, exit=2); w = round(uw(t) * 25 * .92 + 124)
             return [S(x, y, w, 60, 'rgba(11,17,33,.93)', shape='round', radius=8, stroke=col, sw=2, anim='pop', dur=.4, delay=d, **q), S(x, y, 84, 60, col, shape='round', radius=8, anim='pop', dur=.4, delay=d, **q),
                     T(x, y + 12, 84, 36, k, 26, '#FFFFFF', 800, 'center', ls=-0.02, anim='fade', delay=round(d + .1, 2), **q), T(x + 98, y + 12, w - 108, 36, t, 25, '#FFFFFF', 700, 'left', ls=-0.03, anim='mask', dur=.6, delay=round(d + .2, 2), **q)]
-        # 클릭 1: 문 앞 진압대원 2명과 네 박자(호출 → 응답 → 송신 → 복창)를 주고받는다. 클릭 3: 4층에서 우선순위보고(빨강)가 날아온다
-        return ([splate('cmd')] + spot('cmd') + [oimg('s-roofman2.png', 1202, 62, 102, 142), monitor(1185, 975, live=True)] + ptag(*CMD, '현장지휘관', exit=1)
-                + [rear(*q, sc=.8, step=0, anim='none') for q in RC]
+        # 클릭 1: 문 앞 인도에 선 진압대원 2인 1조(관창 — r6_radiocrew.py)와 네 박자(호출 → 응답 → 송신 → 복창)를 주고받는다. 클릭 3: 4층에서 우선순위보고(빨강)가 날아온다
+        return ([splate('cmd')] + spot('cmd') + [oimg('s-roofman2.png', 1202, 62, 102, 142), monitor(1108, 975, live=True)] + ptag(*CMD, '현장지휘관', exit=1)
+                + [img('s-radiocrew.webp', 744, 504, 240, 148, step=1, anim='fade', dur=.5)]
                 + [sig(a, b, c, step=1, dur=.7, delay=round(.1 + 1.7 * n, 2), exit=2, exitAnim='fade') for n, (a, b, c) in enumerate(((C0, RT, '#2FB4C2'), (RT, C0, OR)) * 2)]
                 + say(960, 742, '호출', '진압1조, 여기 현장지휘관', TEAL, 0) + say(960, 812, '송신', '3층 화점 진압, 2인 1조로 진입하라', TEAL, 2) + say(250, 470, '응답', '여기 진압1조', OR, 1) + say(250, 540, '복창', '3층 화점 진압, 2인 1조 진입', OR, 3)
                 + [ring(C0[0], C0[1], TEALC, r=70, step=2, exit=3)] + tagat(908, 752, '무전 통제 — 지휘관 중심', TEAL, side='r', step=2, exit=3)
