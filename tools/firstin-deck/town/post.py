@@ -4,7 +4,9 @@ import sys, os, json, math, glob, subprocess, shutil
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '../../..')); M = os.path.join(ROOT, 'taestep/media/')
-MODE, D = sys.argv[1], sys.argv[2]; T = sys.argv[3] if len(sys.argv) > 3 else '/tmp/town_' + MODE; shutil.rmtree(T, ignore_errors=True); os.makedirs(T); FT = os.path.join(ROOT, '.claude/skills/bookforge/assets/fonts/Pretendard-%s.ttf')
+MODE, D = sys.argv[1], sys.argv[2]; T = sys.argv[3] if len(sys.argv) > 3 else '/tmp/town_' + MODE; RE = os.environ.get('REUSE') and os.path.exists(T + '/b00001.jpg')  # 글자만 고칠 때: 이미 이은 장면을 다시 쓴다
+if not RE: shutil.rmtree(T, ignore_errors=True); os.makedirs(T)
+FT = os.path.join(ROOT, '.claude/skills/bookforge/assets/fonts/Pretendard-%s.ttf')
 F = lambda s, w='Black': ImageFont.truetype(FT % w, s)
 J = json.load(open('%s/%s.json' % (D, MODE))); n, fps = J['n'], J['fps']; W, H = (1728, 450) if MODE == 'climb' else (1920, 1080)
 OUTN = dict(loop='follow', arr='follow-arr', orb='orbit', climb='climb')[MODE] + (sys.argv[4] if len(sys.argv) > 4 else ''); R = 30
@@ -13,9 +15,9 @@ def ff(*a): r = subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *a]); asse
 # 30장/초로 잇기(반복 영상은 앞뒤를 한 장씩 더 붙여 이음매까지 이어지게)
 seq = list(range(n)); PAD = 3
 if MODE in ('loop', 'orb'): seq = [(i % n) for i in range(-PAD, n + PAD)]
-for k, i in enumerate(seq): os.symlink(os.path.abspath('%s/%s_%04d.jpg' % (D, MODE, i)), '%s/a%04d.jpg' % (T, k))
+for k, i in enumerate(seq if not RE else []): os.symlink(os.path.abspath('%s/%s_%04d.jpg' % (D, MODE, i)), '%s/a%04d.jpg' % (T, k))
 UP = 60 if MODE == 'orb' else R
-ff('-framerate', str(fps), '-i', T + '/a%04d.jpg', '-vf', 'minterpolate=fps=%d:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,scale=%d:%d:flags=lanczos,unsharp=5:5:.55' % (UP, W, H), '-q:v', '2', T + '/b%05d.jpg')
+if not RE: ff('-framerate', str(fps), '-i', T + '/a%04d.jpg', '-vf', 'minterpolate=fps=%d:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,scale=%d:%d:flags=lanczos,unsharp=5:5:.55' % (UP, W, H), '-q:v', '2', T + '/b%05d.jpg')
 B = sorted(glob.glob(T + '/b*.jpg')); k = UP / fps; B = B[int(PAD * k):int((PAD + n) * k)] if MODE in ('loop', 'orb') else B; print('이은 장', len(B))
 NAME = dict(pump='펌프차', tank='물탱크차', amb='구급차')
 def pill(d, x, y, t, col=(255, 164, 92), fs=30, stem=34):
@@ -65,7 +67,7 @@ else:
         d = ImageDraw.Draw(L)
         if i == 1 and st: x, y = proj(f, (-9.6, 1, 1.6)); pill(d, x, y, '골목 전기차', (92, 184, 238), 32, 60)
         # 아래 자막: 지금 방면
-        d.rounded_rectangle((60, 912, 860, 1020), 12, fill=(10, 17, 38, 232)); c = cur; d.rounded_rectangle((60, 912, 236, 1020), 12, fill=COL[c] + (255,)); d.text((148, 966), c + '방면', font=F(46), fill=(255, 255, 255, 255), anchor='mm'); d.text((268, 966), SUB[c] if i < 4 else 'A에서 시계 방향으로 B · C · D', font=F(40, 'Bold'), fill=(255, 255, 255, 255), anchor='lm')
+        c = cur; st_ = SUB[c] if i < 4 else 'A에서 시계 방향으로 B · C · D'; d.rounded_rectangle((60, 912, 268 + F(40, 'Bold').getlength(st_) + 36, 1020), 12, fill=(10, 17, 38, 232)); d.rounded_rectangle((60, 912, 236, 1020), 12, fill=COL[c] + (255,)); d.text((148, 966), c + '방면', font=F(46), fill=(255, 255, 255, 255), anchor='mm'); d.text((268, 966), st_, font=F(40, 'Bold'), fill=(255, 255, 255, 255), anchor='lm')
         # 나침반: 위에서 본 건물 네 면과 드론 자리
         X, Y, S_ = 1706, 858, 74; d.ellipse((X - 178, Y - 178, X + 178, Y + 178), fill=(10, 17, 38, 226), outline=(255, 255, 255, 70), width=2); d.rectangle((X - S_, Y - S_ * .86, X + S_, Y + S_ * .86), fill=(58, 66, 90, 255), outline=(200, 206, 220, 255), width=2)
         for c, (ux, uy) in dict(A=(0, 1), B=(-1, 0), C=(0, -1), D=(1, 0)).items():
