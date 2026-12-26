@@ -1194,6 +1194,8 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .ts-live .ts-slide.is-active .ts-el.walking .w-r, .ts-live .ts-slide.is-active .ts-el[data-walk="always"] .w-r { animation: wk-leg calc(var(--wk) * 2) ease-in-out calc(var(--wk) * -1) infinite; }
 .ts-walk.ts-sheet { overflow: hidden; }
 .ts-walk.ts-sheet > img { position: absolute; left: 0; top: 0; height: 100%; width: calc((var(--n) + 1) * 100%); max-width: none; display: block; }
+/* 걸어와 멈춘 뒤 다른 자세의 조각으로 바뀌는 인물(vanish) */
+.ts-live .ts-el[data-vanish].vanished { opacity: 0 !important; transition: opacity .3s linear; }
 .ts-live .ts-slide.is-active .ts-el.walking .ts-sheet > img, .ts-live .ts-slide.is-active .ts-el[data-walk="always"] .ts-sheet > img { animation: wk-sheet calc(var(--wk) * 2) steps(var(--n)) infinite; }
 @keyframes wk-sheet { from { transform: translateX(calc(-100% / (var(--n) + 1))); } to { transform: translateX(-100%); } }
 @keyframes wk-top { 0%, 50%, 100% { transform: translateY(calc(1.6% * var(--wa, 1))) rotate(calc(1.2deg * var(--wa, 1))); } 25% { transform: translateY(0) rotate(calc(-.8deg * var(--wa, 1))); } 75% { transform: translateY(0) rotate(calc(-.8deg * var(--wa, 1))); } }
