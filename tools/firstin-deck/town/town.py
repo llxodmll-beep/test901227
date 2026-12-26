@@ -208,9 +208,30 @@ def frame(f):
     if MODE == 'arr': r['d'], r['end'] = arrd(t)
     INFO[f] = r
 if F0 < 0: [frame(f) for f in range(N)]; json.dump(dict(n=N, fps=FPS, pos=INFO), open(OUT + '/%s.json' % MODE, 'w')); print('N', N); sys.exit()
+CLEAN = os.environ.get('CLEAN') == '1'; import puff
+if CLEAN: s.view_layers[0].use_pass_z = True; s.view_layers[0].pass_alpha_threshold = .5
+def depth(b):
+    """깊이만 뽑아 가벼운 파일로 바꾸고 큰 파일은 지운다"""
+    import OpenEXR; z = [c.pixels for q in OpenEXR.File(b + '.exr').parts for n, c in q.channels.items() if 'Depth' in n][0]; np.savez_compressed(b + '.npz', z=np.minimum(z, 60000).astype(np.float16)); os.remove(b + '.exr')
 print('build ok', N, flush=True)
 for f in range(F0, min(F1, N), ST):
     if MODE == 'orb' and FPS == 30 and f % 2 and orbpath.speed(f / FPS) < 16: continue      # 느린 구간은 한 장 걸러 그리고 post.py 가 잇는다
     p_ = '%s/%s_%04d.jpg' % (OUT, MODE, f)
     if os.path.exists(p_): continue
-    t0 = time.time(); frame(f); tb = time.time(); s.render.filepath = p_; bpy.ops.render.render(write_still=True); print(f, round(time.time() - t0, 1), round(tb - t0, 1), flush=True)
+    t0 = time.time(); frame(f); tb = time.time()
+    if CLEAN:      # 연기는 빼고 그린다 — 연기는 puff.py 가 깊이(z)를 보고 입체로 얹는다. CROP=1 이면 예전 연기가 있던 자리만 다시 그린다
+        SB[0].hide_render = True
+        b_ = [0, 1, 0, 1]
+        if os.environ.get('CROP'):
+            from bpy_extras.object_utils import world_to_camera_view as wv2
+            q_ = [wv2(s, co, SB[0].matrix_world @ v.co) for v in SB[0].data.vertices] + [wv2(s, co, Vector(c) + Vector((i, j, k)) * g) for c, g in puff.tube() for i in (-1, 1) for j in (-1, 1) for k in (-1, 1)]; b_ = [max(0, min(v.x for v in q_) - .04), min(1, max(v.x for v in q_) + .04), max(0, min(v.y for v in q_) - .04), min(1, max(v.y for v in q_) + .04)]
+            s.render.use_border = True; s.render.use_crop_to_border = False; s.render.border_min_x, s.render.border_max_x, s.render.border_min_y, s.render.border_max_y = b_
+        json.dump(dict(border=b_, loc=list(co.location), rot=[list(v) for v in co.rotation_euler.to_matrix()], lens=co.data.lens), open(p_[:-4] + '.json', 'w'))
+        s.render.filepath = p_; bpy.ops.render.render(); im_ = bpy.data.images['Render Result']; st = s.render.image_settings; ff_ = st.file_format; im_.save_render(p_, scene=s)
+        st.file_format = 'OPEN_EXR_MULTILAYER' if not hasattr(st, 'media_type') else ff_
+        if hasattr(st, 'media_type'): st.media_type = 'MULTI_LAYER_IMAGE'
+        st.file_format = 'OPEN_EXR_MULTILAYER'; st.color_depth = '16'; im_.save_render(p_[:-4] + '.exr', scene=s)
+        if hasattr(st, 'media_type'): st.media_type = 'IMAGE'
+        st.file_format = ff_; depth(p_[:-4])
+    else: s.render.filepath = p_; bpy.ops.render.render(write_still=True)
+    print(f, round(time.time() - t0, 1), round(tb - t0, 1), flush=True)

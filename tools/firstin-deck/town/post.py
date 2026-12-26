@@ -36,8 +36,14 @@ def bloom(b):
 out = 0
 def write(im): global out; im.convert('RGB').save(T + '/c%05d.jpg' % out, quality=95); out += 1
 if MODE in ('loop', 'arr'):
+    sys.path.insert(0, HERE); import puff
+    def smoke(im, b):      # 연기 없이 그린 장(깊이 파일이 있는 장)에는 입체 연기를 얹는다
+        c = b[:-4]
+        if not os.path.exists(c + '.npz'): return im
+        j = json.load(open(c + '.json')); z = cv2.resize(np.load(c + '.npz')['z'].astype(np.float32), im.size, interpolation=cv2.INTER_NEAREST); a = np.asarray(im.convert('RGB'))[..., ::-1]; q = int(c[-4:]) / fps + 9
+        return Image.fromarray(puff.add(puff.soot(a, z, j['loc'], j['rot'], j['lens']), z, j['loc'], j['rot'], j['lens'], q)[..., ::-1])
     for i, b in enumerate(B):
-        im = (bloom(b) if RAW else Image.open(b)).convert('RGBA'); L = Image.new('RGBA', im.size); d = ImageDraw.Draw(L)
+        im = smoke(bloom(b) if RAW else Image.open(b), b).convert('RGBA'); L = Image.new('RGBA', im.size); d = ImageDraw.Draw(L)
         for c in ('pump', 'tank', 'amb'):
             x, y, z = pos(c, min(n - 1.001, i / k) if MODE == 'arr' else i / k)
             if z > 0 and .11 < x < .86 and .06 < y < 1.0: pill(d, x * W, y * H + 6 + (1.25 * 31 / 36 * W * .85 / z if c == 'amb' else 0), NAME[c], (255, 106, 26) if c != 'amb' else (198, 224, 17))
@@ -61,12 +67,21 @@ else:
         if a < 1: q_.putalpha(q_.getchannel('A').point(lambda v: int(v * a)))
         return q_
     dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); gx, gy = np.meshgrid(np.arange(1440, dtype=np.float32), np.arange(810, dtype=np.float32)); path = lambda q: '%s/orb_%04d.jpg' % (D, q)
-    def frame(q):      # 느린 구간에서 건너뛴 장은 앞뒤 장의 움직임을 재서 한가운데 장면을 만든다
-        if os.path.exists(path(q)): a = cv2.imread(path(q))
+    import puff; CB = os.environ.get('CLEANDIR')      # 연기 없이 다시 그린 네모 + 깊이(town.py CLEAN=1 CROP=1)
+    def raw(q):
+        a = cv2.imread(path(q))
+        if not CB: return a, None, None
+        c = '%s/orb_%04d' % (CB, q); j = json.load(open(c + '.json')); return puff.merge(a, cv2.imread(c + '.jpg'), j['border']), np.load(c + '.npz')['z'].astype(np.float32), j
+    def frame(q):      # 느린 구간에서 건너뛴 장은 앞뒤 장의 움직임을 재서 한가운데 장면을 만든다. 연기는 그 뒤에 입체로 얹는다
+        if os.path.exists(path(q)): a, z, j = raw(q)
         else:
-            u, v = cv2.imread(path(q - 1)), cv2.imread(path(q + 1)); g = [cv2.cvtColor(z, cv2.COLOR_BGR2GRAY) for z in (u, v)]; f0, f1 = dis.calc(g[0], g[1], None), dis.calc(g[1], g[0], None)
+            (u, zu, ju), (v, zv, jv) = raw(q - 1), raw(q + 1); g = [cv2.cvtColor(z, cv2.COLOR_BGR2GRAY) for z in (u, v)]; f0, f1 = dis.calc(g[0], g[1], None), dis.calc(g[1], g[0], None)
             a = cv2.addWeighted(cv2.remap(u, gx - f0[..., 0] / 2, gy - f0[..., 1] / 2, 1, borderMode=cv2.BORDER_REPLICATE), .5, cv2.remap(v, gx - f1[..., 0] / 2, gy - f1[..., 1] / 2, 1, borderMode=cv2.BORDER_REPLICATE), .5, 0)
-        a = cv2.resize(a, (W, H), interpolation=cv2.INTER_LANCZOS4); a = cv2.addWeighted(a, 1.45, cv2.GaussianBlur(a, (0, 0), 1.3), -.45, 0); return Image.fromarray(a[..., ::-1]).convert('RGBA')
+            if CB:
+                z = np.minimum(cv2.remap(zu, gx - f0[..., 0] / 2, gy - f0[..., 1] / 2, 0, borderMode=cv2.BORDER_REPLICATE), cv2.remap(zv, gx - f1[..., 0] / 2, gy - f1[..., 1] / 2, 0, borderMode=cv2.BORDER_REPLICATE)); Q_ = (np.array(ju['rot']) + np.array(jv['rot'])) / 2; Q_, _r = np.linalg.qr(Q_); Q_ = Q_ * np.sign(np.diag(_r)); j = dict(loc=(np.array(ju['loc']) + np.array(jv['loc'])) / 2, rot=Q_, lens=ju['lens'])
+        a = cv2.resize(a, (W, H), interpolation=cv2.INTER_LANCZOS4); a = cv2.addWeighted(a, 1.45, cv2.GaussianBlur(a, (0, 0), 1.3), -.45, 0)
+        if CB: z = cv2.resize(z, (W, H), interpolation=cv2.INTER_NEAREST); a = puff.add(puff.soot(a, z, j['loc'], j['rot'], j['lens']), z, j['loc'], j['rot'], j['lens'], q / R + 9)
+        return Image.fromarray(a[..., ::-1]).convert('RGBA')
     BARS = {i: bar(i, 1, 0) for i in range(5)}
     for q in range(int(os.environ.get('FROM', 0)), min(n, int(os.environ.get('UPTO', n)))):
         t = q / R; g0 = DEG[q]; im = frame(q); L = Image.new('RGBA', im.size); i = sum(t >= c for c in CH) - 1; cur = K[i % 4]; seen = K[:min(4, i + 1)]
