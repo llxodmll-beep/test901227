@@ -489,6 +489,26 @@ dialog.al-dlg{width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px)
 .al-end{display:flex;align-items:center;gap:8px}.al-msg{flex:1;margin:0;font-size:14px;color:var(--muted);line-height:1.5}.al-msg.bad{color:var(--bad)}
 @media (max-width:860px){#alBody{gap:22px}.al-hero{aspect-ratio:3/2}.al-cap{padding:56px 16px 16px}.al-cap b{font-size:19px}.al-row{--h:94px;gap:4px}.al-f{grid-template-columns:repeat(2,minmax(0,1fr))}.al-nav{width:44px;height:44px}.al-nav.p{left:8px}.al-nav.n{right:8px}.al-info{padding-inline:16px}.al-info>div:first-child{flex-basis:100%}.al-info .btn{padding-inline:10px}}
 @media (max-height:520px){.al-hero{max-height:78vh}.al-info{padding-block:8px;flex-wrap:nowrap}.al-info>div:first-child{flex:1 1 0}.al-info .row{flex-wrap:nowrap}.al-info p{display:none}.al-info b{font-size:15px}}
+@media (min-width:701px){table.grid th.k-org{min-width:216px}table.grid th.k-item{min-width:200px}.form label.w2{grid-column:span 2}}
+/* 휴대전화: 입력 표는 줄마다 카드 — 옆으로 밀지 않고 소속 · 상태 · 비고까지 한눈에 */
+@media (max-width:700px){
+ section.card>h3{flex-wrap:wrap;gap:2px 10px}section.card>h3 small{min-width:0}
+ .pill{white-space:normal}.facts>div:last-child:nth-child(odd){grid-column:1/-1}
+ table.schk td{padding-inline:12px}
+ section.card>h3 small{word-break:keep-all;text-wrap:wrap}
+ .tbl-wrap:has(>table.grid){border:0;border-radius:0;overflow:visible}
+ table.grid,table.grid tbody{display:block}table.grid thead{display:none}
+ table.grid tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:0 8px;padding:8px 10px;margin-bottom:8px;border:1px solid var(--line);border-radius:8px}
+ table.grid tr.open{border-left:3px solid var(--warn)}table.grid tr.alert{border-left:3px solid var(--bad)}
+ table.grid tr.open td:first-child,table.grid tr.alert td:first-child{box-shadow:none}
+ table.grid td{display:flex;align-items:center;gap:6px;min-width:0;padding:0;border:0}
+ table.grid td.wcell,table.grid td.empty{grid-column:1/-1}table.grid td.empty{display:block;padding:14px 6px}
+ table.grid td[data-l]::before{content:attr(data-l);flex:none;width:56px;font-size:13px;line-height:1.3;color:var(--muted)}
+ table.grid td>input,table.grid td>select,table.grid td>textarea{flex:1;min-width:0;width:auto;padding-inline:4px}
+ table.grid td>textarea{field-sizing:content;resize:none}
+ table.grid td:first-child>*{font-weight:700}
+ table.grid td.dx{grid-column:2;justify-content:flex-end}
+}
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
@@ -816,15 +836,17 @@ function cell(r,c,attr){
     default:return `<input type="text" ${attr} ${al}${EDIT?'':' disabled'} class="${miss}" value="${esc(v)}">`;
   }
 }
+// 휴대전화 카드 보기에서 한 줄을 다 쓰는 칸: 날짜 · 긴 글
+const wideCell=(r,c)=>c.t==='d'||String(r[c.k]??'').length>(c.t==='s'?6:5);
 function table(path,{filter}={}){
   const {list,cols}=resolveList(path);
   const rows=list.map((r,i)=>[r,i]).filter(([r])=>(!filter||filter(r))&&(!onlyOpen||check(r,cols).open));
-  const body=rows.map(([r,i])=>{const ck=check(r,cols);return `<tr class="${ck.alerts.length?'alert':ck.open?'open':''}">${cols.map(c=>`<td>${cell(r,c,`data-i="${i}" data-k="${c.k}"`)}</td>`).join('')}<td><button class="x" data-act="del" data-path="${path}" data-admin data-i="${i}">삭제</button></td></tr>`}).join('');
-  return `<div class="tbl-wrap"><table class="grid" data-path="${path}"><thead><tr>${cols.map(c=>`<th class="w-${c.t}">${esc(c.l)}${c.req?'<span class="req" aria-label="필수">*</span>':''}</th>`).join('')}<th></th></tr></thead>
+  const body=rows.map(([r,i])=>{const ck=check(r,cols);return `<tr class="${ck.alerts.length?'alert':ck.open?'open':''}">${cols.map(c=>`<td data-l="${esc(c.l)}"${wideCell(r,c)?' class="wcell"':''}>${cell(r,c,`data-i="${i}" data-k="${c.k}"`)}</td>`).join('')}<td class="dx"><button class="x" data-act="del" data-path="${path}" data-admin data-i="${i}">삭제</button></td></tr>`}).join('');
+  return `<div class="tbl-wrap"><table class="grid" data-path="${path}"><thead><tr>${cols.map(c=>`<th class="w-${c.t} k-${c.k}">${esc(c.l)}${c.req?'<span class="req" aria-label="필수">*</span>':''}</th>`).join('')}<th></th></tr></thead>
   <tbody>${body||`<tr><td colspan="${cols.length+1}" class="empty">${onlyOpen&&list.length?`입력된 ${list.length}건은 모두 빠진 곳 없이 채워져 있습니다. 지금은 ‘미완료·확인 필요만 보기’가 켜져 있어 보이지 않습니다. <button class="btn sm" data-act="showAll" style="margin-left:6px">전체 ${list.length}건 보기</button>`:(EDIT?'아직 항목이 없습니다. ‘행 추가’로 입력을 시작하세요.':'아직 입력된 항목이 없습니다.')}</td></tr>`}</tbody></table></div>
   <div class="tbl-foot"><button class="btn" data-act="add" data-path="${path}" data-admin>+ 행 추가</button><span class="muted">${list.length}건${onlyOpen?` 중 ${rows.length}건 표시`:''}</span></div>`;
 }
-const form=(f,obj,cols,wide)=>`<div class="form">${cols.map(c=>`<label class="${wide||c.t==='a'?'wide':''}">${esc(c.l)}${c.req?'<span class="req">*</span>':''}${cell(obj,c,`data-f="${f}" data-k="${c.k}"`)}</label>`).join('')}</div>`;
+const form=(f,obj,cols,wide)=>`<div class="form">${cols.map(c=>`<label class="${wide||c.t==='a'?'wide':c.t==='t'&&String(obj[c.k]??'').length>14?'w2':''}">${esc(c.l)}${c.req?'<span class="req">*</span>':''}${cell(obj,c,`data-f="${f}" data-k="${c.k}"`)}</label>`).join('')}</div>`;
 
 // ---------- 화면 ----------
 let route='dashboard',tab='overview',ui={},dashF='누락·확인 필요',dashAll=false,dashTab='edu';
