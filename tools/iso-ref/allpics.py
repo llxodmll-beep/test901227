@@ -35,7 +35,7 @@ NEW2 = [("firstin-s-pump-side.png", "펌프차 · 옆"), ("firstin-s-cmdr-hd2-d.
         ("iso/s-carry-1.png", "들것 운반"), ("iso/mci-place-soft.webp", "버스 사고 · 부드러운 끝"), ("firstin-v-follow-arr.jpg", "차량 도착 · 따라가기"), ("firstin-v-orbit.jpg", "드론 한 바퀴 · A방면")]
 ICON = [("tongje-icp-icon-%d.png" % (i + 1), n) for i, n in enumerate(["상황조사반", "현장지휘반", "안전관리반", "구급지휘반", "통신지원반", "자원지원반", "급수관리반"])] + [("tongje-icp-star.png", "별 · 노랑"), ("tongje-icp-star-b.png", "별 · 주황"), ("tongje-ic-30.png", "펌프차"), ("tongje-ic-29.png", "구급차"), ("iso/s-amb3d-e.png", "구급차 · 흰색")]
 MENU = [("deck", "교안"), ("drone", "드론"), ("doc", "문서"), ("indoor", "지도"), ("ictc", "센터"), ("send", "전송"), ("library", "자료실"), ("note", "회의"), ("skins", "스킨"), ("home", "홈")]
-VID = [("firstin-cover.mp4", 5), ("firstin-cover-c.mp4", 5), ("firstin-cover-d.mp4", 5), ("mbrief/opening-icc-fire.mp4", 7), ("firstin-v-povgo-b.mp4", 1), ("firstin-v-povarr-b.mp4", 6)]
+VID = [("firstin-cover.mp4", 5), ("firstin-cover-c.mp4", 5), ("firstin-cover-d.mp4", 5), ("mbrief/opening-icc-fire.mp4", 7), ("mbrief/opening-icc-action-j.mp4", 8), ("firstin-cover-e.mp4", 8), ("firstin-v-follow-b.mp4", 1), ("firstin-v-follow-arr-b.mp4", 11), ("firstin-v-orbit-d.mp4", 0.2), ("firstin-v-povgo-b.mp4", 1), ("firstin-v-povarr-b.mp4", 6)]
 def t(src, ext=None):
     b = os.path.basename(src); n, e = b.rsplit(".", 1); return "media/iso/t-" + n + "." + (ext or ("jpg" if e == "jpg" else "webp"))
 def one(a):
