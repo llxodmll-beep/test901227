@@ -879,10 +879,8 @@ def _plates_move(shot, n):
         st = dict(step=1, anim='fade', delay=1.0, exit=2); sti = dict(st, sc=ZSC, inside=True)
         gx, gy = pp(*[v / d for v, d in zip(zz(1285, 312), (19.2, 10.8))])
         inside = [glowat(gx, gy, 260, 112, step=1, delay=1.0, exit=2), crew(*zz(R1[0], R1[1] - ZFH), name='re0', **sti), crew(*zz(R2[0], R2[1] - ZFH), name='re0', **sti), zteam(**st), zjet(**dict(st, delay=1.6))]
-        T1, T2 = (1215, 815), (1290, 800)
-        r1 = rear(*T1, name='rb0', step=2, delay=3.7, anim='fade', dur=.3); r2 = rear(*T2, name='rb0', step=2, delay=3.7, anim='fade', dur=.3)
-        # 구급차 · 의료소 뒤쪽 길에서 뛰어온다 — 천막과 구급차 조각을 앞에 한 번 더 놓아 그 뒤로 지나가게 한다(2026-12-26: 천막을 뚫고 지나가던 것)
-        rr = [strip('rerun12', 122, [(-130 + q_ * 62, 905 - q_ * 14), (180 + q_ * 62, 800 - q_ * 14), (440 + q_ * 62, 738 - q_ * 12)], (766 + q_ * 60, 712 - q_ * 12), step=2, delay=.4, dur=3.3, walkT=.17, flip=True, vanish=True, exit=3) for q_ in (0, 1)]
+        # RIT 2명: 접은 복식사다리를 메고 천막 뒤로 뛰어와 → 세우고 → 줄을 당겨 뽑아 올리고 → 지휘관 옆에서 임무대기. 한 그림으로 이어진다(2026-12-26 사용자 요청, cut/r22_ladder.py)
+        rr = [img('s-rit-ladder.webp', 540, 290, 480, 520, fit='fill', step=2, exit=3, anim='none')]
         rr += [oimg('s-tent3-dl.png', 617, 728, 394.8, 394.8, step=2, exit=3, anim='fade', dur=.35), oimg('s-amb3-dl.png', 285, 880, 370, 289.5, step=2, exit=3, anim='fade', dur=.35)]
         dn4 = lambda a: [zz(a[0], a[1] - ZFH)] + zfeet([UP[3], UP[2], UP[1]])
         dn3 = lambda a: [zz(a[0], a[1] - ZFH)] + zfeet([UP[1]])
@@ -894,10 +892,10 @@ def _plates_move(shot, n):
         o2 = dict(step=2, exit=3)
         cx, cy = pp(79, 90)
         return ([splate('entry')] + spot('entry') + [oimg('s-roofman2.png', 1202, 62, 102, 142), monitor(1085, 1012, live=True, exit=1), watch(1196, 1076, exit=1), c1] + inside + ztag(1380, 262, '4층 구조대상자', OR, step=1, delay=1.4, exit=2)
-                + [splate('entry', 2)] + spot('entry', **o2) + rr + [oimg('s-roofman2.png', 1202, 62, 102, 142, **o2), oimg('s-ladder.png', 1420, 408, 110, 350, step=2, delay=.5, anim='rise', dur=.9), r1, r2, monitor(1085, 1012, live=True, **o2), watch(1196, 1076, **o2)]
+                + [splate('entry', 2)] + spot('entry', **o2) + rr + [oimg('s-roofman2.png', 1202, 62, 102, 142, **o2), monitor(1085, 1012, live=True, **o2), watch(1196, 1076, **o2)]
                 + otag(1232, 985, '현장지휘관 — 드론 화면 확인', OR, side='r', exit=1)
-                + otag(1482, 560, '비상탈출로', TEAL, side='r', step=2, delay=1.3, exit=3) + otag(1190, 740, 'RIT — 구조대원 2명', RED_, side='l', step=2, delay=4.0, exit=3)
-                + lens('s-lens-ladder.jpg', 1150, 36, 280, 330, '복식사다리', to=pp(1487 / 19.2, 470 / 10.8), step=2, delay=2.2, exit=3)
+                + otag(1478, 560, '비상탈출로', TEAL, side='r', step=2, delay=8.0, exit=3) + otag(1252, 766, 'RIT — 구조대원 2명', RED_, side='l', step=2, delay=11.2, exit=3)
+                + lens('s-lens-ladder.jpg', 1150, 36, 280, 330, '복식사다리', to=pp(1487 / 19.2, 470 / 10.8), step=2, delay=8.4, exit=3)
                 + [dict(splate('cutz2', 3), src='media/firstin-g-cutz2-n-h-c3.jpg')] + zfire(230, step=3, delay=.6) + [e1, e2, e3, e4] + ztag(1500, 510, '긴급탈출 — 계단으로 철수', RED_, side='r', step=3, delay=.8)
                 + [out3] + spot('resc2', step=3, delay=T3, dur=1.0) + [S(cx - 130, cy - 44, 260, 88, 'rgba(47,180,194,.24)', shape='ellipse', radius=44, stroke='#2FB4C2', sw=5, anim='pop', step=3, delay=round(T3 + .6, 2))]
                 + [strip(n_, 112, (990 + i_ * 14, 742), t_, step=3, delay=round(T3 + .25 + i_ * .12, 2), walkT=.24) for i_, (n_, t_) in enumerate((('en12-d', (955, 792)), ('en12-d', (1003, 808)), ('re12-d', (1046, 794)), ('re12-d', (1088, 806))))]      # 빠져나온 4명이 원 안에 모인다
@@ -1879,7 +1877,9 @@ for _s in SL:
         if _f and (e.get('sheet') or _f.startswith(_LIVE)) and not e.get('idle') and not e.get('vanish'): _n += 1; e.update(idle='breathe', idleP=round(3.3 + _n * .37 % 1.3, 2), idleAt=round(_n * .77 % 2.1, 2))
 # 공기용기는 은색(2026-12-26 사용자 지적 「공기용기가 검정은 없어」): 등에 멘 용기가 검정이던 조각을 은색 판으로(cut/r21_silver.py · r21_run.py). 원래 그림은 그대로 둔다
 _SILVER = {'%s.webp' % n: '%s-v.webp' % n for n in ('en24', 'en24-d', 're24', 're24-d', 'rerun24', 'rescue-in2', 'retalk3', 'atkcrew')}
-_SILVER.update({'en12s.webp': 'en24s-v.webp', 'en12s-d.webp': 'en24s-d-v.webp', 're12s.webp': 're24s-v.webp', 're12s-d.webp': 're24s-d-v.webp', 'team.png': 'team2.png', 'team-d.png': 'team-d2.png', 'lens-atk-b.webp': 'lens-atk-v.webp', 'lens-ladder.jpg': 'lens-ladder2.jpg'})
+_SILVER.update({'en12s.webp': 'en24s-v.webp', 'en12s-d.webp': 'en24s-d-v.webp', 're12s.webp': 're24s-v.webp', 're12s-d.webp': 're24s-d-v.webp', 'team.png': 'team2.png', 'team-d.png': 'team-d2.png', 'lens-atk-b.webp': 'lens-atk-v.webp', 'lens-ladder.jpg': 'lens-ladder3.jpg'})
+# 구조대원 헬멧 = 소방 레퍼런스 150쪽(2026-12-26 사용자 요청, cut/r23_helmet.py)
+_SILVER.update({k: v.replace('-v.webp', '-h.webp') for k, v in _SILVER.items() if k.startswith(('re', 'rescue'))}); _SILVER['aid24.webp'] = 'aid24-h.webp'
 for _s in deck['slides']:
     for e in _s['els']:
         _f = str(e.get('src', '')).split('media/firstin-s-')[-1]
