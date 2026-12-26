@@ -60,18 +60,18 @@ def orbit_bg():
 
 
 def head(kicker, title, right=''):
-    els = [T(96, 56, 1100, 40, kicker, 26, OR, 800, ls=0.04, anim='fade'),
+    els = [T(96, 52, 1100, 44, kicker, 30, OR, 800, ls=0.03, anim='fade'),
            T(96, 98, 1500, 80, title, 54, INK, 800, lh=1.2, ls=-0.02, anim='flap'),
            S(96, 186, 72, 6, OR, shape='rect', radius=0, anim='wipe', delay=0.15)]
     if right:
-        els.append(T(1324, 70, 500, 50, right, 28, SUB, 700, 'right', anim='fade'))
+        els.append(T(1224, 66, 600, 60, right, 32, SUB, 700, 'right', anim='fade'))
     return els
 
 
 def lhead(kicker, title, name, city=False):
     """왼쪽 글 + 오른쪽 전면 현장 그림 장의 머리(제목은 왼쪽 780 폭 안에서 줄바꿈)"""
     return (bleed(name, (56, 32, 840, 1016)) if city else [plate(name, kb='zoom-in')]) + [
-            T(96, 56, 780, 40, kicker, 26, OR, 800, ls=0.04, anim='fade'),
+            T(96, 52, 780, 44, kicker, 30, OR, 800, ls=0.03, anim='fade'),
             T(96, 98, 780, 130, title, 46, INK, 800, lh=1.25, ls=-0.02, anim='flap'),
             S(96, 186, 72, 6, OR, shape='rect', radius=0, anim='wipe', delay=0.15)]
 
@@ -87,7 +87,7 @@ def lband(html, step, y, h=110):
 
 
 def band(html, step, y=930):
-    return S(96, y, 1728, 84, INK, html, 32, '#FFFFFF', radius=14, step=step, anim='wipe')
+    return S(96, y, 1728, 84, INK, html, 38, '#FFFFFF', radius=14, step=step, anim='wipe')
 
 
 def src(html, y=1026):
@@ -232,44 +232,47 @@ def panel(i):
     X, Wd = PXL, PWD
     L, tw = X + 28, Wd - 52
     out = [S(X, 24, Wd, 1032, NAVY, shape='round', radius=14, stroke='rgba(255,255,255,.16)', sw=2, anim='none'),
-           T(L, 42, tw, 36, '%s %s' % (CIRC[i['g'] - 1], GROUPS[i['g'] - 1][1]), 24, '#A9B7D0', 700, ls=-0.03, anim='none')]
+           T(L, 42, tw, 36, '%s %s' % (CIRC[i['g'] - 1], GROUPS[i['g'] - 1][1]), 26, '#C3CEE2', 700, ls=-0.03, anim='none')]
     nm = i['name']
-    nl = max(1, math.ceil(uw(nm) / 12.4))
-    out.append(T(L, 82, tw, nl * 48 + 6, nm, 36, '#FFFFFF', 800, lh=1.32, ls=-0.03, anim='none'))
-    y = 82 + nl * 48 + 14
+    nl = lines_(nm, 39, tw, -.03, 'ExtraBold')
+    out.append(T(L, 82, tw, nl * 52 + 6, nm, 39, '#FFFFFF', 800, lh=1.32, ls=-0.03, anim='none'))
+    y = 82 + nl * 52 + 12
     if i['star']:
-        out.append(S(L, y, 232, 46, OR, '★ 주요행동지표', 25, '#FFFFFF', radius=8, anim='none'))
-    out.append(T(L + (248 if i['star'] else 0), y + 3, 130, 44, '<b style="font-size:36px">%d</b>점' % i['pt'], 25, '#FFB98A', 700, lh=1.1, anim='none'))
+        out.append(S(L, y, 232, 46, OR, '★ 주요행동지표', 28, '#FFFFFF', radius=8, anim='none'))
+    out.append(T(L + (248 if i['star'] else 0), y - 1, 130, 50, '<b style="font-size:42px">%d</b>점' % i['pt'], 28, '#FFB98A', 700, lh=1.1, anim='none'))
     y += 66
     out.append(S(L, y, tw, 2, 'rgba(255,255,255,.20)', shape='rect', radius=0, anim='none'))
     y += 16
-    out.append(T(L, y, tw, 34, '세부지표', 24, '#7ADCE6', 800, anim='none'))
+    out.append(T(L, y, tw, 34, '세부지표', 27, '#7ADCE6', 800, anim='none'))
     y += 42
-    subs = []
-    for sb in i['sub']:
-        tx = sb.replace('<br>', ' ')
-        n = max(1, math.ceil(uw(tx) / 16.6))
-        subs.append((y, n * 35 + 4, tx)); y += n * 35 + 16
+    nk = max(len(q[2]) for q in i['keys']); y00 = y      # 자리가 되는 만큼 크게(30 → 27)
+    for sf in (31, 30, 29, 28, 27, 26):
+        subs = []; y = y00; lh_ = round(sf * 1.36)
+        for sb in i['sub']:
+            tx = sb.replace('<br>', ' ')
+            n = lines_(tx, sf, tw - 20)
+            subs.append((y, n * lh_ + 4, tx)); y += n * lh_ + 15
+        if y + 10 + 52 + nk * 74 < 1046: break
     for k, (si, lab, ws) in enumerate(i['keys']):                 # 지금 말하는 세부지표를 밝힌다
         kw = dict(step=k + 1) if i['shot'] != 'qa' else {}
         if k + 1 < len(i['keys']): kw['exit'] = k + 2
         sy, sh, _ = subs[si]
         out.append(S(X + 12, sy - 6, Wd - 24, sh + 10, 'rgba(232,89,12,.30)', shape='round', radius=8, anim='wipe', dur=.5, **kw))
     for sy, sh, tx in subs:
-        out.append(S(L, sy + 14, 9, 9, '#FF9A4D', shape='ellipse', radius=5, anim='none'))
-        out.append(T(L + 20, sy, tw - 18, sh, tx, 25, '#E9EDF6', 600, lh=1.4, ls=-0.04, anim='none'))
-    ky = max(y + 10, 640)
+        out.append(S(L, sy + round(sf * .5), 10, 10, '#FF9A4D', shape='ellipse', radius=5, anim='none'))
+        out.append(T(L + 20, sy, tw - 18, sh, tx, sf, '#F4F6FB', 650, lh=1.36, ls=-0.04, anim='none'))
+    ky = max(y + 10, 1036 - 52 - nk * 74)
     for k, (si, lab, ws) in enumerate(i['keys']):
         kw = dict(step=k + 1) if i['shot'] != 'qa' else {}
         if k + 1 < len(i['keys']): kw['exit'] = k + 2
-        h = 62 if ky + 46 + 72 * len(ws) < 1040 else 56
-        out.append(T(L, ky, tw, 36, '핵심 단어　<span style="color:#FFFFFF">%s</span>' % lab, 24, '#FF9A4D', 800, ls=-0.03, anim='fade', **kw))
+        h = 64
+        out.append(T(L, ky, tw, 36, '핵심 단어　<span style="color:#FFFFFF">%s</span>' % lab, 27, '#FF9A4D', 800, ls=-0.03, anim='fade', **kw))
         for j, w in enumerate(ws):
-            yy = ky + 46 + j * (h + 10)
+            yy = ky + 50 + j * (h + 10)
             d = round(.25 + .22 * j, 2)
             out.append(S(L, yy, tw, h, 'rgba(255,255,255,.11)', shape='round', radius=8, anim='left', delay=d, dur=.5, **kw))
             out.append(S(L, yy, 7, h, '#FF9A4D', shape='rect', radius=0, anim='left', delay=d, dur=.5, **kw))
-            out.append(T(L + 24, yy + (h - 44) / 2, tw - 34, 44, w, 31, '#FFFFFF', 800, lh=1.4, ls=-0.03, anim='left', delay=d, dur=.5, **kw))
+            out.append(T(L + 24, yy + (h - 50) / 2, tw - 30, 50, w, min(36, int((tw - 34) / uw(w) / .9)), '#FFFFFF', 800, lh=1.4, ls=-0.03, anim='left', delay=d, dur=.5, **kw))
     return out
 
 
@@ -336,8 +339,8 @@ def bleed(name, box):
 
 
 def HL(t):
-    """핵심 낱말 형광펜(글 요소에 emph='mark' 를 함께 준다)"""
-    return '<mark style="background-image:linear-gradient(transparent 58%%,rgba(232,89,12,.85) 58%%,rgba(232,89,12,.85) 94%%,transparent 94%%)">%s</mark>' % t
+    """핵심 낱말 강조(형광펜은 흰 글씨와 대비가 2.5 뿐이라 다른 장과 같은 주황 글씨로 바꿨다 — 2026-12-26 시인성)"""
+    return '<span style="color:#FF9A4D">%s</span>' % t
 
 
 def uw(t):
@@ -346,7 +349,26 @@ def uw(t):
     return sum(.3 if c in ' ·,.' else (1 if ord(c) > 0x2E7F or c in '—→★←' else .6) for c in t)
 
 
-def tagat(X, Y, text, col, w=None, fs=26, side=None, **k):
+_FNT = {}
+def tw_(t, fs, ls=-.04, wt='Bold'):
+    """글 너비(px) — 실제 글꼴로 잰다"""
+    from PIL import ImageFont
+    f = _FNT.setdefault(wt, ImageFont.truetype(os.path.join(ROOT, '.claude/skills/bookforge/assets/fonts/Pretendard-%s.ttf' % wt), 100)); t = re.sub(r'<[^>]+>', '', t)
+    return f.getlength(t) * fs / 100 + ls * fs * len(t)
+
+
+def lines_(t, fs, w, ls=-.04, wt='Bold'):
+    """낱말 단위로 줄을 바꿨을 때의 줄 수"""
+    n = 0
+    for part in re.split(r'<br>', t):
+        cur = ''; n += 1
+        for q in part.split(' '):
+            if cur and tw_(cur + ' ' + q, fs, ls, wt) > w: n += 1; cur = q
+            else: cur = (cur + ' ' + q).strip()
+    return n
+
+
+def tagat(X, Y, text, col, w=None, fs=30, side=None, **k):
     """꼬리표(2026-12-25 새로): 대상 위에 고리 점이 퍼지고, 가는 선이 올라가 짙은 남색 판의 글이 닦이듯 나온다. 판 왼쪽 색 = 뜻(청록 안내 · 주황 핵심 · 빨강 위험)."""
     w = round(uw(text) * fs * .9 + 54)
     d = k.pop('delay', 0)
@@ -356,17 +378,17 @@ def tagat(X, Y, text, col, w=None, fs=26, side=None, **k):
         x0 = X - 52 - w if side == 'l' else X + 52
         return [S(X - 8, Y - 8, 16, 16, col, shape='ellipse', radius=8, stroke='#FFFFFF', sw=3, anim='pop', delay=d, idle='ripple', idleC=rgb, idleP=2.4, **k),
                 S(X - 52 if side == 'l' else X + 8, Y - 1.5, 44, 3, '#FFFFFF', shape='rect', radius=0, anim='fade', delay=round(d + .15, 2), **k),
-                S(x0, Y - 27, w, 54, 'rgba(11,17,33,.90)', shape='round', radius=6, anim='wipe', dur=.45, delay=round(d + .25, 2), **k),
-                S(x0, Y - 27, 8, 54, col, shape='rect', radius=0, anim='fade', delay=round(d + .25, 2), **k),
-                T(x0 + 12, Y - 18, w - 16, 42, text, fs, '#FFFFFF', 800, 'center', lh=1.4, ls=-0.02, anim='mask', dur=.6, delay=round(d + .4, 2), **k)]
+                S(x0, Y - 29, w, 58, 'rgba(11,17,33,.94)', shape='round', radius=6, anim='wipe', dur=.45, delay=round(d + .25, 2), **k),
+                S(x0, Y - 29, 8, 58, col, shape='rect', radius=0, anim='fade', delay=round(d + .25, 2), **k),
+                T(x0 + 12, Y - 21, w - 16, 44, text, fs, '#FFFFFF', 800, 'center', lh=1.4, ls=-0.02, anim='mask', dur=.6, delay=round(d + .4, 2), **k)]
     x0 = X - w / 2
     if X < 1440: x0 = min(max(x0, 24), PXL - 16 - w) if k.pop('clamp', True) else x0
     k.pop('clamp', None)
     return [S(X - 8, Y - 8, 16, 16, col, shape='ellipse', radius=8, stroke='#FFFFFF', sw=3, anim='pop', delay=d, idle='ripple', idleC=rgb, idleP=2.4, **k),
             S(X - 1.5, Y - 44, 3, 36, '#FFFFFF', shape='rect', radius=0, anim='fade', delay=round(d + .15, 2), **k),
-            S(x0, Y - 96, w, 54, 'rgba(11,17,33,.90)', shape='round', radius=6, anim='wipe', dur=.45, delay=round(d + .25, 2), **k),
-            S(x0, Y - 96, 8, 54, col, shape='rect', radius=0, anim='fade', delay=round(d + .25, 2), **k),
-            T(x0 + 12, Y - 87, w - 16, 42, text, fs, '#FFFFFF', 800, 'center', lh=1.4, ls=-0.02, anim='mask', dur=.6, delay=round(d + .4, 2), **k)]
+            S(x0, Y - 100, w, 58, 'rgba(11,17,33,.94)', shape='round', radius=6, anim='wipe', dur=.45, delay=round(d + .25, 2), **k),
+            S(x0, Y - 100, 8, 58, col, shape='rect', radius=0, anim='fade', delay=round(d + .25, 2), **k),
+            T(x0 + 12, Y - 92, w - 16, 44, text, fs, '#FFFFFF', 800, 'center', lh=1.4, ls=-0.02, anim='mask', dur=.6, delay=round(d + .4, 2), **k)]
 
 
 _tagat = tagat
@@ -382,9 +404,9 @@ def tagat(*a, **k):
 
 def pin(X, Y, kind, text, col=TEAL, side='r', h=96, **k):
     """지도 핀(2026-12-26 사용자 요청 — 모션 레퍼런스 A17): 위에서 떨어져 꽂히고 파문이 퍼진 뒤 이름이 나온다. X · Y = 핀 끝(화면 px), kind = 핀 안 그림(fire · person · flag · n1~n3)"""
-    fs = 26; w = round(uw(text) * fs * .9 + 54); d = k.pop('delay', 0); W = round(h * 100 / 124); cy = Y - h * .6; x0 = X + W / 2 + 10 if side == 'r' else X - W / 2 - 10 - w
-    return [S(x0, cy - 27, w, 54, 'rgba(11,17,33,.90)', shape='round', radius=6, anim='wipe', dur=.4, delay=round(d + .6, 2), **k), S(x0, cy - 27, 8, 54, col, shape='rect', radius=0, anim='fade', delay=round(d + .6, 2), **k),
-            T(x0 + 12, cy - 18, w - 16, 42, text, fs, '#FFFFFF', 800, 'center', lh=1.4, ls=-0.02, anim='mask', dur=.5, delay=round(d + .7, 2), **k),
+    fs = 30; w = round(uw(text) * fs * .9 + 54); d = k.pop('delay', 0); W = round(h * 100 / 124); cy = Y - h * .6; x0 = X + W / 2 + 10 if side == 'r' else X - W / 2 - 10 - w
+    return [S(x0, cy - 29, w, 58, 'rgba(11,17,33,.94)', shape='round', radius=6, anim='wipe', dur=.4, delay=round(d + .6, 2), **k), S(x0, cy - 29, 8, 58, col, shape='rect', radius=0, anim='fade', delay=round(d + .6, 2), **k),
+            T(x0 + 12, cy - 21, w - 16, 44, text, fs, '#FFFFFF', 800, 'center', lh=1.4, ls=-0.02, anim='mask', dur=.5, delay=round(d + .7, 2), **k),
             img('s-pin-%s.svg' % kind, X - W / 2, Y - h, W, h, anim='pin', pinC=col, dur=1.0, delay=d, sfx='tick', sfxVol=.4, **k)]
 
 
@@ -542,7 +564,7 @@ def lens(src_, x, y, w, h, cap, to=None, col='#FF9A4D', **k):
     kz = dict(k, anim='zoom', dur=.7, delay=round(d + .1, 2))
     if ao: kz['ao'] = ao
     return o + [S(x - 6, y - 6, w + 12, h + 62, '#0F1830', shape='round', radius=12, stroke='#FFFFFF', sw=3, **kz), img(src_, x, y, w, h, fit='cover', radius=7, **dict(kz, px=k.get('px', 50))),
-                S(x + 8, y + h + 12, 8, 34, col, shape='rect', radius=0, **kz), T(x + 24, y + h + 8, w - 30, 44, cap, 25, '#FFFFFF', 800, lh=1.4, ls=-0.03, **kz)]
+                S(x + 8, y + h + 12, 8, 34, col, shape='rect', radius=0, **kz), T(x + 24, y + h + 6, w - 30, 46, cap, min(30, int((w - 34) / uw(cap) / .92)), '#FFFFFF', 800, lh=1.4, ls=-0.03, **kz)]
 
 
 def spot(tag, **k):
@@ -802,14 +824,14 @@ def _plates_move(shot, n):
     if shot == 'request':
         # 클릭 1: 현장지휘관의 무전이 119종합상황실(왼쪽 위 미니어처)로 간다. 클릭 2: 한 번 더(대응단계 건의) → 요청한 구급차 · 사다리차가 도착한 그림으로 넘어간다
         RX, RY, RW, RH = 30, 34, 340, 199      # 건물(구조대상자 창)을 가리지 않는 크기
-        room = ((RX + RW / 2 - PX0) / PSC, (RY + RH - PY0) / PSC)
+        room = ((RX + RW / 2 - PX0) / PSC, (RY + RH - 62 - PY0) / PSC)
         arr = splate('request', 2); arr.update(delay=2.4, sfx='siren', sfxVol=.3, sfxDur=4)
         box = [S(RX - 6, RY - 6, RW + 12, RH + 62, '#0F1830', shape='round', radius=12, stroke='#FFFFFF', sw=3, anim='fade'), img('g-control2.jpg', RX, RY, RW, RH, fit='cover', radius=7),
-               S(RX + 8, RY + RH + 12, 8, 34, '#2FB4C2', shape='rect', radius=0, anim='fade'), T(RX + 26, RY + RH + 8, RW - 30, 44, '119종합상황실', 26, '#FFFFFF', 800, lh=1.4, anim='fade')]
+               S(RX + 8, RY + RH + 12, 8, 34, '#2FB4C2', shape='rect', radius=0, anim='fade'), T(RX + 26, RY + RH + 8, RW - 30, 44, '119종합상황실', 30, '#FFFFFF', 800, lh=1.4, anim='fade')]
         fr = (CM[0], CM[1] - 70)
         return ([splate('entry')] + cmdr_at('r', exit=2) + [arr] + box
-                + [ring(*fr, TEALC, step=1, exit=2), sig(fr, room, '#2FB4C2', step=1, dur=1.3, exit=2, exitAnim='fade'), sig(fr, room, '#2FB4C2', step=1, dur=1.3, delay=.35, exit=2, exitAnim='fade'), ring(room[0], room[1] - 60, TEALC, r=60, step=1, delay=1.3, exit=2)]
-                + [sig(fr, room, '#FF6A3D', step=2, dur=1.3), sig(fr, room, '#FF6A3D', step=2, dur=1.3, delay=.35), ring(room[0], room[1] - 60, REDC, r=60, step=2, delay=1.3)]
+                + [ring(*fr, TEALC, step=1, exit=2), sig(fr, room, '#2FB4C2', step=1, dur=1.3, exit=2, exitAnim='fade'), sig(fr, room, '#2FB4C2', step=1, dur=1.3, delay=.35, exit=2, exitAnim='fade'), ring(room[0], room[1], TEALC, r=60, step=1, delay=1.3, exit=2)]
+                + [sig(fr, room, '#FF6A3D', step=2, dur=1.3), sig(fr, room, '#FF6A3D', step=2, dur=1.3, delay=.35), ring(room[0], room[1], REDC, r=60, step=2, delay=1.3)]
                 + otag(1030, 850, '구급차 추가 도착', TEAL, step=2, delay=3.6) + otag(2160, 420, '사다리차 도착', OR, step=2, delay=3.9))
     if shot == 'risk':
         # 클릭 1: 드론이 이착륙장에서 떠올라 건물을 한 바퀴 돌고(약 8초), 옥상 높이에 멈춰 조명으로 옥상을 비춘다 → 지휘관 앞 화면에 옥상의 구조대상자가 보인다
@@ -835,14 +857,14 @@ def _plates_move(shot, n):
         C0 = (1327, 850); RT = ((808 - PX0) / PSC, (500 - PY0) / PSC)
 
         def say(x, y, k, t, col, n):      # 무전 한 마디: 앞 칸 = 네 박자 가운데 무엇인지, 뒤 = 실제 말
-            d = round(.5 + 1.7 * n, 2); q = dict(step=1, exit=2); w = round(uw(t) * 25 * .92 + 124)
+            d = round(.5 + 1.7 * n, 2); q = dict(step=1, exit=2); w = round(tw_(t, 29, -.03) + 132); x = min(x, 1444 - w)
             return [S(x, y, w, 60, 'rgba(11,17,33,.93)', shape='round', radius=8, stroke=col, sw=2, anim='pop', dur=.4, delay=d, **q), S(x, y, 84, 60, col, shape='round', radius=8, anim='pop', dur=.4, delay=d, **q),
-                    T(x, y + 12, 84, 36, k, 26, '#FFFFFF', 800, 'center', ls=-0.02, anim='fade', delay=round(d + .1, 2), **q), T(x + 98, y + 12, w - 108, 36, t, 25, '#FFFFFF', 700, 'left', ls=-0.03, anim='mask', dur=.6, delay=round(d + .2, 2), **q)]
+                    T(x, y + 12, 84, 36, k, 26, '#FFFFFF', 800, 'center', ls=-0.02, anim='fade', delay=round(d + .1, 2), **q), T(x + 98, y + 9, w - 100, 42, t, 29, '#FFFFFF', 700, 'left', ls=-0.03, anim='mask', dur=.6, delay=round(d + .2, 2), **q)]
         # 클릭 1: 문 앞 인도에 선 진압대원 2인 1조(관창 — r6_radiocrew.py)와 네 박자(호출 → 응답 → 송신 → 복창)를 주고받는다. 클릭 3: 4층에서 우선순위보고(빨강)가 날아온다
         return ([splate('cmd')] + spot('cmd') + [monitor(1108, 975, live=True)] + ptag(*CMD, '현장지휘관', exit=1)
                 + [img('s-radiocrew.webp', 744, 504, 240, 148, step=1, anim='fade', dur=.5)]
                 + [sig(a, b, c, step=1, dur=.7, delay=round(.1 + 1.7 * n, 2), exit=2, exitAnim='fade') for n, (a, b, c) in enumerate(((C0, RT, '#2FB4C2'), (RT, C0, OR)) * 2)]
-                + say(960, 742, '호출', '진압1조, 여기 현장지휘관', TEAL, 0) + say(960, 812, '송신', '3층 잔불 정리, 2인 1조로 진입하라', TEAL, 2) + say(250, 470, '응답', '여기 진압1조', OR, 1) + say(250, 540, '복창', '3층 잔불 정리, 2인 1조 진입', OR, 3)
+                + say(938, 742, '호출', '진압1조, 여기 현장지휘관', TEAL, 0) + say(938, 812, '송신', '3층 잔불 정리, 2인 1조로 진입하라', TEAL, 2) + say(250, 470, '응답', '여기 진압1조', OR, 1) + say(250, 540, '복창', '3층 잔불 정리, 2인 1조 진입', OR, 3)
                 + [ring(C0[0], C0[1], TEALC, r=70, step=2, exit=3)] + tagat(908, 752, '무전 통제 — 지휘관 중심', TEAL, side='r', step=2, exit=3)
                 + [ring(1255, 325, REDC, step=3), sig((1255, 325), C0, '#FF5A4A', step=3, dur=1.1, delay=.4), ring(C0[0], C0[1], REDC, r=60, step=3, delay=1.5)]
                 + ptag(62.6, 27.5, '우선순위보고', RED_, side='l', step=3))
@@ -959,14 +981,15 @@ def explain_slide(i):
     # 왼쪽 아래: 평가표 세부지표(현장 그림 위에 얹는다)
     subs = [x.replace('<br>', ' ') for x in i['sub']]
     SW = 580
-    lines = [max(1, math.ceil(uw(x) * 27 * .93 / (SW - 28))) for x in subs]
-    sh = sum(lines) * 38 + (len(subs) - 1) * 12
+    sf = 31 if len(subs) <= 3 else 29; lh_ = round(sf * 1.38)
+    lines = [lines_(x, sf, SW - 28, -.02) for x in subs]
+    sh = sum(lines) * lh_ + (len(subs) - 1) * 12
     yy = 884 - sh
-    els.append(S(56, yy - 58, 230, 42, TEAL, '평가표 세부지표', 25, '#FFFFFF', radius=6, anim='wipe', delay=.4))
+    els.append(S(56, yy - 64, 262, 48, TEAL, '평가표 세부지표', 29, '#FFFFFF', radius=6, anim='wipe', delay=.4))
     for q, (x, n) in enumerate(zip(subs, lines)):
-        els.append(S(58, yy + 13, 12, 12, OR, shape='ellipse', radius=6, anim='pop', delay=round(.6 + .15 * q, 2)))
-        els.append(T(84, yy, SW - 28, n * 38 + 4, x, 27, INK, 700, lh=1.4, ls=-0.02, anim='mask', delay=round(.6 + .15 * q, 2)))
-        yy += n * 38 + 12
+        els.append(S(58, yy + round(sf * .5), 12, 12, OR, shape='ellipse', radius=6, anim='pop', delay=round(.6 + .15 * q, 2)))
+        els.append(T(84, yy, SW - 28, n * lh_ + 4, x, sf, INK, 700, lh=1.38, ls=-0.02, anim='mask', delay=round(.6 + .15 * q, 2)))
+        yy += n * lh_ + 12
     # 오른쪽: 핵심 세 가지
     CX, CW = 706, 1118
     y = 232
@@ -974,10 +997,12 @@ def explain_slide(i):
         kw = dict(step=k + 1)
         els.append(S(CX, y, CW, 204, CARD, shape='round', radius=12, stroke=LINE, sw=2, **kw))
         els.append(S(CX, y, 10, 204, [TEAL, BLU, OR][k], shape='rect', radius=0, **kw))
-        els.append(T(CX + 40, y + 20, CW - 74, 54, h, 38, INK, 800, ls=-0.02, **kw))
-        els.append(T(CX + 40, y + 84, CW - 70, 112, b, 30, SUB, 600, lh=1.4, ls=-0.02, **kw))
+        one = '<br>' not in b; bf = next((q for q in (38, 37, 36, 35, 34) if one and lines_(b, q, CW - 78, -.02, 'Bold') == 1), 0)
+        off = 20 if bf else 0; bf = bf or next((q for q in (38, 37, 36, 35, 34, 33, 32) if lines_(b, q, CW - 78, -.02, 'Bold') <= 2), 31)
+        els.append(T(CX + 40, y + 16 + off, CW - 74, 62, h, 44, INK, 800, ls=-0.02, **kw))
+        els.append(T(CX + 40, y + 86 + off * 1.3, CW - 70, 112 - off * 1.3, b, bf, SUB, 600, wrap='balance' if one else None, lh=1.36, ls=-0.02, **kw))
         y += 228
-    els.append(S(96, 916, 1728, 84, OR, ('★ ' if i['star'] else '') + i['band'], 32, '#FFFFFF', radius=12, step=4, anim='wipe', dur=.7))
+    els.append(S(96, 916, 1728, 84, OR, ('★ ' if i['star'] else '') + i['band'], 38, '#FFFFFF', radius=12, step=4, anim='wipe', dur=.7))
     els.append(src('출처: ' + i['src'] + '　·　그림: 교육용 가상 장면(축척 아님)', 1012))
     extra = ''
     if i['shot'] == 'sizeup':
@@ -1003,7 +1028,7 @@ def scorebar(x, y, w, h, cur=None, step=0, labels=True):
         kw = {'step': step} if step else {}
         els.append(S(xx, y, ww - 6, h, GCOL[k] if on else '#CBD3DE', ('<span data-count="%d">%d</span>' % (pt, pt)) if on and ww >= 70 else ('%d' % pt if ww >= 70 else ''), 34 if h >= 70 else (26 if ww >= 70 else 24), '#FFFFFF', shape='round', radius=10, anim='wipe', delay=0.08 * k, **kw))
         if ww < 70:   # 좁은 칸은 숫자가 두 줄로 꺾여서 글을 따로 얹는다
-            els.append(T(xx - 23, y + (h - 34) / 2, ww + 40, 36, '%d' % pt, 24, '#FFFFFF', 700, 'center', anim='fade', delay=0.08 * k + .2, **kw))
+            els.append(T(xx - 23, y + (h - 34) / 2, ww + 40, 36, '%d' % pt, 26, '#FFFFFF', 800, 'center', anim='fade', delay=0.08 * k + .2, **kw))
         if labels:
             els.append(T(xx - 30, y + h + 12, ww + 54, 72, name.replace(', ', ' ·<br>') if ww < 300 else name, 24, INK if on else MUTE, 800 if on else 600, 'center', lh=1.25, ls=-0.03, anim='fade', delay=0.08 * k, **kw))
         xx += ww
@@ -1102,17 +1127,17 @@ def divider(g):
     inds = [i for i in IND if i['g'] == g]
     els = (bleed(DIVP[g - 1], (56, 76, 720, 956)) if DIVP[g - 1] in NSET else [img('g-enroute-f.jpg', 0, 0, 1920, 1080, fit='cover', kb='zoom-in', kbSpeed=.55, kbAmt=.45), shade('left', 0, 0, 1160, 1080)]) + [
            T(96, 110, 200, 130, CIRC[g - 1], 110, GCOL[g - 1], 800, lh=1.1, anim='zoom'),
-           T(226, 150, 600, 44, '평가항목 %d / 5' % g, 28, SUB, 700, ls=0.06, anim='fade'),
+           T(226, 150, 600, 44, '평가항목 %d / 5' % g, 32, SUB, 700, ls=0.06, anim='fade'),
            T(96, 250, 700, 100, name, 68, INK, 800, lh=1.2, ls=-0.03),
            T(96, 356, 700, 54, '배점 <b style="color:%s">%d점</b>　·　지표 <b style="color:%s">%d개</b>%s' % (OR, pt, OR, len(inds), '　·　★ <b style="color:%s">%d개</b>' % (OR, sum(i['star'] for i in inds)) if sum(i['star'] for i in inds) else ''), 32, INK, 700, delay=0.15)]
     y = 440
     for i in inds:
         els.append(S(96, y, 640, 58, 'rgba(255,255,255,.92)', shape='round', radius=10, stroke=LINE, sw=2, anim='left', delay=0.1))
-        els.append(T(120, y + 10, 500, 40, ('<span style="color:%s">★</span> ' % OR if i['star'] else '') + i['name'], 26, INK, 700, ls=-0.03, anim='left', delay=0.1))
-        els.append(T(600, y + 9, 116, 40, '%d점' % i['pt'], 28, OR if i['star'] else SUB, 800, 'right', anim='left', delay=0.1))
+        els.append(T(120, y + 8, 500, 44, ('<span style="color:%s">★</span> ' % OR if i['star'] else '') + i['name'], min(31, int(486 / tw_(('★ ' if i['star'] else '') + i['name'], 100, -.03) * 100)), INK, 700, ls=-0.03, anim='left', delay=0.1))
+        els.append(T(600, y + 6, 116, 46, '%d점' % i['pt'], 32, OR if i['star'] else SUB, 800, 'right', anim='left', delay=0.1))
         y += 66
     els += scorebar(96, 900, 640, 54, cur=g, labels=False)
-    els.append(T(96, 966, 500, 40, '100점 가운데 이 항목의 자리', 24, SUB, 600, anim='fade'))
+    els.append(T(96, 966, 500, 40, '100점 가운데 이 항목의 자리', 28, SUB, 600, anim='fade'))
     notes = '[시간] 1분 · 클릭 없음\n"%s번째 평가항목, %s입니다. %d점, 지표 %d개입니다."\n아래 띠는 100점에서 이 항목이 차지하는 크기다.\n[그림] 배경은 사용자가 만든 생성 그림(미니어처 그림체)이다. 그림 속 불 · 연기 · 경광등 자리에 움직이는 효과를 얹었고 그림이 천천히 움직인다.\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 평가세부지표' % (g, name, pt, len(inds))
     return slide('div%d' % g, els, notes, '1분', '%s %s' % (CIRC[g - 1], name), tr='zoom')
 
@@ -1141,7 +1166,7 @@ SL.append(slide('cover', [
 
 # 첫 질문
 SL.append(slide('ask', bleed('cmd', (56, 32, 884, 1016)) + head('도입', '평가관은 20분 동안 무엇을 보는가') + [
-    T(96, 236, 880, 130, '가상 화재 현장에 ' + HL('혼자') + ' 도착했습니다.<br>지금부터 20분, 평가관 세 명이 무전을 듣고 있습니다.', 34, INK, 700, lh=1.55, ls=-0.02, anim='mask', emph='mark'),
+    T(96, 236, 880, 130, '가상 화재 현장에 ' + HL('혼자') + ' 도착했습니다.<br>지금부터 20분, 평가관 세 명이 무전을 듣고 있습니다.', 34, INK, 700, lh=1.55, ls=-0.02, anim='mask'),
     # 그림 속의 나
     *tagat(1338, 800, '혼자 도착한 나', TEAL, clamp=False, delay=.6),
     # 듣고 있는 평가관 세 명
@@ -1196,7 +1221,7 @@ for k, (a, n, col) in enumerate(SEG):
     x += w; acc += n
 for t_ in (0, 30, 54, 64, 116):
     els.append(T(96 + 1728 * t_ / 120. - (0 if t_ == 0 else 60), 848, 120, 36, '%d분' % t_, 24, '#A9B7D0', 700, 'left' if t_ == 0 else 'center', anim='fade', delay=round(2.3 + t_ / 120. * 2.4, 2)))
-els.append(T(96, 926, 1728, 56, '3부가 본론 — ' + HL('한 화재 현장') + '을 출동부터 지휘권 이양까지 끝까지 따라갑니다', 36, '#FFFFFF', 800, 'center', ls=-0.02, anim='chars', delay=4.6, emph='mark'))
+els.append(T(96, 926, 1728, 56, '3부가 본론 — ' + HL('한 화재 현장') + '을 출동부터 지휘권 이양까지 끝까지 따라갑니다', 36, '#FFFFFF', 800, 'center', ls=-0.02, anim='chars', delay=4.6))
 SL.append(slide('agenda', els, '[시간] 2분 · 클릭 없음(장이 열리면 그림 카드 여섯 장이 차례로 넘어오고, 아래 띠가 120분을 길이로 채운다 — 약 6초)\n도입 5분 + 1부 12분 + 2부 13분 + 3부 앞 24분 + 쉬는 시간 10분 + 3부 뒤 52분 + 정리 4분 = 120분.\n쉬는 시간 10분은 교육 운영에 맞춰 넣은 가정이다 — 필요 없으면 이 줄과 쉬는 시간 장을 빼고 3부 시간을 늘린다.\n"3부가 오늘의 본론입니다. 한 현장을 처음부터 끝까지 따라갑니다."', '2분', '도입'))
 
 # ── 1부 평가 방법 ──
@@ -1210,14 +1235,14 @@ els += ftag(76.8, 74.8, '선착대장', w=190, delay=.6) + ftag(59, 74, '가장 
 els += [S(96, 262, 760, 170, CARD, shape='round', radius=14, stroke=LINE, sw=2, anim='rise'), S(96, 262, 10, 170, TEAL, shape='rect', radius=0, anim='rise'),
         T(130, 276, 300, 40, '누구인가', 24, TEAL, 800, anim='rise'),
         T(130, 322, 300, 90, '선착대장', 64, OR, 800, lh=1.2, ls=-0.04, anim='chars', delay=.4),
-        T(400, 312, 436, 100, '119안전센터 · 구조대 · 지역대의<br>출동대를 지휘하는 ' + HL('팀장') + '', 27, INK, 700, lh=1.5, ls=-0.02, anim='mask', delay=0.9, emph='mark')]
+        T(400, 312, 436, 100, '119안전센터 · 구조대 · 지역대의<br>출동대를 지휘하는 ' + HL('팀장') + '', 27, INK, 700, lh=1.5, ls=-0.02, anim='mask', delay=0.9)]
 for k, (a, b) in enumerate([('평가의 초점', '신속한 상황대처 · 초기현장 장악 및 보고'), ('평가의 목적', '팀장, 단일 출동대의 장으로서 직무수행능력을 높인다'), ('평가 방식', HL('실기평가만') + ' 본다 — 면접평가 없음')]):
     y = 446 + k * 142
     key = k == 2   # 마지막 칸(실기평가만)이 이 장의 핵심
     els += [S(96, y, 760, 130, ORL if key else CARD, shape='round', radius=14, stroke=OR if key else LINE, sw=3 if key else 2, step=k + 1, anim='rise'),
             S(96, y, 10, 130, OR if key else TEAL, shape='rect', radius=0, step=k + 1, anim='rise'),
             T(130, y + 14, 700, 40, a, 24, OR if key else TEAL, 800, step=k + 1, anim='rise'),
-            T(130, y + 54, 706, 66, b, 29, INK, 700, lh=1.3, ls=-0.02, step=k + 1, anim='rise', delay=.1, **(dict(emph='mark') if key else {}))]
+            T(130, y + 54, 706, 66, b, 29, INK, 700, lh=1.3, ls=-0.02, step=k + 1, anim='rise', delay=.1)]
 els.append(lband('지휘팀이 오기 전 몇 분 —<br>그 시간을 지휘하는 사람을 평가한다', 4, 886))
 SL.append(slide('who', els, '[시간] 2분 · 클릭 4번\n오른쪽 그림 = 가장 먼저 도착한 출동대와 선착대장(미니어처 그림). "선착대장 자격인증의 대상은 소방위, 출동대를 지휘하는 팀장입니다." (클릭) 평가의 초점 — 신속한 상황대처, 초기현장 장악 및 보고. (클릭) 목적. (클릭) 면접 없이 실기평가만. (클릭) 띠.\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 평가과정 설계 ➊ 선착대장, 선착대장 자격인증 과정(교육대상 소방위).\n[확인 필요] 근거로 삼은 운영매뉴얼은 개정안이다(시행일이 정해지지 않음). 확정본이 나오면 숫자 · 표현을 대조한다.', '2분', SEC1))
 
@@ -1763,7 +1788,7 @@ for _s in SL:
     c = dict(step=st)
     _s['els'][i:i + 1] = [
         S(x, y, w, hh, 'rgba(10,17,38,.95)', shape='round', radius=10, stroke='rgba(255,164,92,.42)', sw=1.5, anim='wipe', dur=.6, idle='trace', idleC='255,164,92', idleA=.55, idleP=6, **c),
-        S(x, y, lw, hh, OR, lab, 26, '#FFFFFF', shape='round', radius=10, anim='left', dur=.4, **c),
+        S(x, y, lw, hh, OR, lab, 32, '#FFFFFF', shape='round', radius=10, anim='left', dur=.4, **c),
         T(x + lw + 28, y, w - lw - 52, hh, h, e['fs'] + (2 if hh == 84 else 0), '#FFFFFF', 800, lh=1.36, anim='mask', dur=.6, delay=.25, **c)]
     _s['els'][i + 2]['valign'] = 'middle'
 # 25쪽 클릭 2 = 화면 전체로 드론 360도 회전(2026-12-26 사용자 요청): A 앞에서 시작해 시계 방향으로 B · C · D 를 돌고 A 로 돌아온다. 방면 글자 · 자막 · 나침반은 영상에 들어 있다
@@ -1848,6 +1873,49 @@ for _s in SL:
         if _f in _FINE and e.get('sheet'): e.update(src=re.sub(r'(12|8)(?=(-d)?\.webp)', str(_FINE[_f]), e['src']), sheet=_FINE[_f], ease='walk', gait=1)
         if e.get('path') and (_f.endswith('-dl.png') or _f == 'pump-side.png'): e['car'] = 1
         if _f and (e.get('sheet') or _f.startswith(_LIVE)) and not e.get('idle') and not e.get('vanish'): _n += 1; e.update(idle='breathe', idleP=round(3.3 + _n * .37 % 1.3, 2), idleAt=round(_n * .77 % 2.1, 2))
+# 시인성(2026-12-26 사용자 요청 「교안이니까 시인성 좋게」): ① 흰 글을 얹은 주황 · 파랑 판을 한 단계 진하게(대비 3.6 · 4.3 → 4.6 · 5.3) ② 개념 장의 작은 글(34 이하)을 제 자리 안에서 줄 수가 늘지 않는 만큼 키운다(최대 1.25배)
+_DEEP = {'#E8590C': '#CC4A06', '#5C7CA8': '#4F6D98'}
+def grow(sl):
+    vis = lambda a, b: (a.get('step') or 0) < (b.get('exit') or 99) and (b.get('step') or 0) < (a.get('exit') or 99)
+    tx = [e for e in sl['els'] if e['type'] in ('text', 'shape') and re.sub('<[^>]+>', '', str(e.get('html') or '')).strip() and e.get('fs')]
+    def box(e, fs):
+        L, ls = e.get('lh', 1.35), e.get('ls', 0) or 0; W = e['w'] - (16 if e['type'] == 'shape' else 0); n = lines_(e['html'], fs, W, ls, 'ExtraBold')
+        w = min(W, max(tw_(q, fs, ls, 'ExtraBold') for q in re.split('<br>', e['html']))); h = n * fs * L; x = e['x'] + (0 if e.get('align', 'left') == 'left' else e['w'] - w if e['align'] == 'right' else (e['w'] - w) / 2)
+        y = e['y'] + (e['h'] - h) / 2 if e['type'] == 'shape' else e['y']; return n, (x, y, x + w, y + h)
+    hit = lambda a, b: a[0] < b[2] - 1 and b[0] < a[2] - 1 and a[1] < b[3] - 3 and b[1] < a[3] - 3
+    for e in sorted(tx, key=lambda e: e['fs']):
+        if e.pop('nogrow', 0) or e['fs'] > 34 or 'font-size' in e['html'] or 'data-count' in e['html']: continue
+        n0, b0 = box(e, e['fs'])
+        # 글이 놓인 판(가장 작은 도형) 밖으로 나가지 않게
+        pn = [q for q in sl['els'] if q['type'] == 'shape' and q is not e and q['w'] > 60 and q['h'] >= 30 and q['x'] <= e['x'] + 6 and q['y'] <= b0[1] + 6 and q['x'] + q['w'] >= b0[2] - 6 and q['y'] + q['h'] >= b0[3] - 6 and vis(e, q)]
+        pn = min(pn, key=lambda q: q['w'] * q['h']) if pn else None
+        for fs in range(min(38, int(e['fs'] * 1.25)), int(e['fs']), -1):
+            n, b = box(e, fs)
+            if n > n0 or b[2] - b[0] > e['w'] - (14 if e['type'] == 'shape' else 0) or (e['type'] == 'shape' and b[3] - b[1] > e['h'] - 6): continue
+            if pn and (b[3] > pn['y'] + pn['h'] - 8 or b[2] > pn['x'] + pn['w'] - 8): continue
+            if any(q is not e and vis(e, q) and hit(b, box(q, q['fs'])[1]) and not hit(b0, box(q, q['fs'])[1]) for q in tx): continue
+            if e['type'] == 'text' and b[3] - b[1] > e['h']: e['h'] = round(b[3] - b[1] + 2)
+            e['fs'] = fs; break
+def tidy(sl):
+    for e in sl['els']:
+        if sl['id'] == 'tier':      # 그림을 좁히고 글 칸을 넓힌다
+            if e['type'] == 'image' and e['x'] == 1250: e.update(x=1430, w=394)
+            if e['w'] == 1130: e['w'] = 1312
+            if e['type'] == 'text' and e['w'] == 870: e.update(w=1060, ls=-.03, lh=1.32)
+        if sl['id'] == 'table13' and e['type'] == 'text' and e['w'] == 232:
+            e['w'] = 230; e['ls'] = -.045; e['lh'] = 1.2; f = next(q for q in (30, 29, 28, 27, 26, 25, 24) if lines_(e['html'], q, 230, -.045, 'Bold') <= (1 if q > 28 else 2)); n = lines_(e['html'], f, 230, -.045, 'Bold')
+            e['y'] = round(e['y'] - 6 + (78 - n * f * 1.2) / 2, 1); e['h'] = round(n * f * 1.2 + 2); e['fs'] = f; e['nogrow'] = 1
+        if sl['id'] == 'how' and e['type'] == 'text' and e['x'] == 130: e.update(w=720, y=e['y'] - 5, lh=1.3, ls=-.03)
+        if e['type'] == 'text' and '쌓인 점수' in e['html']: e['nogrow'] = 1
+        if sl['id'] == 'pass':
+            if e['type'] == 'text' and e['x'] == 540: e['fs'] = 28; e['nogrow'] = 1; e['y'] -= 4
+            if e['type'] == 'text' and e.get('lh') in (1.45, 1.5): e['lh'] = 1.36
+            if e['type'] == 'text' and e['y'] == 732: e.update(y=742, h=128, lh=1.34, fs=31, nogrow=1)
+            if e.get('fs') == 24: e['fs'] = 26; e['nogrow'] = 1
+for _s in deck['slides']:
+    if not _s['id'].startswith(('sc-', 'ex-', 'div', 'cover', 'break')): tidy(_s); grow(_s)
+    for e in _s['els']:
+        if e['type'] == 'shape' and e.get('fill') in _DEEP and e['h'] >= 24 and e['w'] >= 24: e['fill'] = _DEEP[e['fill']]
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 tot = 0
 for s in SL:
