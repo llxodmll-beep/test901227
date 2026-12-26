@@ -868,6 +868,9 @@ def _plates_move(shot, n):
                 + [ring(C0[0], C0[1], TEALC, r=70, step=2, exit=3)] + tagat(908, 752, '무전 통제 — 지휘관 중심', TEAL, side='r', step=2, exit=3)
                 + [ring(1255, 325, REDC, step=3), sig((1255, 325), C0, '#FF5A4A', step=3, dur=1.1, delay=.4), ring(C0[0], C0[1], REDC, r=60, step=3, delay=1.5)]
                 + ptag(62.6, 27.5, '우선순위보고', RED_, side='l', step=3))
+    def watch(x, y, h=200, **k):
+        """드론 화면을 보고 선 현장지휘관(2026-12-26 사용자 요청 41쪽): 모니터 오른쪽 앞에서 왼쪽 위 화면을 올려다본다. x · y = 발 가운데(예전 그림 px)"""
+        w = h * 324 / 635; return dict(oimg('s-cmdr-hd2-d.webp', x - w / 2, y - h, w, h, **k), idle='breathe')
     if shot == 'safety':
         # 클릭 1: 건물 안(단면) — 4층 구조대원과 구조대상자(밝게), 3층 진압조. 클릭 2: 밖으로 — 복식사다리를 걸어 비상탈출로를 하나 더 만들고, 구조대원 2명(RIT)이 그 앞에 대기.
         # 클릭 3: 다시 안 — 긴급탈출: 안의 대원 4명이 계단으로 내려온 뒤, 밖의 집결지 그림으로 넘어간다.
@@ -890,8 +893,9 @@ def _plates_move(shot, n):
         out3 = splate('rescue', 3); out3['delay'] = T3
         o2 = dict(step=2, exit=3)
         cx, cy = pp(79, 90)
-        return ([splate('entry')] + spot('entry') + [oimg('s-roofman2.png', 1202, 62, 102, 142), monitor(1085, 975, live=True, exit=1), c1] + inside + ztag(1380, 262, '4층 구조대상자', OR, step=1, delay=1.4, exit=2)
-                + [splate('entry', 2)] + spot('entry', **o2) + rr + [oimg('s-roofman2.png', 1202, 62, 102, 142, **o2), monitor(1085, 975, live=True, **o2), oimg('s-ladder.png', 1420, 408, 110, 350, step=2, delay=.5, anim='rise', dur=.9), r1, r2]
+        return ([splate('entry')] + spot('entry') + [oimg('s-roofman2.png', 1202, 62, 102, 142), monitor(1085, 1012, live=True, exit=1), watch(1196, 1076, exit=1), c1] + inside + ztag(1380, 262, '4층 구조대상자', OR, step=1, delay=1.4, exit=2)
+                + [splate('entry', 2)] + spot('entry', **o2) + rr + [oimg('s-roofman2.png', 1202, 62, 102, 142, **o2), oimg('s-ladder.png', 1420, 408, 110, 350, step=2, delay=.5, anim='rise', dur=.9), r1, r2, monitor(1085, 1012, live=True, **o2), watch(1196, 1076, **o2)]
+                + otag(1232, 985, '현장지휘관 — 드론 화면 확인', OR, side='r', exit=1)
                 + otag(1482, 560, '비상탈출로', TEAL, side='r', step=2, delay=1.3, exit=3) + otag(1190, 740, 'RIT — 구조대원 2명', RED_, side='l', step=2, delay=4.0, exit=3)
                 + lens('s-lens-ladder.jpg', 1150, 36, 280, 330, '복식사다리', to=pp(1487 / 19.2, 470 / 10.8), step=2, delay=2.2, exit=3)
                 + [dict(splate('cutz2', 3), src='media/firstin-g-cutz2-n-h-c3.jpg')] + zfire(230, step=3, delay=.6) + [e1, e2, e3, e4] + ztag(1500, 510, '긴급탈출 — 계단으로 철수', RED_, side='r', step=3, delay=.8)
@@ -904,7 +908,7 @@ def _plates_move(shot, n):
         V = (1330, 965)
         hv = splate('handover', 1); hv['delay'] = 3.6
         lt = spot('hand', step=1, delay=3.6, dur=1.0)
-        e = [splate('entry')] + spot('entry') + [spr('van', *V, frm=along(V, 900, -.2), step=1, dur=3.4, ease='out', sfx='siren', sfxVol=.3, sfxDur=3.8), front('entry', step=1), hv] + lt + [monitor(1150, 1032, 150, live=True, exit=1), monitor(1728, 921, 130, live=True, step=1, delay=3.6, dur=1.0)]
+        e = [splate('entry')] + spot('entry') + [spr('van', *V, frm=along(V, 900, -.2), step=1, dur=3.4, ease='out', sfx='siren', sfxVol=.3, sfxDur=3.8), front('entry', step=1), hv] + lt + [monitor(1112, 1032, 150, live=True, exit=1), watch(1212, 1082, 186, exit=1), monitor(1728, 921, 130, live=True, step=1, delay=3.6, dur=1.0)]
         e += ptag(90, 58, '지휘팀장 도착', RED_, step=1, exit=2, delay=4.4)
         e += otag(1545, 785, '대면 인수인계', OR, step=2, exit=3)
         e += otag(1590, 785, '지휘권 인수 — 상급지휘관', RED_, step=3)
@@ -1794,7 +1798,7 @@ for _s in SL:
 # 25쪽 클릭 2 = 화면 전체로 드론 360도 회전(2026-12-26 사용자 요청): A 앞에서 시작해 시계 방향으로 B · C · D 를 돌고 A 로 돌아온다. 방면 글자 · 자막 · 나침반은 영상에 들어 있다
 for _s in SL:
     if _s['id'] != 'sc-sizeup': continue
-    _s['els'] += [img('v-orbit-b.jpg', 0, 0, 1920, 1080, vsrc='media/firstin-v-orbit-b.mp4', loop=False, step=2, exit=3, anim='zoom', dur=.7), S(60, 56, 660, 78, 'rgba(10,17,38,.92)', '방면 지정 — 드론으로 한 바퀴', 36, '#FFFFFF', radius=10, step=2, exit=3, anim='wipe', delay=.5), S(60, 56, 10, 78, OR, shape='rect', radius=0, step=2, exit=3, anim='fade', delay=.5)]
+    _s['els'] += [img('v-orbit-c.jpg', 0, 0, 1920, 1080, vsrc='media/firstin-v-orbit-c.mp4', loop=False, step=2, exit=3, anim='zoom', dur=.7), S(60, 56, 660, 78, 'rgba(10,17,38,.92)', '방면 지정 — 드론으로 한 바퀴', 36, '#FFFFFF', radius=10, step=2, exit=3, anim='wipe', delay=.5), S(60, 56, 10, 78, OR, shape='rect', radius=0, step=2, exit=3, anim='fade', delay=.5)]
 ids = [s['id'] for s in SL]
 assert len(ids) == len(set(ids)), 'dup slide id'
 # 깨진 뒷모습 조각과 등판 「119」만 있던 상황실 그림을 고친 판으로(2026-12-26 사용자 요청, tools/iso-ref/clean.py · evalback.py) — 판 비율 · 발 자리가 같아 주소만 바꾼다
