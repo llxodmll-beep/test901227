@@ -125,6 +125,7 @@ html body .modal .sheet input:focus-visible,html body .modal .sheet textarea:foc
 @media (min-width:981px) and (max-width:1200px){html .hm-top .hm-search{flex:1 1 90px;min-width:90px;width:auto}html .hm-top .hm-search .kb,html .hm-top .hm-search kbd{display:none}html .hm-top{gap:8px}}
 @media (max-width:599px){.tsm{border-radius:16px;align-items:stretch}html .tsm a,html.is-admin .tsm a,html.is-guest .tsm a{flex:none;flex-direction:column;justify-content:center;gap:1px;min-width:52px;min-height:54px;padding:3px 6px 4px;border-radius:12px;font-size:12.5px;line-height:1.25}.tsm a i{width:32px;height:32px}.tsm a i img{width:32px}.tsm a.on i{background:none}.tsm a.on i img{width:32px;filter:drop-shadow(0 0 1px rgba(0,0,0,.75))}html .tsm .tsm-all{min-height:54px;border-radius:12px}}
 @media (prefers-reduced-motion:reduce){.tsm-n img{transition:none}}
+.tsm-dim,.tsm-pan{touch-action:none}.tsm-ls{touch-action:pan-y;overscroll-behavior:contain}.tsm-ls:not(.long){touch-action:none}
 /* 낮은 화면(노트북 1366×768 · 1280×800 등): 전체 메뉴 판의 줄 높이를 줄여 메뉴가 스크롤 없이 다 보이게 한다(2026-12-25 — 768 높이에서 FILE SEND · MEETING NOTE 가 아래로 숨었다) */
 @media (max-height:820px){.tsm-ls{padding:6px 10px 8px}.tsm-gt{margin:10px 10px 3px}.tsm-it{min-height:54px;padding:4px 10px}.tsm-n{width:44px;height:44px}.tsm-n img{width:48px}}
 @media (max-height:740px){.tsm-it{min-height:50px;padding:3px 10px}.tsm-n{width:42px;height:42px}.tsm-n img{width:46px}.tsm-tx small{line-height:1.3}}
@@ -142,7 +143,7 @@ html body .modal .sheet input:focus-visible,html body .modal .sheet textarea:foc
     + '</div><p class="tsm-ft">숫자 글쇠 1~9 로 바로 갑니다 · Esc 닫기</p></div>';
   const bt = nav.querySelector('.tsm-all');
   /* 전체 메뉴 판: 목록이 판보다 길면 아래 줄에 알린다 */
-  const ls = side.querySelector('.tsm-ls'), more = () => ls.classList.toggle('more', ls.scrollHeight - ls.scrollTop - ls.clientHeight > 8);
+  const ls = side.querySelector('.tsm-ls'), more = () => { ls.classList.toggle('more', ls.scrollHeight - ls.scrollTop - ls.clientHeight > 8); ls.classList.toggle('long', ls.scrollHeight > ls.clientHeight + 1); };
   ls.addEventListener('scroll', more, { passive: true }); addEventListener('resize', more);
   const edge = () => { const m = nav.scrollWidth - nav.clientWidth; nav.classList.toggle('more', m > 4 && nav.scrollLeft < m - 4); nav.classList.toggle('less', m > 4 && nav.scrollLeft > 4); };
   const aim = () => { const on = nav.querySelector('a.on'); if (on && nav.scrollWidth > nav.clientWidth + 4) nav.scrollLeft = Math.max(0, on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2); edge(); };
@@ -155,8 +156,11 @@ html body .modal .sheet input:focus-visible,html body .modal .sheet textarea:foc
   nav.addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); addEventListener('load', () => { mark(); setTimeout(mark, 700); }); if (window.ResizeObserver) new ResizeObserver(mark).observe(nav);
   const dress = () => { const h = nav.closest('header'); if (h && !rule.isConnected) { if (getComputedStyle(h).position === 'static') h.style.position = 'relative'; h.appendChild(rule); mark(); }
     const w = document.querySelector('main > p:only-child, #decks > p:only-child'); if (w && /^불러오는 중/.test(w.textContent)) { w.classList.add('ts-wait'); w.insertAdjacentHTML('afterbegin', TSDial(null)); } };
-  const shut = back => { if (side.hidden) return; side.classList.remove('open'); bt.setAttribute('aria-expanded', 'false'); setTimeout(() => { if (!side.classList.contains('open')) side.hidden = true; }, 200); if (back !== false) bt.focus(); };
-  const open = () => { if (!side.isConnected) document.body.appendChild(side); side.hidden = false; side.offsetWidth; side.classList.add('open'); bt.setAttribute('aria-expanded', 'true'); const f = shown().find(a => a.classList.contains('on')) || shown()[0]; more(); /* 아래 안내 줄이 먼저 자리를 잡은 뒤에 지금 화면 칸을 보이게 한다 */ if (f) { f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest' }); } more(); };
+  /* 휴대전화의 뒤로 가기 = 메뉴 판만 닫기(브라우저가 지원할 때. 방문 기록은 건드리지 않는다) */
+  let cw = null; const unwatch = () => { const w = cw; cw = null; if (w) w.destroy(); };
+  const watch = () => { unwatch(); if (!window.CloseWatcher) return; try { cw = new CloseWatcher(); cw.onclose = () => { cw = null; shut(); }; } catch (e) { cw = null; } };
+  const shut = back => { if (side.hidden) return; unwatch(); side.classList.remove('open'); bt.setAttribute('aria-expanded', 'false'); setTimeout(() => { if (!side.classList.contains('open')) side.hidden = true; }, 200); if (back !== false) bt.focus(); };
+  const open = () => { if (!side.isConnected) document.body.appendChild(side); side.hidden = false; side.offsetWidth; side.classList.add('open'); bt.setAttribute('aria-expanded', 'true'); const f = shown().find(a => a.classList.contains('on')) || shown()[0]; more(); /* 아래 안내 줄이 먼저 자리를 잡은 뒤에 지금 화면 칸을 보이게 한다 */ if (f) { f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest' }); } more(); watch(); };
   const shown = () => [...side.querySelectorAll('a.tsm-it')].filter(a => a.offsetParent);
   bt.addEventListener('click', () => side.classList.contains('open') ? shut() : open());
   side.addEventListener('click', e => { if (e.target.closest('.tsm-dim, .tsm-x')) shut(); else if (e.target.closest('a.tsm-it')) shut(false); });
@@ -169,7 +173,17 @@ html body .modal .sheet input:focus-visible,html body .modal .sheet textarea:foc
     else if (e.key === 'Tab') { const all = [x, ...l], j = all.indexOf(document.activeElement); if (e.shiftKey ? j <= 0 : j === all.length - 1) { e.preventDefault(); all[e.shiftKey ? all.length - 1 : 0].focus(); } }
     else if (/^[1-9]$/.test(e.key)) { const a = l.find(a => a.dataset.n === e.key); if (a) { e.preventDefault(); a.click(); } }
   });
-  addEventListener('pageshow', () => { side.classList.remove('open'); side.hidden = true; bt.setAttribute('aria-expanded', 'false'); });
+  /* 열린 동안 뒤 화면은 움직이지 않는다(목록이 길 때 목록만 구른다). 왼쪽으로 밀면 닫힌다 */
+  side.addEventListener('wheel', e => { if (!e.ctrlKey && !(ls.contains(e.target) && ls.scrollHeight > ls.clientHeight + 1)) e.preventDefault(); }, { passive: false });
+  const pan = side.querySelector('.tsm-pan'); let t0 = null;
+  const rest = () => { pan.style.transition = ''; pan.style.transform = ''; t0 = null; };
+  side.addEventListener('touchstart', e => { if (e.touches.length > 1) { rest(); return; } t0 = { x: e.touches[0].clientX, y: e.touches[0].clientY, d: 0, on: false }; }, { passive: true });
+  side.addEventListener('touchmove', e => { if (!t0) return; const x = e.touches[0].clientX - t0.x, y = e.touches[0].clientY - t0.y;
+    if (!t0.on) { if (Math.abs(y) > 10 && Math.abs(y) > Math.abs(x)) { t0 = null; return; } if (x > -10 || Math.abs(x) < Math.abs(y) * 1.5) return; t0.on = true; pan.style.transition = 'none'; }
+    t0.d = Math.min(0, x); pan.style.transform = `translateX(${t0.d}px)`; }, { passive: true });
+  side.addEventListener('touchend', () => { const far = t0 && t0.on && t0.d < -60; rest(); if (far) shut(); });
+  side.addEventListener('touchcancel', rest);
+  addEventListener('pageshow', () => { unwatch(); side.classList.remove('open'); side.hidden = true; bt.setAttribute('aria-expanded', 'false'); });
   const put = () => { const back = document.querySelector('header.top a.back'); if (back) { back.replaceWith(nav); return; } const b = document.querySelector('.hm-top .brand'); if (b) b.after(nav); };
   /* 다른 메뉴 화면을 미리 받아 둔다 — 마우스를 올리거나 손가락을 대는 순간 받기 시작해, 눌렀을 때 바로 뜬다(화면 글만 받는다. 자료는 열 때 받는다) */
   const seen = new Set(), warm = h => { if (!h || h.startsWith('./') || /^https?:/.test(h) || seen.has(h) || (navigator.connection || {}).saveData) return; seen.add(h); const l = document.createElement('link'); l.rel = 'prefetch'; l.href = h; document.head.appendChild(l); };
