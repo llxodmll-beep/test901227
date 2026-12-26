@@ -175,7 +175,8 @@ def frame(f):
         d, END = arrd(t); gap = 13 - 1.8 * ease((d - END + 25) / 25); setT('pump', *path(d)); setT('tank', *path(d - gap)); setT('amb', *path(d - gap - 11.8 - 3.0 * ease((d - END + 25) / 25))); CH = (4.5 * t) - d % 3.3 if False else 4.5 * t; route(path, d + 5, END + 1.5)
         m = path(d - 13); tm = path(d - 11); ah = path(d - 18)[2]; aa = ah; 
         # 드론: 뒤 · 왼쪽 위에서 따라가다가, 서면 앞으로 올라가 빌라와 두 차를 함께 본다
-        k = ease((d - 102) / (END - 104)); back = Vector((-math.cos(aa), -math.sin(aa), 0)); lf = Vector((-math.sin(aa), math.cos(aa), 0)); p = Vector((m[0], m[1], 0)) + back * 29.5 + lf * 10 + Vector((0, 0, 17)); p2 = Vector((21.5 - 1.6 * ease((t - 9) / 4), -46, 20)); pp = p.lerp(p2, k); q = Vector((tm[0], tm[1], 1.4)).lerp(Vector((10.6, -6.0, 4.6)), k); look(pp, q, 30)
+        k = ease((d - 102) / (END - 104)); back = Vector((-math.cos(aa), -math.sin(aa), 0)); lf = Vector((-math.sin(aa), math.cos(aa), 0)); up = 5.5 * ease((t - 5.9) / 1.3) * ease((9.6 - t) / 1.5); p = Vector((m[0], m[1], 0)) + back * 29.5 + lf * 10 + Vector((0, 0, 17 + up));      # up: 네거리 모퉁이 건물 지붕이 화면을 가리지 않게 그 순간만 높이 뜬다
+        p2 = Vector((21.5 - 1.6 * ease((t - 9) / 4), -46, 20)); pp = p.lerp(p2, k); q = Vector((tm[0], tm[1], 1.4)).lerp(Vector((10.6, -6.0, 4.6)), k); look(pp, q, 30)
     else:
         th = 2 * math.pi * f / N - U + R(18); setT('pump', -.6, -11.1, math.pi); setT('tank', 11.4, -11.1, math.pi); setT('amb', 26.2, -11.1, math.pi); RO.hide_render = True; [setattr(o, 'hide_render', True) for o in RT]
         look((29 * math.cos(-th) + .5, 29 * math.sin(-th), 22.5), (0, -.4, 5.6), 28)

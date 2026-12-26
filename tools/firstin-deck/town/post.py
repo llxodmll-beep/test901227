@@ -35,7 +35,10 @@ if MODE in ('loop', 'arr'):
         for c in ('pump', 'tank', 'amb'):
             x, y, z = pos(c, min(n - 1.001, i / k) if MODE == 'arr' else i / k)
             if z > 0 and .11 < x < .86 and .06 < y < 1.0: pill(d, x * W, y * H + 6 + (1.25 * 31 / 36 * W * .85 / z if c == 'amb' else 0), NAME[c], (255, 106, 26) if c != 'amb' else (198, 224, 17))
-        write(Image.alpha_composite(im, L))
+        im = Image.alpha_composite(im, L).convert('RGB')
+        if MODE == 'arr':      # 멈출 때 화면이 120px 따라가 맨 뒤 구급차가 평가표 판에 가리지 않는다(오른쪽 빈 띠는 판 뒤)
+            q = min(1, max(0, (i / R - 8.4) / 2.8)); im = Image.fromarray(cv2.warpAffine(np.asarray(im), np.float32([[1, 0, -120 * q * q * (3 - 2 * q)], [0, 1, 0]]), im.size, borderMode=cv2.BORDER_REPLICATE))
+        write(im)
 elif MODE == 'climb':
     for b in B:      # 밝은 곳이 은은하게 번지게
         a = cv2.imread(b).astype(np.float32); hi = np.clip(a - 190, 0, 65) * (a.max(2, keepdims=True) > 225); g = cv2.GaussianBlur(hi, (0, 0), 9) * 1.5 + cv2.GaussianBlur(hi, (0, 0), 26) * 1.6; write(Image.fromarray(np.clip(a + g, 0, 255).astype(np.uint8)[..., ::-1]))
