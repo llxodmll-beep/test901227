@@ -130,13 +130,22 @@ const TSAccess = (() => {
     { const pw = sh.querySelector('#aPw'); let typed = false; pw.value = ''; pw.addEventListener('input', e => { if (e.inputType) typed = true; }); pw.addEventListener('keydown', () => { typed = true; }); [0, 120, 400, 900, 1600].forEach(t => setTimeout(() => { if (!typed && pw.value && pw.isConnected) pw.value = ''; }, t)); } const w = waitLeft(); if (w) msg(`여러 번 틀려 잠시 막았습니다 — ${w}초 뒤에 다시 해 주세요`, true); sh.querySelector('#aPw').focus();
   }
   /* 편집 화면처럼 관리자만 쓰는 화면: 게스트면 화면을 막고 비밀번호를 묻는다. 관리자면 true */
-  async function gate(what) {
+  /* o.cur · o.title: 메뉴 줄이 없는 화면(편집)에서 게스트 안내에만 메뉴 줄을 놓는다 — 관리자가 쓰는 화면에는 menu.js 를 싣지 않는다 */
+  async function gate(what, o) {
     await ready; if (state !== 'guest') return true;
     if (window.TSMenuPut) TSMenuPut(); /* 메뉴 줄은 원래 화면을 다 읽은 뒤에 놓인다 — 회선이 느리면 안내가 먼저 떠서 머리줄까지 지워지므로, 지우기 전에 먼저 놓는다 */
     /* 메뉴 줄이 있는 화면(전송함)은 머리줄과 알림 칸을 남긴다 — 게스트도 다른 메뉴로 바로 갈 수 있게. 화면 내용은 전처럼 지운다 */
     const nav = document.querySelector('header.top .tsm'), keep = nav ? [nav.closest('header.top'), document.getElementById('toast')].filter(Boolean) : [];
     document.body.innerHTML = `<style>.acc-gate{min-height:100vh;min-height:100dvh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-start!important;padding:calc(81px + clamp(40px,16vh,180px)) 16px 24px!important;text-align:center;background:#121314;color:#F8F8F6}.acc-box{box-sizing:border-box;width:min(100%,520px);padding:32px 28px;border-radius:8px;background:#1C1C1D;border:1px solid rgba(221,221,219,.16)}@media (max-width:599px){.acc-gate{padding-top:113px!important}.acc-box{padding:26px 18px}}.acc-gate h1{font-size:20px;line-height:1.35;margin:0 0 6px;color:#fff;word-break:keep-all}.acc-gate p{margin:4px 0;color:#B0B0B0;line-height:1.6;word-break:keep-all}.acc-gate .row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}.acc-gate .btn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:auto;min-height:40px;padding:0 16px;border-radius:8px;border:1px solid rgba(221,221,219,.34);background:transparent;color:#F3F3F1;font:inherit;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}.acc-gate .btn.pri,.acc-gate .btn.pri:hover{background:#DEDEDC!important;border-color:transparent!important;color:#121314!important;opacity:1!important}.acc-gate .btn:focus-visible{outline:2px solid #E2E2E0;outline-offset:2px}.acc-gate.in-page{min-height:0;padding-top:clamp(40px,16vh,180px)!important}</style><div class="empty-page acc-gate${nav ? ' in-page' : ''}"><div class="acc-box"><h1>관리자만 ${E(what || '쓸')} 수 있습니다</h1><p>지금은 보기 전용(게스트)입니다. 교안 보기와 발표는 그대로 할 수 있습니다.</p><p class="row"><button class="btn pri" id="gIn">관리자로 들어가기</button><a class="btn ghost" href="./#slides">목록으로</a></p></div></div>`;
     if (keep[0]) document.body.prepend(keep[0]); if (keep[1]) document.body.append(keep[1]);
+    if (!nav && o && o.cur) {
+      const h = document.createElement('header'); h.className = 'top acc-top';
+      h.innerHTML = `<style>@view-transition{navigation:none}body.studio{display:block;overflow:auto;height:auto;min-height:100%}body.studio header.acc-top::before{display:none}body.studio header.acc-top{overflow:visible;position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;height:auto;min-height:0;padding:6px max(18px,env(safe-area-inset-right,0px)) 6px max(18px,env(safe-area-inset-left,0px));background:#171617;border-bottom:1px solid rgba(221,221,219,.16)}.acc-top h1{margin:0;font-size:18px;font-weight:800;color:#F8F8F6;white-space:nowrap}.acc-top .hm-mode{margin-left:auto}@media (max-width:599px){body.studio header.acc-top{padding-top:12px;padding-bottom:12px}}</style><a class="back" href="./"></a><h1>${E(o.title || '')}</h1><div class="hm-mode" hidden></div>`;
+      document.body.prepend(h); document.querySelector('.acc-gate').classList.add('in-page');
+      const t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; t.hidden = true; document.body.append(t); let tm = 0;
+      modeSwitch(h.querySelector('.hm-mode'), { say: x => { t.textContent = x; t.hidden = false; clearTimeout(tm); tm = setTimeout(() => { t.hidden = true; }, 3000); } });
+      const m = document.createElement('script'); m.src = 'ts/menu.js'; m.dataset.cur = o.cur; document.head.append(m);
+    }
     document.getElementById('gIn').onclick = () => askLogin(() => location.reload());
     return false;
   }
