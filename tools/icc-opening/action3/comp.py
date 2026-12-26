@@ -8,6 +8,8 @@ def lin(a,b,t): return float(np.clip((t-a)/(b-a),0,1))
 def rd(p): 
     i=cv2.imread(p,-1).astype(np.float32); a=i[...,3:]/255; return np.dstack([(i[...,:3]/255)**2.2*a,a])
 logo=rd('logo.png'); nm=rd('nm.png'); en=rd('en.png')
+def inkx(L): x=np.where(L[...,3].max(0)>.3)[0]; return (x[0]+x[-1])/2
+NX,EX=inkx(nm),inkx(en)      # 여백이 아니라 글자가 실제로 찍힌 폭의 가운데
 import cast,hud,gear
 from cast import C,INFO,bulge,swing
 # 시간표
@@ -17,8 +19,8 @@ def tau(t):   # 뛰어오르는 동안 불길을 느리게
     if t>7: return tau(7)+(t-7)*.5
     return t if t<LEAP else LEAP+(t-LEAP)*.45 if t<LAND else LEAP+(LAND-LEAP)*.45+(t-LAND)
 NOGEAR=__import__('os').environ.get('NOGEAR')=='1'      # 장비 홀로그램 6개 빼기
-SX=-120          # 마지막 구도를 왼쪽으로 옮긴 만큼(2026-12-25)
-LX,LY,LS=1370+SX,348,.425
+SX=-60; DY=62          # 마지막 구도를 왼쪽으로 옮긴 만큼(2026-12-25)
+LX,LY,LS=1370+SX,348+DY,.425
 def smp(A,t):
     x=min(tau(t)*FPS,NF-1.001); i=int(x); q=x-i; return (A[i]*(1-q)+A[i+1]*q)[:352].astype(np.float32)/180
 def fire(T): i=cv2.GaussianBlur(T,(0,0),.9); return np.dstack([.42*i**4.4,1.75*i**2.7,5.2*i**1.7])
@@ -107,7 +109,7 @@ def frame(f):
     glow=cv2.resize(cv2.GaussianBlur(cv2.resize(fb,(240,135),interpolation=cv2.INTER_AREA),(0,0),13),(W,H))
     c+=fb+glow*.55
     kd=ss(4.35,5.05,t)
-    dark=(1-kd*.93*np.clip(1.25-((XX-LX)/700)**4-((YY-400)/480)**4,0,1))[...,None]; c*=dark
+    dark=(1-kd*.93*np.clip(1.25-((XX-LX)/700)**4-((YY-400-DY)/480)**4,0,1))[...,None]; c*=dark
     em=np.zeros((H,W,3),np.float32); far=np.zeros((H//2,W//2,3),np.float32); amp=ss(.3,1.2,t)*(1-.45*ss(5.2,7,t)); te=tau(t)
     for i in range(ne):
         q=te-E['t0'][i]
@@ -166,8 +168,8 @@ def frame(f):
     c+=em*.5+cv2.resize(cv2.GaussianBlur(far,(0,0),2.2),(W,H))*.7
     T0=POINT+.10
     if t>T0:
-        q=lin(T0+.10,HIT,t); on=lin(T0,HIT+.05,t); spin=4.2*(1-np.exp(-(t-T0)*1.5))+.30*(t-T0); d=max(t-HIT,0); burst=np.exp(-d*3.2) if t>=HIT else 0
-        sw=.17*np.sin(d*1.05)*ss(0,1.2,d); th=.42*(1-q)**2+.05*np.sin(d*.8)*ss(0,1,d); wob=.10*np.exp(-d*7)*np.sin(d*30) if t>=HIT else 0
+        q=lin(T0+.10,HIT,t); on=lin(T0,HIT+.05,t); spin=4.2*(1-np.exp(-(t-T0)*1.5))+.30*(min(t,10.4)-T0)+.30*.55*(1-np.exp(-max(t-10.4,0)/.55))+SP0; d=max(t-HIT,0); burst=np.exp(-d*3.2) if t>=HIT else 0
+        rest=1-ss(9.4,10.9,t); sw=.17*np.sin(d*1.05)*ss(0,1.2,d)*rest; th=.42*(1-q)**2+.05*np.sin(d*.8)*ss(0,1,d)*rest; wob=.10*np.exp(-d*7)*np.sin(d*30) if t>=HIT else 0
         ph=-2*np.pi*(1-q)**2.1+sw+wob; sc=LS*(.35+.65*(1-(1-q)**3)*(1+.10*np.sin(np.pi*q)))*(1+.07*np.exp(-d*8)*np.cos(d*26)*(t>=HIT))
         X0,X1,Y0,Y1=LX-420,min(LX+420,W),0,LY+400; sh=(Y1-Y0,X1-X0); lx,ly=LX-X0,LY-Y0
         for j,(i,gx,gy,dx,dy) in () if NOGEAR else enumerate(((1,932,428,1052,412),(0,1808,428,1688,412),(2,932,660,1038,522),(3,1808,660,1702,522),(4,932,892,1038,754),(5,1808,892,1702,754))): gear.put(c,i,gx+SX,gy,t,t-(HIT+1.05+.22*j),(dx+SX,dy))
@@ -195,20 +197,20 @@ def frame(f):
     # 이름: 빛줄이 훑으며 새겨지고, 영어는 한 글자씩 찍힌다
     q=lin(HIT+.18,HIT+.85,t)
     if q>0:
-        y0=752; L=place(nm,LX,y0,.86); D3=np.zeros_like(L[...,3])
+        y0=752+DY; L=place(nm,LX,y0,.86,ax=NX); D3=np.zeros_like(L[...,3])
         for k in range(1,7): D3=np.maximum(D3,np.roll(L[...,3],k,0))
         wx=LX-350+720*(q*q*(3-2*q)); wipe=np.clip((wx-XX)/26,0,1); gr=np.clip((YY-(y0-46))/92,0,1); met=(1.05-.42*gr+.30*np.exp(-((gr-.52)/.05)**2))[...,None]; sh_=np.exp(-((XX+.4*(YY-y0)-(LX-420+1000*lin(HIT+1.5,HIT+2.3,t)))/34)**2)[...,None]
         a=(D3*wipe)[...,None]; c=c*(1-a)+a*np.array([.020,.075,.20],np.float32); a=(L[...,3]*wipe)[...,None]; c=c*(1-a)+a*(np.array([.86,.94,1.],np.float32)*met+sh_*np.array([.2,.5,1.0],np.float32))
         if q<1: c+=(np.exp(-((XX-wx)/3)**2)+.35*np.exp(-((XX-wx)/22)**2))[...,None]*np.exp(-((YY-y0)/62)**4)[...,None]*hud.AMB*1.2*np.sin(np.pi*q)**.4
     q=eo(HIT+.70,HIT+1.2,t)
     if q>0:
-        l=int(321*q); m=np.zeros((H,W),np.float32); yl=824; cv2.line(m,((LX-l)*8,yl*8),((LX+l)*8,yl*8),.55,1,cv2.LINE_AA,3); cv2.line(m,(int(LX-46*q)*8,yl*8),(int(LX+46*q)*8,yl*8),1.,4,cv2.LINE_AA,3)
+        l=int(321*q); m=np.zeros((H,W),np.float32); yl=824+DY; cv2.line(m,((LX-l)*8,yl*8),((LX+l)*8,yl*8),.55,1,cv2.LINE_AA,3); cv2.line(m,(int(LX-46*q)*8,yl*8),(int(LX+46*q)*8,yl*8),1.,4,cv2.LINE_AA,3)
         for e in(-l,l): cv2.line(m,((LX+e)*8,(yl-6)*8),((LX+e)*8,(yl+6)*8),.8,2,cv2.LINE_AA,3)
         c=c*(1-m[...,None])+m[...,None]*np.array([.05,.24,.87],np.float32)
     q=lin(HIT+.95,HIT+1.95,t)
     if q>0:
-        k=np.floor(q*32)/32; wx=LX-322+644*k; L=place(en,LX,868,.72); c=over(c,L*np.array([.80,.88,.92,1],np.float32)*(XX<wx)[...,None])
-        if q<1 or (t<HIT+3 and int(t*3)%2==0): x_=int(wx+5); c[853:883,x_:x_+9]=np.array([.05,.30,1.0],np.float32)
+        k=np.floor(q*32)/32; wx=LX-322+644*k; L=place(en,LX,868+DY,.72,ax=EX); c=over(c,L*np.array([.80,.88,.92,1],np.float32)*(XX<wx)[...,None])
+        if q<1 or (t<HIT+3 and int(t*3)%2==0): x_=int(wx+5); c[853+DY:883+DY,x_:x_+9]=np.array([.05,.30,1.0],np.float32)
     lo=cv2.resize(np.maximum(c-.75,0),(480,270),interpolation=cv2.INTER_AREA); bl=cv2.GaussianBlur(np.minimum(lo,3),(0,0),7)+.6*cv2.GaussianBlur(np.minimum(lo,3),(0,0),22)
     c+=cv2.resize(bl,(W,H))*.16
     # 화면 자체의 움직임: 뛸 때 살짝 들고 흔들리고, 착지에서 톡 당김
@@ -217,6 +219,7 @@ def frame(f):
     c=c*(1-.28*(((XX-960)/1100)**2+((YY-540)/760)**2).clip(0,1))[...,None]
     c=np.maximum(c,0); hi=c>.72; c[hi]=.72+.28*(1-np.exp(-(c[hi]-.72)/.55))
     c=c**(1/2.2)*255+np.random.default_rng(f).normal(0,.9,(H,W,1)); return np.clip(c,0,255).astype(np.uint8)
+_e=4.2*(1-np.exp(-(11.4667-POINT-.10)*1.5))+.30*(10.4-POINT-.10)+.30*.55*(1-np.exp(-1.0667/.55)); _q=(np.pi/2-1.6)/.55; SP0=(_q-_e+np.pi/.55/2)%(np.pi/.55)-np.pi/.55/2      # 멈출 때 흰 호 두 개가 위아래로 똑바로 서게
 if __name__=='__main__':
     if sys.argv[1]=='t':
         L=[int(x) for x in sys.argv[2].split(',')]; k=int(sys.argv[3])
