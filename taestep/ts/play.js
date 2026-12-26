@@ -218,8 +218,8 @@
     mq.addEventListener('change', () => { sig = ''; paint(); scale(); });
     return { on: () => mq.matches && !ended, paint, k: () => cur >= 0 && pv() || 1920 };
   })();
-  let topH = 0, botH = 0; /* 메뉴 줄(게스트 · 위) · 도구 막대(아래)가 나와 있는 동안 차지하는 높이 — 장을 그 사이에 맞춰 가리지 않는다. 원래 자리에서 겹치지 않으면(태블릿 세로) 그대로 */
-  const scale = () => { document.body.style.setProperty('--pt', topH + 'px'); if (RD.on()) { const k = innerWidth / RD.k(), h = 1080 * k; stage.style.transform = `translate(0px, 0px) scale(${k})`; document.body.style.setProperty('--rd-top', h + 'px'); return; } let k = Math.min(innerWidth / 1920, innerHeight / 1080), y = (innerHeight - 1080 * k) / 2; if (y < topH || y < botH) { const H = innerHeight - topH - botH; k = Math.min(k, H / 1080); y = topH + (H - 1080 * k) / 2; } stage.style.transform = `translate(${(innerWidth - 1920 * k) / 2}px, ${y}px) scale(${k})`; };
+  let topH = 0, botH = 0, sideW = 0; /* sideW: 오른쪽에 세운 노트 · 음량 창의 너비 */ /* 메뉴 줄(게스트 · 위) · 도구 막대(아래)가 나와 있는 동안 차지하는 높이 — 장을 그 사이에 맞춰 가리지 않는다. 원래 자리에서 겹치지 않으면(태블릿 세로) 그대로 */
+  const scale = () => { document.body.style.setProperty('--pt', topH + 'px'); if (RD.on()) { const k = innerWidth / RD.k(), h = 1080 * k; stage.style.transform = `translate(0px, 0px) scale(${k})`; document.body.style.setProperty('--rd-top', h + 'px'); return; } let k = Math.min(innerWidth / 1920, innerHeight / 1080), y = (innerHeight - 1080 * k) / 2; const W = innerWidth - sideW; if (sideW || y < topH || y < botH) { const H = innerHeight - topH - botH; k = Math.min(k, W / 1920, H / 1080); y = topH + (H - 1080 * k) / 2; } stage.style.transform = `translate(${(W - 1920 * k) / 2}px, ${y}px) scale(${k})`; };
   scale(); addEventListener('resize', scale);
 
   /* 장마다 머문 시간(끝 화면에서 쓴다). 창을 가려 두면 멈춘다 */
@@ -341,7 +341,7 @@
     if (L[to]) { L[to].focus({ preventScroll: true }); L[to].scrollIntoView({ block: 'nearest' }); }
     return true;
   }
-  const notes = () => { $('notes').hidden = !$('notes').hidden; };
+  const notes = () => { $('notes').hidden = !$('notes').hidden; push(); };
   const presenter = () => window.open(`play.html?deck=${encodeURIComponent(id)}&view=presenter`, 'taestep-presenter', 'width=1100,height=720');
   /* 모드 스위치: 발표 화면에서는 그 자리에서 바뀐다(잠긴 폴더의 교안이면 게스트로 바꿀 때 다시 연다) */
   let toastT = 0; const toast = t => { let o = document.getElementById('toast'); if (!o) { o = document.createElement('div'); o.id = 'toast'; o.className = 'toast'; document.body.appendChild(o); } o.textContent = t; o.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { o.hidden = true; }, 2600); };
@@ -375,8 +375,16 @@
   const grip = mk('button', 'play-grip'); grip.type = 'button'; grip.title = '메뉴'; grip.setAttribute('aria-label', '메뉴 열기'); grip.innerHTML = '<i></i>'; B.appendChild(grip);
   const corner = mk('div', 'play-pg'); B.appendChild(corner);
   let barT = 0, hold = false, topBar = null; const barOn = () => B.classList.contains('bar-on');
-  const push = () => { const on = barOn() && !ended, h = on && topBar && TSAccess.isGuest ? topBar.offsetHeight : 0, b = on && !RD.on() ? Math.max(0, innerHeight - bar.offsetTop + 8) : 0; if (h !== topH || b !== botH) { topH = h; botH = b; scale(); } };
-  addEventListener('resize', push); if (window.ResizeObserver) new ResizeObserver(push).observe(bar);
+  const push = () => { const on = barOn() && !ended, h = on && topBar && TSAccess.isGuest ? topBar.offsetHeight : 0, nt = $('notes'), nOn = !nt.hidden && !ended, vOn = on && !pop.hidden, tall = innerHeight > innerWidth;
+    /* 노트 · 음량 창의 자리: 가로 화면은 장 오른쪽에 세우고, 세로 화면은 도구 막대 위에 쌓는다. 장(휴대전화 세로는 읽는 글)은 남은 자리에 맞춘다 */
+    let low = on ? innerHeight - bar.offsetTop + 8 : 0, b = low, s = 0;
+    if (vOn) { const w = Math.min(tall ? 320 : 280, innerWidth - 16), r = btVol.getBoundingClientRect(); pop.style.width = w + 'px'; pop.style.bottom = low + 'px';
+      pop.style.left = (tall ? Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) : innerWidth - w - 10) + 'px'; low += pop.offsetHeight + 8; if (tall) b = low; else s = w + 20; }
+    if (nOn) { const w = tall ? Math.min(460, innerWidth - 16) : Math.round(Math.max(240, Math.min(420, innerWidth * .26))); low = Math.max(low, 44); Object.assign(nt.style, { width: w + 'px', right: (tall ? (innerWidth - w) / 2 : 10) + 'px', bottom: low + 'px', top: tall ? 'auto' : h + 10 + 'px', maxHeight: tall ? Math.round(innerHeight * (RD.on() ? .28 : .36)) + 'px' : 'none' });
+      if (tall) b = low + nt.offsetHeight + 8; else s = Math.max(s, w + 20); }
+    B.style.setProperty('--pb', RD.on() && (vOn || nOn) ? b + 'px' : '0px'); if (RD.on()) b = s = 0;
+    if (h !== topH || b !== botH || s !== sideW) { topH = h; botH = b; sideW = s; scale(); } };
+  addEventListener('resize', push); if (window.ResizeObserver) { const ro = new ResizeObserver(push); ro.observe(bar); ro.observe($('notes')); }
   const hideBar = () => { clearTimeout(barT); B.classList.remove('bar-on'); pop.hidden = true; push(); };
   const showBar = () => { B.classList.add('bar-on'); push(); clearTimeout(barT); barT = setTimeout(() => { if (hold || !pop.hidden && pop.matches(':hover')) return showBar(); hideBar(); }, 3200); };
   bar.addEventListener('pointerenter', () => { hold = true; }); bar.addEventListener('pointerleave', () => { hold = false; if (barOn()) showBar(); });
@@ -413,7 +421,8 @@
   }
   const setVol = (v, off, quiet) => { vol.v = Math.max(0, Math.min(1, v)); vol.off = !!off; LSS('taestep:vol', JSON.stringify(vol)); applyVol(); paintVol(); if (!quiet && pop.hidden) tipSay(vol.off ? '소리 꺼짐' : '소리 ' + Math.round(vol.v * 100) + '%'); };
   const tip = mk('div', 'play-tip'); B.appendChild(tip); let tipT = 0; const tipSay = t => { tip.textContent = t; tip.classList.add('on'); clearTimeout(tipT); tipT = setTimeout(() => tip.classList.remove('on'), 1400); };
-  btVol.onclick = e => { e.stopPropagation(); pop.hidden = !pop.hidden; if (!pop.hidden) { tip.classList.remove('on'); paintVol(); const r = btVol.getBoundingClientRect(), w = Math.min(320, innerWidth - 16); pop.style.width = w + 'px'; pop.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px'; pop.style.bottom = (innerHeight - r.top + 12) + 'px'; } };
+  btVol.onclick = e => { e.stopPropagation(); pop.hidden = !pop.hidden; if (!pop.hidden) { tip.classList.remove('on'); paintVol(); } push(); };
+  if (window.ResizeObserver) new ResizeObserver(push).observe(pop);
   pop.addEventListener('pointerdown', e => { e.stopPropagation(); hold = true; }); pop.addEventListener('click', e => e.stopPropagation()); addEventListener('pointerup', () => { if (hold && !bar.matches(':hover')) { hold = false; if (barOn()) showBar(); } });
   pop.querySelector('#vRange').addEventListener('input', e => { setVol(+e.target.value / 100, false, true); showBar(); });
   pop.querySelector('#vMute').onclick = () => { setVol(vol.v <= 0 ? .5 : vol.v, !vol.off); showBar(); };
@@ -472,7 +481,7 @@
     endEl._sum = () => [`[발표 기록] ${deck.title || ''}`, `일시: ${new Date(runAt).toLocaleString('ko-KR')}`, `발표 시간: ${mmss(total)}${goal ? ` (목표 ${deck.minutes}분, ${near ? '목표 안팎' : (diff > 0 ? '+' : '−') + mmss(Math.abs(diff))})` : ''}`, `넘긴 장: ${seen} / ${live.length}장 · 장당 평균 ${mmss(total / Math.max(1, seen))}`, top.length ? '오래 머문 장: ' + top.map(i => `${i + 1}장 ${mmss(TM[i])}`).join(' · ') : '', hasSec ? '구간별: ' + secs.map(x => `${x.name} ${mmss(x.t)}`).join(' · ') : '', qaSum || qa0 ? `질의응답: ${mmss(qaSum + (qa0 ? Date.now() - qa0 : 0))}` : '', '', '장별 시간', ...live.map(i => `${i + 1}장\t${mmss(TM[i])}\t${nameOf(i)}`)].filter((x, k) => x || k === 7).join('\n');
     endEl.hidden = false; requestAnimationFrame(() => endEl.classList.add('on')); B.classList.add('ended'); qaPaint(); tell();
   }
-  function endClose() { if (!ended) return; ended = false; if (endEl) { endEl.classList.remove('on'); endEl.hidden = true; } B.classList.remove('ended'); t0 = Date.now(); if (qa0) { qaSum += Date.now() - qa0; qa0 = 0; clearInterval(qaT); } }
+  function endClose() { if (!ended) return; ended = false; if (endEl) { endEl.classList.remove('on'); endEl.hidden = true; } B.classList.remove('ended'); push(); t0 = Date.now(); if (qa0) { qaSum += Date.now() - qa0; qa0 = 0; clearInterval(qaT); } }
   function qaPaint() { const b = endEl && endEl.querySelector('#peQa'); if (!b) return; b.classList.toggle('run', !!qa0); const ms = qaSum + (qa0 ? Date.now() - qa0 : 0); b.querySelector('#peQaT').textContent = ms || qa0 ? mmss(ms) : ''; b.title = qa0 ? '누르면 질의응답 시계를 멈춥니다' : '누르면 질의응답 시간을 잽니다'; }
   function endAct(a) {
     if (a === 'last') endClose();
