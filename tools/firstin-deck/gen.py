@@ -1763,6 +1763,25 @@ for _i, _s in enumerate(deck['slides']):
             if _e.get('fit') == 'cover': sc = max(W / gw, H / gh); iw, ih, qx, qy = gw * sc, gh * sc, _e['px'] / 100, _e['py'] / 100; x, y, r_ = (((W - iw) * qx + x * iw - qx * W) * z + qx * W) / W, (((H - ih) * qy + y * ih - qy * H) * z + qy * H) / H, r_ * iw * z / W
             if 0 < x < 1.05 and .1 < y < 1.2: _e['fx'] = (_e.get('fx') or []) + [{'t': 'flame', 'x': round(x * 100, 2), 'y': round(y * 100, 2), 'r': round(r_ * 100, 2), 'a': 1, 'src': 'media/firstin-s-cmdr-act2-d.webp'}]
         if _e.get('src') == 'media/firstin-s-cmdr-hd2-d.webp' and _i + 1 in (25, 31, 39): act_box(_e)
+# 20 → 21쪽(2026-12-26 사용자 요청 「뭔가 자연스럽지 않게 넘어가」): 도착한 마지막 화면이 그대로 이어져 해설 자리로 옮겨 간다 — 같은 id 의 그림 · 오른쪽 판 · 제목 · 표시가 이어 움직인다(장 넘김 morph).
+# 배경 firstin-g-arrend.jpg = 도착 영상(firstin-v-follow-arr*.mp4)의 마지막 장. 영상을 바꾸면 다시 뽑고(ffmpeg -sseof -0.05 -i 영상 -frames:v 1 -q:v 3), 카드 뒤에 비치는 「물탱크차」 표시는 이름표 없는 원래 장면으로 덮는다
+_A, _B = [next(q for q in deck['slides'] if q['id'] == n) for n in ('sc-enroute', 'ex-enroute')]
+_z, _dx, _dy, _d20 = 1.06, -200, -64.8, -232
+_arr = next(e for e in _A['els'] if 'follow-arr' in str(e.get('src'))); _arr['id'] = 'enr-pic'
+_side = next(e for e in _A['els'] if e['type'] == 'shape' and e['x'] == 1456 and e['w'] == 464); _side['id'] = 'enr-side'
+_ttl = lambda q: next(e for e in q['els'] if e['type'] == 'text' and '출동중 정보수집' in re.sub('<[^>]+>', ' ', str(e.get('html', ''))))
+_ttl(_A)['id'] = _ttl(_B)['id'] = 'enr-title'
+_tags = [e for e in _A['els'] if e.get('step') == _arr['step'] and (e.get('delay') or 0) >= 12]; assert len(_tags) == 10, len(_tags)
+_new = [dict(_arr, src='media/firstin-g-arrend.jpg', x=_dx, y=_dy, w=round(1920 * _z, 1), h=round(1080 * _z, 1), anim='none', fx=[{'t': 'beacon', 'x': x, 'y': y, 'r': r_, 'c': c, 'a': a_, 's': 1, 'd': d} for x, y, d in ((18.9, 58.1, .62), (38.8, 61.6, .7), (81.2, 69.6, .66)) for r_, c, a_ in ((7, 'red', .8), (1.6, 'white', .9))])]
+for k in ('vsrc', 'step', 'loop', 'dur', 'delay', 'sfx', 'sfxVol', 'sfxDur'): _new[0].pop(k, None)
+_tagn = []
+for q, e in enumerate(_tags):
+    e['id'] = 'enr-tag%d' % q; t = q % 5; ax_, ay_ = _tags[q - t]['x'] + 8, _tags[q - t]['y'] + 8      # 표시는 가리키는 점을 따라 옮긴다
+    f = {k: v for k, v in e.items() if k not in ('step', 'delay', 'dur')}; f.update(anim='none', x=round(e['x'] + (ax_ - _d20) * _z + _dx - ax_, 1), y=round(e['y'] + ay_ * _z + _dy - ay_, 1)); _tagn.append(f)
+_old = _B['els']; _k = next(i for i, e in enumerate(_old) if e['type'] == 'image'); _sh = [e for e in _old if 'firstin-shade' in str(e.get('src'))]
+for e in _sh: e.update(anim='fade', dur=.7, delay=.42 if 'right' in e['src'] else .1)
+_rest = [e for i, e in enumerate(_old) if i > _k and e not in _sh]
+_B['els'] = _old[:_k] + _new + _sh + [dict(_side, x=990, w=930, fill='#0B1121')] + _tagn + _rest; _B['tr'] = 'morph'
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 tot = 0
 for s in SL:

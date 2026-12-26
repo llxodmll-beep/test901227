@@ -21,7 +21,7 @@ W2 = L(G, "street-w2=동네 · 빈 거리 / cmd-w2=동네 · 지휘 / entry-w2=�
 POV = L("firstin-", "g-pov1=곧은 길 / g-pov2=굽은 길 · 연기 / g-pov3=불난 빌라 정면")
 C = "iso/s-"                                                                 # 깨진 곳을 고친 판(clean.py, 2026-12-26)
 FIG = L(C, "cmdr-front-c=현장지휘관 / crew-front-c=진압대원 / rescue-front-c=구조대원", ".png") + L(P, "re0=구조대원 · 옆 / en0=진입 자세 / team=방수조 2명", ".png") + L(C, "nozzle-c=방수조 · 선 자세", ".png") + L(P, "roofman2=옥상 구조대상자", ".png")
-FIGD = L(C, "cmdr-front-cd=지휘관 / crew-front-cd=진압대원 / rescue-front-cd=구조대원", ".png") + L(P, "re0-d=구조 · 옆", ".png") + L(C, "rescue-back-cd=구조 · 등", ".png") + L(P, "en0-d=진입 / team-d=방수조", ".png") + L(C, "nozzle-cd=방수조 · 섬 / crew-back-cd=대원 · 등 / cmdr-back-cd=지휘관 · 등 / cmdr-back2-ed=지휘 · 무전", ".png") + L(P, "pilot-d=드론 조종", ".png")
+FIGD = L(C, "cmdr-front-cd=지휘관 / crew-front-cd=진압대원 / rescue-front-cd=구조대원", ".png") + L(P, "re0-d=구조 · 옆", ".png") + L(C, "rescue-back-ed=구조 · 등", ".png") + L(P, "en0-d=진입 / team-d=방수조", ".png") + L(C, "nozzle-cd=방수조 · 섬 / crew-back-cd=대원 · 등 / cmdr-back-cd=지휘관 · 등 / cmdr-back2-ed=지휘 · 무전", ".png") + L(P, "pilot-d=드론 조종", ".png")
 WALK = L(C, "walk-cmdr-c=지휘관 / walk-crew-c=진압대원 / walk-rescue-c=구조대원", ".png") + L(P, "re=구조 · 옆 / en=진입 · 옆 / climb=계단 오르기", ".png")
 WALKD = L(C, "walk-cmdr-cd=지휘관 / walk-crew-cd=진압대원 / walk-rescue-cd=구조대원", ".png") + L(P, "re-d=구조 · 옆 / en-d=진입 · 옆", ".png")
 CAR = L(P, "ev=전기차 / amb2-dl=구급차 · 저녁", ".png") + L(C, "pump-ed=펌프차 · 저녁 / tank-ed=물탱크 · 저녁", ".png") + L(P, "van-dl=지휘차 · 저녁 / tent3-dl=임시의료소", ".png") + L(C, "lz-ed=드론 이착륙장", ".png") + L(P, "ladder=복식사다리", ".png") + [("firstin-o-amb.png", "구급차 · 받침"), ("iso/s-drone2-c.png", "조명 드론")]
@@ -30,7 +30,7 @@ LENS = [(P + a, b) for a, b in [("lens-ev.jpg", "전기차 확대"), ("lens-ladd
 MOVE = L(P, "flamev=큰 불꽃 / smokev=검은 연기 / waterb=굵은 물줄기 / water=가는 물줄기", ".webp") + [("iso/s-sup2-e.webp", "급수 호스 ①")] + L(P, "sup3=급수 호스 ② / debris=떨어지는 물체 / spot=드론 조명 / orbit3=드론 한 바퀴", ".webp") + [("iso/s-monl-e.webp", "드론 영상 화면")]
 NEW = [("iso/mci-goal-02.webp", "지휘소 · 상황판"), ("iso/mci-goal-01.webp", "의료소 · 부드러운 끝"), ("iso/mci-goal-03.webp", "분류 구역 · 부드러운 끝"), ("firstin-s-lens-atk-b.webp", "방수조 확대"),      # 2026-12-26 에 들어온 것
        ("firstin-s-roomfire.webp", "방 전체 불길"), ("firstin-s-winfire2f.webp", "창문 불길"), ("firstin-s-plume.webp", "굵은 연기 기둥"), ("firstin-v-follow.jpg", "출동 차량 줄 · 따라가기")]
-NEW2 = [("firstin-s-pump-side.png", "펌프차 · 옆"), ("firstin-s-cmdr-hd-d.webp", "지휘관 · 뒷모습"), ("iso/fig-cmdr-point-l.webp", "지휘관 · 왼팔 가리키기"), ("iso/s-aid-1.png", "부축해 나오기"),      # 정기 3회차(2026-12-26)
+NEW2 = [("firstin-s-pump-side.png", "펌프차 · 옆"), ("firstin-s-cmdr-hd2-d.webp", "지휘관 · 뒷모습"), ("iso/fig-cmdr-point-l.webp", "지휘관 · 왼팔 가리키기"), ("iso/s-aid-1.png", "부축해 나오기"),      # 정기 3회차(2026-12-26)
         ("iso/s-carry-1.png", "들것 운반"), ("iso/mci-place-soft.webp", "버스 사고 · 부드러운 끝"), ("firstin-v-follow-arr.jpg", "차량 도착 · 따라가기"), ("firstin-v-orbit.jpg", "드론 한 바퀴 · A방면")]
 ICON = [("tongje-icp-icon-%d.png" % (i + 1), n) for i, n in enumerate(["상황조사반", "현장지휘반", "안전관리반", "구급지휘반", "통신지원반", "자원지원반", "급수관리반"])] + [("tongje-icp-star.png", "별 · 노랑"), ("tongje-icp-star-b.png", "별 · 주황"), ("tongje-ic-30.png", "펌프차"), ("tongje-ic-29.png", "구급차"), ("iso/s-amb3d-e.png", "구급차 · 흰색")]
 MENU = [("deck", "교안"), ("drone", "드론"), ("doc", "문서"), ("indoor", "지도"), ("ictc", "센터"), ("send", "전송"), ("library", "자료실"), ("note", "회의"), ("skins", "스킨"), ("home", "홈")]
