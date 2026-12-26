@@ -4719,6 +4719,30 @@
   {
    "src": "media/firstin-v-orbit.mp4",
    "name": "실기평가표 해설 · 영상"
+  },
+  {
+   "src": "media/firstin-s-pin-fire.svg",
+   "name": "실기평가표 해설 · 불 · 호스 조각"
+  },
+  {
+   "src": "media/firstin-s-pin-flag.svg",
+   "name": "실기평가표 해설 · 불 · 호스 조각"
+  },
+  {
+   "src": "media/firstin-s-pin-n1.svg",
+   "name": "실기평가표 해설 · 불 · 호스 조각"
+  },
+  {
+   "src": "media/firstin-s-pin-n2.svg",
+   "name": "실기평가표 해설 · 불 · 호스 조각"
+  },
+  {
+   "src": "media/firstin-s-pin-n3.svg",
+   "name": "실기평가표 해설 · 불 · 호스 조각"
+  },
+  {
+   "src": "media/firstin-s-pin-person.svg",
+   "name": "실기평가표 해설 · 불 · 호스 조각"
   }
  ]
 }
