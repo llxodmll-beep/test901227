@@ -307,6 +307,20 @@ html.field .hlab{display:none}
 @media (min-width:701px){html.is-admin:not(.field) #bMore{display:inline-flex;align-items:center} html:not(.field) .htools:not(.open) :is(#bSample,#bFloor,#bReport,#bCsv,#bBackup,#bRestore,#bMore~.hlab){display:none}}
 .htools:not(.open) #bMore.need::after{content:'백업 필요';margin-left:8px;padding:0 8px;border-radius:99px;background:var(--bad);color:#fff;font-size:12px;line-height:20px}
 @media (max-width:600px){.hlab{display:none}}
+/* 도면 손질(축척 · 자르기 · 펴기 · 돌리기 · 흐리게)은 단추 하나로 묶어 도구를 한 줄에 둔다. 창은 도면 위에 떠서 도면을 밀지 않는다 */
+.tgrp{position:relative}
+#bTools{display:inline-flex;align-items:center;gap:7px;border-radius:8px}
+#bTools.on{background:#F8F8F6;border-color:#F8F8F6;color:#121314;font-weight:700}
+#bTools[aria-expanded="true"] svg{transform:rotate(180deg)}
+.tpop{position:absolute;right:0;top:calc(100% + 6px);z-index:40;width:300px;max-width:calc(100vw - 24px);display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:8px;background:#242324;box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.tpop[hidden]{display:none}
+.tpop .seg{display:grid;border:0;border-radius:0;gap:4px;overflow:visible}
+.tpop .seg button,.tpop .btn{min-height:40px;padding:0 12px;text-align:left;font-size:14px;border-radius:8px;border:1px solid var(--line);color:var(--ink)}
+.tpop .dim{min-height:40px;padding:0 12px;font-size:14px}.tpop .dim input{flex:1;width:auto;min-width:0;height:32px}
+.hint .undo{margin-left:6px}
+@media (min-width:1201px) and (max-width:1500px){html:not(.field) .bar{gap:10px 12px} html:not(.field) .bar .seg button{padding-left:9px;padding-right:9px} html:not(.field) .bar .grp{gap:5px;flex-wrap:nowrap}}
+@media (min-width:1201px) and (max-width:1340px){html:not(.field) .bar{gap:10px 9px} html:not(.field) .bar .seg button{padding-left:7px;padding-right:7px}}
+@media (max-height:480px){.tpop{width:420px;grid-template-columns:1fr 1fr;padding:8px;gap:6px}.tpop .seg{display:contents}}
 </style>
 </head>
 <body>
@@ -343,11 +357,12 @@ html.field .hlab{display:none}
     <div class="seg" id="segShow"><button data-v="both" aria-pressed="true">전·후 겹쳐</button><button data-v="pre" aria-pressed="false">전(동글 끔)</button><button data-v="post" aria-pressed="false">후(동글 켬)</button></div></div>
   <div class="grp"><span class="lab">기록</span>
     <div class="seg mode" id="segMode"><button data-v="off" aria-pressed="true">보기만</button><button data-v="pre" aria-pressed="false">전(동글 끔) 찍기</button><button data-v="post" aria-pressed="false">후(동글 켬) 찍기</button><button data-v="base" aria-pressed="false">이륙 지점</button></div></div>
-  <div class="grp"><span class="lab">도면</span>
+  <div class="grp tgrp"><button class="btn" id="bTools" aria-expanded="false" aria-controls="tPop"><span>도면 손질</span><svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+   <div class="tpop" id="tPop" hidden>
     <div class="seg" id="segTool"><button data-v="scale" aria-pressed="false">축척 맞추기</button><button data-v="crop" aria-pressed="false">자르기</button><button data-v="warp" aria-pressed="false">기울어진 도면 펴기</button></div>
     <button class="btn sm" id="bRot" title="도면을 시계 방향으로 90° 돌립니다(측정 지점도 함께)">90° 돌리기</button>
     <label class="dim" title="도면이 진하면 흐리게 해서 색 표시가 잘 보이게 합니다">흐리게 <input type="range" id="rDim" min="0" max="70" step="5" value="0"></label>
-    <button class="btn sm" id="bUndo" hidden>되돌리기</button></div>
+    <button class="btn sm" id="bUndo" hidden>되돌리기</button></div></div>
 </div>
 
 <main class="wrap">
@@ -633,8 +648,9 @@ function renderHint(){
     : m === 'warp' ? warpHint()
     : '점을 누르면 기록을 볼 수 있습니다. 기록하려면 위 「기록」에서 <b>전</b> 또는 <b>후</b>를 고르세요.';
   const f = curF();
-  const sc = m === 'crop' || m === 'warp' ? '' : f && f.wm ? `<span class="scaleinfo">축척: 도면 가로 ${f.wm} m · 층 높이 ${floorH()} m</span>` : '<span class="scaleinfo no">축척 없음 → 「도면 → 축척 맞추기」</span>';
-  $('#hint').innerHTML = t + h + sc;
+  const sc = m === 'crop' || m === 'warp' ? '' : f && f.wm ? `<span class="scaleinfo">축척: 도면 가로 ${f.wm} m · 층 높이 ${floorH()} m</span>` : '<span class="scaleinfo no">축척 없음 → 「도면 손질 → 축척 맞추기」</span>';
+  const un = tool.undo && tool.undo.floor.id === ui.floor ? ` <button class="btn sm undo" data-undo>${esc(tool.undo.label)} 되돌리기</button>` : '';
+  $('#hint').innerHTML = t + h + sc + un;
 }
 function render2d(){
   const f = P.floors.find(q => q.id === ui.floor);
@@ -707,6 +723,7 @@ function renderPoint(){
 function renderAll(){
   renderTabs(); renderHint();
   setPressed($('#segView'), ui.view); setPressed($('#segShow'), ui.show); setPressed($('#segMode'), ui.mode); setPressed($('#segTool'), ui.mode);
+  { const n = { scale: '축척 맞추는 중', crop: '자르는 중', warp: '도면 펴는 중' }[ui.mode]; $('#bTools').classList.toggle('on', !!n); $('#bTools span').textContent = n || '도면 손질'; }
   $('#bUndo').hidden = !(tool.undo && tool.undo.floor.id === ui.floor);
   if (tool.undo) $('#bUndo').textContent = tool.undo.label + ' 되돌리기';
   $('#v2d').hidden = ui.view !== '2d'; $('#v3d').hidden = ui.view !== '3d';
@@ -902,6 +919,13 @@ function snap(label){
   const f = curF();
   tool.undo = { label, floor: JSON.parse(JSON.stringify(f)), pts: JSON.parse(JSON.stringify(P.points.filter(p => p.floor === f.id))), base: P.base ? { ...P.base } : null };
 }
+/* 도면 손질 창: 고르면 닫고(돌리기 · 흐리게는 이어서 쓰게 열어 둠), 바깥 누름 · Esc 로 닫는다. 좁은 화면에서는 화면 안으로 자리를 맞춘다 */
+{ const b = $('#bTools'), t = $('#tPop');
+  const open = o => { t.hidden = !o; b.setAttribute('aria-expanded', o); if (!o) return; t.style.right = '0'; const r = t.getBoundingClientRect(); if (r.left < 12) t.style.right = (r.left - 12) + 'px'; };
+  b.onclick = () => open(t.hidden);
+  $('#segTool').addEventListener('click', e => { if (e.target.closest('button')) { open(false); b.focus(); } });
+  document.addEventListener('pointerdown', e => { if (!t.hidden && !e.target.closest('.tgrp')) open(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !t.hidden) { e.stopPropagation(); open(false); b.focus(); } }, true); }
 $('#bUndo').onclick = () => {
   const u = tool.undo; if (!u) return; const i = fIdx(u.floor.id); if (i < 0) return;
   P.floors[i] = u.floor; P.points = P.points.filter(p => p.floor !== u.floor.id).concat(u.pts); P.base = u.base;
@@ -939,6 +963,7 @@ async function doCrop(){
   tool.crop = null; ui.mode = 'off'; save(); renderAll(); toast('도면을 잘랐습니다' + (f.wm ? ` · 도면 가로 ${f.wm} m` : ''));
 }
 $('#hint').addEventListener('click', e => {
+  if (e.target.closest('[data-undo]')) return $('#bUndo').click();
   if (e.target.id === 'hCropOk') doCrop();
   if (e.target.id === 'hWarp3') askWarp();
   if (e.target.id === 'hWarpRe') { tool.pts = []; drawOv(); renderHint(); }
