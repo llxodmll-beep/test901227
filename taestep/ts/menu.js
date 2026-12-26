@@ -183,6 +183,8 @@ html body .modal .sheet input:focus-visible,html body .modal .sheet textarea:foc
     t0.d = Math.min(0, x); pan.style.transform = `translateX(${t0.d}px)`; }, { passive: true });
   side.addEventListener('touchend', () => { const far = t0 && t0.on && t0.d < -60; rest(); if (far) shut(); });
   side.addEventListener('touchcancel', rest);
+  /* 발표 화면: 메뉴 판에서 누른 글쇠로 뒤의 장이 넘어가지 않게 한다 */
+  if (document.body && document.body.classList.contains('play')) side.addEventListener('keydown', e => e.stopPropagation());
   addEventListener('pageshow', () => { unwatch(); side.classList.remove('open'); side.hidden = true; bt.setAttribute('aria-expanded', 'false'); });
   const put = () => { const back = document.querySelector('header.top a.back'); if (back) { back.replaceWith(nav); return; } const b = document.querySelector('.hm-top .brand'); if (b) b.after(nav); };
   /* 다른 메뉴 화면을 미리 받아 둔다 — 마우스를 올리거나 손가락을 대는 순간 받기 시작해, 눌렀을 때 바로 뜬다(화면 글만 받는다. 자료는 열 때 받는다) */

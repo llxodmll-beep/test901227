@@ -8,18 +8,20 @@
   const q = new URLSearchParams(location.search); const id = q.get('deck') || '';
   const ALONE = !!window.TS_DECK, EMBED = !!q.get('embed') && window.parent !== window; // 단독 HTML · 편집 화면 안에서 띄운 발표
   const deck = window.TS_DECK || (id ? await TSStore.load(id) : null);
+  /* 볼 수 없는 교안의 안내 화면: 게스트에게 메뉴 줄 */
+  const menuBar = async () => { if (ALONE || EMBED || typeof TSAccess === 'undefined') return; await TSAccess.ready; if (TSAccess.isGuest) TSAccess.guestBar({ cur: 'deck', title: '발표' }); };
   const drone = id === '현장지휘관의 두 번째 눈 드론 활용 전략';
   if (drone && !deck?.locked && (!Array.isArray(deck?.slides) || !deck.slides.length)) {
     const empty = Array.isArray(deck?.slides);
     document.body.innerHTML = `<div class="empty-page"><h1>${empty ? '발표할 슬라이드가 없습니다' : '교안을 불러오지 못했습니다'}</h1><p>${empty ? '목록에서 다른 교안을 선택하세요.' : '연결 상태를 확인하고 다시 시도하세요.'}</p><button class="btn pri">다시 시도</button> <a href="./#slides">목록으로</a></div>`;
-    document.querySelector('button').onclick = () => location.reload();
+    document.querySelector('button').onclick = () => location.reload(); menuBar();
     return;
   }
-  if (deck && deck.locked) { document.body.innerHTML = '<div class="empty-page"><h1>잠긴 폴더의 교안입니다</h1><p>내용이 암호화되어 있어 관리자만 열 수 있습니다.</p><p class="row" style="justify-content:center;gap:10px"><button class="btn pri" id="gIn">관리자로 들어가기</button><a class="btn ghost" href="./#slides">목록으로</a></p></div>'; document.getElementById('gIn').onclick = () => TSAccess.askLogin(() => location.reload()); return; }
-  if (!deck || !Array.isArray(deck.slides) || !deck.slides.length) { document.body.innerHTML = '<div class="empty-page"><h1>교안을 찾지 못했습니다</h1><p><a href="./#slides">목록으로 돌아가기</a></p></div>'; return; }
+  if (deck && deck.locked) { document.body.innerHTML = '<div class="empty-page"><h1>잠긴 폴더의 교안입니다</h1><p>내용이 암호화되어 있어 관리자만 열 수 있습니다.</p><p class="row" style="justify-content:center;gap:10px"><button class="btn pri" id="gIn">관리자로 들어가기</button><a class="btn ghost" href="./#slides">목록으로</a></p></div>'; document.getElementById('gIn').onclick = () => TSAccess.askLogin(() => location.reload()); menuBar(); return; }
+  if (!deck || !Array.isArray(deck.slides) || !deck.slides.length) { document.body.innerHTML = '<div class="empty-page"><h1>교안을 찾지 못했습니다</h1><p><a href="./#slides">목록으로 돌아가기</a></p></div>'; menuBar(); return; }
   /* 보기 전용(게스트): 발표만. 잠근 폴더의 교안과 인쇄(PDF · 유인물)는 관리자만 */
   if (!ALONE && typeof TSAccess !== 'undefined') { await TSAccess.ready; if (TSAccess.isGuest && (!TSAccess.guestCan(deck.folder) || q.get('print'))) { const why = TSAccess.isLocked(deck.folder) ? '잠긴 폴더의 교안입니다' : !TSAccess.guestCan(deck.folder) ? '게스트에게 공유되지 않은 교안입니다' : '인쇄 · PDF 내보내기는 관리자만 할 수 있습니다';
-    document.body.innerHTML = `<div class="empty-page"><h1>${why}</h1><p>지금은 보기 전용(게스트)입니다.</p><p class="row" style="justify-content:center;gap:10px"><button class="btn pri" id="gIn">관리자로 들어가기</button><a class="btn ghost" href="./#slides">목록으로</a></p></div>`; document.getElementById('gIn').onclick = () => TSAccess.askLogin(() => location.reload()); return; } }
+    document.body.innerHTML = `<div class="empty-page"><h1>${why}</h1><p>지금은 보기 전용(게스트)입니다.</p><p class="row" style="justify-content:center;gap:10px"><button class="btn pri" id="gIn">관리자로 들어가기</button><a class="btn ghost" href="./#slides">목록으로</a></p></div>`; document.getElementById('gIn').onclick = () => TSAccess.askLogin(() => location.reload()); menuBar(); return; } }
   document.title = deck.title + ' — TAESTEP';
   /* 첫 화면의 '최근 연 교안' */
   if (!ALONE && !EMBED && id) { try { const r = JSON.parse(localStorage.getItem('taestep:recent') || '[]').filter(x => x !== id); r.unshift(id); localStorage.setItem('taestep:recent', JSON.stringify(r.slice(0, 12))); } catch (e) { } }
@@ -342,7 +344,7 @@
   const presenter = () => window.open(`play.html?deck=${encodeURIComponent(id)}&view=presenter`, 'taestep-presenter', 'width=1100,height=720');
   /* 모드 스위치: 발표 화면에서는 그 자리에서 바뀐다(잠긴 폴더의 교안이면 게스트로 바꿀 때 다시 연다) */
   let toastT = 0; const toast = t => { let o = document.getElementById('toast'); if (!o) { o = document.createElement('div'); o.id = 'toast'; o.className = 'toast'; document.body.appendChild(o); } o.textContent = t; o.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { o.hidden = true; }, 2600); };
-  if (!ALONE && !EMBED && typeof TSAccess !== 'undefined') { const paint = TSAccess.modeSwitch($('modeSw'), { cls: 'dark', say: t => toast(t), changed: () => { if (TSAccess.isGuest && !TSAccess.guestCan(deck.folder)) return location.reload(); toast(TSAccess.isGuest ? '게스트(보기 전용)로 바꿨습니다' : '관리자로 바꿨습니다'); } }); TSAccess.ready.then(() => { paint(); $('modeSep').hidden = $('modeSw').hidden; }); }
+  if (!ALONE && !EMBED && typeof TSAccess !== 'undefined') { const paint = TSAccess.modeSwitch($('modeSw'), { cls: 'dark', say: t => toast(t), changed: () => { if (TSAccess.isGuest && !TSAccess.guestCan(deck.folder)) return location.reload(); guestTop(); toast(TSAccess.isGuest ? '게스트(보기 전용)로 바꿨습니다' : '관리자로 바꿨습니다'); } }); TSAccess.ready.then(() => { paint(); $('modeSep').hidden = $('modeSw').hidden; }); }
   $('btPrev').onclick = prev; $('btNext').onclick = next; $('btGrid').onclick = () => overview(); $('btNotes').onclick = notes; $('btPres').onclick = presenter; $('btFull').onclick = full; $('btExit').onclick = back;
   $('ovClose').onclick = () => overview(false);
   if (ch) ch.onmessage = e => { const m = e.data || {}; if (m.type === 'hello') tell(); else if (m.type === 'cmd') { if (m.cmd === 'next') next(); else if (m.cmd === 'prev') prev(); } };
@@ -376,6 +378,10 @@
   const showBar = () => { B.classList.add('bar-on'); clearTimeout(barT); barT = setTimeout(() => { if (hold || !pop.hidden && pop.matches(':hover')) return showBar(); hideBar(); }, 3200); };
   bar.addEventListener('pointerenter', () => { hold = true; }); bar.addEventListener('pointerleave', () => { hold = false; if (barOn()) showBar(); });
   bar.addEventListener('click', () => { if (barOn()) showBar(); }, true);
+  /* 게스트 메뉴 줄: 아래 막대가 나올 때 위에 함께 나온다(장을 볼 때는 숨김). 관리자로 바뀌면 숨는다 */
+  let topBar = null; const guestTop = () => { if (topBar || ALONE || EMBED || typeof TSAccess === 'undefined' || !TSAccess.isGuest) return; topBar = TSAccess.guestBar({ cur: 'deck', title: deck.title, live: true });
+    topBar.addEventListener('pointerenter', () => { hold = true; }); topBar.addEventListener('pointerleave', () => { hold = false; if (barOn()) showBar(); }); };
+  guestTop();
   grip.addEventListener('click', e => { e.stopPropagation(); barOn() ? hideBar() : showBar(); });
   grip.addEventListener('touchend', e => { e.preventDefault(); showBar(); }); // 손잡이는 눌러도 · 그 위에서 밀어 올려도 열린다
   addEventListener('mousemove', e => { if (e.clientY > innerHeight - 64 && !RD.on()) showBar(); }); // PC: 마우스를 맨 아래로
