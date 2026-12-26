@@ -1,6 +1,7 @@
 # 41쪽 끝: 구조대원 2명이 구조대상자를 어깨동무로 부축해 걸어 나온다(2026-12-26 사용자 요청) → firstin-s-aid12.webp [선 컷 1 + 걷는 12컷]
 # 원본 iso/act-rescue.jpg 에서 세 사람을 오려 다리를 번갈아 내딛게 하고, 부축하는 두 사람의 헬멧을 구조대원 색(빨강)으로. 배경은 세 사람을 지운 빈 출입문 → firstin-g-rescue-n-i-c4.jpg
-import cv2, numpy as np, sys
+import cv2, numpy as np, sys, os
+N = int(os.environ.get('N', 12))
 from PIL import Image
 M = 'taestep/media/'; OUT = sys.argv[1] if len(sys.argv) > 1 else M; Q = 3
 A = cv2.imread(M + 'iso/act-rescue.jpg'); B = cv2.imread(M + 'firstin-g-rescue-n-i-c3.jpg'); H, W = A.shape[:2]
@@ -48,11 +49,12 @@ def pose(f, still=False):
         for u, s in sorted(L, key=lambda q: q[0]): sh = .78 + .22 * u; s = s.copy(); s[..., :3] *= sh; d = put(d, s)
     sway = 0 if still else 1.1 * np.sin(th); R = cv2.getRotationMatrix2D((280 * Q, 210 * Q), sway, 1); R[1, 2] += 0 if still else -(1 - abs(np.cos(th + .2))) * 2.2 * Q
     return put(d, warp(G, body, R))
-CX0, CX1, CY0, CY1 = 150, 410, 58, 326; cells = [pose(0, True)] + [pose((i + .4) / 12) for i in range(12)]; out = []
+CX0, CX1, CY0, CY1 = 150, 410, 58, 326; cells = [pose(0 if N == 12 else .25, True)] + [pose((i + .4) / N) for i in range(N)]; out = []
 for c in cells:
     c = c[CY0 * Q:CY1 * Q, CX0 * Q:CX1 * Q]; c = cv2.resize(c, (CX1 - CX0, CY1 - CY0), interpolation=cv2.INTER_AREA); a = c[..., 3:]; sd = np.zeros(c.shape[:2], np.float32); cv2.ellipse(sd, (130, 250), (100, 13), 0, 0, 360, .42, -1); sd = cv2.GaussianBlur(sd, (0, 0), 6)[..., None]
     o = a + sd * (1 - a); rgb = np.where(o > 1e-3, (c[..., :3] + np.float32([.16, .10, .10]) * sd * (1 - a)) / np.maximum(o, 1e-3), 0); out.append((np.dstack([rgb[..., ::-1], o]).clip(0, 1) * 255).astype(np.uint8))
-Image.fromarray(np.hstack(out), 'RGBA').save(OUT + 'firstin-s-aid12.webp', quality=86, method=4)
+Image.fromarray(np.hstack(out), 'RGBA').save(OUT + 'firstin-s-aid%d.webp' % N, quality=86, method=4)
+if N != 12: sys.exit()      # 컷 수만 바꿔 만들 때는 띠만
 # 3) 빈 출입문: 문턱이 기울어진 만큼 눕혀 놓고 좌우의 성한 자리를 이어 메운다
 m = cv2.warpAffine((mk(OL, 1, .5) * 255).astype(np.uint8), np.float32([[K, 0, OX], [0, K, OY]]), (B.shape[1], B.shape[0])); m = cv2.dilate(m, np.ones((7, 7))); cv2.fillPoly(m, [np.int32([(1311, 740), (1330, 733), (1408, 726), (1416, 738), (1418, 752), (1400, 772), (1385, 778), (1330, 776), (1322, 768)])], 255); x0, y0, x1, y1 = 1285, 560, 1470, 800; SL = -.17
 sh = np.float32([[1, 0, 0], [-SL, 1, 0]]); P = B[y0:y1, x0:x1].copy(); gy, gx = np.mgrid[y0:y1, x0:x1]; Pm = m[y0:y1, x0:x1]; hh = y1 - y0 + 60; T = np.float32([[1, 0, 0], [-SL, 1, 0]]); p = cv2.warpAffine(P, T, (x1 - x0, hh), borderMode=1).astype(np.float32); pm = cv2.warpAffine(Pm, T, (x1 - x0, hh)) > 10; 

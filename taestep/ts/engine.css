@@ -1197,6 +1197,10 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 /* 걸어와 멈춘 뒤 다른 자세의 조각으로 바뀌는 인물(vanish) */
 .ts-live .ts-el[data-vanish].vanished { opacity: 0 !important; transition: opacity .3s linear; }
 .ts-live .ts-slide.is-active .ts-el.walking .ts-sheet > img, .ts-live .ts-slide.is-active .ts-el[data-walk="always"] .ts-sheet > img { animation: wk-sheet calc(var(--wk) * 2) steps(var(--n)) infinite; }
+/* 서 있는 미니어처의 숨쉬기(idle breathe): 발은 제자리, 몸만 아주 조금 오르내리고 무게가 옮겨 간다 */
+.ts-live .ts-slide.is-active .ts-el[data-idle="breathe"] > .ts-imgbox { transform-origin: 50% 97%; animation: idle-breathe var(--idp, 3.6s) ease-in-out var(--idd, 0s) infinite; }
+@keyframes idle-breathe { 0%, 100% { transform: none; } 28% { transform: scaleY(1.013) skewX(.35deg); } 55% { transform: scaleY(1.002) skewX(.1deg); } 80% { transform: scaleY(1.012) skewX(-.4deg); } }
+.no-motion .ts-el[data-idle="breathe"] > .ts-imgbox { animation: none !important; }
 @keyframes wk-sheet { from { transform: translateX(calc(-100% / (var(--n) + 1))); } to { transform: translateX(-100%); } }
 @keyframes wk-top { 0%, 50%, 100% { transform: translateY(calc(1.6% * var(--wa, 1))) rotate(calc(1.2deg * var(--wa, 1))); } 25% { transform: translateY(0) rotate(calc(-.8deg * var(--wa, 1))); } 75% { transform: translateY(0) rotate(calc(-.8deg * var(--wa, 1))); } }
 @keyframes wk-leg { 0%, 100% { transform: rotate(calc(6deg * var(--wa, 1))) scaleY(1); } 25% { transform: rotate(0deg) scaleY(calc(1 - .1 * var(--wa, 1))); } 50% { transform: rotate(calc(-6deg * var(--wa, 1))) scaleY(1); } 75% { transform: rotate(0deg) scaleY(1); } }
