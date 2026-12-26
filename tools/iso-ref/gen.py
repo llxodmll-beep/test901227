@@ -613,13 +613,14 @@ def r_pov(n, total):
     els += D.band("b", "앞 유리 틀은 한 장, 바깥 풍경만 바꾼다 — 그래서 달리는 것처럼 보인다", 1)
     return D.slide("r-pov", els, D.light_bg(n), org(AP.POV) + " · 운전실 앞 유리 틀 = firstin-o-cab.png · 달리는 길 = firstin-v-povgo-b.mp4(반복) · 현장 도착 = firstin-v-povarr-b.mp4(원래는 한 번 재생).\n[화면] 영상 두 칸은 저절로 돌고 소리가 없다.")
 @D.add
-def r_vid(n, total):
-    els = base(n, total, "08 영상", "움직이는 표지 · 장면 다섯 — 카메라가 돌고, 불길이 인다"); cw, ch, g = 553.3, 306, 20
-    c = [("firstin-cover.mp4", "표지 · 처음 판"), ("firstin-cover-c.mp4", "표지 · 보강판"), ("firstin-cover-d.mp4", "표지 · 글 자리 비움"), ("mbrief/opening-icc-fire.mp4", "화염 속 지휘관")]
+def r_vid(n, total):      # 2026-12-27 사용자 요청: 「실기평가표 해설」이 지금 쓰는 최신판으로 모두 바꿈
+    els = base(n, total, "08 영상", "움직이는 장면 여섯 — 지금 교안에서 쓰는 최신판이다"); cw, ch, g = 553.3, 306, 20
+    c = [("mbrief/opening-icc-action-j.mp4", "화염 속 지휘관"), ("firstin-cover-e.mp4", "표지 · 투입 직전"), ("firstin-v-follow-b.mp4", "출동 행렬 · 뒤따르기"), ("firstin-v-follow-arr-b.mp4", "현장 도착"), ("firstin-v-orbit-d.mp4", "방면 돌아보기")]
     for i, (s, nm) in enumerate(c): els += vid("v", 110 + (i % 3) * (cw + g), 232 + (i // 3) * (ch + g), cw, ch, s, nm, i)
-    els += pic("g", 110 + cw + g, 232 + ch + g, cw, ch, AP.t("firstin-s-view360.webp"), "드론 360도 영상", fit="contain") + pic("g", 110 + 2 * (cw + g), 232 + ch + g, cw, ch, MM + "firstin-cover-b.jpg", "표지 · 생성 그림(정지)")
-    els += D.band("b", "표지는 한 번 재생하고 멈춘다 — 본문에서는 작은 칸에서만 돌린다", 1)
-    return D.slide("r-vid", els, D.light_bg(n), T8 + " · ".join("%s = %s" % (b, a) for a, b in c) + " · 드론 360도 영상 = firstin-s-view360.webp · 표지 정지 그림 = firstin-cover-b.jpg.\n[화면] 이 장은 보기용이라 영상이 모두 반복된다. 소리 없음.")
+    [e.update(py=(12 if "opening" in e.get("vsrc", "") else 88 if "cover-e" in e.get("vsrc", "") else 50)) for e in els if e.get("vsrc")]      # 머리 · 발이 잘리지 않게
+    els += pic("g", 110 + 2 * (cw + g), 232 + ch + g, cw, ch, AP.t("firstin-s-view360.webp"), "드론 영상 화면", fit="cover")
+    els += D.band("b", "사람이 뛰어들고, 차가 줄지어 서고, 드론이 돈다 — 움직임마다 보여 줄 것은 하나", 1)
+    return D.slide("r-vid", els, D.light_bg(n), T8 + " · ".join("%s = %s" % (b, a) for a, b in c) + " · 드론 영상 화면 = firstin-s-view360.webp.\n[쓰는 곳] 「실기평가표 해설」 1쪽(화염 속 지휘관) · 2쪽(표지 — 이 영상은 2쪽 화면을 그대로 찍은 것) · 20쪽(출동 행렬 · 현장 도착) · 25쪽(방면 돌아보기) · 39쪽(드론 영상 화면).\n[지난 판] 표지 · 처음 판 firstin-cover.mp4 · 보강판 firstin-cover-c.mp4 · 글 자리 비움 firstin-cover-d.mp4 · 화염 속 지휘관 mbrief/opening-icc-fire.mp4 · 표지 정지 그림 firstin-cover-b.jpg — 파일은 그림 보관함에 그대로 있다.\n[화면] 이 장은 보기용이라 영상이 모두 반복된다. 소리 없음.")
 D.add(grid("r-fig", "08 인물 조각", "새로 오린 인물 여덟 — 앞모습 · 진입 자세 · 방수조", [(a, b, {}) for a, b, _ in cells(AP.FIG)], 4, "장면 속 인물은 이 여덟을 먼저 쓴다 — 신발과 공기통까지 온전한 판이다", org(AP.FIG), fit="contain"))
 D.add(grid("r-figd", "08 인물 조각 · 저녁", "저녁 색 인물 열둘 — 저녁 배경에 얹어도 떠 보이지 않는다", [(a, b, {}) for a, b, _ in cells(AP.FIGD)], 6, "배경이 저녁이면 사람도 저녁 색으로 — 낮 조각을 그대로 얹지 않는다", org(AP.FIGD), fit="contain"))
 def walks(sid, title, g, band):

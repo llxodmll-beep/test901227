@@ -27770,7 +27770,7 @@
      "y": 116,
      "w": 1700,
      "h": 90,
-     "html": "움직이는 표지 · 장면 다섯 — 카메라가 돌고, 불길이 인다",
+     "html": "움직이는 장면 여섯 — 지금 교안에서 쓰는 최신판이다",
      "fs": 54,
      "color": "#0B1B33",
      "weight": 800,
@@ -27803,11 +27803,12 @@
      "y": 242,
      "w": 533.3,
      "h": 232,
-     "src": "media/iso/t-firstin-cover-p.jpg",
+     "src": "media/iso/t-opening-icc-action-j-p.jpg",
      "fit": "cover",
      "radius": 10,
-     "vsrc": "media/iso/t-firstin-cover.mp4",
-     "anim": "fade"
+     "vsrc": "media/iso/t-opening-icc-action-j.mp4",
+     "anim": "fade",
+     "py": 12
     },
     {
      "id": "v-1279",
@@ -27816,7 +27817,7 @@
      "y": 480,
      "w": 533.3,
      "h": 50,
-     "html": "표지 · 처음 판",
+     "html": "화염 속 지휘관",
      "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
@@ -27850,11 +27851,12 @@
      "y": 242,
      "w": 533.3,
      "h": 232,
-     "src": "media/iso/t-firstin-cover-c-p.jpg",
+     "src": "media/iso/t-firstin-cover-e-p.jpg",
      "fit": "cover",
      "radius": 10,
-     "vsrc": "media/iso/t-firstin-cover-c.mp4",
-     "anim": "fade"
+     "vsrc": "media/iso/t-firstin-cover-e.mp4",
+     "anim": "fade",
+     "py": 88
     },
     {
      "id": "v-1282",
@@ -27863,7 +27865,7 @@
      "y": 480,
      "w": 533.3,
      "h": 50,
-     "html": "표지 · 보강판",
+     "html": "표지 · 투입 직전",
      "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
@@ -27897,11 +27899,12 @@
      "y": 242,
      "w": 533.3,
      "h": 232,
-     "src": "media/iso/t-firstin-cover-d-p.jpg",
+     "src": "media/iso/t-firstin-v-follow-b-p.jpg",
      "fit": "cover",
      "radius": 10,
-     "vsrc": "media/iso/t-firstin-cover-d.mp4",
-     "anim": "fade"
+     "vsrc": "media/iso/t-firstin-v-follow-b.mp4",
+     "anim": "fade",
+     "py": 50
     },
     {
      "id": "v-1285",
@@ -27910,7 +27913,7 @@
      "y": 480,
      "w": 533.3,
      "h": 50,
-     "html": "표지 · 글 자리 비움",
+     "html": "출동 행렬 · 뒤따르기",
      "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
@@ -27944,11 +27947,12 @@
      "y": 568,
      "w": 533.3,
      "h": 232,
-     "src": "media/iso/t-opening-icc-fire-p.jpg",
+     "src": "media/iso/t-firstin-v-follow-arr-b-p.jpg",
      "fit": "cover",
      "radius": 10,
-     "vsrc": "media/iso/t-opening-icc-fire.mp4",
-     "anim": "fade"
+     "vsrc": "media/iso/t-firstin-v-follow-arr-b.mp4",
+     "anim": "fade",
+     "py": 50
     },
     {
      "id": "v-1288",
@@ -27957,7 +27961,7 @@
      "y": 806,
      "w": 533.3,
      "h": 50,
-     "html": "화염 속 지휘관",
+     "html": "현장 도착",
      "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
@@ -27968,7 +27972,7 @@
      "delay": 0.15000000000000002
     },
     {
-     "id": "g-1289",
+     "id": "v-1289",
      "type": "shape",
      "x": 683.3,
      "y": 558,
@@ -27981,36 +27985,39 @@
      "color": "#FFFFFF",
      "radius": 18,
      "stroke": "#B8C2D3",
-     "sw": 2
+     "sw": 2,
+     "delay": 0.2
     },
     {
-     "id": "g-1290",
+     "id": "v-1290",
      "type": "image",
      "x": 693.3,
      "y": 568,
      "w": 533.3,
      "h": 232,
-     "src": "media/iso/t-firstin-s-view360.webp",
-     "fit": "contain",
+     "src": "media/iso/t-firstin-v-orbit-d-p.jpg",
+     "fit": "cover",
      "radius": 10,
-     "anim": "zoom",
-     "dur": 0.6
+     "vsrc": "media/iso/t-firstin-v-orbit-d.mp4",
+     "anim": "fade",
+     "py": 50
     },
     {
-     "id": "g-1291",
+     "id": "v-1291",
      "type": "text",
      "x": 693.3,
      "y": 806,
      "w": 533.3,
      "h": 50,
-     "html": "드론 360도 영상",
+     "html": "방면 돌아보기",
      "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
      "align": "center",
      "lh": 1.1,
      "valign": "middle",
-     "anim": "fade"
+     "anim": "fade",
+     "delay": 0.2
     },
     {
      "id": "g-1292",
@@ -28035,7 +28042,7 @@
      "y": 568,
      "w": 533.3,
      "h": 232,
-     "src": "media/firstin-cover-b.jpg",
+     "src": "media/iso/t-firstin-s-view360.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -28048,7 +28055,7 @@
      "y": 806,
      "w": 533.3,
      "h": 50,
-     "html": "표지 · 생성 그림(정지)",
+     "html": "드론 영상 화면",
      "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
@@ -28081,7 +28088,7 @@
      "y": 900,
      "w": 1640,
      "h": 84,
-     "html": "표지는 한 번 재생하고 멈춘다 — 본문에서는 작은 칸에서만 돌린다",
+     "html": "사람이 뛰어들고, 차가 줄지어 서고, 드론이 돈다 — 움직임마다 보여 줄 것은 하나",
      "fs": 30,
      "color": "#FFFFFF",
      "weight": 800,
@@ -28119,7 +28126,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 표지 · 처음 판 = firstin-cover.mp4 · 표지 · 보강판 = firstin-cover-c.mp4 · 표지 · 글 자리 비움 = firstin-cover-d.mp4 · 화염 속 지휘관 = mbrief/opening-icc-fire.mp4 · 드론 360도 영상 = firstin-s-view360.webp · 표지 정지 그림 = firstin-cover-b.jpg.\n[화면] 이 장은 보기용이라 영상이 모두 반복된다. 소리 없음.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 화염 속 지휘관 = mbrief/opening-icc-action-j.mp4 · 표지 · 투입 직전 = firstin-cover-e.mp4 · 출동 행렬 · 뒤따르기 = firstin-v-follow-b.mp4 · 현장 도착 = firstin-v-follow-arr-b.mp4 · 방면 돌아보기 = firstin-v-orbit-d.mp4 · 드론 영상 화면 = firstin-s-view360.webp.\n[쓰는 곳] 「실기평가표 해설」 1쪽(화염 속 지휘관) · 2쪽(표지 — 이 영상은 2쪽 화면을 그대로 찍은 것) · 20쪽(출동 행렬 · 현장 도착) · 25쪽(방면 돌아보기) · 39쪽(드론 영상 화면).\n[지난 판] 표지 · 처음 판 firstin-cover.mp4 · 보강판 firstin-cover-c.mp4 · 글 자리 비움 firstin-cover-d.mp4 · 화염 속 지휘관 mbrief/opening-icc-fire.mp4 · 표지 정지 그림 firstin-cover-b.jpg — 파일은 그림 보관함에 그대로 있다.\n[화면] 이 장은 보기용이라 영상이 모두 반복된다. 소리 없음.",
    "tr": "morph"
   },
   {
@@ -36815,5 +36822,5 @@
    "tr": "morph"
   }
  ],
- "modified": "2026-12-26T22:36:43.000Z"
+ "modified": "2026-12-26T23:04:52.000Z"
 }
