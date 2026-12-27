@@ -726,14 +726,21 @@ def dilemma(n):
     q = dict(step=n + 1, exit=n + 2); e = [oimg('s-evfire.webp', 678.75, 387.8, 294, 325.9, step=n, anim='fade', dur=.35, sfx='drum', sfxVol=.6)] + otag(790, 640, '전기차 열폭주', RED_, side='l', step=n, delay=.5, exit=n + 1)
     e += lens('s-lens-ev.webp', 960, 40, 470, 395, 'B방면 골목 — 전기차 열폭주', col='#FF5A4A', step=n, delay=.5, exit=n + 2)
     e += [S(0, 500, 1456, 580, 'rgba(8,13,28,.86)', shape='rect', radius=0, anim='fade', dur=.5, **q), S(0, 500, 1456, 5, OR, shape='rect', radius=0, anim='wipe', dur=.7, **q),
-          T(48, 522, 1180, 56, '지금 뿌릴 수 있는 물줄기는 <span style="color:#FF9A4D">하나</span> — 어디부터?', 42, '#FFFFFF', 800, lh=1.25, ls=-0.04, anim='mask', delay=.2, **q)]
-    for j, (k, t, col, up, dn) in enumerate((('A', '구조를 계속한다', '#E8590C', '4층 · 옥상 구조대상자 2명을 놓치지 않는다', '전기차 불이 의료소 · 건물로 번질 수 있다'), ('B', '전기차를 먼저 막는다', '#2F86D6', '의료소와 B방면으로 번지는 것을 막는다', '구조가 늦어지고 3층 불이 커질 수 있다'))):
-        x, d = 48 + j * 592, round(.6 + .5 * j, 2); c = dict(q, delay=d)
-        e += [S(x, 602, 572, 420, '#14203C', shape='round', radius=12, stroke=col, sw=3, anim='rise', dur=.6, **c), S(x + 24, 626, 76, 76, col, k, 44, '#FFFFFF', shape='round', radius=10, anim='rise', dur=.6, **c), T(x + 118, 638, 440, 52, t, 36, '#FFFFFF', 800, lh=1.4, ls=-0.04, anim='rise', dur=.6, **c)]
-        e[-3].update(idle='trace', idleC={'A': '255,154,77', 'B': '92,184,238'}[k], idleP=6, idleAt=round(3.0 * j, 1), idleA=1)      # 테두리에 빛이 돈다(A 와 B 가 3초씩 엇갈려)
-        for q_ in e[-3:]: q_['link'] = 'slide:sc-risk-%s' % k.lower()
-        for m, (hd, hc, tx) in enumerate((('얻는 것', '#7ADCE6', up), ('감수할 것', '#FF9A8A', dn))): e += [T(x + 28, 728 + m * 142, 510, 38, hd, 26, hc, 800, lh=1.4, anim='fade', step=q['step'], exit=q['exit'], delay=round(d + .4 + m * .35, 2)), T(x + 28, 768 + m * 142, 516, 84, tx, 30, '#E9EDF6', 700, lh=1.36, ls=-0.04, anim='fade', step=q['step'], exit=q['exit'], delay=round(d + .5 + m * .35, 2))]; e[-1]['link'] = e[-2]['link'] = 'slide:sc-risk-%s' % k.lower()
-    e += [T(900, 532, 526, 44, '상자를 누르면 결과가 펼쳐진다', 28, '#FFD2A8', 700, 'right', lh=1.4, ls=-0.03, anim='fade', delay=1.9, **q), dict(id='dil-cd', type='widget', kind='countdown', x=1236, y=640, w=196, h=196, sec=30, unit='초', look='dark', step=q['step'], exit=q['exit'], anim='fade', delay=1.6), T(1226, 850, 216, 130, '하나를 고르고<br>이유를 말한다', 29, '#FFFFFF', 800, 'center', lh=1.42, ls=-0.04, anim='fade', delay=1.8, **q)]
+          T(48, 522, 1180, 56, '지금 뿌릴 수 있는 물줄기는 <span style="color:#FF9A4D">하나</span>, 어디부터?', 42, '#FFFFFF', 800, lh=1.25, ls=-0.04, anim='mask', delay=.2, **q)]
+    # 2026-12-27 사용자 요청: 글을 줄이고 미니어처로 — 위 = 고르면 벌어지는 장면, 아래 = 얻는 것 · 감수할 것(그림 + 낱말). 바탕 · 작은 그림은 cut/r43_choice.py
+    for j, (k, t, col, up, dn) in enumerate((('A', '구조를 계속한다', '#E8590C', '구조대상자<br>2명 구조', '의료소 ·<br>건물 위협'), ('B', '전기차를 먼저 막는다', '#2F86D6', '의료소 ·<br>B방면 보호', '구조 지연<br>3층 불 확대'))):
+        x, d = 48 + j * 592, round(.6 + .5 * j, 2); c = dict(q, delay=d); lo = k.lower(); w_ = lambda dl, **r: dict(step=q['step'], exit=q['exit'], delay=round(d + dl, 2), **r); g = len(e)
+        e += [S(x, 602, 572, 420, '#14203C', shape='round', radius=12, stroke=col, sw=3, anim='rise', dur=.6, **c), S(x + 20, 616, 66, 66, col, k, 40, '#FFFFFF', shape='round', radius=10, anim='rise', dur=.6, **c), T(x + 104, 622, 450, 54, t, 38, '#FFFFFF', 800, lh=1.4, ls=-0.04, anim='rise', dur=.6, **c)]
+        e[g].update(idle='trace', idleC={'A': '255,154,77', 'B': '92,184,238'}[k], idleP=6, idleAt=round(3.0 * j, 1), idleA=1)      # 테두리에 빛이 돈다(A 와 B 가 3초씩 엇갈려)
+        e.append(img('s-ch-bg-%s.webp' % lo, x + 20, 694, 532, 180, anim='fade', **w_(.2)))
+        if k == 'A': e.append(dict(img('s-aid24-m.webp', x + 200, 696, 172, 177.3, anim='fade', **w_(.45)), walk='always', sheet=24, walkT=1.1))
+        else: e += [img('s-evcard-a.webp', x + 30, 697, 206, 173.2, anim='fade', **w_(.4)), img('s-waterb.webp', x + 196, 742, 170, 117, anim='fade', **w_(.9)), img('s-team-d2.png', x + 352, 728, 200, 136.6, anim='fade', **w_(.55))]
+        for m, (hd, hc, tx) in enumerate((('얻는 것', '#7ADCE6', up), ('감수할 것', '#FF9A8A', dn))):
+            X_ = x + 20 + m * 272
+            e += [S(X_, 886, 260, 122, 'rgba(255,255,255,.07)', shape='round', radius=10, anim='fade', **w_(.7 + m * .3)), img('s-ch-%s%d.webp' % (lo, m + 1), X_ + 8, 894, 106, 106, anim='pop', **w_(.8 + m * .3)),
+                  T(X_ + 124, 892, 134, 32, hd, 24, hc, 800, lh=1.3, anim='fade', **w_(.85 + m * .3)), T(X_ + 124, 924, 136, 78, tx, 27, '#FFFFFF', 800, lh=1.36, ls=-0.05, anim='fade', **w_(.9 + m * .3))]
+        for q_ in e[g:]: q_['link'] = 'slide:sc-risk-%s' % lo
+    e += [dict(T(900, 532, 526, 44, '상자를 누르면 결과가 펼쳐진다', 28, '#FFD2A8', 700, 'right', lh=1.4, ls=-0.03, anim='fade', delay=1.9, **q), rk=900), dict(id='dil-cd', type='widget', kind='countdown', x=1236, y=640, w=196, h=196, sec=30, unit='초', look='dark', step=q['step'], exit=q['exit'], anim='fade', delay=1.6), T(1226, 850, 216, 130, '하나를 고르고<br>이유를 말한다', 29, '#FFFFFF', 800, 'center', lh=1.42, ls=-0.04, anim='fade', delay=1.8, **q)]
     z = dict(step=n + 2); X = 24
     e += [S(X, 40, 900, 74, 'rgba(8,13,28,.92)', shape='round', radius=10, anim='wipe', dur=.6, delay=1.4, **z), S(X, 40, 150, 74, OR, '판단 예시', 28, '#FFFFFF', shape='round', radius=10, anim='fade', delay=1.5, **z),
           T(X + 170, 56, 720, 44, '구조는 계속 · 의료소는 옮기고 · 물은 더 부른다', 32, '#FFFFFF', 800, lh=1.35, ls=-0.04, anim='mask', delay=1.8, **z)]
