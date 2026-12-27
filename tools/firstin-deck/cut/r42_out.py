@@ -29,19 +29,22 @@ def window():
     yy, xx = np.mgrid[:b.shape[0], :b.shape[1]].astype(np.float32); f = np.float32([14, 9, 9]) + np.float32([16, 12, 14]) * np.clip((yy - 330) / 190, 0, 1)[..., None] * np.clip((xx - 260) / 200, 0, 1)[..., None]; b = b * (1 - k) + f * k
     o = im.copy(); o[Y0:Y0 + 120, X0:X0 + 140] = cv2.resize(b, (140, 120), interpolation=cv2.INTER_AREA); g = soft([(740, 372), (808, 372), (808, 446), (740, 446)], 1.4); save('s-win4-empty-a.webp', o, g, (732, 364, 816, 454)); return o * g + E * (1 - g)
 def masks():
-    """앞을 보는 구조대원 둘(붉은 헬멧) 얼굴에 면체"""
+    """앞을 보는 구조대원 둘(붉은 헬멧) 얼굴에 면체. 2026-12-27 「면체가 계속 흔들려」: 장마다 얼굴을 따로 찾던 것을, 헬멧 자리(24장을 매끈하게 이은 값)에 한 덩어리로 묶었다"""
     from PIL import Image
-    a = np.asarray(Image.open(M + 's-aid24-h.webp').convert('RGBA')).astype(np.float32); out = []
-    for c in np.split(a, a.shape[1] // 260, 1):
-        c = c.copy(); r = ((c[..., 0] > 110) & (c[..., 1] < 70) & (c[..., 2] < 80) & (c[..., 3] > 200)).astype(np.uint8); r[90:] = 0; n, lb, st, ce = cv2.connectedComponentsWithStats(cv2.morphologyEx(r, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)))
-        for i in np.argsort(-st[1:, 4])[:2] + 1:
-            x, y, w, h = st[i][:4]; sk = (c[..., 0] > 95) & (c[..., 0] - c[..., 2] > 14) & (c[..., 0] - c[..., 2] < 95) & (c[..., 1] > 60); q = np.zeros_like(sk); q[int(y + h * .72):int(y + h * 1.45), max(0, x - 2):x + w + 2] = 1; ys, xs = np.nonzero(sk & (q > 0)); fx, fy = np.median(xs), y + h * 1.24; S = 8; R = 26; X, Y = int(fx) - R, int(fy) - R
-            t = np.zeros((2 * R * S, 2 * R * S, 4), np.float32); P = lambda u, v: (int((R + u + fx % 1) * S), int((R + v + fy % 1) * S)); E_ = lambda u, v, a_, b_, col: cv2.ellipse(t, P(u, v), (int(a_ * S), int(b_ * S)), 0, 0, 360, (*col, 255.), -1, cv2.LINE_AA)
-            E_(0, 0, w * .33, h * .52, (24, 24, 30)); E_(0, -h * .10, w * .25, h * .29, (74, 88, 104)); E_(-1.6, -h * .19, w * .15, h * .13, (138, 156, 172)); E_(0, h * .34, w * .135, h * .16, (46, 46, 54)); E_(0, h * .36, w * .07, h * .085, (92, 92, 102))
-            t = cv2.resize(t, (2 * R, 2 * R), interpolation=cv2.INTER_AREA); cut = np.clip((np.mgrid[0:2 * R, 0:2 * R][0] + Y - (y + h * .80)) / 1.2, 0, 1)[..., None]; t *= cut; hx = slice(max(X, 0), min(X + 2 * R, 260)); hy = slice(max(Y, 0), Y + 2 * R); T = t[hy.start - Y:hy.stop - Y, hx.start - X:hx.stop - X]; al = T[..., 3:] / 255
-            c[hy, hx, :3] = c[hy, hx, :3] * (1 - al) + T[..., :3] / np.maximum(al, 1e-3) * al; c[hy, hx, 3:] = np.maximum(c[hy, hx, 3:], T[..., 3:])
-        out.append(c)
-    o = Image.fromarray(np.concatenate(out, 1).clip(0, 255).astype(np.uint8)); o.save(M + 's-aid24-m.webp', quality=92, method=5); return o
+    a = np.asarray(Image.open(M + 's-aid24-h.webp').convert('RGBA')).astype(np.float32); C = [c.copy() for c in np.split(a, a.shape[1] // 260, 1)]; F = 24; S = 8; R = 30
+    for sd in (0, 1):
+        P = []
+        for c in C[:F]:
+            r = (c[..., 0] > 110) & (c[..., 1] < 70) & (c[..., 2] < 80) & (c[..., 3] > 200); r[56:] = 0; r[:, 130:] &= sd == 1; r[:, :130] &= sd == 0; n, lb, st, ce = cv2.connectedComponentsWithStats(cv2.morphologyEx(r.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))); k = 1 + st[1:, 4].argmax(); x, y, w, h = st[k][:4]; P.append((x + w / 2., y + h / 2.))
+        P = np.array(P); q = np.fft.rfft(P, axis=0); q[4:] = 0; Q = np.fft.irfft(q, F, axis=0); print('헬멧 자리 어긋남(px)', np.abs(P - Q).max(0).round(2)); w, h = 41., 27.
+        t = np.zeros((2 * R * S, 2 * R * S, 4), np.float32); E_ = lambda u, v, a_, b_, col: cv2.ellipse(t, (int((R + u) * S), int((R + v) * S)), (int(a_ * S), int(b_ * S)), 0, 0, 360, (*col, 255.), -1, cv2.LINE_AA)
+        E_(0, 0, w * .33, h * .54, (24, 24, 30)); E_(0, -h * .10, w * .255, h * .31, (12, 13, 18)); E_(0, -h * .10, w * .235, h * .28, (70, 84, 100)); E_(-1.8, -h * .20, w * .14, h * .12, (138, 156, 172)); E_(3.2, -h * .02, w * .07, h * .10, (98, 114, 130)); E_(0, h * .34, w * .14, h * .165, (46, 46, 54)); E_(0, h * .36, w * .075, h * .09, (94, 94, 104)); E_(0, h * .36, w * .04, h * .05, (40, 40, 48))
+        cut = np.clip((np.mgrid[0:2 * R * S, 0:2 * R * S][0] / S - R + h * .44) / 1.2, 0, 1)[..., None]; t[..., :3] *= t[..., 3:] / 255; t *= cut
+        for i, c in enumerate(C):
+            fx, fy = Q[i % F] + np.float32([0, h * .5 + h * .24 - .6])
+            X, Y = int(np.floor(fx)) - R, int(np.floor(fy)) - R; dx, dy = fx - np.floor(fx), fy - np.floor(fy); u = cv2.resize(cv2.warpAffine(t, np.float32([[1, 0, dx * S], [0, 1, dy * S]]), (2 * R * S, 2 * R * S)), (2 * R, 2 * R), interpolation=cv2.INTER_AREA)
+            hx, hy = slice(max(X, 0), min(X + 2 * R, 260)), slice(max(Y, 0), Y + 2 * R); T = u[hy.start - Y:hy.stop - Y, hx.start - X:hx.stop - X]; al = T[..., 3:] / 255; c[hy, hx, :3] = c[hy, hx, :3] * (1 - al) + T[..., :3]; c[hy, hx, 3:] = np.maximum(c[hy, hx, 3:], T[..., 3:])
+    o = Image.fromarray(np.concatenate(C, 1).clip(0, 255).astype(np.uint8)); o.save(M + 's-aid24-m2.webp', quality=92, method=5); return o
 if __name__ == '__main__':
     d = door(); w = window(); m = masks(); T = '/tmp/claude-0/s/007334237680/scratchpad/'
     cv2.imwrite(T + 'z2.jpg', np.hstack([cv2.resize(v[350:470, 710:850], None, fx=6, fy=6, interpolation=3) for v in (E, w)]).clip(0, 255).astype(np.uint8))
