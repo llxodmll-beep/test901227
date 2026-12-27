@@ -1203,30 +1203,31 @@ SL.append(slide('cover', [
 
 # 첫 질문
 SL.append(slide('ask', bleed('cmd', (56, 32, 884, 1016)) + head('도입', '평가관은 20분 동안 무엇을 보는가') + [
-    T(96, 236, 880, 130, '가상 화재 현장에 ' + HL('혼자') + ' 도착했습니다.<br>지금부터 20분, 평가관 세 명이 무전을 듣고 있습니다.', 34, INK, 700, lh=1.55, ls=-0.02, anim='mask'),
+    T(96, 200, 880, 88, '가상 화재 현장에 ' + HL('혼자') + ' 도착했습니다.<br>지금부터 20분, 평가관 세 명이 화면과 무전으로 관찰합니다.', 28, INK, 700, lh=1.45, ls=-0.03, anim='mask'),
     # 그림 속의 나
     *tagat(1338, 800, '혼자 도착한 나', TEAL, clamp=False, delay=.6),
-    # 듣고 있는 평가관 세 명
-    S(96, 404, 124, 124, '#1D3560', '평가관', 26, '#FFFFFF', shape='ellipse', radius=62, stroke='#8FB4F0', sw=3, anim='pop', delay=.9, idle='ripple', idleC='143,180,240', idleP=2.6),
-    S(244, 404, 124, 124, '#1D3560', '평가관', 26, '#FFFFFF', shape='ellipse', radius=62, stroke='#8FB4F0', sw=3, anim='pop', delay=1.05, idle='ripple', idleC='143,180,240', idleP=2.6, idleAt=.5),
-    S(392, 404, 124, 124, '#1D3560', '평가관', 26, '#FFFFFF', shape='ellipse', radius=62, stroke='#8FB4F0', sw=3, anim='pop', delay=1.2, idle='ripple', idleC='143,180,240', idleP=2.6, idleAt=1),
-    T(544, 420, 420, 100, '화면과 무전 음성으로<br>내 행동을 관찰합니다', 28, SUB, 700, lh=1.45, anim='fade', delay=1.3),
-    T(96, 556, 400, 34, '흔히 하는 생각', 24, MUTE, 800, step=1, anim='fade'),
-    S(96, 596, 388, 128, CARD, shape='round', radius=14, stroke=LINE, sw=2, step=1, anim='rise'),
-    S(96, 596, 10, 128, '#9AA3B5', shape='rect', radius=0, step=1, anim='rise'),
-    T(130, 610, 340, 100, '불을 얼마나<br>빨리 껐는가?', 30, SUB, 700, lh=1.4, step=1, anim='rise'),
-    S(508, 596, 388, 128, CARD, shape='round', radius=14, stroke=LINE, sw=2, step=1, anim='rise', delay=.15),
-    S(508, 596, 10, 128, '#9AA3B5', shape='rect', radius=0, step=1, anim='rise', delay=.15),
-    T(542, 610, 340, 100, '지시를 얼마나<br>많이 했는가?', 30, SUB, 700, lh=1.4, step=1, anim='rise', delay=.15),
-    S(424, 576, 52, 52, RED, '✕', 28, '#FFFFFF', shape='ellipse', radius=26, step=2, anim='pop'),
-    S(836, 576, 52, 52, RED, '✕', 28, '#FFFFFF', shape='ellipse', radius=26, step=2, anim='pop', delay=.15),
-    T(96, 740, 400, 34, '평가관이 보는 것', 24, OR, 800, step=2, anim='fade', delay=.35),
-    S(96, 780, 800, 124, ORL, shape='round', radius=14, stroke=OR, sw=3, step=2, anim='rise', delay=.35),
-    S(96, 780, 10, 124, OR, shape='rect', radius=0, step=2, anim='rise', delay=.35),
-    T(126, 790, 190, 104, '<span data-count="13">13</span><span style="font-size:32px">가지</span>', 84, OR, 800, lh=1.2, step=2, anim='rise', delay=.35),
-    T(330, 800, 550, 90, '정해진 지표를 <b>말과 행동</b>으로<br>보여 주었는가', 30, INK, 700, lh=1.4, ls=-0.02, step=2, anim='rise', delay=.35),
+    # 평가관 세 명 — 평가실 그림(49쪽)의 그 세 사람, 모니터에는 오른쪽 현장이 실제로 움직인다(2026-12-27 사용자 요청 "극대화해서", cut/r25_judges.py)
+    dict(img('v-judges.jpg', 96, 304, 800, 280, fit='cover', vsrc='media/firstin-v-judges.mp4', anim='fade', delay=.5), px=50, py=0),
+    img('s-judges-low.jpg', 96, 584, 800, 272, fit='fill', anim='fade', delay=.5, exit=1),
+    S(96, 304, 800, 552, 'transparent', shape='rect', radius=0, stroke='#5B78A8', sw=2, anim='fade', delay=.6, exit=1),
+    S(96, 304, 800, 280, 'transparent', shape='rect', radius=0, stroke='#5B78A8', sw=2, anim='fade', step=1),
+    img('s-radio3.svg', 884, 722, 470, 170, fit='fill', anim='fade', delay=2.2, exit=1),      # 지휘관 무전 → 평가관
+    S(1016, 872, 168, 50, 'rgba(11,17,33,.94)', '무전 음성', 28, '#7FE3E8', radius=8, stroke='#7FE3E8', sw=2, anim='pop', delay=2.5, exit=1, rd='t'),
+    *[S(96 + cx - 78, 577, 156, 46, '#1D3560', '평가관 %d' % (k + 1), 28, '#FFFFFF', radius=24, stroke='#8FB4F0', sw=2, anim='pop', delay=1.2 + .25 * k, idle='ripple', idleC='143,180,240', idleP=3, idleAt=k, rd='t')
+      for k, cx in enumerate((131, 402, 674))],
+    T(96, 638, 400, 34, '흔히 하는 생각', 24, MUTE, 800, step=1, anim='fade'),
+    *[e for k, (x, t) in enumerate(((96, '불을 얼마나 빨리 껐는가?'), (508, '지시를 얼마나 많이 했는가?'))) for e in (
+        S(x, 674, 388, 68, CARD, shape='round', radius=14, stroke=LINE, sw=2, step=1, anim='rise', delay=.15 * k),
+        S(x, 674, 10, 68, '#9AA3B5', shape='rect', radius=0, step=1, anim='rise', delay=.15 * k),
+        T(x + 28, 686, 350, 46, t, 28, SUB, 700, lh=1.5, ls=-0.04, step=1, anim='rise', delay=.15 * k),
+        S(x + 340, 650, 46, 46, RED, '✕', 26, '#FFFFFF', shape='ellipse', radius=23, step=2, anim='pop', delay=.15 * k))],
+    T(96, 752, 400, 34, '평가관이 보는 것', 24, OR, 800, step=2, anim='fade', delay=.35),
+    S(96, 790, 800, 120, ORL, shape='round', radius=14, stroke=OR, sw=3, step=2, anim='rise', delay=.35),
+    S(96, 790, 10, 120, OR, shape='rect', radius=0, step=2, anim='rise', delay=.35),
+    T(126, 798, 190, 104, '<span data-count="13">13</span><span style="font-size:32px">가지</span>', 84, OR, 800, lh=1.2, step=2, anim='rise', delay=.35),
+    T(330, 807, 550, 90, '정해진 지표를 <b>말과 행동</b>으로<br>보여 주었는가', 30, INK, 700, lh=1.4, ls=-0.02, step=2, anim='rise', delay=.35),
     S(96, 926, 800, 84, INK, '오늘은 그 13가지를 현장 순서대로 봅니다', 30, '#FFFFFF', radius=14, step=3),
-], '[시간] 2분 · 클릭 3번\n"가상 화재 현장에 혼자 도착했다고 생각해 보십시오. 평가관은 무엇을 볼까요?" 화면 오른쪽 그림 = 불이 난 빌라 앞에 혼자 선 현장지휘관(나), 왼쪽 동그라미 셋 = 무전을 듣는 평가관. (클릭) 두 가지 흔한 생각. (클릭) 두 생각에 ✕ 가 붙고 답이 나온다 — 평가표에 정해진 13가지 지표. (클릭) 띠.\n"그래서 오늘은 평가표를 외우는 것이 아니라, 평가표가 현장의 어느 순간에 해당하는지를 눈으로 봅니다."\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 평가방법(가상 현장지휘 20분, 실기평가관 3명 이상, VR화면 · 무전음성으로 행동 관찰)', '2분', '도입'))
+], '[시간] 2분 · 클릭 3번\n"가상 화재 현장에 혼자 도착했다고 생각해 보십시오. 평가관은 무엇을 볼까요?" 화면 오른쪽 그림 = 불이 난 빌라 앞에 혼자 선 현장지휘관(나), 왼쪽 그림 = 다른 방에서 화면을 보고 무전을 들으며 기록하는 평가관 세 명(49쪽 평가실과 같은 그림, 모니터에는 오른쪽 현장이 그대로 움직인다: 빌라 전체 · 불난 창 · 지휘관). 점선 = 내 무전이 평가관에게 들어가는 길. 첫 클릭에 그림 아래쪽이 걷히고 질문이 나온다. (클릭) 두 가지 흔한 생각. (클릭) 두 생각에 ✕ 가 붙고 답이 나온다 — 평가표에 정해진 13가지 지표. (클릭) 띠.\n"그래서 오늘은 평가표를 외우는 것이 아니라, 평가표가 현장의 어느 순간에 해당하는지를 눈으로 봅니다."\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 평가방법(가상 현장지휘 20분, 실기평가관 3명 이상, VR화면 · 무전음성으로 행동 관찰)', '2분', '도입'))
 
 # 진행 순서
 AG = [('1부', '평가 방법', '어떻게 평가받는가', '12분'), ('2부', '평가 세부지표', '5항목 · 100점 · 13지표 · ★4', '13분'),
@@ -1377,6 +1378,10 @@ els.append(lband('말하지 않은 판단은 평가관에게 보이지 않는다
 SL.append(slide('how', els, '[시간] 3분 · 클릭 5번\n(클릭) 가상환경 5개 중 1개 추첨. (클릭) VR 화면 · 무전 음성으로 관찰, 음성 인터뷰는 상호 블라인드. (클릭) 돌발 위기 상황 부여. (클릭) 실기평가관 3명 이상. (클릭) 띠.\n"머릿속으로만 판단하면 평가관은 알 수 없습니다. 오늘 3부에서 장면마다 말해야 할 핵심 단어를 함께 보는 이유입니다."\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 제5장 인증평가 공통사항(가상재난 시뮬레이션 평가방법, 평가관 구성). 가상환경 다섯 가지는 매뉴얼의 예시다.', '3분', SEC1))
 
 els = lhead('1부 평가 방법', '합격은 두 조건을 모두 채워야 한다', 'after', city=True)
+# 임시의료소 · 구급차 — 3쪽과 같은 자리(2026-12-27 사용자 요청). 어두운 받침 아래에 두어 글 상자가 덮어도 글이 잘 읽힌다
+assert 'shade-left' in els[1]['src']; _sh = dict(els[1], src='media/firstin-shade-left2.png'); els[1].update(step=3, anim='fade', dur=.6)      # 처음엔 왼쪽 아래(의료소 · 구급차)가 밝고, 글 상자가 내려오면 어두워진다
+els[1:1] = [_sh, img('s-tent3-dl.png', 626, 744, 316, 316, anim='fade'), dict(img('s-amb3-dl.png', 350, 862, 296, 231.6, anim='fade'), fx=ambul()['fx'])]
+els[1:4] = [els[2], els[3], els[1]]
 GX, GW, GY = 124, 712, 397   # 70점 합격선 게이지(0~100)
 els += [S(96, 262, 760, 196, CARD, shape='round', radius=16, stroke=LINE, sw=2, step=1), T(124, 274, 300, 40, '조건 1', 26, TEAL, 800, step=1),
         T(124, 306, 420, 96, '<span data-count="70">70</span>점 이상', 72, INK, 800, lh=1.15, step=1), T(540, 316, 296, 80, '100점 만점에서<br>70점 이상 득점', 26, SUB, 600, 'right', lh=1.4, step=1),
