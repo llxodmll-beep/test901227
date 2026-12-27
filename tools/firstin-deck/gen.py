@@ -1973,7 +1973,7 @@ for _s in SL:
         for _ in range(40): lo, hi = ((lo + hi) / 2, hi) if _op.deg((lo + hi) / 2) < g else (lo, (lo + hi) / 2)
         return round(lo, 3)
     ORBT = [_inv(10 * q) for q in range(37)]
-    _s['els'] += [img('v-orbit-e.jpg', 0, 0, 1920, 1080, vsrc='media/firstin-v-orbit-e.mp4', orbit=ORBT, loop=False, step=2, exit=3, anim='zoom', dur=.7), S(60, 56, 660, 78, 'rgba(10,17,38,.92)', '방면 지정 — 드론으로 한 바퀴', 36, '#FFFFFF', radius=10, rd='t', step=2, exit=3, anim='wipe', delay=.5), S(60, 56, 10, 78, OR, shape='rect', radius=0, step=2, exit=3, anim='fade', delay=.5)]
+    _s['els'] += [img('v-orbit-f.jpg', 0, 0, 1920, 1080, vsrc='media/firstin-v-orbit-f.mp4', orbit=ORBT, loop=False, step=2, exit=3, anim='zoom', dur=.7), S(60, 56, 660, 78, 'rgba(10,17,38,.92)', '방면 지정 — 드론으로 한 바퀴', 36, '#FFFFFF', radius=10, rd='t', step=2, exit=3, anim='wipe', delay=.5), S(60, 56, 10, 78, OR, shape='rect', radius=0, step=2, exit=3, anim='fade', delay=.5)]
 ids = [s['id'] for s in SL]
 assert len(ids) == len(set(ids)), 'dup slide id'
 # 깨진 뒷모습 조각과 등판 「119」만 있던 상황실 그림을 고친 판으로(2026-12-26 사용자 요청, tools/iso-ref/clean.py · evalback.py) — 판 비율 · 발 자리가 같아 주소만 바꾼다
