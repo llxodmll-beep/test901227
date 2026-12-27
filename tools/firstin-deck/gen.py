@@ -1011,9 +1011,9 @@ def _plates_move(shot, n):
                 + [dict(splate('cutz2', 3), src='media/firstin-g-cutz2-n-h-c3.jpg')] + zfire(230, step=3, delay=.6) + [e1, e2, e3, e4] + ztag(1500, 510, '긴급탈출 — 계단으로 철수', RED_, side='r', step=3, delay=.8)
                 + [out3, scar(step=3, delay=T3, anim='fade', dur=1.2)] + late(step=3, lad=True, hose='r', delay=T3, anim='fade', dur=.6) + spot('resc2', step=3, delay=T3, dur=1.0) + [S(cx - 130, cy - 44, 260, 88, 'rgba(47,180,194,.24)', shape='ellipse', radius=44, stroke='#2FB4C2', sw=5, anim='pop', step=3, delay=round(T3 + .6, 2))]
                 + [strip(n_, 136, (990 + i_ * 14, 736), t_, step=3, delay=round(T3 + .25 + i_ * .12, 2), walkT=.24) for i_, (n_, t_) in enumerate((('en12-d', (944, 786)), ('en12-d', (1000, 806)), ('re12-d', (1050, 788)), ('re12-d', (1102, 804))))]      # 빠져나온 4명이 원 안에 모인다
-                # RIT 구조대원 2명이 쓰러진 사람을 끌고 나와 → 구급대원 들것에 옮기고 → 임시의료소로(2026-12-26 사용자 요청, cut/r29_drag.py — 앞에 기다리는 시간 LEAD = T3 가 들어 있다)
-                + [img('s-drag.webp', 440, 500, 520, 340, fit='fill', step=3, anim='none')]
-                + ptag(79, 77.5, '집결 · 인원점검', TEAL, step=3, delay=round(T3 + .9, 2)) + tagat(842, 470, 'RIT — 끌어내기', RED_, step=3, delay=round(T3 + 1.2, 2)) + tagat(612, 640, '구급대에 인계', OR, side='l', step=3, delay=round(T3 + 6.2, 2)) + tagat(470, 905, '임시의료소로 이송', '#2FB4C2', side='l', step=3, delay=round(T3 + 8.6, 2)))
+                # 구조대원 2명이 구조대상자(민간)를 들것에 태워 들고 나와 → 구급대원에게 들것째 인계 → 임시의료소로(2026-12-27 사용자 요청, cut/r51_litter.py — 앞에 기다리는 시간 LEAD = T3 가 들어 있다)
+                + [img('s-litter.webp', 440, 480, 520, 360, fit='fill', step=3, anim='none')]
+                + ptag(79, 77.5, '집결 · 인원점검', TEAL, step=3, delay=round(T3 + 4.6, 2)) + tagat(842, 455, '구조대 — 들것 구조', RED_, step=3, delay=round(T3 + 1.2, 2)) + tagat(660, 560, '들것째 구급대에 인계', OR, side='l', step=3, delay=round(T3 + 4.0, 2)) + tagat(470, 905, '임시의료소로 이송', '#2FB4C2', side='l', step=3, delay=round(T3 + 6.4, 2)))
     if shot == 'handover':
         V = (1264, 985)      # 물탱크차와 떨어지게 앞으로(2026-12-27)
         hv = splate('handover', 1); hv['delay'] = 3.6
@@ -1045,7 +1045,7 @@ MVNOTE = dict(
     **{'risk-a': '40쪽에서 A 상자를 누르면 오는 장(숨긴 장이라 차례로 넘길 때는 나오지 않는다). 4층 창가의 구조대상자가 사라지고(집 안에서 구조된 것) 구조대원 두 명이 어깨동무로 부축해 주 출입구로 내려온다. 그동안 전기차 불이 의료소 쪽으로 커진다. 클릭 1 = 얻은 것 · 치른 값, 클릭 2 = 그래서 덧붙일 명령. 한 번 더 넘기거나 [판단 예시 보기]를 누르면 40쪽 마지막 화면으로 돌아간다. 이 전개는 교육용 가정이며, 현실의 결과를 예측한 것이 아니다 — 정답을 가리는 것이 아니라 이유와 보완 명령을 말하게 하는 장이다.',
        'risk-b': '40쪽에서 B 상자를 누르면 오는 장(숨긴 장). 방수조가 전기차에 물을 뿌려 불길이 줄어드는 동안 3층 불이 4층 창으로 올라간다. 클릭 1 = 질식소화덮개를 씌우는 확대 화면, 클릭 2 = 이동식 소화수조를 세우고 물을 채우는 확대 화면, 클릭 3 = 얻은 것 · 치른 값, 클릭 4 = 덧붙일 명령. 한 번 더 넘기면 40쪽 마지막 화면으로 돌아간다. [근거] 순서와 장비 생김새는 2024 계양구 긴급구조종합훈련 드론 영상(드론 교안 9쪽 영상 24~31초)을 따랐다 — 회색 덮개를 씌운 채 대원들이 검은 팔각 수조를 들어 차 둘레로 내려놓는다. 물 → 덮개 → 수조로 이어지는 흐름은 YTN 2024-08-08 소방 훈련 보도(https://www.ytn.co.kr/_ln/0103_202408082322041845)와도 같다. 실물 수조 옆면은 흰 새매와 「인천소방」이고, 그림은 새매와 빨간 「119」로 그렸다. [확인 필요] 물 높이 · 필요 인원, 좁은 골목에서 수조를 놓을 수 있는지는 소방청 · 국립소방연구원 대응 지침 원문으로 확인하지 못했다. 덮개와 수조는 배터리 반응을 바로 끝내지 못할 수 있어 화면에 「진화」라고 쓰지 않았다. 이 전개는 교육용 가정이다. 전기차 배터리 화재는 물로 한 번에 꺼지지 않을 수 있어 화면에는 「억제」라고 적었다.'},
     radio='클릭 1에 현장지휘관과 문 앞 진압대원 2명이 호출 → 응답 → 송신 → 복창을 차례로 주고받는다(약 6초, 말은 교육용 예시). 클릭 3에 4층에서 우선순위보고(빨강 점)가 날아온다.',
-    safety='클릭 1에 건물 안(단면) — 4층 구조대원과 구조대상자(밝은 곳), 3층 진압조. 클릭 2에 밖에서 복식사다리를 3층 창에 걸어 비상탈출로를 하나 더 만들고, 구조대원 2명(RIT)이 그 앞에 대기한다. 클릭 3에 다시 안 — 대원 4명이 계단으로 내려온 뒤(긴급탈출) 밖의 집결지 그림으로 넘어간다. 단면은 설명용 가상 구조다.\n긴급탈출 숫자(현장지휘론): "긴급탈출" 5회 반복, 사이렌 5초 취명 · 3초 간격, 1차 전파 뒤 2분 안에 2차 전파, 2차 뒤 5분 안에 인원점검.',
+    safety='클릭 1에 건물 안(단면) — 4층 구조대원과 구조대상자(밝은 곳), 3층 진압조. 클릭 2에 밖에서 복식사다리를 3층 창에 걸어 비상탈출로를 하나 더 만들고, 구조대원 2명(RIT)이 그 앞에 대기한다. 클릭 3에 다시 안 — 대원 4명이 계단으로 내려온 뒤(긴급탈출) 밖의 집결지 그림으로 넘어간다. 이어서 구조대원 2명이 구조대상자(민간)를 들것에 태워 주출입구로 들고 나오고, 마중 나온 구급대원 2명이 들것째 넘겨받아 임시의료소로 옮긴다 — 구조대상자를 다시 옮겨 싣지 않는다. 단면은 설명용 가상 구조다.\n긴급탈출 숫자(현장지휘론): "긴급탈출" 5회 반복, 사이렌 5초 취명 · 3초 간격, 1차 전파 뒤 2분 안에 2차 전파, 2차 뒤 5분 안에 인원점검.',
     handover='클릭 1에 지휘차가 달려 들어온 뒤 인수인계 그림으로 넘어간다. 지휘권을 받는 상급지휘관(지휘팀장)은 빨간 헬멧을 쓴 사람이다.',
     qa='왼쪽 칸 = 선착대장 혼자(무전기), 오른쪽 칸 = 평가관 3명. 벽으로 나뉘어 서로 얼굴을 보지 않는다(상호 블라인드). 평가실의 실제 모습은 운영기관마다 다를 수 있다.')
 
@@ -1483,25 +1483,19 @@ els[1:1] = [_sh, img('s-tent4-dl.png', 404, 712, 316, 316, anim='fade'), img('s-
 els[1:4] = [els[2], els[3], els[1]]
 del els[4]      # 글 상자가 짧아져 의료소 · 구급차를 가리지 않으므로 끝까지 밝게 둔다
 # 2026-12-27 사용자 요청 「글씨가 너무 많아 — 핵심 용어, 단어 위주로 · 밸런스」: 낱말과 숫자만 남기고 설명은 노트로
-GX, GW, GY = 124, 704, 318   # 70점 합격선 게이지(0~100)
-els += [S(96, 196, 760, 186, CARD, shape='round', radius=16, stroke=LINE, sw=2, step=1), S(124, 216, 110, 40, TEAL, '조건 1', 26, '#FFFFFF', shape='round', radius=8, step=1),
-        T(254, 204, 440, 100, '<span data-count="70">70</span>점 이상', 72, INK, 800, lh=1.2, ls=-0.03, step=1), T(640, 232, 188, 46, '총점', 32, SUB, 800, 'right', lh=1.4, step=1),
-        S(GX, GY, GW, 20, '#DCE2EA', shape='round', radius=10, step=1, anim='fade'),
-        S(GX, GY, GW * .7, 20, '#8FA6C6', shape='round', radius=10, step=1, anim='wipe', delay=.35, dur=1.3),
-        S(GX + GW * .7, GY, GW * .3, 20, TEAL, shape='round', radius=10, step=1, anim='wipe', delay=1.7, dur=.6),
-        S(GX + GW * .7 - 3, GY - 8, 6, 36, OR, shape='rect', radius=0, step=1, anim='pop', delay=1.6),
-        T(GX, GY + 24, 80, 30, '0', 24, MUTE, 700, step=1, anim='fade', delay=.3),
-        T(GX + GW * .7 - 60, GY + 26, 120, 30, '70', 26, OR, 800, 'center', step=1, anim='fade', delay=1.6),
-        T(GX + GW - 80, GY + 24, 80, 30, '100', 24, MUTE, 700, 'right', step=1, anim='fade', delay=.3),
-        S(96, 396, 760, 186, ORL, shape='round', radius=16, stroke=OR, sw=3, step=2), S(124, 416, 110, 40, OR, '조건 2', 26, '#FFFFFF', shape='round', radius=8, step=2),
-        T(254, 404, 440, 100, '최저점 없음', 72, INK, 800, lh=1.2, ls=-0.04, step=2), T(600, 432, 228, 46, '주요행동지표', 32, SUB, 800, 'right', lh=1.4, ls=-0.03, step=2)]
-for n in range(4): els.append(S(124 + n * 60, 508, 50, 50, ('#C93A2B' if n == 3 else 'rgba(255,255,255,.16)'), '✕' if n == 3 else '★', 28, '#FFFFFF' if n == 3 else '#FFB98A', shape='round', radius=10, step=2, anim='pop', delay=round(.5 + .15 * n + (.5 if n == 3 else 0), 2)))
-els += [T(384, 512, 300, 48, '하나라도 과반수 최저점', 29, INK, 800, 'right', lh=1.6, ls=-0.05, step=2, delay=1.4), S(700, 508, 128, 50, '#C93A2B', '불합격', 29, '#FFFFFF', shape='round', radius=10, step=2, anim='pop', delay=1.7)]
+# 2026-12-27 사용자 요청 「밸런스 · 상자 및 글」: 두 조건 상자를 같은 높이 · 같은 두 줄로, 사이 16, 왼쪽 124 · 252 · 오른쪽 828 세 줄에 맞춘다
+_ng = lambda e, **k: dict(e, nogrow=1, **k); _m = lambda x, cy, w, html, fs, col, al, step, **k: _ng(T(x, round(cy - fs * .65, 1), w, round(fs * 1.3), html, fs, col, 800, al, lh=1.3, step=step, **k))
+GX, GW = 124, 704
+for n, (y_, col_, bg_, ln_, head_, lab_) in enumerate(((212, TEAL, CARD, LINE, '<span data-count="70">70</span>점 이상', '총점'), (404, OR, ORL, OR, '최저점 없음', '주요행동지표'))):
+    k_ = n + 1; els += [S(96, y_, 760, 176, bg_, shape='round', radius=16, stroke=ln_, sw=2 + n, step=k_), _ng(S(124, y_ + 34, 108, 44, col_, '조건 %d' % k_, 26, '#FFFFFF', shape='round', radius=10, step=k_)), _m(252, y_ + 56, 380, head_, 64, INK, 'left', k_, ls=-0.04), _m(600, y_ + 56, 228, lab_, 30, SUB, 'right', k_, ls=-0.03)]
+GY = 212 + 108      # 70점 합격선 게이지(0~100)
+els += [S(GX, GY, GW, 18, '#DCE2EA', shape='round', radius=9, step=1, anim='fade'), S(GX, GY, GW * .7, 18, '#8FA6C6', shape='round', radius=9, step=1, anim='wipe', delay=.35, dur=1.3), S(GX + GW * .7, GY, GW * .3, 18, TEAL, shape='round', radius=9, step=1, anim='wipe', delay=1.7, dur=.6),
+        S(GX + GW * .7 - 3, GY - 8, 6, 34, OR, shape='rect', radius=0, step=1, anim='pop', delay=1.6), _m(GX, GY + 42, 80, '0', 25, MUTE, 'left', 1, anim='fade', delay=.3), _m(GX + GW * .7 - 60, GY + 42, 120, '70', 27, OR, 'center', 1, anim='fade', delay=1.6), _m(GX + GW - 80, GY + 42, 80, '100', 25, MUTE, 'right', 1, anim='fade', delay=.3)]
+for n in range(4): d_ = round(.5 + .15 * n + (.5 if n == 3 else 0), 2); els += [S(124 + n * 58, 510, 48, 48, ('#C93A2B' if n == 3 else 'rgba(255,255,255,.16)'), shape='round', radius=10, step=2, anim='pop', delay=d_), dict(_m(114 + n * 58, 533, 68, '✕' if n == 3 else '★', 28, '#FFFFFF' if n == 3 else '#FFB98A', 'center', 2, anim='pop', delay=d_), rd=0)]      # 글자를 칸 한가운데에
+els += [_m(366, 534, 332, '하나라도 과반수 최저점', 30, INK, 'center', 2, ls=-0.05, delay=1.4), _ng(S(708, 510, 120, 48, '#C93A2B', '불합격', 30, '#FFFFFF', shape='round', radius=10, step=2, anim='pop', delay=1.7))]
 for n, (a_, b_, c_) in enumerate((('10', '일 이내', '결과 통보'), ('2', '회 연속', '불합격 › 응시 제한'), ('2', '년마다', '보수교육'))):
-    x_ = 96 + n * 257; els += [S(x_, 596, 246, 124, CARD, shape='round', radius=14, stroke=LINE, sw=2, step=3, delay=round(.15 * n, 2)), T(x_ + 8, 602, 230, 66, '<b style="font-size:50px">%s</b>%s' % (a_, b_), 28, '#FFB98A', 800, 'center', lh=1.25, ls=-0.03, step=3, delay=round(.1 + .15 * n, 2), rk=700 + n * 10), T(x_ + 4, 670, 238, 40, c_, 26, INK, 700, 'center', lh=1.4, ls=-0.05, step=3, delay=round(.15 + .15 * n, 2), rk=701 + n * 10)]
-els.append(S(96, 734, 760, 72, INK, '70점을 넘어도 ⟶ 주요행동지표 하나로 불합격', 32, '#FFFFFF', rk=800, shape='round', radius=14, step=4, lh=1.4, ls=-0.04, anim='wipe'))
-for e_ in els[-34:]:
-    if e_.get('step'): e_['y'] = round(e_['y'] + 14, 1)
+    x_ = 96 + n * 258; els += [S(x_, 596, 244, 116, CARD, shape='round', radius=16, stroke=LINE, sw=2, step=3, delay=round(.15 * n, 2)), dict(_m(x_ + 4, 621, 236, '<b style="font-size:46px">%s</b>%s' % (a_, b_), 30, '#FFB98A', 'center', 3, ls=-0.03, delay=round(.1 + .15 * n, 2)), rk=700 + n * 10), dict(_m(x_ + 4, 681, 236, c_, 27, INK, 'center', 3, ls=-0.05, delay=round(.15 + .15 * n, 2)), rk=701 + n * 10)]
+els.append(_ng(S(96, 728, 760, 76, INK, '70점을 넘어도 ⟶ 주요행동지표 하나로 불합격', 33, '#FFFFFF', rk=800, shape='round', radius=16, step=4, lh=1.3, ls=-0.04, anim='wipe')))
 SL.append(slide('pass', els, '[시간] 2분 · 클릭 4번\n(클릭) 조건 1 — 100점 만점에 70점 이상 득점해야 한다. 아래 게이지가 0에서 70까지 차오르고 합격선(주황)이 서며, 70~100 구간(청록)이 합격 구간이다. (클릭) 조건 2 — 주요행동지표 4개 가운데 어느 하나라도 평가관 과반수가 최저점을 주면 불합격이다(별 넷 가운데 하나가 ✕ 로 바뀌는 그림이 그 뜻이다). (클릭) 함께 알아 둘 것 셋 — 결과는 평가 기간이 끝나고 10일 이내 개별 통보, 2회 연속 불합격(미응시 포함)이면 바로 다음 회차 응시 불가(질병 등 정당한 사유 제외), 인증을 받은 다음 해부터 2년마다 보수교육. (클릭) 띠 — 총점이 70점을 넘어도 주요행동지표 하나에서 떨어질 수 있다.\n"그래서 2부에서 주요행동지표 4개가 무엇인지부터 봅니다."\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 합격기준, 합격자 관리, 응시제한.\n[확인 필요] 매뉴얼은 "평가지표별 점수제(1~10점까지 정수로 채점)"라고 하는데, 배점이 5점 · 7점인 지표를 어떻게 환산하는지와 \'최저점\'이 몇 점을 뜻하는지는 매뉴얼에 없다 — 운영기관에 확인한 뒤 설명한다(화면에는 넣지 않았다).', '2분', SEC1))
 
 # ── 2부 세부지표 ──
@@ -2141,7 +2135,7 @@ _B['els'] = _old[:_k] + _new + _sh + [dict(_side, x=990, w=930, fill='#0B1121')]
 # 휴대폰 세로 「읽기 보기」(play.js RD): 오른쪽 글 판이 있는 장은 그림 쪽만 크게(pv), 눈금 · 탑 안 숫자처럼 글로 읽으면 뜻이 없는 것은 뺀다(rd: 0)
 deck['portrait'] = 'read'
 _RD0 = dict(time30=lambda e: e['y'] == 572 and e['w'] == 120, bar100=lambda e: e['x'] < 1130 and 260 < e['y'] < 900 and e['w'] <= 200, agenda=lambda e: 700 < e['y'] < 900,
-            stage3=lambda e: 200 < e['y'] < 650, **{'pass': lambda e: e.get('fs') == 24 and e['w'] <= 220}, four=lambda e: 415 < e['y'] < 900 and 430 < e['x'] < 1570 and e['w'] < 300, flow=lambda e: e['x'] < 1470 and e['y'] == 944, keep3=lambda e: e['y'] == 826 and e['w'] == 100)
+            stage3=lambda e: 200 < e['y'] < 650, **{'pass': lambda e: e.get('html') in ('0', '70', '100')}, four=lambda e: 415 < e['y'] < 900 and 430 < e['x'] < 1570 and e['w'] < 300, flow=lambda e: e['x'] < 1470 and e['y'] == 944, keep3=lambda e: e['y'] == 826 and e['w'] == 100)
 for _s in SL:
     if any(e['type'] == 'text' and e['x'] >= 1470 and e['w'] < 400 and e['y'] < 90 for e in _s['els']) and _s['id'].startswith(('sc-', 'keep3', 'scenario', 'flow')): _s['pv'] = 1468
     _x = dict(flow=6, keep3=4).get(_s['id'])      # 이 클릭부터는 요약 판이 화면을 덮는다
