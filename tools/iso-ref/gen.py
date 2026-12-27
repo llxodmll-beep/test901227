@@ -541,9 +541,10 @@ D.add(grid("k-bg", "07 배경", "빈 배경 여섯 — 차와 사람을 지운 �
     FI + "\n[쓰는 법] 윗줄 = 1920×1080(왼쪽 40% 비움). 아랫줄 = 3840×2160 넓힌 판 — 카메라를 당기거나 옮기는 장에 쓴다.\n[판단] 차 · 사람을 지운 판은 지운 자리에 흔적이 남을 수 있다 — 조각을 얹어 가린다."))
 D.add(grid("k-cut", "07 배경 · 단면", "건물 속을 보여 줄 때는 단면 판 — 겉 → 유리벽 → 걷어 낸 벽",
     [(MM + "firstin-g-cut.jpg", "단면 · 유리벽", SC), (MM + "firstin-g-cutz.jpg", "단면 확대 · 방과 계단", {}), (MM + "firstin-g-cutz2.jpg", "단면 · 층별 불과 사람", {}),
-     (MM + "firstin-g-entry-top.png", "건물 윗부분(덮개)", dict(fit="contain")), (M + "g-front-h.jpg", "정면 판(표지)", {}), (MM + "firstin-g-qa.jpg", "평가실", dict(px=85, zoom=1.5, py=60))], 3,
+     (MM + "firstin-g-entry-top.png", "건물 윗부분(덮개)", dict(fit="contain")), (M + "g-front-h.jpg", "정면 판(표지)", {}), (MM + "firstin-g-qa.jpg", "평가실", dict(px=85, zoom=1.5, py=60)),
+     (M + "g-cut2-c.jpg", "단면 · 방수 중", SC), (M + "g-cut3-c.jpg", "단면 · 구조 완료", SC)], 4,
     "속을 보여 주는 장은 단면 판으로 바꾸고 — 드론이 건물 뒤로 돌 때는 윗부분 덮개를 얹는다",
-    FI + "\n[쓰는 법] 「건물 윗부분」은 투명 배경 조각이다 — 진입 그림 위에 겹쳐, 드론 조각이 건물 뒤로 지나갈 때 가린다.\n[주의] 단면 속 방 배치 · 계단 위치는 그린 것이지 실제 도면이 아니다."))
+    FI + "\n[쓰는 법] 「건물 윗부분」은 투명 배경 조각이다 — 진입 그림 위에 겹쳐, 드론 조각이 건물 뒤로 지나갈 때 가린다.\n[주의] 단면 속 방 배치 · 계단 위치는 그린 것이지 실제 도면이 아니다.\n[색 고침] 「방수 중」 · 「구조 완료」(media/iso/g-cut2-c.jpg · g-cut3-c.jpg)는 받은 그림의 파란 지휘관 헬멧을 청록으로, 빨간 호스를 크림색으로 바꾼 판이다(tools/iso-ref/cuttint.py, 2026-12-27)."))
 D.add(grid("k-scene", "07 장면", "장면 열 컷 — 출동부터 정리까지 한 건물로 잇는다",
     [((MM + "firstin-g-%s.jpg" if k == "enroute" else M + "g-%s-h2.jpg" if k == "after" else M + "g-%s-h.jpg") % k, nm, SC) for k, nm in [("enroute", "1 출동"), ("arrive", "2 도착 · 하차"), ("cmd", "3 지휘권 확립"), ("assign", "4 임무 지시"), ("deploy", "5 소방력 배치"),
      ("entry", "6 진입 · 방수"), ("request", "7 추가 소방력"), ("rescue", "8 구조 후"), ("handover", "9 지휘권 이양"), ("after", "10 정리")]], 5,

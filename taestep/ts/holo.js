@@ -66,7 +66,7 @@ img.spun{opacity:0}.tsm a i,.tsm-n{position:relative}.tsm a i{--sp:34px}.tsm-n{-
     if (/보여|바꿔/.test(t) || !MENU.some(x => x[2].test(t))) { const f = FIG.find(x => x[2].test(t)); if (f && !/드론|센터|회의|문서|자료|전송|지도|교안/.test(t)) return done(`${f[1]} 메뉴입니다`, () => { const b = Q(`.hub-tabs button[data-f="${f[0]}"]`); if (b) b.click(); }); }
     const x = MENU.find(x => x[2].test(t)); if (!x) return false; const n = nodes.find(a => a.getAttribute('href').startsWith(x[0])); if (!n) return false;
     hot = n; aim(n); if (locked(n)) return done(`${x[1]} 메뉴는 관리자만 열 수 있습니다`, () => { hot = null; });
-    return done(`${x[1]} 엽니다`, () => { n.classList.add('lockon'); if (n.target === '_blank') location.href = n.href; else n.click(); }); };
+    return done(`${x[1]} 엽니다`, () => { n.classList.add('lockon'); if (window.TSOut && TSOut(n.href)) return; if (n.target === '_blank') location.href = n.href; else n.click(); }); };
   const WHY = { 'not-allowed': ['마이크를 쓸 수 없습니다', '주소창 왼쪽의 설정에서 마이크를 허용해 주세요.'], 'service-not-allowed': ['이 브라우저에서는 음성 인식이 막혀 있습니다', '크롬이나 엣지에서 다시 해 보세요.'], 'audio-capture': ['마이크를 찾지 못했습니다', '마이크가 연결돼 있는지 봐 주세요.'], network: ['음성 인식 서비스에 연결하지 못했습니다', '인터넷 연결이나 기관 보안 설정 때문일 수 있습니다.'] };
   const hear = () => { if (rec) { rec.abort(); return; } try { speechSynthesis.cancel(); } catch (e) { } clearTimeout(timer); heard = false; let err = '', best = []; const r = rec = new SR(); r.lang = 'ko-KR'; r.interimResults = true; r.maxAlternatives = 4;
     r.onresult = e => { const s = e.results[e.results.length - 1]; tell(s[0].transcript, '듣고 있습니다'); if (s.isFinal) { heard = true; best = [...s].map(a => a.transcript); } };
