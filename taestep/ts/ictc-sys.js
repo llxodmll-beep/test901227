@@ -4,34 +4,55 @@
    ictc.html 의 $ · esc · toast · setSave · S · ensureKey 를 쓴다. */
 'use strict';
 const ICTCSys=(()=>{
-  const DIR='ictc/sys/',SUBS=[['map','한눈에'],['fix','고장 났을 때'],['rack','장비함'],['dev','장비 사전'],['log','유지보수 기록'],['pdf','원본 도면']];
+  const DIR='ictc/sys/',SUBS=[['map','한눈에'],['day','평가하는 날'],['fix','고장 났을 때'],['rack','장비함'],['dev','장비 사전'],['log','유지보수 기록'],['pdf','원본 도면']];
   const E=(m,o)=>Object.assign(new Error(m),o||{}),nap=t=>new Promise(r=>setTimeout(r,t));
-  let sub='map',room='',rack='',unit=-1,fixOpen=0,q='',grp='',bs='A',bn=1,docs={},V=null,edit=-1;
+  let sub='map',room='',rack='',unit=-1,fixOpen=0,q='',grp='',bs='A',bn=1,docs={},V=null,edit=-1,zone='',ckEdit=false;
   const X=()=>S.sys,dv=id=>X().dev.find(d=>d.id===id)||{n:id,easy:'',q:''};
   const refOf=r=>{const m=/^([a-z]+)(\d+)$/.exec(r||''),f=m&&X().files.find(f=>f.id===m[1]);return f&&f.pages[m[2]-1]!=null?{f,p:+m[2]}:null};
   const refBtn=(r,t)=>{const o=refOf(r);return o?`<button class="btn sm" data-sys="ref" data-v="${esc(r)}">${t||'원본 도면 보기'} <span class="mut">${esc(o.f.t)} ${o.p}쪽</span></button>`:''};
   const devBtn=id=>{const d=dv(id);return `<button class="sy-d" data-sys="dev" data-v="${esc(id)}"><b>${esc(d.n)}</b><small>${esc(d.easy)}</small></button>`};
 
   /* ── 화면 ── */
-  function view(){const x=X();
+  function view(){const x=X();setTimeout(fill);
     if(!x)return `<section class="card empty"><h3>훈련 시스템 안내가 아직 없습니다</h3><p>가상재난환경 지휘훈련 시스템의 안내 파일(ictc-sys.json)을 넣으면 배치 · 장비 · 고장 점검 순서와 원본 도면을 여기에서 볼 수 있습니다.</p><button class="btn primary" data-act="pick">안내 파일 고르기</button><p class="note" style="margin-top:14px">[저장]을 누르면 설명과 원본 도면을 관리자 열쇠로 암호화해 올립니다.</p></section>`;
     return `<div class="sy"><div class="sy-top"><h2>${esc(x.title)} 유지보수</h2><span class="mut">기준: ${esc(x.asof)}</span></div>
-      <div class="sy-sub" role="group" aria-label="훈련 시스템 화면">${SUBS.map(([k,l])=>`<button data-sys="sub" data-v="${k}" aria-pressed="${k===sub}">${l}</button>`).join('')}</div>
-      ${({map:vMap,fix:vFix,rack:vRack,dev:vDev,log:vLog,pdf:vPdf})[sub]()}</div>`}
+      <div class="sy-sub" role="group" aria-label="훈련 시스템 화면">${SUBS.filter(([k])=>k!=='day'||x.day).map(([k,l])=>`<button data-sys="sub" data-v="${k}" aria-pressed="${k===sub}">${l}</button>`).join('')}</div>
+      ${({map:vMap,day:vDay,fix:vFix,rack:vRack,dev:vDev,log:vLog,pdf:vPdf})[sub]()}</div>`}
+
+  /* 그림은 원본 도면처럼 암호화된 파일이라, 자리를 먼저 그리고 풀리는 대로 넣는다 */
+  const url={},picOf=id=>(X().pics||[]).find(p=>p.id===id);
+  const pic=(id,alt)=>{const p=picOf(id);return p?`<img class="sy-img" data-pic="${id}" width="${p.w}" height="${p.hh}" alt="${esc(alt)}"${url[p.key]?` src="${url[p.key]}"`:''}>`:''};
+  function fill(){document.querySelectorAll('img[data-pic]:not([src])').forEach(async e=>{const p=picOf(e.dataset.pic);if(!p)return;try{url[p.key]=url[p.key]||URL.createObjectURL(new Blob([await bytes(p)],{type:'image/jpeg'}));document.querySelectorAll(`img[data-pic="${p.id}"]`).forEach(i=>i.src=url[p.key])}catch(x){const m=document.createElement('p');m.className='sy-miss';m.textContent=x.message;e.after(m)}})}
+  const cen=q=>[q.reduce((a,p)=>a+p[0],0)/q.length,q.reduce((a,p)=>a+p[1],0)/q.length];
+  const area=(q,cls,data,label,no)=>{const[c,d]=cen(q);return `<g class="ar ${cls}" ${data} role="button" tabindex="0" aria-label="${esc(label)}"><polygon points="${q.map(p=>p.join()).join(' ')}"/><circle cx="${c}" cy="${d}" r="25"/><text x="${c}" y="${d}">${no}</text></g>`};
+  const map3=r=>{const x=X(),p=picOf('map3d');return `<div class="sy-3d">${pic('map3d','훈련센터 2층을 위에서 비스듬히 본 그림')}<svg viewBox="0 0 ${p.w} ${p.hh}" role="group" aria-label="2층 배치">${x.rooms.map(a=>area(x.quad[a.id],a.id===r.id?'on':'',`data-sys="room" data-v="${a.id}"`,`${a.no}. ${a.n}`,a.no)).join('')}</svg></div>`};
+
+  /* 평가하는 날: 누가 어디에 앉고, 시작 전에 무엇을 보나 */
+  const chk=()=>X().chk||{g:X().day.check,done:{},at:''};
+  const chkW=()=>{const x=X();if(!x.chk)x.chk=JSON.parse(JSON.stringify(chk()));return x.chk};
+  const ids=c=>c.g.flatMap(g=>[...(g.booth||[]).map(n=>'b'+n),...g.items.map(i=>i.id)]);
+  function vDay(){const x=X(),d=x.day,z=d.zones.find(a=>a.id===zone)||d.zones[0],c=chk(),all=ids(c),n=all.filter(i=>c.done[i]).length,p=picOf('map3d'),pe=picOf('eval');
+    return `<div class="grid"><section class="card c7"><h2>누가 어디에 있나 <small>그림을 누르면 설명이 나옵니다</small></h2>${p?`<div class="sy-3d day">${pic('map3d','평가하는 날 자리 배치')}<svg viewBox="0 0 ${p.w} ${p.hh}" role="group" aria-label="평가 배치">${d.zones.map((a,i)=>area(a.q,a.id===z.id?'on':'',`data-sys="zone" data-v="${a.id}"`,a.n,i+1)).join('')}</svg></div>`:''}
+      <div class="sy-zl">${d.zones.map((a,i)=>`<button data-sys="zone" data-v="${a.id}" aria-pressed="${a.id===z.id}"><b>${i+1}. ${esc(a.n)}</b><small>${esc(a.where)}</small></button>`).join('')}</div></section>
+    <section class="card c5" id="syZone" aria-live="polite"><h2>${esc(z.n)} <small>${esc(z.where)}</small></h2><p class="sy-p">${esc(z.what)}</p>${z.pic==='eval'&&pe?`<div class="sy-3d day">${pic('eval','평가관실 자리')}<svg viewBox="0 0 ${pe.w} ${pe.hh}" aria-hidden="true">${d.seats.map(s=>`<g class="st"><rect x="${s.x-s.w/2}" y="${s.y-30}" width="${s.w}" height="60" rx="10"/><text x="${s.x}" y="${s.y}">${esc(s.n)}</text></g>`).join('')}</svg></div>`:z.pic?pic(z.pic,z.n):''}<h3 class="sy-h">쓰는 장비</h3><div class="sy-ds">${z.has.map(devBtn).join('')}</div><div class="sy-act">${refBtn(z.ref)}</div></section>
+    <section class="card c12"><h2>시작 전 점검 <small>${c.at?esc(c.at)+' · ':''}${all.length}개 중 ${n}개 확인</small></h2><div class="meter" role="progressbar" aria-label="점검 진행" aria-valuemin="0" aria-valuemax="${all.length}" aria-valuenow="${n}"><i style="width:${all.length?n/all.length*100:0}%"></i></div>
+      <div class="sy-ck">${c.g.map((g,gi)=>`<div><h3>${esc(g.t)}</h3>${g.booth?`<p class="mut">${esc(g.hint)}</p><div class="sy-bt">${g.booth.map(b=>`<button data-sys="ck" data-v="b${b}" aria-pressed="${!!c.done['b'+b]}" aria-label="${b}번 부스 확인">${b}</button>`).join('')}</div>`:''}${g.items.map(i=>`<div class="ci"><label><input type="checkbox" data-ck="${i.id}"${c.done[i.id]?' checked':''}><span>${esc(i.t)}</span></label>${ckEdit?`<button class="btn sm" data-sys="ckdel" data-v="${i.id}">빼기</button>`:''}</div>`).join('')}${ckEdit?`<form class="sy-add" data-g="${gi}"><input aria-label="${esc(g.t)} 항목 추가" placeholder="항목 추가" required><button class="btn sm">추가</button></form>`:''}</div>`).join('')}</div>
+      <div class="sy-act"><button class="btn primary" data-sys="cklog">점검 결과를 기록에 남기기</button><button class="btn" data-sys="ckedit">${ckEdit?'항목 고치기 끝':'항목 고치기'}</button><button class="btn" data-sys="cknew">처음부터 다시</button></div><p class="note">${esc(d.note)}</p></section>
+    <section class="card c12"><h2>평가 전에 꼭 확인할 것 <small>도면만으로는 알 수 없는 것</small></h2><ul class="sy-ul">${d.warn.map(w=>`<li><b>${esc(w.t)}</b> — ${esc(w.s)}<span class="sy-act">${(w.ref||[]).map(r=>refBtn(r)).join('')}</span></li>`).join('')}</ul></section></div>`}
 
   function vMap(){const x=X(),r=x.rooms.find(a=>a.id===room)||x.rooms[0];
     const box=a=>`<g class="rm${a.id===r.id?' on':''}${a.rack?' rk':''}" data-sys="room" data-v="${a.id}" role="button" tabindex="0" aria-label="${a.no}. ${esc(a.n)}"><rect x="${a.x}" y="${a.y}" width="${a.w}" height="${a.h}" rx="6"/><circle cx="${a.x+a.w/2}" cy="${a.y+a.h/2}" r="25"/><text x="${a.x+a.w/2}" y="${a.y+a.h/2}">${a.no}</text></g>`;
     return `<section class="card"><p class="sy-lead">${esc(x.lead)}</p><div class="kpis sy-k">${x.kpi.map(([l,v,u,s])=>`<div class="kpi"><div class="l">${esc(l)}</div><div class="v num">${esc(v)}<small>${esc(u)}</small></div><div class="s">${esc(s)}</div></div>`).join('')}</div></section>
     <div class="grid" style="margin-top:14px"><section class="card c7"><h2>2층 배치 <small>번호를 누르면 설명이 나옵니다</small></h2>
-      <svg class="sy-map" viewBox="${x.view.join(' ')}" role="group" aria-label="2층 배치">${x.walls.map(w=>`<rect class="wl" x="${w[0]}" y="${w[1]}" width="${w[2]}" height="${w[3]}"/>`).join('')}${x.deco.map(d=>`<g class="dc"><rect x="${d.x}" y="${d.y}" width="${d.w}" height="${d.h}"/><text x="${d.x+d.w/2}" y="${d.y+d.h/2}">${esc(d.n)}</text></g>`).join('')}${x.rooms.map(box).join('')}</svg>
-      <div class="sy-rl">${x.rooms.map(a=>`<button data-sys="room" data-v="${a.id}" aria-pressed="${a.id===r.id}"><b>${a.no}</b>${esc(a.n)}</button>`).join('')}</div><p class="note">평면도를 보고 단순하게 다시 그린 그림입니다. 정확한 치수는 원본 도면을 보세요.</p></section>
-    <section class="card c5" id="syRoom" aria-live="polite"><h2>${r.no}. ${esc(r.n)}</h2><p class="sy-p">${esc(r.what)}</p><p class="sy-p sy-hi">${esc(r.link)}</p><h3 class="sy-h">여기 있는 장비</h3><div class="sy-ds">${r.has.map(devBtn).join('')}</div><div class="sy-act">${r.rack?`<button class="btn sm primary" data-sys="rack" data-v="${r.rack}">장비함 속 보기</button>`:''}${refBtn(r.ref)}</div></section>
+      ${x.quad&&picOf('map3d')?map3(r):`<svg class="sy-map" viewBox="${x.view.join(' ')}" role="group" aria-label="2층 배치">${x.walls.map(w=>`<rect class="wl" x="${w[0]}" y="${w[1]}" width="${w[2]}" height="${w[3]}"/>`).join('')}${x.deco.map(d=>`<g class="dc"><rect x="${d.x}" y="${d.y}" width="${d.w}" height="${d.h}"/><text x="${d.x+d.w/2}" y="${d.y+d.h/2}">${esc(d.n)}</text></g>`).join('')}${x.rooms.map(box).join('')}</svg>`}
+      <div class="sy-rl">${x.rooms.map(a=>`<button data-sys="room" data-v="${a.id}" aria-pressed="${a.id===r.id}"><b>${a.no}</b>${esc(a.n)}</button>`).join('')}</div><p class="note">${x.quad&&picOf('map3d')?'색 테두리는 평면도의 자리를 그림에 맞춰 얹은 것입니다. 정확한 치수는':'평면도를 보고 단순하게 다시 그린 그림입니다. 정확한 치수는'} 원본 도면을 보세요.</p></section>
+    <section class="card c5" id="syRoom" aria-live="polite"><h2>${r.no}. ${esc(r.n)}</h2><p class="sy-p">${esc(r.what)}</p><p class="sy-p sy-hi">${esc(r.link)}</p>${r.pic?pic(r.pic,r.n):''}<h3 class="sy-h">여기 있는 장비</h3><div class="sy-ds">${r.has.map(devBtn).join('')}</div><div class="sy-act">${r.rack?`<button class="btn sm primary" data-sys="rack" data-v="${r.rack}">장비함 속 보기</button>`:''}${refBtn(r.ref)}</div></section>
     <section class="card c12"><h2>화면이 만들어져서 보이기까지</h2><ol class="sy-flow">${x.flow.map(f=>`<li><b><i>${f.n}</i>${esc(f.t)}</b>${f.s?`<p>${esc(f.s)}</p>`:''}${f.to?`<div class="sy-to">${f.to.map(t=>`<button data-sys="dev" data-v="${t.d}"><b>${esc(t.t)}</b><small>${esc(t.s)}</small></button>`).join('')}</div>`:`<button class="sy-ln" data-sys="dev" data-v="${f.d}">${esc(dv(f.d).n)}란?</button>`}</li>`).join('')}</ol><p class="note">${esc(x.back)}</p></section></div>`}
 
   const pcRack=()=>{for(const r of X().racks)for(const u of r.u)if(u.l===`${bs}_PC ${bn}번`)return{r,u};return null};
   function vFix(){const x=X(),o=pcRack();
     return `<div class="grid"><section class="card c7"><h2>증상을 고르세요 <small>위에서부터 차례로 확인</small></h2><div class="sy-fx">${x.fix.map((f,i)=>`<div class="fx${i===fixOpen?' on':''}"><button class="fh" data-sys="fix" data-v="${i}" aria-expanded="${i===fixOpen}">${esc(f.t)}</button>${i===fixOpen?`<div class="fb"><ol>${f.s.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><div class="sy-ds">${f.d.map(devBtn).join('')}</div><div class="sy-act">${refBtn(f.ref,'연결 도면')}<button class="btn sm" data-sys="tolog" data-v="${i}">기록 남기기</button></div></div>`:''}</div>`).join('')}</div></section>
-    <div class="c5 sy-col"><section class="card"><h2>이 부스의 본체는 어디에?</h2><div class="filters"><select id="syBs" aria-label="훈련실">${['A','B'].map(s=>`<option value="${s}"${s===bs?' selected':''}>${s}훈련실</option>`).join('')}</select><select id="syBn" aria-label="부스 번호">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option value="${n}"${n===bn?' selected':''}>${n===10?'지휘관실':n+'번 부스'}</option>`).join('')}</select></div>${o?`<p class="sy-ans"><b>${esc(o.r.n)}</b> 아래에서 ${o.u.a}~${o.u.b}번째 칸<br><span class="mut">${esc(o.u.l)} · ${esc(o.u.s)}</span></p><button class="btn sm" data-sys="rack" data-v="${o.r.id}" data-u="${o.r.u.indexOf(o.u)}">장비함에서 위치 보기</button>`:''}</section>
+    <div class="c5 sy-col"><section class="card"><h2>이 부스의 본체는 어디에?</h2><div class="filters"><select id="syBs" aria-label="훈련실">${['A','B'].map(s=>`<option value="${s}"${s===bs?' selected':''}>${s}훈련실</option>`).join('')}</select><select id="syBn" aria-label="부스 번호">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option value="${n}"${n===bn?' selected':''}>${n===10?'지휘관실':n+'번 부스'}</option>`).join('')}</select></div>${o?`<p class="sy-ans"><b>${esc(o.r.n)}</b> 아래에서 ${o.u.a}~${o.u.b}번째 칸${x.plate&&bn<10?`<br><span class="mut">부스 앞판 색: ${esc(x.plate[bs])}</span>`:''}<br><span class="mut">${esc(o.u.l)} · ${esc(o.u.s)}</span></p><button class="btn sm" data-sys="rack" data-v="${o.r.id}" data-u="${o.r.u.indexOf(o.u)}">장비함에서 위치 보기</button>`:''}</section>
     <section class="card"><h2>먼저 알아 둘 것</h2><ul class="sy-ul">${x.caution.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></section></div></div>`}
 
   function vRack(){const x=X(),r=x.racks.find(a=>a.id===rack)||x.racks[0],u=r.u[unit];
@@ -72,7 +93,7 @@ const ICTCSys=(()=>{
     if(!b)throw E('원본 파일을 찾지 못했습니다 — 방금 저장했다면 2~3분 뒤 다시 열어 주세요');
     return mem[f.key]=await TSAccess.decryptBytes(b)}
   /* [저장] 때 data.json 보다 먼저 부른다: 새 원본만 커밋 하나로 올린다 */
-  async function upload(){const x=X(),L=x?x.files.filter(f=>f.up):[];if(!L.length)return;const tree=[];
+  async function upload(){const x=X(),L=x?[...x.files,...(x.pics||[])].filter(f=>f.up):[];if(!L.length)return;const tree=[];
     for(const[i,f]of L.entries()){setSave(`원본 도면 올리는 중 ${i+1}/${L.length}…`);const u=mem[f.key];if(!u)throw E('원본 도면이 이 화면에 없습니다 — 안내 파일을 다시 넣어 주세요');
       tree.push({path:`taestep/${DIR}${f.key}.bin`,mode:'100644',type:'blob',sha:(await gh('/git/blobs',{method:'POST',body:{content:await b64(await TSAccess.encryptBytes(u)),encoding:'base64'}})).sha})}
     const br=encodeURIComponent(TSStore.repo().branch);
@@ -80,12 +101,15 @@ const ICTCSys=(()=>{
       try{await gh('/git/refs/heads/'+br,{method:'PATCH',body:{sha:c.sha,force:false}});break}catch(e){if(n<3&&(e.status===422||e.status===409)){await nap(1200*(n+1));continue}throw e}}
     for(const f of L)delete f.up}
 
-  /* 안내 파일 넣기. 기록과 업체 정보는 그대로 두고 설명과 원본만 바꾼다 */
-  async function take(o){if(!o||o.kind!=='ictc-sys'||!o.sys||!Array.isArray(o.files))throw E('훈련 시스템 안내 파일이 아닙니다');
-    const old=X(),files=[];
-    for(const f of o.files){const u=Uint8Array.from(atob(f.b64),c=>c.charCodeAt(0)),h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',u))].map(b=>b.toString(16).padStart(2,'0')).join(''),was=old&&old.files.find(x=>x.h===h),key=was?was.key:'s'+[...crypto.getRandomValues(new Uint8Array(8))].map(b=>b.toString(16).padStart(2,'0')).join('');
-      mem[key]=u;const n={id:f.id,t:f.t,name:f.name,size:f.size,pages:f.pages,h,key};if(!was||was.up)n.up=1;files.push(n)}
-    S.sys={...o.sys,files,log:old&&old.log||[],contact:old&&old.contact||{}};docs={};sub='map'}
+  /* 안내 파일 넣기. 기록 · 업체 정보 · 점검표는 그대로 두고 설명과 원본만 바꾼다. files 가 없는 파일(고침판)은 올려 둔 원본을 이어 쓴다 */
+  async function take(o){if(!o||o.kind!=='ictc-sys'||!o.sys)throw E('훈련 시스템 안내 파일이 아닙니다');
+    const old=X();if(!o.files&&!(old&&old.files))throw E('고침판입니다. 처음 받은 ictc-sys.json 을 먼저 넣어 주세요');
+    const hex=b=>[...b].map(b=>b.toString(16).padStart(2,'0')).join('');
+    const put=async(f,L,more)=>{const u=Uint8Array.from(atob(f.b64),c=>c.charCodeAt(0)),h=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',u))),was=(L||[]).find(x=>x.h===h),key=was?was.key:'s'+hex(crypto.getRandomValues(new Uint8Array(8)));mem[key]=u;const n={id:f.id,...more,h,key};if(!was||was.up)n.up=1;return n};
+    let files=old&&old.files,pics=old&&old.pics||[];
+    if(o.files){files=[];for(const f of o.files)files.push(await put(f,old&&old.files,{t:f.t,name:f.name,size:f.size,pages:f.pages}))}
+    if(o.pics){const L=[];for(const f of o.pics)L.push(await put(f,pics,{w:f.w,hh:f.hh}));pics=L}
+    S.sys={...o.sys,files,pics,log:old&&old.log||[],contact:old&&old.contact||{}};if(old&&old.chk)S.sys.chk=old.chk;docs={};sub='map'}
 
   /* ── 원본 보기 ── */
   let lib=null;const PB=new URL('ts/vendor/pdfjs/',location.href).href;
@@ -115,12 +139,19 @@ const ICTCSys=(()=>{
 
   /* ── 누르기 ── */
   const touch=()=>{dirty=true;$('#saveBtn').disabled=false;setSave('저장하지 않은 변경이 있습니다',true)};
+  const tick=id=>{const c=chkW();if(c.done[id])delete c.done[id];else c.done[id]=1;c.at=today();touch();const y=scrollY;render();scrollTo(0,y);const e=document.querySelector(`[data-ck="${id}"],[data-sys=ck][data-v="${id}"]`);if(e)e.focus({preventScroll:true})};
   const show=(id,only)=>{const e=document.getElementById(id);if(!e)return;const r=e.getBoundingClientRect();if(!only||r.top>innerHeight*.75)e.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
   const top0=()=>{if(scrollY>160)scrollTo(0,0)};
   async function act(a,v,t){const x=X();
     switch(a){
       case 'sub':sub=v;edit=-1;render();top0();break;
       case 'room':room=v;render();show('syRoom',1);break;
+      case 'zone':zone=v;render();show('syZone',1);break;
+      case 'ck':tick(v);break;
+      case 'ckedit':ckEdit=!ckEdit;render();break;
+      case 'ckdel':{const c=chkW();for(const g of c.g)g.items=g.items.filter(i=>i.id!==v);delete c.done[v];touch();render()}break;
+      case 'cknew':if(confirm('확인 표시를 모두 지우고 처음부터 할까요?')){const c=chkW();c.done={};c.at='';touch();render()}break;
+      case 'cklog':{const c=chk(),L=c.g.flatMap(g=>[...(g.booth||[]).map(b=>['b'+b,b+'번 부스']),...g.items.map(i=>[i.id,i.t])]),no=L.filter(([i])=>!c.done[i]);x.log=x.log||[];x.log.push({d:today(),st:no.length?ST[0]:ST[2],w:'평가 전 점검',t:`${L.length}개 중 ${L.length-no.length}개 확인`+(no.length?'\n남은 것: '+no.map(a=>a[1]).join(', '):'')});touch();sub='log';edit=-1;render();top0();toast('기록에 넣었습니다. [저장]을 눌러야 다른 기기에서도 보입니다')}break;
       case 'rack':sub='rack';rack=v;unit=t.dataset.u?+t.dataset.u:-1;render();top0();break;
       case 'unit':rack=rack||x.racks[0].id;unit=+v;render();show('syUnit',1);break;
       case 'fix':fixOpen=fixOpen===+v?-1:+v;render();break;
@@ -136,11 +167,11 @@ const ICTCSys=(()=>{
       case 'vx':$('#syV').close();break;case 'vp':turn(-1);break;case 'vn':turn(1);break;case 'vz':zoom(1.6);break;case 'vm':zoom(1/1.6);break;case 'v0':V.z=1;paint();break;
     }}
   document.addEventListener('click',e=>{const t=e.target.closest('[data-sys]');if(t)act(t.dataset.sys,t.dataset.v,t)});
-  document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('g[data-sys]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const v=t.dataset.v;act('room',v,t);const g=document.querySelector(`g[data-v="${v}"]`);if(g)g.focus()}});
-  document.addEventListener('submit',e=>{if(e.target.id!=='syF')return;e.preventDefault();const o=Object.fromEntries(new FormData(e.target)),x=X();x.log=x.log||[];if(edit>=0)x.log[edit]=o;else x.log.push(o);edit=-1;touch();render()});
+  document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('g[data-sys]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const v=t.dataset.v;act(t.dataset.sys,v,t);const g=document.querySelector(`g[data-v="${v}"]`);if(g)g.focus()}});
+  document.addEventListener('submit',e=>{if(e.target.matches('.sy-add')){e.preventDefault();const g=+e.target.dataset.g,t=e.target.querySelector('input').value.trim();if(t){chkW().g[g].items.push({id:'u'+Date.now().toString(36),t});touch();const y=scrollY;render();scrollTo(0,y);document.querySelectorAll('.sy-add input')[g].focus({preventScroll:true})}return}if(e.target.id!=='syF')return;e.preventDefault();const o=Object.fromEntries(new FormData(e.target)),x=X();x.log=x.log||[];if(edit>=0)x.log[edit]=o;else x.log.push(o);edit=-1;touch();render()});
   document.addEventListener('input',e=>{const t=e.target;if(t.dataset.ct){(X().contact=X().contact||{})[t.dataset.ct]=t.value;touch()}
     else if(t.id==='syQ'&&!e.isComposing){q=t.value;const p=t.selectionStart;render();const n=$('#syQ');n.focus();n.setSelectionRange(p,p)}});
   document.addEventListener('compositionend',e=>{if(e.target.id==='syQ')e.target.dispatchEvent(new Event('input',{bubbles:true}))});
-  document.addEventListener('change',e=>{if(e.target.id==='syBs'||e.target.id==='syBn'){const id=e.target.id;if(id==='syBs')bs=e.target.value;else bn=+e.target.value;render();$('#'+id).focus()}});
+  document.addEventListener('change',e=>{if(e.target.dataset.ck)return tick(e.target.dataset.ck);if(e.target.id==='syBs'||e.target.id==='syBn'){const id=e.target.id;if(id==='syBs')bs=e.target.value;else bn=+e.target.value;render();$('#'+id).focus()}});
   return{view,take,upload};
 })();
