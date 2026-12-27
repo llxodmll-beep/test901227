@@ -821,7 +821,7 @@ def _plates_move(shot, n):
         FX0 = -232
         e = [img('v-follow-d.jpg', FX0, 0, 1920, 1080, vsrc='media/firstin-v-follow-d.mp4', anim='none', sfx='siren', sfxVol=.5, sfxDur=8),
              img('v-povgo-f.jpg', -205, 0, 1920, 1080, vsrc='media/firstin-v-povgo-f.mp4', step=2, anim='fade', dur=.6, sfx='siren', sfxVol=.4, sfxDur=6),
-             img('v-follow-arr-b.jpg', FX0, 0, 1920, 1080, vsrc='media/firstin-v-follow-arr-b.mp4', loop=False, step=n, anim='fade', dur=.5, sfx='siren', sfxVol=.5, sfxDur=11)]
+             img('v-follow-arr-c.jpg', FX0, 0, 1920, 1080, vsrc='media/firstin-v-follow-arr-c.mp4', loop=False, step=n, anim='fade', dur=.5, sfx='siren', sfxVol=.5, sfxDur=11)]
         e.append(S(1456, 0, 464, 1080, '#14161D', shape='rect', radius=0, anim='none'))      # 평가표 판 뒤
         e += [S(60, 64, 210, 70, NAVY, '출동중', 32, '#FFFFFF', radius=8, rd='t', exit=2, delay=.6, anim='wipe'), S(60, 64, 10, 70, TEAL, shape='rect', radius=0, exit=2, delay=.6, anim='fade')]
         e += [S(60, 916, 330, 60, NAVY, '주황 띠 = 가는 길', 28, '#FFFFFF', radius=8, rd='t', exit=2, delay=1.4, anim='wipe'), S(60, 916, 10, 60, OR, shape='rect', radius=0, exit=2, delay=1.4, anim='fade')]
@@ -2097,7 +2097,7 @@ for _s in deck['slides']:
         if _m: _e['src'] = _m.group(1) + {'c6': 'c16', 'c11': 'c17', 'c12': 'c15'}[_m.group(2)] + '.jpg'
         if _e.get('src') == 'media/firstin-g-request2-nw-h-c9.jpg': _e['src'] = 'media/firstin-g-request3-nw-h-c9.jpg'      # 사다리차는 따로 달려 들어온다(cut/r28_keep.py)
 # 20 → 21쪽(2026-12-26 사용자 요청 「뭔가 자연스럽지 않게 넘어가」): 도착한 마지막 화면이 그대로 이어져 해설 자리로 옮겨 간다 — 같은 id 의 그림 · 오른쪽 판 · 제목 · 표시가 이어 움직인다(장 넘김 morph).
-# 배경 firstin-g-arrend-b.jpg = 도착 영상(firstin-v-follow-arr*.mp4)의 마지막 장. 영상을 바꾸면 다시 뽑고(ffmpeg -sseof -0.05 -i 영상 -frames:v 1 -q:v 3), 카드 뒤에 비치는 「물탱크차」 표시는 이름표 없는 원래 장면으로 덮는다
+# 배경 firstin-g-arrend-c.jpg = 도착 영상(firstin-v-follow-arr*.mp4)의 마지막 장. 영상을 바꾸면 다시 뽑고(ffmpeg -sseof -0.05 -i 영상 -frames:v 1 -q:v 3), 카드 뒤에 비치는 「물탱크차」 표시는 이름표 없는 원래 장면으로 덮는다
 _A, _B = [next(q for q in deck['slides'] if q['id'] == n) for n in ('sc-enroute', 'ex-enroute')]
 _z, _dx, _dy, _d20 = 1.06, -200, -64.8, -232
 _arr = next(e for e in _A['els'] if 'follow-arr' in str(e.get('src'))); _arr['id'] = 'enr-pic'
@@ -2105,7 +2105,7 @@ _side = next(e for e in _A['els'] if e['type'] == 'shape' and e['x'] == 1456 and
 _ttl = lambda q: next(e for e in q['els'] if e['type'] == 'text' and '출동중 정보수집' in re.sub('<[^>]+>', ' ', str(e.get('html', ''))))
 _ttl(_A)['id'] = _ttl(_B)['id'] = 'enr-title'
 _tags = [e for e in _A['els'] if e.get('step') == _arr['step'] and (e.get('delay') or 0) >= 12]; assert len(_tags) == 10, len(_tags)
-_new = [dict(_arr, src='media/firstin-g-arrend-b.jpg', x=_dx, y=_dy, w=round(1920 * _z, 1), h=round(1080 * _z, 1), anim='none', fx=[{'t': 'beacon', 'x': x, 'y': y, 'r': r_, 'c': c, 'a': a_, 's': 1, 'd': d} for x, y, d in ((15.5, 57.5, .62), (35.0, 61.0, .7), (72.2, 69.3, .66)) for r_, c, a_ in ((7, 'red', .8), (1.6, 'white', .9))])]
+_new = [dict(_arr, src='media/firstin-g-arrend-c.jpg', x=_dx, y=_dy, w=round(1920 * _z, 1), h=round(1080 * _z, 1), anim='none', fx=[{'t': 'beacon', 'x': x, 'y': y, 'r': r_, 'c': c, 'a': a_, 's': 1, 'd': d} for x, y, d in ((15.5, 57.5, .62), (35.0, 61.0, .7), (72.2, 69.3, .66)) for r_, c, a_ in ((7, 'red', .8), (1.6, 'white', .9))])]
 for k in ('vsrc', 'step', 'loop', 'dur', 'delay', 'sfx', 'sfxVol', 'sfxDur'): _new[0].pop(k, None)
 _tagn = []
 for q, e in enumerate(_tags):
