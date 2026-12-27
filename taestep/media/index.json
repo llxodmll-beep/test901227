@@ -6243,6 +6243,18 @@
   {
    "src": "media/iso/s-late-tank-e.png",
    "name": "입체 미니어처 · 조각 · 후착 물탱크차"
+  },
+  {
+   "src": "media/firstin-s-aerial-e.png",
+   "name": "실기평가표 해설 · 조각 · 사다리차(가장자리 다듬은 판)"
+  },
+  {
+   "src": "media/firstin-s-late-pump-e.png",
+   "name": "실기평가표 해설 · 조각 · 후착 펌프차(가장자리 다듬은 판)"
+  },
+  {
+   "src": "media/firstin-s-late-tank-e.png",
+   "name": "실기평가표 해설 · 조각 · 후착 물탱크차(가장자리 다듬은 판)"
   }
  ]
 }
