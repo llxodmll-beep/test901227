@@ -94,12 +94,14 @@ const ICTCSys=(()=>{
     if(!b){const r=await gh(`/contents/taestep/${DIR}${f.key}.bin?ref=${encodeURIComponent(TSStore.repo().branch)}`,{raw:true,soft:true});if(r)b=await r.arrayBuffer()}
     if(!b)throw E('원본 파일을 찾지 못했습니다 — 방금 저장했다면 2~3분 뒤 다시 열어 주세요');
     return mem[f.key]=await TSAccess.decryptBytes(b)}
+  /* 새 파일(사진)을 올릴 차례에 둔다 */
+  async function stash(u8){const hex=b=>[...b].map(b=>b.toString(16).padStart(2,'0')).join(''),key='s'+hex(crypto.getRandomValues(new Uint8Array(8)));mem[key]=u8;return {key,h:hex(new Uint8Array(await crypto.subtle.digest('SHA-256',u8)))}}
   /* [저장] 때 data.json 보다 먼저 부른다: 새 원본만 커밋 하나로 올린다 */
-  async function upload(){const x=X(),L=x?[...x.files,...(x.pics||[])].filter(f=>f.up):[];if(!L.length)return;const tree=[];
-    for(const[i,f]of L.entries()){setSave(`원본 도면 올리는 중 ${i+1}/${L.length}…`);const u=mem[f.key];if(!u)throw E('원본 도면이 이 화면에 없습니다 — 안내 파일을 다시 넣어 주세요');
+  async function upload(){const x=X(),L=[...(x?[...x.files,...(x.pics||[])]:[]),...(S.imgs||[])].filter(f=>f.up);if(!L.length)return;const tree=[];
+    for(const[i,f]of L.entries()){setSave(`파일 올리는 중 ${i+1}/${L.length}…`);const u=mem[f.key];if(!u)throw E('올릴 파일이 이 화면에 없습니다 — 파일을 다시 넣어 주세요');
       tree.push({path:`taestep/${DIR}${f.key}.bin`,mode:'100644',type:'blob',sha:(await gh('/git/blobs',{method:'POST',body:{content:await b64(await TSAccess.encryptBytes(u)),encoding:'base64'}})).sha})}
     const br=encodeURIComponent(TSStore.repo().branch);
-    for(let n=0;;n++){const head=(await gh(`/git/ref/heads/${br}?t=${Date.now()}`)).object.sha,t0=(await gh('/git/commits/'+head)).tree.sha,t=await gh('/git/trees',{method:'POST',body:{base_tree:t0,tree}}),c=await gh('/git/commits',{method:'POST',body:{message:'ICTC BOARD 훈련 시스템 원본 저장(암호화)',tree:t.sha,parents:[head]}});
+    for(let n=0;;n++){const head=(await gh(`/git/ref/heads/${br}?t=${Date.now()}`)).object.sha,t0=(await gh('/git/commits/'+head)).tree.sha,t=await gh('/git/trees',{method:'POST',body:{base_tree:t0,tree}}),c=await gh('/git/commits',{method:'POST',body:{message:'ICTC BOARD 도면 · 사진 저장(암호화)',tree:t.sha,parents:[head]}});
       try{await gh('/git/refs/heads/'+br,{method:'PATCH',body:{sha:c.sha,force:false}});break}catch(e){if(n<3&&(e.status===422||e.status===409)){await nap(1200*(n+1));continue}throw e}}
     for(const f of L)delete f.up}
 
@@ -177,5 +179,5 @@ const ICTCSys=(()=>{
     else if(t.id==='syQ'&&!e.isComposing){q=t.value;const p=t.selectionStart;render();const n=$('#syQ');n.focus();n.setSelectionRange(p,p)}});
   document.addEventListener('compositionend',e=>{if(e.target.id==='syQ')e.target.dispatchEvent(new Event('input',{bubbles:true}))});
   document.addEventListener('change',e=>{if(e.target.dataset.ck)return tick(e.target.dataset.ck);if(e.target.id==='syBs'||e.target.id==='syBn'){const id=e.target.id;if(id==='syBs')bs=e.target.value;else bn=+e.target.value;render();$('#'+id).focus()}});
-  return{view,take,upload};
+  return{view,take,upload,bytes,stash};
 })();
