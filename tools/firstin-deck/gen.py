@@ -1916,6 +1916,11 @@ for _s in SL:
         if str(_e.get('src', '')).endswith('-c.jpg') and os.path.exists(os.path.join(ROOT, 'taestep', _e['src'][:-6] + '-c2.jpg')): _e['src'] = _e['src'][:-6] + '-c2.jpg'      # 그을음을 넣고 창턱을 맞춘 판(cut/r5_fire.py)
         if _e.get('src') == 'media/firstin-g-rescue-n-i-c2.jpg': _e['src'] = 'media/firstin-g-rescue-n-i-c5.jpg'      # 탄 창문을 제대로 그린 판(cut/r6_fix.py)
         if _e.get('src') == 'media/firstin-g-front-d-c2.jpg': _e['src'] = 'media/firstin-g-front-d-c3.jpg'      # 그려진 지휘관을 지운 판(cut/r7_cover.py)
+# 넓은 바탕을 쓰는 장은 앞 가림도 오른쪽 집 지붕 끝까지 넓은 판으로(cut/r15_front.py, 2026-12-27)
+for _s in SL:
+    if any('-nw-' in str(_e.get('src', '')) for _e in _s['els']):
+        for _e in _s['els']:
+            if _e.get('src') in ('media/firstin-s-front-entry.webp', 'media/firstin-s-front-assign.webp'): _e['src'] = _e['src'][:-5] + 'w.webp'; _e['w'] = round(_e['w'] * 1520 / 1280, 1)
 # 41쪽에서 구조가 끝났으므로 그 뒤 장에는 창가 · 옥상 · 모니터 속 구조대상자가 없다(2026-12-26 사용자 요청, cut/r11_empty.py · r3_view360.py empty)
 for _s in SL:
     if _s['id'] in ('div4', 'sc-radio', 'ex-radio', 'sc-handover', 'ex-handover'):
@@ -1973,7 +1978,7 @@ for _s in SL:
         for _ in range(40): lo, hi = ((lo + hi) / 2, hi) if _op.deg((lo + hi) / 2) < g else (lo, (lo + hi) / 2)
         return round(lo, 3)
     ORBT = [_inv(10 * q) for q in range(37)]
-    _s['els'] += [img('v-orbit-e.jpg', 0, 0, 1920, 1080, vsrc='media/firstin-v-orbit-e.mp4', orbit=ORBT, loop=False, step=2, exit=3, anim='zoom', dur=.7), S(60, 56, 660, 78, 'rgba(10,17,38,.92)', '방면 지정 — 드론으로 한 바퀴', 36, '#FFFFFF', radius=10, rd='t', step=2, exit=3, anim='wipe', delay=.5), S(60, 56, 10, 78, OR, shape='rect', radius=0, step=2, exit=3, anim='fade', delay=.5)]
+    _s['els'] += [img('v-orbit-f.jpg', 0, 0, 1920, 1080, vsrc='media/firstin-v-orbit-f.mp4', orbit=ORBT, loop=False, step=2, exit=3, anim='zoom', dur=.7), S(60, 56, 660, 78, 'rgba(10,17,38,.92)', '방면 지정 — 드론으로 한 바퀴', 36, '#FFFFFF', radius=10, rd='t', step=2, exit=3, anim='wipe', delay=.5), S(60, 56, 10, 78, OR, shape='rect', radius=0, step=2, exit=3, anim='fade', delay=.5)]
 ids = [s['id'] for s in SL]
 assert len(ids) == len(set(ids)), 'dup slide id'
 # 깨진 뒷모습 조각과 등판 「119」만 있던 상황실 그림을 고친 판으로(2026-12-26 사용자 요청, tools/iso-ref/clean.py · evalback.py) — 판 비율 · 발 자리가 같아 주소만 바꾼다

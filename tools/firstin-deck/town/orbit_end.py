@@ -11,10 +11,13 @@ rd = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', SRC, '-f', 'rawvideo', '-p
 wr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1920x1080', '-r', '30', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-maxrate', '2800k', '-bufsize', '5600k', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
 N = 557; HOLD = 27; S0 = N - 16                    # 움직임이 거의 멎는 마지막 0.5초부터 창이 열리고, 끝 화면에서 0.9초 더 머문다
 WIN = (736, 356, 864, 432); BX = (60, 300, 600, 684)  # 창문 · 확대 창(머리 60 + 그림 324)
+# 확대 창은 영상을 키우면 얼굴이 뭉개진다 → 교안의 현장 그림에 있는 같은 구조대상자(같은 자세)를 선명하게 쓴다(2026-12-27)
+_x, _y, _w = 697, 370, 129; _b = Image.open(M + 'firstin-g-entry-nw-h-c9.jpg').crop((_x, _y, _x + _w, _y + round(_w * .6))); BIG = _b.resize((1080, 648), Image.LANCZOS).filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.UnsharpMask(5, 110, 2)).resize((540, 324), Image.LANCZOS); BIG = ImageEnhance.Brightness(BIG).enhance(1.1)
+if len(sys.argv) > 3: BIG.save(sys.argv[3]); sys.exit()      # 확대 창만 시험
 ez = lambda t: 1 - (1 - max(0, min(1, t))) ** 3
 def deco(im, k):
     a, b, c = ez(k / 12), ez((k - 8) / 9), ez((k - 14) / 12)    # 고리 → 이음선 → 확대 창
-    big = im.crop((730, 353, 870, 437)).resize((540, 324), Image.LANCZOS).filter(ImageFilter.UnsharpMask(3, 90, 2)); big = ImageEnhance.Brightness(big).enhance(1.12)
+    big = BIG
     lay = Image.new('RGBA', (W * 2, H * 2)); d = ImageDraw.Draw(lay); g = (1 - a) * 26
     d.rounded_rectangle([(WIN[0] - 8 - g) * 2, (WIN[1] - 8 - g) * 2, (WIN[2] + 8 + g) * 2, (WIN[3] + 8 + g) * 2], 16, outline=OR + (int(255 * a),), width=12)
     if b > 0: x1 = WIN[0] - 8; x0 = x1 + (BX[2] - x1) * b; d.line([(x1 * 2, 394 * 2), (x0 * 2, 394 * 2)], fill=OR + (255,), width=10)

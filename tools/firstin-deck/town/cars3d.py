@@ -116,7 +116,8 @@ def go(name, ks):
         w_, h_ = x1 - x0, y1 - y0; q = max(.62 if w_ > 1000 else 1., min(2.2, 260 / w_)); s.render.resolution_x, s.render.resolution_y = max(8, int(w_ * q)), max(8, int(h_ * q)); W1, H1 = w_, h_
         m = max(W1, H1); cam.lens = F / m * 36; cam.sensor_fit = 'HORIZONTAL' if W1 >= H1 else 'VERTICAL'; cam.sensor_height = 36; cam.shift_x = (x0 + x1) / 2 / m; cam.shift_y = -(y0 + y1) / 2 / m
         s.render.filepath = '%s/%s_%02d.png' % (OUT, name, k)
-        if not (os.environ.get('GRID') and os.path.exists(s.render.filepath)): bpy.ops.render.render(write_still=True); info[k] = [ZS[k], x0, y0, w_, h_]; print(name, k, round(w_), round(h_), flush=True)
+        info[k] = [ZS[k], x0, y0, w_, h_]
+        if not (os.environ.get('GRID') and os.path.exists(s.render.filepath)): bpy.ops.render.render(write_still=True); print(name, k, round(w_), round(h_), flush=True)
     p = '%s/%s.json' % (OUT, name); old = json.load(open(p)) if os.path.exists(p) else {}; old.update({str(k): v for k, v in info.items()}); json.dump(old, open(p, 'w'))
 ks = [int(v) for v in A_[2:]] or list(range(len(ZS)))
 for n in (V_ if A_[1] == 'all' else A_[1].split(',')): go(n, ks)
