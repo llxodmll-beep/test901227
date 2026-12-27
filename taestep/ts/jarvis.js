@@ -25,7 +25,7 @@
   /* ── 자리 ── */
   let W = 0, H = 0, D = 1, L = {}, rot = 0, goal = 0, front = -1, idle = performance.now(), born = performance.now();
   const size = () => { W = g.clientWidth; H = g.clientHeight; if (!W || !H) return; D = Math.max(1, Math.min(2, devicePixelRatio || 1, Math.sqrt(5e6 / (W * H)))); 
-    const ph = W < 701, low = H < 521 && !ph, tall = H > W, big = W >= 1700 && H >= 900, res = ph ? 204 : low ? 62 : big ? 256 : 194, top = ph ? (H < 720 ? 134 : 186) : low ? 44 : 60;
+    const ph = W < 701, low = H < 521 && !ph, tall = H > W, big = W >= 1700 && H >= 900, res = ph ? (H < 780 ? 232 : 248) : low ? 91 : big ? 256 : 194, top = ph ? (H < 720 ? 134 : 186) : low ? 44 : 60;
     const ry = low ? H * .085 : ph ? H * .05 : H * .085, s = low ? Math.min(H * .22, W * .12) : ph ? Math.min(W * .25, H * .125) : tall ? Math.min(W * .17, H * .13) : Math.min(H * .175, W * .125), cy = Math.min(H - res - ry - s * .2, tall && !ph ? H * .62 : H), fh = Math.min((cy - top) / .93, H * .58, W * (ph ? 1.02 : .7)), k = fh / 571;
     L = { cx: W / 2, cy, rx: ph ? W * .4 : Math.min(W * .37, H * .86), ry, s, fh, or: fh * .165, wide: !ph && W / H > 1.45 }; L.o = {}; for (const f in F) { const m = F[f], q = k * m[2], x = L.cx - m[4] * q, y = cy - m[3] * q; figs[f].style.left = x + 'px'; figs[f].style.top = y + 'px'; figs[f].style.width = m[0] * q + 'px'; figs[f].style.height = m[1] * q + 'px'; const b = bgs[f].style; b.left = x - m[7] * q + 'px'; b.top = y - m[8] * q + 'px'; b.width = 1536 * q + 'px'; b.height = 1024 * q + 'px'; L.o[f] = [Math.max(L.or * 1.1, x + (m[5] - (L.wide && f < 3 ? 55 : 0)) * q), y + m[6] * q]; }
     /* 그림판은 필요한 자리만 — 화면 전체를 매번 다시 칠하면 큰 모니터에서 느려진다 */
