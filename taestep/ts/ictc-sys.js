@@ -14,7 +14,7 @@ const ICTCSys=(()=>{
 
   /* ── 화면 ── */
   /* 새 화면에 필요한 파일이 안 들어왔거나, 넣고 저장을 안 했을 때 그 자리에서 이어서 하게 한다 */
-  const notice=x=>[...x.files,...(x.pics||[])].some(f=>f.up)?`<div class="sy-no" role="status"><p><b>아직 저장 전입니다.</b> 저장해야 다음에 열 때와 다른 기기에서도 보입니다.</p><button class="btn primary" data-sys="save">저장</button></div>`:!x.day?`<div class="sy-no" role="status"><p><b>새 안내 파일이 아직 들어 있지 않습니다.</b> <span>ictc-sys-2.json</span> 을 넣으면 입체 배치 그림과 「평가하는 날」 화면이 나옵니다.</p><button class="btn primary" data-act="pick">파일 고르기</button></div>`:'';
+  const notice=x=>[...x.files,...(x.pics||[])].some(f=>f.up)?`<div class="sy-no" role="status"><p><b>아직 저장 전입니다.</b> 저장해야 다음에 열 때와 다른 기기에서도 보입니다.</p><button class="btn primary" data-sys="save">저장</button></div>`:!x.day?`<div class="sy-no" role="status"><p><b>새 안내 파일이 아직 들어 있지 않습니다.</b> <span>ictc-sys-3.json</span> 을 넣으면 입체 배치 그림과 「평가하는 날」 화면이 나옵니다.</p><button class="btn primary" data-act="pick">파일 고르기</button></div>`:'';
   function view(){const x=X();setTimeout(fill);
     if(!x)return `<section class="card empty"><h3>훈련 시스템 안내가 아직 없습니다</h3><p>가상재난환경 지휘훈련 시스템의 안내 파일(ictc-sys.json)을 넣으면 배치 · 장비 · 고장 점검 순서와 원본 도면을 여기에서 볼 수 있습니다.</p><button class="btn primary" data-act="pick">안내 파일 고르기</button><p class="note" style="margin-top:14px">[저장]을 누르면 설명과 원본 도면을 관리자 열쇠로 암호화해 올립니다.</p></section>`;
     return `<div class="sy"><div class="sy-top"><h2>${esc(x.title)} 유지보수</h2><span class="mut">기준: ${esc(x.asof)}</span></div>
@@ -25,6 +25,8 @@ const ICTCSys=(()=>{
   const url={},picOf=id=>(X().pics||[]).find(p=>p.id===id);
   const pic=(id,alt)=>{const p=picOf(id);return p?`<img class="sy-img" data-pic="${id}" width="${p.w}" height="${p.hh}" alt="${esc(alt)}"${url[p.key]?` src="${url[p.key]}"`:''}>`:''};
   function fill(){document.querySelectorAll('img[data-pic]:not([src])').forEach(async e=>{const p=picOf(e.dataset.pic);if(!p)return;try{url[p.key]=url[p.key]||URL.createObjectURL(new Blob([await bytes(p)],{type:'image/jpeg'}));document.querySelectorAll(`img[data-pic="${p.id}"]`).forEach(i=>i.src=url[p.key])}catch(x){const m=document.createElement('p');m.className='sy-miss';m.textContent=x.message;e.after(m)}})}
+  /* 방 그림 위에 번호, 아래에 무엇인지(누르면 장비 사전). marks · cap 은 안내 파일에 있다 */
+  const marks=r=>!r.pic||!picOf(r.pic)?'':!r.marks?pic(r.pic,r.n):`<div class="sy-mk"><button data-sys="big" data-v="${esc(r.pic)}" aria-label="${esc(r.n)} 그림 크게 보기">${pic(r.pic,r.n)}</button>${r.marks.map((m,i)=>`<i style="left:${+m.p[0]}%;top:${+m.p[1]}%">${i+1}</i>`).join('')}</div>${r.cap?`<p class="note">${esc(r.cap)}</p>`:''}<ol class="sy-ml">${r.marks.map(m=>`<li><button data-sys="dev" data-v="${esc(m.d)}"><b>${esc(m.n||dv(m.d).n)}</b><small>${esc(m.t)}</small></button></li>`).join('')}</ol>`;
   const cen=q=>[q.reduce((a,p)=>a+p[0],0)/q.length,q.reduce((a,p)=>a+p[1],0)/q.length];
   const area=(q,cls,data,label,no)=>{const[c,d]=cen(q);return `<g class="ar ${cls}" ${data} role="button" tabindex="0" aria-label="${esc(label)}"><polygon points="${q.map(p=>p.join()).join(' ')}"/><circle cx="${c}" cy="${d}" r="25"/><text x="${c}" y="${d}">${no}</text></g>`};
   const map3=r=>{const x=X(),p=picOf('map3d');return `<div class="sy-3d">${pic('map3d','훈련센터 2층을 위에서 비스듬히 본 그림')}<svg viewBox="0 0 ${p.w} ${p.hh}" role="group" aria-label="2층 배치">${x.rooms.map(a=>area(x.quad[a.id],a.id===r.id?'on':'',`data-sys="room" data-v="${a.id}"`,`${a.no}. ${a.n}`,a.no)).join('')}</svg></div>`};
@@ -48,7 +50,7 @@ const ICTCSys=(()=>{
     <div class="grid" style="margin-top:14px"><section class="card c7"><h2>2층 배치 <small>번호를 누르면 설명이 나옵니다</small></h2>
       ${x.quad&&picOf('map3d')?map3(r):`<svg class="sy-map" viewBox="${x.view.join(' ')}" role="group" aria-label="2층 배치">${x.walls.map(w=>`<rect class="wl" x="${w[0]}" y="${w[1]}" width="${w[2]}" height="${w[3]}"/>`).join('')}${x.deco.map(d=>`<g class="dc"><rect x="${d.x}" y="${d.y}" width="${d.w}" height="${d.h}"/><text x="${d.x+d.w/2}" y="${d.y+d.h/2}">${esc(d.n)}</text></g>`).join('')}${x.rooms.map(box).join('')}</svg>`}
       <div class="sy-rl">${x.rooms.map(a=>`<button data-sys="room" data-v="${a.id}" aria-pressed="${a.id===r.id}"><b>${a.no}</b>${esc(a.n)}</button>`).join('')}</div><p class="note">${x.quad&&picOf('map3d')?'색 테두리는 평면도의 자리를 그림에 맞춰 얹은 것입니다. 정확한 치수는':'평면도를 보고 단순하게 다시 그린 그림입니다. 정확한 치수는'} 원본 도면을 보세요.</p></section>
-    <section class="card c5" id="syRoom" aria-live="polite"><h2>${r.no}. ${esc(r.n)}</h2><p class="sy-p">${esc(r.what)}</p><p class="sy-p sy-hi">${esc(r.link)}</p>${r.pic?pic(r.pic,r.n):''}<h3 class="sy-h">여기 있는 장비</h3><div class="sy-ds">${r.has.map(devBtn).join('')}</div><div class="sy-act">${r.rack?`<button class="btn sm primary" data-sys="rack" data-v="${r.rack}">장비함 속 보기</button>`:''}${refBtn(r.ref)}</div></section>
+    <section class="card c5" id="syRoom" aria-live="polite"><h2>${r.no}. ${esc(r.n)}</h2><p class="sy-p">${esc(r.what)}</p><p class="sy-p sy-hi">${esc(r.link)}</p>${marks(r)}${ICTCPics.room(r.id)}${(h=>h.length?`<h3 class="sy-h">${h.length<r.has.length?'그 밖의 장비':'여기 있는 장비'}</h3><div class="sy-ds">${h.map(devBtn).join('')}</div>`:'')(r.pic&&picOf(r.pic)&&r.marks?r.has.filter(i=>!r.marks.some(m=>m.d===i)):r.has)}<div class="sy-act">${r.rack?`<button class="btn sm primary" data-sys="rack" data-v="${r.rack}">장비함 속 보기</button>`:''}${refBtn(r.ref)}</div></section>
     <section class="card c12"><h2>화면이 만들어져서 보이기까지</h2><ol class="sy-flow">${x.flow.map(f=>`<li><b><i>${f.n}</i>${esc(f.t)}</b>${f.s?`<p>${esc(f.s)}</p>`:''}${f.to?`<div class="sy-to">${f.to.map(t=>`<button data-sys="dev" data-v="${t.d}"><b>${esc(t.t)}</b><small>${esc(t.s)}</small></button>`).join('')}</div>`:`<button class="sy-ln" data-sys="dev" data-v="${f.d}">${esc(dv(f.d).n)}란?</button>`}</li>`).join('')}</ol><p class="note">${esc(x.back)}</p></section></div>`}
 
   const pcRack=()=>{for(const r of X().racks)for(const u of r.u)if(u.l===`${bs}_PC ${bn}번`)return{r,u};return null};
@@ -108,7 +110,7 @@ const ICTCSys=(()=>{
   /* 안내 파일 넣기. 기록 · 업체 정보 · 점검표는 그대로 두고 설명과 원본만 바꾼다. files 가 없는 파일(고침판)은 올려 둔 원본을 이어 쓴다 */
   async function take(o){if(!o||o.kind!=='ictc-sys'||!o.sys)throw E('훈련 시스템 안내 파일이 아닙니다');
     const old=X();if(!o.files&&!(old&&old.files))throw E('고침판입니다. 처음 받은 ictc-sys.json 을 먼저 넣어 주세요');
-    if(old&&old.day&&!o.sys.day)throw E('예전 파일입니다. 이름이 ictc-sys-2.json 인 파일을 골라 주세요');
+    if(old&&(old.ver||(old.day?2:1))>(o.sys.ver||(o.sys.day?2:1)))throw E('예전 파일입니다. 이름 끝 숫자가 가장 큰 ictc-sys 파일을 골라 주세요');
     const hex=b=>[...b].map(b=>b.toString(16).padStart(2,'0')).join('');
     const put=async(f,L,more)=>{const u=Uint8Array.from(atob(f.b64),c=>c.charCodeAt(0)),h=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',u))),was=(L||[]).find(x=>x.h===h),key=was?was.key:'s'+hex(crypto.getRandomValues(new Uint8Array(8)));mem[key]=u;const n={id:f.id,...more,h,key};if(!was||was.up)n.up=1;return n};
     let files=old&&old.files,pics=old&&old.pics||[];
@@ -150,6 +152,7 @@ const ICTCSys=(()=>{
   async function act(a,v,t){const x=X();
     switch(a){
       case 'sub':sub=v;edit=-1;render();top0();break;
+      case 'big':{const r=X().rooms.find(a=>a.pic===v);ICTCPics.peek(picOf(v),r?r.n:'');break}
       case 'room':room=v;render();show('syRoom',1);break;
       case 'save':document.getElementById('saveBtn').click();break;
       case 'zone':zone=v;render();show('syZone',1);break;
