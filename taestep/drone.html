@@ -414,6 +414,10 @@ button.sum{font:inherit}
 .oact{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.oact input{flex:1 1 180px;min-width:0;padding:8px 10px;border-radius:8px;border:1px solid rgba(221,221,219,.35);background:rgba(23,22,23,.6)}.omsg{font-size:13px}.omsg:empty{display:none}
 @media (max-width:560px){.oall{grid-template-columns:minmax(0,1fr)}}
 
+.ah{margin:22px 0 10px;font-size:16px;font-weight:700}.abox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start;margin-bottom:14px}
+.acol{border:1px solid rgba(221,221,219,.18);border-radius:8px;background:#2E2D2D;min-width:0}.acol>summary{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;cursor:pointer;list-style:none;border-radius:8px}.acol>summary::-webkit-details-marker{display:none}.acol>summary b{font-size:17px}.acol>summary span{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}.acol>summary::after{content:'';width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-2px) rotate(45deg)}.acol[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.acol .alic,.acol>.muted{margin:0;padding:0 16px 12px;font-size:13.5px;color:var(--muted)}.acol ol{margin:0;padding:0 16px 8px;list-style:none}.acol li{display:flex;gap:12px;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}.acol li>div{min-width:0}.acol li b{display:block;font-size:15px}.acol li b i{margin-left:7px;font-style:normal;font-weight:500;font-size:13.5px;color:var(--muted)}.acol li small{display:block;font-size:13px;color:var(--muted);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}.acol li small.also{color:#F0A46A}.acol .ar{text-align:right;flex:0 1 auto;max-width:46%;font-size:14px;word-break:keep-all;overflow-wrap:anywhere}
+@media (min-width:861px){.cgrid.even{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hb.lic .hbr{grid-template-columns:118px minmax(0,1fr) 70px}table.atab td,table.atab th{text-align:left}table.atab td:last-child,table.atab th:last-child{text-align:right}
 @media (max-width:860px){.hb.lic .hbr{grid-template-columns:104px minmax(0,1fr) 60px}}
 /* ---------- 2026-12-16 다듬기: 터치 기기 단추 크기 · 옆으로 넘기는 줄의 끝 흐림 ---------- */
@@ -1038,19 +1042,21 @@ function asstView(){
   const grp=(key,order)=>{const m=new Map();all.forEach(x=>{const k=orgNorm(x.r[key])||'미입력';m.set(k,(m.get(k)||0)+1)});const a=[...m];a.sort(order||((p,q)=>q[1]-p[1]||p[0].localeCompare(q[0],'ko')));return a};
   const bars=(rows,cls)=>{const mx=Math.max(1,...rows.map(r=>r[1]));return `<div class="hb${cls?' '+cls:''}">${rows.map(([k,v])=>`<div class="hbr"><span class="hbl" title="${esc(k)}">${esc(k)}</span><span class="hbt"><span class="hbs" style="width:${Math.max(v/mx*100,v?2:0)}%"><i class="s1" style="flex:1" data-tip="${esc(k)} · ${v}명 (${pct(v,all.length)}%)"></i></span></span><span class="hbv"><b>${v}</b>명</span></div>`).join('')}</div>`};
   const LO=LISTS.assistants.cols.find(c=>c.k==='license').opts,ri=k=>k==='미입력'?999:(RANKS.indexOf(k)+1||500);
-  const byC=sel.map(id=>[store.courses[id].name||id,all.filter(x=>x.cid===id).length]);
   const byL=grp('license',(p,q)=>((LO.indexOf(p[0])+1)||99)-((LO.indexOf(q[0])+1)||99)),byR=grp('rank',(p,q)=>ri(p[0])-ri(q[0])||p[0].localeCompare(q[0],'ko')),byO=grp('org'),byRole=grp('role');
   const tile=(l,v,u,n,c)=>`<div class="sum${c?' '+c:''}"><span>${l}</span><b>${v}<small>${u}</small></b><em>${n}</em></div>`;
   const cn=id=>store.courses[id].name||id,multi=W.filter(w=>w.cs.length>1).length;
   const tbl=`<details class="xt"><summary>표로 보기 — 보조교관별 참여 기수 (${W.length}명)</summary><div class="tbl-wrap"><table class="xtab atab"><thead><tr><th>성명</th><th>소속</th><th>계급</th><th>자격</th><th>참여 기수</th><th>횟수</th></tr></thead><tbody>${W.sort((a,b)=>b.cs.length-a.cs.length||a.name.localeCompare(b.name,'ko')).map(w=>`<tr><th>${esc(w.name)}</th><td>${esc(w.org||'–')}</td><td>${esc(w.rank||'–')}</td><td>${esc([...w.lic].join(' · ')||'–')}</td><td>${w.cs.map(id=>esc(cn(id))).join(' · ')}</td><td><b>${w.cs.length}</b></td></tr>`).join('')}</tbody></table></div></details>`;
+  /* 기수별 명단: 기수마다 한 칸. 다른 기수에도 참여한 사람은 이름 아래에 그 기수를 적는다. 휴대전화에서는 기수 이름을 눌러 펼친다 */
+  const wide=innerWidth>860,roster=`<div class="abox">${sel.map(id=>{const L=all.filter(x=>x.cid===id),lc=LO.slice().reverse().map(l=>[l,L.filter(x=>x.r.license===l).length]).filter(x=>x[1]);
+    return `<details class="acol"${wide||sel.length===1?' open':''}><summary><b>${esc(cn(id))}</b><span>${L.length?`${L.length}명`:'명단 없음'}</span></summary>${L.length?`${lc.length?`<p class="alic">${lc.map(([l,n])=>`${esc(l)} ${n}명`).join(' · ')}</p>`:''}<ol>${L.map(x=>{const o=who.get(nm(x)).cs.filter(c=>c!==id);return `<li><div><b>${esc(nm(x))}<i>${esc(orgNorm(x.r.rank))}</i></b><small>${esc(orgNorm(x.r.org)||'소속 미입력')}</small>${o.length&&!isEmpty(x.r.name)?`<small class="also">${o.map(c=>esc(cn(c))).join(' · ')}에도 참여</small>`:''}</div><div class="ar"><span>${esc(orgNorm(x.r.role)||'역할 미입력')}</span>${x.r.license?`<small>${esc(x.r.license)}</small>`:''}</div></li>`}).join('')}</ol>`:'<p class="muted">이 기수의 [보조교관] 탭에 넣으면 나옵니다.</p>'}</details>`}).join('')}</div>`;
   return `<section class="card">${head}
   <div class="sumrow s4">${tile('투입 인원',all.length,'명',sel.length>1?`${sel.length}개 기수 합계(연인원)`:esc(cn(sel[0])),'main')}${tile('실인원',W.length,'명',multi?`${multi}명은 여러 기수에 참여`:'여러 기수 참여자 없음')}${tile('지도조종자',uniqLic('지도조종자'),'명',`실기평가조종자 ${uniqLic('실기평가조종자')}명 · 실인원 기준`)}${tile('교관 1명당 교육생',tr?(tr/all.length).toFixed(1):'–',tr?'명':'',tr?`교육생 ${tr}명 ÷ 보조교관 ${all.length}명`:'교육생 명단 없음')}</div>
-  <div class="cgrid">
-   <div class="cbox"><h4>기수별 보조교관</h4>${bars(byC)}</div>
+  <h4 class="ah">기수별 보조교관 명단</h4>${roster}
+  <div class="cgrid even">
    <div class="cbox"><h4>자격별 <small>명단의 「자격」 칸</small></h4>${bars(byL,'lic')}</div>
    <div class="cbox"><h4>계급별</h4>${bars(byR)}</div>
    <div class="cbox"><h4>담당 역할 <small>많은 순${byRole.length>8?' · 위 8개':''}</small></h4>${bars(byRole.slice(0,8),'org')}</div>
-   <div class="cbox wide"><h4>소속별 <small>${byO.length}곳 · 많은 순${byO.length>10?' · 위 10곳':''}</small></h4>${bars(byO.slice(0,10),'org')}</div>
+   <div class="cbox"><h4>소속별 <small>${byO.length}곳 · 많은 순${byO.length>8?' · 위 8곳':''}</small></h4>${bars(byO.slice(0,8),'org')}</div>
   </div>${tbl}</section>`;
 }
 

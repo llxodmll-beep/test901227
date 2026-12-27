@@ -36,7 +36,7 @@ const TSAccess = (() => {
   /* admin.json: 배포된 것을 읽되, 이 기기에서 방금 저장한 것이 더 새것이면(배포를 기다리는 동안) 그것을 쓴다. 인터넷이 없으면 받아 둔 것 */
   async function loadCfg() {
     const mine = ls.get(CK); let got;
-    try { const r = await fetch(FILE + '?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) got = await r.json(); else if (r.status === 404) got = null; } catch (e) { got = undefined; }
+    try { const r = await ((window.TSPre && TSPre(FILE)) || fetch(FILE + '?t=' + Date.now(), { cache: 'no-store' })); if (r.ok) got = await r.json(); else if (r.status === 404) got = null; } catch (e) { got = undefined; }
     /* 읽지 못했으면(인터넷 끊김 · 막힘) 받아 둔 것으로. 받아 둔 것도 없으면 '모름' → 보기 전용으로 둔다(열어 주지 않는다) */
     if (got === undefined) { if (mine && mine.hash) return mine; if (!(mine && mine.unset)) unknown = true; return null; }
     if (mine && mine.hash && (!got || (mine.modified || '') > (got.modified || '')) && mine._saved && Date.now() - mine._saved < 20 * 60000) return mine;
