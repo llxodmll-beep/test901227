@@ -115,7 +115,7 @@ table.grid tr.open td:first-child{box-shadow:inset 3px 0 0 var(--warn)}
 table.grid tr.alert td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
 .req{color:var(--red-ink);margin-left:2px}
 .grid input,.grid select,.grid textarea,.form input,.form select,.form textarea{width:100%;border:1px solid transparent;background:transparent;border-radius:6px;padding:6px 7px;font-size:13px}
-.grid textarea{resize:vertical;min-height:34px;line-height:1.5}
+.grid textarea{display:block;resize:none;min-height:34px;line-height:1.5;field-sizing:content}
 .grid input:hover,.grid select:hover,.grid textarea:hover{border-color:var(--line)}
 .grid input:focus,.grid select:focus,.grid textarea:focus{border-color:var(--line-strong);background:var(--s1);outline:none;box-shadow:0 0 0 2px var(--focus)}
 .form input,.form select,.form textarea{border-color:var(--line-strong);background:var(--s1)}
@@ -489,7 +489,7 @@ dialog.al-dlg{width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px)
 .al-end{display:flex;align-items:center;gap:8px}.al-msg{flex:1;margin:0;font-size:14px;color:var(--muted);line-height:1.5}.al-msg.bad{color:var(--bad)}
 @media (max-width:860px){#alBody{gap:22px}.al-hero{aspect-ratio:3/2}.al-cap{padding:56px 16px 16px}.al-cap b{font-size:19px}.al-row{--h:94px;gap:4px}.al-f{grid-template-columns:repeat(2,minmax(0,1fr))}.al-nav{width:44px;height:44px}.al-nav.p{left:8px}.al-nav.n{right:8px}.al-info{padding-inline:16px}.al-info>div:first-child{flex-basis:100%}.al-info .btn{padding-inline:10px}}
 @media (max-height:520px){.al-hero{max-height:78vh}.al-info{padding-block:8px;flex-wrap:nowrap}.al-info>div:first-child{flex:1 1 0}.al-info .row{flex-wrap:nowrap}.al-info p{display:none}.al-info b{font-size:15px}}
-@media (min-width:701px){table.grid th.k-org{min-width:216px}table.grid th.k-item{min-width:200px}.form label.w2{grid-column:span 2}}
+@media (min-width:701px){table.grid th.k-org{min-width:216px}table.grid th.k-item{min-width:200px}table.grid th.k-name{min-width:96px;width:9%}table.grid th.k-rank{min-width:84px;width:8%}table.grid th.k-task{min-width:272px;width:30%}table.grid th.k-owner{min-width:96px}.form label.w2{grid-column:span 2}}
 /* 휴대전화: 입력 표는 줄마다 카드 — 옆으로 밀지 않고 소속 · 상태 · 비고까지 한눈에 */
 @media (max-width:700px){
  section.card>h3{flex-wrap:wrap;gap:2px 10px}section.card>h3 small{min-width:0}
@@ -829,7 +829,7 @@ function cell(r,c,attr){
   const v=r[c.k]??'',miss=c.req&&isEmpty(v)?' miss':'',al=`aria-label="${esc(c.l)}"`;
   switch(c.t){
     case 's':return `<select ${attr} ${al}${EDIT?'':' disabled'} class="${miss}${c.st?' st t-'+tone(v):''}"><option value="">—</option>${c.opts.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}${v&&!c.opts.includes(v)?`<option selected>${esc(v)}</option>`:''}</select>`;
-    case 'a':return `<textarea ${attr} ${al}${EDIT?'':' disabled'} rows="2" class="${miss}">${esc(v)}</textarea>`;
+    case 'a':return `<textarea ${attr} ${al}${EDIT?'':' disabled'} rows="${attr.startsWith('data-i=')&&String(v).length<16?1:2}" class="${miss}">${esc(v)}</textarea>`;
     case 'n':return `<input type="number" ${attr} ${al}${EDIT?'':' disabled'} class="mono${miss}" value="${esc(v)}">`;
     case 'd':return `<input type="date" ${attr} ${al}${EDIT?'':' disabled'} class="mono${miss}" value="${esc(v)}">`;
     case 'calc':return `<output data-calc="${c.k}" class="mono">${c.fn(r).toLocaleString('ko-KR')}</output>`;
