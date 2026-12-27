@@ -11,6 +11,8 @@ if not os.path.exists(LIB):
     [setattr(m, 'name', k) for k, m in M.items()]; [setattr(m, 'name', 'K_' + k) for k, m in K.items()]; bpy.data.libraries.write(LIB, set(K.values()) | set(M.values()), fake_user=True); print('parts saved', flush=True); sys.exit()
 with bpy.data.libraries.load(LIB) as (a_, b_): b_.meshes = [n for n in a_.meshes if n[:2] == 'K_']; b_.materials = list(a_.materials)
 K = {m.name[2:]: m for m in b_.meshes}; M.update({m.name: m for m in b_.materials})
+PK = ((14, 'c1'), (40, 'c2'), (61, 'c3'))
+if os.environ.get('CARS8'): exec(open(D_ + '/detail8.py', encoding='utf8').read())      # 차량 보강(2026-12-27)
 if MODE in ('orb', 'zoomb', 'zoomc', 'feed'): exec(open(D_ + '/props3d.py', encoding='utf8').read()); pmats(); K['ev'] = ev(); K['lpg'] = lpg(1.35)      # 25쪽 소품(2026-12-26): 전기차 · LPG 용기 3개
 P = 66.0                                    # 한 구간 길이
 def tf(ox, oy, a):                         # 길 좌표(u = 앞으로, v = 오른쪽 +) → 바닥 좌표
@@ -40,7 +42,7 @@ def block(T, a, u0, side, lots=range(5), walks=True):
         if i % 2 == (side > 0): x, y = T(u + 3.4, side * 5.4); place(K['t2'], x, y, .12, i * 50, .95)
         x, y = T(u + 1.5, side * 27.5); place(K[('f4', 'g1', 'f3', 'g2', 'f3')[(i + (side > 0)) % 5]], x, y, 0, face + 180 * (i % 2)); x, y = T(u - 5, side * 25); place(K['t1'], x, y, 0, i * 31)
         x, y = T(u + 0, side * 41); place(K[('f3', 'f4', 'g2', 'f4', 'g1')[(i + (side > 0)) % 5]], x, y, 0, face); x, y = T(u - 6, side * 38); place(K['t1'], x, y, 0, i * 71, 1.15)
-    for u, c in (((14, 'c1'), (40, 'c2'), (61, 'c3')) if side < 0 else ()):
+    for u, c in (PK if side < 0 else ()):
         if int(u // 13.2) in lots: x, y = T(u0 + u, side * 3.62); place(K[c], x, y, .02, dg + (0 if side < 0 else 180))
     for i in range(3):
         u = 2 + i * 22
