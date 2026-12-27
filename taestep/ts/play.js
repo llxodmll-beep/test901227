@@ -152,6 +152,8 @@
     const rowsOf = (rows, head, base, cell) => { const H = head ? rows[0] : null, B = head ? rows.slice(1) : rows, h = (base.b - base.y) / Math.max(1, B.length); return B.map((c, i) => ({ e: { ...base.e, type: 'text', html: '<b>' + cell(c[0]) + '</b>' + c.slice(1).map((v, k) => plain(cell(v)) ? '<br>' + (H && c.length > 2 && plain(cell(H[k + 1])) ? cell(H[k + 1]) + ': ' : '') + cell(v) : '').join('') }, x: base.x, r: base.r, y: base.y + i * h, b: base.y + (i + 1) * h - 1, fs: 28, row: 1 })); };
     const KID = new WeakMap(); /* 요소 하나 → 읽을 글(들). 한 번만 뽑아 둔다 */
     const read = e => { if (KID.has(e)) return KID.get(e); const o = { e, x: +e.x || 0, y: +e.y || 0, r: (+e.x || 0) + (+e.w || 0), b: (+e.y || 0) + (+e.h || 0), fs: +e.fs || 30 }; let out = [];
+      /* rdh: 휴대폰 읽기 글에서만 쓰는 줄바꿈. 편집에서 본문을 고쳐 글이 달라졌으면 쓰지 않는다 */
+      if (e.rdh && [e.rdh, e.html].map(h => plain(h).replace(/[\s·]/g, '')).every((t, i, z) => t === z[0])) o.e = { ...e, html: e.rdh };
       if (e.type === 'text' || e.type === 'shape') out = [o];
       else if (e.type === 'table' && Array.isArray(e.rows) && e.rows.length) out = rowsOf(e.rows, e.head !== false && e.rows.length > 1, o, star);
       else if (e.type === 'chart' && Array.isArray(e.data)) out = rowsOf(e.data.map(v => Array.isArray(v) ? [v[0], (v[1] == null ? '' : v[1]) + (e.unit || '')] : [v]), false, o, star);

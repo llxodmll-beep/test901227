@@ -970,7 +970,7 @@ def _plates_move(shot, n):
         V = (1330, 965)
         hv = splate('handover', 1); hv['delay'] = 3.6
         lt = spot('hand', step=1, delay=3.6, dur=1.0)
-        e = [splate('entry')] + late(lad=True) + spot('entry') + [spr('van', *V, frm=along(V, 900, -.2), step=1, dur=3.4, ease='out', sfx='siren', sfxVol=.3, sfxDur=3.8), front('entry', step=1), hv] + late(step=1, lad=True, delay=3.6, dur=.6, anim='fade') + lt + [monitor(1112, 1032, 150, live=True, exit=1), watch(1212, 1082, 186, exit=1), monitor(1728, 921, 130, live=True, step=1, delay=3.6, dur=1.0)]
+        e = [splate('entry')] + late(lad=True) + spot('entry') + [spr('van', *V, frm=along(V, 900, -.2), step=1, dur=3.4, ease='out', sfx='siren', sfxVol=.3, sfxDur=3.8), front('entry', step=1), hv] + [q for q in late(step=1, lad=True, delay=3.6, dur=.6, anim='fade') if 's-sup2' not in q['src']] + lt + [monitor(1112, 1032, 150, live=True, exit=1), watch(1212, 1082, 186, exit=1), monitor(1728, 921, 130, live=True, step=1, delay=3.6, dur=1.0)]
         e += ptag(90, 58, '지휘팀장 도착', RED_, step=1, exit=2, delay=4.4)
         e += otag(1545, 785, '대면 인수인계', OR, step=2, exit=3)
         e += otag(1590, 785, '지휘권 인수 — 상급지휘관', RED_, step=3)
@@ -1984,6 +1984,7 @@ for _s in SL:
     if _x: _s['pvx'] = _x
     for e in _s['els']:
         if e['type'] not in ('text', 'shape'): continue
+        if _s['id'] in ('time30', 'bar100', 'tier') and e['type'] == 'text' and re.search('　·　|배점\\) · ', e['html']): e['rdh'] = re.sub('　·　|(?<=배점\\)) · |(?<=탑 하나 = 평가항목,) ', '<br>', e['html'])      # 휴대폰 세로 읽기 글에서만 항목마다 한 줄(발표 화면은 그대로)
         if _x and (e.get('step') or 0) < _x: e['rdx'] = _x
         if _s['id'] == 'how' and e['type'] == 'text' and e['x'] == 130: e['x'] = 126; e['w'] += 4      # 세로 읽기 글에서 번호가 설명이 아니라 제목에 붙게
         if _s['id'] == 'tier' and 240 < e['y'] < 1000: e['rk'] = e.get('step') or 0
@@ -2053,6 +2054,11 @@ for _s in deck['slides']:
     if not _s['id'].startswith(('sc-', 'ex-', 'div', 'cover', 'break')): tidy(_s); grow(_s)
     for e in _s['els']:
         if e['type'] == 'shape' and e.get('fill') in _DEEP and e['h'] >= 24 and e['w'] >= 24: e['fill'] = _DEEP[e['fill']]
+# 구조대원 공기용기의 뚫린 곳을 메운 조각(-f, tools/iso-ref/piecefix6.py)이 있으면 그것을 쓴다
+for _s in deck['slides']:
+    for _e in _s['els']:
+        _f = re.sub(r'\.webp$', '-f.webp', str(_e.get('src', '')))
+        if re.match(r'media/firstin-s-(re24-d-h|re24-h|re24s-h|rescue-in2-h|retalk3-h|rit-ladder)\.webp$', str(_e.get('src', ''))) and os.path.exists(os.path.join(ROOT, 'taestep', _f)): _e['src'] = _f
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 tot = 0
 for s in SL:

@@ -1,6 +1,18 @@
 {
  "items": [
   {
+   "src": "media/iso/factory-day.jpg",
+   "name": "입체 미니어처 · 공장 밀집지역 · 불나기 전(낮)"
+  },
+  {
+   "src": "media/iso/factory-fire-day.jpg",
+   "name": "입체 미니어처 · 공장 화재 · 낮"
+  },
+  {
+   "src": "media/iso/factory-fire-eve.jpg",
+   "name": "입체 미니어처 · 공장 화재 · 저녁"
+  },
+  {
    "src": "media/iso/act2-assign.jpg",
    "name": "입체 미니어처 · 동작 · assign(새 헬멧)"
   },
@@ -5767,6 +5779,78 @@
   {
    "src": "media/firstin-v-orbit-e.mp4",
    "name": "실기평가표 해설 · 영상"
+  },
+  {
+   "src": "media/iso/s-aid-w.webp",
+   "name": "미니어처 · 부축해 걷기(움직임)"
+  },
+  {
+   "src": "media/iso/s-carry-w.webp",
+   "name": "미니어처 · 들것 나르기(움직임)"
+  },
+  {
+   "src": "media/iso/s-drone2-e.png",
+   "name": "미니어처 · 조명 드론(틈 메움)"
+  },
+  {
+   "src": "media/iso/s-re24-hf.webp",
+   "name": "미니어처 · 구조대원 걷기 25칸 띠"
+  },
+  {
+   "src": "media/iso/s-re24-d-hf.webp",
+   "name": "미니어처 · 구조대원 걷기 25칸 띠 · 저녁"
+  },
+  {
+   "src": "media/iso/s-retalk3-hf.webp",
+   "name": "미니어처 · 구조대원 무전 뒤 출발(움직임)"
+  },
+  {
+   "src": "media/firstin-s-rit-ladder-f.webp",
+   "name": "해설집 · 구조대원 rit-ladder (공기용기 메움)"
+  },
+  {
+   "src": "media/firstin-s-rescue-in2-h-f.webp",
+   "name": "해설집 · 구조대원 rescue-in2-h (공기용기 메움)"
+  },
+  {
+   "src": "media/firstin-s-retalk3-h-f.webp",
+   "name": "해설집 · 구조대원 retalk3-h (공기용기 메움)"
+  },
+  {
+   "src": "media/firstin-s-re24-h-f.webp",
+   "name": "해설집 · 구조대원 re24-h (공기용기 메움)"
+  },
+  {
+   "src": "media/firstin-s-re24-d-h-f.webp",
+   "name": "해설집 · 구조대원 re24-d-h (공기용기 메움)"
+  },
+  {
+   "src": "media/firstin-s-re24s-h-f.webp",
+   "name": "해설집 · 구조대원 re24s-h (공기용기 메움)"
+  },
+  {
+   "src": "media/tongje-break-c.jpg",
+   "name": "통제단 · 휴식(교대 · 공기통 교체 · 지휘권 이양) · 왼팔 엠블럼"
+  },
+  {
+   "src": "media/tongje-v-break-b.mp4",
+   "name": "통제단 교안 · 22장 쉬는 시간 배경 영상(힉스필드 반복 영상) · 왼팔 엠블럼"
+  },
+  {
+   "src": "media/tongje-q4-b.jpg",
+   "name": "통제단 · 판단 질문 ④(공장 화재 · 기자 · 가족) · 왼팔 엠블럼"
+  },
+  {
+   "src": "media/tongje-v-q4-b.mp4",
+   "name": "통제단 교안 · 35장 질문 배경 영상(힉스필드 반복 영상) · 왼팔 엠블럼"
+  },
+  {
+   "src": "media/tongje-q3-c.jpg",
+   "name": "통제단 · 판단 질문 ③(서장 · 지휘대장 · 본부장) · 왼팔 엠블럼"
+  },
+  {
+   "src": "media/tongje-v-q3-b.mp4",
+   "name": "통제단 교안 · 28장 질문 배경 영상(힉스필드 반복 영상) · 왼팔 엠블럼"
   },
   {
    "src": "media/firstin-g-cutz2-n-h-c13.jpg",
