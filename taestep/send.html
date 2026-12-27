@@ -68,7 +68,7 @@ main{max-width:980px;margin:0 auto;padding:22px max(18px,env(safe-area-inset-rig
 .it .meta{flex:1;min-width:0}.it .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.it .sub{font-size:13.5px;color:var(--muted)}
 .it .body{white-space:pre-wrap;word-break:break-all;font-size:14.5px;margin-top:4px;max-height:8.5em;overflow:auto}
 .it .acts{display:flex;gap:8px;flex:none;align-items:center}
-.bar{height:6px;border-radius:6px;background:rgba(221,221,219,.15);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--or));transition:width .2s}
+.bar{height:6px;border-radius:6px;background:rgba(221,221,219,.15);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;width:0;background:var(--or);transition:width .2s}
 .empty{padding:16px;text-align:center;color:var(--muted);font-size:14.5px}
 .note{font-size:13.5px;color:var(--muted);line-height:1.6}.note b{color:#EBEBE9}
 .banner{padding:12px 16px;border-radius:8px;background:#3A2E08;border:1px solid #6B5512;font-size:14.5px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.banner input{flex:1 1 260px;min-height:40px;padding:0 12px;border:1px solid var(--ls);border-radius:9px;background:var(--s1)}
@@ -83,7 +83,8 @@ main{max-width:980px;margin:0 auto;padding:22px max(18px,env(safe-area-inset-rig
   .it{flex-wrap:wrap;gap:10px 12px}.tag{width:44px;height:44px;font-size:11.5px}.it .acts{width:100%;justify-content:flex-end}.it .acts .btn{flex:1}
   .txt{flex-direction:column}.txt .btn{width:100%}
 }
-@media (pointer:coarse){.drop .pc{display:none}}
+@media (pointer:coarse){.drop .pc{display:none}.btn.sm,.x{min-height:42px}.x{min-width:52px}.it .nm{white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow-wrap:anywhere;line-height:1.4}}
+@media (max-width:700px){.it .nm{white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow-wrap:anywhere;line-height:1.4}}
 /* 2026-12-17 주 단추 색을 앱 전체와 같은 하늘색 하나로 */
 .btn.pri,.btn.primary{background:#DEDEDC;border-color:#DEDEDC;color:#151415}.btn.pri:hover,.btn.primary:hover{background:#E5E5E3}
 /* 구역 제목 정리(2026-12-25) — 전체 메뉴 판과 같은 형식: 둥근 숫자 + 제목 + 옅은 덧말 */
@@ -126,8 +127,8 @@ let DEV=lsget('taestep:sendDev');if(!DEV||!DEV.id){DEV={id:uid(),name:mobile?'�
 const devName=it=>it.from===DEV.id?'이 기기':(it.fromName||'다른 기기');
 
 /* ---------- 종류 꼬리표 ---------- */
-const KIND=[[/^(hwp|hwpx|hwt)$/,'HWP','#2F7BEA'],[/^pdf$/,'PDF','#E2483D'],[/^(xls|xlsx|csv|cell)$/,'XLS','#1E9E5A'],[/^(ppt|pptx|show)$/,'PPT','#E0782E'],[/^(doc|docx)$/,'DOC','#4B5FD6'],[/^(jpe?g|png|gif|webp|heic|heif|bmp)$/,'그림','#8B5CF6'],[/^(mp4|mov|avi|mkv|webm|3gp)$/,'영상','#D9468F'],[/^(zip|alz|egg|7z|rar)$/,'압축','#B8902E'],[/^(mp3|m4a|wav|aac)$/,'소리','#3AA7B8']];
-const kind=it=>{if(it.text!=null)return ['글','#3F6BBF'];const e=(it.name.split('.').pop()||'').toLowerCase();const k=KIND.find(([r])=>r.test(e));return k?[k[1],k[2]]:[(e||'파일').slice(0,4).toUpperCase(),'#606060']};
+const KIND=[[/^(hwp|hwpx|hwt)$/,'HWP','#48484A'],[/^pdf$/,'PDF','#48484A'],[/^(xls|xlsx|csv|cell)$/,'XLS','#48484A'],[/^(ppt|pptx|show)$/,'PPT','#48484A'],[/^(doc|docx)$/,'DOC','#48484A'],[/^(jpe?g|png|gif|webp|heic|heif|bmp)$/,'그림','#48484A'],[/^(mp4|mov|avi|mkv|webm|3gp)$/,'영상','#48484A'],[/^(zip|alz|egg|7z|rar)$/,'압축','#48484A'],[/^(mp3|m4a|wav|aac)$/,'소리','#48484A']];
+const kind=it=>{if(it.text!=null)return ['글','#48484A'];const e=(it.name.split('.').pop()||'').toLowerCase();const k=KIND.find(([r])=>r.test(e));return k?[k[1],k[2]]:[(e||'파일').slice(0,4).toUpperCase(),'#48484A']};
 
 /* ---------- GitHub (숨은 칸 refs/ts-send/box) ---------- */
 const E=(m,o)=>Object.assign(new Error(m),o);

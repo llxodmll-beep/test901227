@@ -776,6 +776,7 @@ body.home .deck-grid .deck { display: flex; flex-direction: column; } body.home 
 @media (min-width: 861px) { .hm-side { overflow: hidden; } .hm-side .hm-nav { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(221, 221, 219, .25) transparent; } .hm-side > .hm-row, .hm-side > .hm-foot { flex: none; } .hm-foot { margin-top: 8px; } }
 .hm-top #btRepo span { display: none; } .hm-top #btRepo { padding: 0 10px; }
 .hm-search { min-width: 180px; }
+@media (max-width: 1480px) { .hm-top #btGh.ok span { display: none; } } @media (min-width: 861px) and (max-width: 1345px) { .hm-search { min-width: 110px; } } /* 저장소가 연결되면 글이 길어져 1366 에서 [새 교안]이 화면 밖으로 밀리던 것 */
 @media (max-width: 860px) { .hm-search { min-width: 0; } }
 .hm-row, .hm-pill, .deck .btn, .hm-seg button { transition: background .15s, color .15s, border-color .15s; }
 
