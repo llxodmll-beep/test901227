@@ -1,6 +1,18 @@
 {
  "items": [
   {
+   "src": "media/iso/factory-day.jpg",
+   "name": "입체 미니어처 · 공장 밀집지역 · 불나기 전(낮)"
+  },
+  {
+   "src": "media/iso/factory-fire-day.jpg",
+   "name": "입체 미니어처 · 공장 화재 · 낮"
+  },
+  {
+   "src": "media/iso/factory-fire-eve.jpg",
+   "name": "입체 미니어처 · 공장 화재 · 저녁"
+  },
+  {
    "src": "media/iso/act2-assign.jpg",
    "name": "입체 미니어처 · 동작 · assign(새 헬멧)"
   },
