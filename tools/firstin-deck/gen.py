@@ -1425,7 +1425,7 @@ SL.append(slide('time30', els, '[시간] 2분 · 클릭 5번\n위쪽 입체 띠:
 
 els = lhead('1부 평가 방법', '가상 재난 현장에서, 무전으로 평가받는다', 'cmd', city=True)
 # 2026-12-27 사용자 요청: 글을 줄이고 미니어처로(추첨 = 운영매뉴얼 예시 다섯 곳 · 관찰 = 지휘관의 화면 · 무전이 칸막이 너머 평가관에게 · 돌발 = 전기차 화재), 「평가관」 칸은 3쪽과 겹쳐 뺌, 핵심 = 큰 무전기. 그림 = town/how3d.py
-CY = [236, 450, 664]
+M9 = os.path.join(HERE, '../../taestep/media/'); CY = [236, 450, 664]; from PIL import Image as _I; _r = _I.open(M9 + 'firstin-s-how-radio-a.webp'); RD9 = _r.height / _r.width
 for k, (a, key) in enumerate((('가상환경 추첨', '5곳 중 1곳'), ('관찰 방식', '화면 + 무전'), ('돌발 상황', '지휘 중 갑자기'))):
     y, hot = CY[k], k == 2; kw = dict(step=k + 1, anim='rise')
     els += [S(96, y, 760, 204, ORL if hot else CARD, shape='round', radius=14, stroke=OR if hot else LINE, sw=3 if hot else 2, **kw), S(96, y, 10, 204, OR if hot else INK, shape='rect', radius=0, **kw),
@@ -1442,14 +1442,14 @@ y = CY[1]
 els += [img('s-key-say.webp', 122, y + 60, 180, 144, step=2, anim='rise', delay=.3), img('s-wave.svg', 300, y + 78, 66, 88, step=2, anim='fade', delay=.6),
         T(372, y + 70, 150, 44, '화면 ' + '<b style="color:%s">→</b>' % OR, 28, INK, 800, step=2, anim='left', delay=.6), T(372, y + 114, 150, 44, '무전 ' + '<b style="color:%s">→</b>' % OR, 28, INK, 800, step=2, anim='left', delay=.75),
         S(530, y + 64, 12, 128, '#8FA6C6', shape='rect', radius=3, step=2, anim='drop', delay=.9), T(330, y + 162, 196, 34, '얼굴은 안 보임', 24, SUB, 700, 'right', step=2, anim='fade', delay=1.1),
-        dict(img('act-eval-desk.jpg', 560, y + 62, 282, 132, step=2, anim='left', delay=1.0, radius=10), src='media/iso/act-eval-desk.jpg', fit='cover')]
+        dict(img('s-how-judges-a.webp', 556, y + 60, 288, 138, step=2, anim='left', delay=1.0, fit='cover'), radius=10)]      # 평가관실 = 50쪽 평가실의 그 방(2026-12-27 사용자 요청)
 y = CY[2]
 els += [iso('fig-cmdr-point-l.webp', 132, y + 64, 128, 132, step=3, anim='rise', delay=.3), T(280, y + 100, 200, 80, '절차대로<br>지휘하다', 25, SUB, 800, step=3, anim='fade', delay=.4), T(520, y + 84, 70, 90, '!', 78, OR, 800, 'center', lh=1.1, step=3, anim='pop', delay=.9),
-        img('s-ev-d.png', 640, y + 78, 164, 115, step=3, anim='pop', delay=1.1), img('s-evfire.webp', 624, y + 12, 170, 188.5, step=3, anim='fade', delay=1.3)]
+        img('s-evcard-a.webp', 604, y + 3, 230, 197.8, step=3, anim='fade', delay=1.1)]      # 차 · 불길 · 연기를 한 장으로(cut/r41_evcard.py)
 TAGS = [ftag(66, 18, '추첨된 가상 재난환경', '#3A4A63', w=310, step=1, delay=2.4), ftag(69.7, 72.5, '무전으로 말한다', w=250, step=2, delay=.3), ftag(65.2, 42, '돌발 위기 상황', OR, w=240, side='l', step=3, delay=.3)]
 for t in TAGS: els += t
 els.append(lband('말 없는 판단은 안 보인다<br>무전으로 말해야 점수다', 4, 886, h=110))
-els += [img('s-how-radio.webp', 706, 676, 122, 332, step=4, anim='rise', delay=.3), img('s-wave.svg', 838, 700, 108, 144, step=4, anim='fade', delay=.8)]
+els += [img('s-how-radio-a.webp', 606, 893, 202, 202 * RD9, step=4, anim='left', delay=.3), img('s-wave.svg', 812, 900, 36, 48, step=4, anim='fade', delay=.8)]      # 전기차를 가리지 않게 날씬하고 작게, 핵심 띠 안에(2026-12-27 사용자 요청)
 SL.append(slide('how', els, '[시간] 3분 · 클릭 4번\n(클릭) 가상환경 5개 가운데 1개를 추첨한 뒤 시작한다 — 매뉴얼 예시는 노래방 · 고시원 · 공사장 · 빌라 · 아파트. 오늘 교안은 빌라로 진행한다. (클릭) 평가관은 VR 화면과 무전 음성으로 행동을 관찰한다. 음성 인터뷰는 서로 얼굴을 보지 않는다(상호 블라인드). (클릭) 절차대로 지휘하는 중에 위기 상황이 갑자기 주어진다(그림의 전기차 화재는 교안의 예). (클릭) 띠 · 무전기.\n[참고] 실기평가관은 3명 이상이고 운영기관 밖의 평가관이 1명 이상 들어간다(3쪽).\n"머릿속으로만 판단하면 평가관은 알 수 없습니다. 오늘 3부에서 장면마다 말해야 할 핵심 단어를 함께 보는 이유입니다."\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 제5장 인증평가 공통사항(가상재난 시뮬레이션 평가방법, 평가관 구성). 가상환경 다섯 가지는 매뉴얼의 예시다.', '3분', SEC1))
 
 els = lhead('1부 평가 방법', '합격은 두 조건을 모두 채워야 한다', 'after', city=True)
