@@ -1217,17 +1217,23 @@ SL = []
 # 표지 (시네마틱 표지 — 무음 영상이 한 번 돌고 표지에서 멈춘다)
 SL.append(slide('cover', [
     dict(plate('front', anim='none'), id='coverbg'),
+    dict(shade('left', 0, 0, 860, 1080), id='covershade'),      # 글 뒤만 어둡게(사람 조각보다 밑)
     # (흐린 지휘관을 밝히던 빛은 지휘관 조각을 새로 세우며 뺐다)
     # 구조대원 2명이 차례로 뛰어 들어와(약 4초) 첫째는 지휘관에게 보고 → 돌아서 건물을 살핌 → 불난 곳을 가리킴, 둘째는 뒤 빈자리에서 건물을 살핀다(2026-12-26 사용자 요청 「2명으로 겹쳐 보여」 — 서로 지나치지 않고 한 동작으로 잇는다, cut/r19_in.py)
     img('s-rescue-in2.webp', 0, 626, 1360, 430, fit='fill', anim='none'),
     img('s-retalk3.webp', 890, 626, 470, 430, fit='fill', anim='fade', dur=.02, delay=5.85),
-    {'id': 'logo', 'type': 'image', 'x': 96, 'y': 70, 'w': 52, 'h': 56, 'src': '../assets/cpr-ifa-emblem.png', 'fit': 'contain', 'px': 50, 'py': 50, 'zoom': 1, 'mask': 'none', 'radius': 0, 'anim': 'fade'},
-    T(162, 80, 600, 40, '인천소방학교 지휘역량강화센터', 26, '#FFFFFF', 700, anim='fade'),
-    T(96, 300, 700, 44, '선착대장 자격인증 교육', 30, '#FF9A4D', 800, ls=0.04, anim='fade', delay=0.2),
-    T(96, 352, 760, 250, '실기평가표<br>해설', 112, '#FFFFFF', 800, lh=1.12, ls=-0.03, delay=0.3),
-    S(96, 618, 96, 8, OR, shape='rect', radius=0, anim='wipe', delay=0.6),
-    T(96, 652, 720, 120, '출동부터 지휘권 이양까지,<br>13개 지표를 현장 순서대로', 36, '#E6E9F2', 700, lh=1.4, delay=0.7),
-    T(96, 930, 700, 40, '대상 선착대장(소방위)　·　120분', 26, '#E6E9F2', 600, anim='fade', delay=0.9),
+    # 표지 글(2026-12-27 사용자가 고른 「왼쪽 정렬」 시안): 센터 로고 + 한글 · 영어 이름을 같은 폭(482)으로 — 자간은 Pretendard 로 재서 맞춘 값
+    {'id': 'logo', 'type': 'image', 'x': 96, 'y': 62, 'w': 122, 'h': 124, 'src': 'media/mbrief/icc-patch.png', 'fit': 'contain', 'px': 50, 'py': 50, 'zoom': 1, 'mask': 'none', 'radius': 0, 'anim': 'fade'},
+    T(238, 62, 620, 76, '지휘역량강화센터', 63, '#FFFFFF', 800, lh=1.15, ls=0.1052, anim='fade', delay=.15),
+    T(242, 143, 620, 36, 'INCIDENT COMMAND TRAINING CENTER', 25, '#D5DBEE', 600, lh=1.3, ls=0.0052, anim='fade', delay=.3),
+    T(96, 276, 760, 50, '선착대장 자격인증 교육', 38, '#FFA45C', 700, lh=1.2, anim='fade', delay=.45),
+    T(90, 330, 800, 350, '실기평가표<br>해설', 152, '#FFFFFF', 900, lh=1.105, ls=-0.045, anim='rise', delay=.55),
+    T(410, 520, 480, 60, '출동부터 지휘권 이양까지', 38, '#FFFFFF', 700, lh=1.2, anim='fade', delay=1.0),
+    S(412, 594, 384, 3, 'rgba(255,255,255,.6)', shape='rect', radius=0, anim='wipe', delay=1.0),
+    T(410, 606, 480, 50, '지표 <b style="color:#FFA45C">13</b>개를 현장 순서대로', 32, '#FFFFFF', 600, lh=1.2, anim='fade', delay=1.15),
+    S(96, 926, 6, 74, OR, shape='rect', radius=0, anim='wipe', delay=1.3),
+    T(122, 918, 520, 44, '교수요원 &nbsp;<b style="color:#FFFFFF;font-weight:800;font-size:40px;letter-spacing:.06em">김태의</b>', 30, '#D5DBEE', 600, lh=1.1, anim='fade', delay=1.35),
+    T(122, 968, 620, 38, '대상 선착대장(소방위)　·　120분', 27, '#D5DBEE', 500, lh=1.2, anim='fade', delay=1.45),
     dict(img('s-cmdr-listen3.webp', 1181, 718, 282, 350, fit='fill', anim='fade', dur=.5, delay=.1), id='covercmdr'),      # 보고를 듣고 건물을 가리키는 지휘관(고화질 뒷모습, cut/r16_cmdr.py · r17_talk.py)
     # 들것 운반(2026-12-26 사용자 요청 · 미니어처 레퍼런스): 구급대원 2명이 오른쪽에서 걸어 들어와 선다. 환자 발이 가는 쪽(평지 이송). 띠 = cut/r7_carry.py
     dict(img('s-carry8.webp', 1368, 716, 546, 316, fit='fill', anim='path'), path='M 2231.0 874.0 L 1641.0 874.0', ease='linear', walk=True, sheet=8, walkT=.55, delay=.8, dur=4.8),
