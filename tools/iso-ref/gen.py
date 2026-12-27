@@ -677,7 +677,7 @@ def r_pov(n, total):
 @D.add
 def r_vid(n, total):      # 2026-12-27 사용자 요청: 「실기평가표 해설」이 지금 쓰는 최신판으로 모두 바꿈
     els = base(n, total, "08 영상", "움직이는 장면 여섯 — 지금 교안에서 쓰는 최신판이다"); cw, ch, g = 553.3, 306, 20
-    c = [("mbrief/opening-icc-action-j.mp4", "화염 속 지휘관"), ("firstin-cover-f.mp4", "표지 · 투입 직전"), ("firstin-v-follow-d.mp4", "출동 행렬 · 뒤따르기"), ("firstin-v-follow-arr-b.mp4", "현장 도착"), ("firstin-v-orbit-g.mp4", "방면 돌아보기")]
+    c = [("mbrief/opening-icc-action-j.mp4", "화염 속 지휘관"), ("firstin-cover-f.mp4", "표지 · 투입 직전"), ("firstin-v-follow-d.mp4", "출동 행렬 · 뒤따르기"), ("firstin-v-follow-arr-c.mp4", "현장 도착"), ("firstin-v-orbit-g.mp4", "방면 돌아보기")]
     for i, (s, nm) in enumerate(c): els += vid("v", 110 + (i % 3) * (cw + g), 232 + (i // 3) * (ch + g), cw, ch, s, nm, i)
     [e.update(py=(12 if "opening" in e.get("vsrc", "") else 88 if "cover-f" in e.get("vsrc", "") else 50)) for e in els if e.get("vsrc")]      # 머리 · 발이 잘리지 않게
     els += pic("g", 110 + 2 * (cw + g), 232 + ch + g, cw, ch, AP.t("firstin-s-view360-c.webp"), "드론 영상 화면", fit="cover")
@@ -712,7 +712,7 @@ D.add(grid("r-move", "08 움직이는 조각", "저절로 움직이는 조각 �
 g8("r-new", "새 조각", "새로 들어온 여덟 — 지휘소 · 분류 · 방수 · 불길", AP.NEW, 4, "가장자리가 풀린 그림은 칸 없이 바탕에 바로 놓는다",
    "[들어온 날] 2026-12-26 — 다수사상자 교안(미니어처)과 「실기평가표 해설」에서 새로 만든 것.\n[움직임] 방수조 확대 · 방 전체 불길 · 창문 불길 · 굵은 연기 기둥은 저절로 움직인다. 출동 차량 줄은 영상 firstin-v-follow-b.mp4 의 그림이다.\n[지난 판] 방수조 확대 firstin-s-lens-atk-b.webp(검은 용기) · 출동 차량 줄 firstin-v-follow.jpg.\n[싣지 않은 것] 시민 다섯(iso/mci-civ-*.png)은 가로 82px 로 작아 키우면 흐리다. 저녁 장면의 -c2 판은 63 · 64장과 같은 장면의 색 보정 판이다.", fit="contain")
 g8("r-new2", "새 조각 ②", "새로 들어온 여덟 ② — 도착 · 현장 · 지휘관", AP.NEW2, 4, "도착하고, 돌아보고, 지시한다 — 도착 장면은 이 판에서 고른다",
-   "[들어온 날] 2026-12-26 — 「실기평가표 해설」과 다수사상자 교안(미니어처)에서 새로 만든 것.\n[영상] 차량 도착 · 방면 돌아보기는 영상 firstin-v-follow-arr-b.mp4 · firstin-v-orbit-g.mp4 의 그림이다.\n[지난 판] 건물 속 firstin-g-cutz2-n-h-c16h.jpg · 차량 도착 firstin-v-follow-arr.jpg · 드론 한 바퀴 firstin-v-orbit.jpg · 부축 iso/s-aid-1.png · 들것 iso/s-carry-1.png(움직이는 판이 다음 장에 있다).\n[확인 필요] 지휘관 뒷모습은 헬멧이 파랑에 가깝다. 이 교안의 기준은 청록(16장)이므로 앞모습과 나란히 쓸 때는 색을 맞춰 본다.\n[함께 들어온 것] 진입 · 구조 걷기 12컷 띠(firstin-s-en12 · re12.webp).", fit="contain")
+   "[들어온 날] 2026-12-26 — 「실기평가표 해설」과 다수사상자 교안(미니어처)에서 새로 만든 것.\n[영상] 차량 도착 · 방면 돌아보기는 영상 firstin-v-follow-arr-c.mp4 · firstin-v-orbit-g.mp4 의 그림이다.\n[지난 판] 건물 속 firstin-g-cutz2-n-h-c16h.jpg · 차량 도착 firstin-v-follow-arr.jpg · -b.jpg · 드론 한 바퀴 firstin-v-orbit.jpg · 부축 iso/s-aid-1.png · 들것 iso/s-carry-1.png(움직이는 판이 다음 장에 있다).\n[확인 필요] 지휘관 뒷모습은 헬멧이 파랑에 가깝다. 이 교안의 기준은 청록(16장)이므로 앞모습과 나란히 쓸 때는 색을 맞춰 본다.\n[함께 들어온 것] 진입 · 구조 걷기 12컷 띠(firstin-s-en12 · re12.webp).", fit="contain")
 g8("r-new3", "새 조각 ③", "새로 들어온 여덟 ③ — 저절로 움직이는 사람과 드론", AP.NEW3, 4, "움직이는 사람은 한 장에 한 팀만 — 눈이 그 동작을 따라간다",
    "[들어온 날] 2026-12-27 — 「실기평가표 해설」에서 새로 만든 것.\n[움직임] 방수조만 멈춘 그림이고 나머지 일곱은 저절로 움직인다. 부축 · 들것은 걷기 띠(firstin-s-aid24-h · firstin-s-carry20.webp)를 제자리에서 걷게 만든 판이다 — 길을 따라 걷게 하려면 띠 원본에 걷기(walk · sheet 24 · 20)를 켠다.\n[그림] 구조대원은 공기용기의 밝은 자리가 뚫려 있던 것을 메운 판이다(tools/iso-ref/piecefix5.py).\n[판단] 「한 장에 한 팀만」은 눈이 흩어지지 않게 하려는 내 의견이다.\n[싣지 않은 것] 전기차 불(firstin-s-evfire.webp)은 가로등 자리를 세로로 비워 둔 판이라 그 장면에서만 맞는다.", fit="contain")
 g8("r-new4", "새 조각 ④", "새로 들어온 여덟 ④ — 저녁 배경 넷과 차 · 호스 넷", AP.NEW4, 4, "넓은 판은 오른쪽 끝이 흐려진다 — 글 상자는 그쪽에 둔다",
