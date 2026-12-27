@@ -27,12 +27,23 @@ def cut(im, b, R, pad, cx=None):
     if h > H: h = H; w = h * R
     l = min(max(cx - w / 2, 0), W - w); t = min(max(cy - h / 2, 0), H - h)
     return im.crop((int(l), int(t), int(l + w), int(t + h)))
+# 한 줄에 다섯 칸인 장(v2-c · v2-d)은 칸이 좁아 긴 차의 끝이 잘린다 → 차 전체가 들어가게 자르고, 모자란 위아래는 바탕색을 이어 붙인다
+COL5 = {"v2-" + x for x in "invest invest-fsi light smoke sat gen repair tow cargo food recover laundry fuel moto atv patrol kids promo".split()}
+def whole(im, b, R):
+    W, H = im.size; x0, y0, x1, y1, _ = b
+    w = min((x1 - x0) * 1.05, W); h = max(w / R, (y1 - y0) * 1.08); w = min(h * R, W); h = w / R
+    l = int(min(max((x0 + x1) / 2 - w / 2, 0), W - w)); t = int((y0 + y1) / 2 - h / 2); a = np.asarray(im)
+    if y1 > H - 25: t = min(t, H - int(h))                      # 받침이 아래 끝에 닿은 그림은 하늘 쪽만 늘린다
+    if y0 < 25: t = min(t, -20)
+    ys = np.clip(np.arange(t, t + int(h)), 0, H - 1)
+    return Image.fromarray(a[ys][:, l:l + int(w)])
 for f in sorted(glob.glob(os.path.join(ISO, "obj-*.jpg"))):
     k = os.path.basename(f)[4:-4]
     if k.startswith(("d-s-", "e-s-")) or k.startswith(("p-medic", "victim")): continue   # p-medic 은 두 사람이라 원본 그대로 쓴다
     im = Image.open(f).convert("RGB"); b = box(im)
     if not b: print("건너뜀", k); continue
-    if person(k): c = cut(im, b, 0.45, 1.10, cx=b[4])
+    if k in COL5: c = whole(im, b, 296 / 234)
+    elif person(k): c = cut(im, b, 0.45, 1.10, cx=b[4])
     else: c = cut(im, b, 1.5, 1.2)
     c.save(os.path.join(ISO, "objz-%s.jpg" % k), quality=92); print(k, c.size)
     if k in WIDE: cut(im, b, WIDE[k], 1.10, cx=b[4]).save(os.path.join(ISO, "objw-%s.jpg" % k), quality=92)
