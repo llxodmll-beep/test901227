@@ -41,7 +41,7 @@ NEW3 = [("firstin-s-cmdr-act2-d.webp", "지휘관 · 가리키며 지시"), ("fi
         ("iso/s-aid-w.webp", "부축해 걷기"), ("iso/s-carry-w.webp", "들것 나르기"), ("firstin-s-radiocrew.webp", "방수조 · 호스 끌고 대기"), ("firstin-s-hover.webp", "드론 · 떠 있기")]
 NEW5 = [("firstin-s-st-cyber-a.webp", "사이버교육 · 온라인 강의"), ("firstin-s-st-class-a.webp", "집합교육"), ("firstin-s-st-exam-a.webp", "실기평가 · 응시자"), ("firstin-s-how-room-a.webp", "평가자 · 평가관실"),      # 해설집 7 · 9쪽(2026-12-27)
         ("firstin-s-evcard-a.webp", "전기차 화재"), ("firstin-s-how-radio-a.webp", "무전기"), ("firstin-s-how-villa.webp", "빌라"), ("firstin-s-how-gosi.webp", "고시원")]
-NEW6 = [("firstin-s-lens-cover.webp", "질식소화덮개"), ("firstin-s-lens-pool.webp", "이동식 소화수조"), ("firstin-s-ch-ev1.webp", "전기차 방수"), ("firstin-s-ch-a3.webp", "번지는 불 · 의료소"),      # 해설집 40 · 47쪽(2026-12-27)
+NEW6 = [("firstin-s-lens-cover2.webp", "질식소화덮개"), ("firstin-s-lens-pool2.webp", "이동식 소화수조"), ("firstin-s-ch-ev4.webp", "전기차 방수"), ("firstin-s-ch-a3.webp", "번지는 불 · 의료소"),      # 해설집 40 · 47쪽(2026-12-27)
         ("firstin-s-ch-b3.webp", "창으로 나오는 불"), ("firstin-s-sup5-a.webp", "급수 수관 · 새 판"), ("firstin-s-scar-b.webp", "외장재 빠진 벽"), ("firstin-s-prone-a.webp", "쓰러진 대원")]
 NEW4 = [("firstin-g-cmd-n-i-c12h.jpg", "불 끈 뒤 · 지휘"), ("firstin-g-entry-n-i-c11h.jpg", "진입 · 골목 어둡게"), ("firstin-g-deploy-nw-h-c9h.jpg", "차량 배치 · 넓게"), ("firstin-g-entry-nw-h-c9h.jpg", "진입 · 넓게"),      # 정기 5회차(2026-12-27)
         ("iso/s-aerial-e.png", "고가사다리차 · 저녁"), ("firstin-s-late-pump-f.png", "후착 펌프차"), ("iso/mci-amb-mini.png", "구급차 · 새 판"), ("firstin-s-atk-b.webp", "진압 호스")]
