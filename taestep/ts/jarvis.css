@@ -55,6 +55,7 @@
   .jv-dk { left: 10px; right: 10px; translate: none; bottom: 70px; flex-wrap: wrap; justify-content: center; gap: 7px 2px; padding: 5px 3px 3px; } .jv-dk a { width: calc(20% - 2px); height: 56px; font-size: 13px; } .jv-dk img { width: 42px; height: 42px; margin-top: -5px; } .jv-dk a:hover img, .jv-dk a.on img { scale: 1.08; translate: 0 -1px; }
 }
 @media (max-width: 700px) and (max-height: 719px) { .jv-sy small { display: none; } }
+@media (max-width: 339px) { .jv-tt { font-size: min(17px, 5.4vw); } .jv-ck s { display: none; } .gate.jv .gate-sw button { padding: 0 9px; } .jv-hd b { letter-spacing: 0; font-size: 13px; } .jv-ft { left: 108px; } } @media (max-width: 299px) { .jv-ft { gap: 3px; } .jv-ft img { height: 19px; } } /* 아주 좁은 휴대전화(접은 폴드 등) — 제목 끝이 시계에 겹치지 않게 초를 뺀다(2026-12-28 사용자 요청) */
 /* 낮은 휴대전화는 이름 한 줄만(하는 일은 빼서 인물 크기를 지킨다) */
 @media (max-width: 700px) and (max-height: 779px) { .jv-nm span { display: none; } }
 /* 휴대전화 가로 */
