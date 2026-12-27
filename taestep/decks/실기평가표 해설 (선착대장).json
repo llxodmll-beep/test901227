@@ -15,7 +15,7 @@
  "footer": "실기평가표 해설",
  "folder": "I.C.T.C 교육안",
  "created": "2026-12-24T00:00:00.000Z",
- "modified": "2026-12-27T15:12:11.000Z",
+ "modified": "2026-12-27T15:18:08.000Z",
  "slides": [
   {
    "id": "opening",
@@ -25449,7 +25449,7 @@
      "y": 572.0,
      "w": 1048,
      "h": 86.0,
-     "html": "A · B · C · D <span style=\"color:#FFA45C;font-weight:900\">›</span> 모든 대가 같은 이름으로 위치를 말하게 한다.",
+     "html": "A · B · C · D <span style=\"color:#FFA45C;font-weight:900\">›</span> 모든 출동대가 같은 이름으로 위치를 말하게 한다.",
      "fs": 38,
      "color": "#D3DCEC",
      "weight": 600,
@@ -52665,7 +52665,7 @@
      "y": 268,
      "w": 1044,
      "h": 62,
-     "html": "구조대상자 정보는 모든 대가 안다",
+     "html": "구조대상자 정보는 모든 출동대가 안다",
      "fs": 44,
      "color": "#FFFFFF",
      "weight": 800,
