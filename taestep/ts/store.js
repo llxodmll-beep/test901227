@@ -32,8 +32,8 @@ const TSStore = (() => {
   const keepDel = key => tx('kept', 'readwrite', s => s.delete(key)).catch(() => null);
 
   /* ---------- 읽기 ---------- */
-  let ixFail = false; /* 목록 파일을 못 읽었는지(빈 목록과 구분) */
-  async function index() { try { const r = await (pre('decks/index.json') || fetch(bust('decks/index.json'), { cache: 'no-store' })); if (r.ok) { const j = await r.json(); ixFail = false; return j; } } catch (e) { } ixFail = true; return { items: [] }; }
+  let ixFold = null; /* 폴더 순서 { names, at } — 목록 파일(index.json)의 folders */ let ixFail = false; /* 목록 파일을 못 읽었는지(빈 목록과 구분) */
+  async function index() { try { const r = await (pre('decks/index.json') || fetch(bust('decks/index.json'), { cache: 'no-store' })); if (r.ok) { const j = await r.json(); ixFail = false; ixFold = j.folders && Array.isArray(j.folders.names) ? j.folders : null; return j; } } catch (e) { } ixFail = true; return { items: [] }; }
   const meta = d => ({ id: d.id, title: d.title || d.id, subtitle: d.subtitle || '', audience: d.audience || '', minutes: d.minutes || 0, slides: d.locked ? (d.n || 0) : (d.slides || []).length, theme: d.theme || 'midnight', modified: d.modified || '', folder: d.folder || '' });
   const pending = (d, r) => !!d && !d._synced && (!r || (d.modified || '') > (r.modified || '')); // 저장 안 한 변경이 있는 작업본
   /* 목록 카드용 작은 그림(tools/deck-thumb/make.js 가 만든다): { 교안: { m: 만든 때의 수정 시각, n: [장 번호] } } */
@@ -132,7 +132,7 @@ const TSStore = (() => {
     return deck;
   }
   /* 목록 파일(decks/index.json)의 항목을 한 번에 고친다 — fn(items) 가 고친 배열을 돌려준다 */
-  async function indexPatch(fn, msg) { guard(); const ixf = await getFile(ROOT + 'decks/index.json'); let ix = { items: [] }; if (ixf) { try { ix = JSON.parse(await fileText(ixf)); } catch (e) { } } ix.items = fn(ix.items || []) || ix.items; await putFile(ROOT + 'decks/index.json', b64(JSON.stringify(ix, null, 1)), msg || 'TAESTEP 목록', ixf && ixf.sha); }
+  async function indexPatch(fn, msg, folders) { guard(); const ixf = await getFile(ROOT + 'decks/index.json'); let ix = { items: [] }; if (ixf) { try { ix = JSON.parse(await fileText(ixf)); } catch (e) { } } ix.items = fn(ix.items || []) || ix.items; if (folders) ix.folders = folders; await putFile(ROOT + 'decks/index.json', b64(JSON.stringify(ix, null, 1)), msg || 'TAESTEP 목록', ixf && ixf.sha); }
   /* 교안 지우기: 저장소의 교안 파일을 지우고 목록에서 뺀다. 그림 · 영상 파일은 건드리지 않는다(다른 교안이 쓸 수 있다). 저장 이력에는 남는다 */
   async function remove(id, title) {
     guard(); if (!repo().token) throw err('GitHub 연결이 필요합니다', { code: 'notoken' });
@@ -151,5 +151,5 @@ const TSStore = (() => {
   const filePut = (name, text, message) => put(ROOT + name, b64(text), message);
   /* 보기 전용(게스트)에서는 저장소에 쓰지 않는다 (화면에서 단추를 감추는 것과 따로, 한 번 더 막는다) */
   const guard = () => { if (typeof TSAccess !== 'undefined' && TSAccess.isGuest) throw err('보기 전용(게스트)이라 저장할 수 없습니다 — 관리자로 들어가 주세요', { code: 'guest' }); };
-  return { listFailed: () => ixFail, remove, indexPatch, recrypt, filePut, fileId, thumbs, thumbUrl, list, load, open, repoDeck, draftGet, draftPut, draftDel, keepPut, keepList, keepDel, save, remote, history, version, repo, setToken, media, meta, same, diff, pending };
+  return { listFailed: () => ixFail, folderOrder: () => ixFold, remove, indexPatch, recrypt, filePut, fileId, thumbs, thumbUrl, list, load, open, repoDeck, draftGet, draftPut, draftDel, keepPut, keepList, keepDel, save, remote, history, version, repo, setToken, media, meta, same, diff, pending };
 })();

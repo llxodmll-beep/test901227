@@ -1236,3 +1236,10 @@ body.play.rd-on .ob-tip svg { width: 26px; height: 13px; }
 .play-read .rd-l.go::after { content: '›'; float: right; color: #F0863A; font-weight: 800; }
 .play-read .rd-l.go:active { background: #F8F8F6; color: #121314; }
 @media (max-width: 375px) { .play-read .rd-list { padding-left: 11px; padding-right: 11px; } .play-read .rd-l.b { font-size: 18px; } } /* 폭이 좁은 휴대폰: 옆 여백 · 굵은 글을 조금 줄여 한 줄에 더 담는다 */
+
+/* 폴더 순서 바꾸기(2026-12-27) — 끌기(컴퓨터) · 위아래 단추(모든 기기) */
+body.hm-fsort, body.hm-fsort * { cursor: grabbing !important; user-select: none; } .hm-row.lift { opacity: .45; }
+.hm-row.ins-b, .hm-row.ins-a { position: relative; overflow: visible; } .hm-row.ins-b::after, .hm-row.ins-a::after { content: ''; position: absolute; left: 4px; right: 4px; height: 3px; border-radius: 2px; background: #FF8A3D; pointer-events: none; } .hm-row.ins-b::after { top: -2px; } .hm-row.ins-a::after { bottom: -2px; }
+.fo-list { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 6px; max-height: min(56vh, 520px); overflow-y: auto; }
+.fo-list li { display: grid; grid-template-columns: 26px minmax(0, 1fr) 44px 44px; gap: 6px; align-items: center; padding: 4px 4px 4px 12px; border: 1px solid rgba(221, 221, 219, .16); border-radius: 8px; } .fo-list b { font-size: 14px; opacity: .6; font-variant-numeric: tabular-nums; } .fo-list span { font-size: 16px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fo-list button { height: 42px; border: 0; border-radius: 8px; background: rgba(221, 221, 219, .1); color: inherit; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; } .fo-list button:hover { background: rgba(221, 221, 219, .22); } .fo-list button:disabled { opacity: .25; cursor: default; } .fo-list .hi { width: 20px; height: 20px; }
