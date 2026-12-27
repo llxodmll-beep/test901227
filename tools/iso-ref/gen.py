@@ -680,9 +680,9 @@ def r_vid(n, total):      # 2026-12-27 사용자 요청: 「실기평가표 해�
     c = [("mbrief/opening-icc-action-j.mp4", "화염 속 지휘관"), ("firstin-cover-e.mp4", "표지 · 투입 직전"), ("firstin-v-follow-c.mp4", "출동 행렬 · 뒤따르기"), ("firstin-v-follow-arr-b.mp4", "현장 도착"), ("firstin-v-orbit-e.mp4", "방면 돌아보기")]
     for i, (s, nm) in enumerate(c): els += vid("v", 110 + (i % 3) * (cw + g), 232 + (i // 3) * (ch + g), cw, ch, s, nm, i)
     [e.update(py=(12 if "opening" in e.get("vsrc", "") else 88 if "cover-e" in e.get("vsrc", "") else 50)) for e in els if e.get("vsrc")]      # 머리 · 발이 잘리지 않게
-    els += pic("g", 110 + 2 * (cw + g), 232 + ch + g, cw, ch, AP.t("firstin-s-view360.webp"), "드론 영상 화면", fit="cover")
+    els += pic("g", 110 + 2 * (cw + g), 232 + ch + g, cw, ch, AP.t("firstin-s-view360-c.webp"), "드론 영상 화면", fit="cover")
     els += D.band("b", "사람이 뛰어들고, 차가 줄지어 서고, 드론이 돈다 — 움직임마다 보여 줄 것은 하나", 1)
-    return D.slide("r-vid", els, D.light_bg(n), T8 + " · ".join("%s = %s" % (b, a) for a, b in c) + " · 드론 영상 화면 = firstin-s-view360.webp.\n[쓰는 곳] 「실기평가표 해설」 1쪽(화염 속 지휘관) · 2쪽(표지 — 이 영상은 2쪽 화면을 그대로 찍은 것) · 20쪽(출동 행렬 · 현장 도착) · 25쪽(방면 돌아보기) · 39쪽(드론 영상 화면).\n[지난 판] 표지 · 처음 판 firstin-cover.mp4 · 보강판 firstin-cover-c.mp4 · 글 자리 비움 firstin-cover-d.mp4 · 화염 속 지휘관 mbrief/opening-icc-fire.mp4 · 표지 정지 그림 firstin-cover-b.jpg · 방면 돌아보기 firstin-v-orbit-d.mp4 — 파일은 그림 보관함에 그대로 있다.\n[화면] 이 장은 보기용이라 영상이 모두 반복된다. 소리 없음.")
+    return D.slide("r-vid", els, D.light_bg(n), T8 + " · ".join("%s = %s" % (b, a) for a, b in c) + " · 드론 영상 화면 = firstin-s-view360-c.webp.\n[쓰는 곳] 「실기평가표 해설」 1쪽(화염 속 지휘관) · 2쪽(표지 — 이 영상은 2쪽 화면을 그대로 찍은 것) · 20쪽(출동 행렬 · 현장 도착) · 25쪽(방면 돌아보기) · 39쪽(드론 영상 화면).\n[지난 판] 표지 · 처음 판 firstin-cover.mp4 · 보강판 firstin-cover-c.mp4 · 글 자리 비움 firstin-cover-d.mp4 · 화염 속 지휘관 mbrief/opening-icc-fire.mp4 · 표지 정지 그림 firstin-cover-b.jpg · 방면 돌아보기 firstin-v-orbit-d.mp4 — 파일은 그림 보관함에 그대로 있다.\n[화면] 이 장은 보기용이라 영상이 모두 반복된다. 소리 없음.")
 CARS8 = [("firstin-s-car-cargo.webp", "1톤 화물차"), ("firstin-s-car-boxt.webp", "탑차"), ("firstin-s-car-van.webp", "승합차"), ("firstin-s-car-suv.webp", "SUV"), ("firstin-s-car-taxi.webp", "택시"), ("firstin-s-car-sedan.webp", "승용차"), ("firstin-s-car-hatch.webp", "해치백 · 빨강"), ("firstin-s-car-kei.webp", "해치백 · 민트")]
 @D.add
 def r_drive(n, total):      # 2026-12-27 사용자 요청: "출동 달리는 길 디테일 살려주고 주변 주차 차량이 너무비슷해 트럭이랑 등등 다르게"
@@ -718,7 +718,7 @@ g8("r-new3", "새 조각 ③", "새로 들어온 여덟 ③ — 저절로 움직
 @D.add
 def r_door(n, total):      # 2026-12-27 「실기평가표 해설」 28 · 34 · 42쪽에 새로 들어온 장면
     els = base(n, total, "08 문 개방 · 인계", "문 하나를 여는 장면 — 지키면 진입, 건너뛰면 폭발"); cw, ch, g = 553.3, 306, 20
-    c = [("firstin-v-door-c1.mp4", "문 옆에서 준비"), ("firstin-v-door-c2.mp4", "조금 열고 쏘고 닫기"), ("firstin-v-door-c3.mp4", "건너뛰면 — 폭발"), ("firstin-v-door-c4.mp4", "RIT 가 끌어낸다")]
+    c = [("firstin-v-door2-c1.mp4", "문 옆에서 준비"), ("firstin-v-door2-c2.mp4", "조금 열고 쏘고 닫기"), ("firstin-v-door2-c3.mp4", "건너뛰면 — 폭발"), ("firstin-v-door2-c4.mp4", "RIT 가 끌어낸다")]
     for i, (s, nm) in enumerate(c): els += vid("v", 110 + (i % 3) * (cw + g), 232 + (i // 3) * (ch + g), cw, ch, s, nm, i)
     [e.update(py=62) for e in els if e.get("vsrc")]
     els += pic("g", 110 + cw + g, 232 + ch + g, cw, ch, AP.t("firstin-s-drag.webp"), "끌어내 들것에 인계", fit="contain") + pic("g", 110 + 2 * (cw + g), 232 + ch + g, cw, ch, AP.t("firstin-s-late-tank-d.png"), "후착 물탱크차", fit="contain")
