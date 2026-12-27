@@ -572,12 +572,17 @@ def r_room(n, total):
                 D.T("rh", 1414, y + 16, 380, 56, h, fs=34, color=NAVY, weight=800, valign="middle", lh=1.2, step=i, anim="rise"), D.T("rb", 1246, y + 86, 544, 104, b, fs=28, color=INK, lh=1.4, step=i, anim="fade")]
     els += D.band("b", "평가 장면을 새로 그릴 때는 이 두 칸을 그대로 쓴다 — 사람 수와 벽을 바꾸지 않는다", 3)
     return D.slide("r-room", els, D.light_bg(n), "[클릭 1 · 2] 오른쪽 칸 · 벽 [클릭 3] 결론.\n[그림] media/iso/evalroom2-b.jpg(3344×1882) — 「실기평가표 해설」의 질의응답 장에 쓴 firstin-g-evalroom2.jpg 에 등판 「소방」을 얹은 판(tools/iso-ref/evalback.py).\n[용어] 그 교안에서 왼쪽은 「선착대장 — 혼자」, 오른쪽은 「평가관 3명 — 다른 칸」이다. 벽으로 나눠 서로 얼굴을 보지 않는다(상호 블라인드)는 것도 그 교안의 노트에서 옮겼다.\n[복장] 등판은 「소방 119」 — 큰 119 위에 작은 소방(기준 사진과 같은 배치).\n[확인 필요] 실제 평가실의 모습 · 평가관 자리는 운영기관마다 다를 수 있다(교육용 그림).")
-D.add(grid("r-rooms", "08 실내 배경", "실내 다섯 컷 — 평가실 · 훈련실 · 상황실 · 병원",
+_rooms = grid("r-rooms", "08 실내 배경", "실내 여섯 컷 — 평가실 · 훈련실 · 상황실 · 병원",
     [(M + "t-qa.jpg", "평가실 한 칸 · 낮 화면", {}), (M + "t-qa-d.jpg", "평가실 한 칸 · 저녁 화면", {}), (M + "t-xvr-room.jpg", "XVR 훈련실", {}),
-     (M + "control2-b.jpg", "119종합상황실", {}), (M + "mci-hospital-soft.webp", "병원 응급실 앞", {})], 3,
+     (M + "control2-b.jpg", "119종합상황실", {}), (M + "mci-hospital-soft.webp", "병원 응급실 앞", {}), (AP.t("firstin-v-judges.mp4", "mp4")[:-4] + "-p.jpg", "영상 · 평가관 세 명", {})], 3,
     "실내는 벽 두 면을 덜어 낸 상자로 그린다 — 안이 한눈에 보인다",
-    "[그림] media/firstin-g-qa.jpg · firstin-g-qa-d.jpg · iso/x-xvr-room.jpg · iso/control2-b.jpg(firstin-g-control2.jpg 의 등판에 「소방」을 얹은 판, tools/iso-ref/evalback.py) · iso/mci-hospital-soft.webp(다수사상자 교안 미니어처 판 4장).\n[복장] 네 그림 모두 등판 「소방 119」.\n[판단] 평가실은 한 칸 판보다 앞 장의 두 칸 판이 나중 것이다.",
-    tip="<b>평가실 두 판</b><br>한 칸 판은 평가관과 평가받는 사람이 같은 방에 있다. 칸을 나눈 앞 장의 그림이 나중 판이다.", fit="contain"))
+    "[그림] media/firstin-g-qa.jpg · firstin-g-qa-d.jpg · iso/x-xvr-room.jpg · iso/control2-b.jpg(firstin-g-control2.jpg 의 등판에 「소방」을 얹은 판, tools/iso-ref/evalback.py) · iso/mci-hospital-soft.webp(다수사상자 교안 미니어처 판 4장) · firstin-v-judges.mp4(「실기평가표 해설」 3쪽 — 평가실 두 칸 그림의 평가관 칸에 현장이 움직이는 모니터 세 대를 넣은 영상, tools/firstin-deck/cut/r25_judges.py · 2026-12-27).\n[복장] 네 그림과 영상 모두 등판 「소방 119」.\n[판단] 평가실은 한 칸 판보다 앞 장의 두 칸 판이 나중 것이다(한 칸 판은 평가관과 평가받는 사람이 같은 방에 있다).", fit="contain")
+@D.add
+def r_rooms(n, total):
+    sl = _rooms(n, total)
+    for e in sl["els"]:
+        if "judges" in str(e.get("src")): e.update(vsrc=e["src"][:-6] + ".mp4", fit="cover", px=50, py=8)      # 평가관 칸은 움직인다
+    return sl
 NN = "[판] 같은 장면을 시간대별로 만들었다: 낮(-n) → 해 질 녘(-d) → 저녁 · 구급차와 임시의료소까지(-e → -h → -i). 넓게 본 판은 -nw · -w-f."
 FACN = "[그림] media/iso/factory-day.jpg · factory-fire-day.jpg · factory-fire-eve.jpg — Codex $imagegen 으로 받았다(2026-12-26 사용자 요청 「밀집공장화재 배경」).\n[쓰는 법] 세 장의 건물 · 길 위치가 같아 겹쳐 바꾸면 불이 번지는 장면이 된다.\n[주의] 실제 공장 · 지역을 그린 것이 아니다."
 CN = "[배경] 「실기평가표 해설」이 지금 쓰는 판이다(2026-12-26 대조). 불꽃 · 연기 · 지휘관은 배경에 없다 — 69 · 70장 「움직이는 조각」과 인물 조각을 위에 얹는다.\n[그을음] 이름 끝 -c6 · -c9 = 불타는 중(창 둘레 그을음), -c12 = 불 끈 뒤(위층까지 번진 그을음).\n[앞 판] 그을음 · 의료소를 더하기 전 판(-h · -i)은 그림 보관함에 남아 있다."
