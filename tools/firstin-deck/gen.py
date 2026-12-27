@@ -1952,6 +1952,7 @@ for _s in SL:
     if _x: _s['pvx'] = _x
     for e in _s['els']:
         if e['type'] not in ('text', 'shape'): continue
+        if _s['id'] in ('time30', 'bar100', 'tier') and e['type'] == 'text' and re.search('　·　|배점\\) · ', e['html']): e['rdh'] = re.sub('　·　|(?<=배점\\)) · ', '<br>', e['html'])      # 휴대폰 세로 읽기 글에서만 항목마다 한 줄(발표 화면은 그대로)
         if _x and (e.get('step') or 0) < _x: e['rdx'] = _x
         if _s['id'] == 'how' and e['type'] == 'text' and e['x'] == 130: e['x'] = 126; e['w'] += 4      # 세로 읽기 글에서 번호가 설명이 아니라 제목에 붙게
         if _s['id'] == 'tier' and 240 < e['y'] < 1000: e['rk'] = e.get('step') or 0

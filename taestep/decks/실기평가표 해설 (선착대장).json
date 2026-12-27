@@ -15,7 +15,7 @@
  "footer": "실기평가표 해설",
  "folder": "I.C.T.C 교육안",
  "created": "2026-12-24T00:00:00.000Z",
- "modified": "2026-12-27T01:09:11.000Z",
+ "modified": "2026-12-27T01:22:05.000Z",
  "slides": [
   {
    "id": "opening",
@@ -5611,7 +5611,8 @@
      "anim": "mask",
      "step": 4,
      "dur": 0.6,
-     "delay": 0.44
+     "delay": 0.44,
+     "rdh": "가상 현장지휘 20분 = 평가항목 ①~④ <b style=\"color:#FF9A4D\">90점</b><br>질의응답 5분 = 평가항목 ⑤ <b style=\"color:#FF9A4D\">10점</b>"
     },
     {
      "id": "s2668",
@@ -9447,7 +9448,8 @@
      "weight": 600,
      "align": "left",
      "lh": 1.35,
-     "anim": "fade"
+     "anim": "fade",
+     "rdh": "탑 하나 = 평가항목, 한 층 = 지표 하나(높이 = 배점)<br><b style=\"color:#FF9A4D\">주황 ★ = 주요행동지표</b>"
     },
     {
      "id": "s0380",
@@ -14198,6 +14200,7 @@
      "step": 1,
      "dur": 0.6,
      "delay": 0.44,
+     "rdh": "<span style=\"color:#FF9A4D\">★</span>최초 상황평가 및 보고<br><span style=\"color:#FF9A4D\">★</span>전술 우선순위 관리 및 대응<br><span style=\"color:#FF9A4D\">★</span>출동대 임무 지시 및 진행상황 관리<br><span style=\"color:#FF9A4D\">★</span>인명구조 적절성 및 대원 안전관리<br>평가 전반에 관한 사항",
      "rk": 1
     },
     {
@@ -14279,6 +14282,7 @@
      "step": 2,
      "dur": 0.6,
      "delay": 0.44,
+     "rdh": "출동중 정보수집 및 전파<br>소방력 배치 및 급수체계 운영<br>위험성 평가 및 조치<br>효율적 의사 소통 및 무전통제<br>지휘권 이양",
      "rk": 2
     },
     {
@@ -14360,6 +14364,7 @@
      "step": 3,
      "dur": 0.6,
      "delay": 0.44,
+     "rdh": "지휘권 선언<br>상황평가에 따른 전략 결정<br>추가 자원(소방력 · 유관기관) 요청",
      "rk": 3
     },
     {
