@@ -371,24 +371,18 @@ table.alerts td,table.alerts th{padding:10px 12px}table.alerts td.aw{white-space
  table.alerts td:nth-child(2){grid-column:1/-1;font-size:15px;font-weight:600}table.alerts td:nth-child(4){grid-column:1/-1;font-size:13px}
 }
 
-/* 대시보드 교육 실적 그래프. 색: 수료 파랑 · 미수료 주황(색각 이상 구분 검증) · 진행 중 회색 */
+/* 대시보드 교육 실적 차트(2026-12-27) — 그리는 곳은 CV */
 .sumrow.s4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px}
 .cbox{padding:16px 18px;border-radius:8px;background:#2E2D2D;border:1px solid rgba(221,221,219,.18);min-width:0;display:flex;flex-direction:column;gap:12px}.cbox.wide{grid-column:1/-1}
 .cbox h4{margin:0;font-size:15px;font-weight:700}.cbox h4 small{font-size:12.5px;font-weight:500;color:var(--muted);margin-left:6px}
-.hb{display:flex;flex-direction:column;gap:9px}.hbr{display:grid;grid-template-columns:88px minmax(0,1fr) 92px;gap:10px;align-items:center}
-.hbl{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hbv{font-size:13.5px;color:var(--muted);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.hbv b{color:#fff;font-size:15px}
-.hbt{display:block;height:20px}.hbs{display:flex;gap:2px;height:100%;min-width:0}.hbs i{display:block;min-width:3px}.hbs i:first-child{border-radius:0}.hbs i:last-child{border-radius:0 4px 4px 0}
-.sd{background:#3D93E0}.sf{background:#E07B2E}.sp{background:#6C6C6C}.s1{background:#3D93E0}.hbs i:hover{filter:brightness(1.2)}
-.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}.lg i,.dnl i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.dnw{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.dn{width:132px;height:132px;flex:none}.dn circle{fill:none;stroke-width:16}.dn0{stroke:#6C6C6C}.dnd{stroke:#3D93E0}.dnf{stroke:#E07B2E}
-.dnt{font-size:26px;font-weight:800;fill:#fff}.dns{font-size:12px;fill:#C2C2C2}
-.dnl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14.5px}.dnl b{font-size:17px;color:#fff;margin-left:4px}
+.sd{background:#EE8F49}.sf{background:#E8E8E5}.sp{background:#8A8A88}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}.lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 details.xt>summary{cursor:pointer;font-size:14px;font-weight:600;color:#F1F1EF;padding:4px 0}details.xt[open]>summary{margin-bottom:10px}
 table.xtab{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}table.xtab th,table.xtab td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}table.xtab th:first-child{text-align:left}table.xtab tbody th{background:none;font-weight:500;color:var(--ink)}table.xtab tr.sumr td,table.xtab tr.sumr th{border-bottom:0;background:rgba(221,221,219,.06)}
 .ctip{position:fixed;z-index:60;padding:6px 10px;border-radius:8px;background:#F8F8F6;color:#121314;font-size:13px;font-weight:600;pointer-events:none;white-space:nowrap;box-shadow:0 6px 18px rgba(13,12,13,.5)}
 @media (max-width:1100px){.sumrow.s4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}.hbr{grid-template-columns:72px minmax(0,1fr) 78px;gap:8px}.cbox{padding:14px}.sumrow.s4 .sum.main{grid-column:auto}}
+@media (max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}.cbox{padding:14px}.sumrow.s4 .sum.main{grid-column:auto}}
 
 /* 대시보드 큰 메뉴 두 개 · 기수 카드(정원 대비 수료 · 계급별) */
 .bigtabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -404,8 +398,6 @@ table.xtab{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums
 button.sum{font:inherit}
 @media (max-width:860px){.bigtabs{gap:8px}.bigtabs button{padding:12px 14px}.bigtabs b{font-size:16px}.bigtabs span{font-size:12.5px}.cbig b{font-size:34px}}
 
-.hb.org .hbr{grid-template-columns:150px minmax(0,1fr) 150px}.hbv em{font-style:normal;display:inline-block;min-width:52px;color:#EBEBE9}
-@media (max-width:860px){.hb.org .hbr{grid-template-columns:96px minmax(0,1fr) 118px}.hbv em{min-width:44px}}
 
 .osheet{width:min(640px,100%);display:flex;flex-direction:column;gap:12px}.osheet h3{font-size:19px}.osheet h4{margin:8px 0 0;font-size:15px}.osheet h4 small{font-size:12.5px;font-weight:500;color:var(--muted);margin-left:6px}.osheet p{margin:0}
 .ogrp{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:10px;border:1px solid rgba(221,221,219,.2);background:#2E2D2D}
@@ -414,14 +406,31 @@ button.sum{font:inherit}
 .oact{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.oact input{flex:1 1 180px;min-width:0;padding:8px 10px;border-radius:8px;border:1px solid rgba(221,221,219,.35);background:rgba(23,22,23,.6)}.omsg{font-size:13px}.omsg:empty{display:none}
 @media (max-width:560px){.oall{grid-template-columns:minmax(0,1fr)}}
 
+.ud,.uf,.up,.u0{display:block;font-style:normal}.ud{background:#EE8F49}.uf{box-shadow:inset 0 0 0 1.5px #E8E8E5}.up{background:#8A8A88}.u0{background:rgba(221,221,219,.13)}
+.cvlg i{border-radius:3px}.cvlg .ld{background:#EE8F49}.cvlg .ln{background:rgba(238,143,73,.38)}
+.cvh{display:flex;align-items:flex-end;gap:14px}.cvh>b{font-size:60px;line-height:.86;font-weight:800;letter-spacing:-.03em;color:#fff}.cvh>b small{font-size:26px;font-weight:700;margin-left:2px;color:var(--muted)}.cvh span{font-size:14px;line-height:1.45;color:var(--muted)}
+.cvd{display:flex;flex-direction:column}.cvr{display:grid;grid-template-columns:minmax(36px,auto) minmax(0,1fr) auto;gap:14px;align-items:start;padding:11px 0;border-top:1px solid rgba(221,221,219,.1)}.cvr:first-child{border-top:0}
+.cvl{font-size:14px;font-weight:600;line-height:18px;max-width:140px;word-break:keep-all;overflow-wrap:anywhere}.cvn{font-size:13.5px;line-height:18px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}.cvn b,.cvv b{font-size:16px;color:#fff}.cvn small,.cvv small{font-size:13.5px}
+.cvu{display:flex;flex-wrap:wrap;gap:5px;padding-top:2px}.cvu i{width:14px;height:14px;border-radius:50%}.cvu.bar{flex-wrap:nowrap;gap:2px}.cvu.bar i{border-radius:4px}#roleBox .cvr{grid-template-columns:minmax(96px,34%) minmax(0,1fr) auto}
+.cvc{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(4px,1.4vw,16px);flex:1;min-height:232px}.cvb{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}.cvb>b{font-size:17px;line-height:1;color:#fff}.cvb em{font-style:normal;font-size:13px;color:var(--muted);text-align:center;word-break:keep-all;overflow-wrap:anywhere;line-height:1.3;min-height:1.3em}
+.cvt{flex:1;width:100%;max-width:46px;display:flex;align-items:flex-end;border-radius:8px;background:radial-gradient(circle,rgba(221,221,219,.17) 1px,transparent 1.4px) 50% 100%/9px 9px}.cvf{display:flex;flex-direction:column;gap:2px;width:100%;border-radius:8px 8px 0 0;overflow:hidden;background:#2E2D2D}.cvf i{min-height:3px}.cvf i:first-child{border-radius:8px 8px 0 0}.cvb:hover .cvt{background-color:rgba(221,221,219,.05)}
+.cvli{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:2px 32px}.cvli li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:7px 12px;padding:9px 0 10px}
+.cvk{font-size:14.5px;font-weight:600;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cvv{display:flex;align-items:baseline;gap:3px;font-size:13.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}.cvv em{font-style:normal;min-width:54px;text-align:right}.cvli li:first-child .cvk,.cvli li:first-child .cvv b{font-size:17px}
+.cvw{grid-column:1/-1;height:8px;border-radius:4px;background:rgba(221,221,219,.1);overflow:hidden}.cvw>span{display:block;height:100%;border-radius:4px;background:rgba(238,143,73,.38);overflow:hidden}.cvw i{display:block;height:100%;background:#EE8F49}.cvli li:hover .cvw{background:rgba(221,221,219,.2)}
+.cvs{display:flex;flex-direction:column;gap:16px}.cvsb{display:flex;gap:3px;height:52px}.cvsb i{min-width:5px;border-radius:7px;font-style:normal;display:flex;align-items:flex-end;padding:7px 9px;overflow:hidden}.cvsb span{font-size:14px;font-weight:700;line-height:1}.cvs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:2px 24px}.cvs li{display:flex;align-items:baseline;gap:8px;padding:7px 0;border-bottom:1px solid rgba(221,221,219,.1);font-size:13.5px;color:var(--muted)}.cvs li i{width:10px;height:10px;border-radius:3px;flex:none}.cvs li span{flex:1;min-width:0;color:#EBEBE9;font-size:14px}.cvs li b{font-size:16px;color:#fff;margin-right:-5px}
+.cvseat{display:flex;gap:3px;width:100%;height:26px}.cvseat i{flex:1;min-width:2px;border-radius:3px}
+@keyframes cvY{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}@keyframes cvX{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.cvc.an .cvf{animation:cvY .7s calc(var(--i)*55ms) cubic-bezier(.2,.75,.25,1) both paused}.cvli.an .cvw>span{animation:cvX .7s calc(var(--i)*40ms) cubic-bezier(.2,.75,.25,1) both paused}.cvs.an .cvsb,.cvseat.an,.cvd.an .cvu{animation:cvX .9s cubic-bezier(.2,.75,.25,1) both paused}.an.seen :is(.cvf,.cvw>span,.cvsb,.cvu),.cvseat.an.seen{animation-play-state:running}.an.still :is(.cvf,.cvw>span,.cvsb,.cvu),.cvseat.an.still{animation:none}
+@media print{.an *,.an{animation:none!important}}
+@media (max-width:860px){.cvh>b{font-size:52px}.cvc{min-height:210px}.cvb em{font-size:12.5px}.cvv em{min-width:46px}.cvk{font-size:14px}.cvr{gap:10px}.cvs ul{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:2px 16px}}
+
 .ah{margin:22px 0 10px;font-size:16px;font-weight:700}.abox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start;margin-bottom:14px}
 .acol{border:1px solid rgba(221,221,219,.18);border-radius:8px;background:#2E2D2D;min-width:0}.acol>summary{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;cursor:pointer;list-style:none;border-radius:8px}.acol>summary::-webkit-details-marker{display:none}.acol>summary b{font-size:17px}.acol>summary span{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}.acol>summary::after{content:'';width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-2px) rotate(45deg)}.acol[open]>summary::after{transform:translateY(2px) rotate(225deg)}
 .acol .alic,.acol>.muted{margin:0;padding:0 16px 12px;font-size:13.5px;color:var(--muted)}.acol ol{margin:0;padding:0 16px 8px;list-style:none}.acol li{display:flex;gap:12px;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}.acol li>div{min-width:0}.acol li b{display:block;font-size:15px}.acol li b i{margin-left:7px;font-style:normal;font-weight:500;font-size:13.5px;color:var(--muted)}.acol li small{display:block;font-size:13px;color:var(--muted);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}.acol li small.also{color:#F0A46A}.acol .ar{text-align:right;flex:0 1 auto;max-width:46%;font-size:14px;word-break:keep-all;overflow-wrap:anywhere}
 .ah small{margin-left:8px;font-size:13px;font-weight:500;color:var(--muted)}.acol .ar:has(.rin){flex:0 0 46%}
 .rin{width:100%;height:36px;padding:0 10px;border:1px solid rgba(221,221,219,.22);border-radius:6px;background:#242323;color:inherit;font:inherit;font-size:14px;text-overflow:ellipsis}.rin:hover{border-color:rgba(221,221,219,.45)}.rin:focus{outline:2px solid #F0863A;outline-offset:0;border-color:transparent}.acol .ar .rin+small{margin-top:3px}@media (max-width:860px),(pointer:coarse){.rin{height:44px;font-size:16px}.acol .ar:has(.rin){flex-basis:54%;max-width:54%}}
 @media (min-width:861px){.cgrid.even{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.hb.lic .hbr{grid-template-columns:118px minmax(0,1fr) 70px}table.atab td,table.atab th{text-align:left}table.atab td:last-child,table.atab th:last-child{text-align:right}
-@media (max-width:860px){.hb.lic .hbr{grid-template-columns:104px minmax(0,1fr) 60px}}
+table.atab td,table.atab th{text-align:left}table.atab td:last-child,table.atab th:last-child{text-align:right}
 /* ---------- 2026-12-16 다듬기: 터치 기기 단추 크기 · 옆으로 넘기는 줄의 끝 흐림 ---------- */
 @media (pointer:coarse){.btn.sm,.chip{min-height:40px}.btn.sm{min-width:40px;justify-content:center}html .tsm a{min-height:40px}.btn{min-height:42px}.x,.link{min-height:40px}.rid{min-height:40px;min-width:40px}.tabs button{min-height:44px}nav.side a{min-height:44px}.hm-mode button{min-height:38px}.dhead .ti a{display:inline-block;padding:10px 16px 10px 0}}
 .ov-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
@@ -908,6 +917,7 @@ function render(){
   const m=$('#main');
   m.innerHTML=route==='album'&&EDIT?DAlbum.view():route.startsWith('c-')?courseView(route.slice(2)):route==='standards'?standardsView():route==='sites'?sitesView():route==='tf'?(EDIT?tfView():`<section class="card empty-state"><h3>TF 기록은 관리자만 볼 수 있습니다</h3><p class="muted">TF 업무 기록은 암호화되어 있습니다. 관리자로 들어가면 볼 수 있습니다.</p></section>`):dashView();
   if(route==='album'&&EDIT)DAlbum.mount();
+  CV.seen();
 }
 
 function overall(){
@@ -964,6 +974,23 @@ async function exportXlsx(btn,only){
    교육생 명단(암호화 자료)에서 화면에서만 센다. 값은 명단에 넣은 그대로이고 지어내지 않는다. */
 const RANKS=['소방사시보','소방사','소방교','소방장','소방위','소방경','소방령','소방정','소방준감','소방감','소방정감','소방총감'];
 let statF='all',orgAll=false;
+/* 차트 모양(2026-12-27 사용자 요청): 점 하나 = 한 명 / 세로 기둥 / 이름이 막대 안에 든 순위 목록 / 한 줄을 나눈 구성 막대 / 정원 좌석 눈금.
+   색은 주황 하나 — 수료 = 꽉 찬 주황, 미수료 = 빈 테두리, 진행 중 = 회색(모양이 달라 색을 못 가려도 읽힌다). rows = [[이름, {n,d,f,p}]] */
+const CV=(()=>{const K=[['d','수료'],['f','미수료'],['p','진행 중']],one=v=>({n:v,d:v,f:0,p:0}),tip=(k,o,plain)=>esc(plain?`${k} · ${o.n}명`:`${k} · ${K.filter(x=>o[x[0]]).map(x=>`${x[1]} ${o[x[0]]}명`).join(' · ')||'0명'}`),mx=a=>Math.max(1,...a.map(x=>x[1].n));
+  const units=(o,z)=>K.map(([c])=>`<i class="u${c}"></i>`.repeat(o[c]||0)).join('')+(z>0?'<i class="u0"></i>'.repeat(z):'');
+  const legend=(X)=>`<div class="lg cvlg">${K.filter(x=>!X||x[0]==='d'||X[x[0]]).map(x=>`<span><i class="u${x[0]}"></i>${x[1]}${x[0]==='p'?'(예정 · 확정 · 확인 필요)':''}</span>`).join('')}</div>`;
+  /* 점 하나 = 한 명. 한 줄에 60명이 넘으면 점이 작아져 읽히지 않으므로 막대로 */
+  const dots=(rows,plain)=>{const big=mx(rows)>60;return `<div class="cvd an">${rows.map(([k,o])=>`<div class="cvr" data-tip="${tip(k,o,plain)}"><span class="cvl">${esc(k)}</span><span class="cvu${big?' bar':''}">${big?K.map(([c])=>o[c]?`<i class="u${c}" style="width:${o[c]/mx(rows)*100}%"></i>`:'').join(''):units(o)}</span><span class="cvn"><b>${plain?o.n:o.d}</b>${plain?'명':`<small> / ${o.n}명</small>`}</span></div>`).join('')}</div>`};
+  const cols=(rows,plain)=>{const m=mx(rows);return `<div class="cvc an" style="--n:${rows.length}">${rows.map(([k,o],i)=>`<div class="cvb" data-tip="${tip(k,o,plain)}" style="--i:${i}"><b>${o.n}</b><span class="cvt"><span class="cvf" style="height:${Math.max(o.n/m*100,o.n?3:0)}%">${K.slice().reverse().map(([c])=>o[c]?`<i class="u${c}" style="flex:${o[c]}"></i>`:'').join('')}</span></span><em>${esc(k)}</em></div>`).join('')}</div>`};
+  const list=(rows,m,tot,plain)=>`<ol class="cvli an">${rows.map(([k,o],i)=>`<li data-tip="${tip(k,o,plain)}" style="--i:${Math.min(i,14)}"><span class="cvk">${esc(k)}</span><span class="cvv"><b>${plain?o.n:o.d}</b>${plain?'명':`<small> / ${o.n}명</small>`}${tot?`<em>${(o.n/tot*100).toFixed(1)}%</em>`:''}</span><span class="cvw"><span style="width:${Math.max(o.n/m*100,1.5)}%"><i style="width:${o.n?o.d/o.n*100:0}%"></i></span></span></li>`).join('')}</ol>`;
+  /* 차례가 있는 구분(4종 → 실기평가조종자)은 옅은 주황 → 짙은 주황, 자격 없음 · 미입력은 회색 */
+  const RAMP=['#F7C9A0','#F2AB71','#EE8F49','#DB7226','#B95A17','#8F4310'],split=(rows,order,tot)=>{const hue=k=>{const i=order.indexOf(k);return i<0?'#6C6C6C':RAMP[Math.min(5,Math.round(i/Math.max(1,order.length-1)*5))]};
+    return `<div class="cvs an"><div class="cvsb" role="img" aria-label="${esc(rows.map(([k,o])=>`${k} ${o.n}명`).join(', '))}">${rows.filter(r=>r[1].n).map(([k,o])=>`<i style="flex:${o.n};background:${hue(k)};color:${order.indexOf(k)>=0&&order.indexOf(k)<=order.length*.62?'#1A1919':'#fff'}" data-tip="${esc(k)} · ${o.n}명 (${pct(o.n,tot)}%)">${o.n/tot>=.09?`<span>${pct(o.n,tot)}%</span>`:''}</i>`).join('')}</div><ul>${rows.map(([k,o])=>`<li><i style="background:${hue(k)}"></i><span>${esc(k)}</span><b>${o.n}</b>명</li>`).join('')}</ul></div>`};
+  const seats=(o,cap)=>{const z=Math.max(0,cap-o.n),t=o.n+z;return t>0&&t<=60?`<div class="cvseat an" role="img" aria-label="정원 ${cap||'미입력'}, 수료 ${o.d}명, 미수료 ${o.f}명, 진행 중 ${o.p}명">${units(o,z)}</div>`:''};
+  /* 처음 화면에 들어올 때 한 번만 자라난다 */
+  const seen=()=>{const L=[...document.querySelectorAll('.an:not(.seen)')];if(!L.length)return;const go=e=>e.classList.add('seen');if(!CV.play||!window.IntersectionObserver||matchMedia('(prefers-reduced-motion: reduce)').matches)return L.forEach(e=>e.classList.add('seen','still'));CV.play=false;const io=new IntersectionObserver(E=>E.forEach(x=>{if(x.isIntersecting){go(x.target);io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});L.forEach(e=>io.observe(e))};
+  const LV=['4종','3종','2종','1종','지도조종자','실기평가조종자']; /* 낮은 단계 → 높은 단계(짙을수록 높다) */
+  return {LV,one,dots,cols,list,split,seats,legend,seen,play:true}})();
 function statsView(part){
   const ids=courseIds(); if(!ids.length)return '';
   const locked=ids.some(id=>hiddenTab(store.courses[id],'trainees'));
@@ -982,27 +1009,22 @@ function statsView(part){
     const a=[...m].map(([k,v])=>[k,cnt(v)]);a.sort(order||((p,q)=>q[1].n-p[1].n||p[0].localeCompare(q[0],'ko')));return a};
   const rkOrd=(p,q)=>{const i=k=>k==='미입력'?999:(RANKS.indexOf(k)+1||500);return i(p[0])-i(q[0])||p[0].localeCompare(q[0],'ko')};
   const fold=(a,max)=>{if(a.length<=max)return a;const rest=a.slice(max-1),o={n:0,d:0,f:0,p:0};rest.forEach(x=>{for(const k in o)o[k]+=x[1][k]});return [...a.slice(0,max-1),[`그 밖 ${rest.length}곳`,o]]};
-  const seg=(c,v,l,name)=>v?`<i class="${c}" style="flex:${v}" data-tip="${esc(name)} · ${l} ${v}명"></i>`:'';
-  const stack=(rows,max,share)=>`<div class="hb${share?' org':''}">${rows.map(([k,o])=>`<div class="hbr"><span class="hbl" title="${esc(k)}">${esc(k)}</span><span class="hbt"><span class="hbs" style="width:${Math.max(o.n/max*100,o.n?2:0)}%">${seg('sd',o.d,'수료',k)}${seg('sf',o.f,'미수료',k)}${seg('sp',o.p,'진행 중',k)}</span></span><span class="hbv"><b>${o.d}</b> / ${o.n}명${share?` <em>${(o.n/L.length*100).toFixed(1)}%</em>`:''}</span></div>`).join('')}</div>`;
-  const single=(rows,max)=>`<div class="hb">${rows.map(([k,o])=>`<div class="hbr"><span class="hbl" title="${esc(k)}">${esc(k)}</span><span class="hbt"><span class="hbs" style="width:${Math.max(o.n/max*100,o.n?2:0)}%"><i class="s1" style="flex:1" data-tip="${esc(k)} · ${o.n}명 (${pct(o.n,L.length)}%)"></i></span></span><span class="hbv"><b>${o.n}</b>명</span></div>`).join('')}</div>`;
   const mx=a=>Math.max(1,...a.map(x=>x[1].n));
   const byC=ids.map(id=>[store.courses[id].name||id,cnt(all.filter(x=>x.cid===id)),id]);
-  const byR=group(L,'rank',rkOrd),byOall=group(L,'org'),byO=orgAll?byOall:byOall.slice(0,10),byL=group(L,'license',(p,q)=>{const i=k=>(LIC.indexOf(k)+1)||99;return i(p[0])-i(q[0])});
-  const legend=`<div class="lg"><span><i class="sd"></i>수료</span><span><i class="sf"></i>미수료</span><span><i class="sp"></i>진행 중(예정 · 확정 · 확인 필요)</span></div>`;
-  const R=2*Math.PI*52,dp=T.n?T.d/T.n:0,fp=T.n?T.f/T.n:0;
-  const donut=`<svg class="dn" viewBox="0 0 132 132" role="img" aria-label="수료 ${T.d}명, 미수료 ${T.f}명, 진행 중 ${T.p}명"><circle cx="66" cy="66" r="52" class="dn0"/><circle cx="66" cy="66" r="52" class="dnd" stroke-dasharray="${Math.max(0,dp*R-(dp&&dp<1?2:0))} ${R}" transform="rotate(-90 66 66)"/><circle cx="66" cy="66" r="52" class="dnf" stroke-dasharray="${Math.max(0,fp*R-(fp?2:0))} ${R}" transform="rotate(${-90+dp*360} 66 66)"/><text x="66" y="64" text-anchor="middle" class="dnt">${pct(T.d,T.n)}%</text><text x="66" y="84" text-anchor="middle" class="dns">수료율</text></svg>`;
+  const byR=group(L,'rank',rkOrd),byOall=group(L,'org'),byO=orgAll?byOall:byOall.slice(0,10),byL=group(L,'license',(p,q)=>{const i=k=>k==='없음'?98:(LIC.indexOf(k)+1)||99;return i(p[0])-i(q[0])});
+  const legend=CV.legend(T),byCs=statF==='all'?byC:byC.filter(c=>c[2]===statF);
   const tile=(l,v,u,n,c,d)=>`<div class="sum${c?' '+c:''}${d>=0?' ts-has-dial':''}"><span>${l}</span><b>${v}<small>${u}</small></b><em>${n}</em>${d>=0?TSDial(d):''}</div>`;
   const cross=`<details class="xt"><summary>표로 보기 — 계급 × 기수 (수료 / 인원)</summary><div class="tbl-wrap"><table class="xtab"><thead><tr><th>계급</th>${byC.map(c=>`<th>${esc(c[0])}</th>`).join('')}<th>합계</th><th>수료율</th></tr></thead><tbody>${group(all,'rank',rkOrd).map(([k,o])=>`<tr><th>${esc(k)}</th>${byC.map(c=>{const x=cnt(all.filter(y=>y.cid===c[2]&&(String(y.r.rank??'').trim()||'미입력')===k));return `<td>${x.n?`${x.d} / ${x.n}`:'–'}</td>`}).join('')}<td><b>${o.d} / ${o.n}</b></td><td>${pct(o.d,o.n)}%</td></tr>`).join('')}<tr class="sumr"><th>합계</th>${byC.map(c=>`<td><b>${c[1].d} / ${c[1].n}</b></td>`).join('')}<td><b>${cnt(all).d} / ${all.length}</b></td><td><b>${pct(cnt(all).d,all.length)}%</b></td></tr></tbody></table></div></details>`;
   const chips=`<div class="chips" role="group" aria-label="기수 고르기"><button class="chip" aria-pressed="${statF==='all'}" data-act="statf" data-f="all">전체 기수</button>${byC.map(c=>`<button class="chip" aria-pressed="${statF===c[2]}" data-act="statf" data-f="${c[2]}">${esc(c[0])} <span>${c[1].n}</span></button>`).join('')}</div>`;
   if(part==='top')return `<section class="card" id="statCard">${head}${chips}
   <div class="sumrow s4">${tile('수료자',T.d,'명',cap?`정원 ${cap}명 대비 ${pct(T.d,cap)}%`:'정원 미입력','main',cap?pct(T.d,cap):undefined)}${tile('교육 인원',T.n,'명',`미수료 ${T.f}명 · 진행 중 ${T.p}명`)}${tile('수료율',pct(T.d,T.n),'%',`수료 ${T.d} ÷ 등록 ${T.n}`,'',T.n?pct(T.d,T.n):undefined)}${tile('만족도',satAvg===null?'–':satAvg.toFixed(2),satAvg===null?'':' / 5',satAvg===null?'만족도 미입력':(satN?`응답 ${satN}건 가중 평균`:`${sat.length}개 항목 평균`))}</div></section>`;
   return `<section class="card"><h3>계급별 이수 현황 <small>${statF==='all'?'전체 기수':esc(store.courses[statF].name)} · 수료 / 인원</small></h3>
-  <div class="cgrid">
-   <div class="cbox"><h4>수료 현황</h4><div class="dnw">${donut}<ul class="dnl"><li><i class="sd"></i>수료 <b>${T.d}</b>명</li><li><i class="sf"></i>미수료 <b>${T.f}</b>명</li><li><i class="sp"></i>진행 중 <b>${T.p}</b>명</li></ul></div></div>
-   <div class="cbox"><h4>계급별 수료자</h4>${stack(byR,mx(byR))}${legend}</div>
-   <div class="cbox wide"><h4>소속별 인원 <small>${byOall.length}곳 · 많은 순 · 수료 / 인원 · 전체에서 차지하는 비율</small></h4>${stack(byO,mx(byOall),true)}${byOall.length>10?`<div class="row"><button class="btn" data-act="orgall">${orgAll?'접기':`나머지 ${byOall.length-10}곳 더 보기`}</button></div>`:''}${legend}${EDIT?`<div class="row"><button class="btn" data-act="orgtidy">소속 이름 정리 — 비슷한 이름 묶기</button></div>`:''}
+  <div class="cgrid even">
+   <div class="cbox"><h4>수료 현황 <small>점 하나 = 교육생 한 명</small></h4><div class="cvh"><b>${pct(T.d,T.n)}<small>%</small></b><span>수료율<br>${T.n}명 가운데 ${T.d}명 수료</span></div>${CV.dots(byCs)}${legend}</div>
+   <div class="cbox"><h4>계급별 인원 <small>기둥 위 숫자 = 교육 인원</small></h4>${CV.cols(byR)}${legend}</div>
+   <div class="cbox wide"><h4>소속별 인원 <small>${byOall.length}곳 · 많은 순 · 수료 / 인원 · 전체에서 차지하는 비율</small></h4>${CV.list(byO,mx(byOall),L.length)}${byOall.length>10?`<div class="row"><button class="btn" data-act="orgall">${orgAll?'접기':`나머지 ${byOall.length-10}곳 더 보기`}</button></div>`:''}<div class="lg cvlg"><span><i class="ld"></i>수료</span><span><i class="ln"></i>수료 전 · 미수료</span></div>${EDIT?`<div class="row"><button class="btn" data-act="orgtidy">소속 이름 정리 — 비슷한 이름 묶기</button></div>`:''}
    <details class="xt"><summary>표로 보기 — 소속 × 기수 (수료 / 인원)</summary><div class="tbl-wrap"><table class="xtab"><thead><tr><th>소속</th>${byC.map(c=>`<th>${esc(c[0])}</th>`).join('')}<th>합계</th><th>비율</th><th>수료율</th></tr></thead><tbody>${group(all,'org').map(([k,o])=>`<tr><th>${esc(k)}</th>${byC.map(c=>{const x=cnt(all.filter(y=>y.cid===c[2]&&(String(y.r.org??'').replace(/\s+/g,' ').trim()||'미입력')===k));return `<td>${x.n?`${x.d} / ${x.n}`:'–'}</td>`}).join('')}<td><b>${o.d} / ${o.n}</b></td><td>${(o.n/all.length*100).toFixed(1)}%</td><td>${pct(o.d,o.n)}%</td></tr>`).join('')}<tr class="sumr"><th>합계 (${group(all,'org').length}곳)</th>${byC.map(c=>`<td><b>${c[1].d} / ${c[1].n}</b></td>`).join('')}<td><b>${cnt(all).d} / ${all.length}</b></td><td><b>100%</b></td><td><b>${pct(cnt(all).d,all.length)}%</b></td></tr></tbody></table></div></details></div>
-   <div class="cbox"><h4>드론 자격 보유 <small>명단의 「드론 자격」 칸</small></h4>${single(byL,mx(byL))}</div>
+   <div class="cbox wide"><h4>드론 자격 보유 <small>명단의 「드론 자격」 칸</small></h4>${CV.split(byL,CV.LV,L.length)}</div>
   </div>${cross}</section>`;
 }
 (()=>{let tp=null;const hide=()=>{if(tp)tp.hidden=true};
@@ -1042,9 +1064,9 @@ function asstView(){
   const W=[...who.values()],uniqLic=l=>W.filter(w=>w.lic.has(l)).length;
   const tr=sel.reduce((a,id)=>a+(Array.isArray(store.courses[id].trainees)?store.courses[id].trainees.filter(r=>!isEmpty(r.name)).length:0),0);
   const grp=(key,order)=>{const m=new Map();all.forEach(x=>{const k=orgNorm(x.r[key])||'미입력';m.set(k,(m.get(k)||0)+1)});const a=[...m];a.sort(order||((p,q)=>q[1]-p[1]||p[0].localeCompare(q[0],'ko')));return a};
-  const bars=(rows,cls)=>{const mx=Math.max(1,...rows.map(r=>r[1]));return `<div class="hb${cls?' '+cls:''}">${rows.map(([k,v])=>`<div class="hbr"><span class="hbl" title="${esc(k)}">${esc(k)}</span><span class="hbt"><span class="hbs" style="width:${Math.max(v/mx*100,v?2:0)}%"><i class="s1" style="flex:1" data-tip="${esc(k)} · ${v}명 (${pct(v,all.length)}%)"></i></span></span><span class="hbv"><b>${v}</b>명</span></div>`).join('')}</div>`};
+  const un=a=>a.map(([k,v])=>[k,CV.one(v)]),mxA=a=>Math.max(1,...a.map(x=>x[1]));
   const LO=LISTS.assistants.cols.find(c=>c.k==='license').opts,ri=k=>k==='미입력'?999:(RANKS.indexOf(k)+1||500);
-  const byL=grp('license',(p,q)=>((LO.indexOf(p[0])+1)||99)-((LO.indexOf(q[0])+1)||99)),byR=grp('rank',(p,q)=>ri(p[0])-ri(q[0])||p[0].localeCompare(q[0],'ko')),byO=grp('org'),byRole=grp('role');
+  const byL=grp('license',(p,q)=>CV.LV.indexOf(q[0])-CV.LV.indexOf(p[0])),byR=grp('rank',(p,q)=>ri(p[0])-ri(q[0])||p[0].localeCompare(q[0],'ko')),byO=grp('org'),byRole=grp('role');
   const tile=(l,v,u,n,c)=>`<div class="sum${c?' '+c:''}"><span>${l}</span><b>${v}<small>${u}</small></b><em>${n}</em></div>`;
   const cn=id=>store.courses[id].name||id,multi=W.filter(w=>w.cs.length>1).length;
   const tbl=`<details class="xt"><summary>표로 보기 — 보조교관별 참여 기수 (${W.length}명)</summary><div class="tbl-wrap"><table class="xtab atab"><thead><tr><th>성명</th><th>소속</th><th>계급</th><th>자격</th><th>참여 기수</th><th>횟수</th></tr></thead><tbody>${W.sort((a,b)=>b.cs.length-a.cs.length||a.name.localeCompare(b.name,'ko')).map(w=>`<tr><th>${esc(w.name)}</th><td>${esc(w.org||'–')}</td><td>${esc(w.rank||'–')}</td><td>${esc([...w.lic].join(' · ')||'–')}</td><td>${w.cs.map(id=>esc(cn(id))).join(' · ')}</td><td><b>${w.cs.length}</b></td></tr>`).join('')}</tbody></table></div></details>`;
@@ -1055,10 +1077,10 @@ function asstView(){
   <div class="sumrow s4">${tile('투입 인원',all.length,'명',sel.length>1?`${sel.length}개 기수 합계(연인원)`:esc(cn(sel[0])),'main')}${tile('실인원',W.length,'명',multi?`${multi}명은 여러 기수에 참여`:'여러 기수 참여자 없음')}${tile('지도조종자',uniqLic('지도조종자'),'명',`실기평가조종자 ${uniqLic('실기평가조종자')}명 · 실인원 기준`)}${tile('교관 1명당 교육생',tr?(tr/all.length).toFixed(1):'–',tr?'명':'',tr?`교육생 ${tr}명 ÷ 보조교관 ${all.length}명`:'교육생 명단 없음')}</div>
   <h4 class="ah">기수별 보조교관 명단${EDIT?' <small>담당 업무 칸을 눌러 바로 고칩니다 · 고친 뒤 오른쪽 위 [저장]</small>':''}</h4>${roster}
   <div class="cgrid even">
-   <div class="cbox"><h4>자격별 <small>명단의 「자격」 칸</small></h4>${bars(byL,'lic')}</div>
-   <div class="cbox"><h4>계급별</h4>${bars(byR)}</div>
-   <div class="cbox" id="roleBox"><h4>담당 역할 <small>많은 순${byRole.length>8?' · 위 8개':''}</small></h4>${bars(byRole.slice(0,8),'org')}</div>
-   <div class="cbox"><h4>소속별 <small>${byO.length}곳 · 많은 순${byO.length>8?' · 위 8곳':''}</small></h4>${bars(byO.slice(0,8),'org')}</div>
+   <div class="cbox"><h4>자격별 <small>명단의 「자격」 칸</small></h4>${CV.split(un(byL),CV.LV,all.length)}</div>
+   <div class="cbox"><h4>계급별</h4>${CV.cols(un(byR),true)}</div>
+   <div class="cbox" id="roleBox"><h4>담당 역할 <small>점 하나 = 한 명 · 많은 순${byRole.length>8?' · 위 8개':''}</small></h4>${CV.dots(un(byRole.slice(0,8)),true)}</div>
+   <div class="cbox"><h4>소속별 <small>${byO.length}곳 · 많은 순${byO.length>8?' · 위 8곳':''}</small></h4>${CV.list(un(byO.slice(0,8)),mxA(byO),0,true)}</div>
   </div>${tbl}</section>`;
 }
 
@@ -1071,7 +1093,7 @@ function courseCard(id){
   const ri=k=>k==='미입력'?999:(RANKS.indexOf(k)+1||500),rk=[...m].sort((x,y)=>ri(x[0])-ri(y[0])||x[0].localeCompare(y[0],'ko'));
   return `<button class="ccard" data-act="go" data-route="c-${id}">${head}
    <div class="cbig"><b>${d}</b><span>명 수료 / 정원 ${cap||'미입력'}${cap?'명':''}</span><em>${cap?pct(d,cap)+'%':''}</em></div>
-   <div class="cstk" role="img" aria-label="수료 ${d}명, 미수료 ${f}명, 진행 중 ${pg}명">${d?`<i class="sd" style="width:${d/base*100}%"></i>`:''}${f?`<i class="sf" style="width:${f/base*100}%"></i>`:''}${pg?`<i class="sp" style="width:${pg/base*100}%"></i>`:''}</div>
+   ${CV.seats({n:L.length,d,f,p:pg},cap)||`<div class="cstk" role="img" aria-label="수료 ${d}명, 미수료 ${f}명, 진행 중 ${pg}명">${d?`<i class="sd" style="width:${d/base*100}%"></i>`:''}${f?`<i class="sf" style="width:${f/base*100}%"></i>`:''}${pg?`<i class="sp" style="width:${pg/base*100}%"></i>`:''}</div>`}
    <div class="cnote">등록 ${L.length}명${f?` · 미수료 ${f}명`:''}${pg?` · 진행 중 ${pg}명`:''} · 보조교관 ${nOf(c,'assistants')}명</div>
    ${rk.length?`<div class="crk">${rk.map(([k,o])=>`<span><i>${esc(k)}</i><b>${o[0]}</b>/${o[1]}</span>`).join('')}</div>`:'<div class="cnote">교육생 명단이 없습니다.</div>'}</button>`;
 }
@@ -1495,7 +1517,7 @@ document.addEventListener('input',onEdit);document.addEventListener('change',onE
 /* 대시보드 보조교관 현황에서 담당 업무 고치기(2026-12-27 사용자 요청): 그 기수의 [보조교관] 명단 「담당 역할」 칸이 바뀐다. 화면은 업무별 그래프만 새로 그려 쓰던 자리 · 펼친 칸을 그대로 둔다 */
 const onRole=e=>{const el=e.target,id=el.dataset&&el.dataset.arole;if(!id||!EDIT)return;const L=store.courses[id]&&store.courses[id].assistants,r=Array.isArray(L)&&L[+el.dataset.i];if(!r)return;
   const v=e.type==='change'?orgNorm(el.value):el.value;if((r.role||'')!==v){r.role=v;save('courses',id)}
-  if(e.type!=='change')return;el.value=v;el.title=v;const t=document.createElement('template');t.innerHTML=asstView();for(const q of ['roleBox','roleOpts']){const a=document.getElementById(q),b=t.content.getElementById(q);if(a&&b)a.replaceWith(b)}$('#nav').innerHTML=navHTML()};
+  if(e.type!=='change')return;el.value=v;el.title=v;const t=document.createElement('template');t.innerHTML=asstView();for(const q of ['roleBox','roleOpts']){const a=document.getElementById(q),b=t.content.getElementById(q);if(a&&b)a.replaceWith(b)}CV.seen();$('#nav').innerHTML=navHTML()};
 document.addEventListener('input',onRole);document.addEventListener('change',onRole);
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.dataset&&e.target.dataset.arole)e.target.blur()});
 // ---------- 명단 가져오기 (관리자) ----------
@@ -1577,7 +1599,7 @@ document.addEventListener('click',async e=>{
     case 'dashtab':dashTab=d.f;dashAll=false;render();break;
     case 'orgtidy':orgTidy();break;
     case 'orgall':{orgAll=!orgAll;const y=scrollY;render();scrollTo(0,y)}break;
-    case 'statf':{statF=d.f;const y=scrollY;render();scrollTo(0,y)}break;
+    case 'statf':{statF=d.f;CV.play=true;const y=scrollY;render();scrollTo(0,y)}break;
     case 'dashall':dashAll=!dashAll;render();if(!dashAll){const c=document.getElementById('alertsCard');if(c)c.scrollIntoView({block:'start'})}break;
     case 'toalerts':{const c=document.getElementById('alertsCard');if(c)c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}break;
     case 'toalbum':DAlbum.pick(d.id);location.hash='album';break;
