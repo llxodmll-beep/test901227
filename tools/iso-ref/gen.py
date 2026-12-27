@@ -720,7 +720,7 @@ g8("r-new4", "새 조각 ④", "새로 들어온 여덟 ④ — 저녁 배경 �
 @D.add
 def r_door(n, total):      # 2026-12-27 「실기평가표 해설」 28 · 34 · 42쪽에 새로 들어온 장면
     els = base(n, total, "08 문 개방 · 인계", "문 하나를 여는 장면 — 지키면 진입, 건너뛰면 폭발"); cw, ch, g = 553.3, 306, 20
-    c = [("firstin-v-door2-c1.mp4", "문 옆에서 준비"), ("firstin-v-door2-c2.mp4", "조금 열고 쏘고 닫기"), ("firstin-v-door2-c3.mp4", "건너뛰면 — 폭발"), ("firstin-v-door2-c4.mp4", "RIT 가 끌어낸다")]
+    c = [("firstin-v-door3-c1.mp4", "문 옆에서 준비"), ("firstin-v-door3-c2.mp4", "조금 열고 쏘고 닫기"), ("firstin-v-door3-c3.mp4", "건너뛰면 — 폭발"), ("firstin-v-door3-c4.mp4", "RIT 가 끌어낸다")]
     for i, (s, nm) in enumerate(c): els += vid("v", 110 + (i % 3) * (cw + g), 232 + (i // 3) * (ch + g), cw, ch, s, nm, i)
     [e.update(py=62) for e in els if e.get("vsrc")]
     els += pic("g", 110 + cw + g, 232 + ch + g, cw, ch, AP.t("firstin-s-drag.webp"), "끌어내 들것에 인계", fit="contain") + pic("g", 110 + 2 * (cw + g), 232 + ch + g, cw, ch, AP.t("iso/s-late-tank-e.png"), "후착 물탱크차", fit="contain")

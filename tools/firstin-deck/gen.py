@@ -1608,7 +1608,7 @@ SL.append(slide('scenario', els, '[시간] 2분 · 클릭 없음\n"오늘 따라
 def door_slide():
     """27쪽 바로 뒤(2026-12-26 사용자 요청 「들어갈때 구체적 지시 예로 도어엔트리 … 하지 않을때 폭발 · 대원부상 → RIT」): 입체로 지은 현관문 단면 영상 네 토막(cut/r30_door.py · town/door3d.py)"""
     LONG = {1: 3.9, 2: 10.8, 3: 5.4, 4: 9.2}
-    v = lambda n, **k: img('v-door2-%s.jpg' % n, 0, 0, 1456, 1080, vsrc='media/firstin-v-door2-%s.mp4' % n, **k)
+    v = lambda n, **k: img('v-door3-%s.jpg' % n, 0, 0, 1456, 1080, vsrc='media/firstin-v-door3-%s.mp4' % n, **k)
     e = [v('l0', anim='none', exit=2)]
     for k in (1, 2, 3, 4):
         x = dict(step=k) if k == 4 else dict(step=k, exit=k + 1)
