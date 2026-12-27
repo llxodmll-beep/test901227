@@ -50,7 +50,8 @@ def helm(im, name, log=None):      # im: BGR
         T = out[Y:Y + hh, X:X + w]; near = np.hypot(xx - (H[2] - q0) * z, yy - (H[3] - r0) * z) < H[4] * z * 1.6; keep = (m == 0) & near
         P = cv2.inpaint(T.clip(0, 255).astype(np.uint8), cv2.dilate(m, np.ones((5, 5) if z > .6 else (3, 3))), 3, cv2.INPAINT_TELEA).astype(np.float32)      # 옛 헬멧을 지우고
         if H[0] in 'FS': al = g_(m.astype(np.float32), .7)[..., None]; P = T * (1 - al) + (h * dk + of) * al      # 얼굴이 보이는 자세는 낮 장면의 얼굴까지 함께 옮긴다
-        out[Y:Y + hh, X:X + w] = acts2.put(P, H[0], col or 'black', (H[2] - q0) * z, (H[3] - r0) * z, H[5] * z, H[6], H[7], dk).clip(0, 255); done.append((cx, cy))      # 새 헬멧을 얹는다
+        out[Y:Y + hh, X:X + w] = acts2.put(P, H[0], 'teal' if col == 'red' else col or 'black',      # 지휘팀장(상급지휘관)도 청록(2026-12-28)
+            (H[2] - q0) * z, (H[3] - r0) * z, H[5] * z, H[6], H[7], dk).clip(0, 255); done.append((cx, cy))      # 새 헬멧을 얹는다
         if log is not None: log.append((round(vv, 2), k, col or 'black', int(cx), int(cy)))
     if log is not None: log.append(('차', round(v, 2), '크기', round(float(z0), 3), '색', [round(float(i), 2) for i in dk]))
     return out.clip(0, 255).astype(np.uint8), len(done)
