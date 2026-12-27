@@ -608,7 +608,7 @@ def spot(tag, **k):
 def monitor(x, y, w=170, live=False, **k):
     """드론 영상송출장비(모니터 + 받침대) — 화면에 360도 영상이 나온다. x · y = 받침대 발 가운데(예전 그림 px)"""
     h = w * 400 / 324.0
-    return oimg('s-monl.webp' if live else 's-mon.webp', x - w / 2, y - h, w, h, **k)
+    return oimg('s-monl.webp' if live else 's-mon-c.webp', x - w / 2, y - h, w, h, **k)
 
 
 # ── 단면 확대 그림(cutz) 안의 자리: 원래 그림 px → 확대 그림 px (tools/firstin-deck/cut/cutz.py 와 같은 값) ──
@@ -910,7 +910,7 @@ def _plates_move(shot, n):
                 + [rear(*G1, step=0, exit=5), rear(*G2, step=0, exit=5)]
                 + otag(1128, 1040, '드론 조종자', TEAL, side='r', step=1, delay=1.7, exit=2) + otag(1251, 78, '옥상 구조대상자 1명', OR, step=1, delay=LT + .8, exit=2)
                 + [orb, oimg('s-hover.webp', 756.25, 0, 300, 187.5, step=1, delay=13.25, dur=.3, exit=2), oimg('s-cone-roof.webp', 731.25, 0, 1137.5, 1075, step=1, delay=LT - .4, dur=.7, exit=2)] + spot('entry', step=2, dur=.4)[1:]
-                + [monitor(1400, 972, step=1, delay=.3, dur=.3)] + lens('s-view360.webp', 960, 40, 470, 316, '드론 영상 — 360도 · 옥상층', to=pp(1478 / 19.2, 768 / 10.8), step=1, delay=.3, exit=2)
+                + [monitor(1400, 972, step=1, delay=.3, dur=.3)] + lens('s-view360-b.webp', 886, 34, 552, 371, '드론 영상 — 360도 · 옥상층', to=pp(1478 / 19.2, 768 / 10.8), step=1, delay=.3, exit=2)
                 + [oimg('s-debris.webp', 850, 368, 420, 560, step=2, delay=.5, dur=.1)] + otag(1010, 560, '낙하물 — 외장재 · 유리', RED_, side='l', step=2, delay=.2, exit=3)
                 + ptag(66.6, 41, '연소 확대 징후', OR, side='r', step=2, delay=1.6, exit=3)
                 + [oimg('s-debris.webp', 862, 366, 420, 560, step=3, delay=1.4, dur=.1)] + dilemma(3)
@@ -1262,8 +1262,8 @@ SL.append(slide('ask', bleed('cmd', (56, 32, 884, 1016)) + head('도입', '평�
 
 # 진행 순서
 AG = [('1부', '평가 방법', '어떻게 평가받는가', '12분'), ('2부', '평가 세부지표', '5항목 · 100점 · 13지표 · ★4', '13분'),
-      ('3부', '표준 해설 ① ②', '출동중 상황관리 · 지휘권 확립', '24분'), ('', '쉬는 시간', '', '10분'),
-      ('3부', '표준 해설 ③ ④ ⑤', '대응활동 · 의사소통, 지휘권 이양 · 질의응답', '52분'), ('', '핵심 정리', '', '4분')]
+      ('3부', '표준 해설 ① ②', '출동중 상황관리 · 지휘권 확립', '26분'), ('', '쉬는 시간', '', '10분'),
+      ('3부', '표준 해설 ③ ④ ⑤', '대응활동 · 의사소통, 지휘권 이양 · 질의응답', '50분'), ('', '핵심 정리', '', '4분')]
 els = [img('g-enroute-f-g.jpg', 0, 0, 1920, 1080, fit='cover', kb='zoom-in', kbSpeed=.5, kbAmt=.4), S(0, 0, 1920, 1080, 'rgba(9,14,29,.80)', shape='rect', radius=0, anim='none')] + head('도입', '오늘의 진행 순서', '120분 · 강의')
 # 이야기판: 부마다 실제 장면 그림이 한 장씩 넘어오며 펼쳐지고, 아래 띠가 120분을 길이로 보여 준다(2026-12-25 사용자 요청 "레퍼런스 중 제격인 것으로")
 AGP = [('g-evalroom3.jpg', 14, 60, 1.0), ('g-evalroom3.jpg', 92, 40, 1.15), ('g-street-w-f.jpg', 62, 70, 1.3), ('g-after-f.jpg', 92, 96, 1.5), ('g-cutz2-n.jpg', 38, 30, 1.25), ('g-handover2.jpg', 84, 92, 1.5)]
@@ -1280,7 +1280,7 @@ for k, (p, a, b, m) in enumerate(AG):
     els.append(T(x + 18, 506, w - 28, 44, AGT[k][0], 29, '#FFFFFF', 800, ls=-0.05, **kw))
     els.append(T(x + 18, 552, w - 28, 76, AGT[k][1], 25, '#C9D3E6', 600, lh=1.42, ls=-0.03, **kw))
     els.append(T(x + 18, 634, w - 34, 60, '<span data-count="%s">%s</span><span style="font-size:27px">분</span>' % (m[:-1], m[:-1]), 48, '#FF9A4D', 800, 'right', lh=1.15, **kw))
-SEG = [('도입', 5, '#5C7CA8'), ('1부', 12, '#5C8FD6'), ('2부', 13, '#5C8FD6'), ('3부 ① ②', 24, OR), ('쉼', 10, '#6B7690'), ('3부 ③ ④ ⑤', 52, OR), ('', 4, '#2FA4B0')]
+SEG = [('도입', 5, '#5C7CA8'), ('1부', 12, '#5C8FD6'), ('2부', 13, '#5C8FD6'), ('3부 ① ②', 26, OR), ('쉼', 10, '#6B7690'), ('3부 ③ ④ ⑤', 50, OR), ('', 4, '#2FA4B0')]
 x, acc = 96.0, 0
 els.append(S(96, 776, 1728, 64, 'rgba(255,255,255,.12)', shape='rect', radius=0, anim='fade'))
 for k, (a, n, col) in enumerate(SEG):
@@ -1288,10 +1288,10 @@ for k, (a, n, col) in enumerate(SEG):
     els.append(S(round(x, 1), 776, round(w - 4, 1), 64, col, a if n > 5 else '', 26, '#FFFFFF', shape='rect', radius=0, anim='wipe', ease='linear', dur=round(n / 120. * 2.4 + .05, 2), delay=d))
     if n <= 5: els.append(T(round(x - 20, 1), 738, round(w + 40, 1), 36, a or '정리', 24, '#D3DCEC', 700, 'center', anim='fade', delay=d))
     x += w; acc += n
-for t_ in (0, 30, 54, 64, 116):
+for t_ in (0, 30, 56, 66, 116):
     els.append(T(96 + 1728 * t_ / 120. - (0 if t_ == 0 else 60), 848, 120, 36, '%d분' % t_, 24, '#A9B7D0', 700, 'left' if t_ == 0 else 'center', anim='fade', delay=round(2.3 + t_ / 120. * 2.4, 2)))
 els.append(T(96, 926, 1728, 56, '3부가 본론 — ' + HL('한 화재 현장') + '을 출동부터 지휘권 이양까지 끝까지 따라갑니다', 36, '#FFFFFF', 800, 'center', ls=-0.02, anim='chars', delay=4.6))
-SL.append(slide('agenda', els, '[시간] 2분 · 클릭 없음(장이 열리면 그림 카드 여섯 장이 차례로 넘어오고, 아래 띠가 120분을 길이로 채운다 — 약 6초)\n도입 5분 + 1부 12분 + 2부 13분 + 3부 앞 24분 + 쉬는 시간 10분 + 3부 뒤 52분 + 정리 4분 = 120분.\n쉬는 시간 10분은 교육 운영에 맞춰 넣은 가정이다 — 필요 없으면 이 줄과 쉬는 시간 장을 빼고 3부 시간을 늘린다.\n"3부가 오늘의 본론입니다. 한 현장을 처음부터 끝까지 따라갑니다."', '2분', '도입'))
+SL.append(slide('agenda', els, '[시간] 2분 · 클릭 없음(장이 열리면 그림 카드 여섯 장이 차례로 넘어오고, 아래 띠가 120분을 길이로 채운다 — 약 6초)\n도입 5분 + 1부 12분 + 2부 13분 + 3부 앞 26분 + 쉬는 시간 10분 + 3부 뒤 50분 + 정리 4분 = 120분.\n쉬는 시간 10분은 교육 운영에 맞춰 넣은 가정이다 — 필요 없으면 이 줄과 쉬는 시간 장을 빼고 3부 시간을 늘린다.\n"3부가 오늘의 본론입니다. 한 현장을 처음부터 끝까지 따라갑니다."', '2분', '도입'))
 
 # ── 1부 평가 방법 ──
 SEC1 = '1부 평가 방법'
@@ -1314,7 +1314,7 @@ def p1list():
 
 
 SL.append(slide('p1', bleed('arrive', (56, 296, 900, 482)) + [*ptitle('1부', 240, '선착대장 자격인증,', '어떻게 ' + HL('평가받는가'), 88)] + p1list(),
-                '[시간] 30초 · 클릭 없음\n"먼저 평가가 어떻게 진행되는지 짧게 봅니다."', '1분', SEC1, tr='zoom'))
+                '[시간] 1분 · 클릭 없음\n"먼저 평가가 어떻게 진행되는지 짧게 봅니다."', '1분', SEC1, tr='zoom'))
 
 els = lhead('1부 평가 방법', '선착대장은 가장 먼저 도착한 지휘관이다', 'arrive', city=True)
 els += ftag(76.8, 74.8, '선착대장', w=190, delay=.6) + ftag(59, 74, '가장 먼저 도착한 출동대', '#3A4A63', w=330, delay=.8)
@@ -1437,7 +1437,7 @@ SEC2 = '2부 평가 세부지표'
 SL.append(slide('p2', [plate('cmd-w-f', kb='zoom-in')] + [S(56, 772, 1060, 262, 'rgba(255,255,255,.95)', shape='round', radius=16, stroke=LINE, sw=2, anim='rise'),   # 주택가 그림 위라 글 뒤에 흰 받침
                        T(96, 796, 400, 50, '2부', 36, OR, 800, anim='fade'), T(96, 846, 1000, 84, '실기평가표, 숫자 넷으로 읽는다', 62, INK, 800, ls=-0.03),
                        T(96, 950, 1000, 50, '평가항목 5개 · 100점 만점 · 지표 13개 · 주요행동지표 4개', 32, SUB, 600, delay=0.3)],
-                '[시간] 30초 · 클릭 없음\n"이제 평가표 자체를 봅니다. 숫자 네 개만 기억하면 됩니다."', '1분', SEC2, tr='zoom'))
+                '[시간] 1분 · 클릭 없음\n"이제 평가표 자체를 봅니다. 숫자 네 개만 기억하면 됩니다."', '1분', SEC2, tr='zoom'))
 
 els = head('2부 평가 세부지표', '5 · 100 · 13 · 4 — 평가표의 뼈대', '칸이 밝을수록 배점이 크다')
 N4 = [('5', '개', '평가항목', INK), ('100', '점', '만점 · 합격선 70점', INK), ('13', '개', '행동지표', INK), ('4', '개', '★ 주요행동지표', OR)]
@@ -1580,7 +1580,7 @@ SL.append(slide('tier', els, '[시간] 2분 · 클릭 4번\n(클릭) 10점 지�
 SEC3 = '3부 표준 해설'
 SL.append(slide('p3', bleed('entry', (56, 266, 900, 500)) + [*ptitle('3부', 300, '실기 평가표 표준 해설', '한 현장을 ' + HL('끝까지'), 76),
                        T(96, 630, 860, 160, '화면 왼쪽은 가상 화재 현장, 오른쪽은 실기평가표.<br>지표마다 멈추고 → 핵심 단어 → 해설 순서로 갑니다.', 32, SUB, 600, lh=1.5, delay=0.3)],
-                '[시간] 30초 · 클릭 없음\n"이제 본론입니다. 한 현장을 출동부터 지휘권 이양까지 따라갑니다."', '1분', SEC3, tr='zoom'))
+                '[시간] 1분 · 클릭 없음\n"이제 본론입니다. 한 현장을 출동부터 지휘권 이양까지 따라갑니다."', '1분', SEC3, tr='zoom'))
 
 # 오늘의 현장
 els = [splate('arrive'), ambul(519, 835)] + tagat(388, 694, '구급차', OR) + ptag(59, 70, '펌프차', OR) + ptag(86, 57, '물탱크차', OR) + ptag(77, 73.5, '현장지휘관(나)', TEAL) + ptag(64.8, 38, '3층 발화', '#C8452C') + ptag(64.8, 25, '4층 구조대상자', INK) + [
@@ -1588,7 +1588,7 @@ els = [splate('arrive'), ambul(519, 835)] + tagat(388, 694, '구급차', OR) + p
        T(72, 42, 860, 56, '오늘의 현장 — 4층 빌라, 3층에서 불이 났다', 38, '#FFFFFF', 800, ls=-0.03, anim='mask', delay=.3),
        S(PXL, 24, PWD, 1032, NAVY, shape='round', radius=14, stroke='rgba(255,255,255,.16)', sw=2, anim='none'),
        T(PXL + 28, 46, 380, 44, '가상 시나리오', 30, '#7ADCE6', 800, anim='none')]
-SCN = [('건물', '빌라(다세대주택) 4층<br>3층에서 발화'), ('구조대상자', '4층 창가 1명<br>옥상 1명(드론으로 발견)'), ('선착대', '펌프차 1 · 물탱크차 1 · 구급차 1'), ('후착대', '펌프차 1<br>이어서 구조 · 지휘팀'), ('나', '선착대장 = 펌프차장')]
+SCN = [('건물', '빌라(다세대주택) 4층<br>3층에서 발화'), ('구조대상자', '4층 창가 1명<br>옥상 1명(드론으로 발견)'), ('선착대', '펌프차 1 · 물탱크차 1 · 구급차 1'), ('후착대', '펌프차 1 · 물탱크차 1<br>이어서 구조 · 지휘팀'), ('나', '선착대장 = 펌프차장')]
 y = 112
 for k, (a, b) in enumerate(SCN):
     els.append(T(PXL + 28, y, 380, 36, a, 24, '#FF9A4D', 800, anim='fade', delay=round(.4 + 0.2 * k, 2)))
@@ -1972,7 +1972,7 @@ assert len(ids) == len(set(ids)), 'dup slide id'
 # 깨진 뒷모습 조각과 등판 「119」만 있던 상황실 그림을 고친 판으로(2026-12-26 사용자 요청, tools/iso-ref/clean.py · evalback.py) — 판 비율 · 발 자리가 같아 주소만 바꾼다
 FIXED = {'media/firstin-g-enroute3-d.jpg': 'media/firstin-g-enroute3-e.jpg', 'media/firstin-s-ffs3-d.png': 'media/iso/s-back-ff-cd.png', 'media/firstin-s-rb0-d.png': 'media/iso/s-back-rit-cd.png', 'media/firstin-s-cmdr2-d.png': 'media/firstin-s-cmdr-hd2-d.webp',
          'media/firstin-s-tank-c-dl.png': 'media/firstin-s-tank-e-dl.png', 'media/firstin-s-pump-c-dl.png': 'media/firstin-s-pump-e-dl.png', 'media/firstin-s-lz2-d.png': 'media/iso/s-lz-ed.png', 'media/firstin-g-control2.jpg': 'media/firstin-g-control3.jpg',
-         'media/firstin-s-lz4-d.png': 'media/firstin-s-lz5-d.png', 'media/firstin-s-monl.webp': 'media/firstin-s-monl-b.webp', 'media/firstin-s-monl3.webp': 'media/firstin-s-monl3-b.webp'}
+         'media/firstin-s-lz4-d.png': 'media/firstin-s-lz5-d.png', 'media/firstin-s-monl.webp': 'media/firstin-s-monl-c.webp', 'media/firstin-s-monl3.webp': 'media/firstin-s-monl3-c.webp'}
 for _s in deck['slides']:
     for _e in _s['els']:
         if _e.get('src') in FIXED: _e['src'] = FIXED[_e['src']]
