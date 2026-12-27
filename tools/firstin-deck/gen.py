@@ -1601,7 +1601,7 @@ SL.append(slide('scenario', els, '[시간] 2분 · 클릭 없음\n"오늘 따라
 def door_slide():
     """27쪽 바로 뒤(2026-12-26 사용자 요청 「들어갈때 구체적 지시 예로 도어엔트리 … 하지 않을때 폭발 · 대원부상 → RIT」): 입체로 지은 현관문 단면 영상 네 토막(cut/r30_door.py · town/door3d.py)"""
     LONG = {1: 3.9, 2: 10.8, 3: 5.4, 4: 9.2}
-    v = lambda n, **k: img('v-door-%s.jpg' % n, 0, 0, 1456, 1080, vsrc='media/firstin-v-door-%s.mp4' % n, **k)
+    v = lambda n, **k: img('v-door2-%s.jpg' % n, 0, 0, 1456, 1080, vsrc='media/firstin-v-door2-%s.mp4' % n, **k)
     e = [v('l0', anim='none', exit=2)]
     for k in (1, 2, 3, 4):
         x = dict(step=k) if k == 4 else dict(step=k, exit=k + 1)
@@ -2000,11 +2000,11 @@ for _i, _s in enumerate(deck['slides']):
             _m = re.match(r'media/firstin-g-((?:entry|rescue|handover2|cmd)-n-i|cmd-w-f-i|cutz2-n-h)-(c6|c7|c9|c10)\.jpg$', str(_e.get('src', '')))
             _n = _m and 'media/firstin-g-%s-%s.jpg' % (_m.group(1), {'c9': 'c11', 'c6': 'c11', 'c10': 'c12', 'c7': 'c12'}[_m.group(2)])
             if _n and _s['id'] not in ('flow', 'keep3') and os.path.exists(os.path.join(ROOT, 'taestep', _n)): _e['src'] = _n
-# 단면 속 네 집(2026-12-26 사용자 요청): c6 → c13, c11 → c14, c12 → c15(cut/r26_rooms.py)
+# 단면 속 네 집(2026-12-26 사용자 요청): c6 → c16, c11 → c17, c12 → c15(cut/r26_rooms.py)
 for _s in deck['slides']:
     for _e in _s['els']:
         _m = re.match(r'(media/firstin-g-cutz2-n-h-)(c6|c11|c12)\.jpg$', str(_e.get('src', '')))
-        if _m: _e['src'] = _m.group(1) + {'c6': 'c13', 'c11': 'c14', 'c12': 'c15'}[_m.group(2)] + '.jpg'
+        if _m: _e['src'] = _m.group(1) + {'c6': 'c16', 'c11': 'c17', 'c12': 'c15'}[_m.group(2)] + '.jpg'
         if _e.get('src') == 'media/firstin-g-request2-nw-h-c9.jpg': _e['src'] = 'media/firstin-g-request3-nw-h-c9.jpg'      # 사다리차는 따로 달려 들어온다(cut/r28_keep.py)
 # 20 → 21쪽(2026-12-26 사용자 요청 「뭔가 자연스럽지 않게 넘어가」): 도착한 마지막 화면이 그대로 이어져 해설 자리로 옮겨 간다 — 같은 id 의 그림 · 오른쪽 판 · 제목 · 표시가 이어 움직인다(장 넘김 morph).
 # 배경 firstin-g-arrend-b.jpg = 도착 영상(firstin-v-follow-arr*.mp4)의 마지막 장. 영상을 바꾸면 다시 뽑고(ffmpeg -sseof -0.05 -i 영상 -frames:v 1 -q:v 3), 카드 뒤에 비치는 「물탱크차」 표시는 이름표 없는 원래 장면으로 덮는다
@@ -2058,7 +2058,7 @@ for _s in SL:
 _SILVER = {'%s.webp' % n: '%s-v.webp' % n for n in ('en24', 'en24-d', 're24', 're24-d', 'rerun24', 'rescue-in2', 'retalk3', 'atkcrew')}
 _SILVER.update({'en12s.webp': 'en24s-v.webp', 'en12s-d.webp': 'en24s-d-v.webp', 're12s.webp': 're24s-v.webp', 're12s-d.webp': 're24s-d-v.webp', 'team.png': 'team2.png', 'team-d.png': 'team-d2.png', 'lens-atk-b.webp': 'lens-atk-v.webp', 'lens-ladder.jpg': 'lens-ladder3.jpg'})
 # 구조대원 헬멧 = 소방 레퍼런스 150쪽(2026-12-26 사용자 요청, cut/r23_helmet.py)
-_SILVER.update({k: v.replace('-v.webp', '-h.webp') for k, v in _SILVER.items() if k.startswith(('re', 'rescue'))}); _SILVER['aid24.webp'] = 'aid24-h.webp'
+_SILVER.update({k: v.replace('-v.webp', '-h.webp') for k, v in _SILVER.items() if k.startswith(('re', 'rescue'))}); _SILVER['aid24.webp'] = 'aid24-h.webp'; _SILVER['en24-d.webp'] = 'en24-d-w.webp'      # 팔 사이 흰 틈을 메운 판(cut/r33_gap.py)
 for _s in deck['slides']:
     for e in _s['els']:
         _f = str(e.get('src', '')).split('media/firstin-s-')[-1]
