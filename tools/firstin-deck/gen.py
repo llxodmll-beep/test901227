@@ -1046,7 +1046,7 @@ MVNOTE = dict(
        'risk-b': '40쪽에서 B 상자를 누르면 오는 장(숨긴 장). 방수조가 전기차에 물을 뿌려 불길이 줄어드는 동안 3층 불이 4층 창으로 올라간다. 클릭 1 = 질식소화덮개를 씌우는 확대 화면, 클릭 2 = 이동식 소화수조를 세우고 물을 채우는 확대 화면, 클릭 3 = 얻은 것 · 치른 값, 클릭 4 = 덧붙일 명령. 한 번 더 넘기면 40쪽 마지막 화면으로 돌아간다. [근거] 순서와 장비 생김새는 2024 계양구 긴급구조종합훈련 드론 영상(드론 교안 9쪽 영상 24~31초)을 따랐다 — 회색 덮개를 씌운 채 대원들이 검은 팔각 수조를 들어 차 둘레로 내려놓는다. 물 → 덮개 → 수조로 이어지는 흐름은 YTN 2024-08-08 소방 훈련 보도(https://www.ytn.co.kr/_ln/0103_202408082322041845)와도 같다. 실물 수조 옆면은 흰 새매와 「인천소방」이고, 그림은 새매와 빨간 「119」로 그렸다. [확인 필요] 물 높이 · 필요 인원, 좁은 골목에서 수조를 놓을 수 있는지는 소방청 · 국립소방연구원 대응 지침 원문으로 확인하지 못했다. 덮개와 수조는 배터리 반응을 바로 끝내지 못할 수 있어 화면에 「진화」라고 쓰지 않았다. 이 전개는 교육용 가정이다. 전기차 배터리 화재는 물로 한 번에 꺼지지 않을 수 있어 화면에는 「억제」라고 적었다.'},
     radio='클릭 1에 현장지휘관과 문 앞 진압대원 2명이 호출 → 응답 → 송신 → 복창을 차례로 주고받는다(약 6초, 말은 교육용 예시). 클릭 3에 4층에서 우선순위보고(빨강 점)가 날아온다.',
     safety='클릭 1에 건물 안(단면) — 4층 구조대원과 구조대상자(밝은 곳), 3층 진압조. 클릭 2에 밖에서 복식사다리를 3층 창에 걸어 비상탈출로를 하나 더 만들고, 구조대원 2명(RIT)이 그 앞에 대기한다. 클릭 3에 다시 안 — 대원 4명이 계단으로 내려온 뒤(긴급탈출) 밖의 집결지 그림으로 넘어간다. 이어서 구조대원 2명이 구조대상자(민간)를 들것에 태워 주출입구로 들고 나오고, 마중 나온 구급대원 2명이 들것째 넘겨받아 임시의료소로 옮긴다 — 구조대상자를 다시 옮겨 싣지 않는다. 단면은 설명용 가상 구조다.\n긴급탈출 숫자(현장지휘론): "긴급탈출" 5회 반복, 사이렌 5초 취명 · 3초 간격, 1차 전파 뒤 2분 안에 2차 전파, 2차 뒤 5분 안에 인원점검.',
-    handover='클릭 1에 지휘차가 달려 들어온 뒤 인수인계 그림으로 넘어간다. 지휘권을 받는 상급지휘관(지휘팀장)은 빨간 헬멧을 쓴 사람이다.',
+    handover='클릭 1에 지휘차가 달려 들어온 뒤 인수인계 그림으로 넘어간다. 두 사람 모두 지휘관이라 청록 헬멧이다. 팔을 뻗어 설명하는 왼쪽이 현장지휘관, 지휘차 앞에서 등을 보이고 듣는 오른쪽이 지휘권을 받는 상급지휘관(지휘팀장)이다.',
     qa='왼쪽 칸 = 선착대장 혼자(무전기), 오른쪽 칸 = 평가관 3명. 벽으로 나뉘어 서로 얼굴을 보지 않는다(상호 블라인드). 평가실의 실제 모습은 운영기관마다 다를 수 있다.')
 
 
@@ -2258,7 +2258,12 @@ for _q in SL:      # 화살표로 나눈 핵심 띠: 세로 읽기에서 「핵�
         for z in _q['els']:
             if '자격인증' == z.get('html', z.get('text', '')): z['rk'] = 800
 # 지휘관 헬멧은 어느 쪽에서나 청록(18쪽 「보는 법」과 같게 · 2026-12-28, cut/r52_teal.py), 51쪽 평가실 바깥은 밤 배경색(cut/r53_evalnight.py) — 모든 처리가 끝난 뒤 주소만 바꾼다
-TEAL = {'media/firstin-s-cmdr-act2-d.webp': 'media/firstin-s-cmdr-act3-d.webp', 'media/firstin-s-cmdr-hd2-d.webp': 'media/firstin-s-cmdr-hd3-d.webp', 'media/firstin-s-cmdr-listen3.webp': 'media/firstin-s-cmdr-listen4.webp', 'media/firstin-s-lens-atk-v.webp': 'media/firstin-s-lens-atk-w.webp'}
+TEAL = {'media/firstin-s-cmdr-act2-d.webp': 'media/firstin-s-cmdr-act3-d.webp', 'media/firstin-s-cmdr-hd2-d.webp': 'media/firstin-s-cmdr-hd3-d.webp', 'media/firstin-s-cmdr-listen3.webp': 'media/firstin-s-cmdr-listen4.webp', 'media/firstin-s-lens-atk-v.webp': 'media/firstin-s-lens-atk-w.webp',
+        # 지휘팀장(상급지휘관)도 지휘관이라 청록 (2026-12-28 사용자 승인, cut/r54_chief.py)
+        'media/firstin-g-handover2-n-i-c13h.jpg': 'media/firstin-g-handover2-n-i-c13t.jpg',
+        'media/firstin-g-handover2-n-i-c14h.jpg': 'media/firstin-g-handover2-n-i-c14t.jpg',
+        'media/firstin-g-handover2-i-c9h.jpg': 'media/firstin-g-handover2-i-c9t.jpg',
+        'media/firstin-s-lit-hand-v.webp': 'media/firstin-s-lit-hand-w.webp'}
 for _q in deck['slides']:
     for z in _q['els']:
         z.update({q: TEAL[z[q]] for q in ('src', 'poster') if z.get(q) in TEAL})
