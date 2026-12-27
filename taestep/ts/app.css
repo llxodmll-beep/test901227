@@ -1233,3 +1233,4 @@ body.play.rd-on .ob-tip svg { width: 26px; height: 13px; }
 .play-read .rd-l.go { flex: 1 1 100%; min-height: 48px; padding: 11px 14px; border: 1px solid rgba(221, 221, 219, .45); border-radius: 8px; background: #232425; color: #fff; font-size: 17px; font-weight: 700; cursor: pointer; }
 .play-read .rd-l.go::after { content: '›'; float: right; color: #F0863A; font-weight: 800; }
 .play-read .rd-l.go:active { background: #F8F8F6; color: #121314; }
+@media (max-width: 375px) { .play-read .rd-list { padding-left: 11px; padding-right: 11px; } .play-read .rd-l.b { font-size: 18px; } } /* 폭이 좁은 휴대폰: 옆 여백 · 굵은 글을 조금 줄여 한 줄에 더 담는다 */
