@@ -558,11 +558,11 @@ T8 = "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-re
 def cells(g): return [(AP.t(s), nm, {}) for s, nm in g]
 def org(*gs): return T8 + " · ".join("%s = %s" % (nm, s) for g in gs for s, nm in g)
 def g8(sid, k, title, g, cols, band, more="", **kw): D.add(grid(sid, "08 " + k, title, cells(g), cols, band, org(g) + ("\n" + more if more else ""), **kw))
-D.add(section("sec-r", "08", "평가실 · 저녁 · 움직임", "평가실 두 칸 — 평가받는 사람과 평가관<br>주택가 낮 · 저녁, 운전실 시점, 움직이는 조각", M + "evalroom2-b.jpg", fit="contain"))
+D.add(section("sec-r", "08", "평가실 · 저녁 · 움직임", "평가실 두 칸 — 평가받는 사람과 평가관<br>주택가 낮 · 저녁, 운전실 시점, 움직이는 조각", AP.t("firstin-g-evalroom3.jpg"), fit="contain"))
 @D.add
 def r_room(n, total):
     els = base(n, total, "08 평가실", "평가실은 두 칸이다 — 벽 하나로 평가받는 사람과 평가관을 나눈다")
-    els += [D.S("im", 110, 232, 1080, 640, WHITE, radius=18, stroke=LINE, sw=2), D.I("im", 120, 242, 1060, 596, M + "evalroom2-b.jpg", fit="cover", radius=10, anim="zoom", dur=0.6)]
+    els += [D.S("im", 110, 232, 1080, 640, WHITE, radius=18, stroke=LINE, sw=2), D.I("im", 120, 242, 1060, 596, AP.t("firstin-g-evalroom3.jpg"), fit="cover", radius=10, anim="zoom", dur=0.6)]
     rows = [("왼쪽 칸", ORG, "평가받는 사람", "혼자 서서 무전기로 지휘한다.<br>큰 화면 · 마이크 · 상황판 · 펜"),
             ("오른쪽 칸", NAVY, "평가관 3명", "나란히 앉아 기록한다.<br>화면 3대 · 기록판 3개"),
             ("가운데", TEAL, "벽", "서로 얼굴을 보지 않는다.<br>목소리로만 묻고 답한다")]
@@ -571,12 +571,12 @@ def r_room(n, total):
         els += [D.S("rc", 1220, y, 590, 206, WHITE, radius=18, stroke=LINE, sw=2, step=i, anim="rise"), D.tag("rt", 1246, y + 24, 150, tg, fill=col, step=i, anim="rise"),
                 D.T("rh", 1414, y + 16, 380, 56, h, fs=34, color=NAVY, weight=800, valign="middle", lh=1.2, step=i, anim="rise"), D.T("rb", 1246, y + 86, 544, 104, b, fs=28, color=INK, lh=1.4, step=i, anim="fade")]
     els += D.band("b", "평가 장면을 새로 그릴 때는 이 두 칸을 그대로 쓴다 — 사람 수와 벽을 바꾸지 않는다", 3)
-    return D.slide("r-room", els, D.light_bg(n), "[클릭 1 · 2] 오른쪽 칸 · 벽 [클릭 3] 결론.\n[그림] media/iso/evalroom2-b.jpg(3344×1882) — 「실기평가표 해설」의 질의응답 장에 쓴 firstin-g-evalroom2.jpg 에 등판 「소방」을 얹은 판(tools/iso-ref/evalback.py).\n[용어] 그 교안에서 왼쪽은 「선착대장 — 혼자」, 오른쪽은 「평가관 3명 — 다른 칸」이다. 벽으로 나눠 서로 얼굴을 보지 않는다(상호 블라인드)는 것도 그 교안의 노트에서 옮겼다.\n[복장] 등판은 「소방 119」 — 큰 119 위에 작은 소방(기준 사진과 같은 배치).\n[확인 필요] 실제 평가실의 모습 · 평가관 자리는 운영기관마다 다를 수 있다(교육용 그림).")
+    return D.slide("r-room", els, D.light_bg(n), "[클릭 1 · 2] 오른쪽 칸 · 벽 [클릭 3] 결론.\n[그림] media/firstin-g-evalroom3.jpg(3344×1882) — 「실기평가표 해설」이 지금 쓰는 판(2026-12-27 대조).\n[지난 판] iso/evalroom2-b.jpg.\n[용어] 그 교안에서 왼쪽은 「선착대장 — 혼자」, 오른쪽은 「평가관 3명 — 다른 칸」이다. 벽으로 나눠 서로 얼굴을 보지 않는다(상호 블라인드)는 것도 그 교안의 노트에서 옮겼다.\n[복장] 등판은 「소방 119」 — 큰 119 위에 작은 소방(기준 사진과 같은 배치).\n[확인 필요] 실제 평가실의 모습 · 평가관 자리는 운영기관마다 다를 수 있다(교육용 그림).")
 _rooms = grid("r-rooms", "08 실내 배경", "실내 여섯 컷 — 평가실 · 훈련실 · 상황실 · 병원",
     [(M + "t-qa.jpg", "평가실 한 칸 · 낮 화면", {}), (M + "t-qa-d.jpg", "평가실 한 칸 · 저녁 화면", {}), (M + "t-xvr-room.jpg", "XVR 훈련실", {}),
-     (M + "control2-b.jpg", "119종합상황실", {}), (M + "mci-hospital-soft.webp", "병원 응급실 앞", {}), (AP.t("firstin-v-judges.mp4", "mp4")[:-4] + "-p.jpg", "영상 · 평가관 세 명", {})], 3,
+     (AP.t("firstin-g-control3.jpg"), "119종합상황실", {}), (M + "mci-hospital-soft.webp", "병원 응급실 앞", {}), (AP.t("firstin-v-judges.mp4", "mp4")[:-4] + "-p.jpg", "영상 · 평가관 세 명", {})], 3,
     "실내는 벽 두 면을 덜어 낸 상자로 그린다 — 안이 한눈에 보인다",
-    "[그림] media/firstin-g-qa.jpg · firstin-g-qa-d.jpg · iso/x-xvr-room.jpg · iso/control2-b.jpg(firstin-g-control2.jpg 의 등판에 「소방」을 얹은 판, tools/iso-ref/evalback.py) · iso/mci-hospital-soft.webp(다수사상자 교안 미니어처 판 4장) · firstin-v-judges.mp4(「실기평가표 해설」 3쪽 — 평가실 두 칸 그림의 평가관 칸에 현장이 움직이는 모니터 세 대를 넣은 영상, tools/firstin-deck/cut/r25_judges.py · 2026-12-27).\n[복장] 네 그림과 영상 모두 등판 「소방 119」.\n[판단] 평가실은 한 칸 판보다 앞 장의 두 칸 판이 나중 것이다(한 칸 판은 평가관과 평가받는 사람이 같은 방에 있다).", fit="contain")
+    "[그림] media/firstin-g-qa.jpg · firstin-g-qa-d.jpg · iso/x-xvr-room.jpg · firstin-g-control3.jpg(「실기평가표 해설」이 지금 쓰는 판 — 지난 판 iso/control2-b.jpg) · iso/mci-hospital-soft.webp(다수사상자 교안 미니어처 판 4장) · firstin-v-judges.mp4(「실기평가표 해설」 3쪽 — 평가실 두 칸 그림의 평가관 칸에 현장이 움직이는 모니터 세 대를 넣은 영상, tools/firstin-deck/cut/r25_judges.py · 2026-12-27).\n[복장] 네 그림과 영상 모두 등판 「소방 119」.\n[판단] 평가실은 한 칸 판보다 앞 장의 두 칸 판이 나중 것이다(한 칸 판은 평가관과 평가받는 사람이 같은 방에 있다).", fit="contain")
 @D.add
 def r_rooms(n, total):
     sl = _rooms(n, total)
@@ -620,12 +620,12 @@ def r_pov(n, total):
 @D.add
 def r_vid(n, total):      # 2026-12-27 사용자 요청: 「실기평가표 해설」이 지금 쓰는 최신판으로 모두 바꿈
     els = base(n, total, "08 영상", "움직이는 장면 여섯 — 지금 교안에서 쓰는 최신판이다"); cw, ch, g = 553.3, 306, 20
-    c = [("mbrief/opening-icc-action-j.mp4", "화염 속 지휘관"), ("firstin-cover-e.mp4", "표지 · 투입 직전"), ("firstin-v-follow-b.mp4", "출동 행렬 · 뒤따르기"), ("firstin-v-follow-arr-b.mp4", "현장 도착"), ("firstin-v-orbit-d.mp4", "방면 돌아보기")]
+    c = [("mbrief/opening-icc-action-j.mp4", "화염 속 지휘관"), ("firstin-cover-e.mp4", "표지 · 투입 직전"), ("firstin-v-follow-b.mp4", "출동 행렬 · 뒤따르기"), ("firstin-v-follow-arr-b.mp4", "현장 도착"), ("firstin-v-orbit-e.mp4", "방면 돌아보기")]
     for i, (s, nm) in enumerate(c): els += vid("v", 110 + (i % 3) * (cw + g), 232 + (i // 3) * (ch + g), cw, ch, s, nm, i)
     [e.update(py=(12 if "opening" in e.get("vsrc", "") else 88 if "cover-e" in e.get("vsrc", "") else 50)) for e in els if e.get("vsrc")]      # 머리 · 발이 잘리지 않게
     els += pic("g", 110 + 2 * (cw + g), 232 + ch + g, cw, ch, AP.t("firstin-s-view360.webp"), "드론 영상 화면", fit="cover")
     els += D.band("b", "사람이 뛰어들고, 차가 줄지어 서고, 드론이 돈다 — 움직임마다 보여 줄 것은 하나", 1)
-    return D.slide("r-vid", els, D.light_bg(n), T8 + " · ".join("%s = %s" % (b, a) for a, b in c) + " · 드론 영상 화면 = firstin-s-view360.webp.\n[쓰는 곳] 「실기평가표 해설」 1쪽(화염 속 지휘관) · 2쪽(표지 — 이 영상은 2쪽 화면을 그대로 찍은 것) · 20쪽(출동 행렬 · 현장 도착) · 25쪽(방면 돌아보기) · 39쪽(드론 영상 화면).\n[지난 판] 표지 · 처음 판 firstin-cover.mp4 · 보강판 firstin-cover-c.mp4 · 글 자리 비움 firstin-cover-d.mp4 · 화염 속 지휘관 mbrief/opening-icc-fire.mp4 · 표지 정지 그림 firstin-cover-b.jpg — 파일은 그림 보관함에 그대로 있다.\n[화면] 이 장은 보기용이라 영상이 모두 반복된다. 소리 없음.")
+    return D.slide("r-vid", els, D.light_bg(n), T8 + " · ".join("%s = %s" % (b, a) for a, b in c) + " · 드론 영상 화면 = firstin-s-view360.webp.\n[쓰는 곳] 「실기평가표 해설」 1쪽(화염 속 지휘관) · 2쪽(표지 — 이 영상은 2쪽 화면을 그대로 찍은 것) · 20쪽(출동 행렬 · 현장 도착) · 25쪽(방면 돌아보기) · 39쪽(드론 영상 화면).\n[지난 판] 표지 · 처음 판 firstin-cover.mp4 · 보강판 firstin-cover-c.mp4 · 글 자리 비움 firstin-cover-d.mp4 · 화염 속 지휘관 mbrief/opening-icc-fire.mp4 · 표지 정지 그림 firstin-cover-b.jpg · 방면 돌아보기 firstin-v-orbit-d.mp4 — 파일은 그림 보관함에 그대로 있다.\n[화면] 이 장은 보기용이라 영상이 모두 반복된다. 소리 없음.")
 CARS8 = [("firstin-s-car-cargo.webp", "1톤 화물차"), ("firstin-s-car-boxt.webp", "탑차"), ("firstin-s-car-van.webp", "승합차"), ("firstin-s-car-suv.webp", "SUV"), ("firstin-s-car-taxi.webp", "택시"), ("firstin-s-car-sedan.webp", "승용차"), ("firstin-s-car-hatch.webp", "해치백 · 빨강"), ("firstin-s-car-kei.webp", "해치백 · 민트")]
 @D.add
 def r_drive(n, total):      # 2026-12-27 사용자 요청: "출동 달리는 길 디테일 살려주고 주변 주차 차량이 너무비슷해 트럭이랑 등등 다르게"
@@ -645,17 +645,19 @@ def walks(sid, title, g, band):
             els += [D.S("w", x, y, 840, h, WHITE, radius=18, stroke=LINE, sw=2, delay=0.05 * i), D.T("wt", x + 20, y, 190, h, nm, fs=28, color=NAVY, weight=800, valign="middle", lh=1.2, anim="fade", delay=0.05 * i),
                     D.I("wi", x + 214, y + 8, 612, h - 16, AP.t(s), fit="contain", radius=0, anim="wipe", dur=0.8, delay=0.1 * i)]
         els += D.band("b", band, 1)
-        return D.slide(sid, els, D.light_bg(n), org(g) + "\n[쓰는 법] 한 줄 그림 한 장을 이미지 요소에 넣고 걷기(walk · sheet)를 켜면 길을 따라 걷는다. 칸 수 - 1 이 sheet 값이다(9칸 → 8, 5칸 → 4).")
+        return D.slide(sid, els, D.light_bg(n), org(g) + "\n[쓰는 법] 한 줄 그림 한 장을 이미지 요소에 넣고 걷기(walk · sheet)를 켜면 길을 따라 걷는다. 칸 수 - 1 이 sheet 값이다(9칸 → 8, 25칸 → 24). 「구조 · 옆」과 「진입 · 옆」은 원본이 25칸이라 화면에는 아홉 칸만 뽑아 보였다.\n[그림] 「구조 · 옆」은 공기용기의 밝은 자리가 뚫려 있던 것을 메운 판이다(tools/iso-ref/piecefix5.py).\n[지난 판] 5칸 띠 firstin-s-re2 · en2 · re-d2 · en-d2.png.")
 walks("r-walk", "걷기 컷 여섯 줄 — 지휘관 · 진압 · 구조 · 진입 · 계단", AP.WALK, "한 줄이 한 사람의 걸음이다 — 이 한 장만 넣으면 길을 따라 걷는다")
 walks("r-walkd", "걷기 컷 저녁 다섯 줄 — 저녁 장면에서 걷는 사람", AP.WALKD, "낮 컷과 걸음이 같다 — 시간대만 바꿔 끼운다")
-D.add(grid("r-car", "08 차량 · 장비 조각", "차량과 장비 열 — 투명 조각이라 어디든 얹는다", [(a, b, {}) for a, b, _ in cells(AP.CAR)], 5, "장면에 하나씩 더한다 — 구급차 · 의료소 · 이착륙장이 자리를 잡는다", org(AP.CAR) + "\n[그림] 펌프차 · 물탱크 · 이착륙장은 2026-12-26 에 다시 만든 판이다 — 뒤 모서리의 구멍, 조종자 발밑의 도로 조각, 잘린 고깔을 없앴다(tools/iso-ref/piecefix.py). 임시의료소는 오른쪽 아래가 잘려 있던 판(firstin-s-tent-d.png)을 새로 만든 천막으로 바꿨다.", fit="contain"))
-g8("r-lens", "확대 · 조명", "확대 그림 넷, 조명이 비춘 자리 다섯, 건물 윗부분 하나", AP.LENS, 5, "작아서 안 보이는 것은 확대 그림으로, 봐야 할 곳은 조명으로 알려 준다", "[쓰는 법] 「조명」 다섯은 저녁 장면 위 같은 자리에 겹치면 그곳만 밝아진다. 건물 윗부분은 드론을 가리는 덮개다.")
+D.add(grid("r-car", "08 차량 · 장비 조각", "차량과 장비 열 — 투명 조각이라 어디든 얹는다", [(a, b, {}) for a, b, _ in cells(AP.CAR)], 5, "장면에 하나씩 더한다 — 구급차 · 의료소 · 이착륙장이 자리를 잡는다", org(AP.CAR) + "\n[그림] 펌프차 · 물탱크 · 이착륙장은 2026-12-26 에 다시 만든 판이다 — 뒤 모서리의 구멍, 조종자 발밑의 도로 조각, 잘린 고깔을 없앴다(tools/iso-ref/piecefix.py). 임시의료소는 오른쪽 아래가 잘려 있던 판(firstin-s-tent-d.png)을 새로 만든 천막으로 바꿨다. 조명 드론은 조명 상자 모서리와 날개 축 둘레의 뚫린 틈을 메웠다(piecefix5.py · 2026-12-27).\n[지난 판] 구급차 · 저녁 firstin-s-amb2-dl.png · 조명 드론 iso/s-drone2-c.png.", fit="contain"))
+g8("r-lens", "확대 · 조명", "확대 그림 넷, 조명이 비춘 자리 다섯, 건물 윗부분 하나", AP.LENS, 5, "작아서 안 보이는 것은 확대 그림으로, 봐야 할 곳은 조명으로 알려 준다", "[쓰는 법] 「조명」 다섯은 저녁 장면 위 같은 자리에 겹치면 그곳만 밝아진다. 건물 윗부분은 드론을 가리는 덮개다.\n[지난 판] 사다리 확대 firstin-s-lens-ladder2.jpg.")
 D.add(grid("r-move", "08 움직이는 조각", "저절로 움직이는 조각 열 — 불 · 연기 · 물 · 드론", [(a, b, dict(dark=any(q in a for q in ("water", "spot", "orbit", "debris")))) for a, b, _ in cells(AP.MOVE)], 5, "그림 위에 얹기만 하면 움직인다 — 한 장에 둘까지만 쓴다",
-    org(AP.MOVE) + "\n[앞 판] firstin-s-flamea · smokea · sup1 · mon · orbit · orbit2.webp 는 고치기 전 판이라 화면에 싣지 않았다.\n[그림] 급수 호스 ① 원본 firstin-s-sup2.webp 는 나무 뒤로 지나가게 가운데를 지운 판이라, 지우지 않은 판을 따로 만들었다. 드론 영상 화면은 비어 있던 가운데 다리를 채웠다(tools/iso-ref/piecefix3.py).\n[판단] 「한 장에 둘까지」는 눈이 흩어지지 않게 하려는 내 의견이다.", fit="contain"))
+    org(AP.MOVE) + "\n[앞 판] firstin-s-flamea · smokea · sup1 · mon · orbit · orbit2 · orbit3.webp 는 고치기 전 판이라 화면에 싣지 않았다.\n[그림] 급수 호스 ① 원본 firstin-s-sup2.webp 는 나무 뒤로 지나가게 가운데를 지운 판이라, 지우지 않은 판을 따로 만들었다. 드론 영상 화면은 비어 있던 가운데 다리를 채웠다(tools/iso-ref/piecefix3.py).\n[판단] 「한 장에 둘까지」는 눈이 흩어지지 않게 하려는 내 의견이다.", fit="contain"))
 g8("r-new", "새 조각", "새로 들어온 여덟 — 지휘소 · 분류 · 방수 · 불길", AP.NEW, 4, "가장자리가 풀린 그림은 칸 없이 바탕에 바로 놓는다",
-   "[들어온 날] 2026-12-26 — 다수사상자 교안(미니어처)과 「실기평가표 해설」에서 새로 만든 것.\n[움직임] 방수조 확대 · 방 전체 불길 · 창문 불길 · 굵은 연기 기둥은 저절로 움직인다. 출동 차량 줄은 영상 firstin-v-follow.mp4 의 첫 그림이다.\n[싣지 않은 것] 시민 다섯(iso/mci-civ-*.png)은 가로 82px 로 작아 키우면 흐리다. 저녁 장면의 -c2 판은 58 · 59장과 같은 장면의 색 보정 판이다.", fit="contain")
-g8("r-new2", "새 조각 ②", "새로 들어온 여덟 ② — 구조 · 이송 · 도착", AP.NEW2, 4, "구조한 뒤의 두 동작도 이제 조각이다 — 부축해 나오고, 들것으로 옮긴다",
-   "[들어온 날] 2026-12-26 — 「실기평가표 해설」과 다수사상자 교안(미니어처)에서 새로 만든 것.\n[움직이게 쓰기] 부축 · 들것은 걷기 띠의 한 컷이다. 걸어가게 하려면 띠 원본 firstin-s-aid12.webp · firstin-s-carry8.webp 를 쓴다. 차량 도착 · 드론 한 바퀴는 영상 firstin-v-follow-arr.mp4 · firstin-v-orbit.mp4 의 그림이다.\n[확인 필요] 지휘관 뒷모습은 헬멧이 파랑에 가깝다. 이 교안의 기준은 청록(12장)이므로 앞모습과 나란히 쓸 때는 색을 맞춰 본다.\n[함께 들어온 것] 진입 · 구조 걷기 12컷 띠(firstin-s-en12 · re12.webp), 구급차 · 저녁 새 판(firstin-s-amb3-dl.png).", fit="contain")
+   "[들어온 날] 2026-12-26 — 다수사상자 교안(미니어처)과 「실기평가표 해설」에서 새로 만든 것.\n[움직임] 방수조 확대 · 방 전체 불길 · 창문 불길 · 굵은 연기 기둥은 저절로 움직인다. 출동 차량 줄은 영상 firstin-v-follow-b.mp4 의 그림이다.\n[지난 판] 방수조 확대 firstin-s-lens-atk-b.webp(검은 용기) · 출동 차량 줄 firstin-v-follow.jpg.\n[싣지 않은 것] 시민 다섯(iso/mci-civ-*.png)은 가로 82px 로 작아 키우면 흐리다. 저녁 장면의 -c2 판은 58 · 59장과 같은 장면의 색 보정 판이다.", fit="contain")
+g8("r-new2", "새 조각 ②", "새로 들어온 여덟 ② — 도착 · 현장 · 지휘관", AP.NEW2, 4, "도착하고, 돌아보고, 지시한다 — 도착 장면은 이 판에서 고른다",
+   "[들어온 날] 2026-12-26 — 「실기평가표 해설」과 다수사상자 교안(미니어처)에서 새로 만든 것.\n[영상] 차량 도착 · 방면 돌아보기는 영상 firstin-v-follow-arr-b.mp4 · firstin-v-orbit-e.mp4 의 그림이다.\n[지난 판] 차량 도착 firstin-v-follow-arr.jpg · 드론 한 바퀴 firstin-v-orbit.jpg · 부축 iso/s-aid-1.png · 들것 iso/s-carry-1.png(움직이는 판이 다음 장에 있다).\n[확인 필요] 지휘관 뒷모습은 헬멧이 파랑에 가깝다. 이 교안의 기준은 청록(12장)이므로 앞모습과 나란히 쓸 때는 색을 맞춰 본다.\n[함께 들어온 것] 진입 · 구조 걷기 12컷 띠(firstin-s-en12 · re12.webp).", fit="contain")
+g8("r-new3", "새 조각 ③", "새로 들어온 여덟 ③ — 저절로 움직이는 사람과 드론", AP.NEW3, 4, "움직이는 사람은 한 장에 한 팀만 — 눈이 그 동작을 따라간다",
+   "[들어온 날] 2026-12-27 — 「실기평가표 해설」에서 새로 만든 것.\n[움직임] 방수조만 멈춘 그림이고 나머지 일곱은 저절로 움직인다. 부축 · 들것은 걷기 띠(firstin-s-aid24-h · firstin-s-carry20.webp)를 제자리에서 걷게 만든 판이다 — 길을 따라 걷게 하려면 띠 원본에 걷기(walk · sheet 24 · 20)를 켠다.\n[그림] 구조대원은 공기용기의 밝은 자리가 뚫려 있던 것을 메운 판이다(tools/iso-ref/piecefix5.py).\n[판단] 「한 장에 한 팀만」은 눈이 흩어지지 않게 하려는 내 의견이다.\n[싣지 않은 것] 전기차 불(firstin-s-evfire.webp)은 가로등 자리를 세로로 비워 둔 판이라 그 장면에서만 맞는다.", fit="contain")
 D.add(grid("r-icon", "08 아이콘", "입체 아이콘 열둘 — 통제단 일곱 반 · 별 · 차량", [(a, b, {}) for a, b, _ in cells(AP.ICON)], 6, "조직도 칸 머리에 하나씩 — 반 이름을 읽기 전에 알아본다", org(AP.ICON) + "\n[그림] 「긴급구조통제단」 교안과 다수사상자 교안에서 만든 것.\n[주의] 구급지휘반 아이콘은 지붕 · 앞면의 흰 부분이 뚫려 있다 — 흰 칸 위에서만 쓴다.", fit="contain"))
 D.add(grid("r-menu", "08 메뉴 그림", "앱 메뉴 입체 그림 — 윗줄이 지금 판, 아랫줄이 처음 판", [("ts/art/mini-%s-r.webp" % k, nm, {}) for k, nm in AP.MENU] + [("ts/art/mini-%s-%s.webp" % (k, "b" if k in ("indoor", "note") else "a"), nm, {}) for k, nm in AP.MENU], 10,
     "색은 회색 · 흰색 · 주황 셋뿐 — 그래서 열 개가 한 세트로 보인다", "[그림] taestep/ts/art/mini-*-r.webp(지금 메뉴에 쓰는 판) · mini-*-a · -b.webp(처음 판). 돌아가는 판은 spin-*.webp(한 줄 그림 25칸)로 앱에서만 쓴다.", fit="contain"))
