@@ -25,12 +25,17 @@
   /* ── 자리 ── */
   let W = 0, H = 0, D = 1, L = {}, rot = 0, goal = 0, front = -1, idle = performance.now(), born = performance.now();
   /* 휴대전화의 구체 자리(2026-12-28 사용자 요청 — 어깨에 겹치지 않게): 인물 오른쪽 윤곽을 피하는 가장 큰 원을 찾는다.
-     EDGE = 세 인물을 겹친 오른쪽 끝(위 → 아래 1/40 칸, 인물 키 = 1). 인물 그림이나 F 를 바꾸면 tools/hub-mini/edge.js 로 다시 잰다 */
+     EDGE = 세 인물을 겹친 오른쪽 끝(위 → 아래 1/40 칸, 인물 키 = 1). 인물 그림이나 F 를 바꾸면 tools/hub-mini/edge.js 로 다시 잰다(LEDGE 도 함께) */
   const EDGE = [.047, .074, .096, .108, .115, .122, .122, .122, .119, .116, .163, .231, .268, .294, .31, .319, .322, .326, .331, .333, .333, .326, .32, .319, .324, .335];
   const clear = (cx, cy, fh) => { const vb = $('vo').getBoundingClientRect(), y0 = (vb.height ? vb.bottom - g.getBoundingClientRect().top : 154) + 24, P = EDGE.map((e, i) => [cx + e * fh + 3, cy + ((i + 3) / 40 - 1) * fh]); let b = [22, W - 48, y0 + 22];
     for (let y = y0 + 22; y < cy - fh * .3; y += 2) for (let x = W * .55; x <= W - 26; x += 2) { let r = Math.min(74, W - 4 - x, y - y0); for (const p of P) { if (r <= b[0]) break; r = Math.min(r, p[0] >= x ? p[1] > y ? p[1] - y : 0 : Math.hypot(p[0] - x, p[1] - y)); }
       if (r > b[0] && !P.some(p => p[1] > y - r - 24 && p[1] < y - r && p[0] > Math.min(x, W - 48) - 44)) b = [r, x, y]; } /* 글자(구체 위 한 줄)도 인물에 닿지 않게 */
     $('as').style.left = `calc(50% + ${Math.min(0, W - 48 - b[1]).toFixed(0)}px)`; return [b[0] / .49, b[1], b[2]]; };
+  /* 휴대전화의 인사말(2026-12-28 사용자 요청 — 글자가 인물을 가리지 않게): 인물 왼쪽 윤곽(LEDGE, EDGE 와 같은 방법)을 따라 줄이 저절로 바뀐다 */
+  const LEDGE = [-.124, -.163, -.187, -.198, -.201, -.201, -.2, -.193, -.184, -.184, -.182, -.182, -.217, -.231, -.257, -.269, -.289, -.307, -.359, -.359, -.359];
+  const av = document.createElement('i'); av.className = 'jv-av'; av.setAttribute('aria-hidden', 'true'); $('ln').before(av);
+  const avoid = (cx, cy, fh) => { const r = av.parentNode.getBoundingClientRect(), G = g.getBoundingClientRect(), l = r.left - G.left, t = r.top - G.top, w = r.width, P = LEDGE.map((e, i) => [Math.min(w, Math.max(0, cx + e * fh - l - 7)), cy + ((i + 3) / 40 - 1) * fh - t]), h = Math.max(0, P[P.length - 1][1]); av.style.width = w + 'px'; av.style.height = h + 'px';
+    av.style.shapeOutside = `polygon(${[[w, P[0][1] - fh * .02 - 3], [P[0][0], P[0][1] - fh * .02 - 3], ...P, [w, h]].map(p => p[0].toFixed(1) + 'px ' + p[1].toFixed(1) + 'px').join(',')})`; };
   const size = () => { W = g.clientWidth; H = g.clientHeight; if (!W || !H) return; D = Math.max(1, Math.min(2, devicePixelRatio || 1, Math.sqrt(5e6 / (W * H)))); 
     const ph = W < 701, low = H < 521 && !ph, tall = H > W, big = W >= 1700 && H >= 900, res = ph ? (H < 780 ? 232 : 248) : low ? 91 : big ? 256 : 194, top = ph ? (H < 720 ? 134 : 186) : low ? 44 : 60;
     const ry = low ? H * .085 : ph ? H * .05 : H * .085, s = low ? Math.min(H * .22, W * .12) : ph ? Math.min(W * .25, H * .125) : tall ? Math.min(W * .17, H * .13) : Math.min(H * .175, W * .125), cy = Math.min(H - res - ry - s * .2, tall && !ph ? H * .62 : H), nh = ph ? (H < 780 ? 28 : 44) : low ? 29 : 0 /* 휴대전화의 이름 줄 높이 — 인물은 이만큼 위로 올리고 줄이지 않는다 */, fh = Math.min((cy + nh - top) / .93, H * .58, W * (ph ? 1.02 : .7)), k = fh / 571;
@@ -40,7 +45,7 @@
     L.tb = fit(tb, L.cx - L.rx * 1.14, Math.min(cy - ry * 1.2, cy + ry - s * 1.1), L.cx + L.rx * 1.14, cy + ry * 1.3 + s * .15); L.ob = fit(ob, L.cx - fh * (L.wide ? .98 : .75), cy - fh * .98, L.cx + fh * .22, cy + fh * .06);
     st.style.background = `radial-gradient(circle ${(fh * .75).toFixed(0)}px at ${L.cx}px ${(cy - fh * .5).toFixed(0)}px, rgba(240,134,58,.2), transparent)`;
     /* 오른쪽 위 자비스: 인물 오른쪽을 크게 채운다(「최근에 고친 교안」은 오른쪽 아래). 휴대전화는 머리 옆 작은 자리 */
-    if (core) { const fr = L.cx + fh * (ph ? .3 : .36); let d, x, y; if (ph) { [d, x, y] = clear(L.cx, cy, fh); } else $('as').style.left = ''; if (ph); else if (tall) { d = Math.min(400, W * .46); x = W - d / 2 - 12; y = 116 + d / 2; } else { const y0 = low ? 40 : big ? 64 : W < 1100 ? 116 : 34; d = Math.min((W - fr) * (low ? .8 : .98), cy - ry * (low ? .4 : .55) - y0 - (low ? 0 : 24), H * .6); x = Math.min(fr + (W - fr) * (low ? .29 : W < 1100 ? .5 : .365), W - d / 2 - 10); y = y0 + d / 2; } ai.style.cssText = `left:${(x - d / 2).toFixed(0)}px;top:${(y - d / 2).toFixed(0)}px;width:${d.toFixed(0)}px;height:${d.toFixed(0)}px`; core.size(d, D); }
+    if (core) { const fr = L.cx + fh * (ph ? .3 : .36); let d, x, y; if (ph) { [d, x, y] = clear(L.cx, cy, fh); avoid(L.cx, cy, fh); } else $('as').style.left = ''; if (ph); else if (tall) { d = Math.min(400, W * .46); x = W - d / 2 - 12; y = 116 + d / 2; } else { const y0 = low ? 40 : big ? 64 : W < 1100 ? 116 : 34; d = Math.min((W - fr) * (low ? .8 : .98), cy - ry * (low ? .4 : .55) - y0 - (low ? 0 : 24), H * .6); x = Math.min(fr + (W - fr) * (low ? .29 : W < 1100 ? .5 : .365), W - d / 2 - 10); y = y0 + d / 2; } ai.style.cssText = `left:${(x - d / 2).toFixed(0)}px;top:${(y - d / 2).toFixed(0)}px;width:${d.toFixed(0)}px;height:${d.toFixed(0)}px`; core.size(d, D); }
     const o = L.o[fig || 1]; L.ox = o[0]; L.oy = o[1]; nm.style.top = cy + ry + s * .2 + 4 + 'px'; };
   const mod = a => ((a % N) + N) % N, face = i => { let d = mod(i - goal); if (d > N / 2) d -= N; goal += d; idle = performance.now(); };
   const place = () => { const f = mod(Math.round(rot)); its.forEach((b, i) => { const a = (i - rot) / N * Math.PI * 2, c = Math.cos(a), x = L.cx + Math.sin(a) * L.rx, y = L.cy + c * L.ry, k = Math.pow((c + 1) / 2, 1.5) * .68 + .32, s = L.s * k;
@@ -116,7 +121,7 @@
   const flat = s => s.replace(/[\s·「」()\[\]?!.,~-]/g, '').toLowerCase(), DROP = /^(교안|교안을|교안좀|교육안|슬라이드|발표|발표해|발표하자|시작|시작해|시작하자|틀어|틀어줘|열어|열어줘|열어봐|찾아|찾아줘|찾아봐|검색|검색해|보여|보여줘|줘|좀|해줘|해|관련|있어|있나|뭐|있는|화면|화면으로)$/;
   const seek = t => { const w = t.split(/\s+/).map(x => x.replace(/[?!.,]/g, '')).filter(x => x && !DROP.test(x)).map(x => x.length > 2 ? x.replace(/(을|를|은|는|이|가|의|으로|로)$/, '') : x); if (!w.length) return null; const l = mine().map(x => [x, w.filter(k => flat(x.title).includes(flat(k))).length]).filter(x => x[1] === w.length).map(x => x[0]); return { w: w.join(' '), l }; };
   const day = m => { const d = new Date(m); return m && !isNaN(d) ? `${d.getMonth() + 1}월 ${d.getDate()}일` : ''; }, newest = () => mine().slice().sort((a, b) => (b.modified || '').localeCompare(a.modified || ''));
-  const HELP = innerWidth < 701 ? '“공기호흡기 발표해 줘”\n“최근 교안 뭐야”' : '“공기호흡기 발표해 줘” · “최근 교안 뭐야”\n“교안 몇 개야” · “드론 마스터 열어” · “다음”';
+  const HELP = innerWidth < 701 ? '“공기호흡기 발표해\u00a0줘”\n“최근 교안 뭐야”' : '“공기호흡기 발표해\u00a0줘” · “최근 교안 뭐야”\n“교안 몇 개야” · “드론 마스터 열어” · “다음”';
   const run = raw => { const t = raw.trim().replace(/[.?!]+$/, ''); if (!t) return true; let m; const nth = /(첫|두|세|네|다섯|[1-5])\s*번?\s*째|^([1-5])번?$/.exec(t);
     if (nth && picks.length) { const k = { 첫: 0, 두: 1, 세: 2, 네: 3, 다섯: 4 }[nth[1]] ?? +(nth[1] || nth[2]) - 1; if (picks[k]) { play(picks[k]); return true; } }
     if (/안녕|반가/.test(t)) { reply('안녕하세요. 무엇을 열까요?', HELP); return true; } if (/고마|감사|수고/.test(t)) { byVoice = false; reply('언제든 불러 주세요.'); return true; }
