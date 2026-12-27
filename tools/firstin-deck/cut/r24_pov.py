@@ -88,7 +88,7 @@ if __name__ == '__main__':
         with mp.Pool(np_) as po: o = po.map(job, L)
         o = [cv2.resize(x, (960, 540), interpolation=cv2.INTER_AREA) for x in o]; o += [o[-1] * 0] * (-len(o) % 2); cv2.imwrite(sys.argv[2], np.vstack([np.hstack(o[i:i + 2]) for i in range(0, len(o), 2)]), [1, 90]); raise SystemExit
     for nm, fn, N in [v for v in (('povgo', 'go', N1), ('povarr', 'arr', NA)) if len(sys.argv) < 2 or v[0] in sys.argv]:
-        out = M + 'v-%s-d.mp4' % nm; p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-maxrate', '3000k', '-bufsize', '6000k', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+        out = (os.environ['OUTD'] + '/firstin-' if os.environ.get('OUTD') else M) + 'v-%s-e.mp4' % nm; p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-maxrate', '3000k', '-bufsize', '6000k', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
         with mp.Pool(np_) as po:
             for i, f in enumerate(po.imap(job, [(fn, i) for i in range(N)], 2)):
                 p.stdin.write(f.tobytes())
