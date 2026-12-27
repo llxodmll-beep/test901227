@@ -16051,7 +16051,7 @@
      "y": 568,
      "w": 533.3333333333334,
      "h": 232,
-     "src": "media/iso/s-k-bg-firstin-g-cmd-w.jpg",
+     "src": "media/iso/s-k-bg-firstin-g-cmd-w-t.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -16185,7 +16185,7 @@
      }
     ]
    },
-   "notes": "[그림] 「현장지휘관 실기평가표 해설」 교안을 만들며 받은 미니어처 그림(Codex $imagegen · 2026-12-25) — 그림 보관함에서 「실기평가표 해설」로 찾는다.\n[쓰는 법] 윗줄 = 1920×1080(왼쪽 40% 비움). 아랫줄 = 3840×2160 넓힌 판 — 카메라를 당기거나 옮기는 장에 쓴다.\n[판단] 차 · 사람을 지운 판은 지운 자리에 흔적이 남을 수 있다 — 조각을 얹어 가린다.",
+   "notes": "[그림] 「현장지휘관 실기평가표 해설」 교안을 만들며 받은 미니어처 그림(Codex $imagegen · 2026-12-25) — 그림 보관함에서 「실기평가표 해설」로 찾는다.\n[쓰는 법] 윗줄 = 1920×1080(왼쪽 40% 비움). 아랫줄 = 3840×2160 넓힌 판 — 카메라를 당기거나 옮기는 장에 쓴다.\n[판단] 차 · 사람을 지운 판은 지운 자리에 흔적이 남을 수 있다 — 조각을 얹어 가린다.\n[지난 판] 넓힌 판 · 지휘 firstin-g-cmd-w.jpg(파란 헬멧) — 지금 판은 지휘관 헬멧만 청록으로(tools/iso-ref/teal.py, 2026-12-28).",
    "tr": "morph"
   },
   {
@@ -16549,7 +16549,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/s-k-cut-firstin-g-qa.jpg",
+     "src": "media/iso/s-k-cut-firstin-g-qa-t.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -16737,7 +16737,7 @@
      }
     ]
    },
-   "notes": "[그림] 「현장지휘관 실기평가표 해설」 교안을 만들며 받은 미니어처 그림(Codex $imagegen · 2026-12-25) — 그림 보관함에서 「실기평가표 해설」로 찾는다.\n[쓰는 법] 「건물 윗부분」은 투명 배경 조각이다 — 진입 그림 위에 겹쳐, 드론 조각이 건물 뒤로 지나갈 때 가린다.\n[주의] 단면 속 방 배치 · 계단 위치는 그린 것이지 실제 도면이 아니다.\n[색 고침] 「방수 중」 · 「구조 완료」(media/iso/g-cut2-c.jpg · g-cut3-c.jpg)는 받은 그림의 파란 지휘관 헬멧을 청록으로, 빨간 호스를 크림색으로 바꾼 판이다(tools/iso-ref/cuttint.py, 2026-12-27).",
+   "notes": "[그림] 「현장지휘관 실기평가표 해설」 교안을 만들며 받은 미니어처 그림(Codex $imagegen · 2026-12-25) — 그림 보관함에서 「실기평가표 해설」로 찾는다.\n[쓰는 법] 「건물 윗부분」은 투명 배경 조각이다 — 진입 그림 위에 겹쳐, 드론 조각이 건물 뒤로 지나갈 때 가린다.\n[주의] 단면 속 방 배치 · 계단 위치는 그린 것이지 실제 도면이 아니다.\n[색 고침] 「방수 중」 · 「구조 완료」(media/iso/g-cut2-c.jpg · g-cut3-c.jpg)는 받은 그림의 파란 지휘관 헬멧을 청록으로, 빨간 호스를 크림색으로 바꾼 판이다(tools/iso-ref/cuttint.py, 2026-12-27).\n[지난 판] 평가실 firstin-g-qa.jpg — 지휘관 헬멧을 청록으로 맞췄다(tools/iso-ref/teal.py, 2026-12-28).",
    "tr": "morph"
   },
   {
@@ -23599,7 +23599,7 @@
      "y": 242,
      "w": 533.3333333333334,
      "h": 232,
-     "src": "media/iso/t-qa.jpg",
+     "src": "media/iso/t-qa-t.jpg",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -23647,7 +23647,7 @@
      "y": 242,
      "w": 533.3333333333334,
      "h": 232,
-     "src": "media/iso/t-qa-d.jpg",
+     "src": "media/iso/t-qa-d-t.jpg",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -23839,13 +23839,13 @@
      "y": 568,
      "w": 533.3333333333334,
      "h": 232,
-     "src": "media/iso/t-firstin-v-judges-p.jpg",
+     "src": "media/iso/t-firstin-v-judges2-p.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
      "dur": 0.6,
      "delay": 0.25,
-     "vsrc": "media/iso/t-firstin-v-judges.mp4",
+     "vsrc": "media/iso/t-firstin-v-judges2.mp4",
      "px": 50,
      "py": 8
     },
@@ -23928,7 +23928,7 @@
      }
     ]
    },
-   "notes": "[그림] media/firstin-g-qa.jpg · firstin-g-qa-d.jpg · iso/x-xvr-room.jpg · firstin-g-control3.jpg(「실기평가표 해설」이 지금 쓰는 판 — 지난 판 iso/control2-b.jpg) · iso/mci-hospital-soft.webp(다수사상자 교안 미니어처 판 4장) · firstin-v-judges.mp4(「실기평가표 해설」 3쪽 — 평가실 두 칸 그림의 평가관 칸에 현장이 움직이는 모니터 세 대를 넣은 영상, tools/firstin-deck/cut/r25_judges.py · 2026-12-27).\n[복장] 네 그림과 영상 모두 등판 「소방 119」.\n[판단] 평가실은 한 칸 판보다 앞 장의 두 칸 판이 나중 것이다(한 칸 판은 평가관과 평가받는 사람이 같은 방에 있다).",
+   "notes": "[그림] media/firstin-g-qa-t.jpg · firstin-g-qa-d-t.jpg · iso/x-xvr-room.jpg · firstin-g-control3.jpg(「실기평가표 해설」이 지금 쓰는 판 — 지난 판 iso/control2-b.jpg) · iso/mci-hospital-soft.webp(다수사상자 교안 미니어처 판 4장) · firstin-v-judges2.mp4(「실기평가표 해설」 3쪽 — 평가실 두 칸 그림의 평가관 칸에 현장이 움직이는 모니터 세 대를 넣은 영상, tools/firstin-deck/cut/r25_judges.py · 2026-12-27).\n[복장] 네 그림과 영상 모두 등판 「소방 119」.\n[판단] 평가실은 한 칸 판보다 앞 장의 두 칸 판이 나중 것이다(한 칸 판은 평가관과 평가받는 사람이 같은 방에 있다).\n[지난 판] firstin-g-qa.jpg · firstin-g-qa-d.jpg · firstin-v-judges.mp4 — 모니터 속 지휘관 헬멧이 파랑이라 청록으로 맞췄다(2026-12-28).",
    "tr": "morph"
   },
   {
@@ -24694,7 +24694,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-handover2-n-i-c12h.jpg",
+     "src": "media/iso/t-firstin-g-handover2-n-i-c14t.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -25020,7 +25020,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 세대마다 다른 집 안 = firstin-g-cutz2-n-h-c15h.jpg · 구조 뒤 = firstin-g-rescue-n-i-c12h.jpg · 지휘권 이양 = firstin-g-handover2-n-i-c12h.jpg · 불 끈 뒤 · 출입구 = firstin-g-entry-n-i-c12h.jpg · 빈 거리 · 넓게 = firstin-g-street-w-f-h-c6.jpg · 지휘 · 넓게 = firstin-g-cmd-w-f-i-c9h.jpg · 진입 · 넓게 = firstin-g-entry-w-f-i-c9h.jpg · 불 끈 뒤 · 넓게 = firstin-g-cmd-w-f-i-c12h.jpg\n[배경] 「실기평가표 해설」이 지금 쓰는 판이다(2026-12-26 대조). 불꽃 · 연기 · 지휘관은 배경에 없다 — 75장 「움직이는 조각」과 인물 조각을 위에 얹는다.\n[그을음] 이름 끝 -c6 · -c9 = 불타는 중(창 둘레 그을음), -c12 = 불 끈 뒤(위층까지 번진 그을음).\n[앞 판] 그을음 · 의료소를 더하기 전 판(-h · -i)은 그림 보관함에 남아 있다.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 세대마다 다른 집 안 = firstin-g-cutz2-n-h-c15h.jpg · 구조 뒤 = firstin-g-rescue-n-i-c12h.jpg · 지휘권 이양 = firstin-g-handover2-n-i-c14t.jpg · 불 끈 뒤 · 출입구 = firstin-g-entry-n-i-c12h.jpg · 빈 거리 · 넓게 = firstin-g-street-w-f-h-c6.jpg · 지휘 · 넓게 = firstin-g-cmd-w-f-i-c9h.jpg · 진입 · 넓게 = firstin-g-entry-w-f-i-c9h.jpg · 불 끈 뒤 · 넓게 = firstin-g-cmd-w-f-i-c12h.jpg\n[배경] 「실기평가표 해설」이 지금 쓰는 판이다(2026-12-26 대조). 불꽃 · 연기 · 지휘관은 배경에 없다 — 75장 「움직이는 조각」과 인물 조각을 위에 얹는다.\n[그을음] 이름 끝 -c6 · -c9 = 불타는 중(창 둘레 그을음), -c12 = 불 끈 뒤(위층까지 번진 그을음).\n[앞 판] 그을음 · 의료소를 더하기 전 판(-h · -i)은 그림 보관함에 남아 있다.\n[지난 판] 지휘권 이양 firstin-g-handover2-n-i-c12h.jpg(지휘팀장 빨간 헬멧).",
    "tr": "morph"
   },
   {
@@ -25240,7 +25240,7 @@
      "y": 242,
      "w": 533.3333333333334,
      "h": 232,
-     "src": "media/iso/t-firstin-g-handover2-i-c9h.jpg",
+     "src": "media/iso/t-firstin-g-handover2-i-c9t.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -25455,7 +25455,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 표지 · 정면 = firstin-g-front-d-c3h.jpg · 진입 · 가까이 = firstin-g-entry-i-c9h.jpg · 이양 · 가까이 = firstin-g-handover2-i-c9h.jpg · 정리 · 가까이 = firstin-g-after-f-eh.jpg · 출동 중 · 가까이 = firstin-g-enroute-f-g.jpg\n[배경] 「실기평가표 해설」이 지금 쓰는 판이다(2026-12-26 대조). 불꽃 · 연기 · 지휘관은 배경에 없다 — 75장 「움직이는 조각」과 인물 조각을 위에 얹는다.\n[그을음] 이름 끝 -c6 · -c9 = 불타는 중(창 둘레 그을음), -c12 = 불 끈 뒤(위층까지 번진 그을음).\n[앞 판] 그을음 · 의료소를 더하기 전 판(-h · -i)은 그림 보관함에 남아 있다.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 표지 · 정면 = firstin-g-front-d-c3h.jpg · 진입 · 가까이 = firstin-g-entry-i-c9h.jpg · 이양 · 가까이 = firstin-g-handover2-i-c9t.jpg · 정리 · 가까이 = firstin-g-after-f-eh.jpg · 출동 중 · 가까이 = firstin-g-enroute-f-g.jpg\n[배경] 「실기평가표 해설」이 지금 쓰는 판이다(2026-12-26 대조). 불꽃 · 연기 · 지휘관은 배경에 없다 — 75장 「움직이는 조각」과 인물 조각을 위에 얹는다.\n[그을음] 이름 끝 -c6 · -c9 = 불타는 중(창 둘레 그을음), -c12 = 불 끈 뒤(위층까지 번진 그을음).\n[앞 판] 그을음 · 의료소를 더하기 전 판(-h · -i)은 그림 보관함에 남아 있다.\n[지난 판] 이양 firstin-g-handover2-i-c9h.jpg(지휘팀장 빨간 헬멧).",
    "tr": "morph"
   },
   {
@@ -26719,7 +26719,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-handover2-n-hm.jpg",
+     "src": "media/iso/t-firstin-g-handover2-n-hm2.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -26853,7 +26853,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 추가 차량 도착 = firstin-g-request-n.jpg · 차량 배치 = firstin-g-deploy-n.jpg · 호스 끌고 진입 = firstin-g-entry-n.jpg · 건물 속이 보이는 판 = firstin-g-cutz2-n.jpg · 구조 뒤 = firstin-g-rescue-n.jpg · 지휘권 이양 ① = firstin-g-handover-n.jpg · 지휘권 이양 ② = firstin-g-handover2-n.jpg · 진압 뒤 정리 = firstin-g-after-n.jpg\n[판] 같은 장면을 시간대별로 만들었다: 낮(-n) → 해 질 녘(-d) → 저녁 · 구급차와 임시의료소까지(-e → -h → -i). 넓게 본 판은 -nw · -w-f.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 추가 차량 도착 = firstin-g-request-n.jpg · 차량 배치 = firstin-g-deploy-n.jpg · 호스 끌고 진입 = firstin-g-entry-n.jpg · 건물 속이 보이는 판 = firstin-g-cutz2-n.jpg · 구조 뒤 = firstin-g-rescue-n.jpg · 지휘권 이양 ① = firstin-g-handover-n.jpg · 지휘권 이양 ② = firstin-g-handover2-n.jpg · 진압 뒤 정리 = firstin-g-after-n.jpg\n[판] 같은 장면을 시간대별로 만들었다: 낮(-n) → 해 질 녘(-d) → 저녁 · 구급차와 임시의료소까지(-e → -h → -i). 넓게 본 판은 -nw · -w-f.\n[지난 판] 지휘권 이양 ② iso/t-firstin-g-handover2-n-hm.jpg(지휘팀장 빨간 헬멧).",
    "tr": "morph"
   },
   {
@@ -30557,10 +30557,10 @@
      "y": 242,
      "w": 533.3,
      "h": 232,
-     "src": "media/iso/t-firstin-cover-f-p.jpg",
+     "src": "media/iso/t-firstin-cover-g-p.jpg",
      "fit": "cover",
      "radius": 10,
-     "vsrc": "media/iso/t-firstin-cover-f.mp4",
+     "vsrc": "media/iso/t-firstin-cover-g.mp4",
      "anim": "fade",
      "py": 88
     },
@@ -30832,7 +30832,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 화염 속 지휘관 = mbrief/opening-icc-action-j.mp4 · 표지 · 투입 직전 = firstin-cover-f.mp4 · 출동 행렬 · 뒤따르기 = firstin-v-follow-d.mp4 · 현장 도착 = firstin-v-follow-arr-c.mp4 · 방면 돌아보기 = firstin-v-orbit-g.mp4 · 드론 영상 화면 = firstin-s-view360-c.webp.\n[쓰는 곳] 「실기평가표 해설」 1쪽(화염 속 지휘관) · 2쪽(표지 — 이 영상은 2쪽 화면을 그대로 찍은 것) · 21쪽(출동 행렬 · 현장 도착) · 26쪽(방면 돌아보기) · 40쪽(드론 영상 화면).\n[지난 판] 표지 · 처음 판 firstin-cover.mp4 · 보강판 firstin-cover-c.mp4 · 글 자리 비움 firstin-cover-d.mp4 · 화염 속 지휘관 mbrief/opening-icc-fire.mp4 · 표지 정지 그림 firstin-cover-b.jpg · 방면 돌아보기 firstin-v-orbit-d.mp4 — 파일은 그림 보관함에 그대로 있다.\n[화면] 이 장은 보기용이라 영상이 모두 반복된다. 소리 없음.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 화염 속 지휘관 = mbrief/opening-icc-action-j.mp4 · 표지 · 투입 직전 = firstin-cover-g.mp4 · 출동 행렬 · 뒤따르기 = firstin-v-follow-d.mp4 · 현장 도착 = firstin-v-follow-arr-c.mp4 · 방면 돌아보기 = firstin-v-orbit-g.mp4 · 드론 영상 화면 = firstin-s-view360-c.webp.\n[쓰는 곳] 「실기평가표 해설」 1쪽(화염 속 지휘관) · 2쪽(표지 — 이 영상은 2쪽 화면을 찍은 뒤 지휘관 헬멧만 청록으로 맞춘 것) · 21쪽(출동 행렬 · 현장 도착) · 26쪽(방면 돌아보기) · 40쪽(드론 영상 화면).\n[지난 판] 표지 · 처음 판 firstin-cover.mp4 · 보강판 firstin-cover-c.mp4 · 글 자리 비움 firstin-cover-d.mp4 · 파란 헬멧 firstin-cover-f.mp4 · 화염 속 지휘관 mbrief/opening-icc-fire.mp4 · 표지 정지 그림 firstin-cover-b.jpg · 방면 돌아보기 firstin-v-orbit-d.mp4 — 파일은 그림 보관함에 그대로 있다.\n[화면] 이 장은 보기용이라 영상이 모두 반복된다. 소리 없음.",
    "tr": "morph"
   },
   {
@@ -34597,7 +34597,7 @@
      "y": 568,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/t-s-lit-hand-h.webp",
+     "src": "media/iso/t-firstin-s-lit-hand-w.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -34827,7 +34827,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 전기차 확대 = firstin-s-lens-ev.jpg · 사다리 확대 = firstin-s-lens-ladder3.jpg · 방수구 확대 = iso/s-lens-pump-h.webp · 급수 확대 = firstin-s-lens-tank.webp · 조명 · 지휘관 = iso/s-lit-cmd-h.webp · 조명 · 출입구 = iso/s-lit-entry-h.webp · 조명 · 이양 = iso/s-lit-hand-h.webp · 조명 · 구조 = iso/s-lit-resc-h.webp · 조명 · 옥상 = firstin-s-lit-roof.webp · 건물 윗부분 = firstin-g-entry-top-n.png\n[쓰는 법] 「조명」 다섯은 저녁 장면 위 같은 자리에 겹치면 그곳만 밝아진다. 건물 윗부분은 드론을 가리는 덮개다.\n[지난 판] 사다리 확대 firstin-s-lens-ladder2.jpg.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 전기차 확대 = firstin-s-lens-ev.jpg · 사다리 확대 = firstin-s-lens-ladder3.jpg · 방수구 확대 = iso/s-lens-pump-h.webp · 급수 확대 = firstin-s-lens-tank.webp · 조명 · 지휘관 = iso/s-lit-cmd-h.webp · 조명 · 출입구 = iso/s-lit-entry-h.webp · 조명 · 이양 = firstin-s-lit-hand-w.webp · 조명 · 구조 = iso/s-lit-resc-h.webp · 조명 · 옥상 = firstin-s-lit-roof.webp · 건물 윗부분 = firstin-g-entry-top-n.png\n[쓰는 법] 「조명」 다섯은 저녁 장면 위 같은 자리에 겹치면 그곳만 밝아진다. 건물 윗부분은 드론을 가리는 덮개다.\n[지난 판] 사다리 확대 firstin-s-lens-ladder2.jpg · 조명 · 이양 iso/s-lit-hand-h.webp(지휘팀장 빨간 헬멧).",
    "tr": "morph"
   },
   {
@@ -35812,7 +35812,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-s-lens-atk-v.webp",
+     "src": "media/iso/t-firstin-s-lens-atk-w.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -36090,7 +36090,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 지휘소 · 상황판 = iso/mci-goal-02.webp · 의료소 · 부드러운 끝 = iso/mci-goal-01.webp · 분류 구역 · 부드러운 끝 = iso/mci-goal-03.webp · 방수조 확대 = firstin-s-lens-atk-v.webp · 방 전체 불길 = firstin-s-roomfire.webp · 창문 불길 = firstin-s-winfire2f.webp · 굵은 연기 기둥 = firstin-s-plume.webp · 출동 차량 줄 · 따라가기 = firstin-v-follow-d.jpg\n[들어온 날] 2026-12-26 — 다수사상자 교안(미니어처)과 「실기평가표 해설」에서 새로 만든 것.\n[움직임] 방수조 확대 · 방 전체 불길 · 창문 불길 · 굵은 연기 기둥은 저절로 움직인다. 출동 차량 줄은 영상 firstin-v-follow-b.mp4 의 그림이다.\n[지난 판] 방수조 확대 firstin-s-lens-atk-b.webp(검은 용기) · 출동 차량 줄 firstin-v-follow.jpg.\n[싣지 않은 것] 시민 다섯(iso/mci-civ-*.png)은 가로 82px 로 작아 키우면 흐리다. 저녁 장면의 -c2 판은 63 · 64장과 같은 장면의 색 보정 판이다.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 지휘소 · 상황판 = iso/mci-goal-02.webp · 의료소 · 부드러운 끝 = iso/mci-goal-01.webp · 분류 구역 · 부드러운 끝 = iso/mci-goal-03.webp · 방수조 확대 = firstin-s-lens-atk-w.webp · 방 전체 불길 = firstin-s-roomfire.webp · 창문 불길 = firstin-s-winfire2f.webp · 굵은 연기 기둥 = firstin-s-plume.webp · 출동 차량 줄 · 따라가기 = firstin-v-follow-d.jpg\n[들어온 날] 2026-12-26 — 다수사상자 교안(미니어처)과 「실기평가표 해설」에서 새로 만든 것.\n[움직임] 방수조 확대 · 방 전체 불길 · 창문 불길 · 굵은 연기 기둥은 저절로 움직인다. 출동 차량 줄은 영상 firstin-v-follow-b.mp4 의 그림이다.\n[지난 판] 방수조 확대 firstin-s-lens-atk-b.webp(검은 용기) · -v.webp(파란 헬멧) · 출동 차량 줄 firstin-v-follow.jpg.\n[싣지 않은 것] 시민 다섯(iso/mci-civ-*.png)은 가로 82px 로 작아 키우면 흐리다. 저녁 장면의 -c2 판은 63 · 64장과 같은 장면의 색 보정 판이다.",
    "tr": "morph"
   },
   {
@@ -36262,7 +36262,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-s-cmdr-hd2-d.webp",
+     "src": "media/iso/t-firstin-s-cmdr-hd3-d.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -36636,7 +36636,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 펌프차 · 작은 판 = firstin-s-dia-pump.png · 지휘관 · 뒷모습 = firstin-s-cmdr-hd2-d.webp · 지휘관 · 왼팔 가리키기 = iso/fig-cmdr-point-l.webp · 도착 마지막 장면 = firstin-g-arrend-c.jpg · 건물 속 · 4층 구조대상자 = firstin-g-cutz2-n-h-c17h.jpg · 버스 사고 · 부드러운 끝 = iso/mci-place-soft.webp · 차량 도착 · 따라가기 = firstin-v-follow-arr-c.jpg · 방면 돌아보기 · A방면 = firstin-v-orbit-g.jpg\n[들어온 날] 2026-12-26 — 「실기평가표 해설」과 다수사상자 교안(미니어처)에서 새로 만든 것.\n[영상] 차량 도착 · 방면 돌아보기는 영상 firstin-v-follow-arr-c.mp4 · firstin-v-orbit-g.mp4 의 그림이다.\n[지난 판] 건물 속 firstin-g-cutz2-n-h-c16h.jpg · 차량 도착 firstin-v-follow-arr.jpg · -b.jpg · 드론 한 바퀴 firstin-v-orbit.jpg · 부축 iso/s-aid-1.png · 들것 iso/s-carry-1.png(움직이는 판이 다음 장에 있다).\n[확인 필요] 지휘관 뒷모습은 헬멧이 파랑에 가깝다. 이 교안의 기준은 청록(16장)이므로 앞모습과 나란히 쓸 때는 색을 맞춰 본다.\n[함께 들어온 것] 진입 · 구조 걷기 12컷 띠(firstin-s-en12 · re12.webp).",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 펌프차 · 작은 판 = firstin-s-dia-pump.png · 지휘관 · 뒷모습 = firstin-s-cmdr-hd3-d.webp · 지휘관 · 왼팔 가리키기 = iso/fig-cmdr-point-l.webp · 도착 마지막 장면 = firstin-g-arrend-c.jpg · 건물 속 · 4층 구조대상자 = firstin-g-cutz2-n-h-c17h.jpg · 버스 사고 · 부드러운 끝 = iso/mci-place-soft.webp · 차량 도착 · 따라가기 = firstin-v-follow-arr-c.jpg · 방면 돌아보기 · A방면 = firstin-v-orbit-g.jpg\n[들어온 날] 2026-12-26 — 「실기평가표 해설」과 다수사상자 교안(미니어처)에서 새로 만든 것.\n[영상] 차량 도착 · 방면 돌아보기는 영상 firstin-v-follow-arr-c.mp4 · firstin-v-orbit-g.mp4 의 그림이다.\n[지난 판] 건물 속 firstin-g-cutz2-n-h-c16h.jpg · 차량 도착 firstin-v-follow-arr.jpg · -b.jpg · 드론 한 바퀴 firstin-v-orbit.jpg · 부축 iso/s-aid-1.png · 들것 iso/s-carry-1.png(움직이는 판이 다음 장에 있다).\n[색 고침] 지휘관 뒷모습은 이 교안의 기준(16장)에 맞춘 청록 판이다 — 지난 판 firstin-s-cmdr-hd2-d.webp(파랑, 2026-12-28 바꿈).\n[함께 들어온 것] 진입 · 구조 걷기 12컷 띠(firstin-s-en12 · re12.webp).",
    "tr": "morph"
   },
   {
@@ -36760,7 +36760,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-s-cmdr-act2-d.webp",
+     "src": "media/iso/t-firstin-s-cmdr-act3-d.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -36808,7 +36808,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-s-cmdr-listen3.webp",
+     "src": "media/iso/t-firstin-s-cmdr-listen4.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -37182,7 +37182,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 지휘관 · 가리키며 지시 = firstin-s-cmdr-act2-d.webp · 지휘관 · 무전 듣기 = firstin-s-cmdr-listen3.webp · 구조대원 · 무전 뒤 출발 = iso/s-retalk3-hf.webp · 사다리 옮겨 세우기 = firstin-s-rit-ladder.webp · 부축해 걷기 = iso/s-aid-w.webp · 들것 나르기 = iso/s-carry-w.webp · 방수조 · 호스 끌고 대기 = firstin-s-radiocrew.webp · 드론 · 떠 있기 = firstin-s-hover.webp\n[들어온 날] 2026-12-27 — 「실기평가표 해설」에서 새로 만든 것.\n[움직임] 방수조만 멈춘 그림이고 나머지 일곱은 저절로 움직인다. 부축 · 들것은 걷기 띠(firstin-s-aid24-h · firstin-s-carry20.webp)를 제자리에서 걷게 만든 판이다 — 길을 따라 걷게 하려면 띠 원본에 걷기(walk · sheet 24 · 20)를 켠다.\n[그림] 구조대원은 공기용기의 밝은 자리가 뚫려 있던 것을 메운 판이다(tools/iso-ref/piecefix5.py).\n[판단] 「한 장에 한 팀만」은 눈이 흩어지지 않게 하려는 내 의견이다.\n[싣지 않은 것] 전기차 불(firstin-s-evfire.webp)은 가로등 자리를 세로로 비워 둔 판이라 그 장면에서만 맞는다.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 지휘관 · 가리키며 지시 = firstin-s-cmdr-act3-d.webp · 지휘관 · 무전 듣기 = firstin-s-cmdr-listen4.webp · 구조대원 · 무전 뒤 출발 = iso/s-retalk3-hf.webp · 사다리 옮겨 세우기 = firstin-s-rit-ladder.webp · 부축해 걷기 = iso/s-aid-w.webp · 들것 나르기 = iso/s-carry-w.webp · 방수조 · 호스 끌고 대기 = firstin-s-radiocrew.webp · 드론 · 떠 있기 = firstin-s-hover.webp\n[들어온 날] 2026-12-27 — 「실기평가표 해설」에서 새로 만든 것.\n[움직임] 방수조만 멈춘 그림이고 나머지 일곱은 저절로 움직인다. 부축 · 들것은 걷기 띠(firstin-s-aid24-h · firstin-s-carry20.webp)를 제자리에서 걷게 만든 판이다 — 길을 따라 걷게 하려면 띠 원본에 걷기(walk · sheet 24 · 20)를 켠다.\n[그림] 구조대원은 공기용기의 밝은 자리가 뚫려 있던 것을 메운 판이다(tools/iso-ref/piecefix5.py).\n[판단] 「한 장에 한 팀만」은 눈이 흩어지지 않게 하려는 내 의견이다.\n[싣지 않은 것] 전기차 불(firstin-s-evfire.webp)은 가로등 자리를 세로로 비워 둔 판이라 그 장면에서만 맞는다.\n[지난 판] 지휘관 firstin-s-cmdr-act2-d.webp · firstin-s-cmdr-listen3.webp(파란 헬멧).",
    "tr": "morph"
   },
   {
@@ -42731,5 +42731,5 @@
    "tr": "morph"
   }
  ],
- "modified": "2026-12-27T22:41:14.000Z"
+ "modified": "2026-12-27T23:54:43.000Z"
 }
