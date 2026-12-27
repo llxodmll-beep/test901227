@@ -248,11 +248,14 @@ const TS = (() => {
   const MASK_CSS = { circle: 'border-radius:50%;', arch: 'border-radius:999px 999px 0 0;', hexagon: 'clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);', diamond: 'clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);' };
   const CHARTS = { bar: '세로 막대', hbar: '가로 막대', line: '꺾은선', pie: '원형', donut: '도넛' };
   /* 그림 자르기: 틀(요소 크기) 안에서 zoom 배 확대하고 (px, py)% 지점을 보여 준다 */
+  /* 그림 설명 글(alt · 2026-12-27): 화면에는 안 보이고 화면을 소리로 읽어 주는 프로그램이 읽는다. 비우면 꾸밈으로 보고 건너뛴다.
+     그림 요소는 바깥 틀 하나에만 붙인다 — 걷는 인물 · 영상처럼 안에 그림이 여러 겹이어도 한 번만 읽히게 */
+  const altOf = o => String((o && o.alt) || '').replace(/\s+/g, ' ').trim();
   function imgInner(im) {
     const z = Math.max(1, +im.zoom || 1), px = im.px == null ? 50 : +im.px, py = im.py == null ? 50 : +im.py;
     const f = [+im.sepia ? `sepia(${+im.sepia}%)` : '', +im.blur ? `blur(${+im.blur}px)` : '', im.br != null && +im.br !== 100 ? `brightness(${+im.br}%)` : '', im.ct != null && +im.ct !== 100 ? `contrast(${+im.ct}%)` : '', im.sat != null && +im.sat !== 100 ? `saturate(${+im.sat}%)` : '', im.gray ? 'grayscale(1)' : ''].filter(Boolean).join(' ');
     if (im.vsrc && isVideo(im.vsrc)) return `<video class="ts-img ts-vid" src="${E(im.vsrc)}"${im.src ? ` poster="${E(im.src)}"` : ''} muted${im.loop === false ? '' : ' loop'} playsinline preload="metadata" style="${im.src && /\.mp4(\?|$)/i.test(im.vsrc) && !isVideo(im.src) ? `background:url('${cssUrl(im.src)}') ${px}% ${py}% / ${im.fit === 'contain' ? 'contain' : im.fit === 'fill' ? '100% 100%' : 'cover'} no-repeat;` : ''}object-position:${px}% ${py}%;transform:scale(${im.flip ? -z : z}, ${im.flipV ? -z : z});transform-origin:${px}% ${py}%;${im.fit === 'contain' ? 'object-fit:contain;' : im.fit === 'fill' ? 'object-fit:fill;' : ''}${f ? 'filter:' + f : ''}"></video>`;
-    return `<img class="ts-img" src="${E(im.src)}" alt="" draggable="false" style="object-position:${px}% ${py}%;transform:scale(${im.flip ? -z : z}, ${im.flipV ? -z : z});transform-origin:${px}% ${py}%;${im.fit === 'contain' ? 'object-fit:contain;' : im.fit === 'fill' ? 'object-fit:fill;' : ''}${f ? 'filter:' + f : ''}">`;
+    return `<img class="ts-img" src="${E(im.src)}" alt="${im.type ? '' : E(altOf(im))}" draggable="false" style="object-position:${px}% ${py}%;transform:scale(${im.flip ? -z : z}, ${im.flipV ? -z : z});transform-origin:${px}% ${py}%;${im.fit === 'contain' ? 'object-fit:contain;' : im.fit === 'fill' ? 'object-fit:fill;' : ''}${f ? 'filter:' + f : ''}">`;
   }
   function chartSvg(e) {
     const W = Math.max(60, e.w), H = Math.max(60, e.h), fs = +e.fs || 24, kind = CHARTS[e.kind] ? e.kind : 'bar';
@@ -955,7 +958,7 @@ const TS = (() => {
       /* 걷기 컷(sheet = 걷는 컷 수): 그림 한 장에 [서 있는 컷 1 + 걷는 컷 N]이 가로로 놓여 있다. 움직이는 동안만 걷는 컷을 돌리고, 멈추면 서 있는 컷. */
       const sheetN = e.walk && e.src && !e.vsrc && +e.sheet >= 2 ? Math.min(24, Math.round(+e.sheet)) : 0;
       const wk = sheetN ? `<div class="ts-walk ts-sheet" style="--n:${sheetN};--wk:${Math.max(.15, Math.min(1.2, +e.walkT || .3))}s${e.flip ? ';transform:scaleX(-1)' : ''}"><img src="${E(e.src)}" alt="" draggable="false"></div>` : e.walk && e.src && !e.vsrc ? `<div class="ts-walk" style="--hip:${Math.max(30, Math.min(75, +e.walkHip || 53))}%;--wcx:${Math.max(25, Math.min(75, +e.walkC || 50))}%;--wk:${Math.max(.25, Math.min(1.2, +e.walkT || .5))}s;--wa:${Math.max(.5, Math.min(2.5, +e.walkAmp || 1))}"><i class="w-l">${imgInner(e)}</i><i class="w-r">${imgInner(e)}</i><i class="w-t">${imgInner(e)}</i></div>` : '';
-      return `<div class="ts-imgbox${e.fit === 'contain' || e.fit === 'fill' ? ' fit' : ''}" style="${r}">${wk || live || (e.src ? imgInner(e) : '<span class="ts-ph">그림을 넣으세요</span>')}${e.shine ? '<i class="ts-shine"></i>' : ''}${e.stroke && +e.sw && !/clip-path/.test(r) ? `<i style="position:absolute;inset:0;border:${+e.sw}px solid ${col(e.stroke)};border-radius:inherit;pointer-events:none"></i>` : ''}</div>`;
+      return `<div class="ts-imgbox${e.fit === 'contain' || e.fit === 'fill' ? ' fit' : ''}"${e.src && altOf(e) ? ` role="img" aria-label="${E(altOf(e))}"` : ''} style="${r}">${wk || live || (e.src ? imgInner(e) : '<span class="ts-ph">그림을 넣으세요</span>')}${e.shine ? '<i class="ts-shine"></i>' : ''}${e.stroke && +e.sw && !/clip-path/.test(r) ? `<i style="position:absolute;inset:0;border:${+e.sw}px solid ${col(e.stroke)};border-radius:inherit;pointer-events:none"></i>` : ''}</div>`;
     }
     if (e.type === 'shape') {
       const sh = SHAPES[e.shape] ? e.shape : 'rect';
@@ -1296,7 +1299,7 @@ const TS = (() => {
       if (n.nodeType !== 1 || n.classList.contains('ts-stairs') || n.classList.contains('ts-mark') || n.tagName.toLowerCase() === 'svg') return;
       const cs = getComputedStyle(n); if (cs.display === 'none') return; const b = box(n), z = zoomOf(n);
       const card = n.classList.contains('ts-card');
-      if (n.classList.contains('ts-pic')) { const im = s.image || {}; if (im.src) out.push(Object.assign(newEl('image', b.x, b.y, b.w, b.h), { src: im.src, zoom: im.zoom, px: im.px, py: im.py, mask: 'round', radius: 26, shadow: true })); if (im.caption) out.push(Object.assign(newEl('text', b.x + 30, b.y + b.h - 56, b.w - 60, 40), { html: F(im.caption), fs: 22, color: '#FFFFFF' })); return; }
+      if (n.classList.contains('ts-pic')) { const im = s.image || {}; if (im.src) out.push(Object.assign(newEl('image', b.x, b.y, b.w, b.h), { src: im.src, ...(im.alt ? { alt: im.alt } : {}), zoom: im.zoom, px: im.px, py: im.py, mask: 'round', radius: 26, shadow: true })); if (im.caption) out.push(Object.assign(newEl('text', b.x + 30, b.y + b.h - 56, b.w - 60, 40), { html: F(im.caption), fs: 22, color: '#FFFFFF' })); return; }
       if (n.tagName === 'TABLE') { out.push(Object.assign(newEl('table', b.x, b.y, b.w, b.h), { rows: [...n.rows].map(r => [...r.cells].map(c => c.textContent)), head: true, fs: Math.round(parseFloat(cs.fontSize) * z) })); return; }
       if (n.tagName === 'I') { if (b.w > 8 && alpha(cs.backgroundColor)) out.push(Object.assign(newEl('shape', b.x, b.y, b.w, b.h), { shape: 'rect', fill: token(cs.backgroundColor), html: '' })); return; }
       if (card) out.push(Object.assign(newEl('shape', b.x, b.y, b.w, b.h), { shape: 'card', radius: Math.round(parseFloat(cs.borderTopLeftRadius) * z), html: '' }, n.matches('.last, .b') ? { stroke: 'accent', sw: 2 } : {}, n.closest('[data-step]') ? { step: +n.closest('[data-step]').dataset.step, anim: ANIMS[s.itemAnim] ? s.itemAnim : 'rise' } : {}));
