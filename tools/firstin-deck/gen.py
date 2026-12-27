@@ -575,7 +575,12 @@ def bimg(name, box, dx=0, dy=0, **k):
     x0, y0, x1, y1 = box; g = 2097.2 / 2500; return oimg('s-%s.png' % name, ((x0 + dx) * g + 194.3) / .67, ((y0 + dy) * g - 137.4) / .67, (x1 - x0) * g / .67, (y1 - y0) * g / .67, **k)
 
 
-def late(drive=None, key=True, lad=False, **k):
+def sup(n, **k):
+    """물탱크차 → 1선 펌프 급수 수관(2026-12-27 새 판, cut/r47_supply.py). n = 펌프차가 선 모습: e 진입 · d 배치 · a 임무부여 · r 요청/지휘/구조"""
+    return oimg('s-sup5-%s.webp' % n, 1610, 640, 450, 290, **k)
+
+
+def late(drive=None, key=True, lad=False, hose='e', **k):
     """후착대 — 소화전 옆 옆길에 한 줄로 대기하는 후착 펌프차 + 후착 물탱크차(2026-12-26 사용자 요청 33 · 37쪽 "누적된 상황"). 33쪽 클릭 3에 들어와 뒤 장면까지 그대로 서 있다(cut/r27_stage.py).
     drive = 들어오는 클릭 번호. 큰길은 비워 사다리차 자리로 둔다"""
     B = (1955.2, 45.3, 550.9, 450.7); o = [oimg('s-late-road.png', *B, **dict(k, anim='none'))]; key = key and not drive
@@ -588,7 +593,7 @@ def late(drive=None, key=True, lad=False, **k):
         o.append(e)
     if drive: o[-1].update(sfx='siren', sfxVol=.3, sfxDur=3.4)
     o.append(oimg('s-late-fg3.png', 1955.2 - 200 * 1.25205, 45.3 - 140 * 1.25205, 640 * 1.25205, 500 * 1.25205, **dict(k, anim='none')))
-    if key: o += [oimg('s-sup3.webp', 2070, 410, 222, 272, **k), bimg('keytank', (1190, 540, 1510, 780), **k), oimg('s-sup2.webp', 1609, 636, 446, 291, **k)]
+    if key: o += [oimg('s-sup3.webp', 2070, 410, 222, 272, **k), bimg('keytank', (1190, 540, 1510, 780), **k), sup(hose, **k)]
     if lad: o += [bimg('aerial-e', (1240, 430, 1790, 800), 170, 20, **k), front('entry', **dict(k, anim='none'))]      # 37쪽에 온 사다리차(앞쪽 나무 · 집은 차 위로 다시)
     # 중요 탱크 · 급수 호스도 뒤 장면까지 그대로
     return o
@@ -636,7 +641,7 @@ def monitor(x, y, w=170, live=False, **k):
 
 # ── 단면 확대 그림(cutz) 안의 자리: 원래 그림 px → 확대 그림 px (tools/firstin-deck/cut/cutz.py 와 같은 값) ──
 ZX, ZY, ZZ = 689, 153, 1.8
-ZSC, ZFH = .81, 39                                  # 안에 있는 대원의 크기 · 발에서 가운데까지(원래 그림 px)
+ZSC, ZFH = 1.0, 48                                  # 안에 있는 대원의 크기 · 발에서 가운데까지(원래 그림 px)
 UP = [(1540, 596), (1486, 478), (1540, 470), (1486, 356)]   # 계단: 2층 바닥 → 3층 → (되돌아) → 4층
 
 
@@ -734,12 +739,13 @@ def dilemma(n):
         x, d = 48 + j * 592, round(.6 + .5 * j, 2); c = dict(q, delay=d); lo = k.lower(); w_ = lambda dl, **r: dict(step=q['step'], exit=q['exit'], delay=round(d + dl, 2), **r); g = len(e)
         e += [S(x, 602, 572, 420, '#14203C', shape='round', radius=12, stroke=col, sw=3, anim='rise', dur=.6, **c), S(x + 20, 616, 66, 66, col, k, 40, '#FFFFFF', shape='round', radius=10, anim='rise', dur=.6, **c), T(x + 104, 622, 450, 54, t, 38, '#FFFFFF', 800, lh=1.4, ls=-0.04, anim='rise', dur=.6, **c)]
         e[g].update(idle='trace', idleC={'A': '255,154,77', 'B': '92,184,238'}[k], idleP=6, idleAt=round(3.0 * j, 1), idleA=1)      # 테두리에 빛이 돈다(A 와 B 가 3초씩 엇갈려)
-        e.append(img('s-ch-bg-%s.webp' % lo, x + 20, 694, 532, 180, anim='fade', **w_(.2)))
-        if k == 'A': e.append(dict(img('s-aid24-m.webp', x + 200, 696, 172, 177.3, anim='fade', **w_(.45)), walk='always', sheet=24, walkT=1.1))
-        else: e += [img('s-evcard-a.webp', x + 30, 697, 206, 173.2, anim='fade', **w_(.4)), img('s-waterb.webp', x + 196, 742, 170, 117, anim='fade', **w_(.9)), img('s-team-d2.png', x + 352, 728, 200, 136.6, anim='fade', **w_(.55))]
+        if k == 'A': e.append(img('s-ch-bg-a.webp', x + 20, 694, 532, 180, anim='fade', **w_(.2))); e.append(dict(img('s-aid24-m2.webp', x + 200, 696, 172, 177.3, anim='fade', **w_(.45)), walk='always', sheet=24, walkT=1.1))
+        else:      # 2026-12-27 사용자 요청 「질식소화덮개 · 이동식 소화수조 이미지도 중간에」: 물 → 덮개 → 수조 세 칸이 각각 움직인다(cut/r50_evops.py)
+            for m, cp_ in enumerate(('① 방수', '② 질식소화덮개', '③ 이동식 수조')):
+                X_ = x + 20 + m * 180; e += [img('s-ch-ev%d.webp' % (m + 1), X_, 694, 172, 180, anim='fade', **w_(.3 + m * .35)), S(X_, 834, 172, 40, 'rgba(8,13,28,.88)', shape='round', radius=9, anim='fade', **w_(.4 + m * .35)), T(X_ + 2, 837, 168, 34, cp_, 24, '#FFFFFF', 800, 'center', lh=1.35, ls=-0.07, anim='fade', **w_(.45 + m * .35))]
         for m, (hd, hc, tx) in enumerate((('얻는 것', '#7ADCE6', up), ('감수할 것', '#FF9A8A', dn))):
             X_ = x + 20 + m * 272
-            e += [S(X_, 886, 260, 122, 'rgba(255,255,255,.07)', shape='round', radius=10, anim='fade', **w_(.7 + m * .3)), img('s-ch-%s%d.webp' % (lo, m + 1), X_ + 8, 894, 106, 106, anim='pop', **w_(.8 + m * .3)),
+            e += [S(X_, 886, 260, 122, 'rgba(255,255,255,.07)', shape='round', radius=10, anim='fade', **w_(.7 + m * .3)), img('s-ch-%s%d.webp' % (lo, m + 1 + (m == 1)), X_ + 8, 894, 106, 106, anim='pop', **w_(.8 + m * .3)),
                   T(X_ + 124, 892, 134, 32, hd, 24, hc, 800, lh=1.3, anim='fade', **w_(.85 + m * .3)), T(X_ + 124, 924, 136, 78, tx, 27, '#FFFFFF', 800, lh=1.36, ls=-0.05, anim='fade', **w_(.9 + m * .3))]
         for q_ in e[g:]: q_['link'] = 'slide:sc-risk-%s' % lo
     e += [dict(T(900, 532, 526, 44, '상자를 누르면 결과가 펼쳐진다', 28, '#FFD2A8', 700, 'right', lh=1.4, ls=-0.03, anim='fade', delay=1.9, **q), rk=900), dict(id='dil-cd', type='widget', kind='countdown', x=1236, y=640, w=196, h=196, sec=30, unit='초', look='dark', step=q['step'], exit=q['exit'], anim='fade', delay=1.6), T(1226, 850, 216, 130, '하나를 고르고<br>이유를 말한다', 29, '#FFFFFF', 800, 'center', lh=1.42, ls=-0.04, anim='fade', delay=1.8, **q)]
@@ -756,22 +762,23 @@ def scar(k='b', **q):
 
 def choice(k):
     """39쪽 갈림길의 결과 장(숨긴 장, 상자를 누르면 온다 · 2026-12-26 사용자 요청): 장이 열리면 고른 대로 상황이 흘러가고, 클릭 1 = 얻은 것 · 치른 값, 클릭 2 = 보완 명령. 다 보면 39쪽 판단 예시로 돌아간다"""
-    ev = lambda **q: oimg('s-evfire.webp', 678.75, 387.8, 294, 325.9, **q); C38 = (1262, 885); A = k == 'A'
+    ev = lambda **q: oimg('s-evfire.webp', 678.75, 387.8, 294, 325.9, **q); C38 = (1262, 885); A = k == 'A'; CV_X, CV_Y, CV_W, CV_H = 691, 532.4, 269.5, 220.5      # 덮인 전기차 = 렌더 그림판(1100×900) × 172/702
     e = [splate('entry'), scar()] + late(lad=True) + [oimg('s-lit-roof.webp', 1000, 0, 600, 240)] + spot('entry')[:1] + [oimg('s-lz4-d.png', 790, 902, 440, 184.6), chief(*C38), monitor(1400, 972)]
     if A:      # 구조는 끝나 가지만 전기차 불이 커져 의료소 쪽으로 번진다
         e += [oimg('s-roofman2.png', 1202, 62, 102, 142, exit=1), ev(exit=2), oimg('s-evfire.webp', 610, 318, 412, 457, anim='fade', dur=2.2, delay=1.6, exit=2), oimg('s-evfire.webp', 678.75, 387.8, 294, 325.9, step=2, anim='fade', dur=1.0), oimg('s-flamev.webp', 740, 600, 170, 210, anim='fade', dur=1.8, delay=3.0, exit=2)]
         # 2026-12-27 사용자 요청: 어깨동무 부축은 주 출입구에서 나오고, 그 타이밍에 4층 창가 구조대상자는 사라진다(그림 조각 cut/r42_out.py · 발 자리와 키는 배경 원근에 맞춤)
         sx, sy = 2316.2 / 2500, 1306.1 / 1410; pc = lambda n, x0, y0, x1, y1, **q: img(n, -81.4 + x0 * sx, -40.7 + y0 * sy, (x1 - x0) * sx, (y1 - y0) * sy, anim='fade', **q)
         hh = lambda y: 95 + (y - 680) * .427; FT = [(722, 668), (712, 692), (672, 716), (598, 745), (505, 782)]; CP = [(x, y - .488 * hh(y)) for x, y in FT]; hE = hh(782)
-        ad = dict(img('s-aid24-m.webp', 505 - hE * 260 / 268 / 2, CP[-1][1] - hE / 2, hE * 260 / 268, hE, anim='path', exit=2), path='M ' + ' L '.join('%.1f %.1f' % q for q in CP), pathNear='%.3f,%.1f,%.1f,1' % (hh(668) / hE, CP[0][1], CP[-1][1]), ease='linear', walk=True, sheet=24, gait=1, walkT=1.0, delay=1.8, dur=6.0)
+        ad = dict(img('s-aid24-m2.webp', 505 - hE * 260 / 268 / 2, CP[-1][1] - hE / 2, hE * 260 / 268, hE, anim='path', exit=2), path='M ' + ' L '.join('%.1f %.1f' % q for q in CP), pathNear='%.3f,%.1f,%.1f,1' % (hh(668) / hE, CP[0][1], CP[-1][1]), ease='linear', walk=True, sheet=24, gait=1, walkT=1.0, delay=1.8, dur=6.0)
         i_ = next(i for i, z in enumerate(e) if 'cmdr' in str(z.get('src'))); e[i_:i_] = [pc('s-win4-empty-a.webp', 732, 364, 816, 454, delay=.7, dur=.9), pc('s-door-out-a.webp', 790, 620, 930, 860, delay=.1, dur=.8), ad]
         e += otag(1372, 690, '주 출입구로 구조', TEAL, side='r', delay=2.6, exit=2) + otag(880, 560, '전기차 불이 의료소 쪽으로', RED_, side='r', delay=3.6, exit=2)
         e += [outjet(1090, 860, (850, 640), step=2, delay=.9), outteam(1090, 860, step=2, delay=.4, dur=.3, anim='fade'), zone(836, 668, 150, 92, '217,52,43', step=2, delay=.2)] + otag(690, 905, '의료소 옮김', TEAL, step=2, delay=1.4) + otag(1000, 700, '추가 물줄기', OR, side='r', step=2, delay=1.8)
     else:      # 전기차 불은 잡히지만 3층 불이 4층으로 올라간다
-        e += [oimg('s-roofman2.png', 1202, 62, 102, 142), ev(exit=1), oimg('s-smokev.webp', 690, 330, 240, 320, anim='fade', dur=1.6, delay=2.6)]
-        e += [outjet(1090, 860, (850, 640), delay=.9, dur=.5, anim='fade'), outteam(1090, 860, delay=.3, dur=.3, anim='fade'), oimg('s-flamev.webp', 1178, 205, 150, 180, anim='fade', dur=2.0, delay=3.0, exit=2), oimg('s-flamev.webp', 1150, 300, 220, 250, anim='fade', dur=2.0, delay=2.0, exit=2)]
-        e += otag(850, 560, '전기차 화염 억제', TEAL, side='l', delay=3.2, exit=2) + otag(1330, 300, '3층 불이 4층으로', RED_, side='r', delay=4.0, exit=2)
-        e += otag(1330, 300, '4층 — 사다리차로 구조', OR, side='r', step=2, delay=.5) + otag(1330, 440, '3층 — 두 번째 물줄기', TEAL, side='r', step=2, delay=1.1)
+        e += [oimg('s-roofman2.png', 1202, 62, 102, 142), ev(exit=1), oimg('s-smokev.webp', 690, 330, 240, 320, anim='fade', dur=1.6, delay=2.6, exit=1), oimg('s-covered.webp', CV_X, CV_Y, CV_W, CV_H, step=1, anim='fade', dur=.8, delay=3.0)]
+        e += [outjet(1090, 860, (850, 640), delay=.9, dur=.5, anim='fade', exit=1), outteam(1090, 860, delay=.3, dur=.3, anim='fade'), oimg('s-flamev.webp', 1178, 205, 150, 180, anim='fade', dur=2.0, delay=3.0, exit=4), oimg('s-flamev.webp', 1150, 300, 220, 250, anim='fade', dur=2.0, delay=2.0, exit=4)]
+        e += otag(850, 560, '전기차 화염 억제', TEAL, side='l', delay=3.2, exit=1) + otag(1330, 300, '3층 불이 4층으로', RED_, side='r', delay=4.0, exit=1) + otag(1330, 300, '3층 불이 4층으로', RED_, side='r', step=3, delay=.3, exit=4)
+        tv = pp(840 / 19.2, 640 / 10.8); e += lens('s-lens-cover.webp', 790, 40, 610, 512, '질식소화덮개 — 산소를 막고 불길 · 연기를 누른다', to=tv, col='#5CB8EE', step=1, delay=.2, exit=2) + lens('s-lens-pool.webp', 790, 40, 610, 512, '이동식 소화수조 — 배터리를 물에 담가 식힌다', to=tv, col='#5CB8EE', step=2, delay=.2, exit=3)
+        e += otag(1330, 300, '4층 — 사다리차로 구조', OR, side='r', step=4, delay=.5) + otag(1330, 440, '3층 — 두 번째 물줄기', TEAL, side='r', step=4, delay=1.1)
     col = '#E8590C' if A else '#2F86D6'
     e += [S(24, 40, 760, 78, 'rgba(8,13,28,.94)', shape='round', radius=10, anim='wipe', dur=.6), S(24, 40, 78, 78, col, k, 44, '#FFFFFF', shape='round', radius=10, anim='fade'), T(124, 56, 640, 48, '구조를 계속했다' if A else '전기차를 먼저 막았다', 38, '#FFFFFF', 800, lh=1.3, ls=-0.04, anim='mask', delay=.3)]
     b = dict(anim='fade', delay=.8); y = 130      # 아래쪽은 도구 막대가 올라와 가린다 → 제목 밑에 둔다
@@ -908,7 +915,7 @@ def _plates_move(shot, n):
                 + otag(1660, 690, '1선 펌프', OR, step=4, exit=5) + otag(1985, 535, '중요 탱크', OR, step=4, delay=.4, exit=5)
                 + [d2] + LQ5 + [ring(2252, 470, REDC, r=58, step=5, delay=.5), oimg('s-sup3.webp', 2070, 410, 222, 272, step=5, delay=.9, anim='fade', dur=.9), sig((2254, 470), (2106, 622), '#2FB4C2', step=5, delay=1.5, dur=1.0), ring(2106, 612, TEALC, r=52, step=5, delay=2.4)]
                 + lens('s-lens-tank.webp', 34, 96, 440, 400, '① 소화전 → 중요 탱크', step=5, delay=1.7, exit=6)
-                + [oimg('s-sup2.webp', 1609, 636, 446, 291, step=5, delay=3.6, anim='fade', dur=.9), sig((1990, 666), (1690, 897), '#2FB4C2', step=5, delay=4.2, dur=1.1)]
+                + [sup('d', step=5, delay=3.6, anim='fade', dur=.9), sig((1990, 666), (1677, 850), '#2FB4C2', step=5, delay=4.2, dur=1.1)]
                 + otag(2262, 425, '소화전', RED_, step=5, delay=.6) + otag(1975, 535, '중요 탱크', OR, step=5, delay=.9) + otag(1560, 690, '1선 펌프', OR, step=5, delay=3.6)
                 + lens('s-lens-pump-b.webp', 34, 560, 440, 400, '② 중요 탱크 → 1선 펌프', to=pp(1655 / 19.2, 868 / 10.8), step=5, delay=4.6, exit=6)
                 # 클릭 6: 물의 마지막 자리 — 1선 펌프에서 호스를 늘여 대원 2명이 관창을 잡고 문 앞에서 진입 대기(2026-12-26 사용자 요청)
@@ -917,7 +924,7 @@ def _plates_move(shot, n):
     if shot == 'assign':
         # 현장지휘관이 대원 2명에게 손으로 가리키며 지시한다. 클릭 1: 무전이 후착 펌프차로 → 후착 진압대원 2명이 D방면(인접 건물 쪽)에서 방수한다. 클릭 2: 결과 보고가 돌아온다
         C2 = (1136, 885); LP = (2395, 560); TM = (2085, 772)      # 후착 펌프차는 뒤로, 방수조는 두 펌프차 사이 빈 도로에(차 · 서 있는 대원과 겹치던 것을 2026-12-25 고침). 방수하는 동안 서 있는 대원은 두지 않는다
-        return ([splate('assign'), front('assign')] + late() + [strip('en12-d', 108, (1330, 508), (1152, 630), step=1, delay=.85, dur=1.9, walkT=.2, vanish=True), strip('en12-d', 108, (1282, 530), (1066, 652), step=1, delay=.85, dur=1.9, walkT=.2, vanish=True)] + otag(1104, 780, '현장지휘관')
+        return ([splate('assign'), front('assign')] + late(hose='a') + [strip('en12-d', 108, (1330, 508), (1152, 630), step=1, delay=.85, dur=1.9, walkT=.2, vanish=True), strip('en12-d', 108, (1282, 530), (1066, 652), step=1, delay=.85, dur=1.9, walkT=.2, vanish=True)] + otag(1104, 780, '현장지휘관')
                 + [ring(C2[0], C2[1], TEALC, step=1, exit=2), sig(C2, LATEP, '#2FB4C2', step=1, dur=1.0, exit=2, exitAnim='fade'),
                    outjet(*TM, (1690, 430), step=1, delay=3.4), outteam(*TM, step=1, delay=2.75, dur=.3)]
                 + otag(1700, 390, 'D방면 — 연소확대 방지', OR, step=1, delay=3.8)
@@ -933,7 +940,7 @@ def _plates_move(shot, n):
         fr = (CM[0], CM[1] - 70)
         aer = bimg('aerial-e', (1240, 430, 1790, 800), 170, 20, step=2, sfx='siren', sfxVol=.3, sfxDur=4)      # 사다리차는 가까운 차로로 들어와 물탱크차 뒤에 선다(급수 호스를 밟지 않게)
         aer.update(anim='path', path='M %.1f %.1f L %.1f %.1f' % (aer['x'] + aer['w'] / 2 + 620, aer['y'] + aer['h'] / 2 - 150, aer['x'] + aer['w'] / 2, aer['y'] + aer['h'] / 2), dur=3.4, delay=2.0, ease='out')
-        return ([splate('entry')] + cmdr_at('r', exit=2) + [arr] + late(key=False) + late()[4:6] + [aer, front('entry', step=2, anim='none')] + late()[6:] + box
+        return ([splate('entry')] + cmdr_at('r', exit=2) + [sup('e'), arr] + late(key=False) + late()[4:6] + [aer, front('entry', step=2, anim='none')] + [sup('r', step=2, delay=2.6, anim='fade', dur=.8)] + box
                 + [ring(*fr, TEALC, step=1, exit=2), sig(fr, room, '#2FB4C2', step=1, dur=1.3, exit=2, exitAnim='fade'), sig(fr, room, '#2FB4C2', step=1, dur=1.3, delay=.35, exit=2, exitAnim='fade'), ring(room[0], room[1], TEALC, r=60, step=1, delay=1.3, exit=2)]
                 + [sig(fr, room, '#FF6A3D', step=2, dur=1.3), sig(fr, room, '#FF6A3D', step=2, dur=1.3, delay=.35), ring(room[0], room[1], REDC, r=60, step=2, delay=1.3)]
                 + otag(1030, 850, '구급차 추가 도착', TEAL, step=2, delay=3.6) + otag(2230, 520, '사다리차 도착', OR, side='l', step=2, delay=5.4))
@@ -966,7 +973,7 @@ def _plates_move(shot, n):
             return [S(x, y, w, 60, 'rgba(11,17,33,.93)', shape='round', radius=8, stroke=col, sw=2, anim='pop', dur=.4, delay=d, **q), S(x, y, 84, 60, col, shape='round', radius=8, anim='pop', dur=.4, delay=d, **q),
                     T(x, y + 12, 84, 36, k, 26, '#FFFFFF', 800, 'center', ls=-0.02, anim='fade', delay=round(d + .1, 2), **q), T(x + 98, y + 9, w - 100, 42, t, 29, '#FFFFFF', 700, 'left', ls=-0.03, anim='mask', dur=.6, delay=round(d + .2, 2), **q)]
         # 클릭 1: 문 앞 인도에 선 진압대원 2인 1조(관창 — r6_radiocrew.py)와 네 박자(호출 → 응답 → 송신 → 복창)를 주고받는다. 클릭 3: 4층에서 우선순위보고(빨강)가 날아온다
-        return ([splate('cmd'), scar()] + late(lad=True) + spot('cmd') + [monitor(1108, 975, live=True)] + ptag(*CMD, '현장지휘관', exit=1)
+        return ([splate('cmd'), scar()] + late(lad=True, hose='r') + spot('cmd') + [monitor(1108, 975, live=True)] + ptag(*CMD, '현장지휘관', exit=1)
                 + [img('s-radiocrew.webp', 744, 504, 240, 148, step=1, anim='fade', dur=.5)]
                 + [sig(a, b, c, step=1, dur=.7, delay=round(.1 + 1.7 * n, 2), exit=2, exitAnim='fade') for n, (a, b, c) in enumerate(((C0, RT, '#2FB4C2'), (RT, C0, OR)) * 2)]
                 + say(938, 742, '호출', '진압1조, 여기 현장지휘관', TEAL, 0) + say(938, 812, '송신', '3층 잔불 정리, 2인 1조로 진입하라', TEAL, 2) + say(250, 470, '응답', '여기 진압1조', OR, 1) + say(250, 540, '복창', '3층 잔불 정리, 2인 1조 진입', OR, 3)
@@ -1002,16 +1009,16 @@ def _plates_move(shot, n):
                 + otag(1478, 560, '비상탈출로', TEAL, side='r', step=2, delay=8.0, exit=3) + otag(1252, 766, 'RIT — 구조대원 2명', RED_, side='l', step=2, delay=11.2, exit=3)
                 + lens('s-lens-ladder.jpg', 1150, 36, 280, 330, '복식사다리', to=pp(1487 / 19.2, 470 / 10.8), step=2, delay=8.4, exit=3)
                 + [dict(splate('cutz2', 3), src='media/firstin-g-cutz2-n-h-c3.jpg')] + zfire(230, step=3, delay=.6) + [e1, e2, e3, e4] + ztag(1500, 510, '긴급탈출 — 계단으로 철수', RED_, side='r', step=3, delay=.8)
-                + [out3, scar(step=3, delay=T3, anim='fade', dur=1.2)] + late(step=3, lad=True, delay=T3, anim='fade', dur=.6) + spot('resc2', step=3, delay=T3, dur=1.0) + [S(cx - 130, cy - 44, 260, 88, 'rgba(47,180,194,.24)', shape='ellipse', radius=44, stroke='#2FB4C2', sw=5, anim='pop', step=3, delay=round(T3 + .6, 2))]
-                + [strip(n_, 112, (990 + i_ * 14, 742), t_, step=3, delay=round(T3 + .25 + i_ * .12, 2), walkT=.24) for i_, (n_, t_) in enumerate((('en12-d', (955, 792)), ('en12-d', (1003, 808)), ('re12-d', (1046, 794)), ('re12-d', (1088, 806))))]      # 빠져나온 4명이 원 안에 모인다
+                + [out3, scar(step=3, delay=T3, anim='fade', dur=1.2)] + late(step=3, lad=True, hose='r', delay=T3, anim='fade', dur=.6) + spot('resc2', step=3, delay=T3, dur=1.0) + [S(cx - 130, cy - 44, 260, 88, 'rgba(47,180,194,.24)', shape='ellipse', radius=44, stroke='#2FB4C2', sw=5, anim='pop', step=3, delay=round(T3 + .6, 2))]
+                + [strip(n_, 136, (990 + i_ * 14, 736), t_, step=3, delay=round(T3 + .25 + i_ * .12, 2), walkT=.24) for i_, (n_, t_) in enumerate((('en12-d', (944, 786)), ('en12-d', (1000, 806)), ('re12-d', (1050, 788)), ('re12-d', (1102, 804))))]      # 빠져나온 4명이 원 안에 모인다
                 # RIT 구조대원 2명이 쓰러진 사람을 끌고 나와 → 구급대원 들것에 옮기고 → 임시의료소로(2026-12-26 사용자 요청, cut/r29_drag.py — 앞에 기다리는 시간 LEAD = T3 가 들어 있다)
                 + [img('s-drag.webp', 440, 500, 520, 340, fit='fill', step=3, anim='none')]
                 + ptag(79, 77.5, '집결 · 인원점검', TEAL, step=3, delay=round(T3 + .9, 2)) + tagat(842, 470, 'RIT — 끌어내기', RED_, step=3, delay=round(T3 + 1.2, 2)) + tagat(612, 640, '구급대에 인계', OR, side='l', step=3, delay=round(T3 + 6.2, 2)) + tagat(470, 905, '임시의료소로 이송', '#2FB4C2', side='l', step=3, delay=round(T3 + 8.6, 2)))
     if shot == 'handover':
-        V = (1330, 965)
+        V = (1264, 985)      # 물탱크차와 떨어지게 앞으로(2026-12-27)
         hv = splate('handover', 1); hv['delay'] = 3.6
         lt = spot('hand', step=1, delay=3.6, dur=1.0)
-        e = [splate('entry'), scar()] + late(lad=True) + spot('entry') + [spr('van', *V, frm=along(V, 900, -.2), step=1, dur=3.4, ease='out', sfx='siren', sfxVol=.3, sfxDur=3.8), front('entry', step=1), hv, scar(step=1, delay=3.6, anim='fade', dur=1.2)] + [q for q in late(step=1, lad=True, delay=3.6, dur=.6, anim='fade') if 's-sup2' not in q['src']] + lt + [monitor(1112, 1032, 150, live=True, exit=1), watch(1212, 1082, 186, exit=1), monitor(1728, 921, 130, live=True, step=1, delay=3.6, dur=1.0)]
+        e = [splate('entry'), scar()] + late(lad=True) + spot('entry') + [spr('van', *V, frm=along(V, 900, -.2), step=1, dur=3.4, ease='out', sfx='siren', sfxVol=.3, sfxDur=3.8), front('entry', step=1), hv, scar(step=1, delay=3.6, anim='fade', dur=1.2)] + [q for q in late(step=1, lad=True, delay=3.6, dur=.6, anim='fade') if 's-sup5' not in q['src']] + lt + [monitor(1112, 1032, 150, live=True, exit=1), watch(1212, 1082, 186, exit=1), monitor(1728, 921, 130, live=True, step=1, delay=3.6, dur=1.0)]
         e += ptag(90, 58, '지휘팀장 도착', RED_, step=1, exit=2, delay=4.4)
         e += otag(1545, 785, '대면 인수인계', OR, step=2, exit=3)
         e += otag(1590, 785, '지휘권 인수 — 상급지휘관', RED_, step=3)
@@ -1036,7 +1043,7 @@ MVNOTE = dict(
     request='왼쪽 위 = 119종합상황실 미니어처(무전을 받는 곳). 클릭 1 · 2에 현장지휘관의 무전 점이 상황실로 간다. 클릭 2 끝에 요청한 구급차가 도착하고, 사다리차가 오른쪽에서 들어와 물탱크차 뒤 가까운 차로에 선다(약 5초) — 급수 호스를 밟지 않는 자리다. 앞 장면의 물탱크차 · 급수 호스 · 후착대는 그대로 있다.',
     risk='클릭 1에 드론이 이착륙장에서 떠올라 건물을 한 바퀴 돌고(약 8초) 옥상 높이에 멈춰 조명으로 옥상을 비춘다. 현장지휘관 옆 영상송출장비(모니터 + 받침대)와 오른쪽 큰 화면에 드론 영상이 같은 순서로 나온다: A → B → C → D방면 → 옥상층(구조대상자 1명 — 시나리오의 둘째 구조대상자). 이 모니터는 이어지는 장면에도 켜져 있다. [주의] 영상은 우리 현장 그림의 벽면으로 만든 가상 영상이며, 그림에 없는 C · D방면은 A · B방면 벽을 응용한 모습이다. 클릭 2에 조명이 건물 앞을 비추고 외장재 · 유리가 떨어져 부서진다. 낙하물이 떨어지는 채로 클릭 3에 B방면 골목의 전기차가 열폭주한다(차 밑에서 뿜는 불줄기 · 잿빛 흰 연기, 오른쪽 위 확대 화면). 바로 앞이 임시의료소다. 클릭 4에 딜레마 — 쓸 수 있는 물줄기는 하나(가상 조건)인데 구조를 계속할지, 전기차를 먼저 막을지. 30초 동안 하나를 고르고 이유를 말하게 한다. 클릭 5에 두 곳 모두 진입 금지 구역이 쳐지고 그 자리의 대원이 화면 밖으로 물러난다. [딜레마 진행] 정답을 맞히는 문제가 아니라 근거를 말하는 연습이다. 화면의 「판단 예시」는 강사용 예시이며 공식 정답이 아니다. 근거: 현장지휘론 p.302 — 구조 가능한 구조대상자가 있으면 상당한 정도의 위험을 감수한다 · 구조 가능한 희생자는 모든 사고현장 작전에서 항상 1순위 · 아무리 많은 재산도 소방대원의 생명보다 가치 있는 것은 없다. 이어 묻기: 의료소는 누가 어디로 옮기나 / 물줄기가 더 오면 어디에 쓰나 / 상황이 바뀌면 언제 결정을 바꾸나. [확인 필요] 전기차 화재의 방수 방법 · 안전거리 같은 수치는 소방청 전기자동차 화재대응 가이드 최신판으로 확인한 뒤 말한다(화면에는 넣지 않았다). 다음 장면부터 전기차는 불이 꺼진 뒤의 그을린 모습이다. 조명은 이어지는 대원안전 · 무전 · 인계 장면까지 켜져 있다. (도는 동안의 하늘색 삼각형 빛은 드론이 지금 어디를 찍는지 보여 주는 표시다 — 실제 장비가 레이저를 쏘는 모습이 아니다.) 드론은 위험요인을 찾는 수단의 예시이며 평가표 세부지표에 드론이 적혀 있는 것은 아니다.',
     **{'risk-a': '40쪽에서 A 상자를 누르면 오는 장(숨긴 장이라 차례로 넘길 때는 나오지 않는다). 4층 창가의 구조대상자가 사라지고(집 안에서 구조된 것) 구조대원 두 명이 어깨동무로 부축해 주 출입구로 내려온다. 그동안 전기차 불이 의료소 쪽으로 커진다. 클릭 1 = 얻은 것 · 치른 값, 클릭 2 = 그래서 덧붙일 명령. 한 번 더 넘기거나 [판단 예시 보기]를 누르면 40쪽 마지막 화면으로 돌아간다. 이 전개는 교육용 가정이며, 현실의 결과를 예측한 것이 아니다 — 정답을 가리는 것이 아니라 이유와 보완 명령을 말하게 하는 장이다.',
-       'risk-b': '40쪽에서 B 상자를 누르면 오는 장(숨긴 장). 방수조가 전기차에 물을 뿌려 불길이 줄어드는 동안 3층 불이 4층 창으로 올라간다. 클릭 1 = 얻은 것 · 치른 값, 클릭 2 = 덧붙일 명령. 한 번 더 넘기면 40쪽 마지막 화면으로 돌아간다. 이 전개는 교육용 가정이다. 전기차 배터리 화재는 물로 한 번에 꺼지지 않을 수 있어 화면에는 「억제」라고 적었다.'},
+       'risk-b': '40쪽에서 B 상자를 누르면 오는 장(숨긴 장). 방수조가 전기차에 물을 뿌려 불길이 줄어드는 동안 3층 불이 4층 창으로 올라간다. 클릭 1 = 질식소화덮개를 씌우는 확대 화면, 클릭 2 = 이동식 소화수조를 세우고 물을 채우는 확대 화면, 클릭 3 = 얻은 것 · 치른 값, 클릭 4 = 덧붙일 명령. 한 번 더 넘기면 40쪽 마지막 화면으로 돌아간다. [근거] 물 → 덮개 → 수조로 이어지는 흐름은 YTN 2024-08-08 소방 훈련 보도(https://www.ytn.co.kr/_ln/0103_202408082322041845)를 따랐다. [확인 필요] 수조를 세울 때 덮개를 벗기는지, 물 높이 · 필요 인원 · 좁은 골목에서 수조를 펼칠 수 있는지는 소방청 · 국립소방연구원 대응 지침 원문으로 확인하지 못했다. 덮개와 수조는 배터리 반응을 바로 끝내지 못할 수 있어 화면에 「진화」라고 쓰지 않았다. 이 전개는 교육용 가정이다. 전기차 배터리 화재는 물로 한 번에 꺼지지 않을 수 있어 화면에는 「억제」라고 적었다.'},
     radio='클릭 1에 현장지휘관과 문 앞 진압대원 2명이 호출 → 응답 → 송신 → 복창을 차례로 주고받는다(약 6초, 말은 교육용 예시). 클릭 3에 4층에서 우선순위보고(빨강 점)가 날아온다.',
     safety='클릭 1에 건물 안(단면) — 4층 구조대원과 구조대상자(밝은 곳), 3층 진압조. 클릭 2에 밖에서 복식사다리를 3층 창에 걸어 비상탈출로를 하나 더 만들고, 구조대원 2명(RIT)이 그 앞에 대기한다. 클릭 3에 다시 안 — 대원 4명이 계단으로 내려온 뒤(긴급탈출) 밖의 집결지 그림으로 넘어간다. 단면은 설명용 가상 구조다.\n긴급탈출 숫자(현장지휘론): "긴급탈출" 5회 반복, 사이렌 5초 취명 · 3초 간격, 1차 전파 뒤 2분 안에 2차 전파, 2차 뒤 5분 안에 인원점검.',
     handover='클릭 1에 지휘차가 달려 들어온 뒤 인수인계 그림으로 넘어간다. 지휘권을 받는 상급지휘관(지휘팀장)은 빨간 헬멧을 쓴 사람이다.',
@@ -1754,7 +1761,7 @@ for g, _, _ in GROUPS:
             SL.append(scene_slide(i))
             if i['shot'] == 'strategy': SL.append(door_slide())
             if i['shot'] == 'risk':      # 갈림길의 결과 장 둘(넘길 때는 건너뛰고, 상자를 누르면 온다)
-                for c_, kk in (('a', [(0, '얻은 것 · 치른 값', ['구조대상자 구조', '의료소 위협'])], ), ('b', [(0, '얻은 것 · 치른 값', ['의료소 · 골목 안전', '구조 지연 · 연소 확대'])])):
+                for c_, kk in (('a', [(0, '얻은 것 · 치른 값', ['구조대상자 구조', '의료소 위협'])], ), ('b', [(0, '질식소화덮개', ['산소 차단', '불길 · 연기 억제']), (0, '이동식 소화수조', ['배터리 침수 냉각', '재발화 대비']), (0, '얻은 것 · 치른 값', ['의료소 · 골목 안전', '구조 지연 · 연소 확대'])])):
                     j_ = dict(i, shot='risk-' + c_, keys=kk + [(1, '보완 명령', ['의료소 옮김', '추가 소방력 요청', '금지 위치 전파'] if c_ == 'a' else ['사다리차 구조', '두 번째 물줄기', '우선순위 바꿈'])]); q_ = scene_slide(j_); q_.update(hidden=True, of='sc-risk', then='slide:sc-risk@end'); q_.pop('time', None); HID.append(q_)
             SL.append(explain_slide(i))
 
@@ -2095,6 +2102,12 @@ for _i, _s in enumerate(deck['slides']):
             _m = re.match(r'media/firstin-g-((?:entry|rescue|handover2|cmd)-n-i|cmd-w-f-i|cutz2-n-h)-(c6|c7|c9|c10)\.jpg$', str(_e.get('src', '')))
             _n = _m and 'media/firstin-g-%s-%s.jpg' % (_m.group(1), {'c9': 'c11', 'c6': 'c11', 'c10': 'c12', 'c7': 'c12'}[_m.group(2)])
             if _n and _s['id'] not in ('flow', 'keep3') and os.path.exists(os.path.join(ROOT, 'taestep', _n)): _e['src'] = _n
+# 인계 장면의 지휘차를 앞으로 당긴 판(2026-12-27 사용자 요청, cut/r48_van.py)
+for _s in deck['slides']:
+    for _e in _s['els']:
+        if 's-lit-hand2' in str(_e.get('src', '')): _e['src'] = 'media/firstin-s-lit-hand-v.webp'
+        for _a, _b in (('c12', 'c13'), ('c10', 'c14')):
+            if str(_e.get('src', '')).startswith('media/firstin-g-handover2-n-i-%s' % _a): _e['src'] = 'media/firstin-g-handover2-n-i-%sh.jpg' % _b
 # 단면 속 네 집(2026-12-26 사용자 요청): c6 → c16, c11 → c17, c12 → c15(cut/r26_rooms.py)
 for _s in deck['slides']:
     for _e in _s['els']:
