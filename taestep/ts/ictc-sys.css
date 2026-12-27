@@ -71,3 +71,5 @@
 @media (min-width:1001px){#syZone{align-self:start}}
 @media (max-width:1000px){.sy-ck{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:700px){.sy-sub button:last-child:nth-child(3n+1){grid-column:1/-1}.sy-3d circle{r:40px}.sy-3d text{font-size:50px}.day .ar circle{r:56px}.day .ar text{font-size:72px}.sy-zl{grid-template-columns:minmax(0,1fr)}}
+.sy-no{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;margin-bottom:14px;padding:14px 16px;border:1px solid var(--or);border-radius:8px;background:var(--s2)}.sy-no p{font-size:15px;line-height:1.6;word-break:keep-all}.sy-no span{white-space:nowrap}.sy-no .btn{flex:none}
+@media (max-width:700px){.sy-no{display:block}.sy-no .btn{width:100%;margin-top:12px;min-height:48px}}

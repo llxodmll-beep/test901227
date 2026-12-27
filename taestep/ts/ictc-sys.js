@@ -13,11 +13,13 @@ const ICTCSys=(()=>{
   const devBtn=id=>{const d=dv(id);return `<button class="sy-d" data-sys="dev" data-v="${esc(id)}"><b>${esc(d.n)}</b><small>${esc(d.easy)}</small></button>`};
 
   /* ── 화면 ── */
+  /* 새 화면에 필요한 파일이 안 들어왔거나, 넣고 저장을 안 했을 때 그 자리에서 이어서 하게 한다 */
+  const notice=x=>[...x.files,...(x.pics||[])].some(f=>f.up)?`<div class="sy-no" role="status"><p><b>아직 저장 전입니다.</b> 저장해야 다음에 열 때와 다른 기기에서도 보입니다.</p><button class="btn primary" data-sys="save">저장</button></div>`:!x.day?`<div class="sy-no" role="status"><p><b>새 안내 파일이 아직 들어 있지 않습니다.</b> <span>ictc-sys-2.json</span> 을 넣으면 입체 배치 그림과 「평가하는 날」 화면이 나옵니다.</p><button class="btn primary" data-act="pick">파일 고르기</button></div>`:'';
   function view(){const x=X();setTimeout(fill);
     if(!x)return `<section class="card empty"><h3>훈련 시스템 안내가 아직 없습니다</h3><p>가상재난환경 지휘훈련 시스템의 안내 파일(ictc-sys.json)을 넣으면 배치 · 장비 · 고장 점검 순서와 원본 도면을 여기에서 볼 수 있습니다.</p><button class="btn primary" data-act="pick">안내 파일 고르기</button><p class="note" style="margin-top:14px">[저장]을 누르면 설명과 원본 도면을 관리자 열쇠로 암호화해 올립니다.</p></section>`;
     return `<div class="sy"><div class="sy-top"><h2>${esc(x.title)} 유지보수</h2><span class="mut">기준: ${esc(x.asof)}</span></div>
       <div class="sy-sub" role="group" aria-label="훈련 시스템 화면">${SUBS.filter(([k])=>k!=='day'||x.day).map(([k,l])=>`<button data-sys="sub" data-v="${k}" aria-pressed="${k===sub}">${l}</button>`).join('')}</div>
-      ${({map:vMap,day:vDay,fix:vFix,rack:vRack,dev:vDev,log:vLog,pdf:vPdf})[sub]()}</div>`}
+      ${notice(x)}${({map:vMap,day:vDay,fix:vFix,rack:vRack,dev:vDev,log:vLog,pdf:vPdf})[sub]()}</div>`}
 
   /* 그림은 원본 도면처럼 암호화된 파일이라, 자리를 먼저 그리고 풀리는 대로 넣는다 */
   const url={},picOf=id=>(X().pics||[]).find(p=>p.id===id);
@@ -104,6 +106,7 @@ const ICTCSys=(()=>{
   /* 안내 파일 넣기. 기록 · 업체 정보 · 점검표는 그대로 두고 설명과 원본만 바꾼다. files 가 없는 파일(고침판)은 올려 둔 원본을 이어 쓴다 */
   async function take(o){if(!o||o.kind!=='ictc-sys'||!o.sys)throw E('훈련 시스템 안내 파일이 아닙니다');
     const old=X();if(!o.files&&!(old&&old.files))throw E('고침판입니다. 처음 받은 ictc-sys.json 을 먼저 넣어 주세요');
+    if(old&&old.day&&!o.sys.day)throw E('예전 파일입니다. 이름이 ictc-sys-2.json 인 파일을 골라 주세요');
     const hex=b=>[...b].map(b=>b.toString(16).padStart(2,'0')).join('');
     const put=async(f,L,more)=>{const u=Uint8Array.from(atob(f.b64),c=>c.charCodeAt(0)),h=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',u))),was=(L||[]).find(x=>x.h===h),key=was?was.key:'s'+hex(crypto.getRandomValues(new Uint8Array(8)));mem[key]=u;const n={id:f.id,...more,h,key};if(!was||was.up)n.up=1;return n};
     let files=old&&old.files,pics=old&&old.pics||[];
@@ -146,6 +149,7 @@ const ICTCSys=(()=>{
     switch(a){
       case 'sub':sub=v;edit=-1;render();top0();break;
       case 'room':room=v;render();show('syRoom',1);break;
+      case 'save':document.getElementById('saveBtn').click();break;
       case 'zone':zone=v;render();show('syZone',1);break;
       case 'ck':tick(v);break;
       case 'ckedit':ckEdit=!ckEdit;render();break;

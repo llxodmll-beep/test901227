@@ -147,7 +147,8 @@ tr.sum td{font-weight:700;border-top:1px solid var(--line2);border-bottom:0}
 <div class="banner" id="banner" hidden></div>
 <nav class="tabs" id="tabs" role="tablist" aria-label="화면" hidden></nav>
 <main id="main"><p class="mut">불러오는 중…</p></main>
-<input type="file" id="pick" multiple hidden accept=".xlsx,.xls,.zip,.hwpx,.json">
+<!-- accept 를 두지 않는다: 안드로이드가 .json · .hwpx 를 흐리게 막아 고를 수 없다. 형식은 importFiles 가 가린다 -->
+<input type="file" id="pick" multiple hidden>
 <div id="drop" hidden>여기에 놓으면 읽어 들입니다</div>
 <div id="toast" role="status" hidden></div>
 <script src="ts/ictc-sys.js"></script>
@@ -336,7 +337,7 @@ function summaryText(){const t=D.tot,L=[];L.push(`지휘역량강화센터 현�
 /* ── 자료 넣기 ── */
 let xlsxP=null;const loadXLSX=()=>xlsxP||(xlsxP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='ts/vendor/sheetjs/xlsx.full.min.js';s.onload=()=>ok(window.XLSX);s.onerror=()=>{xlsxP=null;no(new Error('엑셀 읽기 도구를 받지 못했습니다(인터넷 연결 확인)'))};document.head.appendChild(s)}));
 async function importFiles(files){if(!files.length)return;setSave('읽는 중…');const rep={add:0,rep:0,same:0,plan:0,sys:0,bad:[]};
-  const one=async(name,buf)=>{try{if(/\.json$/i.test(name)){await ICTCSys.take(JSON.parse(new TextDecoder().decode(buf)));rep.sys++;return}
+  const one=async(name,buf)=>{try{if(/\.json/i.test(name)||new Uint8Array(buf,0,Math.min(1,buf.byteLength))[0]===123){await ICTCSys.take(JSON.parse(new TextDecoder().decode(buf)));rep.sys++;return}
       if(/\.hwpx$/i.test(name)){const p=await ICTCParse.parsePlan(name,buf);if(!p.items.length)return rep.bad.push(name+' (일정표를 찾지 못함)');S.plan=p;rep.plan++;return}
       if(/\.zip$/i.test(name)){const fl=await ICTCParse.unzip(buf);for(const f of fl)if(/\.(xlsx|xls|hwpx)$/i.test(f.name))await one(f.name,f.data.buffer.slice(f.data.byteOffset,f.data.byteOffset+f.data.byteLength));return}
       if(!/\.(xlsx|xls)$/i.test(name))return rep.bad.push(name+' (지원하지 않는 형식)');
