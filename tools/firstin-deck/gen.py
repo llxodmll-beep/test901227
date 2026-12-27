@@ -910,7 +910,7 @@ def _plates_move(shot, n):
                 + [rear(*G1, step=0, exit=5), rear(*G2, step=0, exit=5)]
                 + otag(1128, 1040, '드론 조종자', TEAL, side='r', step=1, delay=1.7, exit=2) + otag(1251, 78, '옥상 구조대상자 1명', OR, step=1, delay=LT + .8, exit=2)
                 + [orb, oimg('s-hover.webp', 756.25, 0, 300, 187.5, step=1, delay=13.25, dur=.3, exit=2), oimg('s-cone-roof.webp', 731.25, 0, 1137.5, 1075, step=1, delay=LT - .4, dur=.7, exit=2)] + spot('entry', step=2, dur=.4)[1:]
-                + [monitor(1400, 972, step=1, delay=.3, dur=.3)] + lens('s-view360-b.webp', 960, 40, 470, 316, '드론 영상 — 360도 · 옥상층', to=pp(1478 / 19.2, 768 / 10.8), step=1, delay=.3, exit=2)
+                + [monitor(1400, 972, step=1, delay=.3, dur=.3)] + lens('s-view360-b.webp', 886, 34, 552, 371, '드론 영상 — 360도 · 옥상층', to=pp(1478 / 19.2, 768 / 10.8), step=1, delay=.3, exit=2)
                 + [oimg('s-debris.webp', 850, 368, 420, 560, step=2, delay=.5, dur=.1)] + otag(1010, 560, '낙하물 — 외장재 · 유리', RED_, side='l', step=2, delay=.2, exit=3)
                 + ptag(66.6, 41, '연소 확대 징후', OR, side='r', step=2, delay=1.6, exit=3)
                 + [oimg('s-debris.webp', 862, 366, 420, 560, step=3, delay=1.4, dur=.1)] + dilemma(3)
