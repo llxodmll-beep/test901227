@@ -5791,6 +5791,30 @@
   {
    "src": "media/iso/s-retalk3-hf.webp",
    "name": "미니어처 · 구조대원 무전 뒤 출발(움직임)"
+  },
+  {
+   "src": "media/firstin-s-rit-ladder-f.webp",
+   "name": "해설집 · 구조대원 rit-ladder (공기용기 메움)"
+  },
+  {
+   "src": "media/firstin-s-rescue-in2-h-f.webp",
+   "name": "해설집 · 구조대원 rescue-in2-h (공기용기 메움)"
+  },
+  {
+   "src": "media/firstin-s-retalk3-h-f.webp",
+   "name": "해설집 · 구조대원 retalk3-h (공기용기 메움)"
+  },
+  {
+   "src": "media/firstin-s-re24-h-f.webp",
+   "name": "해설집 · 구조대원 re24-h (공기용기 메움)"
+  },
+  {
+   "src": "media/firstin-s-re24-d-h-f.webp",
+   "name": "해설집 · 구조대원 re24-d-h (공기용기 메움)"
+  },
+  {
+   "src": "media/firstin-s-re24s-h-f.webp",
+   "name": "해설집 · 구조대원 re24s-h (공기용기 메움)"
   }
  ]
 }
