@@ -798,7 +798,7 @@ def _plates_move(shot, n):
     if shot == 'enroute':
         # 드론이 뒤따르며 찍은 출동(2026-12-26 사용자 요청): 펌프차 · 물탱크차 · 구급차가 함께 달리고 가는 길이 주황 띠로 보인다(town/town.py loop) → 클릭 2 = 펌프차 운전실 시점(좁은 길) → 마지막 클릭 = 네거리를 돌아 불난 빌라 앞에 섬(town.py arr)
         FX0 = -232
-        e = [img('v-follow-c.jpg', FX0, 0, 1920, 1080, vsrc='media/firstin-v-follow-c.mp4', anim='none', sfx='siren', sfxVol=.5, sfxDur=8),
+        e = [img('v-follow-d.jpg', FX0, 0, 1920, 1080, vsrc='media/firstin-v-follow-d.mp4', anim='none', sfx='siren', sfxVol=.5, sfxDur=8),
              img('v-povgo-f.jpg', -205, 0, 1920, 1080, vsrc='media/firstin-v-povgo-f.mp4', step=2, anim='fade', dur=.6, sfx='siren', sfxVol=.4, sfxDur=6),
              img('v-follow-arr-b.jpg', FX0, 0, 1920, 1080, vsrc='media/firstin-v-follow-arr-b.mp4', loop=False, step=n, anim='fade', dur=.5, sfx='siren', sfxVol=.5, sfxDur=11)]
         e.append(S(1456, 0, 464, 1080, '#14161D', shape='rect', radius=0, anim='none'))      # 평가표 판 뒤
@@ -1661,8 +1661,8 @@ SL.append(slide('scenario', els, '[시간] 2분 · 클릭 없음\n"오늘 따라
 
 def door_slide():
     """27쪽 바로 뒤(2026-12-26 사용자 요청 「들어갈때 구체적 지시 예로 도어엔트리 … 하지 않을때 폭발 · 대원부상 → RIT」): 입체로 지은 현관문 단면 영상 네 토막(cut/r30_door.py · town/door3d.py)"""
-    LONG = {1: 3.9, 2: 10.8, 3: 5.4, 4: 9.2}
-    v = lambda n, **k: img('v-door3-%s.jpg' % n, 0, 0, 1456, 1080, vsrc='media/firstin-v-door3-%s.mp4' % n, **k)
+    LONG = {1: 3.9, 2: 10.8, 3: 8.6, 4: 9.2}
+    v = lambda n, **k: img('v-door4-%s.jpg' % n, 0, 0, 1456, 1080, vsrc='media/firstin-v-door4-%s.mp4' % n, **k)
     e = [v('l0', anim='none', exit=2)]
     for k in (1, 2, 3, 4):
         x = dict(step=k) if k == 4 else dict(step=k, exit=k + 1)
@@ -1675,36 +1675,44 @@ def door_slide():
         e += [S(24, 852, 610, 164, 'rgba(8,13,28,.92)', shape='round', radius=10, **{**a, **x}), S(24, 852, 8, 164, c, shape='rect', radius=0, **{**a, **x}), T(54, 864, 560, 38, h, 26, c, 800, ls=-0.02, **{**a, **x}), T(54, 906, 566, 100, t, 33, '#FFFFFF', 800, lh=1.36, ls=-0.03, **{**a, **x})]
     # 오른쪽 위: 장면과 함께 차례로 나오는 순서
     seq_ = {1: [(1.6, '문 정면을 비운다'), (3.0, '호스에 물을 채운다')], 2: [(1.1, '① 조금만 연다'), (1.9, '② 위쪽 뜨거운 연기에 쏜다'), (3.2, '③ 닫고 다시 본다'), (7.4, '④ 가라앉으면 낮게 들어간다')],
-            3: [(.7, '확인 없이 활짝 연다'), (1.3, '새 공기가 빨려 든다'), (2.7, '폭발 — 백드래프트'), (3.6, '화세 확대 · 대원 1명 부상')], 4: [(.3, '"긴급교신" 3회'), (1.1, '다른 교신은 멈춘다'), (1.9, 'RIT 투입'), (6.6, '끌어내 구급대에 넘긴다')]}
+            3: [(.2, '① 산소는 모자라고 가스는 가득'), (1.0, '② 확인 없이 활짝 연다'), (1.9, '③ 찬 공기가 바닥으로 빨려 든다'), (3.6, '④ 뜨거운 가스와 섞인다'), (4.5, '⑤ 안쪽 불씨에 불이 붙는다'), (5.7, '⑥ 문 밖으로 터진다')], 4: [(.3, '"긴급교신" 3회'), (1.1, '다른 교신은 멈춘다'), (1.9, 'RIT 투입'), (6.6, '끌어내 구급대에 넘긴다')]}
     for k, L in seq_.items():
         x = dict(step=k) if k == 4 else dict(step=k, exit=k + 1); c = RED_ if k == 3 else OR if k == 4 else TEAL
         for j, (d, t) in enumerate(L):
-            w = round(uw(t) * 30 * .9 + 56); y = 24 + j * 60
+            w = round(uw(t) * 30 * .9 + 56); y = 24 + j * (56 if k == 3 else 60)
             e += [S(1432 - w, y, w, 52, 'rgba(8,13,28,.94)', shape='round', radius=6, anim='wipe', dur=.4, delay=d, **x), S(1432 - w, y, 8, 52, c, shape='rect', radius=0, anim='fade', delay=d, **x), T(1432 - w + 12, y + 5, w - 16, 42, t, 30, '#FFFFFF', 800, 'center', lh=1.4, ls=-0.02, anim='mask', dur=.5, delay=round(d + .12, 2), **x)]
-    e.append(S(24, 1026, 420, 40, 'rgba(11,17,33,.66)', '그림: 교육용 가상 장면 · 축척 아님', 24, '#D6DDEA', radius=6, weight=600, anim='none'))
+            if k == 3 and j == 4: e[-3].update(sfx='boom', sfxVol=.75, sfxDur=4.4)      # 폭발음: 1.1초 뒤(영상 5.6초)에 터진다
+    e.append(S(24, 1026, 700, 40, 'rgba(11,17,33,.66)', '그림: 교육용 가상 장면 · 축척 아님 · 가정: 창이 닫혀 산소가 모자란 방', 24, '#D6DDEA', radius=6, weight=600, anim='none'))
     # 오른쪽 판
     X, L_, tw = PXL, PXL + 28, PWD - 52
     e += [S(X, 24, PWD, 1032, NAVY, shape='round', radius=14, stroke='rgba(255,255,255,.16)', sw=2, anim='none'), T(L_, 42, tw, 36, '② 지휘권 확립 · 진입 지시의 예', 26, '#C3CEE2', 700, ls=-0.03, anim='none'),
           T(L_, 82, tw, 160, '문을 여는 방법까지<br>지시한다', 42, '#FFFFFF', 800, lh=1.3, ls=-0.03, anim='none'), S(L_, 206, tw, 2, 'rgba(255,255,255,.20)', shape='rect', radius=0, anim='none')]
-    CD = [('문 열기 전', '문 옆에 선다 · 낮은 자세<br>수관 연장 · 충수', '#7ADCE6'), ('문 열 때', '조금 열기 → 방수 → 닫기<br>반복한 뒤 진입', '#7ADCE6'), ('건너뛰면', '백드래프트 · 화세 확대<br>대원 부상', '#FF8A7A'), ('사고가 나면', '"긴급교신" 3회 → RIT<br>구급대 전진배치', '#FFB067')]
+    CD = [('문 열기 전', '문 옆에 선다 · 낮은 자세<br>수관 연장 · 충수', '#7ADCE6'), ('문 열 때', '조금 열기 → 방수 → 닫기<br>반복한 뒤 진입', '#7ADCE6'), ('건너뛰면', '백드래프트 · 화세 확대<br>대원 1명 부상', '#FF8A7A'), ('사고가 나면', '"긴급교신" 3회 → RIT<br>구급대 전진배치', '#FFB067')]
     for k, (h, t, c) in enumerate(CD, 1):
         y = 226 + (k - 1) * 168
         if k < 4: e.append(S(X + 12, y - 4, PWD - 24, 156, 'rgba(232,89,12,.26)' if k != 3 else 'rgba(224,49,49,.30)', shape='round', radius=8, anim='wipe', dur=.5, step=k, exit=k + 1))
         else: e.append(S(X + 12, y - 4, PWD - 24, 156, 'rgba(232,89,12,.26)', shape='round', radius=8, anim='wipe', dur=.5, step=k))
         e += [S(L_, y + 8, 6, 132, c, shape='rect', radius=0, anim='fade', step=k), T(L_ + 22, y + 4, tw - 22, 42, h, 29, c, 800, ls=-0.02, anim='fade', step=k), T(L_ + 22, y + 48, tw - 22, 92, t, 31, '#FFFFFF', 700, lh=1.42, ls=-0.04, anim='rise', step=k)]
+        if k == 3: e[-1]['delay'] = 6.0      # 터진 뒤에 결과를 말한다
     e.append(S(X + 16, 918, PWD - 32, 118, OR, '"들어가"로 끝내지 말고<br>여는 순서까지 말한다', 32, '#FFFFFF', radius=10, step=4, delay=8.2, anim='wipe', dur=.7))
     return slide('sc-door', e, """[시간] 약 3분 · 클릭 4번
 "앞 장에서 공격전략, 진입 위치, 진입 인원을 정했습니다. 그런데 '3층 진입해' 한마디면 충분할까요? 대원은 지금 닫힌 현관문 앞에 서 있습니다."
 (클릭 1) 문 열기 전 — 문 정면을 비우고 옆에 붙어 선다. 호스를 펴고 물을 채운 뒤 낮은 자세로 준비한다.
 (클릭 2) 문 열 때 — 조금 열고, 위쪽 뜨거운 연기에 쏘고, 바로 닫고 다시 본다. 두 번 되풀이한 뒤 가라앉으면 낮은 자세로 들어간다(약 11초).
-(클릭 3) 만약 건너뛰면 — 확인 없이 활짝 열자 새 공기가 빨려 들고, 쌓인 가스가 폭발한다. 화세가 커지고 대원 1명이 쓰러진다(약 5초). "무엇이 빠졌습니까?" 하고 먼저 물어본다.
+(클릭 3) 만약 건너뛰면 — 백드래프트가 일어나는 순서를 하나씩 짚는다(약 9초, 5.6초에 폭발음).
+ ① 창과 문이 닫힌 방은 산소가 떨어져 불꽃이 잦아들지만, 방은 여전히 뜨겁고 타지 않은 가연성 가스가 낮게까지 차 있다. "불꽃이 작다고 안전한 방이 아닙니다."
+ ② 확인 없이 문을 활짝 연다. ③ 뜨거운 가스는 위로 나가고, 무거운 찬 공기는 바닥을 타고 안쪽 벽까지 흘러든다. ④ 두 층이 만나는 곳에서 섞여 불붙기 좋은 상태가 된다. ⑤ 남아 있던 불씨에 붙고, ⑥ 불길이 문 쪽으로 번지며 밖으로 터져 나온다.
+ "공기가 들어가고 나서 터지기까지 틈이 있습니다. 문을 열었는데 조용하다고 바로 들어가면 안 되는 까닭입니다. 무엇이 빠졌습니까?" 하고 먼저 물어본다.
 (클릭 4) 사고가 나면 — 대원이 "긴급교신"을 3회 송신하고, 다른 교신은 멈춘다. RIT(신속동료구조팀) 2명이 쓰러진 대원을 계단 쪽으로 끌어내고, 남은 대원은 물로 엄호한다. 구급대는 출입구 가까이에서 넘겨받는다(약 9초).
 클릭 3 · 4 는 「만약」의 장면이다. 이 장을 넘기면 원래 상황(절차를 지켜 진입한 상태)으로 돌아온다.
 [핵심 단어] 문 옆 · 낮은 자세 · 충수 · 조금 열고 닫기 · 긴급교신 · RIT
 [주의] 이 장은 평가표에 있는 지표가 아니라 「진입 지시」를 구체적으로 하는 예시다. 지휘관의 말은 교육용 예문이다.
+[소리] 폭발음은 직접 합성한 것이다. 강의실이 조용하면 크게 들릴 수 있으니 클릭 3 전에 소리 크기를 맞춘다(M = 소리 끄기).
+[가정] 이 장의 방은 창이 닫혀 산소가 모자란 방이다. 다른 장의 3층은 창으로 불꽃이 나와 공기가 통하는 상태라 조건이 다르다 — "만약 창이 닫혀 있었다면"으로 설명한다.
+[근거 구분] 원문을 읽고 확인한 것: 정의 · 조건 · 성급한 진입 금지(현장지휘론 p.166~167), 산소 고갈 → 찬 공기의 중력흐름 → 섞임 → 점화원에 착화 → 화구 분출의 순서(박지웅 외, 한국안전학회지 30(6), 2015, p.18~25). 검색 요약으로만 본 것: 문틈 연기가 들락날락한다 · 창이 그을린다 등 징후(미국 NIST 등) — 화면에 글로 쓰지 않았다. 장면의 초 단위 시간은 설명을 위한 것이며 실제 시간이 아니다.
 [확인 필요] 조금 열기 → 방수 → 닫기 → 반복(도어 엔트리)의 정확한 순서 · 여는 폭 · 방수 시간은 가진 자료(현장지휘론 · 운영매뉴얼 · 해설집)에 나오지 않는다. 화면에는 숫자를 넣지 않았다. 학교에서 쓰는 화재진압 교재 · 표준작전절차와 순서를 맞춰 본 뒤 쓴다.
 [그림] 입체로 새로 지은 현관문 단면 + 진압대원 · 구조대원 미니어처 + 불 · 연기 합성 영상. 발화점(전기히터)은 교육용 가정, 장면은 축척이 아니다.
-[출처] 현장지휘론 p.166~167(백드래프트 — 문을 열 때 새 공기가 들어가 폭발 · 성급한 진입 금지 · 수관 연장과 충수 · 진입 지점 측면에서 준비 · 낮은 자세) · p.314(긴급교신 3회 · 교신 중단 · 신속동료구조팀 투입 · 구급대 출입구 인근 전진배치)""", '3분', '%s %s' % (CIRC[1], GROUPS[1][1]), bg={'fill': '#3A3753', 'off': True})
+[출처] 박지웅 · 오창보 · 한용식 · 도규형, 한국안전학회지 30(6), 2015, p.18~25 https://koreascience.kr/article/JAKO201506050646973.pdf · 현장지휘론 p.166~167(백드래프트 — 문을 열 때 새 공기가 들어가 폭발 · 성급한 진입 금지 · 수관 연장과 충수 · 진입 지점 측면에서 준비 · 낮은 자세) · p.314(긴급교신 3회 · 교신 중단 · 신속동료구조팀 투입 · 구급대 출입구 인근 전진배치)""", '3분', '%s %s' % (CIRC[1], GROUPS[1][1]), bg={'fill': '#3A3753', 'off': True})
 
 
 HID = []      # 숨긴 장은 맨 뒤에 둔다(쪽 번호가 밀리지 않게)
@@ -1737,7 +1745,7 @@ WMODE = False
 def recap():
     PXR, PSR, PYR = PX0, PSC, PY0
     L, tw = PXL + 28, PWD - 56
-    e = [img('v-follow-c.jpg', -232, -172, 1920, 1080, vsrc='media/firstin-v-follow-c.mp4', anim='none', exit=2), S(0, 906, 1456, 174, '#0B1121', shape='rect', radius=0, anim='none', exit=2)]      # 위로 올려 맨 뒤 구급차가 아래 막대에 가리지 않는다
+    e = [img('v-follow-d.jpg', -232, -172, 1920, 1080, vsrc='media/firstin-v-follow-d.mp4', anim='none', exit=2), S(0, 906, 1456, 174, '#0B1121', shape='rect', radius=0, anim='none', exit=2)]      # 위로 올려 맨 뒤 구급차가 아래 막대에 가리지 않는다
     for k, nm in ((2, 'cmd'), (3, 'entry'), (4, 'handover')):
         q = splate(nm, k); q.update(dur=.9); e.append(q)
         if nm == 'handover': q['src'] = 'media/firstin-g-handover2-n-i-c7.jpg'; q['fx'] = [f for f in q['fx'] if f['t'] not in ('flame', 'embers') and f.get('c') != 'fire']      # 불은 꺼졌다
@@ -1769,7 +1777,7 @@ def recap():
           S(24, 1026, 420, 40, 'rgba(11,17,33,.66)', '그림: 교육용 가상 장면 · 축척 아님', 24, '#D6DDEA', radius=6, weight=600, anim='none')]
     # 마지막 클릭: 다섯 장면이 한 장으로 모인다
     c = dict(step=6); e += [S(0, 0, 1920, 1080, '#0B1121', shape='rect', radius=0, anim='fade', dur=.6, **c), T(96, 46, 1100, 40, '정리', 28, '#FFA45C', 800, anim='fade', delay=.3, **c), T(96, 84, 1700, 76, '20분의 흐름 — 지표 13개가 한 줄로 이어진다', 48, INK, 800, lh=1.3, ls=-0.03, anim='fade', delay=.3, **c)]
-    PIC = [('v-follow-c.jpg', 36, 40, 1.5), ('g-cmd-w-f-i-c6.jpg', 73, 72, 2.1), ('g-entry-w-f-i-c6.jpg', 72, 66, 2.0), ('g-handover2-n-i-c7.jpg', 56, 72, 2.4), ('g-evalroom3.jpg', 50, 42, 1.0)]; x = 96
+    PIC = [('v-follow-d.jpg', 36, 40, 1.5), ('g-cmd-w-f-i-c6.jpg', 73, 72, 2.1), ('g-entry-w-f-i-c6.jpg', 72, 66, 2.0), ('g-handover2-n-i-c7.jpg', 56, 72, 2.4), ('g-evalroom3.jpg', 50, 42, 1.0)]; x = 96
     for k, (a, idx) in enumerate(FLOW):
         w = [284, 356, 450, 350, 288][k] - (14 if k < 4 else 0); d = round(.45 + .12 * k, 2); pt = sum(IND[j]['pt'] for j in idx); n, qx, qy, z = PIC[k]
         g = img(n, x, 186, w, 190, fit='cover', px=qx, py=qy, radius=10, anim='zoom', dur=.7, delay=d, **c); g['zoom'] = z; e.append(g)
@@ -1802,7 +1810,7 @@ def keep3():
         e += tagat(x, y, tx, OR, fs=30, side=sd, delay=round(.7 + .75 * m, 2), **k2) + [ring(*sf(x, y), '232,89,12', r=40, delay=round(.7 + .75 * m, 2), **k2)]
     e.append(S(330, 930, 800, 64, NAVY, '4개 × 10점 = 40점 — 여기서 합격이 갈린다', 32, '#FFFFFF', radius=8, anim='wipe', delay=4.0, **k2))
     # ③ 순서: 펌프차가 일곱 자리를 지나가며 불이 켜진다
-    k3 = dict(step=3, exit=4); e += [img('v-follow-c.jpg', -232, -172, 1920, 1080, vsrc='media/firstin-v-follow-c.mp4', step=3, anim='fade', dur=.8), S(0, 906, 1456, 174, '#0B1121', shape='rect', radius=0, step=3, anim='fade', dur=.8), S(24, 800, 1412, 214, 'rgba(11,17,33,.90)', shape='round', radius=14, anim='fade', **k3), S(60, 936, 1340, 10, 'rgba(255,255,255,.22)', shape='round', radius=5, anim='fade', **k3), S(60, 936, 1340, 10, OR, shape='round', radius=5, anim='wipe', dur=5.6, delay=.8, ease='linear', **k3)]
+    k3 = dict(step=3, exit=4); e += [img('v-follow-d.jpg', -232, -172, 1920, 1080, vsrc='media/firstin-v-follow-d.mp4', step=3, anim='fade', dur=.8), S(0, 906, 1456, 174, '#0B1121', shape='rect', radius=0, step=3, anim='fade', dur=.8), S(24, 800, 1412, 214, 'rgba(11,17,33,.90)', shape='round', radius=14, anim='fade', **k3), S(60, 936, 1340, 10, 'rgba(255,255,255,.22)', shape='round', radius=5, anim='fade', **k3), S(60, 936, 1340, 10, OR, shape='round', radius=5, anim='wipe', dur=5.6, delay=.8, ease='linear', **k3)]
     for m, a in enumerate(('출동', '선언', '평가 · 보고', '전략', '대응', '소통', '이양')):
         x = 120 + 203 * m; d = round(.8 + 5.6 * (x - 60) / 1340, 2); e += [S(x - 17, 924, 34, 34, '#2A3654', shape='ellipse', radius=17, stroke='rgba(255,255,255,.4)', sw=3, anim='fade', **k3), S(x - 17, 924, 34, 34, OR, shape='ellipse', radius=17, stroke='#FFFFFF', sw=3, anim='pop', dur=.4, delay=d, **k3), T(x - 100, 962, 200, 44, a, 30, '#FFFFFF', 800, 'center', lh=1.35, ls=-0.03, anim='rise', dur=.45, delay=d, **k3)]
     e.append(dict(img('s-pump-side.png', 1338 - 95, 936 - 94, 190, 98, anim='path', dur=5.4, delay=.6, ease='linear', **k3), path='M -120 891 L 1338 891', fx=[{'t': 'beacon', 'x': 86, 'y': 18, 'r': 34, 'c': 'red', 'a': .75, 's': 1, 'd': .7}, {'t': 'beacon', 'x': 86, 'y': 18, 'r': 8, 'c': 'white', 'a': .9, 's': 1, 'd': .7}]))
@@ -1814,7 +1822,7 @@ def keep3():
     for k in range(3): e += [S(L + k * 132, 1000, 120, 10, 'rgba(255,255,255,.16)', shape='round', radius=5, anim='none'), S(L + k * 132, 1000, 120, 10, COLS[k], shape='round', radius=5, anim='wipe', dur=.6, step=k + 1)]
     # 마지막 클릭: 세 장면이 한 장으로 + 합격선
     c = dict(step=4); e += [S(0, 0, 1920, 1080, '#0B1121', shape='rect', radius=0, anim='fade', dur=.6, **c), T(96, 46, 1100, 40, '정리', 28, '#FFA45C', 800, anim='fade', delay=.3, **c), T(96, 84, 1700, 76, '오늘 가져갈 세 가지', 48, INK, 800, lh=1.3, ls=-0.03, anim='fade', delay=.3, **c)]
-    for k, (n, qx, qy, z) in enumerate((('g-evalroom3.jpg', 6, 36, 1.7), ('g-cmd-w-f-i-c6.jpg', 68, 30, 1.35), ('v-follow-c.jpg', 36, 40, 1.3))):
+    for k, (n, qx, qy, z) in enumerate((('g-evalroom3.jpg', 6, 36, 1.7), ('g-cmd-w-f-i-c6.jpg', 68, 30, 1.35), ('v-follow-d.jpg', 36, 40, 1.3))):
         x = 96 + 584 * k; d = round(.45 + .15 * k, 2); g = img(n, x, 186, 560, 300, fit='cover', px=qx, py=qy, radius=12, anim='zoom', dur=.7, delay=d, **c); g['zoom'] = z
         e += [g, S(x, 498, 560, 112, CARD, shape='round', radius=12, stroke=COLS[k], sw=3, anim='rise', dur=.5, delay=d + .15, **c), S(x + 24, 522, 64, 64, COLS[k], str(k + 1), 38, '#FFFFFF', shape='ellipse', radius=32, anim='pop', dur=.4, delay=d + .3, **c), T(x + 112, 498, 430, 112, K3[k][0].replace('<br>', ' '), 44, '#FFFFFF', 800, lh=1.3, ls=-0.03, valign='middle', anim='rise', dur=.5, delay=d + .25, **c)]
     B0, BW, BY = 96, 1728, 760; m7 = B0 + BW * .7
@@ -2027,7 +2035,7 @@ for _s in SL:
         for _ in range(40): lo, hi = ((lo + hi) / 2, hi) if _op.deg((lo + hi) / 2) < g else (lo, (lo + hi) / 2)
         return round(lo, 3)
     ORBT = [_inv(10 * q) for q in range(37)]
-    _s['els'] += [img('v-orbit-f.jpg', 0, 0, 1920, 1080, vsrc='media/firstin-v-orbit-f.mp4', orbit=ORBT, loop=False, step=2, exit=3, anim='zoom', dur=.7), S(60, 56, 660, 78, 'rgba(10,17,38,.92)', '방면 지정 — 드론으로 한 바퀴', 36, '#FFFFFF', radius=10, rd='t', step=2, exit=3, anim='wipe', delay=.5), S(60, 56, 10, 78, OR, shape='rect', radius=0, step=2, exit=3, anim='fade', delay=.5)]
+    _s['els'] += [img('v-orbit-g.jpg', 0, 0, 1920, 1080, vsrc='media/firstin-v-orbit-g.mp4', orbit=ORBT, orbitPack='media/firstin-orbit-g.bin', loop=False, step=2, exit=3, anim='zoom', dur=.7), S(60, 56, 660, 78, 'rgba(10,17,38,.92)', '방면 지정 — 드론으로 한 바퀴', 36, '#FFFFFF', radius=10, rd='t', step=2, exit=3, anim='wipe', delay=.5), S(60, 56, 10, 78, OR, shape='rect', radius=0, step=2, exit=3, anim='fade', delay=.5)]
 ids = [s['id'] for s in SL]
 assert len(ids) == len(set(ids)), 'dup slide id'
 # 깨진 뒷모습 조각과 등판 「119」만 있던 상황실 그림을 고친 판으로(2026-12-26 사용자 요청, tools/iso-ref/clean.py · evalback.py) — 판 비율 · 발 자리가 같아 주소만 바꾼다

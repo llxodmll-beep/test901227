@@ -671,13 +671,13 @@ def r_pov(n, total):
     els = base(n, total, "08 운전실 시점", "운전실에서 본 여섯 컷 — 출동부터 현장 도착까지"); cw, ch, g = 553.3, 306, 20
     c = [(a, b) for a, b, _ in cells(AP.POV)] + [(AP.t("firstin-o-cab.png"), "운전실 앞 유리 틀")]
     for i, (s, nm) in enumerate(c): els += pic("g", 110 + (i % 3) * (cw + g), 232 + (i // 3) * (ch + g), cw, ch, s, nm, delay=0.05 * i, fit="contain" if "cab" in s else "cover")
-    for i, (s, nm) in ((4, ("firstin-v-povgo-c.mp4", "영상 · 달리는 길")), (5, ("firstin-v-povarr-c.mp4", "영상 · 현장 도착"))): els += vid("v", 110 + (i % 3) * (cw + g), 232 + (i // 3) * (ch + g), cw, ch, s, nm, i)
+    for i, (s, nm) in ((4, ("firstin-v-povgo-f.mp4", "영상 · 달리는 길")), (5, ("firstin-v-povarr-c.mp4", "영상 · 현장 도착"))): els += vid("v", 110 + (i % 3) * (cw + g), 232 + (i // 3) * (ch + g), cw, ch, s, nm, i)
     els += D.band("b", "앞 유리 틀은 한 장, 바깥 풍경만 바꾼다 — 그래서 달리는 것처럼 보인다", 1)
-    return D.slide("r-pov", els, D.light_bg(n), org(AP.POV) + " · 운전실 앞 유리 틀 = firstin-o-cab.png · 달리는 길 = firstin-v-povgo-c.mp4(반복) · 현장 도착 = firstin-v-povarr-c.mp4(원래는 한 번 재생).\n[화면] 영상 두 칸은 저절로 돌고 소리가 없다.")
+    return D.slide("r-pov", els, D.light_bg(n), org(AP.POV) + " · 운전실 앞 유리 틀 = firstin-o-cab.png · 달리는 길 = firstin-v-povgo-f.mp4(반복) · 현장 도착 = firstin-v-povarr-c.mp4(원래는 한 번 재생).\n[화면] 영상 두 칸은 저절로 돌고 소리가 없다.")
 @D.add
 def r_vid(n, total):      # 2026-12-27 사용자 요청: 「실기평가표 해설」이 지금 쓰는 최신판으로 모두 바꿈
     els = base(n, total, "08 영상", "움직이는 장면 여섯 — 지금 교안에서 쓰는 최신판이다"); cw, ch, g = 553.3, 306, 20
-    c = [("mbrief/opening-icc-action-j.mp4", "화염 속 지휘관"), ("firstin-cover-f.mp4", "표지 · 투입 직전"), ("firstin-v-follow-c.mp4", "출동 행렬 · 뒤따르기"), ("firstin-v-follow-arr-b.mp4", "현장 도착"), ("firstin-v-orbit-f.mp4", "방면 돌아보기")]
+    c = [("mbrief/opening-icc-action-j.mp4", "화염 속 지휘관"), ("firstin-cover-f.mp4", "표지 · 투입 직전"), ("firstin-v-follow-d.mp4", "출동 행렬 · 뒤따르기"), ("firstin-v-follow-arr-b.mp4", "현장 도착"), ("firstin-v-orbit-g.mp4", "방면 돌아보기")]
     for i, (s, nm) in enumerate(c): els += vid("v", 110 + (i % 3) * (cw + g), 232 + (i // 3) * (ch + g), cw, ch, s, nm, i)
     [e.update(py=(12 if "opening" in e.get("vsrc", "") else 88 if "cover-f" in e.get("vsrc", "") else 50)) for e in els if e.get("vsrc")]      # 머리 · 발이 잘리지 않게
     els += pic("g", 110 + 2 * (cw + g), 232 + ch + g, cw, ch, AP.t("firstin-s-view360-c.webp"), "드론 영상 화면", fit="cover")
@@ -686,11 +686,11 @@ def r_vid(n, total):      # 2026-12-27 사용자 요청: 「실기평가표 해�
 CARS8 = [("firstin-s-car-cargo.webp", "1톤 화물차"), ("firstin-s-car-boxt.webp", "탑차"), ("firstin-s-car-van.webp", "승합차"), ("firstin-s-car-suv.webp", "SUV"), ("firstin-s-car-taxi.webp", "택시"), ("firstin-s-car-sedan.webp", "승용차"), ("firstin-s-car-hatch.webp", "해치백 · 빨강"), ("firstin-s-car-kei.webp", "해치백 · 민트")]
 @D.add
 def r_drive(n, total):      # 2026-12-27 사용자 요청: "출동 달리는 길 디테일 살려주고 주변 주차 차량이 너무비슷해 트럭이랑 등등 다르게"
-    els = base(n, total, "08 달리는 길", "주차 차량 여덟 종 — 서로 달라야 진짜 골목길로 보인다"); a = AP.t("firstin-v-povgo-c.mp4", "mp4")
+    els = base(n, total, "08 달리는 길", "주차 차량 여덟 종 — 서로 달라야 진짜 골목길로 보인다"); a = AP.t("firstin-v-povgo-f.mp4", "mp4")
     els += [D.S("v", 110, 232, 1100, 640, WHITE, radius=18, stroke=LINE, sw=2), D.I("v", 120, 242, 1080, 607.5, a[:-4] + "-p.jpg", vsrc=a, fit="cover", radius=10, anim="fade")]
     for i, (s_, nm) in enumerate(CARS8): x, y = 1230 + (i % 2) * 295, 232 + (i // 2) * 162; els += [D.S("c", x, y, 285, 154, WHITE, radius=14, stroke=LINE, sw=2, delay=.04 * i), D.I("c", x + 12, y + 8, 261, 100, "media/" + s_, fit="contain", radius=0, anim="rise", dur=.5, delay=.04 * i), D.T("c", x + 6, y + 110, 273, 38, nm, fs=24, color=NAVY, weight=800, align="center", valign="middle", lh=1.1, anim="fade", delay=.04 * i)]
     els += D.band("b", "차종 · 색 · 높이를 섞고, 같은 차가 이어 나오지 않게 세운다", 1)
-    return D.slide("r-drive", els, D.light_bg(n), org(CARS8) + " · 달리는 길 = firstin-v-povgo-c.mp4.\n[만든 법] 차 여덟 대를 입체로 만들어(tools/firstin-deck/town/cars3d.py) 거리마다 다른 각도로 뽑고, 길 그림(firstin-g-pov1.jpg) 양옆에 세워 지나가게 했다(tools/firstin-deck/cut/r24_pov.py). 처음과 끝이 같은 자리라 끊김 없이 되풀이된다.\n[쓰는 곳] 「실기평가표 해설」 20쪽 클릭 2.\n[주의] 차 모양과 번호판은 지어낸 것이고 실제 차종 · 차량 번호가 아니다. 횡단보도 · 맨홀 자리도 연출이다.")
+    return D.slide("r-drive", els, D.light_bg(n), org(CARS8) + " · 달리는 길 = firstin-v-povgo-f.mp4.\n[만든 법] 차 여덟 대를 입체로 만들어(tools/firstin-deck/town/cars3d.py) 거리마다 다른 각도로 뽑고, 길 그림(firstin-g-pov1.jpg) 양옆에 세워 지나가게 했다(tools/firstin-deck/cut/r24_pov.py). 처음과 끝이 같은 자리라 끊김 없이 되풀이된다.\n[쓰는 곳] 「실기평가표 해설」 20쪽 클릭 2.\n[주의] 차 모양과 번호판은 지어낸 것이고 실제 차종 · 차량 번호가 아니다. 횡단보도 · 맨홀 자리도 연출이다.")
 D.add(grid("r-fig", "08 인물 조각", "새로 오린 인물 여덟 — 앞모습 · 진입 자세 · 방수조", [(a, b, {}) for a, b, _ in cells(AP.FIG)], 4, "장면 속 인물은 이 여덟을 먼저 쓴다 — 신발과 공기통까지 온전한 판이다", org(AP.FIG), fit="contain"))
 D.add(grid("r-figd", "08 인물 조각 · 저녁", "저녁 색 인물 열둘 — 저녁 배경에 얹어도 떠 보이지 않는다", [(a, b, {}) for a, b, _ in cells(AP.FIGD)], 6, "배경이 저녁이면 사람도 저녁 색으로 — 낮 조각을 그대로 얹지 않는다", org(AP.FIGD), fit="contain"))
 def walks(sid, title, g, band):
@@ -712,7 +712,7 @@ D.add(grid("r-move", "08 움직이는 조각", "저절로 움직이는 조각 �
 g8("r-new", "새 조각", "새로 들어온 여덟 — 지휘소 · 분류 · 방수 · 불길", AP.NEW, 4, "가장자리가 풀린 그림은 칸 없이 바탕에 바로 놓는다",
    "[들어온 날] 2026-12-26 — 다수사상자 교안(미니어처)과 「실기평가표 해설」에서 새로 만든 것.\n[움직임] 방수조 확대 · 방 전체 불길 · 창문 불길 · 굵은 연기 기둥은 저절로 움직인다. 출동 차량 줄은 영상 firstin-v-follow-b.mp4 의 그림이다.\n[지난 판] 방수조 확대 firstin-s-lens-atk-b.webp(검은 용기) · 출동 차량 줄 firstin-v-follow.jpg.\n[싣지 않은 것] 시민 다섯(iso/mci-civ-*.png)은 가로 82px 로 작아 키우면 흐리다. 저녁 장면의 -c2 판은 63 · 64장과 같은 장면의 색 보정 판이다.", fit="contain")
 g8("r-new2", "새 조각 ②", "새로 들어온 여덟 ② — 도착 · 현장 · 지휘관", AP.NEW2, 4, "도착하고, 돌아보고, 지시한다 — 도착 장면은 이 판에서 고른다",
-   "[들어온 날] 2026-12-26 — 「실기평가표 해설」과 다수사상자 교안(미니어처)에서 새로 만든 것.\n[영상] 차량 도착 · 방면 돌아보기는 영상 firstin-v-follow-arr-b.mp4 · firstin-v-orbit-f.mp4 의 그림이다.\n[지난 판] 건물 속 firstin-g-cutz2-n-h-c16.jpg · 차량 도착 firstin-v-follow-arr.jpg · 드론 한 바퀴 firstin-v-orbit.jpg · 부축 iso/s-aid-1.png · 들것 iso/s-carry-1.png(움직이는 판이 다음 장에 있다).\n[확인 필요] 지휘관 뒷모습은 헬멧이 파랑에 가깝다. 이 교안의 기준은 청록(16장)이므로 앞모습과 나란히 쓸 때는 색을 맞춰 본다.\n[함께 들어온 것] 진입 · 구조 걷기 12컷 띠(firstin-s-en12 · re12.webp).", fit="contain")
+   "[들어온 날] 2026-12-26 — 「실기평가표 해설」과 다수사상자 교안(미니어처)에서 새로 만든 것.\n[영상] 차량 도착 · 방면 돌아보기는 영상 firstin-v-follow-arr-b.mp4 · firstin-v-orbit-g.mp4 의 그림이다.\n[지난 판] 건물 속 firstin-g-cutz2-n-h-c16h.jpg · 차량 도착 firstin-v-follow-arr.jpg · 드론 한 바퀴 firstin-v-orbit.jpg · 부축 iso/s-aid-1.png · 들것 iso/s-carry-1.png(움직이는 판이 다음 장에 있다).\n[확인 필요] 지휘관 뒷모습은 헬멧이 파랑에 가깝다. 이 교안의 기준은 청록(16장)이므로 앞모습과 나란히 쓸 때는 색을 맞춰 본다.\n[함께 들어온 것] 진입 · 구조 걷기 12컷 띠(firstin-s-en12 · re12.webp).", fit="contain")
 g8("r-new3", "새 조각 ③", "새로 들어온 여덟 ③ — 저절로 움직이는 사람과 드론", AP.NEW3, 4, "움직이는 사람은 한 장에 한 팀만 — 눈이 그 동작을 따라간다",
    "[들어온 날] 2026-12-27 — 「실기평가표 해설」에서 새로 만든 것.\n[움직임] 방수조만 멈춘 그림이고 나머지 일곱은 저절로 움직인다. 부축 · 들것은 걷기 띠(firstin-s-aid24-h · firstin-s-carry20.webp)를 제자리에서 걷게 만든 판이다 — 길을 따라 걷게 하려면 띠 원본에 걷기(walk · sheet 24 · 20)를 켠다.\n[그림] 구조대원은 공기용기의 밝은 자리가 뚫려 있던 것을 메운 판이다(tools/iso-ref/piecefix5.py).\n[판단] 「한 장에 한 팀만」은 눈이 흩어지지 않게 하려는 내 의견이다.\n[싣지 않은 것] 전기차 불(firstin-s-evfire.webp)은 가로등 자리를 세로로 비워 둔 판이라 그 장면에서만 맞는다.", fit="contain")
 g8("r-new4", "새 조각 ④", "새로 들어온 여덟 ④ — 저녁 배경 넷과 차 · 호스 넷", AP.NEW4, 4, "넓은 판은 오른쪽 끝이 흐려진다 — 글 상자는 그쪽에 둔다",

@@ -163,13 +163,25 @@ def jet(f, x, y, tx, ty, i, a=1., fat=1., mask=None):      # 물줄기(2026-12-2
     blit(f, L, 0, 0, g, mask); gl = np.zeros((26, 26, 4), np.float32); cv2.circle(gl, (13, 13), 5, (230, 244, 255, 255), -1); blit(f, cv2.GaussianBlur(gl, (0, 0), 2.2), x - 13, y - 13, .8 * g)      # 관창 입구에서 물이 터져 나오는 자리
 _c = pickle.load(open(os.environ['DRAGCACHE'], 'rb')); RW, RX, RW2, RHOLD, RREST = _c[0], np.asarray(_c[1]) / .43, _c[2], _c[3], _c[4]
 RW = [pre(q) if q.max() > 260 else q for q in RW]; BGR = lambda s: s[..., [2, 1, 0, 3]]      # 저장된 걸음은 BGR(미리 곱함)
+from r37_mask import wear
+RW, RW2 = [BGR(wear(BGR(q))) for q in RW], [BGR(wear(BGR(q if q.max() > 260 else q))) for q in RW2]; RHOLD = [BGR(wear(BGR(q))) for q in RHOLD]; RREST = BGR(wear(BGR(RREST)))      # RIT 도 면체를 쓰고 들어간다(2026-12-27 사용자 지시)
 def resc(f, s, x, y, right, k=.92): o, q = tf(BGR(s), k, 0, right); c = q(103 if not right else 213 - 103, 333 if s.shape[0] > 320 else 303); blit(f, o, x - c[0], y - c[1])
-def nohose(s):      # 쓰러진 사람: 관창 · 호스 꼬리를 떼어 낸다
-    s = s.copy(); m = np.ones(s.shape[:2], np.float32); m[100:158, :78] = 0; m[135:190, 212:] = 0; return s * cv2.GaussianBlur(m, (0, 0), 1)[..., None]
-LY = nohose(ENB[0])
+sst = lambda v, a, b: (lambda k: k * k * (3 - 2 * k))(max(0., min(1., (v - a) / (b - a))))
+def _cut(s, pts, blur=.8): m = np.zeros(s.shape[:2], np.uint8); cv2.fillPoly(m, [np.int32(np.float32(pts) * 8)], 255, cv2.LINE_AA, 3); return s * cv2.GaussianBlur(m, (0, 0), blur)[..., None].astype(np.float32) / 255
+def _place(C, s, k, ang, p, at_): o, q = tf(s, k, ang); c = q(*p); x, y = at_[0] - c[0], at_[1] - c[1]; xi, yi = int(math.floor(x)), int(math.floor(y)); o = cv2.warpAffine(o, np.float32([[1, 0, x - xi], [0, 1, y - yi]]), (o.shape[1] + 1, o.shape[0] + 1)); h, w = o.shape[:2]; C[yi:yi + h, xi:xi + w] = C[yi:yi + h, xi:xi + w] * (1 - o[..., 3:] / 255) + o
+def laid():
+    """쓰러진 대원(2026-12-27 사용자 요청 「발목이 끊어져있는거 같아 · 디테일 살려서 눕혀줘」): 바로 누운 자세 — 등에 멘 용기가 바닥에 닿아 윗몸이 조금 들리고, 한쪽 다리는 뻗고 한쪽 무릎은 세웠다. 다리 · 신발이 온전한 조각(BR)을 엉덩이 관절에서 나누어 눕힌다"""
+    k = 2.; C = np.zeros((1720, 2100, 4), np.float32); hip = (420 + 600, 344 + 600)      # 바닥 = 460
+    back = _cut(BR, [(104, 158), (176, 156), (232, 210), (240, 305), (178, 305), (170, 236), (118, 190)]); front = _cut(BR, [(150, 140), (96, 140), (30, 180), (0, 270), (0, 304), (92, 304), (100, 240), (112, 214), (150, 186)])
+    _place(C, back, k, 121, (128, 164), (hip[0] + 6, hip[1] + 16)); _place(C, front, k, 47, (122, 168), (hip[0] + 8, hip[1] - 4))
+    top = _cut(BRB, [(0, 0), (265, 0), (265, 104), (177, 112), (172, 132), (179, 146), (150, 160), (118, 165), (104, 160), (96, 141), (78, 141), (87, 126), (91, 108), (93, 90), (70, 84), (0, 86)]); _place(C, top, k, 106, (140, 156), (hip[0], hip[1] + 2))
+    return C[600:1120, 600:1500]
+LYS = laid(); LYH = (560, 474)      # 등 밑 바닥
 def lying(f, x, y, ang=90, a=1.):      # (x, y) = 등이 닿은 바닥 가운데, ang 90 = 누움(머리 오른쪽)
-    if ang > 60: shadow(f, x, y + 4, 250, .5 * a)
-    o, q = tf(LY, KP, ang); c = q(190 - 18 * (ang < 80), 170); blit(f, o, x - c[0], y - c[1], a)
+    if ang > 60: shadow(f, x - 26, y - 1, 236, .5 * a); shadow(f, x + 20, y - 3, 110, .5 * a)
+    w = sst(ang, 62, 86)
+    if w < 1: o, q = tf(BRB, KP, min(ang, 84)); c = q(190 - 18 * (ang < 80), 170); blit(f, o, x - c[0], y - c[1], a * min(1, 2 * (1 - w)))
+    if w > 0: o, q = tf(LYS, KP / 2, ang - 90); c = q(*LYH); blit(f, o, x - c[0], y - c[1], a * min(1, 2 * w))
 def strap(f, a, b, sag=6): p = np.float32([(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u + sag * 4 * u * (1 - u)) for u in np.linspace(0, 1, 14)]); L = np.zeros((H, W, 4), np.float32); cv2.polylines(L, [np.int32(p * 8)], False, (232, 104, 40, 255), 5, cv2.LINE_AA, 3); blit(f, L, 0, 0)
 # ── 자리 ──
 N1, H1 = P(5.55, 2.25), P(6.5, 2.35)      # 문 옆(측면) 대기: 관창 · 보조
@@ -181,7 +193,6 @@ CPD = 128      # 결합구 자리 = 보조 뒤로 이만큼(수관에 붙어 함
 CYC = 22; STEP = 9.4      # 걸음 한 바퀴 장 수 · 장마다 나아가는 px
 walk = lambda d: EN[int(d / STEP) % 24]
 IN1, IN2 = P(3.35, 1.15), P(4.15, .75)      # 방 안
-sst = lambda v, a, b: (lambda k: k * k * (3 - 2 * k))(max(0., min(1., (v - a) / (b - a))))
 def even(q, n=150): q = np.float32(q); d = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]; t = np.linspace(0, d[-1], n); return np.float32([np.interp(t, d, q[:, i]) for i in (0, 1)]).T
 def tofloor(p, y, x=None):      # 꼬리에서 바닥을 지나 난간 뒤로 돌아 계단으로. (x, y) = 발 자리. 계단 옆에서 쓰는 길과 멀리서 쓰는 길을 서서히 섞는다(한 장 만에 툭 옮겨 가던 것 — 2026-12-27)
     u, v = fl(p[0] - 70 if x is None else x, y); w_ = sst(u + 1.0, 7.55, 8.15); q = STAIR[1]; near = [p, (p[0] + 24, p[1] + 9), (max(p[0] + 34, q[0] - 6) if q[0] > p[0] else (p[0] + 30), p[1] * .5 + q[1] * .5), q] + FALL
@@ -199,11 +210,24 @@ def mx(a, b, w):      # 두 자세를 서서히 잇는다(발 자리를 맞춰 �
     fa, fb = [301 if q.shape[0] < 320 else 330 for q in (a, b)]; A, B = (a, b) if fa >= fb else (b, a); u = w if fa >= fb else 1 - w; d = abs(fa - fb); q = np.zeros(A.shape, np.float32); hh = min(A.shape[0] - d, B.shape[0]); ww = min(A.shape[1], B.shape[1]); q[d:d + hh, :ww] = B[:hh, :ww]; wa, wb = min(1, 2 * (1 - u)), min(1, 2 * u); o = (A * wa + q * wb * (1 - A[..., 3:] / 255 * wa)) if u < .5 else (q * wb + A * wa * (1 - q[..., 3:] / 255 * wb)); ha, hb = HP.get(id(A)), HP.get(id(B)); hb = hb and (hb[0] + d, hb[1] + d); HP[id(o)] = (ha[0] * (1 - u) + hb[0] * u, ha[1] * (1 - u) + hb[1] * u) if ha and hb else (ha or hb); return o
 def wk(A_, v): i = math.floor(v); return mx(A_[i % 24], A_[(i + 1) % 24], sst(v - i, .3, .7))      # 걸음 사이도 잇는다
 GHOST = .40
+KS, ZS = .30, .62      # 산소가 모자란 방(백드래프트 앞 상태 — 현장지휘론 p.166 · 한국안전학회지 30(6) 2015): 불꽃은 사그라들고 뜨거운 가연성 가스가 낮게까지 찬다
+def breath(t): return .62 + .55 * math.sin(2 * math.pi * t / (LN / FPS))      # 틈으로 연기가 들락날락(숨 쉬듯)
+def starved(f, i, lt, k=KS, zs=ZS, amt=1.): roomfire(f, i, k); smoke(f, ROOM, ZR, zs, .95, lt, LN / FPS, warm=.8); leak(f, lt, LN / FPS, max(.12, breath(lt)) * amt)
+XR = lambda d: Mi[0, 0] * (xx - (O + EY * d)[0]) + Mi[0, 1] * (yy - (O + EY * d)[1])      # 그 깊이로 볼 때의 가로 자리(m)
+XM = XR(1.45); from PIL import ImageDraw, ImageFont
+_ft = ImageFont.truetype(R + '../../.claude/skills/bookforge/assets/fonts/Pretendard-Bold.ttf', 31)
+def note(f, x, y, txt, col, a, dx=0):      # 장면 속 이름표 + 흐르는 쪽 화살표(dx = -1 왼쪽, 1 오른쪽)
+    if a <= 0: return
+    w = int(_ft.getlength(txt)) + 34 + (62 if dx else 0); im = Image.new('RGBA', (w, 54)); d = ImageDraw.Draw(im); d.rounded_rectangle((0, 0, w - 1, 53), 8, fill=(8, 13, 28, 232)); tx = 17 + (62 if dx < 0 else 0); d.text((tx, 27), txt, font=_ft, fill=(255, 255, 255, 255), anchor='lm')
+    if dx: x0, x1 = (62, 16) if dx < 0 else (w - 62, w - 16); d.line((x0, 27, x1, 27), fill=col + (255,), width=6); d.polygon([(x1 + dx * 4, 27), (x1 - dx * 16, 14), (x1 - dx * 16, 40)], fill=col + (255,))
+    blit(f, pre(np.asarray(im)), x - w / 2, y - 27, a)
+def coldair(f, t, xf, a, mixv=0):      # 찬 공기 층: 문에서 들어와 바닥을 타고 xf 까지 나아간다(중력흐름). 앞머리가 도톰하고 위쪽 경계는 연기와 섞인다
+    n = noise(t * 1.6, 1.0); hgt = .62 + .10 * np.sin(XM * 3.1 + t * 5) + (n - .5) * (.5 + .9 * mixv); d = np.clip((XM - xf) / .75, 0, 1); d = 1 - (1 - d) ** 2.4; head = np.exp(-((XM - xf - .75) / .5) ** 2) * .16; h_ = (hgt + head) * np.sqrt(d); m = np.clip(d * 4, 0, 1) * np.clip((h_ - ZR) / .30, 0, 1) * np.clip((ZR + .25) / .12, 0, 1) * np.maximum(ROOM, DOORP) * a * (.46 + .30 * n) * (1 - .45 * mixv); f[:] = f * (1 - m[..., None]) + np.float32([150, 205, 246]) * m[..., None]; return h_
 def frame(id_, t):
     """그 토막의 t 초 화면"""
     L = LN / FPS; i = int(round(t * FPS)) + (-int(DUR[id_] * FPS) % LN if id_[0] == 'c' else 0); lt = i % LN / FPS      # 토막의 끝이 되풀이 영상의 첫 장과 같은 불꽃 · 연기 박자가 되게(이어질 때 불꽃이 툭 바뀌던 것)
     if id_ in ('l0', 'c1', 'l1'):
-        f = door(0); roomfire(f, i, .85); smoke(f, ROOM, ZR, 1.25, .93, lt, L, warm=.6); leak(f, lt, L); base = f.copy()
+        f = door(0); starved(f, i, lt); base = f.copy()
         if id_ != 'l0':
             T = 2.6; q = [(N1, 0), (H1, .45)]; pos = []
             for (gx, gy), dl in q:
@@ -218,8 +242,8 @@ def frame(id_, t):
             railover(f, base)
         return f
     if id_ in ('c2', 'l2'):
-        en = id_ == 'l2'; g = lambda *k: float(np.interp(t, k[::2], k[1::2])); ang = 65 if en else g(1.15, 0, 1.55, 15, 3.0, 15, 3.35, 0, 4.3, 0, 4.65, 15, 6.1, 15, 6.4, 0, 7.4, 0, 8.0, 65); k = .22 if en else g(0, .85, 1.7, .9, 3.0, .74, 4.7, .74, 6.1, .5, 8.8, .5, 10.4, .22); cool = 0 if not en and t < 9.2 else 1 if en else ramp(t, 9.2, 10.6)
-        f = door(ang, 0, cool * .75); roomfire(f, i, k); smoke(f, ROOM, ZR, 1.7 if en else g(0, 1.25, 3, 1.35, 6, 1.5, 9, 1.55, 10.6, 1.7), .55 if en else g(0, .93, 6, .82, 10.6, .55), lt, L, col=(58, 55, 60) if cool > .5 else (30, 27, 30), warm=.6 * (1 - cool)); leak(f, lt, L, .5 if en else 1 + (.9 if 10 < ang < 30 else 0) - .5 * cool)
+        en = id_ == 'l2'; g = lambda *k: float(np.interp(t, k[::2], k[1::2])); ang = 65 if en else g(1.15, 0, 1.55, 15, 3.0, 15, 3.35, 0, 4.3, 0, 4.65, 15, 6.1, 15, 6.4, 0, 7.4, 0, 8.0, 65); k = .16 if en else g(0, KS, 1.3, KS, 1.75, .46, 3.0, .28, 4.75, .36, 6.1, .22, 8.8, .24, 10.4, .16); cool = 0 if not en and t < 9.2 else 1 if en else ramp(t, 9.2, 10.6)
+        f = door(ang, 0, cool * .75); roomfire(f, i, k); smoke(f, ROOM, ZR, 1.7 if en else g(0, ZS, 1.4, ZS, 3, .85, 4.6, .9, 6.1, 1.2, 9, 1.4, 10.6, 1.7), .55 if en else g(0, .95, 4, .9, 6, .82, 10.6, .55), lt, L, col=(58, 55, 60) if cool > .5 else (30, 27, 30), warm=.6 * (1 - cool)); leak(f, lt, L, .5 if en else max(.12, breath(lt)) * (1 - .4 * ramp(t, 3, 7)) + (.9 if 10 < ang < 30 else 0) - .3 * cool)
         base = f.copy()
         if 8 < ang < 30: u = (ang - 8) / 7; x, y = P(4.62, .75, 1.95); fire(f, FV, i * 1.4, x + 26, y + 30, .34 * u * (.8 + .2 * math.sin(i)), .9, None, 62)      # 위 틈으로 불꽃이 핥고 나온다
         if en: n, h, un, uh = IN1, IN2, 1, 1
@@ -249,28 +273,45 @@ def frame(id_, t):
             else: tx, ty = P(3.0, 1.0, 1.75); jet(f, x, y, tx, ty, i, .95, .8, np.maximum(LEFT, np.maximum(DOORP, HALL * (xx > J['d0'][0]))))
         railover(f, base); return f
     # ── 건너뛰면 ──
-    N3, H3 = P(5.55, 1.05), P(6.5, 1.2); LYP = P(6.55, .95); HB = P(7.15, 1.75); TB = 2.5; tt = t if id_ == 'c3' else 99
-    hot = ramp(tt, TB - .05, TB + .25); al = ramp(tt, TB - .1, TB + .5); f = door(95 * ramp(tt, .7, 1.05), hot); roomfire(f, i, .85 + .5 * ramp(tt, 1.2, TB), al)
-    smoke(f, ROOM, ZR, float(np.interp(tt, [0, 1, TB - .4, TB, 99], [1.0, 1.0, .8, 1.75, 1.75])), .95 - .2 * al, lt, L, warm=1)
-    if tt < 1.1: leak(f, lt, L, 1.2)
-    if 1.1 < tt < TB + .1:      # 새 공기가 바닥으로 빨려 든다
-        for j in range(16):
-            u = (tt * 1.5 + j / 16) % 1; a = math.sin(math.pi * u) * ramp(tt, 1.1, 1.4); x0, y0, z0 = 7.3 - 4.6 * u, .5 + (j * .61 % 1) * 1.5, .15 + (j * .37 % 1) * .8; p, q = P(x0, .9 + (y0 - .9) * min(1, abs(x0 - 4.6) / 1.6 + .25), z0), P(x0 + .5, .9 + (y0 - .9) * min(1, abs(x0 + .5 - 4.6) / 1.6 + .25), z0); Ls = np.zeros((H, W, 4), np.float32); cv2.line(Ls, tuple(int(v * 8) for v in p), tuple(int(v * 8) for v in q), (196, 232, 255, 255), 5, cv2.LINE_AA, 3); blit(f, cv2.GaussianBlur(Ls, (0, 0), 1.4), 0, 0, .8 * a, np.maximum(HALL * (xx > J['d0'][0]), INSIDE))
-        k = (tt - 1.1) / (TB - 1.1); x, y = P(4.62, 1.2, 1.7); [blit(f, tf(PUFF[j], .5 + .5 * k, j * 60 + tt * 30)[0], x - 60 + j * 26, y - 90 - j * 12, .7 * k) for j in range(3)]
+    N3, H3 = P(5.55, 1.05), P(6.5, 1.2); LYP = P(6.55, .95); HB = P(7.15, 1.75); TB = 5.6; TI = 4.55; tt = t if id_ == 'c3' else 99
+    # 1.0 활짝 연다 → 1.3~3.5 찬 공기가 바닥을 타고 맞은편 벽까지 → 3.4~4.5 섞인다 → TI 안쪽 불씨에 붙는다 → TB 문 밖으로 터진다
+    hot = ramp(tt, TI + .55, TB + .15); al = ramp(tt, TI + .5, TB + .5); fr_ = 1.3 + 3.6 * lin(tt, TI + .1, TB) ** 1.6; f = door(95 * ramp(tt, 1.0, 1.32), hot)
+    roomfire(f, i, KS + .16 * ramp(tt, 1.6, 3.6) + 1.0 * ramp(tt, TI, TB), al)
+    air = ramp(tt, 1.25, 1.6) * (1 - ramp(tt, TI + .25, TI + .8)); mixv = ramp(tt, 3.3, 4.5); xf = 4.75 - 4.7 * lin(tt, 1.3, 3.5) ** .9; lift = 0
+    if air > 0: lift = np.clip((XM - xf) / .5, 0, 1) * .34 * air * (1 - mixv * .6)
+    smoke(f, ROOM, ZR, float(np.interp(tt, [0, TI, TB, 99], [ZS, ZS, 1.75, 1.75])) + lift, .95 - .2 * al, lt, L, warm=.8 + .3 * al)
+    if tt < 1.15: leak(f, lt, L, max(.12, breath(lt)))
+    if air > 0:
+        coldair(f, tt, xf, air, mixv)
+        for j in range(20):      # 바닥으로 빨려 드는 새 공기(계단 쪽 → 문 → 방 안)
+            u = (tt * 1.05 + j / 20) % 1; x0 = 7.5 - 6.6 * u
+            if x0 < xf + .3: continue
+            a_ = math.sin(math.pi * u) * air; y0, z0 = .45 + (j * .61 % 1) * 1.6, .06 + (j * .37 % 1) * (.75 if x0 > 4.6 else .5); y_ = lambda x: 1.2 + (y0 - 1.2) * min(1, abs(x - 4.6) / 1.6 + .25); p, q = P(x0, y_(x0), z0), P(x0 + .46, y_(x0 + .46), z0); Ls = np.zeros((H, W, 4), np.float32); cv2.line(Ls, tuple(int(v * 8) for v in p), tuple(int(v * 8) for v in q), (206, 236, 255, 255), 4, cv2.LINE_AA, 3); blit(f, cv2.GaussianBlur(Ls, (0, 0), 1.3), 0, 0, .75 * a_, np.maximum(HALL * (xx > J['d0'][0]), INSIDE))
+    if 1.15 < tt < TB + .15:      # 위로는 뜨거운 연기가 밀려 나온다
+        k_ = ramp(tt, 1.15, 1.9)
+        for j in range(15): u = (tt * .62 + j / 15) % 1; x, y = P(4.55 + 2.0 * u, .6 + (j * .37 % 1) * 1.2, 1.85 + .55 * u); s_, _ = tf(PUFF[j % 5], (.26 + .62 * u), j * 70 + u * 60); blit(f, s_, x - s_.shape[1] / 2, y - s_.shape[0] / 2 - 14, .80 * k_ * math.sin(math.pi * min(1, u * 1.05)) ** .8)
+        smoke(f, HALL, ZH, 2.55 - .35 * ramp(tt, 1.6, TB), .75 * k_, lt, L, col=(40, 36, 40))
+    if TI <= tt < TB + .3:      # 불씨에 붙은 불이 섞인 층을 따라 문 쪽으로 번진다
+        x, y = P(1.3, 1.75, .5); v = tt - TI; glow(f, x, y, 200 + 620 * v, (255, 170, 70), min(1.1, .35 + 1.0 * v)); mk = ROOM * np.clip((fr_ + .15 - XM) / .5, 0, 1)
+        for j in range(9): q_ = .25 + j * .52; w_ = ramp(fr_, q_ - .25, q_ + .55); (lambda c: fire(f, (WB, RB)[j % 2], i * 1.2 + j * 11, c[0], c[1], (.42 + .55 * w_), w_, np.maximum(ROOM, 0), flip=j % 3 == 1))(P(q_, 1.2 + (j * .47 % 1) * 1.1, .25 + (j * .31 % 1) * .5)) if w_ > 0 else None
+    if id_ == 'c3':
+        note(f, *P(2.3, .1, .32), '찬 공기', (120, 200, 246), ramp(tt, 1.9, 2.3) * (1 - ramp(tt, 3.5, 3.8)), -1); note(f, P(5.75, .4, 2.62)[0], P(5.75, .4, 2.62)[1], '뜨거운 가스', (255, 150, 90), ramp(tt, 1.9, 2.3) * (1 - ramp(tt, TI, TI + .3)), 1)
+        note(f, *P(2.3, .1, .28), '섞이는 층 = 불붙기 좋은 상태', (255, 190, 90), ramp(tt, 3.6, 3.95) * (1 - ramp(tt, TI + .1, TI + .4)))
     if id_ in ('c4', 'l4', 'l3') or tt > TB: sm = ramp(tt, TB + .1, TB + 1.6); smoke(f, HALL, ZH, 2.6 - 1.05 * sm, .9 * sm, lt, L, col=(34, 30, 33)); x, y = P(4.7, 1.2, 1.35); fire(f, FV, i, x + 58, y + 84, 1.05 * al, .95 * al * (1 if tt > TB + 1.1 else 0) + 0, None, 34)
     base = f.copy(); kb = lin(tt, TB, TB + .55); kb = 1 - (1 - kb) ** 2
     if id_ in ('l3', 'c3'):
         nx, ny = N3[0] + (LYP[0] - N3[0]) * kb, N3[1] + (LYP[1] - N3[1]) * kb - 70 * math.sin(math.pi * kb); hx, hy = H3[0] + (HB[0] - H3[0]) * kb, H3[1] + (HB[1] - H3[1]) * kb - 34 * math.sin(math.pi * kb)
-        if kb == 0: hosecrew(f, EN[0], N3, ENG[0], H3, lt, 1)
+        ap = 1 - (1 - lin(tt, 1.5, 3.4)) ** 1.5 if tt < TB else 1; A0, A1 = P(6.3, 1.15), P(7.42, 1.42); n3, h3 = [(p_[0] + (q_[0] - p_[0]) * ap, p_[1] + (q_[1] - p_[1]) * ap) for p_, q_ in ((A0, N3), (A1, H3))]; ws = min(sst(tt, 1.5, 1.7), 1 - sst(tt, 3.2, 3.42)); s1, s2 = mx(BR, wk(EN, -(1 - ap) * 200 / STEP), ws), mx(BRG, wk(ENG, -(1 - ap) * 200 / STEP + 5), ws)
+        if kb == 0: hosecrew(f, s1, n3, s2, h3, lt, 1)
         else: hose(f, tofloor(tail(BR, hx, hy, low=.12 * kb, ang=14 * math.sin(math.pi * kb)), hy, hx), lt, 1, cp=CPD)
-        if kb == 0: crew(f, EN[0], *N3)
-        crew(f, ENG[0] if kb == 0 else BR, hx, hy, ang=14 * math.sin(math.pi * kb), low=.0 if kb == 0 else .12 * kb)
+        if kb == 0: crew(f, s1, *n3); hx, hy = h3
+        crew(f, s2 if kb == 0 else BR, hx, hy, ang=14 * math.sin(math.pi * kb), low=.0 if kb == 0 else .12 * kb)
         if kb == 0: pass
         elif kb < 1: lying(f, nx, ny - 40 * (1 - kb), 12 + 78 * kb)
         else: lying(f, *LYP)
     else:      # RIT: 달려와 어깨끈을 잡고 계단 쪽으로 끌어낸다. 보조는 물로 막는다
         t4 = t if id_ == 'c4' else 99; Rin = lin(t4, 1.0, 3.3); Rin = 1 - (1 - Rin) ** 1.5; dr = lin(t4, 4.4, 8.6); dr = dr * dr * (3 - 2 * dr) * .4 + dr * .6; END = P(8.0, 2.35); S0 = P(9.0, 2.5)
-        lx, ly = LYP[0] + (END[0] - LYP[0] - 150) * dr, LYP[1] + (END[1] - LYP[1] + 30) * dr; ga, gb = (lx + 196, ly + 8), (lx + 218, ly - 34)
+        lx, ly = LYP[0] + (END[0] - LYP[0] - 150) * dr, LYP[1] + (END[1] - LYP[1] + 30) * dr; ga, gb = (lx + 206, ly + 10), (lx + 232, ly - 32)
         hose(f, tofloor(tail(BR, *HB, low=.10), HB[1], HB[0]), lt, 1, cp=CPD)
         x, y = tip(BR, *HB, low=.10); tx, ty = P(4.9, 1.2, 1.35); on = ramp(t4, 1.6, 1.9)
         def B():
@@ -280,8 +321,8 @@ def frame(id_, t):
                 px, py = S0[0] + (gx - S0[0]) * u, S0[1] + (gy - S0[1]) * u
                 if u < 1: resc(f, W_[10 + int(t4 * FPS * 1.5) % 76], px, py, False)
                 elif t4 < 4.4: resc(f, RHOLD[2 if t4 > 3.8 else 1], px, py, False)
-                elif t4 < 8.6: dd = (LYP[0] - lx) * -1 / .92; jx = int(np.searchsorted(RX, dd)) % len(W_); strap(f, (lx + 104, ly - 22), (px + 16, py - 128)); resc(f, W_[max(8, min(jx, len(W_) - 1))], px, py, True)
-                else: strap(f, (lx + 104, ly - 22), (px + 16, py - 128)); resc(f, RREST, px, py, True)
+                elif t4 < 8.6: dd = (LYP[0] - lx) * -1 / .92; jx = int(np.searchsorted(RX, dd)) % len(W_); strap(f, (lx + 58, ly - 40), (px + 16, py - 128)); resc(f, W_[max(8, min(jx, len(W_) - 1))], px, py, True)
+                else: strap(f, (lx + 58, ly - 40), (px + 16, py - 128)); resc(f, RREST, px, py, True)
         A = lambda: (crew(f, BR, *HB, low=.10), jet(f, x, y, tx, ty, i, .95 * on, 1.25) if on > 0 else None)
         A() if HB[1] < ly else None; lying(f, lx, ly); B(); A() if HB[1] >= ly else None
     railover(f, base)
@@ -289,7 +330,7 @@ def frame(id_, t):
         u = tt - TB; ox, oy = P(4.65, 1.2, 1.0); glow(f, ox + 120, oy, 760, (255, 176, 80), max(0, 1.15 * math.exp(-u * 2.6)))
         for j in range(9):
             v = max(0, u - (j % 3) * .05); sp = 1 - math.exp(-v * 4.2); an = (-34, -12, 10, 26, -50, 0, 40, -22, 18)[j]; r = (330, 420, 380, 260, 250, 520, 200, 470, 330)[j] * sp; x, y = ox + r * math.cos(math.radians(an)), oy + r * .8 * math.sin(math.radians(an)) - 40 * v; fire(f, (WB, RB)[j % 2], i * 1.5 + j * 9, x, y + 130 * sp, .25 + 1.05 * sp, max(0, 1 - max(0, v - .45) / .75), None, an * .6 + 20, 1.1, j % 2 == 1)
-        for j in range(7): v = max(0, u - .25); s, _ = tf(PUFF[j % 5], .5 + 1.9 * (1 - math.exp(-v * 2)), j * 51 + v * 40); blit(f, s, ox + 60 + j * 78 - s.shape[1] / 2, oy - 150 - 60 * v - (j % 3) * 34 - s.shape[0] / 2, .8 * min(1, v * 3) * max(0, 1 - v / 1.3))
+        for j in range(7): v = max(0, u - .25); s, _ = tf(PUFF[j % 5], .5 + 1.9 * (1 - math.exp(-v * 2)), j * 51 + v * 40); s = s * np.float32([1.12, .86, .74, 1]); blit(f, s, ox + 60 + j * 78 - s.shape[1] / 2, oy - 150 - 60 * v - (j % 3) * 34 - s.shape[0] / 2, .8 * min(1, v * 3) * max(0, 1 - v / 1.3))
         for j in range(60):      # 불티
             a = rng_a[j]; r = rng_r[j] * (1 - math.exp(-u * 3)); x, y = ox + r * math.cos(a), oy + r * math.sin(a) + 190 * u * u; b = max(0, 1 - u / 1.3)
             if b > 0 and 0 < x < W - 4 and 0 < y < H - 4: glow(f, x, y, 9, (255, 190, 90), 1.6 * b)
@@ -297,7 +338,7 @@ def frame(id_, t):
         k = 13 * math.exp(-max(0, u) * 4); f = cv2.warpAffine(f, np.float32([[1, 0, k * math.sin(i * 2.4)], [0, 1, k * math.cos(i * 3.1)]]), (W, H), borderMode=cv2.BORDER_REPLICATE)
     return f
 rng_a = rng.uniform(-1.1, .5, 60); rng_r = rng.uniform(180, 720, 60)
-DUR = dict(c1=3.9, c2=10.8, c3=5.4, c4=9.2)
+DUR = dict(c1=3.9, c2=10.8, c3=8.6, c4=9.2)
 if TS:
     for t in TS: cv2.imwrite('%s/%s_%05.2f.jpg' % (os.environ['TO'], ID, t), frame(ID, t).clip(0, 255).astype(np.uint8)[..., ::-1])
     sys.exit()
