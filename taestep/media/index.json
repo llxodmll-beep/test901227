@@ -1,6 +1,14 @@
 {
  "items": [
   {
+   "src": "media/iso/g-cut2-c.jpg",
+   "name": "입체 미니어처 · 건물 단면 · 방수 중"
+  },
+  {
+   "src": "media/iso/g-cut3-c.jpg",
+   "name": "입체 미니어처 · 건물 단면 · 구조 완료"
+  },
+  {
    "src": "media/iso/factory-day.jpg",
    "name": "입체 미니어처 · 공장 밀집지역 · 불나기 전(낮)"
   },
