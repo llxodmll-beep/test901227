@@ -70,8 +70,9 @@ def skyc(fr, n, sk, ox, oy):
     if k not in _SK: _SK.clear(); _SK[k] = R((skyfx(SKY['pov1'][:HV], fr, n, sk) if sk else SKY['pov1']).astype(np.float32), gx - ox * .5, gy - oy)
     return _SK[k]
 def world3(sc, d, px=0., py=0., fr=0, n=N1, park=PARK, wrap=True, sk=1., cross=True):
-    ox, oy = px, py; s0 = skyc(fr, n, sk, ox, oy); i = int(d / LEN) if wrap else min(int(d / LEN), len(sc) - 1); at = lambda j: sc[j % len(sc)] if wrap else sc[j]; hi = i + 3 if wrap else min(i + 3, len(sc)); o, z, _ = layer(at(i), d - i * LEN, ox, oy, fr, s0)
-    for j in range(i + 1, hi): dj = d - j * LEN; o2, _, g_ = layer(at(j), dj, ox, oy, fr, s0); seam = np.where(g_, 1.03, 1.63) - dj; w = np.clip((z - seam) / (np.where(g_, .22, .012) * np.maximum(seam, 1)), 0, 1)[..., None]; o = o * (1 - w) + o2 * w
+    ox, oy = px, py; s0 = skyc(fr, n, sk, ox, oy); i = int(d / LEN) if wrap else min(int(d / LEN), len(sc) - 1); at = lambda j: sc[j % len(sc)] if wrap else sc[j]; far = 6; hi = i + far if wrap else min(i + far, len(sc)); new = np.clip((d / LEN - i) / .6, 0, 1); new = new * new * (3 - 2 * new);      # 먼 구간을 여섯까지 잇고 맨 끝 구간은 서서히 나타나게(2.7초마다 전봇대가 툭 바뀌던 것, 2026-12-27)
+    o, z, _ = layer(at(i), d - i * LEN, ox, oy, fr, s0)
+    for j in range(i + 1, hi): dj = d - j * LEN; o2, _, g_ = layer(at(j), dj, ox, oy, fr, s0); seam = np.where(g_, 1.03, 1.63) - dj; w = np.clip((z - seam) / (np.where(g_, .22, .012) * np.maximum(seam, 1)), 0, 1)[..., None] * (new if j == i + far - 1 else 1); o = o * (1 - w) + o2 * w
     o = ground(o, d, ox, oy, cross=cross, end=1e9 if wrap else 1); return cars_at(o.astype(np.float32), d, ox, oy, park, wrap)
 def blur3(sc, d, v, **k): q = 4 if v > .012 else 1; return sum(world3(sc, d + v * .55 * i / q, **k) for i in range(q)) / q
 ROAD3 = ['pov1', 'pov1m', 'pov1', 'pov1m']
