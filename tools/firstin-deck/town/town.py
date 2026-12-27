@@ -4,10 +4,13 @@
 import sys, os, time, json; D_ = os.path.dirname(os.path.abspath(__file__)); A_ = sys.argv[1:]; __file__ = D_ + '/parts.py'; sys.argv = ['x', '/tmp']; exec(open(__file__, encoding='utf8').read())
 MODE, OUT, F0, F1 = A_[0], A_[1], int(A_[2]), int(A_[3]); ST = int(A_[4]) if len(A_) > 4 else 1; PW, PH, SPP = (int(os.environ.get(k, v)) for k, v in (('W', 1280), ('H', 720), ('SPP', 14))); FPS = int(os.environ.get('FPS', 15))
 os.makedirs(OUT, exist_ok=True); random.seed(7); reset()
+MINI = os.environ.get('MINI') == '1'
+if MINI: exec(open(D_ + '/mini3d.py', encoding='utf8').read())      # 교안 미니어처 그림과 같은 모습(2026-12-27)
 LIB = os.environ.get('LIB', '/tmp/town_parts.blend')          # 조각은 한 번만 만들어 두고 다시 쓴다(조각을 고치면 이 파일을 지운다)
 # ── 조각 ──
 if not os.path.exists(LIB):
     mats(); K = dict(pump=pump(), tank=tank(), amb=ambul(), g1=gable(0, (0, 1, 0, 0)), g2=gable(1, (1, 0, 0, 1)), f3=flat(3), f4=flat(4, 'cream', (0, 1, 0, 0, 1)), f2=flat(2, 'stone', (0, 0, 1, 0, 1)), t1=tree(4.6, 1), t2=tree(3.8, 2), hd=hedge(5), c1=car('car1'), c2=car('car2'), c3=car('car3'), pole=pole(), hyd=hydrant(), wall=wallrow(12.6), wall0=wallrow(8, False), villa=villa(), chev=join([poly([(-.55, .75), (.25, 0), (-.55, -.75), (-.1, -.75), (.7, 0), (-.1, .75)], .03, M['chev'], rot=(90, 0, 0), bev=0)], 'chev'))
+    if MINI: mini_parts(K)
     [setattr(m, 'name', k) for k, m in M.items()]; [setattr(m, 'name', 'K_' + k) for k, m in K.items()]; bpy.data.libraries.write(LIB, set(K.values()) | set(M.values()), fake_user=True); print('parts saved', flush=True); sys.exit()
 with bpy.data.libraries.load(LIB) as (a_, b_): b_.meshes = [n for n in a_.meshes if n[:2] == 'K_']; b_.materials = list(a_.materials)
 K = {m.name[2:]: m for m in b_.meshes}; M.update({m.name: m for m in b_.materials})
@@ -27,21 +30,21 @@ def flush():
         me = bpy.data.meshes.new('sl'); me.from_pydata(vs, [], fs); me.materials.append(M[m]); place(me)
 def slab(T, a, u0, u1, v0, v1, z0, z1, m, bev=.02):
     x, y = T((u0 + u1) / 2, (v0 + v1) / 2); SL.setdefault(m, []).append((x, y, z0, z1, abs(u1 - u0) / 2, abs(v1 - v0) / 2, a))
-LOT = {1: ('g2', 'f3', 'g1', 'f4', 'g2'), -1: ('f3', 'g1', 'f2', 'g2', 'f4')}
+LOT = {1: ('g2', 'h1', 'h2', 'g1', 'f3'), -1: ('h1', 'g3', 'f2', 'h2', 'g1')} if MINI else {1: ('g2', 'f3', 'g1', 'f4', 'g2'), -1: ('f3', 'g1', 'f2', 'g2', 'f4')}
 def block(T, a, u0, side, lots=range(5), walks=True):
     """길 한쪽 한 구간: 집 다섯 채 + 뒷줄. side 1 = 오른쪽, -1 = 왼쪽"""
     dg = math.degrees(a); face = dg - 90 if side > 0 else dg + 90; face += 90 if side < 0 else -90; face = dg + (180 if side > 0 else 0)
     if side > 0: face = dg            # 오른쪽 집의 앞(-Y)은 길(왼쪽)을 본다 → 아래에서 맞춘다
     face = dg + (180 if side > 0 else 0)
     for i in lots:
-        u = u0 + 6.6 + i * 13.2; k = LOT[side][i]; v = side * (4.5 + 2.6 + (6.6 if k[0] == 'g' else 7.4)); x, y = T(u, v); place(K[k], x, y, 0, face)
+        u = u0 + 6.6 + i * 13.2; k = LOT[side][i]; v = side * (4.5 + 2.6 + (7.4 if k[0] == 'f' else 6.6)); x, y = T(u, v); place(K[k], x, y, 0, face)
         x, y = T(u, side * 7.35); place(K['wall'], x, y, 0, face)
         for q in (-6.5,): x, y = T(u + q, side * 12); place(K['wall0'], x, y, 0, face + 90)
         for du, dv, t in ((-5.2, 9.4, 't1'), (5.4, 9.2, 't2'), (5.2, 17.5, 't1')): x, y = T(u + du, side * dv); place(K[t], x, y, 0, (i * 77 + du * 9) % 360, .8 + (i * 7 % 5) * .06)
         x, y = T(u - 2.6, side * 8.3); place(K['hd'], x, y, 0, face)
         if i % 2 == (side > 0): x, y = T(u + 3.4, side * 5.4); place(K['t2'], x, y, .12, i * 50, .95)
-        x, y = T(u + 1.5, side * 27.5); place(K[('f4', 'g1', 'f3', 'g2', 'f3')[(i + (side > 0)) % 5]], x, y, 0, face + 180 * (i % 2)); x, y = T(u - 5, side * 25); place(K['t1'], x, y, 0, i * 31)
-        x, y = T(u + 0, side * 41); place(K[('f3', 'f4', 'g2', 'f4', 'g1')[(i + (side > 0)) % 5]], x, y, 0, face); x, y = T(u - 6, side * 38); place(K['t1'], x, y, 0, i * 71, 1.15)
+        x, y = T(u + 1.5, side * 27.5); place(K[(('g2', 'h1', 'f3', 'h2', 'g3') if MINI else ('f4', 'g1', 'f3', 'g2', 'f3'))[(i + (side > 0)) % 5]], x, y, 0, face + 180 * (i % 2)); x, y = T(u - 5, side * 25); place(K['t1'], x, y, 0, i * 31)
+        x, y = T(u + 0, side * 41); place(K[(('h2', 'f4', 'g2', 'f3', 'h1') if MINI else ('f3', 'f4', 'g2', 'f4', 'g1'))[(i + (side > 0)) % 5]], x, y, 0, face); x, y = T(u - 6, side * 38); place(K['t1'], x, y, 0, i * 71, 1.15)
     for u, c in (PK if side < 0 else ()):
         if int(u // 13.2) in lots: x, y = T(u0 + u, side * 3.62); place(K[c], x, y, .02, dg + (0 if side < 0 else 180))
     for i in range(3):
@@ -75,6 +78,7 @@ else:
     block(TM, math.pi, 9, -1, (1, 2)); block(TM, math.pi, 9 + P, -1, (1, 2, 3, 4))                                   # 큰길 남쪽(왼쪽)
     block(TM, math.pi, 9, 1, (0, 1, 2)) ; block(TM, math.pi, 9 + P + 4, 1)                    # 큰길 북쪽 — 빌라 자리는 비움
     x = 0; place(K['villa'], 0, 0); place(K['wall0'], 7.2, 0, 0, 90, 1.1); place(K['wall0'], -7.4, 0, 0, 90, 1.1); place(K['hd'], 6.5, .5, 0, 90, 1.3); place(K['hd'], -6.6, .5, 0, 90, 1.3)
+    if MINI and MODE == 'feed': place(K['h1'], 13.5, 1.0)      # (옆길이 난 드론 화면에서만 — 다른 영상에는 그 옆에 같은 집이 이미 있다) 그림처럼 빌라 오른쪽(D방면)에 남회색 기와집
     BK = 'ev' in K      # 회전 영상: C방면 앞집을 치우고 뒷마당을 열어 LPG 용기가 보이게
     for dx, dy, t in ((9.4, 5, 't1'), (-7.2, 6.5, 't1'), (9, -4.6, 't2')) + (((-4.6, 14.4, 't2'), (6.6, 13.2, 't2'), (4.6, 20.5, 't1')) if BK else ((5, 8, 't2'), (-2, 8.6, 't1'))): place(K[t], dx, dy, 0, dx * 40)
     if BK: box(1.55, 4.62, 1.44, 5.2, .42, 2.84, M['stone'], .02); box(1.55, 4.84, .12, 5.24, .06, .24, M['belt'], .02); [box(1.55, 4.83, .75 * i, 5.2, .012, .02, M['stone2'], .002) for i in range(1, 4)]; place(K['lpg'], 1.55, 4.84, 0, 0); box(1.6, 4.86, 4.05, .5, .42, .14, M['dgray'], .04); box(1.6, 4.88, 3.96, .38, .3, .05, M['street'], .02); slab(tf(.6, 5, U), U, 0, 8.6, -5.6, 5.6, -.1, .03, 'walk', 0); [place(K['wall0'], x, 13.7, 0, 0, .7) for x in (-2.4, 3.2)]; place(K['hd'], -2.6, 14.4, 0, 0, 1.0); place(K['hd'], 3.4, 14.4, 0, 0, 1.0); place(K['c3'], -3.3, 11.6, .03, 0)
@@ -82,7 +86,7 @@ else:
     place(K['g2'], -9.5, 16, 0, 180); place(K['g2'], 13.5, 16, 0, 180); place(K['f2'], 25, 16, 0, 180); place(K['ev' if BK else 'c1'], -9.6, 1, .02, 90); slab(tf(-9.6, 0, U), U, -5.4, 14, -1.9, 1.9, -.1, .02, 'road', 0); place(K['hyd'], 20, -7.9, .14); [place(K[t], x, y, 0, x * 13, k) for x, y, t, k in ((-14, -23.5, 't2', 1), (-4, -23, 't2', .9), (6, -23.5, 't2', 1), (17, -23, 't2', .9), (29, -23.5, 't1', .9), (-9, -31, 't1', .9), (12, -33, 't2', 1), (33, -31, 't1', 1))]; [place(K[c], x, -27, .0, 90) for x, c in ((-1, 'c2'), (3, 'c1'), (24, 'c3'))]
     box(20, -10, -.16, 700, 700, .1, M['ground'], 0)
 if MODE != 'loop':      # 한 바퀴 돌 때 어느 쪽을 봐도 주택가가 이어지게 빈 땅을 집 · 나무로 채운다(드론 바로 앞은 낮은 집만 — 소방차 · 불을 가리지 않게)
-    HS = {K[k]: k for k in ('g1', 'g2', 'f2', 'f3', 'f4', 'villa')}; bpy.context.view_layer.update(); H_ = [(o.location.x, o.location.y) for o in bpy.context.scene.objects if o.data in HS]; rf = random.Random(11)
+    HS = {K[k]: k for k in ('g1', 'g2', 'f2', 'f3', 'f4', 'villa') + (('g3', 'h1', 'h2', 'h3') if MINI else ())}; bpy.context.view_layer.update(); H_ = [(o.location.x, o.location.y) for o in bpy.context.scene.objects if o.data in HS]; rf = random.Random(11)
     TR_ = [(o.location.x, o.location.y) for o in bpy.context.scene.objects if o.data in (K['t1'], K['t2'], K['c1'], K['c2'], K['c3'])]; far = lambda L, x, y, d: all((x - a) ** 2 + (y - b) ** 2 > d * d for a, b in L); clr = lambda x, y, d: abs(y + 13) > d and abs(x - 62) > d and not (abs(x + 9.6) < 6 and -9 < y < 17) and not (abs(x) < 13 and abs(y) < 12) and not (BK and abs(x - 1) < 9 and 5 < y < 24)
     for x, y, k, f_ in ((47.6, -27.6, 'g1', 180), (76.4, -27.6, 'g2', 180), (47.6, 1.4, 'g2', 0), (76.4, 1.4, 'g1', 0)):      # 네거리 모서리 집 + 담장 · 울타리 · 나무
         if not far(H_, x, y, 11): print('skip', x, y); continue
@@ -93,11 +97,12 @@ if MODE != 'loop':      # 한 바퀴 돌 때 어느 쪽을 봐도 주택가가 �
             for ix in range(-44, 30):
                 x, y = ix * stp, iy * stp; r_ = math.hypot(x, y)
                 if r_ > 135 or not clr(x, y, 14.2) or not far(H_, x, y, d0): continue
-                k = rf.choice(('g1', 'g2')) if r_ < 47 else rf.choice(('g1', 'f3', 'g2', 'f4', 'f2')); place(K[k], x, y, 0, (180 if y < -13 else 0) + rf.choice((0, 0, 180)), .94); H_.append((x, y))
+                k = (rf.choice(('h1', 'g2', 'h2', 'g3', 'h2', 'g1')) if r_ < 47 else rf.choice(('h1', 'f3', 'g2', 'h2', 'g3', 'f4', 'g1', 'f2', 'h1', 'g3', 'h2'))) if MINI else rf.choice(('g1', 'g2')) if r_ < 47 else rf.choice(('g1', 'f3', 'g2', 'f4', 'f2')); place(K[k], x, y, 0, (180 if y < -13 else 0) + rf.choice((0, 0, 180)), .94); H_.append((x, y))
     for iy in range(-60, 60):
         for ix in range(-60, 40):
             x, y = ix * 2.1 + rf.uniform(-.5, .5), iy * 2.1 + rf.uniform(-.5, .5)
             if math.hypot(x, y) < 95 and clr(x, y, 9.2) and far(H_, x, y, 7.6) and far(TR_, x, y, 4.2): place(K[rf.choice(('t1', 't1', 't2'))], x, y, 0, rf.uniform(0, 360), rf.uniform(.72, 1.0)); TR_.append((x, y))
+if MINI: mini_town()
 flush()
 KNAMES = {m.name.split('.')[0] for m in K.values()}
 if MODE == 'feed': exec(open(D_ + '/feed3d.py', encoding='utf8').read()); feedset()
@@ -113,6 +118,7 @@ s.render.resolution_x, s.render.resolution_y = PW, PH; s.view_settings.view_tran
 w = bpy.data.worlds.new('w'); s.world = w; w.use_nodes = True; nt = w.node_tree; bg = nt.nodes['Background']; tc = nt.nodes.new('ShaderNodeTexCoord'); sp = nt.nodes.new('ShaderNodeSeparateXYZ'); rp = nt.nodes.new('ShaderNodeValToRGB'); nt.links.new(tc.outputs['Generated'], sp.inputs[0]); nt.links.new(sp.outputs['Z'], rp.inputs['Fac']); nt.links.new(rp.outputs['Color'], bg.inputs[0])
 e = rp.color_ramp.elements; e[0].position = 0; e[0].color = lin('D79A94'); e[1].position = .6; e[1].color = lin('4C4F88'); q = e.new(.16); q.color = lin('8F7FAE'); bg.inputs[1].default_value = .85
 l = bpy.data.lights.new('sun', 'SUN'); l.energy = 1.15; l.angle = R(18); l.color = (1, .74, .66); so = bpy.data.objects.new('sun', l); s.collection.objects.link(so); so.rotation_euler = (R(52), R(-20), R(20))
+if MINI: mini_light()
 cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); s.collection.objects.link(co); s.camera = co; cam.clip_end = 900
 def look(p, t, lens): co.location = p; co.rotation_euler = (Vector(t) - Vector(p)).to_track_quat('-Z', 'Y').to_euler(); cam.lens = lens
 ease = lambda u: (lambda v: v * v * (3 - 2 * v))(max(0, min(1, u)))
@@ -169,7 +175,7 @@ else:
 chev(26); V0 = 11.0; CH = 0
 # ── 고화질(HQ=1, 2026-12-26 사용자 요청 「출동중 영상 고퀄리티로」): 비 갠 저녁의 젖은 차도 · 가로등 불빛 웅덩이 · 전조등이 비추는 길 ──
 HQ = os.environ.get('HQ') == '1'
-if HQ:
+if HQ and not MINI:
     t_ = M['road'].node_tree; b = t_.nodes['Principled BSDF']; g_ = t_.nodes.new('ShaderNodeNewGeometry'); n1 = t_.nodes.new('ShaderNodeTexNoise'); n1.inputs['Scale'].default_value = .33; n1.inputs['Detail'].default_value = 4; rr = t_.nodes.new('ShaderNodeValToRGB'); t_.links.new(g_.outputs['Position'], n1.inputs['Vector']); t_.links.new(n1.outputs['Fac'], rr.inputs['Fac'])
     e_ = rr.color_ramp.elements; e_[0].position, e_[0].color = .44, (.10,) * 3 + (1,); e_[1].position, e_[1].color = .60, (.46,) * 3 + (1,); t_.links.new(rr.outputs['Color'], b.inputs['Roughness']); b.inputs['Specular IOR Level'].default_value = .62      # 고인 물(매끈) ↔ 마른 노면(거침)
     n2 = t_.nodes.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 26; bp = t_.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .10; bp.inputs['Distance'].default_value = .02; t_.links.new(g_.outputs['Position'], n2.inputs['Vector']); t_.links.new(n2.outputs['Fac'], bp.inputs['Height']); t_.links.new(bp.outputs['Normal'], b.inputs['Normal'])
@@ -205,7 +211,7 @@ def frame(f):
         look(orbpath.cam(t)[0], (0, -.4, 5.0), 28)
         if MODE == 'feed':      # 39쪽 드론: 이착륙장에서 떠올라(1.8초) → 한 바퀴(9.6초) → 옥상으로(11.2초) 멈춤 — cut/orbit2.py 의 드론 움직임과 같은 때
             u = max(0, min(1, (t - 1.8) / 7.8)); v = u / .36 * .25 if u < .36 else (.25 + (u - .36) / .30 * .5 if u < .66 else .75 + (u - .66) / .34 * .25); v = .5 * v + .5 * (u - math.sin(2 * math.pi * u) / (2 * math.pi) * .3); k0 = ease(t / 1.8); k2 = ease((t - 9.4) / 1.8); a_ = math.radians(-90 - 360 * v); r_ = 31 + 1.5 * math.sin(2 * math.pi * v * 4 - 1.57)
-            pt = Vector((r_ * math.cos(a_), r_ * math.sin(a_), 21)); p0 = Vector((-9.4, -18.4, 8.0)); pr = Vector((1.5, -13.5, 26.5)); kz = ease(t / 1.25); p_ = p0.lerp(pt, k0); p_.z = 8.0 + 13.0 * kz; p_ = p_.lerp(pr, k2); look(p_, Vector((-3.5, -6, 2.2)).lerp(Vector((0, -2.0, 4.2)), k0).lerp(Vector((.4, .6, 13.2)), k2), 27 + 4 * k2 + 27 * (1 - k0))      # 출발은 이착륙장 바로 위 — 먼저 솟은 뒤 물러난다(맞은편 집을 뚫지 않게)
+            pt = Vector((r_ * math.cos(a_), r_ * math.sin(a_), 21)); p0 = Vector((-9.4, -18.4, 8.0)); pr = Vector((-11.5, -11.0, 25.5)); kz = ease(t / 1.25); p_ = p0.lerp(pt, k0); p_.z = 8.0 + 13.0 * kz; p_ = p_.lerp(pr, k2); look(p_, Vector((-3.5, -6, 2.2)).lerp(Vector((0, -2.0, 4.2)), k0).lerp(Vector((-.9, -.2, 12.4)), k2), 27 + 4 * k2 + 27 * (1 - k0))      # 출발은 이착륙장 바로 위 — 먼저 솟은 뒤 물러난다(맞은편 집을 뚫지 않게)
         if MODE == 'zoomb': g_ = math.radians(232 + 26 * f / N); look((-9.6 + 9.0 * math.cos(g_), 1 + 9.0 * math.sin(g_), 3.9), (-9.6, 1, .72), 54)      # 확대 창: 드론이 당겨 찍은 화면
         if MODE == 'zoomc': g_ = math.radians(100 - 22 * f / N); look((1.55 + 11 * math.cos(g_), 4.6 + 11 * math.sin(g_), 5.0), (1.45, 5.0, 1.65), 60)
     if MODE != 'loop':
