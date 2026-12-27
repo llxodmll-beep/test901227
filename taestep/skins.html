@@ -185,6 +185,7 @@ input.t{min-height:42px;padding:0 12px;border-radius:8px;border:1px solid var(--
 .chip .n{font-variant-numeric:tabular-nums}
 .facts{counter-reset:fact}.facts div{counter-increment:fact;position:relative;padding-left:54px}
 .facts div::before{content:counter(fact);position:absolute;left:16px;top:14px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid rgba(221,221,219,.34);font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;color:#C2C2C2}
+@media (max-width:560px){.chips::before{flex:none!important;width:auto!important;white-space:nowrap!important}}
 </style>
 <script src="ts/access.js"></script>
 <script src="ts/menu.js" data-cur="skin"></script><script src="ts/holo.js" defer></script>
