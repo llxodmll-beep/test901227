@@ -1053,6 +1053,7 @@ def explain_slide(i):
     lines = [lines_(x, sf, SW - 28, -.02) for x in subs]
     sh = sum(lines) * lh_ + (len(subs) - 1) * 12
     yy = 884 - sh
+    if yy < 640: els.append(shade('bottom', 0, yy - 260, 1002, 1080 - yy + 260))      # 세부지표가 많은 장(35쪽): 어두운 면을 글 높이까지 올린다(2026-12-27 사용자 요청)
     els.append(S(56, yy - 64, 262, 48, TEAL, '평가표 세부지표', 29, '#FFFFFF', radius=6, anim='wipe', delay=.4))
     for q, (x, n) in enumerate(zip(subs, lines)):
         els.append(S(58, yy + round(sf * .5), 12, 12, OR, shape='ellipse', radius=6, anim='pop', delay=round(.6 + .15 * q, 2)))
