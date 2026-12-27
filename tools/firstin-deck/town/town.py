@@ -187,9 +187,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import orbpath
 N = {'feed': int(12.6 * FPS), 'zoomb': 100, 'zoomc': 100, 'loop': int(P / V0 * FPS), 'arr': int(12.5 * FPS), 'orb': int(orbpath.TOTAL * FPS) + 1}[MODE]; INFO = {}
 def arrd(t):
     """arr: 시간 → 선두차가 달린 거리. 등속 → 네거리에서 조금 늦춤 → 빌라 앞에 섬"""
-    END = 70 + 9 * U + (62 + 1.9 - 9) - 1.0; d = 26.0; tt = 0; h = 1 / 96
-    while tt < t:
-        vmax = V0 if d < 58 else V0 - (V0 - 7.6) * ease((d - 58) / 14) if d < 86 else 7.6 + 4 * ease((d - 86) / 14); vmax = min(vmax, math.sqrt(max(0, 2 * 3.0 * (END - d))) + .02); d = min(END, d + vmax * h); tt += h
+    END = 70 + 9 * U + (62 + 1.9 - 9) - 1.0; d = 26.0; h = 1 / 240
+    for _ in range(round(t * 240)):      # 1/96 이면 30장/초와 나누어떨어지지 않아 다섯 장마다 한 번씩 더 나아가 화면 전체가 떨렸다(2026-12-27)
+        vmax = V0 if d < 58 else V0 - (V0 - 7.6) * ease((d - 58) / 14) if d < 86 else 7.6 + 4 * ease((d - 86) / 14); vmax = min(vmax, math.sqrt(max(0, 2 * 3.0 * (END - d))) + .02); d = min(END, d + vmax * h)
     return d, END
 def frame(f):
     global CH; t = f / FPS; bl = lambda ph: 420 * max(0, math.sin(2 * math.pi * (2 * t + ph))) ** 2 + 20
@@ -202,7 +202,8 @@ def frame(f):
         SB[0].location = (-46, y + 175, 6)
     elif MODE == 'arr':
         d, END = arrd(t); gap = 13 - 1.8 * ease((d - END + 25) / 25); setT('pump', *path(d)); setT('tank', *path(d - gap)); setT('amb', *path(d - gap - 11.8 - 3.0 * ease((d - END + 25) / 25))); CH = (4.5 * t) - d % 3.3 if False else 4.5 * t; route(path, d + 5, END + 1.5)
-        m = path(d - 13); tm = path(d - 14); ah = path(d - 18)[2]; aa = ah; 
+        m = path(d - 13); tm = path(d - 14); aa = sum(path(d - 18 + 9 * j_ / 12)[2] * (13 - abs(j_)) for j_ in range(-12, 13)) / 169;      # 네거리에서 카메라가 갑자기 돌기 시작하고 멈추지 않게 앞뒤 9m 를 고르게 섞는다
+        
         # 드론: 뒤 · 왼쪽 위에서 따라가다가, 서면 앞으로 올라가 빌라와 두 차를 함께 본다
         k = ease((d - 102) / (END - 104)); back = Vector((-math.cos(aa), -math.sin(aa), 0)); lf = Vector((-math.sin(aa), math.cos(aa), 0)); up = 5.5 * ease((t - 5.9) / 1.3) * ease((9.6 - t) / 1.5); p = Vector((m[0], m[1], 0)) + back * 32.5 + lf * 10 + Vector((0, 0, 18.5 + up));      # up: 네거리 모퉁이 건물 지붕이 화면을 가리지 않게 그 순간만 높이 뜬다
         p2 = Vector((23.1 - 1.6 * ease((t - 9) / 4), -46, 20)); pp = p.lerp(p2, k); q = Vector((tm[0], tm[1], 1.4)).lerp(Vector((12.3, -6.0, 4.6)), k); mid = 4 * k * (1 - k); am = Vector(path(d - gap - 14.8)[:2] + (1.4,)); look(pp, q.lerp(am, .34 * mid), 30 - 6.5 * mid)      # mid: 빌라 앞으로 돌아 나가는 동안 화각을 넓혀 맨 뒤 구급차까지 담는다
