@@ -188,7 +188,7 @@ def item(sid, kicker, title, src, what, rows, fixed, band, notes, fit="cover", i
 
 def section(sid, k, title, sub, src, notes="", fit="cover"):
     def f(n, total):
-        els = D.chrome(n, total, "소방 레퍼런스 · 입체 미니어처 그림체")
+        els = D.chrome(n, total, "소방 그림 — 입체 미니어처 그림체")
         els += [D.T("sk", 110, 300, 400, 150, k, fs=140, color=ORG, weight=800, lh=1.0, anim="rise"),
                 D.T("st", 110, 470, 800, 100, title, fs=76, color=NAVY, weight=800, lh=1.15, anim="blur", dur=0.6),
                 D.T("ss", 110, 596, 800, 150, sub, fs=34, color=INK, weight=600, lh=1.4, anim="rise", delay=0.2)]
@@ -236,7 +236,7 @@ def s_cover(n, total):
 @D.add
 def s_two(n, total):
     els = base(n, total, "이 교안의 자리", "사진 레퍼런스는 '무엇이 맞나', 이 교안은 '이 그림체로 어떻게 그리나'")
-    els += pic("a", 110, 250, 820, 470, "media/ref-blog/pump.jpg", "기존 「소방 레퍼런스」 157장 — 사진 · 근거", fit="contain")
+    els += pic("a", 110, 250, 820, 470, "media/ref-blog/pump.jpg", "기존 「소방 그림 — 차량 · 복장 · 헬멧 네 방향 도감」 157장 — 사진 · 근거", fit="contain")
     els += pic("b", 990, 250, 820, 470, M + "s-v-pump-c-pump-h.jpg", "이 교안 — 같은 펌프차를 입체 미니어처로", step=1)
     els += [D.L("ar", 940, 470, 40, 0, step=1, anim="wipe")]
     els += [D.T("t1", 110, 740, 820, 130, "색 · 표기 · 장비의 <b>근거</b>는 여기서 확인한다.<br>틀린 곳을 고치는 곳도 이쪽이다.", fs=28, lh=1.4, anim="rise"),
@@ -785,7 +785,7 @@ def s_next(n, total):
             ("품목", GRN, "차량 8 · 인물 8 · 드론 18 · 구급 8 = %d컷 (받은 것 %d컷)" % (len(ALL_WAIT), done)),
             ("더한 차량", GRN, "사진 레퍼런스에서 옮긴 차량 %d종 (받은 것 %d종)" % (len(ALL_V2), sum(have(k) for k, *_ in ALL_V2))),
             ("확인 필요", RED, "지휘차 색 · 지휘관 띠 근거 · 체크 띠 규격 · 구급차 현행 도색"),
-            ("근거", NAVY, "색 · 표기 · 복장은 「소방 레퍼런스 — 차량 · 항공 · 복장 · 계급장 · 헬멧」을 따른다")]
+            ("근거", NAVY, "색 · 표기 · 복장은 「소방 그림 — 차량 · 복장 · 헬멧 네 방향 도감」을 따른다")]
     els += points("p", 110, 250, 1100, rows, gap=124, fs=28)
     els += pic("im", 1250, 250, 560, 600, M + "scene-overhaul-h.jpg", "6컷 — 진화 · 정리", px=100, zoom=1.9, py=70)
     els += D.band("b", ("그림은 갖췄다" if all(have(k) for k, *_ in ALL_V2) else "그림은 자료일 뿐이다") + " — 색 · 규격은 실물과 사진 레퍼런스로 확인한 뒤 근거로 쓴다", 1)
