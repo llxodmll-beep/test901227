@@ -11,8 +11,8 @@ WBG = "media/drone2nd-white-bg.jpg"
 DBG = "linear-gradient(120deg, #06101F 0%, #0B1B33 55%, #10264A 100%)"
 
 class Deck:
-    def __init__(self, no, title, subtitle, foot):
-        self.no = no; self.id = self.title = title; self.subtitle = subtitle; self.foot = foot
+    def __init__(self, no, title, subtitle, foot, name=None):  # title = 파일 이름, name = 목록에 보이는 쉬운 제목(CLAUDE.md 「레퍼런스 교안의 이름」)
+        self.no = no; self.id = title; self.title = name or title; self.subtitle = subtitle; self.foot = foot
         self.plan = []; self.cnt = 0
     # ---- 요소 ----
     def nid(self, p):
