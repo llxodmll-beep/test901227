@@ -1227,3 +1227,9 @@ body.play:not(.rd-on) #stage { transition: transform .2s; }
 .ob-tip.on { opacity: 1; transform: translate(-50%, 0); }
 body.ob-drag, body.ob-drag * { cursor: grabbing !important; }
 @media (max-height: 480px) { .ob-tip { bottom: 12px; padding: 8px 14px; font-size: 14px; } }
+/* 휴대폰 세로 보완(2026-12-27): 「좌우로 끌어 돌려 보기」는 [이전 · 다음] 이 아니라 그림 아래쪽에 · 이동 단추는 손가락 크기로 */
+body.play.rd-on .ob-tip { bottom: auto; top: calc(env(safe-area-inset-top, 0px) + var(--pt, 0px) + var(--rd-top, 220px) - 46px); padding: 8px 14px; gap: 8px; font-size: 15px; white-space: nowrap; }
+body.play.rd-on .ob-tip svg { width: 26px; height: 13px; }
+.play-read .rd-l.go { flex: 1 1 100%; min-height: 48px; padding: 11px 14px; border: 1px solid rgba(221, 221, 219, .45); border-radius: 8px; background: #232425; color: #fff; font-size: 17px; font-weight: 700; cursor: pointer; }
+.play-read .rd-l.go::after { content: '›'; float: right; color: #F0863A; font-weight: 800; }
+.play-read .rd-l.go:active { background: #F8F8F6; color: #121314; }

@@ -406,7 +406,7 @@ def pin(X, Y, kind, text, col=TEAL, side='r', h=96, **k):
     """지도 핀(2026-12-26 사용자 요청 — 모션 레퍼런스 A17): 위에서 떨어져 꽂히고 파문이 퍼진 뒤 이름이 나온다. X · Y = 핀 끝(화면 px), kind = 핀 안 그림(fire · person · flag · n1~n3)"""
     fs = 30; w = round(uw(text) * fs * .9 + 54); d = k.pop('delay', 0); W = round(h * 100 / 124); cy = Y - h * .6; x0 = X + W / 2 + 10 if side == 'r' else X - W / 2 - 10 - w
     return [S(x0, cy - 29, w, 58, 'rgba(11,17,33,.94)', shape='round', radius=6, anim='wipe', dur=.4, delay=round(d + .6, 2), **k), S(x0, cy - 29, 8, 58, col, shape='rect', radius=0, anim='fade', delay=round(d + .6, 2), **k),
-            T(x0 + 12, cy - 21, w - 16, 44, text, fs, '#FFFFFF', 800, 'center', lh=1.4, ls=-0.02, anim='mask', dur=.5, delay=round(d + .7, 2), **k),
+            T(x0 + 12, cy - 21, w - 16, 44, text, fs, '#FFFFFF', 800, 'center', lh=1.4, ls=-0.02, anim='mask', dur=.5, delay=round(d + .7, 2), rd='t', **k),
             img('s-pin-%s.svg' % kind, X - W / 2, Y - h, W, h, anim='pin', pinC=col, dur=1.0, delay=d, sfx='tick', sfxVol=.4, **k)]
 
 
@@ -765,9 +765,9 @@ def _plates_move(shot, n):
              img('v-povgo-c.jpg', -205, 0, 1920, 1080, vsrc='media/firstin-v-povgo-c.mp4', step=2, anim='fade', dur=.6, sfx='siren', sfxVol=.4, sfxDur=6),
              img('v-follow-arr-b.jpg', FX0, 0, 1920, 1080, vsrc='media/firstin-v-follow-arr-b.mp4', loop=False, step=n, anim='fade', dur=.5, sfx='siren', sfxVol=.5, sfxDur=11)]
         e.append(S(1456, 0, 464, 1080, '#14161D', shape='rect', radius=0, anim='none'))      # 평가표 판 뒤
-        e += [S(60, 64, 210, 70, NAVY, '출동중', 32, '#FFFFFF', radius=8, exit=2, delay=.6, anim='wipe'), S(60, 64, 10, 70, TEAL, shape='rect', radius=0, exit=2, delay=.6, anim='fade')]
-        e += [S(60, 916, 330, 60, NAVY, '주황 띠 = 가는 길', 28, '#FFFFFF', radius=8, exit=2, delay=1.4, anim='wipe'), S(60, 916, 10, 60, OR, shape='rect', radius=0, exit=2, delay=1.4, anim='fade')]
-        e += [S(60, 64, 700, 70, NAVY, '펌프차 운전실　4층 빌라 · 3층 화재', 32, '#FFFFFF', radius=8, step=2, exit=n, anim='wipe'), S(60, 64, 10, 70, RED_, shape='rect', radius=0, step=2, exit=n, anim='fade')]
+        e += [S(60, 64, 210, 70, NAVY, '출동중', 32, '#FFFFFF', radius=8, rd='t', exit=2, delay=.6, anim='wipe'), S(60, 64, 10, 70, TEAL, shape='rect', radius=0, exit=2, delay=.6, anim='fade')]
+        e += [S(60, 916, 330, 60, NAVY, '주황 띠 = 가는 길', 28, '#FFFFFF', radius=8, rd='t', exit=2, delay=1.4, anim='wipe'), S(60, 916, 10, 60, OR, shape='rect', radius=0, exit=2, delay=1.4, anim='fade')]
+        e += [S(60, 64, 700, 70, NAVY, '펌프차 운전실　4층 빌라 · 3층 화재', 32, '#FFFFFF', radius=8, rd='t', step=2, exit=n, anim='wipe'), S(60, 64, 10, 70, RED_, shape='rect', radius=0, step=2, exit=n, anim='fade')]
         (wx, wy), (vx, vy) = ARRQ(-3.4, -4.8, 7.7), ARRQ(-3.0, -4.66, 10.7)
         e += tagat(FX0 - 120 + wx, wy, '3층 화재', RED_, side='r', step=n, delay=12.2) + tagat(FX0 + 340, 236, '4층 구조대상자', OR, side='r', step=n, delay=12.8)      # 점은 창 바로 위 — 구조대상자를 가리지 않게(2026-12-27 사용자 요청)
         return e
@@ -864,7 +864,7 @@ def _plates_move(shot, n):
         room = ((RX + RW / 2 - PX0) / PSC, (RY + RH - 62 - PY0) / PSC)
         arr = splate('request', 2); arr.update(delay=2.4, sfx='siren', sfxVol=.3, sfxDur=4)
         box = [S(RX - 6, RY - 6, RW + 12, RH + 62, '#0F1830', shape='round', radius=12, stroke='#FFFFFF', sw=3, anim='fade'), img('g-control2.jpg', RX, RY, RW, RH, fit='cover', radius=7),
-               S(RX + 8, RY + RH + 12, 8, 34, '#2FB4C2', shape='rect', radius=0, anim='fade'), T(RX + 26, RY + RH + 8, RW - 30, 44, '119종합상황실', 30, '#FFFFFF', 800, lh=1.4, anim='fade')]
+               S(RX + 8, RY + RH + 12, 8, 34, '#2FB4C2', shape='rect', radius=0, anim='fade'), T(RX + 26, RY + RH + 8, RW - 30, 44, '119종합상황실', 30, '#FFFFFF', 800, lh=1.4, rd='t', anim='fade')]
         fr = (CM[0], CM[1] - 70)
         return ([splate('entry')] + cmdr_at('r', exit=2) + [arr] + box
                 + [ring(*fr, TEALC, step=1, exit=2), sig(fr, room, '#2FB4C2', step=1, dur=1.3, exit=2, exitAnim='fade'), sig(fr, room, '#2FB4C2', step=1, dur=1.3, delay=.35, exit=2, exitAnim='fade'), ring(room[0], room[1], TEALC, r=60, step=1, delay=1.3, exit=2)]
@@ -1566,7 +1566,7 @@ SCN = [('건물', '빌라(다세대주택) 4층<br>3층에서 발화'), ('구조
 y = 112
 for k, (a, b) in enumerate(SCN):
     els.append(T(PXL + 28, y, 380, 36, a, 24, '#FF9A4D', 800, anim='fade', delay=round(.4 + 0.2 * k, 2)))
-    els.append(T(PXL + 28, y + 38, 396, 84, b, 31 if '구급차 1' in b else 28, '#FFFFFF', 700, lh=1.36, ls=-0.03, **({'nogrow': 1} if '구급차 1' in b else {}), anim='mask', delay=round(.4 + 0.2 * k, 2)))
+    els.append(T(PXL + 28, y + 38, 396, 84, b, 33 if '구급차 1' in b else 28, '#FFFFFF', 700, lh=1.36, ls=-0.03, **({'nogrow': 1} if '구급차 1' in b else {}), anim='mask', delay=round(.4 + 0.2 * k, 2)))
     y += 146 if '<br>' in b else 106
 els.append(S(PXL + 16, 800, PWD - 32, 236, 'rgba(232,89,12,.26)', shape='round', radius=10, anim='fade'))
 els.append(T(PXL + 36, 814, PWD - 64, 210, '<b style="color:#FFB98A">보는 법</b><br>파란 헬멧 = 현장지휘관(나)<br>도로 쪽 정면 = A방면<br>차량 편성은 설명을 위한<br><b>가상 예시</b>입니다', 26, '#FFFFFF', 600, lh=1.5, ls=-0.03, anim='fade'))
@@ -1888,7 +1888,7 @@ for _s in SL:
         for _ in range(40): lo, hi = ((lo + hi) / 2, hi) if _op.deg((lo + hi) / 2) < g else (lo, (lo + hi) / 2)
         return round(lo, 3)
     ORBT = [_inv(10 * q) for q in range(37)]
-    _s['els'] += [img('v-orbit-e.jpg', 0, 0, 1920, 1080, vsrc='media/firstin-v-orbit-e.mp4', orbit=ORBT, loop=False, step=2, exit=3, anim='zoom', dur=.7), S(60, 56, 660, 78, 'rgba(10,17,38,.92)', '방면 지정 — 드론으로 한 바퀴', 36, '#FFFFFF', radius=10, step=2, exit=3, anim='wipe', delay=.5), S(60, 56, 10, 78, OR, shape='rect', radius=0, step=2, exit=3, anim='fade', delay=.5)]
+    _s['els'] += [img('v-orbit-e.jpg', 0, 0, 1920, 1080, vsrc='media/firstin-v-orbit-e.mp4', orbit=ORBT, loop=False, step=2, exit=3, anim='zoom', dur=.7), S(60, 56, 660, 78, 'rgba(10,17,38,.92)', '방면 지정 — 드론으로 한 바퀴', 36, '#FFFFFF', radius=10, rd='t', step=2, exit=3, anim='wipe', delay=.5), S(60, 56, 10, 78, OR, shape='rect', radius=0, step=2, exit=3, anim='fade', delay=.5)]
 ids = [s['id'] for s in SL]
 assert len(ids) == len(set(ids)), 'dup slide id'
 # 깨진 뒷모습 조각과 등판 「119」만 있던 상황실 그림을 고친 판으로(2026-12-26 사용자 요청, tools/iso-ref/clean.py · evalback.py) — 판 비율 · 발 자리가 같아 주소만 바꾼다
@@ -1953,6 +1953,7 @@ for _s in SL:
     for e in _s['els']:
         if e['type'] not in ('text', 'shape'): continue
         if _x and (e.get('step') or 0) < _x: e['rdx'] = _x
+        if _s['id'] == 'how' and e['type'] == 'text' and e['x'] == 130: e['x'] = 126; e['w'] += 4      # 세로 읽기 글에서 번호가 설명이 아니라 제목에 붙게
         if _s['id'] == 'tier' and 240 < e['y'] < 1000: e['rk'] = e.get('step') or 0
         if _s['id'] == 'four' and 200 < e['y'] < 400: e['rk'] = -1
         if _s['id'] == 'keep3' and e.get('step') == 4 and e['y'] >= 640: e['rk'] = e['y'] + (300 if e['y'] < 800 and e['w'] == 518 else 0) - (60 if e['y'] > 900 else 0) + (200 if e['y'] > 900 else 0)
