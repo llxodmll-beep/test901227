@@ -211,6 +211,7 @@ def frame(f):
     if MODE != 'loop':
         for j, (o, i, im) in enumerate(FB): i.image = im[int(f * .8 * 24 / FPS + j * 9) % len(im)]
         FL.energy = 900 + 260 * math.sin(t * 2 * math.pi * 2.9) + 160 * math.sin(t * 2 * math.pi * 4.9); toward(VB[0], R(35)); toward(RB[0])
+    if os.environ.get('FEEDOUT') == '1': FL.energy = 0; [setattr(q, 'hide_render', True) for q in [x[0] for x in FB] + [SB[0], VB[0], RB[0]]]      # 불이 꺼지고 구조가 끝난 뒤(45 · 47쪽 모니터)
     im = SB[2]; SB[1].image = im[int(round(t * .24 * len(im) if MODE != 'loop' else f * len(im) / N)) % len(im)]; toward(SB[0])
     if MODE != 'loop':      # 연기는 창에서 나와 도로 쪽으로 눕는다 — 드론이 어디서 보든 같은 쪽
         rt = co.rotation_euler.to_matrix() @ Vector((1, 0, 0)); k_ = max(-1, min(1, rt.x * .85 - rt.y * .53)); me = SB[0].data; w_, h_ = 26 * SR, 26; sh = (k_ - 1) * .60 * w_

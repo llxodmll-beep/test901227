@@ -608,7 +608,7 @@ def spot(tag, **k):
 def monitor(x, y, w=170, live=False, **k):
     """드론 영상송출장비(모니터 + 받침대) — 화면에 360도 영상이 나온다. x · y = 받침대 발 가운데(예전 그림 px)"""
     h = w * 400 / 324.0
-    return oimg('s-monl.webp' if live else 's-mon.webp', x - w / 2, y - h, w, h, **k)
+    return oimg('s-monl.webp' if live else 's-mon-c.webp', x - w / 2, y - h, w, h, **k)
 
 
 # ── 단면 확대 그림(cutz) 안의 자리: 원래 그림 px → 확대 그림 px (tools/firstin-deck/cut/cutz.py 와 같은 값) ──
@@ -910,7 +910,7 @@ def _plates_move(shot, n):
                 + [rear(*G1, step=0, exit=5), rear(*G2, step=0, exit=5)]
                 + otag(1128, 1040, '드론 조종자', TEAL, side='r', step=1, delay=1.7, exit=2) + otag(1251, 78, '옥상 구조대상자 1명', OR, step=1, delay=LT + .8, exit=2)
                 + [orb, oimg('s-hover.webp', 756.25, 0, 300, 187.5, step=1, delay=13.25, dur=.3, exit=2), oimg('s-cone-roof.webp', 731.25, 0, 1137.5, 1075, step=1, delay=LT - .4, dur=.7, exit=2)] + spot('entry', step=2, dur=.4)[1:]
-                + [monitor(1400, 972, step=1, delay=.3, dur=.3)] + lens('s-view360.webp', 960, 40, 470, 316, '드론 영상 — 360도 · 옥상층', to=pp(1478 / 19.2, 768 / 10.8), step=1, delay=.3, exit=2)
+                + [monitor(1400, 972, step=1, delay=.3, dur=.3)] + lens('s-view360-b.webp', 960, 40, 470, 316, '드론 영상 — 360도 · 옥상층', to=pp(1478 / 19.2, 768 / 10.8), step=1, delay=.3, exit=2)
                 + [oimg('s-debris.webp', 850, 368, 420, 560, step=2, delay=.5, dur=.1)] + otag(1010, 560, '낙하물 — 외장재 · 유리', RED_, side='l', step=2, delay=.2, exit=3)
                 + ptag(66.6, 41, '연소 확대 징후', OR, side='r', step=2, delay=1.6, exit=3)
                 + [oimg('s-debris.webp', 862, 366, 420, 560, step=3, delay=1.4, dur=.1)] + dilemma(3)
@@ -1972,7 +1972,7 @@ assert len(ids) == len(set(ids)), 'dup slide id'
 # 깨진 뒷모습 조각과 등판 「119」만 있던 상황실 그림을 고친 판으로(2026-12-26 사용자 요청, tools/iso-ref/clean.py · evalback.py) — 판 비율 · 발 자리가 같아 주소만 바꾼다
 FIXED = {'media/firstin-g-enroute3-d.jpg': 'media/firstin-g-enroute3-e.jpg', 'media/firstin-s-ffs3-d.png': 'media/iso/s-back-ff-cd.png', 'media/firstin-s-rb0-d.png': 'media/iso/s-back-rit-cd.png', 'media/firstin-s-cmdr2-d.png': 'media/firstin-s-cmdr-hd2-d.webp',
          'media/firstin-s-tank-c-dl.png': 'media/firstin-s-tank-e-dl.png', 'media/firstin-s-pump-c-dl.png': 'media/firstin-s-pump-e-dl.png', 'media/firstin-s-lz2-d.png': 'media/iso/s-lz-ed.png', 'media/firstin-g-control2.jpg': 'media/firstin-g-control3.jpg',
-         'media/firstin-s-lz4-d.png': 'media/firstin-s-lz5-d.png', 'media/firstin-s-monl.webp': 'media/firstin-s-monl-b.webp', 'media/firstin-s-monl3.webp': 'media/firstin-s-monl3-b.webp'}
+         'media/firstin-s-lz4-d.png': 'media/firstin-s-lz5-d.png', 'media/firstin-s-monl.webp': 'media/firstin-s-monl-c.webp', 'media/firstin-s-monl3.webp': 'media/firstin-s-monl3-c.webp'}
 for _s in deck['slides']:
     for _e in _s['els']:
         if _e.get('src') in FIXED: _e['src'] = FIXED[_e['src']]
@@ -2111,6 +2111,16 @@ for _s in deck['slides']:
     for _e in _s['els']:
         _f = re.sub(r'\.webp$', '-f.webp', str(_e.get('src', '')))
         if re.match(r'media/firstin-s-(re24-d-h|re24-h|re24s-h|rescue-in2-h|retalk3-h|rit-ladder)\.webp$', str(_e.get('src', ''))) and os.path.exists(os.path.join(ROOT, 'taestep', _f)): _e['src'] = _f
+# 그림 설명 글(화면 읽기 프로그램용, 2026-12-27 다른 세션이 넣은 89건 + 새 장): alts.json 에 「장|그림|몇 번째」로 두고 다시 붙인다. 그림을 새 이름으로 바꾸면 alts.json 의 이름도 바꾼다
+import os
+_al = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'alts.json'), encoding='utf-8')); _hit = set()
+for s_ in deck['slides']:
+    n_ = {}
+    for e_ in s_['els']:
+        if e_['type'] == 'image':
+            k_ = s_['id'] + '|' + e_['src']; n_[k_] = n_.get(k_, 0) + 1; k_ += '|%d' % n_[k_]
+            if k_ in _al: e_['alt'] = _al[k_]; _hit.add(k_)
+if set(_al) - _hit: print('붙일 곳을 잃은 설명 글', sorted(set(_al) - _hit))
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 tot = 0
 for s in SL:
