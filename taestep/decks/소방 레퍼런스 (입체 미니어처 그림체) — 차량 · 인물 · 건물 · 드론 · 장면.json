@@ -38398,7 +38398,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-s-lens-cover.webp",
+     "src": "media/iso/t-firstin-s-lens-cover2.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -38446,7 +38446,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-s-lens-pool.webp",
+     "src": "media/iso/t-firstin-s-lens-pool2.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -38494,7 +38494,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-s-ch-ev1.webp",
+     "src": "media/iso/t-firstin-s-ch-ev4.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -38820,7 +38820,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 질식소화덮개 = firstin-s-lens-cover.webp · 이동식 소화수조 = firstin-s-lens-pool.webp · 전기차 방수 = firstin-s-ch-ev1.webp · 번지는 불 · 의료소 = firstin-s-ch-a3.webp · 창으로 나오는 불 = firstin-s-ch-b3.webp · 급수 수관 · 새 판 = firstin-s-sup5-a.webp · 외장재 빠진 벽 = firstin-s-scar-b.webp · 쓰러진 대원 = firstin-s-prone-a.webp\n[쓰인 곳] 「실기평가표 해설」 40쪽(선택 상자 · B 결과)과 28 · 42 · 47쪽 — 2026-12-27.\n[만든 도구] tools/firstin-deck/town/evcover3d.py(입체 모형) · cut/r49_burn.py · r50_evops.py · r47_supply.py · r46_scar.py · r45_prone.py.\n[지난 판] 급수 수관 firstin-s-sup2.webp(가운데가 끊겨 보임) · 번지는 불 firstin-s-ch-a2.webp · -b2.webp(멈춘 그림).\n[확인 필요] 수조를 세울 때 덮개를 벗기는지, 물 높이 · 필요 인원은 소방청 지침 원문으로 확인하지 못했다. 덮개 · 수조의 색과 모양은 특정 제품이 아니다.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 질식소화덮개 = firstin-s-lens-cover2.webp · 이동식 소화수조 = firstin-s-lens-pool2.webp · 전기차 방수 = firstin-s-ch-ev4.webp · 번지는 불 · 의료소 = firstin-s-ch-a3.webp · 창으로 나오는 불 = firstin-s-ch-b3.webp · 급수 수관 · 새 판 = firstin-s-sup5-a.webp · 외장재 빠진 벽 = firstin-s-scar-b.webp · 쓰러진 대원 = firstin-s-prone-a.webp\n[쓰인 곳] 「실기평가표 해설」 40쪽(선택 상자 · B 결과)과 28 · 42 · 47쪽 — 2026-12-27.\n[만든 도구] tools/firstin-deck/town/evcover3d.py(입체 모형) · cut/r49_burn.py · r50_evops.py · r47_supply.py · r46_scar.py · r45_prone.py.\n[지난 판] 급수 수관 firstin-s-sup2.webp(가운데가 끊겨 보임) · 번지는 불 firstin-s-ch-a2.webp · -b2.webp(멈춘 그림).\n[확인 필요] 수조의 물 높이 · 필요 인원은 소방청 지침 원문으로 확인하지 못했다.\n[생김새] 덮개 · 수조는 2024 계양구 긴급구조종합훈련 드론 영상의 실물을 따랐다(검은 팔각 벽 · 모서리 흰 띠 · 흰 새매). 실물의 「인천소방」 자리에 빨간 119 를 넣었다.",
    "tr": "morph"
   },
   {
@@ -42731,5 +42731,5 @@
    "tr": "morph"
   }
  ],
- "modified": "2026-12-27T14:53:42.000Z"
+ "modified": "2026-12-27T14:59:38.000Z"
 }

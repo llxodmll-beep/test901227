@@ -31,7 +31,26 @@ def ring(z, r, m, hx=2.72, hy=1.52, cr=.5):
     for cx, cy, a0 in ((hx - cr, hy - cr, 0), (-hx + cr, hy - cr, 90), (-hx + cr, -hy + cr, 180), (hx - cr, -hy + cr, 270)): P += [(cx + cr * math.cos(R(a0 + a)), cy + cr * math.sin(R(a0 + a)), z) for a in range(0, 91, 10)]
     cu = bpy.data.curves.new('r', 'CURVE'); cu.dimensions = '3D'; sp = cu.splines.new('POLY'); sp.points.add(len(P) - 1); [setattr(sp.points[i], 'co', (*p, 1)) for i, p in enumerate(P)]; sp.use_cyclic_u = True; cu.bevel_depth = r; cu.bevel_resolution = 8; cu.use_fill_caps = False; o = bpy.data.objects.new('ring', cu); sc.collection.objects.link(o); cu.materials.append(m); return o
 if KIND == 'pool':
-    RG = [ring(.17 + .27 * i, .165, M['tube'] if i != 1 else M['tube2']) for i in range(3)]; bpy.ops.mesh.primitive_grid_add(x_subdivisions=120, y_subdivisions=80, size=1, location=(0, 0, .02)); WT = bpy.context.object; WT.scale = (5.3, 2.92, 1); WT.data.materials.append(M['wat']); [setattr(p, 'use_smooth', True) for p in WT.data.polygons]
+    # 2024 계양구 긴급구조종합훈련 드론 영상(드론 교안 9쪽, 27~31초)의 실물: 검은 팔각 벽 · 모서리 흰 띠 · 옆면 새매. 빨간 119 는 사용자 지시(2026-12-27)
+    HX, HY, CH, HT, TH = 2.74, 1.56, .44, .84, .13; M['wall'] = mat('wall', '14161B', .46); M['tape'] = mat('tape', 'E9ECEF', .5)
+    CN = [(HX, HY - CH), (HX - CH, HY), (-HX + CH, HY), (-HX, HY - CH), (-HX, -HY + CH), (-HX + CH, -HY), (HX - CH, -HY), (HX, -HY + CH)]; PT = []
+    for a_ in range(8):
+        p0, p1 = Vector(CN[a_]), Vector(CN[(a_ + 1) % 8]); d = p1 - p0; L_ = d.length; long_ = L_ > 1; PT += [(p0, 0), (p0 + d * (.05 / L_), 1 if long_ else 0)] + ([(p0 + d * (.15 / L_), 0)] if long_ else []) + ([(p0 + d * t, 0) for t in (.3, .5, .7)] if long_ else [(p0 + d * .5, 0)]) + ([(p1 - d * (.15 / L_), 1), (p1 - d * (.05 / L_), 0)] if long_ else [])
+    PF = []      # 벽 단면(바깥 +, 높이): 공기가 든 두 단이 붙은 모양
+    for e in range(25): u = e / 24; PF.append((TH * (.80 + .20 * abs(math.sin(math.pi * 2 * u))) * min(1, (4 * min(u, 1 - u) + .02) ** .5 * 1.15), HT * u))
+    out_ = lambda z: TH * (.80 + .20 * abs(math.sin(math.pi * 2 * z / HT))) * min(1, (4 * min(z / HT, 1 - z / HT) + .02) ** .5 * 1.15); PR = PF + [(-o, z) for o, z in PF[::-1]]; V, F_, MI = [], [], []; n_ = len(PT); m_ = len(PR)
+    for a_, (p, _) in enumerate(PT): t = (PT[(a_ + 1) % n_][0] - PT[a_ - 1][0]).normalized(); nn = Vector((t.y, -t.x)); nn = nn if nn.dot(p) > 0 else -nn; V += [(p.x + nn.x * o, p.y + nn.y * o, z) for o, z in PR]
+    for a_ in range(n_): F_ += [(a_ * m_ + b, a_ * m_ + (b + 1) % m_, ((a_ + 1) % n_) * m_ + (b + 1) % m_, ((a_ + 1) % n_) * m_ + b) for b in range(m_)]; MI += [PT[a_][1]] * m_
+    WL = mesh_(V, F_, M['wall']); WL.data.materials.append(M['tape']); [setattr(p, 'material_index', k) or setattr(p, 'use_smooth', True) for p, k in zip(WL.data.polygons, MI)]
+    def mark(png, side, w_, zc, along=0.):      # 벽 바깥면에 붙는 그림. side = 바깥쪽 방향
+        im = bpy.data.images.load(D_ + '/' + png); h_ = w_ * im.size[1] / im.size[0]; nn = Vector((*side, 0)); sr = Vector((-nn.y, nn.x, 0)); base = nn * (HX if abs(side[0]) else HY); V, F_, U = [], [], []
+        for b in range(13):
+            for a in range(2): z = zc + h_ * (b / 12 - .5); q = base + nn * (out_(z) + .008) + sr * (along + w_ * (a - .5)); V.append((q.x, q.y, z)); U.append((a, b / 12))
+        for b in range(12): F_.append((2 * b, 2 * b + 1, 2 * b + 3, 2 * b + 2))
+        m = mat(png, 'FFFFFF', .5); nt = m.node_tree; bs = nt.nodes['Principled BSDF']; tx = nt.nodes.new('ShaderNodeTexImage'); tx.image = im; nt.links.new(tx.outputs[0], bs.inputs['Base Color']); nt.links.new(tx.outputs[0], bs.inputs['Emission Color']); bs.inputs['Emission Strength'].default_value = .28; nt.links.new(tx.outputs[1], bs.inputs['Alpha']); o = mesh_(V, F_, m); uv = o.data.uv_layers.new(name='u')
+        for lp in o.data.loops: uv.data[lp.index].uv = U[lp.vertex_index]
+        return o
+    RG = [WL] + [mark('pool-mark.png', (0, sy), 2.45, .42) for sy in (-1, 1)] + [mark('pool-119.png', (sx, 0), 1.0, .42) for sx in (-1, 1)]; bpy.ops.mesh.primitive_grid_add(x_subdivisions=120, y_subdivisions=80, size=1, location=(0, 0, .02)); WT = bpy.context.object; WT.scale = (5.36, 3.0, 1); bpy.ops.object.transform_apply(location=False, rotation=False, scale=True); _b = __import__('bmesh').new(); _b.from_mesh(WT.data); __import__('bmesh').ops.delete(_b, geom=[q for q in _b.verts if abs(q.co.x) + abs(q.co.y) > HX + HY - CH - .02], context='VERTS'); _b.to_mesh(WT.data); _b.free(); WT.data.materials.append(M['wat']); [setattr(p, 'use_smooth', True) for p in WT.data.polygons]
     w1 = bpy.data.textures.new('w', 'CLOUDS'); w1.noise_scale = .32; dm = WT.modifiers.new('d', 'DISPLACE'); dm.texture = w1; dm.strength = .05; dm.mid_level = .5; ec = bpy.data.objects.new('ec', None); sc.collection.objects.link(ec); dm.texture_coords = 'OBJECT'; dm.texture_coords_object = ec
 # 보는 각도: 그림에서 잰 앞뒤 126,47 px/m · 옆 142,-34 px/m
 S_, A, EL = 190., math.atan2(142, 126), R(19); WP, HP = 1100, 900; OX, OY = 200, 190
@@ -58,6 +77,6 @@ if KIND == 'pool':
         for v, c0 in zip(me.vertices, C0_): x, y = soft(c0.x, 2.34), soft(c0.y, 1.14); d = math.hypot(x - c0.x, y - c0.y); v.co = (c0.x + (x - c0.x) * t, c0.y + (y - c0.y) * t, c0.z + min(.16, d * .10) * t)
         me.update()
     for k in range(F0, F1 + 1, FS):
-        tuck(E_(k / 9))      # 0~14 수조가 부풀어 섬 · 15~45 물이 찬다 · 46~ 잔물결 되풀이
-        t = E_(k / 14); [setattr(o, 'location', (0, 0, -.62 * (1 - t))) or setattr(o, 'scale', (1.0 + .10 * (1 - t), 1.0 + .10 * (1 - t), 1)) for o in RG]; WT.location.z = .02 + .76 * max(0, min(1, (k - 15) / 30)); WT.hide_render = k < 15; a = 2 * math.pi * k / 24; ec.location = (.35 * math.cos(a), .35 * math.sin(a), k * .0); sc.render.filepath = '%s/pool_%03d.png' % (ODIR, k); bpy.ops.render.render(write_still=True)
+        tuck(E_(k / 9))      # 0~14 대원들이 든 수조를 차 둘레로 내려놓음 · 15~45 물이 찬다 · 46~ 잔물결 되풀이
+        t = E_(k / 14); [setattr(o, 'location', (0, 0, .92 * (1 - t))) for o in RG]; WT.location.z = .02 + .66 * max(0, min(1, (k - 15) / 30)); WT.hide_render = k < 15; a = 2 * math.pi * k / 24; ec.location = (.35 * math.cos(a), .35 * math.sin(a), k * .0); sc.render.filepath = '%s/pool_%03d.png' % (ODIR, k); bpy.ops.render.render(write_still=True)
 print('OK', rt[:], up[:])
