@@ -359,7 +359,7 @@ async function importFiles(files){if(!files.length)return;setSave('읽는 중…
   if(rep.add||rep.rep||rep.plan||rep.sys||rep.pic){dirty=true;setSave('저장하지 않은 변경이 있습니다',true)}else setSave(dirty?'저장하지 않은 변경이 있습니다':'바뀐 것이 없습니다',dirty);
   const msg=[rep.add?`새 명단 ${rep.add}개`:'',rep.rep?`바뀐 명단 ${rep.rep}개`:'',rep.same?`같은 내용 ${rep.same}개 건너뜀`:'',rep.plan?'연간 일정 1개':'',rep.sys?'훈련 시스템 안내 1개':'',rep.pic?`사진 ${rep.pic}장`:'',rep.bad.length?`못 읽은 파일 ${rep.bad.length}개`:''].filter(Boolean).join(' · ');
   toast(msg||'읽을 수 있는 자료가 없습니다');if(rep.bad.length)banner('읽지 못한 파일: '+rep.bad.map(esc).join(' / ')+' <button class="btn sm" data-act="hide-banner">닫기</button>');
-  if(rep.sys)go('sys');else if(rep.pic&&!rep.add&&!rep.rep&&!rep.plan){go('data');$('#pics').scrollIntoView({block:'center'})}else if(tab==='data'||(!rep.add&&!rep.rep&&!rep.plan))render();else go(tab==='home'||tab==='data'?'home':tab);
+  if(rep.sys)go('sys');else if(rep.pic&&ICTCPics.into)render();else if(rep.pic&&!rep.add&&!rep.rep&&!rep.plan){go('data');$('#pics').scrollIntoView({block:'center'})}else if(tab==='data'||(!rep.add&&!rep.rep&&!rep.plan))render();else go(tab==='home'||tab==='data'?'home':tab);
 }
 
 /* ── 저장 · 불러오기 ── */
