@@ -47,9 +47,10 @@
   const NONE = '\u0000'; const pickGet = () => { try { return localStorage.getItem('taestep:folder') || ''; } catch (e) { return ''; } }; const pickSet = v => { try { localStorage.setItem('taestep:folder', v); } catch (e) { } };
   /* 발표 · 편집을 보고 돌아오면 보던 자리에서 이어 본다 */
   const scr = () => { const m = document.querySelector('.hm-main'); return m && m.scrollHeight > m.clientHeight + 2 && getComputedStyle(m).overflowY !== 'visible' ? m : document.scrollingElement; };
-  addEventListener('pagehide', () => { if (location.hash === '#slides') try { sessionStorage.setItem('taestep:at', JSON.stringify([scr().scrollTop, nav, query, Date.now()])); } catch (e) { } });
+  addEventListener('pagehide', () => { if (location.hash === '#slides') try { sessionStorage.setItem('taestep:at', JSON.stringify([scr().scrollTop, nav, query, Date.now(), [...document.querySelectorAll('#decks .deck')].filter(d => d.getBoundingClientRect().top < innerHeight).length])); } catch (e) { } });
   let at = null; try { at = JSON.parse(sessionStorage.getItem('taestep:at') || 'null'); sessionStorage.removeItem('taestep:at'); } catch (e) { } if (at && (Date.now() - at[3] > 4 * 3600e3 || location.hash !== '#slides')) at = null; if (at) { nav = at[1]; query = at[2] || ''; if (query) $('q').value = query; }
   const backTo = () => { if (!at) return; const y = at[0]; at = null; scr().scrollTop = y; };
+  let moved = -1e4; ['scroll', 'pointerdown', 'wheel', 'touchmove', 'keydown'].forEach(k => addEventListener(k, () => { moved = performance.now(); }, { capture: true, passive: true }));
   async function draw() {
     access();
     let [all, TH] = await Promise.all([TSStore.list(), TSStore.thumbs()]); const box = $('decks'); const GF = A ? A.GUEST : '';
@@ -65,7 +66,7 @@
     $('btFolders').hidden = !names.length;
     let items = nav === 'recent' ? rec : nav === 'draft' ? drafts : !pick ? all : pick === NONE ? all.filter(x => !x.folder) : all.filter(x => x.folder === pick);
     const qq = query.trim().toLowerCase(); if (qq) items = items.filter(x => (x.title + ' ' + (x.folder || '') + ' ' + (x.audience || '')).toLowerCase().includes(qq));
-    if (nav !== 'recent') items = items.slice().sort(st.sort === 'name' ? (a, b) => a.title.localeCompare(b.title, 'ko') : st.sort === 'big' ? (a, b) => b.slides - a.slides : (a, b) => (b.modified || '').localeCompare(a.modified || ''));
+    if (nav !== 'recent') items = items.slice().sort(st.sort === 'name' ? (a, b) => a.title.localeCompare(b.title, 'ko') : st.sort === 'big' ? (a, b) => b.slides - a.slides : (a, b) => { const m = a.modified || '', n = b.modified || ''; return m < n ? 1 : m > n ? -1 : 0; });
     $('viewTitle').textContent = nav === 'recent' ? '최근 연 교안' : nav === 'draft' ? '저장 안 한 작업본' : !pick ? '전체 교안' : pick === NONE ? '폴더 없음' : pick;
     $('count').textContent = all.length ? (items.length === all.length ? `${all.length}개` : `${items.length}개 / 전체 ${all.length}개`) : '';
     $('sort').value = st.sort; $('vCard').classList.toggle('on', st.view !== 'table'); $('vTable').classList.toggle('on', st.view === 'table'); box.className = st.view === 'table' ? 'deck-table' : 'deck-grid';
@@ -90,28 +91,36 @@
     const openPop = document.querySelector('#decks .hm-pop:not([hidden])'), openId = openPop && openPop.closest('.deck') ? openPop.closest('.deck').dataset.id : ''; // 다시 그려도 열어 둔 [⋯] 메뉴는 그대로 둔다
     /* 다시 그릴 때(찾기 · 폴더 바꾸기 · 정렬) 이미 그린 그림은 그대로 옮겨 쓴다 — 사라졌다 다시 나오지 않게 */
     const keep = new Map(); box.querySelectorAll('.deck').forEach(d => { const h = d.querySelector('.pic'); if (d._done && d._key && h) keep.set(d._key, h); }); const keyOf = x => `${st.view}|${x.id}|${x.modified}|${x.where}`;
-    box.innerHTML = (st.view === 'table' ? '<div class="hm-th"><span>교안</span><span>폴더</span><span>장 수</span><span>수정일</span><span>상태</span><span></span></div>' : '') + items.map(x => st.view === 'table'
+    const cards = l => l.map(x => st.view === 'table'
       ? `<article class="deck" data-id="${E(x.id)}"${!guest() && x.where !== 'device' ? ' draggable="true"' : ''}><div class="t"><a class="pic" href="play.html?deck=${encodeURIComponent(x.id)}" title="발표"></a><h3>${E(x.title)}</h3></div><span class="m">${x.folder ? E(x.folder) : '—'}</span><span class="m">${x.slides}</span><span class="m">${when(x.modified)}</span><span>${tagOf(x) || `<span class="hm-tag">${off[x.id] ? '저장됨 · 오프라인' : '저장됨'}</span>`}</span><div class="row">${acts(x)}</div></article>`
       : `<article class="deck" data-id="${E(x.id)}"${!guest() && x.where !== 'device' ? ' draggable="true"' : ''}><a class="pic q4" href="play.html?deck=${encodeURIComponent(x.id)}" title="발표" aria-label="${E(x.title)} 발표"><span class="q"></span><span class="q"></span><span class="q"></span><span class="q"></span></a>
       <div class="info"><h3>${E(x.title)}</h3><p><span class="hm-meta">${[x.folder, x.slides + '장', when(x.modified)].filter(Boolean).map(E).join(' · ')}</span>${off[x.id] ? '<span class="hm-tag">오프라인</span>' : ''}${tagOf(x)}</p><div class="row">${acts(x)}</div></div></article>`).join('');
+    /* 처음 그릴 때는 화면에 들어오는 만큼만 먼저 넣고, 나머지는 몇 장씩 이어 붙인다(한꺼번에 넣으면 느린 기기에서 화면이 멈칫한다). 다시 그릴 때(찾기 · 폴더 · 정렬)는 이미 있는 그림을 옮겨 쓰므로 한 번에 */
+    const cut = draw.once ? items.length : Math.max(st.view === 'table' ? 18 : innerWidth < 700 ? 4 : innerWidth < 1700 ? 9 : 12, at ? (at[4] || items.length) + 4 : 0); draw.once = 1;
+    box.innerHTML = (st.view === 'table' ? '<div class="hm-th"><span>교안</span><span>폴더</span><span>장 수</span><span>수정일</span><span>상태</span><span></span></div>' : '') + cards(items.slice(0, cut));
     if (openId) { const again = [...box.querySelectorAll('.deck')].find(d => d.dataset.id === openId); const pp = again && again.querySelector('.hm-pop'); if (pp) pp.hidden = false; }
     const token = draw.token = {}; const pics = [...rb.querySelectorAll('.hm-rc'), ...box.querySelectorAll('.deck')];
     /* 카드마다 4장(표지 + 교안 전체에서 고르게 3장). 미리 만들어 둔 작은 그림 한 장(decks-thumb)을 바로 보이고,
        그 뒤에 고친 교안 · 잠긴 교안 · 이 기기의 작업본만 교안을 받아 그린다(한 번에 하나씩, 그림까지 다 준비된 뒤에 한꺼번에 보인다) */
     const byId = new Map(items.map(x => [x.id, x])); let near = 9; /* 앞쪽 카드는 메인 화면에 있는 동안 미리 받아 둔다 */
-    box.querySelectorAll('.deck').forEach(a => { const x = byId.get(a.dataset.id); a._key = keyOf(x); const old = keep.get(a._key), h = a.querySelector('.pic'); if (old) { h.replaceWith(old); a._done = 1; return; }
+    const wire = a => { const x = byId.get(a.dataset.id); a._key = keyOf(x); const old = keep.get(a._key), h = a.querySelector('.pic'); if (old) { h.replaceWith(old); a._done = 1; return; }
       const t = A && A.isLocked(x.folder) ? null : TH[x.id]; if (!t) return; const im = new Image(); im.className = 'thm' + (t.n.length > 1 ? '' : ' solo'); im.alt = ''; im.loading = near-- > 0 ? 'eager' : 'lazy'; im.fetchPriority = 'low'; im.decoding = 'async'; im.draggable = false; im.onerror = () => { im.remove(); a._done = 0; a._late = 1; if (draw.io) draw.io.observe(a); }; im.src = TSStore.thumbUrl(x.id, t.h || t.m); h.prepend(im);
-      h.querySelectorAll('.q').forEach((q, k) => { if (t.n[k]) q.dataset.n = t.n[k]; }); if (t.n.length === 1) h.classList.add('one'); if (t.m === x.modified && x.where === 'repo') a._done = 1; });
-    const jobs = []; let busy = false; const pump = async () => { if (busy) return; busy = true; if (!draw.calm) { draw.calm = 1; await new Promise(r => window.requestIdleCallback ? requestIdleCallback(r, { timeout: 1500 }) : setTimeout(r, 500)); } /* 목록이 다 뜬 다음에 그린다 */ while (jobs.length && draw.token === token) { const a = jobs.shift(); try { await paint(a); } catch (e) { } await new Promise(r => setTimeout(r, 30)); } busy = false; };
+      h.querySelectorAll('.q').forEach((q, k) => { if (t.n[k]) q.dataset.n = t.n[k]; }); if (t.n.length === 1) h.classList.add('one'); if (t.m === x.modified && x.where === 'repo') a._done = 1; }; box.querySelectorAll('.deck').forEach(wire);
+    /* 그 자리에서 그리는 일은 무겁다 — 목록이 다 뜬 다음, 그리고 화면을 움직이거나 누르지 않을 때만 한다. 기다리는 사이 화면 밖으로 나간 카드는 미루고 다시 보일 때 그린다 */
+    const jobs = []; let busy = false; const idle = () => new Promise(r => window.requestIdleCallback ? requestIdleCallback(r, { timeout: 1200 }) : setTimeout(r, 60));
+    const quiet = async () => { while (draw.token === token) { const w = 260 - (performance.now() - moved); if (w <= 0) { await idle(); if (performance.now() - moved >= 260) return; } else await new Promise(r => setTimeout(r, w)); } };
+    const pump = async () => { if (busy) return; busy = true; while (jobs.length && draw.token === token) { await quiet(); if (draw.token !== token) break; const a = jobs.shift(), b = a.getBoundingClientRect(); if (draw.io && a.isConnected && (b.bottom < -600 || b.top > innerHeight + 600)) { draw.io.observe(a); continue; } try { await paint(a); } catch (e) { } } busy = false; };
     const paint = async a => { if (a._done || draw.token !== token) return; a._done = 1; const d = await TSStore.load(a.dataset.id || a.dataset.rid); const host = a.querySelector('.pic'); if (!d || !d.slides || !d.slides[0] || !host || draw.token !== token || !host.isConnected) { a._done = 0; return; }
       const cv = v => { if (v.getAttribute('poster')) { v.preload = 'none'; v.removeAttribute('src'); v.load(); } }; host.classList.add('making');
       const qs = host.querySelectorAll(':scope > .q'); if (!qs.length) { TS.thumb(d, d.slides[0], 0, d.slides.length, host); host.querySelectorAll('video').forEach(cv); }
-      else { const L = TS.pick4(d); host.classList.toggle('one', L.length === 1); for (let k = 0; k < qs.length; k++) { const q = qs[k]; if (!L[k]) { q.classList.add('none'); continue; } q.classList.remove('none'); TS.thumb(d, L[k][0], L[k][1], d.slides.length, q); q.dataset.n = L[k][1] + 1; q.querySelectorAll('video').forEach(cv); /* 목록의 작은 그림은 영상을 받지 않고 표지 그림만 쓴다 */ await new Promise(r => setTimeout(r, 0)); } }
+      else { const L = TS.pick4(d); host.classList.toggle('one', L.length === 1); for (let k = 0; k < qs.length; k++) { const q = qs[k]; if (!L[k]) { q.classList.add('none'); continue; } q.classList.remove('none'); TS.thumb(d, L[k][0], L[k][1], d.slides.length, q); q.dataset.n = L[k][1] + 1; q.querySelectorAll('video').forEach(cv); /* 목록의 작은 그림은 영상을 받지 않고 표지 그림만 쓴다 */ await quiet(); if (draw.token !== token) { a._done = 0; return; } } }
       await TS.settled(host, 4000); host.classList.remove('making'); host.classList.add('made'); const im = host.querySelector(':scope > .thm'); if (im) setTimeout(() => im.remove(), 260); };
     if (draw.io) draw.io.disconnect();
     if (window.IntersectionObserver) { draw.io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { draw.io.unobserve(e.target); jobs.push(e.target); pump(); } }), { rootMargin: '300px' }); pics.forEach(a => { if (!a._done) draw.io.observe(a); }); }
     else { jobs.push(...pics); pump(); }
     backTo();
+    let k = cut; const rest = () => { if (draw.token !== token || k >= items.length) return; const n = box.children.length; box.insertAdjacentHTML('beforeend', cards(items.slice(k, k += st.view === 'table' ? 12 : 6)));
+      [...box.children].slice(n).forEach(a => { wire(a); if (a._done) return; if (draw.io) draw.io.observe(a); else { jobs.push(a); pump(); } }); setTimeout(rest, 24); }; if (k < items.length) requestAnimationFrame(() => setTimeout(rest, 60));
   }
   $('folders').addEventListener('click', e => { const rn = e.target.closest('[data-ren]'); if (rn) { e.stopPropagation(); return renameFolder(rn.dataset.ren); } if (e.target.closest('[data-newf]')) return toast('교안 카드를 이 줄에 끌어다 놓으면 새 폴더를 만들어 넣습니다. 휴대전화에서는 카드의 [⋯ → 폴더 옮기기…] 를 쓰세요', false, 7000); const b = e.target.closest('[data-f],[data-nav]'); if (!b) return; if (b.dataset.nav) nav = b.dataset.nav; else { nav = 'all'; pickSet(b.dataset.f); } draw(); });
   let qT = 0; $('q').addEventListener('input', e => { query = e.target.value; clearTimeout(qT); qT = setTimeout(draw, 140); });
