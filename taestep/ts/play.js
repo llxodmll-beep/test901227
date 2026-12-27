@@ -65,7 +65,7 @@
   }
 
   /* ---------- 발표 ---------- */
-  const stage = $('stage'), wrap = $('wrap');
+  const stage = $('stage'), wrap = $('wrap'); if (deck.fxLite) stage.classList.add('fx-lite'); // 가벼운 효과(교안 설정 fxLite): 불빛 · 경광등을 화면과 섞지 않고 위에 얹어 그린다
   stage.addEventListener('error', ({target: media}) => {
     if (media.matches('video.ts-vid:not([loop])[poster]')) {
       const img = new Image();

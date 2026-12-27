@@ -5755,6 +5755,18 @@
   {
    "src": "media/firstin-v-judges.mp4",
    "name": "실기평가표 해설 · 영상"
+  },
+  {
+   "src": "media/firstin-g-enroute-f-g.jpg",
+   "name": "실기평가표 해설 · 출동 행렬(구급차 포함)"
+  },
+  {
+   "src": "media/firstin-v-orbit-e.jpg",
+   "name": "실기평가표 해설 · 영상"
+  },
+  {
+   "src": "media/firstin-v-orbit-e.mp4",
+   "name": "실기평가표 해설 · 영상"
   }
  ]
 }

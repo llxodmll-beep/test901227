@@ -550,9 +550,13 @@ def oimg(src_, x, y, w, h, **k):
     return img(src_, PX0 + x * PSC, PY0 + y * PSC, w * PSC, h * PSC, **k)
 
 
+AMBL = [((262, 142, 0), (383, 168, 1), (470, 136, 0), (598, 92, 1)), 740, 579]   # 구급차 조각(740×579) 속 붉은 경광등 자리: 앞 왼쪽 · 앞 오른쪽 · 옆 가운데 · 옆 뒤(2026-12-27 사용자 요청으로 등 자리에 맞춤)
+
+
 def ambul(x=285, y=880, **k):
-    """임시의료소 옆 구급차(경광등이 번갈아 켜진다) — 예전 그림 px"""
-    return dict(oimg('s-amb3-dl.png', x, y, 370, 289.5, **k), fx=[{'t': 'beacon', 'x': round((40 + lx) / 370 * 100, 1), 'y': round((10 + ly) / 289.5 * 100, 1), 'r': round(r_ / 370 * 100, 1), 'c': c_, 'a': a_, 's': 1, 'd': round(.62 + .62 * q_, 2)} for q_, (lx, ly) in enumerate(((78, 82), (205, 58))) for r_, c_, a_ in ((290, 'red', .8), (84, 'red', 1), (32, 'white', 1))])
+    """임시의료소 옆 구급차(등 자리마다 경광등이 번갈아 켜진다) — 예전 그림 px"""
+    L, aw, ah = AMBL; b = lambda lx, ly, r, c, a, q: {'t': 'beacon', 'x': round(lx / aw * 100, 1), 'y': round(ly / ah * 100, 1), 'r': r, 'c': c, 'a': a, 's': 1, 'd': round(.62 + .62 * q, 2)}
+    return dict(oimg('s-amb3-dl.png', x, y, 370, 289.5, **k), fx=[b(330, 155, 58, 'red', .6, 0), b(500, 125, 58, 'red', .6, 1)] + [b(lx, ly, r, c, a, q) for lx, ly, q in L for r, c, a in ((15, 'red', 1), (5, 'white', 1))])
 
 
 def lens(src_, x, y, w, h, cap, to=None, col='#FF9A4D', **k):
@@ -761,20 +765,21 @@ def _plates_move(shot, n):
              img('v-povgo-c.jpg', -205, 0, 1920, 1080, vsrc='media/firstin-v-povgo-c.mp4', step=2, anim='fade', dur=.6, sfx='siren', sfxVol=.4, sfxDur=6),
              img('v-follow-arr-b.jpg', FX0, 0, 1920, 1080, vsrc='media/firstin-v-follow-arr-b.mp4', loop=False, step=n, anim='fade', dur=.5, sfx='siren', sfxVol=.5, sfxDur=11)]
         e.append(S(1456, 0, 464, 1080, '#14161D', shape='rect', radius=0, anim='none'))      # 평가표 판 뒤
-        e += [S(60, 64, 560, 70, NAVY, '드론이 뒤따르며 본 출동 행렬', 30, '#FFFFFF', radius=8, exit=2, delay=.6, anim='wipe'), S(60, 64, 10, 70, TEAL, shape='rect', radius=0, exit=2, delay=.6, anim='fade')]
+        e += [S(60, 64, 210, 70, NAVY, '출동중', 32, '#FFFFFF', radius=8, exit=2, delay=.6, anim='wipe'), S(60, 64, 10, 70, TEAL, shape='rect', radius=0, exit=2, delay=.6, anim='fade')]
         e += [S(60, 916, 330, 60, NAVY, '주황 띠 = 가는 길', 28, '#FFFFFF', radius=8, exit=2, delay=1.4, anim='wipe'), S(60, 916, 10, 60, OR, shape='rect', radius=0, exit=2, delay=1.4, anim='fade')]
         e += [S(60, 64, 700, 70, NAVY, '펌프차 운전실　4층 빌라 · 3층 화재', 32, '#FFFFFF', radius=8, step=2, exit=n, anim='wipe'), S(60, 64, 10, 70, RED_, shape='rect', radius=0, step=2, exit=n, anim='fade')]
         (wx, wy), (vx, vy) = ARRQ(-3.4, -4.8, 7.7), ARRQ(-3.0, -4.66, 10.7)
-        e += tagat(FX0 - 120 + wx, wy, '3층 화재', RED_, side='r', step=n, delay=12.2) + tagat(FX0 - 120 + vx, vy, '4층 구조대상자', OR, side='r', step=n, delay=12.8)
+        e += tagat(FX0 - 120 + wx, wy, '3층 화재', RED_, side='r', step=n, delay=12.2) + tagat(FX0 + 340, 236, '4층 구조대상자', OR, side='r', step=n, delay=12.8)      # 점은 창 바로 위 — 구조대상자를 가리지 않게(2026-12-27 사용자 요청)
         return e
     if shot == 'declare':
         P, Tk, sl = (1212, 853), (1730, 760), -.24
         e = [splate('street')]
         e += [spr('tank-c', *Tk, frm=along(Tk, 900, sl), delay=1.4, dur=4.4, ease='out'),
-              spr('pump-c', *P, frm=along(P, 1150, sl), delay=.4, dur=4.4, ease='out', sfx='siren', sfxVol=.45, sfxDur=5.4), front('street')]
+              spr('pump-c', *P, frm=along(P, 1150, sl), delay=.4, dur=4.4, ease='out', sfx='siren', sfxVol=.45, sfxDur=8),
+              ambul(anim='path', path='M 1760 481 L 1113 668 L 850 744 C 700 787 480 802 171 819.8', delay=2.6, dur=5.6, ease='out'), front('street')]      # 구급차는 마지막에 들어와 펌프차 옆을 지나 의료소 자리에 선다(2026-12-27 사용자 요청)
         # 클릭 1: 하차 — 진압대원 · 지휘관이 걸어 나오고, A · B방면 모서리 길가에 임시의료소와 구급차가 자리 잡는다
         e += [rear(1140, 1015, step=1, delay=.4, anim='fade', dur=.7), rear(1222, 1000, step=1, delay=.9, anim='fade', dur=.7), chief(1475, 905, False, step=1, delay=.4, anim='fade', dur=.7)]
-        e += [oimg('s-tent3-dl.png', 617, 728, 394.8, 394.8, step=1, delay=3.0, anim='fade', dur=.8), ambul(step=1, delay=3.8, anim='fade', dur=.7)]      # 바퀴 · 발판이 온전한 구급차와 3D 천막(cut/r16_med.py)
+        e += [oimg('s-tent3-dl.png', 617, 728, 394.8, 394.8, step=1, delay=3.0, anim='fade', dur=.8)]      # 바퀴 · 발판이 온전한 구급차와 3D 천막(cut/r16_med.py)
         e += otag(1475, 815, '현장지휘관', step=1, delay=2.8, exit=2) + otag(690, 836, '임시의료소 · 구급차', '#5C7CA8', step=1, delay=4.3, exit=2)
         e += [splate('cmd', 2)] + ptag(69.7, 71, '지휘권 선언', OR, step=2, delay=.8)
         return e
@@ -954,9 +959,9 @@ def _plates_move(shot, n):
 
 
 MVNOTE = dict(
-    enroute='장이 열리면 드론이 뒤따르며 찍은 출동 행렬(펌프차 · 물탱크차 · 구급차)이 주택가를 계속 달린다 — 이름표가 차를 따라다니고 주황 띠가 가는 길이다(약 6초마다 이어서 되풀이). 클릭 2에 펌프차 운전실에서 본 좁은 출동길로 바뀐다 — 화물차 · 탑차 · 택시 · 승합차 등 서로 다른 주차 차량 여덟 대가 스쳐 지나가고, 멀리 집 너머로 연기가 보인다. 클릭 3에 다시 드론 시점으로 네거리를 돌아 불난 빌라 앞에 세 대가 차례로 선다(약 12초). 멈추면 3층 화재 · 4층 구조대상자 꼬리표가 붙는다 — 그때까지 말없이 화면을 보게 한다. 구급차는 소화전(빨간 기둥) 앞을 비우고 뒤에 선다.',
-    declare='장이 열리면 펌프차 · 물탱크차가 빌라 앞에 차례로 들어와 선다(약 6초). 클릭 1에 진압대원과 현장지휘관이 내려 불이 난 건물을 바라보고 서고, A방면과 B방면 모서리 길가에 임시의료소와 구급차가 자리 잡는다(평가표에는 없는 배경 요소). 클릭 2에 지휘권 선언 그림으로 넘어간다.',
-    sizeup='장이 열리면 현장지휘관이 건물이 다 보이는 자리에 서서 건물을 바라본다. 클릭 2에 화면 전체가 드론 360도 영상으로 바뀐다(약 19초): A방면(주출입구) 앞에서 시작해 시계 방향으로 B · C · D 를 돌고 A 로 돌아온다. 방면마다 느려지므로 그때 방면 이름을 함께 소리 내어 부르게 한다. 오른쪽 위 나침반 = 위에서 본 건물과 드론 자리. B방면 골목의 전기차는 상황평가에서 놓치기 쉬운 것을 보여 주려고 넣은 배경 요소이며 평가표 세부지표에 적혀 있는 것은 아니다. 클릭 3에 지휘형태로 돌아온다. 드론 영상은 방면을 이해시키려는 설명 화면이다 — 선착대장이 도착 즉시 드론을 띄워야 한다는 뜻이 아니다.',
+    enroute='장이 열리면 뒤에서 따라가며 내려다본 출동 행렬(펌프차 · 물탱크차 · 구급차)이 주택가를 계속 달린다 — 이름표가 차를 따라다니고 주황 띠가 가는 길이다(약 6초마다 이어서 되풀이). 클릭 2에 펌프차 운전실에서 본 좁은 출동길로 바뀐다 — 화물차 · 탑차 · 택시 · 승합차 등 서로 다른 주차 차량 여덟 대가 스쳐 지나가고, 멀리 집 너머로 연기가 보인다. 클릭 3에 다시 뒤에서 내려다본 시점으로 네거리를 돌아 불난 빌라 앞에 세 대가 차례로 선다(약 12초). 멈추면 3층 화재 · 4층 구조대상자 꼬리표가 붙는다 — 그때까지 말없이 화면을 보게 한다. 구급차는 소화전(빨간 기둥) 앞을 비우고 뒤에 선다.',
+    declare='장이 열리면 펌프차 → 물탱크차 → 구급차 순서로 빌라 앞에 들어와 선다(약 8초). 구급차는 마지막에 펌프차 옆을 지나 A방면과 B방면 모서리 길가에 선다. 클릭 1에 진압대원과 현장지휘관이 내려 불이 난 건물을 바라보고 서고, 구급차 옆에 임시의료소가 자리 잡는다(평가표에는 없는 배경 요소). 클릭 2에 지휘권 선언 그림으로 넘어간다.',
+    sizeup='장이 열리면 현장지휘관이 건물이 다 보이는 자리에 서서 건물을 바라본다. 클릭 2에 화면 전체가 드론 360도 영상으로 바뀐다(약 19초): A방면(주출입구) 앞에서 시작해 시계 방향으로 B · C · D 를 돌고 A 로 돌아온다. 방면마다 느려지므로 그때 방면 이름을 함께 소리 내어 부르게 한다. A 로 돌아와 멈추면 4층 창에 고리가 둘리고 왼쪽에 「4층 구조대상자 1명」 확대 창이 열린다. 오른쪽 위 나침반 = 위에서 본 건물과 드론 자리. B방면 골목의 전기차는 상황평가에서 놓치기 쉬운 것을 보여 주려고 넣은 배경 요소이며 평가표 세부지표에 적혀 있는 것은 아니다. 클릭 3에 지휘형태로 돌아온다. 드론 영상은 방면을 이해시키려는 설명 화면이다 — 선착대장이 도착 즉시 드론을 띄워야 한다는 뜻이 아니다.',
     strategy='클릭 1에 진압대원 2명이 출입구로 걸어간 뒤 건물 안(단면)으로 넘어가 계단으로 3층까지 올라가 물을 뿌린다(약 15초). 클릭 2에 불이 커지고 진입조가 계단으로 물러난다. 단면은 설명용 가상 구조다.',
     priority='클릭 2에 정면 벽이 걷혀 안이 보이고, 구조대원 2명(빨간 헬멧)이 계단으로 4층까지 올라가 구조대상자에게 간다. 클릭 3에 진압대원 2명이 3층 불 난 방으로 들어가 굵은 물줄기를 뿌린다. 단면은 설명용 가상 구조다.',
     deploy='클릭 2에 점선 원 세 개(위험구역 · 직전대기 · 자원대기소). 클릭 3에 후착 펌프차가 자원대기소로 들어온다. 클릭 5에 1선 펌프의 펌프실 문이 열리고 조작 대원이 서며, 물길이 차례로 이어진다: ① 소화전 → 중요 탱크(물탱크차), ② 중요 탱크 → 1선 펌프. 왼쪽 돋보기 두 개가 위에서부터 그 순서로 연결 자리를 크게 보여 준다(하늘색 = 물이 흐르는 표시). 클릭 6에 1선 펌프에서 호스를 늘여(수관 연장) 대원 2명이 관창을 잡고 문 앞에서 진입을 기다린다 — ③ 1선 펌프 → 관창. "소화전의 물이 물탱크차, 펌프차를 거쳐 대원의 손끝까지 온다"고 한 줄로 짚는다.\n[확인 필요] 보수구 · 흡수구의 위치와 결합구 크기는 차량마다 다르다 — 우리 차량 기준으로 설명한다.',
@@ -1162,7 +1167,7 @@ DIVP = ['enroute2', 'cmd', 'entry', 'handover', 'after']
 def divider(g):
     _, name, pt = GROUPS[g - 1]
     inds = [i for i in IND if i['g'] == g]
-    els = (bleed(DIVP[g - 1], (56, 76, 720, 956)) if DIVP[g - 1] in NSET else [img('g-enroute-f.jpg', 0, 0, 1920, 1080, fit='cover', kb='zoom-in', kbSpeed=.55, kbAmt=.45), shade('left', 0, 0, 1160, 1080)]) + [
+    els = (bleed(DIVP[g - 1], (56, 76, 720, 956)) if DIVP[g - 1] in NSET else [img('g-enroute-f-g.jpg', 0, 0, 1920, 1080, fit='cover', kb='zoom-in', kbSpeed=.55, kbAmt=.45), shade('left', 0, 0, 1160, 1080)]) + [
            T(96, 110, 200, 130, CIRC[g - 1], 110, GCOL[g - 1], 800, lh=1.1, anim='zoom'),
            T(226, 150, 600, 44, '평가항목 %d / 5' % g, 32, SUB, 700, ls=0.06, anim='fade'),
            T(96, 250, 700, 100, name, 68, INK, 800, lh=1.2, ls=-0.03),
@@ -1233,7 +1238,7 @@ SL.append(slide('ask', bleed('cmd', (56, 32, 884, 1016)) + head('도입', '평�
 AG = [('1부', '평가 방법', '어떻게 평가받는가', '12분'), ('2부', '평가 세부지표', '5항목 · 100점 · 13지표 · ★4', '13분'),
       ('3부', '표준 해설 ① ②', '출동중 상황관리 · 지휘권 확립', '24분'), ('', '쉬는 시간', '', '10분'),
       ('3부', '표준 해설 ③ ④ ⑤', '대응활동 · 의사소통, 지휘권 이양 · 질의응답', '52분'), ('', '핵심 정리', '', '4분')]
-els = [img('g-enroute-f.jpg', 0, 0, 1920, 1080, fit='cover', kb='zoom-in', kbSpeed=.5, kbAmt=.4), S(0, 0, 1920, 1080, 'rgba(9,14,29,.80)', shape='rect', radius=0, anim='none')] + head('도입', '오늘의 진행 순서', '120분 · 강의')
+els = [img('g-enroute-f-g.jpg', 0, 0, 1920, 1080, fit='cover', kb='zoom-in', kbSpeed=.5, kbAmt=.4), S(0, 0, 1920, 1080, 'rgba(9,14,29,.80)', shape='rect', radius=0, anim='none')] + head('도입', '오늘의 진행 순서', '120분 · 강의')
 # 이야기판: 부마다 실제 장면 그림이 한 장씩 넘어오며 펼쳐지고, 아래 띠가 120분을 길이로 보여 준다(2026-12-25 사용자 요청 "레퍼런스 중 제격인 것으로")
 AGP = [('g-evalroom3.jpg', 14, 60, 1.0), ('g-evalroom3.jpg', 92, 40, 1.15), ('g-street-w-f.jpg', 62, 70, 1.3), ('g-after-f.jpg', 92, 96, 1.5), ('g-cutz2-n.jpg', 38, 30, 1.25), ('g-handover2.jpg', 84, 92, 1.5)]
 AGT = [('평가 방법', '어떻게<br>평가받는가'), ('세부지표', '5항목 · 100점<br>13지표 · ★ 4'), ('표준 해설 ① ②', '출동중 상황관리<br>지휘권 확립'), ('쉬는 시간', '물 한 잔,<br>질문 받기'), ('표준 해설 ③ ④ ⑤', '대응활동 · 소통과<br>이양 · 질의응답'), ('핵심 정리', '가져갈<br>세 가지')]
@@ -1552,20 +1557,20 @@ SL.append(slide('p3', bleed('entry', (56, 266, 900, 500)) + [*ptitle('3부', 300
                 '[시간] 30초 · 클릭 없음\n"이제 본론입니다. 한 현장을 출동부터 지휘권 이양까지 따라갑니다."', '1분', SEC3, tr='zoom'))
 
 # 오늘의 현장
-els = [splate('arrive')] + ptag(59, 70, '펌프차', OR) + ptag(86, 57, '물탱크차', OR) + ptag(77, 73.5, '현장지휘관(나)', TEAL) + ptag(64.8, 38, '3층 발화', '#C8452C') + ptag(64.8, 25, '4층 구조대상자', INK) + [
+els = [splate('arrive'), ambul(519, 835)] + tagat(388, 694, '구급차', OR) + ptag(59, 70, '펌프차', OR) + ptag(86, 57, '물탱크차', OR) + ptag(77, 73.5, '현장지휘관(나)', TEAL) + ptag(64.8, 38, '3층 발화', '#C8452C') + ptag(64.8, 25, '4층 구조대상자', INK) + [
        S(40, 32, 900, 74, NAVY, shape='round', radius=8, anim='wipe'), S(40, 32, 10, 74, OR, shape='rect', radius=0, anim='fade'),
        T(72, 42, 860, 56, '오늘의 현장 — 4층 빌라, 3층에서 불이 났다', 38, '#FFFFFF', 800, ls=-0.03, anim='mask', delay=.3),
        S(PXL, 24, PWD, 1032, NAVY, shape='round', radius=14, stroke='rgba(255,255,255,.16)', sw=2, anim='none'),
        T(PXL + 28, 46, 380, 44, '가상 시나리오', 30, '#7ADCE6', 800, anim='none')]
-SCN = [('건물', '빌라(다세대주택) 4층<br>3층에서 발화'), ('구조대상자', '4층 창가 1명<br>옥상 1명(드론으로 발견)'), ('선착대', '펌프차 1 · 물탱크차 1'), ('후착대', '펌프차 1<br>이어서 구급 · 구조 · 지휘팀'), ('나', '선착대장 = 펌프차장')]
+SCN = [('건물', '빌라(다세대주택) 4층<br>3층에서 발화'), ('구조대상자', '4층 창가 1명<br>옥상 1명(드론으로 발견)'), ('선착대', '펌프차 1 · 물탱크차 1 · 구급차 1'), ('후착대', '펌프차 1<br>이어서 구조 · 지휘팀'), ('나', '선착대장 = 펌프차장')]
 y = 112
 for k, (a, b) in enumerate(SCN):
     els.append(T(PXL + 28, y, 380, 36, a, 24, '#FF9A4D', 800, anim='fade', delay=round(.4 + 0.2 * k, 2)))
-    els.append(T(PXL + 28, y + 38, 396, 84, b, 28, '#FFFFFF', 700, lh=1.36, ls=-0.03, anim='mask', delay=round(.4 + 0.2 * k, 2)))
+    els.append(T(PXL + 28, y + 38, 396, 84, b, 31 if '구급차 1' in b else 28, '#FFFFFF', 700, lh=1.36, ls=-0.03, **({'nogrow': 1} if '구급차 1' in b else {}), anim='mask', delay=round(.4 + 0.2 * k, 2)))
     y += 146 if '<br>' in b else 106
 els.append(S(PXL + 16, 800, PWD - 32, 236, 'rgba(232,89,12,.26)', shape='round', radius=10, anim='fade'))
 els.append(T(PXL + 36, 814, PWD - 64, 210, '<b style="color:#FFB98A">보는 법</b><br>파란 헬멧 = 현장지휘관(나)<br>도로 쪽 정면 = A방면<br>차량 편성은 설명을 위한<br><b>가상 예시</b>입니다', 26, '#FFFFFF', 600, lh=1.5, ls=-0.03, anim='fade'))
-SL.append(slide('scenario', els, '[시간] 2분 · 클릭 없음\n"오늘 따라갈 현장입니다. 운영매뉴얼의 가상환경 예시 다섯 가지 가운데 빌라를 골랐습니다."\n4층 빌라의 3층에서 불이 났고 구조대상자는 2명이다 — 4층 창가 1명(도착 때 보임), 옥상 1명(도착 때는 안 보이고 위험성 평가 장면에서 드론으로 찾는다 — 2026-12-25 사용자 결정으로 시나리오에 넣음). 선착대는 펌프차와 물탱크차.\n[주의] 차량 · 인원 편성은 모두 설명을 위한 가상 예시다. 실제 평가의 가상환경은 추첨으로 정해지며 이 장면과 다르다. 장면은 축척이 아니다.\n[출처] 가상환경 예시(빌라) — 현장지휘관 자격인증 운영매뉴얼(개정안). 차량 색 · 대원 복장 — 「소방 레퍼런스」 교안.', '2분', SEC3, bg={'fill': '#D0D0E2', 'off': True}))
+SL.append(slide('scenario', els, '[시간] 2분 · 클릭 없음\n"오늘 따라갈 현장입니다. 운영매뉴얼의 가상환경 예시 다섯 가지 가운데 빌라를 골랐습니다."\n4층 빌라의 3층에서 불이 났고 구조대상자는 2명이다 — 4층 창가 1명(도착 때 보임), 옥상 1명(도착 때는 안 보이고 위험성 평가 장면에서 드론으로 찾는다 — 2026-12-25 사용자 결정으로 시나리오에 넣음). 선착대는 펌프차 · 물탱크차 · 구급차(2026-12-27 사용자 결정 — 구급차를 후착대에서 선착대로 옮김). 임시의료소는 아직 없다(도착 뒤 장면부터 나온다).\n[주의] 차량 · 인원 편성은 모두 설명을 위한 가상 예시다. 실제 평가의 가상환경은 추첨으로 정해지며 이 장면과 다르다. 장면은 축척이 아니다.\n[출처] 가상환경 예시(빌라) — 현장지휘관 자격인증 운영매뉴얼(개정안). 차량 색 · 대원 복장 — 「소방 레퍼런스」 교안.', '2분', SEC3, bg={'fill': '#D0D0E2', 'off': True}))
 
 HID = []      # 숨긴 장은 맨 뒤에 둔다(쪽 번호가 밀리지 않게)
 for g, _, _ in GROUPS:
@@ -1684,7 +1689,7 @@ SL += HID
 # ───────────────────────── 저장 ─────────────────────────
 now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
 deck = {'app': 'taestep', 'v': 1, 'id': NAME, 'title': '실기평가표 해설', 'subtitle': '선착대장 자격인증 — 출동부터 지휘권 이양까지 13개 지표',
-        'audience': '선착대장(소방위)', 'minutes': 120, 'theme': 'paper', 'transition': 'fade', 'stagger': 0, 'accent': OR,
+        'audience': '선착대장(소방위)', 'minutes': 120, 'theme': 'paper', 'transition': 'fade', 'fxLite': True, 'stagger': 0, 'accent': OR,
         'org': '인천소방학교 지휘역량강화센터', 'footer': '실기평가표 해설', 'folder': 'I.C.T.C 교육안', 'created': '2026-12-24T00:00:00.000Z', 'modified': now,
         'slides': SL}
 # ── 이론 · 해설 장을 어두운 현장 그림 바탕으로(2026-12-25 사용자 요청 "바탕 그림도 보이게 · 레퍼런스의 더 효과적인 모션") ──
@@ -1883,7 +1888,7 @@ for _s in SL:
         for _ in range(40): lo, hi = ((lo + hi) / 2, hi) if _op.deg((lo + hi) / 2) < g else (lo, (lo + hi) / 2)
         return round(lo, 3)
     ORBT = [_inv(10 * q) for q in range(37)]
-    _s['els'] += [img('v-orbit-d.jpg', 0, 0, 1920, 1080, vsrc='media/firstin-v-orbit-d.mp4', orbit=ORBT, loop=False, step=2, exit=3, anim='zoom', dur=.7), S(60, 56, 660, 78, 'rgba(10,17,38,.92)', '방면 지정 — 드론으로 한 바퀴', 36, '#FFFFFF', radius=10, step=2, exit=3, anim='wipe', delay=.5), S(60, 56, 10, 78, OR, shape='rect', radius=0, step=2, exit=3, anim='fade', delay=.5)]
+    _s['els'] += [img('v-orbit-e.jpg', 0, 0, 1920, 1080, vsrc='media/firstin-v-orbit-e.mp4', orbit=ORBT, loop=False, step=2, exit=3, anim='zoom', dur=.7), S(60, 56, 660, 78, 'rgba(10,17,38,.92)', '방면 지정 — 드론으로 한 바퀴', 36, '#FFFFFF', radius=10, step=2, exit=3, anim='wipe', delay=.5), S(60, 56, 10, 78, OR, shape='rect', radius=0, step=2, exit=3, anim='fade', delay=.5)]
 ids = [s['id'] for s in SL]
 assert len(ids) == len(set(ids)), 'dup slide id'
 # 깨진 뒷모습 조각과 등판 「119」만 있던 상황실 그림을 고친 판으로(2026-12-26 사용자 요청, tools/iso-ref/clean.py · evalback.py) — 판 비율 · 발 자리가 같아 주소만 바꾼다
@@ -1931,11 +1936,12 @@ for k in ('vsrc', 'step', 'loop', 'dur', 'delay', 'sfx', 'sfxVol', 'sfxDur'): _n
 _tagn = []
 for q, e in enumerate(_tags):
     e['id'] = 'enr-tag%d' % q; t = q % 5; ax_, ay_ = _tags[q - t]['x'] + 8, _tags[q - t]['y'] + 8      # 표시는 가리키는 점을 따라 옮긴다
-    f = {k: v for k, v in e.items() if k not in ('step', 'delay', 'dur')}; f.update(anim='none', x=round(e['x'] + (ax_ - _d20) * _z + _dx - ax_, 1), y=round(e['y'] + ay_ * _z + _dy - ay_, 1)); _tagn.append(f)
+    mx, my = (76, 46) if q >= 5 else (0, 0)      # 4층 꼬리표: 이 장에서는 제목 밑줄에 닿지 않게 창문 오른쪽 옆으로
+    f = {k: v for k, v in e.items() if k not in ('step', 'delay', 'dur')}; f.update(anim='none', x=round(e['x'] + (ax_ - _d20) * _z + _dx - ax_ + mx, 1), y=round(e['y'] + ay_ * _z + _dy - ay_ + my, 1)); _tagn.append(f)
 _old = _B['els']; _k = next(i for i, e in enumerate(_old) if e['type'] == 'image'); _sh = [e for e in _old if 'firstin-shade' in str(e.get('src'))]
 for e in _sh: e.update(anim='fade', dur=.7, delay=.42 if 'right' in e['src'] else .1)
 _rest = [e for i, e in enumerate(_old) if i > _k and e not in _sh]
-_B['els'] = _old[:_k] + _new + _sh + [dict(_side, x=990, w=930, fill='#0B1121')] + _tagn + _rest; _B['tr'] = 'morph'
+_B['els'] = _old[:_k] + _new + _sh + [dict(_side, x=990, w=930, fill='#0B1121')] + _tagn + _rest; _B['tr'] = 'fade'      # 모핑은 큰 그림이 늘어나는 동안 불 · 경광등까지 다시 그려 심하게 끊겼다(2026-12-27 사용자 요청) — 겹치기로
 # 휴대폰 세로 「읽기 보기」(play.js RD): 오른쪽 글 판이 있는 장은 그림 쪽만 크게(pv), 눈금 · 탑 안 숫자처럼 글로 읽으면 뜻이 없는 것은 뺀다(rd: 0)
 deck['portrait'] = 'read'
 _RD0 = dict(time30=lambda e: e['y'] == 572 and e['w'] == 120, bar100=lambda e: e['x'] < 1130 and 260 < e['y'] < 900 and e['w'] <= 200, agenda=lambda e: 700 < e['y'] < 900,
