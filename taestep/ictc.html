@@ -135,6 +135,7 @@ tr.sum td{font-weight:700;border-top:1px solid var(--line2);border-bottom:0}
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
 <script src="ts/menu.js" data-cur="ictc"></script><script src="ts/holo.js" defer></script>
+<link rel="stylesheet" href="ts/ictc-sys.css">
 <script src="ts/ictc-parse.js"></script>
 </head>
 <body>
@@ -145,16 +146,17 @@ tr.sum td{font-weight:700;border-top:1px solid var(--line2);border-bottom:0}
 <div class="banner" id="banner" hidden></div>
 <nav class="tabs" id="tabs" role="tablist" aria-label="화면" hidden></nav>
 <main id="main"><p class="mut">불러오는 중…</p></main>
-<input type="file" id="pick" multiple hidden accept=".xlsx,.xls,.zip,.hwpx">
+<input type="file" id="pick" multiple hidden accept=".xlsx,.xls,.zip,.hwpx,.json">
 <div id="drop" hidden>여기에 놓으면 읽어 들입니다</div>
 <div id="toast" role="status" hidden></div>
+<script src="ts/ictc-sys.js"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DATA='ictc/data.json', LSS='ictc:saved', LEVELS=['초급','중급','고급','선착대장','지휘대장'];
 const LVC={초급:'#5CCBF7',중급:'#3D93E0',고급:'#C7C7C7',선착대장:'#5CCBF7',지휘대장:'#3D93E0'};
 const lsget=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}, lsset=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
-let S={sets:[],plan:null}, D=null, dirty=false, baseRev='', lockedOut=false, tab='home', toastT=0;
+let S={sets:[],plan:null,sys:null}, D=null, dirty=false, baseRev='', lockedOut=false, tab='home', toastT=0;
 let pf={q:'',f:'all',lv:'',org:'',lim:60};
 const fmt=n=>(n==null||isNaN(n))?'–':Number(n).toLocaleString('ko-KR'), pct=(a,b)=>b?(a/b*100).toFixed(1)+'%':'–';
 const lvi=l=>{const i=LEVELS.indexOf(l);return i<0?9:i}, ord=s=>(s.year||0)*100+(s.month||0);
@@ -215,11 +217,12 @@ function label(s){return s.kind==='post'?'보직자 근무 현황':`${s.level||'
 const periodShort=p=>{const m=String(p||'').match(/'?\d{2}\.\s*\d{1,2}\.\s*\d{1,2}\.?\s*~\s*(?:'?\d{2}\.\s*)?\d{1,2}\.\s*\d{1,2}\.?/);return m?m[0].replace(/\s+/g,' '):''};
 
 /* ── 화면 ── */
-const TABS=[['home','종합'],['edu','교육'],['exam','평가'],['people','인원 찾기'],['post','보직 현황'],['plan','연간 일정'],['data','자료']];
+const TABS=[['home','종합'],['edu','교육'],['exam','평가'],['people','인원 찾기'],['post','보직 현황'],['plan','연간 일정'],['sys','훈련 시스템'],['data','자료']];
 function drawTabs(){const t=$('#tabs');t.hidden=false;t.innerHTML=TABS.map(([k,l])=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${l}${k==='data'&&D&&D.warn.length?`<span class="cnt">${D.warn.length}</span>`:''}</button>`).join('')}
 function go(t,o){tab=t;if(o)Object.assign(pf,{q:'',f:'all',lv:'',org:'',lim:60},o);render();scrollTo(0,0)}
 function render(){calc();drawTabs();$('#saveBtn').disabled=!dirty||lockedOut;const m=$('#main');
   if(lockedOut){m.innerHTML=`<section class="card empty"><h3>저장된 자료를 열 수 없습니다</h3><p>이 기기의 관리자 열쇠가 자료를 잠근 열쇠와 다릅니다. TAESTEP 메인에서 관리자로 다시 들어가거나 복구 키로 열쇠를 맞춘 뒤 새로 고쳐 주세요. 덮어쓰지 않도록 저장은 막아 두었습니다.</p></section>`;return}
+  if(tab==='sys'){m.innerHTML=ICTCSys.view();return}
   const has=S.sets.length||S.plan;
   if(!has&&tab!=='data'){m.innerHTML=emptyAll();return}
   m.innerHTML=({home:vHome,edu:vEdu,exam:vExam,people:vPeople,post:vPost,plan:vPlan,data:vData}[tab]||vHome)();
@@ -331,8 +334,9 @@ function summaryText(){const t=D.tot,L=[];L.push(`지휘역량강화센터 현�
 
 /* ── 자료 넣기 ── */
 let xlsxP=null;const loadXLSX=()=>xlsxP||(xlsxP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='ts/vendor/sheetjs/xlsx.full.min.js';s.onload=()=>ok(window.XLSX);s.onerror=()=>{xlsxP=null;no(new Error('엑셀 읽기 도구를 받지 못했습니다(인터넷 연결 확인)'))};document.head.appendChild(s)}));
-async function importFiles(files){if(!files.length)return;setSave('읽는 중…');const rep={add:0,rep:0,same:0,plan:0,bad:[]};
-  const one=async(name,buf)=>{try{if(/\.hwpx$/i.test(name)){const p=await ICTCParse.parsePlan(name,buf);if(!p.items.length)return rep.bad.push(name+' (일정표를 찾지 못함)');S.plan=p;rep.plan++;return}
+async function importFiles(files){if(!files.length)return;setSave('읽는 중…');const rep={add:0,rep:0,same:0,plan:0,sys:0,bad:[]};
+  const one=async(name,buf)=>{try{if(/\.json$/i.test(name)){await ICTCSys.take(JSON.parse(new TextDecoder().decode(buf)));rep.sys++;return}
+      if(/\.hwpx$/i.test(name)){const p=await ICTCParse.parsePlan(name,buf);if(!p.items.length)return rep.bad.push(name+' (일정표를 찾지 못함)');S.plan=p;rep.plan++;return}
       if(/\.zip$/i.test(name)){const fl=await ICTCParse.unzip(buf);for(const f of fl)if(/\.(xlsx|xls|hwpx)$/i.test(f.name))await one(f.name,f.data.buffer.slice(f.data.byteOffset,f.data.byteOffset+f.data.byteLength));return}
       if(!/\.(xlsx|xls)$/i.test(name))return rep.bad.push(name+' (지원하지 않는 형식)');
       const X=await loadXLSX();const sets=ICTCParse.parseBook(X,name,buf).filter(s=>/^(edu|apply|result|post)$/.test(s.kind)&&(s.kind==='post'||(s.level&&s.no)));
@@ -340,10 +344,10 @@ async function importFiles(files){if(!files.length)return;setSave('읽는 중…
       for(const s of sets){delete s.title;delete s.sheet;const k=setKey(s),i=S.sets.findIndex(x=>setKey(x)===k);if(i<0){S.sets.push(s);rep.add++}else if(JSON.stringify(S.sets[i].rows)===JSON.stringify(s.rows)&&JSON.stringify(S.sets[i].summary||null)===JSON.stringify(s.summary||null))rep.same++;else{S.sets[i]=s;rep.rep++}}
     }catch(e){rep.bad.push(name+' ('+(e&&e.message||'읽지 못함')+')')}};
   for(const f of files)await one(f.name,await f.arrayBuffer());
-  if(rep.add||rep.rep||rep.plan){dirty=true;setSave('저장하지 않은 변경이 있습니다',true)}else setSave(dirty?'저장하지 않은 변경이 있습니다':'바뀐 것이 없습니다',dirty);
-  const msg=[rep.add?`새 명단 ${rep.add}개`:'',rep.rep?`바뀐 명단 ${rep.rep}개`:'',rep.same?`같은 내용 ${rep.same}개 건너뜀`:'',rep.plan?'연간 일정 1개':'',rep.bad.length?`못 읽은 파일 ${rep.bad.length}개`:''].filter(Boolean).join(' · ');
+  if(rep.add||rep.rep||rep.plan||rep.sys){dirty=true;setSave('저장하지 않은 변경이 있습니다',true)}else setSave(dirty?'저장하지 않은 변경이 있습니다':'바뀐 것이 없습니다',dirty);
+  const msg=[rep.add?`새 명단 ${rep.add}개`:'',rep.rep?`바뀐 명단 ${rep.rep}개`:'',rep.same?`같은 내용 ${rep.same}개 건너뜀`:'',rep.plan?'연간 일정 1개':'',rep.sys?'훈련 시스템 안내 1개':'',rep.bad.length?`못 읽은 파일 ${rep.bad.length}개`:''].filter(Boolean).join(' · ');
   toast(msg||'읽을 수 있는 자료가 없습니다');if(rep.bad.length)banner('읽지 못한 파일: '+rep.bad.map(esc).join(' / ')+' <button class="btn sm" data-act="hide-banner">닫기</button>');
-  if(tab==='data'||(!rep.add&&!rep.rep&&!rep.plan))render();else go(tab==='home'||tab==='data'?'home':tab);
+  if(rep.sys)go('sys');else if(tab==='data'||(!rep.add&&!rep.rep&&!rep.plan))render();else go(tab==='home'||tab==='data'?'home':tab);
 }
 
 /* ── 저장 · 불러오기 ── */
@@ -351,15 +355,15 @@ async function fetchPublic(){try{const r=await fetch(DATA+'?t='+Date.now(),{cach
 async function loadFile(){let f=await fetchPublic();const mine=lsget(LSS);if(mine&&mine.file&&Date.now()-mine.at<20*60000&&(!f||(mine.file.modified||'')>(f.modified||'')))f=mine.file;return f}
 async function remoteFile(){const c=TSStore.repo();let r;try{r=await fetch(`https://api.github.com/repos/${c.owner}/${c.repo}/contents/taestep/${DATA}?ref=${encodeURIComponent(c.branch)}&t=${Date.now()}`,{headers:Object.assign({Accept:'application/vnd.github.raw+json'},c.token?{Authorization:'Bearer '+c.token}:{})})}catch{throw Object.assign(new Error('인터넷 연결을 확인해 주세요'),{code:'offline'})}
   if(r.status===404)return null;if(!r.ok)throw Object.assign(new Error(r.status===401?'GitHub 토큰이 만료되었거나 틀렸습니다':'GitHub 에서 최신 내용을 읽지 못했습니다'),{code:r.status===401?'notoken':'net'});return r.json()}
-async function applyFile(f){baseRev=f?(f.modified||''):'';if(!f||!f.secret){S={sets:[],plan:null};return}
-  const o=await TSAccess.decryptJson(f.secret);if(!o){lockedOut=true;return}S={sets:Array.isArray(o.sets)?o.sets:[],plan:o.plan||null}}
+async function applyFile(f){baseRev=f?(f.modified||''):'';if(!f||!f.secret){S={sets:[],plan:null,sys:null};return}
+  const o=await TSAccess.decryptJson(f.secret);if(!o){lockedOut=true;return}S={sets:Array.isArray(o.sets)?o.sets:[],plan:o.plan||null,sys:o.sys||null}}
 async function ensureKey(){if(TSAccess.hasKey)return;await TSAccess.setLocked(TSAccess.locked());await new Promise(r=>TSAccess.showKey(r))}
 async function saveNow(){if(!dirty||lockedOut)return;const btn=$('#saveBtn');btn.disabled=true;setSave('저장 중…');
   try{if(!TSStore.repo().token)throw Object.assign(new Error('GitHub 연결이 필요합니다'),{code:'notoken'});
     const remote=await remoteFile();
     if(remote&&(remote.modified||'')!==baseRev&&!confirm('다른 기기에서 먼저 저장한 내용이 있습니다.\n지금 화면의 내용으로 덮어쓸까요?\n\n[취소]를 누르면 저장하지 않습니다(새로 고치면 그쪽 내용을 받습니다).')){setSave('저장하지 않았습니다',true);btn.disabled=false;return}
-    await ensureKey();
-    const file={app:'taestep-ictc',v:1,modified:new Date().toISOString(),n:S.sets.length,secret:await TSAccess.encryptJson({sets:S.sets,plan:S.plan})};
+    await ensureKey();await ICTCSys.upload();setSave('저장 중…');
+    const file={app:'taestep-ictc',v:1,modified:new Date().toISOString(),n:S.sets.length,secret:await TSAccess.encryptJson({sets:S.sets,plan:S.plan,sys:S.sys})};
     await TSStore.filePut(DATA,JSON.stringify(file)+'\n','ICTC BOARD 저장');
     lsset(LSS,{at:Date.now(),file});baseRev=file.modified;dirty=false;banner('');render();setSave('저장됨 '+new Date().toTimeString().slice(0,5)+' · 다른 기기에는 1~2분 뒤 보입니다');
   }catch(e){btn.disabled=false;
@@ -374,7 +378,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data
   switch(t.dataset.act){
     case 'pick':$('#pick').click();break;
     case 'more':pf.lim+=100;render();break;
-    case 'clear':if(confirm('넣은 자료를 모두 뺄까요?\n[저장]을 눌러야 저장된 내용에서도 빠집니다.')){S={sets:[],plan:null};dirty=true;setSave('저장하지 않은 변경이 있습니다',true);render()}break;
+    case 'clear':if(confirm('넣은 명단과 연간 일정을 모두 뺄까요?\n[저장]을 눌러야 저장된 내용에서도 빠집니다.')){S={sets:[],plan:null,sys:S.sys};dirty=true;setSave('저장하지 않은 변경이 있습니다',true);render()}break;
     case 'copy':navigator.clipboard.writeText(summaryText()).then(()=>toast('현황을 복사했습니다(이름 없이 숫자만)'),()=>toast('복사하지 못했습니다'));break;
     case 'hide-banner':banner('');break;
     case 'settoken':{const v=($('#tkIn')||{}).value;if(v&&v.trim()){TSStore.setToken(v.trim());banner('');saveNow()}break}
@@ -391,7 +395,7 @@ async function boot(){
     $('#inBtn').onclick=()=>TSAccess.askLogin(()=>location.reload());return}
   const f=await loadFile();
   if(f===undefined){$('#main').innerHTML='<section class="card empty"><h3>내용을 불러오지 못했습니다</h3><p>인터넷 연결을 확인한 뒤 새로 고쳐 주세요.</p></section>';setSave('연결 실패',true);return}
-  await applyFile(f);render();setSave(lockedOut?'열쇠가 맞지 않습니다':(S.sets.length||S.plan?'관리자 · 자료를 넣은 뒤 [저장]':'자료를 넣어 주세요'),lockedOut);
+  await applyFile(f);render();setSave(lockedOut?'열쇠가 맞지 않습니다':(S.sets.length||S.plan||S.sys?'관리자 · 자료를 넣은 뒤 [저장]':'자료를 넣어 주세요'),lockedOut);
   let dragN=0;const hasF=e=>e.dataTransfer&&[...e.dataTransfer.types].includes('Files');
   addEventListener('dragenter',e=>{if(!hasF(e)||lockedOut)return;e.preventDefault();dragN++;$('#drop').hidden=false});
   addEventListener('dragover',e=>{if(hasF(e)&&!lockedOut)e.preventDefault()});
