@@ -2269,8 +2269,8 @@ for _q in deck['slides']:
         z.update({q: TEAL[z[q]] for q in ('src', 'poster') if z.get(q) in TEAL})
         for f in z.get('fx') or []:
             if f.get('src') in TEAL: f['src'] = TEAL[f['src']]
-        if _q['id'] in ('ex-qa', 'sc-qa', 'keep3') and z.get('src') == 'media/firstin-g-evalroom3.jpg': z['src'] = 'media/firstin-g-evalroom3-nt%s.jpg' % ('' if _q['id'] == 'ex-qa' else '2')
-        if _q['id'] in ('sc-qa', 'keep3') and z.get('fill') == '#CDD1FD': z['fill'] = '#0B1121'   # 50 · 53쪽 평가실 바깥도 밤 배경 (2026-12-28 사용자 요청)
+        if _q['id'] in ('ex-qa', 'sc-qa', 'keep3', 'flow') and z.get('src') == 'media/firstin-g-evalroom3.jpg': z['src'] = 'media/firstin-g-evalroom3-nt%s.jpg' % ('' if _q['id'] == 'ex-qa' else '2')
+        if _q['id'] in ('sc-qa', 'keep3', 'flow') and z.get('fill') == '#CDD1FD': z['fill'] = '#0B1121'   # 50 · 52 · 53쪽 평가실 바깥도 밤 배경 (2026-12-28 사용자 요청)
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 tot = 0
 for s in SL:
