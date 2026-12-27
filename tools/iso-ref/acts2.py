@@ -74,7 +74,8 @@ def rest(src, dst, z, H):
         m = old(im, x * z, y * z, ow * z, c == 'teal', .5 if c == 'teal' else .3)
         if c == 'teal': h = cv2.cvtColor(im, cv2.COLOR_BGR2HSV); yy, xx = np.mgrid[:im.shape[0], :im.shape[1]]; m = ((h[..., 0] > 74) & (h[..., 0] < 112) & (h[..., 1] > 70) & (np.hypot((xx - x * z) / (ow * z * .66), (yy - y * z) / (ow * z * .56)) < 1)).astype(np.uint8)
         if c == 'red': h = cv2.cvtColor(im, cv2.COLOR_BGR2HSV); yy, xx = np.mgrid[:im.shape[0], :im.shape[1]]; m = (((h[..., 0] < 8) | (h[..., 0] > 168)) & (h[..., 1] > 130) & (np.hypot((xx - x * z) / (ow * z * .7), (yy - y * z) / (ow * z * .56)) < 1)).astype(np.uint8)
-        n = int(ow * z * .1) | 1; up = cv2.dilate(m, cv2.getStructuringElement(2, (n * 2 + 1, n * 2 + 1))); up[int((y + ow * .1) * z):] = 0; im = cv2.inpaint(im, np.maximum(cv2.dilate(m, np.ones((n, n))), up), 4, cv2.INPAINT_TELEA)
+        n = 3 if c == 'teal' and ('after' in dst or 'overhaul' in dst) else int(ow * z * .1) | 1;      # 정리 장면 — 넓히면 머리 바로 위 차체의 주황이 번진다
+        up = cv2.dilate(m, cv2.getStructuringElement(2, (n * 2 + 1, n * 2 + 1))); up[int((y + ow * .1) * z):] = 0; im = cv2.inpaint(im, np.maximum(cv2.dilate(m, np.ones((n, n))), up), 4, cv2.INPAINT_TELEA)
     f = im.astype(np.float32)
     for K_, c, x, y, ow, nw, rot, fl in H: f = put(f, K_, c, x * z, y * z, nw * z, rot, fl, dk)
     if dst.endswith('webp'):      # 움직이는 그림 — 머리 둘레만 모든 컷에 갈아 끼운다
@@ -87,6 +88,6 @@ def rest(src, dst, z, H):
 def _h(k): x0, y0 = CROP[k][1:3]; return [(a[0], a[1], a[2] + x0, a[3] + y0) + a[4:] for a in HEAD[k]]
 SCENE = {'arrive': _h('dismount') + _h('run')[1:] + _h('dismount-tank') + _h('sizeup'), 'cmd': _h('radio') + _h('standby'), 'assign': _h('assign'), 'deploy': _h('door') + _h('radio'), 'entry': _h('hose-in') + _h('pump'), 'request': _h('radio') + _h('standby'),
  'rescue': _h('rescue') + _h('radio') + _h('standby'), 'handover': _h('handover') + _h('hose-in'), 'after': _h('stow') + _h('roll') + _h('check'), 'front': _h('dismount-front') + [('B', 'teal', 1293, 788, 45, 40, 0, 0), ('B', 'black', 1527, 742, 32, 29, 0, 0)]}
-if __name__ == '__main__' and sys.argv[1] == 'scene': [rest('firstin-g-%s.jpg' % k, 'iso/g-%s-h.jpg' % k, 1, v) for k, v in SCENE.items()]; q = 1672 / 1920; [rest('iso/scene-%s.jpg' % n, 'iso/scene-%s-h.jpg' % n, 1, [(h[0], h[1]) + tuple(v * q for v in h[2:6]) + h[6:] for h in SCENE[k]]) for n, k in (('arrive', 'front'), ('dismount', 'arrive'), ('sizeup', 'cmd'), ('entry', 'entry'), ('handover', 'handover'), ('overhaul', 'after'))]      # 표지 · 6컷 = 같은 장면의 1672 판
+if __name__ == '__main__' and sys.argv[1] == 'scene': [rest('firstin-g-%s.jpg' % k, 'iso/g-%s-h%s.jpg' % (k, '2' if k == 'after' else ''), 1, v) for k, v in SCENE.items()]; q = 1672 / 1920; [rest('iso/scene-%s.jpg' % n, 'iso/scene-%s-h.jpg' % n, 1, [(h[0], h[1]) + tuple(v * q for v in h[2:6]) + h[6:] for h in SCENE[k]]) for n, k in (('arrive', 'front'), ('dismount', 'arrive'), ('sizeup', 'cmd'), ('entry', 'entry'), ('handover', 'handover'), ('overhaul', 'after'))]      # 표지 · 6컷 = 같은 장면의 1672 판
 elif __name__ == '__main__' and sys.argv[1] == 'rest': [rest(*a) for a in REST]
 elif __name__ == '__main__': [act(k, sys.argv[1]) for k in CROP if len(sys.argv) < 3 or k in sys.argv[2:]]
