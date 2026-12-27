@@ -96,9 +96,11 @@ def arrows(els):
     from PIL import ImageFont
     out = []
     for e in els:
+        if ' — ' in str(e.get('html')) and '출처' not in e['html']: e = dict(e, html=e['html'].replace(' — ', ' <span style="color:#FFA45C;font-weight:900">›</span> '))      # 이름표 · 제목에 남은 줄표도 같은 뜻의 주황 꺾쇠로(2026-12-27 — 쪽마다 「—」를 고쳐 달라고 하셔서 한 번에)
         if e.get('type') != 'text' or ARW not in str(e.get('html')): out.append(e); continue
         F = ImageFont.truetype(os.path.join(HERE, '../../.claude/skills/bookforge/assets/fonts/Pretendard-ExtraBold.ttf'), e['fs']); a, b = [q.strip() for q in e['html'].split(ARW)]
         w = round(F.getlength(re.sub(r'<[^>]+>', '', a)) * .99) + 6; aw, ah = round(e['fs'] * 2.05), round(e['fs'] * 1.104); st = e.get('step'); k = dict(step=st) if st else {}
+        if e.get('align') == 'center': wb = F.getlength(re.sub(r'<[^>]+>', '', b)) * .99 + 12; x0 = e['x'] + (e['w'] - w - aw - 30 - wb) / 2; e = dict(e, x=round(x0, 1), w=round(w + aw + 30 + wb + 24, 1), align='left')      # 가운데 글: 화살표까지 한 덩어리로 가운데에
         out += [dict(e, html=a, w=w + 12), dict(id=e['id'] + 'a', type='image', x=e['x'] + w + 8, y=e['y'] + (e['h'] - ah) / 2, w=aw, h=ah, src='media/firstin-s-arrow-a.svg', fit='fill', radius=0, anim='left', delay=round(e.get('delay', 0) + .35, 2), rd=0, **k), dict(e, html=b, x=e['x'] + w + aw + 30, w=e['w'] - w - aw - 30, id=e['id'] + 'b', delay=round(e.get('delay', 0) + .5, 2))]
     return out
 def iso(name, x, y, w, h, **k): return dict(img('s-key-say.webp', x, y, w, h, **k), src='media/iso/' + name)
@@ -1334,7 +1336,7 @@ for k, (a, n, col) in enumerate(SEG):
     x += w; acc += n
 for t_ in (0, 30, 56, 66, 116):
     els.append(T(96 + 1728 * t_ / 120. - (0 if t_ == 0 else 60), 848, 120, 36, '%d분' % t_, 24, '#A9B7D0', 700, 'left' if t_ == 0 else 'center', anim='fade', delay=round(2.3 + t_ / 120. * 2.4, 2)))
-els.append(T(96, 926, 1728, 56, '3부가 본론 — ' + HL('한 화재 현장') + '을 출동부터 지휘권 이양까지 끝까지 따라갑니다', 36, '#FFFFFF', 800, 'center', ls=-0.02, anim='chars', delay=4.6))
+els.append(T(96, 926, 1728, 56, '3부가 본론' + ARW + HL('한 화재 현장') + '을 출동부터 지휘권 이양까지 끝까지 따라갑니다', 36, '#FFFFFF', 800, 'center', ls=-0.02, anim='chars', delay=4.6))
 SL.append(slide('agenda', els, '[시간] 2분 · 클릭 없음(장이 열리면 그림 카드 여섯 장이 차례로 넘어오고, 아래 띠가 120분을 길이로 채운다 — 약 6초)\n도입 5분 + 1부 12분 + 2부 13분 + 3부 앞 26분 + 쉬는 시간 10분 + 3부 뒤 50분 + 정리 4분 = 120분.\n쉬는 시간 10분은 교육 운영에 맞춰 넣은 가정이다 — 필요 없으면 이 줄과 쉬는 시간 장을 빼고 3부 시간을 늘린다.\n"3부가 오늘의 본론입니다. 한 현장을 처음부터 끝까지 따라갑니다."', '2분', '도입'))
 
 # ── 1부 평가 방법 ──
@@ -1436,12 +1438,12 @@ SL.append(slide('time30', els, '[시간] 2분 · 클릭 5번\n위쪽 입체 띠:
 
 els = lhead('1부 평가 방법', '가상 재난 현장에서, 무전으로 평가받는다', 'cmd', city=True)
 # 2026-12-27 사용자 요청: 글을 줄이고 미니어처로(추첨 = 운영매뉴얼 예시 다섯 곳 · 관찰 = 지휘관의 화면 · 무전이 칸막이 너머 평가관에게 · 돌발 = 전기차 화재), 「평가관」 칸은 3쪽과 겹쳐 뺌, 핵심 = 큰 무전기. 그림 = town/how3d.py
-M9 = os.path.join(HERE, '../../taestep/media/'); CY = [236, 450, 664]; from PIL import Image as _I; _r = _I.open(M9 + 'firstin-s-how-radio-a.webp'); RD9 = _r.height / _r.width
+M9 = os.path.join(HERE, '../../taestep/media/'); CY = [236, 450, 704]; CH9 = [204, 244, 166]; from PIL import Image as _I; _r = _I.open(M9 + 'firstin-s-how-radio-a.webp'); RD9 = _r.height / _r.width
 for k, (a, key) in enumerate((('가상환경 추첨', '5곳 중 1곳'), ('관찰 방식', '화면 + 무전'), ('돌발 상황', '지휘 중 갑자기'))):
     y, hot = CY[k], k == 2; kw = dict(step=k + 1, anim='rise')
-    els += [S(96, y, 760, 204, ORL if hot else CARD, shape='round', radius=14, stroke=OR if hot else LINE, sw=3 if hot else 2, **kw), S(96, y, 10, 204, OR if hot else INK, shape='rect', radius=0, **kw),
+    els += [S(96, y, 760, CH9[k], ORL if hot else CARD, shape='round', radius=14, stroke=OR if hot else LINE, sw=3 if hot else 2, **kw), S(96, y, 10, CH9[k], OR if hot else INK, shape='rect', radius=0, **kw),
             S(120, y + 12, 42, 42, OR if hot else INK, '%d' % (k + 1), 26, '#FFFFFF', shape='ellipse', radius=21, step=k + 1, anim='pop', delay=.15),
-            T(176, y + 10, 300, 46, a, 31, OR if hot else INK, 800, **kw), S(372 if hot else 620, y + 11, 218, 44, OR if hot else TEAL, key, 27, '#FFFFFF', radius=22, step=k + 1, anim='pop', delay=.3)]
+            T(176, y + 10, 300, 46, a, 31, OR if hot else INK, 800, **kw), S((620, 118, 372)[k], y + (11, 66, 11)[k], 218, 44, OR if hot else TEAL, key, 27, '#FFFFFF', radius=22, step=k + 1, anim='pop', delay=.3)]
 PL9 = [('sing', '노래방', 116, 105), ('gosi', '고시원', 85, 105), ('site', '공사장', 79, 105), ('villa', '빌라', 103, 105), ('apt', '아파트', 66, 105)]
 for k, (n, lab, w, h) in enumerate(PL9):
     cx, by = 186 + k * 146, CY[0] + 170; won = n == 'villa'
@@ -1450,13 +1452,12 @@ for k, (n, lab, w, h) in enumerate(PL9):
 for q, k in enumerate((0, 1, 2, 3, 4, 0, 1, 2)):      # 추첨: 테두리가 한 칸씩 돌다가 빌라에서 멈춘다
     els.append(tidy(S(118 + k * 146, CY[0] + 60, 136, 140, 'rgba(255,255,255,.10)', shape='round', radius=12, stroke='#FFFFFF', sw=4, step=1), 0, 0, 0, 0, 0, 0, .10, .08, True, delay=round(1.0 + .02 * q * q + .05 * q, 2)))
 y = CY[1]
-els += [img('s-key-say.webp', 122, y + 60, 180, 144, step=2, anim='rise', delay=.3), img('s-wave.svg', 300, y + 78, 66, 88, step=2, anim='fade', delay=.6),
-        T(372, y + 70, 150, 44, '화면 ' + '<b style="color:%s">→</b>' % OR, 28, INK, 800, step=2, anim='left', delay=.6), T(372, y + 114, 150, 44, '무전 ' + '<b style="color:%s">→</b>' % OR, 28, INK, 800, step=2, anim='left', delay=.75),
-        S(530, y + 64, 12, 128, '#8FA6C6', shape='rect', radius=3, step=2, anim='drop', delay=.9), T(330, y + 162, 196, 34, '얼굴은 안 보임', 24, SUB, 700, 'right', step=2, anim='fade', delay=1.1),
-        dict(img('s-how-judges-a.webp', 556, y + 60, 288, 138, step=2, anim='left', delay=1.0, fit='cover'), radius=10)]      # 평가관실 = 50쪽 평가실의 그 방(2026-12-27 사용자 요청)
+RM9 = _I.open(M9 + 'firstin-s-how-room-a.webp'); RW9 = 236 * RM9.width / RM9.height; RX9 = 848 - RW9      # 기동복 평가자(화면을 보며 무전)와 평가관실이 한 장에(2026-12-27 사용자 요청 — 방화복 지휘관 · 오려 낸 평가관실을 바꿈). 그림 = cut/r44_evalcard.py
+els += [img('s-how-room-a.webp', RX9, y + 4, RW9, 236, step=2, anim='left', delay=.4), T(118, y + 124, 226, 76, '얼굴은<br>안 보인다', 28, INK, 800, lh=1.3, step=2, anim='fade', delay=.9),
+        S(RX9 + RW9 * .27 - 66, y + 201, 132, 36, 'rgba(10,17,38,.92)', '평가자', 25, '#FFFFFF', radius=18, step=2, anim='pop', delay=.9), S(RX9 + RW9 * .74 - 80, y + 201, 160, 36, 'rgba(10,17,38,.92)', '평가관 3명', 25, '#FFFFFF', radius=18, step=2, anim='pop', delay=1.1)]
 y = CY[2]
-els += [iso('fig-cmdr-point-l.webp', 132, y + 64, 128, 132, step=3, anim='rise', delay=.3), T(280, y + 100, 200, 80, '절차대로<br>지휘하다', 25, SUB, 800, step=3, anim='fade', delay=.4), T(520, y + 84, 70, 90, '!', 78, OR, 800, 'center', lh=1.1, step=3, anim='pop', delay=.9),
-        img('s-evcard-a.webp', 604, y + 3, 230, 197.8, step=3, anim='fade', delay=1.1)]      # 차 · 불길 · 연기를 한 장으로(cut/r41_evcard.py)
+els += [iso('fig-cmdr-point-l.webp', 132, y + 54, 106, 109.3, step=3, anim='rise', delay=.3), T(262, y + 76, 200, 80, '절차대로<br>지휘하다', 25, SUB, 800, step=3, anim='fade', delay=.4), T(520, y + 60, 70, 90, '!', 78, OR, 800, 'center', lh=1.1, step=3, anim='pop', delay=.9),
+        img('s-evcard-a.webp', 646, y + 2, 188, 161.7, step=3, anim='fade', delay=1.1)]      # 차 · 불길 · 연기를 한 장으로(cut/r41_evcard.py)
 TAGS = [ftag(66, 18, '추첨된 가상 재난환경', '#3A4A63', w=310, step=1, delay=2.4), ftag(69.7, 72.5, '무전으로 말한다', w=250, step=2, delay=.3), ftag(65.2, 42, '돌발 위기 상황', OR, w=240, side='l', step=3, delay=.3)]
 for t in TAGS: els += t
 els.append(lband('말 없는 판단은 안 보인다<br>무전으로 말해야 점수다', 4, 886, h=110))
@@ -2055,7 +2056,7 @@ for _s in SL:
         for _ in range(40): lo, hi = ((lo + hi) / 2, hi) if _op.deg((lo + hi) / 2) < g else (lo, (lo + hi) / 2)
         return round(lo, 3)
     ORBT = [_inv(10 * q) for q in range(37)]
-    _s['els'] += [img('v-orbit-g.jpg', 0, 0, 1920, 1080, vsrc='media/firstin-v-orbit-g.mp4', orbit=ORBT, orbitPack='media/firstin-orbit-g.bin', loop=False, step=2, exit=3, anim='zoom', dur=.7), S(60, 56, 660, 78, 'rgba(10,17,38,.92)', '방면 지정 — 드론으로 한 바퀴', 36, '#FFFFFF', radius=10, rd='t', step=2, exit=3, anim='wipe', delay=.5), S(60, 56, 10, 78, OR, shape='rect', radius=0, step=2, exit=3, anim='fade', delay=.5)]
+    _s['els'] += [img('v-orbit-g.jpg', 0, 0, 1920, 1080, vsrc='media/firstin-v-orbit-g.mp4', orbit=ORBT, orbitPack='media/firstin-orbit-g.bin', orbitFine='media/firstin-orbit-h.bin', loop=False, step=2, exit=3, anim='zoom', dur=.7), S(60, 56, 660, 78, 'rgba(10,17,38,.92)', '방면 지정 — 드론으로 한 바퀴', 36, '#FFFFFF', radius=10, rd='t', step=2, exit=3, anim='wipe', delay=.5), S(60, 56, 10, 78, OR, shape='rect', radius=0, step=2, exit=3, anim='fade', delay=.5)]
 ids = [s['id'] for s in SL]
 assert len(ids) == len(set(ids)), 'dup slide id'
 # 깨진 뒷모습 조각과 등판 「119」만 있던 상황실 그림을 고친 판으로(2026-12-26 사용자 요청, tools/iso-ref/clean.py · evalback.py) — 판 비율 · 발 자리가 같아 주소만 바꾼다

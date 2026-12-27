@@ -69,7 +69,7 @@ else:
     dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); gx, gy = np.meshgrid(np.arange(1440, dtype=np.float32), np.arange(810, dtype=np.float32)); path = lambda q: '%s/orb_%04d.jpg' % (D, q)
     import puff; CB = os.environ.get('CLEANDIR')      # 연기 없이 다시 그린 네모 + 깊이(town.py CLEAN=1 CROP=1)
     def raw(q):
-        a = cv2.imread(path(q))
+        q = int(q); a = cv2.imread(path(q))
         if not CB: return a, None, None
         c = '%s/orb_%04d' % (CB, q); j = json.load(open(c + '.json')); return puff.merge(a, cv2.imread(c + '.jpg'), j['border']), np.load(c + '.npz')['z'].astype(np.float32), j
     VIC = cv2.imread(M + 'iso/fig-victim.png', -1).astype(np.float32); VIC[..., :3] *= np.linspace(.80, .96, VIC.shape[0])[:, None, None] * np.float32([.86, .90, 1.0]); VIC[..., :3] *= VIC[..., 3:] / 255
@@ -90,9 +90,10 @@ else:
         for z_, col_ in ((zone(-1.957, -1.76, 10.05, 11.40), fr), (zone(-3.4, -3.045), np.float32([44, 31, 34])), (zone(-3.0, -1.966), np.float32([27, 40, 60]))): w1 = z_ * near; a = a * (1 - w1) + col_ * w1
         kx = .50 + .50 * fc; th = 2.2 * math.sin(q / R * 2 * math.pi * 1.1); V2 = cv2.GaussianBlur(VIC, (0, 0), .40 / s_); A_ = cv2.getRotationMatrix2D((250., 660.), th, 1.); A_ = np.vstack([A_, [0, 0, 1]]); B_ = np.array([[s_ * kx, 0, x - 250 * s_ * kx], [0, s_, y - 672 * s_]]); w_ = cv2.warpAffine(V2, B_ @ A_, (W, H), flags=cv2.INTER_LINEAR) * al; return (a * (1 - w_[..., 3:] / 255) + w_[..., :3]).clip(0, 255).astype(np.uint8)
     def frame(q):      # 느린 구간에서 건너뛴 장은 앞뒤 장의 움직임을 재서 한가운데 장면을 만든다. 연기는 그 뒤에 입체로 얹는다
-        if os.path.exists(path(q)): a, z, j = raw(q)
+        o_ = .5 if q % 1 else 1; r_ = lambda v: raw(int(round(v)))      # 반 칸(q.5) = 모서리처럼 빨리 도는 곳을 더 촘촘히(끌어 돌리기 · FINE)
+        if q % 1 == 0 and os.path.exists(path(int(q))): a, z, j = r_(q)
         else:
-            (u, zu, ju), (v, zv, jv) = raw(q - 1), raw(q + 1); g = [cv2.cvtColor(z, cv2.COLOR_BGR2GRAY) for z in (u, v)]; f0, f1 = dis.calc(g[0], g[1], None), dis.calc(g[1], g[0], None)
+            (u, zu, ju), (v, zv, jv) = r_(q - o_), r_(q + o_); g = [cv2.cvtColor(z, cv2.COLOR_BGR2GRAY) for z in (u, v)]; f0, f1 = dis.calc(g[0], g[1], None), dis.calc(g[1], g[0], None)
             a = cv2.addWeighted(cv2.remap(u, gx - f0[..., 0] / 2, gy - f0[..., 1] / 2, 1, borderMode=cv2.BORDER_REPLICATE), .5, cv2.remap(v, gx - f1[..., 0] / 2, gy - f1[..., 1] / 2, 1, borderMode=cv2.BORDER_REPLICATE), .5, 0)
             if CB:
                 z = np.minimum(cv2.remap(zu, gx - f0[..., 0] / 2, gy - f0[..., 1] / 2, 0, borderMode=cv2.BORDER_REPLICATE), cv2.remap(zv, gx - f1[..., 0] / 2, gy - f1[..., 1] / 2, 0, borderMode=cv2.BORDER_REPLICATE)); Q_ = (np.array(ju['rot']) + np.array(jv['rot'])) / 2; Q_, _r = np.linalg.qr(Q_); Q_ = Q_ * np.sign(np.diag(_r)); j = dict(loc=(np.array(ju['loc']) + np.array(jv['loc'])) / 2, rot=Q_, lens=ju['lens'])
@@ -116,8 +117,10 @@ else:
     # 끌어 돌려 보기용 장면 묶음(DRAG=1, 2026-12-27 사용자 요청): 2.5도마다 한 장, 확대 창 없이 · 네 방면을 모두 켠 나침반 → orbit_pack.py 가 한 파일로 묶는다
     DRAG = os.environ.get('DRAG'); QS = list(range(int(os.environ.get('FROM', 0)), min(n, int(os.environ.get('UPTO', n)))))
     if DRAG: k_, m_ = map(int, DRAG.split('/')); QS = [min(range(n), key=lambda q: abs(DEG[q] - 2.5 * v)) for v in range(144)][k_::m_]
+    if DRAG and os.environ.get('FINE'):      # 0.5도 간격(2026-12-27 사용자 요청 「손으로 돌릴 때 더 매끄럽게」) → orbit_video.py 가 짧은 영상 묶음으로
+        ok = lambda q: os.path.exists(path(q)); cd = [float(q) for q in range(n)] + [q + .5 for q in range(n - 1) if ok(q) and ok(q + 1)]; dg = lambda q: orbpath.deg(q / R); cd.sort(); av = np.array([dg(q) for q in cd]); QS = sorted({cd[int(np.abs(av - v / 2).argmin())] for v in range(720)})[k_::m_]
     for q in QS:
-        t = q / R; g0 = DEG[q]; im = frame(q); L = Image.new('RGBA', im.size); i = sum(t >= c for c in CH) - 1; cur = K[i % 4]; seen = K if DRAG else K[:min(4, i + 1)]
+        q = int(q) if q % 1 == 0 else q; t = q / R; g0 = DEG[q] if q % 1 == 0 else orbpath.deg(t); im = frame(q); L = Image.new('RGBA', im.size); i = sum(t >= c for c in CH) - 1; cur = K[i % 4]; seen = K if DRAG else K[:min(4, i + 1)]
         for j in range(5):      # 방면 글자: 그 면에 붙어 함께 돌고, 비스듬해지면 옅어진다
             if (j == 4 if DRAG else t < CH[j] or (j == 0 and i > 1)): continue
             c = K[j % 4]; nrm = dict(A=(0, -1), B=(-1, 0), C=(0, 1), D=(1, 0))[c]; p = FACE[c]; v = cam(q)[:2] - np.array(p[:2]); fc = (v @ np.array(nrm)) / np.linalg.norm(v); a = ease((fc - .30) / .35) * ease((t - CH[j]) / .4 if j and not DRAG else 1)
@@ -136,6 +139,7 @@ else:
         ph = math.radians(-90 - g0); dx, dy = X + 142 * math.cos(ph), Y - 142 * math.sin(ph); a0 = math.degrees(math.atan2(Y - dy, X - dx)); fan = Image.new('RGBA', im.size); ImageDraw.Draw(fan).pieslice((dx - 120, dy - 120, dx + 120, dy + 120), a0 - 27, a0 + 27, fill=(255, 196, 120, 90)); L = Image.alpha_composite(L, fan); d = ImageDraw.Draw(L)
         d.arc((X - 164, Y - 164, X + 164, Y + 164), 90, 90 + (359.9 if DRAG else max(.1, g0)), fill=(255, 164, 92, 255), width=6)
         d.ellipse((dx - 15, dy - 15, dx + 15, dy + 15), fill=(255, 255, 255, 255)); d.ellipse((dx - 9, dy - 9, dx + 9, dy + 9), fill=(255, 106, 26, 255)); d.text((X, Y - 206), '드론 위치', font=F(28, 'Bold'), fill=(255, 255, 255, 255), anchor='mm', stroke_width=3, stroke_fill=(10, 17, 38, 220))
+        if DRAG and os.environ.get('FINE'): Image.alpha_composite(im, L).convert('RGB').resize((1600, 900), Image.LANCZOS).save('%s/d%07.2f.jpg' % (T, g0), quality=96, subsampling=0); continue
         if DRAG: Image.alpha_composite(im, L).convert('RGB').resize((1600, 900), Image.LANCZOS).save('%s/d%07.2f.webp' % (T, g0), quality=66, method=6); continue
         write(inset(Image.alpha_composite(im, L), q, g0))
     if 'UPTO' in os.environ or DRAG: sys.exit()
