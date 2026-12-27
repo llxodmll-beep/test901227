@@ -11,7 +11,7 @@ from lib import Deck, ROOT, NAVY, INK, MUT, LINE, ORG, PALE, WHITE
 M = "media/iso/"
 PAGES = "https://llxodmll-beep.github.io/test901227/taestep/"
 TITLE = "소방 레퍼런스 (입체 미니어처 그림체) — 차량 · 인물 · 건물 · 드론 · 장면"  # 파일 이름은 그대로 둔다(구급 구역을 더했지만 이름을 바꾸면 주소가 바뀜)
-D = Deck(0, TITLE, "이 그림체로 그릴 때의 기준 — 고정 문장 · 알아보는 포인트 · 6컷 장면", "소방 레퍼런스 · 입체 미니어처 그림체")
+D = Deck(0, TITLE, "이 그림체로 그릴 때의 기준 — 고정 문장 · 알아보는 포인트 · 6컷 장면", "소방 레퍼런스 · 입체 미니어처 그림체", name="소방 그림 — 입체 미니어처 그림체")      # 목록 이름(2026-12-27 사용자 지시)
 TEAL = "#0E9AA8"; GRN = "#2E7D4F"; RED = "#C8372D"; GRAY = "#6B7688"
 
 def code(p, x, y, w, h, txt, fs=24, lh=1.35, **kw):
@@ -222,8 +222,8 @@ def waitgrid(sid, kicker, title, lst, band, notes, cols=4):
 # ═════════ 1 표지 ═════════
 @D.add
 def s_cover(n, total):
-    els = [D.T("cv-k", 110, 250, 760, 44, "소방 레퍼런스 · 그림체 판", fs=28, color=ORG, weight=800, anim="rise"),
-           D.T("cv-t", 110, 306, 820, 250, "입체 미니어처로 그리는<br>소방 현장", fs=84, color=NAVY, weight=800, lh=1.16, anim="blur", dur=0.8, delay=0.15),
+    els = [D.T("cv-k", 110, 250, 760, 44, "레퍼런스 · 소방 그림", fs=28, color=ORG, weight=800, anim="rise"),
+           D.T("cv-t", 110, 306, 820, 250, "입체 미니어처<br>그림체", fs=84, color=NAVY, weight=800, lh=1.16, anim="blur", dur=0.8, delay=0.15),
            D.T("cv-s", 110, 590, 720, 130, "차량 · 인물 · 건물 · 드론 · 구급 · 장면<br>— 같은 그림체로 이어 그리는 기준", fs=32, color=INK, weight=600, lh=1.4, anim="rise", delay=0.4),
            D.S("cv-l", 110, 748, 90, 6, ORG, shape="rect", radius=0, anim="wipe", delay=0.6),
            D.T("cv-o", 110, 772, 760, 40, "인천소방학교 지휘역량강화센터 지휘역량팀", fs=24, color=INK, weight=700, anim="fade", delay=0.7)]

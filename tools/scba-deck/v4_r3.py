@@ -39,7 +39,32 @@ def p1(s):
     el(s, 's0011').update(delay=1.75); el(s, 's0012').update(delay=1.8)
     note(s, 1, '아래 한 줄 정보를 숫자 세 칸(교육생 약 80명 · 교육 시간 120분 · 착용 실습 2인 1조)으로, 가는 선이 먼저 그어지고 숫자가 굴러서 멈춤. 문구 · 수치는 그대로(「교육 시간」 꼬리표만 더함)')
 
-FN = {1: p1}
+def p2(s):
+    # 수상 묶음을 한 판(상자)에 담고, 인물 사진과 바탕의 경계를 흐리게, 경력 줄은 선이 그어지는 속도에 맞춰 점 · 글이 차례로
+    drop(s, 'r3-2*')
+    i = next(j for j, e in enumerate(s['els']) if e['id'] == 's2-portrait') + 1
+    N = 24; W = 10                                        # 엔진의 채움은 단색만 받으므로 얇은 띠 24개로 경계를 흐린다
+    s['els'][i:i] = [R(f'r3-2f{k}', 650 - (N - k) * W, 0, W + 1, 1080, 'rgba(23,24,26,%.3f)' % (((k + 1) / N) ** 1.6), anim='none', step=0) for k in range(N)]
+    i = next(j for j, e in enumerate(s['els']) if e['id'] == 's2-award-photo')
+    s['els'][i:i] = [R('r3-2p', 744, 298, 1132, 278, '#1F2023', step=1, dur=0.7, delay=0), R('r3-2pb', 744, 298, 4, 278, AMB, step=1, anim='fade', delay=0.45)]
+    el(s, 's2-award-photo').update(delay=0.15, dur=0.8)
+    seq = ['s2-award-date', 's2-award-title', 's2-award-city', 's2-award-rule', 's2-ai-title', 's2-ai-sub', 's2-ai-sep', 's2-drone-title', 's2-drone-sub']
+    for k, i in enumerate(seq):
+        e = el(s, i); e['delay'] = round(0.3 + k * 0.07, 2)
+        if e['anim'] == 'swingr': e['anim'] = 'wipe' if e['type'] == 'shape' else 'rise'
+    el(s, 's2-career-line').update(anim='fade', delay=0); el(s, 's2-career-prog').update(delay=0.2, dur=2.4)
+    for k in range(7):
+        t = round(0.3 + k * 0.36, 2)
+        el(s, f's2-career-dot-{k}').update(anim='pop', delay=t)
+        el(s, f's2-career-tick-{k}').update(anim='fade', delay=round(t + 0.05, 2))
+        el(s, f's2-career-date-{k}').update(anim='rise', delay=round(t + 0.1, 2))
+        el(s, f's2-career-role-{k}').update(anim='rise', delay=round(t + 0.17, 2))
+    el(s, 's2-career-now').update(anim='rise', delay=round(0.3 + 6 * 0.36 + 0.25, 2))
+    el(s, 's2-lic-rule').update(anim='wipe', delay=0, dur=0.7); el(s, 's2-lic-label').update(anim='rise', delay=0.15)
+    for k in range(3): el(s, f's2-lic-b{k}').update(anim='rise', delay=round(0.25 + k * 0.1, 2))
+    note(s, 2, '수상 묶음을 한 판(어두운 상자 + 호박색 세로 줄)에 담음, 인물 사진과 바탕 경계를 흐리게, 경력 줄은 선이 그어지는 속도에 맞춰 점 · 연도 · 직책이 차례로(3D 회전 등장 → 떠오르기). 문구 · 클릭 3번 그대로')
+
+FN = {1: p1, 2: p2}
 def main():
     d = json.load(open(V4, encoding='utf-8'))
     for a in sys.argv[1:]:

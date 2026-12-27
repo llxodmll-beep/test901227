@@ -15,7 +15,7 @@
  "footer": "실기평가표 해설",
  "folder": "I.C.T.C 교육안",
  "created": "2026-12-24T00:00:00.000Z",
- "modified": "2026-12-27T22:36:20.000Z",
+ "modified": "2026-12-27T22:40:57.000Z",
  "slides": [
   {
    "id": "opening",
@@ -987,7 +987,7 @@
      "y": 304,
      "w": 800,
      "h": 280,
-     "src": "media/firstin-v-judges.jpg",
+     "src": "media/firstin-v-judges2.jpg",
      "fit": "cover",
      "px": 50,
      "py": 0,
@@ -995,7 +995,7 @@
      "mask": "none",
      "radius": 0,
      "anim": "fade",
-     "vsrc": "media/firstin-v-judges.mp4",
+     "vsrc": "media/firstin-v-judges2.mp4",
      "delay": 0.5,
      "alt": "평가관 3명이 나란히 앉아 화재 현장 화면 3개를 보며 평가표를 적는다."
     },

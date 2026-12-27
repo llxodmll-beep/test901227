@@ -1301,7 +1301,7 @@ SL.append(slide('ask', bleed('cmd', (56, 32, 884, 1016)) + head('도입', '평�
     # 그림 속의 나
     *tagat(1338, 800, '선착대장', TEAL, clamp=False, delay=.6),
     # 평가관 세 명 — 평가실 그림(49쪽)의 그 세 사람, 모니터에는 오른쪽 현장이 실제로 움직인다(2026-12-27 사용자 요청 "극대화해서", cut/r25_judges.py)
-    dict(img('v-judges.jpg', 96, 304, 800, 280, fit='cover', vsrc='media/firstin-v-judges.mp4', anim='fade', delay=.5), px=50, py=0),
+    dict(img('v-judges2.jpg', 96, 304, 800, 280, fit='cover', vsrc='media/firstin-v-judges2.mp4', anim='fade', delay=.5), px=50, py=0),
     img('s-judges-low.jpg', 96, 584, 800, 272, fit='fill', anim='fade', delay=.5, exit=1),
     S(96, 304, 800, 552, 'transparent', shape='rect', radius=0, stroke='#5B78A8', sw=2, anim='fade', delay=.6, exit=1),
     S(96, 304, 800, 280, 'transparent', shape='rect', radius=0, stroke='#5B78A8', sw=2, anim='fade', step=1),
