@@ -29,7 +29,8 @@ const ICTCYear=(()=>{
     const mo=Array.from({length:12},(_,i)=>`<span style="left:${M.pos(Date.UTC(M.year,i,1)).toFixed(3)}%">${i+1}<i>월</i></span>`).join('');
     const band=M.W.map((w,i)=>w.k==='off'||w.k==='prep'?`<i class="${w.k}" style="left:${(i/M.W.length*100).toFixed(3)}%;width:${(100/M.W.length).toFixed(3)}%"></i>`:'').join('');
     const nw=nowWeek();
-    return `<section class="card yc${shown||still()?'':' play'}" id="year"><div class="yh"><h2>${M.year}년 한눈에 <small>교육이 평가로 이어지는 흐름</small></h2><div class="yt2"><button class="btn sm" data-yr="play" aria-pressed="false">1년 재생</button><button class="btn sm" data-yr="now"${nw<0?' hidden':''}>이번 주</button></div></div>
+    return `<section class="card yc${shown||still()?'':' play'}" id="year"><div class="yh"><h2>${M.year}년 한눈에 <small>교육이 평가로 이어지는 흐름</small></h2><div class="yt2"><button class="btn sm" data-yr="play" aria-pressed="false">1년 재생</button><button class="btn sm" data-yr="now"${nw<0?' hidden':''}>이번 주</button></div></div>${pl.weeks&&pl.weeks.length?'':'<p class="note">휴일 · 준비 기간과 이론 · 실습 구분은 「센터 교육일정 2027 (가져오기)」 파일이나 운영계획 한글 파일을 자료에 넣으면 함께 나옵니다.</p>'}
+      ${flow()}
       <div class="yo" id="yOut" aria-live="polite"></div>
       <div class="yw"><div class="yg yn"><div class="yl"><b>주별 교육 인원</b><small>가장 많은 주 ${M.max}명</small></div><div class="yr">${M.W.map((w,i)=>`<i style="left:${(i/M.W.length*100).toFixed(3)}%;width:${(100/M.W.length).toFixed(3)}%;--h:${(w.n/M.max*100).toFixed(1)}%;--d:${i*24}ms"${w.n===M.max?' class="mx"':''}></i>`).join('')}</div></div>
         <div class="yg ym"><div class="yl"></div><div class="yr">${mo}</div></div>
@@ -37,6 +38,24 @@ const ICTCYear=(()=>{
         <div class="yg yf"><div class="yl"><b>휴일 · 준비</b></div><div class="yr">${band}</div></div>
         <div class="yx"><div class="yl"></div><div class="yr" id="yRail" role="slider" tabindex="0" aria-label="보는 주" aria-valuemin="1" aria-valuemax="${M.W.length}">${nw>=0?`<span class="ynow" style="left:${((nw+.5)/M.W.length*100).toFixed(3)}%"></span>`:''}<span class="yp" id="yP"><em></em></span></div></div></div>
       <div class="yk"><span><i class="th"></i>이론</span><span><i class="pr"></i>실습</span><span><i class="sp"></i>특성화 과정</span><span><i class="ex"></i>인증평가</span><span>그래프를 끌면 그 주의 내용이 나오고, 막대를 누르면 이어지는 길이 나옵니다</span></div></section>`}
+  /* 휴대전화(760px 이하): 가로 1년을 좁은 폭에 욱여넣지 않고 위 → 아래로 흐르게 한다. 겹치는 기수만 옆 칸으로 나뉜다 */
+  function flow(){const W=M.W,nw=nowWeek(),R=[];let mon='',line=1;const show=W.map(w=>w.on.length>0||w.t.length>0);const at=W.map((w,i)=>{const m=iso(Math.max(w.a,Date.UTC(M.year,0,1))).slice(5,7);if(m!==mon){mon=m;R.push([line++,m])}return show[i]?line++:line});
+    const span=x=>{const i=W.findIndex(w=>w.b>x.a);let j=i;while(j+1<W.length&&W[j+1].a<x.b)j++;return [i,j]};
+    const L=M.I.slice().sort((a,b)=>a.a-b.a);let cl=[],end=0;const lay=()=>{const n=Math.max(0,...cl.map(x=>x.vl))+1;cl.forEach(x=>x.vn=n);cl=[]};
+    for(const x of L){if(cl.length&&x.a>=end)lay();const used=cl.filter(c=>c.b>x.a).map(c=>c.vl);let v=0;while(used.includes(v))v++;x.vl=v;cl.push(x);end=Math.max(cl.length>1?end:0,x.b)}lay();
+    const busy=new Set();const cards=L.map(x=>{const [i,j]=span(x);for(let k=i;k<=j;k++)busy.add(k);const w=12/x.vn,pos=`grid-row:${at[i]}/${at[j]+1};grid-column:${2+x.vl*w}/span ${w}`;
+      if(x.kind==='exam')return `<button class="vc ex" data-yr="sel" data-v="${x.i}" style="${pos}"><span><b>인증평가 제${x.no}회${x.target?` (${esc(x.target)})`:''}</b><small>${md(x.s)} ~ ${md(x.e)}${x.n?` · ${esc(x.n)}명`:''}</small></span></button>`;
+      const nm=x.kind==='special'?`드론활용 지휘 전술 ${x.no}기`:`${esc(x.course.replace(/\s*양성반$/,''))}(${esc(x.target)}) ${x.no}기`,two=x.seg.length>1;
+      return `<button class="vc ${x.kind==='special'?'sp':'ed'}" data-yr="sel" data-v="${x.i}" style="${pos}">${x.seg.map((s,k)=>`<span class="${s.n==='이론'?'th':'pr'}">${k?'':`<b>${nm}</b>`}<small>${two?(x.vn>1?(k?`${s.n} · ${x.n}명`:s.n):`${s.n} ${md(iso(s.a))} ~ ${md(iso(s.b-DAY))}${k?` · ${x.n}명`:''}`):`${md(x.s)} ~ ${md(x.e)}${x.n?` · ${x.n}명`:''}`}</small></span>`).join('')}</button>`}).join('');
+    const ax=W.map((w,i)=>!show[i]?'':`<span class="vw${i===nw?' now':''}${busy.has(i)?'':' q'}" data-w="${i}" style="grid-row:${at[i]}">${md(w.s)}</span>${busy.has(i)?'':`<span class="vq" style="grid-row:${at[i]}">${esc(w.t.join(' · '))}</span>`}`).join('');
+    const mh=R.map(([r,m])=>`<b class="vm" id="yM${+m}" style="grid-row:${r}">${+m}월</b>`).join('');
+    const mx=R.map(([,m])=>{const g=W.filter(w=>iso(Math.max(w.a,Date.UTC(M.year,0,1))).slice(5,7)===m);return {m:+m,n:Math.max(0,...g.map(w=>w.n)),ex:g.some(w=>w.on.some(x=>x.kind==='exam'))}});
+    return `<div class="yv"><nav class="vn" aria-label="달로 가기">${mx.map(o=>`<button data-yr="mon" data-v="${o.m}" aria-label="${o.m}월로 가기"><i style="--h:${o.n/M.max}"></i><b>${o.m}</b><em${o.ex?' class="ex"':''}></em></button>`).join('')}</nav>
+      <div class="vk"><span><i class="ba"></i>교육 인원</span><span><i class="ex"></i>인증평가 있는 달</span></div>
+      <div class="vg">${mh}${ax}${cards}</div><div class="vs" id="yS" role="status" hidden></div></div>`}
+  const pathOf=x=>{const e=x.kind!=='exam'&&x.next>=0?M.by(x.next):null;if(x.kind==='exam'){const f=M.I.filter(c=>c.next===x.i);return [`인증평가 제${x.no}회${x.target?` (${x.target})`:''}`,f.length?`앞서 끝나는 교육 ${f.map(c=>c.no+'기').join(' · ')} (${f.reduce((p,c)=>p+num(c.n),0)}명)`:'']}
+    return [short(x),e?`${md(iso(x.b-DAY))} 마침 → ${Math.round((e.a-x.b)/DAY)}일 뒤 인증평가 제${e.no}회(${md(e.s)}) · 같은 대상의 다음 회차`:`${md(x.s)} ~ ${md(x.e)}`]};
+  const phone=()=>matchMedia('(max-width:760px)').matches;
   const steps=a=>`<ol class="ys">${a.map(([h,d,s,c])=>`<li class="${c||''}"><b>${esc(h)}</b><span>${d}</span>${s?`<small>${esc(s)}</small>`:''}</li>`).join('')}</ol>`;
   function out(){const o=Q('#yOut'),w=M.W[cur],x=sel>=0?M.by(sel):null;
     if(x&&x.kind!=='exam'){const e=x.next>=0?M.by(x.next):null,L=x.seg.map(s=>[s.n,`${md(iso(s.a))} ~ ${md(iso(s.b-DAY))}`,x.n?`${x.n}명`:'',s.n==='이론'?'th':'pr']);if(e)L.push([`인증평가 제${e.no}회`,`${md(e.s)} ~ ${md(e.e)}`,`교육을 마치고 ${Math.round((e.a-x.b)/DAY)}일 뒤 · 같은 대상의 다음 회차`,'ex']);
@@ -46,6 +65,7 @@ const ICTCYear=(()=>{
       o.innerHTML=`<div class="yw0"><b class="num">${w.w}<small>주차</small></b><span>${md(w.s)} ~ ${md(w.e)}</span></div>
         <div class="ye">${nm.length?nm.map(c=>{const s=c.seg&&c.seg.find(s=>s.a<w.b&&s.b>w.a);return `<button data-yr="sel" data-v="${c.i}" class="${c.kind==='exam'?'ex':c.kind==='special'?'sp':s&&s.n==='이론'?'th':'pr'}">${esc(short(c))}${s&&s.n!=='과정'&&s.n!=='교육'?` <em>${s.n}</em>`:''}</button>`}).join(''):`<span class="mut">${esc(w.t.join(' · ')||'잡힌 일정 없음')}</span>`}</div>
         <div class="yq"><span>이 주 교육 인원<b class="num">${w.n}<small>명</small></b></span><span>여기까지 마친 교육(계획)<b class="num">${w.done}<small>/ ${M.all}명</small></b><i style="--v:${M.all?w.done/M.all:0}"></i></span><span>다음 평가<b class="num">${nm.some(c=>c.kind==='exam')?'진행 중':nx?Math.ceil((nx.a-w.a)/DAY/7)+'<small>주 뒤</small>':'없음'}</b></span></div>`}
+    {const s=Q('#yS'),V=Q('.yv');V.classList.toggle('pick',!!x);s.hidden=!x;if(x){const [h,d]=pathOf(x);s.innerHTML=`<p><b>${esc(h)}</b><span>${esc(d)}</span></p><button class="btn sm" data-yr="all">닫기</button>`}V.querySelectorAll('.vc').forEach(e=>{const c=M.by(+e.dataset.v);const on=!!x&&(c.i===x.i||c.i===x.next||c.next===x.i);e.classList.toggle('on',on);e.setAttribute('aria-pressed',String(!!x&&c.i===x.i))})}
     const r=Q('#yRail'),p=Q('#yP');p.style.left=((cur+.5)/M.W.length*100)+'%';p.firstChild.textContent=w.w+'주';p.classList.toggle('fl',cur<2);p.classList.toggle('fr',cur>M.W.length-3);
     r.setAttribute('aria-valuenow',w.w);r.setAttribute('aria-valuetext',`${w.w}주차 ${md(w.s)} ~ ${md(w.e)} ${w.on.map(short).join(', ')||w.t.join(' ')}`);
     const hit=new Set(x?[x.i,x.next,...M.I.filter(c=>c.next===x.i).map(c=>c.i)]:w.on.map(c=>c.i));
@@ -55,7 +75,8 @@ const ICTCYear=(()=>{
   const stop=()=>{clearInterval(timer);timer=0;const b=box&&Q('[data-yr=play]');if(b){b.textContent='1년 재생';b.setAttribute('aria-pressed','false')}if(box)box.classList.remove('run')};
   function play(){if(timer){stop();out();return}sel=-1;if(cur>=M.W.length-1||cur===nowWeek())cur=0;const me=box,b=Q('[data-yr=play]');b.textContent='멈춤';b.setAttribute('aria-pressed','true');box.classList.add('run');if(box.getBoundingClientRect().bottom>innerHeight)box.scrollIntoView({block:'start',behavior:still()?'auto':'smooth'});Q('#yOut').setAttribute('aria-live','off');
     timer=setInterval(()=>{if(!me.isConnected){clearInterval(timer);timer=0;return}if(document.hidden)return;if(cur>=M.W.length-1){stop();Q('#yOut').setAttribute('aria-live','polite');out();return}cur++;out()},300);out()}
-  function bind(){box=document.getElementById('year');if(!box)return;shown=true;out();const r=Q('.yw'),rail=Q('#yRail');let down=false,mv=false,x0=0;
+  function bind(){box=document.getElementById('year');if(!box)return;shown=true;out();
+    if(box.classList.contains('play')&&phone()&&window.IntersectionObserver){const io=new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});box.querySelectorAll('.vc').forEach(e=>io.observe(e))}else box.querySelectorAll('.vc').forEach(e=>e.classList.add('in'));const r=Q('.yw'),rail=Q('#yRail');let down=false,mv=false,x0=0;
     const at=e=>{const q=rail.getBoundingClientRect();return Math.max(0,Math.min(M.W.length-1,Math.floor((e.clientX-q.left)/q.width*M.W.length)))};
     const to=i=>{if(i!==cur||sel>=0){cur=i;sel=-1;out()}};
     r.addEventListener('pointerdown',e=>{if(e.button)return;const q=rail.getBoundingClientRect();if(e.clientX<q.left-4)return;down=true;mv=false;x0=e.clientX;if(timer)stop()});
@@ -65,6 +86,6 @@ const ICTCYear=(()=>{
       cur=at(e);sel=near&&near[0]<=(e.pointerType==='touch'?9:1)?+near[1].dataset.y:-1;out()};
     r.addEventListener('pointerup',up);r.addEventListener('pointercancel',up);
     rail.addEventListener('keydown',e=>{const n=M.W.length-1,k={ArrowRight:cur+1,ArrowUp:cur+1,ArrowLeft:cur-1,ArrowDown:cur-1,PageDown:cur+4,PageUp:cur-4,Home:0,End:n}[e.key];if(k==null)return;e.preventDefault();if(timer)stop();sel=-1;cur=Math.max(0,Math.min(n,k));out()});
-    box.addEventListener('click',e=>{const b=e.target.closest('[data-yr]');if(!b)return;const k=b.dataset.yr;if(k==='play')return play();if(timer)stop();if(k==='now'){sel=-1;cur=Math.max(0,nowWeek())}else if(k==='all')sel=-1;else if(k==='sel')sel=+b.dataset.v;out();if(k!=='now')rail.focus({preventScroll:true})})}
+    box.addEventListener('click',e=>{const b=e.target.closest('[data-yr]');if(!b)return;const k=b.dataset.yr;if(k==='play')return play();if(timer)stop();const jump=e=>e&&e.scrollIntoView({block:'start',behavior:still()?'auto':'smooth'});if(k==='mon')return jump(document.getElementById('yM'+b.dataset.v));if(k==='now'){sel=-1;cur=Math.max(0,nowWeek());if(phone())jump(Q('.vw.now'))}else if(k==='all')sel=-1;else if(k==='sel')sel=sel===+b.dataset.v&&b.classList.contains('vc')?-1:+b.dataset.v;out();if(k!=='now'&&!phone())rail.focus({preventScroll:true})})}
   return{view,fresh:()=>{shown=false;sel=-1},model:pl=>model(pl)};
 })();
