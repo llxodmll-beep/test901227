@@ -82,3 +82,5 @@
 .jv-cm button:active, .jv-vo:active { background: #565655; scale: .95; transition-duration: .05s; } .jv #jv-mc:active { background: #C96A2A; color: #121314; scale: .92; transition-duration: .05s; }
 .jv-ai:active { scale: .97; transition-duration: .05s; }
 @media (prefers-reduced-motion: reduce) { .jv-dk a:active, .jv-it.dn img, .jv-it.dn span, .jv-op button:active, .jv-hp button:active, .jv-cm button:active, .jv-vo:active, .jv #jv-mc:active, .jv-ai:active { scale: none; } }
+/* 맨 앞 메뉴 이름 옆의 짧은 이름(2026-12-27 사용자 요청) — 전체 메뉴 판(menu.js .tsm-sn)과 같은 형식 */
+.jv-nm b i { margin-left: .2em; font-style: normal; font-size: .8em; font-weight: 700; letter-spacing: 0; color: #D0D0CC; }
