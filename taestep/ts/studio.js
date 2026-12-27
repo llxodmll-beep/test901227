@@ -138,6 +138,9 @@
   /* ---------- 오른쪽 칸: 내용 · 요소 · 배경 · 노트 ---------- */
   const HINT = { title: '*별표 사이* 는 강조색으로 나옵니다 · 화면의 글을 더블클릭해도 고칠 수 있습니다', meta: '한 줄에 하나 · "교수요원: 김태의" 처럼 쓰면 라벨과 값으로 나뉩니다', source: '예: 출처 · 소방청 통계연보(2025)' };
   const ROWS = { title: 2, subtitle: 2, body: 6, meta: 3, kicker: 1, k: 1, source: 1 };
+  let selWas = ''; // 오른쪽 칸이 보여 주는 요소(고른 것)
+  /* 그림 설명 글 칸(2026-12-27): 그림 요소와 「글 + 그림」 장이 함께 쓴다 */
+  const altUi = (at, o) => `<label class="f"><span>그림 설명 글 <small>화면에는 안 보이고, 소리로 읽어 줄 때 나옵니다</small></span><textarea ${at} rows="3" placeholder="예: 4층 창가에서 구조대상자가 손을 흔든다">${E(o.alt || '')}</textarea><small>그림이 알려 주는 내용을 한 문장으로 적습니다. 꾸밈 그림이면 비워 둡니다.</small></label>`;
   const ta = (key, val, rows, ph) => rows > 1 ? `<textarea data-k="${key}" rows="${rows}" placeholder="${E(ph || '')}">${E(val || '')}</textarea>` : `<input data-k="${key}" value="${E(val || '')}" placeholder="${E(ph || '')}">`;
   const range = (attr, label, v, min, max, step, unit) => `<label class="f"><span>${label} <small>${v}${unit || ''}</small></span><input type="range" ${attr} min="${min}" max="${max}" step="${step || 1}" value="${v}"></label>`;
   const cropUi = (attr, o) => range(`${attr}="zoom"`, '확대', Math.round((+o.zoom || 1) * 100), 100, 400, 5, '%') + `<div class="grid2">${range(`${attr}="px"`, '좌우 위치', o.px == null ? 50 : +o.px, 0, 100)}${range(`${attr}="py"`, '위아래 위치', o.py == null ? 50 : +o.py, 0, 100)}</div>`;
@@ -157,7 +160,7 @@
           if (L.build) h += `<label class="chk"><input type="checkbox" id="fBuild"${s.build !== false ? ' checked' : ''}> 클릭할 때마다 하나씩 등장</label>`;
         } else if (k === 'image') {
           const im = s.image || {};
-          h += `<div class="f"><span>그림</span><div class="pick"><div class="pick-pic" style="${im.src ? `background-image:url('${im.src.replace(/'/g, '%27')}')` : ''}"></div><div class="pick-btn"><button class="btn ghost" data-pick="image">그림 고르기</button>${im.src ? '<button class="btn ghost" data-clear="image">없애기</button>' : ''}</div></div><input data-img="caption" value="${E(im.caption || '')}" placeholder="그림 설명 (선택)"></div>${im.src ? '<div class="sub-h">그림 자르기</div>' + cropUi('data-imgn', im) : ''}`;
+          h += `<div class="f"><span>그림</span><div class="pick"><div class="pick-pic" style="${im.src ? `background-image:url('${im.src.replace(/'/g, '%27')}')` : ''}"></div><div class="pick-btn"><button class="btn ghost" data-pick="image">그림 고르기</button>${im.src ? '<button class="btn ghost" data-clear="image">없애기</button>' : ''}</div></div><input data-img="caption" value="${E(im.caption || '')}" placeholder="그림 아래에 보일 글 (선택)"></div>${im.src ? altUi('data-img="alt"', im) + '<div class="sub-h">그림 자르기</div>' + cropUi('data-imgn', im) : ''}`;
         } else if (k === 'side') {
           h += `<label class="f"><span>그림 위치</span><select data-k="side"><option value="right"${s.side !== 'left' ? ' selected' : ''}>오른쪽</option><option value="left"${s.side === 'left' ? ' selected' : ''}>왼쪽</option></select></label>`;
         } else {
@@ -203,7 +206,7 @@
       if (t === 'text') h += `<div class="grid2">${sel('valign', '세로 위치', { top: '위', middle: '가운데', bottom: '아래' }, e.valign || 'top')}${sel('font', '글꼴', Object.assign({ body: '기본(Pretendard)', mono: '고정폭(숫자 · 영문)' }, e.font === 'serif' ? { serif: '바탕(Noto Serif KR)' } : {}, TS.FONTS, e.font && !TS.FONTS[e.font] && !/^(body|mono|serif)$/.test(e.font) ? { [e.font]: e.font } : {}), e.font || 'body')}</div>${wrapUi}${swatch('fill', '글상자 배경', e.fill, true)}${e.fill ? `<div class="grid2">${numIn('pad', '안쪽 여백', e.pad || 0)}${numIn('radius', '모서리', e.radius || 0)}</div>` : ''}`;
     }
     if (same && t === 'shape') h += `${wrapUi}<div class="sub-h">도형</div>${sel('shape', '모양', TS.SHAPES, e.shape)}${swatch('fill', '채우기', e.fill || 'accent', true)}${swatch('stroke', '테두리 색', e.stroke, true)}<div class="grid2">${numIn('sw', '테두리 굵기', e.sw || 0)}${numIn('radius', '모서리', e.radius == null ? 22 : e.radius)}</div>${range('data-pn="op"', '불투명도', Math.round((e.op == null ? 1 : e.op) * 100), 10, 100, 5, '%')}${chk('dash', '점선 테두리', e.dash)}${chk('shadow', '그림자', e.shadow)}`;
-    if (same && t === 'image') h += `<div class="sub-h">그림</div><div class="row"><button class="btn ghost" data-op="imgPick">그림 바꾸기</button><button class="btn ${TSEdit.cropping() ? 'pri' : 'ghost'}" data-op="crop">${TSEdit.cropping() ? '자르기 끝' : '자르기'}</button></div><p class="muted small">자르기: 그림을 더블클릭해도 됩니다. 끌어서 보여 줄 곳을 옮기고, 테두리 점으로 틀 크기를 바꿉니다.</p>${cropUi('data-pn', e)}${sel('mask', '모양 틀', TS.MASKS, e.mask || 'none')}${(e.mask || 'none') === 'round' ? numIn('radius', '모서리', e.radius == null ? 24 : e.radius) : ''}
+    if (same && t === 'image') h += `<div class="sub-h">그림</div><div class="row"><button class="btn ghost" data-op="imgPick">그림 바꾸기</button><button class="btn ${TSEdit.cropping() ? 'pri' : 'ghost'}" data-op="crop">${TSEdit.cropping() ? '자르기 끝' : '자르기'}</button></div><p class="muted small">자르기: 그림을 더블클릭해도 됩니다. 끌어서 보여 줄 곳을 옮기고, 테두리 점으로 틀 크기를 바꿉니다.</p>${one ? altUi('data-pt="alt"', e) : ''}${cropUi('data-pn', e)}${sel('mask', '모양 틀', TS.MASKS, e.mask || 'none')}${(e.mask || 'none') === 'round' ? numIn('radius', '모서리', e.radius == null ? 24 : e.radius) : ''}
       <div class="sub-h">보정</div>${range('data-pn="br"', '밝기', e.br == null ? 100 : e.br, 30, 170, 1, '%')}${range('data-pn="ct"', '대비', e.ct == null ? 100 : e.ct, 30, 170, 1, '%')}${range('data-pn="sat"', '채도', e.sat == null ? 100 : e.sat, 0, 200, 1, '%')}${chk('gray', '흑백', e.gray)}${swatch('stroke', '테두리 색', e.stroke, true)}${numIn('sw', '테두리 굵기', e.sw || 0)}${chk('shadow', '그림자', e.shadow)}`;
     if (same && t === 'line') h += `<div class="sub-h">선</div>${swatch('stroke', '선 색', e.stroke || 'accent')}<div class="grid2">${numIn('sw', '굵기', e.sw || 4)}${sel('arrow', '화살표', { none: '없음', end: '끝', both: '양쪽' }, e.arrow || 'none')}</div>${chk('dash', '점선', e.dash)}`;
     if (same && t === 'icon') h += `<div class="sub-h">아이콘</div><div class="row"><button class="btn ghost" data-op="iconPick">아이콘 바꾸기</button></div>${swatch('color', '색', e.color || 'accent')}${numIn('sw', '선 굵기', e.sw || 1.75, .25)}`;
@@ -350,7 +353,7 @@
     else if (t.dataset.op) {
       const op = t.dataset.op; const [a, b] = op.split(':');
       if (a === 'al') TSEdit.align(b); else if (a === 'di') TSEdit.distribute(b); else if (a === 'sm') TSEdit.same(b);
-      else if (op === 'imgPick') return pickImage(src => { TSEdit.setProp({ src }); panel(); });
+      else if (op === 'imgPick') return pickImage(src => { const had = TSEdit.picked().some(x => x.alt); TSEdit.setProp({ src }); panel(); if (had) toast('그림을 바꿨습니다 — 「그림 설명 글」이 새 그림에도 맞는지 확인해 주세요'); });
       else if (op === 'crop') TSEdit.crop(!TSEdit.cropping());
       else if (op === 'playEmbed' && one) { if (!TSEdit.playEmbed(one.id)) toast('재생할 주소가 없습니다 — 먼저 주소를 넣어 주세요', true); return; }
       else if (op === 'editText' && one) { TSEdit.editText(one.id, true); return; }
@@ -377,7 +380,7 @@
   /* ---------- 화면 위 편집 연결 ---------- */
   function commit(render, soft) { mark(); if (!soft) snapshot(); if (render) view(); clearTimeout(railT); railT = setTimeout(() => railOne(cur), 200); if (!P.contains(document.activeElement)) panel(); }
   TSEdit.init($('view'), {
-    slide: S, commit, render: view, toast, onSelect: () => { markTools(); if (!P.contains(document.activeElement) || !TSEdit.picked().length) panel(); }, pickImage,
+    slide: S, commit, render: view, toast, onSelect: () => { markTools(); const w = TSEdit.picked().map(x => x.id).join(), same = w === selWas; selWas = w; /* 글을 치는 중에 다른 요소를 고르면 칸도 그 요소의 것으로 바꾼다 — 안 바꾸면 앞 요소의 글이 새로 고른 요소에 들어간다(2026-12-27) */ if (!same || !P.contains(document.activeElement) || !w) panel(); }, pickImage,
     focusField(path) { tab = 'content'; TSEdit.select([]); panel(); const m = path.match(/^items\.(\d+)\.(\w+)$/); const n = m ? P.querySelector(`.item[data-i="${m[1]}"] [data-f="${m[2]}"]`) : path === 'image' ? P.querySelector('[data-pick="image"]') : P.querySelector(`[data-k="${path}"]`); if (n) { n.focus(); n.scrollIntoView({ block: 'center' }); } },
   });
   function pickIcon(done) {
@@ -496,8 +499,9 @@
   function eachText(fn) {
     deck.slides.forEach((s, i) => {
       const f = (o, k, where) => { if (typeof o[k] === 'string' && o[k]) fn(o[k], (re, to) => { o[k] = o[k].replace(re, to); }, where, i); };
-      Object.keys(WHERE).forEach(k => f(s, k, WHERE[k])); (s.items || []).forEach((it, n) => it && ['k', 't', 'd', 'v', 'u'].forEach(k => f(it, k, `항목 ${n + 1}`))); if (s.image) f(s.image, 'caption', '그림 설명');
+      Object.keys(WHERE).forEach(k => f(s, k, WHERE[k])); (s.items || []).forEach((it, n) => it && ['k', 't', 'd', 'v', 'u'].forEach(k => f(it, k, `항목 ${n + 1}`))); if (s.image) { f(s.image, 'caption', '그림 아래 글'); f(s.image, 'alt', '그림 설명 글'); }
       (s.els || []).forEach(e => {
+        if (e.type === 'image') f(e, 'alt', '그림 설명 글');
         if (typeof e.html === 'string' && e.html) { const txt = new DOMParser().parseFromString(e.html, 'text/html').body.textContent || ''; if (txt) fn(txt, (re, to) => { const t = document.createElement('template'); t.innerHTML = e.html; const w = document.createTreeWalker(t.content, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) n.nodeValue = n.nodeValue.replace(re, to); e.html = t.innerHTML; }, e.type === 'shape' ? '도형 글' : '글상자', i); }
         if (e.type === 'table') (e.rows || []).forEach((r, ri) => r.forEach((v, ci) => { if (v) fn(String(v), (re, to) => { r[ci] = String(r[ci]).replace(re, to); }, '표', i); }));
         if (e.type === 'chart') (e.data || []).forEach(r => { if (r[0]) fn(String(r[0]), (re, to) => { r[0] = String(r[0]).replace(re, to); }, '차트', i); });
@@ -606,9 +610,9 @@
     /* 한 장을 "어디: 글" 목록으로 편다 → 두 판을 나란히 놓고 달라진 곳만 뽑는다 */
     const flat = x => { const m = {}; if (!x) return m; const put = (k, v) => { if (v != null && String(v) !== '') m[k] = String(v); };
       put('장 유형', (TS.LAYOUTS[x.layout] || {}).name); Object.keys(WHERE).forEach(k => put(WHERE[k], x[k])); (x.items || []).forEach((it, n) => it && ['k', 't', 'd', 'v', 'u'].forEach(k => put(`항목 ${n + 1} · ${TS.ITEM_LABEL[k]}`, it[k])));
-      if (x.image) { put('그림', x.image.src && x.image.src.slice(-40)); put('그림 설명', x.image.caption); } if (x.bg) put('배경', [x.bg.src ? x.bg.src.slice(-40) : '그림 없음', TS.MOTIONS[x.bg.motion], TS.TONES[x.bg.tone], x.bg.dim != null ? '덮기 ' + Math.round(x.bg.dim * 100) + '%' : ''].filter(Boolean).join(' · '));
+      if (x.image) { put('그림', x.image.src && x.image.src.slice(-40)); put('그림 아래 글', x.image.caption); put('그림 설명 글', x.image.alt); } if (x.bg) put('배경', [x.bg.src ? x.bg.src.slice(-40) : '그림 없음', TS.MOTIONS[x.bg.motion], TS.TONES[x.bg.tone], x.bg.dim != null ? '덮기 ' + Math.round(x.bg.dim * 100) + '%' : ''].filter(Boolean).join(' · '));
       put('장 넘김', TS.TRANSITIONS[x.tr]); put('숨김', x.hidden ? '숨긴 장' : ''); put('구역', x.section); put('제목 글자 크기', x.titleScale ? Math.round(x.titleScale * 100) + '%' : '');
-      (x.els || []).forEach(e => { const nm = `${TYPE[e.type] || '요소'} (${String(e.id).slice(0, 4)})`; put(nm + ' 내용', e.html ? new DOMParser().parseFromString(e.html, 'text/html').body.textContent : e.type === 'table' ? (e.rows || []).map(r => r.join(' | ')).join(' / ') : e.type === 'chart' ? (e.data || []).map(r => r.join(' ')).join(', ') : e.name || e.shape || (e.src || '').slice(-40)); put(nm + ' 자리 · 크기', `가로 ${e.x} · 세로 ${e.y} · ${e.w}×${e.h}${e.rot ? ' · ' + e.rot + '도' : ''}`); put(nm + ' 모션', [(+e.step ? '클릭 ' + e.step : ''), TS.ANIMS[e.anim], TS.EMPHS[e.emph], e.exit ? '클릭 ' + e.exit + '에 사라짐' : ''].filter(Boolean).join(' · ')); });
+      (x.els || []).forEach(e => { const nm = `${TYPE[e.type] || '요소'} (${String(e.id).slice(0, 4)})`; put(nm + ' 내용', e.html ? new DOMParser().parseFromString(e.html, 'text/html').body.textContent : e.type === 'table' ? (e.rows || []).map(r => r.join(' | ')).join(' / ') : e.type === 'chart' ? (e.data || []).map(r => r.join(' ')).join(', ') : e.name || e.shape || (e.src || '').slice(-40)); put(nm + ' 설명 글', e.type === 'image' ? e.alt : ''); put(nm + ' 자리 · 크기', `가로 ${e.x} · 세로 ${e.y} · ${e.w}×${e.h}${e.rot ? ' · ' + e.rot + '도' : ''}`); put(nm + ' 모션', [(+e.step ? '클릭 ' + e.step : ''), TS.ANIMS[e.anim], TS.EMPHS[e.emph], e.exit ? '클릭 ' + e.exit + '에 사라짐' : ''].filter(Boolean).join(' · ')); });
       return m; };
     const hl = (a, b) => { let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++; let j = 0; while (j < a.length - i && j < b.length - i && a[a.length - 1 - j] === b[b.length - 1 - j]) j++; const cut = t => (i > 24 ? '…' : '') + E(t.slice(Math.max(0, i - 24), i)) + '<mark>' + E(t.slice(i, t.length - j)) + '</mark>' + E(t.slice(t.length - j, t.length - j + 24)) + (j > 24 ? '…' : ''); return [cut(a), cut(b)]; };
     const diffRows = (old, now) => { const A = flat(old), B = flat(now); return [...new Set([...Object.keys(A), ...Object.keys(B)])].filter(k => A[k] !== B[k]).map(k => { const [x, y] = A[k] != null && B[k] != null ? hl(A[k], B[k]) : [A[k] != null ? E(A[k].slice(0, 80)) : '<i>(없음)</i>', B[k] != null ? E(B[k].slice(0, 80)) : '<i>(없음)</i>']; return `<div class="drow"><b>${E(k)}</b><span class="d-old">${x}</span><span class="d-new">${y}</span></div>`; }).join(''); };

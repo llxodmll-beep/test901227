@@ -162,11 +162,11 @@ const TSPptx = (() => {
     if (e.type === 'embed') { const k = TS.embedKind(e.url); const poster = k.kind === 'youtube' ? '' : e.poster || ''; const d = poster ? await rasterImage({ src: poster, w: e.w, h: e.h }, pal) : null;
       if (d) sl.addImage(Object.assign({ data: b64(d) }, box)); else sl.addShape(p.ShapeType.rect, Object.assign({}, box, { fill: { color: '0B1220' }, line: { type: 'none' } }));
       const web = /^https?:/i.test(e.url || ''); sl.addText([{ text: (k.kind === 'web' ? '◎ 웹 페이지' : '▶ 영상') + (web ? '\n' + String(e.url).slice(0, 90) : ''), options: web ? { hyperlink: { url: e.url } } : {} }], Object.assign({}, box, { align: 'center', valign: 'middle', fontSize: 14, color: 'FFFFFF', fontFace: 'Pretendard', fit: 'none' })); return; }
-    if (e.type === 'image') { if (!e.src) return; const tr = e.alpha != null ? { transparency: Math.round((1 - +e.alpha) * 100) } : {}; const mk = e.mask || 'none';
+    if (e.type === 'image') { if (!e.src) return; const alt = String(e.alt || '').replace(/\s+/g, ' ').trim(); const tr = e.alpha != null ? { transparency: Math.round((1 - +e.alpha) * 100) } : {}; const mk = e.mask || 'none';
       /* 둥근 모서리 · 원으로 자른 사진: 사진은 JPEG 로 넣고 모양은 PowerPoint 의 그림 도형(둥근 사각형 · 타원)으로 자른다 — PNG 로 구우면 파일이 몇 배 커진다 */
       if ((mk === 'round' || mk === 'circle') && !(e.stroke && +e.sw)) { const d0 = await rasterImage(Object.assign({}, e, { mask: 'none' }), pal);
-        if (d0 && /^data:image\/jpeg/.test(d0)) { const adj = Math.round(Math.min(.5, (e.radius == null ? 24 : +e.radius) / Math.max(1, Math.min(e.w, e.h))) * 100000); sl.addImage(Object.assign({ data: b64(d0), altText: mk === 'circle' ? 'tsgeom:ellipse' : 'tsgeom:round:' + adj }, box, tr)); p._tsGeom = true; return; } }
-      const d = await rasterImage(e, pal); if (d) sl.addImage(Object.assign({ data: b64(d) }, box, tr)); return; }
+        if (d0 && /^data:image\/jpeg/.test(d0)) { const adj = Math.round(Math.min(.5, (e.radius == null ? 24 : +e.radius) / Math.max(1, Math.min(e.w, e.h))) * 100000); sl.addImage(Object.assign({ data: b64(d0), altText: (mk === 'circle' ? 'tsgeom:ellipse' : 'tsgeom:round:' + adj) + '|' + alt }, box, tr)); p._tsGeom = true; return; } }
+      const d = await rasterImage(e, pal); if (d) sl.addImage(Object.assign({ data: b64(d), altText: alt }, box, tr)); return; }
     if (e.type === 'shape') {
       const sh = e.shape || 'rect';
       if (/^(rect|round|ellipse|card)$/.test(sh)) {
@@ -238,7 +238,7 @@ const TSPptx = (() => {
       if (TR[m.tr]) { add += `<p:transition spd="med">${TR[m.tr]}</p:transition>`; info.transitions++; }
       if (m.marks.length) { const ids = [...xml.matchAll(/<p:cNvPr id="(\d+)"/g)].map(x => x[1]).slice(1); // 첫 번째는 묶음 뿌리 — 그 뒤가 넣은 순서대로의 개체
         if (ids.length >= m.elCount) { const t = timingXml(m.marks, ids); if (t) { add += t; info.animated++; } } else info.skipped++; }
-      const x0 = xml; xml = xml.replace(/descr="tsgeom:(round|ellipse)(?::(\d+))?"([\s\S]*?)<a:prstGeom prst="rect"><a:avLst\/><\/a:prstGeom>/g, (all, kind, adj, mid) => `descr=""${mid}<a:prstGeom prst="${kind === 'ellipse' ? 'ellipse' : 'roundRect'}"><a:avLst>${kind === 'ellipse' ? '' : `<a:gd name="adj" fmla="val ${adj || 0}"/>`}</a:avLst></a:prstGeom>`);
+      const x0 = xml; xml = xml.replace(/descr="tsgeom:(round|ellipse)(?::(\d+))?(?:\|([^"]*))?"([\s\S]*?)<a:prstGeom prst="rect"><a:avLst\/><\/a:prstGeom>/g, (all, kind, adj, alt, mid) => `descr="${alt || ''}"${mid}<a:prstGeom prst="${kind === 'ellipse' ? 'ellipse' : 'roundRect'}"><a:avLst>${kind === 'ellipse' ? '' : `<a:gd name="adj" fmla="val ${adj || 0}"/>`}</a:avLst></a:prstGeom>`);
       if ((add || xml !== x0) && xml.includes('</p:sld>')) zip.file(`ppt/slides/slide${i + 1}.xml`, add ? xml.replace('</p:sld>', add + '</p:sld>') : xml);
     }
     return { blob: await zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', compression: 'DEFLATE' }), info };

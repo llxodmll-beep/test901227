@@ -33,7 +33,7 @@ DPV(`app/` · `decks/`)와는 따로 만든 앱이다. 코드를 서로 섞지 �
 | bullets | 항목 최대 5 | items[{t,d}] |
 | stat | 숫자 최대 4 (0에서 올라감) | items[{k,v,u,t,d}] — v 는 숫자만 |
 | cards | 카드 최대 4 | items[{k,t,d}] |
-| split | 글 + 그림 | body, items[{t,d}], image{src,caption}, side(left·right) |
+| split | 글 + 그림 | body, items[{t,d}], image{src,caption(그림 아래에 보이는 글),alt(그림 설명 글)}, side(left·right) |
 | steps | 단계(계단) 최대 5 | items[{t,d}] |
 | compare | 비교 2개 | items[{k,t,d}] — d 는 한 줄에 하나 |
 | agenda | 진행 순서 최대 6 | items[{k(시간·번호),t,d}] |
@@ -48,7 +48,7 @@ DPV(`app/` · `decks/`)와는 따로 만든 앱이다. 코드를 서로 섞지 �
 - 장의 `els: [ … ]` 에 넣는다. 좌표는 1920×1080 기준 { id, type, x, y, w, h, rot?, lock?, hide?, g?(묶음) }. `layout: "free"` 는 요소만 있는 빈 장.
 - 색은 테마 이름표(`title · fg · muted · accent · ink · bg2 · card · line`)를 쓴다(테마를 바꾸면 함께 바뀜). 꼭 필요할 때만 `#색`.
 - text: { html, fs, color, align, lh, weight, valign, font(body·mono·serif — serif 는 교안 `fonts` 에 'Noto Serif KR' 을 넣어야 굵은 명조로 보임 · 또는 Google Fonts 글꼴 이름 그대로(예: `"Black Han Sans"` — 2026-12-25, 엔진이 저절로 불러옴 · 굵기가 하나뿐인 글꼴은 `weight: 400` · 편집 화면 「글꼴」 목록 = `TS.FONTS` 23종 · 조합은 교안 「레퍼런스 011 · 한글 글꼴 짝짓기」의 번호 01~24 · 인터넷이 없으면 기본 글꼴로 보임 · PPT 내보내기에는 안 따라감)), wrap?(balance = 줄 길이 고르게 · word = 낱말 단위만 · char = 글자 단위, 없으면 기본 낱말 단위 — 2026-12-25), tnum?(true = 고정폭 숫자) — wrap · tnum 은 shape 안의 글에도 같게, metal?(gold·silver — 금속 질감 글자, 발표 화면에서 빛이 천천히 흐름), fill?, pad?, radius? } — html 은 b · i · u · mark · span(style) · br · ul/ol/li 만.
-- image: { src, zoom(1~), px, py(보여 줄 곳 0~100), mask(none·round·circle·hexagon·arch·diamond), radius, br, ct, sat, gray, stroke, sw, shadow, shine?(true — 발표 화면에서 사진 위를 11초마다 빛줄기가 지나감) }
+- image: { src, alt(그림 설명 글 — 2026-12-27. 화면에는 안 보이고 소리로 읽어 줄 때 나옴. 뜻이 있는 그림은 알려 주는 내용을 한 문장으로, 꾸밈 그림은 비움. PPTX 의 그림 설명으로도 나감), zoom(1~), px, py(보여 줄 곳 0~100), mask(none·round·circle·hexagon·arch·diamond), radius, br, ct, sat, gray, stroke, sw, shadow, shine?(true — 발표 화면에서 사진 위를 11초마다 빛줄기가 지나감) }
 - shape: { shape(rect·round·ellipse·card·triangle·diamond·hexagon·pentagon·star·arrow·chevron·speech·block — block 은 입체 블록: 앞면 + 밝은 윗면 + 어두운 옆면, `depth` = 두께 px, 막대 · 계단 · 받침에), fill, stroke, sw, radius, dash, op, html(도형 안 글), fs, color }
 - line: { stroke, sw, arrow(none·end·both), dash, flip, rev } · icon: { name(`ts/icons.js` 의 이름), color, sw }
 - table: { rows[[칸]], head, stripe, plain, fs } · chart: { kind(bar·hbar·line·pie·donut), data[[항목, 값]], unit, values, pct, fs, color, hi(강조할 항목 번호 — 1부터, 여러 개는 "2, 5"), hiColor(강조 색 · 기본 강조색) } — hi 를 주고 color 를 안 정하면 나머지는 회색
