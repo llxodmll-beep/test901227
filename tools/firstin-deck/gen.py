@@ -91,8 +91,16 @@ def band(html, step, y=930):
 
 
 # 「—」 대신 쓰는 이음 표시(2026-12-27 사용자 요청): 주황 알약 속 화살표 · 느낌표
-ARW = '<span style="display:inline-block;background:#E8590C;color:#FFFFFF;border-radius:99px;padding:0 .42em;margin:0 .3em;font-size:.8em;line-height:1.35;vertical-align:.08em">→</span>'
-BANG = ARW.replace('→', '!').replace('.42em', '.5em')
+ARW = '⟶'      # 만든 뒤 arrows() 가 그림 화살표(s-arrow-a.svg)로 바꾼다 — 앞뒤를 띄우고 글과 따로 놓는다(2026-12-27 사용자 요청 「화살표 좀 더 퀄리티 높은 걸로」)
+def arrows(els):
+    from PIL import ImageFont
+    out = []
+    for e in els:
+        if e.get('type') != 'text' or ARW not in str(e.get('html')): out.append(e); continue
+        F = ImageFont.truetype(os.path.join(HERE, '../../.claude/skills/bookforge/assets/fonts/Pretendard-ExtraBold.ttf'), e['fs']); a, b = [q.strip() for q in e['html'].split(ARW)]
+        w = round(F.getlength(re.sub(r'<[^>]+>', '', a)) * .99) + 6; aw, ah = round(e['fs'] * 2.05), round(e['fs'] * 1.104); st = e.get('step'); k = dict(step=st) if st else {}
+        out += [dict(e, html=a, w=w + 12), dict(id=e['id'] + 'a', type='image', x=e['x'] + w + 8, y=e['y'] + (e['h'] - ah) / 2, w=aw, h=ah, src='media/firstin-s-arrow-a.svg', fit='fill', radius=0, anim='left', delay=round(e.get('delay', 0) + .35, 2), rd=0, **k), dict(e, html=b, x=e['x'] + w + aw + 30, w=e['w'] - w - aw - 30, id=e['id'] + 'b', delay=round(e.get('delay', 0) + .5, 2))]
+    return out
 def iso(name, x, y, w, h, **k): return dict(img('s-key-say.webp', x, y, w, h, **k), src='media/iso/' + name)
 def tidy(e, x0, y0, r0, x1, y1, r1, hold, fly, out=False, delay=0):
     """흩어져 떠다니다가 제자리로(engine tidyRun). out = 들어가며 사라진다"""
@@ -1257,9 +1265,10 @@ SL.append(slide('cover', [
 # 첫 질문
 SL.append(slide('ask', bleed('cmd', (56, 32, 884, 1016)) + head('도입', '평가관은 20분 동안 무엇을 보는가') + [
     # 글은 핵심어만, 설명은 말로(2026-12-27 사용자 요청)
-    *[S(96 + 272 * k, 206, 256, 76, CARD, t, 36, INK, radius=12, stroke=LINE, sw=2, anim='rise', delay=.15 * k) for k, t in enumerate((HL('혼자') + ' 지휘', '화면 관찰', '무전 청취'))],
+    # 판단의 바탕이 되는 기준 셋(2026-12-27 사용자 요청 — 그전의 「혼자 지휘 · 화면 관찰 · 무전 청취」를 바꿈)
+    *[e for k, (x, w, t) in enumerate(((96, 270, '표준작전절차(SOP)'), (378, 302, '긴급구조현장지휘규칙'), (692, 204, '무전교신 원칙'))) for e in (S(x, 210, w, 70, CARD, radius=12, stroke=LINE, sw=2, anim='rise', delay=.15 * k), T(x, 222, w, 46, t, 29, INK, 700, 'center', lh=1.55, ls=-.01, anim='rise', delay=.15 * k + .05))],
     # 그림 속의 나
-    *tagat(1338, 800, '혼자 도착한 나', TEAL, clamp=False, delay=.6),
+    *tagat(1338, 800, '선착대장', TEAL, clamp=False, delay=.6),
     # 평가관 세 명 — 평가실 그림(49쪽)의 그 세 사람, 모니터에는 오른쪽 현장이 실제로 움직인다(2026-12-27 사용자 요청 "극대화해서", cut/r25_judges.py)
     dict(img('v-judges.jpg', 96, 304, 800, 280, fit='cover', vsrc='media/firstin-v-judges.mp4', anim='fade', delay=.5), px=50, py=0),
     img('s-judges-low.jpg', 96, 584, 800, 272, fit='fill', anim='fade', delay=.5, exit=1),
@@ -1274,7 +1283,7 @@ SL.append(slide('ask', bleed('cmd', (56, 32, 884, 1016)) + head('도입', '평�
     S(122, 672, 112, 52, OR, '핵심', 30, '#FFFFFF', radius=26, step=1, anim='pop', delay=.2),
     T(116, 722, 230, 140, '<span data-count="13">13</span>', 132, OR, 900, lh=1.05, ls=-.04, step=1, anim='rise', delay=.2),
     T(122, 854, 220, 56, '지표', 42, INK, 800, lh=1.2, step=1, anim='rise', delay=.3),
-    *[e for k, (n, t) in enumerate((('say', '말'), ('do', '행동'))) for e in (
+    *[e for k, (n, t) in enumerate((('say', '무전 지시'), ('do', '현장 지휘'))) for e in (
         S(352 + 268 * k, 672, 250, 238, CARD, shape='round', radius=14, stroke=LINE, sw=2, step=1, anim='rise', delay=.4 + .2 * k),
         img('s-key-%s.webp' % n, 356 + 268 * k, 676, 242, 194, fit='contain', step=1, anim='rise', delay=.45 + .2 * k),
         S(352 + 268 * k, 852, 250, 58, OR, t, 38, '#FFFFFF', radius=14, step=1, anim='rise', delay=.5 + .2 * k))],
@@ -1282,7 +1291,7 @@ SL.append(slide('ask', bleed('cmd', (56, 32, 884, 1016)) + head('도입', '평�
     *[e for k, t in enumerate(('출동', '지휘', '대응', '소통', '질의')) for e in (
         S(159 + 157 * k, 938, 24, 24, OR, shape='ellipse', radius=12, stroke='#FFFFFF', sw=3, step=1, anim='pop', delay=1.3 + .18 * k),
         T(101 + 157 * k, 964, 140, 42, t, 30, INK, 800, 'center', lh=1.3, step=1, anim='fade', delay=1.35 + .18 * k))],
-], '[시간] 2분 · 클릭 1번\n"가상 화재 현장에 혼자 도착했다고 생각해 보십시오. 평가관은 무엇을 볼까요?" 화면 오른쪽 그림 = 불이 난 빌라 앞에 혼자 선 현장지휘관(나), 왼쪽 그림 = 다른 방에서 화면을 보고 무전을 들으며 기록하는 평가관 세 명(50쪽 평가실과 같은 그림, 모니터에는 오른쪽 현장이 그대로 움직인다: 빌라 전체 · 불난 창 · 지휘관). 점선 = 내 무전이 평가관에게 들어가는 길. (말로) 지금부터 20분, 평가관 세 명이 화면으로 보고 무전으로 듣는다.\n(클릭) 핵심 — 불을 얼마나 빨리 껐는지, 지시를 얼마나 많이 했는지가 아니다. 평가표에 정해진 지표 13개를 말(무전 · 지시)과 행동으로 보여 주었는지를 본다.\n이어서 다섯 칸이 켜진다 = 평가 순서: 출동중 상황관리 → 지휘권 확립 → 대응활동 → 의사소통, 지휘권 이양 → 질의응답. 오늘은 13개를 이 현장 순서대로 본다.\n"그래서 오늘은 평가표를 외우는 것이 아니라, 평가표가 현장의 어느 순간에 해당하는지를 눈으로 봅니다."\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 평가방법(가상 현장지휘 20분, 실기평가관 3명 이상, VR화면 · 무전음성으로 행동 관찰)', '2분', '도입'))
+], '[시간] 2분 · 클릭 1번\n"가상 화재 현장에 혼자 도착했다고 생각해 보십시오. 평가관은 무엇을 볼까요?" 화면 오른쪽 그림 = 불이 난 빌라 앞에 혼자 선 선착대장(나), 왼쪽 그림 = 다른 방에서 화면을 보고 무전을 들으며 기록하는 평가관 세 명(50쪽 평가실과 같은 그림, 모니터에는 오른쪽 현장이 그대로 움직인다: 빌라 전체 · 불난 창 · 지휘관). 점선 = 내 무전이 평가관에게 들어가는 길. (말로) 지금부터 20분, 평가관 세 명이 화면으로 보고 무전으로 듣는다.\n위쪽 세 칸 = 지휘관이 따라야 할 기준: 표준작전절차(지휘통제절차 SOP 100~113) · 긴급구조현장지휘규칙 · 무전교신 원칙(간결 · 명확, 호출 → 응답 → 송신 → 복창). "느낌으로 지휘하는 것이 아니라 이 기준대로 하는지를 봅니다."\n(클릭) 핵심 — 불을 얼마나 빨리 껐는지, 지시를 얼마나 많이 했는지가 아니다. 평가표에 정해진 지표 13개를 무전 지시와 현장 지휘로 보여 주었는지를 본다.\n이어서 다섯 칸이 켜진다 = 평가 순서: 출동중 상황관리 → 지휘권 확립 → 대응활동 → 의사소통, 지휘권 이양 → 질의응답. 오늘은 13개를 이 현장 순서대로 본다.\n"그래서 오늘은 평가표를 외우는 것이 아니라, 평가표가 현장의 어느 순간에 해당하는지를 눈으로 봅니다."\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 평가방법(가상 현장지휘 20분, 실기평가관 3명 이상, VR화면 · 무전음성으로 행동 관찰), 지휘통제절차 SOP 100~113 · 평가표의 「무선교신원칙」도 같은 자료. 긴급구조현장지휘규칙 = 「긴급구조대응활동 및 현장지휘에 관한 규칙」(행정안전부령)의 법제처 약칭, 2026-12-27 국가법령정보센터 확인. [확인 필요] 이 규칙은 현장지휘론이 표준현장지휘체계의 근거로 드는 법령이고, 평가표에 이름이 직접 적혀 있지는 않다.', '2분', '도입'))
 
 # 진행 순서
 AG = [('1부', '평가 방법', '어떻게 평가받는가', '12분'), ('2부', '평가 세부지표', '5항목 · 100점 · 13지표 · ★4', '13분'),
@@ -1374,17 +1383,17 @@ for k in range(3):
     els += [S(fx0 - 214, fy0 - 134, 214, 58, '#F7F9FC', '<span data-count="%s">%s</span>점 이상' % (ST[k][3][:2], ST[k][3][:2]), 32, INK, radius=8, anim='pop', delay=dl, emph='pulse'), S(fx0 - 214, fy0 - 134, 9, 58, SC[k], shape='rect', radius=0, anim='pop', delay=dl)]
 els.append(S(1612, 174, 212, 62, OR, '자격인증', 34, '#FFFFFF', radius=8, anim='pop', delay=RJ['badge'], idle='ripple', idleC='255,154,77', idleP=2.4))
 # 2026-12-27 사용자 요청 「핵심 위주로 · 글보다 눈으로」: 그림 + 이름 + 핵심어 하나. 점수는 계단 위 꼬리표가 말하므로 카드에서 뺐다. 자세한 기준은 노트
-PC7 = [('laptop', 253, 195, '나라배움터'), ('room', 258, 200, '35시간 이상'), ('sim', 262, 204, 'VR 현장지휘')]
+# 그림 = cut/r40_steps.py(2026-12-27 사용자 요청: 온라인 수강 · 강의실에 앉은 소방관 · 평가실에서 평가받는 기동복 응시자)
+PC7 = [('cyber', 272, 214, '나라배움터'), ('class', 272, 214, '35시간 이상'), ('exam', 272, 214, 'VR 현장지휘')]
 for k, (a, b, c, d_, e) in enumerate(ST):
     x = 96 + k * 592; last = k == 2; pn, pw, ph, key = PC7[k]; kw = dict(anim='rise', delay=TON[k])
     els.append(S(x, 656, 544, 244, ORL if last else CARD, shape='round', radius=16, stroke=OR if last else LINE, sw=3 if last else 2, **kw))
-    els.append(img('s-how-%s.webp' % pn, x + 16, 656 + (244 - ph) / 2, pw, ph, anim='pop', delay=TON[k] + .2))
-    if last: els.append(iso('fig-cmdr-b.png', x + 74, 752, 49, 112, anim='rise', delay=TON[k] + .6))
-    els.append(T(x + 296, 682, 236, 40, a, 26, OR if last else TEAL, 800, **kw))
-    els.append(T(x + 296, 722, 244, 64, b, 42, INK, 800, lh=1.25, ls=-0.03, **kw))
-    els.append(S(x + 296, 802, 226, 60, OR if last else 'rgba(255,255,255,.12)', key, 30, '#FFFFFF', radius=30, anim='pop', delay=TON[k] + .35))
+    els.append(dict(img('s-st-%s-a.webp' % pn, x + 15, 656 + (244 - ph) / 2, pw, ph, fit='cover', anim='zoom', delay=TON[k] + .2), radius=10))
+    els.append(T(x + 306, 682, 236, 40, a, 26, OR if last else TEAL, 800, **kw))
+    els.append(T(x + 306, 722, 244, 64, b, 42, INK, 800, lh=1.25, ls=-0.03, **kw))
+    els.append(S(x + 306, 802, 226, 60, OR if last else 'rgba(255,255,255,.12)', key, 30, '#FFFFFF', radius=30, anim='pop', delay=TON[k] + .35))
     if k < 2: els.append(T(x + 546, 742, 44, 70, '→', 40, OR, 800, 'center', anim='left', delay=TON[k + 1] - .3))
-els.append(band('오늘의 목표' + ARW + '3단계 실기평가 70점을 넘는다', 1))
+els.append(band('오늘의 목표' + ARW + '3단계 실기평가 70점을 넘어야 한다', 1))
 SL.append(slide('stage3', els, '[시간] 2분 · 클릭 1번\n장에 들어오면 저절로 시작한다(약 12초): 현장지휘관이 21단(단계마다 7단)을 달려 오르고, 단계가 바뀔 때마다 뛰어넘는다. 디딘 단에 색이 들어오고, 한 단계가 끝날 때마다 합격 기준(60 · 60 · 70점)이 선다. 정상에 착지해 일어나 앞을 가리키면, 「현장지휘관 Ⅰ」 패치가 날아와 붙으며 「자격인증」 표시가 뜬다(패치 = 사용자가 준 사진의 글자 · 등급은 그대로, 재질 · 비율은 새로 다듬은 그림). 패치가 붙는 순간에는 말을 멈추고 보게 한다 — "오늘 교육이 끝나면 여러분이 받을 표시입니다"처럼 단정하지 말고 "여러분이 향하는 자리"로 말한다. 지휘관이 달리는 동안은 보게 두고, 멈춘 뒤 단계 설명을 한다.\n1단계 사이버교육(나라배움터 — 중앙소방학교): 각 과목 40점 이상, 전 과목 평균 60점 이상 → 2단계 집합교육 35시간 이상 — 60점 이상 → 3단계 실기평가(가상재난 VR 현장지휘, 과정평가형으로 운영 가능) — 70점 이상. (클릭) 띠.\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 과정(평가절차: 사이버교육 → 집합교육 → 실기평가, 교육시간 35시간 이상), 사이버교육 합격기준(각 과목 40점 이상, 전 과목 평균 60점 이상).', '2분', SEC1))
 
 els = head('1부 평가 방법', '실기평가는 한 사람에 약 30분이다')
@@ -2207,6 +2216,16 @@ def _helm(m):
     f = m.group(1); h = f.replace('.', 'h.'); return 'media/' + ('iso/s-crew-back-cd-h.png' if f == 'iso/s-back-ff-cd.png' else h if re.match(r'firstin-(g-|s-lit-)', f) and os.path.exists(os.path.join(ROOT, 'taestep/media', h)) else f)
 _J = re.sub(r'media/((?:iso/)?[\w\-.]+\.(?:jpg|png|webp))', _helm, json.dumps(SL, ensure_ascii=False)); SL[:] = json.loads(_J); deck['slides'] = SL
 next(q for q in SL if q['id'] == 'sc-declare')['autoSteps'] = [13, 10]      # 23쪽: 누르지 않아도 다음 효과가 저절로(play.js armStep)
+for _q in SL: _q['els'] = arrows(_q['els'])
+for _q in SL:      # 화살표로 나눈 핵심 띠: 세로 읽기에서 「핵심 · 앞 · 뒤」가 맨 끝에 이어지게
+    _b = [e for e in _q['els'] if any(a['id'] == e['id'] + 'a' for a in _q['els'])]
+    for e in _b:
+        for z in _q['els']:
+            if z['id'] == e['id'] + 'b': z['rk'] = 901
+            elif z['y'] == e['y'] and z.get('step') == e.get('step') and z['x'] <= e['x']: z['rk'] = 900
+    if _q['id'] == 'stage3':
+        for z in _q['els']:
+            if '자격인증' == z.get('html', z.get('text', '')): z['rk'] = 800
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 tot = 0
 for s in SL:
