@@ -2257,6 +2257,14 @@ for _q in SL:      # 화살표로 나눈 핵심 띠: 세로 읽기에서 「핵�
     if _q['id'] == 'stage3':
         for z in _q['els']:
             if '자격인증' == z.get('html', z.get('text', '')): z['rk'] = 800
+# 지휘관 헬멧은 어느 쪽에서나 청록(18쪽 「보는 법」과 같게 · 2026-12-28, cut/r52_teal.py), 51쪽 평가실 바깥은 밤 배경색(cut/r53_evalnight.py) — 모든 처리가 끝난 뒤 주소만 바꾼다
+TEAL = {'media/firstin-s-cmdr-act2-d.webp': 'media/firstin-s-cmdr-act3-d.webp', 'media/firstin-s-cmdr-hd2-d.webp': 'media/firstin-s-cmdr-hd3-d.webp', 'media/firstin-s-cmdr-listen3.webp': 'media/firstin-s-cmdr-listen4.webp', 'media/firstin-s-lens-atk-v.webp': 'media/firstin-s-lens-atk-w.webp'}
+for _q in deck['slides']:
+    for z in _q['els']:
+        z.update({q: TEAL[z[q]] for q in ('src', 'poster') if z.get(q) in TEAL})
+        for f in z.get('fx') or []:
+            if f.get('src') in TEAL: f['src'] = TEAL[f['src']]
+        if _q['id'] == 'ex-qa' and z.get('src') == 'media/firstin-g-evalroom3.jpg': z['src'] = 'media/firstin-g-evalroom3-nt.jpg'
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 tot = 0
 for s in SL:
