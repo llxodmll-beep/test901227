@@ -111,7 +111,7 @@ EDGE = P(8.5, 1.95); FALL = [P(8.56, 1.93, -.30), P(8.56, 1.93, -1.25)]      # �
 STAIR = [P(8.12, 1.92), P(8.46, 1.95)]
 FADE = 1 - np.clip((yy - EDGE[1] - 34) / 62, 0, 1) * (np.abs(xx - EDGE[0]) < 60)
 def hose(f, pts, t, flow=0, wd=9, mask=None):
-    q = hosep(pts); L = np.zeros((H, W, 4), np.float32); c = lambda v: np.int32(np.float32(v) * 8); line = lambda p, col, w: cv2.polylines(L, [c(p)], False, col, w, cv2.LINE_AA, 3)
+    q = pts if isinstance(pts, np.ndarray) else hosep(pts); L = np.zeros((H, W, 4), np.float32); c = lambda v: np.int32(np.float32(v) * 8); line = lambda p, col, w: cv2.polylines(L, [c(p)], False, col, w, cv2.LINE_AA, 3)
     line(q + [3, 6], (0, 0, 0, 105), wd + 5); L = cv2.GaussianBlur(L, (0, 0), 3); line(q, (104, 92, 92, 255), wd + 2); line(q, (184, 168, 162, 255), wd); line(q - [.6, wd * .12], (212, 199, 192, 255), wd - 3); line(q - [1, wd * .24], (238, 230, 224, 255), max(2, wd // 3))
     if flow > 0:      # 물이 지나가는 빛(끊긴 토막이 아니라 옅은 물결)
         s = np.linspace(0, 1, len(q)) * np.hypot(*np.diff(q, axis=0).T).sum() / 74; G = np.zeros((H, W), np.float32)
@@ -147,18 +147,26 @@ TAIL = lambda x, y, k=1.: (x + 116 * KP * k, y - 136 * KP * k)      # 호스 꼬
 CYC = 22; STEP = 9.4      # 걸음 한 바퀴 장 수 · 장마다 나아가는 px
 walk = lambda d: EN[int(d / STEP) % 24]
 IN1, IN2 = P(3.35, 1.15), P(4.15, .75)      # 방 안
-def tofloor(p, y, x=None):      # 꼬리에서 바닥을 지나 난간 뒤로 돌아 계단으로. (x, y) = 발 자리
-    u, v = fl(p[0] - 70 if x is None else x, y); e = P(u + 1.0, min(v, 2.45) - .05)
-    if u + 1.0 > 7.7 or e[0] < p[0] + 26: q = STAIR[1]; return [p, (p[0] + 24, p[1] + 9), (max(p[0] + 34, q[0] - 6) if q[0] > p[0] else (p[0] + 30), p[1] * .5 + q[1] * .5), q] + FALL      # 계단 바로 옆: 바로 내려간다
-    g = P(7.95, 1.93); w = e[0] - p[0]; m = P((u + 1.0 + 7.95) / 2, (min(v, 2.45) + 1.93) / 2 - .1); return [p, (p[0] + w * .42, p[1] + 14), (p[0] + w * .74, p[1] * .45 + e[1] * .55), e] + ([m] if 7.95 - u - 1.0 > .9 else []) + [g] + STAIR[1:] + FALL
+sst = lambda v, a, b: (lambda k: k * k * (3 - 2 * k))(max(0., min(1., (v - a) / (b - a))))
+def even(q, n=150): q = np.float32(q); d = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]; t = np.linspace(0, d[-1], n); return np.float32([np.interp(t, d, q[:, i]) for i in (0, 1)]).T
+def tofloor(p, y, x=None):      # 꼬리에서 바닥을 지나 난간 뒤로 돌아 계단으로. (x, y) = 발 자리. 계단 옆에서 쓰는 길과 멀리서 쓰는 길을 서서히 섞는다(한 장 만에 툭 옮겨 가던 것 — 2026-12-27)
+    u, v = fl(p[0] - 70 if x is None else x, y); w_ = sst(u + 1.0, 7.55, 8.15); q = STAIR[1]; near = [p, (p[0] + 24, p[1] + 9), (max(p[0] + 34, q[0] - 6) if q[0] > p[0] else (p[0] + 30), p[1] * .5 + q[1] * .5), q] + FALL
+    if w_ >= 1: return hosep(near)
+    e = P(min(u + 1.0, 7.8), min(v, 2.45) - .05); w_ = max(w_, 1 - sst(e[0] - p[0], 26, 70) if u + 1.0 > 7.2 else 0); g = P(7.95, 1.93); w = max(e[0] - p[0], 30); m = P((min(u + 1.0, 7.8) + 7.95) / 2, (min(v, 2.45) + 1.93) / 2 - .1); far = hosep([p, (p[0] + w * .42, p[1] + 14), (p[0] + w * .74, p[1] * .45 + e[1] * .55), e] + ([m] if 7.95 - u - 1.0 > .9 else []) + [g] + STAIR[1:] + FALL)
+    return far if w_ <= 0 else far * (1 - w_) + hosep(near) * w_
+def crewpath(sn, n, sh, h, ln=0, lh=0, kn=1., kh=1.):      # 관창수의 호스 → 보조의 손
+    a, g, b = tail(sn, *n, low=ln, k=kn), hand(sh, *h, low=lh, k=kh), tail(sh, *h, low=lh, k=kh); dx = g[0] - a[0]; w_ = sst(dx, 6, 46)
+    A = hosep([a, (a[0] + dx * .5, max(a[1], g[1]) + min(26, max(dx, 0) * .16)), g]); B = hosep([a, (a[0] + 26, a[1] + 12), (max(a[0], g[0]) + 20, g[1] + 14), (g[0] + 14, g[1] + 5)]); return A * w_ + B * (1 - w_), b
 def hosecrew(f, sn, n, sh, h, t, flow, ln=0, lh=0):      # 관창수의 호스 → 보조의 손 → 바닥 → 계단 (한 줄)
-    a, g, b = tail(sn, *n, low=ln), hand(sh, *h, low=lh), tail(sh, *h, low=lh); dx = g[0] - a[0]
-    hose(f, tofloor(b, h[1], h[0]), t, flow)
-    if dx > 24: hose(f, [a, (a[0] + dx * .5, max(a[1], g[1]) + min(26, dx * .16)), g], t, flow)
-    else: hose(f, [a, (a[0] + 26, a[1] + 12), (max(a[0], g[0]) + 20, g[1] + 14), (g[0] + 14, g[1] + 5)], t, flow)
+    q, b = crewpath(sn, n, sh, h, ln, lh); hose(f, tofloor(b, h[1], h[0]), t, flow); hose(f, q, t, flow)
+def mx(a, b, w):      # 두 자세를 서서히 잇는다(발 자리를 맞춰 섞음). 호스가 닿는 자리도 함께 옮긴다
+    if w <= .01: return a
+    if w >= .99: return b
+    fa, fb = [301 if q.shape[0] < 320 else 330 for q in (a, b)]; A, B = (a, b) if fa >= fb else (b, a); u = w if fa >= fb else 1 - w; d = abs(fa - fb); q = np.zeros(A.shape, np.float32); hh = min(A.shape[0] - d, B.shape[0]); ww = min(A.shape[1], B.shape[1]); q[d:d + hh, :ww] = B[:hh, :ww]; wa, wb = min(1, 2 * (1 - u)), min(1, 2 * u); o = (A * wa + q * wb * (1 - A[..., 3:] / 255 * wa)) if u < .5 else (q * wb + A * wa * (1 - q[..., 3:] / 255 * wb)); ha, hb = HP.get(id(A)), HP.get(id(B)); hb = hb and (hb[0] + d, hb[1] + d); HP[id(o)] = (ha[0] * (1 - u) + hb[0] * u, ha[1] * (1 - u) + hb[1] * u) if ha and hb else (ha or hb); return o
+def wk(A_, v): i = math.floor(v); return mx(A_[i % 24], A_[(i + 1) % 24], sst(v - i, .3, .7))      # 걸음 사이도 잇는다
 def frame(id_, t):
     """그 토막의 t 초 화면"""
-    L = LN / FPS; i = int(round(t * FPS)); lt = t % L
+    L = LN / FPS; i = int(round(t * FPS)) + (-int(DUR[id_] * FPS) % LN if id_[0] == 'c' else 0); lt = i % LN / FPS      # 토막의 끝이 되풀이 영상의 첫 장과 같은 불꽃 · 연기 박자가 되게(이어질 때 불꽃이 툭 바뀌던 것)
     if id_ in ('l0', 'c1', 'l1'):
         f = door(0); roomfire(f, i, .85); smoke(f, ROOM, ZR, 1.25, .93, lt, L, warm=.6); leak(f, lt, L); base = f.copy()
         if id_ != 'l0':
@@ -167,7 +175,7 @@ def frame(id_, t):
                 sx, sy = P(8.75, 2.5); u = 1 if id_ == 'l1' else 1 - (1 - lin(t, .1 + dl, T + dl)) ** 1.6; pos.append((sx + (gx - sx) * u, sy + (gy - sy) * u, u))
             n, h = pos; fl = 1 if id_ == 'l1' else ramp(t, 3.2, 3.6); vis = lambda u: float(np.clip(u * 9, 0, 1))
             D = []
-            for (x, y, u), dl, A_, B_ in ((h, .45, ENG, BRG), (n, 0, EN, BR)): s = B_ if u >= .999 else A_[int((1 - u) * 500 * -1 % 100000 / STEP) % 24]; lw = 0 if id_ == 'c1' and u < 1 else .10 * (1 if id_ == 'l1' else ramp(t, T + dl, T + dl + .5)); D.append((s, x, y, lw, vis(u)))
+            for (x, y, u), dl, A_, B_ in ((h, .45, ENG, BRG), (n, 0, EN, BR)): s = B_ if id_ == 'l1' else mx(wk(A_, -(1 - u) * 500 / STEP), B_, sst(t, T + dl - .12, T + dl + .08)); lw = 0 if id_ == 'c1' and u < 1 else .10 * (1 if id_ == 'l1' else ramp(t, T + dl, T + dl + .5)); D.append((s, x, y, lw, vis(u)))
             (sh, hx, hy, lh, vh), (sn, nx, ny, ln_, vn) = D
             if h[2] > .1: hosecrew(f, sn, (nx, ny), sh, (hx, hy), lt, fl, ln_, lh)
             elif n[2] > .02: hose(f, tofloor(tail(sn, nx, ny, low=ln_), ny, nx), lt, fl)
@@ -183,19 +191,22 @@ def frame(id_, t):
         else:
             un, uh = ramp(t, 8.1, 9.9), ramp(t, 8.7, 10.5); way = lambda A, B, u: (lambda M_: (A[0] + (M_[0] - A[0]) * u * 2, A[1] + (M_[1] - A[1]) * u * 2) if u < .5 else (M_[0] + (B[0] - M_[0]) * (u * 2 - 1), M_[1] + (B[1] - M_[1]) * (u * 2 - 1)))(P(4.95, 1.15))
             n = way(N1, IN1, un); ho = ramp(t, .1, 1.0); h0 = (H1[0] + (HD[0] - H1[0]) * ho, H1[1] + (HD[1] - H1[1]) * ho); h = way(h0, IN2, uh)
-        j1 = 1 if (en or 1.75 < t < 2.85 or 4.85 < t < 5.95 or t > 9.9) else 0; ins = lambda u: INSIDE if u > .52 else None
-        fr = lambda u, A_, B_: A_[int(u * 260 / STEP) % 24] if 0 < u < 1 else B_
+        j1 = 1 if (en or 1.75 < t < 2.85 or 4.85 < t < 5.95 or t > 9.9) else 0; big = lambda u: 1 - .07 * sst(u, .34, .66); FARJ = np.maximum(INSIDE, (xx > P(4.66, .95, .02)[0]).astype(np.float32)); ins = lambda u: FARJ if u > .52 else None      # 문을 지나는 동안 안쪽 문틀은 몸 뒤에 있다
+        fr = lambda u, A_, B_: B_ if not 0 < u < 1 else mx(B_, wk(A_, u * 260 / STEP), min(sst(u, 0, .02), sst(1 - u, 0, .012)))
         got = en or uh > .12      # 문을 연 사람이 따라 들어가며 호스를 다시 잡는다
-        D = [(n, un, fr(un, EN, BR)), (h, uh, ENB[int(ramp(t, .1, 1.0) * 300 / STEP) % 24] if not en and t < 1.0 else fr(uh, ENG if got else ENB, BRG if got else BRB))]
-        kn, kh = [.93 if u > .52 else 1 for u in (un, uh)]; a_, sill = tail(D[0][2], *n, k=kn, low=.10), P(4.66, .95, .02); out = [sill, P(5.2, 1.0), P(6.1, 1.25), P(7.1, 1.75), P(7.95, 1.93)] + STAIR[1:] + FALL
-        if got:
-            g_, b_ = hand(D[1][2], *h, k=kh, low=.10), tail(D[1][2], *h, k=kh, low=.10); hose(f, [a_, ((a_[0] + g_[0]) / 2, max(a_[1], g_[1]) + 16), g_], lt, 1, mask=INSIDE if un > .52 else None)
-            if uh > .52: hose(f, [b_, (b_[0] + 24, b_[1] + 14), (sill[0] - 8, sill[1] - 34), sill], lt, 1, mask=INSIDE); hose(f, out, lt, 1)
-            else: hose(f, tofloor(b_, h[1], h[0]), lt, 1)
-        elif un > .52: hose(f, [a_, (a_[0] + 30, a_[1] + 30), (sill[0] - 6, sill[1] - 22), sill], lt, 1, mask=INSIDE); hose(f, out, lt, 1)
-        else: hose(f, tofloor(a_, n[1], n[0]), lt, 1)
+        D = [(n, un, fr(un, EN, BR)), (h, uh, mx(BRB, wk(ENB, ramp(t, .1, 1.0) * 300 / STEP), min(sst(t, .08, .24), 1 - sst(t, .84, 1.0))) if not en and t < 1.1 else fr(uh, ENG if got else ENB, BRG if got else BRB))]
+        kn, kh = big(un), big(uh); a_, sill = tail(D[0][2], *n, k=kn, low=.10), P(4.66, .95, .02); out = [sill, P(5.2, 1.0), P(6.1, 1.25), P(7.1, 1.75), P(7.95, 1.93)] + STAIR[1:] + FALL
+        # 호스: 문을 여는 동안은 관창수에게서 곧장 바닥으로, 뒤따라 들어가며 보조가 다시 잡으면 그 손을 거쳐 — 길이 바뀔 때마다 서서히 옮긴다
+        def cut2(q):      # 문턱 앞은 방 안(벽에 가림), 뒤는 층계참
+            j = next((i_ for i_ in range(len(q)) if q[i_][0] >= sill[0] - 2), len(q)); hose(f, q[:j + 1], lt, 1, mask=INSIDE) if j > 2 else None; hose(f, q[max(0, j - 1):], lt, 1) if j < len(q) - 2 else None
+        wi, wg = 1 if en else sst(sill[0] - a_[0], -30, 30), 1 if en else max(sst(uh, .06, .30), 1 - sst(t, 0, .35)); inn = even(np.r_[hosep([a_, (a_[0] + 30, a_[1] + 30), (sill[0] - 6, sill[1] - 22), sill]), hosep(out)]) if wi > 0 else 0; dirn = (even(tofloor(a_, n[1], n[0])) if wi < 1 else 0) * (1 - wi) + inn * wi
+        if wg > 0:
+            q1, b_ = crewpath(D[0][2], n, D[1][2], h, .10, .10, kn, kh); wh = 1 if en else sst(sill[0] - b_[0], -30, 30); r1 = even(tofloor(b_, h[1], h[0])) if wh < 1 else 0; r2 = even(np.r_[hosep([b_, (b_[0] + 24, b_[1] + 14), (sill[0] - 8, sill[1] - 34), sill]), hosep(out)]) if wh > 0 else 0; r_ = r1 * (1 - wh) + r2 * wh
+            if wg >= 1: cut2(r_); cut2(q1) if un > .52 else hose(f, q1, lt, 1)
+            else: cut2(dirn * (1 - wg) + even(np.r_[q1, r_]) * wg)
+        else: cut2(dirn)
         for (x, y), u, s in sorted(D, key=lambda q: q[0][1]):
-            crew(f, s, x, y, k=.93 if u > .52 else 1, low=.10, mask=ins(u))
+            crew(f, s, x, y, k=big(u), low=.10, mask=ins(u))
         if j1:
             x, y = TIP(*n); y += 14
             if en or un > .9: tx, ty = P(1.55, 1.75, .45); jet(f, x, y, tx, ty, i, .95, 1.0, ROOM)
@@ -253,7 +264,7 @@ DUR = dict(c1=3.9, c2=10.8, c3=5.4, c4=9.2)
 if TS:
     for t in TS: cv2.imwrite('%s/%s_%05.2f.jpg' % (os.environ['TO'], ID, t), frame(ID, t).clip(0, 255).astype(np.uint8)[..., ::-1])
     sys.exit()
-n = LN if ID[0] == 'l' else int(DUR[ID] * FPS); o = R + 'firstin-v-door2-' + ID
+n = LN if ID[0] == 'l' else int(DUR[ID] * FPS); o = os.environ.get('OUTD', R) + '/firstin-v-door3-' + ID
 p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-maxrate', '3400k', '-bufsize', '6800k', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', o + '.mp4'], stdin=subprocess.PIPE)
 for i in range(n):
     q = frame(ID, i / FPS).clip(0, 255).astype(np.uint8); p.stdin.write(q.tobytes())

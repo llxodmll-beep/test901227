@@ -95,6 +95,12 @@ w = bpy.data.worlds.new('w'); s.world = w; w.use_nodes = True; nt = w.node_tree;
 def area(p, t, en, c, sz): l = bpy.data.lights.new('a', 'AREA'); l.energy = en; l.color = c; l.size = sz; o = bpy.data.objects.new('a', l); s.collection.objects.link(o); o.visible_glossy = False; o.location = p; o.rotation_euler = (Vector(t) - Vector(p)).to_track_quat('-Z', 'Y').to_euler()
 F, H0 = 1660.0, 1.15; HG = 1080 - 290 * 1920 / 955.      # r3_pov.py 와 같은 원근: 화면 y = HG · H0 높이 / (z · H0) → 실제 거리 = F · H0 · z / HG
 ZS = [9.5 / 1.115 ** i for i in range(20)] + [round(1.105 - .085 * i, 4) for i in range(20)]      # 차 뒤끝까지 거리(길 그림의 z) — 멀 때는 11%씩, 옆을 지날 때는 두 장(.085)마다. 음수 = 뒤끝이 이미 지나감
+STEP = 13.6 / 320      # povgo 영상 한 장에 나아가는 거리
+def kz():      # GRID=1 (2026-12-27 「주차 차량이 흔들린다」): 거리를 영상 한 장 간격의 정수 배로 잡는다. 2.6 안쪽은 모든 장, 그 너머는 1.8%마다
+    L = list(range(-12, 62)); k = 61.
+    while k < 222: k = max(k * 1.018, k + 1); L.append(int(round(k)))
+    return sorted(set(L), reverse=True)
+if os.environ.get('GRID'): ZS = [q * STEP for q in kz()]
 LEFT = ('boxt', 'hatch', 'van', 'kei')      # 왼쪽에 서는 차
 def go(name, ks):
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)
@@ -109,7 +115,8 @@ def go(name, ks):
         if x1 - x0 < 6: info[k] = None; continue
         w_, h_ = x1 - x0, y1 - y0; q = max(.62 if w_ > 1000 else 1., min(2.2, 260 / w_)); s.render.resolution_x, s.render.resolution_y = max(8, int(w_ * q)), max(8, int(h_ * q)); W1, H1 = w_, h_
         m = max(W1, H1); cam.lens = F / m * 36; cam.sensor_fit = 'HORIZONTAL' if W1 >= H1 else 'VERTICAL'; cam.sensor_height = 36; cam.shift_x = (x0 + x1) / 2 / m; cam.shift_y = -(y0 + y1) / 2 / m
-        s.render.filepath = '%s/%s_%02d.png' % (OUT, name, k); bpy.ops.render.render(write_still=True); info[k] = [ZS[k], x0, y0, w_, h_]; print(name, k, round(w_), round(h_), flush=True)
+        s.render.filepath = '%s/%s_%02d.png' % (OUT, name, k)
+        if not (os.environ.get('GRID') and os.path.exists(s.render.filepath)): bpy.ops.render.render(write_still=True); info[k] = [ZS[k], x0, y0, w_, h_]; print(name, k, round(w_), round(h_), flush=True)
     p = '%s/%s.json' % (OUT, name); old = json.load(open(p)) if os.path.exists(p) else {}; old.update({str(k): v for k, v in info.items()}); json.dump(old, open(p, 'w'))
 ks = [int(v) for v in A_[2:]] or list(range(len(ZS)))
 for n in (V_ if A_[1] == 'all' else A_[1].split(',')): go(n, ks)
