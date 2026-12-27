@@ -963,9 +963,9 @@ def _plates_move(shot, n):
                 + [dict(splate('cutz2', 3), src='media/firstin-g-cutz2-n-h-c3.jpg')] + zfire(230, step=3, delay=.6) + [e1, e2, e3, e4] + ztag(1500, 510, '긴급탈출 — 계단으로 철수', RED_, side='r', step=3, delay=.8)
                 + [out3] + late(step=3, lad=True, delay=T3, anim='fade', dur=.6) + spot('resc2', step=3, delay=T3, dur=1.0) + [S(cx - 130, cy - 44, 260, 88, 'rgba(47,180,194,.24)', shape='ellipse', radius=44, stroke='#2FB4C2', sw=5, anim='pop', step=3, delay=round(T3 + .6, 2))]
                 + [strip(n_, 112, (990 + i_ * 14, 742), t_, step=3, delay=round(T3 + .25 + i_ * .12, 2), walkT=.24) for i_, (n_, t_) in enumerate((('en12-d', (955, 792)), ('en12-d', (1003, 808)), ('re12-d', (1046, 794)), ('re12-d', (1088, 806))))]      # 빠져나온 4명이 원 안에 모인다
-                + [strip('aid12', 120, [(893, 606), (872, 624)], (768, 652), step=3, delay=round(T3 + .5, 2), dur=4.6, walkT=.62)]      # 구조대원 2명이 구조대상자를 어깨동무로 부축해 나온다(cut/r10_aid.py)
-                + [strip('carry8', 134, (748, 738), (606, 806), step=3, delay=round(T3 + .2, 2), dur=3.4, walkT=.55)]      # 구조한 사람을 들것으로 임시의료소에
-                + ptag(79, 77.5, '집결 · 인원점검', TEAL, step=3, delay=round(T3 + .9, 2)) + ptag(48.8, 79, '임시의료소로', '#2FB4C2', step=3, delay=round(T3 + 3.4, 2)) + ptag(63.7, 61.6, '구조 완료', OR, step=3, delay=round(T3 + 5.0, 2)))
+                # RIT 구조대원 2명이 쓰러진 사람을 끌고 나와 → 구급대원 들것에 옮기고 → 임시의료소로(2026-12-26 사용자 요청, cut/r29_drag.py — 앞에 기다리는 시간 LEAD = T3 가 들어 있다)
+                + [img('s-drag.webp', 440, 500, 520, 340, fit='fill', step=3, anim='none')]
+                + ptag(79, 77.5, '집결 · 인원점검', TEAL, step=3, delay=round(T3 + .9, 2)) + tagat(842, 470, 'RIT — 끌어내기', RED_, step=3, delay=round(T3 + 1.2, 2)) + tagat(612, 640, '구급대에 인계', OR, side='l', step=3, delay=round(T3 + 6.2, 2)) + tagat(470, 905, '임시의료소로 이송', '#2FB4C2', side='l', step=3, delay=round(T3 + 8.6, 2)))
     if shot == 'handover':
         V = (1330, 965)
         hv = splate('handover', 1); hv['delay'] = 3.6
