@@ -4,7 +4,7 @@
 import os, subprocess
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 M = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'taestep', 'media', ''); W, H, FPS = 1920, 1080, 30
-SRC, OUT = M + 'firstin-v-orbit-d.mp4', M + 'firstin-v-orbit-e.mp4'
+import sys; SRC, OUT = (sys.argv[1], M + 'firstin-v-orbit-%s.mp4' % sys.argv[2]) if len(sys.argv) > 2 else (M + 'firstin-v-orbit-d.mp4', M + 'firstin-v-orbit-e.mp4')      # 새 판: orbit_end.py <묶은 영상> <판 글자>
 FT = ImageFont.truetype(M + '../../.claude/skills/bookforge/assets/fonts/Pretendard-Bold.ttf', 38)
 OR, NV = (255, 122, 41), (11, 17, 33)
 rd = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', SRC, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
