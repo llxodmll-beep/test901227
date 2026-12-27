@@ -5895,6 +5895,142 @@
   {
    "src": "media/firstin-s-late-tank-d.png",
    "name": "실기평가표 해설 · 불 · 호스 조각"
+  },
+  {
+   "src": "media/iso/obj-v2-wildfire.jpg",
+   "name": "입체 미니어처 품목 · 산불전문진화차"
+  },
+  {
+   "src": "media/iso/obj-v2-chem-hp.jpg",
+   "name": "입체 미니어처 품목 · 고성능 화학차"
+  },
+  {
+   "src": "media/iso/obj-v2-chem-bp.jpg",
+   "name": "입체 미니어처 품목 · 내폭화학차"
+  },
+  {
+   "src": "media/iso/obj-v2-agent.jpg",
+   "name": "입체 미니어처 품목 · 소화약제 탱크차"
+  },
+  {
+   "src": "media/iso/obj-v2-u-break.jpg",
+   "name": "입체 미니어처 품목 · 무인파괴방수차"
+  },
+  {
+   "src": "media/iso/obj-v2-u-water.jpg",
+   "name": "입체 미니어처 품목 · 무인방수차"
+  },
+  {
+   "src": "media/iso/obj-v2-mini-ladder.jpg",
+   "name": "입체 미니어처 품목 · 소형 사다리차"
+  },
+  {
+   "src": "media/iso/obj-v2-mini-knuckle.jpg",
+   "name": "입체 미니어처 품목 · 굴절식 소방차"
+  },
+  {
+   "src": "media/iso/obj-v2-r-bus.jpg",
+   "name": "입체 미니어처 품목 · 구조버스"
+  },
+  {
+   "src": "media/iso/obj-v2-r-mtn.jpg",
+   "name": "입체 미니어처 품목 · 산악구조차"
+  },
+  {
+   "src": "media/iso/obj-v2-r-dog.jpg",
+   "name": "입체 미니어처 품목 · 119 구조견차"
+  },
+  {
+   "src": "media/iso/obj-v2-r-life.jpg",
+   "name": "입체 미니어처 품목 · 생활안전차"
+  },
+  {
+   "src": "media/iso/obj-v2-amb-np.jpg",
+   "name": "입체 미니어처 품목 · 음압구급차"
+  },
+  {
+   "src": "media/iso/obj-v2-cbr.jpg",
+   "name": "입체 미니어처 품목 · 화생방 분석차"
+  },
+  {
+   "src": "media/iso/obj-v2-cbr-decon.jpg",
+   "name": "입체 미니어처 품목 · 화생방 제독차"
+  },
+  {
+   "src": "media/iso/obj-v2-cbr-cargo.jpg",
+   "name": "입체 미니어처 품목 · 화생방 장비운반차"
+  },
+  {
+   "src": "media/iso/obj-v2-invest.jpg",
+   "name": "입체 미니어처 품목 · 화재조사차"
+  },
+  {
+   "src": "media/iso/obj-v2-invest-fsi.jpg",
+   "name": "입체 미니어처 품목 · 첨단 화재조사차"
+  },
+  {
+   "src": "media/iso/obj-v2-light.jpg",
+   "name": "입체 미니어처 품목 · 조명배연차"
+  },
+  {
+   "src": "media/iso/obj-v2-smoke.jpg",
+   "name": "입체 미니어처 품목 · 조연차"
+  },
+  {
+   "src": "media/iso/obj-v2-sat.jpg",
+   "name": "입체 미니어처 품목 · 위성통신 지원차"
+  },
+  {
+   "src": "media/iso/obj-v2-gen.jpg",
+   "name": "입체 미니어처 품목 · 발전차"
+  },
+  {
+   "src": "media/iso/obj-v2-repair.jpg",
+   "name": "입체 미니어처 품목 · 이동정비차"
+  },
+  {
+   "src": "media/iso/obj-v2-tow.jpg",
+   "name": "입체 미니어처 품목 · 견인차"
+  },
+  {
+   "src": "media/iso/obj-v2-cargo.jpg",
+   "name": "입체 미니어처 품목 · 장비운반차"
+  },
+  {
+   "src": "media/iso/obj-v2-food.jpg",
+   "name": "입체 미니어처 품목 · 급식지원차"
+  },
+  {
+   "src": "media/iso/obj-v2-recover.jpg",
+   "name": "입체 미니어처 품목 · 회복지원차"
+  },
+  {
+   "src": "media/iso/obj-v2-laundry.jpg",
+   "name": "입체 미니어처 품목 · 세탁차"
+  },
+  {
+   "src": "media/iso/obj-v2-fuel.jpg",
+   "name": "입체 미니어처 품목 · 유조차(헬기 급유)"
+  },
+  {
+   "src": "media/iso/obj-v2-moto.jpg",
+   "name": "입체 미니어처 품목 · 소방 이륜차"
+  },
+  {
+   "src": "media/iso/obj-v2-atv.jpg",
+   "name": "입체 미니어처 품목 · 전지형 사륜차"
+  },
+  {
+   "src": "media/iso/obj-v2-patrol.jpg",
+   "name": "입체 미니어처 품목 · 소방순찰차"
+  },
+  {
+   "src": "media/iso/obj-v2-kids.jpg",
+   "name": "입체 미니어처 품목 · 안전체험교육차"
+  },
+  {
+   "src": "media/iso/obj-v2-promo.jpg",
+   "name": "입체 미니어처 품목 · 소방홍보차"
   }
  ]
 }
