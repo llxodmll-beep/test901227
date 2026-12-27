@@ -5767,6 +5767,30 @@
   {
    "src": "media/firstin-v-orbit-e.mp4",
    "name": "실기평가표 해설 · 영상"
+  },
+  {
+   "src": "media/iso/s-aid-w.webp",
+   "name": "미니어처 · 부축해 걷기(움직임)"
+  },
+  {
+   "src": "media/iso/s-carry-w.webp",
+   "name": "미니어처 · 들것 나르기(움직임)"
+  },
+  {
+   "src": "media/iso/s-drone2-e.png",
+   "name": "미니어처 · 조명 드론(틈 메움)"
+  },
+  {
+   "src": "media/iso/s-re24-hf.webp",
+   "name": "미니어처 · 구조대원 걷기 25칸 띠"
+  },
+  {
+   "src": "media/iso/s-re24-d-hf.webp",
+   "name": "미니어처 · 구조대원 걷기 25칸 띠 · 저녁"
+  },
+  {
+   "src": "media/iso/s-retalk3-hf.webp",
+   "name": "미니어처 · 구조대원 무전 뒤 출발(움직임)"
   }
  ]
 }

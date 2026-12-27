@@ -206,7 +206,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "2 / 78",
+     "html": "2 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -218,7 +218,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 44,
+     "w": 43,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -505,7 +505,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "3 / 78",
+     "html": "3 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -966,7 +966,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "4 / 78",
+     "html": "4 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -978,7 +978,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 87,
+     "w": 86,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -1370,7 +1370,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "5 / 78",
+     "html": "5 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -1382,7 +1382,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 109,
+     "w": 108,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -2132,7 +2132,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "6 / 78",
+     "html": "6 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -2144,7 +2144,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 131,
+     "w": 129,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -2319,7 +2319,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "7 / 78",
+     "html": "7 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -2331,7 +2331,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 153,
+     "w": 151,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -2717,7 +2717,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "8 / 78",
+     "html": "8 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -2729,7 +2729,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 174,
+     "w": 172,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -3115,7 +3115,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "9 / 78",
+     "html": "9 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -3127,7 +3127,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 196,
+     "w": 194,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -3513,7 +3513,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "10 / 78",
+     "html": "10 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -3525,7 +3525,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 218,
+     "w": 215,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -4059,7 +4059,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "11 / 78",
+     "html": "11 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -4071,7 +4071,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 240,
+     "w": 237,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -4246,7 +4246,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "12 / 78",
+     "html": "12 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -4258,7 +4258,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 262,
+     "w": 258,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -4644,7 +4644,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "13 / 78",
+     "html": "13 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -4656,7 +4656,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 283,
+     "w": 280,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -5042,7 +5042,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "14 / 78",
+     "html": "14 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -5054,7 +5054,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 305,
+     "w": 301,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -5498,7 +5498,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "15 / 78",
+     "html": "15 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -5510,7 +5510,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 327,
+     "w": 323,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -6172,7 +6172,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "16 / 78",
+     "html": "16 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -6184,7 +6184,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 349,
+     "w": 344,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -6359,7 +6359,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "17 / 78",
+     "html": "17 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -6371,7 +6371,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 371,
+     "w": 366,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -6742,7 +6742,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "18 / 78",
+     "html": "18 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -6754,7 +6754,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 392,
+     "w": 387,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -7096,7 +7096,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "19 / 78",
+     "html": "19 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -7108,7 +7108,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 414,
+     "w": 409,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -7283,7 +7283,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "20 / 78",
+     "html": "20 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -7295,7 +7295,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 436,
+     "w": 430,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -7829,7 +7829,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "21 / 78",
+     "html": "21 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -7841,7 +7841,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 458,
+     "w": 452,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -8477,7 +8477,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "22 / 78",
+     "html": "22 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -8489,7 +8489,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 479,
+     "w": 473,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -8901,7 +8901,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "23 / 78",
+     "html": "23 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -8913,7 +8913,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 501,
+     "w": 495,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -9088,7 +9088,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "24 / 78",
+     "html": "24 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -9100,7 +9100,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 523,
+     "w": 516,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -9486,7 +9486,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "25 / 78",
+     "html": "25 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -9498,7 +9498,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 545,
+     "w": 538,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -9884,7 +9884,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "26 / 78",
+     "html": "26 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -9896,7 +9896,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 567,
+     "w": 559,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -10334,7 +10334,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "27 / 78",
+     "html": "27 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -10346,7 +10346,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 588,
+     "w": 581,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -10784,7 +10784,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "28 / 78",
+     "html": "28 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -10796,7 +10796,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 610,
+     "w": 603,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -11206,7 +11206,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "29 / 78",
+     "html": "29 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -11218,7 +11218,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 632,
+     "w": 624,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -11756,7 +11756,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "30 / 78",
+     "html": "30 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -11768,7 +11768,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 654,
+     "w": 646,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -12176,7 +12176,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "31 / 78",
+     "html": "31 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -12188,7 +12188,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 676,
+     "w": 667,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -12363,7 +12363,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "32 / 78",
+     "html": "32 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -12375,7 +12375,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 697,
+     "w": 689,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -12939,7 +12939,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "33 / 78",
+     "html": "33 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -12951,7 +12951,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 719,
+     "w": 710,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -13333,7 +13333,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "34 / 78",
+     "html": "34 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -13345,7 +13345,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 741,
+     "w": 732,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -13520,7 +13520,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "35 / 78",
+     "html": "35 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -13532,7 +13532,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 763,
+     "w": 753,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -13970,7 +13970,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "36 / 78",
+     "html": "36 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -13982,7 +13982,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 785,
+     "w": 775,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -14420,7 +14420,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "37 / 78",
+     "html": "37 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -14432,7 +14432,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 806,
+     "w": 796,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -15091,7 +15091,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "38 / 78",
+     "html": "38 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -15103,7 +15103,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 828,
+     "w": 818,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -15733,7 +15733,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "39 / 78",
+     "html": "39 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -15745,7 +15745,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 850,
+     "w": 839,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -16165,7 +16165,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "40 / 78",
+     "html": "40 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -16177,7 +16177,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 872,
+     "w": 861,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -16792,7 +16792,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "41 / 78",
+     "html": "41 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -16804,7 +16804,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 894,
+     "w": 882,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -17386,7 +17386,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "42 / 78",
+     "html": "42 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -17398,7 +17398,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 915,
+     "w": 904,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -18028,7 +18028,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "43 / 78",
+     "html": "43 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -18040,7 +18040,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 937,
+     "w": 925,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -18671,7 +18671,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "44 / 78",
+     "html": "44 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -18683,7 +18683,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 959,
+     "w": 947,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -19298,7 +19298,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "45 / 78",
+     "html": "45 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -19310,7 +19310,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 981,
+     "w": 968,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -19925,7 +19925,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "46 / 78",
+     "html": "46 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -19937,7 +19937,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 1003,
+     "w": 990,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -20567,7 +20567,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "47 / 78",
+     "html": "47 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -20579,7 +20579,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 1024,
+     "w": 1011,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -20656,7 +20656,7 @@
      "y": 242,
      "w": 830,
      "h": 478,
-     "src": "media/iso/evalroom2-b.jpg",
+     "src": "media/iso/t-firstin-g-evalroom3.jpg",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -20754,7 +20754,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "48 / 78",
+     "html": "48 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -20766,7 +20766,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 1046,
+     "w": 1033,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -20812,7 +20812,7 @@
      "y": 242,
      "w": 1060,
      "h": 596,
-     "src": "media/iso/evalroom2-b.jpg",
+     "src": "media/iso/t-firstin-g-evalroom3.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -21093,7 +21093,7 @@
      }
     ]
    },
-   "notes": "[클릭 1 · 2] 오른쪽 칸 · 벽 [클릭 3] 결론.\n[그림] media/iso/evalroom2-b.jpg(3344×1882) — 「실기평가표 해설」의 질의응답 장에 쓴 firstin-g-evalroom2.jpg 에 등판 「소방」을 얹은 판(tools/iso-ref/evalback.py).\n[용어] 그 교안에서 왼쪽은 「선착대장 — 혼자」, 오른쪽은 「평가관 3명 — 다른 칸」이다. 벽으로 나눠 서로 얼굴을 보지 않는다(상호 블라인드)는 것도 그 교안의 노트에서 옮겼다.\n[복장] 등판은 「소방 119」 — 큰 119 위에 작은 소방(기준 사진과 같은 배치).\n[확인 필요] 실제 평가실의 모습 · 평가관 자리는 운영기관마다 다를 수 있다(교육용 그림).",
+   "notes": "[클릭 1 · 2] 오른쪽 칸 · 벽 [클릭 3] 결론.\n[그림] media/firstin-g-evalroom3.jpg(3344×1882) — 「실기평가표 해설」이 지금 쓰는 판(2026-12-27 대조).\n[지난 판] iso/evalroom2-b.jpg.\n[용어] 그 교안에서 왼쪽은 「선착대장 — 혼자」, 오른쪽은 「평가관 3명 — 다른 칸」이다. 벽으로 나눠 서로 얼굴을 보지 않는다(상호 블라인드)는 것도 그 교안의 노트에서 옮겼다.\n[복장] 등판은 「소방 119」 — 큰 119 위에 작은 소방(기준 사진과 같은 배치).\n[확인 필요] 실제 평가실의 모습 · 평가관 자리는 운영기관마다 다를 수 있다(교육용 그림).",
    "tr": "morph"
   },
   {
@@ -21158,7 +21158,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "49 / 78",
+     "html": "49 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -21170,7 +21170,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 1068,
+     "w": 1054,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -21361,7 +21361,7 @@
      "y": 568,
      "w": 533.3333333333334,
      "h": 232,
-     "src": "media/iso/control2-b.jpg",
+     "src": "media/iso/t-firstin-g-control3.jpg",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -21546,7 +21546,7 @@
      }
     ]
    },
-   "notes": "[그림] media/firstin-g-qa.jpg · firstin-g-qa-d.jpg · iso/x-xvr-room.jpg · iso/control2-b.jpg(firstin-g-control2.jpg 의 등판에 「소방」을 얹은 판, tools/iso-ref/evalback.py) · iso/mci-hospital-soft.webp(다수사상자 교안 미니어처 판 4장) · firstin-v-judges.mp4(「실기평가표 해설」 3쪽 — 평가실 두 칸 그림의 평가관 칸에 현장이 움직이는 모니터 세 대를 넣은 영상, tools/firstin-deck/cut/r25_judges.py · 2026-12-27).\n[복장] 네 그림과 영상 모두 등판 「소방 119」.\n[판단] 평가실은 한 칸 판보다 앞 장의 두 칸 판이 나중 것이다(한 칸 판은 평가관과 평가받는 사람이 같은 방에 있다).",
+   "notes": "[그림] media/firstin-g-qa.jpg · firstin-g-qa-d.jpg · iso/x-xvr-room.jpg · firstin-g-control3.jpg(「실기평가표 해설」이 지금 쓰는 판 — 지난 판 iso/control2-b.jpg) · iso/mci-hospital-soft.webp(다수사상자 교안 미니어처 판 4장) · firstin-v-judges.mp4(「실기평가표 해설」 3쪽 — 평가실 두 칸 그림의 평가관 칸에 현장이 움직이는 모니터 세 대를 넣은 영상, tools/firstin-deck/cut/r25_judges.py · 2026-12-27).\n[복장] 네 그림과 영상 모두 등판 「소방 119」.\n[판단] 평가실은 한 칸 판보다 앞 장의 두 칸 판이 나중 것이다(한 칸 판은 평가관과 평가받는 사람이 같은 방에 있다).",
    "tr": "morph"
   },
   {
@@ -21611,7 +21611,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "50 / 78",
+     "html": "50 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -21623,7 +21623,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 1090,
+     "w": 1076,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -22157,7 +22157,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "51 / 78",
+     "html": "51 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -22169,7 +22169,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 1112,
+     "w": 1097,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -22703,7 +22703,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "52 / 78",
+     "html": "52 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -22715,7 +22715,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 1133,
+     "w": 1119,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -22954,7 +22954,7 @@
      "y": 568,
      "w": 533.3333333333334,
      "h": 232,
-     "src": "media/iso/t-firstin-g-enroute-f-e.jpg",
+     "src": "media/iso/t-firstin-g-enroute-f-g.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -23073,7 +23073,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 표지 · 정면 = firstin-g-front-d-c3.jpg · 진입 · 가까이 = firstin-g-entry-i-c9.jpg · 이양 · 가까이 = firstin-g-handover2-i-c9.jpg · 정리 · 가까이 = firstin-g-after-f-e.jpg · 출동 중 · 가까이 = firstin-g-enroute-f-e.jpg\n[배경] 「실기평가표 해설」이 지금 쓰는 판이다(2026-12-26 대조). 불꽃 · 연기 · 지휘관은 배경에 없다 — 69 · 70장 「움직이는 조각」과 인물 조각을 위에 얹는다.\n[그을음] 이름 끝 -c6 · -c9 = 불타는 중(창 둘레 그을음), -c12 = 불 끈 뒤(위층까지 번진 그을음).\n[앞 판] 그을음 · 의료소를 더하기 전 판(-h · -i)은 그림 보관함에 남아 있다.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 표지 · 정면 = firstin-g-front-d-c3.jpg · 진입 · 가까이 = firstin-g-entry-i-c9.jpg · 이양 · 가까이 = firstin-g-handover2-i-c9.jpg · 정리 · 가까이 = firstin-g-after-f-e.jpg · 출동 중 · 가까이 = firstin-g-enroute-f-g.jpg\n[배경] 「실기평가표 해설」이 지금 쓰는 판이다(2026-12-26 대조). 불꽃 · 연기 · 지휘관은 배경에 없다 — 69 · 70장 「움직이는 조각」과 인물 조각을 위에 얹는다.\n[그을음] 이름 끝 -c6 · -c9 = 불타는 중(창 둘레 그을음), -c12 = 불 끈 뒤(위층까지 번진 그을음).\n[앞 판] 그을음 · 의료소를 더하기 전 판(-h · -i)은 그림 보관함에 남아 있다.",
    "tr": "morph"
   },
   {
@@ -23138,7 +23138,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "53 / 78",
+     "html": "53 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -23150,7 +23150,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 1155,
+     "w": 1141,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -23684,7 +23684,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "54 / 78",
+     "html": "54 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -23696,7 +23696,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 1177,
+     "w": 1162,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -24230,7 +24230,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "55 / 78",
+     "html": "55 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -24242,7 +24242,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 1199,
+     "w": 1184,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -24776,7 +24776,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "56 / 78",
+     "html": "56 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -24788,7 +24788,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 1221,
+     "w": 1205,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -25322,7 +25322,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "57 / 78",
+     "html": "57 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -25334,7 +25334,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 1242,
+     "w": 1227,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -25676,7 +25676,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "58 / 78",
+     "html": "58 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -25688,7 +25688,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 1264,
+     "w": 1248,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -26222,7 +26222,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "59 / 78",
+     "html": "59 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -26234,7 +26234,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 1286,
+     "w": 1270,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -26768,7 +26768,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "60 / 78",
+     "html": "60 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -26780,7 +26780,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 1308,
+     "w": 1291,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -27314,7 +27314,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "61 / 78",
+     "html": "61 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -27326,7 +27326,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 1329,
+     "w": 1313,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -27762,7 +27762,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "62 / 78",
+     "html": "62 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -27774,7 +27774,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 1351,
+     "w": 1334,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -28013,10 +28013,10 @@
      "y": 568,
      "w": 533.3,
      "h": 232,
-     "src": "media/iso/t-firstin-v-orbit-d-p.jpg",
+     "src": "media/iso/t-firstin-v-orbit-e-p.jpg",
      "fit": "cover",
      "radius": 10,
-     "vsrc": "media/iso/t-firstin-v-orbit-d.mp4",
+     "vsrc": "media/iso/t-firstin-v-orbit-e.mp4",
      "anim": "fade",
      "py": 50
     },
@@ -28144,7 +28144,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 화염 속 지휘관 = mbrief/opening-icc-action-j.mp4 · 표지 · 투입 직전 = firstin-cover-e.mp4 · 출동 행렬 · 뒤따르기 = firstin-v-follow-b.mp4 · 현장 도착 = firstin-v-follow-arr-b.mp4 · 방면 돌아보기 = firstin-v-orbit-d.mp4 · 드론 영상 화면 = firstin-s-view360.webp.\n[쓰는 곳] 「실기평가표 해설」 1쪽(화염 속 지휘관) · 2쪽(표지 — 이 영상은 2쪽 화면을 그대로 찍은 것) · 20쪽(출동 행렬 · 현장 도착) · 25쪽(방면 돌아보기) · 39쪽(드론 영상 화면).\n[지난 판] 표지 · 처음 판 firstin-cover.mp4 · 보강판 firstin-cover-c.mp4 · 글 자리 비움 firstin-cover-d.mp4 · 화염 속 지휘관 mbrief/opening-icc-fire.mp4 · 표지 정지 그림 firstin-cover-b.jpg — 파일은 그림 보관함에 그대로 있다.\n[화면] 이 장은 보기용이라 영상이 모두 반복된다. 소리 없음.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 화염 속 지휘관 = mbrief/opening-icc-action-j.mp4 · 표지 · 투입 직전 = firstin-cover-e.mp4 · 출동 행렬 · 뒤따르기 = firstin-v-follow-b.mp4 · 현장 도착 = firstin-v-follow-arr-b.mp4 · 방면 돌아보기 = firstin-v-orbit-e.mp4 · 드론 영상 화면 = firstin-s-view360.webp.\n[쓰는 곳] 「실기평가표 해설」 1쪽(화염 속 지휘관) · 2쪽(표지 — 이 영상은 2쪽 화면을 그대로 찍은 것) · 20쪽(출동 행렬 · 현장 도착) · 25쪽(방면 돌아보기) · 39쪽(드론 영상 화면).\n[지난 판] 표지 · 처음 판 firstin-cover.mp4 · 보강판 firstin-cover-c.mp4 · 글 자리 비움 firstin-cover-d.mp4 · 화염 속 지휘관 mbrief/opening-icc-fire.mp4 · 표지 정지 그림 firstin-cover-b.jpg · 방면 돌아보기 firstin-v-orbit-d.mp4 — 파일은 그림 보관함에 그대로 있다.\n[화면] 이 장은 보기용이라 영상이 모두 반복된다. 소리 없음.",
    "tr": "morph"
   },
   {
@@ -28209,7 +28209,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "63 / 78",
+     "html": "63 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -28221,7 +28221,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 1373,
+     "w": 1356,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -28784,7 +28784,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "64 / 78",
+     "html": "64 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -28796,7 +28796,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 1395,
+     "w": 1377,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -29330,7 +29330,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "65 / 78",
+     "html": "65 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -29342,7 +29342,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 1417,
+     "w": 1399,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -30068,7 +30068,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "66 / 78",
+     "html": "66 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -30080,7 +30080,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 1438,
+     "w": 1420,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -30288,7 +30288,7 @@
      "y": 453.33333333333337,
      "w": 612,
      "h": 183.33333333333334,
-     "src": "media/iso/t-firstin-s-re2.webp",
+     "src": "media/iso/t-s-re24-hf.webp",
      "fit": "contain",
      "radius": 0,
      "anim": "wipe",
@@ -30336,7 +30336,7 @@
      "y": 666.6666666666667,
      "w": 612,
      "h": 183.33333333333334,
-     "src": "media/iso/t-firstin-s-en2.webp",
+     "src": "media/iso/t-firstin-s-en24-v.webp",
      "fit": "contain",
      "radius": 0,
      "anim": "wipe",
@@ -30453,7 +30453,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 지휘관 = iso/s-walk-cmdr-c.png · 진압대원 = iso/s-walk-crew-c.png · 구조대원 = iso/s-walk-rescue-c.png · 구조 · 옆 = firstin-s-re2.png · 진입 · 옆 = firstin-s-en2.png · 계단 오르기 = firstin-s-climb.png\n[쓰는 법] 한 줄 그림 한 장을 이미지 요소에 넣고 걷기(walk · sheet)를 켜면 길을 따라 걷는다. 칸 수 - 1 이 sheet 값이다(9칸 → 8, 5칸 → 4).",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 지휘관 = iso/s-walk-cmdr-c.png · 진압대원 = iso/s-walk-crew-c.png · 구조대원 = iso/s-walk-rescue-c.png · 구조 · 옆 = iso/s-re24-hf.webp · 진입 · 옆 = firstin-s-en24-v.webp · 계단 오르기 = firstin-s-climb.png\n[쓰는 법] 한 줄 그림 한 장을 이미지 요소에 넣고 걷기(walk · sheet)를 켜면 길을 따라 걷는다. 칸 수 - 1 이 sheet 값이다(9칸 → 8, 25칸 → 24). 「구조 · 옆」과 「진입 · 옆」은 원본이 25칸이라 화면에는 아홉 칸만 뽑아 보였다.\n[그림] 「구조 · 옆」은 공기용기의 밝은 자리가 뚫려 있던 것을 메운 판이다(tools/iso-ref/piecefix5.py).\n[지난 판] 5칸 띠 firstin-s-re2 · en2 · re-d2 · en-d2.png.",
    "tr": "morph"
   },
   {
@@ -30518,7 +30518,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "67 / 78",
+     "html": "67 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -30530,7 +30530,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 1460,
+     "w": 1442,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -30738,7 +30738,7 @@
      "y": 453.33333333333337,
      "w": 612,
      "h": 183.33333333333334,
-     "src": "media/iso/t-firstin-s-re-d2.webp",
+     "src": "media/iso/t-s-re24-d-hf.webp",
      "fit": "contain",
      "radius": 0,
      "anim": "wipe",
@@ -30786,7 +30786,7 @@
      "y": 666.6666666666667,
      "w": 612,
      "h": 183.33333333333334,
-     "src": "media/iso/t-firstin-s-en-d2.webp",
+     "src": "media/iso/t-firstin-s-en24-d-v.webp",
      "fit": "contain",
      "radius": 0,
      "anim": "wipe",
@@ -30855,7 +30855,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 지휘관 = iso/s-walk-cmdr-cd.png · 진압대원 = iso/s-walk-crew-cd.png · 구조대원 = iso/s-walk-rescue-cd.png · 구조 · 옆 = firstin-s-re-d2.png · 진입 · 옆 = firstin-s-en-d2.png\n[쓰는 법] 한 줄 그림 한 장을 이미지 요소에 넣고 걷기(walk · sheet)를 켜면 길을 따라 걷는다. 칸 수 - 1 이 sheet 값이다(9칸 → 8, 5칸 → 4).",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 지휘관 = iso/s-walk-cmdr-cd.png · 진압대원 = iso/s-walk-crew-cd.png · 구조대원 = iso/s-walk-rescue-cd.png · 구조 · 옆 = iso/s-re24-d-hf.webp · 진입 · 옆 = firstin-s-en24-d-v.webp\n[쓰는 법] 한 줄 그림 한 장을 이미지 요소에 넣고 걷기(walk · sheet)를 켜면 길을 따라 걷는다. 칸 수 - 1 이 sheet 값이다(9칸 → 8, 25칸 → 24). 「구조 · 옆」과 「진입 · 옆」은 원본이 25칸이라 화면에는 아홉 칸만 뽑아 보였다.\n[그림] 「구조 · 옆」은 공기용기의 밝은 자리가 뚫려 있던 것을 메운 판이다(tools/iso-ref/piecefix5.py).\n[지난 판] 5칸 띠 firstin-s-re2 · en2 · re-d2 · en-d2.png.",
    "tr": "morph"
   },
   {
@@ -30920,7 +30920,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "68 / 78",
+     "html": "68 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -30932,7 +30932,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 1482,
+     "w": 1463,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -31027,7 +31027,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/t-firstin-s-amb2-dl.webp",
+     "src": "media/iso/t-firstin-s-amb3-dl.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -31411,7 +31411,7 @@
      "y": 568,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/t-s-drone2-c.webp",
+     "src": "media/iso/t-s-drone2-e.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -31497,7 +31497,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 전기차 = firstin-s-ev.png · 구급차 · 저녁 = firstin-s-amb2-dl.png · 펌프차 · 저녁 = iso/s-pump-ed.png · 물탱크 · 저녁 = iso/s-tank-ed.png · 지휘차 · 저녁 = firstin-s-van-dl.png · 임시의료소 = firstin-s-tent3-dl.png · 드론 이착륙장 = iso/s-lz-ed.png · 복식사다리 = firstin-s-ladder.png · 구급차 · 받침 = firstin-o-amb.png · 조명 드론 = iso/s-drone2-c.png\n[그림] 펌프차 · 물탱크 · 이착륙장은 2026-12-26 에 다시 만든 판이다 — 뒤 모서리의 구멍, 조종자 발밑의 도로 조각, 잘린 고깔을 없앴다(tools/iso-ref/piecefix.py). 임시의료소는 오른쪽 아래가 잘려 있던 판(firstin-s-tent-d.png)을 새로 만든 천막으로 바꿨다.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 전기차 = firstin-s-ev.png · 구급차 · 저녁 = firstin-s-amb3-dl.png · 펌프차 · 저녁 = iso/s-pump-ed.png · 물탱크 · 저녁 = iso/s-tank-ed.png · 지휘차 · 저녁 = firstin-s-van-dl.png · 임시의료소 = firstin-s-tent3-dl.png · 드론 이착륙장 = iso/s-lz-ed.png · 복식사다리 = firstin-s-ladder.png · 구급차 · 받침 = firstin-o-amb.png · 조명 드론 = iso/s-drone2-e.png\n[그림] 펌프차 · 물탱크 · 이착륙장은 2026-12-26 에 다시 만든 판이다 — 뒤 모서리의 구멍, 조종자 발밑의 도로 조각, 잘린 고깔을 없앴다(tools/iso-ref/piecefix.py). 임시의료소는 오른쪽 아래가 잘려 있던 판(firstin-s-tent-d.png)을 새로 만든 천막으로 바꿨다. 조명 드론은 조명 상자 모서리와 날개 축 둘레의 뚫린 틈을 메웠다(piecefix5.py · 2026-12-27).\n[지난 판] 구급차 · 저녁 firstin-s-amb2-dl.png · 조명 드론 iso/s-drone2-c.png.",
    "tr": "morph"
   },
   {
@@ -31562,7 +31562,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "69 / 78",
+     "html": "69 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -31574,7 +31574,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 1504,
+     "w": 1485,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -31669,7 +31669,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/t-firstin-s-lens-ladder2.jpg",
+     "src": "media/iso/t-firstin-s-lens-ladder3.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -32139,7 +32139,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 전기차 확대 = firstin-s-lens-ev.jpg · 사다리 확대 = firstin-s-lens-ladder2.jpg · 방수구 확대 = iso/s-lens-pump-h.webp · 급수 확대 = firstin-s-lens-tank.webp · 조명 · 지휘관 = iso/s-lit-cmd-h.webp · 조명 · 출입구 = iso/s-lit-entry-h.webp · 조명 · 이양 = iso/s-lit-hand-h.webp · 조명 · 구조 = iso/s-lit-resc-h.webp · 조명 · 옥상 = firstin-s-lit-roof.webp · 건물 윗부분 = firstin-g-entry-top-n.png\n[쓰는 법] 「조명」 다섯은 저녁 장면 위 같은 자리에 겹치면 그곳만 밝아진다. 건물 윗부분은 드론을 가리는 덮개다.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 전기차 확대 = firstin-s-lens-ev.jpg · 사다리 확대 = firstin-s-lens-ladder3.jpg · 방수구 확대 = iso/s-lens-pump-h.webp · 급수 확대 = firstin-s-lens-tank.webp · 조명 · 지휘관 = iso/s-lit-cmd-h.webp · 조명 · 출입구 = iso/s-lit-entry-h.webp · 조명 · 이양 = iso/s-lit-hand-h.webp · 조명 · 구조 = iso/s-lit-resc-h.webp · 조명 · 옥상 = firstin-s-lit-roof.webp · 건물 윗부분 = firstin-g-entry-top-n.png\n[쓰는 법] 「조명」 다섯은 저녁 장면 위 같은 자리에 겹치면 그곳만 밝아진다. 건물 윗부분은 드론을 가리는 덮개다.\n[지난 판] 사다리 확대 firstin-s-lens-ladder2.jpg.",
    "tr": "morph"
   },
   {
@@ -32204,7 +32204,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "70 / 78",
+     "html": "70 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -32216,7 +32216,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 1526,
+     "w": 1506,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -32722,7 +32722,7 @@
      "y": 568,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/t-firstin-s-orbit3.webp",
+     "src": "media/iso/t-firstin-s-orbit6.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -32856,7 +32856,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 큰 불꽃 = firstin-s-flamev.webp · 검은 연기 = firstin-s-smokev.webp · 굵은 물줄기 = firstin-s-waterb.webp · 가는 물줄기 = firstin-s-water.webp · 급수 호스 ① = iso/s-sup2-e.webp · 급수 호스 ② = firstin-s-sup3.webp · 떨어지는 물체 = firstin-s-debris.webp · 드론 조명 = firstin-s-spot.webp · 드론 한 바퀴 = firstin-s-orbit3.webp · 드론 영상 화면 = iso/s-monl-e.webp\n[앞 판] firstin-s-flamea · smokea · sup1 · mon · orbit · orbit2.webp 는 고치기 전 판이라 화면에 싣지 않았다.\n[그림] 급수 호스 ① 원본 firstin-s-sup2.webp 는 나무 뒤로 지나가게 가운데를 지운 판이라, 지우지 않은 판을 따로 만들었다. 드론 영상 화면은 비어 있던 가운데 다리를 채웠다(tools/iso-ref/piecefix3.py).\n[판단] 「한 장에 둘까지」는 눈이 흩어지지 않게 하려는 내 의견이다.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 큰 불꽃 = firstin-s-flamev.webp · 검은 연기 = firstin-s-smokev.webp · 굵은 물줄기 = firstin-s-waterb.webp · 가는 물줄기 = firstin-s-water.webp · 급수 호스 ① = iso/s-sup2-e.webp · 급수 호스 ② = firstin-s-sup3.webp · 떨어지는 물체 = firstin-s-debris.webp · 드론 조명 = firstin-s-spot.webp · 드론 한 바퀴 = firstin-s-orbit6.webp · 드론 영상 화면 = iso/s-monl-e.webp\n[앞 판] firstin-s-flamea · smokea · sup1 · mon · orbit · orbit2 · orbit3.webp 는 고치기 전 판이라 화면에 싣지 않았다.\n[그림] 급수 호스 ① 원본 firstin-s-sup2.webp 는 나무 뒤로 지나가게 가운데를 지운 판이라, 지우지 않은 판을 따로 만들었다. 드론 영상 화면은 비어 있던 가운데 다리를 채웠다(tools/iso-ref/piecefix3.py).\n[판단] 「한 장에 둘까지」는 눈이 흩어지지 않게 하려는 내 의견이다.",
    "tr": "morph"
   },
   {
@@ -32921,7 +32921,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "71 / 78",
+     "html": "71 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -32933,7 +32933,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 1547,
+     "w": 1528,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -33124,7 +33124,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-s-lens-atk-b.webp",
+     "src": "media/iso/t-firstin-s-lens-atk-v.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -33316,7 +33316,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-v-follow.jpg",
+     "src": "media/iso/t-firstin-v-follow-b.jpg",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -33402,7 +33402,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 지휘소 · 상황판 = iso/mci-goal-02.webp · 의료소 · 부드러운 끝 = iso/mci-goal-01.webp · 분류 구역 · 부드러운 끝 = iso/mci-goal-03.webp · 방수조 확대 = firstin-s-lens-atk-b.webp · 방 전체 불길 = firstin-s-roomfire.webp · 창문 불길 = firstin-s-winfire2f.webp · 굵은 연기 기둥 = firstin-s-plume.webp · 출동 차량 줄 · 따라가기 = firstin-v-follow.jpg\n[들어온 날] 2026-12-26 — 다수사상자 교안(미니어처)과 「실기평가표 해설」에서 새로 만든 것.\n[움직임] 방수조 확대 · 방 전체 불길 · 창문 불길 · 굵은 연기 기둥은 저절로 움직인다. 출동 차량 줄은 영상 firstin-v-follow.mp4 의 첫 그림이다.\n[싣지 않은 것] 시민 다섯(iso/mci-civ-*.png)은 가로 82px 로 작아 키우면 흐리다. 저녁 장면의 -c2 판은 58 · 59장과 같은 장면의 색 보정 판이다.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 지휘소 · 상황판 = iso/mci-goal-02.webp · 의료소 · 부드러운 끝 = iso/mci-goal-01.webp · 분류 구역 · 부드러운 끝 = iso/mci-goal-03.webp · 방수조 확대 = firstin-s-lens-atk-v.webp · 방 전체 불길 = firstin-s-roomfire.webp · 창문 불길 = firstin-s-winfire2f.webp · 굵은 연기 기둥 = firstin-s-plume.webp · 출동 차량 줄 · 따라가기 = firstin-v-follow-b.jpg\n[들어온 날] 2026-12-26 — 다수사상자 교안(미니어처)과 「실기평가표 해설」에서 새로 만든 것.\n[움직임] 방수조 확대 · 방 전체 불길 · 창문 불길 · 굵은 연기 기둥은 저절로 움직인다. 출동 차량 줄은 영상 firstin-v-follow-b.mp4 의 그림이다.\n[지난 판] 방수조 확대 firstin-s-lens-atk-b.webp(검은 용기) · 출동 차량 줄 firstin-v-follow.jpg.\n[싣지 않은 것] 시민 다섯(iso/mci-civ-*.png)은 가로 82px 로 작아 키우면 흐리다. 저녁 장면의 -c2 판은 58 · 59장과 같은 장면의 색 보정 판이다.",
    "tr": "morph"
   },
   {
@@ -33467,7 +33467,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "72 / 78",
+     "html": "72 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -33479,7 +33479,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 1569,
+     "w": 1549,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -33493,7 +33493,7 @@
      "y": 116,
      "w": 1700,
      "h": 90,
-     "html": "새로 들어온 여덟 ② — 구조 · 이송 · 도착",
+     "html": "새로 들어온 여덟 ② — 도착 · 현장 · 지휘관",
      "fs": 54,
      "color": "#0B1B33",
      "weight": 800,
@@ -33670,7 +33670,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-s-aid-1.webp",
+     "src": "media/iso/t-firstin-g-arrend-b.jpg",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -33684,7 +33684,7 @@
      "y": 480,
      "w": 390.0,
      "h": 50,
-     "html": "부축해 나오기",
+     "html": "도착 마지막 장면",
      "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
@@ -33718,7 +33718,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-s-carry-1.webp",
+     "src": "media/iso/t-firstin-g-cutz2-n-h-c6.jpg",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -33732,7 +33732,7 @@
      "y": 806,
      "w": 390.0,
      "h": 50,
-     "html": "들것 운반",
+     "html": "건물 속 · 불타는 중",
      "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
@@ -33814,7 +33814,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-v-follow-arr.jpg",
+     "src": "media/iso/t-firstin-v-follow-arr-b.jpg",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -33862,7 +33862,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-v-orbit.jpg",
+     "src": "media/iso/t-firstin-v-orbit-e.jpg",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -33876,7 +33876,7 @@
      "y": 806,
      "w": 390.0,
      "h": 50,
-     "html": "드론 한 바퀴 · A방면",
+     "html": "방면 돌아보기 · A방면",
      "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
@@ -33910,7 +33910,7 @@
      "y": 900,
      "w": 1640,
      "h": 84,
-     "html": "구조한 뒤의 두 동작도 이제 조각이다 — 부축해 나오고, 들것으로 옮긴다",
+     "html": "도착하고, 돌아보고, 지시한다 — 도착 장면은 이 판에서 고른다",
      "fs": 30,
      "color": "#FFFFFF",
      "weight": 800,
@@ -33948,7 +33948,553 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 펌프차 · 옆 = firstin-s-pump-side.png · 지휘관 · 뒷모습 = firstin-s-cmdr-hd2-d.webp · 지휘관 · 왼팔 가리키기 = iso/fig-cmdr-point-l.webp · 부축해 나오기 = iso/s-aid-1.png · 들것 운반 = iso/s-carry-1.png · 버스 사고 · 부드러운 끝 = iso/mci-place-soft.webp · 차량 도착 · 따라가기 = firstin-v-follow-arr.jpg · 드론 한 바퀴 · A방면 = firstin-v-orbit.jpg\n[들어온 날] 2026-12-26 — 「실기평가표 해설」과 다수사상자 교안(미니어처)에서 새로 만든 것.\n[움직이게 쓰기] 부축 · 들것은 걷기 띠의 한 컷이다. 걸어가게 하려면 띠 원본 firstin-s-aid12.webp · firstin-s-carry8.webp 를 쓴다. 차량 도착 · 드론 한 바퀴는 영상 firstin-v-follow-arr.mp4 · firstin-v-orbit.mp4 의 그림이다.\n[확인 필요] 지휘관 뒷모습은 헬멧이 파랑에 가깝다. 이 교안의 기준은 청록(12장)이므로 앞모습과 나란히 쓸 때는 색을 맞춰 본다.\n[함께 들어온 것] 진입 · 구조 걷기 12컷 띠(firstin-s-en12 · re12.webp), 구급차 · 저녁 새 판(firstin-s-amb3-dl.png).",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 펌프차 · 옆 = firstin-s-pump-side.png · 지휘관 · 뒷모습 = firstin-s-cmdr-hd2-d.webp · 지휘관 · 왼팔 가리키기 = iso/fig-cmdr-point-l.webp · 도착 마지막 장면 = firstin-g-arrend-b.jpg · 건물 속 · 불타는 중 = firstin-g-cutz2-n-h-c6.jpg · 버스 사고 · 부드러운 끝 = iso/mci-place-soft.webp · 차량 도착 · 따라가기 = firstin-v-follow-arr-b.jpg · 방면 돌아보기 · A방면 = firstin-v-orbit-e.jpg\n[들어온 날] 2026-12-26 — 「실기평가표 해설」과 다수사상자 교안(미니어처)에서 새로 만든 것.\n[영상] 차량 도착 · 방면 돌아보기는 영상 firstin-v-follow-arr-b.mp4 · firstin-v-orbit-e.mp4 의 그림이다.\n[지난 판] 차량 도착 firstin-v-follow-arr.jpg · 드론 한 바퀴 firstin-v-orbit.jpg · 부축 iso/s-aid-1.png · 들것 iso/s-carry-1.png(움직이는 판이 다음 장에 있다).\n[확인 필요] 지휘관 뒷모습은 헬멧이 파랑에 가깝다. 이 교안의 기준은 청록(12장)이므로 앞모습과 나란히 쓸 때는 색을 맞춰 본다.\n[함께 들어온 것] 진입 · 구조 걷기 12컷 띠(firstin-s-en12 · re12.webp).",
+   "tr": "morph"
+  },
+  {
+   "id": "r-new3",
+   "layout": "free",
+   "bare": true,
+   "els": [
+    {
+     "id": "kb",
+     "type": "shape",
+     "x": 110,
+     "y": 88,
+     "w": 56,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#E8590C",
+     "radius": 0,
+     "html": ""
+    },
+    {
+     "id": "kk",
+     "type": "text",
+     "x": 184,
+     "y": 70,
+     "w": 1300,
+     "h": 40,
+     "html": "08 새 조각 ③",
+     "fs": 24,
+     "color": "#4A5A75",
+     "weight": 700,
+     "lh": 1.4
+    },
+    {
+     "id": "fl",
+     "type": "shape",
+     "x": 110,
+     "y": 1010,
+     "w": 1700,
+     "h": 2,
+     "shape": "rect",
+     "fill": "#B8C2D3",
+     "radius": 0,
+     "html": ""
+    },
+    {
+     "id": "fn",
+     "type": "text",
+     "x": 110,
+     "y": 1022,
+     "w": 1100,
+     "h": 36,
+     "html": "소방 레퍼런스 · 입체 미니어처 그림체",
+     "fs": 24,
+     "color": "#4A5A75",
+     "weight": 500,
+     "lh": 1.4
+    },
+    {
+     "id": "fp",
+     "type": "text",
+     "x": 1510,
+     "y": 1022,
+     "w": 300,
+     "h": 36,
+     "html": "73 / 79",
+     "fs": 24,
+     "color": "#0B1B33",
+     "weight": 800,
+     "align": "right",
+     "lh": 1.4
+    },
+    {
+     "id": "fb",
+     "type": "shape",
+     "x": 110,
+     "y": 1007,
+     "w": 1571,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#E8590C",
+     "radius": 0,
+     "html": ""
+    },
+    {
+     "id": "h73-1590",
+     "type": "text",
+     "x": 110,
+     "y": 116,
+     "w": 1700,
+     "h": 90,
+     "html": "새로 들어온 여덟 ③ — 저절로 움직이는 사람과 드론",
+     "fs": 54,
+     "color": "#0B1B33",
+     "weight": 800,
+     "align": "left",
+     "lh": 1.2,
+     "anim": "blur",
+     "dur": 0.6
+    },
+    {
+     "id": "g-1591",
+     "type": "shape",
+     "x": 110.0,
+     "y": 232,
+     "w": 410.0,
+     "h": 306,
+     "shape": "round",
+     "fill": "#FFFFFF",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "radius": 18,
+     "stroke": "#B8C2D3",
+     "sw": 2,
+     "delay": 0.0
+    },
+    {
+     "id": "g-1592",
+     "type": "image",
+     "x": 120.0,
+     "y": 242,
+     "w": 390.0,
+     "h": 232,
+     "src": "media/iso/t-firstin-s-cmdr-act2-d.webp",
+     "fit": "contain",
+     "radius": 10,
+     "anim": "zoom",
+     "dur": 0.6,
+     "delay": 0.0
+    },
+    {
+     "id": "g-1593",
+     "type": "text",
+     "x": 120.0,
+     "y": 480,
+     "w": 390.0,
+     "h": 50,
+     "html": "지휘관 · 가리키며 지시",
+     "fs": 28,
+     "color": "#0B1B33",
+     "weight": 800,
+     "align": "center",
+     "lh": 1.1,
+     "valign": "middle",
+     "delay": 0.0,
+     "anim": "fade"
+    },
+    {
+     "id": "g-1594",
+     "type": "shape",
+     "x": 540.0,
+     "y": 232,
+     "w": 410.0,
+     "h": 306,
+     "shape": "round",
+     "fill": "#FFFFFF",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "radius": 18,
+     "stroke": "#B8C2D3",
+     "sw": 2,
+     "delay": 0.05
+    },
+    {
+     "id": "g-1595",
+     "type": "image",
+     "x": 550.0,
+     "y": 242,
+     "w": 390.0,
+     "h": 232,
+     "src": "media/iso/t-firstin-s-cmdr-listen3.webp",
+     "fit": "contain",
+     "radius": 10,
+     "anim": "zoom",
+     "dur": 0.6,
+     "delay": 0.05
+    },
+    {
+     "id": "g-1596",
+     "type": "text",
+     "x": 550.0,
+     "y": 480,
+     "w": 390.0,
+     "h": 50,
+     "html": "지휘관 · 무전 듣기",
+     "fs": 28,
+     "color": "#0B1B33",
+     "weight": 800,
+     "align": "center",
+     "lh": 1.1,
+     "valign": "middle",
+     "delay": 0.05,
+     "anim": "fade"
+    },
+    {
+     "id": "g-1597",
+     "type": "shape",
+     "x": 970.0,
+     "y": 232,
+     "w": 410.0,
+     "h": 306,
+     "shape": "round",
+     "fill": "#FFFFFF",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "radius": 18,
+     "stroke": "#B8C2D3",
+     "sw": 2,
+     "delay": 0.1
+    },
+    {
+     "id": "g-1598",
+     "type": "image",
+     "x": 980.0,
+     "y": 242,
+     "w": 390.0,
+     "h": 232,
+     "src": "media/iso/t-s-retalk3-hf.webp",
+     "fit": "contain",
+     "radius": 10,
+     "anim": "zoom",
+     "dur": 0.6,
+     "delay": 0.1
+    },
+    {
+     "id": "g-1599",
+     "type": "text",
+     "x": 980.0,
+     "y": 480,
+     "w": 390.0,
+     "h": 50,
+     "html": "구조대원 · 무전 뒤 출발",
+     "fs": 28,
+     "color": "#0B1B33",
+     "weight": 800,
+     "align": "center",
+     "lh": 1.1,
+     "valign": "middle",
+     "delay": 0.1,
+     "anim": "fade"
+    },
+    {
+     "id": "g-1600",
+     "type": "shape",
+     "x": 1400.0,
+     "y": 232,
+     "w": 410.0,
+     "h": 306,
+     "shape": "round",
+     "fill": "#FFFFFF",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "radius": 18,
+     "stroke": "#B8C2D3",
+     "sw": 2,
+     "delay": 0.15000000000000002
+    },
+    {
+     "id": "g-1601",
+     "type": "image",
+     "x": 1410.0,
+     "y": 242,
+     "w": 390.0,
+     "h": 232,
+     "src": "media/iso/t-firstin-s-rit-ladder.webp",
+     "fit": "contain",
+     "radius": 10,
+     "anim": "zoom",
+     "dur": 0.6,
+     "delay": 0.15000000000000002
+    },
+    {
+     "id": "g-1602",
+     "type": "text",
+     "x": 1410.0,
+     "y": 480,
+     "w": 390.0,
+     "h": 50,
+     "html": "사다리 옮겨 세우기",
+     "fs": 28,
+     "color": "#0B1B33",
+     "weight": 800,
+     "align": "center",
+     "lh": 1.1,
+     "valign": "middle",
+     "delay": 0.15000000000000002,
+     "anim": "fade"
+    },
+    {
+     "id": "g-1603",
+     "type": "shape",
+     "x": 110.0,
+     "y": 558,
+     "w": 410.0,
+     "h": 306,
+     "shape": "round",
+     "fill": "#FFFFFF",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "radius": 18,
+     "stroke": "#B8C2D3",
+     "sw": 2,
+     "delay": 0.2
+    },
+    {
+     "id": "g-1604",
+     "type": "image",
+     "x": 120.0,
+     "y": 568,
+     "w": 390.0,
+     "h": 232,
+     "src": "media/iso/t-s-aid-w.webp",
+     "fit": "contain",
+     "radius": 10,
+     "anim": "zoom",
+     "dur": 0.6,
+     "delay": 0.2
+    },
+    {
+     "id": "g-1605",
+     "type": "text",
+     "x": 120.0,
+     "y": 806,
+     "w": 390.0,
+     "h": 50,
+     "html": "부축해 걷기",
+     "fs": 28,
+     "color": "#0B1B33",
+     "weight": 800,
+     "align": "center",
+     "lh": 1.1,
+     "valign": "middle",
+     "delay": 0.2,
+     "anim": "fade"
+    },
+    {
+     "id": "g-1606",
+     "type": "shape",
+     "x": 540.0,
+     "y": 558,
+     "w": 410.0,
+     "h": 306,
+     "shape": "round",
+     "fill": "#FFFFFF",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "radius": 18,
+     "stroke": "#B8C2D3",
+     "sw": 2,
+     "delay": 0.25
+    },
+    {
+     "id": "g-1607",
+     "type": "image",
+     "x": 550.0,
+     "y": 568,
+     "w": 390.0,
+     "h": 232,
+     "src": "media/iso/t-s-carry-w.webp",
+     "fit": "contain",
+     "radius": 10,
+     "anim": "zoom",
+     "dur": 0.6,
+     "delay": 0.25
+    },
+    {
+     "id": "g-1608",
+     "type": "text",
+     "x": 550.0,
+     "y": 806,
+     "w": 390.0,
+     "h": 50,
+     "html": "들것 나르기",
+     "fs": 28,
+     "color": "#0B1B33",
+     "weight": 800,
+     "align": "center",
+     "lh": 1.1,
+     "valign": "middle",
+     "delay": 0.25,
+     "anim": "fade"
+    },
+    {
+     "id": "g-1609",
+     "type": "shape",
+     "x": 970.0,
+     "y": 558,
+     "w": 410.0,
+     "h": 306,
+     "shape": "round",
+     "fill": "#FFFFFF",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "radius": 18,
+     "stroke": "#B8C2D3",
+     "sw": 2,
+     "delay": 0.30000000000000004
+    },
+    {
+     "id": "g-1610",
+     "type": "image",
+     "x": 980.0,
+     "y": 568,
+     "w": 390.0,
+     "h": 232,
+     "src": "media/iso/t-firstin-s-radiocrew.webp",
+     "fit": "contain",
+     "radius": 10,
+     "anim": "zoom",
+     "dur": 0.6,
+     "delay": 0.30000000000000004
+    },
+    {
+     "id": "g-1611",
+     "type": "text",
+     "x": 980.0,
+     "y": 806,
+     "w": 390.0,
+     "h": 50,
+     "html": "방수조 · 호스 끌고 대기",
+     "fs": 28,
+     "color": "#0B1B33",
+     "weight": 800,
+     "align": "center",
+     "lh": 1.1,
+     "valign": "middle",
+     "delay": 0.30000000000000004,
+     "anim": "fade"
+    },
+    {
+     "id": "g-1612",
+     "type": "shape",
+     "x": 1400.0,
+     "y": 558,
+     "w": 410.0,
+     "h": 306,
+     "shape": "round",
+     "fill": "#FFFFFF",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "radius": 18,
+     "stroke": "#B8C2D3",
+     "sw": 2,
+     "delay": 0.35000000000000003
+    },
+    {
+     "id": "g-1613",
+     "type": "image",
+     "x": 1410.0,
+     "y": 568,
+     "w": 390.0,
+     "h": 232,
+     "src": "media/iso/t-firstin-s-hover.webp",
+     "fit": "contain",
+     "radius": 10,
+     "anim": "zoom",
+     "dur": 0.6,
+     "delay": 0.35000000000000003
+    },
+    {
+     "id": "g-1614",
+     "type": "text",
+     "x": 1410.0,
+     "y": 806,
+     "w": 390.0,
+     "h": 50,
+     "html": "드론 · 떠 있기",
+     "fs": 28,
+     "color": "#0B1B33",
+     "weight": 800,
+     "align": "center",
+     "lh": 1.1,
+     "valign": "middle",
+     "delay": 0.35000000000000003,
+     "anim": "fade"
+    },
+    {
+     "id": "b-1615",
+     "type": "shape",
+     "x": 110,
+     "y": 900,
+     "w": 1700,
+     "h": 84,
+     "shape": "round",
+     "fill": "#E8590C",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "radius": 14,
+     "step": 1,
+     "anim": "wipe",
+     "dur": 0.7
+    },
+    {
+     "id": "b-1616",
+     "type": "text",
+     "x": 140,
+     "y": 900,
+     "w": 1640,
+     "h": 84,
+     "html": "움직이는 사람은 한 장에 한 팀만 — 눈이 그 동작을 따라간다",
+     "fs": 30,
+     "color": "#FFFFFF",
+     "weight": 800,
+     "align": "left",
+     "lh": 1.2,
+     "valign": "middle",
+     "step": 1,
+     "anim": "fade",
+     "delay": 0.3
+    }
+   ],
+   "bg": {
+    "src": "media/drone2nd-white-bg.jpg",
+    "dim": 0,
+    "tone": "none",
+    "motion": "zoom-in",
+    "speed": 0.6,
+    "amt": 0.5,
+    "fx": [
+     {
+      "t": "aura",
+      "x": 82,
+      "y": 78,
+      "r": 40,
+      "c": "orange",
+      "a": 0.22
+     },
+     {
+      "t": "aura",
+      "x": 18,
+      "y": 22,
+      "r": 40,
+      "c": "sky",
+      "a": 0.22
+     }
+    ]
+   },
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 지휘관 · 가리키며 지시 = firstin-s-cmdr-act2-d.webp · 지휘관 · 무전 듣기 = firstin-s-cmdr-listen3.webp · 구조대원 · 무전 뒤 출발 = iso/s-retalk3-hf.webp · 사다리 옮겨 세우기 = firstin-s-rit-ladder.webp · 부축해 걷기 = iso/s-aid-w.webp · 들것 나르기 = iso/s-carry-w.webp · 방수조 · 호스 끌고 대기 = firstin-s-radiocrew.webp · 드론 · 떠 있기 = firstin-s-hover.webp\n[들어온 날] 2026-12-27 — 「실기평가표 해설」에서 새로 만든 것.\n[움직임] 방수조만 멈춘 그림이고 나머지 일곱은 저절로 움직인다. 부축 · 들것은 걷기 띠(firstin-s-aid24-h · firstin-s-carry20.webp)를 제자리에서 걷게 만든 판이다 — 길을 따라 걷게 하려면 띠 원본에 걷기(walk · sheet 24 · 20)를 켠다.\n[그림] 구조대원은 공기용기의 밝은 자리가 뚫려 있던 것을 메운 판이다(tools/iso-ref/piecefix5.py).\n[판단] 「한 장에 한 팀만」은 눈이 흩어지지 않게 하려는 내 의견이다.\n[싣지 않은 것] 전기차 불(firstin-s-evfire.webp)은 가로등 자리를 세로로 비워 둔 판이라 그 장면에서만 맞는다.",
    "tr": "morph"
   },
   {
@@ -34013,7 +34559,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "73 / 78",
+     "html": "74 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -34025,7 +34571,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 1591,
+     "w": 1592,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -34033,7 +34579,7 @@
      "html": ""
     },
     {
-     "id": "h73-1590",
+     "id": "h74-1617",
      "type": "text",
      "x": 110,
      "y": 116,
@@ -34049,7 +34595,7 @@
      "dur": 0.6
     },
     {
-     "id": "g-1591",
+     "id": "g-1618",
      "type": "shape",
      "x": 110.0,
      "y": 232,
@@ -34066,7 +34612,7 @@
      "delay": 0.0
     },
     {
-     "id": "g-1592",
+     "id": "g-1619",
      "type": "image",
      "x": 120.0,
      "y": 242,
@@ -34080,7 +34626,7 @@
      "delay": 0.0
     },
     {
-     "id": "g-1593",
+     "id": "g-1620",
      "type": "text",
      "x": 120.0,
      "y": 480,
@@ -34097,7 +34643,7 @@
      "anim": "fade"
     },
     {
-     "id": "g-1594",
+     "id": "g-1621",
      "type": "shape",
      "x": 396.6666666666667,
      "y": 232,
@@ -34114,7 +34660,7 @@
      "delay": 0.05
     },
     {
-     "id": "g-1595",
+     "id": "g-1622",
      "type": "image",
      "x": 406.6666666666667,
      "y": 242,
@@ -34128,7 +34674,7 @@
      "delay": 0.05
     },
     {
-     "id": "g-1596",
+     "id": "g-1623",
      "type": "text",
      "x": 406.6666666666667,
      "y": 480,
@@ -34145,7 +34691,7 @@
      "anim": "fade"
     },
     {
-     "id": "g-1597",
+     "id": "g-1624",
      "type": "shape",
      "x": 683.3333333333334,
      "y": 232,
@@ -34162,7 +34708,7 @@
      "delay": 0.1
     },
     {
-     "id": "g-1598",
+     "id": "g-1625",
      "type": "image",
      "x": 693.3333333333334,
      "y": 242,
@@ -34176,7 +34722,7 @@
      "delay": 0.1
     },
     {
-     "id": "g-1599",
+     "id": "g-1626",
      "type": "text",
      "x": 693.3333333333334,
      "y": 480,
@@ -34193,7 +34739,7 @@
      "anim": "fade"
     },
     {
-     "id": "g-1600",
+     "id": "g-1627",
      "type": "shape",
      "x": 970.0,
      "y": 232,
@@ -34210,7 +34756,7 @@
      "delay": 0.15000000000000002
     },
     {
-     "id": "g-1601",
+     "id": "g-1628",
      "type": "image",
      "x": 980.0,
      "y": 242,
@@ -34224,7 +34770,7 @@
      "delay": 0.15000000000000002
     },
     {
-     "id": "g-1602",
+     "id": "g-1629",
      "type": "text",
      "x": 980.0,
      "y": 480,
@@ -34241,7 +34787,7 @@
      "anim": "fade"
     },
     {
-     "id": "g-1603",
+     "id": "g-1630",
      "type": "shape",
      "x": 1256.6666666666667,
      "y": 232,
@@ -34258,7 +34804,7 @@
      "delay": 0.2
     },
     {
-     "id": "g-1604",
+     "id": "g-1631",
      "type": "image",
      "x": 1266.6666666666667,
      "y": 242,
@@ -34272,7 +34818,7 @@
      "delay": 0.2
     },
     {
-     "id": "g-1605",
+     "id": "g-1632",
      "type": "text",
      "x": 1266.6666666666667,
      "y": 480,
@@ -34289,7 +34835,7 @@
      "anim": "fade"
     },
     {
-     "id": "g-1606",
+     "id": "g-1633",
      "type": "shape",
      "x": 1543.3333333333335,
      "y": 232,
@@ -34306,7 +34852,7 @@
      "delay": 0.25
     },
     {
-     "id": "g-1607",
+     "id": "g-1634",
      "type": "image",
      "x": 1553.3333333333335,
      "y": 242,
@@ -34320,7 +34866,7 @@
      "delay": 0.25
     },
     {
-     "id": "g-1608",
+     "id": "g-1635",
      "type": "text",
      "x": 1553.3333333333335,
      "y": 480,
@@ -34337,7 +34883,7 @@
      "anim": "fade"
     },
     {
-     "id": "g-1609",
+     "id": "g-1636",
      "type": "shape",
      "x": 110.0,
      "y": 558,
@@ -34354,7 +34900,7 @@
      "delay": 0.30000000000000004
     },
     {
-     "id": "g-1610",
+     "id": "g-1637",
      "type": "image",
      "x": 120.0,
      "y": 568,
@@ -34368,7 +34914,7 @@
      "delay": 0.30000000000000004
     },
     {
-     "id": "g-1611",
+     "id": "g-1638",
      "type": "text",
      "x": 120.0,
      "y": 806,
@@ -34385,7 +34931,7 @@
      "anim": "fade"
     },
     {
-     "id": "g-1612",
+     "id": "g-1639",
      "type": "shape",
      "x": 396.6666666666667,
      "y": 558,
@@ -34402,7 +34948,7 @@
      "delay": 0.35000000000000003
     },
     {
-     "id": "g-1613",
+     "id": "g-1640",
      "type": "image",
      "x": 406.6666666666667,
      "y": 568,
@@ -34416,7 +34962,7 @@
      "delay": 0.35000000000000003
     },
     {
-     "id": "g-1614",
+     "id": "g-1641",
      "type": "text",
      "x": 406.6666666666667,
      "y": 806,
@@ -34433,7 +34979,7 @@
      "anim": "fade"
     },
     {
-     "id": "g-1615",
+     "id": "g-1642",
      "type": "shape",
      "x": 683.3333333333334,
      "y": 558,
@@ -34450,7 +34996,7 @@
      "delay": 0.4
     },
     {
-     "id": "g-1616",
+     "id": "g-1643",
      "type": "image",
      "x": 693.3333333333334,
      "y": 568,
@@ -34464,7 +35010,7 @@
      "delay": 0.4
     },
     {
-     "id": "g-1617",
+     "id": "g-1644",
      "type": "text",
      "x": 693.3333333333334,
      "y": 806,
@@ -34481,7 +35027,7 @@
      "anim": "fade"
     },
     {
-     "id": "g-1618",
+     "id": "g-1645",
      "type": "shape",
      "x": 970.0,
      "y": 558,
@@ -34498,7 +35044,7 @@
      "delay": 0.45
     },
     {
-     "id": "g-1619",
+     "id": "g-1646",
      "type": "image",
      "x": 980.0,
      "y": 568,
@@ -34512,7 +35058,7 @@
      "delay": 0.45
     },
     {
-     "id": "g-1620",
+     "id": "g-1647",
      "type": "text",
      "x": 980.0,
      "y": 806,
@@ -34529,7 +35075,7 @@
      "anim": "fade"
     },
     {
-     "id": "g-1621",
+     "id": "g-1648",
      "type": "shape",
      "x": 1256.6666666666667,
      "y": 558,
@@ -34546,7 +35092,7 @@
      "delay": 0.5
     },
     {
-     "id": "g-1622",
+     "id": "g-1649",
      "type": "image",
      "x": 1266.6666666666667,
      "y": 568,
@@ -34560,7 +35106,7 @@
      "delay": 0.5
     },
     {
-     "id": "g-1623",
+     "id": "g-1650",
      "type": "text",
      "x": 1266.6666666666667,
      "y": 806,
@@ -34577,7 +35123,7 @@
      "anim": "fade"
     },
     {
-     "id": "g-1624",
+     "id": "g-1651",
      "type": "shape",
      "x": 1543.3333333333335,
      "y": 558,
@@ -34594,7 +35140,7 @@
      "delay": 0.55
     },
     {
-     "id": "g-1625",
+     "id": "g-1652",
      "type": "image",
      "x": 1553.3333333333335,
      "y": 568,
@@ -34608,7 +35154,7 @@
      "delay": 0.55
     },
     {
-     "id": "g-1626",
+     "id": "g-1653",
      "type": "text",
      "x": 1553.3333333333335,
      "y": 806,
@@ -34625,7 +35171,7 @@
      "anim": "fade"
     },
     {
-     "id": "b-1627",
+     "id": "b-1654",
      "type": "shape",
      "x": 110,
      "y": 900,
@@ -34642,7 +35188,7 @@
      "dur": 0.7
     },
     {
-     "id": "b-1628",
+     "id": "b-1655",
      "type": "text",
      "x": 140,
      "y": 900,
@@ -34670,16 +35216,16 @@
     "fx": [
      {
       "t": "aura",
-      "x": 82,
-      "y": 78,
+      "x": 70,
+      "y": 20,
       "r": 40,
       "c": "orange",
       "a": 0.22
      },
      {
       "t": "aura",
-      "x": 18,
-      "y": 22,
+      "x": 30,
+      "y": 80,
       "r": 40,
       "c": "sky",
       "a": 0.22
@@ -34751,7 +35297,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "74 / 78",
+     "html": "75 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -34763,7 +35309,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 1613,
+     "w": 1614,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -34771,7 +35317,7 @@
      "html": ""
     },
     {
-     "id": "h74-1629",
+     "id": "h75-1656",
      "type": "text",
      "x": 110,
      "y": 116,
@@ -34787,7 +35333,7 @@
      "dur": 0.6
     },
     {
-     "id": "g-1630",
+     "id": "g-1657",
      "type": "shape",
      "x": 110.0,
      "y": 232,
@@ -34804,7 +35350,7 @@
      "delay": 0.0
     },
     {
-     "id": "g-1631",
+     "id": "g-1658",
      "type": "image",
      "x": 120.0,
      "y": 242,
@@ -34818,7 +35364,7 @@
      "delay": 0.0
     },
     {
-     "id": "g-1632",
+     "id": "g-1659",
      "type": "text",
      "x": 120.0,
      "y": 480,
@@ -34835,7 +35381,7 @@
      "anim": "fade"
     },
     {
-     "id": "g-1633",
+     "id": "g-1660",
      "type": "shape",
      "x": 282.0,
      "y": 232,
@@ -34852,7 +35398,7 @@
      "delay": 0.05
     },
     {
-     "id": "g-1634",
+     "id": "g-1661",
      "type": "image",
      "x": 292.0,
      "y": 242,
@@ -34866,7 +35412,7 @@
      "delay": 0.05
     },
     {
-     "id": "g-1635",
+     "id": "g-1662",
      "type": "text",
      "x": 292.0,
      "y": 480,
@@ -34883,7 +35429,7 @@
      "anim": "fade"
     },
     {
-     "id": "g-1636",
+     "id": "g-1663",
      "type": "shape",
      "x": 454.0,
      "y": 232,
@@ -34900,7 +35446,7 @@
      "delay": 0.1
     },
     {
-     "id": "g-1637",
+     "id": "g-1664",
      "type": "image",
      "x": 464.0,
      "y": 242,
@@ -34914,7 +35460,7 @@
      "delay": 0.1
     },
     {
-     "id": "g-1638",
+     "id": "g-1665",
      "type": "text",
      "x": 464.0,
      "y": 480,
@@ -34931,7 +35477,7 @@
      "anim": "fade"
     },
     {
-     "id": "g-1639",
+     "id": "g-1666",
      "type": "shape",
      "x": 626.0,
      "y": 232,
@@ -34948,7 +35494,7 @@
      "delay": 0.15000000000000002
     },
     {
-     "id": "g-1640",
+     "id": "g-1667",
      "type": "image",
      "x": 636.0,
      "y": 242,
@@ -34962,7 +35508,7 @@
      "delay": 0.15000000000000002
     },
     {
-     "id": "g-1641",
+     "id": "g-1668",
      "type": "text",
      "x": 636.0,
      "y": 480,
@@ -34979,7 +35525,7 @@
      "anim": "fade"
     },
     {
-     "id": "g-1642",
+     "id": "g-1669",
      "type": "shape",
      "x": 798.0,
      "y": 232,
@@ -34996,7 +35542,7 @@
      "delay": 0.2
     },
     {
-     "id": "g-1643",
+     "id": "g-1670",
      "type": "image",
      "x": 808.0,
      "y": 242,
@@ -35010,7 +35556,7 @@
      "delay": 0.2
     },
     {
-     "id": "g-1644",
+     "id": "g-1671",
      "type": "text",
      "x": 808.0,
      "y": 480,
@@ -35027,7 +35573,7 @@
      "anim": "fade"
     },
     {
-     "id": "g-1645",
+     "id": "g-1672",
      "type": "shape",
      "x": 970.0,
      "y": 232,
@@ -35044,7 +35590,7 @@
      "delay": 0.25
     },
     {
-     "id": "g-1646",
+     "id": "g-1673",
      "type": "image",
      "x": 980.0,
      "y": 242,
@@ -35058,7 +35604,7 @@
      "delay": 0.25
     },
     {
-     "id": "g-1647",
+     "id": "g-1674",
      "type": "text",
      "x": 980.0,
      "y": 480,
@@ -35075,7 +35621,7 @@
      "anim": "fade"
     },
     {
-     "id": "g-1648",
+     "id": "g-1675",
      "type": "shape",
      "x": 1142.0,
      "y": 232,
@@ -35092,7 +35638,7 @@
      "delay": 0.30000000000000004
     },
     {
-     "id": "g-1649",
+     "id": "g-1676",
      "type": "image",
      "x": 1152.0,
      "y": 242,
@@ -35106,7 +35652,7 @@
      "delay": 0.30000000000000004
     },
     {
-     "id": "g-1650",
+     "id": "g-1677",
      "type": "text",
      "x": 1152.0,
      "y": 480,
@@ -35123,7 +35669,7 @@
      "anim": "fade"
     },
     {
-     "id": "g-1651",
+     "id": "g-1678",
      "type": "shape",
      "x": 1314.0,
      "y": 232,
@@ -35140,7 +35686,7 @@
      "delay": 0.35000000000000003
     },
     {
-     "id": "g-1652",
+     "id": "g-1679",
      "type": "image",
      "x": 1324.0,
      "y": 242,
@@ -35154,7 +35700,7 @@
      "delay": 0.35000000000000003
     },
     {
-     "id": "g-1653",
+     "id": "g-1680",
      "type": "text",
      "x": 1324.0,
      "y": 480,
@@ -35171,7 +35717,7 @@
      "anim": "fade"
     },
     {
-     "id": "g-1654",
+     "id": "g-1681",
      "type": "shape",
      "x": 1486.0,
      "y": 232,
@@ -35188,7 +35734,7 @@
      "delay": 0.4
     },
     {
-     "id": "g-1655",
+     "id": "g-1682",
      "type": "image",
      "x": 1496.0,
      "y": 242,
@@ -35202,7 +35748,7 @@
      "delay": 0.4
     },
     {
-     "id": "g-1656",
+     "id": "g-1683",
      "type": "text",
      "x": 1496.0,
      "y": 480,
@@ -35219,7 +35765,7 @@
      "anim": "fade"
     },
     {
-     "id": "g-1657",
+     "id": "g-1684",
      "type": "shape",
      "x": 1658.0,
      "y": 232,
@@ -35236,7 +35782,7 @@
      "delay": 0.45
     },
     {
-     "id": "g-1658",
+     "id": "g-1685",
      "type": "image",
      "x": 1668.0,
      "y": 242,
@@ -35250,7 +35796,7 @@
      "delay": 0.45
     },
     {
-     "id": "g-1659",
+     "id": "g-1686",
      "type": "text",
      "x": 1668.0,
      "y": 480,
@@ -35267,7 +35813,7 @@
      "anim": "fade"
     },
     {
-     "id": "g-1660",
+     "id": "g-1687",
      "type": "shape",
      "x": 110.0,
      "y": 558,
@@ -35284,7 +35830,7 @@
      "delay": 0.5
     },
     {
-     "id": "g-1661",
+     "id": "g-1688",
      "type": "image",
      "x": 120.0,
      "y": 568,
@@ -35298,7 +35844,7 @@
      "delay": 0.5
     },
     {
-     "id": "g-1662",
+     "id": "g-1689",
      "type": "text",
      "x": 120.0,
      "y": 806,
@@ -35315,7 +35861,7 @@
      "anim": "fade"
     },
     {
-     "id": "g-1663",
+     "id": "g-1690",
      "type": "shape",
      "x": 282.0,
      "y": 558,
@@ -35332,7 +35878,7 @@
      "delay": 0.55
     },
     {
-     "id": "g-1664",
+     "id": "g-1691",
      "type": "image",
      "x": 292.0,
      "y": 568,
@@ -35346,7 +35892,7 @@
      "delay": 0.55
     },
     {
-     "id": "g-1665",
+     "id": "g-1692",
      "type": "text",
      "x": 292.0,
      "y": 806,
@@ -35363,7 +35909,7 @@
      "anim": "fade"
     },
     {
-     "id": "g-1666",
+     "id": "g-1693",
      "type": "shape",
      "x": 454.0,
      "y": 558,
@@ -35380,7 +35926,7 @@
      "delay": 0.6000000000000001
     },
     {
-     "id": "g-1667",
+     "id": "g-1694",
      "type": "image",
      "x": 464.0,
      "y": 568,
@@ -35394,7 +35940,7 @@
      "delay": 0.6000000000000001
     },
     {
-     "id": "g-1668",
+     "id": "g-1695",
      "type": "text",
      "x": 464.0,
      "y": 806,
@@ -35411,7 +35957,7 @@
      "anim": "fade"
     },
     {
-     "id": "g-1669",
+     "id": "g-1696",
      "type": "shape",
      "x": 626.0,
      "y": 558,
@@ -35428,7 +35974,7 @@
      "delay": 0.65
     },
     {
-     "id": "g-1670",
+     "id": "g-1697",
      "type": "image",
      "x": 636.0,
      "y": 568,
@@ -35442,7 +35988,7 @@
      "delay": 0.65
     },
     {
-     "id": "g-1671",
+     "id": "g-1698",
      "type": "text",
      "x": 636.0,
      "y": 806,
@@ -35459,7 +36005,7 @@
      "anim": "fade"
     },
     {
-     "id": "g-1672",
+     "id": "g-1699",
      "type": "shape",
      "x": 798.0,
      "y": 558,
@@ -35476,7 +36022,7 @@
      "delay": 0.7000000000000001
     },
     {
-     "id": "g-1673",
+     "id": "g-1700",
      "type": "image",
      "x": 808.0,
      "y": 568,
@@ -35490,7 +36036,7 @@
      "delay": 0.7000000000000001
     },
     {
-     "id": "g-1674",
+     "id": "g-1701",
      "type": "text",
      "x": 808.0,
      "y": 806,
@@ -35507,7 +36053,7 @@
      "anim": "fade"
     },
     {
-     "id": "g-1675",
+     "id": "g-1702",
      "type": "shape",
      "x": 970.0,
      "y": 558,
@@ -35524,7 +36070,7 @@
      "delay": 0.75
     },
     {
-     "id": "g-1676",
+     "id": "g-1703",
      "type": "image",
      "x": 980.0,
      "y": 568,
@@ -35538,7 +36084,7 @@
      "delay": 0.75
     },
     {
-     "id": "g-1677",
+     "id": "g-1704",
      "type": "text",
      "x": 980.0,
      "y": 806,
@@ -35555,7 +36101,7 @@
      "anim": "fade"
     },
     {
-     "id": "g-1678",
+     "id": "g-1705",
      "type": "shape",
      "x": 1142.0,
      "y": 558,
@@ -35572,7 +36118,7 @@
      "delay": 0.8
     },
     {
-     "id": "g-1679",
+     "id": "g-1706",
      "type": "image",
      "x": 1152.0,
      "y": 568,
@@ -35586,7 +36132,7 @@
      "delay": 0.8
     },
     {
-     "id": "g-1680",
+     "id": "g-1707",
      "type": "text",
      "x": 1152.0,
      "y": 806,
@@ -35603,7 +36149,7 @@
      "anim": "fade"
     },
     {
-     "id": "g-1681",
+     "id": "g-1708",
      "type": "shape",
      "x": 1314.0,
      "y": 558,
@@ -35620,7 +36166,7 @@
      "delay": 0.8500000000000001
     },
     {
-     "id": "g-1682",
+     "id": "g-1709",
      "type": "image",
      "x": 1324.0,
      "y": 568,
@@ -35634,7 +36180,7 @@
      "delay": 0.8500000000000001
     },
     {
-     "id": "g-1683",
+     "id": "g-1710",
      "type": "text",
      "x": 1324.0,
      "y": 806,
@@ -35651,7 +36197,7 @@
      "anim": "fade"
     },
     {
-     "id": "g-1684",
+     "id": "g-1711",
      "type": "shape",
      "x": 1486.0,
      "y": 558,
@@ -35668,7 +36214,7 @@
      "delay": 0.9
     },
     {
-     "id": "g-1685",
+     "id": "g-1712",
      "type": "image",
      "x": 1496.0,
      "y": 568,
@@ -35682,7 +36228,7 @@
      "delay": 0.9
     },
     {
-     "id": "g-1686",
+     "id": "g-1713",
      "type": "text",
      "x": 1496.0,
      "y": 806,
@@ -35699,7 +36245,7 @@
      "anim": "fade"
     },
     {
-     "id": "g-1687",
+     "id": "g-1714",
      "type": "shape",
      "x": 1658.0,
      "y": 558,
@@ -35716,7 +36262,7 @@
      "delay": 0.9500000000000001
     },
     {
-     "id": "g-1688",
+     "id": "g-1715",
      "type": "image",
      "x": 1668.0,
      "y": 568,
@@ -35730,7 +36276,7 @@
      "delay": 0.9500000000000001
     },
     {
-     "id": "g-1689",
+     "id": "g-1716",
      "type": "text",
      "x": 1668.0,
      "y": 806,
@@ -35747,7 +36293,7 @@
      "anim": "fade"
     },
     {
-     "id": "b-1690",
+     "id": "b-1717",
      "type": "shape",
      "x": 110,
      "y": 900,
@@ -35764,7 +36310,7 @@
      "dur": 0.7
     },
     {
-     "id": "b-1691",
+     "id": "b-1718",
      "type": "text",
      "x": 140,
      "y": 900,
@@ -35792,16 +36338,16 @@
     "fx": [
      {
       "t": "aura",
-      "x": 70,
-      "y": 20,
+      "x": 25,
+      "y": 80,
       "r": 40,
       "c": "orange",
       "a": 0.22
      },
      {
       "t": "aura",
-      "x": 30,
-      "y": 80,
+      "x": 75,
+      "y": 20,
       "r": 40,
       "c": "sky",
       "a": 0.22
@@ -35873,7 +36419,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "75 / 78",
+     "html": "76 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -35893,7 +36439,7 @@
      "html": ""
     },
     {
-     "id": "h75-1692",
+     "id": "h76-1719",
      "type": "text",
      "x": 110,
      "y": 116,
@@ -35909,7 +36455,7 @@
      "dur": 0.6
     },
     {
-     "id": "pt-1693",
+     "id": "pt-1720",
      "type": "text",
      "x": 110,
      "y": 238,
@@ -35929,7 +36475,7 @@
      "anim": "rise"
     },
     {
-     "id": "pc-1694",
+     "id": "pc-1721",
      "type": "text",
      "x": 320,
      "y": 232,
@@ -35949,7 +36495,7 @@
      "anim": "rise"
     },
     {
-     "id": "pt-1695",
+     "id": "pt-1722",
      "type": "text",
      "x": 110,
      "y": 384,
@@ -35969,7 +36515,7 @@
      "anim": "rise"
     },
     {
-     "id": "pc-1696",
+     "id": "pc-1723",
      "type": "text",
      "x": 320,
      "y": 378,
@@ -35989,7 +36535,7 @@
      "anim": "rise"
     },
     {
-     "id": "pt-1697",
+     "id": "pt-1724",
      "type": "text",
      "x": 110,
      "y": 570,
@@ -36009,7 +36555,7 @@
      "anim": "rise"
     },
     {
-     "id": "pc-1698",
+     "id": "pc-1725",
      "type": "text",
      "x": 320,
      "y": 564,
@@ -36029,7 +36575,7 @@
      "anim": "rise"
     },
     {
-     "id": "pt-1699",
+     "id": "pt-1726",
      "type": "text",
      "x": 110,
      "y": 656,
@@ -36049,7 +36595,7 @@
      "anim": "rise"
     },
     {
-     "id": "pc-1700",
+     "id": "pc-1727",
      "type": "text",
      "x": 320,
      "y": 650,
@@ -36069,7 +36615,7 @@
      "anim": "rise"
     },
     {
-     "id": "b-1701",
+     "id": "b-1728",
      "type": "shape",
      "x": 110,
      "y": 900,
@@ -36086,7 +36632,7 @@
      "dur": 0.7
     },
     {
-     "id": "b-1702",
+     "id": "b-1729",
      "type": "text",
      "x": 140,
      "y": 900,
@@ -36114,16 +36660,16 @@
     "fx": [
      {
       "t": "aura",
-      "x": 25,
-      "y": 80,
+      "x": 18,
+      "y": 22,
       "r": 40,
       "c": "orange",
       "a": 0.22
      },
      {
       "t": "aura",
-      "x": 75,
-      "y": 20,
+      "x": 82,
+      "y": 78,
       "r": 40,
       "c": "sky",
       "a": 0.22
@@ -36195,7 +36741,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "76 / 78",
+     "html": "77 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -36207,7 +36753,7 @@
      "type": "shape",
      "x": 110,
      "y": 1007,
-     "w": 1656,
+     "w": 1657,
      "h": 6,
      "shape": "rect",
      "fill": "#E8590C",
@@ -36215,7 +36761,7 @@
      "html": ""
     },
     {
-     "id": "h76-1703",
+     "id": "h77-1730",
      "type": "text",
      "x": 110,
      "y": 116,
@@ -36231,7 +36777,7 @@
      "dur": 0.6
     },
     {
-     "id": "im-1704",
+     "id": "im-1731",
      "type": "shape",
      "x": 110,
      "y": 232,
@@ -36247,7 +36793,7 @@
      "sw": 2
     },
     {
-     "id": "im-1705",
+     "id": "im-1732",
      "type": "image",
      "x": 120,
      "y": 242,
@@ -36260,7 +36806,7 @@
      "dur": 0.6
     },
     {
-     "id": "im-1706",
+     "id": "im-1733",
      "type": "text",
      "x": 120,
      "y": 814,
@@ -36276,7 +36822,7 @@
      "anim": "fade"
     },
     {
-     "id": "p-1707",
+     "id": "p-1734",
      "type": "text",
      "x": 720,
      "y": 270.0,
@@ -36297,7 +36843,7 @@
      "delay": 0.0
     },
     {
-     "id": "p-1708",
+     "id": "p-1735",
      "type": "text",
      "x": 890,
      "y": 232,
@@ -36315,7 +36861,7 @@
      "delay": 0.0
     },
     {
-     "id": "p-1709",
+     "id": "p-1736",
      "type": "text",
      "x": 720,
      "y": 394.0,
@@ -36336,7 +36882,7 @@
      "delay": 0.12
     },
     {
-     "id": "p-1710",
+     "id": "p-1737",
      "type": "text",
      "x": 890,
      "y": 356,
@@ -36354,7 +36900,7 @@
      "delay": 0.12
     },
     {
-     "id": "p-1711",
+     "id": "p-1738",
      "type": "text",
      "x": 720,
      "y": 518.0,
@@ -36375,7 +36921,7 @@
      "delay": 0.24
     },
     {
-     "id": "p-1712",
+     "id": "p-1739",
      "type": "text",
      "x": 890,
      "y": 480,
@@ -36393,7 +36939,7 @@
      "delay": 0.24
     },
     {
-     "id": "p-1713",
+     "id": "p-1740",
      "type": "text",
      "x": 720,
      "y": 642.0,
@@ -36414,7 +36960,7 @@
      "delay": 0.36
     },
     {
-     "id": "p-1714",
+     "id": "p-1741",
      "type": "text",
      "x": 890,
      "y": 604,
@@ -36432,7 +36978,7 @@
      "delay": 0.36
     },
     {
-     "id": "p-1715",
+     "id": "p-1742",
      "type": "text",
      "x": 720,
      "y": 766.0,
@@ -36453,7 +36999,7 @@
      "delay": 0.48
     },
     {
-     "id": "p-1716",
+     "id": "p-1743",
      "type": "text",
      "x": 890,
      "y": 728,
@@ -36471,7 +37017,7 @@
      "delay": 0.48
     },
     {
-     "id": "b-1717",
+     "id": "b-1744",
      "type": "shape",
      "x": 110,
      "y": 900,
@@ -36488,7 +37034,7 @@
      "dur": 0.7
     },
     {
-     "id": "b-1718",
+     "id": "b-1745",
      "type": "text",
      "x": 140,
      "y": 900,
@@ -36516,16 +37062,16 @@
     "fx": [
      {
       "t": "aura",
-      "x": 18,
-      "y": 22,
+      "x": 82,
+      "y": 78,
       "r": 40,
       "c": "orange",
       "a": 0.22
      },
      {
       "t": "aura",
-      "x": 82,
-      "y": 78,
+      "x": 18,
+      "y": 22,
       "r": 40,
       "c": "sky",
       "a": 0.22
@@ -36597,7 +37143,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "77 / 78",
+     "html": "78 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -36617,7 +37163,7 @@
      "html": ""
     },
     {
-     "id": "h77-1719",
+     "id": "h78-1746",
      "type": "text",
      "x": 110,
      "y": 116,
@@ -36633,7 +37179,7 @@
      "dur": 0.6
     },
     {
-     "id": "q-1720",
+     "id": "q-1747",
      "type": "shape",
      "x": 110,
      "y": 240,
@@ -36651,7 +37197,7 @@
      "delay": 0.0
     },
     {
-     "id": "qn-1721",
+     "id": "qn-1748",
      "type": "text",
      "x": 138,
      "y": 270,
@@ -36668,7 +37214,7 @@
      "delay": 0.0
     },
     {
-     "id": "qt-1722",
+     "id": "qt-1749",
      "type": "text",
      "x": 250,
      "y": 260,
@@ -36685,7 +37231,7 @@
      "delay": 0.0
     },
     {
-     "id": "q-1723",
+     "id": "q-1750",
      "type": "shape",
      "x": 975,
      "y": 240,
@@ -36703,7 +37249,7 @@
      "delay": 0.07
     },
     {
-     "id": "qn-1724",
+     "id": "qn-1751",
      "type": "text",
      "x": 1003,
      "y": 270,
@@ -36720,7 +37266,7 @@
      "delay": 0.07
     },
     {
-     "id": "qt-1725",
+     "id": "qt-1752",
      "type": "text",
      "x": 1115,
      "y": 260,
@@ -36737,7 +37283,7 @@
      "delay": 0.07
     },
     {
-     "id": "q-1726",
+     "id": "q-1753",
      "type": "shape",
      "x": 110,
      "y": 448,
@@ -36755,7 +37301,7 @@
      "delay": 0.14
     },
     {
-     "id": "qn-1727",
+     "id": "qn-1754",
      "type": "text",
      "x": 138,
      "y": 478,
@@ -36772,7 +37318,7 @@
      "delay": 0.14
     },
     {
-     "id": "qt-1728",
+     "id": "qt-1755",
      "type": "text",
      "x": 250,
      "y": 468,
@@ -36789,7 +37335,7 @@
      "delay": 0.14
     },
     {
-     "id": "q-1729",
+     "id": "q-1756",
      "type": "shape",
      "x": 975,
      "y": 448,
@@ -36807,7 +37353,7 @@
      "delay": 0.21000000000000002
     },
     {
-     "id": "qn-1730",
+     "id": "qn-1757",
      "type": "text",
      "x": 1003,
      "y": 478,
@@ -36824,7 +37370,7 @@
      "delay": 0.21000000000000002
     },
     {
-     "id": "qt-1731",
+     "id": "qt-1758",
      "type": "text",
      "x": 1115,
      "y": 468,
@@ -36841,7 +37387,7 @@
      "delay": 0.21000000000000002
     },
     {
-     "id": "q-1732",
+     "id": "q-1759",
      "type": "shape",
      "x": 110,
      "y": 656,
@@ -36859,7 +37405,7 @@
      "delay": 0.28
     },
     {
-     "id": "qn-1733",
+     "id": "qn-1760",
      "type": "text",
      "x": 138,
      "y": 686,
@@ -36876,7 +37422,7 @@
      "delay": 0.28
     },
     {
-     "id": "qt-1734",
+     "id": "qt-1761",
      "type": "text",
      "x": 250,
      "y": 676,
@@ -36893,7 +37439,7 @@
      "delay": 0.28
     },
     {
-     "id": "q-1735",
+     "id": "q-1762",
      "type": "shape",
      "x": 975,
      "y": 656,
@@ -36911,7 +37457,7 @@
      "delay": 0.35000000000000003
     },
     {
-     "id": "qn-1736",
+     "id": "qn-1763",
      "type": "text",
      "x": 1003,
      "y": 686,
@@ -36928,7 +37474,7 @@
      "delay": 0.35000000000000003
     },
     {
-     "id": "qt-1737",
+     "id": "qt-1764",
      "type": "text",
      "x": 1115,
      "y": 676,
@@ -36945,7 +37491,7 @@
      "delay": 0.35000000000000003
     },
     {
-     "id": "b-1738",
+     "id": "b-1765",
      "type": "shape",
      "x": 110,
      "y": 900,
@@ -36962,7 +37508,7 @@
      "dur": 0.7
     },
     {
-     "id": "b-1739",
+     "id": "b-1766",
      "type": "text",
      "x": 140,
      "y": 900,
@@ -36990,16 +37536,16 @@
     "fx": [
      {
       "t": "aura",
-      "x": 82,
-      "y": 78,
+      "x": 70,
+      "y": 20,
       "r": 40,
       "c": "orange",
       "a": 0.22
      },
      {
       "t": "aura",
-      "x": 18,
-      "y": 22,
+      "x": 30,
+      "y": 80,
       "r": 40,
       "c": "sky",
       "a": 0.22
@@ -37071,7 +37617,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "78 / 78",
+     "html": "79 / 79",
      "fs": 24,
      "color": "#0B1B33",
      "weight": 800,
@@ -37091,7 +37637,7 @@
      "html": ""
     },
     {
-     "id": "h78-1740",
+     "id": "h79-1767",
      "type": "text",
      "x": 110,
      "y": 116,
@@ -37107,7 +37653,7 @@
      "dur": 0.6
     },
     {
-     "id": "p-1741",
+     "id": "p-1768",
      "type": "text",
      "x": 110,
      "y": 280.0,
@@ -37128,7 +37674,7 @@
      "delay": 0.0
     },
     {
-     "id": "p-1742",
+     "id": "p-1769",
      "type": "text",
      "x": 280,
      "y": 242,
@@ -37146,7 +37692,7 @@
      "delay": 0.0
     },
     {
-     "id": "p-1743",
+     "id": "p-1770",
      "type": "text",
      "x": 110,
      "y": 404.0,
@@ -37167,7 +37713,7 @@
      "delay": 0.12
     },
     {
-     "id": "p-1744",
+     "id": "p-1771",
      "type": "text",
      "x": 280,
      "y": 366,
@@ -37185,7 +37731,7 @@
      "delay": 0.12
     },
     {
-     "id": "p-1745",
+     "id": "p-1772",
      "type": "text",
      "x": 110,
      "y": 528.0,
@@ -37206,7 +37752,7 @@
      "delay": 0.24
     },
     {
-     "id": "p-1746",
+     "id": "p-1773",
      "type": "text",
      "x": 280,
      "y": 490,
@@ -37224,7 +37770,7 @@
      "delay": 0.24
     },
     {
-     "id": "p-1747",
+     "id": "p-1774",
      "type": "text",
      "x": 110,
      "y": 652.0,
@@ -37245,7 +37791,7 @@
      "delay": 0.36
     },
     {
-     "id": "p-1748",
+     "id": "p-1775",
      "type": "text",
      "x": 280,
      "y": 614,
@@ -37263,7 +37809,7 @@
      "delay": 0.36
     },
     {
-     "id": "p-1749",
+     "id": "p-1776",
      "type": "text",
      "x": 110,
      "y": 776.0,
@@ -37284,7 +37830,7 @@
      "delay": 0.48
     },
     {
-     "id": "p-1750",
+     "id": "p-1777",
      "type": "text",
      "x": 280,
      "y": 738,
@@ -37302,7 +37848,7 @@
      "delay": 0.48
     },
     {
-     "id": "im-1751",
+     "id": "im-1778",
      "type": "shape",
      "x": 1250,
      "y": 250,
@@ -37318,7 +37864,7 @@
      "sw": 2
     },
     {
-     "id": "im-1752",
+     "id": "im-1779",
      "type": "image",
      "x": 1260,
      "y": 260,
@@ -37334,7 +37880,7 @@
      "py": 70
     },
     {
-     "id": "im-1753",
+     "id": "im-1780",
      "type": "text",
      "x": 1260,
      "y": 792,
@@ -37350,7 +37896,7 @@
      "anim": "fade"
     },
     {
-     "id": "b-1754",
+     "id": "b-1781",
      "type": "shape",
      "x": 110,
      "y": 900,
@@ -37367,7 +37913,7 @@
      "dur": 0.7
     },
     {
-     "id": "b-1755",
+     "id": "b-1782",
      "type": "text",
      "x": 140,
      "y": 900,
@@ -37395,16 +37941,16 @@
     "fx": [
      {
       "t": "aura",
-      "x": 70,
-      "y": 20,
+      "x": 25,
+      "y": 80,
       "r": 40,
       "c": "orange",
       "a": 0.22
      },
      {
       "t": "aura",
-      "x": 30,
-      "y": 80,
+      "x": 75,
+      "y": 20,
       "r": 40,
       "c": "sky",
       "a": 0.22
@@ -37415,5 +37961,5 @@
    "tr": "morph"
   }
  ],
- "modified": "2026-12-27T01:06:52.000Z"
+ "modified": "2026-12-27T01:28:31.000Z"
 }
