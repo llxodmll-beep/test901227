@@ -117,7 +117,8 @@ const TS = (() => {
       img = `<div class="ts-bg-zoom"${po && !isVideo(po) ? ` style="background:url('${cssUrl(po)}') center / cover"` : ''}><video class="ts-bg-img" src="${E(g.src)}"${po && !isVideo(po) ? ` poster="${E(po)}"` : ''} muted loop playsinline preload="metadata"></video>${fx ? `<div class="ts-bg-img ts-bg-fxonly">${fx}</div>` : ''}</div>`; }
     else if (g.src) img = `<div class="ts-bg-zoom" style="transform:scale(${g.zoom});transform-origin:${g.pos}"><div class="ts-bg-img kb-${E(g.motion)}" style="background-image:url('${cssUrl(g.src)}');background-position:${g.pos};${g.fit ? 'background-size:contain;background-repeat:no-repeat;' : ''}--kb-dur:${Math.round(300 / g.speed) / 10}s;--kb-amt:${g.amt}">${fxHtml((s.bg || {}).fx)}</div></div>`;
     else if (Array.isArray((s.bg || {}).fx) && s.bg.fx.length) img = `<div class="ts-bg-zoom"><div class="ts-bg-img ts-bg-fxonly">${fxHtml(s.bg.fx)}</div></div>`;   // 그림 없이 색 바탕에 효과만
-    return `<div class="ts-bg"${g.fill ? ` style="background:${E(g.fill)}"` : ''}>${img}<div class="ts-bg-shade tone-${E(g.tone)}" style="--dim:${g.dim}${g.shade && g.src ? `;background:rgba(${g.shade},${g.dim})` : ''}"></div><div class="ts-bg-fx"></div></div>`;
+    const ba = (s.bg || {}).src ? altOf(s.bg) : '';   // 배경 설명 글: 이 장이 직접 고른 배경에만
+    return `<div class="ts-bg"${ba ? ` role="img" aria-label="${E(ba)}"` : ''}${g.fill ? ` style="background:${E(g.fill)}"` : ''}>${img}<div class="ts-bg-shade tone-${E(g.tone)}" style="--dim:${g.dim}${g.shade && g.src ? `;background:rgba(${g.shade},${g.dim})` : ''}"></div><div class="ts-bg-fx"></div></div>`;
   }
   /* data-f = 이 글이 교안의 어느 칸인지 (편집 화면에서 더블클릭하면 그 자리에서 고침) · data-fp = 오른쪽 칸에서 고치는 것 */
   const A = p => ` data-f="${p}"`;
@@ -941,7 +942,7 @@ const TS = (() => {
     if (shot !== 'cover' && shot !== 'orbit' && !talk) { g.save(); g.font = '600 24px Pretendard, sans-serif'; g.fillStyle = 'rgba(15,37,64,.55)'; g.textAlign = 'left'; g.fillText('교육용 가상 장면 · 축척 아님', 40, 1048); g.restore(); }
   }, 6);
   /* </firstin3d> */
-  function wgHtml(e) { const k = WG[e.kind]; const cfg = Object.assign({}, e); delete cfg.html; return `<div class="ts-wg wg-${E(e.kind || '')}" data-kind="${E(e.kind || '')}" data-cfg="${E(JSON.stringify(cfg))}">${k ? k.html(e) : ''}</div>`; }
+  function wgHtml(e) { const k = WG[e.kind]; const cfg = Object.assign({}, e); delete cfg.html; const h = k ? k.html(e) : '', a = altOf(e); return `<div class="ts-wg wg-${E(e.kind || '')}" data-kind="${E(e.kind || '')}" data-cfg="${E(JSON.stringify(cfg))}"${a ? ` role="${/<(button|input|select|a)\b/.test(h) ? 'group' : 'img'}" aria-label="${E(a)}"` : ''}>${h}</div>`; }   // 설명 글: 누르는 단추가 든 장치는 단추까지 읽히게 group
   function wgSync(el, step, total) { el.querySelectorAll('.ts-wg').forEach(n => { const k = WG[n.dataset.kind]; if (!k) return; const c = wgCfg(n); if (!n._init && k.init && el.closest && el.closest('.ts-live')) { n._init = 1; k.init(n, c); } if (k.sync) k.sync(n, c, step, true, total); }); }
   function elInner(e) {
     if (e.type === 'widget') return wgHtml(e);
