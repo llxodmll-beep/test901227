@@ -560,13 +560,13 @@ def late(drive=None, key=True, lad=False, **k):
     drive = 들어오는 클릭 번호. 큰길은 비워 사다리차 자리로 둔다"""
     B = (1955.2, 45.3, 550.9, 450.7); o = [oimg('s-late-road.png', *B, **dict(k, anim='none'))]; key = key and not drive
     for n, dl, L in (('tank', 1.1, 2.6), ('pump', 0, 2.9)):
-        e = oimg('s-late-%s-d.png' % n, *B, **k)
+        e = oimg('s-late-%s-e.png' % n, *B, **k)
         if drive: e.update(anim='path', path='M %.1f %.1f L %.1f %.1f' % (e['x'] + e['w'] / 2 - 330 * PSC, e['y'] + e['h'] / 2 - 246 * PSC, e['x'] + e['w'] / 2, e['y'] + e['h'] / 2), step=drive, dur=L, delay=dl, ease='out')
         o.append(e)
     if drive: o[-1].update(sfx='siren', sfxVol=.3, sfxDur=3.4)
     o.append(oimg('s-late-fg.png', *B, **dict(k, anim='none')))
     if key: o += [oimg('s-sup3.webp', 2070, 410, 222, 272, **k), bimg('keytank', (1190, 540, 1510, 780), **k), oimg('s-sup2.webp', 1609, 636, 446, 291, **k)]
-    if lad: o += [bimg('aerial', (1240, 430, 1790, 800), 170, 20, **k), front('entry', **dict(k, anim='none'))]      # 37쪽에 온 사다리차(앞쪽 나무 · 집은 차 위로 다시)
+    if lad: o += [bimg('aerial-e', (1240, 430, 1790, 800), 170, 20, **k), front('entry', **dict(k, anim='none'))]      # 37쪽에 온 사다리차(앞쪽 나무 · 집은 차 위로 다시)
     # 중요 탱크 · 급수 호스도 뒤 장면까지 그대로
     return o
 
@@ -890,7 +890,7 @@ def _plates_move(shot, n):
         box = [S(RX - 6, RY - 6, RW + 12, RH + 62, '#0F1830', shape='round', radius=12, stroke='#FFFFFF', sw=3, anim='fade'), img('g-control2.jpg', RX, RY, RW, RH, fit='cover', radius=7),
                S(RX + 8, RY + RH + 12, 8, 34, '#2FB4C2', shape='rect', radius=0, anim='fade'), T(RX + 26, RY + RH + 8, RW - 30, 44, '119종합상황실', 30, '#FFFFFF', 800, lh=1.4, rd='t', anim='fade')]
         fr = (CM[0], CM[1] - 70)
-        aer = bimg('aerial', (1240, 430, 1790, 800), 170, 20, step=2, sfx='siren', sfxVol=.3, sfxDur=4)      # 사다리차는 가까운 차로로 들어와 물탱크차 뒤에 선다(급수 호스를 밟지 않게)
+        aer = bimg('aerial-e', (1240, 430, 1790, 800), 170, 20, step=2, sfx='siren', sfxVol=.3, sfxDur=4)      # 사다리차는 가까운 차로로 들어와 물탱크차 뒤에 선다(급수 호스를 밟지 않게)
         aer.update(anim='path', path='M %.1f %.1f L %.1f %.1f' % (aer['x'] + aer['w'] / 2 + 620, aer['y'] + aer['h'] / 2 - 150, aer['x'] + aer['w'] / 2, aer['y'] + aer['h'] / 2), dur=3.4, delay=2.0, ease='out')
         return ([splate('entry')] + cmdr_at('r', exit=2) + [arr] + late(key=False) + late()[4:6] + [aer, front('entry', step=2, anim='none')] + late()[6:] + box
                 + [ring(*fr, TEALC, step=1, exit=2), sig(fr, room, '#2FB4C2', step=1, dur=1.3, exit=2, exitAnim='fade'), sig(fr, room, '#2FB4C2', step=1, dur=1.3, delay=.35, exit=2, exitAnim='fade'), ring(room[0], room[1], TEALC, r=60, step=1, delay=1.3, exit=2)]
