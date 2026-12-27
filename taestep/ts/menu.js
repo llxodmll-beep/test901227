@@ -134,6 +134,8 @@ html body .hm-row:not(.on):active,html nav.side a:not([aria-current="page"]):act
 @media (min-width:981px) and (max-width:1200px){html .hm-top .hm-search{flex:1 1 90px;min-width:90px;width:auto}html .hm-top .hm-search .kb,html .hm-top .hm-search kbd{display:none}html .hm-top{gap:8px}}
 @media (max-width:599px){.tsm{border-radius:16px;align-items:stretch}html .tsm a,html.is-admin .tsm a,html.is-guest .tsm a{flex:none;flex-direction:column;justify-content:center;gap:1px;min-width:52px;min-height:54px;padding:3px 6px 4px;border-radius:12px;font-size:12.5px;line-height:1.25}.tsm a i{width:32px;height:32px}.tsm a i img{width:32px}.tsm a.on i{background:none}.tsm a.on i img{width:32px;filter:drop-shadow(0 0 1px rgba(0,0,0,.75))}html .tsm .tsm-all{min-height:54px;border-radius:12px}}
 @media (prefers-reduced-motion:reduce){.tsm-n img{transition:none}}
+/* 5회차: 위쪽 줄의 짧은 이름(교안 · 센터 …)을 정식 이름 옆에 나란히 — 같은 메뉴인 것을 이름으로 알 수 있게 */
+.tsm-sn{margin-left:5px;font-style:normal;font-size:13px;font-weight:600;letter-spacing:0;color:#C2C2C2;white-space:nowrap}.tsm-it.on .tsm-sn{color:#4A4A48}@media (max-width:389px){.tsm-go .tsm-sn{display:none}}
 .tsm-dim,.tsm-pan{touch-action:none}.tsm-ls{touch-action:pan-y;overscroll-behavior:contain}.tsm-ls:not(.long){touch-action:none}
 /* 낮은 화면(노트북 1366×768 · 1280×800 등): 전체 메뉴 판의 줄 높이를 줄여 메뉴가 스크롤 없이 다 보이게 한다(2026-12-25 — 768 높이에서 FILE SEND · MEETING NOTE 가 아래로 숨었다) */
 @media (max-height:820px){.tsm-ls{padding:6px 10px 8px}.tsm-gt{margin:10px 10px 3px}.tsm-it{min-height:54px;padding:4px 10px}.tsm-n{width:44px;height:44px}.tsm-n img{width:48px}}
@@ -148,7 +150,7 @@ html body .hm-row:not(.on):active,html nav.side a:not([aria-current="page"]):act
   const side = document.createElement('div'); side.className = 'tsm-side'; side.id = 'tsmSide'; side.hidden = true;
   side.innerHTML = '<button type="button" class="tsm-dim" tabindex="-1" aria-label="메뉴 닫기"></button><div class="tsm-pan" role="dialog" aria-modal="true" aria-label="TAESTEP 전체 메뉴"><div class="tsm-hd"><b>TAESTEP</b><button type="button" class="tsm-x" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="tsm-ls">'
     + groups.map(([g, l]) => `<div class="tsm-grp"${l.every(x => x[3]) ? ' data-adm' : ''}>${g ? `<p class="tsm-gt">${g}</p>` : ''}`
-      + l.map(([k, t, h, adm, nm, ds, n]) => `<a class="tsm-it${k === cur ? ' on' : ''}" href="${h}"${k === cur ? ' aria-current="page"' : ''}${adm ? ' data-adm' : ''}${n ? ` data-n="${n}"` : ''}${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}><span class="tsm-n">${mini(k, 1)}</span><span class="tsm-tx"><b>${nm}</b><small>${ds}</small></span>${k === cur ? '<em>지금 화면</em>' : ''}${n ? `<span class="tsm-k" aria-hidden="true">${n}</span>` : ''}</a>`).join('') + '</div>').join('')
+      + l.map(([k, t, h, adm, nm, ds, n]) => `<a class="tsm-it${k === cur ? ' on' : ''}" href="${h}"${k === cur ? ' aria-current="page"' : ''}${adm ? ' data-adm' : ''}${n ? ` data-n="${n}"` : ''}${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}><span class="tsm-n">${mini(k, 1)}</span><span class="tsm-tx"><b>${nm}${t && !nm.includes(t) ? ` <i class="tsm-sn">${t}</i>` : ''}</b><small>${ds}</small></span>${k === cur ? '<em>지금 화면</em>' : ''}${n ? `<span class="tsm-k" aria-hidden="true">${n}</span>` : ''}</a>`).join('') + '</div>').join('')
     + '</div><p class="tsm-ft">숫자 글쇠 1~9 로 바로 갑니다 · Esc 닫기</p></div>';
   const bt = nav.querySelector('.tsm-all');
   /* 전체 메뉴 판: 목록이 판보다 길면 아래 줄에 알린다 */
