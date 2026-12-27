@@ -6231,6 +6231,18 @@
   {
    "src": "media/firstin-v-door2-l4.mp4",
    "name": "실기평가표 해설 · 영상"
+  },
+  {
+   "src": "media/iso/s-aerial-e.png",
+   "name": "입체 미니어처 · 조각 · 고가사다리차 · 저녁"
+  },
+  {
+   "src": "media/iso/s-late-pump-e.png",
+   "name": "입체 미니어처 · 조각 · 후착 펌프차"
+  },
+  {
+   "src": "media/iso/s-late-tank-e.png",
+   "name": "입체 미니어처 · 조각 · 후착 물탱크차"
   }
  ]
 }
