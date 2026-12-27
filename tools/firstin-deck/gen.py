@@ -542,7 +542,7 @@ def img(src_, x, y, w, h, **k):
 
 def front(name, **k):
     """길 앞쪽의 나무 · 주차 차 · 집 — 달리는 차보다 앞에 놓아 차가 나무를 밟지 않게 한다(cut/r15_front.py)"""
-    return oimg('s-front-%s.webp' % name, 1180, 555, 1280, 670, **k)
+    w = name == 'entry'; return oimg('s-front-%s.webp' % (name + '-w' * w), 1180, 555, 1600 if w else 1280, 670, **k)      # 진입 판은 붉은 지붕 집 전체까지 넓힌 판(cut/r32_frontw.py)
 
 
 def oimg(src_, x, y, w, h, **k):
