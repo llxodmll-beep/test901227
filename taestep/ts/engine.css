@@ -1235,3 +1235,5 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .ts-live .ts-slide.is-active .ts-el[data-par] { transition: translate var(--pdur, 8s) cubic-bezier(.2, .6, .2, 1); }
 .ts-live.no-motion .ts-slide .ts-el[data-par] { translate: 0 0; transition: none; }
 @media (prefers-reduced-motion: reduce) { .ts-live .ts-slide .ts-el[data-par] { translate: 0 0; transition: none; } .ts-live .ts-slide.is-active .ts-el[data-anim="track"] .tx { animation: none !important; } }
+/* 가벼운 효과(2026-12-27 · 교안의 fxLite): 불빛을 화면과 섞으면(screen) 매 순간 장 전체를 다시 그려 느린 컴퓨터에서 끊긴다 — 그냥 위에 얹는다 */
+.ts-stage.fx-lite .ts-fxl, .ts-stage.fx-lite .ts-fxl > * { mix-blend-mode: normal; }
