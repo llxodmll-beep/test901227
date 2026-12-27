@@ -205,7 +205,7 @@ def frame(f):
         look(orbpath.cam(t)[0], (0, -.4, 5.0), 28)
         if MODE == 'feed':      # 39쪽 드론: 이착륙장에서 떠올라(1.8초) → 한 바퀴(9.6초) → 옥상으로(11.2초) 멈춤 — cut/orbit2.py 의 드론 움직임과 같은 때
             u = max(0, min(1, (t - 1.8) / 7.8)); v = u / .36 * .25 if u < .36 else (.25 + (u - .36) / .30 * .5 if u < .66 else .75 + (u - .66) / .34 * .25); v = .5 * v + .5 * (u - math.sin(2 * math.pi * u) / (2 * math.pi) * .3); k0 = ease(t / 1.8); k2 = ease((t - 9.4) / 1.8); a_ = math.radians(-90 - 360 * v); r_ = 31 + 1.5 * math.sin(2 * math.pi * v * 4 - 1.57)
-            pt = Vector((r_ * math.cos(a_), r_ * math.sin(a_), 21)); p0 = Vector((-9.4, -31, 5.5)); pr = Vector((1.5, -13.5, 26.5)); p_ = p0.lerp(pt, k0).lerp(pr, k2); look(p_, Vector((-3.5, -6, 2.2)).lerp(Vector((0, -2.0, 4.2)), k0).lerp(Vector((.4, .6, 13.2)), k2), 27 + 4 * k2)
+            pt = Vector((r_ * math.cos(a_), r_ * math.sin(a_), 21)); p0 = Vector((-9.4, -18.4, 8.0)); pr = Vector((1.5, -13.5, 26.5)); kz = ease(t / 1.25); p_ = p0.lerp(pt, k0); p_.z = 8.0 + 13.0 * kz; p_ = p_.lerp(pr, k2); look(p_, Vector((-3.5, -6, 2.2)).lerp(Vector((0, -2.0, 4.2)), k0).lerp(Vector((.4, .6, 13.2)), k2), 27 + 4 * k2 + 27 * (1 - k0))      # 출발은 이착륙장 바로 위 — 먼저 솟은 뒤 물러난다(맞은편 집을 뚫지 않게)
         if MODE == 'zoomb': g_ = math.radians(232 + 26 * f / N); look((-9.6 + 9.0 * math.cos(g_), 1 + 9.0 * math.sin(g_), 3.9), (-9.6, 1, .72), 54)      # 확대 창: 드론이 당겨 찍은 화면
         if MODE == 'zoomc': g_ = math.radians(100 - 22 * f / N); look((1.55 + 11 * math.cos(g_), 4.6 + 11 * math.sin(g_), 5.0), (1.45, 5.0, 1.65), 60)
     if MODE != 'loop':
