@@ -362,7 +362,10 @@
   const presenter = () => window.open(`play.html?deck=${encodeURIComponent(id)}&view=presenter`, 'taestep-presenter', 'width=1100,height=720');
   /* 모드 스위치: 발표 화면에서는 그 자리에서 바뀐다(잠긴 폴더의 교안이면 게스트로 바꿀 때 다시 연다) */
   let toastT = 0; const toast = t => { let o = document.getElementById('toast'); if (!o) { o = document.createElement('div'); o.id = 'toast'; o.className = 'toast'; document.body.appendChild(o); } o.textContent = t; o.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { o.hidden = true; }, 2600); };
-  if (!ALONE && !EMBED && typeof TSAccess !== 'undefined') { const paint = TSAccess.modeSwitch($('modeSw'), { cls: 'dark', say: t => toast(t), changed: () => { if (TSAccess.isGuest && !TSAccess.guestCan(deck.folder)) return location.reload(); guestTop(); toast(TSAccess.isGuest ? '게스트(보기 전용)로 바꿨습니다' : '관리자로 바꿨습니다'); } }); TSAccess.ready.then(() => { paint(); $('modeSep').hidden = $('modeSw').hidden; }); }
+  /* 발표하다가 보고 있던 장을 바로 편집(2026-12-27 사용자 요청). 관리자에게만 — 갈림길 결과 장은 그 장 그대로 연다 */
+  const canEdit = () => !ALONE && !EMBED && !!$('btEdit') && typeof TSAccess !== 'undefined' && !TSAccess.isGuest, edit = () => { if (canEdit()) location.href = `studio.html?deck=${encodeURIComponent(id)}#${cur + 1}`; };
+  const editOn = () => { if ($('btEdit')) $('btEdit').hidden = !canEdit(); }; if ($('btEdit')) $('btEdit').onclick = edit;
+  if (!ALONE && !EMBED && typeof TSAccess !== 'undefined') { const paint = TSAccess.modeSwitch($('modeSw'), { cls: 'dark', say: t => toast(t), changed: () => { if (TSAccess.isGuest && !TSAccess.guestCan(deck.folder)) return location.reload(); guestTop(); editOn(); toast(TSAccess.isGuest ? '게스트(보기 전용)로 바꿨습니다' : '관리자로 바꿨습니다'); } }); TSAccess.ready.then(() => { paint(); editOn(); $('modeSep').hidden = $('modeSw').hidden; }); }
   $('btPrev').onclick = prev; $('btNext').onclick = next; $('btGrid').onclick = () => overview(); $('btNotes').onclick = notes; $('btPres').onclick = presenter; $('btFull').onclick = full; $('btExit').onclick = back;
   $('ovClose').onclick = () => overview(false);
   if (ch) ch.onmessage = e => { const m = e.data || {}; if (m.type === 'hello') tell(); else if (m.type === 'cmd') { if (m.cmd === 'next') next(); else if (m.cmd === 'prev') prev(); } };
@@ -379,7 +382,7 @@
     else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); prev(); }
     else if (ended && (k === 'h' || k === 'H')) endAct('hide');
     else if (k === 'Home') show(0); else if (k === 'End') show(N - 1);
-    else if (k === 'f' || k === 'F') full(); else if (k === 'g' || k === 'G') overview(); else if (k === 'n' || k === 'N') notes();
+    else if (k === 'f' || k === 'F') full(); else if (k === 'g' || k === 'G') overview(); else if (k === 'n' || k === 'N') notes(); else if ((k === 'e' || k === 'E') && !e.ctrlKey && !e.metaKey && !e.altKey) edit();
     else if (k === 'p' || k === 'P') presenter(); else if (k === 'b' || k === 'B' || k === '.') document.body.classList.toggle('blackout');
     else if (k === 'Escape' && ended) endClose();
     else if (k === 'Escape') { if (!$('notes').hidden) notes(); else if (!document.fullscreenElement || EMBED) back(); }
@@ -543,18 +546,43 @@
           if (H) { while (i < H.f.length && n >= off + H.f[i][1]) { k.f.push({ a: H.f[i][0], b: new Blob([buf.slice(off, off + H.f[i][1])], { type: 'image/webp' }), im: null, t: 0, ing: false }); off += H.f[i][1]; i++; } if (small && i >= H.f.length / 2) { rd.cancel(); break; } } } } catch (e) { if (!k.f.length) PK.delete(url); } })(); return k; };
     const near = (k, g, ok) => { let m = null, d = 999; for (const f of k.f) { if (ok && !f.im) continue; const q = Math.abs(wrapA(f.a - g)); if (q < d) { d = q; m = f; } } return m; };
     const load = (k, f, C) => { if (!f || f.im || f.ing) return; f.ing = true; createImageBitmap(f.b).then(im => { f.im = im; f.ing = false; f.t = ++k.at; const L = k.f.filter(x => x.im); if (L.length > KEEP) { L.sort((a, b) => a.t - b.t).slice(0, L.length - KEEP).forEach(x => { if (C.now !== x) { x.im.close(); x.im = null; } }); } }, () => { f.ing = false; }); };
-    const CV = new WeakMap(); let raf = 0, spin = null;
+    /* 촘촘한 판(orbitFine · 2026-12-27 사용자 요청 「손으로 방향을 돌릴 때 더 매끄럽게」): 0.5도마다의 장면을 12장씩 끊은 H.264 로 받아, 손이 가는 쪽 묶음을 미리 풀어 둔다(tools/firstin-deck/town/orbit_video.py). 브라우저가 못 풀면 위의 그림 묶음을 쓴다 */
+    const FN = new Map();
+    const fine = url => { let k = FN.get(url); if (k) return k; k = { f: [], w: 0, h: 0, fine: true, ok: false, bad: false, busy: false, soft: true }; FN.set(url, k); if (typeof VideoDecoder !== 'function') { k.bad = true; return k; }
+      (async () => { try { const r = await fetch(url); if (!r.ok || !r.body) throw 0; const rd = r.body.getReader(); let buf = new Uint8Array(+r.headers.get('content-length') + 8 || 24 << 20), n = 0, H = null, off = 0, i = 0;
+        for (;;) { const { done, value } = await rd.read(); if (done) break; if (n + value.length > buf.length) { const g = new Uint8Array(Math.max(buf.length * 2, n + value.length)); g.set(buf.subarray(0, n)); buf = g; } buf.set(value, n); n += value.length;
+          if (!H && n >= 4) { const L = new DataView(buf.buffer).getUint32(0, true); if (n >= 4 + L) { H = JSON.parse(new TextDecoder().decode(buf.subarray(4, 4 + L))); off = 4 + L;
+            const cf = { codec: H.codec, codedWidth: H.w, codedHeight: H.h, optimizeForLatency: true }; let c = { ...cf, hardwareAcceleration: 'prefer-software' }, u = await VideoDecoder.isConfigSupported(c).catch(() => null); if (!u || !u.supported) { k.soft = false; c = cf; u = await VideoDecoder.isConfigSupported(c).catch(() => null); if (!u || !u.supported) throw 0; }
+            k.cf = c; k.w = H.w; k.h = H.h; k.gop = H.gop; k.f = H.f.map((x, q) => ({ a: x[0], i: q, b: null, im: null })); k.cap = k.soft ? (small ? 48 : 96) : (small ? 24 : 40); } }
+          if (H) { while (i < H.o.length) { const L = H.f[H.o[i]][1]; if (n < off + L) break; k.f[H.o[i]].b = buf.slice(off, off + L); off += L; i++; } if (!k.ok && i * H.gop >= H.f.length) k.ok = true; } }
+        if (!H || i < H.o.length) throw 0; } catch (e) { fail(k); } })(); return k; };
+    const fail = k => { k.bad = true; k.ok = false; try { k.dec && k.dec.state !== 'closed' && k.dec.close(); } catch (e) { } for (const f of k.f) if (f.im) { f.im.close(); f.im = null; } };
+    const at = (k, g) => { const a = (g % 360 + 360) % 360, F = k.f; let l = 0, r = F.length; while (r - l > 1) { const m = l + r >> 1; if (F[m].a <= a) l = m; else r = m; } return l; };      /* 이 각도 바로 앞의 장면 번호 */
+    const trim = (k, g) => { const L = k.f.filter(x => x.im); if (L.length > k.cap) L.sort((p, q) => Math.abs(wrapA(q.a - g)) - Math.abs(wrapA(p.a - g))).slice(0, L.length - k.cap).forEach(x => { x.im.close(); x.im = null; }); };
+    const run = (k, ids, c) => { if (!k.dec || k.dec.state === 'closed') { k.dec = new VideoDecoder({ output: fr => { const f = k.f[fr.timestamp]; if (!f || f.im || k.bad) { fr.close(); return; } if (k.soft) f.im = fr; else createImageBitmap(fr).then(im => { fr.close(); if (f.im || k.bad) im.close(); else f.im = im; }, () => fr.close()); }, error: () => fail(k) }); k.dec.configure(k.cf); }
+      k.busy = true; try { for (const i of ids) k.dec.decode(new EncodedVideoChunk({ type: i % k.gop ? 'delta' : 'key', timestamp: i, data: k.f[i].b })); } catch (e) { fail(k); return; }
+      k.dec.flush().then(() => { k.busy = false; trim(k, c.g); if (spin && spin.k === k) { if (!raf) raf = requestAnimationFrame(frame); } else plan(k, c, c.dir || 1); }, () => { k.busy = false; if (!k.bad) fail(k); }); };
+    /* 다음에 풀 묶음 고르기: 지금 자리 → 가는 쪽 → 그다음 → 뒤쪽. 아주 빨리 돌릴 때는 열쇠 장면만 풀어 따라간다 */
+    const plan = (k, c, dir) => { if (k.bad || k.busy || !k.ok) return; const N = Math.ceil(k.f.length / k.gop), g0 = Math.floor(at(k, c.g) / k.gop), step = Math.abs(c.sp || 0), ids = g => { const a = []; for (let i = g * k.gop; i < Math.min(k.f.length, (g + 1) * k.gop); i++) { if (!k.f[i].b) break; a.push(i); } return a; }, need = a => a.some(i => !k.f[i].im);
+      if (step > 3) for (let q = 0; q <= 6; q++) { const i = ((g0 + dir * q) % N + N) % N * k.gop; if (!k.f[i].im) return run(k, [i], c); }
+      for (const q of small || !k.soft ? [0, dir, -dir] : [0, dir, 2 * dir, -dir]) { const a = ids(((g0 + q) % N + N) % N); if (a.length && need(a)) return run(k, a, c); } };
+    const CV = new WeakMap(); let raf = 0, spin = null, last = 0;
     /* 그림판은 영상과 같은 자리에 겹쳐 놓는다. 영상이 다시 돌면 걷는다 */
-    const board = (x, v) => { let c = CV.get(x); if (c) return c; const el = document.createElement('canvas'); el.className = 'ob-cv'; v.parentNode.appendChild(el); if (getComputedStyle(v.parentNode).position === 'static') v.parentNode.style.position = 'relative'; c = { el, g: 0, want: 0, v: 0, now: null, live: false }; CV.set(x, c); v.addEventListener('play', () => { c.live = false; el.classList.remove('on'); }); return c; };
-    const frame = () => { raf = 0; const s = spin; if (!s) return; const { c, k } = s; const held = o && o.c === c;
-      if (!held) { c.want += c.v; c.v *= .92; if (Math.abs(c.v) < .02) c.v = 0; }
-      const d = c.want - c.g; c.g += d * (held ? .45 : .3); if (Math.abs(d) < .05) c.g = c.want;
-      const dir = Math.sign(d) || 1, t = near(k, c.want), n = near(k, c.g); load(k, t, c); load(k, n, c); for (let i = 1; i <= 3; i++) load(k, near(k, c.g + dir * 2.5 * i), c);
-      const f = near(k, c.g, true); if (f) { f.t = ++k.at; if (f !== c.now) { if (c.el.width !== k.w) { c.el.width = k.w; c.el.height = k.h; } c.el.getContext('2d').drawImage(f.im, 0, 0); c.now = f; } if (c.live) c.el.classList.add('on'); }
-      if (held || c.v || c.g !== c.want || c.now !== near(k, c.g)) raf = requestAnimationFrame(frame); else spin = null; };
-    setInterval(() => { for (const i of [cur, cur + 1]) { const s = S[i]; if (!s || document.hidden) continue; for (const e of s.els || []) if (e.orbitPack && typeof createImageBitmap === 'function') pack(e.orbitPack); } }, 900);
-    const start = (x0, y0, e) => { if (e.target.closest && e.target.closest('button, a, input, #bar, .ob-no')) return; const x = box(); if (!x || o) return; const v = x.querySelector('video'); if (!v || !v.duration) return; const T = tab(x), k = x.dataset.opack && PK.get(x.dataset.opack), c0 = CV.get(x); if (c0) c0.v = 0;
-      o = { x, v, T, x0, y0, g: c0 && c0.live ? c0.want : t2g(T, v.currentTime), on: false, want: null, k: k && k.f.length >= 12 ? k : null, px: x0, pt: 0 }; };
+    const board = (x, v) => { let c = CV.get(x); if (c) return c; const el = document.createElement('canvas'); el.className = 'ob-cv'; v.parentNode.appendChild(el); if (getComputedStyle(v.parentNode).position === 'static') v.parentNode.style.position = 'relative'; c = { el, g: 0, want: 0, v: 0, sp: 0, dir: 1, now: null, live: false }; CV.set(x, c); v.addEventListener('play', () => { c.live = false; el.classList.remove('on'); }); return c; };
+    const put = (c, k, f, u, f2) => { if (c.el.width !== k.w) { c.el.width = k.w; c.el.height = k.h; } const X = c.el.getContext('2d'); X.globalAlpha = 1; X.drawImage(f.im, 0, 0, k.w, k.h); if (f2 && u > .03) { X.globalAlpha = u; X.drawImage(f2.im, 0, 0, k.w, k.h); X.globalAlpha = 1; } if (c.live) c.el.classList.add('on'); };
+    const frame = now => { raf = 0; const s = spin; if (!s) return; const { c, k } = s; const held = o && o.c === c, dt = Math.min(50, Math.max(4, now - (last || now - 16.7))); last = now;
+      if (!held) { c.want += c.v * dt / 16.7; c.v *= Math.exp(-dt / 260); if (Math.abs(c.v) < .02) { c.v = 0; if (k.fine && !s.snap) { s.snap = true; const i = at(k, c.want), b = k.f[(i + 1) % k.f.length], p = k.f[i], d0 = wrapA(p.a - c.want), d1 = wrapA(b.a - c.want); c.want += Math.abs(d0) < Math.abs(d1) ? d0 : d1; } } } else s.snap = false;
+      const d = c.want - c.g, st = d * (1 - Math.exp(-dt / (held ? 28 : 45))); c.g += st; c.sp = st * 16.7 / dt; if (Math.abs(c.want - c.g) < .02) c.g = c.want; if (d) c.dir = Math.sign(d);
+      if (k.fine) { plan(k, c, c.dir); const i = at(k, c.g), a = k.f[i], b = k.f[(i + 1) % k.f.length]; let f = null, u = 0, f2 = null;
+        if (a.im && b.im) { u = Math.max(0, Math.min(1, wrapA(c.g - a.a) / (wrapA(b.a - a.a) || 1))); if (Math.abs(c.sp) < 1.4) { f = a; f2 = b; } else f = u < .5 ? a : b; } else f = near(k, c.g, true);
+        if (f) { const id = f.i + '|' + (f2 ? u.toFixed(2) : ''); if (id !== c.now) { put(c, k, f, u, f2); c.now = id; } }
+        if (held || c.v || c.g !== c.want || !(a.im && b.im)) raf = k.bad ? 0 : requestAnimationFrame(frame); else { spin = null; last = 0; } return; }
+      const dir = c.dir, t = near(k, c.want), n = near(k, c.g); load(k, t, c); load(k, n, c); for (let i = 1; i <= 3; i++) load(k, near(k, c.g + dir * 2.5 * i), c);
+      const f = near(k, c.g, true); if (f) { f.t = ++k.at; if (f !== c.now) { put(c, k, f); c.now = f; } }
+      if (held || c.v || c.g !== c.want || c.now !== near(k, c.g)) raf = requestAnimationFrame(frame); else { spin = null; last = 0; } };
+    setInterval(() => { for (const i of [cur, cur + 1]) { const s = S[i]; if (!s || document.hidden) continue; for (const e of s.els || []) { const q = e.orbitFine && fine(e.orbitFine); if (e.orbitPack && !(q && !q.bad) && typeof createImageBitmap === 'function') pack(e.orbitPack); } } }, 900);
+    const start = (x0, y0, e) => { if (e.target.closest && e.target.closest('button, a, input, #bar, .ob-no')) return; const x = box(); if (!x || o) return; const v = x.querySelector('video'); if (!v || !v.duration) return; const T = tab(x), q = x.dataset.ofine && FN.get(x.dataset.ofine), k = q && q.ok && !q.bad ? q : x.dataset.opack && PK.get(x.dataset.opack), c0 = CV.get(x); if (c0) c0.v = 0;
+      o = { x, v, T, x0, y0, g: c0 && c0.live ? c0.want : t2g(T, v.currentTime), on: false, want: null, k: k && k.f.length >= 12 ? k : null, px: x0, pt: 0 }; if (o.k && o.k.fine) plan(o.k, { g: o.g, sp: 0 }, 1); /* 누르는 순간 그 자리 장면을 미리 푼다 */ };
     const move = (px, py, e) => { if (!o) return; const dx = px - o.x0, dy = py - o.y0; if (!o.on) { if (Math.abs(dx) < 9 || Math.abs(dx) < Math.abs(dy) * 1.2) return; o.on = true; o.x0 = px; clearTimeout(lp); o.v.pause(); B.classList.add('ob-drag'); LEFT.add(o.x); say(o.x, false); if (o.k) { const c = o.c = board(o.x, o.v); if (!c.live) { c.g = o.g; c.now = null; c.live = true; } c.want = o.g; c.v = 0; } else o.v.addEventListener('seeked', seek); return; }
       if (e.cancelable) e.preventDefault(); const w = o.x.getBoundingClientRect().width || innerWidth, g = o.g + dx / w * 340;      /* 각도가 커지면 앞면이 오른쪽으로 간다 → 오른쪽으로 끌면 커지게(손가락이 끄는 쪽으로 건물이 따라온다) */
       if (o.c) { const now = performance.now(), dt = now - (o.pt || now - 16); if (dt > 0) o.c.v = o.c.v * .6 + (px - o.px) / w * 340 / Math.max(8, dt) * 16.7 * .4; o.px = px; o.pt = now; o.c.want = g; spin = { c: o.c, k: o.k }; if (!raf) raf = requestAnimationFrame(frame); return; }
