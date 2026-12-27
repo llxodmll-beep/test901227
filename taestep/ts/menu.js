@@ -54,7 +54,7 @@ html.field .tsm-side{display:none}@media print{.tsm-side{display:none!important}
     ['', [['home', '홈', './', 0, 'TAESTEP 홈', '첫 화면으로', '']]],
     ['훈련 · 교육', [['deck', '교안', './#slides', 0, 'COMMAND DECK', '교안 만들기 · 고치기 · 발표', '1'], ['drone', '드론', 'drone.html', 1, 'DRONE MASTER', '드론교육 운영 · 지정 준비', '2'], ['library', '자료실', 'library.html', 0, '자료실', '교육 자료 보기 · 내려받기', '3'], ['skin', '스킨', 'skins.html', 0, '스킨 레퍼런스', '교안 색 한 벌 고르기 · 대비 확인', '9']]],
     ['현장지휘', [['indoor', '지도', 'indoor.html', 1, 'INDOOR MAP', '실내 드론 투입 지도', '4'], ['ictc', '센터', 'ictc.html', 1, 'ICTC BOARD', '자격인증 교육 · 평가 현황', '5']]],
-    ['업무', [['doc', '문서', 'doc.html', 1, 'DOC MASTER', '보고서 · 계획서 보관 · 찾기', '6'], ['send', '전송', 'send.html', 1, 'FILE SEND', '업무 PC ↔ 휴대폰 파일', '7'], ['meet', '', 'https://claude.ai/artifact/T8c6XeZWqZsXo98U24Lv8P', 1, 'MEETING NOTE', '회의 받아쓰기 · 회의록(새 창)', '8']]]
+    ['업무', [['doc', '문서', 'doc.html', 1, 'DOC MASTER', '보고서 · 계획서 보관 · 찾기', '6'], ['send', '전송', 'send.html', 1, 'FILE SEND', '업무 PC ↔ 휴대폰 파일', '7'], ['meet', '회의록', 'https://claude.ai/artifact/T8c6XeZWqZsXo98U24Lv8P', 1, 'MEETING NOTE', '회의 받아쓰기 · 회의록(새 창)', '8']]]
   ];
   /* 각 화면 안쪽 메뉴(교안 목록 왼쪽 · 드론 왼쪽 · 문서함 · 센터 탭)를 전체 메뉴 판과 같은 형식으로:
      묶음 제목 · 둥근 표시 · 지금 있는 곳 = 흰 바탕 + 주황 표시. 화면마다 따로 두지 않고 여기 한 곳에서 맞춘다. */
