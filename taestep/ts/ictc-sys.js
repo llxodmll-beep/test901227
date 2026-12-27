@@ -4,7 +4,7 @@
    ictc.html 의 $ · esc · toast · setSave · S · ensureKey 를 쓴다. */
 'use strict';
 const ICTCSys=(()=>{
-  const DIR='ictc/sys/',SUBS=[['map','한눈에'],['day','평가하는 날'],['fix','고장 났을 때'],['rack','장비함'],['dev','장비 사전'],['log','유지보수 기록'],['pdf','원본 도면']];
+  const DIR='ictc/sys/',SUBS=[['map','한눈에'],['day','평가하는 날'],['year','연간 일정'],['fix','고장 났을 때'],['rack','장비함'],['dev','장비 사전'],['log','유지보수 기록'],['pdf','원본 도면']];
   const E=(m,o)=>Object.assign(new Error(m),o||{}),nap=t=>new Promise(r=>setTimeout(r,t));
   let sub='map',room='',rack='',unit=-1,fixOpen=0,q='',grp='',bs='A',bn=1,docs={},V=null,edit=-1,zone='',ckEdit=false;
   const X=()=>S.sys,dv=id=>X().dev.find(d=>d.id===id)||{n:id,easy:'',q:''};
@@ -19,7 +19,7 @@ const ICTCSys=(()=>{
     if(!x)return `<section class="card empty"><h3>훈련 시스템 안내가 아직 없습니다</h3><p>가상재난환경 지휘훈련 시스템의 안내 파일(ictc-sys.json)을 넣으면 배치 · 장비 · 고장 점검 순서와 원본 도면을 여기에서 볼 수 있습니다.</p><button class="btn primary" data-act="pick">안내 파일 고르기</button><p class="note" style="margin-top:14px">[저장]을 누르면 설명과 원본 도면을 관리자 열쇠로 암호화해 올립니다.</p></section>`;
     return `<div class="sy"><div class="sy-top"><h2>${esc(x.title)} 유지보수</h2><span class="mut">기준: ${esc(x.asof)}</span></div>
       <div class="sy-sub" role="group" aria-label="훈련 시스템 화면">${SUBS.filter(([k])=>k!=='day'||x.day).map(([k,l])=>`<button data-sys="sub" data-v="${k}" aria-pressed="${k===sub}">${l}</button>`).join('')}</div>
-      ${notice(x)}${({map:vMap,day:vDay,fix:vFix,rack:vRack,dev:vDev,log:vLog,pdf:vPdf})[sub]()}</div>`}
+      ${notice(x)}${({map:vMap,day:vDay,year:vYear,fix:vFix,rack:vRack,dev:vDev,log:vLog,pdf:vPdf})[sub]()}</div>`}
 
   /* 그림은 원본 도면처럼 암호화된 파일이라, 자리를 먼저 그리고 풀리는 대로 넣는다 */
   const url={},picOf=id=>(X().pics||[]).find(p=>p.id===id);
@@ -58,6 +58,9 @@ const ICTCSys=(()=>{
     return `<div class="grid"><section class="card c7"><h2>증상을 고르세요 <small>위에서부터 차례로 확인</small></h2><div class="sy-fx">${x.fix.map((f,i)=>`<div class="fx${i===fixOpen?' on':''}"><button class="fh" data-sys="fix" data-v="${i}" aria-expanded="${i===fixOpen}">${esc(f.t)}</button>${i===fixOpen?`<div class="fb"><ol>${f.s.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><div class="sy-ds">${f.d.map(devBtn).join('')}</div><div class="sy-act">${refBtn(f.ref,'연결 도면')}<button class="btn sm" data-sys="tolog" data-v="${i}">기록 남기기</button></div></div>`:''}</div>`).join('')}</div></section>
     <div class="c5 sy-col"><section class="card"><h2>이 부스의 본체는 어디에?</h2><div class="filters"><select id="syBs" aria-label="훈련실">${['A','B'].map(s=>`<option value="${s}"${s===bs?' selected':''}>${s}훈련실</option>`).join('')}</select><select id="syBn" aria-label="부스 번호">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option value="${n}"${n===bn?' selected':''}>${n===10?'지휘관실':n+'번 부스'}</option>`).join('')}</select></div>${o?`<p class="sy-ans"><b>${esc(o.r.n)}</b> 아래에서 ${o.u.a}~${o.u.b}번째 칸${x.plate&&bn<10?`<br><span class="mut">부스 앞판 색: ${esc(x.plate[bs])}</span>`:''}<br><span class="mut">${esc(o.u.l)} · ${esc(o.u.s)}</span></p><button class="btn sm" data-sys="rack" data-v="${o.r.id}" data-u="${o.r.u.indexOf(o.u)}">장비함에서 위치 보기</button>`:''}</section>
     <section class="card"><h2>먼저 알아 둘 것</h2><ul class="sy-ul">${x.caution.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></section></div></div>`}
+
+  /* 연간 일정은 「연간 일정」 탭과 같은 그래프 한 벌(ictc-year.js) */
+  const vYear=()=>S.plan&&S.plan.items.length?ICTCYear.view(S.plan):`<section class="card empty"><h3>연간 일정이 아직 없습니다</h3><p>운영계획 한글 파일(.hwpx)이나 받은 일정 파일을 넣으면 1년 흐름이 그려집니다.</p><button class="btn primary" data-act="pick">파일 고르기</button></section>`;
 
   function vRack(){const x=X(),r=x.racks.find(a=>a.id===rack)||x.racks[0],u=r.u[unit];
     return `<div class="sy-rl sy-rk">${x.racks.map(a=>`<button data-sys="rack" data-v="${a.id}" aria-pressed="${a.id===r.id}">${esc(a.n)}<small>${esc(a.s)}</small></button>`).join('')}</div>
@@ -151,7 +154,7 @@ const ICTCSys=(()=>{
   const top0=()=>{if(scrollY>160)scrollTo(0,0)};
   async function act(a,v,t){const x=X();
     switch(a){
-      case 'sub':sub=v;edit=-1;render();top0();break;
+      case 'sub':sub=v;ICTCYear.fresh();edit=-1;render();top0();break;
       case 'big':{const r=X().rooms.find(a=>a.pic===v);ICTCPics.peek(picOf(v),r?r.n:'');break}
       case 'room':room=v;render();show('syRoom',1);break;
       case 'save':document.getElementById('saveBtn').click();break;

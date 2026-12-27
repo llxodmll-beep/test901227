@@ -88,15 +88,15 @@ tr.sum td{font-weight:700;border-top:1px solid var(--line2);border-bottom:0}
 .chip .n{margin-left:5px;font-variant-numeric:tabular-nums;opacity:.8}
 .plist td .sub{display:block;font-size:12.5px;color:var(--mut)}
 @media (max-width:720px){.plist thead{display:none}.plist tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.plist td{display:block;border:0;padding:2px 0}.plist td:empty{display:none}.plist td[data-l]::before{content:attr(data-l) " ";color:var(--mut);font-size:12.5px}}
-.tl{position:relative;min-width:860px}
-.tl .mh{display:grid;grid-template-columns:120px repeat(12,1fr);font-size:12.5px;color:var(--mut);border-bottom:1px solid var(--line)}
-.tl .mh span{padding:4px 6px;border-left:1px solid var(--line)}.tl .mh span:first-child{border-left:0}.tl .mh i{font-style:normal}.yt th,.yt td{padding-inline:6px}
-.tl .gr{display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--line);align-items:stretch}
-.tl .gr>b{font-size:13.5px;font-weight:600;padding:8px 8px 8px 0;align-self:center}
-.tl .ln{position:relative;background:repeating-linear-gradient(to right,transparent 0,transparent calc(100%/12 - 1px),var(--line) calc(100%/12 - 1px),var(--line) calc(100%/12))}
-.tl .bar{position:absolute;height:20px;min-width:20px;border-radius:3px;font-size:13px;font-weight:700;color:#121314;line-height:20px;text-align:center;white-space:nowrap}
-.tl .bar.edu{background:var(--cy)}.tl .bar.exam{background:var(--or)}.tl .bar.special{background:var(--s1);color:var(--ink);box-shadow:inset 0 0 0 1.5px #DEDEDC}
-.tl .now{position:absolute;top:0;bottom:0;width:2px;background:#fff;opacity:.7}
+
+
+.yt th,.yt td{padding-inline:6px}
+
+
+
+
+
+
 .wk2{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:10px}.wks{list-style:none;margin:0;padding:0}
 .wks li{display:grid;grid-template-columns:30px 122px minmax(0,1fr);gap:0 10px;align-items:center;min-height:42px;padding:5px 8px;border-bottom:1px solid var(--line);font-size:15px}
 .wks b{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}.wks .wd{color:var(--mut);font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
@@ -121,7 +121,6 @@ tr.sum td{font-weight:700;border-top:1px solid var(--line2);border-bottom:0}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;max-width:min(92vw,640px);padding:11px 16px;border-radius:8px;background:#F8F8F6;color:#121314;font-weight:600;font-size:14px}
 #toast[hidden]{display:none}
 /* 휴대전화: 옆으로 밀어야 보이던 합격 · 합격률을 한 화면에, 명단은 한 사람 두세 줄로(2026-12-27) */
-@media (max-width:900px){.tl{min-width:0}.tl .mh{grid-template-columns:repeat(12,1fr)}.tl .mh span{padding:4px 0;text-align:center}.tl .mh span:first-child,.tl .mh i{display:none}.tl .mh span:nth-child(2){border-left:0}.tl .gr{grid-template-columns:minmax(0,1fr)}.tl .gr>b{padding:8px 0 0}}
 @media (max-width:720px){.rt,.rt tbody{display:block}.rt thead{display:none}.rt tr{display:flex;flex-wrap:wrap;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}.rt td{padding:0;border:0!important}.rt td:nth-child(-n+2),.rt tr.sum td:first-child{font-weight:700}.rt .rate{order:1;margin-left:auto;font-weight:700}.rt td[data-l]{order:3;font-size:13.5px;font-weight:400}.rt td:empty{display:none}.rt td.wr{max-width:none!important;min-width:0}.rt td[data-l]::before{content:attr(data-l) " ";color:var(--mut);font-weight:400}.rt tr::after{content:"";order:2;flex-basis:100%}.rt .bar{order:4;flex-basis:100%}.rt .bar:empty{display:none}
 .plist tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.plist td{padding:0}.plist td .sub{display:inline;margin-left:6px}.plist td[data-l]{flex-basis:100%}}
 @media (pointer:coarse){.filters input[type=search],.filters select{min-height:44px;font-size:16px}.btn{min-height:42px}.btn.sm{min-height:40px}.chip{min-height:40px}nav.tabs button{min-height:44px}}
@@ -155,7 +154,7 @@ tr.sum td{font-weight:700;border-top:1px solid var(--line2);border-bottom:0}
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
 <script src="ts/menu.js" data-cur="ictc"></script><script src="ts/holo.js" defer></script>
-<link rel="stylesheet" href="ts/ictc-sys.css">
+<link rel="stylesheet" href="ts/ictc-sys.css"><link rel="stylesheet" href="ts/ictc-year.css">
 <script src="ts/ictc-parse.js"></script>
 </head>
 <body>
@@ -171,6 +170,7 @@ tr.sum td{font-weight:700;border-top:1px solid var(--line2);border-bottom:0}
 <input type="file" id="pickImg" accept="image/*" multiple hidden>
 <div id="drop" hidden>여기에 놓으면 읽어 들입니다</div>
 <div id="toast" role="status" hidden></div>
+<script src="ts/ictc-year.js"></script>
 <script src="ts/ictc-sys.js"></script>
 <script src="ts/ictc-pics.js"></script>
 <script>
@@ -243,7 +243,7 @@ const periodShort=p=>{const m=String(p||'').match(/'?\d{2}\.\s*\d{1,2}\.\s*\d{1,
 /* ── 화면 ── */
 const TABS=[['home','종합'],['edu','교육'],['exam','평가'],['people','인원 찾기'],['post','보직 현황'],['plan','연간 일정'],['sys','훈련 시스템'],['data','자료']];
 function drawTabs(){const t=$('#tabs');t.hidden=false;t.innerHTML=TABS.map(([k,l])=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${l}${k==='data'&&D&&D.warn.length?`<span class="cnt">${D.warn.length}</span>`:''}</button>`).join('');const on=t.querySelector('[aria-selected="true"]');if(on){const a=on.offsetLeft-t.offsetLeft,r=a+on.offsetWidth;if(a<t.scrollLeft||r>t.scrollLeft+t.clientWidth)t.scrollLeft=a-(t.clientWidth-on.offsetWidth)/2}}
-function go(t,o){if(t!==tab)pf.lim=60;tab=t;CV.play=true;if(o)Object.assign(pf,{q:'',f:'all',lv:'',org:'',lim:60},o);render();scrollTo(0,0)}
+function go(t,o){if(t!==tab)pf.lim=60;tab=t;CV.play=true;ICTCYear.fresh();if(o)Object.assign(pf,{q:'',f:'all',lv:'',org:'',lim:60},o);render();scrollTo(0,0)}
 function render(){calc();drawTabs();$('#saveBtn').disabled=!dirty||lockedOut;const m=$('#main');
   if(lockedOut){m.innerHTML=`<section class="card empty"><h3>저장된 자료를 열 수 없습니다</h3><p>이 기기의 관리자 열쇠가 자료를 잠근 열쇠와 다릅니다. TAESTEP 메인에서 관리자로 다시 들어가거나 복구 키로 열쇠를 맞춘 뒤 새로 고쳐 주세요. 덮어쓰지 않도록 저장은 막아 두었습니다.</p></section>`;return}
   if(tab==='sys'){m.innerHTML=ICTCSys.view();return}
@@ -351,20 +351,16 @@ function weekCard(pl){const W=pl.weeks;if(!W||!W.length)return '';const t=today(
   const row=x=>{const now=x.s<=t&&t<=x.e;return `<li class="wk-${x.k}${now?' now':x.e<t?' past':''}"${now?' aria-current="date"':''}><b>${x.w}</b><span class="wd">${md(x.s)} ~ ${md(x.e)}</span><span class="wt">${x.t.map(v=>`<span>${esc(v)}</span>`).join('')}${now?'<em>이번 주</em>':''}</span></li>`};
   const bad=[];for(const x of W)for(const v of x.t)for(const m of v.matchAll(/(\d{1,2})\.\s*(\d{1,2})\.?\s*\(([일월화수목금토])\)/g)){const y=+m[1]===12&&x.w===1?pl.year-1:pl.year,r=D[new Date(Date.UTC(y,m[1]-1,+m[2])).getUTCDay()];if(r!==m[3])bad.push(`${x.w}주차 「${m[0]}」 — ${pl.year}년 ${+m[1]}월 ${+m[2]}일은 ${r}요일`)}
   const col=a=>`<ol class="wks">${a.map(row).join('')}</ol>`;
-  return `<section class="card" id="weeks"><h2>주차별 운영 계획 <small>${pl.year}년 · ${W.length}주</small></h2><div class="lg" style="margin-top:6px">${Object.keys(KL).map(k=>`<span><i style="background:${KC[k]}"></i>${KL[k]}</span>`).join('')}<span>흐린 글 = 휴일 · 준비 기간</span></div><div class="wk2">${col(W.slice(0,h))}${col(W.slice(h))}</div>${bad.length?`<p class="note"><b>확인 필요</b> ${bad.map(esc).join(' / ')} (문서에 적힌 그대로 두었습니다)</p>`:''}</section>`}
+  return `<section id="weeks"><h2>주차별 운영 계획 <small>${pl.year}년 · ${W.length}주</small></h2><div class="lg" style="margin-top:6px">${Object.keys(KL).map(k=>`<span><i style="background:${KC[k]}"></i>${KL[k]}</span>`).join('')}<span>흐린 글 = 휴일 · 준비 기간</span></div><div class="wk2">${col(W.slice(0,h))}${col(W.slice(h))}</div>${bad.length?`<p class="note"><b>확인 필요</b> ${bad.map(esc).join(' / ')} (문서에 적힌 그대로 두었습니다)</p>`:''}</section>`}
 function vPlan(){const pl=S.plan;if(!pl||!pl.items.length)return `<section class="card empty"><h3>연간 일정 자료가 없습니다</h3><p>「현장지휘관 자격인증제 운영계획」 한글 파일(.hwpx)을 넣으면 붙임의 교육 및 평가 일정표를 읽어 옵니다.</p><button class="btn primary" data-act="pick">파일 고르기</button></section>`;
-  const y=pl.year,d0=Date.UTC(y,0,1),tot=(Date.UTC(y+1,0,1)-d0)/864e5,pos=d=>{const a=d.split('-');return (Date.UTC(+a[0],a[1]-1,+a[2])-d0)/864e5/tot*100};
-  const gk=x=>x.kind==='exam'?'인증평가':x.course.replace(/ 양성반$/,'')+(x.target?` (${x.target})`:'');const gm=new Map();for(const x of pl.items){const k=gk(x);(gm.get(k)||gm.set(k,[]).get(k)).push(x)}
-  const ko={edu:0,special:1,exam:2};const groups=[...gm.entries()].sort((a,b)=>ko[a[1][0].kind]-ko[b[1][0].kind]);
-  /* 막대는 아무리 짧아도 20px — 그 폭으로 겹치면 아랫줄로 내린다 */
-  const gap=2100/(innerWidth<=900?innerWidth-66:Math.max(740,Math.min(innerWidth,1480)-190));
-  const row=([k,its])=>{const lanes=[];const pl2=its.map(x=>{const a=Math.min(pos(x.s),100-gap);let i=lanes.findIndex(e=>e<=a);if(i<0){i=lanes.length;lanes.push(0)}lanes[i]=Math.max(pos(x.e)+100/tot,a+gap);return [x,i]});
-    return `<div class="gr"><b>${esc(k)}</b><div class="ln" style="height:${lanes.length*24+8}px">${pl2.map(([x,i])=>{const l=pos(x.s),w=Math.max(.9,pos(x.e)-l+100/tot);return `<span class="bar ${x.kind}" style="left:min(${l.toFixed(3)}%,calc(100% - 20px));width:${w.toFixed(3)}%;top:${4+i*24}px" title="${esc(itName(x))} · ${md(x.s)} ~ ${md(x.e)}${x.n?` · ${esc(x.n)}명`:''}">${x.no}</span>`}).join('')}${String(y)===today().slice(0,4)?`<span class="now" style="left:${pos(today()).toFixed(3)}%"></span>`:''}</div></div>`};
+  const y=pl.year;
   const sum=k=>{const a=pl.items.filter(x=>x.kind===k);const nums=a.map(x=>parseInt(x.n,10)).filter(n=>!isNaN(n));return {c:a.length,n:nums.reduce((p,c)=>p+c,0),raw:a.map(x=>x.n)}};const e=sum('edu'),sp=sum('special'),ex=sum('exam');
   const tg=[...new Set(pl.items.filter(x=>x.kind==='edu').map(x=>x.target))].filter(Boolean).map(t=>{const a=pl.items.filter(x=>x.kind==='edu'&&x.target===t);return `${t} ${a.reduce((p,c)=>p+(parseInt(c.n,10)||0),0)}명`}).join(' · ');
   const months=Array.from({length:12},(_,i)=>i+1).map(m=>{const its=pl.items.filter(x=>+x.s.slice(5,7)===m);return `<div class="m${its.length?'':' none'}"><h3>${m}월</h3>${its.length?its.map(x=>`<div class="it"><i style="background:${KC[x.kind]}"></i><span>${esc(itName(x))}<small>${md(x.s)} ~ ${md(x.e)}${x.n?` · ${esc(x.n)}명`:''}${x.memo?` · ${esc(x.memo)}`:''}</small></span></div>`).join(''):'<span class="mut" style="font-size:13px">일정 없음</span>'}</div>`}).join('');
-  return `<div class="kpis"><div class="kpi hi"><div class="l">${y}년 자격인증 교육</div><div class="v num">${e.c}<small>기수 · ${e.n}명</small></div><div class="s">${esc(tg)}</div></div><div class="kpi"><div class="l">특성화 과정</div><div class="v num">${sp.c}<small>기수 · ${sp.n}명</small></div><div class="s">드론활용 지휘 전술 등</div></div><div class="kpi"><div class="l">인증평가</div><div class="v num">${ex.c}<small>회</small></div><div class="s">회차별 ${esc([...new Set(ex.raw)].join(', '))}명</div></div><div class="kpi" style="grid-column:span 2"><div class="l">다음 일정</div><div style="margin-top:6px">${nextList(2)}</div></div></div>
-  <section class="card"><h2>${y}년 교육 · 평가 일정 <small>${esc(pl.file||'')}</small></h2><div class="lg" style="margin-top:6px">${Object.keys(KL).map(k=>`<span><i style="background:${KC[k]}"></i>${KL[k]}</span>`).join('')}<span>막대 안 숫자 = 기수 · 회차</span></div><div class="tw"><div class="tl"><div class="mh"><span></span>${Array.from({length:12},(_,i)=>`<span>${i+1}<i>월</i></span>`).join('')}</div>${groups.map(row).join('')}</div></div><div class="mlist">${months}</div><p class="note">운영계획 문서의 일정표를 그대로 옮긴 것입니다(계획(안) 단계면 바뀔 수 있습니다). 문서를 고치면 새 파일을 다시 넣으세요.</p></section>${weekCard(pl)}`;
+  return `<div class="kpis"><div class="kpi hi"><div class="l">${y}년 자격인증 교육</div><div class="v num">${e.c}<small>기수 · ${e.n}명</small></div><div class="s">${esc(tg)}</div></div><div class="kpi"><div class="l">특성화 과정</div><div class="v num">${sp.c}<small>기수 · ${sp.n}명</small></div><div class="s">드론활용 지휘 전술 등</div></div><div class="kpi"><div class="l">인증평가</div><div class="v num">${ex.c}<small>회</small></div><div class="s">회차별 ${esc([...new Set(ex.raw)].join(', '))}명</div></div><div class="kpi" style="grid-column:span 2"><div class="l">다음 일정</div><div style="margin-top:6px">${nextList(1)}</div></div></div>
+  ${ICTCYear.view(pl)}
+  <details class="card ytab"><summary>표로 보기</summary>${weekCard(pl)||`<div class="mlist">${months}</div>`}</details>
+  <p class="note">${esc(pl.file||'운영계획 문서')}의 일정을 옮긴 것입니다(계획(안) 단계면 바뀔 수 있습니다). 문서를 고치면 새 파일을 다시 넣으세요.</p>`;
 }
 function vData(){const sets=S.sets.slice().sort((a,b)=>'edu apply result post'.split(' ').indexOf(a.kind)-'edu apply result post'.split(' ').indexOf(b.kind)||lvi(a.level)-lvi(b.level)||a.no-b.no);
   return `<section class="dropzone"><h2 style="font-size:17px">자료 넣기</h2><p>엑셀(.xlsx · .xls) · 운영계획(.hwpx) · 사진(.jpg · .png) · 폴더째 묶은 ZIP 을 여기에 끌어다 놓거나 골라 주세요. 같은 과정 · 기수(회차)의 명단을 다시 넣으면 새 것으로 바뀝니다.</p><button class="btn primary" data-act="pick">파일 고르기</button></section>
