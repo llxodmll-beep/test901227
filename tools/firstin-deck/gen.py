@@ -542,7 +542,7 @@ def img(src_, x, y, w, h, **k):
 
 def front(name, **k):
     """길 앞쪽의 나무 · 주차 차 · 집 — 달리는 차보다 앞에 놓아 차가 나무를 밟지 않게 한다(cut/r15_front.py)"""
-    return oimg('s-front-%s.webp' % name, 1180, 555, 1280, 670, **k)
+    w = name == 'entry'; return oimg('s-front-%s.webp' % (name + '-w' * w), 1180, 555, 1600 if w else 1280, 670, **k)      # 진입 판은 붉은 지붕 집 전체까지 넓힌 판(cut/r32_frontw.py)
 
 
 def oimg(src_, x, y, w, h, **k):
@@ -1916,11 +1916,6 @@ for _s in SL:
         if str(_e.get('src', '')).endswith('-c.jpg') and os.path.exists(os.path.join(ROOT, 'taestep', _e['src'][:-6] + '-c2.jpg')): _e['src'] = _e['src'][:-6] + '-c2.jpg'      # 그을음을 넣고 창턱을 맞춘 판(cut/r5_fire.py)
         if _e.get('src') == 'media/firstin-g-rescue-n-i-c2.jpg': _e['src'] = 'media/firstin-g-rescue-n-i-c5.jpg'      # 탄 창문을 제대로 그린 판(cut/r6_fix.py)
         if _e.get('src') == 'media/firstin-g-front-d-c2.jpg': _e['src'] = 'media/firstin-g-front-d-c3.jpg'      # 그려진 지휘관을 지운 판(cut/r7_cover.py)
-# 넓은 바탕을 쓰는 장은 앞 가림도 오른쪽 집 지붕 끝까지 넓은 판으로(cut/r15_front.py, 2026-12-27)
-for _s in SL:
-    if any('-nw-' in str(_e.get('src', '')) for _e in _s['els']):
-        for _e in _s['els']:
-            if _e.get('src') in ('media/firstin-s-front-entry.webp', 'media/firstin-s-front-assign.webp'): _e['src'] = _e['src'][:-5] + 'w.webp'; _e['w'] = round(_e['w'] * 1520 / 1280, 1)
 # 41쪽에서 구조가 끝났으므로 그 뒤 장에는 창가 · 옥상 · 모니터 속 구조대상자가 없다(2026-12-26 사용자 요청, cut/r11_empty.py · r3_view360.py empty)
 for _s in SL:
     if _s['id'] in ('div4', 'sc-radio', 'ex-radio', 'sc-handover', 'ex-handover'):
