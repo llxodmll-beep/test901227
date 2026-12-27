@@ -40,7 +40,7 @@ nav.side a.nav-hole{color:transparent!important;background:rgba(226,226,224,.07)
 body.nav-sorting{cursor:grabbing;-webkit-user-select:none;user-select:none}
 main{min-width:0;padding:22px max(22px,env(safe-area-inset-right,0px)) 70px 22px;display:flex;flex-direction:column;gap:20px}
 h2{margin:0;font-size:24px}h3{margin:0 0 12px;font-size:16px;display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;align-items:baseline}h3 small{font-weight:500;color:var(--muted);font-size:12.5px}
-.card{background:linear-gradient(180deg,rgba(49,48,48,.72),rgba(36,35,36,.72));border:1px solid rgba(221,221,219,.18);border-radius:8px;padding:18px;box-shadow:none}
+.card{background:#1F1F20;border:1px solid rgba(221,221,219,.18);border-radius:8px;padding:18px;box-shadow:none}
 .pagehead{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:space-between}.pagehead p{margin:4px 0 0;color:var(--muted)}
 .drop{display:block;border:1.5px dashed rgba(226,226,224,.5);border-radius:8px;padding:16px;text-align:center;color:#F1F1EF;background:rgba(226,226,224,.05);cursor:pointer}.drop:hover{background:rgba(226,226,224,.1)}.drop b{display:block}.drop small{color:var(--muted)}
 body.dragfile .drop,body.dragfile main{outline:2px dashed var(--or);outline-offset:-6px}body.dragfile .drop{background:rgba(255,138,61,.14)}
@@ -58,7 +58,7 @@ body.dragfile .drop,body.dragfile main{outline:2px dashed var(--or);outline-offs
 table.list{width:100%;border-collapse:collapse;font-size:13.5px}table.list th{font-size:12px;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}table.list td{padding:10px;border-bottom:1px solid rgba(67,67,67,.6);vertical-align:top}table.list tr{cursor:pointer}table.list tbody tr:hover{background:rgba(226,226,224,.06)}table.list .sn{color:var(--muted);font-size:12.5px;margin-top:2px}
 .empty{padding:22px;text-align:center;border:1px dashed var(--ls);border-radius:8px;color:var(--muted)}
 mark{background:#FFD66B;color:#1B0E02;border-radius:2px;padding:0 1px}
-.arrive{border-color:rgba(255,138,61,.5);background:linear-gradient(90deg,rgba(255,138,61,.14),rgba(255,138,61,.03))}
+.arrive{border-color:rgba(255,138,61,.5);background:#1F1F20}
 /* 문서 열기 */
 .dhead{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.dhead .ti{flex:1 1 320px;min-width:0}.dhead .ti a{font-size:12.5px;color:var(--muted);text-decoration:none}.dhead .ti b{display:block;font-size:19px;line-height:1.35;color:#fff}
 .view{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
@@ -169,6 +169,13 @@ details.vnote[open]>summary{margin-bottom:6px;font-weight:700}
 .ver{position:relative;padding-left:24px}.ver::before{content:'';position:absolute;left:8px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;border:1px solid rgba(221,221,219,.34);box-sizing:border-box}
 .ver.on,.ver.on:hover{background:#F8F8F6;border-bottom-color:transparent}.ver.on::before{background:#F0863A;border-color:#F0863A}
 .ver.on b{color:#121314}.ver.on span,.ver.on small{color:#4A4A48}.ver.on .x{color:#121314}
+/* 2026-12-27 머리줄: 좁은 화면에서는 붙어 있지 않고(문서를 볼 때 화면의 3분의 1을 가렸다) 문서함 줄만 위에 남는다. 노트북에서는 한 줄 */
+@media (max-width:900px){header.top{position:static;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px 8px}header.top .brand,header.top .tools{display:contents}header.top .tsm{grid-column:1/-1;grid-row:1;justify-self:start;max-width:100%}header.top h1{grid-column:1;grid-row:2;align-self:center}#palBtn{grid-column:2;grid-row:2}header.top label.btn{grid-column:3;grid-row:2}#q{grid-column:1/-1;grid-row:3}#saveState{grid-column:1;grid-row:4;align-self:center;max-width:none}#modeSw{grid-column:2/-1;grid-row:4;justify-self:end}
+.shell{display:block}nav.side{position:sticky;top:0;z-index:15;background:#171617}
+.fdet{margin:0 0 14px}.fdet>summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--ls);border-radius:8px;font-weight:700;cursor:pointer;list-style:none}.fdet>summary::-webkit-details-marker{display:none}.fdet>summary::after{content:'펼치기';margin-left:auto;color:var(--muted);font-size:13px}.fdet[open]>summary::after{content:'접기'}.fdet>summary b{color:#F0863A}.fdet .chips{margin-top:12px}}
+#dueCard{scroll-margin-top:80px}
+@media (max-width:640px){.wip{grid-template-columns:minmax(0,1fr);gap:6px}.wip>.pill:last-child{justify-self:start}}
+@media (min-width:901px) and (max-width:1500px){header.top{flex-wrap:nowrap}#palBtn,header.top .brand h1 span{display:none}#q{flex-basis:160px;min-width:160px}header.top .tools{flex-wrap:nowrap}header.top .tools .btn{white-space:nowrap}#saveState:not(.err){max-width:15em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
@@ -210,7 +217,7 @@ const KINDS=[['Q&A',/질의|Q\s*&\s*A|답변/i],['대본',/대본|시나리오|�
 const WORKS=[['드론',/드론|무인/],['현장지휘',/지휘|XVR|자격인증/i],['예산',/예산|집행/],['소방용수',/소화전|용수|급수|상수도|보수구|방수/],['행사',/임용식|행사|기념/],['교육',/교육|교안|강의|심폐|훈련/]];
 const VIEWABLE=new Set(['hwpx','pdf','png','jpg','jpeg','gif','webp','txt','md','docx']);
 let S={boxes:SYS.map(([id,name])=>({id,name,sys:1})),docs:[],imported:[],snips:[],trash:[]},TXT={},EDIT=false,ready=false,txtLoaded=false;
-const ui={q:'',kind:'',year:'',work:'',tag:'',stag:'',zoom:1,pick:false,mode:lsget('doc:mode')||'card',ver:null};
+const ui={q:'',kind:'',year:'',work:'',tag:'',stag:'',lim:24,due:false,fo:false,zoom:1,pick:false,mode:lsget('doc:mode')||'card',ver:null};
 const mem={}; // 이 기기에 풀어 둔 파일 { id: { name, type, b64 } }
 const box=id=>S.boxes.find(b=>b.id===id),boxName=id=>(box(id)||{}).name||'보관',docOf=id=>S.docs.find(d=>d.id===id);
 const cur=d=>d.vers[d.vers.length-1]||{};
@@ -511,14 +518,16 @@ function snippet(d,q){if(!q)return '';const t=TXT[d.id]||'',i=t.toLowerCase().in
 function listTable(L,q){return `<div style="overflow-x:auto"><table class="list"><thead><tr><th>문서</th><th>종류</th><th>업무</th><th>판</th><th>고친 날</th><th>크기</th><th>문서함</th><th></th></tr></thead><tbody>${L.map(d=>`<tr${SEL.has(d.id)?' class="sel"':''} data-go="d-${d.id}" data-doc="${d.id}" draggable="true"><td><b>${d.pin?'<span class="star">★</span> ':''}${hl(d.title,q)}</b>${tagsOf(d).length?` <span class="tg">${tagsOf(d).map(t=>'#'+esc(t)).join(' ')}</span>`:''}${q&&snippet(d,q)?`<div class="sn">${snippet(d,q)}</div>`:d.note?`<div class="sn">${esc(d.note)}</div>`:''}</td><td>${esc(d.kind||'')}</td><td>${esc(d.work||'')}</td><td class="mono">${d.vers.length}</td><td class="mono">${String(d.at||'').slice(0,10)}</td><td class="mono">${fsize(cur(d).size)}</td><td>${esc(boxName(d.box))}</td><td><button type="button" class="x" data-act="carddel" data-id="${d.id}">삭제</button></td></tr>`).join('')}</tbody></table></div>`}
 const match=(d,q)=>!q||[d.title,d.note,d.why,tagsOf(d).join(' '),TXT[d.id]].some(x=>String(x||'').toLowerCase().includes(q.toLowerCase()));
 function filters(L){const uniq=k=>[...new Set(L.map(d=>d[k]).filter(Boolean))].sort(),ch=(k,v,l)=>`<button class="chip" data-act="flt" data-k="${k}" data-v="${esc(v)}" aria-pressed="${ui[k]===v}">${esc(l)}</button>`;
-  const fg=(t,k,vs,f)=>`<span class="fg"><b class="fl">${t}</b>${ch(k,'','전체')}${vs.map(v=>ch(k,v,f?f(v):v)).join('')}</span>`;
-  return `<div class="chips flt">${fg('종류','kind',uniq('kind'))}${fg('연도','year',uniq('year'))}${fg('업무','work',uniq('work'))}${(tgs=>tgs.length?fg('꼬리표','tag',tgs,v=>'#'+v):'')([...new Set(L.flatMap(tagsOf))].sort())}</div>`}
+  const fg=(t,k,vs,f)=>vs.length<2&&!ui[k]?'':`<span class="fg"><b class="fl">${t}</b>${ch(k,'','전체')}${vs.map(v=>ch(k,v,f?f(v):v)).join('')}</span>`;
+  const h=`<div class="chips flt">${fg('종류','kind',uniq('kind'))}${fg('연도','year',uniq('year'))}${fg('업무','work',uniq('work'))}${(tgs=>tgs.length?fg('꼬리표','tag',tgs,v=>'#'+v):'')([...new Set(L.flatMap(tagsOf))].sort())}</div>`,n=['kind','year','work','tag'].filter(k=>ui[k]).length;
+  /* 좁은 화면에서는 접어 둔다 — 문서가 먼저 보이게 */
+  return innerWidth>900?h:`<details class="fdet"${ui.fo?' open':''}><summary>걸러 보기${n?` <b>${n}개 고름</b>`:''}</summary>${h}</details>`}
 let LASTF=[];
 function listView(L,title,sub){
-  const q=ui.q.trim(),F=LASTF=L.filter(d=>(!ui.kind||d.kind===ui.kind)&&(!ui.year||d.year===ui.year)&&(!ui.work||d.work===ui.work)&&(!ui.tag||tagsOf(d).includes(ui.tag))&&match(d,q)).sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+  const q=ui.q.trim(),F=LASTF=L.filter(d=>(!ui.kind||d.kind===ui.kind)&&(!ui.year||d.year===ui.year)&&(!ui.work||d.work===ui.work)&&(!ui.tag||tagsOf(d).includes(ui.tag))&&match(d,q)).sort((a,b)=>String(b.at).localeCompare(String(a.at))),V=ui.pick?F:F.slice(0,ui.lim); /* 여러 개 고를 때는 안 보이는 문서가 함께 골라지지 않게 모두 보인다 */
   return `<div class="pagehead"><div><h2>${title}</h2><p>${sub}</p></div><div class="row"><button class="chip" data-act="pick" aria-pressed="${ui.pick}">여러 개 고르기</button><button class="chip" data-act="mode" data-v="card" aria-pressed="${ui.mode==='card'}">카드</button><button class="chip" data-act="mode" data-v="table" aria-pressed="${ui.mode==='table'}">표</button></div></div>
   ${filters(L)}<section class="card"><h3>${q?`“${esc(q)}”`:'문서'} <small>${F.length}건${F.length!==L.length?` / 전체 ${L.length}건`:''}${q&&!txtLoaded?' · 본문 자료를 읽는 중…':''}</small></h3>
-  ${F.length?(ui.mode==='table'||q?listTable(F,q):`<div class="grid">${F.map(d=>card(d,q)).join('')}</div>`):`<div class="empty">${L.length?'조건에 맞는 문서가 없습니다.':'아직 문서가 없습니다. 파일을 끌어다 놓거나 [파일 가져오기]를 누르세요.'}</div>`}
+  ${F.length?(ui.mode==='table'||q?listTable(V,q):`<div class="grid">${V.map(d=>card(d,q)).join('')}</div>`)+(F.length>V.length?`<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-act="morelist">더 보기 (${F.length-V.length}건 남음)</button></div>`:''):`<div class="empty">${L.length?'조건에 맞는 문서가 없습니다.':'아직 문서가 없습니다. 파일을 끌어다 놓거나 [파일 가져오기]를 누르세요.'}</div>`}
   <p class="muted" style="font-size:12.5px;margin:12px 0 0">${TOUCH?'문서를 열어 [문서함]을 바꾸면 옮겨집니다. 문서함은 꾹 눌러 끌면 순서가 바뀝니다.':'문서를 끌어서 왼쪽 문서함에 놓으면 옮겨집니다. 문서함도 끌어서 순서를 바꿉니다.'} [여러 개 고르기]를 켜면 한꺼번에 옮기고 분류합니다.</p>${ui.pick?bulkBar(F):''}</section>`;
 }
 function homeView(){
@@ -531,10 +540,10 @@ function homeView(){
   <label class="drop slim"><input type="file" hidden multiple data-pick><b>파일 · 폴더를 끌어다 놓거나 눌러서 넣기</b><small>hwpx · hwp · docx · pdf · xlsx · pptx · 그림 · txt · 암호화해서 저장 · 파일 하나 20MB 까지</small></label>
   ${A.length?`<section class="card arrive"><h3>${S.docs.length?'새로 도착한 문서':'DPV 문서함의 문서를 옮겨 옵니다'} <small>${A.length}개 파일 · Claude 가 써 준 문서도 여기로 도착합니다</small></h3><p class="muted" style="margin:0 0 12px;font-size:13.5px">${S.docs.length?'가져오면 「작성 중」에 들어갑니다. 같은 문서의 새 판은 원래 문서에 판으로 붙습니다.':'판(v2 · v4 …)은 한 문서로 묶고, 양식 · 골격은 「양식」에, 나머지는 「보관」에 넣습니다. 베스트와 작성 중은 직접 고르세요. DPV 쪽 원본은 그대로 둡니다.'}</p><div class="row"><button class="btn pri" data-act="arrive">${A.length}개 가져오기</button><span class="muted" style="font-size:12.5px">${A.slice(0,3).map(x=>esc(x.name)).join(' · ')}${A.length>3?' …':''}</span></div></section>`:''}
   ${(n=>n?`<section class="card"><h3>hwp 문서 ${n}건 <small>화면에서 볼 수 없는 예전 한글 형식</small></h3><div class="row"><button class="btn pri" data-act="tohwpxall">모두 HWPX 로 바꾸기</button><span class="muted" style="font-size:13px">바꾸면 화면에서 보고 찾을 수 있습니다. 원본 hwp 는 함께 보관합니다.</span></div></section>`:'')(S.docs.filter(d=>cur(d).ext==='hwp').length)}
-  ${DUE.length?`<section class="card" id="dueCard"><h3>기한이 가까운 문서 <small>14일 안 · 지난 것 먼저</small></h3>${DUE.map(row).join('')}</section>`:''}
+  ${DUE.length?`<section class="card" id="dueCard"><h3>기한이 가까운 문서 <small>14일 안 · 지난 것 먼저</small></h3>${(ui.due?DUE:DUE.slice(0,8)).map(row).join('')}${!ui.due&&DUE.length>8?`<div class="row" style="margin-top:14px"><button class="btn" data-act="moredue">나머지 ${DUE.length-8}건 보기</button></div>`:''}</section>`:''}
   ${PIN.length?`<section class="card"><h3>고정한 문서 <small>문서를 열어 [★ 고정]으로 넣고 뺍니다</small></h3><div class="grid">${PIN.map(d=>card(d)).join('')}</div></section>`:''}
-  ${W2.length?`<section class="card"><h3>작성 중 <small>${DUE.length?'위에 나온 문서 말고 ':''}${W2.length}건</small></h3>${W2.map(row).join('')}</section>`:''}
-  ${B.length?`<section class="card"><h3>베스트 문서 <small>다음 문서의 본보기</small></h3><div class="grid">${B.map(d=>card(d)).join('')}</div></section>`:''}
+  ${W2.length?`<section class="card"><h3>작성 중 <small>${DUE.length?'위에 나온 문서 말고 ':''}${W2.length}건</small></h3>${W2.slice(0,8).map(row).join('')}${W2.length>8?`<div class="row" style="margin-top:14px"><a class="btn" data-go="box-wip">작성 중 ${W.length}건 모두 보기</a></div>`:''}</section>`:''}
+  ${B.length?`<section class="card"><h3>베스트 문서 <small>다음 문서의 본보기</small></h3><div class="grid">${B.slice(0,8).map(d=>card(d)).join('')}</div>${B.length>8?`<div class="row" style="margin-top:14px"><a class="btn" data-go="box-best">베스트 ${B.length}건 모두 보기</a></div>`:''}</section>`:''}
   <section class="card"><h3>최근 문서 <small>최근에 고친 ${R.length}건</small></h3>${R.length?`<div class="grid">${R.map(d=>card(d)).join('')}</div>${S.docs.length>R.length?`<div class="row" style="margin-top:14px"><a class="btn" data-go="find">전체 ${S.docs.length}건 보기</a></div>`:''}`:'<div class="empty">아직 문서가 없습니다. 위 칸에 파일을 끌어다 놓으세요.</div>'}</section>`;
 }
 /* 문서 열기 */
@@ -607,7 +616,9 @@ function render(){
     m.innerHTML=listView(S.docs.filter(d=>d.box===b.id),esc(b.name),{best:'잘 쓴 완성본. 다음 문서의 본보기로 씁니다.',wip:'지금 쓰는 문서. 단계와 기한을 문서 안에서 정합니다.',ref:'양식 · 지침 · 법령 발췌 · 상급기관 공문처럼 두고두고 보는 자료.',form:'빈 틀. 열어서 [이 양식으로 새 문서]를 누르면 「작성 중」에 새 문서가 생깁니다.',arc:'끝난 문서. 지우지 않고 여기에 둡니다.'}[b.id]||'직접 만든 문서함')+`<p class="row"><button class="x" data-act="boxren" data-id="${b.id}">문서함 이름 바꾸기</button>${b.sys?'':`<button class="x" data-act="boxdel" data-id="${b.id}">이 문서함 지우기 (비어 있을 때만)</button>`}</p>`;return}
   m.innerHTML=homeView();
 }
-addEventListener('hashchange',()=>{SEL.clear();ui.pick=false;if(!route().startsWith('d-')&&ui.q&&route()!=='find'){ui.q='';$('#q').value=''}render();scrollTo(0,0)});
+document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('.fdet'))ui.fo=e.target.open},true);
+let wideW=innerWidth>900;addEventListener('resize',()=>{if(ready&&wideW!==(wideW=innerWidth>900)&&!route().startsWith('d-'))render()});
+addEventListener('hashchange',()=>{SEL.clear();ui.pick=false;ui.lim=24;ui.due=false;if(!route().startsWith('d-')&&ui.q&&route()!=='find'){ui.q='';$('#q').value=''}render();scrollTo(0,0)});
 
 /* ---------- 동작 ---------- */
 const ask=(title,val='',ph='')=>new Promise(res=>{const d=$('#dlg');d.innerHTML=`<form method="dialog" class="dlg"><h3>${esc(title)}</h3><input id="askIn" type="text" value="${esc(val)}" placeholder="${esc(ph)}" autocomplete="off" style="padding:10px 12px;border-radius:9px;border:1px solid var(--ls);background:var(--s1)"><div class="end"><button class="btn" value="no">취소</button><button class="btn pri" value="ok">확인</button></div></form>`;d.onclose=()=>res(d.returnValue==='ok'?($('#askIn').value||'').trim():null);d.showModal();setTimeout(()=>{const i=$('#askIn');if(i){i.focus();i.select()}},30)});
@@ -618,7 +629,9 @@ document.addEventListener('click',async e=>{
   const g=e.target.closest('[data-act]');
   if(g){const a=g.dataset,d=route().startsWith('d-')?docOf(route().slice(2)):null;e.preventDefault();
     switch(a.act){
-      case 'flt':ui[a.k]=a.v;render();break;
+      case 'flt':ui[a.k]=a.v;ui.lim=24;render();break;
+      case 'morelist':{ui.lim+=48;const y=scrollY;render();scrollTo(0,y);break}
+      case 'moredue':{ui.due=true;const y=scrollY;render();scrollTo(0,y);break}
       case 'mode':ui.mode=a.v;lsset('doc:mode',a.v);render();break;
       case 'arrive':g.classList.add('off');await importArrivals();break;
       case 'settoken':{const v=($('#tkIn')||{}).value;if(v&&v.trim()){TSStore.setToken(v.trim());banner('');dirtyIdx=true;flush()}break}
@@ -678,7 +691,7 @@ document.addEventListener('change',async e=>{const el=e.target;
       const note=await ask('이 판에서 바뀐 점 (한 줄, 비워도 됩니다)','','예: 집행액 · 붙임 2 수정');if(note===null)return;if(ext==='hwp'){setSave('HWP → HWPX 바꾸는 중…');try{conv=await hwpToHwpx(bytes);orig={bytes,name:f.name};bytes=conv.bytes;fname=f.name.replace(/\.hwp$/i,'')+'.hwpx';ext='hwpx'}catch(e){}}setSave('올리는 중…');const ex=await extract(ext,bytes),fid=await putFile(bytes,fname,orig?'':f.type||MIME[ext]||''),nv={fid,fname,ext,size:bytes.byteLength,hash,at:new Date().toISOString(),note,pages:ex.pages||0};if(orig){nv.orig={fid:await putFile(orig.bytes,orig.name,''),fname:orig.name,size:orig.bytes.byteLength};nv.conv={loss:conv.loss.length,what:conv.loss.slice(0,5)}}
       d.vers.push(nv);d.at=cur(d).at;d.pv=(ex.text||'').replace(/\n{2,}/g,'\n').slice(0,260);if(ex.text)TXT[d.id]=ex.text.slice(0,TXMAX);save(true);viewing.n=-1;render();setSave(`${d.vers.length}판을 올렸습니다`)}catch(err){fail(err)}}
 });
-let qT=0;$('#q').addEventListener('input',e=>{ui.q=e.target.value;clearTimeout(qT);qT=setTimeout(()=>{if(route().startsWith('d-'))go('find');else render()},160)});
+let qT=0;$('#q').addEventListener('input',e=>{ui.q=e.target.value;ui.lim=24;clearTimeout(qT);qT=setTimeout(()=>{if(route().startsWith('d-'))go('find');else render()},160)});
 /* 파일 끌어다 놓기(어디에나) · 문서를 문서함으로 끌기 */
 const hasFiles=e=>EDIT&&e.dataTransfer&&[...(e.dataTransfer.types||[])].includes('Files');let dragDoc='',dT=0;
 document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('[data-doc]');if(!c){return}dragDoc=c.dataset.doc;e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragDoc)}catch{}c.classList.add('dragging')});
@@ -914,7 +927,7 @@ $('#palBtn').addEventListener('click',()=>palOpen());
   if(f===undefined){$('#main').innerHTML='<section class="card"><h3>내용을 불러오지 못했습니다</h3><p class="muted">인터넷 연결을 확인한 뒤 새로고침하세요.</p></section>';setSave('연결 실패',true);return}
   if(f&&f.secret){const s=await TSAccess.decryptJson(f.secret).catch(()=>null);if(!s)return lock('열쇠가 필요합니다','이 기기에 문서 열쇠가 없습니다. 관리자 비밀번호로 다시 들어가 주세요.');S=Object.assign({boxes:[],docs:[],imported:[],snips:[],trash:[]},s);for(const [id,name] of SYS)if(!box(id))S.boxes.push({id,name,sys:1})}
   const dr=lsget('doc:draft');if(dr&&dr.S&&dr.S.docs&&(!f||new Date(f.modified||0).getTime()<dr.at)){S=Object.assign({snips:[],trash:[]},dr.S);dirtyIdx=true;setTimeout(flush,600)}
-  ready=true;render();setSave(S.docs.length?`문서 ${S.docs.length}건 · 암호화 저장`:'비어 있습니다 · 파일을 끌어다 놓으세요');
+  ready=true;render();setSave(S.docs.length?`문서 ${S.docs.length}건 · 암호화 저장`:TOUCH?'비어 있습니다':'비어 있습니다 · 파일을 끌어다 놓으세요');
   loadArrivals();if(S.docs.length)setTimeout(loadTexts,400);
 })();
 </script>
