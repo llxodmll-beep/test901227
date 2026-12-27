@@ -95,7 +95,15 @@
   const motion = !stage.classList.contains('no-motion') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* 첫 장이 그림까지 준비된 뒤에 보인다(회색 빈 화면이 번쩍이지 않게). 그동안 다른 장의 그림은 뒤로 미뤄 첫 장이 회선을 먼저 쓴다 */
   const at0 = Math.min(N, Math.max(1, parseInt(location.hash.slice(1), 10) || 1)) - 1; stage.classList.add('opening');
-  const els = S.map((s, i) => { const el = TS.slideEl(deck, s, i, N, { motion }); if (i === at0) el.classList.add('near'); else el.querySelectorAll('img').forEach(m => { m.fetchPriority = 'low'; }); stage.appendChild(el); return el; });
+  /* 장은 필요할 때 만든다(2026-12-27): 60여 장을 모두 그린 뒤에 열려 느린 기기에서 3~4초 걸렸다. 첫 장만 만들어 바로 열고, 나머지는 fill() 이 가까운 장부터 틈틈이 채운다.
+     els[i] 를 읽으면 그 자리에서 만들어지므로 쓰는 쪽은 전과 같다. 만들어진 것만 볼 때는 made 를 쓴다 */
+  const made = new Array(N).fill(null), els = new Array(N);
+  const make = i => { const el = TS.slideEl(deck, S[i], i, N, { motion }); if (i === at0) el.classList.add('near'); else el.querySelectorAll('img').forEach(m => { m.fetchPriority = 'low'; });
+    made[i] = el; let nx = null; for (let j = i + 1; j < N && !nx; j++) nx = made[j]; stage.insertBefore(el, nx); STILL.lay(el); TS.fit(el); if (document.fonts && document.fonts.status === 'loading') document.fonts.ready.then(() => TS.fit(el)); /* 글꼴이 늦게 오면 넘침을 다시 잰다 */ return el; };
+  S.forEach((s, i) => Object.defineProperty(els, i, { get: () => made[i] || make(i), enumerable: true }));
+  const fill = () => { let t = 0; const idle = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 700 }) : f => setTimeout(f, 60);
+    const near = () => { for (let d = 1; d < N; d++) { if (cur + d < N && !made[cur + d]) return cur + d; if (d < 3 && cur - d >= 0 && !made[cur - d]) return cur - d; } return made.findIndex(x => !x); };
+    const go = () => { const i = near(); if (i < 0) return; make(i); clearTimeout(t); t = setTimeout(() => idle(go), 30); }; idle(go); };
   /* ---------- 영상 미리 받기(2026-12-14) ----------
      장을 넘긴 순간부터 영상을 받으면 인터넷이 느릴 때 멈칫거린다. 그래서 지금 장을 보여 주는 동안 **남는 회선으로** 다음 장(· 그다음 장 · 앞 장)의 영상을
      통째로 받아 두고(같은 사이트의 24MB 이하 파일), 받아 둔 것(blob)으로 튼다 — 넘기자마자 바로 돌고, 도는 중에 멈추지 않고, 되풀이할 때도 다시 받지 않는다.
@@ -106,14 +114,14 @@
      · 영상의 머리 정보는 전처럼 교안을 열 때 모두 받아 둔다(preload metadata). 이것을 미루면(none) 느린 회선에서 장을 넘길 때 시작이 10초 넘게 늦어졌다 — 미루지 않는다. */
   /* 배경 영상 밑의 정지 그림: 그림은 늘 깔아 두고, 영상이 실제로 돌기 시작한 뒤에 그 위로 옅게 나타난다 — 영상이 시작되거나 받아 둔 것으로 갈아 끼우는 순간 배경이 비던 것을 막는다. 영상이 안 나오면 그림이 그대로 남는다 */
   const STILL = (() => {
-    els.forEach(el => el.querySelectorAll('.ts-bg video[poster], video.ts-vid[poster]').forEach(v => { if ((v.closest('[data-step]') && !v.loop) || /\.webm(\?|$)/i.test(v.getAttribute('src') || '')) return; // webm 은 바탕이 비치는 영상일 수 있어 밑에 깔지 않는다 · // 클릭으로 처음부터 도는 영상은 그대로
+    const lay = el => el.querySelectorAll('.ts-bg video[poster], video.ts-vid[poster]').forEach(v => { if ((v.closest('[data-step]') && !v.loop) || /\.webm(\?|$)/i.test(v.getAttribute('src') || '')) return; // webm 은 바탕이 비치는 영상일 수 있어 밑에 깔지 않는다 · // 클릭으로 처음부터 도는 영상은 그대로
       const el2 = v.classList.contains('ts-vid'), i = document.createElement('img'); i.src = v.poster; i.alt = ''; i.draggable = false; i.decoding = 'sync'; i.className = (el2 ? 'ts-img ' : '') + 'ts-still';
-      if (el2) { i.style.cssText = v.style.cssText; i.style.background = 'none'; } else i.style.objectPosition = v.style.objectPosition; v.before(i); v._still = i; v.classList.add('ts-over'); }));
+      if (el2) { i.style.cssText = v.style.cssText; i.style.background = 'none'; } else i.style.objectPosition = v.style.objectPosition; v.before(i); v._still = i; v.classList.add('ts-over'); });
     const wait = v => { const i = v._still; if (!i) return; const k = v._sk = (v._sk || 0) + 1; v.classList.remove('on'); const done = () => { if (v._sk === k) v.classList.add('on'); };
       /* 첫 장면이 나왔다고 해도 화면에는 조금 늦게 얹힐 수 있다 — 실제로 0.5초 넘게 돌고 있는 것을 본 뒤에 보인다 */
       let n = 0, t = 0; const seen = () => { if (v._sk !== k) return; const now = performance.now(); t = t || now; if (++n >= 6 && now - t > 600) return done(); again(); };
       const again = () => { if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(seen); else v.addEventListener('timeupdate', seen, { once: true }); }; if (!v.requestVideoFrameCallback) n = 3; again(); };
-    return { wait };
+    return { wait, lay };
   })();
   const VW = (() => {
     const con = navigator.connection || {}, off = !!con.saveData || /(^|-)2g$/.test(con.effectiveType || ''), small = matchMedia('(pointer: coarse)').matches || (navigator.deviceMemory || 8) <= 4;
@@ -138,8 +146,8 @@
     const blobOf = u => { const c = C.get(key(u)); return c && c.st === 'ok' ? c.blob : ''; };
     return { enter, blobOf, stat: () => [...C.values()].map(c => c.st + ':' + c.size) };
   })();
-  const fitAll = () => els.forEach(TS.fit);
-  fitAll(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+  const fitAll = () => made.forEach(el => { if (el) TS.fit(el); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
   /* ---------- 휴대폰 세로 「읽기 보기」(2026-12-26) ----------
      세로로 들면 장이 폭 390px 로 줄어 24 크기 글씨가 5px 이 된다. 그래서 위에는 그림, 아래에는 지금 나와 있는 글을 휴대폰 글씨로 다시 보여 준다.
      글은 장의 요소에서 그때그때 뽑으므로 교안을 고치면 함께 바뀐다. 모든 교안에 켜져 있고(2026-12-26 사용자 결정) 교안에 portrait: 'off' 를 넣으면 끈다. portrait: 'read' 는 숫자만 있는 칸을 배점(7 → 7점)으로 읽는다는 표시. 장의 pv = 세로에서 보여 줄 그림 폭(오른쪽 글 판을 뺀다), 요소의 rd: 0 = 읽기 글에서 뺀다, rk = 읽는 차례(음수는 앞, 양수는 뒤). */
@@ -317,7 +325,7 @@
   $('pgAll').textContent = NT;
   { const nv = [...els[at0].querySelectorAll('.ts-bg video:not([poster])')].map(v => v.readyState >= 2 ? 0 : new Promise(r => { v.preload = 'auto'; v.addEventListener('loadeddata', r, { once: true }); v.addEventListener('error', r, { once: true }); })); /* 대표 그림이 없는 배경 영상은 첫 화면이 나올 때까지 */
     await Promise.all([TS.settled(els[at0], 3500), Promise.race([Promise.all(nv), new Promise(r => setTimeout(r, 3500))])]); }
-  stage.classList.remove('opening'); show(at0);
+  stage.classList.remove('opening'); show(at0); setTimeout(fill, 700); /* 첫 장의 등장 움직임이 먼저 */
   { const op = $('opening'); if (op) { op.classList.add('ready'); const off = () => { op.classList.add('out'); setTimeout(() => op.remove(), 320); }; /* 첫 장이 다 그려진 다음에 덮개를 걷는다 */
     if (document.hidden) op.remove(); else requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(off, 60))); } }
 
