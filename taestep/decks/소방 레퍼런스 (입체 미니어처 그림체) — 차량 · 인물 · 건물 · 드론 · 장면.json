@@ -36214,7 +36214,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-s-pump-side.webp",
+     "src": "media/iso/t-firstin-s-dia-pump.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -36228,7 +36228,7 @@
      "y": 480,
      "w": 390.0,
      "h": 50,
-     "html": "펌프차 · 옆",
+     "html": "펌프차 · 작은 판",
      "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
@@ -36636,7 +36636,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 펌프차 · 옆 = firstin-s-pump-side.png · 지휘관 · 뒷모습 = firstin-s-cmdr-hd2-d.webp · 지휘관 · 왼팔 가리키기 = iso/fig-cmdr-point-l.webp · 도착 마지막 장면 = firstin-g-arrend-c.jpg · 건물 속 · 4층 구조대상자 = firstin-g-cutz2-n-h-c17h.jpg · 버스 사고 · 부드러운 끝 = iso/mci-place-soft.webp · 차량 도착 · 따라가기 = firstin-v-follow-arr-c.jpg · 방면 돌아보기 · A방면 = firstin-v-orbit-g.jpg\n[들어온 날] 2026-12-26 — 「실기평가표 해설」과 다수사상자 교안(미니어처)에서 새로 만든 것.\n[영상] 차량 도착 · 방면 돌아보기는 영상 firstin-v-follow-arr-c.mp4 · firstin-v-orbit-g.mp4 의 그림이다.\n[지난 판] 건물 속 firstin-g-cutz2-n-h-c16h.jpg · 차량 도착 firstin-v-follow-arr.jpg · -b.jpg · 드론 한 바퀴 firstin-v-orbit.jpg · 부축 iso/s-aid-1.png · 들것 iso/s-carry-1.png(움직이는 판이 다음 장에 있다).\n[확인 필요] 지휘관 뒷모습은 헬멧이 파랑에 가깝다. 이 교안의 기준은 청록(16장)이므로 앞모습과 나란히 쓸 때는 색을 맞춰 본다.\n[함께 들어온 것] 진입 · 구조 걷기 12컷 띠(firstin-s-en12 · re12.webp).",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 펌프차 · 작은 판 = firstin-s-dia-pump.png · 지휘관 · 뒷모습 = firstin-s-cmdr-hd2-d.webp · 지휘관 · 왼팔 가리키기 = iso/fig-cmdr-point-l.webp · 도착 마지막 장면 = firstin-g-arrend-c.jpg · 건물 속 · 4층 구조대상자 = firstin-g-cutz2-n-h-c17h.jpg · 버스 사고 · 부드러운 끝 = iso/mci-place-soft.webp · 차량 도착 · 따라가기 = firstin-v-follow-arr-c.jpg · 방면 돌아보기 · A방면 = firstin-v-orbit-g.jpg\n[들어온 날] 2026-12-26 — 「실기평가표 해설」과 다수사상자 교안(미니어처)에서 새로 만든 것.\n[영상] 차량 도착 · 방면 돌아보기는 영상 firstin-v-follow-arr-c.mp4 · firstin-v-orbit-g.mp4 의 그림이다.\n[지난 판] 건물 속 firstin-g-cutz2-n-h-c16h.jpg · 차량 도착 firstin-v-follow-arr.jpg · -b.jpg · 드론 한 바퀴 firstin-v-orbit.jpg · 부축 iso/s-aid-1.png · 들것 iso/s-carry-1.png(움직이는 판이 다음 장에 있다).\n[확인 필요] 지휘관 뒷모습은 헬멧이 파랑에 가깝다. 이 교안의 기준은 청록(16장)이므로 앞모습과 나란히 쓸 때는 색을 맞춰 본다.\n[함께 들어온 것] 진입 · 구조 걷기 12컷 띠(firstin-s-en12 · re12.webp).",
    "tr": "morph"
   },
   {
@@ -37402,7 +37402,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-deploy-nw-h-c9h.jpg",
+     "src": "media/iso/t-firstin-g-deploy-nw-h-c9k.jpg",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -37728,7 +37728,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 불 끈 뒤 · 지휘 = firstin-g-cmd-n-i-c12h.jpg · 진입 · 골목 어둡게 = firstin-g-entry-n-i-c11h.jpg · 차량 배치 · 넓게 = firstin-g-deploy-nw-h-c9h.jpg · 진입 · 넓게 = firstin-g-entry-nw-h-c9h.jpg · 고가사다리차 · 저녁 = iso/s-aerial-e.png · 후착 펌프차 = firstin-s-late-pump-f.png · 구급차 · 새 판 = iso/mci-amb-mini.png · 진압 호스 = firstin-s-atk-b.webp\n[들어온 날] 2026-12-27 — 「실기평가표 해설」(배경 넷 · 사다리차 · 펌프차 · 호스)과 다수사상자 교안(구급차)이 지금 쓰는 판.\n[그림] 배경 넷은 건물 앞이 보이게 당겨 자른 작은 판이다. 원본은 동네 전체가 보인다. 「골목 어둡게」는 왼쪽 골목 전기차를 어둡게 한 판으로, 전기차 조명을 따로 얹을 때 쓴다.\n[고친 것] 고가사다리차는 바구니 둘레의 나뭇잎 조각과 바퀴 밑 도로 조각을 지운 판이다(tools/iso-ref/piecefix7.py, 원본 firstin-s-aerial.png). 후착 펌프차는 네모나게 잘려 보이던 그림자 끝을 풀었다(원본 firstin-s-late-pump-d.png).\n[확인 필요] 구급차 새 판의 도색이 인천 현행 구급차와 같은지 확인하지 못했다.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 불 끈 뒤 · 지휘 = firstin-g-cmd-n-i-c12h.jpg · 진입 · 골목 어둡게 = firstin-g-entry-n-i-c11h.jpg · 차량 배치 · 넓게 = firstin-g-deploy-nw-h-c9k.jpg · 진입 · 넓게 = firstin-g-entry-nw-h-c9h.jpg · 고가사다리차 · 저녁 = iso/s-aerial-e.png · 후착 펌프차 = firstin-s-late-pump-f.png · 구급차 · 새 판 = iso/mci-amb-mini.png · 진압 호스 = firstin-s-atk-b.webp\n[들어온 날] 2026-12-27 — 「실기평가표 해설」(배경 넷 · 사다리차 · 펌프차 · 호스)과 다수사상자 교안(구급차)이 지금 쓰는 판.\n[그림] 배경 넷은 건물 앞이 보이게 당겨 자른 작은 판이다. 원본은 동네 전체가 보인다. 「골목 어둡게」는 왼쪽 골목 전기차를 어둡게 한 판으로, 전기차 조명을 따로 얹을 때 쓴다.\n[고친 것] 고가사다리차는 바구니 둘레의 나뭇잎 조각과 바퀴 밑 도로 조각을 지운 판이다(tools/iso-ref/piecefix7.py, 원본 firstin-s-aerial.png). 후착 펌프차는 네모나게 잘려 보이던 그림자 끝을 풀었다(원본 firstin-s-late-pump-d.png).\n[확인 필요] 구급차 새 판의 도색이 인천 현행 구급차와 같은지 확인하지 못했다.",
    "tr": "morph"
   },
   {
@@ -38638,7 +38638,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-s-sup5-a.webp",
+     "src": "media/iso/t-firstin-s-sup6-a.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -38820,7 +38820,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 질식소화덮개 = firstin-s-lens-cover2.webp · 이동식 소화수조 = firstin-s-lens-pool2.webp · 전기차 방수 = firstin-s-ch-ev4.webp · 번지는 불 · 의료소 = firstin-s-ch-a3.webp · 창으로 나오는 불 = firstin-s-ch-b3.webp · 급수 수관 · 새 판 = firstin-s-sup5-a.webp · 외장재 빠진 벽 = firstin-s-scar-b.webp · 쓰러진 대원 = firstin-s-prone-a.webp\n[쓰인 곳] 「실기평가표 해설」 40쪽(선택 상자 · B 결과)과 28 · 42 · 47쪽 — 2026-12-27.\n[만든 도구] tools/firstin-deck/town/evcover3d.py(입체 모형) · cut/r49_burn.py · r50_evops.py · r47_supply.py · r46_scar.py · r45_prone.py.\n[지난 판] 급수 수관 firstin-s-sup2.webp(가운데가 끊겨 보임) · 번지는 불 firstin-s-ch-a2.webp · -b2.webp(멈춘 그림).\n[확인 필요] 수조의 물 높이 · 필요 인원은 소방청 지침 원문으로 확인하지 못했다.\n[생김새] 덮개 · 수조는 2024 계양구 긴급구조종합훈련 드론 영상의 실물을 따랐다(검은 팔각 벽 · 모서리 흰 띠 · 흰 새매). 실물의 「인천소방」 자리에 빨간 119 를 넣었다.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 질식소화덮개 = firstin-s-lens-cover2.webp · 이동식 소화수조 = firstin-s-lens-pool2.webp · 전기차 방수 = firstin-s-ch-ev4.webp · 번지는 불 · 의료소 = firstin-s-ch-a3.webp · 창으로 나오는 불 = firstin-s-ch-b3.webp · 급수 수관 · 새 판 = firstin-s-sup6-a.webp · 외장재 빠진 벽 = firstin-s-scar-b.webp · 쓰러진 대원 = firstin-s-prone-a.webp\n[쓰인 곳] 「실기평가표 해설」 40쪽(선택 상자 · B 결과)과 28 · 42 · 47쪽 — 2026-12-27.\n[만든 도구] tools/firstin-deck/town/evcover3d.py(입체 모형) · cut/r49_burn.py · r50_evops.py · r47_supply.py · r46_scar.py · r45_prone.py.\n[지난 판] 급수 수관 firstin-s-sup2.webp(가운데가 끊겨 보임) · firstin-s-sup5-a.webp · 펌프차 옆모습 firstin-s-pump-side.png(단순한 모형) · 차량 배치 firstin-g-deploy-nw-h-c9h.jpg(둥근 탱크차, 2026-12-28 도착 장면과 같은 차로 바꿈) · 번지는 불 firstin-s-ch-a2.webp · -b2.webp(멈춘 그림).\n[확인 필요] 수조의 물 높이 · 필요 인원은 소방청 지침 원문으로 확인하지 못했다.\n[생김새] 덮개 · 수조는 2024 계양구 긴급구조종합훈련 드론 영상의 실물을 따랐다(검은 팔각 벽 · 모서리 흰 띠 · 흰 새매). 실물의 「인천소방」 자리에 빨간 119 를 넣었다.",
    "tr": "morph"
   },
   {
@@ -42731,5 +42731,5 @@
    "tr": "morph"
   }
  ],
- "modified": "2026-12-27T15:10:58.000Z"
+ "modified": "2026-12-27T22:37:15.000Z"
 }

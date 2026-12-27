@@ -16,6 +16,8 @@ OUT = os.path.join(ROOT, 'taestep', 'decks', NAME + '.json')
 BG, INK, SUB, MUTE, LINE = '#F3F5F9', '#12233D', '#44546B', '#8791A3', '#D5DBE5'
 OR, ORL, TEAL, RED, BLU, GRN, CARD = '#E8590C', '#FFF0E4', '#0B7A86', '#D9342B', '#1F5FBF', '#2B8A3E', '#FFFFFF'
 
+import dia as DIA
+
 _n = [0]
 
 
@@ -577,7 +579,13 @@ def bimg(name, box, dx=0, dy=0, **k):
 
 def sup(n, **k):
     """물탱크차 → 1선 펌프 급수 수관(2026-12-27 새 판, cut/r47_supply.py). n = 펌프차가 선 모습: e 진입 · d 배치 · a 임무부여 · r 요청/지휘/구조"""
-    return oimg('s-sup5-%s.webp' % n, 1610, 640, 450, 290, **k)
+    return oimg('s-sup6-%s.webp' % n, 1610, 640, 450, 290, **k)
+
+
+def hyd(**k):
+    """소화전 → 중요 탱크 뒤쪽 수관 + 도착 장면과 같은 물탱크차(2026-12-28, cut/r56_tank.py). 수관 끝은 차 밑으로 들어간다. 경광등 빛은 차 지붕 등 자리에"""
+    t = bimg('keytank3', (1190, 500, 1530, 760), **k); t['fx'] = [{'t': 'beacon', 'x': x, 'y': y, 'r': r, 'c': c, 'a': a, 's': 1, 'd': d} for x, y, d in ((26.2, 39.2, .16), (35.9, 43.1, .78)) for r, c, a in ((44, 'red', .55), (12, 'red', .9), (4.4, 'white', 1))]
+    return [oimg('s-sup6-h.webp', 2060, 420, 240, 260, **k), t]
 
 
 def late(drive=None, key=True, lad=False, hose='e', **k):
@@ -593,7 +601,7 @@ def late(drive=None, key=True, lad=False, hose='e', **k):
         o.append(e)
     if drive: o[-1].update(sfx='siren', sfxVol=.3, sfxDur=3.4)
     o.append(oimg('s-late-fg3.png', 1955.2 - 200 * 1.25205, 45.3 - 140 * 1.25205, 640 * 1.25205, 500 * 1.25205, **dict(k, anim='none')))
-    if key: o += [oimg('s-sup3.webp', 2070, 410, 222, 272, **k), bimg('keytank', (1190, 540, 1510, 780), **k), sup(hose, **k)]
+    if key: o += hyd(**k) + [sup(hose, **k)]
     if lad: o += [bimg('aerial-e', (1240, 430, 1790, 800), 170, 20, **k), front('entry', **dict(k, anim='none'))]      # 37쪽에 온 사다리차(앞쪽 나무 · 집은 차 위로 다시)
     # 중요 탱크 · 급수 호스도 뒤 장면까지 그대로
     return o
@@ -913,9 +921,9 @@ def _plates_move(shot, n):
                 + opin(1210, 690, 'n1', '위험구역', RED_, side='l', step=2, exit=4) + opin(1085, 850, 'n2', '직전대기', OR, side='l', step=2, delay=2.4, exit=4)
                 + opin(2290, 310, 'n3', '자원대기소', TEAL, side='l', step=2, delay=1.2, exit=3) + otag(2150, 120, '후착 펌프차 · 물탱크차 — 대기 1단계', TEAL, side='l', step=3, delay=3.4, exit=4)
                 + otag(1660, 690, '1선 펌프', OR, step=4, exit=5) + otag(1985, 535, '중요 탱크', OR, step=4, delay=.4, exit=5)
-                + [d2] + LQ5 + [ring(2252, 470, REDC, r=58, step=5, delay=.5), oimg('s-sup3.webp', 2070, 410, 222, 272, step=5, delay=.9, anim='fade', dur=.9), sig((2254, 470), (2106, 622), '#2FB4C2', step=5, delay=1.5, dur=1.0), ring(2106, 612, TEALC, r=52, step=5, delay=2.4)]
-                + lens('s-lens-tank.webp', 34, 96, 440, 400, '① 소화전 → 중요 탱크', step=5, delay=1.7, exit=6)
-                + [sup('d', step=5, delay=3.6, anim='fade', dur=.9), sig((1990, 666), (1677, 850), '#2FB4C2', step=5, delay=4.2, dur=1.1)]
+                + [d2] + LQ5 + [ring(2252, 470, REDC, r=58, step=5, delay=.5), *hyd(step=5, delay=.9, anim='fade', dur=.9), sig((2244, 460), (2140, 616), '#2FB4C2', step=5, delay=1.5, dur=1.0), ring(2150, 612, TEALC, r=52, step=5, delay=2.4)]
+                + lens('s-lens-tank2.webp', 34, 96, 440, 400, '① 소화전 → 중요 탱크', step=5, delay=1.7, exit=6)
+                + [sup('d', step=5, delay=3.6, anim='fade', dur=.9), sig((2009, 666), (1677, 850), '#2FB4C2', step=5, delay=4.2, dur=1.1)]
                 + otag(2262, 425, '소화전', RED_, step=5, delay=.6) + otag(1975, 535, '중요 탱크', OR, step=5, delay=.9) + otag(1560, 690, '1선 펌프', OR, step=5, delay=3.6)
                 + lens('s-lens-pump-b.webp', 34, 560, 440, 400, '② 중요 탱크 → 1선 펌프', to=pp(1655 / 19.2, 868 / 10.8), step=5, delay=4.6, exit=6)
                 # 클릭 6: 물의 마지막 자리 — 1선 펌프에서 호스를 늘여 대원 2명이 관창을 잡고 문 앞에서 진입 대기(2026-12-26 사용자 요청)
@@ -1114,13 +1122,11 @@ def explain_slide(i):
         kw = dict(step=k + 1)
         els.append(S(CX, y, CW, 204, CARD, shape='round', radius=12, stroke=LINE, sw=2, **kw))
         els.append(S(CX, y, 10, 204, [TEAL, BLU, OR][k], shape='rect', radius=0, **kw))
-        one = '<br>' not in b; bf = next((q for q in (38, 37, 36, 35, 34) if one and lines_(b, q, CW - 78, -.02, 'Bold') == 1), 0)
-        off = 20 if bf else 0; bf = bf or next((q for q in (38, 37, 36, 35, 34, 33, 32) if lines_(b, q, CW - 78, -.02, 'Bold') <= 2), 31)
-        els.append(T(CX + 40, y + 16 + off, CW - 74, 62, h, 44, INK, 800, ls=-0.02, **kw))
-        els.append(T(CX + 40, y + 86 + off * 1.3, CW - 70, 112 - off * 1.3, b, bf, SUB, 600, wrap='balance' if one else None, lh=1.36, ls=-0.02, **kw))
+        els.append(T(CX + 40, y + 13, 1000, 54, h, 37, INK, 800, ls=-0.02, nogrow=1, rk=10 + 2 * k, **kw))
+        els += [dict(e, rd=0) for e in DIA.draw(i['shot'], k, T, S, img, CX, y)] + [T(2000, y + 80, 1000, 90, b, 32, SUB, 600, anim='none', nogrow=1, rk=11 + 2 * k, **kw)]      # 글 상자 → 도식(dia.py, 2026-12-28). 화면 밖의 글 = 휴대폰 세로 읽기에서 도식 대신 읽는 원래 문장
         y += 228
-    els.append(S(96, 916, 1728, 84, OR, ('★ ' if i['star'] else '') + i['band'], 38, '#FFFFFF', radius=12, step=4, anim='wipe', dur=.7))
-    els.append(src('출처: ' + i['src'] + '　·　그림: 교육용 가상 장면(축척 아님)', 1012))
+    els.append(S(96, 916, 1728, 84, OR, ('★ ' if i['star'] else '') + i['band'], 38, '#FFFFFF', radius=12, step=4, anim='wipe', dur=.7, rk=60))
+    els.append(dict(src('출처: ' + i['src'] + '　·　그림: 교육용 가상 장면(축척 아님)', 1012), rk=950))
     extra = ''
     if i['shot'] == 'sizeup':
         extra = '\n[확인 필요] 방면을 "주출입구가 있는 면 = A, 시계 방향"으로 부르는 것은 현장지휘론의 분대 명명 방식(주출입구 면부터 시계 방향)에 맞춘 설명이다. 해설집에는 "방면 지정(A·B·C·D)"만 있다 — 우리 본부의 방면 지정 기준을 확인해 맞춘다.'
@@ -1176,7 +1182,7 @@ GFX = {'front': [('glow', 64.9, 32, 5.5, 'fire', .55), ('smoke', 73, 12, 9, None
 # 소방차 경광등(2026-12-25 사용자 요청 "소방차 조명 사이렌 취명"): 예전 그림 좌표 %로 (램프 가운데 x, y, 크기). 두 등이 번갈아 번쩍이고 둘레 길 · 차에 붉은 빛이 번진다
 _P = [(80.1, 65.2, 1)]
 LAMPS = {'front': [(40, 62.3, 1), (78.1, 60.9, 1)], 'enroute2': [(47.6, 56.3, 1.8), (74.9, 43, 1.7)], 'enroute3': [(25.1, 48.6, 1.1), (45.8, 37, 1.1)], 'cmd': _P, 'cmd0': _P, 'entry': _P, 'rescue': _P,
-         'request': _P + [(60, 75.4, .9), (98.6, 46.6, 1)], 'deploy': [(80, 69.1, 1), (98.6, 50.6, .8)], 'assign': [(80.5, 65.7, 1)], 'cutz2': [(80.2, 95.2, 1.8)],
+         'request': _P + [(60, 75.4, .9)], 'deploy': [(80, 69.1, 1), (99.6, 51.4, 1.1)], 'assign': [(80.5, 65.7, 1)], 'cutz2': [(80.2, 95.2, 1.8)],
          'handover': [(56.6, 71.2, .95), (89.1, 57.8, .9)], 'arrive': [(54, 74.9, 1), (81.4, 65.5, 1)], 'after': [(54.1, 74.8, 1), (81.6, 65, 1)]}
 
 
@@ -1608,7 +1614,7 @@ for gi, (g, gname, gpt) in enumerate(GROUPS):
         els.append(T(x + 24, y + 41, CWD - 108, 32, k2, 24, SUB, 600, lh=1.3, ls=-0.03, anim='fade', delay=dd + .16))
         els.append(S(x + CWD - 76, y + 17, 64, 44, OR if i['star'] else '#E3E8EF', shape='round', radius=22, anim='pop', delay=dd + .1))
         els.append(T(x + CWD - 86, y + 21, 84, 36, '%d' % i['pt'], 26, '#FFFFFF' if i['star'] else INK, 800, 'center', lh=1.4, anim='fade', delay=dd + .12))
-els.append(dict(img('s-pump-side.png', 1722, 206, 108, 54, anim='path', delay=.1), path='M 60 233 L 1776 233', dur=3.0, ease='linear', car=True))
+els.append(dict(img('s-dia-pump.png', 1740, 184, 86, 77, anim='path', delay=.1), path='M 60 222 L 1776 222.5', dur=3.0, ease='linear', car=True))
 els.append(band('별표 넷: 최초 상황평가 및 보고 · 전술 우선순위 · 임무 지시와 진행 관리 · 인명구조와 대원 안전', 2))
 SL.append(slide('table13', els, '[시간] 3분 · 클릭 2번\n평가표 전체를 현장 순서로 펼친 그림이다. 왼쪽에서 오른쪽으로 ① 출동 → ② 도착 → ③ 대응(지표 6개) → ④ 소통 · 이양 → ⑤ 질의응답, 칸 오른쪽 동그라미 = 배점. 위 줄의 낱말(출동 · 도착 · 대응 · 소통 · 이양 · 평가 뒤)은 순서를 읽기 쉽게 붙인 말이다. (클릭) 주요행동지표 4개가 주황으로 바뀐다. (클릭) 띠.\n"3부에서는 이 순서 그대로 내려갑니다."\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 평가세부지표 · 선착대장 실기평가표 해설집.', '3분', SEC2))
 
@@ -1792,8 +1798,8 @@ def recap():
         c = dict(step=k + 1); ex = dict(exit=k + 2) if k < 4 else {}; pt = sum(IND[j]['pt'] for j in idx); w = pt * U_
         e.append(S(x, RY_, w - 4, 50, 'rgba(255,255,255,.13)', '', 24, shape='round', radius=6, anim='none'))
         e.append(S(x, RY_, w - 4, 50, GCOL[k], '출동' if k == 0 else a, 25, '#FFFFFF', shape='round', radius=6, anim='wipe', dur=1.5, delay=.15, ls=-0.05, **c)); x += w; xs.append(x)
-        tw_, th_ = 170, 170 * 346 / 672; cx, px_ = max(x - 90, X0 + 85), max(xs[-2] - 90, X0 + 85) if k else -120
-        e.append(dict(img('s-pump-side.png', cx - tw_ / 2, RY_ - th_ + 3, tw_, th_, anim='path', dur=1.6, ease='inout', **c, **ex), path='M %.1f %.1f L %.1f %.1f' % (px_, RY_ - th_ / 2 + 3, cx, RY_ - th_ / 2 + 3), exitAnim='none', fx=[{'t': 'beacon', 'x': 86, 'y': 18, 'r': 34, 'c': 'red', 'a': .75, 's': 1, 'd': .7}, {'t': 'beacon', 'x': 86, 'y': 18, 'r': 8, 'c': 'white', 'a': .9, 's': 1, 'd': .7}]))
+        tw_, th_ = 108, 97; cx, px_ = max(x - 90, X0 + 85), max(xs[-2] - 90, X0 + 85) if k else -120
+        e.append(dict(img('s-dia-pump.png', cx - tw_ / 2, RY_ - th_ + 3, tw_, th_, anim='path', dur=1.6, ease='inout', **c, **ex), path='M %.1f %.1f L %.1f %.1f' % (px_, RY_ - th_ / 2 + 3, cx, RY_ - th_ / 2 + 3), exitAnim='none', fx=[{'t': 'beacon', 'x': 66, 'y': 30, 'r': 34, 'c': 'red', 'a': .75, 's': 1, 'd': .7}, {'t': 'beacon', 'x': 66, 'y': 30, 'r': 8, 'c': 'white', 'a': .9, 's': 1, 'd': .7}]))
         # 판: 단계 이름 · 지표 · 쌓인 점수
         e += [S(L, 164, tw, 64, GCOL[k], '', 30, shape='round', radius=8, anim='wipe', dur=.5, **c, **ex), T(L + 20, 176, tw - 130, 44, '%s %s' % (CIRC[k], a), 32, '#FFFFFF', 800, lh=1.25, ls=-0.03, anim='fade', delay=.15, **c, **ex), T(L + tw - 110, 176, 92, 44, '%d점' % pt, 30, '#FFFFFF', 800, 'right', lh=1.3, anim='fade', delay=.15, **c, **ex)]
         y = 244
@@ -1841,10 +1847,10 @@ def keep3():
         e += tagat(x, y, tx, OR, fs=30, side=sd, delay=round(.7 + .75 * m, 2), **k2) + [ring(*sf(x, y), '232,89,12', r=40, delay=round(.7 + .75 * m, 2), **k2)]
     e.append(S(330, 930, 800, 64, NAVY, '4개 × 10점 = 40점 — 여기서 합격이 갈린다', 32, '#FFFFFF', radius=8, anim='wipe', delay=4.0, **k2))
     # ③ 순서: 펌프차가 일곱 자리를 지나가며 불이 켜진다
-    k3 = dict(step=3, exit=4); e += [img('v-follow-d.jpg', -232, -172, 1920, 1080, vsrc='media/firstin-v-follow-d.mp4', step=3, anim='fade', dur=.8), S(0, 906, 1456, 174, '#0B1121', shape='rect', radius=0, step=3, anim='fade', dur=.8), S(24, 800, 1412, 214, 'rgba(11,17,33,.90)', shape='round', radius=14, anim='fade', **k3), S(60, 936, 1340, 10, 'rgba(255,255,255,.22)', shape='round', radius=5, anim='fade', **k3), S(60, 936, 1340, 10, OR, shape='round', radius=5, anim='wipe', dur=5.6, delay=.8, ease='linear', **k3)]
+    k3 = dict(step=3, exit=4); e += [img('v-follow-d.jpg', -232, -172, 1920, 1080, vsrc='media/firstin-v-follow-d.mp4', step=3, anim='fade', dur=.8), S(0, 906, 1456, 174, '#0B1121', shape='rect', radius=0, step=3, anim='fade', dur=.8), S(0, 800, 1456, 280, 'rgba(11,17,33,.92)', shape='rect', radius=0, anim='fade', **k3), S(60, 936, 1340, 10, 'rgba(255,255,255,.22)', shape='round', radius=5, anim='fade', **k3), S(60, 936, 1340, 10, OR, shape='round', radius=5, anim='wipe', dur=5.6, delay=.8, ease='linear', **k3)]
     for m, a in enumerate(('출동', '선언', '평가 · 보고', '전략', '대응', '소통', '이양')):
         x = 120 + 203 * m; d = round(.8 + 5.6 * (x - 60) / 1340, 2); e += [S(x - 17, 924, 34, 34, '#2A3654', shape='ellipse', radius=17, stroke='rgba(255,255,255,.4)', sw=3, anim='fade', **k3), S(x - 17, 924, 34, 34, OR, shape='ellipse', radius=17, stroke='#FFFFFF', sw=3, anim='pop', dur=.4, delay=d, **k3), T(x - 100, 962, 200, 44, a, 30, '#FFFFFF', 800, 'center', lh=1.35, ls=-0.03, anim='rise', dur=.45, delay=d, **k3)]
-    e.append(dict(img('s-pump-side.png', 1338 - 95, 936 - 94, 190, 98, anim='path', dur=5.4, delay=.6, ease='linear', **k3), path='M -120 891 L 1338 891', fx=[{'t': 'beacon', 'x': 86, 'y': 18, 'r': 34, 'c': 'red', 'a': .75, 's': 1, 'd': .7}, {'t': 'beacon', 'x': 86, 'y': 18, 'r': 8, 'c': 'white', 'a': .9, 's': 1, 'd': .7}]))
+    e.append(dict(img('s-dia-pump.png', 1338 - 70, 936 - 118, 140, 126, anim='path', dur=5.4, delay=.6, ease='linear', **k3), path='M -120 880 L 1338 880.5', fx=[{'t': 'beacon', 'x': 66, 'y': 30, 'r': 34, 'c': 'red', 'a': .75, 's': 1, 'd': .7}, {'t': 'beacon', 'x': 66, 'y': 30, 'r': 8, 'c': 'white', 'a': .9, 's': 1, 'd': .7}]))
     # 오른쪽 판(51쪽과 같은 자리)
     e += [S(1456, 0, 464, 1080, '#14161D', shape='rect', radius=0, anim='none'), S(PXL, 24, PWD, 1032, NAVY, shape='round', radius=14, stroke='rgba(255,255,255,.16)', sw=2, anim='none'), T(L, 42, tw, 36, '정리', 26, '#FFA45C', 800, anim='none'), T(L, 78, tw, 56, '오늘 가져갈 세 가지', 38, '#FFFFFF', 800, ls=-0.04, lh=1.3, anim='none'), S(L, 146, tw, 2, 'rgba(255,255,255,.20)', shape='rect', radius=0, anim='none'),
           T(L, 190, tw, 260, '교안을 덮어도<br>이 셋만 남으면<br>됩니다', 46, '#FFFFFF', 800, lh=1.4, ls=-0.03, anim='none', exit=1)]
@@ -2158,7 +2164,7 @@ for _s in SL:
     for e in _s['els']:
         _f = str(e.get('src', '')).split('firstin-s-')[-1] if e['type'] == 'image' else ''
         if _f in _FINE and e.get('sheet'): e.update(src=re.sub(r'(12|8)(?=(-d)?\.webp)', str(_FINE[_f]), e['src']), sheet=_FINE[_f], ease='walk', gait=1)
-        if e.get('path') and (_f.endswith('-dl.png') or _f == 'pump-side.png'): e['car'] = 1
+        if e.get('path') and (_f.endswith('-dl.png') or _f == 'dia-pump.png'): e['car'] = 1
         if _f and (e.get('sheet') or _f.startswith(_LIVE)) and not e.get('idle') and not e.get('vanish'): _n += 1; e.update(idle='breathe', idleP=round(3.3 + _n * .37 % 1.3, 2), idleAt=round(_n * .77 % 2.1, 2))
 # 공기용기는 은색(2026-12-26 사용자 지적 「공기용기가 검정은 없어」): 등에 멘 용기가 검정이던 조각을 은색 판으로(cut/r21_silver.py · r21_run.py). 원래 그림은 그대로 둔다
 _SILVER = {'%s.webp' % n: '%s-v.webp' % n for n in ('en24', 'en24-d', 're24', 're24-d', 'rerun24', 'rescue-in2', 'retalk3', 'atkcrew')}
@@ -2253,12 +2259,13 @@ for _q in SL:      # 화살표로 나눈 핵심 띠: 세로 읽기에서 「핵�
             elif z['y'] == e['y'] and z.get('step') == e.get('step') and z['x'] <= e['x']: z['rk'] = 900
     if _q['id'].startswith('ex-'):      # 해설 장: 왼쪽 「평가표 세부지표」를 설명 사이가 아니라 먼저 읽는다
         for z in _q['els']:
+            if z.get('step') == 4 and (z.get('rk') or 0) < 900: z['rk'] = 900      # 핵심 띠는 맨 끝에
             if z['type'] in ('text', 'shape') and z['x'] < 700 and 600 < z['y'] < 890 and not z.get('step'): z.setdefault('rk', -1)
     if _q['id'] == 'stage3':
         for z in _q['els']:
             if '자격인증' == z.get('html', z.get('text', '')): z['rk'] = 800
 # 지휘관 헬멧은 어느 쪽에서나 청록(18쪽 「보는 법」과 같게 · 2026-12-28, cut/r52_teal.py), 51쪽 평가실 바깥은 밤 배경색(cut/r53_evalnight.py) — 모든 처리가 끝난 뒤 주소만 바꾼다
-TEAL = {'media/firstin-s-cmdr-act2-d.webp': 'media/firstin-s-cmdr-act3-d.webp', 'media/firstin-s-cmdr-hd2-d.webp': 'media/firstin-s-cmdr-hd3-d.webp', 'media/firstin-s-cmdr-listen3.webp': 'media/firstin-s-cmdr-listen4.webp', 'media/firstin-s-lens-atk-v.webp': 'media/firstin-s-lens-atk-w.webp',
+TEAL = {'media/firstin-g-deploy-nw-h-c9h.jpg': 'media/firstin-g-deploy-nw-h-c9k.jpg', 'media/firstin-g-deploy2-nw-h-c9h.jpg': 'media/firstin-g-deploy2-nw-h-c9k.jpg', 'media/firstin-s-cmdr-act2-d.webp': 'media/firstin-s-cmdr-act3-d.webp', 'media/firstin-s-cmdr-hd2-d.webp': 'media/firstin-s-cmdr-hd3-d.webp', 'media/firstin-s-cmdr-listen3.webp': 'media/firstin-s-cmdr-listen4.webp', 'media/firstin-s-lens-atk-v.webp': 'media/firstin-s-lens-atk-w.webp',
         # 지휘팀장(상급지휘관)도 지휘관이라 청록 (2026-12-28 사용자 승인, cut/r54_chief.py)
         'media/firstin-g-handover2-n-i-c13h.jpg': 'media/firstin-g-handover2-n-i-c13t.jpg',
         'media/firstin-g-handover2-n-i-c14h.jpg': 'media/firstin-g-handover2-n-i-c14t.jpg',
@@ -2271,6 +2278,15 @@ for _q in deck['slides']:
             if f.get('src') in TEAL: f['src'] = TEAL[f['src']]
         if _q['id'] in ('ex-qa', 'sc-qa', 'keep3', 'flow', 'agenda', 'time30') and z.get('src') == 'media/firstin-g-evalroom3.jpg': z['src'] = 'media/firstin-g-evalroom3-nt%s.jpg' % ('' if _q['id'] == 'ex-qa' else '2')
         if _q['id'] in ('sc-qa', 'keep3', 'flow') and z.get('fill') == '#CDD1FD': z['fill'] = '#0B1121'   # 50 · 52 · 53쪽 평가실 바깥도 밤 배경 (2026-12-28 사용자 요청)
+# 가볍게 다시 구운 판(cut/r57_light.py · 2026-12-28 「렉 걸리지 않게」): …-l.webp 가 있으면 그것을 쓴다. 옥상 드론 360도 화면은 영상으로
+def _light(o):
+    if isinstance(o, dict):
+        if str(o.get('src', '')) == 'media/firstin-s-view360-c.webp': o.update(src='media/firstin-v-view360-d.jpg', vsrc='media/firstin-v-view360-d.mp4', loop=False)
+        elif str(o.get('src', '')).endswith('.webp') and os.path.exists(os.path.join(ROOT, 'taestep', o['src'][:-5] + '-l.webp')): o['src'] = o['src'][:-5] + '-l.webp'
+        for v in o.values(): _light(v)
+    elif isinstance(o, list):
+        for v in o: _light(v)
+_light(deck['slides'])
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 tot = 0
 for s in SL:
