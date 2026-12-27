@@ -1,6 +1,17 @@
 {
  "items": [
   {
+   "id": "소방 교육 훈련 디자인 개선판",
+   "title": "소방 교육 훈련 (디자인 개선판)",
+   "subtitle": "",
+   "audience": "",
+   "minutes": 0,
+   "slides": 55,
+   "theme": "midnight",
+   "modified": "2026-12-27T13:41:43.120Z",
+   "folder": "작업"
+  },
+  {
    "id": "인원 추천",
    "title": "이민규 소방장 — 시민체험팀 추천",
    "subtitle": "현장에서 다진 손, 시민 눈높이의 태도",
@@ -395,17 +406,6 @@
    "theme": "midnight",
    "modified": "2026-12-24T22:33:53.276Z",
    "folder": "구급(다수,CPR 등)"
-  },
-  {
-   "id": "소방 교육 훈련 디자인 개선판",
-   "title": "소방 교육 훈련 (디자인 개선판)",
-   "subtitle": "DPV 에서 옮김",
-   "audience": "",
-   "minutes": 0,
-   "slides": 55,
-   "theme": "midnight",
-   "modified": "2026-11-30T01:26:25.084Z",
-   "folder": ""
   },
   {
    "id": "소방 용수 사본",
