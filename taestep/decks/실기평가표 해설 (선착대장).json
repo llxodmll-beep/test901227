@@ -15,7 +15,7 @@
  "footer": "실기평가표 해설",
  "folder": "I.C.T.C 교육안",
  "created": "2026-12-24T00:00:00.000Z",
- "modified": "2026-12-27T13:13:23.000Z",
+ "modified": "2026-12-27T13:33:07.000Z",
  "slides": [
   {
    "id": "opening",
@@ -20125,7 +20125,8 @@
      "weight": 800,
      "align": "center",
      "anim": "wipe",
-     "delay": 0.4
+     "delay": 0.4,
+     "rk": -1
     },
     {
      "id": "s0875",
@@ -20143,7 +20144,8 @@
      "weight": 800,
      "align": "center",
      "anim": "pop",
-     "delay": 0.6
+     "delay": 0.6,
+     "rk": -1
     },
     {
      "id": "t0876",
@@ -20160,7 +20162,8 @@
      "lh": 1.38,
      "anim": "mask",
      "ls": -0.02,
-     "delay": 0.6
+     "delay": 0.6,
+     "rk": -1
     },
     {
      "id": "s0877",
@@ -20178,7 +20181,8 @@
      "weight": 800,
      "align": "center",
      "anim": "pop",
-     "delay": 0.75
+     "delay": 0.75,
+     "rk": -1
     },
     {
      "id": "t0878",
@@ -20195,7 +20199,8 @@
      "lh": 1.38,
      "anim": "mask",
      "ls": -0.02,
-     "delay": 0.75
+     "delay": 0.75,
+     "rk": -1
     },
     {
      "id": "s0879",
@@ -22766,7 +22771,8 @@
      "weight": 800,
      "align": "center",
      "anim": "wipe",
-     "delay": 0.4
+     "delay": 0.4,
+     "rk": -1
     },
     {
      "id": "s0975",
@@ -22784,7 +22790,8 @@
      "weight": 800,
      "align": "center",
      "anim": "pop",
-     "delay": 0.6
+     "delay": 0.6,
+     "rk": -1
     },
     {
      "id": "t0976",
@@ -22801,7 +22808,8 @@
      "lh": 1.38,
      "anim": "mask",
      "ls": -0.02,
-     "delay": 0.6
+     "delay": 0.6,
+     "rk": -1
     },
     {
      "id": "s0977",
@@ -24949,7 +24957,8 @@
      "weight": 800,
      "align": "center",
      "anim": "wipe",
-     "delay": 0.4
+     "delay": 0.4,
+     "rk": -1
     },
     {
      "id": "s1063",
@@ -24967,7 +24976,8 @@
      "weight": 800,
      "align": "center",
      "anim": "pop",
-     "delay": 0.6
+     "delay": 0.6,
+     "rk": -1
     },
     {
      "id": "t1064",
@@ -24984,7 +24994,8 @@
      "lh": 1.38,
      "anim": "mask",
      "ls": -0.02,
-     "delay": 0.6
+     "delay": 0.6,
+     "rk": -1
     },
     {
      "id": "s1065",
@@ -25002,7 +25013,8 @@
      "weight": 800,
      "align": "center",
      "anim": "pop",
-     "delay": 0.75
+     "delay": 0.75,
+     "rk": -1
     },
     {
      "id": "t1066",
@@ -25019,7 +25031,8 @@
      "lh": 1.38,
      "anim": "mask",
      "ls": -0.02,
-     "delay": 0.75
+     "delay": 0.75,
+     "rk": -1
     },
     {
      "id": "s1067",
@@ -25037,7 +25050,8 @@
      "weight": 800,
      "align": "center",
      "anim": "pop",
-     "delay": 0.9
+     "delay": 0.9,
+     "rk": -1
     },
     {
      "id": "t1068",
@@ -25054,7 +25068,8 @@
      "lh": 1.38,
      "anim": "mask",
      "ls": -0.02,
-     "delay": 0.9
+     "delay": 0.9,
+     "rk": -1
     },
     {
      "id": "s1069",
@@ -29746,7 +29761,8 @@
      "weight": 800,
      "align": "center",
      "anim": "wipe",
-     "delay": 0.4
+     "delay": 0.4,
+     "rk": -1
     },
     {
      "id": "s1268",
@@ -29764,7 +29780,8 @@
      "weight": 800,
      "align": "center",
      "anim": "pop",
-     "delay": 0.6
+     "delay": 0.6,
+     "rk": -1
     },
     {
      "id": "t1269",
@@ -29781,7 +29798,8 @@
      "lh": 1.38,
      "anim": "mask",
      "ls": -0.02,
-     "delay": 0.6
+     "delay": 0.6,
+     "rk": -1
     },
     {
      "id": "s1270",
@@ -29799,7 +29817,8 @@
      "weight": 800,
      "align": "center",
      "anim": "pop",
-     "delay": 0.75
+     "delay": 0.75,
+     "rk": -1
     },
     {
      "id": "t1271",
@@ -29816,7 +29835,8 @@
      "lh": 1.38,
      "anim": "mask",
      "ls": -0.02,
-     "delay": 0.75
+     "delay": 0.75,
+     "rk": -1
     },
     {
      "id": "s1272",
@@ -30084,7 +30104,8 @@
      "idleC": "255,164,92",
      "idleA": 0.55,
      "idleP": 6,
-     "step": 4
+     "step": 4,
+     "rk": 900
     },
     {
      "id": "s3043",
@@ -30103,16 +30124,17 @@
      "align": "center",
      "anim": "left",
      "dur": 0.4,
-     "step": 4
+     "step": 4,
+     "rk": 900
     },
     {
      "id": "t3044",
      "type": "text",
      "x": 256,
      "y": 916,
-     "w": 1544,
+     "w": 507,
      "h": 84,
-     "html": "전략은 한 번 정하고 끝이 아니다 — <span style=\"color:#FFA45C\">상황이 바뀌면 바꾼다</span>",
+     "html": "전략은 한 번 정하고 끝이 아니다",
      "fs": 40,
      "color": "#FFFFFF",
      "weight": 800,
@@ -30122,7 +30144,43 @@
      "dur": 0.6,
      "delay": 0.25,
      "step": 4,
-     "valign": "middle"
+     "valign": "middle",
+     "rk": 900
+    },
+    {
+     "id": "t3044a",
+     "type": "image",
+     "x": 759,
+     "y": 936.0,
+     "w": 82,
+     "h": 44,
+     "src": "media/firstin-s-arrow-a.svg",
+     "fit": "fill",
+     "radius": 0,
+     "anim": "left",
+     "delay": 0.6,
+     "rd": 0,
+     "step": 4
+    },
+    {
+     "id": "t3044b",
+     "type": "text",
+     "x": 863,
+     "y": 916,
+     "w": 937,
+     "h": 84,
+     "html": "<span style=\"color:#FFA45C\">상황이 바뀌면 바꾼다</span>",
+     "fs": 40,
+     "color": "#FFFFFF",
+     "weight": 800,
+     "align": "left",
+     "lh": 1.36,
+     "anim": "mask",
+     "dur": 0.6,
+     "delay": 0.75,
+     "step": 4,
+     "valign": "middle",
+     "rk": 901
     },
     {
      "id": "t1285",
@@ -33124,7 +33182,8 @@
      "weight": 800,
      "align": "center",
      "anim": "wipe",
-     "delay": 0.4
+     "delay": 0.4,
+     "rk": -1
     },
     {
      "id": "s1403",
@@ -33142,7 +33201,8 @@
      "weight": 800,
      "align": "center",
      "anim": "pop",
-     "delay": 0.6
+     "delay": 0.6,
+     "rk": -1
     },
     {
      "id": "t1404",
@@ -33159,7 +33219,8 @@
      "lh": 1.38,
      "anim": "mask",
      "ls": -0.02,
-     "delay": 0.6
+     "delay": 0.6,
+     "rk": -1
     },
     {
      "id": "s1405",
@@ -33427,7 +33488,8 @@
      "idleC": "255,164,92",
      "idleA": 0.55,
      "idleP": 6,
-     "step": 4
+     "step": 4,
+     "rk": 900
     },
     {
      "id": "s3046",
@@ -33446,16 +33508,17 @@
      "align": "center",
      "anim": "left",
      "dur": 0.4,
-     "step": 4
+     "step": 4,
+     "rk": 900
     },
     {
      "id": "t3047",
      "type": "text",
      "x": 288,
      "y": 916,
-     "w": 1512,
+     "w": 310,
      "h": 84,
-     "html": "<span style=\"color:#FFA45C\">순서가 곧 판단</span>이다 — 대원안전, 인명구조, 그다음이 불",
+     "html": "<span style=\"color:#FFA45C\">순서가 곧 판단</span>이다",
      "fs": 40,
      "color": "#FFFFFF",
      "weight": 800,
@@ -33465,7 +33528,43 @@
      "dur": 0.6,
      "delay": 0.25,
      "step": 4,
-     "valign": "middle"
+     "valign": "middle",
+     "rk": 900
+    },
+    {
+     "id": "t3047a",
+     "type": "image",
+     "x": 594,
+     "y": 936.0,
+     "w": 82,
+     "h": 44,
+     "src": "media/firstin-s-arrow-a.svg",
+     "fit": "fill",
+     "radius": 0,
+     "anim": "left",
+     "delay": 0.6,
+     "rd": 0,
+     "step": 4
+    },
+    {
+     "id": "t3047b",
+     "type": "text",
+     "x": 698,
+     "y": 916,
+     "w": 1102,
+     "h": 84,
+     "html": "대원안전, 인명구조, 그다음이 불",
+     "fs": 40,
+     "color": "#FFFFFF",
+     "weight": 800,
+     "align": "left",
+     "lh": 1.36,
+     "anim": "mask",
+     "dur": 0.6,
+     "delay": 0.75,
+     "step": 4,
+     "valign": "middle",
+     "rk": 901
     },
     {
      "id": "t1418",
@@ -37998,7 +38097,8 @@
      "weight": 800,
      "align": "center",
      "anim": "pop",
-     "delay": 0.6
+     "delay": 0.6,
+     "rk": -1
     },
     {
      "id": "t1609",
@@ -38033,7 +38133,8 @@
      "weight": 800,
      "align": "center",
      "anim": "pop",
-     "delay": 0.75
+     "delay": 0.75,
+     "rk": -1
     },
     {
      "id": "t1611",
@@ -38050,7 +38151,8 @@
      "lh": 1.38,
      "anim": "mask",
      "ls": -0.02,
-     "delay": 0.75
+     "delay": 0.75,
+     "rk": -1
     },
     {
      "id": "s1612",
@@ -38068,7 +38170,8 @@
      "weight": 800,
      "align": "center",
      "anim": "pop",
-     "delay": 0.9
+     "delay": 0.9,
+     "rk": -1
     },
     {
      "id": "t1613",
@@ -38085,7 +38188,8 @@
      "lh": 1.38,
      "anim": "mask",
      "ls": -0.02,
-     "delay": 0.9
+     "delay": 0.9,
+     "rk": -1
     },
     {
      "id": "s1614",
@@ -38103,7 +38207,8 @@
      "weight": 800,
      "align": "center",
      "anim": "pop",
-     "delay": 1.05
+     "delay": 1.05,
+     "rk": -1
     },
     {
      "id": "t1615",
@@ -38120,7 +38225,8 @@
      "lh": 1.38,
      "anim": "mask",
      "ls": -0.02,
-     "delay": 1.05
+     "delay": 1.05,
+     "rk": -1
     },
     {
      "id": "s1616",
@@ -38138,7 +38244,8 @@
      "weight": 800,
      "align": "center",
      "anim": "pop",
-     "delay": 1.2
+     "delay": 1.2,
+     "rk": -1
     },
     {
      "id": "t1617",
@@ -38155,7 +38262,8 @@
      "lh": 1.38,
      "anim": "mask",
      "ls": -0.02,
-     "delay": 1.2
+     "delay": 1.2,
+     "rk": -1
     },
     {
      "id": "s1618",
@@ -38423,7 +38531,8 @@
      "idleC": "255,164,92",
      "idleA": 0.55,
      "idleP": 6,
-     "step": 4
+     "step": 4,
+     "rk": 900
     },
     {
      "id": "s3049",
@@ -38442,16 +38551,17 @@
      "align": "center",
      "anim": "left",
      "dur": 0.4,
-     "step": 4
+     "step": 4,
+     "rk": 900
     },
     {
      "id": "t3050",
      "type": "text",
      "x": 256,
      "y": 916,
-     "w": 1544,
+     "w": 507,
      "h": 84,
-     "html": "먼저 온 차가 다 들어가지 않는다 — <span style=\"color:#FFA45C\">구역을 나누고</span> 물길을 잇는다",
+     "html": "먼저 온 차가 다 들어가지 않는다",
      "fs": 40,
      "color": "#FFFFFF",
      "weight": 800,
@@ -38461,7 +38571,43 @@
      "dur": 0.6,
      "delay": 0.25,
      "step": 4,
-     "valign": "middle"
+     "valign": "middle",
+     "rk": 900
+    },
+    {
+     "id": "t3050a",
+     "type": "image",
+     "x": 759,
+     "y": 936.0,
+     "w": 82,
+     "h": 44,
+     "src": "media/firstin-s-arrow-a.svg",
+     "fit": "fill",
+     "radius": 0,
+     "anim": "left",
+     "delay": 0.6,
+     "rd": 0,
+     "step": 4
+    },
+    {
+     "id": "t3050b",
+     "type": "text",
+     "x": 863,
+     "y": 916,
+     "w": 937,
+     "h": 84,
+     "html": "<span style=\"color:#FFA45C\">구역을 나누고</span> 물길을 잇는다",
+     "fs": 40,
+     "color": "#FFFFFF",
+     "weight": 800,
+     "align": "left",
+     "lh": 1.36,
+     "anim": "mask",
+     "dur": 0.6,
+     "delay": 0.75,
+     "step": 4,
+     "valign": "middle",
+     "rk": 901
     },
     {
      "id": "t1631",
@@ -40224,7 +40370,8 @@
      "weight": 800,
      "align": "center",
      "anim": "wipe",
-     "delay": 0.4
+     "delay": 0.4,
+     "rk": -1
     },
     {
      "id": "s1706",
@@ -40242,7 +40389,8 @@
      "weight": 800,
      "align": "center",
      "anim": "pop",
-     "delay": 0.6
+     "delay": 0.6,
+     "rk": -1
     },
     {
      "id": "t1707",
@@ -40259,7 +40407,8 @@
      "lh": 1.38,
      "anim": "mask",
      "ls": -0.02,
-     "delay": 0.6
+     "delay": 0.6,
+     "rk": -1
     },
     {
      "id": "s1708",
@@ -40277,7 +40426,8 @@
      "weight": 800,
      "align": "center",
      "anim": "pop",
-     "delay": 0.75
+     "delay": 0.75,
+     "rk": -1
     },
     {
      "id": "t1709",
@@ -40294,7 +40444,8 @@
      "lh": 1.38,
      "anim": "mask",
      "ls": -0.02,
-     "delay": 0.75
+     "delay": 0.75,
+     "rk": -1
     },
     {
      "id": "s1710",
@@ -40562,7 +40713,8 @@
      "idleC": "255,164,92",
      "idleA": 0.55,
      "idleP": 6,
-     "step": 4
+     "step": 4,
+     "rk": 900
     },
     {
      "id": "s3052",
@@ -40581,16 +40733,17 @@
      "align": "center",
      "anim": "left",
      "dur": 0.4,
-     "step": 4
+     "step": 4,
+     "rk": 900
     },
     {
      "id": "t3053",
      "type": "text",
      "x": 288,
      "y": 916,
-     "w": 1512,
+     "w": 350,
      "h": 84,
-     "html": "<span style=\"color:#FFA45C\">누가 · 어디서 · 무엇을</span> — 그리고 되고 있는지 확인한다",
+     "html": "<span style=\"color:#FFA45C\">누가 · 어디서 · 무엇을</span>",
      "fs": 40,
      "color": "#FFFFFF",
      "weight": 800,
@@ -40600,7 +40753,43 @@
      "dur": 0.6,
      "delay": 0.25,
      "step": 4,
-     "valign": "middle"
+     "valign": "middle",
+     "rk": 900
+    },
+    {
+     "id": "t3053a",
+     "type": "image",
+     "x": 634,
+     "y": 936.0,
+     "w": 82,
+     "h": 44,
+     "src": "media/firstin-s-arrow-a.svg",
+     "fit": "fill",
+     "radius": 0,
+     "anim": "left",
+     "delay": 0.6,
+     "rd": 0,
+     "step": 4
+    },
+    {
+     "id": "t3053b",
+     "type": "text",
+     "x": 738,
+     "y": 916,
+     "w": 1062,
+     "h": 84,
+     "html": "그리고 되고 있는지 확인한다",
+     "fs": 40,
+     "color": "#FFFFFF",
+     "weight": 800,
+     "align": "left",
+     "lh": 1.36,
+     "anim": "mask",
+     "dur": 0.6,
+     "delay": 0.75,
+     "step": 4,
+     "valign": "middle",
+     "rk": 901
     },
     {
      "id": "t1723",
@@ -42887,7 +43076,8 @@
      "weight": 800,
      "align": "center",
      "anim": "wipe",
-     "delay": 0.4
+     "delay": 0.4,
+     "rk": -1
     },
     {
      "id": "s1818",
@@ -42905,7 +43095,8 @@
      "weight": 800,
      "align": "center",
      "anim": "pop",
-     "delay": 0.6
+     "delay": 0.6,
+     "rk": -1
     },
     {
      "id": "t1819",
@@ -42922,7 +43113,8 @@
      "lh": 1.38,
      "anim": "mask",
      "ls": -0.02,
-     "delay": 0.6
+     "delay": 0.6,
+     "rk": -1
     },
     {
      "id": "s1820",
@@ -42940,7 +43132,8 @@
      "weight": 800,
      "align": "center",
      "anim": "pop",
-     "delay": 0.75
+     "delay": 0.75,
+     "rk": -1
     },
     {
      "id": "t1821",
@@ -42957,7 +43150,8 @@
      "lh": 1.38,
      "anim": "mask",
      "ls": -0.02,
-     "delay": 0.75
+     "delay": 0.75,
+     "rk": -1
     },
     {
      "id": "s1822",
@@ -43225,7 +43419,8 @@
      "idleC": "255,164,92",
      "idleA": 0.55,
      "idleP": 6,
-     "step": 4
+     "step": 4,
+     "rk": 900
     },
     {
      "id": "s3055",
@@ -43244,16 +43439,17 @@
      "align": "center",
      "anim": "left",
      "dur": 0.4,
-     "step": 4
+     "step": 4,
+     "rk": 900
     },
     {
      "id": "t3056",
      "type": "text",
      "x": 256,
      "y": 916,
-     "w": 1544,
+     "w": 344,
      "h": 84,
-     "html": "요청은 <span style=\"color:#FFA45C\">빠를수록</span> 좋다 — 판단의 근거를 붙여 말한다",
+     "html": "요청은 <span style=\"color:#FFA45C\">빠를수록</span> 좋다",
      "fs": 40,
      "color": "#FFFFFF",
      "weight": 800,
@@ -43263,7 +43459,43 @@
      "dur": 0.6,
      "delay": 0.25,
      "step": 4,
-     "valign": "middle"
+     "valign": "middle",
+     "rk": 900
+    },
+    {
+     "id": "t3056a",
+     "type": "image",
+     "x": 596,
+     "y": 936.0,
+     "w": 82,
+     "h": 44,
+     "src": "media/firstin-s-arrow-a.svg",
+     "fit": "fill",
+     "radius": 0,
+     "anim": "left",
+     "delay": 0.6,
+     "rd": 0,
+     "step": 4
+    },
+    {
+     "id": "t3056b",
+     "type": "text",
+     "x": 700,
+     "y": 916,
+     "w": 1100,
+     "h": 84,
+     "html": "판단의 근거를 붙여 말한다",
+     "fs": 40,
+     "color": "#FFFFFF",
+     "weight": 800,
+     "align": "left",
+     "lh": 1.36,
+     "anim": "mask",
+     "dur": 0.6,
+     "delay": 0.75,
+     "step": 4,
+     "valign": "middle",
+     "rk": 901
     },
     {
      "id": "t1835",
@@ -47016,7 +47248,8 @@
      "weight": 800,
      "align": "center",
      "anim": "wipe",
-     "delay": 0.4
+     "delay": 0.4,
+     "rk": -1
     },
     {
      "id": "s2173",
@@ -47034,7 +47267,8 @@
      "weight": 800,
      "align": "center",
      "anim": "pop",
-     "delay": 0.6
+     "delay": 0.6,
+     "rk": -1
     },
     {
      "id": "t2174",
@@ -47051,7 +47285,8 @@
      "lh": 1.38,
      "anim": "mask",
      "ls": -0.02,
-     "delay": 0.6
+     "delay": 0.6,
+     "rk": -1
     },
     {
      "id": "s2175",
@@ -47069,7 +47304,8 @@
      "weight": 800,
      "align": "center",
      "anim": "pop",
-     "delay": 0.75
+     "delay": 0.75,
+     "rk": -1
     },
     {
      "id": "t2176",
@@ -47086,7 +47322,8 @@
      "lh": 1.38,
      "anim": "mask",
      "ls": -0.02,
-     "delay": 0.75
+     "delay": 0.75,
+     "rk": -1
     },
     {
      "id": "s2177",
@@ -51519,7 +51756,8 @@
      "weight": 800,
      "align": "center",
      "anim": "wipe",
-     "delay": 0.4
+     "delay": 0.4,
+     "rk": -1
     },
     {
      "id": "s2365",
@@ -51537,7 +51775,8 @@
      "weight": 800,
      "align": "center",
      "anim": "pop",
-     "delay": 0.6
+     "delay": 0.6,
+     "rk": -1
     },
     {
      "id": "t2366",
@@ -51554,7 +51793,8 @@
      "lh": 1.38,
      "anim": "mask",
      "ls": -0.02,
-     "delay": 0.6
+     "delay": 0.6,
+     "rk": -1
     },
     {
      "id": "s2367",
@@ -51572,7 +51812,8 @@
      "weight": 800,
      "align": "center",
      "anim": "pop",
-     "delay": 0.75
+     "delay": 0.75,
+     "rk": -1
     },
     {
      "id": "t2368",
@@ -51589,7 +51830,8 @@
      "lh": 1.38,
      "anim": "mask",
      "ls": -0.02,
-     "delay": 0.75
+     "delay": 0.75,
+     "rk": -1
     },
     {
      "id": "s2369",
@@ -51607,7 +51849,8 @@
      "weight": 800,
      "align": "center",
      "anim": "pop",
-     "delay": 0.9
+     "delay": 0.9,
+     "rk": -1
     },
     {
      "id": "t2370",
@@ -51624,7 +51867,8 @@
      "lh": 1.38,
      "anim": "mask",
      "ls": -0.02,
-     "delay": 0.9
+     "delay": 0.9,
+     "rk": -1
     },
     {
      "id": "s2371",
@@ -51892,7 +52136,8 @@
      "idleC": "255,164,92",
      "idleA": 0.55,
      "idleP": 6,
-     "step": 4
+     "step": 4,
+     "rk": 900
     },
     {
      "id": "s3061",
@@ -51911,16 +52156,17 @@
      "align": "center",
      "anim": "left",
      "dur": 0.4,
-     "step": 4
+     "step": 4,
+     "rk": 900
     },
     {
      "id": "t3062",
      "type": "text",
      "x": 288,
      "y": 916,
-     "w": 1512,
+     "w": 242,
      "h": 84,
-     "html": "구조도, 탈출도 — <span style=\"color:#FFA45C\">미리 정해 둔 절차</span>대로",
+     "html": "구조도, 탈출도",
      "fs": 40,
      "color": "#FFFFFF",
      "weight": 800,
@@ -51930,7 +52176,43 @@
      "dur": 0.6,
      "delay": 0.25,
      "step": 4,
-     "valign": "middle"
+     "valign": "middle",
+     "rk": 900
+    },
+    {
+     "id": "t3062a",
+     "type": "image",
+     "x": 526,
+     "y": 936.0,
+     "w": 82,
+     "h": 44,
+     "src": "media/firstin-s-arrow-a.svg",
+     "fit": "fill",
+     "radius": 0,
+     "anim": "left",
+     "delay": 0.6,
+     "rd": 0,
+     "step": 4
+    },
+    {
+     "id": "t3062b",
+     "type": "text",
+     "x": 630,
+     "y": 916,
+     "w": 1170,
+     "h": 84,
+     "html": "<span style=\"color:#FFA45C\">미리 정해 둔 절차</span>대로",
+     "fs": 40,
+     "color": "#FFFFFF",
+     "weight": 800,
+     "align": "left",
+     "lh": 1.36,
+     "anim": "mask",
+     "dur": 0.6,
+     "delay": 0.75,
+     "step": 4,
+     "valign": "middle",
+     "rk": 901
     },
     {
      "id": "t2384",
@@ -54764,7 +55046,8 @@
      "weight": 800,
      "align": "center",
      "anim": "wipe",
-     "delay": 0.4
+     "delay": 0.4,
+     "rk": -1
     },
     {
      "id": "s2513",
@@ -54782,7 +55065,8 @@
      "weight": 800,
      "align": "center",
      "anim": "pop",
-     "delay": 0.6
+     "delay": 0.6,
+     "rk": -1
     },
     {
      "id": "t2514",
@@ -54799,7 +55083,8 @@
      "lh": 1.38,
      "anim": "mask",
      "ls": -0.02,
-     "delay": 0.6
+     "delay": 0.6,
+     "rk": -1
     },
     {
      "id": "s2515",
@@ -54817,7 +55102,8 @@
      "weight": 800,
      "align": "center",
      "anim": "pop",
-     "delay": 0.75
+     "delay": 0.75,
+     "rk": -1
     },
     {
      "id": "t2516",
@@ -54834,7 +55120,8 @@
      "lh": 1.38,
      "anim": "mask",
      "ls": -0.02,
-     "delay": 0.75
+     "delay": 0.75,
+     "rk": -1
     },
     {
      "id": "s2517",
@@ -54852,7 +55139,8 @@
      "weight": 800,
      "align": "center",
      "anim": "pop",
-     "delay": 0.9
+     "delay": 0.9,
+     "rk": -1
     },
     {
      "id": "t2518",
@@ -54869,7 +55157,8 @@
      "lh": 1.38,
      "anim": "mask",
      "ls": -0.02,
-     "delay": 0.9
+     "delay": 0.9,
+     "rk": -1
     },
     {
      "id": "s2519",
@@ -57359,7 +57648,8 @@
      "weight": 800,
      "align": "center",
      "anim": "wipe",
-     "delay": 0.4
+     "delay": 0.4,
+     "rk": -1
     },
     {
      "id": "s2628",
@@ -57377,7 +57667,8 @@
      "weight": 800,
      "align": "center",
      "anim": "pop",
-     "delay": 0.6
+     "delay": 0.6,
+     "rk": -1
     },
     {
      "id": "t2629",
@@ -57394,7 +57685,8 @@
      "lh": 1.38,
      "anim": "mask",
      "ls": -0.02,
-     "delay": 0.6
+     "delay": 0.6,
+     "rk": -1
     },
     {
      "id": "s2630",
@@ -58963,7 +59255,8 @@
      "weight": 800,
      "align": "center",
      "anim": "wipe",
-     "delay": 0.4
+     "delay": 0.4,
+     "rk": -1
     },
     {
      "id": "s2704",
@@ -58981,7 +59274,8 @@
      "weight": 800,
      "align": "center",
      "anim": "pop",
-     "delay": 0.6
+     "delay": 0.6,
+     "rk": -1
     },
     {
      "id": "t2705",
@@ -58998,7 +59292,8 @@
      "lh": 1.38,
      "anim": "mask",
      "ls": -0.02,
-     "delay": 0.6
+     "delay": 0.6,
+     "rk": -1
     },
     {
      "id": "s2706",
