@@ -2111,6 +2111,23 @@ for _s in deck['slides']:
     for _e in _s['els']:
         _f = re.sub(r'\.webp$', '-f.webp', str(_e.get('src', '')))
         if re.match(r'media/firstin-s-(re24-d-h|re24-h|re24s-h|rescue-in2-h|retalk3-h|rit-ladder)\.webp$', str(_e.get('src', ''))) and os.path.exists(os.path.join(ROOT, 'taestep', _f)): _e['src'] = _f
+# 그림 설명 글(alt · 화면 읽기 프로그램용): alt.json 의 장 이름(sid) · 그림 파일 · 클릭(· 같은 그림이 겹치면 순번)으로 짝을 맞춘다.
+# 그림이 새 판(이름 끝만 바뀜)이면 넣되 알리고, 짝이 없으면 넣지 않고 알린다. 글은 alt.json 에서 고친다.
+def _alts():
+    fam = lambda f: re.sub(r'(-[a-z]{1,2}\d*|\d+)+$', '', f.rsplit('.', 1)[0])
+    key = lambda e: (os.path.basename(str(e.get('src', ''))), int(e.get('step') or 0)); n = 0
+    R = json.load(open(os.path.join(HERE, 'alt.json'), encoding='utf-8')); own = {(r['장'], r['그림'], r['클릭']) for r in R}
+    for r in R:
+        im = [e for s in deck['slides'] if s['id'] == r['장'] for e in s['els'] if e['type'] == 'image']; k = r.get('순번', 0)
+        c = [e for e in im if key(e) == (r['그림'], r['클릭'])]
+        if len(c) <= k:
+            c = [e for e in im if key(e)[1] == r['클릭'] and (r['장'], *key(e)) not in own and fam(key(e)[0]) == fam(r['그림'])]
+            c.sort(key=lambda e: -len(os.path.commonprefix([key(e)[0], r['그림']])))      # 이름이 가장 비슷한 것부터
+            if len(c) <= k: print('그림 설명 — 짝이 없어 넣지 않음:', r['장'], r['그림'], '클릭', r['클릭']); continue
+            print('그림 설명 — 그림이 바뀜, 글이 맞는지 확인:', r['장'], r['그림'], '→', key(c[k])[0])
+        c[k]['alt'] = r['설명']; n += 1
+    print('그림 설명', n, '건')
+_alts()
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 tot = 0
 for s in SL:
