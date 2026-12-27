@@ -2114,7 +2114,7 @@ for _s in deck['slides']:
 # 그림 설명 글(alt · 화면 읽기 프로그램용): alt.json 의 장 이름(sid) · 그림 파일 · 클릭(· 같은 그림이 겹치면 순번)으로 짝을 맞춘다.
 # 그림이 새 판(이름 끝만 바뀜)이면 넣되 알리고, 짝이 없으면 넣지 않고 알린다. 글은 alt.json 에서 고친다.
 def _alts():
-    fam = lambda f: re.sub(r'(-[a-z]{1,2}\d*|\d+)+$', '', f.rsplit('.', 1)[0])
+    fam = lambda f: re.sub(r'(-[a-z]{1,2}(\d+[a-z]?)?|\d+)+$', '', f.rsplit('.', 1)[0])
     key = lambda e: (os.path.basename(str(e.get('src', ''))), int(e.get('step') or 0)); n = 0
     R = json.load(open(os.path.join(HERE, 'alt.json'), encoding='utf-8')); own = {(r['장'], r['그림'], r['클릭']) for r in R}
     for r in R:
