@@ -5691,6 +5691,50 @@
   {
    "src": "media/firstin-cover-e.mp4",
    "name": "실기평가표 해설 · 표지 화면을 찍은 영상"
+  },
+  {
+   "src": "media/firstin-s-car-cargo.webp",
+   "name": "입체 미니어처 · 주차 차량 · 1톤 화물차"
+  },
+  {
+   "src": "media/firstin-s-car-boxt.webp",
+   "name": "입체 미니어처 · 주차 차량 · 탑차"
+  },
+  {
+   "src": "media/firstin-s-car-van.webp",
+   "name": "입체 미니어처 · 주차 차량 · 승합차"
+  },
+  {
+   "src": "media/firstin-s-car-suv.webp",
+   "name": "입체 미니어처 · 주차 차량 · SUV"
+  },
+  {
+   "src": "media/firstin-s-car-taxi.webp",
+   "name": "입체 미니어처 · 주차 차량 · 택시"
+  },
+  {
+   "src": "media/firstin-s-car-sedan.webp",
+   "name": "입체 미니어처 · 주차 차량 · 승용차"
+  },
+  {
+   "src": "media/firstin-s-car-hatch.webp",
+   "name": "입체 미니어처 · 주차 차량 · 해치백 빨강"
+  },
+  {
+   "src": "media/firstin-s-car-kei.webp",
+   "name": "입체 미니어처 · 주차 차량 · 해치백 민트"
+  },
+  {
+   "src": "media/firstin-v-povarr-c.mp4",
+   "name": "실기평가표 해설 · 영상"
+  },
+  {
+   "src": "media/firstin-v-povgo-c.jpg",
+   "name": "실기평가표 해설 · 영상"
+  },
+  {
+   "src": "media/firstin-v-povgo-c.mp4",
+   "name": "실기평가표 해설 · 영상"
   }
  ]
 }
