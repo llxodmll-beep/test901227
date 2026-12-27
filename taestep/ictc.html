@@ -101,7 +101,7 @@ tr.sum td{font-weight:700;border-top:1px solid var(--line2);border-bottom:0}
 @media (max-width:720px){.plist thead{display:none}.plist tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.plist td{display:block;border:0;padding:2px 0}.plist td:empty{display:none}.plist td[data-l]::before{content:attr(data-l) " ";color:var(--mut);font-size:12.5px}}
 .tl{position:relative;min-width:860px}
 .tl .mh{display:grid;grid-template-columns:120px repeat(12,1fr);font-size:12.5px;color:var(--mut);border-bottom:1px solid var(--line)}
-.tl .mh span{padding:4px 6px;border-left:1px solid var(--line)}.tl .mh span:first-child{border-left:0}
+.tl .mh span{padding:4px 6px;border-left:1px solid var(--line)}.tl .mh span:first-child{border-left:0}.tl .mh i{font-style:normal}.yt th,.yt td{padding-inline:6px}
 .tl .gr{display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--line);align-items:stretch}
 .tl .gr>b{font-size:13.5px;font-weight:600;padding:8px 8px 8px 0;align-self:center}
 .tl .ln{position:relative;background:repeating-linear-gradient(to right,transparent 0,transparent calc(100%/12 - 1px),var(--line) calc(100%/12 - 1px),var(--line) calc(100%/12))}
@@ -124,7 +124,8 @@ tr.sum td{font-weight:700;border-top:1px solid var(--line2);border-bottom:0}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;max-width:min(92vw,640px);padding:11px 16px;border-radius:8px;background:#F8F8F6;color:#121314;font-weight:600;font-size:14px}
 #toast[hidden]{display:none}
 /* 휴대전화: 옆으로 밀어야 보이던 합격 · 합격률을 한 화면에, 명단은 한 사람 두세 줄로(2026-12-27) */
-@media (max-width:720px){.rt,.rt tbody{display:block}.rt thead{display:none}.rt tr{display:flex;flex-wrap:wrap;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}.rt td{padding:0;border:0!important}.rt td:nth-child(-n+2),.rt tr.sum td:first-child{font-weight:700}.rt .rate{order:1;margin-left:auto;font-weight:700}.rt td[data-l]{order:3;font-size:13.5px}.rt td[data-l]::before{content:attr(data-l) " ";color:var(--mut);font-weight:400}.rt tr::after{content:"";order:2;flex-basis:100%}.rt .bar{order:4;flex-basis:100%}.rt .bar:empty{display:none}
+@media (max-width:900px){.tl{min-width:0}.tl .mh{grid-template-columns:repeat(12,1fr)}.tl .mh span{padding:4px 0;text-align:center}.tl .mh span:first-child,.tl .mh i{display:none}.tl .mh span:nth-child(2){border-left:0}.tl .gr{grid-template-columns:minmax(0,1fr)}.tl .gr>b{padding:8px 0 0}}
+@media (max-width:720px){.rt,.rt tbody{display:block}.rt thead{display:none}.rt tr{display:flex;flex-wrap:wrap;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}.rt td{padding:0;border:0!important}.rt td:nth-child(-n+2),.rt tr.sum td:first-child{font-weight:700}.rt .rate{order:1;margin-left:auto;font-weight:700}.rt td[data-l]{order:3;font-size:13.5px;font-weight:400}.rt td:empty{display:none}.rt td.wr{max-width:none!important;min-width:0}.rt td[data-l]::before{content:attr(data-l) " ";color:var(--mut);font-weight:400}.rt tr::after{content:"";order:2;flex-basis:100%}.rt .bar{order:4;flex-basis:100%}.rt .bar:empty{display:none}
 .plist tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.plist td{padding:0}.plist td .sub{display:inline;margin-left:6px}.plist td[data-l]{flex-basis:100%}}
 @media (pointer:coarse){.filters input[type=search],.filters select{min-height:44px;font-size:16px}.btn{min-height:42px}.btn.sm{min-height:40px}.chip{min-height:40px}nav.tabs button{min-height:44px}}
 @media (max-width:560px){header.top h1 .sub{display:none}.kpi .v{font-size:28px}.fn .lv{grid-template-columns:1fr}.hb{grid-template-columns:minmax(70px,96px) 1fr auto}}
@@ -152,16 +153,18 @@ tr.sum td{font-weight:700;border-top:1px solid var(--line2);border-bottom:0}
 <main id="main"><p class="mut">불러오는 중…</p></main>
 <!-- accept 를 두지 않는다: 안드로이드가 .json · .hwpx 를 흐리게 막아 고를 수 없다. 형식은 importFiles 가 가린다 -->
 <input type="file" id="pick" multiple hidden>
+<input type="file" id="pickImg" accept="image/*" multiple hidden>
 <div id="drop" hidden>여기에 놓으면 읽어 들입니다</div>
 <div id="toast" role="status" hidden></div>
 <script src="ts/ictc-sys.js"></script>
+<script src="ts/ictc-pics.js"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DATA='ictc/data.json', LSS='ictc:saved', LEVELS=['초급','중급','고급','선착대장','지휘대장'];
 const LVC={초급:'#5CCBF7',중급:'#3D93E0',고급:'#C7C7C7',선착대장:'#5CCBF7',지휘대장:'#3D93E0'};
 const lsget=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}, lsset=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
-let S={sets:[],plan:null,sys:null}, D=null, dirty=false, baseRev='', lockedOut=false, tab='home', toastT=0;
+let S={sets:[],plan:null,sys:null,imgs:[]}, D=null, dirty=false, baseRev='', lockedOut=false, tab='home', toastT=0;
 let pf={q:'',f:'all',lv:'',org:'',lim:60};
 const fmt=n=>(n==null||isNaN(n))?'–':Number(n).toLocaleString('ko-KR'), pct=(a,b)=>b&&a!=null?(a/b*100).toFixed(1)+'%':'–';
 const lvi=l=>{const i=LEVELS.indexOf(l);return i<0?9:i}, ord=s=>(s.year||0)*100+(s.month||0);
@@ -268,7 +271,7 @@ function vEdu(){const es=D.eduSets;if(!es.length)return '<section class="card em
   const pk=p=>p.k,by=new Map(D.people.map(p=>[p.k,p]));const row=s=>{const ps=D.people.filter(p=>p.edu.some(e=>e.level===s.level&&e.no===s.no));const ap=ps.filter(p=>p.apply.some(e=>e.level===s.level)||p.pass.some(e=>e.level===s.level)).length,ok=ps.filter(p=>p.pass.some(e=>e.level===s.level)).length;const ex=D.rounds.some(r=>r.level===s.level);
     return `<tr><td>${esc(s.level)}</td><td>제${s.no}기</td><td class="num">${esc(periodShort(s.period)||`${s.year}. ${s.month}.`)}</td><td class="r" data-l="수료"><b>${s.rows.length}</b></td><td class="r" data-l="접수">${ex?ap:'–'}</td><td class="r" data-l="합격">${ex?ok:'–'}</td><td class="r rate">${ex?pct(ok,s.rows.length):'–'}</td><td class="bar" style="min-width:120px">${ex?`<span class="hb" style="display:block;padding:0"><span class="tr"><i style="width:${ok/s.rows.length*100}%;background:var(--pass)"></i><i style="width:${(ap-ok)/s.rows.length*100}%;background:var(--fail)"></i></span></span>`:''}</td></tr>`};
   const yrs=[...new Set(es.map(s=>s.year))].sort();const lv=D.levels.filter(l=>l.eduN);
-  const ytab=`<table><thead><tr><th>연도</th>${lv.map(l=>`<th class="r">${esc(l.level)}</th>`).join('')}<th class="r">합계</th></tr></thead><tbody>${yrs.map(y=>`<tr><td>${y}년</td>${lv.map(l=>{const ss=es.filter(s=>s.year===y&&s.level===l.level);return `<td class="r">${ss.length?`${ss.reduce((a,s)=>a+s.rows.length,0)}명 <span class="mut">(${ss.length}기)</span>`:'–'}</td>`}).join('')}<td class="r"><b>${es.filter(s=>s.year===y).reduce((a,s)=>a+s.rows.length,0)}명</b></td></tr>`).join('')}<tr class="sum"><td>합계</td>${lv.map(l=>`<td class="r">${l.eduN}명 <span class="mut">(${l.eduSets}기)</span></td>`).join('')}<td class="r">${D.tot.eduN}명</td></tr></tbody></table>`;
+  const ytab=`<table class="rt yt"><thead><tr><th>연도</th>${lv.map(l=>`<th class="r">${esc(l.level)}</th>`).join('')}<th class="r">합계</th></tr></thead><tbody>${yrs.map(y=>`<tr><td>${y}년</td>${lv.map(l=>{const ss=es.filter(s=>s.year===y&&s.level===l.level);return `<td class="r" data-l="${esc(l.level)}">${ss.length?`${ss.reduce((a,s)=>a+s.rows.length,0)}명 <span class="mut">(${ss.length}기)</span>`:'–'}</td>`}).join('')}<td class="r rate"><b>${es.filter(s=>s.year===y).reduce((a,s)=>a+s.rows.length,0)}명</b></td></tr>`).join('')}<tr class="sum"><td>합계</td>${lv.map(l=>`<td class="r" data-l="${esc(l.level)}">${l.eduN}명 <span class="mut">(${l.eduSets}기)</span></td>`).join('')}<td class="r rate">${D.tot.eduN}명</td></tr></tbody></table>`;
   const orgs=[...new Set(D.people.filter(p=>p.edu.length).map(p=>p.org||'(소속 없음)'))];const cell=(o,l)=>D.people.filter(p=>(p.org||'(소속 없음)')===o&&p.edu.some(e=>e.level===l)).length;
   const om=orgs.map(o=>({o,v:lv.map(l=>cell(o,l.level))})).map(x=>(x.t=x.v.reduce((a,b)=>a+b,0),x)).sort((a,b)=>b.t-a.t);const mx=Math.max(1,...om.map(x=>x.t));
   return `<div class="kpis">${lv.map(l=>`<div class="kpi"><div class="l">${esc(l.level)} 과정 수료</div><div class="v num">${l.eduN}<small>명</small></div><div class="s">${l.eduSets}개 기수${l.passP?` · 자격 취득 ${l.passP}명`:''}</div></div>`).join('')}<div class="kpi hi"><div class="l">전체 수료</div><div class="v num">${D.tot.eduN}<small>명</small></div><div class="s">실인원 ${D.tot.eduP}명</div></div></div>
@@ -316,18 +319,21 @@ function vPlan(){const pl=S.plan;if(!pl||!pl.items.length)return `<section class
   const y=pl.year,d0=Date.UTC(y,0,1),tot=(Date.UTC(y+1,0,1)-d0)/864e5,pos=d=>{const a=d.split('-');return (Date.UTC(+a[0],a[1]-1,+a[2])-d0)/864e5/tot*100};
   const gk=x=>x.kind==='exam'?'인증평가':x.course.replace(/ 양성반$/,'')+(x.target?` (${x.target})`:'');const gm=new Map();for(const x of pl.items){const k=gk(x);(gm.get(k)||gm.set(k,[]).get(k)).push(x)}
   const ko={edu:0,special:1,exam:2};const groups=[...gm.entries()].sort((a,b)=>ko[a[1][0].kind]-ko[b[1][0].kind]);
-  const row=([k,its])=>{const lanes=[];const pl2=its.map(x=>{let i=lanes.findIndex(e=>e<x.s);if(i<0){i=lanes.length;lanes.push('')}lanes[i]=x.e;return [x,i]});
+  /* 막대는 아무리 짧아도 20px — 그 폭으로 겹치면 아랫줄로 내린다 */
+  const gap=2100/(innerWidth<=900?innerWidth-66:Math.max(740,Math.min(innerWidth,1480)-190));
+  const row=([k,its])=>{const lanes=[];const pl2=its.map(x=>{const a=Math.min(pos(x.s),100-gap);let i=lanes.findIndex(e=>e<=a);if(i<0){i=lanes.length;lanes.push(0)}lanes[i]=Math.max(pos(x.e)+100/tot,a+gap);return [x,i]});
     return `<div class="gr"><b>${esc(k)}</b><div class="ln" style="height:${lanes.length*24+8}px">${pl2.map(([x,i])=>{const l=pos(x.s),w=Math.max(.9,pos(x.e)-l+100/tot);return `<span class="bar ${x.kind}" style="left:min(${l.toFixed(3)}%,calc(100% - 20px));width:${w.toFixed(3)}%;top:${4+i*24}px" title="${esc(itName(x))} · ${md(x.s)} ~ ${md(x.e)}${x.n?` · ${esc(x.n)}명`:''}">${x.no}</span>`}).join('')}${String(y)===today().slice(0,4)?`<span class="now" style="left:${pos(today()).toFixed(3)}%"></span>`:''}</div></div>`};
   const sum=k=>{const a=pl.items.filter(x=>x.kind===k);const nums=a.map(x=>parseInt(x.n,10)).filter(n=>!isNaN(n));return {c:a.length,n:nums.reduce((p,c)=>p+c,0),raw:a.map(x=>x.n)}};const e=sum('edu'),sp=sum('special'),ex=sum('exam');
   const tg=[...new Set(pl.items.filter(x=>x.kind==='edu').map(x=>x.target))].filter(Boolean).map(t=>{const a=pl.items.filter(x=>x.kind==='edu'&&x.target===t);return `${t} ${a.reduce((p,c)=>p+(parseInt(c.n,10)||0),0)}명`}).join(' · ');
   const months=Array.from({length:12},(_,i)=>i+1).map(m=>{const its=pl.items.filter(x=>+x.s.slice(5,7)===m);return `<div class="m${its.length?'':' none'}"><h3>${m}월</h3>${its.length?its.map(x=>`<div class="it"><i style="background:${KC[x.kind]}"></i><span>${esc(itName(x))}<small>${md(x.s)} ~ ${md(x.e)}${x.n?` · ${esc(x.n)}명`:''}${x.memo?` · ${esc(x.memo)}`:''}</small></span></div>`).join(''):'<span class="mut" style="font-size:13px">일정 없음</span>'}</div>`}).join('');
   return `<div class="kpis"><div class="kpi hi"><div class="l">${y}년 자격인증 교육</div><div class="v num">${e.c}<small>기수 · ${e.n}명</small></div><div class="s">${esc(tg)}</div></div><div class="kpi"><div class="l">특성화 과정</div><div class="v num">${sp.c}<small>기수 · ${sp.n}명</small></div><div class="s">드론활용 지휘 전술 등</div></div><div class="kpi"><div class="l">인증평가</div><div class="v num">${ex.c}<small>회</small></div><div class="s">회차별 ${esc([...new Set(ex.raw)].join(', '))}명</div></div><div class="kpi" style="grid-column:span 2"><div class="l">다음 일정</div><div style="margin-top:6px">${nextList(2)}</div></div></div>
-  <section class="card"><h2>${y}년 교육 · 평가 일정 <small>${esc(pl.file||'')}</small></h2><div class="lg" style="margin-top:6px">${Object.keys(KL).map(k=>`<span><i style="background:${KC[k]}"></i>${KL[k]}</span>`).join('')}<span>막대 안 숫자 = 기수 · 회차</span></div><div class="tw"><div class="tl"><div class="mh"><span></span>${Array.from({length:12},(_,i)=>`<span>${i+1}월</span>`).join('')}</div>${groups.map(row).join('')}</div></div><div class="mlist">${months}</div><p class="note">운영계획 문서의 일정표를 그대로 옮긴 것입니다(계획(안) 단계면 바뀔 수 있습니다). 문서를 고치면 새 파일을 다시 넣으세요.</p></section>`;
+  <section class="card"><h2>${y}년 교육 · 평가 일정 <small>${esc(pl.file||'')}</small></h2><div class="lg" style="margin-top:6px">${Object.keys(KL).map(k=>`<span><i style="background:${KC[k]}"></i>${KL[k]}</span>`).join('')}<span>막대 안 숫자 = 기수 · 회차</span></div><div class="tw"><div class="tl"><div class="mh"><span></span>${Array.from({length:12},(_,i)=>`<span>${i+1}<i>월</i></span>`).join('')}</div>${groups.map(row).join('')}</div></div><div class="mlist">${months}</div><p class="note">운영계획 문서의 일정표를 그대로 옮긴 것입니다(계획(안) 단계면 바뀔 수 있습니다). 문서를 고치면 새 파일을 다시 넣으세요.</p></section>`;
 }
 function vData(){const sets=S.sets.slice().sort((a,b)=>'edu apply result post'.split(' ').indexOf(a.kind)-'edu apply result post'.split(' ').indexOf(b.kind)||lvi(a.level)-lvi(b.level)||a.no-b.no);
-  return `<section class="dropzone"><h2 style="font-size:17px">자료 넣기</h2><p>엑셀(.xlsx · .xls) · 운영계획(.hwpx) · 폴더째 묶은 ZIP 을 여기에 끌어다 놓거나 골라 주세요. 같은 과정 · 기수(회차)의 명단을 다시 넣으면 새 것으로 바뀝니다.</p><button class="btn primary" data-act="pick">파일 고르기</button></section>
+  return `<section class="dropzone"><h2 style="font-size:17px">자료 넣기</h2><p>엑셀(.xlsx · .xls) · 운영계획(.hwpx) · 사진(.jpg · .png) · 폴더째 묶은 ZIP 을 여기에 끌어다 놓거나 골라 주세요. 같은 과정 · 기수(회차)의 명단을 다시 넣으면 새 것으로 바뀝니다.</p><button class="btn primary" data-act="pick">파일 고르기</button></section>
   ${D.warn.length?`<section class="card" style="margin-top:14px"><h2>확인 필요 <small>${D.warn.length}건</small></h2><div class="note w" style="margin-top:0"><ul>${D.warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div></section>`:''}
-  <section class="card" style="margin-top:14px"><h2>넣은 자료 <small>명단 ${sets.length}개${S.plan?' · 연간 일정 1개':''}</small></h2>${sets.length||S.plan?`<div class="tw"><table><thead><tr><th>종류</th><th>과정</th><th>기수 · 회차</th><th>시기</th><th class="r">인원</th><th>파일</th><th></th></tr></thead><tbody>${sets.map(s=>`<tr><td>${KN[s.kind]||'?'}</td><td>${esc(s.level||'')}</td><td>${s.kind==='post'?'':`제${s.no}${s.kind==='edu'?'기':'회'}`}</td><td class="num">${s.year?`${s.year}. ${s.month}.`:''}</td><td class="r">${s.rows.length}</td><td class="mut wr" style="font-size:12.5px;max-width:360px;overflow-wrap:anywhere">${esc(s.file||'')}</td><td class="r"><button class="btn sm" data-del="${esc(setKey(s))}">빼기</button></td></tr>`).join('')}${S.plan?`<tr><td>연간 일정</td><td></td><td>${S.plan.items.length}건</td><td class="num">${S.plan.year}년</td><td class="r"></td><td class="mut wr" style="font-size:12.5px;max-width:360px;overflow-wrap:anywhere">${esc(S.plan.file||'')}</td><td class="r"><button class="btn sm" data-del="plan">빼기</button></td></tr>`:''}</tbody></table></div><p style="margin-top:12px"><button class="btn sm warn" data-act="clear">모두 빼기</button></p>`:'<p class="mut">아직 없습니다.</p>'}
+  ${ICTCPics.view()}
+  <section class="card" style="margin-top:14px"><h2>넣은 자료 <small>명단 ${sets.length}개${S.plan?' · 연간 일정 1개':''}</small></h2>${sets.length||S.plan?`<div class="tw"><table class="rt dt"><thead><tr><th>종류</th><th>과정</th><th>기수 · 회차</th><th>시기</th><th class="r">인원</th><th>파일</th><th></th></tr></thead><tbody>${sets.map(s=>`<tr><td>${KN[s.kind]||'?'}</td><td>${esc(s.level||'')}</td><td>${s.kind==='post'?'':`제${s.no}${s.kind==='edu'?'기':'회'}`}</td><td class="num">${s.year?`${s.year}. ${s.month}.`:''}</td><td class="r" data-l="인원">${s.rows.length}</td><td class="mut wr bar" style="font-size:13px;max-width:360px;overflow-wrap:anywhere">${esc(s.file||'')}</td><td class="r rate"><button class="btn sm" data-del="${esc(setKey(s))}">빼기</button></td></tr>`).join('')}${S.plan?`<tr><td>연간 일정</td><td></td><td>${S.plan.items.length}건</td><td class="num">${S.plan.year}년</td><td class="r"></td><td class="mut wr bar" style="font-size:13px;max-width:360px;overflow-wrap:anywhere">${esc(S.plan.file||'')}</td><td class="r rate"><button class="btn sm" data-del="plan">빼기</button></td></tr>`:''}</tbody></table></div><p style="margin-top:12px"><button class="btn sm warn" data-act="clear">모두 빼기</button></p>`:'<p class="mut">아직 없습니다.</p>'}
   <p class="note">명단은 성명 · 소속 · 부서 · 계급 · 생년월일 · 응시일 · 인증번호만 읽고 전화번호는 읽지 않습니다. [저장]을 누르면 관리자 열쇠로 암호화해 저장소에 올리고, 다른 기기에서도 관리자로 들어오면 같은 화면이 보입니다. 뺀 자료도 저장소의 지난 저장 이력에는 암호화된 채 남습니다.</p></section>`;
 }
 function summaryText(){const t=D.tot,L=[];L.push(`지휘역량강화센터 현장지휘관 자격인증 현황 (${today()} 기준)`);
@@ -339,20 +345,21 @@ function summaryText(){const t=D.tot,L=[];L.push(`지휘역량강화센터 현�
 
 /* ── 자료 넣기 ── */
 let xlsxP=null;const loadXLSX=()=>xlsxP||(xlsxP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='ts/vendor/sheetjs/xlsx.full.min.js';s.onload=()=>ok(window.XLSX);s.onerror=()=>{xlsxP=null;no(new Error('엑셀 읽기 도구를 받지 못했습니다(인터넷 연결 확인)'))};document.head.appendChild(s)}));
-async function importFiles(files){if(!files.length)return;setSave('읽는 중…');const rep={add:0,rep:0,same:0,plan:0,sys:0,bad:[]};
-  const one=async(name,buf)=>{try{if(/\.json/i.test(name)||new Uint8Array(buf,0,Math.min(1,buf.byteLength))[0]===123){await ICTCSys.take(JSON.parse(new TextDecoder().decode(buf)));rep.sys++;return}
+async function importFiles(files){if(!files.length)return;setSave('읽는 중…');const rep={add:0,rep:0,same:0,plan:0,sys:0,pic:0,bad:[]};
+  const one=async(name,buf)=>{try{if(ICTCPics.is(name,buf)){if(await ICTCPics.add(name,buf))rep.pic++;else rep.same++;return}
+      if(/\.json/i.test(name)||new Uint8Array(buf,0,Math.min(1,buf.byteLength))[0]===123){await ICTCSys.take(JSON.parse(new TextDecoder().decode(buf)));rep.sys++;return}
       if(/\.hwpx$/i.test(name)){const p=await ICTCParse.parsePlan(name,buf);if(!p.items.length)return rep.bad.push(name+' (일정표를 찾지 못함)');S.plan=p;rep.plan++;return}
-      if(/\.zip$/i.test(name)){const fl=await ICTCParse.unzip(buf);for(const f of fl)if(/\.(xlsx|xls|hwpx)$/i.test(f.name))await one(f.name,f.data.buffer.slice(f.data.byteOffset,f.data.byteOffset+f.data.byteLength));return}
+      if(/\.zip$/i.test(name)){const fl=await ICTCParse.unzip(buf);for(const f of fl)if(/\.(xlsx|xls|hwpx|jpe?g|png|webp)$/i.test(f.name))await one(f.name,f.data.buffer.slice(f.data.byteOffset,f.data.byteOffset+f.data.byteLength));return}
       if(!/\.(xlsx|xls)$/i.test(name))return rep.bad.push(name+' (지원하지 않는 형식)');
       const X=await loadXLSX();const sets=ICTCParse.parseBook(X,name,buf).filter(s=>/^(edu|apply|result|post)$/.test(s.kind)&&(s.kind==='post'||(s.level&&s.no)));
       if(!sets.length)return rep.bad.push(name+' (명단을 알아보지 못함)');
       for(const s of sets){delete s.title;delete s.sheet;const k=setKey(s),i=S.sets.findIndex(x=>setKey(x)===k);if(i<0){S.sets.push(s);rep.add++}else if(JSON.stringify(S.sets[i].rows)===JSON.stringify(s.rows)&&JSON.stringify(S.sets[i].summary||null)===JSON.stringify(s.summary||null))rep.same++;else{S.sets[i]=s;rep.rep++}}
     }catch(e){rep.bad.push(name+' ('+(e&&e.message||'읽지 못함')+')')}};
-  for(const f of files)await one(f.name,await f.arrayBuffer());
-  if(rep.add||rep.rep||rep.plan||rep.sys){dirty=true;setSave('저장하지 않은 변경이 있습니다',true)}else setSave(dirty?'저장하지 않은 변경이 있습니다':'바뀐 것이 없습니다',dirty);
-  const msg=[rep.add?`새 명단 ${rep.add}개`:'',rep.rep?`바뀐 명단 ${rep.rep}개`:'',rep.same?`같은 내용 ${rep.same}개 건너뜀`:'',rep.plan?'연간 일정 1개':'',rep.sys?'훈련 시스템 안내 1개':'',rep.bad.length?`못 읽은 파일 ${rep.bad.length}개`:''].filter(Boolean).join(' · ');
+  for(const [i,f] of files.entries()){if(files.length>1)setSave(`읽는 중 ${i+1}/${files.length}…`);await one(f.name,await f.arrayBuffer())}
+  if(rep.add||rep.rep||rep.plan||rep.sys||rep.pic){dirty=true;setSave('저장하지 않은 변경이 있습니다',true)}else setSave(dirty?'저장하지 않은 변경이 있습니다':'바뀐 것이 없습니다',dirty);
+  const msg=[rep.add?`새 명단 ${rep.add}개`:'',rep.rep?`바뀐 명단 ${rep.rep}개`:'',rep.same?`같은 내용 ${rep.same}개 건너뜀`:'',rep.plan?'연간 일정 1개':'',rep.sys?'훈련 시스템 안내 1개':'',rep.pic?`사진 ${rep.pic}장`:'',rep.bad.length?`못 읽은 파일 ${rep.bad.length}개`:''].filter(Boolean).join(' · ');
   toast(msg||'읽을 수 있는 자료가 없습니다');if(rep.bad.length)banner('읽지 못한 파일: '+rep.bad.map(esc).join(' / ')+' <button class="btn sm" data-act="hide-banner">닫기</button>');
-  if(rep.sys)go('sys');else if(tab==='data'||(!rep.add&&!rep.rep&&!rep.plan))render();else go(tab==='home'||tab==='data'?'home':tab);
+  if(rep.sys)go('sys');else if(rep.pic&&!rep.add&&!rep.rep&&!rep.plan){go('data');$('#pics').scrollIntoView({block:'center'})}else if(tab==='data'||(!rep.add&&!rep.rep&&!rep.plan))render();else go(tab==='home'||tab==='data'?'home':tab);
 }
 
 /* ── 저장 · 불러오기 ── */
@@ -360,22 +367,22 @@ async function fetchPublic(){try{const r=await fetch(DATA+'?t='+Date.now(),{cach
 async function loadFile(){let f=await fetchPublic();const mine=lsget(LSS);if(mine&&mine.file&&Date.now()-mine.at<20*60000&&(!f||(mine.file.modified||'')>(f.modified||'')))f=mine.file;return f}
 async function remoteFile(){const c=TSStore.repo();let r;try{r=await fetch(`https://api.github.com/repos/${c.owner}/${c.repo}/contents/taestep/${DATA}?ref=${encodeURIComponent(c.branch)}&t=${Date.now()}`,{headers:Object.assign({Accept:'application/vnd.github.raw+json'},c.token?{Authorization:'Bearer '+c.token}:{})})}catch{throw Object.assign(new Error('인터넷 연결을 확인해 주세요'),{code:'offline'})}
   if(r.status===404)return null;if(!r.ok)throw Object.assign(new Error(r.status===401?'GitHub 토큰이 만료되었거나 틀렸습니다':'GitHub 에서 최신 내용을 읽지 못했습니다'),{code:r.status===401?'notoken':'net'});return r.json()}
-async function applyFile(f){baseRev=f?(f.modified||''):'';if(!f||!f.secret){S={sets:[],plan:null,sys:null};return}
-  const o=await TSAccess.decryptJson(f.secret);if(!o){lockedOut=true;return}S={sets:Array.isArray(o.sets)?o.sets:[],plan:o.plan||null,sys:o.sys||null}}
+async function applyFile(f){baseRev=f?(f.modified||''):'';if(!f||!f.secret){S={sets:[],plan:null,sys:null,imgs:[]};return}
+  const o=await TSAccess.decryptJson(f.secret);if(!o){lockedOut=true;return}S={sets:Array.isArray(o.sets)?o.sets:[],plan:o.plan||null,sys:o.sys||null,imgs:Array.isArray(o.imgs)?o.imgs:[]}}
 async function ensureKey(){if(TSAccess.hasKey)return;await TSAccess.setLocked(TSAccess.locked());await new Promise(r=>TSAccess.showKey(r))}
 async function saveNow(){if(!dirty||lockedOut)return;const btn=$('#saveBtn');btn.disabled=true;setSave('저장 중…');
   try{if(!TSStore.repo().token)throw Object.assign(new Error('GitHub 연결이 필요합니다'),{code:'notoken'});
     const remote=await remoteFile();
     if(remote&&(remote.modified||'')!==baseRev&&!confirm('다른 기기에서 먼저 저장한 내용이 있습니다.\n지금 화면의 내용으로 덮어쓸까요?\n\n[취소]를 누르면 저장하지 않습니다(새로 고치면 그쪽 내용을 받습니다).')){setSave('저장하지 않았습니다',true);btn.disabled=false;return}
     await ensureKey();await ICTCSys.upload();setSave('저장 중…');
-    const file={app:'taestep-ictc',v:1,modified:new Date().toISOString(),n:S.sets.length,secret:await TSAccess.encryptJson({sets:S.sets,plan:S.plan,sys:S.sys})};
+    const file={app:'taestep-ictc',v:1,modified:new Date().toISOString(),n:S.sets.length,secret:await TSAccess.encryptJson({sets:S.sets,plan:S.plan,sys:S.sys,imgs:S.imgs})};
     await TSStore.filePut(DATA,JSON.stringify(file)+'\n','ICTC BOARD 저장');
     baseRev=file.modified;const back=await remoteFile().catch(()=>null);if(!back||back.modified!==file.modified)throw new Error('올린 뒤 확인하지 못했습니다. 잠시 뒤 다시 저장해 주세요');
     lsset(LSS,{at:Date.now(),file});baseRev=file.modified;dirty=false;banner('');render();setSave('저장됨 '+new Date().toTimeString().slice(0,5)+' · 다른 기기에는 2~5분 뒤 보입니다');saveBox();
   }catch(e){btn.disabled=false;const m=e&&e.message||'잠시 후 다시 해 주세요';setSave('저장 실패: '+m,true);saveBox(m,!!e&&(e.code==='notoken'||/토큰/.test(m)))}}
 /* 저장 결과는 가운데 창으로 알린다(머리줄의 작은 글자만으로는 실패를 놓친다) */
 /* 창이 언제 것인지, 무엇이 담겼는지 보이게 한다(예전 창을 새 저장으로 잘못 보는 일을 막음) */
-function savedWhat(){const y=S.sys,L=[`교육 · 평가 자료 ${S.sets.length}개`];if(S.plan)L.push('연간 일정');if(y)L.push(`훈련 시스템 도면 ${(y.files||[]).length}개 · 그림 ${(y.pics||[]).length}장`);return L.join(' / ')}
+function savedWhat(){const y=S.sys,L=[`교육 · 평가 자료 ${S.sets.length}개`];if(S.plan)L.push('연간 일정');if(y)L.push(`훈련 시스템 도면 ${(y.files||[]).length}개 · 그림 ${(y.pics||[]).length}장`);if((S.imgs||[]).length)L.push(`사진 ${S.imgs.length}장`);return L.join(' / ')}
 function saveBox(why,tok){let d=$('#svBox');if(!d){d=document.createElement('dialog');d.id='svBox';document.body.append(d)}
   d.innerHTML=why?`<h2>저장되지 않았습니다</h2><p>${esc(why)}</p>${tok?`<ol><li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 토큰 만들기</a>를 엽니다.</li><li>Repository access 에서 <b>Only select repositories → ${esc(TSStore.repo().repo)}</b> 를 고릅니다.</li><li>Permissions 에서 <b>Contents → Read and write</b> 로 하고 만듭니다.</li><li>나온 글자를 아래에 붙여 넣습니다.</li></ol><input id="tkIn" type="text" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore aria-label="GitHub 토큰">`:''}<p class="mut">이 창을 닫아도 넣은 자료는 화면에 남아 있습니다. 새로 고치면 사라집니다.</p><div class="row"><button class="btn primary" data-act="${tok?'settoken':'resave'}">${tok?'연결하고 저장':'다시 저장'}</button><button class="btn" data-act="svclose">닫기</button></div>`
     :`<h2>저장했습니다</h2><p><b>${new Date().toTimeString().slice(0,5)} 저장</b> · ${savedWhat()}</p><p>GitHub 에 올라간 것까지 확인했습니다. 다른 기기에서는 2~5분 뒤 보입니다.</p><div class="row"><button class="btn primary" data-act="svclose">확인</button></div>`;
@@ -389,7 +396,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data
   switch(t.dataset.act){
     case 'pick':$('#pick').click();break;
     case 'more':pf.lim+=100;render();break;
-    case 'clear':if(confirm('넣은 명단과 연간 일정을 모두 뺄까요?\n[저장]을 눌러야 저장된 내용에서도 빠집니다.')){S={sets:[],plan:null,sys:S.sys};dirty=true;setSave('저장하지 않은 변경이 있습니다',true);render()}break;
+    case 'clear':if(confirm('넣은 명단과 연간 일정을 모두 뺄까요?\n[저장]을 눌러야 저장된 내용에서도 빠집니다.')){S={sets:[],plan:null,sys:S.sys,imgs:S.imgs};dirty=true;setSave('저장하지 않은 변경이 있습니다',true);render()}break;
     case 'copy':navigator.clipboard.writeText(summaryText()).then(()=>toast('현황을 복사했습니다(이름 없이 숫자만)'),()=>toast('복사하지 못했습니다'));break;
     case 'hide-banner':banner('');break;
     case 'settoken':{const v=($('#tkIn')||{}).value;if(v&&v.trim()){TSStore.setToken(v.trim());$('#svBox').close();saveNow()}else $('#tkIn').focus();break}
@@ -399,6 +406,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data
 document.addEventListener('input',e=>{if(e.target.id==='pq'){pf.q=e.target.value;pf.lim=60;const pos=e.target.selectionStart;render();const n=$('#pq');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch{}}}});
 document.addEventListener('change',e=>{if(e.target.id==='plv'){pf.lv=e.target.value;render()}else if(e.target.id==='porg'){pf.org=e.target.value;render()}else if(e.target.id==='pick'){const f=[...e.target.files];e.target.value='';importFiles(f)}});
 $('#saveBtn').onclick=()=>saveNow();
+matchMedia('(max-width:900px)').addEventListener('change',()=>{if(D&&tab==='plan')render()});
 
 async function boot(){
   await TSAccess.ready;
@@ -408,7 +416,7 @@ async function boot(){
     $('#inBtn').onclick=()=>TSAccess.askLogin(()=>location.reload());return}
   const f=await loadFile();
   if(f===undefined){$('#main').innerHTML='<section class="card empty"><h3>내용을 불러오지 못했습니다</h3><p>인터넷 연결을 확인한 뒤 새로 고쳐 주세요.</p></section>';setSave('연결 실패',true);return}
-  await applyFile(f);render();setSave(lockedOut?'열쇠가 맞지 않습니다':(S.sets.length||S.plan||S.sys?'관리자 · 자료를 넣은 뒤 [저장]':'자료를 넣어 주세요'),lockedOut);
+  await applyFile(f);render();setSave(lockedOut?'열쇠가 맞지 않습니다':(S.sets.length||S.plan||S.sys||S.imgs.length?'관리자 · 자료를 넣은 뒤 [저장]':'자료를 넣어 주세요'),lockedOut);
   let dragN=0;const hasF=e=>e.dataTransfer&&[...e.dataTransfer.types].includes('Files');
   addEventListener('dragenter',e=>{if(!hasF(e)||lockedOut)return;e.preventDefault();dragN++;$('#drop').hidden=false});
   addEventListener('dragover',e=>{if(hasF(e)&&!lockedOut)e.preventDefault()});
