@@ -7,7 +7,7 @@
  "transition": "fade",
  "from": "dpv",
  "created": "2026-11-30T10:00:00.000Z",
- "modified": "2026-12-26T05:27:25.000Z",
+ "modified": "2026-12-27T13:38:53.700Z",
  "slides": [
   {
    "id": "zib2omm0k",
@@ -554,7 +554,7 @@
      "step": 0,
      "anim": "fade",
      "dur": 0.7,
-     "delay": 1.0
+     "delay": 1
     },
     {
      "id": "aw",
@@ -724,7 +724,7 @@
      "step": 1,
      "anim": "rise",
      "dur": 0.7,
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "cD0",
@@ -759,7 +759,7 @@
      "dur": 0.95,
      "ao": [
       840,
-      345.0
+      345
      ]
     },
     {
@@ -813,7 +813,7 @@
      "dur": 0.95,
      "ao": [
       1118,
-      345.0
+      345
      ]
     },
     {
@@ -867,7 +867,7 @@
      "dur": 0.95,
      "ao": [
       1258,
-      345.0
+      345
      ]
     },
     {
@@ -921,7 +921,7 @@
      "dur": 0.95,
      "ao": [
       1398,
-      345.0
+      345
      ]
     },
     {
@@ -975,7 +975,7 @@
      "dur": 0.95,
      "ao": [
       1538,
-      345.0
+      345
      ]
     },
     {
@@ -1029,7 +1029,7 @@
      "dur": 0.95,
      "ao": [
       1678,
-      345.0
+      345
      ]
     },
     {
@@ -1083,7 +1083,7 @@
      "dur": 0.95,
      "ao": [
       1818,
-      345.0
+      345
      ]
     },
     {
@@ -1118,7 +1118,7 @@
      "dur": 0.95,
      "ao": [
       840,
-      430.0
+      430
      ]
     },
     {
@@ -1171,7 +1171,7 @@
      "dur": 0.95,
      "ao": [
       1470,
-      430.0
+      430
      ]
     },
     {
@@ -1224,7 +1224,7 @@
      "dur": 0.95,
      "ao": [
       1800,
-      430.0
+      430
      ]
     },
     {
@@ -1279,7 +1279,7 @@
      "step": 2,
      "anim": "rise",
      "dur": 0.7,
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "lR0",
@@ -1313,7 +1313,7 @@
      "dur": 0.95,
      "ao": [
       840,
-      666.0
+      666
      ]
     },
     {
@@ -1366,7 +1366,7 @@
      "dur": 0.95,
      "ao": [
       1314,
-      666.0
+      666
      ]
     },
     {
@@ -1419,7 +1419,7 @@
      "dur": 0.95,
      "ao": [
       1561,
-      666.0
+      666
      ]
     },
     {
@@ -1472,7 +1472,7 @@
      "dur": 0.95,
      "ao": [
       1808,
-      666.0
+      666
      ]
     },
     {
@@ -1494,7 +1494,7 @@
      "dur": 0.95,
      "ao": [
       840,
-      820.0
+      820
      ]
     },
     {
@@ -1552,7 +1552,7 @@
      "dur": 0.95,
      "ao": [
       1218,
-      820.0
+      820
      ]
     },
     {
@@ -1610,7 +1610,7 @@
      "dur": 0.95,
      "ao": [
       1415,
-      820.0
+      820
      ]
     },
     {
@@ -1668,7 +1668,7 @@
      "dur": 0.95,
      "ao": [
       1612,
-      820.0
+      820
      ]
     },
     {
@@ -1726,7 +1726,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      820.0
+      820
      ]
     },
     {
@@ -3064,7 +3064,7 @@
      "step": 2,
      "anim": "mask",
      "dur": 0.7,
-     "delay": 1.0,
+     "delay": 1,
      "ls": -0.03
     },
     {
@@ -3324,7 +3324,7 @@
      "ls": -0.01,
      "ao": [
       1830,
-      702.0
+      702
      ]
     },
     {
@@ -4541,7 +4541,7 @@
      "sw": 1,
      "ao": [
       110,
-      739.0
+      739
      ]
     },
     {
@@ -4563,7 +4563,7 @@
      "ls": 0.04,
      "ao": [
       110,
-      739.0
+      739
      ]
     },
     {
@@ -4584,7 +4584,7 @@
      "dur": 0.95,
      "ao": [
       110,
-      739.0
+      739
      ]
     },
     {
@@ -4603,7 +4603,7 @@
      "sw": 1,
      "ao": [
       1810,
-      739.0
+      739
      ]
     },
     {
@@ -4625,7 +4625,7 @@
      "ls": 0.04,
      "ao": [
       1810,
-      739.0
+      739
      ]
     },
     {
@@ -4646,7 +4646,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      739.0
+      739
      ]
     },
     {
@@ -6078,7 +6078,7 @@
      "ls": -0.02,
      "ao": [
       110,
-      360.0
+      360
      ]
     },
     {
@@ -6099,7 +6099,7 @@
      "dur": 0.95,
      "ao": [
       110,
-      459.0
+      459
      ]
     },
     {
@@ -6140,7 +6140,7 @@
      "ls": -0.02,
      "ao": [
       1810,
-      360.0
+      360
      ]
     },
     {
@@ -6161,7 +6161,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      459.0
+      459
      ]
     },
     {
@@ -6202,7 +6202,7 @@
      "ls": -0.02,
      "ao": [
       110,
-      630.0
+      630
      ]
     },
     {
@@ -6223,7 +6223,7 @@
      "dur": 0.95,
      "ao": [
       110,
-      729.0
+      729
      ]
     },
     {
@@ -6264,7 +6264,7 @@
      "ls": -0.02,
      "ao": [
       1810,
-      630.0
+      630
      ]
     },
     {
@@ -6285,7 +6285,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      729.0
+      729
      ]
     },
     {
@@ -7681,7 +7681,7 @@
      "dur": 0.95,
      "ao": [
       106,
-      472.0
+      472
      ]
     },
     {
@@ -7819,7 +7819,7 @@
      "sw": 1,
      "ao": [
       1240,
-      409.0
+      409
      ]
     },
     {
@@ -7888,7 +7888,7 @@
      "sw": 1,
      "ao": [
       1240,
-      233.0
+      233
      ]
     },
     {
@@ -8001,7 +8001,7 @@
      "sw": 1,
      "ao": [
       1280,
-      737.0
+      737
      ]
     },
     {
@@ -8034,7 +8034,7 @@
      "step": 3,
      "anim": "rise",
      "dur": 0.6,
-     "delay": 1.0
+     "delay": 1
     },
     {
      "id": "s10-bd2",
@@ -8100,7 +8100,7 @@
      "sw": 1,
      "ao": [
       1800,
-      967.0
+      967
      ]
     },
     {
@@ -8169,7 +8169,7 @@
      "sw": 1,
      "ao": [
       1880,
-      677.0
+      677
      ]
     },
     {
@@ -8238,7 +8238,7 @@
      "sw": 1,
      "ao": [
       110,
-      914.0
+      914
      ]
     },
     {
@@ -8253,13 +8253,13 @@
      "color": "#FFFFFF",
      "weight": 800,
      "align": "left",
-     "lh": 2.0,
+     "lh": 2,
      "step": 3,
      "anim": "swing",
      "dur": 0.95,
      "ao": [
       110,
-      914.0
+      914
      ]
     },
     {
@@ -8523,7 +8523,7 @@
      "py": 50,
      "step": 5,
      "anim": "wipe",
-     "dur": 1.0,
+     "dur": 1,
      "delay": 0
     },
     {
@@ -8684,7 +8684,7 @@
      "dur": 0.95,
      "ao": [
       320,
-      330.0
+      330
      ]
     },
     {
@@ -8754,7 +8754,7 @@
      "dur": 0.95,
      "ao": [
       320,
-      491.0
+      491
      ]
     },
     {
@@ -8807,7 +8807,7 @@
      "dur": 0.95,
      "ao": [
       320,
-      626.0
+      626
      ]
     },
     {
@@ -8848,7 +8848,7 @@
      "dur": 0.95,
      "ao": [
       650,
-      330.0
+      330
      ]
     },
     {
@@ -8918,7 +8918,7 @@
      "dur": 0.95,
      "ao": [
       650,
-      491.0
+      491
      ]
     },
     {
@@ -8971,7 +8971,7 @@
      "dur": 0.95,
      "ao": [
       650,
-      626.0
+      626
      ]
     },
     {
@@ -9012,7 +9012,7 @@
      "dur": 0.95,
      "ao": [
       1280,
-      330.0
+      330
      ]
     },
     {
@@ -9082,7 +9082,7 @@
      "dur": 0.95,
      "ao": [
       1280,
-      491.0
+      491
      ]
     },
     {
@@ -9135,7 +9135,7 @@
      "dur": 0.95,
      "ao": [
       1280,
-      626.0
+      626
      ]
     },
     {
@@ -9176,7 +9176,7 @@
      "dur": 0.95,
      "ao": [
       1610,
-      330.0
+      330
      ]
     },
     {
@@ -9246,7 +9246,7 @@
      "dur": 0.95,
      "ao": [
       1610,
-      491.0
+      491
      ]
     },
     {
@@ -9299,7 +9299,7 @@
      "dur": 0.95,
      "ao": [
       1610,
-      626.0
+      626
      ]
     },
     {
@@ -10111,7 +10111,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      754.0
+      754
      ]
     },
     {
@@ -10130,7 +10130,7 @@
      "sw": 1,
      "ao": [
       1810,
-      864.0
+      864
      ]
     },
     {
@@ -10151,7 +10151,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      864.0
+      864
      ]
     },
     {
@@ -10172,7 +10172,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      864.0
+      864
      ]
     },
     {
@@ -11400,7 +11400,7 @@
      "sw": 1,
      "ao": [
       1810,
-      322.0
+      322
      ]
     },
     {
@@ -11417,7 +11417,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      322.0
+      322
      ]
     },
     {
@@ -11438,7 +11438,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      322.0
+      322
      ]
     },
     {
@@ -11459,7 +11459,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      322.0
+      322
      ]
     },
     {
@@ -11480,7 +11480,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      322.0
+      322
      ]
     },
     {
@@ -11501,7 +11501,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      322.0
+      322
      ]
     },
     {
@@ -11522,7 +11522,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      322.0
+      322
      ]
     },
     {
@@ -11541,7 +11541,7 @@
      "sw": 1,
      "ao": [
       1810,
-      528.0
+      528
      ]
     },
     {
@@ -11558,7 +11558,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      528.0
+      528
      ]
     },
     {
@@ -11579,7 +11579,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      528.0
+      528
      ]
     },
     {
@@ -11600,7 +11600,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      528.0
+      528
      ]
     },
     {
@@ -11621,7 +11621,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      528.0
+      528
      ]
     },
     {
@@ -11642,7 +11642,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      528.0
+      528
      ]
     },
     {
@@ -11663,7 +11663,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      528.0
+      528
      ]
     },
     {
@@ -11682,7 +11682,7 @@
      "sw": 1,
      "ao": [
       1810,
-      734.0
+      734
      ]
     },
     {
@@ -11699,7 +11699,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      734.0
+      734
      ]
     },
     {
@@ -11720,7 +11720,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      734.0
+      734
      ]
     },
     {
@@ -11741,7 +11741,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      734.0
+      734
      ]
     },
     {
@@ -11762,7 +11762,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      734.0
+      734
      ]
     },
     {
@@ -11783,7 +11783,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      734.0
+      734
      ]
     },
     {
@@ -11804,7 +11804,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      734.0
+      734
      ]
     },
     {
@@ -12541,7 +12541,7 @@
      "step": 0,
      "anim": "rise",
      "dur": 0.6,
-     "delay": 1.0,
+     "delay": 1,
      "stroke": "rgba(15,23,42,0.12)",
      "sw": 1
     },
@@ -14022,7 +14022,7 @@
      "sw": 1,
      "ao": [
       110,
-      338.0
+      338
      ]
     },
     {
@@ -14039,7 +14039,7 @@
      "dur": 0.95,
      "ao": [
       110,
-      338.0
+      338
      ]
     },
     {
@@ -14060,7 +14060,7 @@
      "dur": 0.95,
      "ao": [
       110,
-      338.0
+      338
      ]
     },
     {
@@ -14081,7 +14081,7 @@
      "dur": 0.95,
      "ao": [
       110,
-      338.0
+      338
      ]
     },
     {
@@ -14102,7 +14102,7 @@
      "dur": 0.95,
      "ao": [
       110,
-      338.0
+      338
      ]
     },
     {
@@ -14123,7 +14123,7 @@
      "dur": 0.95,
      "ao": [
       110,
-      338.0
+      338
      ]
     },
     {
@@ -14243,7 +14243,7 @@
      "anim": "path",
      "path": "M 330 554 L 374 554 C 382 410 412 410 440 424 L 711 424 C 721 330 769 330 799 344 L 1066 344 C 1076 250 1124 250 1154 264 L 1421 264 C 1431 170 1479 170 1509 184 L 1730 184",
      "delay": 2.2,
-     "dur": 6.0,
+     "dur": 6,
      "ease": "linear",
      "walk": true,
      "walkHip": 53,
@@ -14641,7 +14641,7 @@
      "sw": 1,
      "ao": [
       232,
-      718.0
+      718
      ]
     },
     {
@@ -14658,7 +14658,7 @@
      "dur": 0.95,
      "ao": [
       232,
-      718.0
+      718
      ]
     },
     {
@@ -14679,7 +14679,7 @@
      "dur": 0.95,
      "ao": [
       232,
-      718.0
+      718
      ]
     },
     {
@@ -14700,7 +14700,7 @@
      "dur": 0.95,
      "ao": [
       232,
-      718.0
+      718
      ]
     },
     {
@@ -14721,7 +14721,7 @@
      "dur": 0.95,
      "ao": [
       232,
-      718.0
+      718
      ]
     },
     {
@@ -14742,7 +14742,7 @@
      "dur": 0.95,
      "ao": [
       232,
-      718.0
+      718
      ]
     },
     {
@@ -14763,7 +14763,7 @@
      "dur": 0.95,
      "ao": [
       232,
-      718.0
+      718
      ]
     },
     {
@@ -15302,7 +15302,7 @@
      "sw": 1,
      "ao": [
       1810,
-      370.0
+      370
      ]
     },
     {
@@ -15319,7 +15319,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      370.0
+      370
      ]
     },
     {
@@ -15340,7 +15340,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      370.0
+      370
      ]
     },
     {
@@ -15361,7 +15361,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      370.0
+      370
      ]
     },
     {
@@ -15382,7 +15382,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      370.0
+      370
      ]
     },
     {
@@ -15403,7 +15403,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      370.0
+      370
      ]
     },
     {
@@ -15422,7 +15422,7 @@
      "sw": 1,
      "ao": [
       1810,
-      635.0
+      635
      ]
     },
     {
@@ -15439,7 +15439,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      635.0
+      635
      ]
     },
     {
@@ -15460,7 +15460,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      635.0
+      635
      ]
     },
     {
@@ -15481,7 +15481,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      635.0
+      635
      ]
     },
     {
@@ -15502,7 +15502,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      635.0
+      635
      ]
     },
     {
@@ -15523,7 +15523,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      635.0
+      635
      ]
     },
     {
@@ -15542,7 +15542,7 @@
      "sw": 1,
      "ao": [
       1810,
-      900.0
+      900
      ]
     },
     {
@@ -15559,7 +15559,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      900.0
+      900
      ]
     },
     {
@@ -15580,7 +15580,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      900.0
+      900
      ]
     },
     {
@@ -15601,7 +15601,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      900.0
+      900
      ]
     },
     {
@@ -15622,7 +15622,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      900.0
+      900
      ]
     },
     {
@@ -15643,7 +15643,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      900.0
+      900
      ]
     },
     {
@@ -16241,7 +16241,7 @@
      "radius": 6,
      "ao": [
       134,
-      624.0
+      624
      ]
     },
     {
@@ -16278,7 +16278,7 @@
      "sw": 3,
      "ao": [
       541,
-      460.0
+      460
      ]
     },
     {
@@ -16296,7 +16296,7 @@
      "radius": 6,
      "ao": [
       541,
-      460.0
+      460
      ]
     },
     {
@@ -16317,7 +16317,7 @@
      "dur": 0.95,
      "ao": [
       541,
-      460.0
+      460
      ]
     },
     {
@@ -16334,7 +16334,7 @@
      "dur": 0.95,
      "ao": [
       1377,
-      460.0
+      460
      ]
     },
     {
@@ -16354,7 +16354,7 @@
      "radius": 6,
      "ao": [
       1377,
-      460.0
+      460
      ]
     },
     {
@@ -16375,7 +16375,7 @@
      "dur": 0.95,
      "ao": [
       1377,
-      460.0
+      460
      ]
     },
     {
@@ -16392,7 +16392,7 @@
      "dur": 0.95,
      "ao": [
       1808,
-      460.0
+      460
      ]
     },
     {
@@ -16412,7 +16412,7 @@
      "radius": 6,
      "ao": [
       1808,
-      460.0
+      460
      ]
     },
     {
@@ -16433,7 +16433,7 @@
      "dur": 0.95,
      "ao": [
       1808,
-      460.0
+      460
      ]
     },
     {
@@ -16745,7 +16745,7 @@
      "bw": 300,
      "bh": 40,
      "html": "<div style=\"position:absolute;left:0;top:0;width:300px;height:40px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:28px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.2;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:28px;box-sizing:border-box\">착륙 지연</div></div>",
-     "delay": 1.0
+     "delay": 1
     },
     {
      "id": "d21-pk",
@@ -16781,7 +16781,7 @@
      "sw": 1,
      "ao": [
       110,
-      797.0
+      797
      ]
     },
     {
@@ -16802,7 +16802,7 @@
      "dur": 0.95,
      "ao": [
       110,
-      797.0
+      797
      ]
     },
     {
@@ -16823,7 +16823,7 @@
      "dur": 0.95,
      "ao": [
       110,
-      797.0
+      797
      ]
     },
     {
@@ -16930,7 +16930,7 @@
      "sw": 1,
      "ao": [
       750,
-      797.0
+      797
      ]
     },
     {
@@ -16951,7 +16951,7 @@
      "dur": 0.95,
      "ao": [
       750,
-      797.0
+      797
      ]
     },
     {
@@ -16972,7 +16972,7 @@
      "dur": 0.95,
      "ao": [
       750,
-      797.0
+      797
      ]
     },
     {
@@ -17777,7 +17777,7 @@
      "sw": 2,
      "ao": [
       711,
-      640.0
+      640
      ]
     },
     {
@@ -17798,7 +17798,7 @@
      "dur": 0.95,
      "ao": [
       711,
-      640.0
+      640
      ]
     },
     {
@@ -17852,7 +17852,7 @@
      "step": 0,
      "anim": "fade",
      "dur": 0.6,
-     "delay": 1.0
+     "delay": 1
     },
     {
      "id": "d22-band",
@@ -19092,7 +19092,7 @@
      "color": "#334155",
      "weight": 800,
      "align": "center",
-     "lh": 2.0,
+     "lh": 2,
      "step": 0,
      "anim": "fade",
      "dur": 0.6,
@@ -19385,7 +19385,7 @@
      "color": "#334155",
      "weight": 800,
      "align": "center",
-     "lh": 2.0,
+     "lh": 2,
      "step": 0,
      "anim": "fade",
      "dur": 0.6,
@@ -19678,7 +19678,7 @@
      "color": "#334155",
      "weight": 800,
      "align": "center",
-     "lh": 2.0,
+     "lh": 2,
      "step": 0,
      "anim": "fade",
      "dur": 0.6,
@@ -20586,7 +20586,7 @@
      "color": "#334155",
      "weight": 600,
      "align": "left",
-     "lh": 4.0,
+     "lh": 4,
      "step": 1,
      "anim": "fade",
      "dur": 0.6,
@@ -20846,7 +20846,7 @@
      "color": "#FFFFFF",
      "weight": 800,
      "align": "center",
-     "lh": 2.0,
+     "lh": 2,
      "step": 0,
      "anim": "fade",
      "dur": 0.6,
@@ -21014,7 +21014,7 @@
      "color": "#FFFFFF",
      "weight": 800,
      "align": "center",
-     "lh": 2.0,
+     "lh": 2,
      "step": 0,
      "anim": "fade",
      "dur": 0.6,
@@ -21182,7 +21182,7 @@
      "color": "#FFFFFF",
      "weight": 800,
      "align": "center",
-     "lh": 2.0,
+     "lh": 2,
      "step": 0,
      "anim": "fade",
      "dur": 0.6,
@@ -21354,7 +21354,7 @@
      "color": "#F0601A",
      "weight": 800,
      "align": "center",
-     "lh": 2.0,
+     "lh": 2,
      "step": 0,
      "anim": "fade",
      "dur": 0.6,
@@ -21526,7 +21526,7 @@
      "color": "#F0601A",
      "weight": 800,
      "align": "center",
-     "lh": 2.0,
+     "lh": 2,
      "step": 0,
      "anim": "fade",
      "dur": 0.6,
@@ -23182,7 +23182,7 @@
      "color": "#0F172A",
      "weight": 800,
      "align": "left",
-     "lh": 2.0,
+     "lh": 2,
      "step": 0,
      "anim": "fade",
      "dur": 0.6,
@@ -23246,7 +23246,7 @@
      "color": "#0F172A",
      "weight": 800,
      "align": "left",
-     "lh": 2.0,
+     "lh": 2,
      "step": 0,
      "anim": "fade",
      "dur": 0.6,
@@ -23310,7 +23310,7 @@
      "color": "#0F172A",
      "weight": 800,
      "align": "left",
-     "lh": 2.0,
+     "lh": 2,
      "step": 0,
      "anim": "fade",
      "dur": 0.6,
@@ -23410,7 +23410,7 @@
      "color": "#0F172A",
      "weight": 800,
      "align": "left",
-     "lh": 2.0,
+     "lh": 2,
      "step": 0,
      "anim": "fade",
      "dur": 0.6,
@@ -23474,7 +23474,7 @@
      "color": "#0F172A",
      "weight": 800,
      "align": "left",
-     "lh": 2.0,
+     "lh": 2,
      "step": 0,
      "anim": "fade",
      "dur": 0.6,
@@ -23538,7 +23538,7 @@
      "color": "#0F172A",
      "weight": 800,
      "align": "left",
-     "lh": 2.0,
+     "lh": 2,
      "step": 0,
      "anim": "fade",
      "dur": 0.6,
@@ -23602,7 +23602,7 @@
      "color": "#0F172A",
      "weight": 800,
      "align": "left",
-     "lh": 2.0,
+     "lh": 2,
      "step": 0,
      "anim": "fade",
      "dur": 0.6,
@@ -23666,7 +23666,7 @@
      "color": "#0F172A",
      "weight": 800,
      "align": "left",
-     "lh": 2.0,
+     "lh": 2,
      "step": 0,
      "anim": "fade",
      "dur": 0.6,
@@ -23688,7 +23688,7 @@
      "step": 0,
      "anim": "fade",
      "dur": 0.6,
-     "delay": 1.0
+     "delay": 1
     },
     {
      "id": "d29-g1t5",
@@ -23702,7 +23702,7 @@
      "step": 0,
      "anim": "fade",
      "dur": 0.6,
-     "delay": 1.0
+     "delay": 1
     },
     {
      "id": "d29-g1b5",
@@ -23730,7 +23730,7 @@
      "color": "#0F172A",
      "weight": 800,
      "align": "left",
-     "lh": 2.0,
+     "lh": 2,
      "step": 0,
      "anim": "fade",
      "dur": 0.6,
@@ -24263,7 +24263,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:44px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.2;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">기체 3.8kg</div></div>",
      "ao": [
       110,
-      360.0
+      360
      ],
      "dur": 0.95
     },
@@ -24355,7 +24355,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:44px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.2;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">광학 30배 · 디지털 6배</div></div>",
      "ao": [
       110,
-      630.0
+      630
      ],
      "dur": 0.95
     },
@@ -24447,7 +24447,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:44px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.2;letter-spacing:normal;word-spacing:0px;text-align:right;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">최대 12m/s</div></div>",
      "ao": [
       1810,
-      360.0
+      360
      ],
      "dur": 0.95
     },
@@ -24539,7 +24539,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:44px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.2;letter-spacing:normal;word-spacing:0px;text-align:right;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">열화상</div></div>",
      "ao": [
       1810,
-      630.0
+      630
      ],
      "dur": 0.95
     },
@@ -24576,7 +24576,7 @@
      "ls": -0.02,
      "ao": [
       110,
-      870.0
+      870
      ]
     },
     {
@@ -24649,7 +24649,7 @@
      "ls": -0.02,
      "ao": [
       535,
-      870.0
+      870
      ]
     },
     {
@@ -24722,7 +24722,7 @@
      "ls": -0.02,
      "ao": [
       1210,
-      870.0
+      870
      ]
     },
     {
@@ -24795,7 +24795,7 @@
      "ls": -0.02,
      "ao": [
       1635,
-      870.0
+      870
      ]
     },
     {
@@ -25168,7 +25168,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:44px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.2;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">열화상 + 레이저 거리측정</div></div>",
      "ao": [
       110,
-      360.0
+      360
      ],
      "dur": 0.95
     },
@@ -25260,7 +25260,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:44px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.2;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">하이브리드 광학 23배</div></div>",
      "ao": [
       110,
-      630.0
+      630
      ],
      "dur": 0.95
     },
@@ -25352,7 +25352,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:44px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.2;letter-spacing:normal;word-spacing:0px;text-align:right;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">기체 6.3kg</div></div>",
      "ao": [
       1810,
-      360.0
+      360
      ],
      "dur": 0.95
     },
@@ -25444,7 +25444,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:44px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.2;letter-spacing:normal;word-spacing:0px;text-align:right;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">IP45 · 최대 15m/s</div></div>",
      "ao": [
       1810,
-      630.0
+      630
      ],
      "dur": 0.95
     },
@@ -25481,7 +25481,7 @@
      "ls": -0.02,
      "ao": [
       110,
-      870.0
+      870
      ]
     },
     {
@@ -25554,7 +25554,7 @@
      "ls": -0.02,
      "ao": [
       535,
-      870.0
+      870
      ]
     },
     {
@@ -25627,7 +25627,7 @@
      "ls": -0.02,
      "ao": [
       1210,
-      870.0
+      870
      ]
     },
     {
@@ -25700,7 +25700,7 @@
      "ls": -0.02,
      "ao": [
       1635,
-      870.0
+      870
      ]
     },
     {
@@ -26655,7 +26655,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:44px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.2;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">열화상 + 레이저 거리측정</div></div>",
      "ao": [
       110,
-      360.0
+      360
      ],
      "dur": 0.95
     },
@@ -26747,7 +26747,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:44px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.2;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">광학 16배 · 하이브리드 200배</div></div>",
      "ao": [
       110,
-      630.0
+      630
      ],
      "dur": 0.95
     },
@@ -26839,7 +26839,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:44px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.2;letter-spacing:normal;word-spacing:0px;text-align:right;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">IP55 · 최대 15m/s</div></div>",
      "ao": [
       1810,
-      360.0
+      360
      ],
      "dur": 0.95
     },
@@ -26931,7 +26931,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:44px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.2;letter-spacing:normal;word-spacing:0px;text-align:right;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">기체 3.7kg</div></div>",
      "ao": [
       1810,
-      630.0
+      630
      ],
      "dur": 0.95
     },
@@ -26968,7 +26968,7 @@
      "ls": -0.02,
      "ao": [
       110,
-      870.0
+      870
      ]
     },
     {
@@ -27041,7 +27041,7 @@
      "ls": -0.02,
      "ao": [
       535,
-      870.0
+      870
      ]
     },
     {
@@ -27114,7 +27114,7 @@
      "ls": -0.02,
      "ao": [
       1210,
-      870.0
+      870
      ]
     },
     {
@@ -27187,7 +27187,7 @@
      "ls": -0.02,
      "ao": [
       1645,
-      878.0
+      878
      ]
     },
     {
@@ -27560,7 +27560,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:44px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.2;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">광학 7배 · 디지털 16배</div></div>",
      "ao": [
       110,
-      360.0
+      360
      ],
      "dur": 0.95
     },
@@ -27652,7 +27652,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:44px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.2;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">열화상 + 레이저 거리측정</div></div>",
      "ao": [
       110,
-      630.0
+      630
      ],
      "dur": 0.95
     },
@@ -27744,7 +27744,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:44px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.2;letter-spacing:normal;word-spacing:0px;text-align:right;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">객체인식 · 면적계산 · 자율비행</div></div>",
      "ao": [
       1810,
-      360.0
+      360
      ],
      "dur": 0.95
     },
@@ -27836,7 +27836,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:44px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.2;letter-spacing:normal;word-spacing:0px;text-align:right;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">최대 12m/s</div></div>",
      "ao": [
       1810,
-      630.0
+      630
      ],
      "dur": 0.95
     },
@@ -27873,7 +27873,7 @@
      "ls": -0.02,
      "ao": [
       110,
-      870.0
+      870
      ]
     },
     {
@@ -27946,7 +27946,7 @@
      "ls": -0.02,
      "ao": [
       535,
-      870.0
+      870
      ]
     },
     {
@@ -28019,7 +28019,7 @@
      "ls": -0.02,
      "ao": [
       1210,
-      870.0
+      870
      ]
     },
     {
@@ -28092,7 +28092,7 @@
      "ls": -0.02,
      "ao": [
       1645,
-      878.0
+      878
      ]
     },
     {
@@ -28965,7 +28965,7 @@
      "step": 1,
      "anim": "fade",
      "dur": 0.6,
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "d36-b0",
@@ -28979,7 +28979,7 @@
      "step": 1,
      "anim": "wipe",
      "dur": 0.7,
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "d36-u0",
@@ -28993,7 +28993,7 @@
      "step": 2,
      "anim": "wipe",
      "dur": 0.7,
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "d36-v0",
@@ -29011,7 +29011,7 @@
      "step": 1,
      "anim": "fade",
      "dur": 0.6,
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "d36-c0",
@@ -29029,7 +29029,7 @@
      "step": 1,
      "anim": "fade",
      "dur": 0.6,
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "d36-w0",
@@ -29043,7 +29043,7 @@
      "color": "#FFFFFF",
      "weight": 800,
      "align": "left",
-     "lh": 2.0,
+     "lh": 2,
      "step": 2,
      "anim": "fade",
      "dur": 0.6,
@@ -29125,7 +29125,7 @@
      "color": "#FFFFFF",
      "weight": 800,
      "align": "left",
-     "lh": 2.0,
+     "lh": 2,
      "step": 2,
      "anim": "fade",
      "dur": 0.6,
@@ -29225,7 +29225,7 @@
      "color": "#FFFFFF",
      "weight": 800,
      "align": "left",
-     "lh": 2.0,
+     "lh": 2,
      "step": 2,
      "anim": "fade",
      "dur": 0.6,
@@ -29325,7 +29325,7 @@
      "color": "#FFFFFF",
      "weight": 800,
      "align": "left",
-     "lh": 2.0,
+     "lh": 2,
      "step": 2,
      "anim": "fade",
      "dur": 0.6,
@@ -29407,7 +29407,7 @@
      "color": "#FFFFFF",
      "weight": 800,
      "align": "left",
-     "lh": 2.0,
+     "lh": 2,
      "step": 2,
      "anim": "fade",
      "dur": 0.6,
@@ -29507,7 +29507,7 @@
      "color": "#FFFFFF",
      "weight": 800,
      "align": "left",
-     "lh": 2.0,
+     "lh": 2,
      "step": 2,
      "anim": "fade",
      "dur": 0.6,
@@ -29665,7 +29665,7 @@
      "step": 3,
      "anim": "fade",
      "dur": 0.7,
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "d36-pm0",
@@ -29683,7 +29683,7 @@
      "step": 3,
      "anim": "fade",
      "dur": 0.6,
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "d36-pn0",
@@ -29701,7 +29701,7 @@
      "step": 3,
      "anim": "fade",
      "dur": 0.6,
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "d36-pl1",
@@ -31194,7 +31194,7 @@
      "color": "#FFFFFF",
      "weight": 800,
      "align": "center",
-     "lh": 2.0,
+     "lh": 2,
      "step": 4,
      "anim": "fade",
      "dur": 0.5,
@@ -31227,7 +31227,7 @@
      "color": "#FFFFFF",
      "weight": 800,
      "align": "center",
-     "lh": 2.0,
+     "lh": 2,
      "step": 6,
      "anim": "fade",
      "dur": 0.5,
@@ -31245,7 +31245,7 @@
      "step": 7,
      "anim": "fade",
      "dur": 0.5,
-     "delay": 0.0,
+     "delay": 0,
      "radius": 8,
      "stroke": "rgba(15,23,42,0.12)",
      "sw": 1
@@ -31266,7 +31266,7 @@
      "step": 7,
      "anim": "fade",
      "dur": 0.5,
-     "delay": 0.0
+     "delay": 0
     },
     {
      "id": "d37-rq1",
@@ -33374,7 +33374,7 @@
      "anim": "swingr",
      "ao": [
       1810,
-      712.0
+      712
      ],
      "dur": 0.95
     },
@@ -33394,7 +33394,7 @@
      "anim": "swingr",
      "ao": [
       1810,
-      712.0
+      712
      ],
      "dur": 0.95
     },
@@ -33412,7 +33412,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      712.0
+      712
      ]
     },
     {
@@ -33434,7 +33434,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      712.0
+      712
      ]
     },
     {
@@ -33455,7 +33455,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      712.0
+      712
      ]
     },
     {
@@ -33472,7 +33472,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      712.0
+      712
      ]
     },
     {
@@ -33494,7 +33494,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      712.0
+      712
      ]
     },
     {
@@ -33515,7 +33515,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      712.0
+      712
      ]
     },
     {
@@ -33532,7 +33532,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      712.0
+      712
      ]
     },
     {
@@ -33554,7 +33554,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      712.0
+      712
      ]
     },
     {
@@ -33575,7 +33575,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      712.0
+      712
      ]
     },
     {
@@ -33856,7 +33856,7 @@
      "anim": "swing",
      "ao": [
       110,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -33874,7 +33874,7 @@
      "anim": "swing",
      "ao": [
       110,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -33894,7 +33894,7 @@
      "anim": "swing",
      "ao": [
       110,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -33913,7 +33913,7 @@
      "anim": "swing",
      "ao": [
       110,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -33933,7 +33933,7 @@
      "anim": "swing",
      "ao": [
       684,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -33951,7 +33951,7 @@
      "anim": "swing",
      "ao": [
       684,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -33971,7 +33971,7 @@
      "anim": "swing",
      "ao": [
       684,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -33990,7 +33990,7 @@
      "anim": "swing",
      "ao": [
       684,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -34010,7 +34010,7 @@
      "anim": "swingr",
      "ao": [
       1810,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -34028,7 +34028,7 @@
      "anim": "swingr",
      "ao": [
       1810,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -34048,7 +34048,7 @@
      "anim": "swingr",
      "ao": [
       1810,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -34067,7 +34067,7 @@
      "anim": "swingr",
      "ao": [
       1810,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -34337,7 +34337,7 @@
      "anim": "swingr",
      "ao": [
       1810,
-      671.0
+      671
      ],
      "dur": 0.95
     },
@@ -34357,7 +34357,7 @@
      "anim": "swingr",
      "ao": [
       1810,
-      671.0
+      671
      ],
      "dur": 0.95
     },
@@ -34400,7 +34400,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      671.0
+      671
      ]
     },
     {
@@ -34422,7 +34422,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      671.0
+      671
      ]
     },
     {
@@ -34443,7 +34443,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      671.0
+      671
      ]
     },
     {
@@ -34460,7 +34460,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      671.0
+      671
      ]
     },
     {
@@ -34482,7 +34482,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      671.0
+      671
      ]
     },
     {
@@ -34503,7 +34503,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      671.0
+      671
      ]
     },
     {
@@ -34520,7 +34520,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      671.0
+      671
      ]
     },
     {
@@ -34542,7 +34542,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      671.0
+      671
      ]
     },
     {
@@ -34563,7 +34563,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      671.0
+      671
      ]
     },
     {
@@ -34784,7 +34784,7 @@
      "color": "#FFFFFF",
      "weight": 700,
      "align": "left",
-     "lh": 2.0,
+     "lh": 2,
      "step": 1,
      "anim": "fade",
      "dur": 0.6,
@@ -34819,7 +34819,7 @@
      "color": "#FFFFFF",
      "weight": 700,
      "align": "left",
-     "lh": 2.0,
+     "lh": 2,
      "step": 1,
      "anim": "fade",
      "dur": 0.6,
@@ -34854,7 +34854,7 @@
      "color": "#FFFFFF",
      "weight": 700,
      "align": "left",
-     "lh": 2.0,
+     "lh": 2,
      "step": 2,
      "anim": "fade",
      "dur": 0.6,
@@ -34889,7 +34889,7 @@
      "color": "#FFFFFF",
      "weight": 700,
      "align": "left",
-     "lh": 2.0,
+     "lh": 2,
      "step": 2,
      "anim": "fade",
      "dur": 0.6,
@@ -34924,7 +34924,7 @@
      "color": "#FFFFFF",
      "weight": 700,
      "align": "left",
-     "lh": 2.0,
+     "lh": 2,
      "step": 3,
      "anim": "fade",
      "dur": 0.6,
@@ -35044,7 +35044,7 @@
      "color": "#FFFFFF",
      "weight": 800,
      "align": "center",
-     "lh": 2.0,
+     "lh": 2,
      "step": 1,
      "anim": "fade",
      "dur": 0.6,
@@ -35129,7 +35129,7 @@
      "color": "#FFFFFF",
      "weight": 800,
      "align": "center",
-     "lh": 2.0,
+     "lh": 2,
      "step": 2,
      "anim": "fade",
      "dur": 0.6,
@@ -35214,7 +35214,7 @@
      "color": "#FFFFFF",
      "weight": 800,
      "align": "center",
-     "lh": 2.0,
+     "lh": 2,
      "step": 3,
      "anim": "fade",
      "dur": 0.6,
@@ -35299,7 +35299,7 @@
      "color": "#FFFFFF",
      "weight": 800,
      "align": "center",
-     "lh": 2.0,
+     "lh": 2,
      "step": 4,
      "anim": "fade",
      "dur": 0.6,
@@ -35375,7 +35375,7 @@
      "dur": 0.95,
      "ao": [
       142,
-      982.0
+      982
      ]
     },
     {
@@ -35698,7 +35698,7 @@
      "anim": "swingr",
      "ao": [
       1810,
-      671.0
+      671
      ],
      "dur": 0.95
     },
@@ -35718,7 +35718,7 @@
      "anim": "swingr",
      "ao": [
       1810,
-      671.0
+      671
      ],
      "dur": 0.95
     },
@@ -35761,7 +35761,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      671.0
+      671
      ]
     },
     {
@@ -35783,7 +35783,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      671.0
+      671
      ]
     },
     {
@@ -35804,7 +35804,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      671.0
+      671
      ]
     },
     {
@@ -35821,7 +35821,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      671.0
+      671
      ]
     },
     {
@@ -35843,7 +35843,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      671.0
+      671
      ]
     },
     {
@@ -35864,7 +35864,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      671.0
+      671
      ]
     },
     {
@@ -35881,7 +35881,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      671.0
+      671
      ]
     },
     {
@@ -35903,7 +35903,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      671.0
+      671
      ]
     },
     {
@@ -35924,7 +35924,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      671.0
+      671
      ]
     },
     {
@@ -36159,7 +36159,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:288px;height:42px;color:rgb(9, 13, 20);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', sans-serif;font-size:20px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1;letter-spacing:2px;word-spacing:0px;text-align:center;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;tab-size:4;width:100%;min-height:20px;box-sizing:border-box\">AFTER — 스포트라이트</div></div>",
      "ao": [
       1278,
-      747.0
+      747
      ],
      "dur": 0.95
     },
@@ -36193,7 +36193,7 @@
      "anim": "swing",
      "ao": [
       110,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -36211,7 +36211,7 @@
      "anim": "swing",
      "ao": [
       110,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -36231,7 +36231,7 @@
      "anim": "swing",
      "ao": [
       110,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -36250,7 +36250,7 @@
      "anim": "swing",
      "ao": [
       110,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -36270,7 +36270,7 @@
      "anim": "swing",
      "ao": [
       684,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -36288,7 +36288,7 @@
      "anim": "swing",
      "ao": [
       684,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -36308,7 +36308,7 @@
      "anim": "swing",
      "ao": [
       684,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -36327,7 +36327,7 @@
      "anim": "swing",
      "ao": [
       684,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -36347,7 +36347,7 @@
      "anim": "swingr",
      "ao": [
       1810,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -36365,7 +36365,7 @@
      "anim": "swingr",
      "ao": [
       1810,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -36385,7 +36385,7 @@
      "anim": "swingr",
      "ao": [
       1810,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -36404,7 +36404,7 @@
      "anim": "swingr",
      "ao": [
       1810,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -36746,7 +36746,7 @@
      "anim": "swingr",
      "ao": [
       1810,
-      749.0
+      749
      ],
      "dur": 0.95
     },
@@ -36766,7 +36766,7 @@
      "anim": "swingr",
      "ao": [
       1810,
-      749.0
+      749
      ],
      "dur": 0.95
     },
@@ -36784,7 +36784,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      749.0
+      749
      ]
     },
     {
@@ -36806,7 +36806,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      749.0
+      749
      ]
     },
     {
@@ -36827,7 +36827,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      749.0
+      749
      ]
     },
     {
@@ -36844,7 +36844,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      749.0
+      749
      ]
     },
     {
@@ -36866,7 +36866,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      749.0
+      749
      ]
     },
     {
@@ -36887,7 +36887,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      749.0
+      749
      ]
     },
     {
@@ -36904,7 +36904,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      749.0
+      749
      ]
     },
     {
@@ -36926,7 +36926,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      749.0
+      749
      ]
     },
     {
@@ -36947,7 +36947,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      749.0
+      749
      ]
     },
     {
@@ -37213,7 +37213,7 @@
      "anim": "swingr",
      "ao": [
       1810,
-      671.0
+      671
      ],
      "dur": 0.95
     },
@@ -37233,7 +37233,7 @@
      "anim": "swingr",
      "ao": [
       1810,
-      671.0
+      671
      ],
      "dur": 0.95
     },
@@ -37276,7 +37276,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      671.0
+      671
      ]
     },
     {
@@ -37298,7 +37298,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      671.0
+      671
      ]
     },
     {
@@ -37319,7 +37319,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      671.0
+      671
      ]
     },
     {
@@ -37336,7 +37336,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      671.0
+      671
      ]
     },
     {
@@ -37358,7 +37358,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      671.0
+      671
      ]
     },
     {
@@ -37379,7 +37379,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      671.0
+      671
      ]
     },
     {
@@ -37396,7 +37396,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      671.0
+      671
      ]
     },
     {
@@ -37418,7 +37418,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      671.0
+      671
      ]
     },
     {
@@ -37439,7 +37439,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      671.0
+      671
      ]
     },
     {
@@ -37730,7 +37730,7 @@
      "anim": "swingr",
      "ao": [
       1810,
-      711.0
+      711
      ],
      "dur": 0.95
     },
@@ -37750,7 +37750,7 @@
      "anim": "swingr",
      "ao": [
       1810,
-      711.0
+      711
      ],
      "dur": 0.95
     },
@@ -37793,7 +37793,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      711.0
+      711
      ]
     },
     {
@@ -37815,7 +37815,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      711.0
+      711
      ]
     },
     {
@@ -37836,7 +37836,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      711.0
+      711
      ]
     },
     {
@@ -37853,7 +37853,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      711.0
+      711
      ]
     },
     {
@@ -37875,7 +37875,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      711.0
+      711
      ]
     },
     {
@@ -37896,7 +37896,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      711.0
+      711
      ]
     },
     {
@@ -37913,7 +37913,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      711.0
+      711
      ]
     },
     {
@@ -37935,7 +37935,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      711.0
+      711
      ]
     },
     {
@@ -37956,7 +37956,7 @@
      "dur": 0.95,
      "ao": [
       1810,
-      711.0
+      711
      ]
     },
     {
@@ -38209,7 +38209,7 @@
      "anim": "swing",
      "ao": [
       110,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -38227,7 +38227,7 @@
      "anim": "swing",
      "ao": [
       110,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -38247,7 +38247,7 @@
      "anim": "swing",
      "ao": [
       110,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -38266,7 +38266,7 @@
      "anim": "swing",
      "ao": [
       110,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -38286,7 +38286,7 @@
      "anim": "swing",
      "ao": [
       684,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -38304,7 +38304,7 @@
      "anim": "swing",
      "ao": [
       684,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -38324,7 +38324,7 @@
      "anim": "swing",
      "ao": [
       684,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -38343,7 +38343,7 @@
      "anim": "swing",
      "ao": [
       684,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -38363,7 +38363,7 @@
      "anim": "swingr",
      "ao": [
       1810,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -38381,7 +38381,7 @@
      "anim": "swingr",
      "ao": [
       1810,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -38401,7 +38401,7 @@
      "anim": "swingr",
      "ao": [
       1810,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -38420,7 +38420,7 @@
      "anim": "swingr",
      "ao": [
       1810,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -38677,7 +38677,7 @@
      "anim": "swing",
      "ao": [
       110,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -38695,7 +38695,7 @@
      "anim": "swing",
      "ao": [
       110,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -38715,7 +38715,7 @@
      "anim": "swing",
      "ao": [
       110,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -38734,7 +38734,7 @@
      "anim": "swing",
      "ao": [
       110,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -38754,7 +38754,7 @@
      "anim": "swing",
      "ao": [
       684,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -38772,7 +38772,7 @@
      "anim": "swing",
      "ao": [
       684,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -38792,7 +38792,7 @@
      "anim": "swing",
      "ao": [
       684,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -38811,7 +38811,7 @@
      "anim": "swing",
      "ao": [
       684,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -38831,7 +38831,7 @@
      "anim": "swingr",
      "ao": [
       1810,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -38849,7 +38849,7 @@
      "anim": "swingr",
      "ao": [
       1810,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -38869,7 +38869,7 @@
      "anim": "swingr",
      "ao": [
       1810,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -38888,7 +38888,7 @@
      "anim": "swingr",
      "ao": [
       1810,
-      846.0
+      846
      ],
      "dur": 0.95
     },
@@ -39201,7 +39201,7 @@
      "anim": "swingr",
      "ao": [
       1810,
-      675.0
+      675
      ],
      "dur": 0.95
     },
@@ -39221,7 +39221,7 @@
      "anim": "swingr",
      "ao": [
       1810,
-      675.0
+      675
      ],
      "dur": 0.95
     },
@@ -39240,7 +39240,7 @@
      "anim": "swingr",
      "ao": [
       1810,
-      675.0
+      675
      ],
      "dur": 0.95
     },
@@ -40103,7 +40103,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:460px;height:112px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"460\" height=\"112\" viewBox=\"0 0 460 112\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"1\" y=\"1\" width=\"458\" height=\"110\" rx=\"14\" fill=\"#090D14\" stroke=\"#3FD3F2\" stroke-width=\"2\" style=\"fill:rgb(9, 13, 20);stroke:rgb(63, 211, 242);stroke-width:2px;width:458px;height:110px;box-sizing:border-box\"/></svg></div>",
      "ao": [
       730,
-      292.0
+      292
      ],
      "dur": 0.95
     },
@@ -40122,7 +40122,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:60px;height:40px;color:rgb(63, 211, 242);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', sans-serif;font-size:34px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;tab-size:4;width:100%;min-height:34px;box-sizing:border-box\">1</div></div>",
      "ao": [
       730,
-      292.0
+      292
      ],
      "dur": 0.95
     },
@@ -40141,7 +40141,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:40px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:30px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.2;letter-spacing:-0.5px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:30px;box-sizing:border-box\">시야 확보</div></div>",
      "ao": [
       730,
-      292.0
+      292
      ],
      "dur": 0.95
     },
@@ -40160,7 +40160,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:48px;color:rgb(195, 205, 218);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:19px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:19px;box-sizing:border-box\">드론 기체의 시야 확보 가능 여부</div></div>",
      "ao": [
       730,
-      292.0
+      292
      ],
      "dur": 0.95
     },
@@ -40224,7 +40224,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:460px;height:112px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"460\" height=\"112\" viewBox=\"0 0 460 112\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"1\" y=\"1\" width=\"458\" height=\"110\" rx=\"14\" fill=\"#090D14\" stroke=\"#3FD3F2\" stroke-width=\"2\" style=\"fill:rgb(9, 13, 20);stroke:rgb(63, 211, 242);stroke-width:2px;width:458px;height:110px;box-sizing:border-box\"/></svg></div>",
      "ao": [
       1810,
-      292.0
+      292
      ],
      "dur": 0.95
     },
@@ -40243,7 +40243,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:60px;height:40px;color:rgb(63, 211, 242);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', sans-serif;font-size:34px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;tab-size:4;width:100%;min-height:34px;box-sizing:border-box\">2</div></div>",
      "ao": [
       1810,
-      292.0
+      292
      ],
      "dur": 0.95
     },
@@ -40262,7 +40262,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:40px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:30px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.2;letter-spacing:-0.5px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:30px;box-sizing:border-box\">거리 적절성</div></div>",
      "ao": [
       1810,
-      292.0
+      292
      ],
      "dur": 0.95
     },
@@ -40281,7 +40281,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:48px;color:rgb(195, 205, 218);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:19px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:19px;box-sizing:border-box\">화재현장과 이륙장소의 거리 적절 여부</div></div>",
      "ao": [
       1810,
-      292.0
+      292
      ],
      "dur": 0.95
     },
@@ -40345,7 +40345,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:460px;height:112px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"460\" height=\"112\" viewBox=\"0 0 460 112\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"1\" y=\"1\" width=\"458\" height=\"110\" rx=\"14\" fill=\"#090D14\" stroke=\"#FF3B3B\" stroke-width=\"2\" style=\"fill:rgb(9, 13, 20);stroke:rgb(255, 59, 59);stroke-width:2px;width:458px;height:110px;box-sizing:border-box\"/></svg></div>",
      "ao": [
       220,
-      292.0
+      292
      ],
      "dur": 0.95
     },
@@ -40364,7 +40364,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:60px;height:40px;color:rgb(255, 59, 59);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', sans-serif;font-size:34px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;tab-size:4;width:100%;min-height:34px;box-sizing:border-box\">3</div></div>",
      "ao": [
       220,
-      292.0
+      292
      ],
      "dur": 0.95
     },
@@ -40383,7 +40383,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:40px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:30px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.2;letter-spacing:-0.5px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:30px;box-sizing:border-box\">지자계 오류</div></div>",
      "ao": [
       220,
-      292.0
+      292
      ],
      "dur": 0.95
     },
@@ -40402,7 +40402,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:48px;color:rgb(195, 205, 218);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:19px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:19px;box-sizing:border-box\">철구조물 · 고압선 → 지자계 센서 오류</div></div>",
      "ao": [
       220,
-      292.0
+      292
      ],
      "dur": 0.95
     },
@@ -40539,7 +40539,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:460px;height:112px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"460\" height=\"112\" viewBox=\"0 0 460 112\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"1\" y=\"1\" width=\"458\" height=\"110\" rx=\"14\" fill=\"#090D14\" stroke=\"#FF6A13\" stroke-width=\"2\" style=\"fill:rgb(9, 13, 20);stroke:rgb(255, 106, 19);stroke-width:2px;width:458px;height:110px;box-sizing:border-box\"/></svg></div>",
      "ao": [
       1810,
-      856.0
+      856
      ],
      "dur": 0.95
     },
@@ -40558,7 +40558,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:60px;height:40px;color:rgb(255, 106, 19);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', sans-serif;font-size:34px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;tab-size:4;width:100%;min-height:34px;box-sizing:border-box\">4</div></div>",
      "ao": [
       1810,
-      856.0
+      856
      ],
      "dur": 0.95
     },
@@ -40577,7 +40577,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:40px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:30px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.2;letter-spacing:-0.5px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:30px;box-sizing:border-box\">안전지대 설정</div></div>",
      "ao": [
       1810,
-      856.0
+      856
      ],
      "dur": 0.95
     },
@@ -40596,7 +40596,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:48px;color:rgb(195, 205, 218);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:19px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:19px;box-sizing:border-box\">원활한 통제 — 안전지대 최소 5m</div></div>",
      "ao": [
       1810,
-      856.0
+      856
      ],
      "dur": 0.95
     },
@@ -40690,7 +40690,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:460px;height:112px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"460\" height=\"112\" viewBox=\"0 0 460 112\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"1\" y=\"1\" width=\"458\" height=\"110\" rx=\"14\" fill=\"#090D14\" stroke=\"#FF3B3B\" stroke-width=\"2\" style=\"fill:rgb(9, 13, 20);stroke:rgb(255, 59, 59);stroke-width:2px;width:458px;height:110px;box-sizing:border-box\"/></svg></div>",
      "ao": [
       110,
-      656.0
+      656
      ],
      "dur": 0.95
     },
@@ -40709,7 +40709,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:60px;height:40px;color:rgb(255, 59, 59);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', sans-serif;font-size:34px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;tab-size:4;width:100%;min-height:34px;box-sizing:border-box\">5</div></div>",
      "ao": [
       110,
-      656.0
+      656
      ],
      "dur": 0.95
     },
@@ -40728,7 +40728,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:40px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:30px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.2;letter-spacing:-0.5px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:30px;box-sizing:border-box\">수직 장애물</div></div>",
      "ao": [
       110,
-      656.0
+      656
      ],
      "dur": 0.95
     },
@@ -40747,7 +40747,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:48px;color:rgb(195, 205, 218);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:19px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:19px;box-sizing:border-box\">이륙장소 수직 상공 장애물 여부</div></div>",
      "ao": [
       110,
-      656.0
+      656
      ],
      "dur": 0.95
     },
@@ -41149,7 +41149,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:644px;height:84px;color:rgb(37, 47, 60);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:21px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.42;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:21px;box-sizing:border-box\">비행 중 기체 추락 또는 근접 비행으로 인체 접촉</div></div>",
      "ao": [
       246,
-      618.0
+      618
      ],
      "dur": 0.95
     },
@@ -41196,7 +41196,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:644px;height:84px;color:rgb(37, 47, 60);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:21px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.42;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:21px;box-sizing:border-box\"><b style=\"color:rgb(255, 70, 70);font-weight:800;box-sizing:border-box\">안전거리 미확보</b> · 주변 통제 미흡 · 조종자 주의 부족</div></div>",
      "ao": [
       246,
-      710.0
+      710
      ],
      "dur": 0.95
     },
@@ -41243,7 +41243,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:644px;height:84px;color:rgb(37, 47, 60);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:21px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.42;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:21px;box-sizing:border-box\">회전 중인 프로펠러에 <b style=\"color:rgb(0, 0, 0);font-weight:800;box-sizing:border-box\">손가락 · 팔 · 얼굴</b> 부위 접촉</div></div>",
      "ao": [
       246,
-      802.0
+      802
      ],
      "dur": 0.95
     },
@@ -41449,7 +41449,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:410px;height:92px;color:rgb(37, 47, 60);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">이착륙 구역 안전거리 확보<br style=\"box-sizing:border-box\"><b style=\"font-weight:800;box-sizing:border-box\">접근 통제 철저</b></div></div>",
      "ao": [
       1301,
-      964.0
+      964
      ],
      "dur": 0.95
     },
@@ -41482,7 +41482,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:410px;height:92px;color:rgb(37, 47, 60);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">현장 주변 인원 보호<br style=\"box-sizing:border-box\"><b style=\"font-weight:800;box-sizing:border-box\">비상정지 절차 숙지</b></div></div>",
      "ao": [
       1796,
-      964.0
+      964
      ],
      "dur": 0.95
     },
@@ -41825,7 +41825,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:644px;height:80px;color:rgb(37, 47, 60);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:21px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.42;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:21px;box-sizing:border-box\">무인 헬기를 이용한 방제 작업 중</div></div>",
      "ao": [
       246,
-      616.0
+      616
      ],
      "dur": 0.95
     },
@@ -41872,7 +41872,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:644px;height:110px;color:rgb(37, 47, 60);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:21px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.42;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:21px;box-sizing:border-box\">이륙 전 <b style=\"color:rgb(255, 70, 70);font-weight:800;box-sizing:border-box\">피치 트림 스위치 3단계 상향</b> 설정을 인지 못함 (GPS 비활성)<br style=\"box-sizing:border-box\">훈련 부족 · 안전거리 미준수 · 점검 절차 미흡 — 복합 요인</div></div>",
      "ao": [
       246,
-      719.0
+      719
      ],
      "dur": 0.95
     },
@@ -41919,7 +41919,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:644px;height:80px;color:rgb(37, 47, 60);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:21px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.42;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:21px;box-sizing:border-box\">이륙하자마자 <b style=\"color:rgb(0, 0, 0);font-weight:800;box-sizing:border-box\">비정상적으로 뒤로 상승</b> — 제어 불능, 조종자 충돌 사망</div></div>",
      "ao": [
       246,
-      822.0
+      822
      ],
      "dur": 0.95
     },
@@ -42138,7 +42138,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:410px;height:92px;color:rgb(37, 47, 60);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">이륙 시 안전거리 확보 및<br style=\"box-sizing:border-box\"><b style=\"font-weight:800;box-sizing:border-box\">비행 전 주변 통제 철저</b></div></div>",
      "ao": [
       1301,
-      964.0
+      964
      ],
      "dur": 0.95
     },
@@ -42171,7 +42171,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:410px;height:92px;color:rgb(37, 47, 60);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">조종자 숙련도 향상 · 교육 강화<br style=\"box-sizing:border-box\"><b style=\"font-weight:800;box-sizing:border-box\">비행 전 점검 절차 준수</b></div></div>",
      "ao": [
       1796,
-      964.0
+      964
      ],
      "dur": 0.95
     },
@@ -42514,7 +42514,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:644px;height:84px;color:rgb(37, 47, 60);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:21px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.42;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:21px;box-sizing:border-box\">'한국 과자 축제' — 드론으로 사탕 떨어뜨리기 행사 중</div></div>",
      "ao": [
       246,
-      618.0
+      618
      ],
      "dur": 0.95
     },
@@ -42561,7 +42561,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:644px;height:84px;color:rgb(37, 47, 60);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:21px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.42;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:21px;box-sizing:border-box\"><b style=\"color:rgb(255, 70, 70);font-weight:800;box-sizing:border-box\">조종 불능</b> 발생 · 조종자 준수사항 위반 · 안전관리 소홀</div></div>",
      "ao": [
       246,
-      710.0
+      710
      ],
      "dur": 0.95
     },
@@ -42608,7 +42608,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:644px;height:84px;color:rgb(37, 47, 60);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:21px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.42;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:21px;box-sizing:border-box\">아이와 학부모 머리 위로 추락 — <b style=\"color:rgb(0, 0, 0);font-weight:800;box-sizing:border-box\">어린이 4명 · 어른 2명 중경상</b></div></div>",
      "ao": [
       246,
-      802.0
+      802
      ],
      "dur": 0.95
     },
@@ -42819,7 +42819,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:410px;height:92px;color:rgb(37, 47, 60);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">행사장 주변 통제구역 설정 및<br style=\"box-sizing:border-box\"><b style=\"font-weight:800;box-sizing:border-box\">비행 전 안전거리 확보 필수</b></div></div>",
      "ao": [
       1301,
-      964.0
+      964
      ],
      "dur": 0.95
     },
@@ -42852,7 +42852,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:410px;height:92px;color:rgb(37, 47, 60);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">조종자 준수사항 철저 준수 및<br style=\"box-sizing:border-box\"><b style=\"font-weight:800;box-sizing:border-box\">안전관리 체계 강화</b></div></div>",
      "ao": [
       1796,
-      964.0
+      964
      ],
      "dur": 0.95
     },
@@ -43195,7 +43195,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:644px;height:84px;color:rgb(37, 47, 60);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:21px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.42;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:21px;box-sizing:border-box\">2차 비행 중 <b style=\"color:rgb(0, 0, 0);font-weight:800;box-sizing:border-box\">배터리 교체를 위해 하강</b></div></div>",
      "ao": [
       246,
-      618.0
+      618
      ],
      "dur": 0.95
     },
@@ -43242,7 +43242,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:644px;height:84px;color:rgb(37, 47, 60);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:21px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.42;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:21px;box-sizing:border-box\">어두운 환경 + 차량 조명 · 경광등 → <b style=\"color:rgb(255, 70, 70);font-weight:800;box-sizing:border-box\">0.3mm 조가선</b>을 발견하지 못함</div></div>",
      "ao": [
       246,
-      710.0
+      710
      ],
      "dur": 0.95
     },
@@ -43289,7 +43289,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:644px;height:84px;color:rgb(37, 47, 60);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:21px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.42;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:21px;box-sizing:border-box\">조가선에 충돌 · 추락 — 기체 일체 · 배터리 2점 · 스피커 · 짐벌 카메라 파손</div></div>",
      "ao": [
       246,
-      802.0
+      802
      ],
      "dur": 0.95
     },
@@ -43508,7 +43508,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:410px;height:92px;color:rgb(37, 47, 60);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">이착륙 경로 상 장애물<br style=\"box-sizing:border-box\"><b style=\"font-weight:800;box-sizing:border-box\">점검 절차 강화 필요</b></div></div>",
      "ao": [
       1301,
-      964.0
+      964
      ],
      "dur": 0.95
     },
@@ -43541,7 +43541,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:410px;height:92px;color:rgb(37, 47, 60);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">작전 전 주변 시야 확보 및<br style=\"box-sizing:border-box\"><b style=\"font-weight:800;box-sizing:border-box\">안전 관리 철저</b></div></div>",
      "ao": [
       1796,
-      964.0
+      964
      ],
      "dur": 0.95
     },
@@ -43841,7 +43841,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:430px;height:252px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"430\" height=\"252\" viewBox=\"0 0 430 252\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0.5\" y=\"0.5\" width=\"429\" height=\"251\" rx=\"14\" fill=\"#111824\" stroke=\"#253246\" stroke-width=\"1\" style=\"fill:rgb(219, 226, 238);stroke:rgb(185, 198, 218);width:429px;height:251px;box-sizing:border-box\"/></svg></div>",
      "ao": [
       1810,
-      522.0
+      522
      ],
      "dur": 0.95
     },
@@ -43860,7 +43860,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:382px;height:26px;color:rgb(255, 106, 19);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:3px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:16px;box-sizing:border-box\">실제 사례 · '24. 10. 25.</div></div>",
      "ao": [
       1810,
-      522.0
+      522
      ],
      "dur": 0.95
     },
@@ -43879,7 +43879,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:382px;height:190px;color:rgb(37, 47, 60);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:20px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.5;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:20px;box-sizing:border-box\">화재진압 소방헬기가 방수 후 이탈하던 중 <b style=\"color:rgb(0, 0, 0);font-weight:800;box-sizing:border-box\">전방 약 20m</b>에서 헬기보다 높은 고도의 드론 발견 → <b style=\"color:rgb(0, 0, 0);font-weight:800;box-sizing:border-box\">드론 아래로 회피</b><br style=\"box-sizing:border-box\"><span style=\"color:rgb(71, 84, 101);box-sizing:border-box\">(고도 150m · 충돌 위험상황)</span></div></div>",
      "ao": [
       1810,
-      522.0
+      522
      ],
      "dur": 0.95
     },
@@ -43898,7 +43898,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:430px;height:246px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"430\" height=\"246\" viewBox=\"0 0 430 246\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"1\" y=\"1\" width=\"428\" height=\"244\" rx=\"14\" fill=\"#1C1012\" stroke=\"#FF4646\" stroke-width=\"2\" style=\"fill:rgb(239, 227, 229);stroke:rgb(255, 70, 70);stroke-width:2px;width:428px;height:244px;box-sizing:border-box\"/></svg></div>",
      "ao": [
       1810,
-      787.0
+      787
      ],
      "dur": 0.95
     },
@@ -43917,7 +43917,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:382px;height:26px;color:rgb(255, 70, 70);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:3px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:16px;box-sizing:border-box\">원칙</div></div>",
      "ao": [
       1810,
-      787.0
+      787
      ],
      "dur": 0.95
     },
@@ -43936,7 +43936,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:382px;height:110px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:30px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.25;letter-spacing:-0.5px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:30px;box-sizing:border-box\">헬기 동원 시<br style=\"box-sizing:border-box\">소방 드론<br style=\"box-sizing:border-box\"><span style=\"color:rgb(255, 70, 70);box-sizing:border-box\">재난현장 비행 금지</span></div></div>",
      "ao": [
       1810,
-      787.0
+      787
      ],
      "dur": 0.95
     },
@@ -43955,7 +43955,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:382px;height:50px;color:rgb(71, 84, 101);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:15px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:15px;box-sizing:border-box\">「소방헬기↔드론 충돌 위험상황」<br style=\"box-sizing:border-box\">재발방지 대책</div></div>",
      "ao": [
       1810,
-      787.0
+      787
      ],
      "dur": 0.95
     },
@@ -44198,7 +44198,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:430px;height:392px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"430\" height=\"392\" viewBox=\"0 0 430 392\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0.5\" y=\"0.5\" width=\"429\" height=\"391\" rx=\"14\" fill=\"#111824\" stroke=\"#253246\" stroke-width=\"1\" style=\"fill:rgb(219, 226, 238);stroke:rgb(185, 198, 218);width:429px;height:391px;box-sizing:border-box\"/></svg></div>",
      "ao": [
       1810,
-      542.0
+      542
      ],
      "dur": 0.95
     },
@@ -44217,7 +44217,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:382px;height:26px;color:rgb(255, 106, 19);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:3px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:16px;box-sizing:border-box\">역할별 조치 · 재발방지 대책</div></div>",
      "ao": [
       1810,
-      542.0
+      542
      ],
      "dur": 0.95
     },
@@ -44236,7 +44236,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:382px;height:28px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:20px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:20px;box-sizing:border-box\">현장지휘관</div></div>",
      "ao": [
       1810,
-      542.0
+      542
      ],
      "dur": 0.95
     },
@@ -44255,7 +44255,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:382px;height:52px;color:rgb(37, 47, 60);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:17px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:17px;box-sizing:border-box\">드론 비행 통제 · 헬기 투입계획 실시간 공유</div></div>",
      "ao": [
       1810,
-      542.0
+      542
      ],
      "dur": 0.95
     },
@@ -44274,7 +44274,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:382px;height:28px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:20px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:20px;box-sizing:border-box\">드론 운용자</div></div>",
      "ao": [
       1810,
-      542.0
+      542
      ],
      "dur": 0.95
     },
@@ -44293,7 +44293,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:382px;height:52px;color:rgb(37, 47, 60);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:17px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:17px;box-sizing:border-box\">헬기 투입 정보 확인 시 <b style=\"color:rgb(255, 106, 19);font-weight:800;box-sizing:border-box\">즉시 철수</b></div></div>",
      "ao": [
       1810,
-      542.0
+      542
      ],
      "dur": 0.95
     },
@@ -44312,7 +44312,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:382px;height:28px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:20px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:20px;box-sizing:border-box\">헬기 조종사</div></div>",
      "ao": [
       1810,
-      542.0
+      542
      ],
      "dur": 0.95
     },
@@ -44331,7 +44331,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:382px;height:52px;color:rgb(37, 47, 60);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:17px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:17px;box-sizing:border-box\">임무 전 드론 투입 여부 확인 · 철수 요청(→상황실)</div></div>",
      "ao": [
       1810,
-      542.0
+      542
      ],
      "dur": 0.95
     },
@@ -44350,7 +44350,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:382px;height:28px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:20px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:20px;box-sizing:border-box\">종합상황실</div></div>",
      "ao": [
       1810,
-      542.0
+      542
      ],
      "dur": 0.95
     },
@@ -44369,7 +44369,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:382px;height:52px;color:rgb(37, 47, 60);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:17px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:17px;box-sizing:border-box\">헬기 · 드론 투입계획 실시간 전파 · 공유</div></div>",
      "ao": [
       1810,
-      542.0
+      542
      ],
      "dur": 0.95
     },
@@ -44388,7 +44388,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:430px;height:156px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"430\" height=\"156\" viewBox=\"0 0 430 156\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"1\" y=\"1\" width=\"428\" height=\"154\" rx=\"14\" fill=\"#1C1012\" stroke=\"#FF4646\" stroke-width=\"2\" style=\"fill:rgb(239, 227, 229);stroke:rgb(255, 70, 70);stroke-width:2px;width:428px;height:154px;box-sizing:border-box\"/></svg></div>",
      "ao": [
       1810,
-      832.0
+      832
      ],
      "dur": 0.95
     },
@@ -44407,7 +44407,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:382px;height:26px;color:rgb(255, 70, 70);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:3px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:16px;box-sizing:border-box\">산불현장 · 산림청</div></div>",
      "ao": [
       1810,
-      832.0
+      832
      ],
      "dur": 0.95
     },
@@ -44426,7 +44426,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:382px;height:100px;color:rgb(37, 47, 60);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:19px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.45;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:19px;box-sizing:border-box\">진화헬기 운항 시 <b style=\"color:rgb(0, 0, 0);font-weight:800;box-sizing:border-box\">드론 운용 금지</b><br style=\"box-sizing:border-box\"><span style=\"color:rgb(71, 84, 101);box-sizing:border-box\">미운항 시 산불현장통합지휘본부 승인 후 운용</span></div></div>",
      "ao": [
       1810,
-      832.0
+      832
      ],
      "dur": 0.95
     },
@@ -44664,7 +44664,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:700px;height:200px;color:rgb(255, 106, 19);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:180px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.05;letter-spacing:-6px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:180px;box-sizing:border-box\">80<span style=\"font-size:90px;box-sizing:border-box\">%</span></div></div>",
      "ao": [
       104,
-      352.0
+      352
      ],
      "dur": 0.95
     },
@@ -44683,7 +44683,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:840px;height:40px;color:rgb(195, 205, 218);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:22px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.5;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:22px;box-sizing:border-box\"><b style=\"color:rgb(255, 255, 255);font-weight:800;box-sizing:border-box\">헬기</b>가 맡고 있습니다 — 드론 출몰도 늘어 공역 내 <b style=\"color:rgb(255, 255, 255);font-weight:800;box-sizing:border-box\">공중충돌 위험</b> 증가</div></div>",
      "ao": [
       112,
-      466.0
+      466
      ],
      "dur": 0.95
     },
@@ -45193,7 +45193,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:640px;height:640px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"640\" height=\"640\" viewBox=\"0 0 640 640\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"1\" y=\"1\" width=\"638\" height=\"638\" rx=\"18\" fill=\"#1C1012\" stroke=\"#FF4646\" stroke-width=\"2\" style=\"fill:rgb(239, 227, 229);stroke:rgb(255, 70, 70);stroke-width:2px;width:638px;height:638px;box-sizing:border-box\"/></svg></div>",
      "ao": [
       110,
-      570.0
+      570
      ],
      "dur": 0.95
     },
@@ -45212,7 +45212,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:230px;height:44px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"230\" height=\"44\" viewBox=\"0 0 230 44\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"230\" height=\"44\" rx=\"22\" fill=\"#FF4646\" stroke=\"none\" style=\"fill:rgb(255, 70, 70);width:230px;height:44px;box-sizing:border-box\"/></svg><div style=\"color:rgb(235, 239, 246);font-size:20px;font-weight:700;line-height:1.3;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:flex;position:absolute;left:0px;top:0px;right:0px;bottom:0px;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:20px;box-sizing:border-box\">진화헬기 운항 시</div></div></div>",
      "ao": [
       110,
-      570.0
+      570
      ],
      "dur": 0.95
     },
@@ -45231,7 +45231,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:580px;height:64px;color:rgb(255, 70, 70);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:64px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:64px;box-sizing:border-box\">✕</div></div>",
      "ao": [
       110,
-      570.0
+      570
      ],
      "dur": 0.95
     },
@@ -45250,7 +45250,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:580px;height:180px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:72px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.15;letter-spacing:-2px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:72px;box-sizing:border-box\">드론 운용<br style=\"box-sizing:border-box\">절대 금지</div></div>",
      "ao": [
       110,
-      570.0
+      570
      ],
      "dur": 0.95
     },
@@ -45269,7 +45269,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:560px;height:90px;color:rgb(37, 47, 60);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.5;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">산불현장 공역 안에 <b style=\"color:rgb(0, 0, 0);font-weight:800;box-sizing:border-box\">진화헬기가 운항 중</b>이면 어떤 임무라도 드론은 뜨지 않는다</div></div>",
      "ao": [
       110,
-      570.0
+      570
      ],
      "dur": 0.95
     },
@@ -45288,7 +45288,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:640px;height:640px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"640\" height=\"640\" viewBox=\"0 0 640 640\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"1\" y=\"1\" width=\"638\" height=\"638\" rx=\"18\" fill=\"#111824\" stroke=\"#3FD3F2\" stroke-width=\"2\" style=\"fill:rgb(219, 226, 238);stroke:rgb(63, 211, 242);stroke-width:2px;width:638px;height:638px;box-sizing:border-box\"/></svg></div>",
      "ao": [
       1420,
-      570.0
+      570
      ],
      "dur": 0.95
     },
@@ -45307,7 +45307,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:250px;height:44px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"250\" height=\"44\" viewBox=\"0 0 250 44\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"250\" height=\"44\" rx=\"22\" fill=\"#3FD3F2\" stroke=\"none\" style=\"fill:rgb(63, 211, 242);width:250px;height:44px;box-sizing:border-box\"/></svg><div style=\"color:rgb(235, 239, 246);font-size:20px;font-weight:700;line-height:1.3;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:flex;position:absolute;left:0px;top:0px;right:0px;bottom:0px;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:20px;box-sizing:border-box\">진화헬기 미운항 시</div></div></div>",
      "ao": [
       1420,
-      570.0
+      570
      ],
      "dur": 0.95
     },
@@ -45326,7 +45326,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:580px;height:64px;color:rgb(63, 211, 242);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:64px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:64px;box-sizing:border-box\">✓</div></div>",
      "ao": [
       1420,
-      570.0
+      570
      ],
      "dur": 0.95
     },
@@ -45345,7 +45345,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:580px;height:90px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:72px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.15;letter-spacing:-2px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:72px;box-sizing:border-box\">운용 가능</div></div>",
      "ao": [
       1420,
-      570.0
+      570
      ],
      "dur": 0.95
     },
@@ -45364,7 +45364,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:120px;height:30px;color:rgb(63, 211, 242);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:19px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:19px;box-sizing:border-box\">주간</div></div>",
      "ao": [
       1420,
-      570.0
+      570
      ],
      "dur": 0.95
     },
@@ -45383,7 +45383,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:460px;height:60px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:21px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:21px;box-sizing:border-box\">산불피해지 조사 · 감시</div></div>",
      "ao": [
       1420,
-      570.0
+      570
      ],
      "dur": 0.95
     },
@@ -45402,7 +45402,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:120px;height:30px;color:rgb(63, 211, 242);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:19px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:19px;box-sizing:border-box\">야간</div></div>",
      "ao": [
       1420,
-      570.0
+      570
      ],
      "dur": 0.95
     },
@@ -45421,7 +45421,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:460px;height:60px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:21px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:21px;box-sizing:border-box\">야간 산불 현장상황 파악</div></div>",
      "ao": [
       1420,
-      570.0
+      570
      ],
      "dur": 0.95
     },
@@ -45440,7 +45440,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:120px;height:30px;color:rgb(63, 211, 242);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:19px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:19px;box-sizing:border-box\">주 · 야간</div></div>",
      "ao": [
       1420,
-      570.0
+      570
      ],
      "dur": 0.95
     },
@@ -45459,7 +45459,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:460px;height:60px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:21px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:21px;box-sizing:border-box\">열화상 잔불 감시 · 소화탄 투하 · 소화약제 살수</div></div>",
      "ao": [
       1420,
-      570.0
+      570
      ],
      "dur": 0.95
     },
@@ -45478,7 +45478,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:560px;height:64px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"560\" height=\"64\" viewBox=\"0 0 560 64\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0.5\" y=\"0.5\" width=\"559\" height=\"63\" rx=\"12\" fill=\"#0E2230\" stroke=\"#3FD3F2\" stroke-width=\"1\" style=\"fill:rgb(207, 227, 241);stroke:rgb(63, 211, 242);width:559px;height:63px;box-sizing:border-box\"/></svg><div style=\"color:rgb(0, 0, 0);font-size:22px;font-weight:700;line-height:1.3;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:flex;position:absolute;left:0px;top:0px;right:0px;bottom:0px;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:22px;box-sizing:border-box\">단, <b style=\"font-weight:800;box-sizing:border-box\">산불현장통합지휘본부 승인</b> 후 운용</div></div></div>",
      "ao": [
       1420,
-      570.0
+      570
      ],
      "dur": 0.95
     },
@@ -45771,7 +45771,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1240px;height:120px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"1240\" height=\"120\" viewBox=\"0 0 1240 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"1\" y=\"1\" width=\"1238\" height=\"118\" rx=\"14\" fill=\"#1C1410\" stroke=\"#FF6A13\" stroke-width=\"2\" style=\"fill:rgb(239, 231, 227);stroke:rgb(255, 106, 19);stroke-width:2px;width:1238px;height:118px;box-sizing:border-box\"/></svg></div>",
      "ao": [
       110,
-      400.0
+      400
      ],
      "dur": 0.95
     },
@@ -45790,7 +45790,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:230px;height:40px;color:rgb(255, 106, 19);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:30px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:-1px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:30px;box-sizing:border-box\">현장지휘관</div></div>",
      "ao": [
       110,
-      400.0
+      400
      ],
      "dur": 0.95
     },
@@ -45809,7 +45809,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:920px;height:40px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:-0.5px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">드론 비행 통제 · 헬기 투입계획 실시간 공유</div></div>",
      "ao": [
       110,
-      400.0
+      400
      ],
      "dur": 0.95
     },
@@ -45828,7 +45828,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:920px;height:34px;color:rgb(71, 84, 101);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:20px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:20px;box-sizing:border-box\">→ 헬기 투입 시간 · 진입 경로 등 종합상황실과 수시 교신</div></div>",
      "ao": [
       110,
-      400.0
+      400
      ],
      "dur": 0.95
     },
@@ -45847,7 +45847,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:110px;height:30px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"110\" height=\"30\" viewBox=\"0 0 110 30\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"110\" height=\"30\" rx=\"15\" fill=\"#FF6A13\" stroke=\"none\" style=\"fill:rgb(255, 106, 19);width:110px;height:30px;box-sizing:border-box\"/></svg><div style=\"color:rgb(235, 239, 246);font-size:15px;font-weight:700;line-height:1.3;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:flex;position:absolute;left:0px;top:0px;right:0px;bottom:0px;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:15px;box-sizing:border-box\">바로 여러분</div></div></div>",
      "ao": [
       110,
-      400.0
+      400
      ],
      "dur": 0.95
     },
@@ -45866,7 +45866,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1240px;height:120px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"1240\" height=\"120\" viewBox=\"0 0 1240 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0.5\" y=\"0.5\" width=\"1239\" height=\"119\" rx=\"14\" fill=\"#111824\" stroke=\"#253246\" stroke-width=\"1\" style=\"fill:rgb(219, 226, 238);stroke:rgb(185, 198, 218);width:1239px;height:119px;box-sizing:border-box\"/></svg></div>",
      "ao": [
       110,
-      536.0
+      536
      ],
      "dur": 0.95
     },
@@ -45885,7 +45885,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:230px;height:40px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:30px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:-1px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:30px;box-sizing:border-box\">드론 운용자</div></div>",
      "ao": [
       110,
-      536.0
+      536
      ],
      "dur": 0.95
     },
@@ -45904,7 +45904,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:920px;height:40px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:-0.5px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">헬기 투입 정보 확인 시 즉시 철수</div></div>",
      "ao": [
       110,
-      536.0
+      536
      ],
      "dur": 0.95
     },
@@ -45923,7 +45923,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:920px;height:34px;color:rgb(71, 84, 101);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:20px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:20px;box-sizing:border-box\">→ 헬기 동원 유무 실시간 확인</div></div>",
      "ao": [
       110,
-      536.0
+      536
      ],
      "dur": 0.95
     },
@@ -45942,7 +45942,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1240px;height:120px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"1240\" height=\"120\" viewBox=\"0 0 1240 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0.5\" y=\"0.5\" width=\"1239\" height=\"119\" rx=\"14\" fill=\"#111824\" stroke=\"#253246\" stroke-width=\"1\" style=\"fill:rgb(219, 226, 238);stroke:rgb(185, 198, 218);width:1239px;height:119px;box-sizing:border-box\"/></svg></div>",
      "ao": [
       110,
-      672.0
+      672
      ],
      "dur": 0.95
     },
@@ -45961,7 +45961,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:230px;height:40px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:30px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:-1px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:30px;box-sizing:border-box\">헬기 조종사</div></div>",
      "ao": [
       110,
-      672.0
+      672
      ],
      "dur": 0.95
     },
@@ -45980,7 +45980,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:920px;height:40px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:-0.5px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">임무 수행 전 현장 드론 투입 여부 확인</div></div>",
      "ao": [
       110,
-      672.0
+      672
      ],
      "dur": 0.95
     },
@@ -45999,7 +45999,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:920px;height:34px;color:rgb(71, 84, 101);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:20px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:20px;box-sizing:border-box\">→ 드론 철수 요청 → 종합상황실</div></div>",
      "ao": [
       110,
-      672.0
+      672
      ],
      "dur": 0.95
     },
@@ -46018,7 +46018,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1240px;height:120px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"1240\" height=\"120\" viewBox=\"0 0 1240 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0.5\" y=\"0.5\" width=\"1239\" height=\"119\" rx=\"14\" fill=\"#111824\" stroke=\"#253246\" stroke-width=\"1\" style=\"fill:rgb(219, 226, 238);stroke:rgb(185, 198, 218);width:1239px;height:119px;box-sizing:border-box\"/></svg></div>",
      "ao": [
       110,
-      808.0
+      808
      ],
      "dur": 0.95
     },
@@ -46037,7 +46037,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:230px;height:40px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:30px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:-1px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:30px;box-sizing:border-box\">종합상황실</div></div>",
      "ao": [
       110,
-      808.0
+      808
      ],
      "dur": 0.95
     },
@@ -46056,7 +46056,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:920px;height:40px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:26px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:-0.5px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">헬기 · 드론 투입계획 실시간 정보 전파 · 공유</div></div>",
      "ao": [
       110,
-      808.0
+      808
      ],
      "dur": 0.95
     },
@@ -46075,7 +46075,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:920px;height:34px;color:rgb(71, 84, 101);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:20px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:20px;box-sizing:border-box\">→ 지휘 · 통제 · 지원</div></div>",
      "ao": [
       110,
-      808.0
+      808
      ],
      "dur": 0.95
     },
@@ -46094,7 +46094,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1240px;height:120px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"1240\" height=\"120\" viewBox=\"0 0 1240 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"1240\" height=\"120\" rx=\"16\" fill=\"#FF4646\" stroke=\"none\" style=\"fill:rgb(255, 70, 70);width:1240px;height:120px;box-sizing:border-box\"/></svg></div>",
      "ao": [
       110,
-      960.0
+      960
      ],
      "dur": 0.95
     },
@@ -46113,7 +46113,7 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:1180px;height:120px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:30px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:30px;box-sizing:border-box\">헬기 비행 중 드론 운용은 충돌로 인한<br style=\"box-sizing:border-box\"><b style=\"font-weight:800;box-sizing:border-box\">생명 · 재산 피해</b>로 이어질 수 있습니다.</div></div>",
      "ao": [
       110,
-      960.0
+      960
      ],
      "dur": 0.95
     },
@@ -46922,7 +46922,7 @@
      "dur": 0.95,
      "ao": [
       116,
-      559.0
+      559
      ]
     },
     {
@@ -47112,7 +47112,7 @@
      "dur": 0.95,
      "ao": [
       548,
-      559.0
+      559
      ]
     },
     {
@@ -47302,7 +47302,7 @@
      "dur": 0.95,
      "ao": [
       1372,
-      559.0
+      559
      ]
     },
     {
@@ -47492,7 +47492,7 @@
      "dur": 0.95,
      "ao": [
       1804,
-      559.0
+      559
      ]
     },
     {
@@ -48109,7 +48109,7 @@
      "dur": 0.95,
      "ao": [
       110,
-      700.0
+      700
      ]
     },
     {
@@ -48149,7 +48149,7 @@
      "dur": 0.95,
      "ao": [
       360,
-      700.0
+      700
      ]
     },
     {
@@ -48189,7 +48189,7 @@
      "dur": 0.95,
      "ao": [
       610,
-      700.0
+      700
      ]
     },
     {
@@ -48374,5 +48374,6 @@
  ],
  "fonts": [
   "Black Han Sans"
- ]
+ ],
+ "folder": "드론 교육안"
 }
