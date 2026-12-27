@@ -11,7 +11,7 @@ from lib import Deck, ROOT, NAVY, INK, MUT, LINE, ORG, PALE, WHITE
 M = "media/iso/"
 PAGES = "https://llxodmll-beep.github.io/test901227/taestep/"
 TITLE = "소방 레퍼런스 (입체 미니어처 그림체) — 차량 · 인물 · 건물 · 드론 · 장면"  # 파일 이름은 그대로 둔다(구급 구역을 더했지만 이름을 바꾸면 주소가 바뀜)
-D = Deck(0, TITLE, "이 그림체로 그릴 때의 기준 — 고정 문장 · 알아보는 포인트 · 6컷 장면", "소방 레퍼런스 · 입체 미니어처 그림체")
+D = Deck(0, TITLE, "이 그림체로 그릴 때의 기준 — 고정 문장 · 알아보는 포인트 · 6컷 장면", "소방 레퍼런스 · 입체 미니어처 그림체", name="소방 그림 — 입체 미니어처 그림체")      # 목록 이름(2026-12-27 사용자 지시)
 TEAL = "#0E9AA8"; GRN = "#2E7D4F"; RED = "#C8372D"; GRAY = "#6B7688"
 
 def code(p, x, y, w, h, txt, fs=24, lh=1.35, **kw):
@@ -222,8 +222,8 @@ def waitgrid(sid, kicker, title, lst, band, notes, cols=4):
 # ═════════ 1 표지 ═════════
 @D.add
 def s_cover(n, total):
-    els = [D.T("cv-k", 110, 250, 760, 44, "소방 레퍼런스 · 그림체 판", fs=28, color=ORG, weight=800, anim="rise"),
-           D.T("cv-t", 110, 306, 820, 250, "입체 미니어처로 그리는<br>소방 현장", fs=84, color=NAVY, weight=800, lh=1.16, anim="blur", dur=0.8, delay=0.15),
+    els = [D.T("cv-k", 110, 250, 760, 44, "레퍼런스 · 소방 그림", fs=28, color=ORG, weight=800, anim="rise"),
+           D.T("cv-t", 110, 306, 820, 250, "입체 미니어처<br>그림체", fs=84, color=NAVY, weight=800, lh=1.16, anim="blur", dur=0.8, delay=0.15),
            D.T("cv-s", 110, 590, 720, 130, "차량 · 인물 · 건물 · 드론 · 구급 · 장면<br>— 같은 그림체로 이어 그리는 기준", fs=32, color=INK, weight=600, lh=1.4, anim="rise", delay=0.4),
            D.S("cv-l", 110, 748, 90, 6, ORG, shape="rect", radius=0, anim="wipe", delay=0.6),
            D.T("cv-o", 110, 772, 760, 40, "인천소방학교 지휘역량강화센터 지휘역량팀", fs=24, color=INK, weight=700, anim="fade", delay=0.7)]
@@ -721,7 +721,7 @@ g8("r-new4", "새 조각 ④", "새로 들어온 여덟 ④ — 저녁 배경 �
 g8("r-new5", "새 조각 ⑤", "새로 들어온 여덟 ⑤ — 교육 · 평가 장면 넷과 물건 · 건물 넷", AP.NEW5, 4, "단계는 사람으로 보여 준다 — 듣는 사람, 앉은 사람, 무전하는 사람",
    "[쓰인 곳] 「실기평가표 해설」 7쪽(교육 · 평가 세 단계)과 9쪽(관찰 방식 · 돌발 상황 · 핵심 · 추첨) — 2026-12-27.\n[만든 도구] tools/firstin-deck/cut/r40_steps.py · r41_evcard.py · town/how3d.py.\n[주의] 전기차 화재는 상황을 알아보게 하는 연출이고 실제 화재를 재현한 그림이 아니다. 추첨 건물은 다섯 채(노래방 · 고시원 · 공사장 · 빌라 · 아파트) 가운데 둘만 실었다.", fit="contain")
 g8("r-new6", "새 조각 ⑥", "새로 들어온 여덟 ⑥ — 전기차 화재 대응과 화염 · 수관 · 벽 자국", AP.NEW6, 4, "물을 뿌리고, 덮고, 담근다 — 전기차 대응은 세 단계로 보여 준다",
-   "[쓰인 곳] 「실기평가표 해설」 40쪽(선택 상자 · B 결과)과 28 · 42 · 47쪽 — 2026-12-27.\n[만든 도구] tools/firstin-deck/town/evcover3d.py(입체 모형) · cut/r49_burn.py · r50_evops.py · r47_supply.py · r46_scar.py · r45_prone.py.\n[지난 판] 급수 수관 firstin-s-sup2.webp(가운데가 끊겨 보임) · 번지는 불 firstin-s-ch-a2.webp · -b2.webp(멈춘 그림).\n[확인 필요] 수조의 물 높이 · 필요 인원은 소방청 지침 원문으로 확인하지 못했다.\n[생김새] 덮개 · 수조는 2024 계양구 긴급구조종합훈련 드론 영상의 실물을 따랐다(검은 팔각 벽 · 모서리 흰 띠 · 흰 새매). 실물의 「인천소방」 자리에 빨간 119 를 넣었다.", fit="contain")
+   "[쓰인 곳] 「실기평가표 해설」 40쪽(선택 상자 · B 결과)과 28 · 42 · 47쪽 — 2026-12-27.\n[만든 도구] tools/firstin-deck/town/evcover3d.py(입체 모형) · cut/r49_burn.py · r50_evops.py · r47_supply.py · r46_scar.py · r45_prone.py.\n[지난 판] 급수 수관 firstin-s-sup2.webp(가운데가 끊겨 보임) · firstin-s-sup5-a.webp · 펌프차 옆모습 firstin-s-pump-side.png(단순한 모형) · 차량 배치 firstin-g-deploy-nw-h-c9h.jpg(둥근 탱크차, 2026-12-28 도착 장면과 같은 차로 바꿈) · 번지는 불 firstin-s-ch-a2.webp · -b2.webp(멈춘 그림).\n[확인 필요] 수조의 물 높이 · 필요 인원은 소방청 지침 원문으로 확인하지 못했다.\n[생김새] 덮개 · 수조는 2024 계양구 긴급구조종합훈련 드론 영상의 실물을 따랐다(검은 팔각 벽 · 모서리 흰 띠 · 흰 새매). 실물의 「인천소방」 자리에 빨간 119 를 넣었다.", fit="contain")
 @D.add
 def r_door(n, total):      # 2026-12-27 「실기평가표 해설」 28 · 34 · 42쪽에 새로 들어온 장면
     els = base(n, total, "08 문 개방 · 인계", "문 하나를 여는 장면 — 지키면 진입, 건너뛰면 폭발"); cw, ch, g = 553.3, 306, 20

@@ -4,7 +4,7 @@
   e = 진입(펌프실 열림) · d = 배치(펌프차가 40px 아래) · a = 임무부여(문 닫힘, 차 밑으로) · r = 요청 · 지휘 · 구조(문 앞에 선 대원 뒤)"""
 import os, sys, cv2, numpy as np
 from PIL import Image
-M = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../taestep/media/firstin-'); BOX = (1610, 640, 2060, 930); Z = 4; OUTK = 1.6; W, H = BOX[2] - BOX[0], BOX[3] - BOX[1]; NF = 20
+M = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../taestep/media/firstin-'); BOX = (1610, 640, 2060, 930); Z = 4; NM = 's-sup6-%s.webp'; TX = (18, -4); OUTK = 1.6; W, H = BOX[2] - BOX[0], BOX[3] - BOX[1]; NF = 20
 src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'r3_fx.py'), encoding='utf-8').read(); exec(src[src.index('def spline('):src.index('def hose(')])
 k = 2097.2 / 2500; PS, PX, PY = 298.8 / 446, 763.1 - 1609 * 298.8 / 446, 563.1 - 636 * 298.8 / 446
 def plate(n):      # 배경을 BOX 자리로(예전 그림 px × Z)
@@ -24,7 +24,7 @@ CP = np.float32([q(*p) for p in ((1622, 802), (1633, 794), (1641, 797), (1655, 8
 def couple(o, dx, dy, dim=1.):
     A = np.float32([[1, 0, dx * Z], [0, 1, dy * Z]]); m = cv2.warpAffine(cm, A, E0.shape[1::-1])[..., None]; c = cv2.warpAffine(E0, A, E0.shape[1::-1]).astype(np.float32) * dim; s = cv2.GaussianBlur(cv2.warpAffine(m, np.float32([[1, 0, -3 * Z / 2], [0, 1, 5 * Z / 2]]), E0.shape[1::-1]), (0, 0), 6)[..., None] * .55
     for col, a in ((np.float32([26, 14, 16]), s), (c, m)): o[..., :3] = o[..., :3] * (1 - a) + col * a; o[..., 3:] = o[..., 3:] * (1 - a) + a
-def build(name, pts, cp, occ, clip=None):
+def build(name, pts, cp, occ, clip=None, tank=True, collar=False):
     c = spline(pts, 900); P = (c - BOX[:2]) * Z; seg = np.r_[0, np.cumsum(np.hypot(*np.diff(c, axis=0).T))]; w = 11.5; hh, ww = H * Z, W * Z
     def line(off, th, sel=None):
         L = np.zeros((hh, ww), np.uint8); r = np.int32((P + np.float32(off) * Z) * 8)
@@ -42,13 +42,14 @@ def build(name, pts, cp, occ, clip=None):
     fr = []
     for f in range(NF):
         d = B.copy(); u = (seg / 62 - f / NF) % 1; g = np.clip(1 - np.abs(u[:-1] - .5) / .24, 0, 1) ** 1.2; ov(d, (255, 214, 120), cv2.GaussianBlur(line((-.4, -1.0), w * .46, g), (0, 0), 1.4 * Z) * .80); ov(d, (255, 250, 228), cv2.GaussianBlur(line((-.7, -2.4), w * .16, g), (0, 0), .7 * Z) * .75)
-        couple(d, 1990 - 1654 + 1, 668 - 826, .92)      # 물탱크차 쪽 결합구
+        if tank: couple(d, 1990 - 1654 + 1 + TX[0], 668 - 826 + TX[1], .92)      # 물탱크차 쪽 결합구
+        if collar: g = (seg[:-1] < 9).astype(np.float32); ov(d, (58, 52, 60), line((0, .6), w * 1.28, g)); ov(d, (176, 172, 184), line((-.5, -1.4), w * .72, g)); ov(d, (236, 234, 240), cv2.GaussianBlur(line((-.8, -3.2), w * .2, g), (0, 0), 1.2))      # 소화전 쪽 금속 결합구
         if cp: couple(d, *cp)
         a = 1 - occ
         if clip is not None: a = a * clip
         d[..., :3] = np.where(d[..., 3:] > 1e-3, d[..., :3] / np.maximum(d[..., 3:], 1e-3), 0); d[..., 3] *= a * 255; e = d.clip(0, 255); e[..., :3] *= e[..., 3:] / 255; e = cv2.resize(e, (int(W * OUTK), int(H * OUTK)), interpolation=cv2.INTER_AREA); e[..., :3] = np.where(e[..., 3:] > .5, e[..., :3] * 255 / np.maximum(e[..., 3:], .5), 0); fr.append(Image.fromarray(e.clip(0, 255).astype(np.uint8)[..., [2, 1, 0, 3]], 'RGBA'))
-    fr[0].save(M + 's-sup5-%s.webp' % name, save_all=True, append_images=fr[1:], duration=50, loop=0, quality=86, method=4); print(name, fr[0].size, os.path.getsize(M + 's-sup5-%s.webp' % name) // 1024, 'KB'); return fr
-TK = [(1991, 668), (2010, 684), (2024, 712), (2006, 756), (1938, 808)]; sh = lambda m, dx, dy: cv2.warpAffine(m, np.float32([[1, 0, dx * Z], [0, 1, dy * Z]]), m.shape[1::-1])
+    fr[0].save(M + NM % name, save_all=True, append_images=fr[1:], duration=50, loop=0, quality=86, method=4); print(name, fr[0].size, os.path.getsize(M + NM % name) // 1024, 'KB'); return fr
+TK = [(1991 + TX[0], 668 + TX[1]), (2026, 684), (2032, 714), (2008, 758), (1938, 808)]; sh = lambda m, dx, dy: cv2.warpAffine(m, np.float32([[1, 0, dx * Z], [0, 1, dy * Z]]), m.shape[1::-1])
 if __name__ == '__main__':
     yy, xx = np.mgrid[0:H * Z, 0:W * Z].astype(np.float32); X, Y = xx / Z + BOX[0], yy / Z + BOX[1]; pe = person(E0, 1660, 744, 1734, 890); pe = pe * (1 - np.clip((Y - 806) * .5, 0, 1) * np.clip(((1686 - 6 * np.clip((Y - 862) / 6, 0, 1)) - X) * 1.5 + .5, 0, 1))      # 다리 왼쪽 틈으로 수관이 보이게
     d_, a_, r_ = plate('deploy2-nw-h-c9h'), plate('assign-nw-h-c9h'), plate('request3-nw-h-c9h'); pr = person(r_, 1668, 762, 1736, 884); mx = np.maximum
