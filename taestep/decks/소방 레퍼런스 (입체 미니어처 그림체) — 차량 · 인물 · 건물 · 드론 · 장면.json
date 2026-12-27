@@ -30832,7 +30832,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 화염 속 지휘관 = mbrief/opening-icc-action-j.mp4 · 표지 · 투입 직전 = firstin-cover-f.mp4 · 출동 행렬 · 뒤따르기 = firstin-v-follow-d.mp4 · 현장 도착 = firstin-v-follow-arr-c.mp4 · 방면 돌아보기 = firstin-v-orbit-g.mp4 · 드론 영상 화면 = firstin-s-view360-c.webp.\n[쓰는 곳] 「실기평가표 해설」 1쪽(화염 속 지휘관) · 2쪽(표지 — 이 영상은 2쪽 화면을 그대로 찍은 것) · 20쪽(출동 행렬 · 현장 도착) · 25쪽(방면 돌아보기) · 39쪽(드론 영상 화면).\n[지난 판] 표지 · 처음 판 firstin-cover.mp4 · 보강판 firstin-cover-c.mp4 · 글 자리 비움 firstin-cover-d.mp4 · 화염 속 지휘관 mbrief/opening-icc-fire.mp4 · 표지 정지 그림 firstin-cover-b.jpg · 방면 돌아보기 firstin-v-orbit-d.mp4 — 파일은 그림 보관함에 그대로 있다.\n[화면] 이 장은 보기용이라 영상이 모두 반복된다. 소리 없음.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 화염 속 지휘관 = mbrief/opening-icc-action-j.mp4 · 표지 · 투입 직전 = firstin-cover-f.mp4 · 출동 행렬 · 뒤따르기 = firstin-v-follow-d.mp4 · 현장 도착 = firstin-v-follow-arr-c.mp4 · 방면 돌아보기 = firstin-v-orbit-g.mp4 · 드론 영상 화면 = firstin-s-view360-c.webp.\n[쓰는 곳] 「실기평가표 해설」 1쪽(화염 속 지휘관) · 2쪽(표지 — 이 영상은 2쪽 화면을 그대로 찍은 것) · 21쪽(출동 행렬 · 현장 도착) · 26쪽(방면 돌아보기) · 40쪽(드론 영상 화면).\n[지난 판] 표지 · 처음 판 firstin-cover.mp4 · 보강판 firstin-cover-c.mp4 · 글 자리 비움 firstin-cover-d.mp4 · 화염 속 지휘관 mbrief/opening-icc-fire.mp4 · 표지 정지 그림 firstin-cover-b.jpg · 방면 돌아보기 firstin-v-orbit-d.mp4 — 파일은 그림 보관함에 그대로 있다.\n[화면] 이 장은 보기용이라 영상이 모두 반복된다. 소리 없음.",
    "tr": "morph"
   },
   {
@@ -31407,7 +31407,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 1톤 화물차 = firstin-s-car-cargo.webp · 탑차 = firstin-s-car-boxt.webp · 승합차 = firstin-s-car-van.webp · SUV = firstin-s-car-suv.webp · 택시 = firstin-s-car-taxi.webp · 승용차 = firstin-s-car-sedan.webp · 해치백 · 빨강 = firstin-s-car-hatch.webp · 해치백 · 민트 = firstin-s-car-kei.webp · 달리는 길 = firstin-v-povgo-f.mp4.\n[만든 법] 차 여덟 대를 입체로 만들어(tools/firstin-deck/town/cars3d.py) 거리마다 다른 각도로 뽑고, 길 그림(firstin-g-pov1.jpg) 양옆에 세워 지나가게 했다(tools/firstin-deck/cut/r24_pov.py). 처음과 끝이 같은 자리라 끊김 없이 되풀이된다.\n[쓰는 곳] 「실기평가표 해설」 20쪽 클릭 2.\n[주의] 차 모양과 번호판은 지어낸 것이고 실제 차종 · 차량 번호가 아니다. 횡단보도 · 맨홀 자리도 연출이다.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 1톤 화물차 = firstin-s-car-cargo.webp · 탑차 = firstin-s-car-boxt.webp · 승합차 = firstin-s-car-van.webp · SUV = firstin-s-car-suv.webp · 택시 = firstin-s-car-taxi.webp · 승용차 = firstin-s-car-sedan.webp · 해치백 · 빨강 = firstin-s-car-hatch.webp · 해치백 · 민트 = firstin-s-car-kei.webp · 달리는 길 = firstin-v-povgo-f.mp4.\n[만든 법] 차 여덟 대를 입체로 만들어(tools/firstin-deck/town/cars3d.py) 거리마다 다른 각도로 뽑고, 길 그림(firstin-g-pov1.jpg) 양옆에 세워 지나가게 했다(tools/firstin-deck/cut/r24_pov.py). 처음과 끝이 같은 자리라 끊김 없이 되풀이된다.\n[쓰는 곳] 「실기평가표 해설」 21쪽 클릭 2.\n[주의] 차 모양과 번호판은 지어낸 것이고 실제 차종 · 차량 번호가 아니다. 횡단보도 · 맨홀 자리도 연출이다.",
    "tr": "morph"
   },
   {
@@ -38274,7 +38274,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 사이버교육 · 온라인 강의 = firstin-s-st-cyber-a.webp · 집합교육 = firstin-s-st-class-a.webp · 실기평가 · 응시자 = firstin-s-st-exam-a.webp · 평가자 · 평가관실 = firstin-s-how-room-a.webp · 전기차 화재 = firstin-s-evcard-a.webp · 무전기 = firstin-s-how-radio-a.webp · 빌라 = firstin-s-how-villa.webp · 고시원 = firstin-s-how-gosi.webp\n[쓰인 곳] 「실기평가표 해설」 7쪽(교육 · 평가 세 단계)과 9쪽(관찰 방식 · 돌발 상황 · 핵심 · 추첨) — 2026-12-27.\n[만든 도구] tools/firstin-deck/cut/r40_steps.py · r41_evcard.py · town/how3d.py.\n[주의] 전기차 화재는 상황을 알아보게 하는 연출이고 실제 화재를 재현한 그림이 아니다. 추첨 건물은 다섯 채(노래방 · 고시원 · 공사장 · 빌라 · 아파트) 가운데 둘만 실었다.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 사이버교육 · 온라인 강의 = firstin-s-st-cyber-a.webp · 집합교육 = firstin-s-st-class-a.webp · 실기평가 · 응시자 = firstin-s-st-exam-a.webp · 평가자 · 평가관실 = firstin-s-how-room-a.webp · 전기차 화재 = firstin-s-evcard-a.webp · 무전기 = firstin-s-how-radio-a.webp · 빌라 = firstin-s-how-villa.webp · 고시원 = firstin-s-how-gosi.webp\n[쓰인 곳] 「실기평가표 해설」 8쪽(교육 · 평가 세 단계)과 10쪽(관찰 방식 · 돌발 상황 · 핵심 · 추첨) — 2026-12-27.\n[만든 도구] tools/firstin-deck/cut/r40_steps.py · r41_evcard.py · town/how3d.py.\n[주의] 전기차 화재는 상황을 알아보게 하는 연출이고 실제 화재를 재현한 그림이 아니다. 추첨 건물은 다섯 채(노래방 · 고시원 · 공사장 · 빌라 · 아파트) 가운데 둘만 실었다.",
    "tr": "morph"
   },
   {
@@ -38820,7 +38820,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 질식소화덮개 = firstin-s-lens-cover2.webp · 이동식 소화수조 = firstin-s-lens-pool2.webp · 전기차 방수 = firstin-s-ch-ev4.webp · 번지는 불 · 의료소 = firstin-s-ch-a3.webp · 창으로 나오는 불 = firstin-s-ch-b3.webp · 급수 수관 · 새 판 = firstin-s-sup6-a.webp · 외장재 빠진 벽 = firstin-s-scar-b.webp · 쓰러진 대원 = firstin-s-prone-a.webp\n[쓰인 곳] 「실기평가표 해설」 40쪽(선택 상자 · B 결과)과 28 · 42 · 47쪽 — 2026-12-27.\n[만든 도구] tools/firstin-deck/town/evcover3d.py(입체 모형) · cut/r49_burn.py · r50_evops.py · r47_supply.py · r46_scar.py · r45_prone.py.\n[지난 판] 급수 수관 firstin-s-sup2.webp(가운데가 끊겨 보임) · firstin-s-sup5-a.webp · 펌프차 옆모습 firstin-s-pump-side.png(단순한 모형) · 차량 배치 firstin-g-deploy-nw-h-c9h.jpg(둥근 탱크차, 2026-12-28 도착 장면과 같은 차로 바꿈) · 번지는 불 firstin-s-ch-a2.webp · -b2.webp(멈춘 그림).\n[확인 필요] 수조의 물 높이 · 필요 인원은 소방청 지침 원문으로 확인하지 못했다.\n[생김새] 덮개 · 수조는 2024 계양구 긴급구조종합훈련 드론 영상의 실물을 따랐다(검은 팔각 벽 · 모서리 흰 띠 · 흰 새매). 실물의 「인천소방」 자리에 빨간 119 를 넣었다.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 질식소화덮개 = firstin-s-lens-cover2.webp · 이동식 소화수조 = firstin-s-lens-pool2.webp · 전기차 방수 = firstin-s-ch-ev4.webp · 번지는 불 · 의료소 = firstin-s-ch-a3.webp · 창으로 나오는 불 = firstin-s-ch-b3.webp · 급수 수관 · 새 판 = firstin-s-sup6-a.webp · 외장재 빠진 벽 = firstin-s-scar-b.webp · 쓰러진 대원 = firstin-s-prone-a.webp\n[쓰인 곳] 「실기평가표 해설」 41쪽(선택 상자 · B 결과)과 29 · 43 · 48쪽 — 2026-12-27.\n[만든 도구] tools/firstin-deck/town/evcover3d.py(입체 모형) · cut/r49_burn.py · r50_evops.py · r47_supply.py · r46_scar.py · r45_prone.py.\n[지난 판] 급수 수관 firstin-s-sup2.webp(가운데가 끊겨 보임) · firstin-s-sup5-a.webp · 펌프차 옆모습 firstin-s-pump-side.png(단순한 모형) · 차량 배치 firstin-g-deploy-nw-h-c9h.jpg(둥근 탱크차, 2026-12-28 도착 장면과 같은 차로 바꿈) · 번지는 불 firstin-s-ch-a2.webp · -b2.webp(멈춘 그림).\n[확인 필요] 수조의 물 높이 · 필요 인원은 소방청 지침 원문으로 확인하지 못했다.\n[생김새] 덮개 · 수조는 2024 계양구 긴급구조종합훈련 드론 영상의 실물을 따랐다(검은 팔각 벽 · 모서리 흰 띠 · 흰 새매). 실물의 「인천소방」 자리에 빨간 119 를 넣었다.",
    "tr": "morph"
   },
   {
@@ -39264,7 +39264,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 문 옆에서 준비 = firstin-v-door3-c1.mp4 · 조금 열고 쏘고 닫기 = firstin-v-door3-c2.mp4 · 건너뛰면 — 폭발 = firstin-v-door3-c3.mp4 · RIT 가 끌어낸다 = firstin-v-door3-c4.mp4 · 들것째 인계 = firstin-s-litter.webp · 후착 물탱크차 = iso/s-late-tank-e.png(원본 firstin-s-late-tank-d.png 의 네모난 그림자 끝을 풂).\n[만든 법] 현관문 단면은 입체로 새로 지었고(tools/firstin-deck/town/door3d.py) 불 · 연기 · 대원 조각을 얹어 영상으로 묶었다(cut/r30_door.py). 들것째 인계는 cut/r51_litter.py(원본 그림은 사용자 PC 의 Codex).\n[지난 판] 끌어내 들것에 옮기던 장면 firstin-s-drag.webp(2026-12-27 들것 인계로 바꿈).\n[쓰는 곳] 「실기평가표 해설」 28쪽(문 개방 지시) · 34쪽(후착대 대기) · 42쪽(구조 · 인계).\n[확인 필요] 문을 조금 열고 쏘고 닫는 순서는 가진 자료에 없어 교재 · 표준작전절차와 맞춰 본 뒤 쓴다.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 문 옆에서 준비 = firstin-v-door3-c1.mp4 · 조금 열고 쏘고 닫기 = firstin-v-door3-c2.mp4 · 건너뛰면 — 폭발 = firstin-v-door3-c3.mp4 · RIT 가 끌어낸다 = firstin-v-door3-c4.mp4 · 들것째 인계 = firstin-s-litter.webp · 후착 물탱크차 = iso/s-late-tank-e.png(원본 firstin-s-late-tank-d.png 의 네모난 그림자 끝을 풂).\n[만든 법] 현관문 단면은 입체로 새로 지었고(tools/firstin-deck/town/door3d.py) 불 · 연기 · 대원 조각을 얹어 영상으로 묶었다(cut/r30_door.py). 들것째 인계는 cut/r51_litter.py(원본 그림은 사용자 PC 의 Codex).\n[지난 판] 끌어내 들것에 옮기던 장면 firstin-s-drag.webp(2026-12-27 들것 인계로 바꿈).\n[쓰는 곳] 「실기평가표 해설」 29쪽(문 개방 지시) · 35쪽(후착대 대기) · 43쪽(구조 · 인계).\n[확인 필요] 문을 조금 열고 쏘고 닫는 순서는 가진 자료에 없어 교재 · 표준작전절차와 맞춰 본 뒤 쓴다.",
    "tr": "morph"
   },
   {
@@ -42731,5 +42731,5 @@
    "tr": "morph"
   }
  ],
- "modified": "2026-12-27T22:41:13.000Z"
+ "modified": "2026-12-27T23:48:51.000Z"
 }
