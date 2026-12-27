@@ -26,6 +26,8 @@
   /* 첫 화면의 '최근 연 교안' */
   if (!ALONE && !EMBED && id) { try { const r = JSON.parse(localStorage.getItem('taestep:recent') || '[]').filter(x => x !== id); r.unshift(id); localStorage.setItem('taestep:recent', JSON.stringify(r.slice(0, 12))); } catch (e) { } }
   const S = deck.slides, N = S.length;
+  /* 갈림길의 결과 장(of = 갈라져 나온 장의 id · 2026-12-27): 쪽 번호는 갈라진 장의 번호를 그대로 쓰고 전체 쪽수에 넣지 않는다 — 고른 자리에서 상황이 이어지는 것으로 보이게 */
+  const OF = i => S[i].of ? S.findIndex(x => x.id === S[i].of) : -1, NO = i => (OF(i) >= 0 ? OF(i) : i) + 1, NT = S.filter((s, i) => OF(i) < 0).length;
   const ch = 'BroadcastChannel' in window && !ALONE ? new BroadcastChannel('taestep:' + id) : null;
   const back = () => { if (ALONE) return; if (EMBED) return parent.postMessage({ type: 'taestep-play-close', slide: cur + 1 }, location.origin); location.href = q.get('from') === 'studio' ? `studio.html?deck=${encodeURIComponent(id)}${location.hash}` : './#slides'; };
   let cur = -1, step = 0, ended = false;
@@ -53,7 +55,7 @@
     const draw = (cur, step) => {
       TS.thumb(deck, S[cur], cur, N, $('pvCur'));
       if (cur + 1 < N) TS.thumb(deck, S[cur + 1], cur + 1, N, $('pvNext')); else $('pvNext').innerHTML = '<div class="pv-end">마지막 장입니다</div>';
-      $('pvNotes').textContent = S[cur].notes || '(노트 없음)'; $('pvPage').textContent = `${cur + 1} / ${N}` + (step ? ` · ${step}번째 클릭` : '');
+      $('pvNotes').textContent = S[cur].notes || '(노트 없음)'; $('pvPage').textContent = `${NO(cur)} / ${NT}` + (step ? ` · ${step}번째 클릭` : '');
     };
     draw(0, 0);
     if (ch) { ch.onmessage = e => { const m = e.data || {}; if (m.type === 'state') { if (!t0 && (m.cur || m.step)) t0 = Date.now(); draw(m.cur, m.step); } }; ch.postMessage({ type: 'hello' }); }
@@ -211,7 +213,7 @@
         box.querySelector('.rd-p').onclick = () => prev(); box.querySelector('.rd-n').onclick = () => next();
         let x0 = 0, y0 = 0; list.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true }); list.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { if (dx < 0) next(); else prev(); } }, { passive: true }); }
       const last = TS.live(els[cur]).total;
-      box.querySelector('.rd-nav span').innerHTML = `<b>${cur + 1}</b> / ${N}` + (last ? `<i>클릭 ${step} / ${last}</i>` : '');
+      box.querySelector('.rd-nav span').innerHTML = `<b>${NO(cur)}</b> / ${NT}` + (last ? `<i>클릭 ${step} / ${last}</i>` : '');
       const key = cur + ':' + step; if (key === sig) return; const same = sig.split(':')[0] === '' + cur; sig = key;
       const P = pv(), every = texts(), tags = every.filter(o => o.e.rd === 't'), all = every.filter(o => o.e.rd !== 't'); tags.forEach(o => { o.tag = 1; }); let a = all;
       if (P) { const R = join(all.filter(o => o.x >= P)), L = join(all.filter(o => o.x < P)), H = L.filter(o => o.y < 120 && o.e.type === 'text' && !+o.e.step); a = [...H, ...rk(flow(R)), ...rk(flow(L.filter(o => !H.includes(o))))]; }
@@ -259,7 +261,7 @@
     embeds(old, false); embeds(el, true);
     armAuto(n, el);
     setTimeout(() => { if (cur === n) TS.countUp(fromBack ? el : { querySelectorAll: q2 => [...el.querySelectorAll(q2)].filter(x => !x.closest('[data-step]')) }); }, 450);
-    $('pgNow').textContent = n + 1; $('notesText').textContent = S[n].notes || '(노트 없음)';
+    $('pgNow').textContent = NO(n); $('notesText').textContent = S[n].notes || '(노트 없음)';
     try { history.replaceState(null, '', '#' + (n + 1)); } catch (e) { }
     if (EMBED) parent.postMessage({ type: 'taestep-play-slide', slide: n + 1 }, location.origin);
     tell();
@@ -293,8 +295,11 @@
     go(); ['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, go, true));
     musicCtl = { apply(v, off) { musicOff = off || v <= 0; if (musicOff) fade(0, .5, () => music.pause()); else if (music.paused) music.play().then(() => fade(VOL * v, .6)).catch(() => { }); else fade(VOL * v, .3); }, target: () => VOL * vol.v };
   }
+  /* 저절로 나오는 클릭: 장의 autoSteps = [초, 초, …] — 앞 단계가 나온 뒤 그 시간이 지나면 다음 클릭이 저절로 나온다. 먼저 누르면 그 자리에서 다시 잰다. 마지막 단계에서 멈추고 다음 장으로는 넘어가지 않는다(2026-12-27) */
+  let stepT = 0;
+  function armStep(n) { clearTimeout(stepT); const a = S[n] && S[n].autoSteps; if (!a || EMBED || stage.classList.contains('no-motion')) return; const sec = +a[step]; if (sec > 0) stepT = setTimeout(() => { if (cur === n && !ended && TS.live(els[n]).step === step) next(); }, sec * 1000); }
   function armAuto(n, el) {
-    clearTimeout(autoT); const a = S[n].auto; if (!a || stage.classList.contains('no-motion')) return;
+    armStep(n); clearTimeout(autoT); const a = S[n].auto; if (!a || stage.classList.contains('no-motion')) return;
     const go = () => { if (cur !== n) return; const m = seek(n, 1); if (m >= 0 && m !== n) show(m); };
     if (a === 'video') {
       const v = el.querySelector('.ts-embed video'); if (!v) { autoT = setTimeout(go, 15000); return; }
@@ -305,7 +310,7 @@
     }
     const sec = +a; if (sec > 0) autoT = setTimeout(go, sec * 1000);
   }
-  function next() { if (ended) return; const c = TS.live(els[cur]); if (c.next()) { step = c.step; tell(); els[cur].querySelectorAll(`[data-step="${step}"] video.ts-vid:not([loop])`).forEach(v => { try { v.currentTime = 0; const pl = v.play(); if (pl && pl.catch) pl.catch(() => { }); } catch (e) { } }); /* 한 번만 도는 영상은 클릭으로 나타날 때 처음부터 */ oncePlay(els[cur], `[data-step="${step}"]`); clickPlay(els[cur], step); } else if (S[cur].then) follow(S[cur].then); /* 갈림길의 결과 장(숨긴 장): 다 보면 정해 둔 장으로 돌아간다 */ else { const n = seek(cur, 1); if (n >= 0) show(n); else endOpen(); } }
+  function next() { if (ended) return; const c = TS.live(els[cur]); if (c.next()) { step = c.step; tell(); armStep(cur); els[cur].querySelectorAll(`[data-step="${step}"] video.ts-vid:not([loop])`).forEach(v => { try { v.currentTime = 0; const pl = v.play(); if (pl && pl.catch) pl.catch(() => { }); } catch (e) { } }); /* 한 번만 도는 영상은 클릭으로 나타날 때 처음부터 */ oncePlay(els[cur], `[data-step="${step}"]`); clickPlay(els[cur], step); } else if (S[cur].then) follow(S[cur].then); /* 갈림길의 결과 장(숨긴 장): 다 보면 정해 둔 장으로 돌아간다 */ else { const n = seek(cur, 1); if (n >= 0) show(n); else endOpen(); } }
   /* 한 번만 도는 움직이는 그림(webp · 반복 횟수 1 이상): 브라우저는 다시 와도 마지막 장면에 멈춰 둔다 → 나타날 때마다 새 주소로 바꿔 처음부터 돌린다 (2026-12-26) */
   const ONCE = new Map();
   function onceLoad(src) { /* → 한 번만 도는 그림이면 Blob, 아니면 null */
@@ -316,8 +321,8 @@
   function onceWarm(el) { onceImgs(el, '.ts-el').forEach(im => onceLoad(im._o)); }
   function oncePlay(el, sel) { if (stage.classList.contains('no-motion')) return; const L = onceImgs(el, sel); if (!L.length) return; const at = cur;
     Promise.all(L.map(im => onceLoad(im._o))).then(B => { if (cur !== at) return; L.forEach((im, i) => { if (!B[i]) return; const u = URL.createObjectURL(B[i]), old = im._u; im._u = u; im.src = u; if (old) setTimeout(() => URL.revokeObjectURL(old), 1500); }); }); }
-  function prev() { if (ended) return endClose(); const c = TS.live(els[cur]); const was = c.step; if (c.prev()) { oncePlay(els[cur], `[data-exit="${was}"]`); step = c.step; tell(); } else { const n = seek(cur, -1); if (n >= 0) show(n, true); } }
-  $('pgAll').textContent = N;
+  function prev() { if (ended) return endClose(); const c = TS.live(els[cur]); const was = c.step; if (c.prev()) { oncePlay(els[cur], `[data-exit="${was}"]`); step = c.step; tell(); clearTimeout(stepT); } else if (OF(cur) >= 0) { show(OF(cur), true); prev(); /* 고르는 자리로 */ } else { const n = seek(cur, -1); if (n >= 0) show(n, true); } }
+  $('pgAll').textContent = NT;
   { const nv = [...els[at0].querySelectorAll('.ts-bg video:not([poster])')].map(v => v.readyState >= 2 ? 0 : new Promise(r => { v.preload = 'auto'; v.addEventListener('loadeddata', r, { once: true }); v.addEventListener('error', r, { once: true }); })); /* 대표 그림이 없는 배경 영상은 첫 화면이 나올 때까지 */
     await Promise.all([TS.settled(els[at0], 3500), Promise.race([Promise.all(nv), new Promise(r => setTimeout(r, 3500))])]); }
   stage.classList.remove('opening'); show(at0); setTimeout(fill, 700); /* 첫 장의 등장 움직임이 먼저 */
@@ -328,7 +333,7 @@
   const full = () => { const d = document, el = d.documentElement; try { if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else if (el.requestFullscreen) el.requestFullscreen().catch(() => { }); else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen(); else alert('이 기기의 브라우저는 전체 화면을 지원하지 않습니다.\n아이폰은 공유 → "홈 화면에 추가"로 앱처럼 열면 주소창 없이 볼 수 있습니다.'); } catch (e) { } };
   const overview = on => {
     const o = $('overview'); const want = on == null ? o.hidden : on; o.hidden = !want; if (!want) return;
-    if (!o.dataset.ready) { o.dataset.ready = '1'; S.forEach((s, i) => { if (s.section) { const h = document.createElement('div'); h.className = 'ov-sec'; h.textContent = s.section; o.querySelector('.ov-grid').appendChild(h); } const b = document.createElement('button'); b.className = 'ov-item'; b.dataset.i = i; b.setAttribute('aria-label', (i + 1) + '장으로'); b.innerHTML = `<div class="ov-pic"></div><span>${i + 1}${s.hidden ? ' · 숨김' : ''}</span>`; if (s.hidden) b.classList.add('hid'); b.onclick = () => { overview(false); show(i); }; o.querySelector('.ov-grid').appendChild(b); }); }
+    if (!o.dataset.ready) { o.dataset.ready = '1'; S.forEach((s, i) => { if (s.section) { const h = document.createElement('div'); h.className = 'ov-sec'; h.textContent = s.section; o.querySelector('.ov-grid').appendChild(h); } const b = document.createElement('button'); b.className = 'ov-item'; b.dataset.i = i; b.setAttribute('aria-label', (i + 1) + '장으로'); b.innerHTML = `<div class="ov-pic"></div><span>${OF(i) >= 0 ? NO(i) + '쪽에서 고르면 나오는 결과' : i + 1 + (s.hidden ? ' · 숨김' : '')}</span>`; if (s.hidden) b.classList.add('hid'); b.onclick = () => { overview(false); show(i); }; o.querySelector('.ov-grid').appendChild(b); }); }
     o.querySelectorAll('.ov-item').forEach((b, i) => b.classList.toggle('cur', i === cur));
     const c = o.querySelector('.ov-item.cur'); if (c) { c.scrollIntoView({ block: 'center' }); c.focus({ preventScroll: true }); } ovLazy(o);
   };
@@ -451,7 +456,7 @@
   const nameOf = i => { const s = S[i]; let t = String(s.title || '').replace(/[*_]/g, '').replace(/\s+/g, ' ').trim(); if (!t) { const w = document.createTreeWalker(els[i], NodeFilter.SHOW_TEXT), a = []; let k = 0; while (w.nextNode() && k < 60) { const x = w.currentNode.nodeValue.trim(); if (x && !w.currentNode.parentNode.closest('style, script')) { a.push(x); k += x.length; } } t = a.join(' ').replace(/\s+/g, ' '); } return t.length > 30 ? t.slice(0, 30) + '…' : t; };
   const RUNKEY = 'taestep:runs:' + (id || deck.title || '');
   function endOpen() {
-    if (ended) return; tick(); ended = true; RD.paint(); clearTimeout(autoT);
+    if (ended) return; tick(); ended = true; RD.paint(); clearTimeout(autoT); clearTimeout(stepT);
     const el0 = els[cur]; if (el0) el0.querySelectorAll('video').forEach(v => v.pause());
     const total = TM.reduce((a, b) => a + b, 0), live = S.map((s, i) => i).filter(i => !S[i].hidden), seen = live.filter(i => VS[i] > 0).length, goal = (+deck.minutes || 0) * 60000;
     const top = live.filter(i => TM[i] >= 1000).sort((a, b) => TM[b] - TM[a]).slice(0, 3), max = Math.max(1000, ...TM);

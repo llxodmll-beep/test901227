@@ -15,11 +15,15 @@ def paste(o, a, x, y, s, hz=0., ew=1.):
     if X1 - X0 < 2 or Y1 - Y0 < 2: return o
     sx0, sy0 = max(0, int((X0 - x) / s) - 2), max(0, int((Y0 - y) / s) - 2); a = a[sy0:int((Y1 - y) / s) + 3, sx0:int((X1 - x) / s) + 3].astype(np.float32); al = a[..., 3:] / 255 * ew; c = a[..., :3] * (1 - hz) + np.float32([128, 92, 118]) * hz
     L = cv2.warpAffine(np.dstack([c * al, al]), np.float32([[s, 0, x + sx0 * s - X0], [0, s, y + sy0 * s - Y0]]), (X1 - X0, Y1 - Y0), flags=cv2.INTER_LINEAR); q = o[Y0:Y1, X0:X1]; o[Y0:Y1, X0:X1] = q * (1 - L[..., 3:]) + L[..., :3]; return o
-def tone(a):      # 길 그림의 또렷한 색에 맞춘다: 조금 진하게 · 아래쪽은 살짝 어둡게
-    c = a[..., :3]; g = c.mean(2, keepdims=True); c = g + (c - g) * 1.22; c = 255 * np.clip(c / 255, 0, 1) ** 1.16; n = a.shape[0]; c = c * np.linspace(1.03, .90, n)[:, None, None]; return np.dstack([c.clip(0, 255), a[..., 3]]).astype(np.uint8)
+BASE = dict(boxt=0, van=.10, suv=.75, hatch=.80, taxi=.85, cargo=.70, sedan=0, kei=.38)      # 차 칠의 진하기(0 = 흰 차)
+def tone(a, n_=''):      # 길 그림의 또렷한 색에 맞춘다. 옆면이 저녁빛에 희뿌옇게 바래던 것을 차 칠의 진하기로 되돌린다(2026-12-27)
+    c = a[..., :3]; al = a[..., 3] > 128; g = c.mean(2, keepdims=True); mx, mn = c.max(2, keepdims=True), c.min(2, keepdims=True); sat = (mx - mn) / np.maximum(mx, 1); t = BASE.get(n_, 0); k = 1.22
+    if t > .3: k = np.clip(t / np.maximum(sat, .12), 1.22, 2.3); k = np.where((sat > .13) & (c[..., 2:3] >= c[..., :1] if n_ != 'suv' and n_ != 'cargo' and n_ != 'kei' else c[..., :1] >= c[..., 2:3] - 14), k, 1.22)
+    elif t == 0: c = c * np.float32([1.05, 1.02, .955]); k = .92      # 흰 차가 분홍으로 물들지 않게
+    c = g + (c - g) * k; c = 255 * np.clip(c / 255, 0, 1) ** 1.30; n = a.shape[0]; c = c * np.linspace(1.03, .90, n)[:, None, None]; return np.dstack([c.clip(0, 255), a[..., 3]]).astype(np.uint8)
 for n in list(LENS_):
     if not os.path.exists(CD + n + '.json'): print('아직 없음', n); continue
-    J = json.load(open(CD + n + '.json')); SP[n] = sorted([(f[0], f[1], f[2], f[3], f[4], tone(cv2.resize(cv2.imread(CD + '%s_%02d.png' % (n, int(k)), -1).astype(np.float32), (max(2, round(f[3])), max(2, round(f[4]))), interpolation=cv2.INTER_AREA)) if f[3] > 30 else tone(cv2.imread(CD + '%s_%02d.png' % (n, int(k)), -1).astype(np.float32))) for k, f in J.items() if f], key=lambda t: t[0])
+    J = json.load(open(CD + n + '.json')); SP[n] = sorted([(f[0], f[1], f[2], f[3], f[4], tone(cv2.resize(cv2.imread(CD + '%s_%02d.png' % (n, int(k)), -1).astype(np.float32), (max(2, round(f[3])), max(2, round(f[4]))), interpolation=cv2.INTER_AREA), n) if f[3] > 30 else tone(cv2.imread(CD + '%s_%02d.png' % (n, int(k)), -1).astype(np.float32), n)) for k, f in J.items() if f], key=lambda t: t[0])
 # 한 바퀴(13.6) 안의 주차 자리 — 왼쪽 · 오른쪽이 서로 엇갈리고 같은 차가 이어 나오지 않는다
 PARK = [('boxt', 2.30), ('kei', 5.10), ('van', 8.45), ('hatch', 11.75), ('suv', 1.05), ('cargo', 4.35), ('taxi', 7.05), ('sedan', 10.45)]
 PARK = [(n, round(z / V) * V) for n, z in PARK]      # 차 자리를 영상 한 장 간격에 맞춘다 — 모든 장이 그 거리에서 뽑은 그림을 그대로 쓴다(cars3d.py GRID=1, 2026-12-27 「주차 차량이 흔들린다」)
@@ -45,11 +49,11 @@ def cars_at(o, d, ox, oy, park, wrap=True):
     for n, s0 in park:
         for t in (range(-1, 3) if wrap else (0,)):
             zz = s0 + t * PER - d
-            if -.52 < zz < 9.4: L.append((zz, n))
+            if -.52 < zz < 13.4: L.append((zz, n))
     for zz, n in sorted(L, reverse=True):
         if n not in SP: continue
         sd = -1 if n in LEFT else 1; a = sd * l; e = .10; sh = np.clip((a - 1.98) / .16, 0, 1) * np.clip((3.75 - a) / .2, 0, 1) * np.clip((Z - zz + .05) / (.07 + .03 * Z), 0, 1) * np.clip((zz + LENS_[n] + .05 - Z) / (.07 + .03 * Z), 0, 1) * (y > 14); o[t0:] = o[t0:] * (1 - (sh * .62)[..., None])      # 차 밑 그림자
-        S_ = SP[n]; hz = float(np.clip((zz - 3.5) / 9, 0, .45)); ew = float(np.clip((9.4 - zz) / 1.2, 0, 1)); k = min(max(int(np.searchsorted([t[0] for t in S_], zz)), 1), len(S_) - 1); A, B = S_[k - 1], S_[k]; u = min(1, max(0, (zz - A[0]) / (B[0] - A[0])))
+        S_ = SP[n]; hz = float(np.clip((zz - 3.5) / 9, 0, .45)); ew = float(np.clip((13.4 - zz) / .9, 0, 1)); k = min(max(int(np.searchsorted([t[0] for t in S_], zz)), 1), len(S_) - 1); A, B = S_[k - 1], S_[k]; u = min(1, max(0, (zz - A[0]) / (B[0] - A[0])))
         if zz < 2.6 or u < .02 or u > .98: A, u = (A if u < .5 else B), 0      # 가까운 차는 모든 장을 뽑아 두었다
         sc = lambda f: (f[0] + .62) / max(zz + .62, .12) if zz < 1.2 else f[0] / zz
         if u == 0: q = sc(A); o = paste(o, A[5], vx + ox + A[1] * q, vy + oy + A[2] * q, q * A[3] / A[5].shape[1], hz, ew)
@@ -70,8 +74,9 @@ def skyc(fr, n, sk, ox, oy):
     if k not in _SK: _SK.clear(); _SK[k] = R((skyfx(SKY['pov1'][:HV], fr, n, sk) if sk else SKY['pov1']).astype(np.float32), gx - ox * .5, gy - oy)
     return _SK[k]
 def world3(sc, d, px=0., py=0., fr=0, n=N1, park=PARK, wrap=True, sk=1., cross=True):
-    ox, oy = px, py; s0 = skyc(fr, n, sk, ox, oy); i = int(d / LEN) if wrap else min(int(d / LEN), len(sc) - 1); at = lambda j: sc[j % len(sc)] if wrap else sc[j]; hi = i + 3 if wrap else min(i + 3, len(sc)); o, z, _ = layer(at(i), d - i * LEN, ox, oy, fr, s0)
-    for j in range(i + 1, hi): dj = d - j * LEN; o2, _, g_ = layer(at(j), dj, ox, oy, fr, s0); seam = np.where(g_, 1.03, 1.63) - dj; w = np.clip((z - seam) / (np.where(g_, .22, .012) * np.maximum(seam, 1)), 0, 1)[..., None]; o = o * (1 - w) + o2 * w
+    ox, oy = px, py; s0 = skyc(fr, n, sk, ox, oy); i = int(d / LEN) if wrap else min(int(d / LEN), len(sc) - 1); at = lambda j: sc[j % len(sc)] if wrap else sc[j]; far = 6; hi = i + far if wrap else min(i + far, len(sc)); new = np.clip((d / LEN - i) / .6, 0, 1); new = new * new * (3 - 2 * new);      # 먼 구간을 여섯까지 잇고 맨 끝 구간은 서서히 나타나게(2.7초마다 전봇대가 툭 바뀌던 것, 2026-12-27)
+    o, z, _ = layer(at(i), d - i * LEN, ox, oy, fr, s0)
+    for j in range(i + 1, hi): dj = d - j * LEN; o2, _, g_ = layer(at(j), dj, ox, oy, fr, s0); seam = np.where(g_, 1.03, 1.63) - dj; w = np.clip((z - seam) / (np.where(g_, .22, .012) * np.maximum(seam, 1)), 0, 1)[..., None] * (new if j == i + far - 1 else 1); o = o * (1 - w) + o2 * w
     o = ground(o, d, ox, oy, cross=cross, end=1e9 if wrap else 1); return cars_at(o.astype(np.float32), d, ox, oy, park, wrap)
 def blur3(sc, d, v, **k): q = 4 if v > .012 else 1; return sum(world3(sc, d + v * .55 * i / q, **k) for i in range(q)) / q
 ROAD3 = ['pov1', 'pov1m', 'pov1', 'pov1m']
@@ -88,7 +93,7 @@ if __name__ == '__main__':
         with mp.Pool(np_) as po: o = po.map(job, L)
         o = [cv2.resize(x, (960, 540), interpolation=cv2.INTER_AREA) for x in o]; o += [o[-1] * 0] * (-len(o) % 2); cv2.imwrite(sys.argv[2], np.vstack([np.hstack(o[i:i + 2]) for i in range(0, len(o), 2)]), [1, 90]); raise SystemExit
     for nm, fn, N in [v for v in (('povgo', 'go', N1), ('povarr', 'arr', NA)) if len(sys.argv) < 2 or v[0] in sys.argv]:
-        out = M + 'v-%s-d.mp4' % nm; p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-maxrate', '3000k', '-bufsize', '6000k', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+        out = (os.environ['OUTD'] + '/firstin-' if os.environ.get('OUTD') else M) + 'v-%s-f.mp4' % nm; p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-maxrate', '3000k', '-bufsize', '6000k', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
         with mp.Pool(np_) as po:
             for i, f in enumerate(po.imap(job, [(fn, i) for i in range(N)], 2)):
                 p.stdin.write(f.tobytes())

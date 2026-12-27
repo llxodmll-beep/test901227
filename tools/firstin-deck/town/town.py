@@ -16,7 +16,7 @@ with bpy.data.libraries.load(LIB) as (a_, b_): b_.meshes = [n for n in a_.meshes
 K = {m.name[2:]: m for m in b_.meshes}; M.update({m.name: m for m in b_.materials})
 PK = ((14, 'c1'), (40, 'c2'), (61, 'c3'))
 if os.environ.get('CARS8'): exec(open(D_ + '/detail8.py', encoding='utf8').read())      # 차량 보강(2026-12-27)
-if MODE in ('orb', 'zoomb', 'zoomc', 'feed'): exec(open(D_ + '/props3d.py', encoding='utf8').read()); pmats(); K['ev'] = ev(); K['lpg'] = lpg(1.35)      # 25쪽 소품(2026-12-26): 전기차 · LPG 용기 3개
+if MODE in ('orb', 'zoomb', 'zoomc', 'zoomv', 'feed'): exec(open(D_ + '/props3d.py', encoding='utf8').read()); pmats(); K['ev'] = ev(); K['lpg'] = lpg(1.35)      # 25쪽 소품(2026-12-26): 전기차 · LPG 용기 3개
 P = 66.0                                    # 한 구간 길이
 def tf(ox, oy, a):                         # 길 좌표(u = 앞으로, v = 오른쪽 +) → 바닥 좌표
     c, s = math.cos(a), math.sin(a); return lambda u, v: (ox + u * c + v * s, oy + u * s - v * c)
@@ -106,7 +106,7 @@ if MINI: mini_town()
 flush()
 KNAMES = {m.name.split('.')[0] for m in K.values()}
 if MODE == 'feed': exec(open(D_ + '/feed3d.py', encoding='utf8').read()); feedset()
-if MODE in ('orb', 'zoomb', 'zoomc', 'feed'):      # 뒷벽 외등(가스 용기) · 골목 불빛(전기차)
+if MODE in ('orb', 'zoomb', 'zoomc', 'zoomv', 'feed'):      # 뒷벽 외등(가스 용기) · 골목 불빛(전기차)
     for (x, y, z), (tx, ty), en, c in (((1.6, 7.6, 5.6), (1.5, 4.9), 520, (1, .84, .62)), ((-13.2, -2.6, 6.4), (-9.6, .6), 620, (1, .90, .78))):
         q = bpy.data.lights.new('pl', 'SPOT'); q.energy = en; q.color = c; q.spot_size = R(78); q.spot_blend = 1; q.shadow_soft_size = .5; o = bpy.data.objects.new('pl', q); bpy.context.scene.collection.objects.link(o); o.location = (x, y, z); o.rotation_euler = (Vector((tx, ty, .8)) - Vector((x, y, z))).to_track_quat('-Z', 'Y').to_euler()
 # ── 빛 · 하늘 ──
@@ -184,12 +184,12 @@ if HQ and not MINI:
     cy.max_bounces = 4; cy.glossy_bounces = 3; cy.adaptive_threshold = .05
 # ── 장면별 움직임 ──
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import orbpath
-N = {'feed': int(12.6 * FPS), 'zoomb': 100, 'zoomc': 100, 'loop': int(P / V0 * FPS), 'arr': int(12.5 * FPS), 'orb': int(orbpath.TOTAL * FPS) + 1}[MODE]; INFO = {}
+N = {'feed': int(12.6 * FPS), 'zoomb': 100, 'zoomc': 100, 'zoomv': 1, 'loop': int(P / V0 * FPS), 'arr': int(12.5 * FPS), 'orb': int(orbpath.TOTAL * FPS) + 1}[MODE]; INFO = {}
 def arrd(t):
     """arr: 시간 → 선두차가 달린 거리. 등속 → 네거리에서 조금 늦춤 → 빌라 앞에 섬"""
-    END = 70 + 9 * U + (62 + 1.9 - 9) - 1.0; d = 26.0; tt = 0; h = 1 / 96
-    while tt < t:
-        vmax = V0 if d < 58 else V0 - (V0 - 7.6) * ease((d - 58) / 14) if d < 86 else 7.6 + 4 * ease((d - 86) / 14); vmax = min(vmax, math.sqrt(max(0, 2 * 3.0 * (END - d))) + .02); d = min(END, d + vmax * h); tt += h
+    END = 70 + 9 * U + (62 + 1.9 - 9) - 1.0; d = 26.0; h = 1 / 240
+    for _ in range(round(t * 240)):      # 1/96 이면 30장/초와 나누어떨어지지 않아 다섯 장마다 한 번씩 더 나아가 화면 전체가 떨렸다(2026-12-27)
+        vmax = V0 if d < 58 else V0 - (V0 - 7.6) * ease((d - 58) / 14) if d < 86 else 7.6 + 4 * ease((d - 86) / 14); vmax = min(vmax, math.sqrt(max(0, 2 * 3.0 * (END - d))) + .02); d = min(END, d + vmax * h)
     return d, END
 def frame(f):
     global CH; t = f / FPS; bl = lambda ph: 420 * max(0, math.sin(2 * math.pi * (2 * t + ph))) ** 2 + 20
@@ -202,7 +202,8 @@ def frame(f):
         SB[0].location = (-46, y + 175, 6)
     elif MODE == 'arr':
         d, END = arrd(t); gap = 13 - 1.8 * ease((d - END + 25) / 25); setT('pump', *path(d)); setT('tank', *path(d - gap)); setT('amb', *path(d - gap - 11.8 - 3.0 * ease((d - END + 25) / 25))); CH = (4.5 * t) - d % 3.3 if False else 4.5 * t; route(path, d + 5, END + 1.5)
-        m = path(d - 13); tm = path(d - 14); ah = path(d - 18)[2]; aa = ah; 
+        m = path(d - 13); tm = path(d - 14); aa = sum(path(d - 18 + 9 * j_ / 12)[2] * (13 - abs(j_)) for j_ in range(-12, 13)) / 169;      # 네거리에서 카메라가 갑자기 돌기 시작하고 멈추지 않게 앞뒤 9m 를 고르게 섞는다
+        
         # 드론: 뒤 · 왼쪽 위에서 따라가다가, 서면 앞으로 올라가 빌라와 두 차를 함께 본다
         k = ease((d - 102) / (END - 104)); back = Vector((-math.cos(aa), -math.sin(aa), 0)); lf = Vector((-math.sin(aa), math.cos(aa), 0)); up = 5.5 * ease((t - 5.9) / 1.3) * ease((9.6 - t) / 1.5); p = Vector((m[0], m[1], 0)) + back * 32.5 + lf * 10 + Vector((0, 0, 18.5 + up));      # up: 네거리 모퉁이 건물 지붕이 화면을 가리지 않게 그 순간만 높이 뜬다
         p2 = Vector((23.1 - 1.6 * ease((t - 9) / 4), -46, 20)); pp = p.lerp(p2, k); q = Vector((tm[0], tm[1], 1.4)).lerp(Vector((12.3, -6.0, 4.6)), k); mid = 4 * k * (1 - k); am = Vector(path(d - gap - 14.8)[:2] + (1.4,)); look(pp, q.lerp(am, .34 * mid), 30 - 6.5 * mid)      # mid: 빌라 앞으로 돌아 나가는 동안 화각을 넓혀 맨 뒤 구급차까지 담는다
@@ -213,6 +214,7 @@ def frame(f):
             u = max(0, min(1, (t - 1.8) / 7.8)); v = u / .36 * .25 if u < .36 else (.25 + (u - .36) / .30 * .5 if u < .66 else .75 + (u - .66) / .34 * .25); v = .5 * v + .5 * (u - math.sin(2 * math.pi * u) / (2 * math.pi) * .3); k0 = ease(t / 1.8); k2 = ease((t - 9.4) / 1.8); a_ = math.radians(-90 - 360 * v); r_ = 31 + 1.5 * math.sin(2 * math.pi * v * 4 - 1.57)
             pt = Vector((r_ * math.cos(a_), r_ * math.sin(a_), 21)); p0 = Vector((-9.4, -18.4, 8.0)); pr = Vector((-11.5, -11.0, 25.5)); kz = ease(t / 1.25); p_ = p0.lerp(pt, k0); p_.z = 8.0 + 13.0 * kz; p_ = p_.lerp(pr, k2); look(p_, Vector((-3.5, -6, 2.2)).lerp(Vector((0, -2.0, 4.2)), k0).lerp(Vector((-.9, -.2, 12.4)), k2), 27 + 4 * k2 + 27 * (1 - k0))      # 출발은 이착륙장 바로 위 — 먼저 솟은 뒤 물러난다(맞은편 집을 뚫지 않게)
         if MODE == 'zoomb': g_ = math.radians(232 + 26 * f / N); look((-9.6 + 9.0 * math.cos(g_), 1 + 9.0 * math.sin(g_), 3.9), (-9.6, 1, .72), 54)      # 확대 창: 드론이 당겨 찍은 화면
+        if MODE == 'zoomv': look((-1.2, -16.5, 11.6), (-2.75, -4.9, 10.62), 118); VB[0].hide_render = True      # 구조대상자 확대 창의 바탕 = 빈 4층 창(사람은 post 에서 고화질 그림으로, 2026-12-27)
         if MODE == 'zoomc': g_ = math.radians(100 - 22 * f / N); look((1.55 + 11 * math.cos(g_), 4.6 + 11 * math.sin(g_), 5.0), (1.45, 5.0, 1.65), 60)
     if MODE != 'loop':
         for j, (o, i, im) in enumerate(FB): i.image = im[int(f * .8 * 24 / FPS + j * 9) % len(im)]

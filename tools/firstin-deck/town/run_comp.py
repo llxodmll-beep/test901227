@@ -6,10 +6,8 @@ from PIL import Image, ImageDraw, ImageFont
 S=os.environ['WORK']+'/'; C=S+'cx/'; R=30; VX,VY,VW,VH=96,55,1728,583; G=lambda a,s:cv2.GaussianBlur(a,(0,0),s)
 J=json.load(open(C+'climb.json')); ease=lambda u:(lambda v:v*v*(3-2*v))(max(0.,min(1.,u))); back=lambda u:1+2.7*(u-1)**3+1.7*(u-1)**2 if u<1 else 1
 rd=lambda p:cv2.resize(cv2.imread(p),(VW,VH),interpolation=cv2.INTER_CUBIC).astype(np.float32)
-ST=[rd(p) for p in sorted(glob.glob(C+'st_*.jpg'))]; PT=sorted(glob.glob(C+'pt_*.jpg')); assert len(ST)==22; print(len(PT))
-M7=cv2.imread(S+'au2/M07_0.png').astype(np.float32)
+ST=[rd(p) for p in sorted(glob.glob(C+'st_*.jpg'))]; assert len(ST)==22
 fea=np.ones((VH,VW),np.float32); r=np.clip(np.arange(VH)/70.,0,1); fea*=r[:,None]; c=np.clip(np.arange(VW)/26.,0,1); fea*=c*c[::-1]
-BG=M7.copy(); BG[188:640,96:1826]=BG[660:661,96:1826]*0+np.float32([52,30,20])
 clean=cv2.imread(S+'bg7_1.png').astype(np.float32)
 # 인물 조각
 SP={}
@@ -53,6 +51,23 @@ def stamp(im,L,x,y,sc,al):
 SL=[((63,127,224),6.9,'60점 이상',372,468),((18,163,160),13.9,'60점 이상',751,382),((255,106,26),20.6,'70점 이상',1090,292)]
 CARD=[(96,648,642,900),(664,648,1284,900),(1260,648,1826,900)]; CARD=[(96,648,642,900),(700,648,1232,900),(1286,648,1826,900)]
 rng=np.random.default_rng(5); SPK=[(rng.uniform(0,6.28),rng.uniform(120,620),rng.uniform(2,6),rng.uniform(.5,1.4)) for _ in range(90)]
+# 패치(2026-12-27 새 판 patch_lux.py): 멀리서 한 바퀴 반 돌며 날아와 받침 앞면에 붙고, 붙은 뒤 빛이 한 번 스친다
+_p=np.asarray(Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../taestep/media/firstin-patch-lux.png'))).astype(np.float32); PW,PH=_p.shape[1],_p.shape[0]; PCH=np.dstack([_p[...,[2,1,0]],_p[...,3]/255]); PCH[...,:3]*=PCH[...,3:]; PSM=[PCH]
+for _k in (2,4): PSM.append(cv2.resize(PCH,(PW//_k,PH//_k),interpolation=cv2.INTER_AREA))
+PBK=PCH.copy(); PBK[...,:3]=np.float32([34,26,22])*PBK[...,3:]
+QD=np.float32([[1358,451],[1772,460],[1769,578],[1355,569]]); QC=QD.mean(0)
+def patchfx(im,u,z):
+    e=min(1,u); k=1-(1-e)**3; th=(1-k)*3*np.pi; sc=.10+.90*k if z<0 else 1+.045*np.exp(-z*9)*np.cos(z*34); off=np.float32([(1-k)*150,-(1-k)*330-60*np.sin(np.pi*e)*(1-e)]); fc=np.cos(th)>=0; pts=[]
+    for (X,Y),q in zip(((-1,-1),(1,-1),(1,1),(-1,1)),QD): d=q-QC; per=1/(1+.42*X*np.sin(th)*(sc if z<0 else 0)); ux=(QD[1]+QD[2]-QD[0]-QD[3])/4; uy=(QD[2]+QD[3]-QD[0]-QD[1])/4; pts.append(QC+off+(ux*X*np.cos(th)+uy*Y)*per*sc)
+    pts=np.float32(pts); al=min(1,e*5); w=np.linalg.norm(pts[1]-pts[0]); src=PCH if fc else PBK; lv=0 if w>900 else 1 if w>520 else 2
+    if fc: src=PSM[lv] if lv<2 or w<460 else PSM[1]
+    h_,w_=src.shape[:2]; big=2; A=cv2.getPerspectiveTransform(np.float32([[0,0],[w_,0],[w_,h_],[0,h_]]),(pts-np.float32([1100,60]))*big)
+    if abs(np.cos(th))<.03: return
+    if fc and z>.12:      # 스치는 빛
+        v=(z-.12)/.75
+        if v<1: gx_=np.arange(w_,dtype=np.float32)[None]+np.arange(h_,dtype=np.float32)[:,None]*.6; b_=np.exp(-((gx_-(v*1.5-.2)*w_)/(.055*w_))**2)[...,None]*src[...,3:]; src=src.copy(); src[...,:3]=src[...,:3]+b_*np.float32([190,215,235])*.55
+    W=cv2.warpPerspective(src,A,(820*big,580*big),flags=cv2.INTER_AREA if 0 else cv2.INTER_LINEAR); W=cv2.resize(W,(820,580),interpolation=cv2.INTER_AREA); H=min(580,im.shape[0]-60); R_=im[60:60+H,1100:1920]; W=W[:H]
+    s_=G(np.roll(np.roll(W[...,3],int(7*k),0),4,1),6)[...,None]*.6*k*al; R_[:]=R_*(1-s_)+np.float32([10,6,6])*s_; R_[:]=R_*(1-W[...,3:]*al)+W[...,:3].clip(0,255)*al
 def tw_(j): return dict(hits).get(j,99)
 EDGE=np.clip((640-np.arange(1080))/12.,0,1)*np.clip(np.arange(1080)/24.,0,1); EDGE=(EDGE*EDGE*(3-2*EDGE)).astype(np.float32)[:,None,None]
 def frame(q):
@@ -61,9 +76,10 @@ def frame(q):
     if t<TLN: b=ST[min(21,n)].copy(); 
     if t<TLN and n and n<=21: h=hits[n-1][1]; e=min(1,(t-h)/.09); b=ST[n-1]*(1-e)+ST[n]*e; k=np.exp(-(t-h)*7)*e; d=np.clip(ST[n]-ST[n-1],0,None); b=b+d*.85*k+G(d,18)*1.8*k
     if t>=TLN:
-        v=(t-TLN)/(TPS-TLN)*PRE if t<TPS else PRE+t-TPS; i=v*20; i0=min(len(PT)-1,int(i)); i1=min(len(PT)-1,i0+1); f=i-int(i); b=rd(PT[i0]); b=rd(PT[i1]) if f>.5 else b
+        b=ST[21]
     im=clean.copy(); f=fea[...,None]; reg=im[VY:VY+VH,VX:VX+VW]; reg[:]=reg*(1-f)+b*f
     hi=np.clip(reg-195,0,60)*(reg.max(2,keepdims=True)>225); reg+=G(hi,10)*1.0
+    if t>TPS: patchfx(im,(t-TPS)/(THIT-TPS),t-THIT)
     # 인물
     sk=0
     if t<TJ:
@@ -91,7 +107,7 @@ def frame(q):
         if TR_<=t<TPO: put(im,'land',PLX,PLY+4,1) if z<.35 else put(im,'rise',PLX,PLY+4,1,1,.97+.03*ease(z/3))
         if t>=TPO: z=(t-TPO); put(im,'point',PLX-2,PLY+4,1,1+.05*np.exp(-z*10)*np.cos(z*26),1+.006*np.sin(z*2.1))
         if t>THIT:
-            z=t-THIT; fl=np.exp(-z*5); cx,cy=1594,515; ell(im,cx,cy,330,120,(120,190,255),.55*fl,60)
+            z=t-THIT; fl=np.exp(-z*5); cx,cy=1565,515; ell(im,cx,cy,300,90,(120,190,255),.30*fl,50)
             for a_,v,s_,l in SPK:
                 if z<l: X=cx+np.cos(a_)*v*(1-np.exp(-z*3)); Y=cy+np.sin(a_)*v*.55*(1-np.exp(-z*3))+120*z*z; cv2.circle(im,(int(X),int(Y)),max(1,int(s_*(1-z/l))),(90,190,255),-1,cv2.LINE_AA)
             sk=7*np.exp(-z*9)*np.sin(z*70)
