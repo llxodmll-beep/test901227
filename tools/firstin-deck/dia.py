@@ -25,7 +25,7 @@ class Dia:
 
     def dot(s, x, y, n, c, d, on=False):
         s.o.append(s.S(round(x, 1), y, 36, 36, WH if on else c, shape='ellipse', radius=18, anim='pop', delay=round(d, 2), rd=0, **s.k))
-        s.o.append(s.T(round(x - 12, 1), y + 1, 60, 34, str(n), 25, c if on else '#FFFFFF', 800, 'center', lh=1.36, anim='pop', delay=round(d, 2), nogrow=1, rd=0, **s.k))
+        s.o.append(s.T(round(x - 12, 1), y + 1, 60, 34, str(n), 25, 'rgb(138,44,0)' if on else '#FFFFFF', 800, 'center', lh=1.36, anim='pop', delay=round(d, 2), nogrow=1, rd=0, **s.k))
 
     def cell(s, x, y, w, h, t, fs, on, d, anim='pop'):
         s.box(x, y, w, h, '', on=on, d=d, anim=anim)
