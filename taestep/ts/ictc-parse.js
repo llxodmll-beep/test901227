@@ -128,6 +128,17 @@
     return out;
   }
 
+  /* 주차별 운영 계획 표: [주차, 기간, 과정] 줄 → [{ w, s, e, t:[줄], k(edu·exam·special·off·prep) }]. 두 주를 합친 칸은 아랫줄에 과정이 없으므로 앞 주의 것을 잇는다 */
+  function weekRows(rows, year) {
+    const out = []; for (const r of rows) {
+      const w = +(r[0] || '').trim(), d = /^\d{1,2}$/.test((r[0] || '').trim()) && (r[1] || '').match(/^\s*(?:\d{2}\.)?(\d{1,2})\.\s*(\d{1,2})\.\s*~\s*(?:\d{2}\.\s*)?(\d{1,2})\.\s*(\d{1,2})\.\s*$/); if (!d || w < 1 || w > 53 || out.some(x => x.w === w)) continue;
+      const sy = w === 1 && +d[1] === 12 ? year - 1 : year, ey = +d[3] < +d[1] ? sy + 1 : sy; const tx = (r[2] || '').replace(/\s+/g, ' ').trim().replace(/^-\s*|\s*-$/g, '').trim();
+      const o = { w, s: `${sy}-${pad(d[1])}-${pad(d[2])}`, e: `${ey}-${pad(d[3])}-${pad(d[4])}`, t: tx ? tx.split(/\s+(?=제\s*\d+\s*기)/) : [] };
+      if (!tx) { const p = out[out.length - 1]; if (p && p.w === w - 1) { o.t = p.t; o.k = p.k; } } else o.k = /평가/.test(tx) ? 'exam' : /드론|특성화/.test(tx) ? 'special' : /제\s*\d+\s*기/.test(tx) ? 'edu' : /\d{1,2}\.\s*\d{1,2}|휴/.test(tx) ? 'off' : 'prep';
+      out.push(o);
+    } return out.length >= 10 ? out.sort((a, b) => a.w - b.w) : [];
+  }
+
   /* 운영계획(hwpx)의 「교육 및 평가 일정표」 → [{ kind(edu·special·exam), course, target, no, s, e, n, memo }] */
   async function parsePlan(name, buf) {
     const files = await unzip(buf); const secs = files.filter(f => /^Contents\/section\d+\.xml$/.test(f.path)).sort((a, b) => a.path.localeCompare(b.path, 'en', { numeric: true }));
@@ -150,9 +161,9 @@
       const k = [o.kind, o.course, o.target, o.no, o.s].join('|'); if (seen.has(k)) continue; seen.add(k); out.push(o);
     }
     out.sort((a, b) => a.s.localeCompare(b.s));
-    return { year, items: out, file: name };
+    const weeks = weekRows(rows, year); return Object.assign({ year, items: out, file: name }, weeks.length ? { weeks } : {});
   }
 
-  const api = { S, K, day, meta, parseSheet, parseBook, parsePlan, unzip, LEVELS };
+  const api = { S, K, day, meta, parseSheet, parseBook, parsePlan, weekRows, unzip, LEVELS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ICTCParse = api;
 })(typeof self !== 'undefined' ? self : this);
