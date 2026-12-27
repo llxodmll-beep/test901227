@@ -42,14 +42,19 @@ NEW3 = [("firstin-s-cmdr-act2-d.webp", "지휘관 · 가리키며 지시"), ("fi
 ICON = [("tongje-icp-icon-%d.png" % (i + 1), n) for i, n in enumerate(["상황조사반", "현장지휘반", "안전관리반", "구급지휘반", "통신지원반", "자원지원반", "급수관리반"])] + [("tongje-icp-star.png", "별 · 노랑"), ("tongje-icp-star-b.png", "별 · 주황"), ("tongje-ic-30.png", "펌프차"), ("tongje-ic-29.png", "구급차"), ("iso/s-amb3d-e.png", "구급차 · 흰색")]
 MENU = [("deck", "교안"), ("drone", "드론"), ("doc", "문서"), ("indoor", "지도"), ("ictc", "센터"), ("send", "전송"), ("library", "자료실"), ("note", "회의"), ("skins", "스킨"), ("home", "홈")]
 VID = [("firstin-v-judges.mp4", 1), ("firstin-cover.mp4", 5), ("firstin-cover-c.mp4", 5), ("firstin-cover-d.mp4", 5), ("mbrief/opening-icc-fire.mp4", 7), ("mbrief/opening-icc-action-j.mp4", 8), ("firstin-cover-e.mp4", 8), ("firstin-v-follow-b.mp4", 1), ("firstin-v-follow-arr-b.mp4", 11), ("firstin-v-orbit-e.mp4", 0.2), ("firstin-v-povgo-b.mp4", 1), ("firstin-v-povarr-b.mp4", 6), ("firstin-v-povgo-c.mp4", 2), ("firstin-v-povarr-c.mp4", 9)]
+# 대원이 서 있는 배경 — 작은 헬멧까지 새 헬멧으로 바꿔 싣는다(helm_bg.py, 2026-12-27 사용자 요청). 원본은 그대로
+HM = "arrive arrive2 cmd cmd0 assign request request2 deploy deploy2 entry cutz2 cut1 rescue handover handover2 after front".split()
+def hm(src): b = os.path.basename(src); return b.startswith(G) and b.endswith(".jpg") and b[len(G):-4].split("-")[0] in HM
 def t(src, ext=None):
-    b = os.path.basename(src); n, e = b.rsplit(".", 1); return "media/iso/t-" + n + "." + (ext or ("jpg" if e == "jpg" else "webp"))
+    b = os.path.basename(src); n, e = b.rsplit(".", 1); n += "-hm" if hm(src) else ""; return "media/iso/t-" + n + "." + (ext or ("jpg" if e == "jpg" else "webp"))
 def one(a):
     src, w, h, fx, fy, *zm = a; o = "taestep/" + t(src)
     if os.path.exists(o): return
     im = Image.open(MM + src)
     if src.endswith(".jpg"):
-        im = im.convert("RGB"); W, H = im.size; k = max(w / W, h / H); cw, ch = w / k, h / k; x, y = (W - cw) * fx, (H - ch) * fy
+        im = im.convert("RGB")
+        if hm(src): import helm_bg, numpy as np; a, c = helm_bg.helm(np.array(im)[..., ::-1].copy(), os.path.basename(src)[len(G):-4]); im = Image.fromarray(a[..., ::-1]); print(src, "헬멧", c)
+        W, H = im.size; k = max(w / W, h / H); cw, ch = w / k, h / k; x, y = (W - cw) * fx, (H - ch) * fy
         if zm: cw, ch = cw / zm[0], ch / zm[0]; x, y = min(max(W * fx - cw / 2, 0), W - cw), min(max(H * fy - ch / 2, 0), H - ch)      # fx · fy = 가운데로 둘 곳
         im.resize((w, h), Image.LANCZOS, box=(x, y, x + cw, y + ch)).save(o, quality=86, optimize=True, progressive=True); return
     if getattr(im, "n_frames", 1) > 1:
