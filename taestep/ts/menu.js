@@ -1,3 +1,7 @@
+/* 회의록(claude.ai) 링크: 안드로이드에서는 누르면 Claude 앱이 가로채 열고, 앱 안에서는 마이크가 막혀 녹음이 안 된다(2026-12-27 갤럭시탭 진단).
+   그래서 안드로이드에서는 크롬을 지정해 연다. 크롬이 없으면 원래 주소로. 다른 기기는 그대로 새 창 */
+window.TSOut = u => { if (!/^https:\/\/claude\.ai\//.test(u) || !/Android/i.test(navigator.userAgent)) return false; location.href = 'intent://' + u.slice(8) + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(u) + ';end'; return true; };
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href^="https://claude.ai/"]'); if (a && !e.defaultPrevented && window.TSOut(a.href)) e.preventDefault(); });
 /* TAESTEP 메뉴 건너가기 — 교안 · 드론 · 문서 화면 위쪽에서 다른 메뉴로 한 번에 간다(메인을 거치지 않게).
    · <script src="ts/menu.js" data-cur="deck|drone|doc|indoor|ictc|send|library|skin"> 로 지금 메뉴를 알려 준다.
    · 드론 · 문서는 관리자 전용이라 관리자에게만 보인다(access.js 가 html 에 is-admin 을 붙인다). */
