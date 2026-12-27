@@ -10,6 +10,7 @@
 const TSStore = (() => {
   const ROOT = 'taestep/';
   const fileId = t => String(t || '').replace(/[\\/:*?"<>|#%&+]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80) || '새 교안';
+  const pre = u => typeof window !== 'undefined' && window.TSPre ? TSPre(u) : null; // index.html 이 먼저 불러 둔 것(한 번만)
   const bust = u => u + (u.includes('?') ? '&' : '?') + 't=' + Date.now();
   const KEEP_DAYS = 30;
 
@@ -32,11 +33,11 @@ const TSStore = (() => {
 
   /* ---------- 읽기 ---------- */
   let ixFail = false; /* 목록 파일을 못 읽었는지(빈 목록과 구분) */
-  async function index() { try { const r = await fetch(bust('decks/index.json'), { cache: 'no-store' }); if (r.ok) { const j = await r.json(); ixFail = false; return j; } } catch (e) { } ixFail = true; return { items: [] }; }
+  async function index() { try { const r = await (pre('decks/index.json') || fetch(bust('decks/index.json'), { cache: 'no-store' })); if (r.ok) { const j = await r.json(); ixFail = false; return j; } } catch (e) { } ixFail = true; return { items: [] }; }
   const meta = d => ({ id: d.id, title: d.title || d.id, subtitle: d.subtitle || '', audience: d.audience || '', minutes: d.minutes || 0, slides: d.locked ? (d.n || 0) : (d.slides || []).length, theme: d.theme || 'midnight', modified: d.modified || '', folder: d.folder || '' });
   const pending = (d, r) => !!d && !d._synced && (!r || (d.modified || '') > (r.modified || '')); // 저장 안 한 변경이 있는 작업본
   /* 목록 카드용 작은 그림(tools/deck-thumb/make.js 가 만든다): { 교안: { m: 만든 때의 수정 시각, n: [장 번호] } } */
-  let thP = null; const thumbs = () => thP || (thP = fetch(bust('decks-thumb/index.json'), { cache: 'no-store' }).then(r => r.ok ? r.json() : {}).catch(() => ({})));
+  let thP = null; const thumbs = () => thP || (thP = (pre('decks-thumb/index.json') || fetch(bust('decks-thumb/index.json'), { cache: 'no-store' })).then(r => r.ok ? r.json() : {}).catch(() => ({})));
   const thumbUrl = (id, m) => `decks-thumb/${encodeURIComponent(id)}.webp?m=${encodeURIComponent(m || '')}`;
   /* 잠근 폴더로 옮기거나 지운 교안의 작은 그림은 저장소에서도 뺀다(저장 이력에는 남는다) */
   async function thumbDrop(id) { try { if (!(await thumbs())[id]) return; const path = `${ROOT}decks-thumb/${id}.webp`, f = await getFile(path); if (f) await api(cUrl(path), { method: 'DELETE', body: JSON.stringify({ message: 'TAESTEP 목록 그림 빼기', sha: f.sha, branch: repo().branch }) }, true); } catch (e) { console.warn('목록 그림을 빼지 못함', e); } }

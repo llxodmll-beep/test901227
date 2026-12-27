@@ -2,7 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script src="ts/compat.js"></script><meta name="theme-color" content="#121314"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TAESTEP"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="manifest.webmanifest"><link rel="preload" href="ts/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="ts/fonts.css"><link rel="stylesheet" href="ts/engine.css"><link rel="stylesheet" href="ts/app.css?v=53"><link rel="stylesheet" href="ts/jarvis.css">
+<script src="ts/compat.js"></script><meta name="theme-color" content="#121314"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TAESTEP"><meta name="apple-mobile-web-app-status-bar-style" content="default"><script>/* 목록 자료를 프로그램보다 먼저 부른다(store.js · access.js 가 한 번씩 받아 쓴다) */
+window.TSPre=(()=>{const m={},at=Date.now();['admin.json','decks/index.json','decks-thumb/index.json'].forEach(u=>{m[u]=fetch(u+'?t='+at,{cache:'no-store'});m[u].catch(()=>{})});return u=>{const p=m[u];delete m[u];return p&&Date.now()-at<15000?p:null}})();
+</script><link rel="manifest" href="manifest.webmanifest"><link rel="preload" href="ts/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="ts/fonts.css"><link rel="stylesheet" href="ts/engine.css"><link rel="stylesheet" href="ts/app.css?v=53"><link rel="stylesheet" href="ts/jarvis.css">
 <title>TAESTEP</title>
 <meta name="description" content="AI 미래형 현장지휘 교육체계 — 인천소방학교 지휘역량강화센터">
 <meta property="og:type" content="website"><meta property="og:site_name" content="TAESTEP"><meta property="og:title" content="TAESTEP — AI 미래형 현장지휘 교육체계"><meta property="og:description" content="인천소방학교 지휘역량강화센터"><meta property="og:url" content="https://llxodmll-beep.github.io/test901227/taestep/"><meta property="og:image" content="https://llxodmll-beep.github.io/test901227/taestep/ts/art/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
@@ -30,7 +32,10 @@
 const f=()=>{const on=location.hash!=='#slides';g.hidden=!on;g.classList.remove('leaving');H.classList.toggle('at-gate',on);document.querySelectorAll('.hm-top,.hm-wrap').forEach(e=>e.hidden=on)};f();addEventListener('hashchange',()=>{if(document.startViewTransition&&!document.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const t=document.startViewTransition(f);[t.ready,t.finished,t.updateCallbackDone].forEach(p=>p.catch(()=>{}))}else f()});addEventListener('pageshow',f);
 addEventListener('DOMContentLoaded',()=>{f();if(window.TSAccess||typeof TSAccess!=='undefined')TSAccess.modeSwitch(document.getElementById('gateSw'),{cls:'gate-sw'})})})();
 </script>
-<script src="ts/jarvis-core.js" defer></script><script src="ts/jarvis.js" defer></script><script src="ts/holo.js" defer></script>
+<script>/* 메인 화면의 자비스는 메인 화면을 볼 때만 부른다 — 교안 목록(#slides)으로 바로 들어오면 목록이 회선과 계산을 먼저 쓴다 */
+(function(){let done=0;const go=()=>{if(done||location.hash==='#slides')return;done=1;['ts/jarvis-core.js','ts/jarvis.js'].forEach(u=>{const s=document.createElement('script');s.src=u;s.async=false;document.head.appendChild(s)})};
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',go);else go();addEventListener('hashchange',go);addEventListener('pageshow',go)})();
+</script><script src="ts/holo.js" defer></script>
 <header class="top hm-top">
   <a class="brand" href="./"><img src="icon.svg" alt=""><b>TAESTEP</b></a>
   <label class="hm-search"><svg class="hi" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="교안 제목 · 폴더 검색" autocomplete="off"><kbd>/</kbd></label>
