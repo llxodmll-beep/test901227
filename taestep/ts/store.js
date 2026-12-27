@@ -45,7 +45,7 @@ const TSStore = (() => {
     const [ix, drafts] = await Promise.all([index(), draftAll()]);
     const map = new Map((ix.items || []).map(x => [x.id, Object.assign({}, x, { where: 'repo' })]));
     (drafts || []).forEach(d => { const r = map.get(d.id); if (!r) map.set(d.id, Object.assign(meta(d), { where: d._synced ? 'repo' : 'device' })); else if ((d.modified || '') > (r.modified || '')) map.set(d.id, Object.assign(meta(d), { where: d._synced ? 'repo' : 'both' })); });
-    return [...map.values()].sort((a, b) => (b.modified || '').localeCompare(a.modified || ''));
+    const t = x => x.modified || ''; return [...map.values()].sort((a, b) => t(a) < t(b) ? 1 : t(a) > t(b) ? -1 : 0); /* 날짜 글자라 그대로 견준다 — localeCompare 는 처음 부를 때 느린 기기에서 0.1초쯤 걸린다 */
   }
   /* 잠근 폴더의 교안은 암호화되어 있다({ enc: 1, iv, ct } + 겉에 보이는 제목 · 폴더 · 장 수). 관리자(열쇠 있음)면 풀어서, 아니면 '잠김' 껍데기로 준다 */
   async function unwrap(d, id) { if (!d) return d; d.id = id; if (!d.enc) return d; const A = typeof TSAccess !== 'undefined' ? TSAccess : null; if (A) await A.ready;

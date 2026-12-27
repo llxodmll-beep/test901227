@@ -417,6 +417,8 @@ button.sum{font:inherit}
 .ah{margin:22px 0 10px;font-size:16px;font-weight:700}.abox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start;margin-bottom:14px}
 .acol{border:1px solid rgba(221,221,219,.18);border-radius:8px;background:#2E2D2D;min-width:0}.acol>summary{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;cursor:pointer;list-style:none;border-radius:8px}.acol>summary::-webkit-details-marker{display:none}.acol>summary b{font-size:17px}.acol>summary span{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}.acol>summary::after{content:'';width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-2px) rotate(45deg)}.acol[open]>summary::after{transform:translateY(2px) rotate(225deg)}
 .acol .alic,.acol>.muted{margin:0;padding:0 16px 12px;font-size:13.5px;color:var(--muted)}.acol ol{margin:0;padding:0 16px 8px;list-style:none}.acol li{display:flex;gap:12px;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}.acol li>div{min-width:0}.acol li b{display:block;font-size:15px}.acol li b i{margin-left:7px;font-style:normal;font-weight:500;font-size:13.5px;color:var(--muted)}.acol li small{display:block;font-size:13px;color:var(--muted);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}.acol li small.also{color:#F0A46A}.acol .ar{text-align:right;flex:0 1 auto;max-width:46%;font-size:14px;word-break:keep-all;overflow-wrap:anywhere}
+.ah small{margin-left:8px;font-size:13px;font-weight:500;color:var(--muted)}.acol .ar:has(.rin){flex:0 0 46%}
+.rin{width:100%;height:36px;padding:0 10px;border:1px solid rgba(221,221,219,.22);border-radius:6px;background:#242323;color:inherit;font:inherit;font-size:14px;text-overflow:ellipsis}.rin:hover{border-color:rgba(221,221,219,.45)}.rin:focus{outline:2px solid #F0863A;outline-offset:0;border-color:transparent}.acol .ar .rin+small{margin-top:3px}@media (max-width:860px),(pointer:coarse){.rin{height:44px;font-size:16px}.acol .ar:has(.rin){flex-basis:54%;max-width:54%}}
 @media (min-width:861px){.cgrid.even{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hb.lic .hbr{grid-template-columns:118px minmax(0,1fr) 70px}table.atab td,table.atab th{text-align:left}table.atab td:last-child,table.atab th:last-child{text-align:right}
 @media (max-width:860px){.hb.lic .hbr{grid-template-columns:104px minmax(0,1fr) 60px}}
@@ -1048,14 +1050,14 @@ function asstView(){
   const tbl=`<details class="xt"><summary>표로 보기 — 보조교관별 참여 기수 (${W.length}명)</summary><div class="tbl-wrap"><table class="xtab atab"><thead><tr><th>성명</th><th>소속</th><th>계급</th><th>자격</th><th>참여 기수</th><th>횟수</th></tr></thead><tbody>${W.sort((a,b)=>b.cs.length-a.cs.length||a.name.localeCompare(b.name,'ko')).map(w=>`<tr><th>${esc(w.name)}</th><td>${esc(w.org||'–')}</td><td>${esc(w.rank||'–')}</td><td>${esc([...w.lic].join(' · ')||'–')}</td><td>${w.cs.map(id=>esc(cn(id))).join(' · ')}</td><td><b>${w.cs.length}</b></td></tr>`).join('')}</tbody></table></div></details>`;
   /* 기수별 명단: 기수마다 한 칸. 다른 기수에도 참여한 사람은 이름 아래에 그 기수를 적는다. 휴대전화에서는 기수 이름을 눌러 펼친다 */
   const wide=innerWidth>860,roster=`<div class="abox">${sel.map(id=>{const L=all.filter(x=>x.cid===id),lc=LO.slice().reverse().map(l=>[l,L.filter(x=>x.r.license===l).length]).filter(x=>x[1]);
-    return `<details class="acol"${wide||sel.length===1?' open':''}><summary><b>${esc(cn(id))}</b><span>${L.length?`${L.length}명`:'명단 없음'}</span></summary>${L.length?`${lc.length?`<p class="alic">${lc.map(([l,n])=>`${esc(l)} ${n}명`).join(' · ')}</p>`:''}<ol>${L.map(x=>{const o=who.get(nm(x)).cs.filter(c=>c!==id);return `<li><div><b>${esc(nm(x))}<i>${esc(orgNorm(x.r.rank))}</i></b><small>${esc(orgNorm(x.r.org)||'소속 미입력')}</small>${o.length&&!isEmpty(x.r.name)?`<small class="also">${o.map(c=>esc(cn(c))).join(' · ')}에도 참여</small>`:''}</div><div class="ar"><span>${esc(orgNorm(x.r.role)||'역할 미입력')}</span>${x.r.license?`<small>${esc(x.r.license)}</small>`:''}</div></li>`}).join('')}</ol>`:'<p class="muted">이 기수의 [보조교관] 탭에 넣으면 나옵니다.</p>'}</details>`}).join('')}</div>`;
+    return `<details class="acol"${wide||sel.length===1?' open':''}><summary><b>${esc(cn(id))}</b><span>${L.length?`${L.length}명`:'명단 없음'}</span></summary>${L.length?`${lc.length?`<p class="alic">${lc.map(([l,n])=>`${esc(l)} ${n}명`).join(' · ')}</p>`:''}<ol>${L.map(x=>{const o=who.get(nm(x)).cs.filter(c=>c!==id);return `<li><div><b>${esc(nm(x))}<i>${esc(orgNorm(x.r.rank))}</i></b><small>${esc(orgNorm(x.r.org)||'소속 미입력')}</small>${o.length&&!isEmpty(x.r.name)?`<small class="also">${o.map(c=>esc(cn(c))).join(' · ')}에도 참여</small>`:''}</div><div class="ar">${EDIT?`<input class="rin" type="text" data-arole="${esc(id)}" data-i="${store.courses[id].assistants.indexOf(x.r)}" value="${esc(x.r.role||'')}" list="roleOpts" placeholder="업무 입력" autocomplete="off" title="${esc(x.r.role||'')}" aria-label="${esc(cn(id))} ${esc(nm(x))} 담당 업무">`:`<span>${esc(orgNorm(x.r.role)||'역할 미입력')}</span>`}${x.r.license?`<small>${esc(x.r.license)}</small>`:''}</div></li>`}).join('')}</ol>`:'<p class="muted">이 기수의 [보조교관] 탭에 넣으면 나옵니다.</p>'}</details>`}).join('')}</div>${EDIT?`<datalist id="roleOpts">${byRole.filter(r=>r[0]!=='미입력').map(r=>`<option value="${esc(r[0])}">`).join('')}</datalist>`:''}`;
   return `<section class="card">${head}
   <div class="sumrow s4">${tile('투입 인원',all.length,'명',sel.length>1?`${sel.length}개 기수 합계(연인원)`:esc(cn(sel[0])),'main')}${tile('실인원',W.length,'명',multi?`${multi}명은 여러 기수에 참여`:'여러 기수 참여자 없음')}${tile('지도조종자',uniqLic('지도조종자'),'명',`실기평가조종자 ${uniqLic('실기평가조종자')}명 · 실인원 기준`)}${tile('교관 1명당 교육생',tr?(tr/all.length).toFixed(1):'–',tr?'명':'',tr?`교육생 ${tr}명 ÷ 보조교관 ${all.length}명`:'교육생 명단 없음')}</div>
-  <h4 class="ah">기수별 보조교관 명단</h4>${roster}
+  <h4 class="ah">기수별 보조교관 명단${EDIT?' <small>담당 업무 칸을 눌러 바로 고칩니다 · 고친 뒤 오른쪽 위 [저장]</small>':''}</h4>${roster}
   <div class="cgrid even">
    <div class="cbox"><h4>자격별 <small>명단의 「자격」 칸</small></h4>${bars(byL,'lic')}</div>
    <div class="cbox"><h4>계급별</h4>${bars(byR)}</div>
-   <div class="cbox"><h4>담당 역할 <small>많은 순${byRole.length>8?' · 위 8개':''}</small></h4>${bars(byRole.slice(0,8),'org')}</div>
+   <div class="cbox" id="roleBox"><h4>담당 역할 <small>많은 순${byRole.length>8?' · 위 8개':''}</small></h4>${bars(byRole.slice(0,8),'org')}</div>
    <div class="cbox"><h4>소속별 <small>${byO.length}곳 · 많은 순${byO.length>8?' · 위 8곳':''}</small></h4>${bars(byO.slice(0,8),'org')}</div>
   </div>${tbl}</section>`;
 }
@@ -1490,6 +1492,12 @@ function onEdit(e){
   if(e.type==='change')$('#nav').innerHTML=navHTML();
 }
 document.addEventListener('input',onEdit);document.addEventListener('change',onEdit);
+/* 대시보드 보조교관 현황에서 담당 업무 고치기(2026-12-27 사용자 요청): 그 기수의 [보조교관] 명단 「담당 역할」 칸이 바뀐다. 화면은 업무별 그래프만 새로 그려 쓰던 자리 · 펼친 칸을 그대로 둔다 */
+const onRole=e=>{const el=e.target,id=el.dataset&&el.dataset.arole;if(!id||!EDIT)return;const L=store.courses[id]&&store.courses[id].assistants,r=Array.isArray(L)&&L[+el.dataset.i];if(!r)return;
+  const v=e.type==='change'?orgNorm(el.value):el.value;if((r.role||'')!==v){r.role=v;save('courses',id)}
+  if(e.type!=='change')return;el.value=v;el.title=v;const t=document.createElement('template');t.innerHTML=asstView();for(const q of ['roleBox','roleOpts']){const a=document.getElementById(q),b=t.content.getElementById(q);if(a&&b)a.replaceWith(b)}$('#nav').innerHTML=navHTML()};
+document.addEventListener('input',onRole);document.addEventListener('change',onRole);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.dataset&&e.target.dataset.arole)e.target.blur()});
 // ---------- 명단 가져오기 (관리자) ----------
 const rosterBtn=id=>`<p class="row" data-admin><label class="btn">명단 파일 가져오기<input type="file" hidden accept=".json,.xlsx" data-roster="${id}"></label><span class="muted">수료자 명단 엑셀(이 기수 교육생), 보조교관 명단 엑셀(시트 이름 ‘1기 보조교관’처럼 · 여러 기수), 또는 명단 가져오기 파일(.json). 지금 명단은 바뀝니다.</span></p>`;
 async function importRoster(cid,f){
