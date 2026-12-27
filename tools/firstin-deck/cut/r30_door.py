@@ -169,22 +169,15 @@ def resc(f, s, x, y, right, k=.92): o, q = tf(BGR(s), k, 0, right); c = q(103 if
 sst = lambda v, a, b: (lambda k: k * k * (3 - 2 * k))(max(0., min(1., (v - a) / (b - a))))
 def _cut(s, pts, blur=.8): m = np.zeros(s.shape[:2], np.uint8); cv2.fillPoly(m, [np.int32(np.float32(pts) * 8)], 255, cv2.LINE_AA, 3); return s * cv2.GaussianBlur(m, (0, 0), blur)[..., None].astype(np.float32) / 255
 def _place(C, s, k, ang, p, at_): o, q = tf(s, k, ang); c = q(*p); x, y = at_[0] - c[0], at_[1] - c[1]; xi, yi = int(math.floor(x)), int(math.floor(y)); o = cv2.warpAffine(o, np.float32([[1, 0, x - xi], [0, 1, y - yi]]), (o.shape[1] + 1, o.shape[0] + 1)); h, w = o.shape[:2]; C[yi:yi + h, xi:xi + w] = C[yi:yi + h, xi:xi + w] * (1 - o[..., 3:] / 255) + o
-def laid():
-    """쓰러진 대원(2026-12-27 사용자 요청 「발목이 끊어져있는거 같아 · 디테일 살려서 눕혀줘」): 바로 누운 자세 — 등에 멘 용기가 바닥에 닿아 윗몸이 조금 들리고, 한쪽 다리는 뻗고 한쪽 무릎은 세웠다. 다리 · 신발이 온전한 조각(BR)을 엉덩이 관절에서 나누어 눕힌다"""
-    k = 2.; C = np.zeros((1720, 2100, 4), np.float32); hip = (420 + 600, 344 + 600)      # 바닥 = 460
-    back = _cut(BR, [(104, 158), (176, 156), (232, 210), (240, 305), (178, 305), (170, 236), (118, 190)]); front = _cut(BR, [(150, 140), (96, 140), (30, 180), (0, 270), (0, 304), (92, 304), (100, 240), (112, 214), (150, 186)])
-    _place(C, back, k, 121, (128, 164), (hip[0] + 6, hip[1] + 16)); _place(C, front, k, 47, (122, 168), (hip[0] + 8, hip[1] - 4))
-    top = _cut(BRB, [(0, 0), (265, 0), (265, 104), (177, 112), (172, 132), (179, 146), (150, 160), (118, 165), (104, 160), (96, 141), (78, 141), (87, 126), (91, 108), (93, 90), (70, 84), (0, 86)]); _place(C, top, k, 106, (140, 156), (hip[0], hip[1] + 2))
-    return C[600:1120, 600:1500]
-LYS = laid(); LYH = (560, 474)      # 등 밑 바닥
+LYS = rd('firstin-s-prone-a.webp'); LYH, LYK = (430, 306), .305      # 쓰러진 대원 = 온전히 그린 엎드린 한 사람(cut/r45_prone.py · 2026-12-27 사용자 요청 — 선 조각을 돌려 붙인 것을 바꿈). LYH = 배가 바닥에 닿은 자리
 def lying(f, x, y, ang=90, a=1.):      # (x, y) = 등이 닿은 바닥 가운데, ang 90 = 누움(머리 오른쪽)
-    if ang > 60: shadow(f, x - 26, y - 1, 236, .5 * a); shadow(f, x + 20, y - 3, 110, .5 * a)
+    if ang > 60: shadow(f, x + 14, y + 2, 290, .42 * a); shadow(f, x + 6, y - 3, 170, .45 * a)
     w = sst(ang, 62, 86)
     if w < 1: o, q = tf(BRB, KP, min(ang, 84)); c = q(190 - 18 * (ang < 80), 170); blit(f, o, x - c[0], y - c[1], a * min(1, 2 * (1 - w)))
-    if w > 0: o, q = tf(LYS, KP / 2, ang - 90); c = q(*LYH); blit(f, o, x - c[0], y - c[1], a * min(1, 2 * w))
+    if w > 0: o, q = tf(LYS, LYK, ang - 90); c = q(*LYH); blit(f, o, x - c[0], y - c[1], a * min(1, 2 * w))
 def strap(f, a, b, sag=6): p = np.float32([(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u + sag * 4 * u * (1 - u)) for u in np.linspace(0, 1, 14)]); L = np.zeros((H, W, 4), np.float32); cv2.polylines(L, [np.int32(p * 8)], False, (232, 104, 40, 255), 5, cv2.LINE_AA, 3); blit(f, L, 0, 0)
 # ── 자리 ──
-N1, H1 = P(5.55, 2.25), P(6.5, 2.35)      # 문 옆(측면) 대기: 관창 · 보조
+N1, H1 = P(5.45, 2.25), P(6.95, 2.3)      # 문 옆(측면) 대기: 관창 · 보조. 두 사람 사이로 수관이 보이게 벌린다(2026-12-27 사용자 지적 「2인1조 수관 위치 불완전」)
 HD = P(5.25, .28)                         # 손잡이 쪽 — 문을 여는 사람
 OUTH = [P(7.2, 1.2), P(7.6, .5), P(7.9, -.1), (P(8.2, -.5)[0] + 60, P(8.2, -.5)[1] + 40)]
 TIP = lambda x, y, k=1.: (x - 122 * KP * k, y - 172 * KP * k)      # 관창 끝
@@ -192,7 +185,7 @@ TAIL = lambda x, y, k=1.: (x + 116 * KP * k, y - 136 * KP * k)      # 호스 꼬
 CPD = 128      # 결합구 자리 = 보조 뒤로 이만큼(수관에 붙어 함께 움직인다)
 CYC = 22; STEP = 9.4      # 걸음 한 바퀴 장 수 · 장마다 나아가는 px
 walk = lambda d: EN[int(d / STEP) % 24]
-IN1, IN2 = P(3.35, 1.15), P(4.15, .75)      # 방 안
+IN1, IN2 = P(3.55, .36), P(5.45, .98)      # 관창수 = 탁자 앞 빈 바닥, 보조 = 문턱에서 수관을 넣어 준다(몸이 벽에 가리지 않고 수관이 한 줄로 보인다)
 def even(q, n=150): q = np.float32(q); d = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]; t = np.linspace(0, d[-1], n); return np.float32([np.interp(t, d, q[:, i]) for i in (0, 1)]).T
 def tofloor(p, y, x=None):      # 꼬리에서 바닥을 지나 난간 뒤로 돌아 계단으로. (x, y) = 발 자리. 계단 옆에서 쓰는 길과 멀리서 쓰는 길을 서서히 섞는다(한 장 만에 툭 옮겨 가던 것 — 2026-12-27)
     u, v = fl(p[0] - 70 if x is None else x, y); w_ = sst(u + 1.0, 7.55, 8.15); q = STAIR[1]; near = [p, (p[0] + 24, p[1] + 9), (max(p[0] + 34, q[0] - 6) if q[0] > p[0] else (p[0] + 30), p[1] * .5 + q[1] * .5), q] + FALL
@@ -248,19 +241,19 @@ def frame(id_, t):
         if 8 < ang < 30: u = (ang - 8) / 7; x, y = P(4.62, .75, 1.95); fire(f, FV, i * 1.4, x + 26, y + 30, .34 * u * (.8 + .2 * math.sin(i)), .9, None, 62)      # 위 틈으로 불꽃이 핥고 나온다
         if en: n, h, un, uh = IN1, IN2, 1, 1
         else:
-            un, uh = ramp(t, 8.1, 9.9), ramp(t, 8.7, 10.5); way = lambda A, B, u: (lambda M_: (A[0] + (M_[0] - A[0]) * u * 2, A[1] + (M_[1] - A[1]) * u * 2) if u < .5 else (M_[0] + (B[0] - M_[0]) * (u * 2 - 1), M_[1] + (B[1] - M_[1]) * (u * 2 - 1)))(P(4.95, 1.15))
-            n = way(N1, IN1, un); ho = ramp(t, .1, 1.0); h0 = (H1[0] + (HD[0] - H1[0]) * ho, H1[1] + (HD[1] - H1[1]) * ho); h = way(h0, IN2, uh)
+            un, uh = ramp(t, 8.1, 9.9), ramp(t, 9.1, 10.4); way = lambda A, B, u: (lambda M_: (A[0] + (M_[0] - A[0]) * u * 2, A[1] + (M_[1] - A[1]) * u * 2) if u < .5 else (M_[0] + (B[0] - M_[0]) * (u * 2 - 1), M_[1] + (B[1] - M_[1]) * (u * 2 - 1)))(P(4.95, 1.15))
+            n = way(N1, IN1, un); ho = ramp(t, .1, 1.0); h0 = (H1[0] + (HD[0] - H1[0]) * ho, H1[1] + (HD[1] - H1[1]) * ho); h = (h0[0] + (IN2[0] - h0[0]) * uh, h0[1] + (IN2[1] - h0[1]) * uh)
         j1 = 1 if (en or 1.75 < t < 2.85 or 4.85 < t < 5.95 or t > 9.9) else 0; big = lambda u: 1 - .07 * sst(u, .34, .66); FARJ = np.maximum(INSIDE, (xx > P(4.66, .95, .02)[0]).astype(np.float32)); ins = lambda u: FARJ if u > .52 else None      # 문을 지나는 동안 안쪽 문틀은 몸 뒤에 있다
-        fr = lambda u, A_, B_: B_ if not 0 < u < 1 else mx(B_, wk(A_, u * 260 / STEP), min(sst(u, 0, .02), sst(1 - u, 0, .012)))
+        fr = lambda u, A_, B_, D_=260: B_ if not 0 < u < 1 else mx(B_, wk(A_, u * D_ / STEP), min(sst(u, 0, .02), sst(1 - u, 0, .012)))
         got = en or uh > .12      # 문을 연 사람이 따라 들어가며 호스를 다시 잡는다
-        D = [(n, un, fr(un, EN, BR)), (h, uh, mx(BRB, wk(ENB, ramp(t, .1, 1.0) * 300 / STEP), min(sst(t, .08, .24), 1 - sst(t, .84, 1.0))) if not en and t < 1.1 else fr(uh, ENG if got else ENB, BRG if got else BRB))]
-        kn, kh = big(un), big(uh); a_, sill = tail(D[0][2], *n, k=kn, low=.10), P(4.66, .95, .02); out = [sill, P(5.2, 1.0), P(6.1, 1.25), P(7.1, 1.75), P(7.95, 1.93)] + STAIR[1:] + FALL
+        D = [(n, un, fr(un, EN, BR)), (h, uh, mx(BRB, wk(ENB, ramp(t, .1, 1.0) * 300 / STEP), min(sst(t, .08, .24), 1 - sst(t, .84, 1.0))) if not en and t < 1.1 else fr(uh, ENG if got else ENB, BRG if got else BRB, 110))]; D[1] = (h, 0, D[1][2])      # 보조는 문 밖(문턱)에 남는다
+        kn, kh = big(un), 1.; a_, sill = tail(D[0][2], *n, k=kn, low=.10), P(4.66, .95, .02); out = [sill, P(5.2, 1.0), P(6.1, 1.25), P(7.1, 1.75), P(7.95, 1.93)] + STAIR[1:] + FALL
         # 호스: 문을 여는 동안은 관창수에게서 곧장 바닥으로, 뒤따라 들어가며 보조가 다시 잡으면 그 손을 거쳐 — 길이 바뀔 때마다 서서히 옮긴다
         def cut2(q, cp=None):      # 문턱 앞은 방 안(벽에 가림), 뒤는 층계참
             j = next((i_ for i_ in range(len(q)) if q[i_][0] >= sill[0] - 2), len(q)); s_ = float(np.hypot(*np.diff(q[:max(1, j)], axis=0).T).sum()); (hose(f, q[:j + 1], lt, 1, mask=(1 - INSIDE) * GHOST, cp=cp), hose(f, q[:j + 1], lt, 1, mask=INSIDE, cp=cp)) if j > 2 else None; hose(f, q[max(0, j - 1):], lt, 1, cp=cp, s0=s_) if j < len(q) - 2 else None
-        wi, wg = 1 if en else sst(sill[0] - a_[0], -30, 30), 1 if en else max(sst(uh, .06, .30), 1 - sst(t, 0, .35)); inn = even(np.r_[hosep([a_, (a_[0] + 30, a_[1] + 30), (sill[0] - 6, sill[1] - 22), sill]), hosep(out)]) if wi > 0 else 0; dirn = (even(tofloor(a_, n[1], n[0])) if wi < 1 else 0) * (1 - wi) + inn * wi
+        wi, wg = 1 if en else sst(sill[0] - a_[0], -30, 30), 1 if en else max(sst(uh, .06, .30), 1 - sst(t, 0, .35)); ld = P(5.85, 1.2); lx_, ly_ = ld[0] - a_[0], ld[1] - a_[1]; inn = even(hosep([a_, (a_[0] + lx_ * .3, a_[1] + ly_ * .16), (a_[0] + lx_ * .68, a_[1] + ly_ * .66), ld, P(6.9, 1.6), P(7.95, 1.93)] + STAIR[1:] + FALL)) if wi > 0 else 0; dirn = (even(tofloor(a_, n[1], n[0])) if wi < 1 else 0) * (1 - wi) + inn * wi
         if wg > 0:
-            q1, b_ = crewpath(D[0][2], n, D[1][2], h, .10, .10, kn, kh); wh = 1 if en else sst(sill[0] - b_[0], -30, 30); r1 = even(tofloor(b_, h[1], h[0])) if wh < 1 else 0; r2 = even(np.r_[hosep([b_, (b_[0] + 24, b_[1] + 14), (sill[0] - 8, sill[1] - 34), sill]), hosep(out)]) if wh > 0 else 0; r_ = r1 * (1 - wh) + r2 * wh
+            q1, b_ = crewpath(D[0][2], n, D[1][2], h, .10, .10, kn, kh); wh = 0; r1 = even(tofloor(b_, h[1], h[0])); r2 = even(np.r_[hosep([b_, (b_[0] + 24, b_[1] + 14), (sill[0] - 8, sill[1] - 34), sill]), hosep(out)]) if wh > 0 else 0; r_ = r1 * (1 - wh) + r2 * wh
             if wg >= 1: cut2(r_, CPD); cut2(q1) if un > .52 else hose(f, q1, lt, 1)
             else: cut2(dirn * (1 - wg) + even(np.r_[q1, r_]) * wg, CPD + 66)
         else: cut2(dirn, CPD + 66)
@@ -269,11 +262,11 @@ def frame(id_, t):
             crew(f, s, x, y, k=big(u), low=.10, mask=ins(u))
         if j1:
             x, y = tip(D[0][2], *n, k=kn, low=.10)
-            if en or un > .9: tx, ty = P(1.55, 1.75, .45); jet(f, x, y, tx, ty, i, .95, 1.0, ROOM)
+            if en or un > .9: tx, ty = P(1.12, 1.75, .62); jet(f, x, y, tx, ty, i, .95, 1.0, ROOM)
             else: tx, ty = P(3.0, 1.0, 1.75); jet(f, x, y, tx, ty, i, .95, .8, np.maximum(LEFT, np.maximum(DOORP, HALL * (xx > J['d0'][0]))))
         railover(f, base); return f
     # ── 건너뛰면 ──
-    N3, H3 = P(5.55, 1.05), P(6.5, 1.2); LYP = P(6.55, .95); HB = P(7.15, 1.75); TB = 5.6; TI = 4.55; tt = t if id_ == 'c3' else 99
+    N3, H3 = P(5.55, 1.05), P(6.95, 1.25); LYP = P(6.05, .92); HB = P(7.15, 1.75); TB = 5.6; TI = 4.55; tt = t if id_ == 'c3' else 99
     # 1.0 활짝 연다 → 1.3~3.5 찬 공기가 바닥을 타고 맞은편 벽까지 → 3.4~4.5 섞인다 → TI 안쪽 불씨에 붙는다 → TB 문 밖으로 터진다
     hot = ramp(tt, TI + .55, TB + .15); al = ramp(tt, TI + .5, TB + .5); fr_ = 1.3 + 3.6 * lin(tt, TI + .1, TB) ** 1.6; f = door(95 * ramp(tt, 1.0, 1.32), hot)
     roomfire(f, i, KS + .16 * ramp(tt, 1.6, 3.6) + 1.0 * ramp(tt, TI, TB), al)
@@ -301,7 +294,7 @@ def frame(id_, t):
     base = f.copy(); kb = lin(tt, TB, TB + .55); kb = 1 - (1 - kb) ** 2
     if id_ in ('l3', 'c3'):
         nx, ny = N3[0] + (LYP[0] - N3[0]) * kb, N3[1] + (LYP[1] - N3[1]) * kb - 70 * math.sin(math.pi * kb); hx, hy = H3[0] + (HB[0] - H3[0]) * kb, H3[1] + (HB[1] - H3[1]) * kb - 34 * math.sin(math.pi * kb)
-        ap = 1 - (1 - lin(tt, 1.5, 3.4)) ** 1.5 if tt < TB else 1; A0, A1 = P(6.3, 1.15), P(7.42, 1.42); n3, h3 = [(p_[0] + (q_[0] - p_[0]) * ap, p_[1] + (q_[1] - p_[1]) * ap) for p_, q_ in ((A0, N3), (A1, H3))]; ws = min(sst(tt, 1.5, 1.7), 1 - sst(tt, 3.2, 3.42)); s1, s2 = mx(BR, wk(EN, -(1 - ap) * 200 / STEP), ws), mx(BRG, wk(ENG, -(1 - ap) * 200 / STEP + 5), ws)
+        ap = 1 - (1 - lin(tt, 1.5, 3.4)) ** 1.5 if tt < TB else 1; A0, A1 = P(6.3, 1.15), P(7.62, 1.5); n3, h3 = [(p_[0] + (q_[0] - p_[0]) * ap, p_[1] + (q_[1] - p_[1]) * ap) for p_, q_ in ((A0, N3), (A1, H3))]; ws = min(sst(tt, 1.5, 1.7), 1 - sst(tt, 3.2, 3.42)); s1, s2 = mx(BR, wk(EN, -(1 - ap) * 200 / STEP), ws), mx(BRG, wk(ENG, -(1 - ap) * 200 / STEP + 5), ws)
         if kb == 0: hosecrew(f, s1, n3, s2, h3, lt, 1)
         else: hose(f, tofloor(tail(BR, hx, hy, low=.12 * kb, ang=14 * math.sin(math.pi * kb)), hy, hx), lt, 1, cp=CPD)
         if kb == 0: crew(f, s1, *n3); hx, hy = h3
@@ -321,8 +314,8 @@ def frame(id_, t):
                 px, py = S0[0] + (gx - S0[0]) * u, S0[1] + (gy - S0[1]) * u
                 if u < 1: resc(f, W_[10 + int(t4 * FPS * 1.5) % 76], px, py, False)
                 elif t4 < 4.4: resc(f, RHOLD[2 if t4 > 3.8 else 1], px, py, False)
-                elif t4 < 8.6: dd = (LYP[0] - lx) * -1 / .92; jx = int(np.searchsorted(RX, dd)) % len(W_); strap(f, (lx + 58, ly - 40), (px + 16, py - 128)); resc(f, W_[max(8, min(jx, len(W_) - 1))], px, py, True)
-                else: strap(f, (lx + 58, ly - 40), (px + 16, py - 128)); resc(f, RREST, px, py, True)
+                elif t4 < 8.6: dd = (LYP[0] - lx) * -1 / .92; jx = int(np.searchsorted(RX, dd)) % len(W_); strap(f, (lx + 78, ly - 62), (px + 16, py - 128)); resc(f, W_[max(8, min(jx, len(W_) - 1))], px, py, True)
+                else: strap(f, (lx + 78, ly - 62), (px + 16, py - 128)); resc(f, RREST, px, py, True)
         A = lambda: (crew(f, BR, *HB, low=.10), jet(f, x, y, tx, ty, i, .95 * on, 1.25) if on > 0 else None)
         A() if HB[1] < ly else None; lying(f, lx, ly); B(); A() if HB[1] >= ly else None
     railover(f, base)
@@ -342,7 +335,7 @@ DUR = dict(c1=3.9, c2=10.8, c3=8.6, c4=9.2)
 if TS:
     for t in TS: cv2.imwrite('%s/%s_%05.2f.jpg' % (os.environ['TO'], ID, t), frame(ID, t).clip(0, 255).astype(np.uint8)[..., ::-1])
     sys.exit()
-n = LN if ID[0] == 'l' else int(DUR[ID] * FPS); o = os.environ.get('OUTD', R) + '/firstin-v-door4-' + ID
+n = LN if ID[0] == 'l' else int(DUR[ID] * FPS); o = os.environ.get('OUTD', R) + '/firstin-v-door5-' + ID
 p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-maxrate', '3400k', '-bufsize', '6800k', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', o + '.mp4'], stdin=subprocess.PIPE)
 for i in range(n):
     q = frame(ID, i / FPS).clip(0, 255).astype(np.uint8); p.stdin.write(q.tobytes())
