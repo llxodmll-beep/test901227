@@ -54,17 +54,36 @@ def p2(s):
         if e['anim'] == 'swingr': e['anim'] = 'wipe' if e['type'] == 'shape' else 'rise'
     el(s, 's2-career-line').update(anim='fade', delay=0); el(s, 's2-career-prog').update(delay=0.2, dur=2.4)
     for k in range(7):
-        t = round(0.3 + k * 0.36, 2)
+        t = [0.2, 0.35, 0.55, 0.78, 1.05, 1.45, 2.1][k]          # 선이 그 자리에 닿는 때(선은 빨리 나가다 천천히 멈춘다)
         el(s, f's2-career-dot-{k}').update(anim='pop', delay=t)
         el(s, f's2-career-tick-{k}').update(anim='fade', delay=round(t + 0.05, 2))
         el(s, f's2-career-date-{k}').update(anim='rise', delay=round(t + 0.1, 2))
         el(s, f's2-career-role-{k}').update(anim='rise', delay=round(t + 0.17, 2))
-    el(s, 's2-career-now').update(anim='rise', delay=round(0.3 + 6 * 0.36 + 0.25, 2))
+    el(s, 's2-career-now').update(anim='rise', delay=2.35)
     el(s, 's2-lic-rule').update(anim='wipe', delay=0, dur=0.7); el(s, 's2-lic-label').update(anim='rise', delay=0.15)
     for k in range(3): el(s, f's2-lic-b{k}').update(anim='rise', delay=round(0.25 + k * 0.1, 2))
+    for e in s['els']: e.pop('ao', None)                       # 회전 등장의 기준점이 남으면 점이 줄 밖에서 날아온다
     note(s, 2, '수상 묶음을 한 판(어두운 상자 + 호박색 세로 줄)에 담음, 인물 사진과 바탕 경계를 흐리게, 경력 줄은 선이 그어지는 속도에 맞춰 점 · 연도 · 직책이 차례로(3D 회전 등장 → 떠오르기). 문구 · 클릭 3번 그대로')
 
-FN = {1: p1, 2: p2}
+def p3(s):
+    # 두 줄 목록 → 클릭마다 하나씩 켜지는 큰 응답판 두 개(2장 수상 상자와 같은 결)
+    drop(s, 'r3-3*', 's3-r1', 's3-r2', 's3-r3')
+    el(s, 's3-k').update(y=196); el(s, 's3-t').update(y=244, h=230)
+    X = [128, 560]; W = 412; Y = 580; H = 250
+    for k in (1, 2):
+        x = X[k - 1]
+        i = next(j for j, e in enumerate(s['els']) if e['id'] == f's3-n{k}')
+        s['els'][i:i] = [R(f'r3-3p{k}', x, Y, W, H, 'rgba(38,39,43,0.92)', step=k, dur=0.6, delay=0),
+                         R(f'r3-3b{k}', x, Y, W, 4, AMB, step=k, dur=0.7, delay=0.25),
+                         R(f'r3-3l{k}', x + 32, Y + 172, W - 64, 1, step=k, dur=0.5, delay=0.6)]
+        n = el(s, f's3-n{k}'); n.pop('ao', None)
+        n.update(x=x + 32, y=Y + 28, w=100, h=64, html=str(k), font=NUM, fs=60, weight=400, lh=1, color=SUB, anim='rise', delay=0.3, dur=0.6)
+        el(s, f's3-a{k}').update(x=x + 32, y=Y + 100, w=W - 48, h=56, fs=40, color=HEAD, lh=1.3, ls=-0.02, anim='rise', delay=0.4)
+        h = el(s, f's3-h{k}'); h.pop('ao', None)
+        h.update(x=x + 32, y=Y + 188, w=W - 64, h=44, fs=30, color=AMB, weight=700, align='left', anim='rise', delay=0.7, dur=0.6)
+    note(s, 3, '두 줄 목록을 큰 응답판 두 개로 — 클릭 1 「보관함 위치를 안다 · 손 들기」, 클릭 2 「직접 써 본 적이 있다 · 손 그대로」. 판이 깔리고 위 호박색 선이 그어진 뒤 글이 올라옴. 문구 · 클릭 2번 그대로')
+
+FN = {1: p1, 2: p2, 3: p3}
 def main():
     d = json.load(open(V4, encoding='utf-8'))
     for a in sys.argv[1:]:
