@@ -796,6 +796,7 @@ def choice(k):
         e += otag(850, 560, '전기차 화염 억제', TEAL, side='l', delay=3.2, exit=1) + otag(1330, 300, '3층 불이 4층으로', RED_, side='r', delay=4.0, exit=1) + otag(1330, 300, '3층 불이 4층으로', RED_, side='r', step=3, delay=.3, exit=4)
         tv = pp(840 / 19.2, 640 / 10.8); e += lens('s-lens-cover2.webp', 790, 40, 610, 512, '질식소화덮개 — 산소를 막고 불길 · 연기를 누른다', to=tv, col='#5CB8EE', step=1, delay=.2, exit=2) + lens('s-lens-pool2.webp', 790, 40, 610, 512, '이동식 소화수조 — 배터리를 물에 담가 식힌다', to=tv, col='#5CB8EE', step=2, delay=.2, exit=3)
         e += otag(1330, 300, '4층 — 사다리차로 구조', OR, side='r', step=4, delay=.5) + otag(1330, 440, '3층 — 두 번째 방수', TEAL, side='r', step=4, delay=1.1)
+        e += [img('s-order-lad-a.svg', 650, 190, 700, 300, rot=180, step=4, delay=.8, anim='wipe', dur=1.1, rd=0), img('s-order-wat-a.svg', 520, 465, 160, 180, step=4, delay=1.5, anim='wipe', dur=.7, rd=0)]      # 명령이 향하는 곳(cut/r71_order.py, 7회차)
     col = '#E8590C' if A else '#2F86D6'
     e += [S(24, 40, 760, 78, 'rgba(8,13,28,.94)', shape='round', radius=10, anim='wipe', dur=.6), S(24, 40, 78, 78, col, k, 44, '#FFFFFF', shape='round', radius=10, anim='fade'), T(124, 56, 640, 48, '구조를 계속했다' if A else '전기차를 먼저 막았다', 38, '#FFFFFF', 800, lh=1.3, ls=-0.04, anim='mask', delay=.3)]
     b = dict(anim='fade', delay=.8); y = 130      # 아래쪽은 도구 막대가 올라와 가린다 → 제목 밑에 둔다
