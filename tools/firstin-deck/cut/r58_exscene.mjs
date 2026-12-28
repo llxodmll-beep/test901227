@@ -11,5 +11,6 @@ await Promise.all(J.map(async j => {
   await p.goto(`${B}play.html?deck=${N}#${n}`); await p.waitForSelector('.ts-slide.is-active'); await p.waitForTimeout(4000);
   for (let q = 0; q < +k; q++) { await p.keyboard.press('ArrowRight'); await p.waitForTimeout(q == k - 1 ? (id === 'sc-safety' ? 24000 : 9000) : 2500); }
   const c = await p.evaluate(h => { let c = 0; for (const e of document.querySelectorAll('.ts-slide.is-active [data-el]')) if (h.includes(e.dataset.el)) { e.style.setProperty('visibility', 'hidden', 'important'); e.querySelectorAll('*').forEach(x => x.style.setProperty('visibility', 'hidden', 'important')); c++; } return c; }, hide);
+  await p.evaluate(() => { let e = document.querySelector('.ts-slide.is-active'); while (e && e !== document.body) { for (const x of e.parentElement.children) if (x !== e) x.style.setProperty('visibility', 'hidden', 'important'); e = e.parentElement; } });      // 쪽 번호 · 메뉴 손잡이는 찍지 않는다
   await p.waitForTimeout(300); await p.screenshot({ path: `${out}/${id}-${k}.png` }); console.log(id, n, 'hide', hide.length, c); await b.close();
 }));
