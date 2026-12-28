@@ -238,7 +238,7 @@ KEY = dict(
 # 클릭마다 판 가운데에 뜨는 그림(2026-12-28 — 21쪽에만 그림이 있고 나머지 장면 쪽은 가운데가 비어 있던 것을 통일). 해설 쪽 큰 그림(s-dx-…)을 함께 쓴다
 KPIC = {'enroute': ['say-iba', 'fire-ia'], 'declare': ['say-iba'], 'sizeup': ['size-jba', 'sideA-ia', 'do-iba'], 'strategy': ['act-ia', 'def-ia'], 'priority': ['crew-ha', 'resc-ia', 'act-ia'],
         'deploy': ['cut-ia', 'door-ib', 'near-ia', 'pump-iba', 'hyd-ga', 'pcrew-jba'], 'assign': ['do-iba', 'adj-wa'], 'request': ['amb-jba', 'ctl-la'], 'risk': ['two-jba', 'fall-ja', 'ev-ia', '', 'do-iba'],
-        'risk-a': ['ev-ia', 'do-iba'], 'risk-b': ['', '', 'vic-ia', 'do-iba'], 'safety': ['vic-jba', 'rit-kba', 'all-ha'], 'radio': ['sayh-ha', 'dead-wn', 'urgent-wa'], 'handover': ['pass-wa', 'mon-iba', 'all-ha'], 'qa': ['']}
+        'risk-a': ['ev-ia', 'do-iba'], 'risk-b': ['', '', 'vic-ia', 'do-iba'], 'safety': ['vic-jba', 'rit-kba', 'all-ha'], 'radio': ['sayh-ha', 'dead-wn', 'urgent-wa'], 'handover': ['pass-wn', 'mon-iba', 'all-ha'], 'qa': ['']}
 CLICKS = dict(enroute=2, declare=1, sizeup=3, strategy=2, priority=3, deploy=6, assign=2, request=2, risk=5, safety=3, radio=3, handover=3, qa=1)
 for i in IND:
     i['keys'] = KEY[i['shot']]
@@ -1138,7 +1138,7 @@ STAGE = {'strategy': [
     (2, [('stop-mn', '불필요한 교신은 막는다', _R), ('dead-mn', '무전 불능 시 조치를 정한다', _B)], '', None),
     (0, [], '', None, dict(fn='urgent'))],
  'qa': [None, (3, [('exam-kba', '가상(VR) 현장지휘', None), ('ask-kba', '확인하지 못한 역량', None), ('judge-kba', '질문으로 다시 평가', _O)], '5분', _O, dict(link='>>', mark=1)), None],
- 'handover': [((1, 2), [('pass-wa', '가능한 대면으로', _T), ('mon-iba', '인수인계 브리핑', None), ('all-ha', '적절한 시점에 모든 구성원에게 알림', None)], '', None, dict(hs=(1.45, 1))), (2, [('vic-ia', '구조대상자', None), ('fire-ia', '화재상황', None), ('res-ia', '대응활동 및 추가 소방력 현황', None), ('ev-ia', '위험요소', None)], '', _B), None]}
+ 'handover': [((1, 2), [('pass-wn', '가능한 대면으로', _T), ('mon-iba', '인수인계 브리핑', None), ('all-ha', '적절한 시점에 모든 구성원에게 알림', None)], '', None, dict(hs=(1.45, 1))), (2, [('vic-ia', '구조대상자', None), ('fire-ia', '화재상황', None), ('res-ia', '대응활동 및 추가 소방력 현황', None), ('ev-ia', '위험요소', None)], '', _B), None]}
 
 
 def stage(shot, k, head_, X=706, Y=232, W=1118, H=768):
@@ -1383,7 +1383,7 @@ GFX['deploy2'], LAMPS['deploy2'] = GFX['deploy'], LAMPS['deploy']
 DIVP = ['enroute2', 'cmd', 'entry', 'handover', 'after']
 
 
-IVER = dict(hand='f', assess='n', claim='d', tactic='n', rescue='n', order='e', ask='e', info='n', water='n', risk='n', radio='n', plan='n')      # 지표 아이콘 칸의 판(= cut/r69_tiles.py 의 VER)
+IVER = dict(hand='n', assess='n', claim='d', tactic='n', rescue='n', order='e', ask='e', info='n', water='n', risk='n', radio='n', plan='n')      # 지표 아이콘 칸의 판(= cut/r69_tiles.py 의 VER)
 
 
 def ind_icon(i):

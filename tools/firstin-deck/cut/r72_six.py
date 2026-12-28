@@ -29,7 +29,7 @@ J = {
  'lad': dict(k=('43_2.jpg', 960, 560, 190)), 'rit': dict(k=('RIT', 0, 0, 0)),
  'mcrew': dict(j=('iso/i50-26-b', 1500, 330, .92, -.02)), 'mresc': dict(j=('iso/i50-27-b', 900, 520, .92, -.02)), 'mems': dict(j=('iso/i50-28-b', 1240, 600, .92, -.02)),      # 22쪽 「함께 출동」 = 인물 · 직무 6종(2026-12-28 사용자 요청: 차 대신 대원)
  'stop': dict(m=('iso/i50-24-n', 1040, 560, .6, .18)), 'dead': dict(m=('tongje-n-radio-d', 1300, 350, .72, .14), w=('tongje-n-radio-d', 1300, 350, .92, .02)),
- 'pass': dict(w=('iso/i50-hand-d', 960, 420, 1.0, -.1)), 'mon': dict(i=('46_1.jpg', 700, 655, 330)),      # 49쪽(무전기)
+ 'pass': dict(w=('iso/i50-hand-e', 960, 420, 1.0, -.1)), 'mon': dict(i=('46_1.jpg', 700, 655, 330)),      # 49쪽(무전기)
  'exam': dict(k=('g-evalroom3-nt-k.webp', 560, 600, 520)), 'ask': dict(k=('g-evalroom3-nt-k.webp', 560, 600, 520)), 'judge': dict(k=('g-evalroom3-nt-k.webp', 1330, 640, 520)),
 }
 
@@ -71,5 +71,5 @@ def one(n, f):
 if __name__ == '__main__':
     L = [(n, f) for n in (sys.argv[2:] or J) for f in J[n]]; z = Image.new('RGB', (9 * 215, (len(L) + 8) // 9 * 330), (20, 20, 24)); g = ImageDraw.Draw(z)
     for i, (n, f) in enumerate(L):
-        a = one(n, f); a.save(os.environ['OUT'] + 'firstin-s-dx-%s-%s%s.webp' % (n, f + 'b' if f in 'ijk' else f, 'n' if n in ('tab', 'stop', 'dead', 'cp') else V), quality=84, method=6); a.thumbnail((211, 320)); z.paste(a, (i % 9 * 215, i // 9 * 330)); g.text((i % 9 * 215 + 4, i // 9 * 330 + 4), n + f, fill='yellow')
+        a = one(n, f); a.save(os.environ['OUT'] + 'firstin-s-dx-%s-%s%s.webp' % (n, f + 'b' if f in 'ijk' else f, 'n' if n in ('tab', 'stop', 'dead', 'cp', 'pass') else V), quality=84, method=6); a.thumbnail((211, 320)); z.paste(a, (i % 9 * 215, i // 9 * 330)); g.text((i % 9 * 215 + 4, i // 9 * 330 + 4), n + f, fill='yellow')
     z.save(sys.argv[1], quality=92)

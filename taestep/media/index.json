@@ -1,6 +1,10 @@
 {
  "items": [
   {
+   "src": "media/iso/i50-hand-e.webp",
+   "name": "아이콘 조각 · 지휘권 이양(무전기)"
+  },
+  {
    "src": "media/iso/i50-10-n.webp",
    "name": "아이콘 조각 · 드론"
   },
