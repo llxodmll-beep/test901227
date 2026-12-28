@@ -12,7 +12,7 @@
  "org": "인천소방학교 지휘역량강화센터",
  "footer": "긴급구조통제단 운영 실무 — 현장지휘관이 알아야 할 것",
  "created": "2026-12-02T15:49:35.000Z",
- "modified": "2026-12-27T23:56:24.000Z",
+ "modified": "2026-12-28T00:14:02.000Z",
  "bg": {
   "src": "media/tongje-base.jpg",
   "motion": "none",
@@ -5083,14 +5083,16 @@
      "type": "text",
      "x": 128,
      "y": 112,
-     "w": 1664,
-     "h": 150,
+     "w": 1700,
+     "h": 80,
      "html": "지휘대장 곁에는 <span style=\"color:#D9480F\">7개 반</span>이 있습니다",
      "fs": 58,
      "color": "title",
      "weight": 700,
      "align": "left",
-     "lh": 1.22
+     "lh": 1.22,
+     "anim": "mask",
+     "dur": 0.8
     },
     {
      "id": "e0784",
@@ -5139,17 +5141,14 @@
      "radius": 16,
      "weight": 700,
      "step": 1,
-     "anim": "swing",
-     "ao": [
-      690,
-      302.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.6,
+     "rk": 1
     },
     {
      "id": "e0787",
      "step": 1,
-     "anim": "swing",
+     "anim": "rise",
      "type": "image",
      "x": 750,
      "y": 273,
@@ -5157,28 +5156,7 @@
      "h": 58,
      "src": "media/tongje-icp-star.png",
      "fit": "contain",
-     "ao": [
-      690,
-      302.0
-     ],
-     "dur": 0.95
-    },
-    {
-     "id": "e0788",
-     "type": "text",
-     "x": 1250,
-     "y": 270,
-     "w": 542,
-     "h": 68,
-     "html": "일상 사고는 <b>현장대응단장</b><br>서장이 직접 지휘하면 <b>소방서장</b>",
-     "fs": 24,
-     "color": "muted",
-     "weight": 500,
-     "align": "left",
-     "lh": 1.4,
-     "step": 1,
-     "anim": "fade",
-     "delay": 0.3
+     "dur": 0.6
     },
     {
      "id": "e0789",
@@ -5195,7 +5173,28 @@
      "lh": 1.4,
      "step": 1,
      "anim": "fade",
-     "delay": 0.3
+     "dur": 0.5,
+     "delay": 0.35,
+     "rk": 1.1
+    },
+    {
+     "id": "e0788",
+     "type": "text",
+     "x": 1250,
+     "y": 270,
+     "w": 542,
+     "h": 68,
+     "html": "일상 사고는 <b>현장대응단장</b><br>서장이 직접 지휘하면 <b>소방서장</b>",
+     "fs": 24,
+     "color": "muted",
+     "weight": 500,
+     "align": "left",
+     "lh": 1.4,
+     "step": 1,
+     "anim": "fade",
+     "dur": 0.5,
+     "delay": 0.35,
+     "rk": 1.2
     },
     {
      "id": "e0790",
@@ -5208,14 +5207,15 @@
      "sw": 3,
      "arrow": "none",
      "step": 2,
-     "anim": "wipe"
+     "anim": "fade",
+     "dur": 0.25
     },
     {
      "id": "e0791",
      "type": "shape",
      "x": 240,
      "y": 385,
-     "w": 1440,
+     "w": 720,
      "h": 3,
      "shape": "rect",
      "fill": "#0B1B33",
@@ -5223,7 +5223,43 @@
      "fs": 26,
      "color": "#FFFFFF",
      "step": 2,
-     "anim": "wipe"
+     "anim": "wipe",
+     "dur": 0.55,
+     "delay": 0.15,
+     "rot": 180
+    },
+    {
+     "id": "e10b2",
+     "type": "shape",
+     "x": 960,
+     "y": 385,
+     "w": 480,
+     "h": 3,
+     "shape": "rect",
+     "fill": "#0B1B33",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "step": 2,
+     "anim": "wipe",
+     "dur": 0.4,
+     "delay": 0.15
+    },
+    {
+     "id": "e10b3",
+     "type": "shape",
+     "x": 1440,
+     "y": 385,
+     "w": 240,
+     "h": 3,
+     "shape": "rect",
+     "fill": "#0B1B33",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "step": 3,
+     "anim": "wipe",
+     "dur": 0.35
     },
     {
      "id": "e0792",
@@ -5236,7 +5272,9 @@
      "sw": 3,
      "arrow": "none",
      "step": 2,
-     "anim": "wipe"
+     "anim": "fade",
+     "dur": 0.25,
+     "delay": 0.35
     },
     {
      "id": "e0793",
@@ -5250,41 +5288,36 @@
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "stroke": "#0B1B33",
+     "stroke": "#7C8AA0",
      "sw": 3,
      "radius": 18,
      "step": 2,
-     "anim": "swing",
-     "ao": [
-      128,
-      583.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.55,
+     "delay": 0.4
     },
     {
      "id": "e0794",
      "type": "shape",
-     "x": 128,
+     "x": 148,
      "y": 414,
-     "w": 224,
-     "h": 10,
-     "shape": "rect",
-     "fill": "#0B1B33",
+     "w": 184,
+     "h": 9,
+     "shape": "round",
+     "fill": "#7C8AA0",
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
      "step": 2,
-     "anim": "swing",
-     "ao": [
-      128,
-      583.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.55,
+     "delay": 0.4,
+     "radius": 4
     },
     {
      "id": "e0795",
      "step": 2,
-     "anim": "swing",
+     "anim": "rise",
      "type": "image",
      "x": 180,
      "y": 432,
@@ -5292,11 +5325,8 @@
      "h": 120,
      "src": "media/tongje-icp-icon-1.png",
      "fit": "contain",
-     "ao": [
-      128,
-      583.0
-     ],
-     "dur": 0.95
+     "dur": 0.55,
+     "delay": 0.4
     },
     {
      "id": "e0796",
@@ -5312,12 +5342,10 @@
      "align": "left",
      "lh": 1.3,
      "step": 2,
-     "anim": "swing",
-     "ao": [
-      128,
-      583.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.55,
+     "delay": 0.4,
+     "rk": 2
     },
     {
      "id": "e0797",
@@ -5327,17 +5355,14 @@
      "w": 40,
      "h": 3,
      "shape": "rect",
-     "fill": "#0B1B33",
+     "fill": "#7C8AA0",
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
      "step": 2,
-     "anim": "swing",
-     "ao": [
-      128,
-      583.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.55,
+     "delay": 0.4
     },
     {
      "id": "e0798",
@@ -5353,12 +5378,10 @@
      "align": "left",
      "lh": 1.5,
      "step": 2,
-     "anim": "swing",
-     "ao": [
-      128,
-      583.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.55,
+     "delay": 0.4,
+     "rk": 2.1
     },
     {
      "id": "e0799",
@@ -5371,7 +5394,9 @@
      "sw": 3,
      "arrow": "none",
      "step": 2,
-     "anim": "wipe"
+     "anim": "fade",
+     "dur": 0.25,
+     "delay": 0.48
     },
     {
      "id": "e0800",
@@ -5385,41 +5410,36 @@
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "stroke": "#D9480F",
+     "stroke": "#7C8AA0",
      "sw": 3,
      "radius": 18,
      "step": 2,
-     "anim": "swing",
-     "ao": [
-      368,
-      583.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.55,
+     "delay": 0.53
     },
     {
      "id": "e0801",
      "type": "shape",
-     "x": 368,
+     "x": 388,
      "y": 414,
-     "w": 224,
-     "h": 10,
-     "shape": "rect",
-     "fill": "#D9480F",
+     "w": 184,
+     "h": 9,
+     "shape": "round",
+     "fill": "#7C8AA0",
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
      "step": 2,
-     "anim": "swing",
-     "ao": [
-      368,
-      583.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.55,
+     "delay": 0.53,
+     "radius": 4
     },
     {
      "id": "e0802",
      "step": 2,
-     "anim": "swing",
+     "anim": "rise",
      "type": "image",
      "x": 420,
      "y": 432,
@@ -5427,11 +5447,8 @@
      "h": 120,
      "src": "media/tongje-icp-icon-2.png",
      "fit": "contain",
-     "ao": [
-      368,
-      583.0
-     ],
-     "dur": 0.95
+     "dur": 0.55,
+     "delay": 0.53
     },
     {
      "id": "e0803",
@@ -5447,12 +5464,10 @@
      "align": "left",
      "lh": 1.3,
      "step": 2,
-     "anim": "swing",
-     "ao": [
-      368,
-      583.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.55,
+     "delay": 0.53,
+     "rk": 3
     },
     {
      "id": "e0804",
@@ -5462,17 +5477,14 @@
      "w": 40,
      "h": 3,
      "shape": "rect",
-     "fill": "#D9480F",
+     "fill": "#7C8AA0",
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
      "step": 2,
-     "anim": "swing",
-     "ao": [
-      368,
-      583.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.55,
+     "delay": 0.53
     },
     {
      "id": "e0805",
@@ -5488,12 +5500,10 @@
      "align": "left",
      "lh": 1.5,
      "step": 2,
-     "anim": "swing",
-     "ao": [
-      368,
-      583.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.55,
+     "delay": 0.53,
+     "rk": 3.1
     },
     {
      "id": "e0806",
@@ -5506,7 +5516,9 @@
      "sw": 3,
      "arrow": "none",
      "step": 2,
-     "anim": "wipe"
+     "anim": "fade",
+     "dur": 0.25,
+     "delay": 0.61
     },
     {
      "id": "e0807",
@@ -5520,41 +5532,36 @@
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "stroke": "#D9480F",
+     "stroke": "#7C8AA0",
      "sw": 3,
      "radius": 18,
      "step": 2,
-     "anim": "swing",
-     "ao": [
-      608,
-      583.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.55,
+     "delay": 0.66
     },
     {
      "id": "e0808",
      "type": "shape",
-     "x": 608,
+     "x": 628,
      "y": 414,
-     "w": 224,
-     "h": 10,
-     "shape": "rect",
-     "fill": "#D9480F",
+     "w": 184,
+     "h": 9,
+     "shape": "round",
+     "fill": "#7C8AA0",
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
      "step": 2,
-     "anim": "swing",
-     "ao": [
-      608,
-      583.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.55,
+     "delay": 0.66,
+     "radius": 4
     },
     {
      "id": "e0809",
      "step": 2,
-     "anim": "swing",
+     "anim": "rise",
      "type": "image",
      "x": 660,
      "y": 432,
@@ -5562,11 +5569,8 @@
      "h": 120,
      "src": "media/tongje-icp-icon-3.png",
      "fit": "contain",
-     "ao": [
-      608,
-      583.0
-     ],
-     "dur": 0.95
+     "dur": 0.55,
+     "delay": 0.66
     },
     {
      "id": "e0810",
@@ -5582,12 +5586,10 @@
      "align": "left",
      "lh": 1.3,
      "step": 2,
-     "anim": "swing",
-     "ao": [
-      608,
-      583.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.55,
+     "delay": 0.66,
+     "rk": 4
     },
     {
      "id": "e0811",
@@ -5597,17 +5599,14 @@
      "w": 40,
      "h": 3,
      "shape": "rect",
-     "fill": "#D9480F",
+     "fill": "#7C8AA0",
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
      "step": 2,
-     "anim": "swing",
-     "ao": [
-      608,
-      583.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.55,
+     "delay": 0.66
     },
     {
      "id": "e0812",
@@ -5623,12 +5622,10 @@
      "align": "left",
      "lh": 1.5,
      "step": 2,
-     "anim": "swing",
-     "ao": [
-      608,
-      583.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.55,
+     "delay": 0.66,
+     "rk": 4.1
     },
     {
      "id": "e0813",
@@ -5641,7 +5638,9 @@
      "sw": 3,
      "arrow": "none",
      "step": 2,
-     "anim": "wipe"
+     "anim": "fade",
+     "dur": 0.25,
+     "delay": 0.74
     },
     {
      "id": "e0814",
@@ -5655,41 +5654,36 @@
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "stroke": "#D9480F",
+     "stroke": "#7C8AA0",
      "sw": 3,
      "radius": 18,
      "step": 2,
-     "anim": "swing",
-     "ao": [
-      848,
-      583.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.55,
+     "delay": 0.79
     },
     {
      "id": "e0815",
      "type": "shape",
-     "x": 848,
+     "x": 868,
      "y": 414,
-     "w": 224,
-     "h": 10,
-     "shape": "rect",
-     "fill": "#D9480F",
+     "w": 184,
+     "h": 9,
+     "shape": "round",
+     "fill": "#7C8AA0",
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
      "step": 2,
-     "anim": "swing",
-     "ao": [
-      848,
-      583.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.55,
+     "delay": 0.79,
+     "radius": 4
     },
     {
      "id": "e0816",
      "step": 2,
-     "anim": "swing",
+     "anim": "rise",
      "type": "image",
      "x": 900,
      "y": 432,
@@ -5697,11 +5691,8 @@
      "h": 120,
      "src": "media/tongje-icp-icon-4.png",
      "fit": "contain",
-     "ao": [
-      848,
-      583.0
-     ],
-     "dur": 0.95
+     "dur": 0.55,
+     "delay": 0.79
     },
     {
      "id": "e0817",
@@ -5717,12 +5708,10 @@
      "align": "left",
      "lh": 1.3,
      "step": 2,
-     "anim": "swing",
-     "ao": [
-      848,
-      583.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.55,
+     "delay": 0.79,
+     "rk": 5
     },
     {
      "id": "e0818",
@@ -5732,17 +5721,14 @@
      "w": 40,
      "h": 3,
      "shape": "rect",
-     "fill": "#D9480F",
+     "fill": "#7C8AA0",
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
      "step": 2,
-     "anim": "swing",
-     "ao": [
-      848,
-      583.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.55,
+     "delay": 0.79
     },
     {
      "id": "e0819",
@@ -5758,12 +5744,10 @@
      "align": "left",
      "lh": 1.5,
      "step": 2,
-     "anim": "swing",
-     "ao": [
-      848,
-      583.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.55,
+     "delay": 0.79,
+     "rk": 5.1
     },
     {
      "id": "e0820",
@@ -5776,7 +5760,9 @@
      "sw": 3,
      "arrow": "none",
      "step": 2,
-     "anim": "wipe"
+     "anim": "fade",
+     "dur": 0.25,
+     "delay": 0.87
     },
     {
      "id": "e0821",
@@ -5790,41 +5776,36 @@
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "stroke": "#D9480F",
+     "stroke": "#7C8AA0",
      "sw": 3,
      "radius": 18,
      "step": 2,
-     "anim": "swingr",
-     "ao": [
-      1312,
-      583.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.55,
+     "delay": 0.92
     },
     {
      "id": "e0822",
      "type": "shape",
-     "x": 1088,
+     "x": 1108,
      "y": 414,
-     "w": 224,
-     "h": 10,
-     "shape": "rect",
-     "fill": "#D9480F",
+     "w": 184,
+     "h": 9,
+     "shape": "round",
+     "fill": "#7C8AA0",
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
      "step": 2,
-     "anim": "swingr",
-     "ao": [
-      1312,
-      583.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.55,
+     "delay": 0.92,
+     "radius": 4
     },
     {
      "id": "e0823",
      "step": 2,
-     "anim": "swingr",
+     "anim": "rise",
      "type": "image",
      "x": 1140,
      "y": 432,
@@ -5832,11 +5813,8 @@
      "h": 120,
      "src": "media/tongje-icp-icon-5.png",
      "fit": "contain",
-     "ao": [
-      1312,
-      583.0
-     ],
-     "dur": 0.95
+     "dur": 0.55,
+     "delay": 0.92
     },
     {
      "id": "e0824",
@@ -5852,12 +5830,10 @@
      "align": "left",
      "lh": 1.3,
      "step": 2,
-     "anim": "swingr",
-     "ao": [
-      1312,
-      583.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.55,
+     "delay": 0.92,
+     "rk": 6
     },
     {
      "id": "e0825",
@@ -5867,17 +5843,14 @@
      "w": 40,
      "h": 3,
      "shape": "rect",
-     "fill": "#D9480F",
+     "fill": "#7C8AA0",
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
      "step": 2,
-     "anim": "swingr",
-     "ao": [
-      1312,
-      583.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.55,
+     "delay": 0.92
     },
     {
      "id": "e0826",
@@ -5893,12 +5866,10 @@
      "align": "left",
      "lh": 1.5,
      "step": 2,
-     "anim": "swingr",
-     "ao": [
-      1312,
-      583.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.55,
+     "delay": 0.92,
+     "rk": 6.1
     },
     {
      "id": "e0827",
@@ -5911,7 +5882,9 @@
      "sw": 3,
      "arrow": "none",
      "step": 2,
-     "anim": "wipe"
+     "anim": "fade",
+     "dur": 0.25,
+     "delay": 1.0
     },
     {
      "id": "e0828",
@@ -5925,41 +5898,36 @@
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "stroke": "#2563A8",
+     "stroke": "#7C8AA0",
      "sw": 3,
      "radius": 18,
      "step": 2,
-     "anim": "swingr",
-     "ao": [
-      1552,
-      583.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.55,
+     "delay": 1.05
     },
     {
      "id": "e0829",
      "type": "shape",
-     "x": 1328,
+     "x": 1348,
      "y": 414,
-     "w": 224,
-     "h": 10,
-     "shape": "rect",
-     "fill": "#2563A8",
+     "w": 184,
+     "h": 9,
+     "shape": "round",
+     "fill": "#7C8AA0",
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
      "step": 2,
-     "anim": "swingr",
-     "ao": [
-      1552,
-      583.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.55,
+     "delay": 1.05,
+     "radius": 4
     },
     {
      "id": "e0830",
      "step": 2,
-     "anim": "swingr",
+     "anim": "rise",
      "type": "image",
      "x": 1380,
      "y": 432,
@@ -5967,11 +5935,8 @@
      "h": 120,
      "src": "media/tongje-icp-icon-6.png",
      "fit": "contain",
-     "ao": [
-      1552,
-      583.0
-     ],
-     "dur": 0.95
+     "dur": 0.55,
+     "delay": 1.05
     },
     {
      "id": "e0831",
@@ -5987,12 +5952,10 @@
      "align": "left",
      "lh": 1.3,
      "step": 2,
-     "anim": "swingr",
-     "ao": [
-      1552,
-      583.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.55,
+     "delay": 1.05,
+     "rk": 7
     },
     {
      "id": "e0832",
@@ -6002,17 +5965,14 @@
      "w": 40,
      "h": 3,
      "shape": "rect",
-     "fill": "#2563A8",
+     "fill": "#7C8AA0",
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
      "step": 2,
-     "anim": "swingr",
-     "ao": [
-      1552,
-      583.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.55,
+     "delay": 1.05
     },
     {
      "id": "e0833",
@@ -6028,12 +5988,10 @@
      "align": "left",
      "lh": 1.5,
      "step": 2,
-     "anim": "swingr",
-     "ao": [
-      1552,
-      583.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.55,
+     "delay": 1.05,
+     "rk": 7.1
     },
     {
      "id": "e0834",
@@ -6045,8 +6003,10 @@
      "stroke": "#0B1B33",
      "sw": 3,
      "arrow": "none",
-     "step": 2,
-     "anim": "wipe"
+     "step": 3,
+     "anim": "fade",
+     "dur": 0.25,
+     "delay": 0.2
     },
     {
      "id": "e0835",
@@ -6060,41 +6020,45 @@
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "stroke": "#2563A8",
+     "stroke": "#7C8AA0",
      "sw": 3,
      "radius": 18,
-     "step": 2,
+     "step": 3,
      "anim": "rise",
-     "delay": 0.48
+     "dur": 0.55,
+     "delay": 0.25
     },
     {
      "id": "e0836",
      "type": "shape",
-     "x": 1568,
+     "x": 1588,
      "y": 414,
-     "w": 224,
-     "h": 10,
-     "shape": "rect",
-     "fill": "#2563A8",
+     "w": 184,
+     "h": 9,
+     "shape": "round",
+     "fill": "#7C8AA0",
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "step": 2,
+     "step": 3,
      "anim": "rise",
-     "delay": 0.48
+     "dur": 0.55,
+     "delay": 0.25,
+     "radius": 4
     },
     {
      "id": "e0837",
-     "step": 2,
+     "step": 3,
      "anim": "rise",
-     "delay": 0.48,
      "type": "image",
      "x": 1584,
      "y": 444,
      "w": 116,
      "h": 116,
      "src": "media/tongje-icp-icon-7.png",
-     "fit": "contain"
+     "fit": "contain",
+     "dur": 0.55,
+     "delay": 0.25
     },
     {
      "id": "e0838",
@@ -6109,9 +6073,11 @@
      "weight": 700,
      "align": "left",
      "lh": 1.3,
-     "step": 2,
+     "step": 3,
      "anim": "rise",
-     "delay": 0.48
+     "dur": 0.55,
+     "delay": 0.25,
+     "rk": 8
     },
     {
      "id": "e0839",
@@ -6121,13 +6087,14 @@
      "w": 40,
      "h": 3,
      "shape": "rect",
-     "fill": "#2563A8",
+     "fill": "#7C8AA0",
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "step": 2,
+     "step": 3,
      "anim": "rise",
-     "delay": 0.48
+     "dur": 0.55,
+     "delay": 0.25
     },
     {
      "id": "e0840",
@@ -6142,9 +6109,396 @@
      "weight": 400,
      "align": "left",
      "lh": 1.5,
-     "step": 2,
+     "step": 3,
      "anim": "rise",
-     "delay": 0.48
+     "dur": 0.55,
+     "delay": 0.25,
+     "rk": 8.1
+    },
+    {
+     "id": "e10f0",
+     "type": "shape",
+     "x": 128,
+     "y": 414,
+     "w": 224,
+     "h": 338,
+     "shape": "round",
+     "fill": "none",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "stroke": "#0B1B33",
+     "sw": 4,
+     "radius": 18,
+     "step": 4,
+     "anim": "wipe",
+     "dur": 0.45,
+     "delay": 0.15
+    },
+    {
+     "id": "e10t0",
+     "type": "shape",
+     "x": 148,
+     "y": 414,
+     "w": 184,
+     "h": 9,
+     "shape": "round",
+     "fill": "#0B1B33",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "step": 4,
+     "anim": "wipe",
+     "dur": 0.45,
+     "delay": 0.15,
+     "radius": 4
+    },
+    {
+     "id": "e10u0",
+     "type": "shape",
+     "x": 144,
+     "y": 610,
+     "w": 40,
+     "h": 3,
+     "shape": "rect",
+     "fill": "#0B1B33",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "step": 4,
+     "anim": "wipe",
+     "dur": 0.45,
+     "delay": 0.15
+    },
+    {
+     "id": "e10f1",
+     "type": "shape",
+     "x": 368,
+     "y": 414,
+     "w": 224,
+     "h": 338,
+     "shape": "round",
+     "fill": "none",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "stroke": "#D9480F",
+     "sw": 4,
+     "radius": 18,
+     "step": 4,
+     "anim": "wipe",
+     "dur": 0.45,
+     "delay": 0.6
+    },
+    {
+     "id": "e10t1",
+     "type": "shape",
+     "x": 388,
+     "y": 414,
+     "w": 184,
+     "h": 9,
+     "shape": "round",
+     "fill": "#D9480F",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "step": 4,
+     "anim": "wipe",
+     "dur": 0.45,
+     "delay": 0.6,
+     "radius": 4
+    },
+    {
+     "id": "e10u1",
+     "type": "shape",
+     "x": 384,
+     "y": 610,
+     "w": 40,
+     "h": 3,
+     "shape": "rect",
+     "fill": "#D9480F",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "step": 4,
+     "anim": "wipe",
+     "dur": 0.45,
+     "delay": 0.6
+    },
+    {
+     "id": "e10f2",
+     "type": "shape",
+     "x": 608,
+     "y": 414,
+     "w": 224,
+     "h": 338,
+     "shape": "round",
+     "fill": "none",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "stroke": "#D9480F",
+     "sw": 4,
+     "radius": 18,
+     "step": 4,
+     "anim": "wipe",
+     "dur": 0.45,
+     "delay": 0.6
+    },
+    {
+     "id": "e10t2",
+     "type": "shape",
+     "x": 628,
+     "y": 414,
+     "w": 184,
+     "h": 9,
+     "shape": "round",
+     "fill": "#D9480F",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "step": 4,
+     "anim": "wipe",
+     "dur": 0.45,
+     "delay": 0.6,
+     "radius": 4
+    },
+    {
+     "id": "e10u2",
+     "type": "shape",
+     "x": 624,
+     "y": 610,
+     "w": 40,
+     "h": 3,
+     "shape": "rect",
+     "fill": "#D9480F",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "step": 4,
+     "anim": "wipe",
+     "dur": 0.45,
+     "delay": 0.6
+    },
+    {
+     "id": "e10f3",
+     "type": "shape",
+     "x": 848,
+     "y": 414,
+     "w": 224,
+     "h": 338,
+     "shape": "round",
+     "fill": "none",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "stroke": "#D9480F",
+     "sw": 4,
+     "radius": 18,
+     "step": 4,
+     "anim": "wipe",
+     "dur": 0.45,
+     "delay": 0.6
+    },
+    {
+     "id": "e10t3",
+     "type": "shape",
+     "x": 868,
+     "y": 414,
+     "w": 184,
+     "h": 9,
+     "shape": "round",
+     "fill": "#D9480F",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "step": 4,
+     "anim": "wipe",
+     "dur": 0.45,
+     "delay": 0.6,
+     "radius": 4
+    },
+    {
+     "id": "e10u3",
+     "type": "shape",
+     "x": 864,
+     "y": 610,
+     "w": 40,
+     "h": 3,
+     "shape": "rect",
+     "fill": "#D9480F",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "step": 4,
+     "anim": "wipe",
+     "dur": 0.45,
+     "delay": 0.6
+    },
+    {
+     "id": "e10f4",
+     "type": "shape",
+     "x": 1088,
+     "y": 414,
+     "w": 224,
+     "h": 338,
+     "shape": "round",
+     "fill": "none",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "stroke": "#D9480F",
+     "sw": 4,
+     "radius": 18,
+     "step": 4,
+     "anim": "wipe",
+     "dur": 0.45,
+     "delay": 0.6
+    },
+    {
+     "id": "e10t4",
+     "type": "shape",
+     "x": 1108,
+     "y": 414,
+     "w": 184,
+     "h": 9,
+     "shape": "round",
+     "fill": "#D9480F",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "step": 4,
+     "anim": "wipe",
+     "dur": 0.45,
+     "delay": 0.6,
+     "radius": 4
+    },
+    {
+     "id": "e10u4",
+     "type": "shape",
+     "x": 1104,
+     "y": 610,
+     "w": 40,
+     "h": 3,
+     "shape": "rect",
+     "fill": "#D9480F",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "step": 4,
+     "anim": "wipe",
+     "dur": 0.45,
+     "delay": 0.6
+    },
+    {
+     "id": "e10f5",
+     "type": "shape",
+     "x": 1328,
+     "y": 414,
+     "w": 224,
+     "h": 338,
+     "shape": "round",
+     "fill": "none",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "stroke": "#2563A8",
+     "sw": 4,
+     "radius": 18,
+     "step": 4,
+     "anim": "wipe",
+     "dur": 0.45,
+     "delay": 1.05
+    },
+    {
+     "id": "e10t5",
+     "type": "shape",
+     "x": 1348,
+     "y": 414,
+     "w": 184,
+     "h": 9,
+     "shape": "round",
+     "fill": "#2563A8",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "step": 4,
+     "anim": "wipe",
+     "dur": 0.45,
+     "delay": 1.05,
+     "radius": 4
+    },
+    {
+     "id": "e10u5",
+     "type": "shape",
+     "x": 1344,
+     "y": 610,
+     "w": 40,
+     "h": 3,
+     "shape": "rect",
+     "fill": "#2563A8",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "step": 4,
+     "anim": "wipe",
+     "dur": 0.45,
+     "delay": 1.05
+    },
+    {
+     "id": "e10f6",
+     "type": "shape",
+     "x": 1568,
+     "y": 414,
+     "w": 224,
+     "h": 338,
+     "shape": "round",
+     "fill": "none",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "stroke": "#2563A8",
+     "sw": 4,
+     "radius": 18,
+     "step": 4,
+     "anim": "wipe",
+     "dur": 0.45,
+     "delay": 1.05
+    },
+    {
+     "id": "e10t6",
+     "type": "shape",
+     "x": 1588,
+     "y": 414,
+     "w": 184,
+     "h": 9,
+     "shape": "round",
+     "fill": "#2563A8",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "step": 4,
+     "anim": "wipe",
+     "dur": 0.45,
+     "delay": 1.05,
+     "radius": 4
+    },
+    {
+     "id": "e10u6",
+     "type": "shape",
+     "x": 1584,
+     "y": 610,
+     "w": 40,
+     "h": 3,
+     "shape": "rect",
+     "fill": "#2563A8",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "step": 4,
+     "anim": "wipe",
+     "dur": 0.45,
+     "delay": 1.05
     },
     {
      "id": "e0841",
@@ -6154,15 +6508,17 @@
      "w": 112,
      "h": 38,
      "shape": "round",
-     "fill": "#2563A8",
+     "fill": "#0B1B33",
      "html": "인천 추가",
      "fs": 20,
      "color": "#FFFFFF",
      "radius": 19,
      "weight": 700,
-     "step": 2,
+     "step": 3,
      "anim": "pop",
-     "delay": 0.7
+     "dur": 0.5,
+     "delay": 0.75,
+     "rk": 8.05
     },
     {
      "id": "e0842",
@@ -6177,8 +6533,10 @@
      "weight": 600,
      "align": "center",
      "lh": 1.4,
-     "step": 3,
-     "anim": "fade"
+     "step": 4,
+     "anim": "fade",
+     "dur": 0.4,
+     "rk": 20
     },
     {
      "id": "e0843",
@@ -6194,8 +6552,11 @@
      "color": "#FFFFFF",
      "radius": 14,
      "weight": 700,
-     "step": 3,
-     "anim": "rise"
+     "step": 4,
+     "anim": "rise",
+     "dur": 0.5,
+     "delay": 0.15,
+     "rk": 21
     },
     {
      "id": "e0844",
@@ -6211,9 +6572,11 @@
      "color": "#FFFFFF",
      "radius": 14,
      "weight": 700,
-     "step": 3,
+     "step": 4,
      "anim": "rise",
-     "delay": 0.12
+     "dur": 0.5,
+     "delay": 0.6,
+     "rk": 22
     },
     {
      "id": "e0845",
@@ -6229,9 +6592,11 @@
      "color": "#FFFFFF",
      "radius": 14,
      "weight": 700,
-     "step": 3,
+     "step": 4,
      "anim": "rise",
-     "delay": 0.24
+     "dur": 0.5,
+     "delay": 1.05,
+     "rk": 23
     },
     {
      "id": "e0846",
@@ -6248,12 +6613,13 @@
      "radius": 18,
      "align": "left",
      "weight": 500,
-     "step": 4,
+     "step": 5,
      "anim": "wipe",
-     "dur": 0.9
+     "dur": 0.9,
+     "rk": 30
     }
    ],
-   "notes": "[시간] 1분\n\"앞 장에서 지휘대는 상시 조직이라고 했습니다. 그 지휘대는 지휘대장 한 사람이 아닙니다. 시행령 제65조가 정한 요원은 현장지휘 · 자원지원 · 통신지원 · 안전관리 · 상황조사 · 구급지휘 여섯입니다. 인천은 여기에 2025년 급수관리반을 더해 7개 반으로 운영합니다. 본부 지휘대도, 소방서 지휘대도 같은 7개 반 체계입니다. 아래 색을 보십시오. 통제단이 가동되면 상황조사반은 대응계획부로, 현장지휘 · 안전관리 · 구급지휘 · 통신지원반은 현장지휘부로, 자원지원 · 급수관리반은 자원지원부로 그대로 들어갑니다. 2부에서 볼 3부 7반과 같은 그림입니다. 지휘대가 잘 돌아가야 통제단 전환도 매끄럽습니다.\"\n[클릭] ① 지휘대장 → ② 7개 반 → ③ 통제단 가동 시 배치 부서 → ④ 아래 띠\n[구분] 법정 사항(6개 요원 · 통제단 배치 부서) + 인천 기준(7개 반 · 급수관리반) + 강사 의견(아래 띠)\n[출처] 「재난 및 안전관리 기본법 시행령」(대통령령 제36826호, 2026. 11. 12. 시행) 제65조 제1항 / 「긴급구조대응활동 및 현장지휘에 관한 규칙」(행정안전부령 제628호, 2026. 7. 1. 시행) 제16조 제1항 · 제3항 / 「2026년 인천광역시 긴급구조대응계획」 제1장 제2절 3.1.2 본부 긴급구조현장지휘대(기능별 구성: 7개 반) · 3.2.1 소방서 긴급구조현장지휘대 · 4.2 임무 및 담당 표(급수관리반 = 자원지원부) · 계획 변경 이력(2025년 급수관리반 신설) / 아래 띠 참고: 소방학교 교재 「지휘통제 표준작전절차」 현장활동 조직의 구축(인력이 부족하면 운전원 · 안전관 · 화재조사관 등을 지휘 보조원으로 활용). ※ 교재 「현장지휘론」 · 「지휘통제 표준작전절차」의 별표 5(신속기동 · 자원지원 · 통신지휘 · 안전담당 요원)는 개정 전 내용이라 이 장은 현행 시행령 · 규칙과 2026년 인천 대응계획을 따름. 현행 규칙 별표 5 원문은 확인 필요\n[배경 영상] media/tongje-lt-1-v.mp4 — 같은 장면의 어두운 판 영상(힉스필드)의 움직임만 옮긴 밝은 반복 영상. 영상이 안 되는 기기는 그림(media/tongje-lt-1.jpg)이 보임\n[그림] 7개 반 아이콘 — 사용자가 준 입체 아이콘 조직도 그림에서 잘라 넣음(media/tongje-icp-icon-1~7.png) · 지휘대장 별도 같은 그림에서(media/tongje-icp-star.png)"
+   "notes": "[시간] 1분\n\"앞 장에서 지휘대는 상시 조직이라고 했습니다. 그 지휘대는 지휘대장 한 사람이 아닙니다. 시행령 제65조가 정한 요원은 현장지휘 · 자원지원 · 통신지원 · 안전관리 · 상황조사 · 구급지휘 여섯입니다. 인천은 여기에 2025년 급수관리반을 더해 7개 반으로 운영합니다. 본부 지휘대도, 소방서 지휘대도 같은 7개 반 체계입니다. 아래 색을 보십시오. 통제단이 가동되면 상황조사반은 대응계획부로, 현장지휘 · 안전관리 · 구급지휘 · 통신지원반은 현장지휘부로, 자원지원 · 급수관리반은 자원지원부로 그대로 들어갑니다. 2부에서 볼 3부 7반과 같은 그림입니다. 지휘대가 잘 돌아가야 통제단 전환도 매끄럽습니다.\"\n[클릭] ① 지휘대장 → ② 법정 6개 반 → ③ 인천 급수관리반 → ④ 통제단 가동 시 배치 부서(반마다 들어갈 부의 색으로 바뀜) → ⑤ 아래 띠\n[구분] 법정 사항(6개 요원 · 통제단 배치 부서) + 인천 기준(7개 반 · 급수관리반) + 강사 의견(아래 띠)\n[출처] 「재난 및 안전관리 기본법 시행령」(대통령령 제36826호, 2026. 11. 12. 시행) 제65조 제1항 / 「긴급구조대응활동 및 현장지휘에 관한 규칙」(행정안전부령 제628호, 2026. 7. 1. 시행) 제16조 제1항 · 제3항 / 「2026년 인천광역시 긴급구조대응계획」 제1장 제2절 3.1.2 본부 긴급구조현장지휘대(기능별 구성: 7개 반) · 3.2.1 소방서 긴급구조현장지휘대 · 4.2 임무 및 담당 표(급수관리반 = 자원지원부) · 계획 변경 이력(2025년 급수관리반 신설) / 아래 띠 참고: 소방학교 교재 「지휘통제 표준작전절차」 현장활동 조직의 구축(인력이 부족하면 운전원 · 안전관 · 화재조사관 등을 지휘 보조원으로 활용). ※ 교재 「현장지휘론」 · 「지휘통제 표준작전절차」의 별표 5(신속기동 · 자원지원 · 통신지휘 · 안전담당 요원)는 개정 전 내용이라 이 장은 현행 시행령 · 규칙과 2026년 인천 대응계획을 따름. 현행 규칙 별표 5 원문은 확인 필요\n[배경 영상] media/tongje-lt-1-v.mp4 — 같은 장면의 어두운 판 영상(힉스필드)의 움직임만 옮긴 밝은 반복 영상. 영상이 안 되는 기기는 그림(media/tongje-lt-1.jpg)이 보임\n[그림] 7개 반 아이콘 — 사용자가 준 입체 아이콘 조직도 그림에서 잘라 넣음(media/tongje-icp-icon-1~7.png) · 지휘대장 별도 같은 그림에서(media/tongje-icp-star.png)"
   },
   {
    "id": "icp-road",
