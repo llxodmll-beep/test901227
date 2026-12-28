@@ -15,7 +15,7 @@
  "footer": "실기평가표 해설",
  "folder": "I.C.T.C 교육안",
  "created": "2026-12-24T00:00:00.000Z",
- "modified": "2026-12-28T02:18:05.000Z",
+ "modified": "2026-12-28T03:45:32.000Z",
  "slides": [
   {
    "id": "opening",
@@ -1607,19 +1607,20 @@
      "w": 1920,
      "h": 1080,
      "anim": "none",
-     "data": "media/firstin-floor3d-b",
+     "data": "media/firstin-floor3d-c",
      "ppl": "media/firstin-floor3d-ppl-b.webp",
+     "men": "media/firstin-floor3d-men-c",
      "shade": [
       1304,
       2
      ],
      "screen": "media/firstin-v-floor-screens-a.mp4",
      "stills": [
-      "media/firstin-floor3d-still-b0.jpg",
-      "media/firstin-floor3d-still-b1.jpg",
-      "media/firstin-floor3d-still-b2.jpg",
-      "media/firstin-floor3d-still-b3.jpg",
-      "media/firstin-floor3d-still-b4.jpg"
+      "media/firstin-floor3d-still-c0.jpg",
+      "media/firstin-floor3d-still-c1.jpg",
+      "media/firstin-floor3d-still-c2.jpg",
+      "media/firstin-floor3d-still-c3.jpg",
+      "media/firstin-floor3d-still-c4.jpg"
      ],
      "rooms": [
       {
