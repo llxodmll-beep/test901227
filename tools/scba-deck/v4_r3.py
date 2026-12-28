@@ -83,7 +83,60 @@ def p3(s):
         h.update(x=x + 32, y=Y + 188, w=W - 64, h=44, fs=30, color=AMB, weight=700, align='left', anim='rise', delay=0.7, dur=0.6)
     note(s, 3, '두 줄 목록을 큰 응답판 두 개로 — 클릭 1 「보관함 위치를 안다 · 손 들기」, 클릭 2 「직접 써 본 적이 있다 · 손 그대로」. 판이 깔리고 위 호박색 선이 그어진 뒤 글이 올라옴. 문구 · 클릭 2번 그대로')
 
-FN = {1: p1, 2: p2, 3: p3}
+def p4(s):
+    # 막대 + 네 줄 목록(표) → 비율 그대로의 큰 막대 하나. 설명은 구간에 바로 붙인다(짧은 구간은 위, 긴 구간은 아래)
+    drop(s, 'r3-4*', 's4-bg*', 's4-r0', 's4-r1', 's4-r2', 's4-r3')
+    for e in s['els']: e.pop('ao', None)
+    U = 1664 / 120; Y = 392; H = 116
+    X = lambda m: round(128 + m * U)
+    seg = [(0, 20), (20, 24), (24, 112), (112, 120)]
+    i = next(j for j, e in enumerate(s['els']) if e['id'] == 's4-b0')
+    s['els'][i:i] = [R('r3-4bg', 128, Y, 1664, H, 'rgba(236,233,226,0.07)', anim='wipe', dur=1.0, delay=0.3)]
+    for k, (a, b) in enumerate(seg):
+        if k == 2: continue                                   # 실습은 아래에서 칸 14개로
+        el(s, f's4-b{k}').update(x=X(a), y=Y, w=X(b) - X(a) - 4, h=H, anim='wipe', dur=0.6, delay=0)
+    # 실습 구간 = 6분 칸 14개 + 여유 4분
+    drop(s, 's4-b2'); i = next(j for j, e in enumerate(s['els']) if e['id'] == 's4-b1') + 1
+    cells = [R(f'r3-4c{c}', X(24 + 6 * c), Y, X(30 + 6 * c) - X(24 + 6 * c) - 4, H, AMB, step=3, dur=0.32, delay=round(0.07 * c, 2)) for c in range(14)]
+    nums = [T(f'r3-4cn{c}', e['x'], Y + H // 2 - 28, e['w'], 56, str(c + 1), 48, '#17181A', 400, font=NUM, lh=1.17, align='center', step=3, anim='fade', dur=0.35, delay=round(0.12 + 0.07 * c, 2), rd=0) for c, e in enumerate(cells)]
+    spare = R('r3-4cs', X(108), Y, X(112) - X(108) - 4, H, '#6E563B', step=3, dur=0.32, delay=0.98)
+    s['els'][i:i] = cells + nums + [spare, T('r3-4ct', X(108) - 4, Y + H // 2 - 18, X(112) - X(108) + 4, 36, '여유', 24, HEAD, 700, ls=-0.04, lh=1.5, align='center', step=3, anim='fade', dur=0.4, delay=1.15, rd=0)]
+    for k, m in enumerate((0, 20, 24, 112, 120)):
+        t = el(s, f's4-tk{k}'); w = 100
+        t.update(y=Y + H + 10, w=w, x=X(m) - (0 if k == 0 else w if k == 4 else w // 2), align='left' if k == 0 else 'right' if k == 4 else 'center')
+    def num(k, fs, u):
+        n = el(s, f's4-n{k}'); v = n['html'].split('data-count="')[1].split('"')[0]
+        n.update(fs=fs, lh=1, anim='rise', dur=0.6, delay=0.25, html=f'<span data-count="{v}">{v}</span><span style="font-size:{u}px;font-weight:700;font-family:var(--font);letter-spacing:0"> 분</span>')
+        return n
+    # 위: 안내(20분 자리) · 정리(120분 자리)
+    for k, x, al, lx in ((1, X(20), 'left', X(20)), (3, 1092, 'right', 1790)):
+        w = 700
+        num(k, 72, 30).update(x=x if al == 'left' else 1652, y=228, w=140, h=76, align=al)
+        el(s, f's4-m{k}').update(x=x + 92 if al == 'left' else 1162, y=238, w=540, h=58, fs=40, align=al, anim='rise', dur=0.6, delay=0.33)
+        el(s, f's4-d{k}').update(x=x, y=306, w=w, h=46, fs=30, align=al, anim='rise', dur=0.6, delay=0.41)
+        s['els'].append(R(f'r3-4l{k}', lx, 358, 2, 34, SUB, step=k + 1, anim='fade', dur=0.5, delay=0.15))
+    # 아래: 이론 · 실습
+    num(0, 104, 34).update(x=128, y=586, w=300, h=108)
+    el(s, 's4-m0').update(x=128, y=700, w=320, h=58, fs=40, anim='rise', dur=0.6, delay=0.33)
+    el(s, 's4-d0').update(x=128, y=760, w=330, h=92, fs=30, lh=1.45, html='왜 · 어디에 · 어떻게<br>주의 · 시범', anim='rise', dur=0.6, delay=0.41)
+    num(2, 230, 54).update(x=X(24), y=584, w=420, h=230, delay=0.5)
+    s['els'].append(T('r3-4k', X(24) + 312, 604, 700, 44, '직접 써 보는 시간', 30, color=AMB, weight=700, step=3, anim='rise', dur=0.6, delay=0.65))
+    el(s, 's4-m2').update(x=X(24) + 312, y=650, w=700, h=84, fs=62, weight=800, lh=1.3, color=HEAD, anim='rise', dur=0.6, delay=0.75)
+    el(s, 's4-d2').update(x=X(24) + 312, y=744, w=800, h=50, fs=32, anim='rise', dur=0.6, delay=0.85)
+    el(s, 's4-r4').update(y=872, delay=0.5)
+    el(s, 's4-gk').update(y=906, anim='rise', dur=0.6, delay=0.7)
+    el(s, 's4-g').update(x=X(24), y=890, w=600, anim='rise', dur=0.6, delay=0.78)
+    el(s, 's4-g2').update(x=1052, y=898, w=740, align='right', anim='rise', dur=0.6, delay=0.86)
+    # 휴대폰 세로의 읽기 글: 칸 번호 · 눈금은 빼고(rd=0) 이론 → 안내 → 실습 → 정리 → 목표 순서로(rk)
+    el(s, 's4-b0')['rd'] = 0
+    for k in range(5): el(s, f's4-tk{k}')['rd'] = 0
+    for k in range(4):
+        for j, c in enumerate('mnd'): el(s, f's4-{c}{k}')['rk'] = 10 * k + 10 + j
+    el(s, 'r3-4k')['rk'] = 29
+    for j, i in enumerate(('s4-gk', 's4-g', 's4-g2')): el(s, i)['rk'] = 60 + j
+    note(s, 4, '막대 아래 네 줄(표 모양)을 없애고 비율 그대로의 큰 막대 하나로 — 실습 구간은 6분 칸 14개 + 여유 4분이 왼쪽부터 차례로 채워짐. 설명은 해당 구간에 바로 붙임(안내 · 정리는 위, 이론 · 실습은 아래). 문구 · 수치 · 클릭 4번 그대로')
+
+FN = {1: p1, 2: p2, 3: p3, 4: p4}
 def main():
     d = json.load(open(V4, encoding='utf-8'))
     for a in sys.argv[1:]:
