@@ -237,7 +237,7 @@ KEY = dict(
     qa=[(0, '답하는 순서(강사 의견)', ['결론 먼저', '판단 근거', '절차 용어'])])
 # 클릭마다 판 가운데에 뜨는 그림(2026-12-28 — 21쪽에만 그림이 있고 나머지 장면 쪽은 가운데가 비어 있던 것을 통일). 해설 쪽 큰 그림(s-dx-…)을 함께 쓴다
 KPIC = {'enroute': ['say-iba', 'fire-ia'], 'declare': ['say-iba'], 'sizeup': ['size-jba', 'sideA-ia', 'do-iba'], 'strategy': ['act-ia', 'def-ia'], 'priority': ['crew-ha', 'resc-ia', 'act-ia'],
-        'deploy': ['cut-ia', 'door-ib', 'near-ia', 'pump-iba', 'hyd-ga', 'pcrew-jba'], 'assign': ['do-iba', 'both-ba'], 'request': ['amb-jba', 'ctl-la'], 'risk': ['two-jba', 'fall-ja', 'ev-ia', '', 'do-iba'],
+        'deploy': ['cut-ia', 'door-ib', 'near-ia', 'pump-iba', 'hyd-ga', 'pcrew-jba'], 'assign': ['do-iba', 'adj-wa'], 'request': ['amb-jba', 'ctl-la'], 'risk': ['two-jba', 'fall-ja', 'ev-ia', '', 'do-iba'],
         'risk-a': ['ev-ia', 'do-iba'], 'risk-b': ['', '', 'vic-ia', 'do-iba'], 'safety': ['vic-jba', 'rit-kba', 'all-ha'], 'radio': ['sayh-ha', 'dead-wa', 'vic-ia'], 'handover': ['pass-wa', 'mon-iba', 'all-ha'], 'qa': ['']}
 CLICKS = dict(enroute=2, declare=1, sizeup=3, strategy=2, priority=3, deploy=6, assign=2, request=2, risk=5, safety=3, radio=3, handover=3, qa=1)
 for i in IND:
@@ -1128,9 +1128,9 @@ STAGE = {'strategy': [
  'request': [
     (3, [('lead-kba', '추가 소방력 판단', _T), ('say-kba', '일찍 요청', None), ('come-kba', '자원 도착', _O)], '도착까지 시간이 걸린다', _T, dict(link='>>')),
     (3, [('do-kba', '선착대장', None), ('ctl-kba', '상황실', _B), ('pol-kba', '현장에 필요한 유관기관', None)], '상황실을 통해 요청한다', _B, dict(link='>>')),
-    (3, [('say-kba', '선착대장이 건의', None), ('more-kba', '대응단계 발령', _O), ('cp-kba', '통제단 가동', _O)], '필요하면', None, dict(link='> '))],
+    (3, [('say-kba', '선착대장이 건의', None), ('gather-kca', '대응단계 발령', _O), ('icp-kca', '통제단 가동', _O)], '필요하면', None, dict(link='> '))],
  'safety': [
-    ((3, 3), [('vic-jba', '위치', _T), ('two-jba', '인원', _T), ('carry-jba', '상태', _T), ('pcmdr-jba', '지휘관', None), ('pcrew-jba', '진압대원', None), ('presc-jba', '구조대원', None)], '모든 출동대에 공유 · 전파', None, dict(rows=[('공유<br>정보', _T), ('받는<br>사람', '#33415F')])),
+    ((3, 3), [('vic-jba', '위치', _T), ('two-jba', '인원', _T), ('carry-jba', '상태', _T), ('pcrew-jba', '진압대원', None), ('presc-jba', '구조대원', None), ('pems-jba', '구급대원', None)], '모든 출동대에 공유 · 전파', None, dict(rows=[('공유<br>정보', _T), ('받는<br>사람', '#33415F')])),
     (3, [('lad-kba', '비상탈출로 확보', _B), ('rit-kba', '신속동료구조팀(RIT)', _B), ('go-ka', '그다음 진입', None)], '', _B, dict(link='>>')),
     (0, [], '', None, dict(fn='escape'))],
  'radio': [
@@ -1172,7 +1172,7 @@ def stage(shot, k, head_, X=706, Y=232, W=1118, H=768):
     return e
 
 
-def big_escape(X, Y, W, H, q, ng):      # 44쪽 긴급탈출 절차 — 다섯 번 · 5초/3초 · 2분/5분을 실제 비율의 길이로(현장지휘론 p.313~314)
+def big_escape(X, Y, W, H, q, ng):      # 44쪽 긴급탈출 절차 — 다섯 번 · 5초/3초 · 2분 · 5분 안에를 세 단계로(현장지휘론 p.313~314)
     L, R_ = X + 40, X + W - 32; e = [S(L, Y + 96, 432, 200, _R, '', 30, '#FFFFFF', shape='round', radius=14, anim='zoom', delay=.2, dur=.5, **ng),
         T(L, Y + 108, 432, 90, '"긴급탈출"', 62, '#FFFFFF', 800, 'center', lh=1.36, ls=-0.03, anim='fade', delay=.35, **ng), T(L + 26, Y + 218, 150, 56, '5회 반복', 34, '#FFFFFF', 800, lh=1.5, ls=-0.03, anim='fade', delay=.45, **ng)]
     for i in range(5): e += [S(L + 180 + i * 47, Y + 226, 40, 40, '#F7F9FC', shape='ellipse', radius=20, anim='pop', delay=round(.6 + i * .28, 2), **q), T(L + 170 + i * 47, Y + 228, 60, 36, str(i + 1), 26, 'rgb(170,28,22)', 800, 'center', lh=1.36, anim='pop', delay=round(.6 + i * .28, 2), **ng)]
@@ -1181,12 +1181,12 @@ def big_escape(X, Y, W, H, q, ng):      # 44쪽 긴급탈출 절차 — 다섯 �
     for i in range(3):
         e.append(S(round(xx, 1), Y + 188, round(u * 5, 1), 76, _O, '5초', 38, '#FFFFFF', shape='round', radius=8, lh=1.3, anim='wipe', delay=round(d, 2), dur=.5, **ng)); xx += u * 5; d += .5
         if i < 2: e.append(T(round(xx, 1), Y + 200, round(u * 3, 1), 52, '3초', 32, '#FFC9A6', 800, 'center', lh=1.5, anim='fade', delay=round(d, 2), **ng)); xx += u * 3; d += .3
-    py, ph, pw = Y + 470, 272, 250; x0, x2 = L + 14, R_ - 14; x1 = x0 + (x2 - x0) * 2 / 7.0; ly = Y + 420
+    py, ph, pw = Y + 470, 272, 312; x0, x2 = L + pw / 2, R_ - pw / 2; x1 = (x0 + x2) / 2; ly = Y + 420      # 세 단계를 같은 크기 · 같은 간격으로, 점은 칸 한가운데(2026-12-28 사용자 요청 — 2차 전파와 인원점검 사이가 비어 보이던 것)
     e += [S(x0, ly - 5, round(x1 - x0, 1), 10, _O, shape='rect', radius=0, anim='wipe', delay=1.6, dur=.7, **q), S(round(x1, 1), ly - 5, round(x2 - x1, 1), 10, '#8FC2FF', shape='rect', radius=0, anim='wipe', delay=2.3, dur=1.2, **q),
           T(x0, Y + 330, round(x1 - x0, 1), 70, '2분 안에', 46, '#FFB98A', 800, 'center', lh=1.4, ls=-0.03, anim='fade', delay=1.9, **ng), T(round(x1, 1), Y + 330, round(x2 - x1, 1), 70, '5분 안에', 46, '#8FC2FF', 800, 'center', lh=1.4, ls=-0.03, anim='fade', delay=2.7, **ng)]
-    for i, (nx, bx, p, t, c, dd) in enumerate(((x0, L, 'sayh-ha', '1차 전파', _O, 1.5), (x1, x1 - 20, 'sayh-ha', '2차 전파', _O, 2.3), (x2, R_ - pw, 'all-ha', '인원점검', _B, 3.4))):
-        bx = bx if i != 1 else max(L + pw + 20, round(x1 - 90)); e += [S(round(nx - 19, 1), ly - 19, 38, 38, '#F7F9FC', shape='ellipse', radius=19, stroke=c, sw=8, anim='pop', delay=dd, **q),
-            dict(img('s-dx-%s.webp' % p, round(bx, 1), py, pw, ph - 50, fit='cover', anim='zoom', delay=dd + .1, dur=.5, **q), radius=12), S(round(bx, 1), py + ph - 62, pw, 62, c, t, 40, '#FFFFFF', shape='round', radius=12, lh=1.3, ls=-0.03, anim='rise', delay=dd + .2, dur=.45, **ng)]
+    for i, (nx, bx, p, t, c, dd) in enumerate(((x0, L, 'sayh-ha', '1차 전파', _O, 1.5), (x1, x1 - pw / 2, 'out-ha', '2차 전파', _O, 2.3), (x2, R_ - pw, 'all-ha', '인원점검', _B, 3.4))):
+        e += [S(round(nx - 19, 1), ly - 19, 38, 38, '#F7F9FC', shape='ellipse', radius=19, stroke=c, sw=8, anim='pop', delay=dd, **q),
+            dict(img('s-dx-%s.webp' % p, round(bx, 1), py, pw, ph - 50, fit='cover', px=4 if i == 1 else 50, py=50, anim='zoom', delay=dd + .1, dur=.5, **q), radius=12), S(round(bx, 1), py + ph - 62, pw, 62, c, t, 40, '#FFFFFF', shape='round', radius=12, lh=1.3, ls=-0.03, anim='rise', delay=dd + .2, dur=.45, **ng)]
     return e
 
 
@@ -2558,6 +2558,12 @@ for _s in deck['slides']:
     for _e in _s['els']:
         _m = re.search(r'firstin-s-dx-(fire|size|vic)-(?:ia|jba)[.]webp', _e.get('src') or '')
         if _m and _e['type'] == 'image' and _e['w'] >= 200: _e.update(src='media/firstin-v-dx-%s-a.jpg' % _m[1], vsrc='media/firstin-v-dx-%s-a.mp4' % _m[1], fit='cover')
+# 오른쪽 판 그림에서 사람이 잘리던 두 칸은 보이는 자리를 옮긴다(2026-12-28 37쪽 지적 뒤 같은 문제를 찾아 고침): 39쪽 상황실 요원 머리, 33쪽 구조대상자
+for _s in deck['slides']:
+    for _e in _s['els']:
+        if _e['type'] == 'image' and _e.get('x') == 1484 and _e.get('w') == 388:
+            if 's-dx-ctl-la' in _e['src']: _e.update(px=50, py=12)
+            if 's-dx-resc-ia' in _e['src']: _e.update(px=0, py=50)
 # 번호 동그라미: 글자를 도형 한가운데에(2026-12-28 사용자 요청). 도형 안 글은 안쪽 여백 때문에 오른쪽으로 밀렸다 → 글을 따로 떼어 글꼴에서 잰 글자의 실제 한가운데를 동그라미 한가운데에 맞춘다
 def center_marks(S_):
     from PIL import ImageFont

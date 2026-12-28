@@ -223,7 +223,7 @@ def draw(shot, k, T, S, img, x, y):
     if shot == 'safety':
         if k == 0:
             D.tags(['위치', '인원', '상태'], w=480, c=TL, on=(0, 1, 2), fs=36); D.arr(X + 494, Y + 52, .9, 50)
-            for i, n in enumerate(('cmdr', 'crew', 'resc')): D.o.append(D.img('s-who-%s-b.webp' % n, X + 556 + i * 166, y + 24, 154, 126, fit='cover', mask='round', radius=10, anim='pop', delay=round(1.0 + i * .28, 2), dur=.5, rd=0, **D.k))      # 정보를 아는 것은 차가 아니라 사람(2026-12-28 사용자 요청) — 지휘관 · 진압대원 · 구조대원
+            for i, n in enumerate(('crew', 'resc', 'ems')): D.o.append(D.img('s-who-%s-b.webp' % n, X + 556 + i * 166, y + 24, 154, 126, fit='cover', mask='round', radius=10, anim='pop', delay=round(1.0 + i * .28, 2), dur=.5, rd=0, **D.k))      # 정보를 아는 것은 차가 아니라 사람(2026-12-28 사용자 요청) — 진압대원 · 구조대원 · 구급대원
             D.txt(X + 556, y + 160, 486, '모든 출동대에 공유 · 전파', 27, '#FFFFFF', 1.7, 'center')
         if k == 1: D.sides([('lad', '비상탈출로<br>확보'), (('rit2', 200), '신속동료<br>구조팀(RIT)'), ('go', '그다음<br>진입')], c=BL, on=(0, 1), fs=34)
         if k == 2:
@@ -232,7 +232,7 @@ def draw(shot, k, T, S, img, x, y):
             for i in range(3): D.o.append(S(X + 596 + i * 152, y + 18, 96, 44, OR, '5초', 27, radius=6, anim='wipe', delay=.8 + i * .3, nogrow=1, step=3)); 
             for i in range(2): D.txt(X + 692 + i * 152, y + 22, 56, '3초', 24, '#FFC9A6', 1.0 + i * .3, 'center')
             yy = y + 112; D.bar(X + 60, yy, W - 120, 6, 'rgba(255,255,255,.35)', 1.6, .9)
-            ps = [(X + 60, '1차 전파'), (X + 60 + (W - 120) * 2 / 7, '2차 전파'), (X + W - 60, '인원점검')]
+            ps = [(X + 60, '1차 전파'), (X + W / 2, '2차 전파'), (X + W - 60, '인원점검')]
             for i, (px, t) in enumerate(ps):
                 D.bar(px - 13, yy - 10, 26, 26, OR if i < 2 else WH, 1.7 + i * .5, .3, anim='pop', shape='ellipse', radius=13)
                 D.txt(px - (60 if i != 1 else 90), yy + 24, 180, t, 31, '#FFFFFF', 1.8 + i * .5, 'left' if i == 0 else 'center' if i == 1 else 'left', wt=800)

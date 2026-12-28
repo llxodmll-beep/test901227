@@ -44,6 +44,7 @@ SPOT = {'iso/fig-cmdr-c-u.png': (53, 256), 'iso/fig-cmdr-u.png': (58, 259)}
 
 
 def person(f, s=3):
+    if 'medic' in f: a = Image.open(M + f).convert('RGBA'); a = np.array(a.resize((a.width * s, a.height * s), Image.LANCZOS)); a[..., 3] = np.clip((cv2.GaussianBlur(a[..., 3], (0, 0), 3.4).astype(np.float32) - 105) * 255 / 70, 0, 255); return Image.fromarray(a)      # 구급대원 흰 헬멧에는 새매 마크를 붙이지 않는다
     im = Image.open(M + f).convert('RGBA')
     if f not in WHO: return im
     if f in SPOT:      # 팔과 멜빵 사이에 남은 흰 점
