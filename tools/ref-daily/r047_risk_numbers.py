@@ -19,7 +19,7 @@ def band(p, t, step):
 D.band = band
 DK = "#12294C"; DL = "#2D4672"; SOFT = "#C9D3E3"; AMB = "#FFB37A"; RED = "#C0392B"; OFF = "#C3CCDB"; OFFD = "#33496F"
 SRC = ("[확인 범위] Garcia-Retamero 외(2010) · Pighin 외(2011) · van der Bles 외(2020)는 Crossref 초록을 읽었다. Price 외(2022)는 초록과 앞부분만 원문. "
-       "Akl 외(2011, 코크란) · Hullman 외(2015) · Budescu 외(2014) · 급성심장정지조사는 검색 요약이다.")
+       "Hullman 외(2015)는 초록, Akl 외(2011)는 코크란 누리집의 요약문과 초록을 읽었다. 생존율은 안전신문 기사 본문(2026. 12. 3.)으로 확인했고 질병관리청 조사 원문 표는 못 봤다. Budescu 외(2014)는 검색 요약이다.")
 
 
 def dots(p, x, y, cols, rows, gap, size, on, off=OFF, keep=False, order=None, **kw):
@@ -57,7 +57,7 @@ def summary(n, N):
                 T(p, x + 40, 436, 480, 80, b, fs=52, color=ORG if k == 0 else NAVY, weight=900, lh=1.2, step=k + 1, anim="fade", delay=0.3),
                 T(p, x + 40, 570, 480, 200, d, fs=30, color=INK, weight=500, lh=1.6, step=k + 1, anim="fade", delay=0.35)]
     els += D.band(p, "숫자를 바꾸는 것이 아니라, 듣는 사람이 그릴 수 있게 적습니다", 4)
-    return D.slide("summary", els, D.light_bg(n), "[클릭] 1 · 2 · 3 카드(위 = 흔한 표기, 아래 = 바꾼 표기), 4 결론 띠.\n[바탕] 첫째 = 코크란 검토(검색 요약), 둘째 · 셋째 = Garcia-Retamero 외 2010 · Pighin 외 2011(초록), 모아 놓기 = Price 외 2022(초록).\n" + SRC)
+    return D.slide("summary", els, D.light_bg(n), "[클릭] 1 · 2 · 3 카드(위 = 흔한 표기, 아래 = 바꾼 표기), 4 결론 띠.\n[바탕] 첫째 = 코크란 검토(요약문), 둘째 · 셋째 = Garcia-Retamero 외 2010 · Pighin 외 2011(초록), 모아 놓기 = Price 외 2022(초록).\n" + SRC)
 
 
 @D.add
@@ -75,9 +75,9 @@ def faces(n, N):
             T(p, 110, 760, 1700, 110, "배수로 적으면 효과가 <b>더 크게 느껴지고 더 설득된다.</b> 그렇다고 더 잘 이해하는 것은 아니었다.<br>그래서 하나만 고르지 않고 둘을 함께 적는다.", fs=30, color=INK, weight=500, lh=1.6, step=3, anim="fade")]
     els += D.band(p, "배수는 관심을 끌고, 인원은 판단하게 합니다", 4)
     return D.slide("faces", els, D.light_bg(n),
-        "[클릭] 1 배수, 2 인원, 3 연구 결과, 4 결론 띠.\n[출처 · 검색 요약] 소방청 · 질병관리청 「2025년 급성심장정지조사 통계」(2026. 12. 3. 발표) 보도: 일반인 심폐소생술 시행 15.0%, 미시행 6.1%, 약 2.5배. 화면의 6명 · 15명 · 9명은 반올림(6.1 → 6, 15.0 − 6.1 = 8.9 → 9).\n"
+        "[클릭] 1 배수, 2 인원, 3 연구 결과, 4 결론 띠.\n[출처 · 기사 본문 확인] 소방청 · 질병관리청 「2025년 급성심장정지조사 통계」(2026. 12. 3. 발표) 보도: 일반인 심폐소생술 시행 15.0%, 미시행 6.1%, 약 2.5배. 화면의 6명 · 15명 · 9명은 반올림(6.1 → 6, 15.0 − 6.1 = 8.9 → 9).\n"
         "[조심] 두 집단을 견준 조사 결과다. 심폐소생술을 받은 환자는 목격된 경우가 많은 등 조건이 다를 수 있어, 9명이 모두 심폐소생술 때문이라고 말하지 않는다(우리 판단).\n"
-        "[출처 · 검색 요약] Akl 외(2011), 코크란 검토 CD006776: 상대적인 감소율은 실제 감소폭과 견줘 이해도 차이는 거의 없고(SMD 0.02), 더 크게 느껴지고 더 설득력이 있었다(SMD 0.66). 근거 수준은 중간, 실제 행동을 잰 연구는 없었다. 저자들은 상대 수치만 따로 보고하지 말라고 권한다.\n" + SRC)
+        "[출처 · 요약문 확인] Akl 외(2011), 코크란 검토 CD006776: 상대적인 감소율은 실제 감소폭과 견줘 이해도 차이는 거의 없고(SMD 0.02), 더 크게 느껴지고 더 설득력이 있었다(SMD 0.66). 근거 수준은 중간, 실제 행동을 잰 연구는 없었다. 저자들은 상대 수치만 따로 보고하지 말라고 권한다.\n" + SRC)
 
 
 @D.add
@@ -199,7 +199,7 @@ def wobble(n, N):
     els += D.band(p, "적은 인원의 숫자는 비율 대신 “20명 중 3명”으로 적습니다", 6)
     return D.slide("wobble", els, D.light_bg(n),
         "[말할 내용] 한 회차가 한 줄이다. 점이 하나씩 켜지는 동안 몇 명일지 맞혀 보게 한다.\n[클릭] 1 · 2 한 줄씩, 3 나머지 세 줄, 4 범위, 5 쓰는 법, 6 결론 띠.\n[계산] 확률 15%로 20명을 컴퓨터가 무작위로 뽑은 다섯 번(seed 20261228, 한 번 정한 뒤 바꾸지 않음) = " + " · ".join("%d명" % t for t in tot) + ". 이항분포로 1~5명이 나올 확률은 89.4%.\n"
-        "[출처 · 검색 요약] 하나씩 차례로 보여 주는 방식은 Hullman 외(2015, PLOS ONE)의 ‘가상 결과 그림(HOPs)’에서 가져왔다: 둘 이상의 값을 견주는 판단에서 오차 막대보다 정확했고, 값 하나를 볼 때는 비슷했다. 이 장은 그 방식을 응용한 것이지 같은 실험이 아니다.\n"
+        "[출처 · 초록 확인] 하나씩 차례로 보여 주는 방식은 Hullman 외(2015, PLOS ONE)의 ‘가상 결과 그림(HOPs)’에서 가져왔다: 둘 이상의 값을 견주는 판단에서 오차 막대보다 정확했고, 값 하나를 볼 때는 비슷했다. 이 장은 그 방식을 응용한 것이지 같은 실험이 아니다.\n"
         "[초록] van der Bles 외(2020): 불확실한 범위를 숫자로 밝혀도 신뢰는 조금만 줄었고, 주로 말로만 밝혔을 때 줄었다.\n[우리 판단] 쓰는 법과 결론 띠.\n" + SRC)
 
 
@@ -252,17 +252,18 @@ def howto(n, N):
 @D.add
 def sources(n, N):
     p = "sr"; els = D.chrome(n, N, "출처 · 확인 범위") + [D.H1(p, "논문은 대부분 초록까지만 읽었습니다")]
-    rows = [("초록 전문", "점 그림과 분모 — Garcia-Retamero 외(2010) · ‘○명 중 1명’ — Pighin 외(2011)", NAVY),
+    rows = [("초록 확인", "점 그림과 분모 — Garcia-Retamero 외(2010) · ‘○명 중 1명’ — Pighin 외(2011) · 하나씩 보여 주기 — Hullman 외(2015)", NAVY),
             ("초록 · 앞부분", "흩은 점과 모은 점 — Price 외(2022) · 범위 밝히기 — van der Bles 외(2020, 초록만)", NAVY),
-            ("검색 요약", "배수와 인원 — 코크란 검토(2011) · 말과 숫자 — Budescu 외(2014) · 하나씩 보여 주기 — Hullman 외(2015)", MUT),
-            ("검색 요약", "생존율 15.0% · 6.1% — 2025년 급성심장정지조사(2026. 12. 3. 발표) 보도", MUT),
+            ("요약문 확인", "배수와 인원 — 코크란 검토(2011)", NAVY),
+            ("기사 본문 확인", "생존율 15.0% · 6.1% — 2025년 급성심장정지조사(2026. 12. 3. 발표), 안전신문", NAVY),
+            ("검색 요약", "말과 숫자 — Budescu 외(2014)", MUT),
             ("직접 계산", "20명 다섯 회 모의 뽑기 · 1~5명이 나올 확률 89.4%", MUT),
             ("확인 못 함", "소방 교육생에게서의 효과 · 조사 원문 표", MUT)]
     for k, (kind, t, c) in enumerate(rows):
-        y = 240 + k * 100
-        els += [D.tag(p, 110, y + 22, 200, kind, fill=c, step=1, anim="fade", delay=k * 0.06),
-                T(p, 340, y, 1470, 84, t, fs=27, color=INK, weight=600, valign="middle", lh=1.35, step=1, anim="fade", delay=0.05 + k * 0.06),
-                S(p, 110, y + 90, 1700, 2, LINE, shape="rect", radius=0, step=1, anim="fade", delay=k * 0.06)]
+        y = 232 + k * 92
+        els += [D.tag(p, 110, y + 20, 200, kind, fill=c, step=1, anim="fade", delay=k * 0.06, rk=10 + k * 2),
+                T(p, 340, y, 1470, 80, t, fs=27, color=INK, weight=600, valign="middle", lh=1.35, step=1, anim="fade", delay=0.05 + k * 0.06, rk=11 + k * 2),
+                S(p, 110, y + 85, 1700, 2, LINE, shape="rect", radius=0, step=1, anim="fade", delay=k * 0.06)]
     els += D.band(p, "교안에 넣을 숫자는 조사 원문 표에서 한 번 더 맞춥니다", 2)
     return D.slide("sources", els, D.light_bg(n),
         "[출처 주소]\n- https://doi.org/10.1177/0272989X10369000\n- https://doi.org/10.1177/0272989X11403490\n- https://doi.org/10.1017/S1930297500009153\n- https://doi.org/10.1073/pnas.1913678117\n- https://www.cochrane.org/evidence/CD006776_using-different-statistical-formats-presenting-health-information\n- https://doi.org/10.1038/nclimate2194\n- https://doi.org/10.1371/journal.pone.0142444\n"
