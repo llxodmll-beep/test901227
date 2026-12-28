@@ -93,7 +93,7 @@
   function rail() {
     const r = $('rail'); r.innerHTML = ''; let sec = null;
     deck.slides.forEach((s, i) => {
-      if (s.section) { sec = s.id; const h = document.createElement('button'); h.className = 'rail-sec' + (folded.has(sec) ? ' folded' : ''); const cnt = (() => { let n = 1; for (let k = i + 1; k < deck.slides.length && !deck.slides[k].section; k++) n++; return n; })(); h.innerHTML = `<span>${folded.has(sec) ? '▸' : '▾'} ${E(s.section)}</span><small>${cnt}장</small>`; h.title = '눌러서 접기 · 펴기'; const key = sec; h.onclick = () => { if (folded.has(key)) folded.delete(key); else folded.add(key); rail(); }; r.appendChild(h); }
+      if (s.section) { sec = s.id; const h = document.createElement('button'); h.className = 'rail-sec' + (folded.has(sec) ? ' folded' : ''); const cnt = (() => { let n = 1; for (let k = i + 1; k < deck.slides.length && !deck.slides[k].section; k++) n++; return n; })(); h.innerHTML = `<span>${FV}${E(s.section)}</span><small>${cnt}장</small>`; h.title = '눌러서 접기 · 펴기'; h.setAttribute('aria-expanded', !folded.has(sec)); const key = sec; h.onclick = () => { if (folded.has(key)) folded.delete(key); else folded.add(key); rail(); }; r.appendChild(h); }
       const d = document.createElement('div'); d.className = 'rail-item' + (i === cur ? ' cur' : ''); d.draggable = true; d.dataset.i = i; if (sec && folded.has(sec) && i !== cur) d.hidden = true;
       d.innerHTML = `<span class="no">${i + 1}</span><div class="pic"></div><span class="flags"></span><span class="lay"></span>`;
       d.onclick = () => select(i);
@@ -144,7 +144,29 @@
   const ta = (key, val, rows, ph) => rows > 1 ? `<textarea data-k="${key}" rows="${rows}" placeholder="${E(ph || '')}">${E(val || '')}</textarea>` : `<input data-k="${key}" value="${E(val || '')}" placeholder="${E(ph || '')}">`;
   const range = (attr, label, v, min, max, step, unit) => `<label class="f"><span>${label} <small>${v}${unit || ''}</small></span><input type="range" ${attr} min="${min}" max="${max}" step="${step || 1}" value="${v}"></label>`;
   const cropUi = (attr, o) => range(`${attr}="zoom"`, '확대', Math.round((+o.zoom || 1) * 100), 100, 400, 5, '%') + `<div class="grid2">${range(`${attr}="px"`, '좌우 위치', o.px == null ? 50 : +o.px, 0, 100)}${range(`${attr}="py"`, '위아래 위치', o.py == null ? 50 : +o.py, 0, 100)}</div>`;
-  function panel() {
+  /* 접었다 펼치기(2026-12-28): 도구 줄 묶음 · 오른쪽 칸 구역. 접은 것은 이 기기에 기억하고, 도구 줄은 접어도 켜 둔 것은 남는다 */
+  const FK = 'taestep:fold:studio', FV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>', SHUT0 = new Set(['보정', '순서 · 잠금', '강조', '사라지기', '움직이는 경로', '링크', '그림 자르기', '배경 자르기 (보여 줄 곳)', 'tool', 'fit']);
+  let foldMem = {}; try { foldMem = JSON.parse(localStorage.getItem(FK)) || {}; } catch (e) { }
+  const isOpen = k => k in foldMem ? !!foldMem[k] : !SHUT0.has(k) || (/^(tool|fit)$/.test(k) && innerWidth >= 1800);
+  const flip = k => { foldMem[k] = isOpen(k) ? 0 : 1; try { localStorage.setItem(FK, JSON.stringify(foldMem)); } catch (e) { } };
+  function foldPanel() {
+    $('panel').querySelectorAll('.sub-h').forEach(h => {
+      let b = h.querySelector('.pfd');
+      if (!b) { const n = h.firstChild, name = n.textContent.trim(); b = document.createElement('button'); b.type = 'button'; b.className = 'pfd'; b.dataset.pf = name; b.innerHTML = FV; b.append(name); n.remove(); h.prepend(b); }
+      const op = isOpen(b.dataset.pf); b.setAttribute('aria-expanded', op); h.classList.toggle('shut', !op);
+      let e = h.nextElementSibling; if (e && e.classList.contains('pfb')) { e.classList.toggle('pf-shut', !op); return; } // 뒤에 다른 칸이 이어지는 곳은 감싼 것(.pfb)만 접는다
+      for (; e && !e.classList.contains('sub-h'); e = e.nextElementSibling) if (!e.hasAttribute('data-keep')) e.classList.toggle('pf-shut', !op);
+    });
+  }
+  function foldTools() {
+    document.querySelectorAll('.tfd').forEach(b => { const k = b.dataset.fk, op = isOpen(k); b.setAttribute('aria-expanded', op);
+      for (let e = b.nextElementSibling; e && e.tagName === 'BUTTON' && !e.classList.contains('tfd'); e = e.nextElementSibling) e.dataset.fg = k;
+      document.querySelectorAll(`[data-fg="${k}"]`).forEach(e => e.toggleAttribute('data-shut', !op)); });
+  }
+  foldTools(); document.addEventListener('click', e => { const b = e.target.closest('.tfd'); if (!b) return; flip(b.dataset.fk); foldTools(); dispatchEvent(new Event('resize')); });
+  $('panel').addEventListener('click', e => { const h = e.target.closest('.sub-h'); if (!h || !h.querySelector('.pfd')) return; flip(h.querySelector('.pfd').dataset.pf); foldPanel(); });
+  function panel() { drawPanel(); foldPanel(); }
+  function drawPanel() {
     const picked = TSEdit.picked(); const show = tab === 'motion' ? 'motion' : picked.length ? 'el' : tab;
     document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === show));
     const p = $('panel'); const s = S(); const L = TS.LAYOUTS[s.layout] || TS.LAYOUTS.bullets;
@@ -160,7 +182,7 @@
           if (L.build) h += `<label class="chk"><input type="checkbox" id="fBuild"${s.build !== false ? ' checked' : ''}> 클릭할 때마다 하나씩 등장</label>`;
         } else if (k === 'image') {
           const im = s.image || {};
-          h += `<div class="f"><span>그림</span><div class="pick"><div class="pick-pic" style="${im.src ? `background-image:url('${im.src.replace(/'/g, '%27')}')` : ''}"></div><div class="pick-btn"><button class="btn ghost" data-pick="image">그림 고르기</button>${im.src ? '<button class="btn ghost" data-clear="image">없애기</button>' : ''}</div></div><input data-img="caption" value="${E(im.caption || '')}" placeholder="그림 아래에 보일 글 (선택)"></div>${im.src ? altUi('data-img="alt"', im) + '<div class="sub-h">그림 자르기</div>' + cropUi('data-imgn', im) : ''}`;
+          h += `<div class="f"><span>그림</span><div class="pick"><div class="pick-pic" style="${im.src ? `background-image:url('${im.src.replace(/'/g, '%27')}')` : ''}"></div><div class="pick-btn"><button class="btn ghost" data-pick="image">그림 고르기</button>${im.src ? '<button class="btn ghost" data-clear="image">없애기</button>' : ''}</div></div><input data-img="caption" value="${E(im.caption || '')}" placeholder="그림 아래에 보일 글 (선택)"></div>${im.src ? altUi('data-img="alt"', im) + '<div class="sub-h">그림 자르기</div><div class="pfb">' + cropUi('data-imgn', im) + '</div>' : ''}`;
         } else if (k === 'side') {
           h += `<label class="f"><span>그림 위치</span><select data-k="side"><option value="right"${s.side !== 'left' ? ' selected' : ''}>오른쪽</option><option value="left"${s.side === 'left' ? ' selected' : ''}>왼쪽</option></select></label>`;
         } else {
@@ -173,7 +195,7 @@
     } else if (show === 'bg') {
       const b = s.bg || {};
       p.innerHTML = `<div class="f"><span>전면 배경</span><div class="pick big"><div class="pick-pic" style="${b.src ? `background-image:url('${b.src.replace(/'/g, '%27')}')` : ''}">${b.src ? '' : '<i>배경 그림 없음<br>(빛 · 격자 배경으로 나옵니다)</i>'}</div></div><div class="pick-btn"><button class="btn ghost" data-pick="bg">그림 고르기</button>${b.src ? '<button class="btn ghost" data-clear="bg">없애기</button>' : ''}</div></div>
-        ${b.src ? '<div class="sub-h">배경 자르기 (보여 줄 곳)</div>' + cropUi('data-bgn', b) + altUi('data-bg="alt"', b, '배경') : ''}
+        ${b.src ? '<div class="sub-h">배경 자르기 (보여 줄 곳)</div><div class="pfb">' + cropUi('data-bgn', b) + '</div>' + altUi('data-bg="alt"', b, '배경') : ''}
         <label class="f"><span>배경 움직임</span><select data-bg="motion">${Object.entries(TS.MOTIONS).map(([k, v]) => `<option value="${k}"${(b.motion || 'zoom-in') === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
         ${b.src && (b.motion || 'zoom-in') !== 'none' ? `<div class="grid2">${range('data-bgn="speed"', '움직임 속도', Math.round((+b.speed || 1) * 100), 25, 300, 5, '%')}${range('data-bgn="amt"', '움직임 크기', Math.round((+b.amt || 1) * 100), 20, 250, 5, '%')}</div>` : ''}
         <label class="f"><span>글자가 읽히게 덮는 방식</span><select data-bg="tone">${Object.entries(TS.TONES).map(([k, v]) => `<option value="${k}"${(b.tone || L.tone) === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
@@ -207,7 +229,7 @@
     }
     if (same && t === 'shape') h += `${wrapUi}<div class="sub-h">도형</div>${sel('shape', '모양', TS.SHAPES, e.shape)}${swatch('fill', '채우기', e.fill || 'accent', true)}${swatch('stroke', '테두리 색', e.stroke, true)}<div class="grid2">${numIn('sw', '테두리 굵기', e.sw || 0)}${numIn('radius', '모서리', e.radius == null ? 22 : e.radius)}</div>${range('data-pn="op"', '불투명도', Math.round((e.op == null ? 1 : e.op) * 100), 10, 100, 5, '%')}${chk('dash', '점선 테두리', e.dash)}${chk('shadow', '그림자', e.shadow)}`;
     if (same && t === 'image') h += `<div class="sub-h">그림</div><div class="row"><button class="btn ghost" data-op="imgPick">그림 바꾸기</button><button class="btn ${TSEdit.cropping() ? 'pri' : 'ghost'}" data-op="crop">${TSEdit.cropping() ? '자르기 끝' : '자르기'}</button></div><p class="muted small">자르기: 그림을 더블클릭해도 됩니다. 끌어서 보여 줄 곳을 옮기고, 테두리 점으로 틀 크기를 바꿉니다.</p>${one ? altUi('data-pt="alt"', e) : ''}${cropUi('data-pn', e)}${sel('mask', '모양 틀', TS.MASKS, e.mask || 'none')}${(e.mask || 'none') === 'round' ? numIn('radius', '모서리', e.radius == null ? 24 : e.radius) : ''}
-      <div class="sub-h">보정</div>${range('data-pn="br"', '밝기', e.br == null ? 100 : e.br, 30, 170, 1, '%')}${range('data-pn="ct"', '대비', e.ct == null ? 100 : e.ct, 30, 170, 1, '%')}${range('data-pn="sat"', '채도', e.sat == null ? 100 : e.sat, 0, 200, 1, '%')}${chk('gray', '흑백', e.gray)}${swatch('stroke', '테두리 색', e.stroke, true)}${numIn('sw', '테두리 굵기', e.sw || 0)}${chk('shadow', '그림자', e.shadow)}`;
+      <div class="sub-h">보정 <small>${[['br', 100], ['ct', 100], ['sat', 100]].some(([k, d]) => e[k] != null && +e[k] !== d) || e.gray || +e.sw || e.shadow ? '바꾼 것 있음' : ''}</small></div>${range('data-pn="br"', '밝기', e.br == null ? 100 : e.br, 30, 170, 1, '%')}${range('data-pn="ct"', '대비', e.ct == null ? 100 : e.ct, 30, 170, 1, '%')}${range('data-pn="sat"', '채도', e.sat == null ? 100 : e.sat, 0, 200, 1, '%')}${chk('gray', '흑백', e.gray)}${swatch('stroke', '테두리 색', e.stroke, true)}${numIn('sw', '테두리 굵기', e.sw || 0)}${chk('shadow', '그림자', e.shadow)}`;
     if (same && t === 'line') h += `<div class="sub-h">선</div>${swatch('stroke', '선 색', e.stroke || 'accent')}<div class="grid2">${numIn('sw', '굵기', e.sw || 4)}${sel('arrow', '화살표', { none: '없음', end: '끝', both: '양쪽' }, e.arrow || 'none')}</div>${chk('dash', '점선', e.dash)}`;
     if (same && t === 'icon') h += `<div class="sub-h">아이콘</div><div class="row"><button class="btn ghost" data-op="iconPick">아이콘 바꾸기</button></div>${swatch('color', '색', e.color || 'accent')}${numIn('sw', '선 굵기', e.sw || 1.75, .25)}`;
     if (one && t === 'table') h += `<div class="sub-h">표</div><p class="muted small">칸을 더블클릭해 고치고 Tab 으로 다음 칸으로 갑니다. 엑셀 · 한글 표를 복사해 Ctrl+V 하면 표로 들어옵니다.</p>${btns([['rowAdd', '+ 줄'], ['rowDel', '− 줄'], ['colAdd', '+ 칸'], ['colDel', '− 칸']])}${numIn('fs', '글자 크기', e.fs || 28)}${chk('head', '첫 줄을 머리글로 강조', e.head !== false)}${chk('stripe', '줄무늬', e.stripe)}${chk('plain', '바탕(카드) 없애기', e.plain)}`;
@@ -216,11 +238,11 @@
     if (one && t === 'widget' && e.kind !== 'countdown') h += altUi('data-pt="alt"', e, '도식');
     if (one && t === 'widget' && e.kind === 'countdown') h += `<div class="sub-h">초시계</div><div class="grid2">${numIn('sec', '몇 초부터', e.sec || 10)}<label class="f"><span>단위</span><input data-pt="unit" value="${E(e.unit || '초')}"></label></div>${chk('snd', '마지막 3초 째깍 · 끝 소리', e.snd)}<p class="muted small">이 요소가 나타나는 클릭에 셈을 시작합니다(장이 열릴 때 바로 있으면 열리자마자). 아래 「등장 클릭」을 1로 두면 한 번 누른 뒤 시작합니다. 다음 클릭에 감추려면 「사라짐」을 정하세요.</p>`;
     if (one && t === 'embed') h += `<div class="sub-h">영상 · 웹</div><label class="f"><span>주소 <small>YouTube · Vimeo · mp4 파일 · 웹 페이지</small></span><input data-pt="url" value="${E(e.url || '')}" placeholder="https://youtu.be/… 또는 media/영상.mp4"></label><div class="grid2">${numIn('start', '시작(초)', e.start || 0)}${numIn('end', '끝(초, 0 = 끝까지)', e.end || 0)}</div>${chk('autoplay', '장이 열리면 바로 재생', e.autoplay)}${chk('muted', '소리 끄기', e.muted)}${chk('loop', '되풀이', e.loop)}${numIn('radius', '모서리', e.radius || 0)}<button class="btn ghost wide" data-op="playEmbed" style="margin:4px 0 8px">▶ 여기서 재생해 보기</button><p class="muted small">편집 화면에서도 <b>▶ 를 누르거나 두 번 누르면</b> 그 자리에서 재생됩니다(멈추려면 Esc 또는 다른 곳 누르기). 발표 화면에서는 누르면 재생됩니다.</p>`;
-    h += `<label class="f"><span>링크 <small>발표 중 누르면 이동</small></span><select data-ps="link"><option value="">없음</option>${[['next', '다음 장'], ['prev', '이전 장'], ['first', '첫 장'], ['last', '마지막 장']].map(([k, v]) => `<option value="${k}"${e.link === k ? ' selected' : ''}>${v}</option>`).join('')}${deck.slides.map((x, i) => `<option value="slide:${E(x.id)}"${e.link === 'slide:' + x.id ? ' selected' : ''}>${i + 1}장 · ${E(String(x.title || (TS.LAYOUTS[x.layout] || {}).name || '').replace(/\*/g, '').slice(0, 18))}</option>`).join('')}${/^(url:|https?:)/.test(e.link || '') ? `<option value="${E(e.link)}" selected>${E(e.link.replace(/^url:/, '').slice(0, 40))}</option>` : ''}</select></label>
+    h += `<div class="sub-h">링크 <small>${e.link ? '있음' : '없음'}</small></div><label class="f"><span>발표 중 누르면 이동할 곳</span><select data-ps="link"><option value="">없음</option>${[['next', '다음 장'], ['prev', '이전 장'], ['first', '첫 장'], ['last', '마지막 장']].map(([k, v]) => `<option value="${k}"${e.link === k ? ' selected' : ''}>${v}</option>`).join('')}${deck.slides.map((x, i) => `<option value="slide:${E(x.id)}"${e.link === 'slide:' + x.id ? ' selected' : ''}>${i + 1}장 · ${E(String(x.title || (TS.LAYOUTS[x.layout] || {}).name || '').replace(/\*/g, '').slice(0, 18))}</option>`).join('')}${/^(url:|https?:)/.test(e.link || '') ? `<option value="${E(e.link)}" selected>${E(e.link.replace(/^url:/, '').slice(0, 40))}</option>` : ''}</select></label>
       <div class="sub-h">자리 · 크기</div><div class="grid4">${numIn('x', '가로', e.x)}${numIn('y', '세로', e.y)}${numIn('w', '너비', e.w)}${numIn('h', '높이', e.h)}</div>${one && t !== 'line' ? numIn('rot', '회전(도)', e.rot || 0) : ''}
       <div class="sub-h">정렬 <small>${one ? '화면 기준' : '고른 것끼리'}</small></div>${btns([['al:l', '왼쪽'], ['al:c', '가운데'], ['al:r', '오른쪽'], ['al:t', '위'], ['al:m', '중간'], ['al:b', '아래']])}
       ${list.length > 2 ? btns([['di:h', '가로 등간격'], ['di:v', '세로 등간격']]) : ''}${list.length > 1 ? btns([['sm:w', '같은 너비'], ['sm:h', '같은 높이'], ['group', '묶기', 'Ctrl+G'], ['ungroup', '풀기', 'Ctrl+Shift+G']]) : (e.g ? btns([['ungroup', '묶음 풀기']]) : '')}
-      <div class="sub-h">순서 · 잠금</div>${btns([['front', '맨 앞'], ['forward', '앞으로'], ['backward', '뒤로'], ['back', '맨 뒤']])}${btns([['lock', list.every(x => x.lock) ? '잠금 풀기' : '잠금'], ['hide', list.every(x => x.hide) ? '보이기' : '숨기기']])}`;
+      <div class="sub-h">순서 · 잠금 <small>${[list.some(x => x.lock) && '잠김', list.some(x => x.hide) && '숨김'].filter(Boolean).join(' · ')}</small></div>${btns([['front', '맨 앞'], ['forward', '앞으로'], ['backward', '뒤로'], ['back', '맨 뒤']])}${btns([['lock', list.every(x => x.lock) ? '잠금 풀기' : '잠금'], ['hide', list.every(x => x.hide) ? '보이기' : '숨기기']])}`;
     return h;
   }
   /* ---------- 모션: 등장 순서(타임라인) · 효과 · 장 넘김 ---------- */
@@ -241,14 +263,14 @@
       <label class="f"><span>장 넘김의 빠르기 변화 <small>출발 · 멈춤의 가속</small></span><select id="mTrEase"${TS.trOf(deck, s) === 'none' ? ' disabled' : ''}><option value="">${TS.EASES[deck.transitionEase] && deck.transitionEase !== 'back' ? '교안 기본값 — ' + TS.EASES[deck.transitionEase] : '효과 기본'}</option>${Object.entries(TS.EASES).filter(([k]) => k !== 'back').map(([k, v]) => `<option value="${k}"${s.trEase === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>${TS.trOf(deck, s) === 'morph' ? `<label class="chk"><input type="checkbox" id="mTrLate"${s.trLate ? ' checked' : ''}> 새로 나오는 것은 조금 늦게 <small>이어 움직이는 것이 먼저 출발</small></label>` : ''}
       ${n ? `<label class="f"><span>장 유형 항목의 등장 효과 <small>클릭마다 나오는 카드 · 항목 · 숫자</small></span><select id="mIa"><option value="">기본 (튀어 오르듯)</option>${Object.entries(TS.ANIMS).map(([k, v]) => `<option value="${k}"${s.itemAnim === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label><label class="f"><span>항목이 나올 때 빠르기 변화 <small>출발 · 멈춤의 가속</small></span><select id="mIe"${s.itemAnim === 'none' ? ' disabled' : ''}><option value="">효과 기본</option>${Object.entries(TS.EASES).map(([k, v]) => `<option value="${k}"${s.itemEase === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>` : ''}
       <div class="bar"><button class="tb" data-mp="play">▶ 처음부터 재생</button><button class="tb" data-mp="step">한 단계 ▶</button><button class="tb" data-mp="stop">■ 멈춤</button><button class="tb" data-mp="tr" title="앞 장에서 이 장으로 넘어오는 모습을 그 자리에서 봅니다">장 넘김 보기</button></div>
-      <div class="sub-h">등장 순서 <small>줄을 끌어 다른 클릭으로 옮깁니다 · 같은 클릭 안의 것은 함께 나옵니다</small></div><div id="tl" class="tl">`;
+      <div class="sub-h">등장 순서 <small>${a.length ? '요소 ' + a.length + '개' + (max ? ' · 클릭 ' + max + '번' : '') : ''}</small></div><p class="muted small">줄을 끌어 다른 클릭으로 옮깁니다. 같은 클릭 안의 것은 함께 나옵니다.</p><div id="tl" class="tl">`;
     for (let st = 0; st <= max; st++) {
       h += `<div class="tl-g" data-st="${st}"><div class="tl-h">${st ? '클릭 ' + st : '장이 열릴 때'}</div>${st && st <= n ? `<div class="tl-r fixed"><b>등장</b><span>장 유형의 항목 ${st}</span><small>내용 칸의 항목</small></div>` : ''}`
         + a.filter(e => (+e.step || 0) === st).map(e => row(e, 'in')).join('') + a.filter(e => +e.emphAt === st && TS.EMPHS[e.emph]).map(e => row(e, 'em')).join('') + a.filter(e => +e.exit === st).map(e => row(e, 'out')).join('')
         + (st === 0 && !a.some(e => !(+e.step)) ? '<div class="tl-e">제목 등 장 유형의 글은 장이 열릴 때 차례로 나옵니다</div>' : '') + '</div>';
     }
     h += `<div class="tl-g new" data-st="${max + 1}"><div class="tl-h">+ 새 클릭 — 여기로 끌어다 놓기</div></div></div>`;
-    if (!a.length) h += '<p class="muted small">글상자 · 그림 · 도형 같은 요소를 넣으면 여기에 줄이 생깁니다. 장 유형의 항목은 [내용] 탭의 "클릭할 때마다 하나씩 등장"으로 켜고 끕니다.</p>';
+    if (!a.length) h += '<p class="muted small" data-keep>글상자 · 그림 · 도형 같은 요소를 넣으면 여기에 줄이 생깁니다. 장 유형의 항목은 [내용] 탭의 "클릭할 때마다 하나씩 등장"으로 켜고 끕니다.</p>';
     if (one) {
       const st = +one.step || 0; const opts = (from, first) => `<option value="">${first}</option>` + Array.from({ length: Math.max(0, max + 1 - from + 1) }, (_, i) => from + i).map(v => `<option value="${v}">클릭 ${v}${v === max + 1 ? ' (새로)' : ''}</option>`).join('');
       const pick = (html, v) => html.replace(`value="${v}"`, `value="${v}" selected`);
@@ -258,18 +280,20 @@
         <label class="f"><span>속도 (초)</span><input type="number" data-p="dur" min="0.1" max="6" step="0.1" value="${+one.dur > 0 ? +one.dur : .8}"></label><label class="f"><span>지연 (초)</span><input type="number" data-p="delay" min="0" max="10" step="0.1" value="${+one.delay || 0}"></label>
         <label class="f" style="grid-column:1/-1"><span>빠르기 변화 <small>출발 · 멈춤의 가속</small></span><select data-ps="ease"><option value="">효과 기본</option>${Object.entries(TS.EASES).map(([k, v]) => `<option value="${k}"${one.ease === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
         <label class="f"><span>층 빠르기 <small>0 = 없음 · 클수록 많이 움직임</small></span><input type="number" data-p="par" min="-3" max="3" step="0.1" value="${+one.par || 0}"></label><label class="f"><span>숫자 세는 방식</span><select data-ps="count"><option value="">세어 올리기</option><option value="odo"${one.count === 'odo' ? ' selected' : ''}>회전 숫자판</option></select></label>
+        </div><div class="sub-h">강조 <small>${TS.EMPHS[one.emph] || '없음'}</small></div><div class="grid2">
         <label class="f"><span>강조</span><select data-ps="emph"><option value="">없음</option>${Object.entries(TS.EMPHS).map(([k, v]) => `<option value="${k}"${one.emph === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
         <label class="f"><span>강조 시점</span><select data-ps="emphAt"${one.emph ? '' : ' disabled'}>${pick(opts(st + 1, '등장 직후'), +one.emphAt || '')}</select></label>
         <label class="f" style="grid-column:1/-1"><span>강조할 때 빠르기 변화 <small>출발 · 멈춤의 가속</small></span><select data-ps="emphEase"${one.emph ? '' : ' disabled'}><option value="">효과 기본</option>${Object.entries(TS.EASES).map(([k, v]) => `<option value="${k}"${one.emphEase === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
+        </div><div class="sub-h">사라지기 <small>${+one.exit ? '클릭 ' + one.exit : '없음'}</small></div><div class="grid2">
         <label class="f"><span>사라지기</span><select data-ps="exit">${pick(opts(st + 1, '사라지지 않음'), +one.exit || '')}</select></label>
         <label class="f"><span>사라지는 효과</span><select data-ps="exitAnim"${one.exit ? '' : ' disabled'}>${Object.entries(TS.EXITS).map(([k, v]) => `<option value="${k}"${(TS.EXITS[one.exitAnim] ? one.exitAnim : 'fade') === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
         <label class="f" style="grid-column:1/-1"><span>사라질 때 빠르기 변화 <small>출발 · 멈춤의 가속</small></span><select data-ps="exitEase"${one.exit && one.exitAnim !== 'none' ? '' : ' disabled'}><option value="">효과 기본</option>${Object.entries(TS.EASES).map(([k, v]) => `<option value="${k}"${one.exitEase === k ? ' selected' : ''}>${k === 'back' ? '살짝 물러났다 사라지기 (back)' : v}</option>`).join('')}</select></label></div>`;
       if (picked.length === 1) { const on = TSEdit.pathing(), has = one.anim === 'path' && one.path; const tc = typeof one.pathTrail === 'string' && /^#[0-9a-f]{6}$/i.test(one.pathTrail) ? one.pathTrail : '#E8590C';
-        h += `<div class="sub-h">움직이는 경로 <small>경로 따라 움직이기</small></div>
+        h += `<div class="sub-h">움직이는 경로 <small>${has ? '있음' : '없음'}</small></div>
         <div class="row"><button class="btn${on ? '' : ' ghost'}" data-pathop="draw">${on ? '그리는 중 — 화면에서 그리세요' : has ? '경로 다시 그리기' : '마우스로 경로 그리기'}</button>${has && !on ? '<button class="btn ghost" data-pathop="clear">경로 지우기</button>' : ''}${on ? '<button class="btn ghost" data-pathop="cancel">취소</button>' : ''}</div>
         <p class="muted small">화면에서 <b>끌면 부드러운 곡선</b>, <b>점을 하나씩 찍으면 꺾은 선</b>(더블클릭 · Enter 로 끝 · ← 지우기로 마지막 점 빼기 · Esc 취소). 다 그리면 요소가 경로 끝으로 옮겨지고, 발표 화면에서 경로 처음부터 따라 움직입니다. 요소를 옮기면 경로도 함께 옮겨집니다.</p>`
           + (has ? `${chk('pathTrail', '지나간 자취 선 보이기', one.pathTrail)}${one.pathTrail ? `<label class="f"><span>자취 색</span><input type="color" data-pt="pathTrail" value="${tc}"></label>` : ''}${chk('pathRot', '가는 방향으로 돌기(화살표 · 차량 그림)', one.pathRot)}` : ''); }
-    } else if (a.length) h += '<p class="muted small">줄이나 화면의 요소를 누르면 효과 · 속도 · 지연 · 강조 · 사라지기를 정할 수 있습니다.</p>';
+    } else if (a.length) h += '<p class="muted small" data-keep>줄이나 화면의 요소를 누르면 효과 · 속도 · 지연 · 강조 · 사라지기를 정할 수 있습니다.</p>';
     return h;
   }
   /* 그 자리에서 미리 재생 */
