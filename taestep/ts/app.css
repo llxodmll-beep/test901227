@@ -1271,3 +1271,11 @@ body.home:not(.hm-mng) :is(.hm-ford, #btFolders) { display: none; } body.home:no
 @media (max-width: 600px) { body.home .hm-head #count { font-size: 14px; } body.home .hm-head #count .in { display: none; } body.home .hm-head h1 { font-size: 20px; } }
 body.home .hm-nav .chip.hm-row.on.has-sub .hi { color: #fff; stroke: #fff; } @media (min-width: 861px) { body.home .hm-nav .chip.hm-row.on.has-sub > .hi:first-child { color: #171717; stroke: #171717; } }
 @media (max-width: 860px) { body.home .hm-mngb { margin-top: 0; } }
+
+/* 접히는 묶음(참고 자료 · 업무 보관, 2026-12-28) — 교안 카드를 끄는 동안에는 모두 펼쳐 놓을 자리를 보여 준다 */
+.hm-g { display: contents; } body.home:not(.hm-dragging) .hm-g[data-shut] { display: none; }
+body.home .hm-gt { color: #C9C9C6; font-weight: 700; } body.home .hm-gt .cv { width: 16px; height: 16px; flex: none; margin-left: -4px; color: #A9A9A5; transition: rotate .16s; } body.home .hm-gt[aria-expanded="true"] .cv { rotate: 90deg; }
+body.home .hm-gt.here { color: #fff; box-shadow: inset 3px 0 0 #F0863A; }
+@media (min-width: 861px) { body.home .hm-nav > .hm-gt { height: 38px; min-height: 38px; margin-top: 8px; font-size: 15px; } body.home .hm-g > .hm-row { height: 34px; min-height: 34px; flex: none; } }
+@media (max-width: 860px) { body.home .hm-gt { background: rgba(255, 255, 255, .06); } }
+@media (prefers-reduced-motion: reduce) { body.home .hm-gt .cv { transition: none; } }
