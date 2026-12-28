@@ -1034,9 +1034,9 @@ def _plates_move(shot, n):
                 + ptag(79, 77.5, '집결 · 인원점검', TEAL, step=3, delay=round(T3 + 4.6, 2)) + tagat(842, 455, '구조대 — 들것 구조', RED_, step=3, delay=round(T3 + 1.2, 2)) + tagat(660, 560, '들것째 구급대에 인계', OR, side='l', step=3, delay=round(T3 + 4.0, 2)) + tagat(470, 800, '임시의료소로 이송', '#2FB4C2', side='b', step=3, delay=round(T3 + 6.4, 2)))
     if shot == 'handover':
         # 배경 · 펌프차 · 급수 수관은 처음부터 끝까지 그대로 둔다(2026-12-28 사용자 지적 「수관이 끊어져 보인다」 — 중간에 배경을 바꾸면 펌프차가 옮겨 가 물탱크차 수관이 이을 곳을 잃었다). 지휘차가 펌프차 앞에 서고, 지휘팀장이 내려 선착대장과 마주 선다.
-        V = (1326, 972); man = lambda n, x, y, w, **k: dict(img('s-meet-%s-a.webp' % n, x, y, w, 162, fit='fill', **k), idle='breathe', rd=0)      # 사람 키 150
+        V = (1326, 972); man = lambda n, x, y, w, **k: dict(img('s-meet-%s.webp' % n, x, y, w, 162, fit='fill', **k), idle='breathe', rd=0)      # 사람 키 150
         e = [splate('entry'), scar()] + late(lad=True) + spot('entry') + [monitor(1019, 1037, 150, live=True), spr('van', *V, frm=along(V, 900, -.2), step=1, dur=3.4, ease='out', sfx='siren', sfxVol=.3, sfxDur=3.8), front('entry', step=1)]
-        e += [watch(1119, 1088, 186, exit=2), man('r', 726, 738, 75.8, step=1, delay=3.7, dur=.8, anim='fade'), man('l', 648, 724, 105.7, step=2, dur=.5, anim='fade')]
+        e += [watch(1119, 1088, 186, exit=2), man('r-b', 739, 738, 77.5, step=1, delay=3.7, dur=.8, anim='fade'), man('l-a', 648, 724, 105.7, step=2, dur=.5, anim='fade')]
         e += tagat(872, 690, '지휘팀장 도착', RED_, step=1, exit=2, delay=3.6)
         e += tagat(728, 735, '대면 인수인계', OR, step=2, exit=3)
         e += tagat(728, 735, '지휘권 인수 — 상급지휘관', RED_, step=3)
