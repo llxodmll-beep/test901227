@@ -1697,20 +1697,18 @@ def tierlines(lst):
 els = head('2부 평가 세부지표', '10점 지표 다섯 개가 점수의 절반이다')
 X0, W0 = 96, 1728; TIER = [(10, OR, 0, 50), (7, TEAL, 50, 35), (5, '#5C7CA8', 85, 15)]
 els += [S(X0, 284, W0, 92, '#E6EAF1', shape='round', radius=14, anim='none'), T(X0, 296, W0, 68, '실기평가 100점', 42, '#33415C', 800, 'center', lh=1.6, exit=1)]
-KEY16 = {'최초 상황평가 및 보고': 'fig-cmdr-c.png', '전술 우선순위 관리 및 대응': 'fig-flame-loop.webp', '출동대 임무 지시 및 진행상황 관리': 'fig-cmdr-point-l.webp', '인명구조 적절성 및 대원 안전관리': 's-aid-1.png'}; D16 = 'fig-duty-c.png'
-IND7 = dict(zip([i['name'] for i in IND if i['pt'] == 7], ('info', 'water', 'risk', 'radio', 'hand')))      # 7점 지표 다섯 개의 미니어처(2026-12-28 사용자 요청) = cut/r66_indic.py
+IND7 = dict(zip([i['name'] for i in IND if i['pt'] == 7], ('info', 'water', 'risk', 'radio', 'hand'))); IND10 = dict(zip([i['name'] for i in IND if i['pt'] == 10], ('assess', 'tactic', 'order', 'rescue', 'ask'))); IND5 = dict(zip([i['name'] for i in IND if i['pt'] == 5], ('claim', 'plan', 'more')))      # 지표 열세 개를 한 기준의 무대 그림으로(2026-12-28 사용자 요청 「밸런스를 맞춰줘」) = cut/r67_stage.py
 for k, (pt, col, a0, n_) in enumerate(TIER):
     lst = [i for i in IND if i['pt'] == pt]; x = X0 + W0 * a0 / 100; w = W0 * n_ / 100 - (0 if k == 2 else 6); st = k + 1; rows = len(lst); h = (490 - 10 * (rows - 1)) / rows
     els.append(S(x, 284, w, 92, col, shape='round', radius=14, step=st, anim='wipe', dur=.9))
     if k == 1: els += [T(x + 10, 296, X0 + W0 * .7 - x - 20, 68, '7점 × 5개 =', 40, '#FFFFFF', 800, 'center', lh=1.7, ls=-0.02, step=st, anim='fade', delay=.4), T(X0 + W0 * .7 + 10, 296, x + w - X0 - W0 * .7 - 20, 68, '35점', 42, '#FFFFFF', 800, 'center', lh=1.6, step=st, anim='fade', delay=.4)]
-    else: els.append(T(x + (20 if k < 2 else 8), 296, w - (40 if k < 2 else 16), 68, '%s<b>%d</b>점' % ('%d점 × %d개 = ' % (pt, rows) if k < 2 else '%d × %d = ' % (pt, rows), n_), 42 if k < 2 else 34, '#FFFFFF', 800, 'center', lh=1.6, ls=-0.02, step=st, anim='fade', delay=.4))
+    else: els.append(T(x + (20 if k < 2 else 8), 296, w - (40 if k < 2 else 16), 68, '%s<b>%d</b>점' % ('%d점 × %d개 = ' % (pt, rows) if k < 2 else '%d × %d = ' % (pt, rows), n_), 42 if k < 2 else 34, '#FFFFFF', 800, 'center', lh=1.6 if k < 2 else 1.86, ls=-0.02, step=st, anim='fade', delay=.4))
     for q, i in enumerate(lst):
         y = 400 + q * (h + 10); d = round(.55 + .12 * q, 2)
         els.append(S(x, y, w, h, CARD, shape='round', radius=12, stroke=LINE, sw=2, step=st, anim='fold', delay=d)); els.append(S(x, y, 8, h, col, shape='rect', radius=0, step=st, anim='fade', delay=d + .1))
-        if k < 2: els.append(T(x + 28, y, w - (150 if k == 0 else 44), h, i['name'] + (' <span style="color:%s">★</span>' % OR if i['star'] else ''), 33 if k == 0 else 29, INK, 800, lh=h / (33 if k == 0 else 29), ls=-0.03, step=st, anim='fade', delay=d + .12))
-        else: els.append(T(x + 22, y + h / 2 - 38, w - 30, 76, '<br>'.join(TWO[i['name']]), 25, INK, 800, lh=1.45, ls=-0.03, step=st, anim='fade', delay=d + .12))
-        if k == 0: els.append(dict(iso(KEY16.get(i['name'], D16), x + w - 136, y + 4, 120, h - 8, step=st, anim='pop', delay=d + .25), fit='contain'))
-        if k == 1: els.append(img('s-ind-%s-a.webp' % IND7[i['name']], x + w - 238, y + 2, 230, 86, fit='contain', step=st, anim='pop', delay=round(d + .25, 2)))
+        if k < 2: els.append(T(x + 28, y, w - (270 if k == 0 else 44), h, i['name'] + (' <span style="color:%s">★</span>' % OR if i['star'] else ''), 33 if k == 0 else 29, INK, 800, lh=h / (33 if k == 0 else 29), ls=-0.03, step=st, anim='fade', delay=d + .12))
+        else: els.append(T(x + 22, y + 9, w - 26, 68, '<br>'.join(TWO[i['name']]), 27, INK, 800, nogrow=1, lh=1.22, ls=-0.03, step=st, anim='fade', delay=d + .12))
+        els.append(img('s-ind-%s-b.webp' % (IND10, IND7, IND5)[k][i['name']], *((x + w - 236, y + 4, 230, 82) if k < 2 else (x + 18, y + h - 76, 231, 70)), fit='contain', step=st, anim='pop', delay=round(d + .25, 2)))
 xp = X0 + W0 * .7
 els += [S(xp - 3, 262, 6, 126, RED_, shape='rect', radius=0, step=2, anim='drop', delay=1.3), S(xp - 100, 212, 200, 50, RED_, '합격선 70점', 28, '#FFFFFF', radius=25, step=2, anim='pop', delay=1.5)]
 els.append(band('10점 다섯 개를 모두 받아도 50점' + ARW + '7점 지표까지 챙겨야 70점을 넘는다', 4))
