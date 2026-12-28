@@ -1015,7 +1015,7 @@ def _plates_move(shot, n):
                 + [splate('entry', 2), scar(step=2, exit=3)] + late(step=2, lad=True, anim='none') + spot('entry', **o2) + rr + [oimg('s-roofman2.png', 1202, 62, 102, 142, **o2), monitor(1085, 1012, live=True, **o2), watch(1196, 1076, **o2)]
                 + otag(1232, 985, '현장지휘관 — 드론 화면 확인', OR, side='r', exit=1)
                 + otag(1478, 560, '비상탈출로', TEAL, side='r', step=2, delay=8.0, exit=3) + otag(1252, 766, 'RIT — 구조대원 2명', RED_, side='l', step=2, delay=11.2, exit=3)
-                + lens('s-lens-ladder.jpg', 1150, 36, 280, 330, '복식사다리', to=pp(1487 / 19.2, 470 / 10.8), step=2, delay=8.4, exit=3)
+                + [dict(e, rd='t') if e.get('type') == 'text' else e for e in lens('s-lens-ladder.jpg', 1150, 36, 280, 330, '복식사다리', to=pp(1487 / 19.2, 470 / 10.8), step=2, delay=8.4, exit=3)]      # 핵심 단어에도 같은 말이 있어 휴대폰 세로 읽기에서 두 번 나오지 않게(2026-12-28)
                 + [dict(splate('cutz2', 3), src='media/firstin-g-cutz2-n-h-c3.jpg')] + zfire(230, step=3, delay=.6) + [e1, e2, e3, e4] + ztag(1500, 510, '긴급탈출 — 계단으로 철수', RED_, side='r', step=3, delay=.8)
                 + [out3, scar(step=3, delay=T3, anim='fade', dur=1.2)] + late(step=3, lad=True, hose='r', delay=T3, anim='fade', dur=.6) + spot('resc2', step=3, delay=T3, dur=1.0) + [S(cx - 130, cy - 44, 260, 88, 'rgba(47,180,194,.24)', shape='ellipse', radius=44, stroke='#2FB4C2', sw=5, anim='pop', step=3, delay=round(T3 + .6, 2))]
                 + [strip(n_, 136, (990 + i_ * 14, 736), t_, step=3, delay=round(T3 + .25 + i_ * .12, 2), walkT=.24) for i_, (n_, t_) in enumerate((('en12-d', (944, 786)), ('en12-d', (1000, 806)), ('re12-d', (1050, 788)), ('re12-d', (1102, 804))))]      # 빠져나온 4명이 원 안에 모인다
