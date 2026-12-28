@@ -450,6 +450,7 @@
   let helpEl = null, helpBack = null; const helpClose = () => { if (!helpEl) return; helpEl.remove(); helpEl = null; if (helpBack && helpBack.isConnected) helpBack.focus({ preventScroll: true }); };
   const help = () => {
     if (helpEl) return helpClose(); if (document.querySelector('#accModal')) return; const touch = matchMedia('(hover: none)').matches, has = i => $(i) && !$(i).hidden && getComputedStyle($(i)).display !== 'none', K = t => t.split(' ').map(x => `<kbd>${x}</kbd>`).join(' ');
+    const shut = [...bar.querySelectorAll('[data-shut]')]; shut.forEach(x => x.removeAttribute('data-shut')); // 접어 둔 단추도 도움말에는 적는다
     const G = touch ? [
       ['메뉴 꺼내기', [['아래 가운데 막대', '누르거나 밀어 올리기'], ['화면 아무 곳', '길게 누르기']]],
       ['장 넘기기', RD.on() ? [['다음 · 이전', '아래 큰 단추'], ['다음 · 이전', '왼쪽 · 오른쪽으로 밀기']] : [['다음', '화면 오른쪽 누르기 · 왼쪽으로 밀기'], ['이전', '화면 왼쪽 누르기 · 오른쪽으로 밀기']]],
@@ -459,7 +460,7 @@
       ['장 넘기기', [['다음', K('→ 스페이스') + ' 또는 화면 오른쪽 누르기'], ['이전', K('←') + ' 또는 화면 왼쪽 누르기'], ['원하는 장으로', '장 번호를 치고 ' + K('Enter')], ['처음 · 끝 장', K('Home End')]]],
       ['보기', [['btGrid', '전체 장', K('G')], ['btNotes', '발표 노트', K('N')], ['btPres', '발표자 화면', K('P')], ['btFull', '전체 화면', K('F')], ['wrap', '화면 잠깐 끄기', K('B') + ' 다시 누르면 켜짐'], ['btVol', '소리', K('+ −') + ' 끄기 ' + K('M')], ['btEdit', '이 장 편집', K('E')], ['btExit', '나가기', K('Esc')]].filter(x => has(x[0])).map(x => x.slice(1))]
     ];
-    hideBar(); tip.classList.remove('on', 'long'); helpBack = document.activeElement;
+    shut.forEach(x => x.setAttribute('data-shut', '')); hideBar(); tip.classList.remove('on', 'long'); helpBack = document.activeElement;
     helpEl = mk('div', 'modal play-help', `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="phT"><div class="ph-top"><h3 id="phT">발표 화면 도움말</h3><button type="button" class="btn pri">닫기</button></div><div class="ph-body">${G.map(g => `<section><h4>${g[0]}</h4><dl>${g[1].map(x => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl></section>`).join('')}</div></div>`);
     B.appendChild(helpEl); const x = helpEl.querySelector('button'); x.onclick = helpClose; helpEl.addEventListener('click', e => { if (e.target === helpEl) helpClose(); }); x.focus({ preventScroll: true }); };
   btHelp.onclick = e => { e.stopPropagation(); help(); };
@@ -472,6 +473,18 @@
   const btVol = mk('button', 'play-vol'); btVol.id = 'btVol'; btVol.title = '소리 (＋ · － 음량, M 음소거)';
   const pop = mk('div', 'play-volpop', `<div class="pv-row"><button type="button" id="vMute" title="음소거 (M)"></button><input type="range" id="vRange" min="0" max="100" step="1" aria-label="음량"><b id="vNum" class="pv-num"></b></div><p id="vWhat"></p>`); pop.hidden = true; B.appendChild(pop);
   const anchor = $('btFull') || $('btExit'); if (anchor) { bar.insertBefore(btVol, anchor); bar.insertBefore(btPg, anchor); anchor.after(btHelp); } else { bar.appendChild(btHelp); bar.appendChild(btVol); bar.appendChild(btPg); }
+  /* 도구 막대 접었다 펼치기(2026-12-28): 보기(전체 장 · 노트 · 발표자 화면) · 설정(소리 · 쪽 번호). 이전 · 다음 · 전체 화면 · 도움말 · 편집 · 나가기는 늘 보인다.
+     접어도 열어 둔 노트와 꺼 둔 소리는 남는다(app.css). 기억은 이 기기에 */
+  const FK = 'taestep:fold:play'; let foldMem = {}; try { foldMem = JSON.parse(LS(FK)) || {}; } catch (e) { }
+  let tight = 0; const foldSet = () => { [['see', ['btGrid', 'btNotes', 'btPres'], tight !== innerWidth], ['set', ['btVol', 'btPg'], false]].forEach(([k, ids, d]) => { const b = bar.querySelector(`[data-fk=${k}]`); if (!b) return; const l = ids.map($).filter(Boolean); l.forEach(x => x.removeAttribute('data-shut'));
+      const solo = l.filter(x => getComputedStyle(x).display !== 'none').length < 2; b.hidden = solo; if (solo) return; // 단추가 하나뿐이면(휴대전화) 접지 않고 그대로 보인다
+      const op = k in foldMem ? !!foldMem[k] : d; b.setAttribute('aria-expanded', op); l.forEach(x => x.toggleAttribute('data-shut', !op)); });
+    if (!Object.keys(foldMem).length && tight !== innerWidth && bar.offsetHeight > 76) { tight = innerWidth; foldSet(); } }; // 한 줄에 다 안 들어가는 폭이면 「보기」를 접고 시작한다
+  if (!ALONE && !EMBED) {
+    [['see', '보기', $('btGrid')], ['set', '설정', btVol]].forEach(([k, n, at]) => { if (!at) return; const b = mk('button', 'pf', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>' + n); b.type = 'button'; b.dataset.fk = k; b.title = n + ' 묶음 접기 · 펼치기'; bar.insertBefore(b, at);
+      b.onclick = e => { foldMem[k] = b.getAttribute('aria-expanded') === 'true' ? 0 : 1; LSS(FK, JSON.stringify(foldMem)); if (k === 'set') pop.hidden = true; foldSet(); push(); if (e.detail) b.blur(); }; }); // 마우스로 눌렀으면 초점을 돌려줘 스페이스가 장 넘기기로 남는다
+    foldSet(); addEventListener('resize', foldSet); if (window.ResizeObserver) new ResizeObserver(() => { if (tight !== innerWidth && bar.offsetHeight > 76) foldSet(); }).observe(bar);
+  }
   const level = () => vol.off || vol.v <= 0 ? 0 : vol.v < .5 ? 1 : 2;
   const vids = () => [...stage.querySelectorAll('.ts-slide.is-active video')], frames = () => stage.querySelectorAll('.ts-slide.is-active .ts-embed iframe').length;
   function applyVol() { // 배경 음악 + 지금 장의 영상. 일부러 소리를 끈 영상(교안 설정 · 음악과 겹치는 자동 영상)은 그대로 둔다
@@ -479,7 +492,7 @@
     vids().forEach(v => { if (!v.dataset.vi) { v.dataset.vi = '1'; v.dataset.dm = v.muted ? '1' : ''; } try { v.volume = vol.v; } catch (e) { } v.muted = v.dataset.dm === '1' || vol.off || vol.v <= 0; });
   }
   function paintVol() {
-    const n = level(); btVol.innerHTML = SPK(n) + '<span>소리</span>'; pop.querySelector('#vMute').innerHTML = SPK(n) + `<span>${vol.off ? '음소거 풀기' : '음소거'}</span>`; pop.querySelector('#vMute').classList.toggle('on', vol.off);
+    const n = level(); btVol.classList.toggle('mute', !n); btVol.innerHTML = SPK(n) + '<span>소리</span>'; pop.querySelector('#vMute').innerHTML = SPK(n) + `<span>${vol.off ? '음소거 풀기' : '음소거'}</span>`; pop.querySelector('#vMute').classList.toggle('on', vol.off);
     const r = pop.querySelector('#vRange'); r.value = Math.round(vol.v * 100); r.style.setProperty('--p', Math.round(vol.v * 100) + '%'); pop.querySelector('#vNum').textContent = vol.off ? '꺼짐' : Math.round(vol.v * 100) + '%';
     const live = vids().filter(v => v.dataset.dm !== '1').length, what = [music ? '배경 음악' : '', live ? '이 장의 영상' : ''].filter(Boolean);
     pop.querySelector('#vWhat').innerHTML = (what.length ? '조절 대상: <b>' + what.join(' · ') + '</b>' : '지금 장에는 소리 나는 것이 없습니다. 정해 둔 음량은 다음 영상 · 음악에 쓰입니다.') + (frames() ? '<br>유튜브 등 바깥 영상은 영상 안의 소리 단추로 조절합니다.' : '') + (IOS ? '<br>아이폰 · 아이패드는 브라우저가 음량 변경을 막습니다. 크기는 기기 옆 버튼으로, 음소거는 여기서 됩니다.' : '');
