@@ -748,7 +748,7 @@ def dilemma(n):
     q = dict(step=n + 1, exit=n + 2); e = [oimg('s-evfire.webp', 678.75, 387.8, 294, 325.9, step=n, anim='fade', dur=.35, sfx='drum', sfxVol=.6)] + [dict(z, rd=0) if z['type'] == 'text' else z for z in otag(790, 640, '전기차 열폭주', RED_, side='l', step=n, delay=.5, exit=n + 1)]      # 휴대폰 세로 읽기: 확대 그림 이름표에 같은 말이 있어 뺌(2026-12-28)
     e += [dict(z, rdx=n + 1) if z['type'] == 'text' else z for z in lens('s-lens-ev.webp', 960, 40, 470, 395, 'B방면 골목 — 전기차 열폭주', col='#FF5A4A', step=n, delay=.5, exit=n + 2)]      # 세로 읽기: 다음 클릭의 질문 앞에 되풀이되지 않게
     e += [S(0, 500, 1456, 580, 'rgba(8,13,28,.86)', shape='rect', radius=0, anim='fade', dur=.5, **q), S(0, 500, 1456, 5, OR, shape='rect', radius=0, anim='wipe', dur=.7, **q),
-          T(48, 522, 1180, 56, '지금 뿌릴 수 있는 물줄기는 <span style="color:#FF9A4D">하나</span>, 어디부터?', 42, '#FFFFFF', 800, lh=1.25, ls=-0.04, anim='mask', delay=.2, **q)]
+          T(48, 522, 1180, 56, '지금 뿌릴 수 있는 방수는 <span style="color:#FF9A4D">하나</span>, 어디부터?', 42, '#FFFFFF', 800, lh=1.25, ls=-0.04, anim='mask', delay=.2, **q)]
     # 2026-12-27 사용자 요청: 글을 줄이고 미니어처로 — 위 = 고르면 벌어지는 장면, 아래 = 얻는 것 · 감수할 것(그림 + 낱말). 바탕 · 작은 그림은 cut/r43_choice.py
     for j, (k, t, col, up, dn) in enumerate((('A', '구조를 계속한다', '#E8590C', '구조대상자<br>2명 구조', '의료소 ·<br>건물 위협'), ('B', '전기차를 먼저 막는다', '#2F86D6', '의료소 ·<br>B방면 보호', '구조 지연<br>3층 불 확대'))):
         x, d = 48 + j * 592, round(.6 + .5 * j, 2); c = dict(q, delay=d); lo = k.lower(); w_ = lambda dl, **r: dict(step=q['step'], exit=q['exit'], delay=round(d + dl, 2), **r); g = len(e)
@@ -789,13 +789,13 @@ def choice(k):
         ad = dict(img('s-aid24-m2.webp', 505 - hE * 260 / 268 / 2, CP[-1][1] - hE / 2, hE * 260 / 268, hE, anim='path', exit=2), path='M ' + ' L '.join('%.1f %.1f' % q for q in CP), pathNear='%.3f,%.1f,%.1f,1' % (hh(668) / hE, CP[0][1], CP[-1][1]), ease='linear', walk=True, sheet=24, gait=1, walkT=1.0, delay=1.8, dur=6.0)
         i_ = next(i for i, z in enumerate(e) if 'cmdr' in str(z.get('src'))); e[i_:i_] = [pc('s-win4-empty-a.webp', 732, 364, 816, 454, delay=.7, dur=.9), pc('s-door-out-a.webp', 790, 620, 930, 860, delay=.1, dur=.8), ad]
         e += otag(1372, 690, '주 출입구로 구조', TEAL, side='r', delay=2.6, exit=2) + otag(880, 560, '전기차 불이 의료소 쪽으로', RED_, side='r', delay=3.6, exit=2)
-        e += [outjet(1090, 860, (850, 640), step=2, delay=.9), outteam(1090, 860, step=2, delay=.4, dur=.3, anim='fade'), zone(836, 668, 150, 92, '217,52,43', step=2, delay=.2)] + otag(690, 905, '의료소 옮김', TEAL, step=2, delay=1.4) + otag(1000, 700, '추가 물줄기', OR, side='r', step=2, delay=1.8)
+        e += [outjet(1090, 860, (850, 640), step=2, delay=.9), outteam(1090, 860, step=2, delay=.4, dur=.3, anim='fade'), zone(836, 668, 150, 92, '217,52,43', step=2, delay=.2)] + otag(690, 905, '의료소 옮김', TEAL, step=2, delay=1.4) + otag(1000, 700, '추가 방수', OR, side='r', step=2, delay=1.8)
     else:      # 전기차 불은 잡히지만 3층 불이 4층으로 올라간다
-        e += [oimg('s-roofman2.png', 1202, 62, 102, 142), ev(exit=1), oimg('s-smokev.webp', 690, 330, 240, 320, anim='fade', dur=1.6, delay=2.6, exit=1), oimg('s-covered2.webp', CV_X, CV_Y, CV_W, CV_H, step=1, anim='fade', dur=.8, delay=3.0)]
+        e += [oimg('s-roofman2.png', 1202, 62, 102, 142), ev(exit=1), oimg('s-smokev.webp', 690, 330, 240, 320, anim='fade', dur=1.6, delay=2.6, exit=1), oimg('s-covered3.webp', CV_X, CV_Y, CV_W, CV_H, step=1, exit=2, anim='fade', dur=.8, delay=3.0), oimg('s-pooled2.webp', CV_X, CV_Y, CV_W, CV_H, step=2, anim='fade', dur=.3)]      # 수조도 메인 화면의 전기차에 내려앉는다(cut/r62_pooled.py)
         e += [outjet(1090, 860, (850, 640), delay=.9, dur=.5, anim='fade', exit=1), outteam(1090, 860, delay=.3, dur=.3, anim='fade'), oimg('s-flamev.webp', 1178, 205, 150, 180, anim='fade', dur=2.0, delay=3.0, exit=4), oimg('s-flamev.webp', 1150, 300, 220, 250, anim='fade', dur=2.0, delay=2.0, exit=4)]
         e += otag(850, 560, '전기차 화염 억제', TEAL, side='l', delay=3.2, exit=1) + otag(1330, 300, '3층 불이 4층으로', RED_, side='r', delay=4.0, exit=1) + otag(1330, 300, '3층 불이 4층으로', RED_, side='r', step=3, delay=.3, exit=4)
         tv = pp(840 / 19.2, 640 / 10.8); e += lens('s-lens-cover2.webp', 790, 40, 610, 512, '질식소화덮개 — 산소를 막고 불길 · 연기를 누른다', to=tv, col='#5CB8EE', step=1, delay=.2, exit=2) + lens('s-lens-pool2.webp', 790, 40, 610, 512, '이동식 소화수조 — 배터리를 물에 담가 식힌다', to=tv, col='#5CB8EE', step=2, delay=.2, exit=3)
-        e += otag(1330, 300, '4층 — 사다리차로 구조', OR, side='r', step=4, delay=.5) + otag(1330, 440, '3층 — 두 번째 물줄기', TEAL, side='r', step=4, delay=1.1)
+        e += otag(1330, 300, '4층 — 사다리차로 구조', OR, side='r', step=4, delay=.5) + otag(1330, 440, '3층 — 두 번째 방수', TEAL, side='r', step=4, delay=1.1)
     col = '#E8590C' if A else '#2F86D6'
     e += [S(24, 40, 760, 78, 'rgba(8,13,28,.94)', shape='round', radius=10, anim='wipe', dur=.6), S(24, 40, 78, 78, col, k, 44, '#FFFFFF', shape='round', radius=10, anim='fade'), T(124, 56, 640, 48, '구조를 계속했다' if A else '전기차를 먼저 막았다', 38, '#FFFFFF', 800, lh=1.3, ls=-0.04, anim='mask', delay=.3)]
     b = dict(anim='fade', delay=.8); y = 130      # 아래쪽은 도구 막대가 올라와 가린다 → 제목 밑에 둔다
@@ -1348,7 +1348,7 @@ def floor_slide():
     SIT = [[280, 2, 330, 376], [620, 2, 313, 376], [960, 2, 327, 376]]; BLK = [[280, 510, 330, 376], [960, 510, 327, 376], [620, 510, 313, 376], [280, 510, 330, 376]]      # 의자는 입체 모형 — 인물 조각에는 의자가 없다(2026-12-29)
     rooms = [dict(k=str(no), no=no, n=n, who=who, c=c, h=h, lift=lf, fw=.16 if lf else .12, spr=sp) for (no, n, who, c), h, lf, sp in zip(R_, (1.68, .885, .885), (0, .285, .285), ([[2, 2, 268, 919]], BLK, SIT))]
     POSE = [dict(az=-38, el=43, d=50, x=-1.4, y=1.6), dict(r=0, az=-30, el=31, d=12.2, x=.1, y=-.35, z=.6), dict(r=1, az=-54, el=44, d=11, x=.1, y=-.4, z=.0), dict(r=2, az=-27, el=39, d=13.2, x=.15, y=-.55, z=.25), dict(az=-34, el=46, d=54, x=-.6, y=.6)]
-    e = [dict(id='floor3d', type='widget', kind='floor3d', x=0, y=0, w=1920, h=1080, anim='none', data='media/firstin-floor3d-c', ppl='media/firstin-floor3d-ppl-b.webp', men='media/firstin-floor3d-men-c', shade=[1304, 2], screen='media/firstin-v-floor-screens-a.mp4', stills=['media/firstin-floor3d-still-c%d.jpg' % i for i in range(5)], rooms=rooms, pose=POSE, fov=26, bg='#0B1121',
+    e = [dict(id='floor3d', type='widget', kind='floor3d', x=0, y=0, w=1920, h=1080, anim='none', data='media/firstin-floor3d-c', ppl='media/firstin-floor3d-ppl-b.webp', men='media/firstin-floor3d-men-d', shade=[1304, 2], screen='media/firstin-v-floor-screens-a.mp4', stills=['media/firstin-floor3d-still-d%d.jpg' % i for i in range(5)], rooms=rooms, pose=POSE, fov=26, bg='#0B1121',
               alt='훈련센터 2층 입체 평면도. 지휘관실 A에서 평가자가 큰 화면을 보며 무전으로 지휘하고, 통제석에서 퍼실리테이터 · 무전요원 4명이 응답하고, 평가관실에서 평가관 3명이 평가표를 적는다. 세 곳이 무전 신호로 이어져 있다.')]
     e += [T(90, 56, 900, 80, '실기평가,', 60, '#FFFFFF', 800, lh=1.2, ls=-.02, anim='rise', delay=.2, exit=1, rk=1), T(90, 134, 900, 66, '이 층이 함께 움직인다', 46, '#FFA45C', 800, lh=1.25, ls=-.02, anim='rise', delay=.4, exit=1, rk=2)]
     num = lambda x, y, d_, no, c, fs, **k: [S(x, y, d_, d_, c, shape='ellipse', radius=d_ // 2, rd=0, **k), T(x - 20, y + d_ / 2 - fs * .75, d_ + 40, fs * 1.5, str(no), fs, '#0B1121', 800, 'center', lh=1.5, rd=0, **k)]
@@ -1811,7 +1811,7 @@ for g, _, _ in GROUPS:
             if i['shot'] == 'strategy': SL.append(door_slide())
             if i['shot'] == 'risk':      # 갈림길의 결과 장 둘(넘길 때는 건너뛰고, 상자를 누르면 온다)
                 for c_, kk in (('a', [(0, '얻은 것 · 치른 값', ['구조대상자 구조', '의료소 위협'])], ), ('b', [(0, '질식소화덮개', ['산소 차단', '불길 · 연기 억제']), (0, '이동식 소화수조', ['배터리 침수 냉각', '재발화 대비']), (0, '얻은 것 · 치른 값', ['의료소 · 골목 안전', '구조 지연 · 연소 확대'])])):
-                    j_ = dict(i, shot='risk-' + c_, keys=kk + [(1, '보완 명령', ['의료소 옮김', '추가 소방력 요청', '금지 위치 전파'] if c_ == 'a' else ['사다리차 구조', '두 번째 물줄기', '우선순위 바꿈'])]); q_ = scene_slide(j_); q_.update(hidden=True, of='sc-risk', then='slide:sc-risk@end'); q_.pop('time', None); HID.append(q_)
+                    j_ = dict(i, shot='risk-' + c_, keys=kk + [(1, '보완 명령', ['의료소 옮김', '추가 소방력 요청', '금지 위치 전파'] if c_ == 'a' else ['사다리차 구조', '두 번째 방수', '우선순위 바꿈'])]); q_ = scene_slide(j_); q_.update(hidden=True, of='sc-risk', then='slide:sc-risk@end'); q_.pop('time', None); HID.append(q_)
             SL.append(explain_slide(i))
 
 for q_ in SL:      # 문 개방 장(3분)이 들어온 만큼 해설 장 셋을 3분 → 2분(합계 120분 유지)
