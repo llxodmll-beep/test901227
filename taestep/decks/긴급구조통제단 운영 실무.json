@@ -5689,7 +5689,7 @@
      "y": 432,
      "w": 120,
      "h": 120,
-     "src": "media/tongje-icp-icon-4.png",
+     "src": "media/iso/ic-amb-n.png",
      "fit": "contain",
      "dur": 0.55,
      "delay": 0.79
@@ -7028,7 +7028,7 @@
      "y": 562,
      "w": 52,
      "h": 52,
-     "src": "media/tongje-icp-icon-4.png",
+     "src": "media/iso/ic-amb-n.png",
      "fit": "contain",
      "step": 0
     },
@@ -8832,7 +8832,7 @@
      "y": 248,
      "w": 68,
      "h": 68,
-     "src": "media/tongje-icp-icon-4.png",
+     "src": "media/iso/ic-amb-n.png",
      "fit": "contain",
      "dur": 0.5,
      "delay": 0.76
@@ -18082,7 +18082,7 @@
      "y": 764,
      "w": 72,
      "h": 72,
-     "src": "media/tongje-ic-21.png",
+     "src": "media/iso/ic-horn-n.png",
      "fit": "contain",
      "step": 3,
      "anim": "pop",
