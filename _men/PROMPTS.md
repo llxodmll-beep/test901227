@@ -24,3 +24,9 @@ Draw this exact vehicle as a perfect side elevation (orthographic side view, no 
 첨부: ref/truck-pump.jpg (그림체)
 - prop-gas: `Two tall Korean LPG gas cylinders (gray steel, 50 kg type) side by side in the same isometric miniature style as the attached truck: welded seams, protective collar ring, brass valve with yellow regulator and hoses, scratches, paint wear, small unreadable label, securing chain and small wall bracket, foot ring. Isometric 3/4 view from above. Plain flat light-gray background.`
 - prop-elec: `The upper part of a Korean concrete utility pole in the same isometric miniature style as the attached truck: two gray pole transformers on a steel bracket, crossarms, brown ribbed porcelain insulators, fuse cutouts, jumper wires, bolts, light rust, yellow warning plate with a lightning symbol. Isometric 3/4 view from above. Plain flat light-gray background.`
+
+## 4) 추가 1장: prop-radio (먼저 그려도 좋음)
+첨부: ref/radio-now.jpg (지금 그림 — 기종 · 부품만 참고) · ref/style-stand.jpg (그림체)
+```
+A professional black handheld fire-service two-way radio, STANDING UPRIGHT with the antenna pointing up, tilted only about 8 degrees to the right, front 3/4 view. Same semi-realistic isometric-miniature rendering style as image 2, very high detail: rubberised body with textured grip, speaker grille with small round holes, lit colour screen with plain status bars (no readable text), full number keypad with crisp keys, two top knobs, orange emergency button, side push-to-talk button, short thick ribbed antenna, belt clip edge, soft rim light so the black body reads clearly on a dark navy slide. The whole radio is visible and fills about 90% of the image height. Portrait 941x1672. Plain flat light-gray background, no shadow, no hand, no logo, no text.
+```
