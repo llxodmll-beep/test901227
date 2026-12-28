@@ -278,7 +278,45 @@ def p8(s):
     el(s, 's8-c').update(x=256, y=907, w=1520, h=66, rk=61)
     note(s, 8, '7장의 건물을 그대로 이어받아(같은 층 · 땅 높이, 지하층 포함) 창의 불을 끄고, 공기호흡기가 놓이는 자리만 호박색으로 켬 — 로비 층 · 층마다 · CO₂ 설비 장소의 문 바깥. 수량을 큰 숫자로, 위치와 근거는 판에 담음. 「층마다」는 숫자 위로 옮김. 건물 · 층수는 설명용 그림. 근거 · 클릭 4번 그대로')
 
-FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8}
+def p9(s):
+    # 한 벽에서: 평소 → (클릭 2) 불이 나가고 표지만 빛남 → (클릭 3) 다시 켜짐. 그림의 번호 틀 1 · 2 · 3 이 오른쪽 세 칸과 짝
+    drop(s, 'r3-9*', 's9-r*', 'sgimg')
+    for e in s['els']: e.pop('ao', None)
+    X0, Y0, PW, PH = 128, 232, 491, 628; q = PH / 992
+    def pic(i, f, **kw): return dict(dict(id=i, type='image', x=X0, y=Y0, w=PW, h=PH, src=f'media/{f}.jpg', fit='cover', color=None, mask='none'), **kw)
+    def bar(i, **kw): return R(i, X0, Y0 + PH - 52, PW, 52, 'rgba(23,24,26,0.88)', **kw)
+    day = '불이 켜진 평소. 벽에 인명구조기구 표지가 있고 그 아래 공기호흡기 보관함, 보관함 옆에 사용방법 표지가 있다.'
+    cap = dict(x=X0, y=Y0 + PH - 45, w=PW, h=40, fs=26, align='center', lh=1.45)
+    c1, c2 = el(s, 's9-c1'), el(s, 's9-c2'); s['els'] = [e for e in s['els'] if e not in (c1, c2)]
+    c1.update(cap, color=INK, weight=600, anim='fade', delay=0.3, rk=5); c1.pop('step', None)
+    c2.update(cap, color=INK, weight=600, anim='fade', step=2, delay=0.3, dur=0.5, rk=24)
+    scene = [pic('sgimg', 'scba-sign-day', anim='fade', dur=0.6, alt=day), bar('r3-9b1', anim='fade', dur=0.6), c1,
+             pic('r3-9dk', 'scba-sign-dark', step=2, anim='fade', dur=0.35, delay=0.1, alt='같은 벽이 정전되고 연기가 찬 때. 표지 글자만 초록빛으로 빛난다.'), bar('r3-9b2', step=2, anim='fade', dur=0.35, delay=0.1), c2,
+             pic('r3-9on', 'scba-sign-day', step=3, anim='fade', dur=0.5, alt=day), bar('r3-9b3', step=3, anim='fade', dur=0.5),
+             dict(c1, id='r3-9c3', step=3, delay=0.1, dur=0.5, rd=0)]
+    # 그림 속 자리(원본 px): 보관함 · 표지 · 사용방법 표지
+    for k, (a, b, c, d) in enumerate(((157, 372, 509, 845), (128, 145, 685, 302), (534, 430, 698, 729))):
+        x, y = round(X0 + a * q) - 7, round(Y0 + b * q) - 7; w, h = round((c - a) * q) + 14, round((d - b) * q) + 14; st = k + 1
+        t = 0.2 if k != 1 else 0.9
+        scene += [R(f'r3-9f{k}', x, y, w, h, 'rgba(0,0,0,0)', stroke=AMB, sw=4, step=st, anim='fade', dur=0.4, delay=t),
+                  R(f'r3-9t{k}', x, y - (0 if k == 0 else 40), 40, 40, AMB, step=st, anim='fade', dur=0.4, delay=t),
+                  T(f'r3-9n{k}', x, y + (2 if k == 0 else -38), 40, 40, str(k + 1), 32, '#17181A', 400, font=NUM, lh=1.2, align='center', step=st, anim='fade', dur=0.4, delay=t, rd=0)]
+    X, W, H = 667, 1125, 196
+    for k in range(3):
+        y = 232 + k * 216; st = k + 1; t = 0.35 if k != 1 else 0.7
+        scene += [R(f'r3-9p{k}', X, y, W, H, '#212225', step=st, dur=0.6, delay=round(t - 0.15, 2)), R(f'r3-9e{k}', X, y, 4, H, AMB, step=st, anim='fade', dur=0.4, delay=round(t - 0.15, 2)),
+                  T(f'r3-9g{k}', X + 32, y + 28, 80, 140, str(k + 1), 130, AMB, 400, font=NUM, lh=1.05, step=st, anim='rise', dur=0.6, delay=t, rd=0)]
+        el(s, f's9-h{k}').update(x=X + 128, y=y + 22, w=980 if k != 1 else 624, h=56, color=HEAD, anim='rise', dur=0.6, delay=round(t + 0.05, 2), rk=20 + 10 * k)
+        el(s, f's9-s{k}').update(x=X + 128, y=y + 82, w=620, h=44, color=INK, anim='rise', dur=0.6, delay=round(t + 0.15, 2), rk=21 + 10 * k)
+        el(s, f's9-l{k}').update(x=X + 128, y=y + 136, w=400, h=40, align='left', html=f'NFPC 302 제4조 제{2 if k == 0 else 3}항', anim='rise', dur=0.6, delay=round(t + 0.25, 2), rk=22 + 10 * k)
+    scene.append(pic('r3-9z', 'scba-sign-dark-close', x=X + W - 24 - 340, y=232 + 216 + 26, w=340, h=144, step=2, anim='fade', dur=0.6, delay=1.0, alt='정전 때 초록빛으로 빛나는 인명구조기구 표지'))
+    scene += [R('r3-9q', 128, 896, 1664, 88, '#212225', step=3, dur=0.7, delay=0.6), R('r3-9qb', 128, 896, 4, 88, AMB, step=3, anim='fade', dur=0.4, delay=0.6)]
+    i = next(j for j, e in enumerate(s['els']) if e['id'] == 's9-h0'); s['els'][i:i] = scene
+    el(s, 's9-ck').update(x=156, y=914, h=44, fs=30, color=AMB, weight=800, anim='rise', dur=0.6, delay=0.9, rk=60)
+    el(s, 's9-c').update(x=256, y=907, w=1520, h=66, rk=61)
+    note(s, 9, '나란히 놓은 비교 그림을 한 벽의 장면으로 — 클릭 1 보관함에 번호 틀, 클릭 2 불이 나가고 표지만 빛남(빛나는 표지는 둘째 칸에 남음), 클릭 3 다시 켜지고 사용방법 표지에 번호 틀. 그림은 기존 설명도를 둘로 나눈 것(새로 그리지 않음). 근거는 「NFPC 302 제4조 제N항」으로 풀어 씀. 문구 · 클릭 3번 그대로')
+
+FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9}
 def main():
     d = json.load(open(V4, encoding='utf-8'))
     for a in sys.argv[1:]:
