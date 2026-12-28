@@ -98,7 +98,7 @@ else:
             if CB:
                 z = np.minimum(cv2.remap(zu, gx - f0[..., 0] / 2, gy - f0[..., 1] / 2, 0, borderMode=cv2.BORDER_REPLICATE), cv2.remap(zv, gx - f1[..., 0] / 2, gy - f1[..., 1] / 2, 0, borderMode=cv2.BORDER_REPLICATE)); Q_ = (np.array(ju['rot']) + np.array(jv['rot'])) / 2; Q_, _r = np.linalg.qr(Q_); Q_ = Q_ * np.sign(np.diag(_r)); j = dict(loc=(np.array(ju['loc']) + np.array(jv['loc'])) / 2, rot=Q_, lens=ju['lens'])
         a = cv2.resize(a, (W, H), interpolation=cv2.INTER_LANCZOS4); a = cv2.addWeighted(a, 1.45, cv2.GaussianBlur(a, (0, 0), 1.3), -.45, 0)
-        if CB: z = cv2.resize(z, (W, H), interpolation=cv2.INTER_NEAREST); a = victim(a, z, q); a = puff.add(puff.soot(a, z, j['loc'], j['rot'], j['lens']), z, j['loc'], j['rot'], j['lens'], q / R + 9)
+        if CB: z = cv2.resize(z, (W, H), interpolation=cv2.INTER_NEAREST); a = victim(a, z, q); a = puff.soot(a, z, j['loc'], j['rot'], j['lens']); a = a if os.environ.get('NOPUFF') else puff.add(a, z, j['loc'], j['rot'], j['lens'], q / R + 9)      # NOPUFF = 연기 없는 판(발표 화면이 연기를 그때그때 그린다 · 2026-12-28)
         return Image.fromarray(a[..., ::-1]).convert('RGBA')
     BARS = {i: bar(i, 1, 0) for i in range(5)}
     # 드론이 당겨 찍은 작은 화면(2026-12-26 사용자 요청: 골목 전기차 · 뒤쪽 LPG 용기). ZB · ZC = town.py zoomb · zoomc 로 뽑은 폴더

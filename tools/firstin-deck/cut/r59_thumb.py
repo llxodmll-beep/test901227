@@ -58,8 +58,8 @@ D = {
  'ev': dict(s=('s-ch-ev5.webp', 960, 1000, 1700), t=('s-ch-ev5.webp', 960, 1150, 1900)),
  'lad': dict(s=('43_2.jpg', 960, 560, 300), t=('43_2.jpg', 960, 560, 420)),
  'rit': dict(s=('g-ex-safety-k.webp', 550, 560, 420), t=('g-ex-safety-k.webp', 550, 560, 560)),
- 'pole': dict(bg=(BG, 1300, 350, 700), add=[('s-prop-elec', .5, 1.0, 1.0)]),
- 'gas': dict(bg=(BG, 500, 300, 700), add=[('s-prop-gas', .5, .97, .9)]),
+ 'pole2': dict(bg=(BG, 1300, 350, 700), add=[('s-prop-elec-b', .5, 1.0, 1.0)]),
+ 'gas2': dict(bg=(BG, 500, 300, 700), add=[('s-prop-gas-b', .5, .99, .92)]),
  'crack': dict(s=('24_2.jpg', 960, 470, 200), t=('24_2.jpg', 930, 470, 300), fx='crack'),
  'fall': dict(s=('24_2.jpg', 960, 400, 220), t=('24_2.jpg', 950, 400, 330), fx='fall'),
  'pair': dict(s=('48_3.jpg', 1010, 690, 260), t=('48_3.jpg', 1020, 690, 380)),
@@ -115,7 +115,30 @@ def make(n, form):
     bg = Image.new('RGBA', a.size, (13, 20, 40, 255)); bg.alpha_composite(a); return ImageEnhance.Color(bg.convert('RGB')).enhance(1.08)
 
 
-if __name__ == '__main__':
+# 화면을 채우는 큰 그림(세로) — 30쪽 견본: 이름 → (파일, x, y, 폭) · 비율은 폭/높이
+BIG = {
+ 'act': (('43_1.jpg', 770, 330, 360), .74), 'def': (('37_2.jpg', 975, 520, 400), .74),
+ 'ball': (('29_4.jpg', 330, 440, 330), .49), 'crack': (('24_2.jpg', 905, 440, 150), .49), 'hot': (('29_1.jpg', 330, 420, 330), .49), 'hyd': (('35_5.jpg', 375, 200, 200), .49), 'down': (('29_4.jpg', 1000, 640, 360), .49),
+ 'crew': (('s-lens-atk-w-u.webp', 620, 700, 900), .6), 'out': (('46_1.jpg', 805, 590, 180), .6), 'all': (('43_3.jpg', 930, 700, 220), .6),
+}
+
+
+def big(n):
+    if n == 'say':
+        a = crop(BG, 1300, 350, 400, .6).resize((600, 1000), Image.LANCZOS).filter(ImageFilter.GaussianBlur(9)); a = Image.blend(a, Image.new('RGBA', a.size, (16, 24, 48, 255)), .35); c = cut('s-key-say-u.webp'); c = c.crop(c.getbbox()); k = 640 / c.width; c = c.resize((640, round(c.height * k)), Image.LANCZOS); a.paste(c, (-10, 1000 - c.height - 60), c); return a.convert('RGB')
+    if n == 'both':
+        a, b = big('act'), big('def'); W, H = a.size; m = Image.new('L', (W, H)); ImageDraw.Draw(m).polygon([(W * .72, 0), (W, 0), (W, H), (W * .28, H)], fill=255); a = Image.composite(b, a, m); ImageDraw.Draw(a).line((W * .72, 0, W * .28, H), fill=(255, 255, 255), width=9); return a
+    q, ar = BIG[n]; a = crop(*q, ar).resize((round(1000 * ar), 1000), Image.LANCZOS)
+    if n == 'crack': a = fx(a, 'crack')
+    return ImageEnhance.Color(a.convert('RGB')).enhance(1.08)
+
+
+if __name__ == '__main__' and sys.argv[1:2] == ['big']:
+    L = ['act', 'def', 'both', 'ball', 'crack', 'hot', 'hyd', 'down', 'crew', 'say', 'out', 'all']; z = Image.new('RGB', (12 * 300, 500))
+    for i, n in enumerate(L):
+        a = big(n); a.save(os.environ['OUT'] + 'firstin-s-dx-%s-b%s.webp' % (n, V), quality=84, method=6); a.thumbnail((296, 500)); z.paste(a, (i * 300, 0))
+    z.save(sys.argv[2], quality=90)
+elif __name__ == '__main__':
     names = sys.argv[2:] or list(D) + ['both']; z = Image.new('RGB', (7 * 290, (len(names) + 6) // 7 * 250), (20, 20, 24)); g = ImageDraw.Draw(z)
     for i, n in enumerate(names):
         x, y = i % 7 * 290, i // 7 * 250

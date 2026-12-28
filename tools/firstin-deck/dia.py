@@ -43,6 +43,9 @@ class Dia:
     def pic(s, n, x, y, w, h, d=0, anim='pop', **k):
         s.o.append(s.img(n, x, y, w, h, fit='contain', anim=anim, delay=round(d, 2), rd=0, **s.k, **k))
 
+    def drive(s, n, x, y, w, h, d=0, run=300, dur=1.4, **k):      # 옆모습 차가 왼쪽에서 달려와 (x, y)에 선다(2026-12-28) — 바퀴는 간 거리만큼 구른다
+        s.o.append(s.img(n, round(x, 1), y, w, h, fit='contain', anim='path', path='M %.1f %.1f L %.1f %.1f' % (x + w / 2 - run, y + h / 2, x + w / 2, y + h / 2), ease='inout', dur=dur, delay=round(d, 2), rd=0, **s.k, **k))
+
     # ── 그림 칸(2026-12-28 「다음 페이지들도 이어서」) — 그림은 cut/r59_thumb.py 가 앞 장면에서 잘라 만든다 ──
     def shot(s, n, form, x, y, w, h, d, anim='fade', **k):
         s.o.append(s.img('s-dx-%s-%sa.webp' % (n, form), round(x, 1), y, round(w, 1), h, fit='cover', mask='round', radius=10, anim=anim, delay=round(d, 2), dur=.5, rd=0, **s.k, **k))
@@ -134,10 +137,10 @@ def draw(shot, k, T, S, img, x, y):
         if k == 1: D.sides([('cab', '119현장지원<br>시스템 등'), ('bld', '건물 정보<br>확인'), ('ctl', '모자란 것은<br>상황실에 다시 묻는다')], c=BL, on=(1,), fs=32)
         if k == 2:
             D.box(X, Y, 300, 104, '구조대상자<br>위험요인', 31, on=OR, d=.35, anim='left')
-            D.pic('s-how-radio-a.webp', X + 318, Y + 14, 150, 75, .6, emph='pulse')
+            D.pic('s-radio-b.webp', X + 370, y + 52, 47, 140, .6, anim='rise')
             for i in range(3): D.bar(X + 486 + i * 16, Y + 34 - i * 10, 5, 36 + i * 20, OR, .85 + i * .15, .3, anim='fade', radius=3, shape='round')
-            for i, (n, w, h, t) in enumerate((('s-dia-pump.png', 150, 101, '펌프차'), ('s-dia-tank.png', 154, 96, '물탱크차'), ('s-dia-amb.png', 140, 99, '구급차'))):
-                D.pic(n, X + 556 + i * 166, y + 58, w, h, 1.2 + i * .2)
+            for i, (n, w, h, t) in enumerate((('s-side-pump-a.webp', 148, 76, '펌프차'), ('s-side-tank-a.webp', 156, 66, '물탱크차'), ('s-side-amb-a.webp', 128, 72, '구급차'))):
+                D.drive(n, X + 629 + i * 166 - w / 2, y + 152 - h, w, h, 1.0 + i * .25, 46)
                 D.txt(X + 546 + i * 166, y + 160, 166, t, 25, '#FFFFFF', 1.3 + i * .2, 'center')
     if shot == 'declare':
         if k == 0:
@@ -182,7 +185,7 @@ def draw(shot, k, T, S, img, x, y):
             D.box(X + W - 128, y + 92, 128, 92, '현장', 33, on=RD, d=.9, anim='pop')
             D.box(X, y + 72, 296, 62, '<b>2단계</b> 자원대기소', 30, on=BL, d=1.9, anim='pop')
             D.box(X + 424, y + 14, 480, 86, '<b>1단계</b> 현장 100여 m 앞<br>명칭 · 도착 위치 보고 뒤 대기', 29, on=TL, d=1.2, anim='pop')
-            D.pic('s-dia-pump.png', X + 640, y + 104, 122, 82, 1.0, anim='left'); D.pic('s-dia-tank.png', X + 312, y + 106, 126, 79, 1.7, anim='left')
+            D.drive('s-side-pump-a.webp', X + 640, y + 104, 148, 76, .9, 620, 2.2); D.drive('s-side-tank-a.webp', X + 312, y + 114, 156, 66, 1.5, 300, 1.6)
         if k == 2:
             D.o.append(T(X + 330, y + 18, 712, 44, '1선 펌프 · 중요 탱크 지정, 소방용수 점령', 29, '#FFB98A', 700, 'right', ls=-0.03, anim='fade', nogrow=1, step=3))
             for i, (n, v, a, b) in enumerate((('40 mm', '약 300 ℓ/분', 300, 0), ('65 mm', '약 600 ℓ/분', 600, 0), ('소화전', '약 700~800 ℓ/분', 700, 800))):
@@ -204,7 +207,7 @@ def draw(shot, k, T, S, img, x, y):
             D.box(X, Y, 250, 104, '선착대장<br>추가 소방력 판단', 29, on=TL, d=.35, anim='left')
             D.bar(X + 266, Y + 74, 560, 8, '#39435C', .6, .7); D.bar(X + 266, Y + 74, 560, 8, OR, 1.0, 2.4)
             D.txt(X + 662, y + 17, 380, '도착까지 시간이 걸린다', 30, '#FFC9A6', .9, 'right')
-            D.o.append(img('s-dia-pump.png', X + 270, Y + 2, 104, 72, fit='contain', anim='path', path='M %.0f %.0f L %.0f %.0f' % (X + 322, Y + 41, X + 776, Y + 41.5), delay=1.0, dur=2.4, rd=0, step=1))
+            D.drive('s-side-pump-a.webp', X + 686, Y + 2, 140, 72, 1.0, 420, 2.4)
             D.box(X + 842, Y, 200, 104, '자원 도착', 34, on=OR, d=3.2, anim='pop')
         if k == 1: D.sides([('say', '선착대장'), ('ctl', '상황실'), (None, '현장에 필요한<br>유관기관')], c=BL, on=(1,), fs=36)
         if k == 2:
@@ -212,7 +215,7 @@ def draw(shot, k, T, S, img, x, y):
             D.box(X + 612, y + 74, 430, 54, '대응단계 발령', 32, on=OR, d=e + .3, anim='left'); D.box(X + 612, y + 138, 430, 54, '통제단 가동', 32, on=OR, d=e + .55, anim='left')
     if shot == 'risk':
         if k == 0:
-            D.tops([('ball', '급격한 연소 확대'), ('crack', '붕괴 징후')], w=440, fs=29); D.tops([('fall', '낙하물'), ('pole', '전기'), ('gas', '가스')], x=X + 464, w=W - 464, d=.8, fs=32)
+            D.tops([('ball', '급격한 연소 확대'), ('crack', '붕괴 징후')], w=440, fs=29); D.tops([('fall', '낙하물'), ('pole2', '전기'), ('gas2', '가스')], x=X + 464, w=W - 464, d=.8, fs=32)
             D.bar(X + 452, y + 62, 2, 132, 'rgba(255,255,255,.3)', .7, .4)
             for xx, t, c, q in ((X + 8, '내부', RD, .5), (X + 472, '외부', BL, 1.0)): D.cell(xx, y + 70, 72, 40, t, 27, c, q)
         if k == 1: D.loop(['상황이 바뀐다', '다시 평가한다', '대원에게 알린다'], c='#3E8FD8')
@@ -222,7 +225,7 @@ def draw(shot, k, T, S, img, x, y):
     if shot == 'safety':
         if k == 0:
             D.tags(['위치', '인원', '상태'], w=480, c=TL, on=(0, 1, 2), fs=36); D.arr(X + 494, Y + 52, .9, 50)
-            for i, (n, w, h) in enumerate((('s-dia-pump.png', 150, 101), ('s-dia-tank.png', 154, 96), ('s-dia-amb.png', 140, 99))): D.pic(n, X + 562 + i * 164, y + 60, w, h, 1.1 + i * .2)
+            for i, (n, w, h) in enumerate((('s-side-pump-a.webp', 148, 76), ('s-side-tank-a.webp', 156, 66), ('s-side-amb-a.webp', 128, 72))): D.drive(n, X + 637 + i * 164 - w / 2, y + 150 - h, w, h, 1.0 + i * .25, 46)
             D.txt(X + 556, y + 160, 486, '모든 출동대에 공유 · 전파', 27, '#FFFFFF', 1.7, 'center')
         if k == 1: D.sides([('lad', '비상탈출로<br>확보'), ('rit', '신속동료<br>구조팀(RIT)'), ('go', '그다음<br>진입')], c=BL, on=(0, 1), fs=34)
         if k == 2:
