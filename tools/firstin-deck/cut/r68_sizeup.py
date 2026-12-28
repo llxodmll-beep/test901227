@@ -27,6 +27,6 @@ for x0, x1, y, r in ((60, 700, 330, 95), (190, 900, 560, 120), (90, 620, 760, 85
     for c in (q[0], q[-1]): g.ellipse((c[0] - 17, c[1] - 17, c[0] + 17, c[1] + 17), fill=255)
 z = z.resize((300, 300), Image.LANCZOS); w.paste((10, 16, 34), (3, 4), z.filter(ImageFilter.GaussianBlur(3)).point(lambda v: v * .7)); w.paste((214, 236, 255), (0, 0), z); save(w, 'sky2-sa')
 # 방면 넷: 26쪽 드론 영상
-v = cv2.VideoCapture(M + 'v-orbit-g.mp4')
+v = cv2.VideoCapture(M + 'v-orbit-h.mp4')
 for n, t, cx, cy, w in (('A', .3, 1040, 575, 860), ('B', 3.4, 960, 575, 860), ('C', 7.6, 880, 560, 900), ('D', 13.2, 960, 540, 900)):
     v.set(cv2.CAP_PROP_POS_MSEC, t * 1000); ok, f = v.read(); save(crop(Image.fromarray(f[..., ::-1]), cx, cy, w, 1.55, 460, 297), 'side%s-ta' % n)

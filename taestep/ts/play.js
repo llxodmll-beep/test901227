@@ -27,7 +27,7 @@
   if (!ALONE && !EMBED && id) { try { const r = JSON.parse(localStorage.getItem('taestep:recent') || '[]').filter(x => x !== id); r.unshift(id); localStorage.setItem('taestep:recent', JSON.stringify(r.slice(0, 12))); } catch (e) { } }
   const S = deck.slides, N = S.length;
   /* 갈림길의 결과 장(of = 갈라져 나온 장의 id · 2026-12-27): 쪽 번호는 갈라진 장의 번호를 그대로 쓰고 전체 쪽수에 넣지 않는다 — 고른 자리에서 상황이 이어지는 것으로 보이게 */
-  const OF = i => S[i].of ? S.findIndex(x => x.id === S[i].of) : -1, NO = i => (OF(i) >= 0 ? OF(i) : i) + 1, NT = S.filter((s, i) => OF(i) < 0).length;
+  const OF = i => S[i].of ? S.findIndex(x => x.id === S[i].of) : -1, AX = S.map((s, i) => i).filter(i => S[i].apx), NO = i => S[i].apx ? '부록 ' + (AX.indexOf(i) + 1) : (OF(i) >= 0 ? OF(i) : i) + 1, NT = S.filter((s, i) => OF(i) < 0 && !s.apx).length; // apx = 맨 뒤에 숨겨 둔 부록(2026-12-28): 쪽수에 넣지 않고 「부록 1」로 부른다
   const ch = 'BroadcastChannel' in window && !ALONE ? new BroadcastChannel('taestep:' + id) : null;
   const back = () => { if (ALONE) return; if (EMBED) return parent.postMessage({ type: 'taestep-play-close', slide: cur + 1 }, location.origin); location.href = q.get('from') === 'studio' ? `studio.html?deck=${encodeURIComponent(id)}${location.hash}` : './#slides'; };
   let cur = -1, step = 0, ended = false;
@@ -388,7 +388,7 @@
     if (!o.dataset.ready) { o.dataset.ready = '1'; const G = o.querySelector('.ov-grid'), at = []; S.forEach((s, i) => { if (s.section && !(at.length && S[at[at.length - 1]].section === s.section)) at.push(i); }); // 같은 이름이 이어지면 한 구역
       ovSec = at.length > 1 && N / at.length >= 2 ? at : [];
       S.forEach((s, i) => { if (at.includes(i)) { const k = ovSec.indexOf(i), h = document.createElement(k < 0 ? 'div' : 'button'); h.className = 'ov-sec'; h.textContent = s.section; if (k >= 0) { const end = (ovSec[k + 1] || N) - 1; h.type = 'button'; h.classList.add('fd'); h.dataset.s = k; h.innerHTML = CHV + `<span>${TS.E(s.section)}</span><small>${i + 1}${end > i ? '~' + (end + 1) : ''}번 · ${end - i + 1}장</small>`; h.onclick = () => { ovOpen[k] = !ovOpen[k]; ovFold(); }; } G.appendChild(h); }
-        const b = document.createElement('button'); b.className = 'ov-item'; b.dataset.i = i; b.setAttribute('aria-label', (i + 1) + '장으로'); b.innerHTML = `<div class="ov-pic"></div><span>${OF(i) >= 0 ? NO(i) + '쪽에서 고르면 나오는 결과' : i + 1 + (s.hidden ? ' · 숨김' : '')}</span>`; if (s.hidden) b.classList.add('hid'); b.onclick = () => { overview(false); show(i); }; G.appendChild(b); });
+        const b = document.createElement('button'); b.className = 'ov-item'; b.dataset.i = i; b.setAttribute('aria-label', NO(i) + (S[i].apx ? '으로' : '장으로')); b.innerHTML = `<div class="ov-pic"></div><span>${OF(i) >= 0 ? NO(i) + '쪽에서 고르면 나오는 결과' : s.apx ? NO(i) + ' · 전체 장에서만 연다' : i + 1 + (s.hidden ? ' · 숨김' : '')}</span>`; if (s.hidden) b.classList.add('hid'); b.onclick = () => { overview(false); show(i); }; G.appendChild(b); });
       ovOpen = ovSec.map(() => N <= 40); if (ovSec.length) { const all = document.createElement('button'); all.type = 'button'; all.id = 'ovAll'; all.onclick = () => { const on = ovOpen.some(x => !x); ovOpen.fill(on); ovFold(); }; $('ovClose').before(all); } }
     { const k = ovAt(cur); if (k >= 0) ovOpen[k] = true; ovFold(); } // 지금 장이 든 구역은 늘 펼친 채 연다
     o.querySelectorAll('.ov-item').forEach((b, i) => b.classList.toggle('cur', i === cur));
