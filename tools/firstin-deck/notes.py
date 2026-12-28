@@ -4,6 +4,7 @@
 장 → (시간, 클릭 수, 본문, 주의, 출처)"""
 MAN = '현장지휘관 자격인증제 운영매뉴얼(개정안)'; HB = '선착대장 실기평가표 표준해설서'; ICS = '현장지휘론(중앙소방학교)'
 VIR = '교육용 가상 장면이며 축척이 아니다. 차량 · 인원 편성도 설명을 위한 예시다.'
+SYM = '\n[상징 그림] 두 지휘관이 무전기를 건네는 그림은 지휘권이 넘어간다는 뜻을 나타낸 상징 그림이다. 실제 이양 절차에 무전기를 건네는 순서가 있는지는 확인 필요.'      # 2026-12-28 사용자 요청
 N = {}
 def n(i, time, clk, body, warn='', src=''): N[i] = (time, clk, body.strip(), warn, src)
 
@@ -191,6 +192,6 @@ def apply(slides):
     for s in slides:
         t, c, b, w, r = N[s['id']]; s.pop('time', None)
         if t and not s.get('hidden'): s['time'] = t
-        s['notes'] = '[시간] %s · %s\n%s' % (t or '11.5초(120분에 넣지 않음)' if s['id'] == 'opening' else t or '「위험성 평가」 시간에 포함', '클릭 %d번' % c if c else '클릭 없음', b) + ('\n[주의] ' + w if w else '') + ('\n[출처] ' + r if r else '')
+        s['notes'] = '[시간] %s · %s\n%s' % (t or '11.5초(120분에 넣지 않음)' if s['id'] == 'opening' else t or '「위험성 평가」 시간에 포함', '클릭 %d번' % c if c else '클릭 없음', b) + ('\n[주의] ' + w if w else '') + (SYM if s['id'] in ('tier', 'div4', 'sc-handover', 'ex-handover', 'flow') else '') + ('\n[출처] ' + r if r else '')
         k = max((e.get('step') or 0) for e in s['els']); assert s['id'] in ('sc-qa',) or k == c, ('노트의 클릭 수', s['id'], c, k)
         assert not __import__('re').search(r'사용자|코덱스|firstin-|\.py|생성 그림|레퍼런스', s['notes']), s['id']
