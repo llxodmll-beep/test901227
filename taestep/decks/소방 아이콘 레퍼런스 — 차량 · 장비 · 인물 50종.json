@@ -976,7 +976,7 @@
      "y": 270,
      "w": 160,
      "h": 160,
-     "src": "media/ref-icon/icon-25.jpg",
+     "src": "media/ref-icon/icon-25-b.jpg",
      "fit": "contain",
      "radius": 8,
      "anim": "zoom",
@@ -3791,7 +3791,7 @@
      "y": 248,
      "w": 214,
      "h": 214,
-     "src": "media/ref-icon/icon-25.jpg",
+     "src": "media/ref-icon/icon-25-b.jpg",
      "fit": "contain",
      "radius": 8,
      "anim": "zoom",
@@ -4377,7 +4377,7 @@
      }
     ]
    },
-   "notes": "[용도] 교안 · 인포그래픽에 넣을 아이콘 고르기.\n[칸] 25 현장지휘관 — 무전으로 현장 지휘 · media/ref-icon/icon-25.jpg\n26 화재진압대원 — 공기호흡기를 쓰고 진압 · media/ref-icon/icon-26.jpg\n27 구조대원 — 장비로 요구조자 구조 · media/ref-icon/icon-27.jpg\n28 구급대원 — 환자 평가 · 기록 · media/ref-icon/icon-28.jpg\n29 드론 조종 대원 — 드론 운용 · 영상 전송 · media/ref-icon/icon-29.jpg\n30 기록 · 상황 담당 — 현황 기록 · 보고 · media/ref-icon/icon-30.jpg\n[출처] 사용자 제공 아이콘 모음 그림(2026-12-14) — 생성 그림 추정, 원본 1536×1024",
+   "notes": "[용도] 교안 · 인포그래픽에 넣을 아이콘 고르기.\n[칸] 25 현장지휘관 — 무전으로 현장 지휘 · media/ref-icon/icon-25-b.jpg\n26 화재진압대원 — 공기호흡기를 쓰고 진압 · media/ref-icon/icon-26.jpg\n27 구조대원 — 장비로 요구조자 구조 · media/ref-icon/icon-27.jpg\n28 구급대원 — 환자 평가 · 기록 · media/ref-icon/icon-28.jpg\n29 드론 조종 대원 — 드론 운용 · 영상 전송 · media/ref-icon/icon-29.jpg\n30 기록 · 상황 담당 — 현황 기록 · 보고 · media/ref-icon/icon-30.jpg\n[출처] 사용자 제공 아이콘 모음 그림(2026-12-14) — 생성 그림 추정, 원본 1536×1024",
    "tr": "morph"
   },
   {
@@ -6022,7 +6022,7 @@
      "y": 638,
      "w": 214,
      "h": 214,
-     "src": "media/ref-icon/icon-44.jpg",
+     "src": "media/ref-icon/icon-44-b.jpg",
      "fit": "contain",
      "radius": 8,
      "anim": "zoom",
@@ -6310,7 +6310,7 @@
      }
     ]
    },
-   "notes": "[용도] 교안 · 인포그래픽에 넣을 아이콘 고르기.\n[칸] 41 방화헬멧 — 머리 보호 — 챙 모양 주의 · media/ref-icon/icon-41.jpg\n42 열화상카메라 — 연기 속 사람 · 열 찾기 · media/ref-icon/icon-42.jpg\n43 도끼 — 문 · 벽 파괴 진입 · media/ref-icon/icon-43.jpg\n44 유압 구조기 — 차량 절단 · 벌리기 · media/ref-icon/icon-44.jpg\n45 사다리 — 높은 곳 진입 · media/ref-icon/icon-45.jpg\n46 에어매트 — 추락 충격 완화(추정) · media/ref-icon/icon-46.jpg\n[출처] 사용자 제공 아이콘 모음 그림(2026-12-14) — 생성 그림 추정, 원본 1536×1024",
+   "notes": "[용도] 교안 · 인포그래픽에 넣을 아이콘 고르기.\n[칸] 41 방화헬멧 — 머리 보호 — 챙 모양 주의 · media/ref-icon/icon-41.jpg\n42 열화상카메라 — 연기 속 사람 · 열 찾기 · media/ref-icon/icon-42.jpg\n43 도끼 — 문 · 벽 파괴 진입 · media/ref-icon/icon-43.jpg\n44 유압 구조기 — 차량 절단 · 벌리기 · media/ref-icon/icon-44-b.jpg\n45 사다리 — 높은 곳 진입 · media/ref-icon/icon-45.jpg\n46 에어매트 — 추락 충격 완화(추정) · media/ref-icon/icon-46.jpg\n[출처] 사용자 제공 아이콘 모음 그림(2026-12-14) — 생성 그림 추정, 원본 1536×1024",
    "tr": "morph"
   },
   {
@@ -7066,7 +7066,7 @@
      "y": 276,
      "w": 280,
      "h": 280,
-     "src": "media/ref-icon/icon-25.jpg",
+     "src": "media/ref-icon/icon-25-b.jpg",
      "fit": "contain",
      "radius": 8,
      "step": 2,
