@@ -2493,6 +2493,18 @@
    "name": "축광식표지 평소·정전 비교 (사진풍)"
   },
   {
+   "src": "media/scba-sign-day.jpg",
+   "name": "축광식표지 — 평소(불 켜짐)"
+  },
+  {
+   "src": "media/scba-sign-dark.jpg",
+   "name": "축광식표지 — 정전 · 연기 속"
+  },
+  {
+   "src": "media/scba-sign-dark-close.jpg",
+   "name": "축광식표지 — 빛나는 표지 가까이"
+  },
+  {
    "src": "media/ref-icon/sheet.jpg",
    "name": "아이콘 모음 원본(50종, 사용자 제공 2026-12-14)"
   },
@@ -6923,6 +6935,18 @@
   {
    "src": "media/tongje-dial-veil.png",
    "name": "통제단 · 다이얼 어둡게 가림"
+  },
+  {
+   "src": "media/iso/ic-pump-n.png",
+   "name": "통제단 입체 아이콘 · 펌프차(새로 그린 판)"
+  },
+  {
+   "src": "media/iso/ic-horn-n.png",
+   "name": "통제단 입체 아이콘 · 확성기(새로 그린 판)"
+  },
+  {
+   "src": "media/iso/ic-amb-n.png",
+   "name": "통제단 입체 아이콘 · 구급지휘반(새로 그린 판)"
   }
  ]
 }

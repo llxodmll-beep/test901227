@@ -1279,3 +1279,8 @@ body.home .hm-gt.here { color: #fff; box-shadow: inset 3px 0 0 #F0863A; }
 @media (min-width: 861px) { body.home .hm-nav > .hm-gt { height: 38px; min-height: 38px; margin-top: 8px; font-size: 15px; } body.home .hm-g > .hm-row { height: 34px; min-height: 34px; flex: none; } }
 @media (max-width: 860px) { body.home .hm-gt { background: rgba(255, 255, 255, .06); } }
 @media (prefers-reduced-motion: reduce) { body.home .hm-gt .cv { transition: none; } }
+/* 교안 목록 찾기 — 고른 폴더 밖에도 있을 때 알리는 줄 (2026-12-28) */
+body.home #qMore { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 14px; font-size: 14.5px; color: #B0B0B0; } body.home #qMore[hidden] { display: none; } body.home #viewTitle:focus { outline: none; }
+@media (pointer: coarse) { body.home #qMore .btn, body.home .hm-empty .btn { min-height: 40px; } }
+/* 가로 한 줄(휴대전화 · 태블릿)에서는 강의 교안을 늘 펼친다 — 드론 · 문서의 첫 묶음과 같다 */
+@media (max-width: 860px) { body.home .hm-gt[data-grp="0"] { display: none; } body.home .hm-gt[data-grp="0"] + .hm-g[data-shut] { display: contents; } }

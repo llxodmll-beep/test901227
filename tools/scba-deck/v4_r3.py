@@ -197,7 +197,7 @@ def p7(s):
             y = G - (ab + 1) * P + 2 if ab >= 0 else G + 6 + (-ab - 1) * P
             t = round(f * 0.08, 2)
             el(s, f'bld-{k}{f}').update(x=x, y=y, w=w, h=FH, fill='#3A3B3E' if ab >= 0 else '#2D2F34', anim='rise', dur=0.5, delay=t)
-            if ab == -1: s['els'].append(T(f'r3-7u{k}', x, y + 1, w, 36, '지하', 24, INK, 600, lh=1.5, align='center', step=st, anim='fade', dur=0.4, delay=0.6, rd=0))
+            if ab == -1: s['els'].append(T(f'r3-7u{k}', x + w // 2 - 28, y + 1, 56, 36, '지하', 24, INK, 600, lh=1.5, align='center', step=st, anim='fade', dur=0.4, delay=0.6, rd=0))
             if ab >= 0:
                 n = 5 if k < 2 else 8; gap = w / n
                 s['els'] += [R(f'r3-7w{k}{f}{c}', round(x + gap * c + gap / 2 - 9), y + 10, 18, 18, 'rgba(232,164,92,0.85)' if (c * 3 + f * 2 + k) % 4 else '#55565A', step=st, anim='fade', dur=0.4, delay=round(0.55 + f * 0.07 + c * 0.03, 2)) for c in range(n)]
@@ -226,7 +226,143 @@ def p7(s):
     el(s, 's7-wk')['rk'] = 50; el(s, 's7-w')['rk'] = 51
     note(s, 7, '회색 막대를 건물로 — 층이 아래에서부터 쌓이고 창에 불이 켜짐. 땅 아래로 내려간 어두운 층 + 지하 바닥부터 옥상까지 재는 호박색 세로 선으로 「지하층 포함」을 보임(지하 2 · 1층은 설명용 예, 법령이 정한 지하층 수가 아님). 갖출 것과 활동지는 판에 담음. 문구 · 근거 · 클릭 4번 그대로')
 
-FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7}
+def p8(s):
+    # 7장의 건물을 그대로 이어받고(같은 층 높이 · 땅 높이) 창은 불을 끈다 → 호박색은 공기호흡기가 놓인 자리에만
+    drop(s, 'r3-8*', 'r3-7*', 's8-r4')                      # 창 · 「지하」는 7장과 같은 id(r3-7w · r3-7u) — 넘길 때 건물과 함께 움직인다
+    for e in s['els']: e.pop('ao', None)
+    G = 440; FH = 38; P = 42; X = [128, 552, 976, 1400]; W = 168; B = [2, 1, 1]; N = [7, 5, 3]
+    unit = '<span style="font-size:30px;font-weight:700;font-family:var(--font);letter-spacing:0">%s</span>'
+    el(s, 's8-gr').update(y=G, h=2, fill='rgba(236,233,226,0.45)')
+    add = s['els'].append
+    def scba(i, st, x, y, t, k=1.0):                          # 용기 모양: 몸통(s8-m..) + 밸브
+        el(s, i).update(x=x, y=round(y + 5 * k), w=round(15 * k), h=round(25 * k), shape='round', radius=round(5 * k), anim='drop', dur=0.5, delay=t)
+        s['els'].append(R('r3-8c' + i[4:], round(x + 4.5 * k), y, round(6 * k), round(4 * k), AMB, step=st, anim='drop', dur=0.5, delay=t))
+    for k in range(3):
+        st = k + 1; x = X[k]
+        for f in range(N[k]):
+            ab = f - B[k]; y = G - (ab + 1) * P + 2 if ab >= 0 else G + 6 + (-ab - 1) * P
+            el(s, f'bld-{k}{f}').update(x=x, y=y, w=W, h=FH, fill='#3A3B3E' if ab >= 0 else '#2D2F34', html='', anim='fade', dur=0.6)
+            put = ab == 0 if k < 2 else True                   # 공기호흡기를 두는 층
+            if ab >= 0 and not put:
+                s['els'] += [R(f'r3-7w{k}{f}{c}', round(x + 33.6 * c + 7.8), y + 10, 18, 18, '#55565A', anim='none') for c in range(5)]
+            if ab == -1: add(T(f'r3-7u{k}', x + (6 if k == 2 else W // 2 - 28), y + 1, 56, 36, '지하', 24, INK, 600, lh=1.5, align='center', anim='none', rd=0))
+            if put:
+                j = f if k == 2 else 0; t = 0.45 + 0.18 * (f if k == 2 else 0)
+                add(R(f'r3-8h{k}{f}', x, y, W, FH, 'rgba(232,164,92,0.20)', step=st, dur=0.5, delay=round(t - 0.25, 2)))
+                add(R(f'r3-8v{k}{f}', x + W + 12, y, 3, FH, AMB, step=st, anim='fade', dur=0.4, delay=round(t + 0.1, 2)))
+                for n in (0, 1):
+                    i = f's8-m{k}{n}' if k < 2 else f's8-m2{f}{n}'
+                    m = el(s, i); s['els'].remove(m); add(m)   # 자리 표시 위에 얹는다
+                    scba(i, st, x + 64 + n * 25, y + 4, round(t + n * 0.12, 2))
+    # 이산화탄소소화설비 장소: 문은 오른쪽, 용기는 문 바깥
+    x = X[3]
+    el(s, 'bld-30').update(x=x, y=314, w=W, h=124, color=INK, weight=600, anim='fade', dur=0.6, rd=0)
+    room = el(s, 'bld-30'); s['els'].remove(room)              # 맨 앞에 두어 차례 늦춤 없이 바로 나온다
+    s['els'][:0] = [room, R('r3-8d', x + W - 8, 362, 8, 76, INK, anim='fade', dur=0.6)]
+    scba('s8-m30', 4, x + W + 14, 378, 0.45, 2.0)
+    for k in range(4):
+        st = k + 1; x = X[k] + W + (32 if k < 3 else 64)
+        el(s, f's8-p{k}').update(x=x, y=254, w=200, h=40, fs=28, color=AMB, weight=700, anim='rise', dur=0.6, delay=0.65)
+        num = '1' if k == 3 else '2'
+        el(s, f's8-q{k}').update(x=x, y=300, w=220, h=132, html=(unit % '각 ' if k < 2 else '') + f'<span data-count="{num}">{num}</span>' + unit % ' 개 이상',
+                                 fs=130, lh=1, font=NUM, weight=400, ls=0.01, color=HEAD, count='odo', anim='rise', dur=0.6, delay=0.55)
+        el(s, f's8-a{k}').update(x=X[k], y=552 if k < 2 else 542, w=392, h=96, fs=52 if k < 2 else 34, lh=1.35, color=HEAD, anim='rise', dur=0.6, delay=0.35)
+        i = next(j for j, e in enumerate(s['els']) if e['id'] == f's8-l{k}')
+        s['els'][i:i] = [R(f'r3-8p{k}', X[k], 664, 392, 200, '#212225', step=st, dur=0.6, delay=0.5)]
+        el(s, f's8-l{k}').update(x=X[k] + 24, y=684, w=360, h=92, fs=30, lh=1.5, color=INK, weight=500, anim='rise', dur=0.6, delay=0.75)
+        el(s, f's8-c{k}').update(x=X[k] + 24, y=804, w=362, h=40, anim='rise', dur=0.6, delay=0.85)
+        for j, c in enumerate('apqlc'): el(s, f's8-{c}{k}')['rk'] = 10 * k + 10 + j
+    i = next(j for j, e in enumerate(s['els']) if e['id'] == 's8-ck')
+    s['els'][i:i] = [R('r3-8q', 128, 896, 1664, 88, '#212225', step=4, dur=0.7, delay=0.6), R('r3-8qb', 128, 896, 4, 88, AMB, step=4, anim='fade', dur=0.4, delay=0.6)]
+    el(s, 's8-ck').update(x=156, y=914, h=44, fs=30, color=AMB, weight=800, anim='rise', dur=0.6, delay=0.9, rk=60)
+    el(s, 's8-c').update(x=256, y=907, w=1520, h=66, rk=61)
+    note(s, 8, '7장의 건물을 그대로 이어받아(같은 층 · 땅 높이, 지하층 포함) 창의 불을 끄고, 공기호흡기가 놓이는 자리만 호박색으로 켬 — 로비 층 · 층마다 · CO₂ 설비 장소의 문 바깥. 수량을 큰 숫자로, 위치와 근거는 판에 담음. 「층마다」는 숫자 위로 옮김. 건물 · 층수는 설명용 그림. 근거 · 클릭 4번 그대로')
+
+def p9(s):
+    # 한 벽에서: 평소 → (클릭 2) 불이 나가고 표지만 빛남 → (클릭 3) 다시 켜짐. 그림의 번호 틀 1 · 2 · 3 이 오른쪽 세 칸과 짝
+    drop(s, 'r3-9*', 's9-r*', 'sgimg')
+    for e in s['els']: e.pop('ao', None)
+    X0, Y0, PW, PH = 128, 232, 491, 628; q = PH / 992
+    def pic(i, f, **kw): return dict(dict(id=i, type='image', x=X0, y=Y0, w=PW, h=PH, src=f'media/{f}.jpg', fit='cover', color=None, mask='none'), **kw)
+    def bar(i, **kw): return R(i, X0, Y0 + PH - 52, PW, 52, 'rgba(23,24,26,0.88)', **kw)
+    day = '불이 켜진 평소. 벽에 인명구조기구 표지가 있고 그 아래 공기호흡기 보관함, 보관함 옆에 사용방법 표지가 있다.'
+    cap = dict(x=X0, y=Y0 + PH - 45, w=PW, h=40, fs=26, align='center', lh=1.45)
+    c1, c2 = el(s, 's9-c1'), el(s, 's9-c2'); s['els'] = [e for e in s['els'] if e not in (c1, c2)]
+    c1.update(cap, color=INK, weight=600, anim='fade', delay=0.3, rk=5); c1.pop('step', None)
+    c2.update(cap, color=INK, weight=600, anim='fade', step=2, delay=0.3, dur=0.5, rk=24)
+    scene = [pic('sgimg', 'scba-sign-day', anim='fade', dur=0.6, alt=day), bar('r3-9b1', anim='fade', dur=0.6), c1,
+             pic('r3-9dk', 'scba-sign-dark', step=2, anim='fade', dur=0.35, delay=0.1, alt='같은 벽이 정전되고 연기가 찬 때. 표지 글자만 초록빛으로 빛난다.'), bar('r3-9b2', step=2, anim='fade', dur=0.35, delay=0.1), c2,
+             pic('r3-9on', 'scba-sign-day', step=3, anim='fade', dur=0.5, alt=day), bar('r3-9b3', step=3, anim='fade', dur=0.5),
+             dict(c1, id='r3-9c3', step=3, delay=0.1, dur=0.5, rd=0)]
+    # 그림 속 자리(원본 px): 보관함 · 표지 · 사용방법 표지
+    for k, (a, b, c, d) in enumerate(((157, 372, 509, 845), (128, 145, 685, 302), (534, 430, 698, 729))):
+        x, y = round(X0 + a * q) - 7, round(Y0 + b * q) - 7; w, h = round((c - a) * q) + 14, round((d - b) * q) + 14; st = k + 1
+        t = 0.2 if k != 1 else 0.9
+        scene += [R(f'r3-9f{k}', x, y, w, h, 'rgba(0,0,0,0)', stroke=AMB, sw=4, step=st, anim='fade', dur=0.4, delay=t),
+                  R(f'r3-9t{k}', x, y - (0 if k == 0 else 40), 40, 40, AMB, step=st, anim='fade', dur=0.4, delay=t),
+                  T(f'r3-9n{k}', x, y + (2 if k == 0 else -38), 40, 40, str(k + 1), 32, '#17181A', 400, font=NUM, lh=1.2, align='center', step=st, anim='fade', dur=0.4, delay=t, rd=0)]
+    X, W, H = 667, 1125, 196
+    for k in range(3):
+        y = 232 + k * 216; st = k + 1; t = 0.35 if k != 1 else 0.7
+        scene += [R(f'r3-9p{k}', X, y, W, H, '#212225', step=st, dur=0.6, delay=round(t - 0.15, 2)), R(f'r3-9e{k}', X, y, 4, H, AMB, step=st, anim='fade', dur=0.4, delay=round(t - 0.15, 2)),
+                  T(f'r3-9g{k}', X + 32, y + 28, 80, 140, str(k + 1), 130, AMB, 400, font=NUM, lh=1.05, step=st, anim='rise', dur=0.6, delay=t, rd=0)]
+        el(s, f's9-h{k}').update(x=X + 128, y=y + 22, w=980 if k != 1 else 624, h=56, color=HEAD, anim='rise', dur=0.6, delay=round(t + 0.05, 2), rk=20 + 10 * k)
+        el(s, f's9-s{k}').update(x=X + 128, y=y + 82, w=620, h=44, color=INK, anim='rise', dur=0.6, delay=round(t + 0.15, 2), rk=21 + 10 * k)
+        el(s, f's9-l{k}').update(x=X + 128, y=y + 136, w=400, h=40, align='left', html=f'NFPC 302 제4조 제{2 if k == 0 else 3}항', anim='rise', dur=0.6, delay=round(t + 0.25, 2), rk=22 + 10 * k)
+    scene.append(pic('r3-9z', 'scba-sign-dark-close', x=X + W - 24 - 340, y=232 + 216 + 26, w=340, h=144, step=2, anim='fade', dur=0.6, delay=1.0, alt='정전 때 초록빛으로 빛나는 인명구조기구 표지'))
+    scene += [R('r3-9q', 128, 896, 1664, 88, '#212225', step=3, dur=0.7, delay=0.6), R('r3-9qb', 128, 896, 4, 88, AMB, step=3, anim='fade', dur=0.4, delay=0.6)]
+    i = next(j for j, e in enumerate(s['els']) if e['id'] == 's9-h0'); s['els'][i:i] = scene
+    el(s, 's9-ck').update(x=156, y=914, h=44, fs=30, color=AMB, weight=800, anim='rise', dur=0.6, delay=0.9, rk=60)
+    el(s, 's9-c').update(x=256, y=907, w=1520, h=66, rk=61)
+    note(s, 9, '나란히 놓은 비교 그림을 한 벽의 장면으로 — 클릭 1 보관함에 번호 틀, 클릭 2 불이 나가고 표지만 빛남(빛나는 표지는 둘째 칸에 남음), 클릭 3 다시 켜지고 사용방법 표지에 번호 틀. 그림은 기존 설명도를 둘로 나눈 것(새로 그리지 않음). 근거는 「NFPC 302 제4조 제N항」으로 풀어 씀. 문구 · 클릭 3번 그대로')
+
+def p10(s):
+    chap(s, 10, 2, ['구성', '성능', '몇 분 쓸 수 있나'], X=(128, 340, 552))   # 면체(x 905~)에 닿지 않게 좁힘
+    note(s, 10, '6장과 같은 부 표지 틀(chap) — 큰 번호 2 · 네 토막 진행 줄 · 부제를 다룰 내용 세 칸으로. 문구 · 배경 영상 그대로')
+
+def p11(s):
+    # 제목 옆 네 칸(4 · 3 · 2 · 1 = 10)이 클릭마다 켜지고, 이름표 → 밑줄 → 이끎선 → 점 순서로 부품을 짚는다. 사진 · 번호 · 짚는 자리는 교재 그대로
+    drop(s, 'r3-11*', 's0219')
+    for e in s['els']: e.pop('ao', None)
+    E = {e['id']: e for e in s['els']}
+    C = ['#8CC4DE', '#D9A066', '#D98C8C', '#AFC98A']; NAME = ['면체 계통', '용기 계통', '압력 · 경보', '등지게']; CNT = [4, 3, 2, 1]
+    E['s0220'].update(y=48, h=40, rk=90)
+    tiles = []
+    for g in range(4):
+        x = 872 + g * 232; st = g + 1
+        tiles += [R(f'r3-11b{g}', x, 116, 224, 104, '#212225', anim='fade', dur=0.4),
+                     R(f'r3-11u{g}', x, 116, 224, 4, C[g], step=st, dur=0.5),
+                     T(f'r3-11n{g}', x + 18, 126, 60, 92, str(CNT[g]), 84, C[g], 400, font=NUM, lh=1.1, step=st, anim='rise', dur=0.5, delay=0.1, rd=0),
+                     T(f'r3-11g{g}', x + 72, 147, 150, 48, NAME[g], 28, HEAD, 700, ls=-0.02, anim='fade', dur=0.4, rk=10 + 20 * g)]
+    s['els'][:0] = tiles                                       # 맨 앞 — 차례 늦춤 없이 제목과 함께 나온다
+    # (이름표, 밑줄, 설명, 그림자 선, 선, 고리, 점) — 묶음별, 부품 하나씩 차례로
+    P = [[(8, 9, 10, 11, 12, 13, 14), (15, 16, 17, 18, 19, 20, 21), (1, 2, 3, 4, 5, 6, 7), (22, 23, 24)],
+         [(25, 26, 27, 28, 29, 30, 31), (39, 40, 41, 42, 43, 44, 45), (32, 33, 34, 35, 36, 37, 38)],
+         [(53, 54, 55, 56, 57, 58, 59), (46, 47, 48, 49, 50, 51, 52)], [(60, 61, 62, 63, 64, 65, 66)]]
+    if E['pk01']['x'] == 398:                                  # 왼쪽 · 오른쪽 여백을 다른 장과 같은 128 · 1792 로(한 번만)
+        for i in ('pk-stby', 'pk01', 'pk02', 'pk03', 'pk04', 'pk05', 'pk06', 'pk07'): E[i]['x'] = round(E[i]['x'] + 18, 1)
+        for i in ('pk08', 'pk10', 'pk15', 'pk17'): E[i]['x'] = 128
+        for i in ('pk09', 'pk16'): E[i].update(x=128, w=342)
+        for i in ('pk26', 'pk47', 'pk54', 'pk61'): E[i]['w'] = 342
+        E['pk23']['w'] = 200
+    import re as _re
+    for g, parts in enumerate(P):
+        for n, q in enumerate(parts):
+            t = 0.15 + 0.32 * n; e = [E[f'pk{i:02d}'] for i in q]; at = lambda d: round(t + d, 2)
+            m = _re.search('[①②③④⑤⑥⑦⑧⑨⑩]', e[0]['html']).group(0)
+            nm = _re.sub('<[^>]+>', '', e[0]['html']).replace(m, '').strip()
+            e[0].update(html=f'<span style="color:{C[g]}">{m}</span> {nm}', fs=32, weight=800, color=HEAD, ls=-0.02, anim='rise', dur=0.5, delay=at(0), rk=11 + 20 * g + 2 * n)
+            e[1].update(h=2, fill=C[g], op=1, anim='wipe', dur=0.35, delay=at(0.1))
+            e[2].update(fs=26, color=INK, anim='rise', dur=0.5, delay=at(0.15), rk=12 + 20 * g + 2 * n)
+            if len(e) > 3:
+                e[3].update(anim='wipe', dur=0.35, delay=at(0.4)); e[4].update(fill=C[g], h=3, anim='wipe', dur=0.35, delay=at(0.4))
+                e[5].update(anim='pop', dur=0.45, delay=at(0.7)); e[6].update(fill=C[g], anim='pop', dur=0.45, delay=at(0.7))
+    E['pk-stby'].update(anim='fade', dur=0.5, delay=0.75, stroke=C[0]); E['pk-aux'].update(anim='fade', dur=0.5, delay=1.1)
+    E['pk27'].update(html=f'고압 공기 충전 용기 — <span style="color:{HEAD};font-weight:800">산소 아님</span>')
+    E['pk48'].update(html=f'교재 예시 약 <span style="color:{HEAD};font-weight:800">55 bar</span>')
+    note(s, 11, '네 덩어리의 색 점을 숫자 네 칸(4 · 3 · 2 · 1 = 부품 열 개)으로 바꿔 클릭마다 켜지게 함 — "넷, 셋, 둘, 하나, 합쳐서 열 개"로 짚어 주면 좋음. 이름표 → 선 → 점 순서로 부품을 차례로 짚음. 면체 계통 선이 회색이던 것을 하늘색으로 바로잡음. 부품 사진 · 번호 · 짚는 자리 · 설명 · 55 bar · 클릭 4번 그대로')
+
+FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11}
 def main():
     d = json.load(open(V4, encoding='utf-8'))
     for a in sys.argv[1:]:

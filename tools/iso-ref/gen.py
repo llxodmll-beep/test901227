@@ -599,10 +599,10 @@ D.add(grid("k-act3", "07 동작 ③", "지휘관 동작 아홉 — 달리고, �
     "[그림] 초록 배경으로 받은 현장지휘관 아홉 컷의 배경을 지운 투명 조각(media/iso/fig-cmdr-*.webp, 높이 1,230~1,395px, tools/iso-ref/cmdract.py).\n[주의] 눈높이에서 본 그림이다 — 위에서 내려다본 07 · 08 장면 속에 같은 크기로 넣으면 각도가 어긋난다. 표지 · 설명 장에 크게 쓴다.\n[판단] 동작 이름은 그림과 파일 이름을 보고 붙인 것이다 — 규정의 용어가 아니다.\n[왼팔] 2026-12-26 사용자 요청으로 반대손 판을 더했다 — 좌우로 뒤집은 그림이 아니라 따로 받은 그림이라 패치 · 글자가 바르다.", fit="contain",
     tip="<b>가리키는 손</b><br>둘 다 화면 오른쪽을 가리킨다. 얼굴이 정면에 가까워야 하면 왼팔 판을 쓴다."))
 D.add(grid("k-icon", "07 조각 · 아이콘", "입체 아이콘 아홉 — 도식 장에 그대로 얹는다",
-    [(M + "s-ic06-e.png" if k == "06" else MM + "tongje-ic-%s.png" % k, nm, {}) for k, nm in [("01", "펌프차"), ("06", "구급차"), ("16", "상황판"), ("18", "지휘 천막"), ("21", "확성기"), ("23", "반사 조끼"), ("25", "현장지휘관"), ("26", "검정 천막"), ("27", "출입증")]], 5,
+    [({"01": M + "ic-pump-n.png", "06": M + "s-ic06-e.png", "21": M + "ic-horn-n.png"}.get(k, MM + "tongje-ic-%s.png" % k), nm, {}) for k, nm in [("01", "펌프차"), ("06", "구급차"), ("16", "상황판"), ("18", "지휘 천막"), ("21", "확성기"), ("23", "반사 조끼"), ("25", "현장지휘관"), ("26", "검정 천막"), ("27", "출입증")]], 5,
     "글자 대신 아이콘 하나 — 조직도 · 절차 도식의 칸 머리에 쓴다",
-    "[그림] 「긴급구조통제단」 교안에서 만든 입체 아이콘(media/tongje-ic-*.png, 320×320, 투명 배경).\n[확인 필요] 번호가 01~27 사이에서 비어 있다 — 보관함에는 이 아홉 개만 있다.\n[주의] 펌프차 앞 범퍼 · 확성기 몸통은 흰 부분이 뚫려 있어 색 바탕에 얹으면 바탕이 비친다 — 온전한 원본이 없어 흰 칸에서만 쓴다(차량은 42장 · 73장의 조각을 먼저 쓴다). 구급차는 지붕 · 보닛의 구멍을 메운 판(iso/s-ic06-e.png, tools/iso-ref/piecefix3.py)이다.", fit="contain",
-    tip="<b>쓰는 법</b><br>그림 보관함에서 「통제단 입체 아이콘」으로 찾는다. 320px 조각이라 작게, <b>흰 칸 위에만</b> 쓴다."))
+    "[그림] 「긴급구조통제단」 교안에서 만든 입체 아이콘(media/tongje-ic-*.png, 320×320, 투명 배경).\n[확인 필요] 번호가 01~27 사이에서 비어 있다 — 보관함에는 이 아홉 개만 있다.\n[새로 그림] 펌프차(iso/ic-pump-n.png) · 확성기(iso/ic-horn-n.png)는 흰 부분이 뚫려 있어 2026-12-28 에 같은 각도로 새로 그렸다(640px, 어두운 바탕에도 쓴다). 펌프차는 도색도 이 교안 기준(주황 · 체크 띠 · 119)으로 맞췄다. 지난 판: tongje-ic-01.png · tongje-ic-21.png.\n[구급차] 지금 판은 지붕 · 보닛의 구멍을 메운 판(iso/s-ic06-e.png, tools/iso-ref/piecefix3.py)이다.", fit="contain",
+    tip="<b>쓰는 법</b><br>그림 보관함에서 「통제단 입체 아이콘」으로 찾는다. 펌프차 · 확성기는 640px, 나머지는 <b>320px 라 작게</b> 쓴다."))
 D.add(grid("k-more", "07 조각 · 그 밖", "오려 두고 아직 안 쓴 열 컷 — 화재 5 · 다수사상자 5",
     [(M + k + ".jpg", nm, {}) for k, nm in [("s-k-more-c-cmdr-radio-h", "지휘관 무전"), ("c-house", "옆 건물"), ("s-k-more-c-pump-b-h", "펌프차 · 뒤"), ("s-k-more-c-stow-h", "장비 싣기"), ("s-k-more-c-tank-h", "물탱크차"),
      ("e-ambrow", "구급차 대열"), ("e-bus", "전도 버스"), ("e-kit", "구급 장비"), ("e-tarps", "분류 방수포"), ("e-walk", "걸어 나오는 경상자")]], 5,
@@ -725,6 +725,24 @@ g8("r-new6", "새 조각 ⑥", "새로 들어온 여덟 ⑥ — 전기차 화재
 g8("r-new7", "새 조각 ⑦", "새로 들어온 여덟 ⑦ — 가까운 지휘관, 훈련장, 추첨 건물", AP.NEW7, 4, "말할 내용은 가까운 얼굴로, 있는 자리는 층 배치로 보여 준다",
    "[들어온 날] 2026-12-28 — 「실기평가표 해설」이 지금 쓰는 판.\n[쓰는 법] 지휘관 가까이 두 컷은 허리 아래가 부드럽게 끝난다 — 화면 아래나 칸 아래에 붙여 쓴다. 세로 배경은 원본이 2000×2160 이라 화면 한쪽 절반을 채울 때 맞고, 여기서는 가운데만 잘라 보였다.\n[추첨 건물] 빌라 · 고시원은 「새 조각 ⑤」에 있어 이것으로 다섯 채가 모두 실렸다.\n[층 배치] 입체 모형 화면에서 멈춘 그림이고 방 이름표가 그림에 박혀 있다. 방 배치 · 자리 수가 실제 건물과 같은지는 이 교안에서 확인하지 않았다(확인 필요).\n[노래방 글자] 간판 글자는 추첨 건물을 알아보게 하려고 남긴 것이다 — 새로 그리는 장면에는 119 말고 글자를 넣지 않는다.", fit="contain")
 @D.add
+def r_tall(n, total):      # 2026-12-28 사용자 요청 — 세로 배경 넷
+    els = base(n, total, "08 세로 배경", "세로 배경 넷 — 화면 한쪽 절반을 그대로 채운다"); cw, g = 410, 20
+    for i, (s, nm, tx) in enumerate(AP.TALL):
+        x = 110 + i * (cw + g)
+        els += [D.S("cd", x, 232, cw, 630, WHITE, radius=18, stroke=LINE, sw=2, anim="rise"), D.I("im", x + 10, 242, cw - 20, 421, AP.t(s), fit="cover", radius=10, anim="zoom", dur=0.6),
+                D.T("nm", x + 10, 676, cw - 20, 52, nm, fs=34, color=NAVY, weight=800, align="center", valign="middle", lh=1.2), D.T("tx", x + 10, 736, cw - 20, 100, tx, fs=28, color=INK, align="center", lh=1.4)]
+    els += D.band("b", "그림 반, 글 반 — 가로 그림을 억지로 자르지 말고 세로 판을 쓴다", 1)
+    return D.slide("r-tall", els, D.light_bg(n), "[클릭 1] 결론.\n" + org([x[:2] for x in AP.TALL]) + "\n[크기] 원본은 네 장 모두 2000×2160 — 발표 화면(1920×1080)의 오른쪽이나 왼쪽 절반(960×1080 안팎)에 맞는다. 다섯째 세로 배경 「인원점검」(firstin-g-ex-safety.jpg)은 「새 조각 ⑦」에 있다.\n[쓰인 곳] 「실기평가표 해설」의 예시 답안 장(2026-12-28 기준 36 · 38 · 40 · 47쪽).\n[주의] 저녁 장면이라 낮 배경 장과 섞지 않는다.")
+@D.add
+def r_roomd(n, total):      # 2026-12-28 사용자 요청 — 어두운 바탕 실내 둘
+    els = base(n, total, "08 실내 · 어두운 바탕", "어두운 화면에는 어두운 바탕 판을 쓴다 — 평가실과 상황실")
+    for i, (s, nm) in enumerate(AP.ROOMD):
+        x = 110 + i * 860
+        els += [D.S("cd", x, 236, 840, 606, WHITE, radius=18, stroke=LINE, sw=2, anim="rise"), D.I("im", x + 10, 246, 820, 476, AP.t(s), fit="cover", radius=10, anim="zoom", dur=0.6),
+                D.T("nm", x + 10, 746, 820, 72, nm, fs=38, color=NAVY, weight=800, align="center", valign="middle", lh=1.2)]
+    els += D.band("b", "저녁 배경 교안에 밝은 판을 얹으면 네모가 떠 보인다 — 바탕색부터 맞춘다", 1)
+    return D.slide("r-roomd", els, D.light_bg(n), "[클릭 1] 결론.\n" + org([x[:2] for x in AP.ROOMD]) + "\n[크기] 평가실 3344×1882 · 상황실 3120×1810. 여기서는 평가실의 양옆 빈 바탕만 조금 덜어 보였다.\n[밝은 판] 평가실 firstin-g-evalroom3.jpg · 상황실 firstin-g-control3.jpg — 이 구획 앞쪽 「평가실」 · 「실내 배경」 장에 있다.\n[쓰인 곳] 「실기평가표 해설」(2026-12-28 기준 평가실 5 · 9 · 51 · 53 · 54쪽, 상황실 39쪽). 52쪽은 다른 평가실 판(firstin-g-evalroom3-nt.jpg)을 쓴다.\n[확인 필요] 상황실 화면 · 자리 배치는 그림으로 꾸민 것이라 실제 119종합상황실과 다를 수 있다.")
+@D.add
 def r_door(n, total):      # 2026-12-27 「실기평가표 해설」 29 · 35 · 43쪽에 새로 들어온 장면
     els = base(n, total, "08 문 개방 · 인계", "문 하나를 여는 장면 — 지키면 진입, 건너뛰면 폭발"); cw, ch, g = 553.3, 306, 20
     c = [("firstin-v-door3-c1.mp4", "문 옆에서 준비"), ("firstin-v-door3-c2.mp4", "조금 열고 쏘고 닫기"), ("firstin-v-door3-c3.mp4", "건너뛰면 — 폭발"), ("firstin-v-door3-c4.mp4", "RIT 가 끌어낸다")]
@@ -733,7 +751,7 @@ def r_door(n, total):      # 2026-12-27 「실기평가표 해설」 29 · 35 ·
     els += pic("g", 110 + cw + g, 232 + ch + g, cw, ch, AP.t("firstin-s-litter.webp"), "들것째 구급대에 인계", fit="contain") + pic("g", 110 + 2 * (cw + g), 232 + ch + g, cw, ch, AP.t("iso/s-late-tank-e.png"), "후착 물탱크차", fit="contain")
     els += D.band("b", "같은 방에서 지킨 결과와 건너뛴 결과를 나란히 보여 준다", 1)
     return D.slide("r-door", els, D.light_bg(n), T8 + " · ".join("%s = %s" % (b, a) for a, b in c) + " · 들것째 인계 = firstin-s-litter.webp · 후착 물탱크차 = iso/s-late-tank-e.png(원본 firstin-s-late-tank-d.png 의 네모난 그림자 끝을 풂).\n[만든 법] 현관문 단면은 입체로 새로 지었고(tools/firstin-deck/town/door3d.py) 불 · 연기 · 대원 조각을 얹어 영상으로 묶었다(cut/r30_door.py). 들것째 인계는 cut/r51_litter.py(원본 그림은 사용자 PC 의 Codex).\n[지난 판] 끌어내 들것에 옮기던 장면 firstin-s-drag.webp(2026-12-27 들것 인계로 바꿈).\n[쓰는 곳] 「실기평가표 해설」 29쪽(문 개방 지시) · 35쪽(후착대 대기) · 43쪽(구조 · 인계).\n[확인 필요] 문을 조금 열고 쏘고 닫는 순서는 가진 자료에 없어 교재 · 표준작전절차와 맞춰 본 뒤 쓴다.")
-D.add(grid("r-icon", "08 아이콘", "입체 아이콘 열둘 — 통제단 일곱 반 · 별 · 차량", [(a, b, {}) for a, b, _ in cells(AP.ICON)], 6, "조직도 칸 머리에 하나씩 — 반 이름을 읽기 전에 알아본다", org(AP.ICON) + "\n[그림] 「긴급구조통제단」 교안과 다수사상자 교안에서 만든 것.\n[주의] 구급지휘반 아이콘은 지붕 · 앞면의 흰 부분이 뚫려 있다 — 흰 칸 위에서만 쓴다.", fit="contain"))
+D.add(grid("r-icon", "08 아이콘", "입체 아이콘 열둘 — 통제단 일곱 반 · 별 · 차량", [(a, b, {}) for a, b, _ in cells(AP.ICON)], 6, "조직도 칸 머리에 하나씩 — 반 이름을 읽기 전에 알아본다", org(AP.ICON) + "\n[그림] 「긴급구조통제단」 교안과 다수사상자 교안에서 만든 것.\n[새로 그림] 구급지휘반 아이콘은 지붕 · 앞면이 뚫려 있어 2026-12-28 에 같은 모양으로 새로 그렸다(iso/ic-amb-n.png, 640px). 옆면 표시는 십자 대신 119 로 바꿨다. 지난 판: tongje-icp-icon-4.png.", fit="contain"))
 D.add(grid("r-menu", "08 메뉴 그림", "앱 메뉴 입체 그림 — 윗줄이 지금 판, 아랫줄이 처음 판", [("ts/art/mini-%s-r.webp" % k, nm, {}) for k, nm in AP.MENU] + [("ts/art/mini-%s-%s.webp" % (k, "b" if k in ("indoor", "note") else "a"), nm, {}) for k, nm in AP.MENU], 10,
     "색은 회색 · 흰색 · 주황 셋뿐 — 그래서 열 개가 한 세트로 보인다", "[그림] taestep/ts/art/mini-*-r.webp(지금 메뉴에 쓰는 판) · mini-*-a · -b.webp(처음 판). 돌아가는 판은 spin-*.webp(한 줄 그림 25칸)로 앱에서만 쓴다.", fit="contain"))
 

@@ -15,7 +15,7 @@
  "footer": "실기평가표 해설",
  "folder": "I.C.T.C 교육안",
  "created": "2026-12-24T00:00:00.000Z",
- "modified": "2026-12-28T01:37:29.000Z",
+ "modified": "2026-12-28T01:59:22.000Z",
  "slides": [
   {
    "id": "opening",
@@ -51089,7 +51089,7 @@
      "delay": 0.9,
      "step": 3,
      "exit": 4,
-     "rd": "t"
+     "rd": 0
     },
     {
      "id": "s2171",
@@ -51174,7 +51174,8 @@
      "step": 3,
      "exit": 5,
      "dur": 0.7,
-     "delay": 0.6
+     "delay": 0.6,
+     "rdx": 4
     },
     {
      "id": "s2175",
@@ -51565,7 +51566,8 @@
      "step": 4,
      "exit": 5,
      "delay": 1.1,
-     "link": "slide:sc-risk-b"
+     "link": "slide:sc-risk-b",
+     "rk": 800
     },
     {
      "id": "t2193",
@@ -51586,7 +51588,8 @@
      "step": 4,
      "exit": 5,
      "delay": 1.1,
-     "link": "slide:sc-risk-b"
+     "link": "slide:sc-risk-b",
+     "rk": 801
     },
     {
      "id": "i2194",
@@ -51648,7 +51651,8 @@
      "step": 4,
      "exit": 5,
      "delay": 1.55,
-     "link": "slide:sc-risk-b"
+     "link": "slide:sc-risk-b",
+     "rk": 802
     },
     {
      "id": "i2197",
@@ -51710,7 +51714,8 @@
      "step": 4,
      "exit": 5,
      "delay": 1.9,
-     "link": "slide:sc-risk-b"
+     "link": "slide:sc-risk-b",
+     "rk": 803
     },
     {
      "id": "i2200",
@@ -51772,7 +51777,8 @@
      "step": 4,
      "exit": 5,
      "delay": 2.25,
-     "link": "slide:sc-risk-b"
+     "link": "slide:sc-risk-b",
+     "rk": 804
     },
     {
      "id": "s2203",
@@ -51833,7 +51839,8 @@
      "step": 4,
      "exit": 5,
      "delay": 1.95,
-     "link": "slide:sc-risk-b"
+     "link": "slide:sc-risk-b",
+     "rk": 805
     },
     {
      "id": "t2206",
@@ -51853,7 +51860,8 @@
      "step": 4,
      "exit": 5,
      "delay": 2.0,
-     "link": "slide:sc-risk-b"
+     "link": "slide:sc-risk-b",
+     "rk": 806
     },
     {
      "id": "s2207",
@@ -51914,7 +51922,8 @@
      "step": 4,
      "exit": 5,
      "delay": 2.25,
-     "link": "slide:sc-risk-b"
+     "link": "slide:sc-risk-b",
+     "rk": 807
     },
     {
      "id": "t2210",
@@ -51934,7 +51943,8 @@
      "step": 4,
      "exit": 5,
      "delay": 2.3,
-     "link": "slide:sc-risk-b"
+     "link": "slide:sc-risk-b",
+     "rk": 808
     },
     {
      "id": "t2211",
@@ -51989,7 +51999,8 @@
      "ls": -0.04,
      "delay": 1.8,
      "step": 4,
-     "exit": 5
+     "exit": 5,
+     "rk": 850
     },
     {
      "id": "s2213",
@@ -56452,7 +56463,8 @@
      "ao": [
       985,
       376
-     ]
+     ],
+     "rd": "t"
     },
     {
      "id": "i2610",

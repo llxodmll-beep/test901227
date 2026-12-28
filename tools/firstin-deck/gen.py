@@ -738,8 +738,8 @@ def otag(x, y, *a, **k):
 def dilemma(n):
     """39쪽 돌발 딜레마(2026-12-26 사용자 요청 "낙하물 있을때 옆에 전기차 열폭주 … 딜레마 상황"): n = 전기차가 터지는 클릭, n+1 = 두 갈래 선택(30초), n+2 = 명령과 함께 판단 예시.
     그림은 cut/r20_ev.py. 선택지의 근거는 현장지휘론 p.302(대원 위험도 판단) — 판단 예시는 강사용 예시이지 정답이 아니다"""
-    q = dict(step=n + 1, exit=n + 2); e = [oimg('s-evfire.webp', 678.75, 387.8, 294, 325.9, step=n, anim='fade', dur=.35, sfx='drum', sfxVol=.6)] + otag(790, 640, '전기차 열폭주', RED_, side='l', step=n, delay=.5, exit=n + 1)
-    e += lens('s-lens-ev.webp', 960, 40, 470, 395, 'B방면 골목 — 전기차 열폭주', col='#FF5A4A', step=n, delay=.5, exit=n + 2)
+    q = dict(step=n + 1, exit=n + 2); e = [oimg('s-evfire.webp', 678.75, 387.8, 294, 325.9, step=n, anim='fade', dur=.35, sfx='drum', sfxVol=.6)] + [dict(z, rd=0) if z['type'] == 'text' else z for z in otag(790, 640, '전기차 열폭주', RED_, side='l', step=n, delay=.5, exit=n + 1)]      # 휴대폰 세로 읽기: 확대 그림 이름표에 같은 말이 있어 뺌(2026-12-28)
+    e += [dict(z, rdx=n + 1) if z['type'] == 'text' else z for z in lens('s-lens-ev.webp', 960, 40, 470, 395, 'B방면 골목 — 전기차 열폭주', col='#FF5A4A', step=n, delay=.5, exit=n + 2)]      # 세로 읽기: 다음 클릭의 질문 앞에 되풀이되지 않게
     e += [S(0, 500, 1456, 580, 'rgba(8,13,28,.86)', shape='rect', radius=0, anim='fade', dur=.5, **q), S(0, 500, 1456, 5, OR, shape='rect', radius=0, anim='wipe', dur=.7, **q),
           T(48, 522, 1180, 56, '지금 뿌릴 수 있는 물줄기는 <span style="color:#FF9A4D">하나</span>, 어디부터?', 42, '#FFFFFF', 800, lh=1.25, ls=-0.04, anim='mask', delay=.2, **q)]
     # 2026-12-27 사용자 요청: 글을 줄이고 미니어처로 — 위 = 고르면 벌어지는 장면, 아래 = 얻는 것 · 감수할 것(그림 + 낱말). 바탕 · 작은 그림은 cut/r43_choice.py
@@ -756,7 +756,9 @@ def dilemma(n):
             e += [S(X_, 886, 260, 122, 'rgba(255,255,255,.07)', shape='round', radius=10, anim='fade', **w_(.7 + m * .3)), img('s-ch-%s%d.webp' % (lo, m + 1 + (m == 1)), X_ + 8, 894, 106, 106, anim='pop', **w_(.8 + m * .3)),
                   T(X_ + 124, 892, 134, 32, hd, 24, hc, 800, lh=1.3, anim='fade', **w_(.85 + m * .3)), T(X_ + 124, 924, 136, 78, tx, 27, '#FFFFFF', 800, lh=1.36, ls=-0.05, anim='fade', **w_(.9 + m * .3))]
         for q_ in e[g:]: q_['link'] = 'slide:sc-risk-%s' % lo
-    e += [dict(T(900, 532, 526, 44, '상자를 누르면 결과가 펼쳐진다', 28, '#FFD2A8', 700, 'right', lh=1.4, ls=-0.03, anim='fade', delay=1.9, **q), rk=900), dict(id='dil-cd', type='widget', kind='countdown', x=1236, y=640, w=196, h=196, sec=30, unit='초', look='dark', step=q['step'], exit=q['exit'], anim='fade', delay=1.6), T(1226, 850, 216, 130, '하나를 고르고<br>이유를 말한다', 29, '#FFFFFF', 800, 'center', lh=1.42, ls=-0.04, anim='fade', delay=1.8, **q)]
+        if k == 'B':      # 세로 읽기: 제목 → ① ② ③ → 얻는 것 → 감수할 것 차례로(칸이 여섯이라 그대로 두면 ③ 이 얻는 것 뒤로 간다, 2026-12-28)
+            for i_, q_ in enumerate([z for z in e[g:] if z['type'] == 'text' or z.get('html') == 'B']): q_['rk'] = 800 + i_
+    e += [dict(T(900, 532, 526, 44, '상자를 누르면 결과가 펼쳐진다', 28, '#FFD2A8', 700, 'right', lh=1.4, ls=-0.03, anim='fade', delay=1.9, **q), rk=900), dict(id='dil-cd', type='widget', kind='countdown', x=1236, y=640, w=196, h=196, sec=30, unit='초', look='dark', step=q['step'], exit=q['exit'], anim='fade', delay=1.6), dict(T(1226, 850, 216, 130, '하나를 고르고<br>이유를 말한다', 29, '#FFFFFF', 800, 'center', lh=1.42, ls=-0.04, anim='fade', delay=1.8, **q), rk=850)]
     z = dict(step=n + 2); X = 24
     e += [S(X, 40, 900, 74, 'rgba(8,13,28,.92)', shape='round', radius=10, anim='wipe', dur=.6, delay=1.4, **z), S(X, 40, 150, 74, OR, '판단 예시', 28, '#FFFFFF', shape='round', radius=10, anim='fade', delay=1.5, **z),
           T(X + 170, 56, 720, 44, '구조는 계속 · 의료소는 옮기고 · 물은 더 부른다', 32, '#FFFFFF', 800, lh=1.35, ls=-0.04, anim='mask', delay=1.8, **z)]
@@ -1015,7 +1017,7 @@ def _plates_move(shot, n):
                 + [splate('entry', 2), scar(step=2, exit=3)] + late(step=2, lad=True, anim='none') + spot('entry', **o2) + rr + [oimg('s-roofman2.png', 1202, 62, 102, 142, **o2), monitor(1085, 1012, live=True, **o2), watch(1196, 1076, **o2)]
                 + otag(1232, 985, '현장지휘관 — 드론 화면 확인', OR, side='r', exit=1)
                 + otag(1478, 560, '비상탈출로', TEAL, side='r', step=2, delay=8.0, exit=3) + otag(1252, 766, 'RIT — 구조대원 2명', RED_, side='l', step=2, delay=11.2, exit=3)
-                + lens('s-lens-ladder.jpg', 1150, 36, 280, 330, '복식사다리', to=pp(1487 / 19.2, 470 / 10.8), step=2, delay=8.4, exit=3)
+                + [dict(e, rd='t') if e.get('type') == 'text' else e for e in lens('s-lens-ladder.jpg', 1150, 36, 280, 330, '복식사다리', to=pp(1487 / 19.2, 470 / 10.8), step=2, delay=8.4, exit=3)]      # 핵심 단어에도 같은 말이 있어 휴대폰 세로 읽기에서 두 번 나오지 않게(2026-12-28)
                 + [dict(splate('cutz2', 3), src='media/firstin-g-cutz2-n-h-c3.jpg')] + zfire(230, step=3, delay=.6) + [e1, e2, e3, e4] + ztag(1500, 510, '긴급탈출 — 계단으로 철수', RED_, side='r', step=3, delay=.8)
                 + [out3, scar(step=3, delay=T3, anim='fade', dur=1.2)] + late(step=3, lad=True, hose='r', delay=T3, anim='fade', dur=.6) + spot('resc2', step=3, delay=T3, dur=1.0) + [S(cx - 130, cy - 44, 260, 88, 'rgba(47,180,194,.24)', shape='ellipse', radius=44, stroke='#2FB4C2', sw=5, anim='pop', step=3, delay=round(T3 + .6, 2))]
                 + [strip(n_, 136, (990 + i_ * 14, 736), t_, step=3, delay=round(T3 + .25 + i_ * .12, 2), walkT=.24) for i_, (n_, t_) in enumerate((('en12-d', (944, 786)), ('en12-d', (1000, 806)), ('re12-d', (1050, 788)), ('re12-d', (1102, 804))))]      # 빠져나온 4명이 원 안에 모인다
