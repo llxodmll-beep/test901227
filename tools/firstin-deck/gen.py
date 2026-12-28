@@ -2319,6 +2319,7 @@ def _light(o):
         for v in o: _light(v)
 _light(deck['slides'])
 import sys; sys.path.insert(0, os.path.join(ROOT, 'tools', 'cmdr-blue')); import blue as _blue; _blue.apply(deck['slides'])      # 지휘관 헬멧은 어느 쪽에서나 파랑(2026-12-28 사용자 지시 「위에 색상으로 통일」) — 위의 청록 이름도 여기서 파란 판으로 바뀐다
+for _a, _b in json.load(open(os.path.join(ROOT, 'tools', 'firstin-deck', 'cut', 'lite.json'))).items(): deck['slides'] = json.loads(json.dumps(deck['slides'], ensure_ascii=False).replace('"media/%s"' % _a, '"media/%s"' % _b))      # 같은 그림의 가벼운 판(2026-12-28 사용자 요청 「41쪽 첫 장면 용량도 줄여줘」, cut/r56_lite.py)
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 tot = 0
 for s in SL:
