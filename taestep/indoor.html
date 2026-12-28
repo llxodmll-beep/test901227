@@ -183,7 +183,7 @@ html.field .toast{bottom:auto;top:14px;transform:translateX(-50%) translateY(-20
 html.field .legend{display:none}
 #bBackup .bk{display:inline-block;margin-left:6px;min-width:22px;padding:0 6px;border-radius:99px;background:var(--bad);color:#fff;font-size:12px;line-height:20px;text-align:center}
 #bBackup .bk[hidden]{display:none}
-#dlgReport{width:min(680px,94vw)} #dlgReport .kv.rp{grid-template-columns:96px 1fr} #dlgReport textarea{min-height:52px}
+#dlgReport{width:min(680px,94vw)} #dlgReport .kv.rp{grid-template-columns:96px 1fr} #dlgReport textarea{min-height:52px} #dlgReport .rp-end{position:sticky;bottom:-18px;z-index:2;justify-content:flex-end;margin:14px -18px -18px;padding:12px 18px;background:var(--bg2);border-top:1px solid var(--line)}
 @media (max-width:640px){ #dlgReport .kv.rp{grid-template-columns:1fr} }
 .fstat{display:none;flex-wrap:wrap;gap:6px 8px;align-items:center}
 html.field .fstat{display:flex}
@@ -443,29 +443,31 @@ html body .bar .grp>:is(.seg,.floors) button{white-space:nowrap}
     <button class="btn" id="bAddFloor">+ 층 추가</button>
     <button class="btn pri" id="bCloseFloor">닫기</button>
   </div>
-  <p class="note">층마다 도면을 넣으세요. 사진·스캔 그림과 <b>PDF</b> 모두 됩니다(손으로 그린 약도 사진도 됨). 넣은 뒤 위쪽 「도면 → 축척 맞추기」로 길이를 아는 두 점을 찍으면 거리가 저절로 계산됩니다. 「도면 가로 실제 길이」를 알면 직접 넣어도 됩니다.</p>
+  <details class="pf"><summary>도면 넣는 법</summary><div class="pf-in"><p class="note" style="margin:0">층마다 도면을 넣으세요. 사진·스캔 그림과 <b>PDF</b> 모두 됩니다(손으로 그린 약도 사진도 됨). 넣은 뒤 위쪽 「도면 → 축척 맞추기」로 길이를 아는 두 점을 찍으면 거리가 저절로 계산됩니다. 「도면 가로 실제 길이」를 알면 직접 넣어도 됩니다.</p></div></details>
   <input type="file" id="fPlan" accept="image/*,application/pdf,.pdf" hidden>
 </dialog>
 
 <dialog id="dlgReport">
   <h3>결과보고서 만들기 (한글 hwpx)</h3>
   <p class="note" style="margin:0 0 12px">실증 기록(층별 비교 · 지도 그림 · 지점별 기록)은 자동으로 들어갑니다. 아래 칸은 기록에 없는 내용이라 직접 적습니다. <b>비워 두면 보고서에 「확인 필요」로 표시</b>됩니다. 파일은 이 기기에서 만들어지고 인터넷으로 보내지 않습니다.</p>
-  <div class="kv rp">
+  <details class="pf" data-rg><summary>보고 정보<small></small></summary><div class="pf-in"><div class="kv rp">
     <label for="rDept">부서</label><input id="rDept" data-r="dept" placeholder="예: 지휘역량강화센터 지휘역량팀">
     <label for="rDate">보고일</label><input id="rDate" data-r="date" placeholder="예: 2027. 1. 7.(목)">
     <label for="rBasis">관련근거</label><input id="rBasis" data-r="basis" placeholder="예: 실내 드론 운용방안 연구를 위한 실증 계획 보고(2026. 12. 4.)">
+  </div></div></details>
+  <details class="pf" data-rg><summary>실증 내용<small></small></summary><div class="pf-in"><div class="kv rp">
     <label for="rWhen">실증 일시</label><input id="rWhen" data-r="when" placeholder="예: 2027. 1. 6.(수) 10:00~12:00">
     <label for="rWhere">장소</label><input id="rWhere" data-r="where" placeholder="예: ○○캠퍼스 ○○동 1~3층">
     <label for="rWho">참여 인원</label><input id="rWho" data-r="who" placeholder="예: 지휘역량팀 ○명, 업체 ○명">
     <label for="rGear">기체 · 장비</label><input id="rGear" data-r="gear" placeholder="예: ○○ 기체, LTE 통신 동글">
     <label for="rNote">특이사항</label><textarea id="rNote" data-r="note" placeholder="기상 · 신호 · 안전 등(없으면 비워 둠)"></textarea>
-  </div>
+  </div></div></details>
   <div class="row" style="margin-top:12px;flex-wrap:wrap;gap:14px">
     <label class="note"><input type="checkbox" id="rPics" checked> 층별 지도 그림 넣기</label>
     <label class="note"><input type="checkbox" id="rList" checked> 붙임: 지점별 측정 기록</label>
   </div>
   <p class="note" id="rWarn" style="margin:10px 0 0;color:var(--warn)"></p>
-  <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" id="bRepNo">닫기</button><button class="btn pri" id="bRepOk">한글 파일 만들기</button></div>
+  <div class="row rp-end"><button class="btn" id="bRepNo">닫기</button><button class="btn pri" id="bRepOk">한글 파일 만들기</button></div>
 </dialog>
 
 <dialog id="dlgScale">
@@ -1482,9 +1484,11 @@ $('#bReport').onclick = () => {
   if (!P.points.length) { toast('기록된 지점이 없습니다'); return; }
   const r = P.report || {}; RP_KEYS.forEach(k => { $(`[data-r="${k}"]`).value = r[k] || ''; });
   if (!r.date) $('#rDate').value = todayStr();
-  rpWarn(); $('#dlgReport').showModal();
+  rpWarn(); rpFold(true); $('#dlgReport').showModal();
 };
-$('#dlgReport').addEventListener('input', e => { const k = e.target.dataset.r; if (!k) return; P.report = P.report || {}; P.report[k] = e.target.value; save(); });
+$('#dlgReport').addEventListener('input', e => { const k = e.target.dataset.r; if (!k) return; P.report = P.report || {}; P.report[k] = e.target.value; save(); rpFold(); });
+/* 보고서 묶음: 제목 옆에 채운 칸 수, 열 때는 빈 칸이 있는 묶음만 펼친다 */
+function rpFold(open){document.querySelectorAll('#dlgReport [data-rg]').forEach(d=>{const f=[...d.querySelectorAll('[data-r]')],n=f.filter(x=>x.value.trim()).length;d.querySelector('small').textContent=n===f.length?'모두 채움':`${f.length}칸 중 ${n}칸 채움`;if(open)d.open=n<f.length})}
 $('#bRepNo').onclick = () => $('#dlgReport').close();
 $('#bRepOk').onclick = async () => {
   const b = $('#bRepOk'); b.disabled = true; b.textContent = '만드는 중…';

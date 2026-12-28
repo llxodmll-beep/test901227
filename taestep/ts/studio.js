@@ -502,9 +502,10 @@
   }
 
   /* ---------- 개요로 장 만들기 ---------- */
+  let ckOpen = null; // 디자인 점검에서 펼쳐 둔 장(고친 뒤 다시 열 때 그대로)
   function outlineModal() {
     const sh = modal(`<h3>개요로 장 만들기</h3><p class="muted">한글 · 워드 · 메모장에서 쓴 개요를 붙여넣으세요. 항목의 모양을 보고 장 유형을 고릅니다.</p>
-      <p class="muted small"><b># 제목</b> 표지(둘째부터는 장 구분) · <b>## 장 제목</b> 한 장 · <b>- 항목</b> ("- 제목: 설명") · <b>&gt; 노트</b> · <b>| 가 | 나 |</b> 표</p>
+      <details class="pf"><summary>쓰는 법<small># 표지 · ## 장 · - 항목</small></summary><div class="pf-in"><p class="muted small"><b># 제목</b> 표지(둘째부터는 장 구분) · <b>## 장 제목</b> 한 장 · <b>- 항목</b> ("- 제목: 설명") · <b>&gt; 노트</b> · <b>| 가 | 나 |</b> 표</p></div></details>
       <textarea id="olText" rows="14" class="mono-ta" placeholder="${E(TSOutline.SAMPLE)}"></textarea><p id="olSum" class="muted small">&nbsp;</p>
       <label class="chk"><input type="radio" name="olMode" value="add" checked> 지금 장 뒤에 추가</label><label class="chk"><input type="radio" name="olMode" value="all"> 교안 전체를 이것으로 바꾸기 <small class="muted">(지금 교안은 보관함에 30일 남습니다)</small></label>
       <div class="row end"><button class="btn ghost" id="olSample">예시 넣기</button><button class="btn ghost" id="mClose">취소</button><button class="btn pri" id="mOk">만들기</button></div>`, 'wide');
@@ -555,20 +556,20 @@
     try { issues = await TSCheck.run(deck, t => toast(t, false, 60000)); } catch (e) { console.error(e); toast('점검하지 못했습니다: ' + (e.message || e), true); return; }
     $('toast').hidden = true; rail(); const fixable = issues.filter(x => x.fix).length; const by = {}; issues.forEach((x, n) => { (by[x.slide] = by[x.slide] || []).push(Object.assign({ n }, x)); });
     const sh = modal(`<h3>디자인 점검</h3><p>${issues.length ? `<b>${Object.keys(by).length}장</b>에서 <b>${issues.length}건</b>을 찾았습니다. 이 가운데 <b>${fixable}건</b>은 자동으로 고칠 수 있습니다.` : '찾은 문제가 없습니다. 글자 넘침 · 사진 위 글자 대비 · 작은 글자 · 여백을 모두 살폈습니다.'}</p>
-      <div class="clist">${Object.keys(by).map(i => `<div class="cgroup"><button class="chead" data-go="${i}"><b>${+i + 1}장</b><span>${E(String(deck.slides[i].title || (TS.LAYOUTS[deck.slides[i].layout] || {}).name || '').replace(/\*/g, '').replace(/\n/g, ' ').slice(0, 40))}</span><small>보러 가기</small></button>${by[i].map(x => `<div class="crow"><b class="k-${x.kind === '넘침' ? 'o' : x.kind === '대비' ? 'c' : x.kind === '작은 글자' ? 's' : 'm'}">${x.kind}</b><span>${E(x.msg)}</span>${x.fix ? `<button class="tb" data-fix="${x.n}">고치기</button>` : '<small>직접 고쳐야 함</small>'}</div>`).join('')}</div>`).join('')}</div>
+      <div class="clist">${Object.keys(by).map((i, n0) => `<details class="pf cgroup" data-ck="${i}"${(ckOpen ? ckOpen.has(i) : n0 < 1 || Object.keys(by).length < 4) ? ' open' : ''}><summary><b>${+i + 1}장</b><span>${E(String(deck.slides[i].title || (TS.LAYOUTS[deck.slides[i].layout] || {}).name || '').replace(/\*/g, '').replace(/\n/g, ' ').slice(0, 40))}</span><small>${by[i].length}건</small></summary><div class="crow"><span></span><button class="tb" data-go="${i}">이 장 보러 가기</button></div>${by[i].map(x => `<div class="crow"><b class="k-${x.kind === '넘침' ? 'o' : x.kind === '대비' ? 'c' : x.kind === '작은 글자' ? 's' : 'm'}">${x.kind}</b><span>${E(x.msg)}</span>${x.fix ? `<button class="tb" data-fix="${x.n}">고치기</button>` : '<small>직접 고쳐야 함</small>'}</div>`).join('')}</details>`).join('')}</div>
       <div class="row end"><button class="btn ghost" id="mClose">닫기</button><button class="btn ghost" id="cAgain">다시 점검</button>${fixable ? `<button class="btn pri" id="cAll">한 번에 고치기 (${fixable}건)</button>` : ''}</div>`, 'wide');
-    sh.querySelector('#mClose').onclick = closeModal; sh.querySelector('#cAgain').onclick = designCheck;
+    sh.querySelector('#mClose').onclick = closeModal; sh.querySelector('#cAgain').onclick = () => { keepOpen(); designCheck(); }; const keepOpen = () => { ckOpen = new Set([...sh.querySelectorAll('[data-ck][open]')].map(x => x.dataset.ck)); };
     const done = n => { changed(true); snapshot(); panel(); toast(`${n}건을 고쳤습니다 — [되돌리기] 로 되돌릴 수 있습니다`, false, 5000); designCheck(); };
     /* 한 번에 고치기: 하나를 고치면 다른 것의 조건이 바뀔 수 있어(배경을 덮으면 글자색이 다시 안 맞는 식), 고치고 다시 재는 것을 몇 번 되풀이한다 */
     const all = sh.querySelector('#cAll'); if (all) all.onclick = async () => { all.disabled = true; let n = 0; for (let round = 0; round < 4; round++) { const f = issues.filter(x => x.fix); if (!f.length) break; f.forEach(x => x.fix()); n += f.length; if (round < 3) issues = await TSCheck.run(deck, t => toast(t, false, 60000)); } done(n); };
-    sh.querySelector('.clist').onclick = e => { const g = e.target.closest('[data-go]'); if (g) { closeModal(); select(+g.dataset.go); return; } const b = e.target.closest('[data-fix]'); if (b) { issues[+b.dataset.fix].fix(); done(1); } };
+    sh.querySelector('.clist').onclick = e => { const g = e.target.closest('[data-go]'); if (g) { closeModal(); select(+g.dataset.go); return; } const b = e.target.closest('[data-fix]'); if (b) { keepOpen(); issues[+b.dataset.fix].fix(); done(1); } };
   }
-  $('tCheck').onclick = designCheck; $('tOutline').onclick = outlineModal; $('tFind').onclick = () => findModal(false);
+  $('tCheck').onclick = () => { ckOpen = null; designCheck(); }; $('tOutline').onclick = outlineModal; $('tFind').onclick = () => findModal(false);
 
   /* ---------- 도움말 (단축키) ---------- */
   function help() {
     const rows = [['저장 · PDF 인쇄 · 도움말', 'Ctrl+S · Ctrl+P · F1'], ['발표 (지금 장부터)', 'F5'], ['새 장 · 장 복제 · 장 지우기', 'Ctrl+M · Ctrl+Shift+D · Ctrl+Delete'], ['장 이동', 'PageUp · PageDown'], ['요소 고르기', '클릭 · Shift+클릭 · 빈 곳에서 끌기 · Tab · Ctrl+A · Esc 해제'], ['요소 옮기기', '끌기 · 화살표 10 · Ctrl+화살표 1 · Shift+화살표 50'], ['끌 때', 'Shift 한 방향 · Ctrl 복제 · Alt 자석 끄기'], ['크기 · 회전', '테두리 점(Shift 비율 유지) · 위쪽 둥근 점(Shift 15도씩)'], ['복제 · 지우기', 'Ctrl+D · Delete'], ['복사 · 잘라내기 · 붙여넣기', 'Ctrl+C · Ctrl+X · Ctrl+V (다른 교안 탭에도)'], ['서식 복사 · 붙여넣기', 'Ctrl+Shift+C · Ctrl+Shift+V'], ['앞으로 · 뒤로 / 맨 앞 · 맨 뒤', 'Ctrl+] · Ctrl+[ / Ctrl+Shift+] · Ctrl+Shift+['], ['묶기 · 풀기', 'Ctrl+G · Ctrl+Shift+G'], ['글 고치기 시작 · 끝', '더블클릭 · Enter · F2 / Esc'], ['글 서식', 'Ctrl+B · Ctrl+I · Ctrl+U'], ['표', '칸 더블클릭 · Tab 다음 칸 · 엑셀/한글 표 Ctrl+V'], ['그림', 'Ctrl+V · 화면에 끌어다 놓기 · 더블클릭 자르기(휠 확대)'], ['되돌리기 · 다시 실행', 'Ctrl+Z · Ctrl+Y'], ['찾기 · 바꾸기', 'Ctrl+F · Ctrl+H'], ['터치(휴대폰 · 태블릿)', '한 번 톡 고르기 · 끌어 옮기기 · 두 번 톡 글 고치기 · 장 순서는 ↑ ↓']];
-    const sh = modal(`<h3>단축키 (PowerPoint 와 같은 배치)</h3><table class="keys">${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table><div class="row end"><button class="btn pri" id="mClose">닫기</button></div>`, 'wide');
+    const sh = modal(`<h3>단축키 (PowerPoint 와 같은 배치)</h3>${[['저장 · 발표 · 되돌리기', [0, 1, 17, 18]], ['장', [2, 3]], ['요소 고르기 · 옮기기', [4, 5, 6, 7, 8, 9, 10, 11, 12]], ['글 · 표 · 그림', [13, 14, 15, 16]], ['휴대폰 · 태블릿', [19]]].map((g, n) => `<details class="pf"${n < 2 || innerWidth >= 900 && innerHeight >= 900 ? ' open' : ''}><summary>${g[0]}<small>${g[1].length}가지</small></summary><div class="pf-in"><table class="keys">${g[1].map(i => rows[i]).map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table></div></details>`).join('')}<div class="row end"><button class="btn pri" id="mClose">닫기</button></div>`, 'wide');
     sh.querySelector('#mClose').onclick = closeModal;
   }
 
@@ -629,7 +630,7 @@
   /* 저장 이력(판) · 보관된 작업본 */
   async function historyModal() {
     await flushEdit();
-    const sh = modal(`<h3>저장 이력 · 보관된 작업본</h3><div class="sub-h" style="margin-top:0">보관된 작업본 <small>이 기기 · 30일</small></div><div id="hKept"><p class="muted small">불러오는 중…</p></div><div class="sub-h">저장 이력 <small>저장할 때마다 남은 판 (GitHub 저장소)</small></div><div id="hVer"><p class="muted small">불러오는 중…</p></div><div class="row end"><button class="btn ghost" id="mClose">닫기</button></div>`, 'wide');
+    const sh = modal(`<h3>저장 이력 · 보관된 작업본</h3><details class="pf" open><summary>보관된 작업본<small>이 기기 · 30일</small></summary><div class="pf-in"><div id="hKept"><p class="muted small">불러오는 중…</p></div></div></details><details class="pf" open><summary>저장 이력<small>저장할 때마다 남은 판</small></summary><div class="pf-in"><div id="hVer"><p class="muted small">불러오는 중…</p></div></div></details><div class="row end"><button class="btn ghost" id="mClose">닫기</button></div>`, 'wide');
     sh.querySelector('#mClose').onclick = closeModal;
     const useDeck = async (d, label) => { await TSStore.keepPut(deck, '다른 판을 불러오기 전 모습'); const x = JSON.parse(JSON.stringify(d)); x.id = id; delete x._synced; deck = x; cur = Math.min(cur, deck.slides.length - 1); $('deckTitle').value = deck.title || ''; TSEdit.select([]); closeModal(); changed(true); snapshot(); panel(); toast(`${label} 을(를) 불러왔습니다 — 확인한 뒤 [저장] 을 눌러야 저장소에 반영됩니다. 직전 모습은 보관함에 30일 남습니다`, false, 9000); };
     /* 한 장을 "어디: 글" 목록으로 편다 → 두 판을 나란히 놓고 달라진 곳만 뽑는다 */
@@ -685,17 +686,9 @@
   }
   $('btMore').onclick = () => {
     const sh = modal(`<h3>교안 설정</h3>
-      <div class="grid2"><label class="f"><span>테마</span><select id="sTheme">${Object.entries(TS.THEMES).map(([k, v]) => `<option value="${k}"${TS.themeOf(deck) === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
-      <label class="f"><span>장 넘김 (기본값)</span><select id="sTr">${Object.entries(TS.TRANSITIONS).map(([k, v]) => `<option value="${k}"${(deck.transition || 'fade') === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
-      <label class="f"><span>장 넘김의 빠르기 변화 (기본값)</span><select id="sTrEase"><option value="">효과 기본</option>${Object.entries(TS.EASES).filter(([k]) => k !== 'back').map(([k, v]) => `<option value="${k}"${deck.transitionEase === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
-      <label class="f"><span>강조색 <small>비우면 테마 색</small></span><input id="sAccent" value="${E(deck.accent || '')}" placeholder="#4DEBFF"></label>
-      <label class="f"><span>기관 이름 (표지 왼쪽 위)</span><input id="sOrg" value="${E(deck.org || '')}"></label>
-      <label class="f"><span>대상</span><input id="sAud" value="${E(deck.audience || '')}" placeholder="예: 현장지휘관(소방령)"></label>
-      <label class="f"><span>강의 시간(분)</span><input id="sMin" type="number" min="0" value="${+deck.minutes || ''}"></label>
-      <label class="f"><span>폴더 <small>첫 화면에서 묶어 보는 이름</small></span><input id="sFolder" value="${E(deck.folder || '')}" placeholder="예: 응급처치"></label></div>
-      ${deck.slides.some(s => (s.els || []).some(e => e.type === 'dpv')) ? '<div class="f"><span>옮겨 온 장의 색 <small>테마가 적용되지 않는 장의 색을 한꺼번에 바꿉니다</small></span><div><button class="btn ghost" id="sColors">색 한꺼번에 바꾸기</button></div></div>' : ''}
-      <label class="f"><span>아래 줄 문구 <small>비우면 교안 제목</small></span><input id="sFoot" value="${E(deck.footer || '')}"></label>
-      <div class="f"><span>기본 배경 <small>그림을 고르지 않은 장 전체에 어둡게 깔립니다</small></span><div class="pick"><div class="pick-pic" style="${deck.bg && deck.bg.src ? `background-image:url('${deck.bg.src.replace(/'/g, '%27')}')` : ''}"></div><div class="pick-btn"><button class="btn ghost" id="sBg">그림 고르기</button>${deck.bg && deck.bg.src ? '<button class="btn ghost" id="sBgX">없애기</button>' : ''}</div></div></div>
+      <div class="grid2"><label class="f"><span>테마</span><select id="sTheme">${Object.entries(TS.THEMES).map(([k, v]) => `<option value="${k}"${TS.themeOf(deck) === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label><label class="f"><span>장 넘김 (기본값)</span><select id="sTr">${Object.entries(TS.TRANSITIONS).map(([k, v]) => `<option value="${k}"${(deck.transition || 'fade') === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label></div>
+      <details class="pf"><summary>교안 정보<small>${E([deck.audience, +deck.minutes ? deck.minutes + '분' : '', deck.folder].filter(Boolean).join(' · ') || '대상 · 시간 · 폴더 · 기관')}</small></summary><div class="pf-in"><div class="grid2"><label class="f"><span>대상</span><input id="sAud" value="${E(deck.audience || '')}" placeholder="예: 현장지휘관(소방령)"></label><label class="f"><span>강의 시간(분)</span><input id="sMin" type="number" min="0" value="${+deck.minutes || ''}"></label><label class="f"><span>폴더 <small>첫 화면에서 묶어 보는 이름</small></span><input id="sFolder" value="${E(deck.folder || '')}" placeholder="예: 응급처치"></label><label class="f"><span>기관 이름 (표지 왼쪽 위)</span><input id="sOrg" value="${E(deck.org || '')}"></label></div><label class="f"><span>아래 줄 문구 <small>비우면 교안 제목</small></span><input id="sFoot" value="${E(deck.footer || '')}"></label></div></details>
+      <details class="pf"><summary>색 · 배경 · 장 넘김 빠르기<small>${[deck.accent ? '강조색 ' + E(deck.accent) : '', deck.bg && deck.bg.src ? '기본 배경 있음' : '', deck.transitionEase ? '빠르기 바꿈' : ''].filter(Boolean).join(' · ') || '테마 그대로'}</small></summary><div class="pf-in"><div class="grid2"><label class="f"><span>강조색 <small>비우면 테마 색</small></span><input id="sAccent" value="${E(deck.accent || '')}" placeholder="#4DEBFF"></label><label class="f"><span>장 넘김의 빠르기 변화 (기본값)</span><select id="sTrEase"><option value="">효과 기본</option>${Object.entries(TS.EASES).filter(([k]) => k !== 'back').map(([k, v]) => `<option value="${k}"${deck.transitionEase === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label></div>${deck.slides.some(s => (s.els || []).some(e => e.type === 'dpv')) ? '<div class="f"><span>옮겨 온 장의 색 <small>테마가 적용되지 않는 장의 색을 한꺼번에 바꿉니다</small></span><div><button class="btn ghost" id="sColors">색 한꺼번에 바꾸기</button></div></div>' : ''}<div class="f"><span>기본 배경 <small>그림을 고르지 않은 장 전체에 어둡게 깔립니다</small></span><div class="pick"><div class="pick-pic" style="${deck.bg && deck.bg.src ? `background-image:url('${deck.bg.src.replace(/'/g, '%27')}')` : ''}"></div><div class="pick-btn"><button class="btn ghost" id="sBg">그림 고르기</button>${deck.bg && deck.bg.src ? '<button class="btn ghost" id="sBgX">없애기</button>' : ''}</div></div></div></div></details>
       <label class="chk"><input type="checkbox" id="sAuto"${autoOn() ? ' checked' : ''}> 자동 저장 — 손을 멈추고 30초 뒤 GitHub 저장소에 저장 (이 기기 설정)</label>
       <p class="muted small">내보내기(PPTX · PDF · 단독 HTML · 교안 파일)는 위쪽 [내보내기] 단추에 있습니다.</p>
       <div class="row end"><button class="btn pri" id="mOk">확인</button></div>`);
@@ -717,7 +710,7 @@
   function askToken(then) {
     const sh = modal(`<h3>GitHub 연결</h3><p class="muted">[저장] 은 교안을 GitHub 저장소에 올립니다. 이 기기에서 처음이면 토큰을 한 번 넣어 주세요. 토큰은 이 기기에만 보관됩니다.</p>
       <label class="f"><span>토큰</span><input id="tk" type="text" class="tk-mask" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore></label>
-      <p class="muted small">만드는 곳: github.com/settings/personal-access-tokens/new → 저장소 <b>${E(TSStore.repo().repo)}</b> 선택 → Repository permissions 의 <b>Contents: Read and write</b></p>
+      <details class="pf"><summary>토큰이 없으면 — 만드는 곳</summary><div class="pf-in"><p class="muted small">github.com/settings/personal-access-tokens/new → 저장소 <b>${E(TSStore.repo().repo)}</b> 선택 → Repository permissions 의 <b>Contents: Read and write</b></p></div></details>
       <div class="row end"><button class="btn ghost" id="mClose">취소</button><button class="btn pri" id="mOk">연결하고 저장</button></div>`, '', true);
     sh.querySelector('#mClose').onclick = () => { closeModal(); then(false); };
     sh.querySelector('#mOk').onclick = () => { const v = sh.querySelector('#tk').value.trim(); if (!v) return; TSStore.setToken(v); closeModal(); then(true); };

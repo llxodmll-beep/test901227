@@ -463,12 +463,12 @@
       ['보기', [['btGrid', '전체 장', K('G')], ['btNotes', '발표 노트', K('N')], ['btPres', '발표자 화면', K('P')], ['btFull', '전체 화면', K('F')], ['wrap', '화면 잠깐 끄기', K('B') + ' 다시 누르면 켜짐'], ['btVol', '소리', K('+ −') + ' 끄기 ' + K('M')], ['btEdit', '이 장 편집', K('E')], ['btExit', '나가기', K('Esc')]].filter(x => has(x[0])).map(x => x.slice(1))]
     ];
     shut.forEach(x => x.setAttribute('data-shut', '')); hideBar(); tip.classList.remove('on', 'long'); helpBack = document.activeElement;
-    helpEl = mk('div', 'modal play-help', `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="phT"><div class="ph-top"><h3 id="phT">발표 화면 도움말</h3><button type="button" class="btn pri">닫기</button></div><div class="ph-body">${G.map(g => `<section><h4>${g[0]}</h4><dl>${g[1].map(x => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl></section>`).join('')}</div></div>`);
+    helpEl = mk('div', 'modal play-help', `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="phT"><div class="ph-top"><h3 id="phT">발표 화면 도움말</h3><button type="button" class="btn pri">닫기</button></div><div class="ph-body">${G.map((g, n) => `<details class="pf"${n < 2 || innerHeight >= 900 ? ' open' : ''}><summary>${g[0]}<small>${g[1].length}가지</small></summary><div class="pf-in"><dl>${g[1].map(x => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl></div></details>`).join('')}</div></div>`);
     B.appendChild(helpEl); const x = helpEl.querySelector('button'); x.onclick = helpClose; helpEl.addEventListener('click', e => { if (e.target === helpEl) helpClose(); }); x.focus({ preventScroll: true }); };
   btHelp.onclick = e => { e.stopPropagation(); help(); };
   addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key, q = k === 'F1' || k === '?';
     if (!helpEl) { if (!q || e.target.closest && e.target.closest('input, textarea, #accModal')) return; e.preventDefault(); e.stopImmediatePropagation(); return help(); }
-    e.stopImmediatePropagation(); if (q || k === 'Escape') { e.preventDefault(); helpClose(); } else if (k === 'Tab') { e.preventDefault(); helpEl.querySelector('button').focus(); } }, true);
+    e.stopImmediatePropagation(); if (q || k === 'Escape') { e.preventDefault(); helpClose(); } else if (k === 'Tab') { e.preventDefault(); const f = [...helpEl.querySelectorAll('button, summary')], i = f.indexOf(document.activeElement); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus(); } }, true);
   /* ---------- 소리: 누르면 음량 막대가 펼쳐진다(음소거는 따로) ---------- */
   const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const SPK = n => `<svg class="hi" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4Z"/>${n === 0 ? '<path d="m16 9.5 5 5M21 9.5l-5 5"/>' : n === 1 ? '<path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/>' : '<path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/>'}</svg>`;

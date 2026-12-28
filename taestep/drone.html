@@ -1492,7 +1492,8 @@ function tfView(){
 }
 function openTF(i){
   const r=appList('tf')[i],f=$('#dlgform');
-  f.innerHTML=`<h3>${esc(r.title||'새 과제')}</h3><div class="form">${APP.tf.cols.map(c=>`<label class="${c.t==='a'?'wide':''}">${esc(c.l)}${c.req?'<span class="req">*</span>':''}${cell(r,c,`data-i="${i}" data-k="${c.k}"`)}</label>`).join('')}</div>
+  f.innerHTML=`<h3>${esc(r.title||'새 과제')}</h3><div class="form">${APP.tf.cols.filter(c=>c.t!=='a').map(c=>`<label>${esc(c.l)}${c.req?'<span class="req">*</span>':''}${cell(r,c,`data-i="${i}" data-k="${c.k}"`)}</label>`).join('')}</div>
+   <div>${APP.tf.cols.filter(c=>c.t==='a').map(c=>{const v=String(r[c.k]||'').trim();return `<details class="pf"${v?' open':''} oninput="this.querySelector('small').textContent=event.target.value.trim()?'':'비어 있음'"><summary>${esc(c.l)}<small>${v?'':'비어 있음'}</small></summary><div class="pf-in form">${cell(r,c,`data-i="${i}" data-k="${c.k}" aria-label="${esc(c.l)}"`)}</div></details>`}).join('')}</div>
    <div class="row" style="justify-content:space-between"><button type="button" class="btn danger" data-act="del" data-path="a:tf" data-admin data-i="${i}">과제 삭제</button><button class="btn primary" value="close">닫기</button></div>`;
   $('#dlg').showModal();
 }
