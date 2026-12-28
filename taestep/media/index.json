@@ -1,6 +1,46 @@
 {
  "items": [
   {
+   "src": "media/tongje-n-clip.png",
+   "name": "통제단 아이콘 · 점검판(상황조사반)"
+  },
+  {
+   "src": "media/tongje-n-goal.png",
+   "name": "통제단 아이콘 · 표적(현장지휘반)"
+  },
+  {
+   "src": "media/tongje-n-safe.png",
+   "name": "통제단 아이콘 · 안전 방패(안전관리반)"
+  },
+  {
+   "src": "media/tongje-n-amb.png",
+   "name": "통제단 아이콘 · 구급차"
+  },
+  {
+   "src": "media/tongje-n-radio.png",
+   "name": "통제단 아이콘 · 무전기(통신지원반)"
+  },
+  {
+   "src": "media/tongje-n-sup.png",
+   "name": "통제단 아이콘 · 물품 트럭(자원지원반)"
+  },
+  {
+   "src": "media/tongje-n-hyd.png",
+   "name": "통제단 아이콘 · 소화전(급수관리반)"
+  },
+  {
+   "src": "media/tongje-n-pump.png",
+   "name": "통제단 아이콘 · 펌프차"
+  },
+  {
+   "src": "media/tongje-n-vest.png",
+   "name": "통제단 아이콘 · 반사 조끼"
+  },
+  {
+   "src": "media/tongje-n-mor.png",
+   "name": "통제단 아이콘 · 회색 천막(임시영안소)"
+  },
+  {
    "src": "media/iso/g-cut2-c.jpg",
    "name": "입체 미니어처 · 건물 단면 · 방수 중"
   },
