@@ -48,6 +48,10 @@ nav.tabs button .cnt{margin-left:6px;font-size:12px;color:var(--or);font-weight:
 main{padding:16px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px));max-width:1480px;margin:0 auto}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(12,minmax(0,1fr))}
 .c12{grid-column:span 12}.c8{grid-column:span 8}.c7{grid-column:span 7}.c6{grid-column:span 6}.c5{grid-column:span 5}.c4{grid-column:span 4}
+.card:not(.tsm-cs) .fo{display:none}
+/* 두 칸 줄에서 하나를 접으면 짝이 줄 전체를 쓴다(빈 자리가 남지 않게) */
+.grid>.tsm-ca,.sy-dl>.tsm-ca,.sy-pl>.tsm-ca{grid-column:1/-1}
+.grid>.tsm-cs:is(.c4,.c5,.c6,.c7,.c8),.c7.tsm-cs+.c5,.c7:has(+.c5.tsm-cs),.c8.tsm-cs+.c4,.c8:has(+.c4.tsm-cs),.c6.tsm-cs+.c6,.c6:has(+.c6.tsm-cs),.tsm-ca+.c5.tsm-cs+.c7,.c5:first-child.tsm-cs+.c7,.c5:first-child:has(+.c7.tsm-cs),.tsm-ca+.c5:has(+.c7.tsm-cs){grid-column:1/-1}
 @media (max-width:1000px){.c8,.c7,.c6,.c5,.c4{grid-column:span 12}}
 .card{background:var(--s1);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
 .card>h2{font-size:16px;font-weight:700;margin-bottom:4px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -259,11 +263,20 @@ function tabSee(){const t=$('#tabs'),on=t.querySelector('[aria-selected="true"]'
 function go(t,o){if(t!==tab)pf.lim=60;tab=t;CV.play=true;ICTCYear.fresh();if(o)Object.assign(pf,{q:'',f:'all',lv:'',org:'',lim:60},o);render();scrollTo(0,0)}
 function render(){calc();drawTabs();$('#saveBtn').disabled=!dirty||lockedOut;const m=$('#main');
   if(lockedOut){m.innerHTML=`<section class="card empty"><h3>저장된 자료를 열 수 없습니다</h3><p>이 기기의 관리자 열쇠가 자료를 잠근 열쇠와 다릅니다. TAESTEP 메인에서 관리자로 다시 들어가거나 복구 키로 열쇠를 맞춘 뒤 새로 고쳐 주세요. 덮어쓰지 않도록 저장은 막아 두었습니다.</p></section>`;return}
-  if(tab==='sys'){m.innerHTML=ICTCSys.view();return}
+  if(tab==='sys'){m.innerHTML=ICTCSys.view();foldIn();return}
   const has=S.sets.length||S.plan;
   if(!has&&tab!=='data'){m.innerHTML=emptyAll();return}
-  m.innerHTML=({home:vHome,edu:vEdu,exam:vExam,people:vPeople,post:vPost,plan:vPlan,data:vData}[tab]||vHome)();CV.seen();
+  m.innerHTML=({home:vHome,edu:vEdu,exam:vExam,people:vPeople,post:vPost,plan:vPlan,data:vData}[tab]||vHome)();foldIn();CV.seen();
 }
+/* 본문 묶음 접기(menu.js 의 TSCards). 처음에 접는 것 = SHUT_IN. 기억에는 화면이 정한 이름만 넣고 안내 파일(암호화)의 방 · 장비 이름은 넣지 않는다.
+   장비 사전 · 원본 도면은 좁은 화면에서만 하나씩 접고, 찾는 중이거나 분류를 골랐으면 접지 않는다 */
+const SHUT_IN=/^(소속별 (현황|수료 인원|합격 현황)|보직자 명단|화면이 만들어져서|유지보수 업체|계통도의 선 색)/;
+function foldIn(){if(!window.TSCards)return;const nar=innerWidth<=760,dq=$('#syQ'),busy=dq&&(dq.value.trim()||$('#main [data-sys=grp][aria-pressed=true]:not([data-v=""])')),L=[];
+  document.querySelectorAll('#main .card:not(.empty)').forEach(el=>{const head=el.querySelector(':scope>h2');if(!head)return;const t=head.firstChild.textContent.trim(),many=el.closest('.sy-dl,.sy-pl');
+    if(many){if(nar&&!busy)L.push({el,head,k:'',shut:!!el.previousElementSibling&&el.previousElementSibling.matches('.card')});return}
+    L.push({el,head,k:tab+'/'+(el.id||(el.querySelector('.sy-rack')?'rack':el.querySelector('#syF')?'form':t)),shut:SHUT_IN.test(t)||el.id==='pics'&&!el.querySelector('.pc')})});
+  TSCards(L)}
+{let nar=innerWidth<=760;addEventListener('resize',()=>{if(nar!==(nar=innerWidth<=760)&&D&&$('#main .sy-dl,#main .sy-pl'))render()})}
 const emptyAll=()=>`<section class="card empty"><h3>아직 넣은 자료가 없습니다</h3><p>교육 수료자 명단 · 평가 응시자 명단 · 평가 합격자 명단 엑셀(.xlsx · .xls)과 연간 운영계획(.hwpx)을 넣으면 현황이 계산됩니다. 폴더째 묶은 ZIP 도 그대로 넣을 수 있습니다.</p><button class="btn primary" data-act="pick">파일 고르기</button><p class="note" style="margin-top:14px">넣은 자료는 이 화면에서만 읽고, [저장]을 누르면 관리자 열쇠로 암호화해 올립니다.</p></section>`;
 /* 차트(2026-12-27, 드론 대시보드와 같은 모양): 합격 = 꽉 찬 주황, 합격 못 함 · 기록 없음 = 빈 테두리, 교육 · 접수 단계 = 회색 */
 const CV=(()=>{
@@ -288,7 +301,7 @@ function vHome(){const t=D.tot,lv=D.levels;
   const fmax=Math.max(1,...lv.map(l=>Math.max(l.eduN,l.applied,l.sat,l.pass)));
   const fn=`<section class="card c7"><h2>과정별 흐름 <small>수료 → 접수 → 응시 → 합격(연인원)</small></h2><div class="flw">${lv.map(l=>{const st=[['수료',l.eduN,'ug',`${l.eduSets}기`],...(l.rounds?[['접수',l.applied,'ug2',`${l.rounds}회`],['응시',l.sat,'ug3',''],['합격',l.pass,'ud','']]:[])];
     return `<div class="fl"><div class="flh"><b>${esc(l.level)}</b>${l.rounds&&l.sat?`<span><strong>${(l.pass/l.sat*100).toFixed(1)}</strong>% 합격</span>`:`<span>${l.rounds?'결과 전':'평가 자료 없음'}</span>`}</div>${CV.cols(st.map(([k,n,c,sub])=>({k:`${k}<small>${sub||'&nbsp;'}</small>`,n:fmt(n),h:n||0,tip:`${l.level} ${k} ${fmt(n)}명${sub?` · ${sub}`:''}`,s:[[n||0,c]]})),fmax,'f4')}</div>`}).join('')}</div></section>`;
-  const td=`<section class="card c5"><h2>확인할 인원</h2><p class="desc">누르면 명단으로 갑니다.</p><div class="todo">
+  const td=`<section class="card c5"><h2>확인할 인원 <small class="fo">접수 기록 없음 ${fmt(D.cnt.noApply)} · 합격 기록 없음 ${fmt(D.cnt.noPass)} · 수료 기록 없음 ${fmt(D.cnt.noEdu)}</small></h2><p class="desc">누르면 명단으로 갑니다.</p><div class="todo">
     <button data-go="noApply"><span>교육을 마쳤지만 평가 접수 기록이 없음<small>같은 과정 기준</small></span><b>${fmt(D.cnt.noApply)}명</b></button>
     <button data-go="noPass"><span>평가에 접수했지만 합격 기록이 없음<small>불합격 · 결시 포함</small></span><b>${fmt(D.cnt.noPass)}명</b></button>
     <button data-go="noEdu"><span>교육 수료 기록 없이 평가에 접수<small>넣은 수료자 명단 기준</small></span><b>${fmt(D.cnt.noEdu)}명</b></button></div>
@@ -405,7 +418,7 @@ async function importFiles(files){if(!files.length)return;setSave('읽는 중…
   if(rep.add||rep.rep||rep.plan||rep.sys||rep.pic){dirty=true;setSave('저장하지 않은 변경이 있습니다',true)}else setSave(dirty?'저장하지 않은 변경이 있습니다':'바뀐 것이 없습니다',dirty);
   const msg=[rep.add?`새 명단 ${rep.add}개`:'',rep.rep?`바뀐 명단 ${rep.rep}개`:'',rep.same?`같은 내용 ${rep.same}개 건너뜀`:'',rep.plan?'연간 일정 1개':'',rep.sys?'훈련 시스템 안내 1개':'',rep.pic?`사진 ${rep.pic}장`:'',rep.bad.length?`못 읽은 파일 ${rep.bad.length}개`:''].filter(Boolean).join(' · ');
   toast(msg||'읽을 수 있는 자료가 없습니다');if(rep.bad.length)banner('읽지 못한 파일: '+rep.bad.map(esc).join(' / ')+' <button class="btn sm" data-act="hide-banner">닫기</button>');
-  if(rep.sys)go('sys');else if(rep.pic&&ICTCPics.into)render();else if(rep.pic&&!rep.add&&!rep.rep&&!rep.plan){go('data');$('#pics').scrollIntoView({block:'center'})}else if(tab==='data'||(!rep.add&&!rep.rep&&!rep.plan))render();else go(tab==='home'||tab==='data'?'home':tab);
+  if(rep.sys)go('sys');else if(rep.pic&&ICTCPics.into)render();else if(rep.pic&&!rep.add&&!rep.rep&&!rep.plan){go('data');TSCards.show($('#pics')).scrollIntoView({block:'center'})}else if(tab==='data'||(!rep.add&&!rep.rep&&!rep.plan))render();else go(tab==='home'||tab==='data'?'home':tab);
 }
 
 /* ── 저장 · 불러오기 ── */

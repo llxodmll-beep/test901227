@@ -75,7 +75,7 @@ const ICTCSys=(()=>{
   const CF=[['co','업체 이름'],['tel','연락처'],['term','유지보수 계약 기간'],['war','보증 기간'],['memo','메모']],ST=['확인 중','업체 연락함','조치 완료'];
   const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
   function vLog(){const x=X(),c=x.contact||{},L=(x.log||[]).map((l,i)=>[l,i]).sort((a,b)=>(b[0].d||'').localeCompare(a[0].d||'')||b[1]-a[1]),e=(x.log||[])[edit]||x.draft||{};
-    return `<div class="grid"><section class="card c5"><h2>${edit>=0?'기록 고치기':'점검 · 고장 기록 남기기'}</h2><form id="syF" class="sy-form"><label>날짜<input type="date" name="d" value="${esc(e.d||today())}" required></label><label>상태<select name="st">${ST.map(s=>`<option${s===e.st?' selected':''}>${s}</option>`).join('')}</select></label><label class="w">어디<input name="w" value="${esc(e.w||'')}" placeholder="예: A훈련실 3번 부스" required></label><label class="w">증상 · 한 일<textarea name="t" rows="3" required>${esc(e.t||'')}</textarea></label><div class="sy-act w"><button class="btn primary">${edit>=0?'고치기':'기록 추가'}</button>${edit>=0?'<button type="button" class="btn" data-sys="noedit">취소</button>':''}</div></form><p class="note">기록한 뒤 위의 [저장]을 눌러야 다른 기기에서도 보입니다.</p></section>
+    return `<div class="grid"><section class="card c5" id="syForm"><h2>${edit>=0?'기록 고치기':'점검 · 고장 기록 남기기'}</h2><form id="syF" class="sy-form"><label>날짜<input type="date" name="d" value="${esc(e.d||today())}" required></label><label>상태<select name="st">${ST.map(s=>`<option${s===e.st?' selected':''}>${s}</option>`).join('')}</select></label><label class="w">어디<input name="w" value="${esc(e.w||'')}" placeholder="예: A훈련실 3번 부스" required></label><label class="w">증상 · 한 일<textarea name="t" rows="3" required>${esc(e.t||'')}</textarea></label><div class="sy-act w"><button class="btn primary">${edit>=0?'고치기':'기록 추가'}</button>${edit>=0?'<button type="button" class="btn" data-sys="noedit">취소</button>':''}</div></form><p class="note">기록한 뒤 위의 [저장]을 눌러야 다른 기기에서도 보입니다.</p></section>
     <section class="card c7"><h2>지난 기록 <small>${L.length}건 · 조치 전 ${L.filter(([l])=>l.st!==ST[2]).length}건</small></h2>${L.length?`<div class="sy-lg">${L.map(([l,i])=>`<article><div><b>${esc(l.d)}</b> <span class="tag ${l.st===ST[2]?'':'no'}">${esc(l.st)}</span></div><p><b>${esc(l.w)}</b> ${esc(l.t)}</p><div class="sy-act"><button class="btn sm" data-sys="ledit" data-v="${i}">고치기</button><button class="btn sm" data-sys="ldel" data-v="${i}">지우기</button></div></article>`).join('')}</div>`:'<p class="mut">아직 기록이 없습니다.</p>'}</section>
     <section class="card c12"><h2>유지보수 업체 · 계약 <small>도면에 없는 내용이라 직접 적습니다</small></h2><div class="sy-form sy-ct">${CF.map(([k,l])=>`<label${k==='memo'?' class="w"':''}>${l}<input data-ct="${k}" value="${esc(c[k]||'')}" placeholder="확인 필요"></label>`).join('')}</div></section></div>`}
 
@@ -150,7 +150,7 @@ const ICTCSys=(()=>{
   /* ── 누르기 ── */
   const touch=()=>{dirty=true;$('#saveBtn').disabled=false;setSave('저장하지 않은 변경이 있습니다',true)};
   const tick=id=>{const c=chkW();if(c.done[id])delete c.done[id];else c.done[id]=1;c.at=today();touch();const y=scrollY;render();scrollTo(0,y);const e=document.querySelector(`[data-ck="${id}"],[data-sys=ck][data-v="${id}"]`);if(e)e.focus({preventScroll:true})};
-  const show=(id,only)=>{const e=document.getElementById(id);if(!e)return;const r=e.getBoundingClientRect();if(!only||r.top>innerHeight*.75)e.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+  const show=(id,only)=>{const e=document.getElementById(id);if(!e)return;if(window.TSCards)TSCards.show(e);const r=e.getBoundingClientRect();if(!only||r.top>innerHeight*.75)e.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
   const top0=()=>{if(scrollY>160)scrollTo(0,0)};
   async function act(a,v,t){const x=X();
     switch(a){
@@ -170,8 +170,8 @@ const ICTCSys=(()=>{
       case 'dev':sub='dev';q='';grp='';render();show('syD-'+v);{const e=document.getElementById('syD-'+v);if(e)e.classList.add('hit')}break;
       case 'grp':grp=v;render();break;
       case 'ref':open(v);break;
-      case 'tolog':x.draft={t:x.fix[+v].t};sub='log';edit=-1;render();delete x.draft;top0();$('#syF [name=w]').focus();break;
-      case 'ledit':edit=+v;render();$('#syF').scrollIntoView({block:'center'});break;
+      case 'tolog':x.draft={t:x.fix[+v].t};sub='log';edit=-1;render();delete x.draft;show('syForm',1);top0();$('#syF [name=w]').focus();break;
+      case 'ledit':edit=+v;render();show('syForm',1);$('#syF').scrollIntoView({block:'center'});break;
       case 'noedit':edit=-1;render();break;
       case 'ldel':if(confirm('이 기록을 지울까요?\n[저장]을 눌러야 저장된 내용에서도 지워집니다.')){x.log.splice(+v,1);edit=-1;touch();render()}break;
       case 'del':if(confirm('훈련 시스템 안내와 유지보수 기록을 모두 뺄까요?\n[저장]을 눌러야 저장된 내용에서도 빠집니다. 이미 올린 원본 파일은 암호화된 채 저장소에 남습니다.')){S.sys=null;touch();render()}break;
