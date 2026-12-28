@@ -108,6 +108,10 @@ main{max-width:980px;margin:0 auto;padding:22px max(18px,env(safe-area-inset-rig
 }
 /* 휴대전화에서는 머리줄이 따라 내려오지 않게(문서 화면과 같게) — 내려 볼 때 화면의 5분의 1을 가렸다 */
 @media (max-width:700px),(max-height:480px){header.top{position:static}}
+.sub-fd{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 12px;border:1px solid rgba(221,221,219,.16);border-radius:8px;background:none;color:#D8D8D5;font:inherit;font-size:15px;font-weight:700;text-align:left;cursor:pointer}.sub-fd i{font-style:normal;font-size:14px;font-weight:500;color:#B0B0B0}.sub-fd svg{margin-left:auto}
+.sub-fd:hover,.fd.long:hover{background:rgba(221,221,219,.09)}.sub-fd:focus-visible,.fd.long:focus-visible{outline:2px solid #E2E2E0;outline-offset:-2px}
+.fd.long{display:inline-flex;align-items:center;gap:4px;min-height:40px;margin:2px 0 -6px -8px;padding:0 8px;border:0;border-radius:8px;background:none;color:#C9C9C6;font:inherit;font-size:14px;font-weight:700;cursor:pointer}@media (pointer:coarse){.fd.long{min-height:44px}}
+.it .body.cut{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-height:none}.it .body.all{max-height:none;overflow:visible}
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
@@ -281,13 +285,22 @@ function row(it,mine){const [k,c]=kind(it);const g=getting[it.id];const done=!mi
   const acts=mine?del
     :it.text!=null?`<button class="btn ${done?'':'pri '}sm" data-get="${it.id}">${done?'다시 복사':'복사'}</button>${del}`
     :g!=null?`<span class="sub">받는 중 ${Math.round(g*100)}%</span>`:`<button class="btn ${done?'':'pri '}sm" data-get="${it.id}">${done?'다시 받기':'받기'}</button>${del}`;
-  return `<div class="it${!mine&&!done&&!seen.has(it.id)?' new':''}${done?' done':''}${mine&&justSent.has(it.id)?' just':''}">${done?'<span class="ok" title="이 기기에서 받음">✓</span>':''}${tagHtml(it,k,c)}<div class="meta"><div class="nm">${esc(it.text!=null?'글 · 링크':it.name)}</div><div class="sub">${sub}</div>${it.text!=null?`<div class="body">${esc(it.text)}</div>`:''}${g!=null?`<div class="bar"><i style="width:${Math.round(g*100)}%"></i></div>`:''}</div><div class="acts">${acts}</div></div>`}
+  return `<div class="it${!mine&&!done&&!seen.has(it.id)?' new':''}${done?' done':''}${mine&&justSent.has(it.id)?' just':''}">${done?'<span class="ok" title="이 기기에서 받음">✓</span>':''}${tagHtml(it,k,c)}<div class="meta"><div class="nm">${esc(it.text!=null?'글 · 링크':it.name)}</div><div class="sub">${sub}</div>${it.text!=null?(lg=>`<div class="body${lg?longOpen.has(it.id)?' all':' cut':''}">${esc(it.text)}</div>${lg?`<button type="button" class="fd long" data-long="${esc(it.id)}" aria-expanded="${longOpen.has(it.id)}"><span>${longOpen.has(it.id)?'글 접기':'글 모두 보기'}</span>${CHV}</button>`:''}`)(it.text.length>160||it.text.split('\n').length>4):''}${g!=null?`<div class="bar"><i style="width:${Math.round(g*100)}%"></i></div>`:''}</div><div class="acts">${acts}</div></div>`}
+/* 구역 안쪽 접기: 이미 받은 것 · 다른 기기가 받아 간 것은 새것이 있으면 접어 둔다. 이 화면을 연 뒤에 받은 것은 자리를 지킨다(누른 순간 사라지지 않게) */
+const fresh0=new Set(),longOpen=new Set(),CHV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+function inner(k,label,L,mine,other){if(!L.length)return '';const m=foldGet(),op=k in m?!!m[k]:!other;
+  return `<button type="button" class="fd sub-fd" data-in="${k}" aria-expanded="${op}"><span>${label}</span><i>${L.length}</i>${CHV}</button>`+(op?L.map(it=>row(it,mine)).join(''):'')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-in]'),l=e.target.closest('[data-long]');
+  if(b){const k=b.dataset.in,m=foldGet();m[k]=b.getAttribute('aria-expanded')==='true'?0:1;try{localStorage.setItem(FK,JSON.stringify(m))}catch(x){}paint();const n=document.querySelector(`[data-in="${k}"]`);if(n)n.focus()}
+  if(l){const id=l.dataset.long;longOpen.has(id)?longOpen.delete(id):longOpen.add(id);paint();const n=[...document.querySelectorAll('[data-long]')].find(x=>x.dataset.long===id);if(n)n.focus()}});
 function paint(){const m=$('#main');if(!m.dataset.ready)return;paintNote();queueMicrotask(()=>{if(pvId){const e=document.querySelector(`[data-pv="${pvId}"]`);if(e){pvEl=e;pvPlace()}else pvHide()}prefetchPv()});
   const inc=BOX.items.filter(x=>x.from!==DEV.id),out=BOX.items.filter(x=>x.from===DEV.id);
   const todo=inc.filter(x=>!isGot(x)),done=inc.filter(x=>isGot(x));
-  $('#inc').innerHTML=inc.length?todo.slice().reverse().concat(done.slice().reverse()).map(it=>row(it,false)).join(''):'<div class="empty">받을 것이 없습니다. 다른 기기에서 보내면 여기에 나타납니다.</div>';
+  todo.forEach(x=>fresh0.add(x.id));out.forEach(x=>{if(!(x.got||[]).length)fresh0.add(x.id)});
+  const kept=done.filter(x=>fresh0.has(x.id)),old=done.filter(x=>!fresh0.has(x.id)),outNew=out.filter(x=>fresh0.has(x.id)),outOld=out.filter(x=>!fresh0.has(x.id));
+  $('#inc').innerHTML=inc.length?todo.slice().reverse().concat(kept.slice().reverse()).map(it=>row(it,false)).join('')+inner('got','이미 받은 것',old.slice().reverse(),false,todo.length+kept.length):'<div class="empty">받을 것이 없습니다. 다른 기기에서 보내면 여기에 나타납니다.</div>';
   $('#incN').textContent=todo.length?'새로 '+todo.length+'개':inc.length?'모두 받음':'';$('#allGo').hidden=todo.filter(x=>x.text==null).length<2;$('#doneGo').hidden=!done.length;
-  $('#out').innerHTML=queue.map(q=>`<div class="it">${thumbs[q.id]?`<span class="tag img" style="background-image:url('${thumbs[q.id]}')"></span>`:`<span class="tag" style="--c:${kind({name:q.file.name})[1]}">${esc(kind({name:q.file.name})[0])}</span>`}<div class="meta"><div class="nm">${esc(q.file.name)}</div><div class="sub">${fsize(q.file.size)} · ${esc(q.state)}</div><div class="bar"><i style="width:${Math.round(q.done*100)}%"></i></div></div></div>`).join('')+out.slice().reverse().map(it=>row(it,true)).join('');
+  $('#out').innerHTML=queue.map(q=>`<div class="it">${thumbs[q.id]?`<span class="tag img" style="background-image:url('${thumbs[q.id]}')"></span>`:`<span class="tag" style="--c:${kind({name:q.file.name})[1]}">${esc(kind({name:q.file.name})[0])}</span>`}<div class="meta"><div class="nm">${esc(q.file.name)}</div><div class="sub">${fsize(q.file.size)} · ${esc(q.state)}</div><div class="bar"><i style="width:${Math.round(q.done*100)}%"></i></div></div></div>`).join('')+outNew.slice().reverse().map(it=>row(it,true)).join('')+inner('took','다른 기기가 받아 간 것',outOld.slice().reverse(),true,queue.length+outNew.length);
   $('#outCard').hidden=!(queue.length||out.length);$('#outN').textContent=(queue.length+out.length)+'개';$('#incN').classList.toggle('new',!!todo.length);if(queue.length&&!foldTmp.out){foldTmp.out=1;foldPaint()}
   document.title=(todo.length?`(${todo.length}) `:'')+'전송함 · TAESTEP';
   const fresh=todo.filter(x=>!seen.has(x.id));
