@@ -41550,7 +41550,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 정보수집 · 전파 = firstin-s-ind-info-b.webp · 소화전 → 물탱크차 = firstin-s-ind-water-b.webp · 드론 · 영상 송출 = firstin-s-ind-risk-b.webp · 무전 교신 = firstin-s-ind-radio-b.webp · 상급지휘관 대면보고 = firstin-s-ind-hand-b.webp · 차량 단말기 = iso/s-term-a.webp · 소화전 · 수관 = iso/s-hydrant-a.webp · 도착 뒤 불타는 빌라 = firstin-v-arrloop-a.jpg\n[들어온 날] 2026-12-28 — 「실기평가표 해설」 17쪽(7점 지표 다섯 개)과 22쪽(도착한 뒤 불 · 연기가 도는 장면).\n[쓰는 법] 앞의 다섯은 690×246 무대 그림이라 가로로 긴 낮은 칸(화면에서 230×82)에 맞는다. 도착 장면은 영상 firstin-v-arrloop-a.mp4(6초 되풀이, 이름표 없음)의 그림이다.\n[만든 도구] 단말기 · 소화전 · 무전기 tools/firstin-deck/town/indic3d.py(입체 모형, 크레딧 없음), 조합 cut/r67_stage.py(지난 판 -a 는 r66_indic.py), 도착 되풀이 town/arr_post.py(NOTAG=1, 399~579).\n[주의] 단말기 지도와 드론 화면은 꾸민 그림이다(실제 프로그램 화면이 아님).",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 정보수집 · 전파 = firstin-s-ind-info-b.webp · 소화전 → 물탱크차 = firstin-s-ind-water-b.webp · 드론 · 영상 송출 = firstin-s-ind-risk-b.webp · 무전 교신 = firstin-s-ind-radio-b.webp · 상급지휘관 대면보고 = firstin-s-ind-hand-b.webp · 차량 단말기 = iso/s-term-a.webp · 소화전 · 수관 = iso/s-hydrant-a.webp · 도착 뒤 불타는 빌라 = firstin-v-arrloop-a.jpg\n[들어온 날] 2026-12-28 — 「실기평가표 해설」 7점 지표를 장면으로 만든 다섯(17쪽에는 지금 아이콘 50종을 쓴다)과 22쪽(도착한 뒤 불 · 연기가 도는 장면).\n[쓰는 법] 앞의 다섯은 690×246 무대 그림이라 가로로 긴 낮은 칸(화면에서 230×82)에 맞는다. 도착 장면은 영상 firstin-v-arrloop-a.mp4(6초 되풀이, 이름표 없음)의 그림이다.\n[만든 도구] 단말기 · 소화전 · 무전기 tools/firstin-deck/town/indic3d.py(입체 모형, 크레딧 없음), 조합 cut/r67_stage.py(지난 판 -a 는 r66_indic.py), 도착 되풀이 town/arr_post.py(NOTAG=1, 399~579).\n[주의] 단말기 지도와 드론 화면은 꾸민 그림이다(실제 프로그램 화면이 아님).",
    "tr": "morph"
   },
   {
@@ -42096,7 +42096,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 상황평가 · 보고 = firstin-s-ind-assess-b.webp · 불길에 방수 = firstin-s-ind-tactic-b.webp · 임무 지시 = firstin-s-ind-order-b.webp · 구조 → 구급차 = firstin-s-ind-rescue-b.webp · 질의응답 = firstin-s-ind-ask-b.webp · 지휘권 선언 = firstin-s-ind-claim-b.webp · 전략 갈림길 = firstin-s-ind-plan-b.webp · 소방 · 경찰 지원 = firstin-s-ind-more-b.webp\n[강의] 「실기평가표 해설」 17쪽의 지표 그림이다. 먼저 만든 다섯 장(새 조각 ⑪)과 같은 기준으로 맞췄다: 같은 남회색 무대, 사람은 상반신으로 크게, 차와 건물은 같은 바닥선.\n[기준] 화면 230×82 칸의 세 배(690×246), 5점 지표는 231×70. 경찰차 도색은 뜻을 알아보게 단순화한 것으로 실물 규격은 확인 필요.\n[그림] tools/firstin-deck/cut/r67_stage.py · r67_patrol.py · town/indic3d.py(갈림길 표지)",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 상황평가 · 보고 = firstin-s-ind-assess-b.webp · 불길에 방수 = firstin-s-ind-tactic-b.webp · 임무 지시 = firstin-s-ind-order-b.webp · 구조 → 구급차 = firstin-s-ind-rescue-b.webp · 질의응답 = firstin-s-ind-ask-b.webp · 지휘권 선언 = firstin-s-ind-claim-b.webp · 전략 갈림길 = firstin-s-ind-plan-b.webp · 소방 · 경찰 지원 = firstin-s-ind-more-b.webp\n[강의] 지표 열세 개를 장면으로 만든 판이다. 「실기평가표 해설」 17쪽은 더 작은 칸이라 「소방 그림 — 아이콘 50종」으로 바꿨고(2026-12-28 사용자 결정), 이 장면판은 큰 칸에 쓴다. 새 조각 ⑪의 앞 다섯과 같은 기준: 같은 남회색 무대, 사람은 상반신으로 크게, 차와 건물은 같은 바닥선.\n[기준] 화면 230×82 칸의 세 배(690×246), 5점 지표는 231×70. 경찰차 도색은 뜻을 알아보게 단순화한 것으로 실물 규격은 확인 필요.\n[그림] tools/firstin-deck/cut/r67_stage.py · r67_patrol.py · town/indic3d.py(갈림길 표지)",
    "tr": "morph"
   },
   {
@@ -46657,5 +46657,5 @@
    "tr": "morph"
   }
  ],
- "modified": "2026-12-28T07:02:58.000Z"
+ "modified": "2026-12-28T07:16:58.000Z"
 }
