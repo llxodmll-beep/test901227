@@ -178,7 +178,7 @@ def draw(shot, k, T, S, img, x, y):
         if k == 2: D.loop(['대응', '우선순위대로 가는가', '어긋나면 조정'])
     if shot == 'deploy':
         if k == 0:
-            D.tops([('cut', '발화층 · 직상층 먼저'), ('door', '위험구역'), ('near', '직전대기'), ('far', '자원대기소')], on=(0,), c=TL, gap=36, arrow=True, fs=32)
+            D.tops([('cut', '발화층 · 직상층 먼저'), ('door', '위험구역'), ('near', '직전대기'), ('stage', '자원대기소')], on=(0,), c=TL, gap=36, arrow=True, fs=32)
         if k == 1:
             D.bar(X, y + 150, W, 34, '#39435C', .3, .8, radius=6, shape='round')
             for i in range(12): D.bar(X + 30 + i * 86, y + 165, 44, 4, 'rgba(255,255,255,.6)', .5 + i * .05, .2)
