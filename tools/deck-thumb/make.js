@@ -20,7 +20,10 @@ const ROOT = path.join(__dirname, '../../taestep'), OUT = path.join(ROOT, 'decks
       const w = await p.evaluate(async u => { const im = new Image(); im.src = u; await im.decode(); const k = document.createElement('canvas'); k.width = 960; k.height = 540; k.getContext('2d').drawImage(im, 0, 0); return k.toDataURL('image/webp', .8).split(',')[1]; }, 'data:image/png;base64,' + png.toString('base64'));
       fs.writeFileSync(path.join(OUT, x.id + '.webp'), Buffer.from(w, 'base64')); ix[x.id] = { m: x.modified, h, n }; console.log(x.id, n.join(',')); }
     await p.close(); };
-  await Promise.all([work(), work(), work()]); await b.close();
+  await Promise.all([work(), work(), work()]);
+  /* s = 아주 작게 줄인 그림(28×16, 글자로 담음) — 카드 그림을 받는 동안 검은 칸 대신 바탕에 깔린다(2026-12-29) */
+  const q = await c.newPage(); await q.goto(URL0 + 'device.html'); for (const id of Object.keys(ix)) if (!ix[id].s) ix[id].s = await q.evaluate(async u => { const im = new Image(); im.src = u; await im.decode(); const k = document.createElement('canvas'); k.width = 28; k.height = 16; const g = k.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, 28, 16); return k.toDataURL('image/webp', .3).split(',')[1]; }, 'data:image/webp;base64,' + fs.readFileSync(path.join(OUT, id + '.webp')).toString('base64'));
+  await b.close();
   for (const f of fs.readdirSync(OUT)) if (f.endsWith('.webp') && !ix[f.slice(0, -5)]) { fs.unlinkSync(path.join(OUT, f)); console.log('지움', f); }
   fs.writeFileSync(IX, '{\n' + Object.keys(ix).sort().map(k => JSON.stringify(k) + ': ' + JSON.stringify(ix[k])).join(',\n') + '\n}\n'); console.log(Object.keys(ix).length + '개');
 })();
