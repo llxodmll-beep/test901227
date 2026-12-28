@@ -146,6 +146,7 @@ body.presenter { overflow: hidden; }
 .pv-side { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
 .pv-label { font-size: 13px; font-weight: 700; letter-spacing: .1em; color: var(--a-accent); margin-top: 6px; }
 #pvNotes { flex: 1; min-height: 0; overflow: auto; white-space: pre-wrap; font-size: 19px; line-height: 1.65; padding: 14px 16px; border-radius: 10px; background: var(--a-bg2); border: 1px solid var(--a-line); }
+.pv-n { margin: 0 -8px; padding: 0 8px; border-radius: 8px; } .pv-n.on { background: var(--a-accent-soft); box-shadow: inset 3px 0 0 var(--a-accent); }
 .pv-end { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; color: var(--a-muted); }
 .pv-bar { display: flex; gap: 12px; padding: 0 20px 20px; } .pv-bar button { flex: 1; height: 58px; border-radius: 8px; border: 1px solid var(--a-line); background: var(--a-bg2); font-size: 18px; font-weight: 700; cursor: pointer; }
 .pv-bar button.pri { background: var(--a-accent); color: var(--a-accent-ink); border-color: var(--a-accent); flex: 2; }
