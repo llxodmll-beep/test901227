@@ -15,7 +15,7 @@
  "footer": "실기평가표 해설",
  "folder": "I.C.T.C 교육안",
  "created": "2026-12-24T00:00:00.000Z",
- "modified": "2026-12-28T16:15:30.000Z",
+ "modified": "2026-12-28T16:20:36.000Z",
  "slides": [
   {
    "id": "opening",
@@ -21252,7 +21252,7 @@
      "y": 320,
      "w": 308.0,
      "h": 280.0,
-     "src": "media/firstin-v-dx-size-a.jpg",
+     "src": "media/firstin-v-dx-size-b.jpg",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -21265,7 +21265,7 @@
      "step": 1,
      "exit": 2,
      "rd": 0,
-     "vsrc": "media/firstin-v-dx-size-a.mp4"
+     "vsrc": "media/firstin-v-dx-size-b.mp4"
     },
     {
      "id": "s0999",
@@ -21322,7 +21322,7 @@
      "y": 320,
      "w": 308.0,
      "h": 280.0,
-     "src": "media/firstin-v-dx-vic-a.jpg",
+     "src": "media/firstin-v-dx-vic-b.jpg",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -21335,7 +21335,7 @@
      "step": 1,
      "exit": 2,
      "rd": 0,
-     "vsrc": "media/firstin-v-dx-vic-a.mp4"
+     "vsrc": "media/firstin-v-dx-vic-b.mp4"
     },
     {
      "id": "s1002",
@@ -22974,7 +22974,7 @@
      "y": 320,
      "w": 470.0,
      "h": 280.0,
-     "src": "media/firstin-v-dx-vic-a.jpg",
+     "src": "media/firstin-v-dx-vic-b.jpg",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -22987,7 +22987,7 @@
      "step": 3,
      "exit": 4,
      "rd": 0,
-     "vsrc": "media/firstin-v-dx-vic-a.mp4"
+     "vsrc": "media/firstin-v-dx-vic-b.mp4"
     },
     {
      "id": "s1071",
@@ -29799,7 +29799,7 @@
      "y": 489.0,
      "w": 388,
      "h": 253,
-     "src": "media/firstin-v-dx-size-a.jpg",
+     "src": "media/firstin-v-dx-size-b.jpg",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -29812,7 +29812,7 @@
      "rd": 0,
      "step": 1,
      "exit": 2,
-     "vsrc": "media/firstin-v-dx-size-a.mp4"
+     "vsrc": "media/firstin-v-dx-size-b.mp4"
     },
     {
      "id": "s1349",
@@ -71222,7 +71222,7 @@
      "y": 541.0,
      "w": 388,
      "h": 201,
-     "src": "media/firstin-v-dx-vic-a.jpg",
+     "src": "media/firstin-v-dx-vic-b.jpg",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -71235,7 +71235,7 @@
      "rd": 0,
      "step": 1,
      "exit": 2,
-     "vsrc": "media/firstin-v-dx-vic-a.mp4"
+     "vsrc": "media/firstin-v-dx-vic-b.mp4"
     },
     {
      "id": "s3318",
@@ -72305,7 +72305,7 @@
      "y": 320,
      "w": 308.0,
      "h": 280.0,
-     "src": "media/firstin-v-dx-vic-a.jpg",
+     "src": "media/firstin-v-dx-vic-b.jpg",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -72318,7 +72318,7 @@
      "step": 1,
      "exit": 2,
      "rd": 0,
-     "vsrc": "media/firstin-v-dx-vic-a.mp4"
+     "vsrc": "media/firstin-v-dx-vic-b.mp4"
     },
     {
      "id": "s3373",
@@ -85248,7 +85248,7 @@
      "y": 320,
      "w": 528.0,
      "h": 280.0,
-     "src": "media/firstin-v-dx-vic-a.jpg",
+     "src": "media/firstin-v-dx-vic-b.jpg",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -85261,7 +85261,7 @@
      "step": 2,
      "exit": 3,
      "rd": 0,
-     "vsrc": "media/firstin-v-dx-vic-a.mp4"
+     "vsrc": "media/firstin-v-dx-vic-b.mp4"
     },
     {
      "id": "s3948",
@@ -104611,7 +104611,7 @@
      "y": 456.0,
      "w": 388,
      "h": 262,
-     "src": "media/firstin-v-dx-vic-a.jpg",
+     "src": "media/firstin-v-dx-vic-b.jpg",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -104624,7 +104624,7 @@
      "rd": 0,
      "step": 3,
      "exit": 4,
-     "vsrc": "media/firstin-v-dx-vic-a.mp4"
+     "vsrc": "media/firstin-v-dx-vic-b.mp4"
     },
     {
      "id": "s3064",
