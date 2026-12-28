@@ -1,7 +1,7 @@
 """43쪽 클릭 3 들것 장면의 구급대원 걸음 새 판(2026-12-28 사용자 지적 「다리모양 움직임이 너무 어색해」). r51_litter.py 의 그림 · 때를 쓰고, 구급대원의 다리(와 마중 나올 때는 온몸)만 입체 모형의 걸음으로 바꾼다.
   왜 어색했나: 다리 그림이 세 자세뿐이라 두 다리가 엇갈리지 않았고, 오른쪽 위로 가면서 몸은 오른쪽 아래를 봤다(게걸음).
   이제: 디딘 발은 몸이 나아간 만큼 정확히 뒤로 가고(미끄러짐 없음), 몸은 가는 쪽을 보며, 들것 앞에서 발을 옮겨 돌아선 뒤 잡는다.
-  1) SRC=<원본> python3 r63_medwalk.py jobs <폴더>  → j0~2.json(렌더 일감)   2) 모형 렌더(town/medic/med4.py j*.json)   3) RD=<폴더> SRC=<원본> [TO=<폴더>] python3 r63_medwalk.py [초 …] → firstin-s-litter-b.webp"""
+  1) SRC=<원본> python3 r63_medwalk.py jobs <폴더>  → j0~2.json(렌더 일감)   2) 모형 렌더(걷는 뼈대 모형 — 4쪽 인물 도구와 함께 쓰여 저장소에는 없음)   3) RD=<폴더> SRC=<원본> [TO=<폴더>] python3 r63_medwalk.py [초 …] → firstin-s-litter-b.webp"""
 import os, sys, json, math
 _D = os.path.dirname(os.path.abspath(__file__)); _a = sys.argv; sys.argv = ['x']; _s = open(_D + '/r51_litter.py', encoding='utf-8').read(); exec(compile(_s[:_s.index("if __name__ == '__main__':")], 'r51', 'exec')); sys.argv = _a
 MS = 40; SE = math.sin(math.radians(28)); PM = 80.; GOAL = (584 - FOOT[0], 742 - FOOT[1]); T_CF = 3.98; RD = os.environ.get('RD', _a[2] if len(_a) > 2 and _a[1] == 'jobs' else '')
