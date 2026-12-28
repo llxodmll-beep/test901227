@@ -1353,3 +1353,28 @@ body.studio .item.shut { padding-block: 4px; } body.studio .item.shut > :not(.it
 body.studio .panel-body > .sub-h:first-child { margin-top: -8px; box-shadow: none; }
 @media (pointer: coarse) { body.studio .it-t { height: 44px; } body.studio .item-h button:not(.it-t) { width: 36px; height: 44px; } }
 @media (prefers-reduced-motion: reduce) { body.studio .it-t svg { transition: none; } }
+/* ===== 편집 화면 글자 위계 · 누르는 크기 (2026-12-28 사용자 요청, 다른 화면의 메뉴와 같은 기준) =====
+   묶음 이름(넣기 · 도구 · 맞춤 · 이 장 · 오른쪽 구역 제목) 굵게 밝게 > 단추 · 칸 이름은 한 단계 옅게 > 덧말 14. 고른 탭 = 흰 칸 + 주황 막대 하나. 누르는 높이 마우스 40 · 손가락 44 */
+body.studio button, body.studio .brand { -webkit-tap-highlight-color: transparent; }
+body.studio .top .btn, body.studio .canvas-bar .btn, body.studio .rail .btn.add { height: 40px; min-height: 40px; font-size: 16px; } body.studio .title-in { height: 40px; font-size: 17px; } body.studio .top .state { font-size: 14px; } body.studio .top .brand { min-height: 40px; }
+body.studio .tools > button, body.studio .tools .tb { height: 40px; font-size: 16px; font-weight: 500; color: #C4C4C1; } body.studio .tools > button:hover { color: #fff; }
+body.studio .tfd, body.studio .tools > .tfd { height: 40px; font-size: 16px; font-weight: 800; color: #F2F2F0; }
+body.studio .panel > .tabs button { height: 40px; min-height: 40px; font-size: 16px; } body.studio .panel > .tabs button.on, body.studio .panel > .tabs button.on:hover { box-shadow: inset 0 -4px 0 #F0863A; }
+body.studio .pfd { font-size: 17px; font-weight: 800; } body.studio .panel .sub-h small { font-size: 14px; }
+body.studio .panel-body .f > span, body.studio .panel-body label > span { font-size: 15px; letter-spacing: 0; } body.studio .panel-body small, body.studio .panel-body .muted, body.studio .panel-body .small { font-size: 14px; opacity: 1; }
+body.studio .panel-body .btn, body.studio .panel-body .seg button, body.studio .it-t span { font-size: 15px; } body.studio .panel-body .btn { min-height: 40px; }
+body.studio .rail-item .no { font-size: 14px; } body.studio .rail-sec { font-size: 15px; min-height: 40px; } body.studio .menu button { font-size: 16px; min-height: 40px; } body.studio .menu small { font-size: 14px; }
+@media (max-width: 1999px) { body.studio .tools > button, body.studio .tools .tb, body.studio .tools > .tfd { font-size: 15px; } }
+@media (min-width: 1800px) and (max-width: 1999px) { body.studio .tools > button:not(.tfd) { padding: 0 9px; } }
+@media (max-width: 1499px) { body.studio .top .btn { font-size: 15px; } }
+@media (pointer: coarse) { body.studio .top .btn, body.studio .title-in, body.studio .top .brand, body.studio .canvas-bar .btn, body.studio .rail .btn.add, body.studio .tools > button, body.studio .tools .tb, body.studio .tfd, body.studio .tools > .tfd, body.studio .panel > .tabs button, body.studio .panel-body .btn, body.studio .rail-sec, body.studio .menu button { height: auto; min-height: 44px; } }
+/* 머리줄 [발표] · [저장] 옆 그림자는 줄이 화면보다 길어 밀 수 있을 때만 — 늘 있으면 [내보내기]가 가려져 보인다 */
+body.studio .top:not(.more) #btSave, body.studio .top:not(.more) #btPlay { box-shadow: none; }
+@media (min-width: 1101px) and (max-width: 1340px) { body.studio .studio-main { grid-template-columns: 190px minmax(0, 1fr) 340px; } }
+body.studio .panel-body .tb { height: 40px; font-size: 14px; } body.studio .panel-body .oname { min-height: 40px; font-size: 15px; } body.studio .panel-body .tl-h, body.studio .panel-body .tl b, body.studio .panel-body [class^=tl] { font-size: 14px; }
+body.studio .it-t { height: 40px; } body.studio .it-t b { font-size: 14px; } body.studio .item-h button:not(.it-t) { min-width: 32px; height: 40px; font-size: 15px; } body.studio .rail-sec small, body.studio .rail-item .lay { font-size: 14px; }
+@media (max-width: 1280px) { body.studio .top #btPlay { right: 62px; } }
+@media (pointer: coarse) { body.studio .top #btHome, body.studio .panel-body select, body.studio .panel-body input:not([type=checkbox]):not([type=range]):not([type=color]) { min-height: 44px; } body.studio .panel-body .tb, body.studio .panel-body .oname { height: auto; min-height: 44px; } body.studio .it-t, body.studio .item-h button:not(.it-t) { height: 44px; } }
+@media (min-width: 761px) and (max-width: 1100px) { body.studio .canvas-bar .btn { font-size: 15px; padding: 0 12px; } body.studio .canvas-bar { gap: 6px; } }
+body.studio .el-head { font-size: 18px; } body.studio .el-head b { font-weight: 800; color: #F2F2F0; } body.studio .panel-body .bar.fmt { align-items: center; } body.studio .panel-body .grid2 { align-items: end; }
+@media (pointer: coarse) { body.studio .panel-body .sws { gap: 8px; } body.studio .panel-body .sws button { width: 40px; height: 40px; } body.studio .panel-body .sws input[type=color] { width: 44px; height: 42px; min-height: 0; } }
