@@ -1697,7 +1697,7 @@ def tierlines(lst):
 els = head('2부 평가 세부지표', '10점 지표 다섯 개가 점수의 절반이다')
 X0, W0 = 96, 1728; TIER = [(10, OR, 0, 50), (7, TEAL, 50, 35), (5, '#5C7CA8', 85, 15)]
 els += [S(X0, 284, W0, 92, '#E6EAF1', shape='round', radius=14, anim='none'), T(X0, 296, W0, 68, '실기평가 100점', 42, '#33415C', 800, 'center', lh=1.6, exit=1)]
-IND7 = dict(zip([i['name'] for i in IND if i['pt'] == 7], ('info', 'water', 'risk', 'radio', 'hand'))); IND10 = dict(zip([i['name'] for i in IND if i['pt'] == 10], ('assess', 'tactic', 'order', 'rescue', 'ask'))); IND5 = dict(zip([i['name'] for i in IND if i['pt'] == 5], ('claim', 'plan', 'more')))      # 지표 열세 개를 한 기준의 무대 그림으로(2026-12-28 사용자 요청 「밸런스를 맞춰줘」) = cut/r67_stage.py
+IND7 = dict(zip([i['name'] for i in IND if i['pt'] == 7], ('info', 'water', 'risk', 'radio', 'hand'))); IND10 = dict(zip([i['name'] for i in IND if i['pt'] == 10], ('assess', 'tactic', 'order', 'rescue', 'ask'))); IND5 = dict(zip([i['name'] for i in IND if i['pt'] == 5], ('claim', 'plan', 'more')))      # 지표 열세 개를 한 기준의 칸으로, 그림은 아이콘 50종만(2026-12-28 사용자 결정) = cut/r69_tiles.py
 for k, (pt, col, a0, n_) in enumerate(TIER):
     lst = [i for i in IND if i['pt'] == pt]; x = X0 + W0 * a0 / 100; w = W0 * n_ / 100 - (0 if k == 2 else 6); st = k + 1; rows = len(lst); h = (490 - 10 * (rows - 1)) / rows
     els.append(S(x, 284, w, 92, col, shape='round', radius=14, step=st, anim='wipe', dur=.9))
@@ -1708,7 +1708,7 @@ for k, (pt, col, a0, n_) in enumerate(TIER):
         els.append(S(x, y, w, h, CARD, shape='round', radius=12, stroke=LINE, sw=2, step=st, anim='fold', delay=d)); els.append(S(x, y, 8, h, col, shape='rect', radius=0, step=st, anim='fade', delay=d + .1))
         if k < 2: els.append(T(x + 28, y, w - (270 if k == 0 else 44), h, i['name'] + (' <span style="color:%s">★</span>' % OR if i['star'] else ''), 33 if k == 0 else 29, INK, 800, lh=h / (33 if k == 0 else 29), ls=-0.03, step=st, anim='fade', delay=d + .12))
         else: els.append(T(x + 22, y + 9, w - 26, 68, '<br>'.join(TWO[i['name']]), 27, INK, 800, nogrow=1, lh=1.22, ls=-0.03, step=st, anim='fade', delay=d + .12))
-        els.append(img('s-ind-%s-b.webp' % (IND10, IND7, IND5)[k][i['name']], *((x + w - 236, y + 4, 230, 82) if k < 2 else (x + 18, y + h - 76, 231, 70)), fit='contain', step=st, anim='pop', delay=round(d + .25, 2)))
+        els.append(img('s-ind-%s-c.webp' % (IND10, IND7, IND5)[k][i['name']], *((x + w - 236, y + 4, 230, 82) if k < 2 else (x + 18, y + h - 76, 231, 70)), fit='contain', step=st, anim='pop', delay=round(d + .25, 2)))
 xp = X0 + W0 * .7
 els += [S(xp - 3, 262, 6, 126, RED_, shape='rect', radius=0, step=2, anim='drop', delay=1.3), S(xp - 100, 212, 200, 50, RED_, '합격선 70점', 28, '#FFFFFF', radius=25, step=2, anim='pop', delay=1.5)]
 els.append(band('10점 다섯 개를 모두 받아도 50점' + ARW + '7점 지표까지 챙겨야 70점을 넘는다', 4))
@@ -2355,6 +2355,16 @@ for _s in deck['slides']:
                 _n.pop(_q, None)
                 if _q in _l: _n[_q] = _l[_q]
             _e.insert(_j[-1] + 1, _n)
+# 글씨를 대신하는 작은 그림은 「소방 그림 — 아이콘 50종」으로(2026-12-28 사용자 결정). 한 쪽의 그림이 모두 50종으로 대신되는 쪽만 바꾼다(그림체를 섞지 않는다) — 칸은 cut/r70_ictile.py
+I50 = {'ex-enroute': '17s 47s 19s', 'ex-declare': '1s 15s 1t 21t 25t 18t 18s 21s 25s', 'ex-request': '25s 19s 25s', 'ex-radio': '25t 26t 25t 26t 24s', 'ex-qa': '16s 30s 19s 30s'}
+for _q in deck['slides']:
+    if _q['id'] in I50:
+        _e = [e for e in _q['els'] if 's-dx-' in (e.get('src') or '')]; _n = I50[_q['id']].split(); assert len(_e) == len(_n), (_q['id'], len(_e))
+        for e, n in zip(_e, _n): assert ('-%sa.' % n[-1]) in e['src'], (_q['id'], e['src'], n); e['src'] = 'media/firstin-s-i50-%02d-%sa.webp' % (int(n[:-1]), n[-1])
+        if _q['id'] in ('ex-radio', 'ex-enroute'):
+            for e in _q['els']:
+                for a, n in (('s-radio-b.', 15), ('s-side-pump-a.', 1), ('s-side-tank-a.', 2), ('s-side-amb-a.', 6)):
+                    if a in (e.get('src') or ''): e.update(src='media/iso/i50-%02d-a.webp' % n, fit='contain')
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 tot = 0
 for s in SL:
