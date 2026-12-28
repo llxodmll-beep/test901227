@@ -1084,9 +1084,9 @@ def scene_slide(i):
 # 해설 장 그림: (그림, 가운데 x%, y%, 당기는 배율, 이름표) — 그 지표에서 눈이 가야 할 대상
 FOCUS = dict(enroute=('enroute3', 40, 58, 1.12, '21쪽 마지막 도착 화면이 그대로 이어진다'), declare=('cmd', 71, 71, 1.35, '도착 직후의 현장지휘관'),
              sizeup=('cmd', 67, 40, 1.35, '3층 화염 · 4층 구조대상자'), strategy=('entry', 76, 66, 1.4, '출입구로 진입하는 대원'),
-             priority=('entry', 65, 34, 1.5, '4층 창가의 구조대상자'), deploy=('entry', 80, 74, 1.25, '소화전 → 중요 탱크 → 1선 펌프로 이어진 물길'),
+             priority=('entry', 65, 34, 1.5, '4층은 구조대원이 구조대상자에게, 3층은 진압대원이 방수 — 한 건물에서 순서가 보인다'), deploy=('entry', 80, 74, 1.25, '소화전 → 중요 탱크 → 1선 펌프로 이어진 물길'),
              assign=('entry', 76, 66, 1.45, 'D방면에서 연소확대를 막는 방수조'), request=('cmd', 73, 70, 1.3, '요청으로 도착한 사다리차와 뒤따르는 차'),
-             risk=('entry', 67, 40, 1.3, '연기 · 화염 — 위험 징후'), safety=('entry', 73, 62, 1.6, '집결 · 인원점검과 들것 인계'),
+             risk=('entry', 67, 40, 1.3, '불난 창 · 떨어진 외장재 · 골목의 전기차 불 — 안팎의 위험이 한눈에'), safety=('entry', 73, 62, 1.6, '집결 · 인원점검과 들것 인계'),
              radio=('cmd', 71, 71, 1.45, '무전하는 현장지휘관'), handover=('handover', 71.2, 78, 1.0, '대면 인수인계'), qa=('qa', 26, 50, 1.0, '평가실 — 선착대장이 있는 칸'))
 
 
@@ -1106,7 +1106,7 @@ def explain_slide(i):
         q = v / fz
         return max(0, min(100, round((c - a * q) / (1 - q) * 100, 1))) if q < 1 else 50
     pic.update(x=0, y=0, w=pw, h=ph, px=_p(fcx / 100.0, wv, ax), py=_p(fcy / 100.0, hv, ay), zoom=fz, kbAmt=.25)
-    if i['shot'] in ('deploy', 'assign', 'request', 'safety', 'radio'):      # 바로 앞 장의 그 장면(2026-12-28): 같은 그림 두 장이 되풀이되어 지표와 이어지지 않던 것. 앞 장을 바꾸면 cut/r58_exscene.mjs · .py 로 다시 뽑는다
+    if i['shot'] in ('priority', 'deploy', 'assign', 'request', 'risk', 'safety', 'radio'):      # 바로 앞 장의 그 장면(2026-12-28): 같은 그림 두 장이 되풀이되어 지표와 이어지지 않던 것. 앞 장을 바꾸면 cut/r58_exscene.mjs · .py 로 다시 뽑는다
         pic = dict(img('g-ex-%s.jpg' % i['shot'], 0, 0, pw, ph, fit='cover', kb='zoom-in', anim='fade'), kbAmt=.12, kbSpeed=.55)
     els = [S(0, 0, 1920, 1080, '#0B1121', shape='rect', radius=0, anim='none'), pic,
            shade('right', 420, 0, 584, 1080),
