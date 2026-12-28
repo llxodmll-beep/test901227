@@ -139,7 +139,7 @@ def draw(shot, k, T, S, img, x, y):
             D.box(X, Y, 300, 104, '구조대상자<br>위험요인', 31, on=OR, d=.35, anim='left')
             D.pic('s-radio-b.webp', X + 370, y + 52, 47, 140, .6, anim='rise')
             for i in range(3): D.bar(X + 486 + i * 16, Y + 34 - i * 10, 5, 36 + i * 20, OR, .85 + i * .15, .3, anim='fade', radius=3, shape='round')
-            for i, (n, w, h, t) in enumerate((('s-who-crew-a.webp', 126, 106, '진압대원'), ('s-who-resc-a.webp', 126, 106, '구조대원'), ('s-who-ems-a.webp', 126, 106, '구급대원'))):      # 차 대신 대원(2026-12-28 사용자 요청)
+            for i, (n, w, h, t) in enumerate((('s-half-crew-a.webp', 126, 106, '진압대원'), ('s-half-resc-a.webp', 126, 106, '구조대원'), ('s-half-ems-a.webp', 126, 106, '구급대원'))):      # 차 대신 대원(2026-12-28 사용자 요청)
                 D.pic(n, X + 629 + i * 166 - w / 2, y + 154 - h, w, h, 1.0 + i * .2, anim='rise')
                 D.txt(X + 546 + i * 166, y + 160, 166, t, 25, '#FFFFFF', 1.3 + i * .2, 'center')
     if shot == 'declare':
