@@ -1,0 +1,16 @@
+# 레퍼런스 교안용 인물 조각: 입체 사람 + 의자를 투명 바탕으로. isoman.py 결과폴더 이름…
+import sys; A=sys.argv[1:]
+import os; HERE=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); __file__=HERE+'/ochair.py'; sys.argv=['x','/tmp']; exec(open(HERE+'/ochair.py',encoding='utf8').read().split('\nw = bpy.data.worlds.new')[0])
+import numpy as np
+P_=__import__('os').environ['PP'] + '/'; z=np.load(P_+'men.npz'); KS=['c0','c1','c2','c3','e0','e1','e2','k0']; al=np.load(P_+'albedo.npy').astype(np.float32)[::-1]/255
+im=bpy.data.images.new('al',4096,2048,alpha=False); im.pixels.foreach_set(np.dstack([al,np.ones(al.shape[:2],np.float32)]).astype(np.float32).ravel()); im.update(); sc=bpy.context.scene
+ma=bpy.data.materials.new('p'); ma.use_nodes=True; t=ma.node_tree; n=t.nodes.new('ShaderNodeTexImage'); n.image=im; p=t.nodes['Principled BSDF']; t.links.new(n.outputs[0],p.inputs['Base Color']); p.inputs['Roughness'].default_value=.7
+ochair(0,0,0); CH=[o for o in sc.objects if o.type=='MESH']; MN={}
+for i,k in enumerate(KS):
+    m=bpy.data.meshes.new(k); m.from_pydata(z[k+'_v'].tolist(),[],z[k+'_f'].tolist()); q=m.uv_layers.new(name='b'); u=z[k+'_u'].reshape(-1,2)*.996+.002; u=(u+np.float32([i%4,1-i//4]))/np.float32([4,2]); q.data.foreach_set('uv',u.astype(np.float32).ravel()); m.polygons.foreach_set('use_smooth',np.ones(len(m.polygons),bool)); m.materials.append(ma); o=bpy.data.objects.new(k,m); sc.collection.objects.link(o); MN[k]=o
+cd=bpy.data.cameras.new('c'); cam=bpy.data.objects.new('c',cd); sc.collection.objects.link(cam); sc.camera=cam; cd.type='ORTHO'; w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; b=w.node_tree.nodes['Background']; b.inputs[0].default_value=(.66,.71,.85,1); b.inputs[1].default_value=.85; sun=bpy.data.lights.new('s','SUN'); sun.energy=2.5; sun.angle=.15; so=bpy.data.objects.new('s',sun); sc.collection.objects.link(so)
+sc.render.engine='CYCLES'; sc.cycles.samples=40; sc.cycles.use_denoising=True; sc.render.threads_mode='FIXED'; sc.render.threads=2; sc.render.film_transparent=True; sc.view_settings.view_transform='Standard'; sc.render.image_settings.file_format='PNG'; sc.render.image_settings.color_mode='RGBA'; sc.render.resolution_x,sc.render.resolution_y=900,1000; sc.render.resolution_percentage=100
+J=dict([('s-sit-control-b',('c0',-24,34)),('s-sit-control-boom-b',('c3',34,30)),('s-sit-eval-b',('e0',-24,34)),('s-sit-eval-write-b',('e1',-24,34)),('s-sit-control-side-a',('c1',-78,24)),('s-sit-control-front-a',('c1',-142,20)),('s-sit-eval-side-a',('e1',-78,24)),('s-sit-eval-front-a',('e2',-142,20)),('s-sit-eval-think-a',('e2',70,24)),('s-stand-radio-back-a',('k0',-28,26)),('s-stand-radio-side-a',('k0',68,20)),('s-stand-radio-front-a',('k0',148,16))])
+for nm in A[1:] or J:
+    k,az,el=J[nm]; st=k=='k0'; [setattr(o,'hide_render',st) for o in CH]; [setattr(o,'hide_render',q!=k) for q,o in MN.items()]; a,e=R(az),R(el); v=Vector((math.sin(a)*math.cos(e),math.cos(a)*math.cos(e),-math.sin(e))); cam.location=Vector((0,.1 if not st else .03,.68 if not st else .92))-v*20; cam.rotation_euler=v.to_track_quat('-Z','Y').to_euler(); r=Vector((math.cos(a),-math.sin(a),0)); so.rotation_euler=(v*.7+r*.55+Vector((0,0,-1.0))).to_track_quat('-Z','Y').to_euler(); cd.ortho_scale=1.75 if not st else 2.1; sc.render.filepath=A[0]+'/'+nm+'.png'; bpy.ops.render.render(write_still=True); print('OK',nm,flush=True)
+os._exit(0)
