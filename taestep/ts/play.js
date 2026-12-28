@@ -46,10 +46,21 @@
   }
 
   /* ---------- 발표자 화면 ---------- */
+  /* ---------- 안쪽 접기(2026-12-28 사용자 요청) ----------
+     노트에서 출처 · 그림 · 디자인처럼 말하지 않는 메모는 한 묶음으로 접어, 말할 내용이 먼저 보이게 한다. 확인 필요 · 주의 · 멘트는 접지 않는다.
+     묶음은 다음 [제목]이나 빈 줄에서 끝난다(뒤에 이어지는 말할 내용을 함께 숨기지 않으려고). 기억은 이 기기의 taestep:fold:notes */
+  const CHV = '<svg class="fv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'; let nf = {}; try { nf = JSON.parse(localStorage.getItem('taestep:fold:notes')) || {}; } catch (e) { }
+  const nfSet = (k, v) => { nf[k] = v ? 1 : 0; try { localStorage.setItem('taestep:fold:notes', JSON.stringify(nf)); } catch (e) { } };
+  const SRC = /^\s*\[\s*(?:(?:사진|사례|그림|영상)?\s*출처|근거|그림|사진|바탕|디자인|배경|원본|표지|보완|미니어처 판|검색 요약|확인 범위|V\d)/;
+  const noteCut = t => { const out = []; let on = false, g = null; String(t || '').split('\n').forEach(l => { if (/^\s*\[/.test(l)) on = SRC.test(l); else if (!l.trim() || /^\s*[▶▷]/.test(l)) on = false; if (!g || g.src !== on && (on || l.trim())) out.push(g = { src: on, L: [] }); g.L.push(l); });
+    return out.some(x => !x.src && x.L.some(l => l.trim())) ? out : [{ src: false, L: String(t || '').split('\n') }]; }; // 온통 메모뿐이면 접지 않는다
+  const noteFold = (L, moved) => { const d = document.createElement('details'), m = document.createElement('summary'), n = L.filter(l => l.trim()).length; d.className = 'nt-src'; d.open = !!nf.src; m.innerHTML = CHV + `<span>출처 · 제작 메모</span><small>${n}줄</small>`;
+    m.onclick = e => { nfSet('src', !d.open); if (e.detail) m.blur(); }; d.addEventListener('toggle', () => moved && moved()); d.append(m); return d; };
+  const keyFold = e => (e.key === ' ' || e.key === 'Enter') && e.target.closest && e.target.closest('.nt-src > summary, .pv-fd, #endScr button'); // 접는 제목에 초점이 있으면 글쇠를 장 넘기기로 쓰지 않는다
   if (q.get('view') === 'presenter') {
     document.body.className = 'presenter';
     document.body.innerHTML = `<div class="pv"><div class="pv-top"><b>${TS.E(deck.title)}</b><span id="pvPage"></span><span class="sp"></span><span id="pvTimer" title="누르면 0으로">00:00</span><span id="pvClock"></span></div>
-      <div class="pv-main"><div class="pv-cur"><div id="pvCur"></div></div><div class="pv-side"><div class="pv-label">다음 장</div><div id="pvNext"></div><div class="pv-label">발표 노트</div><div id="pvNotes"></div></div></div>
+      <div class="pv-main"><div class="pv-cur"><div id="pvCur"></div></div><div class="pv-side"><div class="pv-label"><button type="button" class="pv-fd" data-k="next">${CHV}<span>다음 장</span></button></div><div id="pvNext"></div><div class="pv-label">발표 노트</div><div id="pvNotes"></div></div></div>
       <div class="pv-bar"><button id="pvPrev">◀ 이전</button><button id="pvNextBtn" class="pri">다음 ▶</button></div></div>`;
     let t0 = 0;
     /* 노트 자동 이동: 줄 맨 앞의 '클릭 1' · '(클릭 1)' · '▶ [클릭 2~4]' · '클릭①' 을 지금 클릭 수와 맞춰 그 대목을 밝히고 위로 올린다.
@@ -62,10 +73,10 @@
       const box = $('pvNotes');
       if (cur !== nCur) {
         nCur = cur; nHit = null; cues = []; box.textContent = ''; box.scrollTop = 0; let blk = null;
-        (S[cur].notes || '(노트 없음)').split('\n').forEach(l => {
-          const m = CUE.exec(l); if (m || HEAD.test(l) || !blk) { blk = document.createElement('div'); blk.className = 'pv-n'; box.appendChild(blk); if (m) cues.push({ at: num(m[1]), el: blk }); } else blk.append('\n');
+        noteCut(S[cur].notes || '(노트 없음)').forEach(g => { const to = g.src ? noteFold(g.L) : box; if (g.src) box.appendChild(to); blk = null; g.L.forEach(l => {
+          const m = CUE.exec(l); if (m || HEAD.test(l) || !blk) { blk = document.createElement('div'); blk.className = 'pv-n'; to.appendChild(blk); if (m) cues.push({ at: num(m[1]), el: blk }); } else blk.append('\n');
           blk.append(l || '\u00a0');
-        });
+        }); });
       }
       const hit = step ? cues.filter(c => c.at <= step).reduce((a, c) => !a || c.at > a.at ? c : a, null) : null; if (hit === nHit) return;
       if (nHit) nHit.el.classList.remove('on'); nHit = hit;
@@ -75,21 +86,24 @@
     const reHit = () => { if (nHit) toHit('auto'); }; addEventListener('resize', reHit); if (document.fonts) { document.fonts.ready.then(reHit); document.fonts.addEventListener('loadingdone', reHit); } // 글꼴이 늦게 들어오거나 창 크기가 바뀌면 줄이 달라진다
     /* 미리보기: 지금 장은 누른 만큼만, 다음 장은 끝까지 누른 모습(사라질 요소는 뺌) — 나왔다 사라지는 요소끼리 겹쳐 보이지 않게 */
     const only = (el, step) => el.querySelectorAll('[data-step], [data-exit]').forEach(x => { if (+x.dataset.step > step || +x.dataset.exit <= step) x.style.visibility = 'hidden'; });
-    const draw = (cur, step) => {
+    let last = [0, 0]; const draw = (cur, step) => { last = [cur, step];
       only(TS.thumb(deck, S[cur], cur, N, $('pvCur')), step || 0);
       if (cur + 1 < N) only(TS.thumb(deck, S[cur + 1], cur + 1, N, $('pvNext')), Infinity); else $('pvNext').innerHTML = '<div class="pv-end">마지막 장입니다</div>';
       notesTo(cur, step); $('pvPage').textContent = `${NO(cur)} / ${NT}` + (step ? ` · ${step}번째 클릭` : '');
     };
+    const nextFold = () => { const on = nf.next !== 0; $('pvNext').hidden = !on; document.querySelector('.pv-side').classList.toggle('no-next', !on); document.querySelector('.pv-fd').setAttribute('aria-expanded', on); };
+    document.querySelector('.pv-fd').onclick = e => { nfSet('next', nf.next === 0); nextFold(); draw(...last); reHit(); if (e.detail) e.currentTarget.blur(); }; nextFold();
     draw(0, 0);
     if (ch) { ch.onmessage = e => { const m = e.data || {}; if (m.type === 'state') { if (!t0 && (m.cur || m.step)) t0 = Date.now(); draw(m.cur, m.step); } }; ch.postMessage({ type: 'hello' }); }
     const cmd = c => { if (!t0) t0 = Date.now(); if (ch) ch.postMessage({ type: 'cmd', cmd: c }); };
     $('pvPrev').onclick = () => cmd('prev'); $('pvNextBtn').onclick = () => cmd('next'); $('pvTimer').onclick = () => { t0 = Date.now(); };
-    addEventListener('keydown', e => { if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); cmd('next'); } else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); cmd('prev'); } });
+    addEventListener('keydown', e => { if (keyFold(e)) return; if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); cmd('next'); } else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); cmd('prev'); } });
     setInterval(() => { const d = new Date(); $('pvClock').textContent = d.toTimeString().slice(0, 5); const s = t0 ? Math.floor((Date.now() - t0) / 1000) : 0; $('pvTimer').textContent = TS.pad(Math.floor(s / 60)) + ':' + TS.pad(s % 60); }, 500);
     return;
   }
 
   /* ---------- 발표 ---------- */
+  const noteShow = t => { const b = $('notesText'); b.textContent = ''; b.parentNode.scrollTop = 0; noteCut(t || '(노트 없음)').forEach(g => { const x = g.L.join('\n'); if (!g.src) { const d = document.createElement('div'); d.textContent = x; b.append(d); } else { const f = noteFold(g.L, () => push()), d = document.createElement('div'); d.textContent = x; f.append(d); b.append(f); } }); };
   const stage = $('stage'), wrap = $('wrap'); if (deck.fxLite) stage.classList.add('fx-lite'); // 가벼운 효과(교안 설정 fxLite): 불빛 · 경광등을 화면과 섞지 않고 위에 얹어 그린다
   stage.addEventListener('error', ({target: media}) => {
     if (media.matches('video.ts-vid:not([loop])[poster]')) {
@@ -294,7 +308,7 @@
     armAuto(n, el);
     if (!fromBack) TS.countPrime(el);
     if (!fromBack) setTimeout(() => { if (cur === n) TS.countUp({ querySelectorAll: q2 => [...el.querySelectorAll(q2)].filter(x => !x.closest('[data-step]')) }); }, 450);
-    $('pgNow').textContent = NO(n); $('notesText').textContent = S[n].notes || '(노트 없음)';
+    $('pgNow').textContent = NO(n); noteShow(S[n].notes);
     try { history.replaceState(null, '', '#' + (n + 1)); } catch (e) { }
     if (EMBED) parent.postMessage({ type: 'taestep-play-slide', slide: n + 1 }, location.origin);
     tell();
@@ -366,9 +380,17 @@
 
   /* 도구 · 목록 · 노트 */
   const full = () => { const d = document, el = d.documentElement; try { if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else if (el.requestFullscreen) el.requestFullscreen().catch(() => { }); else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen(); else alert('이 기기의 브라우저는 전체 화면을 지원하지 않습니다.\n아이폰은 공유 → "홈 화면에 추가"로 앱처럼 열면 주소창 없이 볼 수 있습니다.'); } catch (e) { } };
+  /* 구역이 둘 이상이면 구역 제목을 눌러 접는다. 40장이 넘는 교안은 지금 구역만 펼친 채 연다(이 화면을 연 동안만 기억) */
+  let ovSec = [], ovOpen = []; const ovAt = i => ovSec.reduce((a, x, k) => x <= i ? k : a, -1);
+  const ovFold = () => { const o = $('overview'); if (!ovSec.length) return; o.querySelectorAll('.ov-item').forEach((b, i) => { const k = ovAt(i); b.hidden = k >= 0 && !ovOpen[k]; }); o.querySelectorAll('.ov-sec.fd').forEach(h => h.setAttribute('aria-expanded', !!ovOpen[+h.dataset.s])); $('ovAll').textContent = ovOpen.some(x => !x) ? '모두 펼치기' : '모두 접기'; };
   const overview = on => {
     const o = $('overview'); const want = on == null ? o.hidden : on; o.hidden = !want; if (!want) return;
-    if (!o.dataset.ready) { o.dataset.ready = '1'; S.forEach((s, i) => { if (s.section) { const h = document.createElement('div'); h.className = 'ov-sec'; h.textContent = s.section; o.querySelector('.ov-grid').appendChild(h); } const b = document.createElement('button'); b.className = 'ov-item'; b.dataset.i = i; b.setAttribute('aria-label', (i + 1) + '장으로'); b.innerHTML = `<div class="ov-pic"></div><span>${OF(i) >= 0 ? NO(i) + '쪽에서 고르면 나오는 결과' : i + 1 + (s.hidden ? ' · 숨김' : '')}</span>`; if (s.hidden) b.classList.add('hid'); b.onclick = () => { overview(false); show(i); }; o.querySelector('.ov-grid').appendChild(b); }); }
+    if (!o.dataset.ready) { o.dataset.ready = '1'; const G = o.querySelector('.ov-grid'), at = []; S.forEach((s, i) => { if (s.section && !(at.length && S[at[at.length - 1]].section === s.section)) at.push(i); }); // 같은 이름이 이어지면 한 구역
+      ovSec = at.length > 1 && N / at.length >= 2 ? at : [];
+      S.forEach((s, i) => { if (at.includes(i)) { const k = ovSec.indexOf(i), h = document.createElement(k < 0 ? 'div' : 'button'); h.className = 'ov-sec'; h.textContent = s.section; if (k >= 0) { const end = (ovSec[k + 1] || N) - 1; h.type = 'button'; h.classList.add('fd'); h.dataset.s = k; h.innerHTML = CHV + `<span>${TS.E(s.section)}</span><small>${i + 1}${end > i ? '~' + (end + 1) : ''}번 · ${end - i + 1}장</small>`; h.onclick = () => { ovOpen[k] = !ovOpen[k]; ovFold(); }; } G.appendChild(h); }
+        const b = document.createElement('button'); b.className = 'ov-item'; b.dataset.i = i; b.setAttribute('aria-label', (i + 1) + '장으로'); b.innerHTML = `<div class="ov-pic"></div><span>${OF(i) >= 0 ? NO(i) + '쪽에서 고르면 나오는 결과' : i + 1 + (s.hidden ? ' · 숨김' : '')}</span>`; if (s.hidden) b.classList.add('hid'); b.onclick = () => { overview(false); show(i); }; G.appendChild(b); });
+      ovOpen = ovSec.map(() => N <= 40); if (ovSec.length) { const all = document.createElement('button'); all.type = 'button'; all.id = 'ovAll'; all.onclick = () => { const on = ovOpen.some(x => !x); ovOpen.fill(on); ovFold(); }; $('ovClose').before(all); } }
+    { const k = ovAt(cur); if (k >= 0) ovOpen[k] = true; ovFold(); } // 지금 장이 든 구역은 늘 펼친 채 연다
     o.querySelectorAll('.ov-item').forEach((b, i) => b.classList.toggle('cur', i === cur));
     const c = o.querySelector('.ov-item.cur'); if (c) { c.scrollIntoView({ block: 'center' }); c.focus({ preventScroll: true }); } ovLazy(o);
   };
@@ -384,7 +406,7 @@
   }
   /* 전체 장에서 화살표로 장 고르기(위 · 아래는 같은 칸의 바로 윗줄 · 아랫줄), Enter 로 그 장으로 */
   function ovKey(k) {
-    const L = [...document.querySelectorAll('#overview .ov-item')], at = L.indexOf(document.activeElement); let to = -1; const n = at < 0 ? cur : at;
+    const L = [...document.querySelectorAll('#overview .ov-item')].filter(b => !b.hidden), at = L.indexOf(document.activeElement); let to = -1; const n = at < 0 ? Math.max(0, L.findIndex(b => +b.dataset.i === cur)) : at; if (!L.length) return /^(Arrow|Home|End)/.test(k);
     if (k === 'ArrowRight') to = n + 1; else if (k === 'ArrowLeft') to = n - 1; else if (k === 'Home') to = 0; else if (k === 'End') to = L.length - 1;
     else if (k === 'ArrowDown' || k === 'ArrowUp') {
       const d = k === 'ArrowDown' ? 1 : -1, a = L[n].getBoundingClientRect(); let row = null, best = 1e9;
@@ -408,7 +430,7 @@
   let typed = '';
   addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    const k = e.key;
+    const k = e.key; if (keyFold(e)) return;
     if (!$('overview').hidden) { if (k === 'Escape' || k === 'g' || k === 'G') overview(false); else if (ovKey(k)) e.preventDefault(); return; }
     if (/^\d$/.test(k)) { typed += k; return; }
     if (k === 'Enter' && typed) { show(parseInt(typed, 10) - 1); typed = ''; return; }
@@ -534,7 +556,7 @@
     const total = TM.reduce((a, b) => a + b, 0), live = S.map((s, i) => i).filter(i => !S[i].hidden), seen = live.filter(i => VS[i] > 0).length, goal = (+deck.minutes || 0) * 60000;
     const top = live.filter(i => TM[i] >= 1000).sort((a, b) => TM[b] - TM[a]).slice(0, 3), max = Math.max(1000, ...TM);
     /* 구간: 장에 적어 둔 구간 이름(section)으로 묶는다 */
-    const secs = []; let sc = null; S.forEach((s, i) => { if (s.section || !sc) { sc = { name: s.section || '도입', t: 0, plan: 0, from: i }; secs.push(sc); } sc.t += TM[i]; sc.plan += planOf(s); sc.to = i; });
+    const secs = []; let sc = null; S.forEach((s, i) => { if (s.section && !(sc && sc.name === s.section) || !sc) { sc = { name: s.section || '도입', t: 0, plan: 0, from: i }; secs.push(sc); } sc.t += TM[i]; sc.plan += planOf(s); sc.to = i; });
     const hasSec = S.some(s => s.section) && secs.length > 1, secMax = Math.max(1, ...secs.map(x => Math.max(x.t, x.plan)));
     const plan = S.reduce((a, s) => a + planOf(s), 0);
     /* 지난 발표와 견주기 (이 브라우저에 남은 기록) */
@@ -545,6 +567,7 @@
     const day = a => { const d = new Date(a); return isNaN(d) ? '' : `${d.getMonth() + 1}. ${d.getDate()}.`; };
     if (!endEl) { endEl = document.createElement('div'); endEl.id = 'endScr'; endEl.className = 'pe'; document.body.appendChild(endEl); }
     const hide = LS('taestep:endstats') === '0';
+    const wide = matchMedia('(min-width: 1100px) and (min-aspect-ratio: 13/10)').matches, fd = (k, name, sum, def) => { const on = wide || (k in nf ? !!nf[k] : def); /* 넓은 화면은 한 화면에 다 들어오므로 접지 않는다 */ return { c: on ? '' : ' shut', b: `<button type="button" class="pe-fd" data-pf="${k}"${wide ? ' tabindex="-1"' : ''} aria-expanded="${on}">${CHV}<b>${name}</b></button><span class="pe-sum">${sum}</span>` }; }, F1 = fd('eBars', '장별로 머문 시간', '', true), F2 = fd('eTop', '오래 머문 장', top.length ? `${top[0] + 1}장 ${mmss(TM[top[0]])}` : '없음', false), F3 = fd('eSec', hasSec ? '구간별 시간' : '지난 발표와 견주기', hasSec ? secs.length + '구간' : last ? (total >= last.total ? '+' : '−') + mmss(Math.abs(total - last.total)) : '첫 발표', false);
     endEl.innerHTML = `<div class="pe-in${hide ? ' quiet' : ''}">
       <p class="pe-k">발표를 마쳤습니다</p><h1>감사합니다</h1><p class="pe-t">${TS.E(deck.title || '')}</p>
       <button type="button" class="pe-qa" id="peQa"><i></i><span>질문 · 의견을 받겠습니다</span><b id="peQaT"></b></button>
@@ -556,12 +579,12 @@
           ${tile('장당 평균', mmss(total / Math.max(1, seen)), top.length ? `가장 긴 장 ${top[0] + 1}장 · ${mmss(TM[top[0]])}` : '')}
         </div>
         <div class="pe-cols">
-        <div class="pe-chart"><div class="pe-h"><b>장별로 머문 시간</b><span id="peTip">막대에 마우스를 올리거나 누르면 그 장이 나옵니다</span></div>
+        <div class="pe-chart${F1.c}"><div class="pe-h">${F1.b}<span id="peTip">막대에 마우스를 올리거나 누르면 그 장이 나옵니다</span></div>
           <div class="pe-bars">${S.map((s, i) => `<button type="button" class="pe-bar${top.includes(i) ? ' top' : ''}${VS[i] ? '' : ' no'}${s.hidden ? ' hid' : ''}${s.section && i ? ' sec' : ''}" data-i="${i}" style="--h:${Math.max(VS[i] ? 3 : 0, Math.round(TM[i] / max * 100))}%;--d:${Math.min(900, i * Math.max(4, Math.round(700 / N)))}ms" aria-label="${i + 1}장 ${mmss(TM[i])}"><i></i></button>`).join('')}</div>
           <div class="pe-ax"><span>1장</span><span>${Math.ceil(N / 2)}장</span><span>${N}장</span></div></div>
-          <div class="pe-box"><div class="pe-h"><b>오래 머문 장</b></div>${top.length ? top.map((i, r) => `<button type="button" class="pe-row" data-i="${i}"><em>${r + 1}</em><span><b>${i + 1}장</b> ${TS.E(nameOf(i))}</span><u>${mmss(TM[i])}</u></button>`).join('') : '<p class="pe-none">아직 잰 시간이 없습니다</p>'}</div>
-          <div class="pe-box"><div class="pe-h"><b>${hasSec ? '구간별 시간' : '지난 발표와 견주기'}</b>${hasSec && secs.some(x => x.plan) ? '<span>실제 / 계획</span>' : ''}</div>
-          ${hasSec ? secs.slice(0, 6).map(x => `<button type="button" class="pe-row sec" data-i="${x.from}"><span><b>${TS.E(x.name.length > 16 ? x.name.slice(0, 16) + '…' : x.name)}</b><i style="--w:${Math.round(x.t / secMax * 100)}%"></i></span><u>${mmss(x.t)}${x.plan ? `<small> / ${mmss(x.plan)}</small>` : ''}</u></button>`).join('') + (secs.length > 6 ? `<p class="pe-none">… 구간 ${secs.length - 6}개 더 (기록 복사에 모두 들어갑니다)</p>` : '')
+          <div class="pe-box${F2.c}"><div class="pe-h">${F2.b}</div>${top.length ? top.map((i, r) => `<button type="button" class="pe-row" data-i="${i}"><em>${r + 1}</em><span><b>${i + 1}장</b> ${TS.E(nameOf(i))}</span><u>${mmss(TM[i])}</u></button>`).join('') : '<p class="pe-none">아직 잰 시간이 없습니다</p>'}</div>
+          <div class="pe-box${F3.c}"><div class="pe-h">${F3.b}${hasSec && secs.some(x => x.plan) ? '<span class="pe-un">실제 / 계획</span>' : ''}</div>
+          ${hasSec ? secs.map((x, j) => `<button type="button" class="pe-row sec${j > 5 ? ' mo' : ''}" data-i="${x.from}"><span><b>${TS.E(x.name.length > 16 ? x.name.slice(0, 16) + '…' : x.name)}</b><i style="--w:${Math.round(x.t / secMax * 100)}%"></i></span><u>${mmss(x.t)}${x.plan ? `<small> / ${mmss(x.plan)}</small>` : ''}</u></button>`).join('') + (secs.length > 6 ? `<button type="button" class="pe-more" data-more="${secs.length - 6}" aria-expanded="false">구간 ${secs.length - 6}개 더 보기</button>` : '')
             : last ? `<p class="pe-cmp"><b>${total >= last.total ? '+' : '−'}${mmss(Math.abs(total - last.total))}</b><span>지난 발표(${day(last.at)}) ${mmss(last.total)} · 넘긴 장 ${last.seen}/${last.n}</span></p>` : '<p class="pe-none">이 기기에서 한 첫 발표입니다. 다음부터 지난 발표와 견줘 드립니다.</p>'}</div>
         </div>
         ${hasSec && last ? `<p class="pe-last">지난 발표(${day(last.at)}) ${mmss(last.total)} → 이번 <b>${total >= last.total ? '+' : '−'}${mmss(Math.abs(total - last.total))}</b></p>` : ''}
@@ -583,6 +606,8 @@
   }
   document.addEventListener('click', e => { if (!ended || !endEl || !endEl.contains(e.target)) return; const b = e.target.closest('button'); if (!b) return;
     if (b.id === 'peQa') { if (qa0) { qaSum += Date.now() - qa0; qa0 = 0; clearInterval(qaT); } else { qa0 = Date.now(); qaT = setInterval(qaPaint, 500); } qaPaint(); return; }
+    if (b.dataset.pf) { const on = !b.closest('.pe-chart, .pe-box').classList.toggle('shut'); b.setAttribute('aria-expanded', on); nfSet(b.dataset.pf, on); return; }
+    if (b.dataset.more) { const on = b.parentNode.classList.toggle('all'); b.setAttribute('aria-expanded', on); b.textContent = on ? '여섯 구간만 보기' : `구간 ${b.dataset.more}개 더 보기`; return; }
     if (b.dataset.e) return endAct(b.dataset.e);
     if (b.dataset.i != null) { const i = +b.dataset.i; endClose(); show(i); } });
   const peTip = e => { if (!ended || !endEl) return; const b = e.target.closest && e.target.closest('.pe-bar'); const t = endEl.querySelector('#peTip'); if (b && t) { const i = +b.dataset.i; t.innerHTML = `<b>${i + 1}장 · ${mmss(TM[i])}</b> ${TS.E(nameOf(i))}${VS[i] ? '' : ' (건너뜀)'}`; } };
