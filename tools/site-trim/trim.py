@@ -24,16 +24,38 @@ def scan():
         for f in fs:
             p = os.path.normpath(os.path.join(r, f))
             if MED.search(f) and p.startswith(('taestep/media/', 'assets/')): med[p] = os.path.getsize(p)
-            if not f.endswith(('.json', '.html', '.js', '.css', '.webmanifest', '.svg', '.txt', '.md')) or p.startswith(('taestep/doc/', 'taestep/ts/vendor/')): continue
+            if not f.endswith(('.json', '.html', '.js', '.css', '.webmanifest', '.svg', '.txt', '.md')) or (p.startswith(('taestep/doc/', 'taestep/ts/vendor/')) or p == 'taestep/ts/gone.js'): continue
             t = open(p, encoding='utf-8', errors='ignore').read()
             if p.startswith(('taestep/decks/', 'decks/')) and re.search(r'"enc"\s*:\s*(1|true)', t[:3000] + t[-3000:]): enc.append(p); continue
             (lib if p in ('taestep/media/index.json', 'assets/index.json') else used).update(names(json.dumps(json.loads(t), ensure_ascii=False) if p.endswith('.json') and '\\u' in t else t))
     return used, lib, enc, med
 
 
+def light():
+    """무거운 원본 → 가벼운 판(…-k)"""
+    m = {'taestep/media/' + a: 'taestep/media/' + b for a, b in json.load(open('tools/firstin-deck/cut/lite.json')).items()}; m.update(json.load(open('tools/lite-media/map.json'))); return m
+
+
+def read(n): return [x for x in open('tools/site-trim/' + n, encoding='utf-8').read().split('\n') if x]
+
+
 def drops():
-    """목록(drop.txt)에 있고, 지금도 교안 · 화면 · 그림 보관함 어디에서도 안 부르는 것만. 나중에 다시 쓰게 되면 저절로 배포에 들어간다"""
-    used, lib, enc, med = scan(); L = open('tools/site-trim/drop.txt', encoding='utf-8').read().split('\n'); return {p: med[p] for p in L if p in med and os.path.basename(p) not in used and os.path.basename(p) not in lib}
+    """목록에 있고, 지금도 교안 · 화면에서 안 부르는 것만. 나중에 다시 쓰게 되면 저절로 배포에 들어간다.
+    drop.txt = 그림 보관함에도 없는 것 / drop-lib.txt = 보관함에 있던 지난 판 · 무거운 원본(사용자 2026-12-28 「그림 보관함 지난 판도 빼줘」)"""
+    used, lib, enc, med = scan(); b = os.path.basename
+    return {p: med[p] for p in read('drop.txt') + read('drop-lib.txt') if p in med and b(p) not in used and (b(p) not in lib or p in set(read('drop-lib.txt')))}
+
+
+def prune(D):
+    """배포되는 그림 보관함 목록(media/index.json)에서 뺀 것을 지우거나 가벼운 판으로 바꾼다 — 저장소의 목록은 그대로"""
+    f = 'taestep/media/index.json'; J = json.load(open(f, encoding='utf-8')); K = light(); O = []; seen = {x['src'] for x in J['items']}
+    for x in J['items']:
+        p = 'taestep/' + x['src']
+        w = K.get(p, ''); q = w[len('taestep/'):]
+        if w and os.path.exists(w) and w not in D and q not in seen: x = dict(x, src=q); seen.add(q)      # 가벼운 판이 있으면 원래 이름표로 그것을 보여 준다
+        elif p in D: continue
+        O.append(x)
+    print('그림 보관함', len(J['items']), '→', len(O)); J['items'] = O; json.dump(J, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
 
 def relist(hist):
@@ -50,7 +72,14 @@ def relist(hist):
 
 if __name__ == '__main__':
     if '--list' in sys.argv: relist(sys.argv[sys.argv.index('--list') + 1])
+    if '--list-lib' in sys.argv:
+        used, lib, enc, med = scan(); K = light(); b = os.path.basename
+        L = sorted(p for p in med if b(p) not in used and b(p) in lib and (p in K and os.path.exists(K[p]) or re.match(r'(firstin-|opening-icc-action-)', b(p)))); open('tools/site-trim/drop-lib.txt', 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+    if '--list' in sys.argv or '--list-lib' in sys.argv:      # 잠긴 교안이 쓸지도 모르는 영상: sw.js 가 저장소에서 대신 받는다
+        V = sorted(p for p in read('drop.txt') + read('drop-lib.txt') if p.endswith(('.mp4', '.webm')))
+        open('taestep/ts/gone.js', 'w', encoding='utf-8').write('/* 배포에서 뺀 영상 이름(tools/site-trim/trim.py 가 만든다) — sw.js 가 읽는다 */\nself.TS_GONE = new Set(' + json.dumps([os.path.basename(p) for p in V], ensure_ascii=False, separators=(',', ':')) + ');\n')
     D = drops(); print('배포에서 뺄 그림 · 영상', len(D), '개', round(sum(D.values()) / 1e6), 'MB')
     if '--apply' in sys.argv:
         assert len(D) < 3000 and sum(D.values()) < 1.2e9, '너무 많이 빠짐 — 확인 필요'
+        prune(D)
         for p in D: os.remove(p)
