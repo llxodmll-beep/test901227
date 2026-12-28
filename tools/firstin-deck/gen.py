@@ -1104,7 +1104,7 @@ STAGE = {'strategy': [
     (2, [('sideA-ia', 'A 도로 쪽', _O), ('sideB-ia', 'B 왼쪽', _B), ('sideC-ia', 'C 뒷면', _P), ('sideD-ia', 'D 오른쪽', _T)], '모든 출동대가 같은 이름으로', None),
     (3, [('pin-ka', '고정', _O), ('run-ka', '이동', None), ('go-ka', '전진(임무병행)', None)], '3~4분 안에 해결 안 되면 고정', None)],
  'priority': [((2, 3), [('crew-ha', '대원안전', _O), ('resc-ia', '인명구조', _O), ('def-ja', '재산보호', None), ('burn-ja', '사고안정화', None), ('env-ja', '환경보호', None)], '', _O), None, None],
- 'deploy': [(2, [('cut-ia', '발화층 · 직상층 먼저', _T), ('door-ia', '위험구역', None), ('near-ia', '직전대기', None), ('stage-ia', '자원대기소', None)], '', None), None, None],
+ 'deploy': [(2, [('cut-ia', '발화층 · 직상층 먼저', _T), ('door-ib', '위험구역', None), ('near-ia', '직전대기', None), ('stage-ia', '자원대기소', None)], '', None), None, None],
  'assign': [((2, 3), [('resc-ia', '생명보호', None), ('def-ia', '외부확대방지', None), ('go-ja', '내부확대방지', None), ('act-ja', '화재진압', None), ('burn-ja', '점검 · 조사', None)], '', 'RECEO'),
     (2, [('fire-ia', '목표', None), ('face-ia', '위치', None), ('act-ia', '수행 임무', None), ('lead-ia', '단위지휘관', None)], '', _B), None],
  'risk': [((2, 3), [('ball-ia', '내부 › 급격한 연소 확대', _R), ('crack-ia', '내부 › 붕괴 징후', _R), ('fall-ja', '외부 › 낙하물', _B), ('pole2-ja', '외부 › 전기', _B), ('gas2-ja', '외부 › 가스', _B)], '', None), None, None],
@@ -1588,7 +1588,7 @@ for x in (384, 1536): els.append(S(x - 1, 440, 2, 124, 'rgba(255,255,255,.22)', 
 els.append(T(96, 440, 1728, 124, '약 30분', 60, INK, 800, 'center', lh=1.1, valign='middle', anim='fade', delay=.5, exit=1, rd=0))
 els.append(img('g-room-one.webp', 96, 214, 274, 134, fit='cover', radius=12, anim='zoom', step=1, delay=.3))   # 평가 안내: 선착대장이 있는 칸
 els.append(img('g-room-three.webp', 1550, 214, 274, 134, fit='cover', radius=12, anim='zoom', step=3, delay=.3))   # 질의응답: 평가관 3명이 있는 칸
-els.append(dict(plate('entry', kb='zoom-in', anim='zoom'), x=384, y=214, w=1124, h=186, px=100, py=80, zoom=1.15, radius=16, step=2, delay=0.3))
+els.append(dict({k: v for k, v in plate('entry', kb='zoom-in', anim='zoom').items() if k != 'fx'}, src='media/firstin-g-alone-a.webp', x=384, y=214, w=1124, h=186, px=50, py=50, zoom=1, radius=16, step=2, delay=0.3))      # 지휘관이 가운데 선 장면(cut/r73_alone.py, 9회차)
 els.append(S(436, 318, 446, 72, 'rgba(10,17,38,.94)', shape='round', radius=10, step=2, anim='wipe', dur=.6, delay=.6))
 els.append(S(436, 318, 8, 72, OR, shape='rect', radius=0, step=2, anim='fade', delay=.6))
 els.append(T(466, 318, 404, 72, '혼자 지휘하는 <span style="color:#FFA45C">20분</span>', 36, '#FFFFFF', 800, lh=1.2, ls=-0.02, step=2, anim='mask', delay=.8, valign='middle', rk=4))
@@ -1608,7 +1608,7 @@ els.append(S(96, 690, 1728, 180, CARD, shape='round', radius=16, stroke=LINE, sw
 els.append(T(136, 716, 1650, 44, '평가표로 보면', 28, TEAL, 800, step=4, rk=9))
 els.append(T(136, 770, 1650, 90, '가상 현장지휘 20분 = 평가항목 ①~④ <b style="color:%s">90점</b>　·　질의응답 5분 = 평가항목 ⑤ <b style="color:%s">10점</b>' % (OR, OR), 34, INK, 700, step=4, rk=10))
 els.append(band('20분 안에 지표 12개를 보여 줘야 한다' + ARW + '순서를 몸에 익힌다', 5))
-SL.append(slide('time30', els, '[시간] 2분 · 클릭 5번\n위쪽 입체 띠: 30분을 길이로 나눈 띠(5 · 20 · 5)가 클릭마다 자란다. 양 끝 5분 구간 위 그림 = 평가실(왼쪽: 선착대장이 있는 칸, 오른쪽: 질의응답을 하는 평가관 3명). 20분 구간 위 그림 = 가상 현장지휘 장면(미니어처 그림 — 펌프차와 건물로 진입하는 대원이 함께 보인다).\n(클릭) 평가 안내 5분 — 가상환경을 추첨한다. (클릭) 가상(VR) 현장지휘 20분. (클릭) 질의응답 5분. (클릭) 평가표와 잇기: ①~④ 항목 90점(7+20+49+14)은 현장지휘에서, ⑤ 질의응답 10점. (클릭) 띠.\n"20분에 지표 12개입니다. 하나에 2분이 채 안 됩니다."\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 평가방법: 평가안내 5분 → 현장지휘 20분 → 질의응답 5분. 「약 30분」은 세 시간을 더한 값이다.', '2분', SEC1))
+SL.append(slide('time30', els, '[시간] 2분 · 클릭 5번\n위쪽 입체 띠: 30분을 길이로 나눈 띠(5 · 20 · 5)가 클릭마다 자란다. 양 끝 5분 구간 위 그림 = 평가실(왼쪽: 선착대장이 있는 칸, 오른쪽: 질의응답을 하는 평가관 3명). 20분 구간 위 그림 = 가상 현장지휘 장면(미니어처 그림 — 가운데 파란 헬멧이 무전으로 지휘하는 선착대장).\n(클릭) 평가 안내 5분 — 가상환경을 추첨한다. (클릭) 가상(VR) 현장지휘 20분. (클릭) 질의응답 5분. (클릭) 평가표와 잇기: ①~④ 항목 90점(7+20+49+14)은 현장지휘에서, ⑤ 질의응답 10점. (클릭) 띠.\n"20분에 지표 12개입니다. 하나에 2분이 채 안 됩니다."\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 평가방법: 평가안내 5분 → 현장지휘 20분 → 질의응답 5분. 「약 30분」은 세 시간을 더한 값이다.', '2분', SEC1))
 
 els = lhead('1부 평가 방법', '가상 재난 현장에서, 무전으로 평가받는다', 'cmd', city=True)
 # 2026-12-27 사용자 요청: 글을 줄이고 미니어처로(추첨 = 운영매뉴얼 예시 다섯 곳 · 관찰 = 지휘관의 화면 · 무전이 칸막이 너머 평가관에게 · 돌발 = 전기차 화재), 「평가관」 칸은 3쪽과 겹쳐 뺌, 핵심 = 큰 무전기. 그림 = town/how3d.py
@@ -1783,7 +1783,7 @@ WHY = ['본 것을 틀에 맞춰 말하는가', '무엇을 먼저 할지 아는�
 C15 = ['#5CC8E6', '#FF9A4D', '#B79CF2', '#6FD69A']; P15 = [(1338, 783), (1252, 454), (1680, 734), (1267, 292)]
 TG4 = [ftag(69.7, 72.5, '1  본 것을 말한다', C15[0], w=270, step=1, delay=.9), ftag(65.2, 42, '2  무엇을 먼저', C15[1], w=240, side='l', step=2, delay=.9),
        ftag(87.5, 68, '3  지시하고 확인', C15[2], w=260, step=3, delay=.9), ftag(66, 27, '4  구하고 지킨다', C15[3], w=260, side='l', step=4, delay=.9)]
-LN15 = lambda k, **q: img('s-link15-%d.svg' % (k + 1), 0, 0, 1920, 1080, **q)
+LN15 = lambda k, **q: img('s-link15-%d%s.svg' % (k + 1, 'b' if k == 2 else ''), 0, 0, 1920, 1080, **q)
 for k, i in enumerate(ST4):
     y = 262 + k * 156; c = C15[k]
     els.append(S(96, y, 760, 146, CARD, shape='round', radius=14, stroke=LINE, sw=2, step=k + 1, anim='rise'))
@@ -2470,6 +2470,7 @@ for _s in deck['slides']:
             elif _s['id'] == 'flow' and _e['w'] > 1000: _e.update(src='media/firstin-g-meet-a.webp', x=0, y=0, w=1920, h=1080, fx=[dict(_f, x=round((_f['x'] * 21.28 - 205) / 19.2, 1), y=round((_f['y'] * 10.88 - 4) / 10.8, 1)) for _f in _e.get('fx', []) if _f['t'] == 'smoke'] + [_bk(44.5, 66, 8), _bk(53.8, 52, 8, .31)])
             elif _s['id'] == 'flow': _e.update(src='media/firstin-g-meet-th-a.webp', px=50, py=50, zoom=1)
         if _s['id'] == 'ex-handover' and 's-dx-pair-s' in _q: _e['src'] = 'media/firstin-s-dx-pair-sb.webp'
+        if _s['id'] == 'ex-deploy' and _q.endswith(('dx-door-ta.webp', 'dx-near-ta.webp')): _e['src'] = _q.replace('-ta.webp', '-tb.webp')      # ① · ② 표시를 넣은 판(cut/r72_zonepin.py, 8회차)
 # 급수 수관은 밝은 조명 판보다 위에(2026-12-28 사용자 지적 「48쪽 수관이 끊어져 보인다」): 조명 판에 든 펌프차 그림이 수관 끝(흡수구 이음쇠)을 덮고 있었다. 수관 그림은 대원 · 나무 뒤로 지나가게 이미 파여 있다
 for _s in deck['slides']:
     _e, _i = _s['els'], 0
