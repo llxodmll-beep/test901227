@@ -1284,3 +1284,23 @@ body.home #qMore { display: flex; flex-wrap: wrap; align-items: center; gap: 6px
 @media (pointer: coarse) { body.home #qMore .btn, body.home .hm-empty .btn { min-height: 40px; } }
 /* 가로 한 줄(휴대전화 · 태블릿)에서는 강의 교안을 늘 펼친다 — 드론 · 문서의 첫 묶음과 같다 */
 @media (max-width: 860px) { body.home .hm-gt[data-grp="0"] { display: none; } body.home .hm-gt[data-grp="0"] + .hm-g[data-shut] { display: contents; } }
+/* ===== 편집 화면 접었다 펼치기(2026-12-28) — 도구 줄 묶음 · 오른쪽 칸 구역 · 장 목록 구역이 같은 화살표를 쓴다 ===== */
+body.studio .tfd svg, body.studio .pfd svg, body.studio .rail-sec svg { width: 14px; height: 14px; flex: none; fill: none; stroke: #A9A9A5; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: rotate .16s; }
+body.studio [aria-expanded=true] > svg, body.studio .rail-sec[aria-expanded=true] svg { rotate: 90deg; }
+body.studio .tfd { display: inline-flex; align-items: center; flex: none; gap: 4px; height: 32px; padding: 0 8px 0 5px; border: 1px solid transparent; border-radius: 8px; background: none; color: #B5B5B1; font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+body.studio .tfd:hover { background: rgba(221, 221, 219, .09); color: #fff; }
+body.studio .tools .tfd[aria-expanded=false], body.studio .canvas-bar .tfd[aria-expanded=false] { background: rgba(255, 255, 255, .06); }
+body.studio [data-shut]:not(.on) { display: none; } body.studio .pf-shut { display: none !important; }
+body.studio .panel .sub-h { display: flex; align-items: center; gap: 8px; min-height: 40px; margin: 8px -8px 0; padding: 0 8px 0 4px; border-top: 0; border-radius: 8px; box-shadow: 0 -5px 0 -4px var(--a-line); cursor: pointer; }
+body.studio .panel .sub-h:hover { background: rgba(221, 221, 219, .07); } body.studio .panel .sub-h + * { margin-top: 6px; } body.studio .panel .sub-h:not(.shut) { margin-bottom: 0; }
+body.studio .pfd { display: inline-flex; align-items: center; flex: none; gap: 6px; min-height: 40px; padding: 0; border: 0; background: none; color: #F2F2F0; font: inherit; font-size: 14px; letter-spacing: 0; cursor: pointer; }
+body.studio .panel .sub-h small { min-width: 0; margin-left: auto; text-align: right; font-size: 12.5px; } body.studio .panel .sub-h.shut small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.studio .rail-sec span { display: flex; align-items: center; gap: 5px; min-width: 0; text-align: left; }
+body.studio .tfd:focus-visible, body.studio .pfd:focus-visible { outline: 2px solid #E2E2E0; outline-offset: -2px; border-radius: 8px; }
+@media (pointer: coarse) { body.studio .tfd { height: 40px; } body.studio .panel .sub-h, body.studio .pfd { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { body.studio .tfd svg, body.studio .pfd svg, body.studio .rail-sec svg { transition: none; } }
+/* 도구 줄은 접은 상태에서 노트북(1280 · 1366)에서도 한 줄에 들어간다 */
+@media (min-width: 761px) and (max-width: 1799px) { body.studio .tools { gap: 2px; padding-left: 10px; padding-right: 10px; } body.studio .tools i { display: none; } body.studio .tools > button[data-fg] { padding: 0 8px; } body.studio .tools .tfd:not(:first-child) { margin-left: 4px; } }
+body.studio .tl-r b { color: #121314; }
+body.studio .tl-r.k-out b { color: #fff; background: #63635F; }
+@media (min-width: 761px) and (max-width: 1340px) { body.studio .tools > button[data-fg] { padding: 0 6px; } }
