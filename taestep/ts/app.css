@@ -1270,3 +1270,4 @@ body.home:not(.hm-mng) :is(.hm-ford, #btFolders) { display: none; } body.home:no
 @media (min-width: 861px) { .hm-nav > *, .hm-subs { flex: none; } body.home .hm-nav > .hm-row { height: 34px; min-height: 34px; } body.home .hm-nav h6 { margin: 14px 10px 5px; } .hm-subs > .hm-row { flex: none; margin: 0; } }
 @media (max-width: 600px) { body.home .hm-head #count { font-size: 14px; } body.home .hm-head #count .in { display: none; } body.home .hm-head h1 { font-size: 20px; } }
 body.home .hm-nav .chip.hm-row.on.has-sub .hi { color: #fff; stroke: #fff; } @media (min-width: 861px) { body.home .hm-nav .chip.hm-row.on.has-sub > .hi:first-child { color: #171717; stroke: #171717; } }
+@media (max-width: 860px) { body.home .hm-mngb { margin-top: 0; } }

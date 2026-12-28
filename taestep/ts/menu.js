@@ -138,6 +138,8 @@ html body .hm-row:not(.on):active,html nav.side a:not([aria-current="page"]):act
 @media (min-width:981px) and (max-width:1200px){html .hm-top .hm-search{flex:1 1 90px;min-width:90px;width:auto}html .hm-top .hm-search .kb,html .hm-top .hm-search kbd{display:none}html .hm-top{gap:8px}}
 @media (max-width:599px){.tsm{border-radius:16px;align-items:stretch}html .tsm a,html.is-admin .tsm a,html.is-guest .tsm a{flex:none;flex-direction:column;justify-content:center;gap:1px;min-width:52px;min-height:54px;padding:3px 6px 4px;border-radius:12px;font-size:12.5px;line-height:1.25}.tsm a i{width:32px;height:32px}.tsm a i img{width:32px}.tsm a.on i{background:none}.tsm a.on i img{width:32px;filter:drop-shadow(0 0 1px rgba(0,0,0,.75))}html .tsm .tsm-all{min-height:54px;border-radius:12px}}
 @media (prefers-reduced-motion:reduce){.tsm-n img{transition:none}}
+/* 6회차: 가로 안쪽 메뉴의 끝 흐림 */
+.tsm-or{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}.tsm-ol{-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(270deg,#000 calc(100% - 40px),transparent)}.tsm-ol.tsm-or{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 /* 5회차: 위쪽 줄의 짧은 이름(교안 · 센터 …)을 정식 이름 옆에 나란히 — 같은 메뉴인 것을 이름으로 알 수 있게 */
 .tsm-sn{margin-left:5px;font-style:normal;font-size:13px;font-weight:600;letter-spacing:0;color:#C2C2C2;white-space:nowrap}.tsm-it.on .tsm-sn{color:#4A4A48}@media (max-width:389px){.tsm-go .tsm-sn{display:none}}
 .tsm-dim,.tsm-pan{touch-action:none}.tsm-ls{touch-action:pan-y;overscroll-behavior:contain}.tsm-ls:not(.long){touch-action:none}
@@ -161,7 +163,13 @@ html body .hm-row:not(.on):active,html nav.side a:not([aria-current="page"]):act
   const ls = side.querySelector('.tsm-ls'), more = () => { ls.classList.toggle('more', ls.scrollHeight - ls.scrollTop - ls.clientHeight > 8); ls.classList.toggle('long', ls.scrollHeight > ls.clientHeight + 1); };
   ls.addEventListener('scroll', more, { passive: true }); addEventListener('resize', more);
   const edge = () => { const m = nav.scrollWidth - nav.clientWidth; nav.classList.toggle('more', m > 4 && nav.scrollLeft < m - 4); nav.classList.toggle('less', m > 4 && nav.scrollLeft > 4); };
-  const aim = () => { const on = nav.querySelector('a.on'); if (on && nav.scrollWidth > nav.clientWidth + 4) nav.scrollLeft = Math.max(0, on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2); edge(); };
+  const aim = () => { const on = nav.querySelector('a.on'); if (on && nav.scrollWidth > nav.clientWidth + 4) { /* 6회차: 맨 앞 [메뉴] 단추가 떠 있는 자리를 빼고 가운데에 맞춘 뒤, 앞 칸이 단추 밑에 반쯤 걸리지 않게 칸 경계에 맞춘다 */
+      const N = nav.getBoundingClientRect().left - nav.scrollLeft, L = [...nav.querySelectorAll('a')].filter(a => a.offsetWidth).map(a => a.getBoundingClientRect()), lead = L[0].left - N, O = on.getBoundingClientRect(), x = O.left - N, m = nav.scrollWidth - nav.clientWidth, want = Math.min(m, x - lead - (nav.clientWidth - lead - O.width) / 2);
+      const at = L.map(q => q.left - N - lead).filter(v => v <= Math.max(0, want) + 1).pop() || 0; nav.scrollLeft = x + O.width - at > nav.clientWidth - 30 ? m : at; } edge(); };
+  /* 6회차: 안쪽 메뉴가 가로 한 줄일 때(교안 폴더 · 작은 묶음 · 센터 탭) 고른 칸을 보이는 자리로 옮기고, 옆으로 더 있으면 그 끝을 흐리게. 드론 · 문서는 화면에 같은 것이 이미 있다 */
+  const lane = () => { const seen = new WeakMap(), all = () => document.querySelectorAll('.hm-nav, #subBar, nav.tabs'), mk = el => { const m = el.scrollWidth - el.clientWidth, h = m > 4 && getComputedStyle(el).flexDirection === 'row'; el.classList.toggle('tsm-ol', h && el.scrollLeft > 4); el.classList.toggle('tsm-or', h && el.scrollLeft < m - 4); };
+    const fit = force => all().forEach(el => { if (!el.dataset.lane) { el.dataset.lane = 1; el.addEventListener('scroll', () => mk(el), { passive: true }); } const o = el.querySelector(':scope > .on, :scope > [aria-selected="true"]'); if (o && el.scrollWidth > el.clientWidth + 4 && getComputedStyle(el).flexDirection === 'row') { const k = o.dataset.f || o.dataset.nav || o.dataset.sub || o.dataset.tab || '-', a = el.getBoundingClientRect(), b = o.getBoundingClientRect(); if (force === true || seen.get(el) !== k) { seen.set(el, k); if (b.left < a.left + 30 || b.right > a.right - 30) el.scrollLeft += b.left - a.left - (a.width - b.width) / 2; } } mk(el); });
+    const mo = new MutationObserver(() => fit()); document.querySelectorAll('.hm-nav, nav.tabs').forEach(el => mo.observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-selected'] })); addEventListener('resize', () => fit(true)); addEventListener('load', () => fit(true)); addEventListener('hashchange', () => requestAnimationFrame(() => fit(true))); fit(); };
   nav.addEventListener('scroll', edge, { passive: true }); addEventListener('resize', aim); addEventListener('load', () => { aim(); setTimeout(aim, 600); });
   if (window.ResizeObserver) new ResizeObserver(aim).observe(nav);
   const rule = document.createElement('i'); rule.className = 'ts-rule'; rule.setAttribute('aria-hidden', 'true'); rule.appendChild(document.createElement('i'));
@@ -214,6 +222,6 @@ html body .hm-row:not(.on):active,html nav.side a:not([aria-current="page"]):act
   const seen = new Set(), warm = h => { if (!h || h.startsWith('./') || /^https?:/.test(h) || seen.has(h) || (navigator.connection || {}).saveData) return; seen.add(h); const l = document.createElement('link'); l.rel = 'prefetch'; l.href = h; document.head.appendChild(l); };
   const hot = e => { const a = e.target.closest && e.target.closest('.tsm a, a.tsm-it, a.gate-card, .jv-dk a'); if (a) warm(a.getAttribute('href')); };
   addEventListener('pointerover', hot, { passive: true }); addEventListener('touchstart', hot, { passive: true }); addEventListener('focusin', hot); /* 글쇠(Tab · 화살표)로 고를 때도 미리 받는다 */
-  const go = () => { put(); dress(); }; window.TSMenuPut = go; /* access.js 의 gate 가 먼저 부를 수 있다(두 번 불러도 같다) */
+  let laned = 0; const go = () => { put(); dress(); if (!laned) { laned = 1; lane(); } }; window.TSMenuPut = go; /* access.js 의 gate 가 먼저 부를 수 있다(두 번 불러도 같다) */
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', go); else go();
 })();
