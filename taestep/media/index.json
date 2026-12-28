@@ -7111,6 +7111,30 @@
   {
    "src": "media/scba-badge-master-a.png",
    "name": "공기호흡기 착용 마스터 표식(응원 표시)"
+  },
+  {
+   "src": "media/fsm4-cover-jawi.jpg",
+   "name": "계양 훈련 · 자위소방대 초기 진압(가로 띠)"
+  },
+  {
+   "src": "media/fsm4-hap-1.jpg",
+   "name": "계양 훈련 · 합동훈련 1단계 장면"
+  },
+  {
+   "src": "media/fsm4-hap-2.jpg",
+   "name": "계양 훈련 · 합동훈련 2단계 장면"
+  },
+  {
+   "src": "media/fsm4-hap-3.jpg",
+   "name": "계양 훈련 · 합동훈련 3단계 장면"
+  },
+  {
+   "src": "media/fsm4-hap-4.jpg",
+   "name": "계양 훈련 · 합동훈련 4단계 장면"
+  },
+  {
+   "src": "media/fsm4-hap-5.jpg",
+   "name": "계양 훈련 · 합동훈련 5단계 장면"
   }
  ]
 }
