@@ -90,6 +90,12 @@ main{max-width:980px;margin:0 auto;padding:22px max(18px,env(safe-area-inset-rig
 /* 구역 제목 정리(2026-12-25) — 전체 메뉴 판과 같은 형식: 둥근 숫자 + 제목 + 옅은 덧말 */
 .card h2 .no{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid rgba(221,221,219,.34);font-style:normal;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;color:#C2C2C2}
 .card h2 .n{font-size:12.5px;letter-spacing:.02em;color:#9A9A9A}
+/* 접고 펼치기(2026-12-28 사용자 요청) — 구역 제목을 누르면 접힌다. 보내기 · 받을 것은 처음에 펼침, 보낸 것은 접힘(개수는 제목 옆에). 기기마다 기억 */
+.card h2 .fd{display:inline-flex;align-items:center;gap:10px;min-height:40px;margin:-6px 0 -6px -6px;padding:0 10px 0 6px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;cursor:pointer}
+.card h2 .fd:hover{background:rgba(221,221,219,.09)}.card h2 .fd:focus-visible{outline:2px solid #E2E2E0;outline-offset:-2px}
+.fd svg{width:16px;height:16px;flex:none;fill:none;stroke:#A9A9A5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .16s}.fd[aria-expanded=true] svg{rotate:90deg}
+.card.shut>:not(h2){display:none}.card.shut h2{margin-bottom:0}.card.shut #incN.new{color:#F0863A;font-weight:700}
+@media (pointer:coarse){.card h2 .fd{min-height:44px}}@media (prefers-reduced-motion:reduce){.fd svg{transition:none}}
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
@@ -167,7 +173,7 @@ const thumbs={};let note=null,noteT=0;   // 이 기기에서 보낸 그림의 �
 const isImg=f=>/^image\//.test(f.type||'')||/\.(png|jpe?g|gif|webp|bmp)$/i.test(f.name||'');
 function showNote(n){note=n;clearTimeout(noteT);if(n&&n.ok)noteT=setTimeout(()=>{note=null;paintNote()},7000);paintNote();
   const d=$('#drop');if(d&&n&&!n.ok){d.classList.remove('flash');void d.offsetWidth;d.classList.add('flash')}}
-function paintNote(){const o=$('#note');if(!o)return;if(!note){o.hidden=true;return}o.hidden=false;o.className='sendnote'+(note.ok?' ok':'');
+function paintNote(){const o=$('#note');if(!o)return;if(!note){o.hidden=true;return}if(!foldTmp.send){foldTmp.send=1;foldPaint()}o.hidden=false;o.className='sendnote'+(note.ok?' ok':'');
   const th=note.thumb?`<span class="th" style="background-image:url('${note.thumb}')"></span>`:`<span class="th" style="background:${note.c||'#606060'}">${esc(note.k||'파일')}</span>`;
   o.innerHTML=th+`<div class="tx"><div class="t1">${esc(note.t1)}</div><div class="t2">${esc(note.t2||'')}</div>${note.p!=null?`<div class="bar"><i style="width:${Math.round(note.p*100)}%"></i></div>`:''}</div>`}
 function addFiles(list){const fs=[...list].filter(f=>f&&f.size!=null);if(!fs.length)return;
@@ -270,27 +276,33 @@ function paint(){const m=$('#main');if(!m.dataset.ready)return;paintNote();queue
   $('#inc').innerHTML=inc.length?todo.slice().reverse().concat(done.slice().reverse()).map(it=>row(it,false)).join(''):'<div class="empty">받을 것이 없습니다. 다른 기기에서 보내면 여기에 나타납니다.</div>';
   $('#incN').textContent=todo.length?'새로 '+todo.length+'개':inc.length?'모두 받음':'';$('#allGo').hidden=todo.filter(x=>x.text==null).length<2;$('#doneGo').hidden=!done.length;
   $('#out').innerHTML=queue.map(q=>`<div class="it">${thumbs[q.id]?`<span class="tag img" style="background-image:url('${thumbs[q.id]}')"></span>`:`<span class="tag" style="--c:${kind({name:q.file.name})[1]}">${esc(kind({name:q.file.name})[0])}</span>`}<div class="meta"><div class="nm">${esc(q.file.name)}</div><div class="sub">${fsize(q.file.size)} · ${esc(q.state)}</div><div class="bar"><i style="width:${Math.round(q.done*100)}%"></i></div></div></div>`).join('')+out.slice().reverse().map(it=>row(it,true)).join('');
-  $('#outCard').hidden=!(queue.length||out.length);
+  $('#outCard').hidden=!(queue.length||out.length);$('#outN').textContent=(queue.length+out.length)+'개';$('#incN').classList.toggle('new',!!todo.length);if(queue.length&&!foldTmp.out){foldTmp.out=1;foldPaint()}
   document.title=(todo.length?`(${todo.length}) `:'')+'전송함 · TAESTEP';
   const fresh=todo.filter(x=>!seen.has(x.id));
   if(fresh.length&&document.hidden&&window.Notification&&Notification.permission==='granted'){try{const n=new Notification('전송함에 새로 도착 '+fresh.length+'개',{body:fresh.map(x=>x.text!=null?'글: '+x.text.slice(0,40):x.name).slice(0,3).join('\n'),tag:'taestep-send'});n.onclick=()=>{window.focus();n.close()}}catch(e){}}
   inc.forEach(x=>seen.add(x.id));lsset('taestep:sendSeen',[...seen].slice(-200))}
 // 창을 가려 둔 동안 새로 도착하면 알림(처음 한 번 누를 때 허락을 묻는다)
 addEventListener('pointerdown',()=>{try{if(window.Notification&&Notification.permission==='default')Notification.requestPermission()}catch(e){}},{once:true});
+/* 구역 접고 펼치기. foldTmp = 이번에만 저절로 펼친 구역(파일을 끌어 오거나 붙여 넣을 때의 보내기, 보내는 중의 보낸 것) — 접어 두어도 「보냈습니다」와 보내는 중 표시를 놓치지 않는다 */
+const FK='taestep:fold:send',foldTmp={};
+function foldGet(){try{return JSON.parse(localStorage.getItem(FK))||{}}catch(e){return{}}}
+function foldPaint(){const m=foldGet();document.querySelectorAll('.card[data-fk]').forEach(c=>{const k=c.dataset.fk,op=foldTmp[k]||(k in m?m[k]:k!=='out');c.classList.toggle('shut',!op);const b=c.querySelector('.fd');if(b)b.setAttribute('aria-expanded',!!op)})}
+function foldInit(){document.querySelectorAll('.card[data-fk]').forEach(c=>{const h=c.querySelector('h2'),b=document.createElement('button');b.type='button';b.className='fd';b.append(h.childNodes[0]);const tt=document.createElement('span');tt.textContent=h.childNodes[0].textContent.trim();h.childNodes[0].remove();b.append(tt);b.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>');h.prepend(b);
+  b.onclick=()=>{const k=c.dataset.fk,m=foldGet();m[k]=c.classList.contains('shut')?1:0;foldTmp[k]=0;try{localStorage.setItem(FK,JSON.stringify(m))}catch(e){}foldPaint()}});foldPaint()}
 function shell(){const m=$('#main');m.dataset.ready='1';
   m.innerHTML=`<div class="banner" id="tok" hidden></div>
-  <section class="card"><h2><i class="no">1</i>보내기 <span class="n">파일 · 그림 · 글</span></h2><div class="drop" id="drop"><div class="sendnote" id="note" hidden></div><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0-5 5m5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+  <section class="card" data-fk="send"><h2><i class="no">1</i>보내기 <span class="n">파일 · 그림 · 글</span></h2><div class="drop" id="drop"><div class="sendnote" id="note" hidden></div><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0-5 5m5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
     <div class="big">보낼 파일<span class="pc">을 여기로 끌어다 놓기</span></div><div class="muted pc">또는 Ctrl+V 로 붙여 넣기 (캡처한 그림도 됩니다)</div>
     <div class="row"><button class="btn pri" id="pickGo" type="button">파일 고르기</button></div>
     <div class="muted" style="font-size:13.5px">사진 · 한글(hwp · hwpx) · PDF · 압축 등 모든 파일 · 한 파일 100MB 까지</div></div>
     <div class="txt"><textarea id="txt" rows="1" placeholder="글 · 링크 보내기 (예: 회의 장소, 주소, 메모)"></textarea><button class="btn" id="txtGo" type="button">글 보내기</button></div></section>
-  <section class="card"><h2><i class="no">2</i>받을 것 <span class="n" id="incN"></span><span class="sp"></span><span class="state" id="st"></span><button class="btn sm" id="allGo" type="button" hidden>모두 받기</button><button class="btn sm" id="doneGo" type="button" hidden title="이 기기에서 받은 것을 전송함에서 지웁니다">받은 것 지우기</button><button class="btn sm" id="reGo" type="button" title="새로 고침">↻</button></h2><div class="list" id="inc"></div></section>
-  <section class="card" id="outCard" hidden><h2><i class="no">3</i>보낸 것 <span class="n">다른 기기 모두 7일 동안 받을 수 있음</span></h2><div class="list" id="out"></div></section>
+  <section class="card" data-fk="inc"><h2><i class="no">2</i>받을 것 <span class="n" id="incN"></span><span class="sp"></span><span class="state" id="st"></span><button class="btn sm" id="allGo" type="button" hidden>모두 받기</button><button class="btn sm" id="doneGo" type="button" hidden title="이 기기에서 받은 것을 전송함에서 지웁니다">받은 것 지우기</button><button class="btn sm" id="reGo" type="button" title="새로 고침">↻</button></h2><div class="list" id="inc"></div></section>
+  <section class="card" id="outCard" data-fk="out" hidden><h2><i class="no">3</i>보낸 것 <span class="n" id="outN"></span><span class="n">다른 기기 모두 7일 동안 받을 수 있음</span></h2><div class="list" id="out"></div></section>
   <p class="note">· 파일은 <b>관리자 열쇠로 암호화</b>해서 TAESTEP 저장소의 숨은 칸에 잠깐 두고, 보내면 <b>다른 기기 모두</b>(노트북 · 업무 PC · 휴대폰 · 탭)에서 받을 수 있고, <b>7일 뒤</b> 저절로 지웁니다. 다 받았으면 <b>[지우기]</b> · <b>[받은 것 지우기]</b>로 바로 지울 수 있습니다(개인정보가 든 파일은 받은 뒤 바로 지우세요).<br>
   · 받는 기기도 TAESTEP 에 <b>관리자로 들어가 있고 GitHub 연결</b>이 되어 있어야 합니다.<br>
   · 휴대폰에 TAESTEP 을 앱으로 설치했다면 갤러리 · 내 파일에서 <b>[공유] → TAESTEP</b> 으로 바로 보낼 수 있습니다.<br>
   · 업무 자료를 기관 밖 서비스로 옮기는 것이 허용되는지는 기관 보안 지침을 확인해 주세요. 개인정보가 든 문서는 보내지 마세요.</p>`;
-  $('#pickGo').onclick=()=>$('#pick').click();$('#pick').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+  foldInit();$('#pickGo').onclick=()=>$('#pick').click();$('#pick').onchange=e=>{addFiles(e.target.files);e.target.value=''};
   $('#txtGo').onclick=sendText;$('#txt').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();sendText()}};
   $('#reGo').onclick=()=>refresh(true);$('#allGo').onclick=receiveAll;$('#doneGo').onclick=removeDone;
   if(!touchUI){m.addEventListener('mouseover',e=>{const t=e.target.closest('[data-pv]');if(t&&t!==pvEl)pvShow(t)});
@@ -299,7 +311,7 @@ function shell(){const m=$('#main');m.dataset.ready='1';
   addEventListener('scroll',()=>{if(!touchUI)pvHide();else pvPlace()},{passive:true});addEventListener('resize',pvPlace);addEventListener('keydown',e=>{if(e.key==='Escape')pvHide()});
   m.addEventListener('click',e=>{const g=e.target.closest('[data-get]');if(g)return receive(g.dataset.get);const c=e.target.closest('[data-cancel]');if(c)return cancel(c.dataset.cancel)});
   const d=$('#drop');let n=0;
-  addEventListener('dragenter',e=>{if([...(e.dataTransfer||{}).types||[]].includes('Files')){e.preventDefault();n++;d.classList.add('on')}});
+  addEventListener('dragenter',e=>{if([...(e.dataTransfer||{}).types||[]].includes('Files')){e.preventDefault();n++;if(!foldTmp.send){foldTmp.send=1;foldPaint()}d.classList.add('on')}});
   addEventListener('dragleave',()=>{if(--n<=0){n=0;d.classList.remove('on')}});
   addEventListener('dragover',e=>e.preventDefault());
   addEventListener('drop',e=>{e.preventDefault();n=0;d.classList.remove('on');if(e.dataTransfer&&e.dataTransfer.files.length)addFiles(e.dataTransfer.files)});
