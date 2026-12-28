@@ -1127,7 +1127,7 @@ def explain_slide(i):
         els.append(S(CX, y, CW, 204, CARD, shape='round', radius=12, stroke=LINE, sw=2, **kw))
         els.append(S(CX, y, 10, 204, [TEAL, BLU, OR][k], shape='rect', radius=0, **kw))
         els.append(T(CX + 40, y + 13, 1000, 54, h, 37, INK, 800, ls=-0.02, nogrow=1, rk=10 + 2 * k, **kw))
-        els += [dict(e, rd=0) for e in DIA.draw(i['shot'], k, T, S, img, CX, y)] + [T(2000, y + 80, 1000, 90, b, 32, SUB, 600, anim='none', nogrow=1, rk=11 + 2 * k, **kw)]      # 글 상자 → 도식(dia.py, 2026-12-28). 화면 밖의 글 = 휴대폰 세로 읽기에서 도식 대신 읽는 원래 문장
+        els += [dict(e, rd=0, kd=1) for e in DIA.draw(i['shot'], k, T, S, img, CX, y)] + [T(2000, y + 80, 1000, 90, b, 32, SUB, 600, anim='none', nogrow=1, rk=11 + 2 * k, **kw)]      # 글 상자 → 도식(dia.py, 2026-12-28). 화면 밖의 글 = 휴대폰 세로 읽기에서 도식 대신 읽는 원래 문장
         y += 228
     els.append(S(96, 916, 1728, 84, OR, ('★ ' if i['star'] else '') + i['band'], 38, '#FFFFFF', radius=12, step=4, anim='wipe', dur=.7, rk=60))
     els.append(dict(src('출처: ' + i['src'] + '　·　그림: 교육용 가상 장면(축척 아님)', 1012), rk=950))
@@ -1440,7 +1440,7 @@ for k in range(3):
     tx, ty = cq(CJ['front'][k * 7 + 4]); by = cq(CJ['base'][k * 7 + 4])[1]
     els.append(T(tx - 120, (ty + by) / 2 - (25 if k else 17), 240, 50 if k else 40, '%d단계' % (k + 1), 40 if k else 30, '#FFFFFF', 800, 'center', ls=-0.02, anim='fade', delay=.6))
     fx0, fy0 = cq(CJ['front'][k * 7 + 5]); dl = RJ['pill'][k]
-    els += [S(fx0 - 214, fy0 - 134, 214, 58, '#F7F9FC', '<span data-count="%s">%s</span>점 이상' % (ST[k][3][:2], ST[k][3][:2]), 32, INK, radius=8, anim='pop', delay=dl, emph='pulse'), S(fx0 - 214, fy0 - 134, 9, 58, SC[k], shape='rect', radius=0, anim='pop', delay=dl)]
+    els += [S(fx0 - 214, fy0 - 134, 214, 58, '#F7F9FC', ST[k][3], 32, INK, radius=8, anim='pop', delay=dl, emph='pulse'), S(fx0 - 214, fy0 - 134, 9, 58, SC[k], shape='rect', radius=0, anim='pop', delay=dl)]
 els.append(S(1612, 174, 212, 62, OR, '자격인증', 34, '#FFFFFF', radius=8, anim='pop', delay=RJ['badge'], idle='ripple', idleC='255,154,77', idleP=2.4))
 # 2026-12-27 사용자 요청 「핵심 위주로 · 글보다 눈으로」: 그림 + 이름 + 핵심어 하나. 점수는 계단 위 꼬리표가 말하므로 카드에서 뺐다. 자세한 기준은 노트
 # 그림 = cut/r40_steps.py(2026-12-27 사용자 요청: 온라인 수강 · 강의실에 앉은 소방관 · 평가실에서 평가받는 기동복 응시자)
@@ -1948,7 +1948,7 @@ def unfold(sl):
         if c['fill'].startswith('rgba(122'): c.update(idle='trace', idleC='255,154,77', idleP=4)
         tx = []
         for e in els:
-            if e is c or e.get('step', 0) != c['step']: continue
+            if e is c or e.get('step', 0) != c['step'] or e.get('kd'): continue      # kd = 도식(dia.py): 그림과 이름이 함께 나오게 정한 때를 지킨다
             cx, cy = e['x'] + e['w'] / 2, e['y'] + e['h'] / 2
             if not (x0 - 2 <= cx <= x1 + 2 and y0 - 2 <= cy <= y1 + 2): continue
             e.pop('ao', None)
@@ -1960,6 +1960,7 @@ def unfold(sl):
             e.update(anim='mask' if (q < 2 and e['fs'] >= 25) or 'data-count' in e['html'] else 'blur', dur=.6, delay=round(d0 + .3 + .14 * q, 2))
     for e in els:   # 장 제목은 글자를 자르지 않고 통째로 또렷해진다(예전 mask 는 글자가 반 토막으로 보였다 — 2026-12-26 사용자 지적)
         if e['type'] == 'text' and e['fs'] >= 46 and not e.get('step') and e['anim'] in ('rise', 'flap') and e['y'] < 460: e.update(anim='blur', dur=.8)
+        e.pop('kd', None)
 
 
 for _s in SL:
