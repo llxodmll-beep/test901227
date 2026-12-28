@@ -184,7 +184,49 @@ def p6(s):
     chap(s, 6, 1, ['어떤 건물에', '몇 개를', '어디에 두는가'])
     note(s, 6, '부 표지 새 틀 — 번호를 크게(굴러서 멈춤), 네 토막 진행 줄로 4부 가운데 몇 번째인지, 부제 한 줄을 다룰 내용 세 칸으로 나눠 차례로. 문구 · 배경 영상 그대로. 10 · 14 · 19장도 같은 틀(chap)을 쓴다')
 
-FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6}
+def p7(s):
+    # 회색 막대 → 땅 아래로 내려간 층과 불 켜진 창이 있는 건물. 「지하층 포함」을 지하 바닥부터 옥상까지 재는 세로 선으로 보인다
+    drop(s, 'r3-7*', 's7-l*', 's7-r3')
+    for e in s['els']: e.pop('ao', None)
+    G = 440; FH = 38; P = 42; X = [128, 690, 1252]; BW = [188, 188, 308]; N = [7, 5, 2]; B = [2, 1, 1]      # B = 지하층 수(설명용 예)
+    el(s, 's7-gr').update(y=G, fill='rgba(236,233,226,0.45)', h=2)
+    for k in range(3):
+        st = k + 1; x = X[k]; w = BW[k]
+        for f in range(N[k]):
+            ab = f - B[k]                                     # 0 이상이면 지상
+            y = G - (ab + 1) * P + 2 if ab >= 0 else G + 6 + (-ab - 1) * P
+            t = round(f * 0.08, 2)
+            el(s, f'bld-{k}{f}').update(x=x, y=y, w=w, h=FH, fill='#3A3B3E' if ab >= 0 else '#2D2F34', anim='rise', dur=0.5, delay=t)
+            if ab == -1: s['els'].append(T(f'r3-7u{k}', x, y + 1, w, 36, '지하', 24, INK, 600, lh=1.5, align='center', step=st, anim='fade', dur=0.4, delay=0.6, rd=0))
+            if ab >= 0:
+                n = 5 if k < 2 else 8; gap = w / n
+                s['els'] += [R(f'r3-7w{k}{f}{c}', round(x + gap * c + gap / 2 - 9), y + 10, 18, 18, 'rgba(232,164,92,0.85)' if (c * 3 + f * 2 + k) % 4 else '#55565A', step=st, anim='fade', dur=0.4, delay=round(0.55 + f * 0.07 + c * 0.03, 2)) for c in range(n)]
+        if k < 2:
+            top = G - (N[k] - B[k]) * P + 2; bot = G + 6 + B[k] * P - 4; lx = x + w + 20
+            s['els'] += [R(f'r3-7v{k}', lx, top, 2, bot - top, AMB, step=st, anim='fade', dur=0.6, delay=0.8)] + \
+                        [R(f'r3-7{c}{k}', lx - 10, yy, 22, 2, AMB, step=st, dur=0.3, delay=0.75) for c, yy in (('a', top), ('b', bot - 2))]
+            el(s, f's7-g{k}').update(x=lx + 28, y=250, w=300, h=40, fs=28, color=AMB, weight=700, anim='rise', dur=0.6, delay=0.9)
+            el(s, f's7-b{k}').update(x=lx + 28, y=292, w=330, h=150, fs=150, lh=1, anim='rise', dur=0.6, delay=0.7, color=HEAD)
+            el(s, f's7-h{k}').update(y=552, h=76, fs=52, color=HEAD, lh=1.35)
+            el(s, f's7-s{k}').update(y=636, h=44)
+        else:
+            el(s, 's7-h2').update(y=540, h=126, color=HEAD); el(s, 's7-s2').update(y=666, h=80)
+        el(s, f's7-h{k}').update(anim='rise', dur=0.6, delay=0.45); el(s, f's7-s{k}').update(anim='rise', dur=0.6, delay=0.55)
+        i = next(j for j, e in enumerate(s['els']) if e['id'] == f's7-e{k}')
+        s['els'][i:i] = [R(f'r3-7p{k}', x, 756, 540, 116, '#212225', step=st, dur=0.6, delay=0.7)]
+        el(s, f's7-e{k}').update(x=x + 28, y=768, w=500, h=92, fs=30, lh=1.5, anim='rise', dur=0.6, delay=0.95)
+    el(s, 's7-e2').update(y=790, h=48)
+    i = next(j for j, e in enumerate(s['els']) if e['id'] == 's7-wk')
+    s['els'][i:i] = [R('r3-7q', 128, 896, 1664, 88, '#212225', step=4, dur=0.7), R('r3-7qb', 128, 896, 4, 88, AMB, step=4, anim='fade', dur=0.4)]
+    el(s, 's7-wk').update(x=156, y=918, h=44, anim='rise', dur=0.6, delay=0.3); el(s, 's7-w').update(x=340, y=911, delay=0.4)
+    # 휴대폰 세로 읽기 글: 건물마다 이름 → 층수 → 설명 → 갖출 것
+    for k in range(3):
+        for j, c in enumerate('hgbse'):
+            if k < 2 or c in 'hse': el(s, f's7-{c}{k}')['rk'] = 10 * k + 10 + j
+    el(s, 's7-wk')['rk'] = 50; el(s, 's7-w')['rk'] = 51
+    note(s, 7, '회색 막대를 건물로 — 층이 아래에서부터 쌓이고 창에 불이 켜짐. 땅 아래로 내려간 어두운 층 + 지하 바닥부터 옥상까지 재는 호박색 세로 선으로 「지하층 포함」을 보임(지하 2 · 1층은 설명용 예, 법령이 정한 지하층 수가 아님). 갖출 것과 활동지는 판에 담음. 문구 · 근거 · 클릭 4번 그대로')
+
+FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7}
 def main():
     d = json.load(open(V4, encoding='utf-8'))
     for a in sys.argv[1:]:
