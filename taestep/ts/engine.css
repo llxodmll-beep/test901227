@@ -1167,6 +1167,7 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 @keyframes odo-blur { 0% { filter: blur(0); } 12% { filter: blur(.035em); } 55% { filter: blur(.02em); } 85%, 100% { filter: blur(0); } }
 .ts-live .ts-slide .ts-el.quick .odo-s, .ts-live.no-motion .odo-s { transition: none !important; animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .odo-s.go { transition: none; animation: none; } }
+.ts-slide .odo-s.go.still { transition: none; animation: none; }
 /* 금빛 마감(그러데이션 글자) 안에서 굴리는 숫자: 띠가 길어도 줄마다 같은 그러데이션이 되게 한 줄 높이로 되풀이 */
 .F-lux .tx:is([style*="color:#FFA94D"], [style*="color:#FF8A3D"], [style*="color:#E8590C"], [style*="color:#FF9A5C"]) .odo-s { background: linear-gradient(180deg, #FFE2BC 0%, #FFAA5A 50%, #FF7430 100%) 0 0 / 100% 1.12em repeat-y; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
 

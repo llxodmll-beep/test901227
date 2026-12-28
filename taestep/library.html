@@ -70,6 +70,22 @@ h1{margin:0;font-size:34px;line-height:1.25;letter-spacing:-.01em}
 .chip .n{font-variant-numeric:tabular-nums}
 @media (max-width:560px){.chips{gap:6px}.chips .fd{gap:3px;padding:0 4px 0 8px}.chip{padding:0 9px}.chip .n{margin-left:4px}}
 .sec{align-items:center}.sec .n{display:grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:999px;border:1px solid rgba(221,221,219,.34);font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;color:#C2C2C2}
+/* 자료 카드: 제목을 누르면 설명만 접힌다 — 날짜와 [열기]는 늘 보인다 */
+.grid{align-items:start}.card h3 .fd{width:calc(100% + 16px);margin:-6px -8px;padding:6px 8px;justify-content:space-between;color:inherit;font-size:inherit;line-height:1.4;text-align:left}.card.shut{gap:8px}
+.all{display:flex;justify-content:flex-end;margin:-10px 0 -18px}.all button{min-height:40px;padding:0 10px;border:0;border-radius:8px;background:none;color:#C9C9C6;font-size:14px;font-weight:700;cursor:pointer}.all button:hover{background:rgba(221,221,219,.09);color:#fff}.all button:focus-visible{outline:2px solid var(--sky);outline-offset:-2px}
+@media (pointer:coarse){.all button{min-height:44px}}
+/* 분류 줄 위계 · 글자 크기(2026-12-28 사용자 요청, 교안 목록 · 드론 · 문서 · 센터 · 지도 · 전송과 같은 기준) — 묶음 제목 16 굵게 밝게 > 칸 16 옅게, 고른 칸 = 흰 바탕 + 주황 막대. 누르는 높이는 마우스 40 · 손가락 44 */
+.fd,.chip,.btn{-webkit-tap-highlight-color:transparent}
+.search{min-width:0}
+.chips .fd{font-size:16px;color:#F2F2F0}.chip{font-size:16px;font-weight:500;color:#C4C4C1}.chip .n{font-size:14px;opacity:1;color:#B0B0B0}
+.chip[aria-pressed=true],.chip[aria-pressed=true]:hover{box-shadow:inset 0 -4px 0 #F0863A}.chip[aria-pressed=true] .n{color:#4A4A48}
+.sec{font-weight:800;color:#F2F2F0}.sec .n{font-size:14px}
+.all button{font-size:16px}
+.btn{font-size:16px}header.top .btn{min-height:40px}.card .tag,.card .meta{font-size:14px}.card p{font-size:16px}
+@media (pointer:coarse){.chip,header.top .btn{min-height:44px}}
+@media (max-width:599px){header.top .btn{font-size:15px}}
+/* 휴대전화에서는 머리줄이 따라 내려오지 않게(문서 · 전송 화면과 같게) */
+@media (max-width:700px),(max-height:480px){header.top{position:static}}
 </style>
 <script src="ts/access.js"></script>
 <script src="ts/menu.js" data-cur="library"></script><script src="ts/holo.js" defer></script>
@@ -99,8 +115,10 @@ h1{margin:0;font-size:34px;line-height:1.25;letter-spacing:-.01em}
   const safeUrl = u => { try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch (e) { return ''; } };
   let data = null, sec = '', q = '';
   const FK = 'taestep:fold:library'; let fold = {}; try { fold = JSON.parse(localStorage.getItem(FK)) || {}; } catch (e) { }
-  const isOpen = k => fold[k] !== 0, CH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
-  const flip = e => { const b = e.target.closest('.fd'); if (!b) return false; const k = b.dataset.k; fold[k] = isOpen(k) ? 0 : 1; try { localStorage.setItem(FK, JSON.stringify(fold)); } catch (_) { } render(); const n = [...document.querySelectorAll('.fd')].find(x => x.dataset.k === k); if (n) n.focus(); return true; };
+  /* 자료 카드의 설명: 자료가 세 건까지면 펼치고, 넷부터는 제목만 먼저 보인다. 찾는 중에는 접지 않는다 */
+  const isOpen = k => k in fold ? fold[k] !== 0 : !k.startsWith('자료:') || (data.items || []).length <= 3, CH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  const keep = () => { try { localStorage.setItem(FK, JSON.stringify(fold)); } catch (_) { } };
+  const flip = e => { const b = e.target.closest('.fd'); if (!b) return false; const k = b.dataset.k; fold[k] = isOpen(k) ? 0 : 1; keep(); render(); const n = [...document.querySelectorAll('.fd')].find(x => x.dataset.k === k); if (n) n.focus(); return true; };
 
   const show = h => { $('out').innerHTML = h; };
   const skeleton = () => show('<div class="grid" aria-busy="true">' + '<div class="sk"></div>'.repeat(3) + '</div>');
@@ -109,30 +127,35 @@ h1{margin:0;font-size:34px;line-height:1.25;letter-spacing:-.01em}
   function card(it) {
     const isFile = it.kind === 'file';
     const href = isFile ? 'library/files/' + encodeURIComponent(it.file || '') : safeUrl(it.url);
-    const host = !isFile && href ? new URL(href).hostname : '';
+    const u = !isFile && href ? new URL(href) : null, host = !u ? '' : u.origin === location.origin ? 'TAESTEP 안의 화면' : u.hostname;
     const meta = [it.date, isFile ? size(it.size) : host].filter(Boolean).join(' · ');
     const act = !href ? '' : isFile
       ? `<a class="btn pri" href="${esc(href)}" download="${esc(it.file || '')}">내려받기</a>`
       : `<a class="btn pri" href="${esc(href)}" target="_blank" rel="noopener noreferrer">열기</a>`;
-    return `<article class="card"><span class="tag${isFile ? ' file' : ''}">${isFile ? esc((it.file || '').split('.').pop().toUpperCase() || '파일') : '링크'}</span>`
-      + `<h3>${esc(it.title)}</h3>${it.desc ? `<p>${esc(it.desc)}</p>` : ''}${meta ? `<div class="meta">${esc(meta)}</div>` : ''}${act ? `<div class="go">${act}</div>` : ''}</article>`;
+    const k = '자료:' + (it.id || it.title), can = it.desc && !q, op = !can || isOpen(k);
+    return `<article class="card${op ? '' : ' shut'}"><span class="tag${isFile ? ' file' : ''}">${isFile ? esc((it.file || '').split('.').pop().toUpperCase() || '파일') : '링크'}</span>`
+      + `<h3>${can ? `<button type="button" class="fd" data-k="${esc(k)}" aria-expanded="${op}"><span>${esc(it.title)}</span>${CH}</button>` : esc(it.title)}</h3>${it.desc && op ? `<p>${esc(it.desc)}</p>` : ''}${meta ? `<div class="meta">${esc(meta)}</div>` : ''}${act ? `<div class="go">${act}</div>` : ''}</article>`;
   }
 
   function render() {
     const all = data.items || [], secs = data.sections || [];
-    const hit = it => (!sec || it.section === sec) && (!q || (it.title + ' ' + (it.desc || '')).toLowerCase().includes(q));
+    const hit = it => (!sec || it.section === sec) && q.split(/\s+/).every(w => (it.title + ' ' + (it.desc || '')).toLowerCase().includes(w));
     const cnt = s => all.filter(it => !s || it.section === s).length;
     $('chips').innerHTML = all.length ? `<button type="button" class="fd" data-k="분류" aria-expanded="${isOpen('분류')}"><span>분류</span>${CH}</button>` + (isOpen('분류') ? [''].concat(secs) : [sec]).map(s => `<button type="button" class="chip" data-s="${esc(s)}" aria-pressed="${s === sec}">${s ? esc(s) : '전체'}<span class="n">${cnt(s)}</span></button>`).join('') : '';
     if (!all.length) { show('<div class="state"><b>아직 올라온 자료가 없습니다</b><span>자료가 올라오면 이곳에 나타납니다. 나중에 다시 열어 주세요.</span></div>'); return; }
     const list = all.filter(hit);
     if (!list.length) { show(`<div class="state"><b>찾는 자료가 없습니다</b><span>${q ? '다른 낱말로 찾아보거나, ' : ''}분류를 &quot;전체&quot;로 바꿔 보세요.</span><button class="btn" id="clr" type="button">조건 지우기</button></div>`); $('clr').onclick = () => { sec = ''; q = ''; $('q').value = ''; render(); }; return; }
     const groups = (sec ? [sec] : secs.concat(all.some(it => !secs.includes(it.section)) ? [''] : []));
-    show(groups.map(g => {
+    /* 접을 것이 넷 이상이면 한꺼번에 펼치고 접는 단추 */
+    const ks = q ? [] : (sec ? [] : groups.filter(g => list.some(it => g ? it.section === g : !secs.includes(it.section))).map(g => '구역:' + g)).concat(list.filter(it => it.desc).map(it => '자료:' + (it.id || it.title)));
+    const some = ks.some(k => !isOpen(k)), all4 = ks.length > 3 ? `<div class="all"><button type="button" id="allBtn">${some ? '모두 펼치기' : '모두 접기'}</button></div>` : '';
+    show(all4 + groups.map(g => {
       const rows = list.filter(it => g ? it.section === g : !secs.includes(it.section));
       if (!rows.length) return ''; const nm = esc(g || '기타'), n = `<span class="n">${rows.length}</span>`;
       if (sec || q) return `<h2 class="sec">${nm}${n}</h2><div class="grid">${rows.map(card).join('')}</div>`;
       const op = isOpen('구역:' + g); return `<h2 class="sec"><button type="button" class="fd" data-k="구역:${esc(g)}" aria-expanded="${op}"><span>${nm}</span>${n}${CH}</button></h2>${op ? `<div class="grid">${rows.map(card).join('')}</div>` : ''}`;
     }).join(''));
+    if (all4) $('allBtn').onclick = () => { ks.forEach(k => { fold[k] = some ? 1 : 0; }); keep(); render(); $('allBtn').focus(); };
   }
 
   async function load() {
