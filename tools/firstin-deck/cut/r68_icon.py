@@ -6,11 +6,12 @@ M = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../taestep/m
 KEEP = {6: [[(50, 60), (66, 43), (82, 38), (138, 39), (152, 38), (162, 41), (169, 57), (176, 84), (177, 116), (100, 134), (40, 112), (14, 96)]], 37: [[(114 + 53 * np.cos(t), 77 + 54 * np.sin(t)) for t in np.linspace(0, 6.28, 40)], [(60, 80), (60, 112), (100, 128), (140, 124)], [(31, 88), (61, 100), (55, 128), (40, 134), (16, 122)]]}      # 흰 물건은 안쪽을 지켜 준다(512 원본을 186 으로 줄여 본 자리)
 MAN = (26, 27, 28, 29, 30)      # 인물 · 직무 6종 새 그림: 바닥 그림자가 없고, 몸 안에 갇힌 흰 곳(태극기 바탕 · 버클)은 뚫지 않는다
 KEEP[26] = [[(52.5, 101), (56, 96.5), (74, 95), (76, 109), (49, 114)]]
+KEEP[28] = [[(65.5, 41), (65.5, 33), (68, 25), (73, 18), (80, 13), (88, 10.6), (96, 10.6), (104, 12.6), (111, 17), (116, 24), (119.5, 33), (120.5, 42), (100, 42), (80, 40)]]      # 구급대원 흰 헬멧
 def src(n): c = sorted(glob.glob(M + 'ref-icon/icon-%02d*.jpg' % n)); return ([x for x in c if '-b.' in x] or c)[-1]
 def cut(n):
     a = cv2.resize(cv2.imread(src(n)), None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC); h, w = a.shape[:2]; lab = cv2.cvtColor(a, cv2.COLOR_BGR2LAB).astype(int); L = lab[..., 0]; C = np.abs(lab[..., 1] - 128) + np.abs(lab[..., 2] - 128)
     edge = cv2.dilate(cv2.Canny(cv2.GaussianBlur(a, (0, 0), 1.6), 22, 60), np.ones((3, 3), np.uint8))
-    free = ((L > 205) & (C < 14) & (edge == 0)).astype(np.uint8); _, lb = cv2.connectedComponents(free, connectivity=4); ids = np.unique(np.concatenate([lb[2], lb[-3], lb[:, 2], lb[:, -3]])); out = np.isin(lb, ids[ids > 0]) & (free > 0)      # 가장자리에서 이어진 흰 바탕
+    free = ((L > (249 if n == 28 else 205)) & (C < 14) & (edge == 0)).astype(np.uint8); _, lb = cv2.connectedComponents(free, connectivity=4); ids = np.unique(np.concatenate([lb[2], lb[-3], lb[:, 2], lb[:, -3]])); out = np.isin(lb, ids[ids > 0]) & (free > 0)      # 가장자리에서 이어진 흰 바탕
     out = cv2.dilate(out.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
     core = (((C > 34) | (L < 120)) & ~out); g = np.full((h, w), cv2.GC_PR_FGD, np.uint8); g[out] = cv2.GC_PR_BGD; g[cv2.erode(out.astype(np.uint8), np.ones((15, 15), np.uint8)) > 0] = cv2.GC_BGD; g[core] = cv2.GC_FGD
     for q in KEEP.get(n, []): t = np.zeros((h, w), np.uint8); cv2.fillPoly(t, [(np.array(q) * w / 186).astype(np.int32)], 1); g[cv2.erode(t, np.ones((9, 9), np.uint8)) > 0] = cv2.GC_FGD      # 흰 몸통

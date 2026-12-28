@@ -1109,7 +1109,7 @@ STAGE = {'strategy': [
     (3, [('ball-ga', '화세 확대', None), ('crack-ga', '붕괴 징후', None), ('hot-ga', '연소 형태 급변', None), ('hyd-ga', '급수 제약', None), ('down-ga', '대원 위험 요인', None), ('def-ga', '방어로 전환', _B)], '', _R),
     (2, [('crew-ha', '대원 안전 확보', _O), ('sayh-ha', '상황 전파', _O), ('out-ha', '내부 대원 밖으로 철수', None), ('all-ha', '낙오 없게 관리', None)], '앞의 둘이 최우선', _O)],
  'sizeup': [
-    (4, [('bld2-sa', '건물', None), ('use-sa', '용도', None), ('lay2-sa', '배치', None), ('vic-sa', '구조대상자', None), ('fire-sa', '화재', None), ('res2-sa', '자원', None), ('act-sa', '대응활동', None), ('sky2-sa', '날씨', None)], '', None),
+    (4, [('bld2-sa', '건물', None), ('use-sa', '용도', None), ('lay2-sa', '배치', None), ('vic-sb', '구조대상자', None), ('fire-sb', '화재', None), ('res2-sa', '자원', None), ('act-sa', '대응활동', None), ('sky2-sa', '날씨', None)], '', None),
     (2, [('sideA-ia', 'A 도로 쪽', _O), ('sideB-ia', 'B 왼쪽', _B), ('sideC-ia', 'C 뒷면', _P), ('sideD-ia', 'D 오른쪽', _T)], '모든 출동대가 같은 이름으로', None),
     (3, [('pin-ka', '고정', _O), ('run-ka', '이동', None), ('go-ka', '전진(임무병행)', None)], '3~4분 안에 해결 안 되면 고정', None)],
  'priority': [((2, 3), [('crew-ha', '대원안전', _O), ('resc-ia', '인명구조', _O), ('def-ja', '재산보호', None), ('burn-ja', '사고안정화', None), ('env-ja', '환경보호', None)], '', _O), None, None],
@@ -2553,6 +2553,31 @@ for _s in deck['slides']:      # 헬멧 앞 새매 = 공식 도안(2026-12-28 �
         if re.search(r's-key-(say|do)-u[.]', _e.get('src') or ''): _e['src'] = re.sub(r'(s-key-(?:say|do))-u[.]', r'\1-v.', _e['src'])
 for _s in deck['slides']:
     if _s['id'] == 'pass': [e.update(rk=800) for e in _s['els'] if e.get('step') == 4]      # 휴대폰 세로 읽기: 핵심 띠는 맨 끝에
+# 불 · 규모 · 구조대상자 칸: 확대해 흐렸던 정지 그림 → 고화질로 다시 그린 움직이는 장면(2026-12-28 사용자 요청 「AI 영상 효과처럼 움직이는 불꽃 연기」 · 「인명피해 화질 개선」, town/dxfire.py)
+for _s in deck['slides']:
+    for _e in _s['els']:
+        _m = re.search(r'firstin-s-dx-(fire|size|vic)-(?:ia|jba)[.]webp', _e.get('src') or '')
+        if _m and _e['type'] == 'image' and _e['w'] >= 200: _e.update(src='media/firstin-v-dx-%s-a.jpg' % _m[1], vsrc='media/firstin-v-dx-%s-a.mp4' % _m[1], fit='cover')
+# 번호 동그라미: 글자를 도형 한가운데에(2026-12-28 사용자 요청). 도형 안 글은 안쪽 여백 때문에 오른쪽으로 밀렸다 → 글을 따로 떼어 글꼴에서 잰 글자의 실제 한가운데를 동그라미 한가운데에 맞춘다
+def center_marks(S_):
+    from PIL import ImageFont
+    f = ImageFont.truetype(os.path.join(ROOT, '.claude/skills/bookforge/assets/fonts/Pretendard-ExtraBold.ttf'), 1000); as_, de_ = f.getmetrics(); mark = re.compile(r'[0-9A-Z✓]{1,2}'); n = 0
+    def at(t, fs, cx, cy):      # 글 칸의 자리: 줄 높이 1.2, 가운데 맞춤
+        l, t0, r_, b = f.getbbox(t, anchor='ls') if t != '✓' else (0, -700, f.getlength(t), 0); adv = f.getlength(t); w = 160; h = fs * 1.2; base = h / 2 + (as_ - de_) / 2 * fs / 1000      # 글 칸 위에서 글줄까지
+        return dict(x=round(cx - w / 2 - ((l + r_) / 2 - adv / 2) * fs / 1000, 1), y=round(cy - base - (t0 + b) / 2 * fs / 1000, 1), w=w, h=round(h, 1), lh=1.2, align='center', ls=0)
+    for s in S_:
+        new = []; small = [e for e in s['els'] if e['type'] == 'shape' and e.get('shape') in ('ellipse', 'round') and abs(e['w'] - e['h']) < 3 and 30 <= e['w'] <= 90]
+        for e in s['els']:
+            t = re.sub('<[^>]+>', '', e.get('html') or '').strip(); new.append(e)
+            if not mark.fullmatch(t): continue
+            if e in small:
+                q = {k: v for k, v in e.items() if k in ('fs', 'color', 'weight', 'anim', 'delay', 'dur', 'step', 'exit', 'rd', 'rk')}; q.update(id=e['id'] + 'n', type='text', html=t, weight=800, nogrow=1, **at(t, e['fs'], e['x'] + e['w'] / 2, e['y'] + e['h'] / 2)); e['html'] = ''; new.append(q); n += 1
+            elif e['type'] == 'text' and e.get('align') == 'center':
+                g = [o for o in small if o.get('step') == e.get('step') and abs(o['x'] + o['w'] / 2 - e['x'] - e['w'] / 2) < 12 and abs(o['y'] + o['h'] / 2 - e['y'] - e['h'] / 2) < 16]
+                if g: e.update(at(t, e['fs'], g[-1]['x'] + g[-1]['w'] / 2, g[-1]['y'] + g[-1]['h'] / 2)); n += 1
+        s['els'] = new
+    print('가운데 맞춘 번호', n)
+center_marks(deck['slides'])
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 tot = 0
 for s in SL:

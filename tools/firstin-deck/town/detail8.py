@@ -1,6 +1,7 @@
 """하늘에서 본 출동 행렬 · 도착 영상의 차량 보강(2026-12-27 사용자 요청: "출동중 차량 디테일 살려", "주변 주차 차량이 너무비슷해 트럭이랑 등등 다르게").
 town.py 가 CARS8=1 일 때 부른다: ① 주차 차량을 cars3d.py 의 8종으로 ② 펌프차 · 물탱크차 · 구급차에 뒤 경고 사선 · 손잡이 · 발판 · 지붕 119 · 안테나 · 흡수관 · 옆 표시등을 더한다"""
 _s = open(D_ + '/cars3d.py', encoding='utf8').read(); exec(_s[_s.index("for k, *v in (('silver'"):_s.index('# ── 빛:')])
+if os.environ.get('CARFRONT', '1') == '1': exec(open(D_ + '/carfront.py', encoding='utf8').read())      # 앞모습(2026-12-28)
 _mx = __import__('mathutils').Matrix.Rotation(math.pi / 2, 4, 'Z')
 for n_ in V_: q_ = V_[n_](); q_.transform(_mx); K['p_' + n_] = q_
 def more(k, objs): o = bpy.data.objects.new('t', K[k].copy()); bpy.context.collection.objects.link(o); K[k] = join([o] + objs, k)
