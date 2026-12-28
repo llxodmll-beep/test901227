@@ -2629,6 +2629,7 @@ for _s in deck['slides']:
     for _e in _s['els']:
         if _e['type'] == 'image' and _e.get('x') == 1484 and _e.get('w') == 388:
             if 's-dx-ctl-la' in _e['src']: _e.update(px=50, py=12)
+            if 'v-dx-size-' in _e['src']: _e.update(px=50, py=0)      # 26쪽: 옥상 구조대상자의 머리가 잘리지 않게(2026-12-29)
             if 's-dx-resc-ia' in _e['src']: _e.update(px=0, py=50)
 # 번호 동그라미: 글자를 도형 한가운데에(2026-12-28 사용자 요청). 도형 안 글은 안쪽 여백 때문에 오른쪽으로 밀렸다 → 글을 따로 떼어 글꼴에서 잰 글자의 실제 한가운데를 동그라미 한가운데에 맞춘다
 def center_marks(S_):
