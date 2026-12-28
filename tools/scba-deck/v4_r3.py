@@ -660,33 +660,44 @@ def p24(s):
     note(s, 24, '22 · 23장과 같은 틀. 처음에는 벗는 영상이 보이고, 다음을 누르면 영상이 멈추면서 그 단계의 사진으로 바뀜(영상을 다시 보려면 이전으로 돌아가서 누름). 9번은 교육 영상에 동작이 따로 보이지 않아 1급 교재 138쪽 대기호흡장치 사진으로 짚음(공기차단 버튼은 사진에서 확인되지 않아 표시하지 않음 — 실물로 보여 줌). 10~12번은 교육 영상 5:11 · 5:37 · 5:43 화면. 문구 · 클릭 4번 그대로')
 
 def p25(s):
-    # 실습 한 차례의 시간 줄(착용 전 · 착용 중 · 교대 전)은 그대로, 칸을 키우고 지금 구간만 호박색. 중지 신호는 세 토막 흐름
-    drop(s, 'r3-25*')
+    # (2026-12-28 사용자 지시) 걷던 대원 → 「실기평가표 해설」 8장처럼 계단을 뛰어올라 정상에서 앞을 가리키고 「공기호흡기 착용 마스터」 표식이 붙는다.
+    # 계단 · 대원 · 표식 영상은 tools/scba-deck/climb25_*.py. 수칙 네 칸은 계단 아래, 마지막 클릭(6번째)이 정상
+    drop(s, 'r3-25*', 's25-wk*', 's25-b0', 's25-b1', 's25-b2')
     for e in s['els']: e.pop('ao', None)
-    X = (128, 550, 972, 1394); W = 398; Y = 424; H = 288
-    ids = (('s0560', 's0561'), ('s0564', 's0565'), ('s0568', 's0569'), ('s0572', 's0573')); back = []
+    VER = 'a'; LAND = (1.86, 1.35, 1.35, 1.35)
+    def V(i, src, **kw): return dict(dict(id=i, type='image', src=src, x=0, y=94, w=1920, h=556, fit='fill', radius=0, anim='none', rd=0), **kw)
+    back = [V('r3-25v0', f'media/scba-climb-0{VER}.webp', alt='아래에서 위로 네 구간으로 올라가는 계단과 맨 위 받침')]
+    back += [V(f'r3-25v{k}', f'media/scba-climb-{k}{VER}.webp', vsrc=f'media/scba-climb-{k}{VER}.mp4', loop=False, step=k if k < 5 else 6, delay=0,
+               alt='공기호흡기를 멘 대원이 계단을 뛰어올라 ' + (f'{k}번째 계단참에 선다' if k < 5 else '정상에서 앞을 가리키고, 「공기호흡기 착용 마스터」 표식이 붙는다')) for k in range(1, 6)]
+    NX = ((357, 585), (654, 521), (949, 458), (1240, 395))
+    for k, (x, y) in enumerate(NX):
+        back += [T(f'r3-25m{k}', x - 60, y, 120, 52, str(k + 1), 46, '#8F8B83', 400, font=NUM, lh=1.1, align='center', anim='none', rd=0),
+                 T(f'r3-25n{k}', x - 60, y, 120, 52, str(k + 1), 46, '#17181A' if k > 1 else '#FFF6E8', 400, font=NUM, lh=1.1, align='center', anim='fade', step=k + 1, delay=LAND[k], dur=0.2, rd=0)]
+    X = (128, 550, 972, 1394); W = 398; Y = 664; H = 214
+    ids = (('s0560', 's0561'), ('s0564', 's0565'), ('s0568', 's0569'), ('s0572', 's0573')); when = ('착용 전', '착용 중', '착용 중', '교대 전')
     for k, (h, t) in enumerate(ids):
-        st = k + 1
-        back += [R(f'r3-25b{k}', X[k], Y, W, H, '#212225', step=st, anim='wipe', dur=0.45, delay=0), dict(R(f'r3-25e{k}', X[k], Y, W, 4, AMB, step=st, anim='wipe', dur=0.6, delay=0.1), exit=st + 1, exitAnim='fade')]
-        el(s, h).update(x=X[k] + 28, y=Y + 32, w=W - 56, h=60, fs=42, lh=1.3, color=AMB if k == 1 else HEAD, anim='rise', dur=0.45, delay=0.2, rk=k * 2 + 1)
-        el(s, t).update(rk=k * 2 + 2, x=X[k] + 28, y=Y + 106, w=W - 44, h=164, fs=30, lh=1.5, anim='rise', dur=0.45, delay=0.3)
+        st = k + 1; d = round(LAND[k] - 0.45, 2)
+        back += [R(f'r3-25b{k}', X[k], Y, W, H, '#212225', step=st, anim='wipe', dur=0.45, delay=d), dict(R(f'r3-25e{k}', X[k], Y, W, 4, AMB, step=st, anim='wipe', dur=0.6, delay=d + 0.1), exit=st + 1, exitAnim='fade'),
+                 T(f'r3-25k{k}', X[k] + 24, Y + 20, 40, 56, str(st), 46, AMB, 400, font=NUM, lh=1.1, step=st, delay=d + 0.15, dur=0.4, rd=0),
+                 T(f'r3-25w{k}', X[k] + W - 144, Y + 28, 120, 38, when[k], 26, SUB, 600, lh=1.3, align='right', step=st, anim='fade', delay=d + 0.3, dur=0.4, rk=k * 3 + 1)]
+        el(s, h).update(x=X[k] + 60, y=Y + 18, w=200, h=54, fs=38, lh=1.3, color=AMB if k == 1 else HEAD, anim='rise', dur=0.45, delay=d + 0.2, rk=k * 3 + 2)
+        el(s, t).update(x=X[k] + 24, y=Y + 80, w=W - 36, h=126, fs=28, lh=1.42, anim='rise', dur=0.45, delay=d + 0.3, rk=k * 3 + 3)
     el(s, 's0569')['html'] = '뛰지 않음 · 제자리 걷기만 ·<br>등지게는 내려놓기<br>(던지지 않음)'
-    for i, x, w in (('s25-b0', X[0], W), ('s25-b1', X[1], W * 2 + 24), ('s25-b2', X[3], W)): el(s, i).update(x=x, y=346, w=w, h=62, fill='#2D2D30', fs=30, color=HEAD, dur=0.6)
-    # 대원: 조금 크게. 줄 위에 발이 닿게(발끝 346)
-    cx = [x + W / 2 for x in X]; px = [-60] + cx
-    for k in range(4):
-        w, h = 66, 150; cy = 346 - h / 2 + 3
-        el(s, f's25-wk{k + 1}').update(x=round(cx[k] - w / 2), y=round(cy - h / 2), w=w, h=h, walkHip=64, path=f'M {px[k]:.0f} {cy:.0f} L {cx[k]:.0f} {cy:.0f}')
-    # 중지 신호: 손 들기 → 강사 부르기 → 안전 확인 전 재개 금지
-    y = 740; key = el(s, 'sfkey'); s['els'].remove(key)
-    key.update(rk=20, x=156, y=y + 44, w=200, h=56, html='<b>중지 신호</b>', fs=36, lh=1.4, color=AMB, anim='rise', dur=0.45, delay=0.15)
-    el(s, 's25-l').update(x=128, y=y, w=1664, h=140, fill='#212225', dur=0.6)
-    tail = [R('r3-25k', 128, y, 4, 140, AMB, step=5, anim='fade', dur=0.35), key]
+    el(s, 's0561')['html'] = '착용이 어렵거나 건강이 염려되면<br>강사에게 알리고<br>확인자 · 관찰자로 참여'
+    y = 896; h = 88; key = el(s, 'sfkey'); s['els'].remove(key)
+    key.update(rk=20, x=156, y=y + 18, w=200, h=52, html='<b>중지 신호</b>', fs=36, lh=1.4, color=AMB, anim='rise', dur=0.45, delay=0.15)
+    el(s, 's25-l').update(x=128, y=y, w=1664, h=h, fill='#212225', dur=0.6)
+    tail = [R('r3-25k', 128, y, 4, h, AMB, step=5, anim='fade', dur=0.35), key]
     for k, (x, w, t) in enumerate(((390, 260, '착용자가 손을 들면'), (722, 420, '확인자는 즉시 강사를 부릅니다.'), (1207, 520, '안전 확인 전에는 재개하지 않습니다.'))):
-        tail.append(T(f'r3-25f{k}', x, y + 46, w, 52, t, 32, HEAD, 600, lh=1.5, step=5, anim='rise', dur=0.45, delay=0.35 + k * 0.45, rk=21 + k))
-        if k: tail.append(T(f'r3-25a{k}', x - 64, y + 46, 36, 52, '→', 32, AMB, 600, lh=1.5, step=5, anim='fade', dur=0.35, delay=0.2 + k * 0.45, rd=0))
-    s['els'][:0] = back; s['els'] += tail
-    note(s, 25, '시간 줄(착용 전 · 착용 중 · 교대 전)과 걷는 대원은 그대로 두고 네 수칙을 큰 칸으로, 대원은 조금 크게. 마지막 클릭의 중지 신호는 「손 들기 → 강사 부르기 → 안전 확인 전 재개 금지」 순서로 차례로 나옴. 문구 · 클릭 5번 그대로')
+        tail.append(T(f'r3-25f{k}', x, y + 20, w, 50, t, 32, HEAD, 600, lh=1.5, step=5, anim='rise', dur=0.45, delay=0.35 + k * 0.45, rk=21 + k))
+        if k: tail.append(T(f'r3-25a{k}', x - 64, y + 20, 36, 50, '→', 32, AMB, 600, lh=1.5, step=5, anim='fade', dur=0.35, delay=0.2 + k * 0.45, rd=0))
+    s['els'][:0] = back[:6]; j = next(k for k, e in enumerate(s['els']) if e['id'] == 's0576') + 1; s['els'][j:j] = back[6:]; s['els'] += tail      # 계단 → 제목 → 칸 차례(제목이 늦게 뜨지 않게)
+    n = s['notes'].replace('[시간] 1분 · 클릭 5번', '[시간] 1분 · 클릭 6번')
+    a = '(클릭) 핵심 — "이상하면 참지 말고 손을 드십시오."'; assert a in n
+    b = '(클릭) 대원이 정상으로 뛰어올라 앞을 가리키고 표식이 붙는다(약 3초) — 붙을 때까지 말을 멈추고, "이 네 가지를 지키면서 끝까지 해내시면, 오늘 여러분이 공기호흡기 착용 마스터입니다. 화면 속 대원은 뛰었지만, 실습장에서는 뛰지 않습니다." (표식은 응원하는 뜻이며 자격증 · 합격 표시가 아니다)'
+    n = '\n'.join(l for l in n.split('\n') if not l.startswith('(클릭) 대원이 정상으로') and not l.startswith('[움직임] '))
+    s['notes'] = n.replace(a, a + '\n' + b)
+    note(s, 25, '걷는 대원을 「실기평가표 해설」 8장처럼 바꿈: 클릭마다 한 구간씩 계단을 뛰어올라 계단참에 서고(수칙 1~4), 중지 신호 다음 클릭에 정상으로 도약 · 착지 · 앞을 가리키면 「공기호흡기 착용 마스터」 표식이 붙음. 시간 줄(착용 전 · 착용 중 · 교대 전)은 칸 오른쪽 위 글로. 수칙 문구 그대로, 클릭 5 → 6번(2026-12-28 사용자 지시)')
 
 def p26(s):
     # 진행판: 88분 띄워 두는 화면 — 지금 차례 · 남은 시간을 크게(rotation look 'flat'), 오른쪽은 한 차례 구성 · 영상 · 활동지 사진
