@@ -28,7 +28,7 @@ J = {
  'pcmdr': dict(j=(P + 'cmdr-c-u', 850, 400, 1.75, -.85)), 'pcrew': dict(j=(P + 'crew-c', 850, 400, 1.75, -.85), i=(P + 'crew-c', 850, 420, 2.2, -1.28), k=(P + 'crew-c', 850, 400, 1.5, -.62)), 'presc': dict(j=(P + 'rescue-c', 850, 400, 1.75, -.85)),
  'lad': dict(k=('43_2.jpg', 960, 560, 190)), 'rit': dict(k=('RIT', 0, 0, 0)),
  'stop': dict(m=(I % 24, 1040, 560, .6, .18)), 'dead': dict(m=(I % 15, 1300, 350, .72, .14)),
- 'handover': dict(w=('iso/i50-hand-b', 960, 420, 1.0, -.1)), 'mon': dict(i=('46_1.jpg', 700, 655, 330)),      # 49쪽(무전기)
+ 'give': dict(w=('iso/i50-hand-c', 960, 420, 1.0, -.1)), 'mon': dict(i=('46_1.jpg', 700, 655, 330)),      # 49쪽(무전기)
  'exam': dict(k=('g-evalroom3-nt-k.webp', 560, 600, 520)), 'ask': dict(k=('g-evalroom3-nt-k.webp', 560, 600, 520)), 'judge': dict(k=('g-evalroom3-nt-k.webp', 1330, 640, 520)),
 }
 
