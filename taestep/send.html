@@ -96,6 +96,18 @@ main{max-width:980px;margin:0 auto;padding:22px max(18px,env(safe-area-inset-rig
 .fd svg{width:16px;height:16px;flex:none;fill:none;stroke:#A9A9A5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .16s}.fd[aria-expanded=true] svg{rotate:90deg}
 .card.shut>:not(h2){display:none}.card.shut h2{margin-bottom:0}.card.shut #incN.new{color:#F0863A;font-weight:700}
 @media (pointer:coarse){.card h2 .fd{min-height:44px}}@media (prefers-reduced-motion:reduce){.fd svg{transition:none}}
+/* 구역 제목 위계 · 글자 크기(2026-12-28 사용자 요청, 교안 목록 · 드론 · 문서 · 센터 · 지도 메뉴와 같은 기준) — 구역 제목 18 굵게 > 파일 이름 · 단추 16 > 설명 14. 누르는 높이는 마우스 40 · 손가락 44 */
+.card h2{font-size:18px}.card h2 .fd span{font-weight:800;color:#F2F2F0}.card h2 .n,.card h2 .state{font-size:14px;font-weight:500;letter-spacing:0;color:#B0B0B0}.card h2 .state.err{color:var(--bad);white-space:normal}.card h2 .no{font-size:14px}
+.fd,.btn,.x,.dev,.tag{-webkit-tap-highlight-color:transparent}
+.btn,.btn.sm{min-height:40px;font-size:16px}.x{min-height:40px;font-size:16px;padding:6px 10px}.dev{height:40px;font-size:15px}
+.it .sub,.note,.state,.drop .muted:not(.pc),.sendnote .t2,.it .acts .muted{font-size:14px!important}.it .body,.empty,.banner{font-size:16px}.tag{font-size:13px}
+@media (pointer:coarse){.btn,.btn.sm,.x{min-height:44px}.dev{height:44px}#reGo{min-width:44px}}
+@media (max-width:700px){
+ .card h2 .state{order:1;margin:0}.card h2 .sp{order:2}.card h2 .btn{order:3;flex:1 1 auto;padding:0 10px}.card h2 #reGo{flex:0 0 44px;padding:0}
+ .card h2 .n+.n{white-space:normal}.it .body{max-height:14em}.drop .muted{word-break:keep-all}.txt textarea{min-height:76px}.tag{font-size:12.5px}
+}
+/* 휴대전화에서는 머리줄이 따라 내려오지 않게(문서 화면과 같게) — 내려 볼 때 화면의 5분의 1을 가렸다 */
+@media (max-width:700px),(max-height:480px){header.top{position:static}}
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
@@ -348,7 +360,7 @@ async function takeShared(){try{const db=await shareDb();const all=await new Pro
   await TSAccess.ready;
   TSAccess.modeSwitch($('#modeSw'),{say:toast,toGuest:()=>{TSAccess.lock();location.reload()}});
   if(!await TSAccess.gate('전송함을 쓸'))return;
-  if(!TSAccess.hasKey){$('#main').innerHTML=`<section class="card lockbox ts-notice"><h2>열쇠가 필요합니다</h2><p class="muted">${TSAccess.isSet?'이 기기에 암호화 열쇠가 없습니다. 위의 [게스트]를 눌러 잠근 뒤, 관리자 비밀번호로 다시 들어가 주세요.':'먼저 TAESTEP 첫 화면에서 관리자 비밀번호를 정해 주세요 — 파일은 그 열쇠로 암호화합니다.'}</p></section>`;return}
+  if(!TSAccess.hasKey){$('#main').innerHTML=`<section class="card lockbox ts-notice"><h2>열쇠가 필요합니다</h2><p class="muted">${TSAccess.isSet?'이 기기에 암호화 열쇠가 없습니다. 관리자 비밀번호를 다시 넣으면 열쇠가 생깁니다.':'먼저 TAESTEP 첫 화면에서 관리자 비밀번호를 정해 주세요 — 파일은 그 열쇠로 암호화합니다.'}</p>${TSAccess.isSet?'<button class="btn pri" id="reKey" type="button">관리자 비밀번호 넣기</button>':'<a class="btn pri" href="./">첫 화면으로 가기</a>'}</section>`;const k=$('#reKey');if(k)k.onclick=()=>TSAccess.askLogin(()=>location.reload());return}
   $('#devBtn').hidden=false;$('#devName').textContent=DEV.name;
   $('#devBtn').onclick=()=>{const v=prompt('이 기기의 이름 (다른 기기에서 「○○에서 보냄」으로 보입니다)',DEV.name);if(v&&v.trim()){DEV.name=v.trim().slice(0,20);lsset('taestep:sendDev',DEV);$('#devName').textContent=DEV.name}};
   shell();await refresh(true);await takeShared();
