@@ -151,6 +151,14 @@ tr.sum td{font-weight:700;border-top:1px solid var(--line2);border-bottom:0}
 .cvc.an .cvf{animation:cvY .7s calc(var(--i)*55ms) cubic-bezier(.2,.75,.25,1) both paused}.cvli.an .cvw{animation:cvX .7s calc(var(--i)*40ms) cubic-bezier(.2,.75,.25,1) both paused}.cvall.an{animation:cvX .9s cubic-bezier(.2,.75,.25,1) both paused}.an.seen :is(.cvf,.cvw),.cvall.an.seen{animation-play-state:running}.an.still :is(.cvf,.cvw),.cvall.an.still{animation:none}
 @media print{.an *,.an{animation:none!important}}
 @media (max-width:560px){.flw{grid-template-columns:minmax(0,1fr);gap:20px}.fl,.fl:first-child{padding:0;border:0}.cvc{min-height:190px}.cvb em small{font-size:12.5px}}
+/* 위쪽 메뉴 위계(2026-12-28 사용자 요청, 교안 목록 · 드론 · 문서 왼쪽 메뉴와 같은 기준) — 모두 16px, 묶음 제목은 굵고 밝게 · 항목은 한 단계 옅게, 지금 있는 곳은 흰 칸 + 주황 막대. 이 화면의 메뉴는 가로라 막대를 아래에 둔다 */
+html body nav.tabs button{position:relative;font-size:16px;font-weight:500;color:#B9B9B6}
+html body nav.tabs button:hover{color:#fff}
+html body nav.tabs button.tsm-fold{font-size:16px;font-weight:700;color:#F2F2F0}
+html body nav.tabs button[aria-selected="true"]{font-weight:700;color:#121314}
+html body nav.tabs button[aria-selected="true"]::after{content:'';position:absolute;left:12px;right:12px;bottom:0;height:4px;border-radius:3px 3px 0 0;background:#F0863A}
+html body nav.tabs button .cnt{font-size:14px}
+@media (max-width:1100px){html body nav.tabs{gap:2px}html body nav.tabs button{padding:0 10px}}
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
@@ -245,7 +253,9 @@ const periodShort=p=>{const m=String(p||'').match(/'?\d{2}\.\s*\d{1,2}\.\s*\d{1,
 const TABS=[['home','종합'],['edu','교육'],['exam','평가'],['people','인원 찾기'],['post','보직 현황'],['plan','연간 일정'],['sys','훈련 시스템'],['data','자료']];
 /* 탭 묶음 — 제목을 누르면 접고 펼친다(ts/menu.js 의 fold) */
 const TGRP={edu:'교육 · 평가',people:'인원',plan:'운영 · 자료'};
-function drawTabs(){const t=$('#tabs');t.hidden=false;t.innerHTML=TABS.map(([k,l])=>(TGRP[k]?`<div class="grp">${TGRP[k]}</div>`:'')+`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${l}${k==='data'&&D&&D.warn.length?`<span class="cnt">${D.warn.length}</span>`:''}</button>`).join('');const on=t.querySelector('[aria-selected="true"]');if(on){const a=on.offsetLeft-t.offsetLeft,r=a+on.offsetWidth;if(a<t.scrollLeft||r>t.scrollLeft+t.clientWidth)t.scrollLeft=a-(t.clientWidth-on.offsetWidth)/2}}
+function drawTabs(){const t=$('#tabs');t.hidden=false;t.innerHTML=TABS.map(([k,l])=>(TGRP[k]?`<div class="grp">${TGRP[k]}</div>`:'')+`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${l}${k==='data'&&D&&D.warn.length?`<span class="cnt">${D.warn.length}</span>`:''}</button>`).join('');tabSee();requestAnimationFrame(tabSee)}
+/* 고른 탭을 보이는 자리로. 묶음 제목은 menu.js 가 그린 뒤에 단추로 바꾸어 폭이 달라지므로, 다 바뀐 다음 한 번 더 맞춘다(휴대전화에서 「훈련 시스템 · 자료」를 누르면 화면 밖으로 밀렸다) */
+function tabSee(){const t=$('#tabs'),on=t.querySelector('[aria-selected="true"]');if(!on||!on.offsetWidth)return;const a=t.getBoundingClientRect(),b=on.getBoundingClientRect();if(b.left<a.left+12||b.right>a.right-12)t.scrollLeft+=b.left-a.left-(a.width-b.width)/2}
 function go(t,o){if(t!==tab)pf.lim=60;tab=t;CV.play=true;ICTCYear.fresh();if(o)Object.assign(pf,{q:'',f:'all',lv:'',org:'',lim:60},o);render();scrollTo(0,0)}
 function render(){calc();drawTabs();$('#saveBtn').disabled=!dirty||lockedOut;const m=$('#main');
   if(lockedOut){m.innerHTML=`<section class="card empty"><h3>저장된 자료를 열 수 없습니다</h3><p>이 기기의 관리자 열쇠가 자료를 잠근 열쇠와 다릅니다. TAESTEP 메인에서 관리자로 다시 들어가거나 복구 키로 열쇠를 맞춘 뒤 새로 고쳐 주세요. 덮어쓰지 않도록 저장은 막아 두었습니다.</p></section>`;return}
