@@ -1527,7 +1527,7 @@ for x in (384, 1536): els.append(S(x - 1, 440, 2, 124, 'rgba(255,255,255,.22)', 
 els.append(T(96, 440, 1728, 124, '약 30분', 60, INK, 800, 'center', lh=1.1, valign='middle', anim='fade', delay=.5, exit=1, rd=0))
 els.append(img('g-room-one.webp', 96, 214, 274, 134, fit='cover', radius=12, anim='zoom', step=1, delay=.3))   # 평가 안내: 선착대장이 있는 칸
 els.append(img('g-room-three.webp', 1550, 214, 274, 134, fit='cover', radius=12, anim='zoom', step=3, delay=.3))   # 질의응답: 평가관 3명이 있는 칸
-els.append(dict(plate('entry', kb='zoom-in', anim='zoom'), x=384, y=214, w=1124, h=186, px=100, py=80, zoom=1.15, radius=16, step=2, delay=0.3))
+els.append(dict({k: v for k, v in plate('entry', kb='zoom-in', anim='zoom').items() if k != 'fx'}, src='media/firstin-g-alone-a.webp', x=384, y=214, w=1124, h=186, px=50, py=50, zoom=1, radius=16, step=2, delay=0.3))      # 지휘관이 가운데 선 장면(cut/r73_alone.py, 9회차)
 els.append(S(436, 318, 446, 72, 'rgba(10,17,38,.94)', shape='round', radius=10, step=2, anim='wipe', dur=.6, delay=.6))
 els.append(S(436, 318, 8, 72, OR, shape='rect', radius=0, step=2, anim='fade', delay=.6))
 els.append(T(466, 318, 404, 72, '혼자 지휘하는 <span style="color:#FFA45C">20분</span>', 36, '#FFFFFF', 800, lh=1.2, ls=-0.02, step=2, anim='mask', delay=.8, valign='middle', rk=4))
@@ -1722,7 +1722,7 @@ WHY = ['본 것을 틀에 맞춰 말하는가', '무엇을 먼저 할지 아는�
 C15 = ['#5CC8E6', '#FF9A4D', '#B79CF2', '#6FD69A']; P15 = [(1338, 783), (1252, 454), (1680, 734), (1267, 292)]
 TG4 = [ftag(69.7, 72.5, '1  본 것을 말한다', C15[0], w=270, step=1, delay=.9), ftag(65.2, 42, '2  무엇을 먼저', C15[1], w=240, side='l', step=2, delay=.9),
        ftag(87.5, 68, '3  지시하고 확인', C15[2], w=260, step=3, delay=.9), ftag(66, 27, '4  구하고 지킨다', C15[3], w=260, side='l', step=4, delay=.9)]
-LN15 = lambda k, **q: img('s-link15-%d.svg' % (k + 1), 0, 0, 1920, 1080, **q)
+LN15 = lambda k, **q: img('s-link15-%d%s.svg' % (k + 1, 'b' if k == 2 else ''), 0, 0, 1920, 1080, **q)
 for k, i in enumerate(ST4):
     y = 262 + k * 156; c = C15[k]
     els.append(S(96, y, 760, 146, CARD, shape='round', radius=14, stroke=LINE, sw=2, step=k + 1, anim='rise'))
