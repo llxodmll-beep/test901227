@@ -74,7 +74,7 @@
      "y": 0,
      "w": 910,
      "h": 1080,
-     "src": "media/iso/act2-radio.jpg",
+     "src": "media/iso/act2-radio-u.jpg",
      "fit": "cover",
      "radius": 0,
      "anim": "fade",
@@ -1765,7 +1765,7 @@
      "y": 230,
      "w": 1130,
      "h": 640,
-     "src": "media/firstin-g-arrive2-n-h-c6h.jpg",
+     "src": "media/firstin-g-arrive2-n-h-c6h-u.jpg",
      "fit": "cover",
      "radius": 16
     },
@@ -6248,5 +6248,5 @@
    "tr": "morph"
   }
  ],
- "modified": "2026-12-27T11:33:20.000Z"
+ "modified": "2026-12-28T00:50:16.000Z"
 }

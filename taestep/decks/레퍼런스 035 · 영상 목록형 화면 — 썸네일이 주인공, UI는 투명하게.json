@@ -354,7 +354,7 @@
      "y": 620,
      "w": 256,
      "h": 144,
-     "src": "media/iso/act2-radio.jpg",
+     "src": "media/iso/act2-radio-u.jpg",
      "fit": "cover",
      "radius": 14,
      "anim": "zoom",
@@ -5325,7 +5325,7 @@
      "y": 628,
      "w": 328,
      "h": 184,
-     "src": "media/iso/act2-radio.jpg",
+     "src": "media/iso/act2-radio-u.jpg",
      "fit": "cover",
      "radius": 12
     },
@@ -6139,7 +6139,7 @@
      "y": 408,
      "w": 500,
      "h": 281,
-     "src": "media/iso/act2-radio.jpg",
+     "src": "media/iso/act2-radio-u.jpg",
      "fit": "cover",
      "radius": 18,
      "step": 2,
@@ -8365,5 +8365,5 @@
    "tr": "morph"
   }
  ],
- "modified": "2026-12-27T22:13:35.000Z"
+ "modified": "2026-12-28T00:50:16.000Z"
 }
