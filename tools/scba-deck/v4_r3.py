@@ -451,7 +451,50 @@ def p16(s):
     for k, i in enumerate(('s16-l', 's16-n', 's16-u', 's16-t', 's16-s', 'r3-16s2'), 1): el(s, i)['rk'] = k
     note(s, 16, '55 를 부 표지 번호 크기로 키우고 옆에 12장의 경보음 모양(그림, 측정값 아님)을 이어 붙임 · 제목을 키움 · 클릭 뒤 두 문장을 한 줄씩, 둘째 문장(남은 시간은 보장되지 않음)을 굵게. 문구 · 배경 영상 · 클릭 1번 그대로')
 
-FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11, 12: p12, 13: p13, 14: p14, 15: p15, 16: p16}
+def p17(s):
+    # 줄 표 → 비치 그림 위 번호와 점검 항목을 짝지음. 재검사는 5년 · 3년 칸, 보관은 아래 칸
+    drop(s, 'r3-17*', 's17-r0', 's17-r1', 's17-r2', 's17-r3', 's17-r4', 's17-r5', 's17-sr0', 's17-sr1', 's17-tb', 's17-ta', 's17-tm0', 's17-tm1', 's17-tm2', 's17-tm3')
+    for e in s['els']: e.pop('ao', None)
+    back = [dict(id='r3-17p', type='image', x=128, y=212, w=535, h=684, src='media/scba-sign-day.jpg', fit='cover', mask='none', color=None, alt='벽에 걸린 「인명구조기구」 표지 아래 공기호흡기 보관함이 있고, 옆에 착용 순서 그림이 붙어 있는 모습.', anim='wipe', dur=0.9, delay=0.2),
+            R('r3-17a', 1270, 212, 522, 400, '#212225', step=2, anim='fade', dur=0.4), R('r3-17ae', 1270, 212, 4, 400, AMB, step=2, anim='fade', dur=0.4),
+            R('r3-17b', 1270, 628, 522, 268, '#212225', step=3, anim='fade', dur=0.4), R('r3-17be', 1270, 628, 4, 268, AMB, step=3, anim='fade', dur=0.4)]
+    el(s, 's17-lh').update(x=704, y=206, w=530, h=44, color=SUB, anim='rise', delay=0.5)
+    def dot(i, cx, cy, n, dl, on=True):
+        c = dict(id=i, type='shape', shape='round', radius=26, x=cx - 26, y=cy - 26, w=52, h=52, fill='#17181A' if on else 'rgba(0,0,0,0)', stroke=AMB if on else '#8B877F', sw=3, step=1, anim='pop', dur=0.4, delay=dl)
+        return [c, T(i + 't', cx - 26, cy - 24, 52, 48, str(n), 34, AMB if on else SUB, 400, lh=48 / 34, font=NUM, align='center', step=1, anim='pop', dur=0.4, delay=dl, rd=0)]
+    PIN = {0: [(245, 472)], 1: [(196, 366), (607, 509)], 2: [(318, 650)], 3: [(404, 700)]}
+    H = {1: '「인명구조기구」 표시 ·<br>사용방법 표지가 있는가', 4: '이산화탄소 방호구역<br>출입구 외부 인근에 있는가'}
+    y = 264; front = []
+    for k in range(5):
+        dl = round(0.1 + 0.28 * k, 2); two = k in H
+        for j, (cx, cy) in enumerate(PIN.get(k, [])): front += dot(f'r3-17m{k}{j}', cx, cy, k + 1, dl)
+        front += dot(f'r3-17n{k}', 730, y + 34, k + 1, dl, k in PIN)       # 5번은 그림에 없는 곳이라 빈 동그라미
+        el(s, f's17-c{k}').update(x=778, y=y, w=300, h=34, lh=1.35, step=1, anim='fade', dur=0.4, delay=dl + 0.1)
+        el(s, f's17-i{k}').update(x=778, y=y + 34, w=466, h=84 if two else 44, lh=1.38, color=HEAD, step=1, anim='rise', dur=0.5, delay=dl + 0.12, **({'html': H[k]} if two else {}))
+        y += 140 if two else 102
+    el(s, 's17-lg').update(x=778, y=856, w=440, h=38, step=1, anim='fade', dur=0.4, delay=1.5)
+    # 용기 재검사
+    el(s, 's17-sh0').update(x=1302, y=226, w=460, h=54, fs=38, color=HEAD, step=2, anim='rise', dur=0.5, delay=0.15, rk=1)
+    el(s, 's17-sb0').update(x=1302, y=286, w=230, h=38, html='만든 지 10년 이하', fs=26, lh=1.4, color='#D6D2C9', weight=500, step=2, anim='rise', dur=0.5, delay=0.3, rk=2)
+    front += [T('r3-17t1', 1548, 286, 230, 38, '10년 넘음', 26, '#D6D2C9', 500, lh=1.4, step=2, anim='rise', dur=0.5, delay=0.75, rk=5)]
+    for k, (x, n, c, dl, w) in enumerate(((1302, 5, HEAD, 0.4, 0), (1548, 3, AMB, 0.85, 0))):
+        front += [T(f'r3-17y{k}', x, 322, 64, 112, str(n), 112, c, 400, lh=1, font=NUM, step=2, anim='rise', dur=0.55, delay=dl, rk=3 + 3 * k),
+                  T(f'r3-17z{k}', x + 52, 374, 140, 50, '년마다', 34, c, 800, lh=1.4, step=2, anim='rise', dur=0.55, delay=dl + 0.05, rk=4 + 3 * k)]
+    U = 460 / 18; X = lambda v: 1302 + v * U
+    for k, (a, b) in enumerate(((0, 5), (5, 10), (10, 13), (13, 16), (16, 18))):
+        front.append(R(f'r3-17s{k}', round(X(a), 1), 452, round((b - a) * U - 4, 1), 34, INK if k < 2 else AMB if k < 4 else '#5A4A38', step=2, dur=0.3, delay=round(0.6 + 0.2 * k, 2)))
+    el(s, 's17-t0').update(x=1302, y=494, w=80, step=2, anim='fade', dur=0.4, delay=0.6, rd=0)
+    for k, v in enumerate((5, 10, 13, 16)):
+        el(s, f's17-tl{k}').update(x=round(X(v) - 52), y=494, w=100, align='center', color=INK if k < 2 else AMB, step=2, anim='fade', dur=0.4, delay=round(0.8 + 0.2 * k, 2), rd=0)
+    el(s, 's17-ss0').update(x=1302, y=556, w=476, h=38, step=2, anim='fade', dur=0.4, delay=1.5, rk=14)
+    # 보관
+    el(s, 's17-sh1').update(x=1302, y=640, w=300, h=54, fs=38, color=HEAD, step=3, anim='rise', dur=0.5, delay=0.15, rk=20)
+    el(s, 's17-sb1').update(x=1302, y=700, w=476, h=136, fs=28, lh=1.6, html='점검 · 세척 · 건조한 뒤 보관<br>용기는 <b style="color:#E8A45C">40 ℃ 이하</b> · 직사광선 피함<br>완전히 충전한 상태로', step=3, anim='rise', dur=0.55, delay=0.3, rk=21)
+    el(s, 's17-ss1').update(x=1302, y=846, w=476, h=38, step=3, anim='fade', dur=0.4, delay=0.7, rk=22)
+    s['els'][:0] = back; s['els'] += front
+    note(s, 17, '줄 표를 비치 그림(설명용 생성 그림)과 번호로 바꿈 — 그림 위 1~4 와 오른쪽 점검 항목이 같은 번호, 5(이산화탄소 방호구역)는 그림에 없는 곳이라 빈 동그라미. 번호는 화면에서 짝을 찾는 표시이고 점검표 번호가 아님 · 재검사는 5년 · 3년을 크게, 햇수 칸 길이로 비교(예시) · 보관은 아래 칸. 문구 · 근거 · 클릭 3번 그대로(화살표 → 는 자리로 대신)')
+
+FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11, 12: p12, 13: p13, 14: p14, 15: p15, 16: p16, 17: p17}
 def main():
     d = json.load(open(V4, encoding='utf-8'))
     for a in sys.argv[1:]:
