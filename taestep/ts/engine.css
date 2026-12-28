@@ -709,6 +709,27 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .wa-flat .wa-foot { color: #AEB8C6; }
 .wg-airtime.bump .wa-flat .wa-t, .wg-airtime.bump .wa-flat .wa-min b, .wg-airtime.bump .wa-flat .wa-p { animation: wa-bump-flat .5s ease; }
 @keyframes wa-bump-flat { 40% { transform: scale(1.04); } }
+/* airtime look:'field' — flat 위에 「현장 마감」(V4): 꽉 찬 평면 용기 · 한 칸 = 1분 눈금 막대 · 큰 숫자 */
+.wa-field { grid-template-columns: 250px 1fr; gap: 70px; }
+.wa-field .wa-cyl { gap: 0; } .wa-field .wa-cyl::before, .wa-field .wa-cyl::after { content: ''; order: -1; }
+.wa-field .wa-cyl::before { width: 92px; height: 46px; border-radius: 8px; background: #77787C; } .wa-field .wa-cyl::after { width: 54px; height: 32px; background: #5A5B60; }
+.wa-field .wa-tank { width: 250px; height: 560px; border-radius: 70px 70px 34px 34px; background: #2A2B2F; box-shadow: none; }
+.wa-field .wa-air { left: 0; right: 0; bottom: 0; height: calc(100% * var(--lv, 1)); border-radius: 0; background: #8D8E90; box-shadow: none; }
+.wa-field .wa-cap { margin-top: 18px; color: #ECE9E2; font-size: 30px; } .wa-field .wa-cap b { color: #F4F1EA; font-size: 44px; }
+.wa-field .wa-main { gap: 24px; } .wa-field .wa-cap2 { color: #D6D2C9; font-size: 30px; }
+.wa-field .wa-eq b, .wa-field .wa-min b { font-family: 'Bebas Neue', var(--sans, sans-serif); font-weight: 400; letter-spacing: .01em; }
+.wa-field .wa-eq b { font-size: 150px; color: #F4F1EA; line-height: .95; } .wa-field .wa-eq small { font-size: 36px; color: #ECE9E2; font-weight: 700; } .wa-field .wa-eq .op { color: #B9B4AA; font-size: 64px; }
+.wa-field .wa-tot { color: #ECE9E2; font-size: 36px; font-weight: 700; } .wa-field .wa-tot b { color: #E8A45C; }
+.wa-field .wa-bars { gap: 12px; margin: 0; }
+.wa-field .wa-row, .wa-field .wa-row.hot { grid-template-columns: 370px 1fr 214px; gap: 24px; padding: 10px 26px 10px 28px; background: #212225; border: 0; border-left: 4px solid #ECE9E2; } .wa-field .wa-row.hot { border-left-color: #E8A45C; }
+.wa-field .wa-row:last-child { border-bottom: 0; } .wa-field .wa-lb b { color: #F4F1EA; letter-spacing: -.02em; } .wa-field .wa-rt { color: #D6D2C9; } .wa-field .wa-rt em { color: #F4F1EA; }
+.wa-field .wa-bar { height: 76px; border-radius: 0; background: #34353A; } .wa-field .wa-bar i { border-radius: 0; background: #ECE9E2; transition: width 1.6s cubic-bezier(.3, .7, .3, 1) .25s; }
+.wa-field .wa-bar::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(100% / 60 - 3px), #212225 calc(100% / 60 - 3px) calc(100% / 60)); }
+.wa-field .wa-bar s { z-index: 1; width: 7px; margin-left: -5px; background: #212225; }
+.wa-field .wa-min { color: #ECE9E2; font-weight: 700; } .wa-field .wa-min b { font-size: 130px; line-height: 1; color: #F4F1EA; }
+.wa-field .wa-q { color: #D6D2C9; } .wa-field .wa-g { border-radius: 4px; padding: 4px; gap: 4px; border-color: rgba(236, 233, 226, .22); } .wa-field .wa-g button { border-radius: 2px; color: #D6D2C9; }
+.wa-field .wa-g button.on, .wa-field .wa-g[data-k="bar"] button.on { background: #ECE9E2; color: #17181A; }
+.wa-field .wa-foot { color: #F4F1EA; font-size: 34px; font-weight: 800; letter-spacing: -.02em; padding-left: 20px; border-left: 4px solid #E8A45C; }
 /* 실습 회전 시계 */
 .wr { display: flex; flex-direction: column; gap: 12px; height: 100%; }
 .wr-hd { display: flex; justify-content: space-between; align-items: baseline; } .wr-hd span { font-size: 30px; color: #8fc7ff; font-weight: 600; }
