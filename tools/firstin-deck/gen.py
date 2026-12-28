@@ -1698,6 +1698,7 @@ els = head('2부 평가 세부지표', '10점 지표 다섯 개가 점수의 절
 X0, W0 = 96, 1728; TIER = [(10, OR, 0, 50), (7, TEAL, 50, 35), (5, '#5C7CA8', 85, 15)]
 els += [S(X0, 284, W0, 92, '#E6EAF1', shape='round', radius=14, anim='none'), T(X0, 296, W0, 68, '실기평가 100점', 42, '#33415C', 800, 'center', lh=1.6, exit=1)]
 KEY16 = {'최초 상황평가 및 보고': 'fig-cmdr-c.png', '전술 우선순위 관리 및 대응': 'fig-flame-loop.webp', '출동대 임무 지시 및 진행상황 관리': 'fig-cmdr-point-l.webp', '인명구조 적절성 및 대원 안전관리': 's-aid-1.png'}; D16 = 'fig-duty-c.png'
+IND7 = dict(zip([i['name'] for i in IND if i['pt'] == 7], ('info', 'water', 'risk', 'radio', 'hand')))      # 7점 지표 다섯 개의 미니어처(2026-12-28 사용자 요청) = cut/r66_indic.py
 for k, (pt, col, a0, n_) in enumerate(TIER):
     lst = [i for i in IND if i['pt'] == pt]; x = X0 + W0 * a0 / 100; w = W0 * n_ / 100 - (0 if k == 2 else 6); st = k + 1; rows = len(lst); h = (490 - 10 * (rows - 1)) / rows
     els.append(S(x, 284, w, 92, col, shape='round', radius=14, step=st, anim='wipe', dur=.9))
@@ -1709,6 +1710,7 @@ for k, (pt, col, a0, n_) in enumerate(TIER):
         if k < 2: els.append(T(x + 28, y, w - (150 if k == 0 else 44), h, i['name'] + (' <span style="color:%s">★</span>' % OR if i['star'] else ''), 33 if k == 0 else 29, INK, 800, lh=h / (33 if k == 0 else 29), ls=-0.03, step=st, anim='fade', delay=d + .12))
         else: els.append(T(x + 22, y + h / 2 - 38, w - 30, 76, '<br>'.join(TWO[i['name']]), 25, INK, 800, lh=1.45, ls=-0.03, step=st, anim='fade', delay=d + .12))
         if k == 0: els.append(dict(iso(KEY16.get(i['name'], D16), x + w - 136, y + 4, 120, h - 8, step=st, anim='pop', delay=d + .25), fit='contain'))
+        if k == 1: els.append(img('s-ind-%s-a.webp' % IND7[i['name']], x + w - 238, y + 2, 230, 86, fit='contain', step=st, anim='pop', delay=round(d + .25, 2)))
 xp = X0 + W0 * .7
 els += [S(xp - 3, 262, 6, 126, RED_, shape='rect', radius=0, step=2, anim='drop', delay=1.3), S(xp - 100, 212, 200, 50, RED_, '합격선 70점', 28, '#FFFFFF', radius=25, step=2, anim='pop', delay=1.5)]
 els.append(band('10점 다섯 개를 모두 받아도 50점' + ARW + '7점 지표까지 챙겨야 70점을 넘는다', 4))
@@ -1731,15 +1733,16 @@ els = [splate('arrive'), ambul(519, 835)] + tagat(388, 694, '구급차', OR) + p
        T(72, 42, 860, 56, '오늘의 현장 — 4층 빌라, 3층에서 불이 났다', 38, '#FFFFFF', 800, ls=-0.03, anim='mask', delay=.3),
        S(PXL, 24, PWD, 1032, NAVY, shape='round', radius=14, stroke='rgba(255,255,255,.16)', sw=2, anim='none'),
        T(PXL + 28, 46, 380, 44, '가상 시나리오', 30, '#7ADCE6', 800, anim='none')]
-SCN = [('건물', '빌라(다세대주택) 4층<br>3층에서 발화'), ('구조대상자', '4층 창가 1명<br>옥상 1명(드론으로 발견)'), ('선착대', '펌프차 1 · 물탱크차 1 · 구급차 1'), ('후착대', '펌프차 1 · 물탱크차 1<br>이어서 구조 · 지휘팀'), ('나', '선착대장 = 펌프차장')]
+SCN = [('건물', '빌라(다세대주택) 4층<br>3층에서 발화'), ('구조대상자', '4층 창가 1명<br>옥상 1명(드론으로 발견)'), ('선착대', '펌프차 1 · 물탱크차 1 · 구급차 1'), ('후착대', '펌프차 1 · 물탱크차 1<br>이어서 구조 · 지휘팀'), ('나', '선착대장 = 현장지휘관<br>가장 먼저 도착한 출동대의 장')]
 y = 112
 for k, (a, b) in enumerate(SCN):
     els.append(T(PXL + 28, y, 380, 36, a, 24, '#FF9A4D', 800, anim='fade', delay=round(.4 + 0.2 * k, 2)))
-    els.append(T(PXL + 28, y + 38, 396, 84, b, 33 if '구급차 1' in b else 28, '#FFFFFF', 700, lh=1.36, ls=-0.03, **({'nogrow': 1} if '구급차 1' in b else {}), anim='mask', delay=round(.4 + 0.2 * k, 2)))
-    y += 146 if '<br>' in b else 106
-els.append(S(PXL + 16, 800, PWD - 32, 236, 'rgba(232,89,12,.26)', shape='round', radius=10, anim='fade'))
-els.append(T(PXL + 36, 814, PWD - 64, 210, '<b style="color:#FFB98A">보는 법</b><br>파란 헬멧 = 현장지휘관(나)<br>도로 쪽 정면 = A방면<br>차량 편성은 설명을 위한<br><b>가상 예시</b>입니다', 26, '#FFFFFF', 600, lh=1.5, ls=-0.03, anim='fade'))
-SL.append(slide('scenario', els, '[시간] 2분 · 클릭 없음\n"오늘 따라갈 현장입니다. 운영매뉴얼의 가상환경 예시 다섯 가지 가운데 빌라를 골랐습니다."\n4층 빌라의 3층에서 불이 났고 구조대상자는 2명이다 — 4층 창가 1명(도착 때 보임), 옥상 1명(도착 때는 안 보이고 위험성 평가 장면에서 드론으로 찾는다 — 2026-12-25 사용자 결정으로 시나리오에 넣음). 선착대는 펌프차 · 물탱크차 · 구급차(2026-12-27 사용자 결정 — 구급차를 후착대에서 선착대로 옮김). 임시의료소는 아직 없다(도착 뒤 장면부터 나온다).\n[주의] 차량 · 인원 편성은 모두 설명을 위한 가상 예시다. 실제 평가의 가상환경은 추첨으로 정해지며 이 장면과 다르다. 장면은 축척이 아니다.\n[출처] 가상환경 예시(빌라) — 현장지휘관 자격인증 운영매뉴얼(개정안). 차량 색 · 대원 복장 — 「소방 그림 — 차량 · 복장 · 헬멧 네 방향 도감」 교안.', '2분', SEC3, bg={'fill': '#D0D0E2', 'off': True}))
+    els.append(T(PXL + 28, y + 38, 396, 84, b, 33 if '구급차 1' in b or '출동대의 장' in b else 28, '#FFFFFF', 700, lh=1.36, ls=-0.03, **({'nogrow': 1} if '구급차 1' in b or '출동대의 장' in b else {}), anim='mask', delay=round(.4 + 0.2 * k, 2)))
+    y += 138 if '<br>' in b else 98
+els.append(T(PXL + 28, 762, 400, 34, '긴급구조대응활동 규칙 제2 · 9조', 24, '#B8C4DA', 600, ls=-0.03, nogrow=1, anim='fade', delay=1.4))
+els.append(S(PXL + 16, 808, PWD - 32, 236, 'rgba(232,89,12,.26)', shape='round', radius=10, anim='fade'))
+els.append(T(PXL + 36, 822, PWD - 64, 210, '<b style="color:#FFB98A">보는 법</b><br>파란 헬멧 = 현장지휘관(나)<br>도로 쪽 정면 = A방면<br>차량 편성은 설명을 위한<br><b>가상 예시</b>입니다', 26, '#FFFFFF', 600, lh=1.5, ls=-0.03, anim='fade'))
+SL.append(slide('scenario', els, '[시간] 2분 · 클릭 없음\n"오늘 따라갈 현장입니다. 운영매뉴얼의 가상환경 예시 다섯 가지 가운데 빌라를 골랐습니다."\n4층 빌라의 3층에서 불이 났고 구조대상자는 2명이다 — 4층 창가 1명(도착 때 보임), 옥상 1명(도착 때는 안 보이고 위험성 평가 장면에서 드론으로 찾는다 — 2026-12-25 사용자 결정으로 시나리오에 넣음). 선착대는 펌프차 · 물탱크차 · 구급차(2026-12-27 사용자 결정 — 구급차를 후착대에서 선착대로 옮김). 임시의료소는 아직 없다(도착 뒤 장면부터 나온다).\n선착대장 = 규칙 원문: 「긴급구조대응활동 및 현장지휘에 관한 규칙」 제2조제4호다목은 "통제단장의 사전명령에 따라 현장지휘를 하는 소방관서 선착대의 장"을 현장지휘관의 하나로 정하고, 제9조제4항제5호는 선착대를 "재난현장에 가장 먼저 도착한 긴급구조관련기관의 출동대"로 정한다(2026. 7. 1. 시행본, 국가법령정보센터 2026-12-28 확인). 소방청훈령 「현장지휘관 자격인증제 운영규정」 제2조제1호도 이 정의를 따른다. 오늘 시나리오에서 나는 가장 먼저 도착한 펌프차에 탄 장이다.\n[주의] 차량 · 인원 편성은 모두 설명을 위한 가상 예시다. 실제 평가의 가상환경은 추첨으로 정해지며 이 장면과 다르다. 장면은 축척이 아니다.\n[출처] 가상환경 예시(빌라) — 현장지휘관 자격인증 운영매뉴얼(개정안). 차량 색 · 대원 복장 — 「소방 그림 — 차량 · 복장 · 헬멧 네 방향 도감」 교안.', '2분', SEC3, bg={'fill': '#D0D0E2', 'off': True}))
 
 def door_slide():
     """27쪽 바로 뒤(2026-12-26 사용자 요청 「들어갈때 구체적 지시 예로 도어엔트리 … 하지 않을때 폭발 · 대원부상 → RIT」): 입체로 지은 현관문 단면 영상 네 토막(cut/r30_door.py · town/door3d.py)"""
@@ -2173,8 +2176,8 @@ _side = next(e for e in _A['els'] if e['type'] == 'shape' and e['x'] == 1456 and
 _ttl = lambda q: next(e for e in q['els'] if e['type'] == 'text' and '출동중 정보수집' in re.sub('<[^>]+>', ' ', str(e.get('html', ''))))
 _ttl(_A)['id'] = _ttl(_B)['id'] = 'enr-title'
 _tags = [e for e in _A['els'] if e.get('step') == _arr['step'] and (e.get('delay') or 0) >= 12 and e['x'] < 1400]; assert len(_tags) == 10, len(_tags); _A['els'] = [e for e in _A['els'] if not any(e is z for z in _tags)]; _w = [e for e in _A['els'] if e.get('step') == _arr['step'] and e['x'] == 1484 and e['y'] in (446, 662)]; assert len(_w) == 3; _A['els'] = [e for e in _A['els'] if not any(e is z for z in _w)] + _w      # 창 확대 그림은 오른쪽 판 위에
-_new = [dict(_arr, src='media/firstin-g-arrend-d.jpg', x=_dx, y=_dy, w=round(1920 * _z, 1), h=round(1080 * _z, 1), anim='none', fx=[{'t': 'beacon', 'x': x, 'y': y, 'r': r_, 'c': c, 'a': a_, 's': 1, 'd': d} for x, y, d in ((15.5, 57.5, .62), (35.0, 61.0, .7), (72.2, 69.3, .66)) for r_, c, a_ in ((7, 'red', .8), (1.6, 'white', .9))])]
-for k in ('vsrc', 'step', 'loop', 'dur', 'delay', 'sfx', 'sfxVol', 'sfxDur'): _new[0].pop(k, None)
+_new = [dict(_arr, src='media/firstin-v-arrloop-a.jpg', vsrc='media/firstin-v-arrloop-a.mp4', loop=True, x=_dx, y=_dy, w=round(1920 * _z, 1), h=round(1080 * _z, 1), anim='none', fx=[{'t': 'beacon', 'x': x, 'y': y, 'r': r_, 'c': c, 'a': a_, 's': 1, 'd': d} for x, y, d in ((15.5, 57.5, .62), (35.0, 61.0, .7), (72.2, 69.3, .66)) for r_, c, a_ in ((7, 'red', .8), (1.6, 'white', .9))])]
+for k in ('step', 'loopAt', 'dur', 'delay', 'sfx', 'sfxVol', 'sfxDur'): _new[0].pop(k, None)
 _tagn = []
 for q, e in enumerate(_tags):
     e['id'] = 'enr-tag%d' % q; t = q % 5; ax_, ay_ = _tags[q - t]['x'] + 8, _tags[q - t]['y'] + 8      # 표시는 가리키는 점을 따라 옮긴다
