@@ -7,10 +7,10 @@ D_ = H_ + '/../firstin-deck/town'; __file__ = D_ + '/parts.py'; sys.argv = ['x',
 exec(open(D_ + '/mini3d.py', encoding='utf8').read())
 try: mats()
 except Exception as e: print('mats', e)
-K = {}; exec(open(H_ + '/kit.py', encoding='utf8').read()); kmats(); rn = random.Random(11)
+K = {}; exec(open(H_ + '/kit.py', encoding='utf8').read()); kmats(); exec(open(H_ + '/people.py', encoding='utf8').read()); pmats(); exec(open(H_ + '/trucks.py', encoding='utf8').read()); tmats(); rn = random.Random(11)
 def wipe():      # 조각을 만들며 남은 물체를 치운다
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)
-tkm = tank(); t1, t2 = tree(5.2, 1), tree(4.2, 5); hyd = hydrant(); hed = hedge(5, 1)
+tkm = tankT(); t1, t2 = tree(5.2, 1), tree(4.2, 5); hyd = hydrant(); hed = hedge(5, 1)
 def T119(x, y, z, s, rot, m='red'): return text('119', x, y, z, s, M[m], rot, .25, .02)
 S = bpy.context.scene
 # ── 땅 ──
@@ -47,7 +47,7 @@ def soot(p):
         if y < .6 and z < 7.2: s = max(s, max(0, 1 - abs(x - wx) / (ww * (1.0 + .10 * max(0, z - 3)))) * min(1, max(0, (z - 1.6) / 2.2)) * 1.15)
     if x < 1: s = max(s, max(0, 1 - abs(y - 12) / 6) * min(1, max(0, (z - 3) / 3)))
     return min(1, s)
-q, cx, cy = fac(0, 0, 40, 24, wall='wGray', roof='rBlue', tr='trim', seed=3, burnt=burnt, doors=(('s', .2, 5.2, 4.7, .55), ('s', .6, 5.6, 4.7, .35), ('w', .5, 4.4, 4.4), ('e', .5, 5, 4.6)))
+q, cx, cy = fac(0, 0, 40, 24, wall='wGray', roof='rBlue', tr='trim', seed=3, burnt=burnt, doors=(('s', .2, 5.2, 4.7, .55), ('s', .6, 5.6, 4.7, .5), ('w', .5, 4.4, 4.4), ('e', .5, 5, 4.6)))
 for i in range(26): x, y = rn.uniform(-14, 12), rn.uniform(-14.4, -12.6); q.box(x, y, .07, rn.uniform(.4, 2.2), rn.uniform(.1, .7), .06, rn.choice(('beam', 'galvd', 'ash', 'rBlue')), (rn.uniform(-10, 10), rn.uniform(-10, 10), rn.uniform(0, 180)))
 put(q.mesh('fire_factory', soot=soot), cx, cy)
 def near(p, x, y, w): return max(0, 1 - math.hypot(p.x - x, p.y - y) / w) * .55
@@ -80,13 +80,20 @@ for R_, hh, mt, sd in ((400, 26, 'hill', 1), (600, 52, 'hill2', 2), (860, 96, 'h
     for j in range(7):
         for i in range(n + 1): a = math.radians(60 + 240 * i / n); r_ = R_ + j * 26; zf = hh * math.sin(math.pi / 2 * j / 6) * (.35 + .95 * mn.fractal(Vector((math.cos(a) * 2.3 + sd * 7, math.sin(a) * 2.3, sd)), 1, 2, 5) * .8 + .45); vs.append((r_ * math.cos(a), r_ * math.sin(a), max(-2, zf + 7 * mn.fractal(Vector((r_ * math.cos(a), r_ * math.sin(a), sd * 50)) / 70, 1, 2, 4) * (j > 0)) - 1))
     hl.raw(vs, [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(6) for i in range(n)], mt); put(hl.mesh('hill', smooth=80))
+def clump(sd):
+    r = random.Random(sd); me_ = MB(); [me_.ball(r.uniform(-.45, .45), r.uniform(-.45, .45), .75 + r.uniform(-.25, .45), r.uniform(.38, .62), 'hleaf%d' % (sd % 3), (1, 1, 1.15), 9, 6) for _ in range(6)]; me = me_.mesh('clump', smooth=60)
+    for v in me.vertices: v.co += Vector((r.uniform(-1, 1), r.uniform(-1, 1), r.uniform(-1, 1))) * .055
+    return me
+for i, c_ in enumerate(('3F6136', '55743F', '6B8549')): M['hleaf%d' % i] = mat('hleaf%d' % i, c_, 1, 0, 0)
+CLP = [clump(i) for i in range(6)]
 bg0 = MB(); bg0.box(0, 0, -.5, 1900, 1900, .3, 'hill'); put(bg0.mesh('far'))
 # ── 담장 · 마당 소품 ──
 fm = {}
 def fence_run(x0, y0, x1, y1): L = math.hypot(x1 - x0, y1 - y0); k = round(L, 1); fm.setdefault(k, None); fm[k] = fm[k] or fence(L); put(fm[k], (x0 + x1) / 2, (y0 + y1) / 2, 0, math.degrees(math.atan2(y1 - y0, x1 - x0)))
 fence_run(40.6, -1.0, 52, -1.0); fence_run(62, -1.0, 77, -1.0); fence_run(77.2, -.6, 77.2, 23.6); fence_run(40.6, 23.6, 77, 23.6)
 P5, P9, P14 = pallets(5, 1), pallets(9, 2), pallets(14, 3); LS, LB, LD = load('sack', 1), load('box', 2), load('drum', 3); RK, C1, C2, C3, FK, UP = piperack(), container('cont1'), container('cont2'), container('cont3'), forklift(), upole()
-for m_, x, y, r_ in ((C1, 71.8, 20.5, 0), (C2, 71.8, 17.6, 0), (C3, 64.6, 20.5, 0), (RK, 73.5, 5, 90), (P14, 75.6, 11, 4), (P9, 75.5, 12.6, -6), (P5, 73.9, 11.6, 20), (LD, 75.4, 14.3, 0), (LB, 66.5, 3.2, 8), (LS, 68.3, 3.0, -4), (LS, 70.0, 3.3, 3), (FK, 64.2, 5.6, 25)): put(m_, x, y, -.08, r_)
+for i in range(9): put_ = [g2.box(43 + i * 3.6, 18.6, -.075, .12, 8.0, .012, 'lineW')] if (g2 := globals().get('g2') or MB()) is not None else 0; globals()['g2'] = g2
+put(g2.mesh('lot'))      # D방면 빈터: 주차선만 남기고 비운다(건물 · 사람 · 차량 · 자재 없음)
 for m_, x, y, r_ in ((LS, -35.4, -1.05 + .3, 0), (P9, -20.6, -.85, 3), (LB, -19.2, -.8, -5), (LD, -11.4, -.85, 0), (P5, 36.7, -.9, 0), (LD, 38.2, -.85, 0), (P9, 30.6, -.85, -6), (P5, 34.8, -18.9, 0), (LB, 33.2, -18.95, 4), (LS, 42, -18.95, 0), (P14, 44, -18.95, 3), (LD, 75, -18.95, 0), (P9, 74, 32.7, 0), (LB, 14, 33.0, 0), (LS, 16, 33.0, 0)): put(m_, x, y, .04, r_)
 for x in (-34.0, -11.5, 38.9, 60.5): put(UP, x, -2.4 if x > -40 else 0, 0, 90)
 for x in (-60, -86, 96, 118): put(UP, x, -2.4, 0, 90)
@@ -102,38 +109,33 @@ for x, y in ((-37, -18.4), (76.8, -1.4), (-49.2, -1.4), (89, -1.4)): put(hyd, x,
 # ── 소방차 ──
 def rel(cx, cy, tx, ty): return math.degrees(math.atan2(ty - cy, tx - cx))
 JET = []
-AER = dict(yaw=112, el=61); q, noz = aerial(**AER); am = q.mesh('aerial', .014, 2); put(am, 20, -13.8, -.06); JET.append((Vector((20, -13.8, -.06)) + noz, Vector((17.2, 10.8, 6.2))))
-q, noz = miniladder(88, 48); put(q.mesh('mini', .012, 2), -5, -14.6, -.06); JET.append((Vector((-5, -14.6, -.06)) + noz, Vector((2.8, 11.5, 7.6))))
-q, noz = knuckle(-62, 68, -18); put(q.mesh('knuckle', .014, 2), -17, 29.2, -.06); JET.append((Vector((-17, 29.2, -.06)) + noz, Vector((8.5, 16.0, 6.5))))
-q, noz = tower(-143, 46); put(q.mesh('tower', .014, 2), 58, 30, -.06); JET.append((Vector((58, 30, -.06)) + noz, Vector((25.5, 13.2, 9.6))))
-for x, y, s_, z in ((20 - .9, -13.8, 1.1, 1.38), (-5 + 1.0, -14.6, .7, 1.4), (-17 + .8, 29.2, .9, 1.5), (58 + 1.0, 30, .9, 1.5)):
-    for sd in (-1, 1): T119(x, y + sd * 1.265, z, s_, (90, 0, 0 if sd < 0 else 180))
-[T119(x, y, 1.78, z_, (90, 0, 90)) for x, y, z_ in ((26.78, -13.8, .8), (-.92, -14.6, .6), (-11.2, 29.2, .75), (64.08, 30, .75))]
-_c = {}
-for nm, x0, x, y in (('c1', -6.7, 20, -13.8), ('c2', -4.0, -5, -14.6), ('c3', -5.75, -17, 29.2), ('c4', -6.0, 58, 30)): me = join(cab(2.35 if nm != 'c2' else 1.95, x0, False), nm); put(me, x, y, -.06)
+for (me, noz), x, y, tg_ in ((aerialT(112, 61), 20, -13.8, (17.2, 10.8, 6.2)), (miniT(88, 48), -5, -14.6, (2.8, 11.5, 7.6)), (knuckT(-62, 68, -18), -17, 29.2, (8.5, 16.0, 6.5)), (towerT(-151), 58, 30, (24.5, 12.8, 7.6))): put(me, x, y, -.06); JET.append((Vector((x, y, -.06)) + noz, Vector(tg_)))
 for x, y, r_ in ((58, -15, 0), (-18, -15, 0), (-30.5, 28.5, 0), (71.5, 30, 0)): put(tkm, x, y, -.06, r_)
 # ── 수관: 소화전 → 물탱크차 → 특수차 ──
 h = MB()
-def hose(P, r=.075, m='hoseT', wob=.28, seed=0):
+def hose(P, r=.058, m='hoseT', wob=.28, seed=0):
     rr = random.Random(seed); P = [Vector(p) for p in P]; Q = []
     for i in range(len(P) - 1):
         a, b, c, d = P[max(i - 1, 0)], P[i], P[i + 1], P[min(i + 2, len(P) - 1)]
         for k in range(14): t = k / 14; Q.append(.5 * ((2 * b) + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3))
-    Q.append(P[-1]); u_ = Vector((0, 0, 1)); vs = []; n = 8
+    Q.append(P[-1]); u_ = Vector((0, 0, 1)); vs = []; n = 14
     for i, p in enumerate(Q):
         d = (Q[min(i + 1, len(Q) - 1)] - Q[max(i - 1, 0)]).normalized(); sd = d.cross(u_).normalized(); up = sd.cross(d); p = p + sd * wob * math.sin(i * .33 + seed) * min(1, i / 8, (len(Q) - 1 - i) / 8); vs += [p + (sd * math.cos(2 * math.pi * j / n) + up * math.sin(2 * math.pi * j / n)) * r for j in range(n)]
     h.raw(vs, [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(len(Q) - 1) for j in range(n)], m)
 z = .035
 hose([(76.8, -1.75, .55), (76.4, -3.6, z), (71, -10.6, z), (64.4, -12.4, z), (61.6, -13.2, z), (61.0, -13.78, .75)], seed=1); hose([(54.6, -13.78, .75), (53.6, -12.9, z), (45, -12.0, z), (34, -12.2, z), (28.6, -13.0, z), (26.9, -13.5, .75)], seed=2); hose([(54.0, -13.78, .75), (52.6, -12.2, z), (44, -11.2, z), (35, -11.4, z), (28.9, -12.2, z), (26.95, -13.2, .75)], seed=5)
 hose([(-37, -18.05, .55), (-36.4, -16.6, z), (-30, -12.6, z), (-22.2, -12.4, z), (-20.6, -13.1, z), (-20.2, -13.78, .75)], seed=3); hose([(-14.4, -13.78, .75), (-13.6, -12.8, z), (-9, -12.2, z), (-2, -12.4, z), (-.6, -13.4, z), (-1.02, -14.3, .75)], seed=4)
-[h.tube((x, y, .75), (x + d, y, .75), .1, 'silv', 14) for x, y, d in ((26.6, -13.5, .3), (26.65, -13.2, .3), (54.5, -13.78, -.1), (61.0, -13.78, -.1))]; [h.tube((x, y - .05, zz), (x, y + .02, zz), .1, 'silv', 14) for x, y, zz in ((76.8, -1.72, .55), (-37, -18.02, .55))]
+hose([(89, -1.05, .55), (87.2, 1.6, z), (84.6, 10, z), (84.0, 21, z), (81, 27.4, z), (78, 29.3, z), (76.75, 29.7, .75)], seed=6); hose([(70.6, 28.78, .75), (69.6, 27.6, z), (67.4, 27.3, z), (65.2, 28.4, z), (64.3, 29.4, .75)], seed=7)
+hose([(-49.2, -1.05, .55), (-46.6, 1.2, z), (-44.6, 10, z), (-44.0, 20, z), (-41, 25.2, z), (-35.6, 26.2, z), (-33.4, 27.28, .75)], seed=8); hose([(-27.2, 27.28, .75), (-26, 26.0, z), (-22, 25.9, z), (-19.4, 26.9, z), (-18.8, 27.98, .75)], seed=9)
+[h.tube((x, y - .12, .75), (x, y + .02, .75), .1, 'silv', 14) for x, y in ((70.6, 28.82), (-33.4, 27.32), (-27.2, 27.32), (-18.8, 28.02))]
+[h.tube((x, y, .75), (x + d, y, .75), .1, 'silv', 14) for x, y, d in ((76.6, 29.7, .15), (64.15, 29.4, .15), (26.6, -13.5, .3), (26.65, -13.2, .3), (54.5, -13.78, -.1), (61.0, -13.78, -.1))]; [h.tube((x, y - .05, zz), (x, y + .02, zz), .1, 'silv', 14) for x, y, zz in ((76.8, -1.72, .55), (-37, -18.02, .55))]
 put(h.mesh('hose'))
 # ── 대원 ──
 C = {}
-def pm(x, y, rot, kind='crew', pose='stand'): k = (kind, pose); C[k] = C.get(k) or man(kind, pose, hash(k) % 9); put(C[k], x, y, -.06 if y < -3.1 and y > -16.9 else .05, rot + 180, 1.0)
-for a in ((31.8, -15.0, 150, 'crew', 'radio'), (33.4, -15.4, 165, 'crew', 'point'), (28.4, -17.0, 60, 'crew', 'stand'), (50.6, -13.6, 170, 'crew', 'walk'), (62.9, -11.6, 200, 'crew', 'stand'), (2.0, -12.2, 95, 'crew', 'radio'), (-10.8, -13.4, 40, 'crew', 'walk'), (-23.2, -12.6, 10, 'crew', 'stand'), (8.2, -14.6, 80, 'cmdr', 'point'), (6.9, -15.2, 75, 'crew', 'radio'), (38.6, -13.2, 175, 'crew', 'walk'), (72.6, -11.6, 30, 'crew', 'walk')): pm(*a)
+def pm(x, y, rot, kind='crew', pose='stand'): k = (kind, pose); C[k] = C.get(k) or person(kind, pose, len(C)); put(C[k], x, y, -.06 if y < -3.1 and y > -16.9 else .05, rot + 180, 1.0)
+for a in ((31.8, -15.0, 150, 'crew', 'radio'), (33.4, -15.4, 165, 'crew', 'point'), (28.4, -17.0, 60, 'crew', 'stand'), (50.6, -13.9, 170, 'crew', 'walk'), (54.6, -12.6, 262, 'crew', 'panel'), (62.9, -11.6, 200, 'crew', 'stand'), (2.0, -12.2, 95, 'crew', 'radio'), (-10.8, -13.4, 40, 'crew', 'walk'), (-23.2, -12.6, 10, 'crew', 'stand'), (8.2, -14.6, 80, 'cmdr', 'point'), (6.9, -15.2, 75, 'crew', 'radio'), (38.6, -13.2, 175, 'crew', 'walk'), (72.6, -11.6, 30, 'crew', 'walk'), (66.4, 26.2, 60, 'crew', 'radio'), (69.8, 25.9, 95, 'crew', 'panel'), (54, 27.2, 35, 'crew', 'stand'), (-22.6, 25.0, 40, 'crew', 'radio'), (-28.4, 25.4, 80, 'crew', 'panel')): pm(*a)
 # 바스켓 안 대원
-bk = JET[0][0]; fw = Vector((math.cos(R(112)), math.sin(R(112)), 0)); sd_ = Vector((-fw.y, fw.x, 0)); p_ = bk - fw * 1.45 + sd_ * .75; put(C[('crew', 'stand')], p_.x, p_.y, bk.z - 1.42, 112 + 180)
+bk = JET[0][0]; fw = Vector((math.cos(R(112)), math.sin(R(112)), 0)); sd_ = Vector((-fw.y, fw.x, 0)); p_ = bk - fw * 1.45 + sd_ * .60; put(C[('crew', 'panel')], p_.x, p_.y, bk.z - 1.37, 112 + 180)
 # 통제 고깔
 cn = MB(); cn.tube((0, 0, .03), (0, 0, .7), .17, 'tento', 14, .03); cn.box(0, 0, .02, .42, .42, .04, 'blk'); cn.tube((0, 0, .32), (0, 0, .46), .112, 'whiteP', 14, .082); cn = cn.mesh('cone')
 for i in range(9): put(cn, 41 + i * 1.6, -4.6, -.06)
@@ -154,12 +156,23 @@ if E('FIRE', '1') == '1':
     for i, (a, b) in enumerate(JET): jet(a, b, i)
     # 불 · 연기
     if len(A_) > 1:
-        vo = bpy.data.volumes.new('smoke'); vo.filepath = os.path.abspath(A_[1]); o = bpy.data.objects.new('smoke', vo); bpy.context.collection.objects.link(o); m = bpy.data.materials.new('smoke'); m.use_nodes = True; t = m.node_tree; N, L = t.nodes, t.links; N.clear(); out = N.new('ShaderNodeOutputMaterial'); p = N.new('ShaderNodeVolumePrincipled'); L.new(p.outputs[0], out.inputs['Volume'])
+        vo = bpy.data.volumes.new('smoke'); vo.filepath = os.path.abspath(A_[1]); o = bpy.data.objects.new('smoke', vo); bpy.context.collection.objects.link(o); vd = bpy.data.volumes.new('door') if len(A_) > 2 else None
+        if vd: vd.filepath = os.path.abspath(A_[2]); o = bpy.data.objects.new('door', vd); bpy.context.collection.objects.link(o)
+        m = bpy.data.materials.new('smoke'); m.use_nodes = True; t = m.node_tree; N, L = t.nodes, t.links; N.clear(); out = N.new('ShaderNodeOutputMaterial'); p = N.new('ShaderNodeVolumePrincipled'); L.new(p.outputs[0], out.inputs['Volume'])
         def attr(n): a = N.new('ShaderNodeAttribute'); a.attribute_name = n; return a.outputs['Fac']
         def mth(op, a, b): x = N.new('ShaderNodeMath'); x.operation = op; [L.new(v, x.inputs[i]) if not isinstance(v, (int, float)) else setattr(x.inputs[i], 'default_value', v) for i, v in enumerate((a, b))]; return x.outputs[0]
         dn = attr('density'); fl = attr('flame'); tp = attr('temperature'); tc_ = N.new('ShaderNodeNewGeometry'); n1 = N.new('ShaderNodeTexNoise'); n1.inputs['Scale'].default_value = .55; n1.inputs['Detail'].default_value = 5; n1.inputs['Roughness'].default_value = .62; L.new(tc_.outputs['Position'], n1.inputs['Vector']); er = mth('MAXIMUM', mth('SUBTRACT', dn, mth('MULTIPLY', mth('SUBTRACT', n1.outputs['Fac'], .32), .95)), 0); L.new(mth('MULTIPLY', er, float(E('DENS', 1.6))), p.inputs['Density']); p.inputs['Color'].default_value = (.20, .19, .19, 1); p.inputs['Anisotropy'].default_value = .25
-        r = N.new('ShaderNodeValToRGB'); L.new(fl, r.inputs[0]); e = r.color_ramp.elements; e[0].position = .02; e[0].color = (.45, .03, .0, 1); e[1].position = .85; e[1].color = (1, .62, .20, 1); q = e.new(.35); q.color = (1, .19, .015, 1); L.new(r.outputs[0], p.inputs['Emission Color']); L.new(mth('MULTIPLY', mth('POWER', fl, 1.5), 15), p.inputs['Emission Strength']); vo.materials.append(m)
-    for x, y, z, en, r_ in ((17.5, 11, 9.5, 5200, 2.5), (24, 9, 9, 3600, 2.2), (12, 8, 8.5, 2600, 2), (24, 1.8, 2.2, 700, .8), (8, 1.8, 2.4, 600, .8)): l_ = bpy.data.lights.new('f', 'POINT'); l_.energy = en; l_.color = (1, .36, .09); l_.shadow_soft_size = r_; o = bpy.data.objects.new('f', l_); bpy.context.collection.objects.link(o); o.location = (x, y, z)
+        r = N.new('ShaderNodeValToRGB'); L.new(fl, r.inputs[0]); e = r.color_ramp.elements; e[0].position = .02; e[0].color = (.45, .03, .0, 1); e[1].position = .85; e[1].color = (1, .62, .20, 1); q = e.new(.35); q.color = (1, .19, .015, 1); L.new(r.outputs[0], p.inputs['Emission Color']); L.new(mth('MULTIPLY', mth('POWER', fl, 1.5), 15), p.inputs['Emission Strength']); vo.materials.append(m); md = m.copy() if vd else None
+        if vd: vd.materials.append(md); [setattr(x.inputs[1], 'default_value', 5.0) for x in md.node_tree.nodes if x.type == 'MATH' and x.operation == 'MULTIPLY' and abs(x.inputs[1].default_value - 15) < .01]
+    for x, y, z, en, r_ in ((17.5, 11, 9.5, 5200, 2.5), (24, 9, 9, 3600, 2.2), (12, 8, 8.5, 2600, 2), (24, 2.2, 1.4, 900, .7), (8, 2.2, 1.6, 900, .7), (24, -.9, 1.6, 160, .5), (8, -.9, 2.4, 160, .5)): l_ = bpy.data.lights.new('f', 'POINT'); l_.energy = en; l_.color = (1, .36, .09); l_.shadow_soft_size = r_; o = bpy.data.objects.new('f', l_); bpy.context.collection.objects.link(o); o.location = (x, y, z)
+# 언덕 나무(물체가 많아 맨 나중에 놓는다)
+print('조각', round(time.time() - t0), 's', flush=True)
+bpy.context.view_layer.update(); hs_ = [o for o in bpy.data.objects if o.name.startswith('hill')]; bv = __import__('mathutils.bvhtree', fromlist=['x']).BVHTree.FromPolygons([tuple(v.co) for v in hs_[0].data.vertices], [tuple(p.vertices) for p in hs_[0].data.polygons]); QD = [([], []) for _ in CLP]
+for i in range(9000):      # 작은 네모마다 나무 한 덩이를 찍는다(면 복제 — 물체 수가 늘지 않는다)
+    a = math.radians(rn.uniform(118, 262)); r_ = 392 + 160 * rn.random() ** .8; loc = bv.ray_cast(Vector((r_ * math.cos(a), r_ * math.sin(a), 400)), Vector((0, 0, -1)))[0]
+    if loc: vs, fs = QD[i % len(CLP)]; k = rn.uniform(4.2, 7.0) / 2; w_ = rn.uniform(0, 6.28); n = len(vs); vs += [(loc.x + k * math.sqrt(2) * math.cos(w_ + j * math.pi / 2), loc.y + k * math.sqrt(2) * math.sin(w_ + j * math.pi / 2), loc.z - 1.2) for j in range(4)]; fs.append((n, n + 1, n + 2, n + 3))
+for c_, (vs, fs) in zip(CLP, QD): me = bpy.data.meshes.new('grove'); me.from_pydata(vs, [], fs); me.update(); p_ = put(me); p_.instance_type = 'FACES'; p_.use_instance_faces_scale = True; p_.show_instancer_for_render = False; put(c_).parent = p_
+print('나무', round(time.time() - t0), 's', flush=True)
 # ── 빛 · 카메라 ──
 s = S; s.render.engine = 'CYCLES'; cy = s.cycles; cy.device = 'CPU'; cy.samples = int(E('SPP', 32)); cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.max_bounces = 5; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.volume_bounces = 1; cy.transparent_max_bounces = 8; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .04; cy.caustics_reflective = cy.caustics_refractive = False; cy.sample_clamp_indirect = 4
 for k, v in (('volume_step_rate', 1.5), ('volume_max_steps', 160), ('volume_biased', True)):
@@ -169,7 +182,7 @@ s.render.resolution_x, s.render.resolution_y = int(E('PW', 960)), int(E('PH', 54
 wd = bpy.data.worlds.new('w'); s.world = wd; wd.use_nodes = True; nt = wd.node_tree; bg = nt.nodes['Background']; tc = nt.nodes.new('ShaderNodeTexCoord'); sp = nt.nodes.new('ShaderNodeSeparateXYZ'); rp = nt.nodes.new('ShaderNodeValToRGB'); nt.links.new(tc.outputs['Generated'], sp.inputs[0]); nt.links.new(sp.outputs['Z'], rp.inputs[0]); nt.links.new(rp.outputs[0], bg.inputs[0]); e = rp.color_ramp.elements; e[0].position = 0; e[0].color = lin('C9DCEC'); e[1].position = .45; e[1].color = lin('5E95CF'); bg.inputs[1].default_value = .75
 l = bpy.data.lights.new('sun', 'SUN'); l.energy = 4.2; l.angle = R(1.6); l.color = (1, .93, .82); so = bpy.data.objects.new('sun', l); s.collection.objects.link(so); so.rotation_euler = (R(38), 0, R(56))
 cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); s.collection.objects.link(co); s.camera = co; cam.clip_end = 900
-VW = dict(main=((106, -13.6, 33), (24, 2.5, 10.2), 29.5), mid=((84, -36, 34), (17, 1, 5), 33), cl_aer=((43, -6.8, 7.5), (19, -7.5, 6.8), 27), cl_bk=((30, -14, 27), (19.5, -3.5, 24), 60), cl_tank=((70, -8, 7), (57, -15, 1.6), 36), cl_men=((38.5, -7.2, 2.6), (31, -12.6, 1.2), 42), old=((62, -74, 50), (12, 4, 4.5), 38), west=((-52, -34, 30), (12, 2, 6), 33), truck=((43, -36, 15), (17, -8, 6), 40), wide=((110, -120, 95), (8, 5, 0), 34), site=((15, -95, 130), (15, 6, 0), 34), back=((-52, 82, 48), (6, 14, 4), 36), fire=((44, -30, 26), (18, 8, 9), 40))
+VW = dict(cside=((94, 27.2, 17), (30, 24.5, 8.2), 29), main=((106, -13.6, 33), (25, 3.4, 10.2), 28.5), mid=((84, -36, 34), (17, 1, 5), 33), cl_aer=((43, -6.8, 7.5), (19, -7.5, 6.8), 27), cl_bk=((30, -14, 27), (19.5, -3.5, 24), 60), cl_tank=((70, -8, 7), (57, -15, 1.6), 36), cl_men=((38.5, -7.2, 2.6), (31, -12.6, 1.2), 42), cl_door=((33, -13, 4.5), (18, 0, 3.2), 32), nw=((-46, 62, 30), (4, 18, 6), 34), old=((62, -74, 50), (12, 4, 4.5), 38), west=((-52, -34, 30), (12, 2, 6), 33), truck=((43, -36, 15), (17, -8, 6), 40), wide=((110, -120, 95), (8, 5, 0), 34), site=((15, -95, 130), (15, 6, 0), 34), back=((-52, 82, 48), (6, 14, 4), 36), fire=((44, -30, 26), (18, 8, 9), 40))
 p, tg, ln = VW[E('CAM', 'main')]; co.location = p; co.rotation_euler = (Vector(tg) - Vector(p)).to_track_quat('-Z', 'Y').to_euler(); cam.lens = ln
 if E('BLEND'): bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(E('BLEND')))
 s.render.filepath = os.path.abspath(A_[0]); print('장면', round(time.time() - t0), 's · 물체', len(bpy.data.objects), '· 면', sum(len(o.data.polygons) for o in bpy.data.objects if o.type == 'MESH'), flush=True); t1_ = time.time()

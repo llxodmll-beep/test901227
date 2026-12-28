@@ -79,7 +79,7 @@ def kmats():
     for k, v in A.items(): M[k] = mat(k, *v)
     for k in ('wGray', 'wCream', 'wBlue', 'wWhite', 'wTan', 'trim', 'trimg', 'sash', 'galv', 'conc', 'rBlue', 'rGray', 'rGreen', 'rRed', 'galvd', 'doorb'): weather(M[k], soot=True)
     for k, d in (('asph', .35), ('asph2', .3), ('cyard', .45), ('pave', .3), ('cont1', .4), ('cont2', .4), ('cont3', .4)): weather(M[k], d, 0 if k[0] in 'apc' and k[:4] != 'cont' else .3, scale=.16)
-    for k, c, e in (('ember', 'FF4600', 4.2), ('ember2', 'C22A04', 2.2), ('glow', 'FF6A14', 1), ('scr', '59B7E8', 1.2)): M[k] = mat(k, c, .6, 0, 0, e)
+    for k, c, e in (('ember', 'FF7A1C', 2.6), ('ember2', 'C2400A', 1.3), ('glow', 'FF6A14', 1), ('scr', '59B7E8', 1.2)): M[k] = mat(k, c, .6, 0, 0, e)
     tiled2('pave', .5, .25)
     t = M['glow'].node_tree; N, L = t.nodes, t.links; b = N['Principled BSDF']; b.inputs['Base Color'].default_value = (.01, .008, .006, 1); g = N.new('ShaderNodeNewGeometry'); mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (.8, .8, .5); L.new(g.outputs['Position'], mp.inputs[0]); n = N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 1.1; n.inputs['Detail'].default_value = 3; n.inputs['Distortion'].default_value = .5; L.new(mp.outputs[0], n.inputs['Vector']); r = N.new('ShaderNodeValToRGB'); L.new(n.outputs['Fac'], r.inputs[0]); e = r.color_ramp.elements; e[0].position = .30; e[0].color = (.012, .002, .001, 1); e[1].position = .80; e[1].color = (1, .34, .05, 1); q = e.new(.58); q.color = (.30, .035, .004, 1); L.new(r.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 1.3; return M
 def tiled2(k, w, h):
@@ -99,7 +99,8 @@ def win(q, x, z, w, h, n=3, lit=0):
     for i in range(1, n): q.box(x - w / 2 + w * i / n, -.15, z, .055, .06, h, 'sash')
     q.box(x, -.15, z, w, .05, .05, 'sash'); q.box(x, -.17, z + h / 2 + .14, w + .3, .34, .05, 'trimg'); q.box(x, -.14, z - h / 2 - .1, w + .24, .24, .06, 'sash')
 def shut(q, x, w, h, m='galv', open_=0, hood='trimg'):
-    q.box(x, -.02, h / 2, w + .1, .05, h, 'glow' if open_ else 'galvd'); n = int(h / .13); z0 = h * open_
+    n = int(h / .13); z0 = h * open_
+    if not open_: q.box(x, -.02, h / 2, w + .1, .05, h, 'galvd')
     if open_: q.box(x, -.045, (z0 + h) / 2, w, .03, h - z0, 'galvd')
     for i in range(n):
         z = (i + .5) * h / n
@@ -113,9 +114,12 @@ def aircon(q, x, y, z): q.box(x, y, z + .45, .95, .42, .9, 'whiteP'); q.tube((x,
 def factory(name, W, D, H=7.0, ridge='x', wall='wGray', roof='rBlue', tr='trim', seed=0, burnt=None, doors=(('s', .5, 5.0, 4.6),), rise=.2, bare=()):
     """W × D, 가운데가 원점. ridge = 용마루가 뻗는 쪽. burnt = 지붕 구멍 함수(그 자리에 판이 없고 뼈대가 드러난다)"""
     q = MB(); rn = random.Random(seed); X, Y = W / 2, D / 2; span = (D if ridge == 'x' else W) / 2; rz = span * rise; up = Vector((0, 0, 1)); rows = 14 if burnt else 1
-    q.box(0, 0, .45, W + .12, D + .12, .9, 'conc')
+    op = [(-X + d[1] * W - d[2] / 2, -X + d[1] * W + d[2] / 2, d[3] * d[4]) for d in doors if burnt and d[0] == 's' and len(d) > 4]      # 실제로 뚫린 셔터 자리
+    if not burnt: q.box(0, 0, .45, W + .12, D + .12, .9, 'conc')
+    else:
+        q.box(0, Y - .1, .45, W + .12, .32, .9, 'conc'); [q.box(s * (X - .1), 0, .45, .32, D, .9, 'conc') for s in (-1, 1)]; c_ = [-X] + [v for o_ in sorted(op) for v in o_[:2]] + [X]; [q.box((a + b) / 2, -Y + .1, .45, b - a, .32, .9, 'conc') for a, b in zip(c_[::2], c_[1::2])]
     f = lambda x: H - .9 + rz * (1 - abs(x - span) / span); fl = None
-    for o, u, L, g in (((-X, -Y, .9), (1, 0, 0), W, ridge == 'y'), ((X, -Y, .9), (0, 1, 0), D, ridge == 'x'), ((X, Y, .9), (-1, 0, 0), W, ridge == 'y'), ((-X, Y, .9), (0, -1, 0), D, ridge == 'x')): q.sheet(o, u, up, L, H - .9, wall, .34, .05, .42, rows, f if g else fl)
+    for o, u, L, g in (((-X, -Y, .9), (1, 0, 0), W, ridge == 'y'), ((X, -Y, .9), (0, 1, 0), D, ridge == 'x'), ((X, Y, .9), (-1, 0, 0), W, ridge == 'y'), ((-X, Y, .9), (0, -1, 0), D, ridge == 'x')): q.sheet(o, u, up, L, H - .9, wall, .34, .05, .42, rows, f if g else fl, skip=(lambda p: any(a < p.x < b and p.z < h_ + .15 for a, b, h_ in op)) if op and o[1] == -Y and o[0] == -X else None)
     for sx in (-1, 1):
         for sy in (-1, 1): q.box(sx * (X + .03), sy * (Y + .03), H / 2 + .4, .34, .34, H - .8, tr)
     # 지붕: 두 면
@@ -154,11 +158,11 @@ def factory(name, W, D, H=7.0, ridge='x', wall='wGray', roof='rBlue', tr='trim',
             for s in (-1, 1): q.box(x, s * span / 2, H + rz / 2 - .15 + j, .2, span * 1.02, .34, 'beam', (-s * math.degrees(al), 0, 0))
         for s in (-1, 1):
             for i in range(1, 8): t = i / 8; q.box(0, s * span * t, H + rz * (1 - t) + .02, W - .3, .1, .16, 'beam')
-        q.box(0, 0, 2.6, W - .6, D - .6, .1, 'ash')
-        for i in range(70): x, y = rn.uniform(-X + 2, X - 2), rn.uniform(-Y + 2, Y - 2); q.box(x, y, 2.9 + rn.uniform(0, .9), rn.uniform(.6, 3.2), rn.uniform(.1, .7), .12, rn.choice(('beam', 'ash', 'galvd')), (rn.uniform(-40, 40), rn.uniform(-40, 40), rn.uniform(0, 180)))
+        q.box(0, 0, .06, W - .6, D - .6, .1, 'ash')
+        for i in range(70): x, y = rn.uniform(-X + 2, X - 2), rn.uniform(-Y + 2, Y - 2); q.box(x, y, .4 + rn.uniform(0, 1.5), rn.uniform(.6, 3.2), rn.uniform(.1, .7), .12, rn.choice(('beam', 'ash', 'galvd')), (rn.uniform(-40, 40), rn.uniform(-40, 40), rn.uniform(0, 180)))
         for i in range(520):
             x, y = rn.gauss(-1, 7), rn.gauss(-1.6, 3.6)
-            if abs(x) < X - 3 and abs(y) < Y - 3: q.box(x, y, 2.7 + rn.uniform(0, .35), rn.uniform(.08, .5), rn.uniform(.06, .32), .2, rn.choice(('ember', 'ember2', 'ember2', 'ash')), (rn.uniform(-30, 30), rn.uniform(-30, 30), rn.uniform(0, 180)))
+            if abs(x) < X - 3 and abs(y) < Y - 3: q.box(x, y, .25 + rn.uniform(0, 1.0), rn.uniform(.08, .5), rn.uniform(.06, .32), .2, rn.choice(('ember', 'ember2', 'ember2', 'ash')), (rn.uniform(-30, 30), rn.uniform(-30, 30), rn.uniform(0, 180)))
     # 면마다 문 · 창(앞면 기준으로 그리고 돌린다)
     for sd, a, L2 in (('s', 0, W), ('e', 90, D), ('n', 180, W), ('w', 270, D)):
         if sd in bare: continue
