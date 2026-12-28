@@ -1322,3 +1322,11 @@ body.play .play-bar .pf[hidden] { display: none; } body.play .play-bar .pf:not([
 body.play .play-bar .pf:hover { color: #fff; background: rgba(221, 221, 219, .14); } body.play .play-bar .pf:focus-visible { outline: 2px solid #E2E2E0; outline-offset: -2px; }
 body.play .play-bar .pf svg { width: 14px; height: 14px; flex: none; fill: none; stroke: #A9A9A5; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: rotate .16s; } body.play .play-bar .pf[aria-expanded=true] svg { rotate: 90deg; }
 @media (prefers-reduced-motion: reduce) { body.play .play-bar .pf svg { transition: none; } }
+/* ===== 기기 점검 접었다 펼치기(2026-12-28) ===== */
+.dev [hidden] { display: none !important; } .dev #rows th { padding: 0; text-align: left; font-weight: 700; }
+.dev .dgh, .dev .dfold { display: flex; align-items: center; gap: 8px; border: 0; background: none; color: #E8E8E5; font: inherit; font-weight: 700; text-align: left; cursor: pointer; border-radius: 8px; -webkit-tap-highlight-color: transparent; } .dev .dgh { width: 100%; min-height: 48px; padding: 0 14px 0 10px; font-size: 15px; } .dev .dfold { min-height: 44px; padding: 0 10px 0 4px; margin-left: -4px; color: inherit; }
+.dev .dgh:hover, .dev .dfold:hover { background: rgba(221, 221, 219, .09); color: #fff; } .dev .dgh:active, .dev .dfold:active { background: rgba(221, 221, 219, .22); } .dev .dgh:focus-visible, .dev .dfold:focus-visible { outline: 2px solid #E2E2E0; outline-offset: -2px; }
+.dev .dgh svg, .dev .dfold svg { width: 16px; height: 16px; flex: none; fill: none; stroke: #A9A9A5; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .16s; } .dev .dgh[aria-expanded=true] svg, .dev .dfold[aria-expanded=true] svg { transform: rotate(90deg); }
+.dev .dgh em { margin-left: 4px; font-style: normal; font-size: 13px; font-weight: 600; color: #A9A9A5; white-space: nowrap; } .dev .dgh em.warn { color: #F0863A; } .dev .dgh em.no { color: #FF8A80; } .dev .dgh small { margin: 0 0 0 auto; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: #A9A9A5; }
+@media (prefers-reduced-motion: reduce) { .dev .dgh svg, .dev .dfold svg { transition: none; } }
+.dev #rows tbody.dg:not(:first-child) th { border-top: 1px solid rgba(221, 221, 219, .18); } .dev #rows tbody.dg th { background: rgba(255, 255, 255, .03); }
