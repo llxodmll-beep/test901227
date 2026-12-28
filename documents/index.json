@@ -452,7 +452,8 @@
    "created": "2026-12-28T02:29:26.000Z",
    "preview": "심폐소생술 · AED 실습 교안 단톡방 공지 문구\n인천소방학교 지휘역량강화센터 지휘역량팀 / 2026. 12.\n1. 기본형 (교직원 · 교관 단톡방)\n2. 짧은 형 (팀 · TF 단톡방)\n3. 보내기 전 확인",
    "note": "게스트 공유 교안 링크 · 안내 이미지(assets/cpr-share-kakao.jpg) 주소 포함",
-   "pages": 2
+   "pages": 2,
+   "folder": "fmy6p9ddr10g1"
   },
   {
    "id": "심폐소생술 교안 단톡방 안내 이미지.hwpx",
@@ -462,10 +463,16 @@
    "created": "2026-12-28T02:59:51.000Z",
    "preview": "심폐소생술 · AED 실습 교안 — 단톡방 안내 이미지 (QR 포함)",
    "note": "단톡방용 세로 이미지(1080×1920, QR → 게스트 공유 교안)를 A4 한 쪽에 넣음 · 원본 그림: assets/cpr-share-kakao.jpg",
-   "pages": 1
+   "pages": 1,
+   "folder": "fmy6p9ddr10g1"
   }
  ],
- "folders": [],
+ "folders": [
+  {
+   "id": "fmy6p9ddr10g1",
+   "name": "심폐소생술 교안 공유"
+  }
+ ],
  "legacySkipped": [
   "mwbwfskkc8a9g"
  ]
