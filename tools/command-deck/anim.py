@@ -22,8 +22,9 @@ if AN == 'go':
         hl = bpy.data.lights.new('beac', 'POINT'); hl.color = (1, .06, .03); hl.shadow_soft_size = .25; o = bpy.data.objects.new('beac', hl); bpy.context.collection.objects.link(o); o.parent = b; o.location = dict(지휘차=(-.12, 0, 2.5), 구조공작차=(-3.45, 0, 3.5), 구조버스=(-2.35, 0, 3.3))[nm]
     # 길가에 세워 둔 차(선착대장 도구 cars3d.py 의 차를 가져다 쓴다)
     import ast; src_ = open(D_ + '/cars3d.py', encoding='utf8').read(); nd = ast.parse(src_).body; i0 = next(i for i, n in enumerate(nd) if isinstance(n, ast.For)); i1 = next(i for i, n in enumerate(nd) if isinstance(n, ast.FunctionDef) and n.name == 'cargo'); M0 = dict(M); exec(compile(ast.Module(nd[i0:i1 + 1], []), 'cars', 'exec')); s = S; cy = s.cycles
+    M['hlamO'] = mat('hlamO', 'C9CED3', .15, 0, 1)
     def nose(me, y, z, w, big=0):      # 뒤에서만 보던 차라 앞 등 · 그릴 · 번호판을 붙인다
-        q = MB(); [q.ball(sd * w, y - .05, z, .13, 'hlam', (1.35, .8, .62), 14, 8) for sd in (-1, 1)]; q.box(0, y + .005, z - .02, w * 1.25, .05, .15 + big, 'blk'); [q.box(0, y + .035, z - .06 + .05 * i, w * 1.15, .02, .014, 'chr') for i in range(3)]; q.box(0, y + .01, z - .30, w * 2.3, .05, .11, 'fend'); q.box(0, y + .045, z - .27, .46, .02, .11, 'whiteP'); return join([put(me), put(q.mesh('nose', .01, 2))], 'car')
+        q = MB(); [q.ball(sd * w, y - .05, z, .13, 'hlamO', (1.35, .8, .62), 14, 8) for sd in (-1, 1)]; q.box(0, y + .005, z - .02, w * 1.25, .05, .15 + big, 'blk'); [q.box(0, y + .035, z - .06 + .05 * i, w * 1.15, .02, .014, 'chr') for i in range(3)]; q.box(0, y + .01, z - .30, w * 2.3, .05, .11, 'fend'); q.box(0, y + .045, z - .27, .46, .02, .11, 'whiteP'); return join([put(me), put(q.mesh('nose', .01, 2))], 'car')
     CR = [sedan('pearl'), suv('gray'), van('boxw'), sedan('mint', hatch=True), cargo('blue'), sedan('wine'), suv('navy')]; M.update({k: v for k, v in M0.items()})
     CR = [nose(m_, *a) for m_, a in zip(CR, ((2.3, .66, .66), (2.28, .84, .74, .08), (2.5, .78, .74), (2.02, .66, .66), (2.5, .82, .62, .05), (2.3, .66, .66), (2.28, .84, .74, .08)))]
     for i, x in enumerate((-141, -134.5, -108, -101.5, -94, -76, -69, -62)): put(CR[(i * 3 + 1) % 7], x, -15.75, -.06, -90 + rn.uniform(-1, 1))
@@ -59,7 +60,7 @@ DR = []
 for m in bpy.data.materials:
     if m.name.startswith('smoke') and m.use_nodes:
         N_, L_ = m.node_tree.nodes, m.node_tree.links; nz = [n for n in N_ if n.type == 'TEX_NOISE'][0]; src = nz.inputs['Vector'].links[0].from_socket; va = N_.new('ShaderNodeVectorMath'); va.operation = 'ADD'; L_.new(src, va.inputs[0]); L_.new(va.outputs[0], nz.inputs['Vector']); nz.noise_dimensions = '4D'; DR.append((va, nz))
-fires = [(o, o.data.energy, i) for i, o in enumerate(o for o in bpy.data.objects if o.name.startswith('fire') and o.type == 'LIGHT')]; fires = [(o, e * (0 if AN in ('go', 'atk') and o.location.z > 5 else 1), i) for o, e, i in fires]; beac = [o for o in bpy.data.objects if o.name.startswith('beac')]
+fires = [(o, o.data.energy, i) for i, o in enumerate(o for o in bpy.data.objects if o.name.startswith('fire') and o.type == 'LIGHT')]; fires = [(o, e * (0 if AN == 'atk' and o.location.z > 5 else 1), i) for o, e, i in fires]; beac = [o for o in bpy.data.objects if o.name.startswith('beac')]
 VS, VD, VJ = bpy.data.volumes.get('smoke'), bpy.data.volumes.get('door'), [v for v in bpy.data.volumes if v.name.startswith('jet')]
 if JET:
     from scipy.ndimage import gaussian_filter as gf
