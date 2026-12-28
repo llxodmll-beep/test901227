@@ -152,12 +152,10 @@ def draw(shot, k, T, S, img, x, y):
             D.sides([('pin', '적절한<br>지휘 위치'), ('say', '지휘<br>선언'), ('do', '지휘권<br>확립')], on=(2,), sep='+=', fs=36, st=.45)
     if shot == 'sizeup':
         if k == 0:
-            D.tops([('bld', '건물'), ('use', '용도'), ('lay', '배치'), ('vic', '구조대상자'), ('fire', '화재'), ('res', '자원'), ('act', '대응활동'), ('sky', '날씨')], gap=8, fs=30, st=.16)
+            D.tops([('bld2', '건물'), ('use', '용도'), ('lay2', '배치'), ('vic', '구조대상자'), ('fire', '화재'), ('res2', '자원'), ('act', '대응활동'), ('sky2', '날씨')], gap=8, fs=30, st=.16)
         if k == 1:
-            cx, cy = X + W - 150, y + 102
-            D.pic('s-how-villa.webp', cx - 50, cy - 42, 100, 84, .35)
-            for t, dx, dy, d in (('A', 0, 68, .7), ('B', -98, 0, 1.0), ('C', 0, -68, 1.3), ('D', 98, 0, 1.6)): D.cell(cx + dx - 25, cy + dy - 23, 50, 46, t, 31, BL if t != 'A' else OR, d)
-            D.txt(X, Y + 2, 740, '모든 출동대가 <b style="color:#FFFFFF">같은 이름</b>으로<br>위치를 말하게 한다', 34, '#D5DEEE', .5, h=104)
+            D.txt(X, Y + 2, 380, '모든 출동대가 <b style="color:#FFFFFF">같은 이름</b>으로<br>위치를 말하게 한다', 34, '#D5DEEE', .4, h=104)
+            D.tops([('sideA', 'A 도로 쪽'), ('sideB', 'B 왼쪽'), ('sideC', 'C 뒷면'), ('sideD', 'D 오른쪽')], y=y + 16, h=178, x=X + 396, w=W - 396, gap=10, c=[OR, '#2F7FC4', '#7A5AC2', '#0B7A75'], fs=31, d=.6, st=.35)      # 26쪽 드론 영상의 네 방면(cut/r68_sizeup.py, 6회차)
         if k == 2:
             D.tops([('pin', '고정'), ('run', '이동'), ('go', '전진(임무병행)')], w=640, on=(0,), fs=32)
             D.arr(X + 648, y + 128, 1.1, 40); D.box(X + 696, y + 76, 192, 104, '3~4분 안에<br>해결 안 되면', 29, d=1.2, anim='left'); D.arr(X + 896, y + 128, 1.5, 40)
