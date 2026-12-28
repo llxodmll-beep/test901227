@@ -164,7 +164,27 @@ def p5(s):
     el(s, 's5-ck')['rk'] = 1; el(s, 's5-c')['rk'] = 2        # 휴대폰 세로 읽기 글에서 결론은 맨 뒤
     note(s, 5, '빈 블록 위에 떠 있던 글을 계단 안에 담음 — 클릭마다 한 단씩 깔리고 호박색 선이 단을 따라 올라감. 「소화 · 통보 · 피난」 크게, 「1회 · 2년」 큰 숫자(굴러서 멈춤), 결론은 아래 판에. 문구 · 근거 조문 · 클릭 3번 그대로')
 
-FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5}
+def chap(s, n, k, items, X=(128, 420, 712), W=262):
+    # 부 표지 네 장(6 · 10 · 14 · 19)의 같은 틀: 큰 번호 + 네 토막 진행 줄 + 제목 + 이 부에서 다룰 세 가지(가는 선이 그어지며 하나씩)
+    c = f'c{k}-'; drop(s, f'r3-{n}*', c + 'r')
+    el(s, c + 'n').update(x=110 if k == 1 else 124, rd=0, y=142, w=240, h=250, fs=250, lh=1, ls=0, html=cnt(k), anim='rise', dur=0.8, delay=0.1)
+    of = 212 if k == 1 else 246
+    el(s, c + 'of').update(x=of, y=300, w=120, h=64, html='/ 4', fs=54, delay=0.3, rd=0)
+    px = of + 100
+    el(s, c + 'p').update(x=px, y=314, w=520, h=42, fs=28, ls=0.02, color=INK, delay=0.45)
+    s['els'] += [R(f'r3-{n}s{j}', px + j * 84, 296, 76, 4, AMB if j < k else 'rgba(236,233,226,0.22)', dur=0.35, delay=round(0.4 + j * 0.1, 2)) for j in range(4)]
+    el(s, c + 't').update(x=128, y=404, w=960, h=250, fs=96, delay=0.6)
+    el(s, c + 's').update(x=X[0], y=742, w=W, h=56, html=items[0], fs=36, weight=700, color=HEAD, lh=1.4, ls=-0.02, delay=1.35)
+    s['els'].append(R(f'r3-{n}l', X[0], 712, X[2] + W - X[0], 1, delay=1.05, dur=0.8))
+    for j in range(3):
+        s['els'].append(R(f'r3-{n}m{j}', X[j], 710, 64, 4, AMB, delay=round(1.3 + j * 0.2, 2), dur=0.4))
+        if j: s['els'].append(dict(el(s, c + 's'), id=f'r3-{n}i{j}', x=X[j], html=items[j], delay=round(1.35 + j * 0.2, 2)))
+
+def p6(s):
+    chap(s, 6, 1, ['어떤 건물에', '몇 개를', '어디에 두는가'])
+    note(s, 6, '부 표지 새 틀 — 번호를 크게(굴러서 멈춤), 네 토막 진행 줄로 4부 가운데 몇 번째인지, 부제 한 줄을 다룰 내용 세 칸으로 나눠 차례로. 문구 · 배경 영상 그대로. 10 · 14 · 19장도 같은 틀(chap)을 쓴다')
+
+FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6}
 def main():
     d = json.load(open(V4, encoding='utf-8'))
     for a in sys.argv[1:]:
