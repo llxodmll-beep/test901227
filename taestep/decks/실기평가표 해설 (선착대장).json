@@ -15,7 +15,7 @@
  "footer": "실기평가표 해설",
  "folder": "I.C.T.C 교육안",
  "created": "2026-12-24T00:00:00.000Z",
- "modified": "2026-12-27T23:49:46.000Z",
+ "modified": "2026-12-28T00:06:43.000Z",
  "slides": [
   {
    "id": "opening",
@@ -33,8 +33,8 @@
      "y": 0,
      "w": 1920,
      "h": 1080,
-     "url": "media/mbrief/opening-icc-action-j.mp4",
-     "poster": "media/mbrief/poster-icc-action-j.jpg",
+     "url": "media/mbrief/opening-icc-action-j-u.mp4",
+     "poster": "media/mbrief/poster-icc-action-j-u.jpg",
      "autoplay": false,
      "playStep": 1,
      "controls": false,
@@ -518,7 +518,7 @@
      "y": 718,
      "w": 282,
      "h": 350,
-     "src": "media/firstin-s-cmdr-listen4-l.webp",
+     "src": "media/firstin-s-cmdr-listen4-l-u.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -528,7 +528,7 @@
      "anim": "fade",
      "dur": 0.5,
      "delay": 0.1,
-     "alt": "청록 헬멧을 쓴 현장지휘관이 무전기를 귀에 대고 있다."
+     "alt": "파란 헬멧을 쓴 현장지휘관이 무전기를 귀에 대고 있다."
     },
     {
      "id": "i0016",
@@ -700,7 +700,7 @@
        "y": 72.96,
        "r": 7.43,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u.webp"
       }
      ],
      "alt": "3층에 불이 난 4층 빌라 앞에 현장지휘관이 혼자 서 있다. 뒤에 펌프차가 있다."
@@ -987,7 +987,7 @@
      "y": 304,
      "w": 800,
      "h": 280,
-     "src": "media/firstin-v-judges2.jpg",
+     "src": "media/firstin-v-judges.jpg",
      "fit": "cover",
      "px": 50,
      "py": 0,
@@ -995,7 +995,7 @@
      "mask": "none",
      "radius": 0,
      "anim": "fade",
-     "vsrc": "media/firstin-v-judges2.mp4",
+     "vsrc": "media/firstin-v-judges.mp4",
      "delay": 0.5,
      "alt": "평가관 3명이 나란히 앉아 화재 현장 화면 3개를 보며 평가표를 적는다."
     },
@@ -1282,7 +1282,7 @@
      "y": 676,
      "w": 242,
      "h": 194,
-     "src": "media/firstin-s-key-say.webp",
+     "src": "media/firstin-s-key-say-u.webp",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -1340,7 +1340,7 @@
      "y": 676,
      "w": 242,
      "h": 194,
-     "src": "media/firstin-s-key-do.webp",
+     "src": "media/firstin-s-key-do-u.webp",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -1743,7 +1743,7 @@
      "mask": "none",
      "radius": 0,
      "anim": "fade",
-     "vsrc": "media/firstin-v-floor-c3.mp4",
+     "vsrc": "media/firstin-v-floor-c3-u.mp4",
      "loop": false,
      "dur": 0.35,
      "step": 3,
@@ -1757,7 +1757,7 @@
      "y": 0,
      "w": 1920,
      "h": 1080,
-     "src": "media/firstin-v-floor-l3.jpg",
+     "src": "media/firstin-v-floor-l3-u.jpg",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -1765,7 +1765,7 @@
      "mask": "none",
      "radius": 0,
      "anim": "fade",
-     "vsrc": "media/firstin-v-floor-l3.mp4",
+     "vsrc": "media/firstin-v-floor-l3-u.mp4",
      "dur": 0.35,
      "delay": 2.2,
      "step": 3,
@@ -1779,7 +1779,7 @@
      "y": 0,
      "w": 1920,
      "h": 1080,
-     "src": "media/firstin-v-floor-c4.jpg",
+     "src": "media/firstin-v-floor-c4-u.jpg",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -1787,7 +1787,7 @@
      "mask": "none",
      "radius": 0,
      "anim": "fade",
-     "vsrc": "media/firstin-v-floor-c4.mp4",
+     "vsrc": "media/firstin-v-floor-c4-u.mp4",
      "loop": false,
      "dur": 0.35,
      "step": 4,
@@ -3536,7 +3536,7 @@
      "y": 238,
      "w": 274,
      "h": 250,
-     "src": "media/firstin-g-after-f-eh.jpg",
+     "src": "media/firstin-g-after-f-eh-u.jpg",
      "fit": "cover",
      "px": 92,
      "py": 96,
@@ -3870,7 +3870,7 @@
      "y": 238,
      "w": 274,
      "h": 250,
-     "src": "media/firstin-g-handover2-i-c9t.jpg",
+     "src": "media/firstin-g-handover2-i-c9t-u.jpg",
      "fit": "cover",
      "px": 84,
      "py": 92,
@@ -4371,7 +4371,7 @@
      "y": -5,
      "w": 2660,
      "h": 1360,
-     "src": "media/firstin-g-arrive2-n-h-c6h.jpg",
+     "src": "media/firstin-g-arrive2-n-h-c6h-u.jpg",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -4909,7 +4909,7 @@
      "y": -5,
      "w": 2660,
      "h": 1360,
-     "src": "media/firstin-g-arrive2-n-h-c6h.jpg",
+     "src": "media/firstin-g-arrive2-n-h-c6h-u.jpg",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -5085,7 +5085,7 @@
        "src": "media/firstin-s-winfire2-l.webp"
       }
      ],
-     "alt": "가장 먼저 도착한 펌프차 옆에 청록 헬멧을 쓴 선착대장이 서서 불이 난 빌라를 마주한다."
+     "alt": "가장 먼저 도착한 펌프차 옆에 파란 헬멧을 쓴 선착대장이 서서 불이 난 빌라를 마주한다."
     },
     {
      "id": "i0211",
@@ -5948,7 +5948,7 @@
      "mask": "none",
      "radius": 0,
      "anim": "none",
-     "vsrc": "media/firstin-v-run2.mp4",
+     "vsrc": "media/firstin-v-run2-u.mp4",
      "loop": false,
      "alt": "왼쪽 1단계에서 오른쪽 3단계로 갈수록 높아지는 계단. 맨 위가 자격인증이다."
     },
@@ -6661,7 +6661,7 @@
        "y": 70.47,
        "r": 7.03,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u.webp"
       }
      ]
     },
@@ -7491,7 +7491,7 @@
        "y": 72.96,
        "r": 7.43,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u.webp"
       }
      ],
      "alt": "불이 난 빌라 앞에서 현장지휘관이 무전으로 지휘한다."
@@ -8334,7 +8334,7 @@
      "y": 758,
      "w": 106,
      "h": 109.3,
-     "src": "media/iso/fig-cmdr-point-l.webp",
+     "src": "media/iso/fig-cmdr-point-l-u.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -8827,7 +8827,7 @@
      "y": 0,
      "w": 1920,
      "h": 1080,
-     "src": "media/firstin-g-after-f-eh.jpg",
+     "src": "media/firstin-g-after-f-eh-u.jpg",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -9902,7 +9902,7 @@
        "y": 70.47,
        "r": 7.03,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u.webp"
       }
      ],
      "alt": "밤 주택가를 위에서 내려다본 모습. 가운데 빌라 3층에 불이 났고, 그 앞에 펌프차와 현장지휘관, 왼쪽에 구급차와 임시의료소가 있다."
@@ -10376,7 +10376,7 @@
      "y": 470,
      "w": 184,
      "h": 420,
-     "src": "media/iso/fig-cmdr-b.png",
+     "src": "media/iso/fig-cmdr-b-u.png",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -13333,7 +13333,7 @@
        "y": 70.47,
        "r": 7.03,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u.webp"
       }
      ]
     },
@@ -15551,7 +15551,7 @@
        "y": 72.96,
        "r": 7.43,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u.webp"
       }
      ],
      "alt": "불이 난 빌라에서 주요행동지표 4개가 드러나는 자리를 짚은 그림. 4층 창가는 구조, 3층은 전술 우선순위, 현장지휘관은 상황보고, 펌프차 쪽은 임무 지시다."
@@ -17332,7 +17332,7 @@
      "y": 404.0,
      "w": 120,
      "h": 82.0,
-     "src": "media/iso/fig-cmdr-c.png",
+     "src": "media/iso/fig-cmdr-c-u.png",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -17496,7 +17496,7 @@
      "y": 604.0,
      "w": 120,
      "h": 82.0,
-     "src": "media/iso/fig-cmdr-point-l.webp",
+     "src": "media/iso/fig-cmdr-point-l-u.webp",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -18674,7 +18674,7 @@
      "y": -4.0,
      "w": 2128.0,
      "h": 1088.0,
-     "src": "media/firstin-g-arrive2-n-h-c6h.jpg",
+     "src": "media/firstin-g-arrive2-n-h-c6h-u.jpg",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -19827,7 +19827,7 @@
      "y": 814,
      "w": 376,
      "h": 210,
-     "html": "<b style=\"color:#FFB98A\">보는 법</b><br>청록 헬멧 = 현장지휘관(나)<br>도로 쪽 정면 = A방면<br>차량 편성은 설명을 위한<br><b>가상 예시</b>입니다",
+     "html": "<b style=\"color:#FFB98A\">보는 법</b><br>파란 헬멧 = 현장지휘관(나)<br>도로 쪽 정면 = A방면<br>차량 편성은 설명을 위한<br><b>가상 예시</b>입니다",
      "fs": 28,
      "color": "#FFFFFF",
      "weight": 600,
@@ -22779,7 +22779,7 @@
        "y": 72.96,
        "r": 7.43,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u.webp"
       }
      ],
      "alt": "현장지휘관이 불이 난 빌라 전체가 보이는 앞 도로에 섰다. 옆에 펌프차와 진압대원, 왼쪽에 임시의료소가 있다."
@@ -23674,7 +23674,7 @@
      "y": 639.5,
      "w": 86.4,
      "h": 169.0,
-     "src": "media/firstin-s-cmdr-hd3-d.webp",
+     "src": "media/firstin-s-cmdr-hd3-d-u.webp",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -24052,7 +24052,7 @@
        "y": 72.96,
        "r": 7.43,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u.webp"
       }
      ],
      "dur": 1.2,
@@ -24749,7 +24749,7 @@
        "y": 72.59,
        "r": 26.69,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u.webp"
       }
      ],
      "alt": "빌라 출입구 앞 도로에서 현장지휘관이 펌프차 쪽으로 팔을 뻗어 지시한다."
@@ -26037,7 +26037,7 @@
      "y": 655.8,
      "w": 124.8,
      "h": 154.9,
-     "src": "media/firstin-s-cmdr-act3-d.webp",
+     "src": "media/firstin-s-cmdr-act3-d-u.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -27461,7 +27461,7 @@
        "y": 114.38,
        "r": 26.69,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u.webp"
       }
      ],
      "alt": "빌라 정면을 가까이 본 모습. 3층 창에서 불길이 나오고 바로 위 4층 창가에 구조대상자가 있다."
@@ -28805,7 +28805,7 @@
        "y": 72.96,
        "r": 7.43,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u.webp"
       }
      ],
      "dur": 1.2,
@@ -29105,7 +29105,7 @@
      "y": 663.5,
      "w": 86.4,
      "h": 169.0,
-     "src": "media/firstin-s-cmdr-hd3-d.webp",
+     "src": "media/firstin-s-cmdr-hd3-d-u.webp",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -35284,7 +35284,7 @@
      "y": 663.5,
      "w": 86.4,
      "h": 169.0,
-     "src": "media/firstin-s-cmdr-hd3-d.webp",
+     "src": "media/firstin-s-cmdr-hd3-d-u.webp",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -38277,7 +38277,7 @@
      "y": -0.4,
      "w": 2097.2,
      "h": 1182.6,
-     "src": "media/firstin-g-deploy-nw-h-c9k.jpg",
+     "src": "media/firstin-g-deploy-nw-h-c9k-u.jpg",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -39720,7 +39720,7 @@
      "y": -0.4,
      "w": 2097.2,
      "h": 1182.6,
-     "src": "media/firstin-g-deploy2-nw-h-c9k.jpg",
+     "src": "media/firstin-g-deploy2-nw-h-c9k-u.jpg",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -40974,7 +40974,7 @@
      "y": 96,
      "w": 470,
      "h": 438,
-     "src": "media/firstin-s-lens-atk-w.webp",
+     "src": "media/firstin-s-lens-atk-w-u.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -44184,7 +44184,7 @@
      "y": -0.4,
      "w": 2097.2,
      "h": 1182.6,
-     "src": "media/firstin-g-assign-nw-h-c9h.jpg",
+     "src": "media/firstin-g-assign-nw-h-c9h-u.jpg",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -47480,7 +47480,7 @@
      "y": 692.7,
      "w": 72.4,
      "h": 141.5,
-     "src": "media/firstin-s-cmdr-hd3-d.webp",
+     "src": "media/firstin-s-cmdr-hd3-d-u.webp",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -47619,7 +47619,7 @@
      "y": -0.4,
      "w": 2097.2,
      "h": 1182.6,
-     "src": "media/firstin-g-request3-nw-h-c9h.jpg",
+     "src": "media/firstin-g-request3-nw-h-c9h-u.jpg",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -49369,7 +49369,7 @@
        "y": 72.81,
        "r": 25.7,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u.webp"
       }
      ],
      "alt": "빌라 앞 도로에서 현장지휘관이 무전기를 귀에 대고 교신한다."
@@ -50948,7 +50948,7 @@
      "y": 687.8,
      "w": 79.9,
      "h": 156.3,
-     "src": "media/firstin-s-cmdr-hd3-d.webp",
+     "src": "media/firstin-s-cmdr-hd3-d-u.webp",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -55968,7 +55968,7 @@
      "y": 700.8,
      "w": 81.6,
      "h": 160.0,
-     "src": "media/firstin-s-cmdr-hd3-d.webp",
+     "src": "media/firstin-s-cmdr-hd3-d-u.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -56848,7 +56848,7 @@
      "y": 700.8,
      "w": 81.6,
      "h": 160.0,
-     "src": "media/firstin-s-cmdr-hd3-d.webp",
+     "src": "media/firstin-s-cmdr-hd3-d-u.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -57762,7 +57762,7 @@
      "y": -4.0,
      "w": 2128.0,
      "h": 1088.0,
-     "src": "media/firstin-g-rescue-n-i-c12h.jpg",
+     "src": "media/firstin-g-rescue-n-i-c12h-u.jpg",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -58097,7 +58097,7 @@
      "y": 512.0,
      "w": 800.0,
      "h": 348.0,
-     "src": "media/firstin-s-lit-resc2-rh.webp",
+     "src": "media/firstin-s-lit-resc2-rh-u.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -60951,7 +60951,7 @@
      "y": -5,
      "w": 2660,
      "h": 1360,
-     "src": "media/firstin-g-handover2-n-i-c13t.jpg",
+     "src": "media/firstin-g-handover2-n-i-c13t-u.jpg",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -61081,7 +61081,7 @@
        "d": 0.93
       }
      ],
-     "alt": "불이 꺼진 빌라 앞 도로에서 청록 헬멧의 현장지휘관이 등을 보이고 선 상급지휘관에게 상황을 설명한다. 뒤에 지휘차가 있다."
+     "alt": "불이 꺼진 빌라 앞 도로에서 파란 헬멧의 현장지휘관이 등을 보이고 선 상급지휘관에게 상황을 설명한다. 뒤에 지휘차가 있다."
     },
     {
      "id": "i2794",
@@ -61475,7 +61475,7 @@
        "y": 70.46,
        "r": 7.03,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u.webp"
       }
      ]
     },
@@ -61561,7 +61561,7 @@
        "y": 72.96,
        "r": 7.43,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u.webp"
       }
      ],
      "dur": 1.2,
@@ -61812,7 +61812,7 @@
      "y": 512.0,
      "w": 800.0,
      "h": 348.0,
-     "src": "media/firstin-s-lit-cmd2-rh.webp",
+     "src": "media/firstin-s-lit-cmd2-rh-u.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -63692,7 +63692,7 @@
        "y": 74.58,
        "r": 28.67,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u.webp"
       }
      ],
      "alt": "현장지휘관이 빌라 앞에서 팔을 뻗어 지시한다."
@@ -65312,7 +65312,7 @@
      "y": -4.0,
      "w": 2128.0,
      "h": 1088.0,
-     "src": "media/firstin-g-handover2-n-i-c13t.jpg",
+     "src": "media/firstin-g-handover2-n-i-c13t-u.jpg",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -65445,7 +65445,7 @@
      "dur": 1.2,
      "step": 1,
      "delay": 3.6,
-     "alt": "청록 헬멧을 쓴 현장지휘관과 지휘팀장이 마주 서서, 현장을 가리키며 상황을 인수인계한다."
+     "alt": "파란 헬멧을 쓴 현장지휘관과 지휘팀장이 마주 서서, 현장을 가리키며 상황을 인수인계한다."
     },
     {
      "id": "i2988",
@@ -65707,7 +65707,7 @@
      "y": 512.0,
      "w": 800.0,
      "h": 348.0,
-     "src": "media/firstin-s-lit-hand-w.webp",
+     "src": "media/firstin-s-lit-hand-w-u.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -65781,7 +65781,7 @@
      "y": 716.8,
      "w": 75.9,
      "h": 148.8,
-     "src": "media/firstin-s-cmdr-hd3-d.webp",
+     "src": "media/firstin-s-cmdr-hd3-d-u.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -66878,7 +66878,7 @@
      "step": 3
     }
    ],
-   "notes": "[시간] 약 3분 · 클릭 3번\n\"잘 지휘하고도 넘겨줄 때 빠뜨리면 점수를 잃습니다. 네 가지를 순서대로 말합니다.\"\n오른쪽 판 = 지금 다루는 지표 하나만(이름 · 배점 · 세부지표), 클릭마다 해당 세부지표가 밝아지고 아래에 핵심 단어가 뜬다. 핵심 단어는 외울 문장이 아니라 자기 말 속에 넣어야 할 낱말이다 — 교육생이 이 단어들을 넣어 직접 말해 보게 한다.\n[핵심 단어] (클릭 1) 이양 준비 — 지휘팀장 도착 · 대면. (클릭 2) 브리핑 네 가지 — 구조대상자 · 화재상황 · 대응활동 · 소방력 · 위험요소. (클릭 3) 모두에게 알림 — 지휘권 인수 · 전 대원 전파.\n[움직임] 클릭 1에 지휘차가 달려 들어온 뒤 인수인계 그림으로 넘어간다. 두 사람 모두 지휘관이라 청록 헬멧이다. 팔을 뻗어 설명하는 왼쪽이 현장지휘관, 지휘차 앞에서 등을 보이고 듣는 오른쪽이 지휘권을 받는 상급지휘관(지휘팀장)이다.\n[주의] 핵심 단어는 해설집의 세부지표와 현장지휘론에서 강사가 고른 것이며 평가표에 적힌 문구가 아니다. 차량 편성 · 상황은 가상이고 장면은 축척이 아니다.\n[그림] 사용자 제공 미니어처 그림(firstin-g-*.jpg)과 거기서 오려 낸 조각. 불은 43쪽에서 꺼졌으므로 3층 창과 벽에 그을음만 남아 있다.\n[출처] 선착대장 실기평가표 해설집 · 현장지휘론 p.199~200 (이양의 3원칙 · 지휘권 공백 방지) · p.201~203 (이양 5단계)",
+   "notes": "[시간] 약 3분 · 클릭 3번\n\"잘 지휘하고도 넘겨줄 때 빠뜨리면 점수를 잃습니다. 네 가지를 순서대로 말합니다.\"\n오른쪽 판 = 지금 다루는 지표 하나만(이름 · 배점 · 세부지표), 클릭마다 해당 세부지표가 밝아지고 아래에 핵심 단어가 뜬다. 핵심 단어는 외울 문장이 아니라 자기 말 속에 넣어야 할 낱말이다 — 교육생이 이 단어들을 넣어 직접 말해 보게 한다.\n[핵심 단어] (클릭 1) 이양 준비 — 지휘팀장 도착 · 대면. (클릭 2) 브리핑 네 가지 — 구조대상자 · 화재상황 · 대응활동 · 소방력 · 위험요소. (클릭 3) 모두에게 알림 — 지휘권 인수 · 전 대원 전파.\n[움직임] 클릭 1에 지휘차가 달려 들어온 뒤 인수인계 그림으로 넘어간다. 두 사람 모두 지휘관이라 파란 헬멧이다. 팔을 뻗어 설명하는 왼쪽이 현장지휘관, 지휘차 앞에서 등을 보이고 듣는 오른쪽이 지휘권을 받는 상급지휘관(지휘팀장)이다.\n[주의] 핵심 단어는 해설집의 세부지표와 현장지휘론에서 강사가 고른 것이며 평가표에 적힌 문구가 아니다. 차량 편성 · 상황은 가상이고 장면은 축척이 아니다.\n[그림] 사용자 제공 미니어처 그림(firstin-g-*.jpg)과 거기서 오려 낸 조각. 불은 43쪽에서 꺼졌으므로 3층 창과 벽에 그을음만 남아 있다.\n[출처] 선착대장 실기평가표 해설집 · 현장지휘론 p.199~200 (이양의 3원칙 · 지휘권 공백 방지) · p.201~203 (이양 5단계)",
    "time": "3분",
    "section": "④ 의사소통, 지휘권 이양",
    "tr": "fade",
@@ -66917,7 +66917,7 @@
      "y": 0,
      "w": 1000,
      "h": 1080,
-     "src": "media/firstin-g-handover2-n-i-c13t.jpg",
+     "src": "media/firstin-g-handover2-n-i-c13t-u.jpg",
      "fit": "cover",
      "px": 57.1,
      "py": 100,
@@ -68138,7 +68138,7 @@
      "y": 0,
      "w": 1920,
      "h": 1080,
-     "src": "media/firstin-g-after-f-eh.jpg",
+     "src": "media/firstin-g-after-f-eh-u.jpg",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -70312,7 +70312,7 @@
        "y": 72.96,
        "r": 7.43,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u.webp"
       }
      ],
      "dur": 0.9,
@@ -70453,7 +70453,7 @@
      "y": -4.0,
      "w": 2128.0,
      "h": 1088.0,
-     "src": "media/firstin-g-handover2-n-i-c14t.jpg",
+     "src": "media/firstin-g-handover2-n-i-c14t-u.jpg",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -72753,7 +72753,7 @@
        "y": 68.71,
        "r": 14.77,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u.webp"
       }
      ]
     },
@@ -73262,7 +73262,7 @@
      "y": 186,
      "w": 336,
      "h": 190,
-     "src": "media/firstin-g-handover2-n-i-c14t.jpg",
+     "src": "media/firstin-g-handover2-n-i-c14t-u.jpg",
      "fit": "cover",
      "px": 56,
      "py": 72,
@@ -74035,7 +74035,7 @@
        "y": 72.96,
        "r": 7.43,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u.webp"
       }
      ],
      "dur": 0.9,
@@ -75854,7 +75854,7 @@
        "y": 87.38,
        "r": 9.49,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u.webp"
       }
      ]
     },
@@ -76832,7 +76832,7 @@
      "y": 687.8,
      "w": 79.9,
      "h": 156.3,
-     "src": "media/firstin-s-cmdr-hd3-d.webp",
+     "src": "media/firstin-s-cmdr-hd3-d-u.webp",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -78615,7 +78615,7 @@
      "y": 687.8,
      "w": 79.9,
      "h": 156.3,
-     "src": "media/firstin-s-cmdr-hd3-d.webp",
+     "src": "media/firstin-s-cmdr-hd3-d-u.webp",
      "fit": "contain",
      "px": 50,
      "py": 50,

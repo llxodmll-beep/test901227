@@ -31,7 +31,7 @@ STYLE = ("Isometric 3D miniature diorama illustration, high three-quarter view f
          "no outlines, no photo realism, no text except the red italic number 119 on vehicles.")
 KOREA = ("Korean fire service: vehicles are safety-orange with a yellow-and-red checker reflective band, silver roll-up shutters, red light bar. "
          "Firefighters wear tan/khaki turnout gear with fluorescent yellow-green reflective stripes, a round brimless glossy helmet (black for crew), "
-         "black SCBA air cylinder on the back. The incident commander wears a teal helmet and fluorescent orange stripes. "
+         "black SCBA air cylinder on the back. The incident commander wears a blue (#2B7FC9) helmet and fluorescent orange stripes. "
          "Never: American brimmed helmet, red American fire engine, diagonal chevrons, the word FIRE.")
 
 # ───────── 아직 그리지 않은 것(= Codex 로 받을 그림 목록) ─────────
@@ -47,7 +47,7 @@ WAIT_V = [
  ("boat", "소방정", "media/ref-blog/fboat.jpg", "a Korean fire boat like the reference photo with water monitors on the wheelhouse roof and bow, on a small slab of blue water"),
 ]
 WAIT_P = [
- ("p-cmdr", "현장지휘관", "media/ref-008/coat-lead-teal.webp", "one Korean incident commander standing, tan turnout gear with fluorescent ORANGE reflective stripes, TEAL round brimless helmet with a small gold emblem, radio in hand, SCBA on back; front three-quarter view"),
+ ("p-cmdr", "현장지휘관", "media/ref-008/coat-lead-teal.webp", "one Korean incident commander standing, tan turnout gear with fluorescent ORANGE reflective stripes, BLUE (#2B7FC9, not teal) round brimless helmet with a small gold emblem, radio in hand, SCBA on back; front three-quarter view"),
  ("p-crew", "진압대원", "media/ref-008/coat-crew.webp", "one Korean firefighter standing, tan turnout gear with fluorescent YELLOW-GREEN stripes, BLACK round brimless helmet, SCBA with face mask hanging on chest, holding a nozzle"),
  ("p-rescue", "구조대원", "media/ref-008/helmet-red-front.webp", "one Korean rescue technician, tan turnout gear with yellow-green stripes, RED round brimless helmet like the reference, rope and carabiners on a harness"),
  ("p-ems", "구급대원", "media/ref-008/helmet-white-front.webp", "one Korean 119 paramedic: WHITE safety helmet, orange jacket with dark navy shoulder yoke and side panels, navy trousers, black boots, white medical gloves, red medical bag (NOT turnout gear)"),
@@ -74,12 +74,12 @@ WAIT_DU = [
  ("d-eq2", "스포트라이트", "%seq2.jpg", "a large grey quadcopter drone carrying the four-lamp searchlight payload in the reference photo, lamp on, a soft light cone falling on the ground slab." + NOLOGO),
  ("d-eq3", "스피커", "%seq3.jpg", "a large grey quadcopter drone carrying the horn loudspeaker payload in the reference photo, hovering; three thin sound-wave arcs in front of the horn." + NOLOGO),
  ("d-eq4", "장비투하장치", "%seq4.jpg", "a large grey quadcopter drone carrying a drop device under the body, releasing an orange life ring that hangs on a short line, above a small slab of blue water." + NOLOGO),
- ("d-s-recon", "정찰(열화상)", M + "scene-sizeup.jpg", "the SAME building and street as the reference scene, fire on the 3rd floor; a small grey quadcopter drone hovers above and beside the roof (not inside the smoke); the teal-helmet commander on the road looks at a tablet that shows a split screen: normal view on the left, orange-purple thermal view on the right (no readable text); keep the left 40% of the frame empty sky"),
- ("d-s-nozzle", "방수지점 조정", M + "scene-entry.jpg", "the SAME building and street as the reference scene; an aerial ladder truck sprays water at the burning 3rd-floor window from its basket; a small grey drone hovers above looking down at where the water lands; the teal-helmet commander watches a tablet and speaks into a radio; keep the left 40% empty"),
+ ("d-s-recon", "정찰(열화상)", M + "scene-sizeup.jpg", "the SAME building and street as the reference scene, fire on the 3rd floor; a small grey quadcopter drone hovers above and beside the roof (not inside the smoke); the blue-helmet commander on the road looks at a tablet that shows a split screen: normal view on the left, orange-purple thermal view on the right (no readable text); keep the left 40% of the frame empty sky"),
+ ("d-s-nozzle", "방수지점 조정", M + "scene-entry.jpg", "the SAME building and street as the reference scene; an aerial ladder truck sprays water at the burning 3rd-floor window from its basket; a small grey drone hovers above looking down at where the water lands; the blue-helmet commander watches a tablet and speaks into a radio; keep the left 40% empty"),
  ("d-s-light", "조명 지원", M + "scene-entry.jpg", "the SAME building and street as the reference scene but at dusk with a darker blue sky; a grey drone with a searchlight hovers above and lights the entrance and the hose team with a soft cone of light from above; keep the left 40% empty"),
  ("d-s-drop", "투하 · 방송", "", "a miniature diorama slab of a river with a small concrete bank: a grey drone lowers an orange life ring to a person in the water, a second drone with a horn speaker hovers nearby, an orange rescue truck and two firefighters on the bank; keep the left 40% empty"),
  ("d-s-lz", "이착륙 장소", M + "scene-handover.jpg", "the SAME street as the reference scene; on an open part of the road away from the building, power lines and trees: a square drone landing pad inside a ring of traffic cones (safety zone), a drone taking off, the pilot in orange and navy uniform beside it with a controller, an open drone case; keep the left 40% empty"),
- ("d-s-monitor", "지휘차 화면", M + "scene-handover.jpg", "the SAME building and street as the reference scene; beside the command van a tripod monitor shows the drone's top view of the roof (no readable text), two teal-helmet commanders watch it, a drone hovering above; keep the left 40% empty"),
+ ("d-s-monitor", "지휘차 화면", M + "scene-handover.jpg", "the SAME building and street as the reference scene; beside the command van a tripod monitor shows the drone's top view of the roof (no readable text), two blue-helmet commanders watch it, a drone hovering above; keep the left 40% empty"),
 ]
 WAIT_D = [(k, n, (r % A if "%s" in r else r), d) for k, n, r, d in WAIT_D]
 WAIT_DU = [(k, n, (r % A if "%s" in r else r), d) for k, n, r, d in WAIT_DU]
@@ -277,7 +277,7 @@ def s_left(n, total):
 
 # ═════════ 5 색 ═════════
 PAL = [("소방주황", "#F06A2A", "차체"), ("체크 노랑", "#FFD91A", "반사 띠"), ("체크 빨강", "#E23A2E", "반사 띠 · 119"), ("방화복", "#B9955B", "황갈색"),
-       ("대원 띠", "#C9E23C", "형광연두"), ("지휘관 띠", "#F58A3C", "형광주황"), ("지휘관 헬멧", "#14A89C", "청록"), ("대원 헬멧", "#2B2B2E", "검정 유광"),
+       ("대원 띠", "#C9E23C", "형광연두"), ("지휘관 띠", "#F58A3C", "형광주황"), ("지휘관 헬멧", "#2B7FC9", "파랑"), ("대원 헬멧", "#2B2B2E", "검정 유광"),
        ("건물", "#DCCFBE", "베이지 석재"), ("도로", "#8F8E95", "회색 아스팔트"), ("하늘 위", "#B8D6FE", "하늘색"), ("하늘 아래", "#CFD7F0", "연보라")]
 @D.add
 def s_color(n, total):
@@ -287,7 +287,7 @@ def s_color(n, total):
         els += [D.S("sw", x, y, 260, 170, hx, radius=14, stroke=LINE, sw=2, anim="rise", delay=0.05 * i),
                 D.T("sn", x, y + 180, 260, 40, nm, fs=28, color=NAVY, weight=800, anim="fade", delay=0.05 * i),
                 D.T("su", x, y + 220, 260, 72, use + "<br>" + hx, fs=24, color=MUT, weight=500, lh=1.3, anim="fade", delay=0.05 * i)]
-    els += D.band("b", "강한 색은 주황 · 형광 띠 · 청록 헬멧뿐 — 나머지는 옅은 베이지 · 회색 · 하늘", 1)
+    els += D.band("b", "강한 색은 주황 · 형광 띠 · 파란 헬멧뿐 — 나머지는 옅은 베이지 · 회색 · 하늘", 1)
     return D.slide("color", els, D.light_bg(n), "[판단] 색 값은 받은 그림 7장에서 눈으로 골라 잡은 값이다(규격 색 아님). 차량 · 복장의 규격 색은 사진 레퍼런스 교안을 따른다.\n[확인 필요] 소방주황의 규격 색상값(KFS-1-0006).")
 
 # ═════════ 차량 ═════════
@@ -331,13 +331,13 @@ D.add(waitgrid("v2-d", "01 차량", "생활 지원 · 소형 · 홍보 9종 — 
 
 # ═════════ 인물 ═════════
 D.add(section("sec-p", "02", "인물 · 복장", "방화복 두 가지(지휘관 · 대원)와 동작 여섯 가지<br>복장 8종 — 지휘관 · 진압 · 구조 · 구급<br>기동복 · 활동복 · 근무복 · 정복", M + "c-handover.jpg"))
-D.add(item("p-cmdr", "02 인물 · 복장", "현장지휘관 — 청록 헬멧 · 형광주황 띠", zsrc("p-cmdr", "w") if have("p-cmdr") else M + "c-cmdr-radio.jpg",
+D.add(item("p-cmdr", "02 인물 · 복장", "현장지휘관 — 파란 헬멧 · 형광주황 띠", zsrc("p-cmdr", "w") if have("p-cmdr") else M + "c-cmdr-radio.jpg",
            "장면마다 한 명. 건물을 올려다보거나 무전기를 든 모습.",
-           [("헬멧", TEAL, "<b>청록</b> · 챙 없는 둥근 유광 헬멧"), ("띠", ORG, "형광주황 — 소매 2줄 · 가슴 · 밑단 · 무릎 아래"),
+           [("헬멧", "#2B7FC9", "<b>파랑</b> · 챙 없는 둥근 유광 헬멧"), ("띠", ORG, "형광주황 — 소매 2줄 · 가슴 · 밑단 · 무릎 아래"),
             ("장비", NAVY, "검정 멜빵 + 은색 공기통, 손에 무전기"), ("자리", NAVY, "차량 앞 도로 가운데 — 화면 아래 중앙")],
-           "the incident commander: tan turnout gear with fluorescent ORANGE reflective stripes, TEAL (not royal blue) round brimless glossy helmet, black SCBA harness with a silver cylinder, holding a radio",
-           "청록 헬멧과 주황 띠 — 작게 그려도 '지휘관'이 한눈에 읽힌다",
-           "[그림] 생성 그림 3번에서 오려 냄.\n[기준] 사진 레퍼런스 139 · 145장: 지휘관 = 청록 헬멧(그림 기준) · 형광주황 띠(그림 기준). 소방청 2021 발표는 '청색'.\n[확인 필요] 지휘관 형광주황 띠의 공식 근거, 청록 ↔ 청색.", fit="contain", imgw=560))
+           "the incident commander: tan turnout gear with fluorescent ORANGE reflective stripes, BLUE (#2B7FC9, not teal) round brimless glossy helmet, black SCBA harness with a silver cylinder, holding a radio",
+           "파란 헬멧과 주황 띠 — 작게 그려도 '지휘관'이 한눈에 읽힌다",
+           "[그림] 생성 그림 3번에서 오려 냄.\n[기준] 사진 레퍼런스 139 · 145장: 지휘관 헬멧은 그 교안 그림에서 청록, 띠는 형광주황(그림 기준). 소방청 2021 발표는 '청색'. 이 교안은 2026-12-28 사용자 결정으로 파랑(#2B7FC9)으로 통일했다.\n[확인 필요] 지휘관 형광주황 띠의 공식 근거.", fit="contain", imgw=560))
 D.add(item("p-crew", "02 인물 · 복장", "진압대원 — 검정 헬멧 · 형광연두 띠 · 공기호흡기", zsrc("p-crew", "w") if have("p-crew") else M + "c-walk.jpg",
            "두세 명이 함께 움직인다. 얼굴은 작게, 이름표는 없다.",
            [("헬멧", NAVY, "검정 유광 · 챙 없는 둥근 셸"), ("띠", GRN, "형광연두 — 소매 · 가슴 · 밑단 · 무릎 아래"),
@@ -356,7 +356,7 @@ def s_acts(n, total):
     els += D.band("b", "새 동작을 지어내기 전에 — 이 여섯 가지를 장면 순서대로 먼저 쓴다", 1)
     return D.slide("acts", els, D.light_bg(n), "[그림] 07 장면 열 컷에서 오려 낸 선명한 판(act2-*.jpg)이다. 2026-12-26: 대원 · 지휘관의 헬멧을 챙 달린 옛 모양에서 16 · 17장과 같은 챙 없는 둥근 헬멧(형광 반사 조각 · 목 가리개)으로 바꿨다(tools/iso-ref/acts2.py). 동작 하나씩은 07 동작 ① · ②.\n[말할 것] 하차 → 이동 → 진입 · 펌프 조작 → 인수인계 → 정리. 6컷 장면의 순서와 같다.")
 
-PKEY = {"p-cmdr": "청록 헬멧<br>주황 띠", "p-crew": "검정 헬멧<br>연두 띠", "p-rescue": "하네스<br>로프", "p-ems": "흰 헬멧<br>주황 + 남색",
+PKEY = {"p-cmdr": "파란 헬멧<br>주황 띠", "p-crew": "검정 헬멧<br>연두 띠", "p-rescue": "하네스<br>로프", "p-ems": "흰 헬멧<br>주황 + 남색",
         "p-mobile": "주황 + 남색<br>긴소매", "p-active": "주황<br>반소매", "p-duty": "셔츠<br>넥타이", "p-dress": "짙은 정복<br>정모"}
 @D.add
 def s_pwait(n, total):
@@ -432,7 +432,7 @@ D.add(item("e-medic", "05 구급 · 다수사상자", "구급대원 — 흰 헬�
            [("헬멧", NAVY, "흰색 안전모형 — 방화헬멧과 모양이 다르다"), ("상의", ORG, "주황 몸판 + 남색 어깨 · 옆판, 등에 흰 「소방 119」"),
             ("하의", NAVY, "남색 바지 · 검정 신발, 흰 장갑"), ("손", RED, "빨간 구급가방 · 검정 장비 가방")],
            "Korean 119 paramedics: WHITE safety helmet, orange jacket with navy shoulders and side panels, small white \"소방\" above large white \"119\" on the navy back, navy trousers, white gloves, red medical bag",
-           "흰 헬멧이면 구급 — 방화복 대원 · 청록 지휘관과 섞여 있어도 바로 찾는다",
+           "흰 헬멧이면 구급 — 방화복 대원 · 파란 헬멧 지휘관과 섞여 있어도 바로 찾는다",
            "[그림] Codex $imagegen 으로 새로 받은 구급대원 2명(앞 · 뒤, 2026-12-25) — 그전의 장면에서 오린 컷은 머리가 잘리고 흐려서 바꿨다. 등판의 「소방」은 받은 그림(119 만 있음) 위에 기동복 기준 사진대로 얹었다(tools/iso-ref/lineup.py).\n[기준] 사진 레퍼런스 145장: 구급대원 헬멧 = 흰색(소방청 2021) · 흰색 안전모형(그림 기준). 상의는 기동복 배색(주황 + 남색)과 같다.\n[확인 필요] 구급대원의 현장 복장(감염보호복 · 구급 조끼 등)은 상황에 따라 다르다 — 실제 사진으로 대조.", imgw=760))
 TRI = [("e-red", "긴급", "#C8372D", "빨강 — 구급대원이 붙어 처치한다"), ("e-yellow", "응급", "#D9A400", "노랑 — 은박 보온포를 두르고 앉아 대기"),
        ("e-green", "비응급", "#2E7D4F", "초록 — 스스로 걷고 서 있다"), ("e-black", "사망", "#2B2B2E", "검정 — 회색 덮개만, 사람 모습은 그리지 않는다")]
@@ -538,13 +538,13 @@ D.add(grid("k-bg", "07 배경", "빈 배경 여섯 — 차와 사람을 지운 �
     [(MM + "firstin-g-street.jpg", "빌라 앞 빈 도로", SC), (MM + "firstin-g-road.jpg", "출동 길 빈 도로", SC), (MM + "firstin-g-cmd0.jpg", "지휘관만 지운 판", SC),
      (MM + "firstin-g-street-w.jpg", "넓힌 판 · 빈 거리", {}), (MM + "firstin-g-cmd-w-t.jpg", "넓힌 판 · 지휘", {}), (MM + "firstin-g-entry-w.jpg", "넓힌 판 · 진입", {})], 3,
     "배경은 한 번 받아 두고 — 움직이는 것(차 · 사람 · 불)은 조각으로 얹어 옮긴다",
-    FI + "\n[쓰는 법] 윗줄 = 1920×1080(왼쪽 40% 비움). 아랫줄 = 3840×2160 넓힌 판 — 카메라를 당기거나 옮기는 장에 쓴다.\n[판단] 차 · 사람을 지운 판은 지운 자리에 흔적이 남을 수 있다 — 조각을 얹어 가린다.\n[지난 판] 넓힌 판 · 지휘 firstin-g-cmd-w.jpg(파란 헬멧) — 지금 판은 지휘관 헬멧만 청록으로(tools/iso-ref/teal.py, 2026-12-28)."))
+    FI + "\n[쓰는 법] 윗줄 = 1920×1080(왼쪽 40% 비움). 아랫줄 = 3840×2160 넓힌 판 — 카메라를 당기거나 옮기는 장에 쓴다.\n[판단] 차 · 사람을 지운 판은 지운 자리에 흔적이 남을 수 있다 — 조각을 얹어 가린다.\n[지난 판] 넓힌 판 · 지휘 firstin-g-cmd-w.jpg."))
 D.add(grid("k-cut", "07 배경 · 단면", "건물 속을 보여 줄 때는 단면 판 — 겉 → 유리벽 → 걷어 낸 벽",
     [(MM + "firstin-g-cut.jpg", "단면 · 유리벽", SC), (MM + "firstin-g-cutz.jpg", "단면 확대 · 방과 계단", {}), (MM + "firstin-g-cutz2.jpg", "단면 · 층별 불과 사람", {}),
      (MM + "firstin-g-entry-top.png", "건물 윗부분(덮개)", dict(fit="contain")), (M + "g-front-h.jpg", "정면 판(표지)", {}), (MM + "firstin-g-qa-t.jpg", "평가실", dict(px=85, zoom=1.5, py=60)),
      (M + "g-cut2-c.jpg", "단면 · 방수 중", SC), (M + "g-cut3-c.jpg", "단면 · 구조 완료", SC)], 4,
     "속을 보여 주는 장은 단면 판으로 바꾸고 — 드론이 건물 뒤로 돌 때는 윗부분 덮개를 얹는다",
-    FI + "\n[쓰는 법] 「건물 윗부분」은 투명 배경 조각이다 — 진입 그림 위에 겹쳐, 드론 조각이 건물 뒤로 지나갈 때 가린다.\n[주의] 단면 속 방 배치 · 계단 위치는 그린 것이지 실제 도면이 아니다.\n[색 고침] 「방수 중」 · 「구조 완료」(media/iso/g-cut2-c.jpg · g-cut3-c.jpg)는 받은 그림의 파란 지휘관 헬멧을 청록으로, 빨간 호스를 크림색으로 바꾼 판이다(tools/iso-ref/cuttint.py, 2026-12-27).\n[지난 판] 평가실 firstin-g-qa.jpg — 지휘관 헬멧을 청록으로 맞췄다(tools/iso-ref/teal.py, 2026-12-28)."))
+    FI + "\n[쓰는 법] 「건물 윗부분」은 투명 배경 조각이다 — 진입 그림 위에 겹쳐, 드론 조각이 건물 뒤로 지나갈 때 가린다.\n[주의] 단면 속 방 배치 · 계단 위치는 그린 것이지 실제 도면이 아니다.\n[색 고침] 「방수 중」 · 「구조 완료」(media/iso/g-cut2-c.jpg · g-cut3-c.jpg)는 받은 그림의 빨간 호스를 크림색으로 바꾼 판이다(tools/iso-ref/cuttint.py, 2026-12-27).\n[지난 판] 평가실 firstin-g-qa.jpg."))
 D.add(grid("k-scene", "07 장면", "장면 열 컷 — 출동부터 정리까지 한 건물로 잇는다",
     [((MM + "firstin-g-%s.jpg" if k == "enroute" else M + "g-%s-h2.jpg" if k == "after" else M + "g-%s-h.jpg") % k, nm, SC) for k, nm in [("enroute", "1 출동"), ("arrive", "2 도착 · 하차"), ("cmd", "3 지휘권 확립"), ("assign", "4 임무 지시"), ("deploy", "5 소방력 배치"),
      ("entry", "6 진입 · 방수"), ("request", "7 추가 소방력"), ("rescue", "8 구조 후"), ("handover", "9 지휘권 이양"), ("after", "10 정리")]], 5,
@@ -634,7 +634,7 @@ _rooms = grid("r-rooms", "08 실내 배경", "실내 여섯 컷 — 평가실 ·
     [(M + "t-qa-t.jpg", "평가실 한 칸 · 낮 화면", {}), (M + "t-qa-d-t.jpg", "평가실 한 칸 · 저녁 화면", {}), (M + "t-xvr-room.jpg", "XVR 훈련실", {}),
      (AP.t("firstin-g-control3.jpg"), "119종합상황실", {}), (M + "mci-hospital-soft.webp", "병원 응급실 앞", {}), (AP.t("firstin-v-judges2.mp4", "mp4")[:-4] + "-p.jpg", "영상 · 평가관 세 명", {})], 3,
     "실내는 벽 두 면을 덜어 낸 상자로 그린다 — 안이 한눈에 보인다",
-    "[그림] media/firstin-g-qa-t.jpg · firstin-g-qa-d-t.jpg · iso/x-xvr-room.jpg · firstin-g-control3.jpg(「실기평가표 해설」이 지금 쓰는 판 — 지난 판 iso/control2-b.jpg) · iso/mci-hospital-soft.webp(다수사상자 교안 미니어처 판 4장) · firstin-v-judges2.mp4(「실기평가표 해설」 3쪽 — 평가실 두 칸 그림의 평가관 칸에 현장이 움직이는 모니터 세 대를 넣은 영상, tools/firstin-deck/cut/r25_judges.py · 2026-12-27).\n[복장] 네 그림과 영상 모두 등판 「소방 119」.\n[판단] 평가실은 한 칸 판보다 앞 장의 두 칸 판이 나중 것이다(한 칸 판은 평가관과 평가받는 사람이 같은 방에 있다).\n[지난 판] firstin-g-qa.jpg · firstin-g-qa-d.jpg · firstin-v-judges.mp4 — 모니터 속 지휘관 헬멧이 파랑이라 청록으로 맞췄다(2026-12-28).", fit="contain")
+    "[그림] media/firstin-g-qa.jpg · firstin-g-qa-d.jpg · iso/x-xvr-room.jpg · firstin-g-control3.jpg(「실기평가표 해설」이 지금 쓰는 판 — 지난 판 iso/control2-b.jpg) · iso/mci-hospital-soft.webp(다수사상자 교안 미니어처 판 4장) · firstin-v-judges.mp4(「실기평가표 해설」 3쪽 — 평가실 두 칸 그림의 평가관 칸에 현장이 움직이는 모니터 세 대를 넣은 영상, tools/firstin-deck/cut/r25_judges.py · 2026-12-27).\n[복장] 네 그림과 영상 모두 등판 「소방 119」.\n[판단] 평가실은 한 칸 판보다 앞 장의 두 칸 판이 나중 것이다(한 칸 판은 평가관과 평가받는 사람이 같은 방에 있다).", fit="contain")
 @D.add
 def r_rooms(n, total):
     sl = _rooms(n, total)
@@ -683,7 +683,7 @@ def r_vid(n, total):      # 2026-12-27 사용자 요청: 「실기평가표 해�
     [e.update(py=(12 if "opening" in e.get("vsrc", "") else 88 if "cover-g" in e.get("vsrc", "") else 50)) for e in els if e.get("vsrc")]      # 머리 · 발이 잘리지 않게
     els += pic("g", 110 + 2 * (cw + g), 232 + ch + g, cw, ch, AP.t("firstin-s-view360-c.webp"), "드론 영상 화면", fit="cover")
     els += D.band("b", "사람이 뛰어들고, 차가 줄지어 서고, 드론이 돈다 — 움직임마다 보여 줄 것은 하나", 1)
-    return D.slide("r-vid", els, D.light_bg(n), T8 + " · ".join("%s = %s" % (b, a) for a, b in c) + " · 드론 영상 화면 = firstin-s-view360-c.webp.\n[쓰는 곳] 「실기평가표 해설」 1쪽(화염 속 지휘관) · 2쪽(표지 — 이 영상은 2쪽 화면을 찍은 뒤 지휘관 헬멧만 청록으로 맞춘 것) · 21쪽(출동 행렬 · 현장 도착) · 26쪽(방면 돌아보기) · 40쪽(드론 영상 화면).\n[지난 판] 표지 · 처음 판 firstin-cover.mp4 · 보강판 firstin-cover-c.mp4 · 글 자리 비움 firstin-cover-d.mp4 · 파란 헬멧 firstin-cover-f.mp4 · 화염 속 지휘관 mbrief/opening-icc-fire.mp4 · 표지 정지 그림 firstin-cover-b.jpg · 방면 돌아보기 firstin-v-orbit-d.mp4 — 파일은 그림 보관함에 그대로 있다.\n[화면] 이 장은 보기용이라 영상이 모두 반복된다. 소리 없음.")
+    return D.slide("r-vid", els, D.light_bg(n), T8 + " · ".join("%s = %s" % (b, a) for a, b in c) + " · 드론 영상 화면 = firstin-s-view360-c.webp.\n[쓰는 곳] 「실기평가표 해설」 1쪽(화염 속 지휘관) · 2쪽(표지 — 이 영상은 2쪽 화면을 찍은 뒤 지휘관 헬멧 색만 맞춘 것) · 21쪽(출동 행렬 · 현장 도착) · 26쪽(방면 돌아보기) · 40쪽(드론 영상 화면).\n[지난 판] 표지 · 처음 판 firstin-cover.mp4 · 보강판 firstin-cover-c.mp4 · 글 자리 비움 firstin-cover-d.mp4 · 처음 색 firstin-cover-f.mp4 · 화염 속 지휘관 mbrief/opening-icc-fire.mp4 · 표지 정지 그림 firstin-cover-b.jpg · 방면 돌아보기 firstin-v-orbit-d.mp4 — 파일은 그림 보관함에 그대로 있다.\n[화면] 이 장은 보기용이라 영상이 모두 반복된다. 소리 없음.")
 CARS8 = [("firstin-s-car-cargo.webp", "1톤 화물차"), ("firstin-s-car-boxt.webp", "탑차"), ("firstin-s-car-van.webp", "승합차"), ("firstin-s-car-suv.webp", "SUV"), ("firstin-s-car-taxi.webp", "택시"), ("firstin-s-car-sedan.webp", "승용차"), ("firstin-s-car-hatch.webp", "해치백 · 빨강"), ("firstin-s-car-kei.webp", "해치백 · 민트")]
 @D.add
 def r_drive(n, total):      # 2026-12-27 사용자 요청: "출동 달리는 길 디테일 살려주고 주변 주차 차량이 너무비슷해 트럭이랑 등등 다르게"
@@ -711,11 +711,11 @@ g8("r-lens", "확대 · 조명", "확대 그림 넷, 조명이 비춘 자리 다
 D.add(grid("r-move", "08 움직이는 조각", "저절로 움직이는 조각 열 — 불 · 연기 · 물 · 드론", [(a, b, dict(dark=any(q in a for q in ("water", "spot", "orbit", "debris")))) for a, b, _ in cells(AP.MOVE)], 5, "그림 위에 얹기만 하면 움직인다 — 한 장에 둘까지만 쓴다",
     org(AP.MOVE) + "\n[앞 판] firstin-s-flamea · smokea · sup1 · mon · orbit · orbit2 · orbit3.webp 는 고치기 전 판이라 화면에 싣지 않았다.\n[그림] 급수 호스 ① 원본 firstin-s-sup2.webp 는 나무 뒤로 지나가게 가운데를 지운 판이라, 지우지 않은 판을 따로 만들었다. 드론 영상 화면은 비어 있던 가운데 다리를 채웠다(tools/iso-ref/piecefix3.py).\n[판단] 「한 장에 둘까지」는 눈이 흩어지지 않게 하려는 내 의견이다.", fit="contain"))
 g8("r-new", "새 조각", "새로 들어온 여덟 — 지휘소 · 분류 · 방수 · 불길", AP.NEW, 4, "가장자리가 풀린 그림은 칸 없이 바탕에 바로 놓는다",
-   "[들어온 날] 2026-12-26 — 다수사상자 교안(미니어처)과 「실기평가표 해설」에서 새로 만든 것.\n[움직임] 방수조 확대 · 방 전체 불길 · 창문 불길 · 굵은 연기 기둥은 저절로 움직인다. 출동 차량 줄은 영상 firstin-v-follow-b.mp4 의 그림이다.\n[지난 판] 방수조 확대 firstin-s-lens-atk-b.webp(검은 용기) · -v.webp(파란 헬멧) · 출동 차량 줄 firstin-v-follow.jpg.\n[싣지 않은 것] 시민 다섯(iso/mci-civ-*.png)은 가로 82px 로 작아 키우면 흐리다. 저녁 장면의 -c2 판은 63 · 64장과 같은 장면의 색 보정 판이다.", fit="contain")
+   "[들어온 날] 2026-12-26 — 다수사상자 교안(미니어처)과 「실기평가표 해설」에서 새로 만든 것.\n[움직임] 방수조 확대 · 방 전체 불길 · 창문 불길 · 굵은 연기 기둥은 저절로 움직인다. 출동 차량 줄은 영상 firstin-v-follow-b.mp4 의 그림이다.\n[지난 판] 방수조 확대 firstin-s-lens-atk-b.webp(검은 용기) · -v.webp(테 둘린 옛 헬멧) · 출동 차량 줄 firstin-v-follow.jpg.\n[싣지 않은 것] 시민 다섯(iso/mci-civ-*.png)은 가로 82px 로 작아 키우면 흐리다. 저녁 장면의 -c2 판은 63 · 64장과 같은 장면의 색 보정 판이다.", fit="contain")
 g8("r-new2", "새 조각 ②", "새로 들어온 여덟 ② — 도착 · 현장 · 지휘관", AP.NEW2, 4, "도착하고, 돌아보고, 지시한다 — 도착 장면은 이 판에서 고른다",
-   "[들어온 날] 2026-12-26 — 「실기평가표 해설」과 다수사상자 교안(미니어처)에서 새로 만든 것.\n[영상] 차량 도착 · 방면 돌아보기는 영상 firstin-v-follow-arr-c.mp4 · firstin-v-orbit-g.mp4 의 그림이다.\n[지난 판] 건물 속 firstin-g-cutz2-n-h-c16h.jpg · 차량 도착 firstin-v-follow-arr.jpg · -b.jpg · 드론 한 바퀴 firstin-v-orbit.jpg · 부축 iso/s-aid-1.png · 들것 iso/s-carry-1.png(움직이는 판이 다음 장에 있다).\n[색 고침] 지휘관 뒷모습은 이 교안의 기준(16장)에 맞춘 청록 판이다 — 지난 판 firstin-s-cmdr-hd2-d.webp(파랑, 2026-12-28 바꿈).\n[함께 들어온 것] 진입 · 구조 걷기 12컷 띠(firstin-s-en12 · re12.webp).", fit="contain")
+   "[들어온 날] 2026-12-26 — 「실기평가표 해설」과 다수사상자 교안(미니어처)에서 새로 만든 것.\n[영상] 차량 도착 · 방면 돌아보기는 영상 firstin-v-follow-arr-c.mp4 · firstin-v-orbit-g.mp4 의 그림이다.\n[지난 판] 건물 속 firstin-g-cutz2-n-h-c16h.jpg · 차량 도착 firstin-v-follow-arr.jpg · -b.jpg · 드론 한 바퀴 firstin-v-orbit.jpg · 부축 iso/s-aid-1.png · 들것 iso/s-carry-1.png(움직이는 판이 다음 장에 있다).\n[함께 들어온 것] 진입 · 구조 걷기 12컷 띠(firstin-s-en12 · re12.webp).", fit="contain")
 g8("r-new3", "새 조각 ③", "새로 들어온 여덟 ③ — 저절로 움직이는 사람과 드론", AP.NEW3, 4, "움직이는 사람은 한 장에 한 팀만 — 눈이 그 동작을 따라간다",
-   "[들어온 날] 2026-12-27 — 「실기평가표 해설」에서 새로 만든 것.\n[움직임] 방수조만 멈춘 그림이고 나머지 일곱은 저절로 움직인다. 부축 · 들것은 걷기 띠(firstin-s-aid24-h · firstin-s-carry20.webp)를 제자리에서 걷게 만든 판이다 — 길을 따라 걷게 하려면 띠 원본에 걷기(walk · sheet 24 · 20)를 켠다.\n[그림] 구조대원은 공기용기의 밝은 자리가 뚫려 있던 것을 메운 판이다(tools/iso-ref/piecefix5.py).\n[판단] 「한 장에 한 팀만」은 눈이 흩어지지 않게 하려는 내 의견이다.\n[싣지 않은 것] 전기차 불(firstin-s-evfire.webp)은 가로등 자리를 세로로 비워 둔 판이라 그 장면에서만 맞는다.\n[지난 판] 지휘관 firstin-s-cmdr-act2-d.webp · firstin-s-cmdr-listen3.webp(파란 헬멧).", fit="contain")
+   "[들어온 날] 2026-12-27 — 「실기평가표 해설」에서 새로 만든 것.\n[움직임] 방수조만 멈춘 그림이고 나머지 일곱은 저절로 움직인다. 부축 · 들것은 걷기 띠(firstin-s-aid24-h · firstin-s-carry20.webp)를 제자리에서 걷게 만든 판이다 — 길을 따라 걷게 하려면 띠 원본에 걷기(walk · sheet 24 · 20)를 켠다.\n[그림] 구조대원은 공기용기의 밝은 자리가 뚫려 있던 것을 메운 판이다(tools/iso-ref/piecefix5.py).\n[판단] 「한 장에 한 팀만」은 눈이 흩어지지 않게 하려는 내 의견이다.\n[싣지 않은 것] 전기차 불(firstin-s-evfire.webp)은 가로등 자리를 세로로 비워 둔 판이라 그 장면에서만 맞는다.", fit="contain")
 g8("r-new4", "새 조각 ④", "새로 들어온 여덟 ④ — 저녁 배경 넷과 차 · 호스 넷", AP.NEW4, 4, "넓은 판은 오른쪽 끝이 흐려진다 — 글 상자는 그쪽에 둔다",
    "[들어온 날] 2026-12-27 — 「실기평가표 해설」(배경 넷 · 사다리차 · 펌프차 · 호스)과 다수사상자 교안(구급차)이 지금 쓰는 판.\n[그림] 배경 넷은 건물 앞이 보이게 당겨 자른 작은 판이다. 원본은 동네 전체가 보인다. 「골목 어둡게」는 왼쪽 골목 전기차를 어둡게 한 판으로, 전기차 조명을 따로 얹을 때 쓴다.\n[고친 것] 고가사다리차는 바구니 둘레의 나뭇잎 조각과 바퀴 밑 도로 조각을 지운 판이다(tools/iso-ref/piecefix7.py, 원본 firstin-s-aerial.png). 후착 펌프차는 네모나게 잘려 보이던 그림자 끝을 풀었다(원본 firstin-s-late-pump-d.png).\n[확인 필요] 구급차 새 판의 도색이 인천 현행 구급차와 같은지 확인하지 못했다.", fit="contain")
 g8("r-new5", "새 조각 ⑤", "새로 들어온 여덟 ⑤ — 교육 · 평가 장면 넷과 물건 · 건물 넷", AP.NEW5, 4, "단계는 사람으로 보여 준다 — 듣는 사람, 앉은 사람, 무전하는 사람",
@@ -754,20 +754,20 @@ def s_prompt(n, total):
 @D.add
 def s_dont(n, total):
     els = base(n, total, "하지 말 것", "이 다섯 가지가 보이면 그 그림은 다시 받는다")
-    els += pic("im", 110, 232, 560, 640, M + "c-cmdr.jpg", "실제 예 — 1번 그림의 지휘관은 파란 헬멧", fit="contain")
-    rows = [("헬멧", RED, "챙 달린 미국식 헬멧 · 공사장 안전모. <b>지휘관은 파랑이 아니라 청록</b>"),
+    els += pic("im", 110, 232, 560, 640, M + "c-cmdr.jpg", "실제 예 — 1번 그림의 챙 달린 안전모", fit="contain")
+    rows = [("헬멧", RED, "챙 달린 미국식 헬멧 · 공사장 안전모. <b>헬멧은 챙 없는 둥근 모양 — 지휘관은 파랑</b>"),
             ("차량", RED, "빨간 미국식 소방차 · 사선 무늬 · 글자 FIRE"),
             ("글자", RED, "119 말고 다른 글자 — 간판 · 이름표 · 번호판 글씨"),
             ("구도", RED, "왼쪽 40% 를 채운 그림, 컷마다 달라진 건물"),
             ("질감", RED, "실사 사진 느낌 · 굵은 외곽선 만화 — 한 세트에 섞지 않는다")]
     els += points("p", 720, 240, 1090, rows, gap=124, fs=28)
-    els += D.band("b", "받은 그림도 틀린다 — 1번의 파란 헬멧처럼, 넣기 전에 확대해서 본다", 1)
-    return D.slide("dont", els, D.light_bg(n), "[실제 예] 받은 7장 가운데 1번 그림의 지휘관 헬멧은 파랑, 3 · 5 · 6 · 7번은 청록이다. 표지에는 그대로 썼다(지휘관이 작다) — 고쳐 받으면 표지를 새 이름으로 바꾼다.\n[기준] 사진 레퍼런스 153 · 155장의 금지어.")
+    els += D.band("b", "받은 그림도 틀린다 — 1번의 챙 달린 안전모처럼, 넣기 전에 확대해서 본다", 1)
+    return D.slide("dont", els, D.light_bg(n), "[실제 예] 받은 7장 가운데 1번 그림의 지휘관은 공사장 안전모처럼 챙이 있고 형광 조각 · 목 가리개가 없다. 색은 파랑이 맞다(2026-12-28 사용자 결정 — 그전에는 청록을 기준으로 삼아 이 그림을 「색이 틀린 예」로 실었다).\n[기준] 사진 레퍼런스 153 · 155장의 금지어.")
 
 @D.add
 def s_check(n, total):
     els = base(n, total, "점검표", "넣기 전 여섯 가지 — 하나라도 아니면 넣지 않는다")
-    qs = ["차체가 주황인가 — 체크 띠 · 은색 셔터 · 119", "대원: 황갈색 방화복 + 형광연두 띠 + 검정 헬멧 + 공기통", "지휘관: 청록 헬멧 + 형광주황 띠 — 한 명(인수인계 컷만 두 명)",
+    qs = ["차체가 주황인가 — 체크 띠 · 은색 셔터 · 119", "대원: 황갈색 방화복 + 형광연두 띠 + 검정 헬멧 + 공기통", "지휘관: 파란 헬멧 + 형광주황 띠 — 한 명(인수인계 컷만 두 명)",
           "119 말고 읽히는 글자가 없는가", "왼쪽 40% 가 비어 있는가", "앞 컷과 건물 · 카메라 · 그림체가 같은가"]
     for i, q in enumerate(qs):
         x = 110 + (i % 2) * 865; y = 240 + (i // 2) * 208
@@ -819,7 +819,7 @@ def codex_md():
     L += ["", "## 점검(장마다)",
           "- 그림체가 기준 그림과 같은가(등각 · 점토 질감 · 하늘색 바탕 · 외곽선 없음)",
           "- 차량: 주황 차체 · 체크 띠 · 119 말고 글자 없음. 빨간 미국식 소방차가 아닌가. 구급차 · 지휘차 · 헬기 · 소방정은 기준 사진의 색을 따랐는가",
-          "- 인물: 챙 없는 둥근 헬멧, 지휘관 청록(파랑 아님) · 진압 검정 · 구조 빨강 · 구급 흰색. 방화복 황갈색, 띠는 지휘관 형광주황 · 대원 형광연두",
+          "- 인물: 챙 없는 둥근 헬멧, 지휘관 파랑(#2B7FC9 — 청록 아님) · 진압 검정 · 구조 빨강 · 구급 흰색. 방화복 황갈색, 띠는 지휘관 형광주황 · 대원 형광연두",
           "- 기동복: 주황 + 남색(칼라 · 어깨 · 옆판 · 소매 끝), 오른팔 태극기, 왼팔 소방 엠블럼. 이름표는 읽히지 않게",
           "- 드론: 기준 사진의 생김새(팔 · 다리 · 카메라 자리)를 따랐는가, 제조사 로고 · 글자 없음, 장면 컷에서는 창문 한 칸보다 작게",
           "- 구급: 구급차는 형광연두 + 흰색(주황 아님), 구급대원은 흰 헬멧 + 주황 · 남색 상의. 분류표 · 깔개에 글자 없음, 깔개 색 순서 빨강 · 노랑 · 초록 · 검정",
@@ -869,5 +869,7 @@ D.slide = slide
 
 if __name__ == "__main__":
     D.save(audience="교안 · 이미지 제작(본인 · 팀 참고)", folder="레퍼런스")
+    import json, sys; sys.path.insert(0, "tools/cmdr-blue"); import blue      # 지휘관 헬멧은 모두 파랑(2026-12-28 사용자 지시)
+    _p = "taestep/decks/%s.json" % D.id; _d = json.load(open(_p, encoding="utf-8")); blue.apply(_d["slides"], note=True); json.dump(_d, open(_p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     codex_md()
     codex_v2_md()
