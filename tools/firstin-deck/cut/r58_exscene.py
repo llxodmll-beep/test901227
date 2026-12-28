@@ -5,11 +5,14 @@ import cv2, numpy as np, sys, os
 M = 'taestep/media/firstin-'; NIGHT = np.float32([0x21, 0x11, 0x0B]); D = sys.argv[1] if len(sys.argv) > 1 else ''
 # 이름: (뽑은 장, 왼쪽 x, 위 y, 폭) — 1920×1080 화면 좌표, 높이 = 폭 × 1.08
 CROP = {'deploy': ('sc-deploy-6', 600, 262, 755), 'assign': ('sc-assign-1', 700, 170, 720), 'request': ('sc-request-2', 1060, 190, 590),
-        'safety': ('sc-safety-3', 570, 350, 640), 'radio': ('sc-radio-1', 590, 384, 644)}
+        'safety': ('sc-safety-3', 570, 350, 640), 'radio': ('sc-radio-1', 590, 384, 644),
+        'priority': ('sc-priority-3', 370, -90, 900), 'risk': ('sc-risk-5', 200, 200, 800)}      # 4회차(2026-12-28): 27쪽과 같은 창 그림이 34 · 42쪽에 되풀이되던 것. y 가 음수면 위를 비춰 늘린다(제목 뒤 어두운 자리)
 for k, (f, x, y, w) in CROP.items():
     p = os.path.join(D, f + '.png')
     if not D or not os.path.exists(p): continue
-    a = cv2.imread(p); q = a.shape[1] / 1920; h = w * 1.08; assert y + h <= 1080, k
+    a = cv2.imread(p); q = a.shape[1] / 1920; h = w * 1.08; t0 = max(0, -y)
+    if t0: a = cv2.copyMakeBorder(a, round(t0 * q), 0, 0, 0, cv2.BORDER_REFLECT); y = 0; h = min(h, 1080)
+    assert y + h <= 1080, k
     c = a[round(y * q):round((y + h) * q), round(x * q):round((x + w) * q)]
     cv2.imwrite(M + 'g-ex-%s.jpg' % k, cv2.resize(c, (2000, 2160), interpolation=cv2.INTER_CUBIC if c.shape[1] < 2000 else cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 86])
 for s, d in (('g-control3', 'g-control3-nt'), ('s-lens-ladder3', 's-lens-ladder3-nt')):

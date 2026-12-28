@@ -174,7 +174,7 @@ def draw(shot, k, T, S, img, x, y):
             D.o.append(S(X + 760, y + 18, 282, 42, 'rgba(232,89,12,.28)', '앞의 둘이 최우선', 27, '#FFC9A6', radius=21, anim='fade', delay=1.8, nogrow=1, step=3))
     if shot == 'priority':
         if k == 0: D.tops([('crew', '대원안전'), ('resc', '인명구조'), ('def', '재산보호'), ('burn', '사고안정화'), ('env', '환경보호')], on=(0, 1), gap=36, arrow=True, num=OR, fs=32)
-        if k == 1: D.chain(['자원이<br>모자랄 때', '무엇을 먼저 할지<br>이 순서로 정한다', '대원안전은<br>언제나 맨 앞'], on=(2,), c=OR, fs=32)
+        if k == 1: D.sides([('res', '자원이<br>모자랄 때'), (None, '무엇을 먼저 할지<br>이 순서로 정한다'), ('crew', '대원안전은<br>언제나 맨 앞')], on=(2,), c=OR, fs=33)
         if k == 2: D.loop(['대응', '우선순위대로 가는가', '어긋나면 조정'])
     if shot == 'deploy':
         if k == 0:
@@ -244,7 +244,8 @@ def draw(shot, k, T, S, img, x, y):
             e = D.tops([('say', '호출'), ('out', '응답'), ('do', '송신'), ('out', '복창')], on=(3,), c=OR, w=780, fs=34, num=OR, gap=36, arrow=True)
             D.txt(X + 806, Y + 4, 240, '복창이 있어야<br><b style="color:#FFFFFF">전달된 것</b>이다', 33, '#D5DEEE', e + .2, h=100)
         if k == 1:
-            D.box(X, Y, 514, 104, '불필요한 교신 <b style="color:#FFB0A6">✕</b> 막는다', 34, d=.35, anim='left'); D.box(X + 528, Y, 514, 104, '무전 불능 <b style="color:#8FC2FF">›</b> 조치를 정한다', 34, d=.7, anim='left')
+            D.sides([('say', '불필요한 교신은<br><b style="color:#FFB0A6">막는다</b>')], w=514, fs=36); D.sides([(None, '무전 불능 시<br><b style="color:#8FC2FF">조치를 정한다</b>')], x=X + 640, w=402, d=.7, fs=36)
+            D.bar(X + 528, y + 70, 120, 120, '#0E1730', .7, .45, anim='left', radius=10, shape='round'); D.pic('s-radio-b.webp', X + 562, y + 78, 52, 104, .85); D.cell(X + 604, y + 146, 36, 36, '✕', 26, RD, 1.15)
         if k == 2:
             D.bar(X + 226, y + 92, 580, 10, 'rgba(255,255,255,.22)', .3, .6); D.bar(X + 226, y + 162, 580, 10, 'rgba(232,89,12,.4)', .6, .5)
             D.txt(X, y + 74, 210, '일반 무전', 30, '#AEBBD2', .4); D.txt(X, y + 144, 230, '긴급 보고', 31, '#FFB98A', .7, wt=800)
