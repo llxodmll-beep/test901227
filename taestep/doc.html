@@ -623,7 +623,7 @@ function docView(d){
 let nextFq=null;
 function render(){
   if(!ready)return;const r=route(),m=$('#main');$('#nav').innerHTML=navHTML();
-  if(r.startsWith('d-')){const d=docOf(r.slice(2));if(!d){go('home');return}if(viewing.id!==d.id){seen(d.id);fnd.q=nextFq!==null?nextFq:ui.q.trim();fnd.i=0;fnd.jump=!!fnd.q;nextFq=null;cmp.on=false;ui.zoom=1}m.innerHTML=docView(d);if(viewing.id!==d.id||viewing.n<0)openVer(d,d.vers.length-1);else paintStage();return}
+  if(r.startsWith('d-')){const d=docOf(r.slice(2));if(!d){go('home');return}if(viewing.id!==d.id){seen(d.id);fnd.q=nextFq!==null?nextFq:ui.q.trim();fnd.i=0;fnd.jump=!!fnd.q;nextFq=null;cmp.on=false;ui.zoom=1}m.innerHTML=docView(d);foldIn();if(viewing.id!==d.id||viewing.n<0)openVer(d,d.vers.length-1);else paintStage();return}
   $('#snipBtn').hidden=true;cmp.on=false;
   if(r==='snips'){m.innerHTML=snipsView();return}
   if(r==='trash'){m.innerHTML=trashView();return}
@@ -631,8 +631,13 @@ function render(){
   if(ui.q.trim()||r==='find'){loadTexts();m.innerHTML=listView(S.docs,ui.q.trim()?'찾기':'찾기 · 걸러 보기','제목 · 메모 · 본문 글에서 찾고, 종류 · 연도 · 업무로 걸러 봅니다.');return}
   if(r.startsWith('box-')){const b=box(r.slice(4));if(!b){go('home');return}
     m.innerHTML=listView(S.docs.filter(d=>d.box===b.id),esc(b.name),{best:'잘 쓴 완성본. 다음 문서의 본보기로 씁니다.',wip:'지금 쓰는 문서. 단계와 기한을 문서 안에서 정합니다.',ref:'양식 · 지침 · 법령 발췌 · 상급기관 공문처럼 두고두고 보는 자료.',form:'빈 틀. 열어서 [이 양식으로 새 문서]를 누르면 「작성 중」에 새 문서가 생깁니다.',arc:'끝난 문서. 지우지 않고 여기에 둡니다.'}[b.id]||'직접 만든 문서함')+`<p class="row"><button class="x" data-act="boxren" data-id="${b.id}">문서함 이름 바꾸기</button>${b.sys?'':`<button class="x" data-act="boxdel" data-id="${b.id}">이 문서함 지우기 (비어 있을 때만)</button>`}</p>`;return}
-  m.innerHTML=homeView();
+  m.innerHTML=homeView();foldIn();
 }
+/* 본문 묶음 접기(menu.js 의 TSCards) — 첫 화면: 기한 · 고정 · 작성 중은 펼치고 베스트 · 최근 문서는 접음(그것뿐이면 펼침). 문서 화면 오른쪽: 판 이력 · 정보만 펼치고, 이어 둔 자료가 있으면 그것도 */
+function foldIn(){if(!window.TSCards)return;const L=[];
+  $$('#main .side>.card').forEach(el=>{const head=el.querySelector(':scope>h5');if(!head)return;const t=head.firstChild.textContent.trim();L.push({el,head,k:'doc/'+t,shut:/^(다시 쓰기|정리)/.test(t)||t==='관련 자료'&&!el.querySelector('.rel')})});
+  if(!L.length)$$('#main>section.card:not(.arrive)').forEach(el=>{const head=el.querySelector(':scope>h3');if(!head||/^hwp 문서/.test(head.textContent))return;L.push({el,head,k:'home/'+head.firstChild.textContent.trim(),shut:L.length>0&&/^(베스트|최근)/.test(head.textContent)})});
+  TSCards(L)}
 document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('.fdet'))ui.fo=e.target.open},true);
 let wideW=innerWidth>900;addEventListener('resize',()=>{if(ready&&wideW!==(wideW=innerWidth>900)&&!route().startsWith('d-'))render()});
 addEventListener('hashchange',()=>{SEL.clear();ui.pick=false;ui.lim=24;ui.due=false;if(!route().startsWith('d-')&&ui.q&&route()!=='find'){ui.q='';$('#q').value=''}render();scrollTo(0,0)});
@@ -662,7 +667,7 @@ document.addEventListener('click',async e=>{
       case 'cmp':if(d)cmpToggle(d);break;
       case 'lint':if(d)lintRun(d);break;
       case 'copyall':if(d){const n=viewing.id===d.id&&viewing.n>=0?viewing.n:d.vers.length-1;setSave('본문을 읽는 중…');try{const t=(await verText(d,n)).trim();if(!t)setSave('복사할 글이 없습니다(그림 · 스캔 문서)');else setSave(await copyText(t)?`본문을 복사했습니다 (${t.length.toLocaleString()}자) — 서식 없이 글만`:'복사하지 못했습니다')}catch(e){setSave('본문을 읽지 못했습니다')}}break;
-      case 'todue':{const c=document.getElementById('dueCard');if(c)c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}break;
+      case 'todue':{const c=document.getElementById('dueCard');if(c)TSCards.show(c).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}break;
       case 'hand':if(d)handoff(d);break;
       case 'print':if(cmp.on||['hwpx','txt','img'].includes(viewing.kind)){const ims=[...document.querySelectorAll('#hz img[loading]')];if(ims.length){setSave('그림을 불러오는 중…');ims.forEach(i=>i.removeAttribute('loading'));await Promise.race([Promise.all(ims.map(i=>i.complete?0:new Promise(z=>{i.onload=i.onerror=z}))),new Promise(z=>setTimeout(z,8000))]);setSave('')}print()}else setSave(viewing.kind==='pdf'?'PDF 는 [새 창으로 크게 보기]에서 인쇄하세요':'화면에 보이는 문서만 인쇄할 수 있습니다',true);break;
       case 'zoom':zoomSet(a.v);break;
