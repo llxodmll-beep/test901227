@@ -52,10 +52,31 @@
       <div class="pv-main"><div class="pv-cur"><div id="pvCur"></div></div><div class="pv-side"><div class="pv-label">다음 장</div><div id="pvNext"></div><div class="pv-label">발표 노트</div><div id="pvNotes"></div></div></div>
       <div class="pv-bar"><button id="pvPrev">◀ 이전</button><button id="pvNextBtn" class="pri">다음 ▶</button></div></div>`;
     let t0 = 0;
+    /* 노트 자동 이동: 줄 맨 앞의 '클릭 1' · '(클릭 1)' · '▶ [클릭 2~4]' · '클릭①' 을 지금 클릭 수와 맞춰 그 대목을 밝히고 위로 올린다.
+       '클릭 3번'은 횟수라 뺀다. 표시가 없는 노트는 맨 위에서 그대로 둔다. 같은 대목 안에서는 손으로 내린 자리를 건드리지 않는다. */
+    const num = v => /\d/.test(v) ? +v : v.charCodeAt(0) - 0x245F; // ① = 1
+    const CUE = /^\s*(?:[▶▷•·-]\s*)?[\[(【]?\s*클릭\s*(\d+|[①-⑳])(?:\s*[~∼–-]\s*(\d+|[①-⑳]))?(?![\d~]|\s*번)/, HEAD = /^\s*(?:$|[▶▷\[])/;
+    let nCur = -1, nHit = null, cues = [];
+    const toHit = behavior => { const box = $('pvNotes'); box.scrollTo({ top: nHit ? nHit.el.offsetTop - box.offsetTop - 10 : 0, behavior }); };
+    const notesTo = (cur, step) => {
+      const box = $('pvNotes');
+      if (cur !== nCur) {
+        nCur = cur; nHit = null; cues = []; box.textContent = ''; box.scrollTop = 0; let blk = null;
+        (S[cur].notes || '(노트 없음)').split('\n').forEach(l => {
+          const m = CUE.exec(l); if (m || HEAD.test(l) || !blk) { blk = document.createElement('div'); blk.className = 'pv-n'; box.appendChild(blk); if (m) cues.push({ at: num(m[1]), el: blk }); } else blk.append('\n');
+          blk.append(l || '\u00a0');
+        });
+      }
+      const hit = step ? cues.filter(c => c.at <= step).reduce((a, c) => !a || c.at > a.at ? c : a, null) : null; if (hit === nHit) return;
+      if (nHit) nHit.el.classList.remove('on'); nHit = hit;
+      if (hit) hit.el.classList.add('on');
+      toHit('smooth');
+    };
+    const reHit = () => { if (nHit) toHit('auto'); }; addEventListener('resize', reHit); if (document.fonts) { document.fonts.ready.then(reHit); document.fonts.addEventListener('loadingdone', reHit); } // 글꼴이 늦게 들어오거나 창 크기가 바뀌면 줄이 달라진다
     const draw = (cur, step) => {
       TS.thumb(deck, S[cur], cur, N, $('pvCur'));
       if (cur + 1 < N) TS.thumb(deck, S[cur + 1], cur + 1, N, $('pvNext')); else $('pvNext').innerHTML = '<div class="pv-end">마지막 장입니다</div>';
-      $('pvNotes').textContent = S[cur].notes || '(노트 없음)'; $('pvPage').textContent = `${NO(cur)} / ${NT}` + (step ? ` · ${step}번째 클릭` : '');
+      notesTo(cur, step); $('pvPage').textContent = `${NO(cur)} / ${NT}` + (step ? ` · ${step}번째 클릭` : '');
     };
     draw(0, 0);
     if (ch) { ch.onmessage = e => { const m = e.data || {}; if (m.type === 'state') { if (!t0 && (m.cur || m.step)) t0 = Date.now(); draw(m.cur, m.step); } }; ch.postMessage({ type: 'hello' }); }
