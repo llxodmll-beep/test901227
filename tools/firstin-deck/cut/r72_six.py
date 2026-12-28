@@ -27,8 +27,8 @@ J = {
  'two': dict(j=('41_5.jpg', 640, 190, 260)), 'carry': dict(j=('g-ex-safety.jpg', 150 * 1.92, 515 * 1.92, 260 * 1.92)),
  'pcmdr': dict(j=(P + 'cmdr-c-u', 850, 400, 1.75, -.85)), 'pcrew': dict(j=(P + 'crew-c', 850, 400, 1.75, -.85), i=(P + 'crew-c', 850, 420, 2.2, -1.28), k=(P + 'crew-c', 850, 400, 1.5, -.62)), 'presc': dict(j=(P + 'rescue-c', 850, 400, 1.75, -.85)),
  'lad': dict(k=('43_2.jpg', 960, 560, 190)), 'rit': dict(k=('RIT', 0, 0, 0)),
- 'stop': dict(m=(I % 24, 1040, 560, .6, .18)), 'dead': dict(m=(I % 15, 1300, 350, .72, .14)),
- 'give': dict(w=('iso/i50-hand-c', 960, 420, 1.0, -.1)), 'mon': dict(i=('46_1.jpg', 700, 655, 330)),      # 49쪽(무전기)
+ 'stop': dict(m=(I % 24, 1040, 560, .6, .18)), 'dead': dict(m=(I % 15, 1300, 350, .72, .14), w=(I % 15, 1300, 350, .92, .02)),
+ 'pass': dict(w=('iso/i50-hand-d', 960, 420, 1.0, -.1)), 'mon': dict(i=('46_1.jpg', 700, 655, 330)),      # 49쪽(무전기)
  'exam': dict(k=('g-evalroom3-nt-k.webp', 560, 600, 520)), 'ask': dict(k=('g-evalroom3-nt-k.webp', 560, 600, 520)), 'judge': dict(k=('g-evalroom3-nt-k.webp', 1330, 640, 520)),
 }
 
@@ -61,7 +61,7 @@ def one(n, f):
         x, y = round(W / 2 - cx), H - c.height - round(H * q[4])
         sh = Image.new('L', (W, H)); sh.paste(c.getchannel('A'), (x + 6, y + 14)); sh = sh.filter(ImageFilter.GaussianBlur(16)).point(lambda p: int(p * .5)); z = Image.new('RGBA', (W, H), (6, 10, 24, 0)); z.putalpha(sh); a.alpha_composite(z); z = Image.new('RGBA', (W, H)); z.paste(c, (x, y)); a.alpha_composite(z)
         if n == 'dead':
-            r = 118; g = Image.new('RGBA', (W * 2, H * 2)); d = ImageDraw.Draw(g); u, v = round(W * .7) * 2, round(H * .66) * 2; d.ellipse((u - r * 2, v - r * 2, u + r * 2, v + r * 2), fill=(217, 52, 43, 255), outline=(255, 255, 255, 255), width=14)
+            r = 118; g = Image.new('RGBA', (W * 2, H * 2)); d = ImageDraw.Draw(g); u, v = (W // 2 + 200) * 2, round(H * .66) * 2; d.ellipse((u - r * 2, v - r * 2, u + r * 2, v + r * 2), fill=(217, 52, 43, 255), outline=(255, 255, 255, 255), width=14)
             for sx in (-1, 1): d.line((u - 86, v - 86 * sx, u + 86, v + 86 * sx), fill=(255, 255, 255, 255), width=44)
             a.alpha_composite(g.resize((W, H), Image.LANCZOS))
     return ImageEnhance.Color(a.convert('RGB')).enhance(1.08)
