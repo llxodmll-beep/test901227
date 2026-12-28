@@ -69,8 +69,8 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',go);else 
 (function(){let v=null;const K='taestep:snap',H=document.documentElement;try{v=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K)}catch(e){}
 if(!v||location.hash!=='#slides'||v.w!==innerWidth||Math.abs(v.h-innerHeight)>120||Date.now()-v.at>36e5)return;
 const o=document.createElement('div');o.id='hmSnap';o.setAttribute('aria-hidden','true');o.inert=true;o.style.cssText='position:fixed;inset:0;z-index:900;overflow:hidden;pointer-events:none;background:'+v.bg;o.innerHTML=v.html;v.cls.forEach(c=>H.classList.add(c));document.body.appendChild(o);
-const put=()=>{v.sc.forEach(([i,t,l])=>{const e=i<0?o:o.querySelectorAll('*')[i];if(e){e.scrollTop=t;e.scrollLeft=l}});const c=o.querySelector('#decks .deck'),m=o.querySelector('.hm-main');if(c&&v.top!=null&&v.y){const d=c.getBoundingClientRect().top-v.top;if(Math.abs(d)>.5)(v.sc.some(x=>x[0]<0)?o:m).scrollTop+=d}};put();
-document.fonts.ready.then(put);
+const sc=v.sc.map(([i,t,l])=>[i<0?o:o.querySelectorAll('*')[i],t,l]);let first=1;const put=()=>{if(first)sc.forEach(([e,t,l])=>{if(e){e.scrollTop=t;e.scrollLeft=l}});first=0;const c=[...o.querySelectorAll('#decks .deck')].find(d=>d.dataset.id===v.id),m=o.querySelector('.hm-main');if(c&&v.top!=null&&v.y){const d=c.getBoundingClientRect().top-v.top;if(Math.abs(d)>.5)(v.sc.some(x=>x[0]<0)?o:m).scrollTop+=d}};put();
+const hold=()=>{if(!o.isConnected)return;put();requestAnimationFrame(hold)};requestAnimationFrame(hold); /* 글꼴이 들어와 줄이 바뀌어도 같은 자리 */
 const off=()=>{o.remove();window.TSSnap=null};window.TSSnap={el:o,off};addEventListener('hashchange',off,{once:true});setTimeout(off,6000)})();
 </script><i id="hmParsed" hidden></i>
 <script src="ts/icons.js"></script><script src="ts/engine.js"></script><script src="ts/store.js"></script><script src="ts/access.js"></script><script src="ts/export.js"></script><script src="ts/home.js"></script><script src="ts/menu.js" data-cur="deck"></script>
