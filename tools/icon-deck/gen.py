@@ -3,6 +3,8 @@
 # 쓰는 법: python3 tools/icon-deck/gen.py → taestep/decks/<ID>.json · decks/index.json · media/index.json
 # 그림: taestep/media/ref-icon/icon-NN.jpg(한 장에서 잘라 냄) · sheet.jpg(원본 전체)
 # 주의: 웹 편집기에서 고친 뒤에는 이 생성기로 덮어쓰지 말 것.
+import sys
+if "--force" not in sys.argv: sys.exit("멈춤: 돌리면 교안에서 따로 고친 내용이 모두 사라집니다(2026-12-28 실제로 일어남). 꼭 돌려야 하면 --force")
 import json, os, datetime
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
