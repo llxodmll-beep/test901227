@@ -1104,7 +1104,7 @@ STAGE = {'strategy': [
     (2, [('sideA-ia', 'A 도로 쪽', _O), ('sideB-ia', 'B 왼쪽', _B), ('sideC-ia', 'C 뒷면', _P), ('sideD-ia', 'D 오른쪽', _T)], '모든 출동대가 같은 이름으로', None),
     (3, [('pin-ka', '고정', _O), ('run-ka', '이동', None), ('go-ka', '전진(임무병행)', None)], '3~4분 안에 해결 안 되면 고정', None)],
  'priority': [((2, 3), [('crew-ha', '대원안전', _O), ('resc-ia', '인명구조', _O), ('def-ja', '재산보호', None), ('burn-ja', '사고안정화', None), ('env-ja', '환경보호', None)], '', _O), None, None],
- 'deploy': [(2, [('cut-ia', '발화층 · 직상층 먼저', _T), ('door-ia', '위험구역', None), ('near-ia', '직전대기', None), ('stage-ia', '자원대기소', None)], '', None), None, None],
+ 'deploy': [(2, [('cut-ia', '발화층 · 직상층 먼저', _T), ('door-ib', '위험구역', None), ('near-ia', '직전대기', None), ('stage-ia', '자원대기소', None)], '', None), None, None],
  'assign': [((2, 3), [('resc-ia', '생명보호', None), ('def-ia', '외부확대방지', None), ('go-ja', '내부확대방지', None), ('act-ja', '화재진압', None), ('burn-ja', '점검 · 조사', None)], '', 'RECEO'),
     (2, [('fire-ia', '목표', None), ('face-ia', '위치', None), ('act-ia', '수행 임무', None), ('lead-ia', '단위지휘관', None)], '', _B), None],
  'risk': [((2, 3), [('ball-ia', '내부 › 급격한 연소 확대', _R), ('crack-ia', '내부 › 붕괴 징후', _R), ('fall-ja', '외부 › 낙하물', _B), ('pole2-ja', '외부 › 전기', _B), ('gas2-ja', '외부 › 가스', _B)], '', None), None, None],
@@ -2409,6 +2409,7 @@ for _s in deck['slides']:
             elif _s['id'] == 'flow' and _e['w'] > 1000: _e.update(src='media/firstin-g-meet-a.webp', x=0, y=0, w=1920, h=1080, fx=[dict(_f, x=round((_f['x'] * 21.28 - 205) / 19.2, 1), y=round((_f['y'] * 10.88 - 4) / 10.8, 1)) for _f in _e.get('fx', []) if _f['t'] == 'smoke'] + [_bk(44.5, 66, 8), _bk(53.8, 52, 8, .31)])
             elif _s['id'] == 'flow': _e.update(src='media/firstin-g-meet-th-a.webp', px=50, py=50, zoom=1)
         if _s['id'] == 'ex-handover' and 's-dx-pair-s' in _q: _e['src'] = 'media/firstin-s-dx-pair-sb.webp'
+        if _s['id'] == 'ex-deploy' and _q.endswith(('dx-door-ta.webp', 'dx-near-ta.webp')): _e['src'] = _q.replace('-ta.webp', '-tb.webp')      # ① · ② 표시를 넣은 판(cut/r72_zonepin.py, 8회차)
 # 급수 수관은 밝은 조명 판보다 위에(2026-12-28 사용자 지적 「48쪽 수관이 끊어져 보인다」): 조명 판에 든 펌프차 그림이 수관 끝(흡수구 이음쇠)을 덮고 있었다. 수관 그림은 대원 · 나무 뒤로 지나가게 이미 파여 있다
 for _s in deck['slides']:
     _e, _i = _s['els'], 0
