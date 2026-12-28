@@ -14,7 +14,7 @@
  "footer": "단계별 지휘절차 (중급) — 인천소방학교 지휘역량강화센터",
  "folder": "I.C.T.C 교육안",
  "created": "2026-12-10T00:00:00.000Z",
- "modified": "2026-12-25T01:32:47.000Z",
+ "modified": "2026-12-28T00:53:44.000Z",
  "bg": {
   "src": "media/tongje-base.jpg",
   "motion": "none",
@@ -1745,7 +1745,7 @@
     {
      "id": "walk1",
      "type": "image",
-     "src": "media/iso/fig-cmdr.png",
+     "src": "media/iso/fig-cmdr-u.png",
      "x": 409,
      "y": 385,
      "w": 75,
@@ -1766,7 +1766,7 @@
     {
      "id": "walk2",
      "type": "image",
-     "src": "media/iso/fig-cmdr.png",
+     "src": "media/iso/fig-cmdr-u.png",
      "x": 831,
      "y": 315,
      "w": 75,
@@ -1787,7 +1787,7 @@
     {
      "id": "walk3",
      "type": "image",
-     "src": "media/iso/fig-cmdr.png",
+     "src": "media/iso/fig-cmdr-u.png",
      "x": 1253,
      "y": 245,
      "w": 75,
@@ -1808,7 +1808,7 @@
     {
      "id": "walk4",
      "type": "image",
-     "src": "media/iso/fig-cmdr.png",
+     "src": "media/iso/fig-cmdr-u.png",
      "x": 1675,
      "y": 175,
      "w": 75,
