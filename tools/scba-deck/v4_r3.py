@@ -748,7 +748,37 @@ def p28(s):
     s['els'][:0] = back; s['els'] += top
     note(s, 28, '다섯 문제를 한꺼번에 늘어놓던 것을 한 문제씩 크게 띄우고, 정답이 나오면 아래 다섯 칸에 O · X 로 쌓이게 바꿈. 풀이와 근거는 그 문제를 풀 때 위 큰 칸에 나오고 다음 문제로 넘어가면 사라짐(다시 보려면 이전). 문구 · 근거 · 정답 · 클릭 10번 그대로')
 
-FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11, 12: p12, 13: p13, 14: p14, 15: p15, 16: p16, 17: p17, 18: p18, 19: p19, 20: p20, 21: p21, 22: p22, 23: p23, 24: p24, 25: p25, 26: p26, 27: p27, 28: p28}
+def p29(s):
+    # 사진을 가리던 꼬리표를 사진 아래 판정 칸 넷으로 내리고, 사진에는 가 · 나 · 다 · 라 고리만. 고리가 어긋나지 않게 사진 움직임은 뺌
+    drop(s, 'r3-29*', 's0748-l', 's0750-l', 's0754-l', 'q2tag*')
+    for e in s['els']: e.pop('ao', None)
+    LW = 640; Y1 = 344; Y2 = 638; H = 277
+    back = [R('r3-29b1', 128, Y1, LW, H, '#212225', anim='fade', delay=0.1), R('r3-29b2', 128, Y2, LW, H, '#212225', anim='fade', delay=0.18),
+            R('r3-29e1', 128, Y1, 6, H, AMB, step=1, anim='fade', dur=0.35, exit=2, exitAnim='fade'), R('r3-29e2', 128, Y2, 6, H, AMB, step=2, anim='fade', dur=0.35)]
+    el(s, 's0749').update(x=128, y=216, w=LW, h=108, fs=32, lh=1.45, weight=600, color='#D6D2C9', valign='middle', anim='fade', html='활동지 1번은 떠올린 건물마다 답이 다릅니다<br>→ <b>두세 명</b>만 발표')
+    for y, st, n, h, t in ((Y1, 1, 's0751', 's0752', 's0753'), (Y2, 2, 's0755', 's0756', 's0757')):
+        el(s, n).update(x=156, y=y + 22, w=70, h=100, fs=92, lh=1.05, font=NUM, weight=400, color='#8B877F', align='left', anim='rise', dur=0.45, step=st)
+        el(s, h).update(x=236, y=y + 26, w=516, h=112, fs=40, lh=1.35, weight=800, color=HEAD, anim='rise', dur=0.45, delay=0.08, step=st)
+        el(s, t).update(x=236, y=y + 152, w=516, h=104, fs=30, lh=1.55, weight=500, color='#D6D2C9', anim='rise', dur=0.45, delay=0.2, step=st)
+    el(s, 's0752')['html'] = '떠올린 건물은 대상인가?<br>몇 개를 어디에?'
+    el(s, 's0756')['html'] = '사진 속 보관함 —<br>점검표 20-E 4항목 판정'
+    im = el(s, 'q2img'); im.update(x=792, y=216, w=1000, h=563, radius=0, anim='wipe', dur=0.7, step=2)
+    for k in ('kb', 'kbSpeed', 'kbAmt'): im.pop(k, None)
+    top = []; W = 241; CY = 795
+    C = (1392, 666), (1722, 362), (1352, 419), (1532, 452)
+    for k, (g, lab, v, c) in enumerate((('가', '반출', '불량', WARN), ('나', '표지', '불량', WARN), ('다', '손상', '양호', '#AFC98A'), ('라', '개수', '불량', WARN))):
+        x = 792 + k * 253; d = 0.15 + k * 0.25; cx, cy = C[k]
+        back.append(R(f'r3-29c{k}', x, CY, W, 120, '#2D2D30', step=2, anim='fade', delay=0.3 + k * 0.08))
+        back.append(R(f'r3-29t{k}', x, CY, W, 5, c, step=3, anim='wipe', dur=0.35, delay=d))
+        el(s, f'q2ring{k}').update(x=cx - 28, y=cy - 28, w=56, h=56, fill='#17181A', stroke=c, sw=5, anim='pop', step=3, delay=d)
+        top += [T(f'r3-29g{k}', cx - 28, cy - 21, 56, 42, g, 28, HEAD, 700, lh=1.5, align='center', step=3, anim='fade', dur=0.3, delay=d + 0.1, rd=0),
+                T(f'r3-29m{k}', x + 18, CY + 18, 40, 40, g, 28, '#B9B4AA', 700, lh=1.4, step=2, anim='fade', delay=0.4 + k * 0.08, rd=0),
+                T(f'r3-29l{k}', x + 58, CY + 18, 150, 40, lab, 28, '#D6D2C9', 600, lh=1.4, step=2, anim='fade', delay=0.4 + k * 0.08, rk=80 + k * 2)]
+        el(s, f'q2chip{k}').update(x=x + 58, y=CY + 56, w=170, h=58, html=v, fs=42, lh=1.3, weight=800, color=c, align='left', anim='rise', dur=0.4, delay=d + 0.05, step=3, rk=81 + k * 2)
+    s['els'][:0] = back; s['els'] += top
+    note(s, 29, '판정 꼬리표가 사진 속 용기 · 상자 · 보관함을 가리던 것을 사진 아래 칸 넷(가 반출 · 나 표지 · 다 손상 · 라 개수)으로 내리고, 사진에는 같은 글자의 고리만 남김. 두 번째 클릭에 항목 이름이 먼저 보이고 세 번째 클릭에 판정이 차례로 열림. 고리가 어긋나지 않게 사진이 천천히 커지던 움직임은 뺌. 문구 · 근거 · 클릭 3번 그대로')
+
+FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11, 12: p12, 13: p13, 14: p14, 15: p15, 16: p16, 17: p17, 18: p18, 19: p19, 20: p20, 21: p21, 22: p22, 23: p23, 24: p24, 25: p25, 26: p26, 27: p27, 28: p28, 29: p29}
 def main():
     d = json.load(open(V4, encoding='utf-8'))
     for a in sys.argv[1:]:
