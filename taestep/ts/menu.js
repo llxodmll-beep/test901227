@@ -63,7 +63,7 @@ html.field .tsm-side{display:none}@media print{.tsm-side{display:none!important}
   /* 각 화면 안쪽 메뉴(교안 목록 왼쪽 · 드론 왼쪽 · 문서함 · 센터 탭)를 전체 메뉴 판과 같은 형식으로:
      묶음 제목 · 둥근 표시 · 지금 있는 곳 = 흰 바탕 + 주황 표시. 화면마다 따로 두지 않고 여기 한 곳에서 맞춘다. */
   const inCss = `html body.home .hm-nav h6,html nav.side .grp{margin:0;padding:16px 10px 6px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#9A9A9A}
-html body.home .hm-nav .hm-row>svg:first-child{box-sizing:content-box;flex:none;width:14px;height:14px;padding:5px;border:1px solid rgba(221,221,219,.3);border-radius:50%;color:#C2C2C2}
+html body.home .hm-nav .hm-row>svg:first-child{box-sizing:content-box;flex:none;width:14px;height:14px;padding:5px;border:1px solid transparent;border-radius:50%;color:#B4B4B2}
 html body.home .hm-row small,html nav.side a .n{font-variant-numeric:tabular-nums}
 html body.home .hm-row.on,html body.home .chip.hm-row.on,html body.home .hm-row.on:hover{background:#F8F8F6;color:#121314;box-shadow:none;font-weight:700}
 html body.home .hm-row.on small,html body.home .hm-row.on .hm-ren,html body.home .hm-row.on .lk{color:#3A3A3A}
