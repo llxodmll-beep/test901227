@@ -822,7 +822,26 @@ def p30(s):
     s['els'][:0] = back; s['els'] += top + pic_
     note(s, 30, '가지 그림을 숫자마다 뜻이 보이는 작은 그림으로 바꿈 — 7 · 5는 층(맨 아래 한 칸은 지하층), 100은 좌석 점 100개, 2는 층마다 용기 둘, 30은 15분 칸 두 개, 55 · 270은 300 bar 용기에 찬 높이, 200은 나가는 문. 그림은 설명용. 숫자 · 문구 · 근거 · 클릭 3번 그대로')
 
-FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11, 12: p12, 13: p13, 14: p14, 15: p15, 16: p16, 17: p17, 18: p18, 19: p19, 20: p20, 21: p21, 22: p22, 23: p23, 24: p24, 25: p25, 26: p26, 27: p27, 28: p28, 29: p29, 30: p30}
+def p31(s):
+    # 마무리: 질문을 크게, 짝에게 말할 문장은 칸으로, 확인 네 가지는 줄 칸으로. 글은 그림의 어두운 왼쪽(x 1010 까지)만
+    drop(s, 'r3-31*'); W = 880
+    el(s, 's0763').update(y=136, fs=28, h=44, color='#D6D2C9', anim='fade')
+    el(s, 's0764').update(y=184, w=900, h=236, fs=92, lh=1.24, anim='mask', delay=0.05, dur=0.6)
+    back = [R('r3-31b', 128, 440, W, 148, '#212225', anim='wipe', dur=0.45, delay=0.35), R('r3-31e', 128, 440, 6, 148, AMB, anim='fade', dur=0.3, delay=0.3)]
+    el(s, 's0765').update(x=160, y=454, w=W - 44, h=120, fs=34, lh=1.7, weight=600, color=HEAD, anim='rise', dur=0.45, delay=0.4,
+        html='짝에게 점검할 장소와 항목을 하나씩 말해 보세요.<br><span style="font-size:30px;font-weight:500;color:#D6D2C9">예시\u3000“내일 로비 보관함 앞의 장애물을 확인하겠습니다.”</span>')
+    for k, i in enumerate(('s0766', 's0767', 's0768', 's0769')):
+        y = 612 + k * 84; d = 0.6
+        back += [R(f'r3-31r{k}', 128, y, W, 76, '#212225', anim='wipe', dur=0.45, delay=d), R(f'r3-31c{k}', 128, y, 72, 76, '#2D2D30', anim='fade', dur=0.35, delay=d)]
+        e = el(s, i); e['html'] = e['html'].replace('<b>✓</b>', '✓')
+        e.update(x=148, y=y + 12, w=W - 30, h=52, fs=34, lh=1.5, weight=700, color='#ECE9E2', anim='rise', dur=0.4, delay=d + 0.12)
+    # 나오는 차례 = 목록 차례(순서마다 조금씩 늦게 시작): 제목 → 말할 문장 → 확인 네 줄
+    by = {e['id']: e for e in s['els'] + back}
+    order = ['s0763', 's0764', 'r3-31b', 'r3-31e', 's0765'] + [i for k, t in enumerate(('s0766', 's0767', 's0768', 's0769')) for i in (f'r3-31r{k}', f'r3-31c{k}', t)]
+    s['els'] = [by[i] for i in order] + [e for e in s['els'] if e['id'] not in order]
+    note(s, 31, '질문 글자를 키우고, 짝에게 말할 문장은 주황 선 칸으로, 확인 네 가지는 줄 칸으로 하나씩 이어 나옴(클릭 없음). 그림 · 구도 · 문구 · 근거 그대로')
+
+FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11, 12: p12, 13: p13, 14: p14, 15: p15, 16: p16, 17: p17, 18: p18, 19: p19, 20: p20, 21: p21, 22: p22, 23: p23, 24: p24, 25: p25, 26: p26, 27: p27, 28: p28, 29: p29, 30: p30, 31: p31}
 def main():
     d = json.load(open(V4, encoding='utf-8'))
     for a in sys.argv[1:]:
