@@ -136,7 +136,35 @@ def p4(s):
     for j, i in enumerate(('s4-gk', 's4-g', 's4-g2')): el(s, i)['rk'] = 60 + j
     note(s, 4, '막대 아래 네 줄(표 모양)을 없애고 비율 그대로의 큰 막대 하나로 — 실습 구간은 6분 칸 14개 + 여유 4분이 왼쪽부터 차례로 채워짐. 설명은 해당 구간에 바로 붙임(안내 · 정리는 위, 이론 · 실습은 아래). 문구 · 수치 · 클릭 4번 그대로')
 
-FN = {1: p1, 2: p2, 3: p3, 4: p4}
+def p5(s):
+    # 빈 회색 블록 위에 떠 있던 글 → 글을 품은 계단 세 단. 호박색 선이 단을 따라 올라가고, 결론은 아래 판에
+    drop(s, 'r3-5*')
+    for e in s['els']: e.pop('ao', None)
+    X = [128, 684, 1240]; W = 552; TOP = [460, 370, 280]; BOT = 800
+    F = lambda n, t: f'<span style="font-family:var(--font);font-size:{n}px;font-weight:700;letter-spacing:-0.02em">{t}</span>'
+    for k in range(3):
+        x, y, st = X[k], TOP[k], k + 1
+        b = el(s, f's5-b{k}'); s['els'].remove(b)
+        b.update(x=x, y=y, w=W, h=BOT - y, html='', fill=['#212225', '#292A2D', '#323337'][k], anim='wipe', dur=0.6, delay=0)
+        i = next(j for j, e in enumerate(s['els']) if e['id'] == f's5-n{k}')
+        add = [b, R(f'r3-5t{k}', x, y, W + (4 if k < 2 else 0), 4, AMB, step=st, dur=0.7, delay=0.3 if k else 0.2), R(f'r3-5l{k}', x + 32, 726, W - 64, 1, step=st, dur=0.5, delay=0.7),
+               T(f'r3-5c{k}', x + 32, 740, W - 64, 40, ['화재예방법 제24조 제5항', '화재예방법 제37조 제1항', '같은 법 시행규칙 제36조'][k], 24, SUB, 500, lh=1.5, step=st, delay=0.8, dur=0.6)]
+        if k: add.append(R(f'r3-5r{k}', x, y, 4, 94, AMB, step=st, anim='fade', dur=0.3, delay=0.15))
+        s['els'][i:i] = add
+        el(s, f's5-n{k}').update(x=x + 32, y=y + 24, w=100, h=60, html=str(k + 1), font=NUM, fs=56, weight=400, lh=1, color=SUB, anim='rise', dur=0.6, delay=0.35)
+        el(s, f's5-h{k}').update(x=x + 32, y=y + 88, w=W - 48, h=58, anim='rise', dur=0.6, delay=0.45, color=HEAD)
+        el(s, f's5-d{k}').update(x=x + 32, y=y + 148, w=W - 48, h=90, anim='rise', dur=0.6, delay=0.55)
+    el(s, 's5-d1').update(y=544, h=170, html=f'근무자에게<br><span style="font-size:46px;font-weight:800;color:{HEAD}">소화 · 통보 · 피난</span><br>훈련과 교육', rdh='근무자에게 소화 · 통보 · 피난 훈련과 교육')
+    el(s, 's5-h2').update(y=366, h=150, fs=150, font=NUM, weight=400, lh=1, ls=0, html=F(40, '연&nbsp;') + cnt(1) + F(40, '&nbsp;회 이상 실시'), count='odo', rdh='연 1회 이상 실시')
+    el(s, 's5-d2').update(y=540, h=150, fs=150, font=NUM, weight=400, lh=1, ls=0, color=INK, html=F(30, '결과 기록부&nbsp;') + cnt(2) + F(30, '&nbsp;년 보관'), count='odo', rdh='결과 기록부 2년 보관')
+    i = next(j for j, e in enumerate(s['els']) if e['id'] == 's5-ck')
+    s['els'][i:i] = [R('r3-5p', 128, 844, 1664, 112, '#212225', step=3, dur=0.8, delay=1.0), R('r3-5pb', 128, 844, 4, 112, AMB, step=3, anim='fade', dur=0.4, delay=1.0)]
+    el(s, 's5-ck').update(x=160, y=880, w=100, h=40, lh=1.5, anim='rise', dur=0.6, delay=1.3)
+    el(s, 's5-c').update(x=270, y=862, w=1480, h=78, fs=50, color=HEAD, delay=1.4)
+    el(s, 's5-ck')['rk'] = 1; el(s, 's5-c')['rk'] = 2        # 휴대폰 세로 읽기 글에서 결론은 맨 뒤
+    note(s, 5, '빈 블록 위에 떠 있던 글을 계단 안에 담음 — 클릭마다 한 단씩 깔리고 호박색 선이 단을 따라 올라감. 「소화 · 통보 · 피난」 크게, 「1회 · 2년」 큰 숫자(굴러서 멈춤), 결론은 아래 판에. 문구 · 근거 조문 · 클릭 3번 그대로')
+
+FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5}
 def main():
     d = json.load(open(V4, encoding='utf-8'))
     for a in sys.argv[1:]:
