@@ -518,7 +518,34 @@ def p19(s):
     chap(s, 19, 4, ['6레인', '차례당 6분', '이상 시 즉시 중지'], X=(128, 286, 516), W=284)      # 오른쪽 아래 공기호흡기(x 840~)에 닿지 않게 800 안쪽
     note(s, 19, '6 · 10 · 14장과 같은 부 표지 틀(chap) — 큰 번호 4 / 4 · 네 토막이 다 찬 진행 줄 · 실습 약속 세 칸. 문구 · 배경 그대로, 클릭 없음')
 
-FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11, 12: p12, 13: p13, 14: p14, 15: p15, 16: p16, 17: p17, 18: p18, 19: p19}
+def p20(s):
+    # 레인 장면(사용자가 마음에 들어 한 장)은 색 · 움직임 그대로 1.16배로 키우고, 둘레 글만 칸으로 정리
+    drop(s, 'r3-20*', 's20-r0', 's20-r1')
+    for e in s['els']: e.pop('ao', None)
+    K = 1.16; X0 = 128 - 168 * K; Y0 = 262 - 378 * K
+    el(s, 'sc-lanes').update(x=round(X0, 1), y=round(Y0, 1), w=round(1920 * K, 1), h=round(1080 * K, 1))
+    el(s, 's0423').update(x=128, y=206, w=600, h=44, color=SUB, weight=600)
+    for k, i in enumerate(('s0425', 's0429', 's0433', 's0437', 's0441', 's0445')):
+        el(s, i).update(x=round(X0 + (168 + 186 * k) * K, 1), y=273, w=round(168 * K, 1), h=44, fs=28, color='#D6D2C9', anim='fade', dur=0.4, delay=round(0.1 + 0.08 * k, 2), rd=0)
+    el(s, 's0449').update(x=128, y=700, w=1276, h=48, fs=32, html='<b style="color:#FFD08A">대기선</b> — 다음 확인자가 서서 앞 차례를 지켜봄', color=INK, weight=600, anim='rise', dur=0.5, delay=0.3)
+    G = '#4FD67A'; back = []
+    def panel(i, x, y, w, h, c, st, dl=0): back.extend([R(f'r3-20{i}', x, y, w, h, '#212225', step=st, anim='wipe', dur=0.45, delay=dl), R(f'r3-20{i}e', x, y, 4, h, c, step=st, anim='fade', dur=0.35, delay=dl)])
+    panel('i', 128, 776, 630, 120, G, 3); panel('c', 774, 776, 630, 120, '#8B877F', 3, 0.2)      # 초록 = 장면 속 강사 점
+    el(s, 's20-b0').update(x=160, y=810, w=580, h=52, fs=34, color=HEAD, weight=700, anim='rise', dur=0.5, delay=0.2)
+    el(s, 's20-b1').update(x=806, y=810, w=580, h=52, fs=34, color=HEAD, weight=700, anim='rise', dur=0.5, delay=0.4)
+    for i, y, c, dl, (o, a, b) in (('a', 262, '#E8590C', 0, ('s0452', 's0453', 's0454')), ('b', 472, '#4A9BFF', 0.25, ('s0455', 's0456', 's0457'))):
+        panel(i, 1440, y, 352, 194, c, 4, dl)
+        el(s, o).update(x=1464, y=y + 55, w=84, h=84, fs=38, color='#FFFFFF', anim='pop', dur=0.45, delay=round(dl + 0.2, 2))
+        el(s, a).update(x=1568, y=y + 48, w=216, h=54, fs=38, color=HEAD, weight=800, anim='rise', dur=0.5, delay=round(dl + 0.3, 2))
+        el(s, b).update(x=1568, y=y + 106, w=220, h=40, fs=24, color='#D6D2C9', anim='rise', dur=0.5, delay=round(dl + 0.4, 2))
+    panel('d', 1440, 704, 352, 192, '#8B877F', 5)
+    el(s, 's0459').update(x=1468, y=722, w=300, h=46, color=SUB, anim='rise', dur=0.5, delay=0.2)
+    el(s, 's0460').update(x=1468, y=774, w=316, h=100, fs=29, lh=1.55, color=HEAD, weight=600, anim='rise', dur=0.5, delay=0.35)
+    for k, i in enumerate(('s0423', 's0425', 's0429', 's0433', 's0437', 's0441', 's0445', 's0449', 's20-b0', 's20-b1', 's0452', 's0453', 's0454', 's0455', 's0456', 's0457', 's0459', 's0460'), 1): el(s, i)['rk'] = k
+    s['els'][:0] = back
+    note(s, 20, '레인 장면(scbalanes)은 색 · 움직임 그대로 두고 1.16배로 키움 · 둘레 글을 칸으로(강사 = 장면 속 초록 점과 같은 색, 착용자 주황 · 확인자 파랑) · 「대기선」을 점선과 같은 색으로. 문구 · 클릭 5번 그대로')
+
+FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11, 12: p12, 13: p13, 14: p14, 15: p15, 16: p16, 17: p17, 18: p18, 19: p19, 20: p20}
 def main():
     d = json.load(open(V4, encoding='utf-8'))
     for a in sys.argv[1:]:
