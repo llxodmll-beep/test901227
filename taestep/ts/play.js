@@ -73,9 +73,11 @@
       toHit('smooth');
     };
     const reHit = () => { if (nHit) toHit('auto'); }; addEventListener('resize', reHit); if (document.fonts) { document.fonts.ready.then(reHit); document.fonts.addEventListener('loadingdone', reHit); } // 글꼴이 늦게 들어오거나 창 크기가 바뀌면 줄이 달라진다
+    /* 미리보기: 지금 장은 누른 만큼만, 다음 장은 끝까지 누른 모습(사라질 요소는 뺌) — 나왔다 사라지는 요소끼리 겹쳐 보이지 않게 */
+    const only = (el, step) => el.querySelectorAll('[data-step], [data-exit]').forEach(x => { if (+x.dataset.step > step || +x.dataset.exit <= step) x.style.visibility = 'hidden'; });
     const draw = (cur, step) => {
-      TS.thumb(deck, S[cur], cur, N, $('pvCur'));
-      if (cur + 1 < N) TS.thumb(deck, S[cur + 1], cur + 1, N, $('pvNext')); else $('pvNext').innerHTML = '<div class="pv-end">마지막 장입니다</div>';
+      only(TS.thumb(deck, S[cur], cur, N, $('pvCur')), step || 0);
+      if (cur + 1 < N) only(TS.thumb(deck, S[cur + 1], cur + 1, N, $('pvNext')), Infinity); else $('pvNext').innerHTML = '<div class="pv-end">마지막 장입니다</div>';
       notesTo(cur, step); $('pvPage').textContent = `${NO(cur)} / ${NT}` + (step ? ` · ${step}번째 클릭` : '');
     };
     draw(0, 0);
