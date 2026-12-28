@@ -57,6 +57,13 @@
   const GRP = ['강의 교안', '참고 자료', '업무 · 보관'], gOf = n => /레퍼런스|참고|자료|^AI$/i.test(n) ? 1 : /^작업$|업무|프로필|보관/.test(n) || n === NONE ? 2 : 0;
   /* 큰 폴더 안의 작은 묶음: 제목이 「묶음 — 이름」 꼴이면 앞부분으로 나눈다(새 교안도 저절로 들어간다) */
   const SUBS = ['AI 요청문', '소방 그림', '화면 만들기', '디자인', '색 · 글꼴', '그래프', '움직임', '가르치는 법'], ETC = '기타', subOf = x => { const i = x.title.indexOf(' — '); return i > 0 && i <= 10 ? x.title.slice(0, i).trim() : ETC; };
+  /* 찾기(2026-12-28 사용자 요청): 띄어 친 낱말이 모두 들어 있으면 찾는다. 차례 · 띄어쓰기 · 기호는 보지 않고, 닿소리만 쳐도 그 첫소리로 찾는다(ㄷㄹ → 드론) */
+  const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ', DBL = { 'ㄳ': 'ㄱㅅ', 'ㄵ': 'ㄴㅈ', 'ㄶ': 'ㄴㅎ', 'ㄺ': 'ㄹㄱ', 'ㄻ': 'ㄹㅁ', 'ㄼ': 'ㄹㅂ', 'ㄽ': 'ㄹㅅ', 'ㄾ': 'ㄹㅌ', 'ㄿ': 'ㄹㅍ', 'ㅀ': 'ㄹㅎ', 'ㅄ': 'ㅂㅅ' }; // 입력기가 ㄱ + ㅅ 을 ㄳ 한 글자로 묶어 주므로 다시 푼다
+  const flat = t => String(t || '').normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+  const heads = t => { const w = String(t || '').normalize('NFC').split(/[^\p{L}\p{N}]+/u).filter(Boolean); return w.map((_, i) => flat(w.slice(i).join(''))).join('\n'); }; // 낱말 첫머리마다 끝까지 이은 줄
+  const finder = (q, all) => { const W = q.split(/\s+/).map(flat).filter(Boolean); if (!W.length) return null; const F = x => [x.title, x.folder === '레퍼런스' ? x.id : '', x.folder, x.audience];
+    const make = loose => { const R = W.map(w => { const j = [...w].map(c => DBL[c] || c).join(''), head = !loose && /^[ㄱ-ㅎ]+$/.test(j); return [head, new RegExp((head ? '^' : '') + j.replace(/[ㄱ-ㅎ]/g, c => { const i = CHO.indexOf(c), n = 0xAC00 + i * 588; return i < 0 ? c : `[${c}${String.fromCharCode(n)}-${String.fromCharCode(n + 587)}]`; }), 'm')]; }); return x => { const t = F(x).map(flat).join('\n'), h = R.some(r => r[0]) ? F(x).map(heads).join('\n') : ''; return R.every(([k, re]) => re.test(k ? h : t)); }; };
+    const strict = make(false); return all.some(strict) ? strict : make(true); }; // 첫소리는 낱말 첫머리부터 맞춰 보고, 하나도 없을 때만 낱말 가운데까지 본다
   function subsOf(items) { if (items.length < 10) return null; const m = new Map(); items.forEach(x => m.set(subOf(x), (m.get(subOf(x)) || 0) + 1)); let lone = 0; for (const [k, v] of [...m]) if (k !== ETC && v < 2 && !SUBS.includes(k)) { m.delete(k); lone += v; } if (lone) m.set(ETC, (m.get(ETC) || 0) + lone); const at = k => k === ETC ? 999 : SUBS.includes(k) ? SUBS.indexOf(k) : 100; const l = [...m].sort((a, b) => at(a[0]) - at(b[0]) || a[0].localeCompare(b[0], 'ko')); return l.length >= 3 && (m.get(ETC) || 0) < items.length / 2 ? l : null; }
   const subGet = () => { try { return localStorage.getItem('taestep:sub') || ''; } catch (e) { return ''; } }, subSet = v => { try { localStorage.setItem('taestep:sub', v); } catch (e) { } };
   let grpPick = ''; const FO = 'taestep:forder'; let foT = 0, foBusy = false;
@@ -101,10 +108,12 @@
     let sb = $('subBar'); if (!sb) { sb = document.createElement('div'); sb.id = 'subBar'; sb.setAttribute('role', 'group'); sb.setAttribute('aria-label', '묶음'); document.querySelector('.hm-head').after(sb); } sb.hidden = !subs; sb.innerHTML = subs ? subRow(['', inPick.length]).replace('<span></span>', '<span>모두</span>') + subs.map(subRow).join('') : '';
     $('btFolders').hidden = !names.length;
     let items = nav === 'recent' ? rec : nav === 'draft' ? drafts : !pick ? all : pick === NONE ? all.filter(x => !x.folder) : sub ? inPick.filter(inSub) : inPick;
-    const qq = query.trim().toLowerCase(); if (qq) items = items.filter(x => (x.title + ' ' + (x.folder === '레퍼런스' ? x.id : '') + ' ' + (x.folder || '') + ' ' + (x.audience || '')).toLowerCase().includes(qq));
+    const qq = query.trim(), hit = qq ? finder(qq, all) : null; if (hit) items = items.filter(hit); const els = hit && (nav !== 'all' || pick) ? all.filter(hit).length - items.length : 0; // els = 지금 고른 폴더 밖에 있는 것
     if (nav !== 'recent') items = items.slice().sort(st.sort === 'name' ? (a, b) => a.title.localeCompare(b.title, 'ko') : st.sort === 'big' ? (a, b) => b.slides - a.slides : (a, b) => { const m = a.modified || '', n = b.modified || ''; return m < n ? 1 : m > n ? -1 : 0; });
     $('viewTitle').textContent = nav === 'recent' ? '최근 연 교안' : nav === 'draft' ? '저장 안 한 작업본' : !pick ? '전체 교안' : pick === NONE ? '폴더 없음' : sub || pick;
     $('count').innerHTML = all.length ? (sub ? `<span class="in">${E(pick)} · </span>${items.length}개` : `${items.length}개`) : '';
+    let qm = $('qMore'); if (!qm) { qm = document.createElement('div'); qm.id = 'qMore'; $('subBar').after(qm); qm.onclick = e => { if (!e.target.closest('button')) return; nav = 'all'; pickSet(''); subSet(''); scr().scrollTop = 0; draw(); $('viewTitle').focus({ preventScroll: true }); }; $('viewTitle').tabIndex = -1; }
+    qm.hidden = !els || !items.length; qm.innerHTML = qm.hidden ? '' : `<span>다른 곳에 ${els}개 더 있습니다</span><button class="btn">전체에서 보기</button>`;
     $('sort').value = st.sort; $('vCard').classList.toggle('on', st.view !== 'table'); $('vTable').classList.toggle('on', st.view === 'table'); box.className = st.view === 'table' ? 'deck-table' : 'deck-grid';
     const tagOf = x => (x.where !== 'repo' ? `<span class="tag">${x.where === 'device' ? '저장 안 됨 · 이 기기에만 있음' : '저장 안 한 변경 있음'}</span>` : '') + (!guest() && GF && x.folder === GF ? '<span class="tag gst">게스트 공개</span>' : '');
     const acts = x => `<a class="btn pri" href="play.html?deck=${encodeURIComponent(x.id)}">${I.play}발표</a>${guest() ? '' : `<a class="btn ${x.where !== 'repo' ? 'ok' : 'ghost'}" href="studio.html?deck=${encodeURIComponent(x.id)}">${x.where !== 'repo' ? '이어서 편집' : '편집'}</a>`}${guest() ? '' : `<span class="hm-more"><button class="btn ghost more" data-more title="더 보기" aria-label="더 보기">${I.more}</button><span class="hm-pop" hidden>${guest() ? '' : '<button data-act="export">내보내기 · Claude 에게 맡기기</button><button data-act="copy">복제</button>'}${x.where !== 'device' ? '<button data-act="move">폴더 옮기기…</button>' : ''}${GF && x.where !== 'device' ? (x.folder === GF ? '<button data-act="unguest">게스트 폴더에서 빼기</button>' : '<button data-act="guest">게스트 폴더로 옮기기 (게스트에게 공개)</button>') : ''}<button data-act="offline">${off[x.id] ? '오프라인용으로 다시 담기' : '이 기기에 담기 (인터넷 없이 발표)'}</button>${!guest() ? '<button data-act="del" class="danger">지우기</button>' : ''}</span></span>`}`;
@@ -116,13 +125,14 @@
     if (!items.length) {
       const E = (t, d, act, lab) => `<div class="hm-empty"><b>${t}</b><p>${d}</p>${act ? `<button class="btn" data-empty="${act}">${lab}</button>` : ''}</div>`;
       box.innerHTML = (TSStore.listFailed() && !all.length) ? E('교안 목록을 불러오지 못했습니다', '인터넷 연결을 확인한 뒤 다시 시도하세요. 이 기기에 담아 둔 교안은 연결이 없어도 열립니다.', 'retry', '다시 시도')
-        : qq ? E('찾는 교안이 없습니다', `「${query.trim().replace(/[<>&"]/g, '')}」 — 제목 · 폴더 · 대상에서 찾지 못했습니다.`, 'clear', '검색 지우기')
+        : els ? E('여기에는 없습니다', `「${qq.replace(/[<>&"]/g, '')}」 — 지금은 「${$('viewTitle').textContent.replace(/[<>&"]/g, '')}」 안에서만 찾았습니다. 다른 곳에 ${els}개 있습니다.`, 'all', '전체에서 보기')
+        : qq ? E('찾는 교안이 없습니다', `「${qq.replace(/[<>&"]/g, '')}」 — 전체 교안의 제목 · 폴더 · 대상에서 찾지 못했습니다. 낱말을 줄이거나 첫소리만 쳐 보세요(ㄷㄹ → 드론).`, 'clear', '검색 지우기')
         : nav === 'draft' ? E('저장 안 한 작업본이 없습니다', '편집한 내용은 모두 저장돼 있습니다.')
         : nav === 'recent' ? E('아직 연 교안이 없습니다', '교안을 발표하거나 편집하면 여기에 모입니다.')
         : guest() ? E('아직 공유된 교안이 없습니다', '관리자가 교안을 공개하면 여기에 나타납니다.')
         : pick === GF ? E('게스트에게 공개한 교안이 없습니다', '교안 카드의 [⋯ → 게스트 폴더로 옮기기] 로 넣으세요.')
         : E('아직 교안이 없습니다', '첫 교안을 만들어 보세요.', 'new', '새 교안 만들기');
-      const eb = box.querySelector('[data-empty]'); if (eb) eb.onclick = () => { const k = eb.dataset.empty; if (k === 'retry') draw(); else if (k === 'clear') { const q = $('q'); q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true })); q.focus(); } else if (k === 'new') $('btNew').click(); };
+      const eb = box.querySelector('[data-empty]'); if (eb) eb.onclick = () => { const k = eb.dataset.empty; if (k === 'retry') draw(); else if (k === 'all') { nav = 'all'; pickSet(''); subSet(''); draw(); $('viewTitle').focus({ preventScroll: true }); } else if (k === 'clear') { const q = $('q'); q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true })); q.focus(); } else if (k === 'new') $('btNew').click(); };
       return; }
     const openPop = document.querySelector('#decks .hm-pop:not([hidden])'), openId = openPop && openPop.closest('.deck') ? openPop.closest('.deck').dataset.id : ''; // 다시 그려도 열어 둔 [⋯] 메뉴는 그대로 둔다
     /* 다시 그릴 때(찾기 · 폴더 바꾸기 · 정렬) 이미 그린 그림은 그대로 옮겨 쓴다 — 사라졌다 다시 나오지 않게 */
