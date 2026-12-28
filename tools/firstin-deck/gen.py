@@ -1337,8 +1337,8 @@ def floor_slide():
     클릭하면 카메라가 지금 자리에서 이어서 날아간다. 방 이름표는 장치가 방을 따라다니게 그리고, 아래 글판만 장의 요소다. 그물 · 빛 그림은 저장소 밖에서 만든다(시설 치수는 저장소에 두지 않는다)"""
     TL_, BL_ = '#2EC4BE', '#5EA0FF'; OG = '#FF7A29'
     R_ = ((3, '지휘관실 A', '평가자', OG), (6, '통제석', '퍼실리테이터 · 무전요원', BL_), (8, '평가관실', '평가관 3명', TL_))
-    SIT = [[280, 2, 330, 412], [620, 2, 313, 412], [960, 2, 327, 412]]; BLK = [[280, 510, 330, 412], [960, 510, 327, 412], [620, 510, 313, 412], [280, 510, 330, 412]]      # 의자는 입체 모형 — 인물 조각에는 의자가 없다(2026-12-29)
-    rooms = [dict(k=str(no), no=no, n=n, who=who, c=c, h=h, lift=lf, fw=.16 if lf else .12, spr=sp) for (no, n, who, c), h, lf, sp in zip(R_, (1.68, .97, .97), (0, .17, .17), ([[2, 2, 268, 919]], BLK, SIT))]
+    SIT = [[280, 2, 330, 376], [620, 2, 313, 376], [960, 2, 327, 376]]; BLK = [[280, 510, 330, 376], [960, 510, 327, 376], [620, 510, 313, 376], [280, 510, 330, 376]]      # 의자는 입체 모형 — 인물 조각에는 의자가 없다(2026-12-29)
+    rooms = [dict(k=str(no), no=no, n=n, who=who, c=c, h=h, lift=lf, fw=.16 if lf else .12, spr=sp) for (no, n, who, c), h, lf, sp in zip(R_, (1.68, .885, .885), (0, .285, .285), ([[2, 2, 268, 919]], BLK, SIT))]
     POSE = [dict(az=-38, el=43, d=50, x=-1.4, y=1.6), dict(r=0, az=-30, el=31, d=12.2, x=.1, y=-.35, z=.6), dict(r=1, az=-54, el=44, d=11, x=.1, y=-.4, z=.0), dict(r=2, az=-27, el=39, d=13.2, x=.15, y=-.55, z=.25), dict(az=-34, el=46, d=54, x=-.6, y=.6)]
     e = [dict(id='floor3d', type='widget', kind='floor3d', x=0, y=0, w=1920, h=1080, anim='none', data='media/firstin-floor3d-b', ppl='media/firstin-floor3d-ppl-b.webp', shade=[1304, 2], screen='media/firstin-v-floor-screens-a.mp4', stills=['media/firstin-floor3d-still-b%d.jpg' % i for i in range(5)], rooms=rooms, pose=POSE, fov=26, bg='#0B1121',
               alt='훈련센터 2층 입체 평면도. 지휘관실 A에서 평가자가 큰 화면을 보며 무전으로 지휘하고, 통제석에서 퍼실리테이터 · 무전요원 4명이 응답하고, 평가관실에서 평가관 3명이 평가표를 적는다. 세 곳이 무전 신호로 이어져 있다.')]
