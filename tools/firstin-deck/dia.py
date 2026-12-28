@@ -70,13 +70,13 @@ class Dia:
     def sides(s, its, y=None, h=120, x=None, w=None, gap=52, on=(), c=OR, fs=31, d=.3, st=.32, sep=None):
         """왼쪽 그림 · 오른쪽 글. sep = 화살표 대신 놓을 글자(+, =)"""
         x, w, y = s.x if x is None else x, w or s.w, s.y + 70 if y is None else y
-        n = len(its); g = [h if p else 0 for p, _ in its]; room = w - gap * (n - 1) - sum(g)
+        n = len(its); g = [(p[1] if isinstance(p, tuple) else h) if p else 0 for p, _ in its]; room = w - gap * (n - 1) - sum(g)
         while fs > 25 and sum(tw(t, fs) + 24 for _, t in its) > room: fs -= 1
         pad = (room - sum(tw(t, fs) for _, t in its)) / n
         for i, (p, t) in enumerate(its):
             ww = tw(t, fs) + pad + g[i]; q = d + i * st; z = c if i in on else None
             s.box(x, y, ww, h, '', on=z, d=q, anim='left', rd=0)
-            if p: s.shot(p, 's', x, y, h, h, q, 'left')
+            if p: s.shot(p[0] if isinstance(p, tuple) else p, 'w' if isinstance(p, tuple) else 's', x, y, g[i], h, q, 'left')      # (이름, 폭) = 넓은 그림 칸
             hh = round(fs * 1.24 * (t.count('<br>') + 1)); s.o.append(s.T(round(x + g[i], 1), round(y + (h - hh) / 2), round(ww - g[i], 1), hh, t, fs, '#FFFFFF', 800, 'center', lh=1.24, ls=-0.03, anim='left', delay=round(q, 2), dur=.45, nogrow=1, **s.k))
             x += ww
             if i < n - 1:
@@ -225,9 +225,9 @@ def draw(shot, k, T, S, img, x, y):
     if shot == 'safety':
         if k == 0:
             D.tags(['위치', '인원', '상태'], w=480, c=TL, on=(0, 1, 2), fs=36); D.arr(X + 494, Y + 52, .9, 50)
-            for i, (n, w, h) in enumerate((('s-side-pump-a.webp', 148, 76), ('s-side-tank-a.webp', 156, 66), ('s-side-amb-a.webp', 128, 72))): D.drive(n, X + 637 + i * 164 - w / 2, y + 150 - h, w, h, 1.0 + i * .25, 46)
+            for i, n in enumerate(('cmdr', 'crew', 'resc')): D.o.append(D.img('s-who-%s-a.webp' % n, X + 556 + i * 166, y + 24, 154, 126, fit='cover', mask='round', radius=10, anim='pop', delay=round(1.0 + i * .28, 2), dur=.5, rd=0, **D.k))      # 정보를 아는 것은 차가 아니라 사람(2026-12-28 사용자 요청) — 지휘관 · 진압대원 · 구조대원
             D.txt(X + 556, y + 160, 486, '모든 출동대에 공유 · 전파', 27, '#FFFFFF', 1.7, 'center')
-        if k == 1: D.sides([('lad', '비상탈출로<br>확보'), ('rit', '신속동료<br>구조팀(RIT)'), ('go', '그다음<br>진입')], c=BL, on=(0, 1), fs=34)
+        if k == 1: D.sides([('lad', '비상탈출로<br>확보'), (('rit2', 200), '신속동료<br>구조팀(RIT)'), ('go', '그다음<br>진입')], c=BL, on=(0, 1), fs=34)
         if k == 2:
             D.o.append(S(X + 250, y + 18, 230, 44, RD, '"긴급탈출" × 5', 29, radius=8, anim='pop', delay=.4, nogrow=1, step=3))
             D.txt(X + 500, y + 20, 210, '사이렌', 28, '#D5DEEE', .7)
