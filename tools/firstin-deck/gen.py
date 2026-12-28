@@ -1540,8 +1540,8 @@ def practice_slide():
     e = head('④ 의사소통, 지휘권 이양', '짝과 함께, 무전으로 말해 본다', '2인 1조 · 4분')
     # 두 역할과 네 박자
     e += [S(96, 226, 1240, 300, CARD, shape='round', radius=16, stroke=LINE, sw=2, anim='rise')]
-    for x, ic, a, b, c in ((120, 25, '선착대장', '부르고 지시한다', OR), (1040, 26, '출동대', '응답하고 복창한다', TEAL)):
-        e += [iso('i50-%02d-a.webp' % ic, x + 34, 238, 200, 178, fit='contain', anim='zoom', delay=.3, rd=0), S(x, 420, 270, 50, c, a, 32, '#FFFFFF', shape='round', radius=10, anim='rise', delay=.4), T(x - 20, 474, 310, 44, b, 28, SUB, 700, 'center', lh=1.4, ls=-0.03, anim='fade', delay=.5)]
+    for x, ic, ix, iw, a, b, c in ((120, 'cmdr', 141, 228, '선착대장', '부르고 지시한다', OR), (1040, 'crew', 1025, 300, '출동대', '응답하고 복창한다', TEAL)):      # 그림: cut/r82_prac.py
+        e += [img('s-prac-%s-a.webp' % ic, ix, 234, iw, 187.5, fit='contain', anim='zoom', delay=.3, rd=0), S(x, 420, 270, 50, c, a, 32, '#FFFFFF', shape='round', radius=10, anim='rise', delay=.4), T(x - 20, 474, 310, 44, b, 28, SUB, 700, 'center', lh=1.4, ls=-0.03, anim='fade', delay=.5)]
     for k, (t, c, rt) in enumerate((('호출', OR, 1), ('응답', TEAL, 0), ('송신', OR, 1), ('복창', TEAL, 0))):
         y = 244 + 66 * k; d = round(.6 + .3 * k, 2)
         e += [S(420, y, 590, 54, 'rgba(255,255,255,.08)', shape='round', radius=27, anim='fade', delay=d), S(560, y, 310, 54, c, '%d  %s' % (k + 1, t), 32, '#FFFFFF', shape='round', radius=27, anim='left' if rt else 'right', delay=d + .1),
