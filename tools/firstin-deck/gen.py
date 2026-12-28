@@ -1091,6 +1091,46 @@ FOCUS = dict(enroute=('enroute3', 40, 58, 1.12, '21쪽 마지막 도착 화면�
              radio=('cmd', 71, 71, 1.45, '무전하는 현장지휘관'), handover=('handover', 71.2, 78, 1.0, '대면 인수인계'), qa=('qa', 26, 50, 1.0, '평가실 — 선착대장이 있는 칸'))
 
 
+# 화면을 채우는 그림(2026-12-28 「다음 페이지들도 이어서 업그레이드」): 클릭마다 한 묶음을 크게 보여 주고, 마지막 클릭에 세 줄 요약으로 모은다. 글 · 순서는 요약과 같다
+# 장 → 묶음 셋: (칸 수, [(그림, 이름, 색)], 오른쪽 위 한마디, 번호)   그림 = cut/r59_thumb.py big(-ba) · wide(-ga · -ha)
+# None = 큰 그림이 없는 줄(되풀이 · 막대) — 그 클릭에 앞의 줄까지 요약으로 모인다. 칸 수가 (2, 3) 이면 첫 줄 두 칸 · 둘째 줄 세 칸
+_R, _B, _P, _T, _O = '#C93A2B', '#2F6FD0', '#7A5AC2', '#0B7A75', '#D9540F'
+STAGE = {'strategy': [
+    (3, [('act-ba', '공격', _R), ('def-ba', '방어', _B), ('both-ba', '병행', _P)], '모든 출동대가 알아야 한다', None),
+    (3, [('ball-ga', '화세 확대', None), ('crack-ga', '붕괴 징후', None), ('hot-ga', '연소 형태 급변', None), ('hyd-ga', '급수 제약', None), ('down-ga', '대원 위험 요인', None), ('def-ga', '방어로 전환', _B)], '', _R),
+    (2, [('crew-ha', '대원 안전 확보', _O), ('say-ha', '상황 전파', _O), ('out-ha', '내부 대원 밖으로 철수', None), ('all-ha', '낙오 없게 관리', None)], '앞의 둘이 최우선', _O)],
+ 'sizeup': [
+    (4, [('bld2-sa', '건물', None), ('use-sa', '용도', None), ('lay2-sa', '배치', None), ('vic-sa', '구조대상자', None), ('fire-sa', '화재', None), ('res2-sa', '자원', None), ('act-sa', '대응활동', None), ('sky2-sa', '날씨', None)], '', None),
+    (2, [('sideA-ia', 'A 도로 쪽', _O), ('sideB-ia', 'B 왼쪽', _B), ('sideC-ia', 'C 뒷면', _P), ('sideD-ia', 'D 오른쪽', _T)], '모든 출동대가 같은 이름으로', None),
+    (3, [('pin-ka', '고정', _O), ('run-ka', '이동', None), ('go-ka', '전진(임무병행)', None)], '3~4분 안에 해결 안 되면 고정', None)],
+ 'priority': [((2, 3), [('crew-ha', '대원안전', _O), ('resc-ia', '인명구조', _O), ('def-ja', '재산보호', None), ('burn-ja', '사고안정화', None), ('env-ja', '환경보호', None)], '', _O), None, None],
+ 'deploy': [(2, [('cut-ia', '발화층 · 직상층 먼저', _T), ('door-ia', '위험구역', None), ('near-ia', '직전대기', None), ('stage-ia', '자원대기소', None)], '', None), None, None],
+ 'assign': [((2, 3), [('resc-ia', '생명보호', None), ('def-ia', '외부확대방지', None), ('go-ja', '내부확대방지', None), ('act-ja', '화재진압', None), ('burn-ja', '점검 · 조사', None)], '', 'RECEO'),
+    (2, [('fire-ia', '목표', None), ('face-ia', '위치', None), ('act-ia', '수행 임무', None), ('lead-ia', '단위지휘관', None)], '', _B), None],
+ 'risk': [((2, 3), [('ball-ia', '내부 › 급격한 연소 확대', _R), ('crack-ia', '내부 › 붕괴 징후', _R), ('fall-ja', '외부 › 낙하물', _B), ('pole2-ja', '외부 › 전기', _B), ('gas2-ja', '외부 › 가스', _B)], '', None), None, None],
+ 'handover': [None, (2, [('vic-ia', '구조대상자', None), ('fire-ia', '화재상황', None), ('res-ia', '대응활동 및 추가 소방력 현황', None), ('ev-ia', '위험요소', None)], '', _B), None]}
+
+
+def stage(shot, k, head_, X=706, Y=232, W=1118, H=768):
+    n, its, note, num = STAGE[shot][k]; q = dict(step=k + 1, exit=k + 2, rd=0); ng = dict(nogrow=1, **q)
+    e = [S(X, Y, W, H, CARD, shape='round', radius=16, stroke=LINE, sw=2, anim='fade', dur=.35, **q), S(X, Y, 10, H, [TEAL, BLU, OR][k], shape='rect', radius=0, anim='fade', dur=.35, **q),
+         T(X + 40, Y + 16, 700 if note else 1040, 58, head_, 42, INK, 800, lh=1.36, ls=-0.03, anim='fade', delay=.1, **ng)]
+    if note: e.append(T(X + W - 540, Y + 24, 512, 46, note, 31, '#FFC9A6', 700, 'right', lh=1.4, ls=-0.03, anim='fade', delay=.5, **ng))
+    m = len(its); grid = list(n) if isinstance(n, tuple) else [n] * ((m + n - 1) // n); gap = 16; st = .16 if m > 6 else .28
+    h = (H - 88 - 20 - gap * (len(grid) - 1)) / len(grid); lb = 62 if len(grid) == 1 else 54; j = 0
+    for r, c_ in enumerate(grid):
+        w = (W - 28 - 18 - gap * (c_ - 1)) / c_
+        for u in range(c_):
+            p, t, c = its[j]; x, y, d = round(X + 28 + u * (w + gap), 1), round(Y + 88 + r * (h + gap), 1), round(.25 + st * j, 2); last = num == _R and c == _B; d += .35 if last else 0
+            e += [dict(img('s-dx-%s.webp' % p, x, y, round(w, 1), round(h - lb + 12, 1), fit='cover', anim='zoom', delay=d, dur=.6, **q), radius=12),
+                  S(x, round(y + h - lb, 1), round(w, 1), lb, c or 'rgb(24,33,58)', t, 40 if len(grid) == 1 else 34, '#FFFFFF', shape='round', radius=12, lh=1.3, ls=-0.03, anim='rise', delay=round(d + .12, 2), dur=.45, **ng),
+                  S(x, y, round(w, 1), round(h, 1), 'rgba(0,0,0,0)', shape='round', radius=12, stroke=c or 'rgba(255,255,255,.22)', sw=4 if c else 2, anim='fade', delay=round(d + .2, 2), **q)]
+            if num and not last:
+                rc = num == 'RECEO'; e.append(S(x + 12, y + 12, 58 if rc else 52, 58 if rc else 52, _O if rc else num if c or num in (_R, _B) else '#33415F', num[j] if rc else str(j + 1), 38 if rc else 32, '#FFFFFF', shape='round' if rc else 'ellipse', radius=10 if rc else 26, lh=1.2, anim='pop', delay=round(d + .3, 2), **ng))
+            j += 1
+    return e
+
+
 def explain_slide(i):
     """해설 장 — 왼쪽은 그 지표의 현장 그림이 화면 끝까지 꽉 차고 오른쪽으로 갈수록 어두워진다. 카드는 어두운 쪽에서 하나씩 열린다."""
     g = GROUPS[i['g'] - 1]
@@ -1131,14 +1171,25 @@ def explain_slide(i):
     # 오른쪽: 핵심 세 가지
     CX, CW = 706, 1118
     y = 232
+    big_ = i['shot'] in STAGE
     for k, (h, b) in enumerate(i['cards']):
         kw = dict(step=k + 1)
+        if big_:      # 큰 그림으로 한 묶음씩 → 큰 그림이 없는 줄이나 마지막 클릭에 세 줄 요약으로 모인다. 휴대폰 세로 읽기의 글은 화면 밖 글이 맡는다
+            G = STAGE[i['shot']]; at = next((q + 1 for q in range(k, 3) if G[q] is None), 4)      # 이 줄이 요약에 나타나는 클릭
+            if G[k]: els += stage(i['shot'], k, h)
+            nb = next((q for q in range(k + 1, 3) if G[q]), None) if not G[k] else None      # 뒤에 큰 그림이 또 나오면 그동안 비켰다가 요약 때 다시 나온다
+            for at, ex, soft in ([(at, None, bool(G[k]))] if nb is None else [(k + 1, nb + 1, False), (next((q + 1 for q in range(nb, 3) if G[q] is None), 4), None, True)]):
+                xk = dict(exit=ex) if ex else {}; z = dict(step=at, anim='rise', delay=round(.12 * k, 2) if soft else .15, dur=.45, **xk)
+                els += [S(CX, y, CW, 204, CARD, shape='round', radius=12, stroke=LINE, sw=2, **z), S(CX, y, 10, 204, [TEAL, BLU, OR][k], shape='rect', radius=0, **z), T(CX + 40, y + 13, 1000, 54, h, 37, INK, 800, ls=-0.02, nogrow=1, rd=0, **z)]
+                els += [dict(e, rd=0, kd=1, step=at, **xk, **(dict(anim='fade', delay=round(.15 + .12 * k, 2)) if soft else {})) for e in DIA.draw(i['shot'], k, T, S, img, CX, y)]
+            els += [T(2000, y + 13, 1000, 54, h, 37, INK, 800, anim='none', nogrow=1, rk=10 + 2 * k, **kw), T(2000, y + 80, 1000, 90, b, 32, SUB, 600, anim='none', nogrow=1, rk=11 + 2 * k, **kw)]
+            y += 228; continue
         els.append(S(CX, y, CW, 204, CARD, shape='round', radius=12, stroke=LINE, sw=2, **kw))
         els.append(S(CX, y, 10, 204, [TEAL, BLU, OR][k], shape='rect', radius=0, **kw))
         els.append(T(CX + 40, y + 13, 1000, 54, h, 37, INK, 800, ls=-0.02, nogrow=1, rk=10 + 2 * k, **kw))
         els += [dict(e, rd=0, kd=1) for e in DIA.draw(i['shot'], k, T, S, img, CX, y)] + [T(2000, y + 80, 1000, 90, b, 32, SUB, 600, anim='none', nogrow=1, rk=11 + 2 * k, **kw)]      # 글 상자 → 도식(dia.py, 2026-12-28). 화면 밖의 글 = 휴대폰 세로 읽기에서 도식 대신 읽는 원래 문장
         y += 228
-    els.append(S(96, 916, 1728, 84, OR, ('★ ' if i['star'] else '') + i['band'], 38, '#FFFFFF', radius=12, step=4, anim='wipe', dur=.7, rk=60))
+    els.append(S(96, 916, 1728, 84, OR, ('★ ' if i['star'] else '') + i['band'], 38, '#FFFFFF', radius=12, step=4, anim='wipe', dur=.7, delay=.6 if big_ and STAGE[i['shot']][2] else 0, rk=60))
     els.append(dict(src('출처: ' + i['src'] + '　·　그림: 교육용 가상 장면(축척 아님)', 1012), rk=950))
     extra = ''
     if i['shot'] == 'sizeup':
@@ -1151,6 +1202,9 @@ def explain_slide(i):
         extra = '\n"어떻게 답하는가" 칸은 강사 의견이다(문서의 기준이 아님).'
     notes = ('[시간] 약 %s분 · 클릭 4번\n왼쪽 = 앞 장의 현장(미니어처 그림, 천천히 다가옴 — %s). 왼쪽 아래는 평가표 해설집의 세부지표 그대로다. (클릭 1~3) 현장지휘론에서 뽑은 핵심 세 가지가 하나씩 열린다. (클릭 4) 아래 띠로 한 줄 정리.\n%s%s\n[화면] 배경 현장은 교육용 가상 장면이고 축척이 아니다.\n[출처] 선착대장 실기평가표 해설집 · %s'
              % ('2' if i['pt'] == 5 or i['shot'] == 'risk' else '3', flab, i['say'], extra, i['src']))
+    if big_:
+        bs = [str(q + 1) for q in range(3) if STAGE[i['shot']][q]]; al = len(bs) == 3
+        notes = notes.replace('(클릭 1~3) 현장지휘론에서 뽑은 핵심 세 가지가 하나씩 열린다. (클릭 4) 아래 띠로 한 줄 정리.', '(클릭 1~3) 현장지휘론에서 뽑은 핵심 세 가지를 하나씩 연다. 큰 그림이 나오는 클릭: %s — 그림을 짚으며 이름을 소리 내어 읽게 한다. (클릭 4) %s아래 띠로 한 줄 정리.' % (' · '.join(bs), '세 가지가 한 화면에 모이고 ' if al else ''))
     return slide('ex-' + i['shot'], els, notes, '2분' if i['pt'] == 5 or i['shot'] == 'risk' else '3분', '%s %s' % (CIRC[i['g'] - 1], g[1]))
 
 
@@ -1542,7 +1596,7 @@ for n in range(4): d_ = round(.5 + .15 * n + (.5 if n == 3 else 0), 2); els += [
 els += [_m(366, 534, 332, '하나라도 과반수 최저점', 30, INK, 'center', 2, ls=-0.05, delay=1.4), _ng(S(708, 510, 120, 48, '#C93A2B', '불합격', 30, '#FFFFFF', shape='round', radius=10, step=2, anim='pop', delay=1.7))]
 for n, (a_, b_, c_) in enumerate((('10', '일 이내', '결과 통보'), ('2', '회 연속', '불합격 › 응시 제한'), ('2', '년마다', '보수교육'))):
     x_ = 96 + n * 258; els += [S(x_, 596, 244, 116, CARD, shape='round', radius=16, stroke=LINE, sw=2, step=3, delay=round(.15 * n, 2)), dict(_m(x_ + 4, 621, 236, '<b style="font-size:46px">%s</b>%s' % (a_, b_), 30, '#FFB98A', 'center', 3, ls=-0.03, delay=round(.1 + .15 * n, 2)), rk=700 + n * 10), dict(_m(x_ + 4, 681, 236, c_, 27, INK, 'center', 3, ls=-0.05, delay=round(.15 + .15 * n, 2)), rk=701 + n * 10)]
-els.append(_ng(S(96, 728, 760, 76, INK, '70점을 넘어도 ⟶ 주요행동지표 하나로 불합격', 33, '#FFFFFF', rk=800, shape='round', radius=16, step=4, lh=1.3, ls=-0.04, anim='wipe')))
+els.append(dict(lband('70점을 넘어도<br>주요행동지표 하나로 불합격', 4, 728), rk=800))
 SL.append(slide('pass', els, '[시간] 2분 · 클릭 4번\n(클릭) 조건 1 — 100점 만점에 70점 이상 득점해야 한다. 아래 게이지가 0에서 70까지 차오르고 합격선(주황)이 서며, 70~100 구간(청록)이 합격 구간이다. (클릭) 조건 2 — 주요행동지표 4개 가운데 어느 하나라도 평가관 과반수가 최저점을 주면 불합격이다(별 넷 가운데 하나가 ✕ 로 바뀌는 그림이 그 뜻이다). (클릭) 함께 알아 둘 것 셋 — 결과는 평가 기간이 끝나고 10일 이내 개별 통보, 2회 연속 불합격(미응시 포함)이면 바로 다음 회차 응시 불가(질병 등 정당한 사유 제외), 인증을 받은 다음 해부터 2년마다 보수교육. (클릭) 띠 — 총점이 70점을 넘어도 주요행동지표 하나에서 떨어질 수 있다.\n"그래서 2부에서 주요행동지표 4개가 무엇인지부터 봅니다."\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 합격기준, 합격자 관리, 응시제한.\n[확인 필요] 매뉴얼은 "평가지표별 점수제(1~10점까지 정수로 채점)"라고 하는데, 배점이 5점 · 7점인 지표를 어떻게 환산하는지와 \'최저점\'이 몇 점을 뜻하는지는 매뉴얼에 없다 — 운영기관에 확인한 뒤 설명한다(화면에는 넣지 않았다).', '2분', SEC1))
 
 # ── 2부 세부지표 ──
@@ -1656,6 +1710,8 @@ for gi, (g, gname, gpt) in enumerate(GROUPS):
         els.append(S(x + CWD - 76, y + 17, 64, 44, OR if i['star'] else '#E3E8EF', shape='round', radius=22, anim='pop', delay=dd + .1))
         els.append(T(x + CWD - 86, y + 21, 84, 36, '%d' % i['pt'], 26, '#FFFFFF' if i['star'] else INK, 800, 'center', lh=1.4, anim='fade', delay=dd + .12))
 els.append(dict(img('s-side-pump-a.webp', 1708, 205, 114, 59, anim='path', delay=.1), path='M -80 234.5 L 1765 234.5', dur=3.4, ease='inout'))      # 옆모습 차가 길을 따라 달려와 선다(2026-12-28 사용자 요청 「진짜 운행하듯이」)
+# 짧은 기둥 아래 빈자리: 17쪽과 같은 아이콘 칸(아이콘 50종)을 바닥선에 맞춰 세운다(2026-12-28)
+for gi, nm in ((0, 'info'), (1, 'assess'), (3, 'radio'), (4, 'ask')): els.append(img('s-ind-%s-c.webp' % nm, 96 + gi * (CWD + 12), 902 - 121, CWD, 120, fit='contain', anim='rise', delay=round(1.5 + .6 * gi * .8, 2), rd=0))
 els.append(band('별표 넷: 최초 상황평가 및 보고 · 전술 우선순위 · 임무 지시와 진행 관리 · 인명구조와 대원 안전', 2))
 SL.append(slide('table13', els, '[시간] 3분 · 클릭 2번\n평가표 전체를 현장 순서로 펼친 그림이다. 왼쪽에서 오른쪽으로 ① 출동 → ② 도착 → ③ 대응(지표 6개) → ④ 소통 · 이양 → ⑤ 질의응답, 칸 오른쪽 동그라미 = 배점. 위 줄의 낱말(출동 · 도착 · 대응 · 소통 · 이양 · 평가 뒤)은 순서를 읽기 쉽게 붙인 말이다. (클릭) 주요행동지표 4개가 주황으로 바뀐다. (클릭) 띠.\n"3부에서는 이 순서 그대로 내려갑니다."\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 평가세부지표 · 선착대장 실기평가표 해설집.', '3분', SEC2))
 
@@ -1727,7 +1783,7 @@ CMDTAG = tagat(954, 662, '현장지휘관(나)', TEAL)
 for _i, _e in enumerate(CMDTAG):
     if _i: _e['y'] -= 84
     if _i == 1: _e['h'] += 84
-els = [splate('arrive'), ambul(519, 835)] + tagat(388, 694, '구급차', OR) + ptag(59, 70, '펌프차', OR) + ptag(86, 57, '물탱크차', OR) + CMDTAG + ptag(64.8, 38, '3층 발화', '#C8452C') + ptag(64.8, 25, '4층 구조대상자', INK) + [
+els = [splate('arrive'), ambul(519, 835)] + tagat(388, 694, '구급차', OR) + ptag(59, 70, '펌프차', OR) + ptag(86, 57, '물탱크차', OR) + CMDTAG + ptag(64.8, 38, '3층 발화', '#C8452C', side='l') + ptag(64.8, 25, '4층 구조대상자', INK) + [
        S(40, 32, 900, 74, NAVY, shape='round', radius=8, anim='wipe'), S(40, 32, 10, 74, OR, shape='rect', radius=0, anim='fade'),
        T(72, 42, 860, 56, '오늘의 현장 — 4층 빌라, 3층에서 불이 났다', 38, '#FFFFFF', 800, ls=-0.03, anim='mask', delay=.3),
        S(PXL, 24, PWD, 1032, NAVY, shape='round', radius=14, stroke='rgba(255,255,255,.16)', sw=2, anim='none'),
@@ -2098,7 +2154,7 @@ KEYW = {'ask': '현장 순서대로', 'who': '그 시간을 지휘하는 사람'
         'ex-enroute': '이미 시작', 'ex-declare': '내가 지휘한다', 'ex-sizeup': '방면으로', 'ex-strategy': '상황이 바뀌면 바꾼다', 'ex-priority': '순서가 곧 판단', 'ex-deploy': '구역을 나누고', 'ex-assign': '누가 · 어디서 · 무엇을', 'ex-request': '빠를수록', 'ex-risk': '보이면 막는다',
         'ex-safety': '미리 정해 둔 절차', 'ex-radio': '되받아 확인', 'ex-handover': '넘겨줄 때까지', 'ex-qa': '마지막 5분 · 10점', 'flow': '현장에서 일어나는 순서', 'keep3': '최저점 없이'}
 for _s in SL:
-    hit = [e for e in _s['els'] if e['type'] == 'shape' and e['y'] >= 880 and e['w'] >= 700 and e['h'] in (84, 110) and str(e.get('fill', '')).upper() == OR.upper() and e.get('html')]
+    hit = [e for e in _s['els'] if e['type'] == 'shape' and e['y'] >= (720 if _s['id'] == 'pass' else 880) and e['w'] >= 700 and e['h'] in (84, 110) and str(e.get('fill', '')).upper() == OR.upper() and e.get('html')]
     if not hit: continue
     e = hit[-1]; i = _s['els'].index(e); h = e['html']; k = KEYW.get(_s['id'])
     if not k or k not in h: print('결론 띠 핵심 낱말 확인', _s['id'], h); k = None
@@ -2378,6 +2434,8 @@ for _q in deck['slides']:
             for e in _q['els']:
                 for a, n in (('s-radio-b.', 15), ('s-side-pump-a.', 1), ('s-side-tank-a.', 2), ('s-side-amb-a.', 6)):
                     if a in (e.get('src') or ''): e.update(src='media/iso/i50-%02d-a.webp' % n, fit='contain')
+for _s in deck['slides']:
+    if _s['id'] == 'pass': [e.update(rk=800) for e in _s['els'] if e.get('step') == 4]      # 휴대폰 세로 읽기: 핵심 띠는 맨 끝에
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 tot = 0
 for s in SL:
