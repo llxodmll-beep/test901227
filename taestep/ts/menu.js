@@ -108,7 +108,28 @@ html body :is(.modal .sheet,dialog) .pf>.pf-in{padding:4px 2px 12px}
 html body :is(.modal .sheet,dialog) .pf>.pf-in>:last-child{margin-bottom:0}
 html body :is(.modal .sheet,dialog) .pf+:not(.pf){margin-top:14px}
 @media (prefers-reduced-motion:reduce){html body :is(.modal .sheet,dialog) .pf>summary::before{transition:none}}`;
-  const st2 = document.createElement('style'); st2.textContent = inCss + popCss; document.head.appendChild(st2);
+  /* 본문 묶음(카드) 접기 — 드론 · 문서 안쪽 화면(2026-12-28). 화면을 그린 뒤 부른다. L = [{ el, head, k(기억할 이름 — 없으면 기억 안 함), shut(처음에 접을지), st(제목 옆 글) }]. 둘 이상일 때만 접기를 둔다.
+     제목은 암호화 자료일 수 있어 기기에 남기지 않는다 — k 에는 화면이 정한 이름만 넣는다 */
+  const cardCss = `.tsm-ch>.tsm-cf{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:calc(100% + 16px);min-height:40px;margin:-8px;padding:6px 8px 6px 6px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;word-break:keep-all;cursor:pointer}
+.tsm-ch>.tsm-cf:hover{background:rgba(221,221,219,.08)}.tsm-ch>.tsm-cf:focus-visible{outline:2px solid #F8F8F6;outline-offset:-2px}
+.tsm-cf>svg{width:16px;height:16px;flex:none;fill:none;stroke:#A9A9A5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .16s}.tsm-cf[aria-expanded="true"]>svg{rotate:90deg}
+.tsm-cf>span:first-of-type{min-width:0}.tsm-cf>span:not(:first-of-type),.tsm-cf>small{margin-left:auto;text-align:right}
+@media screen{.tsm-cs>:not(.tsm-ch){display:none!important}}.tsm-cs>.tsm-ch{margin-bottom:0!important}main>.tsm-cs+.tsm-cs,#stdBody>.tsm-cs+.tsm-cs{margin-top:-12px}.cols2:has(>.tsm-cs){grid-template-columns:minmax(0,1fr)}
+.tsm-ca{display:flex;justify-content:flex-end;margin:-8px 0 -14px}.side>.tsm-ca{margin:0 0 6px}.tsm-ca button{min-height:36px;padding:0 10px;border:0;border-radius:8px;background:none;color:#C9C9C6;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.tsm-ca button:hover{background:rgba(221,221,219,.09);color:#fff}.tsm-ca button:focus-visible{outline:2px solid #F8F8F6;outline-offset:-2px}
+@media (pointer:coarse){.tsm-ch>.tsm-cf,.tsm-ca button{min-height:44px}}@media print{.tsm-ca,.tsm-cf>svg{display:none}}@media (prefers-reduced-motion:reduce){.tsm-cf>svg{transition:none}}`;
+  { const KEY = 'taestep:fold:' + cur + ':in'; let mem = {}; try { mem = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { } const put = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) { } };
+    const set = (el, op) => { el.classList.toggle('tsm-cs', !op); el.tsmB.setAttribute('aria-expanded', op); if (!op) el.querySelectorAll('video').forEach(v => v.pause()); };
+    window.TSCards = L => { L = L.filter(x => x.el && x.head); if (L.length < 2) return; let all = null;
+      const label = () => { if (all) all.textContent = L.some(x => x.el.classList.contains('tsm-cs')) ? '모두 펼치기' : '모두 접기'; }, keep = (x, op) => { set(x.el, op); if (x.k) mem[x.k] = op ? 1 : 0; };
+      L.forEach(x => { if (x.el.tsmB) return; const b = document.createElement('button'), sp = document.createElement('span'), h = x.head; b.type = 'button'; b.className = 'tsm-cf'; b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+        while (h.firstChild && !(/^(SMALL|SPAN)$/.test(h.firstChild.nodeName) && sp.childNodes.length)) sp.append(h.firstChild);
+        b.append(sp, ...h.childNodes); h.append(b); h.classList.add('tsm-ch'); x.el.tsmB = b;
+        if (x.st) { const m = document.createElement('small'); m.textContent = x.st; b.append(m); }
+        set(x.el, x.k && x.k in mem ? !!mem[x.k] : !x.shut); b.onclick = e => { e.stopPropagation(); keep(x, x.el.classList.contains('tsm-cs')); put(); label(); }; });
+      if (L.length > 3) { const w = document.createElement('div'); w.className = 'tsm-ca'; all = document.createElement('button'); all.type = 'button'; w.append(all); L[0].el.before(w); all.onclick = () => { const op = L.some(x => x.el.classList.contains('tsm-cs')); L.forEach(x => keep(x, op)); put(); label(); }; label(); } };
+    /* 바로 가기로 접힌 묶음 안을 찾아갈 때: 펼치고(기억은 바꾸지 않음) 그 자리를 돌려준다 */
+    window.TSCards.show = el => { const c = el && el.closest('.tsm-cs'); if (c) set(c, true); return el; }; }
+  const st2 = document.createElement('style'); st2.textContent = inCss + popCss + cardCss; document.head.appendChild(st2);
   /* 휴대전화(2026-12-25): 메뉴 칸을 눌러 담지 않는다 — 칸마다 40px 넘게 두고 옆으로 민다. 지금 있는 칸이 보이게 맞추고, 더 있으면 오른쪽 끝을 흐리게 */
   const st3 = document.createElement('style'); st3.textContent = `.ts-notice{box-sizing:border-box!important;width:min(100%,520px)!important;max-width:520px!important;margin:clamp(40px,16vh,180px) auto 0!important;padding:32px 28px!important;text-align:center!important;border-radius:8px!important}.ts-notice h2,.ts-notice h3{font-size:20px!important;line-height:1.35;margin:0 0 10px!important;justify-content:center}.ts-notice p{font-size:15px;line-height:1.6;word-break:keep-all}.ts-notice .row{justify-content:center;flex-wrap:wrap}.ts-notice .btn{min-height:40px;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}@media (max-width:599px){.ts-notice{margin-top:32px!important;padding:26px 18px!important}}
 @media (pointer:coarse){.tsm a,.tsm-all{min-height:40px}.tsm a{min-width:40px;justify-content:center;box-sizing:border-box}.hm-mode button{min-height:40px}}
