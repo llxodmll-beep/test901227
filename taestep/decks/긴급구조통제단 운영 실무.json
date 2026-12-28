@@ -12,7 +12,7 @@
  "org": "인천소방학교 지휘역량강화센터",
  "footer": "긴급구조통제단 운영 실무 — 현장지휘관이 알아야 할 것",
  "created": "2026-12-02T15:49:35.000Z",
- "modified": "2026-12-28T04:35:07.000Z",
+ "modified": "2026-12-28T04:37:23.000Z",
  "bg": {
   "src": "media/tongje-base.jpg",
   "motion": "none",
@@ -24422,14 +24422,17 @@
      "type": "text",
      "x": 128,
      "y": 112,
-     "w": 1500,
-     "h": 150,
+     "w": 1300,
+     "h": 80,
      "html": "현장에서 꺼내 볼 <span style=\"color:#D9480F\">한 장</span>",
      "fs": 58,
      "color": "title",
      "weight": 700,
      "align": "left",
-     "lh": 1.22
+     "lh": 1.22,
+     "anim": "mask",
+     "dur": 0.8,
+     "rk": 1
     },
     {
      "id": "e0737",
@@ -24462,13 +24465,9 @@
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "step": 1,
-     "anim": "swing",
-     "ao": [
-      128,
-      529.0
-     ],
-     "dur": 0.95
+     "step": 0,
+     "anim": "fade",
+     "dur": 0.5
     },
     {
      "id": "e0739",
@@ -24484,13 +24483,10 @@
      "color": "#FFFFFF",
      "radius": 22,
      "weight": 700,
-     "step": 1,
-     "anim": "swing",
-     "ao": [
-      128,
-      529.0
-     ],
-     "dur": 0.95
+     "step": 0,
+     "anim": "rise",
+     "dur": 0.5,
+     "rk": 10
     },
     {
      "id": "e0740",
@@ -24507,34 +24503,9 @@
      "stroke": "#0B1B33",
      "sw": 3,
      "radius": 8,
-     "step": 1,
-     "anim": "swing",
-     "ao": [
-      128,
-      537.0
-     ],
-     "dur": 0.95
-    },
-    {
-     "id": "e0741",
-     "type": "text",
-     "x": 208,
-     "y": 366,
-     "w": 306,
-     "h": 110,
-     "html": "“○○ 선착대장,<br>지휘 시작” 무전 선언",
-     "fs": 32,
-     "color": "title",
-     "weight": 500,
-     "align": "left",
-     "lh": 1.4,
-     "step": 1,
-     "anim": "swing",
-     "ao": [
-      128,
-      541.0
-     ],
-     "dur": 0.95
+     "step": 0,
+     "anim": "fade",
+     "dur": 0.4
     },
     {
      "id": "e0742",
@@ -24551,34 +24522,9 @@
      "stroke": "#0B1B33",
      "sw": 3,
      "radius": 8,
-     "step": 1,
-     "anim": "swing",
-     "ao": [
-      128,
-      553.0
-     ],
-     "dur": 0.95
-    },
-    {
-     "id": "e0743",
-     "type": "text",
-     "x": 208,
-     "y": 532,
-     "w": 306,
-     "h": 110,
-     "html": "재난 종류 · 규모,<br>인명 정보 보고",
-     "fs": 32,
-     "color": "title",
-     "weight": 500,
-     "align": "left",
-     "lh": 1.4,
-     "step": 1,
-     "anim": "swing",
-     "ao": [
-      128,
-      557.0
-     ],
-     "dur": 0.95
+     "step": 0,
+     "anim": "fade",
+     "dur": 0.4
     },
     {
      "id": "e0744",
@@ -24595,34 +24541,9 @@
      "stroke": "#0B1B33",
      "sw": 3,
      "radius": 8,
-     "step": 1,
-     "anim": "swing",
-     "ao": [
-      128,
-      569.0
-     ],
-     "dur": 0.95
-    },
-    {
-     "id": "e0745",
-     "type": "text",
-     "x": 208,
-     "y": 698,
-     "w": 306,
-     "h": 110,
-     "html": "지휘차 위치,<br>건물 두 면이 보이는가",
-     "fs": 32,
-     "color": "title",
-     "weight": 500,
-     "align": "left",
-     "lh": 1.4,
-     "step": 1,
-     "anim": "swing",
-     "ao": [
-      128,
-      573.0
-     ],
-     "dur": 0.95
+     "step": 0,
+     "anim": "fade",
+     "dur": 0.4
     },
     {
      "id": "e0746",
@@ -24636,13 +24557,9 @@
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "step": 2,
-     "anim": "swing",
-     "ao": [
-      550,
-      529.0
-     ],
-     "dur": 0.95
+     "step": 0,
+     "anim": "fade",
+     "dur": 0.5
     },
     {
      "id": "e0747",
@@ -24658,13 +24575,10 @@
      "color": "#FFFFFF",
      "radius": 22,
      "weight": 700,
-     "step": 2,
-     "anim": "swing",
-     "ao": [
-      550,
-      529.0
-     ],
-     "dur": 0.95
+     "step": 0,
+     "anim": "rise",
+     "dur": 0.5,
+     "rk": 20
     },
     {
      "id": "e0748",
@@ -24681,34 +24595,9 @@
      "stroke": "#0B1B33",
      "sw": 3,
      "radius": 8,
-     "step": 2,
-     "anim": "swing",
-     "ao": [
-      550,
-      537.0
-     ],
-     "dur": 0.95
-    },
-    {
-     "id": "e0749",
-     "type": "text",
-     "x": 630,
-     "y": 366,
-     "w": 306,
-     "h": 110,
-     "html": "자원이 모자란가<br>→ 대응단계",
-     "fs": 32,
-     "color": "title",
-     "weight": 500,
-     "align": "left",
-     "lh": 1.4,
-     "step": 2,
-     "anim": "swing",
-     "ao": [
-      550,
-      541.0
-     ],
-     "dur": 0.95
+     "step": 0,
+     "anim": "fade",
+     "dur": 0.4
     },
     {
      "id": "e0750",
@@ -24725,34 +24614,9 @@
      "stroke": "#0B1B33",
      "sw": 3,
      "radius": 8,
-     "step": 2,
-     "anim": "swing",
-     "ao": [
-      550,
-      553.0
-     ],
-     "dur": 0.95
-    },
-    {
-     "id": "e0751",
-     "type": "text",
-     "x": 630,
-     "y": 532,
-     "w": 306,
-     "h": 110,
-     "html": "통합 지휘가 필요한가<br>→ 통제단 건의",
-     "fs": 32,
-     "color": "title",
-     "weight": 500,
-     "align": "left",
-     "lh": 1.4,
-     "step": 2,
-     "anim": "swing",
-     "ao": [
-      550,
-      557.0
-     ],
-     "dur": 0.95
+     "step": 0,
+     "anim": "fade",
+     "dur": 0.4
     },
     {
      "id": "e0752",
@@ -24769,34 +24633,9 @@
      "stroke": "#0B1B33",
      "sw": 3,
      "radius": 8,
-     "step": 2,
-     "anim": "swing",
-     "ao": [
-      550,
-      569.0
-     ],
-     "dur": 0.95
-    },
-    {
-     "id": "e0753",
-     "type": "text",
-     "x": 630,
-     "y": 698,
-     "w": 306,
-     "h": 110,
-     "html": "지원이 더 필요한가<br>→ 지원반 · 본부 지휘대",
-     "fs": 32,
-     "color": "title",
-     "weight": 500,
-     "align": "left",
-     "lh": 1.4,
-     "step": 2,
-     "anim": "swing",
-     "ao": [
-      550,
-      573.0
-     ],
-     "dur": 0.95
+     "step": 0,
+     "anim": "fade",
+     "dur": 0.4
     },
     {
      "id": "e0754",
@@ -24810,13 +24649,9 @@
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "step": 3,
-     "anim": "swingr",
-     "ao": [
-      1370,
-      529.0
-     ],
-     "dur": 0.95
+     "step": 0,
+     "anim": "fade",
+     "dur": 0.5
     },
     {
      "id": "e0755",
@@ -24832,13 +24667,10 @@
      "color": "#FFFFFF",
      "radius": 22,
      "weight": 700,
-     "step": 3,
-     "anim": "swingr",
-     "ao": [
-      1370,
-      529.0
-     ],
-     "dur": 0.95
+     "step": 0,
+     "anim": "rise",
+     "dur": 0.5,
+     "rk": 30
     },
     {
      "id": "e0756",
@@ -24855,34 +24687,9 @@
      "stroke": "#D9480F",
      "sw": 3,
      "radius": 8,
-     "step": 3,
-     "anim": "swingr",
-     "ao": [
-      1370,
-      537.0
-     ],
-     "dur": 0.95
-    },
-    {
-     "id": "e0757",
-     "type": "text",
-     "x": 1052,
-     "y": 366,
-     "w": 306,
-     "h": 110,
-     "html": "지휘권 선언,<br>누가 · 몇 시에",
-     "fs": 32,
-     "color": "title",
-     "weight": 500,
-     "align": "left",
-     "lh": 1.4,
-     "step": 3,
-     "anim": "swingr",
-     "ao": [
-      1370,
-      541.0
-     ],
-     "dur": 0.95
+     "step": 0,
+     "anim": "fade",
+     "dur": 0.4
     },
     {
      "id": "e0758",
@@ -24899,34 +24706,9 @@
      "stroke": "#D9480F",
      "sw": 3,
      "radius": 8,
-     "step": 3,
-     "anim": "swingr",
-     "ao": [
-      1370,
-      553.0
-     ],
-     "dur": 0.95
-    },
-    {
-     "id": "e0759",
-     "type": "text",
-     "x": 1052,
-     "y": 532,
-     "w": 306,
-     "h": 110,
-     "html": "인계: 상황 · 조치,<br>자원 · 위험",
-     "fs": 32,
-     "color": "title",
-     "weight": 500,
-     "align": "left",
-     "lh": 1.4,
-     "step": 3,
-     "anim": "swingr",
-     "ao": [
-      1370,
-      557.0
-     ],
-     "dur": 0.95
+     "step": 0,
+     "anim": "fade",
+     "dur": 0.4
     },
     {
      "id": "e0760",
@@ -24943,34 +24725,9 @@
      "stroke": "#D9480F",
      "sw": 3,
      "radius": 8,
-     "step": 3,
-     "anim": "swingr",
-     "ao": [
-      1370,
-      569.0
-     ],
-     "dur": 0.95
-    },
-    {
-     "id": "e0761",
-     "type": "text",
-     "x": 1052,
-     "y": 698,
-     "w": 306,
-     "h": 110,
-     "html": "가동 사실 무전 전파,<br>기관 통보 · 기록",
-     "fs": 32,
-     "color": "title",
-     "weight": 500,
-     "align": "left",
-     "lh": 1.4,
-     "step": 3,
-     "anim": "swingr",
-     "ao": [
-      1370,
-      573.0
-     ],
-     "dur": 0.95
+     "step": 0,
+     "anim": "fade",
+     "dur": 0.4
     },
     {
      "id": "e0762",
@@ -24984,13 +24741,9 @@
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "step": 4,
-     "anim": "swingr",
-     "ao": [
-      1792,
-      529.0
-     ],
-     "dur": 0.95
+     "step": 0,
+     "anim": "fade",
+     "dur": 0.5
     },
     {
      "id": "e0763",
@@ -25006,13 +24759,10 @@
      "color": "#FFFFFF",
      "radius": 22,
      "weight": 700,
-     "step": 4,
-     "anim": "swingr",
-     "ao": [
-      1792,
-      529.0
-     ],
-     "dur": 0.95
+     "step": 0,
+     "anim": "rise",
+     "dur": 0.5,
+     "rk": 40
     },
     {
      "id": "e0764",
@@ -25029,34 +24779,9 @@
      "stroke": "#0B1B33",
      "sw": 3,
      "radius": 8,
-     "step": 4,
-     "anim": "swingr",
-     "ao": [
-      1792,
-      537.0
-     ],
-     "dur": 0.95
-    },
-    {
-     "id": "e0765",
-     "type": "text",
-     "x": 1474,
-     "y": 366,
-     "w": 306,
-     "h": 110,
-     "html": "제1통제선 설치,<br>제2통제선 경찰 요청",
-     "fs": 32,
-     "color": "title",
-     "weight": 500,
-     "align": "left",
-     "lh": 1.4,
-     "step": 4,
-     "anim": "swingr",
-     "ao": [
-      1792,
-      541.0
-     ],
-     "dur": 0.95
+     "step": 0,
+     "anim": "fade",
+     "dur": 0.4
     },
     {
      "id": "e0766",
@@ -25073,34 +24798,9 @@
      "stroke": "#0B1B33",
      "sw": 3,
      "radius": 8,
-     "step": 4,
-     "anim": "swingr",
-     "ao": [
-      1792,
-      553.0
-     ],
-     "dur": 0.95
-    },
-    {
-     "id": "e0767",
-     "type": "text",
-     "x": 1474,
-     "y": 532,
-     "w": 306,
-     "h": 110,
-     "html": "연락관 자리 · 조끼,<br>창구는 상황조사반",
-     "fs": 32,
-     "color": "title",
-     "weight": 500,
-     "align": "left",
-     "lh": 1.4,
-     "step": 4,
-     "anim": "swingr",
-     "ao": [
-      1792,
-      557.0
-     ],
-     "dur": 0.95
+     "step": 0,
+     "anim": "fade",
+     "dur": 0.4
     },
     {
      "id": "e0768",
@@ -25117,13 +24817,383 @@
      "stroke": "#0B1B33",
      "sw": 3,
      "radius": 8,
+     "step": 0,
+     "anim": "fade",
+     "dur": 0.4
+    },
+    {
+     "id": "e0741",
+     "type": "text",
+     "x": 208,
+     "y": 366,
+     "w": 306,
+     "h": 110,
+     "html": "“○○ 선착대장,<br>지휘 시작” 무전 선언",
+     "fs": 32,
+     "color": "title",
+     "weight": 500,
+     "align": "left",
+     "lh": 1.4,
+     "step": 1,
+     "anim": "rise",
+     "dur": 0.45,
+     "delay": 0.0,
+     "rk": 11
+    },
+    {
+     "id": "ck11",
+     "type": "icon",
+     "name": "확인",
+     "x": 146,
+     "y": 360,
+     "w": 56,
+     "h": 56,
+     "color": "#0B1B33",
+     "sw": 3.4,
+     "step": 1,
+     "anim": "wipe",
+     "dur": 0.35,
+     "delay": 0.35
+    },
+    {
+     "id": "e0743",
+     "type": "text",
+     "x": 208,
+     "y": 532,
+     "w": 306,
+     "h": 110,
+     "html": "재난 종류 · 규모,<br>인명 정보 보고",
+     "fs": 32,
+     "color": "title",
+     "weight": 500,
+     "align": "left",
+     "lh": 1.4,
+     "step": 1,
+     "anim": "rise",
+     "dur": 0.45,
+     "delay": 0.55,
+     "rk": 12
+    },
+    {
+     "id": "ck12",
+     "type": "icon",
+     "name": "확인",
+     "x": 146,
+     "y": 526,
+     "w": 56,
+     "h": 56,
+     "color": "#0B1B33",
+     "sw": 3.4,
+     "step": 1,
+     "anim": "wipe",
+     "dur": 0.35,
+     "delay": 0.9
+    },
+    {
+     "id": "e0745",
+     "type": "text",
+     "x": 208,
+     "y": 698,
+     "w": 306,
+     "h": 110,
+     "html": "지휘차 위치,<br>건물 두 면이 보이는가",
+     "fs": 32,
+     "color": "title",
+     "weight": 500,
+     "align": "left",
+     "lh": 1.4,
+     "step": 1,
+     "anim": "rise",
+     "dur": 0.45,
+     "delay": 1.1,
+     "rk": 13
+    },
+    {
+     "id": "ck13",
+     "type": "icon",
+     "name": "확인",
+     "x": 146,
+     "y": 692,
+     "w": 56,
+     "h": 56,
+     "color": "#0B1B33",
+     "sw": 3.4,
+     "step": 1,
+     "anim": "wipe",
+     "dur": 0.35,
+     "delay": 1.45
+    },
+    {
+     "id": "e0749",
+     "type": "text",
+     "x": 630,
+     "y": 366,
+     "w": 306,
+     "h": 110,
+     "html": "자원이 모자란가<br>→ 대응단계",
+     "fs": 32,
+     "color": "title",
+     "weight": 500,
+     "align": "left",
+     "lh": 1.4,
+     "step": 2,
+     "anim": "rise",
+     "dur": 0.45,
+     "delay": 0.0,
+     "rk": 21
+    },
+    {
+     "id": "ck21",
+     "type": "icon",
+     "name": "확인",
+     "x": 568,
+     "y": 360,
+     "w": 56,
+     "h": 56,
+     "color": "#0B1B33",
+     "sw": 3.4,
+     "step": 2,
+     "anim": "wipe",
+     "dur": 0.35,
+     "delay": 0.35
+    },
+    {
+     "id": "e0751",
+     "type": "text",
+     "x": 630,
+     "y": 532,
+     "w": 306,
+     "h": 110,
+     "html": "통합 지휘가 필요한가<br>→ 통제단 건의",
+     "fs": 32,
+     "color": "title",
+     "weight": 500,
+     "align": "left",
+     "lh": 1.4,
+     "step": 2,
+     "anim": "rise",
+     "dur": 0.45,
+     "delay": 0.55,
+     "rk": 22
+    },
+    {
+     "id": "ck22",
+     "type": "icon",
+     "name": "확인",
+     "x": 568,
+     "y": 526,
+     "w": 56,
+     "h": 56,
+     "color": "#0B1B33",
+     "sw": 3.4,
+     "step": 2,
+     "anim": "wipe",
+     "dur": 0.35,
+     "delay": 0.9
+    },
+    {
+     "id": "e0753",
+     "type": "text",
+     "x": 630,
+     "y": 698,
+     "w": 306,
+     "h": 110,
+     "html": "지원이 더 필요한가<br>→ 지원반 · 본부 지휘대",
+     "fs": 32,
+     "color": "title",
+     "weight": 500,
+     "align": "left",
+     "lh": 1.4,
+     "step": 2,
+     "anim": "rise",
+     "dur": 0.45,
+     "delay": 1.1,
+     "rk": 23
+    },
+    {
+     "id": "ck23",
+     "type": "icon",
+     "name": "확인",
+     "x": 568,
+     "y": 692,
+     "w": 56,
+     "h": 56,
+     "color": "#0B1B33",
+     "sw": 3.4,
+     "step": 2,
+     "anim": "wipe",
+     "dur": 0.35,
+     "delay": 1.45
+    },
+    {
+     "id": "e0757",
+     "type": "text",
+     "x": 1052,
+     "y": 366,
+     "w": 306,
+     "h": 110,
+     "html": "지휘권 선언,<br>누가 · 몇 시에",
+     "fs": 32,
+     "color": "title",
+     "weight": 500,
+     "align": "left",
+     "lh": 1.4,
+     "step": 3,
+     "anim": "rise",
+     "dur": 0.45,
+     "delay": 0.0,
+     "rk": 31
+    },
+    {
+     "id": "ck31",
+     "type": "icon",
+     "name": "확인",
+     "x": 990,
+     "y": 360,
+     "w": 56,
+     "h": 56,
+     "color": "#D9480F",
+     "sw": 3.4,
+     "step": 3,
+     "anim": "wipe",
+     "dur": 0.35,
+     "delay": 0.35
+    },
+    {
+     "id": "e0759",
+     "type": "text",
+     "x": 1052,
+     "y": 532,
+     "w": 306,
+     "h": 110,
+     "html": "인계: 상황 · 조치,<br>자원 · 위험",
+     "fs": 32,
+     "color": "title",
+     "weight": 500,
+     "align": "left",
+     "lh": 1.4,
+     "step": 3,
+     "anim": "rise",
+     "dur": 0.45,
+     "delay": 0.55,
+     "rk": 32
+    },
+    {
+     "id": "ck32",
+     "type": "icon",
+     "name": "확인",
+     "x": 990,
+     "y": 526,
+     "w": 56,
+     "h": 56,
+     "color": "#D9480F",
+     "sw": 3.4,
+     "step": 3,
+     "anim": "wipe",
+     "dur": 0.35,
+     "delay": 0.9
+    },
+    {
+     "id": "e0761",
+     "type": "text",
+     "x": 1052,
+     "y": 698,
+     "w": 306,
+     "h": 110,
+     "html": "가동 사실 무전 전파,<br>기관 통보 · 기록",
+     "fs": 32,
+     "color": "title",
+     "weight": 500,
+     "align": "left",
+     "lh": 1.4,
+     "step": 3,
+     "anim": "rise",
+     "dur": 0.45,
+     "delay": 1.1,
+     "rk": 33
+    },
+    {
+     "id": "ck33",
+     "type": "icon",
+     "name": "확인",
+     "x": 990,
+     "y": 692,
+     "w": 56,
+     "h": 56,
+     "color": "#D9480F",
+     "sw": 3.4,
+     "step": 3,
+     "anim": "wipe",
+     "dur": 0.35,
+     "delay": 1.45
+    },
+    {
+     "id": "e0765",
+     "type": "text",
+     "x": 1474,
+     "y": 366,
+     "w": 306,
+     "h": 110,
+     "html": "제1통제선 설치,<br>제2통제선 경찰 요청",
+     "fs": 32,
+     "color": "title",
+     "weight": 500,
+     "align": "left",
+     "lh": 1.4,
      "step": 4,
-     "anim": "swingr",
-     "ao": [
-      1792,
-      569.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.45,
+     "delay": 0.0,
+     "rk": 41
+    },
+    {
+     "id": "ck41",
+     "type": "icon",
+     "name": "확인",
+     "x": 1412,
+     "y": 360,
+     "w": 56,
+     "h": 56,
+     "color": "#0B1B33",
+     "sw": 3.4,
+     "step": 4,
+     "anim": "wipe",
+     "dur": 0.35,
+     "delay": 0.35
+    },
+    {
+     "id": "e0767",
+     "type": "text",
+     "x": 1474,
+     "y": 532,
+     "w": 306,
+     "h": 110,
+     "html": "연락관 자리 · 조끼,<br>창구는 상황조사반",
+     "fs": 32,
+     "color": "title",
+     "weight": 500,
+     "align": "left",
+     "lh": 1.4,
+     "step": 4,
+     "anim": "rise",
+     "dur": 0.45,
+     "delay": 0.55,
+     "rk": 42
+    },
+    {
+     "id": "ck42",
+     "type": "icon",
+     "name": "확인",
+     "x": 1412,
+     "y": 526,
+     "w": 56,
+     "h": 56,
+     "color": "#0B1B33",
+     "sw": 3.4,
+     "step": 4,
+     "anim": "wipe",
+     "dur": 0.35,
+     "delay": 0.9
     },
     {
      "id": "e0769",
@@ -25139,12 +25209,25 @@
      "align": "left",
      "lh": 1.4,
      "step": 4,
-     "anim": "swingr",
-     "ao": [
-      1792,
-      573.0
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.45,
+     "delay": 1.1,
+     "rk": 43
+    },
+    {
+     "id": "ck43",
+     "type": "icon",
+     "name": "확인",
+     "x": 1412,
+     "y": 692,
+     "w": 56,
+     "h": 56,
+     "color": "#0B1B33",
+     "sw": 3.4,
+     "step": 4,
+     "anim": "wipe",
+     "dur": 0.35,
+     "delay": 1.45
     },
     {
      "id": "e0770",
@@ -25163,10 +25246,11 @@
      "weight": 500,
      "step": 5,
      "anim": "wipe",
-     "dur": 0.9
+     "dur": 0.8,
+     "rk": 90
     }
    ],
-   "notes": "[시간] 5분\n\"오늘 내용을 현장 순서대로 한 장에 담았습니다. 도착 즉시, 확대 판단, 전환과 이양, 지휘소와 협력. 열두 가지입니다. 이 장은 유인물로 인쇄해 지휘차에 두셔도 좋습니다.\"\n[클릭] 묶음마다 한 번씩(4번) → ⑤ 아래 띠\n[구분] 강사 의견(근거는 각 장의 출처)\n[출처] 이 교안 1 ~ 4부의 내용을 강사가 현장 순서로 재구성\n[배경 영상] media/tongje-lt-2-v.mp4 — 같은 장면의 어두운 판 영상(힉스필드)의 움직임만 옮긴 밝은 반복 영상. 영상이 안 되는 기기는 그림(media/tongje-lt-2.jpg)이 보임",
+   "notes": "[시간] 5분\n\"오늘 내용을 현장 순서대로 한 장에 담았습니다. 도착 즉시, 확대 판단, 전환과 이양, 지휘소와 협력. 열두 가지입니다. 이 장은 유인물로 인쇄해 지휘차에 두셔도 좋습니다.\"\n[클릭] (장이 열리면 네 묶음의 제목과 빈칸만 — 순서 전체를 먼저 짚음) ① ② ③ ④ 묶음마다 세 항목이 차례로 나오며 체크 표시 → ⑤ 아래 띠\n[구분] 강사 의견(근거는 각 장의 출처)\n[출처] 이 교안 1 ~ 4부의 내용을 강사가 현장 순서로 재구성\n[배경 영상] media/tongje-lt-2-v.mp4 — 같은 장면의 어두운 판 영상(힉스필드)의 움직임만 옮긴 밝은 반복 영상. 영상이 안 되는 기기는 그림(media/tongje-lt-2.jpg)이 보임",
    "time": "5분",
    "section": "정리",
    "bg": {
