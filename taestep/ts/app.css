@@ -1255,3 +1255,18 @@ body.play .play-help .sheet { width: min(620px, 100%); max-height: calc(100dvh -
 body.play.rd-on .play-bar .pg, body.play.rd-on .play-bar #btPg { display: none; } /* 휴대폰 세로 읽기 보기: 쪽 번호는 아래에 늘 있고 구석 번호는 나오지 않는다 — 자리를 [도움말] · [나가기]에 준다 */
 @media (min-width: 700px) and (max-height: 480px) { body.play .play-help .sheet { width: min(780px, 100%); } .play-help .ph-top { padding-top: 8px; padding-bottom: 8px; } .play-help h4 { margin-top: 10px; } .play-help dl > div { padding: 4px 0; } }
 @media print { .play-help { display: none !important; } }
+
+/* ===== 교안 목록 왼쪽 메뉴 정리(2026-12-28) — 쓰임새 세 묶음 · 큰 폴더 안 작은 묶음 · 관리 단추는 접어 둠 ===== */
+.hm-subs { margin: 2px 0 6px 23px; padding-left: 10px; border-left: 1px solid rgba(255, 255, 255, .18); display: flex; flex-direction: column; gap: 1px; }
+body.home .hm-row.hm-sub { height: 32px; min-height: 32px; font-size: 15px; color: #C9C9C6; } body.home .hm-row.hm-sub:hover { color: #fff; }
+body.home .hm-row.hm-sub.on, body.home #subBar .hm-row.on { background: #FAFAF8; color: #171717; box-shadow: none; font-weight: 700; } body.home .hm-row.hm-sub.on small { color: #171717; }
+body.home .hm-nav .chip.hm-row.on.has-sub { background: rgba(255, 255, 255, .08); color: #fff; } body.home .hm-nav .chip.hm-row.on.has-sub small, body.home .hm-nav .chip.hm-row.on.has-sub .hm-ren { color: #EBEBE9; }
+body.home .hm-mngb { margin-top: 12px; } body.home .hm-mngb span, body.home .hm-newf span, body.home .hm-ford span { color: #A9A9A5; }
+body.home:not(.hm-mng) :is(.hm-ford, #btFolders) { display: none; } body.home:not(.hm-mng):not(.hm-dragging) .hm-newf { display: none; }
+.fo-list .fo-g { display: block; padding: 10px 2px 2px; border: 0; background: none; font-size: 13px; font-weight: 700; color: #A9A9A5; }
+#subBar { display: none; }
+@media (max-width: 860px) { .hm-subs { display: none; } #subBar:not([hidden]) { display: flex; gap: 6px; overflow-x: auto; margin: 0 0 12px; scrollbar-width: none; } #subBar::-webkit-scrollbar { display: none; }
+  body.home #subBar .hm-row { width: auto; flex: none; height: 40px; min-height: 40px; padding: 0 12px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 8px; } #subBar .hm-row small { margin-left: 0; } }
+@media (min-width: 861px) { .hm-nav > *, .hm-subs { flex: none; } body.home .hm-nav > .hm-row { height: 34px; min-height: 34px; } body.home .hm-nav h6 { margin: 14px 10px 5px; } .hm-subs > .hm-row { flex: none; margin: 0; } }
+@media (max-width: 600px) { body.home .hm-head #count { font-size: 14px; } body.home .hm-head #count .in { display: none; } body.home .hm-head h1 { font-size: 20px; } }
+body.home .hm-nav .chip.hm-row.on.has-sub .hi { color: #fff; stroke: #fff; } @media (min-width: 861px) { body.home .hm-nav .chip.hm-row.on.has-sub > .hi:first-child { color: #171717; stroke: #171717; } }
