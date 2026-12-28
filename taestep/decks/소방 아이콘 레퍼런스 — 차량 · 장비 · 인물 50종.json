@@ -14,7 +14,7 @@
  "footer": "소방 그림 — 아이콘 50종",
  "folder": "레퍼런스",
  "created": "2026-12-14T13:29:23.000Z",
- "modified": "2026-12-27T13:42:10.308Z",
+ "modified": "2026-12-27T13:42:11.308Z",
  "slides": [
   {
    "id": "cover",
@@ -7266,7 +7266,7 @@
      }
     ]
    },
-   "notes": "[기준 주의] 교안 「소방 레퍼런스 — 차량 · 항공 · 복장 · 계급장 · 헬멧」의 헬멧 · 색 기준과 대조함(2026-12-14). 그 밖의 아이콘은 단순화한 그림이라 세부(반사띠 개수 · 로고 등)는 실물과 다를 수 있음.",
+   "notes": "[기준 주의] 교안 「소방 그림 — 차량 · 복장 · 헬멧 네 방향 도감」의 헬멧 · 색 기준과 대조함(2026-12-14). 그 밖의 아이콘은 단순화한 그림이라 세부(반사띠 개수 · 로고 등)는 실물과 다를 수 있음.",
    "tr": "morph"
   },
   {
@@ -8311,7 +8311,7 @@
      }
     ]
    },
-   "notes": "[프롬프트 전문]\nA single cute glossy 3D clay-style icon of [대상, e.g. a Korean fire pump truck], toy-like rounded shapes, soft studio lighting, gentle soft shadow, three-quarter view from slightly above, bright saturated colors (fire red, safety orange, yellow, navy), centered on a white rounded-square card with a very light grey border, pure white background, no text, no logos, no letters, same style as the attached icon sheet. Square 1024x1024.\n[첨부] media/ref-icon/sheet.jpg (원본 모음)\n[주의] 소방 복장 · 헬멧이 나오면 교안 「소방 레퍼런스」의 기준(헬멧 챙 없음 등)을 함께 지킴.",
+   "notes": "[프롬프트 전문]\nA single cute glossy 3D clay-style icon of [대상, e.g. a Korean fire pump truck], toy-like rounded shapes, soft studio lighting, gentle soft shadow, three-quarter view from slightly above, bright saturated colors (fire red, safety orange, yellow, navy), centered on a white rounded-square card with a very light grey border, pure white background, no text, no logos, no letters, same style as the attached icon sheet. Square 1024x1024.\n[첨부] media/ref-icon/sheet.jpg (원본 모음)\n[주의] 소방 복장 · 헬멧이 나오면 교안 「소방 그림 — 차량 · 복장 · 헬멧 네 방향 도감」의 기준(헬멧 챙 없음 등)을 함께 지킴.",
    "tr": "morph"
   },
   {

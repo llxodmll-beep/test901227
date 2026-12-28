@@ -10303,7 +10303,7 @@
      }
     ]
    },
-   "notes": "[말할 내용] 화면을 시키면 보통 자료가 꽉 찬 한 장만 나온다. 나머지 셋은 이름을 불러야 온다.\n[클릭] 1~4 지시문, 5 결론 띠.\n[우리 판단] 문장은 모두 새로 쓴 것이고 실제로 넣어 결과를 견줘 보지는 않았다. 숫자는 6장과 같다(1초 = KRDS 원문, 10초 = 검색 요약).\n[함께 볼 것] 024(잠깐 뜨는 알림) · 009(화면 상태 낱말) · 012(요청서).\n[출처] 원문 읽음(2026-12-25): KRDS(krds.go.kr) 스피너 · 오류 · 입력폼 · 긴급 공지 / Apple Human Interface Guidelines 「Loading」 · 「Progress indicators」 · 「Writing」 / Android 개발자 문서 「Progress indicators」.",
+   "notes": "[말할 내용] 화면을 시키면 보통 자료가 꽉 찬 한 장만 나온다. 나머지 셋은 이름을 불러야 온다.\n[클릭] 1~4 지시문, 5 결론 띠.\n[우리 판단] 문장은 모두 새로 쓴 것이고 실제로 넣어 결과를 견줘 보지는 않았다. 숫자는 6장과 같다(1초 = KRDS 원문, 10초 = 검색 요약).\n[함께 볼 것] 024(알림과 팝업 고르기) · 009(화면 상태 낱말) · 012(요청서).\n[출처] 원문 읽음(2026-12-25): KRDS(krds.go.kr) 스피너 · 오류 · 입력폼 · 긴급 공지 / Apple Human Interface Guidelines 「Loading」 · 「Progress indicators」 · 「Writing」 / Android 개발자 문서 「Progress indicators」.",
    "tr": "morph"
   },
   {
@@ -10705,5 +10705,5 @@
    "tr": "morph"
   }
  ],
- "modified": "2026-12-25T09:48:50.000Z"
+ "modified": "2026-12-25T09:48:51.000Z"
 }
