@@ -5,8 +5,8 @@ import sys, os, numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 M = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../taestep/media/'); W = 690; Q = 4; BUST = {25, 26, 27, 30}; REP = []
 NEW = {15: 'tongje-n-radio-d.png', 16: 'iso/ic-board-n.png', 35: 'tongje-n-hyd.png', **{n: 'iso/i50-%02d-n.webp' % n for n in (10, 17, 19, 22, 31, 37, 47)}}      # 아이콘 50종 새 그림(2026-12-28, 배경 지움 = tools/tongje-icons/cut.py)
-def ic(n): return Image.open(sys.argv[1] + '/patrol.png' if n == 'pol' else M + (NEW[n] if n in NEW else 'iso/ic-horn-n.png' if n == 21 else 'iso/i50-25-b.webp' if n == 25 else 'iso/i50-hand-d.webp' if n == 'hand' else 'iso/i50-%02d-%s.webp' % (n, 'b' if n in (26, 27, 30) else 'a'))).convert('RGBA')
-VER = dict(hand='f', assess='n', claim='d', tactic='n', rescue='n', order='e', ask='e', info='n', water='n', risk='n', radio='n', plan='n')      # 칸 그림의 판(gen.py 의 IVER 와 같게). 2026-12-28 진압 · 구조 · 안전담당을 아이콘 50종 「인물 · 직무 6종」 새 그림으로
+def ic(n): return Image.open(sys.argv[1] + '/patrol.png' if n == 'pol' else M + (NEW[n] if n in NEW else 'iso/ic-horn-n.png' if n == 21 else 'iso/i50-25-b.webp' if n == 25 else 'iso/i50-hand-e.webp' if n == 'hand' else 'iso/i50-%02d-%s.webp' % (n, 'b' if n in (26, 27, 30) else 'a'))).convert('RGBA')
+VER = dict(hand='n', assess='n', claim='d', tactic='n', rescue='n', order='e', ask='e', info='n', water='n', risk='n', radio='n', plan='n')      # 칸 그림의 판(gen.py 의 IVER 와 같게). 2026-12-28 진압 · 구조 · 안전담당을 아이콘 50종 「인물 · 직무 6종」 새 그림으로
 AREA = 35500      # 아이콘마다 실제로 보이는 면적(높이 246 칸 기준) — 눈에 같은 크기로 보이게
 def tile(h, *L, hose=False):
     if L == ('hand',):      # 지휘권 이양 — 두 지휘관이 무전기를 건넨다(2026-12-28 사용자 요청: 조끼 대신). 무전기가 크게 보이게 허리 위만
