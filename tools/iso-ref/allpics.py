@@ -51,8 +51,8 @@ NEW9 = [("iso/s-stand-radio-back-b.webp", "평가자 · 뒤"), ("iso/s-stand-rad
         ("iso/s-sit-eval-side-b.webp", "평가관 · 옆"), ("iso/s-sit-eval-front-b.webp", "평가관 · 앞"), ("iso/s-sit-control-side-b.webp", "통제석 · 옆"), ("iso/s-sit-control-front-b.webp", "통제석 · 앞")]
 NEW10 = [("firstin-s-side-pump-a.webp", "펌프차 · 옆모습"), ("firstin-s-side-tank-a.webp", "물탱크차 · 옆모습"), ("firstin-s-side-amb-a.webp", "구급차 · 옆모습"), ("firstin-s-radio-b.webp", "무전기 · 세운 모습"),      # 해설집 10 · 15 · 22 · 36 · 40 · 42쪽(2026-12-28 사용자 요청)
         ("firstin-s-prop-gas-b.webp", "LP가스 용기"), ("firstin-s-prop-elec-b.webp", "전봇대 변압기"), ("firstin-s-dx-crack-ta.webp", "벽 균열"), ("firstin-s-dx-fall-ta.webp", "외장재 낙하")]
-NEW13 = [("iso/i50-25-b.webp", "현장지휘관 · 무전"), ("iso/i50-hand-c.webp", "지휘권 이양 · 무전기"), ("firstin-s-who-crew-b.webp", "진압대원 · 검정"), ("firstin-s-who-resc-b.webp", "구조대원 · 적색"),
-         ("firstin-s-ind-assess-d.webp", "상황평가"), ("firstin-s-ind-order-d.webp", "임무 지시"), ("firstin-s-ind-claim-d.webp", "지휘권 선언"), ("firstin-s-ind-hand-e.webp", "이양 · 작은 칸")]      # 2026-12-28 헬멧 앞 새매 = 공식 도안(firstin-deck/cut/r74_emblem.py)
+NEW13 = [("iso/i50-25-b.webp", "현장지휘관 · 무전"), ("iso/i50-hand-d.webp", "지휘권 이양 · 무전기"), ("firstin-s-who-crew-b.webp", "진압대원 · 검정"), ("firstin-s-who-resc-b.webp", "구조대원 · 적색"),
+         ("firstin-s-ind-assess-d.webp", "상황평가"), ("firstin-s-ind-order-d.webp", "임무 지시"), ("firstin-s-ind-claim-d.webp", "지휘권 선언"), ("firstin-s-ind-hand-f.webp", "이양 · 작은 칸")]      # 2026-12-28 헬멧 앞 새매 = 공식 도안(firstin-deck/cut/r74_emblem.py)
 NEW12 = [("firstin-s-ind-assess-b.webp", "상황평가 · 보고"), ("firstin-s-ind-tactic-b.webp", "불길에 방수"), ("firstin-s-ind-order-b.webp", "임무 지시"), ("firstin-s-ind-rescue-b.webp", "구조 → 구급차"),
          ("firstin-s-ind-ask-b.webp", "질의응답"), ("firstin-s-ind-claim-b.webp", "지휘권 선언"), ("firstin-s-ind-plan-b.webp", "전략 갈림길"), ("firstin-s-ind-more-b.webp", "소방 · 경찰 지원")]      # 2026-12-28 해설집 17쪽 지표 열세 개를 한 기준의 무대로 맞춘 것(cut/r67_stage.py)
 NEW11 = [("firstin-s-ind-info-b.webp", "정보수집 · 전파"), ("firstin-s-ind-water-b.webp", "소화전 → 물탱크차"), ("firstin-s-ind-risk-b.webp", "드론 · 영상 송출"), ("firstin-s-ind-radio-b.webp", "무전 교신"),

@@ -4,7 +4,7 @@
 import sys, os, numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 M = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../taestep/media/'); W = 690; Q = 4; BUST = {25, 26, 27, 30}; REP = []
-def ic(n): return Image.open(sys.argv[1] + '/patrol.png' if n == 'pol' else M + ('iso/ic-horn-n.png' if n == 21 else 'iso/i50-25-b.webp' if n == 25 else 'iso/i50-hand-c.webp' if n == 'hand' else 'iso/i50-%02d-a.webp' % n)).convert('RGBA')
+def ic(n): return Image.open(sys.argv[1] + '/patrol.png' if n == 'pol' else M + ('iso/ic-horn-n.png' if n == 21 else 'iso/i50-25-b.webp' if n == 25 else 'iso/i50-hand-d.webp' if n == 'hand' else 'iso/i50-%02d-a.webp' % n)).convert('RGBA')
 AREA = 35500      # 아이콘마다 실제로 보이는 면적(높이 246 칸 기준) — 눈에 같은 크기로 보이게
 def tile(h, *L, hose=False):
     if L == ('hand',):      # 지휘권 이양 — 두 지휘관이 무전기를 건넨다(2026-12-28 사용자 요청: 조끼 대신). 무전기가 크게 보이게 허리 위만
@@ -30,6 +30,6 @@ T = dict(assess=(246, 25, 47), tactic=(246, 26, 37), order=(246, 25, 26, 27), re
 if __name__ == '__main__':
     t = Image.new('RGB', (1500, 1210), (17, 24, 42))
     for i, (k, v) in enumerate(T.items()):
-        z = tile(v[0], *v[1:], hose=k == 'water'); z.save(M + 'firstin-s-ind-%s-%s.webp' % (k, 'e' if k == 'hand' else 'd' if k in ('assess', 'order', 'ask', 'claim') else 'c'), quality=93, method=6);      # -d = 새 지휘관(25-b) · -e = 무전기를 건네고 받는 자세
+        z = tile(v[0], *v[1:], hose=k == 'water'); z.save(M + 'firstin-s-ind-%s-%s.webp' % (k, 'f' if k == 'hand' else 'd' if k in ('assess', 'order', 'ask', 'claim') else 'c'), quality=93, method=6);      # -d = 새 지휘관(25-b) · -f = 무전기를 건네고 받는 자세
         c, r = min(i // 5, 2), i - 5 * min(i // 5, 2); s = z.resize((round(W * .7), round(z.height * .7)), Image.LANCZOS); t.paste(s, (10 + c * 497, 10 + r * 180), s); q = z.resize((230, round(z.height / 3)), Image.LANCZOS); t.paste(q, (10 + c * 497 + r % 2 * 240, 930 + r // 2 * 95), q)
     if len(sys.argv) > 2: t.save(sys.argv[2], quality=94); print(REP)

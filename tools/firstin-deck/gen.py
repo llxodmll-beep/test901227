@@ -235,6 +235,10 @@ KEY = dict(
     radio=[(0, '교신 네 박자', ['호출', '응답', '송신', '복창']), (1, '무전 통제', ['지휘관 중심', '불능 시 조치']), (2, '긴급 보고', ['우선순위보고', '위치 · 인원'])],
     handover=[(0, '이양 준비', ['지휘팀장 도착', '대면']), (0, '브리핑 네 가지', ['구조대상자', '화재상황', '대응활동 · 소방력', '위험요소']), (0, '모두에게 알림', ['지휘권 인수', '전 대원 전파'])],
     qa=[(0, '답하는 순서(강사 의견)', ['결론 먼저', '판단 근거', '절차 용어'])])
+# 클릭마다 판 가운데에 뜨는 그림(2026-12-28 — 21쪽에만 그림이 있고 나머지 장면 쪽은 가운데가 비어 있던 것을 통일). 해설 쪽 큰 그림(s-dx-…)을 함께 쓴다
+KPIC = {'enroute': ['say-iba', 'fire-ia'], 'declare': ['say-iba'], 'sizeup': ['size-jba', 'sideA-ia', 'do-iba'], 'strategy': ['act-ia', 'def-ia'], 'priority': ['crew-ha', 'resc-ia', 'act-ia'],
+        'deploy': ['cut-ia', 'door-ib', 'near-ia', 'pump-iba', 'hyd-ga', 'pcrew-jba'], 'assign': ['do-iba', 'both-ba'], 'request': ['amb-jba', 'ctl-la'], 'risk': ['two-jba', 'fall-ja', 'ev-ia', '', 'do-iba'],
+        'risk-a': ['ev-ia', 'do-iba'], 'risk-b': ['', '', 'vic-ia', 'do-iba'], 'safety': ['vic-jba', 'rit-kba', 'all-ha'], 'radio': ['sayh-ha', 'dead-wa', 'vic-ia'], 'handover': ['pass-wa', 'mon-iba', 'all-ha'], 'qa': ['']}
 CLICKS = dict(enroute=2, declare=1, sizeup=3, strategy=2, priority=3, deploy=6, assign=2, request=2, risk=5, safety=3, radio=3, handover=3, qa=1)
 for i in IND:
     i['keys'] = KEY[i['shot']]
@@ -284,10 +288,15 @@ def panel(i):
         out.append(S(L, sy + round(sf * .5), 10, 10, '#FF9A4D', shape='ellipse', radius=5, anim='none'))
         out.append(T(L + 20, sy, tw - 18, sh, tx, sf, '#F4F6FB', 650, lh=1.36, ls=-0.04, anim='none'))
     ky = max(y + 10, 1036 - 52 - nk * 74)
+    py, ph = y + 6, min(ky - y - 26, 262)
     for k, (si, lab, ws) in enumerate(i['keys']):
         kw = dict(step=k + 1) if i['shot'] != 'qa' else {}
         if k + 1 < len(i['keys']): kw['exit'] = k + 2
         h = 64
+        pic = (KPIC.get(i['shot']) or [''] * 9)[k:k + 1]
+        if ph >= 120 and pic and pic[0]:
+            q = dict(kw, exit=3) if i['shot'] == 'enroute' and k == 1 else kw
+            out += [dict(img('s-dx-%s.webp' % pic[0], L, py + (ky - y - 26 - ph) / 2, tw, ph, fit='cover', anim='zoom', dur=.55, delay=.1, rd=0, **q), radius=10), S(L, py + (ky - y - 26 - ph) / 2, tw, ph, 'rgba(0,0,0,0)', shape='round', radius=10, stroke='rgba(255,255,255,.24)', sw=2, anim='fade', delay=.35, rd=0, **q)]
         out.append(T(L, ky, tw, 36, '핵심 단어　<span style="color:#FFFFFF">%s</span>' % lab, 27, '#FF9A4D', 800, ls=-0.03, anim='fade', **kw))
         for j, w in enumerate(ws):
             yy = ky + 50 + j * (h + 10)
@@ -1129,7 +1138,7 @@ STAGE = {'strategy': [
     (2, [('stop-ma', '불필요한 교신은 막는다', _R), ('dead-ma', '무전 불능 시 조치를 정한다', _B)], '', None),
     (0, [], '', None, dict(fn='urgent'))],
  'qa': [None, (3, [('exam-kba', '가상(VR) 현장지휘', None), ('ask-kba', '확인하지 못한 역량', None), ('judge-kba', '질문으로 다시 평가', _O)], '5분', _O, dict(link='>>', mark=1)), None],
- 'handover': [((1, 2), [('give-wa', '가능한 대면으로', _T), ('mon-iba', '인수인계 브리핑', None), ('all-ha', '적절한 시점에 모든 구성원에게 알림', None)], '', None, dict(hs=(1.45, 1))), (2, [('vic-ia', '구조대상자', None), ('fire-ia', '화재상황', None), ('res-ia', '대응활동 및 추가 소방력 현황', None), ('ev-ia', '위험요소', None)], '', _B), None]}
+ 'handover': [((1, 2), [('pass-wa', '가능한 대면으로', _T), ('mon-iba', '인수인계 브리핑', None), ('all-ha', '적절한 시점에 모든 구성원에게 알림', None)], '', None, dict(hs=(1.45, 1))), (2, [('vic-ia', '구조대상자', None), ('fire-ia', '화재상황', None), ('res-ia', '대응활동 및 추가 소방력 현황', None), ('ev-ia', '위험요소', None)], '', _B), None]}
 
 
 def stage(shot, k, head_, X=706, Y=232, W=1118, H=768):
@@ -1826,7 +1835,7 @@ for k, (pt, col, a0, n_) in enumerate(TIER):
         els.append(S(x, y, w, h, CARD, shape='round', radius=12, stroke=LINE, sw=2, step=st, anim='fold', delay=d)); els.append(S(x, y, 8, h, col, shape='rect', radius=0, step=st, anim='fade', delay=d + .1))
         if k < 2: els.append(T(x + 28, y, w - (270 if k == 0 else 44), h, i['name'] + (' <span style="color:%s">★</span>' % OR if i['star'] else ''), 33 if k == 0 else 29, INK, 800, lh=h / (33 if k == 0 else 29), ls=-0.03, step=st, anim='fade', delay=d + .12))
         else: els.append(T(x + 22, y + 9, w - 26, 68, '<br>'.join(TWO[i['name']]), 27, INK, 800, nogrow=1, lh=1.22, ls=-0.03, step=st, anim='fade', delay=d + .12))
-        els.append(img('s-ind-%s-%s.webp' % ((lambda z: (z, 'e' if z == 'hand' else 'd' if z in ('assess', 'order', 'ask', 'claim') else 'c'))((IND10, IND7, IND5)[k][i['name']])), *((x + w - 236, y + 4, 230, 82) if k < 2 else (x + 18, y + h - 76, 231, 70)), fit='contain', step=st, anim='pop', delay=round(d + .25, 2)))
+        els.append(img('s-ind-%s-%s.webp' % ((lambda z: (z, 'f' if z == 'hand' else 'd' if z in ('assess', 'order', 'ask', 'claim') else 'c'))((IND10, IND7, IND5)[k][i['name']])), *((x + w - 236, y + 4, 230, 82) if k < 2 else (x + 18, y + h - 76, 231, 70)), fit='contain', step=st, anim='pop', delay=round(d + .25, 2)))
 xp = X0 + W0 * .7
 els += [S(xp - 3, 262, 6, 126, RED_, shape='rect', radius=0, step=2, anim='drop', delay=1.3), S(xp - 100, 212, 200, 50, RED_, '합격선 70점', 28, '#FFFFFF', radius=25, step=2, anim='pop', delay=1.5)]
 els.append(band('10점 다섯 개를 모두 받아도 50점' + ARW + '7점 지표까지 챙겨야 70점을 넘는다', 4))
