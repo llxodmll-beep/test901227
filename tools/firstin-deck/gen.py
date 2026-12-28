@@ -238,7 +238,7 @@ KEY = dict(
     qa=[(0, '답하는 순서(강사 의견)', ['결론 먼저', '판단 근거', '절차 용어'])])
 # 클릭마다 판 가운데에 뜨는 그림(2026-12-28 — 21쪽에만 그림이 있고 나머지 장면 쪽은 가운데가 비어 있던 것을 통일). 해설 쪽 큰 그림(s-dx-…)을 함께 쓴다
 KPIC = {'enroute': ['say-iba', 'fire-ia'], 'declare': ['say-iba'], 'sizeup': ['size-jba', 'sideA-ia', 'do-iba'], 'strategy': ['act-ia', 'def-ia'], 'priority': ['crew-ha', 'resc-ia', 'act-ia'],
-        'deploy': ['cut-ia', 'door-ib', 'near-ia', 'pump-iba', 'hyd-ga', 'pcrew-jba'], 'assign': ['do-iba', 'adj-wa'], 'request': ['amb-jba', 'ctl-la'], 'risk': ['two-jba', 'fall-ja', 'ev-ia', '', 'do-iba'],
+        'deploy': ['cut-ia', 'door-ib', 'near-ia', 'pump-iba', 'hyd-ga', 'pcrew-jba'], 'assign': ['do-wa', 'adj-wa'], 'request': ['amb-jba', 'ctl-la'], 'risk': ['two-jba', 'fall-ja', 'ev-ia', '', 'do-iba'],
         'risk-a': ['ev-ia', 'do-iba'], 'risk-b': ['', '', 'vic-ia', 'do-iba'], 'safety': ['vic-jba', 'rit-kba', 'all-ha'], 'radio': ['sayh-ha', 'dead-wn', 'urgent-wa'], 'handover': ['pass-wn', 'mon-iba', 'all-ha'], 'qa': ['']}
 CLICKS = dict(enroute=2, declare=1, sizeup=3, strategy=2, priority=3, deploy=6, assign=2, request=2, risk=5, safety=3, radio=3, handover=3, qa=1)
 for i in IND:
@@ -277,6 +277,7 @@ def panel(i):
         subs = []; y = y00; lh_ = round(sf * 1.36)
         for sb in i['sub']:
             tx = sb.replace('<br>', ' ')
+            if tx.endswith('(대원안전 – 인명구조 – 재산보호 – 사고안정화 – 환경보호)') and i['shot'] == 'priority': tx = '전술 우선순위에 따른 대응<br>(대원안전 – 인명구조 –<br>재산보호 – 사고안정화 –<br>환경보호)'      # 잡아 둔 네 줄에 맞춰 끊는다(강조 칸 아래가 한 줄 비던 것)
             n = lines_(tx, sf, tw - 20)
             subs.append((y, n * lh_ + 4, tx)); y += n * lh_ + 15
         if y + 10 + 52 + nk * 74 < 1046: break
