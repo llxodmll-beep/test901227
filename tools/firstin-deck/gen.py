@@ -1124,7 +1124,7 @@ STAGE = {'strategy': [
  'enroute': [      # 아래 여섯 쪽 = 2026-12-28 사용자 요청 「22, 25, 40, 44, 47, 52페이지도 이어서 보완해줘」(그림: cut/r72_six.py)
     ((3, 4), [('fire-jba', '재난유형', _T), ('size-jba', '규모', _T), ('vic-jba', '인명피해', _T), ('ctl-la', '신고자 추가정보', None), ('sky2-la', '날씨', None), ('dusk-la', '시간대', None), ('tab-ln', '대상물 정보', None)], '', None, dict(rows=[('출동<br>지령', _T), ('출동<br>중', _O)])),
     (3, [('tab-kbn', '119현장지원<br>시스템 등', None), ('size-kba', '건물 정보 확인', _B), ('ctl-kba', '모자란 것은 상황실에', None)], '상황실에 다시 묻는다', _B, dict(link='>>')),
-    ((2, 3), [('vic-jba', '구조대상자', _O), ('fire-jba', '위험요인', _O), ('pump-jba', '펌프차', None), ('tank-jba', '물탱크차', None), ('amb-jba', '구급차', None)], '함께 출동하는 대 전체에 무전으로', None, dict(rows=[('중요<br>정보', _O), ('함께<br>출동', '#33415F')]))],
+    ((2, 3), [('vic-jba', '구조대상자', _O), ('fire-jba', '위험요인', _O), ('pump-jba', '진압대', None), ('resq-jba', '구조대', None), ('amb-jba', '구급대', None)], '함께 출동하는 대 전체에 무전으로', None, dict(rows=[('중요<br>정보', _O), ('함께<br>출동', '#33415F')]))],
  'declare': [
     (3, [('arr-kba', '현장 도착', None), ('say-kba', '도착 보고 + 지휘권 선언', _T), ('gap-kba', '늦어지면 지휘 공백', _R)], '', None, dict(link='> ')),
     (2, [('pump-iba', '출동대 명칭', None), ('do-iba', '지휘권 장악', None), ('who-iba', '지휘관 신원', None), ('pin-iba', '지휘소 위치', None)], '네 가지를 함께 알린다', _B),
@@ -1540,8 +1540,8 @@ def practice_slide():
     e = head('④ 의사소통, 지휘권 이양', '짝과 함께, 무전으로 말해 본다', '2인 1조 · 4분')
     # 두 역할과 네 박자
     e += [S(96, 226, 1240, 300, CARD, shape='round', radius=16, stroke=LINE, sw=2, anim='rise')]
-    for x, ic, a, b, c in ((120, 25, '선착대장', '부르고 지시한다', OR), (1040, 26, '출동대', '응답하고 복창한다', TEAL)):
-        e += [iso('i50-%02d-a.webp' % ic, x + 34, 238, 200, 178, fit='contain', anim='zoom', delay=.3, rd=0), S(x, 420, 270, 50, c, a, 32, '#FFFFFF', shape='round', radius=10, anim='rise', delay=.4), T(x - 20, 474, 310, 44, b, 28, SUB, 700, 'center', lh=1.4, ls=-0.03, anim='fade', delay=.5)]
+    for x, ic, ix, iw, a, b, c in ((120, 'cmdr', 141, 228, '선착대장', '부르고 지시한다', OR), (1040, 'crew', 1025, 300, '출동대', '응답하고 복창한다', TEAL)):      # 그림: cut/r82_prac.py
+        e += [img('s-prac-%s-a.webp' % ic, ix, 234, iw, 187.5, fit='contain', anim='zoom', delay=.3, rd=0), S(x, 420, 270, 50, c, a, 32, '#FFFFFF', shape='round', radius=10, anim='rise', delay=.4), T(x - 20, 474, 310, 44, b, 28, SUB, 700, 'center', lh=1.4, ls=-0.03, anim='fade', delay=.5)]
     for k, (t, c, rt) in enumerate((('호출', OR, 1), ('응답', TEAL, 0), ('송신', OR, 1), ('복창', TEAL, 0))):
         y = 244 + 66 * k; d = round(.6 + .3 * k, 2)
         e += [S(420, y, 590, 54, 'rgba(255,255,255,.08)', shape='round', radius=27, anim='fade', delay=d), S(560, y, 310, 54, c, '%d  %s' % (k + 1, t), 32, '#FFFFFF', shape='round', radius=27, anim='left' if rt else 'right', delay=d + .1),
@@ -2621,7 +2621,7 @@ for _s in deck['slides']:
 for _s in deck['slides']:
     for _e in _s['els']:
         _m = re.search(r'firstin-s-dx-(fire|size|vic)-(?:ia|jba)[.]webp', _e.get('src') or '')
-        if _m and _e['type'] == 'image' and _e['w'] >= 200: _e.update(src='media/firstin-v-dx-%s-a.jpg' % _m[1], vsrc='media/firstin-v-dx-%s-a.mp4' % _m[1], fit='cover')
+        if _m and _e['type'] == 'image' and _e['w'] >= 200: _v = _m[1] + '-b'; _e.update(src='media/firstin-v-dx-%s.jpg' % _v, vsrc='media/firstin-v-dx-%s.mp4' % _v, fit='cover', **({'py': 100} if _m[1] == 'fire' and _e['w'] / _e['h'] > 1.55 else {}))      # fire-b = 2026-12-29 town/winfire3d.py, vic-b · size-b = 얼굴 겹침 없는 반복(town/vicloop.py). 넓은 칸은 창턱이 보이게 아래쪽을 보인다
 # 오른쪽 판 그림에서 사람이 잘리던 두 칸은 보이는 자리를 옮긴다(2026-12-28 37쪽 지적 뒤 같은 문제를 찾아 고침): 39쪽 상황실 요원 머리, 33쪽 구조대상자
 for _s in deck['slides']:
     for _e in _s['els']:

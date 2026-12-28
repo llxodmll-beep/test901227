@@ -15,7 +15,7 @@
  "footer": "실기평가표 해설",
  "folder": "I.C.T.C 교육안",
  "created": "2026-12-24T00:00:00.000Z",
- "modified": "2026-12-28T14:59:58.000Z",
+ "modified": "2026-12-28T16:20:36.000Z",
  "slides": [
   {
    "id": "opening",
@@ -20267,7 +20267,7 @@
      "y": 456.0,
      "w": 388,
      "h": 262,
-     "src": "media/firstin-v-dx-fire-a.jpg",
+     "src": "media/firstin-v-dx-fire-b.jpg",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -20280,7 +20280,7 @@
      "rd": 0,
      "step": 2,
      "exit": 3,
-     "vsrc": "media/firstin-v-dx-fire-a.mp4"
+     "vsrc": "media/firstin-v-dx-fire-b.mp4"
     },
     {
      "id": "s0966",
@@ -21182,7 +21182,7 @@
      "y": 320,
      "w": 308.0,
      "h": 280.0,
-     "src": "media/firstin-v-dx-fire-a.jpg",
+     "src": "media/firstin-v-dx-fire-b.jpg",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -21195,7 +21195,7 @@
      "step": 1,
      "exit": 2,
      "rd": 0,
-     "vsrc": "media/firstin-v-dx-fire-a.mp4"
+     "vsrc": "media/firstin-v-dx-fire-b.mp4"
     },
     {
      "id": "s0996",
@@ -21252,7 +21252,7 @@
      "y": 320,
      "w": 308.0,
      "h": 280.0,
-     "src": "media/firstin-v-dx-size-a.jpg",
+     "src": "media/firstin-v-dx-size-b.jpg",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -21265,7 +21265,7 @@
      "step": 1,
      "exit": 2,
      "rd": 0,
-     "vsrc": "media/firstin-v-dx-size-a.mp4"
+     "vsrc": "media/firstin-v-dx-size-b.mp4"
     },
     {
      "id": "s0999",
@@ -21322,7 +21322,7 @@
      "y": 320,
      "w": 308.0,
      "h": 280.0,
-     "src": "media/firstin-v-dx-vic-a.jpg",
+     "src": "media/firstin-v-dx-vic-b.jpg",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -21335,7 +21335,7 @@
      "step": 1,
      "exit": 2,
      "rd": 0,
-     "vsrc": "media/firstin-v-dx-vic-a.mp4"
+     "vsrc": "media/firstin-v-dx-vic-b.mp4"
     },
     {
      "id": "s1002",
@@ -22974,7 +22974,7 @@
      "y": 320,
      "w": 470.0,
      "h": 280.0,
-     "src": "media/firstin-v-dx-vic-a.jpg",
+     "src": "media/firstin-v-dx-vic-b.jpg",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -22987,7 +22987,7 @@
      "step": 3,
      "exit": 4,
      "rd": 0,
-     "vsrc": "media/firstin-v-dx-vic-a.mp4"
+     "vsrc": "media/firstin-v-dx-vic-b.mp4"
     },
     {
      "id": "s1071",
@@ -23044,10 +23044,10 @@
      "y": 320,
      "w": 470.0,
      "h": 280.0,
-     "src": "media/firstin-v-dx-fire-a.jpg",
+     "src": "media/firstin-v-dx-fire-b.jpg",
      "fit": "cover",
      "px": 50,
-     "py": 50,
+     "py": 100,
      "zoom": 1,
      "mask": "none",
      "radius": 12,
@@ -23057,7 +23057,7 @@
      "step": 3,
      "exit": 4,
      "rd": 0,
-     "vsrc": "media/firstin-v-dx-fire-a.mp4"
+     "vsrc": "media/firstin-v-dx-fire-b.mp4"
     },
     {
      "id": "s1074",
@@ -23162,7 +23162,7 @@
      "h": 54,
      "shape": "round",
      "fill": "rgb(24,33,58)",
-     "html": "펌프차",
+     "html": "진압대",
      "fs": 34,
      "color": "#FFFFFF",
      "radius": 12,
@@ -23208,7 +23208,7 @@
      "y": 658.0,
      "w": 308.0,
      "h": 280.0,
-     "src": "media/firstin-s-dx-tank-jba.webp",
+     "src": "media/firstin-s-dx-resq-jba.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -23231,7 +23231,7 @@
      "h": 54,
      "shape": "round",
      "fill": "rgb(24,33,58)",
-     "html": "물탱크차",
+     "html": "구조대",
      "fs": 34,
      "color": "#FFFFFF",
      "radius": 12,
@@ -23300,7 +23300,7 @@
      "h": 54,
      "shape": "round",
      "fill": "rgb(24,33,58)",
-     "html": "구급차",
+     "html": "구급대",
      "fs": 34,
      "color": "#FFFFFF",
      "radius": 12,
@@ -23760,7 +23760,7 @@
      "rk": 950
     }
    ],
-   "notes": "[시간] 3분 · 클릭 4번\n(클릭 1) \"출동지령에서 셋, 달리면서 넷입니다. 지령에서는 재난유형 · 규모 · 인명피해, 출동 중에는 신고자 추가정보 · 날씨 · 시간대 · 대상물 정보입니다.\"\n(클릭 2) \"건물 정보는 119현장지원시스템 등으로 미리 봅니다. 모자란 것은 상황실에 다시 묻습니다. 다시 묻는 것도 정보수집입니다.\"\n(클릭 3) \"모은 정보는 나만 알면 소용이 없습니다. 구조대상자와 위험요인은 함께 출동하는 대원 모두가 알게 전파합니다.\"\n(클릭 4) 세 줄을 한 번에 되짚고 넘어간다.\n[출처] 선착대장 실기평가표 표준해설서 · 현장지휘론(중앙소방학교) p.273~274 (선착대장이 출동단계별로 수집할 정보)",
+   "notes": "[시간] 3분 · 클릭 4번\n(클릭 1) \"출동지령에서 셋, 달리면서 넷입니다. 지령에서는 재난유형 · 규모 · 인명피해, 출동 중에는 신고자 추가정보 · 날씨 · 시간대 · 대상물 정보입니다.\"\n(클릭 2) \"건물 정보는 119현장지원시스템 등으로 미리 봅니다. 모자란 것은 상황실에 다시 묻습니다. 다시 묻는 것도 정보수집입니다.\"\n(클릭 3) \"모은 정보는 나만 알면 소용이 없습니다. 구조대상자와 위험요인은 함께 출동하는 대 전체가 알게 무전으로 전파합니다. 진압대(펌프차) · 구조대(구조공작차) · 구급대(구급차)가 이 무전을 함께 듣습니다. 구조대는 조금 늦게 도착하지만, 같은 현장으로 출동 중이라 함께 듣습니다.\"\n(클릭 4) 세 줄을 한 번에 되짚고 넘어간다.\n[출처] 선착대장 실기평가표 표준해설서 · 현장지휘론(중앙소방학교) p.273~274 (선착대장이 출동단계별로 수집할 정보)",
    "section": "① 출동중 상황관리",
    "tr": "fade",
    "time": "3분"
@@ -29799,7 +29799,7 @@
      "y": 489.0,
      "w": 388,
      "h": 253,
-     "src": "media/firstin-v-dx-size-a.jpg",
+     "src": "media/firstin-v-dx-size-b.jpg",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -29812,7 +29812,7 @@
      "rd": 0,
      "step": 1,
      "exit": 2,
-     "vsrc": "media/firstin-v-dx-size-a.mp4"
+     "vsrc": "media/firstin-v-dx-size-b.mp4"
     },
     {
      "id": "s1349",
@@ -55461,10 +55461,10 @@
      "y": 320,
      "w": 528.0,
      "h": 280.0,
-     "src": "media/firstin-v-dx-fire-a.jpg",
+     "src": "media/firstin-v-dx-fire-b.jpg",
      "fit": "cover",
      "px": 50,
-     "py": 50,
+     "py": 100,
      "zoom": 1,
      "mask": "none",
      "radius": 12,
@@ -55474,7 +55474,7 @@
      "step": 2,
      "exit": 3,
      "rd": 0,
-     "vsrc": "media/firstin-v-dx-fire-a.mp4"
+     "vsrc": "media/firstin-v-dx-fire-b.mp4"
     },
     {
      "id": "s2433",
@@ -71222,7 +71222,7 @@
      "y": 541.0,
      "w": 388,
      "h": 201,
-     "src": "media/firstin-v-dx-vic-a.jpg",
+     "src": "media/firstin-v-dx-vic-b.jpg",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -71235,7 +71235,7 @@
      "rd": 0,
      "step": 1,
      "exit": 2,
-     "vsrc": "media/firstin-v-dx-vic-a.mp4"
+     "vsrc": "media/firstin-v-dx-vic-b.mp4"
     },
     {
      "id": "s3318",
@@ -72305,7 +72305,7 @@
      "y": 320,
      "w": 308.0,
      "h": 280.0,
-     "src": "media/firstin-v-dx-vic-a.jpg",
+     "src": "media/firstin-v-dx-vic-b.jpg",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -72318,7 +72318,7 @@
      "step": 1,
      "exit": 2,
      "rd": 0,
-     "vsrc": "media/firstin-v-dx-vic-a.mp4"
+     "vsrc": "media/firstin-v-dx-vic-b.mp4"
     },
     {
      "id": "s3373",
@@ -81387,11 +81387,11 @@
     {
      "id": "i3772",
      "type": "image",
-     "x": 154,
-     "y": 238,
-     "w": 200,
-     "h": 178,
-     "src": "media/iso/i50-25-a.webp",
+     "x": 141,
+     "y": 234,
+     "w": 228,
+     "h": 187.5,
+     "src": "media/firstin-s-prac-cmdr-a.webp",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -81443,11 +81443,11 @@
     {
      "id": "i3775",
      "type": "image",
-     "x": 1074,
-     "y": 238,
-     "w": 200,
-     "h": 178,
-     "src": "media/iso/i50-26-a.webp",
+     "x": 1025,
+     "y": 234,
+     "w": 300,
+     "h": 187.5,
+     "src": "media/firstin-s-prac-crew-a.webp",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -85248,7 +85248,7 @@
      "y": 320,
      "w": 528.0,
      "h": 280.0,
-     "src": "media/firstin-v-dx-vic-a.jpg",
+     "src": "media/firstin-v-dx-vic-b.jpg",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -85261,7 +85261,7 @@
      "step": 2,
      "exit": 3,
      "rd": 0,
-     "vsrc": "media/firstin-v-dx-vic-a.mp4"
+     "vsrc": "media/firstin-v-dx-vic-b.mp4"
     },
     {
      "id": "s3948",
@@ -85362,10 +85362,10 @@
      "y": 320,
      "w": 528.0,
      "h": 280.0,
-     "src": "media/firstin-v-dx-fire-a.jpg",
+     "src": "media/firstin-v-dx-fire-b.jpg",
      "fit": "cover",
      "px": 50,
-     "py": 50,
+     "py": 100,
      "zoom": 1,
      "mask": "none",
      "radius": 12,
@@ -85375,7 +85375,7 @@
      "step": 2,
      "exit": 3,
      "rd": 0,
-     "vsrc": "media/firstin-v-dx-fire-a.mp4"
+     "vsrc": "media/firstin-v-dx-fire-b.mp4"
     },
     {
      "id": "s3952",
@@ -104611,7 +104611,7 @@
      "y": 456.0,
      "w": 388,
      "h": 262,
-     "src": "media/firstin-v-dx-vic-a.jpg",
+     "src": "media/firstin-v-dx-vic-b.jpg",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -104624,7 +104624,7 @@
      "rd": 0,
      "step": 3,
      "exit": 4,
-     "vsrc": "media/firstin-v-dx-vic-a.mp4"
+     "vsrc": "media/firstin-v-dx-vic-b.mp4"
     },
     {
      "id": "s3064",
