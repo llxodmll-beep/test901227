@@ -208,6 +208,13 @@ html body .btn,html body .lnk{font-size:16px}html body .btn.sm{min-height:40px;f
 /* 휴대전화: 고르는 칸을 두 칸 폭에 맞춰 세 줄로(전에는 너비가 제각각인 네다섯 줄) */
 @media (max-width:560px){.bar{display:grid;grid-template-columns:minmax(0,1fr) auto}.bar .search,.bar .seg,.bar #env{grid-column:1/-1}.bar .seg{display:flex}.bar .seg button{flex:1 1 auto;padding:0 8px}.bar #env{order:1}.hero .btn{width:100%}.hero .sp{display:none}}
 @media (max-width:700px),(max-height:480px){header.top{position:static}}
+/* 자세히 보기 오른쪽 묶음 접기 */
+.dr h4.t:has(.fd){margin:0;border-top:1px solid var(--line)}.dr .in-all+h4.t{border-top:0}
+.dr h4 .fd{width:calc(100% + 16px);min-height:48px;margin:0 -8px;padding:4px 8px;gap:10px;color:#F2F2F0;font-size:16px;text-align:left;white-space:normal}.dr h4 .fd>span{flex:none;max-width:75%}
+.dr h4 .fd small{display:none;flex:1;min-width:0;justify-content:flex-end;gap:4px;font-size:14px;font-weight:500;color:#B0B0B0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dr h4 .fd[aria-expanded=false] small{display:block}.dr h4 .fd[aria-expanded=false] #in-toks{display:flex}.dr h4 .fd[aria-expanded=true] svg{margin-left:auto}
+#in-toks i{width:18px;height:18px;border-radius:5px;border:1px solid rgba(255,255,255,.28)}
+.dr .in-b{padding:2px 0 16px}.dr h4:has(.fd[aria-expanded=false])+.in-b{display:none}.dr .in-all{display:flex;justify-content:flex-end;margin:-6px 0 0}
+@media (max-width:560px){.dr .toks{grid-template-columns:1fr 1fr}.tok{padding:8px}.tok:last-child:nth-child(odd){grid-column:1/-1}}
 </style>
 <script src="ts/access.js"></script>
 <script src="ts/menu.js" data-cur="skin"></script><script src="ts/holo.js" defer></script>
@@ -264,9 +271,9 @@ html body .btn,html body .lnk{font-size:16px}html body .btn.sm{min-height:40px;f
     <div class="dr">
       <h4 class="t">색 9칸 — 누르면 색값 복사</h4>
       <div class="toks" id="toks"></div>
-      <h4 class="t">쓰는 비율 (바탕 60 · 면과 글 30 · 강조 10)</h4>
+      <h4 class="t">쓰는 비율</h4>
       <div class="ratio" id="ratio"></div>
-      <p class="cap">강조색은 한 장에 한 곳. 둘째 강조는 주의 · 증감 표시에만 씁니다.</p>
+      <p class="cap">바탕 60 · 면과 글 30 · 강조 10. 강조색은 한 장에 한 곳. 둘째 강조는 주의 · 증감 표시에만 씁니다.</p>
       <h4 class="t">글자 대비 (계산값)<span id="ckEnv"></span></h4>
       <table class="ck" id="ck"></table>
       <p class="cap" id="simck"></p>
@@ -380,12 +387,20 @@ html body .btn,html body .lnk{font-size:16px}html body .btn.sm{min-height:40px;f
       img: `발표 슬라이드 배경으로 쓸 16:9 그림. 글자 · 숫자 · 로고는 넣지 않는다.\n전체 색조는 ${s.bg} ${s.dark ? '(어두운 바탕)' : '(밝은 바탕)'}, 보조 색 ${s.bg2}, 아주 작은 면적에만 ${s.accent} 를 쓴다.\n왼쪽 60%는 글자를 얹을 수 있게 ${s.dark ? '어둡고' : '밝고'} 단순하게 비워 두고, 무늬 · 질감은 오른쪽에 옅게 둔다.\n빛 번짐, 반짝이, 과한 그라데이션은 넣지 않는다.`,
       link: location.origin + location.pathname + '#' + s.id,
     }; };
+  /* 자세히 보기 오른쪽의 다섯 묶음 접기(2026-12-28 사용자 요청): 색 9칸 · 가져가기만 처음에 펼침. 접힌 제목 옆에 핵심(색 · 통과한 수 · 쓰는 곳). 보는 환경을 바꾸면 글자 대비를 저절로 펼친다 */
+  const SEC = ['toks', 'ratio', 'ck', 'rx', 'copy']; let ckTmp = false;
+  document.querySelectorAll('#dlg .dr>h4').forEach((h, i) => { const k = SEC[i], b = document.createElement('div'), t = document.createElement('button'); b.className = 'in-b'; while (h.nextElementSibling && h.nextElementSibling.tagName !== 'H4') b.append(h.nextElementSibling); h.after(b);
+    t.type = 'button'; t.className = 'fd'; t.dataset.in = k; const sp = document.createElement('span'); sp.append(...h.childNodes); t.append(sp); t.insertAdjacentHTML('beforeend', `<small id="in-${k}"></small>${CH}`); h.append(t); });
+  { const w = document.createElement('div'); w.className = 'in-all'; w.innerHTML = '<button type="button" class="lnk" data-inall="1"></button>'; $('#dlg .dr').prepend(w); }
+  const inOpen = k => (k === 'ck' && ckTmp) || ('칸:' + k in fold ? !!fold['칸:' + k] : k === 'toks' || k === 'copy');
+  const inPaint = () => { document.querySelectorAll('#dlg [data-in]').forEach(b => b.setAttribute('aria-expanded', inOpen(b.dataset.in))); const a = document.querySelector('[data-inall]'), any = SEC.some(k => !inOpen(k)); a.dataset.inall = any ? '1' : '0'; a.textContent = any ? '모두 펼치기' : '모두 접기'; };
+  const inSum = s => { const L = K.checks(s); $('#in-toks').innerHTML = [s.bg, s.title, s.accent, s.a2].map(c => `<i style="background:${c}"></i>`).join(''); $('#in-ratio').textContent = '바탕 60 · 글 30 · 강조 10'; $('#in-ck').textContent = L.every(c => /^A/.test(c.g[0])) ? `${L.length}가지 모두 통과` : `${L.filter(c => /^A/.test(c.g[0])).length} / ${L.length} 통과`; $('#in-rx').textContent = s.use; $('#in-copy').textContent = '지시문 · 색값'; };
   const open = (id, keep) => { const s = byId(id); if (!s) return; cur = s; if (!keep) { type = 'cover'; }
     $('#dName').textContent = s.n; $('#dSub').textContent = `${gname(s)} · ${s.dark ? '어두운 바탕' : '밝은 바탕'} · ${s.d}`;
     stage();
     $('#toks').innerHTML = TOK.map(([k, t]) => `<button class="tok" data-hex="${s[k]}" aria-label="${t} ${s[k]} 복사"><i style="background:${s[k]}"></i><span><b>${t}</b><code>${s[k]}</code></span></button>`).join('');
     $('#ratio').innerHTML = [[s.bg, 60], [s.bg2, 14], [s.fg, 10], [s.muted, 6], [s.accent, 8], [s.a2, 2]].map(([c, w]) => `<i style="background:${c};width:${w}%"></i>`).join('');
-    ckPaint();
+    ckPaint(); inSum(s); inPaint();
     $('#moved').textContent = s.moved.length ? `대비 기준에 맞추려고 처음 고른 색에서 조금 옮긴 칸: ${s.moved.map(k => (TOK.find(t => t[0] === k) || [])[1]).join(' · ')}.` : '처음 고른 색 그대로 기준을 통과했습니다.';
     const g = s.g === 'my' ? null : G[s.g];
     $('#rx').innerHTML = [['쓰는 곳', s.use], ['피할 곳', s.avoid], ['글자', s.ty || (g ? g[2] : '제목 굵기 800 · 본문 24 이상(1920 기준).')], ['모션', s.mo || (g ? g[3] : '차분하게. 결론 띠는 마지막 클릭.')], ['모서리', s.r ? s.r + 'px' : '각진 모서리(0)']].map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
@@ -412,13 +427,15 @@ html body .btn,html body .lnk{font-size:16px}html body .btn.sm{min-height:40px;f
   document.addEventListener('click', e => { const t = e.target.closest('button,[data-open]'); if (!t) return; const d = t.dataset;
     if (d.open) return open(d.open);
     if (d.fd) { fold[d.fd] = isOpen(d.fd) ? 0 : 1; ls.set(FK, fold); paint(); const n = document.querySelector(`.fd[data-fd="${d.fd}"]`); if (n) { n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest' }); } return; }
+    if (d.in) { const v = t.getAttribute('aria-expanded') === 'true' ? 0 : 1; if (d.in === 'ck') ckTmp = false; fold['칸:' + d.in] = v; ls.set(FK, fold); inPaint(); return; }
+    if (d.inall) { ckTmp = false; SEC.forEach(k => { fold['칸:' + k] = +d.inall; }); ls.set(FK, fold); return inPaint(); }
     if (d.all) { ORD.forEach(g => { fold[g] = +d.all; }); ls.set(FK, fold); return paint(); }
     if (d.fav) { togFav(d.fav); return paint(); }
     if (d.cmp) { togCmp(d.cmp); return paint(); }
     if (d.g != null && t.closest('#chips')) { F.g = d.g; return paint(); }
     if (d.mode != null) { F.mode = d.mode; t.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === t)); if (F.g && !all().some(s => s.g === F.g && (!F.mode || (F.mode === 'd') === s.dark))) F.g = ''; return paint(); }
     if (d.type) { type = d.type; return stage(); }
-    if (d.sim != null) { sim = d.sim; t.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === t)); ckPaint(); return stage(); }
+    if (d.sim != null) { sim = d.sim; t.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === t)); ckPaint(); ckTmp = !!sim; inPaint(); return stage(); }
     if (d.hex) return copy(d.hex, d.hex + ' 복사했습니다');
     if (d.copy) return copy(texts(cur)[d.copy], { claude: 'Claude 에게 줄 지시문을 복사했습니다', ai: '지시문을 복사했습니다', hex: '색값 9개를 복사했습니다', css: 'CSS 변수를 복사했습니다', img: '배경 그림 지시문을 복사했습니다', link: '이 스킨 주소를 복사했습니다' }[d.copy]);
     if (d.ct) { ctype = d.ct; return paintCmp(); }
