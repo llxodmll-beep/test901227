@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false   # 돌던 배포는 끝까지 마치고, 새로 올라온 것은 그다음에(가장 최근 것 하나만) 배포한다 — 여러 세션이 연달아 올려 배포가 계속 취소되던 일을 막음(2026-12-28 사용자 결정)
 
 jobs:
   deploy:
