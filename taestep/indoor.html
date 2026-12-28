@@ -349,6 +349,16 @@ html body .bar .grp>:is(.seg,.floors) button{white-space:nowrap}
 @media (max-width:1100px) and (max-height:560px) and (orientation:landscape){html.field body .bar .seg button{padding:6px 5px}}
 @media (max-width:800px) and (max-height:560px) and (orientation:landscape){html.field body .bar .grp>#segMode{display:grid;grid-template-columns:1fr 1fr}}
 @media (max-width:640px){html:not(.field) body .bar .grp:has(#segMode):not(.shut){width:100%;flex-wrap:nowrap;align-items:flex-start}html:not(.field) body .bar .grp:not(.shut)>#segMode{display:grid;grid-template-columns:1fr 1fr;flex:1;min-width:0}html:not(.field) body .bar #segMode button{padding:0 4px}}
+/* 오른쪽 판 안쪽 접기(2026-12-28 사용자 요청) */
+aside.panel h2 .fd small.fo{display:none}@media screen{html:not(.field) .card.shut h2 .fd small.fs{display:none}html:not(.field) .card.shut h2 .fd small.fo{display:inline}}
+.cmp .fl.fd,.in-fd,.gh .fd{display:flex;align-items:center;gap:8px;width:calc(100% + 16px);min-height:40px;margin:-6px -8px;padding:4px 8px;border-radius:8px;color:inherit;font:inherit;font-weight:800;text-align:left}
+.cmp .fl.fd .plus{margin-left:auto}.cmp .fl.fd svg,.in-fd svg,.gh .fd svg{width:16px;height:16px}
+.in-fd{margin:8px -8px 0;font-size:14px;font-weight:700;color:#C9C9C6}.in-fd svg,.gh .fd svg{margin-left:auto}.in-fd small,.gh .fd small{font-size:13px;font-weight:500;color:var(--muted)}
+table.list .gh td{padding:2px 6px}table.list tr.gh{cursor:default}.gh .fd{margin:0 -6px;padding:0 6px;width:calc(100% + 12px);font-size:14px;font-weight:700}
+@media screen{.cmp .fl.fd[aria-expanded="false"]~.tr,.in-fd[aria-expanded="false"]+.in-b{display:none}}
+@media print{table.list tr[hidden]{display:table-row}.cmp .fl.fd svg,.in-fd svg,.gh .fd svg{display:none}}
+@media screen{aside.panel .scroll:has(.gh){max-height:430px}}
+@media (pointer:coarse){.cmp .fl.fd,.in-fd,.gh .fd{min-height:44px}}
 </style>
 </head>
 <body>
@@ -415,16 +425,17 @@ html body .bar .grp>:is(.seg,.floors) button{white-space:nowrap}
     <div class="card" id="fSheet"></div>
     <div class="card" id="pointCard" hidden></div>
     <div class="card">
-      <h2><button type="button" class="fd" data-fk="cmp" aria-expanded="true"><span>도달 범위 비교</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><small>유지된 가장 먼 지점</small></button></h2>
+      <h2><button type="button" class="fd" data-fk="cmp" aria-expanded="true"><span>도달 범위 비교</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><small class="fs">유지된 가장 먼 지점</small><small class="fo" id="cmpS"></small></button></h2>
       <div class="cmp" id="cmp"></div>
-      <p class="note" style="margin:10px 0 0">거리는 이륙 지점에서 측정 지점까지 직선거리(층 높이 포함)입니다. 실증 계획의 판단 기준: 기존 방식이 끊기는 지점 너머에서 영상·조종이 유지되면 「가능성 있음」.</p>
+      <button type="button" class="fd in-fd" data-in="how" aria-expanded="false"><span>거리와 판단 기준</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <p class="note in-b" style="margin:4px 0 0">거리는 이륙 지점에서 측정 지점까지 직선거리(층 높이 포함)입니다. 실증 계획의 판단 기준: 기존 방식이 끊기는 지점 너머에서 영상·조종이 유지되면 「가능성 있음」.</p>
     </div>
     <div class="card">
-      <h2><button type="button" class="fd" data-fk="now" aria-expanded="true"><span>이 층 측정 현황</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><small id="flName"></small></button></h2>
+      <h2><button type="button" class="fd" data-fk="now" aria-expanded="true"><span>이 층 측정 현황</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><small class="fs" id="flName"></small><small class="fo" id="nowS"></small></button></h2>
       <div class="stats" id="stats"></div>
     </div>
     <div class="card">
-      <h2><button type="button" class="fd" data-fk="list" aria-expanded="true"><span>측정 지점 목록</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><small>누르면 선택</small></button></h2>
+      <h2><button type="button" class="fd" data-fk="list" aria-expanded="true"><span>측정 지점 목록</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><small class="fs">누르면 선택</small><small class="fo" id="listS"></small></button></h2>
       <div class="scroll"><table class="list" id="list"></table></div>
     </div>
     <div class="card noprint">
@@ -708,28 +719,45 @@ function render3d(){
       <img src="${f.img || planBlank(f.name)}" alt="" style="opacity:${(.92 * (1 - (f.dim || 0))).toFixed(2)}"><svg viewBox="0 0 1000 ${1000 * aspect(f)}" preserveAspectRatio="none">${overlay(f.id, true)}</svg><span class="fl">${esc(f.name)}</span></div>`).join('');
   st.style.transform = `rotateX(${ui.rotX}deg) rotateZ(${ui.rotZ}deg)`;
 }
+/* 오른쪽 판 안쪽 접기(taestep:fold:indoor:in): 층별 막대는 지금 층만, 지점 목록은 전 · 후 묶음, 기준 설명과 녹화 시각 · 비고는 접어 둔다. 인쇄에는 모두 나온다 */
+let lastSel = null, selG = '';
+const INK = 'taestep:fold:indoor:in', inGet = () => { try { return JSON.parse(localStorage.getItem(INK)) || {}; } catch (e) { return {}; } }, inOpen = (k, d) => { const m = inGet(); return k in m ? !!m[k] : !!d; };
+const CHV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const inPut = (k, v) => { const m = inGet(); m[k] = v ? 1 : 0; try { localStorage.setItem(INK, JSON.stringify(m)); } catch (e) { } };
+document.addEventListener('click', e => { const b = e.target.closest('[data-in]'); if (!b) return; const k = b.dataset.in, o = b.getAttribute('aria-expanded') !== 'true'; inPut(k, o); b.setAttribute('aria-expanded', o);
+  if (k.startsWith('list:')) { selG = ''; renderList(); const n = document.querySelector(`[data-in="${k}"]`); if (n) n.focus(); } });
+document.querySelector('[data-in="how"]').setAttribute('aria-expanded', inOpen('how'));
 function renderCmp(){
   const rows = P.floors.map(f => ({ f, a: reach(f.id, 'pre'), b: reach(f.id, 'post') }));
   const mx = Math.max(10, ...rows.map(r => Math.max(r.a || 0, r.b || 0)));
   $('#cmp').innerHTML = rows.map(r => {
     const plus = (r.a != null || r.b != null) ? ((r.b || 0) - (r.a || 0)) : null;
     const judge = r.b != null && (r.a == null || r.b > r.a) ? '가능성 있음' : (r.a == null && r.b == null) ? '' : '차이 없음';
-    return `<div><div class="fl"><span>${esc(r.f.name)}</span><span class="plus">${plus == null ? '<span style="color:var(--muted)">기록 없음</span>' : (plus > 0 ? '+' : '') + plus.toFixed(1) + ' m' + (judge ? ' · ' + judge : '')}</span></div>
+    const many = P.floors.length > 1, op = inOpen('cmp:' + r.f.id, r.f.id === ui.floor);
+    return `<div><${many ? `button type="button" data-in="cmp:${esc(r.f.id)}" aria-expanded="${op}"` : 'div'} class="fl${many ? ' fd' : ''}"><span>${esc(r.f.name)}</span><span class="plus">${plus == null ? '<span style="color:var(--muted)">기록 없음</span>' : (plus > 0 ? '+' : '') + plus.toFixed(1) + ' m' + (judge ? ' · ' + judge : '')}</span>${many ? CHV + '</button>' : '</div>'}
       <div class="tr"><span class="t">전</span><div class="track"><div class="fillb" style="width:${(r.a || 0) / mx * 100}%;background:var(--pre)"></div></div><span class="v mono">${r.a == null ? '—' : r.a.toFixed(1) + ' m'}</span></div>
       <div class="tr"><span class="t">후</span><div class="track"><div class="fillb" style="width:${(r.b || 0) / mx * 100}%;background:var(--accent)"></div></div><span class="v mono">${r.b == null ? '—' : r.b.toFixed(1) + ' m'}</span></div></div>`;
   }).join('') + (P.base ? '' : '<p class="empty">이륙 지점(★)을 정하면 거리가 계산됩니다.</p>');
+  $('#cmpS').textContent = P.floors.length + '개 층';
 }
 function renderStats(){
   const f = P.floors.find(q => q.id === ui.floor); $('#flName').textContent = f ? f.name : '';
   const ps = P.points.filter(p => p.floor === ui.floor);
   const c = s => ps.filter(p => stOf(p) === s).length;
   $('#stats').innerHTML = `<div><b style="color:var(--ok)">${c('o')}</b><span>유지</span></div><div><b style="color:var(--warn)">${c('d')}</b><span>지연·끊김</span></div><div><b style="color:var(--bad)">${c('x')}</b><span>두절</span></div>`;
+  $('#nowS').textContent = `${f ? f.name + ' · ' : ''}유지 ${c('o')} · 지연 ${c('d')} · 두절 ${c('x')}`;
 }
 function renderList(){
   const ps = P.points.filter(p => p.floor === ui.floor).sort((a, b) => a.n - b.n);
   const J = v => v === 'o' ? '○' : v === 'd' ? '△' : v === 'x' ? '×' : '·';
+  $('#listS').textContent = ps.length + '개';
+  const line = p => { const d = distOf(p); return `<tr data-id="${p.id}" tabindex="0" aria-label="지점 ${p.n} 기록 보기" class="${ui.sel === p.id ? 'sel' : ''}"><td><span class="dot" style="background:${colOf(stOf(p))}"></span> ${p.n}</td><td>${p.mode === 'pre' ? '전' : '<b style="color:var(--accent)">후</b>'}</td><td>${J(p.video)}</td><td>${J(p.ctrl)}</td><td>${p.walls ?? ''}</td><td class="mono">${d == null ? '' : d.toFixed(1)}</td><td class="mono">${p.delay ?? ''}</td></tr>`; };
+  const gs = [['pre', '전 · 동글 끔'], ['post', '후 · 동글 켬']].map(([k, t]) => ({ k, t, a: ps.filter(p => (p.mode === 'pre') === (k === 'pre')) })).filter(g => g.a.length);
+  /* 지도에서 고른 지점이 접힌 묶음 안이면 그 묶음을 펼쳐 보인다 */
+  if (ui.sel !== lastSel) { lastSel = ui.sel; const q = ps.find(p => p.id === ui.sel); selG = q ? (q.mode === 'pre' ? 'pre' : 'post') : ''; }
+  const body = gs.length < 2 ? ps.map(line).join('') : gs.map(g => { const o = inOpen('list:' + g.k, true) || selG === g.k; return `<tr class="gh"><td colspan="7"><button type="button" class="fd" data-in="list:${g.k}" aria-expanded="${o}"><span>${g.t}</span><small>${g.a.length}개</small>${CHV}</button></td></tr>` + g.a.map(p => o ? line(p) : line(p).replace('<tr ', '<tr hidden ')).join(''); }).join('');
   $('#list').innerHTML = ps.length ? `<tr><th>번호</th><th>방식</th><th>영상</th><th>조종</th><th>벽</th><th>거리</th><th>지연</th></tr>` +
-    ps.map(p => { const d = distOf(p); return `<tr data-id="${p.id}" tabindex="0" aria-label="지점 ${p.n} 기록 보기" class="${ui.sel === p.id ? 'sel' : ''}"><td><span class="dot" style="background:${colOf(stOf(p))}"></span> ${p.n}</td><td>${p.mode === 'pre' ? '전' : '<b style="color:var(--accent)">후</b>'}</td><td>${J(p.video)}</td><td>${J(p.ctrl)}</td><td>${p.walls ?? ''}</td><td class="mono">${d == null ? '' : d.toFixed(1)}</td><td class="mono">${p.delay ?? ''}</td></tr>`; }).join('')
+    body
     : '<tr><td class="empty" style="text-align:left">아직 이 층에 기록이 없습니다.</td></tr>';
 }
 function renderPoint(){
@@ -745,6 +773,9 @@ function renderPoint(){
       <label>벽 수</label><input type="number" min="0" step="1" data-f="walls" value="${p.walls ?? ''}" inputmode="numeric">
       <label>거리(m)</label><input type="number" min="0" step="0.1" data-f="dist" value="${p.dist ?? ''}" placeholder="${auto ? '자동 ' + d.toFixed(1) : '직접 입력'}" inputmode="decimal">
       <label>지연(초)</label><input type="number" min="0" step="0.1" data-f="delay" value="${p.delay ?? ''}" inputmode="decimal">
+    </div>
+    <button type="button" class="fd in-fd" data-in="more" aria-expanded="${inOpen('more', p.t || p.note)}"><span>녹화 시각 · 비고</span><small>${p.t || p.note ? '적은 것 있음' : ''}</small>${CHV}</button>
+    <div class="kv in-b">
       <label>녹화 시각</label><div class="row"><input type="text" data-f="t" value="${esc(p.t)}" placeholder="13:42:10"><button class="btn sm" id="bNow">지금</button></div>
       <label>비고</label><textarea data-f="note" placeholder="LTE 신호, 특이사항">${esc(p.note)}</textarea>
     </div>
@@ -771,7 +802,7 @@ function pickRow(tr){ ui.sel = tr.dataset.id; refreshLight(); renderPoint(); con
 $('#list').addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if (tr) pickRow(tr); });
 $('#list').addEventListener('keydown', e => { const tr = e.target.closest('tr[data-id]'); if (!tr) return;
   if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickRow(tr); }
-  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { const t = e.key === 'ArrowDown' ? tr.nextElementSibling : tr.previousElementSibling; if (t && t.dataset.id) { e.preventDefault(); t.focus(); } } });
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { const L = [...document.querySelectorAll('#list tr[data-id]:not([hidden])')], t = L[L.indexOf(tr) + (e.key === 'ArrowDown' ? 1 : -1)]; if (t && t.dataset.id) { e.preventDefault(); t.focus(); } } });
 function renderPointAny(){ renderPoint(); renderField(); }
 
 /* ---------------- 도면 누르기·끌기 ---------------- */
