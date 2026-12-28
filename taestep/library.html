@@ -74,6 +74,18 @@ h1{margin:0;font-size:34px;line-height:1.25;letter-spacing:-.01em}
 .grid{align-items:start}.card h3 .fd{width:calc(100% + 16px);margin:-6px -8px;padding:6px 8px;justify-content:space-between;color:inherit;font-size:inherit;line-height:1.4;text-align:left}.card.shut{gap:8px}
 .all{display:flex;justify-content:flex-end;margin:-10px 0 -18px}.all button{min-height:40px;padding:0 10px;border:0;border-radius:8px;background:none;color:#C9C9C6;font-size:14px;font-weight:700;cursor:pointer}.all button:hover{background:rgba(221,221,219,.09);color:#fff}.all button:focus-visible{outline:2px solid var(--sky);outline-offset:-2px}
 @media (pointer:coarse){.all button{min-height:44px}}
+/* 분류 줄 위계 · 글자 크기(2026-12-28 사용자 요청, 교안 목록 · 드론 · 문서 · 센터 · 지도 · 전송과 같은 기준) — 묶음 제목 16 굵게 밝게 > 칸 16 옅게, 고른 칸 = 흰 바탕 + 주황 막대. 누르는 높이는 마우스 40 · 손가락 44 */
+.fd,.chip,.btn{-webkit-tap-highlight-color:transparent}
+.search{min-width:0}
+.chips .fd{font-size:16px;color:#F2F2F0}.chip{font-size:16px;font-weight:500;color:#C4C4C1}.chip .n{font-size:14px;opacity:1;color:#B0B0B0}
+.chip[aria-pressed=true],.chip[aria-pressed=true]:hover{box-shadow:inset 0 -4px 0 #F0863A}.chip[aria-pressed=true] .n{color:#4A4A48}
+.sec{font-weight:800;color:#F2F2F0}.sec .n{font-size:14px}
+.all button{font-size:16px}
+.btn{font-size:16px}header.top .btn{min-height:40px}.card .tag,.card .meta{font-size:14px}.card p{font-size:16px}
+@media (pointer:coarse){.chip,header.top .btn{min-height:44px}}
+@media (max-width:599px){header.top .btn{font-size:15px}}
+/* 휴대전화에서는 머리줄이 따라 내려오지 않게(문서 · 전송 화면과 같게) */
+@media (max-width:700px),(max-height:480px){header.top{position:static}}
 </style>
 <script src="ts/access.js"></script>
 <script src="ts/menu.js" data-cur="library"></script><script src="ts/holo.js" defer></script>
@@ -127,7 +139,7 @@ h1{margin:0;font-size:34px;line-height:1.25;letter-spacing:-.01em}
 
   function render() {
     const all = data.items || [], secs = data.sections || [];
-    const hit = it => (!sec || it.section === sec) && (!q || (it.title + ' ' + (it.desc || '')).toLowerCase().includes(q));
+    const hit = it => (!sec || it.section === sec) && q.split(/\s+/).every(w => (it.title + ' ' + (it.desc || '')).toLowerCase().includes(w));
     const cnt = s => all.filter(it => !s || it.section === s).length;
     $('chips').innerHTML = all.length ? `<button type="button" class="fd" data-k="분류" aria-expanded="${isOpen('분류')}"><span>분류</span>${CH}</button>` + (isOpen('분류') ? [''].concat(secs) : [sec]).map(s => `<button type="button" class="chip" data-s="${esc(s)}" aria-pressed="${s === sec}">${s ? esc(s) : '전체'}<span class="n">${cnt(s)}</span></button>`).join('') : '';
     if (!all.length) { show('<div class="state"><b>아직 올라온 자료가 없습니다</b><span>자료가 올라오면 이곳에 나타납니다. 나중에 다시 열어 주세요.</span></div>'); return; }
