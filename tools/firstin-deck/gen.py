@@ -1098,7 +1098,7 @@ _R, _B, _P, _T, _O = '#C93A2B', '#2F6FD0', '#7A5AC2', '#0B7A75', '#D9540F'
 STAGE = {'strategy': [
     (3, [('act-ba', '공격', _R), ('def-ba', '방어', _B), ('both-ba', '병행', _P)], '모든 출동대가 알아야 한다', None),
     (3, [('ball-ga', '화세 확대', None), ('crack-ga', '붕괴 징후', None), ('hot-ga', '연소 형태 급변', None), ('hyd-ga', '급수 제약', None), ('down-ga', '대원 위험 요인', None), ('def-ga', '방어로 전환', _B)], '', _R),
-    (2, [('crew-ha', '대원 안전 확보', _O), ('say-ha', '상황 전파', _O), ('out-ha', '내부 대원 밖으로 철수', None), ('all-ha', '낙오 없게 관리', None)], '앞의 둘이 최우선', _O)],
+    (2, [('crew-ha', '대원 안전 확보', _O), ('sayh-ha', '상황 전파', _O), ('out-ha', '내부 대원 밖으로 철수', None), ('all-ha', '낙오 없게 관리', None)], '앞의 둘이 최우선', _O)],
  'sizeup': [
     (4, [('bld2-sa', '건물', None), ('use-sa', '용도', None), ('lay2-sa', '배치', None), ('vic-sa', '구조대상자', None), ('fire-sa', '화재', None), ('res2-sa', '자원', None), ('act-sa', '대응활동', None), ('sky2-sa', '날씨', None)], '', None),
     (2, [('sideA-ia', 'A 도로 쪽', _O), ('sideB-ia', 'B 왼쪽', _B), ('sideC-ia', 'C 뒷면', _P), ('sideD-ia', 'D 오른쪽', _T)], '모든 출동대가 같은 이름으로', None),
@@ -1108,26 +1108,87 @@ STAGE = {'strategy': [
  'assign': [((2, 3), [('resc-ia', '생명보호', None), ('def-ia', '외부확대방지', None), ('go-ja', '내부확대방지', None), ('act-ja', '화재진압', None), ('burn-ja', '점검 · 조사', None)], '', 'RECEO'),
     (2, [('fire-ia', '목표', None), ('face-ia', '위치', None), ('act-ia', '수행 임무', None), ('lead-ia', '단위지휘관', None)], '', _B), None],
  'risk': [((2, 3), [('ball-ia', '내부 › 급격한 연소 확대', _R), ('crack-ia', '내부 › 붕괴 징후', _R), ('fall-ja', '외부 › 낙하물', _B), ('pole2-ja', '외부 › 전기', _B), ('gas2-ja', '외부 › 가스', _B)], '', None), None, None],
- 'handover': [None, (2, [('vic-ia', '구조대상자', None), ('fire-ia', '화재상황', None), ('res-ia', '대응활동 및 추가 소방력 현황', None), ('ev-ia', '위험요소', None)], '', _B), None]}
+ 'enroute': [      # 아래 여섯 쪽 = 2026-12-28 사용자 요청 「22, 25, 40, 44, 47, 52페이지도 이어서 보완해줘」(그림: cut/r72_six.py)
+    ((3, 4), [('fire-jba', '재난유형', _T), ('size-jba', '규모', _T), ('vic-jba', '인명피해', _T), ('ctl-la', '신고자 추가정보', None), ('sky2-la', '날씨', None), ('dusk-la', '시간대', None), ('tab-la', '대상물 정보', None)], '', None, dict(rows=[('출동<br>지령', _T), ('출동<br>중', _O)])),
+    (3, [('tab-kba', '119현장지원<br>시스템 등', None), ('size-kba', '건물 정보 확인', _B), ('ctl-kba', '모자란 것은 상황실에', None)], '상황실에 다시 묻는다', _B, dict(link='>>')),
+    ((2, 3), [('vic-jba', '구조대상자', _O), ('fire-jba', '위험요인', _O), ('pump-jba', '펌프차', None), ('tank-jba', '물탱크차', None), ('amb-jba', '구급차', None)], '함께 출동하는 대 전체에 무전으로', None, dict(rows=[('중요<br>정보', _O), ('함께<br>출동', '#33415F')]))],
+ 'declare': [
+    (3, [('arr-kba', '현장 도착', None), ('say-kba', '도착 보고 + 지휘권 선언', _T), ('gap-kba', '늦어지면 지휘 공백', _R)], '', None, dict(link='> ')),
+    (2, [('pump-iba', '출동대 명칭', None), ('do-iba', '지휘권 장악', None), ('who-iba', '지휘관 신원', None), ('pin-iba', '지휘소 위치', None)], '네 가지를 함께 알린다', _B),
+    (3, [('pin-kba', '적절한 지휘 위치', None), ('say-kba', '지휘 선언', None), ('do-kba', '지휘권 확립', _O)], '', None, dict(link='+='))],
+ 'request': [
+    (3, [('lead-kba', '추가 소방력 판단', _T), ('say-kba', '일찍 요청', None), ('come-kba', '자원 도착', _O)], '도착까지 시간이 걸린다', _T, dict(link='>>')),
+    (3, [('do-kba', '선착대장', None), ('ctl-kba', '상황실', _B), ('pol-kba', '현장에 필요한 유관기관', None)], '상황실을 통해 요청한다', _B, dict(link='>>')),
+    (3, [('say-kba', '선착대장이 건의', None), ('more-kba', '대응단계 발령', _O), ('cp-kba', '통제단 가동', _O)], '필요하면', None, dict(link='> '))],
+ 'safety': [
+    ((3, 3), [('vic-jba', '위치', _T), ('two-jba', '인원', _T), ('carry-jba', '상태', _T), ('pcmdr-jba', '지휘관', None), ('pcrew-jba', '진압대원', None), ('presc-jba', '구조대원', None)], '모든 출동대에 공유 · 전파', None, dict(rows=[('공유<br>정보', _T), ('받는<br>사람', '#33415F')])),
+    (3, [('lad-kba', '비상탈출로 확보', _B), ('rit-kba', '신속동료구조팀(RIT)', _B), ('go-ka', '그다음 진입', None)], '', _B, dict(link='>>')),
+    (0, [], '', None, dict(fn='escape'))],
+ 'radio': [
+    (2, [('say-iba', '호출', None), ('pcrew-iba', '응답', None), ('say-iba', '송신', None), ('pcrew-iba', '복창', _O)], '복창이 있어야 전달된 것이다', _O, dict(link='>')),
+    (2, [('stop-ma', '불필요한 교신은 막는다', _R), ('dead-ma', '무전 불능 시 조치를 정한다', _B)], '', None),
+    (0, [], '', None, dict(fn='urgent'))],
+ 'qa': [None, (3, [('exam-kba', '가상(VR) 현장지휘', None), ('ask-kba', '확인하지 못한 역량', None), ('judge-kba', '질문으로 다시 평가', _O)], '5분', _O, dict(link='>>', mark=1)), None],
+ 'handover': [((1, 2), [('handover-wa', '가능한 대면으로', _T), ('mon-iba', '인수인계 브리핑', None), ('all-ha', '적절한 시점에 모든 구성원에게 알림', None)], '', None, dict(hs=(1.45, 1))), (2, [('vic-ia', '구조대상자', None), ('fire-ia', '화재상황', None), ('res-ia', '대응활동 및 추가 소방력 현황', None), ('ev-ia', '위험요소', None)], '', _B), None]}
 
 
 def stage(shot, k, head_, X=706, Y=232, W=1118, H=768):
-    n, its, note, num = STAGE[shot][k]; q = dict(step=k + 1, exit=k + 2, rd=0); ng = dict(nogrow=1, **q)
+    n, its, note, num, *ex = STAGE[shot][k]; op = ex[0] if ex else {}; q = dict(step=k + 1, exit=k + 2, rd=0); ng = dict(nogrow=1, **q)
     e = [S(X, Y, W, H, CARD, shape='round', radius=16, stroke=LINE, sw=2, anim='fade', dur=.35, **q), S(X, Y, 10, H, [TEAL, BLU, OR][k], shape='rect', radius=0, anim='fade', dur=.35, **q),
          T(X + 40, Y + 16, 700 if note else 1040, 58, head_, 42, INK, 800, lh=1.36, ls=-0.03, anim='fade', delay=.1, **ng)]
     if note: e.append(T(X + W - 540, Y + 24, 512, 46, note, 31, '#FFC9A6', 700, 'right', lh=1.4, ls=-0.03, anim='fade', delay=.5, **ng))
-    m = len(its); grid = list(n) if isinstance(n, tuple) else [n] * ((m + n - 1) // n); gap = 16; st = .16 if m > 6 else .28
-    h = (H - 88 - 20 - gap * (len(grid) - 1)) / len(grid); lb = 62 if len(grid) == 1 else 54; j = 0
+    if op.get('fn'): return e + {'escape': big_escape, 'urgent': big_urgent}[op['fn']](X, Y, W, H, q, ng)
+    m = len(its); grid = list(n) if isinstance(n, tuple) else [n] * ((m + n - 1) // n); gap = 16; st = .16 if m > 6 else .28; link = op.get('link', ''); gx = 64 if link else 16; rl = 116 if op.get('rows') else 0
+    hs = op.get('hs') or [1] * len(grid); HS = [(H - 88 - 20 - gap * (len(grid) - 1)) * v / sum(hs) for v in hs]; Yr = [Y + 88 + sum(HS[:r]) + gap * r for r in range(len(grid))]; lb = 62 if len(grid) == 1 else 54; j = 0
     for r, c_ in enumerate(grid):
-        w = (W - 28 - 18 - gap * (c_ - 1)) / c_
+        h = HS[r]
+        w = (W - 28 - 18 - rl - gx * (c_ - 1)) / c_; row = its[j:j + c_]; fs = 40 if len(grid) == 1 else 34; lb = 62 if len(grid) == 1 else 54; pad = 50 if ex else 0; big = lambda v: max(DIA.tw(t, v) for _, t, _ in row if '<br>' not in t or len(row) == 1) > w - pad
+        while ex and fs > 31 and big(fs): fs -= 1      # 한 줄에 들어가게(31 아래로는 내리지 않고 두 줄로)
+        two = bool(ex) and (big(fs) or any('<br>' in t for _, t, _ in row))
+        if rl: d = round(.2 + st * j, 2); y = round(Yr[r], 1); e.append(S(X + 28, y, rl - 16, round(h, 1), op['rows'][r][1], op['rows'][r][0], 34, '#FFFFFF', shape='round', radius=12, lh=1.25, ls=-0.03, anim='left', delay=d, dur=.4, **ng))
         for u in range(c_):
-            p, t, c = its[j]; x, y, d = round(X + 28 + u * (w + gap), 1), round(Y + 88 + r * (h + gap), 1), round(.25 + st * j, 2); last = num == _R and c == _B; d += .35 if last else 0
+            p, t, c = its[j]; x, y, d = round(X + 28 + rl + u * (w + gx), 1), round(Yr[r], 1), round(.25 + st * j, 2); last = num == _R and c == _B; d += .35 if last else 0
+            if two:      # 이름이 길면 같은 줄의 이름표를 모두 두 줄 높이로
+                lb = 96; ws = t.split(' '); t = t if '<br>' in t or DIA.tw(t, 34) <= w - pad else min((' '.join(ws[:i]) + '<br>' + ' '.join(ws[i:]) for i in range(1, len(ws))), key=lambda v: DIA.tw(v, 34)); fs = 34
             e += [dict(img('s-dx-%s.webp' % p, x, y, round(w, 1), round(h - lb + 12, 1), fit='cover', anim='zoom', delay=d, dur=.6, **q), radius=12),
-                  S(x, round(y + h - lb, 1), round(w, 1), lb, c or 'rgb(24,33,58)', t, 40 if len(grid) == 1 else 34, '#FFFFFF', shape='round', radius=12, lh=1.3, ls=-0.03, anim='rise', delay=round(d + .12, 2), dur=.45, **ng),
+                  S(x, round(y + h - lb, 1), round(w, 1), lb, c or 'rgb(24,33,58)', t, fs, '#FFFFFF', shape='round', radius=12, lh=1.22 if two else 1.3, ls=-0.03, anim='rise', delay=round(d + .12, 2), dur=.45, **ng),
                   S(x, y, round(w, 1), round(h, 1), 'rgba(0,0,0,0)', shape='round', radius=12, stroke=c or 'rgba(255,255,255,.22)', sw=4 if c else 2, anim='fade', delay=round(d + .2, 2), **q)]
+            if op.get('mark') and u == 1: e.append(T(x, round(y + h * .5 - 190, 1), round(w, 1), 260, '?', 200, '#FFFFFF', 800, 'center', lh=1.3, anim='pop', delay=round(d + .35, 2), **ng))
             if num and not last:
                 rc = num == 'RECEO'; e.append(S(x + 12, y + 12, 58 if rc else 52, 58 if rc else 52, _O if rc else num if c or num in (_R, _B) else '#33415F', num[j] if rc else str(j + 1), 38 if rc else 32, '#FFFFFF', shape='round' if rc else 'ellipse', radius=10 if rc else 26, lh=1.2, anim='pop', delay=round(d + .3, 2), **ng))
+            if u < c_ - 1 and link[u:u + 1].strip():      # 칸 사이의 순서 · 더하기 · 같음
+                cy = round(y + (h - lb) / 2, 1); lk = link[u]
+                e.append(img('s-arrow-a.svg', round(x + w + 2, 1), cy - 16, 60, 32, anim='left', delay=round(d + .3, 2), **q) if lk == '>' else T(round(x + w - 8, 1), cy - 46, 80, 92, lk, 68, '#FFFFFF', 800, 'center', lh=1.3, anim='pop', delay=round(d + .3, 2), **ng))
             j += 1
+    return e
+
+
+def big_escape(X, Y, W, H, q, ng):      # 44쪽 긴급탈출 절차 — 다섯 번 · 5초/3초 · 2분/5분을 실제 비율의 길이로(현장지휘론 p.313~314)
+    L, R_ = X + 40, X + W - 32; e = [S(L, Y + 96, 432, 200, _R, '', 30, '#FFFFFF', shape='round', radius=14, anim='zoom', delay=.2, dur=.5, **ng),
+        T(L, Y + 108, 432, 90, '"긴급탈출"', 62, '#FFFFFF', 800, 'center', lh=1.36, ls=-0.03, anim='fade', delay=.35, **ng), T(L + 26, Y + 218, 150, 56, '5회 반복', 34, '#FFFFFF', 800, lh=1.5, ls=-0.03, anim='fade', delay=.45, **ng)]
+    for i in range(5): e += [S(L + 180 + i * 47, Y + 226, 40, 40, '#F7F9FC', shape='ellipse', radius=20, anim='pop', delay=round(.6 + i * .28, 2), **q), T(L + 170 + i * 47, Y + 228, 60, 36, str(i + 1), 26, 'rgb(170,28,22)', 800, 'center', lh=1.36, anim='pop', delay=round(.6 + i * .28, 2), **ng)]
+    x = L + 456; w = R_ - x; e += [S(x, Y + 96, w, 200, 'rgba(255,255,255,.06)', shape='round', radius=14, stroke=LINE, sw=2, anim='fade', delay=.6, **q), T(x + 28, Y + 108, 500, 60, '사이렌 5초 취명, 3초 간격', 36, '#FFFFFF', 800, lh=1.5, ls=-0.03, anim='fade', delay=.7, **ng)]
+    u = (w - 56) / 21.0; xx = x + 28; d = .9
+    for i in range(3):
+        e.append(S(round(xx, 1), Y + 188, round(u * 5, 1), 76, _O, '5초', 38, '#FFFFFF', shape='round', radius=8, lh=1.3, anim='wipe', delay=round(d, 2), dur=.5, **ng)); xx += u * 5; d += .5
+        if i < 2: e.append(T(round(xx, 1), Y + 200, round(u * 3, 1), 52, '3초', 32, '#FFC9A6', 800, 'center', lh=1.5, anim='fade', delay=round(d, 2), **ng)); xx += u * 3; d += .3
+    py, ph, pw = Y + 470, 272, 250; x0, x2 = L + 14, R_ - 14; x1 = x0 + (x2 - x0) * 2 / 7.0; ly = Y + 420
+    e += [S(x0, ly - 5, round(x1 - x0, 1), 10, _O, shape='rect', radius=0, anim='wipe', delay=1.6, dur=.7, **q), S(round(x1, 1), ly - 5, round(x2 - x1, 1), 10, '#8FC2FF', shape='rect', radius=0, anim='wipe', delay=2.3, dur=1.2, **q),
+          T(x0, Y + 330, round(x1 - x0, 1), 70, '2분 안에', 46, '#FFB98A', 800, 'center', lh=1.4, ls=-0.03, anim='fade', delay=1.9, **ng), T(round(x1, 1), Y + 330, round(x2 - x1, 1), 70, '5분 안에', 46, '#8FC2FF', 800, 'center', lh=1.4, ls=-0.03, anim='fade', delay=2.7, **ng)]
+    for i, (nx, bx, p, t, c, dd) in enumerate(((x0, L, 'sayh-ha', '1차 전파', _O, 1.5), (x1, x1 - 20, 'sayh-ha', '2차 전파', _O, 2.3), (x2, R_ - pw, 'all-ha', '인원점검', _B, 3.4))):
+        bx = bx if i != 1 else max(L + pw + 20, round(x1 - 90)); e += [S(round(nx - 19, 1), ly - 19, 38, 38, '#F7F9FC', shape='ellipse', radius=19, stroke=c, sw=8, anim='pop', delay=dd, **q),
+            dict(img('s-dx-%s.webp' % p, round(bx, 1), py, pw, ph - 50, fit='cover', anim='zoom', delay=dd + .1, dur=.5, **q), radius=12), S(round(bx, 1), py + ph - 62, pw, 62, c, t, 40, '#FFFFFF', shape='round', radius=12, lh=1.3, ls=-0.03, anim='rise', delay=dd + .2, dur=.45, **ng)]
+    return e
+
+
+def big_urgent(X, Y, W, H, q, ng):      # 47쪽 우선순위보고 — 긴급 보고는 지휘선을 건너 지휘관에게 바로 닿고, 일반 무전은 뒤에 온다(현장지휘론 p.313)
+    e = []; pw = 292; y, h = Y + 88, H - 108; a, b = X + 28, X + W - 18 - pw; L, R_ = a + pw + 26, b - 26; w = R_ - L
+    for x, p, t, c, d in ((a, 'pcrew-kba', '위험지역 대원', None, .2), (b, 'say-kba', '지휘관', _O, .4)):
+        e += [dict(img('s-dx-%s.webp' % p, x, y, pw, h - 50, fit='cover', anim='zoom', delay=d, dur=.6, **q), radius=12), S(x, y + h - 62, pw, 62, c or 'rgb(24,33,58)', t, 40, '#FFFFFF', shape='round', radius=12, lh=1.3, ls=-0.03, anim='rise', delay=d + .1, dur=.45, **ng), S(x, y, pw, h, 'rgba(0,0,0,0)', shape='round', radius=12, stroke=c or 'rgba(255,255,255,.22)', sw=4 if c else 2, anim='fade', delay=d + .2, **q)]
+    for yy, c, t, sub, col, d, du, ex in ((Y + 292, _O, '긴급 보고', '지휘선을 건너 직접', '#FFB98A', .8, .8, 1), (Y + 592, '#7F8DAA', '일반 무전', '긴급 보고 다음', '#C3CDE0', 1.7, 2.6, 0)):
+        e += [T(L, yy - 104, w, 76, t, 50 if ex else 42, '#FFFFFF' if ex else '#C3CDE0', 800, 'center', lh=1.4, ls=-0.03, anim='fade', delay=d, **ng), S(L, yy - (7 if ex else 4), w - 16, 14 if ex else 8, c, shape='round', radius=6, anim='wipe', delay=d + .15, dur=du * .8, **q),
+              S(R_ - 40, yy - 23, 52, 46, c, shape='triangle', rot=90, radius=0, anim='fade', delay=round(d + du * .8, 2), **q), T(L, yy + 26, w, 54, sub, 34, col, 700, 'center', lh=1.45, ls=-0.03, anim='fade', delay=d + .3, **ng)]
+        r_ = 19 if ex else 15; e.append(S(L, yy - r_, r_ * 2, r_ * 2, '#F7F9FC', shape='ellipse', radius=r_, anim='path', path='M %.0f %.0f L %.0f %.1f' % (L + r_, yy, R_ - 52, yy + .5), delay=d + .5, dur=du, **q))
     return e
 
 
@@ -1711,7 +1772,7 @@ for gi, (g, gname, gpt) in enumerate(GROUPS):
         els.append(T(x + CWD - 86, y + 21, 84, 36, '%d' % i['pt'], 26, '#FFFFFF' if i['star'] else INK, 800, 'center', lh=1.4, anim='fade', delay=dd + .12))
 els.append(dict(img('s-side-pump-a.webp', 1708, 205, 114, 59, anim='path', delay=.1), path='M -80 234.5 L 1765 234.5', dur=3.4, ease='inout'))      # 옆모습 차가 길을 따라 달려와 선다(2026-12-28 사용자 요청 「진짜 운행하듯이」)
 # 짧은 기둥 아래 빈자리: 17쪽과 같은 아이콘 칸(아이콘 50종)을 바닥선에 맞춰 세운다(2026-12-28)
-for gi, nm in ((0, 'info'), (1, 'assess'), (3, 'radio'), (4, 'ask')): els.append(img('s-ind-%s-c.webp' % nm, 96 + gi * (CWD + 12), 902 - 121, CWD, 120, fit='contain', anim='rise', delay=round(1.5 + .6 * gi * .8, 2), rd=0))
+for gi, nm in ((0, 'info'), (1, 'assess'), (3, 'radio'), (4, 'ask')): els.append(img('s-ind-%s-%s.webp' % (nm, 'd' if nm in ('assess', 'ask') else 'c'), 96 + gi * (CWD + 12), 902 - 121, CWD, 120, fit='contain', anim='rise', delay=round(1.5 + .6 * gi * .8, 2), rd=0))
 els.append(band('별표 넷: 최초 상황평가 및 보고 · 전술 우선순위 · 임무 지시와 진행 관리 · 인명구조와 대원 안전', 2))
 SL.append(slide('table13', els, '[시간] 3분 · 클릭 2번\n평가표 전체를 현장 순서로 펼친 그림이다. 왼쪽에서 오른쪽으로 ① 출동 → ② 도착 → ③ 대응(지표 6개) → ④ 소통 · 이양 → ⑤ 질의응답, 칸 오른쪽 동그라미 = 배점. 위 줄의 낱말(출동 · 도착 · 대응 · 소통 · 이양 · 평가 뒤)은 순서를 읽기 쉽게 붙인 말이다. (클릭) 주요행동지표 4개가 주황으로 바뀐다. (클릭) 띠.\n"3부에서는 이 순서 그대로 내려갑니다."\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 평가세부지표 · 선착대장 실기평가표 해설집.', '3분', SEC2))
 
@@ -1765,7 +1826,7 @@ for k, (pt, col, a0, n_) in enumerate(TIER):
         els.append(S(x, y, w, h, CARD, shape='round', radius=12, stroke=LINE, sw=2, step=st, anim='fold', delay=d)); els.append(S(x, y, 8, h, col, shape='rect', radius=0, step=st, anim='fade', delay=d + .1))
         if k < 2: els.append(T(x + 28, y, w - (270 if k == 0 else 44), h, i['name'] + (' <span style="color:%s">★</span>' % OR if i['star'] else ''), 33 if k == 0 else 29, INK, 800, lh=h / (33 if k == 0 else 29), ls=-0.03, step=st, anim='fade', delay=d + .12))
         else: els.append(T(x + 22, y + 9, w - 26, 68, '<br>'.join(TWO[i['name']]), 27, INK, 800, nogrow=1, lh=1.22, ls=-0.03, step=st, anim='fade', delay=d + .12))
-        els.append(img('s-ind-%s-c.webp' % (IND10, IND7, IND5)[k][i['name']], *((x + w - 236, y + 4, 230, 82) if k < 2 else (x + 18, y + h - 76, 231, 70)), fit='contain', step=st, anim='pop', delay=round(d + .25, 2)))
+        els.append(img('s-ind-%s-%s.webp' % ((lambda z: (z, 'd' if z in ('assess', 'order', 'ask', 'claim', 'hand') else 'c'))((IND10, IND7, IND5)[k][i['name']])), *((x + w - 236, y + 4, 230, 82) if k < 2 else (x + 18, y + h - 76, 231, 70)), fit='contain', step=st, anim='pop', delay=round(d + .25, 2)))
 xp = X0 + W0 * .7
 els += [S(xp - 3, 262, 6, 126, RED_, shape='rect', radius=0, step=2, anim='drop', delay=1.3), S(xp - 100, 212, 200, 50, RED_, '합격선 70점', 28, '#FFFFFF', radius=25, step=2, anim='pop', delay=1.5)]
 els.append(band('10점 다섯 개를 모두 받아도 50점' + ARW + '7점 지표까지 챙겨야 70점을 넘는다', 4))
@@ -2429,12 +2490,17 @@ for _s in deck['slides']:
 I50 = {'ex-enroute': '17s 47s 19s', 'ex-declare': '1s 15s 1t 21t 25t 18t 18s 21s 25s', 'ex-request': '25s 19s 25s', 'ex-radio': '25t 26t 25t 26t 24s', 'ex-qa': '16s 30s 19s 30s'}
 for _q in deck['slides']:
     if _q['id'] in I50:
-        _e = [e for e in _q['els'] if 's-dx-' in (e.get('src') or '')]; _n = I50[_q['id']].split(); assert len(_e) == len(_n), (_q['id'], len(_e))
-        for e, n in zip(_e, _n): assert ('-%sa.' % n[-1]) in e['src'], (_q['id'], e['src'], n); e['src'] = 'media/firstin-s-i50-%02d-%sa.webp' % (int(n[:-1]), n[-1])
+        _e = [e for e in _q['els'] if 's-dx-' in (e.get('src') or '') and not e.get('exit')]; _n = I50[_q['id']].split(); assert len(_e) == len(_n), (_q['id'], len(_e)); _w = {}
+        for e, n in zip(_e, _n): assert ('-%sa.' % n[-1]) in e['src'], (_q['id'], e['src'], n); _o_ = e['src']; e['src'] = _w[_o_] = 'media/firstin-s-i50-%02d-%s%s.webp' % (int(n[:-1]), n[-1], 'b' if n[:-1] == '25' else 'a')
+        for e in _q['els']:
+            if e.get('exit') and re.search(r's-dx-.*-[st]a[.]', e.get('src') or ''): e['src'] = _w[e['src']]      # 큰 그림이 나오는 동안 비켰다 돌아오는 줄(52쪽)도 같은 아이콘으로
         if _q['id'] in ('ex-radio', 'ex-enroute'):
             for e in _q['els']:
                 for a, n in (('s-radio-b.', 15), ('s-side-pump-a.', 1), ('s-side-tank-a.', 2), ('s-side-amb-a.', 6)):
                     if a in (e.get('src') or ''): e.update(src='media/iso/i50-%02d-a.webp' % n, fit='contain')
+for _s in deck['slides']:      # 헬멧 앞 새매 = 공식 도안(2026-12-28 사용자 요청, cut/r74_emblem.py)
+    for _e in _s['els']:
+        if re.search(r's-key-(say|do)-u[.]', _e.get('src') or ''): _e['src'] = re.sub(r'(s-key-(?:say|do))-u[.]', r'\1-v.', _e['src'])
 for _s in deck['slides']:
     if _s['id'] == 'pass': [e.update(rk=800) for e in _s['els'] if e.get('step') == 4]      # 휴대폰 세로 읽기: 핵심 띠는 맨 끝에
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

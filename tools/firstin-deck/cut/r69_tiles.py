@@ -4,11 +4,14 @@
 import sys, os, numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 M = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../taestep/media/'); W = 690; Q = 4; BUST = {25, 26, 27, 30}; REP = []
-def ic(n): return Image.open(sys.argv[1] + '/patrol.png' if n == 'pol' else M + ('iso/ic-horn-n.png' if n == 21 else 'iso/i50-%02d-a.webp' % n)).convert('RGBA')
+def ic(n): return Image.open(sys.argv[1] + '/patrol.png' if n == 'pol' else M + ('iso/ic-horn-n.png' if n == 21 else 'iso/i50-25-b.webp' if n == 25 else 'iso/i50-hand-b.webp' if n == 'hand' else 'iso/i50-%02d-a.webp' % n)).convert('RGBA')
 AREA = 35500      # 아이콘마다 실제로 보이는 면적(높이 246 칸 기준) — 눈에 같은 크기로 보이게
 def tile(h, *L, hose=False):
-    z = Image.new('RGBA', (W, h), (58, 76, 116, 255)); n_ = len(L); cx = (.285, .715) if n_ == 2 else (.18, .5, .82); P = []
-    for n, c in zip(L, cx):
+    if L == ('hand',):      # 지휘권 이양 — 두 지휘관이 무전기를 건넨다(2026-12-28 사용자 요청: 조끼 대신). 무전기가 크게 보이게 허리 위만
+        a = ic('hand'); a = a.crop((0, 0, a.width, round(a.height * .86))); k = h * .94 / a.height; a = a.resize((round(a.width * k), round(a.height * k)), Image.LANCZOS); P = [('hand', a, (W - a.width) // 2, h - a.height)]; n_ = 1
+    else: P = None
+    z = Image.new('RGBA', (W, h), (58, 76, 116, 255)); n_ = 1 if P else len(L); cx = (.285, .715) if n_ == 2 else (.18, .5, .82); P = P or []
+    for n, c in zip(() if n_ == 1 else L, cx):
         f = isinstance(n, tuple); n = n[0] if f else n; a = ic(n); a = a.transpose(Image.FLIP_LEFT_RIGHT) if f else a; vis = np.count_nonzero(np.array(a.getchannel('A')) > 128); r = h / 246
         k = h * (.88 if n in BUST else .8) / a.height if n_ == 3 else min((AREA * r * r / vis) ** .5, h * (.94 if n in BUST else .88) / a.height, 290 / a.width); a = a.resize((round(a.width * k), round(a.height * k)), Image.LANCZOS); P.append((n, a, round(W * c - a.width / 2), h - a.height if n in BUST else round((h - a.height) / 2)))
         REP.append((n, a.size, round(np.count_nonzero(np.array(a.getchannel('A')) > 128) / (r * r))))
@@ -22,10 +25,11 @@ def tile(h, *L, hose=False):
         s = Image.new('L', (W, h)); s.paste(a.getchannel('A'), (u, v + 5)); s = s.filter(ImageFilter.GaussianBlur(6)).point(lambda p: int(p * .42)); q = Image.new('RGBA', (W, h), (10, 16, 34, 0)); q.putalpha(s); z.alpha_composite(q); q = Image.new('RGBA', (W, h)); q.paste(a, (u, v)); z.alpha_composite(q)
     m = Image.new('L', (W * 4, h * 4)); ImageDraw.Draw(m).rounded_rectangle([0, 0, W * 4 - 1, h * 4 - 1], 120, fill=255); z.putalpha(m.resize((W, h), Image.LANCZOS)); return z
 T = dict(assess=(246, 25, 47), tactic=(246, 26, 37), order=(246, 25, 26, 27), rescue=(246, 27, 31), ask=(246, 30, (25,)),      # 10점
-         info=(246, 17, 1), water=(246, 2, 35), risk=(246, 10, 22), radio=(246, 15, 19), hand=(246, 25, 23, (25,)),           # 7점
+         info=(246, 17, 1), water=(246, 2, 35), risk=(246, 10, 22), radio=(246, 15, 19), hand=(246, 'hand'),           # 7점
          claim=(210, 25, 21), plan=(210, 16, 47), more=(210, 'pol', 5))                                                      # 5점
 if __name__ == '__main__':
     t = Image.new('RGB', (1500, 1210), (17, 24, 42))
     for i, (k, v) in enumerate(T.items()):
-        z = tile(v[0], *v[1:], hose=k == 'water'); z.save(M + 'firstin-s-ind-%s-c.webp' % k, quality=93, method=6); c, r = min(i // 5, 2), i - 5 * min(i // 5, 2); s = z.resize((round(W * .7), round(z.height * .7)), Image.LANCZOS); t.paste(s, (10 + c * 497, 10 + r * 180), s); q = z.resize((230, round(z.height / 3)), Image.LANCZOS); t.paste(q, (10 + c * 497 + r % 2 * 240, 930 + r // 2 * 95), q)
+        z = tile(v[0], *v[1:], hose=k == 'water'); z.save(M + 'firstin-s-ind-%s-%s.webp' % (k, 'd' if k in ('assess', 'order', 'ask', 'claim', 'hand') else 'c'), quality=93, method=6);      # -d = 새 지휘관(25-b) · 지휘봉
+        c, r = min(i // 5, 2), i - 5 * min(i // 5, 2); s = z.resize((round(W * .7), round(z.height * .7)), Image.LANCZOS); t.paste(s, (10 + c * 497, 10 + r * 180), s); q = z.resize((230, round(z.height / 3)), Image.LANCZOS); t.paste(q, (10 + c * 497 + r % 2 * 240, 930 + r // 2 * 95), q)
     if len(sys.argv) > 2: t.save(sys.argv[2], quality=94); print(REP)
