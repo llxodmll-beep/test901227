@@ -9160,7 +9160,7 @@
      "y": 554,
      "w": 150,
      "h": 40,
-     "html": "초급 7기",
+     "html": "초급 7기<span style=\"font-size:0px\"> · 140명</span>",
      "fs": 24,
      "color": "#FFFFFF",
      "weight": 700,
@@ -9204,7 +9204,8 @@
      "anim": "fade",
      "dur": 0.7,
      "delay": 1.22,
-     "valign": "middle"
+     "valign": "middle",
+     "rd": 0
     },
     {
      "id": "cbl1",
@@ -9213,7 +9214,7 @@
      "y": 602,
      "w": 150,
      "h": 40,
-     "html": "중급 3기",
+     "html": "중급 3기<span style=\"font-size:0px\"> · 58명</span>",
      "fs": 24,
      "color": "#FFFFFF",
      "weight": 700,
@@ -9257,7 +9258,8 @@
      "anim": "fade",
      "dur": 0.7,
      "delay": 1.37,
-     "valign": "middle"
+     "valign": "middle",
+     "rd": 0
     },
     {
      "id": "cbl2",
@@ -9266,7 +9268,7 @@
      "y": 650,
      "w": 150,
      "h": 40,
-     "html": "고급 1기",
+     "html": "고급 1기<span style=\"font-size:0px\"> · 13명</span>",
      "fs": 24,
      "color": "#FFFFFF",
      "weight": 700,
@@ -9310,7 +9312,8 @@
      "anim": "fade",
      "dur": 0.7,
      "delay": 1.52,
-     "valign": "middle"
+     "valign": "middle",
+     "rd": 0
     },
     {
      "id": "evh",
@@ -9337,7 +9340,7 @@
      "y": 750,
      "w": 150,
      "h": 40,
-     "html": "접수",
+     "html": "접수<span style=\"font-size:0px\"> · 224명</span>",
      "fs": 24,
      "color": "#FFFFFF",
      "weight": 700,
@@ -9384,7 +9387,8 @@
      "dur": 0.7,
      "delay": 0.52,
      "step": 1,
-     "valign": "middle"
+     "valign": "middle",
+     "rd": 0
     },
     {
      "id": "evl1",
@@ -9393,7 +9397,7 @@
      "y": 798,
      "w": 150,
      "h": 40,
-     "html": "응시",
+     "html": "응시<span style=\"font-size:0px\"> · 222명</span>",
      "fs": 24,
      "color": "#FFFFFF",
      "weight": 700,
@@ -9440,7 +9444,8 @@
      "dur": 0.7,
      "delay": 0.6699999999999999,
      "step": 1,
-     "valign": "middle"
+     "valign": "middle",
+     "rd": 0
     },
     {
      "id": "evl2",
@@ -9449,7 +9454,7 @@
      "y": 846,
      "w": 150,
      "h": 40,
-     "html": "합격",
+     "html": "합격<span style=\"font-size:0px\"> · 123명 (55.4%)</span>",
      "fs": 24,
      "color": "#FFFFFF",
      "weight": 700,
@@ -9496,7 +9501,8 @@
      "dur": 0.7,
      "delay": 0.8200000000000001,
      "step": 1,
-     "valign": "middle"
+     "valign": "middle",
+     "rd": 0
     },
     {
      "id": "ce-src",
@@ -10092,7 +10098,7 @@
      "y": 462,
      "w": 640,
      "h": 44,
-     "html": "운영규정(훈령) · 매뉴얼 · 평가표 전면 개정",
+     "html": "운영규정(훈령) · 매뉴얼 · 평가표 전면 개정<span style=\"font-size:0px\"> · 계급별 4단계 → 직무별 3단계</span>",
      "fs": 24,
      "color": "#DCE4F0",
      "weight": 600,
@@ -10121,7 +10127,8 @@
      "delay": 0.55,
      "font": "mono",
      "valign": "middle",
-     "rk": 5
+     "rk": 5,
+     "rd": 0
     },
     {
      "id": "tfh6",
@@ -10139,7 +10146,8 @@
      "anim": "rise",
      "dur": 0.7,
      "delay": 0.6,
-     "rk": 6
+     "rk": 6,
+     "rd": 0
     },
     {
      "id": "tfh7",
@@ -10187,7 +10195,8 @@
      "delay": 1.45,
      "font": "mono",
      "valign": "middle",
-     "rk": 7
+     "rk": 7,
+     "rd": 0
     },
     {
      "id": "tfha",
@@ -10205,7 +10214,8 @@
      "anim": "rise",
      "dur": 0.7,
      "delay": 1.55,
-     "rk": 8
+     "rk": 8,
+     "rd": 0
     },
     {
      "id": "tfr0",
@@ -16342,5 +16352,5 @@
   }
  ],
  "created": "2026-12-05T16:30:00.000Z",
- "modified": "2026-12-28T01:58:23.000Z"
+ "modified": "2026-12-28T02:07:30.000Z"
 }
