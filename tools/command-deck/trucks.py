@@ -1,10 +1,17 @@
 """특수차 · 물탱크차: 「소방 레퍼런스」 실물 사진(14 고가 · 15 굴절 · 16 소형 · 13 무인방수 · 8 물탱크)과 「입체 미니어처」 10 · 11장의 모양 · 도색을 따른다.
 고가 · 굴절 · 물탱크 = 주황 + 노랑/빨강 바둑 띠 + 은색 셔터의 붉은 119, 소형사다리 · 무인방수 = 빨강(소형은 흰 띠). 치수는 가정(site.py). 앞 = -X."""
 def tmats():
-    for k, v in dict(orB=('F0621A', .3, 0, .6), orD=('C24A10', .45), rdB=('B3121F', .3, 0, .6), rdD=('860D17', .45), fend=('2B2D31', .6), gls=('1B2833', .06, 0, 1), chr=('D5D8DB', .2, .85), hlam=('F3F6FA', .12, 0, 1), amb=('F39A1E', .3), lbar=('E31B23', .15, 0, 1), lbw=('EDEFF2', .2), shu=('C9CDD0', .38, .35, .1), tread=('AEB3B7', .4, .5, 0), boomW=('EDEDE8', .4, 0, .3), rub=('121315', .7, 0, 0)).items(): M[k] = mat(k, *v)
+    for k, v in dict(orB=('F0621A', .3, 0, .6), orD=('C24A10', .45), rdB=('B3121F', .3, 0, .6), rdD=('860D17', .45), fend=('2B2D31', .6), gls=('1B2833', .06, 0, 1), chr=('D5D8DB', .2, .85), hlam=('F3F6FA', .12, 0, 1), amb=('F39A1E', .3), lbar=('E31B23', .15, 0, 1), lbw=('EDEFF2', .2), shu=('C9CDD0', .38, .35, .1), tread=('AEB3B7', .4, .5, 0), boomW=('EDEDE8', .4, 0, .3), rub=('121315', .7, 0, 0), neon=('D8F03A', .4, 0, .2)).items(): M[k] = mat(k, *v)
     M['lbar2'] = mat('lbar2', 'E0141C', .2, 0, .8, .35)
 CW = 2.46
-def wheelT(q, x, s, dual=False, r=.53):
+KFP = os.path.abspath(os.path.join(os.environ.get('CDECK', '/home/user/wt-cmd/tools/command-deck'), '../../.claude/skills/bookforge/assets/fonts/Pretendard-Black.ttf'))
+def ktext(s_, x, y, z, k, m, rot):
+    """한글 글자(차 옆 표기)"""
+    global KF; KF = globals().get('KF') or bpy.data.fonts.load(KFP); c = bpy.data.curves.new('kt', 'FONT'); c.body = s_; c.font = KF; c.size = k; c.align_x = 'CENTER'; c.align_y = 'CENTER'; c.extrude = .003; o = bpy.data.objects.new('kt', c); bpy.context.collection.objects.link(o); o.location = (x, y, z); o.rotation_euler = [math.radians(v) for v in rot]; bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); n = bpy.data.objects.new('kt', me); bpy.context.collection.objects.link(n); n.matrix_world = o.matrix_world.copy(); bpy.data.objects.remove(o); me.materials.clear(); me.materials.append(m); return n
+WH = None      # 목록을 주면 바퀴를 굽지 않고 자리만 적는다(움직이는 차)
+def wheelT(q, x, s, dual=False, r=.53, W=None):
+    CW = W or globals()['CW']
+    if WH is not None: WH.append((x, s, dual, r, CW)); return
     y = s * CW / 2; q.tube((x, y - s * .40, r), (x, y - s * .02, r), r, 'rub', 32); q.tube((x, y - s * .36, r), (x, y - s * .06, r), r + .008, 'rub', 32)
     a, b = (y - s * .20, y - s * .012) if not dual else (y - s * .24, y - s * .014); q.tube((x, a, r), (x, b, r), r * .64, 'chr', 28); q.tube((x, b, r), (x, b + s * .006, r), r * .50, 'galvd', 24); q.tube((x, b, r), (x, b + s * .07, r), r * .20, 'chr', 16)
     for i in range(10): t = i * math.pi / 5; q.tube((x + r * .34 * math.cos(t), b, r + r * .34 * math.sin(t)), (x + r * .34 * math.cos(t), b + s * .03, r + r * .34 * math.sin(t)), .022, 'chr', 6); q.tube((x + r * .52 * math.cos(t + .3), b + s * .001, r + r * .52 * math.sin(t + .3)), (x + r * .52 * math.cos(t + .3), b + s * .009, r + r * .52 * math.sin(t + .3)), .035, 'blk', 8)
@@ -136,8 +143,81 @@ def tankT():
     n = 14; pr = [(-W / 2 + .02, 1.94)] + [(-math.cos(math.pi * i / n) * (W / 2 - .02) * (1 if i in (0, n) else 1), 1.96 + .86 * math.sin(math.pi * i / n) ** .55) for i in range(n + 1)] + [(W / 2 - .02, 1.94)]; sh.raw([(x, y, z) for x in (a, b - .05) for y, z in pr], [tuple(range(len(pr))), tuple(range(2 * len(pr) - 1, len(pr) - 1, -1))] + [(i, len(pr) + i, len(pr) + i + 1, i + 1) for i in range(len(pr) - 1)], 'orB')
     q.box(1.2, 0, 2.84, 6.6, 1.05, .05, 'tread'); [(q.tube((x, 0, 2.86), (x, 0, 2.95), .34, 'chr', 28), q.tube((x, 0, 2.95), (x, 0, 2.98), .28, 'tread', 24)) for x in (-1.0, 3.2)]; q.box(1.1, 0, 2.95, .62, .32, .16, 'redP'); [q.tube((-2.1, s * .60, 3.08), (4.6, s * .60, 3.08), .02, 'chr', 8) for s in (-1, 1)]; [q.tube((-2.1 + i * 6.7 / 8, s * .60, 2.84), (-2.1 + i * 6.7 / 8, s * .60, 3.08), .016, 'chr', 6) for i in range(9) for s in (-1, 1)]; [q.tube((5.06, y, .8), (5.06, y, 3.0), .022, 'chr', 8) for y in (.55, .90)]; [q.tube((5.06, .55, z), (5.06, .90, z), .016, 'chr', 6) for z in (1.0, 1.3, 1.6, 1.9, 2.2, 2.5, 2.8)]
     return fin_(q, sh, T, 'tank', ((5.075, -.18, 1.52, .55, (90, 0, 90), 'redP'),))
+def wheel1(s, dual, r):
+    """바퀴 하나(가운데 = 축) — 굴릴 수 있게 따로"""
+    global WH; o, WH = WH, None; q = MB(); wheelT(q, 0, s, dual, r, .0001); WH = o; me = q.mesh('wh', .008, 2)
+    for v in me.vertices: v.co.z -= r
+    return me
+def pumpT():
+    """펌프차(레퍼런스 5쪽 · 미니어처 7쪽): 주황 · 두 줄 운전실 · 바둑 띠 · 은색 셔터 붉은 119 · 지붕 사다리와 방수포"""
+    q, sh = MB(), MB(); cabT(q, sh, -4.2, 3.15); a, b = -.95, 4.2; T = body(q, sh, a, b, 2.36, (2.35,), 'orB', 'orD', ((-.78, .50, .82, 0), (.72, 3.98, 1.36, 1)), 'chk')
+    for y in (.45, .95): q.tube((-.6, y, 2.74), (4.3, y, 2.74), .035, 'chr', 8)
+    [q.tube((-.5 + i * .4, .45, 2.74), (-.5 + i * .4, .95, 2.74), .022, 'chr', 6) for i in range(12)]; [q.box(x, .7, 2.55, .08, .6, .32, 'fend') for x in (0, 3.6)]
+    q.tube((-.2, -.45, 2.38), (-.2, -.45, 2.72), .16, 'redP', 18); q.tube((-.35, -.45, 2.85), (.75, -.45, 2.98), .085, 'redP', 16, .055); q.box(2.4, -.55, 2.56, 1.7, .7, .34, 'shu')
+    return fin_(q, sh, T, 'pump', ((4.275, 0, 1.62, .55, (90, 0, 90), 'redP'),))
+def cmdT():
+    """재난지휘차(소형 승합, 레퍼런스 30쪽 · 미니어처 9쪽): 빨강 + 옆 흰 띠 119 + 검은 창 + 지붕 경광등 · 전광판"""
+    q, sh, gh = MB(), MB(), MB(); W = .95; ax = (-1.62, 1.48); r = .35
+    ar = lambda c: [(c - .46 * math.cos(math.pi * i / 10), .36 + .46 * math.sin(math.pi * i / 10)) for i in range(11)]
+    P = [(-2.50, .30), *ar(ax[0]), *ar(ax[1]), (2.50, .32), (2.56, .60), (2.54, 1.14), (-1.42, 1.14), (-1.95, 1.04), (-2.38, .88), (-2.55, .70), (-2.57, .42)]
+    ys = (-1, -.965, -.8, -.45, 0, .45, .8, .965, 1); n = len(P); bow = lambda x, u: x + (.42 * abs(u) ** 3.2 if x < -2.2 else .20 * abs(u) ** 3 if x < -1.9 else -.07 * abs(u) ** 4 if x > 2.4 else 0)
+    sh.raw([(bow(x, u), u * W, z) for u in ys for x, z in P], [tuple(range(n))[::-1], tuple((len(ys) - 1) * n + i for i in range(n))] + [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(len(ys) - 1) for i in range(n)], 'rdB')
+    # 창이 있는 윗몸: 아래가 넓고 위가 좁다
+    B0 = [(-1.52, .60), (-1.36, .90), (2.50, .91), (2.50, -.91), (-1.36, -.90), (-1.52, -.60)]; B1 = [(-.62, .56), (-.48, .74), (2.26, .75), (2.26, -.75), (-.48, -.74), (-.62, -.56)]
+    gh.raw([(x, y, 1.10) for x, y in B0] + [(x, y, 1.90) for x, y in B1], [tuple(range(6)), tuple(range(11, 5, -1))] + [(i, 6 + i, 6 + (i + 1) % 6, (i + 1) % 6) for i in range(6)], 'rdB')
+    pt = lambda a, b, c, d, u, v: a.lerp(b, u).lerp(d.lerp(c, u), v); V3 = lambda p, z: Vector((p[0], p[1], z))
+    def pane(a, b, c, d, u0, u1, v0, v1, m='gls', o=.012):
+        nn = (b - a).cross(d - a).normalized(); ce = Vector((.6, 0, 1.4)); nn = nn if nn.dot(a - ce) > 0 else -nn; q_ = [pt(a, b, c, d, u, v) for u, v in ((u0, v0), (u1, v0), (u1, v1), (u0, v1))]; q.raw([p + nn * (o - .02) for p in q_] + [p + nn * o for p in q_], [(0, 1, 2, 3), (4, 7, 6, 5)] + [(i, 4 + i, 4 + (i + 1) % 4, (i + 1) % 4) for i in range(4)], m)
+    pane(V3(B0[5], 1.10), V3(B0[0], 1.10), V3(B1[0], 1.90), V3(B1[5], 1.90), -.10, 1.10, .10, .93)      # 앞유리
+    pane(V3(B0[3], 1.10), V3(B0[2], 1.10), V3(B1[2], 1.90), V3(B1[3], 1.90), .10, .90, .16, .86)
+    for s, (a, b, c, d) in ((1, (B0[1], B0[2], B1[2], B1[1])), (-1, (B0[4], B0[3], B1[3], B1[4]))):
+        for u0, u1 in ((.09, .30), (.335, .645), (.665, .95)): pane(V3(a, 1.10), V3(b, 1.10), V3(c, 1.90), V3(d, 1.90), u0, u1, .12, .86)
+    for s in (-1, 1):
+        y = s * W; q.box(.42, y + s * .003, .93, 4.0, .014, .30, 'whiteP'); [q.box(.42, y + s * .003, z, 4.0, .012, .03, 'whiteP') for z in (.70, .64)]; [q.box(x, y + s * .010, .86, .012, .012, .52, 'rdD') for x in (-.95, .22, 1.02)]; [q.box(x, y + s * .02, 1.00, .15, .02, .035, 'chr') for x in (.05, .36)]
+        [q.raw([(x, y + s * .004, .36), (x + .09, y + s * .004, .36), (x + .20, y + s * .004, .54), (x + .11, y + s * .004, .54)], [(0, 1, 2, 3)], 'whiteP') for x in [-.95 + .19 * i for i in range(9)]]
+        q.box(-1.18, y + s * .14, 1.20, .12, .22, .17, 'blk'); q.ball(-2.20, s * .68, .80, .17, 'hlam', (.95, .95, .58), 16, 8); q.box(-2.40, s * .50, .42, .12, .20, .07, 'hlam'); q.box(2.50, s * .86, .98, .06, .12, .38, 'redP'); [wheelT(q, x, s, False, r, 1.86) for x in ax]
+    q.box(-2.535, 0, .72, .06, .92, .24, 'blk'); [q.box(-2.57, 0, .65 + .06 * i, .03, .86, .016, 'chr') for i in range(3)]; q.box(-2.56, 0, .40, .05, 1.0, .12, 'blk'); q.box(-2.60, 0, .50, .02, .46, .11, 'whiteP'); q.box(2.57, 0, .62, .02, .46, .11, 'whiteP'); q.box(2.585, 0, .92, .012, 1.3, .20, 'whiteP')
+    q.box(-.12, 0, 1.95, .24, 1.24, .05, 'blk'); [q.box(-.12, s * .40, 2.02, .24, .46, .13, 'lbar2') for s in (-1, 1)]; q.box(-.12, 0, 2.02, .22, .30, .11, 'lbw'); q.box(1.05, 0, 2.06, .30, 1.10, .28, 'fend'); q.box(1.215, 0, 2.06, .02, 1.02, .20, 'rub'); q.tube((1.9, .5, 1.9), (2.0, .5, 2.7), .008, 'blk', 5)
+    o = [put(q.mesh('cmdd', .006, 2)), put(sh.mesh('cmds', .05, 4, smooth=55)), put(gh.mesh('cmdg', .10, 5, smooth=55))]; [o.append(text('119', .62, s * (W + .014), .93, .34, M['redP'], (90, 0, 0 if s < 0 else 180), .28, .008)) for s in (-1, 1)]; o.append(text('119', 2.60, 0, .92, .22, M['redP'], (90, 0, 90), .28, .006)); return join(o, 'cmd')
+def rescT():
+    """구조공작차(레퍼런스 17쪽 · 미니어처 objz-rescue): 주황 · 바둑 띠 · 큰 셔터 세 칸 · 앞 윈치 · 뒤 크레인"""
+    q, sh = MB(), MB(); cabT(q, sh, -4.3, 2.85); a, b = -1.35, 4.3; T = body(q, sh, a, b, 2.52, (2.45,), 'orB', 'orD', ((-1.18, .06, .82, 0), (.22, 2.02, 1.34, 1), (2.18, 4.10, 1.34, 0)), 'chk')
+    q.box(-4.42, 0, .74, .30, .62, .24, 'fend'); q.tube((-4.50, -.24, .78), (-4.50, .24, .78), .11, 'chr', 18); q.pipe([(-4.60, 0, .72), (-4.66, 0, .56), (-4.60, 0, .47), (-4.55, 0, .53)], .025, 'redP', 8)
+    q.box(.2, 0, 2.64, 2.5, 1.5, .20, 'shu'); q.box(.2, 0, 2.76, 2.3, 1.3, .05, 'tread'); [q.tube((a + .25, s * 1.0, 2.80), (2.4, s * 1.0, 2.80), .025, 'chr', 8) for s in (-1, 1)]
+    q.box(3.55, 0, 2.62, .95, 1.1, .16, 'fend'); q.tube((3.6, 0, 2.62), (3.6, 0, 3.15), .24, 'blk', 20); q.box(3.05, 0, 3.24, 1.7, .30, .30, 'orB', (0, 9, 0)); q.box(2.0, 0, 3.17, 1.5, .22, .22, 'orD', (0, -5, 0)); q.tube((3.55, 0, 2.95), (2.7, 0, 3.15), .07, 'chr', 12); q.box(1.22, 0, 3.02, .16, .20, .30, 'blk'); q.pipe([(1.22, 0, 2.9), (1.22, 0, 2.84)], .02, 'chr', 8)
+    return fin_(q, sh, T, 'resc', ((4.375, 0, 1.72, .60, (90, 0, 90), 'redP'),))
+def busT():
+    """구조버스(2026-12-29 사용자가 준 실물 사진 네 장): 25인승급 중형 버스 · 주황 · 노랑/빨강 바둑 띠 · 검은 창 띠 · 뒤창 형광 119 · 지붕 사다리 · 오른쪽 문"""
+    q, sh = MB(), MB(); W = 1.03; ax = (-2.12, 1.82); r = .43
+    ar = lambda c: [(c - .55 * math.cos(math.pi * i / 10), .40 + .56 * math.sin(math.pi * i / 10)) for i in range(11)]
+    P = [(-3.46, .36), *ar(ax[0]), *ar(ax[1]), (3.48, .40), (3.52, .80), (3.46, 2.45), (3.26, 2.68), (2.9, 2.74), (-2.50, 2.74), (-2.86, 2.62), (-3.04, 2.38), (-3.42, 1.40), (-3.50, 1.05), (-3.52, .60)]; n = len(P)
+    ys = (-1, -.97, -.80, -.4, 0, .4, .80, .97, 1); bow = lambda x, u: x + (.20 * abs(u) ** 4 if x < -2.4 else -.09 * abs(u) ** 5 if x > 3 else 0); tp = lambda z: 1 - .05 * max(0, z - 1.5) / 1.2
+    sh.raw([(bow(x, u), u * W * tp(z), z) for u in ys for x, z in P], [tuple(range(n))[::-1], tuple((len(ys) - 1) * n + i for i in range(n))] + [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(len(ys) - 1) for i in range(n)], 'orB')
+    for s in (-1, 1):
+        sp = lambda x, z, o: (x, s * (W * tp(z) + o), z); qd = lambda x0, x1, z0, z1, o, m, x2=None: q.raw([sp(x0, z0, k) for k in ()] + [sp(x0, z0, o), sp(x1, z0, o), sp(x1, z1, o), sp(x2 if x2 is not None else x0, z1, o)], [(0, 1, 2, 3) if s < 0 else (3, 2, 1, 0)], m)
+        qd(-2.98, 3.20, 1.52, 2.36, .010, 'rub', -2.72); [qd(x0, x1, 1.57, 2.31, .018, 'gls', x2) for x0, x1, x2 in ((-2.88, -2.12, -2.66), (-2.04, -1.28, None), (-.36, .62, None), (.70, 1.86, None), (1.94, 3.10, None))]
+        if s < 0: qd(-1.20, -.44, 1.57, 2.31, .018, 'gls')
+        nb = 30; [qd(-3.20 + 6.6 * k / nb, -3.20 + 6.6 * (k + 1) / nb, 1.27 + .10 * j, 1.37 + .10 * j, .008, 'yelP' if (k + j) % 2 else 'redP') for k in range(nb) for j in range(2)]; qd(-1.50, 1.20, .84, .90, .012, 'rub'); qd(2.45, 3.40, .84, .90, .012, 'rub'); qd(-3.35, -2.75, .98, 1.04, .012, 'rub')
+        if s > 0:      # 접이문
+            qd(-1.22, -.42, .46, 2.36, .014, 'orB'); [qd(x, x + .30, 1.02, 2.26, .022, 'gls') for x in (-1.16, -.78)]; [qd(x, x + .02, .46, 2.36, .024, 'rub') for x in (-1.23, -.83, -.43)]
+        q.box(-3.28, s * 1.22, 1.96, .12, .16, .42, 'blk'); q.tube((-3.02, s * .98, 2.18), (-3.28, s * 1.22, 2.16), .02, 'blk', 8); q.box(-3.43, s * .70, .82, .16, .36, .21, 'hlam'); q.box(-3.40, s * .93, .82, .12, .09, .19, 'amb'); q.box(3.49, s * .86, 1.05, .05, .13, .46, 'redP'); [q.box(x, s * (W + .008), .78, .12, .02, .05, 'amb') for x in (-1.4, .3, 2.7)]; [wheelT(q, x, s, x > 0, r, 2.02) for x in ax]
+    fr = lambda u, w, o: (-3.42 + .38 * u - o, w, 1.40 + .98 * u + o * .3); q.raw([fr(u, w, .012) for u, w in ((.04, -.90), (.04, .90), (.98, .84), (.98, -.84))], [(0, 1, 2, 3)], 'rub'); q.raw([fr(u, w, .024) for u, w in ((.10, -.84), (.10, .84), (.92, .78), (.92, -.78))], [(0, 1, 2, 3)], 'gls')
+    q.raw([fr(u, w, .010) for u, w in ((-.02, -.92), (-.02, .92), (.06, .92), (.06, -.92))], [(0, 1, 2, 3)], 'rub'); [q.box(-3.475 - .02 * j, -.77 + (k + .5) * 1.54 / 10, 1.25 - .10 * j, .03, .154, .10, 'yelP' if (k + j) % 2 else 'redP') for k in range(10) for j in range(2)]; q.ball(-3.54, 0, 1.02, .08, 'gold', (.25, 1.2, .8), 12, 6); q.box(-3.53, 0, .80, .03, .9, .16, 'blk'); q.box(-3.54, 0, .52, .02, .50, .12, 'whiteP'); q.box(-3.50, 0, .44, .12, 1.7, .14, 'orD')
+    q.raw([(3.52, y, z) for y, z in ((-.74, 1.60), (.74, 1.60), (.70, 2.32), (-.70, 2.32))], [(3, 2, 1, 0)], 'gls'); [q.raw([(3.522, y0, .66), (3.522, y0 + .155, .66), (3.522, min(.93, max(-.93, y0 + .155 + sg * .16)), 1.42), (3.522, min(.93, max(-.93, y0 + sg * .16)), 1.42)], [(0, 1, 2, 3)], 'yelP' if k % 2 else 'redP') for k in range(12) for y0, sg in ((-.93 + k * .155, 1 if k < 6 else -1),)]; q.box(3.53, 0, .56, .02, .50, .12, 'whiteP')
+    q.box(-2.35, 0, 2.80, .30, 1.45, .06, 'blk'); [q.box(-2.35, s * .47, 2.89, .29, .50, .17, 'lbar2') for s in (-1, 1)]; q.box(-2.35, 0, 2.89, .27, .40, .14, 'lbw'); sh.box(-.9, 0, 2.83, 1.5, 1.2, .22, 'whiteP'); [q.box(-1.3 + .2 * i, 0, 2.945, .06, .9, .01, 'fend') for i in range(5)]; [q.box(1.65, s * .62, 2.86, 3.1, .05, .22, 'orB') for s in (-1, 1)]; q.box(1.65, 0, 2.77, 3.1, 1.2, .04, 'tread'); [q.tube((.05, y, 3.06), (3.45, y, 3.06), .035, 'chr', 8) for y in (-.42, .02)]; [q.tube((.15 + i * .29, -.42, 3.06), (.15 + i * .29, .02, 3.06), .022, 'chr', 6) for i in range(12)]; [q.box(x, 0, 2.99, .06, 1.2, .05, 'chr') for x in (.4, 1.7, 3.0)]; [q.box(-2.0 if k < 2 else 3.05, s * .93, 2.56, .20, .05, .13, ('lbar2', 'lbw')[k % 2]) if 0 else None for k in range(4) for s in (-1, 1)]; [(q.box(x, s * .95, 2.53, .22, .05, .13, 'lbar2'), q.box(x + .23, s * .95, 2.53, .20, .05, .13, 'lbw')) for x in (-1.75, 2.75) for s in (-1, 1)]
+    o = [put(q.mesh('busd', .006, 2)), put(sh.mesh('buss', .07, 4, smooth=55))]
+    for s in (-1, 1):
+        r_ = (90, 0, 0 if s < 0 else 180); o.append(text('119', 2.62, s * (W * .985 + .020), 1.80, .42, M['neon'], r_, .28, .006)); o.append(text('119', 1.05 if s > 0 else .30, s * (W + .012), 1.10, .27, M['whiteP'], r_, .28, .006)); o.append(ktext('구조대', .30 if s > 0 else 1.12, s * (W + .012), 1.095, .21, M['whiteP'], r_))
+    o.append(text('119', 3.54, 0, 1.96, .36, M['neon'], (90, 0, 90), .28, .006)); return join(o, 'bus')
+def movingT(f):
+    """차체와 바퀴를 나눠 만든다 → (차체 mesh, [(바퀴 mesh, x, y, r)])"""
+    global WH; WH = []; me = f(); L = WH; WH = None; c = {}
+    for x, s, d, r, W in L: c.setdefault((s, d, r), None); c[(s, d, r)] = c[(s, d, r)] or wheel1(s, d, r)
+    return me, [(c[(s, d, r)], x, s * W / 2, r) for x, s, d, r, W in L]
 def lineup():
-    tmats(); L = [(tankT(), -21), (aerialT(180, 9, out=(0, 1.6, 1.4, 1.2))[0], -7), (miniT(180, 24)[0], 5), (knuckT(180, 18, -8)[0], 15.5), (towerT(0, (12, 6, 0, -6))[0], 28)]
+    tmats(); 
+    if os.environ.get('GO'): [put(m, x, y, 0, r_) for m, x, y, r_ in ((busT(), -5.4, -2.2, 24), (rescT(), 3.4, 0, 24), (busT(), -5.6, 4.6, 204))]; return (-14, -13, 5.4), (-2.4, 0, 1.1), 34
+    L = [(tankT(), -21), (aerialT(180, 9, out=(0, 1.6, 1.4, 1.2))[0], -7), (miniT(180, 24)[0], 5), (knuckT(180, 18, -8)[0], 15.5), (towerT(0, (12, 6, 0, -6))[0], 28)]
     k = os.environ.get('ONE'); 
     if k: put(L[int(k)][0], 0, 0, 0, 0); return (-10.5, -12.5, 6.2), (-.6, 0, 1.9), 34
     [put(m, x, 0, 0, 58) for m, x in L]; return (3, -48, 17), (3, 0, 2), 30

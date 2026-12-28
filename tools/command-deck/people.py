@@ -21,13 +21,17 @@ POSE = dict(      # 발 L · R, 무릎 앞 내밀기, 팔꿈치 · 손 L · R (�
  point=((.08, .13), (-.08, -.13), (.28, .33, 1.44), (.58, .33, 1.52), (-.02, -.33, 1.20), (.14, -.27, 1.00), .03),
  radio=((.05, .13), (-.05, -.13), (.00, .33, 1.20), (.07, .33, .95), (.17, -.32, 1.20), (.20, -.15, 1.47), .02),
  panel=((.10, .13), (-.05, -.13), (.24, .30, 1.28), (.46, .22, 1.36), (.20, -.30, 1.16), (.42, -.18, 1.18), .06))
+def walkpose(p):
+    """걷는 한 걸음의 p(0~1) 자리 — 딛는 발은 뒤로, 드는 발은 앞으로"""
+    ft = lambda q: (.29 * math.cos(q) - .02, .15 * max(0, -math.sin(q))); a, b = 2 * math.pi * p, 2 * math.pi * p + math.pi; (xl, zl), (xr, zr) = ft(a), ft(b); sw = math.cos(a)
+    return ((xl, .10, zl), (xr, -.10, zr), (-.04 - .13 * sw, .31, 1.21), (.12 - .20 * sw, .30, 1.03 + .04 * abs(sw)), (-.04 + .13 * sw, -.31, 1.21), (.12 + .20 * sw, -.30, 1.03 + .04 * abs(sw)), .09)
 def person(kind='crew', pose='stand', seed=0):
-    fl, fr, el, hl, er, hr, ln = POSE[pose]; hm = dict(crew='hblk', cmdr='hblu', resc='hred')[kind]; bd = 'refo' if kind == 'cmdr' else 'refl'; O_ = []; rs = np.random.RandomState(seed + 3)
-    hip = lambda s: (0, s * .095, .93); ank = {1: (fl[0] - .02, fl[1], .10), -1: (fr[0] - .02, fr[1], .10)}; kn = {s: tuple((np.array(hip(s)) + np.array(ank[s])) / 2 + np.array((.035 + .10 * abs(ank[s][0]), s * .012, .02))) for s in (1, -1)}
+    fl, fr, el, hl, er, hr, ln = walkpose(int(pose[1:]) / 10) if pose[0] == 'w' and pose[1:].isdigit() else POSE[pose]; lf = {1: fl[2] if len(fl) > 2 else 0, -1: fr[2] if len(fr) > 2 else 0}; hm = dict(crew='hblk', cmdr='hblu', resc='hred')[kind]; bd = 'refo' if kind == 'cmdr' else 'refl'; O_ = []; rs = np.random.RandomState(seed + 3)
+    hip = lambda s: (0, s * .095, .93); ank = {1: (fl[0] - .02, fl[1], .10 + lf[1]), -1: (fr[0] - .02, fr[1], .10 + lf[-1])}; kn = {s: tuple((np.array(hip(s)) + np.array(ank[s])) / 2 + np.array((.035 + .10 * abs(ank[s][0]) + 1.1 * lf[s], s * .012, .02))) for s in (1, -1)}
     ch = np.array((ln, 0, 1.38)); sh = {s: (ln - .005, s * .195, 1.435) for s in (1, -1)}; E_ = {1: el, -1: er}; Hn = {1: hl, -1: hr}; lo, hi = (-.62, -.52, -.02), (.78, .52, 2.02)
     def wr(G, a=.006, k=1.0): return a * (np.abs(np.sin(G[2] * 34 * k + 1.7 * np.sin(G[1] * 19 + seed) + 1.6 * np.sin(G[0] * 23))) ** 3 * -1.1 + np.abs(np.sin(G[2] * 21 * k - G[1] * 27 + 2.0 * np.sin(G[0] * 17 + 1.3))) ** 4 * -.9 + .5)
     # 바지
-    G, d = _grid(lo, (.6, .5, 1.06)); f = _un([_seg(G, (0, -.045, .93), (0, .045, .93), .122, .122, .92)] + [q for s in (1, -1) for q in (_seg(G, hip(s), kn[s], .102, .086), _seg(G, kn[s], ank[s], .086, .084))], .05); f = f + wr(G, .0055); f = np.maximum(f, .085 - G[2])
+    G, d = _grid(lo, (.6, .5, 1.06)); f = _un([_seg(G, (0, -.045, .93), (0, .045, .93), .122, .122, .92)] + [q for s in (1, -1) for q in (_seg(G, hip(s), kn[s], .102, .086), _seg(G, kn[s], ank[s], .086, .084))], .05); f = f + wr(G, .0055); f = np.maximum(f, .085 + np.where(G[1] > 0, lf[1], lf[-1]) - G[2])
     for s in (1, -1): f = _smin(f, _ell(G, (kn[s][0] * .45 - .01, s * .172, .69), (.075, .035, .085)), .015)      # 옆 주머니
     def pk(c):
         r = np.zeros(len(c), int)
@@ -50,7 +54,7 @@ def person(kind='crew', pose='stand', seed=0):
     # 장갑 · 장화
     for s in (1, -1):
         h = np.array(Hn[s]); dr = h - np.array(E_[s]); dr /= np.linalg.norm(dr); l0 = h - .13; G, d = _grid(l0, h + .15, .0075); sd = np.cross(dr, (0, 0, 1.0)); sd = sd / max(.2, np.linalg.norm(sd)); cur = np.array((.35, 0, 0)) if pose in ('radio', 'brace', 'panel') else np.array((.1, 0, -.1)); f = _un([_seg(G, h - dr * .06, h + dr * .02, .052, .044)] + [_seg(G, h + dr * .035 + sd * w, h + dr * (.098 - abs(w) * .5) + sd * w * 1.1 + cur * .06, .0155, .0145) for w in (-.028, -.009, .010, .029)] + [_seg(G, h + sd * .03 * s, h + dr * .035 + sd * .055 * s + cur * .05, .015, .013)], .012); O_.append(_surf(f, l0, d, ['glove'], lambda c: np.zeros(len(c)), 'gl'))
-        a = ank[s]; l0 = (a[0] - .16, a[1] - .1, -.01); G, d = _grid(l0, (a[0] + .28, a[1] + .1, .24), .008); f = _un([_seg(G, (a[0], a[1], .06), (a[0], a[1], .17), .058, .056), _ell(G, (a[0] + .075, a[1], .055), (.125, .052, .050)), _ell(G, (a[0] - .02, a[1], .045), (.08, .053, .05))], .03); f = np.minimum(np.maximum(f, .022 - G[2]), np.maximum(f - .008, np.abs(G[2] - .012) - .014)); O_.append(_surf(f, l0, d, ['boot', 'sole'], lambda c: (c[:, 2] < .024).astype(int), 'bt'))
+        a = (ank[s][0], ank[s][1], .10); l0 = (a[0] - .16, a[1] - .1, -.01); G, d = _grid(l0, (a[0] + .28, a[1] + .1, .24), .008); f = _un([_seg(G, (a[0], a[1], .06), (a[0], a[1], .17), .058, .056), _ell(G, (a[0] + .075, a[1], .055), (.125, .052, .050)), _ell(G, (a[0] - .02, a[1], .045), (.08, .053, .05))], .03); f = np.minimum(np.maximum(f, .022 - G[2]), np.maximum(f - .008, np.abs(G[2] - .012) - .014)); O_.append(_surf(f, l0, d, ['boot', 'sole'], lambda c: (c[:, 2] < .024).astype(int), 'bt')); O_[-1].location.z += lf[s]
     # 머리 · 헬멧
     hd = np.array((ln * 1.25 + .012, 0, 1.70)); l0 = hd - (.24, .22, .27); G, d = _grid(l0, hd + (.24, .22, .22), .0075); X, Y, Z = (G[i] - hd[i] for i in range(3)); f = _un([_ell(G, hd + (.0, 0, .0), (.098, .078, .118)), _ell(G, hd + (.022, 0, -.065), (.070, .056, .058)), _seg(G, hd + (-.012, 0, -.08), hd + (-.02, 0, -.17), .058, .062)], .03); f = _un([f, _ell(G, hd + (.103, 0, -.022), (.018, .013, .024)), _ell(G, hd + (.09, 0, -.07), (.012, .025, .010))], .012)
     def ph(c): q = c - hd; e = (np.abs(np.abs(q[:, 1]) - .033) < .014) & (np.abs(q[:, 2] - .008) < .0065) & (q[:, 0] > .06); b = (np.abs(np.abs(q[:, 1]) - .034) < .021) & (np.abs(q[:, 2] - .031) < .0055) & (q[:, 0] > .05); m = (np.abs(q[:, 1]) < .021) & (np.abs(q[:, 2] + .068) < .0045) & (q[:, 0] > .05); st = (np.abs(q[:, 0] + q[:, 2] * .35 - .012) < .010) & (np.abs(q[:, 1]) > .03) & (q[:, 2] < .04); u = q[:, 2] < -.128; return np.where(st | u, 3, np.where(e | b, 1, np.where(m, 2, 0)))
