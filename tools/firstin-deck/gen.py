@@ -1046,7 +1046,7 @@ def _plates_move(shot, n):
         # 배경 · 펌프차 · 급수 수관은 처음부터 끝까지 그대로 둔다(2026-12-28 사용자 지적 「수관이 끊어져 보인다」 — 중간에 배경을 바꾸면 펌프차가 옮겨 가 물탱크차 수관이 이을 곳을 잃었다). 지휘차가 펌프차 앞에 서고, 지휘팀장이 내려 선착대장과 마주 선다.
         V = (1326, 972); man = lambda n, x, y, w, **k: dict(img('s-meet-%s.webp' % n, x, y, w, 162, fit='fill', **k), idle='breathe', rd=0)      # 사람 키 150
         e = [splate('entry'), scar()] + late(lad=True) + spot('entry') + [monitor(1019, 1037, 150, live=True), spr('van', *V, frm=along(V, 900, -.2), step=1, dur=3.4, ease='out', sfx='siren', sfxVol=.3, sfxDur=3.8), front('entry', step=1)]
-        e += [watch(1119, 1088, 186, exit=2), man('r-b', 739, 738, 77.5, step=1, delay=3.7, dur=.8, anim='fade'), man('l-a', 648, 724, 105.7, step=2, dur=.5, anim='fade')]
+        e += [watch(1119, 1088, 186, exit=2), man('r-c', 739, 738, 77.5, step=1, delay=3.7, dur=.8, anim='fade'), man('l-a', 648, 724, 105.7, step=2, dur=.5, anim='fade')]
         e += tagat(872, 690, '지휘팀장 도착', RED_, step=1, exit=2, delay=3.6)
         e += tagat(728, 735, '대면 인수인계', OR, step=2, exit=3)
         e += tagat(728, 735, '지휘권 인수 — 상급지휘관', RED_, step=3)
@@ -1197,7 +1197,7 @@ def big_urgent(X, Y, W, H, q, ng):      # 47쪽 우선순위보고 — 긴급 �
     for yy, c, t, sub, col, d, du, ex in ((Y + 292, _O, '긴급 보고', '지휘선을 건너 직접', '#FFB98A', .8, .8, 1), (Y + 592, '#7F8DAA', '일반 무전', '긴급 보고 다음', '#C3CDE0', 1.7, 2.6, 0)):
         e += [T(L, yy - 104, w, 76, t, 50 if ex else 42, '#FFFFFF' if ex else '#C3CDE0', 800, 'center', lh=1.4, ls=-0.03, anim='fade', delay=d, **ng), S(L, yy - (7 if ex else 4), w - 16, 14 if ex else 8, c, shape='round', radius=6, anim='wipe', delay=d + .15, dur=du * .8, **q),
               S(R_ - 40, yy - 23, 52, 46, c, shape='triangle', rot=90, radius=0, anim='fade', delay=round(d + du * .8, 2), **q), T(L, yy + 26, w, 54, sub, 34, col, 700, 'center', lh=1.45, ls=-0.03, anim='fade', delay=d + .3, **ng)]
-        r_ = 19 if ex else 15; e.append(S(L, yy - r_, r_ * 2, r_ * 2, '#F7F9FC', shape='ellipse', radius=r_, anim='path', path='M %.0f %.0f L %.0f %.1f' % (L + r_, yy, R_ - 52, yy + .5), delay=d + .5, dur=du, **q))
+    e.append(img('s-signal-big-a.svg', L - 32, Y + 242, 500, 400, fit='fill', anim='fade', delay=2.6, dur=.4, **q))      # 6초마다 되풀이: 일반이 기다리고 긴급이 먼저 닿는다
     return e
 
 
@@ -1249,9 +1249,10 @@ def explain_slide(i):
             if G[k]: els += stage(i['shot'], k, h)
             nb = next((q for q in range(k + 1, 3) if G[q]), None) if not G[k] else None      # 뒤에 큰 그림이 또 나오면 그동안 비켰다가 요약 때 다시 나온다
             for at, ex, soft in ([(at, None, bool(G[k]))] if nb is None else [(k + 1, nb + 1, False), (next((q + 1 for q in range(nb, 3) if G[q] is None), 4), None, True)]):
-                xk = dict(exit=ex) if ex else {}; z = dict(step=at, anim='rise', delay=round(.12 * k, 2) if soft else .15, dur=.45, **xk)
+                lag = .28 if at > 1 and at < 5 and any(G[:min(at - 1, 3)]) else 0      # 앞의 큰 그림이 빠진 다음에 나온다 — 두 제목이 겹쳐 보이지 않게(2026-12-28)
+                xk = dict(exit=ex) if ex else {}; z = dict(step=at, anim='rise', delay=round(lag + (.12 * k if soft else .15), 2), dur=.45, **xk)
                 els += [S(CX, y, CW, 204, CARD, shape='round', radius=12, stroke=LINE, sw=2, **z), S(CX, y, 10, 204, [TEAL, BLU, OR][k], shape='rect', radius=0, **z), T(CX + 40, y + 13, 1000, 54, h, 37, INK, 800, ls=-0.02, nogrow=1, rd=0, **z)]
-                els += [dict(e, rd=0, kd=1, step=at, **xk, **(dict(anim='fade', delay=round(.15 + .12 * k, 2)) if soft else {})) for e in DIA.draw(i['shot'], k, T, S, img, CX, y)]
+                els += [dict(e, rd=0, kd=1, step=at, **xk, **(dict(anim='fade', delay=round(lag + .15 + .12 * k, 2)) if soft else dict(delay=round((e.get('delay') or 0) + lag, 2)))) for e in DIA.draw(i['shot'], k, T, S, img, CX, y)]
             els += [T(2000, y + 13, 1000, 54, h, 37, INK, 800, anim='none', nogrow=1, rk=10 + 2 * k, **kw), T(2000, y + 80, 1000, 90, b, 32, SUB, 600, anim='none', nogrow=1, rk=11 + 2 * k, **kw)]
             y += 228; continue
         els.append(S(CX, y, CW, 204, CARD, shape='round', radius=12, stroke=LINE, sw=2, **kw))
@@ -2518,12 +2519,12 @@ for _s in deck['slides']:
     for _e in _s['els']:
         _q = str(_e.get('src') or '')
         if 'firstin-g-handover2-' in _q:
-            if _s['id'] == 'div4': _e['src'] = 'media/firstin-g-handover2-n-i-c13t-v.webp'
-            elif _s['id'] == 'agenda': _e.update(src='media/firstin-g-meet-ag-a.webp', px=50, py=50, zoom=1); _e.pop('fx', None)
-            elif _s['id'] == 'ex-handover': _e.update(src='media/firstin-g-ex-handover.webp', px=50, py=50, zoom=1, kbAmt=.12, fx=[_bk(50.8, 29.5, 15), _bk(50.8, 29.5, 5, .31)])
-            elif _s['id'] == 'flow' and _e['w'] > 1000: _e.update(src='media/firstin-g-meet-a.webp', x=0, y=0, w=1920, h=1080, fx=[dict(_f, x=round((_f['x'] * 21.28 - 205) / 19.2, 1), y=round((_f['y'] * 10.88 - 4) / 10.8, 1)) for _f in _e.get('fx', []) if _f['t'] == 'smoke'] + [_bk(44.5, 66, 8), _bk(53.8, 52, 8, .31)])
-            elif _s['id'] == 'flow': _e.update(src='media/firstin-g-meet-th-a.webp', px=50, py=50, zoom=1)
-        if _s['id'] == 'ex-handover' and 's-dx-pair-s' in _q: _e['src'] = 'media/firstin-s-dx-pair-sb.webp'
+            if _s['id'] == 'div4': _e['src'] = 'media/firstin-g-handover2-n-i-c13t-w.webp'
+            elif _s['id'] == 'agenda': _e.update(src='media/firstin-g-meet-ag-b.webp', px=50, py=50, zoom=1); _e.pop('fx', None)
+            elif _s['id'] == 'ex-handover': _e.update(src='media/firstin-g-ex-handover-b.webp', px=50, py=50, zoom=1, kbAmt=.12, fx=[_bk(50.8, 29.5, 15), _bk(50.8, 29.5, 5, .31)])
+            elif _s['id'] == 'flow' and _e['w'] > 1000: _e.update(src='media/firstin-g-meet-b.webp', x=0, y=0, w=1920, h=1080, fx=[dict(_f, x=round((_f['x'] * 21.28 - 205) / 19.2, 1), y=round((_f['y'] * 10.88 - 4) / 10.8, 1)) for _f in _e.get('fx', []) if _f['t'] == 'smoke'] + [_bk(44.5, 66, 8), _bk(53.8, 52, 8, .31)])
+            elif _s['id'] == 'flow': _e.update(src='media/firstin-g-meet-th-b.webp', px=50, py=50, zoom=1)
+        if _s['id'] == 'ex-handover' and 's-dx-pair-s' in _q: _e['src'] = 'media/firstin-s-dx-pair-sc.webp'
         if _s['id'] == 'ex-deploy' and _q.endswith(('dx-door-ta.webp', 'dx-near-ta.webp')): _e['src'] = _q.replace('-ta.webp', '-tb.webp')      # ① · ② 표시를 넣은 판(cut/r72_zonepin.py, 8회차)
 # 급수 수관은 밝은 조명 판보다 위에(2026-12-28 사용자 지적 「48쪽 수관이 끊어져 보인다」): 조명 판에 든 펌프차 그림이 수관 끝(흡수구 이음쇠)을 덮고 있었다. 수관 그림은 대원 · 나무 뒤로 지나가게 이미 파여 있다
 for _s in deck['slides']:

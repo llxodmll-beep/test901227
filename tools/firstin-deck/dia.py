@@ -247,8 +247,7 @@ def draw(shot, k, T, S, img, x, y):
         if k == 2:
             D.bar(X + 226, y + 92, 580, 10, 'rgba(255,255,255,.22)', .3, .6); D.bar(X + 226, y + 162, 580, 10, 'rgba(232,89,12,.4)', .6, .5)
             D.txt(X, y + 74, 210, '일반 무전', 30, '#AEBBD2', .4); D.txt(X, y + 144, 230, '긴급 보고', 31, '#FFB98A', .7, wt=800)
-            for yy, c, x2, du, q in ((97, '#93A1BC', 420, 2.6, .9), (167, OR, 790, 1.1, 1.2)):
-                D.o.append(S(X + 226, y + yy - 14, 28, 28, c, shape='ellipse', radius=14, anim='path', path='M %.0f %.0f L %.0f %.0f' % (X + 240, y + yy, X + x2, y + yy + .5), delay=q, dur=du, step=3))
+            D.o.append(D.img('s-signal-sum-a.svg', X + 206, y + 67, 660, 130, fit='fill', anim='fade', delay=.9, rd=0, **D.k))      # 6초마다 되풀이(2026-12-28 사용자 요청)
             D.txt(X + 270, y + 114, 500, '위험지역 대원 · 지휘선을 건너 직접', 27, '#FFFFFF', 1.4, 'center')
             D.box(X + 822, y + 72, 220, 118, '지휘관', 36, on=OR, d=2.1, anim='pop')
     if shot == 'handover':
