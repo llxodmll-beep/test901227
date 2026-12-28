@@ -145,15 +145,15 @@
   const range = (attr, label, v, min, max, step, unit) => `<label class="f"><span>${label} <small>${v}${unit || ''}</small></span><input type="range" ${attr} min="${min}" max="${max}" step="${step || 1}" value="${v}"></label>`;
   const cropUi = (attr, o) => range(`${attr}="zoom"`, '확대', Math.round((+o.zoom || 1) * 100), 100, 400, 5, '%') + `<div class="grid2">${range(`${attr}="px"`, '좌우 위치', o.px == null ? 50 : +o.px, 0, 100)}${range(`${attr}="py"`, '위아래 위치', o.py == null ? 50 : +o.py, 0, 100)}</div>`;
   /* 접었다 펼치기(2026-12-28): 도구 줄 묶음 · 오른쪽 칸 구역. 접은 것은 이 기기에 기억하고, 도구 줄은 접어도 켜 둔 것은 남는다 */
-  const FK = 'taestep:fold:studio', FV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>', SHUT0 = new Set(['보정', '순서 · 잠금', '강조', '사라지기', '움직이는 경로', '링크', '그림 자르기', '배경 자르기 (보여 줄 곳)', 'tool', 'fit']);
+  const FK = 'taestep:fold:studio', FV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>', SHUT0 = new Set(['보정', '순서 · 잠금', '강조', '사라지기', '움직이는 경로', '링크', '그림 자르기', '배경 자르기 (보여 줄 곳)', '배경 움직임', '글 자세히', '확대 · 모양 틀', 'tool', 'fit']);
   let foldMem = {}; try { foldMem = JSON.parse(localStorage.getItem(FK)) || {}; } catch (e) { }
-  const isOpen = k => k in foldMem ? !!foldMem[k] : !SHUT0.has(k) || (/^(tool|fit)$/.test(k) && innerWidth >= 1800);
-  const flip = k => { foldMem[k] = isOpen(k) ? 0 : 1; try { localStorage.setItem(FK, JSON.stringify(foldMem)); } catch (e) { } };
+  const isOpen = (k, def) => k in foldMem ? !!foldMem[k] : def ? def === '1' : !SHUT0.has(k) || (/^(tool|fit)$/.test(k) && innerWidth >= 1800);
+  const flip = (k, def) => { foldMem[k] = isOpen(k, def) ? 0 : 1; try { localStorage.setItem(FK, JSON.stringify(foldMem)); } catch (e) { } };
   function foldPanel() {
     $('panel').querySelectorAll('.sub-h').forEach(h => {
       let b = h.querySelector('.pfd');
       if (!b) { const n = h.firstChild, name = n.textContent.trim(); b = document.createElement('button'); b.type = 'button'; b.className = 'pfd'; b.dataset.pf = name; b.innerHTML = FV; b.append(name); n.remove(); h.prepend(b); }
-      const op = isOpen(b.dataset.pf); b.setAttribute('aria-expanded', op); h.classList.toggle('shut', !op);
+      const op = isOpen(b.dataset.pf, h.dataset.def); b.setAttribute('aria-expanded', op); h.classList.toggle('shut', !op);
       let e = h.nextElementSibling; if (e && e.classList.contains('pfb')) { e.classList.toggle('pf-shut', !op); return; } // 뒤에 다른 칸이 이어지는 곳은 감싼 것(.pfb)만 접는다
       for (; e && !e.classList.contains('sub-h'); e = e.nextElementSibling) if (!e.hasAttribute('data-keep')) e.classList.toggle('pf-shut', !op);
     });
@@ -164,7 +164,10 @@
       document.querySelectorAll(`[data-fg="${k}"]`).forEach(e => e.toggleAttribute('data-shut', !op)); });
   }
   foldTools(); document.addEventListener('click', e => { const b = e.target.closest('.tfd'); if (!b) return; flip(b.dataset.fk); foldTools(); dispatchEvent(new Event('resize')); });
-  $('panel').addEventListener('click', e => { const h = e.target.closest('.sub-h'); if (!h || !h.querySelector('.pfd')) return; flip(h.querySelector('.pfd').dataset.pf); foldPanel(); });
+  $('panel').addEventListener('click', e => { const h = e.target.closest('.sub-h'); if (!h || !h.querySelector('.pfd')) return; flip(h.querySelector('.pfd').dataset.pf, h.dataset.def); foldPanel(); });
+  /* 항목 하나하나 접기: 셋 이상이면 첫 항목만 펼친다. 이 화면을 연 동안만 기억 */
+  const itOpen = new WeakMap(), itIs = (x, i, n) => itOpen.has(x) ? itOpen.get(x) : n < 3 || !i, itName = x => String(x.t || x.k || x.v || x.d || '').split('\n')[0].slice(0, 40) || '비어 있음';
+  const cnt = v => v ? String(v).length.toLocaleString('ko-KR') + '자' : '비어 있음';
   function panel() { drawPanel(); foldPanel(); }
   function drawPanel() {
     const picked = TSEdit.picked(); const show = tab === 'motion' ? 'motion' : picked.length ? 'el' : tab;
@@ -178,11 +181,10 @@
       if (s.layout === 'free') h += '<p class="muted small">빈 장입니다. 위의 도구(글상자 · 그림 · 도형 …)로 넣고, 화면에서 직접 옮기고 고칩니다.</p>';
       L.f.forEach(k => {
         if (k === 'items') {
-          h += `<div class="f"><span>${s.layout === 'compare' ? '비교 대상 (2개)' : '항목'} <small>최대 ${L.max}개</small></span><div id="items">${(s.items || []).map((x, i) => `<div class="item" data-i="${i}"><div class="item-h"><b>${i + 1}</b><span class="sp"></span><button data-act="up" title="위로">↑</button><button data-act="down" title="아래로">↓</button><button data-act="del" title="지우기">✕</button></div>${L.it.map(f => f === 'd' ? `<textarea data-f="${f}" rows="${s.layout === 'compare' ? 4 : 2}" placeholder="${TS.ITEM_LABEL[f]}${s.layout === 'compare' ? ' (한 줄에 하나씩)' : ''}">${E(x[f] || '')}</textarea>` : `<input data-f="${f}" value="${E(x[f] || '')}" placeholder="${TS.ITEM_LABEL[f]}">`).join('')}</div>`).join('')}</div>${(s.items || []).length < L.max ? '<button id="itemAdd" class="btn ghost wide">+ 항목 추가</button>' : ''}</div>`;
-          if (L.build) h += `<label class="chk"><input type="checkbox" id="fBuild"${s.build !== false ? ' checked' : ''}> 클릭할 때마다 하나씩 등장</label>`;
+          const N = (s.items || []).length; h += `<div class="sub-h">${s.layout === 'compare' ? '비교 대상' : '항목'} <small>${N}개 · 최대 ${L.max}개</small></div><div class="pfb f"><div id="items">${(s.items || []).map((x, i) => `<div class="item${itIs(x, i, N) ? '' : ' shut'}" data-i="${i}"><div class="item-h"><button class="it-t" data-it aria-expanded="${itIs(x, i, N)}">${FV}<b>${i + 1}</b><span>${E(itName(x))}</span></button><button data-act="up" title="위로">↑</button><button data-act="down" title="아래로">↓</button><button data-act="del" title="지우기">✕</button></div>${L.it.map(f => f === 'd' ? `<textarea data-f="${f}" rows="${s.layout === 'compare' ? 4 : 2}" placeholder="${TS.ITEM_LABEL[f]}${s.layout === 'compare' ? ' (한 줄에 하나씩)' : ''}">${E(x[f] || '')}</textarea>` : `<input data-f="${f}" value="${E(x[f] || '')}" placeholder="${TS.ITEM_LABEL[f]}">`).join('')}</div>`).join('')}</div>${(s.items || []).length < L.max ? '<button id="itemAdd" class="btn ghost wide">+ 항목 추가</button>' : ''}${L.build ? `<label class="chk"><input type="checkbox" id="fBuild"${s.build !== false ? ' checked' : ''}> 클릭할 때마다 하나씩 등장</label>` : ''}</div>`;
         } else if (k === 'image') {
           const im = s.image || {};
-          h += `<div class="f"><span>그림</span><div class="pick"><div class="pick-pic" style="${im.src ? `background-image:url('${im.src.replace(/'/g, '%27')}')` : ''}"></div><div class="pick-btn"><button class="btn ghost" data-pick="image">그림 고르기</button>${im.src ? '<button class="btn ghost" data-clear="image">없애기</button>' : ''}</div></div><input data-img="caption" value="${E(im.caption || '')}" placeholder="그림 아래에 보일 글 (선택)"></div>${im.src ? altUi('data-img="alt"', im) + '<div class="sub-h">그림 자르기</div><div class="pfb">' + cropUi('data-imgn', im) + '</div>' : ''}`;
+          h += `<div class="sub-h">장 그림 <small>${im.src ? '있음' : '없음'}</small></div><div class="pfb"><div class="f"><div class="pick"><div class="pick-pic" style="${im.src ? `background-image:url('${im.src.replace(/'/g, '%27')}')` : ''}"></div><div class="pick-btn"><button class="btn ghost" data-pick="image">그림 고르기</button>${im.src ? '<button class="btn ghost" data-clear="image">없애기</button>' : ''}</div></div><input data-img="caption" value="${E(im.caption || '')}" placeholder="그림 아래에 보일 글 (선택)"></div>${im.src ? altUi('data-img="alt"', im) : ''}</div>${im.src ? '<div class="sub-h">그림 자르기</div><div class="pfb">' + cropUi('data-imgn', im) + '</div>' : ''}`;
         } else if (k === 'side') {
           h += `<label class="f"><span>그림 위치</span><select data-k="side"><option value="right"${s.side !== 'left' ? ' selected' : ''}>오른쪽</option><option value="left"${s.side === 'left' ? ' selected' : ''}>왼쪽</option></select></label>`;
         } else {
@@ -194,18 +196,21 @@
       p.innerHTML = h;
     } else if (show === 'bg') {
       const b = s.bg || {};
-      p.innerHTML = `<div class="f"><span>전면 배경</span><div class="pick big"><div class="pick-pic" style="${b.src ? `background-image:url('${b.src.replace(/'/g, '%27')}')` : ''}">${b.src ? '' : '<i>배경 그림 없음<br>(빛 · 격자 배경으로 나옵니다)</i>'}</div></div><div class="pick-btn"><button class="btn ghost" data-pick="bg">그림 고르기</button>${b.src ? '<button class="btn ghost" data-clear="bg">없애기</button>' : ''}</div></div>
-        ${b.src ? '<div class="sub-h">배경 자르기 (보여 줄 곳)</div><div class="pfb">' + cropUi('data-bgn', b) + '</div>' + altUi('data-bg="alt"', b, '배경') : ''}
-        <label class="f"><span>배경 움직임</span><select data-bg="motion">${Object.entries(TS.MOTIONS).map(([k, v]) => `<option value="${k}"${(b.motion || 'zoom-in') === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
-        ${b.src && (b.motion || 'zoom-in') !== 'none' ? `<div class="grid2">${range('data-bgn="speed"', '움직임 속도', Math.round((+b.speed || 1) * 100), 25, 300, 5, '%')}${range('data-bgn="amt"', '움직임 크기', Math.round((+b.amt || 1) * 100), 20, 250, 5, '%')}</div>` : ''}
-        <label class="f"><span>글자가 읽히게 덮는 방식</span><select data-bg="tone">${Object.entries(TS.TONES).map(([k, v]) => `<option value="${k}"${(b.tone || L.tone) === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
-        ${range('data-bgn="dim"', '덮는 세기', Math.round((b.dim == null ? L.dim : b.dim) * 100), 0, 95, 1, '%')}
+      p.innerHTML = `<div class="sub-h">배경 그림 <small>${b.src ? '있음' : b.off ? '깔지 않음' : '없음'}</small></div><div class="f"><div class="pick big"><div class="pick-pic" style="${b.src ? `background-image:url('${b.src.replace(/'/g, '%27')}')` : ''}">${b.src ? '' : '<i>배경 그림 없음<br>(빛 · 격자 배경으로 나옵니다)</i>'}</div></div><div class="pick-btn"><button class="btn ghost" data-pick="bg">그림 고르기</button>${b.src ? '<button class="btn ghost" data-clear="bg">없애기</button>' : ''}</div></div>
+        ${b.src ? altUi('data-bg="alt"', b, '배경') : ''}
         ${!b.src && deck.bg && deck.bg.src ? `<label class="chk"><input type="checkbox" id="bgOff"${b.off ? ' checked' : ''}> 이 장에는 교안 기본 배경도 깔지 않음</label>` : ''}
-        <p class="muted small">그림을 고르지 않은 장에는 [교안 설정] 의 기본 배경이 어둡게 깔립니다.</p>`;
+        <p class="muted small">그림을 고르지 않은 장에는 [교안 설정] 의 기본 배경이 어둡게 깔립니다.</p>
+        ${b.src ? '<div class="sub-h">배경 자르기 (보여 줄 곳)</div><div class="pfb">' + cropUi('data-bgn', b) + '</div>' : ''}
+        <div class="sub-h">배경 움직임 <small>${E(TS.MOTIONS[b.motion || 'zoom-in'] || '')}</small></div>
+        <label class="f"><select aria-label="배경 움직임"  data-bg="motion">${Object.entries(TS.MOTIONS).map(([k, v]) => `<option value="${k}"${(b.motion || 'zoom-in') === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
+        ${b.src && (b.motion || 'zoom-in') !== 'none' ? `<div class="grid2">${range('data-bgn="speed"', '움직임 속도', Math.round((+b.speed || 1) * 100), 25, 300, 5, '%')}${range('data-bgn="amt"', '움직임 크기', Math.round((+b.amt || 1) * 100), 20, 250, 5, '%')}</div>` : ''}
+        <div class="sub-h">글자가 읽히게 덮기 <small>${E(String(TS.TONES[b.tone || L.tone] || '').split(/ [(·]/)[0])}</small></div>
+        <label class="f"><span>덮는 방식</span><select data-bg="tone">${Object.entries(TS.TONES).map(([k, v]) => `<option value="${k}"${(b.tone || L.tone) === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
+        ${range('data-bgn="dim"', '덮는 세기', Math.round((b.dim == null ? L.dim : b.dim) * 100), 0, 95, 1, '%')}`;
     } else {
       p.innerHTML = `<label class="f"><span>이 장의 시간</span><input data-k="time" value="${E(s.time || '')}" placeholder="예: 3분"></label>
-        <label class="f grow"><span>발표 노트</span><textarea data-k="notes" rows="12" placeholder="말할 내용 · 출처 · 클릭 순서를 적어 둡니다. 발표자 화면(P)에 보입니다.">${E(s.notes || '')}</textarea></label>
-        <label class="f"><span>장 메모 <small>나만 보는 메모 · 발표 화면과 유인물에는 나오지 않습니다</small></span><textarea data-k="memo" rows="4" placeholder="고칠 것 · 확인할 것 · 출처를 찾아야 하는 것">${E(s.memo || '')}</textarea></label>`;
+        <div class="sub-h">발표 노트 <small data-cnt="notes">${cnt(s.notes)}</small></div><label class="f grow"><textarea data-k="notes" aria-label="발표 노트" rows="12" placeholder="말할 내용 · 출처 · 클릭 순서를 적어 둡니다. 발표자 화면(P)에 보입니다.">${E(s.notes || '')}</textarea></label>
+        <div class="sub-h" data-def="${s.memo ? 1 : 0}">장 메모 <small data-cnt="memo">${cnt(s.memo)}</small></div><label class="f"><span><small>나만 보는 메모 · 발표 화면과 유인물에는 나오지 않습니다</small></span><textarea data-k="memo" rows="4" placeholder="고칠 것 · 확인할 것 · 출처를 찾아야 하는 것">${E(s.memo || '')}</textarea></label>`;
     }
   }
   /* 요소 칸 */
@@ -225,10 +230,10 @@
         <p class="muted small">글을 더블클릭해 고치는 중에는 고른 글자에만, 아니면 전체에 적용됩니다.</p>
         <div class="grid2">${numIn('fs', '글자 크기', e.fs || 32)}${sel('weight', '굵기', { 400: '보통', 500: '중간', 600: '굵게', 700: '아주 굵게' }, e.weight || (t === 'shape' ? 600 : 400))}
         ${sel('align', '정렬', { left: '왼쪽', center: '가운데', right: '오른쪽', justify: '양쪽' }, e.align || (t === 'shape' ? 'center' : 'left'))}${numIn('lh', '줄간격', e.lh || 1.4, .05)}</div>${swatch('color', '글자색', e.color || 'fg')}`;
-      if (t === 'text') h += `<div class="grid2">${sel('valign', '세로 위치', { top: '위', middle: '가운데', bottom: '아래' }, e.valign || 'top')}${sel('font', '글꼴', Object.assign({ body: '기본(Pretendard)', mono: '고정폭(숫자 · 영문)' }, e.font === 'serif' ? { serif: '바탕(Noto Serif KR)' } : {}, TS.FONTS, e.font && !TS.FONTS[e.font] && !/^(body|mono|serif)$/.test(e.font) ? { [e.font]: e.font } : {}), e.font || 'body')}</div>${wrapUi}${swatch('fill', '글상자 배경', e.fill, true)}${e.fill ? `<div class="grid2">${numIn('pad', '안쪽 여백', e.pad || 0)}${numIn('radius', '모서리', e.radius || 0)}</div>` : ''}`;
+      if (t === 'text') h += `<div class="sub-h">글 자세히 <small>${E([e.font && e.font !== 'body' ? TS.FONTS[e.font] || (e.font === 'mono' ? '고정폭' : e.font === 'serif' ? '바탕' : e.font) : '기본 글꼴', e.fill && '배경 있음'].filter(Boolean).join(' · '))}</small></div><div class="grid2">${sel('valign', '세로 위치', { top: '위', middle: '가운데', bottom: '아래' }, e.valign || 'top')}${sel('font', '글꼴', Object.assign({ body: '기본(Pretendard)', mono: '고정폭(숫자 · 영문)' }, e.font === 'serif' ? { serif: '바탕(Noto Serif KR)' } : {}, TS.FONTS, e.font && !TS.FONTS[e.font] && !/^(body|mono|serif)$/.test(e.font) ? { [e.font]: e.font } : {}), e.font || 'body')}</div>${wrapUi}${swatch('fill', '글상자 배경', e.fill, true)}${e.fill ? `<div class="grid2">${numIn('pad', '안쪽 여백', e.pad || 0)}${numIn('radius', '모서리', e.radius || 0)}</div>` : ''}`;
     }
-    if (same && t === 'shape') h += `${wrapUi}<div class="sub-h">도형</div>${sel('shape', '모양', TS.SHAPES, e.shape)}${swatch('fill', '채우기', e.fill || 'accent', true)}${swatch('stroke', '테두리 색', e.stroke, true)}<div class="grid2">${numIn('sw', '테두리 굵기', e.sw || 0)}${numIn('radius', '모서리', e.radius == null ? 22 : e.radius)}</div>${range('data-pn="op"', '불투명도', Math.round((e.op == null ? 1 : e.op) * 100), 10, 100, 5, '%')}${chk('dash', '점선 테두리', e.dash)}${chk('shadow', '그림자', e.shadow)}`;
-    if (same && t === 'image') h += `<div class="sub-h">그림</div><div class="row"><button class="btn ghost" data-op="imgPick">그림 바꾸기</button><button class="btn ${TSEdit.cropping() ? 'pri' : 'ghost'}" data-op="crop">${TSEdit.cropping() ? '자르기 끝' : '자르기'}</button></div><p class="muted small">자르기: 그림을 더블클릭해도 됩니다. 끌어서 보여 줄 곳을 옮기고, 테두리 점으로 틀 크기를 바꿉니다.</p>${one ? altUi('data-pt="alt"', e) : ''}${cropUi('data-pn', e)}${sel('mask', '모양 틀', TS.MASKS, e.mask || 'none')}${(e.mask || 'none') === 'round' ? numIn('radius', '모서리', e.radius == null ? 24 : e.radius) : ''}
+    if (same && t === 'shape') h += `<div class="sub-h">글 자세히 <small>줄바꿈 · 숫자</small></div>${wrapUi}<div class="sub-h">도형</div>${sel('shape', '모양', TS.SHAPES, e.shape)}${swatch('fill', '채우기', e.fill || 'accent', true)}${swatch('stroke', '테두리 색', e.stroke, true)}<div class="grid2">${numIn('sw', '테두리 굵기', e.sw || 0)}${numIn('radius', '모서리', e.radius == null ? 22 : e.radius)}</div>${range('data-pn="op"', '불투명도', Math.round((e.op == null ? 1 : e.op) * 100), 10, 100, 5, '%')}${chk('dash', '점선 테두리', e.dash)}${chk('shadow', '그림자', e.shadow)}`;
+    if (same && t === 'image') h += `<div class="sub-h">그림</div><div class="row"><button class="btn ghost" data-op="imgPick">그림 바꾸기</button><button class="btn ${TSEdit.cropping() ? 'pri' : 'ghost'}" data-op="crop">${TSEdit.cropping() ? '자르기 끝' : '자르기'}</button></div><p class="muted small">자르기: 그림을 더블클릭해도 됩니다. 끌어서 보여 줄 곳을 옮기고, 테두리 점으로 틀 크기를 바꿉니다.</p>${one ? altUi('data-pt="alt"', e) : ''}<div class="sub-h" data-def="${TSEdit.cropping() ? 1 : 0}">확대 · 모양 틀 <small>${[(+e.zoom || 1) !== 1 && Math.round(e.zoom * 100) + '%', (e.mask || 'none') !== 'none' && TS.MASKS[e.mask]].filter(Boolean).join(' · ') || '그대로'}</small></div>${cropUi('data-pn', e)}${sel('mask', '모양 틀', TS.MASKS, e.mask || 'none')}${(e.mask || 'none') === 'round' ? numIn('radius', '모서리', e.radius == null ? 24 : e.radius) : ''}
       <div class="sub-h">보정 <small>${[['br', 100], ['ct', 100], ['sat', 100]].some(([k, d]) => e[k] != null && +e[k] !== d) || e.gray || +e.sw || e.shadow ? '바꾼 것 있음' : ''}</small></div>${range('data-pn="br"', '밝기', e.br == null ? 100 : e.br, 30, 170, 1, '%')}${range('data-pn="ct"', '대비', e.ct == null ? 100 : e.ct, 30, 170, 1, '%')}${range('data-pn="sat"', '채도', e.sat == null ? 100 : e.sat, 0, 200, 1, '%')}${chk('gray', '흑백', e.gray)}${swatch('stroke', '테두리 색', e.stroke, true)}${numIn('sw', '테두리 굵기', e.sw || 0)}${chk('shadow', '그림자', e.shadow)}`;
     if (same && t === 'line') h += `<div class="sub-h">선</div>${swatch('stroke', '선 색', e.stroke || 'accent')}<div class="grid2">${numIn('sw', '굵기', e.sw || 4)}${sel('arrow', '화살표', { none: '없음', end: '끝', both: '양쪽' }, e.arrow || 'none')}</div>${chk('dash', '점선', e.dash)}`;
     if (same && t === 'icon') h += `<div class="sub-h">아이콘</div><div class="row"><button class="btn ghost" data-op="iconPick">아이콘 바꾸기</button></div>${swatch('color', '색', e.color || 'accent')}${numIn('sw', '선 굵기', e.sw || 1.75, .25)}`;
@@ -327,11 +332,11 @@
     if (e.target.matches && e.target.matches('[data-dpvc]')) return;
     const t = e.target, s = S(); const lab = t.closest('.f') && t.closest('.f').querySelector('span small');
     if (t.dataset.ksz) { const v = t.value / 100; if (v >= 1) delete s[t.dataset.ksz]; else s[t.dataset.ksz] = v; if (lab) lab.textContent = t.value + '%'; changed(); }
-    else if (t.dataset.k) { s[t.dataset.k] = t.value; changed(); }
-    else if (t.dataset.f) { const i = +t.closest('.item').dataset.i; s.items[i][t.dataset.f] = t.value; changed(); }
+    else if (t.dataset.k) { s[t.dataset.k] = t.value; const c = P.querySelector(`[data-cnt="${t.dataset.k}"]`); if (c) c.textContent = cnt(t.value); changed(); }
+    else if (t.dataset.f) { const i = +t.closest('.item').dataset.i; s.items[i][t.dataset.f] = t.value; t.closest('.item').querySelector('.it-t span').textContent = itName(s.items[i]); changed(); }
     else if (t.dataset.img) { s.image = s.image || {}; s.image[t.dataset.img] = t.value; changed(); }
     else if (t.dataset.imgn) { s.image = s.image || {}; s.image[t.dataset.imgn] = t.dataset.imgn === 'zoom' ? t.value / 100 : +t.value; if (lab) lab.textContent = t.value + (t.dataset.imgn === 'zoom' ? '%' : ''); changed(); }
-    else if (t.dataset.bg) { s.bg = s.bg || {}; s.bg[t.dataset.bg] = t.value; changed(); if (t.dataset.bg === 'motion') setTimeout(panel, 0); }
+    else if (t.dataset.bg) { s.bg = s.bg || {}; s.bg[t.dataset.bg] = t.value; changed(); if (/^(motion|tone)$/.test(t.dataset.bg)) setTimeout(panel, 0); }
     else if (t.dataset.bgn) { s.bg = s.bg || {}; const k = t.dataset.bgn; s.bg[k] = /^(dim|zoom|speed|amt)$/.test(k) ? t.value / 100 : +t.value; if (lab) lab.textContent = t.value + (k === 'px' || k === 'py' ? '' : '%'); changed(); }
     else if (t.dataset.p) { if (t.value === '' || isNaN(+t.value)) return; TSEdit.setProp({ [t.dataset.p]: +t.value }); }
     else if (t.dataset.pn) { const k = t.dataset.pn; TSEdit.setProp({ [k]: k === 'zoom' || k === 'op' || k === 'alpha' ? t.value / 100 : +t.value }); if (lab) lab.textContent = t.value + (k === 'px' || k === 'py' ? '' : '%'); }
@@ -344,7 +349,7 @@
     const t = e.target, s = S();
     if (t.id === 'fLayout') { s.layout = t.value; const L = TS.LAYOUTS[s.layout]; if (L.it && !(s.items || []).length) s.items = TS.blank(s.layout).items; if (s.layout !== 'free' && !s.title && L.f.includes('title')) s.title = '제목을 입력하세요'; if (L.max && (s.items || []).length > L.max) toast(`이 유형은 항목을 ${L.max}개까지만 보여 줍니다 (나머지는 그대로 보관)`); if (s.bg) { delete s.bg.tone; delete s.bg.dim; } changed(true); panel(); }
     else if (t.id === 'fBuild') { s.build = t.checked; changed(); }
-    else if (t.id === 'bgOff') { s.bg = s.bg || {}; if (t.checked) s.bg.off = true; else delete s.bg.off; changed(); }
+    else if (t.id === 'bgOff') { s.bg = s.bg || {}; if (t.checked) s.bg.off = true; else delete s.bg.off; changed(); panel(); }
     else if (t.id === 'mTr') { if (t.value) s.tr = t.value; else delete s.tr; changed(); panel(); }
     else if (t.id === 'mTrLate') { if (t.checked) s.trLate = true; else delete s.trLate; changed(); }
     else if (t.id === 'mTrEase') { if (t.value) s.trEase = t.value; else delete s.trEase; changed(); }
@@ -366,7 +371,8 @@
       panel(); return; }
     if (t.dataset.mp) { stopTr(); if (t.dataset.mp === 'stop') stopPreview(); else { if (t.dataset.mp === 'play') stopPreview(true); startPreview(t.dataset.mp === 'play'); } return; }
     if (t.id === 'fSwap') return swapLayout();
-    if (t.id === 'itemAdd') { const L = TS.LAYOUTS[s.layout]; const o = {}; L.it.forEach(k => o[k] = ''); o.t = '새 항목'; (s.items = s.items || []).push(o); changed(); panel(); }
+    if (t.dataset.it != null) { const d = t.closest('.item'), op = d.classList.toggle('shut'); t.setAttribute('aria-expanded', !op); itOpen.set(s.items[+d.dataset.i], !op); return; }
+    if (t.id === 'itemAdd') { const L = TS.LAYOUTS[s.layout]; const o = {}; L.it.forEach(k => o[k] = ''); o.t = '새 항목'; itOpen.set(o, true); (s.items = s.items || []).push(o); changed(); panel(); }
     else if (t.dataset.act) { const i = +t.closest('.item').dataset.i; const a = s.items; if (t.dataset.act === 'del') a.splice(i, 1); else { const j = i + (t.dataset.act === 'up' ? -1 : 1); if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; } changed(); panel(); }
     else if (t.dataset.pick) pickImage(src => { const k = t.dataset.pick; const had = k === 'bg' && s.bg && s.bg.alt; s[k] = Object.assign({}, s[k], { src }); changed(); panel(); if (had) toast('배경을 바꿨습니다 — 「배경 설명 글」이 새 배경에도 맞는지 확인해 주세요'); }, t.dataset.pick === 'bg');
     else if (t.dataset.clear) { const k = t.dataset.clear; if (s[k]) delete s[k].src; changed(); panel(); }
