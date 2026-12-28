@@ -177,7 +177,18 @@ input.t{min-height:42px;padding:0 12px;border-radius:8px;border:1px solid var(--
 @media (max-width:560px){main{display:flex;flex-direction:column;align-items:stretch;padding-top:18px}main>*{min-width:0}.facts{order:9}main>.cap{order:10}.bar{margin-top:18px}.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-18px;padding-inline:18px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips>*{flex:none;white-space:nowrap}.hero{gap:12px}h1{font-size:28px}.grid{grid-template-columns:1fr}.toks,.copy{grid-template-columns:1fr}.thumbs{grid-template-columns:repeat(3,1fr)}dialog{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;border:0}.facts div{border-right:0;border-bottom:1px solid var(--line)}.facts div:last-child{border-bottom:0}}
 @media (max-height:480px) and (orientation:landscape){dialog{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;border:0}.dgrid{grid-template-columns:1.2fr 1fr}.dl{border-right:1px solid var(--line);border-bottom:0}.dh{padding:8px 14px}.dh .sub{display:none}.dh h2{font-size:19px}.df{padding:8px 14px}.dl,.dr{padding:12px 14px}}
 /* 걸러 보기 · 안내 칸 정리(2026-12-25) — 전체 메뉴 판과 같은 형식: 묶음 제목 · 둥근 숫자 · 고른 칸 = 흰 바탕 */
-#chips{align-items:center}#chips:not(:empty)::before{content:'묶음';margin-right:4px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#9A9A9A}
+#chips{align-items:center}
+/* 접고 펼치기(2026-12-28 사용자 요청) — 위 「묶음」 줄과 아래 목록의 묶음 제목. 처음에는 첫 묶음(과 내 색)만 펼친다. 기기마다 기억. 접힌 제목 옆에는 그 묶음의 강조색을 보여 준다 */
+.fd{display:flex;align-items:center;gap:6px;flex:none;min-height:40px;margin-left:-8px;padding:0 10px 0 8px;border:0;border-radius:8px;background:none;color:#C9C9C6;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.fd:hover{background:rgba(221,221,219,.09);color:#fff}.fd:focus-visible,.lnk:focus-visible{outline:2px solid var(--sky);outline-offset:-2px}
+.fd svg{width:16px;height:16px;flex:none;fill:none;stroke:#A9A9A5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .16s}.fd[aria-expanded=true] svg{rotate:90deg}
+.gh{grid-column:1/-1;margin:0;border-top:1px solid var(--line);padding-top:8px;scroll-margin-top:84px}.gh:first-child{border-top:0;padding-top:0}.gh+.card{margin-top:0}
+.gh .fd{width:calc(100% + 16px);margin:0 -8px;padding:0 8px;min-height:48px;gap:10px;font-size:19px;color:var(--ink);text-align:left}
+.gh .n{display:grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:999px;border:1px solid rgba(221,221,219,.34);font-size:12.5px;font-variant-numeric:tabular-nums;color:#C2C2C2}
+.gh .sw{margin-left:auto;display:flex;gap:4px}.gh .sw i{width:20px;height:20px;border-radius:4px;border:1px solid rgba(248,248,246,.28)}
+.cbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;margin:8px 0}.cbar .count{margin:0}
+.lnk{min-height:40px;padding:0 10px;margin-right:-10px;border:0;border-radius:8px;background:none;color:#C9C9C6;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;flex:none}.lnk:hover{background:rgba(221,221,219,.09);color:#fff}
+@media (pointer:coarse){.fd,.lnk{min-height:44px}}@media (max-width:560px){.gh .sw i:nth-child(n+5){display:none}}@media (prefers-reduced-motion:reduce){.fd svg{transition:none}}
 .chip{border-radius:8px;padding:0 14px;transition:background .15s,color .15s,border-color .15s}
 .chip:hover{border-color:var(--line);background:rgba(221,221,219,.09);color:#fff}
 .seg button{transition:background .15s,color .15s}.seg button:hover:not([aria-pressed=true]){background:rgba(221,221,219,.09);color:#fff}
@@ -219,7 +230,7 @@ input.t{min-height:42px;padding:0 12px;border-radius:8px;border:1px solid var(--
     <button class="chip" id="favOnly" aria-pressed="false">즐겨찾기만</button>
   </div>
   <div class="chips" id="chips" role="group" aria-label="쓰는 곳"></div>
-  <p class="count" id="count" aria-live="polite"></p>
+  <div class="cbar"><p class="count" id="count" aria-live="polite"></p><button class="lnk" id="foldAll" hidden></button></div>
   <section class="grid" id="grid" aria-label="스킨 목록"></section>
   <div class="state" id="empty" hidden><b>찾는 스킨이 없습니다</b><span id="emptyWhy"></span><button class="btn" id="btnReset">조건 지우기</button></div>
   <p class="cap" style="margin-top:28px">미리보기의 문구 · 숫자는 모두 예시입니다. 색 이름(쪽빛 · 단청 등)은 분위기를 가리키는 말이며 표준 색값이 아닙니다. 빔프로젝터 · 색각 보기는 근사치이고, 실제 장비 · 사람마다 다릅니다.</p>
@@ -312,15 +323,21 @@ input.t{min-height:42px;padding:0 12px;border-radius:8px;border:1px solid var(--
   const ENVN = { proj: '빔프로젝터', gray: '흑백 인쇄', cvd: '적록 색각' };
   const hit = s => { const q = F.q.trim().toLowerCase(); if (F.mode && (F.mode === 'd') !== s.dark) return false; if (F.g && s.g !== F.g) return false; if (F.fav && !fav.has(s.id)) return false; if (F.env && !K.envOk(s, F.env)) return false; if (!q) return true;
     return [s.n, s.d, s.use, s.avoid, s.ty || '', s.mo || '', (G[s.g] || [])[1] || '내 색', s.bg, s.bg2, s.title, s.fg, s.muted, s.accent, s.a2].join(' ').toLowerCase().includes(q.replace(/^#/, '#')); };
-  const list = () => { let a = all().filter(hit); if (F.sort === 'cr') a = a.slice().sort((x, y) => K.bodyCr(y) - K.bodyCr(x)); if (F.sort === 'name') a = a.slice().sort((x, y) => x.n.localeCompare(y.n, 'ko')); return a; };
+  /* 접고 펼치기 — 찾기 · 즐겨찾기 · 묶음 고르기 · 다른 정렬일 때는 나누지 않고 모두 보인다 */
+  const FK = 'taestep:fold:skins', CH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'; let fold = ls.get(FK, {});
+  const ORD = ['my'].concat(K.GROUPS.map(g => g[0])), isOpen = k => k in fold ? !!fold[k] : k === '묶음' || k === 'my' || k === ORD[1], grouped = () => !F.q.trim() && !F.g && !F.fav && !F.sort;
+  const list = () => { let a = all().filter(hit); if (grouped()) a = a.slice().sort((x, y) => ORD.indexOf(x.g) - ORD.indexOf(y.g)); if (F.sort === 'cr') a = a.slice().sort((x, y) => K.bodyCr(y) - K.bodyCr(x)); if (F.sort === 'name') a = a.slice().sort((x, y) => x.n.localeCompare(y.n, 'ko')); return a; };
   const gname = s => s.g === 'my' ? '내 색' : G[s.g][1];
   const chips = () => { const base = all().filter(s => (!F.mode || (F.mode === 'd') === s.dark)); const n = g => base.filter(s => !g || s.g === g).length;
     const it = [['', '전체']].concat(mine.length ? [['my', '내 색']] : [], K.GROUPS.map(g => [g[0], g[1]]));
-    $('#chips').innerHTML = it.map(([k, t]) => `<button class="chip" data-g="${k}" aria-pressed="${F.g === k}">${t}<span class="n">${n(k)}</span></button>`).join(''); };
+    const op = isOpen('묶음'); $('#chips').innerHTML = `<button class="fd" data-fd="묶음" aria-expanded="${op}"><span>묶음</span>${CH}</button>` + (op ? it : it.filter(x => x[0] === F.g)).map(([k, t]) => `<button class="chip" data-g="${k}" aria-pressed="${F.g === k}">${t}<span class="n">${n(k)}</span></button>`).join(''); };
   const paint = () => { chips(); const a = list(); $('#grid').hidden = !a.length; $('#empty').hidden = !!a.length;
     $('#count').textContent = a.length ? `${a.length}개` + (a.length < all().length ? ` (전체 ${all().length}개 중)` : '') + (F.env ? ` — ${ENVN[F.env]} 흉내에서 제목 · 본문 4.5, 보조 글 · 강조 3 이상인 스킨` : '') : '';
     if (!a.length) $('#emptyWhy').textContent = F.fav && !fav.size ? '아직 즐겨찾기한 스킨이 없습니다. 카드의 [즐겨찾기]를 눌러 담아 두세요.' : '찾는 말이나 조건을 바꿔 보세요.';
-    $('#grid').innerHTML = a.map(s => `<article class="card"><button class="open" data-open="${s.id}" aria-label="${esc(s.n)} 자세히 보기">${slide(s, 'cover')}<div class="band" aria-hidden="true">${[s.bg, s.bg2, s.title, s.fg, s.muted, s.accent, s.a2].map(c => `<i style="background:${c}"></i>`).join('')}</div><div class="body"><h3>${esc(s.n)}</h3><div class="meta">${gname(s)} · ${s.dark ? '어두운 바탕' : '밝은 바탕'} · 본문 대비 ${K.bodyCr(s).toFixed(1)}:1</div></div></button><div class="acts"><button data-fav="${s.id}" aria-pressed="${fav.has(s.id)}">${fav.has(s.id) ? '즐겨찾기 됨' : '즐겨찾기'}</button><button data-cmp="${s.id}" aria-pressed="${cmp.includes(s.id)}">${cmp.includes(s.id) ? '비교에 담김' : '비교에 담기'}</button></div></article>`).join('');
+    const card = s => `<article class="card"><button class="open" data-open="${s.id}" aria-label="${esc(s.n)} 자세히 보기">${slide(s, 'cover')}<div class="band" aria-hidden="true">${[s.bg, s.bg2, s.title, s.fg, s.muted, s.accent, s.a2].map(c => `<i style="background:${c}"></i>`).join('')}</div><div class="body"><h3>${esc(s.n)}</h3><div class="meta">${gname(s)} · ${s.dark ? '어두운 바탕' : '밝은 바탕'} · 본문 대비 ${K.bodyCr(s).toFixed(1)}:1</div></div></button><div class="acts"><button data-fav="${s.id}" aria-pressed="${fav.has(s.id)}">${fav.has(s.id) ? '즐겨찾기 됨' : '즐겨찾기'}</button><button data-cmp="${s.id}" aria-pressed="${cmp.includes(s.id)}">${cmp.includes(s.id) ? '비교에 담김' : '비교에 담기'}</button></div></article>`;
+    const gs = grouped() ? ORD.filter(g => a.some(s => s.g === g)) : [];
+    $('#grid').innerHTML = gs.length ? gs.map(g => { const l = a.filter(s => s.g === g), op = isOpen(g); return `<h2 class="gh"><button class="fd" data-fd="${g}" aria-expanded="${op}"><span>${gname(l[0])}</span><span class="n">${l.length}</span>${CH}${op ? '' : `<span class="sw" aria-hidden="true">${l.slice(0, 8).map(s => `<i style="background:${s.accent}"></i>`).join('')}</span>`}</button></h2>` + (op ? l.map(card).join('') : ''); }).join('') : a.map(card).join('');
+    const fa = $('#foldAll'), any = gs.some(g => !isOpen(g)); fa.hidden = !gs.length; fa.textContent = any ? '모두 펼치기' : '모두 접기'; fa.dataset.all = any ? '1' : '0';
     tray(); };
   const tray = () => { $('#tray').hidden = !cmp.length; $('#trayNames').textContent = '비교: ' + cmp.map(id => (byId(id) || {}).n).filter(Boolean).join(' · ') + (cmp.length < 2 ? ' — 하나 더 담으세요(3개까지)' : ''); $('#trayGo').disabled = cmp.length < 2; };
   let tm; const toast = t => { document.querySelectorAll('.toast').forEach(e => e.remove()); const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = t; (document.querySelector('dialog[open]') || document.body).appendChild(d); clearTimeout(tm); tm = setTimeout(() => d.remove(), 2200); };
@@ -383,6 +400,8 @@ input.t{min-height:42px;padding:0 12px;border-radius:8px;border:1px solid var(--
   /* ── 이벤트 ── */
   document.addEventListener('click', e => { const t = e.target.closest('button,[data-open]'); if (!t) return; const d = t.dataset;
     if (d.open) return open(d.open);
+    if (d.fd) { fold[d.fd] = isOpen(d.fd) ? 0 : 1; ls.set(FK, fold); paint(); const n = document.querySelector(`.fd[data-fd="${d.fd}"]`); if (n) { n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest' }); } return; }
+    if (d.all) { ORD.forEach(g => { fold[g] = +d.all; }); ls.set(FK, fold); return paint(); }
     if (d.fav) { togFav(d.fav); return paint(); }
     if (d.cmp) { togCmp(d.cmp); return paint(); }
     if (d.g != null && t.closest('#chips')) { F.g = d.g; return paint(); }
