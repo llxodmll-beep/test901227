@@ -628,7 +628,7 @@
   $('btExport').onclick = e => {
     e.stopPropagation(); const m = $('menu'); if (!m.hidden) return closeMenu();
     m.innerHTML = TSExport.ITEMS.map(([k, t, d]) => `<button data-x="${k}"><b>${t}</b><small>${d}</small></button>`).join('') + `<hr><button data-x="import"><b>Claude 수정본 · 파일에서 가져오기</b><small>내려받아 둔 교안 파일(.taestep.json)로 이 교안의 내용을 바꿉니다. Claude 가 준 장 파일(.slides.taestep.json)이면 그 장만 바꿔 끼웁니다. 지금 모습은 보관함에 남습니다.</small></button><button data-x="history"><b>저장 이력 · 보관된 작업본</b><small>저장할 때마다 남은 이전 판을 미리 보고 되돌리기 · 고르지 않은 작업본 되살리기(30일)</small></button>`;
-    const r = $('btExport').getBoundingClientRect(); m.style.top = r.bottom + 6 + 'px'; m.style.right = Math.max(8, innerWidth - r.right) + 'px'; m.hidden = false;
+    const r = $('btExport').getBoundingClientRect(); m.style.top = r.bottom + 6 + 'px'; m.hidden = false; m.style.right = Math.max(8, Math.min(innerWidth - r.right, innerWidth - m.offsetWidth - 8)) + 'px'; // 좁은 화면에서 줄이 밀려 있어도 판이 왼쪽 밖으로 나가지 않게
   };
   $('menu').onclick = e => { const b = e.target.closest('button'); if (!b) return; closeMenu(); const k = b.dataset.x; if (k === 'import') importFile(); else if (k === 'history') historyModal(); else doExport(k, preWin(k)); };
   addEventListener('click', e => { if (!$('menu').hidden && !e.target.closest('#menu')) closeMenu(); });
@@ -713,13 +713,13 @@
   };
 
   /* ---------- 저장 · 발표 ---------- */
-  function askToken(then) {
-    const sh = modal(`<h3>GitHub 연결</h3><p class="muted">[저장] 은 교안을 GitHub 저장소에 올립니다. 이 기기에서 처음이면 토큰을 한 번 넣어 주세요. 토큰은 이 기기에만 보관됩니다.</p>
+  function askToken(then, bad) {
+    const sh = modal(`<h3>GitHub 연결</h3>${bad ? '<p class="warn-t">이 기기에 있던 토큰이 만료되었거나 맞지 않아 저장하지 못했습니다. 새 토큰을 넣으면 이어서 저장합니다. 고친 내용은 그대로 있습니다.</p>' : ''}<p class="muted">[저장] 은 교안을 GitHub 저장소에 올립니다. 이 기기에서 처음이면 토큰을 한 번 넣어 주세요. 토큰은 이 기기에만 보관됩니다.</p>
       <label class="f"><span>토큰</span><input id="tk" type="text" class="tk-mask" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore></label>
       <details class="pf"><summary>토큰이 없으면 — 만드는 곳</summary><div class="pf-in"><p class="muted small">github.com/settings/personal-access-tokens/new → 저장소 <b>${E(TSStore.repo().repo)}</b> 선택 → Repository permissions 의 <b>Contents: Read and write</b></p></div></details>
       <div class="row end"><button class="btn ghost" id="mClose">취소</button><button class="btn pri" id="mOk">연결하고 저장</button></div>`, '', true);
     sh.querySelector('#mClose').onclick = () => { closeModal(); then(false); };
-    sh.querySelector('#mOk').onclick = () => { const v = sh.querySelector('#tk').value.trim(); if (!v) return; TSStore.setToken(v); closeModal(); then(true); };
+    sh.querySelector('#mOk').onclick = () => { const v = sh.querySelector('#tk').value.trim(); if (!v) return sh.querySelector('#tk').focus(); TSStore.setToken(v); closeModal(); then(true); };
   }
   /* 다른 곳에서 먼저 저장된 경우 */
   const conflict = (remote, opt) => new Promise(done => {
@@ -744,7 +744,7 @@
       if (!opt.quiet) toast(rev === r0 ? '저장했습니다 — 다른 기기에는 1~2분 뒤(배포 후) 보입니다' : '저장했습니다 · 저장하는 동안 고친 내용은 아직 저장되지 않았습니다', false, 5000);
       return true;
     } catch (e) {
-      if (e.code === 'notoken' || e.status === 401) { if (e.status === 401) TSStore.setToken(''); if (opt.quiet) return false; return new Promise(res => askToken(async ok => res(ok ? await save1(opt) : false))); }
+      if (e.code === 'notoken' || e.status === 401) { if (e.status === 401) TSStore.setToken(''); if (opt.quiet) return false; return new Promise(res => askToken(async ok => res(ok ? await save1(opt) : false), e.status === 401)); }
       if (e.code === 'conflict') { if (opt.quiet) { toast('자동 저장을 멈췄습니다 — 다른 곳에서 먼저 저장되었습니다. [저장] 을 눌러 확인해 주세요', true, 9000); return false; } return conflict(e.remote, opt); }
       if (e.code === 'offline') { await putDraft(); offlinePending = true; if (!opt.quiet) toast('인터넷에 연결되어 있지 않아 저장소에 올리지 못했습니다 — 고친 내용은 이 기기에 작업본으로 보관했습니다. 연결되면 알려 드립니다', true, 9000); return false; }
       if (!opt.quiet) toast('저장하지 못했습니다: ' + (e.message || e), true, 9000); return false;
