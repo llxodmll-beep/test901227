@@ -14,7 +14,7 @@
  "footer": "소방 그림 — 아이콘 50종",
  "folder": "레퍼런스",
  "created": "2026-12-14T13:29:23.000Z",
- "modified": "2026-12-28T10:59:24.000Z",
+ "modified": "2026-12-28T11:23:13.000Z",
  "slides": [
   {
    "id": "cover",
@@ -108,7 +108,7 @@
      "y": 170,
      "w": 880,
      "h": 600,
-     "src": "media/ref-icon/sheet-k.webp",
+     "src": "media/ref-icon/sheet-cover-b.jpg",
      "fit": "contain",
      "radius": 16,
      "anim": "zoom",
@@ -136,7 +136,7 @@
      }
     ]
    },
-   "notes": "[표지] 사용자 제공 아이콘 모음(50종)을 번호 · 이름 · 쓰임으로 정리한 레퍼런스.\n[출처] 사용자 제공 아이콘 모음 그림(2026-12-14) — 생성 그림 추정, 원본 1536×1024",
+   "notes": "[표지] 사용자 제공 아이콘 모음(50종)을 번호 · 이름 · 쓰임으로 정리한 레퍼런스.\n[출처] 사용자 제공 아이콘 모음 그림(2026-12-14) — 생성 그림 추정, 원본 1536×1024\n[2026-12-28] 표지 모음 그림을 새로 그린 50종으로 바꿈(media/ref-icon/sheet-cover-b.jpg). 지난 그림: sheet.jpg.",
    "tr": "morph"
   },
   {
@@ -384,7 +384,7 @@
      "y": 656,
      "w": 1560,
      "h": 90,
-     "html": "없는 아이콘은 「같은 화풍으로 더 만들기」 장의 영어 문장 + 원본 모음 그림을 ChatGPT 에 함께 넣음.",
+     "html": "없는 아이콘은 「같은 화풍으로 더 만들기」 장의 영어 문장 + 50종 모음 그림을 ChatGPT 에 함께 넣음.",
      "fs": 26,
      "color": "#1B2B44",
      "weight": 500,
@@ -573,7 +573,7 @@
      "y": 116,
      "w": 1700,
      "h": 90,
-     "html": "원본 모음 — 50종 한 장",
+     "html": "한 장에 모은 50종",
      "fs": 56,
      "color": "#0B1B33",
      "weight": 800,
@@ -606,7 +606,7 @@
      "y": 246,
      "w": 1340,
      "h": 728,
-     "src": "media/ref-icon/sheet-k.webp",
+     "src": "media/ref-icon/sheet-b.jpg",
      "fit": "contain",
      "radius": 8,
      "anim": "zoom",
@@ -648,7 +648,7 @@
      }
     ]
    },
-   "notes": "[원본] 사용자가 채팅에 준 그림 그대로(media/ref-icon/sheet.jpg). 번호는 왼쪽 위부터 오른쪽으로 01~50(맨 아랫줄 10개).\n[출처] 사용자 제공 아이콘 모음 그림(2026-12-14) — 생성 그림 추정, 원본 1536×1024",
+   "notes": "[모음] 새로 그린 50종을 번호와 함께 한 장에 모은 그림(media/ref-icon/sheet-b.jpg · 2026-12-28).\n[원본] 처음에 사용자가 채팅에 준 그림은 media/ref-icon/sheet.jpg 에 그대로 있음.\n[출처] 사용자 제공 아이콘 모음 그림(2026-12-14) — 생성 그림 추정, 원본 1536×1024",
    "tr": "morph"
   },
   {
@@ -4122,8 +4122,8 @@
      "fs": 26,
      "color": "#FFFFFF",
      "radius": 16,
-     "stroke": "#6B778C",
-     "sw": 3,
+     "stroke": "#B8C2D3",
+     "sw": 2,
      "anim": "fade",
      "dur": 0.4,
      "delay": 0.39
@@ -4160,26 +4160,6 @@
      "radius": 20,
      "pad": 0,
      "font": "mono",
-     "anim": "fade",
-     "delay": 0.39
-    },
-    {
-     "id": "ic04-196",
-     "type": "text",
-     "x": 1086,
-     "y": 636,
-     "w": 136,
-     "h": 40,
-     "html": "이름 추정",
-     "fs": 24,
-     "color": "#FFFFFF",
-     "weight": 800,
-     "align": "center",
-     "lh": 1,
-     "valign": "middle",
-     "fill": "#6B778C",
-     "radius": 20,
-     "pad": 0,
      "anim": "fade",
      "delay": 0.39
     },
@@ -4228,8 +4208,8 @@
      "fs": 26,
      "color": "#FFFFFF",
      "radius": 16,
-     "stroke": "#6B778C",
-     "sw": 3,
+     "stroke": "#B8C2D3",
+     "sw": 2,
      "anim": "fade",
      "dur": 0.4,
      "delay": 0.44999999999999996
@@ -4266,26 +4246,6 @@
      "radius": 20,
      "pad": 0,
      "font": "mono",
-     "anim": "fade",
-     "delay": 0.44999999999999996
-    },
-    {
-     "id": "ic04-202",
-     "type": "text",
-     "x": 1660,
-     "y": 636,
-     "w": 136,
-     "h": 40,
-     "html": "이름 추정",
-     "fs": 24,
-     "color": "#FFFFFF",
-     "weight": 800,
-     "align": "center",
-     "lh": 1,
-     "valign": "middle",
-     "fill": "#6B778C",
-     "radius": 20,
-     "pad": 0,
      "anim": "fade",
      "delay": 0.44999999999999996
     },
@@ -4357,7 +4317,7 @@
      }
     ]
    },
-   "notes": "[용도] 교안 · 인포그래픽에 넣을 아이콘 고르기.\n[칸] 25 현장지휘관 — 무전으로 현장 지휘 · media/ref-icon/icon-25-d.jpg\n[25 새 판] 2026-12-28 사용자 요청으로 지금 교안의 현장지휘관 모습(파란 헬멧 · 황갈색 방화복 · 주황 띠 · 은색 공기통)으로 새로 그림. 헬멧의 새매는 소방 공식 상징(media/ref-logo/fire-symbol.png)을 입힌 것. 지난 판: icon-25-c.jpg(새매가 흉내 낸 모양) · 주황 기동복 뒷모습 icon-25-b.jpg.\n26 화재진압대원 — 공기호흡기를 쓰고 진압 · media/ref-icon/icon-26-b.jpg\n27 구조대원 — 장비로 요구조자 구조 · media/ref-icon/icon-27-b.jpg\n28 구급대원 — 환자 평가 · 기록 · media/ref-icon/icon-28-b.jpg\n29 드론 조종 대원 — 드론 운용 · 영상 전송 · media/ref-icon/icon-29-b.jpg\n30 기록 · 상황 담당 — 현황 기록 · 보고 · media/ref-icon/icon-30-b.jpg\n[26~30 새 판] 2026-12-28 사용자 요청으로 새로 그림. 26 진압대원 = 검정 헬멧 · 27 구조대원 = 빨간 헬멧, 둘 다 황갈색 방화복 · 은색 공기통. 28 구급대원 = 흰 헬멧, 28~30 = 소방 기동복(오른팔 태극기 · 왼팔 소방 표장). 새매는 소방 공식 상징을 입힌 것. 지난 판: icon-26.jpg ~ icon-30.jpg.\n[출처] 사용자 제공 아이콘 모음 그림(2026-12-14) — 생성 그림 추정, 원본 1536×1024",
+   "notes": "[용도] 교안 · 인포그래픽에 넣을 아이콘 고르기.\n[칸] 25 현장지휘관 — 무전으로 현장 지휘 · media/ref-icon/icon-25-d.jpg\n[25 새 판] 2026-12-28 사용자 요청으로 지금 교안의 현장지휘관 모습(파란 헬멧 · 황갈색 방화복 · 주황 띠 · 은색 공기통)으로 새로 그림. 헬멧의 새매는 소방 공식 상징(media/ref-logo/fire-symbol.png)을 입힌 것. 지난 판: icon-25-c.jpg(새매가 흉내 낸 모양) · 주황 기동복 뒷모습 icon-25-b.jpg.\n26 화재진압대원 — 공기호흡기를 쓰고 진압 · media/ref-icon/icon-26-b.jpg\n27 구조대원 — 장비로 요구조자 구조 · media/ref-icon/icon-27-b.jpg\n28 구급대원 — 환자 평가 · 기록 · media/ref-icon/icon-28-b.jpg\n29 드론 조종 대원 — 드론 운용 · 영상 전송 · media/ref-icon/icon-29-b.jpg\n30 기록 · 상황 담당 — 현황 기록 · 보고 · media/ref-icon/icon-30-b.jpg\n[26~30 새 판] 2026-12-28 사용자 요청으로 새로 그림. 26 진압대원 = 검정 헬멧 · 27 구조대원 = 빨간 헬멧, 둘 다 황갈색 방화복 · 은색 공기통. 28 구급대원 = 흰 헬멧, 28~30 = 소방 기동복(오른팔 태극기 · 왼팔 소방 표장). 새매는 소방 공식 상징을 입힌 것. 지난 판: icon-26.jpg ~ icon-30.jpg.\n[출처] 사용자 제공 아이콘 모음 그림(2026-12-14) — 생성 그림 추정, 원본 1536×1024\n[2026-12-28] 29 · 30번 「이름 추정」 꼬리표를 뗌(이름에 맞춰 새로 그렸음).",
    "tr": "morph"
   },
   {
@@ -6161,8 +6121,8 @@
      "fs": 26,
      "color": "#FFFFFF",
      "radius": 16,
-     "stroke": "#6B778C",
-     "sw": 3,
+     "stroke": "#B8C2D3",
+     "sw": 2,
      "anim": "fade",
      "dur": 0.4,
      "delay": 0.44999999999999996
@@ -6203,26 +6163,6 @@
      "delay": 0.44999999999999996
     },
     {
-     "id": "ic07-293",
-     "type": "text",
-     "x": 1660,
-     "y": 636,
-     "w": 136,
-     "h": 40,
-     "html": "이름 추정",
-     "fs": 24,
-     "color": "#FFFFFF",
-     "weight": 800,
-     "align": "center",
-     "lh": 1,
-     "valign": "middle",
-     "fill": "#6B778C",
-     "radius": 20,
-     "pad": 0,
-     "anim": "fade",
-     "delay": 0.44999999999999996
-    },
-    {
      "id": "ic07-294",
      "type": "text",
      "x": 1274,
@@ -6245,7 +6185,7 @@
      "y": 908,
      "w": 520,
      "h": 72,
-     "html": "추락 충격 완화(추정)",
+     "html": "추락 충격 완화",
      "fs": 24,
      "color": "#4A5A75",
      "weight": 600,
@@ -6290,7 +6230,7 @@
      }
     ]
    },
-   "notes": "[용도] 교안 · 인포그래픽에 넣을 아이콘 고르기.\n[칸] 41 방화헬멧 — 머리 보호 — 빨강은 구조대원 · media/ref-icon/icon-41-c.jpg\n[41 새매] 2026-12-28 사용자 요청: 헬멧의 새매를 소방 공식 상징(media/ref-logo/fire-symbol.png)으로 바꿈. 지난 판: icon-41-b.jpg(흉내 낸 모양).\n42 열화상카메라 — 연기 속 사람 · 열 찾기 · media/ref-icon/icon-42-b.jpg\n43 도끼 — 문 · 벽 파괴 진입 · media/ref-icon/icon-43-b.jpg\n44 유압 구조기 — 차량 절단 · 벌리기 · media/ref-icon/icon-44-c.jpg\n45 사다리 — 높은 곳 진입 · media/ref-icon/icon-45-b.jpg\n46 에어매트 — 추락 충격 완화(추정) · media/ref-icon/icon-46-b.jpg\n[42~46 새 판] 2026-12-28 사용자 요청으로 새로 그림. 45 사다리 = 소방용으로 쓰는 늘이는 사다리(지난 그림은 가정용 A자 사다리). 46 에어매트 = 공기로 부푼 매트 + 송풍기(지난 그림은 천막 모양). 확인 필요: 에어매트 · 유압 구조기 · 열화상카메라의 색과 모양은 보유 장비와 대조하지 못함. 지난 판: icon-42.jpg ~ icon-46.jpg, icon-44-b.jpg.\n[출처] 사용자 제공 아이콘 모음 그림(2026-12-14) — 생성 그림 추정, 원본 1536×1024",
+   "notes": "[용도] 교안 · 인포그래픽에 넣을 아이콘 고르기.\n[칸] 41 방화헬멧 — 머리 보호 — 빨강은 구조대원 · media/ref-icon/icon-41-c.jpg\n[41 새매] 2026-12-28 사용자 요청: 헬멧의 새매를 소방 공식 상징(media/ref-logo/fire-symbol.png)으로 바꿈. 지난 판: icon-41-b.jpg(흉내 낸 모양).\n42 열화상카메라 — 연기 속 사람 · 열 찾기 · media/ref-icon/icon-42-b.jpg\n43 도끼 — 문 · 벽 파괴 진입 · media/ref-icon/icon-43-b.jpg\n44 유압 구조기 — 차량 절단 · 벌리기 · media/ref-icon/icon-44-c.jpg\n45 사다리 — 높은 곳 진입 · media/ref-icon/icon-45-b.jpg\n46 에어매트 — 추락 충격 완화 · media/ref-icon/icon-46-b.jpg\n[42~46 새 판] 2026-12-28 사용자 요청으로 새로 그림. 45 사다리 = 소방용으로 쓰는 늘이는 사다리(지난 그림은 가정용 A자 사다리). 46 에어매트 = 공기로 부푼 매트 + 송풍기(지난 그림은 천막 모양). 확인 필요: 에어매트 · 유압 구조기 · 열화상카메라의 색과 모양은 보유 장비와 대조하지 못함. 지난 판: icon-42.jpg ~ icon-46.jpg, icon-44-b.jpg.\n[출처] 사용자 제공 아이콘 모음 그림(2026-12-14) — 생성 그림 추정, 원본 1536×1024\n[2026-12-28] 46번 「이름 추정」 꼬리표를 뗌(이름에 맞춰 새로 그렸음).",
    "tr": "morph"
   },
   {
@@ -8020,7 +7960,7 @@
      "y": 254,
      "w": 490,
      "h": 50,
-     "html": "원본 모음 그림을 첨부",
+     "html": "50종 모음 그림을 첨부",
      "fs": 30,
      "color": "#0B1B33",
      "weight": 800,
@@ -8036,7 +7976,7 @@
      "y": 310,
      "w": 490,
      "h": 80,
-     "html": "3장 「한눈에」의 그림(sheet.jpg)",
+     "html": "3장 「한눈에」의 그림(sheet-b.jpg)",
      "fs": 24,
      "color": "#1B2B44",
      "weight": 500,
@@ -8291,7 +8231,7 @@
      }
     ]
    },
-   "notes": "[프롬프트 전문]\nA single cute glossy 3D clay-style icon of [대상, e.g. a Korean fire pump truck], toy-like rounded shapes, soft studio lighting, gentle soft shadow, three-quarter view from slightly above, bright saturated colors (fire red, safety orange, yellow, navy), centered on a white rounded-square card with a very light grey border, pure white background, no text, no logos, no letters, same style as the attached icon sheet. Square 1024x1024.\n[첨부] media/ref-icon/sheet.jpg (원본 모음)\n[주의] 소방 복장 · 헬멧이 나오면 교안 「소방 그림 — 차량 · 복장 · 헬멧 네 방향 도감」의 기준(헬멧 챙 없음 등)을 함께 지킴.",
+   "notes": "[프롬프트 전문]\nA single cute glossy 3D clay-style icon of [대상, e.g. a Korean fire pump truck], toy-like rounded shapes, soft studio lighting, gentle soft shadow, three-quarter view from slightly above, bright saturated colors (fire red, safety orange, yellow, navy), centered on a white rounded-square card with a very light grey border, pure white background, no text, no logos, no letters, same style as the attached icon sheet. Square 1024x1024.\n[첨부] media/ref-icon/sheet-b.jpg (50종 모음)\n[주의] 소방 복장 · 헬멧이 나오면 교안 「소방 그림 — 차량 · 복장 · 헬멧 네 방향 도감」의 기준(헬멧 챙 없음 등)을 함께 지킴.",
    "tr": "morph"
   },
   {
