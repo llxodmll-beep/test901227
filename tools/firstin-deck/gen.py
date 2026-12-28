@@ -1382,10 +1382,13 @@ GFX['deploy2'], LAMPS['deploy2'] = GFX['deploy'], LAMPS['deploy']
 DIVP = ['enroute2', 'cmd', 'entry', 'handover', 'after']
 
 
+IVER = dict(hand='f', assess='d', claim='d', tactic='d', rescue='d', order='e', ask='e')      # 지표 아이콘 칸의 판(= cut/r69_tiles.py 의 VER)
+
+
 def ind_icon(i):
     """지표 하나를 나타내는 아이콘 칸(17쪽과 같은 것 — 아이콘 50종)"""
     z = dict(enroute='info', declare='claim', sizeup='assess', strategy='plan', priority='tactic', deploy='water', assign='order', request='more', risk='risk', safety='rescue', radio='radio', handover='hand', qa='ask')[i['shot']]
-    return 's-ind-%s-%s.webp' % (z, 'f' if z == 'hand' else 'd' if z in ('assess', 'order', 'ask', 'claim') else 'c')
+    return 's-ind-%s-%s.webp' % (z, IVER.get(z, 'c'))
 
 
 def divider(g):
@@ -1808,7 +1811,7 @@ for gi, (g, gname, gpt) in enumerate(GROUPS):
         els.append(T(x + CWD - 86, y + 21, 84, 36, '%d' % i['pt'], 26, '#FFFFFF' if i['star'] else INK, 800, 'center', lh=1.4, anim='fade', delay=dd + .12))
 els.append(dict(img('s-side-pump-a.webp', 1708, 205, 114, 59, anim='path', delay=.1), path='M -80 234.5 L 1765 234.5', dur=3.4, ease='inout'))      # 옆모습 차가 길을 따라 달려와 선다(2026-12-28 사용자 요청 「진짜 운행하듯이」)
 # 짧은 기둥 아래 빈자리: 17쪽과 같은 아이콘 칸(아이콘 50종)을 바닥선에 맞춰 세운다(2026-12-28)
-for gi, nm in ((0, 'info'), (1, 'assess'), (3, 'radio'), (4, 'ask')): els.append(img('s-ind-%s-%s.webp' % (nm, 'd' if nm in ('assess', 'ask') else 'c'), 96 + gi * (CWD + 12), 902 - 121, CWD, 120, fit='contain', anim='rise', delay=round(1.5 + .6 * gi * .8, 2), rd=0))
+for gi, nm in ((0, 'info'), (1, 'assess'), (3, 'radio'), (4, 'ask')): els.append(img('s-ind-%s-%s.webp' % (nm, IVER.get(nm, 'c')), 96 + gi * (CWD + 12), 902 - 121, CWD, 120, fit='contain', anim='rise', delay=round(1.5 + .6 * gi * .8, 2), rd=0))
 els.append(band('별표 넷: 최초 상황평가 및 보고 · 전술 우선순위 · 임무 지시와 진행 관리 · 인명구조와 대원 안전', 2))
 SL.append(slide('table13', els, '[시간] 3분 · 클릭 2번\n평가표 전체를 현장 순서로 펼친 그림이다. 왼쪽에서 오른쪽으로 ① 출동 → ② 도착 → ③ 대응(지표 6개) → ④ 소통 · 이양 → ⑤ 질의응답, 칸 오른쪽 동그라미 = 배점. 위 줄의 낱말(출동 · 도착 · 대응 · 소통 · 이양 · 평가 뒤)은 순서를 읽기 쉽게 붙인 말이다. (클릭) 주요행동지표 4개가 주황으로 바뀐다. (클릭) 띠.\n"3부에서는 이 순서 그대로 내려갑니다."\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 평가세부지표 · 선착대장 실기평가표 해설집.', '3분', SEC2))
 
@@ -1862,7 +1865,7 @@ for k, (pt, col, a0, n_) in enumerate(TIER):
         els.append(S(x, y, w, h, CARD, shape='round', radius=12, stroke=LINE, sw=2, step=st, anim='fold', delay=d)); els.append(S(x, y, 8, h, col, shape='rect', radius=0, step=st, anim='fade', delay=d + .1))
         if k < 2: els.append(T(x + 28, y, w - (270 if k == 0 else 44), h, i['name'] + (' <span style="color:%s">★</span>' % OR if i['star'] else ''), 33 if k == 0 else 29, INK, 800, lh=h / (33 if k == 0 else 29), ls=-0.03, step=st, anim='fade', delay=d + .12))
         else: els.append(T(x + 22, y + 9, w - 26, 68, '<br>'.join(TWO[i['name']]), 27, INK, 800, nogrow=1, lh=1.22, ls=-0.03, step=st, anim='fade', delay=d + .12))
-        els.append(img('s-ind-%s-%s.webp' % ((lambda z: (z, 'f' if z == 'hand' else 'd' if z in ('assess', 'order', 'ask', 'claim') else 'c'))((IND10, IND7, IND5)[k][i['name']])), *((x + w - 236, y + 4, 230, 82) if k < 2 else (x + 18, y + h - 76, 231, 70)), fit='contain', step=st, anim='pop', delay=round(d + .25, 2)))
+        els.append(img('s-ind-%s-%s.webp' % ((lambda z: (z, IVER.get(z, 'c')))((IND10, IND7, IND5)[k][i['name']])), *((x + w - 236, y + 4, 230, 82) if k < 2 else (x + 18, y + h - 76, 231, 70)), fit='contain', step=st, anim='pop', delay=round(d + .25, 2)))
 xp = X0 + W0 * .7
 els += [S(xp - 3, 262, 6, 126, RED_, shape='rect', radius=0, step=2, anim='drop', delay=1.3), S(xp - 100, 212, 200, 50, RED_, '합격선 70점', 28, '#FFFFFF', radius=25, step=2, anim='pop', delay=1.5)]
 els.append(band('10점 다섯 개를 모두 받아도 50점' + ARW + '7점 지표까지 챙겨야 70점을 넘는다', 4))
