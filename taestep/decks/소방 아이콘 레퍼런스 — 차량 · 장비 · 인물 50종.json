@@ -14,7 +14,7 @@
  "footer": "소방 그림 — 아이콘 50종",
  "folder": "레퍼런스",
  "created": "2026-12-14T13:29:23.000Z",
- "modified": "2026-12-28T08:44:33.000Z",
+ "modified": "2026-12-28T09:13:47.000Z",
  "slides": [
   {
    "id": "cover",
@@ -1177,7 +1177,7 @@
      "y": 630,
      "w": 160,
      "h": 160,
-     "src": "media/ref-icon/icon-41-b.jpg",
+     "src": "media/ref-icon/icon-41-c.jpg",
      "fit": "contain",
      "radius": 8,
      "anim": "zoom",
@@ -5724,7 +5724,7 @@
      "y": 248,
      "w": 214,
      "h": 214,
-     "src": "media/ref-icon/icon-41-b.jpg",
+     "src": "media/ref-icon/icon-41-c.jpg",
      "fit": "contain",
      "radius": 8,
      "anim": "zoom",
@@ -6290,7 +6290,7 @@
      }
     ]
    },
-   "notes": "[용도] 교안 · 인포그래픽에 넣을 아이콘 고르기.\n[칸] 41 방화헬멧 — 머리 보호 — 빨강은 구조대원 · media/ref-icon/icon-41-b.jpg\n42 열화상카메라 — 연기 속 사람 · 열 찾기 · media/ref-icon/icon-42.jpg\n43 도끼 — 문 · 벽 파괴 진입 · media/ref-icon/icon-43.jpg\n44 유압 구조기 — 차량 절단 · 벌리기 · media/ref-icon/icon-44-b.jpg\n45 사다리 — 높은 곳 진입 · media/ref-icon/icon-45.jpg\n46 에어매트 — 추락 충격 완화(추정) · media/ref-icon/icon-46.jpg\n[출처] 사용자 제공 아이콘 모음 그림(2026-12-14) — 생성 그림 추정, 원본 1536×1024",
+   "notes": "[용도] 교안 · 인포그래픽에 넣을 아이콘 고르기.\n[칸] 41 방화헬멧 — 머리 보호 — 빨강은 구조대원 · media/ref-icon/icon-41-c.jpg\n[41 새매] 2026-12-28 사용자 요청: 헬멧의 새매를 소방 공식 상징(media/ref-logo/fire-symbol.png)으로 바꿈. 지난 판: icon-41-b.jpg(흉내 낸 모양).\n42 열화상카메라 — 연기 속 사람 · 열 찾기 · media/ref-icon/icon-42.jpg\n43 도끼 — 문 · 벽 파괴 진입 · media/ref-icon/icon-43.jpg\n44 유압 구조기 — 차량 절단 · 벌리기 · media/ref-icon/icon-44-b.jpg\n45 사다리 — 높은 곳 진입 · media/ref-icon/icon-45.jpg\n46 에어매트 — 추락 충격 완화(추정) · media/ref-icon/icon-46.jpg\n[출처] 사용자 제공 아이콘 모음 그림(2026-12-14) — 생성 그림 추정, 원본 1536×1024",
    "tr": "morph"
   },
   {
@@ -6983,7 +6983,7 @@
      "y": 276,
      "w": 280,
      "h": 280,
-     "src": "media/ref-icon/icon-41-b.jpg",
+     "src": "media/ref-icon/icon-41-c.jpg",
      "fit": "contain",
      "radius": 8,
      "step": 1,
