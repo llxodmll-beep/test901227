@@ -788,7 +788,7 @@ def choice(k):
         hh = lambda y: 95 + (y - 680) * .427; FT = [(722, 668), (712, 692), (672, 716), (598, 745), (505, 782)]; CP = [(x, y - .488 * hh(y)) for x, y in FT]; hE = hh(782)
         ad = dict(img('s-aid24-m2.webp', 505 - hE * 260 / 268 / 2, CP[-1][1] - hE / 2, hE * 260 / 268, hE, anim='path', exit=2), path='M ' + ' L '.join('%.1f %.1f' % q for q in CP), pathNear='%.3f,%.1f,%.1f,1' % (hh(668) / hE, CP[0][1], CP[-1][1]), ease='linear', walk=True, sheet=24, gait=1, walkT=1.0, delay=1.8, dur=6.0)
         i_ = next(i for i, z in enumerate(e) if 'cmdr' in str(z.get('src'))); e[i_:i_] = [pc('s-win4-empty-a.webp', 732, 364, 816, 454, delay=.7, dur=.9), pc('s-door-out-a.webp', 790, 620, 930, 860, delay=.1, dur=.8), ad]
-        e += otag(1372, 690, '주 출입구로 구조', TEAL, side='r', delay=2.6, exit=2) + otag(880, 560, '전기차 불이 의료소 쪽으로', RED_, side='r', delay=3.6, exit=2)
+        e += otag(1372, 690, '주 출입구로 구조', TEAL, side='r', delay=2.6, exit=2) + otag(850, 620, '전기차 불이 의료소 쪽으로', RED_, delay=3.6, exit=2)
         e += [outjet(1090, 860, (850, 640), step=2, delay=.9), outteam(1090, 860, step=2, delay=.4, dur=.3, anim='fade'), zone(836, 668, 150, 92, '217,52,43', step=2, delay=.2)] + otag(690, 905, '의료소 옮김', TEAL, step=2, delay=1.4) + otag(1000, 700, '추가 방수', OR, side='r', step=2, delay=1.8)
     else:      # 전기차 불은 잡히지만 3층 불이 4층으로 올라간다
         e += [oimg('s-roofman2.png', 1202, 62, 102, 142), ev(exit=1), oimg('s-smokev.webp', 690, 330, 240, 320, anim='fade', dur=1.6, delay=2.6, exit=1), oimg('s-covered3.webp', CV_X, CV_Y, CV_W, CV_H, step=1, exit=2, anim='fade', dur=.8, delay=3.0), oimg('s-pooled2.webp', CV_X, CV_Y, CV_W, CV_H, step=2, anim='fade', dur=.3)]      # 수조도 메인 화면의 전기차에 내려앉는다(cut/r62_pooled.py)
