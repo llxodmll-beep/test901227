@@ -1,5 +1,5 @@
 /* TAESTEP 서비스 워커 — 인터넷이 될 때는 늘 최신 화면, 끊겼을 때만 받아 둔 사본으로 연다 (교안·그림·GitHub 요청은 건드리지 않음) */
-const CACHE = 'taestep-v352';
+const CACHE = 'taestep-v353';
 const safe = p => { try { return decodeURIComponent(p); } catch (e) { return p; } };
 const DCACHE = 'tsdata-v1'; // 교안 · 그림 보관 (앱 판이 바뀌어도 지우지 않는다)
 const DATA = /\/taestep\/(decks\/[^/]+\.json|decks-thumb\/index\.json|media\/.+\.(json|png|jpe?g|webp|gif|svg))$|\/assets\/.+\.(png|jpe?g|webp|gif|svg)$/i;
@@ -12,6 +12,13 @@ const spare = (u, r) => { const m = /\/((?:taestep\/media|assets)\/.+\.(png|jpe?
 const extras = () => fetch('ts/fonts/serif700/index.json').then(r => r.ok ? r.json() : []).then(l => caches.open(FCACHE).then(c => l.reduce((p, u) => p.then(() => c.match(u)).then(m => m || fetch(u).then(r => r.ok ? c.put(u, r) : null)).catch(() => null), Promise.resolve()))).catch(() => null);
 let fontJob = null;
 self.addEventListener('fetch', e => { if (!fontJob && self.registration.active && self.registration.active.state === 'activated') { fontJob = new Promise(r => setTimeout(r, 8000)).then(extras); e.waitUntil(fontJob); } });
+/* 뺀 영상: 사이트에 없으면 저장소에서 통째로 받아 요청한 구간만 잘라 보낸다(재생기는 구간으로 나눠 부른다) */
+try { importScripts('ts/gone.js'); } catch (err) { }
+const goneVid = {}; const spareVid = (u, req) => { const p = safe(u.pathname).replace(/^.*?(?=taestep\/media\/)/, '');
+  const job = goneVid[p] || (goneVid[p] = fetch('https://raw.githubusercontent.com/llxodmll-beep/test901227/main/' + encodeURI(p)).then(x => { if (!x.ok) throw new Error('none'); return x.blob(); }));
+  return job.then(b => { const m = /^bytes=(\d+)-(\d*)$/.exec(req.headers.get('range') || ''), h = { 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes' }; if (!m) return new Response(b, { headers: h });
+    const a = +m[1], z = Math.min(b.size - 1, m[2] ? +m[2] : b.size - 1); return new Response(b.slice(a, z + 1), { status: 206, headers: Object.assign({ 'Content-Range': `bytes ${a}-${z}/${b.size}`, 'Content-Length': String(z - a + 1) }, h) }); }).catch(() => { delete goneVid[p]; return new Response('', { status: 404 }); }); };
+self.addEventListener('fetch', e => { const u = new URL(e.request.url), m = u.origin === location.origin && /\/taestep\/media\/(?:.*\/)?([^\/]+\.(?:mp4|webm))$/.exec(safe(u.pathname)); if (m && e.request.method === 'GET' && self.TS_GONE && self.TS_GONE.has(m[1])) e.respondWith(fetch(e.request).then(r => r.status === 404 ? spareVid(u, e.request) : r, () => spareVid(u, e.request))); });
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => fetch(u, { cache: 'reload' }).then(r => r.ok ? c.put(u, r) : null).catch(() => null))))); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('taestep-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 /* 휴대폰 [공유] → TAESTEP: 공유한 파일 · 글을 이 기기(IndexedDB 'taestep-share')에 잠깐 담고 전송함을 연다 — 전송함이 꺼내서 암호화해 보낸 뒤 지운다 */
