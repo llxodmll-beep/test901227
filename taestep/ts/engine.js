@@ -1040,7 +1040,14 @@ const TS = (() => {
     if (shot !== 'cover' && shot !== 'orbit' && !talk) { g.save(); g.font = '600 24px Pretendard, sans-serif'; g.fillStyle = 'rgba(15,37,64,.55)'; g.textAlign = 'left'; g.fillText('교육용 가상 장면 · 축척 아님', 40, 1048); g.restore(); }
   }, 6);
   /* </firstin3d> */
+  /* 실시간 입체 평면도(floor3d · 2026-12-28): 그리는 곳은 ts/floor3d.js — 이 장치가 든 교안에서만 부른다. 편집 · 목록 · WebGL 이 없는 기기에서는 정지 그림(stills) */
+  WG.floor3d = {
+    html(e) { const L = e.stills || []; return `<img class="f3-s" src="${E(L[L.length - 1] || '')}" alt="" loading="lazy" decoding="async"><canvas class="f3-c"></canvas><div class="f3-o">${(e.rooms || []).map(r => `<div class="f3-p" style="--c:${E(r.c)}"><i>${E(r.no)}</i><b>${E(r.n)}</b><em>${E(r.who)}</em></div>`).join('')}</div><div class="f3-t"><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M10 5 3 12l7 7M38 5l7 7-7 7M4 12h40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>끌어서 돌려 보기</div>`; },
+    init(n, c) { const go = () => { if (n.isConnected) { n._f3 = window.TSFloor3d.make(n, c, [...n.querySelectorAll('.f3-p')]); n._f3.step(n._f3s || 0); } }; if (window.TSFloor3d) return go(); const s = document.createElement('script'); s.src = 'ts/floor3d.js?v=1'; s.onload = go; document.head.appendChild(s); },
+    sync(n, c, step) { n._f3s = Math.max(0, Math.round(step) || 0); if (n._f3) n._f3.step(n._f3s); }
+  };
   function wgHtml(e) { const k = WG[e.kind]; const cfg = Object.assign({}, e); delete cfg.html; const h = k ? k.html(e) : '', a = altOf(e); return `<div class="ts-wg wg-${E(e.kind || '')}" data-kind="${E(e.kind || '')}" data-cfg="${E(JSON.stringify(cfg))}"${a ? ` role="${/<(button|input|select|a)\b/.test(h) ? 'group' : 'img'}" aria-label="${E(a)}"` : ''}>${h}</div>`; }   // 설명 글: 누르는 단추가 든 장치는 단추까지 읽히게 group
+  function wgWarm(el) { if (!el || el._warm) return; el._warm = 1; el.querySelectorAll('.ts-wg').forEach(n => { const k = WG[n.dataset.kind]; if (k && k.init && !n._init) { n._init = 1; k.init(n, wgCfg(n)); } }); }
   function wgSync(el, step, total) { el.querySelectorAll('.ts-wg').forEach(n => { const k = WG[n.dataset.kind]; if (!k) return; const c = wgCfg(n); if (!n._init && k.init && el.closest && el.closest('.ts-live')) { n._init = 1; k.init(n, c); } if (k.sync) k.sync(n, c, step, true, total); }); }
   function elInner(e) {
     if (e.type === 'widget') return wgHtml(e);
@@ -1436,5 +1443,5 @@ const TS = (() => {
     visit(el.querySelector('.ts-body')); host.remove();
     return out;
   }
-  return { cleanRaw, embedKind, embedPlayer, E, F, pad, MARK, LAYOUTS, FIELD_LABEL, ITEM_LABEL, MOTIONS, TONES, THEMES, themeOf, isLight, ANIMS, EMPHS, EXITS, EASES, morphClear, TRANSITIONS, SFX, sfx, trOf, trEaseOf, live, morph, PALETTE, palette, TOKENS, col, SHAPES, MASKS, CHARTS, FONTS, slideEl, fit, thumb, pick4, settled, countUp, uid, blank, isVideo, newEl, elInner, elStyle, elHtml, clean, explode, bgOf, cssUrl };
+  return { cleanRaw, embedKind, embedPlayer, E, F, pad, MARK, LAYOUTS, FIELD_LABEL, ITEM_LABEL, MOTIONS, TONES, THEMES, themeOf, isLight, ANIMS, EMPHS, EXITS, EASES, morphClear, TRANSITIONS, SFX, sfx, trOf, trEaseOf, live, morph, PALETTE, palette, TOKENS, col, SHAPES, MASKS, CHARTS, FONTS, slideEl, fit, thumb, pick4, settled, countUp, uid, blank, isVideo, wgWarm, newEl, elInner, elStyle, elHtml, clean, explode, bgOf, cssUrl };
 })();

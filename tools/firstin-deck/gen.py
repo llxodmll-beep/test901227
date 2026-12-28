@@ -1331,35 +1331,27 @@ AG = [('1부', '평가 방법', '어떻게 평가받는가', '12분'), ('2부', 
       ('3부', '표준 해설 ① ②', '출동중 상황관리 · 지휘권 확립', '26분'), ('', '쉬는 시간', '', '10분'),
       ('3부', '표준 해설 ③ ④ ⑤', '대응활동 · 의사소통, 지휘권 이양 · 질의응답', '50분'), ('', '핵심 정리', '', '4분')]
 def floor_slide():
-    """4쪽(2026-12-27 사용자 요청 「평면도가 따 멋지게 생기면서 지휘관실 A · 통제석 · 평가관실이 확대되며」, 실제 배치판 공개는 사용자 결정): 2층 평면도가 그려지고 벽이 솟은 뒤
-    클릭마다 한 방으로 들어간다. 영상은 저장소 밖에서 굽는다(시설 치수는 저장소에 두지 않는다). c = 이동(한 번) · l = 멈춘 자리에서 화면 속 불 · 무전만 도는 9초"""
-    LONG = {0: 5.0, 1: 2.3, 2: 2.5, 3: 2.2, 4: 3.0}; TL_, BL_ = '#2EC4BE', '#5EA0FF'
-    v = lambda n, **k: img('v-floor-%s.jpg' % n, 0, 0, 1920, 1080, vsrc='media/firstin-v-floor-%s.mp4' % n, **k)
-    e = []
-    for k in range(5):
-        x = dict(exit=1) if k == 0 else dict(step=k) if k == 4 else dict(step=k, exit=k + 1)
-        e += [v('c%d' % k, loop=False, anim='none' if k == 0 else 'fade', dur=.35, **x), v('l%d' % k, anim='fade', dur=.35, delay=LONG[k], **x)]
+    """4쪽(2026-12-28 사용자 요청 「매끄럽게 컨트롤이 안돼 · 더 대단하다 느낄 정도로」): 영상을 갈아 끼우던 것을 실시간 입체 평면도(살아 있는 장치 floor3d · taestep/ts/floor3d.js)로 바꿈.
+    클릭하면 카메라가 지금 자리에서 이어서 날아간다. 방 이름표는 장치가 방을 따라다니게 그리고, 아래 글판만 장의 요소다. 그물 · 빛 그림은 저장소 밖에서 만든다(시설 치수는 저장소에 두지 않는다)"""
+    TL_, BL_ = '#2EC4BE', '#5EA0FF'; OG = '#FF7A29'
+    R_ = ((3, '지휘관실 A', '평가자', OG), (6, '통제석', '퍼실리테이터 · 무전요원', BL_), (8, '평가관실', '평가관 3명', TL_))
+    SIT = [[280, 2, 330, 495], [620, 2, 327, 477], [280, 2, 330, 495]]; BLK = [[280, 510, 330, 495], [620, 510, 327, 477], [280, 510, 330, 495]]
+    rooms = [dict(k=str(no), no=no, n=n, who=who, c=c, h=h, lift=lf, fw=.75 if lf else .12, spr=sp) for (no, n, who, c), h, lf, sp in zip(R_, (1.68, 1.14, 1.14), (0, -.19, -.19), ([[2, 2, 268, 919]], BLK, SIT))]
+    POSE = [dict(az=-38, el=43, d=50, x=-1.4, y=1.6), dict(r=0, az=-30, el=31, d=12.2, x=.1, y=-.35, z=.6), dict(r=1, az=-54, el=47, d=10.6, x=-.15, y=-.15, z=.1), dict(r=2, az=-27, el=39, d=13.2, x=.15, y=-.55, z=.25), dict(az=-34, el=46, d=54, x=-.6, y=.6)]
+    e = [dict(id='floor3d', type='widget', kind='floor3d', x=0, y=0, w=1920, h=1080, anim='none', data='media/firstin-floor3d-a', ppl='media/firstin-floor3d-ppl-a.webp', screen='media/firstin-v-floor-screens-a.mp4', stills=['media/firstin-floor3d-still-a%d.jpg' % i for i in range(5)], rooms=rooms, pose=POSE, fov=26, bg='#0B1121',
+              alt='훈련센터 2층 입체 평면도. 지휘관실 A에서 평가자가 큰 화면을 보며 무전으로 지휘하고, 통제석에서 퍼실리테이터 · 무전요원 3명이 응답하고, 평가관실에서 평가관 3명이 평가표를 적는다. 세 곳이 무전 신호로 이어져 있다.')]
     e += [T(90, 56, 900, 80, '실기평가,', 60, '#FFFFFF', 800, lh=1.2, ls=-.02, anim='rise', delay=.2, exit=1, rk=1), T(90, 134, 900, 66, '이 층이 함께 움직인다', 46, '#FFA45C', 800, lh=1.25, ls=-.02, anim='rise', delay=.4, exit=1, rk=2)]
     num = lambda x, y, d_, no, c, fs, **k: [S(x, y, d_, d_, c, shape='ellipse', radius=d_ // 2, rd=0, **k), T(x - 20, y + d_ / 2 - fs * .75, d_ + 40, fs * 1.5, str(no), fs, '#0B1121', 800, 'center', lh=1.5, rd=0, **k)]
-    wid = lambda t: sum(8.6 if ch in ' ·' else 30.6 if ord(ch) > 999 else 21 for ch in t)
-    def pill(cx, y, no, t, c, rk, **k):
-        w = round(wid(t) + 68 + 26); x = max(60, cx - w / 2)
-        return [S(x, y, w, 64, 'rgba(11,17,33,.92)', shape='round', radius=12, stroke=c, sw=3, anim='pop', rd=0, **k), *num(x + 12, y + 10, 44, no, c, 28, anim='pop', **k),
-                T(x + 68, y + 7, w - 70, 50, t, 34, '#FFFFFF', 800, lh=1.45, ls=-.02, anim='fade', rk=rk, **k)]
-    R_ = ((3, '지휘관실 A', '평가자', '#FF7A29', 895, 22), (6, '통제석', '퍼실리테이터 · 무전요원', BL_, 747, 408), (8, '평가관실', '평가관 3명', TL_, 337, 556))
-    for i, (no, n, who, c, cx, y) in enumerate(R_):
-        e += pill(cx, y, no, n, c, 3 + i, exit=1, delay=round(4.3 + .25 * i, 2))
-        e += pill(cx, y, no, n + ' · ' + who, c, 3 + i, step=4, delay=round(1.9 + .2 * i, 2))
     SAY = ('화면을 보고 무전으로 지휘한다', '출동대 역할로 응답하고 상황을 준다', '보고 들으며 평가표에 점수를 매긴다'); Q = ('"현장지휘관 도착, 지휘권 선언"', '"펌프차, 방수 개시"', '13개 지표 · 100점')
-    for k, (no, n, who, c, *_z) in enumerate(R_, 1):
-        x = dict(step=k, exit=k + 1); d = LONG[k] - .5; nw = len(n.replace(' ', '')) * 41 + n.count(' ') * 12
+    for k, (no, n, who, c) in enumerate(R_, 1):
+        x = dict(step=k, exit=k + 1); d = 1.15; nw = len(n.replace(' ', '')) * 41 + n.count(' ') * 12
         e += [S(90, 838, 1010, 186, 'rgba(11,17,33,.93)', shape='round', radius=14, stroke='rgba(255,255,255,.16)', sw=2, anim='rise', delay=d, **x), S(90, 838, 10, 186, c, shape='rect', radius=0, anim='rise', delay=d, **x),
               *num(128, 862, 56, no, c, 36, anim='rise', delay=d, **x), T(206, 858, nw + 20, 64, n, 44, '#FFFFFF', 800, lh=1.4, ls=-.02, anim='rise', delay=d, **x),
-              T(226 + nw, 865, 860 - nw, 54, who, 34, c, 800, lh=1.5, ls=-.02, anim='rise', delay=d, **x), T(128, 940, 940, 62, SAY[k - 1], 40, '#E2E8F4', 700, lh=1.45, ls=-.02, anim='rise', delay=round(d + .1, 2), **x),
-              S(1124, 946, 70 + 28.5 * len(Q[k - 1]), 78, c, Q[k - 1], 34, '#0B1121', shape='round', radius=12, anim='pop', delay=round(d + .8, 2), **x)]
-    e += [S(90, 930, 1740, 100, 'rgba(11,17,33,.94)', shape='round', radius=12, stroke='#FF7A29', sw=3, step=4, anim='wipe', delay=2.6), S(90, 930, 160, 100, OR, '핵심', 42, '#FFFFFF', shape='round', radius=12, step=4, anim='wipe', delay=2.6, rk=8),
-          T(290, 944, 1500, 72, '말하면 움직이고, 말해야 점수가 된다', 46, '#FFFFFF', 800, lh=1.5, ls=-.02, step=4, anim='fade', delay=2.9, rk=9)]
-    return slide('floor', e, '[시간] 2분 · 클릭 4번\n장이 열리면 훈련센터 2층 평면도가 그려지고 벽이 솟는다(약 5초, 저절로). "여러분이 평가받을 곳입니다. 세 곳이 동시에 움직입니다."\n(클릭 1) 3번 지휘관실 A = 평가자. 큰 화면으로 현장을 보고 무전기로 지휘한다. 앞 테이블에 탁상 마이크 · 상황판 · 보드마카가 있다.\n(클릭 2) 6번 통제석 = 퍼실리테이터 · 무전요원. 출동대 역할로 응답하고 상황을 부여한다. "여러분이 말하지 않으면 펌프차도 움직이지 않습니다."\n(클릭 3) 8번 평가관실 = 평가관 3명. 같은 화면을 보고 무전을 들으며 평가표에 점수를 매긴다. "평가관에게는 여러분의 표정이 아니라 말과 행동만 보입니다."\n(클릭 4) 세 곳이 무전으로 이어진다 → 핵심: 말하면 움직이고, 말해야 점수가 된다.\n[확인 필요] 방 번호(3 · 6 · 8)와 자리, 퍼실리테이터 · 무전요원 인원(그림은 3명), 책상 위 소품 배치는 운영 때 실제와 맞는지 확인한다. 무전 문구는 설명을 위한 예시다.\n[출처] 평가관 3명 이상 · VR 화면과 무전 음성으로 관찰 · 지표 13개 100점 = 현장지휘관 자격인증 운영매뉴얼(개정안). 평면도 = 훈련센터 2층 배치(2026-12-27 사용자 결정으로 공개).', '2분', '도입', bg={'fill': '#0B1121', 'off': True}, tr='fade')
+              T(226 + nw, 865, 860 - nw, 54, who, 34, c, 800, lh=1.5, ls=-.02, anim='rise', delay=d, **x), T(128, 940, 940, 62, SAY[k - 1], 40, '#E2E8F4', 700, lh=1.45, ls=-.02, anim='rise', delay=d + .1, **x),
+              S(1124, 946, 70 + 28.5 * len(Q[k - 1]), 78, c, Q[k - 1], 34, '#0B1121', shape='round', radius=12, anim='pop', delay=d + .7, **x)]
+    e += [S(90, 930, 1740, 100, 'rgba(11,17,33,.94)', shape='round', radius=12, stroke='#FF7A29', sw=3, step=4, anim='wipe', delay=1.9), S(90, 930, 160, 100, OR, '핵심', 42, '#FFFFFF', shape='round', radius=12, step=4, anim='wipe', delay=1.9, rk=8),
+          T(290, 944, 1500, 72, '말하면 움직이고, 말해야 점수가 된다', 46, '#FFFFFF', 800, lh=1.5, ls=-.02, step=4, anim='fade', delay=2.2, rk=9)]
+    return slide('floor', e, '[시간] 2분 · 클릭 4번\n장이 열리면 훈련센터 2층 평면도가 그려지고 벽이 솟는다(약 5초, 저절로). 도중에 눌러도 끊기지 않고 이어서 들어간다. 화면을 끌면 돌아간다(다음 클릭 때 제자리로 돌아옴). "여러분이 평가받을 곳입니다. 세 곳이 동시에 움직입니다."\n(클릭 1) 3번 지휘관실 A = 평가자. 큰 화면으로 현장을 보고 무전기로 지휘한다. 앞 테이블에 탁상 마이크 · 상황판 · 보드마카가 있다.\n(클릭 2) 6번 통제석 = 퍼실리테이터 · 무전요원. 출동대 역할로 응답하고 상황을 부여한다. "여러분이 말하지 않으면 펌프차도 움직이지 않습니다."\n(클릭 3) 8번 평가관실 = 평가관 3명. 같은 화면을 보고 무전을 들으며 평가표에 점수를 매긴다. "평가관에게는 여러분의 표정이 아니라 말과 행동만 보입니다."\n(클릭 4) 세 곳이 무전으로 이어진다 → 핵심: 말하면 움직이고, 말해야 점수가 된다.\n[확인 필요] 방 번호(3 · 6 · 8)와 자리, 퍼실리테이터 · 무전요원 인원(그림은 3명), 책상 위 소품 배치는 운영 때 실제와 맞는지 확인한다. 무전 문구는 설명을 위한 예시다.\n[출처] 평가관 3명 이상 · VR 화면과 무전 음성으로 관찰 · 지표 13개 100점 = 현장지휘관 자격인증 운영매뉴얼(개정안). 평면도 = 훈련센터 2층 배치(2026-12-27 사용자 결정으로 공개).', '2분', '도입', bg={'fill': '#0B1121', 'off': True}, tr='fade')
 
 
 SL.append(floor_slide())

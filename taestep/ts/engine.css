@@ -1237,3 +1237,21 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 @media (prefers-reduced-motion: reduce) { .ts-live .ts-slide .ts-el[data-par] { translate: 0 0; transition: none; } .ts-live .ts-slide.is-active .ts-el[data-anim="track"] .tx { animation: none !important; } }
 /* 가벼운 효과(2026-12-27 · 교안의 fxLite): 불빛을 화면과 섞으면(screen) 매 순간 장 전체를 다시 그려 느린 컴퓨터에서 끊긴다 — 그냥 위에 얹는다 */
 .ts-stage.fx-lite .ts-fxl, .ts-stage.fx-lite .ts-fxl > * { mix-blend-mode: normal; }
+/* 실시간 입체 평면도(floor3d · 2026-12-28) — 그리기는 ts/floor3d.js */
+.wg-floor3d .f3-s, .wg-floor3d .f3-c, .wg-floor3d .f3-o { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.wg-floor3d .f3-s { object-fit: cover; }
+.wg-floor3d .f3-c { opacity: 0; }
+.ts-live .wg-floor3d .f3-s { opacity: 0; }
+.wg-floor3d.gl .f3-c { opacity: 1; touch-action: none; }
+.ts-live .wg-floor3d.bad .f3-s { opacity: 1; }
+.ts-live .wg-floor3d { cursor: grab; }
+.ts-live .wg-floor3d.grab { cursor: grabbing; }
+.wg-floor3d .f3-o { pointer-events: none; }
+.wg-floor3d .f3-p { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 14px; height: 66px; padding: 0 24px 0 11px; border-radius: 10px; background: rgba(11, 17, 33, .94); border: 3px solid var(--c); font-size: 34px; line-height: 1; letter-spacing: -.02em; color: #fff; white-space: nowrap; opacity: 0; will-change: transform, opacity; }
+.wg-floor3d .f3-p i { width: 44px; height: 44px; border-radius: 50%; background: var(--c); color: #0B1121; font-style: normal; font-weight: 800; font-size: 29px; display: grid; place-items: center; }
+.wg-floor3d .f3-p b { font-weight: 800; }
+.wg-floor3d .f3-p em { display: none; font-style: normal; font-weight: 700; color: var(--c); }
+.wg-floor3d .f3-p.long em { display: inline; }
+.wg-floor3d .f3-t { position: absolute; right: 60px; top: 60px; display: flex; align-items: center; gap: 14px; padding: 13px 22px; border-radius: 8px; background: rgba(11, 17, 33, .88); color: #F8F8F6; font-size: 26px; font-weight: 600; opacity: 0; transition: opacity .5s; pointer-events: none; }
+.wg-floor3d .f3-t svg { width: 42px; height: 21px; color: #F0863A; }
+.wg-floor3d.tip .f3-t { opacity: 1; }
