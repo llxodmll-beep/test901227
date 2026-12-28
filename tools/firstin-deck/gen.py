@@ -2343,6 +2343,7 @@ for _s in SL:
         S(x, y, lw, hh, OR, lab, 32, '#FFFFFF', shape='round', radius=10, anim='left', dur=.4, **c),
         T(x + lw + 28, y, w - lw - 52, hh, h, e['fs'] + (2 if hh == 84 else 0), '#FFFFFF', 800, lh=1.36, anim='mask', dur=.6, delay=.25, **c)]
     _s['els'][i + 2]['valign'] = 'middle'
+# 옥상 구조대상자가 보이는 판(-g)을 쓴다 — 2026-12-29 사용자 결정(22 · 26쪽 그림에 나오게). 사람 없는 판은 -h · orbit-l · orbit-j · dx-size-c
 # 25쪽 클릭 2 = 화면 전체로 드론 360도 회전(2026-12-26 사용자 요청): A 앞에서 시작해 시계 방향으로 B · C · D 를 돌고 A 로 돌아온다. 방면 글자 · 자막 · 나침반은 영상에 들어 있다
 for _s in SL:
     if _s['id'] != 'sc-sizeup': continue
@@ -2352,7 +2353,7 @@ for _s in SL:
         for _ in range(40): lo, hi = ((lo + hi) / 2, hi) if _op.deg((lo + hi) / 2) < g else (lo, (lo + hi) / 2)
         return round(lo, 3)
     ORBT = [_inv(10 * q) for q in range(37)]
-    _s['els'] += [img('v-orbit-h.jpg', 0, 0, 1920, 1080, vsrc='media/firstin-v-orbit-h.mp4', orbit=ORBT, orbitPack='media/firstin-orbit-l.bin', orbitFine='media/firstin-orbit-j.bin', orbitSmoke='media/firstin-s-orbitend-a.webp', loop=False, step=2, exit=3, anim='zoom', dur=.7), S(60, 56, 660, 78, 'rgba(10,17,38,.92)', '방면 지정 — 드론으로 한 바퀴', 36, '#FFFFFF', radius=10, rd='t', step=2, exit=3, anim='wipe', delay=.5), S(60, 56, 10, 78, OR, shape='rect', radius=0, step=2, exit=3, anim='fade', delay=.5)]
+    _s['els'] += [img('v-orbit-g.jpg', 0, 0, 1920, 1080, vsrc='media/firstin-v-orbit-g.mp4', orbit=ORBT, orbitPack='media/firstin-orbit-g.bin', orbitFine='media/firstin-orbit-i.bin', orbitSmoke='media/firstin-s-orbitend-a.webp', loop=False, step=2, exit=3, anim='zoom', dur=.7), S(60, 56, 660, 78, 'rgba(10,17,38,.92)', '방면 지정 — 드론으로 한 바퀴', 36, '#FFFFFF', radius=10, rd='t', step=2, exit=3, anim='wipe', delay=.5), S(60, 56, 10, 78, OR, shape='rect', radius=0, step=2, exit=3, anim='fade', delay=.5)]
 ids = [s['id'] for s in SL]
 assert len(ids) == len(set(ids)), 'dup slide id'
 # 깨진 뒷모습 조각과 등판 「119」만 있던 상황실 그림을 고친 판으로(2026-12-26 사용자 요청, tools/iso-ref/clean.py · evalback.py) — 판 비율 · 발 자리가 같아 주소만 바꾼다
@@ -2622,7 +2623,7 @@ for _s in deck['slides']:
 for _s in deck['slides']:
     for _e in _s['els']:
         _m = re.search(r'firstin-s-dx-(fire|size|vic)-(?:ia|jba)[.]webp', _e.get('src') or '')
-        if _m and _e['type'] == 'image' and _e['w'] >= 200: _v = _m[1] + ("-c" if _m[1] == "size" else "-b"); _e.update(src='media/firstin-v-dx-%s.jpg' % _v, vsrc='media/firstin-v-dx-%s.mp4' % _v, fit='cover', **({'py': 100} if _m[1] == 'fire' and _e['w'] / _e['h'] > 1.55 else {}))      # fire-b = 2026-12-29 town/winfire3d.py, vic-b · size-b = 얼굴 겹침 없는 반복(town/vicloop.py). 넓은 칸은 창턱이 보이게 아래쪽을 보인다
+        if _m and _e['type'] == 'image' and _e['w'] >= 200: _v = _m[1] + "-b"; _e.update(src='media/firstin-v-dx-%s.jpg' % _v, vsrc='media/firstin-v-dx-%s.mp4' % _v, fit='cover', **({'py': 100} if _m[1] == 'fire' and _e['w'] / _e['h'] > 1.55 else {}))      # fire-b = 2026-12-29 town/winfire3d.py, vic-b · size-b = 얼굴 겹침 없는 반복(town/vicloop.py). 넓은 칸은 창턱이 보이게 아래쪽을 보인다
 # 오른쪽 판 그림에서 사람이 잘리던 두 칸은 보이는 자리를 옮긴다(2026-12-28 37쪽 지적 뒤 같은 문제를 찾아 고침): 39쪽 상황실 요원 머리, 33쪽 구조대상자
 for _s in deck['slides']:
     for _e in _s['els']:

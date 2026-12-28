@@ -15,7 +15,7 @@
  "footer": "실기평가표 해설",
  "folder": "I.C.T.C 교육안",
  "created": "2026-12-24T00:00:00.000Z",
- "modified": "2026-12-28T23:02:40.000Z",
+ "modified": "2026-12-28T23:07:13.000Z",
  "slides": [
   {
    "id": "opening",
@@ -21252,7 +21252,7 @@
      "y": 320,
      "w": 308.0,
      "h": 280.0,
-     "src": "media/firstin-v-dx-size-c.jpg",
+     "src": "media/firstin-v-dx-size-b.jpg",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -21265,7 +21265,7 @@
      "step": 1,
      "exit": 2,
      "rd": 0,
-     "vsrc": "media/firstin-v-dx-size-c.mp4"
+     "vsrc": "media/firstin-v-dx-size-b.mp4"
     },
     {
      "id": "s0999",
@@ -29799,7 +29799,7 @@
      "y": 489.0,
      "w": 388,
      "h": 253,
-     "src": "media/firstin-v-dx-size-c.jpg",
+     "src": "media/firstin-v-dx-size-b.jpg",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -29812,7 +29812,7 @@
      "rd": 0,
      "step": 1,
      "exit": 2,
-     "vsrc": "media/firstin-v-dx-size-c.mp4"
+     "vsrc": "media/firstin-v-dx-size-b.mp4"
     },
     {
      "id": "s1349",
@@ -30411,7 +30411,7 @@
      "y": 0,
      "w": 1920,
      "h": 1080,
-     "src": "media/firstin-v-orbit-h-k.webp",
+     "src": "media/firstin-v-orbit-g-k.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -30419,7 +30419,7 @@
      "mask": "none",
      "radius": 0,
      "anim": "zoom",
-     "vsrc": "media/firstin-v-orbit-h.mp4",
+     "vsrc": "media/firstin-v-orbit-g-k.mp4",
      "orbit": [
       0,
       1.561,
@@ -30459,14 +30459,14 @@
       16.54,
       18.55
      ],
-     "orbitPack": "media/firstin-orbit-l.bin",
-     "orbitFine": "media/firstin-orbit-j.bin",
+     "orbitPack": "media/firstin-orbit-g.bin",
+     "orbitFine": "media/firstin-orbit-i.bin",
      "orbitSmoke": "media/firstin-s-orbitend-a.webp",
      "loop": false,
      "step": 2,
      "exit": 3,
      "dur": 0.7,
-     "alt": "드론이 빌라를 한 바퀴 도는 영상. 주출입구가 있는 A방면에서 시작해 시계 방향으로 B, C, D방면을 지나 A방면으로 돌아오고, 4층 창의 구조대상자 1명을 확대해 보여 준다."
+     "alt": "드론이 빌라를 한 바퀴 도는 영상. 주출입구가 있는 A방면에서 시작해 시계 방향으로 B, C, D방면을 지나 A방면으로 돌아오고, 4층 창의 구조대상자 1명을 확대해 보여 준다. 옥상에도 두 팔을 든 구조대상자 1명이 보인다."
     },
     {
      "id": "s4676",
