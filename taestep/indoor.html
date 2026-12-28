@@ -294,6 +294,16 @@ html.field aside.panel{position:sticky;top:0;align-self:start;max-height:100vh;o
 /* 도구 줄 정리(2026-12-25) — 전체 메뉴 판과 같은 형식: 묶음 제목 · 지금 고른 것 = 흰 바탕. 색 뜻(전 = 파랑 밑줄 · 후 = 주황 밑줄)은 그대로 */
 .htools{align-items:center;gap:8px 6px}
 .hlab,.grp > .lab{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#9A9A9A}
+/* 접고 펼치기(2026-12-28 사용자 요청) — 둘째 줄의 묶음은 접으면 지금 고른 것만 남고, 오른쪽 판의 칸은 제목만 남는다. 현장 기록 모드에서는 접지 않는다. 기기마다 기억 */
+.fd{display:inline-flex;align-items:center;gap:3px;border:0;border-radius:8px;background:none;cursor:pointer;text-align:left}
+.grp > .lab.fd{min-height:34px;padding:0 4px 0 6px;margin:0 0 0 -6px;color:#B4B4B2}.fd:hover{background:rgba(221,221,219,.09)}.fd:focus-visible{outline:2px solid #E2E2E0;outline-offset:-2px}
+.fd svg{width:14px;height:14px;flex:none;fill:none;stroke:#A9A9A5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .16s}.fd[aria-expanded="true"] svg{rotate:90deg}
+html:not(.field) .grp.shut :is(.seg,.floors) button:not([aria-pressed="true"]){display:none}
+@media (max-width:640px){html:not(.field) .bar .grp:has(#segMode){order:1}}
+html.field .grp > .lab.fd{pointer-events:none}html.field .grp > .lab.fd svg{display:none}
+aside.panel h2 .fd{display:flex;width:calc(100% + 16px);margin:-6px -8px;padding:6px 8px;min-height:40px;gap:8px;color:inherit;font:inherit;letter-spacing:inherit}aside.panel h2 .fd small{margin-left:auto}aside.panel h2 .fd svg{order:1;width:16px;height:16px}aside.panel h2 .fd small{order:2}
+@media screen{html:not(.field) .card.shut>:not(h2){display:none!important}html:not(.field) .card.shut h2{margin-bottom:0}}
+@media (pointer:coarse){.grp > .lab.fd{min-height:40px}aside.panel h2 .fd{min-height:44px}}@media (prefers-reduced-motion:reduce){.fd svg{transition:none}}
 .hlab{margin:0 2px 0 14px;white-space:nowrap}.hlab:first-of-type{margin-left:0}
 @media (min-width:901px){.bar{gap:10px 22px}.grp > .lab{margin-right:4px}}
 .seg{border-radius:8px}.floors button{border-radius:8px}
@@ -350,12 +360,12 @@ html.field .hlab{display:none}
 </header>
 
 <div class="bar">
-  <div class="grp"><span class="lab">층</span><div class="floors" id="floorTabs"></div></div>
-  <div class="grp"><span class="lab">화면</span>
+  <div class="grp"><button type="button" class="lab fd" data-fk="층" aria-expanded="true"><span>층</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><div class="floors" id="floorTabs"></div></div>
+  <div class="grp"><button type="button" class="lab fd" data-fk="화면" aria-expanded="true"><span>화면</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
     <div class="seg" id="segView"><button data-v="2d" aria-pressed="true">도면</button><button data-v="3d" aria-pressed="false">3D 층 겹쳐 보기</button></div></div>
-  <div class="grp"><span class="lab">보이기</span>
+  <div class="grp"><button type="button" class="lab fd" data-fk="보이기" aria-expanded="true"><span>보이기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
     <div class="seg" id="segShow"><button data-v="both" aria-pressed="true">전·후 겹쳐</button><button data-v="pre" aria-pressed="false">전(동글 끔)</button><button data-v="post" aria-pressed="false">후(동글 켬)</button></div></div>
-  <div class="grp"><span class="lab">기록</span>
+  <div class="grp"><button type="button" class="lab fd" data-fk="기록" aria-expanded="true"><span>기록</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
     <div class="seg mode" id="segMode"><button data-v="off" aria-pressed="true">보기만</button><button data-v="pre" aria-pressed="false">전(동글 끔) 찍기</button><button data-v="post" aria-pressed="false">후(동글 켬) 찍기</button><button data-v="base" aria-pressed="false">이륙 지점</button></div></div>
   <div class="grp tgrp"><button class="btn" id="bTools" aria-expanded="false" aria-controls="tPop"><span>도면 손질</span><svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
    <div class="tpop" id="tPop" hidden>
@@ -387,20 +397,20 @@ html.field .hlab{display:none}
     <div class="card" id="fSheet"></div>
     <div class="card" id="pointCard" hidden></div>
     <div class="card">
-      <h2>도달 범위 비교 <small>유지된 가장 먼 지점</small></h2>
+      <h2><button type="button" class="fd" data-fk="cmp" aria-expanded="true"><span>도달 범위 비교</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><small>유지된 가장 먼 지점</small></button></h2>
       <div class="cmp" id="cmp"></div>
       <p class="note" style="margin:10px 0 0">거리는 이륙 지점에서 측정 지점까지 직선거리(층 높이 포함)입니다. 실증 계획의 판단 기준: 기존 방식이 끊기는 지점 너머에서 영상·조종이 유지되면 「가능성 있음」.</p>
     </div>
     <div class="card">
-      <h2>이 층 측정 현황 <small id="flName"></small></h2>
+      <h2><button type="button" class="fd" data-fk="now" aria-expanded="true"><span>이 층 측정 현황</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><small id="flName"></small></button></h2>
       <div class="stats" id="stats"></div>
     </div>
     <div class="card">
-      <h2>측정 지점 목록 <small>누르면 선택</small></h2>
+      <h2><button type="button" class="fd" data-fk="list" aria-expanded="true"><span>측정 지점 목록</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><small>누르면 선택</small></button></h2>
       <div class="scroll"><table class="list" id="list"></table></div>
     </div>
     <div class="card noprint">
-      <h2>자료 보관</h2>
+      <h2><button type="button" class="fd" data-fk="keep" aria-expanded="true"><span>자료 보관</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></h2>
       <p class="note" style="margin:0 0 8px">기록은 <b>이 기기의 브라우저에만</b> 저장됩니다(인터넷 저장소로 보내지 않음). 다른 기기로 옮길 때는 [백업 저장] 파일을 쓰세요.</p>
       <div class="row"><button class="btn danger sm" id="bClear">이 기기 자료 모두 지우기</button></div>
     </div>
@@ -821,6 +831,14 @@ $('#pointCard').addEventListener('input', e => {
 });
 
 /* ---------------- 위쪽 단추 ---------------- */
+/* 묶음 접고 펼치기: 휴대폰 · 태블릿 세로에서는 화면 · 보이기를, 1340px 이하 노트북에서는 보이기를 처음에 접는다(도구 줄이 한 줄에 들어가고 도면이 바로 보이게). 접힌 채 남은 칸을 눌러도 펼쳐진다 */
+{ const FK = 'taestep:fold:indoor', get = () => { try { return JSON.parse(localStorage.getItem(FK)) || {}; } catch (e) { return {}; } }, bs = [...document.querySelectorAll('.fd[data-fk]')], box = b => b.closest('.grp,.card');
+  const op = (k, m) => k in m ? !!m[k] : k === 'keep' ? false : !(innerWidth <= 860 && k === '화면') && !(innerWidth <= 1340 && k === '보이기');
+  const paint = () => { const m = get(); bs.forEach(b => { const o = op(b.dataset.fk, m); b.setAttribute('aria-expanded', o); box(b).classList.toggle('shut', !o); }); };
+  const flip = b => { const m = get(), k = b.dataset.fk; m[k] = op(k, m) ? 0 : 1; try { localStorage.setItem(FK, JSON.stringify(m)); } catch (e) { } paint(); };
+  bs.forEach(b => { b.onclick = () => flip(b); });
+  document.querySelector('.bar').addEventListener('click', e => { const g = e.target.closest('.grp.shut'), t = e.target.closest('button'); if (!g || !t || t.classList.contains('fd') || document.documentElement.classList.contains('field')) return; e.stopPropagation(); flip(g.querySelector('.fd')); }, true);
+  addEventListener('resize', paint); paint(); }
 $('#floorTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ui.floor = b.dataset.id; ui.sel = null; renderAll(); });
 $('#segView').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ui.view = b.dataset.v; renderAll(); });
 $('#segShow').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ui.show = b.dataset.v; renderAll(); });
