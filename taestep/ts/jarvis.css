@@ -113,3 +113,12 @@
 @media (max-width: 700px) { .jv-hd b { font-size: 14px; } .jv-dk .dh { width: auto; } .jv-vo { font-size: 14px !important; } .jv-ck span, .jv-sy small, .jv-ai span { font-size: 14px; } .jv-ai span { top: -23px; } .gate.jv .gate-sw button { height: 40px; font-size: 14px; } }
 @media (max-width: 339px) { .jv-dk .dh, .jv-dk a { font-size: 13px; } .jv-hd b { font-size: 13px; } }
 @media (max-height: 520px) and (min-width: 701px) { .jv-dk .dh { width: 66px; flex-basis: 66px; font-size: 14px; } .jv-dk a { font-size: 14px; } .jv-ck span { font-size: 14px; } .jv-hd { top: 3px; } .gate.jv .gate-sw button { height: 40px; font-size: 14px; } }
+/* 첫 인사 아래 「말하기 예시」 접었다 펼치기 · 접힌 「최근에 고친 교안」의 건수(2026-12-28 사용자 요청) */
+.jv-hb { display: none; } .jv-sy.hint .jv-hb { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; margin: 6px 0 0 -7px; padding: 0 10px 0 4px; border: 0; border-radius: 8px; background: none; color: #E2E2DF; font: inherit; font-size: 16px; font-weight: 700; text-shadow: inherit; white-space: nowrap; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+.jv-sy.hint .jv-hb[aria-expanded=false] { background: rgba(18, 19, 20, .72); } .jv-sy.hint .jv-hb:hover { background: #2A2B2D; color: #fff; } .jv-sy.hint .jv-hb:active { background: #565655; } .jv-hb svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: rotate .16s; } .jv-hb[aria-expanded=true] svg { rotate: 90deg; }
+.jv-sy.hint small { margin-top: 0; } .jv-sy.hint.shut small { display: none; } .jv-hp .hh em { display: none; font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; color: #B4B4B0; } .jv-hp.shut .hh em { display: inline; margin-left: 4px; }
+@media (min-width: 1700px) and (min-height: 900px) { .jv-sy.hint .jv-hb { font-size: 20px; min-height: 46px; } .jv-hb svg { width: 20px; height: 20px; } }
+@media (max-width: 700px) { .jv-sy.hint .jv-hb { min-height: 44px; margin-top: 2px; font-size: 15px; letter-spacing: -.02em; } } @media (max-width: 700px) and (max-height: 719px) { .jv-sy.hint .jv-hb { display: none; } }
+@media (min-width: 701px) and (max-height: 520px) { .jv-sy.hint .jv-hb { font-size: 14px; margin-top: 0; } } @media (prefers-reduced-motion: reduce) { .jv-hb svg { transition: none; } }
+.jv-sy.hint .jv-hb.nf, .jv-sy.hint .jv-hb.nf + small { display: none; }
+@media (pointer: coarse) and (min-height: 521px) { .jv-sy.hint .jv-hb { min-height: 44px; } }
