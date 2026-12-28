@@ -412,7 +412,30 @@ def p14(s):
     chap(s, 14, 3, ['사용 원칙', '경보', '점검과 관리'], X=(128, 380, 600))
     note(s, 14, '6 · 10장과 같은 부 표지 틀(chap) — 큰 번호 3 / 4 · 네 토막 진행 줄 · 다룰 내용 세 칸. 문구 · 배경 그대로, 클릭 없음')
 
-FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11, 12: p12, 13: p13, 14: p14}
+def p15(s):
+    # 글 네 덩어리 + 빈 상자 → 사진이 있는 네 칸. 한 번 누를 때마다 사진이 열리고 번호 → 원칙 → 설명 순서로 나온다
+    drop(s, 'r3-15*', 's15-ar', 's15-ah', 's15-l2', 's15-l3')
+    for e in s['els']: e.pop('ao', None)
+    E = {e['id']: e for e in s['els']}; PH, TX = 378, 512
+    H = ['깨끗한 공기가 있는<br>곳에서 착용 · 탈착', '경보가 울리면<br><u>즉시 나온다</u>', '산소를<br>넣지 않는다', '오늘 실습은<br>안전한 장소에서만']
+    D2 = {0: '연기가 보이지 않아도<br>오염 가능성이 있으면 벗지 않습니다', 1: '하던 일을 멈추고<br>안전한 경로로 대피합니다'}
+    ALT = ['공기호흡기 면체를 두 손으로 얼굴에 맞추는 모습.', '연기 찬 어두운 복도에서 공기호흡기를 멘 사람이 벽을 짚고 빛이 드는 쪽으로 가는 모습.', '등지게에 고정된 은색 공기용기.', '밝은 실습장에서 한 사람이 공기호흡기를 멘 짝을 살펴보는 모습.']
+    back = []; tags = []
+    for k in range(4):
+        x, y, st = 128 + (k % 2) * 840, 212 + (k // 2) * 394, k + 1; c = WARN if k == 1 else AMB
+        back += [R(f'r3-15b{k}', x, y, 824, PH, '#212225', step=st, anim='fade', dur=0.35),
+                 dict(id=f'r3-15p{k}', type='image', x=x + 484, y=y, w=340, h=PH, src=f'media/scba-rule-{k + 1}.jpg', fit='cover', mask='none', color=None, alt=ALT[k], step=st, anim='wipe', dur=0.8, delay=0.1),
+                 R(f'r3-15e{k}', x, y, 4, PH, c, step=st, anim='fade', dur=0.35)]
+        E[f's15-n{k}'].update(x=x + 32, y=y + 18, w=120, h=96, html=str(k + 1), fs=96, lh=1, font=NUM, weight=400, color=c, step=st, anim='rise', dur=0.5, delay=0.2, rk=10 * st)
+        E[f's15-h{k}'].update(x=x + 32, y=y + 118, w=446, h=112, html=H[k], fs=42, lh=1.25, color=HEAD, ls=-0.03, step=st, anim='rise', dur=0.55, delay=0.35, rk=10 * st + 1)
+        E[f's15-d{k}'].update(x=x + 32, y=y + 238, w=450, h=76, fs=26, color='#D6D2C9', step=st, anim='rise', dur=0.5, delay=0.55, rk=10 * st + 2, **({'html': D2[k]} if k in D2 else {}))
+        E[f's15-s{k}'].update(x=x + 32, y=y + 328, w=440, h=36, color=SUB, step=st, anim='fade', dur=0.5, delay=0.75, rk=10 * st + 4)
+    for k, i in enumerate(('s15-za', 's15-zb')):               # 사진 아래 자리 이름 — 01 깨끗한 곳 · 02 오염 구역
+        E[i].update(x=612 + k * 840, y=212 + PH - 48, w=340, h=48, fill='rgba(23,24,26,0.86)', color=INK, fs=24, step=k + 1, anim='fade', dur=0.4, delay=0.8, rk=10 * (k + 1) + 3)
+    s['els'][:0] = back
+    note(s, 15, '글 네 덩어리와 빈 상자를 사진이 있는 네 칸으로 — 클릭마다 사진이 열리고 번호 → 원칙 → 설명 순서. 1 면체 착용(중앙소방학교 영상 화면) · 2 연기 찬 복도와 4 실습 장면(설명용 생성 그림) · 3 공기용기(교재 138쪽 그림), 모두 있던 그림을 잘라 새 이름으로 저장. 경보 원칙만 빨강 번호. 02 → 01 화살표는 뺌. 문구 · 근거 · 클릭 4번 그대로')
+
+FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11, 12: p12, 13: p13, 14: p14, 15: p15}
 def main():
     d = json.load(open(V4, encoding='utf-8'))
     for a in sys.argv[1:]:
