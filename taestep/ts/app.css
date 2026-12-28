@@ -1279,6 +1279,15 @@ body.home .hm-gt.here { color: #fff; box-shadow: inset 3px 0 0 #F0863A; }
 @media (min-width: 861px) { body.home .hm-nav > .hm-gt { height: 38px; min-height: 38px; margin-top: 8px; font-size: 15px; } body.home .hm-g > .hm-row { height: 34px; min-height: 34px; flex: none; } }
 @media (max-width: 860px) { body.home .hm-gt { background: rgba(255, 255, 255, .06); } }
 @media (prefers-reduced-motion: reduce) { body.home .hm-gt .cv { transition: none; } }
+/* 왼쪽 메뉴 위계 · 누르는 높이(2026-12-28 사용자 요청) — 묶음 제목은 폴더와 같은 16px 굵게, 폴더는 들여 쓴다 · 폴더 이름이 잘리지 않게 폭을 넓히고 연필은 숫자 자리에 · [폴더 관리]는 늘 아래에 붙어 보인다 */
+body.home .hm-row small { color: #A3A3A0; }
+@media (min-width: 861px) {
+  .hm-side { width: 268px; } body.home .hm-nav > .hm-gt { font-size: 16px; color: #F2F2F0; margin-top: 12px; }
+  body.home .hm-g > .hm-row { padding-left: 16px; } body.home .hm-g > .hm-subs { margin-left: 31px; }
+  body.home .hm-row:hover .hm-ren + small, body.home .hm-row:focus-within .hm-ren + small { display: none; }
+  body.home .hm-nav > .hm-mngb { position: sticky; bottom: 0; z-index: 2; height: 40px; min-height: 40px; background: #131415; border-top: 1px solid rgba(221, 221, 219, .14); border-radius: 0; } body.home .hm-nav > .hm-mngb:hover { background: #242324; }
+}
+@media (pointer: coarse) { body.home .hm-nav > .hm-row, body.home .hm-nav > .hm-gt, body.home .hm-g > .hm-row, body.home .hm-row.hm-sub, body.home #subBar .hm-row { height: 44px; min-height: 44px; } }
 /* 교안 목록 찾기 — 고른 폴더 밖에도 있을 때 알리는 줄 (2026-12-28) */
 body.home #qMore { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 14px; font-size: 14.5px; color: #B0B0B0; } body.home #qMore[hidden] { display: none; } body.home #viewTitle:focus { outline: none; }
 @media (pointer: coarse) { body.home #qMore .btn, body.home .hm-empty .btn { min-height: 40px; } }
