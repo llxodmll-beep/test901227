@@ -704,7 +704,25 @@ def p26(s):
     s['notes'] = n
     note(s, 26, '88분 띄워 두는 화면이라 지금 차례와 남은 시간을 크게 앞에 둠. 차례표는 일곱 칸씩 두 줄, 색은 호박색 하나(파랑 · 진한 주황 뺌). 시계 기능 · 0:00 시작 · 단추 · 문구 · 시간은 그대로')
 
-FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11, 12: p12, 13: p13, 14: p14, 15: p15, 16: p16, 17: p17, 18: p18, 19: p19, 20: p20, 21: p21, 22: p22, 23: p23, 24: p24, 25: p25, 26: p26}
+def p27(s):
+    # 압력계 세 문제: 칸 세 개를 처음부터 깔고, 홀수 클릭에 바늘 · 짝수 클릭에 판단. 압력계는 납작한 모양(숫자가 눈금 바깥)
+    drop(s, 'r3-27*')
+    for e in s['els']: e.pop('ao', None)
+    W = 538; X = (128, 691, 1254); Y = 216; back = []
+    for k, (g, a, t, l, c, h1, h2) in enumerate((('wggA', 's0651', 's0652', 's0652-l', '#AFC98A', '압력 기준 충족', '다른 항목도 확인'), ('wggB', 's0682', 's0683', 's0683-l', AMB, '사용 보류', '충전 또는 교체'), ('wggC', 's0713', 's0714', 's0714-l', WARN, '사용 금지', '담당자에게 알림'))):
+        x = X[k]; st = k * 2 + 1
+        back.append(R(f'r3-27b{k}', x, Y, W, 484, '#212225', anim='fade', delay=0.1 + k * 0.08))
+        el(s, g).update(x=x + (W - 440) // 2, y=Y + 26, w=440, h=440, look='flat', anim='fade')
+        el(s, a).update(x=x + 28, y=Y + 20, w=70, h=84, fs=80, lh=1.05, font=NUM, weight=400, color=HEAD, align='left', anim='rise', dur=0.45, rk=k * 2 + 1)
+        el(s, l).update(x=x, y=Y + 488, w=W, h=132, fill='#2D2D30', anim='wipe', dur=0.45, delay=0)
+        s['els'].append(R(f'r3-27e{k}', x, Y + 488, 6, 132, c, step=st + 1, anim='fade', dur=0.35))
+        r = el(s, t); s['els'].remove(r); s['els'].append(r)
+        r.update(x=x + 32, y=Y + 502, w=W - 50, h=106, html=f'{h1}<br><span style="font-size:32px;font-weight:600;color:#D6D2C9">{h2}</span>', fs=44, lh=1.2, weight=800, color=c, align='left', anim='rise', dur=0.45, delay=0.2, rk=k * 2 + 2)
+    el(s, 'q3key').update(x=128, y=864, w=1664, h=48, fs=30, lh=1.5, color='#D6D2C9', anim='fade')
+    s['els'][:0] = back
+    note(s, 27, '압력계를 납작한 모양으로 바꿈 — 숫자를 눈금 바깥에 두어 바늘이 가리지 않음(전에는 B · C 에서 바늘이 150 · 50 을 덮었음). 세 칸은 처음부터 깔리고, 판단은 압력계 아래 칸에 크게. 눈금 범위 · 값 · 문구 · 클릭 6번 그대로')
+
+FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11, 12: p12, 13: p13, 14: p14, 15: p15, 16: p16, 17: p17, 18: p18, 19: p19, 20: p20, 21: p21, 22: p22, 23: p23, 24: p24, 25: p25, 26: p26, 27: p27}
 def main():
     d = json.load(open(V4, encoding='utf-8'))
     for a in sys.argv[1:]:
