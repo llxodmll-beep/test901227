@@ -722,7 +722,33 @@ def p27(s):
     s['els'][:0] = back
     note(s, 27, '압력계를 납작한 모양으로 바꿈 — 숫자를 눈금 바깥에 두어 바늘이 가리지 않음(전에는 B · C 에서 바늘이 150 · 50 을 덮었음). 세 칸은 처음부터 깔리고, 판단은 압력계 아래 칸에 크게. 눈금 범위 · 값 · 문구 · 클릭 6번 그대로')
 
-FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11, 12: p12, 13: p13, 14: p14, 15: p15, 16: p16, 17: p17, 18: p18, 19: p19, 20: p20, 21: p21, 22: p22, 23: p23, 24: p24, 25: p25, 26: p26, 27: p27}
+def p28(s):
+    # 한 문제씩 크게(위) → 정답이 떨어지면 아래 다섯 칸에 쌓임. 홀수 클릭 문제 · 짝수 클릭 정답 그대로
+    drop(s, 'r3-28*', 's28-gr')
+    for e in s['els']: e.pop('ao', None)
+    Q = [('s0721', 's0722', 's0723'), ('s0726', 's0727', 's0728'), ('s0731', 's0732', 's0733'), ('s0736', 's0737', 's0738'), ('s0741', 's0742', 's0743')]
+    Y = 216; H = 420; TY = 656; TH = 244; W = 320
+    back = [R('r3-28b', 128, Y, 1664, H, '#212225', anim='fade', delay=0.1)]; top = []
+    for k, (q, o, a) in enumerate(Q):
+        st = k * 2 + 1; x = 128 + k * (W + 16); out = dict(exit=st + 2, exitAnim='fade') if k < 4 else {}
+        el(s, f's28-p{k}').update(x=x, y=TY, w=W, h=TH, fill='#212225', html='', anim='fade', delay=0.15 + k * 0.06); el(s, f's28-p{k}').pop('step', None)
+        b = el(s, f's28-p{k}'); s['els'].remove(b); back.append(b)   # 칸이 글 뒤로 가게
+        e = el(s, q); ox = el(s, o); ex = el(s, a); c = ox['color']
+        top += [dict(T(f'r3-28n{k}', 168, Y + 34, 130, 200, str(k + 1), 190, '#8B877F', 400, lh=1, font=NUM, step=st, anim='rise', dur=0.45, rd=0), **out),
+                dict(T(f'r3-28q{k}', 318, Y + 34, 1010, 230, e['html'].replace('면체를 벗', '면체를<br>벗').replace('산소를 넣', '산소를<br>넣').replace('일을 마', '일을<br>마').replace('하는 곳', '하는<br>곳').replace('교육은 연', '교육은<br>연'), 84, HEAD, 800, lh=1.28, step=st, anim='rise', dur=0.5, delay=0.1, rdx=st + 1, rk=90), **out),
+                dict(R(f'r3-28x{k}', 1372, Y, 420, H, '#2D2D30', step=st + 1, anim='wipe', dur=0.4), **out),
+                dict(T(f'r3-28o{k}', 1372, Y + 30, 420, 360, ox['html'], 300, c, 800, lh=1.2, align='center', step=st + 1, anim='zoom', dur=0.45, delay=0.15, rd=0), **out),
+                R(f'r3-28e{k}', x, TY, W, 4, AMB, step=st, anim='wipe', dur=0.45, **out)]
+        h = ex['html']
+        if '<span' not in h: b1, b2 = h.split('<br>'); h = f'{b1}<br><span style="font-size:28px;font-weight:500;color:#B9B4AA">{b2}</span>'
+        ex.update(x=318, y=Y + 278, w=1030, h=116, html=h, fs=38, lh=1.4, weight=700, color='#D6D2C9', anim='rise', dur=0.45, delay=0.35, rk=91, **out)
+        back_n = T(f'r3-28m{k}', x + 20, TY + 22, 80, 56, str(k + 1), 48, '#8B877F', 400, lh=1.1, font=NUM, anim='fade', delay=0.2 + k * 0.06, rd=0); top.append(back_n)
+        ox.update(x=x + W - 92, y=TY + 16, w=72, h=68, fs=56, lh=1.2, align='right', anim='drop', dur=0.4, delay=0.6, rk=k * 2 + 2)
+        e.update(x=x + 20, y=TY + 98, w=W - 36, h=130, fs=28, lh=1.42, weight=600, color='#D6D2C9', valign='top', anim='fade', dur=0.4, delay=0.6, step=st + 1, rk=k * 2 + 1)
+    s['els'][:0] = back; s['els'] += top
+    note(s, 28, '다섯 문제를 한꺼번에 늘어놓던 것을 한 문제씩 크게 띄우고, 정답이 나오면 아래 다섯 칸에 O · X 로 쌓이게 바꿈. 풀이와 근거는 그 문제를 풀 때 위 큰 칸에 나오고 다음 문제로 넘어가면 사라짐(다시 보려면 이전). 문구 · 근거 · 정답 · 클릭 10번 그대로')
+
+FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11, 12: p12, 13: p13, 14: p14, 15: p15, 16: p16, 17: p17, 18: p18, 19: p19, 20: p20, 21: p21, 22: p22, 23: p23, 24: p24, 25: p25, 26: p26, 27: p27, 28: p28}
 def main():
     d = json.load(open(V4, encoding='utf-8'))
     for a in sys.argv[1:]:
