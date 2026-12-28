@@ -320,7 +320,49 @@ def p10(s):
     chap(s, 10, 2, ['구성', '성능', '몇 분 쓸 수 있나'], X=(128, 340, 552))   # 면체(x 905~)에 닿지 않게 좁힘
     note(s, 10, '6장과 같은 부 표지 틀(chap) — 큰 번호 2 · 네 토막 진행 줄 · 부제를 다룰 내용 세 칸으로. 문구 · 배경 영상 그대로')
 
-FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10}
+def p11(s):
+    # 제목 옆 네 칸(4 · 3 · 2 · 1 = 10)이 클릭마다 켜지고, 이름표 → 밑줄 → 이끎선 → 점 순서로 부품을 짚는다. 사진 · 번호 · 짚는 자리는 교재 그대로
+    drop(s, 'r3-11*', 's0219')
+    for e in s['els']: e.pop('ao', None)
+    E = {e['id']: e for e in s['els']}
+    C = ['#8CC4DE', '#D9A066', '#D98C8C', '#AFC98A']; NAME = ['면체 계통', '용기 계통', '압력 · 경보', '등지게']; CNT = [4, 3, 2, 1]
+    E['s0220'].update(y=48, h=40, rk=90)
+    tiles = []
+    for g in range(4):
+        x = 872 + g * 232; st = g + 1
+        tiles += [R(f'r3-11b{g}', x, 116, 224, 104, '#212225', anim='fade', dur=0.4),
+                     R(f'r3-11u{g}', x, 116, 224, 4, C[g], step=st, dur=0.5),
+                     T(f'r3-11n{g}', x + 18, 126, 60, 92, str(CNT[g]), 84, C[g], 400, font=NUM, lh=1.1, step=st, anim='rise', dur=0.5, delay=0.1, rd=0),
+                     T(f'r3-11g{g}', x + 72, 147, 150, 48, NAME[g], 28, HEAD, 700, ls=-0.02, anim='fade', dur=0.4, rk=10 + 20 * g)]
+    s['els'][:0] = tiles                                       # 맨 앞 — 차례 늦춤 없이 제목과 함께 나온다
+    # (이름표, 밑줄, 설명, 그림자 선, 선, 고리, 점) — 묶음별, 부품 하나씩 차례로
+    P = [[(8, 9, 10, 11, 12, 13, 14), (15, 16, 17, 18, 19, 20, 21), (1, 2, 3, 4, 5, 6, 7), (22, 23, 24)],
+         [(25, 26, 27, 28, 29, 30, 31), (39, 40, 41, 42, 43, 44, 45), (32, 33, 34, 35, 36, 37, 38)],
+         [(53, 54, 55, 56, 57, 58, 59), (46, 47, 48, 49, 50, 51, 52)], [(60, 61, 62, 63, 64, 65, 66)]]
+    if E['pk01']['x'] == 398:                                  # 왼쪽 · 오른쪽 여백을 다른 장과 같은 128 · 1792 로(한 번만)
+        for i in ('pk-stby', 'pk01', 'pk02', 'pk03', 'pk04', 'pk05', 'pk06', 'pk07'): E[i]['x'] = round(E[i]['x'] + 18, 1)
+        for i in ('pk08', 'pk10', 'pk15', 'pk17'): E[i]['x'] = 128
+        for i in ('pk09', 'pk16'): E[i].update(x=128, w=342)
+        for i in ('pk26', 'pk47', 'pk54', 'pk61'): E[i]['w'] = 342
+        E['pk23']['w'] = 200
+    import re as _re
+    for g, parts in enumerate(P):
+        for n, q in enumerate(parts):
+            t = 0.15 + 0.32 * n; e = [E[f'pk{i:02d}'] for i in q]; at = lambda d: round(t + d, 2)
+            m = _re.search('[①②③④⑤⑥⑦⑧⑨⑩]', e[0]['html']).group(0)
+            nm = _re.sub('<[^>]+>', '', e[0]['html']).replace(m, '').strip()
+            e[0].update(html=f'<span style="color:{C[g]}">{m}</span> {nm}', fs=32, weight=800, color=HEAD, ls=-0.02, anim='rise', dur=0.5, delay=at(0), rk=11 + 20 * g + 2 * n)
+            e[1].update(h=2, fill=C[g], op=1, anim='wipe', dur=0.35, delay=at(0.1))
+            e[2].update(fs=26, color=INK, anim='rise', dur=0.5, delay=at(0.15), rk=12 + 20 * g + 2 * n)
+            if len(e) > 3:
+                e[3].update(anim='wipe', dur=0.35, delay=at(0.4)); e[4].update(fill=C[g], h=3, anim='wipe', dur=0.35, delay=at(0.4))
+                e[5].update(anim='pop', dur=0.45, delay=at(0.7)); e[6].update(fill=C[g], anim='pop', dur=0.45, delay=at(0.7))
+    E['pk-stby'].update(anim='fade', dur=0.5, delay=0.75, stroke=C[0]); E['pk-aux'].update(anim='fade', dur=0.5, delay=1.1)
+    E['pk27'].update(html=f'고압 공기 충전 용기 — <span style="color:{HEAD};font-weight:800">산소 아님</span>')
+    E['pk48'].update(html=f'교재 예시 약 <span style="color:{HEAD};font-weight:800">55 bar</span>')
+    note(s, 11, '네 덩어리의 색 점을 숫자 네 칸(4 · 3 · 2 · 1 = 부품 열 개)으로 바꿔 클릭마다 켜지게 함 — "넷, 셋, 둘, 하나, 합쳐서 열 개"로 짚어 주면 좋음. 이름표 → 선 → 점 순서로 부품을 차례로 짚음. 면체 계통 선이 회색이던 것을 하늘색으로 바로잡음. 부품 사진 · 번호 · 짚는 자리 · 설명 · 55 bar · 클릭 4번 그대로')
+
+FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11}
 def main():
     d = json.load(open(V4, encoding='utf-8'))
     for a in sys.argv[1:]:
