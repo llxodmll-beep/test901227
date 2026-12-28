@@ -197,6 +197,17 @@ input.t{min-height:42px;padding:0 12px;border-radius:8px;border:1px solid var(--
 .facts{counter-reset:fact}.facts div{counter-increment:fact;position:relative;padding-left:54px}
 .facts div::before{content:counter(fact);position:absolute;left:16px;top:14px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid rgba(221,221,219,.34);font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;color:#C2C2C2}
 @media (max-width:560px){.chips::before{flex:none!important;width:auto!important;white-space:nowrap!important}}
+/* 묶음 줄 위계 · 글자 크기(2026-12-28 사용자 요청, 교안 목록 · 드론 · 문서 · 센터 · 지도 · 전송 · 자료실과 같은 기준) — 묶음 제목 16 굵게 밝게 > 칸 16 옅게, 고른 칸 = 흰 바탕 + 주황 막대. 누르는 높이는 마우스 40 · 손가락 44 */
+.fd,.chip,.btn,.lnk,.seg button,.card .open,.card .acts button{-webkit-tap-highlight-color:transparent}
+.search{min-width:0}select.sel{min-width:0;max-width:100%}
+html body #chips .fd{font-size:16px;color:#F2F2F0}html body .chip,html body .seg button{font-size:16px;font-weight:500;color:#C4C4C1}
+html body .chip .n{font-size:14px;opacity:1;color:#B0B0B0}html body .gh .fd .n{font-size:14px}
+html body .chip[aria-pressed=true],html body .seg button[aria-pressed=true]{color:#121314;font-weight:700;box-shadow:inset 0 -4px 0 #F0863A}html body .chip[aria-pressed=true] .n{color:#4A4A48}
+html body .btn,html body .lnk{font-size:16px}html body .btn.sm{min-height:40px;font-size:15px}html body .card .acts button{font-size:15px}
+@media (pointer:coarse){html body .chip,html body .btn.sm,html body .card .acts button{min-height:44px}}
+/* 휴대전화: 고르는 칸을 두 칸 폭에 맞춰 세 줄로(전에는 너비가 제각각인 네다섯 줄) */
+@media (max-width:560px){.bar{display:grid;grid-template-columns:minmax(0,1fr) auto}.bar .search,.bar .seg,.bar #env{grid-column:1/-1}.bar .seg{display:flex}.bar .seg button{flex:1 1 auto;padding:0 8px}.bar #env{order:1}.hero .btn{width:100%}.hero .sp{display:none}}
+@media (max-width:700px),(max-height:480px){header.top{position:static}}
 </style>
 <script src="ts/access.js"></script>
 <script src="ts/menu.js" data-cur="skin"></script><script src="ts/holo.js" defer></script>
