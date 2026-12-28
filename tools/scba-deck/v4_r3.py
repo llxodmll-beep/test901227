@@ -545,7 +545,36 @@ def p20(s):
     s['els'][:0] = back
     note(s, 20, '레인 장면(scbalanes)은 색 · 움직임 그대로 두고 1.16배로 키움 · 둘레 글을 칸으로(강사 = 장면 속 초록 점과 같은 색, 착용자 주황 · 확인자 파랑) · 「대기선」을 점선과 같은 색으로. 문구 · 클릭 5번 그대로')
 
-FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11, 12: p12, 13: p13, 14: p14, 15: p15, 16: p16, 17: p17, 18: p18, 19: p19, 20: p20}
+def p21(s):
+    # 순번이 바뀌는 장면(pairrelay)은 그대로. 오가는 말은 화살표 위에 얹고, 아래 세 칸 · 복창 예시는 주고받는 대화 칸으로
+    drop(s, 'r3-21*', 's0465-l', 'pr-Ap-l', 'pr-Bp-l', 'pr-sw-l', 's0491-l')
+    for e in s['els']: e.pop('ao', None)
+    O, B = '#E8590C', '#4A9BFF'; back = []; front = []
+    el(s, 'pr-At').update(x=414, y=342, h=70, fs=48, weight=800, color=HEAD, anim='rise', dur=0.5, delay=0.2)
+    el(s, 'pr-As').update(x=414, y=424, anim='rise', dur=0.5, delay=0.3)
+    el(s, 'pr-Bt').update(x=960, y=342, h=70, fs=48, weight=800, color=HEAD, anim='rise', dur=0.5, delay=0.2)
+    el(s, 'pr-Bs').update(y=424, anim='rise', dur=0.5, delay=0.3)
+    # 오가는 말: 파랑은 오른쪽(확인자)에서 왼쪽으로, 주황은 왼쪽(착용자)에서 오른쪽으로 그어짐
+    a = el(s, 'pr-arB'); a.pop('rev', None); a.update(y=593, sw=6, rot=180, anim='wipe', dur=0.7, delay=0)
+    el(s, 'pr-arA').update(y=613, sw=6, anim='wipe', dur=0.7, delay=0.7)
+    for k, (t, y, dl) in enumerate((('pr-r1', 530, 0.35), ('pr-r2', 612, 1.05))):
+        front.append(R(f'r3-21k{k}', 640, y, 640, 64, '#212225', step=3, anim='fade', dur=0.35, delay=dl))
+        e = el(s, t); s['els'].remove(e); e.update(x=640, y=y + 7, w=640, h=50, fs=34, lh=1.47, color=HEAD, weight=600, anim='fade', dur=0.4, delay=round(dl + 0.1, 2)); front.append(e)
+    for i, t, x, c, st in (('a', 'pr-Ap', 128, O, 1), ('m', 'pr-sw', 688, AMB, 4), ('b', 'pr-Bp', 1248, B, 2)):
+        back += [R(f'r3-21{i}', x, 704, 544, 96, '#212225', step=st, anim='wipe', dur=0.45, delay=0.3), R(f'r3-21{i}e', x, 704, 4, 96, c, step=st, anim='fade', dur=0.35, delay=0.3)]
+        el(s, t).update(x=x + 32, y=727, w=500, h=50, fs=34, lh=1.47, color=HEAD, anim='rise', dur=0.5, delay=0.5)
+    # 복창 예시
+    el(s, 's0491').update(x=128, y=850, w=176, h=48, html='복창 예시', fs=32, lh=1.45, weight=700, color=SUB, anim='rise', dur=0.4, delay=0)
+    for k, (w, q, c) in enumerate((('확인자', '“압력은요?”', B), ('착용자', '“280 bar입니다.”', O), ('확인자', '“계기와 일치합니다.”', B))):
+        x = 310 + k * 500; dl = round(0.2 + 0.7 * k, 2)
+        back += [R(f'r3-21q{k}', x, 824, 482, 104, '#212225', step=5, anim='fade', dur=0.35, delay=dl), R(f'r3-21q{k}e', x, 824, 4, 104, c, step=5, anim='fade', dur=0.35, delay=dl)]
+        front += [T(f'r3-21w{k}', x + 28, 834, 300, 36, w, 24, '#8FC1FF' if c == B else '#FF9A5C', 700, lh=1.4, step=5, anim='rise', dur=0.4, delay=round(dl + 0.1, 2)),
+                  T(f'r3-21s{k}', x + 28, 868, 444, 52, q, 35, HEAD, 700, lh=1.4, step=5, anim='rise', dur=0.45, delay=round(dl + 0.18, 2))]
+    s['els'][:0] = back; s['els'] += front
+    for k, i in enumerate(('pr-At', 'pr-As', 'pr-Ap', 'pr-Bt', 'pr-Bs', 'pr-Bp', 'pr-r1', 'pr-r2', 'pr-sw', 's0491', 'r3-21w0', 'r3-21s0', 'r3-21w1', 'r3-21s1', 'r3-21w2', 'r3-21s2'), 1): el(s, i)['rk'] = k
+    note(s, 21, '순번이 바뀌는 장면(pairrelay)은 색 · 움직임 그대로 · 오가는 말을 화살표 위에 얹고 확인자 → 착용자 → 확인자 방향대로 그어지게 · 아래 세 칸과 복창 예시(대화 세 칸, 차례로 나옴)에 역할 색(착용자 주황 · 확인자 파랑). 문구 · 클릭 5번 그대로(예시 사이 화살표 → 는 순서대로 나오는 칸으로 대신)')
+
+FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11, 12: p12, 13: p13, 14: p14, 15: p15, 16: p16, 17: p17, 18: p18, 19: p19, 20: p20, 21: p21}
 def main():
     d = json.load(open(V4, encoding='utf-8'))
     for a in sys.argv[1:]:
