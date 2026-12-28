@@ -264,6 +264,13 @@
   const tick = () => { const now = Date.now(); if (cur >= 0 && t0 && !ended) TM[cur] += Math.min(now - t0, 36e5); t0 = document.hidden ? 0 : now; };
   document.addEventListener('visibilitychange', tick);
   const tell = () => { RD.paint(); if (ch) ch.postMessage({ type: 'state', cur, step }); };
+  const vidEnd = v => { const go = () => { try { v.pause(); if (isFinite(v.duration)) v.currentTime = Math.max(0, v.duration - .04); } catch (e) { } }; if (v.readyState >= 1) go(); else v.addEventListener('loadedmetadata', go, { once: true }); };
+  /* 한 단계 되돌릴 때의 영상: 그 클릭에 나온 영상은 멈추고(보이지 않는데 소리만 남지 않게), 그 클릭에 멈췄던 영상은 이어 튼다 */
+  function stepBack(el, was) {
+    el.querySelectorAll(`.ts-el[data-step="${was}"] video`).forEach(v => { if (!v.loop) v.pause(); });
+    el.querySelectorAll('.ts-embed').forEach(box => { const e = elOf(+el.dataset.index, box.closest('.ts-el').dataset.el), v = box.querySelector('video'); if (!e || !v) return;
+      if (+e.playStep === was) { v.pause(); try { v.currentTime = 0; } catch (x) { } } else if (+e.pauseStep === was && (e.autoplay || (+e.playStep > 0 && +e.playStep < was)) && !v.ended && !stage.classList.contains('no-motion')) sndGuard(box, v); });
+  }
   /* 장 넘김: 앞으로 갈 때는 들어오는 장의 효과, 뒤로 갈 때는 방금 있던 장의 효과를 거꾸로 */
   function show(n, fromBack) {
     if (ended) endClose();
@@ -279,11 +286,14 @@
     TS.morphClear(el); const mo = tr === 'morph' && old ? TS.morph(old, el) : null; // 같은 요소의 자리를 재 둔다 (장을 바꾸기 전에)
     el.classList.toggle('morphing', !!mo); void el.offsetWidth; el.classList.add('is-active'); if (mo) mo.run(0, late);
     VW.enter(n);
-    el.querySelectorAll('.ts-bg video, video.ts-vid').forEach(v => { STILL.wait(v); try { v.currentTime = 0; const pl = v.play(); if (pl && pl.catch) pl.catch(() => { }); } catch (e) { } });
+    el.querySelectorAll('.ts-bg video, video.ts-vid').forEach(v => { const st = v.closest('.ts-el[data-step]');
+      if (st && !v.loop) { if (fromBack && st.classList.contains('on')) return vidEnd(v); if (!st.classList.contains('on')) { v.pause(); try { v.currentTime = 0; } catch (e) { } return; } } /* 클릭으로 나오는 한 번짜리 영상: 아직 안 나온 것은 틀지 않고, 뒤로 들어온 장에서는 끝 장면으로 */
+      STILL.wait(v); try { v.currentTime = 0; const pl = v.play(); if (pl && pl.catch) pl.catch(() => { }); } catch (e) { } });
     onceWarm(el); if (!fromBack) oncePlay(el, '.ts-el.in');
-    embeds(old, false); embeds(el, true);
+    embeds(old, false); embeds(el, true); if (fromBack) { stepPause(el, step); TS.countUp(el); } /* 뒤로 들어온 장은 다 나온 모습 그대로 — 숫자가 0 으로 돌아갔다 다시 세지 않게 바로 */
     armAuto(n, el);
-    setTimeout(() => { if (cur === n) TS.countUp(fromBack ? el : { querySelectorAll: q2 => [...el.querySelectorAll(q2)].filter(x => !x.closest('[data-step]')) }); }, 450);
+    if (!fromBack) TS.countPrime(el);
+    if (!fromBack) setTimeout(() => { if (cur === n) TS.countUp({ querySelectorAll: q2 => [...el.querySelectorAll(q2)].filter(x => !x.closest('[data-step]')) }); }, 450);
     $('pgNow').textContent = NO(n); $('notesText').textContent = S[n].notes || '(노트 없음)';
     try { history.replaceState(null, '', '#' + (n + 1)); } catch (e) { }
     if (EMBED) parent.postMessage({ type: 'taestep-play-slide', slide: n + 1 }, location.origin);
@@ -346,7 +356,7 @@
   function onceWarm(el) { onceImgs(el, '.ts-el').forEach(im => onceLoad(im._o)); }
   function oncePlay(el, sel) { if (stage.classList.contains('no-motion')) return; const L = onceImgs(el, sel); if (!L.length) return; const at = cur;
     Promise.all(L.map(im => onceLoad(im._o))).then(B => { if (cur !== at) return; L.forEach((im, i) => { if (!B[i]) return; const u = URL.createObjectURL(B[i]), old = im._u; im._u = u; im.src = u; if (old) setTimeout(() => URL.revokeObjectURL(old), 1500); }); }); }
-  function prev() { if (ended) return endClose(); const c = TS.live(els[cur]); const was = c.step; if (c.prev()) { oncePlay(els[cur], `[data-exit="${was}"]`); step = c.step; tell(); clearTimeout(stepT); } else if (OF(cur) >= 0) { show(OF(cur), true); prev(); /* 고르는 자리로 */ } else { const n = seek(cur, -1); if (n >= 0) show(n, true); } }
+  function prev() { if (ended) return endClose(); const c = TS.live(els[cur]); const was = c.step; if (c.prev()) { stepBack(els[cur], was); oncePlay(els[cur], `[data-exit="${was}"]`); step = c.step; tell(); clearTimeout(stepT); } else if (OF(cur) >= 0) { show(OF(cur), true); prev(); /* 고르는 자리로 */ } else { const n = seek(cur, -1); if (n >= 0) show(n, true); } }
   $('pgAll').textContent = NT;
   { const nv = [...els[at0].querySelectorAll('.ts-bg video:not([poster])')].map(v => v.readyState >= 2 ? 0 : new Promise(r => { v.preload = 'auto'; v.addEventListener('loadeddata', r, { once: true }); v.addEventListener('error', r, { once: true }); })); /* 대표 그림이 없는 배경 영상은 첫 화면이 나올 때까지 */
     await Promise.all([TS.settled(els[at0], 3500), Promise.race([Promise.all(nv), new Promise(r => setTimeout(r, 3500))])]); }

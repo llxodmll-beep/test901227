@@ -1294,7 +1294,7 @@ const TS = (() => {
     if (x.dataset.sfxDur) { const end = Date.now() + 12500, iv = setInterval(() => { if (Date.now() > end) return clearInterval(iv); if (!x.isConnected || (sl && !sl.classList.contains('is-active'))) { clearInterval(iv); sfxStop(); } }, 120); } }, w); }
   /* 숫자 굴리기(count "odo", 2026-12-19): 기계식 계수기처럼 자리마다 숫자 띠가 위로 굴러 제 숫자에 멈춘다.
      왼쪽 자리는 한 바퀴, 오른쪽으로 갈수록 한 바퀴씩 더 돌고 조금씩 늦게 멈춘다. 쉼표 · 소수점은 그대로 둔다. */
-  function odometer(n, raw, wait) {
+  function odometer(n, raw, wait, ok) {
     const cols = [...raw]; const digits = cols.filter(c => /\d/.test(c)).length; let j = 0;
     n.textContent = ''; n.classList.add('odo');
     const strips = [];
@@ -1308,9 +1308,12 @@ const TS = (() => {
       col.append(ghost, st); n.appendChild(col);
       st.style.setProperty('--odo-to', steps); st.style.setProperty('--odo-i', j); strips.push(st); j++;
     });
-    n.style.setProperty('--odo-n', digits);
-    setTimeout(() => requestAnimationFrame(() => strips.forEach(st => st.classList.add('go'))), wait + 120);
+    n.style.setProperty('--odo-n', digits); if (wait < 0) return strips.forEach(st => st.classList.add('go', 'still'));
+    if (wait === Infinity) return;
+    setTimeout(() => requestAnimationFrame(() => { if (!ok || ok()) strips.forEach(st => st.classList.add('go')); }), wait + 120);
   }
+  /* 장이 열리는 순간: 저절로 세는 숫자를 0 에 맞춰 둔다 — 세기 전에 끝 숫자가 잠깐 비치지 않게 (2026-12-28) */
+  function countPrime(el) { if (el.closest('.no-motion')) return; el.querySelectorAll('.ts-el.in [data-count]').forEach(n => { if (n.closest('[data-step]')) return; if (!n._raw) { const t = n.textContent.trim(); n._raw = /^[\d,]+(\.\d+)?$/.test(t) ? t : n.dataset.count; } if (!isFinite(parseFloat(n._raw.replace(/,/g, '')))) return; if (n.closest('.ts-el').dataset.cnt === 'odo') odometer(n, n._raw, Infinity); else n.textContent = (0).toFixed((n._raw.split('.')[1] || '').length); }); }
   function countUp(root) {
     const back = !!(root.classList && root.classList.contains('ts-slide')); /* 뒤로 넘어와 다 보인 채 열린 장: 경로는 끝점, 소리 없음 */
     [...(root.matches && root.matches('.ts-el[data-path]') ? [root] : []), ...root.querySelectorAll('.ts-el[data-path]')].forEach(x => { if (back) x.classList.add('quick'); pathRun(x); });
@@ -1319,14 +1322,14 @@ const TS = (() => {
     root.querySelectorAll('[data-count]').forEach(n => {
       /* 끝 숫자는 화면에 적힌 숫자(편집기에서 숫자만 고친 경우에도 맞게) — 없으면 표시값 */
       if (!n._raw) { const shown = n.textContent.trim(); n._raw = /^[\d,]+(\.\d+)?$/.test(shown) ? shown : n.dataset.count; } const raw = n._raw; const dec = (raw.split('.')[1] || '').length; const comma = raw.includes(','); const to = parseFloat(raw.replace(/,/g, ''));
-      if (!isFinite(to) || n._done) return; n._done = true;
+      if (!isFinite(to) || n._done) return; n._done = true; const run = (n._run = (n._run || 0) + 1); /* 되돌렸다 다시 셀 때 앞서 세던 것이 끼어들지 않게 */
       const fmt = v => { const t = v.toFixed(dec); return comma ? t.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : t; };
       /* 요소의 등장 지연(--delay)만큼 기다렸다가 센다 — 늦게 나오는 숫자가 다 센 뒤에 보이지 않게. 빠르게 넘긴 단계는 바로 끝 숫자 */
-      const host = n.closest && n.closest('.ts-el'); if (host && host.classList.contains('quick')) { n.textContent = raw; return; }
+      const host = n.closest && n.closest('.ts-el'); if (back || (host && host.classList.contains('quick'))) { if (host && host.dataset.cnt === 'odo') odometer(n, raw, -1); else n.textContent = raw; return; } /* 굴러 멈춘 모양과 같은 자리에 — 뒤로 갈 때 숫자가 위아래로 튀지 않게 */
       const wait = host ? (parseFloat(host.style.getPropertyValue('--delay')) || 0) * 1000 : 0;
-      if (host && host.dataset.cnt === 'odo') { odometer(n, raw, wait); return; } const dur = to > 0 && to <= 12 && !dec ? 900 + to * 60 : 1300;
+      if (host && host.dataset.cnt === 'odo') { odometer(n, raw, wait, () => n._run === run); return; } const dur = to > 0 && to <= 12 && !dec ? 900 + to * 60 : 1300;
       n.textContent = fmt(0); let t0 = 0;
-      const tick = t => { if (!t0) t0 = t; const p = Math.min(1, (t - t0) / dur); n.textContent = fmt(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); else n.textContent = raw; };
+      const tick = t => { if (n._run !== run) return; if (!t0) t0 = t; const p = Math.min(1, (t - t0) / dur); n.textContent = fmt(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); else n.textContent = raw; };
       setTimeout(() => requestAnimationFrame(tick), wait + 150);
     });
   }
@@ -1344,12 +1347,16 @@ const TS = (() => {
     el.addEventListener('animationend', ev => { const x = ev.target; if (!x.classList || !x.classList.contains('ts-el') || ev.target !== x) return;
       if (/^(a-|ts-rise|ts-pop)/.test(ev.animationName)) { x.classList.add('done'); if (x.dataset.emph && !x.dataset.emphAt) x.classList.add('em'); } else if (/^e-/.test(ev.animationName)) x.classList.remove('em'); });
     const keep = x => KEEP[x.dataset.emph] && !x.dataset.emphAt; /* 형광펜 · 밑줄: 빠르게 지나가거나 움직임을 끈 화면에서도 칠해진 채로 */
-    const apply = (n, quick) => { q(`[data-step="${n}"]`).forEach(x => { x.classList.add('on'); if (quick || still()) { x.classList.add('quick', 'done'); if (keep(x)) x.classList.add('em'); } countUp(x); });
+    /* 뒤로(이전): 나왔던 것이 뚝 사라지지 않고 짧게 흐려진다. 다시 앞으로 가면 바로 걷어 내고 등장 효과를 처음부터 (2026-12-28) */
+    const fx = (x, a, b) => { if (x._ua) { x._ua.cancel(); x._ua = null; } if (still() || !x.animate || !x.classList.contains('ts-el') || !el.classList.contains('is-active') || (a <= .02 && b <= .02)) return; const A = (x._ua = x.animate([{ opacity: a }, { opacity: b }], { duration: 200, easing: 'ease-out' })); A.onfinish = A.oncancel = () => { if (x._ua === A) x._ua = null; }; };
+    const op = x => parseFloat(getComputedStyle(x).opacity) || 0;
+    const recount = x => [...(x.matches('[data-count]') ? [x] : []), ...x.querySelectorAll('[data-count]')].forEach(c => { c._done = false; c._run = (c._run || 0) + 1; if (c._raw && !c.classList.contains('odo')) c.textContent = c._raw; }); /* 다시 나올 때 숫자도 다시 센다 */
+    const apply = (n, quick) => { q(`[data-step="${n}"], [data-exit="${n}"]`).forEach(x => { if (x._ua) x._ua.cancel(); }); q(`[data-step="${n}"]`).forEach(x => { x.classList.add('on'); if (quick || still()) { x.classList.add('quick', 'done'); if (keep(x)) x.classList.add('em'); } countUp(x); });
       q(`[data-emph-at="${n}"]`).forEach(x => { if (quick || still()) { if (KEEP[x.dataset.emph]) x.classList.add('done', 'em', 'qk'); return; } x.classList.remove('em'); void x.offsetWidth; x.classList.add('done', 'em'); sfxOf(x, 'emph'); });
       q(`[data-exit="${n}"]`).forEach(x => { x.classList.add('out'); if (quick || still()) x.classList.add('quick'); }); };
-    const undo = n => { q(`[data-step="${n}"]`).forEach(x => { x.classList.remove('on', 'quick', 'done', 'em'); if (x._pa) { x._pa.cancel(); x._pa = null; } }); q(`[data-emph-at="${n}"]`).forEach(x => x.classList.remove('em', 'qk')); q(`[data-exit="${n}"]`).forEach(x => x.classList.remove('out', 'quick')); };
+    const undo = n => { q(`[data-step="${n}"]`).forEach(x => { const a = op(x); x.classList.remove('on', 'quick', 'done', 'em', 'walking', 'vanished'); clearTimeout(x._wt); if (x._pa) { x._pa.cancel(); x._pa = null; } recount(x); fx(x, a, 0); }); q(`[data-emph-at="${n}"]`).forEach(x => x.classList.remove('em', 'qk')); q(`[data-exit="${n}"]`).forEach(x => { const a = op(x); x.classList.remove('out', 'quick'); if (x.dataset.exitAnim && x.dataset.exitAnim !== 'none') fx(x, a, op(x) || 1); }); };
     return (el._live = { total, get step() { return step; },
-      reset(all) { q('.mo').forEach(x => x.classList.remove('mo')); q('.ts-el[data-path]').forEach(x => { if (x._pa) { x._pa.cancel(); x._pa = null; } clearTimeout(x._wt); x.classList.remove('walking', 'vanished'); }); q('[data-step]').forEach(x => x.classList.remove('on', 'quick')); q('.ts-el').forEach(x => x.classList.remove('done', 'em', 'out', 'quick', 'qk')); q('[data-count]').forEach(x => { x._done = false; }); step = 0;
+      reset(all) { q('.ts-el').forEach(x => { if (x._ua) x._ua.cancel(); }); q('.mo').forEach(x => x.classList.remove('mo')); q('.ts-el[data-path]').forEach(x => { if (x._pa) { x._pa.cancel(); x._pa = null; } clearTimeout(x._wt); x.classList.remove('walking', 'vanished'); }); q('[data-step]').forEach(x => x.classList.remove('on', 'quick')); q('.ts-el').forEach(x => x.classList.remove('done', 'em', 'out', 'quick', 'qk')); q('[data-count]').forEach(x => { x._done = false; }); step = 0;
         if (still()) q('.ts-el.in').forEach(x => { x.classList.add('done'); if (keep(x)) x.classList.add('em'); }); if (all) { q('.ts-el.in').forEach(x => { x.classList.add('done'); if (keep(x)) x.classList.add('em', 'qk'); }); for (let n = 1; n <= total; n++) apply(n, true); step = total; } wgSync(el, step, total); },
       next() { if (step >= total) return false; step++; apply(step); wgSync(el, step, total); return true; }, prev() { if (step <= 0) return false; undo(step); step--; wgSync(el, step, total); return true; } });
   }
@@ -1460,5 +1467,5 @@ const TS = (() => {
     visit(el.querySelector('.ts-body')); host.remove();
     return out;
   }
-  return { cleanRaw, embedKind, embedPlayer, E, F, pad, MARK, LAYOUTS, FIELD_LABEL, ITEM_LABEL, MOTIONS, TONES, THEMES, themeOf, isLight, ANIMS, EMPHS, EXITS, EASES, morphClear, TRANSITIONS, SFX, sfx, trOf, trEaseOf, live, morph, PALETTE, palette, TOKENS, col, SHAPES, MASKS, CHARTS, FONTS, slideEl, fit, thumb, pick4, settled, countUp, uid, blank, isVideo, wgWarm, newEl, elInner, elStyle, elHtml, clean, explode, bgOf, cssUrl };
+  return { cleanRaw, embedKind, embedPlayer, E, F, pad, MARK, LAYOUTS, FIELD_LABEL, ITEM_LABEL, MOTIONS, TONES, THEMES, themeOf, isLight, ANIMS, EMPHS, EXITS, EASES, morphClear, TRANSITIONS, SFX, sfx, trOf, trEaseOf, live, morph, PALETTE, palette, TOKENS, col, SHAPES, MASKS, CHARTS, FONTS, slideEl, fit, thumb, pick4, settled, countUp, countPrime, uid, blank, isVideo, wgWarm, newEl, elInner, elStyle, elHtml, clean, explode, bgOf, cssUrl };
 })();
