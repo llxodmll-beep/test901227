@@ -15,7 +15,7 @@
  "footer": "실기평가표 해설",
  "folder": "I.C.T.C 교육안",
  "created": "2026-12-24T00:00:00.000Z",
- "modified": "2026-12-28T08:43:06.000Z",
+ "modified": "2026-12-28T08:58:27.000Z",
  "slides": [
   {
    "id": "opening",
@@ -17719,7 +17719,7 @@
      "y": 804.0,
      "w": 230,
      "h": 82,
-     "src": "media/firstin-s-ind-hand-d.webp",
+     "src": "media/firstin-s-ind-hand-e.webp",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -82627,7 +82627,7 @@
      "y": 320,
      "w": 1072.0,
      "h": 339.1,
-     "src": "media/firstin-s-dx-handover-wa.webp",
+     "src": "media/firstin-s-dx-give-wa.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
