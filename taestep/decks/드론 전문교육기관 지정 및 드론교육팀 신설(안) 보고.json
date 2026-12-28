@@ -23,7 +23,7 @@
    "notes": "[시간] 15초\n학교장님, 드론 전문교육기관 지정과 드론교육팀 신설(안)을 보고드리겠습니다. 이번 보고는 추진 방침을 정해 주십사 하는 보고입니다.\n[영상] 배경은 표지 그림(드론을 지운 판)을 Higgsfield(Cinema Studio 3.0)로 8초 반복 영상으로 만든 것(dronecenter-v-cover.mp4, 파도 · 불빛 반짝임, 소리 없음). 드론 층과 불빛 효과는 그 위에 그대로.\n[그림] 사용자가 ChatGPT 로 만든 표지 그림(밤바다 위 소방 드론 · 인천대교 · 송도, 예시 그림). 드론을 오려 낸 층(dronecenter-drone-d.png)과 드론을 지운 배경(dronecenter-cover-d.jpg)으로 나눠, 드론이 날아 들어와 제자리 비행하게 함. 「2027년도 드론교육훈련 운영계획(안)」 교안과 표지가 같아 헷갈려서 바꿈(사용자 결정, 2026-12-05).",
    "time": "15초",
    "bg": {
-    "src": "media/dronecenter-v-cover.mp4",
+    "src": "media/dronecenter-v-cover-k.mp4",
     "poster": "media/dronecenter-v-cover.jpg",
     "vkb": true,
     "dim": 0,
@@ -110,7 +110,7 @@
      },
      {
       "t": "layer",
-      "src": "media/dronecenter-drone-d.png",
+      "src": "media/dronecenter-drone-d-k.webp",
       "x": 71.745,
       "y": 45.185,
       "r": 50.052,
@@ -1200,7 +1200,7 @@
      "y": 446,
      "w": 1700,
      "h": 530,
-     "src": "media/dronecenter-v-fire.jpg",
+     "src": "media/dronecenter-v-fire-k.webp",
      "fit": "cover",
      "mask": "round",
      "radius": 24,
@@ -1304,7 +1304,7 @@
        "a": 0.4
       }
      ],
-     "vsrc": "media/dronecenter-v-fire.mp4"
+     "vsrc": "media/dronecenter-v-fire-k.mp4"
     },
     {
      "type": "shape",
@@ -1708,7 +1708,7 @@
        "a": 0.35
       }
      ],
-     "vsrc": "media/dronecenter-v-cmd.mp4"
+     "vsrc": "media/dronecenter-v-cmd-k.mp4"
     },
     {
      "type": "text",
@@ -8064,7 +8064,7 @@
      "y": 256,
      "w": 480,
      "h": 300,
-     "src": "../assets/drone2nd-act5-edu.jpg",
+     "src": "../assets/drone2nd-act5-edu-k.webp",
      "fit": "cover",
      "mask": "round",
      "radius": 16,
@@ -8243,7 +8243,7 @@
      "y": 256,
      "w": 480,
      "h": 300,
-     "src": "../assets/drone2nd-lzphoto.jpg",
+     "src": "../assets/drone2nd-lzphoto-k.webp",
      "fit": "cover",
      "mask": "round",
      "radius": 16,
@@ -8422,7 +8422,7 @@
      "y": 256,
      "w": 480,
      "h": 300,
-     "src": "../assets/drone2nd-news1.jpg",
+     "src": "../assets/drone2nd-news1-k.webp",
      "fit": "cover",
      "mask": "round",
      "radius": 16,
@@ -16215,7 +16215,7 @@
      "y": 40,
      "w": 720,
      "h": 960,
-     "src": "media/dronecenter-orig-c.jpg",
+     "src": "media/dronecenter-orig-c-k.webp",
      "fit": "contain",
      "mask": "none",
      "radius": 0,

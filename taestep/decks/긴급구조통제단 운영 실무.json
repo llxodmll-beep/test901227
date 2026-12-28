@@ -140,7 +140,7 @@
      "y": 916,
      "w": 112,
      "h": 112,
-     "src": "media/ref-logo/cmd-center-patch-clear.png",
+     "src": "media/ref-logo/cmd-center-patch-clear-k.webp",
      "fit": "contain",
      "mask": "none",
      "radius": 0,
@@ -184,7 +184,7 @@
    "bare": true,
    "tr": "fade",
    "bg": {
-    "src": "media/tongje-v-cover-b.mp4",
+    "src": "media/tongje-v-cover-b-k.mp4",
     "shade": "5,12,24",
     "dim": 0.06,
     "motion": "zoom-in",
@@ -199,7 +199,7 @@
       "a": 0.5
      }
     ],
-    "poster": "media/tongje-cover-d.jpg",
+    "poster": "media/tongje-cover-d-k.webp",
     "alt": "비 온 뒤의 밤 화재 현장. 주황색 기동복을 입은 지휘관이 현장지휘소 천막 앞에서 불난 건물을 바라보며 무전한다."
    },
    "section": "도입"
@@ -784,7 +784,7 @@
    "bare": true,
    "tr": "fade",
    "bg": {
-    "src": "media/tongje-v-who.mp4",
+    "src": "media/tongje-v-who-k.mp4",
     "shade": "5,12,24",
     "dim": 0.12,
     "motion": "zoom-out",
@@ -797,7 +797,7 @@
       "a": 0.6
      }
     ],
-    "poster": "media/tongje-who-b.jpg",
+    "poster": "media/tongje-who-b-k.webp",
     "alt": "비 내리는 밤 도로에 소방차와 구급차가 여러 대 뒤섞여 서 있고, 바닥에는 소방호스가 얽혀 있다."
    }
   },
@@ -1031,7 +1031,7 @@
    "bare": true,
    "tr": "fade",
    "bg": {
-    "src": "media/tongje-v-case.mp4",
+    "src": "media/tongje-v-case-k.mp4",
     "shade": "5,12,24",
     "dim": 0.22,
     "motion": "zoom-out",
@@ -1039,7 +1039,7 @@
     "amt": 0.5,
     "py": 100,
     "fx": [],
-    "poster": "media/tongje-case-b.jpg",
+    "poster": "media/tongje-case-b-k.webp",
     "alt": "건물 아래층에서 불이 나 검은 연기가 옥상 위까지 솟는다. 건물 앞에 소방차가 서 있다. 실제 화재 사진이 아니라 상황을 나타낸 그림이다."
    }
   },
@@ -2298,7 +2298,7 @@
       "a": 1
      }
     ],
-    "poster": "media/tongje-ch1-c.jpg",
+    "poster": "media/tongje-ch1-c-k.webp",
     "alt": "책상 위에 두꺼운 법령집과 서류철, 무전기, 빨간 지휘관 헬멧이 놓여 있고, 창밖으로 소방차가 보인다."
    },
    "section": "1부 근거"
@@ -5689,7 +5689,7 @@
      "y": 432,
      "w": 120,
      "h": 120,
-     "src": "media/iso/ic-amb-n.png",
+     "src": "media/iso/ic-amb-n-k.webp",
      "fit": "contain",
      "dur": 0.55,
      "delay": 0.79
@@ -7028,7 +7028,7 @@
      "y": 562,
      "w": 52,
      "h": 52,
-     "src": "media/iso/ic-amb-n.png",
+     "src": "media/iso/ic-amb-n-k.webp",
      "fit": "contain",
      "step": 0
     },
@@ -8832,7 +8832,7 @@
      "y": 248,
      "w": 68,
      "h": 68,
-     "src": "media/iso/ic-amb-n.png",
+     "src": "media/iso/ic-amb-n-k.webp",
      "fit": "contain",
      "dur": 0.5,
      "delay": 0.76
@@ -9780,7 +9780,7 @@
       "a": 0.45
      }
     ],
-    "poster": "media/tongje-q1-a.jpg",
+    "poster": "media/tongje-q1-a-k.webp",
     "alt": "불이 난 상가 앞에서 빨간 헬멧을 쓴 선착대장에게 경찰관이 다가와 손짓하며 묻는다."
    }
   },
@@ -9892,7 +9892,7 @@
       "a": 0.5
      }
     ],
-    "poster": "media/tongje-ch2-b.jpg",
+    "poster": "media/tongje-ch2-b-k.webp",
     "alt": "아무도 없는 현장지휘소 천막. 건물 평면도를 붙인 상황판과 노트북, 무전기, 빈 의자가 준비되어 있다."
    },
    "section": "2부 구성과 가동"
@@ -11443,7 +11443,7 @@
       "a": 0.4
      }
     ],
-    "poster": "media/tongje-dial-b.jpg",
+    "poster": "media/tongje-dial-b-k.webp",
     "alt": "차량 계기판에 나란히 있는 두 개의 다이얼. 하나는 주황색, 하나는 파란색으로 따로 빛나 대응단계와 통제단 가동이 서로 다른 조작임을 나타낸다."
    }
   },
@@ -12838,7 +12838,7 @@
     {
      "id": "walk1",
      "type": "image",
-     "src": "media/iso/fig-cmdr-u.png",
+     "src": "media/iso/fig-cmdr-u-k.webp",
      "x": 344,
      "y": 359,
      "w": 71,
@@ -12859,7 +12859,7 @@
     {
      "id": "walk2",
      "type": "image",
-     "src": "media/iso/fig-cmdr-u.png",
+     "src": "media/iso/fig-cmdr-u-k.webp",
      "x": 682,
      "y": 331,
      "w": 71,
@@ -12880,7 +12880,7 @@
     {
      "id": "walk3",
      "type": "image",
-     "src": "media/iso/fig-cmdr-u.png",
+     "src": "media/iso/fig-cmdr-u-k.webp",
      "x": 1020,
      "y": 303,
      "w": 71,
@@ -12901,7 +12901,7 @@
     {
      "id": "walk4",
      "type": "image",
-     "src": "media/iso/fig-cmdr-u.png",
+     "src": "media/iso/fig-cmdr-u-k.webp",
      "x": 1358,
      "y": 275,
      "w": 71,
@@ -12922,7 +12922,7 @@
     {
      "id": "walk5",
      "type": "image",
-     "src": "media/iso/fig-cmdr-u.png",
+     "src": "media/iso/fig-cmdr-u-k.webp",
      "x": 1696,
      "y": 247,
      "w": 71,
@@ -13888,7 +13888,7 @@
    "bare": true,
    "tr": "fade",
    "bg": {
-    "src": "media/tongje-v-q2-c.mp4",
+    "src": "media/tongje-v-q2-c-k.mp4",
     "shade": "5,12,24",
     "dim": 0.08,
     "motion": "zoom-in",
@@ -13903,7 +13903,7 @@
       "a": 0.4
      }
     ],
-    "poster": "media/tongje-q2-a.jpg",
+    "poster": "media/tongje-q2-a-k.webp",
     "alt": "불이 난 아파트 지하주차장 앞을 위에서 본 모습. 소방, 경찰, 의료진, 전기와 가스 작업자가 여기저기 흩어져 저마다 움직이고, 주민들이 밖으로 나와 있다."
    }
   },
@@ -13982,7 +13982,7 @@
    "bare": true,
    "tr": "fade",
    "bg": {
-    "src": "media/tongje-v-break-b.mp4",
+    "src": "media/tongje-v-break-b-k.mp4",
     "shade": "5,12,24",
     "dim": 0.05,
     "motion": "zoom-in",
@@ -14017,7 +14017,7 @@
       "a": 0.45
      }
     ],
-    "poster": "media/tongje-break-c.jpg",
+    "poster": "media/tongje-break-c-k.webp",
     "alt": "불을 끈 건물 앞에서 진압대원들이 바닥에 앉아 물을 마시며 쉰다. 그 뒤에서 지휘관 2명이 현장을 가리키며 이야기한다."
    },
    "section": "휴식"
@@ -14117,7 +14117,7 @@
    "bare": true,
    "tr": "zoom",
    "bg": {
-    "src": "media/tongje-v-ch3.mp4",
+    "src": "media/tongje-v-ch3-k.mp4",
     "shade": "5,12,24",
     "dim": 0.08,
     "motion": "zoom-in",
@@ -14150,7 +14150,7 @@
       "a": 0.4
      }
     ],
-    "poster": "media/tongje-ch3-b.jpg",
+    "poster": "media/tongje-ch3-b-k.webp",
     "alt": "방화복을 입은 대원이 주황색 기동복을 입은 사람에게 무전기를 건넨다."
    },
    "section": "3부 지휘권"
@@ -16445,7 +16445,7 @@
    "bare": true,
    "tr": "fade",
    "bg": {
-    "src": "media/tongje-case-b.jpg",
+    "src": "media/tongje-case-b-k.webp",
     "shade": "5,12,24",
     "dim": 0.3,
     "motion": "zoom-in",
@@ -17235,7 +17235,7 @@
    "bare": true,
    "tr": "fade",
    "bg": {
-    "src": "media/tongje-v-q3-b.mp4",
+    "src": "media/tongje-v-q3-b-k.mp4",
     "shade": "5,12,24",
     "dim": 0.1,
     "motion": "zoom-in",
@@ -17250,7 +17250,7 @@
       "a": 0.4
      }
     ],
-    "poster": "media/tongje-q3-c.jpg",
+    "poster": "media/tongje-q3-c-k.webp",
     "alt": "불길이 치솟는 건물 앞에서 지휘관과 다른 대원이 평면도를 사이에 두고 의논한다. 대원은 손으로 건물 쪽을 가리키고, 뒤쪽에는 기동복 차림의 한 사람이 뒷짐을 지고 서 있다."
    }
   },
@@ -17349,7 +17349,7 @@
    "bare": true,
    "tr": "zoom",
    "bg": {
-    "src": "media/tongje-v-ch4.mp4",
+    "src": "media/tongje-v-ch4-k.mp4",
     "shade": "5,12,24",
     "dim": 0.08,
     "motion": "zoom-out",
@@ -17382,7 +17382,7 @@
       "a": 0.4
      }
     ],
-    "poster": "media/tongje-ch4-b.jpg",
+    "poster": "media/tongje-ch4-b-k.webp",
     "alt": "현장지휘소 천막 안에서 소방, 경찰, 지자체 등 여러 기관 사람들이 도면을 놓고 둘러서서 의논한다."
    },
    "section": "4부 현장지휘소와 협력"
@@ -18163,7 +18163,7 @@
    "notes": "[시간] 2분\n\"현장지휘소 위치 기준은 표준작전절차 104에 있습니다. 화재 현장이라면 발화 건물의 두 개 면이 보이는 곳입니다. 안전하고, 차량 동선을 막지 않고, 찾아오는 사람 눈에 잘 띄어야 합니다. 통제선 기준으로는 제1통제선과 제2통제선 사이, 유해물질 사고라면 콜드 존입니다. 선착대장은 지휘차, 소방서 지휘대장은 지휘차와 필요시 텐트, 본부는 통합지휘차와 텐트를 씁니다.\"\n[클릭] (장이 열리면 회색 건물만 — 지휘소를 어디에 둘지 먼저 물어봄) 기준마다 한 번씩(6번 — 첫 클릭에 지휘소가 놓이고 점선이 이어지며 보이는 면 ①②가 켜짐, 약 2.5초) → ⑦ 아래 띠(테두리가 핵심인 기준 1로 돌아옴)\n[구분] 인천 기준. 아래 띠 문장은 강사 의견. 도식은 개념도(축척 없음)\n[출처] 인천소방본부 현장대응과 「긴급구조통제단(지휘대) 현장지휘소 운영 계획」(2025. 3.) Ⅳ · 참고5 현장지휘소 최적 위치 기준(SOP 104)\n[배경 영상] media/tongje-lt-4-b-v.mp4 — 같은 장면의 어두운 판 영상(힉스필드)의 움직임만 옮긴 밝은 반복 영상. 영상이 안 되는 기기는 그림(media/tongje-lt-4-b.jpg)이 보임",
    "time": "2분",
    "bg": {
-    "src": "media/tongje-lt-4-b-v.mp4",
+    "src": "media/tongje-lt-4-b-v-k.mp4",
     "tone": "none",
     "dim": 0,
     "motion": "pan-left",
@@ -18571,7 +18571,7 @@
      "y": 656,
      "w": 113,
      "h": 88,
-     "src": "media/tongje-ic-30.png",
+     "src": "media/tongje-ic-30-k.webp",
      "fit": "contain",
      "step": 3,
      "anim": "pop",
@@ -18584,7 +18584,7 @@
      "y": 338,
      "w": 112,
      "h": 77,
-     "src": "media/tongje-ic-29.png",
+     "src": "media/tongje-ic-29-k.webp",
      "fit": "contain",
      "step": 3,
      "anim": "pop",
@@ -18597,7 +18597,7 @@
      "y": 764,
      "w": 72,
      "h": 72,
-     "src": "media/iso/ic-horn-n.png",
+     "src": "media/iso/ic-horn-n-k.webp",
      "fit": "contain",
      "step": 3,
      "anim": "pop",
@@ -19387,7 +19387,7 @@
      "y": 212,
      "w": 124,
      "h": 85,
-     "src": "media/tongje-ic-29.png",
+     "src": "media/tongje-ic-29-k.webp",
      "fit": "contain",
      "step": 3,
      "anim": "drop",
@@ -19401,7 +19401,7 @@
      "y": 202,
      "w": 122,
      "h": 95,
-     "src": "media/tongje-ic-30.png",
+     "src": "media/tongje-ic-30-k.webp",
      "fit": "contain",
      "step": 4,
      "anim": "drop",
@@ -19482,7 +19482,7 @@
    "notes": "[시간] 2분\n\"현장지휘소는 다섯 구역으로 나눕니다. 지휘구역, 상황관리구역, 구조 · 구급 지원구역, 자원 관리구역, 유관기관 협력구역입니다. 반별로 따로 보고하면 지휘관에게 정보가 중복되고 엇갈립니다. 그래서 상황조사반이 총괄 조정해서 지휘관에게 전달합니다.\"\n[클릭] 구역마다 한 번씩(5번) → ⑥ 운영 원칙(상황관리구역만 주황, 나머지는 흐려짐) → ⑦ 아래 띠(나머지 구역이 다시 또렷해짐)\n[구분] 인천 기준. 아래 띠 문장은 강사 의견\n[출처] 인천소방본부 현장대응과 「긴급구조통제단(지휘대) 현장지휘소 운영 계획」(2025. 3.) Ⅳ 각반별 세부임무 · 참고2 현장지휘소 세부 운영절차(3단계 설치 및 준비)\n[배경 영상] media/tongje-lt-4-b-v.mp4 — 같은 장면의 어두운 판 영상(힉스필드)의 움직임만 옮긴 밝은 반복 영상. 영상이 안 되는 기기는 그림(media/tongje-lt-4-b.jpg)이 보임\n[그림] 구역 입체 아이콘 5개(현장지휘관 · 상황판 · 구급차 · 펌프차 · 조끼) — 소방 아이콘 레퍼런스에서(media/tongje-ic-*.png)\n[그림] 구급차는 입체 미니어처 레퍼런스(media/iso/obj-amb.jpg)에서 차체만 오린 그림(media/tongje-ic-29.png)\n[그림] 펌프차는 입체 미니어처 레퍼런스의 출동 장면(media/iso/scene-enroute.jpg)에서 차체만 오린 그림(media/tongje-ic-30.png)",
    "time": "2분",
    "bg": {
-    "src": "media/tongje-lt-4-b-v.mp4",
+    "src": "media/tongje-lt-4-b-v-k.mp4",
     "tone": "none",
     "dim": 0,
     "motion": "pan-left",
@@ -20016,7 +20016,7 @@
    "notes": "[시간] 3분\n\"지원기관의 협력은 법이 정한 의무입니다. 연락관은 재난 관련 업무 실무책임자로 파견해야 하고, 지역대책본부장은 적극 협력해야 하며, 통합지원본부는 통제단장의 지원 요청에 최대한 협조해야 합니다. 경찰과의 관계는 치안활동에 한해 협의입니다. 끝낼 때도 절차가 있습니다. 협의해서 결정하고 통보합니다. 규칙 제13조 제2항은 군부대, 경찰, 보건소와 응급의료센터 등이 통제단 대응계획부에 연락관을 파견하도록 정합니다.\"\n[클릭] 기관마다 한 번씩(4번) → ⑤ 종료 → ⑥ 아래 띠\n[구분] 법정 사항. 아래 띠 문장은 강사 의견(인천 지침의 연락관 조끼 · 지정 자리 근무 기준을 풀어 씀)\n[출처] 「재난 및 안전관리 기본법」(법률 제22055호, 2027. 4. 9. 시행본 기준 — 해당 조문은 2025년 이전 개정 표시만 있음) 제52조 제1 · 6 · 7 · 9 · 10항 / 「재난 및 안전관리 기본법 시행령」(대통령령 제36826호, 2026. 11. 12. 시행) 제61조 / 「긴급구조대응활동 및 현장지휘에 관한 규칙」(행정안전부령 제628호, 2026. 7. 1. 시행) 제13조 제2항 · 제17조 / 인천소방본부 현장대응과 「긴급구조통제단(지휘대) 현장지휘소 운영 계획」(2025. 3.) 연락관 파견 및 운영관리\n[배경 영상] media/tongje-lt-4-b-v.mp4 — 같은 장면의 어두운 판 영상(힉스필드)의 움직임만 옮긴 밝은 반복 영상. 영상이 안 되는 기기는 그림(media/tongje-lt-4-b.jpg)이 보임",
    "time": "3분",
    "bg": {
-    "src": "media/tongje-lt-4-b-v.mp4",
+    "src": "media/tongje-lt-4-b-v-k.mp4",
     "tone": "none",
     "dim": 0,
     "motion": "pan-right",
@@ -20486,7 +20486,7 @@
    "notes": "[시간] 2분\n\"언론 발표는 통제단장이 지명하는 사람이 합니다. 현장에서 여러 사람이 각자 말하면 숫자가 엇갈리고 그것이 곧 기사가 됩니다. 규칙은 통제단장에게 공동취재단의 규모와 취재 장소, 취재 구역과 시간을 정할 권한을 줍니다. 인천은 상황조사반이 브리핑을 준비하고, 제2통제선 안의 통제된 구역에서 브리핑합니다. 통제단 가동 사실도 브리핑에 포함합니다.\"\n[클릭] ① 공동취재단 → ② 취재 구역 · 시간 → ③ 정보 제공 → ④ 아래 띠\n[구분] 법정 사항 + 인천 기준. 아래 띠 문장은 강사 의견\n[출처] 「재난 및 안전관리 기본법」(법률 제22055호, 2027. 4. 9. 시행본 기준 — 해당 조문은 2025년 이전 개정 표시만 있음) 제52조 제8항 / 「긴급구조대응활동 및 현장지휘에 관한 규칙」(행정안전부령 제628호, 2026. 7. 1. 시행) 제26 ~ 28조 / 인천소방본부 현장대응과 「긴급구조통제단(지휘대) 현장지휘소 운영 계획」(2025. 3.) Ⅳ / 인천소방본부 현장대응과 「긴급구조지휘대(통제단) 서·본부·청 단계적 운영 방안」(2025. 10.) 참고5\n[배경 영상] media/tongje-lt-4-b-v.mp4 — 같은 장면의 어두운 판 영상(힉스필드)의 움직임만 옮긴 밝은 반복 영상. 영상이 안 되는 기기는 그림(media/tongje-lt-4-b.jpg)이 보임",
    "time": "2분",
    "bg": {
-    "src": "media/tongje-lt-4-b-v.mp4",
+    "src": "media/tongje-lt-4-b-v-k.mp4",
     "tone": "none",
     "dim": 0,
     "motion": "pan-left",
@@ -20712,7 +20712,7 @@
       "a": 0.4
      }
     ],
-    "poster": "media/tongje-q4-b.jpg",
+    "poster": "media/tongje-q4-b-k.webp",
     "alt": "불타는 공장 앞 지휘소에서 지휘대장이 무전기를 들고 서 있다. 통제선 밖에는 카메라를 든 기자들이 몰려 있고, 2명이 지휘소로 걸어온다. 천막 옆에서는 대원이 모여든 시민들을 상대한다."
    }
   },
@@ -20846,7 +20846,7 @@
       "a": 0.4
      }
     ],
-    "poster": "media/tongje-ch5-b.jpg",
+    "poster": "media/tongje-ch5-b-k.webp",
     "alt": "지휘관의 눈으로 본 장면. 한 손에 무전기를 들고, 다른 손으로 소방차 모형과 표시 말이 놓인 평면도를 짚는다."
    },
    "section": "5부 사례와 토의"
@@ -21528,7 +21528,7 @@
    "notes": "[시간] 4분\n\"시간 순서로 봅니다. 15시 53분 신고, 16시 2분부터 18분 동안 상황실과 현장지휘부의 무선 교신이 제대로 되지 않았습니다. 그 사이 상황실은 2층에 구조할 사람이 많다는 정보를 휴대전화로 화재조사관과 지휘조사팀장에게 전달했고, 구조대원들은 그 사실을 몰랐습니다. 16시 33분에 2층 진입 지시가 내려졌습니다. 조사단은 지휘관이 상황 수집과 전달에 소홀했고, 최초 계획을 바꾸지 않았다고 지적했습니다. 개인을 탓하자는 것이 아닙니다. 지휘관에게 정보가 닿지 않으면 지휘관이 있어도 지휘가 없다는 것, 그래서 오늘 배운 상황조사 기능과 단일 지휘체계가 필요하다는 것입니다. 법원은 지휘부의 조치가 최선이었다고 할 수는 없으나 업무상 과실을 인정하기에는 부족하다고 보았습니다.\"\n[클릭] ① 시간 경과 → ② 조사단 지적 → ③ 적용점 → ④ 그 뒤 → ⑤ 아래 띠\n[구분] 사실(언론 보도) + 강사 의견(「내 현장에 적용할 것」 · 아래 띠)\n[무선 18분] 조사단은 이 구간의 음성 파일 9개가 있으나 상태가 나빠 들을 수 없다고 밝힘(2018. 1. 6. 이투데이 보도). \"완전히 끊겼다\"고 단정하지 않는다.\n[출처] 한국일보 2018. 1. 11.(1차 조사결과) · 2018. 4. 18.(최종 조사결과) / 이투데이 · 매일신문 2018. 1.(무선 장애 18분) / 문화일보(16:33 진입 지시) / 서울신문 2019. 3. 26.(재정신청 기각) / 세계일보 2018. 12. 20.(재발방지 대책). ※ 모두 언론 보도 기준이며 소방합동조사단 보고서 원문 대조는 확인 필요. 서장 도착 시각(16:11 · 16:12), 2층 진입 시각(16:36 · 16:38 · 16:43), 부상자 수(37 · 40명)는 보도마다 달라 넣지 않음. 실명은 넣지 않음\n[배경 영상] media/tongje-lt-5-v.mp4 — 같은 장면의 어두운 판 영상(힉스필드)의 움직임만 옮긴 밝은 반복 영상. 영상이 안 되는 기기는 그림(media/tongje-lt-5.jpg)이 보임",
    "time": "4분",
    "bg": {
-    "src": "media/tongje-lt-5-v.mp4",
+    "src": "media/tongje-lt-5-v-k.mp4",
     "tone": "none",
     "dim": 0,
     "motion": "pan-right",
@@ -21771,7 +21771,7 @@
    "bare": true,
    "tr": "fade",
    "bg": {
-    "src": "media/tongje-yj-a-u.jpg",
+    "src": "media/tongje-yj-a-u-k.webp",
     "shade": "5,12,24",
     "dim": 0.12,
     "motion": "zoom-in",
@@ -22640,7 +22640,7 @@
    "notes": "[시간] 4분\n\"상황 2입니다. 조별로 2분 토의하고 한 조가 1분 발표합니다. 정답을 맞히는 것이 아니라 판단의 근거를 말해 주십시오.\" 발표 뒤 클릭해 착안점을 보여 주고 1분 동안 정리합니다.\n[클릭] ① 착안점\n[구분] 인천 기준(상황은 지침의 적용 사례를 교육용으로 다듬은 가상 상황) + 강사 의견(질문 · 착안점)\n[출처] 인천소방본부 현장대응과 「긴급구조지휘대(통제단) 서·본부·청 단계적 운영 방안」(2025. 10.) 참고8 유형③ · 참고5 / 「긴급구조대응활동 및 현장지휘에 관한 규칙」(행정안전부령 제628호, 2026. 7. 1. 시행) 제15조\n[배경 영상] media/tongje-lt-4-b-v.mp4 — 같은 장면의 어두운 판 영상(힉스필드)의 움직임만 옮긴 밝은 반복 영상. 영상이 안 되는 기기는 그림(media/tongje-lt-4-b.jpg)이 보임",
    "time": "4분",
    "bg": {
-    "src": "media/tongje-lt-4-b-v.mp4",
+    "src": "media/tongje-lt-4-b-v-k.mp4",
     "tone": "none",
     "dim": 0,
     "motion": "pan-right",
@@ -24159,7 +24159,7 @@
       "a": 0.4
      }
     ],
-    "poster": "media/tongje-closing-e.jpg",
+    "poster": "media/tongje-closing-e-k.webp",
     "alt": "불이 꺼진 건물 앞에 경찰, 소방, 지자체 등 여러 기관 사람 5명이 나란히 서서 현장을 바라본다. 해가 떠오르고 있다."
    }
   }

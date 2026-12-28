@@ -229,7 +229,7 @@
    "notes": "[시간] 교육 시작 전\n교육 시작 전에 띄워 두는 표지입니다. \"인천소방학교 입교를 환영합니다. 오늘은 중급현장지휘관 자격인증 평가를 앞둔 여러분과, 지휘대장으로서 현장에서 무엇을, 어떤 순서로 해야 하는지 평가표를 따라 짚어 보겠습니다.\"\n간단한 자기소개: 구급경채 임용(2007) → 공단 · 남동소방서 구급 → 특수대응단 항공구조구급대 → 인천소방학교 전임교수. 미 공군 소방대 근무 경험.\n[분위기] \"시대가 바뀌었습니다. 선배의 경험만으로 가르치던 시대는 지났고, 우리는 서로에게 배우는 시대에 삽니다.\"\n[출처] 출처 · 「(2기) 26년 인천강의자료 중급 단계별 지휘절차」(인천소방학교 이성, V1)\n[그림] 원본 강의자료에 들어 있던 공중 촬영 화재 사진",
    "bare": true,
    "bg": {
-    "src": "media/현장지휘관-교육과정-mxgvvvy60-b.jpg",
+    "src": "media/현장지휘관-교육과정-mxgvvvy60-b-k.webp",
     "shade": "5,12,24",
     "dim": 0.3,
     "motion": "zoom-in",
@@ -1745,7 +1745,7 @@
     {
      "id": "walk1",
      "type": "image",
-     "src": "media/iso/fig-cmdr-u.png",
+     "src": "media/iso/fig-cmdr-u-k.webp",
      "x": 409,
      "y": 385,
      "w": 75,
@@ -1766,7 +1766,7 @@
     {
      "id": "walk2",
      "type": "image",
-     "src": "media/iso/fig-cmdr-u.png",
+     "src": "media/iso/fig-cmdr-u-k.webp",
      "x": 831,
      "y": 315,
      "w": 75,
@@ -1787,7 +1787,7 @@
     {
      "id": "walk3",
      "type": "image",
-     "src": "media/iso/fig-cmdr-u.png",
+     "src": "media/iso/fig-cmdr-u-k.webp",
      "x": 1253,
      "y": 245,
      "w": 75,
@@ -1808,7 +1808,7 @@
     {
      "id": "walk4",
      "type": "image",
-     "src": "media/iso/fig-cmdr-u.png",
+     "src": "media/iso/fig-cmdr-u-k.webp",
      "x": 1675,
      "y": 175,
      "w": 75,
@@ -4849,7 +4849,7 @@
    "time": "2분",
    "bare": true,
    "bg": {
-    "src": "media/현장지휘관-교육과정-mxgvw6fx6-b.jpg",
+    "src": "media/현장지휘관-교육과정-mxgvw6fx6-b-k.webp",
     "shade": "5,12,24",
     "dim": 0.6,
     "motion": "zoom-in",
@@ -8770,7 +8770,7 @@
    "time": "3분",
    "bare": true,
    "bg": {
-    "src": "media/현장지휘관-교육과정-mxgvwa538-b.jpg",
+    "src": "media/현장지휘관-교육과정-mxgvwa538-b-k.webp",
     "shade": "5,12,24",
     "dim": 0.6,
     "motion": "zoom-in",
@@ -12013,7 +12013,7 @@
      "y": 280,
      "w": 940,
      "h": 540,
-     "src": "media/현장지휘관-교육과정-mxgw3log13.jpg",
+     "src": "media/현장지휘관-교육과정-mxgw3log13-k.webp",
      "fit": "contain",
      "anim": "zoom",
      "step": 1
@@ -14056,7 +14056,7 @@
    "time": "1분",
    "bare": true,
    "bg": {
-    "src": "media/현장지휘관-교육과정-mxgvwkll14-b.jpg",
+    "src": "media/현장지휘관-교육과정-mxgvwkll14-b-k.webp",
     "shade": "5,12,24",
     "dim": 0.4,
     "motion": "zoom-in",

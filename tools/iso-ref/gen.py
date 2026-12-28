@@ -893,5 +893,6 @@ if __name__ == "__main__":
     D.save(audience="교안 · 이미지 제작(본인 · 팀 참고)", folder="레퍼런스")
     import json, sys; sys.path.insert(0, "tools/cmdr-blue"); import blue      # 지휘관 헬멧은 모두 파랑(2026-12-28 사용자 지시)
     _p = "taestep/decks/%s.json" % D.id; _d = json.load(open(_p, encoding="utf-8")); blue.apply(_d["slides"], note=True); json.dump(_d, open(_p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    sys.path.insert(0, "tools/lite-media"); import lite; lite.apply(D.id)      # 큰 그림은 가벼운 판(…-k)으로(tools/lite-media/map.json)
     codex_md()
     codex_v2_md()

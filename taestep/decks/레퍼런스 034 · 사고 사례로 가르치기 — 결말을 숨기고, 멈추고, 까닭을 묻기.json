@@ -74,7 +74,7 @@
      "y": 0,
      "w": 910,
      "h": 1080,
-     "src": "media/iso/act2-radio-u.jpg",
+     "src": "media/iso/act2-radio-u-k.webp",
      "fit": "cover",
      "radius": 0,
      "anim": "fade",
@@ -1109,7 +1109,7 @@
      "y": 230,
      "w": 1130,
      "h": 640,
-     "src": "media/firstin-g-street-n-h-c6.jpg",
+     "src": "media/firstin-g-street-n-h-c6-k.webp",
      "fit": "cover",
      "radius": 16
     },
@@ -1406,7 +1406,7 @@
      "y": 230,
      "w": 700,
      "h": 400,
-     "src": "media/firstin-g-street-n-h-c6.jpg",
+     "src": "media/firstin-g-street-n-h-c6-k.webp",
      "fit": "cover",
      "radius": 16
     },
@@ -1765,7 +1765,7 @@
      "y": 230,
      "w": 1130,
      "h": 640,
-     "src": "media/firstin-g-arrive2-n-h-c6h-u.jpg",
+     "src": "media/firstin-g-arrive2-n-h-c6h-u-k.webp",
      "fit": "cover",
      "radius": 16
     },
