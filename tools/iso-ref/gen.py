@@ -725,6 +725,24 @@ g8("r-new6", "새 조각 ⑥", "새로 들어온 여덟 ⑥ — 전기차 화재
 g8("r-new7", "새 조각 ⑦", "새로 들어온 여덟 ⑦ — 가까운 지휘관, 훈련장, 추첨 건물", AP.NEW7, 4, "말할 내용은 가까운 얼굴로, 있는 자리는 층 배치로 보여 준다",
    "[들어온 날] 2026-12-28 — 「실기평가표 해설」이 지금 쓰는 판.\n[쓰는 법] 지휘관 가까이 두 컷은 허리 아래가 부드럽게 끝난다 — 화면 아래나 칸 아래에 붙여 쓴다. 세로 배경은 원본이 2000×2160 이라 화면 한쪽 절반을 채울 때 맞고, 여기서는 가운데만 잘라 보였다.\n[추첨 건물] 빌라 · 고시원은 「새 조각 ⑤」에 있어 이것으로 다섯 채가 모두 실렸다.\n[층 배치] 입체 모형 화면에서 멈춘 그림이고 방 이름표가 그림에 박혀 있다. 방 배치 · 자리 수가 실제 건물과 같은지는 이 교안에서 확인하지 않았다(확인 필요).\n[노래방 글자] 간판 글자는 추첨 건물을 알아보게 하려고 남긴 것이다 — 새로 그리는 장면에는 119 말고 글자를 넣지 않는다.", fit="contain")
 @D.add
+def r_tall(n, total):      # 2026-12-28 사용자 요청 — 세로 배경 넷
+    els = base(n, total, "08 세로 배경", "세로 배경 넷 — 화면 한쪽 절반을 그대로 채운다"); cw, g = 410, 20
+    for i, (s, nm, tx) in enumerate(AP.TALL):
+        x = 110 + i * (cw + g)
+        els += [D.S("cd", x, 232, cw, 630, WHITE, radius=18, stroke=LINE, sw=2, anim="rise"), D.I("im", x + 10, 242, cw - 20, 421, AP.t(s), fit="cover", radius=10, anim="zoom", dur=0.6),
+                D.T("nm", x + 10, 676, cw - 20, 52, nm, fs=34, color=NAVY, weight=800, align="center", valign="middle", lh=1.2), D.T("tx", x + 10, 736, cw - 20, 100, tx, fs=28, color=INK, align="center", lh=1.4)]
+    els += D.band("b", "그림 반, 글 반 — 가로 그림을 억지로 자르지 말고 세로 판을 쓴다", 1)
+    return D.slide("r-tall", els, D.light_bg(n), "[클릭 1] 결론.\n" + org([x[:2] for x in AP.TALL]) + "\n[크기] 원본은 네 장 모두 2000×2160 — 발표 화면(1920×1080)의 오른쪽이나 왼쪽 절반(960×1080 안팎)에 맞는다. 다섯째 세로 배경 「인원점검」(firstin-g-ex-safety.jpg)은 「새 조각 ⑦」에 있다.\n[쓰인 곳] 「실기평가표 해설」의 예시 답안 장(2026-12-28 기준 36 · 38 · 40 · 47쪽).\n[주의] 저녁 장면이라 낮 배경 장과 섞지 않는다.")
+@D.add
+def r_roomd(n, total):      # 2026-12-28 사용자 요청 — 어두운 바탕 실내 둘
+    els = base(n, total, "08 실내 · 어두운 바탕", "어두운 화면에는 어두운 바탕 판을 쓴다 — 평가실과 상황실")
+    for i, (s, nm) in enumerate(AP.ROOMD):
+        x = 110 + i * 860
+        els += [D.S("cd", x, 236, 840, 606, WHITE, radius=18, stroke=LINE, sw=2, anim="rise"), D.I("im", x + 10, 246, 820, 476, AP.t(s), fit="cover", radius=10, anim="zoom", dur=0.6),
+                D.T("nm", x + 10, 746, 820, 72, nm, fs=38, color=NAVY, weight=800, align="center", valign="middle", lh=1.2)]
+    els += D.band("b", "저녁 배경 교안에 밝은 판을 얹으면 네모가 떠 보인다 — 바탕색부터 맞춘다", 1)
+    return D.slide("r-roomd", els, D.light_bg(n), "[클릭 1] 결론.\n" + org([x[:2] for x in AP.ROOMD]) + "\n[크기] 평가실 3344×1882 · 상황실 3120×1810. 여기서는 평가실의 양옆 빈 바탕만 조금 덜어 보였다.\n[밝은 판] 평가실 firstin-g-evalroom3.jpg · 상황실 firstin-g-control3.jpg — 이 구획 앞쪽 「평가실」 · 「실내 배경」 장에 있다.\n[쓰인 곳] 「실기평가표 해설」(2026-12-28 기준 평가실 5 · 9 · 51 · 53 · 54쪽, 상황실 39쪽). 52쪽은 다른 평가실 판(firstin-g-evalroom3-nt.jpg)을 쓴다.\n[확인 필요] 상황실 화면 · 자리 배치는 그림으로 꾸민 것이라 실제 119종합상황실과 다를 수 있다.")
+@D.add
 def r_door(n, total):      # 2026-12-27 「실기평가표 해설」 29 · 35 · 43쪽에 새로 들어온 장면
     els = base(n, total, "08 문 개방 · 인계", "문 하나를 여는 장면 — 지키면 진입, 건너뛰면 폭발"); cw, ch, g = 553.3, 306, 20
     c = [("firstin-v-door3-c1.mp4", "문 옆에서 준비"), ("firstin-v-door3-c2.mp4", "조금 열고 쏘고 닫기"), ("firstin-v-door3-c3.mp4", "건너뛰면 — 폭발"), ("firstin-v-door3-c4.mp4", "RIT 가 끌어낸다")]
