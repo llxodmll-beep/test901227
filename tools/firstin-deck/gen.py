@@ -395,6 +395,13 @@ def tagat(X, Y, text, col, w=None, fs=30, side=None, **k):
     w = round(uw(text) * fs * .9 + 54)
     d = k.pop('delay', 0)
     rgb = '%d,%d,%d' % tuple(int(col[q:q + 2], 16) for q in (1, 3, 5))
+    if side == 'b':      # 대상 아래로 뺀 꼬리표(위가 막혔을 때)
+        x0 = max(24, X - w / 2)
+        return [S(X - 8, Y - 8, 16, 16, col, shape='ellipse', radius=8, stroke='#FFFFFF', sw=3, anim='pop', delay=d, idle='ripple', idleC=rgb, idleP=2.4, **k),
+                S(X - 1.5, Y + 8, 3, 36, '#FFFFFF', shape='rect', radius=0, anim='fade', delay=round(d + .15, 2), **k),
+                S(x0, Y + 42, w, 58, 'rgba(11,17,33,.94)', shape='round', radius=6, anim='wipe', dur=.45, delay=round(d + .25, 2), **k),
+                S(x0, Y + 42, 8, 58, col, shape='rect', radius=0, anim='fade', delay=round(d + .25, 2), **k),
+                T(x0 + 12, Y + 50, w - 16, 44, text, fs, '#FFFFFF', 800, 'center', lh=1.4, ls=-0.02, anim='mask', dur=.6, delay=round(d + .4, 2), **k)]
     if side:      # 대상이 가리지 않게 옆으로 뺀 꼬리표
         k.pop('clamp', None)
         x0 = X - 52 - w if side == 'l' else X + 52
@@ -1024,7 +1031,7 @@ def _plates_move(shot, n):
                 + [strip(n_, 136, (990 + i_ * 14, 736), t_, step=3, delay=round(T3 + .25 + i_ * .12, 2), walkT=.24) for i_, (n_, t_) in enumerate((('en12-d', (944, 786)), ('en12-d', (1000, 806)), ('re12-d', (1050, 788)), ('re12-d', (1102, 804))))]      # 빠져나온 4명이 원 안에 모인다
                 # 구조대원 2명이 구조대상자(민간)를 들것에 태워 들고 나와 → 구급대원에게 들것째 인계 → 임시의료소로(2026-12-27 사용자 요청, cut/r51_litter.py — 앞에 기다리는 시간 LEAD = T3 가 들어 있다)
                 + [img('s-litter.webp', 440, 480, 520, 360, fit='fill', step=3, anim='none')]
-                + ptag(79, 77.5, '집결 · 인원점검', TEAL, step=3, delay=round(T3 + 4.6, 2)) + tagat(842, 455, '구조대 — 들것 구조', RED_, step=3, delay=round(T3 + 1.2, 2)) + tagat(660, 560, '들것째 구급대에 인계', OR, side='l', step=3, delay=round(T3 + 4.0, 2)) + tagat(470, 905, '임시의료소로 이송', '#2FB4C2', side='l', step=3, delay=round(T3 + 6.4, 2)))
+                + ptag(79, 77.5, '집결 · 인원점검', TEAL, step=3, delay=round(T3 + 4.6, 2)) + tagat(842, 455, '구조대 — 들것 구조', RED_, step=3, delay=round(T3 + 1.2, 2)) + tagat(660, 560, '들것째 구급대에 인계', OR, side='l', step=3, delay=round(T3 + 4.0, 2)) + tagat(470, 800, '임시의료소로 이송', '#2FB4C2', side='b', step=3, delay=round(T3 + 6.4, 2)))
     if shot == 'handover':
         V = (1264, 985)      # 물탱크차와 떨어지게 앞으로(2026-12-27)
         hv = splate('handover', 1); hv['delay'] = 3.6
@@ -1460,27 +1467,30 @@ SL.append(slide('stage3', els, '[시간] 2분 · 클릭 1번\n장에 들어오�
 els = head('1부 평가 방법', '실기평가는 한 사람에 약 30분이다')
 TL = [('5분', '평가 안내', '가상환경 추첨', 5, '#5C7CA8'), ('20분', '가상(VR) 현장지휘', '상황관리 · 대응활동 · 인명구조 및 대원 안전', 20, OR), ('5분', '질의응답', '확인하지 못한 역량을 추가 평가', 5, '#55627A')]
 bx = 96
-els.append(dict(img('g-evalroom3.jpg', 96, 214, 274, 134, fit='cover', px=9, py=52, radius=12, anim='zoom', step=1, delay=.3), zoom=1.9))   # 평가 안내: 선착대장이 있는 칸
-els.append(dict(img('g-evalroom3.jpg', 1550, 214, 274, 134, fit='cover', px=93, py=52, radius=12, anim='zoom', step=3, delay=.3), zoom=1.9))   # 질의응답: 평가관 3명이 있는 칸
+els.append(S(96, 440, 1728, 124, 'rgba(255,255,255,.07)', shape='rect', radius=0, stroke='rgba(255,255,255,.22)', sw=2, anim='wipe', dur=.9))      # 첫 화면: 30분 전체 길이(빈 자) — 클릭마다 5 · 20 · 5분이 채워진다
+for x in (384, 1536): els.append(S(x - 1, 440, 2, 124, 'rgba(255,255,255,.22)', shape='rect', radius=0, anim='fade', delay=.7))
+els.append(T(96, 440, 1728, 124, '약 30분', 60, INK, 800, 'center', lh=1.1, valign='middle', anim='fade', delay=.5, exit=1, rd=0))
+els.append(img('g-room-one.webp', 96, 214, 274, 134, fit='cover', radius=12, anim='zoom', step=1, delay=.3))   # 평가 안내: 선착대장이 있는 칸
+els.append(img('g-room-three.webp', 1550, 214, 274, 134, fit='cover', radius=12, anim='zoom', step=3, delay=.3))   # 질의응답: 평가관 3명이 있는 칸
 els.append(dict(plate('entry', kb='zoom-in', anim='zoom'), x=384, y=214, w=1124, h=186, px=100, py=80, zoom=1.15, radius=16, step=2, delay=0.3))
 els.append(S(436, 318, 446, 72, 'rgba(10,17,38,.94)', shape='round', radius=10, step=2, anim='wipe', dur=.6, delay=.6))
 els.append(S(436, 318, 8, 72, OR, shape='rect', radius=0, step=2, anim='fade', delay=.6))
-els.append(T(466, 318, 404, 72, '혼자 지휘하는 <span style="color:#FFA45C">20분</span>', 36, '#FFFFFF', 800, lh=1.2, ls=-0.02, step=2, anim='mask', delay=.8, valign='middle'))
+els.append(T(466, 318, 404, 72, '혼자 지휘하는 <span style="color:#FFA45C">20분</span>', 36, '#FFFFFF', 800, lh=1.2, ls=-0.02, step=2, anim='mask', delay=.8, valign='middle', rk=4))
 for k, (m, a, b, n, col) in enumerate(TL):
     w = 1728 * n / 30
     els.append(S(bx, 414, w + (26 if k < 2 else 0), 150, col, '', 60, shape='block', depth=26, step=k + 1, anim='wipe', dur=.9))
-    els.append(T(bx, 440, w - (26 if k == 2 else 0), 124, '<span data-count="%d">%d</span>분' % (n, n), 60, '#FFFFFF', 800, 'center', lh=1.1, valign='middle', step=k + 1, anim='fade', delay=.3))
-    els.append(T(bx, 356 if k != 1 else 572, w, 40, a, 26, INK if k != 1 else OR, 800, 'center', step=k + 1, anim='fade', delay=.4))
+    els.append(T(bx, 440, w - (26 if k == 2 else 0), 124, '<span data-count="%d">%d</span>분' % (n, n), 60, '#FFFFFF', 800, 'center', lh=1.1, valign='middle', step=k + 1, anim='fade', delay=.3, **({'rd': 0} if k == 1 else {'rk': (2, 0, 7)[k]})))
+    els.append(T(bx, 356 if k != 1 else 572, w, 40, a, 26, INK if k != 1 else OR, 800, 'center', step=k + 1, anim='fade', delay=.4, rk=(1, 5, 6)[k]))
     bx += w
 for t, x in ((0, 96), (5, 384), (25, 1536), (30, 1824)):
     els.append(T(x - 60, 572, 120, 36, '%d분' % t, 24, MUTE, 700, 'center', anim='fade'))
 for k, (m, a, b, n, col) in enumerate(TL):
-    kw = {'step': k + 1}
+    kw = {'step': k + 1, 'rk': 8}
     if k < 2: kw['exit'] = k + 2
     els.append(T(96, 624, 1728, 50, '<b style="color:%s">%s</b>　%s' % (OR if k == 1 else INK, a, b), 30, SUB, 600, 'center', **kw))
 els.append(S(96, 690, 1728, 180, CARD, shape='round', radius=16, stroke=LINE, sw=2, step=4))
-els.append(T(136, 716, 1650, 44, '평가표로 보면', 28, TEAL, 800, step=4))
-els.append(T(136, 770, 1650, 90, '가상 현장지휘 20분 = 평가항목 ①~④ <b style="color:%s">90점</b>　·　질의응답 5분 = 평가항목 ⑤ <b style="color:%s">10점</b>' % (OR, OR), 34, INK, 700, step=4))
+els.append(T(136, 716, 1650, 44, '평가표로 보면', 28, TEAL, 800, step=4, rk=9))
+els.append(T(136, 770, 1650, 90, '가상 현장지휘 20분 = 평가항목 ①~④ <b style="color:%s">90점</b>　·　질의응답 5분 = 평가항목 ⑤ <b style="color:%s">10점</b>' % (OR, OR), 34, INK, 700, step=4, rk=10))
 els.append(band('20분 안에 지표 12개를 보여 줘야 한다' + ARW + '순서를 몸에 익힌다', 5))
 SL.append(slide('time30', els, '[시간] 2분 · 클릭 5번\n위쪽 입체 띠: 30분을 길이로 나눈 띠(5 · 20 · 5)가 클릭마다 자란다. 양 끝 5분 구간 위 그림 = 평가실(왼쪽: 선착대장이 있는 칸, 오른쪽: 질의응답을 하는 평가관 3명). 20분 구간 위 그림 = 가상 현장지휘 장면(미니어처 그림 — 펌프차와 건물로 진입하는 대원이 함께 보인다).\n(클릭) 평가 안내 5분 — 가상환경을 추첨한다. (클릭) 가상(VR) 현장지휘 20분. (클릭) 질의응답 5분. (클릭) 평가표와 잇기: ①~④ 항목 90점(7+20+49+14)은 현장지휘에서, ⑤ 질의응답 10점. (클릭) 띠.\n"20분에 지표 12개입니다. 하나에 2분이 채 안 됩니다."\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 평가방법: 평가안내 5분 → 현장지휘 20분 → 질의응답 5분. 「약 30분」은 세 시간을 더한 값이다.', '2분', SEC1))
 
@@ -1509,7 +1519,7 @@ els += [iso('fig-cmdr-point-l.webp', 132, y + 54, 106, 109.3, step=3, anim='rise
 TAGS = [ftag(66, 18, '추첨된 가상 재난환경', '#3A4A63', w=310, step=1, delay=2.4), ftag(69.7, 72.5, '무전으로 말한다', w=250, step=2, delay=.3), ftag(65.2, 42, '돌발 위기 상황', OR, w=240, side='l', step=3, delay=.3)]
 for t in TAGS: els += t
 els.append(lband('말 없는 판단은 안 보인다<br>무전으로 말해야 점수다', 4, 886, h=110))
-els += [img('s-radio-b.webp', 700, 877, 40, 119, step=4, anim='rise', delay=.3), img('s-wave.svg', 756, 896, 44, 58, step=4, anim='fade', delay=.8)]      # 세워서 살짝만 기울인 무전기(2026-12-28 사용자 요청), 핵심 띠 안에
+els += [img('s-radio-b.webp', 700, 877, 40, 119, step=4, anim='rise', delay=.3), img('s-wave-b.svg', 756, 896, 49, 58, step=4, anim='fade', delay=.8)]      # 세워서 살짝만 기울인 무전기(2026-12-28 사용자 요청), 핵심 띠 안에
 SL.append(slide('how', els, '[시간] 3분 · 클릭 4번\n(클릭) 가상환경 5개 가운데 1개를 추첨한 뒤 시작한다 — 매뉴얼 예시는 노래방 · 고시원 · 공사장 · 빌라 · 아파트. 오늘 교안은 빌라로 진행한다. (클릭) 평가관은 VR 화면과 무전 음성으로 행동을 관찰한다. 음성 인터뷰는 서로 얼굴을 보지 않는다(상호 블라인드). (클릭) 절차대로 지휘하는 중에 위기 상황이 갑자기 주어진다(그림의 전기차 화재는 교안의 예). (클릭) 띠 · 무전기.\n[참고] 실기평가관은 3명 이상이고 운영기관 밖의 평가관이 1명 이상 들어간다(3쪽).\n"머릿속으로만 판단하면 평가관은 알 수 없습니다. 오늘 3부에서 장면마다 말해야 할 핵심 단어를 함께 보는 이유입니다."\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 제5장 인증평가 공통사항(가상재난 시뮬레이션 평가방법, 평가관 구성). 가상환경 다섯 가지는 매뉴얼의 예시다.', '3분', SEC1))
 
 els = lhead('1부 평가 방법', '합격은 두 조건을 모두 채워야 한다', 'after', city=True)

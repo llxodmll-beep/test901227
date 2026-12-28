@@ -176,6 +176,23 @@ details.vnote[open]>summary{margin-bottom:6px;font-weight:700}
 #dueCard{scroll-margin-top:80px}
 @media (max-width:640px){.wip{grid-template-columns:minmax(0,1fr);gap:6px}.wip>.pill:last-child{justify-self:start}}
 @media (min-width:901px) and (max-width:1500px){header.top{flex-wrap:nowrap}#palBtn,header.top .brand h1 span{display:none}#q{flex-basis:160px;min-width:160px}header.top .tools{flex-wrap:nowrap}header.top .tools .btn{white-space:nowrap}#saveState:not(.err){max-width:15em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+/* 왼쪽 메뉴 위계 · 누르는 높이(2026-12-28 사용자 요청, 교안 목록 · 드론 왼쪽 메뉴와 같은 기준) — 묶음 제목 = 항목과 같은 16px 굵게, 항목은 들여 씀 · 동그라미는 빼고 지금 있는 곳만 주황 막대 · 연필은 숫자 자리에 · 길어지면 메뉴 안에서 스크롤 */
+html body nav.side a{position:relative;font-size:16px}html body nav.side .tsm-fold{font-size:16px}html body nav.side a .n{font-size:14px;color:#A9A9A5}html body nav.side a[aria-current="page"] .n{color:#121314}
+html body nav.side a[data-go]::before{content:none}html body nav.side a.addb,html body nav.side a.tool{font-size:16px;color:#B5B5B2}html body nav.side a:is(.addb,.tool):hover{color:#fff}
+html body a.nav-ghost{display:flex;align-items:center;box-sizing:border-box;padding:7px 10px 7px 24px;font-size:16px;color:#fff;background:#343333}html body .nav-ghost .grip{position:absolute;left:9px;top:50%;margin:-7px 0 0;opacity:.8}html body .nav-ghost .n{font-size:14px}html body .nav-ghost .ren{display:none}
+@media screen and (min-width:901px){
+ .shell{grid-template-columns:248px minmax(0,1fr)}
+ html body nav.side{max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(221,221,219,.25) transparent}
+ html body nav.side>*{flex:none}
+ html body nav.side a{min-height:38px;box-sizing:border-box;padding:7px 10px}
+ html body nav.side .tsm-fold~a{padding-left:24px}
+ html body nav.side a .t{white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.35}
+ html body nav.side a .grip{position:absolute;left:9px;top:50%;margin:-7px 0 0}
+ html body nav.side a[aria-current="page"]::before{content:'';display:block;position:absolute;left:0;top:9px;bottom:9px;align-self:stretch;width:4px;height:auto;margin:0;border:0;border-radius:0 3px 3px 0;background:#F0863A}
+ html body nav.side .tsm-fold{margin-top:12px;letter-spacing:0;color:#F2F2F0}
+}
+@media (min-width:901px) and (pointer:fine){html body nav.side a .ren{position:absolute;right:4px;top:4px;bottom:4px;width:30px;padding:0;font-size:14px;border-radius:6px}html body nav.side a:is(:hover,:focus-within) .ren{opacity:1}html body nav.side a:is(:hover,:focus-within) .ren+.n{visibility:hidden}html body nav.side a .ren:hover{background:rgba(125,125,125,.25)}html body nav.side a[aria-current="page"] .ren:hover{color:#121314}}
+@media (min-width:901px) and (pointer:coarse){html body nav.side a{min-height:44px}.shell{grid-template-columns:272px minmax(0,1fr)}}
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
@@ -509,8 +526,8 @@ const kpill=d=>`<span class="pill p-o">${esc(d.kind||'미분류')}</span>${d.wor
 const dday=d=>{if(!d.due)return '<span class="pill p-n">기한 미정</span>';const n=Math.round((new Date(d.due)-new Date(today))/864e5);return `<span class="pill ${n<0?'p-b':n<=3?'p-w':'p-n'}">기한 ${day(d.due)} · ${n<0?'지남 '+(-n)+'일':n===0?'오늘':'D-'+n}</span>`};
 function navHTML(){
   const r=route(),cnt=id=>S.docs.filter(d=>d.box===id).length,a=(to,t,n,extra='')=>`<a data-go="${to}"${r===to?' aria-current="page"':''}${extra}><span class="t">${esc(t)}</span>${n===undefined?'':`<span class="n">${n}</span>`}</a>`;
-  return a('home','첫 화면')+`<div class="grp">문서함</div>`+S.boxes.map(b=>`<a data-go="box-${b.id}" data-box="${b.id}" data-ord="box"${r==='box-'+b.id?' aria-current="page"':''}><i class="grip" aria-hidden="true"></i><span class="t">${esc(b.name)}</span><button class="ren" data-act="boxren" data-id="${b.id}" title="이름 바꾸기">✎</button><span class="n">${cnt(b.id)}</span></a>`).join('')
-   +`<a data-act="boxadd" style="color:var(--muted)"><span class="t">+ 문서함 추가</span></a><div class="grp">다시 쓰기</div>`+a('find','찾기 · 걸러 보기')+a('snips','문구 모음',(S.snips||[]).length)+a('trash','휴지통',(S.trash||[]).length)+`<div class="grp">도구</div><a class="tool" data-act="pal"><span class="t">빠른 열기</span><span class="kbd">Ctrl K</span></a><a class="tool" data-act="backup"><span class="t">전체 백업 받기</span></a><a class="tool" data-act="help"><span class="t">단축키 · 도움말</span><span class="kbd">?</span></a>`;
+  return a('home','첫 화면')+`<div class="grp">문서함</div>`+S.boxes.map(b=>`<a data-go="box-${b.id}" data-box="${b.id}" data-ord="box" title="${esc(b.name)}"${r==='box-'+b.id?' aria-current="page"':''}><i class="grip" aria-hidden="true"></i><span class="t">${esc(b.name)}</span><button class="ren" data-act="boxren" data-id="${b.id}" title="이름 바꾸기" aria-label="${esc(b.name)} 이름 바꾸기">✎</button><span class="n">${cnt(b.id)}</span></a>`).join('')
+   +`<a data-act="boxadd" class="addb"><span class="t">+ 문서함 추가</span></a><div class="grp">다시 쓰기</div>`+a('find','찾기 · 걸러 보기')+a('snips','문구 모음',(S.snips||[]).length)+a('trash','휴지통',(S.trash||[]).length)+`<div class="grp">도구</div><a class="tool" data-act="pal"><span class="t">빠른 열기</span><span class="kbd">Ctrl K</span></a><a class="tool" data-act="backup"><span class="t">전체 백업 받기</span></a><a class="tool" data-act="help"><span class="t">단축키 · 도움말</span><span class="kbd">?</span></a>`;
 }
 function card(d,q){const v=cur(d);const tg=tagsOf(d).length?`<div class="tg">${tagsOf(d).map(t=>'#'+esc(t)).join(' ')}</div>`:'';return `<a class="doc${SEL.has(d.id)?' sel':''}" data-go="d-${d.id}" data-doc="${d.id}" draggable="true"><button type="button" class="cdel" data-act="carddel" data-id="${d.id}" title="삭제 (휴지통으로)" aria-label="삭제">삭제</button><div class="pgs" data-pv="${esc(v.fid||'')}" data-id="${d.id}">${d.vers.length>1?`<u>${d.vers.length}판</u>`:''}<em>${esc(v.ext||'?')}</em>${pvCard(d,v)}</div>
   <div class="m"><div class="tt">${d.pin?'<span class="star">★</span> ':''}${hl(d.title,q)}</div><div class="row">${kpill(d)}</div>${tg}<div class="s">${day(d.at)} · ${fsize(v.size)}${d.box==='best'&&d.why?' · ★ '+esc(d.why):''}</div></div></a>`}

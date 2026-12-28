@@ -4,7 +4,7 @@
 # 기존 「소방 레퍼런스 — 차량 · 항공 · 복장 · 계급장 · 헬멧」(사진 · 근거)을 이 그림체로 옮기는 교안.
 # 주의: 다시 돌리면 웹 편집기에서 고친 내용이 사라진다(돌리기 전에 사용자에게 묻는다).
 # 그림이 새로 오면 taestep/media/iso/obj-<key>.jpg 로 넣고 다시 돌린다 → 「그림 대기」 칸이 그 그림으로 바뀐다.
-import os, sys, json
+import re, os, sys, json
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "ref-daily"))
 from lib import Deck, ROOT, NAVY, INK, MUT, LINE, ORG, PALE, WHITE
 
@@ -613,7 +613,7 @@ D.add(grid("k-more", "07 조각 · 그 밖", "오려 두고 아직 안 쓴 열 �
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import allpics as AP
 T8 = "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] "
-def cells(g): return [(AP.t(s), nm, {}) for s, nm in g]
+def cells(g): return [(AP.t(s), nm, dict(fit='contain') if re.search(r's-side-|radio-b|s-prop-', s) else {}) for s, nm in g]      # 투명 조각은 잘리지 않게 통째로
 def org(*gs): return T8 + " · ".join("%s = %s" % (nm, s) for g in gs for s, nm in g)
 def g8(sid, k, title, g, cols, band, more="", **kw): D.add(grid(sid, "08 " + k, title, cells(g), cols, band, org(g) + ("\n" + more if more else ""), **kw))
 D.add(section("sec-r", "08", "평가실 · 저녁 · 움직임", "평가실 두 칸 — 평가받는 사람과 평가관<br>주택가 낮 · 저녁, 운전실 시점, 움직이는 조각", AP.t("firstin-g-evalroom3.jpg"), fit="contain"))
