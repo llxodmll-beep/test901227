@@ -392,7 +392,7 @@
      3초쯤 쓰지 않으면 사라지고, 떠 있을 때 슬라이드를 누르면 (장은 넘기지 않고) 닫힌다. */
   const B = document.body, bar = $('bar'), LS = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, LSS = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { } };
   const mk = (tag, cls, html) => { const d = document.createElement(tag); if (cls) d.className = cls; if (html) d.innerHTML = html; return d; };
-  const grip = mk('button', 'play-grip'); grip.type = 'button'; grip.title = '메뉴'; grip.setAttribute('aria-label', '메뉴 열기'); grip.innerHTML = '<i></i>'; B.appendChild(grip);
+  const grip = mk('button', 'play-grip'); grip.type = 'button'; grip.title = '메뉴 (도움말 F1)'; grip.setAttribute('aria-label', '메뉴 열기'); grip.innerHTML = '<i></i>'; B.appendChild(grip);
   const corner = mk('div', 'play-pg'); B.appendChild(corner);
   let barT = 0, hold = false, topBar = null; const barOn = () => B.classList.contains('bar-on');
   const push = () => { const on = barOn() && !ended, h = on && topBar && TSAccess.isGuest ? topBar.offsetHeight : 0, nt = $('notes'), nOn = !nt.hidden && !ended, vOn = on && !pop.hidden, tall = innerHeight > innerWidth;
@@ -416,17 +416,39 @@
   guestTop();
   grip.addEventListener('click', e => { e.stopPropagation(); barOn() ? hideBar() : showBar(); });
   grip.addEventListener('touchend', e => { e.preventDefault(); showBar(); }); // 손잡이는 눌러도 · 그 위에서 밀어 올려도 열린다
-  addEventListener('mousemove', e => { if (e.clientY > innerHeight - 64 && !RD.on()) showBar(); }); // PC: 마우스를 맨 아래로
+  addEventListener('mousemove', e => { if (e.clientY > innerHeight - 64 && !RD.on() && !helpEl) showBar(); }); // PC: 마우스를 맨 아래로
   /* 쪽 번호(구석) — 켜고 끄기는 막대의 [쪽 번호] */
   const btPg = mk('button', '', '쪽<span> 번호</span>'); btPg.id = 'btPg'; btPg.title = '구석의 쪽 번호 보이기 · 감추기'; const pgSet = on => { B.classList.toggle('pg-off', !on); btPg.classList.toggle('on', on); LSS('taestep:pg', on ? '1' : '0'); };
   btPg.onclick = () => pgSet(B.classList.contains('pg-off')); pgSet(LS('taestep:pg') !== '0');
   new MutationObserver(() => { corner.textContent = $('pgNow').textContent + ' / ' + $('pgAll').textContent; }).observe($('pgNow'), { childList: true, characterData: true, subtree: true }); corner.textContent = $('pgNow').textContent + ' / ' + $('pgAll').textContent;
+  /* ---------- 도움말: 처음 한 번만 뜨는 안내를 언제든 다시 본다(막대의 [도움말] · F1 · ?) ----------
+     지금 기기에서 쓰는 방법과 지금 막대에 보이는 단추만 적는다. 떠 있는 동안 글쇠로 장이 넘어가지 않는다. */
+  const btHelp = mk('button', '', '<b>?</b><span> 도움말</span>'); btHelp.id = 'btHelp'; btHelp.title = '도움말 (F1)'; btHelp.setAttribute('aria-label', '도움말');
+  let helpEl = null, helpBack = null; const helpClose = () => { if (!helpEl) return; helpEl.remove(); helpEl = null; if (helpBack && helpBack.isConnected) helpBack.focus({ preventScroll: true }); };
+  const help = () => {
+    if (helpEl) return helpClose(); if (document.querySelector('#accModal')) return; const touch = matchMedia('(hover: none)').matches, has = i => $(i) && !$(i).hidden && getComputedStyle($(i)).display !== 'none', K = t => t.split(' ').map(x => `<kbd>${x}</kbd>`).join(' ');
+    const G = touch ? [
+      ['메뉴 꺼내기', [['아래 가운데 막대', '누르거나 밀어 올리기'], ['화면 아무 곳', '길게 누르기']]],
+      ['장 넘기기', RD.on() ? [['다음 · 이전', '아래 큰 단추'], ['다음 · 이전', '왼쪽 · 오른쪽으로 밀기']] : [['다음', '화면 오른쪽 누르기 · 왼쪽으로 밀기'], ['이전', '화면 왼쪽 누르기 · 오른쪽으로 밀기']]],
+      ['메뉴 단추', [['btGrid', '전체 장', '장을 골라 바로 가기'], ['btNotes', '노트', '발표 노트 보기'], ['btPres', '발표자 화면', '노트와 다음 장을 새 창에'], ['btVol', '소리', '음량 조절 · 끄기'], ['btPg', innerWidth > 760 ? '쪽 번호' : '쪽', '구석의 쪽 번호 켜고 끄기'], ['btFull', '전체 화면', '주소 줄 없이 크게 보기'], ['btEdit', '편집', '이 장을 편집 화면에서 열기'], ['btExit', '나가기', '교안 목록으로']].filter(x => has(x[0])).map(x => x.slice(1))]
+    ] : [
+      ['메뉴 꺼내기', [['마우스', '화면 맨 아래로 내리기'], ['아래 가운데 막대', '누르기']]],
+      ['장 넘기기', [['다음', K('→ 스페이스') + ' 또는 화면 오른쪽 누르기'], ['이전', K('←') + ' 또는 화면 왼쪽 누르기'], ['원하는 장으로', '장 번호를 치고 ' + K('Enter')], ['처음 · 끝 장', K('Home End')]]],
+      ['보기', [['btGrid', '전체 장', K('G')], ['btNotes', '발표 노트', K('N')], ['btPres', '발표자 화면', K('P')], ['btFull', '전체 화면', K('F')], ['wrap', '화면 잠깐 끄기', K('B') + ' 다시 누르면 켜짐'], ['btVol', '소리', K('+ −') + ' 끄기 ' + K('M')], ['btEdit', '이 장 편집', K('E')], ['btExit', '나가기', K('Esc')]].filter(x => has(x[0])).map(x => x.slice(1))]
+    ];
+    hideBar(); tip.classList.remove('on', 'long'); helpBack = document.activeElement;
+    helpEl = mk('div', 'modal play-help', `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="phT"><div class="ph-top"><h3 id="phT">발표 화면 도움말</h3><button type="button" class="btn pri">닫기</button></div><div class="ph-body">${G.map(g => `<section><h4>${g[0]}</h4><dl>${g[1].map(x => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl></section>`).join('')}</div></div>`);
+    B.appendChild(helpEl); const x = helpEl.querySelector('button'); x.onclick = helpClose; helpEl.addEventListener('click', e => { if (e.target === helpEl) helpClose(); }); x.focus({ preventScroll: true }); };
+  btHelp.onclick = e => { e.stopPropagation(); help(); };
+  addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key, q = k === 'F1' || k === '?';
+    if (!helpEl) { if (!q || e.target.closest && e.target.closest('input, textarea, #accModal')) return; e.preventDefault(); e.stopImmediatePropagation(); return help(); }
+    e.stopImmediatePropagation(); if (q || k === 'Escape') { e.preventDefault(); helpClose(); } else if (k === 'Tab') { e.preventDefault(); helpEl.querySelector('button').focus(); } }, true);
   /* ---------- 소리: 누르면 음량 막대가 펼쳐진다(음소거는 따로) ---------- */
   const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const SPK = n => `<svg class="hi" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4Z"/>${n === 0 ? '<path d="m16 9.5 5 5M21 9.5l-5 5"/>' : n === 1 ? '<path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/>' : '<path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/>'}</svg>`;
   const btVol = mk('button', 'play-vol'); btVol.id = 'btVol'; btVol.title = '소리 (＋ · － 음량, M 음소거)';
   const pop = mk('div', 'play-volpop', `<div class="pv-row"><button type="button" id="vMute" title="음소거 (M)"></button><input type="range" id="vRange" min="0" max="100" step="1" aria-label="음량"><b id="vNum" class="pv-num"></b></div><p id="vWhat"></p>`); pop.hidden = true; B.appendChild(pop);
-  const anchor = $('btFull') || $('btExit'); if (anchor) { bar.insertBefore(btVol, anchor); bar.insertBefore(btPg, anchor); } else { bar.appendChild(btVol); bar.appendChild(btPg); }
+  const anchor = $('btFull') || $('btExit'); if (anchor) { bar.insertBefore(btVol, anchor); bar.insertBefore(btPg, anchor); anchor.after(btHelp); } else { bar.appendChild(btHelp); bar.appendChild(btVol); bar.appendChild(btPg); }
   const level = () => vol.off || vol.v <= 0 ? 0 : vol.v < .5 ? 1 : 2;
   const vids = () => [...stage.querySelectorAll('.ts-slide.is-active video')], frames = () => stage.querySelectorAll('.ts-slide.is-active .ts-embed iframe').length;
   function applyVol() { // 배경 음악 + 지금 장의 영상. 일부러 소리를 끈 영상(교안 설정 · 음악과 겹치는 자동 영상)은 그대로 둔다
@@ -603,7 +625,7 @@
   /* 마우스 커서는 가만히 두면 감춘다(막대와는 별개) */
   let idle = 0; const wake = () => { B.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => B.classList.add('idle'), 2600); }; addEventListener('mousemove', wake); wake();
   /* 태블릿 · 휴대전화의 뒤로 가기 = 나가기 */
-  if (!ALONE && !EMBED) { try { history.pushState({ tsPlay: 1 }, '', location.href); } catch (e) { } addEventListener('popstate', () => back()); }
+  if (!ALONE && !EMBED) { try { history.pushState({ tsPlay: 1 }, '', location.href); } catch (e) { } addEventListener('popstate', () => { if (!helpEl) return back(); helpClose(); try { history.pushState({ tsPlay: 1 }, '', location.href); } catch (e) { } }); }
   /* 처음 한 번: 메뉴 꺼내는 법 */
-  if (!LS('taestep:playhint')) { setTimeout(() => { tip.textContent = matchMedia('(hover: none)').matches ? RD.on() ? '아래 막대를 밀어 올리면 메뉴' : '아래 손잡이를 누르거나 밀어 올리면 메뉴가 나옵니다' : '마우스를 화면 맨 아래로 가져가면 메뉴가 나옵니다'; tip.classList.add('on', 'long'); grip.classList.add('ping'); setTimeout(() => { tip.classList.remove('on', 'long'); grip.classList.remove('ping'); }, 3000); }, 900); LSS('taestep:playhint', '1'); }
+  if (!LS('taestep:playhint')) { setTimeout(() => { tip.textContent = matchMedia('(hover: none)').matches ? RD.on() ? '아래 막대를 밀어 올리면 메뉴' : '아래 손잡이를 누르거나 밀어 올리면 메뉴가 나옵니다' : '마우스를 화면 맨 아래로 가져가면 메뉴가 나옵니다 · 도움말 F1'; tip.classList.add('on', 'long'); grip.classList.add('ping'); setTimeout(() => { tip.classList.remove('on', 'long'); grip.classList.remove('ping'); }, 3000); }, 900); LSS('taestep:playhint', '1'); }
 })();
