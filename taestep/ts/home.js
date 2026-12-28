@@ -151,9 +151,11 @@
     const token = draw.token = {}; const pics = [...rb.querySelectorAll('.hm-rc'), ...box.querySelectorAll('.deck')];
     /* 카드마다 4장(표지 + 교안 전체에서 고르게 3장). 미리 만들어 둔 작은 그림 한 장(decks-thumb)을 바로 보이고,
        그 뒤에 고친 교안 · 잠긴 교안 · 이 기기의 작업본만 교안을 받아 그린다(한 번에 하나씩, 그림까지 다 준비된 뒤에 한꺼번에 보인다) */
-    const byId = new Map(items.map(x => [x.id, x])); let near = 9; /* 앞쪽 카드는 메인 화면에 있는 동안 미리 받아 둔다 */
+    const byId = new Map(items.map(x => [x.id, x])); let near = 9; const warm = []; /* 앞쪽 카드는 메인 화면에 있는 동안 미리 받아 둔다 */
     const wire = a => { const x = byId.get(a.dataset.id); a._key = keyOf(x); const old = keep.get(a._key), h = a.querySelector('.pic'); if (old) { h.replaceWith(old); a._done = 1; return; }
-      const t = A && A.isLocked(x.folder) ? null : TH[x.id]; if (!t) return; const im = new Image(); im.className = 'thm' + (t.n.length > 1 ? '' : ' solo'); im.alt = ''; im.loading = near-- > 0 ? 'eager' : 'lazy'; im.fetchPriority = 'low'; im.decoding = 'async'; im.draggable = false; im.onerror = () => { im.remove(); a._done = 0; a._late = 1; if (draw.io) draw.io.observe(a); }; im.src = TSStore.thumbUrl(x.id, t.h || t.m); h.prepend(im);
+      const t = A && A.isLocked(x.folder) ? null : TH[x.id]; if (!t) { h.classList.add('wait'); h.dataset.t = x.title; return; } /* 미리 만든 그림이 없는 교안(잠긴 폴더 · 새 작업본): 그리는 동안 제목을 보인다 */
+      if (t.s) { h.classList.add('pre'); h.style.backgroundImage = `url(data:image/webp;base64,${t.s})`; } /* 그림을 받는 동안 같은 색의 흐린 그림을 깐다 — 검은 칸이 보이지 않게 */
+      const im = new Image(); im.className = 'thm' + (t.n.length > 1 ? '' : ' solo'); im.alt = ''; const first = near-- > 0; im.loading = first ? 'eager' : 'lazy'; im.fetchPriority = first ? 'auto' : 'low'; im.decoding = 'sync'; if (!first) warm.push(im); im.draggable = false; im.onerror = () => { im.remove(); a._done = 0; a._late = 1; if (draw.io) draw.io.observe(a); }; im.src = TSStore.thumbUrl(x.id, t.h || t.m); h.prepend(im);
       h.querySelectorAll('.q').forEach((q, k) => { if (t.n[k]) q.dataset.n = t.n[k]; }); if (t.n.length === 1) h.classList.add('one'); if (t.m === x.modified && x.where === 'repo') a._done = 1; }; box.querySelectorAll('.deck').forEach(wire);
     /* 그 자리에서 그리는 일은 무겁다 — 목록이 다 뜬 다음, 그리고 화면을 움직이거나 누르지 않을 때만 한다. 기다리는 사이 화면 밖으로 나간 카드는 미루고 다시 보일 때 그린다 */
     const jobs = []; let busy = false; const idle = () => new Promise(r => window.requestIdleCallback ? requestIdleCallback(r, { timeout: 1200 }) : setTimeout(r, 60));
@@ -163,11 +165,16 @@
       const cv = v => { if (v.getAttribute('poster')) { v.preload = 'none'; v.removeAttribute('src'); v.load(); } }; host.classList.add('making');
       const qs = host.querySelectorAll(':scope > .q'); if (!qs.length) { TS.thumb(d, d.slides[0], 0, d.slides.length, host); host.querySelectorAll('video').forEach(cv); }
       else { const L = TS.pick4(d); host.classList.toggle('one', L.length === 1); for (let k = 0; k < qs.length; k++) { const q = qs[k]; if (!L[k]) { q.classList.add('none'); continue; } q.classList.remove('none'); TS.thumb(d, L[k][0], L[k][1], d.slides.length, q); q.dataset.n = L[k][1] + 1; q.querySelectorAll('video').forEach(cv); /* 목록의 작은 그림은 영상을 받지 않고 표지 그림만 쓴다 */ await quiet(); if (draw.token !== token) { a._done = 0; return; } } }
-      await TS.settled(host, 4000); host.classList.remove('making'); host.classList.add('made'); const im = host.querySelector(':scope > .thm'); if (im) setTimeout(() => im.remove(), 260); };
+      await TS.settled(host, 4000); host.classList.remove('making', 'wait'); host.classList.add('made'); const im = host.querySelector(':scope > .thm'); if (im) setTimeout(() => { im.remove(); host.classList.remove('pre'); host.style.backgroundImage = ''; }, 260); };
+    /* 화면이 뜬 뒤 나머지 카드의 그림을 위에서부터 네 장씩 미리 받는다 — 내릴 때는 이미 와 있다. 데이터 절약을 켠 기기에서는 하지 않는다 */
+    const saver = navigator.connection && navigator.connection.saveData; const heat = async () => { while (draw.token === token) { const im = warm.shift(); if (!im) { if (k >= items.length) return; await new Promise(r => setTimeout(r, 120)); continue; } if (im.complete && im.naturalWidth) continue; await new Promise(r => { im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }); setTimeout(r, 6000); im.loading = 'eager'; }); } };
+    if (!saver) setTimeout(() => { for (let i = 0; i < 4; i++) heat(); }, 500);
     if (draw.io) draw.io.disconnect();
     if (window.IntersectionObserver) { draw.io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { draw.io.unobserve(e.target); jobs.push(e.target); pump(); } }), { rootMargin: '300px' }); pics.forEach(a => { if (!a._done) draw.io.observe(a); }); }
     else { jobs.push(...pics); pump(); }
     backTo();
+    /* 지금 화면에 보이는 카드의 그림부터 받는다(발표에서 돌아오면 목록 가운데에서 시작한다) */
+    if (!$('decks').closest('[hidden]')) [...box.querySelectorAll('.pic > .thm')].forEach(im => { const r = im.parentNode.getBoundingClientRect(); if (r.width && r.bottom > 0 && r.top < innerHeight) { im.fetchPriority = 'high'; im.loading = 'eager'; } });
     let k = cut; const rest = () => { if (draw.token !== token || k >= items.length) return; const n = box.children.length; box.insertAdjacentHTML('beforeend', cards(items.slice(k, k += st.view === 'table' ? 12 : 6)));
       [...box.children].slice(n).forEach(a => { wire(a); if (a._done) return; if (draw.io) draw.io.observe(a); else { jobs.push(a); pump(); } }); setTimeout(rest, 24); }; if (k < items.length) requestAnimationFrame(() => setTimeout(rest, 60));
   }

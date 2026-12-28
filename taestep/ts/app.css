@@ -1425,3 +1425,7 @@ svg.fv { width: 15px; height: 15px; flex: none; fill: none; stroke: #A9A9A5; str
 /* 교안 목록 팝업 · 카드 [⋯] 메뉴 (2026-12-29 정기 개선): 편집 화면 팝업과 같은 크기 */
 .hm-pop button { height: 40px; font-size: 15px; } .modal .sheet :is(li, .repo-url) { font-size: 15px; } .modal .sheet .repo-url { min-height: 40px; }
 @media (pointer: coarse) { .hm-pop button { height: 44px; } }
+/* 카드 그림이 오기 전 (2026-12-29): 검은 칸 대신 그 교안의 흐린 그림, 그림이 없는 교안은 제목 */
+body.home .deck .pic.pre { background-size: 100% 100%; } body.home .pic.pre .q { background: none; } .deck-table .pic.pre:not(.one) { background-size: 200% 200%; }
+body.home .deck .pic.wait { background: #232324; } body.home .pic.wait .q { background: none; } .pic.wait .q::after { display: none; }
+.deck-grid .pic.wait::before { content: attr(data-t); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0 12%; font-size: 17px; font-weight: 700; line-height: 1.45; text-align: center; word-break: keep-all; color: #A9A9A5; }
