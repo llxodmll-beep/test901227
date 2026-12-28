@@ -752,6 +752,24 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .wr-btns button { font-size: 24px; font-weight: 700; color: #e9eef6; height: 52px; padding: 0 16px; border-radius: 12px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18); transition: background .2s; }
 .wr-btns button:hover { background: rgba(255, 255, 255, .16); } .wr-btns button[data-a="go"] { background: #ff7a45; border-color: #ff7a45; color: #fff; } .wr-btns button.off { opacity: .4; }
 .ts-el.wg-hot .tx-in { color: #ffb380; text-shadow: 0 0 20px rgba(255, 122, 69, .7); transition: color .5s, text-shadow .5s; }
+/* 회전 시계 납작한 모양(look: 'flat'): 빛 · 파랑 없이 호박색 하나 */
+.wr-flat { gap: 14px; } .wr-flat .wr-hd { height: 44px; align-items: center; } .wr-flat .wr-hd span { color: #B9B4AA; font-size: 28px; } .wr-flat .wr-clock, .wg-rotation.run .wr-flat .wr-clock { font: 400 46px/1 'Bebas Neue', var(--sans, sans-serif); color: #D6D2C9; text-shadow: none; }
+.wr-big { position: relative; flex: 1; min-height: 0; display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: 1fr 14px 74px; column-gap: 30px; align-items: center; background: #212225; border-left: 6px solid #4A4946; transition: border-color .4s; } .wr-big.live { border-left-color: #E8A45C; }
+.wb-no { padding-left: 34px; font: 400 170px/1 'Bebas Neue', var(--sans, sans-serif); color: #8B877F; white-space: nowrap; } .wr-big.live .wb-no { color: #F4F1EA; }
+.wb-no small { margin-left: 8px; font: 800 64px/1 var(--sans, sans-serif); } .wb-no small.wb-end { margin: 0; font-size: 110px; } .wb-t span span { display: inline-block; } .wr-big.on ~ .wr-ft .wr-now { visibility: hidden; }
+.wb-t { display: flex; flex-direction: column; gap: 6px; min-width: 0; } .wb-t em { font-style: normal; font-size: 30px; font-weight: 700; color: #B9B4AA; } .wr-big.live .wb-t em { color: #E8A45C; } .wb-t span { font-size: 36px; font-weight: 700; color: #F4F1EA; word-break: keep-all; line-height: 1.3; }
+.wb-left { padding-right: 34px; font: 400 170px/1 'Bebas Neue', var(--sans, sans-serif); color: #8B877F; font-variant-numeric: tabular-nums; } .wr-big.live .wb-left { color: #E8A45C; }
+.wb-bar { position: relative; grid-column: 1 / -1; align-self: stretch; background: #34343A; } .wb-bar > i { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: #E8A45C; transition: transform 1s linear; } .wb-bar > u { position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: #17181A; }
+.wb-nx { grid-column: 1 / -1; align-self: stretch; display: flex; justify-content: space-between; align-items: center; padding: 0 34px; font-size: 30px; font-weight: 600; color: #D6D2C9; transition: background .4s, color .4s; } .wr-big.call .wb-nx { background: #E8A45C; color: #17181A; animation: wr-call 1.6s ease-in-out infinite; } .wb-nx b { font-size: 34px; font-weight: 800; }
+@keyframes wr-call { 50% { background: #C98A48; } }
+.wr-flat .wr-rows.wr-c2 { grid-auto-flow: row; grid-template-columns: repeat(7, 1fr); grid-template-rows: none !important; gap: 8px; }
+.wr-flat .wr-row { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 2px; height: 86px; padding: 0 12px; border: 0; border-radius: 0; background: #212225; box-shadow: none; } .wr-flat .wr-c2 .wr-row { padding: 0 12px; gap: 2px; }
+.wr-flat .wr-c2 .wr-no { font: 400 36px/1 'Bebas Neue', var(--sans, sans-serif); color: #D6D2C9; } .wr-flat .wr-c2 .wr-tm { font: 400 27px/1.1 'Bebas Neue', var(--sans, sans-serif); color: #B9B4AA; white-space: nowrap; } .wr-flat .wr-tag { display: none; } .wr-flat .wr-fill { top: 4px; background: #4A3A28; }
+.wr-flat .wr-row.cur { box-shadow: inset 0 4px #E8A45C; } .wr-flat .wr-row.cur .wr-no { color: #E8A45C; } .wr-flat .wr-row.cur .wr-tm { color: #F4F1EA; } .wr-flat .wr-row.next { border: 0; box-shadow: inset 0 0 0 3px #E8A45C; animation: none; } .wr-flat .wr-row.done { opacity: .5; } .wr-flat .wr-row.done .wr-fill { background: none; }
+.wr-flat .wr-ft { height: 56px; margin: 0; } .wr-flat .wr-now, .wg-rotation.run .wr-flat .wr-now { color: #D6D2C9; }
+.wr-flat .wr-btns button { height: 56px; border: 0; border-radius: 4px; background: #2D2D30; color: #ECE9E2; } .wr-flat .wr-btns button:hover { background: #3B3B3E; } .wr-flat .wr-btns button[data-a="go"] { background: #E8A45C; color: #17181A; } .wr-flat .wr-btns button[data-a="snd"] { filter: grayscale(1); }
+.ts-el.wg-on, .ts-el.wg-on * { color: #E8A45C !important; }
+@media (prefers-reduced-motion: reduce) { .wr-big.call .wb-nx { animation: none; } .wb-bar > i { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .ts-el .ch, .wa-air::after, .wg-gauge .wg-ndl-q, .wr-row.next { animation: none !important; } }
 
 /* 단계 길잡이(rail) */
