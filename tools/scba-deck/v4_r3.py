@@ -494,7 +494,27 @@ def p17(s):
     s['els'][:0] = back; s['els'] += front
     note(s, 17, '줄 표를 비치 그림(설명용 생성 그림)과 번호로 바꿈 — 그림 위 1~4 와 오른쪽 점검 항목이 같은 번호, 5(이산화탄소 방호구역)는 그림에 없는 곳이라 빈 동그라미. 번호는 화면에서 짝을 찾는 표시이고 점검표 번호가 아님 · 재검사는 5년 · 3년을 크게, 햇수 칸 길이로 비교(예시) · 보관은 아래 칸. 문구 · 근거 · 클릭 3번 그대로(화살표 → 는 자리로 대신)')
 
-FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11, 12: p12, 13: p13, 14: p14, 15: p15, 16: p16, 17: p17}
+def p18(s):
+    # 영상을 제목 바로 아래까지 키우고, 줄 목록 → 누가(작게) · 무엇을(크게) 네 칸. 마지막 칸(오늘 실습의 확인자)만 호박색으로 채움
+    drop(s, 'r3-18*', 's18-r0', 's18-r1', 's18-r2', 's18-r3', 's18-r4')
+    for e in s['els']: e.pop('ao', None)
+    el(s, 's0401').update(x=128, y=212, w=1180, h=664, delay=0.2)
+    el(s, 's0402').update(y=888, w=1180, delay=0.4)
+    el(s, 's18-lh').update(x=1340, y=208, w=452, h=44, color=SUB)
+    W = [('강사 1명이', '착용'), ('교육생 1명이 착용 카드를', '소리 내어 읽음'), ('착용자는 단계마다', '복창'), ('오늘 실습에서는', '확인자가 이 역할')]
+    back = []; front = []
+    for k, (a, b) in enumerate(W):
+        y, st, on = 264 + k * 156, k + 1, k == 3; ink = '#17181A' if on else HEAD
+        back += [R(f'r3-18b{k}', 1340, y, 452, 144, AMB if on else '#212225', step=st, anim='wipe', dur=0.45)]
+        if not on: back += [R(f'r3-18e{k}', 1340, y, 4, 144, AMB, step=st, anim='fade', dur=0.35)]
+        n = el(s, f's18-n{k}'); n.update(x=1368, y=y + 30, w=64, h=88, html=str(k + 1), fs=88, lh=1, font=NUM, weight=400, color='#17181A' if on else AMB, step=st, anim='rise', dur=0.5, delay=0.15, rk=10 * st)
+        i = el(s, f's18-i{k}'); i.pop('emph', None)
+        i.update(x=1442, y=y + 24, w=344, h=38, html=a, fs=27, lh=1.4, weight=600, color='#2A2118' if on else '#D6D2C9', step=st, anim='rise', dur=0.5, delay=0.25, rk=10 * st + 1)
+        front += [T(f'r3-18v{k}', 1442, y + 60, 344, 62, b, 42, ink, 800, lh=1.4, ls=-0.03, step=st, anim='rise', dur=0.55, delay=0.38, rk=10 * st + 2)]
+    s['els'][:0] = back; s['els'] += front
+    note(s, 18, '영상을 가로 1180 으로 키움 · 줄 목록 → 네 칸: 누가 하는지는 작게, 하는 일(착용 · 읽음 · 복창 · 확인자)은 크게. 넷째 칸만 호박색으로 채워 오늘 실습과 이음(밑줄 대신). 문구 · 영상 · 클릭 4번 그대로')
+
+FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11, 12: p12, 13: p13, 14: p14, 15: p15, 16: p16, 17: p17, 18: p18}
 def main():
     d = json.load(open(V4, encoding='utf-8'))
     for a in sys.argv[1:]:
