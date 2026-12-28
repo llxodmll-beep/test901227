@@ -80,14 +80,15 @@ def cut(n):
 
 def fx(a, k):
     import random; R = random.Random(7); W, H = a.size; o = a.copy(); z = Image.new('RGBA', (W * 2, H * 2)); g = ImageDraw.Draw(z)
-    if k == 'crack':      # 벽을 가로지르는 갈라짐(굵은 줄기 하나 + 잔가지)
+    if k.startswith('crack'):      # 벽을 가로지르는 갈라짐(굵은 줄기 하나 + 잔가지)
         def go(x, y, dx, dy, w, n):
             for i in range(n):
                 nx, ny = x + dx * R.uniform(.6, 1.3) + R.uniform(-9, 9), y + dy * R.uniform(.6, 1.3) + R.uniform(-9, 9)
                 g.line((x + 3, y + 3, nx + 3, ny + 3), fill=(255, 226, 226, 150), width=round(w)); g.line((x, y, nx, ny), fill=(24, 14, 24, 255), width=max(2, round(w)))
                 if w > 5 and R.random() < .42: go(nx, ny, R.choice((-1, 1)) * R.uniform(14, 30), R.uniform(8, 24), w * .45, R.randint(3, 6))
                 x, y = nx, ny; w = max(2, w * .965)
-        go(W * .72, 0, W * .02, H * .075, 15, 32); go(W * 1.42, H * 2, W * .012, -H * .07, 10, 20)
+        go(W * .72, 0, W * .02, H * .075, 15, 32)
+        if k == 'crack': go(W * 1.42, H * 2, W * .012, -H * .07, 10, 20)
         a.alpha_composite(z.resize((W, H), Image.LANCZOS))
     else:      # 외장재가 떨어진 자국 + 아래로 떨어지는 조각
         c = cut('s-scar-b'); c = c.crop((round(c.width * .04), round(c.height * .22), c.width, c.height)); c = c.crop(c.getchannel('A').point(lambda v: 255 if v > 60 else 0).getbbox()); h = H * .86; c = c.resize((round(c.width * h / c.height), round(h)), Image.LANCZOS); cx = round(W * .3 - c.width / 2); a.alpha_composite(c, (max(0, cx), 4))
@@ -97,7 +98,7 @@ def fx(a, k):
         a.alpha_composite(z.resize((W, H), Image.LANCZOS))
     # 벽(분홍빛 면)에만 남긴다 — 창 · 문 · 나무 위로 지나가지 않게
     r, g_, b, _ = o.split(); m = Image.new('L', a.size); m.putdata([255 if p > 168 and q > 110 and t > 118 and p > q + 14 else 0 for p, q, t in zip(r.getdata(), g_.getdata(), b.getdata())])
-    m = m.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(.8)) if k == 'crack' else Image.new('L', a.size, 255)
+    m = m.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(.8)) if k.startswith('crack') else Image.new('L', a.size, 255)
     return Image.composite(a, o, m)
 
 
@@ -114,6 +115,38 @@ def make(n, form):
             a.alpha_composite(c, (max(0, round(W * cx - c.width / 2)), 0) if 0 else (0, 0)) if 0 else a.paste(c, (round(W * cx - c.width / 2), round(H * by - c.height)), c)
     if d.get('fx'): a = fx(a, d['fx'])
     bg = Image.new('RGBA', a.size, (13, 20, 40, 255)); bg.alpha_composite(a); return ImageEnhance.Color(bg.convert('RGB')).enhance(1.08)
+
+
+# 화면을 채우는 큰 그림(가로) — 클릭 한 번에 한 묶음씩 크게 보여 주는 해설 쪽(gen.py 의 STAGE, 2026-12-28). -g = 1.42:1(여섯 칸) · -h = 2.1:1(네 칸)
+# f(칸 모양) → (가로/세로, 그림 폭). g·h = 30쪽, i = 두 칸 줄(549×282), j = 세 칸 줄(360×282), k = 한 줄 세 칸(360×600)
+WIDE = {
+ 'g': (1.42, 724, {'ball': ('29_4.jpg', 300, 400, 560), 'crack': ('24_2.jpg', 905, 395, 215), 'hot': ('29_1.jpg', 345, 455, 470), 'hyd': ('35_5.jpg', 365, 185, 215), 'down': ('29_4.jpg', 980, 680, 620), 'def': ('37_2.jpg', 960, 510, 560)}),
+ 'h': (2.1, 1100, {'crew': ('s-lens-atk-w-u.webp', 760, 560, 1500), 'out': ('46_1.jpg', 870, 556, 290), 'all': ('g-ex-safety.jpg', 650 * 1.92, 552 * 1.92, 580 * 1.92), 'say': None}),
+ 'i': (1.95, 1100, {'resc': ('43_1.jpg', 740, 172, 340), 'cut': ('43_1.jpg', 720, 300, 760), 'door': ('35_2b.jpg', 628, 588, 340), 'near': ('35_2b.jpg', 445, 716, 420), 'stage': ('35_2b.jpg', 1217, 920, 380), 'def': ('37_2.jpg', 960, 510, 620),
+      'fire': ('24_2.jpg', 848, 362, 300), 'face': ('26_2.jpg', 1020, 500, 820), 'act': ('43_1.jpg', 770, 392, 480), 'lead': ('37_1.jpg', 495, 762, 330), 'vic': ('24_2.jpg', 838, 254, 240), 'res': ('35_5.jpg', 880, 590, 640), 'ev': ('s-ch-ev5.webp', 960, 1150, 1800), 'ball': ('29_4.jpg', 330, 430, 640), 'crack': ('24_2.jpg', 905, 405, 260)}),
+ 'j': (1.28, 724, {'def': ('37_2.jpg', 960, 510, 520), 'burn': ('46_0.jpg', 800, 310, 480), 'env': ('24_0.jpg', 930, 800, 520), 'go': ('29_2.jpg', 790, 610, 540), 'act': ('43_1.jpg', 790, 392, 360), 'fall': ('41_5.jpg', 512, 700, 290), 'pole2': ('auto',), 'gas2': ('auto',)}),
+ 'k': (.6, 724, {'pin': ('26_3.jpg', 512, 600, 240), 'run': ('auto',), 'go': ('29_2.jpg', 700, 612, 275)}),
+}
+
+
+def sides4(out):      # 27쪽 방면 넷 — 26쪽 드론 영상에서(r68_sizeup.py 와 같은 자리, 넓은 판)
+    import cv2
+    v = cv2.VideoCapture(M + 'firstin-v-orbit-g.mp4'); L = []
+    for n, t, cx, cy, w in (('A', .3, 1040, 575, 900), ('B', 3.4, 960, 575, 900), ('C', 7.6, 880, 560, 940), ('D', 13.2, 960, 540, 940)):
+        v.set(cv2.CAP_PROP_POS_MSEC, t * 1000); f = v.read()[1]; a = Image.fromarray(f[..., ::-1]); k = a.width / 1920; w *= k; h = w / 1.95; x = min(max(0, cx * k - w / 2), a.width - w); y = min(max(0, cy * k - h / 2), a.height - h)
+        a = ImageEnhance.Color(a.crop((round(x), round(y), round(x + w), round(y + h))).resize((1100, 564), Image.LANCZOS)).enhance(1.08); a.save(out + 'firstin-s-dx-side%s-i%s.webp' % (n, V), quality=84, method=6); L.append(a)
+    return L
+
+
+def wide(n, f):
+    ar, W, Q = WIDE[f]; H = round(W / ar)
+    if Q[n] is None:      # 무전하는 지휘관(상반신)
+        a = crop(BG, 1300, 350, 700, ar).resize((W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(9)); a = Image.blend(a, Image.new('RGBA', a.size, (16, 24, 48, 255)), .35); c = cut('s-key-say-u.webp'); c = c.crop(c.getbbox()); k = H * 1.12 / c.height; c = c.resize((round(c.width * k), round(c.height * k)), Image.LANCZOS); a.paste(c, ((W - c.width) // 2, round(H * .05)), c)
+    elif Q[n][0] == 'auto':      # 흐린 배경 + 조각 하나
+        d = D[n]; a = crop(*d['bg'], ar).resize((W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(8)); a = Image.blend(a, Image.new('RGBA', a.size, (16, 24, 48, 255)), .42); q = d['add'][0][0]; c = cut(q); c = c.crop(c.getchannel('A').point(lambda v: 255 if v > 20 else 0).getbbox()); k = min(H * .9 / c.height, W * .84 / c.width); c = c.resize((round(c.width * k), round(c.height * k)), Image.LANCZOS); a.paste(c, ((W - c.width) // 2, H - c.height - round(H * (.03 if ar > 1 else .14))), c)
+    else: a = crop(*Q[n], ar).resize((W, H), Image.LANCZOS)
+    if n == 'crack': a = fx(a, 'crack1')
+    return ImageEnhance.Color(a.convert('RGB')).enhance(1.08)
 
 
 # 화면을 채우는 큰 그림(세로) — 30쪽 견본: 이름 → (파일, x, y, 폭) · 비율은 폭/높이
@@ -134,7 +167,11 @@ def big(n):
     return ImageEnhance.Color(a.convert('RGB')).enhance(1.08)
 
 
-if __name__ == '__main__' and sys.argv[1:2] == ['big']:
+if __name__ == '__main__' and sys.argv[1:2] == ['wide']:
+    J = [(n, f) for f in (sys.argv[3] if len(sys.argv) > 3 else WIDE) for n in WIDE[f][2]]; z = Image.new('RGB', (5 * 390, (len(J) + 4) // 5 * 310), (20, 20, 24)); g = ImageDraw.Draw(z)
+    for i, (n, f) in enumerate(J): a = wide(n, f); a.save(os.environ['OUT'] + 'firstin-s-dx-%s-%s%s.webp' % (n, f, V), quality=84, method=6); a.thumbnail((384, 304)); z.paste(a, (i % 5 * 390, i // 5 * 310)); g.text((i % 5 * 390 + 4, i // 5 * 310 + 4), n + f, fill='yellow')
+    z.save(sys.argv[2], quality=92)
+elif __name__ == '__main__' and sys.argv[1:2] == ['big']:
     L = ['act', 'def', 'both', 'ball', 'crack', 'hot', 'hyd', 'down', 'crew', 'say', 'out', 'all']; z = Image.new('RGB', (12 * 300, 500))
     for i, n in enumerate(L):
         a = big(n); a.save(os.environ['OUT'] + 'firstin-s-dx-%s-b%s.webp' % (n, V), quality=84, method=6); a.thumbnail((296, 500)); z.paste(a, (i * 300, 0))
