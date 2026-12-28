@@ -202,7 +202,7 @@
     /* 한 줄에 놓인 짧은 것은 옆 글에 붙인다 — 「핵심 · 1 · A · 5개」는 앞에, 「7점 · 지표 1개」는 뒤에 */
     const mid = o => (o.y + o.b) / 2, side = (o, a, d) => a.filter(p => p !== o && !p.gone && !/^\d+\s*[개점분]?$/.test(p.t) && Math.abs(mid(p) - mid(o)) < (/^\d$/.test(o.t) ? 60 : 26) && (d < 0 ? p.x < o.x : p.x > o.x && p.x - o.r < 60)).sort((p, q2) => d * (p.x - q2.x))[0];
     /* 숫자와 단위가 따로 놓인 것(7 + 층 이상)은 한 낱말로 */
-    const UNIT = /^(층|분|명|대|건|회|번|일|년|개|시간|항목|문항|가지|점|초|배|장|쪽|천원|만|억|L|ℓ|bar|dB|MPa|㎡|kg|km|mm|cm|m|%|p)(\s|$|·|\()/;
+    const UNIT = /^(층|분|명|대|건|회|번|일|년|개|시간|항목|문항|가지|점|초|배|장|쪽|천원|만|억|L|ℓ|bar|dB|MPa|㎡|kg|km|mm|cm|m|%|p)(\s|$|·|\()|^지표$/;
     const units = a => { a.forEach(o => { if (!/^[\d.,]+$/.test(o.t)) return; const u = a.filter(p => p !== o && !p.gone && UNIT.test(p.t) && p.t.length <= 9 && p.x > o.x && p.x - o.r < 60 && Math.abs(p.b - o.b) < 60 || (p !== o && !p.gone && UNIT.test(p.t) && p.t.length <= 9 && p.x > o.x && p.x - o.r < 40 && Math.abs(mid(p) - mid(o)) < 70) || (o.fs >= 60 && p !== o && !p.gone && UNIT.test(p.t) && p.t.length <= 9 && Math.abs(p.x - o.x) < 12 && p.y > o.y && p.y - o.b < 40)).sort((p, q2) => p.x - q2.x)[0]; if (!u) return; o.t += u.t; o.e = { ...o.e, html: esc(o.t) }; o.r = Math.max(o.r, u.r); u.gone = 1; }); return a.filter(o => !o.gone); };
     const join = a => { a = units(a); a.forEach(o => { const m = /핵심$|^[0-9A-F①-⑤]$|^\d+\s*[개점]$|^(호출|응답|송신|복창)$/.test(o.t) && side(o, a, 1);
       if (o.e.type === 'text' && (SCORE ? /^(\d+\s*점?|지표 \d+개)$/ : /^\d+\s*점$/).test(o.t) && !(m && m.x < o.r)) { const n = side(o, a, -1); if (n) { (n.suf = n.suf || []).push(o); o.gone = 1; return; } }
