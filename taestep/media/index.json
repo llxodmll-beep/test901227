@@ -6935,6 +6935,18 @@
   {
    "src": "media/tongje-dial-veil.png",
    "name": "통제단 · 다이얼 어둡게 가림"
+  },
+  {
+   "src": "media/iso/ic-pump-n.png",
+   "name": "통제단 입체 아이콘 · 펌프차(새로 그린 판)"
+  },
+  {
+   "src": "media/iso/ic-horn-n.png",
+   "name": "통제단 입체 아이콘 · 확성기(새로 그린 판)"
+  },
+  {
+   "src": "media/iso/ic-amb-n.png",
+   "name": "통제단 입체 아이콘 · 구급지휘반(새로 그린 판)"
   }
  ]
 }
