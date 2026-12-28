@@ -243,7 +243,9 @@ const periodShort=p=>{const m=String(p||'').match(/'?\d{2}\.\s*\d{1,2}\.\s*\d{1,
 
 /* ── 화면 ── */
 const TABS=[['home','종합'],['edu','교육'],['exam','평가'],['people','인원 찾기'],['post','보직 현황'],['plan','연간 일정'],['sys','훈련 시스템'],['data','자료']];
-function drawTabs(){const t=$('#tabs');t.hidden=false;t.innerHTML=TABS.map(([k,l])=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${l}${k==='data'&&D&&D.warn.length?`<span class="cnt">${D.warn.length}</span>`:''}</button>`).join('');const on=t.querySelector('[aria-selected="true"]');if(on){const a=on.offsetLeft-t.offsetLeft,r=a+on.offsetWidth;if(a<t.scrollLeft||r>t.scrollLeft+t.clientWidth)t.scrollLeft=a-(t.clientWidth-on.offsetWidth)/2}}
+/* 탭 묶음 — 제목을 누르면 접고 펼친다(ts/menu.js 의 fold) */
+const TGRP={edu:'교육 · 평가',people:'인원',plan:'운영 · 자료'};
+function drawTabs(){const t=$('#tabs');t.hidden=false;t.innerHTML=TABS.map(([k,l])=>(TGRP[k]?`<div class="grp">${TGRP[k]}</div>`:'')+`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${l}${k==='data'&&D&&D.warn.length?`<span class="cnt">${D.warn.length}</span>`:''}</button>`).join('');const on=t.querySelector('[aria-selected="true"]');if(on){const a=on.offsetLeft-t.offsetLeft,r=a+on.offsetWidth;if(a<t.scrollLeft||r>t.scrollLeft+t.clientWidth)t.scrollLeft=a-(t.clientWidth-on.offsetWidth)/2}}
 function go(t,o){if(t!==tab)pf.lim=60;tab=t;CV.play=true;ICTCYear.fresh();if(o)Object.assign(pf,{q:'',f:'all',lv:'',org:'',lim:60},o);render();scrollTo(0,0)}
 function render(){calc();drawTabs();$('#saveBtn').disabled=!dirty||lockedOut;const m=$('#main');
   if(lockedOut){m.innerHTML=`<section class="card empty"><h3>저장된 자료를 열 수 없습니다</h3><p>이 기기의 관리자 열쇠가 자료를 잠근 열쇠와 다릅니다. TAESTEP 메인에서 관리자로 다시 들어가거나 복구 키로 열쇠를 맞춘 뒤 새로 고쳐 주세요. 덮어쓰지 않도록 저장은 막아 두었습니다.</p></section>`;return}
