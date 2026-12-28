@@ -2589,6 +2589,9 @@ def center_marks(S_):
         s['els'] = new
     print('가운데 맞춘 번호', n)
 center_marks(deck['slides'])
+for _s in SL:      # 무전기를 건네는 그림 = 상징 그림(2026-12-28 사용자 요청)
+    if _s['id'] in ('tier', 'div4', 'sc-handover', 'ex-handover', 'flow') and '[상징 그림]' not in _s['notes']:
+        _a, _b, _c = _s['notes'].partition('\n[출처]'); _s['notes'] = _a.rstrip('\n') + '\n[상징 그림] 두 지휘관이 무전기를 건네는 그림은 지휘권이 넘어간다는 뜻을 나타낸 상징 그림이다. 실제 이양 절차에 무전기를 건네는 순서가 있는지는 확인 필요.' + _b + _c
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 tot = 0
 for s in SL:
