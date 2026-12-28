@@ -19,6 +19,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 15   # 평소 4~5분. 멈춘 배포가 뒤 차례를 막지 않게 15분이면 스스로 끝낸다(2026-12-28 파일 받기 단계에서 12분 넘게 멈춘 일이 있었음)
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
