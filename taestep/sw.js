@@ -1,5 +1,5 @@
 /* TAESTEP 서비스 워커 — 인터넷이 될 때는 늘 최신 화면, 끊겼을 때만 받아 둔 사본으로 연다 (교안·그림·GitHub 요청은 건드리지 않음) */
-const CACHE = 'taestep-v348';
+const CACHE = 'taestep-v349';
 const safe = p => { try { return decodeURIComponent(p); } catch (e) { return p; } };
 const DCACHE = 'tsdata-v1'; // 교안 · 그림 보관 (앱 판이 바뀌어도 지우지 않는다)
 const DATA = /\/taestep\/(decks\/[^/]+\.json|decks-thumb\/index\.json|media\/.+\.(json|png|jpe?g|webp|gif|svg))$|\/assets\/.+\.(png|jpe?g|webp|gif|svg)$/i;
@@ -7,6 +7,8 @@ const CORE = ['./', 'index.html', 'studio.html', 'play.html', 'doc.html', 'drone
 /* 명조 글꼴 조각(3MB 남짓): 판이 바뀌어도 다시 받지 않게 따로 담고, 화면이 뜬 뒤 천천히 받는다.
    activate 의 waitUntil 에 넣지 않는다 — 그 일이 끝날 때까지 브라우저가 모든 화면 이동을 붙들어, 새 판이 나올 때마다 메뉴를 눌러도 안 넘어갔다(2026-12-27) */
 const FCACHE = 'tsfont-v1';
+/* 배포 묶음에서 뺀 옛 그림(tools/site-trim): 사이트에 없으면 저장소에서 대신 받는다 */
+const spare = (u, r) => { const m = /\/((?:taestep\/media|assets)\/.+\.(png|jpe?g|webp|gif))$/i.exec(u.pathname); return m ? fetch('https://raw.githubusercontent.com/llxodmll-beep/test901227/main/' + m[1]).then(x => x.ok ? x : r, () => r) : r; };
 const extras = () => fetch('ts/fonts/serif700/index.json').then(r => r.ok ? r.json() : []).then(l => caches.open(FCACHE).then(c => l.reduce((p, u) => p.then(() => c.match(u)).then(m => m || fetch(u).then(r => r.ok ? c.put(u, r) : null)).catch(() => null), Promise.resolve()))).catch(() => null);
 let fontJob = null;
 self.addEventListener('fetch', e => { if (!fontJob && self.registration.active && self.registration.active.state === 'activated') { fontJob = new Promise(r => setTimeout(r, 8000)).then(extras); e.waitUntil(fontJob); } });
@@ -52,7 +54,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.open(DCACHE).then(k => k.match(u.href).then(m => m || fetch(e.request).then(r => { if (r.ok) { const c = r.clone(); k.delete(u.href, { ignoreSearch: true }).then(() => k.put(u.href, c)).catch(() => { }); } return r; })))); return; }
   /* 교안 · 그림: 인터넷이 되면 늘 새것을 받고(브라우저가 붙들고 있는 사본을 쓰지 않고 서버에 물어본다) 받아 둔다. 끊겼을 때만 받아 둔 것으로 (인터넷 없이 발표) — 영상은 담지 않는다 */
   if (e.request.method === 'GET' && u.origin === location.origin && !e.request.headers.get('range') && DATA.test(safe(u.pathname))) { const key = u.origin + u.pathname;
-    e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(r => { if (r.ok && r.status === 200) { const c = r.clone(); caches.open(DCACHE).then(k => k.put(key, c)).catch(() => { }); } return r; }).catch(() => caches.open(DCACHE).then(k => k.match(key)).then(m => m || Response.error()))); return; }
+    e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(r => r.status === 404 ? spare(u, r) : r).then(r => { if (r.ok && r.status === 200) { const c = r.clone(); caches.open(DCACHE).then(k => k.put(key, c)).catch(() => { }); } return r; }).catch(() => caches.open(DCACHE).then(k => k.match(key)).then(m => m || Response.error()))); return; }
   if (e.request.method !== 'GET' || u.origin !== location.origin || !/(\/|\.(html|js|css|svg|png|woff2|webmanifest))$/i.test(u.pathname)) return;
   /* 화면 파일: 새것을 먼저 받되, 회선이 느려 정한 시간 안에 안 오면 이 기기에 받아 둔 것으로 바로 연다(메뉴를 눌러도 몇 초씩 안 넘어가던 것). 늦게 온 새것은 다음을 위해 받아 둔다 */
   const kept = () => caches.match(e.request, { ignoreSearch: true });

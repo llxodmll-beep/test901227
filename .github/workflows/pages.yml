@@ -37,6 +37,12 @@ jobs:
       # 큰 영상 조각(bigmedia/)은 사이트 묶음에 넣지 않음 — 앱이 raw.githubusercontent.com 에서 직접 받아 씀 (Pages 한도 1GB)
       - name: Leave big video parts out of the site
         run: rm -rf bigmedia
+      # 어느 화면에서도 안 쓰는 옛 그림 · 영상(tools/site-trim/drop.txt)과 작업 도구는 사이트 묶음에서만 뺌 — 저장소에는 그대로. 이 단계가 실패해도 배포는 계속
+      - name: Leave unused media and work tools out of the site
+        continue-on-error: true
+        run: |
+          python3 tools/site-trim/trim.py --apply
+          rm -rf tools .claude docs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
