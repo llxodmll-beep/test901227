@@ -12,7 +12,7 @@
  "org": "인천소방학교 지휘역량강화센터",
  "footer": "긴급구조통제단 운영 실무 — 현장지휘관이 알아야 할 것",
  "created": "2026-12-02T15:49:35.000Z",
- "modified": "2026-12-28T01:22:39.000Z",
+ "modified": "2026-12-28T01:34:54.000Z",
  "bg": {
   "src": "media/tongje-base.jpg",
   "motion": "none",
@@ -11486,14 +11486,16 @@
      "type": "text",
      "x": 128,
      "y": 112,
-     "w": 1500,
-     "h": 150,
+     "w": 1700,
+     "h": 80,
      "html": "대응단계는 <span style=\"color:#D9480F\">현장지휘관</span>이 판단해 발령합니다",
      "fs": 58,
      "color": "title",
      "weight": 700,
      "align": "left",
-     "lh": 1.22
+     "lh": 1.22,
+     "anim": "mask",
+     "dur": 0.8
     },
     {
      "id": "e0270",
@@ -11541,8 +11543,8 @@
      "align": "left",
      "lh": 1.35,
      "step": 0,
-     "anim": "fade",
-     "delay": 0.2
+     "anim": "none",
+     "rk": 1
     },
     {
      "id": "e18h1",
@@ -11558,8 +11560,8 @@
      "align": "left",
      "lh": 1.35,
      "step": 0,
-     "anim": "fade",
-     "delay": 0.2
+     "anim": "none",
+     "rk": 2
     },
     {
      "id": "e18h2",
@@ -11575,8 +11577,8 @@
      "align": "left",
      "lh": 1.35,
      "step": 0,
-     "anim": "fade",
-     "delay": 0.2
+     "anim": "none",
+     "rk": 3
     },
     {
      "id": "e18h3",
@@ -11592,8 +11594,8 @@
      "align": "left",
      "lh": 1.35,
      "step": 0,
-     "anim": "fade",
-     "delay": 0.2
+     "anim": "none",
+     "rk": 4
     },
     {
      "id": "e18c0",
@@ -11607,9 +11609,9 @@
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "step": 0,
+     "step": 1,
      "anim": "rise",
-     "delay": 0.2
+     "dur": 0.5
     },
     {
      "id": "e18s0",
@@ -11624,9 +11626,10 @@
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "step": 0,
-     "anim": "rise",
-     "delay": 0.2
+     "step": 1,
+     "anim": "fade",
+     "dur": 0.4,
+     "delay": 0.25
     },
     {
      "id": "e18n0",
@@ -11641,10 +11644,12 @@
      "weight": 800,
      "align": "left",
      "lh": 1.35,
-     "step": 0,
+     "step": 1,
      "anim": "rise",
-     "delay": 0.2,
-     "valign": "middle"
+     "valign": "middle",
+     "dur": 0.5,
+     "delay": 0.05,
+     "rk": 10
     },
     {
      "id": "e18q0",
@@ -11659,10 +11664,12 @@
      "weight": 700,
      "align": "left",
      "lh": 1.35,
-     "step": 0,
-     "anim": "rise",
-     "delay": 0.2,
-     "valign": "middle"
+     "step": 1,
+     "anim": "pop",
+     "valign": "middle",
+     "dur": 0.5,
+     "delay": 0.35,
+     "rk": 11
     },
     {
      "id": "e18j0",
@@ -11677,10 +11684,12 @@
      "weight": 600,
      "align": "left",
      "lh": 1.35,
-     "step": 0,
-     "anim": "rise",
-     "delay": 0.2,
-     "valign": "middle"
+     "step": 1,
+     "anim": "fade",
+     "valign": "middle",
+     "dur": 0.5,
+     "delay": 0.75,
+     "rk": 12
     },
     {
      "id": "e18k0",
@@ -11695,10 +11704,12 @@
      "weight": 400,
      "align": "left",
      "lh": 1.35,
-     "step": 0,
-     "anim": "rise",
-     "delay": 0.2,
-     "valign": "middle"
+     "step": 1,
+     "anim": "fade",
+     "valign": "middle",
+     "dur": 0.5,
+     "delay": 1.0,
+     "rk": 13
     },
     {
      "id": "e18c1",
@@ -11712,9 +11723,9 @@
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "step": 0,
+     "step": 2,
      "anim": "rise",
-     "delay": 0.32
+     "dur": 0.5
     },
     {
      "id": "e18s1",
@@ -11729,9 +11740,10 @@
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "step": 0,
-     "anim": "rise",
-     "delay": 0.32
+     "step": 2,
+     "anim": "fade",
+     "dur": 0.4,
+     "delay": 0.25
     },
     {
      "id": "e18n1",
@@ -11746,10 +11758,12 @@
      "weight": 800,
      "align": "left",
      "lh": 1.35,
-     "step": 0,
+     "step": 2,
      "anim": "rise",
-     "delay": 0.32,
-     "valign": "middle"
+     "valign": "middle",
+     "dur": 0.5,
+     "delay": 0.05,
+     "rk": 20
     },
     {
      "id": "e18q1",
@@ -11764,10 +11778,12 @@
      "weight": 700,
      "align": "left",
      "lh": 1.35,
-     "step": 0,
-     "anim": "rise",
-     "delay": 0.32,
-     "valign": "middle"
+     "step": 2,
+     "anim": "pop",
+     "valign": "middle",
+     "dur": 0.5,
+     "delay": 0.35,
+     "rk": 21
     },
     {
      "id": "e18j1",
@@ -11782,10 +11798,12 @@
      "weight": 600,
      "align": "left",
      "lh": 1.35,
-     "step": 0,
-     "anim": "rise",
-     "delay": 0.32,
-     "valign": "middle"
+     "step": 2,
+     "anim": "fade",
+     "valign": "middle",
+     "dur": 0.5,
+     "delay": 0.75,
+     "rk": 22
     },
     {
      "id": "e18k1",
@@ -11800,10 +11818,12 @@
      "weight": 400,
      "align": "left",
      "lh": 1.35,
-     "step": 0,
-     "anim": "rise",
-     "delay": 0.32,
-     "valign": "middle"
+     "step": 2,
+     "anim": "fade",
+     "valign": "middle",
+     "dur": 0.5,
+     "delay": 1.0,
+     "rk": 23
     },
     {
      "id": "e18c2",
@@ -11817,9 +11837,9 @@
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "step": 0,
+     "step": 3,
      "anim": "rise",
-     "delay": 0.44
+     "dur": 0.5
     },
     {
      "id": "e18s2",
@@ -11834,9 +11854,10 @@
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "step": 0,
-     "anim": "rise",
-     "delay": 0.44
+     "step": 3,
+     "anim": "fade",
+     "dur": 0.4,
+     "delay": 0.25
     },
     {
      "id": "e18n2",
@@ -11851,10 +11872,12 @@
      "weight": 800,
      "align": "left",
      "lh": 1.35,
-     "step": 0,
+     "step": 3,
      "anim": "rise",
-     "delay": 0.44,
-     "valign": "middle"
+     "valign": "middle",
+     "dur": 0.5,
+     "delay": 0.05,
+     "rk": 30
     },
     {
      "id": "e18q2",
@@ -11869,10 +11892,12 @@
      "weight": 700,
      "align": "left",
      "lh": 1.35,
-     "step": 0,
-     "anim": "rise",
-     "delay": 0.44,
-     "valign": "middle"
+     "step": 3,
+     "anim": "pop",
+     "valign": "middle",
+     "dur": 0.5,
+     "delay": 0.35,
+     "rk": 31
     },
     {
      "id": "e18j2",
@@ -11887,10 +11912,12 @@
      "weight": 600,
      "align": "left",
      "lh": 1.35,
-     "step": 0,
-     "anim": "rise",
-     "delay": 0.44,
-     "valign": "middle"
+     "step": 3,
+     "anim": "fade",
+     "valign": "middle",
+     "dur": 0.5,
+     "delay": 0.75,
+     "rk": 32
     },
     {
      "id": "e18k2",
@@ -11905,10 +11932,12 @@
      "weight": 400,
      "align": "left",
      "lh": 1.35,
-     "step": 0,
-     "anim": "rise",
-     "delay": 0.44,
-     "valign": "middle"
+     "step": 3,
+     "anim": "fade",
+     "valign": "middle",
+     "dur": 0.5,
+     "delay": 1.0,
+     "rk": 33
     },
     {
      "id": "e18nb",
@@ -11925,9 +11954,9 @@
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "step": 1,
-     "anim": "fade",
-     "delay": 0
+     "step": 4,
+     "anim": "rise",
+     "dur": 0.5
     },
     {
      "id": "e0273",
@@ -11941,9 +11970,10 @@
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "step": 1,
-     "anim": "left",
-     "delay": 0
+     "step": 4,
+     "anim": "pop",
+     "dur": 0.35,
+     "delay": 0.25
     },
     {
      "id": "e0274",
@@ -11952,15 +11982,17 @@
      "y": 732,
      "w": 1560,
      "h": 40,
-     "html": "긴급구조기관의 장은 필요시 통제단을 <b>가동 또는 생략</b>할 수 있다",
+     "html": "긴급구조기관의 장은 필요시 통제단을 <b style=\"color:#D9480F\">가동 또는 생략</b>할 수 있다",
      "fs": 27,
      "color": "fg",
      "weight": 400,
      "align": "left",
      "lh": 1.4,
-     "step": 1,
-     "anim": "left",
-     "delay": 0
+     "step": 4,
+     "anim": "fade",
+     "dur": 0.5,
+     "delay": 0.25,
+     "rk": 40
     },
     {
      "id": "e0275",
@@ -11974,9 +12006,10 @@
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "step": 1,
-     "anim": "left",
-     "delay": 0.1
+     "step": 4,
+     "anim": "pop",
+     "dur": 0.35,
+     "delay": 0.5
     },
     {
      "id": "e0276",
@@ -11991,9 +12024,11 @@
      "weight": 400,
      "align": "left",
      "lh": 1.4,
-     "step": 1,
-     "anim": "left",
-     "delay": 0.1
+     "step": 4,
+     "anim": "fade",
+     "dur": 0.5,
+     "delay": 0.5,
+     "rk": 41
     },
     {
      "id": "e0277",
@@ -12007,9 +12042,10 @@
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "step": 1,
-     "anim": "left",
-     "delay": 0.2
+     "step": 4,
+     "anim": "pop",
+     "dur": 0.35,
+     "delay": 0.75
     },
     {
      "id": "e0278",
@@ -12018,15 +12054,17 @@
      "y": 816,
      "w": 1560,
      "h": 40,
-     "html": "기준은 예시이며, 화재의 규모와 특성에 따라 <b>현장지휘관이 판단해 결정</b>한다",
+     "html": "기준은 예시이며, 화재의 규모와 특성에 따라 <b style=\"color:#D9480F\">현장지휘관이 판단해 결정</b>한다",
      "fs": 27,
      "color": "fg",
      "weight": 400,
      "align": "left",
      "lh": 1.4,
-     "step": 1,
-     "anim": "left",
-     "delay": 0.2
+     "step": 4,
+     "anim": "fade",
+     "dur": 0.5,
+     "delay": 0.75,
+     "rk": 42
     },
     {
      "id": "e0279",
@@ -12043,12 +12081,13 @@
      "radius": 18,
      "align": "left",
      "weight": 500,
-     "step": 2,
+     "step": 5,
      "anim": "wipe",
-     "dur": 0.9
+     "dur": 0.9,
+     "rk": 99
     }
    ],
-   "notes": "[시간] 3분\n\"인천의 발령 기준입니다. 1개 소방서, 2~4개 소방서, 5개 이상 소방서로 동원 규모가 나뉘고 지휘하는 사람이 달라집니다. 표 아래 비고가 중요합니다. 어느 단계에서든 통제단은 가동할 수도 생략할 수도 있고, 이 기준은 예시이며 최종 판단은 현장지휘관의 몫입니다. 단계 조정 사항은 상황실과 관계기관에 즉시 전파해 혼선을 막습니다.\"\n[클릭] ① 비고 세 가지 → ② 아래 띠\n[구분] 인천 기준\n[출처] 「긴급구조대응활동 및 현장지휘에 관한 규칙」(행정안전부령 제628호, 2026. 7. 1. 시행) 제15조의2 제1항(현장지휘관의 대응단계 발령) / 「2026년 인천광역시 긴급구조대응계획」 제1장 제2절 2.2 · 2.3 대응단계 발령 및 출동기준\n[배경 영상] media/tongje-lt-2-v.mp4 — 같은 장면의 어두운 판 영상(힉스필드)의 움직임만 옮긴 밝은 반복 영상. 영상이 안 되는 기기는 그림(media/tongje-lt-2.jpg)이 보임",
+   "notes": "[시간] 3분\n\"인천의 발령 기준입니다. 1개 소방서, 2~4개 소방서, 5개 이상 소방서로 동원 규모가 나뉘고 지휘하는 사람이 달라집니다. 표 아래 비고가 중요합니다. 어느 단계에서든 통제단은 가동할 수도 생략할 수도 있고, 이 기준은 예시이며 최종 판단은 현장지휘관의 몫입니다. 단계 조정 사항은 상황실과 관계기관에 즉시 전파해 혼선을 막습니다.\"\n[클릭] ① 대응 1단계 → ② 대응 2단계 → ③ 대응 3단계 → ④ 비고 세 가지(주황 글씨를 짚어 줌) → ⑤ 아래 띠\n[구분] 인천 기준\n[출처] 「긴급구조대응활동 및 현장지휘에 관한 규칙」(행정안전부령 제628호, 2026. 7. 1. 시행) 제15조의2 제1항(현장지휘관의 대응단계 발령) / 「2026년 인천광역시 긴급구조대응계획」 제1장 제2절 2.2 · 2.3 대응단계 발령 및 출동기준\n[배경 영상] media/tongje-lt-2-v.mp4 — 같은 장면의 어두운 판 영상(힉스필드)의 움직임만 옮긴 밝은 반복 영상. 영상이 안 되는 기기는 그림(media/tongje-lt-2.jpg)이 보임",
    "time": "3분",
    "bg": {
     "src": "media/tongje-lt-2-v.mp4",
