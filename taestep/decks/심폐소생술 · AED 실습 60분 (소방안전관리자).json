@@ -3761,7 +3761,7 @@
    "id": "cpr06",
    "layout": "free",
    "bare": true,
-   "notes": "[7:00 – 8:00]\n[멘트] 오늘 목표는 딱 세 가지 행동입니다. (클릭×3) 사람을 콕 집어서 119와 AED 부탁하기, 가슴압박 제대로 하기, AED 음성 안내대로 따라 하기. (클릭) 오늘은 2시간입니다. 앞 1시간은 이론인데, 그중 17분은 자리에서 짝과 함께 말하고 손으로 따라 해 보는 시간입니다. 기도가 막혔을 때 대처와 자주 묻는 질문까지 보고, 10분 쉰 뒤 마지막 1시간은 두 사람이 한 조가 되어 마네킹과 AED로 실습합니다.\n[범위] 성인 심정지 + 자동심장충격기 사용 + 성인 기도폐쇄(25장). 소아·영아는 보충 37~39장, 응급처치 교재 요약은 40~44장에 두었습니다(시간표 밖). 2025 가이드라인 교육 장은 안전관리 역할을 맡는 일반인에게 소아·영아를 포함한 심화 과정(180분)을 안내합니다(470쪽).\n[120분 시간표] 0:00 도입(1~10장) 8분 → 8:00 대응 흐름(11~21장) 15분 → 23:00 함께 익히기(22~24장) 17분 → 40:00 기도폐쇄(25장) 7분 → 47:00 자주 묻는 질문 · O× 퀴즈(26~27장) 8분 → 55:00 휴식(28장) 10분 → 65:00 2인 1조 실습(29~32장) 42분 → 107:00 피드백(33장) 5분 → 112:00 정리(34~36장 · 45장) 8분.\n[디자인 · 모션 2026-12] 상위 버전(표준 모션) — 공통 배경 A(밝은 그라데이션 + 질감), 효과 3가지 이내.\n[배경 영상] assets/cpr-bgp-collapse.mp4 — 이 교안의 장면 영상(cpr-bgv-collapse)을 아주 옅게 깐 반복 배경. 영상이 안 되는 기기는 같은 옅은 그림이 보임\n[장 넘김 2026.12.27] 앞 장에서 모핑(morph)으로 넘어옴 — 기관 로고 · 바닥 줄이 제자리에 남고, 시간 표시가 미끄러지며, 맨 아래 빨간 진행 막대가 늘어난다.",
+   "notes": "[7:00 – 8:00]\n[멘트] 오늘 목표는 딱 세 가지 행동입니다. (클릭×3) 사람을 콕 집어서 119와 AED 부탁하기, 가슴압박 제대로 하기, AED 음성 안내대로 따라 하기. (클릭) 오늘은 2시간입니다. 앞 1시간은 이론인데, 그중 17분은 자리에서 짝과 함께 말하고 손으로 따라 해 보는 시간입니다. 기도가 막혔을 때 대처와 자주 묻는 질문까지 보고, 10분 쉰 뒤 마지막 1시간은 두 사람이 한 조가 되어 마네킹과 AED로 실습합니다.\n[범위] 성인 심정지 + 자동심장충격기 사용 + 성인 기도폐쇄(25장). 소아·영아는 보충 37~39장, 응급처치 교재 요약은 40~44장에 두었습니다(시간표 밖). 2025 가이드라인 교육 장은 안전관리 역할을 맡는 일반인에게 소아·영아를 포함한 심화 과정(180분)을 안내합니다(470쪽).\n[120분 시간표] 0:00 도입(1~10장) 8분 → 8:00 대응 흐름(11~21장) 15분 → 23:00 함께 익히기(22~24장) 17분 → 40:00 기도폐쇄(25장) 7분 → 47:00 자주 묻는 질문 · O× 퀴즈(26~27장) 8분 → 55:00 휴식(28장) 10분 → 65:00 2인 1조 실습(29~32장) 42분 → 107:00 피드백(33장) 5분 → 112:00 정리(34~36장 · 45장) 8분.\n[디자인 · 모션 2026-12] 상위 버전(표준 모션) — 공통 배경 A(밝은 그라데이션 + 질감), 효과 3가지 이내.\n[배경 영상] assets/cpr-bgp-collapse.mp4 — 이 교안의 장면 영상(cpr-bgv-collapse)을 아주 옅게 깐 반복 배경. 영상이 안 되는 기기는 같은 옅은 그림이 보임\n[장 넘김 2026.12.27] 앞 장에서 모핑(morph)으로 넘어옴 — 기관 로고 · 바닥 줄이 제자리에 남고, 시간 표시가 미끄러지며, 맨 아래 빨간 진행 막대가 늘어난다.\n[디자인 손질 2026.12.28] 세 카드에 행동 아이콘(전화 · 손 · 번개)을 넣고, 120분 시간 띠와 「64분」 숫자가 나타날 때 세어 올라가게 함.",
    "els": [
     {
      "id": "cp0089",
@@ -3846,6 +3846,21 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:540px;height:400px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"540\" height=\"400\" viewBox=\"0 0 540 400\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"540\" height=\"400\" rx=\"28\" fill=\"#F1F5F9\" stroke=\"none\" style=\"fill:rgb(241, 245, 249);width:540px;height:400px;box-sizing:border-box\"/></svg></div>"
     },
     {
+     "id": "cp0093ic",
+     "type": "icon",
+     "name": "전화",
+     "color": "#1F3864",
+     "sw": 1.8,
+     "x": 510,
+     "y": 304,
+     "w": 100,
+     "h": 100,
+     "step": 1,
+     "anim": "pop",
+     "dur": 0.6,
+     "delay": 0.25
+    },
+    {
      "id": "cp0094",
      "x": 160,
      "y": 300,
@@ -3902,6 +3917,21 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:540px;height:400px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"540\" height=\"400\" viewBox=\"0 0 540 400\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"540\" height=\"400\" rx=\"28\" fill=\"#F1F5F9\" stroke=\"none\" style=\"fill:rgb(241, 245, 249);width:540px;height:400px;box-sizing:border-box\"/></svg></div>"
     },
     {
+     "id": "cp0097ic",
+     "type": "icon",
+     "name": "손",
+     "color": "#D7263D",
+     "sw": 1.8,
+     "x": 1080,
+     "y": 304,
+     "w": 100,
+     "h": 100,
+     "step": 2,
+     "anim": "pop",
+     "dur": 0.6,
+     "delay": 0.25
+    },
+    {
      "id": "cp0098",
      "x": 730,
      "y": 300,
@@ -3956,6 +3986,21 @@
      "bw": 540,
      "bh": 400,
      "html": "<div style=\"position:absolute;left:0;top:0;width:540px;height:400px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"540\" height=\"400\" viewBox=\"0 0 540 400\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"540\" height=\"400\" rx=\"28\" fill=\"#F1F5F9\" stroke=\"none\" style=\"fill:rgb(241, 245, 249);width:540px;height:400px;box-sizing:border-box\"/></svg></div>"
+    },
+    {
+     "id": "cp0101ic",
+     "type": "icon",
+     "name": "번개",
+     "color": "#1F3864",
+     "sw": 1.8,
+     "x": 1650,
+     "y": 304,
+     "w": 100,
+     "h": 100,
+     "step": 3,
+     "anim": "pop",
+     "dur": 0.6,
+     "delay": 0.25
     },
     {
      "id": "cp0102",
@@ -4030,7 +4075,7 @@
      "kind": "shape",
      "bw": 110,
      "bh": 120,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:110px;height:120px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"110\" height=\"120\" viewBox=\"0 0 110 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"110\" height=\"120\" rx=\"0\" fill=\"#93A8C9\" stroke=\"none\" style=\"fill:rgb(147, 168, 201);width:110px;height:120px;box-sizing:border-box\"/></svg><div style=\"color:rgb(255, 255, 255);font-size:24px;font-weight:700;line-height:1.25;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:flex;position:absolute;left:0px;top:0px;right:0px;bottom:0px;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:20px;box-sizing:border-box\">도입<br style=\"box-sizing:border-box\"><span style=\"font-size:26px;box-sizing:border-box\">8분</span></div></div></div>",
+     "html": "<div style=\"position:absolute;left:0;top:0;width:110px;height:120px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"110\" height=\"120\" viewBox=\"0 0 110 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"110\" height=\"120\" rx=\"0\" fill=\"#93A8C9\" stroke=\"none\" style=\"fill:rgb(147, 168, 201);width:110px;height:120px;box-sizing:border-box\"/></svg><div style=\"color:rgb(255, 255, 255);font-size:24px;font-weight:700;line-height:1.25;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:flex;position:absolute;left:0px;top:0px;right:0px;bottom:0px;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:20px;box-sizing:border-box\">도입<br style=\"box-sizing:border-box\"><span style=\"font-size:26px;box-sizing:border-box\"><span data-count=\"8\">8</span>분</span></div></div></div>",
      "delay": 0
     },
     {
@@ -4045,7 +4090,7 @@
      "kind": "shape",
      "bw": 206,
      "bh": 120,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:206px;height:120px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"206\" height=\"120\" viewBox=\"0 0 206 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"206\" height=\"120\" rx=\"0\" fill=\"#2E75B6\" stroke=\"none\" style=\"fill:rgb(46, 117, 182);width:206px;height:120px;box-sizing:border-box\"/></svg><div style=\"color:rgb(255, 255, 255);font-size:26px;font-weight:700;line-height:1.25;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:flex;position:absolute;left:0px;top:0px;right:0px;bottom:0px;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">대응 흐름<br style=\"box-sizing:border-box\"><span style=\"font-size:32px;box-sizing:border-box\">15분</span></div></div></div>",
+     "html": "<div style=\"position:absolute;left:0;top:0;width:206px;height:120px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"206\" height=\"120\" viewBox=\"0 0 206 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"206\" height=\"120\" rx=\"0\" fill=\"#2E75B6\" stroke=\"none\" style=\"fill:rgb(46, 117, 182);width:206px;height:120px;box-sizing:border-box\"/></svg><div style=\"color:rgb(255, 255, 255);font-size:26px;font-weight:700;line-height:1.25;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:flex;position:absolute;left:0px;top:0px;right:0px;bottom:0px;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">대응 흐름<br style=\"box-sizing:border-box\"><span style=\"font-size:32px;box-sizing:border-box\"><span data-count=\"15\">15</span>분</span></div></div></div>",
      "delay": 0.1
     },
     {
@@ -4060,7 +4105,7 @@
      "kind": "shape",
      "bw": 233,
      "bh": 120,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:233px;height:120px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"233\" height=\"120\" viewBox=\"0 0 233 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"233\" height=\"120\" rx=\"0\" fill=\"#1F3864\" stroke=\"none\" style=\"fill:rgb(31, 56, 100);width:233px;height:120px;box-sizing:border-box\"/></svg><div style=\"color:rgb(255, 255, 255);font-size:26px;font-weight:700;line-height:1.25;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:flex;position:absolute;left:0px;top:0px;right:0px;bottom:0px;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">함께 익히기<br style=\"box-sizing:border-box\"><span style=\"font-size:32px;box-sizing:border-box\">17분</span></div></div></div>",
+     "html": "<div style=\"position:absolute;left:0;top:0;width:233px;height:120px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"233\" height=\"120\" viewBox=\"0 0 233 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"233\" height=\"120\" rx=\"0\" fill=\"#1F3864\" stroke=\"none\" style=\"fill:rgb(31, 56, 100);width:233px;height:120px;box-sizing:border-box\"/></svg><div style=\"color:rgb(255, 255, 255);font-size:26px;font-weight:700;line-height:1.25;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:flex;position:absolute;left:0px;top:0px;right:0px;bottom:0px;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">함께 익히기<br style=\"box-sizing:border-box\"><span style=\"font-size:32px;box-sizing:border-box\"><span data-count=\"17\">17</span>분</span></div></div></div>",
      "delay": 0.2
     },
     {
@@ -4075,7 +4120,7 @@
      "kind": "shape",
      "bw": 206,
      "bh": 120,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:206px;height:120px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"206\" height=\"120\" viewBox=\"0 0 206 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"206\" height=\"120\" rx=\"0\" fill=\"#5B7DB1\" stroke=\"none\" style=\"fill:rgb(91, 125, 177);width:206px;height:120px;box-sizing:border-box\"/></svg><div style=\"color:rgb(255, 255, 255);font-size:26px;font-weight:700;line-height:1.25;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:flex;position:absolute;left:0px;top:0px;right:0px;bottom:0px;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">기도폐쇄 · 질문<br style=\"box-sizing:border-box\"><span style=\"font-size:32px;box-sizing:border-box\">15분</span></div></div></div>",
+     "html": "<div style=\"position:absolute;left:0;top:0;width:206px;height:120px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"206\" height=\"120\" viewBox=\"0 0 206 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"206\" height=\"120\" rx=\"0\" fill=\"#5B7DB1\" stroke=\"none\" style=\"fill:rgb(91, 125, 177);width:206px;height:120px;box-sizing:border-box\"/></svg><div style=\"color:rgb(255, 255, 255);font-size:26px;font-weight:700;line-height:1.25;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:flex;position:absolute;left:0px;top:0px;right:0px;bottom:0px;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">기도폐쇄 · 질문<br style=\"box-sizing:border-box\"><span style=\"font-size:32px;box-sizing:border-box\"><span data-count=\"15\">15</span>분</span></div></div></div>",
      "delay": 0.3
     },
     {
@@ -4090,7 +4135,7 @@
      "kind": "shape",
      "bw": 137,
      "bh": 120,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:137px;height:120px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"137\" height=\"120\" viewBox=\"0 0 137 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"137\" height=\"120\" rx=\"0\" fill=\"#CBD5E1\" stroke=\"none\" style=\"fill:rgb(203, 213, 225);width:137px;height:120px;box-sizing:border-box\"/></svg><div style=\"color:rgb(15, 23, 42);font-size:24px;font-weight:700;line-height:1.25;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:flex;position:absolute;left:0px;top:0px;right:0px;bottom:0px;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:20px;box-sizing:border-box\">휴식<br style=\"box-sizing:border-box\"><span style=\"font-size:26px;box-sizing:border-box\">10분</span></div></div></div>",
+     "html": "<div style=\"position:absolute;left:0;top:0;width:137px;height:120px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"137\" height=\"120\" viewBox=\"0 0 137 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"137\" height=\"120\" rx=\"0\" fill=\"#CBD5E1\" stroke=\"none\" style=\"fill:rgb(203, 213, 225);width:137px;height:120px;box-sizing:border-box\"/></svg><div style=\"color:rgb(15, 23, 42);font-size:24px;font-weight:700;line-height:1.25;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:flex;position:absolute;left:0px;top:0px;right:0px;bottom:0px;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:20px;box-sizing:border-box\">휴식<br style=\"box-sizing:border-box\"><span style=\"font-size:26px;box-sizing:border-box\"><span data-count=\"10\">10</span>분</span></div></div></div>",
      "delay": 0.4
     },
     {
@@ -4105,7 +4150,7 @@
      "kind": "shape",
      "bw": 644,
      "bh": 120,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:644px;height:120px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"644\" height=\"120\" viewBox=\"0 0 644 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"644\" height=\"120\" rx=\"0\" fill=\"#D7263D\" stroke=\"none\" style=\"fill:rgb(215, 38, 61);width:644px;height:120px;box-sizing:border-box\"/></svg><div style=\"color:rgb(255, 255, 255);font-size:26px;font-weight:700;line-height:1.25;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:flex;position:absolute;left:0px;top:0px;right:0px;bottom:0px;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">2인 1조 실습 · 피드백<br style=\"box-sizing:border-box\"><span style=\"font-size:32px;box-sizing:border-box\">47분</span></div></div></div>",
+     "html": "<div style=\"position:absolute;left:0;top:0;width:644px;height:120px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"644\" height=\"120\" viewBox=\"0 0 644 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"644\" height=\"120\" rx=\"0\" fill=\"#D7263D\" stroke=\"none\" style=\"fill:rgb(215, 38, 61);width:644px;height:120px;box-sizing:border-box\"/></svg><div style=\"color:rgb(255, 255, 255);font-size:26px;font-weight:700;line-height:1.25;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:flex;position:absolute;left:0px;top:0px;right:0px;bottom:0px;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:26px;box-sizing:border-box\">2인 1조 실습 · 피드백<br style=\"box-sizing:border-box\"><span style=\"font-size:32px;box-sizing:border-box\"><span data-count=\"47\">47</span>분</span></div></div></div>",
      "delay": 0.5
     },
     {
@@ -4120,7 +4165,7 @@
      "kind": "shape",
      "bw": 108,
      "bh": 120,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:108px;height:120px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"108\" height=\"120\" viewBox=\"0 0 108 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"108\" height=\"120\" rx=\"0\" fill=\"#93A8C9\" stroke=\"none\" style=\"fill:rgb(147, 168, 201);width:108px;height:120px;box-sizing:border-box\"/></svg><div style=\"color:rgb(255, 255, 255);font-size:24px;font-weight:700;line-height:1.25;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:flex;position:absolute;left:0px;top:0px;right:0px;bottom:0px;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:20px;box-sizing:border-box\">정리<br style=\"box-sizing:border-box\"><span style=\"font-size:26px;box-sizing:border-box\">8분</span></div></div></div>",
+     "html": "<div style=\"position:absolute;left:0;top:0;width:108px;height:120px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"108\" height=\"120\" viewBox=\"0 0 108 120\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"108\" height=\"120\" rx=\"0\" fill=\"#93A8C9\" stroke=\"none\" style=\"fill:rgb(147, 168, 201);width:108px;height:120px;box-sizing:border-box\"/></svg><div style=\"color:rgb(255, 255, 255);font-size:24px;font-weight:700;line-height:1.25;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:flex;position:absolute;left:0px;top:0px;right:0px;bottom:0px;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:20px;box-sizing:border-box\">정리<br style=\"box-sizing:border-box\"><span style=\"font-size:26px;box-sizing:border-box\"><span data-count=\"8\">8</span>분</span></div></div></div>",
      "delay": 0.6
     },
     {
@@ -4135,7 +4180,7 @@
      "kind": "text",
      "bw": 1680,
      "bh": 60,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:1680px;height:60px;color:rgb(31, 56, 100);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:32px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:center;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:32px;box-sizing:border-box\">이론 시간에도 손을 씁니다 — 120분 중 64분이 직접 해 보는 시간입니다</div></div>",
+     "html": "<div style=\"position:absolute;left:0;top:0;width:1680px;height:60px;color:rgb(31, 56, 100);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:32px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:center;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:32px;box-sizing:border-box\">이론 시간에도 손을 씁니다 — 120분 중 <span data-count=\"64\">64</span>분이 직접 해 보는 시간입니다</div></div>",
      "ao": [
       120,
       920
@@ -7845,7 +7890,7 @@
    "id": "cpr15",
    "layout": "free",
    "bare": true,
-   "notes": "[19:30 – 20:30]\n[멘트] 인공호흡 때문에 망설이는 분이 많습니다. 모르는 사람 입에 숨을 불어넣는 게 부담스럽죠. 배운 적이 없거나 꺼려지면, 가슴압박만 멈추지 말고 계속하세요. 그것만으로도 충분히 의미가 있습니다. (클릭) 인공호흡을 제대로 배웠고 할 마음이 있는 분은 30번 누르고 2번 불어넣는 30대 2. 오늘 실습은 가슴압박 소생술로 진행합니다. (클릭) 물에 빠진 경우에도 일반인은 가슴압박부터 시작합니다. 다만 교육받은 일차반응자나 의료종사자는 인공호흡부터 시작하도록 바뀌었습니다.\n[강사용 참고] 원본 PPT 28장의 인공호흡 방법(머리 젖히고 턱 들기, 1초에 걸쳐 불어넣기, 가슴 상승 확인)은 30:2를 배우는 대상에게만 해당합니다. 2025 원문도 '1초에 걸쳐(보통 호흡을 1초 동안)' 불어넣고 가슴 상승을 눈으로 확인하며, 과도한 인공호흡은 해롭다고 명시합니다(74~75쪽).\n[근거 · 「2025년 한국 심폐소생술 가이드라인」(질병관리청·대한심폐소생협회)] 54쪽 — 인공호흡을 교육받고 의지가 있는 일반인·응급의료종사자는 표준심폐소생술, 교육받지 않았거나 꺼리는 일반인은 가슴압박소생술(2020 유지). 66~67쪽 — 같은 내용, 질식성 심장정지·오래 경과한 경우는 인공호흡 필요. 56쪽 — 익수: 일반인은 가슴압박부터, 교육받은 일차반응자·의료종사자는 인공호흡부터(보편타당한 권고). 74~75쪽 — 1초에 걸쳐, 가슴 상승 확인, 과환기 금지.\n[2025 교육 장 확인] 451쪽 — 지역사회 일반인 성인 교육은 가슴압박소생술을 권장하지만, 소아 심장정지·익수 같은 비심인성 심장정지·발생 후 시간이 지난 경우는 인공호흡이 필수이므로 '다른 사람의 안전을 담당하는 일차 반응자'나 보건의료인 교육에는 인공호흡을 포함하도록 합니다. 소방안전관리자는 이에 가까운 대상입니다 — 오늘 실습은 가슴압박소생술로 하되, 인공호흡 포함 과정(일반인 심화 과정 180분, 470쪽) 수강을 권해 주세요. 소아는 30:2 병행이 예후가 좋음(288 · 290쪽, 보충 38장).\n[교재와 다른 점] 교재 365쪽은 30:2(인공호흡 포함)를 기본으로 설명하고, 모르거나 꺼려지면 가슴압박만 하라고 합니다. 오늘 실습은 가슴압박 소생술 — 서로 어긋나는 내용은 아닙니다.\n[디자인 · 모션 2026-12] 상위 버전(표준 모션) — 공통 배경 A, 효과 3가지 이내.\n[배경 영상] assets/cpr-bgp-again.mp4 — 이 교안의 장면 영상(cpr-bgv-again)을 아주 옅게 깐 반복 배경. 영상이 안 되는 기기는 같은 옅은 그림이 보임\n[보완 2026-12-21] 겹치던 ※ 두 줄(30:2 칸 안 익수 줄 + 아래 줄)을 아래 한 줄로 합침.\n[장 넘김 2026.12.27] 앞 장에서 모핑(morph)으로 넘어옴 — 기관 로고 · 바닥 줄이 제자리에 남고, 시간 표시가 미끄러지며, 맨 아래 빨간 진행 막대가 늘어난다.",
+   "notes": "[19:30 – 20:30]\n[멘트] 인공호흡 때문에 망설이는 분이 많습니다. 모르는 사람 입에 숨을 불어넣는 게 부담스럽죠. 배운 적이 없거나 꺼려지면, 가슴압박만 멈추지 말고 계속하세요. 그것만으로도 충분히 의미가 있습니다. (클릭) 인공호흡을 제대로 배웠고 할 마음이 있는 분은 30번 누르고 2번 불어넣는 30대 2. 오늘 실습은 가슴압박 소생술로 진행합니다. (클릭) 물에 빠진 경우에도 일반인은 가슴압박부터 시작합니다. 다만 교육받은 일차반응자나 의료종사자는 인공호흡부터 시작하도록 바뀌었습니다.\n[강사용 참고] 원본 PPT 28장의 인공호흡 방법(머리 젖히고 턱 들기, 1초에 걸쳐 불어넣기, 가슴 상승 확인)은 30:2를 배우는 대상에게만 해당합니다. 2025 원문도 '1초에 걸쳐(보통 호흡을 1초 동안)' 불어넣고 가슴 상승을 눈으로 확인하며, 과도한 인공호흡은 해롭다고 명시합니다(74~75쪽).\n[근거 · 「2025년 한국 심폐소생술 가이드라인」(질병관리청·대한심폐소생협회)] 54쪽 — 인공호흡을 교육받고 의지가 있는 일반인·응급의료종사자는 표준심폐소생술, 교육받지 않았거나 꺼리는 일반인은 가슴압박소생술(2020 유지). 66~67쪽 — 같은 내용, 질식성 심장정지·오래 경과한 경우는 인공호흡 필요. 56쪽 — 익수: 일반인은 가슴압박부터, 교육받은 일차반응자·의료종사자는 인공호흡부터(보편타당한 권고). 74~75쪽 — 1초에 걸쳐, 가슴 상승 확인, 과환기 금지.\n[2025 교육 장 확인] 451쪽 — 지역사회 일반인 성인 교육은 가슴압박소생술을 권장하지만, 소아 심장정지·익수 같은 비심인성 심장정지·발생 후 시간이 지난 경우는 인공호흡이 필수이므로 '다른 사람의 안전을 담당하는 일차 반응자'나 보건의료인 교육에는 인공호흡을 포함하도록 합니다. 소방안전관리자는 이에 가까운 대상입니다 — 오늘 실습은 가슴압박소생술로 하되, 인공호흡 포함 과정(일반인 심화 과정 180분, 470쪽) 수강을 권해 주세요. 소아는 30:2 병행이 예후가 좋음(288 · 290쪽, 보충 38장).\n[교재와 다른 점] 교재 365쪽은 30:2(인공호흡 포함)를 기본으로 설명하고, 모르거나 꺼려지면 가슴압박만 하라고 합니다. 오늘 실습은 가슴압박 소생술 — 서로 어긋나는 내용은 아닙니다.\n[디자인 · 모션 2026-12] 상위 버전(표준 모션) — 공통 배경 A, 효과 3가지 이내.\n[배경 영상] assets/cpr-bgp-again.mp4 — 이 교안의 장면 영상(cpr-bgv-again)을 아주 옅게 깐 반복 배경. 영상이 안 되는 기기는 같은 옅은 그림이 보임\n[보완 2026-12-21] 겹치던 ※ 두 줄(30:2 칸 안 익수 줄 + 아래 줄)을 아래 한 줄로 합침.\n[장 넘김 2026.12.27] 앞 장에서 모핑(morph)으로 넘어옴 — 기관 로고 · 바닥 줄이 제자리에 남고, 시간 표시가 미끄러지며, 맨 아래 빨간 진행 막대가 늘어난다.\n[디자인 손질 2026.12.28] 오른쪽 카드의 인공호흡 그림을 키워(190→250) 빈칸을 줄임.",
    "els": [
     {
      "id": "cp0262",
@@ -8012,10 +8057,10 @@
     },
     {
      "id": "cp0273",
-     "x": 1580,
-     "y": 290,
-     "w": 190,
-     "h": 180,
+     "x": 1520,
+     "y": 296,
+     "w": 250,
+     "h": 236,
      "step": 1,
      "anim": "zoom",
      "type": "image",
@@ -8805,9 +8850,9 @@
     {
      "id": "cp0316",
      "x": 930,
-     "y": 300,
+     "y": 310,
      "w": 830,
-     "h": 640,
+     "h": 620,
      "step": 1,
      "anim": "swingr",
      "type": "dpv",
@@ -13873,7 +13918,7 @@
    "id": "cpr27",
    "layout": "free",
    "bare": true,
-   "notes": "[115:00 – 118:00]\n[멘트] 오늘 내용은 세 마디입니다. (클릭) 알리고, (클릭) 누르고, (클릭) 충격하고. 구급대가 도착해 '이제 저희가 하겠습니다'라고 할 때까지 계속합니다. (클릭) 숙제 하나. 관리하시는 건물의 AED가 지금 정확히 어디 있는지, 오늘 퇴근 전에 직접 가서 보세요. 위치를 모르는 AED는 없는 것과 같습니다. 그리고 배운 손기술은 3~6개월이면 빠르게 잊습니다. 6개월 안에 한 번 더, 동영상을 보면서라도 짧게 다시 눌러 보세요.\n[참고] 2025 가이드라인 교육 분야는 피드백 장치 사용(강한 권고)과, 즉각적인 피드백과 충분한 반복으로 짧게 여러 번 연습하는 '빠른 주기의 의도적 연습(RCDP)'을 제안합니다(25쪽). 대면 실습 없는 디지털 학습만으로는 일상적으로 권하지 않습니다. 실습을 포함한 교육·최근 교육이 목격자 심폐소생술을 높입니다(42쪽). 짧은 반복 실습을 권해 주세요.\n[근거 · 「2025년 한국 심폐소생술 가이드라인」(질병관리청·대한심폐소생협회)] 25쪽 <표 1-11>(피드백 장치·RCDP·대면 실습), 42쪽(실습·반복 교육 권고).\n[2025 원문 제9장 — 재교육] 451쪽 — 일반인은 교육 후 3~6개월이 지나면 지식·술기를 급격히 잊으므로 온라인 자가학습·동영상 등으로 길어도 6개월 간격 재교육·재평가 권장. 462~464쪽 — 기본소생술 술기는 1~12개월 사이 계속 떨어짐, 짧은 세션을 간격을 두고 반복하는 분산 학습·촉진 훈련 제안, 연 1회 이상 반복 훈련이 합리적. 456쪽 — 직장·집 주변 AED의 정확한 위치를 평소 알아 두기(숙제의 근거). 454쪽 — 실제 심폐소생술 뒤 심리적 충격·외상 후 스트레스가 올 수 있음을 미리 알리고, 힘들면 전문적인 도움을 받도록 안내.\n[배경 영상] assets/cpr-bgp-part2.mp4 — 이 교안의 장면 영상(cpr-bgv-part2)을 아주 옅게 깐 반복 배경. 영상이 안 되는 기기는 같은 옅은 그림이 보임",
+   "notes": "[115:00 – 118:00]\n[멘트] 오늘 내용은 세 마디입니다. (클릭) 알리고, (클릭) 누르고, (클릭) 충격하고. 구급대가 도착해 '이제 저희가 하겠습니다'라고 할 때까지 계속합니다. (클릭) 숙제 하나. 관리하시는 건물의 AED가 지금 정확히 어디 있는지, 오늘 퇴근 전에 직접 가서 보세요. 위치를 모르는 AED는 없는 것과 같습니다. 그리고 배운 손기술은 3~6개월이면 빠르게 잊습니다. 6개월 안에 한 번 더, 동영상을 보면서라도 짧게 다시 눌러 보세요.\n[참고] 2025 가이드라인 교육 분야는 피드백 장치 사용(강한 권고)과, 즉각적인 피드백과 충분한 반복으로 짧게 여러 번 연습하는 '빠른 주기의 의도적 연습(RCDP)'을 제안합니다(25쪽). 대면 실습 없는 디지털 학습만으로는 일상적으로 권하지 않습니다. 실습을 포함한 교육·최근 교육이 목격자 심폐소생술을 높입니다(42쪽). 짧은 반복 실습을 권해 주세요.\n[근거 · 「2025년 한국 심폐소생술 가이드라인」(질병관리청·대한심폐소생협회)] 25쪽 <표 1-11>(피드백 장치·RCDP·대면 실습), 42쪽(실습·반복 교육 권고).\n[2025 원문 제9장 — 재교육] 451쪽 — 일반인은 교육 후 3~6개월이 지나면 지식·술기를 급격히 잊으므로 온라인 자가학습·동영상 등으로 길어도 6개월 간격 재교육·재평가 권장. 462~464쪽 — 기본소생술 술기는 1~12개월 사이 계속 떨어짐, 짧은 세션을 간격을 두고 반복하는 분산 학습·촉진 훈련 제안, 연 1회 이상 반복 훈련이 합리적. 456쪽 — 직장·집 주변 AED의 정확한 위치를 평소 알아 두기(숙제의 근거). 454쪽 — 실제 심폐소생술 뒤 심리적 충격·외상 후 스트레스가 올 수 있음을 미리 알리고, 힘들면 전문적인 도움을 받도록 안내.\n[배경 영상] assets/cpr-bgp-part2.mp4 — 이 교안의 장면 영상(cpr-bgv-part2)을 아주 옅게 깐 반복 배경. 영상이 안 되는 기기는 같은 옅은 그림이 보임\n[디자인 손질 2026.12.28] 알리고 · 누르고 · 충격하고 카드 아래 빈칸에 행동 아이콘(전화 · 손 · 번개)을 넣음.",
    "els": [
     {
      "id": "cp0490",
@@ -13986,6 +14031,22 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:480px;height:200px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:34px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.5;letter-spacing:normal;word-spacing:0px;text-align:center;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:34px;box-sizing:border-box\">사람을 지목해<br style=\"box-sizing:border-box\">119 신고 · AED 요청</div></div>"
     },
     {
+     "id": "cp0494ic",
+     "type": "icon",
+     "name": "전화",
+     "color": "#FFFFFF",
+     "sw": 1.6,
+     "alpha": 0.85,
+     "x": 345,
+     "y": 660,
+     "w": 90,
+     "h": 90,
+     "step": 1,
+     "anim": "rise",
+     "dur": 0.7,
+     "delay": 0.3
+    },
+    {
      "id": "cp0497",
      "x": 690,
      "y": 270,
@@ -14028,6 +14089,22 @@
      "html": "<div style=\"position:absolute;left:0;top:0;width:480px;height:200px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:34px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.5;letter-spacing:normal;word-spacing:0px;text-align:center;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:34px;box-sizing:border-box\">가슴 한가운데 약 5cm<br style=\"box-sizing:border-box\">분당 100~120회, 멈춤 최소</div></div>"
     },
     {
+     "id": "cp0497ic",
+     "type": "icon",
+     "name": "손",
+     "color": "#FFFFFF",
+     "sw": 1.6,
+     "alpha": 0.85,
+     "x": 915,
+     "y": 660,
+     "w": 90,
+     "h": 90,
+     "step": 2,
+     "anim": "rise",
+     "dur": 0.7,
+     "delay": 0.3
+    },
+    {
      "id": "cp0500",
      "x": 1260,
      "y": 270,
@@ -14068,6 +14145,22 @@
      "bw": 480,
      "bh": 200,
      "html": "<div style=\"position:absolute;left:0;top:0;width:480px;height:200px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:34px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.5;letter-spacing:normal;word-spacing:0px;text-align:center;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:34px;box-sizing:border-box\">AED 음성 안내대로<br style=\"box-sizing:border-box\">충격 후 즉시 압박</div></div>"
+    },
+    {
+     "id": "cp0500ic",
+     "type": "icon",
+     "name": "번개",
+     "color": "#FFFFFF",
+     "sw": 1.6,
+     "alpha": 0.85,
+     "x": 1485,
+     "y": 660,
+     "w": 90,
+     "h": 90,
+     "step": 3,
+     "anim": "rise",
+     "dur": 0.7,
+     "delay": 0.3
     },
     {
      "id": "cp0503",
