@@ -21739,7 +21739,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/ic-pump-n-k.webp",
+     "src": "media/tongje-n-pump.png",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -21787,7 +21787,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/s-ic06-e.png",
+     "src": "media/tongje-n-amb.png",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -21979,7 +21979,7 @@
      "y": 568,
      "w": 304.0,
      "h": 232,
-     "src": "media/tongje-ic-23.png",
+     "src": "media/tongje-n-vest.png",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -22027,7 +22027,7 @@
      "y": 568,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/ic-cmdr-n.png",
+     "src": "media/iso/i50-25-b.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -22075,7 +22075,7 @@
      "y": 568,
      "w": 304.0,
      "h": 232,
-     "src": "media/tongje-ic-26.png",
+     "src": "media/tongje-n-mor.png",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -22089,7 +22089,7 @@
      "y": 806,
      "w": 304.0,
      "h": 50,
-     "html": "검정 천막",
+     "html": "임시영안소 천막",
      "fs": 28,
      "color": "#0B1B33",
      "weight": 800,
@@ -22171,7 +22171,7 @@
      "y": 574,
      "w": 280.0,
      "h": 274,
-     "html": "<b>쓰는 법</b><br>그림 보관함에서 「통제단 입체 아이콘」으로 찾는다. 새로 그린 다섯(펌프차 · 상황판 · 천막 · 확성기 · 지휘관)은 크게 써도 된다.",
+     "html": "<b>쓰는 법</b><br>그림 보관함에서 「통제단 아이콘」으로 찾는다. 출입증 말고는 크게 써도 된다.",
      "fs": 26,
      "color": "#1B2B44",
      "weight": 500,
@@ -22242,7 +22242,7 @@
      }
     ]
    },
-   "notes": "[그림] 「긴급구조통제단」 교안에서 만든 입체 아이콘(media/tongje-ic-*.png, 320×320, 투명 배경).\n[확인 필요] 번호가 01~27 사이에서 비어 있다 — 보관함에는 이 아홉 개만 있다.\n[새로 그림] 펌프차(iso/ic-pump-n.png) · 확성기(iso/ic-horn-n.png)는 흰 부분이 뚫려 있어 2026-12-28 에 같은 각도로 새로 그렸다(640px, 어두운 바탕에도 쓴다). 펌프차는 도색도 이 교안 기준(주황 · 체크 띠 · 119)으로 맞췄다. 지난 판: tongje-ic-01.png · tongje-ic-21.png.\n[상황판 · 지휘 천막] 「소방 그림 — 아이콘 50종」 7쪽에서 2026-12-28 에 새로 그린 그림을 투명 조각으로 오렸다(iso/ic-board-n.png · ic-tent-n.png, 640px, tools/iso-ref/iconwhite.py) — 옛 판은 320px 이라 흐리고 다리 사이가 희게 막혀 있었다. 지난 판: tongje-ic-16.png · tongje-ic-18.png.\n[현장지휘관] 챙 있는 헬멧이라 2026-12-28 에 이 교안 기준(파랑 · 챙 없는 둥근 헬멧)으로 새로 그렸다(iso/ic-cmdr-n.png, 640px). 자세 · 옷은 그대로 두고, 알아볼 수 없던 팔 패치는 뺐다. 지난 판: tongje-ic-25.png.\n[구급차] 지금 판은 지붕 · 보닛의 구멍을 메운 판(iso/s-ic06-e.png, tools/iso-ref/piecefix3.py)이다.",
+   "notes": "[그림] 「긴급구조통제단」 교안에서 쓰는 입체 아이콘(투명 배경).\n[새로 그림] 2026-12-28 에 아홉 가운데 여덟을 「소방 그림 — 아이콘 50종」의 새 그림체로 맞췄다: 펌프차 tongje-n-pump.png · 구급차 tongje-n-amb.png · 상황판 iso/ic-board-n.png · 지휘 천막 iso/ic-tent-n.png · 확성기 iso/ic-horn-n.png · 반사 조끼 tongje-n-vest.png · 현장지휘관 iso/i50-25-b.webp · 임시영안소 천막 tongje-n-mor.png(배경을 지운 도구: tools/tongje-icons/cut.py · tools/iso-ref/iconwhite.py).\n[그대로] 출입증(tongje-ic-27.png, 320px)은 받은 양식을 본뜬 그림이라 바꾸지 않았다.\n[지난 판] tongje-ic-01 · 06 · 16 · 18 · 21 · 23 · 25 · 26.png, iso/ic-pump-n.png · iso/ic-cmdr-n.png · iso/s-ic06-e.png — 지우지 않고 보관함에 있다.\n[확인 필요] 천막 · 조끼는 생성 그림이라 우리 보유품과 대조하지 않았다.",
    "tr": "morph"
   },
   {
@@ -42412,7 +42412,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-s-ind-assess-d.webp",
+     "src": "media/iso/t-firstin-s-ind-assess-n.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -42642,7 +42642,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 현장지휘관 · 무전 = iso/i50-25-b.webp · 지휘권 이양 · 무전기 = iso/i50-hand-d.webp · 진압대원 · 검정 = firstin-s-who-crew-b.webp · 구조대원 · 적색 = firstin-s-who-resc-b.webp · 상황평가 = firstin-s-ind-assess-d.webp · 임무 지시 = firstin-s-ind-order-e.webp · 지휘권 선언 = firstin-s-ind-claim-d.webp · 이양 · 작은 칸 = firstin-s-ind-hand-f.webp\n[원본] 「실기평가표 해설」 17 · 44 · 49쪽. 마크는 media/ref-logo/fire-symbol.png 를 금속 부조로 만들어 입힌 것(firstin-deck/cut/r74_emblem.py). 뒷모습에는 넣지 않는다.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 현장지휘관 · 무전 = iso/i50-25-b.webp · 지휘권 이양 · 무전기 = iso/i50-hand-d.webp · 진압대원 · 검정 = firstin-s-who-crew-b.webp · 구조대원 · 적색 = firstin-s-who-resc-b.webp · 상황평가 = firstin-s-ind-assess-n.webp · 임무 지시 = firstin-s-ind-order-e.webp · 지휘권 선언 = firstin-s-ind-claim-d.webp · 이양 · 작은 칸 = firstin-s-ind-hand-f.webp\n[원본] 「실기평가표 해설」 17 · 44 · 49쪽. 마크는 media/ref-logo/fire-symbol.png 를 금속 부조로 만들어 입힌 것(firstin-deck/cut/r74_emblem.py). 뒷모습에는 넣지 않는다.",
    "tr": "morph"
   },
   {
@@ -43860,7 +43860,7 @@
      "y": 242,
      "w": 246.66666666666669,
      "h": 232,
-     "src": "media/iso/t-tongje-icp-icon-1.webp",
+     "src": "media/iso/t-tongje-n-clip.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -43908,7 +43908,7 @@
      "y": 242,
      "w": 246.66666666666669,
      "h": 232,
-     "src": "media/iso/t-tongje-icp-icon-2.webp",
+     "src": "media/iso/t-tongje-n-goal.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -43956,7 +43956,7 @@
      "y": 242,
      "w": 246.66666666666669,
      "h": 232,
-     "src": "media/iso/t-tongje-icp-icon-3.webp",
+     "src": "media/iso/t-tongje-n-safe.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -44004,7 +44004,7 @@
      "y": 242,
      "w": 246.66666666666669,
      "h": 232,
-     "src": "media/iso/t-ic-amb-n.webp",
+     "src": "media/iso/t-tongje-n-amb.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -44052,7 +44052,7 @@
      "y": 242,
      "w": 246.66666666666669,
      "h": 232,
-     "src": "media/iso/t-tongje-icp-icon-5.webp",
+     "src": "media/iso/t-tongje-n-radio.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -44100,7 +44100,7 @@
      "y": 242,
      "w": 246.66666666666669,
      "h": 232,
-     "src": "media/iso/t-tongje-icp-icon-6.webp",
+     "src": "media/iso/t-tongje-n-sup.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -44148,7 +44148,7 @@
      "y": 568,
      "w": 246.66666666666669,
      "h": 232,
-     "src": "media/iso/t-tongje-icp-icon-7.webp",
+     "src": "media/iso/t-tongje-n-hyd.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -44474,7 +44474,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 상황조사반 = tongje-icp-icon-1.png · 현장지휘반 = tongje-icp-icon-2.png · 안전관리반 = tongje-icp-icon-3.png · 구급지휘반 = iso/ic-amb-n.png · 통신지원반 = tongje-icp-icon-5.png · 자원지원반 = tongje-icp-icon-6.png · 급수관리반 = tongje-icp-icon-7.png · 별 · 노랑 = tongje-icp-star.png · 별 · 주황 = tongje-icp-star-b.png · 펌프차 = tongje-ic-30.png · 구급차 = tongje-ic-29.png · 구급차 · 흰색 = iso/s-amb3d-e.png\n[그림] 「긴급구조통제단」 교안과 다수사상자 교안에서 만든 것.\n[새로 그림] 구급지휘반 아이콘은 지붕 · 앞면이 뚫려 있어 2026-12-28 에 같은 모양으로 새로 그렸다(iso/ic-amb-n.png, 640px). 옆면 표시는 십자 대신 119 로 바꿨다. 지난 판: tongje-icp-icon-4.png.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 상황조사반 = tongje-n-clip.png · 현장지휘반 = tongje-n-goal.png · 안전관리반 = tongje-n-safe.png · 구급지휘반 = tongje-n-amb.png · 통신지원반 = tongje-n-radio.png · 자원지원반 = tongje-n-sup.png · 급수관리반 = tongje-n-hyd.png · 별 · 노랑 = tongje-icp-star.png · 별 · 주황 = tongje-icp-star-b.png · 펌프차 = tongje-ic-30.png · 구급차 = tongje-ic-29.png · 구급차 · 흰색 = iso/s-amb3d-e.png\n[그림] 「긴급구조통제단」 교안과 다수사상자 교안에서 만든 것.\n[새로 그림] 일곱 반 아이콘은 2026-12-28 에 「소방 그림 — 아이콘 50종」과 같은 그림체로 새로 그렸다(media/tongje-n-*.png, 480px) — 급수관리반은 물방울에서 소화전으로, 안전관리반은 방패 속 헬멧에서 체크 표시로 바뀌었다. 지난 판: tongje-icp-icon-1~7.png · iso/ic-amb-n.png.",
    "tr": "morph"
   },
   {
@@ -47203,5 +47203,5 @@
    "tr": "morph"
   }
  ],
- "modified": "2026-12-28T11:48:37.000Z"
+ "modified": "2026-12-28T13:14:51.000Z"
 }

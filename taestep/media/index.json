@@ -1,6 +1,42 @@
 {
  "items": [
   {
+   "src": "media/iso/i50-10-n.webp",
+   "name": "아이콘 조각 · 드론"
+  },
+  {
+   "src": "media/iso/i50-17-n.webp",
+   "name": "아이콘 조각 · 지도 태블릿"
+  },
+  {
+   "src": "media/iso/i50-19-n.webp",
+   "name": "아이콘 조각 · 상황실 책상"
+  },
+  {
+   "src": "media/iso/i50-22-n.webp",
+   "name": "아이콘 조각 · 드론 조종기"
+  },
+  {
+   "src": "media/iso/i50-24-n.webp",
+   "name": "아이콘 조각 · 통제 바리케이드"
+  },
+  {
+   "src": "media/iso/i50-31-n.webp",
+   "name": "아이콘 조각 · 들것"
+  },
+  {
+   "src": "media/iso/i50-37-n.webp",
+   "name": "아이콘 조각 · 소방호스"
+  },
+  {
+   "src": "media/iso/i50-47-n.webp",
+   "name": "아이콘 조각 · 화재 건물"
+  },
+  {
+   "src": "media/tongje-n-radio-d.png",
+   "name": "아이콘 조각 · 무전기(어두운 바탕용)"
+  },
+  {
    "src": "media/tongje-n-clip.png",
    "name": "통제단 아이콘 · 점검판(상황조사반)"
   },

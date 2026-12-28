@@ -238,7 +238,7 @@ KEY = dict(
 # 클릭마다 판 가운데에 뜨는 그림(2026-12-28 — 21쪽에만 그림이 있고 나머지 장면 쪽은 가운데가 비어 있던 것을 통일). 해설 쪽 큰 그림(s-dx-…)을 함께 쓴다
 KPIC = {'enroute': ['say-iba', 'fire-ia'], 'declare': ['say-iba'], 'sizeup': ['size-jba', 'sideA-ia', 'do-iba'], 'strategy': ['act-ia', 'def-ia'], 'priority': ['crew-ha', 'resc-ia', 'act-ia'],
         'deploy': ['cut-ia', 'door-ib', 'near-ia', 'pump-iba', 'hyd-ga', 'pcrew-jba'], 'assign': ['do-iba', 'adj-wa'], 'request': ['amb-jba', 'ctl-la'], 'risk': ['two-jba', 'fall-ja', 'ev-ia', '', 'do-iba'],
-        'risk-a': ['ev-ia', 'do-iba'], 'risk-b': ['', '', 'vic-ia', 'do-iba'], 'safety': ['vic-jba', 'rit-kba', 'all-ha'], 'radio': ['sayh-ha', 'dead-wa', 'urgent-wa'], 'handover': ['pass-wa', 'mon-iba', 'all-ha'], 'qa': ['']}
+        'risk-a': ['ev-ia', 'do-iba'], 'risk-b': ['', '', 'vic-ia', 'do-iba'], 'safety': ['vic-jba', 'rit-kba', 'all-ha'], 'radio': ['sayh-ha', 'dead-wn', 'urgent-wa'], 'handover': ['pass-wa', 'mon-iba', 'all-ha'], 'qa': ['']}
 CLICKS = dict(enroute=2, declare=1, sizeup=3, strategy=2, priority=3, deploy=6, assign=2, request=2, risk=5, safety=3, radio=3, handover=3, qa=1)
 for i in IND:
     i['keys'] = KEY[i['shot']]
@@ -1118,8 +1118,8 @@ STAGE = {'strategy': [
     (2, [('fire-ia', '목표', None), ('face-ia', '위치', None), ('act-ia', '수행 임무', None), ('lead-ia', '단위지휘관', None)], '', _B), None],
  'risk': [((2, 3), [('ball-ia', '내부 › 급격한 연소 확대', _R), ('crack-ia', '내부 › 붕괴 징후', _R), ('fall-ja', '외부 › 낙하물', _B), ('pole2-ja', '외부 › 전기', _B), ('gas2-ja', '외부 › 가스', _B)], '', None), None, None],
  'enroute': [      # 아래 여섯 쪽 = 2026-12-28 사용자 요청 「22, 25, 40, 44, 47, 52페이지도 이어서 보완해줘」(그림: cut/r72_six.py)
-    ((3, 4), [('fire-jba', '재난유형', _T), ('size-jba', '규모', _T), ('vic-jba', '인명피해', _T), ('ctl-la', '신고자 추가정보', None), ('sky2-la', '날씨', None), ('dusk-la', '시간대', None), ('tab-la', '대상물 정보', None)], '', None, dict(rows=[('출동<br>지령', _T), ('출동<br>중', _O)])),
-    (3, [('tab-kba', '119현장지원<br>시스템 등', None), ('size-kba', '건물 정보 확인', _B), ('ctl-kba', '모자란 것은 상황실에', None)], '상황실에 다시 묻는다', _B, dict(link='>>')),
+    ((3, 4), [('fire-jba', '재난유형', _T), ('size-jba', '규모', _T), ('vic-jba', '인명피해', _T), ('ctl-la', '신고자 추가정보', None), ('sky2-la', '날씨', None), ('dusk-la', '시간대', None), ('tab-ln', '대상물 정보', None)], '', None, dict(rows=[('출동<br>지령', _T), ('출동<br>중', _O)])),
+    (3, [('tab-kbn', '119현장지원<br>시스템 등', None), ('size-kba', '건물 정보 확인', _B), ('ctl-kba', '모자란 것은 상황실에', None)], '상황실에 다시 묻는다', _B, dict(link='>>')),
     ((2, 3), [('vic-jba', '구조대상자', _O), ('fire-jba', '위험요인', _O), ('pump-jba', '펌프차', None), ('tank-jba', '물탱크차', None), ('amb-jba', '구급차', None)], '함께 출동하는 대 전체에 무전으로', None, dict(rows=[('중요<br>정보', _O), ('함께<br>출동', '#33415F')]))],
  'declare': [
     (3, [('arr-kba', '현장 도착', None), ('say-kba', '도착 보고 + 지휘권 선언', _T), ('gap-kba', '늦어지면 지휘 공백', _R)], '', None, dict(link='> ')),
@@ -1135,7 +1135,7 @@ STAGE = {'strategy': [
     (0, [], '', None, dict(fn='escape'))],
  'radio': [
     (2, [('say-iba', '호출', None), ('pcrew-iba', '응답', None), ('say-iba', '송신', None), ('pcrew-iba', '복창', _O)], '복창이 있어야 전달된 것이다', _O, dict(link='>')),
-    (2, [('stop-ma', '불필요한 교신은 막는다', _R), ('dead-ma', '무전 불능 시 조치를 정한다', _B)], '', None),
+    (2, [('stop-mn', '불필요한 교신은 막는다', _R), ('dead-mn', '무전 불능 시 조치를 정한다', _B)], '', None),
     (0, [], '', None, dict(fn='urgent'))],
  'qa': [None, (3, [('exam-kba', '가상(VR) 현장지휘', None), ('ask-kba', '확인하지 못한 역량', None), ('judge-kba', '질문으로 다시 평가', _O)], '5분', _O, dict(link='>>', mark=1)), None],
  'handover': [((1, 2), [('pass-wa', '가능한 대면으로', _T), ('mon-iba', '인수인계 브리핑', None), ('all-ha', '적절한 시점에 모든 구성원에게 알림', None)], '', None, dict(hs=(1.45, 1))), (2, [('vic-ia', '구조대상자', None), ('fire-ia', '화재상황', None), ('res-ia', '대응활동 및 추가 소방력 현황', None), ('ev-ia', '위험요소', None)], '', _B), None]}
@@ -1383,7 +1383,7 @@ GFX['deploy2'], LAMPS['deploy2'] = GFX['deploy'], LAMPS['deploy']
 DIVP = ['enroute2', 'cmd', 'entry', 'handover', 'after']
 
 
-IVER = dict(hand='f', assess='d', claim='d', tactic='d', rescue='d', order='e', ask='e')      # 지표 아이콘 칸의 판(= cut/r69_tiles.py 의 VER)
+IVER = dict(hand='f', assess='n', claim='d', tactic='n', rescue='n', order='e', ask='e', info='n', water='n', risk='n', radio='n', plan='n')      # 지표 아이콘 칸의 판(= cut/r69_tiles.py 의 VER)
 
 
 def ind_icon(i):
@@ -2546,13 +2546,13 @@ I50 = {'ex-enroute': '17s 47s 19s', 'ex-declare': '1s 15s 1t 21t 25t 18t 18s 21s
 for _q in deck['slides']:
     if _q['id'] in I50:
         _e = [e for e in _q['els'] if 's-dx-' in (e.get('src') or '') and not e.get('exit')]; _n = I50[_q['id']].split(); assert len(_e) == len(_n), (_q['id'], len(_e)); _w = {}
-        for e, n in zip(_e, _n): assert ('-%sa.' % n[-1]) in e['src'], (_q['id'], e['src'], n); _o_ = e['src']; e['src'] = _w[_o_] = 'media/firstin-s-i50-%02d-%s%s.webp' % (int(n[:-1]), n[-1], 'b' if n[:-1] == '25' else 'a')
+        for e, n in zip(_e, _n): assert ('-%sa.' % n[-1]) in e['src'], (_q['id'], e['src'], n); _o_ = e['src']; e['src'] = _w[_o_] = 'media/firstin-s-i50-%02d-%s%s.webp' % (int(n[:-1]), n[-1], 'b' if n[:-1] == '25' else 'a' if n[:-1] in ('1', '21') else 'n')
         for e in _q['els']:
             if e.get('exit') and re.search(r's-dx-.*-[st]a[.]', e.get('src') or ''): e['src'] = _w[e['src']]      # 큰 그림이 나오는 동안 비켰다 돌아오는 줄(52쪽)도 같은 아이콘으로
         if _q['id'] in ('ex-radio', 'ex-enroute'):
             for e in _q['els']:
                 for a, n in (('s-radio-b.', 15), ('s-side-pump-a.', 1), ('s-side-tank-a.', 2), ('s-side-amb-a.', 6)):
-                    if a in (e.get('src') or ''): e.update(src='media/iso/i50-%02d-a.webp' % n, fit='contain')
+                    if a in (e.get('src') or ''): e.update(src='media/tongje-n-radio-d.png' if n == 15 else 'media/iso/i50-%02d-a.webp' % n, fit='contain')
 for _s in deck['slides']:      # 헬멧 앞 새매 = 공식 도안(2026-12-28 사용자 요청, cut/r74_emblem.py)
     for _e in _s['els']:
         if re.search(r's-key-(say|do)-u[.]', _e.get('src') or ''): _e['src'] = re.sub(r'(s-key-(?:say|do))-u[.]', r'\1-v.', _e['src'])

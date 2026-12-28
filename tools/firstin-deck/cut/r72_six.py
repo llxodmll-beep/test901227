@@ -14,7 +14,7 @@ J = {
  'size': dict(j=('24_0.jpg', 850, 330, 560), k=('24_0.jpg', 850, 350, 420)),
  'sky2': dict(l=('24_0.jpg', 985, 150, 330)), 'dusk': dict(l=('21_2.jpg', 780, 300, 560)),
  'ctl': dict(l=('g-control3-nt-k.webp', 700, 940, 820), k=('g-control3-nt-k.webp', 700, 700, 560)),
- 'tab': dict(l=(I % 17, 850, 400, .62, .19), k=(I % 17, 850, 400, .46, .27)),
+ 'tab': dict(l=('iso/i50-17-n', 850, 400, .62, .19), k=('iso/i50-17-n', 850, 400, .46, .27)),
  'pump': dict(j=('35_1.jpg', 790, 678, 300), i=('35_1.jpg', 790, 670, 380)), 'tank': dict(j=('35_1.jpg', 1035, 575, 300)), 'amb': dict(j=('24_2.jpg', 135, 790, 300)),
  'arr': dict(k=('24_2.jpg', 960, 600, 330)), 'gap': dict(k=('24_1.jpg', 905, 560, 330)),
  'say': dict(k=(P + 'cmdr-c-u', 1300, 350, 1.5, -.62), i=(P + 'cmdr-c-u', 1300, 350, 2.2, -1.28)),
@@ -23,12 +23,12 @@ J = {
  'pin': dict(i=('26_3.jpg', 512, 672, 400), k=('26_3.jpg', 512, 620, 210)),
  'lead': dict(k=('37_1.jpg', 495, 762, 170)), 'come': dict(k=('41_0.jpg', 1290, 600, 330)),
  'pol': dict(k=('PATROL', 1000, 560, .4, .3)),
- 'more': dict(k=('48_3.jpg', 1210, 600, 420)), 'cp': dict(k=(I % 18, 1040, 560, .5, .27)),
+ 'more': dict(k=('48_3.jpg', 1210, 600, 420)), 'cp': dict(k=('iso/ic-tent-n', 1040, 560, .5, .27)),
  'two': dict(j=('41_5.jpg', 640, 190, 260)), 'carry': dict(j=('g-ex-safety.jpg', 150 * 1.92, 515 * 1.92, 260 * 1.92)),
  'pcmdr': dict(j=(P + 'cmdr-c-u', 850, 400, 1.75, -.85)), 'pcrew': dict(j=(P + 'crew-c', 850, 400, 1.75, -.85), i=(P + 'crew-c', 850, 420, 2.2, -1.28), k=(P + 'crew-c', 850, 400, 1.5, -.62)), 'presc': dict(j=(P + 'rescue-c', 850, 400, 1.75, -.85)), 'pems': dict(j=(P + 'medic', 850, 400, 2.25, -1.34)),
  'lad': dict(k=('43_2.jpg', 960, 560, 190)), 'rit': dict(k=('RIT', 0, 0, 0)),
  'mcrew': dict(j=('iso/i50-26-b', 1500, 330, .92, -.02)), 'mresc': dict(j=('iso/i50-27-b', 900, 520, .92, -.02)), 'mems': dict(j=('iso/i50-28-b', 1240, 600, .92, -.02)),      # 22쪽 「함께 출동」 = 인물 · 직무 6종(2026-12-28 사용자 요청: 차 대신 대원)
- 'stop': dict(m=(I % 24, 1040, 560, .6, .18)), 'dead': dict(m=(I % 15, 1300, 350, .72, .14), w=(I % 15, 1300, 350, .92, .02)),
+ 'stop': dict(m=('iso/i50-24-n', 1040, 560, .6, .18)), 'dead': dict(m=('tongje-n-radio-d', 1300, 350, .72, .14), w=('tongje-n-radio-d', 1300, 350, .92, .02)),
  'pass': dict(w=('iso/i50-hand-d', 960, 420, 1.0, -.1)), 'mon': dict(i=('46_1.jpg', 700, 655, 330)),      # 49쪽(무전기)
  'exam': dict(k=('g-evalroom3-nt-k.webp', 560, 600, 520)), 'ask': dict(k=('g-evalroom3-nt-k.webp', 560, 600, 520)), 'judge': dict(k=('g-evalroom3-nt-k.webp', 1330, 640, 520)),
 }
@@ -71,5 +71,5 @@ def one(n, f):
 if __name__ == '__main__':
     L = [(n, f) for n in (sys.argv[2:] or J) for f in J[n]]; z = Image.new('RGB', (9 * 215, (len(L) + 8) // 9 * 330), (20, 20, 24)); g = ImageDraw.Draw(z)
     for i, (n, f) in enumerate(L):
-        a = one(n, f); a.save(os.environ['OUT'] + 'firstin-s-dx-%s-%s%s.webp' % (n, f + 'b' if f in 'ijk' else f, V), quality=84, method=6); a.thumbnail((211, 320)); z.paste(a, (i % 9 * 215, i // 9 * 330)); g.text((i % 9 * 215 + 4, i // 9 * 330 + 4), n + f, fill='yellow')
+        a = one(n, f); a.save(os.environ['OUT'] + 'firstin-s-dx-%s-%s%s.webp' % (n, f + 'b' if f in 'ijk' else f, 'n' if n in ('tab', 'stop', 'dead', 'cp') else V), quality=84, method=6); a.thumbnail((211, 320)); z.paste(a, (i % 9 * 215, i // 9 * 330)); g.text((i % 9 * 215 + 4, i // 9 * 330 + 4), n + f, fill='yellow')
     z.save(sys.argv[1], quality=92)
