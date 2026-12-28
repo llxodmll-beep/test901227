@@ -334,6 +334,21 @@ html.field .hlab{display:none}
 @media (min-width:1201px) and (max-width:1500px){html:not(.field) .bar{gap:10px 12px} html:not(.field) .bar .seg button{padding-left:9px;padding-right:9px} html:not(.field) .bar .grp{gap:5px;flex-wrap:nowrap}}
 @media (min-width:1201px) and (max-width:1340px){html:not(.field) .bar{gap:10px 9px} html:not(.field) .bar .seg button{padding-left:7px;padding-right:7px}}
 @media (max-height:480px){.tpop{width:420px;grid-template-columns:1fr 1fr;padding:8px;gap:6px}.tpop .seg{display:contents}}
+/* 도구 줄 위계(2026-12-28 사용자 요청, 교안 목록 · 드론 · 문서 · 센터 메뉴와 같은 기준) — 모두 16px, 묶음 제목(층 · 화면 · 보이기 · 기록)은 굵고 밝게 · 항목은 한 단계 옅게 · 고른 칸은 흰 칸 + 주황 막대(전 찍기만 파란 회색 = 도면 위 「전」 점 색). 노트북(1201~1600)은 한 줄을 지키려고 「보이기」를 처음에 접어 둔다 */
+html body .bar .grp>.lab.fd{font-size:16px;font-weight:700;letter-spacing:0;color:#F2F2F0}
+html body .bar .grp>:is(.seg,.floors) button{font-size:16px;font-weight:500;color:#C4C4C1}
+html body .bar .grp>:is(.seg,.floors) button[aria-pressed="true"]{font-weight:700;color:#121314;box-shadow:inset 0 -4px 0 #F0863A}
+html body .bar .grp>.floors button[aria-pressed="true"]{border-bottom-color:#F0863A;box-shadow:inset 0 -3px 0 #F0863A}
+html body .bar .seg.mode button[data-v="pre"][aria-pressed="true"]{box-shadow:inset 0 -4px 0 #7F95C8}
+html body .bar #bTools{font-size:16px}
+@media (min-width:641px) and (pointer:fine){html:not(.field) body .bar .grp>:is(.seg,.floors) button,html:not(.field) body .bar #bTools{min-height:40px}}
+@media (pointer:coarse){html body .bar .grp>:is(.lab,.seg,.floors) button,html body .bar .grp>.lab.fd,html body .bar #bTools{min-height:44px}}
+@media (min-width:1341px) and (max-width:1500px){html:not(.field) body .bar{gap:10px 9px}}
+@media (min-width:1201px) and (max-width:1340px){html:not(.field) body .bar{gap:10px 5px}html:not(.field) body .bar .grp{gap:2px}html:not(.field) body .bar .grp>.lab.fd{margin-right:0}html:not(.field) body .bar .floors{gap:4px}html:not(.field) body .bar .floors button{padding:6px 9px}}
+html body .bar .grp>:is(.seg,.floors) button{white-space:nowrap}
+@media (max-width:1100px) and (max-height:560px) and (orientation:landscape){html.field body .bar .seg button{padding:6px 5px}}
+@media (max-width:800px) and (max-height:560px) and (orientation:landscape){html.field body .bar .grp>#segMode{display:grid;grid-template-columns:1fr 1fr}}
+@media (max-width:640px){html:not(.field) body .bar .grp:has(#segMode):not(.shut){width:100%;flex-wrap:nowrap;align-items:flex-start}html:not(.field) body .bar .grp:not(.shut)>#segMode{display:grid;grid-template-columns:1fr 1fr;flex:1;min-width:0}html:not(.field) body .bar #segMode button{padding:0 4px}}
 </style>
 </head>
 <body>
@@ -847,11 +862,11 @@ $('#pointCard').addEventListener('input', e => {
 });
 
 /* ---------------- 위쪽 단추 ---------------- */
-/* 묶음 접고 펼치기: 휴대폰 · 태블릿 세로에서는 화면 · 보이기를, 1340px 이하 노트북에서는 보이기를 처음에 접는다(도구 줄이 한 줄에 들어가고 도면이 바로 보이게). 접힌 채 남은 칸을 눌러도 펼쳐진다 */
-{ const FK = 'taestep:fold:indoor', get = () => { try { return JSON.parse(localStorage.getItem(FK)) || {}; } catch (e) { return {}; } }, bs = [...document.querySelectorAll('.fd[data-fk]')], box = b => b.closest('.grp,.card');
-  const op = (k, m) => k in m ? !!m[k] : k === 'keep' ? false : !(innerWidth <= 860 && k === '화면') && !(innerWidth <= 1340 && k === '보이기');
+/* 묶음 접고 펼치기: 휴대폰 · 태블릿 세로에서는 화면 · 보이기를, 1600px 이하 노트북에서는 보이기를 처음에 접는다(도구 줄이 한 줄에 들어가고 도면이 바로 보이게). 접힌 채 남은 칸을 눌러도 펼쳐진다 */
+{ const FK = 'taestep:fold:indoor', get = () => { try { return JSON.parse(localStorage.getItem(FK)) || {}; } catch (e) { return {}; } }, bs = [...document.querySelectorAll('.fd[data-fk]')], box = b => b.closest('.grp,.card'), line = () => innerWidth > 1200 && innerWidth <= 1600; /* 노트북: 화면 · 보이기 가운데 하나만 펼쳐 한 줄을 지킨다 */
+  const op = (k, m) => k in m ? !!m[k] : k === 'keep' ? false : !(innerWidth <= 860 && k === '화면') && !(k === '화면' && line() && m['보이기']) && !(innerWidth <= 1600 && k === '보이기');
   const paint = () => { const m = get(); bs.forEach(b => { const o = op(b.dataset.fk, m); b.setAttribute('aria-expanded', o); box(b).classList.toggle('shut', !o); }); };
-  const flip = b => { const m = get(), k = b.dataset.fk; m[k] = op(k, m) ? 0 : 1; try { localStorage.setItem(FK, JSON.stringify(m)); } catch (e) { } paint(); };
+  const flip = b => { const m = get(), k = b.dataset.fk; m[k] = op(k, m) ? 0 : 1; if (m[k] && line()) { if (k === '보이기') m['화면'] = 0; if (k === '화면') m['보이기'] = 0; } try { localStorage.setItem(FK, JSON.stringify(m)); } catch (e) { } paint(); };
   bs.forEach(b => { b.onclick = () => flip(b); });
   document.querySelector('.bar').addEventListener('click', e => { const g = e.target.closest('.grp.shut'), t = e.target.closest('button'); if (!g || !t || t.classList.contains('fd') || document.documentElement.classList.contains('field')) return; e.stopPropagation(); flip(g.querySelector('.fd')); }, true);
   addEventListener('resize', paint); paint(); }
