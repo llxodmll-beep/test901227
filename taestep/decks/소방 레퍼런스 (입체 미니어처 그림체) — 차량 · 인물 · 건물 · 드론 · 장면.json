@@ -21835,7 +21835,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/tongje-ic-16.png",
+     "src": "media/iso/ic-board-n.png",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -21883,7 +21883,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/tongje-ic-18.png",
+     "src": "media/iso/ic-tent-n.png",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -22171,7 +22171,7 @@
      "y": 574,
      "w": 280.0,
      "h": 274,
-     "html": "<b>쓰는 법</b><br>그림 보관함에서 「통제단 입체 아이콘」으로 찾는다. 새로 그린 셋(펌프차 · 확성기 · 현장지휘관)은 크게 써도 된다.",
+     "html": "<b>쓰는 법</b><br>그림 보관함에서 「통제단 입체 아이콘」으로 찾는다. 새로 그린 다섯(펌프차 · 상황판 · 천막 · 확성기 · 지휘관)은 크게 써도 된다.",
      "fs": 26,
      "color": "#1B2B44",
      "weight": 500,
@@ -22242,7 +22242,7 @@
      }
     ]
    },
-   "notes": "[그림] 「긴급구조통제단」 교안에서 만든 입체 아이콘(media/tongje-ic-*.png, 320×320, 투명 배경).\n[확인 필요] 번호가 01~27 사이에서 비어 있다 — 보관함에는 이 아홉 개만 있다.\n[새로 그림] 펌프차(iso/ic-pump-n.png) · 확성기(iso/ic-horn-n.png)는 흰 부분이 뚫려 있어 2026-12-28 에 같은 각도로 새로 그렸다(640px, 어두운 바탕에도 쓴다). 펌프차는 도색도 이 교안 기준(주황 · 체크 띠 · 119)으로 맞췄다. 지난 판: tongje-ic-01.png · tongje-ic-21.png.\n[현장지휘관] 챙 있는 헬멧이라 2026-12-28 에 이 교안 기준(파랑 · 챙 없는 둥근 헬멧)으로 새로 그렸다(iso/ic-cmdr-n.png, 640px). 자세 · 옷은 그대로 두고, 알아볼 수 없던 팔 패치는 뺐다. 지난 판: tongje-ic-25.png.\n[구급차] 지금 판은 지붕 · 보닛의 구멍을 메운 판(iso/s-ic06-e.png, tools/iso-ref/piecefix3.py)이다.",
+   "notes": "[그림] 「긴급구조통제단」 교안에서 만든 입체 아이콘(media/tongje-ic-*.png, 320×320, 투명 배경).\n[확인 필요] 번호가 01~27 사이에서 비어 있다 — 보관함에는 이 아홉 개만 있다.\n[새로 그림] 펌프차(iso/ic-pump-n.png) · 확성기(iso/ic-horn-n.png)는 흰 부분이 뚫려 있어 2026-12-28 에 같은 각도로 새로 그렸다(640px, 어두운 바탕에도 쓴다). 펌프차는 도색도 이 교안 기준(주황 · 체크 띠 · 119)으로 맞췄다. 지난 판: tongje-ic-01.png · tongje-ic-21.png.\n[상황판 · 지휘 천막] 「소방 그림 — 아이콘 50종」 7쪽에서 2026-12-28 에 새로 그린 그림을 투명 조각으로 오렸다(iso/ic-board-n.png · ic-tent-n.png, 640px, tools/iso-ref/iconwhite.py) — 옛 판은 320px 이라 흐리고 다리 사이가 희게 막혀 있었다. 지난 판: tongje-ic-16.png · tongje-ic-18.png.\n[현장지휘관] 챙 있는 헬멧이라 2026-12-28 에 이 교안 기준(파랑 · 챙 없는 둥근 헬멧)으로 새로 그렸다(iso/ic-cmdr-n.png, 640px). 자세 · 옷은 그대로 두고, 알아볼 수 없던 팔 패치는 뺐다. 지난 판: tongje-ic-25.png.\n[구급차] 지금 판은 지붕 · 보닛의 구멍을 메운 판(iso/s-ic06-e.png, tools/iso-ref/piecefix3.py)이다.",
    "tr": "morph"
   },
   {
@@ -33715,7 +33715,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/t-firstin-s-amb3-dl.webp",
+     "src": "media/iso/t-firstin-s-amb4-dl.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -33907,7 +33907,7 @@
      "y": 568,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/t-firstin-s-tent3-dl.webp",
+     "src": "media/iso/t-firstin-s-tent4-dl.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -34185,7 +34185,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 전기차 = firstin-s-ev.png · 구급차 · 저녁 = firstin-s-amb3-dl.png · 펌프차 · 저녁 = iso/s-pump-ed.png · 물탱크 · 저녁 = iso/s-tank-ed.png · 지휘차 · 저녁 = firstin-s-van-dl.png · 임시의료소 = firstin-s-tent3-dl.png · 드론 이착륙장 = iso/s-lz-ed.png · 복식사다리 = firstin-s-ladder.png · 구급차 · 받침 = firstin-o-amb.png · 조명 드론 = iso/s-drone2-e.png\n[그림] 펌프차 · 물탱크 · 이착륙장은 2026-12-26 에 다시 만든 판이다 — 뒤 모서리의 구멍, 조종자 발밑의 도로 조각, 잘린 고깔을 없앴다(tools/iso-ref/piecefix.py). 임시의료소는 오른쪽 아래가 잘려 있던 판(firstin-s-tent-d.png)을 새로 만든 천막으로 바꿨다. 조명 드론은 조명 상자 모서리와 날개 축 둘레의 뚫린 틈을 메웠다(piecefix5.py · 2026-12-27).\n[지난 판] 구급차 · 저녁 firstin-s-amb2-dl.png · 조명 드론 iso/s-drone2-c.png.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 전기차 = firstin-s-ev.png · 구급차 · 저녁 = firstin-s-amb4-dl.png · 펌프차 · 저녁 = iso/s-pump-ed.png · 물탱크 · 저녁 = iso/s-tank-ed.png · 지휘차 · 저녁 = firstin-s-van-dl.png · 임시의료소 = firstin-s-tent4-dl.png · 드론 이착륙장 = iso/s-lz-ed.png · 복식사다리 = firstin-s-ladder.png · 구급차 · 받침 = firstin-o-amb.png · 조명 드론 = iso/s-drone2-e.png\n[그림] 펌프차 · 물탱크 · 이착륙장은 2026-12-26 에 다시 만든 판이다 — 뒤 모서리의 구멍, 조종자 발밑의 도로 조각, 잘린 고깔을 없앴다(tools/iso-ref/piecefix.py). 임시의료소는 오른쪽 아래가 잘려 있던 판(firstin-s-tent-d.png)을 새로 만든 천막으로 바꿨다. 조명 드론은 조명 상자 모서리와 날개 축 둘레의 뚫린 틈을 메웠다(piecefix5.py · 2026-12-27).\n[지난 판] 구급차 · 저녁 firstin-s-amb3-dl.png · amb2-dl.png · 임시의료소 firstin-s-tent3-dl.png(2026-12-28 해설집이 쓰는 판으로 맞춤) · 조명 드론 iso/s-drone2-c.png.",
    "tr": "morph"
   },
   {
@@ -34453,7 +34453,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/t-firstin-s-lens-tank.webp",
+     "src": "media/iso/t-firstin-s-lens-tank2.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -34827,7 +34827,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 전기차 확대 = firstin-s-lens-ev.jpg · 사다리 확대 = firstin-s-lens-ladder3.jpg · 방수구 확대 = iso/s-lens-pump-h.webp · 급수 확대 = firstin-s-lens-tank.webp · 조명 · 지휘관 = iso/s-lit-cmd-h.webp · 조명 · 출입구 = iso/s-lit-entry-h.webp · 조명 · 이양 = firstin-s-lit-hand-w.webp · 조명 · 구조 = iso/s-lit-resc-h.webp · 조명 · 옥상 = firstin-s-lit-roof.webp · 건물 윗부분 = firstin-g-entry-top-n.png\n[쓰는 법] 「조명」 다섯은 저녁 장면 위 같은 자리에 겹치면 그곳만 밝아진다. 건물 윗부분은 드론을 가리는 덮개다.\n[지난 판] 사다리 확대 firstin-s-lens-ladder2.jpg · 조명 · 이양 iso/s-lit-hand-h.webp(지휘팀장 빨간 헬멧).\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-s-lit-hand-w.webp · iso/t-s-lit-cmd-h.webp · iso/t-s-lit-resc-h.webp.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 전기차 확대 = firstin-s-lens-ev.jpg · 사다리 확대 = firstin-s-lens-ladder3.jpg · 방수구 확대 = iso/s-lens-pump-h.webp · 급수 확대 = firstin-s-lens-tank2.webp · 조명 · 지휘관 = iso/s-lit-cmd-h.webp · 조명 · 출입구 = iso/s-lit-entry-h.webp · 조명 · 이양 = firstin-s-lit-hand-w.webp · 조명 · 구조 = iso/s-lit-resc-h.webp · 조명 · 옥상 = firstin-s-lit-roof.webp · 건물 윗부분 = firstin-g-entry-top-n.png\n[쓰는 법] 「조명」 다섯은 저녁 장면 위 같은 자리에 겹치면 그곳만 밝아진다. 건물 윗부분은 드론을 가리는 덮개다.\n[지난 판] 급수 확대 firstin-s-lens-tank.webp(차 몸체가 잘려 물탱크차로 읽히지 않았다) · 사다리 확대 firstin-s-lens-ladder2.jpg · 조명 · 이양 iso/s-lit-hand-h.webp(지휘팀장 빨간 헬멧).\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-s-lit-hand-w.webp · iso/t-s-lit-cmd-h.webp · iso/t-s-lit-resc-h.webp.",
    "tr": "morph"
   },
   {
@@ -42870,10 +42870,10 @@
      "y": 242,
      "w": 533.3,
      "h": 232,
-     "src": "media/iso/t-firstin-v-door3-c1-p.jpg",
+     "src": "media/iso/t-firstin-v-door5-c1-p.jpg",
      "fit": "cover",
      "radius": 10,
-     "vsrc": "media/iso/t-firstin-v-door3-c1.mp4",
+     "vsrc": "media/iso/t-firstin-v-door5-c1.mp4",
      "anim": "fade",
      "py": 62
     },
@@ -42918,10 +42918,10 @@
      "y": 242,
      "w": 533.3,
      "h": 232,
-     "src": "media/iso/t-firstin-v-door3-c2-p.jpg",
+     "src": "media/iso/t-firstin-v-door5-c2-k-p.jpg",
      "fit": "cover",
      "radius": 10,
-     "vsrc": "media/iso/t-firstin-v-door3-c2.mp4",
+     "vsrc": "media/iso/t-firstin-v-door5-c2-k.mp4",
      "anim": "fade",
      "py": 62
     },
@@ -42966,10 +42966,10 @@
      "y": 242,
      "w": 533.3,
      "h": 232,
-     "src": "media/iso/t-firstin-v-door3-c3-p.jpg",
+     "src": "media/iso/t-firstin-v-door5-c3-k-p.jpg",
      "fit": "cover",
      "radius": 10,
-     "vsrc": "media/iso/t-firstin-v-door3-c3.mp4",
+     "vsrc": "media/iso/t-firstin-v-door5-c3-k.mp4",
      "anim": "fade",
      "py": 62
     },
@@ -43014,10 +43014,10 @@
      "y": 568,
      "w": 533.3,
      "h": 232,
-     "src": "media/iso/t-firstin-v-door3-c4-p.jpg",
+     "src": "media/iso/t-firstin-v-door5-c4-k-p.jpg",
      "fit": "cover",
      "radius": 10,
-     "vsrc": "media/iso/t-firstin-v-door3-c4.mp4",
+     "vsrc": "media/iso/t-firstin-v-door5-c4-k.mp4",
      "anim": "fade",
      "py": 62
     },
@@ -43190,7 +43190,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 문 옆에서 준비 = firstin-v-door3-c1.mp4 · 조금 열고 쏘고 닫기 = firstin-v-door3-c2.mp4 · 건너뛰면 — 폭발 = firstin-v-door3-c3.mp4 · RIT 가 끌어낸다 = firstin-v-door3-c4.mp4 · 들것째 인계 = iso/s-litter-medic-b.webp · 후착 물탱크차 = iso/s-late-tank-e.png(원본 firstin-s-late-tank-d.png 의 네모난 그림자 끝을 풂).\n[만든 법] 현관문 단면은 입체로 새로 지었고(tools/firstin-deck/town/door3d.py) 불 · 연기 · 대원 조각을 얹어 영상으로 묶었다(cut/r30_door.py). 들것째 인계는 cut/r51_litter.py(원본 그림은 사용자 PC 의 Codex).\n[지난 판] 끌어내 들것에 옮기던 장면 firstin-s-drag.webp(2026-12-27 들것 인계로 바꿈).\n[쓰는 곳] 「실기평가표 해설」 29쪽(문 개방 지시) · 35쪽(후착대 대기) · 43쪽(구조 · 인계).\n[확인 필요] 문을 조금 열고 쏘고 닫는 순서는 가진 자료에 없어 교재 · 표준작전절차와 맞춰 본 뒤 쓴다.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 문 옆에서 준비 = firstin-v-door5-c1.mp4 · 조금 열고 쏘고 닫기 = firstin-v-door5-c2-k.mp4 · 건너뛰면 — 폭발 = firstin-v-door5-c3-k.mp4 · RIT 가 끌어낸다 = firstin-v-door5-c4-k.mp4 · 들것째 인계 = iso/s-litter-medic-b.webp · 후착 물탱크차 = iso/s-late-tank-e.png(원본 firstin-s-late-tank-d.png 의 네모난 그림자 끝을 풂).\n[만든 법] 현관문 단면은 입체로 새로 지었고(tools/firstin-deck/town/door3d.py) 불 · 연기 · 대원 조각을 얹어 영상으로 묶었다(cut/r30_door.py). 들것째 인계는 cut/r51_litter.py(원본 그림은 사용자 PC 의 Codex).\n[지난 판] 문 개방 영상 firstin-v-door3-c1~c4.mp4(2026-12-28 에 해설집이 쓰는 door5 로 맞춤 — 방 안 불이 잦아든 상태, 찬 공기가 들어가고 뜨거운 가스가 나오는 순서, 끌어내는 동작이 더 들어 있다). 소리는 뺐다. 이름표 「뜨거운 가스 · 찬 공기」는 영상 안에 있다.\n[지난 판] 끌어내 들것에 옮기던 장면 firstin-s-drag.webp(2026-12-27 들것 인계로 바꿈).\n[쓰는 곳] 「실기평가표 해설」 29쪽(문 개방 지시) · 35쪽(후착대 대기) · 43쪽(구조 · 인계).\n[확인 필요] 문을 조금 열고 쏘고 닫는 순서는 가진 자료에 없어 교재 · 표준작전절차와 맞춰 본 뒤 쓴다.",
    "tr": "morph"
   },
   {
@@ -46657,5 +46657,5 @@
    "tr": "morph"
   }
  ],
- "modified": "2026-12-28T07:16:58.000Z"
+ "modified": "2026-12-28T07:31:55.000Z"
 }
