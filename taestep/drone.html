@@ -524,6 +524,22 @@ dialog.al-dlg{width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px)
  table.grid td:first-child>*{font-weight:700}
  table.grid td.dx{grid-column:2;justify-content:flex-end}
 }
+/* 왼쪽 메뉴 위계 · 누르는 높이(2026-12-28 사용자 요청, 교안 목록 왼쪽 메뉴와 같은 기준) — 묶음 제목 = 항목과 같은 16px 굵게, 항목은 들여 씀 · 줄마다 있던 동그라미는 빼고 지금 있는 곳만 주황 막대 · 펼쳐서 길어지면 메뉴 안에서 스크롤 */
+html body nav.side a{position:relative;font-size:16px}html body nav.side .tsm-fold{font-size:16px}html body nav.side a .n{font-size:13px}
+html body nav.side a[data-go]::before,html body nav.side a[href]::before{content:none}
+html body a.nav-ghost{display:flex;padding:7px 10px 7px 24px;font-size:16px;color:#fff;background:#343333;opacity:1}html body .nav-ghost .grip{position:absolute;left:9px;top:50%;margin:-7px 0 0}html body .nav-ghost .n{min-width:22px;padding:1px 7px;border-radius:999px;font-size:13px;text-align:center;background:rgba(255,255,255,.12)}
+@media (min-width:861px){
+ .shell{grid-template-columns:236px minmax(0,1fr)}
+ html body nav.side{max-height:100vh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(221,221,219,.25) transparent}
+ html body nav.side>*{flex:none}
+ html body nav.side a{align-items:center;min-height:38px;box-sizing:border-box;padding:7px 10px}
+ html body nav.side .tsm-fold~a{padding-left:24px}
+ html body nav.side a .grip{position:absolute;left:9px;top:50%;margin:-7px 0 0}
+ html body nav.side a[aria-current="page"]::before{content:'';display:block;position:absolute;left:0;top:9px;bottom:9px;align-self:stretch;width:4px;height:auto;margin:0;border:0;border-radius:0 3px 3px 0;background:#F0863A}
+ html body nav.side .tsm-fold{margin-top:12px;font-size:16px;letter-spacing:0;color:#F2F2F0}
+ html body nav.side .add{min-height:36px;margin:4px 10px 0 24px;font-size:14px}
+}
+@media (min-width:861px) and (pointer:coarse){html body nav.side a,html body nav.side .add{min-height:44px}}
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
