@@ -1,5 +1,5 @@
 /* TAESTEP 서비스 워커 — 인터넷이 될 때는 늘 최신 화면, 끊겼을 때만 받아 둔 사본으로 연다 (교안·그림·GitHub 요청은 건드리지 않음) */
-const CACHE = 'taestep-v395';
+const CACHE = 'taestep-v396';
 const safe = p => { try { return decodeURIComponent(p); } catch (e) { return p; } };
 const DCACHE = 'tsdata-v1'; // 교안 · 그림 보관 (앱 판이 바뀌어도 지우지 않는다)
 const DATA = /\/taestep\/(decks\/[^/]+\.json|decks-thumb\/index\.json|media\/.+\.(json|png|jpe?g|webp|gif|svg))$|\/assets\/.+\.(png|jpe?g|webp|gif|svg)$/i;
@@ -63,6 +63,9 @@ self.addEventListener('fetch', e => {
   if (e.request.method === 'GET' && u.origin === location.origin && !e.request.headers.get('range') && DATA.test(safe(u.pathname))) { const key = u.origin + u.pathname;
     e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(r => r.status === 404 ? spare(u, r) : r).then(r => { if (r.ok && r.status === 200) { const c = r.clone(); caches.open(DCACHE).then(k => k.put(key, c)).catch(() => { }); } return r; }).catch(() => caches.open(DCACHE).then(k => k.match(key)).then(m => m || Response.error()))); return; }
   if (e.request.method !== 'GET' || u.origin !== location.origin || !/(\/|\.(html|js|css|svg|png|woff2|webmanifest))$/i.test(u.pathname)) return;
+  /* 글꼴 · 메뉴 그림: 받아 둔 것을 바로 쓰고 새것은 뒤에서 받아 둔다(새로고침할 때마다 글자와 그림이 늦게 나오던 것) */
+  if (/\/taestep\/ts\/(fonts|art)\/.+\.(woff2|png|webp|jpg|svg)$/i.test(u.pathname)) { const fresh = () => fetch(e.request, { cache: 'no-cache' }).then(r => { if (r.ok) { const c = r.clone(); return caches.open(CACHE).then(k => k.put(e.request, c)).then(() => r, () => r); } return r; });
+    const job = caches.match(e.request, { ignoreSearch: true }).then(m => { if (!m) return fresh(); e.waitUntil(new Promise(r => setTimeout(r, 3000)).then(fresh).catch(() => { })); return m; }); e.respondWith(job); return; }
   /* 화면 파일: 새것을 먼저 받되, 회선이 느려 정한 시간 안에 안 오면 이 기기에 받아 둔 것으로 바로 연다(메뉴를 눌러도 몇 초씩 안 넘어가던 것). 늦게 온 새것은 다음을 위해 받아 둔다 */
   const kept = () => caches.match(e.request, { ignoreSearch: true });
   const net = fetch(e.request, { cache: 'no-cache' }).then(r => { if (r.ok) { const c = r.clone(); e.waitUntil(caches.open(CACHE).then(k => k.put(e.request, c)).catch(() => { })); } return r; });

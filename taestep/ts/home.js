@@ -50,9 +50,32 @@
   const NONE = '\u0000'; const pickGet = () => { try { return localStorage.getItem('taestep:folder') || ''; } catch (e) { return ''; } }; const pickSet = v => { try { localStorage.setItem('taestep:folder', v); } catch (e) { } };
   /* 발표 · 편집을 보고 돌아오면 보던 자리에서 이어 본다 */
   const scr = () => { const m = document.querySelector('.hm-main'); return m && m.scrollHeight > m.clientHeight + 2 && getComputedStyle(m).overflowY !== 'visible' ? m : document.scrollingElement; };
-  addEventListener('pagehide', () => { if (location.hash === '#slides') try { sessionStorage.setItem('taestep:at', JSON.stringify([scr().scrollTop, nav, query, Date.now(), [...document.querySelectorAll('#decks .deck')].filter(d => d.getBoundingClientRect().top < innerHeight).length])); } catch (e) { } });
+  addEventListener('pagehide', () => { if (location.hash === '#slides') try { sessionStorage.setItem('taestep:at', JSON.stringify([scr().scrollTop, nav, query, Date.now(), [...document.querySelectorAll('#decks .deck')].filter(d => d.getBoundingClientRect().top < innerHeight).length, ...(d => d ? [d.dataset.id, d.getBoundingClientRect().top] : [])([...document.querySelectorAll('#decks .deck')].find(d => d.getBoundingClientRect().bottom > 0))])); } catch (e) { } });
   let at = null; try { at = JSON.parse(sessionStorage.getItem('taestep:at') || 'null'); sessionStorage.removeItem('taestep:at'); } catch (e) { } if (at && (Date.now() - at[3] > 4 * 3600e3 || location.hash !== '#slides')) at = null; if (at) { nav = at[1]; query = at[2] || ''; if (query) $('q').value = query; }
-  const backTo = () => { if (!at) return; const y = at[0]; at = null; scr().scrollTop = y; };
+  /* 새로고침해도 화면이 비지 않게: 떠날 때 지금 보이는 모습(윗줄 · 왼쪽 메뉴 · 보이는 카드)을 이 탭(sessionStorage)에만 담아 둔다. index.html 이 먼저 띄우고, 새 목록이 다 되면 snapOff 가 치운다.
+     잠긴 교안에서 풀어 그린 장은 담지 않는다(제목만). 관리자 ↔ 게스트를 바꾸며 새로고침할 때는 담지 않는다 */
+  let drawn = null; /* { guest, TH } — 마지막으로 그린 목록 */
+  const snapPut = () => { try { sessionStorage.removeItem('taestep:snap'); if (window.TSSnap || !drawn || location.hash !== '#slides' || drawn.guest !== guest() || !$('modal').hidden || document.body.classList.contains('hm-mng')) return;
+    const src = [document.querySelector('.hm-top'), document.querySelector('.hm-wrap')], box = $('decks'), kids = [...box.children], vis = kids.filter(d => { const r = d.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }); if (!vis.length || !box.querySelector('.deck:not(.sk)')) return;
+    const tmp = document.createElement('div'); document.head.querySelectorAll('style').forEach(s => tmp.append(s.cloneNode(true))); src.forEach(e => tmp.append(e.cloneNode(true)));
+    const b2 = tmp.querySelector('#decks'), k2 = [...b2.children], seen = new Set(vis); b2.style.paddingTop = Math.max(0, vis[0].getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientTop) + 'px';
+    kids.forEach((d, i) => { const c = k2[i]; if (!seen.has(d)) return c.remove(); c.style.contentVisibility = 'visible'; const h = c.querySelector('.pic'); if (!h || h.querySelector(':scope > .thm')) return; h.querySelectorAll('.ts-slide, video, canvas, iframe').forEach(x => x.remove()); h.classList.remove('made', 'making', 'ts-thumb');
+      const t = drawn.TH[d.dataset.id]; if (t) { h.querySelectorAll('.q').forEach(q => { q.textContent = ''; }); const im = new Image(); im.className = 'thm' + (t.n.length > 1 ? '' : ' solo'); im.alt = ''; im.src = TSStore.thumbUrl(d.dataset.id, t.h || t.m); h.prepend(im); } else { h.querySelectorAll('.q').forEach(q => { q.textContent = ''; }); h.classList.add('wait'); h.dataset.t = d.querySelector('h3').textContent; } });
+    tmp.querySelectorAll('script, .hm-pop, [hidden]').forEach(e => e.remove()); /* 그림은 보이는 크기로 줄여 글자로 함께 담는다 — 다시 열릴 때 받거나 기다리지 않고 첫 화면에 바로 나온다 */
+    const pack = (im, img, type) => { const r = im.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, im.naturalWidth / Math.max(1, r.width)); if (!im.complete || !im.naturalWidth || r.width < 2 || r.right < 0 || r.left > innerWidth) return; try { const cv = document.createElement('canvas'); cv.width = Math.round(r.width * k); cv.height = Math.round(cv.width * im.naturalHeight / im.naturalWidth); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); img.src = cv.toDataURL(type, .85); } catch (e) { } img.removeAttribute('loading'); img.removeAttribute('fetchpriority'); img.decoding = 'sync'; };
+    vis.forEach(d => { const im = d.querySelector('.pic > .thm'), c = im && [...b2.children].find(x => x.dataset.id === d.dataset.id); if (c) pack(im, c.querySelector('.thm'), 'image/jpeg'); }); { const i1 = document.querySelectorAll('.hm-top img'), i2 = tmp.querySelectorAll('.hm-top img'); if (i1.length === i2.length) i1.forEach((im, i) => { if (!/\.svg/.test(im.src)) pack(im, i2[i], 'image/png'); }); }
+    const q = tmp.querySelector('#q'); if (q) q.setAttribute('value', $('q').value); const so = tmp.querySelector('#sort option[value="' + st.sort + '"]'); if (so) so.setAttribute('selected', '');
+    /* 밀어 둔 자리: 화면 전체(-1) · 본문 · 메뉴 줄. 남긴 요소의 차례로 적는다 */
+    const all = [...tmp.querySelectorAll('*')], sc = [], y = scr(); if (y === document.scrollingElement) sc.push([-1, y.scrollTop, 0]); ['.hm-main', '#folders', '#subBar', '.tsm'].forEach(k => { const e = document.querySelector(k), c = tmp.querySelector(k); if (e && c && (e.scrollTop || e.scrollLeft)) sc.push([all.indexOf(c), e.scrollTop, e.scrollLeft]); });
+    sessionStorage.setItem('taestep:snap', JSON.stringify({ at: Date.now(), w: innerWidth, h: innerHeight, bg: getComputedStyle(document.body).backgroundColor, cls: [...document.documentElement.classList].filter(c => c !== 'at-gate'), sc, y: y.scrollTop, top: (vis.find(d => d.classList.contains('deck')) || vis[0]).getBoundingClientRect().top, html: tmp.innerHTML })); } catch (e) { try { sessionStorage.removeItem('taestep:snap'); } catch (x) { } } };
+  addEventListener('pagehide', snapPut);
+  const snapOff = async () => { const s = window.TSSnap; if (!s) return; const until = performance.now() + 2500, wait = p => Promise.race([p, new Promise(r => setTimeout(r, Math.max(0, until - performance.now())))]);
+    while (!document.querySelector('.hm-top .tsm') && performance.now() < until) await new Promise(r => setTimeout(r, 30));
+    const seen = i => { const r = i.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < innerHeight; };
+    await wait(Promise.all([document.fonts.ready, ...[...document.querySelectorAll('.hm-top img, #decks .thm')].filter(i => !s.el.contains(i) && seen(i)).map(i => i.decode().catch(() => { }))]));
+    if (keepAt) keepAt(); const f = $('folders'), g = s.el.querySelector('#folders'); if (f && g) { f.scrollLeft = g.scrollLeft; f.scrollTop = g.scrollTop; }
+    requestAnimationFrame(() => requestAnimationFrame(() => s.off())); };
+  const backTo = () => { if (!at) return; const [y, , , , , id, top] = at; at = null; scr().scrollTop = y; if (y) keepAt = () => { const d = id && [...$('decks').children].find(x => x.dataset.id === id); if (d) for (let i = 0; i < 3; i++) { const g = d.getBoundingClientRect().top - top; if (Math.abs(g) < 1) break; scr().scrollTop += g; } }; if (keepAt) keepAt(); }; /* 화면 밖 카드의 높이는 어림값이라, 보던 첫 카드의 자리에 맞춘다 */ let keepAt = null;
   let moved = -1e4; ['scroll', 'pointerdown', 'wheel', 'touchmove', 'keydown'].forEach(k => addEventListener(k, () => { moved = performance.now(); }, { capture: true, passive: true }));
   /* 폴더 순서(2026-12-27 사용자 요청): 사용자가 정한 차례. 목록 파일의 folders { names, at } 에 저장해 다른 기기 · 다음에도 그대로.
      배포까지 몇 분 걸리므로 이 기기의 taestep:forder 가 더 새것이면 그것을 쓴다(d = 아직 못 올림) */
@@ -172,7 +195,7 @@
     if (draw.io) draw.io.disconnect();
     if (window.IntersectionObserver) { draw.io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { draw.io.unobserve(e.target); jobs.push(e.target); pump(); } }), { rootMargin: '300px' }); pics.forEach(a => { if (!a._done) draw.io.observe(a); }); }
     else { jobs.push(...pics); pump(); }
-    backTo();
+    backTo(); drawn = { guest: guest(), TH }; snapOff();
     /* 지금 화면에 보이는 카드의 그림부터 받는다(발표에서 돌아오면 목록 가운데에서 시작한다) */
     if (!$('decks').closest('[hidden]')) [...box.querySelectorAll('.pic > .thm')].forEach(im => { const r = im.parentNode.getBoundingClientRect(); if (r.width && r.bottom > 0 && r.top < innerHeight) { im.fetchPriority = 'high'; im.loading = 'eager'; } });
     let k = cut; const rest = () => { if (draw.token !== token || k >= items.length) return; const n = box.children.length; box.insertAdjacentHTML('beforeend', cards(items.slice(k, k += st.view === 'table' ? 12 : 6)));
@@ -187,7 +210,7 @@
   { const KEY = 'taestep:home:y'; let y0 = 0; try { y0 = +sessionStorage.getItem(KEY) || 0; } catch (e) { }
     const sc = () => document.querySelector('.hm-main'); const cur = () => Math.max(scrollY, (sc() || {}).scrollTop || 0);
     addEventListener('pagehide', () => { try { sessionStorage.setItem(KEY, String(location.hash === '#slides' ? cur() : 0)); } catch (e) { } });
-    if (y0 > 0 && location.hash === '#slides') { let n = 0; const go = () => { const m = sc(); if (m && m.scrollHeight > m.clientHeight + 4) m.scrollTop = y0; else scrollTo(0, y0); if (cur() < y0 - 4 && n++ < 25) setTimeout(go, 120); }; setTimeout(go, 200); } }
+    if (y0 > 0 && !at && location.hash === '#slides') { /* at 이 있으면 backTo 가 돌려놓는다 */ let n = 0; const go = () => { const m = sc(); if (m && m.scrollHeight > m.clientHeight + 4) m.scrollTop = y0; else scrollTo(0, y0); if (cur() < y0 - 4 && n++ < 25) setTimeout(go, 120); }; setTimeout(go, 200); } }
   addEventListener('keydown', e => { if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '') && $('modal').hidden) { e.preventDefault(); $('q').focus(); } });
   $('sort').onchange = e => { st.sort = e.target.value; lss('taestep:home', st); draw(); }; $('vCard').onclick = () => { st.view = 'card'; lss('taestep:home', st); draw(); }; $('vTable').onclick = () => { st.view = 'table'; lss('taestep:home', st); draw(); };
   if (A) $('btFolders').onclick = () => folderLock();
