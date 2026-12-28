@@ -42,7 +42,7 @@ NEW3 = [("firstin-s-cmdr-act3-d.webp", "지휘관 · 가리키며 지시"), ("fi
 NEW5 = [("firstin-s-st-cyber-a.webp", "사이버교육 · 온라인 강의"), ("firstin-s-st-class-a.webp", "집합교육"), ("firstin-s-st-exam-a.webp", "실기평가 · 응시자"), ("firstin-s-how-room-a.webp", "평가자 · 평가관실"),      # 해설집 7 · 9쪽(2026-12-27)
         ("firstin-s-evcard-a.webp", "전기차 화재"), ("firstin-s-how-radio-a.webp", "무전기 · 옛 판"), ("firstin-s-how-villa.webp", "빌라"), ("firstin-s-how-gosi.webp", "고시원")]
 NEW6 = [("firstin-s-lens-cover2.webp", "질식소화덮개"), ("firstin-s-lens-pool2.webp", "이동식 소화수조"), ("firstin-s-ch-ev4.webp", "전기차 방수"), ("firstin-s-ch-a3.webp", "번지는 불 · 의료소"),      # 해설집 40 · 47쪽(2026-12-27)
-        ("firstin-s-ch-b3.webp", "창으로 나오는 불"), ("firstin-s-sup6-a.webp", "급수 수관 · 새 판"), ("firstin-s-scar-b.webp", "외장재 빠진 벽"), ("firstin-s-prone-a.webp", "쓰러진 대원")]
+        ("firstin-s-ch-b3.webp", "창으로 나오는 불"), ("iso/s-hose-supply-a.webp", "급수 수관 · 새 판"), ("firstin-s-scar-b.webp", "외장재 빠진 벽"), ("firstin-s-prone-a.webp", "쓰러진 대원")]
 NEW7 = [("firstin-s-key-do-u.webp", "지휘관 가까이 · 지시"), ("firstin-s-key-say-u.webp", "지휘관 가까이 · 무전"), ("firstin-g-ex-safety.jpg", "인원점검 · 세로 배경"), ("firstin-floor3d-still-d2.jpg", "통제석 네 자리"),      # 정기 6회차(2026-12-28)
         ("firstin-floor3d-still-d4.jpg", "훈련장 한 층 배치"), ("firstin-s-how-apt.webp", "아파트"), ("firstin-s-how-sing.webp", "노래방"), ("firstin-s-how-site.webp", "공사장")]
 NEW8 = [("iso/s-sit-control-c.webp", "통제석 요원 · 헤드셋"), ("iso/s-sit-control-boom-c.webp", "통제석 요원 · 마이크"), ("iso/s-sit-eval-c.webp", "평가관 · 보는 중"), ("iso/s-sit-eval-write-c.webp", "평가관 · 적는 중"),      # 해설집 4쪽(2026-12-28 사용자 요청 「새 의자랑 통제석 인물 넣어줘」, 만든 도구 ochair.py)
@@ -56,7 +56,7 @@ TALL = [("firstin-g-ex-deploy.jpg", "차량 배치 · 급수", "펌프차와 물
 ROOMD = [("firstin-g-evalroom3-nt2.jpg", "평가실 · 어두운 바탕"), ("firstin-g-control3-nt.jpg", "119종합상황실 · 어두운 바탕")]
 NEW4 = [("firstin-g-cmd-n-i-c12h.jpg", "불 끈 뒤 · 지휘"), ("firstin-g-entry-n-i-c11h.jpg", "진입 · 골목 어둡게"), ("firstin-g-deploy-nw-h-c9k.jpg", "차량 배치 · 넓게"), ("firstin-g-entry-nw-h-c9h.jpg", "진입 · 넓게"),      # 정기 5회차(2026-12-27)
         ("iso/s-aerial-e.png", "고가사다리차 · 저녁"), ("firstin-s-late-pump-f.png", "후착 펌프차"), ("iso/mci-amb-mini.png", "구급차 · 새 판"), ("firstin-s-atk-b.webp", "진압 호스")]
-DOOR = [("firstin-s-litter.webp", "들것째 구급대에 인계"), ("firstin-s-late-tank-f.png", "후착 물탱크차")]      # 2026-12-27 해설집 28 · 34 · 42쪽
+DOOR = [("iso/s-litter-medic-b.webp", "들것째 구급대에 인계"), ("firstin-s-late-tank-f.png", "후착 물탱크차")]      # 2026-12-27 해설집 28 · 34 · 42쪽
 ICON = [("iso/ic-amb-n.png" if i == 3 else "tongje-icp-icon-%d.png" % (i + 1), n) for i, n in enumerate(["상황조사반", "현장지휘반", "안전관리반", "구급지휘반", "통신지원반", "자원지원반", "급수관리반"])] + [("tongje-icp-star.png", "별 · 노랑"), ("tongje-icp-star-b.png", "별 · 주황"), ("tongje-ic-30.png", "펌프차"), ("tongje-ic-29.png", "구급차"), ("iso/s-amb3d-e.png", "구급차 · 흰색")]
 MENU = [("deck", "교안"), ("drone", "드론"), ("doc", "문서"), ("indoor", "지도"), ("ictc", "센터"), ("send", "전송"), ("library", "자료실"), ("note", "회의"), ("skins", "스킨"), ("home", "홈")]
 VID = [("firstin-v-door5-c1.mp4", 3.4), ("firstin-v-door5-c2.mp4", 2.3), ("firstin-v-door5-c3.mp4", 3.0), ("firstin-v-door5-c4.mp4", 5.5), ("firstin-v-judges2.mp4", 1), ("firstin-cover.mp4", 5), ("firstin-cover-c.mp4", 5), ("firstin-cover-d.mp4", 5), ("mbrief/opening-icc-fire.mp4", 7), ("mbrief/opening-icc-action-j.mp4", 8), ("firstin-cover-g.mp4", 8), ("firstin-v-follow-d.mp4", 1), ("firstin-v-follow-arr-d.mp4", 11), ("firstin-v-orbit-g.mp4", 0.2), ("firstin-v-povgo-b.mp4", 1), ("firstin-v-povarr-b.mp4", 6), ("firstin-v-povgo-f.mp4", 2), ("firstin-v-povarr-c.mp4", 9)]

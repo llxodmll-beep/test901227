@@ -586,7 +586,7 @@ def bimg(name, box, dx=0, dy=0, **k):
 
 def sup(n, **k):
     """물탱크차 → 1선 펌프 급수 수관(2026-12-27 새 판, cut/r47_supply.py). n = 펌프차가 선 모습: e 진입 · d 배치 · a 임무부여 · r 요청/지휘/구조"""
-    return oimg('s-sup6-%s.webp' % n, 1610, 640, 450, 290, **k)
+    return oimg('s-sup7-%s.webp' % n, 1610, 640, 450, 290, **k)
 
 
 def hyd(**k):
@@ -1029,17 +1029,17 @@ def _plates_move(shot, n):
                 + [dict(splate('cutz2', 3), src='media/firstin-g-cutz2-n-h-c3.jpg')] + zfire(230, step=3, delay=.6) + [e1, e2, e3, e4] + ztag(1500, 510, '긴급탈출 — 계단으로 철수', RED_, side='r', step=3, delay=.8)
                 + [out3, scar(step=3, delay=T3, anim='fade', dur=1.2)] + late(step=3, lad=True, hose='r', delay=T3, anim='fade', dur=.6) + spot('resc2', step=3, delay=T3, dur=1.0) + [S(cx - 130, cy - 44, 260, 88, 'rgba(47,180,194,.24)', shape='ellipse', radius=44, stroke='#2FB4C2', sw=5, anim='pop', step=3, delay=round(T3 + .6, 2))]
                 + [strip(n_, 136, (990 + i_ * 14, 736), t_, step=3, delay=round(T3 + .25 + i_ * .12, 2), walkT=.24) for i_, (n_, t_) in enumerate((('en12-d', (944, 786)), ('en12-d', (1000, 806)), ('re12-d', (1050, 788)), ('re12-d', (1102, 804))))]      # 빠져나온 4명이 원 안에 모인다
-                # 구조대원 2명이 구조대상자(민간)를 들것에 태워 들고 나와 → 구급대원에게 들것째 인계 → 임시의료소로(2026-12-27 사용자 요청, cut/r51_litter.py — 앞에 기다리는 시간 LEAD = T3 가 들어 있다)
-                + [img('s-litter.webp', 440, 480, 520, 360, fit='fill', step=3, anim='none')]
+                # 구조대원 2명이 구조대상자(민간)를 들것에 태워 들고 나와 → 구급대원에게 들것째 인계 → 임시의료소로(2026-12-27 사용자 요청, cut/r51_litter.py · 구급대원 걸음은 cut/r63_medwalk.py — 앞에 기다리는 시간 LEAD = T3 가 들어 있다)
+                + [img('s-litter-b.webp', 440, 480, 520, 360, fit='fill', step=3, anim='none')]
                 + ptag(79, 77.5, '집결 · 인원점검', TEAL, step=3, delay=round(T3 + 4.6, 2)) + tagat(842, 455, '구조대 — 들것 구조', RED_, step=3, delay=round(T3 + 1.2, 2)) + tagat(660, 560, '들것째 구급대에 인계', OR, side='l', step=3, delay=round(T3 + 4.0, 2)) + tagat(470, 800, '임시의료소로 이송', '#2FB4C2', side='b', step=3, delay=round(T3 + 6.4, 2)))
     if shot == 'handover':
-        V = (1264, 985)      # 물탱크차와 떨어지게 앞으로(2026-12-27)
-        hv = splate('handover', 1); hv['delay'] = 3.6
-        lt = spot('hand', step=1, delay=3.6, dur=1.0)
-        e = [splate('entry'), scar()] + late(lad=True) + spot('entry') + [spr('van', *V, frm=along(V, 900, -.2), step=1, dur=3.4, ease='out', sfx='siren', sfxVol=.3, sfxDur=3.8), front('entry', step=1), hv, scar(step=1, delay=3.6, anim='fade', dur=1.2)] + [q for q in late(step=1, lad=True, delay=3.6, dur=.6, anim='fade') if 's-sup5' not in q['src']] + lt + [monitor(1112, 1032, 150, live=True, exit=1), watch(1212, 1082, 186, exit=1), monitor(1728, 921, 130, live=True, step=1, delay=3.6, dur=1.0)]
-        e += ptag(90, 58, '지휘팀장 도착', RED_, step=1, exit=2, delay=4.4)
-        e += otag(1545, 785, '대면 인수인계', OR, step=2, exit=3)
-        e += otag(1590, 785, '지휘권 인수 — 상급지휘관', RED_, step=3)
+        # 배경 · 펌프차 · 급수 수관은 처음부터 끝까지 그대로 둔다(2026-12-28 사용자 지적 「수관이 끊어져 보인다」 — 중간에 배경을 바꾸면 펌프차가 옮겨 가 물탱크차 수관이 이을 곳을 잃었다). 지휘차가 펌프차 앞에 서고, 지휘팀장이 내려 선착대장과 마주 선다.
+        V = (1326, 972); man = lambda n, x, y, w, **k: dict(img('s-meet-%s-a.webp' % n, x, y, w, 162, fit='fill', **k), idle='breathe', rd=0)      # 사람 키 150
+        e = [splate('entry'), scar()] + late(lad=True) + spot('entry') + [monitor(1019, 1037, 150, live=True), spr('van', *V, frm=along(V, 900, -.2), step=1, dur=3.4, ease='out', sfx='siren', sfxVol=.3, sfxDur=3.8), front('entry', step=1)]
+        e += [watch(1119, 1088, 186, exit=2), man('r', 726, 738, 75.8, step=1, delay=3.7, dur=.8, anim='fade'), man('l', 648, 724, 105.7, step=2, dur=.5, anim='fade')]
+        e += tagat(872, 690, '지휘팀장 도착', RED_, step=1, exit=2, delay=3.6)
+        e += tagat(728, 735, '대면 인수인계', OR, step=2, exit=3)
+        e += tagat(728, 735, '지휘권 인수 — 상급지휘관', RED_, step=3)
         return e
     if shot == 'qa':
         # 평가실(사용자 PC 가 그린 그림): 왼쪽 칸 = 선착대장 혼자, 오른쪽 칸 = 평가관 3명 — 벽으로 나뉘어 서로 얼굴을 보지 않는다
@@ -2339,6 +2339,21 @@ def _light(o):
 _light(deck['slides'])
 import sys; sys.path.insert(0, os.path.join(ROOT, 'tools', 'cmdr-blue')); import blue as _blue; _blue.apply(deck['slides'])      # 지휘관 헬멧은 어느 쪽에서나 파랑(2026-12-28 사용자 지시 「위에 색상으로 통일」) — 위의 청록 이름도 여기서 파란 판으로 바뀐다
 for _a, _b in json.load(open(os.path.join(ROOT, 'tools', 'firstin-deck', 'cut', 'lite.json'))).items(): deck['slides'] = json.loads(json.dumps(deck['slides'], ensure_ascii=False).replace('"media/%s"' % _a, '"media/%s"' % _b))      # 같은 그림의 가벼운 판(2026-12-28 사용자 요청 「41쪽 첫 장면 용량도 줄여줘」, cut/r56_lite.py)
+# 급수 수관은 밝은 조명 판보다 위에(2026-12-28 사용자 지적 「48쪽 수관이 끊어져 보인다」): 조명 판에 든 펌프차 그림이 수관 끝(흡수구 이음쇠)을 덮고 있었다. 수관 그림은 대원 · 나무 뒤로 지나가게 이미 파여 있다
+for _s in deck['slides']:
+    _e, _i = _s['els'], 0
+    while _i < len(_e):
+        _m = re.search(r's-sup7-([er])(-k)?\.webp', _e[_i].get('src') or ''); _i += 1
+        if not _m: continue
+        _j = [j for j in range(_i, min(len(_e), _i + 7)) if re.search(r's-lit-(?!roof)', _e[j].get('src') or '')]
+        if not _j: continue
+        _o, _l = _e[_i - 1], _e[_j[-1]]; _n = dict(_o, src=_o['src'].replace('sup7-' + _m[1], 'sup7-%sl' % _m[1]), id=_o['id'] + 'l', rd=0)      # 조명을 받아 밝아진 수관
+        if _l.get('step') == _o.get('step'): _e.insert(_j[-1] + 1, _n); _e.pop(_i - 1); _i -= 1
+        else:      # 조명이 나중에 켜지는 장: 켜질 때 밝은 수관이 함께 나타난다
+            for _q in ('step', 'exit', 'delay', 'dur', 'anim'):
+                _n.pop(_q, None)
+                if _q in _l: _n[_q] = _l[_q]
+            _e.insert(_j[-1] + 1, _n)
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 tot = 0
 for s in SL:
