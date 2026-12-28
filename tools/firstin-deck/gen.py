@@ -1286,8 +1286,8 @@ def scorebar(x, y, w, h, cur=None, step=0, labels=True):
         ww = round(w * pt / 100)
         on = cur is None or cur == g
         kw = {'step': step} if step else {}
-        els.append(S(xx, y, ww - 6, h, GCOL[k] if on else '#CBD3DE', ('<span data-count="%d">%d</span>' % (pt, pt)) if on and ww >= 70 else ('%d' % pt if ww >= 70 else ''), 34 if h >= 70 else (26 if ww >= 70 else 24), '#FFFFFF', shape='round', radius=10, anim='wipe', delay=0.08 * k, **kw))
-        if ww < 70:   # 좁은 칸은 숫자가 두 줄로 꺾여서 글을 따로 얹는다
+        els.append(S(xx, y, ww - 6, h, GCOL[k] if on else '#CBD3DE', ('<span data-count="%d">%d</span>' % (pt, pt)) if on and ww >= 76 else ('%d' % pt if ww >= 76 else ''), 34 if h >= 70 else (26 if ww >= 76 else 24), '#FFFFFF', shape='round', radius=10, anim='wipe', delay=0.08 * k, **kw))
+        if ww < 76:   # 좁은 칸은 숫자가 두 줄로 꺾여서 글을 따로 얹는다
             els.append(T(xx - 23, y + (h - 34) / 2, ww + 40, 36, '%d' % pt, 26, '#FFFFFF', 800, 'center', anim='fade', delay=0.08 * k + .2, **kw))
         if labels:
             els.append(T(xx - 30, y + h + 12, ww + 54, 72, name.replace(', ', ' ·<br>') if ww < 300 else name, 24, INK if on else MUTE, 800 if on else 600, 'center', lh=1.25, ls=-0.03, anim='fade', delay=0.08 * k, **kw))
@@ -1382,6 +1382,12 @@ GFX['deploy2'], LAMPS['deploy2'] = GFX['deploy'], LAMPS['deploy']
 DIVP = ['enroute2', 'cmd', 'entry', 'handover', 'after']
 
 
+def ind_icon(i):
+    """지표 하나를 나타내는 아이콘 칸(17쪽과 같은 것 — 아이콘 50종)"""
+    z = dict(enroute='info', declare='claim', sizeup='assess', strategy='plan', priority='tactic', deploy='water', assign='order', request='more', risk='risk', safety='rescue', radio='radio', handover='hand', qa='ask')[i['shot']]
+    return 's-ind-%s-%s.webp' % (z, 'f' if z == 'hand' else 'd' if z in ('assess', 'order', 'ask', 'claim') else 'c')
+
+
 def divider(g):
     _, name, pt = GROUPS[g - 1]
     inds = [i for i in IND if i['g'] == g]
@@ -1390,15 +1396,36 @@ def divider(g):
            T(226, 150, 600, 44, '평가항목 %d / 5' % g, 32, SUB, 700, ls=0.06, anim='fade'),
            T(96, 250, 700, 100, name, 68, INK, 800, lh=1.2, ls=-0.03),
            T(96, 356, 700, 54, '배점 <b style="color:%s">%d점</b>　·　지표 <b style="color:%s">%d개</b>%s' % (OR, pt, OR, len(inds), '　·　★ <b style="color:%s">%d개</b>' % (OR, sum(i['star'] for i in inds)) if sum(i['star'] for i in inds) else ''), 32, INK, 700, delay=0.15)]
-    y = 440
-    for i in inds:
-        els.append(S(96, y, 640, 58, 'rgba(255,255,255,.92)', shape='round', radius=10, stroke=LINE, sw=2, anim='left', delay=0.1))
-        els.append(T(120, y + 8, 500, 44, ('<span style="color:%s">★</span> ' % OR if i['star'] else '') + i['name'], min(31, int(486 / tw_(('★ ' if i['star'] else '') + i['name'], 100, -.03) * 100)), INK, 700, ls=-0.03, anim='left', delay=0.1))
-        els.append(T(600, y + 6, 116, 46, '%d점' % i['pt'], 32, OR if i['star'] else SUB, 800, 'right', anim='left', delay=0.1))
-        y += 66
-    els += scorebar(96, 900, 640, 54, cur=g, labels=False)
-    els.append(T(96, 966, 500, 40, '100점 가운데 이 항목의 자리', 28, SUB, 600, anim='fade'))
-    notes = '[시간] 1분 · 클릭 없음\n"%s번째 평가항목, %s입니다. %d점, 지표 %d개입니다."\n아래 띠는 100점에서 이 항목이 차지하는 크기다.\n[그림] 배경은 사용자가 만든 생성 그림(미니어처 그림체)이다. 그림 속 불 · 연기 · 경광등 자리에 움직이는 효과를 얹었고 그림이 천천히 움직인다.\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 평가세부지표' % (g, name, pt, len(inds))
+    # 지표 칸이 가운데 자리(436~880)를 고르게 채운다 + 17쪽과 같은 아이콘 칸(2026-12-28 — 지표가 한두 개인 표지는 아래가 비어 있었다)
+    n = len(inds); H0, gp = 444, 10; h = min((H0 - gp * (n - 1)) / n, {1: 308 + 42 * len(inds[0]['sub']), 2: 188, 3: 134}.get(n, 70)); y = 436; PW = 720
+    for m, i in enumerate(inds):
+        ic, d = ind_icon(i), round(.1 + .08 * m, 2); st = '<span style="color:%s">★</span> ' % OR if i['star'] else ''; plain = ('★ ' if i['star'] else '') + i['name']
+        sub = '' if n > 3 else ' · '.join(dict.fromkeys(k[1] for k in i['keys']))
+        els.append(S(96, y, PW, h, 'rgba(255,255,255,.92)', shape='round', radius=12, stroke=LINE, sw=2, anim='left', delay=d))
+        els.append(S(96, y, 8, h, GCOL[g - 1], shape='rect', radius=0, anim='fade', delay=d + .1))
+        if n == 1:      # 한 개뿐이면 그림을 크게, 세부지표까지
+            els.append(img(ic, 126, y + 24, 540, 192.5, fit='contain', anim='zoom', dur=.6, delay=d + .15, rd=0))
+            els.append(T(660, y + 84, 136, 70, '<b style="font-size:56px">%d</b>점' % i['pt'], 34, OR, 800, 'right', lh=1.2, anim='left', delay=d + .1, rd=0))
+            els.append(T(128, y + 230, PW - 60, 48, st + i['name'], 34, INK, 800, lh=1.35, ls=-0.03, anim='left', delay=d + .1))
+            q = [z.replace('<br>', ' ') for z in i['sub']]
+            for v, z in enumerate(q): els.append(T(128, y + 282 + 42 * v, PW - 56, 38, '· ' + z, 28, SUB, 600, lh=1.35, ls=-0.03, anim='left', delay=round(d + .2 + .08 * v, 2)))
+        else:
+            ih = {2: 92, 3: 88}.get(n, 54); iw = ih * 690 / 246; tx = 96 + 22 + iw + 20; aw = 96 + PW - 96 - tx
+            els.append(img(ic, 118, y + (h - ih) / 2, iw, ih, fit='contain', anim='zoom', dur=.5, delay=d + .15, rd=0))
+            sz = min(32 if n <= 3 else 29, int(aw / tw_(plain, 100, -.03) * 100)); two = n <= 3 and sz < 28
+            if two: sz = 30
+            hh = (sz * 1.3) * (2 if two else 1); tt = hh + (40 if sub else 0); y1 = y + (h - tt) / 2
+            els.append(T(tx, y1, aw + 6, hh + 2, st + i['name'], sz, INK, 800, lh=1.3, ls=-0.03, anim='left', delay=d))
+            if sub: els.append(T(tx, y1 + hh + 6, aw + 80, 34, sub, min(25, max(24, int((aw + 70) / tw_(sub, 100, -.03) * 100))), SUB, 600, lh=1.35, ls=-0.03, anim='left', delay=d + .1))
+            els.append(T(96 + PW - 112, y + (h - 46) / 2 - (10 if sub else 0), 92, 46, '%d점' % i['pt'], 32, OR if i['star'] else SUB, 800, 'right', anim='left', delay=d))
+        y += h + gp
+    # 아래 100점 길: 펌프차가 앞 항목 자리에서 이번 항목 자리로 옮겨 간다(53쪽 되감기와 같은 길)
+    els += scorebar(96, 948, PW, 50, cur=g, labels=False)
+    pts = [q[2] for q in GROUPS]; mid = lambda k: 96 + PW * (sum(pts[:k]) + pts[k] / 2) / 100
+    a_, b_ = (mid(g - 2) if g > 1 else 56), max(mid(g - 1), 130)
+    els.append(dict(img('s-side-pump-a.webp', b_ - 50, 896, 100, 51.4, anim='path', dur=1.8, delay=.6, ease='inout', rd=0), path='M %.1f 922 L %.1f 922' % (a_, b_)))
+    els.append(T(96, 1006, 500, 40, '100점 가운데 이 항목의 자리', 28, SUB, 600, anim='fade'))
+    notes = '[시간] 1분 · 클릭 없음\n"%s번째 평가항목, %s입니다. %d점, 지표 %d개입니다."\n아래 띠는 100점에서 이 항목이 차지하는 크기이고, 펌프차가 앞 항목 자리에서 이번 항목 자리로 옮겨 온다. 칸의 그림은 17쪽과 같은 아이콘이다.\n[그림] 배경은 사용자가 만든 생성 그림(미니어처 그림체)이다. 그림 속 불 · 연기 · 경광등 자리에 움직이는 효과를 얹었고 그림이 천천히 움직인다.\n[출처] 현장지휘관 자격인증 운영매뉴얼(개정안) — 선착대장 자격인증 평가세부지표' % (g, name, pt, len(inds))
     return slide('div%d' % g, els, notes, '1분', '%s %s' % (CIRC[g - 1], name), tr='zoom')
 
 
@@ -1987,16 +2014,27 @@ def recap():
           S(24, 1026, 420, 40, 'rgba(11,17,33,.66)', '그림: 교육용 가상 장면 · 축척 아님', 24, '#D6DDEA', radius=6, weight=600, anim='none')]
     # 마지막 클릭: 다섯 장면이 한 장으로 모인다
     c = dict(step=6); e += [S(0, 0, 1920, 1080, '#0B1121', shape='rect', radius=0, anim='fade', dur=.6, **c), T(96, 46, 1100, 40, '정리', 28, '#FFA45C', 800, anim='fade', delay=.3, **c), T(96, 84, 1700, 76, '20분의 흐름 — 지표 13개가 한 줄로 이어진다', 48, INK, 800, lh=1.3, ls=-0.03, anim='fade', delay=.3, **c)]
-    PIC = [('g-enroute-f-g.jpg', 86, 82, 1.7), ('g-cmd-w-f-i-c6.jpg', 73, 72, 2.1), ('g-entry-w-f-i-c6.jpg', 72, 66, 2.0), ('g-handover2-n-i-c7.jpg', 56, 72, 2.4), ('g-evalroom3.jpg', 50, 42, 1.0)]; x = 96
+    PIC = [('g-enroute-f-g.jpg', 86, 82, 1.7), ('g-cmd-w-f-i-c6.jpg', 73, 72, 2.1), ('g-entry-w-f-i-c6.jpg', 72, 66, 2.0), ('g-handover2-n-i-c7.jpg', 56, 72, 2.4), ('g-evalroom3.jpg', 50, 42, 1.0)]; x = 96; CW5 = [252, 330, 584, 310, 252]      # 대응(6개)을 넓혀 칸마다 아이콘이 들어가게
     for k, (a, idx) in enumerate(FLOW):
-        w = [284, 356, 450, 350, 288][k] - (14 if k < 4 else 0); d = round(.45 + .12 * k, 2); pt = sum(IND[j]['pt'] for j in idx); n, qx, qy, z = PIC[k]
+        w = CW5[k] - (14 if k < 4 else 0); d = round(.45 + .12 * k, 2); pt = sum(IND[j]['pt'] for j in idx); n, qx, qy, z = PIC[k]
         g = img(n, x, 186, w, 190, fit='cover', px=qx, py=qy, radius=10, anim='zoom', dur=.7, delay=d, **c); g['zoom'] = z; e.append(g)
         e += [S(x, 384, w, 58, GCOL[k], shape='round', radius=8, anim='wipe', dur=.5, delay=d, **c), T(x + 18, 394, w - 100, 40, a, 29, '#FFFFFF', 800, lh=1.3, ls=-0.03, anim='fade', delay=d + .1, **c), T(x + w - 104, 394, 88, 40, '%d점' % pt, 28, '#FFFFFF', 800, 'right', lh=1.35, anim='fade', delay=d + .1, **c)]
-        y = 454
+        # 칸 다섯 줄이 모두 같은 바닥선(902)에서 끝나고, 지표마다 17쪽과 같은 아이콘을 단다(2026-12-28 — 짧은 기둥 아래가 비어 있던 것)
+        y = 454; n5 = len(idx); h = (448 - 10 * (n5 - 1)) / n5
         for m, j in enumerate(idx):
-            st = IND[j]['star']; dd = round(d + .25 + .06 * m, 2)
-            e += [S(x, y, w, 66, ORL if st else CARD, shape='round', radius=8, stroke=OR if st else LINE, sw=3 if st else 2, anim='rise', dur=.5, delay=dd, **c), T(x + 14, y + 16, w - 28, 40, ('★ ' if st else '') + FNM[j], 26, INK, 700, lh=1.3, ls=-0.035, anim='rise', dur=.5, delay=dd, **c)]; y += 76
-        x += [284, 356, 450, 350, 288][k]
+            st = IND[j]['star']; dd = round(d + .25 + .06 * m, 2); nm = ('★ ' if st else '') + FNM[j]
+            e.append(S(x, y, w, h, ORL if st else CARD, shape='round', radius=8, stroke=OR if st else LINE, sw=3 if st else 2, anim='rise', dur=.5, delay=dd, **c))
+            if n5 == 6: e += [T(x + 16, y, w - 190, h, nm, 28, INK, 700, lh=1.3, ls=-0.035, valign='middle', anim='rise', dur=.5, delay=dd, **c), img(ind_icon(IND[j]), x + w - 164, y + (h - 55) / 2, 154, 55, fit='contain', anim='fade', delay=dd + .15, rd=0, **c)]
+            else:
+                iw = min(w - 28, {3: 196, 2: 268, 1: 210}[n5]); ih = iw * 246 / 690; e.append(img(ind_icon(IND[j]), x + 14, y + 14, iw, ih, fit='contain', anim='fade', delay=dd + .15, rd=0, **c)); y1 = y + 14 + ih + (8 if n5 == 3 else 14)
+                if n5 == 3: e.append(T(x + 14, y1, w - 22, 38, nm, 26, INK, 700, lh=1.35, ls=-0.04, anim='rise', dur=.5, delay=dd, **c))
+                else:
+                    e.append(T(x + 14, y1, w - 24, 44, nm, 29 if n5 == 2 else 28, INK, 800, lh=1.35, ls=-0.035, anim='rise', dur=.5, delay=dd, **c))
+                    if n5 == 1:
+                        q = [z.replace('<br>', ' ') for z in IND[j]['sub']]; yy = y1 + 58; sf = 28 if len(q) == 1 else 26
+                        for v, z in enumerate(q): hh = lines_(z, sf, w - 34, -.03) * sf * 1.45 + 4; e += [S(x + 14, yy + 4, 4, hh - 10, GCOL[k], shape='rect', radius=0, anim='fade', delay=dd + .2, **c), T(x + 28, yy, w - 34, hh, z, sf, SUB, 600, lh=1.45, ls=-0.03, anim='fade', delay=dd + .2, **c)]; yy += hh + 16
+            y += h + 10
+        x += CW5[k]
     q = band('평가표는 외우는 표가 아니라, 현장에서 일어나는 순서다', 6); q['delay'] = 1.7; q['y'] = 932; return e + [q]
 SL.append(slide('flow', recap(), '[시간] 2분 · 클릭 6번\n(클릭) 출동 중 7점 → (클릭) 도착 20점(누적 27) → (클릭) 대응 49점(누적 76) → (클릭) 소통 · 이양 14점(누적 90) → (클릭) 질의응답 10점(100). (클릭) 다섯 장면이 한 장으로 모이고 띠가 나온다.\n"오늘 본 현장을 처음부터 되감아 봅니다. 아래 길이 100점이고, 펌프차가 나아간 만큼이 여러분이 지나온 점수입니다. 주황 칸 넷이 주요행동지표입니다."\n[그림] 앞 장들의 현장 그림 · 드론 추적 영상, 펌프차 옆모습은 3D 모형(town/truck_side.py). 길의 길이 = 배점 비율이며 시간 비율이 아니다.\n[출처] 선착대장 실기평가표 해설집의 지표 순서와 배점.', '2분', SECE))
 
