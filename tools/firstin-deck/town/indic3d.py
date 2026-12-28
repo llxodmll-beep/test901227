@@ -4,7 +4,7 @@ import sys, os
 KIND, OUTF = sys.argv[1:3]; N = int(sys.argv[3]) if len(sys.argv) > 3 else 48; sys.argv = [sys.argv[0], '/tmp']
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'parts.py'), encoding='utf8').read())
 reset(); mats()
-for k, v in dict(body=('2C3038', .42, 0, .35), body2=('3B414B', .6), rubb=('1B1E22', .75), key=('5A606B', .55), scr=('A9D8EE', .3, 0, 0, 1.1), hose=('EFE8DA', .7), brass=('C9A24B', .35, .8), land=('D3DAE0', .8, 0, 0, .12), roadw=('FFFFFF', .7, 0, 0, .25), route=('FF5A0A', .4, 0, 0, .8), blk=('A9B6C3', .8), parkg=('86BE74', .8), pin=('E2231C', .3, 0, 0, .25)).items(): M[k] = mat('i_' + k, *v)
+for k, v in dict(body=('2C3038', .42, 0, .35), body2=('3B414B', .6), rubb=('1B1E22', .75), key=('5A606B', .55), scr=('A9D8EE', .3, 0, 0, 1.1), hose=('EFE8DA', .7), brass=('C9A24B', .35, .8), land=('D3DAE0', .8, 0, 0, .12), roadw=('FFFFFF', .7, 0, 0, .25), route=('FF5A0A', .4, 0, 0, .8), blk=('A9B6C3', .8), parkg=('86BE74', .8), pin=('E2231C', .3, 0, 0, .25), sgO=('F06414', .4), sgB=('2E74C8', .4), pw=('F3F5F8', .28), pb=('1F56B0', .35), py=('F5C518', .4), glass_=('22303F', .12), lred=('F0201C', .3, 0, 0, .7), lblu=('1E5BFF', .3, 0, 0, .7)).items(): M[k] = mat('i_' + k, *v)
 def tube(pts, r, m):
     c = bpy.data.curves.new('t', 'CURVE'); c.dimensions = '3D'; c.bevel_depth = r; c.bevel_resolution = 6; s = c.splines.new('NURBS'); s.points.add(len(pts) - 1)
     for p, q in zip(s.points, pts): p.co = (*q, 1)
@@ -29,9 +29,24 @@ def one(x, z, rot, s, flip=1):
     ax = -.62 * flip; cyl(ax, 0, 5.3, .36, .45, M['rubb'], .05); cyl(ax, 0, 6.6, .21, 2.6, M['rubb'], .06); ball(ax, 0, 7.9, .24, M['rubb']); cyl(-ax * .4, 0, 5.4, .28, .55, M['key'], .04); cyl(-ax * 1.3, 0, 5.35, .23, .45, M['org'], .04)
     for o in set(bpy.data.objects) - old: o.parent = e
     e.scale = (s,) * 3; e.location = (x, 0, z); e.rotation_euler = (0, R(rot), 0)
+def do_sign():      # 전략 갈림길: 공격(주황) · 방어(파랑) 두 방향 표지
+    cyl(0, 0, 2.6, .17, 5.2, M['steel'], .02, v=32); ball(0, 0, 5.28, .27, M['steel']); cyl(0, 0, .1, .85, .2, M['body'], .05, v=40)
+    for z, f, m in ((4.15, 1, 'sgO'), (2.65, -1, 'sgB')):
+        o = poly([(-1.5 * f, -.55), (1.35 * f, -.55), (2.15 * f, 0), (1.35 * f, .55), (-1.5 * f, .55)][::f], .3, M[m], bev=.07); o.location = (.1 * f, -.3, z)
+        o = poly([(-.95 * f, -.13), (.45 * f, -.13), (.45 * f, -.34), (1.15 * f, 0), (.45 * f, .34), (.45 * f, .13), (-.95 * f, .13)][::f], .08, M['frame'], bev=.01); o.location = (.1 * f, -.5, z)
+def do_police():      # 유관기관 = 순찰차 옆모습(앞이 오른쪽)
+    W_ = 1.0; B = lambda pts, d, m, bev, y=0: setattr(poly(pts, d, M[m], bev=bev), 'location', (0, y, 0))
+    B([(-2.36, .42), (-2.42, .78), (-2.36, 1.08), (-1.55, 1.16), (.95, 1.12), (2.05, .98), (2.38, .8), (2.42, .42)], 1.8, 'pw', .09)      # 차체
+    B([(-1.86, 1.1), (-1.28, 1.62), (-.6, 1.76), (.28, 1.74), (1.22, 1.08)], 1.5, 'pw', .09); B([(-1.58, 1.14), (-1.16, 1.54), (-.5, 1.64), (-.42, 1.64), (-.42, 1.14)], 1.58, 'glass_', .03); B([(-.32, 1.14), (-.32, 1.64), (.2, 1.62), (.92, 1.12)], 1.58, 'glass_', .03)
+    B([(-2.38, .66), (-2.38, .92), (.55, .92), (1.0, .66)], 1.84, 'pb', .01); B([(.68, .92), (1.15, .66), (2.36, .66), (2.3, .84), (1.6, .92)], 1.84, 'py', .01)
+    for x in (-1.42, 1.5):
+        cyl(x, -.62, .42, .5, .62, M['rubb'], .02, (90, 0, 0), 40); cyl(x, -.72, .4, .4, .5, M['rubb'], .06, (90, 0, 0), 40); cyl(x, -.95, .4, .25, .08, M['steel'], .02, (90, 0, 0), 32); [box(x + .15 * math.cos(a), -1.0, .4 + .15 * math.sin(a), .07, .03, .07, M['body'], .01) for a in [k * math.pi * .4 for k in range(5)]]
+    box(-.3, 0, 1.84, .3, 1.3, .1, M['body'], .03); box(-.3, -.38, 1.95, .34, .62, .16, M['lred'], .06); box(-.3, .38, 1.95, .34, .62, .16, M['lblu'], .06); box(0.02, -.4, 1.93, .3, .5, .13, M['lblu'], .05)
+    box(2.3, -.62, .82, .2, .42, .16, M['frame'], .04); box(-2.33, -.66, .92, .16, .34, .16, M['lred'], .03); [box(x, -.93, .72, .02, .02, .72, M['body2'], .004) for x in (-1.0, -.37, .86)]; [box(x, -.94, 1.02, .2, .05, .05, M['body2'], .015) for x in (-.62, .12)]; box(.98, -.98, 1.2, .16, .26, .16, M['pw'], .05)
+    text('경찰', -.32, -.96, .78, .33, M['frame'], (90, 0, 0), 0, .006)
 def do_radio(): one(0, 0, 9, 1)
-{'hyd': do_hyd, 'term': do_term, 'radio': do_radio}[KIND]()
-C, SC, WP, HP, (AZ, EL) = {'hyd': ((-1.6, -1, 1.2), 4.6, 640, 420, (-8, 9)), 'term': ((0, 0, .1), 8.8, 760, 560, (-18, 12)), 'radio': ((.55, 0, 3.95), 9.0, 520, 900, (-20, 8))}[KIND]
+{'hyd': do_hyd, 'term': do_term, 'radio': do_radio, 'sign': do_sign, 'police': do_police}[KIND]()
+C, SC, WP, HP, (AZ, EL) = {'hyd': ((-1.6, -1, 1.2), 4.6, 640, 420, (-8, 9)), 'term': ((0, 0, .1), 8.8, 760, 560, (-18, 12)), 'sign': ((0, 0, 2.7), 6.4, 640, 660, (-14, 8)), 'police': ((0, 0, 1.03), 5.3, 900, 420, (-8, 7)), 'radio': ((.55, 0, 3.95), 9.0, 520, 900, (-20, 8))}[KIND]
 sc = bpy.context.scene; cam = bpy.data.objects.new('c', bpy.data.cameras.new('c')); sc.collection.objects.link(cam); sc.camera = cam; cam.data.type = 'ORTHO'; az, el = R(AZ), R(EL)
 v = Vector((math.sin(az) * math.cos(el), math.cos(az) * math.cos(el), -math.sin(el))); cam.location = Vector(C) - v * 60; cam.rotation_euler = v.to_track_quat('-Z', 'Y').to_euler(); cam.data.clip_end = 200; cam.data.ortho_scale = SC; sc.render.resolution_x, sc.render.resolution_y = WP, HP; sc.render.resolution_percentage = 100
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.74, .76, .86, 1); w.node_tree.nodes['Background'].inputs[1].default_value = .85
