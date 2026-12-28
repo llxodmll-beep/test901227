@@ -21,7 +21,7 @@ public static class LT {
 function PressOk {
   $seen = $false
   for ($i = 0; $i -lt 60; $i++) {
-    $w = [LT]::FindWindow('#32770', 'TAE 업무 도구')
+    $w = [LT]::FindWindow('#32770', '태데스크')
     if ($w -ne [IntPtr]::Zero) { $seen = $true; Start-Sleep -Milliseconds 800; $b = [LT]::FindWindowEx($w, [IntPtr]::Zero, 'Button', [NullString]::Value); if ($b -ne [IntPtr]::Zero) { [LT]::PostMessage($b, 0x00F5, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null } else { [LT]::PostMessage($w, 0x0010, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null }; Start-Sleep -Milliseconds 700 }
     elseif ($seen) { return $true }
     else { Start-Sleep -Milliseconds 300 }
@@ -215,7 +215,7 @@ $pid1 = @(Main | ForEach-Object { $_.Id })
 Check ($el -match 'crashtest background') 'background error is written to error.log'
 Check ($pid0.Count -eq 1 -and $pid1.Count -eq 1 -and $pid0[0] -eq $pid1[0]) "program keeps running (same process) after a background error (before=$pid0 after=$pid1)"
 Check (-not ($ul -match '바로 다시 켬')) 'no restart was needed'
-Check ([LT]::FindWindow('#32770', 'TAE 업무 도구') -eq [IntPtr]::Zero) 'no blocking error box'
+Check ([LT]::FindWindow('#32770', '태데스크') -eq [IntPtr]::Zero) 'no blocking error box'
 "--- error.log (crashtest) ---"; $el
 Start-Process $app -ArgumentList '--quit'; Start-Sleep 5
 
@@ -228,7 +228,7 @@ $pid0 = @(Main | ForEach-Object { $_.Id })
 $box = $false; $seen = @()
 $plog = @()
 for ($i = 0; $i -lt 24; $i++) {
-  if ([LT]::FindWindow('#32770', 'TAE 업무 도구') -ne [IntPtr]::Zero) { $box = $true }
+  if ([LT]::FindWindow('#32770', '태데스크') -ne [IntPtr]::Zero) { $box = $true }
   $seen += ('' + ($i / 2) + 's:' + ((Main | ForEach-Object { $_.Id }) -join ','))
   Get-CimInstance Win32_Process -Filter "Name like 'TaeTools%'" | ForEach-Object { $k = "$($_.ProcessId) parent=$($_.ParentProcessId) :: $($_.CommandLine)"; if ($plog -notcontains $k) { $plog += $k } }
   Start-Sleep -Milliseconds 500
