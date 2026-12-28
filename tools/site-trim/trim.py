@@ -1,0 +1,56 @@
+"""배포 묶음에서 안 쓰는 그림 · 영상만 뺀다(2026-12-28 사용자 요청 「안 쓰는 파일 빼기」). 저장소의 파일은 그대로다.
+  python3 tools/site-trim/trim.py          # 무엇이 얼마나 빠지는지 보기만
+  python3 tools/site-trim/trim.py --apply  # 지금 폴더에서 실제로 지움(배포 작업 .github/workflows/pages.yml 안에서만 쓴다)"""
+import os, re, sys, json, collections, urllib.parse as u
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+EXT = r'mp4|webm|jpe?g|png|webp|gif|bin|svg|mp3|m4a|wav|glb|pdf'
+RX = re.compile(r'\.(?:%s)(?![\w-])' % EXT, re.I); DL = re.compile(r'[\s"\'`/\\<>?#;|]'); MED = re.compile(r'\.(?:%s)$' % EXT, re.I)
+SKIP = ('.git', 'bigmedia', 'tools', '.claude', 'docs', '.github')
+
+
+def names(t):
+    o = set()
+    for m in RX.finditer(t):
+        w = DL.split(t[max(0, m.start() - 160):m.start()])[-1] + m[0]
+        for z in (w, w.split('(')[-1], w.split(',')[-1], w.split('&quot')[-1]): o.add(z); '%' in z and o.add(u.unquote(z))
+    for z in [z for z in o if z.lower().endswith('.mp4')]: o.update(z[:-4] + x for x in ('.jpg', '.webp', '.png'))      # 영상 이름에서 짝 그림 이름을 만들어 부르는 코드가 있다(ts/floor3d.js)
+    return o
+
+
+def scan():
+    used, lib, enc, med = set(), set(), [], {}
+    for r, ds, fs in os.walk('.'):
+        ds[:] = [d for d in ds if os.path.normpath(os.path.join(r, d)) not in SKIP]
+        for f in fs:
+            p = os.path.normpath(os.path.join(r, f))
+            if MED.search(f) and p.startswith(('taestep/media/', 'assets/')): med[p] = os.path.getsize(p)
+            if not f.endswith(('.json', '.html', '.js', '.css', '.webmanifest', '.svg', '.txt', '.md')) or p.startswith(('taestep/doc/', 'taestep/ts/vendor/')): continue
+            t = open(p, encoding='utf-8', errors='ignore').read()
+            if p.startswith(('taestep/decks/', 'decks/')) and re.search(r'"enc"\s*:\s*(1|true)', t[:3000] + t[-3000:]): enc.append(p); continue
+            (lib if p in ('taestep/media/index.json', 'assets/index.json') else used).update(names(json.dumps(json.loads(t), ensure_ascii=False) if p.endswith('.json') and '\\u' in t else t))
+    return used, lib, enc, med
+
+
+def drops():
+    """목록(drop.txt)에 있고, 지금도 교안 · 화면 · 그림 보관함 어디에서도 안 부르는 것만. 나중에 다시 쓰게 되면 저절로 배포에 들어간다"""
+    used, lib, enc, med = scan(); L = open('tools/site-trim/drop.txt', encoding='utf-8').read().split('\n'); return {p: med[p] for p in L if p in med and os.path.basename(p) not in used and os.path.basename(p) not in lib}
+
+
+def relist(hist):
+    """drop.txt 다시 만들기. 잠긴 교안은 안을 볼 수 없으므로: 마지막으로 잠가 저장한 뒤에 생긴 파일만(그 교안이 쓸 수 없다) + 「실기평가표 해설」용으로 만든 그림(firstin-, iso/t-firstin-. 혹시 빠져도 sw.js 가 저장소에서 대신 받는다)
+    hist = 이력이 모두 있는 저장소(git clone --bare --filter=blob:none)"""
+    import subprocess; g = lambda *a: subprocess.check_output(['git', '-C', hist, '-c', 'core.quotePath=false', *a]).decode()
+    used, lib, enc, med = scan(); last = max(int(g('log', '-1', '--format=%ct', '--', p) or 0) for p in enc); born, cur = {}, 0
+    for l in g('log', '--format=@%ct', '--name-only', '--diff-filter=A', '--no-renames', '--', 'taestep/media', 'assets').split('\n'):
+        if l.startswith('@'): cur = int(l[1:])
+        elif l: born[l] = max(cur, born.get(l, 0))
+    ok = lambda p: born.get(p, 0) > last or (re.search(r'\.(webp|png|jpe?g)$', p) and re.match(r'(t-)?firstin-', os.path.basename(p)))
+    D = sorted(p for p in med if os.path.basename(p) not in used and os.path.basename(p) not in lib and ok(p)); open('tools/site-trim/drop.txt', 'w', encoding='utf-8').write('\n'.join(D) + '\n')
+
+
+if __name__ == '__main__':
+    if '--list' in sys.argv: relist(sys.argv[sys.argv.index('--list') + 1])
+    D = drops(); print('배포에서 뺄 그림 · 영상', len(D), '개', round(sum(D.values()) / 1e6), 'MB')
+    if '--apply' in sys.argv:
+        assert len(D) < 3000 and sum(D.values()) < 1.2e9, '너무 많이 빠짐 — 확인 필요'
+        for p in D: os.remove(p)
