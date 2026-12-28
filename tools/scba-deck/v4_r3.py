@@ -682,7 +682,29 @@ def p25(s):
     s['els'][:0] = back; s['els'] += tail
     note(s, 25, '시간 줄(착용 전 · 착용 중 · 교대 전)과 걷는 대원은 그대로 두고 네 수칙을 큰 칸으로, 대원은 조금 크게. 마지막 클릭의 중지 신호는 「손 들기 → 강사 부르기 → 안전 확인 전 재개 금지」 순서로 차례로 나옴. 문구 · 클릭 5번 그대로')
 
-FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11, 12: p12, 13: p13, 14: p14, 15: p15, 16: p16, 17: p17, 18: p18, 19: p19, 20: p20, 21: p21, 22: p22, 23: p23, 24: p24, 25: p25}
+def p26(s):
+    # 진행판: 88분 띄워 두는 화면 — 지금 차례 · 남은 시간을 크게(rotation look 'flat'), 오른쪽은 한 차례 구성 · 영상 · 활동지 사진
+    for e in s['els']: e.pop('ao', None)
+    el(s, 'wgrot').update(x=128, y=224, w=940, h=676, look='flat', anim='fade')
+    X = 1092; W = 700; b1 = round((W - 6) * 5 / 6); g = 344
+    el(s, 's0607').update(x=X, y=226, w=W, h=44, fs=28, lh=1.5, color=SUB, weight=600, anim='fade')
+    el(s, 's0609').update(x=X, y=282, w=b1, h=96, shape='rect', radius=0, fill='#3A3A3E', fs=34, color=HEAD, anim='wipe', dur=0.6, delay=0.2)
+    el(s, 's0611').update(x=X + b1 + 6, y=282, w=W - b1 - 6, h=96, shape='rect', radius=0, fill='#2D2D30', fs=32, color=HEAD, anim='wipe', dur=0.35, delay=0.7)
+    el(s, 's0612').update(x=X, y=404, w=W, h=50, fs=32, lh=1.5, color='#D6D2C9', anim='rise', dur=0.45, delay=0.4)
+    t = el(s, 's0613'); t.update(x=X, y=464, w=W, h=50, fs=32, lh=1.5, color='#D6D2C9', anim='rise', dur=0.45, delay=0.8)
+    if '<b>' not in t['html']: t['html'] = t['html'].replace('5~6분', '<b>5~6분</b>')
+    for i, c, x in (('s0616', 's0617', X), ('bdq2', 'bdq2c', X + W - g)):
+        el(s, i).update(x=x, y=584, w=g, h=264, radius=0, anim='fade', delay=0.5)
+        el(s, c).update(x=x, y=848, w=g, h=52, shape='rect', radius=0, fill='#212225', fs=26, color='#D6D2C9', anim='fade', delay=0.5)
+    n = s['notes']
+    for a, b in (('다음 차례가 파랗게 깜빡이면(2분 전)', '왼쪽 큰 칸 아래 「다음 ○차」 줄이 주황으로 켜지며 「대기선으로」가 뜨면(2분 전)'),
+                 ('지금 차례는 주황 테두리와 진행 막대, 남은 시간이 나오고, 다음 차례는 2분 전부터 파란 점선으로 깜빡이며 「대기선으로」가 뜹니다. 오른쪽 「한 차례 6분」의 지금 단계 글자도 주황으로 빛납니다.', '왼쪽 큰 칸에 지금 차례 · 착용자와 확인자 순번 · 남은 시간이 크게 나오고 그 아래 막대가 차오릅니다(막대의 검은 금 = 교대가 시작되는 5분). 다음 차례는 2분 전부터 「다음 ○차」 줄이 주황으로 켜지며 「대기선으로」가 뜹니다. 오른쪽 「한 차례 6분」의 지금 단계 글자도 주황으로 바뀝니다.')):
+        if a in n: n = n.replace(a, b)
+        else: assert b in n, a
+    s['notes'] = n
+    note(s, 26, '88분 띄워 두는 화면이라 지금 차례와 남은 시간을 크게 앞에 둠. 차례표는 일곱 칸씩 두 줄, 색은 호박색 하나(파랑 · 진한 주황 뺌). 시계 기능 · 0:00 시작 · 단추 · 문구 · 시간은 그대로')
+
+FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11, 12: p12, 13: p13, 14: p14, 15: p15, 16: p16, 17: p17, 18: p18, 19: p19, 20: p20, 21: p21, 22: p22, 23: p23, 24: p24, 25: p25, 26: p26}
 def main():
     d = json.load(open(V4, encoding='utf-8'))
     for a in sys.argv[1:]:
