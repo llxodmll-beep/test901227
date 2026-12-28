@@ -10951,7 +10951,7 @@
      }
     ]
    },
-   "notes": "[말할 내용] 복사해 쓰는 지시문 넷. 기준은 2장과 같다.\n[클릭] 1~4 지시문, 5 결론 띠.\n[우리 판단] 문장은 모두 새로 쓴 것. 실제로 넣어 결과를 견줘 보지는 않았다. ‘390×844’는 저장소의 기기별 점검 크기(휴대폰 세로).\n[함께 볼 것] 018(넓은 화면의 길 찾기 부품) · 012(요청서 여덟 칸).\n[출처] KRDS(한국 디자인 시스템, krds.go.kr) 탭바 · 뒤로가기 버튼 · 헤더 / Apple Human Interface Guidelines 「Tab bars」 / Android 개발자 문서 「Principles of navigation」 · 「Predictive back」 · 「Navigation bar」 — 모두 2026-12-25 원문을 읽고 기준만 옮김(문장은 새로 씀).",
+   "notes": "[말할 내용] 복사해 쓰는 지시문 넷. 기준은 2장과 같다.\n[클릭] 1~4 지시문, 5 결론 띠.\n[우리 판단] 문장은 모두 새로 쓴 것. 실제로 넣어 결과를 견줘 보지는 않았다. ‘390×844’는 저장소의 기기별 점검 크기(휴대폰 세로).\n[함께 볼 것] 018(메뉴 · 위치 표시 · 탭) · 012(요청서 여덟 칸).\n[출처] KRDS(한국 디자인 시스템, krds.go.kr) 탭바 · 뒤로가기 버튼 · 헤더 / Apple Human Interface Guidelines 「Tab bars」 / Android 개발자 문서 「Principles of navigation」 · 「Predictive back」 · 「Navigation bar」 — 모두 2026-12-25 원문을 읽고 기준만 옮김(문장은 새로 씀).",
    "tr": "morph"
   },
   {
@@ -11353,5 +11353,5 @@
    "tr": "morph"
   }
  ],
- "modified": "2026-12-25T08:28:54.000Z"
+ "modified": "2026-12-25T08:28:55.000Z"
 }
