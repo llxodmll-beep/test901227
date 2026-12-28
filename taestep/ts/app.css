@@ -1330,3 +1330,18 @@ body.play .play-bar .pf svg { width: 14px; height: 14px; flex: none; fill: none;
 .dev .dgh em { margin-left: 4px; font-style: normal; font-size: 13px; font-weight: 600; color: #A9A9A5; white-space: nowrap; } .dev .dgh em.warn { color: #F0863A; } .dev .dgh em.no { color: #FF8A80; } .dev .dgh small { margin: 0 0 0 auto; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: #A9A9A5; }
 @media (prefers-reduced-motion: reduce) { .dev .dgh svg, .dev .dfold svg { transition: none; } }
 .dev #rows tbody.dg:not(:first-child) th { border-top: 1px solid rgba(221, 221, 219, .18); } .dev #rows tbody.dg th { background: rgba(255, 255, 255, .03); }
+/* ===== 팝업 창 안 접기(2026-12-28) — ts/menu.js popCss 의 .pf 와 같은 내용. 고치면 둘 다 고친다 ===== */
+html body :is(.modal .sheet,dialog) .pf{margin:10px 0 0;border-top:1px solid rgba(221,221,219,.16)}
+html body :is(.modal .sheet,dialog) .pf>summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 6px 4px 2px;border-radius:8px;cursor:pointer;list-style:none;font-size:14.5px;font-weight:700;line-height:1.4;color:#F2F2F0;word-break:keep-all}
+html body :is(.modal .sheet,dialog) .pf>summary::-webkit-details-marker{display:none}
+html body :is(.modal .sheet,dialog) .pf>summary::before{content:"";flex:none;width:7px;height:7px;margin:0 4px 0 3px;border:solid #A9A9A5;border-width:2px 2px 0 0;transform:rotate(45deg);transition:transform .16s}
+html body :is(.modal .sheet,dialog) .pf[open]>summary::before{transform:rotate(135deg)}
+html body :is(.modal .sheet,dialog) .pf>summary:hover{background:rgba(221,221,219,.09)}
+html body :is(.modal .sheet,dialog) .pf>summary:focus-visible{outline:2px solid #F8F8F6;outline-offset:-2px}
+html body :is(.modal .sheet,dialog) .pf>summary>small{margin-left:auto;min-width:0;max-width:62%;font-size:13px;font-weight:500;text-align:right;color:#B0B0B0}
+html body :is(.modal .sheet,dialog) .pf>.pf-in{padding:4px 2px 12px}
+html body :is(.modal .sheet,dialog) .pf>.pf-in>:last-child{margin-bottom:0}
+html body :is(.modal .sheet,dialog) .pf+:not(.pf){margin-top:14px}
+@media (prefers-reduced-motion:reduce){html body :is(.modal .sheet,dialog) .pf>summary::before{transition:none}}
+.modal .sheet .clist .pf { margin: 0 0 8px; border: 1px solid var(--a-line); border-radius: 8px; overflow: hidden; } .modal .sheet .clist .pf > summary { padding: 4px 12px 4px 10px; } .clist .pf > summary > span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; } .clist .pf > summary > b { flex: none; } .clist .pf > summary > small { flex: none; }
+.play-help .pf .pf-in { padding-top: 0; }

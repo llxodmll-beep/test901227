@@ -30,7 +30,7 @@
   if (A) $('btAdmin').onclick = () => A.askSet('first', () => location.reload());
   async function folderLock() {
     const names = [...new Set((await TSStore.list()).map(x => x.folder || '').filter(n => n && n !== A.GUEST))].sort((a, b) => a.localeCompare(b, 'ko')); const cur = new Set(A.locked());
-    const sh = modal(`<h3>폴더 잠금</h3><p class="muted small">잠근 폴더의 교안은 게스트의 목록에 나오지 않고, <b>내용(글 · 노트 · 구성)을 암호화해서 저장</b>합니다. 파일을 받아도 비밀번호 없이는 읽을 수 없습니다.</p><p class="muted small">숨겨지지 않는 것: 교안 제목(파일 이름) · 장 수, 교안에 넣은 그림 · 영상 파일, <b>잠그기 전에 이미 올라갔던 내용(저장 이력)</b>, DPV 쪽에 남아 있는 같은 교안. 처음부터 숨겨야 하는 교안은 잠근 폴더에서 새로 만드세요.</p>
+    const sh = modal(`<h3>폴더 잠금</h3><p class="muted small">잠근 폴더의 교안은 게스트의 목록에 나오지 않고, <b>내용(글 · 노트 · 구성)을 암호화해서 저장</b>합니다. 파일을 받아도 비밀번호 없이는 읽을 수 없습니다.</p><details class="pf"><summary>숨겨지지 않는 것<small>제목 · 그림 · 영상 · 예전 저장본</small></summary><div class="pf-in"><p class="muted small">교안 제목(파일 이름) · 장 수, 교안에 넣은 그림 · 영상 파일, <b>잠그기 전에 이미 올라갔던 내용(저장 이력)</b>, DPV 쪽에 남아 있는 같은 교안. 처음부터 숨겨야 하는 교안은 잠근 폴더에서 새로 만드세요.</p></div></details>
       ${names.length ? `<div class="lockrows">${names.map(n => `<label><input type="checkbox" value="${E(n)}"${cur.has(n) ? ' checked' : ''}> ${E(n)}</label>`).join('')}</div>` : '<p class="muted">폴더가 없습니다. 편집 화면의 [교안 설정 → 폴더] 에서 폴더 이름을 먼저 정해 주세요.</p>'}
       <p class="acc-msg" id="lkMsg" hidden></p><div class="row end"><button class="btn ghost" id="mClose">닫기</button>${names.length ? '<button class="btn pri" id="mOk">저장</button>' : ''}</div>`);
     sh.querySelector('#mClose').onclick = close; const ok = sh.querySelector('#mOk'); if (!ok) return;
@@ -329,9 +329,9 @@
   }
   $('btNew').onclick = () => {
     const sh = modal(`<h3>새 교안</h3><label class="f"><span>제목</span><input id="nTitle" placeholder="예: 소방 드론 활용 전략" autofocus></label>
-      <div class="grid2"><label class="f"><span>대상</span><input id="nAud" placeholder="예: 현장지휘관(소방령)"></label><label class="f"><span>강의 시간(분)</span><input id="nMin" type="number" min="0" placeholder="60"></label>
-      <label class="f"><span>교수요원</span><input id="nWho" value="김태의"></label><label class="f"><span>기관 이름</span><input id="nOrg" value="인천소방학교 지휘역량강화센터"></label></div>
       <label class="f"><span>테마</span><select id="nTheme">${Object.entries(TS.THEMES).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
+      <details class="pf"><summary>대상 · 시간 · 교수요원 · 기관<small>비워도 됨</small></summary><div class="pf-in"><div class="grid2"><label class="f"><span>대상</span><input id="nAud" placeholder="예: 현장지휘관(소방령)"></label><label class="f"><span>강의 시간(분)</span><input id="nMin" type="number" min="0" placeholder="60"></label>
+      <label class="f"><span>교수요원</span><input id="nWho" value="김태의"></label><label class="f"><span>기관 이름</span><input id="nOrg" value="인천소방학교 지휘역량강화센터"></label></div></div></details>
       <p class="muted small">강의 한 편의 기본 뼈대 10장이 깔립니다. 내용 구성부터 그림·출처 확인까지 맡기려면 Claude 에게 “TAESTEP 으로 ○○ 교안 만들어 줘”라고 요청하세요.</p>
       <div class="row end"><button class="btn ghost" id="mClose">취소</button><button class="btn pri" id="mOk">만들기</button></div>`);
     sh.querySelector('#mClose').onclick = close;
@@ -355,7 +355,7 @@
     const c = TSStore.repo();
     const sh = modal(`<h3>GitHub 연결</h3><p class="muted">편집한 교안은 GitHub 저장소 <b>${E(c.owner)}/${E(c.repo)}</b> 에 저장됩니다. ${c.token ? '이 기기는 <b>연결되어 있습니다</b>.' : '이 기기는 아직 연결되지 않았습니다.'}</p>
       <label class="f"><span>토큰 ${c.token ? '<small>바꿀 때만 입력</small>' : ''}</span><input id="tk" type="text" class="tk-mask" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore></label>
-      <p class="muted small">만드는 곳: github.com/settings/personal-access-tokens/new → 저장소 ${E(c.repo)} 선택 → Contents: Read and write. 토큰은 이 기기에만 보관됩니다.</p>
+      <p class="muted small">토큰은 이 기기에만 보관됩니다.</p><details class="pf"><summary>토큰이 없으면 — 만드는 곳</summary><div class="pf-in"><p class="muted small">github.com/settings/personal-access-tokens/new → 저장소 ${E(c.repo)} 선택 → Contents: Read and write</p></div></details>
       <div class="row end">${c.token ? '<button class="btn ghost danger" id="mOut">연결 해제</button>' : ''}<button class="btn ghost" id="mClose">닫기</button><button class="btn pri" id="mOk">연결</button></div>`);
     sh.querySelector('#mClose').onclick = close;
     sh.querySelector('#mOk').onclick = () => { const v = sh.querySelector('#tk').value.trim(); if (v) TSStore.setToken(v); close(); mark(); };
@@ -374,8 +374,8 @@
   const install = async ev => { if (ev) ev.preventDefault(); if (prompt) { prompt.prompt(); await prompt.userChoice.catch(() => { }); prompt = null; return; }
     const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/.test(ua); const li = a => `<ol class="hm-steps">${a.map(x => `<li>${x}</li>`).join('')}</ol>`;
     const sh = modal(`<h3>앱으로 설치하기</h3><p class="muted small">설치하면 홈 화면 · 바탕 화면의 아이콘으로 바로 열리고, 주소창 없이 앱처럼 보입니다. 따로 내려받는 파일은 없습니다.</p>
-      ${ios ? `<h4>아이폰 · 아이패드</h4>${li(['<b>사파리(Safari)</b>로 이 주소를 엽니다 (카카오톡 · 네이버 앱 안의 화면에서는 설치되지 않습니다)', '아래쪽(또는 위쪽)의 <b>공유</b> 단추 ⬆︎ 를 누릅니다', '<b>홈 화면에 추가</b> → <b>추가</b>'])}` : android ? `<h4>안드로이드</h4>${li(['<b>크롬</b> 또는 <b>삼성 인터넷</b>으로 이 주소를 엽니다', '오른쪽 위 <b>⋮</b>(삼성 인터넷은 아래 <b>≡</b>) 를 누릅니다', '<b>앱 설치</b> 또는 <b>홈 화면에 추가</b>'])}` : `<h4>컴퓨터 (크롬 · 엣지)</h4>${li(['주소창 오른쪽 끝의 <b>설치</b> 아이콘(모니터에 ↓ 모양)을 누릅니다', '보이지 않으면 오른쪽 위 <b>⋮</b> → <b>캐스트, 저장, 공유</b> → <b>페이지를 앱으로 설치</b> (엣지: <b>앱</b> → <b>이 사이트를 앱으로 설치</b>)', '설치 뒤에는 시작 메뉴 · 작업 표시줄에 고정해 두면 편합니다'])}<h4>휴대폰</h4><p class="muted small">아이폰은 사파리의 공유 → 홈 화면에 추가, 안드로이드는 크롬의 ⋮ → 앱 설치 입니다. 휴대폰에서 이 화면을 열면 그 기기에 맞는 방법이 나옵니다.</p>`}
-      <h4>알아 둘 것</h4><ul class="hm-notes"><li>설치한 앱은 기기마다 따로입니다. <b>관리자 비밀번호와 GitHub 연결은 그 기기에서 한 번씩 다시</b> 넣어야 합니다(아이폰은 사파리와 설치한 앱도 서로 따로입니다).</li><li>인터넷이 없는 곳에서 발표하려면, 미리 교안의 <b>⋯ → 이 기기에 담기</b> 를 눌러 두세요. 영상은 인터넷이 있어야 나옵니다.</li><li>앱은 열 때마다 최신으로 바뀝니다. 따로 업데이트하지 않아도 됩니다.</li></ul>
+      ${ios ? `<h4>아이폰 · 아이패드</h4>${li(['<b>사파리(Safari)</b>로 이 주소를 엽니다 (카카오톡 · 네이버 앱 안의 화면에서는 설치되지 않습니다)', '아래쪽(또는 위쪽)의 <b>공유</b> 단추 ⬆︎ 를 누릅니다', '<b>홈 화면에 추가</b> → <b>추가</b>'])}` : android ? `<h4>안드로이드</h4>${li(['<b>크롬</b> 또는 <b>삼성 인터넷</b>으로 이 주소를 엽니다', '오른쪽 위 <b>⋮</b>(삼성 인터넷은 아래 <b>≡</b>) 를 누릅니다', '<b>앱 설치</b> 또는 <b>홈 화면에 추가</b>'])}` : `<h4>컴퓨터 (크롬 · 엣지)</h4>${li(['주소창 오른쪽 끝의 <b>설치</b> 아이콘(모니터에 ↓ 모양)을 누릅니다', '보이지 않으면 오른쪽 위 <b>⋮</b> → <b>캐스트, 저장, 공유</b> → <b>페이지를 앱으로 설치</b> (엣지: <b>앱</b> → <b>이 사이트를 앱으로 설치</b>)', '설치 뒤에는 시작 메뉴 · 작업 표시줄에 고정해 두면 편합니다'])}<details class="pf"><summary>휴대폰에 설치하려면</summary><div class="pf-in"><p class="muted small">아이폰은 사파리의 공유 → 홈 화면에 추가, 안드로이드는 크롬의 ⋮ → 앱 설치 입니다. 휴대폰에서 이 화면을 열면 그 기기에 맞는 방법이 나옵니다.</p></div></details>`}
+      <details class="pf"><summary>알아 둘 것<small>비밀번호 · 오프라인 · 새 판</small></summary><div class="pf-in"><ul class="hm-notes"><li>설치한 앱은 기기마다 따로입니다. <b>관리자 비밀번호와 GitHub 연결은 그 기기에서 한 번씩 다시</b> 넣어야 합니다(아이폰은 사파리와 설치한 앱도 서로 따로입니다).</li><li>인터넷이 없는 곳에서 발표하려면, 미리 교안의 <b>⋯ → 이 기기에 담기</b> 를 눌러 두세요. 영상은 인터넷이 있어야 나옵니다.</li><li>앱은 열 때마다 최신으로 바뀝니다. 따로 업데이트하지 않아도 됩니다.</li></ul></div></details>
       <div class="row end"><button class="btn pri" id="mClose">확인</button></div>`); sh.querySelector('#mClose').onclick = close; };
   $('btInstall').onclick = install; $('lnInstall').onclick = install;
   /* 인터넷이 끊겼을 때의 안내 */

@@ -95,7 +95,19 @@ html body .modal .sheet .f>span,html body dialog .f>span{font-size:12.5px;font-w
 html body .modal .sheet .f>span small,html body dialog .f>span small{font-weight:500;letter-spacing:0}
 html body .modal .sheet .btn.pri,html body .modal .sheet .btn.primary,html body dialog .btn.pri,html body dialog .btn.primary{background:#F8F8F6;border-color:#F8F8F6;color:#121314;filter:none}
 html body .modal .sheet .btn.pri:hover,html body .modal .sheet .btn.primary:hover,html body dialog .btn.pri:hover,html body dialog .btn.primary:hover{background:#fff}
-html body .modal .sheet input:focus-visible,html body .modal .sheet textarea:focus-visible,html body .modal .sheet select:focus-visible,html body dialog input:focus-visible,html body dialog textarea:focus-visible,html body dialog select:focus-visible{outline:2px solid #F8F8F6;outline-offset:1px}`;
+html body .modal .sheet input:focus-visible,html body .modal .sheet textarea:focus-visible,html body .modal .sheet select:focus-visible,html body dialog input:focus-visible,html body dialog textarea:focus-visible,html body dialog select:focus-visible{outline:2px solid #F8F8F6;outline-offset:1px}
+html body :is(.modal .sheet,dialog) .pf{margin:10px 0 0;border-top:1px solid rgba(221,221,219,.16)}
+html body :is(.modal .sheet,dialog) .pf>summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 6px 4px 2px;border-radius:8px;cursor:pointer;list-style:none;font-size:14.5px;font-weight:700;line-height:1.4;color:#F2F2F0;word-break:keep-all}
+html body :is(.modal .sheet,dialog) .pf>summary::-webkit-details-marker{display:none}
+html body :is(.modal .sheet,dialog) .pf>summary::before{content:"";flex:none;width:7px;height:7px;margin:0 4px 0 3px;border:solid #A9A9A5;border-width:2px 2px 0 0;transform:rotate(45deg);transition:transform .16s}
+html body :is(.modal .sheet,dialog) .pf[open]>summary::before{transform:rotate(135deg)}
+html body :is(.modal .sheet,dialog) .pf>summary:hover{background:rgba(221,221,219,.09)}
+html body :is(.modal .sheet,dialog) .pf>summary:focus-visible{outline:2px solid #F8F8F6;outline-offset:-2px}
+html body :is(.modal .sheet,dialog) .pf>summary>small{margin-left:auto;min-width:0;max-width:62%;font-size:13px;font-weight:500;text-align:right;color:#B0B0B0}
+html body :is(.modal .sheet,dialog) .pf>.pf-in{padding:4px 2px 12px}
+html body :is(.modal .sheet,dialog) .pf>.pf-in>:last-child{margin-bottom:0}
+html body :is(.modal .sheet,dialog) .pf+:not(.pf){margin-top:14px}
+@media (prefers-reduced-motion:reduce){html body :is(.modal .sheet,dialog) .pf>summary::before{transition:none}}`;
   const st2 = document.createElement('style'); st2.textContent = inCss + popCss; document.head.appendChild(st2);
   /* 휴대전화(2026-12-25): 메뉴 칸을 눌러 담지 않는다 — 칸마다 40px 넘게 두고 옆으로 민다. 지금 있는 칸이 보이게 맞추고, 더 있으면 오른쪽 끝을 흐리게 */
   const st3 = document.createElement('style'); st3.textContent = `.ts-notice{box-sizing:border-box!important;width:min(100%,520px)!important;max-width:520px!important;margin:clamp(40px,16vh,180px) auto 0!important;padding:32px 28px!important;text-align:center!important;border-radius:8px!important}.ts-notice h2,.ts-notice h3{font-size:20px!important;line-height:1.35;margin:0 0 10px!important;justify-content:center}.ts-notice p{font-size:15px;line-height:1.6;word-break:keep-all}.ts-notice .row{justify-content:center;flex-wrap:wrap}.ts-notice .btn{min-height:40px;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}@media (max-width:599px){.ts-notice{margin-top:32px!important;padding:26px 18px!important}}
