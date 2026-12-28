@@ -14,7 +14,7 @@
  "footer": "공기호흡기 착용 이론 · 실습",
  "folder": "소방안전관리자 교육",
  "created": "2026-12-24T23:52:03.000Z",
- "modified": "2026-12-28T01:43:48.000Z",
+ "modified": "2026-12-28T01:54:24.000Z",
  "bg": {
   "src": "media/scba-bg-dark-1.jpg",
   "tone": "none",
@@ -9836,6 +9836,290 @@
    },
    "els": [
     {
+     "id": "r3-11b0",
+     "type": "shape",
+     "shape": "rect",
+     "x": 872,
+     "y": 116,
+     "w": 224,
+     "h": 104,
+     "fill": "#212225",
+     "html": "",
+     "fs": 24,
+     "color": "#ECE9E2",
+     "radius": 0,
+     "anim": "fade",
+     "dur": 0.4
+    },
+    {
+     "id": "r3-11u0",
+     "type": "shape",
+     "shape": "rect",
+     "x": 872,
+     "y": 116,
+     "w": 224,
+     "h": 4,
+     "fill": "#8CC4DE",
+     "html": "",
+     "fs": 24,
+     "color": "#ECE9E2",
+     "radius": 0,
+     "anim": "wipe",
+     "step": 1,
+     "dur": 0.5
+    },
+    {
+     "id": "r3-11n0",
+     "type": "text",
+     "x": 890,
+     "y": 126,
+     "w": 60,
+     "h": 92,
+     "html": "4",
+     "fs": 84,
+     "color": "#8CC4DE",
+     "weight": 400,
+     "align": "left",
+     "lh": 1.1,
+     "anim": "rise",
+     "font": "Bebas Neue",
+     "step": 1,
+     "dur": 0.5,
+     "delay": 0.1,
+     "rd": 0
+    },
+    {
+     "id": "r3-11g0",
+     "type": "text",
+     "x": 944,
+     "y": 147,
+     "w": 150,
+     "h": 48,
+     "html": "면체 계통",
+     "fs": 28,
+     "color": "#F4F1EA",
+     "weight": 700,
+     "align": "left",
+     "lh": 1.3,
+     "anim": "fade",
+     "ls": -0.02,
+     "dur": 0.4,
+     "rk": 10
+    },
+    {
+     "id": "r3-11b1",
+     "type": "shape",
+     "shape": "rect",
+     "x": 1104,
+     "y": 116,
+     "w": 224,
+     "h": 104,
+     "fill": "#212225",
+     "html": "",
+     "fs": 24,
+     "color": "#ECE9E2",
+     "radius": 0,
+     "anim": "fade",
+     "dur": 0.4
+    },
+    {
+     "id": "r3-11u1",
+     "type": "shape",
+     "shape": "rect",
+     "x": 1104,
+     "y": 116,
+     "w": 224,
+     "h": 4,
+     "fill": "#D9A066",
+     "html": "",
+     "fs": 24,
+     "color": "#ECE9E2",
+     "radius": 0,
+     "anim": "wipe",
+     "step": 2,
+     "dur": 0.5
+    },
+    {
+     "id": "r3-11n1",
+     "type": "text",
+     "x": 1122,
+     "y": 126,
+     "w": 60,
+     "h": 92,
+     "html": "3",
+     "fs": 84,
+     "color": "#D9A066",
+     "weight": 400,
+     "align": "left",
+     "lh": 1.1,
+     "anim": "rise",
+     "font": "Bebas Neue",
+     "step": 2,
+     "dur": 0.5,
+     "delay": 0.1,
+     "rd": 0
+    },
+    {
+     "id": "r3-11g1",
+     "type": "text",
+     "x": 1176,
+     "y": 147,
+     "w": 150,
+     "h": 48,
+     "html": "용기 계통",
+     "fs": 28,
+     "color": "#F4F1EA",
+     "weight": 700,
+     "align": "left",
+     "lh": 1.3,
+     "anim": "fade",
+     "ls": -0.02,
+     "dur": 0.4,
+     "rk": 30
+    },
+    {
+     "id": "r3-11b2",
+     "type": "shape",
+     "shape": "rect",
+     "x": 1336,
+     "y": 116,
+     "w": 224,
+     "h": 104,
+     "fill": "#212225",
+     "html": "",
+     "fs": 24,
+     "color": "#ECE9E2",
+     "radius": 0,
+     "anim": "fade",
+     "dur": 0.4
+    },
+    {
+     "id": "r3-11u2",
+     "type": "shape",
+     "shape": "rect",
+     "x": 1336,
+     "y": 116,
+     "w": 224,
+     "h": 4,
+     "fill": "#D98C8C",
+     "html": "",
+     "fs": 24,
+     "color": "#ECE9E2",
+     "radius": 0,
+     "anim": "wipe",
+     "step": 3,
+     "dur": 0.5
+    },
+    {
+     "id": "r3-11n2",
+     "type": "text",
+     "x": 1354,
+     "y": 126,
+     "w": 60,
+     "h": 92,
+     "html": "2",
+     "fs": 84,
+     "color": "#D98C8C",
+     "weight": 400,
+     "align": "left",
+     "lh": 1.1,
+     "anim": "rise",
+     "font": "Bebas Neue",
+     "step": 3,
+     "dur": 0.5,
+     "delay": 0.1,
+     "rd": 0
+    },
+    {
+     "id": "r3-11g2",
+     "type": "text",
+     "x": 1408,
+     "y": 147,
+     "w": 150,
+     "h": 48,
+     "html": "압력 · 경보",
+     "fs": 28,
+     "color": "#F4F1EA",
+     "weight": 700,
+     "align": "left",
+     "lh": 1.3,
+     "anim": "fade",
+     "ls": -0.02,
+     "dur": 0.4,
+     "rk": 50
+    },
+    {
+     "id": "r3-11b3",
+     "type": "shape",
+     "shape": "rect",
+     "x": 1568,
+     "y": 116,
+     "w": 224,
+     "h": 104,
+     "fill": "#212225",
+     "html": "",
+     "fs": 24,
+     "color": "#ECE9E2",
+     "radius": 0,
+     "anim": "fade",
+     "dur": 0.4
+    },
+    {
+     "id": "r3-11u3",
+     "type": "shape",
+     "shape": "rect",
+     "x": 1568,
+     "y": 116,
+     "w": 224,
+     "h": 4,
+     "fill": "#AFC98A",
+     "html": "",
+     "fs": 24,
+     "color": "#ECE9E2",
+     "radius": 0,
+     "anim": "wipe",
+     "step": 4,
+     "dur": 0.5
+    },
+    {
+     "id": "r3-11n3",
+     "type": "text",
+     "x": 1586,
+     "y": 126,
+     "w": 60,
+     "h": 92,
+     "html": "1",
+     "fs": 84,
+     "color": "#AFC98A",
+     "weight": 400,
+     "align": "left",
+     "lh": 1.1,
+     "anim": "rise",
+     "font": "Bebas Neue",
+     "step": 4,
+     "dur": 0.5,
+     "delay": 0.1,
+     "rd": 0
+    },
+    {
+     "id": "r3-11g3",
+     "type": "text",
+     "x": 1640,
+     "y": 147,
+     "w": 150,
+     "h": 48,
+     "html": "등지게",
+     "fs": 28,
+     "color": "#F4F1EA",
+     "weight": 700,
+     "align": "left",
+     "lh": 1.3,
+     "anim": "fade",
+     "ls": -0.02,
+     "dur": 0.4,
+     "rk": 70
+    },
+    {
      "id": "v4-ml",
      "type": "shape",
      "shape": "rect",
@@ -9959,35 +10243,20 @@
      "ls": -0.03
     },
     {
-     "id": "s0219",
-     "type": "text",
-     "x": 128,
-     "y": 190,
-     "w": 1200,
-     "h": 44,
-     "html": "<span style=\"color:#8CC4DE\">●</span>&nbsp;면체 계통&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style=\"color:#D9A066\">●</span>&nbsp;용기 계통&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style=\"color:#D98C8C\">●</span>&nbsp;압력 · 경보&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style=\"color:#AFC98A\">●</span>&nbsp;등지게",
-     "fs": 30,
-     "color": "#D6D2C9",
-     "weight": 400,
-     "align": "left",
-     "lh": 1.4,
-     "anim": "rise",
-     "delay": 0.3
-    },
-    {
      "id": "s0220",
      "type": "text",
      "x": 1300,
-     "y": 62,
+     "y": 48,
      "w": 492,
-     "h": 36,
+     "h": 40,
      "html": "근거 · 1급 소방안전관리자 제2권 137~138쪽",
      "fs": 24,
      "color": "#B9B4AA",
      "weight": 400,
      "align": "right",
      "lh": 1.4,
-     "anim": "rise"
+     "anim": "rise",
+     "rk": 90
     },
     {
      "id": "pk-kit",
@@ -10006,92 +10275,83 @@
     {
      "id": "pk-stby",
      "type": "image",
-     "x": 110,
+     "x": 128,
      "y": 246,
      "w": 270,
      "h": 150,
      "src": "media/scba-parts-standby-b.jpg",
      "radius": 14,
      "step": 1,
-     "anim": "fold",
-     "stroke": "rgba(140,196,222,0.55)",
+     "anim": "fade",
+     "stroke": "#8CC4DE",
      "sw": 2,
-     "ao": [
-      110,
-      238
-     ],
-     "dur": 0.95,
+     "dur": 0.5,
      "color": null,
-     "alt": "면체 앞쪽을 가까이 본 사진. 양압조정기 옆에 빨간 손잡이가 달려 있다."
+     "alt": "면체 앞쪽을 가까이 본 사진. 양압조정기 옆에 빨간 손잡이가 달려 있다.",
+     "delay": 0.75
     },
     {
      "id": "pk01",
      "type": "text",
-     "x": 398,
+     "x": 416,
      "y": 252,
      "w": 300,
      "h": 48,
-     "html": "<b>②</b> 대기호흡장치",
-     "fs": 30,
-     "color": "#ECE9E2",
-     "weight": 700,
+     "html": "<span style=\"color:#8CC4DE\">②</span> 대기호흡장치",
+     "fs": 32,
+     "color": "#F4F1EA",
+     "weight": 800,
      "align": "left",
      "lh": 1.4,
      "step": 1,
-     "anim": "fold",
-     "ao": [
-      110,
-      238
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.5,
+     "ls": -0.02,
+     "delay": 0.79,
+     "rk": 15
     },
     {
      "id": "pk02",
      "type": "shape",
-     "x": 398,
+     "x": 416,
      "y": 303,
      "w": 260,
-     "h": 3,
+     "h": 2,
      "shape": "rect",
-     "fill": "#3A3A3D",
+     "fill": "#8CC4DE",
      "html": "",
      "fs": 28,
      "color": "#ECE9E2",
      "radius": 0,
      "step": 1,
-     "anim": "fold",
-     "op": 0.85,
-     "ao": [
-      110,
-      238
-     ],
-     "dur": 0.95
+     "anim": "wipe",
+     "op": 1,
+     "dur": 0.35,
+     "delay": 0.89
     },
     {
      "id": "pk03",
      "type": "text",
-     "x": 398,
+     "x": 416,
      "y": 312,
      "w": 330,
      "h": 80,
      "html": "대기호흡 ↔ 양압호흡 전환<br>(용기 공기 대신 바깥 공기)",
-     "fs": 24,
-     "color": "#D6D2C9",
+     "fs": 26,
+     "color": "#ECE9E2",
      "weight": 400,
      "align": "left",
      "lh": 1.4,
      "step": 1,
-     "anim": "fold",
-     "ao": [
-      110,
-      238
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.5,
+     "delay": 0.94,
+     "rk": 16
     },
     {
      "id": "pk04",
      "type": "shape",
-     "x": 304.5,
+     "x": 322.5,
      "y": 322.2,
      "w": 99.1,
      "h": 10,
@@ -10102,30 +10362,34 @@
      "color": "#ECE9E2",
      "radius": 0,
      "step": 1,
-     "anim": "fade",
-     "rot": 152.66
+     "anim": "wipe",
+     "rot": 152.66,
+     "dur": 0.35,
+     "delay": 1.19
     },
     {
      "id": "pk05",
      "type": "shape",
-     "x": 304.5,
+     "x": 322.5,
      "y": 325.2,
      "w": 99.1,
-     "h": 4,
+     "h": 3,
      "shape": "rect",
-     "fill": "#3A3A3D",
+     "fill": "#8CC4DE",
      "html": "",
      "fs": 28,
      "color": "#ECE9E2",
      "radius": 0,
      "step": 1,
-     "anim": "fade",
-     "rot": 152.66
+     "anim": "wipe",
+     "rot": 152.66,
+     "dur": 0.35,
+     "delay": 1.19
     },
     {
      "id": "pk06",
      "type": "shape",
-     "x": 295,
+     "x": 313,
      "y": 335,
      "w": 30,
      "h": 30,
@@ -10136,99 +10400,87 @@
      "color": "#ECE9E2",
      "radius": 16,
      "step": 1,
-     "anim": "fold",
+     "anim": "pop",
      "stroke": "#8CC4DE",
      "sw": 4,
-     "ao": [
-      110,
-      238
-     ],
-     "dur": 0.95
+     "dur": 0.45,
+     "delay": 1.49
     },
     {
      "id": "pk07",
      "type": "shape",
-     "x": 305,
+     "x": 323,
      "y": 345,
      "w": 10,
      "h": 10,
      "shape": "ellipse",
-     "fill": "#3A3A3D",
+     "fill": "#8CC4DE",
      "html": "",
      "fs": 28,
      "color": "#ECE9E2",
      "radius": 16,
      "step": 1,
-     "anim": "fold",
-     "ao": [
-      110,
-      238
-     ],
-     "dur": 0.95
+     "anim": "pop",
+     "dur": 0.45,
+     "delay": 1.49
     },
     {
      "id": "pk08",
      "type": "text",
-     "x": 110,
+     "x": 128,
      "y": 640,
      "w": 360,
      "h": 48,
-     "html": "<b>①</b> 면체",
-     "fs": 30,
-     "color": "#ECE9E2",
-     "weight": 700,
+     "html": "<span style=\"color:#8CC4DE\">①</span> 면체",
+     "fs": 32,
+     "color": "#F4F1EA",
+     "weight": 800,
      "align": "left",
      "lh": 1.4,
      "step": 1,
-     "anim": "fold",
-     "ao": [
-      110,
-      238
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.5,
+     "ls": -0.02,
+     "delay": 0.15,
+     "rk": 11
     },
     {
      "id": "pk09",
      "type": "shape",
-     "x": 110,
+     "x": 128,
      "y": 691,
-     "w": 360,
-     "h": 3,
+     "w": 342,
+     "h": 2,
      "shape": "rect",
-     "fill": "#3A3A3D",
+     "fill": "#8CC4DE",
      "html": "",
      "fs": 28,
      "color": "#ECE9E2",
      "radius": 0,
      "step": 1,
-     "anim": "fold",
-     "op": 0.85,
-     "ao": [
-      110,
-      238
-     ],
-     "dur": 0.95
+     "anim": "wipe",
+     "op": 1,
+     "dur": 0.35,
+     "delay": 0.25
     },
     {
      "id": "pk10",
      "type": "text",
-     "x": 110,
+     "x": 128,
      "y": 700,
      "w": 400,
      "h": 40,
      "html": "얼굴(안면)을 보호",
-     "fs": 24,
-     "color": "#D6D2C9",
+     "fs": 26,
+     "color": "#ECE9E2",
      "weight": 400,
      "align": "left",
      "lh": 1.4,
      "step": 1,
-     "anim": "fold",
-     "ao": [
-      110,
-      238
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.5,
+     "delay": 0.3,
+     "rk": 12
     },
     {
      "id": "pk11",
@@ -10244,8 +10496,10 @@
      "color": "#ECE9E2",
      "radius": 0,
      "step": 1,
-     "anim": "fade",
-     "rot": 9.5
+     "anim": "wipe",
+     "rot": 9.5,
+     "dur": 0.35,
+     "delay": 0.55
     },
     {
      "id": "pk12",
@@ -10253,16 +10507,18 @@
      "x": 469.2,
      "y": 700.6,
      "w": 122.6,
-     "h": 4,
+     "h": 3,
      "shape": "rect",
-     "fill": "#3A3A3D",
+     "fill": "#8CC4DE",
      "html": "",
      "fs": 28,
      "color": "#ECE9E2",
      "radius": 0,
      "step": 1,
-     "anim": "fade",
-     "rot": 9.5
+     "anim": "wipe",
+     "rot": 9.5,
+     "dur": 0.35,
+     "delay": 0.55
     },
     {
      "id": "pk13",
@@ -10278,14 +10534,11 @@
      "color": "#ECE9E2",
      "radius": 16,
      "step": 1,
-     "anim": "fold",
+     "anim": "pop",
      "stroke": "#8CC4DE",
      "sw": 4,
-     "ao": [
-      110,
-      238
-     ],
-     "dur": 0.95
+     "dur": 0.45,
+     "delay": 0.85
     },
     {
      "id": "pk14",
@@ -10295,82 +10548,73 @@
      "w": 10,
      "h": 10,
      "shape": "ellipse",
-     "fill": "#3A3A3D",
+     "fill": "#8CC4DE",
      "html": "",
      "fs": 28,
      "color": "#ECE9E2",
      "radius": 16,
      "step": 1,
-     "anim": "fold",
-     "ao": [
-      110,
-      238
-     ],
-     "dur": 0.95
+     "anim": "pop",
+     "dur": 0.45,
+     "delay": 0.85
     },
     {
      "id": "pk15",
      "type": "text",
-     "x": 110,
+     "x": 128,
      "y": 790,
      "w": 360,
      "h": 48,
-     "html": "<b>④</b> 양압조정기",
-     "fs": 30,
-     "color": "#ECE9E2",
-     "weight": 700,
+     "html": "<span style=\"color:#8CC4DE\">④</span> 양압조정기",
+     "fs": 32,
+     "color": "#F4F1EA",
+     "weight": 800,
      "align": "left",
      "lh": 1.4,
      "step": 1,
-     "anim": "fold",
-     "ao": [
-      110,
-      238
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.5,
+     "ls": -0.02,
+     "delay": 0.47,
+     "rk": 13
     },
     {
      "id": "pk16",
      "type": "shape",
-     "x": 110,
+     "x": 128,
      "y": 841,
-     "w": 360,
-     "h": 3,
+     "w": 342,
+     "h": 2,
      "shape": "rect",
-     "fill": "#3A3A3D",
+     "fill": "#8CC4DE",
      "html": "",
      "fs": 28,
      "color": "#ECE9E2",
      "radius": 0,
      "step": 1,
-     "anim": "fold",
-     "op": 0.85,
-     "ao": [
-      110,
-      238
-     ],
-     "dur": 0.95
+     "anim": "wipe",
+     "op": 1,
+     "dur": 0.35,
+     "delay": 0.57
     },
     {
      "id": "pk17",
      "type": "text",
-     "x": 110,
+     "x": 128,
      "y": 850,
      "w": 400,
      "h": 74,
      "html": "면체 안 압력을 바깥보다<br>높게 유지",
-     "fs": 24,
-     "color": "#D6D2C9",
+     "fs": 26,
+     "color": "#ECE9E2",
      "weight": 400,
      "align": "left",
      "lh": 1.4,
      "step": 1,
-     "anim": "fold",
-     "ao": [
-      110,
-      238
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.5,
+     "delay": 0.62,
+     "rk": 14
     },
     {
      "id": "pk18",
@@ -10386,8 +10630,10 @@
      "color": "#ECE9E2",
      "radius": 0,
      "step": 1,
-     "anim": "fade",
-     "rot": 1.18
+     "anim": "wipe",
+     "rot": 1.18,
+     "dur": 0.35,
+     "delay": 0.87
     },
     {
      "id": "pk19",
@@ -10395,16 +10641,18 @@
      "x": 470,
      "y": 841.9,
      "w": 137.2,
-     "h": 4,
+     "h": 3,
      "shape": "rect",
-     "fill": "#3A3A3D",
+     "fill": "#8CC4DE",
      "html": "",
      "fs": 28,
      "color": "#ECE9E2",
      "radius": 0,
      "step": 1,
-     "anim": "fade",
-     "rot": 1.18
+     "anim": "wipe",
+     "rot": 1.18,
+     "dur": 0.35,
+     "delay": 0.87
     },
     {
      "id": "pk20",
@@ -10420,14 +10668,11 @@
      "color": "#ECE9E2",
      "radius": 16,
      "step": 1,
-     "anim": "fold",
+     "anim": "pop",
      "stroke": "#8CC4DE",
      "sw": 4,
-     "ao": [
-      110,
-      238
-     ],
-     "dur": 0.95
+     "dur": 0.45,
+     "delay": 1.17
     },
     {
      "id": "pk21",
@@ -10437,18 +10682,15 @@
      "w": 10,
      "h": 10,
      "shape": "ellipse",
-     "fill": "#3A3A3D",
+     "fill": "#8CC4DE",
      "html": "",
      "fs": 28,
      "color": "#ECE9E2",
      "radius": 16,
      "step": 1,
-     "anim": "fold",
-     "ao": [
-      110,
-      238
-     ],
-     "dur": 0.95
+     "anim": "pop",
+     "dur": 0.45,
+     "delay": 1.17
     },
     {
      "id": "pk-aux",
@@ -10461,14 +10703,11 @@
      "fit": "contain",
      "radius": 0,
      "step": 1,
-     "anim": "fold",
-     "ao": [
-      110,
-      238
-     ],
-     "dur": 0.95,
+     "anim": "fade",
+     "dur": 0.5,
      "color": null,
-     "alt": "입과 코를 덮는 보조마스크와 여기에 이어진 긴 호스."
+     "alt": "입과 코를 덮는 보조마스크와 여기에 이어진 긴 호스.",
+     "delay": 1.1
     },
     {
      "id": "pk22",
@@ -10477,41 +10716,37 @@
      "y": 248,
      "w": 228,
      "h": 48,
-     "html": "<b>⑩</b> 보조마스크",
-     "fs": 30,
-     "color": "#ECE9E2",
-     "weight": 700,
+     "html": "<span style=\"color:#8CC4DE\">⑩</span> 보조마스크",
+     "fs": 32,
+     "color": "#F4F1EA",
+     "weight": 800,
      "align": "left",
      "lh": 1.4,
      "step": 1,
-     "anim": "fold",
-     "ao": [
-      110,
-      238
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.5,
+     "ls": -0.02,
+     "delay": 1.11,
+     "rk": 17
     },
     {
      "id": "pk23",
      "type": "shape",
      "x": 1592,
      "y": 299,
-     "w": 218,
-     "h": 3,
+     "w": 200,
+     "h": 2,
      "shape": "rect",
-     "fill": "#3A3A3D",
+     "fill": "#8CC4DE",
      "html": "",
      "fs": 28,
      "color": "#ECE9E2",
      "radius": 0,
      "step": 1,
-     "anim": "fold",
-     "op": 0.85,
-     "ao": [
-      110,
-      238
-     ],
-     "dur": 0.95
+     "anim": "wipe",
+     "op": 1,
+     "dur": 0.35,
+     "delay": 1.21
     },
     {
      "id": "pk24",
@@ -10521,18 +10756,16 @@
      "w": 228,
      "h": 80,
      "html": "반면형 · 음압형<br>디맨드 밸브 마스크",
-     "fs": 24,
-     "color": "#D6D2C9",
+     "fs": 26,
+     "color": "#ECE9E2",
      "weight": 400,
      "align": "left",
      "lh": 1.4,
      "step": 1,
-     "anim": "fold",
-     "ao": [
-      110,
-      238
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.5,
+     "delay": 1.26,
+     "rk": 18
     },
     {
      "id": "pk25",
@@ -10541,41 +10774,37 @@
      "y": 525,
      "w": 360,
      "h": 48,
-     "html": "<b>⑨</b> 공기용기",
-     "fs": 30,
-     "color": "#ECE9E2",
-     "weight": 700,
+     "html": "<span style=\"color:#D9A066\">⑨</span> 공기용기",
+     "fs": 32,
+     "color": "#F4F1EA",
+     "weight": 800,
      "align": "left",
      "lh": 1.4,
      "step": 2,
-     "anim": "swingr",
-     "ao": [
-      1850,
-      769.45
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.5,
+     "ls": -0.02,
+     "delay": 0.15,
+     "rk": 31
     },
     {
      "id": "pk26",
      "type": "shape",
      "x": 1450,
      "y": 576,
-     "w": 360,
-     "h": 3,
+     "w": 342,
+     "h": 2,
      "shape": "rect",
-     "fill": "#C8935A",
+     "fill": "#D9A066",
      "html": "",
      "fs": 28,
      "color": "#ECE9E2",
      "radius": 0,
      "step": 2,
-     "anim": "swingr",
-     "op": 0.85,
-     "ao": [
-      1850,
-      769.45
-     ],
-     "dur": 0.95
+     "anim": "wipe",
+     "op": 1,
+     "dur": 0.35,
+     "delay": 0.25
     },
     {
      "id": "pk27",
@@ -10584,19 +10813,17 @@
      "y": 585,
      "w": 400,
      "h": 40,
-     "html": "고압 공기 충전 용기 — 산소 아님",
-     "fs": 24,
-     "color": "#D6D2C9",
+     "html": "고압 공기 충전 용기 — <span style=\"color:#F4F1EA;font-weight:800\">산소 아님</span>",
+     "fs": 26,
+     "color": "#ECE9E2",
      "weight": 400,
      "align": "left",
      "lh": 1.4,
      "step": 2,
-     "anim": "swingr",
-     "ao": [
-      1850,
-      769.45
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.5,
+     "delay": 0.3,
+     "rk": 32
     },
     {
      "id": "pk28",
@@ -10612,8 +10839,10 @@
      "color": "#ECE9E2",
      "radius": 0,
      "step": 2,
-     "anim": "fade",
-     "rot": -171.97
+     "anim": "wipe",
+     "rot": -171.97,
+     "dur": 0.35,
+     "delay": 0.55
     },
     {
      "id": "pk29",
@@ -10621,16 +10850,18 @@
      "x": 1153.8,
      "y": 554.7,
      "w": 297.6,
-     "h": 4,
+     "h": 3,
      "shape": "rect",
-     "fill": "#C8935A",
+     "fill": "#D9A066",
      "html": "",
      "fs": 28,
      "color": "#ECE9E2",
      "radius": 0,
      "step": 2,
-     "anim": "fade",
-     "rot": -171.97
+     "anim": "wipe",
+     "rot": -171.97,
+     "dur": 0.35,
+     "delay": 0.55
     },
     {
      "id": "pk30",
@@ -10646,14 +10877,11 @@
      "color": "#ECE9E2",
      "radius": 16,
      "step": 2,
-     "anim": "swingr",
+     "anim": "pop",
      "stroke": "#D9A066",
      "sw": 4,
-     "ao": [
-      1850,
-      769.45
-     ],
-     "dur": 0.95
+     "dur": 0.45,
+     "delay": 0.85
     },
     {
      "id": "pk31",
@@ -10663,18 +10891,15 @@
      "w": 10,
      "h": 10,
      "shape": "ellipse",
-     "fill": "#C8935A",
+     "fill": "#D9A066",
      "html": "",
      "fs": 28,
      "color": "#ECE9E2",
      "radius": 16,
      "step": 2,
-     "anim": "swingr",
-     "ao": [
-      1850,
-      769.45
-     ],
-     "dur": 0.95
+     "anim": "pop",
+     "dur": 0.45,
+     "delay": 0.85
     },
     {
      "id": "pk32",
@@ -10683,19 +10908,18 @@
      "y": 918,
      "w": 400,
      "h": 48,
-     "html": "<b>⑦</b> 점멸장치",
-     "fs": 30,
-     "color": "#ECE9E2",
-     "weight": 700,
+     "html": "<span style=\"color:#D9A066\">⑦</span> 점멸장치",
+     "fs": 32,
+     "color": "#F4F1EA",
+     "weight": 800,
      "align": "right",
      "lh": 1.4,
      "step": 2,
-     "anim": "swingr",
-     "ao": [
-      1850,
-      769.45
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.5,
+     "ls": -0.02,
+     "delay": 0.79,
+     "rk": 35
     },
     {
      "id": "pk33",
@@ -10703,21 +10927,18 @@
      "x": 680,
      "y": 969,
      "w": 400,
-     "h": 3,
+     "h": 2,
      "shape": "rect",
-     "fill": "#C8935A",
+     "fill": "#D9A066",
      "html": "",
      "fs": 28,
      "color": "#ECE9E2",
      "radius": 0,
      "step": 2,
-     "anim": "swingr",
-     "op": 0.85,
-     "ao": [
-      1850,
-      769.45
-     ],
-     "dur": 0.95
+     "anim": "wipe",
+     "op": 1,
+     "dur": 0.35,
+     "delay": 0.89
     },
     {
      "id": "pk34",
@@ -10727,18 +10948,16 @@
      "w": 400,
      "h": 40,
      "html": "밸브 열면 켜지고, 잔압 빠지면 꺼짐",
-     "fs": 24,
-     "color": "#D6D2C9",
+     "fs": 26,
+     "color": "#ECE9E2",
      "weight": 400,
      "align": "right",
      "lh": 1.4,
      "step": 2,
-     "anim": "swingr",
-     "ao": [
-      1850,
-      769.45
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.5,
+     "delay": 0.94,
+     "rk": 36
     },
     {
      "id": "pk35",
@@ -10754,8 +10973,10 @@
      "color": "#ECE9E2",
      "radius": 0,
      "step": 2,
-     "anim": "fade",
-     "rot": -85.68
+     "anim": "wipe",
+     "rot": -85.68,
+     "dur": 0.35,
+     "delay": 1.19
     },
     {
      "id": "pk36",
@@ -10763,16 +10984,18 @@
      "x": 993.6,
      "y": 875.3,
      "w": 186.9,
-     "h": 4,
+     "h": 3,
      "shape": "rect",
-     "fill": "#C8935A",
+     "fill": "#D9A066",
      "html": "",
      "fs": 28,
      "color": "#ECE9E2",
      "radius": 0,
      "step": 2,
-     "anim": "fade",
-     "rot": -85.68
+     "anim": "wipe",
+     "rot": -85.68,
+     "dur": 0.35,
+     "delay": 1.19
     },
     {
      "id": "pk37",
@@ -10788,14 +11011,11 @@
      "color": "#ECE9E2",
      "radius": 16,
      "step": 2,
-     "anim": "swingr",
+     "anim": "pop",
      "stroke": "#D9A066",
      "sw": 4,
-     "ao": [
-      1850,
-      769.45
-     ],
-     "dur": 0.95
+     "dur": 0.45,
+     "delay": 1.49
     },
     {
      "id": "pk38",
@@ -10805,18 +11025,15 @@
      "w": 10,
      "h": 10,
      "shape": "ellipse",
-     "fill": "#C8935A",
+     "fill": "#D9A066",
      "html": "",
      "fs": 28,
      "color": "#ECE9E2",
      "radius": 16,
      "step": 2,
-     "anim": "swingr",
-     "ao": [
-      1850,
-      769.45
-     ],
-     "dur": 0.95
+     "anim": "pop",
+     "dur": 0.45,
+     "delay": 1.49
     },
     {
      "id": "pk39",
@@ -10825,19 +11042,18 @@
      "y": 918,
      "w": 400,
      "h": 48,
-     "html": "<b>③</b> 용기밸브",
-     "fs": 30,
-     "color": "#ECE9E2",
-     "weight": 700,
+     "html": "<span style=\"color:#D9A066\">③</span> 용기밸브",
+     "fs": 32,
+     "color": "#F4F1EA",
+     "weight": 800,
      "align": "left",
      "lh": 1.4,
      "step": 2,
-     "anim": "swingr",
-     "ao": [
-      1850,
-      769.45
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.5,
+     "ls": -0.02,
+     "delay": 0.47,
+     "rk": 33
     },
     {
      "id": "pk40",
@@ -10845,21 +11061,18 @@
      "x": 1240,
      "y": 969,
      "w": 400,
-     "h": 3,
+     "h": 2,
      "shape": "rect",
-     "fill": "#C8935A",
+     "fill": "#D9A066",
      "html": "",
      "fs": 28,
      "color": "#ECE9E2",
      "radius": 0,
      "step": 2,
-     "anim": "swingr",
-     "op": 0.85,
-     "ao": [
-      1850,
-      769.45
-     ],
-     "dur": 0.95
+     "anim": "wipe",
+     "op": 1,
+     "dur": 0.35,
+     "delay": 0.57
     },
     {
      "id": "pk41",
@@ -10869,18 +11082,16 @@
      "w": 440,
      "h": 40,
      "html": "열고 닫음 · 과열 · 과충전 안전장치",
-     "fs": 24,
-     "color": "#D6D2C9",
+     "fs": 26,
+     "color": "#ECE9E2",
      "weight": 400,
      "align": "left",
      "lh": 1.4,
      "step": 2,
-     "anim": "swingr",
-     "ao": [
-      1850,
-      769.45
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.5,
+     "delay": 0.62,
+     "rk": 34
     },
     {
      "id": "pk42",
@@ -10896,8 +11107,10 @@
      "color": "#ECE9E2",
      "radius": 0,
      "step": 2,
-     "anim": "fade",
-     "rot": -104.96
+     "anim": "wipe",
+     "rot": -104.96,
+     "dur": 0.35,
+     "delay": 0.87
     },
     {
      "id": "pk43",
@@ -10905,16 +11118,18 @@
      "x": 1116.4,
      "y": 873.6,
      "w": 196.4,
-     "h": 4,
+     "h": 3,
      "shape": "rect",
-     "fill": "#C8935A",
+     "fill": "#D9A066",
      "html": "",
      "fs": 28,
      "color": "#ECE9E2",
      "radius": 0,
      "step": 2,
-     "anim": "fade",
-     "rot": -104.96
+     "anim": "wipe",
+     "rot": -104.96,
+     "dur": 0.35,
+     "delay": 0.87
     },
     {
      "id": "pk44",
@@ -10930,14 +11145,11 @@
      "color": "#ECE9E2",
      "radius": 16,
      "step": 2,
-     "anim": "swingr",
+     "anim": "pop",
      "stroke": "#D9A066",
      "sw": 4,
-     "ao": [
-      1850,
-      769.45
-     ],
-     "dur": 0.95
+     "dur": 0.45,
+     "delay": 1.17
     },
     {
      "id": "pk45",
@@ -10947,18 +11159,15 @@
      "w": 10,
      "h": 10,
      "shape": "ellipse",
-     "fill": "#C8935A",
+     "fill": "#D9A066",
      "html": "",
      "fs": 28,
      "color": "#ECE9E2",
      "radius": 16,
      "step": 2,
-     "anim": "swingr",
-     "ao": [
-      1850,
-      769.45
-     ],
-     "dur": 0.95
+     "anim": "pop",
+     "dur": 0.45,
+     "delay": 1.17
     },
     {
      "id": "pk46",
@@ -10967,27 +11176,26 @@
      "y": 640,
      "w": 360,
      "h": 48,
-     "html": "<b>⑥</b> 경보기",
-     "fs": 30,
-     "color": "#ECE9E2",
-     "weight": 700,
+     "html": "<span style=\"color:#D98C8C\">⑥</span> 경보기",
+     "fs": 32,
+     "color": "#F4F1EA",
+     "weight": 800,
      "align": "left",
      "lh": 1.4,
      "step": 3,
-     "anim": "swingr",
-     "ao": [
-      1850,
-      747.5
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.5,
+     "ls": -0.02,
+     "delay": 0.47,
+     "rk": 53
     },
     {
      "id": "pk47",
      "type": "shape",
      "x": 1450,
      "y": 691,
-     "w": 360,
-     "h": 3,
+     "w": 342,
+     "h": 2,
      "shape": "rect",
      "fill": "#D98C8C",
      "html": "",
@@ -10995,13 +11203,10 @@
      "color": "#ECE9E2",
      "radius": 0,
      "step": 3,
-     "anim": "swingr",
-     "op": 0.85,
-     "ao": [
-      1850,
-      747.5
-     ],
-     "dur": 0.95
+     "anim": "wipe",
+     "op": 1,
+     "dur": 0.35,
+     "delay": 0.57
     },
     {
      "id": "pk48",
@@ -11010,19 +11215,17 @@
      "y": 700,
      "w": 400,
      "h": 40,
-     "html": "교재 예시 약 55 bar",
-     "fs": 24,
-     "color": "#D6D2C9",
+     "html": "교재 예시 약 <span style=\"color:#F4F1EA;font-weight:800\">55 bar</span>",
+     "fs": 26,
+     "color": "#ECE9E2",
      "weight": 400,
      "align": "left",
      "lh": 1.4,
      "step": 3,
-     "anim": "swingr",
-     "ao": [
-      1850,
-      747.5
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.5,
+     "delay": 0.62,
+     "rk": 54
     },
     {
      "id": "pk49",
@@ -11038,8 +11241,10 @@
      "color": "#ECE9E2",
      "radius": 0,
      "step": 3,
-     "anim": "fade",
-     "rot": 178.54
+     "anim": "wipe",
+     "rot": 178.54,
+     "dur": 0.35,
+     "delay": 0.87
     },
     {
      "id": "pk50",
@@ -11047,7 +11252,7 @@
      "x": 1084.5,
      "y": 695.2,
      "w": 365.6,
-     "h": 4,
+     "h": 3,
      "shape": "rect",
      "fill": "#D98C8C",
      "html": "",
@@ -11055,8 +11260,10 @@
      "color": "#ECE9E2",
      "radius": 0,
      "step": 3,
-     "anim": "fade",
-     "rot": 178.54
+     "anim": "wipe",
+     "rot": 178.54,
+     "dur": 0.35,
+     "delay": 0.87
     },
     {
      "id": "pk51",
@@ -11072,14 +11279,11 @@
      "color": "#ECE9E2",
      "radius": 16,
      "step": 3,
-     "anim": "swingr",
+     "anim": "pop",
      "stroke": "#D98C8C",
      "sw": 4,
-     "ao": [
-      1850,
-      747.5
-     ],
-     "dur": 0.95
+     "dur": 0.45,
+     "delay": 1.17
     },
     {
      "id": "pk52",
@@ -11095,12 +11299,9 @@
      "color": "#ECE9E2",
      "radius": 16,
      "step": 3,
-     "anim": "swingr",
-     "ao": [
-      1850,
-      747.5
-     ],
-     "dur": 0.95
+     "anim": "pop",
+     "dur": 0.45,
+     "delay": 1.17
     },
     {
      "id": "pk53",
@@ -11109,27 +11310,26 @@
      "y": 755,
      "w": 360,
      "h": 48,
-     "html": "<b>⑤</b> 압력계",
-     "fs": 30,
-     "color": "#ECE9E2",
-     "weight": 700,
+     "html": "<span style=\"color:#D98C8C\">⑤</span> 압력계",
+     "fs": 32,
+     "color": "#F4F1EA",
+     "weight": 800,
      "align": "left",
      "lh": 1.4,
      "step": 3,
-     "anim": "swingr",
-     "ao": [
-      1850,
-      747.5
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.5,
+     "ls": -0.02,
+     "delay": 0.15,
+     "rk": 51
     },
     {
      "id": "pk54",
      "type": "shape",
      "x": 1450,
      "y": 806,
-     "w": 360,
-     "h": 3,
+     "w": 342,
+     "h": 2,
      "shape": "rect",
      "fill": "#D98C8C",
      "html": "",
@@ -11137,13 +11337,10 @@
      "color": "#ECE9E2",
      "radius": 0,
      "step": 3,
-     "anim": "swingr",
-     "op": 0.85,
-     "ao": [
-      1850,
-      747.5
-     ],
-     "dur": 0.95
+     "anim": "wipe",
+     "op": 1,
+     "dur": 0.35,
+     "delay": 0.25
     },
     {
      "id": "pk55",
@@ -11153,18 +11350,16 @@
      "w": 400,
      "h": 40,
      "html": "용기 안 압력(남은 공기, bar)",
-     "fs": 24,
-     "color": "#D6D2C9",
+     "fs": 26,
+     "color": "#ECE9E2",
      "weight": 400,
      "align": "left",
      "lh": 1.4,
      "step": 3,
-     "anim": "swingr",
-     "ao": [
-      1850,
-      747.5
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.5,
+     "delay": 0.3,
+     "rk": 52
     },
     {
      "id": "pk56",
@@ -11180,8 +11375,10 @@
      "color": "#ECE9E2",
      "radius": 0,
      "step": 3,
-     "anim": "fade",
-     "rot": -139.35
+     "anim": "wipe",
+     "rot": -139.35,
+     "dur": 0.35,
+     "delay": 0.55
     },
     {
      "id": "pk57",
@@ -11189,7 +11386,7 @@
      "x": 1349.6,
      "y": 768.3,
      "w": 114.2,
-     "h": 4,
+     "h": 3,
      "shape": "rect",
      "fill": "#D98C8C",
      "html": "",
@@ -11197,8 +11394,10 @@
      "color": "#ECE9E2",
      "radius": 0,
      "step": 3,
-     "anim": "fade",
-     "rot": -139.35
+     "anim": "wipe",
+     "rot": -139.35,
+     "dur": 0.35,
+     "delay": 0.55
     },
     {
      "id": "pk58",
@@ -11214,14 +11413,11 @@
      "color": "#ECE9E2",
      "radius": 16,
      "step": 3,
-     "anim": "swingr",
+     "anim": "pop",
      "stroke": "#D98C8C",
      "sw": 4,
-     "ao": [
-      1850,
-      747.5
-     ],
-     "dur": 0.95
+     "dur": 0.45,
+     "delay": 0.85
     },
     {
      "id": "pk59",
@@ -11237,12 +11433,9 @@
      "color": "#ECE9E2",
      "radius": 16,
      "step": 3,
-     "anim": "swingr",
-     "ao": [
-      1850,
-      747.5
-     ],
-     "dur": 0.95
+     "anim": "pop",
+     "dur": 0.45,
+     "delay": 0.85
     },
     {
      "id": "pk60",
@@ -11251,27 +11444,26 @@
      "y": 410,
      "w": 360,
      "h": 48,
-     "html": "<b>⑧</b> 등지게",
-     "fs": 30,
-     "color": "#ECE9E2",
-     "weight": 700,
+     "html": "<span style=\"color:#AFC98A\">⑧</span> 등지게",
+     "fs": 32,
+     "color": "#F4F1EA",
+     "weight": 800,
      "align": "left",
      "lh": 1.4,
      "step": 4,
-     "anim": "swingr",
-     "ao": [
-      1850,
-      410.75
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.5,
+     "ls": -0.02,
+     "delay": 0.15,
+     "rk": 71
     },
     {
      "id": "pk61",
      "type": "shape",
      "x": 1450,
      "y": 461,
-     "w": 360,
-     "h": 3,
+     "w": 342,
+     "h": 2,
      "shape": "rect",
      "fill": "#AFC98A",
      "html": "",
@@ -11279,13 +11471,10 @@
      "color": "#ECE9E2",
      "radius": 0,
      "step": 4,
-     "anim": "swingr",
-     "op": 0.85,
-     "ao": [
-      1850,
-      410.75
-     ],
-     "dur": 0.95
+     "anim": "wipe",
+     "op": 1,
+     "dur": 0.35,
+     "delay": 0.25
     },
     {
      "id": "pk62",
@@ -11295,18 +11484,16 @@
      "w": 400,
      "h": 40,
      "html": "용기를 등에 짊어짐 · 끈으로 고정",
-     "fs": 24,
-     "color": "#D6D2C9",
+     "fs": 26,
+     "color": "#ECE9E2",
      "weight": 400,
      "align": "left",
      "lh": 1.4,
      "step": 4,
-     "anim": "swingr",
-     "ao": [
-      1850,
-      410.75
-     ],
-     "dur": 0.95
+     "anim": "rise",
+     "dur": 0.5,
+     "delay": 0.3,
+     "rk": 72
     },
     {
      "id": "pk63",
@@ -11322,8 +11509,10 @@
      "color": "#ECE9E2",
      "radius": 0,
      "step": 4,
-     "anim": "fade",
-     "rot": -145.26
+     "anim": "wipe",
+     "rot": -145.26,
+     "dur": 0.35,
+     "delay": 0.55
     },
     {
      "id": "pk64",
@@ -11331,7 +11520,7 @@
      "x": 1232.6,
      "y": 392.5,
      "w": 238.7,
-     "h": 4,
+     "h": 3,
      "shape": "rect",
      "fill": "#AFC98A",
      "html": "",
@@ -11339,8 +11528,10 @@
      "color": "#ECE9E2",
      "radius": 0,
      "step": 4,
-     "anim": "fade",
-     "rot": -145.26
+     "anim": "wipe",
+     "rot": -145.26,
+     "dur": 0.35,
+     "delay": 0.55
     },
     {
      "id": "pk65",
@@ -11356,14 +11547,11 @@
      "color": "#ECE9E2",
      "radius": 16,
      "step": 4,
-     "anim": "swingr",
+     "anim": "pop",
      "stroke": "#AFC98A",
      "sw": 4,
-     "ao": [
-      1850,
-      410.75
-     ],
-     "dur": 0.95
+     "dur": 0.45,
+     "delay": 0.85
     },
     {
      "id": "pk66",
@@ -11379,15 +11567,12 @@
      "color": "#ECE9E2",
      "radius": 16,
      "step": 4,
-     "anim": "swingr",
-     "ao": [
-      1850,
-      410.75
-     ],
-     "dur": 0.95
+     "anim": "pop",
+     "dur": 0.45,
+     "delay": 0.85
     }
    ],
-   "notes": "[시간] 2분 · 클릭 4번 — 실제 장비 1세트를 들어 보이며 설명\n(클릭 1 · 하늘색 면체 계통) \"얼굴을 보호하는 면체, 앞의 양압조정기가 면체 안 압력을 바깥보다 높게 유지해 오염된 공기가 못 들어오게 합니다. 대기호흡장치는 면체를 쓴 채로 용기 공기를 쓰지 않고 바깥 공기로 숨 쉬게 해 줍니다. 보조마스크는 입과 코만 덮는 반면형 마스크입니다.\"\n(클릭 2 · 주황 용기 계통) \"공기용기에는 산소가 아니라 고압 공기가 들어 있습니다. 용기밸브로 열고 닫고, 밸브에는 과열 · 과충전으로 터지는 것을 막는 안전장치가 붙어 있습니다. 점멸장치는 밸브를 열면 저절로 켜지고, 밸브를 잠그고 호스의 남은 압력이 빠지면 꺼집니다.\"\n(클릭 3 · 빨강 압력 · 경보) \"압력계로 남은 공기를 보고, 압력이 약 55 bar 아래로 떨어지면 경보기가 울립니다. 건물에 둔 제품의 값은 그 제품 설명서로 한 번 더 확인합니다.\"\n(클릭 4 · 연두 등지게) \"등지게로 용기를 등에 짊어지고 어깨끈 · 허리벨트로 고정합니다.\"\n\"부품은 열 개지만, 기억은 네 덩어리면 됩니다.\"\n[출처] 부품 번호 · 이름 · 설명: 한국소방안전원 「1급 소방안전관리자」 제2권(2026) 제1편 제8장 02 인명구조기구 4) 공기호흡기(양압형) 구성(137쪽 글 · 138쪽 그림, 교재가 밝힌 원출처: 중앙소방학교 「화재대응능력 2급」 2025년)\n[구분] 네 덩어리 묶음은 강사 정리 · 경보 압력은 교재 기준 약 55 bar 로 통일(2026-12-15 사용자 결정). 형식승인 고시(소방청고시 제2024-12호 제4조 제9항 제1호)는 7.5 ± 0.5 MPa(약 75 bar) — 질문이 나오면 \"제품마다 다르니 설명서 값을 본다\"로 답함\n[그림] 장비 사진 · 대기호흡장치 사진 · 보조마스크: 한국소방안전원 「1급 소방안전관리자」 제2권(2026) 138쪽 그림(교재가 밝힌 원출처: 중앙소방학교 「화재대응능력 2급」 2025년)에서 번호 글씨를 지우고 오려 냄(2026-12-15, 12-16 테두리 · 색감 보완). 번호 위치는 교재 그림과 같음\n[V3] 현장 마감(plain) — 배지 · 유리 카드 · 빛 · 숫자 굴리기 · 글자 칠하기 덜어 냄, 강조색 한 군데(2026-12-22)\n[V3 다듬기 11장] 꼬리표 「2부 · 장비 알기」 · 제목을 노트의 결론 「부품은 열 개, 기억은 네 덩어리」로 · 제목 아래 네 덩어리를 색 점으로 한 줄(그림의 색과 같음) · 원색 네 가지를 채도 낮춘 색으로 · 점 깜빡임 없앰(2026-12-22) — 부품 번호 · 위치 · 설명 · 55 bar 는 그대로\n[V4] 레퍼런스 처방 적용 — 색 「현장 마감」(010) · 글자 5단계와 숫자 글꼴 Bebas Neue(011, 인터넷이 없으면 기본 글꼴) · 평면 도식(017 · 013) · 위쪽 메뉴 줄(004). 문구 · 수치 · 근거 · 클릭 수는 V3 그대로(2026-12-25)",
+   "notes": "[시간] 2분 · 클릭 4번 — 실제 장비 1세트를 들어 보이며 설명\n(클릭 1 · 하늘색 면체 계통) \"얼굴을 보호하는 면체, 앞의 양압조정기가 면체 안 압력을 바깥보다 높게 유지해 오염된 공기가 못 들어오게 합니다. 대기호흡장치는 면체를 쓴 채로 용기 공기를 쓰지 않고 바깥 공기로 숨 쉬게 해 줍니다. 보조마스크는 입과 코만 덮는 반면형 마스크입니다.\"\n(클릭 2 · 주황 용기 계통) \"공기용기에는 산소가 아니라 고압 공기가 들어 있습니다. 용기밸브로 열고 닫고, 밸브에는 과열 · 과충전으로 터지는 것을 막는 안전장치가 붙어 있습니다. 점멸장치는 밸브를 열면 저절로 켜지고, 밸브를 잠그고 호스의 남은 압력이 빠지면 꺼집니다.\"\n(클릭 3 · 빨강 압력 · 경보) \"압력계로 남은 공기를 보고, 압력이 약 55 bar 아래로 떨어지면 경보기가 울립니다. 건물에 둔 제품의 값은 그 제품 설명서로 한 번 더 확인합니다.\"\n(클릭 4 · 연두 등지게) \"등지게로 용기를 등에 짊어지고 어깨끈 · 허리벨트로 고정합니다.\"\n\"부품은 열 개지만, 기억은 네 덩어리면 됩니다.\"\n[출처] 부품 번호 · 이름 · 설명: 한국소방안전원 「1급 소방안전관리자」 제2권(2026) 제1편 제8장 02 인명구조기구 4) 공기호흡기(양압형) 구성(137쪽 글 · 138쪽 그림, 교재가 밝힌 원출처: 중앙소방학교 「화재대응능력 2급」 2025년)\n[구분] 네 덩어리 묶음은 강사 정리 · 경보 압력은 교재 기준 약 55 bar 로 통일(2026-12-15 사용자 결정). 형식승인 고시(소방청고시 제2024-12호 제4조 제9항 제1호)는 7.5 ± 0.5 MPa(약 75 bar) — 질문이 나오면 \"제품마다 다르니 설명서 값을 본다\"로 답함\n[그림] 장비 사진 · 대기호흡장치 사진 · 보조마스크: 한국소방안전원 「1급 소방안전관리자」 제2권(2026) 138쪽 그림(교재가 밝힌 원출처: 중앙소방학교 「화재대응능력 2급」 2025년)에서 번호 글씨를 지우고 오려 냄(2026-12-15, 12-16 테두리 · 색감 보완). 번호 위치는 교재 그림과 같음\n[V3] 현장 마감(plain) — 배지 · 유리 카드 · 빛 · 숫자 굴리기 · 글자 칠하기 덜어 냄, 강조색 한 군데(2026-12-22)\n[V3 다듬기 11장] 꼬리표 「2부 · 장비 알기」 · 제목을 노트의 결론 「부품은 열 개, 기억은 네 덩어리」로 · 제목 아래 네 덩어리를 색 점으로 한 줄(그림의 색과 같음) · 원색 네 가지를 채도 낮춘 색으로 · 점 깜빡임 없앰(2026-12-22) — 부품 번호 · 위치 · 설명 · 55 bar 는 그대로\n[V4] 레퍼런스 처방 적용 — 색 「현장 마감」(010) · 글자 5단계와 숫자 글꼴 Bebas Neue(011, 인터넷이 없으면 기본 글꼴) · 평면 도식(017 · 013) · 위쪽 메뉴 줄(004). 문구 · 수치 · 근거 · 클릭 수는 V3 그대로(2026-12-25)\n[V4 3차 11장] 네 덩어리의 색 점을 숫자 네 칸(4 · 3 · 2 · 1 = 부품 열 개)으로 바꿔 클릭마다 켜지게 함 — \"넷, 셋, 둘, 하나, 합쳐서 열 개\"로 짚어 주면 좋음. 이름표 → 선 → 점 순서로 부품을 차례로 짚음. 면체 계통 선이 회색이던 것을 하늘색으로 바로잡음. 부품 사진 · 번호 · 짚는 자리 · 설명 · 55 bar · 클릭 4번 그대로",
    "finish": "plain"
   },
   {
