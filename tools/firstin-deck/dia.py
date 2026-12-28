@@ -228,9 +228,9 @@ def draw(shot, k, T, S, img, x, y):
         if k == 1: D.sides([('lad', '비상탈출로<br>확보'), (('rit2', 200), '신속동료<br>구조팀(RIT)'), ('go', '그다음<br>진입')], c=BL, on=(0, 1), fs=34)
         if k == 2:
             D.o.append(S(X + 250, y + 18, 230, 44, RD, '"긴급탈출" × 5', 29, radius=8, anim='pop', delay=.4, nogrow=1, step=3))
-            D.txt(X + 500, y + 20, 210, '사이렌', 28, '#D5DEEE', .7)
-            for i in range(3): D.o.append(S(X + 596 + i * 152, y + 18, 96, 44, OR, '5초', 27, radius=6, anim='wipe', delay=.8 + i * .3, nogrow=1, step=3)); 
-            for i in range(2): D.txt(X + 692 + i * 152, y + 22, 56, '3초', 24, '#FFC9A6', 1.0 + i * .3, 'center')
+            D.txt(X + 494, y + 21, 100, '사이렌', 26, '#D5DEEE', .7)
+            for i in range(5): D.bar(X + 584 + i * 96, y + 18, 56, 44, OR, .8 + i * .3, .4, radius=6, shape='round'); D.txt(X + 576 + i * 96, y + 22, 72, '5초', 25, '#FFFFFF', .9 + i * .3, 'center', wt=800); 
+            for i in range(4): D.txt(X + 636 + i * 96, y + 23, 48, '3초', 24, '#FFC9A6', 1.0 + i * .3, 'center')
             yy = y + 112; D.bar(X + 60, yy, W - 120, 6, 'rgba(255,255,255,.35)', 1.6, .9)
             ps = [(X + 60, '1차 전파'), (X + W / 2, '2차 전파'), (X + W - 60, '인원점검')]
             for i, (px, t) in enumerate(ps):
