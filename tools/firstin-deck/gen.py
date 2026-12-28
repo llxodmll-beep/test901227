@@ -1074,9 +1074,9 @@ def scene_slide(i):
 # 해설 장 그림: (그림, 가운데 x%, y%, 당기는 배율, 이름표) — 그 지표에서 눈이 가야 할 대상
 FOCUS = dict(enroute=('enroute3', 40, 58, 1.12, '21쪽 마지막 도착 화면이 그대로 이어진다'), declare=('cmd', 71, 71, 1.35, '도착 직후의 현장지휘관'),
              sizeup=('cmd', 67, 40, 1.35, '3층 화염 · 4층 구조대상자'), strategy=('entry', 76, 66, 1.4, '출입구로 진입하는 대원'),
-             priority=('entry', 65, 34, 1.5, '4층 창가의 구조대상자'), deploy=('entry', 80, 74, 1.25, '1선 펌프와 호스'),
-             assign=('entry', 76, 66, 1.45, '임무를 받은 진입조'), request=('cmd', 73, 70, 1.3, '추가 자원을 요청하는 현장지휘관'),
-             risk=('entry', 67, 40, 1.3, '연기 · 화염 — 위험 징후'), safety=('entry', 73, 62, 1.6, '출입구 = 비상탈출로'),
+             priority=('entry', 65, 34, 1.5, '4층 창가의 구조대상자'), deploy=('entry', 80, 74, 1.25, '소화전 → 중요 탱크 → 1선 펌프로 이어진 물길'),
+             assign=('entry', 76, 66, 1.45, 'D방면에서 연소확대를 막는 방수조'), request=('cmd', 73, 70, 1.3, '요청으로 도착한 사다리차와 뒤따르는 차'),
+             risk=('entry', 67, 40, 1.3, '연기 · 화염 — 위험 징후'), safety=('entry', 73, 62, 1.6, '집결 · 인원점검과 들것 인계'),
              radio=('cmd', 71, 71, 1.45, '무전하는 현장지휘관'), handover=('handover', 71.2, 78, 1.0, '대면 인수인계'), qa=('qa', 26, 50, 1.0, '평가실 — 선착대장이 있는 칸'))
 
 
@@ -1096,6 +1096,8 @@ def explain_slide(i):
         q = v / fz
         return max(0, min(100, round((c - a * q) / (1 - q) * 100, 1))) if q < 1 else 50
     pic.update(x=0, y=0, w=pw, h=ph, px=_p(fcx / 100.0, wv, ax), py=_p(fcy / 100.0, hv, ay), zoom=fz, kbAmt=.25)
+    if i['shot'] in ('deploy', 'assign', 'request', 'safety', 'radio'):      # 바로 앞 장의 그 장면(2026-12-28): 같은 그림 두 장이 되풀이되어 지표와 이어지지 않던 것. 앞 장을 바꾸면 cut/r58_exscene.mjs · .py 로 다시 뽑는다
+        pic = dict(img('g-ex-%s.jpg' % i['shot'], 0, 0, pw, ph, fit='cover', kb='zoom-in', anim='fade'), kbAmt=.12, kbSpeed=.55)
     els = [S(0, 0, 1920, 1080, '#0B1121', shape='rect', radius=0, anim='none'), pic,
            shade('right', 420, 0, 584, 1080),
            shade('top', 0, 0, 1002, 300),
@@ -1507,7 +1509,7 @@ RM9 = _I.open(M9 + 'firstin-s-how-room-a.webp'); RW9 = 236 * RM9.width / RM9.hei
 els += [img('s-how-room-a.webp', RX9, y + 4, RW9, 236, step=2, anim='left', delay=.4), T(118, y + 124, 226, 76, '얼굴은<br>안 보인다', 28, INK, 800, lh=1.3, step=2, anim='fade', delay=.9),
         S(RX9 + RW9 * .27 - 66, y + 201, 132, 36, 'rgba(10,17,38,.92)', '평가자', 25, '#FFFFFF', radius=18, step=2, anim='pop', delay=.9), S(RX9 + RW9 * .74 - 80, y + 201, 160, 36, 'rgba(10,17,38,.92)', '평가관 3명', 25, '#FFFFFF', radius=18, step=2, anim='pop', delay=1.1)]
 y = CY[2]
-els += [iso('fig-cmdr-point-l.webp', 132, y + 54, 106, 109.3, step=3, anim='rise', delay=.3), T(262, y + 76, 200, 80, '절차대로<br>지휘하다', 25, SUB, 800, step=3, anim='fade', delay=.4), T(520, y + 60, 70, 90, '!', 78, OR, 800, 'center', lh=1.1, step=3, anim='pop', delay=.9),
+els += [iso('fig-cmdr-point-l.webp', 132, y + 54, 106, 109.3, step=3, anim='rise', delay=.3), T(262, y + 76, 200, 80, '절차대로<br>지휘한다', 25, SUB, 800, step=3, anim='fade', delay=.4), T(520, y + 60, 70, 90, '!', 78, OR, 800, 'center', lh=1.1, step=3, anim='pop', delay=.9),
         img('s-evcard-a.webp', 646, y + 2, 188, 161.7, step=3, anim='fade', delay=1.1)]      # 차 · 불길 · 연기를 한 장으로(cut/r41_evcard.py)
 TAGS = [ftag(66, 18, '추첨된 가상 재난환경', '#3A4A63', w=310, step=1, delay=2.4), ftag(69.7, 72.5, '무전으로 말한다', w=250, step=2, delay=.3), ftag(65.2, 42, '돌발 위기 상황', OR, w=240, side='l', step=3, delay=.3)]
 for t in TAGS: els += t
@@ -2303,7 +2305,9 @@ TEAL = {'media/firstin-g-deploy-nw-h-c9h.jpg': 'media/firstin-g-deploy-nw-h-c9k.
         'media/firstin-g-handover2-n-i-c13h.jpg': 'media/firstin-g-handover2-n-i-c13t.jpg',
         'media/firstin-g-handover2-n-i-c14h.jpg': 'media/firstin-g-handover2-n-i-c14t.jpg',
         'media/firstin-g-handover2-i-c9h.jpg': 'media/firstin-g-handover2-i-c9t.jpg',
-        'media/firstin-s-lit-hand-v.webp': 'media/firstin-s-lit-hand-w.webp'}
+        'media/firstin-s-lit-hand-v.webp': 'media/firstin-s-lit-hand-w.webp',
+        # 39쪽 상황실 · 43쪽 복식사다리 작은 그림의 흰 바탕을 밤 배경색으로 (2026-12-28, cut/r58_exscene.py)
+        'media/firstin-g-control3.jpg': 'media/firstin-g-control3-nt.jpg', 'media/firstin-s-lens-ladder3.jpg': 'media/firstin-s-lens-ladder3-nt.jpg'}
 for _q in deck['slides']:
     for z in _q['els']:
         z.update({q: TEAL[z[q]] for q in ('src', 'poster') if z.get(q) in TEAL})
