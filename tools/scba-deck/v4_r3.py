@@ -362,7 +362,48 @@ def p11(s):
     E['pk48'].update(html=f'교재 예시 약 <span style="color:{HEAD};font-weight:800">55 bar</span>')
     note(s, 11, '네 덩어리의 색 점을 숫자 네 칸(4 · 3 · 2 · 1 = 부품 열 개)으로 바꿔 클릭마다 켜지게 함 — "넷, 셋, 둘, 하나, 합쳐서 열 개"로 짚어 주면 좋음. 이름표 → 선 → 점 순서로 부품을 차례로 짚음. 면체 계통 선이 회색이던 것을 하늘색으로 바로잡음. 부품 사진 · 번호 · 짚는 자리 · 설명 · 55 bar · 클릭 4번 그대로')
 
-FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11}
+def p12(s):
+    # 숫자 네 칸(표) → 누운 공기용기 하나. 클릭 2 에서 공기가 270 → 55 로 줄고, 숫자는 그 둘레에 선다. 0 ~ 300 bar = x 128 ~ 1712
+    drop(s, 'r3-12*', 's12-top', 's12-v1', 's12-v2', 's12-v3', 's12-r', 's12-pb', 's12-pa', 's12-p270', 's12-pt0')
+    for e in s['els']: e.pop('ao', None)
+    E = {e['id']: e for e in s['els']}; X = lambda bar: round(128 + 5.28 * bar, 1)
+    Y, H, SH = 456, 132, '#2A2B2F'
+    cyl = [R('r3-12body', 128, Y, 1584, H, SH, shape='round', radius=30, anim='none'),
+           R('r3-12neck', 1708, Y + 40, 34, H - 80, '#5A5B60', anim='none'),
+           R('r3-12knob', 1742, Y + 22, 50, H - 44, '#77787C', shape='round', radius=8, anim='none'),
+           R('r3-12air', 128, Y, X(270) - 128, H, '#8D8E90', shape='round', radius=30, anim='wipe', dur=0.9, delay=0.2),
+           R('r3-12dr', X(55), Y, X(270) - X(55), H, SH, rot=180, step=2, anim='wipe', dur=1.3),
+           R('r3-12r1', 128, Y, 120, H, WARN, shape='round', radius=30, step=2, anim='fade', dur=0.35, delay=1.2),
+           R('r3-12r2', 168, Y, X(55) - 168, H, WARN, step=2, anim='fade', dur=0.35, delay=1.2),
+           R('r3-12t270', X(270) - 1.5, Y, 3, H, INK, anim='fade', dur=0.4, delay=0.8),
+           R('r3-12t55', X(55) - 1.5, Y - 28, 3, H + 28, WARN, step=2, anim='fade', dur=0.35, delay=1.2),
+           R('r3-12br', 128, Y + H + 14, X(55) - 128, 4, WARN, step=3, dur=0.6)]
+    s['els'][:0] = cyl
+    E['s12-pt1'].update(x=X(55) + 14, y=Y + H + 12, step=2, anim='fade', dur=0.4, delay=1.3, rk=26)
+    E['s12-pt2'].update(x=X(270) - 420, y=Y + H + 12, anim='fade', dur=0.4, delay=0.8, rk=6); E['s12-pt3'].update(x=1562, w=150, y=Y + H + 12, anim='fade', dur=0.4, delay=0.8, rk=7)
+    for e in ('s12-pt2', 's12-pt3'): E[e].pop('step', None)
+    pos = [(1000, 222, 150, '30', '분 이상'), (128, 222, 150, '55', 'bar 이하'), (128, 652, 218, '200', 'L 이상'), (1000, 652, 150, '90', 'dB 이상')]
+    for k, (x, y, dx, n, u) in enumerate(pos):
+        st = k + 1; t = 1.2 if k == 1 else 0
+        E[f's12-l{k}'].update(x=x, y=y, w=420, fs=30, color=INK, weight=700, step=st, anim='rise', dur=0.5, delay=t, rk=10 * st)
+        E[f's12-n{k}'].update(x=x, y=y + 34, w=dx + 20, h=170, fs=170, step=st, anim='rise', dur=0.5, delay=round(t + 0.1, 2), rk=10 * st + 1)
+        E[f's12-u{k}'].update(x=x + dx, y=y + 44, w=240, h=46, fs=32, color=HEAD, weight=800, step=st, anim='rise', dur=0.5, delay=round(t + 0.3, 2), rk=10 * st + 2)
+        E[f's12-d{k}'].update(x=x + dx, y=y + 90, w=370, h=76, fs=26, color='#D6D2C9', step=st, anim='rise', dur=0.5, delay=round(t + 0.4, 2), rk=10 * st + 3)
+    add = []
+    for i in range(4):                                         # 15분 한 칸 — 30분은 두 칸, 45 · 60분은 이어 붙는 칸
+        x = 1520 + i * 69; on = i < 2
+        add.append(R(f'r3-12q{i}', x, 278, 64, 64, INK if on else 'rgba(0,0,0,0)', step=1, anim='pop', dur=0.4, delay=round(0.4 + 0.12 * i, 2), **({} if on else {'stroke': '#77787C', 'sw': 2})))
+        if i: add.append(T(f'r3-12qt{i}', x - 20, 350, 84, 36, str(15 * (i + 1)), 24, HEAD if on else SUB, 700 if on else 500, align='right', step=1, anim='fade', dur=0.4, delay=round(0.5 + 0.12 * i, 2), rd=0))
+    for i, h in enumerate([26, 54, 88, 120, 74, 108, 120, 64, 96, 50, 72, 30]):   # 경보음 — 소리 모양 그림(측정값 아님)
+        add.append(R(f'r3-12w{i}', 1520 + i * 23.8, 765 - h / 2, 10, h, WARN, step=4, anim='pop', dur=0.4, delay=round(0.35 + 0.04 * i, 2)))
+    add += [R('r3-12kb', 128, 896, 1664, 88, '#212225', step=4, anim='fade', dur=0.4, delay=0.9),
+            R('r3-12ke', 128, 896, 4, 88, AMB, step=4, anim='fade', dur=0.4, delay=0.9)]
+    i = s['els'].index(E['s12-jk']); s['els'][i:i] = add
+    E['s12-jk'].update(x=156, y=920, h=40, fs=26, color=AMB, weight=700, anim='fade', dur=0.4, delay=1.0, rk=50)
+    E['s12-j'].update(x=256, y=908, w=1500, h=64, fs=38, color=HEAD, delay=1.1, rk=51)
+    note(s, 12, '숫자 네 칸 → 누운 공기용기 하나(0 ~ 300 bar). 클릭 1 사용시간(15분 칸 네 개 가운데 두 칸 = 30분) · 클릭 2 공기가 270 에서 55 까지 줄며 경보 구간이 빨갛게 켜짐 · 클릭 3 그 구간에 남은 200 L · 클릭 4 경보 소리(막대는 소리 모양 그림, 측정값 아님)와 결론. 문구 · 수치 · 클릭 4번 그대로')
+
+FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11, 12: p12}
 def main():
     d = json.load(open(V4, encoding='utf-8'))
     for a in sys.argv[1:]:
