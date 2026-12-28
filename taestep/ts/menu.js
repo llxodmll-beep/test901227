@@ -159,6 +159,11 @@ html nav.side .tsm-fold.here{color:#fff;box-shadow:inset 3px 0 0 #F0863A}
 /* 낮은 화면(노트북 1366×768 · 1280×800 등): 전체 메뉴 판의 줄 높이를 줄여 메뉴가 스크롤 없이 다 보이게 한다(2026-12-25 — 768 높이에서 FILE SEND · MEETING NOTE 가 아래로 숨었다) */
 @media (max-height:820px){.tsm-ls{padding:6px 10px 8px}.tsm-gt{margin:10px 10px 3px}.tsm-it{min-height:54px;padding:4px 10px}.tsm-n{width:44px;height:44px}.tsm-n img{width:48px}}
 @media (max-height:740px){.tsm-it{min-height:50px;padding:3px 10px}.tsm-n{width:42px;height:42px}.tsm-n img{width:46px}.tsm-tx small{line-height:1.3}}
+/* 묶음 접었다 펼치기 */
+.tsm-ls .tsm-gt{display:flex;align-items:center;gap:6px;width:100%;min-height:40px;box-sizing:border-box;margin:6px 0 2px;padding:0 10px 0 6px;border:0;border-radius:8px;background:none;color:#C9C9C6;font-family:inherit;font-size:14px;font-weight:700;letter-spacing:.02em;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}.tsm-ls .tsm-gt:hover{background:rgba(221,221,219,.09);color:#fff}.tsm-ls .tsm-gt:active{background:rgba(221,221,219,.22)}.tsm-ls .tsm-gt:focus-visible{outline:2px solid #E2E2E0;outline-offset:-2px}
+.tsm-gt svg{width:16px;height:16px;flex:none;fill:none;stroke:#A9A9A5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .16s}.tsm-gt[aria-expanded="true"] svg{rotate:90deg}.tsm-gt small{margin-left:auto;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:#A9A9A5}.tsm-gt small:empty{display:none}
+.tsm-ls .tsm-gt[aria-expanded="false"]{background:rgba(255,255,255,.05)}.tsm-ls .tsm-gt.here{color:#fff;box-shadow:inset 3px 0 0 #F0863A}.tsm-ls .tsm-gt.solo{cursor:default;background:none;padding-left:10px}.tsm-gt.solo svg{display:none}.tsm-grp.shut .tsm-it{display:none!important}
+@media (pointer:coarse){.tsm-ls .tsm-gt:not(.solo){min-height:44px}}@media (max-height:820px) and (pointer:fine){.tsm-ls .tsm-gt{min-height:34px;margin:4px 0 1px}.tsm-ls .tsm-it{min-height:52px;padding-top:3px;padding-bottom:3px}}@media (prefers-reduced-motion:reduce){.tsm-gt svg{transition:none}}
 /* 그래도 다 안 들어가는 화면(휴대전화 가로 등): 아래에 더 있다는 것을 아래 줄에 알린다 */
 .tsm-ls.more+.tsm-ft{display:block;border-top-color:rgba(221,221,219,.34)}.tsm-ls.more+.tsm-ft::before{content:'↓ 아래에 메뉴가 더 있습니다 · ';color:#F8F8F6;font-weight:700}
 @media (pointer:coarse){.tsm-ls.more+.tsm-ft{font-size:0}.tsm-ls.more+.tsm-ft::before{content:'↓ 아래에 메뉴가 더 있습니다';font-size:12.5px}}`; document.head.appendChild(st5);
@@ -168,12 +173,18 @@ html nav.side .tsm-fold.here{color:#fff;box-shadow:inset 3px 0 0 #F0863A}
   /* 전체 메뉴(왼쪽에서 나오는 판) — 묶음 제목 · 숫자 · 정식 이름 · 하는 일 · 지금 있는 곳 */
   const side = document.createElement('div'); side.className = 'tsm-side'; side.id = 'tsmSide'; side.hidden = true;
   side.innerHTML = '<button type="button" class="tsm-dim" tabindex="-1" aria-label="메뉴 닫기"></button><div class="tsm-pan" role="dialog" aria-modal="true" aria-label="TAESTEP 전체 메뉴"><div class="tsm-hd"><b>TAESTEP</b><button type="button" class="tsm-x" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="tsm-ls">'
-    + groups.map(([g, l]) => `<div class="tsm-grp"${l.every(x => x[3]) ? ' data-adm' : ''}>${g ? `<p class="tsm-gt">${g}</p>` : ''}`
+    + groups.map(([g, l]) => `<div class="tsm-grp"${l.every(x => x[3]) ? ' data-adm' : ''}>${g ? `<button type="button" class="tsm-gt" data-g="${g}" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span>${g}</span><small></small></button>` : ''}`
       + l.map(([k, t, h, adm, nm, ds, n]) => `<a class="tsm-it${k === cur ? ' on' : ''}" href="${h}"${k === cur ? ' aria-current="page"' : ''}${adm ? ' data-adm' : ''}${n ? ` data-n="${n}"` : ''}${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}><span class="tsm-n">${mini(k, 1)}</span><span class="tsm-tx"><b>${nm}${t && !nm.includes(t) ? ` <i class="tsm-sn">${t}</i>` : ''}</b><small>${ds}</small></span>${k === cur ? '<em>지금 화면</em>' : ''}${n ? `<span class="tsm-k" aria-hidden="true">${n}</span>` : ''}</a>`).join('') + '</div>').join('')
     + '</div><p class="tsm-ft">숫자 글쇠 1~9 로 바로 갑니다 · Esc 닫기</p></div>';
   const bt = nav.querySelector('.tsm-all');
   /* 전체 메뉴 판: 목록이 판보다 길면 아래 줄에 알린다 */
   const ls = side.querySelector('.tsm-ls'), more = () => { ls.classList.toggle('more', ls.scrollHeight - ls.scrollTop - ls.clientHeight > 8); ls.classList.toggle('long', ls.scrollHeight > ls.clientHeight + 1); };
+  /* 묶음 접었다 펼치기(2026-12-28): 처음에는 지금 화면이 든 묶음만 펼친다(없으면 첫 묶음). 누른 것은 이 기기에 기억한다. 쓸 수 있는 묶음이 하나뿐이면(게스트) 접지 않는다 */
+  let gMem = {}; const GK = 'taestep:fold:menu', gts = [...side.querySelectorAll('.tsm-gt')], gRead = () => { try { return gMem = JSON.parse(localStorage.getItem(GK)) || gMem; } catch (e) { return gMem; } }, can = a => !a.hasAttribute('data-adm') || document.documentElement.classList.contains('is-admin');
+  const gDraw = () => { const m = gRead(), use = gts.filter(b => can(b.parentNode)), at = use.find(b => b.parentNode.querySelector('.tsm-it.on')) || use[0], solo = use.length < 2;
+    gts.forEach(b => { const G = b.parentNode, k = b.dataset.g, op = solo || (k in m ? !!m[k] : b === at); G.classList.toggle('shut', !op); b.classList.toggle('solo', solo); b.tabIndex = solo ? -1 : 0; b.setAttribute('aria-expanded', op); b.classList.toggle('here', !op && !!G.querySelector('.tsm-it.on')); b.querySelector('small').textContent = op ? '' : [...G.querySelectorAll('.tsm-it')].filter(can).length; }); };
+  const gSet = (b, op) => { const m = gRead(); m[b.dataset.g] = op ? 1 : 0; gMem = m; try { localStorage.setItem(GK, JSON.stringify(m)); } catch (e) { } gDraw(); more(); if (op) { const l = b.parentNode.lastElementChild.getBoundingClientRect(), v = ls.getBoundingClientRect(); if (l.bottom > v.bottom) ls.scrollTop += Math.min(l.bottom - v.bottom + 8, b.getBoundingClientRect().top - v.top); } more(); };
+  gts.forEach(b => b.addEventListener('click', () => { if (!b.classList.contains('solo')) gSet(b, b.getAttribute('aria-expanded') !== 'true'); }));
   ls.addEventListener('scroll', more, { passive: true }); addEventListener('resize', more);
   const edge = () => { const m = nav.scrollWidth - nav.clientWidth; nav.classList.toggle('more', m > 4 && nav.scrollLeft < m - 4); nav.classList.toggle('less', m > 4 && nav.scrollLeft > 4); };
   const aim = () => { const on = nav.querySelector('a.on'); if (on && nav.scrollWidth > nav.clientWidth + 4) { /* 6회차: 맨 앞 [메뉴] 단추가 떠 있는 자리를 빼고 가운데에 맞춘 뒤, 앞 칸이 단추 밑에 반쯤 걸리지 않게 칸 경계에 맞춘다 */
@@ -196,8 +207,8 @@ html nav.side .tsm-fold.here{color:#fff;box-shadow:inset 3px 0 0 #F0863A}
   let cw = null; const unwatch = () => { const w = cw; cw = null; if (w) w.destroy(); };
   const watch = () => { unwatch(); if (!window.CloseWatcher) return; try { cw = new CloseWatcher(); cw.onclose = () => { cw = null; shut(); }; } catch (e) { cw = null; } };
   const shut = back => { if (side.hidden) return; unwatch(); side.classList.remove('open'); bt.setAttribute('aria-expanded', 'false'); setTimeout(() => { if (!side.classList.contains('open')) side.hidden = true; }, 200); if (back !== false) bt.focus(); };
-  const open = () => { if (!side.isConnected) document.body.appendChild(side); side.hidden = false; side.offsetWidth; side.classList.add('open'); bt.setAttribute('aria-expanded', 'true'); const f = shown().find(a => a.classList.contains('on')) || shown()[0]; more(); /* 아래 안내 줄이 먼저 자리를 잡은 뒤에 지금 화면 칸을 보이게 한다 */ if (f) { f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest' }); } more(); watch(); };
-  const shown = () => [...side.querySelectorAll('a.tsm-it')].filter(a => a.offsetParent);
+  const open = () => { if (!side.isConnected) document.body.appendChild(side); gDraw(); side.hidden = false; side.offsetWidth; side.classList.add('open'); bt.setAttribute('aria-expanded', 'true'); const f = shown().find(a => a.classList.contains('on') || a.classList.contains('here')) || shown()[0]; more(); /* 아래 안내 줄이 먼저 자리를 잡은 뒤에 지금 화면 칸을 보이게 한다 */ if (f) { f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest' }); } more(); watch(); };
+  const shown = () => [...side.querySelectorAll('a.tsm-it, .tsm-gt:not(.solo)')].filter(a => a.offsetParent); /* 글쇠로 옮겨 다니는 것: 묶음 제목 + 펼친 메뉴 */
   bt.addEventListener('click', () => side.classList.contains('open') ? shut() : open());
   side.addEventListener('click', e => { if (e.target.closest('.tsm-dim, .tsm-x')) shut(); else { const a = e.target.closest('a.tsm-it'); if (a && (a.target || e.ctrlKey || e.metaKey || e.shiftKey)) shut(false); } });
   /* 누른 메뉴가 열릴 때까지 「여는 중」을 보인다 — 판만 닫히고 옛 화면이 남아 있으면 안 눌린 것처럼 보인다. 새 화면이 뜨면 이 화면과 함께 사라진다 */
@@ -215,7 +226,7 @@ html nav.side .tsm-fold.here{color:#fff;box-shadow:inset 3px 0 0 #F0863A}
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); l[(i + (e.key === 'ArrowDown' ? 1 : l.length - 1)) % l.length].focus(); }
     else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); l[e.key === 'Home' ? 0 : l.length - 1].focus(); } /* 맨 위 · 맨 아래 메뉴로 한 번에 */
     else if (e.key === 'Tab') { const all = [x, ...l], j = all.indexOf(document.activeElement); if (e.shiftKey ? j <= 0 : j === all.length - 1) { e.preventDefault(); all[e.shiftKey ? all.length - 1 : 0].focus(); } }
-    else if (/^[1-9]$/.test(e.key)) { const a = l.find(a => a.dataset.n === e.key); if (a) { e.preventDefault(); a.click(); } }
+    else if (/^[1-9]$/.test(e.key)) { const a = [...side.querySelectorAll('a.tsm-it')].filter(can).find(a => a.dataset.n === e.key); if (a) { e.preventDefault(); a.parentNode.classList.remove('shut'); /* 접힌 묶음의 메뉴도 바로 가고 「여는 중」이 보이게 */ a.click(); } }
   });
   /* 열린 동안 뒤 화면은 움직이지 않는다(목록이 길 때 목록만 구른다). 왼쪽으로 밀면 닫힌다 */
   side.addEventListener('wheel', e => { if (!e.ctrlKey && !(ls.contains(e.target) && ls.scrollHeight > ls.clientHeight + 1)) e.preventDefault(); }, { passive: false });
