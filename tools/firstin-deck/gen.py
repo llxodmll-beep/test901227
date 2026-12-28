@@ -1074,9 +1074,9 @@ def scene_slide(i):
 # 해설 장 그림: (그림, 가운데 x%, y%, 당기는 배율, 이름표) — 그 지표에서 눈이 가야 할 대상
 FOCUS = dict(enroute=('enroute3', 40, 58, 1.12, '21쪽 마지막 도착 화면이 그대로 이어진다'), declare=('cmd', 71, 71, 1.35, '도착 직후의 현장지휘관'),
              sizeup=('cmd', 67, 40, 1.35, '3층 화염 · 4층 구조대상자'), strategy=('entry', 76, 66, 1.4, '출입구로 진입하는 대원'),
-             priority=('entry', 65, 34, 1.5, '4층 창가의 구조대상자'), deploy=('entry', 80, 74, 1.25, '1선 펌프와 호스'),
-             assign=('entry', 76, 66, 1.45, '임무를 받은 진입조'), request=('cmd', 73, 70, 1.3, '추가 자원을 요청하는 현장지휘관'),
-             risk=('entry', 67, 40, 1.3, '연기 · 화염 — 위험 징후'), safety=('entry', 73, 62, 1.6, '출입구 = 비상탈출로'),
+             priority=('entry', 65, 34, 1.5, '4층 창가의 구조대상자'), deploy=('entry', 80, 74, 1.25, '소화전 → 중요 탱크 → 1선 펌프로 이어진 물길'),
+             assign=('entry', 76, 66, 1.45, 'D방면에서 연소확대를 막는 방수조'), request=('cmd', 73, 70, 1.3, '요청으로 도착한 사다리차와 뒤따르는 차'),
+             risk=('entry', 67, 40, 1.3, '연기 · 화염 — 위험 징후'), safety=('entry', 73, 62, 1.6, '집결 · 인원점검과 들것 인계'),
              radio=('cmd', 71, 71, 1.45, '무전하는 현장지휘관'), handover=('handover', 71.2, 78, 1.0, '대면 인수인계'), qa=('qa', 26, 50, 1.0, '평가실 — 선착대장이 있는 칸'))
 
 
@@ -1096,6 +1096,8 @@ def explain_slide(i):
         q = v / fz
         return max(0, min(100, round((c - a * q) / (1 - q) * 100, 1))) if q < 1 else 50
     pic.update(x=0, y=0, w=pw, h=ph, px=_p(fcx / 100.0, wv, ax), py=_p(fcy / 100.0, hv, ay), zoom=fz, kbAmt=.25)
+    if i['shot'] in ('deploy', 'assign', 'request', 'safety', 'radio'):      # 바로 앞 장의 그 장면(2026-12-28): 같은 그림 두 장이 되풀이되어 지표와 이어지지 않던 것. 앞 장을 바꾸면 cut/r58_exscene.mjs · .py 로 다시 뽑는다
+        pic = dict(img('g-ex-%s.jpg' % i['shot'], 0, 0, pw, ph, fit='cover', kb='zoom-in', anim='fade'), kbAmt=.12, kbSpeed=.55)
     els = [S(0, 0, 1920, 1080, '#0B1121', shape='rect', radius=0, anim='none'), pic,
            shade('right', 420, 0, 584, 1080),
            shade('top', 0, 0, 1002, 300),
@@ -1291,7 +1293,7 @@ SL.append(slide('cover', [
     dict(img('s-cmdr-listen3.webp', 1181, 718, 282, 350, fit='fill', anim='fade', dur=.5, delay=.1), id='covercmdr'),      # 보고를 듣고 건물을 가리키는 지휘관(고화질 뒷모습, cut/r16_cmdr.py · r17_talk.py)
     # 들것 운반(2026-12-26 사용자 요청 · 미니어처 레퍼런스): 구급대원 2명이 오른쪽에서 걸어 들어와 선다. 환자 발이 가는 쪽(평지 이송). 띠 = cut/r7_carry.py
     dict(img('s-carry8.webp', 1368, 716, 546, 316, fit='fill', anim='path'), path='M 2231.0 874.0 L 1641.0 874.0', ease='linear', walk=True, sheet=8, walkT=.55, delay=.8, dur=4.8),
-], '[시간] 1분 · 클릭 없음\n장이 열리면 구급대원 2명이 들것으로 환자를 옮기며 오른쪽에서 걸어 들어와 멈춘다(약 6초). 구조대원 2명은 왼쪽에서 차례로 뛰어 들어온다(투입 직전).\n표지 그림(사용자가 만든 생성 그림 · 미니어처 그림체)이 천천히 다가오고, 3층 불빛 · 연기 · 경광등이 움직인다: 펌프차와 물탱크차가 화재가 난 4층 빌라 앞에 막 도착한 장면 — 오늘 교육 전체가 이 한 현장을 따라간다.\n"오늘은 실기평가표 13개 지표를, 출동하는 순간부터 지휘권을 넘겨줄 때까지 현장 순서대로 따라가 보겠습니다."\n[출처] 장면은 교육용 가상 장면이다(코드로 그린 3D 모형, 축척 아님). 차량 색 · 대원 복장은 「소방 레퍼런스」 교안 기준.', '1분', '도입', bg={'fill': '#E8EDF3', 'off': True}))
+], '[시간] 1분 · 클릭 없음\n장이 열리면 구급대원 2명이 들것으로 환자를 옮기며 오른쪽에서 걸어 들어와 멈춘다(약 6초). 구조대원 2명은 왼쪽에서 차례로 뛰어 들어온다(투입 직전).\n표지 그림(사용자가 만든 생성 그림 · 미니어처 그림체)이 천천히 다가오고, 3층 불빛 · 연기 · 경광등이 움직인다: 펌프차와 물탱크차가 화재가 난 4층 빌라 앞에 막 도착한 장면 — 오늘 교육 전체가 이 한 현장을 따라간다.\n"오늘은 실기평가표 13개 지표를, 출동하는 순간부터 지휘권을 넘겨줄 때까지 현장 순서대로 따라가 보겠습니다."\n[출처] 장면은 교육용 가상 장면이다(코드로 그린 3D 모형, 축척 아님). 차량 색 · 대원 복장은 「소방 그림 — 차량 · 복장 · 헬멧 네 방향 도감」 교안 기준.', '1분', '도입', bg={'fill': '#E8EDF3', 'off': True}))
 
 # 첫 질문
 SL.append(slide('ask', bleed('cmd', (56, 32, 884, 1016)) + head('도입', '평가관은 20분 동안 무엇을 보는가') + [
@@ -1507,7 +1509,7 @@ RM9 = _I.open(M9 + 'firstin-s-how-room-a.webp'); RW9 = 236 * RM9.width / RM9.hei
 els += [img('s-how-room-a.webp', RX9, y + 4, RW9, 236, step=2, anim='left', delay=.4), T(118, y + 124, 226, 76, '얼굴은<br>안 보인다', 28, INK, 800, lh=1.3, step=2, anim='fade', delay=.9),
         S(RX9 + RW9 * .27 - 66, y + 201, 132, 36, 'rgba(10,17,38,.92)', '평가자', 25, '#FFFFFF', radius=18, step=2, anim='pop', delay=.9), S(RX9 + RW9 * .74 - 80, y + 201, 160, 36, 'rgba(10,17,38,.92)', '평가관 3명', 25, '#FFFFFF', radius=18, step=2, anim='pop', delay=1.1)]
 y = CY[2]
-els += [iso('fig-cmdr-point-l.webp', 132, y + 54, 106, 109.3, step=3, anim='rise', delay=.3), T(262, y + 76, 200, 80, '절차대로<br>지휘하다', 25, SUB, 800, step=3, anim='fade', delay=.4), T(520, y + 60, 70, 90, '!', 78, OR, 800, 'center', lh=1.1, step=3, anim='pop', delay=.9),
+els += [iso('fig-cmdr-point-l.webp', 132, y + 54, 106, 109.3, step=3, anim='rise', delay=.3), T(262, y + 76, 200, 80, '절차대로<br>지휘한다', 25, SUB, 800, step=3, anim='fade', delay=.4), T(520, y + 60, 70, 90, '!', 78, OR, 800, 'center', lh=1.1, step=3, anim='pop', delay=.9),
         img('s-evcard-a.webp', 646, y + 2, 188, 161.7, step=3, anim='fade', delay=1.1)]      # 차 · 불길 · 연기를 한 장으로(cut/r41_evcard.py)
 TAGS = [ftag(66, 18, '추첨된 가상 재난환경', '#3A4A63', w=310, step=1, delay=2.4), ftag(69.7, 72.5, '무전으로 말한다', w=250, step=2, delay=.3), ftag(65.2, 42, '돌발 위기 상황', OR, w=240, side='l', step=3, delay=.3)]
 for t in TAGS: els += t
@@ -1727,7 +1729,7 @@ for k, (a, b) in enumerate(SCN):
     y += 146 if '<br>' in b else 106
 els.append(S(PXL + 16, 800, PWD - 32, 236, 'rgba(232,89,12,.26)', shape='round', radius=10, anim='fade'))
 els.append(T(PXL + 36, 814, PWD - 64, 210, '<b style="color:#FFB98A">보는 법</b><br>파란 헬멧 = 현장지휘관(나)<br>도로 쪽 정면 = A방면<br>차량 편성은 설명을 위한<br><b>가상 예시</b>입니다', 26, '#FFFFFF', 600, lh=1.5, ls=-0.03, anim='fade'))
-SL.append(slide('scenario', els, '[시간] 2분 · 클릭 없음\n"오늘 따라갈 현장입니다. 운영매뉴얼의 가상환경 예시 다섯 가지 가운데 빌라를 골랐습니다."\n4층 빌라의 3층에서 불이 났고 구조대상자는 2명이다 — 4층 창가 1명(도착 때 보임), 옥상 1명(도착 때는 안 보이고 위험성 평가 장면에서 드론으로 찾는다 — 2026-12-25 사용자 결정으로 시나리오에 넣음). 선착대는 펌프차 · 물탱크차 · 구급차(2026-12-27 사용자 결정 — 구급차를 후착대에서 선착대로 옮김). 임시의료소는 아직 없다(도착 뒤 장면부터 나온다).\n[주의] 차량 · 인원 편성은 모두 설명을 위한 가상 예시다. 실제 평가의 가상환경은 추첨으로 정해지며 이 장면과 다르다. 장면은 축척이 아니다.\n[출처] 가상환경 예시(빌라) — 현장지휘관 자격인증 운영매뉴얼(개정안). 차량 색 · 대원 복장 — 「소방 레퍼런스」 교안.', '2분', SEC3, bg={'fill': '#D0D0E2', 'off': True}))
+SL.append(slide('scenario', els, '[시간] 2분 · 클릭 없음\n"오늘 따라갈 현장입니다. 운영매뉴얼의 가상환경 예시 다섯 가지 가운데 빌라를 골랐습니다."\n4층 빌라의 3층에서 불이 났고 구조대상자는 2명이다 — 4층 창가 1명(도착 때 보임), 옥상 1명(도착 때는 안 보이고 위험성 평가 장면에서 드론으로 찾는다 — 2026-12-25 사용자 결정으로 시나리오에 넣음). 선착대는 펌프차 · 물탱크차 · 구급차(2026-12-27 사용자 결정 — 구급차를 후착대에서 선착대로 옮김). 임시의료소는 아직 없다(도착 뒤 장면부터 나온다).\n[주의] 차량 · 인원 편성은 모두 설명을 위한 가상 예시다. 실제 평가의 가상환경은 추첨으로 정해지며 이 장면과 다르다. 장면은 축척이 아니다.\n[출처] 가상환경 예시(빌라) — 현장지휘관 자격인증 운영매뉴얼(개정안). 차량 색 · 대원 복장 — 「소방 그림 — 차량 · 복장 · 헬멧 네 방향 도감」 교안.', '2분', SEC3, bg={'fill': '#D0D0E2', 'off': True}))
 
 def door_slide():
     """27쪽 바로 뒤(2026-12-26 사용자 요청 「들어갈때 구체적 지시 예로 도어엔트리 … 하지 않을때 폭발 · 대원부상 → RIT」): 입체로 지은 현관문 단면 영상 네 토막(cut/r30_door.py · town/door3d.py)"""
@@ -2303,7 +2305,9 @@ TEAL = {'media/firstin-g-deploy-nw-h-c9h.jpg': 'media/firstin-g-deploy-nw-h-c9k.
         'media/firstin-g-handover2-n-i-c13h.jpg': 'media/firstin-g-handover2-n-i-c13t.jpg',
         'media/firstin-g-handover2-n-i-c14h.jpg': 'media/firstin-g-handover2-n-i-c14t.jpg',
         'media/firstin-g-handover2-i-c9h.jpg': 'media/firstin-g-handover2-i-c9t.jpg',
-        'media/firstin-s-lit-hand-v.webp': 'media/firstin-s-lit-hand-w.webp'}
+        'media/firstin-s-lit-hand-v.webp': 'media/firstin-s-lit-hand-w.webp',
+        # 39쪽 상황실 · 43쪽 복식사다리 작은 그림의 흰 바탕을 밤 배경색으로 (2026-12-28, cut/r58_exscene.py)
+        'media/firstin-g-control3.jpg': 'media/firstin-g-control3-nt.jpg', 'media/firstin-s-lens-ladder3.jpg': 'media/firstin-s-lens-ladder3-nt.jpg'}
 for _q in deck['slides']:
     for z in _q['els']:
         z.update({q: TEAL[z[q]] for q in ('src', 'poster') if z.get(q) in TEAL})
