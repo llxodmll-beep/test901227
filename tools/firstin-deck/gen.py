@@ -2622,7 +2622,7 @@ for _s in deck['slides']:
 for _s in deck['slides']:
     for _e in _s['els']:
         _m = re.search(r'firstin-s-dx-(fire|size|vic)-(?:ia|jba)[.]webp', _e.get('src') or '')
-        if _m and _e['type'] == 'image' and _e['w'] >= 200: _v = _m[1] + '-b'; _e.update(src='media/firstin-v-dx-%s.jpg' % _v, vsrc='media/firstin-v-dx-%s.mp4' % _v, fit='cover', **({'py': 100} if _m[1] == 'fire' and _e['w'] / _e['h'] > 1.55 else {}))      # fire-b = 2026-12-29 town/winfire3d.py, vic-b · size-b = 얼굴 겹침 없는 반복(town/vicloop.py). 넓은 칸은 창턱이 보이게 아래쪽을 보인다
+        if _m and _e['type'] == 'image' and _e['w'] >= 200: _v = _m[1] + ("-c" if _m[1] == "size" else "-b"); _e.update(src='media/firstin-v-dx-%s.jpg' % _v, vsrc='media/firstin-v-dx-%s.mp4' % _v, fit='cover', **({'py': 100} if _m[1] == 'fire' and _e['w'] / _e['h'] > 1.55 else {}))      # fire-b = 2026-12-29 town/winfire3d.py, vic-b · size-b = 얼굴 겹침 없는 반복(town/vicloop.py). 넓은 칸은 창턱이 보이게 아래쪽을 보인다
 # 오른쪽 판 그림에서 사람이 잘리던 두 칸은 보이는 자리를 옮긴다(2026-12-28 37쪽 지적 뒤 같은 문제를 찾아 고침): 39쪽 상황실 요원 머리, 33쪽 구조대상자
 for _s in deck['slides']:
     for _e in _s['els']:
