@@ -79,8 +79,10 @@ html nav.tabs button{border-bottom:0;border-radius:8px;padding:0 13px;transition
 html nav.tabs button:hover{background:rgba(221,221,219,.09)}
 html nav.tabs button[aria-selected="true"],html nav.tabs button[aria-selected="true"]:hover{background:#F8F8F6;color:#121314;font-weight:700}
 html nav.tabs button[aria-selected="true"] .cnt{color:#A8500F}
-html nav.tabs button[data-tab="people"],html nav.tabs button[data-tab="plan"]{margin-left:13px;position:relative}
-html nav.tabs button[data-tab="people"]::before,html nav.tabs button[data-tab="plan"]::before{content:'';position:absolute;left:-9px;top:50%;width:1px;height:16px;margin-top:-8px;background:rgba(221,221,219,.24)}
+html nav.tabs .tsm-fold{margin-left:13px;position:relative;display:flex;align-items:center;gap:5px;font-family:inherit;font-size:14px;font-weight:700;color:#C9C9C6}html nav.tabs .tsm-fold.none{display:none}html nav.tabs [data-folded]{display:none}
+html nav.tabs .tsm-fold small{margin-left:3px}html nav.tabs .tsm-fold.here{color:#fff;box-shadow:inset 0 -3px 0 #F0863A}html nav.tabs .tsm-fold:focus-visible{outline:2px solid #E2E2E0;outline-offset:-2px}
+@media (max-width:860px){html nav.tabs .tsm-fold{margin-left:4px;background:rgba(255,255,255,.06)}html nav.tabs .tsm-fold.first{display:none}}
+@media (min-width:861px){html nav.tabs .tsm-fold::before{content:'';position:absolute;left:-9px;top:50%;width:1px;height:16px;margin-top:-8px;background:rgba(221,221,219,.24)}}
 @media (max-width:900px){html nav.side a[data-go]::before,html nav.side a[href]::before{display:none}}
 @media (max-width:860px){html body.home .hm-nav .hm-row>svg:first-child{padding:0;border:0;background:none!important;color:inherit}}`;
   /* 팝업 창(비밀번호 창 · 각 화면의 창) 공통 꾸밈 — 바탕 흐림 없음 · 모서리 8px · 칸 이름 = 묶음 제목 글꼴 · 주 단추 = 흰 바탕. app.css 끝에도 같은 것이 있다(편집 · 발표 화면용) */
@@ -236,22 +238,22 @@ html nav.side .tsm-fold.here{color:#fff;box-shadow:inset 3px 0 0 #F0863A}
   /* 드론 · 문서 왼쪽 메뉴의 묶음을 접고 펼친다(2026-12-28 사용자 요청, 교안 목록의 참고 자료 · 업무 보관과 같은 모양).
      화면이 메뉴를 다시 그릴 때마다 묶음 제목을 단추로 바꾼다. 처음에는 첫 묶음만 펼치고 나머지는 접는다. 지금 화면이 든 묶음은 저절로 펼친다. 이 기기에 기억.
      접힌 묶음의 확인할 일(빨간 숫자)은 제목 옆에 합쳐 보여 준다. 가로 한 줄(휴대전화)에서는 첫 묶음을 늘 펼친다 */
-  const fold = nv => { const KEY = 'taestep:fold:' + cur, get = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }, set = m => { try { localStorage.setItem(KEY, JSON.stringify(m)); } catch (e) { } }; let last = null;
-    const paint = () => { const gs = [...nv.querySelectorAll(':scope > .grp')]; if (!gs.length) return; const row = getComputedStyle(nv).flexDirection === 'row', m = get();
+  const fold = nv => { const KEY = 'taestep:fold:' + cur, get = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }, set = m => { try { localStorage.setItem(KEY, JSON.stringify(m)); } catch (e) { } }; let last = null; const tabs = nv.matches('.tabs'), oneRow = () => tabs ? innerWidth <= 860 : getComputedStyle(nv).flexDirection === 'row'; /* 센터의 위쪽 탭 줄은 넓은 화면에서도 가로라, 폭으로 가른다 */
+    const paint = () => { const gs = [...nv.querySelectorAll(':scope > .grp')]; if (!gs.length) return; const row = oneRow(), m = get();
       const parts = gs.map(g => { const l = []; for (let e = g.nextElementSibling; e && !e.classList.contains('grp'); e = e.nextElementSibling) l.push(e); return l; });
-      const at = nv.querySelector('a[aria-current="page"]'), key = at ? at.dataset.go || at.dataset.oid || at.getAttribute('href') || at.textContent : ''; const gi = parts.findIndex(l => l.includes(at));
+      const at = nv.querySelector('a[aria-current="page"],[aria-selected="true"]'), key = at ? at.dataset.tab || at.dataset.go || at.dataset.oid || at.getAttribute('href') || at.textContent : ''; const gi = parts.findIndex(l => l.includes(at));
       if (key !== last) { last = key; if (gi > 0 || (gi === 0 && m[gs[0].dataset.k || gs[0].textContent] === 0)) { m[gs[gi].dataset.k || gs[gi].textContent] = 1; set(m); } }
       gs.forEach((g, i) => { let b = g; if (g.tagName !== 'BUTTON') { b = document.createElement('button'); b.type = 'button'; b.className = 'grp tsm-fold'; b.dataset.k = g.textContent; b.innerHTML = '<span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><small></small>'; b.firstChild.textContent = g.textContent; g.replaceWith(b); }
         const k = b.dataset.k, op = (row && !i) || (k in m ? !!m[k] : !i), l = parts[i]; l.forEach(e => e.toggleAttribute('data-folded', !op)); b.setAttribute('aria-expanded', op); b.classList.toggle('first', !i); b.classList.toggle('here', !op && l.includes(at));
-        const bad = op ? 0 : l.reduce((n, e) => { const x = e.querySelector && e.querySelector('.n.alert'); return n + (x ? parseInt(x.textContent, 10) || 0 : 0); }, 0), box = l.filter(e => e.dataset.box), c = b.lastChild; c.className = bad ? 'bad' : ''; c.textContent = bad || (box.length ? box.reduce((n, e) => n + (parseInt((e.querySelector('.n') || {}).textContent, 10) || 0), 0) : ''); if (bad) c.title = '확인할 일 ' + bad + '건'; else c.removeAttribute('title');
+        const bad = op ? 0 : l.reduce((n, e) => { const x = e.querySelector && e.querySelector('.n.alert,.cnt'); return n + (x ? parseInt(x.textContent, 10) || 0 : 0); }, 0), box = l.filter(e => e.dataset.box), c = b.lastChild; c.className = bad ? 'bad' : ''; c.textContent = bad || (box.length ? box.reduce((n, e) => n + (parseInt((e.querySelector('.n') || {}).textContent, 10) || 0), 0) : ''); if (bad) c.title = (tabs ? '확인 필요 ' : '확인할 일 ') + bad + '건'; else c.removeAttribute('title');
         b.classList.toggle('none', row && !l.some(e => { const f = e.hasAttribute('data-folded'); e.removeAttribute('data-folded'); const v = e.offsetWidth; e.toggleAttribute('data-folded', f); return v; })); }); };
     nv.addEventListener('click', e => { const b = e.target.closest('.tsm-fold'); if (!b) return; e.stopPropagation(); const m = get(); m[b.dataset.k] = b.getAttribute('aria-expanded') === 'true' ? 0 : 1; set(m); paint(); dispatchEvent(new Event('resize'));
       /* 가로 한 줄에서 펼치면 안의 메뉴가 화면 밖에 있으므로 제목을 앞으로 당긴다 */
       if (m[b.dataset.k] && getComputedStyle(nv).flexDirection === 'row') nv.scrollLeft += b.getBoundingClientRect().left - nv.getBoundingClientRect().left - 44; else b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
     /* 문서 카드 · 파일을 끄는 동안에는 접힌 문서함도 펼쳐 놓을 자리를 보여 준다 */
     const drag = v => nv.classList.toggle('tsm-drag', v); document.addEventListener('dragstart', () => drag(true)); document.addEventListener('dragenter', () => drag(true)); ['dragend', 'drop'].forEach(t => document.addEventListener(t, () => drag(false), true)); document.addEventListener('dragleave', e => { if (!e.relatedTarget) drag(false); });
-    let was = ''; addEventListener('resize', () => { const f = getComputedStyle(nv).flexDirection; if (f !== was) { was = f; paint(); } });
+    let was = ''; addEventListener('resize', () => { const f = String(oneRow()); if (f !== was) { was = f; paint(); } });
     new MutationObserver(paint).observe(nv, { childList: true }); paint(); };
-  let laned = 0; const go = () => { put(); dress(); if (!laned) { laned = 1; lane(); const nv = document.querySelector('nav.side'); if (nv) fold(nv); } }; window.TSMenuPut = go; /* access.js 의 gate 가 먼저 부를 수 있다(두 번 불러도 같다) */
+  let laned = 0; const go = () => { put(); dress(); if (!laned) { laned = 1; lane(); const nv = document.querySelector('nav.side, nav.tabs'); if (nv) fold(nv); } }; window.TSMenuPut = go; /* access.js 의 gate 가 먼저 부를 수 있다(두 번 불러도 같다) */
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', go); else go();
 })();

@@ -58,11 +58,17 @@ h1{margin:0;font-size:34px;line-height:1.25;letter-spacing:-.01em}
 @media (max-width:599px){header.top{padding-top:8px;padding-bottom:8px;gap:8px}header.top .sp{display:none}header.top .btn{flex:1 1 calc(50% - 4px);min-height:40px;padding:0 10px;font-size:14px}}
 @media (prefers-reduced-motion:no-preference){.card{transition:border-color .15s}.card:hover{border-color:rgba(222,222,220,.55)}}
 /* 분류 줄 · 구역 제목 정리(2026-12-25) — 전체 메뉴 판과 같은 형식: 묶음 제목 · 고른 칸 = 흰 바탕 · 둥근 숫자 */
-.chips{align-items:center}.chips:not(:empty)::before{content:'분류';margin-right:4px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#9A9A9A}
+.chips{align-items:center}
+/* 접고 펼치기(2026-12-28 사용자 요청) — 분류 줄과 구역 제목을 누르면 접힌다. 처음에는 모두 펼침, 기기마다 기억. 찾는 중이거나 분류를 골랐을 때는 구역을 접지 않는다 */
+.fd{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin-left:-8px;padding:0 10px 0 8px;border:0;border-radius:8px;background:none;color:#C9C9C6;font-size:14px;font-weight:700;cursor:pointer}
+.fd:hover{background:rgba(221,221,219,.09);color:#fff}.fd:focus-visible{outline:2px solid var(--sky);outline-offset:-2px}
+.fd svg{width:16px;height:16px;flex:none;fill:none;stroke:#A9A9A5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .16s}.fd[aria-expanded=true] svg{rotate:90deg}
+.sec .fd{font-size:inherit;color:inherit;gap:10px}@media (pointer:coarse){.fd{min-height:44px}}@media (prefers-reduced-motion:reduce){.fd svg{transition:none}}
 .chip{border-radius:8px;padding:0 14px;transition:background .15s,color .15s,border-color .15s}
 .chip:hover{border-color:var(--line);background:rgba(221,221,219,.09);color:#fff}
 .chip[aria-pressed=true],.chip[aria-pressed=true]:hover{background:#F8F8F6;border-color:#F8F8F6;color:#121314;font-weight:700}
 .chip .n{font-variant-numeric:tabular-nums}
+@media (max-width:560px){.chips{gap:6px}.chips .fd{gap:3px;padding:0 4px 0 8px}.chip{padding:0 9px}.chip .n{margin-left:4px}}
 .sec{align-items:center}.sec .n{display:grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:999px;border:1px solid rgba(221,221,219,.34);font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;color:#C2C2C2}
 </style>
 <script src="ts/access.js"></script>
@@ -92,6 +98,9 @@ h1{margin:0;font-size:34px;line-height:1.25;letter-spacing:-.01em}
   const size = n => !n ? '' : n < 1024 ? n + ' B' : n < 1048576 ? Math.round(n / 1024) + ' KB' : (n / 1048576).toFixed(1) + ' MB';
   const safeUrl = u => { try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch (e) { return ''; } };
   let data = null, sec = '', q = '';
+  const FK = 'taestep:fold:library'; let fold = {}; try { fold = JSON.parse(localStorage.getItem(FK)) || {}; } catch (e) { }
+  const isOpen = k => fold[k] !== 0, CH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  const flip = e => { const b = e.target.closest('.fd'); if (!b) return false; const k = b.dataset.k; fold[k] = isOpen(k) ? 0 : 1; try { localStorage.setItem(FK, JSON.stringify(fold)); } catch (_) { } render(); const n = [...document.querySelectorAll('.fd')].find(x => x.dataset.k === k); if (n) n.focus(); return true; };
 
   const show = h => { $('out').innerHTML = h; };
   const skeleton = () => show('<div class="grid" aria-busy="true">' + '<div class="sk"></div>'.repeat(3) + '</div>');
@@ -113,14 +122,16 @@ h1{margin:0;font-size:34px;line-height:1.25;letter-spacing:-.01em}
     const all = data.items || [], secs = data.sections || [];
     const hit = it => (!sec || it.section === sec) && (!q || (it.title + ' ' + (it.desc || '')).toLowerCase().includes(q));
     const cnt = s => all.filter(it => !s || it.section === s).length;
-    $('chips').innerHTML = all.length ? [''].concat(secs).map(s => `<button type="button" class="chip" data-s="${esc(s)}" aria-pressed="${s === sec}">${s ? esc(s) : '전체'}<span class="n">${cnt(s)}</span></button>`).join('') : '';
+    $('chips').innerHTML = all.length ? `<button type="button" class="fd" data-k="분류" aria-expanded="${isOpen('분류')}"><span>분류</span>${CH}</button>` + (isOpen('분류') ? [''].concat(secs) : [sec]).map(s => `<button type="button" class="chip" data-s="${esc(s)}" aria-pressed="${s === sec}">${s ? esc(s) : '전체'}<span class="n">${cnt(s)}</span></button>`).join('') : '';
     if (!all.length) { show('<div class="state"><b>아직 올라온 자료가 없습니다</b><span>자료가 올라오면 이곳에 나타납니다. 나중에 다시 열어 주세요.</span></div>'); return; }
     const list = all.filter(hit);
     if (!list.length) { show(`<div class="state"><b>찾는 자료가 없습니다</b><span>${q ? '다른 낱말로 찾아보거나, ' : ''}분류를 &quot;전체&quot;로 바꿔 보세요.</span><button class="btn" id="clr" type="button">조건 지우기</button></div>`); $('clr').onclick = () => { sec = ''; q = ''; $('q').value = ''; render(); }; return; }
     const groups = (sec ? [sec] : secs.concat(all.some(it => !secs.includes(it.section)) ? [''] : []));
     show(groups.map(g => {
       const rows = list.filter(it => g ? it.section === g : !secs.includes(it.section));
-      return rows.length ? `<h2 class="sec">${esc(g || '기타')}<span class="n">${rows.length}</span></h2><div class="grid">${rows.map(card).join('')}</div>` : '';
+      if (!rows.length) return ''; const nm = esc(g || '기타'), n = `<span class="n">${rows.length}</span>`;
+      if (sec || q) return `<h2 class="sec">${nm}${n}</h2><div class="grid">${rows.map(card).join('')}</div>`;
+      const op = isOpen('구역:' + g); return `<h2 class="sec"><button type="button" class="fd" data-k="구역:${esc(g)}" aria-expanded="${op}"><span>${nm}</span>${n}${CH}</button></h2>${op ? `<div class="grid">${rows.map(card).join('')}</div>` : ''}`;
     }).join(''));
   }
 
@@ -138,7 +149,8 @@ h1{margin:0;font-size:34px;line-height:1.25;letter-spacing:-.01em}
     render();
   }
 
-  $('chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; sec = b.dataset.s; render(); });
+  $('out').addEventListener('click', flip);
+  $('chips').addEventListener('click', e => { if (flip(e)) return; const b = e.target.closest('.chip'); if (!b) return; sec = b.dataset.s; render(); });
   $('q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); if (data) render(); });
   $('share').onclick = async () => {
     const url = location.origin + location.pathname;
