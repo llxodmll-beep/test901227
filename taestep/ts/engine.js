@@ -399,7 +399,7 @@ const TS = (() => {
      g = 이 장의 묶음 번호(0부터), tiles = [[클릭, [요소 id …]], …] → 지금 클릭의 요소는 .wg-cur(빛남), 지난 것은 .wg-past(한발 물러남) */
   WG.rail = {
     html(e) { const G = Array.isArray(e.groups) ? e.groups : []; const g = +e.g || 0; let k = 0;
-      return `<div class="wl">${G.map((x, i) => { const st = i < g ? 'past' : i === g ? 'cur' : 'next'; const dots = Array.from({ length: +x[1] || 0 }, (_, j) => { k++; return `<i class="wl-d" data-j="${j + 1}">${k}</i>`; }).join('<s></s>'); return `<div class="wl-g ${st}"><b>${E(x[0])}</b><span class="wl-ds">${dots}</span></div>`; }).join('<em class="wl-ar">›</em>')}</div>`; },
+      return `<div class="wl${e.look === 'flat' ? ' wl-flat' : ''}">${G.map((x, i) => { const st = i < g ? 'past' : i === g ? 'cur' : 'next'; const dots = Array.from({ length: +x[1] || 0 }, (_, j) => { k++; return `<i class="wl-d" data-j="${j + 1}">${k}</i>`; }).join('<s></s>'); return `<div class="wl-g ${st}"><b>${E(x[0])}</b><span class="wl-ds">${dots}</span></div>`; }).join('<em class="wl-ar">›</em>')}</div>`; },
     sync(n, c, step, on) { const g = n.querySelectorAll('.wl-g')[+c.g || 0]; if (g) g.querySelectorAll('.wl-d').forEach(d => { const j = +d.dataset.j; d.classList.toggle('lit', j <= step); d.classList.toggle('now', j === step); });
       const sl = n.closest('.ts-slide'); if (!sl) return; (Array.isArray(c.tiles) ? c.tiles : []).forEach(t => (t[1] || []).forEach(id => { const x = sl.querySelector(`.ts-el[data-el="${id}"]`); if (!x) return; x.classList.toggle('wg-cur', step === +t[0]); x.classList.toggle('wg-past', step > +t[0]); })); }
   };

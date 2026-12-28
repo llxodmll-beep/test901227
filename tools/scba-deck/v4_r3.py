@@ -574,7 +574,42 @@ def p21(s):
     for k, i in enumerate(('pr-At', 'pr-As', 'pr-Ap', 'pr-Bt', 'pr-Bs', 'pr-Bp', 'pr-r1', 'pr-r2', 'pr-sw', 's0491', 'r3-21w0', 'r3-21s0', 'r3-21w1', 'r3-21s1', 'r3-21w2', 'r3-21s2'), 1): el(s, i)['rk'] = k
     note(s, 21, '순번이 바뀌는 장면(pairrelay)은 색 · 움직임 그대로 · 오가는 말을 화살표 위에 얹고 확인자 → 착용자 → 확인자 방향대로 그어지게 · 아래 세 칸과 복창 예시(대화 세 칸, 차례로 나옴)에 역할 색(착용자 주황 · 확인자 파랑). 문구 · 클릭 5번 그대로(예시 사이 화살표 → 는 순서대로 나오는 칸으로 대신)')
 
-FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11, 12: p12, 13: p13, 14: p14, 15: p15, 16: p16, 17: p17, 18: p18, 19: p19, 20: p20, 21: p21}
+def rail(s):
+    # 길잡이: 알약 · 빛 없이 글자와 숫자만(engine look:"flat"). 22~24장 공통
+    el(s, 'wgrail').update(look='flat', y=200, h=60)
+
+def p22(s):
+    # 네 칸 표 → 왼쪽 네 줄(큰 번호) + 오른쪽 사진이 클릭마다 그 단계의 실제 사진으로 바뀜
+    drop(s, 'r3-22*', 'card1t*'); rail(s)
+    for e in s['els']: e.pop('ao', None)
+    X, W, Y, H, G = 128, 900, 296, 140, 12; back = []; tiles = []
+    for k in range(4):
+        y = Y + k * (H + G); st = k + 1
+        back += [R(f'r3-22b{k}', X, y, W, H, '#212225', step=st, anim='wipe', dur=0.45, delay=0), R(f'r3-22e{k}', X, y, 4, H, AMB, step=st, anim='fade', dur=0.35, delay=0)]
+        el(s, f'card1n{k}').update(x=X + 36, y=y + 24, w=90, h=96, fs=100, lh=0.98, weight=400, font=NUM, color=AMB, anim='rise', dur=0.45, delay=0.15)
+        el(s, f'card1h{k}').update(x=X + 140, y=y + 18, w=740, h=56, fs=42, lh=1.3, color=HEAD, anim='rise', dur=0.45, delay=0.22)
+        el(s, f'card1s{k}').update(x=X + 140, y=y + 76, w=744, h=46, fs=31, lh=1.4, color='#D6D2C9', anim='rise', dur=0.45, delay=0.3)
+        tiles.append([st, [f'r3-22e{k}', f'card1n{k}', f'card1h{k}', f'card1s{k}']])
+    el(s, 'card1s3')['html'] = '턱부터 밀착 → 설명서에 따라 얼굴과 면체의 밀착 확인'
+    el(s, 'wgrail')['tiles'] = tiles
+    # 오른쪽 사진: 처음에는 다 쓴 모습, 클릭마다 그 단계
+    PX, PW, PH = 1060, 732, 544
+    b = el(s, 's0508'); b.pop('kb', None); b.update(x=PX, y=Y, w=PW, h=PH, py=8, fit='cover', rd=0)
+    cap = el(s, 's0509'); s['els'].remove(cap); cap.update(x=PX + 24, y=Y + PH + 7, w=PW - 48, h=40, fs=26, lh=1.45, color=SUB, anim='fade')
+    pics = []
+    for k, (src, py, alt) in enumerate((('check', 60, '무릎을 꿇은 대원이 바닥에 놓인 공기호흡기의 용기를 잡고 살펴본다.'), ('harness', 12, '대원이 공기호흡기 등지게를 메고 몸을 숙여 양손으로 끈을 당긴다.'),
+                                        ('hose', 50, '면체에서 나온 호스가 등지게 어깨끈 쪽 연결부에 끼워져 있는 장비 사진.'), ('mask', 8, '무릎을 꿇은 대원이 면체를 두 손으로 잡아 얼굴에 맞춘다.'))):
+        pics.append(dict(id=f'r3-22p{k}', type='image', src=f'media/scba-p-{src}.jpg', x=PX, y=Y, w=PW, h=PH, fit='cover', px=50, py=py, mask='none', color=None, alt=alt, step=k + 1, anim='wipe', dur=0.6, delay=0.1, rd=0))
+    z = PW / 860
+    pics.insert(3, dict(id='r3-22ring', type='shape', shape='ellipse', x=round(PX + 755 * z - 62), y=round(Y + 265 * z - 62), w=124, h=124, fill='transparent', stroke=AMB, sw=5, html='', fs=24, color=INK, step=3, anim='zoom', dur=0.45, delay=0.75))
+    # 사진 출처 줄: 3번만 교재 사진
+    strip = [R('r3-22c', PX, Y + PH, PW, 52, '#212225', anim='none'), cap]
+    swap = [R('r3-22c3', PX, Y + PH, PW, 52, '#212225', step=3, anim='fade', dur=0.3, delay=0.1), T('r3-22c3t', PX + 24, Y + PH + 7, PW - 48, 40, '한국소방안전원 1급 교재 장비 사진', 26, SUB, 400, lh=1.45, step=3, anim='fade', dur=0.3, delay=0.2, rd=0),
+            R('r3-22c4', PX, Y + PH, PW, 52, '#212225', step=4, anim='fade', dur=0.3, delay=0.1), T('r3-22c4t', PX + 24, Y + PH + 7, PW - 48, 40, cap['html'], 26, SUB, 400, lh=1.45, step=4, anim='fade', dur=0.3, delay=0.2, rd=0)]
+    s['els'][:0] = back; s['els'] += pics + strip + swap
+    note(s, 22, '네 칸 표를 큰 번호 네 줄로, 오른쪽 사진은 클릭마다 그 단계의 실제 사진으로 바뀜(처음 화면은 다 쓴 모습). 3번은 교육 영상에 연결 장면이 따로 없어 한국소방안전원 1급 교재 제2권 138쪽 장비 사진에서 연결부를 동그라미로 짚음 · 길잡이는 빛 · 알약 모양 없이 글자와 숫자만. 문구 · 클릭 4번 그대로')
+
+FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11, 12: p12, 13: p13, 14: p14, 15: p15, 16: p16, 17: p17, 18: p18, 19: p19, 20: p20, 21: p21, 22: p22, 23: rail, 24: rail}
 def main():
     d = json.load(open(V4, encoding='utf-8'))
     for a in sys.argv[1:]:
