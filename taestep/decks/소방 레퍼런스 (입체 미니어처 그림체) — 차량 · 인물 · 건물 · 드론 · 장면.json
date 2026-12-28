@@ -42460,7 +42460,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-s-ind-order-d.webp",
+     "src": "media/iso/t-firstin-s-ind-order-e.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -42642,7 +42642,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 현장지휘관 · 무전 = iso/i50-25-b.webp · 지휘권 이양 · 무전기 = iso/i50-hand-d.webp · 진압대원 · 검정 = firstin-s-who-crew-b.webp · 구조대원 · 적색 = firstin-s-who-resc-b.webp · 상황평가 = firstin-s-ind-assess-d.webp · 임무 지시 = firstin-s-ind-order-d.webp · 지휘권 선언 = firstin-s-ind-claim-d.webp · 이양 · 작은 칸 = firstin-s-ind-hand-f.webp\n[원본] 「실기평가표 해설」 17 · 44 · 49쪽. 마크는 media/ref-logo/fire-symbol.png 를 금속 부조로 만들어 입힌 것(firstin-deck/cut/r74_emblem.py). 뒷모습에는 넣지 않는다.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 현장지휘관 · 무전 = iso/i50-25-b.webp · 지휘권 이양 · 무전기 = iso/i50-hand-d.webp · 진압대원 · 검정 = firstin-s-who-crew-b.webp · 구조대원 · 적색 = firstin-s-who-resc-b.webp · 상황평가 = firstin-s-ind-assess-d.webp · 임무 지시 = firstin-s-ind-order-e.webp · 지휘권 선언 = firstin-s-ind-claim-d.webp · 이양 · 작은 칸 = firstin-s-ind-hand-f.webp\n[원본] 「실기평가표 해설」 17 · 44 · 49쪽. 마크는 media/ref-logo/fire-symbol.png 를 금속 부조로 만들어 입힌 것(firstin-deck/cut/r74_emblem.py). 뒷모습에는 넣지 않는다.",
    "tr": "morph"
   },
   {
@@ -47203,5 +47203,5 @@
    "tr": "morph"
   }
  ],
- "modified": "2026-12-28T09:15:05.000Z"
+ "modified": "2026-12-28T11:48:37.000Z"
 }
