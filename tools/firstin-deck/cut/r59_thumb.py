@@ -131,7 +131,7 @@ WIDE = {
 
 def sides4(out):      # 27쪽 방면 넷 — 26쪽 드론 영상에서(r68_sizeup.py 와 같은 자리, 넓은 판)
     import cv2
-    v = cv2.VideoCapture(M + 'firstin-v-orbit-g.mp4'); L = []
+    v = cv2.VideoCapture(M + 'firstin-v-orbit-h.mp4'); L = []
     for n, t, cx, cy, w in (('A', .3, 1040, 575, 900), ('B', 3.4, 960, 575, 900), ('C', 7.6, 880, 560, 940), ('D', 13.2, 960, 540, 940)):
         v.set(cv2.CAP_PROP_POS_MSEC, t * 1000); f = v.read()[1]; a = Image.fromarray(f[..., ::-1]); k = a.width / 1920; w *= k; h = w / 1.95; x = min(max(0, cx * k - w / 2), a.width - w); y = min(max(0, cy * k - h / 2), a.height - h)
         a = ImageEnhance.Color(a.crop((round(x), round(y), round(x + w), round(y + h))).resize((1100, 564), Image.LANCZOS)).enhance(1.08); a.save(out + 'firstin-s-dx-side%s-i%s.webp' % (n, V), quality=84, method=6); L.append(a)

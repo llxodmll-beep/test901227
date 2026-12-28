@@ -157,13 +157,13 @@ def draw(shot, k, T, S, img, x, y):
             D.txt(X, Y + 2, 380, '모든 출동대가 <b style="color:#FFFFFF">같은 이름</b>으로<br>위치를 말하게 한다', 34, '#D5DEEE', .4, h=104)
             D.tops([('sideA', 'A 도로 쪽'), ('sideB', 'B 왼쪽'), ('sideC', 'C 뒷면'), ('sideD', 'D 오른쪽')], y=y + 16, h=178, x=X + 396, w=W - 396, gap=10, c=[OR, '#2F7FC4', '#7A5AC2', '#0B7A75'], fs=31, d=.6, st=.35)      # 26쪽 드론 영상의 네 방면(cut/r68_sizeup.py, 6회차)
         if k == 2:
-            D.tops([('pin', '고정'), ('run', '이동'), ('go', '전진(임무병행)')], w=640, on=(0,), fs=32)
+            D.tops([('pin', '고정'), ('run', '방면지휘관용'), ('go', '전진(임무병행)')], w=640, on=(0,), fs=32)
             D.arr(X + 648, y + 128, 1.1, 40); D.box(X + 696, y + 76, 192, 104, '3~4분 안에<br>해결 안 되면', 29, d=1.2, anim='left'); D.arr(X + 896, y + 128, 1.5, 40)
             D.cell(X + 944, y + 76, 98, 104, '고정', 34, OR, 1.6)
     if shot == 'strategy':
         if k == 0:
             D.tops([('act', '공격'), ('def', '방어'), ('both', '병행')], w=650, c=[RD, BL, '#7A5AC2'], fs=33)
-            D.txt(X + 676, y + 76, 370, '가운데 하나. 모든 출동대가<br>지금의 전략을 알아야 한다', 31, '#E6ECF7', 1.0, h=104)
+            D.txt(X + 676, y + 76, 370, '모든 출동대에 알린다<br>같은 구역에선 함께 쓰지 않는다', 31, '#E6ECF7', 1.0, h=104)
         if k == 1:
             D.tops([('ball', '화세 확대'), ('crack', '붕괴 징후'), ('hot', '연소 형태 급변'), ('hyd', '급수 제약'), ('down', '대원 위험 요인')], w=884, gap=8, num=RD, fs=29)
             D.arr(X + 892, y + 128, 1.5, 44); D.cell(X + 944, y + 76, 98, 104, '방어', 35, BL, 1.65)
@@ -185,7 +185,7 @@ def draw(shot, k, T, S, img, x, y):
             D.box(X + 424, y + 14, 480, 86, '<b>1단계</b> 현장 100여 m 앞<br>명칭 · 도착 위치 보고 뒤 대기', 29, on=TL, d=1.2, anim='pop')
             D.drive('s-side-pump-a.webp', X + 640, y + 104, 148, 76, .9, 620, 2.2); D.drive('s-side-tank-a.webp', X + 312, y + 114, 156, 66, 1.5, 300, 1.6)
         if k == 2:
-            D.o.append(T(X + 330, y + 18, 712, 44, '1선 펌프 · 중요 탱크 지정, 소방용수 점령', 29, '#FFB98A', 700, 'right', ls=-0.03, anim='fade', nogrow=1, step=3))
+            D.o.append(T(X + 330, y + 18, 712, 44, '1선 펌프 · 중요탱크 지정, 소방용수 점령', 29, '#FFB98A', 700, 'right', ls=-0.03, anim='fade', nogrow=1, step=3))
             for i, (n, v, a, b) in enumerate((('40 mm', '약 300 ℓ/분', 300, 0), ('65 mm', '약 600 ℓ/분', 600, 0), ('소화전', '약 700~800 ℓ/분', 700, 800))):
                 yy = y + 70 + i * 42; D.txt(X, yy - 1, 110, n, 28, '#FFFFFF', .4 + i * .3); u = .78
                 D.bar(X + 120, yy, a * u, 34, '#3E8FD8' if i < 2 else OR, .5 + i * .3, .8, radius=4, shape='round')
@@ -198,7 +198,7 @@ def draw(shot, k, T, S, img, x, y):
             for i in range(5):
                 xx = X + i * (ww + g); D.cell(xx + 8, y + 70, 50, 50, 'RECEO'[i], 36, OR, .55 + i * .28)
                 if i < 4: D.bar(xx + ww + 3, y + 106, g - 6, 4, 'rgba(255,255,255,.6)', .6 + i * .28, .2)
-        if k == 1: D.tops([('fire', '목표'), ('face', '위치'), ('act', '수행 임무'), ('lead', '단위지휘관')], num=BL, fs=34)
+        if k == 1: D.tops([('fire', '목표'), ('face', '위치'), ('act', '수행 임무'), ('lead', '단위지휘관(지정 시)')], num=BL, fs=34)
         if k == 2: D.loop(['임무 지시', '효과가 있는가 평가', '없으면 조정'])
     if shot == 'request':
         if k == 0:
@@ -209,14 +209,16 @@ def draw(shot, k, T, S, img, x, y):
             D.box(X + 842, Y, 200, 104, '자원 도착', 34, on=OR, d=3.2, anim='pop')
         if k == 1: D.sides([('say', '선착대장'), ('ctl', '상황실'), (None, '현장에 필요한<br>유관기관')], c=BL, on=(1,), fs=36)
         if k == 2:
-            e = D.sides([(None, '필요하면'), ('say', '선착대장이<br><b style="color:#FFC9A6">건의</b>')], w=540, fs=34); D.arr(X + 550, Y + 52, e + .1, 48)
+            e = D.sides([(None, '알맞은<br>단계를 바로'), ('say', '선착대장이<br><b style="color:#FFC9A6">건의</b>')], w=540, fs=34); D.arr(X + 550, Y + 52, e + .1, 48)
             D.box(X + 612, y + 74, 430, 54, '대응단계 발령', 32, on=OR, d=e + .3, anim='left'); D.box(X + 612, y + 138, 430, 54, '통제단 가동', 32, on=OR, d=e + .55, anim='left')
     if shot == 'risk':
         if k == 0:
             D.tops([('ball', '급격한 연소 확대'), ('crack', '붕괴 징후')], w=440, fs=29); D.tops([('fall', '낙하물'), ('pole2', '전기'), ('gas2', '가스')], x=X + 464, w=W - 464, d=.8, fs=32)
             D.bar(X + 452, y + 62, 2, 132, 'rgba(255,255,255,.3)', .7, .4)
             for xx, t, c, q in ((X + 8, '내부', RD, .5), (X + 472, '외부', BL, 1.0)): D.cell(xx, y + 70, 72, 40, t, 27, c, q)
-        if k == 1: D.loop(['상황이 바뀐다', '다시 평가한다', '대원에게 알린다'], c='#3E8FD8')
+        if k == 1:      # 위험을 감수하는 기준 셋(현장지휘론 p.302, 2026-12-28)
+            for i, (a, b, c) in enumerate((('구조 가능한 구조대상자', '상당한 위험 감수', OR), ('보호할 가치가 있는 재산', '약간의 위험 감수', BL), ('생존 희박 · 가치 없는 재산', '감수하지 않는다', RD))):
+                xx = X + i * (W + 14) / 3; ww = (W - 28) / 3; d = .35 + i * .35; D.box(xx, y + 72, ww, 54, a, 28, d=d, anim='left', radius=8); D.box(xx, y + 130, ww, 60, b, 34, on=c, d=d + .2, anim='rise', radius=8)
         if k == 2:
             e = D.sides([('ev', '위험하다고<br>판단'), ('do', '진입<br>금지')], on=(1,), c=RD, w=650, fs=38)
             D.txt(X + 680, Y + 2, 362, '지휘관의 <b style="color:#FFFFFF">권한</b>이자<br><b style="color:#FFFFFF">책임</b>이다', 34, '#D5DEEE', e + .2, h=104)
@@ -242,7 +244,7 @@ def draw(shot, k, T, S, img, x, y):
             e = D.tops([('say', '호출'), ('out', '응답'), ('do', '송신'), ('out', '복창')], on=(3,), c=OR, w=780, fs=34, num=OR, gap=36, arrow=True)
             D.txt(X + 806, Y + 4, 240, '복창이 있어야<br><b style="color:#FFFFFF">전달된 것</b>이다', 33, '#D5DEEE', e + .2, h=100)
         if k == 1:
-            D.sides([('say', '불필요한 교신은<br><b style="color:#FFB0A6">막는다</b>')], w=514, fs=36); D.sides([(None, '무전 불능 시<br><b style="color:#8FC2FF">조치를 정한다</b>')], x=X + 640, w=402, d=.7, fs=36)
+            D.sides([('say', '불필요한 교신은<br><b style="color:#FFB0A6">막는다</b>')], w=514, fs=36); D.sides([(None, '무전 불능 시<br><b style="color:#8FC2FF">기관 절차대로</b>')], x=X + 640, w=402, d=.7, fs=36)
             D.bar(X + 528, y + 70, 120, 120, '#3A4C74', .7, .45, anim='left', radius=10, shape='round'); D.pic('s-radio-b.webp', X + 562, y + 78, 52, 104, .85); D.cell(X + 604, y + 146, 36, 36, '✕', 26, RD, 1.15)
         if k == 2:
             D.bar(X + 226, y + 92, 580, 10, 'rgba(255,255,255,.22)', .3, .6); D.bar(X + 226, y + 162, 580, 10, 'rgba(232,89,12,.4)', .6, .5)
