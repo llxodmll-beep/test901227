@@ -103,3 +103,13 @@
 /* 휴대전화 가로: 한 줄 안에 제목 셋 + 고른 묶음 */
 @media (max-height: 520px) and (min-width: 701px) { .jv-dk { width: min(56vw, 560px); max-width: none; gap: 2px; } .jv-dk a { flex: 1 1 0; } .jv-dk .dh { width: 58px; flex: 0 1 58px; min-width: 52px; font-size: 12px; gap: 4px; height: 50px; } .jv-dk:not(:has(a:not([hidden]))) .dh { flex: 1; } }
 @media (prefers-reduced-motion: reduce) { .jv-dk .dh:active { scale: none; } .jv-dk .dh svg, .jv-hp .hh svg { transition: none; } }
+/* 글자 위계 · 누르는 크기(2026-12-28 사용자 요청, 다른 화면의 메뉴와 같은 기준) — 단축 줄의 묶음 이름은 굵게 밝게 > 항목은 한 단계 옅게, 지금 메뉴 = 주황 막대(그대로). 구성 · 순서 · 그림은 바꾸지 않는다. 손가락 44px */
+.jv-dk .dh { width: 74px; font-size: 15px; font-weight: 800; color: #F2F2F0; } .jv-dk a { font-size: 15px; font-weight: 600; color: #C4C4C1; } .jv-dk a.on, .jv-dk a:hover { color: #fff; font-weight: 700; }
+.jv-vo { font-size: 15px !important; } .jv-op button { font-size: 16px; } .jv-ft { font-size: 14px; } .jv-ai span { font-size: 15px; }
+.jv-hp .hh { font-size: 16px; font-weight: 800; color: #F2F2F0; } .jv-hp button { font-size: 16px; } .jv-hp small { font-size: 14px; }
+@media (pointer: coarse) { .jv-vo { min-height: 44px; } }
+@media (max-width: 1099px) and (min-width: 701px) and (min-height: 521px) { .jv-dk .dh { width: 70px; } }
+@media (min-width: 1700px) and (min-height: 900px) { .jv-dk .dh { width: 88px; font-size: 17px; } .jv-dk a { font-size: 17px; } .jv-vo { font-size: 17px !important; min-height: 44px; } .jv-op button { font-size: 18px; } .jv-ft, .jv-hp small { font-size: 16px; } .jv-ai span { font-size: 17px; } .jv-hp .hh, .jv-hp button { font-size: 19px; } }
+@media (max-width: 700px) { .jv-hd b { font-size: 14px; } .jv-dk .dh { width: auto; } .jv-vo { font-size: 14px !important; } .jv-ck span, .jv-sy small, .jv-ai span { font-size: 14px; } .jv-ai span { top: -23px; } .gate.jv .gate-sw button { height: 40px; font-size: 14px; } }
+@media (max-width: 339px) { .jv-dk .dh, .jv-dk a { font-size: 13px; } .jv-hd b { font-size: 13px; } }
+@media (max-height: 520px) and (min-width: 701px) { .jv-dk .dh { width: 66px; flex-basis: 66px; font-size: 14px; } .jv-dk a { font-size: 14px; } .jv-ck span { font-size: 14px; } .jv-hd { top: 3px; } .gate.jv .gate-sw button { height: 40px; font-size: 14px; } }
