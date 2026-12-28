@@ -111,11 +111,14 @@ table.list th,table.list td{border-bottom:1px solid var(--line);padding:6px 6px;
 table.list th{color:var(--muted);font-weight:700;font-size:13px}
 table.list tr{cursor:pointer}
 table.list tr.sel td{background:var(--card2)}
+table.list tr[data-id]:hover td{background:rgba(221,221,219,.09)} table.list tr[data-id]:focus-visible{outline:2px solid #E2E2E0;outline-offset:-2px}
+@media (pointer:coarse){table.list tr[data-id] td{height:42px}}
+#pointCard{scroll-margin-top:10px} #pointCard .row:has(#bDel){flex-wrap:wrap} #pointCard .row .btn{flex:none;white-space:nowrap} #bToMap{display:none} @media (max-width:1100px){#bToMap{display:inline-block}}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%}
 .scroll{overflow:auto;max-height:340px}
 .note{font-size:13px;color:var(--muted)}
 .empty{color:var(--muted);font-size:14px;padding:6px 0}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:#1D1C1D;border:1px solid var(--line);
+.toast{width:max-content;max-width:calc(100vw - 32px);position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:#1D1C1D;border:1px solid var(--line);
   color:var(--ink);padding:10px 16px;border-radius:10px;transition:.3s;z-index:50;pointer-events:none;font-weight:600}
 .toast.on{opacity:1;transform:translateX(-50%)}
 dialog{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:18px;max-width:min(560px,92vw)}
@@ -650,8 +653,8 @@ function setPressed(seg, v){ seg.querySelectorAll('button').forEach(b => b.setAt
 function renderHint(){
   const m = ui.mode;
   const t = P.sample ? '<span class="sample">예시</span> 가상 자료입니다. 실제 실증 기록이 아닙니다. ' : '';
-  const h = m === 'pre' ? '<b>전(동글 끔)</b> 측정 지점을 도면에서 누르세요. 누른 자리에 번호가 생기고 오른쪽에서 판정을 넣습니다.'
-    : m === 'post' ? '<b>후(동글 켬)</b> 측정 지점을 도면에서 누르세요. 누른 자리에 번호가 생기고 오른쪽에서 판정을 넣습니다.'
+  const h = m === 'pre' ? '<b>전(동글 끔)</b> 측정 지점을 도면에서 누르세요. 누른 자리에 번호가 생기고 「지점」 칸에서 판정을 넣습니다.'
+    : m === 'post' ? '<b>후(동글 켬)</b> 측정 지점을 도면에서 누르세요. 누른 자리에 번호가 생기고 「지점」 칸에서 판정을 넣습니다.'
     : m === 'base' ? '<b>이륙 지점</b>을 도면에서 누르세요(★). 거리 계산의 기준이 됩니다.'
     : m === 'scale' ? (tool.pts.length ? '<b>두 번째 점</b>을 누르세요.' : '<b>축척 맞추기</b>: 길이를 아는 두 곳(벽 끝과 끝, 도면 치수선의 양 끝 등)을 차례로 누르세요.')
     : m === 'crop' ? (tool.crop && !tool.crop.drag ? '이 범위만 남길까요?<button class="btn pri sm" id="hCropOk">이 범위로 자르기</button><button class="btn sm" id="hCropNo">다시 그리기</button>' : '<b>자르기</b>: 남길 범위를 도면 위에서 끌어 그리세요(여백 · 범례 · 표제란 잘라 내기).')
@@ -709,7 +712,7 @@ function renderList(){
   const ps = P.points.filter(p => p.floor === ui.floor).sort((a, b) => a.n - b.n);
   const J = v => v === 'o' ? '○' : v === 'd' ? '△' : v === 'x' ? '×' : '·';
   $('#list').innerHTML = ps.length ? `<tr><th>번호</th><th>방식</th><th>영상</th><th>조종</th><th>벽</th><th>거리</th><th>지연</th></tr>` +
-    ps.map(p => { const d = distOf(p); return `<tr data-id="${p.id}" class="${ui.sel === p.id ? 'sel' : ''}"><td><span class="dot" style="background:${colOf(stOf(p))}"></span> ${p.n}</td><td>${p.mode === 'pre' ? '전' : '<b style="color:var(--accent)">후</b>'}</td><td>${J(p.video)}</td><td>${J(p.ctrl)}</td><td>${p.walls ?? ''}</td><td class="mono">${d == null ? '' : d.toFixed(1)}</td><td class="mono">${p.delay ?? ''}</td></tr>`; }).join('')
+    ps.map(p => { const d = distOf(p); return `<tr data-id="${p.id}" tabindex="0" aria-label="지점 ${p.n} 기록 보기" class="${ui.sel === p.id ? 'sel' : ''}"><td><span class="dot" style="background:${colOf(stOf(p))}"></span> ${p.n}</td><td>${p.mode === 'pre' ? '전' : '<b style="color:var(--accent)">후</b>'}</td><td>${J(p.video)}</td><td>${J(p.ctrl)}</td><td>${p.walls ?? ''}</td><td class="mono">${d == null ? '' : d.toFixed(1)}</td><td class="mono">${p.delay ?? ''}</td></tr>`; }).join('')
     : '<tr><td class="empty" style="text-align:left">아직 이 층에 기록이 없습니다.</td></tr>';
 }
 function renderPoint(){
@@ -728,7 +731,7 @@ function renderPoint(){
       <label>녹화 시각</label><div class="row"><input type="text" data-f="t" value="${esc(p.t)}" placeholder="13:42:10"><button class="btn sm" id="bNow">지금</button></div>
       <label>비고</label><textarea data-f="note" placeholder="LTE 신호, 특이사항">${esc(p.note)}</textarea>
     </div>
-    <div class="row" style="margin-top:10px;justify-content:space-between"><button class="btn danger sm" id="bDel">지점 지우기</button><span class="note">점을 끌어 위치를 옮길 수 있습니다</span></div>`;
+    <div class="row" style="margin-top:10px;justify-content:space-between"><button class="btn danger sm" id="bDel">지점 지우기</button><button class="btn sm" id="bToMap">도면으로</button><span class="note">점을 끌어 위치를 옮길 수 있습니다</span></div>`;
 }
 function renderAll(){
   renderTabs(); renderHint();
@@ -741,6 +744,17 @@ function renderAll(){
   renderCmp(); renderStats(); renderList(); renderPoint(); renderField();
 }
 function refreshLight(){ if (ui.view === '2d') drawOv(); else render3d(); renderCmp(); renderStats(); renderList(); }
+/* 고른 지점의 기록 칸이 화면 밖이면 데려간다(판정 단추까지 보이면 그대로 둔다) */
+function showCard(){
+  if (ui.field) return; const c = $('#pointCard'); if (c.hidden) return;
+  const r = c.getBoundingClientRect(); if (r.top >= 0 && r.top + Math.min(r.height, 150) <= innerHeight) return;
+  c.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+}
+function pickRow(tr){ ui.sel = tr.dataset.id; refreshLight(); renderPoint(); const n = $('#list tr.sel'); if (n) n.focus({ preventScroll: true }); showCard(); }
+$('#list').addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if (tr) pickRow(tr); });
+$('#list').addEventListener('keydown', e => { const tr = e.target.closest('tr[data-id]'); if (!tr) return;
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickRow(tr); }
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { const t = e.key === 'ArrowDown' ? tr.nextElementSibling : tr.previousElementSibling; if (t && t.dataset.id) { e.preventDefault(); t.focus(); } } });
 function renderPointAny(){ renderPoint(); renderField(); }
 
 /* ---------------- 도면 누르기·끌기 ---------------- */
@@ -777,8 +791,9 @@ $('#map').addEventListener('pointerdown', e => {
     const n = P.points.reduce((m, p) => Math.max(m, p.n), 0) + 1;
     pushHist(`지점 ${n} 찍기`);
     const p = { id: uid(), n, floor: ui.floor, mode: ui.mode, x: pos.x, y: pos.y, video: '', ctrl: '', walls: null, dist: null, delay: null, t: nowStr(), note: '', c: Date.now() };
-    P.points.push(p); ui.sel = p.id; save(); renderAll(); buzz(); remindBackup(); return;
+    P.points.push(p); ui.sel = p.id; save(); renderAll(); buzz(); remindBackup(); requestAnimationFrame(showCard); return;
   }
+  if (ui.field) toast('먼저 「기록」에서 전(동글 끔) 또는 후(동글 켬)를 고르세요');
   ui.sel = null; renderAll();
 });
 $('#map').addEventListener('pointermove', e => {
@@ -796,7 +811,7 @@ $('#map').addEventListener('pointerup', () => {
     if (r.x2 - r.x1 < .03 || r.y2 - r.y1 < .03) tool.crop = null;
     drawOv(); renderHint(); return;
   }
-  if (drag && drag.moved) { const q = P.points.find(x => x.id === drag.id); hist.push({ label: `지점 ${q ? q.n : ''} 옮기기`, pts: drag.snap, base: JSON.stringify(P.base) }); if (hist.length > 30) hist.shift(); save(); refreshLight(); renderPoint(); renderField(); } drag = null; });
+  if (drag && drag.moved) { const q = P.points.find(x => x.id === drag.id); hist.push({ label: `지점 ${q ? q.n : ''} 옮기기`, pts: drag.snap, base: JSON.stringify(P.base) }); if (hist.length > 30) hist.shift(); save(); refreshLight(); renderPoint(); renderField(); } else if (drag) showCard(); drag = null; });
 
 /* 3D: 끌어서 돌리기, 층 누르면 그 층 도면 */
 let rot = null;
@@ -820,6 +835,7 @@ $('#pointCard').addEventListener('click', e => {
   const p = P.points.find(q => q.id === ui.sel); if (!p) return;
   const jb = e.target.closest('.judge button');
   if (jb) { p[jb.parentElement.dataset.k] = jb.dataset.v; save(); renderPoint(); refreshLight(); return; }
+  if (e.target.id === 'bToMap') { $('#map').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); return; }
   if (e.target.id === 'bNow') { p.t = nowStr(); save(); renderPoint(); return; }
   if (e.target.id === 'bDel') { if (!confirm(`지점 ${p.n}을 지울까요?`)) return; pushHist(`지점 ${p.n} 지우기`); P.points = P.points.filter(q => q !== p); ui.sel = null; save(); renderAll(); }
 });
