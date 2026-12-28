@@ -5,7 +5,7 @@
  "title": "김태의 프로필",
  "subtitle": "현장을 정책으로, 정책을 교육으로",
  "audience": "기관장 · 심사위원 · 교육생",
- "minutes": 14,
+ "minutes": 15,
  "theme": "midnight",
  "transition": "fade",
  "stagger": 0,
@@ -106,7 +106,7 @@
      "y": 298,
      "w": 600,
      "h": 44,
-     "html": "PROFILE · 2026",
+     "html": "프로필 · 2026",
      "fs": 26,
      "color": "#FF7A1A",
      "weight": 800,
@@ -134,8 +134,7 @@
      "dur": 1.2,
      "delay": 0.55,
      "font": "serif",
-     "ls": 0.08,
-     "emph": "glow"
+     "ls": 0.08
     },
     {
      "id": "t6",
@@ -213,8 +212,7 @@
      "lh": 1.3,
      "anim": "rise",
      "dur": 0.9,
-     "delay": 1.15,
-     "emph": "glow"
+     "delay": 1.15
     },
     {
      "id": "t9",
@@ -236,12 +234,7 @@
      "fill": "rgba(6,16,30,0.78)",
      "radius": 26,
      "pad": 0,
-     "border": "1px solid rgba(255,255,255,0.25)",
-     "idle": "glow",
-     "idleC": "255,122,26",
-     "idleA": 0.45,
-     "idleP": 6,
-     "idleAt": 0
+     "border": "1px solid rgba(255,255,255,0.25)"
     },
     {
      "id": "t10",
@@ -263,12 +256,7 @@
      "fill": "rgba(6,16,30,0.78)",
      "radius": 26,
      "pad": 0,
-     "border": "1px solid rgba(255,255,255,0.25)",
-     "idle": "glow",
-     "idleC": "255,122,26",
-     "idleA": 0.45,
-     "idleP": 6,
-     "idleAt": 0.7
+     "border": "1px solid rgba(255,255,255,0.25)"
     },
     {
      "id": "t11",
@@ -290,12 +278,7 @@
      "fill": "rgba(6,16,30,0.78)",
      "radius": 26,
      "pad": 0,
-     "border": "1px solid rgba(255,255,255,0.25)",
-     "idle": "glow",
-     "idleC": "255,122,26",
-     "idleA": 0.45,
-     "idleP": 6,
-     "idleAt": 1.4
+     "border": "1px solid rgba(255,255,255,0.25)"
     },
     {
      "id": "t12",
@@ -317,12 +300,7 @@
      "fill": "rgba(26,11,2,0.85)",
      "radius": 26,
      "pad": 0,
-     "border": "1px solid rgba(255,255,255,0.25)",
-     "idle": "trace",
-     "idleC": "255,140,60",
-     "idleA": 0.9,
-     "idleP": 5,
-     "idleAt": 2.4
+     "border": "1px solid rgba(255,255,255,0.25)"
     }
    ]
   },
@@ -382,7 +360,7 @@
      "y": 92,
      "w": 1600,
      "h": 40,
-     "html": "ELEVEN YEARS ON THE FRONT LINE",
+     "html": "2015 ~ 2026 · 현장에서 보낸 11년",
      "fs": 26,
      "color": "#FF7A1A",
      "weight": 800,
@@ -932,12 +910,7 @@
      "color": "#FFFFFF",
      "anim": "pop",
      "dur": 0.6,
-     "delay": 2.72,
-     "idle": "ripple",
-     "idleC": "242,196,109",
-     "idleA": 0.9,
-     "idleP": 4,
-     "idleAt": 0.6
+     "delay": 2.72
     },
     {
      "id": "o2t29",
@@ -981,8 +954,7 @@
      "fill": "#F2C46D",
      "radius": 20,
      "pad": 0,
-     "ls": 0.08,
-     "emph": "pulse"
+     "ls": 0.08
     },
     {
      "id": "o2r31",
@@ -1094,12 +1066,7 @@
      "color": "#FFFFFF",
      "anim": "fade",
      "dur": 0.4,
-     "delay": 0.9,
-     "idle": "travel",
-     "idleC": "255,190,110",
-     "idleA": 0.9,
-     "idleP": 5,
-     "idleAt": 3.2
+     "delay": 0.9
     },
     {
      "id": "o2t32",
@@ -1108,7 +1075,7 @@
      "y": 832,
      "w": 1600,
      "h": 84,
-     "html": "전국의 <span style=\"color:#FF7A1A\">현장지휘 교육</span>을 설계하기까지.",
+     "html": "전국의 <span style=\"color:#FF7A1A\">현장지휘 교육</span>을 만들기까지.",
      "fs": 60,
      "color": "#FFFFFF",
      "weight": 800,
@@ -1136,7 +1103,7 @@
      "delay": 3.8
     }
    ],
-   "notes": "[시간] 30초 · 클릭 없음 (넘어오면 사진 다섯 장이 차례로 올라옴 — 약 4초)\n구급차 안에서 시작했습니다. (사진이 올라오는 동안 손으로 하나씩 짚으며)\n구급 현장, 항공 구조, 구급 교육과 행정, 긴급구조통제단 운영, 그리고 지금의 드론 교육까지 —\n11년 동안 전국의 현장지휘 교육을 설계하는 자리까지 왔습니다. 그 기록을 숫자, 현장, 정책, 교육 순서로 보여 드리겠습니다.\n[모션] 사진 5장이 0.38초 간격으로 확대 등장 + 빛줄기 · 아래 주황 시간선이 왼쪽→오른쪽으로 그어짐 · 첫 장 START, 마지막 장 NOW 표시 + 금테 빛남 · 두 번째 문장 흐림→선명.\n[사진] 01 구급차 안(기존 심폐소생술 교안 사진) · 02 소방헬기 EMS(공적조서 사진, 환자 모자이크 원본) · 03 구급 교육 현장(드론 교안 교수요원 소개 장과 같은 사진 assets/drone2nd-act3.jpg) · 04 현장 무전(드론 교안 사진) · 05 드론 법령 강의.\n[근거] 공적조서 근무기간 11년(2026. 9. 3. 기준) · 경력 연도는 4장과 같음."
+   "notes": "[시간] 30초 · 클릭 없음 (넘어오면 사진 다섯 장이 차례로 올라옴 — 약 4초)\n구급차 안에서 시작했습니다. (사진이 올라오는 동안 손으로 하나씩 짚으며)\n구급 현장, 항공 구조, 구급 교육과 행정, 긴급구조통제단 운영, 그리고 지금의 드론 교육까지 —\n11년 동안 전국의 현장지휘 교육을 만드는 자리까지 왔습니다. 그 기록을 숫자, 현장, 정책, 교육 순서로 보여 드리겠습니다.\n[모션] 사진 5장이 0.38초 간격으로 확대 등장 + 빛줄기 · 아래 주황 시간선이 왼쪽→오른쪽으로 그어짐 · 첫 장 START, 마지막 장 NOW 표시 + 금테 빛남 · 두 번째 문장 흐림→선명.\n[사진] 01 구급차 안(기존 심폐소생술 교안 사진) · 02 소방헬기 EMS(공적조서 사진, 환자 모자이크 원본) · 03 구급 교육 현장(드론 교안 교수요원 소개 장과 같은 사진 assets/drone2nd-act3.jpg) · 04 현장 무전(드론 교안 사진) · 05 드론 법령 강의.\n[근거] 공적조서 근무기간 11년(2026. 9. 3. 기준) · 경력 연도는 4장과 같음."
   },
   {
    "id": "nums",
@@ -1208,7 +1175,7 @@
      "y": 72,
      "w": 1400,
      "h": 40,
-     "html": "BY THE NUMBERS",
+     "html": "한눈에 보는 경력",
      "fs": 24,
      "color": "#FF7A1A",
      "weight": 700,
@@ -1277,7 +1244,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "3 / 24",
+     "html": "3 / 25",
      "fs": 24,
      "color": "#FFFFFF",
      "weight": 800,
@@ -1322,12 +1289,7 @@
      "delay": 0,
      "stroke": "rgba(255,255,255,0.16)",
      "sw": 2,
-     "step": 1,
-     "idle": "shine",
-     "idleC": "255,255,255",
-     "idleA": 0.12,
-     "idleP": 9,
-     "idleAt": 0.2
+     "step": 1
     },
     {
      "id": "d2",
@@ -1428,12 +1390,7 @@
      "delay": 0.22,
      "stroke": "rgba(255,255,255,0.16)",
      "sw": 2,
-     "step": 1,
-     "idle": "shine",
-     "idleC": "255,255,255",
-     "idleA": 0.12,
-     "idleP": 9,
-     "idleAt": 0.9
+     "step": 1
     },
     {
      "id": "d8",
@@ -1534,12 +1491,7 @@
      "delay": 0.44,
      "stroke": "rgba(255,255,255,0.16)",
      "sw": 2,
-     "step": 1,
-     "idle": "shine",
-     "idleC": "255,255,255",
-     "idleA": 0.12,
-     "idleP": 9,
-     "idleAt": 1.6
+     "step": 1
     },
     {
      "id": "d14",
@@ -1640,12 +1592,7 @@
      "delay": 0.66,
      "stroke": "rgba(255,255,255,0.16)",
      "sw": 2,
-     "step": 1,
-     "idle": "shine",
-     "idleC": "255,255,255",
-     "idleA": 0.12,
-     "idleP": 9,
-     "idleAt": 2.3
+     "step": 1
     },
     {
      "id": "d20",
@@ -1746,12 +1693,7 @@
      "delay": 0,
      "stroke": "rgba(255,255,255,0.16)",
      "sw": 2,
-     "step": 2,
-     "idle": "shine",
-     "idleC": "255,255,255",
-     "idleA": 0.12,
-     "idleP": 9,
-     "idleAt": 0.2
+     "step": 2
     },
     {
      "id": "d26",
@@ -1852,12 +1794,7 @@
      "delay": 0.22,
      "stroke": "rgba(255,255,255,0.16)",
      "sw": 2,
-     "step": 2,
-     "idle": "shine",
-     "idleC": "255,255,255",
-     "idleA": 0.12,
-     "idleP": 9,
-     "idleAt": 0.9
+     "step": 2
     },
     {
      "id": "d32",
@@ -1958,12 +1895,7 @@
      "delay": 0.44,
      "stroke": "rgba(255,255,255,0.16)",
      "sw": 2,
-     "step": 2,
-     "idle": "shine",
-     "idleC": "255,255,255",
-     "idleA": 0.12,
-     "idleP": 9,
-     "idleAt": 1.6
+     "step": 2
     },
     {
      "id": "d38",
@@ -2114,8 +2046,7 @@
      "anim": "zoom",
      "dur": 0.8,
      "delay": 0.81,
-     "step": 2,
-     "emph": "glow"
+     "step": 2
     },
     {
      "id": "d46",
@@ -2241,7 +2172,7 @@
      "y": 72,
      "w": 1400,
      "h": 40,
-     "html": "CAREER PATH",
+     "html": "경력 · 2015 ~ 2026",
      "fs": 24,
      "color": "#FF7A1A",
      "weight": 700,
@@ -2259,7 +2190,7 @@
      "y": 118,
      "w": 1700,
      "h": 90,
-     "html": "걸어온 길 — 한 계단씩, 특별승진까지",
+     "html": "걸어온 길, 한 계단씩 특별승진까지",
      "fs": 54,
      "color": "#FFFFFF",
      "weight": 800,
@@ -2310,7 +2241,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "4 / 24",
+     "html": "4 / 25",
      "fs": 24,
      "color": "#FFFFFF",
      "weight": 800,
@@ -2385,12 +2316,7 @@
      "anim": "wipe",
      "dur": 0.6,
      "delay": 0.5,
-     "step": 1,
-     "idle": "glow",
-     "idleC": "255,122,26",
-     "idleA": 0.5,
-     "idleP": 6,
-     "idleAt": 0
+     "step": 1
     },
     {
      "id": "x59",
@@ -2478,12 +2404,7 @@
      "anim": "wipe",
      "dur": 0.6,
      "delay": 0.95,
-     "step": 1,
-     "idle": "glow",
-     "idleC": "255,122,26",
-     "idleA": 0.5,
-     "idleP": 6,
-     "idleAt": 0.3
+     "step": 1
     },
     {
      "id": "x64",
@@ -2571,12 +2492,7 @@
      "anim": "wipe",
      "dur": 0.6,
      "delay": 0.5,
-     "step": 2,
-     "idle": "glow",
-     "idleC": "255,122,26",
-     "idleA": 0.5,
-     "idleP": 6,
-     "idleAt": 0.6
+     "step": 2
     },
     {
      "id": "x69",
@@ -2664,12 +2580,7 @@
      "anim": "wipe",
      "dur": 0.6,
      "delay": 0.95,
-     "step": 2,
-     "idle": "glow",
-     "idleC": "255,122,26",
-     "idleA": 0.5,
-     "idleP": 6,
-     "idleAt": 0.9
+     "step": 2
     },
     {
      "id": "x74",
@@ -2757,12 +2668,7 @@
      "anim": "wipe",
      "dur": 0.6,
      "delay": 0.5,
-     "step": 3,
-     "idle": "glow",
-     "idleC": "255,122,26",
-     "idleA": 0.5,
-     "idleP": 6,
-     "idleAt": 1.2
+     "step": 3
     },
     {
      "id": "x79",
@@ -2850,12 +2756,7 @@
      "anim": "wipe",
      "dur": 0.6,
      "delay": 0.95,
-     "step": 3,
-     "idle": "glow",
-     "idleC": "255,122,26",
-     "idleA": 0.5,
-     "idleP": 6,
-     "idleAt": 1.5
+     "step": 3
     },
     {
      "id": "x84",
@@ -2943,12 +2844,7 @@
      "anim": "wipe",
      "dur": 0.6,
      "delay": 0.5,
-     "step": 4,
-     "idle": "glow",
-     "idleC": "255,122,26",
-     "idleA": 0.5,
-     "idleP": 6,
-     "idleAt": 1.8
+     "step": 4
     },
     {
      "id": "x89",
@@ -3036,12 +2932,7 @@
      "anim": "wipe",
      "dur": 0.6,
      "delay": 0.95,
-     "step": 4,
-     "idle": "glow",
-     "idleC": "255,122,26",
-     "idleA": 0.5,
-     "idleP": 6,
-     "idleAt": 2.1
+     "step": 4
     },
     {
      "id": "x94",
@@ -3126,12 +3017,7 @@
      "anim": "fade",
      "dur": 0.2,
      "delay": 0,
-     "step": 5,
-     "idle": "shine",
-     "idleC": "255,236,190",
-     "idleA": 0.35,
-     "idleP": 5,
-     "idleAt": 4.5
+     "step": 5
     },
     {
      "id": "x99",
@@ -3434,8 +3320,7 @@
      "anim": "zoom",
      "dur": 0.6,
      "delay": 2.6,
-     "step": 5,
-     "emph": "pulse"
+     "step": 5
     },
     {
      "id": "x114",
@@ -3454,8 +3339,7 @@
      "dur": 0.6,
      "delay": 2.55,
      "step": 5,
-     "metal": "gold",
-     "emph": "glow"
+     "metal": "gold"
     },
     {
      "id": "x115",
@@ -3488,8 +3372,7 @@
      "anim": "blur",
      "dur": 0.9,
      "delay": 3.1,
-     "step": 5,
-     "emph": "glow"
+     "step": 5
     },
     {
      "id": "x117",
@@ -3529,12 +3412,7 @@
      "valign": "middle",
      "fill": "#F2C46D",
      "radius": 26,
-     "pad": 0,
-     "idle": "trace",
-     "idleC": "242,196,109",
-     "idleA": 0.9,
-     "idleP": 5,
-     "idleAt": 4.6
+     "pad": 0
     }
    ],
    "notes": "[시간] 1분 · 클릭 5번\n(클릭 1) 2015년 6월 구급대원으로 시작해 특수구조단에서 현장을 익혔습니다.\n(클릭 2) 소방학교 구급 교관과 본부 구급정책 담당으로 교육과 정책을 배웠고,\n(클릭 3) 계양의 안전센터와 현장대응단에서 지휘와 훈련 총괄을 맡았습니다.\n(클릭 4) 지휘역량강화센터에 와서 현장지휘 · 드론 교육을 만들고, 소방청 T/F와 드론 리더팀에서 전국 제도를 함께 만들었습니다.\n(클릭 5) 그렇게 쌓은 11년이 마지막 한 칸을 채웠습니다. (잠깐 멈춤 — 게이지가 차고 터질 때까지) 2026년 11월 9일, 인천119대상과 함께 소방위 특별승진입니다.\n[모션] 클릭 1~4: 계단이 바닥에서 솟아오름 → 꼭대기 선 그어짐 → 지금 계단에 맥박 표시(다음 클릭에 사라짐). 클릭 5: 계단 꼭대기를 잇는 금빛 상승선 → 빈 게이지(점선 틀)가 2초 동안 금빛으로 차오름 → 꼭대기에서 섬광 · 빛 고리 2겹 · 불꽃 42개가 터짐(폭죽) → 「특별승진」 금속 금빛 글씨 튀어나와 빛남 → 11년, 9계단 숫자 카운트 → 수상 띠 빛남.\n[출처] 공적조서 주요 경력(2018.12.5. 119특수구조단 · 2020.7.9. 인천소방학교 · 2022.7.12. 119재난대책과 · 2023.7.10. 장기119안전센터 · 2024.7.15. 계양 현장대응단 · 2025.7.15. 지휘역량강화센터), 임용 2015. 6.(본인 확인 2026. 12.), 2026. 11. 9. 인천119대상 · 소방위 특별승진(본인 확인 2026. 12.)."
@@ -3600,8 +3478,7 @@
      "html": "<div style=\"width:1040px;height:1120px;border-radius:50%;background:radial-gradient(ellipse, rgba(242,196,109,0.40) 0%, rgba(242,196,109,0) 62%)\"></div>",
      "anim": "zoom",
      "dur": 1.2,
-     "delay": 0.7,
-     "emph": "pulse"
+     "delay": 0.7
     },
     {
      "id": "y128",
@@ -3667,11 +3544,7 @@
      "sw": 3,
      "anim": "flip",
      "dur": 0.9,
-     "delay": 1.3,
-     "idle": "float",
-     "idleA": 0.6,
-     "idleP": 6,
-     "idleAt": 2.5
+     "delay": 1.3
     },
     {
      "id": "d129",
@@ -3756,7 +3629,7 @@
      "y": 170,
      "w": 860,
      "h": 40,
-     "html": "THE MOMENT",
+     "html": "시상식",
      "fs": 26,
      "color": "#FF7A1A",
      "weight": 800,
@@ -3800,12 +3673,7 @@
      "anim": "blur",
      "dur": 1,
      "delay": 1.5,
-     "metal": "gold",
-     "idle": "shine",
-     "idleC": "255,240,200",
-     "idleA": 0.45,
-     "idleP": 6,
-     "idleAt": 3.2
+     "metal": "gold"
     },
     {
      "id": "x135",
@@ -3902,12 +3770,7 @@
      "anim": "rise",
      "dur": 0.7,
      "delay": 0.1,
-     "step": 1,
-     "idle": "glow",
-     "idleC": "242,196,109",
-     "idleA": 0.5,
-     "idleP": 5,
-     "idleAt": 1
+     "step": 1
     },
     {
      "id": "d141",
@@ -3965,7 +3828,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "5 / 24",
+     "html": "5 / 25",
      "fs": 24,
      "color": "#FFFFFF",
      "weight": 800,
@@ -4101,12 +3964,7 @@
      "fill": "rgba(6,16,30,0.72)",
      "radius": 30,
      "pad": 0,
-     "border": "1px solid rgba(255,122,26,0.8)",
-     "idle": "glow",
-     "idleC": "255,122,26",
-     "idleA": 0.45,
-     "idleP": 6,
-     "idleAt": 0
+     "border": "1px solid rgba(255,122,26,0.8)"
     },
     {
      "id": "c1c1",
@@ -4128,12 +3986,7 @@
      "fill": "rgba(6,16,30,0.72)",
      "radius": 30,
      "pad": 0,
-     "border": "1px solid rgba(255,122,26,0.8)",
-     "idle": "glow",
-     "idleC": "255,122,26",
-     "idleA": 0.45,
-     "idleP": 6,
-     "idleAt": 0.8
+     "border": "1px solid rgba(255,122,26,0.8)"
     },
     {
      "id": "c1c2",
@@ -4155,12 +4008,7 @@
      "fill": "rgba(6,16,30,0.72)",
      "radius": 30,
      "pad": 0,
-     "border": "1px solid rgba(255,122,26,0.8)",
-     "idle": "glow",
-     "idleC": "255,122,26",
-     "idleA": 0.45,
-     "idleP": 6,
-     "idleAt": 1.6
+     "border": "1px solid rgba(255,122,26,0.8)"
     }
    ]
   },
@@ -4304,7 +4152,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "7 / 24",
+     "html": "7 / 25",
      "fs": 24,
      "color": "#FFFFFF",
      "weight": 800,
@@ -4363,8 +4211,7 @@
      "lh": 1.1,
      "anim": "zoom",
      "dur": 0.7,
-     "delay": 0.4,
-     "emph": "glow"
+     "delay": 0.4
     },
     {
      "id": "t118",
@@ -4847,12 +4694,7 @@
      "delay": 0,
      "stroke": "rgba(255,255,255,0.16)",
      "sw": 2,
-     "step": 1,
-     "idle": "shine",
-     "idleC": "255,255,255",
-     "idleA": 0.12,
-     "idleP": 8,
-     "idleAt": 0.3
+     "step": 1
     },
     {
      "id": "t120",
@@ -4908,12 +4750,7 @@
      "delay": 0.15,
      "stroke": "rgba(255,255,255,0.16)",
      "sw": 2,
-     "step": 1,
-     "idle": "shine",
-     "idleC": "255,255,255",
-     "idleA": 0.12,
-     "idleP": 8,
-     "idleAt": 1.3
+     "step": 1
     },
     {
      "id": "t123",
@@ -4969,12 +4806,7 @@
      "delay": 0.3,
      "stroke": "rgba(255,255,255,0.16)",
      "sw": 2,
-     "step": 1,
-     "idle": "shine",
-     "idleC": "255,255,255",
-     "idleA": 0.12,
-     "idleP": 8,
-     "idleAt": 2.3
+     "step": 1
     },
     {
      "id": "t126",
@@ -5028,12 +4860,7 @@
      "radius": 18,
      "anim": "zoom",
      "dur": 0.9,
-     "delay": 0.3,
-     "idle": "trace",
-     "idleC": "255,140,60",
-     "idleA": 0.55,
-     "idleP": 7,
-     "idleAt": 0.6
+     "delay": 0.3
     },
     {
      "id": "i129",
@@ -5051,12 +4878,7 @@
      "radius": 18,
      "anim": "zoom",
      "dur": 0.9,
-     "delay": 0.5,
-     "idle": "trace",
-     "idleC": "255,140,60",
-     "idleA": 0.55,
-     "idleP": 7,
-     "idleAt": 2
+     "delay": 0.5
     },
     {
      "id": "t130",
@@ -5240,7 +5062,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "8 / 24",
+     "html": "8 / 25",
      "fs": 24,
      "color": "#FFFFFF",
      "weight": 800,
@@ -5327,12 +5149,7 @@
      "anim": "fade",
      "dur": 0.4,
      "delay": 1.4,
-     "step": 1,
-     "idle": "travel",
-     "idleC": "255,190,110",
-     "idleA": 0.9,
-     "idleP": 4,
-     "idleAt": 0.6
+     "step": 1
     },
     {
      "id": "fdchb",
@@ -5371,8 +5188,7 @@
      "anim": "pop",
      "dur": 0.6,
      "delay": 0.7,
-     "step": 1,
-     "emph": "glow"
+     "step": 1
     },
     {
      "id": "s139",
@@ -5845,12 +5661,7 @@
      "fill": "rgba(6,16,30,0.72)",
      "radius": 30,
      "pad": 0,
-     "border": "1px solid rgba(255,122,26,0.8)",
-     "idle": "glow",
-     "idleC": "255,122,26",
-     "idleA": 0.45,
-     "idleP": 6,
-     "idleAt": 0
+     "border": "1px solid rgba(255,122,26,0.8)"
     },
     {
      "id": "c2c1",
@@ -5872,12 +5683,7 @@
      "fill": "rgba(6,16,30,0.72)",
      "radius": 30,
      "pad": 0,
-     "border": "1px solid rgba(255,122,26,0.8)",
-     "idle": "glow",
-     "idleC": "255,122,26",
-     "idleA": 0.45,
-     "idleP": 6,
-     "idleAt": 0.8
+     "border": "1px solid rgba(255,122,26,0.8)"
     },
     {
      "id": "c2c2",
@@ -5899,12 +5705,7 @@
      "fill": "rgba(6,16,30,0.72)",
      "radius": 30,
      "pad": 0,
-     "border": "1px solid rgba(255,122,26,0.8)",
-     "idle": "glow",
-     "idleC": "255,122,26",
-     "idleA": 0.45,
-     "idleP": 6,
-     "idleAt": 1.6
+     "border": "1px solid rgba(255,122,26,0.8)"
     }
    ]
   },
@@ -6048,7 +5849,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "10 / 24",
+     "html": "10 / 25",
      "fs": 24,
      "color": "#FFFFFF",
      "weight": 800,
@@ -6092,12 +5893,7 @@
      "dur": 0.7,
      "delay": 0.2,
      "stroke": "rgba(255,255,255,0.16)",
-     "sw": 2,
-     "idle": "shine",
-     "idleC": "255,255,255",
-     "idleA": 0.13,
-     "idleP": 8,
-     "idleAt": 0.2
+     "sw": 2
     },
     {
      "id": "t171",
@@ -6131,8 +5927,7 @@
      "lh": 1.15,
      "anim": "zoom",
      "dur": 0.7,
-     "delay": 0.35,
-     "emph": "glow"
+     "delay": 0.35
     },
     {
      "id": "t173",
@@ -6168,12 +5963,7 @@
      "dur": 0.7,
      "delay": 0.32,
      "stroke": "rgba(255,255,255,0.16)",
-     "sw": 2,
-     "idle": "shine",
-     "idleC": "255,255,255",
-     "idleA": 0.13,
-     "idleP": 8,
-     "idleAt": 1.2
+     "sw": 2
     },
     {
      "id": "t175",
@@ -6207,8 +5997,7 @@
      "lh": 1.15,
      "anim": "zoom",
      "dur": 0.7,
-     "delay": 0.47,
-     "emph": "glow"
+     "delay": 0.47
     },
     {
      "id": "t177",
@@ -6244,12 +6033,7 @@
      "dur": 0.7,
      "delay": 0.44,
      "stroke": "rgba(255,255,255,0.16)",
-     "sw": 2,
-     "idle": "shine",
-     "idleC": "255,255,255",
-     "idleA": 0.13,
-     "idleP": 8,
-     "idleAt": 2.2
+     "sw": 2
     },
     {
      "id": "t179",
@@ -6283,8 +6067,7 @@
      "lh": 1.15,
      "anim": "zoom",
      "dur": 0.7,
-     "delay": 0.59,
-     "emph": "glow"
+     "delay": 0.59
     },
     {
      "id": "t181",
@@ -6320,12 +6103,7 @@
      "anim": "zoom",
      "dur": 0.9,
      "delay": 0.1,
-     "step": 1,
-     "idle": "trace",
-     "idleC": "255,140,60",
-     "idleA": 0.6,
-     "idleP": 7,
-     "idleAt": 1
+     "step": 1
     },
     {
      "id": "plb0",
@@ -6781,7 +6559,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "11 / 24",
+     "html": "11 / 25",
      "fs": 24,
      "color": "#FFFFFF",
      "weight": 800,
@@ -7475,7 +7253,7 @@
      "y": 520,
      "w": 900,
      "h": 200,
-     "html": "<span style=\"color:#FF7A1A\">전국 최초</span>를<br>설계하다",
+     "html": "<span style=\"color:#FF7A1A\">전국 최초</span>를<br>만들다",
      "fs": 76,
      "color": "#FFFFFF",
      "weight": 800,
@@ -7505,12 +7283,7 @@
      "fill": "rgba(6,16,30,0.72)",
      "radius": 30,
      "pad": 0,
-     "border": "1px solid rgba(255,122,26,0.8)",
-     "idle": "glow",
-     "idleC": "255,122,26",
-     "idleA": 0.45,
-     "idleP": 6,
-     "idleAt": 0
+     "border": "1px solid rgba(255,122,26,0.8)"
     },
     {
      "id": "c3c1",
@@ -7532,12 +7305,7 @@
      "fill": "rgba(6,16,30,0.72)",
      "radius": 30,
      "pad": 0,
-     "border": "1px solid rgba(255,122,26,0.8)",
-     "idle": "glow",
-     "idleC": "255,122,26",
-     "idleA": 0.45,
-     "idleP": 6,
-     "idleAt": 0.6
+     "border": "1px solid rgba(255,122,26,0.8)"
     },
     {
      "id": "c3c2",
@@ -7559,12 +7327,7 @@
      "fill": "rgba(6,16,30,0.72)",
      "radius": 30,
      "pad": 0,
-     "border": "1px solid rgba(255,122,26,0.8)",
-     "idle": "glow",
-     "idleC": "255,122,26",
-     "idleA": 0.45,
-     "idleP": 6,
-     "idleAt": 1.2
+     "border": "1px solid rgba(255,122,26,0.8)"
     }
    ]
   },
@@ -7639,7 +7402,7 @@
      "y": 72,
      "w": 1400,
      "h": 40,
-     "html": "03 · 전국 최초를 설계하다",
+     "html": "03 · 전국 최초를 만들다",
      "fs": 24,
      "color": "#FF7A1A",
      "weight": 700,
@@ -7708,7 +7471,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "13 / 24",
+     "html": "13 / 25",
      "fs": 24,
      "color": "#FFFFFF",
      "weight": 800,
@@ -8016,11 +7779,7 @@
      "dur": 0.7,
      "delay": 0.9,
      "stroke": "#FF7A1A",
-     "sw": 2,
-     "idle": "trace",
-     "idleC": "255,140,60",
-     "idleA": 0.75,
-     "idleP": 6
+     "sw": 2
     },
     {
      "id": "t250",
@@ -8284,8 +8043,7 @@
      "delay": 0.55,
      "font": "mono",
      "valign": "middle",
-     "step": 1,
-     "emph": "glow"
+     "step": 1
     },
     {
      "id": "dn46l",
@@ -8392,7 +8150,7 @@
      "y": 72,
      "w": 1400,
      "h": 40,
-     "html": "03 · 전국 최초를 설계하다",
+     "html": "03 · 전국 최초를 만들다",
      "fs": 24,
      "color": "#FF7A1A",
      "weight": 700,
@@ -8461,7 +8219,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "14 / 24",
+     "html": "14 / 25",
      "fs": 24,
      "color": "#FFFFFF",
      "weight": 800,
@@ -8505,12 +8263,7 @@
      "dur": 0.7,
      "delay": 0.1,
      "stroke": "rgba(255,255,255,0.16)",
-     "sw": 2,
-     "idle": "trace",
-     "idleC": "255,140,60",
-     "idleA": 0.6,
-     "idleP": 8,
-     "idleAt": 0.8
+     "sw": 2
     },
     {
      "id": "v271",
@@ -8633,12 +8386,7 @@
      "delay": 0.1,
      "stroke": "rgba(255,255,255,0.16)",
      "sw": 2,
-     "step": 1,
-     "idle": "trace",
-     "idleC": "255,140,60",
-     "idleA": 0.6,
-     "idleP": 8,
-     "idleAt": 0.8
+     "step": 1
     },
     {
      "id": "v278",
@@ -8767,12 +8515,7 @@
      "delay": 0.1,
      "stroke": "rgba(255,255,255,0.16)",
      "sw": 2,
-     "step": 2,
-     "idle": "trace",
-     "idleC": "255,140,60",
-     "idleA": 0.6,
-     "idleP": 8,
-     "idleAt": 0.8
+     "step": 2
     },
     {
      "id": "v285",
@@ -8927,7 +8670,6 @@
      "fill": "rgba(6,16,30,0.86)",
      "radius": 24,
      "pad": 0,
-     "emph": "pulse",
      "step": 1
     },
     {
@@ -8950,7 +8692,6 @@
      "fill": "rgba(6,16,30,0.86)",
      "radius": 24,
      "pad": 0,
-     "emph": "pulse",
      "step": 2
     }
    ]
@@ -9095,7 +8836,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "15 / 24",
+     "html": "15 / 25",
      "fs": 24,
      "color": "#FFFFFF",
      "weight": 800,
@@ -9915,12 +9656,7 @@
      "fill": "rgba(6,16,30,0.72)",
      "radius": 30,
      "pad": 0,
-     "border": "1px solid rgba(255,122,26,0.8)",
-     "idle": "glow",
-     "idleC": "255,122,26",
-     "idleA": 0.45,
-     "idleP": 6,
-     "idleAt": 0
+     "border": "1px solid rgba(255,122,26,0.8)"
     },
     {
      "id": "c4c1",
@@ -9942,12 +9678,7 @@
      "fill": "rgba(6,16,30,0.72)",
      "radius": 30,
      "pad": 0,
-     "border": "1px solid rgba(255,122,26,0.8)",
-     "idle": "glow",
-     "idleC": "255,122,26",
-     "idleA": 0.45,
-     "idleP": 6,
-     "idleAt": 0.7
+     "border": "1px solid rgba(255,122,26,0.8)"
     },
     {
      "id": "c4c2",
@@ -9969,12 +9700,7 @@
      "fill": "rgba(6,16,30,0.72)",
      "radius": 30,
      "pad": 0,
-     "border": "1px solid rgba(255,122,26,0.8)",
-     "idle": "glow",
-     "idleC": "255,122,26",
-     "idleA": 0.45,
-     "idleP": 6,
-     "idleAt": 1.4
+     "border": "1px solid rgba(255,122,26,0.8)"
     },
     {
      "id": "c4c3",
@@ -9996,12 +9722,7 @@
      "fill": "rgba(6,16,30,0.72)",
      "radius": 30,
      "pad": 0,
-     "border": "1px solid rgba(255,122,26,0.8)",
-     "idle": "glow",
-     "idleC": "255,122,26",
-     "idleA": 0.45,
-     "idleP": 6,
-     "idleAt": 2.1
+     "border": "1px solid rgba(255,122,26,0.8)"
     },
     {
      "id": "i331",
@@ -10020,11 +9741,6 @@
      "anim": "zoom",
      "dur": 1.1,
      "delay": 0,
-     "idle": "shine",
-     "idleC": "255,255,255",
-     "idleA": 0.2,
-     "idleP": 8,
-     "idleAt": 0.6,
      "step": 1
     },
     {
@@ -10044,11 +9760,6 @@
      "anim": "zoom",
      "dur": 1.1,
      "delay": 0.15,
-     "idle": "shine",
-     "idleC": "255,255,255",
-     "idleA": 0.2,
-     "idleP": 8,
-     "idleAt": 1.8,
      "step": 1
     },
     {
@@ -10068,11 +9779,6 @@
      "anim": "zoom",
      "dur": 1.1,
      "delay": 0.3,
-     "idle": "shine",
-     "idleC": "255,255,255",
-     "idleA": 0.2,
-     "idleP": 8,
-     "idleAt": 3,
      "step": 1
     },
     {
@@ -10092,11 +9798,6 @@
      "anim": "zoom",
      "dur": 1.1,
      "delay": 0.45,
-     "idle": "shine",
-     "idleC": "255,255,255",
-     "idleA": 0.2,
-     "idleP": 8,
-     "idleAt": 4.2,
      "step": 1
     },
     {
@@ -10256,7 +9957,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "17 / 24",
+     "html": "17 / 25",
      "fs": 24,
      "color": "#FFFFFF",
      "weight": 800,
@@ -10460,8 +10161,7 @@
      "dur": 0.6,
      "delay": 1.45,
      "font": "mono",
-     "valign": "middle",
-     "emph": "glow"
+     "valign": "middle"
     },
     {
      "id": "tfha",
@@ -10944,7 +10644,7 @@
      "y": 118,
      "w": 1700,
      "h": 90,
-     "html": "지역에서 국가로, 국가에서 <b style=\"color:#FF7A1A\">세계</b>로",
+     "html": "인천의 경험을 전국과 <b style=\"color:#FF7A1A\">해외</b> 교육으로",
      "fs": 54,
      "color": "#FFFFFF",
      "weight": 800,
@@ -10995,7 +10695,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "18 / 24",
+     "html": "18 / 25",
      "fs": 24,
      "color": "#FFFFFF",
      "weight": 800,
@@ -11560,7 +11260,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "19 / 24",
+     "html": "19 / 25",
      "fs": 24,
      "color": "#FFFFFF",
      "weight": 800,
@@ -11619,8 +11319,7 @@
      "lh": 1.1,
      "anim": "zoom",
      "dur": 0.7,
-     "delay": 0.4,
-     "emph": "glow"
+     "delay": 0.4
     },
     {
      "id": "t391",
@@ -11729,12 +11428,7 @@
      "delay": 0,
      "stroke": "rgba(255,255,255,0.16)",
      "sw": 2,
-     "step": 1,
-     "idle": "shine",
-     "idleC": "255,255,255",
-     "idleA": 0.12,
-     "idleP": 8,
-     "idleAt": 0.3
+     "step": 1
     },
     {
      "id": "t393",
@@ -11790,12 +11484,7 @@
      "delay": 0.12,
      "stroke": "rgba(255,255,255,0.16)",
      "sw": 2,
-     "step": 1,
-     "idle": "shine",
-     "idleC": "255,255,255",
-     "idleA": 0.12,
-     "idleP": 8,
-     "idleAt": 1.3
+     "step": 1
     },
     {
      "id": "t396",
@@ -11851,12 +11540,7 @@
      "delay": 0.24,
      "stroke": "rgba(255,255,255,0.16)",
      "sw": 2,
-     "step": 1,
-     "idle": "shine",
-     "idleC": "255,255,255",
-     "idleA": 0.12,
-     "idleP": 8,
-     "idleAt": 2.3
+     "step": 1
     },
     {
      "id": "t399",
@@ -11971,12 +11655,7 @@
      "radius": 18,
      "anim": "zoom",
      "dur": 0.9,
-     "delay": 0.3,
-     "idle": "shine",
-     "idleC": "255,255,255",
-     "idleA": 0.18,
-     "idleP": 8,
-     "idleAt": 0.6
+     "delay": 0.3
     },
     {
      "id": "i405",
@@ -11994,12 +11673,7 @@
      "radius": 18,
      "anim": "zoom",
      "dur": 0.9,
-     "delay": 0.42,
-     "idle": "shine",
-     "idleC": "255,255,255",
-     "idleA": 0.18,
-     "idleP": 8,
-     "idleAt": 1.8
+     "delay": 0.42
     },
     {
      "id": "i406",
@@ -12017,12 +11691,7 @@
      "radius": 18,
      "anim": "zoom",
      "dur": 0.9,
-     "delay": 0.54,
-     "idle": "shine",
-     "idleC": "255,255,255",
-     "idleA": 0.18,
-     "idleP": 8,
-     "idleAt": 3
+     "delay": 0.54
     },
     {
      "id": "i407",
@@ -12040,12 +11709,7 @@
      "radius": 18,
      "anim": "zoom",
      "dur": 0.9,
-     "delay": 0.66,
-     "idle": "shine",
-     "idleC": "255,255,255",
-     "idleA": 0.18,
-     "idleP": 8,
-     "idleAt": 4.2
+     "delay": 0.66
     }
    ]
   },
@@ -12120,7 +11784,7 @@
      "y": 72,
      "w": 1400,
      "h": 40,
-     "html": "AWARDS & COMPETITIONS",
+     "html": "표창 · 대회",
      "fs": 24,
      "color": "#FF7A1A",
      "weight": 700,
@@ -12189,7 +11853,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "20 / 24",
+     "html": "20 / 25",
      "fs": 24,
      "color": "#FFFFFF",
      "weight": 800,
@@ -12241,7 +11905,7 @@
      "y": 250,
      "w": 700,
      "h": 44,
-     "html": "2026. 11. 9. · AWARD",
+     "html": "2026. 11. 9. · 수상",
      "fs": 26,
      "color": "#F2C46D",
      "weight": 800,
@@ -12716,7 +12380,6 @@
      "anim": "pop",
      "dur": 0.5,
      "delay": 0.35,
-     "emph": "pulse",
      "step": 1
     },
     {
@@ -13060,7 +12723,7 @@
      "y": 72,
      "w": 1400,
      "h": 40,
-     "html": "IN THE NEWS",
+     "html": "언론 보도",
      "fs": 24,
      "color": "#FF7A1A",
      "weight": 700,
@@ -13078,7 +12741,7 @@
      "y": 118,
      "w": 1700,
      "h": 90,
-     "html": "언론과 시민이 먼저 알아본 성과 — <b style=\"color:#FF7A1A\"><span data-count=\"13\">13</span>건</b>",
+     "html": "언론에 소개된 <b style=\"color:#FF7A1A\"><span data-count=\"13\">13</span>건</b>",
      "fs": 54,
      "color": "#FFFFFF",
      "weight": 800,
@@ -13129,7 +12792,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "21 / 24",
+     "html": "21 / 25",
      "fs": 24,
      "color": "#FFFFFF",
      "weight": 800,
@@ -13173,12 +12836,7 @@
      "dur": 0.8,
      "delay": 0.2,
      "stroke": "rgba(255,122,26,0.6)",
-     "sw": 2,
-     "idle": "ripple",
-     "idleC": "255,122,26",
-     "idleP": 5,
-     "idleA": 0.6,
-     "idleAt": 1.6
+     "sw": 2
     },
     {
      "id": "pe1",
@@ -13187,7 +12845,7 @@
      "y": 254,
      "w": 330,
      "h": 36,
-     "html": "NATIONWIDE FIRST",
+     "html": "2026 · 세 건",
      "fs": 24,
      "color": "#FF7A1A",
      "weight": 800,
@@ -13196,7 +12854,6 @@
      "anim": "fade",
      "dur": 0.7,
      "delay": 0.35,
-     "font": "mono",
      "ls": 0.1
     },
     {
@@ -13343,8 +13000,7 @@
      "valign": "middle",
      "fill": "#FF7A1A",
      "radius": 20,
-     "pad": 0,
-     "emph": "pulse"
+     "pad": 0
     },
     {
      "id": "po0",
@@ -13489,8 +13145,7 @@
      "valign": "middle",
      "fill": "#FF7A1A",
      "radius": 20,
-     "pad": 0,
-     "emph": "pulse"
+     "pad": 0
     },
     {
      "id": "po1",
@@ -13635,8 +13290,7 @@
      "valign": "middle",
      "fill": "#FF7A1A",
      "radius": 20,
-     "pad": 0,
-     "emph": "pulse"
+     "pad": 0
     },
     {
      "id": "po2",
@@ -13724,10 +13378,6 @@
      "delay": 0,
      "stroke": "rgba(127,178,255,0.55)",
      "sw": 2,
-     "idle": "shine",
-     "idleC": "170,205,255",
-     "idleP": 6,
-     "idleA": 0.35,
      "step": 1
     },
     {
@@ -13820,11 +13470,6 @@
      "delay": 0.25,
      "stroke": "rgba(242,196,109,0.7)",
      "sw": 2,
-     "idle": "trace",
-     "idleC": "242,196,109",
-     "idleA": 0.85,
-     "idleP": 6,
-     "idleAt": 0.3,
      "step": 1
     },
     {
@@ -13883,7 +13528,6 @@
      "fill": "#F2C46D",
      "radius": 20,
      "pad": 0,
-     "emph": "pulse",
      "step": 1
     },
     {
@@ -14443,7 +14087,7 @@
      "y": 72,
      "w": 1400,
      "h": 40,
-     "html": "CERTIFICATIONS",
+     "html": "보유 자격",
      "fs": 24,
      "color": "#FF7A1A",
      "weight": 700,
@@ -14461,7 +14105,7 @@
      "y": 118,
      "w": 1700,
      "h": 90,
-     "html": "<span data-count=\"16\">16</span>개의 전문자격, 현장 전 영역을 잇다",
+     "html": "전문자격 <span data-count=\"16\">16</span>개, 구급부터 드론까지",
      "fs": 54,
      "color": "#FFFFFF",
      "weight": 800,
@@ -14512,7 +14156,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "22 / 24",
+     "html": "22 / 25",
      "fs": 24,
      "color": "#FFFFFF",
      "weight": 800,
@@ -14556,12 +14200,7 @@
      "dur": 0.7,
      "delay": 0.2,
      "stroke": "rgba(255,255,255,0.16)",
-     "sw": 2,
-     "idle": "shine",
-     "idleC": "255,255,255",
-     "idleA": 0.12,
-     "idleP": 9,
-     "idleAt": 0.4
+     "sw": 2
     },
     {
      "id": "t492",
@@ -14721,12 +14360,7 @@
      "dur": 0.7,
      "delay": 0.35,
      "stroke": "rgba(255,255,255,0.16)",
-     "sw": 2,
-     "idle": "shine",
-     "idleC": "255,255,255",
-     "idleA": 0.12,
-     "idleP": 9,
-     "idleAt": 1.4
+     "sw": 2
     },
     {
      "id": "t500",
@@ -14901,12 +14535,7 @@
      "dur": 0.7,
      "delay": 0.5,
      "stroke": "rgba(255,255,255,0.16)",
-     "sw": 2,
-     "idle": "shine",
-     "idleC": "255,255,255",
-     "idleA": 0.12,
-     "idleP": 9,
-     "idleAt": 2.4
+     "sw": 2
     },
     {
      "id": "t509",
@@ -15060,12 +14689,7 @@
      "dur": 0.7,
      "delay": 0.65,
      "stroke": "rgba(255,255,255,0.16)",
-     "sw": 2,
-     "idle": "shine",
-     "idleC": "255,255,255",
-     "idleA": 0.12,
-     "idleP": 9,
-     "idleAt": 3.4
+     "sw": 2
     },
     {
      "id": "t516",
@@ -15214,8 +14838,7 @@
      "valign": "middle",
      "fill": "rgba(26,11,2,0.88)",
      "radius": 28,
-     "pad": 0,
-     "emph": "pulse"
+     "pad": 0
     },
     {
      "id": "lcn0",
@@ -15234,8 +14857,7 @@
      "delay": 1.2,
      "lh": 1,
      "valign": "bottom",
-     "font": "mono",
-     "emph": "glow"
+     "font": "mono"
     },
     {
      "id": "lcn1",
@@ -15254,8 +14876,7 @@
      "delay": 1.35,
      "lh": 1,
      "valign": "bottom",
-     "font": "mono",
-     "emph": "glow"
+     "font": "mono"
     },
     {
      "id": "lcn2",
@@ -15274,8 +14895,7 @@
      "delay": 1.5,
      "lh": 1,
      "valign": "bottom",
-     "font": "mono",
-     "emph": "glow"
+     "font": "mono"
     },
     {
      "id": "lcn3",
@@ -15294,8 +14914,7 @@
      "delay": 1.65,
      "lh": 1,
      "valign": "bottom",
-     "font": "mono",
-     "emph": "glow"
+     "font": "mono"
     },
     {
      "id": "t522",
@@ -15387,7 +15006,7 @@
      "y": 72,
      "w": 1400,
      "h": 40,
-     "html": "PEOPLE FIRST",
+     "html": "동료 · 가족",
      "fs": 24,
      "color": "#FF7A1A",
      "weight": 700,
@@ -15456,7 +15075,7 @@
      "y": 1022,
      "w": 300,
      "h": 36,
-     "html": "23 / 24",
+     "html": "23 / 25",
      "fs": 24,
      "color": "#FFFFFF",
      "weight": 800,
@@ -15499,12 +15118,7 @@
      "radius": 18,
      "anim": "zoom",
      "dur": 0.9,
-     "delay": 0.2,
-     "idle": "shine",
-     "idleC": "255,255,255",
-     "idleA": 0.18,
-     "idleP": 7,
-     "idleAt": 0.8
+     "delay": 0.2
     },
     {
      "id": "i531",
@@ -15522,12 +15136,7 @@
      "radius": 18,
      "anim": "zoom",
      "dur": 0.9,
-     "delay": 0.35,
-     "idle": "shine",
-     "idleC": "255,255,255",
-     "idleA": 0.18,
-     "idleP": 7,
-     "idleAt": 2.4
+     "delay": 0.35
     },
     {
      "id": "t532",
@@ -15623,8 +15232,7 @@
      "dur": 0.7,
      "delay": 0.2,
      "step": 1,
-     "font": "serif",
-     "emph": "glow"
+     "font": "serif"
     },
     {
      "id": "t537",
@@ -15661,12 +15269,7 @@
      "anim": "zoom",
      "dur": 0.9,
      "delay": 0.1,
-     "step": 2,
-     "idle": "trace",
-     "idleC": "255,140,60",
-     "idleA": 0.6,
-     "idleP": 7,
-     "idleAt": 1
+     "step": 2
     },
     {
      "id": "t539",
@@ -15724,6 +15327,650 @@
      "step": 2
     }
    ]
+  },
+  {
+   "id": "now",
+   "layout": "free",
+   "bare": true,
+   "tr": "morph",
+   "time": "40초",
+   "bg": {
+    "fx": [
+     {
+      "t": "aura",
+      "x": 50,
+      "y": 6,
+      "r": 42,
+      "c": "orange",
+      "a": 0.55,
+      "s": 0.6
+     },
+     {
+      "t": "aura",
+      "x": 92,
+      "y": 70,
+      "r": 52,
+      "c": "sky",
+      "a": 0.7,
+      "s": 0.5,
+      "d": 1.5
+     },
+     {
+      "t": "dust",
+      "x": 50,
+      "y": 50,
+      "r": 100,
+      "c": "white",
+      "n": 16,
+      "a": 0.45
+     },
+     {
+      "t": "shine",
+      "c": "sky",
+      "a": 0.5,
+      "d": 2.5,
+      "s": 1
+     }
+    ]
+   },
+   "els": [
+    {
+     "id": "kb",
+     "type": "shape",
+     "x": 110,
+     "y": 92,
+     "w": 56,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#FF7A1A",
+     "radius": 0,
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "anim": "wipe",
+     "dur": 0.6,
+     "delay": 0
+    },
+    {
+     "id": "now-k",
+     "type": "text",
+     "x": 184,
+     "y": 72,
+     "w": 1400,
+     "h": 40,
+     "html": "지금 하고 있는 일 · 2026. 12.",
+     "fs": 24,
+     "color": "#FF7A1A",
+     "weight": 700,
+     "align": "left",
+     "lh": 1.45,
+     "anim": "fade",
+     "dur": 0.5,
+     "delay": 0.05,
+     "ls": 0.12
+    },
+    {
+     "id": "now-t",
+     "type": "text",
+     "x": 110,
+     "y": 118,
+     "w": 1700,
+     "h": 90,
+     "html": "2027년 현장지휘관 교육을 준비하고 있습니다",
+     "fs": 48,
+     "color": "#FFFFFF",
+     "weight": 800,
+     "align": "left",
+     "lh": 1.25,
+     "anim": "blur",
+     "dur": 0.7,
+     "delay": 0.12
+    },
+    {
+     "id": "fl",
+     "type": "shape",
+     "x": 110,
+     "y": 1010,
+     "w": 1700,
+     "h": 2,
+     "shape": "rect",
+     "fill": "rgba(255,255,255,0.14)",
+     "radius": 0,
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "anim": "fade",
+     "dur": 0.4,
+     "delay": 0
+    },
+    {
+     "id": "fn",
+     "type": "text",
+     "x": 110,
+     "y": 1022,
+     "w": 1200,
+     "h": 36,
+     "html": "김태의 · 소방위 · 인천소방학교 지휘역량강화센터",
+     "fs": 24,
+     "color": "#A9B8D0",
+     "weight": 500,
+     "align": "left",
+     "lh": 1.45,
+     "anim": "fade",
+     "dur": 0.4,
+     "delay": 0.2
+    },
+    {
+     "id": "fp",
+     "type": "text",
+     "x": 1510,
+     "y": 1022,
+     "w": 300,
+     "h": 36,
+     "html": "24 / 25",
+     "fs": 24,
+     "color": "#FFFFFF",
+     "weight": 800,
+     "align": "right",
+     "lh": 1.45,
+     "anim": "fade",
+     "dur": 0.4,
+     "delay": 0.2
+    },
+    {
+     "id": "fb",
+     "type": "shape",
+     "x": 110,
+     "y": 1007,
+     "w": 1346,
+     "h": 6,
+     "shape": "rect",
+     "fill": "#FF7A1A",
+     "radius": 0,
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "anim": "wipe",
+     "dur": 0.7,
+     "delay": 0.1
+    },
+    {
+     "id": "nwl0",
+     "type": "text",
+     "x": 110,
+     "y": 240,
+     "w": 800,
+     "h": 40,
+     "html": "2027 현장지휘관 자격인증 운영계획(안)",
+     "fs": 26,
+     "color": "#A9B8D0",
+     "weight": 600,
+     "align": "left",
+     "lh": 1.45,
+     "anim": "fade",
+     "dur": 0.7,
+     "delay": 0.3
+    },
+    {
+     "id": "nwn0",
+     "type": "text",
+     "x": 104,
+     "y": 284,
+     "w": 860,
+     "h": 140,
+     "html": "<span data-count=\"15\">15</span><span style=\"font-size:44px;color:#DCE4F0\">개 기수</span>",
+     "fs": 104,
+     "color": "#FF7A1A",
+     "weight": 800,
+     "align": "left",
+     "lh": 1.1,
+     "anim": "zoom",
+     "dur": 0.7,
+     "delay": 0.4
+    },
+    {
+     "id": "nws0",
+     "type": "text",
+     "x": 110,
+     "y": 430,
+     "w": 800,
+     "h": 40,
+     "html": "선착대장 1 · 지휘대장(령) 8 · 지휘대장(경) 6",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "weight": 600,
+     "align": "left",
+     "lh": 1.45,
+     "anim": "rise",
+     "dur": 0.7,
+     "delay": 0.6
+    },
+    {
+     "id": "nwl1",
+     "type": "text",
+     "x": 990,
+     "y": 240,
+     "w": 800,
+     "h": 40,
+     "html": "새로 만들고 있는 교안",
+     "fs": 26,
+     "color": "#A9B8D0",
+     "weight": 600,
+     "align": "left",
+     "lh": 1.45,
+     "anim": "fade",
+     "dur": 0.7,
+     "delay": 0.45
+    },
+    {
+     "id": "nwn1",
+     "type": "text",
+     "x": 984,
+     "y": 284,
+     "w": 860,
+     "h": 140,
+     "html": "<span data-count=\"4\">4</span><span style=\"font-size:44px;color:#DCE4F0\">개 과정</span>",
+     "fs": 104,
+     "color": "#FF7A1A",
+     "weight": 800,
+     "align": "left",
+     "lh": 1.1,
+     "anim": "zoom",
+     "dur": 0.7,
+     "delay": 0.55
+    },
+    {
+     "id": "nws1",
+     "type": "text",
+     "x": 990,
+     "y": 430,
+     "w": 800,
+     "h": 40,
+     "html": "자격인증 2 · XVR 지휘훈련 대비 1 · 소방안전관리자 1",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "weight": 600,
+     "align": "left",
+     "lh": 1.45,
+     "anim": "rise",
+     "dur": 0.7,
+     "delay": 0.75
+    },
+    {
+     "id": "nwc0",
+     "type": "shape",
+     "x": 110,
+     "y": 520,
+     "w": 820,
+     "h": 210,
+     "shape": "round",
+     "fill": "rgba(255,255,255,0.055)",
+     "radius": 20,
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "anim": "rise",
+     "dur": 0.7,
+     "delay": 0.0,
+     "stroke": "rgba(255,122,26,0.5)",
+     "sw": 2,
+     "step": 1,
+     "idle": "trace",
+     "idleC": "255,140,60",
+     "idleA": 0.7,
+     "idleP": 6,
+     "idleAt": 1
+    },
+    {
+     "id": "nwb0",
+     "type": "shape",
+     "x": 110,
+     "y": 548,
+     "w": 6,
+     "h": 154,
+     "shape": "rect",
+     "fill": "#FF7A1A",
+     "radius": 3,
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "anim": "rise",
+     "dur": 0.5,
+     "delay": 0.05,
+     "step": 1
+    },
+    {
+     "id": "nwa0",
+     "type": "text",
+     "x": 150,
+     "y": 544,
+     "w": 740,
+     "h": 36,
+     "html": "자격인증 · 선착대장",
+     "fs": 24,
+     "color": "#FF7A1A",
+     "weight": 800,
+     "align": "left",
+     "lh": 1.45,
+     "anim": "rise",
+     "dur": 0.7,
+     "delay": 0.05,
+     "step": 1
+    },
+    {
+     "id": "nwt0",
+     "type": "text",
+     "x": 150,
+     "y": 584,
+     "w": 760,
+     "h": 56,
+     "html": "「실기평가표 해설」",
+     "fs": 32,
+     "color": "#FFFFFF",
+     "weight": 800,
+     "align": "left",
+     "lh": 1.45,
+     "anim": "rise",
+     "dur": 0.7,
+     "delay": 0.1,
+     "step": 1
+    },
+    {
+     "id": "nwd0",
+     "type": "text",
+     "x": 150,
+     "y": 648,
+     "w": 760,
+     "h": 56,
+     "html": "출동부터 지휘권 이양까지 13개 지표 · 120분",
+     "fs": 26,
+     "color": "#DCE4F0",
+     "weight": 500,
+     "align": "left",
+     "lh": 1.45,
+     "anim": "rise",
+     "dur": 0.7,
+     "delay": 0.15,
+     "step": 1
+    },
+    {
+     "id": "nwc1",
+     "type": "shape",
+     "x": 990,
+     "y": 520,
+     "w": 820,
+     "h": 210,
+     "shape": "round",
+     "fill": "rgba(255,255,255,0.055)",
+     "radius": 20,
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "anim": "rise",
+     "dur": 0.7,
+     "delay": 0.12,
+     "stroke": "rgba(255,255,255,0.16)",
+     "sw": 2,
+     "step": 1
+    },
+    {
+     "id": "nwb1",
+     "type": "shape",
+     "x": 990,
+     "y": 548,
+     "w": 6,
+     "h": 154,
+     "shape": "rect",
+     "fill": "#FF7A1A",
+     "radius": 3,
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "anim": "rise",
+     "dur": 0.5,
+     "delay": 0.16999999999999998,
+     "step": 1
+    },
+    {
+     "id": "nwa1",
+     "type": "text",
+     "x": 1030,
+     "y": 544,
+     "w": 740,
+     "h": 36,
+     "html": "자격인증 · 현장지휘관",
+     "fs": 24,
+     "color": "#FF7A1A",
+     "weight": 800,
+     "align": "left",
+     "lh": 1.45,
+     "anim": "rise",
+     "dur": 0.7,
+     "delay": 0.16999999999999998,
+     "step": 1
+    },
+    {
+     "id": "nwt1",
+     "type": "text",
+     "x": 1030,
+     "y": 584,
+     "w": 760,
+     "h": 56,
+     "html": "「긴급구조통제단 운영 실무」",
+     "fs": 32,
+     "color": "#FFFFFF",
+     "weight": 800,
+     "align": "left",
+     "lh": 1.45,
+     "anim": "rise",
+     "dur": 0.7,
+     "delay": 0.22,
+     "step": 1
+    },
+    {
+     "id": "nwd1",
+     "type": "text",
+     "x": 1030,
+     "y": 648,
+     "w": 760,
+     "h": 56,
+     "html": "소방위 ~ 소방령 현장지휘관 대상 · 120분",
+     "fs": 26,
+     "color": "#DCE4F0",
+     "weight": 500,
+     "align": "left",
+     "lh": 1.45,
+     "anim": "rise",
+     "dur": 0.7,
+     "delay": 0.27,
+     "step": 1
+    },
+    {
+     "id": "nwc2",
+     "type": "shape",
+     "x": 110,
+     "y": 760,
+     "w": 820,
+     "h": 210,
+     "shape": "round",
+     "fill": "rgba(255,255,255,0.055)",
+     "radius": 20,
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "anim": "rise",
+     "dur": 0.7,
+     "delay": 0.24,
+     "stroke": "rgba(255,255,255,0.16)",
+     "sw": 2,
+     "step": 1
+    },
+    {
+     "id": "nwb2",
+     "type": "shape",
+     "x": 110,
+     "y": 788,
+     "w": 6,
+     "h": 154,
+     "shape": "rect",
+     "fill": "#FF7A1A",
+     "radius": 3,
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "anim": "rise",
+     "dur": 0.5,
+     "delay": 0.29,
+     "step": 1
+    },
+    {
+     "id": "nwa2",
+     "type": "text",
+     "x": 150,
+     "y": 784,
+     "w": 740,
+     "h": 36,
+     "html": "XVR 지휘훈련 대비",
+     "fs": 24,
+     "color": "#FF7A1A",
+     "weight": 800,
+     "align": "left",
+     "lh": 1.45,
+     "anim": "rise",
+     "dur": 0.7,
+     "delay": 0.29,
+     "step": 1
+    },
+    {
+     "id": "nwt2",
+     "type": "text",
+     "x": 150,
+     "y": 824,
+     "w": 760,
+     "h": 56,
+     "html": "「다수사상자 현장, 지휘관은 무엇을 세는가」",
+     "fs": 32,
+     "color": "#FFFFFF",
+     "weight": 800,
+     "align": "left",
+     "lh": 1.45,
+     "anim": "rise",
+     "dur": 0.7,
+     "delay": 0.33999999999999997,
+     "step": 1
+    },
+    {
+     "id": "nwd2",
+     "type": "text",
+     "x": 150,
+     "y": 888,
+     "w": 760,
+     "h": 56,
+     "html": "임시의료소 사상자 파악 실무 · 90분",
+     "fs": 26,
+     "color": "#DCE4F0",
+     "weight": 500,
+     "align": "left",
+     "lh": 1.45,
+     "anim": "rise",
+     "dur": 0.7,
+     "delay": 0.39,
+     "step": 1
+    },
+    {
+     "id": "nwc3",
+     "type": "shape",
+     "x": 990,
+     "y": 760,
+     "w": 820,
+     "h": 210,
+     "shape": "round",
+     "fill": "rgba(255,255,255,0.055)",
+     "radius": 20,
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "anim": "rise",
+     "dur": 0.7,
+     "delay": 0.36,
+     "stroke": "rgba(255,255,255,0.16)",
+     "sw": 2,
+     "step": 1
+    },
+    {
+     "id": "nwb3",
+     "type": "shape",
+     "x": 990,
+     "y": 788,
+     "w": 6,
+     "h": 154,
+     "shape": "rect",
+     "fill": "#FF7A1A",
+     "radius": 3,
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "anim": "rise",
+     "dur": 0.5,
+     "delay": 0.41,
+     "step": 1
+    },
+    {
+     "id": "nwa3",
+     "type": "text",
+     "x": 1030,
+     "y": 784,
+     "w": 740,
+     "h": 36,
+     "html": "소방안전관리자반",
+     "fs": 24,
+     "color": "#FF7A1A",
+     "weight": 800,
+     "align": "left",
+     "lh": 1.45,
+     "anim": "rise",
+     "dur": 0.7,
+     "delay": 0.41,
+     "step": 1
+    },
+    {
+     "id": "nwt3",
+     "type": "text",
+     "x": 1030,
+     "y": 824,
+     "w": 760,
+     "h": 56,
+     "html": "「공기호흡기 착용 이론 · 실습」",
+     "fs": 32,
+     "color": "#FFFFFF",
+     "weight": 800,
+     "align": "left",
+     "lh": 1.45,
+     "anim": "rise",
+     "dur": 0.7,
+     "delay": 0.45999999999999996,
+     "step": 1
+    },
+    {
+     "id": "nwd3",
+     "type": "text",
+     "x": 1030,
+     "y": 888,
+     "w": 760,
+     "h": 56,
+     "html": "2인 1조 착용 실습 · 120분",
+     "fs": 26,
+     "color": "#DCE4F0",
+     "weight": 500,
+     "align": "left",
+     "lh": 1.45,
+     "anim": "rise",
+     "dur": 0.7,
+     "delay": 0.51,
+     "step": 1
+    }
+   ],
+   "notes": "[시간] 40초 · 클릭 1번\n지금은 2027년 현장지휘관 자격인증을 준비하고 있습니다. 운영계획(안) 기준으로 선착대장 1기, 지휘대장 14기, 모두 15개 기수입니다.\n(클릭 1) 그래서 이번 겨울에는 교안부터 새로 만들고 있습니다. 선착대장 실기평가표 해설, 긴급구조통제단 운영 실무, 다수사상자 현장의 사상자 파악, 그리고 소방안전관리자반 공기호흡기 실습까지 네 과정입니다.\n[출처] 「2027년 현장지휘관 자격인증 교재 · 인쇄물 소요(안) v2」(과정별 기수: 선착대장 1 · 지휘대장(령) 8 · 지휘대장(경) 6), TAESTEP 교안 4개(실기평가표 해설 · 긴급구조통제단 운영 실무 · 다수사상자 현장 · 공기호흡기 착용 V4, 2026. 12. 26.~28. 저장).\n[확인 필요] 15개 기수는 운영계획(안) 숫자다. 확정되면 고친다. 교안은 작성 중이며 실제 교육 일정은 넣지 않았다."
   },
   {
    "id": "close",
@@ -15806,7 +16053,7 @@
      "y": 200,
      "w": 900,
      "h": 44,
-     "html": "CLOSING",
+     "html": "맺으며",
      "fs": 26,
      "color": "#FF7A1A",
      "weight": 800,
@@ -15993,5 +16240,5 @@
   }
  ],
  "created": "2026-12-05T16:30:00.000Z",
- "modified": "2026-12-27T13:41:58.688Z"
+ "modified": "2026-12-28T00:33:25.000Z"
 }
