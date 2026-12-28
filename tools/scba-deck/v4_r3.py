@@ -653,7 +653,36 @@ def p24(s):
     s['els'][:0] = back; s['els'] += pics + [R('r3-24c', PX, PY + PH, PW, 52, '#212225', anim='none'), cap] + cred(24, 1, BOOK.replace('장비 ', '')) + cred(24, 2, FILM)
     note(s, 24, '22 · 23장과 같은 틀. 처음에는 벗는 영상이 보이고, 다음을 누르면 영상이 멈추면서 그 단계의 사진으로 바뀜(영상을 다시 보려면 이전으로 돌아가서 누름). 9번은 교육 영상에 동작이 따로 보이지 않아 1급 교재 138쪽 대기호흡장치 사진으로 짚음(공기차단 버튼은 사진에서 확인되지 않아 표시하지 않음 — 실물로 보여 줌). 10~12번은 교육 영상 5:11 · 5:37 · 5:43 화면. 문구 · 클릭 4번 그대로')
 
-FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11, 12: p12, 13: p13, 14: p14, 15: p15, 16: p16, 17: p17, 18: p18, 19: p19, 20: p20, 21: p21, 22: p22, 23: p23, 24: p24}
+def p25(s):
+    # 실습 한 차례의 시간 줄(착용 전 · 착용 중 · 교대 전)은 그대로, 칸을 키우고 지금 구간만 호박색. 중지 신호는 세 토막 흐름
+    drop(s, 'r3-25*')
+    for e in s['els']: e.pop('ao', None)
+    X = (128, 550, 972, 1394); W = 398; Y = 424; H = 288
+    ids = (('s0560', 's0561'), ('s0564', 's0565'), ('s0568', 's0569'), ('s0572', 's0573')); back = []
+    for k, (h, t) in enumerate(ids):
+        st = k + 1
+        back += [R(f'r3-25b{k}', X[k], Y, W, H, '#212225', step=st, anim='wipe', dur=0.45, delay=0), dict(R(f'r3-25e{k}', X[k], Y, W, 4, AMB, step=st, anim='wipe', dur=0.6, delay=0.1), exit=st + 1, exitAnim='fade')]
+        el(s, h).update(x=X[k] + 28, y=Y + 32, w=W - 56, h=60, fs=42, lh=1.3, color=AMB if k == 1 else HEAD, anim='rise', dur=0.45, delay=0.2, rk=k * 2 + 1)
+        el(s, t).update(rk=k * 2 + 2, x=X[k] + 28, y=Y + 106, w=W - 44, h=164, fs=30, lh=1.5, anim='rise', dur=0.45, delay=0.3)
+    el(s, 's0569')['html'] = '뛰지 않음 · 제자리 걷기만 ·<br>등지게는 내려놓기<br>(던지지 않음)'
+    for i, x, w in (('s25-b0', X[0], W), ('s25-b1', X[1], W * 2 + 24), ('s25-b2', X[3], W)): el(s, i).update(x=x, y=346, w=w, h=62, fill='#2D2D30', fs=30, color=HEAD, dur=0.6)
+    # 대원: 조금 크게. 줄 위에 발이 닿게(발끝 346)
+    cx = [x + W / 2 for x in X]; px = [-60] + cx
+    for k in range(4):
+        w, h = 66, 150; cy = 346 - h / 2 + 3
+        el(s, f's25-wk{k + 1}').update(x=round(cx[k] - w / 2), y=round(cy - h / 2), w=w, h=h, walkHip=64, path=f'M {px[k]:.0f} {cy:.0f} L {cx[k]:.0f} {cy:.0f}')
+    # 중지 신호: 손 들기 → 강사 부르기 → 안전 확인 전 재개 금지
+    y = 740; key = el(s, 'sfkey'); s['els'].remove(key)
+    key.update(rk=20, x=156, y=y + 44, w=200, h=56, html='<b>중지 신호</b>', fs=36, lh=1.4, color=AMB, anim='rise', dur=0.45, delay=0.15)
+    el(s, 's25-l').update(x=128, y=y, w=1664, h=140, fill='#212225', dur=0.6)
+    tail = [R('r3-25k', 128, y, 4, 140, AMB, step=5, anim='fade', dur=0.35), key]
+    for k, (x, w, t) in enumerate(((390, 260, '착용자가 손을 들면'), (722, 420, '확인자는 즉시 강사를 부릅니다.'), (1207, 520, '안전 확인 전에는 재개하지 않습니다.'))):
+        tail.append(T(f'r3-25f{k}', x, y + 46, w, 52, t, 32, HEAD, 600, lh=1.5, step=5, anim='rise', dur=0.45, delay=0.35 + k * 0.45, rk=21 + k))
+        if k: tail.append(T(f'r3-25a{k}', x - 64, y + 46, 36, 52, '→', 32, AMB, 600, lh=1.5, step=5, anim='fade', dur=0.35, delay=0.2 + k * 0.45, rd=0))
+    s['els'][:0] = back; s['els'] += tail
+    note(s, 25, '시간 줄(착용 전 · 착용 중 · 교대 전)과 걷는 대원은 그대로 두고 네 수칙을 큰 칸으로, 대원은 조금 크게. 마지막 클릭의 중지 신호는 「손 들기 → 강사 부르기 → 안전 확인 전 재개 금지」 순서로 차례로 나옴. 문구 · 클릭 5번 그대로')
+
+FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11, 12: p12, 13: p13, 14: p14, 15: p15, 16: p16, 17: p17, 18: p18, 19: p19, 20: p20, 21: p21, 22: p22, 23: p23, 24: p24, 25: p25}
 def main():
     d = json.load(open(V4, encoding='utf-8'))
     for a in sys.argv[1:]:
