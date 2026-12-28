@@ -755,7 +755,7 @@ def p29(s):
     LW = 640; Y1 = 344; Y2 = 638; H = 277
     back = [R('r3-29b1', 128, Y1, LW, H, '#212225', anim='fade', delay=0.1), R('r3-29b2', 128, Y2, LW, H, '#212225', anim='fade', delay=0.18),
             R('r3-29e1', 128, Y1, 6, H, AMB, step=1, anim='fade', dur=0.35, exit=2, exitAnim='fade'), R('r3-29e2', 128, Y2, 6, H, AMB, step=2, anim='fade', dur=0.35)]
-    el(s, 's0749').update(x=128, y=216, w=LW, h=108, fs=32, lh=1.45, weight=600, color='#D6D2C9', valign='middle', anim='fade', html='활동지 1번은 떠올린 건물마다 답이 다릅니다<br>→ <b>두세 명</b>만 발표')
+    el(s, 's0749').update(x=128, y=216, w=LW, h=108, fs=32, lh=1.45, weight=600, color='#D6D2C9', valign='middle', anim='fade', html='활동지 1번은 떠올린 건물마다 답이 다릅니다<br>→ <b>한 분</b>만 발표')
     for y, st, n, h, t in ((Y1, 1, 's0751', 's0752', 's0753'), (Y2, 2, 's0755', 's0756', 's0757')):
         el(s, n).update(x=156, y=y + 22, w=70, h=100, fs=92, lh=1.05, font=NUM, weight=400, color='#8B877F', align='left', anim='rise', dur=0.45, step=st)
         el(s, h).update(x=236, y=y + 26, w=516, h=112, fs=40, lh=1.35, weight=800, color=HEAD, anim='rise', dur=0.45, delay=0.08, step=st)
@@ -776,9 +776,53 @@ def p29(s):
                 T(f'r3-29l{k}', x + 58, CY + 18, 150, 40, lab, 28, '#D6D2C9', 600, lh=1.4, step=2, anim='fade', delay=0.4 + k * 0.08, rk=80 + k * 2)]
         el(s, f'q2chip{k}').update(x=x + 58, y=CY + 56, w=170, h=58, html=v, fs=42, lh=1.3, weight=800, color=c, align='left', anim='rise', dur=0.4, delay=d + 0.05, step=3, rk=81 + k * 2)
     s['els'][:0] = back; s['els'] += top
-    note(s, 29, '판정 꼬리표가 사진 속 용기 · 상자 · 보관함을 가리던 것을 사진 아래 칸 넷(가 반출 · 나 표지 · 다 손상 · 라 개수)으로 내리고, 사진에는 같은 글자의 고리만 남김. 두 번째 클릭에 항목 이름이 먼저 보이고 세 번째 클릭에 판정이 차례로 열림. 고리가 어긋나지 않게 사진이 천천히 커지던 움직임은 뺌. 문구 · 근거 · 클릭 3번 그대로')
+    note(s, 29, '판정 꼬리표가 사진 속 용기 · 상자 · 보관함을 가리던 것을 사진 아래 칸 넷(가 반출 · 나 표지 · 다 손상 · 라 개수)으로 내리고, 사진에는 같은 글자의 고리만 남김. 두 번째 클릭에 항목 이름이 먼저 보이고 세 번째 클릭에 판정이 차례로 열림. 고리가 어긋나지 않게 사진이 천천히 커지던 움직임은 뺌. 발표 인원 「두세 명」은 1번 칸 · 노트와 같은 「한 분」으로 맞춤(사용자 결정 2026-12-28). 다른 문구 · 근거 · 클릭 3번 그대로')
 
-FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11, 12: p12, 13: p13, 14: p14, 15: p15, 16: p16, 17: p17, 18: p18, 19: p19, 20: p20, 21: p21, 22: p22, 23: p23, 24: p24, 25: p25, 26: p26, 27: p27, 28: p28, 29: p29}
+def p30(s):
+    # 숫자마다 뜻이 보이는 작은 그림: 층수 · 좌석 100 · 층마다 둘 / 15분 칸 · 용기 눈금 · 나가는 문
+    drop(s, 'r3-30*', 'nm-*', 'nm0u*', 'nm1u*')
+    for e in s['els']: e.pop('ao', None)
+    G = '#D6D2C9'; D = '#4A4946'; M = '#8B877F'; pic_ = []
+    def B(i, x, y, w, h, c, st, d, **kw): pic_.append(R(f'r3-30p{i}', x, y, w, h, c, step=st, dur=0.35, delay=round(d, 2), **{'anim': 'fade', **kw}))
+    def draw(kind, i, cx, y, st, d):   # 그림 자리: 가운데 cx, 높이 120
+        if kind in (7, 5):   # 맨 아래 한 층은 땅 밑(지하층 포함) — 아래층부터 쌓임
+            for f in range(kind): B(f'{i}f{f}', cx - 42, y + 107 - f * 17 - (4 if f else 0), 84, 13, M if f == 0 else G, st, d + 0.1 + f * 0.07)
+            B(f'{i}g', cx - 54, y + 102, 108, 3, M, st, d)
+        elif kind == 100:
+            pic_.append({'id': f'r3-30p{i}', 'type': 'image', 'x': cx - 56, 'y': y + 4, 'w': 112, 'h': 112, 'src': 'media/scba-n-seats.svg', 'radius': 0, 'fit': 'contain', 'step': st, 'anim': 'wipe', 'dur': 0.8, 'delay': d + 0.1, 'mask': 'none', 'color': None, 'alt': '좌석을 나타내는 점 100개'})
+        elif kind == 2:
+            for f in range(3):
+                B(f'{i}l{f}', cx - 54, y + 36 + f * 40, 108, 3, M, st, d + f * 0.12)
+                for t in (0, 1): B(f'{i}c{f}{t}', cx - 28 + t * 38, y + 8 + f * 40, 18, 28, G, st, d + 0.1 + f * 0.12, shape='round', radius=6)
+        elif kind == 30:
+            for q in range(4): B(f'{i}q{q}', cx - 54 + q % 2 * 56, y + 6 + q // 2 * 56, 52, 52, G if q < 2 else D, st, d + 0.1 + q * 0.1)
+        elif kind in (55, 270):
+            fh = round(102 * kind / 300); B(f'{i}n', cx - 13, y, 26, 12, M, st, d); B(f'{i}t', cx - 32, y + 14, 64, 106, D, st, d, shape='round', radius=12)
+            B(f'{i}v', cx - 30, y + 118 - fh, 60, fh, AMB if kind == 55 else G, st, d + 0.25, shape='round', radius=10, anim='rise')
+        else:
+            B(f'{i}d', cx - 38, y + 2, 76, 116, 'transparent', st, d, stroke=G, sw=5)
+            pic_.append(T(f'r3-30p{i}a', cx - 38, y + 26, 76, 66, '→', 48, G, 700, lh=1.3, align='center', step=st, anim='left', dur=0.45, delay=d + 0.25, rd=0))
+    N = (('7', '층 이상'), ('5', '층 이상'), ('100', '명 이상'), ('2', '개 이상')), (('30', '분 이상'), ('55', 'bar 이하'), ('200', 'L 이상'), ('270', 'bar 이상'))
+    back = []; top = []; W = 406; H = 290
+    for g in (0, 1):
+        x0 = (128, 972)[g]; st = g + 1
+        el(s, f'nmlab{g}').update(x=x0, y=210, w=820, h=44, fs=30, lh=1.4, color='#D6D2C9', anim='rise', dur=0.4, rk=1 + g * 20)
+        for k in range(4):
+            x = x0 + (k % 2) * (W + 8); y = 264 + (k // 2) * (H + 8); d = 0.1 + k * 0.14; n, u = N[g][k]; hot = n == '55'
+            back.append(R(f'r3-30b{g}{k}', x, y, W, H, '#212225', anim='fade', delay=0.05 + (g * 4 + k) * 0.03))
+            if hot: back.append(R('r3-30e', x, y, 6, H, AMB, step=st, anim='fade', dur=0.35, delay=d))
+            el(s, f'nm{g}n{k}').update(x=x + 24, y=y + 18, w=200, h=128, fs=132, lh=0.98, color=AMB if hot else HEAD, anim='rise', dur=0.45, delay=d, rk=2 + g * 20 + k * 4, html=n)
+            top.append(T(f'r3-30u{g}{k}', x + 34 + len(n) * 53, y + 92, 130, 42, u, 28, SUB, 700, lh=1.4, step=st, anim='rise', dur=0.45, delay=d, rk=2.5 + g * 20 + k * 4))
+            draw(int(n), f'{g}{k}', x + 334, y + 24, st, d + 0.1)
+            el(s, f'nm{g}l{k}').update(x=x + 24, y=y + 156, w=W - 36, h=84, fs=28, lh=1.4, weight=700, color='#ECE9E2', valign='top', anim='rise', dur=0.45, delay=d + 0.08, rk=3 + g * 20 + k * 4)
+            el(s, f'nm{g}s{k}').update(x=x + 24, y=y + 242, w=W - 36, h=36, fs=24, lh=1.4, color='#B9B4AA', valign='top', anim='fade', dur=0.45, delay=d + 0.15, rk=4 + g * 20 + k * 4)
+    back.append(R('r3-30k', 128, 868, 1664, 76, '#2D2D30', step=3, anim='wipe', dur=0.45))
+    el(s, 'nmkey')['html'] = el(s, 'nmkey')['html'].replace('이상 · 기록', '이상\u00a0· 기록')
+    el(s, 'nmkey').update(x=156, y=880, w=1600, h=52, fs=34, lh=1.5, weight=600, color='#D6D2C9', anim='rise', dur=0.45, delay=0.2, rk=60)
+    s['els'][:0] = back; s['els'] += top + pic_
+    note(s, 30, '가지 그림을 숫자마다 뜻이 보이는 작은 그림으로 바꿈 — 7 · 5는 층(맨 아래 한 칸은 지하층), 100은 좌석 점 100개, 2는 층마다 용기 둘, 30은 15분 칸 두 개, 55 · 270은 300 bar 용기에 찬 높이, 200은 나가는 문. 그림은 설명용. 숫자 · 문구 · 근거 · 클릭 3번 그대로')
+
+FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11, 12: p12, 13: p13, 14: p14, 15: p15, 16: p16, 17: p17, 18: p18, 19: p19, 20: p20, 21: p21, 22: p22, 23: p23, 24: p24, 25: p25, 26: p26, 27: p27, 28: p28, 29: p29, 30: p30}
 def main():
     d = json.load(open(V4, encoding='utf-8'))
     for a in sys.argv[1:]:
