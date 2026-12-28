@@ -6971,6 +6971,22 @@
   {
    "src": "media/scba-p-hose.jpg",
    "name": "공기호흡기 면체 호스 연결부(1급 교재 장비 사진)"
+  },
+  {
+   "src": "media/scba-p-gauge.jpg",
+   "name": "공기호흡기 용기밸브 · 압력계(1급 교재 장비 사진)"
+  },
+  {
+   "src": "media/scba-p-breath.jpg",
+   "name": "공기호흡기 양압 전환(중앙소방학교 교육 영상 화면)"
+  },
+  {
+   "src": "media/scba-p-bypass.jpg",
+   "name": "공기호흡기 바이패스 밸브 확인(중앙소방학교 교육 영상 화면)"
+  },
+  {
+   "src": "media/scba-p-seal.jpg",
+   "name": "공기호흡기 양압 상태 확인(중앙소방학교 교육 영상 화면)"
   }
  ]
 }

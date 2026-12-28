@@ -578,38 +578,65 @@ def rail(s):
     # 길잡이: 알약 · 빛 없이 글자와 숫자만(engine look:"flat"). 22~24장 공통
     el(s, 'wgrail').update(look='flat', y=200, h=60)
 
+PX, PY, PW, PH = 1060, 296, 732, 544
+def rows(s, n, pre):
+    # 착용 카드 공통(22~24장): 왼쪽 네 줄(큰 번호). 뒤에 깔 칸을 돌려줌
+    X, W, H, G = 128, 900, 140, 12; back = []; tiles = []
+    for k in range(4):
+        y = PY + k * (H + G); st = k + 1
+        back += [R(f'r3-{n}b{k}', X, y, W, H, '#212225', step=st, anim='wipe', dur=0.45, delay=0), R(f'r3-{n}e{k}', X, y, 4, H, AMB, step=st, anim='fade', dur=0.35, delay=0)]
+        el(s, f'{pre}n{k}').update(x=X + 36, y=y + 24, w=90, h=96, fs=100, lh=0.98, weight=400, font=NUM, color=AMB, anim='rise', dur=0.45, delay=0.15)
+        el(s, f'{pre}h{k}').update(x=X + 140, y=y + 18, w=740, h=56, fs=42, lh=1.3, color=HEAD, anim='rise', dur=0.45, delay=0.22)
+        el(s, f'{pre}s{k}').update(x=X + 140, y=y + 76, w=744, h=46, fs=31, lh=1.4, color='#D6D2C9', anim='rise', dur=0.45, delay=0.3)
+        tiles.append([st, [f'r3-{n}e{k}', f'{pre}n{k}', f'{pre}h{k}', f'{pre}s{k}']])
+    el(s, 'wgrail')['tiles'] = tiles; return back
+def pic(n, k, src, py, alt): return dict(id=f'r3-{n}p{k}', type='image', src=f'media/scba-p-{src}.jpg', x=PX, y=PY, w=PW, h=PH, fit='cover', px=50, py=py, mask='none', color=None, alt=alt, step=k + 1, anim='wipe', dur=0.6, delay=0.1, rd=0)
+def ring(i, cx, cy, r, st, dl): return dict(id=i, type='shape', shape='ellipse', x=round(cx - r), y=round(cy - r), w=2 * r, h=2 * r, fill='transparent', stroke=AMB, sw=5, html='', fs=24, color=INK, step=st, anim='zoom', dur=0.45, delay=dl)
+BOOK, FILM = '한국소방안전원 1급 교재 장비 사진', '중앙소방학교 교육 영상 화면'
+def cred(n, st, t): return [R(f'r3-{n}c{st}', PX, PY + PH, PW, 52, '#212225', step=st, anim='fade', dur=0.3, delay=0.1), T(f'r3-{n}c{st}t', PX + 24, PY + PH + 7, PW - 48, 40, t, 26, SUB, 400, lh=1.45, step=st, anim='fade', dur=0.3, delay=0.2, rd=0)]
+
 def p22(s):
     # 네 칸 표 → 왼쪽 네 줄(큰 번호) + 오른쪽 사진이 클릭마다 그 단계의 실제 사진으로 바뀜
     drop(s, 'r3-22*', 'card1t*'); rail(s)
     for e in s['els']: e.pop('ao', None)
-    X, W, Y, H, G = 128, 900, 296, 140, 12; back = []; tiles = []
-    for k in range(4):
-        y = Y + k * (H + G); st = k + 1
-        back += [R(f'r3-22b{k}', X, y, W, H, '#212225', step=st, anim='wipe', dur=0.45, delay=0), R(f'r3-22e{k}', X, y, 4, H, AMB, step=st, anim='fade', dur=0.35, delay=0)]
-        el(s, f'card1n{k}').update(x=X + 36, y=y + 24, w=90, h=96, fs=100, lh=0.98, weight=400, font=NUM, color=AMB, anim='rise', dur=0.45, delay=0.15)
-        el(s, f'card1h{k}').update(x=X + 140, y=y + 18, w=740, h=56, fs=42, lh=1.3, color=HEAD, anim='rise', dur=0.45, delay=0.22)
-        el(s, f'card1s{k}').update(x=X + 140, y=y + 76, w=744, h=46, fs=31, lh=1.4, color='#D6D2C9', anim='rise', dur=0.45, delay=0.3)
-        tiles.append([st, [f'r3-22e{k}', f'card1n{k}', f'card1h{k}', f'card1s{k}']])
+    back = rows(s, 22, 'card1')
     el(s, 'card1s3')['html'] = '턱부터 밀착 → 설명서에 따라 얼굴과 면체의 밀착 확인'
-    el(s, 'wgrail')['tiles'] = tiles
     # 오른쪽 사진: 처음에는 다 쓴 모습, 클릭마다 그 단계
-    PX, PW, PH = 1060, 732, 544
+    Y = PY
     b = el(s, 's0508'); b.pop('kb', None); b.update(x=PX, y=Y, w=PW, h=PH, py=8, fit='cover', rd=0)
     cap = el(s, 's0509'); s['els'].remove(cap); cap.update(x=PX + 24, y=Y + PH + 7, w=PW - 48, h=40, fs=26, lh=1.45, color=SUB, anim='fade')
     pics = []
     for k, (src, py, alt) in enumerate((('check', 60, '무릎을 꿇은 대원이 바닥에 놓인 공기호흡기의 용기를 잡고 살펴본다.'), ('harness', 12, '대원이 공기호흡기 등지게를 메고 몸을 숙여 양손으로 끈을 당긴다.'),
                                         ('hose', 50, '면체에서 나온 호스가 등지게 어깨끈 쪽 연결부에 끼워져 있는 장비 사진.'), ('mask', 8, '무릎을 꿇은 대원이 면체를 두 손으로 잡아 얼굴에 맞춘다.'))):
-        pics.append(dict(id=f'r3-22p{k}', type='image', src=f'media/scba-p-{src}.jpg', x=PX, y=Y, w=PW, h=PH, fit='cover', px=50, py=py, mask='none', color=None, alt=alt, step=k + 1, anim='wipe', dur=0.6, delay=0.1, rd=0))
+        pics.append(pic(22, k, src, py, alt))
     z = PW / 860
-    pics.insert(3, dict(id='r3-22ring', type='shape', shape='ellipse', x=round(PX + 755 * z - 62), y=round(Y + 265 * z - 62), w=124, h=124, fill='transparent', stroke=AMB, sw=5, html='', fs=24, color=INK, step=3, anim='zoom', dur=0.45, delay=0.75))
+    pics.insert(3, ring('r3-22ring', PX + 755 * z, Y + 265 * z, 62, 3, 0.75))
     # 사진 출처 줄: 3번만 교재 사진
     strip = [R('r3-22c', PX, Y + PH, PW, 52, '#212225', anim='none'), cap]
-    swap = [R('r3-22c3', PX, Y + PH, PW, 52, '#212225', step=3, anim='fade', dur=0.3, delay=0.1), T('r3-22c3t', PX + 24, Y + PH + 7, PW - 48, 40, '한국소방안전원 1급 교재 장비 사진', 26, SUB, 400, lh=1.45, step=3, anim='fade', dur=0.3, delay=0.2, rd=0),
-            R('r3-22c4', PX, Y + PH, PW, 52, '#212225', step=4, anim='fade', dur=0.3, delay=0.1), T('r3-22c4t', PX + 24, Y + PH + 7, PW - 48, 40, cap['html'], 26, SUB, 400, lh=1.45, step=4, anim='fade', dur=0.3, delay=0.2, rd=0)]
+    swap = cred(22, 3, BOOK) + cred(22, 4, FILM)
     s['els'][:0] = back; s['els'] += pics + strip + swap
     note(s, 22, '네 칸 표를 큰 번호 네 줄로, 오른쪽 사진은 클릭마다 그 단계의 실제 사진으로 바뀜(처음 화면은 다 쓴 모습). 3번은 교육 영상에 연결 장면이 따로 없어 한국소방안전원 1급 교재 제2권 138쪽 장비 사진에서 연결부를 동그라미로 짚음 · 길잡이는 빛 · 알약 모양 없이 글자와 숫자만. 문구 · 클릭 4번 그대로')
 
-FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11, 12: p12, 13: p13, 14: p14, 15: p15, 16: p16, 17: p17, 18: p18, 19: p19, 20: p20, 21: p21, 22: p22, 23: rail, 24: rail}
+def p23(s):
+    # 22장과 같은 틀. 5번은 교재 장비 사진(영상은 메기 전에 바닥에서 밸브를 열어 교재 순서와 다름), 6~8번은 교육 영상의 그 동작
+    drop(s, 'r3-23*', 'card2t*'); rail(s)
+    for e in s['els']: e.pop('ao', None)
+    back = rows(s, 23, 'card2')
+    el(s, 'card2s0')['html'] = '압력 읽기 → 기준과 대조 · 교재 예시 270 bar 이상'
+    el(s, 'card2s2')['html'] = '강사 시범과 제품 설명서에 따라 작동 여부 확인'
+    el(s, 'card2s3')['html'] = '설명서대로 양압 확인 — 지속 누설 시 중지 · 보고'
+    b = el(s, 's0530'); b.pop('kb', None); b.update(x=PX, y=PY, w=PW, h=PH, py=8, fit='cover', rd=0)
+    cap = el(s, 's0531'); s['els'].remove(cap); cap.update(x=PX + 24, y=PY + PH + 7, w=PW - 48, h=40, fs=26, lh=1.45, color=SUB, anim='fade')
+    z = PW / 570; at = lambda x, y: (PX + (x - 790) * z, PY + (y - 500) * z)
+    vx, vy = at(1020, 722); gx, gy = at(1265, 662)
+    tag = lambda i, x, y, t, dl, al: T(i, round(x), round(y), 200, 44, t, 30, HEAD, 700, lh=1.4, align=al, step=1, anim='fade', dur=0.35, delay=dl, rd=0)
+    pics = [pic(23, 0, 'gauge', 50, '공기 용기 아래의 용기밸브와 어깨끈에 달린 둥근 압력계.'),
+            ring('r3-23ra', vx, vy, 60, 1, 0.7), tag('r3-23ta', vx + 34, vy + 54, '용기밸브', 0.85, 'left'), ring('r3-23rb', gx, gy, 66, 1, 1.1), tag('r3-23tb', gx - 262, gy + 24, '압력계', 1.25, 'right'),
+            pic(23, 1, 'breath', 50, '면체를 쓴 대원이 두 손으로 면체 앞 양압조정기를 잡고 있다.'), pic(23, 2, 'bypass', 50, '면체를 쓴 대원이 면체 옆 밸브를 손으로 잡고 확인한다.'), pic(23, 3, 'seal', 50, '면체를 쓴 대원이 한 손은 면체 앞에, 한 손은 면체 옆 가장자리에 대고 양압 상태를 확인한다.')]
+    s['els'][:0] = back; s['els'] += pics + [R('r3-23c', PX, PY + PH, PW, 52, '#212225', anim='none'), cap] + cred(23, 1, BOOK) + cred(23, 2, FILM)
+    note(s, 23, '22장과 같은 틀(큰 번호 네 줄 · 클릭마다 그 단계의 사진). 5번은 1급 교재 138쪽 장비 사진에서 용기밸브 · 압력계를 짚음 — 교육 영상은 등지게를 메기 전에 바닥에서 용기밸브를 열어 이 교안(수강생 교재 순서)과 달라 쓰지 않음. 6~8번은 교육 영상 「양압전환, 양압상태확인, 바이패스 밸브 확인」 구간의 화면(6번 2:01 · 8번 2:03 · 7번 2:07). 문구 · 270 bar · 클릭 4번 그대로')
+
+FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11, 12: p12, 13: p13, 14: p14, 15: p15, 16: p16, 17: p17, 18: p18, 19: p19, 20: p20, 21: p21, 22: p22, 23: p23, 24: rail}
 def main():
     d = json.load(open(V4, encoding='utf-8'))
     for a in sys.argv[1:]:
