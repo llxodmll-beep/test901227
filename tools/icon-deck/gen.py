@@ -69,7 +69,7 @@ def chrome(p, n, total, kicker, dark=False):
             dict(id="fb", type="shape", x=110, y=1007, w=max(8, round(1700 * n / total)), h=6, shape="rect", fill=ORG, radius=0, html="")]
 def slide(sid, els, bg, notes="", **kw):
     s = dict(id=sid, layout="free", bare=True, els=els, bg=bg, notes=notes, tr="morph"); s.update(kw); return s
-def src(no): return "media/ref-icon/icon-%02d%s.jpg" % (no, "-d" if no == 25 else "-b" if no in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 25, 41, 44, 49) else "")  # -b = 고친 판(25 는 -d = 방화복 현장지휘관 · Codex + 공식 새매, 44 는 fix2.py, 1~22 · 41 · 49 는 Codex 로 새로 그림)
+def src(no): return "media/ref-icon/icon-%02d%s.jpg" % (no, "-d" if no == 25 else "-c" if no == 41 else "-b" if no in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 25, 41, 44, 49) else "")  # -b = 고친 판(25 는 -d = 방화복 현장지휘관 · Codex + 공식 새매, 41 은 -c = 공식 새매(helmet41.py), 44 는 fix2.py, 1~22 · 41 · 49 는 Codex 로 새로 그림)
 def H1(p, t, fs=56): return T(p, 110, 116, 1700, 90, t, fs=fs, color=NAVY, weight=800, lh=1.2, anim="blur", dur=0.6)
 FLAG = {"~": ("#6B778C", "이름 추정"), "!": (ORG, "기준 주의")}
 
