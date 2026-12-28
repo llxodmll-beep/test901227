@@ -238,12 +238,31 @@ if CLEAN: s.view_layers[0].use_pass_z = True; s.view_layers[0].pass_alpha_thresh
 def depth(b):
     """깊이만 뽑아 가벼운 파일로 바꾸고 큰 파일은 지운다"""
     import OpenEXR; z = [c.pixels for q in OpenEXR.File(b + '.exr').parts for n, c in q.channels.items() if 'Depth' in n][0]; np.savez_compressed(b + '.npz', z=np.minimum(z, 60000).astype(np.float16)); os.remove(b + '.exr')
+CARS_ = {K[k].name for k in K if k[:2] == 'p_' or k in ('c1', 'c2', 'c3')}
+def carbox():
+    from bpy_extras.object_utils import world_to_camera_view as wv3
+    B_ = []
+    for o in bpy.data.objects:
+        if not o.data or o.data.name not in CARS_ or o.hide_render: continue
+        q = [wv3(s, co, o.matrix_world @ Vector(c)) for c in o.bound_box]
+        if min(v.z for v in q) < .5: q = [v for v in q if v.z > .5]
+        if not q: continue
+        x0, x1, y0, y1 = min(v.x for v in q), max(v.x for v in q), min(v.y for v in q), max(v.y for v in q)
+        if x1 < 0 or x0 > 1 or y1 < 0 or y0 > 1 or (x1 - x0) * PW < 7: continue
+        B_.append((x0, x1, y0, y1))
+    if not B_: return None
+    return [max(0, min(b[0] for b in B_) - .018), min(1, max(b[1] for b in B_) + .022), max(0, min(b[2] for b in B_) - .03), min(1, max(b[3] for b in B_) + .02)]
 print('build ok', N, flush=True)
 for f in range(F0, min(F1, N), ST):
     if MODE == 'orb' and FPS == 30 and f % 2 and orbpath.speed(f / FPS) < 16: continue      # 느린 구간은 한 장 걸러 그리고 post.py 가 잇는다
     p_ = '%s/%s_%04d.jpg' % (OUT, MODE, f)
     if os.path.exists(p_): continue
     t0 = time.time(); frame(f); tb = time.time()
+    if os.environ.get('SHOT'): look(*json.loads(os.environ['SHOT']))      # 정지 장면을 다른 자리에서(22쪽 확대 창, 2026-12-28)
+    if os.environ.get('CARBOX'):      # 주차 차량이 있는 자리만 다시 그린다(2026-12-28) — 나머지는 전에 그린 장에 붙인다(carpaste.py)
+        cb_ = carbox()
+        if not cb_: print(f, 'no car', flush=True); continue
+        s.render.use_border = True; s.render.use_crop_to_border = False; s.render.border_min_x, s.render.border_max_x, s.render.border_min_y, s.render.border_max_y = cb_; json.dump(cb_, open('%s/%s_%04d.box' % (OUT, MODE, f), 'w'))
     if CLEAN:      # 연기는 빼고 그린다 — 연기는 puff.py 가 깊이(z)를 보고 입체로 얹는다. CROP=1 이면 예전 연기가 있던 자리만 다시 그린다
         SB[0].hide_render = True
         b_ = [0, 1, 0, 1]
