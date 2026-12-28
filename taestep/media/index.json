@@ -6969,6 +6969,14 @@
    "name": "통제단 입체 아이콘 · 현장지휘관(새로 그린 판)"
   },
   {
+   "src": "media/iso/ic-board-n.png",
+   "name": "통제단 입체 아이콘 · 상황판(새로 그린 판)"
+  },
+  {
+   "src": "media/iso/ic-tent-n.png",
+   "name": "통제단 입체 아이콘 · 지휘 천막(새로 그린 판)"
+  },
+  {
    "src": "media/scba-p-hose.jpg",
    "name": "공기호흡기 면체 호스 연결부(1급 교재 장비 사진)"
   },
