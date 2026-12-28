@@ -43,8 +43,10 @@ NEW5 = [("firstin-s-st-cyber-a.webp", "사이버교육 · 온라인 강의"), ("
         ("firstin-s-evcard-a.webp", "전기차 화재"), ("firstin-s-how-radio-a.webp", "무전기"), ("firstin-s-how-villa.webp", "빌라"), ("firstin-s-how-gosi.webp", "고시원")]
 NEW6 = [("firstin-s-lens-cover2.webp", "질식소화덮개"), ("firstin-s-lens-pool2.webp", "이동식 소화수조"), ("firstin-s-ch-ev4.webp", "전기차 방수"), ("firstin-s-ch-a3.webp", "번지는 불 · 의료소"),      # 해설집 40 · 47쪽(2026-12-27)
         ("firstin-s-ch-b3.webp", "창으로 나오는 불"), ("firstin-s-sup6-a.webp", "급수 수관 · 새 판"), ("firstin-s-scar-b.webp", "외장재 빠진 벽"), ("firstin-s-prone-a.webp", "쓰러진 대원")]
-NEW7 = [("firstin-s-key-do-u.webp", "지휘관 가까이 · 지시"), ("firstin-s-key-say-u.webp", "지휘관 가까이 · 무전"), ("firstin-g-ex-safety.jpg", "인원점검 · 세로 배경"), ("firstin-floor3d-still-a2.jpg", "통제석 세 자리"),      # 정기 6회차(2026-12-28)
-        ("firstin-floor3d-still-a4.jpg", "훈련장 한 층 배치"), ("firstin-s-how-apt.webp", "아파트"), ("firstin-s-how-sing.webp", "노래방"), ("firstin-s-how-site.webp", "공사장")]
+NEW7 = [("firstin-s-key-do-u.webp", "지휘관 가까이 · 지시"), ("firstin-s-key-say-u.webp", "지휘관 가까이 · 무전"), ("firstin-g-ex-safety.jpg", "인원점검 · 세로 배경"), ("firstin-floor3d-still-b2.jpg", "통제석 네 자리"),      # 정기 6회차(2026-12-28)
+        ("firstin-floor3d-still-b4.jpg", "훈련장 한 층 배치"), ("firstin-s-how-apt.webp", "아파트"), ("firstin-s-how-sing.webp", "노래방"), ("firstin-s-how-site.webp", "공사장")]
+NEW8 = [("iso/s-sit-control-a.webp", "통제석 요원 · 헤드셋"), ("iso/s-sit-control-boom-a.webp", "통제석 요원 · 마이크"), ("iso/s-sit-eval-a.webp", "평가관 · 보는 중"), ("iso/s-sit-eval-write-a.webp", "평가관 · 적는 중"),      # 해설집 4쪽(2026-12-28 사용자 요청 「새 의자랑 통제석 인물 넣어줘」, 만든 도구 ochair.py)
+        ("iso/s-ochair-back-a.webp", "사무용 의자 · 뒤"), ("iso/s-ochair-front-a.webp", "사무용 의자 · 앞"), ("iso/s-desk-control-a.webp", "통제석 책상"), ("firstin-floor3d-still-b3.jpg", "평가관실 세 자리")]
 TALL = [("firstin-g-ex-deploy.jpg", "차량 배치 · 급수", "펌프차와 물탱크차를<br>호스로 이은 장면"), ("firstin-g-ex-assign.jpg", "방수", "두 명이 호스를 잡고<br>물을 쏘는 장면"),      # 세로 배경 2000×2160(2026-12-28 사용자 요청)
         ("firstin-g-ex-radio.jpg", "지휘관 무전", "드론 영상 화면을 두고<br>무전하는 지휘관"), ("firstin-g-ex-request.jpg", "사다리차 도착", "추가로 부른 차가<br>골목에 들어온 장면")]
 ROOMD = [("firstin-g-evalroom3-nt2.jpg", "평가실 · 어두운 바탕"), ("firstin-g-control3-nt.jpg", "119종합상황실 · 어두운 바탕")]
@@ -85,7 +87,7 @@ def one(a):
 if __name__ == "__main__":
     J = [(s, 780, 464, .5, .5) for g in (DAY1, DAY2, DUSK1, DUSK2, DUSK3, WIDE1, WIDE2) for s, _ in g] + [(s, 1066, 464, .5, .62) for g in (CUR3, POV) for s, _ in g] + [(s, 1066, 464, .5, .5) for s, _ in W2]
     J += [(s, 780, 464, *((.33, .53) if "-nw-" in s else (.45, .48)), 1.35) if "-w-f-" not in s and "cutz" not in s else (s, 780, 464, .5, .5) for g in (CUR1, CUR2, NEW4[:4]) for s, _ in g]      # 작은 칸에서도 건물 앞이 보이게 당겨 자름
-    J += [(s, 700, 464, 0, 0) for g in (FIG, FIGD, CAR, MOVE, ICON, NEW, NEW2, NEW3, NEW4[4:], NEW5, NEW6, NEW7, DOOR) for s, _ in g] + [(s, 608, 464, .5, .5) for s, _ in LENS] + [(s, 1500, 260, 0, 0) for g in (WALK, WALKD) for s, _ in g] + [(x[0], 780, 842, .5, .5) for x in TALL] + [(x[0], 1640, 952, .5, .5) for x in ROOMD] + [("firstin-g-control3.jpg", 1066, 618, .5, .5), ("firstin-g-evalroom3.jpg", 1920, 1080, .5, .5)] + [("firstin-o-cab.png", 1066, 700, 0, 0), ("firstin-s-view360-c.webp", 640, 430, 0, 0)]
+    J += [(s, 700, 464, 0, 0) for g in (FIG, FIGD, CAR, MOVE, ICON, NEW, NEW2, NEW3, NEW4[4:], NEW5, NEW6, NEW7, NEW8, DOOR) for s, _ in g] + [(s, 608, 464, .5, .5) for s, _ in LENS] + [(s, 1500, 260, 0, 0) for g in (WALK, WALKD) for s, _ in g] + [(x[0], 780, 842, .5, .5) for x in TALL] + [(x[0], 1640, 952, .5, .5) for x in ROOMD] + [("firstin-g-control3.jpg", 1066, 618, .5, .5), ("firstin-g-evalroom3.jpg", 1920, 1080, .5, .5)] + [("firstin-o-cab.png", 1066, 700, 0, 0), ("firstin-s-view360-c.webp", 640, 430, 0, 0)]
     with ProcessPoolExecutor() as ex: list(ex.map(one, J))
     for s, bx, o in (("firstin-g-qa-t.jpg", (700, 40, 1920, 1040), "qa-t"), ("firstin-g-qa-d-t.jpg", (700, 40, 1920, 1040), "qa-d-t"), ("iso/x-xvr-room.jpg", (601, 0, 1672, 941), "xvr-room")):   # 실내: 왼쪽 빈 바탕을 덜어 냄
         if not os.path.exists("taestep/media/iso/t-%s.jpg" % o): i = Image.open(MM + s).convert("RGB").crop(bx); i.resize((1066, round(1066 * i.height / i.width)), Image.LANCZOS).save("taestep/media/iso/t-%s.jpg" % o, quality=88, optimize=True)
