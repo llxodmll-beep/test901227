@@ -91,7 +91,11 @@ html body dialog::backdrop{background:rgba(12,12,13,.74)}
 html body .modal .sheet{border-radius:8px}
 @media (min-width:561px) and (min-height:481px){html body dialog{border-radius:8px}}
 html body .modal .sheet h3,html body dialog h3{font-size:19px;font-weight:800;letter-spacing:-.01em}
-html body .modal .sheet .f>span,html body dialog .f>span{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#9A9A9A}
+html body dialog .f>span{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#9A9A9A}
+html body .modal .sheet .f>span{font-size:15px;font-weight:700;letter-spacing:0;color:#B9B9B5}
+html body .modal .sheet .f>span small{margin-left:8px;font-size:14px}
+html body .modal .sheet .muted.small,html body .modal .sheet .xlist small,html body .modal .sheet .pf>summary>small{font-size:14px}
+@media (pointer:coarse){html body .modal .sheet :is(.btn,.m-x,select,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color])){min-height:44px}html body .modal .sheet .m-x{min-width:44px}}
 html body .modal .sheet .f>span small,html body dialog .f>span small{font-weight:500;letter-spacing:0}
 html body .modal .sheet .btn.pri,html body .modal .sheet .btn.primary,html body dialog .btn.pri,html body dialog .btn.primary{background:#F8F8F6;border-color:#F8F8F6;color:#121314;filter:none}
 html body .modal .sheet .btn.pri:hover,html body .modal .sheet .btn.primary:hover,html body dialog .btn.pri:hover,html body dialog .btn.primary:hover{background:#fff}
@@ -103,7 +107,7 @@ html body :is(.modal .sheet,dialog) .pf>summary::before{content:"";flex:none;wid
 html body :is(.modal .sheet,dialog) .pf[open]>summary::before{transform:rotate(135deg)}
 html body :is(.modal .sheet,dialog) .pf>summary:hover{background:rgba(221,221,219,.09)}
 html body :is(.modal .sheet,dialog) .pf>summary:focus-visible{outline:2px solid #F8F8F6;outline-offset:-2px}
-html body :is(.modal .sheet,dialog) .pf>summary>small{margin-left:auto;min-width:0;max-width:62%;font-size:13px;font-weight:500;text-align:right;color:#B0B0B0}
+html body :is(.modal .sheet,dialog) .pf>summary>small{margin-left:auto;min-width:0;max-width:62%;font-size:14px;font-weight:500;text-align:right;color:#B0B0B0}
 html body :is(.modal .sheet,dialog) .pf>.pf-in{padding:4px 2px 12px}
 html body :is(.modal .sheet,dialog) .pf>.pf-in>:last-child{margin-bottom:0}
 html body :is(.modal .sheet,dialog) .pf+:not(.pf){margin-top:14px}
