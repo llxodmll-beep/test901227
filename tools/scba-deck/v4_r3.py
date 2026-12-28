@@ -64,6 +64,12 @@ def p2(s):
     for k in range(3): el(s, f's2-lic-b{k}').update(anim='rise', delay=round(0.25 + k * 0.1, 2))
     for e in s['els']: e.pop('ao', None)                       # 회전 등장의 기준점이 남으면 점이 줄 밖에서 날아온다
     note(s, 2, '수상 묶음을 한 판(어두운 상자 + 호박색 세로 줄)에 담음, 인물 사진과 바탕 경계를 흐리게, 경력 줄은 선이 그어지는 속도에 맞춰 점 · 연도 · 직책이 차례로(3D 회전 등장 → 떠오르기). 문구 · 클릭 3번 그대로')
+    # 전체 점검(2026-12-28): 휴대폰 세로 목록에서 연도 바로 아래에 직책이 오게(rk), 시간은 3장 1분에 포함이라 비움(합계 120분)
+    s['time'] = ''
+    R_ = ['s2-stat-0', 's2-stat-1', 's2-stat-2', 's2-award-date', 's2-award-title', 's2-award-city', 's2-ai-title', 's2-ai-sub', 's2-drone-title', 's2-drone-sub']
+    R_ += [f's2-career-{t}-{k}' for k in range(7) for t in ('date', 'role')] + ['s2-career-now', 's2-lic-label', 's2-lic-b0', 's2-lic-b1', 's2-lic-b2']
+    for k, i in enumerate(R_): el(s, i)['rk'] = k + 1
+
 
 def p3(s):
     # 두 줄 목록 → 클릭마다 하나씩 켜지는 큰 응답판 두 개(2장 수상 상자와 같은 결)
