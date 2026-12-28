@@ -54,6 +54,12 @@ header h1{font-weight:800}
 .sec{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#9A9A9A}
 .sec+.grid{margin-bottom:32px}
 .sec i{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:13px;border:1px solid rgba(221,221,219,.34);font-style:normal;font-size:12.5px;font-variant-numeric:tabular-nums;letter-spacing:0;color:#C2C2C2}
+/* 묶음 접었다 펼치기(2026-12-28) */
+.sec button{display:flex;align-items:center;gap:8px;min-height:44px;margin-left:-6px;padding:0 12px 0 6px;border:0;border-radius:8px;background:none;color:#E8E8E5;font:inherit;font-size:16px;letter-spacing:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sec button:hover{background:rgba(221,221,219,.09);color:#fff}.sec button:active{background:rgba(221,221,219,.22)}.sec button:focus-visible{outline:2px solid #F8F8F6;outline-offset:-2px}
+.sec svg{width:18px;height:18px;flex:none;fill:none;stroke:#A9A9A5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .16s}.sec button[aria-expanded=true] svg{transform:rotate(90deg)}
+.sec+.grid[hidden]{display:none}.sec.shut{margin-bottom:10px;border-bottom:1px solid rgba(221,221,219,.16);padding-bottom:8px}
+@media (prefers-reduced-motion:reduce){.sec svg{transition:none}}
 .copy a,.state button{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid rgba(221,221,219,.34);background:none;color:#F3F3F1;font:inherit;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer}
 .copy b+a{margin-top:8px}
 .copy a:hover,.state button:hover{background:rgba(221,221,219,.09)}
@@ -89,9 +95,15 @@ const dot=d=>String(d||'').replace(/-/g,'.');
       :!vid?`<img loading="lazy" src="${esc(src)}" alt="${esc(r.title)}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'사진을 불러오지 못했습니다 — 아래 [원본 열기]로 확인해 주세요'}))">`:'<span>영상은 아래 [원본 열기]에서 봅니다</span>';
     return `<article class="card"><div class="frame">${frame}</div><div class="copy"><b>${esc(r.title)}</b>${r.note?`<p>${esc(r.note)}</p>`:''}<a href="${esc(src)}" target="_blank" rel="noopener noreferrer">원본 열기</a></div></article>`};
   /* 사진 · 영상 묶음으로 나눠 보여 준다(순서는 묶음 안에서 그대로) */
-  const sec=(t,L)=>L.length?`<h2 class="sec">${t}<i>${L.length}</i></h2><div class="grid">${L.map(card).join('')}</div>`:'';
-  $('#main').innerHTML=items.length?sec('사진',items.filter(r=>r.kind!=='동영상'))+sec('영상',items.filter(r=>r.kind==='동영상'))
+  const pic=items.filter(r=>r.kind!=='동영상'),mov=items.filter(r=>r.kind==='동영상'),two=pic.length&&mov.length;
+  /* 묶음이 둘일 때만 접었다 펼친다. 링크를 받고 온 사람이 자료가 없는 줄 알지 않게 처음에는 모두 펼쳐 둔다. 접은 것은 기수마다 이 기기에 기억한다 */
+  const FK='taestep:fold:share:'+id;let mem={};try{mem=JSON.parse(localStorage.getItem(FK))||{}}catch(e){}
+  const sec=(t,L,k)=>{if(!L.length)return '';const op=!two||mem[k]!==0;return `<h2 class="sec${op?'':' shut'}">${two?`<button type="button" data-k="${k}" aria-expanded="${op}" aria-controls="g-${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>${t}<i>${L.length}</i></button>`:`${t}<i>${L.length}</i>`}</h2><div class="grid" id="g-${k}"${op?'':' hidden'}>${L.map(card).join('')}</div>`};
+  $('#main').innerHTML=items.length?sec('사진',pic,'pic')+sec('영상',mov,'mov')
     :'<div class="state"><b>아직 공유된 사진 · 영상이 없습니다</b><p>자료가 올라오면 이 주소에서 바로 볼 수 있습니다.</p></div>';
+  $('#main').querySelectorAll('.sec button').forEach(b=>b.onclick=()=>{const op=b.getAttribute('aria-expanded')!=='true',g=document.getElementById(b.getAttribute('aria-controls'));b.setAttribute('aria-expanded',op);g.hidden=!op;b.parentNode.classList.toggle('shut',!op);
+    if(!op)g.querySelectorAll('video').forEach(v=>v.pause()); /* 접으면 소리만 남지 않게 멈춘다 */
+    mem[b.dataset.k]=op?1:0;try{localStorage.setItem(FK,JSON.stringify(mem))}catch(e){}});
 })();
 </script>
 </body>
