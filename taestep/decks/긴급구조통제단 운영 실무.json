@@ -12,7 +12,7 @@
  "org": "인천소방학교 지휘역량강화센터",
  "footer": "긴급구조통제단 운영 실무 — 현장지휘관이 알아야 할 것",
  "created": "2026-12-02T15:49:35.000Z",
- "modified": "2026-12-28T02:15:56.000Z",
+ "modified": "2026-12-28T02:26:02.000Z",
  "bg": {
   "src": "media/tongje-base.jpg",
   "motion": "none",
@@ -17426,14 +17426,17 @@
      "type": "text",
      "x": 128,
      "y": 112,
-     "w": 1500,
-     "h": 150,
+     "w": 1700,
+     "h": 80,
      "html": "지휘소 자리는 <span style=\"color:#D9480F\">여섯 가지</span>로 고릅니다",
      "fs": 58,
      "color": "title",
      "weight": 700,
      "align": "left",
-     "lh": 1.22
+     "lh": 1.22,
+     "anim": "mask",
+     "dur": 0.8,
+     "rk": 1
     },
     {
      "id": "e0497",
@@ -17452,6 +17455,39 @@
      "anim": "fade"
     },
     {
+     "id": "e0510",
+     "type": "shape",
+     "x": 1090,
+     "y": 242,
+     "w": 700,
+     "h": 600,
+     "shape": "card",
+     "fill": "accent",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "step": 0,
+     "anim": "fade",
+     "dur": 0.5
+    },
+    {
+     "id": "e0511",
+     "type": "shape",
+     "x": 1190,
+     "y": 340,
+     "w": 300,
+     "h": 240,
+     "shape": "rect",
+     "fill": "#C9D3E3",
+     "html": "사고 건물",
+     "fs": 28,
+     "color": "#0B1B33",
+     "step": 0,
+     "anim": "fade",
+     "dur": 0.6,
+     "rk": 3
+    },
+    {
      "id": "e31r0",
      "type": "shape",
      "x": 128,
@@ -17464,10 +17500,30 @@
      "fs": 26,
      "color": "#FFFFFF",
      "step": 1,
-     "anim": "left",
-     "delay": 0,
+     "anim": "rise",
+     "dur": 0.5
+    },
+    {
+     "id": "e31f0",
+     "type": "shape",
+     "shape": "round",
+     "x": 128,
+     "y": 242,
+     "w": 920,
+     "h": 90,
+     "radius": 18,
+     "fill": "none",
      "stroke": "#D9480F",
-     "sw": 3
+     "sw": 3,
+     "html": "",
+     "fs": 26,
+     "color": "#0B1B33",
+     "anim": "fade",
+     "dur": 0.4,
+     "delay": 0.2,
+     "step": 1,
+     "exit": 2,
+     "exitAnim": "fade"
     },
     {
      "id": "e0498",
@@ -17484,8 +17540,10 @@
      "radius": 14,
      "weight": 700,
      "step": 1,
-     "anim": "left",
-     "delay": 0
+     "anim": "pop",
+     "dur": 0.45,
+     "delay": 0.1,
+     "rk": 10
     },
     {
      "id": "e0499",
@@ -17501,9 +17559,11 @@
      "align": "left",
      "lh": 1.4,
      "step": 1,
-     "anim": "left",
-     "delay": 0,
-     "valign": "middle"
+     "anim": "fade",
+     "valign": "middle",
+     "dur": 0.5,
+     "delay": 0.2,
+     "rk": 11
     },
     {
      "id": "e31r1",
@@ -17518,8 +17578,30 @@
      "fs": 26,
      "color": "#FFFFFF",
      "step": 2,
-     "anim": "left",
-     "delay": 0
+     "anim": "rise",
+     "dur": 0.5
+    },
+    {
+     "id": "e31f1",
+     "type": "shape",
+     "shape": "round",
+     "x": 128,
+     "y": 344,
+     "w": 920,
+     "h": 90,
+     "radius": 18,
+     "fill": "none",
+     "stroke": "#D9480F",
+     "sw": 3,
+     "html": "",
+     "fs": 26,
+     "color": "#0B1B33",
+     "anim": "fade",
+     "dur": 0.4,
+     "delay": 0.2,
+     "step": 2,
+     "exit": 3,
+     "exitAnim": "fade"
     },
     {
      "id": "e0500",
@@ -17536,8 +17618,10 @@
      "radius": 14,
      "weight": 700,
      "step": 2,
-     "anim": "left",
-     "delay": 0
+     "anim": "pop",
+     "dur": 0.45,
+     "delay": 0.1,
+     "rk": 20
     },
     {
      "id": "e0501",
@@ -17553,9 +17637,11 @@
      "align": "left",
      "lh": 1.4,
      "step": 2,
-     "anim": "left",
-     "delay": 0,
-     "valign": "middle"
+     "anim": "fade",
+     "valign": "middle",
+     "dur": 0.5,
+     "delay": 0.2,
+     "rk": 21
     },
     {
      "id": "e31r2",
@@ -17570,8 +17656,30 @@
      "fs": 26,
      "color": "#FFFFFF",
      "step": 3,
-     "anim": "left",
-     "delay": 0
+     "anim": "rise",
+     "dur": 0.5
+    },
+    {
+     "id": "e31f2",
+     "type": "shape",
+     "shape": "round",
+     "x": 128,
+     "y": 446,
+     "w": 920,
+     "h": 90,
+     "radius": 18,
+     "fill": "none",
+     "stroke": "#D9480F",
+     "sw": 3,
+     "html": "",
+     "fs": 26,
+     "color": "#0B1B33",
+     "anim": "fade",
+     "dur": 0.4,
+     "delay": 0.2,
+     "step": 3,
+     "exit": 4,
+     "exitAnim": "fade"
     },
     {
      "id": "e0502",
@@ -17588,8 +17696,10 @@
      "radius": 14,
      "weight": 700,
      "step": 3,
-     "anim": "left",
-     "delay": 0
+     "anim": "pop",
+     "dur": 0.45,
+     "delay": 0.1,
+     "rk": 30
     },
     {
      "id": "e0503",
@@ -17605,9 +17715,11 @@
      "align": "left",
      "lh": 1.4,
      "step": 3,
-     "anim": "left",
-     "delay": 0,
-     "valign": "middle"
+     "anim": "fade",
+     "valign": "middle",
+     "dur": 0.5,
+     "delay": 0.2,
+     "rk": 31
     },
     {
      "id": "e31r3",
@@ -17622,8 +17734,30 @@
      "fs": 26,
      "color": "#FFFFFF",
      "step": 4,
-     "anim": "left",
-     "delay": 0
+     "anim": "rise",
+     "dur": 0.5
+    },
+    {
+     "id": "e31f3",
+     "type": "shape",
+     "shape": "round",
+     "x": 128,
+     "y": 548,
+     "w": 920,
+     "h": 90,
+     "radius": 18,
+     "fill": "none",
+     "stroke": "#D9480F",
+     "sw": 3,
+     "html": "",
+     "fs": 26,
+     "color": "#0B1B33",
+     "anim": "fade",
+     "dur": 0.4,
+     "delay": 0.2,
+     "step": 4,
+     "exit": 5,
+     "exitAnim": "fade"
     },
     {
      "id": "e0504",
@@ -17640,8 +17774,10 @@
      "radius": 14,
      "weight": 700,
      "step": 4,
-     "anim": "left",
-     "delay": 0
+     "anim": "pop",
+     "dur": 0.45,
+     "delay": 0.1,
+     "rk": 40
     },
     {
      "id": "e0505",
@@ -17657,9 +17793,11 @@
      "align": "left",
      "lh": 1.4,
      "step": 4,
-     "anim": "left",
-     "delay": 0,
-     "valign": "middle"
+     "anim": "fade",
+     "valign": "middle",
+     "dur": 0.5,
+     "delay": 0.2,
+     "rk": 41
     },
     {
      "id": "e31r4",
@@ -17674,8 +17812,30 @@
      "fs": 26,
      "color": "#FFFFFF",
      "step": 5,
-     "anim": "left",
-     "delay": 0
+     "anim": "rise",
+     "dur": 0.5
+    },
+    {
+     "id": "e31f4",
+     "type": "shape",
+     "shape": "round",
+     "x": 128,
+     "y": 650,
+     "w": 920,
+     "h": 90,
+     "radius": 18,
+     "fill": "none",
+     "stroke": "#D9480F",
+     "sw": 3,
+     "html": "",
+     "fs": 26,
+     "color": "#0B1B33",
+     "anim": "fade",
+     "dur": 0.4,
+     "delay": 0.2,
+     "step": 5,
+     "exit": 6,
+     "exitAnim": "fade"
     },
     {
      "id": "e0506",
@@ -17692,8 +17852,10 @@
      "radius": 14,
      "weight": 700,
      "step": 5,
-     "anim": "left",
-     "delay": 0
+     "anim": "pop",
+     "dur": 0.45,
+     "delay": 0.1,
+     "rk": 50
     },
     {
      "id": "e0507",
@@ -17709,9 +17871,11 @@
      "align": "left",
      "lh": 1.4,
      "step": 5,
-     "anim": "left",
-     "delay": 0,
-     "valign": "middle"
+     "anim": "fade",
+     "valign": "middle",
+     "dur": 0.5,
+     "delay": 0.2,
+     "rk": 51
     },
     {
      "id": "e31r5",
@@ -17726,8 +17890,30 @@
      "fs": 26,
      "color": "#FFFFFF",
      "step": 6,
-     "anim": "left",
-     "delay": 0
+     "anim": "rise",
+     "dur": 0.5
+    },
+    {
+     "id": "e31f5",
+     "type": "shape",
+     "shape": "round",
+     "x": 128,
+     "y": 752,
+     "w": 920,
+     "h": 90,
+     "radius": 18,
+     "fill": "none",
+     "stroke": "#D9480F",
+     "sw": 3,
+     "html": "",
+     "fs": 26,
+     "color": "#0B1B33",
+     "anim": "fade",
+     "dur": 0.4,
+     "delay": 0.2,
+     "step": 6,
+     "exit": 7,
+     "exitAnim": "fade"
     },
     {
      "id": "e0508",
@@ -17744,8 +17930,10 @@
      "radius": 14,
      "weight": 700,
      "step": 6,
-     "anim": "left",
-     "delay": 0
+     "anim": "pop",
+     "dur": 0.45,
+     "delay": 0.1,
+     "rk": 60
     },
     {
      "id": "e0509",
@@ -17761,25 +17949,11 @@
      "align": "left",
      "lh": 1.4,
      "step": 6,
-     "anim": "left",
-     "delay": 0,
-     "valign": "middle"
-    },
-    {
-     "id": "e0510",
-     "type": "shape",
-     "x": 1090,
-     "y": 242,
-     "w": 700,
-     "h": 600,
-     "shape": "card",
-     "fill": "accent",
-     "html": "",
-     "fs": 26,
-     "color": "#FFFFFF",
-     "step": 0,
      "anim": "fade",
-     "delay": 0.3
+     "valign": "middle",
+     "dur": 0.5,
+     "delay": 0.2,
+     "rk": 61
     },
     {
      "id": "e31tag",
@@ -17794,25 +17968,28 @@
      "weight": 700,
      "align": "left",
      "lh": 1.4,
-     "step": 0,
+     "step": 1,
      "anim": "fade",
-     "delay": 0.2
+     "dur": 0.5,
+     "delay": 0.2,
+     "rk": 12
     },
     {
-     "id": "e0511",
-     "type": "shape",
-     "x": 1190,
-     "y": 340,
-     "w": 300,
-     "h": 240,
-     "shape": "rect",
-     "fill": "#C9D3E3",
-     "html": "사고 건물",
-     "fs": 28,
-     "color": "#0B1B33",
-     "step": 0,
-     "anim": "fade",
-     "delay": 0.3
+     "id": "e0517",
+     "type": "line",
+     "x": 1340,
+     "y": 584,
+     "w": 230,
+     "h": 122,
+     "stroke": "#D9480F",
+     "sw": 3,
+     "arrow": "none",
+     "dash": true,
+     "step": 1,
+     "anim": "wipe",
+     "rot": 180,
+     "dur": 0.6,
+     "delay": 0.75
     },
     {
      "id": "e0512",
@@ -17826,25 +18003,10 @@
      "html": "",
      "fs": 26,
      "color": "#FFFFFF",
-     "step": 0,
-     "anim": "fade",
-     "delay": 0.3
-    },
-    {
-     "id": "e0513",
-     "type": "shape",
-     "x": 1476,
-     "y": 340,
-     "w": 14,
-     "h": 240,
-     "shape": "rect",
-     "fill": "#D9480F",
-     "html": "",
-     "fs": 26,
-     "color": "#FFFFFF",
-     "step": 0,
-     "anim": "fade",
-     "delay": 0.3
+     "step": 1,
+     "anim": "wipe",
+     "dur": 0.45,
+     "delay": 1.2
     },
     {
      "id": "e0514",
@@ -17859,9 +18021,45 @@
      "weight": 700,
      "align": "left",
      "lh": 1.4,
-     "step": 0,
+     "step": 1,
      "anim": "fade",
-     "delay": 0.3
+     "dur": 0.35,
+     "delay": 1.4,
+     "rk": 13
+    },
+    {
+     "id": "e0518",
+     "type": "line",
+     "x": 1494,
+     "y": 460,
+     "w": 121,
+     "h": 246,
+     "stroke": "#D9480F",
+     "sw": 3,
+     "arrow": "none",
+     "dash": true,
+     "step": 1,
+     "anim": "wipe",
+     "rot": 180,
+     "dur": 0.6,
+     "delay": 1.4
+    },
+    {
+     "id": "e0513",
+     "type": "shape",
+     "x": 1476,
+     "y": 340,
+     "w": 14,
+     "h": 240,
+     "shape": "rect",
+     "fill": "#D9480F",
+     "html": "",
+     "fs": 26,
+     "color": "#FFFFFF",
+     "step": 1,
+     "anim": "fade",
+     "dur": 0.4,
+     "delay": 1.85
     },
     {
      "id": "e0515",
@@ -17876,9 +18074,11 @@
      "weight": 700,
      "align": "left",
      "lh": 1.4,
-     "step": 0,
+     "step": 1,
      "anim": "fade",
-     "delay": 0.3
+     "dur": 0.35,
+     "delay": 2.0,
+     "rk": 14
     },
     {
      "id": "e0516",
@@ -17896,37 +18096,9 @@
      "weight": 700,
      "anim": "pop",
      "step": 1,
-     "delay": 0
-    },
-    {
-     "id": "e0517",
-     "type": "line",
-     "x": 1340,
-     "y": 584,
-     "w": 230,
-     "h": 122,
-     "stroke": "#D9480F",
-     "sw": 3,
-     "arrow": "none",
-     "dash": true,
-     "step": 1,
-     "anim": "fade",
-     "delay": 0
-    },
-    {
-     "id": "e0518",
-     "type": "line",
-     "x": 1494,
-     "y": 460,
-     "w": 121,
-     "h": 246,
-     "stroke": "#D9480F",
-     "sw": 3,
-     "arrow": "none",
-     "dash": true,
-     "step": 1,
-     "anim": "fade",
-     "delay": 0
+     "dur": 0.5,
+     "delay": 0.35,
+     "rk": 15
     },
     {
      "id": "e0519",
@@ -17943,7 +18115,9 @@
      "lh": 1.4,
      "step": 1,
      "anim": "fade",
-     "delay": 0
+     "dur": 0.4,
+     "delay": 2.1,
+     "rk": 16
     },
     {
      "id": "e0520",
@@ -17962,10 +18136,31 @@
      "weight": 500,
      "step": 7,
      "anim": "wipe",
-     "dur": 0.9
+     "dur": 0.9,
+     "rk": 99
+    },
+    {
+     "id": "e31g",
+     "type": "shape",
+     "shape": "round",
+     "x": 128,
+     "y": 242,
+     "w": 920,
+     "h": 90,
+     "radius": 18,
+     "fill": "none",
+     "stroke": "#D9480F",
+     "sw": 4,
+     "html": "",
+     "fs": 26,
+     "color": "#0B1B33",
+     "anim": "fade",
+     "dur": 0.6,
+     "delay": 0.7,
+     "step": 7
     }
    ],
-   "notes": "[시간] 2분\n\"현장지휘소 위치 기준은 표준작전절차 104에 있습니다. 화재 현장이라면 발화 건물의 두 개 면이 보이는 곳입니다. 안전하고, 차량 동선을 막지 않고, 찾아오는 사람 눈에 잘 띄어야 합니다. 통제선 기준으로는 제1통제선과 제2통제선 사이, 유해물질 사고라면 콜드 존입니다. 선착대장은 지휘차, 소방서 지휘대장은 지휘차와 필요시 텐트, 본부는 통합지휘차와 텐트를 씁니다.\"\n[클릭] 기준마다 한 번씩(6번, 첫 클릭에 지휘소 도식) → ⑦ 아래 띠\n[구분] 인천 기준. 아래 띠 문장은 강사 의견. 도식은 개념도(축척 없음)\n[출처] 인천소방본부 현장대응과 「긴급구조통제단(지휘대) 현장지휘소 운영 계획」(2025. 3.) Ⅳ · 참고5 현장지휘소 최적 위치 기준(SOP 104)\n[배경 영상] media/tongje-lt-4-b-v.mp4 — 같은 장면의 어두운 판 영상(힉스필드)의 움직임만 옮긴 밝은 반복 영상. 영상이 안 되는 기기는 그림(media/tongje-lt-4-b.jpg)이 보임",
+   "notes": "[시간] 2분\n\"현장지휘소 위치 기준은 표준작전절차 104에 있습니다. 화재 현장이라면 발화 건물의 두 개 면이 보이는 곳입니다. 안전하고, 차량 동선을 막지 않고, 찾아오는 사람 눈에 잘 띄어야 합니다. 통제선 기준으로는 제1통제선과 제2통제선 사이, 유해물질 사고라면 콜드 존입니다. 선착대장은 지휘차, 소방서 지휘대장은 지휘차와 필요시 텐트, 본부는 통합지휘차와 텐트를 씁니다.\"\n[클릭] (장이 열리면 회색 건물만 — 지휘소를 어디에 둘지 먼저 물어봄) 기준마다 한 번씩(6번 — 첫 클릭에 지휘소가 놓이고 점선이 이어지며 보이는 면 ①②가 켜짐, 약 2.5초) → ⑦ 아래 띠(테두리가 핵심인 기준 1로 돌아옴)\n[구분] 인천 기준. 아래 띠 문장은 강사 의견. 도식은 개념도(축척 없음)\n[출처] 인천소방본부 현장대응과 「긴급구조통제단(지휘대) 현장지휘소 운영 계획」(2025. 3.) Ⅳ · 참고5 현장지휘소 최적 위치 기준(SOP 104)\n[배경 영상] media/tongje-lt-4-b-v.mp4 — 같은 장면의 어두운 판 영상(힉스필드)의 움직임만 옮긴 밝은 반복 영상. 영상이 안 되는 기기는 그림(media/tongje-lt-4-b.jpg)이 보임",
    "time": "2분",
    "bg": {
     "src": "media/tongje-lt-4-b-v.mp4",
