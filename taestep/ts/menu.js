@@ -138,6 +138,17 @@ html body .hm-row:not(.on):active,html nav.side a:not([aria-current="page"]):act
 @media (min-width:981px) and (max-width:1200px){html .hm-top .hm-search{flex:1 1 90px;min-width:90px;width:auto}html .hm-top .hm-search .kb,html .hm-top .hm-search kbd{display:none}html .hm-top{gap:8px}}
 @media (max-width:599px){.tsm{border-radius:16px;align-items:stretch}html .tsm a,html.is-admin .tsm a,html.is-guest .tsm a{flex:none;flex-direction:column;justify-content:center;gap:1px;min-width:52px;min-height:54px;padding:3px 6px 4px;border-radius:12px;font-size:12.5px;line-height:1.25}.tsm a i{width:32px;height:32px}.tsm a i img{width:32px}.tsm a.on i{background:none}.tsm a.on i img{width:32px;filter:drop-shadow(0 0 1px rgba(0,0,0,.75))}html .tsm .tsm-all{min-height:54px;border-radius:12px}}
 @media (prefers-reduced-motion:reduce){.tsm-n img{transition:none}}
+/* 접히는 묶음 제목 */
+nav.side [data-folded]{display:none!important}nav.side.tsm-drag a[data-box][data-folded]{display:flex!important}
+html nav.side .tsm-fold{display:flex;align-items:center;gap:6px;width:100%;min-height:38px;margin:8px 0 0;padding:0 10px;border:0;border-radius:8px;background:none;color:#C9C9C6;font-family:inherit;font-size:14px;font-weight:700;letter-spacing:.02em;text-align:left;cursor:pointer;flex:none}
+html nav.side .tsm-fold:hover{background:rgba(221,221,219,.09);color:#fff}html nav.side .tsm-fold:focus-visible{outline:2px solid #E2E2E0;outline-offset:-2px}
+.tsm-fold svg{width:16px;height:16px;flex:none;fill:none;stroke:#A9A9A5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .16s}.tsm-fold[aria-expanded="true"] svg{rotate:90deg}
+.tsm-fold small{margin-left:auto;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:#A9A9A5}.tsm-fold small.bad{min-width:22px;box-sizing:border-box;padding:1px 7px;border-radius:999px;text-align:center;background:rgba(255,122,112,.16);color:#FFA79F}.tsm-fold small:empty{display:none}
+html nav.side .tsm-fold.here{color:#fff;box-shadow:inset 3px 0 0 #F0863A}
+@media (pointer:coarse){html nav.side .tsm-fold{min-height:44px}}
+@media (max-width:860px){html nav.side .tsm-fold{width:auto;margin:0;min-height:40px;background:rgba(255,255,255,.06)}html nav.side .tsm-fold.first,html nav.side .tsm-fold.none{display:none}}
+@media (min-width:861px) and (max-width:900px){html body nav.side#nav[aria-label="문서함"] .tsm-fold{width:auto;margin:0;background:rgba(255,255,255,.06)}html body nav.side#nav[aria-label="문서함"] .tsm-fold:is(.first,.none){display:none}}
+@media (prefers-reduced-motion:reduce){.tsm-fold svg{transition:none}}
 /* 6회차: 가로 안쪽 메뉴의 끝 흐림 */
 .tsm-or{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}.tsm-ol{-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(270deg,#000 calc(100% - 40px),transparent)}.tsm-ol.tsm-or{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 /* 5회차: 위쪽 줄의 짧은 이름(교안 · 센터 …)을 정식 이름 옆에 나란히 — 같은 메뉴인 것을 이름으로 알 수 있게 */
@@ -222,6 +233,25 @@ html body .hm-row:not(.on):active,html nav.side a:not([aria-current="page"]):act
   const seen = new Set(), warm = h => { if (!h || h.startsWith('./') || /^https?:/.test(h) || seen.has(h) || (navigator.connection || {}).saveData) return; seen.add(h); const l = document.createElement('link'); l.rel = 'prefetch'; l.href = h; document.head.appendChild(l); };
   const hot = e => { const a = e.target.closest && e.target.closest('.tsm a, a.tsm-it, a.gate-card, .jv-dk a'); if (a) warm(a.getAttribute('href')); };
   addEventListener('pointerover', hot, { passive: true }); addEventListener('touchstart', hot, { passive: true }); addEventListener('focusin', hot); /* 글쇠(Tab · 화살표)로 고를 때도 미리 받는다 */
-  let laned = 0; const go = () => { put(); dress(); if (!laned) { laned = 1; lane(); } }; window.TSMenuPut = go; /* access.js 의 gate 가 먼저 부를 수 있다(두 번 불러도 같다) */
+  /* 드론 · 문서 왼쪽 메뉴의 묶음을 접고 펼친다(2026-12-28 사용자 요청, 교안 목록의 참고 자료 · 업무 보관과 같은 모양).
+     화면이 메뉴를 다시 그릴 때마다 묶음 제목을 단추로 바꾼다. 처음에는 첫 묶음만 펼치고 나머지는 접는다. 지금 화면이 든 묶음은 저절로 펼친다. 이 기기에 기억.
+     접힌 묶음의 확인할 일(빨간 숫자)은 제목 옆에 합쳐 보여 준다. 가로 한 줄(휴대전화)에서는 첫 묶음을 늘 펼친다 */
+  const fold = nv => { const KEY = 'taestep:fold:' + cur, get = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }, set = m => { try { localStorage.setItem(KEY, JSON.stringify(m)); } catch (e) { } }; let last = null;
+    const paint = () => { const gs = [...nv.querySelectorAll(':scope > .grp')]; if (!gs.length) return; const row = getComputedStyle(nv).flexDirection === 'row', m = get();
+      const parts = gs.map(g => { const l = []; for (let e = g.nextElementSibling; e && !e.classList.contains('grp'); e = e.nextElementSibling) l.push(e); return l; });
+      const at = nv.querySelector('a[aria-current="page"]'), key = at ? at.dataset.go || at.dataset.oid || at.getAttribute('href') || at.textContent : ''; const gi = parts.findIndex(l => l.includes(at));
+      if (key !== last) { last = key; if (gi > 0 || (gi === 0 && m[gs[0].dataset.k || gs[0].textContent] === 0)) { m[gs[gi].dataset.k || gs[gi].textContent] = 1; set(m); } }
+      gs.forEach((g, i) => { let b = g; if (g.tagName !== 'BUTTON') { b = document.createElement('button'); b.type = 'button'; b.className = 'grp tsm-fold'; b.dataset.k = g.textContent; b.innerHTML = '<span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><small></small>'; b.firstChild.textContent = g.textContent; g.replaceWith(b); }
+        const k = b.dataset.k, op = (row && !i) || (k in m ? !!m[k] : !i), l = parts[i]; l.forEach(e => e.toggleAttribute('data-folded', !op)); b.setAttribute('aria-expanded', op); b.classList.toggle('first', !i); b.classList.toggle('here', !op && l.includes(at));
+        const bad = op ? 0 : l.reduce((n, e) => { const x = e.querySelector && e.querySelector('.n.alert'); return n + (x ? parseInt(x.textContent, 10) || 0 : 0); }, 0), box = l.filter(e => e.dataset.box), c = b.lastChild; c.className = bad ? 'bad' : ''; c.textContent = bad || (box.length ? box.reduce((n, e) => n + (parseInt((e.querySelector('.n') || {}).textContent, 10) || 0), 0) : ''); if (bad) c.title = '확인할 일 ' + bad + '건'; else c.removeAttribute('title');
+        b.classList.toggle('none', row && !l.some(e => { const f = e.hasAttribute('data-folded'); e.removeAttribute('data-folded'); const v = e.offsetWidth; e.toggleAttribute('data-folded', f); return v; })); }); };
+    nv.addEventListener('click', e => { const b = e.target.closest('.tsm-fold'); if (!b) return; e.stopPropagation(); const m = get(); m[b.dataset.k] = b.getAttribute('aria-expanded') === 'true' ? 0 : 1; set(m); paint(); dispatchEvent(new Event('resize'));
+      /* 가로 한 줄에서 펼치면 안의 메뉴가 화면 밖에 있으므로 제목을 앞으로 당긴다 */
+      if (m[b.dataset.k] && getComputedStyle(nv).flexDirection === 'row') nv.scrollLeft += b.getBoundingClientRect().left - nv.getBoundingClientRect().left - 44; else b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
+    /* 문서 카드 · 파일을 끄는 동안에는 접힌 문서함도 펼쳐 놓을 자리를 보여 준다 */
+    const drag = v => nv.classList.toggle('tsm-drag', v); document.addEventListener('dragstart', () => drag(true)); document.addEventListener('dragenter', () => drag(true)); ['dragend', 'drop'].forEach(t => document.addEventListener(t, () => drag(false), true)); document.addEventListener('dragleave', e => { if (!e.relatedTarget) drag(false); });
+    let was = ''; addEventListener('resize', () => { const f = getComputedStyle(nv).flexDirection; if (f !== was) { was = f; paint(); } });
+    new MutationObserver(paint).observe(nv, { childList: true }); paint(); };
+  let laned = 0; const go = () => { put(); dress(); if (!laned) { laned = 1; lane(); const nv = document.querySelector('nav.side'); if (nv) fold(nv); } }; window.TSMenuPut = go; /* access.js 의 gate 가 먼저 부를 수 있다(두 번 불러도 같다) */
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', go); else go();
 })();
