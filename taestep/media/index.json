@@ -2509,6 +2509,14 @@
    "name": "아이콘 모음 원본(50종, 사용자 제공 2026-12-14)"
   },
   {
+   "src": "media/ref-icon/sheet-b.jpg",
+   "name": "아이콘 50종 모음(번호 있음)"
+  },
+  {
+   "src": "media/ref-icon/sheet-cover-b.jpg",
+   "name": "아이콘 50종 모음(번호 없음 · 표지)"
+  },
+  {
    "src": "media/ref-icon/icon-01-b.jpg",
    "name": "아이콘 01 펌프차"
   },
