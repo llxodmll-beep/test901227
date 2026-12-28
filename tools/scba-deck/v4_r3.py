@@ -636,7 +636,24 @@ def p23(s):
     s['els'][:0] = back; s['els'] += pics + [R('r3-23c', PX, PY + PH, PW, 52, '#212225', anim='none'), cap] + cred(23, 1, BOOK) + cred(23, 2, FILM)
     note(s, 23, '22장과 같은 틀(큰 번호 네 줄 · 클릭마다 그 단계의 사진). 5번은 1급 교재 138쪽 장비 사진에서 용기밸브 · 압력계를 짚음 — 교육 영상은 등지게를 메기 전에 바닥에서 용기밸브를 열어 이 교안(수강생 교재 순서)과 달라 쓰지 않음. 6~8번은 교육 영상 「양압전환, 양압상태확인, 바이패스 밸브 확인」 구간의 화면(6번 2:01 · 8번 2:03 · 7번 2:07). 문구 · 270 bar · 클릭 4번 그대로')
 
-FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11, 12: p12, 13: p13, 14: p14, 15: p15, 16: p16, 17: p17, 18: p18, 19: p19, 20: p20, 21: p21, 22: p22, 23: p23, 24: rail}
+def p24(s):
+    # 22 · 23장과 같은 틀. 처음 화면은 벗는 영상(먼저 보여 줌), 클릭하면 영상이 멈추고 그 단계의 사진
+    drop(s, 'r3-24*', 'card3t*'); rail(s)
+    for e in s['els']: e.pop('ao', None)
+    back = rows(s, 24, 'card3')
+    for k in range(4):
+        el(s, f'card3n{k}')['x'] = 128 + 28
+        for j, c in enumerate('nhs'): el(s, f'card3{c}{k}')['rk'] = k * 3 + j + 1
+    b = el(s, 's0552'); b.update(x=PX, y=PY, w=PW, h=PH, radius=0, pauseStep=1, vfit='cover')
+    cap = el(s, 's0553'); s['els'].remove(cap); cap.update(x=PX + 24, y=PY + PH + 7, w=PW - 48, h=40, fs=26, lh=1.45, color=SUB, anim='fade')
+    z = PW / 439; cx, cy = PX + (434 - 147) * z, PY + 226 * z
+    pics = [pic(24, 0, 'standby', 50, '면체 앞쪽을 가까이 본 사진. 양압조정기 아래에 파란 대기호흡장치가 있다.'), ring('r3-24ra', cx, cy, 70, 1, 0.75),
+            R('r3-24tab', round(cx) - 330, round(cy) + 62, 236, 56, 'rgba(23,24,26,0.92)', step=1, anim='fade', dur=0.35, delay=0.9), T('r3-24ta', round(cx) - 330, round(cy) + 68, 236, 44, '대기호흡장치', 30, HEAD, 700, lh=1.4, align='center', step=1, anim='fade', dur=0.35, delay=0.95, rd=0),
+            pic(24, 1, 'unmask', 50, '대원이 두 손으로 면체 양옆의 끈을 잡고 면체를 벗는다.'), pic(24, 2, 'putdown', 50, '대원이 등지게를 두 손으로 잡고 바닥에 내려놓는다.'), pic(24, 3, 'bleed', 50, '대원이 한 손에 면체를 들고 다른 손으로 용기 쪽 밸브를 만진다.')]
+    s['els'][:0] = back; s['els'] += pics + [R('r3-24c', PX, PY + PH, PW, 52, '#212225', anim='none'), cap] + cred(24, 1, BOOK.replace('장비 ', '')) + cred(24, 2, FILM)
+    note(s, 24, '22 · 23장과 같은 틀. 처음에는 벗는 영상이 보이고, 다음을 누르면 영상이 멈추면서 그 단계의 사진으로 바뀜(영상을 다시 보려면 이전으로 돌아가서 누름). 9번은 교육 영상에 동작이 따로 보이지 않아 1급 교재 138쪽 대기호흡장치 사진으로 짚음(공기차단 버튼은 사진에서 확인되지 않아 표시하지 않음 — 실물로 보여 줌). 10~12번은 교육 영상 5:11 · 5:37 · 5:43 화면. 문구 · 클릭 4번 그대로')
+
+FN = {1: p1, 2: p2, 3: p3, 4: p4, 5: p5, 6: p6, 7: p7, 8: p8, 9: p9, 10: p10, 11: p11, 12: p12, 13: p13, 14: p14, 15: p15, 16: p16, 17: p17, 18: p18, 19: p19, 20: p20, 21: p21, 22: p22, 23: p23, 24: p24}
 def main():
     d = json.load(open(V4, encoding='utf-8'))
     for a in sys.argv[1:]:

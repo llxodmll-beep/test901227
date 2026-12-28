@@ -6987,6 +6987,22 @@
   {
    "src": "media/scba-p-seal.jpg",
    "name": "공기호흡기 양압 상태 확인(중앙소방학교 교육 영상 화면)"
+  },
+  {
+   "src": "media/scba-p-standby.jpg",
+   "name": "공기호흡기 대기호흡장치(1급 교재 사진)"
+  },
+  {
+   "src": "media/scba-p-unmask.jpg",
+   "name": "공기호흡기 면체 벗기(중앙소방학교 교육 영상 화면)"
+  },
+  {
+   "src": "media/scba-p-putdown.jpg",
+   "name": "공기호흡기 등지게 내려놓기(중앙소방학교 교육 영상 화면)"
+  },
+  {
+   "src": "media/scba-p-bleed.jpg",
+   "name": "공기호흡기 용기밸브 잠금 · 잔압 빼기(중앙소방학교 교육 영상 화면)"
   }
  ]
 }
