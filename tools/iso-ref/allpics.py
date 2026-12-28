@@ -43,10 +43,10 @@ NEW5 = [("firstin-s-st-cyber-a.webp", "사이버교육 · 온라인 강의"), ("
         ("firstin-s-evcard-a.webp", "전기차 화재"), ("firstin-s-how-radio-a.webp", "무전기"), ("firstin-s-how-villa.webp", "빌라"), ("firstin-s-how-gosi.webp", "고시원")]
 NEW6 = [("firstin-s-lens-cover2.webp", "질식소화덮개"), ("firstin-s-lens-pool2.webp", "이동식 소화수조"), ("firstin-s-ch-ev4.webp", "전기차 방수"), ("firstin-s-ch-a3.webp", "번지는 불 · 의료소"),      # 해설집 40 · 47쪽(2026-12-27)
         ("firstin-s-ch-b3.webp", "창으로 나오는 불"), ("firstin-s-sup6-a.webp", "급수 수관 · 새 판"), ("firstin-s-scar-b.webp", "외장재 빠진 벽"), ("firstin-s-prone-a.webp", "쓰러진 대원")]
-NEW7 = [("firstin-s-key-do-u.webp", "지휘관 가까이 · 지시"), ("firstin-s-key-say-u.webp", "지휘관 가까이 · 무전"), ("firstin-g-ex-safety.jpg", "인원점검 · 세로 배경"), ("firstin-floor3d-still-b2.jpg", "통제석 네 자리"),      # 정기 6회차(2026-12-28)
-        ("firstin-floor3d-still-b4.jpg", "훈련장 한 층 배치"), ("firstin-s-how-apt.webp", "아파트"), ("firstin-s-how-sing.webp", "노래방"), ("firstin-s-how-site.webp", "공사장")]
+NEW7 = [("firstin-s-key-do-u.webp", "지휘관 가까이 · 지시"), ("firstin-s-key-say-u.webp", "지휘관 가까이 · 무전"), ("firstin-g-ex-safety.jpg", "인원점검 · 세로 배경"), ("firstin-floor3d-still-c2.jpg", "통제석 네 자리"),      # 정기 6회차(2026-12-28)
+        ("firstin-floor3d-still-c4.jpg", "훈련장 한 층 배치"), ("firstin-s-how-apt.webp", "아파트"), ("firstin-s-how-sing.webp", "노래방"), ("firstin-s-how-site.webp", "공사장")]
 NEW8 = [("iso/s-sit-control-b.webp", "통제석 요원 · 헤드셋"), ("iso/s-sit-control-boom-b.webp", "통제석 요원 · 마이크"), ("iso/s-sit-eval-b.webp", "평가관 · 보는 중"), ("iso/s-sit-eval-write-b.webp", "평가관 · 적는 중"),      # 해설집 4쪽(2026-12-28 사용자 요청 「새 의자랑 통제석 인물 넣어줘」, 만든 도구 ochair.py)
-        ("iso/s-ochair-back-a.webp", "사무용 의자 · 뒤"), ("iso/s-ochair-front-a.webp", "사무용 의자 · 앞"), ("iso/s-desk-control-a.webp", "통제석 책상"), ("firstin-floor3d-still-b3.jpg", "평가관실 세 자리")]
+        ("iso/s-ochair-back-a.webp", "사무용 의자 · 뒤"), ("iso/s-ochair-front-a.webp", "사무용 의자 · 앞"), ("iso/s-desk-control-a.webp", "통제석 책상"), ("firstin-floor3d-still-c3.jpg", "평가관실 세 자리")]
 NEW9 = [("iso/s-stand-radio-back-a.webp", "평가자 · 뒤"), ("iso/s-stand-radio-side-a.webp", "평가자 · 옆"), ("iso/s-stand-radio-front-a.webp", "평가자 · 앞"), ("iso/s-sit-eval-think-a.webp", "평가관 · 생각 중"),      # 온몸 입체(2026-12-28 사용자 요청 「새 입체 인물 넣어줘」, 만든 도구 people/)
         ("iso/s-sit-eval-side-a.webp", "평가관 · 옆"), ("iso/s-sit-eval-front-a.webp", "평가관 · 앞"), ("iso/s-sit-control-side-a.webp", "통제석 · 옆"), ("iso/s-sit-control-front-a.webp", "통제석 · 앞")]
 TALL = [("firstin-g-ex-deploy.jpg", "차량 배치 · 급수", "펌프차와 물탱크차를<br>호스로 이은 장면"), ("firstin-g-ex-assign.jpg", "방수", "두 명이 호스를 잡고<br>물을 쏘는 장면"),      # 세로 배경 2000×2160(2026-12-28 사용자 요청)
