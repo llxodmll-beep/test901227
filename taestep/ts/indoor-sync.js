@@ -158,14 +158,26 @@ const ISync = (() => {
   function later(ms) { if (!on()) return; clearTimeout(timer); timer = setTimeout(sync, ms); }
 
   /* ---------- 화면 ---------- */
-  function show(k, t) { st = { k, t }; const el = $('#syncLine'); if (!el) return; el.hidden = !on(); el.className = 'syncline ' + k; const b = { token: 'GitHub 연결하기', key: '다시 들어가기', wait: '지금 맞추기', sample: '내 도면으로 돌아가기' }[k]; el.innerHTML = `<span role="status">${esc(t)}</span>${b ? `<button type="button" class="btn sm" id="bSync">${b}</button>` : ''}`; }
+  function show(k, t) { st = { k, t }; const el = $('#syncLine'); if (!el) return; el.hidden = !on(); el.className = 'syncline ' + k; const b = { token: 'GitHub 연결하기', key: '다시 들어가기', wait: '지금 맞추기', sample: '내 도면으로 돌아가기', ok: TSStore.repo().token ? (matchMedia('(pointer:coarse)').matches ? '' : '폰 · 탭 연결') : '이 기기에서도 넣기' }[k]; el.innerHTML = `<span role="status">${esc(t)}</span>${b ? `<button type="button" class="btn sm" id="bSync">${b}</button>` : ''}`; }
   function askToken() { const d = $('#dlgTok'); if (d.open) return; $('#tokRepo').textContent = TSStore.repo().repo; d.showModal(); }
+  /* 폰 · 탭 연결: GitHub 연결 글자를 관리자 열쇠로 암호화해 QR(주소의 # 뒤)로 건넨다. # 뒤는 서버로 가지 않고, 저장소에도 남기지 않는다 */
+  const url64 = u => b64(u).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), un64 = t => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+  async function linkOut() {
+    const d = $('#dlgLink'); if (d.open) return;
+    try { if (!window.qrcode) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'ts/vendor/qrcode/qrcode.js'; s.onload = ok; s.onerror = () => no(fail('인터넷 연결을 확인해 주세요')); document.head.append(s); });
+      const link = location.href.replace(/[?#].*$/, '') + '#link=' + url64(await TSAccess.encryptBytes(enc.encode(Math.ceil((Date.now() + 6e5) / 1000).toString(36) + ' ' + TSStore.repo().token)));
+      const q = qrcode(0, 'L'); q.addData(link); q.make(); $('#qrBox').innerHTML = q.createSvgTag({ cellSize: 4, margin: 16, scalable: true });
+      $('#bLinkCp').onclick = async () => { try { await navigator.clipboard.writeText(link); toast('링크를 복사했습니다 · 내 폰이나 탭에서 여세요'); } catch (e) { prompt('아래 주소를 복사하세요', link); } }; $('#bLinkNo').onclick = () => d.close(); d.onclose = () => { $('#qrBox').innerHTML = ''; }; d.showModal(); $('#bLinkNo').focus();
+    } catch (e) { toast(e.message || 'QR 을 만들지 못했습니다'); } }
+  async function linkIn() {
+    const m = /^#link=([\w-]+)$/.exec(location.hash); if (!m || !TSAccess.hasKey) return; history.replaceState(null, '', location.pathname + location.search);
+    try { const [e36, tk] = dec.decode(await TSAccess.decryptBytes(un64(m[1]))).split(' '); if (!(parseInt(e36, 36) * 1000 > Date.now())) { toast('QR 이 만들어진 지 10분이 지났습니다 · 컴퓨터에서 다시 눌러 주세요'); return; } TSStore.setToken(tk); toast('이 기기를 연결했습니다'); } catch (e) { toast('연결하지 못했습니다 · 컴퓨터에서 QR 을 다시 만들어 주세요'); } }
   function start() {
-    $('#syncLine').addEventListener('click', e => { if (e.target.id !== 'bSync') return; if (st.k === 'token') askToken(); else if (st.k === 'key') TSAccess.askLogin(() => location.reload()); else if (st.k === 'sample') mineBack(); else sync(); });
+    $('#syncLine').addEventListener('click', e => { if (e.target.id !== 'bSync') return; if (st.k === 'token') askToken(); else if (st.k === 'key') TSAccess.askLogin(() => location.reload()); else if (st.k === 'sample') mineBack(); else if (st.k === 'ok') { if (TSStore.repo().token) linkOut(); else askToken(); } else sync(); });
     $('#bTokNo').onclick = () => $('#dlgTok').close(); $('#bTokOk').onclick = () => { const v = $('#iTok').value.trim(); if (!v) { $('#iTok').focus(); return; } TSStore.setToken(v); $('#iTok').value = ''; $('#dlgTok').close(); sync(); };
     if (!on()) return; show('up', '다른 기기와 맞추는 중');
-    (async () => { const m = await DB.get('sync').catch(() => null); if (m) { base = m.base || null; hs = m.hs || {}; } sync(); })();
-    addEventListener('online', () => later(300)); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') later(300); else if (timer) sync(); });
+    (async () => { await linkIn(); const m = await DB.get('sync').catch(() => null); if (m) { base = m.base || null; hs = m.hs || {}; } sync(); })();
+    addEventListener('online', () => later(300)); addEventListener('hashchange', async () => { if (/^#link=/.test(location.hash)) { await linkIn(); sync(); } }); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') later(300); else if (timer) sync(); });
     const tick = () => { poll = setTimeout(() => { if (document.visibilityState === 'visible' && !busy && !timer) sync(); tick(); }, TSStore.repo().token ? 20000 : 120000); }; tick(); }
   /* 예시를 보기 전의 내 도면을 따로 두었다가 되돌린다 */
   async function stash() { if (P && !P.sample) await DB.set('mine', cp(P)).catch(() => { }); }
