@@ -17,5 +17,9 @@ def at(t):
     if u < .02: return a.astype(np.float32)
     fl, bk = dis.calc(g[i], g[i + 1], None), dis.calc(g[i + 1], g[i], None); w = lambda s, q, k: cv2.remap(s, xx - q[..., 0] * k, yy - q[..., 1] * k, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
     return w(a, fl, u) * (1 - u) + w(b, bk, 1 - u) * u
+def roof(c):
+    """규모 그림의 옥상 구조대상자를 지운다(2026-12-29 사용자 요청 — 40쪽에서 처음 찾는 사람이 미리 보였음): 하늘은 양옆에서 잇고, 가려진 실외기는 왼쪽의 같은 실외기에서 옮긴다"""
+    l, r = c[24:72, 214:220].mean(1), c[24:72, 264:270].mean(1); u = np.linspace(0, 1, 46)[None, :, None]; s = c[24:72, 220:266] * 0 + l[:, None] * (1 - u) + r[:, None] * u; w = np.minimum(1, np.minimum(np.arange(46), np.arange(46)[::-1]) / 3)[None, :, None]; c[24:72, 220:266] = c[24:72, 220:266] * (1 - w) + s * w
+    c[70:84, 232:254] = c[70:84, 175:197]; return c      # 두 실외기 사이 = 57
 for q in range(N):
-    p = (2 * q / N) % 2; t = A + (B - A) * (p if p <= 1 else 2 - p); c = F[q].astype(np.float32); k = m[box]; c[box] = c[box] * (1 - k) + at(t) * k; cv2.imwrite('%s/e%04d.png' % (O, q), np.clip(c, 0, 255).astype(np.uint8))
+    p = (2 * q / N) % 2; t = A + (B - A) * (p if p <= 1 else 2 - p); c = F[q].astype(np.float32); k = m[box]; c[box] = c[box] * (1 - k) + at(t) * k; c = roof(c) if K == 'size' else c; cv2.imwrite('%s/e%04d.png' % (O, q), np.clip(c, 0, 255).astype(np.uint8))

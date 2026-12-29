@@ -1422,3 +1422,10 @@ svg.fv { width: 15px; height: 15px; flex: none; fill: none; stroke: #A9A9A5; str
 .pe-row.mo { display: none; } .all > .pe-row.mo { display: flex; } .pe-more { width: 100%; min-height: 36px; border: 0; border-radius: 8px; background: none; color: #D2D2CF; font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; } .pe-more:hover { background: rgba(221, 221, 219, .09); }
 @media (max-width: 1099px), (max-aspect-ratio: 13/10) { .pe-fd { pointer-events: auto; cursor: pointer; min-height: 44px; flex: 1 0 auto; } .pe-fd > svg { display: block; } .pe-h { align-items: center; margin-bottom: 4px; } /* 끝 화면 안에서만 — .shut 은 다른 화면(편집 항목 · 메인)도 쓴다 */ .pe .shut > .pe-h { margin-bottom: 0; } .pe .shut > .pe-h .pe-sum { display: block; } .pe .shut > .pe-h > span:not(.pe-sum), .pe .shut > :not(.pe-h) { display: none; } .pe-chart, .pe-box { padding-block: 6px; } .pe-more { min-height: 44px; } }
 @media (prefers-reduced-motion: reduce) { svg.fv { transition: none; } }
+/* 교안 목록 팝업 · 카드 [⋯] 메뉴 (2026-12-29 정기 개선): 편집 화면 팝업과 같은 크기 */
+.hm-pop button { height: 40px; font-size: 15px; } .modal .sheet :is(li, .repo-url) { font-size: 15px; } .modal .sheet .repo-url { min-height: 40px; }
+@media (pointer: coarse) { .hm-pop button { height: 44px; } }
+/* 카드 그림이 오기 전 (2026-12-29): 검은 칸 대신 그 교안의 흐린 그림, 그림이 없는 교안은 제목 */
+body.home .deck .pic.pre { background-size: 100% 100%; } body.home .pic.pre .q { background: none; } .deck-table .pic.pre:not(.one) { background-size: 200% 200%; }
+body.home .deck .pic.wait { background: #232324; } body.home .pic.wait .q { background: none; } .pic.wait .q::after { display: none; }
+.deck-grid .pic.wait::before { content: attr(data-t); position: absolute; z-index: 0; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0 12%; font-size: 17px; font-weight: 700; line-height: 1.45; text-align: center; word-break: keep-all; color: #A9A9A5; }

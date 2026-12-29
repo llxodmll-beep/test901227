@@ -34,6 +34,16 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
+      # 교안 목록 카드의 작은 그림: 그림이 없거나 옛것인 교안만 여기서 만들어 사이트에 넣는다(저장소에는 커밋하지 않음). 웹이나 다른 세션에서 저장한 새 교안이 목록 맨 앞에서 번쩍이던 것을 막음(2026-12-29). 실패해도 배포는 계속
+      - name: Make missing deck thumbnails
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && npm install --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund --silent playwright@1.56.0
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 1
+          CHROME="$(command -v google-chrome)" NODE_PATH="$RUNNER_TEMP/pw/node_modules" node tools/deck-thumb/make.js
+          kill %1 || true
       # 큰 영상 조각(bigmedia/)은 사이트 묶음에 넣지 않음 — 앱이 raw.githubusercontent.com 에서 직접 받아 씀 (Pages 한도 1GB)
       - name: Leave big video parts out of the site
         run: rm -rf bigmedia

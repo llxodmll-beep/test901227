@@ -197,11 +197,11 @@ namespace TaeTools
                     };
                     t.Start();
                 }
-                if (!demo && SamePath(me, InstallExe)) { Updater.Start(host); try { StartGuard(); } catch (Exception ex) { Log("지킴이 켜기 실패: " + ex.Message); } }
+                if (!demo && SamePath(me, InstallExe)) { Updater.Start(host); RenameShortcut(); try { StartGuard(); } catch (Exception ex) { Log("지킴이 켜기 실패: " + ex.Message); } }
                 if (args.Contains("--revived"))
                 {
                     var tr = new System.Windows.Forms.Timer { Interval = 2500 };
-                    tr.Tick += (s, e) => { tr.Stop(); try { TaePlan.Toast.Show(host.Plan, "TAE 업무 도구를 다시 켰습니다", "잠깐 오류로 꺼졌다가 저절로 다시 켜졌습니다. 하던 일은 그대로 쓰시면 됩니다.", System.Drawing.Color.FromArgb(61, 147, 224), null); } catch { } };
+                    tr.Tick += (s, e) => { tr.Stop(); try { TaePlan.Toast.Show(host.Plan, Host.Title + "를 다시 켰습니다", "잠깐 오류로 꺼졌다가 저절로 다시 켜졌습니다. 하던 일은 그대로 쓰시면 됩니다.", System.Drawing.Color.FromArgb(61, 147, 224), null); } catch { } };
                     tr.Start();
                 }
                 if (args.Contains("--crashtest"))
@@ -431,7 +431,7 @@ namespace TaeTools
             if (!already && !silent)
             {
                 var r = MessageBox.Show(
-                    "「TAE 업무 도구」를 이 컴퓨터에 설치합니다.\n\n" +
+                    "「" + Host.Title + "」(TAE DESK)를 이 컴퓨터에 설치합니다.\n\n" +
                     "· 화면에 센터 로고 단추가 뜹니다. 누르면 「파일 찾기」 · 「업무 달력」 · 「파일 주고받기」 단추가 펼쳐집니다.\n" +
                     "· 로고 단추는 끌어서 어디로든 옮길 수 있습니다.\n" +
                     "· 새 판이 나오면 저절로 바뀝니다.\n\n" +
@@ -604,6 +604,20 @@ namespace TaeTools
             catch { }
         }
 
+        /// <summary>이름 바꿈(3.18 · 태데스크): 바탕화면에 예전 이름 바로가기가 있으면 새 이름으로 바꾼다</summary>
+        static void RenameShortcut()
+        {
+            try
+            {
+                string desk = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+                string old = Path.Combine(desk, Host.OldTitle + ".lnk");
+                if (!File.Exists(old)) return;
+                MakeDesktopShortcut(InstallExe);
+                if (File.Exists(Path.Combine(desk, Host.Title + ".lnk"))) { File.Delete(old); Log("바탕화면 바로가기 이름을 " + Host.Title + " 로 바꿈"); }
+            }
+            catch (Exception ex) { Log("바로가기 이름 바꾸기 실패: " + ex.Message); }
+        }
+
         public static void MakeDesktopShortcut(string target)
         {
             string desk = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
@@ -614,7 +628,7 @@ namespace TaeTools
             Type st = sc.GetType();
             st.InvokeMember("TargetPath", BindingFlags.SetProperty, null, sc, new object[] { target });
             st.InvokeMember("WorkingDirectory", BindingFlags.SetProperty, null, sc, new object[] { Path.GetDirectoryName(target) });
-            st.InvokeMember("Description", BindingFlags.SetProperty, null, sc, new object[] { "센터 로고 단추에서 파일 찾기 · 업무 달력" });
+            st.InvokeMember("Description", BindingFlags.SetProperty, null, sc, new object[] { "태데스크 — 파일 찾기 · 업무 달력 · 파일 주고받기 · 법령 찾기" });
             st.InvokeMember("IconLocation", BindingFlags.SetProperty, null, sc, new object[] { target + ",0" });
             st.InvokeMember("Save", BindingFlags.InvokeMethod, null, sc, null);
         }

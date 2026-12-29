@@ -616,7 +616,7 @@ namespace TaeTools
 
         string TipText()
         {
-            string s = "TAE 업무 도구\n누르기: 파일 찾기 · 업무 달력 · 파일 주고받기\n끌기: 옮기기 · 오른쪽 단추: 메뉴";
+            string s = Host.Title + "\n누르기: 파일 찾기 · 업무 달력 · 파일 주고받기 · 법령 찾기\n끌기: 옮기기 · 오른쪽 단추: 메뉴";
             int n = host.Plan.TodayLeft;
             if (n > 0) s += "\n오늘 남은 일정 " + n + "건";
             if (host.Find.Scanning) s += "\n파일 목록을 만드는 중…";
