@@ -2,7 +2,7 @@
 go = 지휘차 · 구조공작차 · 구조버스가(사용자 결정 2026-12-29) 앞길을 달려오고 카메라가 뒤에서 떠올라 연기를 본다. def = 방어전략 — 불 · 연기 · 물줄기가 실제 계산대로 흐르고 카메라가 천천히 돈다.
 환경: F0 F1(그릴 장면 번호, 끝 포함) FS(간격) SIM(지붕 불 폴더) SIM0(첫 걸음) DSIM DSIM0(셔터 불) OUTD(나올 폴더). 24장 = 1초."""
 import numpy as np
-AN = E('ANIM'); NF = dict(go=120, atk=96, crit=108, col=120, wan=96, mtg=72, **{'in': 96}).get(AN, 96); F0, F1, FST = int(E('F0', 0)), int(E('F1', NF - 1)), int(E('FS', 1)); OD = os.path.abspath(E('OUTD', 'fr')); os.makedirs(OD, exist_ok=True); FPS = 24
+AN = E('ANIM'); NF = dict(orb=90, go=120, atk=96, crit=108, col=120, wan=96, mtg=72, **{'in': 96}).get(AN, 96); F0, F1, FST = int(E('F0', 0)), int(E('F1', NF - 1)), int(E('FS', 1)); OD = os.path.abspath(E('OUTD', 'fr')); os.makedirs(OD, exist_ok=True); FPS = 24
 s.render.fps = FPS; s.render.use_persistent_data = True; s.render.use_motion_blur = True; s.render.motion_blur_shutter = .42; cy.seed = 0
 for o in bpy.data.objects: o.cycles.use_motion_blur = False
 ease = lambda t: t * t * (3 - 2 * t)
@@ -30,13 +30,15 @@ if AN == 'go':
     for i, x in enumerate((-141, -134.5, -108, -101.5, -94, -76, -69, -62)): put(CR[(i * 3 + 1) % 7], x, -15.75, -.06, -90 + rn.uniform(-1, 1))
     for i, x in enumerate((-137, -130, -111, -99, -88.5, -81, -57)): put(CR[(i * 2) % 7], x, -4.5, -.06, 90 + rn.uniform(-1, 1))
     CAMP = [Vector(p) for p in ((-166, -8.4, 2.5), (-160, -7.9, 3.4), (-153, -7.9, 6.2), (-145.5, -8.4, 11.0), (-138, -8.8, 15.5))]; CAMT = [Vector(p) for p in ((-132, -12.6, 1.9), (-112, -12.2, 3.4), (-92, -11.0, 4.6), (-68, -9.0, 5.6), (-42, -7.0, 7.5))]; LN = (30, 30)
+elif AN == 'orb':      # 방어전략 현장을 하늘에서 한 바퀴(A → B → C → D, 끌어 돌려 보기용. 한 장 = 4도)
+    CAMP = [Vector((0, 0, 0))] * 3; CAMT = CAMP; LN = (30, 30)
 elif 's_' + AN in VW:
     p_, t_, l_ = VW['s_' + AN]; d0, d1, e0, e1 = {'atk': ((2.5, .4, .5), (-2.5, -.4, -.3), (.4, 0, 0), (-.6, 0, 0)), 'in': ((-3, -3, 3), (1.5, 1.5, -2), (0, 0, 0), (-3.0, 1.0, 0)), 'crit': ((-1.5, 0, -.5), (.8, .3, .8), (-1, 0, 0), (1.5, 0, .6)), 'col': ((.6, .3, 0), (-1.8, -.5, .7), (-2.0, 0, -.6), (2.0, 0, 0)), 'def': ((7, 4, -6), (-6, -4, 3), (1, 0, 0), (-1, 0, .5)), 'cho': ((5, -1, 1), (-4, 1, 0), (0, 0, 0), (-1, 0, 0)), 'wan': ((-.8, -.8, .3), (1.2, .6, -.2), (0, 0, 0), (.6, 0, 0)), 'hand': ((-.5, -.2, .1), (.6, .3, 0), (0, 0, 0), (0, 0, 0)), 'rit': ((-1.5, -.5, .6), (1.8, .8, -.8), (0, 0, 0), (.6, 0, 0)), 'area': ((-6, -4, 5), (5, 6, -5), (0, 0, 0), (0, 0, 0)), 'chk': ((-.7, -.4, .3), (.8, .5, -.2), (0, 0, 0), (0, 0, 0)), 'mtg': ((-.7, -.3, .15), (.6, .3, -.05), (0, 0, 0), (0, 0, 0))}[AN]; CAMP = [Vector(p_) + Vector(d0), Vector(p_), Vector(p_) + Vector(d1)]; CAMT = [Vector(t_) + Vector(e0), Vector(t_), Vector(t_) + Vector(e1)]; LN = (l_, l_)
 elif AN == 'atk': CAMP = [Vector(p) for p in ((47, -15.8, 10.5), (42, -16.6, 10.2), (37, -17.2, 9.6))]; CAMT = [Vector(p) for p in ((15.5, -3.4, 3.4), (14.8, -3.6, 3.2), (14, -3.8, 2.9))]; LN = (28, 30)
 elif AN == 'crit': CAMP = [Vector(p) for p in ((50, -13.5, 15), (54, -14.5, 18.5), (58, -15.5, 22))]; CAMT = [Vector(p) for p in ((8, 0.5, 6.2), (6, 1.0, 6.8), (4, 1.5, 7.4))]; LN = (28, 28)
 else:
     CAMP = [Vector(p) for p in ((112, -17.5, 27), (104, -21, 30.5), (94, -25.5, 33.5), (83, -29.5, 35.5))]; CAMT = [Vector(p) for p in ((25, 1.5, 9.8), (24, 2.2, 10.4), (22.5, 2.8, 11.0), (21, 3.2, 11.4))]; LN = (29, 30)
-co.cycles.use_motion_blur = True
+co.cycles.use_motion_blur = AN != 'orb'
 WK = []; SAG = None; DEB = []
 def walkers(W_, path, L_, v):      # path 를 따라 걷는다. L_ = (떠난 거리, 옆으로 비킴, 걸음 어긋남)
     P_ = [Vector((*p, 0)) for p in path]
@@ -65,7 +67,9 @@ if AN == 'crit':
     SAG = np.exp(-(((wx - 26) / 9.5) ** 2 + ((wy - 7) / 7.5) ** 2)) * np.clip((wz - 5.2) / 2.2, 0, 1); BOW = np.exp(-((wx - 27) / 8) ** 2) * np.clip(1 - np.abs(wy) / 1.6, 0, 1) * np.clip((wz - 1.5) / 5, 0, 1)
     dm = MB(); dm.box(0, 0, 0, 2.2, .9, .05, 'rBlue'); dm = dm.mesh('deb'); DEB = [(put(dm, x, -.9, 7.0), x, t0_, k) for x, t0_, k in ((25.5, 1.3, 1), (30, 2.2, -1), (21.6, 3.0, 1))]
 for f in range(-1, NF + 2):
-    t = min(1, max(0, f / (NF - 1))); u = t if AN != 'go' else .5 * t + .5 * ease(t); p, q_ = cr(CAMP, u), cr(CAMT, u); rot = (q_ - p).to_track_quat('-Z', 'Y').to_euler(); key(co, f, p, rot); cam.lens = LN[0] + (LN[1] - LN[0]) * t
+    t = min(1, max(0, f / (NF - 1))); u = t if AN != 'go' else .5 * t + .5 * ease(t); p, q_ = cr(CAMP, u), cr(CAMT, u)
+    if AN == 'orb': g_ = math.radians(-90 - 360 * f / NF); p, q_ = Vector((27 + 88 * math.cos(g_), 9 + 82 * math.sin(g_), 62)), Vector((26, 9, 3))
+    rot = (q_ - p).to_track_quat('-Z', 'Y').to_euler(); key(co, f, p, rot); cam.lens = LN[0] + (LN[1] - LN[0]) * t
 for a in bpy.data.actions:
     try: cs = a.fcurves
     except Exception: cs = [c for l_ in a.layers for st in l_.strips for cb in st.channelbags for c in cb.fcurves]
