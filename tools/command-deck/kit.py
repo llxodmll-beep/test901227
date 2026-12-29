@@ -111,7 +111,7 @@ def pdoor(q, x, m='doorb', step=1):
     q.box(x, -.06, 1.08, 1.12, .14, 2.2, 'sash'); q.box(x, -.12, 1.06, .96, .08, 2.06, m); q.box(x, -.17, 1.55, .5, .03, .5, 'glassf'); q.tube((x + .36, -.24, 1.02), (x + .36, -.12, 1.02), .035, 'silv', 8); q.box(x, -.5, 2.4, 1.6, 1.0, .07, 'trimg')
     if step: q.box(x, -.6, .1, 1.6, 1.1, .2, 'conc')
 def aircon(q, x, y, z): q.box(x, y, z + .45, .95, .42, .9, 'whiteP'); q.tube((x, y - .2, z + .5), (x, y - .235, z + .5), .33, 'blk', 18); [q.box(x, y - .25, z + .5 + d, .64, .02, .02, 'galv') for d in (-.2, -.1, 0, .1, .2)]; q.box(x, y, z + .02, 1.1, .6, .08, 'galvd')
-def factory(name, W, D, H=7.0, ridge='x', wall='wGray', roof='rBlue', tr='trim', seed=0, burnt=None, doors=(('s', .5, 5.0, 4.6),), rise=.2, bare=(), junk=True, wskip=None, plan=None, fell=None):
+def factory(name, W, D, H=7.0, ridge='x', wall='wGray', roof='rBlue', tr='trim', seed=0, burnt=None, doors=(('s', .5, 5.0, 4.6),), rise=.2, bare=(), junk=True, wskip=None, plan=None, fell=None, clear=None):
     """W × D, 가운데가 원점. ridge = 용마루가 뻗는 쪽. burnt = 지붕 구멍 함수(그 자리에 판이 없고 뼈대가 드러난다)"""
     q = MB(); rn = random.Random(seed); X, Y = W / 2, D / 2; span = (D if ridge == 'x' else W) / 2; rz = span * rise; up = Vector((0, 0, 1)); rows = 14 if burnt else 1
     op = [(-X + d[1] * W - d[2] / 2, -X + d[1] * W + d[2] / 2, d[3] * d[4]) for d in doors if burnt and d[0] == 's' and len(d) > 4]      # 실제로 뚫린 셔터 자리
@@ -163,11 +163,14 @@ def factory(name, W, D, H=7.0, ridge='x', wall='wGray', roof='rBlue', tr='trim',
         for s in (-1, 1):
             for i in range(1, 8 if junk != 'open' else 1): t = i / 8; [q.box((a + b) / 2, s * span * t, H + rz * (1 - t) + .02, b - a, .1, .16, 'beam') for a, b in (((-X + .15, -2.4), (17.0, X - .15)) if fell and s < 0 else ((-X + .15, X - .15),))]
         q.box(0, 0, .06, W - .6, D - .6, .1, 'ash' if junk else 'conc')
+        box_ = q.box
+        if clear: q.box = lambda x, y, *a, **k: None if clear(x, y) else box_(x, y, *a, **k)
         for i in range(70 if junk else 0): x, y = rn.uniform(-X + 2, X - 2), rn.uniform(-Y + 2, Y - 2); q.box(x, y, .4 + rn.uniform(0, 1.5), rn.uniform(.6, 3.2), rn.uniform(.1, .7), .12, rn.choice(('beam', 'ash', 'galvd')), (rn.uniform(-40, 40), rn.uniform(-40, 40), rn.uniform(0, 180)))
         for i in range(150 if junk else 0): x, y = rn.uniform(-X + 4, X - 4), rn.uniform(-Y + 5, Y - 3); q.box(x, y, .3 + rn.random() * .4, rn.uniform(.5, 1.7), rn.uniform(.3, 1.1), rn.uniform(.25, 1.0), rn.choice(('ash', 'beam')), (rn.uniform(-16, 16), rn.uniform(-16, 16), rn.uniform(0, 180)))
         for i in range(300 if junk else 0):
             x, y = rn.gauss(7, 6), rn.gauss(-1.6, 3.6)
             if abs(x) < X - 3 and abs(y) < Y - 3: q.box(x, y, .16 + rn.uniform(0, .30), rn.uniform(.08, .42), rn.uniform(.05, .24), .12, rn.choice(('ember', 'ember2', 'ember2', 'ash')), (rn.uniform(-30, 30), rn.uniform(-30, 30), rn.uniform(0, 180)))
+    if clear: q.box = box_
     # 면마다 문 · 창(앞면 기준으로 그리고 돌린다)
     for sd, a, L2 in (('s', 0, W), ('e', 90, D), ('n', 180, W), ('w', 270, D)):
         if sd in bare: continue

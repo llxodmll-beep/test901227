@@ -91,6 +91,20 @@ def meeting():
     if E('BOARD'): picture(E('BOARD'), bx, by + .02, 1.42, 2.40, 1.32, 0)
     if E('DVIEW'): picture(E('DVIEW'), tx, ty + .06, 1.24, 1.22, .69, 0, 1.6)
 if E('STAGE') in ('cho', 'wan', 'mtg'): [setattr(M[k_].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'], 'default_value', .0 if E('STAGE') != 'cho' else .25) for k_ in ('ember', 'ember2')]
+if E('STAGE') in ('wan', 'mtg'): [setattr(M[k_].node_tree.nodes['Principled BSDF'].inputs['Base Color'], 'default_value', c_) for k_, c_ in (('ember', (.045, .040, .037, 1)), ('ember2', (.028, .026, .025, 1)))]      # 불씨까지 꺼진 뒤에는 재
+if E('STAGE') == 'wan':      # 확인하러 들어간 안쪽: 물에 젖은 바닥 · 탄 선반(고립 장면의 선반과 같은 자리)
+    for k_, *v_ in (('wetC', '7C7F80', .38), ('charA', '2A2624', .9), ('charB', '3E352E', .9), ('charM', '46382F', .7), ('ashG', '726E69', .95)): M[k_] = mat(k_, *v_)
+    q = MB(); r = random.Random(21); q.box(8.2, 5.9, .112, 15.0, 11.2, .012, 'wetC'); [q.box(11.5 + s_ * 1.6, 5.4, .121, .12, 9.6, .008, 'lineY') for s_ in (-1, 1)]
+    for i in range(420):      # 가장자리로 갈수록 많은 재와 부스러기
+        x, y = r.uniform(.9, 15.6), r.uniform(.9, 11.4)
+        if 8.0 < x < 14.6 and y < 9 and r.random() < .86: continue
+        k = r.uniform(.05, .26); q.box(x, y, .13 + k * .2, k, k * r.uniform(.4, 1), k * .5, r.choice(('charA', 'charA', 'charB', 'ashG')), (r.uniform(-14, 14), r.uniform(-14, 14), r.uniform(0, 180)))
+    for j, (cx, cy) in enumerate(((4.4, 6.2), (4.4, 10.2))):
+        for a in (-1, 0, 1): [q.box(cx + a * 2.6, cy + b * .5, 1.55, .09, .09, 3.0, 'charM', (r.uniform(-2.5, 2.5), r.uniform(-2, 2), 0)) for b in (-1, 1)]
+        for z in (.28, 1.30, 2.35):
+            for sx in (-1, 1): sg = r.uniform(2, 6) * sx; [q.box(cx + sx * 1.3, cy + b * .5, z, 2.62, .06, .12, 'charM', (0, sg, 0)) for b in (-1, 1)]; q.box(cx + sx * 1.3, cy, z + .05, 2.55, .95, .03, 'charB', (0, sg, 0))
+            for i in range(9): x = cx + r.uniform(-2.3, 2.3); h_ = r.uniform(.12, .52); q.box(x, cy + r.uniform(-.2, .2), z + .05 + h_ / 2, r.uniform(.3, .75), r.uniform(.35, .75), h_, r.choice(('charA', 'charB', 'charB', 'ashG')), (r.uniform(-9, 9), r.uniform(-9, 9), r.uniform(-20, 20)))
+    put(q.mesh('burntin', .01, 1))
 # ── 평가 지표를 보여 주는 네 컷(CUT): hand 지휘권 인수 · rit 진입 전 안전 · area 소방력 배치 전체도 · chk 탈출 뒤 인원 점검 ──
 SPOT = {}      # 화면 이름표 자리(이름 → 전역 좌표). anim.py 가 장마다 화면 좌표로 적는다
 MEN['hand'] = ((12.0, -12.3, 8, 'cmdr', 'stand'), (13.75, -12.0, 100, 'cmdr', 'point'), (11.0, -11.0, -10, 'crew', 'panel'), (10.15, .55, 36, 'crewM', 'brace'), (9.75, -.75, 58, 'crewM', 'brace'), (13.05, .0, 36, 'crewM', 'brace'), (12.7, -1.3, 58, 'crewM', 'brace'), (3.0, -10.3, 92, 'crew', 'panel'), (17.2, -9.4, 100, 'crew', 'radio'))

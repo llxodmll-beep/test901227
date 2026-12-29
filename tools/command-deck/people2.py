@@ -72,9 +72,10 @@ def _emblem():
     a = np.asarray(I_.open(HH_ + '/../../taestep/media/ref-logo/fire-symbol.png').convert('RGBA').resize((190, 88), 1)).astype(float) / 255; rgb = a[..., :3] * a[..., 3:] + (1 - a[..., 3:]); gold = np.clip((rgb[..., 0] - rgb[..., 2]) * 1.6, 0, 1); dark = (1 - rgb.max(-1)) if 0 else np.clip(1 - rgb[..., 0], 0, 1); on = np.maximum(gold, np.clip(dark * 1.5, 0, 1)) > .45; h = .0012 + .0022 * gf(gold, .7); H_, W_ = on.shape; id_ = {}; vs, fs, hs = [], [], []
     K['eaglemesh'] = (on, h, W_, H_); return K['eaglemesh']
 def person(kind='crew', pose='stand', seed=0):
-    """kind: crew(진압 · 검정) cmdr(지휘관 · 파랑) resc(구조 · 빨강) work(공장 작업자: 작업복 · 노란 안전모) · 끝에 M = 면체 착용"""
+    """kind: crew(진압 · 검정) cmdr(지휘관 · 파랑) resc(구조 · 빨강) work(공장 작업자: 작업복 · 노란 안전모) inv(화재조사관: 방화복 위 주황 조끼 · 검정 테두리 · 흰 체크 띠) · 끝에 M = 면체 착용"""
     mask = kind.endswith('M'); kind = kind.rstrip('M'); PP = POSE; WK = kind == 'work'
     fl, fr, el, hl, er, hr, ln = walkpose(int(pose[1:]) / 10) if pose[0] == 'w' and pose[1:].isdigit() else (walkpose(int(pose[1:]) / 10)[:2] + PP['therm'][2:]) if pose[0] == 't' and pose[1:].isdigit() else PP[pose]
+    INV = kind == 'inv'; kind = 'crew' if INV else kind
     lf = {1: fl[2] if len(fl) > 2 else 0, -1: fr[2] if len(fr) > 2 else 0}; hm = dict(crew='hblk', cmdr='hblu', resc='hred', work='hyel')[kind]; CL = 'cloW' if WK else 'cloC' if kind == 'cmdr' else 'cloY'; O_ = []; ph0 = seed * 1.7
     hip = lambda s: (0, s * .098, .93); ank = {1: (fl[0] - .02, fl[1], .10 + lf[1]), -1: (fr[0] - .02, fr[1], .10 + lf[-1])}; kn = {s: tuple((np.array(hip(s)) + np.array(ank[s])) / 2 + np.array((.035 + .10 * abs(ank[s][0]) + 1.1 * lf[s], s * .012, .02))) for s in (1, -1)}
     ch = np.array((ln, 0, 1.38)); sh = {s: (ln - .005, s * .205, 1.435) for s in (1, -1)}; E_ = {1: np.array(el, float), -1: np.array(er, float)}; Hn = {1: np.array(hl, float), -1: np.array(hr, float)}
@@ -109,9 +110,15 @@ def person(kind='crew', pose='stand', seed=0):
     f = _smin(tor + fold(G, 17, .0095, ph0 + 1), arms + fold(G, 27, .0105, ph0 + 2) * (.55 + .8 * m), .035); bd, sd = coat(G); f = f - .0035 * sst(.047, .042, bd) + .0035 * np.exp(-(sd / .0045) ** 2); f = np.maximum(f, np.maximum(.795 - G[2], G[2] - 1.56))
     # 깃: 두꺼운 고리 + 앞 여밈 덮개
     cx, cy = G[0] - ln - .012, G[1]; rc = np.sqrt((cx / 1.06) ** 2 + cy ** 2); zt = 1.585 - .10 * np.clip(cx, 0, .1) ; col_ = np.maximum(np.abs(rc - .098 - .02 * (1.58 - G[2])) - .0085, np.maximum(1.47 - G[2], G[2] - zt)); f = _smin(f, col_ - .003, .010); an = np.arctan2(cy, cx); f = np.minimum(f, np.maximum(np.abs(rc - .112 - .02 * (1.58 - G[2])) - .0065, np.maximum(np.abs(G[2] - 1.532) - .025, np.abs(an - .10) * .11 - .058)) - .002)
-    for s in (1, -1):      # 아래 앞주머니 + 덮개
+    for s in () if INV else (1, -1):      # 아래 앞주머니 + 덮개
         p_, n_ = FT.ray((0, 0, .985), (1, s * .62, 0)); up = nrm(np.array((0, 0, 1.)) - n_ * n_[2]); tg = np.cross(up, n_); f = _smin(f, _rbox(G, p_ - up * .040, (n_, tg, up), (.015, .064, .050), .008), .006); f = np.minimum(f, _rbox(G, p_ + up * .004 + n_ * .007, (n_, tg, up), (.015, .068, .021), .007))
     O_.append(_skin(f, lo, d, CL, 'jk', dict(bd=lambda p: coat(p)[0], sd=lambda p: coat(p)[1], kd=lambda p: np.full(len(p[0]), .5))))
+    if INV:      # 화재조사 조끼(참고: 레퍼런스 050 여섯째 장의 화재조사대원)
+        fv = tor - .017 + fold(G, 17, .006, ph0 + 1); arm_ = np.abs(G[1]) - (.172 + .05 * np.clip((1.25 - G[2]) / .3, 0, 1)); op_ = np.where(G[0] > axx(G[2]), .012 + .09 * np.clip((G[2] - 1.28) / .2, 0, 1) - np.abs(G[1]), -1.); cut_ = np.maximum(np.maximum(arm_, op_), np.maximum(.905 - G[2], G[2] - 1.505)); O_.append(_skin(np.maximum(fv, cut_), lo, d, 'vest', 'vt')); O_.append(_skin(np.maximum(fv - .003, np.maximum(cut_, -.022 - cut_)), lo, d, 'blk', 'vb')); FT = Fld((tor - .019).copy(), lo, d)
+        qv = MB(); R_ = [FT.ray((axx(1.165), 0, 1.165), (math.cos(a), math.sin(a), 0)) for a in np.linspace(.12, 2 * math.pi - .12, 73)]; P = np.array([a for a, b in R_]); N = np.array([nrm((b[0], b[1], 0)) for a, b in R_]); strap(qv, P + N * .002, N, .050, .004, 'whiteP')
+        for r_ in range(2):
+            for i in range(r_, 72, 2): qv.T = frame(P[i] * .5 + P[i + 1] * .5 + N[i] * .006, N[i], (0, 0, 1)); qv.box(0, 0, .0115 * (1 - 2 * r_), .003, float(np.linalg.norm(P[i + 1] - P[i])) * .95, .019, 'blk')
+        qv.T = Matrix.Identity(4); O_.append(put(qv.mesh('vband', .0008, 1)))
     # ── 장갑 ──
     grip = {1: 0, -1: 0}; hold = {}; NZ = None
     if pose == 'radio': grip[-1] = 1
@@ -202,7 +209,7 @@ def person(kind='crew', pose='stand', seed=0):
 POSE['noz'] = ((.10, .15), (-.08, -.15), (.15, .33, 1.17), (.31, .13, 1.08), (.00, -.36, 1.16), (.15, -.16, 1.00), .03)
 def pmats2():
     G_ = lambda h: tuple([((int(h[i:i + 2], 16) / 255 + .055) / 1.055) ** 2.4 for i in (0, 2, 4)] + [1])
-    for k, v in dict(plas=('232528', .42, .05), web=('141517', .72), mred=('C8201C', .35, .2), lace=('1C1D1F', .8), torD=('B8480C', .6), visB=('20262C', .5), lens=('F2F4F5', .12, .3), cyl2=('C4C7CA', .30, .85), gold=('E0AE3C', .28, .85), glove=('1A1B1D', .62), boot=('1B1C1E', .66)).items(): M[k] = mat(k, *v)
+    for k, v in dict(vest=('C8420E', .80), plas=('232528', .42, .05), web=('141517', .72), mred=('C8201C', .35, .2), lace=('1C1D1F', .8), torD=('B8480C', .6), visB=('20262C', .5), lens=('F2F4F5', .12, .3), cyl2=('C4C7CA', .30, .85), gold=('E0AE3C', .28, .85), glove=('1A1B1D', .62), boot=('1B1C1E', .66)).items(): M[k] = mat(k, *v)
     M['visor'] = mat('visor', '7F97A8', .05, 0, .8); b = M['visor'].node_tree.nodes['Principled BSDF']; b.inputs['Alpha'].default_value = .30
     x = M['face'] = mat('face', 'E0AC86', .48); N, L = x.node_tree.nodes, x.node_tree.links; a = N.new('ShaderNodeAttribute'); a.attribute_name = 'vc'; p = N['Principled BSDF']; L.new(a.outputs['Color'], p.inputs['Base Color']); p.inputs['Subsurface Weight'].default_value = .12; p.inputs['Subsurface Scale'].default_value = .01
     def th(N, L, at_, lim):      # 거리 < lim 이면 1 (가장자리만 살짝 부드럽게)
