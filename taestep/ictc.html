@@ -199,7 +199,21 @@ let pf={q:'',f:'all',lv:'',org:'',lim:60};
 const fmt=n=>(n==null||isNaN(n))?'–':Number(n).toLocaleString('ko-KR'), pct=(a,b)=>b&&a!=null?(a/b*100).toFixed(1)+'%':'–';
 const lvi=l=>{const i=LEVELS.indexOf(l);return i<0?9:i}, ord=s=>(s.year||0)*100+(s.month||0);
 const setKey=s=>s.kind==='post'?'post':[s.kind,s.level,s.no].join('|');
-function setSave(t,bad){const e=$('#saveState');e.textContent=t;e.classList.toggle('bad',!!bad)}
+/* 저장 전 임시 보관(2026-12-30): 새로 고치거나 창이 닫혀도 넣은 명단 · 일정 · 같은 사람 표시가 남게, 이 기기에 관리자 열쇠로 암호화해 둔다.
+   열쇠가 없으면 두지 않는다. 도면 · 사진은 파일이 아직 올라가지 않았을 수 있어 담지 않는다. [저장]하거나 [버리기]를 누르면 지운다 */
+const Draft=(()=>{let last='',q=Promise.resolve();const db=()=>new Promise((ok,no)=>{const r=indexedDB.open('taestep-ictc-draft',1);r.onupgradeneeded=()=>r.result.createObjectStore('d');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+  const run=async(m,f)=>{const d=await db();try{return await new Promise((ok,no)=>{const t=d.transaction('d',m),r=f(t.objectStore('d'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)})}finally{d.close()}};
+  const body=()=>({sets:S.sets,plan:S.plan,same:S.same||[]}),mark=()=>{last=JSON.stringify(body())};
+  const keep=()=>{q=q.then(async()=>{if(!dirty||lockedOut||!TSAccess.hasKey)return;const j=JSON.stringify(body());if(j===last)return;const base=baseRev,secret=await TSAccess.encryptJson(body());if(!dirty)return;await run('readwrite',o=>o.put({base,at:Date.now(),secret},'x'));last=j}).catch(()=>{});return q};
+  const drop=()=>{q=q.then(()=>run('readwrite',o=>o.delete('x'))).catch(()=>{});return q};
+  const read=async()=>{try{if(lockedOut||!TSAccess.hasKey)return null;const r=await run('readonly',o=>o.get('x'));if(!r)return null;const v=await TSAccess.decryptJson(r.secret);return v&&Array.isArray(v.sets)?{...r,v}:null}catch{return null}};
+  const put=d=>{S.sets=d.v.sets;S.plan=d.v.plan||null;S.same=d.v.same||[];dirty=true;mark();render();setSave('저장하지 않은 변경이 있습니다',true)};
+  /* 화면을 열 때: 그 뒤 다른 기기에서 저장한 것이 없으면 바로 되살리고, 있으면 묻는다 */
+  const open=async()=>{mark();const d=await read();if(!d)return;const w=new Date(d.at),t=`${w.getMonth()+1}월 ${w.getDate()}일 ${w.toTimeString().slice(0,5)}`;Draft.wait=d;
+    if(d.base===baseRev){put(d);banner(`저장하지 않고 닫은 내용(${t})을 되살렸습니다. 다른 기기에서도 보려면 <b>[저장]</b>을 눌러 주세요. <button class="btn sm" data-act="draftdrop">버리기</button>`)}
+    else banner(`저장하지 않고 닫은 내용(${t})이 이 기기에 있습니다. 그 뒤에 다른 저장이 있어 바로 넣지 않았습니다. <button class="btn sm" data-act="draftput">되살리기</button> <button class="btn sm" data-act="draftdrop">버리기</button>`)};
+  return {keep,drop,open,put,wait:null}})();
+function setSave(t,bad){if(dirty)Draft.keep();const e=$('#saveState');e.textContent=t;e.classList.toggle('bad',!!bad)}
 function banner(h){const b=$('#banner');b.hidden=!h;b.innerHTML=h||''}
 function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,5200)}
 
@@ -465,7 +479,7 @@ async function saveNow(){if(!dirty||lockedOut)return;const btn=$('#saveBtn');btn
     const file={app:'taestep-ictc',v:1,modified:new Date().toISOString(),n:S.sets.length,secret:await TSAccess.encryptJson({sets:S.sets,plan:S.plan,sys:S.sys,imgs:S.imgs,same:S.same||[]})};
     await TSStore.filePut(DATA,JSON.stringify(file)+'\n','ICTC BOARD 저장');
     baseRev=file.modified;const back=await remoteFile().catch(()=>null);if(!back||back.modified!==file.modified)throw new Error('올린 뒤 확인하지 못했습니다. 잠시 뒤 다시 저장해 주세요');
-    lsset(LSS,{at:Date.now(),file});baseRev=file.modified;dirty=false;banner('');render();setSave('저장됨 '+new Date().toTimeString().slice(0,5)+' · 다른 기기에는 2~5분 뒤 보입니다');saveBox();
+    lsset(LSS,{at:Date.now(),file});baseRev=file.modified;dirty=false;Draft.drop();banner('');render();setSave('저장됨 '+new Date().toTimeString().slice(0,5)+' · 다른 기기에는 2~5분 뒤 보입니다');saveBox();
   }catch(e){btn.disabled=false;const m=e&&e.message||'잠시 후 다시 해 주세요';setSave('저장 실패: '+m,true);saveBox(m,!!e&&(e.code==='notoken'||/토큰/.test(m)))}}
 /* 저장 결과는 가운데 창으로 알린다(머리줄의 작은 글자만으로는 실패를 놓친다) */
 /* 창이 언제 것인지, 무엇이 담겼는지 보이게 한다(예전 창을 새 저장으로 잘못 보는 일을 막음) */
@@ -487,6 +501,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data
     case 'clear':if(confirm('넣은 명단과 연간 일정을 모두 뺄까요?\n[저장]을 눌러야 저장된 내용에서도 빠집니다.')){S={sets:[],plan:null,sys:S.sys,imgs:S.imgs,same:[]};dirty=true;setSave('저장하지 않은 변경이 있습니다',true);render()}break;
     case 'copy':navigator.clipboard.writeText(summaryText()).then(()=>toast('현황을 복사했습니다(이름 없이 숫자만)'),()=>toast('복사하지 못했습니다'));break;
     case 'hide-banner':banner('');break;
+    case 'draftput':Draft.put(Draft.wait);banner('');break;
+    case 'draftdrop':if(confirm('저장하지 않은 내용을 버릴까요?\n저장된 내용으로 돌아갑니다.')){dirty=false;Draft.drop().then(()=>location.reload())}break;
     case 'settoken':{const v=($('#tkIn')||{}).value;if(v&&v.trim()){TSStore.setToken(v.trim());$('#svBox').close();saveNow()}else $('#tkIn').focus();break}
     case 'resave':$('#svBox').close();saveNow();break;
     case 'svclose':$('#svBox').close();break;
@@ -498,13 +514,15 @@ matchMedia('(max-width:900px)').addEventListener('change',()=>{if(D&&tab==='plan
 
 async function boot(){
   await TSAccess.ready;
-  TSAccess.modeSwitch($('#modeSw'),{say:t=>setSave(t),toGuest:()=>{if(dirty&&!confirm('저장하지 않은 변경이 있습니다. 게스트로 바꾸면 사라집니다.\n바꿀까요?'))return;dirty=false;TSAccess.lock();location.reload()}});
+  TSAccess.modeSwitch($('#modeSw'),{say:t=>setSave(t),toGuest:()=>{if(dirty&&!confirm('저장하지 않은 변경이 있습니다. 게스트로 바꾸면 사라집니다.\n바꿀까요?'))return;dirty=false;Draft.drop().then(()=>{TSAccess.lock();location.reload()})}});
   if(TSAccess.isGuest){document.querySelectorAll('header.top .tools > :not(#modeSw)').forEach(x=>x.hidden=true);
     $('#main').innerHTML='<section class="card empty ts-notice"><h3>관리자만 볼 수 있습니다</h3><p>ICTC BOARD 는 교육 · 평가 명단을 다루는 화면이라 관리자에게만 열립니다.</p><p><button class="btn primary" id="inBtn">관리자로 들어가기</button> <a class="btn" href="./">TAESTEP 메인으로</a></p></section>';
     $('#inBtn').onclick=()=>TSAccess.askLogin(()=>location.reload());return}
   const f=await loadFile();
   if(f===undefined){$('#main').innerHTML='<section class="card empty"><h3>내용을 불러오지 못했습니다</h3><p>인터넷 연결을 확인한 뒤 새로 고쳐 주세요.</p></section>';setSave('연결 실패',true);return}
   await applyFile(f);render();setSave(lockedOut?'열쇠가 맞지 않습니다':(S.sets.length||S.plan||S.sys||S.imgs.length?'관리자 · 자료를 넣은 뒤 [저장]':'자료를 넣어 주세요'),lockedOut);
+  if(!lockedOut)await Draft.open();
+  if(location.hash==='#same'&&D&&D.dups.length)go('people',{f:'dup'});
   let dragN=0;const hasF=e=>e.dataTransfer&&[...e.dataTransfer.types].includes('Files');
   addEventListener('dragenter',e=>{if(!hasF(e)||lockedOut)return;e.preventDefault();dragN++;$('#drop').hidden=false});
   addEventListener('dragover',e=>{if(hasF(e)&&!lockedOut)e.preventDefault()});
