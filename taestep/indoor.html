@@ -64,6 +64,9 @@ main.wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:0;min-heigh
 .mapbox img{display:block;width:100%;height:auto;pointer-events:none}
 .mapbox svg.ov{position:absolute;inset:0;width:100%;height:100%}
 .mapbox.rec{cursor:crosshair}
+/* 층이 많으면 고른 층만 진하게, 나머지는 비쳐 보이게(위층이 아래층을 가리지 않도록) */
+.plane.thin{background:rgba(255,255,255,.10)!important;box-shadow:none!important}.plane.thin>img{opacity:.22!important}
+.altseg{margin:0 0 10px}.altseg[hidden]{display:none}.altseg button{font-size:16px!important;min-height:40px;padding:7px 16px}@media (pointer:coarse){.altseg button{min-height:44px}}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .legend .ln{display:inline-block;width:22px;height:0;border-top:3px solid;margin-right:6px;vertical-align:4px}
@@ -408,6 +411,7 @@ table.list .gh td{padding:2px 6px}table.list tr.gh{cursor:default}.gh .fd{margin
     <div class="fstat" id="fStat"></div>
     <div class="hint" id="hint"></div>
     <div id="v2d">
+      <div class="seg altseg" id="segAlt" role="group" aria-label="도면 종류" hidden></div>
       <div class="mapbox" id="map"><img id="planImg" alt="도면"><svg class="ov" id="ov" viewBox="0 0 1000 500" preserveAspectRatio="none"></svg></div>
     </div>
     <div id="v3d" class="v3d" hidden><div class="stack" id="stack"></div><div class="cap">층을 누르면 그 층 도면으로 갑니다 · 끌면 돌려 볼 수 있습니다</div></div>
@@ -454,7 +458,7 @@ table.list .gh td{padding:2px 6px}table.list tr.gh{cursor:default}.gh .fd{margin
     <button class="btn" id="bAddFloor">+ 층 추가</button>
     <button class="btn pri" id="bCloseFloor">닫기</button>
   </div>
-  <details class="pf"><summary>도면 넣는 법</summary><div class="pf-in"><p class="note" style="margin:0">층마다 도면을 넣으세요. 사진·스캔 그림과 <b>PDF</b> 모두 됩니다(손으로 그린 약도 사진도 됨). 넣은 뒤 위쪽 「도면 → 축척 맞추기」로 길이를 아는 두 점을 찍으면 거리가 저절로 계산됩니다. 「도면 가로 실제 길이」를 알면 직접 넣어도 됩니다.</p></div></details>
+  <details class="pf"><summary>도면 넣는 법</summary><div class="pf-in"><p class="note" style="margin:0">층마다 도면을 넣으세요. 사진·스캔 그림과 <b>PDF</b> 모두 됩니다(손으로 그린 약도 사진도 됨). 넣은 뒤 위쪽 「도면 → 축척 맞추기」로 길이를 아는 두 점을 찍으면 거리가 저절로 계산됩니다. 「도면 가로 실제 길이」를 알면 직접 넣어도 됩니다. 받은 <b>도면 묶음 파일(.json)</b>은 [도구 더 보기 → 백업 불러오기]로 넣으면 층별로 한 번에 들어가고, 측정 기록은 지워지지 않습니다.</p></div></details>
   <input type="file" id="fPlan" accept="image/*,application/pdf,.pdf" hidden>
 </dialog>
 
@@ -623,6 +627,7 @@ function distOf(p){
   const f = P.floors.find(q => q.id === p.floor), b = P.base;
   if (!f || !b || !f.wm) return null;
   const bf = P.floors.find(q => q.id === b.floor);
+  if (bf && f !== bf && (f.site || bf.site)) return null; // 배치도와 층 도면은 좌표가 달라 거리를 재지 않는다
   const ar = aspect(f);
   const dx = (p.x - b.x) * f.wm, dy = (p.y - b.y) * f.wm * ar, dz = (fIdx(p.floor) - fIdx(b.floor)) * floorH();
   if (!bf) return null;
@@ -696,7 +701,10 @@ function renderHint(){
 function render2d(){
   const f = P.floors.find(q => q.id === ui.floor);
   const img = $('#planImg');
-  const src = f.img || planBlank(f.name);
+  /* 한 층에 도면 두 장(평면도 · 소방 설비): 같은 자리로 맞춰 둔 것이라 지점 위치는 그대로 두고 바탕만 바꾼다 */
+  const alt = f.alt && f.alt.img ? f.alt : null, sa = $('#segAlt'); sa.hidden = !alt;
+  if (alt) sa.innerHTML = [[0, f.imgName || '평면도'], [1, alt.name || '다른 도면']].map(([v, t]) => `<button data-v="${v}" aria-pressed="${!!v === !!ui.alt}">${esc(t)}</button>`).join('');
+  const src = alt && ui.alt ? alt.img : f.img || planBlank(f.name);
   if (img.getAttribute('src') !== src) {
     img.onload = () => { f._ar = img.naturalHeight / img.naturalWidth || .5; drawOv(); };
     img.src = src;
@@ -714,8 +722,8 @@ function drawOv(){
 }
 function render3d(){
   const st = $('#stack'), box = $('#v3d');
-  const n = P.floors.length, W = Math.min(box.clientWidth * .56, box.clientHeight * 1.15, 860), gap = Math.min(W * .3, box.clientHeight * .7 / Math.max(1, n - 1));
-  st.innerHTML = P.floors.map((f, i) => `<div class="plane" data-id="${f.id}" style="width:${W}px;left:${-W / 2}px;top:${-W * aspect(f) / 2}px;transform:translateZ(${(i - (n - 1) / 2) * gap}px)">
+  const F3 = P.floors.filter(f => !f.site), n = F3.length, W = Math.min(box.clientWidth * .56, box.clientHeight * 1.15, 860) * (n > 4 ? .78 : 1), many = n > 4, gap = Math.min(W * .3, box.clientHeight * .7 / Math.max(1, n - 1));
+  st.innerHTML = F3.map((f, i) => `<div class="plane${many && f.id !== ui.floor ? ' thin' : ''}" data-id="${f.id}" style="width:${W}px;left:${-W / 2}px;top:${-W * aspect(f) / 2}px;transform:translateZ(${(i - (n - 1) / 2) * gap}px)">
       <img src="${f.img || planBlank(f.name)}" alt="" style="opacity:${(.92 * (1 - (f.dim || 0))).toFixed(2)}"><svg viewBox="0 0 1000 ${1000 * aspect(f)}" preserveAspectRatio="none">${overlay(f.id, true)}</svg><span class="fl">${esc(f.name)}</span></div>`).join('');
   st.style.transform = `rotateX(${ui.rotX}deg) rotateZ(${ui.rotZ}deg)`;
 }
@@ -904,6 +912,7 @@ $('#pointCard').addEventListener('input', e => {
   document.querySelector('.bar').addEventListener('click', e => { const g = e.target.closest('.grp.shut'), t = e.target.closest('button'); if (!g || !t || t.classList.contains('fd') || document.documentElement.classList.contains('field')) return; e.stopPropagation(); flip(g.querySelector('.fd')); }, true);
   addEventListener('resize', paint); paint(); }
 $('#floorTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ui.floor = b.dataset.id; ui.sel = null; renderAll(); });
+$('#segAlt').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ui.alt = b.dataset.v === '1'; render2d(); });
 $('#segView').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ui.view = b.dataset.v; renderAll(); });
 $('#segShow').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ui.show = b.dataset.v; renderAll(); });
 $('#segMode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ui.mode = b.dataset.v; if (ui.view !== '2d' && ui.mode !== 'off') ui.view = '2d'; renderAll(); });
@@ -939,10 +948,27 @@ $('#fRestore').onchange = async e => {
   try {
     const o = JSON.parse(await f.text());
     if (o.kind !== 'taestep-indoor' || !Array.isArray(o.floors)) throw new Error('실내 드론 백업 파일이 아닙니다');
+    if (o.plans) { putPlans(o); return; }
     if (P.points.length && !P.sample && !confirm('지금 기록을 백업 파일 내용으로 바꿉니다. 계속할까요?')) return;
-    delete o.kind; P = o; P.bkAt = Date.now(); hist = []; ui.floor = P.floors[0].id; ui.sel = null; save(); renderAll(); toast('백업을 불러왔습니다');
+    delete o.kind; P = o; P.bkAt = Date.now(); hist = []; ui.floor = firstFloor(); ui.sel = null; save(); renderAll(); toast('백업을 불러왔습니다');
   } catch (err) { toast('불러오지 못했습니다: ' + err.message); }
 };
+
+/* 도면 묶음 파일(plans: true): 도면만 넣는다. 측정 기록이 있는 층 · 내가 넣은 다른 층은 지우지 않고 둔다 */
+const firstFloor = () => (P.floors.find(f => f.main) || P.floors[0]).id;
+function putPlans(o){
+  if (P.sample) leaveSample();
+  const mine = f => P.points.some(p => p.floor === f.id) || (P.base && P.base.floor === f.id), old = P.floors, had = old.filter(f => f.img && !mine(f) && o.floors.some(n => n.name === f.name)).length;
+  if (had && !confirm(`이름이 같은 ${had}개 층의 도면을 파일의 도면으로 바꿉니다. 계속할까요?`)) return;
+  const kept = [];
+  const next = o.floors.map(n => { const f = old.find(q => q.name === n.name); if (f && mine(f)) { kept.push(f.name); return f; } return { ...n, id: f ? f.id : uid() }; });
+  old.forEach(f => { if (!next.some(n => n.id === f.id) && (f.img || mine(f))) next.push(f); });
+  P.floors = next; if (o.floorH && !P.floorH) P.floorH = o.floorH;
+  tool.undo = null; ui.floor = firstFloor(); ui.sel = null; ui.alt = false; ui.mode = 'off'; ui.view = '2d'; save(); renderAll();
+  toast(`도면 ${o.floors.length - kept.length}개 층을 넣었습니다` + (kept.length ? ` · 측정 기록이 있는 층(${kept.join(', ')})은 그대로 두었습니다` : ''));
+}
+/* 두 장을 맞춰 둔 층은 한 장만 자르거나 돌리면 어긋나므로 막는다 */
+function altLock(){ const f = curF(); if (!f || !f.alt) return false; toast('두 도면을 같은 자리로 맞춰 둔 층이라 자르기 · 펴기 · 돌리기를 하지 않습니다'); return true; }
 
 /* ---------------- 도면 맞추기: 축척 · 자르기 · 돌리기 · 흐리게 · 되돌리기 ---------------- */
 function curF(){ return P.floors.find(q => q.id === ui.floor); }
@@ -995,6 +1021,7 @@ $('#iScale').addEventListener('keydown', e => { if (e.key === 'Enter') $('#bScal
 $('#dlgScale').addEventListener('cancel', () => { tool.pts = []; scaleAB = null; setTimeout(() => { drawOv(); renderHint(); }); });
 $('#segTool').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.v !== 'scale' && altLock()) return;
   ui.mode = ui.mode === b.dataset.v ? 'off' : b.dataset.v; tool.pts = []; tool.crop = null; tool.hover = null; ui.view = '2d'; ui.sel = null; renderAll();
 });
 function snap(label){
@@ -1015,6 +1042,7 @@ $('#bUndo').onclick = () => {
 };
 async function floorImage(f){ const im = new Image(); im.src = f.img || planBlank(f.name); await im.decode(); return im; }
 $('#bRot').onclick = async () => {
+  if (altLock()) return;
   const f = curF(); snap('돌리기');
   const im = await floorImage(f), w = im.naturalWidth, h = im.naturalHeight, c = document.createElement('canvas');
   c.width = h; c.height = w; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, h, w); x.translate(h, 0); x.rotate(Math.PI / 2); x.drawImage(im, 0, 0);
@@ -1188,6 +1216,7 @@ $('#fPlan').onchange = async e => {
   const f = P.floors.find(q => q.id === planFor);
   const had = P.points.filter(p => p.floor === f.id).length;
   if (f.img && had && !confirm(`${f.name}에 측정 지점 ${had}개가 있습니다. 도면을 바꾸면 지점 위치가 새 도면과 어긋날 수 있습니다. 계속할까요?`)) return;
+  if (f.alt && !confirm(`${f.name}에는 「${f.alt.name}」 도면도 함께 들어 있습니다. 새 도면을 넣으면 두 장 모두 새 도면으로 바뀝니다. 계속할까요?`)) return;
   const isPdf = /pdf$/i.test(file.type) || /\.pdf$/i.test(file.name);
   let url;
   try {
@@ -1200,7 +1229,7 @@ $('#fPlan').onchange = async e => {
   c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
   { const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height); } // 투명한 곳은 흰색(jpg 로 바꾸면 검게 됨)
   if (P.sample) { leaveSample(); toast('예시(가상) 지점을 지웠습니다'); }
-  f.img = c.toDataURL('image/jpeg', .88); f._ar = c.height / c.width; delete f.scale; f.dim = 0;
+  f.img = c.toDataURL('image/jpeg', .88); f._ar = c.height / c.width; delete f.scale; delete f.alt; delete f.imgName; f.dim = 0;
   save(); renderFloorDlg(); toast(f.name + ' 도면을 넣었습니다 · 비스듬한 입체 그림 · 사진이면 「기울어진 도면 펴기」, 반듯한 도면이면 「축척 맞추기」를 하세요');
 };
 
@@ -1550,7 +1579,7 @@ $('#bRepOk').onclick = async () => {
   try { P = await DB.get('project'); } catch (e) { P = null; }
   if (!P || !Array.isArray(P.floors) || !P.floors.length) P = sampleProject();
   if (P.bkAt == null) P.bkAt = Date.now();
-  ui.floor = P.floors[0].id;
+  ui.floor = firstFloor();
   let f0 = ''; try { f0 = localStorage.getItem('taestep:indoor:field'); } catch (e) { }
   if (f0 && !P.sample) setField(true); else renderAll();
 })();
