@@ -1390,7 +1390,7 @@ GFX['deploy2'], LAMPS['deploy2'] = GFX['deploy'], LAMPS['deploy']
 DIVP = ['enroute2', 'cmd', 'entry', 'handover', 'qa']
 
 
-IVER = dict(hand='n', assess='n', claim='d', tactic='n', rescue='n', order='e', ask='e', info='n', water='n', risk='n', radio='n', plan='n')      # 지표 아이콘 칸의 판(= cut/r69_tiles.py 의 VER)
+IVER = dict(hand='n', assess='n', claim='d', tactic='n', rescue='n', order='e', ask='e', info='n', water='p', risk='n', radio='n', plan='n')      # 지표 아이콘 칸의 판(= cut/r69_tiles.py 의 VER)
 
 
 def ind_icon(i):
