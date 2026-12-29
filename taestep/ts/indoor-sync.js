@@ -8,7 +8,7 @@
 const ISync = (() => {
   const DIR = 'taestep/indoor/', DATA = DIR + 'data.json', IMG = ['img', 'alt', 'iso'], OWN = ['_ar', 'chgAt', 'bkAt', 'syn', 'sample', 'kind'];
   const tag = new Map(), back = new Map(), ratio = new Map(); // 그림 글자 ↔ 번호, 번호 → 세로/가로
-  let hs = {}, base = null, etag = '', lastTxt = null, lastR = null, busy = false, again = false, timer = null, poll = null, st = { k: 'off', t: '' }, asked = false, fails = 0;
+  let hs = {}, base = null, etag = '', lastTxt = null, lastR = null, busy = false, again = false, timer = null, poll = null, st = { k: 'off', t: '' }, asked = false, edited = false, fails = 0;
   const cp = o => JSON.parse(JSON.stringify(o));
   const J = v => v === undefined ? 'u' : JSON.stringify(v, (k, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.keys(x).sort().reduce((a, q) => (a[q] = x[q], a), {}) : x);
   const same = (a, b) => J(a) === J(b);
@@ -47,8 +47,8 @@ const ISync = (() => {
     const has = (o, id) => o.points.some(p => p.floor === id);
     if (r.floors.some(f => f.img)) l.floors = l.floors.filter(f => f.img || has(l, f.id) || r.floors.some(q => q.name === f.name));
     const used = new Set(), out = r.floors.map(q => { const f = l.floors.find(x => x.id === q.id && !used.has(x)) || l.floors.find(x => x.name === q.name && !used.has(x)); if (!f) return q;
-      const differ = f.img && q.img && f.img !== q.img; if (differ && has(l, f.id) && has(r, q.id)) return q; // 도면이 다르고 양쪽 다 기록이 있으면 따로 둔다
-      used.add(f); move(f.id, q.id); const mine = differ ? has(l, q.id) || (mineNew && !has(r, q.id)) : !!f.img && !q.img; const o = mine ? Object.assign({}, q, f) : Object.assign({}, f, q); IMG.forEach(k => { if (!o[k]) { const v = (mine ? q : f)[k]; if (v) o[k] = v; } }); o.id = q.id; return o; });
+      const differ = f.img && q.img && f.img !== q.img; if (differ && (has(l, f.id) || has(r, q.id))) return q; // 도면이 다르고 기록이 있으면 섞지 않고 따로 둔다
+      used.add(f); move(f.id, q.id); const mine = differ ? mineNew : !!f.img && !q.img; const o = mine ? Object.assign({}, q, f) : Object.assign({}, f, q); IMG.forEach(k => { if (!o[k]) { const v = (mine ? q : f)[k]; if (v) o[k] = v; } }); o.id = q.id; return o; });
     l.floors.forEach(f => { if (used.has(f)) return; const g = Object.assign({}, f); while (out.some(q => q.id === g.id)) { const n = Math.random().toString(36).slice(2, 9); move(g.id, n); g.id = n; } if (out.some(q => q.name === g.name)) g.name += ' (다른 기기)'; out.push(g); });
     const pts = r.points.slice(); l.points.forEach(p => { if (!pts.some(q => q.id === p.id)) pts.push(p); });
     return Object.assign({}, l, r, { floors: out, points: pts, base: r.base || l.base || null, report: Object.assign({}, l.report, r.report) }); }
@@ -93,6 +93,23 @@ const ISync = (() => {
     }
     etag = ''; lastTxt = txt; }
 
+  /* ---------- 예시(가상) 자료 걷어내기 ----------
+     예전 판에서 예시 지도가 실제 기록처럼 남아 있는 기기가 있었다(2026-12-29: 1~3층 도면 자리를 차지함).
+     예시 그림 · 예시 지점만 골라 지우고, 그 층의 진짜 도면은 저장 이력에서 되살린다 */
+  const fake = s => typeof s === 'string' && s.startsWith('data:image/svg') && s.includes(encodeURIComponent('예시 도면(가상)'));
+  const dirty = o => !!o && !o.sample && o.floors.some(f => fake(f.img));
+  async function clean() {
+    const want = P.floors.filter(f => fake(f.img)).map(f => ({ id: f.id, name: f.name })), got = {};
+    if (P.syn || base) { const c = TSStore.repo(), r = await call(`${root()}commits?path=${DATA}&sha=${encodeURIComponent(c.branch)}&per_page=20&t=${Date.now()}`); if (!r.ok) throw fail('요청이 많아 잠시 뒤에 다시 합니다', 'wait');
+      for (const k of await r.json()) { if (want.every(w => got[w.id])) break; const t = await readData(k.sha); if (!t) continue; const o = await TSAccess.decryptJson(JSON.parse(t).secret); if (!o) continue;
+        for (const w of want) { if (got[w.id]) continue; const f = o.p.floors.find(q => q.id === w.id) || o.p.floors.find(q => q.name === w.name); if (!f || !f.img) continue; for (const id of [f.img, f.alt && f.alt.img, f.iso].filter(Boolean).map(x => x.slice(1))) { if (!back.has(id)) await readImg(id); if (!hs[id]) hs[id] = o.hs[id]; } if (!fake(back.get(f.img.slice(1)))) got[w.id] = f; } } }
+    if (!calm()) throw fail('작업이 끝나면 맞춥니다', 'wait');
+    const key = p => [p.mode, p.x, p.y, p.video, p.ctrl, p.walls].join(), S = sampleProject(), ex = new Set(S.points.map(key)), bad = new Set(P.floors.filter(f => fake(f.img)).map(f => f.id));
+    P.points = P.points.filter(p => !(bad.has(p.floor) && !p.c && !p.t && ex.has(key(p)))); if (P.base && bad.has(P.base.floor) && P.base.x === S.base.x && P.base.y === S.base.y) P.base = null;
+    P.floors = P.floors.map(f => { if (!fake(f.img)) return f; if (got[f.id]) { const q = { floors: [cp(got[f.id])] }; slots(q, x => back.get(x.slice(1)) || null); const g = q.floors[0]; g.id = f.id; g.name = f.name; if (!g.iso && f.iso) g.iso = f.iso; return g; } const g = Object.assign({}, f, { img: null, wm: null }); delete g.scale; delete g._ar; return g; });
+    if (P.name === '예시 자료(가상)') P.name = '실내 드론 실증';
+    hist = []; tool.undo = null; if (!P.points.some(p => p.id === ui.sel)) ui.sel = null; await DB.set('project', P).catch(() => { }); renderAll(); }
+
   /* 지금 화면을 바꿔도 되는 때인가(그리는 중 · 창을 연 때 · 글을 치는 중에는 미룬다) */
   const calm = () => { const a = document.activeElement; return !drag && !/^(scale|crop|warp)$/.test(ui.mode) && !document.querySelector('dialog[open]:not(#dlgTok)') && !($('#demo') && !$('#demo').hidden) && !(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'range' && !a.closest('#dlgTok')); };
   const saveMeta = () => DB.set('sync', { base, hs });
@@ -104,7 +121,8 @@ const ISync = (() => {
     if (P.sample && P.pick) { show('sample', '예시를 보는 중 · 내 도면은 그대로 있습니다'); return; }
     if (!TSAccess.hasKey) { show('key', '관리자 비밀번호로 다시 들어가면 다른 기기와 맞춰집니다'); return; }
     if (st.k !== 'ok') show('up', '다른 기기와 맞추는 중');
-    const stash = P.sample ? null : await DB.get('mine').catch(() => null);
+    if (dirty(P)) await clean();
+    let stash = P.sample ? null : await DB.get('mine').catch(() => null); if (dirty(stash)) stash = null;
     const txt = await readData(); let R = null, rAt = 0;
     if (txt === lastR && lastR != null && run.R) { R = run.R; rAt = run.at; }
     else if (txt) { const f = JSON.parse(txt), o = await TSAccess.decryptJson(f.secret); if (!o) { show('key', '관리자 비밀번호로 다시 들어가면 다른 기기와 맞춰집니다'); return; } R = o.p; rAt = Date.parse(f.modified) || 0; const mineHs = hs; hs = Object.assign({}, mineHs, o.hs); const inv = {}; Object.keys(o.hs).forEach(id => { inv[o.hs[id]] = id; }); [...tag].forEach(([s, id]) => { const to = inv[hs[id]]; if (to && to !== id) keep(s, to); }); run.R = R; run.have = new Set(Object.keys(o.hs)); run.at = rAt; lastR = txt; }
@@ -118,7 +136,7 @@ const ISync = (() => {
       let l = L, b = P.syn ? base : null; if (stash) { const s = light(stash); if (s) { l = P.syn ? L : join(L, s, false); if (!P.syn && stash.syn) b = base; } }
       M = R ? merge(b, l, R, (P.chgAt || 0) > rAt) : l; }
     const change = !L || !same(M, L); if (change && !calm()) { later(3000); show('up', '작업이 끝나면 맞춥니다'); return; }
-    if (change) apply(M); else if (!P.syn) { P.syn = 1; DB.set('project', P).catch(() => { }); }
+    if (change) { apply(M); if (dirty(P)) { base = R; await saveMeta(); again = true; return; } } else if (!P.syn) { P.syn = 1; DB.set('project', P).catch(() => { }); }
     if (stash) DB.set('mine', null).catch(() => { });
     const send = !R || !same(M, R); base = R || (send ? null : M); if (!base) P.syn = 0; await saveMeta();
     if (send) {
@@ -134,7 +152,7 @@ const ISync = (() => {
     if (!on() || !P) return; if (busy) { again = true; return; } busy = true; again = false; clearTimeout(timer); timer = null;
     try { await run(); fails = 0; } catch (e) {
       const c = e && e.code; if (c === 'race') { again = true; await new Promise(ok => setTimeout(ok, 400 + Math.random() * 900)); }
-      else if (c === 'notoken') { show('token', e.message); if (!asked && calm()) { asked = true; askToken(); } }
+      else if (c === 'notoken') { show('token', e.message); if (!asked && edited && calm()) { asked = true; askToken(); } }
       else { show('wait', c === 'offline' ? '인터넷이 끊겨 이 기기에 보관 중 · 연결되면 올립니다' : (e && e.message || '잠시 뒤에 다시 합니다')); if (!c) console.warn('지도 맞추기', e); later(Math.min(120000, 8000 * 2 ** fails++)); } }
     busy = false; if (again) later(700); }
   function later(ms) { if (!on()) return; clearTimeout(timer); timer = setTimeout(sync, ms); }
@@ -152,5 +170,5 @@ const ISync = (() => {
   /* 예시를 보기 전의 내 도면을 따로 두었다가 되돌린다 */
   async function stash() { if (P && !P.sample) await DB.set('mine', cp(P)).catch(() => { }); }
   async function mineBack() { const m = await DB.get('mine').catch(() => null); if (!m) { P = blank(); } else P = m; await DB.set('project', P).catch(() => { }); hist = []; ui.floor = firstFloor(); ui.sel = null; ui.mode = 'off'; renderAll(); sync(); }
-  return { start, sync, later, stash, touch: () => later(st.k === 'token' ? 1500 : 4000), _t: { merge, join } };
+  return { start, sync, later, stash, touch: () => { edited = true; later(st.k === 'token' ? 1500 : 4000); }, _t: { merge, join } };
 })();
