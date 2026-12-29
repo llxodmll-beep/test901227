@@ -71,6 +71,7 @@ def _emblem():
     from PIL import Image as I_
     a = np.asarray(I_.open(HH_ + '/../../taestep/media/ref-logo/fire-symbol.png').convert('RGBA').resize((190, 88), 1)).astype(float) / 255; rgb = a[..., :3] * a[..., 3:] + (1 - a[..., 3:]); gold = np.clip((rgb[..., 0] - rgb[..., 2]) * 1.6, 0, 1); dark = (1 - rgb.max(-1)) if 0 else np.clip(1 - rgb[..., 0], 0, 1); on = np.maximum(gold, np.clip(dark * 1.5, 0, 1)) > .45; h = .0012 + .0022 * gf(gold, .7); H_, W_ = on.shape; id_ = {}; vs, fs, hs = [], [], []
     K['eaglemesh'] = (on, h, W_, H_); return K['eaglemesh']
+HEADY = [0.]; RADIO = [False]      # 고개 돌림(도) · 오른손에 무전기(장마다 몸을 새로 만드는 배우용)
 def person(kind='crew', pose='stand', seed=0):
     """kind: crew(진압 · 검정) cmdr(지휘관 · 파랑) resc(구조 · 빨강) work(공장 작업자: 작업복 · 노란 안전모) inv(화재조사관: 방화복 위 주황 조끼 · 검정 테두리 · 흰 체크 띠) · 끝에 M = 면체 착용"""
     mask = kind.endswith('M'); kind = kind.rstrip('M'); PP = POSE; WK = kind == 'work'
@@ -121,10 +122,11 @@ def person(kind='crew', pose='stand', seed=0):
         qv.T = Matrix.Identity(4); O_.append(put(qv.mesh('vband', .0008, 1)))
     # ── 장갑 ──
     grip = {1: 0, -1: 0}; hold = {}; NZ = None
-    if pose == 'radio': grip[-1] = 1
+    RD = pose == 'radio' or RADIO[0]
+    if RD: grip[-1] = 1
     if pose in ('noz', 'brace', 'panel') or 'therm' == pose or pose[0] == 't': grip = {1: 1, -1: 1}
     for s in (1, -1):
-        h = Hn[s]; dr = nrm(h - E_[s]); pn = np.array((.05, -s, -.1)) if not grip[s] else np.array((.45, .9, .0)) if pose == 'radio' else np.array((.55, -s * .65, .45)); pn = nrm(pn - dr * (pn @ dr)); sv = np.cross(pn, dr); th_ = nrm(sv * (1 if sv[2] > 0 or (abs(sv[2]) < .5 and sv[0] > 0) else -1)); l0 = h - .15; G, d = _gr(l0, h + .17, .0042); c1, c2 = ((.20, .26, .30) if not grip[s] else (1.15, 1.45, .7)), .0
+        h = Hn[s]; dr = nrm(h - E_[s]); pn = np.array((.05, -s, -.1)) if not grip[s] else np.array((.45, .9, .0)) if RD else np.array((.55, -s * .65, .45)); pn = nrm(pn - dr * (pn @ dr)); sv = np.cross(pn, dr); th_ = nrm(sv * (1 if sv[2] > 0 or (abs(sv[2]) < .5 and sv[0] > 0) else -1)); l0 = h - .15; G, d = _gr(l0, h + .17, .0042); c1, c2 = ((.20, .26, .30) if not grip[s] else (1.15, 1.45, .7)), .0
         P_ = [_rbox(G, h + dr * .020, (dr, th_, pn), (.050, .043, .021), .018), _seg(G, h - dr * .10, h - dr * .02, .050, .038)]; fg = []
         for i, w in enumerate((.031, .0105, -.0105, -.030)):
             b = h + dr * (.064 - .004 * abs(i - 1.3)) + th_ * w; a_ = 0; L_ = (.036, .027, .021); r = .0132 if i < 3 else .0118; pr = []
@@ -177,7 +179,8 @@ def person(kind='crew', pose='stand', seed=0):
     [q.tube(W3(hd + np.array((-.012, s * .128, -.002))), W3(hd + np.array((-.012, s * .148, -.002))), .020, 'blk', 20, .017) for s in (1, -1)]
     if mask: facemask(q, frame(hd + np.array((.092, 0, -.022)), (1, 0, -.03), (0, 0, 1))); [strap(q, smooth([hd + np.array((.085, s * .080, z)), hd + np.array((.02, s * .100, z + .004)), hd + np.array((-.04, s * .102, z + .008))], 14, 2), [(0, s, 0)] * 14, .014, .005, 'blk') for s in (1, -1) for z in (.012, -.055)]
     O_.append(put(q.mesh('hgear', .0014, 2))); pv = Vector(W3(hd + np.array((-.012, 0, -.135)))); HS = 1.16
-    for o in O_[n0:]: o.scale = (HS,) * 3; o.location = pv * (1 - HS)
+    hr_ = Matrix.Rotation(math.radians(HEADY[0]), 3, 'Z')
+    for o in O_[n0:]: o.scale = (HS,) * 3; o.rotation_euler[2] = math.radians(HEADY[0]); o.location = pv - hr_ @ (pv * HS)
     q = q0; hs_ = lambda p: np.array(pv[:]) * (-1, -1, 1) + (np.array(p) - np.array(pv[:]) * (-1, -1, 1)) * HS
     if WK: return (put(q.mesh('gear', .002, 1)) and None) if 0 else ([O_.append(put(q.mesh('gear', .002, 1)))] if q.v else None, join(O_, 'man2_work%s_%s' % ('M' * mask, pose)))[1]
     # ── 공기호흡기 ──
@@ -202,7 +205,7 @@ def person(kind='crew', pose='stand', seed=0):
     if mask: m0 = hs_(hd + np.array((.118, .040, -.092))); hoseP(q, [m0, m0 + (.030, .055, -.055), (ln + .165, .170, 1.50), (ln + .11, .180, 1.42), at(1, 1.33)[0] + (.03, .03, 0)], .0135, 'blk', 420)
     elif kind == 'crew':
         p_, n_ = FT.ray((axx(1.30), .030, 1.30), (1, 0, 0)); c = p_ + n_ * .052; T_ = frame(c, nrm((1, .10, .10)), (0, -.10, 1)); facemask(q, T_, True); hoseP(q, [c + (0, .055, .07), c + (-.02, .07, .16), at(1, 1.46)[0] + at(1, 1.46)[1] * .030, SP[1][0][22] + SP[1][1][22] * .034], .009, 'blk'); hoseP(q, [c + (0, -.055, .07), c + (-.02, -.06, .17), (ln + .10, -.075, 1.50), (ln + .05, -.10, 1.555)], .006, 'blk')
-    if pose == 'radio': c, dr, pn, th_ = hold[-1]; radio_(q, frame(c - pn * .006 + np.array((0, 0, .022)), (.80, .60, 0), (0, .10, 1)))
+    if RD: c, dr, pn, th_ = hold[-1]; radio_(q, frame(c - pn * .006 + np.array((0, 0, .022)), (.80, .60, 0), (0, .10, 1)))
     if pose == 'noz': A_ = hold[-1][0] + (0, 0, .070); u = nrm(hold[1][0] + (0, 0, .018) - A_); a = A_ - u * .135; nozzle(q, a, a + u * .52)
     if pose == 'therm' or (pose[0] == 't' and pose[1:].isdigit()): h = np.array((.50, 0, 1.40)); q.T = frame(h, (1, 0, 0), (0, 0, 1)); q.box(0, 0, 0, .11, .16, .135, 'plas'); q.box(-.056, 0, .004, .008, .128, .096, 'therS'); q.box(0, 0, -.10, .05, .045, .09, 'blk'); q.tube((.05, 0, .01), (.075, 0, .01), .032, 'chr', 20); q.T = Matrix.Identity(4)
     O_.append(put(q.mesh('gear', .0022, 2))); return join(O_, 'man2_%s%s_%s' % (kind, 'M' * mask, pose))

@@ -107,7 +107,8 @@ if E('STAGE') == 'wan':      # 확인하러 들어간 안쪽: 물에 젖은 바�
     put(q.mesh('burntin', .01, 1))
 # ── 평가 지표를 보여 주는 네 컷(CUT): hand 지휘권 인수 · rit 진입 전 안전 · area 소방력 배치 전체도 · chk 탈출 뒤 인원 점검 ──
 SPOT = {}      # 화면 이름표 자리(이름 → 전역 좌표). anim.py 가 장마다 화면 좌표로 적는다
-MEN['hand'] = ((12.0, -12.3, 8, 'cmdr', 'stand'), (13.75, -12.0, 100, 'cmdr', 'point'), (11.0, -11.0, -10, 'crew', 'panel'), (10.15, .55, 36, 'crewM', 'brace'), (9.75, -.75, 58, 'crewM', 'brace'), (13.05, .0, 36, 'crewM', 'brace'), (12.7, -1.3, 58, 'crewM', 'brace'), (3.0, -10.3, 92, 'crew', 'panel'), (17.2, -9.4, 100, 'crew', 'radio'))
+MEN['hand'] = ((10.7, -10.6, -20, 'crew', 'panel'),      # 지휘대장 · 선착대장은 anim.py 의 배우가 맡는다
+  (10.15, .55, 36, 'crewM', 'brace'), (9.75, -.75, 58, 'crewM', 'brace'), (13.05, .0, 36, 'crewM', 'brace'), (12.7, -1.3, 58, 'crewM', 'brace'), (3.0, -10.3, 92, 'crew', 'panel'), (17.6, -9.0, 100, 'crew', 'radio'))
 MEN['rit'] = ((10.15, .55, 36, 'crewM', 'brace'), (9.75, -.75, 58, 'crewM', 'brace'), (13.05, .0, 36, 'crewM', 'brace'), (12.7, -1.3, 58, 'crewM', 'brace'), (9.3, -9.5, 74, 'rescM', 'stand'), (10.6, -9.4, 78, 'rescM', 'stand'), (9.2, -10.7, 74, 'rescM', 'stand'), (10.5, -10.6, 78, 'resc', 'radio'), (8.5, -2.3, 40, 'crewM', 'therm'), (15.4, -5.6, 110, 'crew', 'radio'), (3.0, -10.3, 92, 'crew', 'panel'), (13.6, -9.6, 96, 'cmdr', 'point'), (12.2, -10.4, 92, 'crew', 'radio'), (-3.4, 4.6, 0, 'crewM', 'stand'))
 MEN['area'] = MEN['def'] + tuple((-33.0 + 1.5 * i, -8.2 + 1.3 * j, 0, 'crew', 'stand') for i in range(5) for j in range(2)) + tuple((-30.0 + 1.5 * i, 31.6 + 1.2 * j, 0, 'crew', 'stand') for i in range(4) for j in range(2))
 MEN['chk'] = ((-30.4, -13.2, 160, 'cmdr', 'radio'), (-30.1, -14.6, 160, 'crew', 'panel'), (-32.1, -10.9, 180, 'crew', 'panel'), (-34.1, -10.2, 0, 'crew', 'stand'), (-34.1, -11.3, 0, 'crew', 'stand'), (-35.3, -10.2, 0, 'crew', 'stand'), (-35.3, -11.3, 0, 'crew', 'stand'), (-30.9, -7.2, 180, 'resc', 'panel'), (-32.9, -6.5, 0, 'resc', 'stand'), (-32.9, -7.7, 0, 'resc', 'stand'), (-34.1, -7.1, 0, 'resc', 'stand'), (-34.4, -14.2, 20, 'work', 'sit'), (-33.8, -15.5, 30, 'work', 'stand'), (-35.4, -15.0, 25, 'crew', 'help'))
@@ -117,7 +118,14 @@ def tape(q, P, step=2.6):
         L = math.hypot(x1 - x0, y1 - y0); n = max(1, round(L / step)); a = math.degrees(math.atan2(y1 - y0, x1 - x0))
         for i in range(n + 1): x, y = x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n; q.tube((x, y, 0), (x, y, 1.02), .03, 'tento', 10); q.tube((x, y, 0), (x, y, .06), .17, 'blk', 16)
         k = max(1, round(L / .34)); [q.box(x0 + (x1 - x0) * (i + .5) / k, y0 + (y1 - y0) * (i + .5) / k, .90, L / k, .012, .085, 'yelP' if i % 2 else 'blk', (0, 0, a)) for i in range(k)]
-def cut_hand(pm): SPOT.update({'지휘대장': (12.0, -12.3, 2.15), '선착대장': (13.75, -12.0, 2.15), 'A방면': (22, -.3, 3.6)})
+def cut_hand(pm): SPOT.update({'지휘대장': (12.1, -12.35, 2.15), '선착대장': (13.75, -12.0, 2.15), 'A방면': (22, -.3, 3.6)})
+MEN['ask'] = MEN['hand'][1:5] + ((8.6, -16.7, 62, 'cmdr', 'point'), (7.3, -17.5, 50, 'crew', 'panel'), (14.6, -9.6, 84, 'resc', 'stand'), (15.9, -9.3, 88, 'resc', 'stand'), (3.0, -10.3, 92, 'crew', 'panel'))
+def cut_ask(pm):      # 4쪽 배경의 바탕 구도: 보는 쪽을 가리는 맞은편 공장을 치운다
+    for o in list(bpy.data.objects):
+        if o.type == 'MESH' and -14 < o.location.x < 70 and -60 < o.location.y < -17.9 and abs(o.location.x) > .01: bpy.data.objects.remove(o)
+        elif o.type == 'MESH' and abs(o.location.x - 7) < .01 and abs(o.location.y + 15.2) < .01: o.location.x = 3.4      # 지휘차
+def firewin():      # 불난 창 안쪽을 불빛으로 채운다(하얀 벽이 비치지 않게)
+    q = MB(); [q.box(x, -.115, 5.65, 2.7, .02, 1.4, 'glow') for x in WINX if x > 18]; return put(q.mesh('fwin'))
 def rit_gear(pm):
     """진입 전에 갖춘 안전 조치 — 공격전략부터 탈출까지 그대로 보인다"""
     q = MB(); tape(q, [(17.0, -.4), (17.0, -7.4), (38.6, -7.4)])
