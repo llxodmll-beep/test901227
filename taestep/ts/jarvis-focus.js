@@ -32,7 +32,7 @@ window.TSFocus = (g, st, its, name) => {
     /* 빛이 닿은 물건은 또렷하게, 멀면 조금 옅게 */
     if (on) its.forEach(b => { const m = /translate\(([-\d.]+)px,\s*([-\d.]+)px/.exec(b.style.transform); if (!m) return; const d = Math.hypot(+m[1] + S / 2 - lx, +m[2] + S / 2 - ly) / (H * .42), k = Math.max(0, 1 - d * d); b.style.opacity = Math.min(1, +b.style.opacity * (.8 + .2 * k) + .5 * k).toFixed(2); });
     let ax = 0, ay = 0, an = 0; if (on && ai) { const dx = mx - ai[0], dy = my - ai[1], d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / (ai[2] * 1.1)); ax = dx / d * k; ay = -dy / d * k; an = Math.max(0, 1 - Math.max(0, d - ai[2] * .35) / (ai[2] * .9)); }
-    const qf = 1 - Math.exp(-dt / 260); fx += (ax - fx) * qf; fy += (ay - fy) * qf; near += (an - near) * qf; return { x: fx, y: fy, near, hold: i >= 0 && on, pt: show && !el && i < 0 ? [mx, my] : null }; /* pt = 열화상 렌즈를 칠할 자리(물건 · 단추를 잡고 있으면 쉰다) */
+    const qf = 1 - Math.exp(-dt / 260); fx += (ax - fx) * qf; fy += (ay - fy) * qf; near += (an - near) * qf; return { x: fx, y: fy, near, hold: i >= 0 && on, tc: on ? 0 : touch, pt: show && !el && i < 0 ? [mx, my] : null }; /* pt = 열화상 렌즈를 칠할 자리(물건 · 단추를 잡고 있으면 쉰다) */
   };
   return { step };
 };
