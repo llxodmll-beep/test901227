@@ -7,7 +7,8 @@ D_ = H_ + '/../firstin-deck/town'; __file__ = D_ + '/parts.py'; sys.argv = ['x',
 exec(open(D_ + '/mini3d.py', encoding='utf8').read())
 try: mats()
 except Exception as e: print('mats', e)
-K = {}; exec(open(H_ + '/kit.py', encoding='utf8').read()); kmats(); exec(open(H_ + '/people.py', encoding='utf8').read()); pmats(); exec(open(H_ + '/trucks.py', encoding='utf8').read()); tmats(); rn = random.Random(11); STG = E('STAGE', 'def'); GO = STG in ('go', 'atk', 'crit')      # 단계: go 출동 · atk 공격전략 · crit 확대와 붕괴 직전(철수) · def 방어전략. GO = 방어전략의 특수차 · 대원 · 수관을 빼고 단계별로 따로 놓는다
+K = {}; exec(open(H_ + '/kit.py', encoding='utf8').read()); kmats(); exec(open(H_ + '/people.py', encoding='utf8').read()); pmats(); exec(open(H_ + '/trucks.py', encoding='utf8').read()); tmats(); rn = random.Random(11); STG = E('STAGE', 'def'); GO = STG in ('go', 'atk', 'in', 'crit', 'col'); SOUND = STG in ('go', 'atk', 'in'); FELL = STG in ('def', 'cho', 'wan', 'mtg'); COLD = STG in ('cho', 'wan', 'mtg')      # 단계: go 출동 · atk 공격전략 · crit 확대와 붕괴 직전(철수) · def 방어전략. GO = 방어전략의 특수차 · 대원 · 수관을 빼고 단계별로 따로 놓는다
+exec(open(H_ + '/parts2.py', encoding='utf8').read())
 def wipe():      # 조각을 만들며 남은 물체를 치운다
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)
 tkm = tankT(); t1, t2 = tree(5.2, 1), tree(4.2, 5); hyd = hydrant(); hed = hedge(5, 1)
@@ -36,22 +37,22 @@ put(g.mesh('ground'))
 # 젖은 바닥(방수한 물): 가장자리가 번진다
 m = M['wet']; nt_ = m.node_tree; b_ = nt_.nodes['Principled BSDF']; at = nt_.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'soot'; ns = nt_.nodes.new('ShaderNodeTexNoise'); ns.inputs['Scale'].default_value = .55; ns.inputs['Detail'].default_value = 6; gp = nt_.nodes.new('ShaderNodeNewGeometry'); nt_.links.new(gp.outputs['Position'], ns.inputs['Vector']); ad = nt_.nodes.new('ShaderNodeMath'); ad.operation = 'MULTIPLY_ADD'; nt_.links.new(ns.outputs['Fac'], ad.inputs[0]); ad.inputs[1].default_value = 1.7; ad.inputs[2].default_value = -1.25; a2 = nt_.nodes.new('ShaderNodeMath'); a2.operation = 'ADD'; nt_.links.new(ad.outputs[0], a2.inputs[0]); nt_.links.new(at.outputs['Fac'], a2.inputs[1]); mr = nt_.nodes.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 0; mr.inputs['From Max'].default_value = .5; mr.inputs['To Max'].default_value = .78; nt_.links.new(a2.outputs[0], mr.inputs['Value']); nt_.links.new(mr.outputs['Result'], b_.inputs['Alpha'])
 for i, (x, y, a, b) in enumerate(((10, -6.5, 15, 3.4), (27, -7.5, 13, 3.6), (-4.8, 5, 4.4, 14), (17, -12, 14, 3), (-14, -8, 9, 3.4), (52, -13, 8, 2.4))):
-    if STG == 'go' or i > (1 if STG != 'def' else 9): break
+    if STG == 'go' or i > (1 if STG in ('atk', 'in', 'crit', 'col') else 9): break
     p_ = MB(); n = 36; k = 7; p_.raw([(x + a * r / k * math.cos(2 * math.pi * j / n), y + b * r / k * math.sin(2 * math.pi * j / n), -.0445 + i * .0004) for r in range(k + 1) for j in range(n)], [(r * n + j, r * n + (j + 1) % n, (r + 1) * n + (j + 1) % n, (r + 1) * n + j) for r in range(k) for j in range(n)], 'wet'); put(p_.mesh('wet', soot=lambda p: 1 - math.hypot((p.x - x) / a, (p.y - y) / b)))
 # ── 공장 ──
 def fac(x0, y0, x1, y1, **k): q = factory('f', x1 - x0, y1 - y0, **k); return q, (x0 + x1) / 2, (y0 + y1) / 2
-HOLE = ((13, 8, 4.4), (17.5, 13, 5.0), (22, 7.5, 4.7), (26, 13.5, 4.3), (19, 4, 3.0), (9.5, 14, 2.9), (30, 9, 2.7))
-HK = dict(crit=.74).get(STG, 1)
-def burnt(p): x, y = p.x + 20, p.y + 12; return 9. if STG in ('go', 'atk') else min(math.hypot(x - a, (y - b)) - r * HK for a, b, r in HOLE) + .35 * math.sin(x * 1.7) * math.cos(y * 1.3)
+HOLE = ((20, 8, 4.4), (24.5, 13, 5.0), (29, 7.5, 4.7), (33, 13.5, 4.3), (26, 4, 3.0), (17.5, 14, 2.4), (35.5, 9, 2.4))
+HK = dict(crit=.62, col=.62).get(STG, 1)
+def burnt(p): x, y = p.x + 20, p.y + 12; return -9. if STG == 'in' else 9. if SOUND else min(math.hypot(x - a, (y - b)) - r * HK for a, b, r in HOLE) + .35 * math.sin(x * 1.7) * math.cos(y * 1.3) if not (STG == 'col' or FELL) or not gone(x, y) else -9.
 def soot(p):
-    x, y, z = p.x + 20, p.y + 12, p.z; d = 9 if STG in ('go', 'atk') else min(math.hypot(x - a, y - b) - r * HK for a, b, r in HOLE); s = max(0, 1 - d / 4.6) * (.35 + .65 * min(1, max(0, z / 7)))
-    for wx, ww in ((8, 3.2), (24, 3.8), (15, 1.8), (32.5, 1.6)):      # 앞면 셔터 · 창 위로 번진 그을음
-        if y < .6 and z < 7.2: s = max(s, max(0, 1 - abs(x - wx) / (ww * (1.0 + .10 * max(0, z - 3)))) * min(1, max(0, (z - 1.6) / 2.2)) * (.75 if STG in ('go', 'atk') else 1.15))
-    if x < 1: s = max(s, max(0, 1 - abs(y - 12) / 6) * min(1, max(0, (z - 3) / 3)))
+    x, y, z = p.x + 20, p.y + 12, p.z; d = 9 if SOUND else min(math.hypot(x - a, y - b) - r * HK for a, b, r in HOLE); s = max(0, 1 - d / 4.6) * (.35 + .65 * min(1, max(0, z / 7)))
+    for wx, ww in ((11.5, 3.0), (20.3, 1.7), (24.3, 1.8), (28.3, 1.8), (32.3, 1.7)):      # 앞면 셔터 · 창 위로 번진 그을음
+        if y < .6 and z < 7.2: s = max(s, max(0, 1 - abs(x - wx) / (ww * (1.0 + .10 * max(0, z - 3)))) * min(1, max(0, (z - (3.6 if wx < 15 else 5.6)) / 1.1)) * (0 if STG == 'go' else .8 if SOUND else 1.15))
     return min(1, s)
-q, cx, cy = fac(0, 0, 40, 24, wall='wGray', roof='rBlue', tr='trim', seed=3, burnt=burnt, doors=(('s', .2, 5.2, 4.7, .55), ('s', .6, 5.6, 4.7, .5), ('w', .5, 4.4, 4.4), ('e', .5, 5, 4.6)))
-for i in range(0 if STG in ('go', 'atk') else 26): x, y = rn.uniform(-14, 12), rn.uniform(-14.4, -12.6); q.box(x, y, .07, rn.uniform(.4, 2.2), rn.uniform(.1, .7), .06, rn.choice(('beam', 'galvd', 'ash', 'rBlue')), (rn.uniform(-10, 10), rn.uniform(-10, 10), rn.uniform(0, 180)))
+q, cx, cy = fac(0, 0, 40, 24, wall='wWhite', roof='rBlue', tr='trim', seed=3, burnt=burnt, doors=(('s', 11.5 / 40, 7.0, 4.5, .9),), bare=('n', 's', 'w', 'e') if STG == 'in' else ('n',), junk='open' if STG == 'in' else not SOUND, plan=PLAN, wskip=(lambda p: p.z > 2.9 or (p.y < -11.5 and 8 < p.x + 20 < 15)) if STG == 'in' else (lambda p: p.y < -11.5 and gone(p.x + 20, .5)) if STG == 'col' or FELL else None, fell=(lambda x, y: gone(x + 20, y + 12)) if STG == 'col' or FELL else None)
+if STG == 'in': interior(q)
 put(q.mesh('fire_factory', soot=soot), cx, cy)
+RUB = rubble() if STG == 'col' or FELL else []
 def near(p, x, y, w): return max(0, 1 - math.hypot(p.x - x, p.y - y) / w) * .55
 SPEC = [((-38, 0, -10, 24), dict(wall='wCream', roof='rRed', tr='trimg', seed=2, ridge='y', doors=(('s', .3, 4.6, 4.5), ('s', .74, 4.6, 4.5), ('e', .4, 4.4, 4.4)))),
  ((-38, 34, -6, 58), dict(wall='wWhite', roof='rGreen', tr='trimg', seed=5, doors=(('s', .3, 5, 4.6), ('s', .75, 5, 4.6)))), ((-2, 34, 36, 58), dict(wall='wBlue', roof='rGray', tr='trim', seed=6, doors=(('s', .25, 5, 4.6), ('s', .7, 5, 4.6)))),
@@ -67,11 +68,12 @@ for i in range(4):
 for x0, y0 in ((-80, 34), (-116, 34), (-80, -44), (-120, 68), (-79, 68)): SPEC.append(((x0, y0, x0 + 32, y0 + 24), dict(wall=rn.choice(('wCream', 'wWhite', 'wBlue')), roof=rn.choice(('rGreen', 'rGray', 'rBlue')), tr='trimg', seed=130 + x0 % 7 + y0 % 5, doors=(('s', .5, 5, 4.6),)))) if (x0, y0) != (-80, -44) else None      # (-80,-44) 는 의료소 자리라 비운다
 _seen = []; SPEC = [q_ for q_ in SPEC if not any(q_[0][0] < b[2] + 1 and b[0] < q_[0][2] + 1 and q_[0][1] < b[3] + 1 and b[1] < q_[0][3] + 1 for b in _seen) and not _seen.append(q_[0])]
 for (x0, y0, x1, y1), k in SPEC:
+    k = dict(k, roof=('rGray', 'rGr2', 'rGr3')[k.get('seed', 0) % 3])
     q, cx, cy = fac(x0, y0, x1, y1, H=7.0 + (0 if y0 < 30 else rn.uniform(-.4, .8)), **k)
     if y0 < 60 and rn.random() < .5:      # 붙은 사무동
         pass
     ex = cx, cy; s_ = None
-    if (x0, y0) == (-38, 0) and STG not in ('go', 'atk'): s_ = lambda p: max(0, 1 - (14 - p.x) / 5.5) * max(0, 1 - abs(p.y - 2) / 11) * .62 * min(1, max(.15, (p.z - 1) / 5)) if p.x > 6 else 0
+    if (x0, y0) == (-2, 34) and not SOUND: s_ = lambda p: max(0, 1 - (p.y + 12) / 5.0) * max(0, 1 - abs(p.x - 2.5) / 10) * .8 * min(1, max(.1, (p.z - 2) / 4))
     put(q.mesh('fac', soot=s_), cx, cy)
 # 먼 산(나무로 덮인 언덕)
 from mathutils import noise as mn
@@ -103,7 +105,7 @@ w = MB()
 XP = [-112, -86, -60, -34.0, -11.5, 38.9, 60.5, 96, 118]
 for a, b in zip(XP, XP[1:]):
     for z, dy in ((10.2, -1), (10.2, -.35), (10.2, .35), (10.2, 1), (8.4, .1)): pts = [(a + (b - a) * t, -2.4 + dy, z - (b - a) ** 2 * .0011 * 4 * t * (1 - t)) for t in (i / 10 for i in range(11))]; [w.tube(p, q_, .018, 'blk', 5, cap=False) for p, q_ in zip(pts, pts[1:])]
-put(w.mesh('wire'))
+None if STG == 'in' else put(w.mesh('wire'))
 for x in (-30, -24, 66, 70.5, 75, -56, -66, -76, 92, 104, -100): put(t1 if int(x) % 2 else t2, x, -1.9 if x < 60 or x > 80 else .7, .04, rn.uniform(0, 360), rn.uniform(.85, 1.05))
 if E('ANIM'):      # 길가 · 마당 나무를 촘촘히
     [put(rn.choice((t1, t2)), x, y, .02, rn.uniform(0, 360), rn.uniform(.7, 1.1)) for x, y in ((-34, -22), (-28, -21.5), (-10, -21), (-47, 36), (-36.5, 27) if 0 else (-50, 27), (-83, -21), (-83, -30), (-50, -21), (-50, -28), (-113, 27) if 0 else (-82, 28), (-131, -8 + 5.6), (-124, 1), (-160, -1.9), (-152, -1.9), (-146, -1.9), (-136, -1.9), (-109, -1.9), (-104, -1.9), (-92, -1.9), (-82, -1.9), (-71, -1.9), (-52, -1.9), (-160, -18.5), (-150, -18.5), (-140, -18.5), (-110, -18.5), (-104, -18.5), (-97, -18.5), (-90, -18.5), (-80, -18.5), (-63, -18.5), (83 + 7, -20), (98, -18.6))]
@@ -113,8 +115,8 @@ for x, y in ((-37, -18.4), (76.8, -1.4), (-49.2, -1.4), (89, -1.4)): put(hyd, x,
 # ── 소방차 ──
 def rel(cx, cy, tx, ty): return math.degrees(math.atan2(ty - cy, tx - cx))
 JET = []
-for (me, noz), x, y, tg_ in ((aerialT(112, 61), 20, -13.8, (17.2, 10.8, 6.2)), (miniT(88, 48), -5, -14.6, (2.8, 11.5, 7.6)), (knuckT(-62, 68, -18), -17, 29.2, (8.5, 16.0, 6.5)), (towerT(-151), 58, 30, (24.5, 12.8, 7.6))): GO or put(me, x, y, -.06); GO or JET.append((Vector((x, y, -.06)) + noz, Vector(tg_)))
-for x, y, r_ in ((58, -15, 0), (-18, -15, 0), (-30.5, 28.5, 0), (71.5, 30, 0)): GO or put(tkm, x, y, -.06, r_)
+for (me, noz), x, y, tg_ in () if GO else ((aerialT(143, 50), 56, -13.8, (27.5, 8.5, 5.5)), (miniT(66, 46), -9.7, -15.2, (18.2, 7.5, 5.6)), (knuckT(-38, 60, -22), -20, 29.2, (17.5, 14.5, 6.2)), (towerT(-150), 59.7, 30, (31.5, 13.5, 5.5))): GO or put(me, x, y, -.06); GO or JET.append((Vector((x, y, -.06)) + noz, Vector(tg_)))
+for x, y, r_ in ((70, -15, 0), (-23, -15, 0), (-34, 28.5, 0), (72.4, 30, 0)): GO or put(tkm, x, y, -.06, r_)
 # ── 수관: 소화전 → 물탱크차 → 특수차 ──
 h = MB()
 def hose(P, r=.058, m='hoseT', wob=.28, seed=0):
@@ -127,36 +129,25 @@ def hose(P, r=.058, m='hoseT', wob=.28, seed=0):
         d = (Q[min(i + 1, len(Q) - 1)] - Q[max(i - 1, 0)]).normalized(); sd = d.cross(u_).normalized(); up = sd.cross(d); p = p + sd * wob * math.sin(i * .33 + seed) * min(1, i / 8, (len(Q) - 1 - i) / 8); vs += [p + (sd * math.cos(2 * math.pi * j / n) + up * math.sin(2 * math.pi * j / n)) * r for j in range(n)]
     h.raw(vs, [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(len(Q) - 1) for j in range(n)], m)
 z = .035
-hose([(76.8, -1.75, .55), (76.4, -3.6, z), (71, -10.6, z), (64.4, -12.4, z), (61.6, -13.2, z), (61.0, -13.78, .75)], seed=1); hose([(54.6, -13.78, .75), (53.6, -12.9, z), (45, -12.0, z), (34, -12.2, z), (28.6, -13.0, z), (26.9, -13.5, .75)], seed=2); hose([(54.0, -13.78, .75), (52.6, -12.2, z), (44, -11.2, z), (35, -11.4, z), (28.9, -12.2, z), (26.95, -13.2, .75)], seed=5)
-hose([(-37, -18.05, .55), (-36.4, -16.6, z), (-30, -12.6, z), (-22.2, -12.4, z), (-20.6, -13.1, z), (-20.2, -13.78, .75)], seed=3); hose([(-14.4, -13.78, .75), (-13.6, -12.8, z), (-9, -12.2, z), (-2, -12.4, z), (-.6, -13.4, z), (-1.02, -14.3, .75)], seed=4)
-hose([(89, -1.05, .55), (87.2, 1.6, z), (84.6, 10, z), (84.0, 21, z), (81, 27.4, z), (78, 29.3, z), (76.75, 29.7, .75)], seed=6); hose([(70.6, 28.78, .75), (69.6, 27.6, z), (67.4, 27.3, z), (65.2, 28.4, z), (64.3, 29.4, .75)], seed=7)
-hose([(-49.2, -1.05, .55), (-46.6, 1.2, z), (-44.6, 10, z), (-44.0, 20, z), (-41, 25.2, z), (-35.6, 26.2, z), (-33.4, 27.28, .75)], seed=8); hose([(-27.2, 27.28, .75), (-26, 26.0, z), (-22, 25.9, z), (-19.4, 26.9, z), (-18.8, 27.98, .75)], seed=9)
-[h.tube((x, y - .12, .75), (x, y + .02, .75), .1, 'silv', 14) for x, y in ((70.6, 28.82), (-33.4, 27.32), (-27.2, 27.32), (-18.8, 28.02))]
-[h.tube((x, y, .75), (x + d, y, .75), .1, 'silv', 14) for x, y, d in ((76.6, 29.7, .15), (64.15, 29.4, .15), (26.6, -13.5, .3), (26.65, -13.2, .3), (54.5, -13.78, -.1), (61.0, -13.78, -.1))]; [h.tube((x, y - .05, zz), (x, y + .02, zz), .1, 'silv', 14) for x, y, zz in ((76.8, -1.72, .55), (-37, -18.02, .55))]
+hose([(76.8, -1.75, .55), (76.6, -3.6, z), (76.9, -8.6, z), (75.6, -12.4, z), (73.9, -13.2, z), (73.0, -13.78, .75)], seed=1); hose([(66.6, -13.78, .75), (65.8, -12.9, z), (64.9, -12.4, z), (64.1, -12.9, z), (62.9, -13.5, .75)], seed=2, wob=.1); hose([(66.0, -13.78, .75), (65.2, -12.1, z), (64.5, -11.6, z), (63.8, -12.2, z), (62.95, -13.2, .75)], seed=5, wob=.1)
+hose([(-37, -18.05, .55), (-36.4, -16.6, z), (-32, -12.6, z), (-27.2, -12.2, z), (-25.6, -13.1, z), (-25.2, -13.78, .75)], seed=3); hose([(-19.4, -13.78, .75), (-18.6, -12.8, z), (-14, -12.2, z), (-7, -12.6, z), (-5.3, -13.9, z), (-5.72, -14.9, .75)], seed=4)
+hose([(89, -1.05, .55), (87.2, 1.6, z), (84.6, 10, z), (84.0, 21, z), (81.4, 27.4, z), (78.9, 29.3, z), (77.65, 29.7, .75)], seed=6); hose([(71.5, 28.78, .75), (70.6, 27.6, z), (68.9, 27.3, z), (67.0, 28.4, z), (66.0, 29.4, .75)], seed=7, wob=.15)
+hose([(-49.2, -1.05, .55), (-46.6, 1.2, z), (-44.6, 10, z), (-44.0, 19, z), (-42, 24.8, z), (-38.6, 26.2, z), (-36.9, 27.28, .75)], seed=8); hose([(-30.7, 27.28, .75), (-29.4, 26.0, z), (-25.4, 25.9, z), (-22.6, 26.9, z), (-21.8, 27.98, .75)], seed=9)
+[h.tube((x, y - .05, zz), (x, y + .02, zz), .1, 'silv', 14) for x, y, zz in ((76.8, -1.72, .55), (-37, -18.02, .55))]
 if GO: h = MB()
 def rod_noz(p, q_): h.tube(p, q_, .035, 'blk', 12); h.tube(q_, tuple(Vector(q_) + (Vector(q_) - Vector(p)) * .25), .045, 'silv', 12)
-CALM = STG == 'atk'      # 초기: 붕괴 조짐 없음. 오른쪽 셔터 안에만 불, 왼쪽 셔터는 구조대 진입구
-if STG in ('atk', 'crit'):
-    AT = STG == 'atk'
-    if AT:      # 공격전략: 관창 두 개가 셔터 앞에서 안쪽으로 방수
-        hose([(11.5, -7.32, .75), (12, -6.6, z), (10.4, -6.3, z), (8.9, -6.9, z), (8.35, -6.3, .55), (8.4, -5.3, 1.04), (8.62, -3.95, 1.06)], seed=11, wob=.1); hose([(12.6, -7.32, .75), (13.4, -6.3, z), (18, -5.6, z), (22, -7.0, z), (23.6, -6.9, z), (23.85, -5.7, .95), (23.38, -3.95, 1.06)], seed=12, wob=.1); rod_noz((8.6, -4.05, 1.06), (8.66, -3.7, 1.08)); rod_noz((23.4, -4.05, 1.06), (23.36, -3.7, 1.08))
-        hose([(3.1, -8.9, .75), (3.6, -10.6, z), (6.5, -11.3, z), (9.4, -10.9, z), (10.3, -9.88, .75)], seed=13); hose([(-37, -18.05, .55), (-36.4, -16.6, z), (-25, -11.8, z), (-8, -11.6, z), (-3.2, -10.9, z), (-2.4, -9.88, .75)], seed=14)
-        JET += ([] if CALM else [(Vector((8.7, -3.45, 1.09)), Vector((8.9, 6.0, 2.0)))]) + [(Vector((23.34, -3.45, 1.09)), Vector((23.1, 6.0, 1.9)))]
-    else:       # 철수: 수관은 그 자리에 두고 나온다
-        hose([(-24.5, -8.0, .3), (-20, -7.2, z), (-6, -7.8, z), (4, -6.4, z), (8.0, -5.2, z), (8.7, -3.9, z)], seed=15); hose([(-24.5, -8.8, .3), (-18, -9.2, z), (0, -8.8, z), (14, -7.0, z), (21, -6.6, z), (23.4, -4.1, z)], seed=16)
-    for f_, x, y in (((pumpT, 10, -8.6), (tankT, -2, -8.6)) if AT else ((pumpT, -30, -8.6), (tankT, -30, -14.6))) + (((rescT, -11, -13.9), (busT, -21, -13.9), (cmdT, 7.6, -15.0)) if AT else ((rescT, -54, -8.6), (busT, -64, -8.6), (cmdT, -26, -26))): put(tkm if f_ is tankT else f_(), x, y, -.06)
+CALM = STG in ('atk', 'in')      # 초기: 붕괴 조짐 없음
+if GO and STG != 'go': stage_go(hose, rod_noz)
 if STG != 'go': put(h.mesh('hose'))
 # ── 대원 ──
 C = {}
 def pm(x, y, rot, kind='crew', pose='stand'): k = (kind, pose); C[k] = C.get(k) or person(kind, pose, len(C)); put(C[k], x, y, -.06 if y < -3.1 and y > -16.9 else .05, rot + 180, 1.0)
-for a in ((31.8, -15.0, 150, 'crew', 'radio'), (33.4, -15.4, 165, 'crew', 'point'), (28.4, -17.0, 60, 'crew', 'stand'), (50.6, -13.9, 170, 'crew', 'walk'), (54.6, -12.6, 262, 'crew', 'panel'), (62.9, -11.6, 200, 'crew', 'stand'), (2.0, -12.2, 95, 'crew', 'radio'), (-10.8, -13.4, 40, 'crew', 'walk'), (-23.2, -12.6, 10, 'crew', 'stand'), (8.2, -14.6, 80, 'cmdr', 'point'), (6.9, -15.2, 75, 'crew', 'radio'), (38.6, -13.2, 175, 'crew', 'walk'), (72.6, -11.6, 30, 'crew', 'walk'), (66.4, 26.2, 60, 'crew', 'radio'), (69.8, 25.9, 95, 'crew', 'panel'), (54, 27.2, 35, 'crew', 'stand'), (-22.6, 25.0, 40, 'crew', 'radio'), (-28.4, 25.4, 80, 'crew', 'panel')): GO or pm(*a)
-if STG == 'atk': [pm(*a) for a in ((8.45, -4.55, 88, 'crew', 'brace'), (8.35, -5.75, 90, 'crew', 'brace'), (6.9, -2.2, 88, 'resc', 'walk'), (6.6, -3.9, 90, 'resc', 'walk'), (23.55, -4.55, 92, 'crew', 'brace'), (23.95, -5.8, 96, 'crew', 'brace'), (12.8, -10.6, 92, 'crew', 'panel'), (16.4, -13.6, 118, 'cmdr', 'point'), (14.6, -15.6, 100, 'crew', 'radio'), (3.8, -5.0, 60, 'crew', 'stand'))]
-if STG == 'crit': [pm(*a) for a in ((-15.5, -12.6, 8, 'cmdr', 'point'), (-17.2, -13.7, 12, 'crew', 'radio'), (-24.2, -11.2, 5, 'crew', 'stand'))]
+stage_men(pm)
 # 바스켓 안 대원
-if not GO: bk = JET[0][0]; fw = Vector((math.cos(R(112)), math.sin(R(112)), 0)); sd_ = Vector((-fw.y, fw.x, 0)); p_ = bk - fw * 1.45 + sd_ * .60; put(C[('crew', 'panel')], p_.x, p_.y, bk.z - 1.37, 112 + 180)
+if not GO: bk = JET[0][0]; fw = Vector((math.cos(R(143)), math.sin(R(143)), 0)); sd_ = Vector((-fw.y, fw.x, 0)); p_ = bk - fw * 1.45 + sd_ * .60; put(C.get(('crew', 'panel')) or person('crew', 'panel', 5), p_.x, p_.y, bk.z - 1.37, 143 + 180)
 # 통제 고깔
 cn = MB(); cn.tube((0, 0, .03), (0, 0, .7), .17, 'tento', 14, .03); cn.box(0, 0, .02, .42, .42, .04, 'blk'); cn.tube((0, 0, .32), (0, 0, .46), .112, 'whiteP', 14, .082); cn = cn.mesh('cone')
-for i in range(0 if GO else 9): put(cn, 41 + i * 1.6, -4.6, -.06)
+for i in range(0 if GO else 9): put(cn, 41 + i * 1.6, -6.2, -.06)
 for i in range(0 if GO else 6): put(cn, -36 + i * 1.7, -5.2, -.06)
 # 지휘소 천막 · 지휘차 자리
 q = tent(6, 6); GO or put(q.mesh('cp'), -14, -26, -.08); [GO or T119(-14, -26 + sd * 3.17, 2.24, .3, (90, 0, 0 if sd < 0 else 180), 'white') for sd in (-1, 1)]
@@ -174,18 +165,17 @@ if E('FIRE', '1') == '1':
     for i, (a, b) in enumerate(JET): jet(a, b, i)
     # 불 · 연기
     if len(A_) > 1:
-        vo = bpy.data.volumes.new('smoke'); vo.filepath = os.path.abspath(A_[1]); o = bpy.data.objects.new('smoke', vo); bpy.context.collection.objects.link(o); vd = bpy.data.volumes.new('door') if len(A_) > 2 else None
+        vo = bpy.data.volumes.new('smoke'); vo.filepath = os.path.abspath(A_[1]); o = bpy.data.objects.new('smoke', vo); o.visible_glossy = STG != 'atk'; bpy.context.collection.objects.link(o); vd = bpy.data.volumes.new('door') if len(A_) > 2 else None
         if vd: vd.filepath = os.path.abspath(A_[2]); o = bpy.data.objects.new('door', vd); bpy.context.collection.objects.link(o)
         m = bpy.data.materials.new('smoke'); m.use_nodes = True; t = m.node_tree; N, L = t.nodes, t.links; N.clear(); out = N.new('ShaderNodeOutputMaterial'); p = N.new('ShaderNodeVolumePrincipled'); L.new(p.outputs[0], out.inputs['Volume'])
         def attr(n): a = N.new('ShaderNodeAttribute'); a.attribute_name = n; return a.outputs['Fac']
         def mth(op, a, b): x = N.new('ShaderNodeMath'); x.operation = op; [L.new(v, x.inputs[i]) if not isinstance(v, (int, float)) else setattr(x.inputs[i], 'default_value', v) for i, v in enumerate((a, b))]; return x.outputs[0]
-        dn = attr('density'); fl = attr('flame'); tp = attr('temperature'); tc_ = N.new('ShaderNodeNewGeometry'); n1 = N.new('ShaderNodeTexNoise'); n1.inputs['Scale'].default_value = .55; n1.inputs['Detail'].default_value = 5; n1.inputs['Roughness'].default_value = .62; L.new(tc_.outputs['Position'], n1.inputs['Vector']); er = mth('MAXIMUM', mth('SUBTRACT', dn, mth('MULTIPLY', mth('SUBTRACT', n1.outputs['Fac'], .32), .95)), 0); L.new(mth('MULTIPLY', er, float(E('DENS', .9 if STG == 'go' else .4 if STG == 'atk' else 1.6))), p.inputs['Density']); p.inputs['Color'].default_value = (.20, .19, .19, 1); p.inputs['Anisotropy'].default_value = .25
-        r = N.new('ShaderNodeValToRGB'); L.new(fl, r.inputs[0]); e = r.color_ramp.elements; e[0].position = .02; e[0].color = (.45, .03, .0, 1); e[1].position = .85; e[1].color = (1, .62, .20, 1); q = e.new(.35); q.color = (1, .19, .015, 1); L.new(r.outputs[0], p.inputs['Emission Color']); L.new(mth('MULTIPLY', mth('POWER', fl, 1.5), 15.01 if STG not in ('go', 'atk') else 0.), p.inputs['Emission Strength']); vo.materials.append(m); md = m.copy() if vd else None
+        dn = attr('density'); fl = attr('flame'); tp = attr('temperature'); tc_ = N.new('ShaderNodeNewGeometry'); n1 = N.new('ShaderNodeTexNoise'); n1.inputs['Scale'].default_value = .55; n1.inputs['Detail'].default_value = 5; n1.inputs['Roughness'].default_value = .62; L.new(tc_.outputs['Position'], n1.inputs['Vector']); er = mth('MAXIMUM', mth('SUBTRACT', dn, mth('MULTIPLY', mth('SUBTRACT', n1.outputs['Fac'], .32), .95)), 0); L.new(mth('MULTIPLY', er, float(E('DENS', {'def': .85, 'go': .9, 'atk': .4, 'in': 0., 'cho': .13, 'wan': .10, 'mtg': .10}.get(STG, 1.6)))), p.inputs['Density']); p.inputs['Color'].default_value = (.62, .63, .65, 1) if COLD else (.20, .19, .19, 1); p.inputs['Anisotropy'].default_value = .25
+        r = N.new('ShaderNodeValToRGB'); L.new(fl, r.inputs[0]); e = r.color_ramp.elements; e[0].position = .02; e[0].color = (.45, .03, .0, 1); e[1].position = .85; e[1].color = (1, .62, .20, 1); q = e.new(.35); q.color = (1, .19, .015, 1); L.new(r.outputs[0], p.inputs['Emission Color']); L.new(mth('MULTIPLY', mth('POWER', fl, 1.5), 15.01 if STG not in ('go', 'cho', 'wan', 'mtg') else 0.), p.inputs['Emission Strength']); vo.materials.append(m); md = m.copy() if vd else None
         if vd: vd.materials.append(md); [setattr(x.inputs[1], 'default_value', 3.4) for x in md.node_tree.nodes if x.type == 'MATH' and x.operation == 'MULTIPLY' and (abs(x.inputs[1].default_value - 15.01) < .02 or (x.inputs[1].default_value == 0 and x.inputs[0].links and x.inputs[0].links[0].from_node.type == 'MATH' and x.inputs[0].links[0].from_node.operation == 'POWER'))]
-    if CALM and len(A_) > 2:      # 왼쪽 셔터 쪽 불꽃은 끈다(연기만)
-        N, L = md.node_tree.nodes, md.node_tree.links; g_ = N.new('ShaderNodeNewGeometry'); sx = N.new('ShaderNodeSeparateXYZ'); L.new(g_.outputs['Position'], sx.inputs[0]); mr = N.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 14; mr.inputs['From Max'].default_value = 17; L.new(sx.outputs['X'], mr.inputs['Value'])
-        pn = [n for n in N if n.type == 'PRINCIPLED_VOLUME'][0]; so_ = pn.inputs['Emission Strength'].links[0].from_socket; mu = N.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; L.new(so_, mu.inputs[0]); L.new(mr.outputs[0], mu.inputs[1]); L.new(mu.outputs[0], pn.inputs['Emission Strength'])
-    for x, y, z, en, r_ in ((17.5, 11, 9.5, 5200, 2.5), (24, 9, 9, 3600, 2.2), (12, 8, 8.5, 2600, 2), (24, 2.2, 1.4, 900, .7), (8, 2.2, 1.6, 900, .7), (24, -.9, 1.6, 160, .5), (8, -.9, 2.4, 160, .5)): l_ = bpy.data.lights.new('fire', 'POINT'); l_.energy = en * (0 if CALM and x < 16 else 1.5 if E('TOD') == 'night' and z > 5 else 1); l_.color = (1, .36, .09); l_.shadow_soft_size = r_; o = bpy.data.objects.new('fire', l_); bpy.context.collection.objects.link(o); o.location = (x, y, z)
+    if E('DUST') and STG == 'col':
+        vu = bpy.data.volumes.new('dust'); vu.filepath = os.path.abspath(E('DUST') + '/f_0001.vdb'); o = bpy.data.objects.new('dust', vu); bpy.context.collection.objects.link(o); mu_ = bpy.data.materials.new('dustm'); mu_.use_nodes = True; N, L = mu_.node_tree.nodes, mu_.node_tree.links; N.clear(); ot = N.new('ShaderNodeOutputMaterial'); pv = N.new('ShaderNodeVolumePrincipled'); at = N.new('ShaderNodeAttribute'); at.attribute_name = 'density'; mm = N.new('ShaderNodeMath'); mm.operation = 'MULTIPLY'; mm.inputs[1].default_value = .62; gn = N.new('ShaderNodeNewGeometry'); ns = N.new('ShaderNodeTexNoise'); ns.inputs['Scale'].default_value = .75; ns.inputs['Detail'].default_value = 6; ns.inputs['Roughness'].default_value = .66; L.new(gn.outputs['Position'], ns.inputs['Vector']); s1 = N.new('ShaderNodeMath'); s1.operation = 'MULTIPLY_ADD'; s1.inputs[1].default_value = -1.9; s1.inputs[2].default_value = .72; L.new(ns.outputs['Fac'], s1.inputs[0]); a1 = N.new('ShaderNodeMath'); a1.operation = 'ADD'; L.new(at.outputs['Fac'], a1.inputs[0]); L.new(s1.outputs[0], a1.inputs[1]); m0 = N.new('ShaderNodeMath'); m0.operation = 'MAXIMUM'; m0.inputs[1].default_value = 0; L.new(a1.outputs[0], m0.inputs[0]); L.new(m0.outputs[0], mm.inputs[0]); L.new(mm.outputs[0], pv.inputs['Density']); pv.inputs['Color'].default_value = (.78, .71, .62, 1); pv.inputs['Anisotropy'].default_value = .2; L.new(pv.outputs[0], ot.inputs['Volume']); vu.materials.append(mu_)
+    for x, y, z, en, r_ in ((24.5, 11, 9.5, 5200, 2.5), (31, 9, 9, 3600, 2.2), (19, 8, 8.5, 2600, 2)) + FLX.get(STG, ()) if not COLD else (): l_ = bpy.data.lights.new('fire', 'POINT'); l_.energy = en * (0 if CALM and z > 8 else 1.5 if z > 8 else 1); l_.color = (1, .36, .09); l_.specular_factor = 0 if STG == 'atk' else .25; l_.shadow_soft_size = r_; o = bpy.data.objects.new('fire', l_); bpy.context.collection.objects.link(o); o.location = (x, y, z)
 # 언덕 나무(물체가 많아 맨 나중에 놓는다)
 print('조각', round(time.time() - t0), 's', flush=True)
 bpy.context.view_layer.update(); hs_ = [o for o in bpy.data.objects if o.name.startswith('hill')]; bv = __import__('mathutils.bvhtree', fromlist=['x']).BVHTree.FromPolygons([tuple(v.co) for v in hs_[0].data.vertices], [tuple(p.vertices) for p in hs_[0].data.polygons]); QD = [([], []) for _ in CLP]
@@ -196,7 +186,7 @@ for c_, (vs, fs) in zip(CLP, QD): me = bpy.data.meshes.new('grove'); me.from_pyd
 print('나무', round(time.time() - t0), 's', flush=True)
 # ── 빛 · 카메라 ──
 s = S; s.render.engine = 'CYCLES'; cy = s.cycles; cy.device = 'CPU'; cy.samples = int(E('SPP', 32)); cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.max_bounces = 5; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.volume_bounces = 1; cy.transparent_max_bounces = 8; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .04; cy.caustics_reflective = cy.caustics_refractive = False; cy.sample_clamp_indirect = 4
-for k, v in (('volume_step_rate', 1.5), ('volume_max_steps', 160), ('volume_biased', True)):
+for k, v in (('volume_step_rate', 3.2 if STG == 'atk' else 1.5), ('volume_max_steps', 160), ('volume_biased', True)):
     try: setattr(cy, k, v)
     except Exception as e: print(k, e)
 s.render.resolution_x, s.render.resolution_y = int(E('PW', 960)), int(E('PH', 540)); s.render.image_settings.file_format = 'PNG'; s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.view_settings.exposure = float(E('EXP', .35))
@@ -209,15 +199,18 @@ if E('TOD') == 'night':      # 야간: 짙은 남색 하늘 · 달빛 · 가로�
         y, d_ = (-18.0, 1) if i % 2 else (-2.0, -1)
         if d_ < 0 and -4 < x < 40: continue
         lp.tube((x, y, 0), (x, y, 7.6), .08, 'galvd', 10, .055); lp.tube((x, y, 7.6), (x, y + d_ * 1.9, 7.9), .045, 'galvd', 8); lp.box(x, y + d_ * 2.1, 7.9, .26, .62, .10, 'fend'); lp.box(x, y + d_ * 2.1, 7.84, .20, .52, .03, 'lampE')
-        k_ = bpy.data.lights.new('lamp', 'SPOT'); k_.energy = 1300; k_.color = (1, .80, .56); k_.spot_size = R(118); k_.spot_blend = .7; k_.shadow_soft_size = .3; k_.specular_factor = .15; o = bpy.data.objects.new('lamp', k_); s.collection.objects.link(o); o.location = (x, y + d_ * 2.1, 7.75)
-    M['lampE'] = mat('lampE', 'FFE2B0', .5, 0, 0, 14); put(lp.mesh('lamps'))
-    if not GO or STG in ('atk', 'crit'):      # 현장 조명(차량 조명탑)
+        k_ = bpy.data.lights.new('lamp', 'SPOT'); k_.energy = 1300; k_.color = (1, .80, .56); k_.spot_size = R(118); k_.spot_blend = .7; k_.shadow_soft_size = .3; k_.specular_factor = 0; o = bpy.data.objects.new('lamp', k_); s.collection.objects.link(o); o.location = (x, y + d_ * 2.1, 7.75)
+    M['lampE'] = mat('lampE', 'FFE2B0', .5, 0, 0, 14); setattr(put(lp.mesh('lamps')), 'visible_glossy', False)
+    if STG != 'go':      # 현장 조명(차량 조명탑)
         for x, y, z, tx, ty in ((15.5, -9.0, 5.2, 16, 0), (-4, -10, 5.4, 6, -8), (-11, -15, 5.0, 2, -13)):
-            k_ = bpy.data.lights.new('work', 'SPOT'); k_.energy = 2600; k_.color = (.90, .95, 1); k_.spot_size = R(96); k_.spot_blend = .8; k_.shadow_soft_size = .4; k_.specular_factor = .08; o = bpy.data.objects.new('work', k_); s.collection.objects.link(o); o.location = (x, y, z); o.rotation_euler = (Vector((tx, ty, 0)) - o.location).to_track_quat('-Z', 'Y').to_euler()
+            k_ = bpy.data.lights.new('work', 'SPOT'); k_.energy = 1300; k_.color = (.90, .95, 1); k_.spot_size = R(96); k_.spot_blend = .8; k_.shadow_soft_size = .4; k_.specular_factor = 0; o = bpy.data.objects.new('work', k_); s.collection.objects.link(o); o.location = (x, y, z); o.rotation_euler = (Vector((tx, ty, 0)) - o.location).to_track_quat('-Z', 'Y').to_euler()
+    if STG != 'mtg': pass
     n_ = M['glassf'].node_tree; N, L = n_.nodes, n_.links; oi = N.new('ShaderNodeNewGeometry'); vs = N.new('ShaderNodeVectorMath'); vs.operation = 'SNAP'; vs.inputs[1].default_value = (6.5, 6.5, 9); L.new(oi.outputs['Position'], vs.inputs[0]); wn = N.new('ShaderNodeTexWhiteNoise'); L.new(vs.outputs[0], wn.inputs[0]); gt = N.new('ShaderNodeMath'); gt.operation = 'GREATER_THAN'; gt.inputs[1].default_value = .80; L.new(wn.outputs['Value'], gt.inputs[0]); mu = N.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = 2.2; L.new(gt.outputs[0], mu.inputs[0]); P_ = N['Principled BSDF']; L.new(mu.outputs[0], P_.inputs['Emission Strength']); P_.inputs['Emission Color'].default_value = (1, .70, .36, 1)
     for k, c, v in (('hlam', (1, .95, .84, 1), 6.), ('refl', (.62, .85, .05, 1), .35), ('refs', (.8, .85, .9, 1), .25), ('refo', (1, .3, .05, 1), .3), ('neon', (.7, .9, .05, 1), .5), ('lbar2', (1, .05, .03, 1), 4.)): b_ = M[k].node_tree.nodes['Principled BSDF']; b_.inputs['Emission Color'].default_value = c; b_.inputs['Emission Strength'].default_value = v
 cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); s.collection.objects.link(co); s.camera = co; cam.clip_end = 900
-VW = dict(cside=((94, 27.2, 17), (30, 24.5, 8.2), 29), main=((106, -13.6, 33), (25, 3.4, 10.2), 28.5), mid=((84, -36, 34), (17, 1, 5), 33), cl_aer=((43, -6.8, 7.5), (19, -7.5, 6.8), 27), cl_bk=((30, -14, 27), (19.5, -3.5, 24), 60), cl_tank=((70, -8, 7), (57, -15, 1.6), 36), cl_men=((38.5, -7.2, 2.6), (31, -12.6, 1.2), 42), cl_door=((33, -13, 4.5), (18, 0, 3.2), 32), nw=((-46, 62, 30), (4, 18, 6), 34), old=((62, -74, 50), (12, 4, 4.5), 38), west=((-52, -34, 30), (12, 2, 6), 33), truck=((43, -36, 15), (17, -8, 6), 40), wide=((110, -120, 95), (8, 5, 0), 34), site=((15, -95, 130), (15, 6, 0), 34), back=((-52, 82, 48), (6, 14, 4), 36), fire=((44, -30, 26), (18, 8, 9), 40))
+VW = dict(s_atk=((41, -17, 9.8), (16.5, -3.2, 3.0), 29), s_in=((8, -24, 31), (17.5, 9.5, .8), 36), s_crit=((-18.5, -21.5, 9.6), (13.5, -2.0, 3.8), 27), s_col=((-18.5, -21.5, 9.6), (13.5, -2.0, 3.6), 27), s_def=((108, -30, 40), (24, 4, 6.5), 29), s_defA=((-46, -47, 38), (22, 6, 5), 31), s_cho=((-8, -58, 37), (21, 3, 2.5), 32), s_wan=((-1.5, -11.5, 4.6), (10.5, -.3, 1.7), 30), s_mtg=((-15.0, -37.4, 3.1), (-18.7, -29.6, 1.3), 30), cside=((94, 27.2, 17), (30, 24.5, 8.2), 29), main=((106, -13.6, 33), (25, 3.4, 10.2), 28.5), mid=((84, -36, 34), (17, 1, 5), 33), cl_aer=((43, -6.8, 7.5), (19, -7.5, 6.8), 27), cl_bk=((30, -14, 27), (19.5, -3.5, 24), 60), cl_tank=((70, -8, 7), (57, -15, 1.6), 36), cl_men=((38.5, -7.2, 2.6), (31, -12.6, 1.2), 42), cl_door=((33, -13, 4.5), (18, 0, 3.2), 32), nw=((-46, 62, 30), (4, 18, 6), 34), old=((62, -74, 50), (12, 4, 4.5), 38), west=((-52, -34, 30), (12, 2, 6), 33), truck=((43, -36, 15), (17, -8, 6), 40), wide=((110, -120, 95), (8, 5, 0), 34), site=((15, -95, 130), (15, 6, 0), 34), back=((-52, 82, 48), (6, 14, 4), 36), fire=((44, -30, 26), (18, 8, 9), 40))
+for o in bpy.data.objects:
+    if o.type == 'LIGHT' and o.data.type in ('POINT', 'SPOT'): o.visible_camera = o.visible_glossy = False
 p, tg, ln = VW[E('CAM', 'main')]; co.location = p; co.rotation_euler = (Vector(tg) - Vector(p)).to_track_quat('-Z', 'Y').to_euler(); cam.lens = ln
 if E('BLEND'): bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(E('BLEND')))
 s.render.filepath = os.path.abspath(A_[0]); print('장면', round(time.time() - t0), 's · 물체', len(bpy.data.objects), '· 면', sum(len(o.data.polygons) for o in bpy.data.objects if o.type == 'MESH'), flush=True); t1_ = time.time()
