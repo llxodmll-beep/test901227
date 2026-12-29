@@ -736,6 +736,8 @@ g8("r-new12", "새 조각 ⑫", "새로 들어온 여덟 ⑫ — 같은 무대�
    "[강의] 지표 열세 개를 장면으로 만든 판이다. 「실기평가표 해설」 17쪽은 더 작은 칸이라 「소방 그림 — 아이콘 50종」으로 바꿨고(2026-12-28 사용자 결정), 이 장면판은 큰 칸에 쓴다. 새 조각 ⑪의 앞 다섯과 같은 기준: 같은 남회색 무대, 사람은 상반신으로 크게, 차와 건물은 같은 바닥선.\n[기준] 화면 230×82 칸의 세 배(690×246), 5점 지표는 231×70. 경찰차 도색은 뜻을 알아보게 단순화한 것으로 실물 규격은 확인 필요.\n[그림] tools/firstin-deck/cut/r67_stage.py · r67_patrol.py · town/indic3d.py(갈림길 표지)", fit="contain")
 g8("r-new13", "새 조각 ⑬", "새로 들어온 여덟 ⑬ — 새매 마크를 공식 도안으로 바꾼 사람들", AP.NEW13, 4, "소방새매 마크는 헬멧 앞쪽에만 — 날개 · 육각형 · 횃불 · 관창까지 도안 그대로",
    more="[원본] 「실기평가표 해설」 17 · 44 · 49쪽. 마크는 media/ref-logo/fire-symbol.png 를 금속 부조로 만들어 입힌 것(firstin-deck/cut/r74_emblem.py). 뒷모습에는 넣지 않는다.\n[상징 그림] 두 지휘관이 무전기를 건네는 그림은 지휘권이 넘어간다는 뜻을 나타낸 상징 그림이다. 실제 이양 절차에 무전기를 건네는 순서가 있는지는 확인 필요.", fit="contain")
+g8("r-new14", "새 조각 ⑭", "새로 들어온 여덟 ⑭ — 직무마다 다른 헬멧과 손에 든 것", AP.NEW14, 4, "헬멧 색과 손에 든 것만 봐도 누구인지 읽힌다",
+   more="[들어온 날] 2026-12-29 정기 8회차 — 「소방 그림 — 아이콘 50종」의 인물 26 · 27 · 28 · 30번과 「실기평가표 해설」의 교신 연습 · 지휘권 이양 · 구조 장이 지금 쓰는 판이다.\n[쓰는 법] 구급대원 얼굴만 네모 그림이고 나머지는 투명 조각이다. 교신 대원 셋은 양옆이 부드럽게 끝나므로 화면이나 칸의 가장자리에 붙이지 않는다. 온몸 지휘관 둘은 저녁 색이라 저녁 배경에 얹는다.\n[크기] 가리키는 지휘관은 원본이 212×325 로 작다 — 화면에서 300 높이를 넘기지 않는다.\n[색] 지휘관 파랑 · 진압대원 검정 · 구조대원 빨강 · 구급대원 흰 헬멧은 이 교안의 기준이다. 우리 지역 실물과의 대조는 확인 필요.", fit="contain")
 @D.add
 def r_tall(n, total):      # 2026-12-28 사용자 요청 — 세로 배경 넷
     els = base(n, total, "08 세로 배경", "세로 배경 넷 — 화면 한쪽 절반을 그대로 채운다"); cw, g = 410, 20
@@ -745,6 +747,16 @@ def r_tall(n, total):      # 2026-12-28 사용자 요청 — 세로 배경 넷
                 D.T("nm", x + 10, 676, cw - 20, 52, nm, fs=34, color=NAVY, weight=800, align="center", valign="middle", lh=1.2), D.T("tx", x + 10, 736, cw - 20, 100, tx, fs=28, color=INK, align="center", lh=1.4)]
     els += D.band("b", "그림 반, 글 반 — 가로 그림을 억지로 자르지 말고 세로 판을 쓴다", 1)
     return D.slide("r-tall", els, D.light_bg(n), "[클릭 1] 결론.\n" + org([x[:2] for x in AP.TALL]) + "\n[크기] 원본은 네 장 모두 2000×2160 — 발표 화면(1920×1080)의 오른쪽이나 왼쪽 절반(960×1080 안팎)에 맞는다. 다섯째 세로 배경 「인원점검」(firstin-g-ex-safety.jpg)은 「새 조각 ⑦」에 있다.\n[쓰인 곳] 「실기평가표 해설」의 예시 답안 장(2026-12-28 기준 36 · 38 · 40 · 47쪽).\n[주의] 저녁 장면이라 낮 배경 장과 섞지 않는다.")
+@D.add
+def r_tall2(n, total):      # 정기 8회차(2026-12-29) — 세로 배경 셋 더
+    els = base(n, total, "08 세로 배경 ②", "세로 배경 셋 더 — 층별 단면 · 2차 위험 · 인수인계"); cw, g = 553, 20
+    for i, (s, nm, tx) in enumerate(AP.TALL2):
+        x = 110 + i * (cw + g)
+        els += [D.S("cd", x, 232, cw, 630, WHITE, radius=18, stroke=LINE, sw=2, anim="rise"), D.I("im", x + 10, 242, cw - 20, 421, AP.t(s), fit="cover", radius=10, anim="zoom", dur=0.6),
+                D.T("nm", x + 10, 676, cw - 20, 52, nm, fs=34, color=NAVY, weight=800, align="center", valign="middle", lh=1.2), D.T("tx", x + 10, 736, cw - 20, 100, tx, fs=28, color=INK, align="center", lh=1.4)]
+    els += D.band("b", "한 층에 한 일만 보이면 우선순위를 말하기 쉽다", 1)
+    return D.slide("r-tall2", els, D.light_bg(n), "[클릭 1] 결론.\n" + org([x[:2] for x in AP.TALL2]) + "\n[크기] 층별 단면 · 2차 위험은 2000×2160, 인수인계는 1600×1727. 여기서는 가운데만 잘라 보였다 — 원본은 위아래가 더 있다.\n[쓰인 곳] 「실기평가표 해설」의 전술 우선순위 · 위험성 평가 · 지휘권 이양 장.\n[주의] 저녁 장면이라 낮 배경 장과 섞지 않는다. 층마다 벌어지는 일은 교육용 가상 장면이다.")
+
 @D.add
 def r_roomd(n, total):      # 2026-12-28 사용자 요청 — 어두운 바탕 실내 둘
     els = base(n, total, "08 실내 · 어두운 바탕", "어두운 화면에는 어두운 바탕 판을 쓴다 — 평가실과 상황실")
@@ -904,5 +916,7 @@ if __name__ == "__main__":
     import json, sys; sys.path.insert(0, "tools/cmdr-blue"); import blue      # 지휘관 헬멧은 모두 파랑(2026-12-28 사용자 지시)
     _p = "taestep/decks/%s.json" % D.id; _d = json.load(open(_p, encoding="utf-8")); blue.apply(_d["slides"], note=True); json.dump(_d, open(_p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     sys.path.insert(0, "tools/lite-media"); import lite; lite.apply(D.id)      # 큰 그림은 가벼운 판(…-k)으로(tools/lite-media/map.json)
+    import re; _t = open(_p, encoding="utf-8").read(); _m = sorted(x for x in set(re.findall(r"media/[\w./-]+?\.(?:webp|png|jpg|mp4|svg)", _t)) if not os.path.exists("taestep/" + x))      # 파일이 없는 그림 = 화면의 빈칸(2026-12-29)
+    if _m: sys.exit("없는 그림 %d개 — python3 tools/iso-ref/allpics.py 를 먼저 돌린다: %s" % (len(_m), _m[:9]))
     codex_md()
     codex_v2_md()
