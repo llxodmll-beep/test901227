@@ -79,7 +79,8 @@ tr.sum td{font-weight:700;border-top:1px solid var(--line2);border-bottom:0}
 .lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .todo{display:grid;gap:8px}
 .todo button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--s2);cursor:pointer}
-.todo button:hover{border-color:var(--line2)}.todo button b{font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}.todo button span small{display:block;color:var(--mut);font-size:12.5px}
+.todo button:hover{border-color:var(--line2)}.todo button b{font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}.todo button span small{display:block;color:var(--mut);font-size:14px}
+.dupq{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;margin:10px 0;border:1px solid var(--line2);border-radius:8px}.dupq p{margin:0;font-size:16px;flex:1 1 300px}.dupq small{display:block;margin-top:3px;font-size:14px;color:var(--mut)}.dupq>div{display:flex;gap:8px}.dupq .btn{min-height:44px}
 .note{font-size:13px;color:var(--mut);margin-top:10px}.note.w{color:#F0C08A}
 .note ul{margin:4px 0 0;padding-left:18px}
 .empty{padding:36px 16px;text-align:center}.empty h3{font-size:17px;margin-bottom:6px}.empty p{color:var(--mut);max-width:560px;margin:0 auto 14px}
@@ -193,12 +194,26 @@ const DATA='ictc/data.json', LSS='ictc:saved', LEVELS=['초급','중급','고급
 /* 과정은 차례가 있으므로 옅은 주황 → 짙은 주황(높은 과정일수록 짙다) */
 const LVC={초급:'#F7C9A0',중급:'#EE8F49',고급:'#B95A17',선착대장:'#F7C9A0',지휘대장:'#EE8F49'}, lvc=l=>LVC[l]||'#8A8A88';
 const lsget=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}, lsset=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
-let S={sets:[],plan:null,sys:null,imgs:[]}, D=null, dirty=false, baseRev='', lockedOut=false, tab='home', toastT=0;
+let S={sets:[],plan:null,sys:null,imgs:[],same:[]}, D=null, dirty=false, baseRev='', lockedOut=false, tab='home', toastT=0;
 let pf={q:'',f:'all',lv:'',org:'',lim:60};
 const fmt=n=>(n==null||isNaN(n))?'–':Number(n).toLocaleString('ko-KR'), pct=(a,b)=>b&&a!=null?(a/b*100).toFixed(1)+'%':'–';
 const lvi=l=>{const i=LEVELS.indexOf(l);return i<0?9:i}, ord=s=>(s.year||0)*100+(s.month||0);
 const setKey=s=>s.kind==='post'?'post':[s.kind,s.level,s.no].join('|');
-function setSave(t,bad){const e=$('#saveState');e.textContent=t;e.classList.toggle('bad',!!bad)}
+/* 저장 전 임시 보관(2026-12-30): 새로 고치거나 창이 닫혀도 넣은 명단 · 일정 · 같은 사람 표시가 남게, 이 기기에 관리자 열쇠로 암호화해 둔다.
+   열쇠가 없으면 두지 않는다. 도면 · 사진은 파일이 아직 올라가지 않았을 수 있어 담지 않는다. [저장]하거나 [버리기]를 누르면 지운다 */
+const Draft=(()=>{let last='',q=Promise.resolve();const db=()=>new Promise((ok,no)=>{const r=indexedDB.open('taestep-ictc-draft',1);r.onupgradeneeded=()=>r.result.createObjectStore('d');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+  const run=async(m,f)=>{const d=await db();try{return await new Promise((ok,no)=>{const t=d.transaction('d',m),r=f(t.objectStore('d'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)})}finally{d.close()}};
+  const body=()=>({sets:S.sets,plan:S.plan,same:S.same||[]}),mark=()=>{last=JSON.stringify(body())};
+  const keep=()=>{q=q.then(async()=>{if(!dirty||lockedOut||!TSAccess.hasKey)return;const j=JSON.stringify(body());if(j===last)return;const base=baseRev,secret=await TSAccess.encryptJson(body());if(!dirty)return;await run('readwrite',o=>o.put({base,at:Date.now(),secret},'x'));last=j}).catch(()=>{});return q};
+  const drop=()=>{q=q.then(()=>run('readwrite',o=>o.delete('x'))).catch(()=>{});return q};
+  const read=async()=>{try{if(lockedOut||!TSAccess.hasKey)return null;const r=await run('readonly',o=>o.get('x'));if(!r)return null;const v=await TSAccess.decryptJson(r.secret);return v&&Array.isArray(v.sets)?{...r,v}:null}catch{return null}};
+  const put=d=>{S.sets=d.v.sets;S.plan=d.v.plan||null;S.same=d.v.same||[];dirty=true;mark();render();setSave('저장하지 않은 변경이 있습니다',true)};
+  /* 화면을 열 때: 그 뒤 다른 기기에서 저장한 것이 없으면 바로 되살리고, 있으면 묻는다 */
+  const open=async()=>{mark();const d=await read();if(!d)return;const w=new Date(d.at),t=`${w.getMonth()+1}월 ${w.getDate()}일 ${w.toTimeString().slice(0,5)}`;Draft.wait=d;
+    if(d.base===baseRev){put(d);banner(`저장하지 않고 닫은 내용(${t})을 되살렸습니다. 다른 기기에서도 보려면 <b>[저장]</b>을 눌러 주세요. <button class="btn sm" data-act="draftdrop">버리기</button>`)}
+    else banner(`저장하지 않고 닫은 내용(${t})이 이 기기에 있습니다. 그 뒤에 다른 저장이 있어 바로 넣지 않았습니다. <button class="btn sm" data-act="draftput">되살리기</button> <button class="btn sm" data-act="draftdrop">버리기</button>`)};
+  return {keep,drop,open,put,wait:null}})();
+function setSave(t,bad){if(dirty)Draft.keep();const e=$('#saveState');e.textContent=t;e.classList.toggle('bad',!!bad)}
 function banner(h){const b=$('#banner');b.hidden=!h;b.innerHTML=h||''}
 function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,5200)}
 
@@ -207,8 +222,10 @@ function calc(){
   const sets=S.sets.filter(s=>/^(edu|apply|result)$/.test(s.kind)).slice().sort((a,b)=>ord(a)-ord(b));
   const P=new Map(), byName=new Map(), amb=new Set();
   const mk=(k,r)=>{const p={k,name:r.name,birth:r.birth||'',org:'',dept:'',rank:'',t:-1,edu:[],apply:[],pass:[]};P.set(k,p);(byName.get(r.name)||byName.set(r.name,[]).get(r.name)).push(p);return p};
+  /* S.same = [{n 이름, b [생년월일…], v 1 같은 사람 · 0 다른 사람}] — 사용자가 화면에서 정한 것만. 명단 원본은 고치지 않는다 */
+  const as=new Map();for(const x of S.same||[])if(x.v)for(const b of x.b)as.set(x.n+'|'+b,x.n+'|'+x.b[0]);
   const link=new Map();
-  for(const s of sets)for(const r of s.rows)if(r.birth){const k=r.name+'|'+r.birth,p=P.get(k)||mk(k,r);link.set(r,p);(p.orgs||(p.orgs=new Set())).add(r.org)}
+  for(const s of sets)for(const r of s.rows)if(r.birth){const k0=r.name+'|'+r.birth,k=as.get(k0)||k0,p=P.get(k)||mk(k,r);link.set(r,p);(p.births||(p.births=new Set())).add(r.birth);(p.orgs||(p.orgs=new Set())).add(r.org)}
   for(const s of sets)for(const r of s.rows)if(!r.birth){let c=byName.get(r.name)||[];if(c.length>1){const o=c.filter(p=>p.orgs&&p.orgs.has(r.org));if(o.length===1)c=o}
     if(c.length===1)link.set(r,c[0]);else if(!c.length)link.set(r,mk(r.name+'|',r));else{amb.add(r.name);const k=r.name+'|?';link.set(r,P.get(k)||mk(k,r))}}
   for(const s of sets)for(const r of s.rows){const p=link.get(r);if(!p)continue;(p.orgs||(p.orgs=new Set())).add(r.org);
@@ -235,19 +252,31 @@ function calc(){
   const levels=lvSet.map(l=>{const es=sets.filter(s=>s.kind==='edu'&&s.level===l);const rs=rounds.filter(r=>r.level===l);
     const eduP=people.filter(p=>p.edu.some(e=>e.level===l)),apP=people.filter(p=>p.apply.some(e=>e.level===l)||p.pass.some(e=>e.level===l)),paP=people.filter(p=>p.pass.some(e=>e.level===l));
     return {level:l,eduSets:es.length,eduN:es.reduce((a,s)=>a+s.rows.length,0),eduP:eduP.length,applied:rs.reduce((a,r)=>a+(r.applied||0),0),sat:rs.reduce((a,r)=>a+(r.sat||0),0),pass:rs.reduce((a,r)=>a+(r.pass||0),0),applyP:apP.length,passP:paP.length,rounds:rs.length,partial:rs.some(r=>r.partial)}});
-  for(const p of people){p.f={pass:p.pass.length>0,noApply:false,noPass:false,noEdu:false};
-    for(const l of lvSet){if(!hasEx(l))continue;const e=p.edu.some(x=>x.level===l),a=p.apply.some(x=>x.level===l)||p.pass.some(x=>x.level===l),ok=p.pass.some(x=>x.level===l);
-      if(e&&!a)p.f.noApply=true;if(a&&!ok)p.f.noPass=true;if(a&&!e)p.f.noEdu=true}}
+  /* 확인할 인원 — 과정마다 따진다. p.f[상태] = 그 상태인 과정 이름들.
+     noApply 수료 뒤에 열린 평가가 있고 접수 명단도 다 있는데 이름이 없음 / unk 그 평가의 접수 명단이 빠져 있어 알 수 없음 / wait 수료 뒤 열린 평가가 아직 없음
+     noPass 결과까지 나온 평가에 접수했는데 합격 기록 없음 / pend 마지막으로 접수한 평가의 결과가 아직 없음 / noEdu 수료 기록 없이 접수 */
+  const at=x=>(x.y||0)*100+(x.m||0);
+  for(const p of people){p.f={pass:p.pass.map(x=>x.level),noApply:[],unk:[],wait:[],noPass:[],pend:[],noEdu:[],dup:[]};
+    for(const l of lvSet){if(!hasEx(l))continue;const rs=rounds.filter(r=>r.level===l),e=p.edu.filter(x=>x.level===l),ap=p.apply.filter(x=>x.level===l),ok=p.pass.some(x=>x.level===l),a=ok||ap.length>0;
+      if(e.length&&!a){const t=Math.min(...e.map(at)),after=rs.filter(r=>ord(r)>=t);p.f[!after.length?'wait':after.some(r=>r.partial)?'unk':'noApply'].push(l)}
+      if(a&&!ok){const last=rs.filter(r=>ap.some(x=>x.no===r.no)).sort((x,y)=>ord(x)-ord(y)).pop();p.f[last&&!last.result?'pend':'noPass'].push(l)}
+      if(a&&!e.length)p.f.noEdu.push(l)}}
+  /* 이름과 소속이 같은데 생년월일이 다른 사람 — 한 사람이 둘로 나뉘면 위 숫자가 모두 어긋난다. 저절로 합치지 않고 사용자에게 묻는다 */
+  const dups=[];for(const [n,g] of byName){const c=g.filter(p=>p.births);if(c.length<2)continue;const left=c.slice();while(left.length){const a=[left.shift()];for(let i=0;i<left.length;i++)if(a.some(p=>[...p.orgs].some(o=>o&&left[i].orgs.has(o)))){a.push(left.splice(i,1)[0]);i=-1}
+    if(a.length<2)continue;const b=a.flatMap(p=>[...p.births]);if((S.same||[]).some(x=>!x.v&&x.n===n&&b.every(v=>x.b.includes(v))))continue;dups.push({n,b,p:a});for(const p of a)p.f.dup=['dup']}}
   const om=new Map();
   for(const p of people){const o=om.get(p.org||'(소속 없음)')||om.set(p.org||'(소속 없음)',{org:p.org||'(소속 없음)',edu:0,pass:0,pl:{}}).get(p.org||'(소속 없음)');if(p.edu.length)o.edu++;if(p.pass.length)o.pass++;for(const x of p.pass)o.pl[x.level]=(o.pl[x.level]||0)+1}
   const orgs=[...om.values()].sort((a,b)=>b.pass-a.pass||b.edu-a.edu||a.org.localeCompare(b.org,'ko'));
   const eduSets=sets.filter(s=>s.kind==='edu').sort((a,b)=>lvi(a.level)-lvi(b.level)||a.no-b.no);
   const tot={eduN:levels.reduce((a,l)=>a+l.eduN,0),eduSets:eduSets.length,eduP:people.filter(p=>p.edu.length).length,applied:rounds.reduce((a,r)=>a+(r.applied||0),0),apR:rounds.reduce((a,r)=>a+(r.sat!=null&&r.applied||0),0),wait:rounds.filter(r=>r.sat==null).length,sat:rounds.reduce((a,r)=>a+(r.sat||0),0),pass:rounds.reduce((a,r)=>a+(r.pass||0),0),passP:people.filter(p=>p.pass.length).length};
-  const cnt={noApply:people.filter(p=>p.f.noApply).length,noPass:people.filter(p=>p.f.noPass).length,noEdu:people.filter(p=>p.f.noEdu).length};
+  const cnt=Object.fromEntries(['noApply','unk','wait','noPass','pend','noEdu'].map(k=>[k,people.filter(p=>p.f[k].length).length]));
   const warn=[];for(const s of S.sets)for(const w of s.warn||[])warn.push(`${label(s)}: ${w}`);for(const r of rounds)for(const n of r.note)warn.push(`${r.level} 제${r.no}회 평가: ${n}`);
   if(amb.size)warn.push(`이름이 같은 사람이 있어 생년월일 없는 명단과 잇지 못한 이름 ${amb.size}건이 있습니다`);
+  for(const x of dups)warn.push(`이름과 소속은 같은데 생년월일이 다른 기록 ${x.p.length}건이 있습니다 — 「인원 찾기 → 같은 사람인지 확인」에서 정해 주세요`);
   const post=S.sets.find(s=>s.kind==='post')||null;
-  D={people,rounds,levels,orgs,eduSets,tot,cnt,warn,post,partial:rounds.filter(r=>r.partial)};
+  /* 접수 명단이 빠져 이름을 알 수 없는 불합격 · 결시 인원 */
+  for(const r of rounds)r.lost=r.partial&&r.pass!=null?Math.max(0,r.applied-r.pass-(r.apply?r.apply.rows.length-people.filter(p=>p.apply.some(x=>x.level===r.level&&x.no===r.no)&&p.pass.some(x=>x.level===r.level&&x.no===r.no)).length:0)):0;
+  D={people,rounds,levels,orgs,eduSets,tot,cnt,warn,post,dups,partial:rounds.filter(r=>r.partial)};
 }
 const KN={edu:'교육 수료자',apply:'평가 접수(응시자)',result:'평가 합격자',post:'보직자 근무 현황'};
 function label(s){return s.kind==='post'?'보직자 근무 현황':`${s.level||'?'} 제${s.no||'?'}${s.kind==='edu'?'기':'회'} ${KN[s.kind]||''}`}
@@ -300,11 +329,17 @@ function vHome(){const t=D.tot,lv=D.levels;
     <div class="kpi hi${t.sat?' ts-has-dial':''}">${t.sat?TSDial(t.pass/t.sat*100):''}<div class="l">합격</div><div class="v num">${fmt(t.pass)}<small>명</small></div><div class="s" title="합격률 = 합격 ÷ 응시">응시 대비 ${pct(t.pass,t.sat)}</div></div>
     <div class="kpi"><div class="l">자격 보유</div><div class="v num">${fmt(t.passP)}<small>명</small></div><div class="s">${lv.filter(l=>l.passP).map(l=>`${l.level} ${l.passP}`).join(' · ')||'–'}</div></div></div>`;
   const fn=`<section class="card c7"><h2>과정별 흐름 <small>띠 두께 = 사람 수(연인원)</small></h2>${PV.flow(lv.map(l=>({k:l.level,side:l.rounds&&l.sat?`<strong>${(l.pass/l.sat*100).toFixed(1)}%</strong> 합격률`:l.rounds?'결과 전':'평가 자료 없음',st:[{k:'수료',n:l.eduN,sub:`${l.eduSets}기`,c:'#6E6E71'},...(l.rounds?[{k:'접수',n:l.applied,sub:`${l.rounds}회`,c:'#8E8E90'},{k:'응시',n:l.sat,sub:'',c:'#B8B8B6'},{k:'합격',n:l.pass,sub:l.sat?`응시의 ${Math.round(l.pass/l.sat*100)}%`:'',c:'#EE8F49'}]:[])]})))}</section>`;
-  const td=`<section class="card c5"><h2>확인할 인원 <small class="fo">접수 기록 없음 ${fmt(D.cnt.noApply)} · 합격 기록 없음 ${fmt(D.cnt.noPass)} · 수료 기록 없음 ${fmt(D.cnt.noEdu)}</small></h2><p class="desc">누르면 명단으로 갑니다.</p><div class="todo">
-    <button data-go="noApply"><span>교육을 마쳤지만 평가 접수 기록이 없음<small>같은 과정 기준</small></span><b>${fmt(D.cnt.noApply)}명</b></button>
-    <button data-go="noPass"><span>평가에 접수했지만 합격 기록이 없음<small>불합격 · 결시 포함</small></span><b>${fmt(D.cnt.noPass)}명</b></button>
-    <button data-go="noEdu"><span>교육 수료 기록 없이 평가에 접수<small>넣은 수료자 명단 기준</small></span><b>${fmt(D.cnt.noEdu)}명</b></button></div>
-    ${D.partial.length?`<p class="note w">${D.partial.map(r=>`${esc(r.level)} 제${r.no}회`).join(' · ')}는 접수 명단이 일부만 들어 있어, 위 세 인원은 실제와 다를 수 있습니다.</p>`:''}</section>`;
+  const c=D.cnt,pr=D.partial.map(r=>`${r.level} 제${r.no}회`).join(' · '),lost=D.partial.reduce((a,r)=>a+r.lost,0);
+  const tr=(k,t,d,n)=>`<button data-go="${k}"><span>${t}<small>${d}</small></span><b>${fmt(n)}명</b></button>`;
+  const td=`<section class="card c5"><h2>확인할 인원 <small class="fo">접수 기록 없음 ${fmt(c.noApply)} · 합격 기록 없음 ${fmt(c.noPass)} · 수료 기록 없음 ${fmt(c.noEdu)}</small></h2><p class="desc">누르면 명단으로 갑니다. 같은 과정끼리 견줍니다.</p><div class="todo">
+    ${tr('noApply','교육을 마쳤지만 평가 접수 기록이 없음','수료 뒤 열린 평가의 접수 명단에 이름이 없음',c.noApply)}
+    ${c.unk?tr('unk','교육을 마쳤지만 접수했는지 알 수 없음',`${esc(pr)} 접수 명단이 다 들어 있지 않음`,c.unk):''}
+    ${c.wait?tr('wait','교육을 마치고 평가를 기다리는 중','수료 뒤 열린 평가가 아직 없음',c.wait):''}
+    ${tr('noPass','평가에 접수했지만 합격 기록이 없음','불합격 · 결시 포함',c.noPass)}
+    ${c.pend?tr('pend','평가 결과를 기다리는 중','접수한 평가의 합격자 명단이 아직 없음',c.pend):''}
+    ${tr('noEdu','교육 수료 기록 없이 평가에 접수','넣은 수료자 명단 기준',c.noEdu)}
+    ${D.dups.length?`<button data-go="dup"><span>같은 사람인지 확인<small>이름 · 소속은 같은데 생년월일이 다름</small></span><b>${D.dups.length}건</b></button>`:''}</div>
+    ${D.partial.length?`<p class="note w">${D.partial.map(r=>`${esc(r.level)} 제${r.no}회 접수 ${fmt(r.applied)}명 가운데 명단은 ${fmt(r.rosterN||0)}명뿐`).join(' · ')}입니다.${lost?` 불합격 · 결시 ${fmt(lost)}명의 이름이 빠져 있습니다.`:''} 전체 접수 명단을 넣으면 저절로 정리됩니다.</p>`:''}</section>`;
   const rd=`<section class="card c7"><h2>회차별 평가 결과</h2><div class="tw">${roundTable()}</div></section>`;
   const nx=`<section class="card c5"><h2>다가오는 일정 <small>${S.plan?S.plan.year+'년 운영계획':''}</small></h2>${nextList(5)}</section>`;
   const og=`<section class="card c12"><h2>소속별 현황 <small>가장 최근 명단의 소속 기준 · 실인원</small></h2>${orgBars()}</section>`;
@@ -344,21 +379,25 @@ function vExam(){if(!D.rounds.length)return '<section class="card empty"><h3>넣
   <div class="grid"><section class="card c12"><h2>회차별 평가 결과 <small>접수 · 응시 인원은 합격자 명단의 요약표 기준</small></h2>${CV.lg([['ud','합격'],['uf','불합격']])}${rc}<div class="tw">${roundTable()}</div>${notes.length?`<div class="note w">확인 필요<ul>${notes.map(r=>r.note.map(n=>`<li>${esc(r.level)} 제${r.no}회: ${esc(n)}</li>`).join('')).join('')}</ul></div>`:''}</section>
   <section class="card c12"><h2>소속별 합격 현황 <small>명단에 이름이 있는 사람 기준 · 실인원</small></h2>${CV.lg([['ud','합격'],['uf','접수했지만 합격 기록 없음']])}${CV.list(ol.map(o=>({k:o.org,v:`<b>${o.ok}</b><small>/ ${o.a}명</small><em>${pct(o.ok,o.a)}</em>`,tip:`${o.org} · 합격 ${o.ok}명 · 합격 기록 없음 ${o.a-o.ok}명`,s:[[o.ok,'ud'],[o.a-o.ok,'uf']]})),mx)}${D.partial.length?`<p class="note w">${D.partial.map(r=>`${esc(r.level)} 제${r.no}회`).join(' · ')}는 접수 명단이 일부만 들어 있어, 불합격자가 이 그래프에 빠져 있습니다.</p>`:''}</section></div>`;
 }
-const FL=[['all','전체'],['pass','자격 보유'],['noApply','수료 · 평가 접수 없음'],['noPass','접수 · 합격 기록 없음'],['noEdu','수료 기록 없이 접수']];
+const FL=[['all','전체'],['pass','자격 보유'],['noApply','수료 · 평가 접수 없음'],['noPass','접수 · 합격 기록 없음'],['noEdu','수료 기록 없이 접수'],['unk','접수 여부 알 수 없음',1],['wait','평가 기다림',1],['pend','결과 기다림',1],['dup','같은 사람인지 확인',1]];
 function vPeople(){const q=pf.q.trim().toLowerCase();const orgs=[...new Set(D.people.map(p=>p.org).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko'));const lvs=D.levels.map(l=>l.level);
   const inLv=p=>!pf.lv||p.edu.some(e=>e.level===pf.lv)||p.apply.some(e=>e.level===pf.lv)||p.pass.some(e=>e.level===pf.lv);
   const base=D.people.filter(p=>inLv(p)&&(!pf.org||p.org===pf.org)&&(!q||(p.name+' '+p.org+' '+p.dept+' '+p.rank+' '+p.pass.map(x=>x.cert).join(' ')).toLowerCase().includes(q)));
-  const cn=f=>base.filter(p=>f==='all'||p.f[f]).length;const list=base.filter(p=>pf.f==='all'||p.f[pf.f]).sort((a,b)=>a.name.localeCompare(b.name,'ko'));
-  const eduT=p=>p.edu.slice().sort((a,b)=>lvi(a.level)-lvi(b.level)||a.no-b.no).map(e=>`<span class="tag">${esc(e.level)} ${e.no}기</span>`).join(' ');
-  const exT=p=>{const ks=new Map();for(const a of p.apply)ks.set(a.level+'|'+a.no,{level:a.level,no:a.no,ok:false});for(const a of p.pass)ks.set(a.level+'|'+a.no,{level:a.level,no:a.no,ok:true});return [...ks.values()].sort((a,b)=>lvi(a.level)-lvi(b.level)||a.no-b.no).map(e=>`<span class="tag ${e.ok?'ok':'no'}">${esc(e.level)} ${e.no}회 ${e.ok?'합격':'합격 기록 없음'}</span>`).join(' ')};
+  const hit=(p,f)=>f==='all'||(pf.lv&&f!=='dup'?p.f[f].includes(pf.lv):p.f[f].length>0),cn=f=>base.filter(p=>hit(p,f)).length;const list=base.filter(p=>hit(p,pf.f)).sort((a,b)=>a.name.localeCompare(b.name,'ko'));
+  const eduT=p=>p.edu.slice().sort((a,b)=>lvi(a.level)-lvi(b.level)||a.no-b.no).map(e=>`<span class="tag">${esc(e.level)} ${e.no}기</span>`).concat(p.f.noEdu.map(l=>`<span class="tag no">${esc(l)} 수료 기록 없음</span>`)).join(' ');
+  const exT=p=>{const ks=new Map();for(const a of p.apply)ks.set(a.level+'|'+a.no,{level:a.level,no:a.no,ok:false});for(const a of p.pass)ks.set(a.level+'|'+a.no,{level:a.level,no:a.no,ok:true});return [...ks.values()].sort((a,b)=>lvi(a.level)-lvi(b.level)||a.no-b.no).map(e=>`<span class="tag ${e.ok?'ok':'no'}">${esc(e.level)} ${e.no}회 ${e.ok?'합격':D.rounds.some(r=>r.level===e.level&&r.no===e.no&&!r.result)?'결과 전':'합격 기록 없음'}</span>`).concat([['noApply','접수 기록 없음'],['unk','접수 확인 안 됨'],['wait','평가 전']].flatMap(([k,t])=>p.f[k].map(l=>`<span class="tag no">${esc(l)} ${t}</span>`))).join(' ')};
+  /* 고른 뒤에도 같은 자리에서 바꾼다. 단추 하나로 저장까지(2026-12-30 — 잘못 누른 뒤 되돌리기가 어려웠다) */
+  const sb=(x,v,c,t)=>`<button class="btn${c}" data-same="${v}" data-n="${esc(x.n)}" data-b="${esc(x.b.join(','))}">${t}</button>`,row=(x,m,h)=>`<div class="dupq"><p><b>${esc(x.n)}</b> · 생년월일 ${x.b.map(esc).join(' / ')}<small>${m}</small></p><div>${h}</div></div>`;
+  const dupBox=pf.f==='dup'?D.dups.map(x=>row(x,'같은 사람이면 기록을 하나로 묶어 다시 셉니다. 명단 원본은 그대로 둡니다.',sb(x,1,' primary','같은 사람으로 저장')+sb(x,0,'','다른 사람으로 저장'))).join('')+(S.same||[]).map(x=>row(x,`지금 <b>${x.v?'같은 사람':'다른 사람'}</b>으로 정해져 있습니다${dirty?' (아직 저장 전)':''}.`,(dirty?sb(x,x.v,x.v?' primary':'',`${x.v?'같은':'다른'} 사람으로 저장`):'')+sb(x,x.v?0:1,x.v?'':' primary',`${x.v?'다른':'같은'} 사람으로 바꿔 저장`))).join(''):'';
+  const mg=(S.same||[]).length&&pf.f!=='dup'?`직접 정한 이름 ${S.same.length}건 <button class="btn sm" data-go="dup">보기 · 바꾸기</button>`:'';
   return `<div class="filters"><input type="search" id="pq" placeholder="이름 · 소속 · 인증번호로 찾기" value="${esc(pf.q)}" aria-label="찾기"><select id="plv" aria-label="과정"><option value="">과정 전체</option>${lvs.map(l=>`<option${pf.lv===l?' selected':''}>${esc(l)}</option>`).join('')}</select><select id="porg" aria-label="소속"><option value="">소속 전체</option>${orgs.map(o=>`<option${pf.org===o?' selected':''}>${esc(o)}</option>`).join('')}</select></div>
-  <div class="chips" style="margin-bottom:12px">${FL.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${pf.f===k}">${l}<span class="n">${cn(k)}</span></button>`).join('')}</div>
-  <section class="card"><h2>${esc((FL.find(x=>x[0]===pf.f)||[])[1])} <small>${list.length}명</small></h2>${list.length?`<div class="tw"><table class="plist"><thead><tr><th>성명</th><th>소속</th><th>계급</th><th>교육 수료</th><th>평가</th><th>인증번호</th></tr></thead><tbody>${list.slice(0,pf.lim).map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.org)}<span class="sub">${esc(p.dept)}</span></td><td>${esc(p.rank)}</td><td data-l="교육">${eduT(p)}</td><td data-l="평가">${exT(p)}</td><td data-l="인증번호" class="num">${esc(p.pass.map(x=>x.cert).filter(Boolean).join(', '))}</td></tr>`).join('')}</tbody></table></div>${list.length>pf.lim?`<p style="text-align:center;margin-top:12px"><button class="btn" data-act="more">더 보기 (${list.length-pf.lim}명 남음)</button></p>`:''}`:'<p class="mut" style="padding:20px 0">조건에 맞는 사람이 없습니다.</p>'}
-  <p class="note">소속 · 계급은 그 사람이 나온 가장 최근 명단의 값입니다(지금 근무지와 다를 수 있습니다). 같은 사람은 성명 + 생년월일로 잇습니다.${D.partial.length?` ${D.partial.map(r=>`${esc(r.level)} 제${r.no}회`).join(' · ')}는 접수 명단이 일부만 있어 「접수 없음」으로 잘못 나오는 사람이 있을 수 있습니다.`:''}</p></section>`;
+  <div class="chips" style="margin-bottom:12px">${FL.filter(([k,,o])=>!o||pf.f===k||D.people.some(p=>p.f[k].length)||k==='dup'&&(S.same||[]).length).map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${pf.f===k}">${l}<span class="n">${cn(k)}</span></button>`).join('')}</div>
+  <section class="card"><h2>${esc((FL.find(x=>x[0]===pf.f)||[])[1])} <small>${pf.f==='dup'?`확인할 것 ${D.dups.length}건`:list.length+'명'}</small></h2>${dupBox}${list.length?`<div class="tw"><table class="plist"><thead><tr><th>성명</th><th>소속</th><th>계급</th><th>교육 수료</th><th>평가</th><th>인증번호</th></tr></thead><tbody>${list.slice(0,pf.lim).map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.org)}<span class="sub">${esc(p.dept)}</span></td><td>${esc(p.rank)}</td><td data-l="교육">${eduT(p)}</td><td data-l="평가">${exT(p)}</td><td data-l="인증번호" class="num">${esc(p.pass.map(x=>x.cert).filter(Boolean).join(', '))}</td></tr>`).join('')}</tbody></table></div>${list.length>pf.lim?`<p style="text-align:center;margin-top:12px"><button class="btn" data-act="more">더 보기 (${list.length-pf.lim}명 남음)</button></p>`:''}`:dupBox?'':'<p class="mut" style="padding:20px 0">조건에 맞는 사람이 없습니다.</p>'}
+  ${mg?`<p class="note">${mg}</p>`:''}<p class="note">소속 · 계급은 그 사람이 나온 가장 최근 명단의 값입니다(지금 근무지와 다를 수 있습니다). 같은 사람은 성명 + 생년월일로 잇습니다.${D.partial.length?` ${D.partial.map(r=>`${esc(r.level)} 제${r.no}회`).join(' · ')}는 접수 명단이 일부만 있어, 그 평가를 볼 수 있던 사람은 「접수 여부 알 수 없음」으로 따로 셉니다.`:''}</p></section>`;
 }
 function vPost(){const s=D.post;
   if(!s)return `<section class="card empty"><h3>보직자 근무 현황 자료가 아직 없습니다</h3><p>지휘 보직자 명단 엑셀을 넣으면, 보직자 가운데 자격 보유 · 교육 수료 인원과 소속별 현황을 보여 줍니다.<br>파일 이름에 「보직」 또는 「근무 현황」이 들어 있고, 첫 줄(머리글)에 <b>소속 · 성명</b>이 있어야 읽습니다. <b>부서 · 계급 · 보직(직위) · 생년월일 · 발령일</b> 칸은 있으면 함께 읽습니다.</p><button class="btn primary" data-act="pick">파일 고르기</button><p class="note" style="margin-top:14px">실제 양식을 받아 보고 칸 이름을 맞추겠습니다 — 지금은 위 머리글 기준입니다.</p></section>`;
-  const find=r=>{let c=D.people.filter(p=>p.name===r.name);if(r.birth)c=c.filter(p=>!p.birth||p.birth===r.birth);if(c.length>1){const o=c.filter(p=>p.org===r.org);if(o.length)c=o}return c.length===1?c[0]:null};
+  const find=r=>{let c=D.people.filter(p=>p.name===r.name);if(r.birth)c=c.filter(p=>!p.births||p.births.has(r.birth));if(c.length>1){const o=c.filter(p=>p.org===r.org);if(o.length)c=o}return c.length===1?c[0]:null};
   const rows=s.rows.map(r=>{const p=find(r);return {r,p,edu:!!(p&&p.edu.length),pass:!!(p&&p.pass.length)}});const n=rows.length,np=rows.filter(x=>x.pass).length,ne=rows.filter(x=>x.edu).length;
   const grp=(key)=>{const m=new Map();for(const x of rows){const k=x.r[key]||'(없음)';const o=m.get(k)||m.set(k,{k,n:0,p:0,e:0}).get(k);o.n++;if(x.pass)o.p++;else if(x.edu)o.e++}return [...m.values()].sort((a,b)=>b.n-a.n)};
   const bars=g=>CV.list(g.map(o=>({k:o.k,v:`<b>${o.p}</b><small>/ ${o.n}명</small><em>${pct(o.p,o.n)}</em>`,tip:`${o.k} · 자격 보유 ${o.p}명 · 교육만 수료 ${o.e}명 · 기록 없음 ${o.n-o.p-o.e}명`,s:[[o.p,'ud'],[o.e,'ug'],[o.n-o.p-o.e,'uf']]})),Math.max(1,...g.map(o=>o.n)));
@@ -431,18 +470,18 @@ async function fetchPublic(){try{const r=await fetch(DATA+'?t='+Date.now(),{cach
 async function loadFile(){let f=await fetchPublic();const mine=lsget(LSS);if(mine&&mine.file&&Date.now()-mine.at<20*60000&&(!f||(mine.file.modified||'')>(f.modified||'')))f=mine.file;return f}
 async function remoteFile(){const c=TSStore.repo();let r;try{r=await fetch(`https://api.github.com/repos/${c.owner}/${c.repo}/contents/taestep/${DATA}?ref=${encodeURIComponent(c.branch)}&t=${Date.now()}`,{headers:Object.assign({Accept:'application/vnd.github.raw+json'},c.token?{Authorization:'Bearer '+c.token}:{})})}catch{throw Object.assign(new Error('인터넷 연결을 확인해 주세요'),{code:'offline'})}
   if(r.status===404)return null;if(!r.ok)throw Object.assign(new Error(r.status===401?'GitHub 토큰이 만료되었거나 틀렸습니다':'GitHub 에서 최신 내용을 읽지 못했습니다'),{code:r.status===401?'notoken':'net'});return r.json()}
-async function applyFile(f){baseRev=f?(f.modified||''):'';if(!f||!f.secret){S={sets:[],plan:null,sys:null,imgs:[]};return}
-  const o=await TSAccess.decryptJson(f.secret);if(!o){lockedOut=true;return}S={sets:Array.isArray(o.sets)?o.sets:[],plan:o.plan||null,sys:o.sys||null,imgs:Array.isArray(o.imgs)?o.imgs:[]}}
+async function applyFile(f){baseRev=f?(f.modified||''):'';if(!f||!f.secret){S={sets:[],plan:null,sys:null,imgs:[],same:[]};return}
+  const o=await TSAccess.decryptJson(f.secret);if(!o){lockedOut=true;return}S={sets:Array.isArray(o.sets)?o.sets:[],plan:o.plan||null,sys:o.sys||null,imgs:Array.isArray(o.imgs)?o.imgs:[],same:Array.isArray(o.same)?o.same:[]}}
 async function ensureKey(){if(TSAccess.hasKey)return;await TSAccess.setLocked(TSAccess.locked());await new Promise(r=>TSAccess.showKey(r))}
 async function saveNow(){if(!dirty||lockedOut)return;const btn=$('#saveBtn');btn.disabled=true;setSave('저장 중…');
   try{if(!TSStore.repo().token)throw Object.assign(new Error('GitHub 연결이 필요합니다'),{code:'notoken'});
     const remote=await remoteFile();
     if(remote&&(remote.modified||'')!==baseRev&&!confirm('다른 기기에서 먼저 저장한 내용이 있습니다.\n지금 화면의 내용으로 덮어쓸까요?\n\n[취소]를 누르면 저장하지 않습니다(새로 고치면 그쪽 내용을 받습니다).')){setSave('저장하지 않았습니다',true);btn.disabled=false;return}
     await ensureKey();await ICTCSys.upload();setSave('저장 중…');
-    const file={app:'taestep-ictc',v:1,modified:new Date().toISOString(),n:S.sets.length,secret:await TSAccess.encryptJson({sets:S.sets,plan:S.plan,sys:S.sys,imgs:S.imgs})};
+    const file={app:'taestep-ictc',v:1,modified:new Date().toISOString(),n:S.sets.length,secret:await TSAccess.encryptJson({sets:S.sets,plan:S.plan,sys:S.sys,imgs:S.imgs,same:S.same||[]})};
     await TSStore.filePut(DATA,JSON.stringify(file)+'\n','ICTC BOARD 저장');
     baseRev=file.modified;const back=await remoteFile().catch(()=>null);if(!back||back.modified!==file.modified)throw new Error('올린 뒤 확인하지 못했습니다. 잠시 뒤 다시 저장해 주세요');
-    lsset(LSS,{at:Date.now(),file});baseRev=file.modified;dirty=false;banner('');render();setSave('저장됨 '+new Date().toTimeString().slice(0,5)+' · 다른 기기에는 2~5분 뒤 보입니다');saveBox();
+    lsset(LSS,{at:Date.now(),file});baseRev=file.modified;dirty=false;Draft.drop();banner('');render();setSave('저장됨 '+new Date().toTimeString().slice(0,5)+' · 다른 기기에는 2~5분 뒤 보입니다');saveBox();
   }catch(e){btn.disabled=false;const m=e&&e.message||'잠시 후 다시 해 주세요';setSave('저장 실패: '+m,true);saveBox(m,!!e&&(e.code==='notoken'||/토큰/.test(m)))}}
 /* 저장 결과는 가운데 창으로 알린다(머리줄의 작은 글자만으로는 실패를 놓친다) */
 /* 창이 언제 것인지, 무엇이 담겼는지 보이게 한다(예전 창을 새 저장으로 잘못 보는 일을 막음) */
@@ -452,7 +491,8 @@ function saveBox(why,tok){let d=$('#svBox');if(!d){d=document.createElement('dia
     :`<h2>저장했습니다</h2><p><b>${new Date().toTimeString().slice(0,5)} 저장</b> · ${savedWhat()}</p><p>GitHub 에 올라간 것까지 확인했습니다. 다른 기기에서는 2~5분 뒤 보입니다.</p><div class="row"><button class="btn primary" data-act="svclose">확인</button></div>`;
   if(!d.open)d.showModal()}
 
-document.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data-act],[data-go],[data-f],[data-del]');if(!t)return;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data-act],[data-go],[data-f],[data-del],[data-same]');if(!t)return;
+  if(t.dataset.same){const n=t.dataset.n,b=t.dataset.b.split(',');S.same=(S.same||[]).filter(x=>x.n!==n||!x.b.some(v=>b.includes(v)));S.same.push({n,b,v:+t.dataset.same});dirty=true;setSave('저장하지 않은 변경이 있습니다',true);render();return saveNow()}
   if(t.dataset.tab)return go(t.dataset.tab);
   if(t.dataset.go)return go('people',{f:t.dataset.go});
   if(t.dataset.f){pf.f=t.dataset.f;pf.lim=60;return render()}
@@ -460,9 +500,11 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data
   switch(t.dataset.act){
     case 'pick':$('#pick').click();break;
     case 'more':pf.lim+=100;render();break;
-    case 'clear':if(confirm('넣은 명단과 연간 일정을 모두 뺄까요?\n[저장]을 눌러야 저장된 내용에서도 빠집니다.')){S={sets:[],plan:null,sys:S.sys,imgs:S.imgs};dirty=true;setSave('저장하지 않은 변경이 있습니다',true);render()}break;
+    case 'clear':if(confirm('넣은 명단과 연간 일정을 모두 뺄까요?\n[저장]을 눌러야 저장된 내용에서도 빠집니다.')){S={sets:[],plan:null,sys:S.sys,imgs:S.imgs,same:[]};dirty=true;setSave('저장하지 않은 변경이 있습니다',true);render()}break;
     case 'copy':navigator.clipboard.writeText(summaryText()).then(()=>toast('현황을 복사했습니다(이름 없이 숫자만)'),()=>toast('복사하지 못했습니다'));break;
     case 'hide-banner':banner('');break;
+    case 'draftput':Draft.put(Draft.wait);banner('');break;
+    case 'draftdrop':if(confirm('저장하지 않은 내용을 버릴까요?\n저장된 내용으로 돌아갑니다.')){dirty=false;Draft.drop().then(()=>location.reload())}break;
     case 'settoken':{const v=($('#tkIn')||{}).value;if(v&&v.trim()){TSStore.setToken(v.trim());$('#svBox').close();saveNow()}else $('#tkIn').focus();break}
     case 'resave':$('#svBox').close();saveNow();break;
     case 'svclose':$('#svBox').close();break;
@@ -474,13 +516,15 @@ matchMedia('(max-width:900px)').addEventListener('change',()=>{if(D&&tab==='plan
 
 async function boot(){
   await TSAccess.ready;
-  TSAccess.modeSwitch($('#modeSw'),{say:t=>setSave(t),toGuest:()=>{if(dirty&&!confirm('저장하지 않은 변경이 있습니다. 게스트로 바꾸면 사라집니다.\n바꿀까요?'))return;dirty=false;TSAccess.lock();location.reload()}});
+  TSAccess.modeSwitch($('#modeSw'),{say:t=>setSave(t),toGuest:()=>{if(dirty&&!confirm('저장하지 않은 변경이 있습니다. 게스트로 바꾸면 사라집니다.\n바꿀까요?'))return;dirty=false;Draft.drop().then(()=>{TSAccess.lock();location.reload()})}});
   if(TSAccess.isGuest){document.querySelectorAll('header.top .tools > :not(#modeSw)').forEach(x=>x.hidden=true);
     $('#main').innerHTML='<section class="card empty ts-notice"><h3>관리자만 볼 수 있습니다</h3><p>ICTC BOARD 는 교육 · 평가 명단을 다루는 화면이라 관리자에게만 열립니다.</p><p><button class="btn primary" id="inBtn">관리자로 들어가기</button> <a class="btn" href="./">TAESTEP 메인으로</a></p></section>';
     $('#inBtn').onclick=()=>TSAccess.askLogin(()=>location.reload());return}
   const f=await loadFile();
   if(f===undefined){$('#main').innerHTML='<section class="card empty"><h3>내용을 불러오지 못했습니다</h3><p>인터넷 연결을 확인한 뒤 새로 고쳐 주세요.</p></section>';setSave('연결 실패',true);return}
   await applyFile(f);render();setSave(lockedOut?'열쇠가 맞지 않습니다':(S.sets.length||S.plan||S.sys||S.imgs.length?'관리자 · 자료를 넣은 뒤 [저장]':'자료를 넣어 주세요'),lockedOut);
+  if(!lockedOut)await Draft.open();
+  if(location.hash==='#same'&&D&&(D.dups.length||S.same.length))go('people',{f:'dup'});
   let dragN=0;const hasF=e=>e.dataTransfer&&[...e.dataTransfer.types].includes('Files');
   addEventListener('dragenter',e=>{if(!hasF(e)||lockedOut)return;e.preventDefault();dragN++;$('#drop').hidden=false});
   addEventListener('dragover',e=>{if(hasF(e)&&!lockedOut)e.preventDefault()});
