@@ -21,7 +21,7 @@ window.TSPre=(()=>{const m={},at=Date.now();['admin.json','decks/index.json','de
   <header class="jv-hd"><img src="icon.svg" alt=""><b>TAESTEP</b><i class="sp"></i><button type="button" class="jv-vo" id="jv-vo">목소리 켬</button><div id="gateSw" class="hm-mode gate-sw" hidden></div></header>
   <h1 class="jv-tt"><span>AI 미래형</span> 현장지휘 교육체계</h1>
   <div class="jv-ck" id="jv-ck" aria-hidden="true"></div>
-  <section class="jv-sy"><p id="jv-ln" aria-live="polite"></p><small id="jv-sb"></small><a id="gateResume" class="gate-resume" hidden></a><div class="jv-op" id="jv-op"></div></section>
+  <section class="jv-sy"><p id="jv-ln" aria-live="polite"></p><small id="jv-sb"></small><div class="jv-td" id="jv-td" hidden></div><a id="gateResume" class="gate-resume" hidden></a><div class="jv-op" id="jv-op"></div></section>
   <aside class="jv-hp" id="jv-hp" hidden><h2>최근에 고친 교안</h2></aside>
   <nav class="jv-dk" id="jv-dk" aria-label="메뉴"></nav>
   <form class="jv-cm" id="jv-cm" autocomplete="off"><button type="button" id="jv-mc" aria-label="말로 시키기" aria-pressed="false" title="말로 시키기 (V)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button><input id="jv-tx" type="text" enterkeyhint="send" aria-label="명령 적기" placeholder="최근 교안 뭐야"><button type="submit">보내기</button></form>
@@ -33,7 +33,7 @@ const f=()=>{const on=location.hash!=='#slides';g.hidden=!on;g.classList.remove(
 addEventListener('DOMContentLoaded',()=>{f();if(window.TSAccess||typeof TSAccess!=='undefined')TSAccess.modeSwitch(document.getElementById('gateSw'),{cls:'gate-sw'})})})();
 </script>
 <script>/* 메인 화면의 자비스는 메인 화면을 볼 때만 부른다 — 교안 목록(#slides)으로 바로 들어오면 목록이 회선과 계산을 먼저 쓴다 */
-(function(){let done=0;const go=()=>{if(done||location.hash==='#slides')return;done=1;['ts/jarvis-core.js','ts/jarvis.js'].forEach(u=>{const s=document.createElement('script');s.src=u;s.async=false;document.head.appendChild(s)})};
+(function(){let done=0;const go=()=>{if(done||location.hash==='#slides')return;done=1;['ts/jarvis-core.js','ts/jarvis-day.js','ts/jarvis.js'].forEach(u=>{const s=document.createElement('script');s.src=u;s.async=false;document.head.appendChild(s)})};
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',go);else go();addEventListener('hashchange',go);addEventListener('pageshow',go)})();
 </script><script src="ts/holo.js" defer></script>
 <header class="top hm-top">
