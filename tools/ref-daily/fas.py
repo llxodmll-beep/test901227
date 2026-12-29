@@ -171,6 +171,7 @@ class Fas(Deck):
                 els.append(T(p, 110, top, 1700, 60, lead, fs=28, color=MUT, weight=600, valign="middle", lh=1.3)); top += 70
             rows = math.ceil(len(items) / cols); gap = 16
             w = (1700 - gap * (cols - 1)) / cols; h = (bot - top - gap * (rows - 1)) / rows; last = 0
+            big = h > 200 and w > 380; bf = fs + 4 if big else fs; tf = tfs + 4 if big else tfs
             for k, (a, b, c) in enumerate(items):
                 cx = round(110 + (k % cols) * (w + gap)); cy = round(top + (k // cols) * (h + gap))
                 st = (k // cols + 1) if by == "row" else 1; last = max(last, st)
@@ -178,8 +179,8 @@ class Fas(Deck):
                 els.append(D.card(p, cx, cy, round(w), round(h), radius=12, **r(st, (k % cols) * .04)))
                 if c: els.append(S(p, cx, cy, sw, round(h), c, shape="rect", radius=0, stroke="#8894A8", sw=1, **f(st, .05)))
                 if b:
-                    els += [T(p, cx + sw + 18, cy + 8, round(w) - sw - 30, round(h * .42), a, fs=tfs, color=NAVY, weight=800, valign="middle", lh=1.15, **f(st, .08)),
-                            T(p, cx + sw + 18, cy + round(h * .44), round(w) - sw - 30, round(h * .52), b, fs=fs, color=MUT, weight=600, lh=1.3, **f(st, .1))]
+                    els += [T(p, cx + sw + 18, cy + 8, round(w) - sw - 30, round(h * .42), a, fs=tf, color=NAVY, weight=800, valign="middle", lh=1.15, **f(st, .08)),
+                            T(p, cx + sw + 18, cy + round(h * .44), round(w) - sw - 30, round(h * .52), b, fs=bf, color=MUT, weight=600, lh=1.3, **f(st, .1))]
                 else:
                     els.append(T(p, cx + sw + 18, cy, round(w) - sw - 30, round(h), a, fs=tfs, color=NAVY, weight=800, valign="middle", lh=1.2, **f(st, .08)))
             return D._fin(sid, n, p, els, band, ask, last + 1, notes, "1~%d 줄" % last)
