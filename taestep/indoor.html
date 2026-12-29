@@ -636,6 +636,11 @@ function sampleProject(){
 const stOf = p => (p.video === 'x' || p.ctrl === 'x') ? 'x' : (p.video === 'd' || p.ctrl === 'd') ? 'd' : (p.video === 'o' && p.ctrl === 'o') ? 'o' : '';
 const colOf = s => s === 'o' ? 'var(--ok)' : s === 'd' ? 'var(--warn)' : s === 'x' ? 'var(--bad)' : '#949494';
 const hexOf = s => s === 'o' ? '#22b573' : s === 'd' ? '#f2b01e' : s === 'x' ? '#e5484d' : '#949494';
+/* 「1층」과 「1층 원본」처럼 같은 자리로 맞춘 짝은 한 층으로 묶어 보여 준다(자료는 그대로 둔다 · 원본에 기록이 있거나 지금 보고 있으면 묶지 않음) */
+const sameFit = (a, b) => a.wm && a.wm === b.wm && a.scale && b.scale && ['x1', 'y1', 'x2', 'y2'].every(k => Math.abs(a.scale[k] - b.scale[k]) < 1e-6);
+const twinOf = f => { const t = P.floors.find(q => q !== f && q.name === f.name + ' 원본'); return t && t.img && sameFit(f, t) && !P.points.some(p => p.floor === t.id) && !(P.base && P.base.floor === t.id) ? t : null; };
+const seenFloors = () => { const h = new Set(P.floors.map(twinOf).filter(Boolean).map(t => t.id)); return P.floors.filter(f => !h.has(f.id)); };
+const planOpts = f => { const t = twinOf(f), L = [[f.imgName || (t ? '새 도면' : '평면도'), f.img]]; if (f.alt && f.alt.img) L.push([f.alt.name || '다른 도면', f.alt.img]); if (t) { L.push(['원본', t.img]); if (t.alt && t.alt.img) L.push([t.alt.name || '다른 도면', t.alt.img]); } return L; };
 const fIdx = id => P.floors.findIndex(f => f.id === id);
 function aspect(f){ return f._ar || 0.5; }
 function distOf(p){
@@ -696,7 +701,7 @@ function overlay(floorId, big){
 
 /* ---------------- 화면 그리기 ---------------- */
 function renderTabs(){
-  $('#floorTabs').innerHTML = P.floors.map(f => `<button data-id="${f.id}" aria-pressed="${f.id === ui.floor}">${esc(f.name)}</button>`).join('');
+  $('#floorTabs').innerHTML = seenFloors().map(f => `<button data-id="${f.id}" aria-pressed="${f.id === ui.floor}">${esc(f.name)}</button>`).join('');
 }
 function setPressed(seg, v){ seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); }
 function renderHint(){
@@ -718,9 +723,9 @@ function render2d(){
   const f = P.floors.find(q => q.id === ui.floor);
   const img = $('#planImg');
   /* 한 층에 도면 두 장(평면도 · 소방 설비): 같은 자리로 맞춰 둔 것이라 지점 위치는 그대로 두고 바탕만 바꾼다 */
-  const alt = f.alt && f.alt.img ? f.alt : null, sa = $('#segAlt'); sa.hidden = !alt;
-  if (alt) sa.innerHTML = [[0, f.imgName || '평면도'], [1, alt.name || '다른 도면']].map(([v, t]) => `<button data-v="${v}" aria-pressed="${!!v === !!ui.alt}">${esc(t)}</button>`).join('');
-  const src = alt && ui.alt ? alt.img : f.img || planBlank(f.name);
+  const L = planOpts(f), v0 = L[+ui.alt] ? +ui.alt : 0, sa = $('#segAlt'); sa.hidden = L.length < 2;
+  if (L.length > 1) sa.innerHTML = L.map(([t], v) => `<button data-v="${v}" aria-pressed="${v === v0}">${esc(t)}</button>`).join('');
+  const src = L[v0][1] || planBlank(f.name);
   if (img.getAttribute('src') !== src) {
     img.onload = () => { f._ar = img.naturalHeight / img.naturalWidth || .5; drawOv(); };
     img.src = src;
@@ -738,7 +743,7 @@ function drawOv(){
 }
 function render3d(){
   const st = $('#stack'), box = $('#v3d');
-  const F3 = P.floors.filter(f => !f.site), n = F3.length, W = Math.min(box.clientWidth * .56, box.clientHeight * 1.15, 860) * (n > 4 ? .78 : 1), many = n > 4, gap = Math.min(W * .3, box.clientHeight * .7 / Math.max(1, n - 1));
+  const F3 = seenFloors().filter(f => !f.site), n = F3.length, W = Math.min(box.clientWidth * .56, box.clientHeight * 1.15, 860) * (n > 4 ? .78 : 1), many = n > 4, gap = Math.min(W * .3, box.clientHeight * .7 / Math.max(1, n - 1));
   st.innerHTML = F3.map((f, i) => `<div class="plane${many && f.id !== ui.floor ? ' thin' : ''}" data-id="${f.id}" style="width:${W}px;left:${-W / 2}px;top:${-W * aspect(f) / 2}px;transform:translateZ(${(i - (n - 1) / 2) * gap}px)">
       <img src="${f.img || planBlank(f.name)}" alt="" style="opacity:${(.92 * (1 - (f.dim || 0))).toFixed(2)}"><svg viewBox="0 0 1000 ${1000 * aspect(f)}" preserveAspectRatio="none">${overlay(f.id, true)}</svg><span class="fl">${esc(f.name)}</span></div>`).join('');
   st.style.transform = `rotateX(${ui.rotX}deg) rotateZ(${ui.rotZ}deg)`;
@@ -752,7 +757,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-in]'
   if (k.startsWith('list:')) { selG = ''; renderList(); const n = document.querySelector(`[data-in="${k}"]`); if (n) n.focus(); } });
 document.querySelector('[data-in="how"]').setAttribute('aria-expanded', inOpen('how'));
 function renderCmp(){
-  const rows = P.floors.map(f => ({ f, a: reach(f.id, 'pre'), b: reach(f.id, 'post') }));
+  const rows = seenFloors().map(f => ({ f, a: reach(f.id, 'pre'), b: reach(f.id, 'post') }));
   const mx = Math.max(10, ...rows.map(r => Math.max(r.a || 0, r.b || 0)));
   $('#cmp').innerHTML = rows.map(r => {
     const plus = (r.a != null || r.b != null) ? ((r.b || 0) - (r.a || 0)) : null;
@@ -762,7 +767,7 @@ function renderCmp(){
       <div class="tr"><span class="t">전</span><div class="track"><div class="fillb" style="width:${(r.a || 0) / mx * 100}%;background:var(--pre)"></div></div><span class="v mono">${r.a == null ? '—' : r.a.toFixed(1) + ' m'}</span></div>
       <div class="tr"><span class="t">후</span><div class="track"><div class="fillb" style="width:${(r.b || 0) / mx * 100}%;background:var(--accent)"></div></div><span class="v mono">${r.b == null ? '—' : r.b.toFixed(1) + ' m'}</span></div></div>`;
   }).join('') + (P.base ? '' : '<p class="empty">이륙 지점(★)을 정하면 거리가 계산됩니다.</p>');
-  $('#cmpS').textContent = P.floors.length + '개 층';
+  $('#cmpS').textContent = seenFloors().length + '개 층';
 }
 function renderStats(){
   const f = P.floors.find(q => q.id === ui.floor); $('#flName').textContent = f ? f.name : '';
@@ -928,7 +933,7 @@ $('#pointCard').addEventListener('input', e => {
   document.querySelector('.bar').addEventListener('click', e => { const g = e.target.closest('.grp.shut'), t = e.target.closest('button'); if (!g || !t || t.classList.contains('fd') || document.documentElement.classList.contains('field')) return; e.stopPropagation(); flip(g.querySelector('.fd')); }, true);
   addEventListener('resize', paint); paint(); }
 $('#floorTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ui.floor = b.dataset.id; ui.sel = null; renderAll(); });
-$('#segAlt').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ui.alt = b.dataset.v === '1'; render2d(); });
+$('#segAlt').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ui.alt = +b.dataset.v; render2d(); });
 $('#segView').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ui.view = b.dataset.v; renderAll(); });
 $('#segShow').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ui.show = b.dataset.v; renderAll(); });
 $('#segMode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ui.mode = b.dataset.v; if (ui.view !== '2d' && ui.mode !== 'off') ui.view = '2d'; renderAll(); });
@@ -981,10 +986,10 @@ function putPlans(o){
   old.forEach(f => { if (!next.some(n => n.id === f.id) && (f.img || mine(f))) next.push(f); });
   P.floors = next; if (o.floorH && !P.floorH) P.floorH = o.floorH;
   tool.undo = null; ui.floor = firstFloor(); ui.sel = null; ui.alt = false; ui.mode = 'off'; ui.view = '2d'; save(); renderAll();
-  toast(`도면 ${o.floors.length - kept.length}개 층을 넣었습니다` + (kept.length ? ` · 측정 기록이 있는 층(${kept.join(', ')})은 그대로 두었습니다` : ''));
+  toast(`도면 ${o.floors.length - kept.length}장을 넣었습니다` + (kept.length ? ` · 측정 기록이 있는 층(${kept.join(', ')})은 그대로 두었습니다` : ''));
 }
 /* 두 장을 맞춰 둔 층은 한 장만 자르거나 돌리면 어긋나므로 막는다 */
-function altLock(){ const f = curF(); if (!f || !f.alt) return false; toast('두 도면을 같은 자리로 맞춰 둔 층이라 자르기 · 펴기 · 돌리기를 하지 않습니다'); return true; }
+function altLock(){ const f = curF(); if (!f || planOpts(f).length < 2) return false; toast('두 도면을 같은 자리로 맞춰 둔 층이라 자르기 · 펴기 · 돌리기를 하지 않습니다'); return true; }
 
 /* ---------------- 도면 맞추기: 축척 · 자르기 · 돌리기 · 흐리게 · 되돌리기 ---------------- */
 function curF(){ return P.floors.find(q => q.id === ui.floor); }
