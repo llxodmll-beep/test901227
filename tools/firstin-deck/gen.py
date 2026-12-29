@@ -2696,6 +2696,7 @@ center_marks(deck['slides'])
 for _s in deck['slides']:      # 새 장 셋은 만든 순서 = 읽는 순서(휴대폰 세로 읽기 · 결론 띠는 맨 끝)
     if _s['id'] in ('goals', 'practice', 'quiz'):
         for _i, _e in enumerate(_s['els']): _e['rk'] = _i + 1
+import fine as FINE; FINE.polish(deck['slides'])      # 마감 다듬기는 fine.py 한 곳에서(2026-12-29)
 import notes as NOTES; NOTES.apply(deck['slides'])      # 노트 · 시간은 notes.py 한 곳에서(2026-12-28)
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 tot = 0
