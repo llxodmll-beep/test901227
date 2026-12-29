@@ -167,7 +167,7 @@ const ISync = (() => {
     try { if (!window.qrcode) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'ts/vendor/qrcode/qrcode.js'; s.onload = ok; s.onerror = () => no(fail('인터넷 연결을 확인해 주세요')); document.head.append(s); });
       const link = location.href.replace(/[?#].*$/, '') + '#link=' + url64(await TSAccess.encryptBytes(enc.encode(Math.ceil((Date.now() + 6e5) / 1000).toString(36) + ' ' + TSStore.repo().token)));
       const q = qrcode(0, 'L'); q.addData(link); q.make(); $('#qrBox').innerHTML = q.createSvgTag({ cellSize: 4, margin: 16, scalable: true });
-      $('#bLinkCp').onclick = async () => { try { await navigator.clipboard.writeText(link); toast('링크를 복사했습니다 · 내 폰이나 탭에서 여세요'); } catch (e) { prompt('아래 주소를 복사하세요', link); } }; $('#bLinkNo').onclick = () => d.close(); d.onclose = () => { $('#qrBox').innerHTML = ''; }; d.showModal(); $('#bLinkNo').focus();
+      $('#bLinkCp').onclick = async () => { try { await navigator.clipboard.writeText(link); toast('링크를 복사했습니다 · 내 폰이나 탭에서 여세요'); } catch (e) { TSAsk.text('아래 주소를 복사하세요', { val: link, ok: '닫기' }); } }; $('#bLinkNo').onclick = () => d.close(); d.onclose = () => { $('#qrBox').innerHTML = ''; }; d.showModal(); $('#bLinkNo').focus();
     } catch (e) { toast(e.message || 'QR 을 만들지 못했습니다'); } }
   async function linkIn() {
     const m = /^#link=([\w-]+)$/.exec(location.hash); if (!m || !TSAccess.hasKey) return; history.replaceState(null, '', location.pathname + location.search);

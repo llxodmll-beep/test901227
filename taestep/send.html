@@ -116,7 +116,7 @@ main{max-width:980px;margin:0 auto;padding:22px max(18px,env(safe-area-inset-rig
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
 <script src="ts/menu.js" data-cur="send"></script><script src="ts/holo.js" defer></script>
-<script src="ts/send-preview.js"></script>
+<script src="ts/send-preview.js"></script><script src="ts/ask.js"></script>
 </head>
 <body>
 <header class="top">
@@ -239,9 +239,9 @@ async function markGot(id){gotSet.add(id);lsset('taestep:sendGot',[...gotSet].sl
   try{await mutate(items=>items.map(x=>x.id!==id?x:Object.assign({},x,{got:(x.got||[]).filter(g=>g.id!==DEV.id).concat({id:DEV.id,name:DEV.name,at:new Date().toISOString()})})))}catch(e){}paint()}
 async function receiveAll(){for(const it of BOX.items.filter(x=>x.from!==DEV.id&&x.text==null&&!isGot(x)))await receive(it.id)}
 async function removeDone(){const done=BOX.items.filter(x=>x.from!==DEV.id&&isGot(x));if(!done.length)return;
-  if(!confirm(`이 기기에서 받은 ${done.length}개를 전송함에서 지울까요?\n다른 기기에서도 사라집니다.`))return;
+  if(!await TSAsk.ok(`받은 ${done.length}개를 전송함에서 지울까요?\n이 기기에서 이미 받은 것입니다. 다른 기기의 전송함에서도 사라집니다.`,{ok:'지우기',danger:true}))return;
   const ids=new Set(done.map(x=>x.id));try{await mutate(items=>items.filter(x=>!ids.has(x.id)));toast('지웠습니다')}catch(e){toast(e.message||String(e))}paint()}
-async function cancel(id){const it=BOX.items.find(x=>x.id===id);if(!it||!confirm(`「${it.text!=null?'글':it.name}」을(를) 전송함에서 지울까요?\n모든 기기에서 사라집니다.`))return;try{await mutate(items=>items.filter(x=>x.id!==id));toast('지웠습니다')}catch(e){toast(e.message||String(e))}paint()}
+async function cancel(id){const it=BOX.items.find(x=>x.id===id);if(!it||!await TSAsk.ok(`전송함에서 지울까요?\n${it.text!=null?'보낸 글':'「'+it.name+'」'}\n모든 기기의 전송함에서 사라집니다.`,{ok:'지우기',danger:true}))return;try{await mutate(items=>items.filter(x=>x.id!==id));toast('지웠습니다')}catch(e){toast(e.message||String(e))}paint()}
 
 /* ---------- 화면 ---------- */
 let seen=new Set(lsget('taestep:sendSeen')||[]),state='',stateErr=false;
@@ -375,7 +375,7 @@ async function takeShared(){try{const db=await shareDb();const all=await new Pro
   if(!await TSAccess.gate('전송함을 쓸'))return;
   if(!TSAccess.hasKey){$('#main').innerHTML=`<section class="card lockbox ts-notice"><h2>열쇠가 필요합니다</h2><p class="muted">${TSAccess.isSet?'이 기기에 암호화 열쇠가 없습니다. 관리자 비밀번호를 다시 넣으면 열쇠가 생깁니다.':'먼저 TAESTEP 첫 화면에서 관리자 비밀번호를 정해 주세요 — 파일은 그 열쇠로 암호화합니다.'}</p>${TSAccess.isSet?'<button class="btn pri" id="reKey" type="button">관리자 비밀번호 넣기</button>':'<a class="btn pri" href="./">첫 화면으로 가기</a>'}</section>`;const k=$('#reKey');if(k)k.onclick=()=>TSAccess.askLogin(()=>location.reload());return}
   $('#devBtn').hidden=false;$('#devName').textContent=DEV.name;
-  $('#devBtn').onclick=()=>{const v=prompt('이 기기의 이름 (다른 기기에서 「○○에서 보냄」으로 보입니다)',DEV.name);if(v&&v.trim()){DEV.name=v.trim().slice(0,20);lsset('taestep:sendDev',DEV);$('#devName').textContent=DEV.name}};
+  $('#devBtn').onclick=async()=>{const v=await TSAsk.text('이 기기의 이름\n다른 기기에서 「○○에서 보냄」으로 보입니다.',{val:DEV.name,len:20,ok:'저장'});if(v&&v.trim()){DEV.name=v.trim().slice(0,20);lsset('taestep:sendDev',DEV);$('#devName').textContent=DEV.name}};
   shell();await refresh(true);await takeShared();
 })();
 </script>
