@@ -225,7 +225,7 @@ KEY = dict(
     enroute=[(0, '정보수집', ['신고 내용', '구조대상자 여부', '건물 정보']), (1, '중요정보 전파', ['3층 화재', '4층 구조대상자', '좁은 진입로'])],
     declare=[(0, '도착 보고 + 선언', ['현장 도착', '지휘권 선언', '지휘관 신원', '지휘소 위치'])],
     sizeup=[(0, '상황평가', ['3층 화염 · 연기', '4층 구조대상자', '연소 확대 우려']), (1, '방면 지정', ['A방면 = 주출입구', '시계 방향 B · C · D']), (2, '지휘형태', ['고정지휘', '지휘 위치'])],
-    strategy=[(0, '전략 결정', ['공격전략', '진입 위치', '진입 인원']), (None, '올바른 진입', ['문 옆 · 낮은 자세', '위쪽 연기에 방수', '가라앉으면 진입']), (None, '백드래프트', ['산소가 모자란 방', '공기가 빨려 든다', '폭발 · 대원 부상']), (1, '전략 전환', ['방어 전환', '대원 철수', '상황 전파'])],
+    strategy=[(0, '전략 결정', ['공격전략', '진입 위치', '진입 인원']), (None, '올바른 진입', ['문 옆 · 낮은 자세', '위쪽 연기에 방수', '가라앉으면 진입']), (None, '백드래프트', ['산소가 모자란 방', '공기가 빨려 든다', '폭발 · 대원 부상']), (None, '동료 구조', ['긴급탈출 3회', 'RIT 투입', '엄호 방수']), (1, '전략 전환', ['방어 전환', '대원 철수', '상황 전파'])],
     priority=[(0, '① 대원안전', ['2인 1조', '안전장비 확인', '진입 인원']), (0, '② 인명구조', ['구조 최우선', '4층 검색']), (0, '③ 재산보호 → 안정화', ['화점 진압', '잔화 정리'])],
     deploy=[(0, '우선대응구역', ['발화층 3층', '직상층 4층']), (1, '배치 3단계', ['위험구역', '직전대기', '자원대기소']), (2, '대기 1단계', ['출동대 명칭', '도착 위치', '임무 대기']),
             (3, '차량 임무', ['1선 펌프', '중요탱크']), (4, '급수체계', ['소화전 점령', '소화전 → 중요탱크', '중요탱크 → 1선 펌프']), (4, '물을 쓰는 곳', ['1선 펌프 → 관창', '2인 1조로 관창 잡기', '문 앞에서 진입 대기'])],
@@ -237,10 +237,10 @@ KEY = dict(
     handover=[(0, '이양 준비', ['지휘팀장 도착', '대면']), (0, '브리핑 네 가지', ['구조대상자', '화재상황', '대응활동 · 소방력', '위험요소']), (0, '모두에게 알림', ['지휘권 인수', '전 대원 전파'])],
     qa=[(0, '답하는 순서(강사 의견)', ['결론 먼저', '판단 근거', '절차 용어'])])
 # 클릭마다 판 가운데에 뜨는 그림(2026-12-28 — 21쪽에만 그림이 있고 나머지 장면 쪽은 가운데가 비어 있던 것을 통일). 해설 쪽 큰 그림(s-dx-…)을 함께 쓴다
-KPIC = {'enroute': ['say-iba', 'fire-ia'], 'declare': ['say-iba'], 'sizeup': ['size-jba', 'sideA-ia', 'do-iba'], 'strategy': ['act-ia', 'enter-b', 'bdraft-b', 'def-ia'], 'priority': ['crew-ha', 'resc-ia', 'act-ia'],
+KPIC = {'enroute': ['say-iba', 'fire-ia'], 'declare': ['say-iba'], 'sizeup': ['size-jba', 'sideA-ia', 'do-iba'], 'strategy': ['act-ia', 'enter-b', 'bdraft-b', 'rescue-b', 'def-ia'], 'priority': ['crew-ha', 'resc-ia', 'act-ia'],
         'deploy': ['cut-ia', 'door-ib', 'near-ia', 'pump-iba', 'hyd-ga', 'pcrew-jba'], 'assign': ['do-wa', 'adj-wa'], 'request': ['amb-jba', 'ctl-la'], 'risk': ['two-jba', 'fall-ja', 'ev-ia', '', 'do-iba'],
         'risk-a': ['ev-ia', 'do-iba'], 'risk-b': ['', '', 'vic-ia', 'do-iba'], 'safety': ['vic-jba', 'rit-kba', 'all-ha'], 'radio': ['sayh-ha', 'dead-wn', 'urgent-wa'], 'handover': ['pass-wn', 'mon-iba', 'all-ha'], 'qa': ['']}
-CLICKS = dict(enroute=2, declare=1, sizeup=3, strategy=4, priority=3, deploy=6, assign=2, request=2, risk=5, safety=3, radio=3, handover=3, qa=1)
+CLICKS = dict(enroute=2, declare=1, sizeup=3, strategy=5, priority=3, deploy=6, assign=2, request=2, risk=5, safety=3, radio=3, handover=3, qa=1)
 for i in IND:
     i['keys'] = KEY[i['shot']]
     assert len(i['keys']) == CLICKS[i['shot']], i['name']
@@ -899,8 +899,8 @@ def _plates_move(shot, n):
         return e
     if shot == 'strategy':
         # 클릭 1: 진입조 2명이 차에서 출입구로 걸어간다 → 호스를 편 그림 → 건물 안(단면)으로 들어가 계단으로 3층까지 올라가 물을 뿌린다.
-        # 클릭 2 · 3: 만약의 장면 — 올바른 진입 → 확인 없이 열어 백드래프트(2026-12-29 사용자 요청 「그 사이에 넣고 끝나면 다시 방어전략으로」, 부록 2의 영상을 함께 쓴다)
-        # 클릭 4: 불이 커지고(전환 신호), 진입조가 계단으로 물러난다(방어 전환 = 대원 철수 먼저).
+        # 클릭 2 ~ 4: 만약의 장면 — 올바른 진입 → 확인 없이 열어 백드래프트 → RIT 구조(2026-12-29 사용자 요청 「그 사이에 넣고 끝나면 다시 방어전략으로」, 부록 2의 영상을 함께 쓴다)
+        # 클릭 5: 불이 커지고(전환 신호), 진입조가 계단으로 물러난다(방어 전환 = 대원 철수 먼저).
         w1 = walker('en', (1385, 775), (1650, 915), step=1, delay=.1, sc=.9); w2 = walker('en', (1440, 790), (1715, 925), step=1, delay=.5, sc=.9)
         t = max(w1['dur'] + .1, w2['dur'] + .5)
         ent = splate('entry', 1); ent['delay'] = round(t, 2)
@@ -912,13 +912,13 @@ def _plates_move(shot, n):
         tj = round(max(t + 2.8 + f1['dur'], t + 3.8 + f2['dur']) + .1, 2)
         cz2 = splate('cutz2', 1); cz2.update(delay=tj, dur=.4)          # 걸어온 두 사람이 자리를 잡으면 방수 자세로 바뀐다
         back = lambda a: [zz(a[0], a[1] - ZFH)] + zfeet([UP[1]])
-        b1 = walker('en', zfeet([UP[0]])[0], back(A1), step=4, delay=1.8, flip=True, **kw)
-        b2 = walker('en', zz(1513, 537 - ZFH), back(A2), step=4, delay=1.2, flip=True, **kw)
+        b1 = walker('en', zfeet([UP[0]])[0], back(A1), step=5, delay=1.8, flip=True, **kw)
+        b2 = walker('en', zz(1513, 537 - ZFH), back(A2), step=5, delay=1.2, flip=True, **kw)
         return ([splate('cmd')] + ptag(*CMD, '현장지휘관', exit=1) + [w1, w2, ent, chief(CM[0], CM[1], step=1, delay=round(t, 2)), cz]
                 + [f1, f2, cz2, zteam(step=1, delay=tj, exit=2), zjet(step=1, delay=round(tj + .6, 2), exit=2)]
                 + ztag(1400, 372, '공격전략 — 3층 진입', OR, step=1, delay=round(t + 2.4, 2), exit=2) + ztag(1132, 452, '발화점 — 거실 전기히터', RED_, side='l', step=1, delay=round(t + 3.4, 2), exit=2)
-                + whatif() + [splate('cutz2', 4)] + zfire(step=4) + [b1, b2]
-                + ztag(1462, 380, '전환 신호 — 화세 확대', RED_, step=4, delay=.4) + ztag(1500, 510, '대원 철수 먼저', TEAL, side='r', step=4, delay=1.6))
+                + whatif() + [splate('cutz2', 5)] + zfire(step=5) + [b1, b2]
+                + ztag(1462, 380, '전환 신호 — 화세 확대', RED_, step=5, delay=.4) + ztag(1500, 510, '대원 철수 먼저', TEAL, side='r', step=5, delay=1.6))
     if shot == 'priority':
         # 클릭 1: 출입구(대원안전). 클릭 2: 건물로 당겨 들어가며 정면 벽이 걷힌다(단면) — 구조대원 2명이 계단으로 4층까지 올라가 구조대상자에게 간다.
         # 클릭 3: 진압대원 2명이 3층 불 난 방으로 들어가 불에 방수한다.
@@ -1981,19 +1981,20 @@ els.append(T(PXL + 36, 822, PWD - 64, 210, '<b style="color:#FFB98A">보는 법<
 SL.append(slide('scenario', els, '[시간] 2분 · 클릭 없음\n"오늘 따라갈 현장입니다. 운영매뉴얼의 가상환경 예시 다섯 가지 가운데 빌라를 골랐습니다."\n4층 빌라의 3층에서 불이 났고 구조대상자는 2명이다 — 4층 창가 1명(도착 때 보임), 옥상 1명(도착 때는 안 보이고 위험성 평가 장면에서 드론으로 찾는다 — 2026-12-25 사용자 결정으로 시나리오에 넣음). 선착대는 펌프차 · 물탱크차 · 구급차(2026-12-27 사용자 결정 — 구급차를 후착대에서 선착대로 옮김). 임시의료소는 아직 없다(도착 뒤 장면부터 나온다).\n선착대장 = 규칙 원문: 「긴급구조대응활동 및 현장지휘에 관한 규칙」 제2조제4호다목은 "통제단장의 사전명령에 따라 현장지휘를 하는 소방관서 선착대의 장"을 현장지휘관의 하나로 정하고, 제9조제4항제5호는 선착대를 "재난현장에 가장 먼저 도착한 긴급구조관련기관의 출동대"로 정한다(2026. 7. 1. 시행본, 국가법령정보센터 2026-12-28 확인). 소방청훈령 「현장지휘관 자격인증제 운영규정」 제2조제1호도 이 정의를 따른다. 오늘 시나리오에서 나는 가장 먼저 도착한 펌프차에 탄 장이다.\n[주의] 차량 · 인원 편성은 모두 설명을 위한 가상 예시다. 실제 평가의 가상환경은 추첨으로 정해지며 이 장면과 다르다. 장면은 축척이 아니다.\n[출처] 가상환경 예시(빌라) — 현장지휘관 자격인증 운영매뉴얼(개정안). 차량 색 · 대원 복장 — 「소방 그림 — 차량 · 복장 · 헬멧 네 방향 도감」 교안.', '2분', SEC3, bg={'fill': '#D0D0E2', 'off': True}))
 
 def whatif():
-    """28쪽 클릭 2 · 3(2026-12-29 사용자 요청): 공격전략과 방어전략 사이의 「만약」 — 올바른 진입(약 11초) → 백드래프트(약 9초). 영상은 부록 2와 같은 것(cut/r87_door6.py — 2026-12-30 사용자가 준 구도로 새로 만듦)"""
-    e = [S(0, 0, 1920, 1080, '#3A3753', shape='rect', radius=0, anim='fade', dur=.5, step=2, exit=4)]
-    for k, n, long in ((2, 2, 10.8), (3, 3, 8.6)):
+    """28쪽 클릭 2 ~ 4(2026-12-29 사용자 요청, 클릭 4 RIT 구조는 2026-12-30 사용자 지적 「RIT 진입해서 구조하는 파트는 빠져있네」): 공격전략과 방어전략 사이의 「만약」 — 올바른 진입(약 11초) → 백드래프트(약 9초). 영상은 부록 2와 같은 것(cut/r87_door6.py — 2026-12-30 사용자가 준 구도로 새로 만듦)"""
+    e = [S(0, 0, 1920, 1080, '#3A3753', shape='rect', radius=0, anim='fade', dur=.5, step=2, exit=5)]
+    for k, n, long in ((2, 2, 10.8), (3, 3, 8.6), (4, 4, 9.2)):
         for a, x in (('c', dict(loop=False, dur=.6)), ('l', dict(dur=.35, delay=long))): e.append(img('v-door6-%s%d.webp' % (a, n), 0, 0, 1456, 1080, vsrc='media/firstin-v-door6-%s%d.mp4' % (a, n), anim='fade', step=k, exit=k + 1, **x))
     for k, c, t, L in ((2, TEAL, '만약 — 닫힌 방의 문을 연다면?', [(1.1, '① 조금만 연다'), (1.9, '② 위쪽 뜨거운 연기에 쏜다'), (3.2, '③ 닫고 다시 본다'), (7.4, '④ 가라앉으면 낮게 들어간다')]),
-                       (3, RED_, '만약 — 확인 없이 활짝 열면?', [(1.9, '① 찬 공기가 바닥으로 빨려 든다'), (3.6, '② 뜨거운 가스와 섞인다'), (4.5, '③ 안쪽 불씨에 불이 붙는다'), (5.7, '④ 문 밖으로 터진다')])):
+                       (3, RED_, '만약 — 확인 없이 활짝 열면?', [(1.9, '① 찬 공기가 바닥으로 빨려 든다'), (3.6, '② 뜨거운 가스와 섞인다'), (4.5, '③ 안쪽 불씨에 불이 붙는다'), (5.7, '④ 문 밖으로 터진다')]),
+                       (4, OR, '만약 — 대원이 쓰러지면?', [(.3, '① "긴급탈출" 3회'), (1.1, '② 다른 교신은 멈춘다'), (1.9, '③ RIT 투입'), (6.6, '④ 끌어내 구급대에 넘긴다')])):
         x = dict(step=k, exit=k + 1); w = round(uw(t) * 36 * .9 + 60)
         e += [S(24, 936, w, 72, 'rgba(8,13,28,.94)', shape='round', radius=8, anim='wipe', dur=.5, delay=.3, **x), S(24, 936, 8, 72, c, shape='rect', radius=0, anim='fade', delay=.3, **x), T(46, 946, w - 30, 54, t, 36, '#FFFFFF', 800, lh=1.45, ls=-0.03, anim='mask', dur=.5, delay=.45, **x)]
         for j, (d, s) in enumerate(L):
             w = round(uw(s) * 30 * .9 + 56); y = 24 + j * 60
             e += [S(1432 - w, y, w, 52, 'rgba(8,13,28,.94)', shape='round', radius=6, anim='wipe', dur=.4, delay=d, **x), S(1432 - w, y, 8, 52, c, shape='rect', radius=0, anim='fade', delay=d, **x), T(1432 - w + 12, y + 5, w - 16, 42, s, 30, '#FFFFFF', 800, 'center', lh=1.4, ls=-0.02, anim='mask', dur=.5, delay=round(d + .12, 2), **x)]
             if k == 3 and j == 2: e[-3].update(sfx='boom', sfxVol=.75, sfxDur=4.4)      # 폭발음: 1.1초 뒤(영상 5.6초)에 터진다
-    for k, t in ((2, '가정: 창이 닫힌 방 · 문 여는 방법은 한 예'), (3, '가정: 창이 닫혀 산소가 모자란 방')): e.append(S(600, 1026, 560, 40, 'rgba(11,17,33,.66)', t, 24, '#FFC9A6', radius=6, weight=600, step=k, exit=k + 1, anim='fade', delay=.4))
+    for k, t in ((2, '가정: 창이 닫힌 방 · 문 여는 방법은 한 예'), (3, '가정: 창이 닫혀 산소가 모자란 방'), (4, '가정: 백드래프트로 대원이 쓰러진 뒤')): e.append(S(600, 1026, 560, 40, 'rgba(11,17,33,.66)', t, 24, '#FFC9A6', radius=6, weight=600, step=k, exit=k + 1, anim='fade', delay=.4))
     return e
 
 
