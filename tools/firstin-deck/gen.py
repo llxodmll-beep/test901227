@@ -237,7 +237,7 @@ KEY = dict(
     handover=[(0, '이양 준비', ['지휘팀장 도착', '대면']), (0, '브리핑 네 가지', ['구조대상자', '화재상황', '대응활동 · 소방력', '위험요소']), (0, '모두에게 알림', ['지휘권 인수', '전 대원 전파'])],
     qa=[(0, '답하는 순서(강사 의견)', ['결론 먼저', '판단 근거', '절차 용어'])])
 # 클릭마다 판 가운데에 뜨는 그림(2026-12-28 — 21쪽에만 그림이 있고 나머지 장면 쪽은 가운데가 비어 있던 것을 통일). 해설 쪽 큰 그림(s-dx-…)을 함께 쓴다
-KPIC = {'enroute': ['say-iba', 'fire-ia'], 'declare': ['say-iba'], 'sizeup': ['size-jba', 'sideA-ia', 'do-iba'], 'strategy': ['act-ia', 'enter-a', 'bdraft-a', 'def-ia'], 'priority': ['crew-ha', 'resc-ia', 'act-ia'],
+KPIC = {'enroute': ['say-iba', 'fire-ia'], 'declare': ['say-iba'], 'sizeup': ['size-jba', 'sideA-ia', 'do-iba'], 'strategy': ['act-ia', 'enter-b', 'bdraft-b', 'def-ia'], 'priority': ['crew-ha', 'resc-ia', 'act-ia'],
         'deploy': ['cut-ia', 'door-ib', 'near-ia', 'pump-iba', 'hyd-ga', 'pcrew-jba'], 'assign': ['do-wa', 'adj-wa'], 'request': ['amb-jba', 'ctl-la'], 'risk': ['two-jba', 'fall-ja', 'ev-ia', '', 'do-iba'],
         'risk-a': ['ev-ia', 'do-iba'], 'risk-b': ['', '', 'vic-ia', 'do-iba'], 'safety': ['vic-jba', 'rit-kba', 'all-ha'], 'radio': ['sayh-ha', 'dead-wn', 'urgent-wa'], 'handover': ['pass-wn', 'mon-iba', 'all-ha'], 'qa': ['']}
 CLICKS = dict(enroute=2, declare=1, sizeup=3, strategy=4, priority=3, deploy=6, assign=2, request=2, risk=5, safety=3, radio=3, handover=3, qa=1)
@@ -299,7 +299,7 @@ def panel(i):
         pic = (KPIC.get(i['shot']) or [''] * 9)[k:k + 1]
         if ph >= 120 and pic and pic[0]:
             q = dict(kw, exit=3) if i['shot'] == 'enroute' and k == 1 else kw
-            late_ = 6.3 if pic[0] == 'bdraft-a' else 0      # 백드래프트는 터진 뒤에 결과를 보인다
+            late_ = 6.3 if pic[0] == 'bdraft-b' else 0      # 백드래프트는 터진 뒤에 결과를 보인다
             out += [dict(img('s-dx-%s.webp' % pic[0], L, py + (ky - y - 26 - ph) / 2, tw, ph, fit='cover', anim='zoom', dur=.55, delay=.1 + late_, rd=0, **q), radius=10), S(L, py + (ky - y - 26 - ph) / 2, tw, ph, 'rgba(0,0,0,0)', shape='round', radius=10, stroke='rgba(255,255,255,.24)', sw=2, anim='fade', delay=.35 + late_, rd=0, **q)]
         out.append(T(L, ky, tw, 36, '핵심 단어　<span style="color:#FFFFFF">%s</span>' % lab, 27, '#FF9A4D', 800, ls=-0.03, anim='fade', **kw))
         for j, w in enumerate(ws):
@@ -1981,10 +1981,10 @@ els.append(T(PXL + 36, 822, PWD - 64, 210, '<b style="color:#FFB98A">보는 법<
 SL.append(slide('scenario', els, '[시간] 2분 · 클릭 없음\n"오늘 따라갈 현장입니다. 운영매뉴얼의 가상환경 예시 다섯 가지 가운데 빌라를 골랐습니다."\n4층 빌라의 3층에서 불이 났고 구조대상자는 2명이다 — 4층 창가 1명(도착 때 보임), 옥상 1명(도착 때는 안 보이고 위험성 평가 장면에서 드론으로 찾는다 — 2026-12-25 사용자 결정으로 시나리오에 넣음). 선착대는 펌프차 · 물탱크차 · 구급차(2026-12-27 사용자 결정 — 구급차를 후착대에서 선착대로 옮김). 임시의료소는 아직 없다(도착 뒤 장면부터 나온다).\n선착대장 = 규칙 원문: 「긴급구조대응활동 및 현장지휘에 관한 규칙」 제2조제4호다목은 "통제단장의 사전명령에 따라 현장지휘를 하는 소방관서 선착대의 장"을 현장지휘관의 하나로 정하고, 제9조제4항제5호는 선착대를 "재난현장에 가장 먼저 도착한 긴급구조관련기관의 출동대"로 정한다(2026. 7. 1. 시행본, 국가법령정보센터 2026-12-28 확인). 소방청훈령 「현장지휘관 자격인증제 운영규정」 제2조제1호도 이 정의를 따른다. 오늘 시나리오에서 나는 가장 먼저 도착한 펌프차에 탄 장이다.\n[주의] 차량 · 인원 편성은 모두 설명을 위한 가상 예시다. 실제 평가의 가상환경은 추첨으로 정해지며 이 장면과 다르다. 장면은 축척이 아니다.\n[출처] 가상환경 예시(빌라) — 현장지휘관 자격인증 운영매뉴얼(개정안). 차량 색 · 대원 복장 — 「소방 그림 — 차량 · 복장 · 헬멧 네 방향 도감」 교안.', '2분', SEC3, bg={'fill': '#D0D0E2', 'off': True}))
 
 def whatif():
-    """28쪽 클릭 2 · 3(2026-12-29 사용자 요청): 공격전략과 방어전략 사이의 「만약」 — 올바른 진입(약 11초) → 백드래프트(약 9초). 영상은 부록 2와 같은 것(town/door3d.py)"""
+    """28쪽 클릭 2 · 3(2026-12-29 사용자 요청): 공격전략과 방어전략 사이의 「만약」 — 올바른 진입(약 11초) → 백드래프트(약 9초). 영상은 부록 2와 같은 것(cut/r87_door6.py — 2026-12-30 사용자가 준 구도로 새로 만듦)"""
     e = [S(0, 0, 1920, 1080, '#3A3753', shape='rect', radius=0, anim='fade', dur=.5, step=2, exit=4)]
     for k, n, long in ((2, 2, 10.8), (3, 3, 8.6)):
-        for a, x in (('c', dict(loop=False, dur=.6)), ('l', dict(dur=.35, delay=long))): e.append(img('v-door5-%s%d.jpg' % (a, n), 0, 0, 1456, 1080, vsrc='media/firstin-v-door5-%s%d.mp4' % (a, n), anim='fade', step=k, exit=k + 1, **x))
+        for a, x in (('c', dict(loop=False, dur=.6)), ('l', dict(dur=.35, delay=long))): e.append(img('v-door6-%s%d.webp' % (a, n), 0, 0, 1456, 1080, vsrc='media/firstin-v-door6-%s%d.mp4' % (a, n), anim='fade', step=k, exit=k + 1, **x))
     for k, c, t, L in ((2, TEAL, '만약 — 닫힌 방의 문을 연다면?', [(1.1, '① 조금만 연다'), (1.9, '② 위쪽 뜨거운 연기에 쏜다'), (3.2, '③ 닫고 다시 본다'), (7.4, '④ 가라앉으면 낮게 들어간다')]),
                        (3, RED_, '만약 — 확인 없이 활짝 열면?', [(1.9, '① 찬 공기가 바닥으로 빨려 든다'), (3.6, '② 뜨거운 가스와 섞인다'), (4.5, '③ 안쪽 불씨에 불이 붙는다'), (5.7, '④ 문 밖으로 터진다')])):
         x = dict(step=k, exit=k + 1); w = round(uw(t) * 36 * .9 + 60)
@@ -2000,7 +2000,7 @@ def whatif():
 def door_slide():
     """27쪽 바로 뒤(2026-12-26 사용자 요청 「들어갈때 구체적 지시 예로 도어엔트리 … 하지 않을때 폭발 · 대원부상 → RIT」): 입체로 지은 현관문 단면 영상 네 토막(cut/r30_door.py · town/door3d.py)"""
     LONG = {1: 3.9, 2: 10.8, 3: 8.6, 4: 9.2}
-    v = lambda n, **k: img('v-door5-%s.jpg' % n, 0, 0, 1456, 1080, vsrc='media/firstin-v-door5-%s.mp4' % n, **k)
+    v = lambda n, **k: img('v-door6-%s.webp' % n, 0, 0, 1456, 1080, vsrc='media/firstin-v-door6-%s.mp4' % n, **k)
     e = [v('l0', anim='none', exit=2)]
     for k in (1, 2, 3, 4):
         x = dict(step=k) if k == 4 else dict(step=k, exit=k + 1)
@@ -2025,7 +2025,7 @@ def door_slide():
     X, L_, tw = PXL, PXL + 28, PWD - 52
     e += [S(X, 24, PWD, 1032, NAVY, shape='round', radius=14, stroke='rgba(255,255,255,.16)', sw=2, anim='none'), T(L_, 42, tw, 36, '② 지휘권 확립 · 진입 지시의 예', 26, '#C3CEE2', 700, ls=-0.03, anim='none'),
           T(L_, 82, tw, 160, '문을 여는 방법까지<br>지시한다', 42, '#FFFFFF', 800, lh=1.3, ls=-0.03, anim='none'), S(L_, 206, tw, 2, 'rgba(255,255,255,.20)', shape='rect', radius=0, anim='none')]
-    CD = [('문 열기 전', '문 옆에 선다 · 낮은 자세<br>수관 연장 · 충수', '#7ADCE6'), ('문 열 때', '조금 열기 → 방수 → 닫기<br>반복한 뒤 진입', '#7ADCE6'), ('건너뛰면', '백드래프트 · 화세 확대<br>대원 1명 부상', '#FF8A7A'), ('사고가 나면', '"긴급탈출" 3회 → RIT<br>구급대 전진배치', '#FFB067')]
+    CD = [('문 열기 전', '문 옆에 선다 · 낮은 자세<br>수관 연장 · 충수', '#7ADCE6'), ('문 열 때', '조금 열기 → 방수 → 닫기<br>반복한 뒤 진입', '#7ADCE6'), ('건너뛰면', '백드래프트 · 화세 확대<br>대원 부상', '#FF8A7A'), ('사고가 나면', '"긴급탈출" 3회 → RIT<br>구급대 전진배치', '#FFB067')]
     for k, (h, t, c) in enumerate(CD, 1):
         y = 226 + (k - 1) * 168
         if k < 4: e.append(S(X + 12, y - 4, PWD - 24, 156, 'rgba(232,89,12,.26)' if k != 3 else 'rgba(224,49,49,.30)', shape='round', radius=8, anim='wipe', dur=.5, step=k, exit=k + 1))
