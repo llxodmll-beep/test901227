@@ -524,6 +524,7 @@ async function boot(){
   if(f===undefined){$('#main').innerHTML='<section class="card empty"><h3>내용을 불러오지 못했습니다</h3><p>인터넷 연결을 확인한 뒤 새로 고쳐 주세요.</p></section>';setSave('연결 실패',true);return}
   await applyFile(f);render();setSave(lockedOut?'열쇠가 맞지 않습니다':(S.sets.length||S.plan||S.sys||S.imgs.length?'관리자 · 자료를 넣은 뒤 [저장]':'자료를 넣어 주세요'),lockedOut);
   if(!lockedOut)await Draft.open();
+  if(location.hash==='#plan'&&D)go('plan');
   if(location.hash==='#same'&&D&&(D.dups.length||S.same.length))go('people',{f:'dup'});
   let dragN=0;const hasF=e=>e.dataTransfer&&[...e.dataTransfer.types].includes('Files');
   addEventListener('dragenter',e=>{if(!hasF(e)||lockedOut)return;e.preventDefault();dragN++;$('#drop').hidden=false});
