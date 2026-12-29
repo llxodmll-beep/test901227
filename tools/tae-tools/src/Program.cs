@@ -12,7 +12,7 @@ using Microsoft.Win32;
 
 [assembly: AssemblyTitle("TAE 업무 도구")]
 [assembly: AssemblyProduct("TAE 업무 도구")]
-[assembly: AssemblyDescription("센터 로고 단추 하나에서 파일 찾기 · 업무 달력")]
+[assembly: AssemblyDescription("센터 로고 단추 하나에서 파일 찾기 · 업무 달력 · 파일 주고받기 · 법령 찾기")]
 [assembly: AssemblyVersion("2.0.0.0")]
 [assembly: AssemblyFileVersion(TaeTools.Host.Version + ".0.0")]   // 판 번호를 파일에 새겨 둔다(예전 판과 견주기)
 
@@ -432,7 +432,7 @@ namespace TaeTools
             {
                 var r = MessageBox.Show(
                     "「" + Host.Title + "」(TAE DESK)를 이 컴퓨터에 설치합니다.\n\n" +
-                    "· 화면에 센터 로고 단추가 뜹니다. 누르면 「파일 찾기」 · 「업무 달력」 · 「파일 주고받기」 단추가 펼쳐집니다.\n" +
+                    "· 화면에 센터 로고 단추가 뜹니다. 누르면 「파일 찾기」 · 「업무 달력」 · 「파일 주고받기」 · 「법령 찾기」 단추가 펼쳐집니다.\n" +
                     "· 로고 단추는 끌어서 어디로든 옮길 수 있습니다.\n" +
                     "· 새 판이 나오면 저절로 바뀝니다.\n\n" +
                     "윈도우를 켤 때 자동으로 실행할까요?\n\n" +
@@ -478,7 +478,7 @@ namespace TaeTools
             }
             try { if (!already) MakeDesktopShortcut(InstallExe); } catch { }
             if (!already && autoStartChoice) SetRun(InstallExe);
-            if (already && !silent) MessageBox.Show("새 판(" + Host.Version + ")으로 바꿨습니다. 화면의 로고 단추를 누르면 파일 찾기 · 업무 달력 · 파일 주고받기가 펼쳐집니다.\n\n앞으로 새 판은 저절로 바뀝니다.", Host.Title);
+            if (already && !silent) MessageBox.Show("새 판(" + Host.Version + ")으로 바꿨습니다. 화면의 로고 단추를 누르면 파일 찾기 · 업무 달력 · 파일 주고받기 · 법령 찾기가 펼쳐집니다.\n\n앞으로 새 판은 저절로 바뀝니다.", Host.Title);
             return true;
         }
 

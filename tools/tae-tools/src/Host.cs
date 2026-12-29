@@ -12,7 +12,7 @@ namespace TaeTools
     {
         public const string Title = "태데스크";
         public const string OldTitle = "TAE 업무 도구";
-        public const string Version = "3.18";
+        public const string Version = "3.19";
         public static readonly string DataDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TaeTools");
         const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
 

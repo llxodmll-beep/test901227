@@ -19,6 +19,7 @@ namespace QuickFind
         public static readonly Color Dim = Hex("7186AD");
         public static readonly Color Cyan = Hex("5FD4FF");
         public static readonly Color Orange = Hex("FF8A3D");
+        public static readonly Color Slate = Hex("7F93B5");     // 회청색: 켠 칸 · 꼬리표 (주황은 찾은 낱말 · 주의에만)
         public static readonly Color MarkTop = Hex("1A3668");
         public static readonly Color MarkBottom = Hex("050C1F");
 

@@ -504,8 +504,8 @@ namespace TaePlan
             TextRenderer.DrawText(g, sub, fSmall, new Point(tx, y + S(30)), hol != null ? MonthView.Sun : isToday ? Theme.Cyan : Theme.Dim, TextFormatFlags.NoPadding);
             var plusR = new Rectangle(side.Width - pad - S(34), y + S(8), S(34), S(34));
             using (var p = Theme.Round(plusR, S(17)))
-            using (var b = new LinearGradientBrush(plusR, Theme.Hex("FF9A55"), Theme.Hex("E8702A"), 90f)) g.FillPath(b, p);
-            using (var pen = new Pen(Color.White, S(2)) { StartCap = LineCap.Round, EndCap = LineCap.Round })
+            using (var b = new SolidBrush(Theme.Cyan)) g.FillPath(b, p);
+            using (var pen = new Pen(Theme.Bg2, S(2)) { StartCap = LineCap.Round, EndCap = LineCap.Round })
             {
                 g.DrawLine(pen, plusR.X + plusR.Width / 2f, plusR.Y + S(10), plusR.X + plusR.Width / 2f, plusR.Bottom - S(10));
                 g.DrawLine(pen, plusR.X + S(10), plusR.Y + plusR.Height / 2f, plusR.Right - S(10), plusR.Y + plusR.Height / 2f);
@@ -582,7 +582,7 @@ namespace TaePlan
             var r = new Rectangle(x, y, w, h);
             using (var p = Theme.Round(r, S(10)))
             {
-                using (var b = new LinearGradientBrush(r, Theme.Surface, Theme.Hex("0F1E40"), 0f)) g.FillPath(b, p);
+                using (var b = new SolidBrush(Theme.Surface)) g.FillPath(b, p);
                 using (var pen = new Pen(Color.FromArgb(90, Theme.Line))) g.DrawPath(pen, p);
             }
             using (var p = Theme.Round(new RectangleF(r.X + S(6), r.Y + S(9), S(4), r.Height - S(18)), S(2)))
