@@ -1345,6 +1345,8 @@ function onStd(e){
   if(e.type==='change')$('#nav').innerHTML=navHTML();
 }
 document.addEventListener('input',onStd);document.addEventListener('change',onStd);
+/* 지정 기준 항목으로 바로 가기: 위에 붙은 찾기 줄 높이만큼 비우고 항목의 머리부터 보인다(가운데로 맞추면 긴 항목은 제목이 가려졌다) */
+const stdGo=x=>{const b=$('.stdbar');x.style.scrollMarginTop=(b?b.offsetHeight:0)+10+'px';x.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
 document.addEventListener('input',e=>{if(e.target.id!=='stdQ')return;stdUi.q=e.target.value;if(!stdUi.q.trim()){const y=scrollY;render();scrollTo(0,y);const q=$('#stdQ');if(q)q.focus({preventScroll:true});return}const b=$('#stdBody');if(b)b.innerHTML=stdBody();document.querySelectorAll('.stdbar [role=tab]').forEach(t=>t.setAttribute('aria-selected',String(!stdUi.q&&t.dataset.id===stdUi.tab)))});
 document.addEventListener('toggle',e=>{const d=e.target;if(!d.dataset||stdUi.q)return;const m=d.dataset.rq?['open',d.dataset.rq]:d.dataset.rg?['reg',d.dataset.rg]:d.dataset.qa?['qa',d.dataset.qa]:null;if(m)stdUi[m[0]][d.open?'add':'delete'](m[1])},true);
 async function importQA(f){
@@ -1616,11 +1618,11 @@ document.addEventListener('click',async e=>{
     case 'siteadd':{const r=newRow(APP.sites.cols,{kind:'후보 부지'});appList('sites').push(r);save('app','sites');siteUi.tab='cand';siteUi.open.add(r.id);siteUi.open.add('i'+r.id);render();setTimeout(()=>{const x=document.querySelector(`[data-site-card="${r.id}"]`);if(x){x.scrollIntoView({block:'start',behavior:'smooth'});const n=x.querySelector('[data-k="name"]');if(n)n.focus({preventScroll:true})}},60);break}
     case 'qadd':{appList('quotes').push(newRow(APP.quotes.cols,{req:d.id}));save('app','quotes');siteUi.q.add(d.id);render();break}
     case 'sitereq':case 'siteqa':{const req=d.act==='sitereq';stdUi.tab=req?'req':'qa';stdUi.q='';stdUi.cat='';stdUi[req?'open':'qa'].add(d.id);location.hash='standards';
-      setTimeout(()=>{const x=req?document.querySelector('[data-rq="'+d.id+'"]'):document.getElementById('qa-'+d.id);if(x){TSCards.show(x);if(req)x.open=true;x.scrollIntoView({block:req?'center':'start',behavior:'smooth'})}},120);break}
+      setTimeout(()=>{const x=req?document.querySelector('[data-rq="'+d.id+'"]'):document.getElementById('qa-'+d.id);if(x){TSCards.show(x);if(req)x.open=true;stdGo(x)}},120);break}
     case 'stdcat':stdUi.cat=d.id;stdUi.tab='req';stdUi.q='';render();break;
-    case 'stdreg':stdUi.tab='reg';stdUi.q='';stdUi.reg.add(d.id);render();setTimeout(()=>{const x=document.getElementById('rg-'+d.id);if(x){TSCards.show(x);x.open=true;x.scrollIntoView({block:'start',behavior:'smooth'})}},60);break;
-    case 'stdqa':stdUi.tab='qa';stdUi.q='';stdUi.qa.add(d.id);render();setTimeout(()=>{const x=document.getElementById('qa-'+d.id);if(x)TSCards.show(x).scrollIntoView({block:'start',behavior:'smooth'})},60);break;
-    case 'stdopen':stdUi.tab='req';stdUi.q='';stdUi.cat='';stdUi.open.add(d.id);render();setTimeout(()=>{const x=document.querySelector('[data-rq="'+d.id+'"]');if(x){TSCards.show(x);x.open=true;x.scrollIntoView({block:'center',behavior:'smooth'})}},60);break;
+    case 'stdreg':stdUi.tab='reg';stdUi.q='';stdUi.reg.add(d.id);render();setTimeout(()=>{const x=document.getElementById('rg-'+d.id);if(x){TSCards.show(x);x.open=true;stdGo(x)}},60);break;
+    case 'stdqa':stdUi.tab='qa';stdUi.q='';stdUi.qa.add(d.id);render();setTimeout(()=>{const x=document.getElementById('qa-'+d.id);if(x)stdGo(TSCards.show(x))},60);break;
+    case 'stdopen':stdUi.tab='req';stdUi.q='';stdUi.cat='';stdUi.open.add(d.id);render();setTimeout(()=>{const x=document.querySelector('[data-rq="'+d.id+'"]');if(x){TSCards.show(x);x.open=true;stdGo(x)}},60);break;
     case 'qaview':qaShow(d.id===qaView.id?'':d.id);break;
     case 'qadown':qaShow(d.id,true);break;
     case 'qafdel':{const a=appList('qa').find(x=>x.id===d.qa);if(!a)break;if(b.dataset.armed){a.files=(a.files||[]).filter(f=>f.id!==d.id);if(qaView.id===d.id)Object.assign(qaView,{id:'',url:''});save('app','qa');render()}else{b.dataset.armed='1';b.textContent='한 번 더 누르면 뺍니다';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='빼기'}},3000)}break}
