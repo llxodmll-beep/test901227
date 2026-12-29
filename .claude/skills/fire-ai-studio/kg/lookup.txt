@@ -1,0 +1,128 @@
+# 이름으로 자료 찾기
+
+질문의 자료 종류를 먼저 고르고 그 종류의 작은 색인에서 이름·별칭·설명을 찾습니다. 개체 주소를 알고 있으면 그 주소로 찾습니다.
+조각마다 대표 이름의 처음 ~ 마지막 범위를 적었습니다. 이름은 문자 순으로 정렬하며 영문 이름이 한글보다 앞섭니다. 별칭만 알면 같은 종류의 색인을 검색하거나 상세 분야·공식 원문 검색으로 대표 이름을 확인합니다.
+각 항목의 카드 파일 주소를 열면 해당 자료 한 건의 확인 범위와 원문을 볼 수 있습니다. 주제·분류 항목은 해당 묶음으로 이어집니다. 관계 없는 자료도 이 색인에 있습니다.
+맞는 종류를 모르면 상세 분류( https://119-ai-studio.kr/kg/reference.txt )를 보거나 공식 원문을 검색합니다. 모든 조각을 차례로 읽지 않습니다.
+찾지 못하면 별칭이나 공식 원문 검색으로 잇습니다. 일부 색인의 빈 결과로 전체 자료 부재를 단정하지 않습니다.
+근거표·출처에는 답을 뒷받침하는 자료만 싣습니다. 입구·색인·검색 안내와 내부 탐색 기록(조회 여부·카드 미발견·미탐색 범위)은 답변에서 제외합니다.
+
+## 기관
+- https://119-ai-studio.kr/kg/lookup-organizations-1.txt (24KB)
+  이름 범위: AUDI AG ~ 안전신문
+- https://119-ai-studio.kr/kg/lookup-organizations-2.txt (12KB)
+  이름 범위: 영산강홍수통제소 ~ 현대자동차
+
+## 기관 사이트
+- https://119-ai-studio.kr/kg/lookup-sites-1.txt (24KB)
+  이름 범위: 119 소방영상 정보센터 ~ 뉴욕시 소방국(FDNY)
+- https://119-ai-studio.kr/kg/lookup-sites-2.txt (24KB)
+  이름 범위: 대구소방안전본부 ~ 전기안전인재개발원
+- https://119-ai-studio.kr/kg/lookup-sites-3.txt (18KB)
+  이름 범위: 전기안전종합정보시스템 ~ 화학물질종합정보시스템(ICIS)
+
+## 소방 공식 문서
+- https://119-ai-studio.kr/kg/lookup-documents-1.txt (24KB)
+  이름 범위: (계약예규)정부 입찰ㆍ계약 집행기준 ~ [2006년 Industrial Fire Journal 7월호]저장탱크보호
+- https://119-ai-studio.kr/kg/lookup-documents-2.txt (23KB)
+  이름 범위: [2006년 NFPA 3, 4월호 중]NFPA 72Ⓡ 무엇이 새로워 졌나?(영어권번역) ~ [소방기술]CAN 기반의 자동화재탐지설비 개발
+- https://119-ai-studio.kr/kg/lookup-documents-3.txt (23KB)
+  이름 범위: [소방기술]U세이프구현을 위한 보급형 간이스프링쿨러 원격제어시스템 개발에 관한연구 ~ [재난] 국가재난관리의 효율화방안
+- https://119-ai-studio.kr/kg/lookup-documents-4.txt (24KB)
+  이름 범위: [재난] 재난 재해대책과 구호를 위한 제도적 문제점 및 감사방안 ~ 소방공무원 행동강령
+- https://119-ai-studio.kr/kg/lookup-documents-5.txt (24KB)
+  이름 범위: 소방공무원법 ~ 중독정보시스템 해독제 보유현황·요청 안내
+- https://119-ai-studio.kr/kg/lookup-documents-6.txt (16KB)
+  이름 범위: 중앙소방학교 소방회계·계약 전문 과정 ~ 회계관계직원 등의 책임에 관한 법률
+
+## AI 관계법령
+- https://119-ai-studio.kr/kg/lookup-laws.txt (16KB)
+  이름 범위: AI 데이터 품질관리 가이드라인 ~ 행정기본법
+
+## 재난 기록
+- https://119-ai-studio.kr/kg/lookup-fire-law-cases.txt (11KB)
+  이름 범위: KT 아현지사 통신구 화재 ~ 화성 아리셀 전지공장 화재
+
+## 공공 데이터
+- https://119-ai-studio.kr/kg/lookup-apis.txt (19KB)
+  이름 범위: 11일 앞 날씨 전망 ~ 화학물질 위험물 여부 조회
+
+## 학습 데이터셋
+- https://119-ai-studio.kr/kg/lookup-datasets-1.txt (23KB)
+  이름 범위: "BRAFA" - Brandauswirkungen von Fahrzeugen mit alternativen Fahrzeugantrieben, Teil 1 ~ 지역안전재난(산불) 방재의 고도화를 위한 대규모 인공지능 데이터베이스 구축
+- https://119-ai-studio.kr/kg/lookup-datasets-2.txt (3KB)
+  이름 범위: 한국소방산업기술원_위험물질시험_합성데이터 ~ 화학물질 위험성 예측 데이터
+
+## 공공 AI 도입 사례
+- https://119-ai-studio.kr/kg/lookup-cases.txt (8KB)
+  이름 범위: '소방기관장 정책참모' 대화형 로봇(챗봇) ~ 차세대 119통합시스템
+
+## 용어
+- https://119-ai-studio.kr/kg/lookup-terms-1.txt (24KB)
+  이름 범위: API ~ 멀티턴 대화
+- https://119-ai-studio.kr/kg/lookup-terms-2.txt (23KB)
+  이름 범위: 메모리 ~ 추론 모델
+- https://119-ai-studio.kr/kg/lookup-terms-3.txt (14KB)
+  이름 범위: 출처 이력 ~ 회귀 테스트
+
+## 소방 업무 용어
+- https://119-ai-studio.kr/kg/lookup-fire-terms.txt (17KB)
+  이름 범위: 119구급대 ~ 휴대용 저장매체
+
+## 소방 표준 용어
+- https://119-ai-studio.kr/kg/lookup-fire-standard-terms.txt (3KB)
+  이름 범위: 공기통 ~ 차고 문
+
+## AI 업무 경로
+- https://119-ai-studio.kr/kg/lookup-tasks.txt (5KB)
+  이름 범위: 교육용 웹툰 ~ 회의 메모 정리
+
+## AI 기초 과정 학습
+- https://119-ai-studio.kr/kg/lookup-lessons.txt (4KB)
+  이름 범위: AI가 갑자기 떠오른 이유 ~ 폴더 정리로 시작하는 첫 작업
+
+## 자체 개발 시스템
+- https://119-ai-studio.kr/kg/lookup-showcase.txt (2KB)
+  이름 범위: 119 FireCheck ~ 인천소방 119구급상황관리 정보센터
+
+## AI 도구
+- https://119-ai-studio.kr/kg/lookup-tools.txt (23KB)
+  이름 범위: A.X K2 ~ 피클(Pickle)
+
+## 소방 이미지
+- https://119-ai-studio.kr/kg/lookup-images.txt (8KB)
+  이름 범위: 구급대 · 모자 참조 이미지 ~ 활동복 · 하복 참조 이미지
+
+## 오픈 소스
+- https://119-ai-studio.kr/kg/lookup-repos-1.txt (24KB)
+  이름 범위: 2geonhyup/dart-mcp ~ torchgeo/torchgeo
+- https://119-ai-studio.kr/kg/lookup-repos-2.txt (3KB)
+  이름 범위: tt-a1i/archify ~ yybmion/public-apis-4Kr
+
+## 공공 AX 저장소
+- https://119-ai-studio.kr/kg/lookup-public-ax-1.txt (24KB)
+  이름 범위: 118ai-agent ~ OWNtology-Kit
+- https://119-ai-studio.kr/kg/lookup-public-ax-2.txt (24KB)
+  이름 범위: Onnara-AI-Distribution-Assistant ~ atonn_comtest
+- https://119-ai-studio.kr/kg/lookup-public-ax-3.txt (23KB)
+  이름 범위: attendance-checker ~ dragcalculator
+- https://119-ai-studio.kr/kg/lookup-public-ax-4.txt (23KB)
+  이름 범위: dual-arm-assembler ~ gonggong-frame
+- https://119-ai-studio.kr/kg/lookup-public-ax-5.txt (24KB)
+  이름 범위: gongmuwon ~ korean-law-mcp
+- https://119-ai-studio.kr/kg/lookup-public-ax-6.txt (24KB)
+  이름 범위: korean-law-mcp ~ password-generator
+- https://119-ai-studio.kr/kg/lookup-public-ax-7.txt (24KB)
+  이름 범위: payrecon-vba-generator ~ seochang-sunset-run
+- https://119-ai-studio.kr/kg/lookup-public-ax-8.txt (23KB)
+  이름 범위: seomu ~ 공공요금 알리미
+- https://119-ai-studio.kr/kg/lookup-public-ax-9.txt (24KB)
+  이름 범위: 공공평가용어검사기 ~ 수산자원관리수면 KML 변환 도구
+- https://119-ai-studio.kr/kg/lookup-public-ax-10.txt (24KB)
+  이름 범위: 숫자금액을 한글로 ~ 픽셀 마스코트 제작·실행
+- https://119-ai-studio.kr/kg/lookup-public-ax-11.txt (4KB)
+  이름 범위: 학교공사허브 ~ 흙수저 캡처기
+
+## 주제·분류
+- https://119-ai-studio.kr/kg/lookup-classifications.txt (11KB)
+  이름 범위: 119 신고 음성·전사 ~ 화재진압·화재조사
