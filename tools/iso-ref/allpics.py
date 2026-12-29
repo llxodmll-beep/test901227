@@ -78,6 +78,7 @@ NEW15 = [("firstin-s-dx-cut-ia.webp", "층마다 나눈 배치"), ("firstin-s-dx
 NEW16 = [("firstin-s-dx-ev-ia.webp", "불붙은 차"), ("firstin-s-dx-crack-ia.webp", "벽 균열"), ("firstin-s-dx-fall-ja.webp", "떨어진 외장재"), ("firstin-s-dx-gas2-ja.webp", "LP가스 용기"),
          ("firstin-s-dx-hot-ga.webp", "발화점 · 전기히터"), ("firstin-s-dx-down-ga.webp", "쓰러진 대원"), ("firstin-s-dx-carry-jba.webp", "들것 운반"), ("firstin-s-dx-two-jba.webp", "옥상 구조대상자")]
 _NOGAP = {"iso/s-crew-front-c.png", "iso/s-crew-front-cd.png", "iso/s-nozzle-c.png", "iso/s-nozzle-cd.png", "iso/s-walk-crew-c.png", "iso/s-walk-crew-cd.png", "firstin-s-en02.png", "firstin-s-en0-d2.png", "firstin-s-team2.png", "firstin-s-team-d2.png", "firstin-s-radiocrew.webp"}      # 팔 안쪽 배경 조각을 비운 판(armgap.py)
+FIGD[:] = [("iso/s-cmdr-back-gld.webp" if s == "iso/s-cmdr-back-cd-h.png" else s, k) for s, k in FIGD]      # 장갑 낀 손으로 새로 그린 판(2026-12-29, gloves.py)
 for _l in (FIG, FIGD, WALK, WALKD, NEW3): _l[:] = [((s[:s.rindex(".")] + "-g.webp") if s in _NOGAP else s, k) for s, k in _l]
 def t(src, ext=None):
     b = os.path.basename(src); n, e = b.rsplit(".", 1); n += ("-hm2" if "handover2" in b else "-hm") if hm(src) else ""; return "media/iso/t-" + n + "." + (ext or ("jpg" if e == "jpg" else "webp"))
