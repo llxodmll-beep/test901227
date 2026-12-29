@@ -544,7 +544,7 @@ html body a.nav-ghost{display:flex;padding:7px 10px 7px 24px;font-size:16px;colo
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
-<script src="ts/menu.js" data-cur="drone"></script><script src="ts/drone-album.js"></script><script src="ts/holo.js" defer></script>
+<script src="ts/menu.js" data-cur="drone"></script><script src="ts/drone-album.js"></script><link rel="stylesheet" href="ts/people-viz.css"><script src="ts/people-viz.js"></script><script src="ts/holo.js" defer></script>
 </head>
 <body>
 <header class="top">
@@ -933,11 +933,11 @@ function render(){
   $('#nav').innerHTML=navHTML();
   const m=$('#main');
   m.innerHTML=route==='album'&&EDIT?DAlbum.view():route.startsWith('c-')?courseView(route.slice(2)):route==='standards'?standardsView():route==='sites'?sitesView():route==='tf'?(EDIT?tfView():`<section class="card empty-state"><h3>TF 기록은 관리자만 볼 수 있습니다</h3><p class="muted">TF 업무 기록은 암호화되어 있습니다. 관리자로 들어가면 볼 수 있습니다.</p></section>`):dashView();
-  foldIn();if(route==='album'&&EDIT)DAlbum.mount();
+  PV.clear();foldIn();if(route==='album'&&EDIT)DAlbum.mount();
   CV.seen();
 }
 /* 본문 묶음 접기(menu.js 의 TSCards): 처음에는 숫자 요약 · 확인할 일만 펼치고 긴 그래프 · 요건 묶음은 접는다. 찾는 중 · 분류를 골랐을 때는 접지 않는다 */
-const SHUT_IN=/^(계급별 이수|소속별|보조교관 현황|전문교육기관 지정 기준|알아 둘 것|직접 추가한 항목)/;
+const SHUT_IN=/^(보조교관 현황|전문교육기관 지정 기준|알아 둘 것|직접 추가한 항목)/;
 function foldIn(){
   if(!window.TSCards)return;const M=$('#main'),L=[];
   if(route==='tf'){if(innerWidth>760)return;M.querySelectorAll('.lane').forEach((el,i)=>L.push({el,head:el.querySelector('header'),k:'tf/'+i,shut:!el.querySelector('.tcard')}));return TSCards(L)}
@@ -1003,7 +1003,7 @@ async function exportXlsx(btn,only){
 /* ---------- 대시보드: 교육 실적(수료 · 계급 · 소속 · 자격) 그래프 (2026-12-11) ----------
    교육생 명단(암호화 자료)에서 화면에서만 센다. 값은 명단에 넣은 그대로이고 지어내지 않는다. */
 const RANKS=['소방사시보','소방사','소방교','소방장','소방위','소방경','소방령','소방정','소방준감','소방감','소방정감','소방총감'];
-let statF='all',orgAll=false;
+let statF='all';
 /* 차트 모양(2026-12-27 사용자 요청): 점 하나 = 한 명 / 세로 기둥 / 이름이 막대 안에 든 순위 목록 / 한 줄을 나눈 구성 막대 / 정원 좌석 눈금.
    색은 주황 하나 — 수료 = 꽉 찬 주황, 미수료 = 빈 테두리, 진행 중 = 회색(모양이 달라 색을 못 가려도 읽힌다). rows = [[이름, {n,d,f,p}]] */
 const CV=(()=>{const K=[['d','수료'],['f','미수료'],['p','진행 중']],one=v=>({n:v,d:v,f:0,p:0}),tip=(k,o,plain)=>esc(plain?`${k} · ${o.n}명`:`${k} · ${K.filter(x=>o[x[0]]).map(x=>`${x[1]} ${o[x[0]]}명`).join(' · ')||'0명'}`),mx=a=>Math.max(1,...a.map(x=>x[1].n));
@@ -1024,7 +1024,7 @@ const CV=(()=>{const K=[['d','수료'],['f','미수료'],['p','진행 중']],one
 function statsView(part){
   const ids=courseIds(); if(!ids.length)return '';
   const locked=ids.some(id=>hiddenTab(store.courses[id],'trainees'));
-  const head=`<h3>교육 실적 <small>교육생 명단 기준 · 수료율 = 수료 ÷ 등록 인원</small></h3>`;
+  const head=`<h3>교육생 현황 <small>교육생 명단 기준 · 사람 하나 = 교육생 한 명</small></h3>`;
   if(locked)return part==='charts'?'':`<section class="card" id="statCard">${head}<p class="locknote">교육생 명단이 잠겨 있습니다. 관리자 비밀번호로 들어오면 수료 현황 그래프가 나옵니다.</p></section>`;
   const all=[];ids.forEach(id=>{const c=store.courses[id];(Array.isArray(c.trainees)?c.trainees:[]).forEach(r=>{if(!isEmpty(r.name)||!isEmpty(r.org)||!isEmpty(r.rank))all.push({cid:id,r})})});
   if(!all.length)return part==='charts'?'':`<section class="card" id="statCard">${head}<p class="muted">아직 교육생 명단이 없습니다. 각 기수의 [교육생] 탭에 명단을 넣으면 수료 현황 · 계급별 그래프가 여기에 나옵니다.</p></section>`;
@@ -1039,23 +1039,27 @@ function statsView(part){
     const a=[...m].map(([k,v])=>[k,cnt(v)]);a.sort(order||((p,q)=>q[1].n-p[1].n||p[0].localeCompare(q[0],'ko')));return a};
   const rkOrd=(p,q)=>{const i=k=>k==='미입력'?999:(RANKS.indexOf(k)+1||500);return i(p[0])-i(q[0])||p[0].localeCompare(q[0],'ko')};
   const fold=(a,max)=>{if(a.length<=max)return a;const rest=a.slice(max-1),o={n:0,d:0,f:0,p:0};rest.forEach(x=>{for(const k in o)o[k]+=x[1][k]});return [...a.slice(0,max-1),[`그 밖 ${rest.length}곳`,o]]};
-  const mx=a=>Math.max(1,...a.map(x=>x[1].n));
   const byC=ids.map(id=>[store.courses[id].name||id,cnt(all.filter(x=>x.cid===id)),id]);
-  const byR=group(L,'rank',rkOrd),byOall=group(L,'org'),byO=orgAll?byOall:byOall.slice(0,10),byL=group(L,'license',(p,q)=>{const i=k=>k==='없음'?98:(LIC.indexOf(k)+1)||99;return i(p[0])-i(q[0])});
-  const legend=CV.legend(T),byCs=statF==='all'?byC:byC.filter(c=>c[2]===statF);
-  const tile=(l,v,u,n,c,d)=>`<div class="sum${c?' '+c:''}${d>=0?' ts-has-dial':''}"><span>${l}</span><b>${v}<small>${u}</small></b><em>${n}</em>${d>=0?TSDial(d):''}</div>`;
-  const cross=`<details class="xt"><summary>표로 보기 — 계급 × 기수 (수료 / 인원)</summary><div class="tbl-wrap"><table class="xtab"><thead><tr><th>계급</th>${byC.map(c=>`<th>${esc(c[0])}</th>`).join('')}<th>합계</th><th>수료율</th></tr></thead><tbody>${group(all,'rank',rkOrd).map(([k,o])=>`<tr><th>${esc(k)}</th>${byC.map(c=>{const x=cnt(all.filter(y=>y.cid===c[2]&&(String(y.r.rank??'').trim()||'미입력')===k));return `<td>${x.n?`${x.d} / ${x.n}`:'–'}</td>`}).join('')}<td><b>${o.d} / ${o.n}</b></td><td>${pct(o.d,o.n)}%</td></tr>`).join('')}<tr class="sumr"><th>합계</th>${byC.map(c=>`<td><b>${c[1].d} / ${c[1].n}</b></td>`).join('')}<td><b>${cnt(all).d} / ${all.length}</b></td><td><b>${pct(cnt(all).d,all.length)}%</b></td></tr></tbody></table></div></details>`;
+  const byR=group(L,'rank',(p,q)=>PV.rankAt(p[0])-PV.rankAt(q[0])||p[0].localeCompare(q[0],'ko')),byOall=group(L,'org'),byL=group(L,'license',(p,q)=>{const i=k=>k==='없음'?98:(LIC.indexOf(k)+1)||99;return i(p[0])-i(q[0])});
   const chips=`<div class="chips" role="group" aria-label="기수 고르기"><button class="chip" aria-pressed="${statF==='all'}" data-act="statf" data-f="all">전체 기수</button>${byC.map(c=>`<button class="chip" aria-pressed="${statF===c[2]}" data-act="statf" data-f="${c[2]}">${esc(c[0])} <span>${c[1].n}</span></button>`).join('')}</div>`;
+  const nk=v=>String(v??'').replace(/\s+/g,' ').trim()||'미입력',shown=statF==='all'?byC:byC.filter(c=>c[2]===statF);
+  /* 사람 순서: 수료 → 미수료 → 진행 중, 그 안에서 높은 계급부터 */
+  const people=id=>L.filter(x=>x.cid===id).map(x=>({s:kind(x.r),r:nk(x.r.rank),o:nk(x.r.org),t:[nk(x.r.name),nk(x.r.rank),nk(x.r.org),x.r.status||'상태 미입력'].join(' · ')})).sort((a,b)=>'dfp'.indexOf(a.s)-'dfp'.indexOf(b.s)||PV.rankAt(a.r)-PV.rankAt(b.r));
+  const lane=([k,o,id])=>{const c=store.courses[id],cp=num(c.capacity),al=alertsOfCourse(id).length,z=Math.max(0,cp-o.n),run=o.n&&o.p===o.n;return {k,attr:`data-act="go" data-route="c-${id}"`,sub:`${c.start?`${esc(c.start.replace(/-/g,'.'))} ~ ${esc(String(c.end||'').replace(/-/g,'.').slice(5))}`:'기간 미정'}<br>보조교관 ${nOf(c,'assistants')}명${al?`<br>확인할 일 ${al}건`:''}`,blocks:[{people:[...people(id),...(z<=60?Array(z).fill({s:'0'}):[])]}],big:o.n?run?'진행 중':`${o.d}<small style="display:inline;margin:0"> / ${o.n}명</small>`:'명단 없음',note:o.n?`${run?`${o.n}명`:`수료율 ${pct(o.d,o.n)}%`}${cp?` · 정원 ${cp}`:''}`:cp?`정원 ${cp}명`:''}};
+  const heatR=byR.map(([k,o])=>[k,shown.map(c=>{const x=cnt(L.filter(y=>y.cid===c[2]&&nk(y.r.rank)===k));return {n:x.n,g:!x.d,t:`${x.d}<small> / ${x.n}</small>`}}),`${o.d}<small> / ${o.n}</small>`]);
+  const say=[T.p<T.n?`등록 <b>${T.n}명</b> 가운데 <b>${T.d}명</b>이 수료했습니다.`:`등록 <b>${T.n}명</b>이 모두 진행 중입니다.`,T.p&&T.p<T.n?`${T.p}명은 진행 중입니다.`:'',T.f?`${T.f}명은 미수료입니다.`:''].filter(Boolean).join(' ');
+  PV.names={d:'수료',f:'미수료',p:'진행 중'};
   if(part==='top')return `<section class="card" id="statCard">${head}${chips}
-  <div class="sumrow s4">${tile('수료자',T.d,'명',cap?`정원 ${cap}명 대비 ${pct(T.d,cap)}%`:'정원 미입력','main',cap?pct(T.d,cap):undefined)}${tile('교육 인원',T.n,'명',`미수료 ${T.f}명 · 진행 중 ${T.p}명`)}${tile('수료율',pct(T.d,T.n),'%',`수료 ${T.d} ÷ 등록 ${T.n}`,'',T.n?pct(T.d,T.n):undefined)}${tile('만족도',satAvg===null?'–':satAvg.toFixed(2),satAvg===null?'':' / 5',satAvg===null?'만족도 미입력':(satN?`응답 ${satN}건 가중 평균`:`${sat.length}개 항목 평균`))}</div></section>`;
-  return `<section class="card"><h3>계급별 이수 현황 <small>${statF==='all'?'전체 기수':esc(store.courses[statF].name)} · 수료 / 인원</small></h3>
-  <div class="cgrid even">
-   <div class="cbox"><h4>수료 현황 <small>점 하나 = 교육생 한 명</small></h4><div class="cvh"><b>${pct(T.d,T.n)}<small>%</small></b><span>수료율<br>${T.n}명 가운데 ${T.d}명 수료</span></div>${CV.dots(byCs)}${legend}</div>
-   <div class="cbox"><h4>계급별 인원 <small>기둥 위 숫자 = 교육 인원</small></h4>${CV.cols(byR)}${legend}</div>
-   <div class="cbox wide"><h4>소속별 인원 <small>${byOall.length}곳 · 많은 순 · 수료 / 인원 · 전체에서 차지하는 비율</small></h4>${CV.list(byO,mx(byOall),L.length)}${byOall.length>10?`<div class="row"><button class="btn" data-act="orgall">${orgAll?'접기':`나머지 ${byOall.length-10}곳 더 보기`}</button></div>`:''}<div class="lg cvlg"><span><i class="ld"></i>수료</span><span><i class="ln"></i>수료 전 · 미수료</span></div>${EDIT?`<div class="row"><button class="btn" data-act="orgtidy">소속 이름 정리 — 비슷한 이름 묶기</button></div>`:''}
-   <details class="xt"><summary>표로 보기 — 소속 × 기수 (수료 / 인원)</summary><div class="tbl-wrap"><table class="xtab"><thead><tr><th>소속</th>${byC.map(c=>`<th>${esc(c[0])}</th>`).join('')}<th>합계</th><th>비율</th><th>수료율</th></tr></thead><tbody>${group(all,'org').map(([k,o])=>`<tr><th>${esc(k)}</th>${byC.map(c=>{const x=cnt(all.filter(y=>y.cid===c[2]&&(String(y.r.org??'').replace(/\s+/g,' ').trim()||'미입력')===k));return `<td>${x.n?`${x.d} / ${x.n}`:'–'}</td>`}).join('')}<td><b>${o.d} / ${o.n}</b></td><td>${(o.n/all.length*100).toFixed(1)}%</td><td>${pct(o.d,o.n)}%</td></tr>`).join('')}<tr class="sumr"><th>합계 (${group(all,'org').length}곳)</th>${byC.map(c=>`<td><b>${c[1].d} / ${c[1].n}</b></td>`).join('')}<td><b>${cnt(all).d} / ${all.length}</b></td><td><b>100%</b></td><td><b>${pct(cnt(all).d,all.length)}%</b></td></tr></tbody></table></div></details></div>
-   <div class="cbox wide"><h4>드론 자격 보유 <small>명단의 「드론 자격」 칸</small></h4>${CV.split(byL,CV.LV,L.length)}</div>
-  </div>${cross}</section>`;
+  ${PV.hero({n:T.d,u:'명 수료',say,segs:[{k:'수료',n:T.d,c:'d'},{k:'미수료',n:T.f,c:'f'},{k:'진행 중(예정 · 확정 · 확인 필요)',n:T.p,c:'p'}],more:shown.some(c=>{const z=num(store.courses[c[2]].capacity)-c[1].n;return z>0&&z<=60})?'<span><i class="pvp p0"></i>정원 가운데 빈자리</span>':'',stats:[{l:'수료율',v:pct(T.d,T.n),u:'%',s:`수료 ${T.d} ÷ 등록 ${T.n}${T.p?'<br>진행 중 포함':''}`},{l:'정원 대비',v:cap?pct(T.d,cap):'–',u:cap?'%':'',s:cap?`정원 ${cap}명`:'정원 미입력'},{l:'소속',v:byOall.filter(x=>x[0]!=='미입력').length,u:'곳',s:`계급 ${byR.filter(x=>x[0]!=='미입력').length}종`},{l:'만족도',v:satAvg===null?'–':satAvg.toFixed(2),u:satAvg===null?'':'/ 5',s:satAvg===null?'미입력':satN?`응답 ${satN}건 가중 평균`:`${sat.length}개 항목 평균`}]})}
+  ${PV.field(shown.map(lane))}</section>`;
+  return `<section class="card"><h3>계급 · 소속 · 자격 <small>${statF==='all'?'전체 기수':esc(store.courses[statF].name)} · 수료 / 인원</small></h3>
+  <p class="pvhint">계급이나 소속을 누르면 위 그림에 그 사람들만 남습니다.</p>
+  <div class="pvg">
+   <div><h4>계급별 <small>칸이 짙을수록 인원이 많음</small></h4>${PV.heat('계급',shown.map(c=>c[0]),heatR,{f:'r'})}</div>
+   <div><h4>소속별 <small>${byOall.length}곳 · 많은 순</small></h4>${PV.rank(byOall.map(([k,o])=>({k,v:`<b>${o.d}</b> / ${o.n}명`,tip:`${k} · 수료 ${o.d}명 · 미수료 ${o.f}명 · 진행 중 ${o.p}명`,s:[[o.d,'d'],[o.f,'f'],[o.p,'p']]})),'o',Math.max(6,Math.min(9,byR.length)))}${EDIT?`<div class="row"><button class="btn" data-act="orgtidy">소속 이름 정리 — 비슷한 이름 묶기</button></div>`:''}</div>
+   <div class="w2"><h4>드론 자격 <small>명단의 「드론 자격」 칸</small></h4>${CV.split(byL,CV.LV,L.length)}</div>
+  </div>
+  <details class="xt"><summary>표로 보기 — 소속 × 기수 (수료 / 인원)</summary><div class="tbl-wrap"><table class="xtab"><thead><tr><th>소속</th>${byC.map(c=>`<th>${esc(c[0])}</th>`).join('')}<th>합계</th><th>비율</th><th>수료율</th></tr></thead><tbody>${group(all,'org').map(([k,o])=>`<tr><th>${esc(k)}</th>${byC.map(c=>{const x=cnt(all.filter(y=>y.cid===c[2]&&(String(y.r.org??'').replace(/\s+/g,' ').trim()||'미입력')===k));return `<td>${x.n?`${x.d} / ${x.n}`:'–'}</td>`}).join('')}<td><b>${o.d} / ${o.n}</b></td><td>${(o.n/all.length*100).toFixed(1)}%</td><td>${pct(o.d,o.n)}%</td></tr>`).join('')}<tr class="sumr"><th>합계 (${group(all,'org').length}곳)</th>${byC.map(c=>`<td><b>${c[1].d} / ${c[1].n}</b></td>`).join('')}<td><b>${cnt(all).d} / ${all.length}</b></td><td><b>100%</b></td><td><b>${pct(cnt(all).d,all.length)}%</b></td></tr></tbody></table></div></details></section>`;
 }
 (()=>{let tp=null;const hide=()=>{if(tp)tp.hidden=true};
  document.addEventListener('pointerover',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(!t)return hide();if(!tp){tp=document.createElement('div');tp.className='ctip';document.body.appendChild(tp)}tp.textContent=t.dataset.tip;tp.hidden=false;const r=t.getBoundingClientRect(),w=tp.offsetWidth;tp.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';tp.style.top=Math.max(8,r.top-tp.offsetHeight-8)+'px'});
@@ -1145,8 +1149,7 @@ function dashView(){
    ${picked.length?`<div class="tbl-wrap"><table class="alerts"><thead><tr><th>위치</th><th>항목</th><th>상태</th><th>사유</th></tr></thead><tbody>${picked.slice(0,MAXA).map(x=>`<tr><td class="aw"><button class="link" data-act="go" data-route="${x.route}" data-tab="${x.tab||''}">${esc(x.where)}</button></td><td>${esc(x.item)}</td><td>${x.st?pill(x.r.status):''}</td><td class="t-bad">${esc(x.ck.alerts.join(', '))}</td></tr>`).join('')}</tbody></table></div>${picked.length>8?`<div class="row"><button class="btn" data-act="dashall">${dashAll?'접기':`나머지 ${picked.length-8}건 더 보기`}</button>${dashAll&&picked.length>80?`<span class="muted">80건까지만 보입니다 — 나머지는 각 화면에서 ‘남은 일만 보기’로 확인하세요.</span>`:''}</div>`:''}`:'<p class="t-ok">해당하는 항목이 없습니다.</p>'}
   </section>`;
   const eduBody=()=>`${statsView('top')}
-  <section class="card"><h3>기수별 이수 현황 <small>정원 대비 수료 · 계급별 수료/인원</small></h3><div class="cols3">${ids.map(courseCard).join('')||'<p class="muted">등록된 기수가 없습니다.</p>'}</div>
-   <div class="lg"><span><i class="sd"></i>수료</span><span><i class="sf"></i>미수료</span><span><i class="sp"></i>진행 중</span><span>막대 전체 = 정원</span></div></section>
+  ${ids.some(id=>hiddenTab(store.courses[id],'trainees'))||!ids.some(id=>(store.courses[id].trainees||[]).some(r=>!isEmpty(r.name)||!isEmpty(r.org)||!isEmpty(r.rank)))?`<section class="card"><h3>기수별 이수 현황 <small>정원 대비 수료</small></h3><div class="cols3">${ids.map(courseCard).join('')||'<p class="muted">등록된 기수가 없습니다.</p>'}</div></section>`:''}
   ${statsView('charts')}
   ${asstView()}`;
   const prepBody=()=>`<section class="card"><div class="sumrow s4">
@@ -1631,7 +1634,6 @@ document.addEventListener('click',async e=>{
     case 'dashf':dashF=d.f;dashAll=false;render();break;
     case 'dashtab':dashTab=d.f;dashAll=false;render();break;
     case 'orgtidy':orgTidy();break;
-    case 'orgall':{orgAll=!orgAll;const y=scrollY;render();scrollTo(0,y)}break;
     case 'statf':{statF=d.f;CV.play=true;const y=scrollY;render();scrollTo(0,y)}break;
     case 'dashall':dashAll=!dashAll;render();if(!dashAll){const c=document.getElementById('alertsCard');if(c)c.scrollIntoView({block:'start'})}break;
     case 'toalerts':{const c=document.getElementById('alertsCard');if(c)TSCards.show(c).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}break;
