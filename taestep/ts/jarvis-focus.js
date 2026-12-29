@@ -13,6 +13,7 @@ window.TSFocus = (g, st, its, name) => {
   g.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = g.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; el = e.buttons ? null : hit(e); touch = 0; if (!on) jump(); on = true; at = performance.now(); }, { passive: true });
   g.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') on = false; });
   g.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') { at = performance.now(); return; } const r = g.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; el = hit(e); jump(); w = h = 84; touch = performance.now() + 620; on = false; }, { passive: true });
+  g.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || !e.buttons && !e.pressure) return; const r = g.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; el = null; touch = performance.now() + 320; }, { passive: true }); /* 손가락으로 끄는 동안 따라간다 */
   /* t = 시각, S = 물건 크기, W · H = 화면, ai = 불꽃 자리, front = 맨 앞 메뉴. 돌려주는 값: 불꽃이 기울 방향 · 가까움, 물건을 잡았는지 */
   const step = (t, S, W, H, ai, front) => {
     const dt = Math.min(100, t - last); last = t; if (on && t - at > 5000) on = false; const show = on || t < touch, q = 1 - Math.exp(-dt / 75), qs = 1 - Math.exp(-dt / 130);
@@ -31,7 +32,7 @@ window.TSFocus = (g, st, its, name) => {
     /* 빛이 닿은 물건은 또렷하게, 멀면 조금 옅게 */
     if (on) its.forEach(b => { const m = /translate\(([-\d.]+)px,\s*([-\d.]+)px/.exec(b.style.transform); if (!m) return; const d = Math.hypot(+m[1] + S / 2 - lx, +m[2] + S / 2 - ly) / (H * .42), k = Math.max(0, 1 - d * d); b.style.opacity = Math.min(1, +b.style.opacity * (.8 + .2 * k) + .5 * k).toFixed(2); });
     let ax = 0, ay = 0, an = 0; if (on && ai) { const dx = mx - ai[0], dy = my - ai[1], d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / (ai[2] * 1.1)); ax = dx / d * k; ay = -dy / d * k; an = Math.max(0, 1 - Math.max(0, d - ai[2] * .35) / (ai[2] * .9)); }
-    const qf = 1 - Math.exp(-dt / 260); fx += (ax - fx) * qf; fy += (ay - fy) * qf; near += (an - near) * qf; return { x: fx, y: fy, near, hold: i >= 0 && on };
+    const qf = 1 - Math.exp(-dt / 260); fx += (ax - fx) * qf; fy += (ay - fy) * qf; near += (an - near) * qf; return { x: fx, y: fy, near, hold: i >= 0 && on, pt: show && !el && i < 0 ? [mx, my] : null }; /* pt = 열화상 렌즈를 칠할 자리(물건 · 단추를 잡고 있으면 쉰다) */
   };
   return { step };
 };

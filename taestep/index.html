@@ -33,7 +33,7 @@ const f=()=>{const on=location.hash!=='#slides';g.hidden=!on;g.classList.remove(
 addEventListener('DOMContentLoaded',()=>{f();if(window.TSAccess||typeof TSAccess!=='undefined')TSAccess.modeSwitch(document.getElementById('gateSw'),{cls:'gate-sw'})})})();
 </script>
 <script>/* 메인 화면의 자비스는 메인 화면을 볼 때만 부른다 — 교안 목록(#slides)으로 바로 들어오면 목록이 회선과 계산을 먼저 쓴다 */
-(function(){let done=0;const go=()=>{if(done||location.hash==='#slides')return;done=1;['ts/jarvis-core.js','ts/jarvis-day.js','ts/jarvis-focus.js','ts/jarvis.js'].forEach(u=>{const s=document.createElement('script');s.src=u;s.async=false;document.head.appendChild(s)})};
+(function(){let done=0;const go=()=>{if(done||location.hash==='#slides')return;done=1;['ts/jarvis-core.js','ts/jarvis-day.js','ts/jarvis-focus.js','ts/jarvis-heat.js','ts/jarvis.js'].forEach(u=>{const s=document.createElement('script');s.src=u;s.async=false;document.head.appendChild(s)})};
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',go);else go();addEventListener('hashchange',go);addEventListener('pageshow',go)})();
 </script><script src="ts/holo.js" defer></script>
 <header class="top hm-top">

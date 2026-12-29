@@ -147,9 +147,11 @@
 .jv-lt.b { z-index: 12; mix-blend-mode: color-dodge; background: radial-gradient(circle, rgb(140, 134, 128) 0, rgb(132, 126, 120) 2%, rgb(84, 80, 76) 4%, rgb(30, 28, 27) 5.8%, #000 7.2%); } /* 빛이 닿은 곳의 그림을 실제로 밝힌다 */
 .gate.jv.lit .jv-lt { opacity: 1; } .gate.jv.lit .jv-bg.on { opacity: 1; }
 .jv-rt { position: absolute; z-index: 141; left: 0; top: 0; width: 46px; height: 46px; pointer-events: none; opacity: 0; transition: opacity .25s ease; will-change: transform; } .jv-rt.on { opacity: 1; }
-.jv-rt svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--or); transition: opacity .16s; } .jv-rt svg * { vector-effect: non-scaling-stroke; } .jv-rt circle { stroke: var(--ink); stroke-width: 1.4; opacity: .62; } .jv-rt path { stroke-width: 2.6; stroke-linecap: round; } .jv-rt .k { stroke-width: 1.5; opacity: .85; }
+.jv-rt svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--or); transition: opacity .16s; } .gate.jv .jv-rt:not(.bx) svg { filter: drop-shadow(0 0 1.5px #0E0F10) drop-shadow(0 0 2px #0E0F10); } .jv-rt:not(.lk) path { stroke: var(--ink); } .jv-rt svg * { vector-effect: non-scaling-stroke; } .jv-rt circle { stroke: var(--ink); stroke-width: 1.4; opacity: .62; } .jv-rt path { stroke-width: 2.6; stroke-linecap: round; } .jv-rt .k { stroke-width: 1.5; opacity: .85; }
 .jv-rt svg g { transform-origin: 50px 50px; animation: jvAim 5s linear infinite; } .jv-rt.lk svg g { animation-duration: 2.2s; } @keyframes jvAim { to { transform: rotate(360deg); } }
 .jv-rt i { position: absolute; width: 11px; height: 11px; border: 2px solid var(--or); opacity: 0; transition: opacity .16s; } .jv-rt i:nth-of-type(1) { left: 0; top: 0; border-width: 2px 0 0 2px; } .jv-rt i:nth-of-type(2) { right: 0; top: 0; border-width: 2px 2px 0 0; } .jv-rt i:nth-of-type(3) { right: 0; bottom: 0; border-width: 0 2px 2px 0; } .jv-rt i:nth-of-type(4) { left: 0; bottom: 0; border-width: 0 0 2px 2px; }
 .jv-rt.bx svg { opacity: 0; } .jv-rt.bx i { opacity: 1; }
 .jv-rt b { position: absolute; left: 50%; top: calc(100% + 7px); translate: -50% 0; padding: 3px 11px; border-radius: 6px; background: rgba(14, 15, 16, .9); font-size: 16px; line-height: 1.4; font-weight: 700; color: var(--ink); white-space: nowrap; opacity: 0; transition: opacity .16s; } .jv-rt.nm b { opacity: 1; }
 @media (min-width: 1700px) and (min-height: 900px) { .jv-rt b { font-size: 19px; } }
+/* 열화상 렌즈(2026-12-30 사용자 요청, 동작은 jarvis-heat.js) */
+.jv-st .jv-ht { z-index: 52; }
