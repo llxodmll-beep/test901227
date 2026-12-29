@@ -105,7 +105,7 @@ if AN == 'hand':
 else: SWAY = []
 if AN == 'atk':      # 뒤따라 온 구조대원이 걸어 들어온다
     WM = [person('resc', 'w%d' % i, 4) for i in range(10)]
-    WM = [person('rescM', 'w%d' % i, 4) for i in range(10)]; walkers(WM, [(2.0, -11.6), (6.6, -10.6), (11.0, -3.4)], [(2.6, 0, 0), (1.2, -.5, .31), (0, .4, .62)], 1.4)
+    WM = [person('rescM', 'w%d' % i, 4) for i in range(10)]; walkers(WM, [(2.0, -11.6), (6.6, -10.6), (11.0, -3.4)] if CUT != 'ask' else [(6.8, -11.0), (10.6, -10.2), (13.2, -4.4)], [(2.6, 0, 0), (1.2, -.5, .31), (0, .4, .62)], 1.4)
 if AN == 'crit':
     WM = [person('crewM', 'w%d' % i, 2) for i in range(10)]
     walkers(WM, EXITP, [(.4, 0, 0), (1.9, .5, .37), (4.4, -.2, .74), (6.6, .4, .1), (9.4, -.3, .5), (11.8, .3, .85)], 1.95)
