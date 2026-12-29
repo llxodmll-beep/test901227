@@ -142,11 +142,35 @@ def figures(s, n):
     for e, g in add: els.insert(els.index(e), g)
 
 
+def covers(s):
+    """표지 · 부 시작 쪽(2026-12-30 사용자 요청 「표지도 다듬기」). 표지의 자리는 사용자가 고른 「왼쪽 정렬」 그대로, 굵기와 선만. 부 시작 쪽 셋은 제목 크기 · 높이를 하나로"""
+    els = s['els']; tx = lambda e: re.sub('<[^>]+>', '', e.get('html') or '')
+    if s['id'] == 'cover':
+        for e in els:
+            if e['type'] == 'text' and e.get('weight') == 900: e.update(weight=800, ls=-.05)
+            elif e['type'] == 'shape' and e['x'] == 412: e.update(fill='rgba(255,255,255,.38)', h=2)
+            elif e['type'] == 'shape' and e['x'] == 96 and e['w'] == 6: e.update(w=4, shape='round', radius=2, fill='#F0863A')
+        return
+    if s['id'] not in ('p1', 'p2', 'p3'): return
+    top = next(e for e in els if tx(e) in ('1부', '2부', '3부')); dy = 240 - top['y']; big = [e for e in els if e['type'] == 'text' and e.get('fs', 0) in (88, 76) and e['w'] == 860]
+    top['y'] = 240
+    for e in els:
+        if e['type'] == 'shape' and e['x'] == 196: e.update(y=e['y'] + dy, w=132, h=3, fill='#F0863A')
+        elif e['type'] == 'shape' and e['w'] == 560: e.update(h=1.5, fill='rgba(255,255,255,.16)')
+        elif e['type'] == 'shape' and e['w'] == 356:
+            hot = e.get('stroke') == OR; e.update(fill='rgba(62,33,24,.88)' if hot else 'rgba(13,20,39,.8)', stroke='rgba(240,150,84,.72)' if hot else 'rgba(255,255,255,.16)', sw=2 if hot else 1.5, radius=14)
+    for k, e in enumerate(big): e.update(fs=84, h=104, y=316 + 104 * k)
+    if s['id'] == 'p3':
+        for e in els:
+            if e['type'] == 'text' and e['h'] == 160: e.update(y=580, color='#E4EAF5')
+    i = max(k for k, e in enumerate(els) if e['type'] == 'image' and 'shade-left' in e['src']); els.insert(i + 1, dict(els[i], id=els[i]['id'] + 'b', w=1150))      # 글 뒤의 나무 · 집을 한 번 더 가라앉힌다
+
+
 def polish(slides):
     N = 0
     for n_, s in enumerate(slides, 1):
         s['els'], n = tiles(s['els']); N += n
-        if not s['id'].startswith('ex-'): rest(s); scene(s); figures(s, n_); continue
+        if not s['id'].startswith('ex-'): rest(s); scene(s); figures(s, n_); covers(s); continue
         heads = [e for e in s['els'] if e['type'] == 'text' and e['x'] == 746 and e['h'] in (54, 58)]
         for e in s['els']:
             t = e['type']; f = e.get('fill')
