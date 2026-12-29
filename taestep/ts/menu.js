@@ -204,6 +204,12 @@ html nav.side .tsm-fold.here{color:#fff;box-shadow:inset 3px 0 0 #F0863A}
 /* 그래도 다 안 들어가는 화면(휴대전화 가로 등): 아래에 더 있다는 것을 아래 줄에 알린다 */
 .tsm-ls.more+.tsm-ft{display:block;border-top-color:rgba(221,221,219,.34)}.tsm-ls.more+.tsm-ft::before{content:'↓ 아래에 메뉴가 더 있습니다 · ';color:#F8F8F6;font-weight:700}
 @media (pointer:coarse){.tsm-ls.more+.tsm-ft{font-size:0}.tsm-ls.more+.tsm-ft::before{content:'↓ 아래에 메뉴가 더 있습니다';font-size:12.5px}}`; document.head.appendChild(st5);
+  /* 메뉴 줄 자리 고정(2026-12-29 정기 8회차 · 보편적): 넓은 화면에서는 어느 화면이든 아래로 내려도 메뉴 줄이 위에 남고, 화면을 옮겨도 같은 자리에 있다.
+     전에는 드론 · 지도 · 센터만 메뉴가 함께 사라졌다. 위에 붙는 다른 줄(센터 탭 · 드론 왼쪽 메뉴 등)은 머리줄 높이(--tsmh)만큼 아래에 붙는다. 휴대폰 · 낮은 화면은 자리가 아까워 전처럼 함께 올라간다 */
+  if (/^(drone|doc|indoor|ictc|send|library|skin)$/.test(cur)) { const R = document.documentElement, H = document.querySelector('header.top'), st8 = document.createElement('style'); R.classList.add('tsm-pg'); st8.textContent = `@media screen and (min-width:901px) and (min-height:521px){html.tsm-pg{scroll-padding-top:calc(var(--tsmh,65px) + 10px)}html.tsm-pg:not(.field) header.top{position:sticky;top:0;z-index:20;padding:10px max(18px,env(safe-area-inset-right,0px)) 10px max(18px,env(safe-area-inset-left,0px))}
+html.tsm-pg :is(#alertsCard,#pointCard){scroll-margin-top:0}
+html.tsm-pg nav.tabs,html.tsm-pg[data-tsm=drone] nav.side,html.tsm-pg .stdbar{top:var(--tsmh,65px)}html.tsm-pg[data-tsm=drone] nav.side{min-height:calc(100vh - var(--tsmh,65px))}}`; document.head.appendChild(st8); R.dataset.tsm = cur;
+    if (H && window.ResizeObserver) new ResizeObserver(() => R.style.setProperty('--tsmh', H.offsetHeight + 'px')).observe(H); }
   const nav = document.createElement('nav'); nav.className = 'tsm'; nav.setAttribute('aria-label', 'TAESTEP 메뉴');
   nav.innerHTML = '<button type="button" class="tsm-all" aria-haspopup="dialog" aria-expanded="false" aria-controls="tsmSide" title="전체 메뉴 — 묶음별로 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>메뉴</span></button>'
     + ['home', 'deck', 'drone', 'doc', 'indoor', 'ictc', 'send', 'library', 'skin'].map(k => groups.flatMap(g => g[1]).find(x => x[0] === k)).map(([k, t, h, adm, nm, ds]) => `<a href="${h}" title="${nm} — ${ds}"${k === cur ? ' class="on" aria-current="page"' : ''}${adm ? ' data-adm' : ''}><i>${mini(k)}</i>${t}</a>`).join('');
