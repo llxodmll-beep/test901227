@@ -187,8 +187,6 @@ namespace TaePlan
                     int dia = Math.Max(ns.Width, ns.Height) + S(8);
                     var cr = new RectangleF(nr.X + ns.Width / 2f - dia / 2f, nr.Y + ns.Height / 2f - dia / 2f, dia, dia);
                     g.SmoothingMode = SmoothingMode.AntiAlias;
-                    for (int gl = 3; gl >= 1; gl--)          // 오늘: 은은한 빛
-                        using (var gb = new SolidBrush(Color.FromArgb(22, Theme.Cyan))) g.FillEllipse(gb, cr.X - gl * S(2), cr.Y - gl * S(2), cr.Width + gl * S(4), cr.Height + gl * S(4));
                     using (var b = new SolidBrush(Theme.Cyan))
                         if (d.Day == 1) using (var p = Theme.Round(cr.Width < ns.Width + S(10) ? new RectangleF(nr.X - S(5), cr.Y, ns.Width + S(10), dia) : cr, dia / 2)) g.FillPath(b, p);
                         else g.FillEllipse(b, cr);

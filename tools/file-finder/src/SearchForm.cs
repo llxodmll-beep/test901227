@@ -103,7 +103,7 @@ namespace QuickFind
             }
             // 본문도 찾기: 문서 안의 글까지 (한글 · PDF · 워드 · 엑셀 · PPT · 글 파일)
             bodyOn = app.Cfg.GetBool("body", true);
-            bodyChip = new Chip("본문도 찾기") { Font = new Font("Malgun Gothic", 9.5f), On = bodyOn, OnColor = Theme.Orange, Margin = new Padding(S(14), 0, S(4), 0) };
+            bodyChip = new Chip("본문도 찾기") { Font = new Font("Malgun Gothic", 9.5f), On = bodyOn, OnColor = Theme.Slate, Margin = new Padding(S(14), 0, S(4), 0) };
             bodyChip.Size = new Size(bodyChip.Measure().Width + S(14), bodyChip.Measure().Height);
             bodyChip.Text = (bodyOn ? "✓ " : "") + "본문도 찾기";
             bodyChip.Click += (s2, e2) => SetBody(!bodyOn);
@@ -292,6 +292,8 @@ namespace QuickFind
         }
 
         void Note(string s) { note = s; noteUntil = DateTime.Now.AddSeconds(4); status.Invalidate(); }
+        /// <summary>검색 중 오류 알림(시험용으로 따로 둠)</summary>
+        public void FailNote() { Note("찾는 중 문제가 생겼습니다. 다시 찾아 보세요(기록: error.log)"); }
 
         // ── 목록 그리기 ──────────────────────────────────
         bool fitting;
@@ -352,13 +354,9 @@ namespace QuickFind
             g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
             using (var p = Theme.Round(r, S(9)))
             {
-                using (var b = new System.Drawing.Drawing2D.LinearGradientBrush(r, Theme.Mix(c, Color.White, 0.18f), Theme.Mix(c, Color.Black, 0.12f), 90f)) g.FillPath(b, p);
-                using (var pen = new Pen(Color.FromArgb(70, 255, 255, 255))) g.DrawPath(pen, p);
+                // 단색(3.19 — 광택 · 그라데이션 뺌)
+                using (var b = new SolidBrush(Theme.Mix(c, Theme.Bg2, 0.12f))) g.FillPath(b, p);
             }
-            // 위쪽 광택
-            var gl = new Rectangle(r.X + 1, r.Y + 1, r.Width - 2, r.Height / 2);
-            using (var p = Theme.Round(gl, S(8)))
-            using (var b = new SolidBrush(Color.FromArgb(26, 255, 255, 255))) g.FillPath(b, p);
             g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.Default;
             using (var f = new Font(label.Length >= 4 || label == "폴더" ? "Malgun Gothic" : "Segoe UI", label.Length >= 4 ? 6.5f : 7.5f, FontStyle.Bold))
                 TextRenderer.DrawText(g, label, f, r, Color.White, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
@@ -441,9 +439,9 @@ namespace QuickFind
                 var ts = TextRenderer.MeasureText(g, tag, fTag, Size.Empty, TextFormatFlags.NoPadding);
                 var tr = new Rectangle(pr.X, pr.Y + (fSmall.Height - ts.Height) / 2 - S(1), ts.Width + S(10), ts.Height + S(2));
                 g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
-                using (var gp = Theme.Round(tr, S(4))) using (var tb = new SolidBrush(Color.FromArgb(60, Theme.Orange))) g.FillPath(tb, gp);
+                using (var gp = Theme.Round(tr, S(4))) using (var tb = new SolidBrush(Color.FromArgb(60, Theme.Slate))) g.FillPath(tb, gp);
                 g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.Default;
-                TextRenderer.DrawText(g, tag, fTag, tr, Theme.Orange, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+                TextRenderer.DrawText(g, tag, fTag, tr, Theme.Text, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
                 var sr2 = new Rectangle(tr.Right + S(8), pr.Y, pr.Right - tr.Right - S(8), pr.Height);
                 DrawHighlighted(g, info.Snip, sr2, sel, fSmall, sel ? Theme.Text : Theme.Muted);
             }
@@ -632,7 +630,15 @@ namespace QuickFind
                 return new object[] { r, t, snips, nb };
             }).ContinueWith(task =>
             {
-                if (my != seq || task.IsFaulted) return;
+                if (my != seq) return;
+                if (task.IsFaulted)
+                {
+                    // 3.19: 조용히 멈추지 않는다 — error.log 에 적고 아래 띠에 짧게 알림(MessageBox 쓰지 않음)
+                    var err = task.Exception != null ? task.Exception.GetBaseException() : new Exception("알 수 없는 오류");
+                    Bg.Tell("파일 찾기 검색", err);
+                    FailNote();
+                    return;
+                }
                 // 같은 검색어를 새로 고칠 때는 고른 줄 · 보던 자리를 그대로 둔다(맨 위로 튀지 않게)
                 bool keep = q == shownQuery && c == shownCat && results.Length > 0;
                 List<string> keepSel = keep ? SelectedPaths() : null;
