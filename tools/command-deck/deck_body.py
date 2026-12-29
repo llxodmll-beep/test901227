@@ -65,7 +65,14 @@ def cards3(items, y=250, h=600, step0=0):
     for i, (im, a, b_, c) in enumerate(items):
         x = 96 + i * 586; o += [S(x, y, 556, h, 'rgba(13,20,39,.86)', radius=12, stroke='rgba(255,255,255,.18)', sw=1.5, anim='rise', delay=i * .15, rd=0), I(x, y, 556, 290, crop(im), mask='round', radius=12, anim='fade', delay=i * .15 + .1), S(x + 28, y + 322, 54, 54, OR, str(i + 1), 32, '#0B1121', 27, shape='ellipse', delay=i * .15 + .15, ls=0), T(x + 98, y + 318, 440, 64, a, 44, INK, 800, delay=i * .15 + .2), T(x + 28, y + 396, 500, 100, b_, 32, SUB, 600, delay=i * .15 + .25), T(x + 28, y + h - 70, 500, 44, c, 28, ORL, 700, delay=i * .15 + .3)]
     return o
-slide('goals', back(still('def'), .84) + head('도입', '이 교육이 끝나면 세 가지를 할 수 있다', '학습목표') + cards3([('cmd', '설명한다', '실기평가의 진행 방식과<br>합격 조건 두 가지', '1부'), ('roof', '연결한다', '지표 14개를 출동부터<br>완진까지 현장 순서에', '2부 · 3부'), ('order', '말한다', '핵심 낱말을 넣어<br>무전으로 지시하고 보고', '3부')]) + band('끝나기 전에 %s로 스스로 확인한다' % B('무전 말하기 연습 · 확인 문제'), 1),
+# 5쪽 「학습목표」: 선착대장 5쪽과 같은 짜임 · 등장 차례(2026-12-30 사용자 요청). 배경과 칸 그림은 공장 화재 반복 영상(goals_pics.py), 글은 지휘대장 것
+GP = {'media/firstin-g-evalroom3-nt2-k.webp': ('room', '평가장. 왼쪽에서 응시자가 공장 화재 화면을 보며 무전하고 오른쪽에서 평가관 3명이 채점한다.'), 'media/firstin-s-dx-size-kba.webp': ('fire', '불타는 공장. 창문과 처마에서 불길이 나오고 대원들이 물을 뿌린다.'), 'media/firstin-s-dx-say-iba.webp': ('say', '파란 헬멧을 쓴 지휘대장이 불빛 앞에서 무전기로 말한다.')}
+gl = copy.deepcopy(FD['goals']['els']); gl[0] = I(0, 0, 1920, 1080, 'command-ask-c.webp', vsrc='media/command-v-ask-c.mp4', loop=True, rk=1)
+for e in gl[1:]:
+    if e.get('src') in GP: gn, ga = GP[e['src']]; e.update(src='media/command-s-goal-%s-a.webp' % gn, vsrc='media/command-v-goal-%s-a.mp4' % gn, loop=True, alt=ga)
+    if e.get('html') == '지표 13개를 출동부터<br>이양까지 현장 순서에': e['html'] = '지표 14개를 출동부터<br>완진까지 현장 순서에'
+    if e.get('html') == '핵심 단어를 넣어<br>무전으로 지시하고 보고': e['html'] = '핵심 낱말을 넣어<br>무전으로 지시하고 보고'
+slide('goals', gl,
   N('1분', 1, '''"오늘 교육이 끝나면 세 가지를 할 수 있어야 합니다."
 하나, 평가가 어떻게 진행되고 합격 조건 두 가지가 무엇인지 말한다. 둘, 지표 14개를 출동부터 완진까지 현장 순서에 연결한다. 셋, 핵심 낱말을 넣어 무전으로 지시하고 보고한다.
 (클릭) 끝나기 전에 말하기 연습 5분과 확인 문제 3개가 있다.''', '교육 목표는 평가표의 항목을 바탕으로 이 교안에서 정한 것이다.'), '1분', '도입')

@@ -7209,6 +7209,18 @@
    "name": "지휘대장 공장 화재 · 지휘하는 지휘대장"
   },
   {
+   "src": "media/command-s-goal-room-a.webp",
+   "name": "지휘대장 학습목표 · 공장 화재 평가장"
+  },
+  {
+   "src": "media/command-s-goal-fire-a.webp",
+   "name": "지휘대장 학습목표 · 불타는 공장"
+  },
+  {
+   "src": "media/command-s-goal-say-a.webp",
+   "name": "지휘대장 학습목표 · 무전하는 지휘대장"
+  },
+  {
    "src": "media/command-judges-c.webp",
    "name": "지휘대장 · 평가관 3명(공장 화재 화면)"
   },
