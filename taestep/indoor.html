@@ -64,6 +64,11 @@ main.wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:0;min-heigh
 .mapbox img{display:block;width:100%;height:auto;pointer-events:none}
 .mapbox svg.ov{position:absolute;inset:0;width:100%;height:100%}
 .mapbox.rec{cursor:crosshair}
+.dropz{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(13,12,13,.78);padding:20px}.dropz[hidden]{display:none}
+.dropz>div{display:grid;gap:8px;justify-items:center;text-align:center;border:2px dashed var(--accent);border-radius:12px;padding:44px 52px;pointer-events:none}.dropz b{font-size:24px}.dropz span{font-size:16px;color:var(--muted)}
+.putrow{display:grid;grid-template-columns:104px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.putrow img{width:104px;height:74px;object-fit:contain;background:#fff;border-radius:6px}.putrow input{width:100%;min-height:44px;font-size:16px;padding:0 12px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;color-scheme:dark}.putrow small{display:block;margin-top:4px;font-size:14px;color:var(--muted);overflow-wrap:anywhere}.putrow small.w{color:var(--accent)}
+#dlgPut{width:min(560px,94vw)}#dlgPut .btn{min-height:44px;font-size:16px}html.field #bPut{display:none}@media (max-width:480px){.putrow{grid-template-columns:76px 1fr auto;gap:8px}.putrow img{width:76px;height:56px}}
 /* 층이 많으면 고른 층만 진하게, 나머지는 비쳐 보이게(위층이 아래층을 가리지 않도록) */
 .plane.thin{background:rgba(255,255,255,.10)!important;box-shadow:none!important}.plane.thin>img{opacity:.22!important}
 .altseg{margin:0 0 10px}.altseg[hidden]{display:none}.altseg button{font-size:16px!important;min-height:40px;padding:7px 16px}@media (pointer:coarse){.altseg button{min-height:44px}}
@@ -373,6 +378,8 @@ table.list .gh td{padding:2px 6px}table.list tr.gh{cursor:default}.gh .fd{margin
   </div>
   <div class="htools">
     <div id="modeSw" hidden></div>
+    <button class="btn" id="bPut" data-admin title="도면 사진 · PDF · 도면 묶음 파일을 고르거나 화면에 끌어다 놓으세요">도면 넣기</button>
+    <input type="file" id="fPut" accept="image/*,application/pdf,.pdf,.json,application/json" multiple hidden>
     <span class="hlab" data-admin>기록</span>
     <button class="btn field" id="bField" data-admin>현장 기록 모드</button>
     <button class="btn pri" id="bDemo" data-admin>▶ 시연 재생</button>
@@ -450,6 +457,15 @@ table.list .gh td{padding:2px 6px}table.list tr.gh{cursor:default}.gh .fd{margin
   </aside>
 </main>
 
+<div class="dropz" id="dropz" hidden><div><b>여기에 놓으세요</b><span>도면 사진 · PDF · 도면 묶음 파일(.json) · 여러 개도 됩니다</span></div></div>
+<dialog id="dlgPut">
+  <h3>도면 넣기</h3>
+  <p class="note" style="margin:0 0 10px;font-size:14px">층 이름이 맞는지 보고 [넣기]를 누르세요. 이름은 파일 이름에서 가져온 것이라 고칠 수 있습니다.</p>
+  <div id="putRows"></div>
+  <datalist id="putNames"></datalist>
+  <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" id="bPutNo">취소</button><button class="btn pri" id="bPutOk">넣기</button></div>
+</dialog>
+
 <dialog id="dlgFloor">
   <h3>층·도면 관리</h3>
   <div class="row" style="margin-bottom:10px;flex-wrap:wrap"><label class="note" for="iFloorH" style="font-weight:700;color:var(--ink)">층 높이(바닥에서 위층 바닥까지)</label><input id="iFloorH" type="number" min="2" max="12" step="0.1" inputmode="decimal"><b>m</b></div>
@@ -458,7 +474,7 @@ table.list .gh td{padding:2px 6px}table.list tr.gh{cursor:default}.gh .fd{margin
     <button class="btn" id="bAddFloor">+ 층 추가</button>
     <button class="btn pri" id="bCloseFloor">닫기</button>
   </div>
-  <details class="pf"><summary>도면 넣는 법</summary><div class="pf-in"><p class="note" style="margin:0">층마다 도면을 넣으세요. 사진·스캔 그림과 <b>PDF</b> 모두 됩니다(손으로 그린 약도 사진도 됨). 넣은 뒤 위쪽 「도면 → 축척 맞추기」로 길이를 아는 두 점을 찍으면 거리가 저절로 계산됩니다. 「도면 가로 실제 길이」를 알면 직접 넣어도 됩니다. 받은 <b>도면 묶음 파일(.json)</b>은 [도구 더 보기 → 백업 불러오기]로 넣으면 층별로 한 번에 들어가고, 측정 기록은 지워지지 않습니다.</p></div></details>
+  <details class="pf"><summary>도면 넣는 법</summary><div class="pf-in"><p class="note" style="margin:0">층마다 도면을 넣으세요. 사진·스캔 그림과 <b>PDF</b> 모두 됩니다(손으로 그린 약도 사진도 됨). 넣은 뒤 위쪽 「도면 → 축척 맞추기」로 길이를 아는 두 점을 찍으면 거리가 저절로 계산됩니다. 「도면 가로 실제 길이」를 알면 직접 넣어도 됩니다. 위쪽 <b>[도면 넣기]</b>를 쓰거나 화면에 파일을 끌어다 놓으면 여러 장이 한 번에 들어갑니다(도면 묶음 파일도 됨).</p></div></details>
   <input type="file" id="fPlan" accept="image/*,application/pdf,.pdf" hidden>
 </dialog>
 
@@ -943,8 +959,8 @@ $('#bCsv').onclick = () => {
 };
 $('#bBackup').onclick = () => { const o = JSON.parse(JSON.stringify(P)); o.floors.forEach(f => delete f._ar); download(`실내드론_백업_${stamp()}_${nowStr().replace(/:/g, '')}.json`, JSON.stringify({ kind: 'taestep-indoor', ...o }), 'application/json'); P.bkAt = Date.now(); save(); renderField(); toast('백업 파일을 내려받았습니다 · 다운로드 폴더를 확인하세요'); };
 $('#bRestore').onclick = () => $('#fRestore').click();
-$('#fRestore').onchange = async e => {
-  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+$('#fRestore').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) restoreFile(f); };
+async function restoreFile(f){
   try {
     const o = JSON.parse(await f.text());
     if (o.kind !== 'taestep-indoor' || !Array.isArray(o.floors)) throw new Error('실내 드론 백업 파일이 아닙니다');
@@ -952,7 +968,7 @@ $('#fRestore').onchange = async e => {
     if (P.points.length && !P.sample && !confirm('지금 기록을 백업 파일 내용으로 바꿉니다. 계속할까요?')) return;
     delete o.kind; P = o; P.bkAt = Date.now(); hist = []; ui.floor = firstFloor(); ui.sel = null; save(); renderAll(); toast('백업을 불러왔습니다');
   } catch (err) { toast('불러오지 못했습니다: ' + err.message); }
-};
+}
 
 /* 도면 묶음 파일(plans: true): 도면만 넣는다. 측정 기록이 있는 층 · 내가 넣은 다른 층은 지우지 않고 둔다 */
 const firstFloor = () => (P.floors.find(f => f.main) || P.floors[0]).id;
@@ -1168,19 +1184,94 @@ async function doWarp(gw, gh){
 
 /* PDF 도면: 앱에 들어 있는 pdf.js(ts/vendor/pdfjs, DOC MASTER 와 같은 것)로 한 쪽을 그림으로 바꾼다 */
 let pdfLib = null; const pdfBase = new URL('ts/vendor/pdfjs/', location.href).href;
-async function pdfToImage(file){
+async function pdfToImage(file, all){
   if (!pdfLib) { pdfLib = await import(pdfBase + 'pdf.min.mjs'); pdfLib.GlobalWorkerOptions.workerSrc = pdfBase + 'pdf.worker.min.mjs'; }
   const doc = await pdfLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), cMapUrl: pdfBase + 'cmaps/', cMapPacked: true, standardFontDataUrl: pdfBase + 'standard_fonts/' }).promise;
   try {
     let n = 1;
+    if (all) { const out = []; for (let i = 1; i <= Math.min(doc.numPages, 30); i++) out.push(await pageImg(i)); return out; }
     if (doc.numPages > 1) { const a = prompt(`PDF가 ${doc.numPages}쪽입니다. 몇 쪽을 이 층 도면으로 쓸까요?`, '1'); if (a === null) return null; n = Math.min(doc.numPages, Math.max(1, parseInt(a, 10) || 1)); }
+    return await pageImg(n);
+  } finally { try { doc.destroy(); } catch (e) { } }
+  async function pageImg(n){
     const pg = await doc.getPage(n), b = pg.getViewport({ scale: 1 }), vp = pg.getViewport({ scale: Math.min(2400 / b.width, 3000 / b.height) });
     const c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
     const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
     await pg.render({ canvasContext: x, viewport: vp }).promise;
     return c.toDataURL('image/jpeg', .92);
-  } finally { try { doc.destroy(); } catch (e) { } }
+  }
 }
+
+/* 도면 넣기(2026-12-29 사용자 요청): 단추 · 끌어다 놓기 · 붙여넣기 → 파일 이름에서 층을 알아내 한 번에. 측정 기록은 지우지 않는다 */
+let putList = [];
+function floorName(s){
+  s = s.normalize('NFC').replace(/\.[a-z0-9]+$/i, ''); let m;
+  if (/배치도/.test(s)) return '배치도';
+  if ((m = s.match(/(?:옥탑|PH)\s*(\d+)?/i))) return '옥탑' + (m[1] || 1) + '층';
+  if (/옥상|지붕/.test(s)) return '옥상';
+  if ((m = s.match(/지하\s*(\d+)?/)) || (m = s.match(/(?:^|[^a-z0-9])B(\d)(?:F|층|[^a-z0-9]|$)/i))) return m[1] ? `지하${m[1]}층` : '지하';
+  if ((m = s.match(/(\d+)\s*층/)) || (m = s.match(/(?:^|[^a-z0-9])(\d{1,2})\s*F(?:[^a-z]|$)/i))) return +m[1] + '층';
+  return '';
+}
+const floorLv = n => { let m; return /배치도/.test(n) ? 999 : (m = n.match(/지하\s*(\d+)?/)) ? -(m[1] || 1) : (m = n.match(/옥탑\s*(\d+)?/)) ? 100 + +(m[1] || 1) : /옥상|지붕/.test(n) ? 200 : (m = n.match(/(\d+)\s*층/)) ? +m[1] : null; };
+const readUrl = file => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => no(r.error); r.readAsDataURL(file); });
+async function planImage(url){ // 가로 2400px 까지 줄이고 투명한 곳은 흰색으로
+  const im = new Image(); im.src = url; await im.decode();
+  const k = Math.min(1, 2400 / im.naturalWidth), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+  return { img: c.toDataURL('image/jpeg', .88), ar: c.height / c.width };
+}
+async function putFiles(files){
+  files = [...files]; if (!files.length) return;
+  const js = files.find(f => /\.json$/i.test(f.name) || /json$/.test(f.type)); if (js) return restoreFile(js);
+  if (P.floors.length && document.querySelector('dialog[open]:not(#dlgPut)')) document.querySelectorAll('dialog[open]').forEach(d => d.close());
+  const bad = [], add = []; toast('도면을 읽는 중…');
+  for (const f of files) {
+    const nm = f.name || '붙여넣은 그림';
+    try {
+      if (/\.pdf$/i.test(nm) || /pdf$/.test(f.type)) { const pg = await pdfToImage(f, true); for (let i = 0; i < pg.length; i++) add.push({ ...await planImage(pg[i]), src: pg.length > 1 ? `${nm} · ${i + 1}쪽` : nm, name: pg.length > 1 ? '' : floorName(nm) }); }
+      else add.push({ ...await planImage(await readUrl(f)), src: nm, name: floorName(nm) });
+    } catch (e) { bad.push(nm); }
+  }
+  if (bad.length) toast(`읽지 못한 파일: ${bad.join(', ')} · 사진(JPG · PNG)이나 PDF 로 저장해 넣어 주세요`);
+  if (!add.length) return;
+  putList = $('#dlgPut').open ? putList.concat(add) : add;
+  // 이름을 못 알아낸 것: 한 장이면 지금 보고 있는 층, 여러 장이면 비어 있는 층부터 차례로
+  const used = new Set(putList.map(p => p.name).filter(Boolean)); let n = 1;
+  putList.forEach(p => { if (p.name) return; if (putList.length === 1 && !P.sample) p.name = curF().name; else { while (used.has(n + '층')) n++; p.name = n + '층'; } used.add(p.name); });
+  renderPut(); if (!$('#dlgPut').open) $('#dlgPut').showModal();
+  if (!bad.length) $('#toast').classList.remove('on');
+}
+const putMsg = (p, i) => { const f = !P.sample && P.floors.find(q => q.name === p.name.trim());
+  if (!p.name.trim()) return ['층 이름을 적어 주세요', 1]; if (putList.some((q, j) => j < i && q.name.trim() === p.name.trim())) return ['위와 층 이름이 같습니다', 1];
+  if (f && f.img) return [P.points.some(q => q.floor === f.id) ? '있던 도면을 바꿉니다 · 측정 지점은 남지만 자리가 어긋날 수 있습니다' : '있던 도면을 바꿉니다', 1]; return [p.src, 0]; };
+function paintPut(){ putList.forEach((p, i) => { const [t, w] = putMsg(p, i), el = $(`#putRows [data-i="${i}"] small`); el.textContent = t; el.classList.toggle('w', !!w); });
+  $('#bPutOk').textContent = `${putList.length}장 넣기`; $('#bPutOk').disabled = putList.some((p, i) => !p.name.trim() || putList.some((q, j) => j < i && q.name.trim() === p.name.trim())); }
+function renderPut(){
+  $('#putNames').innerHTML = [...new Set((P.sample ? [] : P.floors.map(f => f.name)).concat(['지하', '1층', '2층', '3층', '4층', '옥탑1층', '배치도']))].map(n => `<option value="${esc(n)}">`).join('');
+  $('#putRows').innerHTML = putList.map((p, i) => `<div class="putrow" data-i="${i}"><img src="${p.img}" alt=""><div><input list="putNames" value="${esc(p.name)}" aria-label="층 이름" placeholder="예: 1층"><small></small></div><button class="btn" data-x aria-label="${esc(p.src)} 빼기">빼기</button></div>`).join(''); paintPut();
+}
+$('#putRows').addEventListener('input', e => { putList[e.target.closest('[data-i]').dataset.i].name = e.target.value; paintPut(); });
+$('#putRows').addEventListener('click', e => { if (!e.target.closest('[data-x]')) return; putList.splice(e.target.closest('[data-i]').dataset.i, 1); if (putList.length) renderPut(); else $('#dlgPut').close(); });
+$('#bPutNo').onclick = () => $('#dlgPut').close(); $('#dlgPut').addEventListener('close', () => { putList = []; });
+$('#bPutOk').onclick = () => {
+  if (P.sample) { leaveSample(); P.floors = []; }
+  let first = null; const N = putList.length;
+  putList.forEach(p => {
+    const name = p.name.trim(); let f = P.floors.find(q => q.name === name);
+    if (!f) { f = { id: uid(), name }; const lv = floorLv(name), at = lv == null ? -1 : P.floors.findIndex(q => { const v = floorLv(q.name); return v != null && v > lv; }); if (at < 0) P.floors.push(f); else P.floors.splice(at, 0, f); }
+    ['scale', 'alt', 'imgName'].forEach(k => delete f[k]); Object.assign(f, { img: p.img, _ar: p.ar, wm: null, dim: 0 }); if (/배치도/.test(name)) f.site = true; first = first || f.id;
+  });
+  P.floors = P.floors.filter(f => f.img || P.floors.length === 1 || P.points.some(p => p.floor === f.id) || f.name !== '1층'); // 처음부터 있던 빈 1층은 치운다
+  $('#dlgPut').close(); tool.undo = null; ui.floor = first; ui.sel = null; ui.view = '2d'; ui.mode = 'off'; ui.alt = false; save(); renderAll();
+  toast(`도면 ${N}장을 넣었습니다 · 거리를 재려면 「도면 손질 → 축척 맞추기」를 하세요`);
+};
+$('#bPut').onclick = () => $('#fPut').click();
+$('#fPut').onchange = e => { const f = [...e.target.files]; e.target.value = ''; putFiles(f); };
+{ const isF = e => e.dataTransfer && [...e.dataTransfer.types].includes('Files'), can = () => document.documentElement.classList.contains('is-admin') && P && !ui.field; let t = 0;
+  addEventListener('dragover', e => { if (!isF(e)) return; e.preventDefault(); if (!can()) return; $('#dropz').hidden = !!$('#dlgPut').open; clearTimeout(t); t = setTimeout(() => { $('#dropz').hidden = true; }, 400); });
+  addEventListener('drop', e => { if (!isF(e)) return; e.preventDefault(); clearTimeout(t); $('#dropz').hidden = true; if (can()) putFiles(e.dataTransfer.files); });
+  addEventListener('paste', e => { const f = [...(e.clipboardData ? e.clipboardData.files : [])].filter(x => /^image\/|pdf$/.test(x.type)); if (f.length && can()) { e.preventDefault(); putFiles(f); } }); }
 
 /* 층·도면 관리 */
 let planFor = null;
