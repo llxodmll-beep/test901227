@@ -1,5 +1,5 @@
 """방화복 대원 2판(2026-12-29 사용자 요청 「소방관 디테일」 — 기준: 「입체 미니어처 그림체」 16 · 17장, 「아이콘 50종」 25~27번, 헬멧 네 방향).
-people.py 다음에 불러 쓰면 person() 이 이 판으로 바뀐다(공장 작업자는 아직 앞 판). 띠 · 보호대는 점마다 거리를 적어 재질이 또렷하게 나눈다. 앞 = +x 로 빚고 -x 로 내보낸다."""
+people.py 다음에 불러 쓰면 person() 이 이 판으로 바뀐다. 띠 · 보호대는 점마다 거리를 적어 재질이 또렷하게 나눈다. 앞 = +x 로 빚고 -x 로 내보낸다."""
 from scipy.ndimage import map_coordinates as _mc, gaussian_filter as gf
 HH_ = globals().get('HH') or H_
 person1 = person; HDQ = float(os.environ.get('HDQ', 1))      # 1 = 가까운 장면, 1.5 안팎 = 멀리 보이는 장면
@@ -72,11 +72,10 @@ def _emblem():
     a = np.asarray(I_.open(HH_ + '/../../taestep/media/ref-logo/fire-symbol.png').convert('RGBA').resize((190, 88), 1)).astype(float) / 255; rgb = a[..., :3] * a[..., 3:] + (1 - a[..., 3:]); gold = np.clip((rgb[..., 0] - rgb[..., 2]) * 1.6, 0, 1); dark = (1 - rgb.max(-1)) if 0 else np.clip(1 - rgb[..., 0], 0, 1); on = np.maximum(gold, np.clip(dark * 1.5, 0, 1)) > .45; h = .0012 + .0022 * gf(gold, .7); H_, W_ = on.shape; id_ = {}; vs, fs, hs = [], [], []
     K['eaglemesh'] = (on, h, W_, H_); return K['eaglemesh']
 def person(kind='crew', pose='stand', seed=0):
-    """kind: crew(진압 · 검정) cmdr(지휘관 · 파랑) resc(구조 · 빨강) work(작업자, 앞 판) · 끝에 M = 면체 착용"""
-    if kind.startswith('work'): return person1(kind, pose, seed)
-    mask = kind.endswith('M'); kind = kind.rstrip('M'); PP = POSE
+    """kind: crew(진압 · 검정) cmdr(지휘관 · 파랑) resc(구조 · 빨강) work(공장 작업자: 작업복 · 노란 안전모) · 끝에 M = 면체 착용"""
+    mask = kind.endswith('M'); kind = kind.rstrip('M'); PP = POSE; WK = kind == 'work'
     fl, fr, el, hl, er, hr, ln = walkpose(int(pose[1:]) / 10) if pose[0] == 'w' and pose[1:].isdigit() else (walkpose(int(pose[1:]) / 10)[:2] + PP['therm'][2:]) if pose[0] == 't' and pose[1:].isdigit() else PP[pose]
-    lf = {1: fl[2] if len(fl) > 2 else 0, -1: fr[2] if len(fr) > 2 else 0}; hm = dict(crew='hblk', cmdr='hblu', resc='hred')[kind]; CL = 'cloC' if kind == 'cmdr' else 'cloY'; O_ = []; ph0 = seed * 1.7
+    lf = {1: fl[2] if len(fl) > 2 else 0, -1: fr[2] if len(fr) > 2 else 0}; hm = dict(crew='hblk', cmdr='hblu', resc='hred', work='hyel')[kind]; CL = 'cloW' if WK else 'cloC' if kind == 'cmdr' else 'cloY'; O_ = []; ph0 = seed * 1.7
     hip = lambda s: (0, s * .098, .93); ank = {1: (fl[0] - .02, fl[1], .10 + lf[1]), -1: (fr[0] - .02, fr[1], .10 + lf[-1])}; kn = {s: tuple((np.array(hip(s)) + np.array(ank[s])) / 2 + np.array((.035 + .10 * abs(ank[s][0]) + 1.1 * lf[s], s * .012, .02))) for s in (1, -1)}
     ch = np.array((ln, 0, 1.38)); sh = {s: (ln - .005, s * .205, 1.435) for s in (1, -1)}; E_ = {1: np.array(el, float), -1: np.array(er, float)}; Hn = {1: np.array(hl, float), -1: np.array(hr, float)}
     def bone(p, a, b): a, b = np.array(a, float), np.array(b, float); L = np.linalg.norm(b - a); u = (b - a) / L; t = sum((p[i] - a[i]) * u[i] for i in range(3)); tt = np.clip(t, 0, L); return t, np.sqrt(sum((p[i] - a[i] - tt * u[i]) ** 2 for i in range(3))), L
@@ -87,7 +86,7 @@ def person(kind='crew', pose='stand', seed=0):
         bd = np.full(p[0].shape, .5, np.float32); kd = np.full(p[0].shape, .5, np.float32)
         for s in (1, -1):
             t, D, L = bone(p, kn[s], ank[s]); my = p[1] * s > 0; bd = np.where(my & (p[2] < kn[s][2]), np.abs(L - t - .150), bd); ux = p[0] - kn[s][0]; b = p[1] - (kn[s][1] + s * .004); k = np.maximum(np.abs(p[2] - kn[s][2] - .006) - .088, np.abs(b) - .062); k = np.where(ux > .012, k, .05); kd = np.where(my, k, kd)
-        return bd, kd
+        return (bd * 0 + .5, kd * 0 + .5) if WK else (bd, kd)
     lo = (min(ank[1][0], ank[-1][0], 0) - .20, -.36, .04); G, d = _gr(lo, (max(kn[1][0], kn[-1][0], ank[1][0], ank[-1][0]) + .20, .36, 1.05), .0062)
     f = _un([_seg(G, (0, -.045, .93), (0, .045, .93), .128, .128, .92)] + [q for s in (1, -1) for q in (_seg(G, hip(s), kn[s], .112, .097), _seg(G, kn[s], ank[s], .095, .101))], .035); m = 0
     for s in (1, -1): m = m + np.exp(-((G[2] - kn[s][2] + .085) / .06) ** 2) * (G[1] * s > 0) * .5 + np.exp(-((G[2] - ank[s][2] - .03) / .05) ** 2) * (G[1] * s > 0) * .5
@@ -102,7 +101,7 @@ def person(kind='crew', pose='stand', seed=0):
         arm = np.full(p[0].shape, 9., np.float32); A = np.full(p[0].shape, .5, np.float32); S_ = np.full(p[0].shape, .5, np.float32)
         for s in (1, -1):
             for n, (a, b) in enumerate(((sh[s], E_[s]), (E_[s], Hn[s]))): t, D, L = bone(p, a, b); dd = D - (.088 if n == 0 else .076); mm = dd < arm; arm = np.where(mm, dd, arm); A = np.where(mm, np.abs(t - (L * .44 if n == 0 else L * .50)), A); S_ = np.where(mm, np.abs(t - L * .775) if n else .5, S_)
-        a0 = axx(p[2]); tor = np.sqrt(((p[0] - a0) / .84) ** 2 + p[1] ** 2) - np.interp(p[2], [.8, 1.1, 1.38], [.232, .184, .190]); T_ = np.minimum(np.abs(p[2] - .858), np.abs(p[2] - 1.245)); fr_ = p[0] > a0 + .05; Q = np.where(fr_ & (p[2] < 1.47), np.minimum(np.abs(np.abs(p[1]) - .034), np.abs(p[1] - .034 + .0) + 0), .5); Q = np.minimum(Q, np.abs(p[2] - .806)); Q = np.minimum(Q, np.where(np.abs(p[1]) < .20, np.abs(p[2] - 1.415 - .10 * np.abs(p[1])), .5)); it = (tor < arm + .012) & (p[2] < 1.44); return np.where(it, T_, np.where(arm < .06, A, .5)), np.where(it, Q, np.where(arm < .06, S_, Q))
+        a0 = axx(p[2]); tor = np.sqrt(((p[0] - a0) / .84) ** 2 + p[1] ** 2) - np.interp(p[2], [.8, 1.1, 1.38], [.232, .184, .190]); T_ = np.minimum(np.abs(p[2] - .858), np.abs(p[2] - 1.245)); fr_ = p[0] > a0 + .05; Q = np.where(fr_ & (p[2] < 1.47), np.minimum(np.abs(np.abs(p[1]) - .034), np.abs(p[1] - .034 + .0) + 0), .5); Q = np.minimum(Q, np.abs(p[2] - .806)); Q = np.minimum(Q, np.where(np.abs(p[1]) < .20, np.abs(p[2] - 1.415 - .10 * np.abs(p[1])), .5)); it = (tor < arm + .012) & (p[2] < 1.44); return np.where(it, T_ * 0 + .5 if WK else T_, np.where((arm < .06) & (not WK), A, .5)), np.where(it, Q, np.where(arm < .06, S_, Q))
     lo = (min(-.27, el[0] - .13, er[0] - .13), -.52, .74); G, d = _gr(lo, (max(.30, hl[0], hr[0]) + .06, .52, 1.66), .0062)
     tor = _un([_seg(G, (0, -.03, .78), (ln * .5, -.02, 1.10), .208, .166, .86), _seg(G, (0, .03, .78), (ln * .5, .02, 1.10), .208, .166, .86), _seg(G, (ln * .5, 0, 1.10), ch, .182, .190, .82), _seg(G, (ln, -.115, 1.425), (ln, .115, 1.425), .100, .100, 1.0)], .06)
     tor = tor + .010 * np.exp(-((G[2] - 1.062) / .030) ** 2) - .006 * np.exp(-((G[2] - 1.135) / .045) ** 2) - .004 * np.exp(-((G[2] - .99) / .04) ** 2); fr_ = G[0] > axx(G[2]) + .04; tor = tor - .0045 * sst(.036, .031, np.abs(G[1])) * fr_ * (G[2] < 1.50)
@@ -135,7 +134,7 @@ def person(kind='crew', pose='stand', seed=0):
         for i in range(5): x0, z0 = a[0] + .080 - i * .021, .108 + lf[s] + i * .0125 + (.012 if i > 2 else 0); [q.tube(W3((x0, a[1] + e * .026, z0 - .006)), W3((x0 - .019, a[1] - e * .026, z0 + .006)), .0042, 'lace', 8) for e in (1, -1)]
     # ── 얼굴 ──
     q0, q, n0 = q, MB(), len(O_)
-    hd = np.array((ln * 1.25 + .014, 0, 1.712)); HS = 1.10; l0 = hd - (.15, .13, .24); G, d = _gr(l0, hd + (.16, .13, .16), .0036); X, Y, Z = (G[i] - np.float32(hd[i]) for i in range(3)); aY = np.abs(Y); e_ = lambda c, r: (np.sqrt(((X - c[0]) / r[0]) ** 2 + ((aY - c[1]) / r[1]) ** 2 + ((Z - c[2]) / r[2]) ** 2) - 1) * min(r)
+    hd = np.array((min(ln * 1.25, ln + .03) + .014, 0, 1.712 - .10 * max(0, ln - .12))); HS = 1.10; l0 = hd - (.15, .13, .24); G, d = _gr(l0, hd + (.16, .13, .16), .0036); X, Y, Z = (G[i] - np.float32(hd[i]) for i in range(3)); aY = np.abs(Y); e_ = lambda c, r: (np.sqrt(((X - c[0]) / r[0]) ** 2 + ((aY - c[1]) / r[1]) ** 2 + ((Z - c[2]) / r[2]) ** 2) - 1) * min(r)
     f = _un([e_((0, 0, .012), (.100, .081, .118)), e_((.020, 0, -.058), (.072, .061, .064)), e_((.012, .040, -.062), (.050, .024, .036))], .028); f = _smin(f, e_((.074, 0, -.098), (.018, .024, .016)), .020); f = _smin(f, e_((.066, .040, -.026), (.022, .022, .020)), .024); f = _smin(f, e_((.084, .030, .032), (.014, .030, .008)), .016); f = -_smin(-f, e_((.108, .033, .009), (.017, .021, .0125)), .012)
     f = _smin(f, e_((.080, .033, .008), (.0165, .0165, .0150)), .003)
     for z0, x0, z1, x1, r0, r1 in ((.020, .094, -.022, .1125, .0068, .0098),): f = _smin(f, _seg(G, hd + (x0, 0, z0), hd + (x1, 0, z1), r0, r1), .012)
@@ -151,8 +150,9 @@ def person(kind='crew', pose='stand', seed=0):
     O_.append(_skin(f, l0, d, 'face', 'hd', col=fc))
     # ── 헬멧(챙 없는 둥근 모양 · 가운데 능선 · 말린 테두리) ──
     l0 = hd - (.24, .20, .20); G, d = _gr(l0, hd + (.22, .20, .22), .0046); c0 = np.array((-.012, 0, .045)); xx, yy, zz = (G[i] - np.float32(hd[i] + c0[i]) for i in range(3)); rr = np.sqrt((xx / .158) ** 2 + (yy / .134) ** 2 + (zz / .148) ** 2); low = -.055 - .034 * sst(.02, -.05, xx) + .066 * np.clip(xx / .15, 0, 1) ** 1.2; sh_ = (rr - 1) * .134; sh_ = sh_ - .011 * sst(.021, .013, np.abs(yy)) * sst(-.03, .02, zz) - .0035 * sst(.012, .004, zz - low - .012); br = np.sqrt((np.abs(np.sqrt((xx / .158) ** 2 + (yy / .134) ** 2) - np.sqrt(np.clip(1 - (low / .148) ** 2, .1, 1))) * .140) ** 2 + (zz - low) ** 2) - .0075; f = _smin(np.maximum(np.maximum(sh_, -(sh_ + .014)), low - zz), br, .008)
+    if WK: f = _smin(f, np.maximum(np.maximum(np.abs(zz - low + .10 * np.clip(xx - .13, 0, 1)) - .0055, np.sqrt((np.clip(xx, .02, .9) / .200) ** 2 + (yy / .118) ** 2) * .16 - .16), .10 - xx), .010)      # 안전모 챙
     def hz(p):      # 형광 조각까지의 거리(안쪽 -)
-        x, y, z = p[0] - hd[0] - c0[0], p[1] - hd[1], p[2] - hd[2] - c0[2]; a = np.degrees(np.arctan2(np.abs(y), x)); w = np.abs(z - .014) - .0185; k = (z - .014) * 260; g = np.minimum(np.maximum(w, np.maximum(40 + k * .8 - a, a - 72) * .0024), np.maximum(w, np.maximum(86 - k * .5 - a, a - 108 - k * .5) * .0024)); g = np.minimum(g, np.maximum(w, np.maximum(134 - a, a - 171) * .0024)); return np.where(np.sqrt((x / .158) ** 2 + (y / .134) ** 2 + (z / .148) ** 2) > .97, g, .05)
+        x, y, z = p[0] - hd[0] - c0[0], p[1] - hd[1], p[2] - hd[2] - c0[2]; a = np.degrees(np.arctan2(np.abs(y), x)); w = np.abs(z - .014) - .0185; k = (z - .014) * 260; g = np.minimum(np.maximum(w, np.maximum(40 + k * .8 - a, a - 72) * .0024), np.maximum(w, np.maximum(86 - k * .5 - a, a - 108 - k * .5) * .0024)); g = np.minimum(g, np.maximum(w, np.maximum(134 - a, a - 171) * .0024)); return g * 0 + .05 if WK else np.where(np.sqrt((x / .158) ** 2 + (y / .134) ** 2 + (z / .148) ** 2) > .97, g, .05)
     O_.append(_skin(f, l0, d, hm + '2', 'hm', dict(hz=hz))); el_ = lambda y, z: hd + c0 + np.array((.158 * math.sqrt(max(0, 1 - (y / .134) ** 2 - (z / .148) ** 2)), y, z))
     # 소방새매
     on, hh_, W_, H_ = _emblem(); id_, vs, fs = {}, [], []; sc_ = .094 / W_
@@ -162,9 +162,9 @@ def person(kind='crew', pose='stand', seed=0):
     for j in range(H_ - 1):
         for i in range(W_ - 1):
             if on[j, i]: fs.append((vid(i, j), vid(i, j + 1), vid(i + 1, j + 1), vid(i + 1, j)))
-    q.raw(vs, fs, 'gold')
+    if not WK: q.raw(vs, fs, 'gold')
     # 목 덮개(천) · 턱끈
-    l0 = hd - (.24, .21, .23); G, d = _gr(l0, hd + (.10, .21, .02), .0052); X, Y, Z = (G[i] - np.float32(hd[i]) for i in range(3)); v = np.clip(-(Z + .02) / .17, 0, 1); an = np.degrees(np.arctan2(np.abs(Y), X + .012)); rg = np.sqrt((X + .012) ** 2 + (Y * 1.05) ** 2); f = np.maximum(np.maximum(np.abs(rg - .121 - .034 * v - .007 * v * np.sin(np.arctan2(Y, X + .012) * 9 + seed)) - .0050, np.abs(Z + .095) - .075), (84 + 6 * v - an) * .0024) - .002; np_ = lambda p: np.minimum(np.abs(p[2] - hd[2] + .160), np.abs(np.degrees(np.arctan2(np.abs(p[1]), p[0] - hd[0] + .012)) - 95) * .0024); O_.append(_skin(f, l0, d, CL, 'np', dict(sd=np_, bd=lambda p: np.full(len(p[0]), .5), kd=lambda p: np.full(len(p[0]), .5))))
+    l0 = hd - (.24, .21, .23); G, d = _gr(l0, hd + (.10, .21, .02), .0052); X, Y, Z = (G[i] - np.float32(hd[i]) for i in range(3)); v = np.clip(-(Z + .02) / .17, 0, 1); an = np.degrees(np.arctan2(np.abs(Y), X + .012)); rg = np.sqrt((X + .012) ** 2 + (Y * 1.05) ** 2); f = np.maximum(np.maximum(np.abs(rg - .121 - .034 * v - .007 * v * np.sin(np.arctan2(Y, X + .012) * 9 + seed)) - .0050, np.abs(Z + .095) - .075), (84 + 6 * v - an) * .0024) - .002; np_ = lambda p: np.minimum(np.abs(p[2] - hd[2] + .160), np.abs(np.degrees(np.arctan2(np.abs(p[1]), p[0] - hd[0] + .012)) - 95) * .0024); WK or O_.append(_skin(f, l0, d, CL, 'np', dict(sd=np_, bd=lambda p: np.full(len(p[0]), .5), kd=lambda p: np.full(len(p[0]), .5))))
     if not mask:
         P = [hd + p_ for p_ in map(np.array, ((.030, .092, .000), (.030, .086, -.050), (.040, .068, -.092), (.062, .034, -.120), (.070, 0, -.127), (.062, -.034, -.120), (.040, -.068, -.092), (.030, -.086, -.050), (.030, -.092, .000)))]; P = smooth(P, 50, 4); C_ = hd + np.array((-.02, 0, -.03)); strap(q, P, [nrm(p_ - C_) for p_ in P], .017, .006, 'blk'); [buckle(q, hd + np.array((.036, s * .082, -.062)), nrm((.35, s, -.2)), (.1, 0, 1), .018, .022) for s in (1,)]
     [q.tube(W3(hd + np.array((-.012, s * .128, -.002))), W3(hd + np.array((-.012, s * .148, -.002))), .020, 'blk', 20, .017) for s in (1, -1)]
@@ -172,6 +172,7 @@ def person(kind='crew', pose='stand', seed=0):
     O_.append(put(q.mesh('hgear', .0014, 2))); pv = Vector(W3(hd + np.array((-.012, 0, -.135)))); HS = 1.16
     for o in O_[n0:]: o.scale = (HS,) * 3; o.location = pv * (1 - HS)
     q = q0; hs_ = lambda p: np.array(pv[:]) * (-1, -1, 1) + (np.array(p) - np.array(pv[:]) * (-1, -1, 1)) * HS
+    if WK: return (put(q.mesh('gear', .002, 1)) and None) if 0 else ([O_.append(put(q.mesh('gear', .002, 1)))] if q.v else None, join(O_, 'man2_work%s_%s' % ('M' * mask, pose)))[1]
     # ── 공기호흡기 ──
     up = nrm((ln * .9 / .52 * .5, 0, 1)); bp, bn = FT.ray((axx(1.24), 0, 1.24), (-1, 0, 0)); bk = nrm(np.cross((0, 1, 0), up)) * -1; bk = bk if bk[0] < 0 else -bk; B0 = bp + bk * .020; q.T = frame(B0, bk, up)      # 물건 앞 = 등 바깥쪽
     q.box(0, 0, .0, .022, .175, .44, 'plas'); q.box(.010, 0, .02, .020, .115, .40, 'blk'); q.box(.006, 0, -.20, .045, .27, .085, 'blk'); [q.box(.008, s * .072, .10, .016, .020, .17, 'plas') for s in (1, -1)]; X0 = .096; q.tube((X0, 0, -.155), (X0, 0, .175), .0745, 'cyl2', 40, cap=False); q.ball(X0, 0, .175, .0745, 'cyl2', (1, 1, .92), 40, 12, 0); [q.ball(X0, 0, -.155, .0745, 'cyl2', (1, 1, .80), 40, 14)]
@@ -198,7 +199,7 @@ def person(kind='crew', pose='stand', seed=0):
     if pose == 'noz': A_ = hold[-1][0] + (0, 0, .070); u = nrm(hold[1][0] + (0, 0, .018) - A_); a = A_ - u * .135; nozzle(q, a, a + u * .52)
     if pose == 'therm' or (pose[0] == 't' and pose[1:].isdigit()): h = np.array((.50, 0, 1.40)); q.T = frame(h, (1, 0, 0), (0, 0, 1)); q.box(0, 0, 0, .11, .16, .135, 'plas'); q.box(-.056, 0, .004, .008, .128, .096, 'therS'); q.box(0, 0, -.10, .05, .045, .09, 'blk'); q.tube((.05, 0, .01), (.075, 0, .01), .032, 'chr', 20); q.T = Matrix.Identity(4)
     O_.append(put(q.mesh('gear', .0022, 2))); return join(O_, 'man2_%s%s_%s' % (kind, 'M' * mask, pose))
-POSE['noz'] = ((.10, .15), (-.08, -.15), (.15, .33, 1.17), (.37, .16, 1.09), (.00, -.36, 1.16), (.15, -.16, 1.00), .03)
+POSE['noz'] = ((.10, .15), (-.08, -.15), (.15, .33, 1.17), (.31, .13, 1.08), (.00, -.36, 1.16), (.15, -.16, 1.00), .03)
 def pmats2():
     G_ = lambda h: tuple([((int(h[i:i + 2], 16) / 255 + .055) / 1.055) ** 2.4 for i in (0, 2, 4)] + [1])
     for k, v in dict(plas=('232528', .42, .05), web=('141517', .72), mred=('C8201C', .35, .2), lace=('1C1D1F', .8), torD=('B8480C', .6), visB=('20262C', .5), lens=('F2F4F5', .12, .3), cyl2=('C4C7CA', .30, .85), gold=('E0AE3C', .28, .85), glove=('1A1B1D', .62), boot=('1B1C1E', .66)).items(): M[k] = mat(k, *v)
@@ -210,8 +211,8 @@ def pmats2():
         m = N.new('ShaderNodeMix'); m.data_type = 'RGBA'; L.new(f_, m.inputs['Factor'])
         for i, v in ((6, A), (7, B_)): L.new(v, m.inputs[i]) if hasattr(v, 'links') else setattr(m.inputs[i], 'default_value', v)
         return m.outputs[2]
-    for nm, bandc in (('cloY', 'D6F51E'), ('cloC', 'FF5F12'), ('cloN', 'D6F51E')):
-        x = M[nm] = mat(nm, 'B58C58', .92); N, L = x.node_tree.nodes, x.node_tree.links; p = N['Principled BSDF']; p.inputs['Specular IOR Level'].default_value = .12; p.inputs['Coat Weight'].default_value = 0; p.inputs['Sheen Weight'].default_value = .15; tc = N.new('ShaderNodeTexCoord'); n1 = N.new('ShaderNodeTexNoise'); n1.inputs['Scale'].default_value = 9; n1.inputs['Detail'].default_value = 4; L.new(tc.outputs['Object'], n1.inputs['Vector']); c = mixc(N, L, n1.outputs['Fac'], G_('9A7A4C'), G_('B8945E')); geo = N.new('ShaderNodeNewGeometry'); pr = N.new('ShaderNodeMapRange'); pr.inputs['From Min'].default_value = .44; pr.inputs['From Max'].default_value = .50; pr.inputs['To Min'].default_value = .55; pr.inputs['To Max'].default_value = 0; L.new(geo.outputs['Pointiness'], pr.inputs['Value']); c = mixc(N, L, pr.outputs[0], c, G_('6E4E2A')); s = th(N, L, 'sd', .0030); c = mixc(N, L, s, c, G_('86663C')); c = mixc(N, L, th(N, L, 'bd', .0405), c, G_(bandc)); c = mixc(N, L, th(N, L, 'bd', .0165), c, G_('BFC4C8')); c = mixc(N, L, th(N, L, 'kd', 0), c, G_('2C2D30')); L.new(c, p.inputs['Base Color'])
+    for nm, bandc in (('cloY', 'D6F51E'), ('cloC', 'FF5F12'), ('cloN', 'D6F51E'), ('cloW', 'D6F51E')):
+        WC = nm == 'cloW'; x = M[nm] = mat(nm, 'B58C58', .92); N, L = x.node_tree.nodes, x.node_tree.links; p = N['Principled BSDF']; p.inputs['Specular IOR Level'].default_value = .12; p.inputs['Coat Weight'].default_value = 0; p.inputs['Sheen Weight'].default_value = .15; tc = N.new('ShaderNodeTexCoord'); n1 = N.new('ShaderNodeTexNoise'); n1.inputs['Scale'].default_value = 9; n1.inputs['Detail'].default_value = 4; L.new(tc.outputs['Object'], n1.inputs['Vector']); c = mixc(N, L, n1.outputs['Fac'], G_('4A5F74' if WC else '9A7A4C'), G_('5E7488' if WC else 'B8945E')); geo = N.new('ShaderNodeNewGeometry'); pr = N.new('ShaderNodeMapRange'); pr.inputs['From Min'].default_value = .44; pr.inputs['From Max'].default_value = .50; pr.inputs['To Min'].default_value = .55; pr.inputs['To Max'].default_value = 0; L.new(geo.outputs['Pointiness'], pr.inputs['Value']); c = mixc(N, L, pr.outputs[0], c, G_('33424F' if WC else '6E4E2A')); s = th(N, L, 'sd', .0030); c = mixc(N, L, s, c, G_('36485A' if WC else '86663C')); c = mixc(N, L, th(N, L, 'bd', .0405), c, G_(bandc)); c = mixc(N, L, th(N, L, 'bd', .0165), c, G_('BFC4C8')); c = mixc(N, L, th(N, L, 'kd', 0), c, G_('2C2D30')); L.new(c, p.inputs['Base Color'])
         vo = N.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 420; L.new(tc.outputs['Object'], vo.inputs['Vector']); b = N.new('ShaderNodeBump'); b.inputs['Strength'].default_value = .22; b.inputs['Distance'].default_value = .0015; L.new(vo.outputs['Distance'], b.inputs['Height']); mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1, 1, 2.3); mp.inputs['Rotation'].default_value = (.35, .25, 0); L.new(tc.outputs['Object'], mp.inputs[0]); nw = N.new('ShaderNodeTexNoise'); nw.noise_type = 'RIDGED_MULTIFRACTAL'; nw.inputs['Scale'].default_value = 6.5; nw.inputs['Detail'].default_value = 2.5; nw.inputs['Distortion'].default_value = .7; L.new(mp.outputs[0], nw.inputs['Vector']); b2 = N.new('ShaderNodeBump'); b2.invert = True; b2.inputs['Strength'].default_value = .8; b2.inputs['Distance'].default_value = .016; L.new(nw.outputs['Fac'], b2.inputs['Height']); L.new(b.outputs[0], b2.inputs['Normal']); L.new(b2.outputs[0], p.inputs['Normal'])      # 잔주름
-    for nm, h in (('hblk', '1B1C1F'), ('hblu', '2B7FC9'), ('hred', 'C81E1E')): x = M[nm + '2'] = mat(nm + '2', h, .20, 0, .5); N, L = x.node_tree.nodes, x.node_tree.links; L.new(mixc(N, L, th(N, L, 'hz', 0), G_(h), G_('D6F51E')), N['Principled BSDF'].inputs['Base Color'])
+    for nm, h in (('hblk', '1B1C1F'), ('hblu', '2B7FC9'), ('hred', 'C81E1E'), ('hyel', 'F2B705')): x = M[nm + '2'] = mat(nm + '2', h, .20, 0, .5); N, L = x.node_tree.nodes, x.node_tree.links; L.new(mixc(N, L, th(N, L, 'hz', 0), G_(h), G_('D6F51E')), N['Principled BSDF'].inputs['Base Color'])
 pmats2()

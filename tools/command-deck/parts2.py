@@ -75,7 +75,7 @@ MEN['def'] = ((58.6, -9.6, 170, 'crew', 'radio'), (60.4, -9.9, 170, 'crew', 'poi
 RITM = ((9.3, -9.5, 74, 'rescM', 'stand'), (10.6, -9.4, 78, 'rescM', 'stand'), (9.2, -10.7, 74, 'rescM', 'stand'), (10.5, -10.6, 78, 'resc', 'radio'))      # RIT 는 다른 임무를 주지 않는다(SSG 9)
 def stage_men(pm):
     for a in MEN.get(CUT or STG, ()): pm(*a)
-    if STG in ('def', 'cho', 'wan', 'mtg'): put(cmdT(), -26, -26, -.06, 0); put(lifeT(), -29, -33, -.06, 0); [put(f_(), x, -5.2, -.06, 0) for f_, x in ((pumpT, -54), (rescT, -65), (busT, -75))]      # 선착 펌프차 · 구조대 차는 전원 탈출 뒤 물러나 있다
+    if STG in ('def', 'cho', 'wan', 'mtg'): put(cmdT(), -26, -26, -.10, 0); put(lifeT(), -29, -33, -.10, 0); [put(f_(), x, -5.2, -.06, 0) for f_, x in ((pumpT, -54), (rescT, -65), (busT, -75))]      # 선착 펌프차 · 구조대 차는 전원 탈출 뒤 물러나 있다
     if not CUT and STG in ('atk', 'crit', 'col'): rit_gear(pm); STG != 'col' and [pm(*a) for a in RITM]      # 무너질 때는 RIT 도 마지막 대원을 따라 물러난다(anim.py)
     if STG == 'mtg': meeting()
 def picture(path, x, y, z, w, h_, rot, em=0):
@@ -87,7 +87,7 @@ def meeting():
     """완진 전 단위지휘관 회의: 전술상황판 · 드론 화면 · 드론 이착륙장. 판 그림은 BOARD · DVIEW 환경변수의 파일"""
     q = MB(); bx, by = -19.4, -28.9; q.box(bx, by + .05, 1.42, 2.5, .05, 1.4, 'whiteP'); [q.box(bx + s * 1.27, by, .95, .05, .06, 1.9, 'galv') for s in (-1, 1)]; [q.box(bx, by + .02, zz, 2.6, .07, .05, 'galv') for zz in (.70, 2.14)]; [q.box(bx + s * 1.27, by, .04, .08, .9, .05, 'galvd') for s in (-1, 1)]
     tx, ty = -16.4, -29.3; q.box(tx, ty, .74, 1.7, .75, .05, 'trimg'); [q.tube((tx + a * .75, ty + b * .3, 0), (tx + a * .75, ty + b * .3, .74), .02, 'galv', 8) for a in (-1, 1) for b in (-1, 1)]; q.box(tx, ty + .1, 1.24, 1.30, .06, .78, 'blk'); q.box(tx, ty + .12, .80, .3, .22, .06, 'blk'); q.box(tx - .5, ty - .24, .79, .3, .2, .04, 'fend')
-    q.tube((-19, -39, -.04), (-19, -39, -.025), 1.5, 'tento', 40); q.tube((-19, -39, -.025), (-19, -39, -.015), 1.25, 'fend', 40); put(q.mesh('meet', .006, 1)); put(droneT(), -19, -39, 0, 30, 1.5)
+    q.tube((-19, -39, .0), (-19, -39, .025), 1.5, 'tento', 40); q.tube((-19, -39, .025), (-19, -39, .035), 1.25, 'fend', 40); put(q.mesh('meet', .006, 1), 0, 0, -.10); put(droneT(), -19, -39, -.06, 30, 1.5)
     if E('BOARD'): picture(E('BOARD'), bx, by + .02, 1.42, 2.40, 1.32, 0)
     if E('DVIEW'): picture(E('DVIEW'), tx, ty + .06, 1.24, 1.22, .69, 0, 1.6)
 if E('STAGE') in ('cho', 'wan', 'mtg'): [setattr(M[k_].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'], 'default_value', .0 if E('STAGE') != 'cho' else .25) for k_ in ('ember', 'ember2')]

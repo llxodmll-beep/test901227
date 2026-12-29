@@ -156,7 +156,7 @@ def _hull(prof, W, tz, R_, bow, k, lo, hi, d, ax, ra, r0=.0):
 def _patch(fn, zone, off, m, lo, hi, d=.011):
     """겉면을 그대로 따라 붙는 조각(전조등 · 그릴 살)"""
     G, d = _gr(lo, hi, d); o = _sk3(np.maximum(np.maximum(fn(G) - off, -(fn(G) + .03)), zone(G)), lo, d, m, 'pat', {}); XO.append(o)
-def cmdT():
+def cmdT(board=True):
     """재난지휘차(소형 승합): 둥근 앞코 · 곡면 유리 · 감싸는 전조등 · 흰 띠와 붉은 119 · 지붕 경광등과 전광판"""
     q, rm = MB(), MB(); W = .95; ax = (-1.62, 1.48); r = .35; prof = [(-2.46, .36), (-2.51, .52), (-2.50, .70), (-2.38, .86), (-2.05, .97), (-1.50, 1.09), (-.60, 1.79), (-.28, 1.87), (2.22, 1.87), (2.40, 1.77), (2.49, 1.12), (2.49, .46), (2.42, .36)]
     tz = lambda Z: .16 * np.clip((Z - 1.02) / .88, 0, 1.2) ** 1.15 + .03 * np.clip((.55 - Z) / .25, 0, 1); lo, hi = (-2.68, -1.04, .26), (2.62, 1.04, 2.0); fn = _hull(prof, W, tz, (.46, .16), (.17, -.35, .9), .13, lo, hi, .0165, ax, (.36, .43), .05); G, d = _gr(lo, hi, .0165); ws = lambda Z: -1.50 + (Z - 1.09) * .90 / .70
@@ -176,10 +176,15 @@ def cmdT():
         y = s * W; [q.box(x, y + s * .012, 1.105, .16, .022, .034, 'rdB') for x in (-.12, .22)]; rm.box(-1.20, y + s * .115, 1.24, .13, .20, .155, 'blk'); q.box(-1.132, y + s * .115, 1.24, .005, .165, .12, 'chr'); q.tube((-1.15, y - s * .03, 1.17), (-1.19, y + s * .08, 1.20), .022, 'blk', 10); [q.box(a, s * .62, .60, .84, .03, .46, 'blk') for a in ax]; [wheelT(q, x, s, False, r, 1.88) for x in ax]
         q.tube((.05, s * .66, 1.965), (2.05, s * .66, 1.965), .016, 'blk', 10); [q.box(x, s * .66, 1.935, .08, .035, .06, 'blk') for x in (.10, 1.05, 2.0)]
     for y in (-.52, .10): p = Vector((ws(1.16) - .085 + .05 * abs(y), y, 1.165)); e = p + Vector((.32, .40, .235)); q.tube(p, e, .008, 'blk', 8)
-    lightbar(q, -.05, 1.915, 1.30, .26); rm.box(1.02, 0, 2.12, .30, 1.10, .30, 'fend'); q.box(1.175, 0, 2.12, .008, 1.00, .22, 'rub'); [q.box(1.02, sy * .4, 1.95, .20, .06, .08, 'blk') for sy in (-1, 1)]; [q.tube((x, .5, 1.90), (x + .10, .5, 2.55), .006, 'blk', 6) for x in (1.75, 2.1)]
+    lightbar(q, -.05, 1.915, 1.30, .26); (rm.box(1.02, 0, 2.12, .30, 1.10, .30, 'fend'), q.box(1.175, 0, 2.12, .008, 1.00, .22, 'rub'), [q.box(1.02, sy * .4, 1.95, .20, .06, .08, 'blk') for sy in (-1, 1)]) if board else None; [q.tube((x, .5, 1.90), (x + .10, .5, 2.55), .006, 'blk', 6) for x in (1.75, 2.1)]
     o = [put(q.mesh('cmdd', .004, 2, smooth=40)), put(rm.mesh('cmdr', .030, 3, smooth=50))] + XO; XO.clear()
     for s in (-1, 1): rt = (90, 0, 0 if s < 0 else 180); o.append(text('119', .62, s * (W + .008), .915, .40, M['redP'], rt, .28, .003))
     return join(o, 'cmd')
+def lifeT():
+    """생활안전차: 지휘차와 같은 빨간 승합 + 지붕 짐받이와 장비 상자(전광판 없음)"""
+    me = cmdT(False); q = MB(); z = 2.10; q.pipe([(.40, -.60, z), (.40, .60, z), (2.15, .60, z), (2.15, -.60, z), (.40, -.60, z)], .018, 'blk', 10); [q.tube((x, -.60, 1.99), (x, .60, 1.99), .015, 'blk', 10) for x in np.linspace(.45, 2.10, 7)]; [q.tube((x, sy * .60, 1.90), (x, sy * .60, z), .015, 'blk', 10) for x in (.45, 1.28, 2.10) for sy in (-1, 1)]
+    [(q.box(x, y, 2.09, w, d_, .17, m), q.box(x, y, 2.18, w + .02, d_ + .02, .02, 'blk'), [q.box(x + e * w * .3, y - d_ / 2 - .005, 2.13, .05, .015, .05, 'chr') for e in (-1, 1)]) for x, y, w, d_, m in ((.85, -.20, .62, .62, 'fend'), (1.62, .12, .70, .50, 'orB'))]
+    return join([put(me), put(q.mesh('rack', .006, 2))], 'life')
 def busT():
     """구조버스(사용자가 준 실물 사진): 25인승급 · 주황 · 바둑 띠 · 검은 창 띠 · 뒤창 형광 119 · 지붕 사다리 · 오른쪽 접이문"""
     q, rm = MB(), MB(); W = 1.03; ax = (-2.12, 1.82); r = .43; prof = [(-3.40, .42), (-3.46, .60), (-3.44, 1.05), (-3.35, 1.42), (-2.98, 2.42), (-2.78, 2.60), (-2.45, 2.68), (2.95, 2.68), (3.25, 2.58), (3.40, 2.36), (3.46, 1.2), (3.44, .60), (3.38, .42)]
@@ -206,7 +211,7 @@ def busT():
     for s in (-1, 1): rt = (90, 0, 0 if s < 0 else 180); o.append(text('119', 2.62, s * (W - .012), 1.88, .40, M['neon'], rt, .28, .004)); o.append(text('119', 1.02 if s > 0 else .10, s * (W + .008), 1.05, .30, M['whiteP'], rt, .28, .003)); o.append(ktext('구조대', .28 if s > 0 else .86, s * (W + .008), 1.045, .26, M['whiteP'], rt))
     o.append(text('119', 3.50, 0, 1.96, .34, M['neon'], (90, 0, 90), .28, .004)); return join(o, 'bus')
 def tmats2():
-    for k, v in dict(whl=('C3C7CB', .32, .55), alu=('C9CDD1', .34, .55), shu=('B9BEC3', .36, .35), rub=('17181A', .78), fend=('1E2023', .5), redP=('D21E1C', .32, 0, .3), yelP=('F6D21C', .34, 0, .3), gls=('10181F', .04, 0, 1), hlam=('F6F9FC', .08, 0, 1), lens=('8E9CA8', .06, .35, 1), amb=('F08A12', .22, 0, .5), ledR=('E01418', .2, 0, .5), ledG=('2FBF4A', .3), ledB=('1F48C8', .2, 0, .5), orB=('E2470F', .26, 0, .6), orD=('9E3A10', .5), chr=('DADDE0', .16, .92)).items(): M[k] = mat(k, *v)
+    for k, v in dict(whl=('C3C7CB', .32, .55), alu=('C9CDD1', .34, .55), shu=('B9BEC3', .36, .35), rub=('17181A', .78), fend=('1E2023', .5), redP=('D21E1C', .32, 0, .3), yelP=('FFD400', .34, 0, .15), gls=('10181F', .04, 0, 1), hlam=('F6F9FC', .08, 0, 1), lens=('8E9CA8', .06, .35, 1), amb=('F08A12', .22, 0, .5), ledR=('E01418', .2, 0, .5), ledG=('2FBF4A', .3), ledB=('1F48C8', .2, 0, .5), orB=('E2470F', .26, 0, .6), orD=('9E3A10', .5), chr=('DADDE0', .16, .92)).items(): M[k] = mat(k, *v)
     G_ = lambda h: tuple([((int(h[i:i + 2], 16) / 255 + .055) / 1.055) ** 2.4 for i in (0, 2, 4)] + [1])
     for base, h in (('cabO', 'E2470F'), ('cabR', 'B3121F')):
         for md in 'CWN':
@@ -220,7 +225,7 @@ def tmats2():
             c = G_(h)
             if md != 'N':
                 bc = G_('F1F1EC')
-                if md == 'C': sg = ma('MULTIPLY', ma('SINE', ma('MULTIPLY', At('cu'), math.pi)), ma('SIGN', At('cv'))); bc = mx(ma('GREATER_THAN', sg, 0), G_('D21E1C'), G_('F6D21C'))
+                if md == 'C': sg = ma('MULTIPLY', ma('SINE', ma('MULTIPLY', At('cu'), math.pi)), ma('SIGN', At('cv'))); bc = mx(ma('GREATER_THAN', sg, 0), G_('D21E1C'), G_('FFD400'))
                 c = mx(step(At('bz'), 0), c, bc)
             c = mx(step(At('gp'), .006), c, G_('24110B')); gl = At('gl'); c = mx(step(gl, .034), c, G_('0E0F11')); c = mx(step(gl, 0), c, G_('0E161D')); dk_ = step(At('dk'), .004); c = mx(dk_, c, G_('141518')); L.new(c, p.inputs['Base Color']); L.new(mx(step(gl, 0), mx(step(gl, .034), .24, .7, 'FLOAT'), .035, 'FLOAT'), p.inputs['Roughness'])
 tmats2()

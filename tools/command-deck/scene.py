@@ -143,7 +143,9 @@ if GO and STG != 'go': stage_go(hose, rod_noz)
 if STG != 'go': put(h.mesh('hose'))
 # ── 대원 ──
 C = {}
-def pm(x, y, rot, kind='crew', pose='stand'): k = (kind, pose); C[k] = C.get(k) or person(kind, pose, len(C)); put(C[k], x, y, -.06 if y < -3.1 and y > -16.9 else .05, rot + 180, 1.0)
+def gz(x, y):      # 땅 높이(2026-12-29 화면에서 재어 맞춤): 공터 -.10 · 찻길 -.06 · 보도 .05 · 불난 공장 바닥 .11
+    return .11 if 0 < x < 60 and 0 < y < 24.5 else .0 if 0 < y < 24.5 and STG not in ('def', 'cho', 'wan', 'mtg') else -.06 if -16.9 < y < -3.1 or 24.5 <= y < 34 else .05 if -18.6 < y <= -16.9 or -3.1 <= y < -1.25 else -.10
+def pm(x, y, rot, kind='crew', pose='stand'): k = (kind, pose); C[k] = C.get(k) or person(kind, pose, len(C)); put(C[k], x, y, gz(x, y), rot + 180, 1.0)
 if FELL or CUT:      # 자원대기소 자리(-112~-48, 34~70)는 비워 둔 빈터다. 배경 공장을 치운다(난수 차례는 그대로 두려고 만든 뒤에 지운다)
     for o in list(bpy.data.objects):
         if o.type == 'MESH' and -114 < o.location.x < -46 and 34 < o.location.y < 72: bpy.data.objects.remove(o)

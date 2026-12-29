@@ -101,7 +101,7 @@ for fr in range(F0, F1 + 1, FST):
     fp = '%s/a_%04d.png' % (OD, fr)
     t = fr / FPS; s.frame_set(fr); tm = time.time()
     for o, P_, s0, off, ph, v_, W_ in WK:
-        p_, n1 = along(P_, s0 + v_ * t); n2 = along(P_, s0 + v_ * t + .7)[1]; n_ = (n1 + n2).normalized(); o.location.x = p_.x - n_.y * off; o.location.y = p_.y + n_.x * off; o.location.z = -.06 if o.location.y < -3.1 else .05 if o.location.y < 0 else .11; o.rotation_euler[2] = math.atan2(n_.y, n_.x) + math.pi; o.data = W_[int(((t * abs(v_) / 1.16 + ph) % 1) * 10)]
+        p_, n1 = along(P_, s0 + v_ * t); n2 = along(P_, s0 + v_ * t + .7)[1]; n_ = (n1 + n2).normalized(); o.location.x = p_.x - n_.y * off; o.location.y = p_.y + n_.x * off; o.location.z = gz(o.location.x, o.location.y); o.rotation_euler[2] = math.atan2(n_.y, n_.x) + math.pi; o.data = W_[int(((t * abs(v_) / 1.16 + ph) % 1) * 10)]
     if AN == 'col': fall(max(0, t - TC))
     if SAG is not None:      # 지붕이 내려앉고 앞벽이 바깥으로 배가 나온다(붕괴 직전)
         k = .35 + .65 * ease(min(1, t / 3.8)); W_ = V0.copy(); W_[:, 2] -= 1.9 * k * SAG; W_[:, 1] -= .55 * k * BOW; ff.vertices.foreach_set('co', W_.ravel()); ff.update()
