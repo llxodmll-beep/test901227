@@ -467,6 +467,9 @@ table.list .gh td{padding:2px 6px}table.list tr.gh{cursor:default}.gh .fd{margin
 </main>
 
 <div class="dropz" id="dropz" hidden><div><b>여기에 놓으세요</b><span>도면 사진 · PDF · 도면 묶음 파일(.json) · 여러 개도 됩니다</span></div></div>
+<link rel="stylesheet" href="ts/dialogs.css"><style>/* 창(2026-12-30 정기 점검): 크기는 드론 · 문서 · 센터와 같은 ts/dialogs.css. 숫자 칸의 화살표가 하얗게 뜨지 않게 어두운 바탕용으로 */
+dialog{color-scheme:dark}html body dialog .note{font-size:15px;line-height:1.55;text-wrap:pretty}html body dialog label.note{display:inline-flex;align-items:center;gap:8px;min-height:40px;color:var(--ink)}html body dialog label.note input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:#F0863A}html body dialog#dlgTok ol a{display:inline-block;padding:6px 0}
+@media (pointer:coarse){html body dialog label.note{min-height:44px}}</style>
 <dialog id="dlgTok" aria-labelledby="tokH"><h3 id="tokH">이 기기를 GitHub에 연결하기</h3>
   <p class="note">보는 것은 연결 없이도 됩니다. 이 기기에서 넣은 도면과 기록을 다른 기기에도 보이게 하려면 한 번만 연결하세요. </p>
   <p class="note"><b>쉬운 방법</b> — 이미 연결된 컴퓨터에서 지도를 열고 <b>[폰 · 탭 연결]</b>을 누른 다음, 나온 QR 을 이 기기의 카메라로 찍으세요. 글자를 넣을 필요가 없습니다.</p>
@@ -1150,6 +1153,7 @@ function askWarp(){
 const warpCancel = () => { if (tool.pts.length === 4) tool.pts.pop(); drawOv(); renderHint(); };
 $('#bWarpNo').onclick = () => { $('#dlgWarp').close(); warpCancel(); };
 $('#dlgWarp').addEventListener('cancel', () => setTimeout(warpCancel));
+$('#dlgWarp').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); $('#bWarpOk').click(); } });
 $('#bWarpOk').onclick = () => { const gw = +$('#iWarpW').value || 0, gh = +$('#iWarpH').value || 0; $('#dlgWarp').close(); doWarp(gw, gh).catch(err => toast('펴지 못했습니다: ' + err.message)); };
 // 단위 네모(u,v ∈ 0~1) → 그림 위 네 점 (Heckbert). 3점이면 평행사변형(g=h=0)
 function sqToQuad(q){
