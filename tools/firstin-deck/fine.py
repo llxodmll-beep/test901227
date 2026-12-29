@@ -81,7 +81,7 @@ def scene(s):
         box = next((o for o in els if o is not e and o['type'] == 'shape' and o.get('shape') == 'round' and key(o) == key(e) and near(o['x'], e['x']) and near(o['y'], e['y']) and near(o['h'], e['h'])), None)
         if not box: continue
         h = e['h']; n = round(h * .44) if h <= 100 else h - 32; low = h <= 100
-        e.update(x=round(e['x'] + (11 if low else 0), 1), y=round(e['y'] + (h - n) / 2, 1), w=4, h=n, shape='round', radius=2)
+        e.update(x=round(e['x'] + (11 if low else 0 if any(q['type'] == 'image' and q['w'] < 700 and q['x'] < e['x'] + 14 and q['x'] + q['w'] > e['x'] + 60 and q['y'] < e['y'] + h / 2 and q['y'] + q['h'] > e['y'] for q in els) else 8), 1), y=round(e['y'] + (h - n) / 2, 1), w=4, h=n, shape='round', radius=2)
         if e.get('fill', '').startswith('#'): e['fill'] = mix(e['fill'], '#FFFFFF', .22)      # 가늘어진 만큼 밝게
         if box.get('html') and box['x'] == 60 and h == 78: box.update(align='left', w=440); e['x'] -= 5      # 왼쪽 위 장면 이름: 표시와 글이 떨어지지 않게
         elif low and box.get('fill') != WORD and any(q['type'] == 'text' and q.get('align', 'left') == 'left' and key(q) == key(e) and 12 < q['x'] - box['x'] < 30 and box['y'] <= q['y'] < box['y'] + h for q in els): e['x'] -= 5
@@ -105,11 +105,48 @@ def scene(s):
         if t == 'image' and e['x'] == 1484 and e['w'] == 388: e['mask'] = 'round'      # 모서리가 테두리와 맞게
 
 
+CARD, HOTC, PILL, TEALS = 'rgba(12,19,38,.66)', 'rgba(122,48,10,.72)', 'rgba(255,255,255,.17)', '#1A7480'
+
+
+def figures(s, n):
+    """숫자 · 표 쪽(2026-12-29 사용자 요청): 칸 · 강조 칸 · 색 · 작은 그림의 바탕. 숫자 · 글 · 자리 · 클릭은 그대로"""
+    els = s['els']; add = []
+    for e in els:
+        f, t = e.get('fill'), e['type']
+        if t == 'image':
+            m = re.search(r'(firstin-s-ind-[a-z]+)-[a-z]+[.]webp', e['src'])
+            if m and os.path.exists(os.path.join(MEDIA, m[1] + '-q.webp')): e['src'] = 'media/' + m[1] + '-q.webp'      # 파란 상자 → 은은한 바탕(cut/r86_ind.py)
+            continue
+        if t != 'shape': continue
+        if f == CARD and e.get('shape') == 'rect' and min(e['w'], e['h']) == 3: e.update(fill='rgba(255,255,255,.75)', **({'w': 2} if e['w'] == 3 else {'h': 2}))      # 이름표를 잇는 선이 어두워 안 보이던 것
+        elif f == CARD and e.get('sw') == 2: e.update(fill='rgba(13,20,39,.74)', stroke='rgba(255,255,255,.14)', sw=1.5)
+        elif f == HOTC: e.update(fill='rgba(62,33,24,.88)', stroke='rgba(240,150,84,.72)', sw=2)
+        elif f == PILL and e['h'] <= 50: e['fill'] = 'rgba(255,255,255,.1)'
+        elif e.get('sw', 0) >= 4 and f == NONE and e['w'] > 100: e['sw'] = 4 if n == 14 else 2.5
+        elif f == '#24406F' and e.get('shape') == 'ellipse': e.update(fill='rgba(255,255,255,.1)', stroke='rgba(255,255,255,.4)', sw=1.5)
+        elif f in (TEALS, OR) and e['h'] == 44 and e.get('radius') == 22 and e.get('html'):      # 11쪽 덧말 딱지
+            hot = f == OR; e.update(fill='rgba(240,134,58,.18)' if hot else 'rgba(255,255,255,.08)', stroke='rgba(240,150,84,.6)' if hot else 'rgba(255,255,255,.26)', sw=1.5, weight=700, color='#FFC29A' if hot else '#E4EAF5')
+        if s['id'] and n == 15 and e['y'] == 292 and e['h'] == 84: e.update(fill=mix(e['fill'], DEEP, .38), stroke=mix(e['fill'], '#FFFFFF', .12), sw=1.5)      # 다섯 색 머리칸
+        if n == 14: e['fill'] = {'#D5E4FF': '#CCD9F0', '#6F97D8': '#6A8CC4', '#34486E': '#2F4268', '#3A4A63': '#26324B'}.get(e['fill'], e['fill'])
+        if n == 17 and e['fill'] == '#E6EAF1': e['fill'] = '#26324D'      # 밝은 바탕 막대가 틈으로 삐져나오던 것
+        if n == 3:
+            if e.get('stroke') == '#5B78A8': e.update(stroke='rgba(255,255,255,.18)', sw=1.5)
+            if f == '#1D3560': e.update(fill='rgba(12,19,37,.92)', stroke='rgba(255,255,255,.34)', sw=1.5, weight=700, fs=e['fs']); [e.pop(q, None) for q in ('idle', 'idleC', 'idleA', 'idleP')]
+            if e.get('html') in ('무전 지시', '현장 지휘'):
+                im = next(q for q in els if q['type'] == 'image' and abs(q['x'] - e['x'] - 4) < 1 and q['w'] == 242); bx = next(q for q in els if q['type'] == 'shape' and q['x'] == e['x'] and q['h'] == 238)
+                add.append((e, dict({k: v for k, v in e.items() if k in ('step', 'exit', 'delay', 'dur')}, id=e['id'] + 'f', type='image', x=bx['x'], y=bx['y'], w=bx['w'], h=bx['h'], src=fade(mix(OR, DEEP, .3), 26), fit='fill', mask='round', radius=14, anim='fade', rd=0)))
+                e['fill'] = NONE; im['h'] = 238 - 6; im.setdefault('py', 0); bx.update(stroke='rgba(240,150,84,.6)', sw=2)
+    if n == 17:
+        for e in els:
+            if e['type'] == 'text' and e.get('color') == '#33415C': e['color'] = '#D3DCEC'
+    for e, g in add: els.insert(els.index(e), g)
+
+
 def polish(slides):
     N = 0
-    for s in slides:
+    for n_, s in enumerate(slides, 1):
         s['els'], n = tiles(s['els']); N += n
-        if not s['id'].startswith('ex-'): rest(s); scene(s); continue
+        if not s['id'].startswith('ex-'): rest(s); scene(s); figures(s, n_); continue
         heads = [e for e in s['els'] if e['type'] == 'text' and e['x'] == 746 and e['h'] in (54, 58)]
         for e in s['els']:
             t = e['type']; f = e.get('fill')
