@@ -47,7 +47,7 @@ CMX, CMY = 356, 11
 ak = copy.deepcopy(FD['ask']['els'])
 for e in ak:
     if e['id'] == 'i0017': bg_ = e
-    if e.get('src') == 'media/firstin-v-judges-k.webp': e.update(src='media/command-judges-b.webp', vsrc='media/command-v-judges-b.mp4', alt='평가관 3명이 나란히 앉아 공장 화재 현장 화면 3개를 보며 평가표를 적는다.')
+    if e.get('src') == 'media/firstin-v-judges-k.webp': e.update(src='media/command-judges-c.webp', vsrc='media/command-v-judges-c.mp4', alt='평가관 3명이 나란히 앉아 공장 화재 현장 화면 3개를 보며 평가표를 적는다.')
     if e.get('html') == '<span data-count="13">13</span>': e['html'] = '<span data-count="14">14</span>'
     if e.get('html') == '선착대장': e['html'] = '지휘대장'
     if e.get('html') in ('출동', '지휘', '대응', '소통'): e['html'] = {'출동': '지휘', '지휘': '대응', '대응': '소통', '소통': '안전'}[e['html']]      # 지휘대장 평가표의 다섯 항목 차례
@@ -55,7 +55,7 @@ for e in ak:
     if e['id'] in ('s0030', 's0031', 't0032'): e['x'] += 60
     if e.get('src') == 'media/firstin-s-radio3.svg': e.update(src='media/command-s-radio-a.svg', x=904, y=780, w=780, h=270)
     if e.get('html') == '무전 음성': e['x'], e['y'] = 1287, 971
-ak[ak.index(bg_)] = I(0, 0, 1920, 1080, 'command-ask-b.webp', vsrc='media/command-v-ask-b.mp4', loop=True)
+ak[ak.index(bg_)] = I(0, 0, 1920, 1080, 'command-ask-c.webp', vsrc='media/command-v-ask-c.mp4', loop=True)
 slide('ask', ak + [S(1590, 1030, 330, 50, 'rgba(9,14,29,.72)', '교육용 가상 장면', 24, SUB, anim='none', weight=600, rd=0)], N('1분', 1, '''"공장 화재 현장에 지휘대장으로 도착했다고 생각해 보십시오. 평가관은 무엇을 볼까요?" 잠깐 답을 들어 본다.
 위쪽 세 칸은 지휘관이 따라야 할 기준이다: 표준작전절차(SOP) 가운데 지휘통제절차, 긴급구조현장지휘규칙, 무전교신 원칙.
 (클릭) 평가표에 정해진 지표 14개를 무전 지시와 현장 지휘로 보여 주는지를 본다. 불을 얼마나 빨리 껐는지를 겨루는 평가가 아니다.

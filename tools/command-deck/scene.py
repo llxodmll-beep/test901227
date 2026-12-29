@@ -121,14 +121,14 @@ for (me, noz), x, y, tg_ in () if GO else ((aerialT(143, 50), 56, -13.8, (27.5, 
 for x, y, r_ in ((70, -15, 0), (-23, -15, 0), (-34, 28.5, 0), (72.4, 30, 0)): GO or put(tkm, x, y, -.06, r_)
 # ── 수관: 소화전 → 물탱크차 → 특수차 ──
 h = MB()
-def hose(P, r=.058, m='hoseT', wob=.28, seed=0):
+def hose(P, r=.058, m='hoseT', wob=.28, seed=0, still=(0, 0)):
     rr = random.Random(seed); P = [Vector(p) for p in P]; Q = []
     for i in range(len(P) - 1):
         a, b, c, d = P[max(i - 1, 0)], P[i], P[i + 1], P[min(i + 2, len(P) - 1)]
         for k in range(14): t = k / 14; Q.append(.5 * ((2 * b) + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3))
     Q.append(P[-1]); u_ = Vector((0, 0, 1)); vs = []; n = 14
     for i, p in enumerate(Q):
-        d = (Q[min(i + 1, len(Q) - 1)] - Q[max(i - 1, 0)]).normalized(); sd = d.cross(u_).normalized(); up = sd.cross(d); p = p + sd * wob * math.sin(i * .33 + seed) * min(1, i / 8, (len(Q) - 1 - i) / 8); vs += [p + (sd * math.cos(2 * math.pi * j / n) + up * math.sin(2 * math.pi * j / n)) * r for j in range(n)]
+        d = (Q[min(i + 1, len(Q) - 1)] - Q[max(i - 1, 0)]).normalized(); sd = d.cross(u_).normalized(); up = sd.cross(d); p = p + sd * wob * math.sin(i * .33 + seed) * min(1, max(0, i - still[0]) / 8, max(0, len(Q) - 1 - still[1] - i) / 8); vs += [p + (sd * math.cos(2 * math.pi * j / n) + up * math.sin(2 * math.pi * j / n)) * r for j in range(n)]
     h.raw(vs, [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(len(Q) - 1) for j in range(n)], m)
 z = .035
 hose([(76.8, -1.75, .55), (76.6, -3.6, z), (76.9, -8.6, z), (75.6, -12.4, z), (73.9, -13.2, z), (73.0, -13.78, .75)], seed=1); hose([(66.6, -13.78, .75), (65.8, -12.9, z), (64.9, -12.4, z), (64.1, -12.9, z), (62.9, -13.5, .75)], seed=2, wob=.1); hose([(66.0, -13.78, .75), (65.2, -12.1, z), (64.5, -11.6, z), (63.8, -12.2, z), (62.95, -13.2, .75)], seed=5, wob=.1)

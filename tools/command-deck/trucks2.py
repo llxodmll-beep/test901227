@@ -46,6 +46,34 @@ def pumppanel(q, x0, x1, y, s, z0, z1):
     for i in range(4): x, z = P(.16 + .227 * i, .665); q.tube((x, y, z), (x, y + s * .085, z), .012, 'chr', 8); q.ball(x, y + s * .095, z, .024, ('redP', 'yelP', 'redP', 'blk')[i], n=14, k=8)
     x, z = P(.5, .52); q.box(x, y + s * .018, z, w * .7, .012, h * .09, 'blk'); [q.tube((x + (i - 2) * w * .13, y + s * .02, z), (x + (i - 2) * w * .13, y + s * .032, z), .014, ('ledG', 'ledR', 'amb', 'ledG', 'whiteP')[i], 12) for i in range(5)]
     for u, v, r in ((.27, .335, .075), (.73, .335, .075), (.5, .125, .115)): x, z = P(u, v); q.tube((x, y, z), (x, y + s * .11, z), r * .78, 'chr', 26); q.tube((x, y + s * .085, z), (x, y + s * .17, z), r, 'chr', 26); q.tube((x, y + s * .17, z), (x, y + s * .195, z), r * .92, 'redP' if r < .1 else 'blk', 26); [q.box(x + r * 1.05 * math.cos(t), y + s * .13, z + r * 1.05 * math.sin(t), .035, .04, .035, 'chr', (0, -math.degrees(t), 0)) for t in (0, 2.09, 4.19)]
+BAY = (-.90, .44, .66, 2.06, .42)      # 펌프차 조작반 칸(차 좌표): 앞 · 뒤 · 아래 · 위 · 깊이
+def pumpbay(q, u0, u1, y, s, z0, z1, D):
+    """셔터를 올린 조작반 칸(사용자 실물 사진 2026-12-30): 말려 올라간 셔터 · 안쪽 스테인리스 판 · 압력계 둘 · 방수구와 손잡이 · 굽은 관 + 빨간 분기관 · 말아 둔 수관 · 내린 발판"""
+    w = u1 - u0; cx = (u0 + u1) / 2; yb = y - s * D; X = lambda u: u0 + u * w; o = lambda d: yb + s * d
+    q.box(cx, yb + s * .006, (z0 + z1) / 2, w, .012, z1 - z0, 'fend'); [q.box(x, y - s * D / 2, (z0 + z1) / 2, .014, D, z1 - z0, 'fend') for x in (u0 + .007, u1 - .007)]; q.box(cx, y - s * D / 2, z0 + .012, w, D, .024, 'tread'); q.box(cx, y - s * D / 2, z1 - .007, w, D, .014, 'fend')
+    q.tube((u0 + .03, y - s * .16, z1 - .10), (u1 - .03, y - s * .16, z1 - .10), .085, 'shu', 28); q.box(cx, y - s * .03, z1 - .035, w - .04, .03, .075, 'alu'); [q.box(X(u), y + s * .012, z1 - .05, .05, .035, .06, 'blk') for u in (.08, .36, .64, .92)]; [q.box(X(u), y + s * .032, z1 - .05, .035, .006, .02, 'redP') for u in (.08, .36, .64, .92)]
+    [q.box(x, y + s * .010, (z0 + z1) / 2, .040, .045, z1 - z0 + .04, 'alu') for x in (u0 - .01, u1 + .01)]; q.box(cx, y + s * .010, z1 + .02, w + .06, .05, .045, 'alu')
+    a, b = X(.17), X(.985); zp0, zp1 = z0 + .20, z1 - .24; q.box((a + b) / 2, o(.030), (zp0 + zp1) / 2, b - a, .036, zp1 - zp0, 'alu'); [q.tube((x, o(.046), z), (x, o(.053), z), .008, 'chr', 8) for x in np.linspace(a + .03, b - .03, 7) for z in (zp0 + .03, zp1 - .03)]
+    # 왼쪽 어두운 칸: 표시창 · 글쇠판
+    q.box(X(.085), o(.05), zp1 - .20, .15, .06, .10, 'galvd'); q.box(X(.085), o(.083), zp1 - .195, .11, .006, .045, 'blk'); [q.box(X(.085) + e, o(.088), zp1 - .195, .014, .004, .028, 'ledR') for e in (-.030, -.006, .018, .042)]; q.box(X(.085), o(.05), zp1 - .52, .15, .05, .20, 'galvd'); [q.box(X(.085) + (i - 1.5) * .032, o(.078), zp1 - .45 - j * .035, .020, .006, .020, ('whiteP', 'blk')[(i + j) % 2]) for i in range(4) for j in range(4)]
+    for u in (.46, .62):      # 압력계
+        x, z = X(u), zp1 - .13; q.tube((x, o(.03), z), (x, o(.085), z), .082, 'chr', 32); q.tube((x, o(.085), z), (x, o(.089), z), .069, 'whiteP', 30); q.box(x + .014, o(.092), z + .012, .062, .004, .008, 'redP', (0, -40, 0)); [q.box(x + .054 * math.sin(k), o(.091), z + .054 * math.cos(k), .005, .003, .014, 'blk', (0, math.degrees(k), 0)) for k in np.linspace(-2.2, 2.2, 9)]
+    q.box(X(.83), o(.052), zp1 - .11, .17, .008, .075, 'blk'); [q.box(X(.83) + (i - 2) * .030, o(.058), zp1 - .095 - j * .032, .019, .006, .018, ('redP', 'ledG', 'amb', 'whiteP', 'redP')[(i + j) % 5]) for i in range(5) for j in range(2)]; q.box(X(.83), o(.052), zp0 + .37, .24, .008, .10, 'blk'); [q.box(X(.83), o(.058), zp0 + .40 - i * .02, .20, .003, .005, 'amb') for i in range(4)]; q.box(X(.27), o(.052), zp1 - .13, .10, .008, .06, 'blk'); q.tube((X(.27), o(.03), zp1 - .26), (X(.27), o(.09), zp1 - .26), .030, 'blk', 18); q.box(X(.27), o(.10), zp1 - .26, .016, .02, .075, 'chr', (0, 30, 0))
+    for u, v, c in ((.47, .60, 0), (.83, .60, 1), (.27, .17, 1), (.83, .13, 1)):      # 방수구: 가로 홈 손잡이 + 구멍
+        x, z = X(u), zp0 + v * (zp1 - zp0); q.box(x, o(.052), z + .135, .20, .010, .032, 'blk'); q.tube((x + .02, o(.05), z + .135), (x + .13, o(.13), z + .135), .010, 'chr', 10); q.ball(x + .135, o(.135), z + .135, .024, 'blk', n=16, k=10); q.box(x, o(.052), z + .178, .13, .006, .022, 'amb')
+        q.tube((x, o(.03), z), (x, o(.05), z), .080, 'galvd', 28); q.tube((x, o(.05), z), (x, o(.15), z), .056, 'fend', 28)
+        if c: q.tube((x, o(.15), z), (x, o(.175), z), .064, 'blk', 28); [q.box(x + e * .05, o(.182), z, .03, .016, .022, 'chr') for e in (-1, 1)]
+    q.tube((X(.60), o(.03), zp0 + .30), (X(.60), o(.12), zp0 + .30), .075, 'blk', 30); q.tube((X(.60), o(.12), zp0 + .30), (X(.60), o(.135), zp0 + .30), .060, 'chr', 30); q.box(X(.60), o(.142), zp0 + .30, .085, .014, .020, 'blk')
+    x, z = X(.47), zp0 + .60 * (zp1 - zp0)      # 쓰는 방수구: 굽은 관 → 연결 고리 → 빨간 분기관 → 수관 둘
+    q.pipe([(x, o(.13), z), (x, o(.20), z), (x, o(.265), z - .035), (x, o(.29), z - .10), (x, o(.30), z - .16)], .050, 'fend', 24); q.tube((x, o(.297), z - .150), (x, o(.302), z - .185), .062, 'chr', 28); q.tube((x, o(.302), z - .185), (x, o(.306), z - .225), .064, 'blk', 28); q.tube((x, o(.306), z - .220), (x, o(.312), z - .290), .058, 'redP', 28)
+    for e in (-1, 1): q.tube((x + e * .012, o(.311), z - .265), (x + e * .072, o(.325), z - .345), .040, 'redP', 24); q.tube((x + e * .072, o(.325), z - .345), (x + e * .086, o(.332), z - .400), .047, 'blk', 24); q.tube((x + e * .086, o(.332), z - .400), (x + e * .090, o(.336), z - .425), .050, 'chr', 24); q.tube((x + e * .03, o(.355), z - .285), (x + e * .100, o(.375), z - .315), .010, 'chr', 10); q.ball(x + e * .105, o(.376), z - .317, .017, 'blk', n=12, k=8)
+    # 바닥에 말아 둔 수관
+    for xx, rr in ((X(.10), .135), (X(.80), .12)): [q.tube((xx + k * .0, o(.17 + .0 * k), z0 + .024 + rr), (xx, o(.25), z0 + .024 + rr), rr - k * .026, ('hoseT', 'galvd')[k % 2], 30) for k in range(1)]; [q.tube((xx, o(.25), z0 + .024 + rr), (xx, o(.2505 + .001 * k), z0 + .024 + rr), rr - k * .022, ('hoseT', 'galvd')[k % 2], 30) for k in range(1, 5)]
+    # 내린 발판
+    zs = .50; q.box(cx, y + s * .27, zs, w * .78, .50, .045, 'tread'); [q.box(cx, y + s * dy, zs + .025, w * .66, .085, .006, 'nonslip') for dy in (.20, .38)]; q.box(cx, y + s * .522, zs, w * .78, .010, .060, 'alu'); [(q.box(X(u), y + s * .015, zs + .06, .10, .05, .10, 'redP'), q.tube((X(u) - .05, y + s * .035, zs + .03), (X(u) + .05, y + s * .035, zs + .03), .014, 'chr', 10)) for u in (.24, .76)]
+def pumpout(wx, wy, wz):
+    """분기관 두 끝의 현장 좌표(차를 rot 0 으로 놓았을 때, 문은 -y 쪽)"""
+    u0, u1, z0, z1, D = BAY; y = -(CW - .04) / 2 + D; x = u0 + .47 * (u1 - u0); zp0, zp1 = z0 + .20, z1 - .24; z = zp0 + .60 * (zp1 - zp0); return [(wx + x + e * .090, wy + y - .336, wz + z - .420) for e in (-1, 1)]
 def lightbar(q, x, z, w=1.70, d=.30, m='lbar2'):
     """경광등: 검은 받침 · 붉은 투명 덮개 · 속 반사경과 등"""
     q.box(x, 0, z + .025, d * .9, w * .98, .05, 'blk'); [q.box(x, sy * w * .36, z - .02, d * .5, .08, .06, 'blk') for sy in (-1, 1)]
@@ -94,16 +122,21 @@ def cabT(q, sh, x0, Lc=2.35, col='orB', band='chk', crew=True, top=2.92):
         arch(q, ax, s); wheelT(q, ax, s); xs = x0 + 2.05 if Lc > 2.4 else x1 - .15; [(rm.box(xs + .02, y - s * .15, z_, min(.60, x1 - xs + .25), .28, .045, 'tread'), q.box(xs + .02, y - s * .02, z_ + .001, min(.58, x1 - xs + .23), .012, .030, 'yelP')) for z_ in (.52, .80)] if Lc > 2.4 else None; q.tube((x0 + 1.42, y + s * .045, 1.72), (x0 + 1.42, y + s * .045, 2.35), .014, 'chr', 8); q.box(x0 + .42, y - s * .10, .66, .34, .22, .045, 'tread'); q.box(x0 + .30, y + s * .002, 1.15, .07, .016, .045, 'amb')
         q.box(ax, y - s * .33, .80, 1.24, .04, .60, 'blk')
     lightbar(q, x0 + .92, top - .005); q.tube((x0 + 1.5, .7, top), (x0 + 1.55, .7, top + .55), .007, 'blk', 6); [(q.tube((x0 + 1.35, sy * .5, top + .06), (x0 + 1.02 + .33, sy * .5, top + .06), .05, 'chr', 14)) for sy in ()]; XO.append(put(rm.mesh('cabr', .016, 3, smooth=50)))
-def body(q, sh, a, b, z1, axles, col, dk, shut_, band='chk', z0=.60, rear=True):
+def body(q, sh, a, b, z1, axles, col, dk, shut_, band='chk', z0=.60, rear=True, bay=None):
     """몸통. shut_ = [(시작, 끝, 아래 높이, 0 셔터 · 1 셔터+119 · 2 펌프 조작반)]"""
     W = CW - .04; ar = sorted(axles, reverse=True); P = [(a, z1), (b, z1), (b, z0)]
     if ar: P += [(ar[0] + .66 * math.cos(t), max(z0, .53 + .66 * math.sin(t))) for t in np.linspace(.12, math.pi / 2, 9)] + [(ar[-1] - .66 * math.sin(t), max(z0, .53 + .66 * math.cos(t))) for t in np.linspace(0, math.pi / 2 - .12, 9)]
-    P += [(a, z0)]; sh.prism(P, -W / 2, W / 2, col); q.box((a + b) / 2, 0, .62, b - a, 1.1, .3, 'blk'); q.box((a + b) / 2, 0, z1 + .012, b - a - .1, W - .14, .03, 'tread'); n = int((b - a) / .11); m = 16; [q.box(a + .1 + (i + .5) * (b - a - .2) / n, -W / 2 + .2 + (j + .5 + .5 * (i % 2)) * (W - .4) / m, z1 + .029, .055, .012, .005, 'chr', (0, 0, 45 if (i + j) % 2 else -45)) for i in range(n) for j in range(m)]; T = []
+    P += [(a, z0)]
+    if bay: u0, u1, bz0, bz1, D = bay; sh.prism(P, -W / 2 + D, W / 2, col); yy = (-W / 2, -W / 2 + D + .05); sh.prism([(a, z1), (u0 - .012, z1), (u0 - .012, z0), (a, z0)], *yy, col) if u0 - a > .06 else None; sh.prism([(u1 + .012, z1)] + P[1:-1] + [(u1 + .012, z0)], *yy, col); sh.prism([(u0 - .02, z1), (u1 + .02, z1), (u1 + .02, bz1), (u0 - .02, bz1)], *yy, col); sh.prism([(u0 - .02, bz0), (u1 + .02, bz0), (u1 + .02, z0 - .06), (u0 - .02, z0 - .06)], *yy, col)
+    else: sh.prism(P, -W / 2, W / 2, col)
+    q.box((a + b) / 2, 0, .62, b - a, 1.1, .3, 'blk'); q.box((a + b) / 2, 0, z1 + .012, b - a - .1, W - .14, .03, 'tread'); n = int((b - a) / .11); m = 16; [q.box(a + .1 + (i + .5) * (b - a - .2) / n, -W / 2 + .2 + (j + .5 + .5 * (i % 2)) * (W - .4) / m, z1 + .029, .055, .012, .005, 'chr', (0, 0, 45 if (i + j) % 2 else -45)) for i in range(n) for j in range(m)]; T = []
     for s in (-1, 1):
         y = s * W / 2
         for u0, u1, zb, t in shut_:
             zt = z1 - .36
-            if t == 2: pumppanel(q, u0, u1, y, s, zb, zt); continue
+            if t == 2:
+                if bay and s < 0: pumpbay(q, *bay[:2], y, s, *bay[2:]); continue
+                if not bay: pumppanel(q, u0, u1, y, s, zb, zt); continue
             q.box((u0 + u1) / 2, y - s * .004, (zb + zt) / 2, u1 - u0 + .05, .012, zt - zb + .05, 'blk'); shutter(q, u0, u1, y, s, zb, zt)
             if t: T.append((s, (u0 + u1) / 2, y + s * .020, (zb + zt) / 2 + .04, min(1.05, (zt - zb) * 1.05, (u1 - u0) * .5)))
         if band == 'chk': chk(q, a + .02, b - .02, y + s * .0, z1 - .285, .125, 2)
@@ -139,10 +172,10 @@ def monitor(q, x, y, z, k=1.25, aim=-1):
 def reel(q, x, y, z, r=.20, w=.46):
     """호스 감개"""
     [q.tube((x, y + e * w / 2, z + r), (x, y + e * (w / 2 + .02), z + r), r, 'redP', 30) for e in (-1, 1)]; [q.tube((x, y - w / 2 + .03 + i * (w - .06) / 9 - .02, z + r), (x, y - w / 2 + .03 + i * (w - .06) / 9 + .02, z + r), r * .84, 'blk' if i % 2 else 'fend', 28) for i in range(10)]; [q.box(x, y + e * (w / 2 + .04), z + r * .5, .06, .02, r, 'galvd') for e in (-1, 1)]
-def pumpT():
+def pumpT(bay=None):
     """펌프차: 두 줄 운전실 · 펌프 조작반 · 은색 셔터 붉은 119 · 지붕 사다리 · 방수포 · 호스 감개"""
-    q, sh = MB(), MB(); cabT(q, sh, -4.2, 3.10); a, b = -1.02, 4.2; T = body(q, sh, a, b, 2.42, (2.45,), 'orB', 'orD', ((-.90, -.06, .74, 2), (.08, 1.52, 1.0, 1), (1.66, 3.98, 1.40, 0)), 'chk')
-    T = [(s, (.80 if t < 1 else 2.82), y, z, .62) for s, x, y, z, k in T for t in (0,)]; ladder2(q, -.2, 4.35, .40, .92, 2.80); monitor(q, -.35, -.25, 2.45, 1.2); reel(q, 1.35, -.55, 2.46); q.box(2.9, -.55, 2.58, 1.5, .72, .28, 'alu'); [q.box(2.9 + e * .45, -.55, 2.725, .05, .74, .012, 'blk') for e in (-1, 1)]; q.box(2.9, -.915, 2.60, .14, .02, .06, 'blk')
+    q, sh = MB(), MB(); cabT(q, sh, -4.2, 3.10); a, b = -1.02, 4.2; T = body(q, sh, a, b, 2.42, (2.45,), 'orB', 'orD', ((-.90, .44, .74, 2), (.60, 1.62, 1.0, 1), (1.78, 3.98, 1.40, 0)), 'chk', bay=bay)
+    T = [(s, 1.11, y, z, .52) for s, x, y, z, k in T if .6 < x < 1.6]; ladder2(q, -.2, 4.35, .40, .92, 2.80); monitor(q, -.35, -.25, 2.45, 1.2); reel(q, 1.35, -.55, 2.46); q.box(2.9, -.55, 2.58, 1.5, .72, .28, 'alu'); [q.box(2.9 + e * .45, -.55, 2.725, .05, .74, .012, 'blk') for e in (-1, 1)]; q.box(2.9, -.915, 2.60, .14, .02, .06, 'blk')
     q.tube((-.75, .75, 2.42), (-.75, .75, 2.86), .025, 'chr', 10); [q.box(-.75, .75 + e * .13, 2.92, .13, .20, .15, 'blk') for e in (-1, 1)]; [q.box(-.82, .75 + e * .13, 2.92, .012, .17, .12, 'hlam') for e in (-1, 1)]
     return fin_(q, sh, T, 'pump', ((4.224, 0, 1.60, .55, (90, 0, 90), 'redP'),))
 def _hull(prof, W, tz, R_, bow, k, lo, hi, d, ax, ra, r0=.0):
@@ -211,7 +244,7 @@ def busT():
     for s in (-1, 1): rt = (90, 0, 0 if s < 0 else 180); o.append(text('119', 2.62, s * (W - .012), 1.88, .40, M['neon'], rt, .28, .004)); o.append(text('119', 1.02 if s > 0 else .10, s * (W + .008), 1.05, .30, M['whiteP'], rt, .28, .003)); o.append(ktext('구조대', .28 if s > 0 else .86, s * (W + .008), 1.045, .26, M['whiteP'], rt))
     o.append(text('119', 3.50, 0, 1.96, .34, M['neon'], (90, 0, 90), .28, .004)); return join(o, 'bus')
 def tmats2():
-    for k, v in dict(whl=('C3C7CB', .32, .55), alu=('C9CDD1', .34, .55), shu=('B9BEC3', .36, .35), rub=('17181A', .78), fend=('1E2023', .5), redP=('D21E1C', .32, 0, .3), yelP=('FFD400', .34, 0, .15), gls=('10181F', .04, 0, 1), hlam=('F6F9FC', .08, 0, 1), lens=('8E9CA8', .06, .35, 1), amb=('F08A12', .22, 0, .5), ledR=('E01418', .2, 0, .5), ledG=('2FBF4A', .3), ledB=('1F48C8', .2, 0, .5), orB=('E2470F', .26, 0, .6), orD=('9E3A10', .5), chr=('DADDE0', .16, .92)).items(): M[k] = mat(k, *v)
+    for k, v in dict(nonslip=('1E6B45', .8), whl=('C3C7CB', .32, .55), alu=('C9CDD1', .34, .55), shu=('B9BEC3', .36, .35), rub=('17181A', .78), fend=('1E2023', .5), redP=('D21E1C', .32, 0, .3), yelP=('FFD400', .34, 0, .15), gls=('10181F', .04, 0, 1), hlam=('F6F9FC', .08, 0, 1), lens=('8E9CA8', .06, .35, 1), amb=('F08A12', .22, 0, .5), ledR=('E01418', .2, 0, .5), ledG=('2FBF4A', .3), ledB=('1F48C8', .2, 0, .5), orB=('E2470F', .26, 0, .6), orD=('9E3A10', .5), chr=('DADDE0', .16, .92)).items(): M[k] = mat(k, *v)
     G_ = lambda h: tuple([((int(h[i:i + 2], 16) / 255 + .055) / 1.055) ** 2.4 for i in (0, 2, 4)] + [1])
     for base, h in (('cabO', 'E2470F'), ('cabR', 'B3121F')):
         for md in 'CWN':
