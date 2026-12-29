@@ -1292,8 +1292,8 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .wg-floor3d .f3-s, .wg-floor3d .f3-c, .wg-floor3d .f3-o { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .wg-floor3d .f3-s { object-fit: cover; }
 .wg-floor3d .f3-c { opacity: 0; }
-.ts-live .wg-floor3d .f3-s { opacity: 0; }
 .wg-floor3d.gl .f3-c { opacity: 1; touch-action: none; }
+.wg-floor3d.gl.late .f3-c { transition: opacity .6s; } /* 늦게 준비되면 정지 그림 위로 겹쳐 나온다 */
 .ts-live .wg-floor3d.bad .f3-s { opacity: 1; }
 .ts-live .wg-floor3d { cursor: grab; }
 .ts-live .wg-floor3d.grab { cursor: grabbing; }
