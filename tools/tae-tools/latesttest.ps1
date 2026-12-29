@@ -22,6 +22,7 @@ function PressOk {
   $seen = $false
   for ($i = 0; $i -lt 60; $i++) {
     $w = [LT]::FindWindow('#32770', '태데스크')
+    if ($w -eq [IntPtr]::Zero) { $w = [LT]::FindWindow('#32770', 'TAE 업무 도구') }  # 3.17 까지의 예전 판은 옛 이름으로 띄운다
     if ($w -ne [IntPtr]::Zero) { $seen = $true; Start-Sleep -Milliseconds 800; $b = [LT]::FindWindowEx($w, [IntPtr]::Zero, 'Button', [NullString]::Value); if ($b -ne [IntPtr]::Zero) { [LT]::PostMessage($b, 0x00F5, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null } else { [LT]::PostMessage($w, 0x0010, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null }; Start-Sleep -Milliseconds 700 }
     elseif ($seen) { return $true }
     else { Start-Sleep -Milliseconds 300 }
