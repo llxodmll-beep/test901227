@@ -182,7 +182,7 @@ def draw(shot, k, T, S, img, x, y):
             for i in range(12): D.bar(X + 30 + i * 86, y + 165, 44, 4, 'rgba(255,255,255,.6)', .5 + i * .05, .2)
             D.box(X + W - 128, y + 92, 128, 92, '현장', 33, on=RD, d=.9, anim='pop')
             D.box(X, y + 72, 296, 62, '<b>2단계</b> 자원대기소', 30, on=BL, d=1.9, anim='pop')
-            D.box(X + 424, y + 14, 480, 86, '<b>1단계</b> 현장 100여 m 앞<br>명칭 · 도착 위치 보고 뒤 대기', 29, on=TL, d=1.2, anim='pop')
+            D.box(X + 424, y + 14, 480, 86, '<b>1단계</b> 현장 100여 m 앞<br>명칭 · 인원 · 도착 위치 보고 뒤 대기', 29, on=TL, d=1.2, anim='pop')
             D.drive('s-side-pump-a.webp', X + 640, y + 104, 148, 76, .9, 620, 2.2); D.drive('s-side-tank-a.webp', X + 312, y + 114, 156, 66, 1.5, 300, 1.6)
         if k == 2:
             D.o.append(T(X + 330, y + 18, 712, 44, '1선 펌프 · 중요탱크 지정, 소방용수 점령', 29, '#FFB98A', 700, 'right', ls=-0.03, anim='fade', nogrow=1, step=3))
@@ -203,10 +203,11 @@ def draw(shot, k, T, S, img, x, y):
     if shot == 'request':
         if k == 0:
             D.box(X, Y, 250, 104, '선착대장<br>추가 소방력 판단', 29, on=TL, d=.35, anim='left')
-            D.bar(X + 266, Y + 74, 560, 8, '#39435C', .6, .7); D.bar(X + 266, Y + 74, 560, 8, OR, 1.0, 2.4)
+            # 판단 칸 옆에서 출발해 도착 칸까지 천천히 달린다(2026-12-29 사용자 요청). 주황 길은 차 한가운데까지만 따라 칠해지고, 차가 닿으면 도착 칸에 불이 들어온다. mv = 요약으로 모일 때도 움직임을 그대로 둔다
+            D.bar(X + 266, Y + 74, 560, 8, '#39435C', .6, .7); D.bar(X + 266, Y + 74, 71, 8, OR, .6, .3); D.bar(X + 336, Y + 74, 420, 8, OR, 1.0, 7); D.o[-1].update(ease='linear', mv=1)
             D.txt(X + 662, y + 17, 380, '도착까지 시간이 걸린다', 30, '#FFC9A6', .9, 'right')
-            D.drive('s-side-pump-a.webp', X + 686, Y + 2, 140, 72, 1.0, 420, 2.4)
-            D.box(X + 842, Y, 200, 104, '자원 도착', 34, on=OR, d=3.2, anim='pop')
+            D.drive('s-side-pump-a.webp', X + 686, Y + 2, 140, 72, 1.0, 420, 7); D.o[-1].update(ease='linear', mv=1)
+            D.box(X + 842, Y, 200, 104, '자원 도착', 34, d=.5, anim='fade'); n = len(D.o); D.box(X + 842, Y, 200, 104, '자원 도착', 34, on=OR, d=8.0, anim='pop'); D.bar(X + 755, Y + 74, 71, 8, OR, 8.0, .25); [e.update(mv=1) for e in D.o[n:]]
         if k == 1: D.sides([('say', '선착대장'), ('ctl', '상황실'), (None, '현장에 필요한<br>유관기관')], c=BL, on=(1,), fs=36)
         if k == 2:
             e = D.sides([(None, '알맞은<br>단계를 바로'), ('say', '선착대장이<br><b style="color:#FFC9A6">건의</b>')], w=540, fs=34); D.arr(X + 550, Y + 52, e + .1, 48)
