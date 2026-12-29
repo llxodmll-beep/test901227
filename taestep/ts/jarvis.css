@@ -162,3 +162,5 @@
 .el { position: absolute; padding: 3px 9px; border-left: 2px solid var(--or); background: rgba(14, 15, 16, .88); color: var(--ink); white-space: nowrap; font-size: 15px; line-height: 1.4; opacity: 0; transition: opacity .2s ease .12s; } .el.on { opacity: 1; } .el b { font-weight: 700; } .el span { margin-left: 8px; font-size: 14px; color: #D0D0CC; } .el.me span { color: var(--or); font-weight: 700; }
 @media (min-width: 1700px) and (min-height: 900px) { .el { font-size: 18px; } .el span { font-size: 16px; } }
 .eb.me i { border-color: var(--or); }
+
+.gate.jv.lens .jv-rt:not(.lk):not(.bx) svg { opacity: 0; } /* 렌즈의 테두리가 조준 고리를 대신한다 */
