@@ -2,7 +2,7 @@
 go = 지휘차 · 구조공작차 · 구조버스가(사용자 결정 2026-12-29) 앞길을 달려오고 카메라가 뒤에서 떠올라 연기를 본다. def = 방어전략 — 불 · 연기 · 물줄기가 실제 계산대로 흐르고 카메라가 천천히 돈다.
 환경: F0 F1(그릴 장면 번호, 끝 포함) FS(간격) SIM(지붕 불 폴더) SIM0(첫 걸음) DSIM DSIM0(셔터 불) OUTD(나올 폴더). 24장 = 1초."""
 import numpy as np
-AN = E('ANIM'); NF = dict(orb=90, go=120, atk=96, crit=108, col=120, wan=192, mtg=72, **{'in': 96}).get(AN, 96); F0, F1, FST = int(E('F0', 0)), int(E('F1', NF - 1)), int(E('FS', 1)); OD = os.path.abspath(E('OUTD', 'fr')); os.makedirs(OD, exist_ok=True); FPS = 24
+AN = E('ANIM'); NF = dict(orb=90, hand=192, go=120, atk=96, crit=108, col=120, wan=192, mtg=72, **{'in': 96}).get(AN, 96); F0, F1, FST = int(E('F0', 0)), int(E('F1', NF - 1)), int(E('FS', 1)); OD = os.path.abspath(E('OUTD', 'fr')); os.makedirs(OD, exist_ok=True); FPS = 24
 s.render.fps = FPS; s.render.use_persistent_data = True; s.render.use_motion_blur = True; s.render.motion_blur_shutter = .42; cy.seed = 0
 for o in bpy.data.objects: o.cycles.use_motion_blur = False
 ease = lambda t: t * t * (3 - 2 * t)
@@ -53,6 +53,8 @@ elif AN == 'orb':      # 방어전략 현장을 하늘에서 한 바퀴(A → B 
     CAMP = [Vector((0, 0, 0))] * 3; CAMT = CAMP; LN = (30, 30)
 elif AN == 'wan':      # 뒤에서 따라 들어가 오른쪽 옆으로 돌아선다(열화상 화면이 보이는 쪽)
     CAMP = [Vector(p) for p in ((6.6, -10.2, 3.2), (8.0, -6.9, 2.85), (10.0, -3.9, 2.6), (11.7, -1.5, 2.4), (12.7, 1.9, 2.2), (12.5, 5.4, 2.05), (11.8, 7.5, 1.95))]; CAMT = [Vector(p) for p in ((10.1, -3.0, 1.4), (10.5, -1.0, 1.4), (10.6, 1.2, 1.4), (10.2, 3.6, 1.4), (9.4, 5.5, 1.35), (8.5, 6.9, 1.32), (8.3, 6.9, 1.30))]; LN = (28, 30)
+elif AN == 'hand':      # 걸어오는 지휘대장을 따라가다 두 지휘관에게 다가간다
+    CAMP = [Vector(p) for p in ((12.8, -18.9, 3.2), (12.5, -18.8, 2.95), (12.0, -18.7, 2.7), (11.9, -17.9, 2.3))]; CAMT = [Vector(p) for p in ((9.8, -10.6, 1.7), (11.6, -10.2, 1.7), (13.2, -9.9, 1.72), (13.9, -9.9, 1.72))]; LN = (26, 27)
 elif 's_' + AN in VW:
     p_, t_, l_ = VW['s_' + AN]; d0, d1, e0, e1 = {'atk': ((2.5, .4, .5), (-2.5, -.4, -.3), (.4, 0, 0), (-.6, 0, 0)), 'in': ((-3, -3, 3), (1.5, 1.5, -2), (0, 0, 0), (-3.0, 1.0, 0)), 'crit': ((-1.5, 0, -.5), (.8, .3, .8), (-1, 0, 0), (1.5, 0, .6)), 'col': ((.6, .3, 0), (-1.8, -.5, .7), (-2.0, 0, -.6), (2.0, 0, 0)), 'def': ((7, 4, -6), (-6, -4, 3), (1, 0, 0), (-1, 0, .5)), 'cho': ((5, -1, 1), (-4, 1, 0), (0, 0, 0), (-1, 0, 0)), 'wan': ((-.8, -.8, .3), (1.2, .6, -.2), (0, 0, 0), (.6, 0, 0)), 'hand': ((-.5, -.2, .1), (.6, .3, 0), (0, 0, 0), (0, 0, 0)), 'rit': ((-1.5, -.5, .6), (1.8, .8, -.8), (0, 0, 0), (.6, 0, 0)), 'area': ((-6, -4, 5), (5, 6, -5), (0, 0, 0), (0, 0, 0)), 'chk': ((-.7, -.4, .3), (.8, .5, -.2), (0, 0, 0), (0, 0, 0)), 'mtg': ((-.7, -.3, .15), (.6, .3, -.05), (0, 0, 0), (0, 0, 0))}[AN]; CAMP = [Vector(p_) + Vector(d0), Vector(p_), Vector(p_) + Vector(d1)]; CAMT = [Vector(t_) + Vector(e0), Vector(t_), Vector(t_) + Vector(e1)]; LN = (l_, l_)
 elif AN == 'atk': CAMP = [Vector(p) for p in ((47, -15.8, 10.5), (42, -16.6, 10.2), (37, -17.2, 9.6))]; CAMT = [Vector(p) for p in ((15.5, -3.4, 3.4), (14.8, -3.6, 3.2), (14, -3.8, 2.9))]; LN = (28, 30)
@@ -79,6 +81,28 @@ if AN == 'col':      # 구조대가 작업자 두 명을 부축해 나오고, �
 if AN == 'wan':
     PW_ = [(9.6, -6.2), (10.9, -.6), (10.4, 3.6), (8.4, 7.2), (6.0, 9.6)]; STOP = 13.4
     walkers([person('cmdrM', 't%d' % i, 5) for i in range(10)] + [person('cmdrM', 'therm', 5)], PW_, [(1.9, -.50, 0)], 1.75); walkers([person('invM', 'w%d' % i, 6) for i in range(10)] + [person('invM', 'point', 6)], PW_, [(1.4, .62, .4)], 1.75)
+ACT = []      # 배우: 장마다 자세를 이어 계산해 몸을 새로 만든다(끊김 없는 움직임)
+def mixp(P, W):      # 자세 여럿을 비율대로 섞는다
+    z3 = lambda v: np.array((*v, 0) if len(v) == 2 else v, float); return tuple(sum(w * z3(p[i]) for p, w in zip(P, W)) for i in range(6)) + (sum(w * p[6] for p, w in zip(P, W)),)
+def seg(K, t):      # 때마다 정한 값 사이를 부드럽게
+    for (a, x), (b, y) in zip(K, K[1:]):
+        if t < b: return x + (y - x) * ease(max(0, (t - a) / (b - a)))
+    return K[-1][1]
+def hand_cmdr(t):      # 0~2.9 걸어온다 → 듣는다 → 5.3 무전기를 들어 지휘권 선언
+    a, b = Vector((8.0, -13.25)), Vector((12.1, -12.35)); L = (b - a).length; v = 1.62; T1 = 2.9; tb = .7; d = v * t if t < T1 - tb else v * (T1 - tb) + v * tb * (lambda u: u - u * u / 2)(min(1, (t - T1 + tb) / tb)); d *= L / (v * (T1 - tb / 2)); p = a + (b - a) * (d / L); w = 1 - seg([(T1 - .55, 0), (T1 + .15, 1)], t); r = seg([(5.3, 0), (6.05, 1)], t); ta = .5 + .5 * math.sin(t * 5.2); lf = seg([(6.5, 0), (7.1, 1)], t)
+    st, ra, wk = POSE['stand'], POSE['radio'], walkpose((d / 1.16 + .2) % 1); ra = list(ra); ra[2] = tuple(np.array(ra[2]) * (1 - lf) + np.array((.13, .36, 1.26)) * lf); ra[3] = tuple(np.array(ra[3]) * (1 - lf) + np.array((.36, .30, 1.22 + .035 * ta)) * lf); m = list(mixp((wk, st, ra), (w, (1 - w) * (1 - r), (1 - w) * r))); m[6] += .012 * math.sin(t * 1.9) * (1 - w)
+    return p, seg([(2.4, 12.4), (3.2, 20), (5.2, 24), (6.1, 2)], t) + .9 * math.sin(t * 1.1), m, seg([(0, 0), (2.6, 4), (3.7, 2), (4.2, 34), (5.1, 30), (5.8, 14), (7.0, 20)], t) + (1 - w) * (1 - r) * 2 * math.sin(t * 2.3), True
+def hand_first(t):      # 공장을 보며 지시하던 선착대장이 돌아서서 맞고, 불난 창을 가리키며 설명한다
+    st, pt = POSE['stand'], POSE['point']; pr = ((.06, .13), (-.06, -.13), (.02, .33, 1.20), (.12, .30, 1.00), (.04, -.45, 1.52), (.10, -.74, 1.68), .02); g = ((.05, .13), (-.05, -.13), (.10, .33, 1.21), (.33, .24, 1.13), (.04, -.33, 1.20), (.16, -.30, 1.00), .05)
+    a = 1 - seg([(1.7, 0), (2.4, 1)], t); b = seg([(3.6, 0), (4.15, 1), (5.15, 1), (5.75, 0)], t); c = seg([(2.7, 0), (3.2, 1), (3.6, .4), (4.1, 0)], t); m = list(mixp((st, pt, pr, g), (1 - a - max(b, 0) - c * (1 - b), a, b, c * (1 - b)))); m[3][2] += .02 * math.sin(t * 7) * c + .018 * math.sin(t * 4) * a; m[5][2] += .022 * math.sin(t * 6) * b; m[6] += .010 * math.sin(t * 1.7 + 1) + .05 * seg([(6.9, 0), (7.15, 1), (7.45, 0)], t)
+    return Vector((13.75, -12.0)), seg([(1.8, 72), (2.8, 176), (3.6, 176), (4.2, 128), (5.2, 128), (5.9, 172)], t) + .8 * math.sin(t * 1.3), m, seg([(1.3, 0), (1.9, 38), (2.7, 8), (3.7, 6), (4.2, -26), (4.7, -26), (5.1, 24), (5.7, 4)], t), False
+def actor(o, fn, t, kind, nm):
+    p, yw, m, hd_, rad = fn(t); POSE['act'] = tuple(m); HEADY[0], RADIO[0] = hd_, rad; me = person(kind, 'act', 3 if nm == 'a0' else 8); HEADY[0], RADIO[0] = 0., False; old = o.data; o.data = me; old and old.users == 0 and bpy.data.meshes.remove(old); o.location = (p.x, p.y, gz(p.x, p.y)); o.rotation_euler[2] = math.radians(yw + 180)
+if AN == 'hand':
+    for i, fn in enumerate((hand_cmdr, hand_first)): ACT.append((put(bpy.data.meshes.new('act%d' % i)), fn, 'cmdr', 'a%d' % i))
+    walkers([person('crewM', 'w%d' % i, 2) for i in range(10)], [(24.5, -8.6), (17.5, -6.6), (13.2, -4.2), (11.7, .5), (12.4, 6.0)], [(1.6, .35, 0), (0, -.35, .45)], 1.35)
+    SWAY = [(o, o.rotation_euler[2], i) for i, o in enumerate(o for o in bpy.data.objects if o.name.startswith(('man2_crewM_brace', 'man2_crew_panel', 'man2_crew_radio')))]; print('흔들림', len(SWAY), flush=True)
+else: SWAY = []
 if AN == 'atk':      # 뒤따라 온 구조대원이 걸어 들어온다
     WM = [person('resc', 'w%d' % i, 4) for i in range(10)]
     WM = [person('rescM', 'w%d' % i, 4) for i in range(10)]; walkers(WM, [(2.0, -11.6), (6.6, -10.6), (11.0, -3.4)], [(2.6, 0, 0), (1.2, -.5, .31), (0, .4, .62)], 1.4)
@@ -92,6 +116,7 @@ for f in range(-1, NF + 2):
     t = min(1, max(0, f / (NF - 1))); u = t if AN != 'go' else .5 * t + .5 * ease(t); p, q_ = cr(CAMP, u), cr(CAMT, u)
     if AN == 'orb': g_ = math.radians(-90 - 360 * f / NF); p, q_ = Vector((27 + 88 * math.cos(g_), 9 + 82 * math.sin(g_), 62)), Vector((26, 9, 3))
     if E('TOPV'): p, q_ = Vector((20, -16, 84)), Vector((20, 8.5, 0))      # 위에서 본 한 장(방면도 바탕)
+    if E('CAMV'): v_ = [float(x) for x in E('CAMV').split(',')]; p, q_ = Vector(v_[:3]), Vector(v_[3:6]); LN = (v_[6], v_[6])      # 구도 바탕으로 쓸 한 장(자리 · 보는 곳 · 렌즈)
     if E('THERM'): p, q_ = Vector((9.6, 7.3, 1.55)), Vector((4.6, 8.6, 1.15))      # 지휘대장이 열화상카메라로 보는 쪽(사람 없이 한 장)
     rot = (q_ - p).to_track_quat('-Z', 'Y').to_euler(); key(co, f, p, rot); cam.lens = LN[0] + (LN[1] - LN[0]) * t
 for a in bpy.data.actions:
@@ -133,6 +158,8 @@ for fr in range(F0, F1 + 1, FST):
         if hold: t_, t = t, (STOP - 1.9) / v_
         p_, n1 = along(P_, s0 + v_ * t); n2 = along(P_, s0 + v_ * t + .7)[1]; n_ = (n1 + n2).normalized(); o.location.x = p_.x - n_.y * off; o.location.y = p_.y + n_.x * off; o.location.z = gz(o.location.x, o.location.y); o.rotation_euler[2] = math.atan2(n_.y, n_.x) + math.pi; o.data = W_[10 if hold else int(((t * abs(v_) / 1.16 + ph) % 1) * 10)]
         if hold: t = t_; o.rotation_euler[2] += .22 * math.sin((t - (STOP - 1.9) / v_) * 1.1)      # 멈춰 서서 천천히 훑어본다
+    for o, fn, k_, nm in ACT: actor(o, fn, t, k_, nm)
+    for o, r0, i in SWAY: o.rotation_euler[2] = r0 + R(1.6) * math.sin(t * 2.1 + i * 1.9) + R(.7) * math.sin(t * 5.3 + i)
     if E('THERM'):
         for w_ in WK: w_[0].hide_render = True
         thermal()
