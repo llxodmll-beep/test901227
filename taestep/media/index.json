@@ -7155,6 +7155,66 @@
   {
    "src": "media/tongje-seam-44.png",
    "name": "44장 경계 잇기"
+  },
+  {
+   "src": "media/command-v-go-e-a.webp",
+   "name": "지휘대장 공장 화재 · 출동"
+  },
+  {
+   "src": "media/command-v-hand-e-a.webp",
+   "name": "지휘대장 공장 화재 · 지휘권 인수"
+  },
+  {
+   "src": "media/command-v-rit-e-a.webp",
+   "name": "지휘대장 공장 화재 · 진입 전 안전(RIT)"
+  },
+  {
+   "src": "media/command-v-atk-e-a.webp",
+   "name": "지휘대장 공장 화재 · 공격전략"
+  },
+  {
+   "src": "media/command-v-in-e-a.webp",
+   "name": "지휘대장 공장 화재 · 작업자 고립"
+  },
+  {
+   "src": "media/command-v-crit-e-a.webp",
+   "name": "지휘대장 공장 화재 · 붕괴 조짐"
+  },
+  {
+   "src": "media/command-v-col-e-a.webp",
+   "name": "지휘대장 공장 화재 · 탈출 직후 붕괴"
+  },
+  {
+   "src": "media/command-v-chk-e-a.webp",
+   "name": "지휘대장 공장 화재 · 인원 점검"
+  },
+  {
+   "src": "media/command-v-area-e-a.webp",
+   "name": "지휘대장 공장 화재 · 소방력 배치 전체도"
+  },
+  {
+   "src": "media/command-v-def-e-a.webp",
+   "name": "지휘대장 공장 화재 · 방어전략"
+  },
+  {
+   "src": "media/command-v-cho-e-a.webp",
+   "name": "지휘대장 공장 화재 · 초진"
+  },
+  {
+   "src": "media/command-v-wan-e-a.webp",
+   "name": "지휘대장 공장 화재 · 완진 확인"
+  },
+  {
+   "src": "media/command-v-mtg-e-a.webp",
+   "name": "지휘대장 공장 화재 · 단위지휘관 회의"
+  },
+  {
+   "src": "media/command-v-orb-e-a.webp",
+   "name": "지휘대장 공장 화재 · 네 방면 돌아보기"
+  },
+  {
+   "src": "media/command-s-plan-a.webp",
+   "name": "지휘대장 공장 화재 · 위에서 본 현장"
   }
  ]
 }
