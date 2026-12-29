@@ -177,8 +177,8 @@ IND = [
          sub=['추가소방력·유관기관 지원요청 및 활용', '필요 시 대응단계 발령 및 통제단 가동 건의'],
          cards=[('모자라면 일찍 요청한다', '추가 소방력 판단은 선착대장의 역할이다. 요청한 자원이 도착하기까지 시간이 걸린다.'),
                 ('유관기관도 자원이다', '현장에 필요한 유관기관을 상황실을 통해 요청한다.'),
-                ('단계 발령은 건의한다', '필요하면 대응단계 발령과 통제단 가동을 건의한다. 대응단계는 차례대로가 아니라 알맞은 단계를 바로 요청한다.')],
-         band='요청은 빠를수록 좋다⟶판단의 근거를 붙여 말한다', src='현장지휘론 p.272 (추가 소방력 판단 · 대응단계 요청)',
+                ('단계 발령은 건의한다', '필요하면 대응단계 발령과 통제단 가동을 건의한다. 대응단계는 차례대로가 아니라 알맞은 단계를 바로 요청한다.<br>1단계 소방서 1개 · 2단계 2~4개 · 3단계 5개 이상')],
+         band='요청은 빠를수록 좋다⟶판단의 근거를 붙여 말한다', src='현장지휘론 p.272 (추가 소방력 판단 · 대응단계 요청) · 인천 긴급구조대응계획(2026) p.17 (발령기준)',
          say='"무엇이 모자란지, 왜 필요한지를 붙여 요청하는지 봅니다."'),
     dict(g=3, n=5, name='위험성 평가 및 조치', pt=7, star=0, shot='risk',
          sub=['지속적인 위험성 평가(내부, 외부) 및 대응', '진입 금지 명령권 확행'],
@@ -197,9 +197,9 @@ IND = [
     dict(g=4, n=1, name='효율적 의사 소통 및 무전통제', pt=7, star=0, shot='radio',
          sub=['무선교신원칙(간결, 명확 등) 및 절차 준수<br>(호출 – 응답 – 송신 – 복창)', '무전 통제 및 불능시 조치', '우선순위보고 조치'],
          cards=[('간결 · 명확, 그리고 네 박자', '호출 → 응답 → 송신 → 복창. 복창이 있어야 전달된 것이다.'),
-                ('무전을 통제한다', '불필요한 교신을 막고, 무전 불능 시에는 우리 기관의 절차대로 조치한다.'),
+                ('무전을 통제한다', '불필요한 교신을 막고, 무전이 안 되면 대면 · 휴대전화 · 상황실 중계로 잇는다.'),
                 ('우선순위보고는 끼어들 수 있다', '위험지역 대원의 긴급 보고는 일반 무전보다 먼저.<br>지휘선을 건너 지휘관에게 직접 보고한다.')],
-         band='짧게 말하고, 되받아 확인하고, 급한 보고는 먼저 받는다', src='현장지휘론 p.81 · p.310~312 (무선통신) · p.313 (우선순위보고)',
+         band='짧게 말하고, 되받아 확인하고, 급한 보고는 먼저 받는다', src='현장지휘론 p.81 · p.310~312 (무선통신) · p.313 (우선순위보고) · SOP 107 · p.212 (불능 시)',
          say='"지금까지의 모든 지표가 무전으로 드러납니다. 평가관은 무전 음성으로 행동을 관찰합니다."'),
     dict(g=4, n=2, name='지휘권 이양', pt=7, star=0, shot='handover',
          sub=['지휘권 이양 절차 준수<br>(구조대상자, 화재상황, 대응 활동 및 추가 소방력 현황, 위험요소 등)'],
@@ -226,7 +226,7 @@ KEY = dict(
     declare=[(0, '도착 보고 + 선언', ['현장 도착', '지휘권 선언', '지휘관 신원', '지휘소 위치'])],
     sizeup=[(0, '상황평가', ['3층 화염 · 연기', '4층 구조대상자', '연소 확대 우려']), (1, '방면 지정', ['A방면 = 주출입구', '시계 방향 B · C · D']), (2, '지휘형태', ['고정지휘', '지휘 위치'])],
     strategy=[(0, '전략 결정', ['공격전략', '진입 위치', '진입 인원']), (None, '올바른 진입', ['문 옆 · 낮은 자세', '위쪽 연기에 방수', '가라앉으면 진입']), (None, '백드래프트', ['산소가 모자란 방', '공기가 빨려 든다', '폭발 · 대원 부상']), (None, '동료 구조', ['긴급탈출 3회', 'RIT 투입', '엄호 방수']), (1, '전략 전환', ['방어 전환', '대원 철수', '상황 전파'])],
-    priority=[(0, '① 대원안전', ['2인 1조', '안전장비 확인', '진입 인원']), (0, '② 인명구조', ['구조 최우선', '4층 검색']), (0, '③ 재산보호 → 안정화', ['화점 진압', '잔화 정리'])],
+    priority=[(0, '① 대원안전', ['2인 1조', '안전장비 확인', '진입 인원']), (0, '② 인명구조', ['구조 최우선', '4층 검색']), (0, '③ 재산보호 → 안정화', ['화점 진압', '잔불 정리'])],
     deploy=[(0, '우선대응구역', ['발화층 3층', '직상층 4층']), (1, '배치 3단계', ['위험구역', '직전대기', '자원대기소']), (2, '대기 1단계', ['출동대 명칭', '도착 위치', '임무 대기']),
             (3, '차량 임무', ['1선 펌프', '중요탱크']), (4, '급수체계', ['소화전 점령', '소화전 → 중요탱크', '중요탱크 → 1선 펌프']), (4, '물을 쓰는 곳', ['1선 펌프 → 관창', '2인 1조로 관창 잡기', '문 앞에서 진입 대기'])],
     assign=[(0, '임무 지시', ['누가', '어디서 — D방면', '무엇을 — 연소확대 방지']), (1, '유효성 평가', ['효과 확인', '임무 조정'])],
@@ -944,7 +944,7 @@ def _plates_move(shot, n):
                 + [strip('en12-d', 116, [(-150, 990), (215, 902)], (387, 811), step=2, delay=.2, dur=2.9, walkT=.2, flip=True, vanish=True, exit=4), strip('en12-d', 116, [(-70, 990), (290, 908)], (455, 819), step=2, delay=.2, dur=2.9, walkT=.2, flip=True, vanish=True, exit=4)]      # 길 왼쪽에서 의료소 앞을 돌아 걸어와 선다
                 + [rear(1040, 940, step=2, delay=3.0, dur=.3, anim='fade', exit=4), rear(1130, 948, step=2, delay=3.0, dur=.3, anim='fade', exit=4)]
                 + opin(1210, 690, 'n1', '위험구역', RED_, side='l', step=2, exit=4) + opin(1085, 850, 'n2', '직전대기', OR, side='l', step=2, delay=2.4, exit=4)
-                + opin(2286, 1225, 'n3b', '자원대기소', '#2F6FD0', side='l', step=2, delay=1.2, exit=4) + otag(2165, 190, '후착 펌프차 · 물탱크차 — 대기 1단계', TEAL, side='l', step=3, delay=3.4, exit=4)
+                + opin(2286, 1225, 'n3b', '자원대기소', '#2F6FD0', side='l', step=2, delay=1.2, exit=4) + otag(2165, 190, '후착(3착 이후) 펌프차 · 물탱크차 — 대기 1단계', TEAL, side='l', step=3, delay=3.4, exit=4)
                 + otag(1660, 690, '1선 펌프', OR, step=4, exit=5) + otag(1985, 535, '중요탱크', OR, step=4, delay=.4, exit=5)
                 + [d2] + LQ5 + [ring(2252, 470, REDC, r=58, step=5, delay=.5), *hyd(step=5, delay=.9, anim='fade', dur=.9), sig((2244, 460), (2140, 616), '#2FB4C2', step=5, delay=1.5, dur=1.0), ring(2150, 612, TEALC, r=52, step=5, delay=2.4)]
                 + lens('s-lens-tank2.webp', 34, 96, 440, 400, '① 소화전 → 중요탱크', step=5, delay=1.7, exit=6)
@@ -1136,14 +1136,14 @@ STAGE = {'strategy': [
  'request': [
     (3, [('lead-kba', '추가 소방력 판단', _T), ('say-kba', '일찍 요청', None), ('come-kba', '자원 도착', _O)], '도착까지 시간이 걸린다', _T, dict(link='>>')),
     (3, [('do-kba', '선착대장', None), ('ctl-kba', '상황실', _B), ('pol-kba', '현장에 필요한 유관기관', None)], '상황실을 통해 요청한다', _B, dict(link='>>')),
-    (3, [('say-kba', '선착대장이 건의', None), ('gather-kca', '대응단계 발령', _O), ('icp-kca', '통제단 가동', _O)], '알맞은 단계를 바로 요청한다', None, dict(link='> '))],
+    (3, [('say-kba', '선착대장이 건의', None), ('gather-kca', '대응단계 발령', _O), ('icp-kca', '통제단 가동', _O)], '1단계 소방서 1개 · 2단계 2~4개 · 3단계 5개 이상', None, dict(link='> '))],
  'safety': [
     ((3, 3), [('vic-jba', '위치', _T), ('two-jba', '인원', _T), ('carry-jba', '상태', _T), ('pcrew-jba', '진압대원', None), ('presc-jba', '구조대원', None), ('pems-jba', '구급대원', None)], '모든 출동대에 공유 · 전파', None, dict(rows=[('공유<br>정보', _T), ('받는<br>사람', '#33415F')])),
     (3, [('lad-kba', '비상탈출로 확보', _B), ('rit-kba', '신속동료구조팀(RIT)', _B), ('go-ka', '그다음 진입', None)], '', _B, dict(link='>>')),
     (0, [], '', None, dict(fn='escape'))],
  'radio': [
     (2, [('say-iba', '호출', None), ('pcrew-iba', '응답', None), ('say-iba', '송신', None), ('pcrew-iba', '복창', _O)], '복창이 있어야 전달된 것이다', _O, dict(link='>')),
-    (2, [('stop-mn', '불필요한 교신은 막는다', _R), ('dead-mn', '무전 불능 시 › 기관 절차대로', _B)], '', None),
+    (2, [('stop-mn', '불필요한 교신은 막는다', _R), ('dead-mn', '불능 시 › 대면 · 전화 · 상황실', _B)], '', None),
     (0, [], '', None, dict(fn='urgent'))],
  'qa': [None, (3, [('exam-kba', '가상(VR) 현장지휘', None), ('ask-kba', '확인하지 못한 역량', None), ('judge-kba', '질문으로 다시 평가', _O)], '5분', _O, dict(link='>>', mark=1)), None],
  'handover': [((1, 2), [('pass-wn', '가능한 대면으로', _T), ('mon-iba', '인수인계 브리핑', None), ('all-ha', '적절한 시점에 모든 구성원에게 알림', None)], '', None, dict(hs=(1.45, 1))), (2, [('vic-ia', '구조대상자', None), ('fire-ia', '화재상황', None), ('res-ia', '대응활동 및 추가 소방력 현황', None), ('ev-ia', '위험요소', None)], '', _B), None]}
@@ -1153,7 +1153,7 @@ def stage(shot, k, head_, X=706, Y=232, W=1118, H=768):
     n, its, note, num, *ex = STAGE[shot][k]; op = ex[0] if ex else {}; q = dict(step=k + 1, exit=k + 2, rd=0); ng = dict(nogrow=1, **q)
     e = [S(X, Y, W, H, CARD, shape='round', radius=16, stroke=LINE, sw=2, anim='fade', dur=.35, **q), S(X, Y, 10, H, [TEAL, BLU, OR][k], shape='rect', radius=0, anim='fade', dur=.35, **q),
          T(X + 40, Y + 16, 700 if note else 1040, 58, head_, 42, INK, 800, lh=1.36, ls=-0.03, anim='fade', delay=.1, **ng)]
-    if note: e.append(T(X + W - 540, Y + 24, 512, 46, note, 31, '#FFC9A6', 700, 'right', lh=1.4, ls=-0.03, anim='fade', delay=.5, **ng))
+    if note: e.append(T(X + W - (28 + (640 if len(note) > 26 else 512)), Y + 24, 640 if len(note) > 26 else 512, 46, note, 31, '#FFC9A6', 700, 'right', lh=1.4, ls=-0.03, anim='fade', delay=.5, **ng))
     if op.get('fn'): return e + {'escape': big_escape, 'urgent': big_urgent, 'standby': big_standby}[op['fn']](X, Y, W, H, q, ng)
     m = len(its); grid = list(n) if isinstance(n, tuple) else [n] * ((m + n - 1) // n); gap = 16; st = .16 if m > 6 else .28; link = op.get('link', ''); gx = 64 if link else 16; rl = 116 if op.get('rows') else 0
     hs = op.get('hs') or [1] * len(grid); HS = [(H - 88 - 20 - gap * (len(grid) - 1)) * v / sum(hs) for v in hs]; Yr = [Y + 88 + sum(HS[:r]) + gap * r for r in range(len(grid))]; lb = 62 if len(grid) == 1 else 54; j = 0
