@@ -7205,6 +7205,14 @@
    "name": "지휘대장 공장 화재 · 표지(긴급탈출 지시)"
   },
   {
+   "src": "media/command-ask-a.webp",
+   "name": "지휘대장 공장 화재 · 지휘하는 지휘대장"
+  },
+  {
+   "src": "media/command-judges-a.webp",
+   "name": "지휘대장 · 평가관 3명(공장 화재 화면)"
+  },
+  {
    "src": "media/command-v-wan-e-b.webp",
    "name": "지휘대장 공장 화재 · 완진 확인"
   },
