@@ -231,7 +231,7 @@ if __name__ == '__main__':
     if TS:
         for t in TS: Image.fromarray(frame(ID, int(round(t * FPS))).clip(0, 255).astype(np.uint8)).save(OUT + '/%s-%05.2f.jpg' % (ID, t), quality=90)
         sys.exit()
-    n = int(round(DUR[ID] * FPS)) if ID[0] == 'c' else LN; o = OUT + '/firstin-v-door7-' + ID
+    n = int(round(DUR[ID] * FPS)) if ID[0] == 'c' else LN; o = OUT + '/firstin-v-door8-' + ID
     p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-maxrate', '2600k', '-bufsize', '5200k', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', o + '.mp4'], stdin=subprocess.PIPE)
     for i in range(n):
         q = frame(ID, i).clip(0, 255).astype(np.uint8); p.stdin.write(q.tobytes())
