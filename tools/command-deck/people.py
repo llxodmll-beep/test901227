@@ -31,7 +31,7 @@ def walkpose(p):
 def person(kind='crew', pose='stand', seed=0):
     """kind: crew(진압 · 검정) cmdr(지휘관 · 파랑) resc(구조 · 빨강) work(공장 작업자) · 끝에 M 을 붙이면 면체를 쓴다"""
     mask = kind.endswith('M'); kind = kind.rstrip('M'); WK_ = kind == 'work'; CT = 'wkcl' if WK_ else 'coat'
-    fl, fr, el, hl, er, hr, ln = walkpose(int(pose[1:]) / 10) if pose[0] == 'w' and pose[1:].isdigit() else POSE[pose]
+    fl, fr, el, hl, er, hr, ln = walkpose(int(pose[1:]) / 10) if pose[0] == 'w' and pose[1:].isdigit() else (walkpose(int(pose[1:]) / 10)[:2] + POSE['therm'][2:]) if pose[0] == 't' and pose[1:].isdigit() else POSE[pose]
     if WK_ and pose[0] == 'w' and pose[1:].isdigit(): ln = .20
     lf = {1: fl[2] if len(fl) > 2 else 0, -1: fr[2] if len(fr) > 2 else 0}; hm = dict(crew='hblk', cmdr='hblu', resc='hred', work='hyel')[kind]; bd = 'refo' if kind == 'cmdr' else 'refl'; O_ = []; rs = np.random.RandomState(seed + 3)
     hip = lambda s: (0, s * .095, .93); ank = {1: (fl[0] - .02, fl[1], .10 + lf[1]), -1: (fr[0] - .02, fr[1], .10 + lf[-1])}; kn = {s: tuple((np.array(hip(s)) + np.array(ank[s])) / 2 + np.array((.035 + .10 * abs(ank[s][0]) + 1.1 * lf[s], s * .012, .02))) for s in (1, -1)}
@@ -89,7 +89,7 @@ def person(kind='crew', pose='stand', seed=0):
     z = 1.335; q.box(*W3((fx(z, 0) + .002, 0, z)), .014, .24, .024, 'blk'); q.box(*W3((fx(z, 0) + .012, 0, z)), .014, .045, .034, 'trimg'); z = 1.065; q.box(*W3((fx(z, 0) + .004, 0, z)), .02, .075, .05, 'trimg')
     q.box(*W3((fx(1.33, .12) + .022, -.122, 1.315)), .035, .042, .095, 'tento'); g = (fx(1.38, .12) + .03, -.122, 1.385); q.tube(W3(g), W3((g[0] + .014, g[1], g[2])), .025, 'blk', 16); q.tube(W3((g[0] + .012, g[1], g[2])), W3((g[0] + .018, g[1], g[2])), .020, 'whiteP', 16)
     if pose == 'radio': h = np.array(Hn[-1]) + (.045, 0, .03); q.box(*W3(h), .032, .05, .125, 'blk'); q.tube(W3(h + (0, .014, .06)), W3(h + (0, .014, .20)), .006, 'blk', 6)
-    if pose == 'therm':      # 열화상카메라: 두 손으로 들고 화면을 본다
+    if pose == 'therm' or (pose[0] == 't' and pose[1:].isdigit()):      # 열화상카메라: 두 손으로 들고 화면을 본다
         h = np.array((.50, 0, 1.40)); q.box(*W3(h), .10, .15, .13, 'blk'); q.box(*W3(h + (-.053, 0, .004)), .008, .12, .092, 'therS'); q.box(*W3(h + (0, 0, -.10)), .05, .045, .09, 'fend'); q.tube(W3(h + (.05, 0, .01)), W3(h + (.07, 0, .01)), .030, 'chr', 12)
     O_.append(put(q.mesh('gear', .004, 1))); me = join(O_, 'man_%s_%s' % (kind, pose)); return me
 def pmats():

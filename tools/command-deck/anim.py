@@ -31,27 +31,35 @@ if AN == 'go':
     for i, x in enumerate((-137, -130, -111, -99, -88.5, -81, -57)): put(CR[(i * 2) % 7], x, -4.5, -.06, 90 + rn.uniform(-1, 1))
     CAMP = [Vector(p) for p in ((-166, -8.4, 2.5), (-160, -7.9, 3.4), (-153, -7.9, 6.2), (-145.5, -8.4, 11.0), (-138, -8.8, 15.5))]; CAMT = [Vector(p) for p in ((-132, -12.6, 1.9), (-112, -12.2, 3.4), (-92, -11.0, 4.6), (-68, -9.0, 5.6), (-42, -7.0, 7.5))]; LN = (30, 30)
 elif 's_' + AN in VW:
-    p_, t_, l_ = VW['s_' + AN]; d0, d1, e0, e1 = {'atk': ((2.5, .4, .5), (-2.5, -.4, -.3), (.4, 0, 0), (-.6, 0, 0)), 'in': ((-3, -3, 3), (1.5, 1.5, -2), (0, 0, 0), (-3.0, 1.0, 0)), 'crit': ((-1.5, 0, -.5), (.8, .3, .8), (-1, 0, 0), (1.5, 0, .6)), 'col': ((.6, .3, 0), (-1.8, -.5, .7), (-2.0, 0, -.6), (2.0, 0, 0)), 'def': ((7, 4, -6), (-6, -4, 3), (1, 0, 0), (-1, 0, .5)), 'cho': ((5, -1, 1), (-4, 1, 0), (0, 0, 0), (-1, 0, 0)), 'wan': ((-.8, -.8, .3), (1.2, .6, -.2), (0, 0, 0), (.6, 0, 0)), 'mtg': ((-.7, -.3, .15), (.6, .3, -.05), (0, 0, 0), (0, 0, 0))}[AN]; CAMP = [Vector(p_) + Vector(d0), Vector(p_), Vector(p_) + Vector(d1)]; CAMT = [Vector(t_) + Vector(e0), Vector(t_), Vector(t_) + Vector(e1)]; LN = (l_, l_)
+    p_, t_, l_ = VW['s_' + AN]; d0, d1, e0, e1 = {'atk': ((2.5, .4, .5), (-2.5, -.4, -.3), (.4, 0, 0), (-.6, 0, 0)), 'in': ((-3, -3, 3), (1.5, 1.5, -2), (0, 0, 0), (-3.0, 1.0, 0)), 'crit': ((-1.5, 0, -.5), (.8, .3, .8), (-1, 0, 0), (1.5, 0, .6)), 'col': ((.6, .3, 0), (-1.8, -.5, .7), (-2.0, 0, -.6), (2.0, 0, 0)), 'def': ((7, 4, -6), (-6, -4, 3), (1, 0, 0), (-1, 0, .5)), 'cho': ((5, -1, 1), (-4, 1, 0), (0, 0, 0), (-1, 0, 0)), 'wan': ((-.8, -.8, .3), (1.2, .6, -.2), (0, 0, 0), (.6, 0, 0)), 'hand': ((-.5, -.2, .1), (.6, .3, 0), (0, 0, 0), (0, 0, 0)), 'rit': ((-1.5, -.5, .6), (1.8, .8, -.8), (0, 0, 0), (.6, 0, 0)), 'area': ((-6, -4, 5), (5, 6, -5), (0, 0, 0), (0, 0, 0)), 'chk': ((-.7, -.4, .3), (.8, .5, -.2), (0, 0, 0), (0, 0, 0)), 'mtg': ((-.7, -.3, .15), (.6, .3, -.05), (0, 0, 0), (0, 0, 0))}[AN]; CAMP = [Vector(p_) + Vector(d0), Vector(p_), Vector(p_) + Vector(d1)]; CAMT = [Vector(t_) + Vector(e0), Vector(t_), Vector(t_) + Vector(e1)]; LN = (l_, l_)
 elif AN == 'atk': CAMP = [Vector(p) for p in ((47, -15.8, 10.5), (42, -16.6, 10.2), (37, -17.2, 9.6))]; CAMT = [Vector(p) for p in ((15.5, -3.4, 3.4), (14.8, -3.6, 3.2), (14, -3.8, 2.9))]; LN = (28, 30)
 elif AN == 'crit': CAMP = [Vector(p) for p in ((50, -13.5, 15), (54, -14.5, 18.5), (58, -15.5, 22))]; CAMT = [Vector(p) for p in ((8, 0.5, 6.2), (6, 1.0, 6.8), (4, 1.5, 7.4))]; LN = (28, 28)
 else:
     CAMP = [Vector(p) for p in ((112, -17.5, 27), (104, -21, 30.5), (94, -25.5, 33.5), (83, -29.5, 35.5))]; CAMT = [Vector(p) for p in ((25, 1.5, 9.8), (24, 2.2, 10.4), (22.5, 2.8, 11.0), (21, 3.2, 11.4))]; LN = (29, 30)
 co.cycles.use_motion_blur = True
 WK = []; SAG = None; DEB = []
-def walkers(k, W_, L_, to, v):      # 목표 쪽으로 곧게 걷는다
-    for x, y, ph in L_: d = Vector((to[0] - x, to[1] - y, 0)); n_ = d.normalized(); WK.append((put(W_[0], x, y, -.06, math.degrees(math.atan2(n_.y, n_.x)) + 180), x, y, ph, v, n_, W_))
+def walkers(W_, path, L_, v):      # path 를 따라 걷는다. L_ = (떠난 거리, 옆으로 비킴, 걸음 어긋남)
+    P_ = [Vector((*p, 0)) for p in path]
+    for s0, off, ph in L_: WK.append((put(W_[0], *path[0], -.06), P_, s0, off, ph, v, W_))
+def along(P_, d):
+    for a, b in zip(P_, P_[1:]):
+        L = (b - a).length
+        if d <= L or b is P_[-1]: return a + (b - a) / L * d, (b - a) / L
+        d -= L
+EXITP = [(11.3, .8), (10.6, -4.5), (6.4, -10.5), (0, -11.25), (-40, -11.25)]      # 셔터 → 펌프차 뒤를 돌아 → 차 사이 통로로 서쪽
 if AN == 'in':
     WM = [person('rescM', 'w%d' % i, 4) for i in range(10)]
 if AN == 'col':      # 구조대가 작업자 두 명을 부축해 나오고, 모두 벗어난 뒤 한쪽이 무너진다
     RW, WW = [person('rescM', 'w%d' % i, 4) for i in range(10)], [person('workM', 'w%d' % i, 4) for i in range(10)]
-    for x, y, a in ((2.6, -6.4, 0), (4.6, -5.2, .4)): walkers('r', RW, [(x, y, a)], (-26, -11.4), 1.75); walkers('w', WW, [(x + .10, y - .58, a + .06)], (-26, -12.0), 1.75)
-    walkers('r2', RW, [(6.2, -5.8, .7), (6.6, -4.4, .2)], (-26, -10.6), 1.78)
+    walkers(RW, EXITP, [(9.0, .32, 0), (11.6, .32, .4), (6.6, 0, .7), (7.6, .5, .2)], 1.75); walkers(WW, EXITP, [(9.05, -.30, .06), (11.65, -.30, .46)], 1.75)
+if AN == 'wan':
+    walkers([person('cmdrM', 't%d' % i, 5) for i in range(10)], [(9.7, -5.6), (10.2, -1.0), (10.6, 9)], [(1.0, .35, 0)], .8); walkers([person('crewM', 't%d' % i, 6) for i in range(10)], [(9.7, -5.6), (10.2, -1.0), (10.6, 9)], [(.3, -.55, .4)], .8)
 if AN == 'atk':      # 뒤따라 온 구조대원이 걸어 들어온다
     WM = [person('resc', 'w%d' % i, 4) for i in range(10)]
-    WM = [person('rescM', 'w%d' % i, 4) for i in range(10)]; walkers('rescM', WM, [(4.6, -12.2, 0), (3.2, -12.8, .31), (2.2, -11.9, .62)], (11.0, -4.2), 1.5)
+    WM = [person('rescM', 'w%d' % i, 4) for i in range(10)]; walkers(WM, [(2.0, -11.6), (6.6, -10.6), (11.0, -3.4)], [(2.6, 0, 0), (1.2, -.5, .31), (0, .4, .62)], 1.4)
 if AN == 'crit':
     WM = [person('crewM', 'w%d' % i, 2) for i in range(10)]
-    for i, (x, y) in enumerate(((11.0, -2.6), (12.2, -.8), (9.4, -5.4), (7.0, -6.6), (3.6, -7.6), (.4, -8.4))): walkers('c%d' % i, WM, [(x, y, i * .37)], (-20 - i, -10.6 - .5 * (i % 3)), 2.0 + .1 * math.sin(i * 2.1))
+    walkers(WM, EXITP, [(.4, 0, 0), (1.9, .5, .37), (4.4, -.2, .74), (6.6, .4, .1), (9.4, -.3, .5), (11.8, .3, .85)], 1.95)
     ff = next(o for o in bpy.data.objects if o.name.startswith('fire_factory')).data; V0 = np.zeros(len(ff.vertices) * 3, np.float32); ff.vertices.foreach_get('co', V0); V0 = V0.reshape(-1, 3); wx, wy, wz = V0[:, 0] + 20, V0[:, 1] + 12, V0[:, 2]
     SAG = np.exp(-(((wx - 26) / 9.5) ** 2 + ((wy - 7) / 7.5) ** 2)) * np.clip((wz - 5.2) / 2.2, 0, 1); BOW = np.exp(-((wx - 27) / 8) ** 2) * np.clip(1 - np.abs(wy) / 1.6, 0, 1) * np.clip((wz - 1.5) / 5, 0, 1)
     dm = MB(); dm.box(0, 0, 0, 2.2, .9, .05, 'rBlue'); dm = dm.mesh('deb'); DEB = [(put(dm, x, -.9, 7.0), x, t0_, k) for x, t0_, k in ((25.5, 1.3, 1), (30, 2.2, -1), (21.6, 3.0, 1))]
@@ -90,7 +98,8 @@ JS = open('%s/label_%04d.jsonl' % (OD, F0), 'w')
 for fr in range(F0, F1 + 1, FST):
     fp = '%s/a_%04d.png' % (OD, fr)
     t = fr / FPS; s.frame_set(fr); tm = time.time()
-    for o, x, y, ph, v_, n_, W_ in WK: o.location.x = x + n_.x * v_ * t; o.location.y = y + n_.y * v_ * t; o.location.z = -.06 if o.location.y < -3.1 else .05 if o.location.y < 0 else .11; o.data = W_[int(((t * abs(v_) / 1.16 + ph) % 1) * 10)]
+    for o, P_, s0, off, ph, v_, W_ in WK:
+        p_, n1 = along(P_, s0 + v_ * t); n2 = along(P_, s0 + v_ * t + .7)[1]; n_ = (n1 + n2).normalized(); o.location.x = p_.x - n_.y * off; o.location.y = p_.y + n_.x * off; o.location.z = -.06 if o.location.y < -3.1 else .05 if o.location.y < 0 else .11; o.rotation_euler[2] = math.atan2(n_.y, n_.x) + math.pi; o.data = W_[int(((t * abs(v_) / 1.16 + ph) % 1) * 10)]
     if AN == 'col': fall(max(0, t - TC))
     if SAG is not None:      # 지붕이 내려앉고 앞벽이 바깥으로 배가 나온다(붕괴 직전)
         k = .35 + .65 * ease(min(1, t / 3.8)); W_ = V0.copy(); W_[:, 2] -= 1.9 * k * SAG; W_[:, 1] -= .55 * k * BOW; ff.vertices.foreach_set('co', W_.ravel()); ff.update()
@@ -107,5 +116,6 @@ for fr in range(F0, F1 + 1, FST):
         L = []
         for nm, b_, x0 in CONV: v = w2c(s, co, b_.matrix_world.translation + Vector((0, 0, 3.0 if nm == '지휘차' else 4.0))); L.append([nm, round(v.x, 5), round(v.y, 5), round(v.z, 2)])
         JS.write(json.dumps([fr, L], ensure_ascii=False) + '\n'); JS.flush()
+    if SPOT: JS.write(json.dumps([fr, [[k_, round(v_.x, 5), round(v_.y, 5), round(v_.z, 2)] for k_, p_ in SPOT.items() for v_ in [w2c(s, co, Vector(p_))]]], ensure_ascii=False) + '\n'); JS.flush()
     if os.path.exists(fp) and not E('REDO'): continue
     s.render.filepath = fp; bpy.ops.render.render(write_still=True); [os.remove(v.filepath) for v in VJ if OD in v.filepath]; print('장', fr, round(time.time() - tm, 1), 's', flush=True)
