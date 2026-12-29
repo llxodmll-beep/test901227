@@ -11,7 +11,7 @@
 <style>
 /* 실내 드론 투입 지도 (시제품 v0.6)
    - 실증 측정 지점을 층별 도면 위에 기록하고, 동글 사용 전·후 도달 범위를 색으로 비교한다.
-   - 자료는 이 기기의 브라우저(IndexedDB)에만 저장한다. 저장소·서버로 보내지 않는다. */
+   - 자료는 이 기기의 브라우저(IndexedDB)에 저장하고, 관리자 열쇠로 암호화해 저장소에 올려 다른 기기와 맞춘다(ts/indoor-sync.js). 평문은 올리지 않는다. */
 :root{
   --bg:#121314; --bg2:#222122; --card:#272627; --card2:#2F2E2E; --line:#434343; --ink:#eef3ff; --muted:#B6B6B6;
   --accent:#ff8a2a; --sky:#E2E2E0;
@@ -68,6 +68,8 @@ main.wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:0;min-heigh
 .dropz>div{display:grid;gap:8px;justify-items:center;text-align:center;border:2px dashed var(--accent);border-radius:12px;padding:44px 52px;pointer-events:none}.dropz b{font-size:24px}.dropz span{font-size:16px;color:var(--muted)}
 .putrow{display:grid;grid-template-columns:104px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .putrow img{width:104px;height:74px;object-fit:contain;background:#fff;border-radius:6px}.putrow input{width:100%;min-height:44px;font-size:16px;padding:0 12px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;color-scheme:dark}.putrow small{display:block;margin-top:4px;font-size:14px;color:var(--muted);overflow-wrap:anywhere}.putrow small.w{color:var(--accent)}
+.syncline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 6px;font-size:14px;color:var(--muted)}.syncline[hidden]{display:none}.syncline span::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#8D8D89;margin-right:7px}.syncline.ok span::before{background:var(--ok)}.syncline.token,.syncline.key,.syncline.wait{color:var(--ink)}.syncline.token span::before,.syncline.key span::before,.syncline.wait span::before{background:var(--warn)}.syncline .btn{min-height:44px;font-size:15px}
+#dlgTok .btn{min-height:44px;font-size:16px}#dlgTok ol{margin:8px 0 12px;padding-left:20px;line-height:1.7;font-size:15px}#dlgTok .note{font-size:15px}#dlgTok a{color:var(--ink)}#iTok{width:100%;min-height:44px;font-size:16px;margin-bottom:12px;background:#17181A;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
 #map.iso #ov{display:none}#map.iso{cursor:zoom-in;touch-action:auto}#bIso{position:absolute;right:10px;top:10px;min-height:44px;font-size:16px}#bIso[hidden]{display:none}
 #dlgIso{width:96vw;max-width:none;height:94vh;height:94dvh;max-height:none;padding:10px}#dlgIso[open]{display:flex;flex-direction:column;gap:10px}.isohd{display:flex;align-items:center;justify-content:space-between}.isohd h3{margin:0 6px}.isohd .btn{min-height:44px;font-size:16px}#isoBox{flex:1;min-height:0;overflow:auto;background:#161719}#isoBox img{display:block;width:max(100%,1100px);max-width:none;margin:auto}@media (min-width:1000px) and (min-height:600px){#isoBox img{width:100%;height:100%;object-fit:contain}}
 #dlgPut{width:min(560px,94vw)}#dlgPut .btn{min-height:44px;font-size:16px}html.field #bPut{display:none}@media (max-width:480px){.putrow{grid-template-columns:76px 1fr auto;gap:8px}.putrow img{width:76px;height:56px}}
@@ -418,6 +420,7 @@ table.list .gh td{padding:2px 6px}table.list tr.gh{cursor:default}.gh .fd{margin
 <main class="wrap">
   <section class="stage">
     <div class="fstat" id="fStat"></div>
+    <div class="syncline" id="syncLine" hidden></div>
     <div class="hint" id="hint"></div>
     <div id="v2d">
       <div class="seg altseg" id="segAlt" role="group" aria-label="도면 종류" hidden></div>
@@ -453,13 +456,18 @@ table.list .gh td{padding:2px 6px}table.list tr.gh{cursor:default}.gh .fd{margin
     </div>
     <div class="card noprint">
       <h2><button type="button" class="fd" data-fk="keep" aria-expanded="true"><span>자료 보관</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></h2>
-      <p class="note" style="margin:0 0 8px">기록은 <b>이 기기의 브라우저에만</b> 저장됩니다(인터넷 저장소로 보내지 않음). 다른 기기로 옮길 때는 [백업 저장] 파일을 쓰세요.</p>
-      <div class="row"><button class="btn danger sm" id="bClear">이 기기 자료 모두 지우기</button></div>
+      <p class="note" style="margin:0 0 8px">도면과 기록은 <b>관리자 비밀번호로 잠가</b> GitHub 에 저장하고, 관리자로 들어간 모든 기기에 저절로 나옵니다.</p>
+      <div class="row"><button class="btn danger sm" id="bClear">도면 · 기록 모두 지우기</button></div>
     </div>
   </aside>
 </main>
 
 <div class="dropz" id="dropz" hidden><div><b>여기에 놓으세요</b><span>도면 사진 · PDF · 도면 묶음 파일(.json) · 여러 개도 됩니다</span></div></div>
+<dialog id="dlgTok" aria-labelledby="tokH"><h3 id="tokH">이 기기를 GitHub에 연결하기</h3>
+  <p class="note">보는 것은 연결 없이도 됩니다. 이 기기에서 넣은 도면과 기록을 다른 기기에도 보이게 하려면 한 번만 연결하세요. 다른 기기에서 쓰던 연결 글자(토큰)를 그대로 넣어도 됩니다.</p>
+  <ol><li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 연결 글자 만들기</a>를 엽니다.</li><li><b>Repository access</b>(저장소 접근)에서 <b>Only select repositories</b>(고른 저장소만) → <b id="tokRepo"></b> 를 고릅니다.</li><li><b>Permissions</b>(권한)에서 <b>Contents → Read and write</b>(내용 → 읽고 쓰기)로 하고 만듭니다.</li><li>나온 글자를 복사해 바로 아래에 붙여 넣습니다. 그 화면을 벗어나면 다시 볼 수 없습니다.</li></ol>
+  <input id="iTok" type="text" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore aria-label="GitHub 연결 글자(토큰)">
+  <div class="row"><button type="button" class="btn pri" id="bTokOk">연결하고 올리기</button><button type="button" class="btn" id="bTokNo">나중에</button></div></dialog>
 <dialog id="dlgIso" aria-labelledby="isoName"><div class="isohd"><h3 id="isoName"></h3><button type="button" class="btn" id="bIsoNo">닫기</button></div><div id="isoBox"><img id="isoBig" alt=""></div></dialog>
 <dialog id="dlgPut">
   <h3>도면 넣기</h3>
@@ -529,6 +537,7 @@ table.list .gh td{padding:2px 6px}table.list tr.gh{cursor:default}.gh .fd{margin
 
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
+<script src="ts/indoor-sync.js"></script>
 <script src="ts/menu.js" data-cur="indoor"></script><script src="ts/holo.js" defer></script>
 <script src="ts/hwpx-report.js"></script>
 <script>
@@ -563,7 +572,7 @@ function blank(){
   return { v: 1, name: '실내 드론 실증', sample: false, floors: [f], base: null, points: [] };
 }
 let saveT = null;
-function save(){ if (P && !P.sample) P.chgAt = Date.now(); renderBk(); clearTimeout(saveT); saveT = setTimeout(() => DB.set('project', P).catch(e => toast('저장하지 못했습니다: ' + e.message)), 250); }
+function save(){ if (P && !P.sample) P.chgAt = Date.now(); renderBk(); clearTimeout(saveT); saveT = setTimeout(() => DB.set('project', P).catch(e => toast('저장하지 못했습니다: ' + e.message)), 250); ISync.touch(); }
 function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2200); }
 
 /* ---------------- 예시 도면(가상) ---------------- */
@@ -613,7 +622,7 @@ function planBlank(label){
 /* 예시(가상) 자료에서 실제 기록으로: 예시 지점 · 이륙 지점 · 예시 도면을 지운다(층 이름은 둔다) */
 function leaveSample(){
   if (!P.sample) return;
-  P.points = []; P.base = null; P.sample = false; P.name = '실내 드론 실증'; P.bkAt = Date.now();
+  P.points = []; P.base = null; P.sample = false; delete P.pick; P.name = '실내 드론 실증'; P.bkAt = Date.now();
   P.floors.forEach(f => { if (f.img && f.img.startsWith('data:image/svg')) { f.img = null; f.wm = null; delete f.scale; f._ar = .5; } });
   hist = [];
 }
@@ -947,13 +956,13 @@ $('#segMode').addEventListener('click', e => { const b = e.target.closest('butto
 { const m = document.getElementById('bMore'); if (m) m.onclick = () => { const o = m.parentNode.classList.toggle('open'); m.setAttribute('aria-expanded', o); m.textContent = o ? '도구 접기' : '도구 더 보기'; }; }
 addEventListener('resize', () => { if (!P) return; /* 자료를 받기 전에 창 크기가 바뀌는 휴대전화(주소창 접힘) */ if (ui.view === '3d') render3d(); else drawOv(); });
 
-$('#bSample').onclick = () => {
-  if (P.points.length && !P.sample && !confirm('지금 기록을 예시 자료로 바꿉니다. 먼저 [백업 저장]을 해 두는 것이 안전합니다. 계속할까요?')) return;
-  P = sampleProject(); hist = []; ui.floor = 'f1'; ui.sel = null; ui.mode = 'off'; save(); renderAll(); toast('예시 자료(가상)를 불러왔습니다');
+$('#bSample').onclick = async () => {
+  if (!P.sample) await ISync.stash();
+  P = sampleProject(); P.pick = 1; hist = []; ui.floor = 'f1'; ui.sel = null; ui.mode = 'off'; save(); renderAll(); toast('예시 자료(가상)를 불러왔습니다');
 };
 $('#bClear').onclick = () => {
-  if (!confirm('이 기기에 저장된 실내 드론 기록을 모두 지웁니다. 되살릴 수 없습니다. 계속할까요?')) return;
-  P = blank(); P.bkAt = Date.now(); hist = []; ui.floor = P.floors[0].id; ui.sel = null; save(); renderAll(); toast('모두 지웠습니다');
+  if (!confirm('도면과 기록을 모두 지웁니다. 컴퓨터 · 폰 등 모든 기기에서 지워집니다. 계속할까요?')) return;
+  { const syn = P.syn; P = blank(); if (syn) P.syn = syn; } P.bkAt = Date.now(); hist = []; ui.floor = P.floors[0].id; ui.sel = null; save(); renderAll(); toast('모두 지웠습니다');
 };
 function download(name, text, type){
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
@@ -977,8 +986,8 @@ async function restoreFile(f){
     const o = JSON.parse(await f.text());
     if (o.kind !== 'taestep-indoor' || !Array.isArray(o.floors)) throw new Error('실내 드론 백업 파일이 아닙니다');
     if (o.plans) { putPlans(o); return; }
-    if (P.points.length && !P.sample && !confirm('지금 기록을 백업 파일 내용으로 바꿉니다. 계속할까요?')) return;
-    delete o.kind; P = o; P.bkAt = Date.now(); hist = []; ui.floor = firstFloor(); ui.sel = null; save(); renderAll(); toast('백업을 불러왔습니다');
+    if (P.points.length && !P.sample && !confirm('백업 파일의 도면과 기록을 불러옵니다. 다른 기기에 저장된 기록은 지우지 않고 합칩니다. 계속할까요?')) return;
+    delete o.kind; delete o.syn; delete o.pick; P = o; P.bkAt = Date.now(); hist = []; ui.floor = firstFloor(); ui.sel = null; save(); renderAll(); toast('백업을 불러왔습니다');
   } catch (err) { toast('불러오지 못했습니다: ' + err.message); }
 }
 
@@ -1079,7 +1088,7 @@ $('#bRot').onclick = async () => {
   const T = o => { const nx = 1 - o.y, ny = o.x; o.x = nx; o.y = ny; };
   P.points.filter(p => p.floor === f.id).forEach(T); if (P.base && P.base.floor === f.id) T(P.base);
   if (f.scale) { const a = { x: f.scale.x1, y: f.scale.y1 }, b = { x: f.scale.x2, y: f.scale.y2 }; T(a); T(b); Object.assign(f.scale, { x1: a.x, y1: a.y, x2: b.x, y2: b.y }); }
-  if (P.sample) { P.sample = false; P.name = '실내 드론 실증'; }
+  if (P.sample) { P.sample = false; delete P.pick; P.name = '실내 드론 실증'; }
   save(); renderAll(); toast('도면을 90° 돌렸습니다(측정 지점도 함께)');
 };
 async function doCrop(){
@@ -1097,7 +1106,7 @@ async function doCrop(){
   if (P.base && P.base.floor === f.id) { if (inside(P.base)) T(P.base); else P.base = null; }
   if (f.scale) { const a = { x: f.scale.x1, y: f.scale.y1 }, b = { x: f.scale.x2, y: f.scale.y2 };
     if (inside(a) && inside(b)) { T(a); T(b); Object.assign(f.scale, { x1: a.x, y1: a.y, x2: b.x, y2: b.y }); } else delete f.scale; }
-  if (P.sample) { P.sample = false; P.name = '실내 드론 실증'; }
+  if (P.sample) { P.sample = false; delete P.pick; P.name = '실내 드론 실증'; }
   tool.crop = null; ui.mode = 'off'; save(); renderAll(); toast('도면을 잘랐습니다' + (f.wm ? ` · 도면 가로 ${f.wm} m` : ''));
 }
 $('#hint').addEventListener('click', e => {
@@ -1189,7 +1198,7 @@ async function doWarp(gw, gh){
   f.img = fc.toDataURL('image/jpeg', .9); f._ar = fc.height / fc.width; delete f.scale; delete f.wm;
   const mU = gw || (gh ? gh * ratio : 0); // ① → ② 한 칸(u 1)의 실제 길이
   if (mU) { f.wm = Math.round(mU * (u1 - u0) * 10) / 10; const a = { x: -u0 / (u1 - u0), y: -v0 / (v1 - v0) }, b = { x: (1 - u0) / (u1 - u0), y: a.y }; f.scale = { x1: a.x, y1: a.y, x2: b.x, y2: b.y, len: gw || Math.round(mU * 10) / 10 }; }
-  if (P.sample) { P.sample = false; P.name = '실내 드론 실증'; }
+  if (P.sample) { P.sample = false; delete P.pick; P.name = '실내 드론 실증'; }
   tool.pts = []; ui.mode = mU ? 'off' : 'scale'; save(); renderAll();
   toast(mU ? `도면을 폈습니다 · 축척도 맞췄습니다(도면 가로 ${f.wm} m)` : '도면을 폈습니다 · 이어서 길이를 아는 두 점으로 축척을 맞추세요');
 }
@@ -1680,11 +1689,13 @@ $('#bRepOk').onclick = async () => {
   }
   document.documentElement.classList.add('ready');
   try { P = await DB.get('project'); } catch (e) { P = null; }
+  if (P && P.sample) { let m = null; try { m = await DB.get('mine'); } catch (e) { } P = m && Array.isArray(m.floors) && m.floors.length ? m : P; delete P.pick; }
   if (!P || !Array.isArray(P.floors) || !P.floors.length) P = sampleProject();
   if (P.bkAt == null) P.bkAt = Date.now();
   ui.floor = firstFloor();
   let f0 = ''; try { f0 = localStorage.getItem('taestep:indoor:field'); } catch (e) { }
   if (f0 && !P.sample) setField(true); else renderAll();
+  ISync.start();
 })();
 </script>
 </body>
