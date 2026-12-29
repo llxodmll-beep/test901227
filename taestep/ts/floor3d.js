@@ -42,13 +42,27 @@
     a = clamp(a * e, 0., 1.); o = vec4(c * a, a); }`;
   const mul = (a, b) => { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; };
   const add = (a, b, k) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-  const img = u => new Promise((k, x) => { const i = new Image(); i.onload = () => k(i); i.onerror = x; i.src = u; });
+  const img = u => new Promise((k, x) => { const i = new Image(); i.onload = () => k(i); i.onerror = x; i.src = u; }), nap = t => new Promise(r => setTimeout(r, t));
+  /* 파일 받기(2026-12-29 사용자 지적 「가끔 늦게 켜져」): 끊기거나 6초 동안 한 조각도 안 오면 그만두고 다시 받는다(다섯 번까지) */
+  async function grab(u, fresh) {
+    for (let k = 0; ; k++) {
+      const ac = new AbortController(); let tm = 0; const live = () => { clearTimeout(tm); tm = setTimeout(() => ac.abort(), 6000); };
+      try { live(); const r = await fetch(u, { signal: ac.signal, priority: 'high', cache: k || fresh ? 'reload' : 'default' }); if (!r.ok) throw new Error(u + ' ' + r.status); const L = [], rd = r.body.getReader(); for (;;) { const { done, value } = await rd.read(); if (done) break; live(); L.push(value); } clearTimeout(tm); return new Blob(L); }
+      catch (e) { clearTimeout(tm); if (k >= 4) throw e; await nap([250, 700, 1500, 3000][k]); }
+    }
+  }
+  const unzip = b => new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  const pic = async b => { const u = URL.createObjectURL(b); try { const i = await img(u); if (i.decode) await i.decode().catch(() => { }); return i; } finally { setTimeout(() => URL.revokeObjectURL(u), 4000); } };
 
   function make(n, c, ov) {
-    const cv = n.querySelector('canvas'), slide = n.closest('.ts-slide'), RM = c.rooms, small = Math.min(screen.width, screen.height) < 600, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cv = n.querySelector('canvas'), D0 = null, wantS = '', rounds = 0, nextTry = 0, lost = [], hard = false, since = 0; const slide = n.closest('.ts-slide'), RM = c.rooms, small = Math.min(screen.width, screen.height) < 600, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let gl = null, H = null, AW = 1024, AH = 1024, step = 0, state = 'idle', raf = 0, on = false, last = 0, clock = 0, intro = 0, fast = 1, seg = null, P = null, V = [0, 0, 0, 0, 0, 0], scale = 1, slow = [], acts = [0, 0, 0], allA = 0, dimA = 0, sigA = {}, drag = null, od = [0, 0], ov2 = [0, 0], ow = [0, 0], touched = false, G = {}, vid = null, vidT = 0;
-    const still = s => { const i = n.querySelector('img'); if (i && c.stills) { const u = c.stills[Math.min(s, c.stills.length - 1)]; if (i.getAttribute('src') !== u) i.setAttribute('src', u); } };
-    const fail = () => { state = 'bad'; n.classList.remove('gl'); n.classList.add('bad'); still(step); };
+    const still = s => { const i = n.querySelector('img'); if (i && c.stills) { i.loading = 'eager'; const u = c.stills[Math.min(s, c.stills.length - 1)]; wantS = u; if (i.getAttribute('src') !== u) img(u).then(x => x.decode ? x.decode().catch(() => { }) : 0).then(() => { if (wantS === u) i.setAttribute('src', u); }).catch(() => { }); } };      /* 다 받은 뒤에 바꿔 끼운다(빈틈 없이) */
+    /* 못 켰으면 정지 그림을 보이며 잠시 뒤 다시 켠다(장치가 아예 지원하지 않을 때만 그만둔다) */
+    const fail = () => { state = 'bad'; n.classList.remove('gl', 'late'); n.classList.add('bad'); still(step); cancelAnimationFrame(raf); raf = 0; rounds++; nextTry = Date.now() + Math.min(8000, 500 * 2 ** Math.min(rounds, 5)); };
+    /* 그래픽 연결이 끊기면(절전 · 화면 전환 · 메모리 부족) 새 판을 깔고, 받아 둔 자료로 바로 다시 만든다 */
+    const watch = () => cv.addEventListener('webglcontextlost', e => { e.preventDefault(); if (e.target !== cv || state === 'load') return; fail(); const t = Date.now(); lost = lost.filter(x => t - x < 20000).concat(t); nextTry = t + Math.min(4000, 100 * 2 ** lost.length); });      /* 자꾸 끊기면 간격만 늘리고 그만두지는 않는다 */
+    const recanvas = () => { const x = cv.cloneNode(false); cv.replaceWith(x); cv = x; watch(); };
     const prog = (v, f) => { const p = gl.createProgram(); [[v, gl.VERTEX_SHADER], [f, gl.FRAGMENT_SHADER]].forEach(([s, t]) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); gl.attachShader(p, x); }); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) || 'shader'); const u = {}, k = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < k; i++) { const a = gl.getActiveUniform(p, i).name.replace('[0]', ''); u[a] = gl.getUniformLocation(p, a); } return { p, u, a: x => gl.getAttribLocation(p, x) }; };
     const vao = (pr, buf, L, st) => { const v = gl.createVertexArray(); gl.bindVertexArray(v); gl.bindBuffer(gl.ARRAY_BUFFER, buf); L.forEach(([nm, k, ty, nr, off]) => { const a = pr.a(nm); if (a < 0) return; gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, k, ty, nr, st, off); }); return v; };
     const buf = (d, t) => { const b = gl.createBuffer(); gl.bindBuffer(t || gl.ARRAY_BUFFER, b); gl.bufferData(t || gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); return b; };
@@ -56,10 +70,14 @@
     /* 두께 있는 선: 점 둘 + (끝, 쪽, 값 둘) */
     const lines = L => { const f = []; for (const [a, b, u, w] of L) for (const [e, s] of [[0, -1], [1, -1], [1, 1], [0, -1], [1, 1], [0, 1]]) f.push(...a, ...b, e, s, u, w); const b = buf(new Float32Array(f)); return { v: vao(G.L, b, [['a', 3, gl.FLOAT, false, 0], ['b', 3, gl.FLOAT, false, 12], ['k', 4, gl.FLOAT, false, 24]], 40), n: L.length * 6 }; };
     async function load() {
-      if (state !== 'idle') return; state = 'load';
+      if (state !== 'idle') return; state = 'load'; still(step);
       try {
-        gl = cv.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' }); if (!gl || typeof DecompressionStream !== 'function') throw new Error('gl');
-        const [bin, li, pp, mb, mi] = await Promise.all([fetch(c.data + '.bin').then(r => { if (!r.ok) throw new Error(r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }), img(c.data + (small || gl.getParameter(gl.MAX_TEXTURE_SIZE) < 4096 ? '-s' : '') + '.webp'), c.men ? document.createElement('canvas') : img(c.ppl), c.men && fetch(c.men + '.bin').then(r => { if (!r.ok) throw new Error(r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }), c.men && img(c.men + (small || gl.getParameter(gl.MAX_TEXTURE_SIZE) < 4096 ? '-s' : '') + '.webp')]);
+        if (typeof DecompressionStream !== 'function' || !window.WebGL2RenderingContext) { hard = true; throw new Error('gl'); }
+        if (gl) recanvas(); G = {}; vidT = 0;
+        gl = cv.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' }); if (!gl) throw new Error('gl');
+        const lo = small || gl.getParameter(gl.MAX_TEXTURE_SIZE) < 4096 ? '-s' : '', re = rounds > 0;
+        D0 = D0 || await Promise.all([grab(c.data + '.bin', re).then(unzip), grab(c.data + lo + '.webp', re).then(pic), c.men ? document.createElement('canvas') : grab(c.ppl, re).then(pic), c.men && grab(c.men + '.bin', re).then(unzip), c.men && grab(c.men + lo + '.webp', re).then(pic)]);
+        const [bin, li, pp, mb, mi] = D0; if (gl.isContextLost()) throw new Error('lost');
         const jl = new DataView(bin).getUint32(0, true); H = JSON.parse(new TextDecoder().decode(new Uint8Array(bin, 4, jl))); const o = 4 + jl;
         G.M = prog(VS, FS); G.B = prog(VB, FB); G.Q = prog(VQ, FQ); G.L = prog(VL, FL); const S = gl.UNSIGNED_SHORT, B = gl.UNSIGNED_BYTE;
         G.mv = vao(G.M, buf(new Uint8Array(bin, o, H.nv * 20)), [['p', 3, S, true, 0], ['d', 1, S, true, 6], ['uv', 2, S, true, 8], ['n', 3, gl.BYTE, true, 12], ['e', 1, B, true, 15], ['c', 3, B, true, 16], ['gl', 1, B, true, 19]], 20); buf(new Uint8Array(bin, o + H.nv * 20, H.ni * 4), gl.ELEMENT_ARRAY_BUFFER);
@@ -77,24 +95,28 @@
         if (mb) { const l = new DataView(mb).getUint32(0, true), h = G.mh = JSON.parse(new TextDecoder().decode(new Uint8Array(mb, 4, l))), q = 4 + l; G.P = prog(VM, FM); G.pv = vao(G.P, buf(new Uint8Array(mb, q, h.nv * 16)), [['p', 3, S, true, 0], ['m', 1, S, true, 6], ['uv', 2, S, true, 8], ['n', 3, gl.BYTE, true, 12]], 16); buf(new Uint8Array(mb, q + h.nv * 16, h.ni * 4), gl.ELEMENT_ARRAY_BUFFER); gl.bindVertexArray(null); G.pm = tex(mi, true); }
         const an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) { for (const t of [G.lm, G.pm]) if (t) { gl.bindTexture(gl.TEXTURE_2D, t); gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 4); } }
         G.vt = tex(null); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([16, 28, 52, 255])); gl.generateMipmap(gl.TEXTURE_2D);
-        vid = document.createElement('video'); vid.muted = true; vid.loop = true; vid.playsInline = true; vid.preload = 'auto'; vid.src = c.screen; img(c.screen.replace(/\.mp4$/, '.jpg')).then(i => { if (!vidT) { gl.bindTexture(gl.TEXTURE_2D, G.vt); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, i); gl.generateMipmap(gl.TEXTURE_2D); } }).catch(() => { });
-        cv.addEventListener('webglcontextlost', e => { e.preventDefault(); cancelAnimationFrame(raf); raf = 0; fail(); });
-        state = 'ok'; enter(true); n.classList.add('gl'); if (on && !raf) { last = 0; raf = requestAnimationFrame(frame); }
-      } catch (e) { if (window.console) console.warn('floor3d', e && e.message); fail(); }
+        if (!vid) { vid = document.createElement('video'); vid.muted = true; vid.loop = true; vid.playsInline = true; vid.preload = 'auto'; vid.src = c.screen; } img(c.screen.replace(/\.mp4$/, '.jpg')).then(i => { if (!vidT && state === 'ok') { gl.bindTexture(gl.TEXTURE_2D, G.vt); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, i); gl.generateMipmap(gl.TEXTURE_2D); } }).catch(() => { });
+        /* 다 만들었으면 한 장을 미리 그려 둔다(처음 보일 때 멈칫하지 않게). 이 장이 이미 떠 있던 중이면 도입 움직임 없이 정지 그림 위로 같은 자리에서 겹쳐 나온다 */
+        state = 'ok'; const late = on && Date.now() - since > 400; enter(true, true); draw(16); if (gl.isContextLost()) throw new Error('lost'); if (!late) { enter(true); draw(0); }
+        rounds = 0; n.classList.remove('bad'); n.classList.toggle('late', late); void cv.offsetWidth; n.classList.add('gl'); if (on && !raf) { last = 0; raf = requestAnimationFrame(frame); }
+      } catch (e) { if (window.console) console.warn('floor3d', e && e.message); if (!gl || !gl.isContextLost()) D0 = null; fail(); }
     }
     /* 자리: [x, y, z, 방위, 내려보는 각, log 거리] */
     const pose = s => { const u = H.u; if (s === -1) return [34, 50, 0, 0, 89 * R, Math.log(272)]; const q = c.pose[s]; const ctr = q.r != null ? H.room[RM[q.r].k] : null; return [ctr ? (ctr[0] + ctr[2]) / 2 + (q.x || 0) * u : 45 + (q.x || 0) * u, ctr ? (ctr[1] + ctr[3]) / 2 + (q.y || 0) * u : 52 + (q.y || 0) * u, (q.z || 0) * u, q.az * R, q.el * R, Math.log(q.d * u)]; };
     const go = (to, T, lift) => { seg = { a: P.slice(), v: V.slice(), b: to, t: 0, T, l: lift || 0 }; };
     const run = dt => { if (!seg) { V = [0, 0, 0, 0, 0, 0]; return; } const q = seg; q.t += dt; const s = cl(q.t / q.T), A = s - 6 * s ** 3 + 8 * s ** 4 - 3 * s ** 5, B = s ** 3 * (10 - 15 * s + 6 * s * s), O = P; P = q.b.map((b, i) => q.a[i] + q.v[i] * q.T * A + (b - q.a[i]) * B); P[5] += q.l * 16 * s * s * (1 - s) * (1 - s); if (dt > 0) V = P.map((x, i) => (x - O[i]) / dt); if (s >= 1) { seg = null; V = [0, 0, 0, 0, 0, 0]; } };
-    const enter = first => { if (!H) return; const top = step === 0 && !calm; intro = top ? 0 : 99; fast = 1; P = pose(top ? -1 : step); V = [0, 0, 0, 0, 0, 0]; seg = null; clock = first ? 0 : clock; od = [0, 0]; ow = [0, 0]; ov2 = [0, 0]; acts = [0, 1, 2].map(i => step === i + 1 ? 1 : 0); allA = step >= 4 ? 1 : 0; dimA = top ? 0 : step && step < 4 ? .82 : .1; G.tilt = !top; sigA = {}; };
-    const jump = s => { const a = step; step = s; if (state === 'bad') return still(s); if (!on || !H) return; if (intro < 5) { fast = 3.2; G.tilt = true; } ow = [0, 0]; const near = a > 0 && a < 4 && s > 0 && s < 4; go(pose(s), calm ? .01 : s === 4 || s === 0 ? 2.3 : near ? 2.1 : 2.2, near ? .55 : 0); };
+    const enter = (first, late) => { if (!H) return; const top = step === 0 && !calm && !late; intro = top ? 0 : 99; fast = 1; P = pose(top ? -1 : step); V = [0, 0, 0, 0, 0, 0]; seg = null; clock = first ? 0 : clock; od = [0, 0]; ow = [0, 0]; ov2 = [0, 0]; acts = [0, 1, 2].map(i => step === i + 1 ? 1 : 0); allA = step >= 4 ? 1 : 0; dimA = top ? 0 : step && step < 4 ? .82 : .1; G.tilt = !top; sigA = {}; };
+    const jump = s => { const a = step; step = s; if (state !== 'ok') return still(s); if (!on || !H) return; if (intro < 5) { fast = 3.2; G.tilt = true; } ow = [0, 0]; const near = a > 0 && a < 4 && s > 0 && s < 4; go(pose(s), calm ? .01 : s === 4 || s === 0 ? 2.3 : near ? 2.1 : 2.2, near ? .55 : 0); };
     const mats = () => { const az = P[3] + od[0] + (calm ? 0 : .022 * Math.sin(clock * .42) * sm((intro - 4) / 2)), el = cl(P[4] + od[1], 12 * R, 89.4 * R), D = Math.exp(P[5]), v = [Math.sin(az) * Math.cos(el), Math.cos(az) * Math.cos(el), -Math.sin(el)], rt = [Math.cos(az), -Math.sin(az), 0], up = cross(rt, v), eye = add(P, v, -D), f = 1 / Math.tan(c.fov / 2 * R), nr = D * .12, fr = D + 320;
       const Vw = new Float32Array([rt[0], up[0], -v[0], 0, rt[1], up[1], -v[1], 0, rt[2], up[2], -v[2], 0, -dot(rt, eye), -dot(up, eye), dot(v, eye), 1]), Pj = new Float32Array([f * 9 / 16, 0, 0, 0, 0, f, 0, 0, 0, 0, -(fr + nr) / (fr - nr), -1, 0, 0, -2 * fr * nr / (fr - nr), 0]); return { M: mul(Pj, Vw), eye, rt, up }; };
     const proj = (M, p) => { const w = M[3] * p[0] + M[7] * p[1] + M[11] * p[2] + M[15]; return [(1 + (M[0] * p[0] + M[4] * p[1] + M[8] * p[2] + M[12]) / w) * 960, (1 - (M[1] * p[0] + M[5] * p[1] + M[9] * p[2] + M[13]) / w) * 540, w]; };
     function size() { const r = cv.getBoundingClientRect(), k = Math.min(window.devicePixelRatio || 1, 2) * scale, cap = Math.min(1, 2560 / Math.max(1, r.width * k)), w = Math.max(320, Math.round(r.width * k * cap)), h = Math.round(w * 9 / 16); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } return w; }
     const pills = ov.map((x, i) => ({ el: x, a: 0, i }));
     function frame(now) {
-      raf = 0; if (!on || state !== 'ok') return; raf = requestAnimationFrame(frame); const ms = last ? now - last : 16; last = now; const dt = Math.min(.1, ms / 1000);
+      raf = 0; if (!on || state !== 'ok') return; raf = requestAnimationFrame(frame); const ms = last ? now - last : 16; last = now; draw(ms);
+    }
+    function draw(ms) {
+      const dt = Math.min(.1, ms / 1000);
       if (ms < 400) { slow.push(ms); if (slow.length >= 40) { slow.sort((a, b) => a - b); const md = slow[20]; slow = []; if (md > 27 && scale > .5 && !window.TSF3full) scale = Math.max(.5, scale * .78); } }      /* 느린 기기에서는 그리는 크기를 줄여 움직임을 지킨다 */
       clock += dt; intro += dt * fast; if (intro > 5) fast = 1; if (!G.tilt && intro > 1.55) { G.tilt = true; go(pose(0), 2.9); } run(dt);
       if (drag && drag.on) { od[0] += (ov2[0] - od[0]) * (1 - Math.exp(-dt / .045)); od[1] += (ov2[1] - od[1]) * (1 - Math.exp(-dt / .045)); } else { ov2[0] += ow[0] * dt; ow[0] *= Math.exp(-dt / .35); if (seg) { ov2[0] *= Math.exp(-dt / .3); ov2[1] *= Math.exp(-dt / .3); } od[0] += (ov2[0] - od[0]) * (1 - Math.exp(-dt / .07)); od[1] += (ov2[1] - od[1]) * (1 - Math.exp(-dt / .07)); }
@@ -120,7 +142,7 @@
       for (const p of pills) { const r = RM[p.i], q = H.room[r.k], x = proj(M, [(q[0] + q[2]) / 2, (q[1] + q[3]) / 2, 2.5 * H.u]), t = (step === 0 || step === 4) && !(seg && seg.t < seg.T * .55) ? sm((intro - 4.1 - .2 * p.i) / .4) : 0; p.a = ap(p.a, t, .12); const w = p.w || (p.w = p.el.offsetWidth || 260), long = step === 4; if (p.l !== long) { p.l = long; p.el.classList.toggle('long', long); p.w = 0; } const X = cl(x[0] - w / 2, 40, 1880 - w), Y = cl(x[1] - 96, 24, 860); p.el.style.transform = `translate(${X.toFixed(1)}px,${(Y + (1 - p.a) * 14).toFixed(1)}px)`; p.el.style.opacity = p.a.toFixed(3); }
       n.classList.toggle('tip', !touched && !seg && intro > 5.5 && intro < 16 && !small);
     }
-    const wake = v => { if (v === on) return; on = v; if (v) { last = 0; slow = []; if (state === 'ok') { enter(); if (!raf) raf = requestAnimationFrame(frame); } } else { cancelAnimationFrame(raf); raf = 0; if (vid) vid.pause(); } };
+    const wake = v => { if (v === on) return; on = v; if (v) { since = Date.now(); last = 0; slow = []; if (state === 'ok') { n.classList.remove('late'); enter(); if (!raf) raf = requestAnimationFrame(frame); } } else { cancelAnimationFrame(raf); raf = 0; if (vid) vid.pause(); } };
     /* 끌어서 돌려 보기: 누르기(다음)와 헷갈리지 않게 8px 넘게 움직였을 때만 */
     const down = (x, y, e) => { if (!on || state !== 'ok' || (e.target.closest && e.target.closest('button, a, input'))) return; drag = { x, y, on: false, ox: ov2[0], oy: ov2[1], px: x, pt: 0, v: 0 }; };
     const move = (x, y) => { if (!drag) return false; const w = cv.getBoundingClientRect().width || 1; if (!drag.on) { if (Math.hypot(x - drag.x, y - drag.y) < 8) return false; drag.on = true; drag.x = x; drag.y = y; drag.ox = od[0]; drag.oy = od[1]; touched = true; n.classList.add('grab'); } const t = performance.now(); if (drag.pt) drag.v = drag.v * .6 + (x - drag.px) / w * 2.6 / Math.max(.008, (t - drag.pt) / 1000) * .4; drag.px = x; drag.pt = t; const f = v => { const m = 1.15; return m * Math.tanh(v / m); }; ov2 = [f(drag.ox + (x - drag.x) / w * 2.6), cl(drag.oy + (y - drag.y) / w * 1.8, -.4, .7)]; return true; };
@@ -129,9 +151,10 @@
     sl.addEventListener('click', e => { if (Date.now() < eat) { e.stopPropagation(); e.preventDefault(); } }, true); sl.addEventListener('dragstart', e => { if (drag) e.preventDefault(); });
     sl.addEventListener('touchstart', e => { if (e.touches.length === 1) down(e.touches[0].clientX, e.touches[0].clientY, e); else drag = null; }, { passive: true }); sl.addEventListener('touchmove', e => { if (e.touches.length === 1 && move(e.touches[0].clientX, e.touches[0].clientY) && e.cancelable) e.preventDefault(); }, { passive: false }); sl.addEventListener('touchend', e => { if (drop()) { eat = Date.now() + 400; e.stopPropagation(); } }); sl.addEventListener('touchcancel', drop);
     /* 앞 장에 왔을 때 미리 받고, 이 장이 보일 때만 그린다 */
-    const look = () => { if (!n.isConnected) return; const a = slide.classList.contains('is-active'), q = slide.parentNode ? [...slide.parentNode.querySelectorAll('.ts-slide')] : [], d = a ? 0 : q.indexOf(slide) - q.findIndex(x => x.classList.contains('is-active')); if (state === 'idle' && Math.abs(d) <= 2) load(); wake(a && !document.hidden); };
+    const look = () => { if (!n.isConnected) return; const a = slide.classList.contains('is-active'), q = slide.parentNode ? [...slide.parentNode.querySelectorAll('.ts-slide')] : [], d = a ? 0 : q.indexOf(slide) - q.findIndex(x => x.classList.contains('is-active')); if (state === 'bad' && !hard && Math.abs(d) <= 3 && Date.now() > nextTry && !document.hidden) state = 'idle'; if (state === 'idle' && Math.abs(d) <= 4) load(); wake(a && !document.hidden); };
+    watch(); still(0);
     setInterval(look, 160); document.addEventListener('visibilitychange', look); new MutationObserver(look).observe(slide, { attributes: true, attributeFilter: ['class'] }); look();
-    return { step: s => { if (s === step) return; if (on) jump(s); else { step = s; if (state === 'bad') still(s); } }, dbg: () => ({ P, V, step, state, intro, scale, on, seg: !!seg, od }) };
+    return { step: s => { if (s === step) return; if (on) jump(s); else { step = s; if (state !== 'ok') still(s); } }, dbg: () => ({ P, V, step, state, intro, scale, on, seg: !!seg, od, rounds }) };
   }
   window.TSFloor3d = { make };
 })();
