@@ -21,6 +21,8 @@ def still(c, a='e'): return 'command-v-%s-%s-%s.webp' % (c, a, VER.get(c, 'a'))
 def vid(x, y, w, h, c, px=50, **k): return I(x, y, w, h, still(c, 'p'), vsrc='media/command-v-%s-%s.mp4' % (c, VER.get(c, 'a')), loop=False, px=px, **k)
 def slide(sid, els, notes, time='', section='', tr='fade', **k):
     section = CUR[0] or section
+    if sid in ('pass', 'ex-size', 'practice', 'flow'):      # 휴대폰 세로 읽기: 쓴 차례대로
+        for n, e in enumerate(e for e in els if e and e.get('html')): e['rk'] = round(n * .01, 2)
     SL.append(dict(dict(id=sid, layout='free', bare=True, bg=dict(fill=BG, off=True), section=section, tr=tr, time=time, els=[e for e in els if e], notes=notes.strip()), **k))
 def back(src, dim=.80, **k):      # 전면 그림 + 어두운 면
     return [I(0, 0, 1920, 1080, src, kb='zoom-in', kbSpeed=.5, kbAmt=.3, **k), S(0, 0, 1920, 1080, 'rgba(9,14,29,%s)' % dim, anim='none')]
@@ -86,8 +88,8 @@ def scene(sid, cut, px, title, sec, labels, words, notes, time, kick='', p=0, st
             n = nl(t, 27, w - 18); h = n * 37 + 10; a = on is None or i in on
             E += [S(x, y + 14, 8, 8, OR if a else '#5C6A86', shape='ellipse', radius=4, anim='none'), T(x + 20, y, w - 14, h, t, 27, INK if a else '#8E9BB5', 650 if a else 500, lh=1.35, ls=-.045, anim='none')]; y += h
         y += 12
-    n = len(words); y = max(y + 10, 1050 - 48 - n * 76); E += [T(x, y, w, 40, '이 장면에서 볼 것', 27, OR, 800, step=2)]; y += 46
-    for i, t in enumerate(words): E += [S(x, y, w, 66, 'rgba(255,255,255,.10)', radius=8, step=2, delay=.1 + i * .14, anim='left', rd=0), S(x, y, 6, 66, OR, step=2, delay=.1 + i * .14, anim='left', rd=0), T(x + 22, y, w - 26, 66, t, 32, INK, 700, step=2, delay=.1 + i * .14, anim='left', lh=66 / 32, ls=-.03)]; y += 76
+    sw = 2 if labels else 1; n = len(words); y = max(y + 10, 1050 - 48 - n * 76); E += [T(x, y, w, 40, '이 장면에서 볼 것', 27, OR, 800, step=sw)]; y += 46
+    for i, t in enumerate(words): E += [S(x, y, w, 66, 'rgba(255,255,255,.10)', radius=8, step=sw, delay=.1 + i * .14, anim='left', rd=0), S(x, y, 6, 66, OR, step=sw, delay=.1 + i * .14, anim='left', rd=0), T(x + 22, y, w - 26, 66, t, 32, INK, 700, step=sw, delay=.1 + i * .14, anim='left', lh=66 / 32, ls=-.03)]; y += 76
     assert y <= 1062, (sid, y)
     slide(sid, E + list(extra), notes, time, sec, pv=VW)
 

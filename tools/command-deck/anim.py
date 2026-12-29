@@ -69,6 +69,7 @@ if AN == 'crit':
 for f in range(-1, NF + 2):
     t = min(1, max(0, f / (NF - 1))); u = t if AN != 'go' else .5 * t + .5 * ease(t); p, q_ = cr(CAMP, u), cr(CAMT, u)
     if AN == 'orb': g_ = math.radians(-90 - 360 * f / NF); p, q_ = Vector((27 + 88 * math.cos(g_), 9 + 82 * math.sin(g_), 62)), Vector((26, 9, 3))
+    if E('TOPV'): p, q_ = Vector((20, -16, 84)), Vector((20, 8.5, 0))      # 위에서 본 한 장(방면도 바탕)
     rot = (q_ - p).to_track_quat('-Z', 'Y').to_euler(); key(co, f, p, rot); cam.lens = LN[0] + (LN[1] - LN[0]) * t
 for a in bpy.data.actions:
     try: cs = a.fcurves
