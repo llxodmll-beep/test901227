@@ -157,13 +157,13 @@ def draw(shot, k, T, S, img, x, y):
             D.txt(X, Y + 2, 380, '모든 출동대가 <b style="color:#FFFFFF">같은 이름</b>으로<br>위치를 말하게 한다', 34, '#D5DEEE', .4, h=104)
             D.tops([('sideA', 'A 도로 쪽'), ('sideB', 'B 왼쪽'), ('sideC', 'C 뒷면'), ('sideD', 'D 오른쪽')], y=y + 16, h=178, x=X + 396, w=W - 396, gap=10, c=[OR, '#2F7FC4', '#7A5AC2', '#0B7A75'], fs=31, d=.6, st=.35)      # 26쪽 드론 영상의 네 방면(cut/r68_sizeup.py, 6회차)
         if k == 2:
-            D.tops([('pin', '고정'), ('run', '방면지휘관용'), ('go', '전진(임무병행)')], w=640, on=(0,), fs=32)
+            D.tops([('pin', '고정'), ('run', '이동'), ('go', '전진(임무병행)')], w=640, on=(0,), fs=32)
             D.arr(X + 648, y + 128, 1.1, 40); D.box(X + 696, y + 76, 192, 104, '3~4분 안에<br>해결 안 되면', 29, d=1.2, anim='left'); D.arr(X + 896, y + 128, 1.5, 40)
             D.cell(X + 944, y + 76, 98, 104, '고정', 34, OR, 1.6)
     if shot == 'strategy':
         if k == 0:
             D.tops([('act', '공격'), ('def', '방어'), ('both', '병행')], w=650, c=[RD, BL, '#7A5AC2'], fs=33)
-            D.txt(X + 676, y + 76, 370, '모든 출동대에 알린다<br>같은 구역에선 함께 쓰지 않는다', 31, '#E6ECF7', 1.0, h=104)
+            D.txt(X + 676, y + 76, 370, '모든 출동대에 알린다<br>병행 = 공격 + 방어를 동시에', 31, '#E6ECF7', 1.0, h=104)
         if k == 1:
             D.tops([('ball', '화세 확대'), ('crack', '붕괴 징후'), ('hot', '연소 형태 급변'), ('hyd', '급수 제약'), ('down', '대원 위험 요인')], w=884, gap=8, num=RD, fs=29)
             D.arr(X + 892, y + 128, 1.5, 44); D.cell(X + 944, y + 76, 98, 104, '방어', 35, BL, 1.65)
@@ -220,8 +220,8 @@ def draw(shot, k, T, S, img, x, y):
             for i, (a, b, c) in enumerate((('구조 가능한 구조대상자', '상당한 위험 감수', OR), ('보호할 가치가 있는 재산', '약간의 위험 감수', BL), ('생존 희박 · 가치 없는 재산', '감수하지 않는다', RD))):
                 xx = X + i * (W + 14) / 3; ww = (W - 28) / 3; d = .35 + i * .35; D.box(xx, y + 72, ww, 54, a, 28, d=d, anim='left', radius=8); D.box(xx, y + 130, ww, 60, b, 34, on=c, d=d + .2, anim='rise', radius=8)
         if k == 2:
-            e = D.sides([('ev', '위험하다고<br>판단'), ('do', '진입<br>금지')], on=(1,), c=RD, w=650, fs=38)
-            D.txt(X + 680, Y + 2, 362, '지휘관의 <b style="color:#FFFFFF">권한</b>이자<br><b style="color:#FFFFFF">책임</b>이다', 34, '#D5DEEE', e + .2, h=104)
+            e = D.sides([('say', '진입 명령<br>없이는'), ('do', '내부 진입<br>금지')], on=(1,), c=RD, w=650, fs=38)
+            D.txt(X + 680, Y + 2, 362, '진입 명령은<br><b style="color:#FFFFFF">무전</b>으로 한다', 34, '#D5DEEE', e + .2, h=104)
     if shot == 'safety':
         if k == 0:
             D.tags(['위치', '인원', '상태'], w=480, c=TL, on=(0, 1, 2), fs=36); D.arr(X + 494, Y + 52, .9, 50)
@@ -229,7 +229,7 @@ def draw(shot, k, T, S, img, x, y):
             D.txt(X + 556, y + 160, 486, '모든 출동대에 공유 · 전파', 27, '#FFFFFF', 1.7, 'center')
         if k == 1: D.sides([('lad', '비상탈출로<br>확보'), (('rit2', 200), '신속동료<br>구조팀(RIT)'), ('go', '그다음<br>진입')], c=BL, on=(0, 1), fs=34)
         if k == 2:
-            D.o.append(S(X + 250, y + 18, 230, 44, RD, '"긴급탈출" × 5', 29, radius=8, anim='pop', delay=.4, nogrow=1, step=3))
+            for xx, ww, t in ((X + 226, 116, '대원 3회'), (X + 350, 138, '지휘관 5회')): D.o.append(S(xx, y + 18, ww, 44, RD, '', 26, radius=8, anim='pop', delay=.4, nogrow=1, step=3)); D.txt(xx - 10, y + 21, ww + 20, t, 27, '#FFFFFF', .45, 'center', wt=800)
             D.txt(X + 494, y + 21, 100, '사이렌', 26, '#D5DEEE', .7)
             for i in range(5): D.bar(X + 584 + i * 96, y + 18, 56, 44, OR, .8 + i * .3, .4, radius=6, shape='round'); D.txt(X + 576 + i * 96, y + 22, 72, '5초', 25, '#FFFFFF', .9 + i * .3, 'center', wt=800); 
             for i in range(4): D.txt(X + 636 + i * 96, y + 23, 48, '3초', 24, '#FFC9A6', 1.0 + i * .3, 'center')
