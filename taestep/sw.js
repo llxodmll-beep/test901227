@@ -1,5 +1,5 @@
 /* TAESTEP 서비스 워커 — 인터넷이 될 때는 늘 최신 화면, 끊겼을 때만 받아 둔 사본으로 연다 (교안·그림·GitHub 요청은 건드리지 않음) */
-const CACHE = 'taestep-v403';
+const CACHE = 'taestep-v404';
 const safe = p => { try { return decodeURIComponent(p); } catch (e) { return p; } };
 const DCACHE = 'tsdata-v1'; // 교안 · 그림 보관 (앱 판이 바뀌어도 지우지 않는다)
 const DATA = /\/taestep\/(decks\/[^/]+\.json|decks-thumb\/index\.json|media\/.+\.(json|png|jpe?g|webp|gif|svg))$|\/assets\/.+\.(png|jpe?g|webp|gif|svg)$/i;
@@ -59,6 +59,9 @@ self.addEventListener('fetch', e => {
   /* 목록 카드의 작은 그림: 주소에 판(?m=)이 붙어 내용이 바뀌면 주소도 바뀐다 → 받아 둔 것을 바로 쓴다. 옛 판은 새로 받을 때 치운다 */
   if (e.request.method === 'GET' && u.origin === location.origin && /\/taestep\/decks-thumb\/[^/]+\.webp$/.test(u.pathname)) {
     e.respondWith(caches.open(DCACHE).then(k => k.match(u.href).then(m => m || fetch(e.request).then(r => { if (r.ok) { const c = r.clone(); k.delete(u.href, { ignoreSearch: true }).then(() => k.put(u.href, c)).catch(() => { }); } return r; })))); return; }
+  /* 입체 평면도 자료: 고치면 이름이 바뀌는 파일이라 받아 둔 것을 바로 쓴다(다시 열 때 기다리지 않게 · 인터넷 없이도) */
+  if (e.request.method === 'GET' && u.origin === location.origin && /\/taestep\/media\/firstin-floor3d-[^/]+\.(bin|webp|jpg)$/.test(u.pathname)) { const key = u.origin + u.pathname, net = () => fetch(e.request).then(r => { if (r.ok && r.status === 200) { const c = r.clone(); e.waitUntil(caches.open(DCACHE).then(k => k.put(key, c)).catch(() => { })); } return r.status === 404 ? spare(u, r) : r; });
+    e.respondWith(e.request.cache === 'reload' ? net() : caches.open(DCACHE).then(k => k.match(key)).then(m => m || net(), net)); return; }
   /* 교안 · 그림: 인터넷이 되면 늘 새것을 받고(브라우저가 붙들고 있는 사본을 쓰지 않고 서버에 물어본다) 받아 둔다. 끊겼을 때만 받아 둔 것으로 (인터넷 없이 발표) — 영상은 담지 않는다 */
   if (e.request.method === 'GET' && u.origin === location.origin && !e.request.headers.get('range') && DATA.test(safe(u.pathname))) { const key = u.origin + u.pathname;
     e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(r => r.status === 404 ? spare(u, r) : r).then(r => { if (r.ok && r.status === 200) { const c = r.clone(); caches.open(DCACHE).then(k => k.put(key, c)).catch(() => { }); } return r; }).catch(() => caches.open(DCACHE).then(k => k.match(key)).then(m => m || Response.error()))); return; }
