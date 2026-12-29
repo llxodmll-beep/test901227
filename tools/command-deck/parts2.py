@@ -49,6 +49,7 @@ def rubble():
         for j, y in enumerate((1.7, 5.7, 9.7)):
             if min(math.hypot(x - a, y - b) - c * .62 for a, b, c in HOLE) < -.6 and STG == 'col': continue
             z = 7.15 + y * .2; o = put(pc('r', i + j * 2.3), x, y, z); q0 = Euler((R(-90) + al, 0, 0)).to_quaternion(); q1 = Euler((R(-90) + R(r.uniform(-38, 34)), R(r.uniform(-24, 24)), R(r.uniform(-30, 30)))).to_quaternion(); P.append((o, Vector((x, y, z)), q0, Vector((x + r.uniform(-.6, .6) + (1.0 if i == 0 else -.4 if i == 7 else 0), max(3.3, y + r.uniform(-.8, .5)), 1.15 + r.uniform(0, 1.3) + .10 * y)), q1, dl - .16 + j * .05))
+    q = MB(); q.T = Matrix.Translation((0, 0, -1.1)); pdoor(q, 0, 'doorb', 0); P.append((put(q.mesh('pc'), 18.8, -.06, 1.1), Vector((18.8, -.06, 1.1)), Qt((1, 0, 0, 0)), Vector((18.7, -4.2, .62)), Euler((R(96), R(4), R(-11))).to_quaternion(), .34))      # 앞면 작은 문도 벽과 함께 넘어진다
     for o, p0, q0, p1, q1, d in P: o.rotation_mode = 'QUATERNION'; o.location = p1; o.rotation_quaternion = q1
     return P
 # ── 단계별 차 · 수관 ──
@@ -67,7 +68,7 @@ MEN = dict(
  crit=((-1.5, -14.7, 40, 'cmdr', 'point'), (-2.9, -15.5, 44, 'crew', 'radio'), (-3.4, -14.3, 30, 'crew', 'stand'), (3.2, -6.9, 270, 'crew', 'panel')),
  col=((-1.5, -14.7, 40, 'cmdr', 'radio'), (-2.9, -15.5, 44, 'crew', 'radio'), (-3.4, -14.3, 30, 'crew', 'stand'), (3.2, -6.9, 270, 'crew', 'panel')),
  cho=((9.6, -3.2, 80, 'crewM', 'walk'), (12.4, -3.6, 95, 'crewM', 'walk'), (40.6, -15.4, 110, 'crew', 'radio'), (3.4, -15.0, 60, 'cmdr', 'radio'), (2.0, -15.6, 55, 'crew', 'stand'), (57.5, -9.6, 140, 'crew', 'panel'), (-10.8, -11.6, 40, 'crew', 'stand'), (16.4, -15.2, 80, 'crew', 'point'), (68, -11.6, 170, 'crew', 'stand')),
- wan=((12.6, -4.6, 70, 'crew', 'point'), (7.4, -5.0, 78, 'crew', 'radio')),
+ wan=((12.6, -4.6, 70, 'crew', 'point'), (5.6, -4.0, 40, 'crew', 'radio')),
  mtg=((-17.7, -30.2, 141, 'cmdr', 'point'), (-21.7, -30.4, 34, 'crew', 'stand'), (-20.9, -31.5, 58, 'resc', 'stand'), (-19.6, -32.2, 78, 'crew', 'panel'), (-18.3, -32.0, 100, 'crew', 'stand'), (-20.9, -36.6, -40, 'crew', 'panel')))
 MEN['in'] = ((10.15, .55, 36, 'crewM', 'brace'), (9.75, -.75, 58, 'crewM', 'brace'), (13.05, .0, 36, 'crewM', 'brace'), (12.7, -1.3, 58, 'crewM', 'brace'), (3.2, 19.6, -30, 'work', 'sit'), (4.6, 20.7, -60, 'work', 'sit'), (9.4, 10.6, 118, 'rescM', 'point'), (8.0, 9.4, 112, 'rescM', 'walk'), (10.6, 8.6, 100, 'rescM', 'walk'), (9.2, 7.2, 96, 'rescM', 'walk'), (3.0, -10.3, 92, 'crew', 'panel'))
 MEN['def'] = ((58.6, -9.6, 170, 'crew', 'radio'), (60.4, -9.9, 170, 'crew', 'point'), (66.4, -11.0, 200, 'crew', 'panel'), (77.4, -12.0, 200, 'crew', 'stand'), (-7.6, -12.8, 70, 'crew', 'radio'), (-15.6, -12.0, 40, 'crew', 'walk'), (-27.6, -11.6, 10, 'crew', 'panel'), (2.4, -15.6, 62, 'cmdr', 'point'), (1.0, -16.2, 60, 'crew', 'radio'), (66.8, 26.2, 170, 'crew', 'radio'), (70.6, 25.9, 95, 'crew', 'panel'), (-14.2, 26.0, 10, 'crew', 'radio'), (-32, 25.4, 80, 'crew', 'panel'))
@@ -75,7 +76,7 @@ RITM = ((9.3, -9.5, 74, 'rescM', 'stand'), (10.6, -9.4, 78, 'rescM', 'stand'), (
 def stage_men(pm):
     for a in MEN.get(CUT or STG, ()): pm(*a)
     if STG in ('def', 'cho', 'wan', 'mtg'): put(cmdT(), -26, -26, -.06, 0); put(lifeT(), -29, -33, -.06, 0); [put(f_(), x, -5.2, -.06, 0) for f_, x in ((pumpT, -54), (rescT, -65), (busT, -75))]      # 선착 펌프차 · 구조대 차는 전원 탈출 뒤 물러나 있다
-    if not CUT and STG in ('atk', 'crit', 'col'): rit_gear(pm); [pm(*a) for a in RITM]
+    if not CUT and STG in ('atk', 'crit', 'col'): rit_gear(pm); STG != 'col' and [pm(*a) for a in RITM]      # 무너질 때는 RIT 도 마지막 대원을 따라 물러난다(anim.py)
     if STG == 'mtg': meeting()
 def picture(path, x, y, z, w, h_, rot, em=0):
     me = bpy.data.meshes.new('pic'); me.from_pydata([(-w / 2, 0, -h_ / 2), (w / 2, 0, -h_ / 2), (w / 2, 0, h_ / 2), (-w / 2, 0, h_ / 2)], [], [(0, 1, 2, 3)]); uv = me.uv_layers.new(); [setattr(uv.data[i], 'uv', c) for i, c in enumerate(((0, 0), (1, 0), (1, 1), (0, 1)))]

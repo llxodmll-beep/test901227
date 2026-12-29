@@ -51,7 +51,8 @@ if AN == 'in':
     WM = [person('rescM', 'w%d' % i, 4) for i in range(10)]
 if AN == 'col':      # 구조대가 작업자 두 명을 부축해 나오고, 모두 벗어난 뒤 한쪽이 무너진다
     RW, WW = [person('rescM', 'w%d' % i, 4) for i in range(10)], [person('workM', 'w%d' % i, 4) for i in range(10)]
-    walkers(RW, EXITP, [(9.0, .32, 0), (11.6, .32, .4), (6.6, 0, .7), (7.6, .5, .2)], 1.75); walkers(WW, EXITP, [(9.05, -.30, .06), (11.65, -.30, .46)], 1.75)
+    walkers(RW, EXITP, [(12.6, .32, 0), (15.2, .32, .4), (9.8, 0, .7), (11.0, .5, .2)], 1.75); walkers(WW, EXITP, [(12.65, -.30, .06), (15.25, -.30, .46)], 1.75)
+    walkers(RW, [(10.6, -9.5), (6.2, -11.4), (0, -12.1), (-40, -12.1)], [(0, -.35, .3), (.2, .55, .8), (1.3, -.3, .15), (1.5, .5, .55)], 1.75)
 if AN == 'wan':
     walkers([person('cmdrM', 't%d' % i, 5) for i in range(10)], [(9.7, -5.6), (10.2, -1.0), (10.6, 9)], [(1.0, .35, 0)], .8); walkers([person('crewM', 't%d' % i, 6) for i in range(10)], [(9.7, -5.6), (10.2, -1.0), (10.6, 9)], [(.3, -.55, .4)], .8)
 if AN == 'atk':      # 뒤따라 온 구조대원이 걸어 들어온다
@@ -92,7 +93,8 @@ TC = float(E('TC', 1.7))      # 무너지기 시작하는 때(초)
 def fall(t):
     for o, p0, q0, p1, q1, d in RUB:
         u = max(0, t - d); T_ = math.sqrt(2 * max(.2, p0.z - p1.z) / 9.8) * 1.25; k = min(1, u / T_); o.location = (p0.x + (p1.x - p0.x) * k, p0.y + (p1.y - p0.y) * k ** 1.3, p0.z + (p1.z - p0.z) * k * k + (.16 * math.sin(min(1, max(0, (u - T_) / .28)) * math.pi) if u > T_ else 0)); o.rotation_quaternion = q0.slerp(q1, k ** 1.15)
-VU = bpy.data.volumes.get('dust')
+VU = bpy.data.volumes.get('dust'); LMP = [(o, o.data.energy) for o in bpy.data.objects if o.type == 'LIGHT' and o.name.startswith(('lamp', 'work')) and 8 < o.location.x < 62 and -24 < o.location.y < 20]      # 무너지는 쪽 가로등: 전기가 끊겨 꺼진다
+print('가로등', [(o.name, *[round(v, 1) for v in o.location]) for o, e_ in LMP], flush=True)
 from bpy_extras.object_utils import world_to_camera_view as w2c
 JS = open('%s/label_%04d.jsonl' % (OD, F0), 'w')
 for fr in range(F0, F1 + 1, FST):
@@ -109,7 +111,8 @@ for fr in range(F0, F1 + 1, FST):
     if VU: n_ = int((t - TC - .55) * FPS); VU.filepath = os.path.abspath('%s/f_%04d.vdb' % (E('DUST'), min(130, max(1, n_))))
     for i, v in enumerate(VJ): v.filepath = jetf(i, fr)
     for va, nz in DR: va.inputs[1].default_value = (-2.6 * t, 0, -4.2 * t); nz.inputs['W'].default_value = .35 * t
-    for o, e0, i in fires: o.data.energy = e0 * (.86 + .16 * math.sin(t * 11 + i * 2.1) * math.sin(t * 6.7 + i) + .10 * math.sin(t * 17 + i * 1.3))
+    for o, e0, i in fires: o.data.energy = e0 * (1 - .95 * min(1, max(0, (t - TC - .3) / .7)) if AN == 'col' and o.location.z < 5 else 1) * (.86 + .16 * math.sin(t * 11 + i * 2.1) * math.sin(t * 6.7 + i) + .10 * math.sin(t * 17 + i * 1.3))
+    if AN == 'col': [setattr(o.data, 'energy', e_ * (1 - .97 * min(1, max(0, (t - TC - .3) / .4)))) for o, e_ in LMP]
     a, b = beacon(t); mxl.inputs['To Min'].default_value = .25 + 7 * a; mxl.inputs['To Max'].default_value = .25 + 7 * b
     for i, o in enumerate(beac): a2, b2 = beacon(t + i * .13); o.data.energy = 260 * max(a2, b2); o.location.y = .55 * (b2 - a2)
     if CONV:
