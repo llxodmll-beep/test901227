@@ -7,7 +7,9 @@ D_ = H_ + '/../firstin-deck/town'; __file__ = D_ + '/parts.py'; sys.argv = ['x',
 exec(open(D_ + '/mini3d.py', encoding='utf8').read())
 try: mats()
 except Exception as e: print('mats', e)
-K = {}; exec(open(H_ + '/kit.py', encoding='utf8').read()); kmats(); exec(open(H_ + '/people.py', encoding='utf8').read()); pmats(); exec(open(H_ + '/trucks.py', encoding='utf8').read()); tmats(); rn = random.Random(11); STG = E('STAGE', 'def'); CUT = E('CUT', ''); GO = STG in ('go', 'atk', 'in', 'crit', 'col'); SOUND = STG in ('go', 'atk', 'in'); FELL = STG in ('def', 'cho', 'wan', 'mtg'); COLD = STG in ('cho', 'wan', 'mtg')      # 단계: go 출동 · atk 공격전략 · crit 확대와 붕괴 직전(철수) · def 방어전략. GO = 방어전략의 특수차 · 대원 · 수관을 빼고 단계별로 따로 놓는다
+K = {}; exec(open(H_ + '/kit.py', encoding='utf8').read()); kmats(); exec(open(H_ + '/people.py', encoding='utf8').read()); pmats(); exec(open(H_ + '/trucks.py', encoding='utf8').read()); tmats()
+if E('HD2', '1') == '1': os.environ.setdefault('HDQ', '1.5'); exec(open(H_ + '/people2.py', encoding='utf8').read()); exec(open(H_ + '/trucks2.py', encoding='utf8').read())
+rn = random.Random(11); STG = E('STAGE', 'def'); CUT = E('CUT', ''); GO = STG in ('go', 'atk', 'in', 'crit', 'col'); SOUND = STG in ('go', 'atk', 'in'); FELL = STG in ('def', 'cho', 'wan', 'mtg'); COLD = STG in ('cho', 'wan', 'mtg')      # 단계: go 출동 · atk 공격전략 · crit 확대와 붕괴 직전(철수) · def 방어전략. GO = 방어전략의 특수차 · 대원 · 수관을 빼고 단계별로 따로 놓는다
 exec(open(H_ + '/parts2.py', encoding='utf8').read())
 def wipe():      # 조각을 만들며 남은 물체를 치운다
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)
