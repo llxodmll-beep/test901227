@@ -7,7 +7,7 @@
  "transition": "fade",
  "from": "dpv",
  "created": "2026-12-25T02:39:52.000Z",
- "modified": "2026-12-29T17:09:28.000Z",
+ "modified": "2026-12-29T18:26:58.000Z",
  "slides": [
   {
    "id": "zib2omm0k",
@@ -29197,7 +29197,7 @@
    "id": "hasxv62qy",
    "layout": "free",
    "bare": true,
-   "notes": "[영상 전송] 클릭 순서대로 경로가 이어집니다.\n현장 → 소방 드론(촬영) → 무선 영상 전송 → 조종기(모니터) → HDMI → 인코더 → LAN → 현장 지휘차량 → VPN → 내부망 → 119종합상황실/지휘본부.\n지휘관 포인트: \"드론 영상은 지휘차와 상황실에서 동시에 볼 수 있다 — 요청하십시오.\"\n[디자인] 7단계 카드(번호 01~07), 하늘색 = 현장 장비 구간, 주황 = 지휘 구간(지휘차량 · 상황실). 클릭 순서 그대로.\n\n[v2 — 지휘 구간 강조] 05 현장 지휘차량 · 07 119종합상황실/지휘본부에 주황 테두리 + '지휘관이 보는 곳'. 나머지는 현장 장비 구간(회색).\n클릭⑦ 요청 세 줄: 이륙 전 \"지휘차 화면 연결됐나?\"(15p 영상 나가기 전 체크) · 배터리 교체 때 \"영상 공백 — 교대 계획\"(36p) · 지시 전 \"상황실도 같은 화면인가?\".\n클릭⑧ 결론: 지휘차와 상황실이 같은 화면을 본다 — 연결은 이륙 전에 요청한다.\n끊기는 지점 설명: 조종기 화면을 HDMI로 인코더에 넘기므로 조종기 · 인코더 연결이 빠지거나 배터리 교체로 착륙하면 영상이 끊김.\n[확인 필요] 본부 실제 전송 장비(인코더 · VPN 구성)와 지연 시간.\n[V2 — 작은 글씨] 20 미만 글씨를 20으로 키움(문장 그대로, 자리만 조정).",
+   "notes": "[영상 전송] 클릭 순서대로 경로가 이어집니다.\n현장 → 소방 드론(촬영) → 무선 영상 전송 → 조종기(모니터) → HDMI → 인코더 → LAN → 현장 지휘차량 → VPN → 내부망 → 119종합상황실/지휘본부.\n지휘관 포인트: \"드론 영상은 지휘차와 상황실에서 동시에 볼 수 있다 — 요청하십시오.\"\n[디자인] 7단계 카드(번호 01~07), 하늘색 = 현장 장비 구간, 주황 = 지휘 구간(지휘차량 · 상황실). 클릭 순서 그대로.\n\n[v2 — 지휘 구간 강조] 05 현장 지휘차량 · 07 119종합상황실/지휘본부에 주황 테두리 + '지휘관이 보는 곳'. 나머지는 현장 장비 구간(회색).\n클릭⑦ 요청 세 줄: 이륙 전 \"지휘차 화면 연결됐나?\"(15p 영상 나가기 전 체크) · 배터리 교체 때 \"영상 공백 — 교대 계획\"(36p) · 지시 전 \"상황실도 같은 화면인가?\".\n클릭⑧ 결론: 지휘차와 상황실이 같은 화면을 본다 — 연결은 이륙 전에 요청한다.\n끊기는 지점 설명: 조종기 화면을 HDMI로 인코더에 넘기므로 조종기 · 인코더 연결이 빠지거나 배터리 교체로 착륙하면 영상이 끊김.\n[확인 필요] 본부 실제 전송 장비(인코더 · VPN 구성)와 지연 시간.\n[V2 — 작은 글씨] 20 미만 글씨를 20으로 키움(문장 그대로, 자리만 조정).\n[2026. 12. 29. 수정 — 끊겼을 때 할 일] ① 요청 셋째 칸 '지시 전 — 상황실도 같은 화면인가?' → '끊기면 — 조종자가 본 것을 무전으로 보고'. ② 결론 '지휘차와 상황실이 같은 화면을 본다'(단정) → '연결은 이륙 전에 확인, 끊기면 무전으로 받는다'. 07칸은 '연결되면 상황실도 같은 화면'. ③ '(15p)' 삭제 — 15장은 영상 보안 내용. ④ 07칸 이름표 '지휘관이 보는 곳' → '상황실이 보는 곳'. ⑤ 클릭 8번 → 5번.\n[지금 클릭 순서] ① 장비 02~04가 차례로 ② 05 지휘차 ③ 06 VPN · 07 상황실 ④ 요청 세 줄 ⑤ 결론. (위 메모의 클릭⑦ · ⑧은 지금 ④ · ⑤)\n[말할 내용] \"장비 이름은 외우지 않으셔도 됩니다. 지휘관은 두 가지만 하시면 됩니다. 뜨기 전에 '지휘차 화면 연결됐나?'라고 묻고, 화면이 끊기면 조종자에게 '본 것을 무전으로 보고하라'고 하십시오.\"\n[내부 판단] '끊기면 무전으로 보고'는 교육용 기준. 본부 절차가 있으면 그 절차를 따름.\n[확인 필요] 인천 소방의 실제 전송 장비가 이 그림(HDMI → 인코더 → LAN → VPN)과 같은지, 상황실까지 늘 연결되는지.",
    "els": [
     {
      "id": "zu2s0qqdc",
@@ -29492,7 +29492,7 @@
      "y": 252,
      "w": 380,
      "h": 290,
-     "step": 2,
+     "step": 1,
      "anim": "fade",
      "type": "dpv",
      "kind": "shape",
@@ -29503,7 +29503,8 @@
      "ao": [
       1370,
       397
-     ]
+     ],
+     "delay": 0.35
     },
     {
      "id": "tx2i",
@@ -29511,7 +29512,7 @@
      "y": 253,
      "w": 378,
      "h": 186,
-     "step": 2,
+     "step": 1,
      "anim": "fade",
      "type": "image",
      "src": "../assets/drone2nd-tx-rc-dark.jpg",
@@ -29525,7 +29526,8 @@
      "ao": [
       1370,
       397
-     ]
+     ],
+     "delay": 0.35
     },
     {
      "id": "tx2g",
@@ -29533,7 +29535,7 @@
      "y": 368,
      "w": 378,
      "h": 72,
-     "step": 2,
+     "step": 1,
      "anim": "fade",
      "type": "dpv",
      "kind": "shape",
@@ -29544,7 +29546,8 @@
      "ao": [
       1370,
       397
-     ]
+     ],
+     "delay": 0.35
     },
     {
      "id": "tx2nb",
@@ -29552,7 +29555,7 @@
      "y": 268,
      "w": 46,
      "h": 32,
-     "step": 2,
+     "step": 1,
      "anim": "fade",
      "alpha": 0.85,
      "type": "dpv",
@@ -29564,7 +29567,8 @@
      "ao": [
       1370,
       397
-     ]
+     ],
+     "delay": 0.35
     },
     {
      "id": "tx2n",
@@ -29572,7 +29576,7 @@
      "y": 268,
      "w": 46,
      "h": 32,
-     "step": 2,
+     "step": 1,
      "anim": "rise",
      "type": "dpv",
      "kind": "text",
@@ -29583,7 +29587,8 @@
      "ao": [
       1370,
       397
-     ]
+     ],
+     "delay": 0.35
     },
     {
      "id": "tx2t",
@@ -29591,7 +29596,7 @@
      "y": 452,
      "w": 332,
      "h": 40,
-     "step": 2,
+     "step": 1,
      "anim": "rise",
      "type": "dpv",
      "kind": "text",
@@ -29602,7 +29607,8 @@
      "ao": [
       1370,
       397
-     ]
+     ],
+     "delay": 0.35
     },
     {
      "id": "tx2s",
@@ -29610,7 +29616,7 @@
      "y": 492,
      "w": 332,
      "h": 32,
-     "step": 2,
+     "step": 1,
      "anim": "rise",
      "type": "dpv",
      "kind": "text",
@@ -29621,7 +29627,8 @@
      "ao": [
       1370,
       397
-     ]
+     ],
+     "delay": 0.35
     },
     {
      "id": "tx3c",
@@ -29629,7 +29636,7 @@
      "y": 252,
      "w": 380,
      "h": 290,
-     "step": 3,
+     "step": 1,
      "anim": "fade",
      "type": "dpv",
      "kind": "shape",
@@ -29640,7 +29647,8 @@
      "ao": [
       1810,
       397
-     ]
+     ],
+     "delay": 0.7
     },
     {
      "id": "tx3i",
@@ -29648,7 +29656,7 @@
      "y": 253,
      "w": 378,
      "h": 186,
-     "step": 3,
+     "step": 1,
      "anim": "fade",
      "type": "image",
      "src": "../assets/drone2nd-tx-enc-dark.jpg",
@@ -29662,7 +29670,8 @@
      "ao": [
       1810,
       397
-     ]
+     ],
+     "delay": 0.7
     },
     {
      "id": "tx3g",
@@ -29670,7 +29679,7 @@
      "y": 368,
      "w": 378,
      "h": 72,
-     "step": 3,
+     "step": 1,
      "anim": "fade",
      "type": "dpv",
      "kind": "shape",
@@ -29681,7 +29690,8 @@
      "ao": [
       1810,
       397
-     ]
+     ],
+     "delay": 0.7
     },
     {
      "id": "tx3nb",
@@ -29689,7 +29699,7 @@
      "y": 268,
      "w": 46,
      "h": 32,
-     "step": 3,
+     "step": 1,
      "anim": "fade",
      "alpha": 0.85,
      "type": "dpv",
@@ -29701,7 +29711,8 @@
      "ao": [
       1810,
       397
-     ]
+     ],
+     "delay": 0.7
     },
     {
      "id": "tx3n",
@@ -29709,7 +29720,7 @@
      "y": 268,
      "w": 46,
      "h": 32,
-     "step": 3,
+     "step": 1,
      "anim": "rise",
      "type": "dpv",
      "kind": "text",
@@ -29720,7 +29731,8 @@
      "ao": [
       1810,
       397
-     ]
+     ],
+     "delay": 0.7
     },
     {
      "id": "tx3t",
@@ -29728,7 +29740,7 @@
      "y": 452,
      "w": 332,
      "h": 40,
-     "step": 3,
+     "step": 1,
      "anim": "rise",
      "type": "dpv",
      "kind": "text",
@@ -29739,7 +29751,8 @@
      "ao": [
       1810,
       397
-     ]
+     ],
+     "delay": 0.7
     },
     {
      "id": "tx3s",
@@ -29747,7 +29760,7 @@
      "y": 492,
      "w": 332,
      "h": 32,
-     "step": 3,
+     "step": 1,
      "anim": "rise",
      "type": "dpv",
      "kind": "text",
@@ -29758,7 +29771,8 @@
      "ao": [
       1810,
       397
-     ]
+     ],
+     "delay": 0.7
     },
     {
      "id": "tl0l",
@@ -29799,14 +29813,14 @@
      "y": 343,
      "w": 34,
      "h": 3,
-     "step": 2,
+     "step": 1,
      "anim": "wipe",
      "type": "dpv",
      "kind": "shape",
      "bw": 34,
      "bh": 3,
      "html": "<div style=\"position:absolute;left:0;top:0;width:34px;height:3px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"34\" height=\"3\" viewBox=\"0 0 34 3\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"34\" height=\"3\" rx=\"0\" fill=\"#D1DBE5\" stroke=\"none\" style=\"fill:#899CAA;width:34px;height:3px;box-sizing:border-box\"/></svg></div>",
-     "delay": 0,
+     "delay": 0.35,
      "dur": 0.34
     },
     {
@@ -29816,14 +29830,14 @@
      "w": 16,
      "h": 18,
      "rot": 90,
-     "step": 2,
+     "step": 1,
      "anim": "fade",
      "type": "dpv",
      "kind": "shape",
      "bw": 16,
      "bh": 18,
      "html": "<div style=\"position:absolute;left:0;top:0;width:16px;height:18px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"16\" height=\"18\" viewBox=\"0 0 16 18\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><polygon points=\"8.0,0.0 16.0,18.0 0.0,18.0\" fill=\"#D1DBE5\" stroke=\"none\" stroke-linejoin=\"round\" style=\"fill:#899CAA;stroke-linejoin:round;box-sizing:border-box\"/></svg></div>",
-     "delay": 0,
+     "delay": 0.35,
      "dur": 0.34
     },
     {
@@ -29832,14 +29846,14 @@
      "y": 343,
      "w": 34,
      "h": 3,
-     "step": 3,
+     "step": 1,
      "anim": "wipe",
      "type": "dpv",
      "kind": "shape",
      "bw": 34,
      "bh": 3,
      "html": "<div style=\"position:absolute;left:0;top:0;width:34px;height:3px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"34\" height=\"3\" viewBox=\"0 0 34 3\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"34\" height=\"3\" rx=\"0\" fill=\"#D1DBE5\" stroke=\"none\" style=\"fill:#899CAA;width:34px;height:3px;box-sizing:border-box\"/></svg></div>",
-     "delay": 0,
+     "delay": 0.7,
      "dur": 0.34
     },
     {
@@ -29849,14 +29863,14 @@
      "w": 16,
      "h": 18,
      "rot": 90,
-     "step": 3,
+     "step": 1,
      "anim": "fade",
      "type": "dpv",
      "kind": "shape",
      "bw": 16,
      "bh": 18,
      "html": "<div style=\"position:absolute;left:0;top:0;width:16px;height:18px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"16\" height=\"18\" viewBox=\"0 0 16 18\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><polygon points=\"8.0,0.0 16.0,18.0 0.0,18.0\" fill=\"#D1DBE5\" stroke=\"none\" stroke-linejoin=\"round\" style=\"fill:#899CAA;stroke-linejoin:round;box-sizing:border-box\"/></svg></div>",
-     "delay": 0,
+     "delay": 0.7,
      "dur": 0.34
     },
     {
@@ -29868,7 +29882,7 @@
      "w": 3,
      "h": 30,
      "fill": "#899CAA",
-     "step": 4,
+     "step": 2,
      "anim": "fade",
      "dur": 0.34
     },
@@ -29878,7 +29892,7 @@
      "y": 571,
      "w": 1322,
      "h": 3,
-     "step": 4,
+     "step": 2,
      "anim": "wipe",
      "type": "dpv",
      "kind": "shape",
@@ -29894,7 +29908,7 @@
      "y": 572,
      "w": 3,
      "h": 54,
-     "step": 4,
+     "step": 2,
      "anim": "wipe",
      "type": "dpv",
      "kind": "shape",
@@ -29911,7 +29925,7 @@
      "w": 18,
      "h": 16,
      "rot": 180,
-     "step": 4,
+     "step": 2,
      "anim": "fade",
      "type": "dpv",
      "kind": "shape",
@@ -29927,7 +29941,7 @@
      "y": 554,
      "w": 200,
      "h": 36,
-     "step": 4,
+     "step": 2,
      "anim": "fade",
      "type": "dpv",
      "kind": "shape",
@@ -29943,7 +29957,7 @@
      "y": 554,
      "w": 200,
      "h": 36,
-     "step": 4,
+     "step": 2,
      "anim": "rise",
      "type": "dpv",
      "kind": "text",
@@ -29965,7 +29979,7 @@
      "fill": "#111824",
      "stroke": "#FF7625",
      "sw": 2,
-     "step": 4,
+     "step": 2,
      "anim": "fade",
      "dur": 0.6,
      "ao": [
@@ -29979,7 +29993,7 @@
      "y": 641,
      "w": 378,
      "h": 160,
-     "step": 4,
+     "step": 2,
      "anim": "fade",
      "type": "image",
      "src": "../assets/drone2nd-tx-car-dark-k.webp",
@@ -30001,7 +30015,7 @@
      "y": 729,
      "w": 378,
      "h": 72,
-     "step": 4,
+     "step": 2,
      "anim": "fade",
      "type": "dpv",
      "kind": "shape",
@@ -30020,7 +30034,7 @@
      "y": 656,
      "w": 46,
      "h": 32,
-     "step": 4,
+     "step": 2,
      "anim": "fade",
      "alpha": 0.85,
      "type": "dpv",
@@ -30040,7 +30054,7 @@
      "y": 656,
      "w": 46,
      "h": 32,
-     "step": 4,
+     "step": 2,
      "anim": "rise",
      "type": "dpv",
      "kind": "text",
@@ -30059,7 +30073,7 @@
      "y": 814,
      "w": 332,
      "h": 40,
-     "step": 4,
+     "step": 2,
      "anim": "rise",
      "type": "dpv",
      "kind": "text",
@@ -30078,7 +30092,7 @@
      "y": 852,
      "w": 332,
      "h": 32,
-     "step": 4,
+     "step": 2,
      "anim": "rise",
      "type": "dpv",
      "kind": "text",
@@ -30103,7 +30117,7 @@
      "fill": "#111824",
      "stroke": "#253246",
      "sw": 1,
-     "step": 5,
+     "step": 3,
      "anim": "fade",
      "dur": 0.6,
      "ao": [
@@ -30117,7 +30131,7 @@
      "y": 641,
      "w": 378,
      "h": 160,
-     "step": 5,
+     "step": 3,
      "anim": "fade",
      "type": "image",
      "src": "../assets/drone2nd-tx-vpn-dark.jpg",
@@ -30139,7 +30153,7 @@
      "y": 729,
      "w": 378,
      "h": 72,
-     "step": 5,
+     "step": 3,
      "anim": "fade",
      "type": "dpv",
      "kind": "shape",
@@ -30158,7 +30172,7 @@
      "y": 656,
      "w": 46,
      "h": 32,
-     "step": 5,
+     "step": 3,
      "anim": "fade",
      "alpha": 0.85,
      "type": "dpv",
@@ -30178,7 +30192,7 @@
      "y": 656,
      "w": 46,
      "h": 32,
-     "step": 5,
+     "step": 3,
      "anim": "rise",
      "type": "dpv",
      "kind": "text",
@@ -30197,7 +30211,7 @@
      "y": 814,
      "w": 332,
      "h": 40,
-     "step": 5,
+     "step": 3,
      "anim": "rise",
      "type": "dpv",
      "kind": "text",
@@ -30216,7 +30230,7 @@
      "y": 852,
      "w": 332,
      "h": 32,
-     "step": 5,
+     "step": 3,
      "anim": "rise",
      "type": "dpv",
      "kind": "text",
@@ -30241,13 +30255,14 @@
      "fill": "#111824",
      "stroke": "#FF7625",
      "sw": 2,
-     "step": 6,
+     "step": 3,
      "anim": "fade",
      "dur": 0.6,
      "ao": [
       1810,
       765
-     ]
+     ],
+     "delay": 0.35
     },
     {
      "id": "tx6i",
@@ -30255,7 +30270,7 @@
      "y": 641,
      "w": 818,
      "h": 160,
-     "step": 6,
+     "step": 3,
      "anim": "fade",
      "type": "image",
      "src": "../assets/drone2nd-tx-hq-dark-k.webp",
@@ -30269,7 +30284,8 @@
      "ao": [
       1810,
       765
-     ]
+     ],
+     "delay": 0.35
     },
     {
      "id": "tx6g",
@@ -30277,7 +30293,7 @@
      "y": 729,
      "w": 818,
      "h": 72,
-     "step": 6,
+     "step": 3,
      "anim": "fade",
      "type": "dpv",
      "kind": "shape",
@@ -30288,7 +30304,8 @@
      "ao": [
       1810,
       765
-     ]
+     ],
+     "delay": 0.35
     },
     {
      "id": "tx6nb",
@@ -30296,7 +30313,7 @@
      "y": 656,
      "w": 46,
      "h": 32,
-     "step": 6,
+     "step": 3,
      "anim": "fade",
      "alpha": 0.85,
      "type": "dpv",
@@ -30308,7 +30325,8 @@
      "ao": [
       1810,
       765
-     ]
+     ],
+     "delay": 0.35
     },
     {
      "id": "tx6n",
@@ -30316,7 +30334,7 @@
      "y": 656,
      "w": 46,
      "h": 32,
-     "step": 6,
+     "step": 3,
      "anim": "rise",
      "type": "dpv",
      "kind": "text",
@@ -30327,7 +30345,8 @@
      "ao": [
       1810,
       765
-     ]
+     ],
+     "delay": 0.35
     },
     {
      "id": "tx6t",
@@ -30335,7 +30354,7 @@
      "y": 814,
      "w": 772,
      "h": 40,
-     "step": 6,
+     "step": 3,
      "anim": "rise",
      "type": "dpv",
      "kind": "text",
@@ -30346,7 +30365,8 @@
      "ao": [
       1810,
       765
-     ]
+     ],
+     "delay": 0.35
     },
     {
      "id": "tx6s",
@@ -30354,18 +30374,19 @@
      "y": 852,
      "w": 772,
      "h": 32,
-     "step": 6,
+     "step": 3,
      "anim": "rise",
      "type": "dpv",
      "kind": "text",
      "bw": 772,
      "bh": 32,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:772px;height:32px;color:rgb(154, 167, 184);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:17px;box-sizing:border-box\">지휘차와 상황실이 같은 화면을 동시에</div></div>",
+     "html": "<div style=\"position:absolute;left:0;top:0;width:772px;height:32px;color:rgb(154, 167, 184);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:17px;box-sizing:border-box\">연결되면 상황실도 같은 화면</div></div>",
      "dur": 0.6,
      "ao": [
       1810,
       765
-     ]
+     ],
+     "delay": 0.35
     },
     {
      "id": "tl3l",
@@ -30373,7 +30394,7 @@
      "y": 737,
      "w": 34,
      "h": 3,
-     "step": 5,
+     "step": 3,
      "anim": "wipe",
      "type": "dpv",
      "kind": "shape",
@@ -30390,7 +30411,7 @@
      "w": 16,
      "h": 18,
      "rot": 90,
-     "step": 5,
+     "step": 3,
      "anim": "fade",
      "type": "dpv",
      "kind": "shape",
@@ -30406,14 +30427,14 @@
      "y": 737,
      "w": 34,
      "h": 3,
-     "step": 6,
+     "step": 3,
      "anim": "wipe",
      "type": "dpv",
      "kind": "shape",
      "bw": 34,
      "bh": 3,
      "html": "<div style=\"position:absolute;left:0;top:0;width:34px;height:3px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"34\" height=\"3\" viewBox=\"0 0 34 3\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0\" y=\"0\" width=\"34\" height=\"3\" rx=\"0\" fill=\"#DBE4ED\" stroke=\"none\" style=\"fill:#E5EAF0;width:34px;height:3px;box-sizing:border-box\"/></svg></div>",
-     "delay": 0,
+     "delay": 0.35,
      "dur": 0.34
     },
     {
@@ -30423,14 +30444,14 @@
      "w": 16,
      "h": 18,
      "rot": 90,
-     "step": 6,
+     "step": 3,
      "anim": "fade",
      "type": "dpv",
      "kind": "shape",
      "bw": 16,
      "bh": 18,
      "html": "<div style=\"position:absolute;left:0;top:0;width:16px;height:18px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"16\" height=\"18\" viewBox=\"0 0 16 18\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><polygon points=\"8.0,0.0 16.0,18.0 0.0,18.0\" fill=\"#DBE4ED\" stroke=\"none\" stroke-linejoin=\"round\" style=\"fill:#E5EAF0;stroke-linejoin:round;box-sizing:border-box\"/></svg></div>",
-     "delay": 0,
+     "delay": 0.35,
      "dur": 0.34
     },
     {
@@ -30464,10 +30485,10 @@
      "weight": 700,
      "align": "center",
      "lh": 1.25,
-     "step": 2,
+     "step": 1,
      "anim": "fade",
      "dur": 0.5,
-     "delay": 0
+     "delay": 0.35
     },
     {
      "id": "d37-l2",
@@ -30482,10 +30503,10 @@
      "weight": 700,
      "align": "center",
      "lh": 1.25,
-     "step": 3,
+     "step": 1,
      "anim": "fade",
      "dur": 0.5,
-     "delay": 0
+     "delay": 0.7
     },
     {
      "id": "d37-l3",
@@ -30500,7 +30521,7 @@
      "weight": 700,
      "align": "center",
      "lh": 1.25,
-     "step": 5,
+     "step": 3,
      "anim": "fade",
      "dur": 0.5,
      "delay": 0
@@ -30518,10 +30539,10 @@
      "weight": 700,
      "align": "center",
      "lh": 1.25,
-     "step": 6,
+     "step": 3,
      "anim": "fade",
      "dur": 0.5,
-     "delay": 0
+     "delay": 0.35
     },
     {
      "id": "d37-p0",
@@ -30532,7 +30553,7 @@
      "w": 164,
      "h": 30,
      "fill": "#FF7625",
-     "step": 4,
+     "step": 2,
      "anim": "fade",
      "dur": 0.6,
      "radius": 15,
@@ -30554,7 +30575,7 @@
      "weight": 800,
      "align": "center",
      "lh": 1.5,
-     "step": 4,
+     "step": 2,
      "anim": "rise",
      "dur": 0.6,
      "ao": [
@@ -30571,14 +30592,15 @@
      "w": 164,
      "h": 30,
      "fill": "#FF7625",
-     "step": 6,
+     "step": 3,
      "anim": "fade",
      "dur": 0.6,
      "radius": 15,
      "ao": [
       1810,
       765
-     ]
+     ],
+     "delay": 0.35
     },
     {
      "id": "d37-pt1",
@@ -30587,19 +30609,20 @@
      "y": 654,
      "w": 164,
      "h": 30,
-     "html": "지휘관이 보는 곳",
+     "html": "상황실이 보는 곳",
      "fs": 20,
      "color": "#1A0D04",
      "weight": 800,
      "align": "center",
      "lh": 1.5,
-     "step": 6,
+     "step": 3,
      "anim": "rise",
      "dur": 0.6,
      "ao": [
       1810,
       765
-     ]
+     ],
+     "delay": 0.35
     },
     {
      "id": "d37-rq0",
@@ -30607,10 +30630,10 @@
      "shape": "round",
      "x": 110,
      "y": 902,
-     "w": 555,
+     "w": 553,
      "h": 46,
      "fill": "rgba(255,255,255,0.04)",
-     "step": 7,
+     "step": 4,
      "anim": "fade",
      "dur": 0.5,
      "delay": 0,
@@ -30623,15 +30646,15 @@
      "type": "text",
      "x": 128,
      "y": 902,
-     "w": 530,
+     "w": 528,
      "h": 46,
-     "html": "<b style=\"color:#FF7625\">이륙 전</b>&nbsp;&nbsp;지휘차 화면 연결됐나? <span style=\"color:#9AA7B8\">(15p)</span>",
+     "html": "<b style=\"color:#FF7625\">이륙 전</b>&nbsp;&nbsp;지휘차 화면 연결됐나?",
      "fs": 20,
      "color": "#FFFFFF",
      "weight": 700,
      "align": "left",
      "lh": 2.3,
-     "step": 7,
+     "step": 4,
      "anim": "fade",
      "dur": 0.5,
      "delay": 0
@@ -30640,12 +30663,12 @@
      "id": "d37-rq1",
      "type": "shape",
      "shape": "round",
-     "x": 685,
+     "x": 683,
      "y": 902,
-     "w": 555,
+     "w": 553,
      "h": 46,
      "fill": "rgba(255,255,255,0.04)",
-     "step": 7,
+     "step": 4,
      "anim": "fade",
      "dur": 0.5,
      "delay": 0.1,
@@ -30656,9 +30679,9 @@
     {
      "id": "d37-rt1",
      "type": "text",
-     "x": 703,
+     "x": 701,
      "y": 902,
-     "w": 530,
+     "w": 528,
      "h": 46,
      "html": "<b style=\"color:#FF7625\">배터리 교체 때</b>&nbsp;&nbsp;영상 공백 — 교대 계획 <span style=\"color:#9AA7B8\">(36p)</span>",
      "fs": 20,
@@ -30666,7 +30689,7 @@
      "weight": 700,
      "align": "left",
      "lh": 2.3,
-     "step": 7,
+     "step": 4,
      "anim": "fade",
      "dur": 0.5,
      "delay": 0.1
@@ -30675,12 +30698,12 @@
      "id": "d37-rq2",
      "type": "shape",
      "shape": "round",
-     "x": 1260,
+     "x": 1257,
      "y": 902,
-     "w": 555,
+     "w": 553,
      "h": 46,
      "fill": "rgba(255,255,255,0.04)",
-     "step": 7,
+     "step": 4,
      "anim": "fade",
      "dur": 0.5,
      "delay": 0.2,
@@ -30691,17 +30714,17 @@
     {
      "id": "d37-rt2",
      "type": "text",
-     "x": 1278,
+     "x": 1275,
      "y": 902,
-     "w": 530,
+     "w": 528,
      "h": 46,
-     "html": "<b style=\"color:#FF7625\">지시 전</b>&nbsp;&nbsp;상황실도 같은 화면인가?",
+     "html": "<b style=\"color:#FF7625\">끊기면</b>&nbsp;&nbsp;조종자가 본 것을 무전으로 보고",
      "fs": 20,
      "color": "#FFFFFF",
      "weight": 700,
      "align": "left",
      "lh": 2.3,
-     "step": 7,
+     "step": 4,
      "anim": "fade",
      "dur": 0.5,
      "delay": 0.2
@@ -30715,7 +30738,7 @@
      "w": 1700,
      "h": 74,
      "fill": "rgba(255,118,37,0.14)",
-     "step": 8,
+     "step": 5,
      "anim": "wipe",
      "dur": 0.5,
      "delay": 0,
@@ -30729,13 +30752,13 @@
      "y": 960,
      "w": 1660,
      "h": 74,
-     "html": "지휘차와 상황실이 같은 화면을 본다 — <span style=\"color:#FF7625\">연결은 이륙 전에 요청한다</span>",
+     "html": "연결은 이륙 전에 확인, <span style=\"color:#FF7625\">끊기면 무전으로 받는다</span>",
      "fs": 28,
      "color": "#FFFFFF",
      "weight": 800,
      "align": "left",
      "lh": 2.65,
-     "step": 8,
+     "step": 5,
      "anim": "rise",
      "dur": 0.6,
      "ao": [
