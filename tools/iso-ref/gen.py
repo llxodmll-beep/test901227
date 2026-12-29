@@ -576,14 +576,14 @@ def s_kfig(n, total):
     return D.slide("k-fig", els, D.light_bg(n), "[그림] 02의 「복장 여덟」(obj-p-*)에서 받침을 지운 투명 조각(media/iso/fig-*-c.png). 2026-12-26 에 받은 원본에서 다시 오려 신발 밑창 · 공기통 · 몸 둘레의 하늘색 테를 고쳤다(tools/iso-ref/clean.py). 그전 판(fig-*.png · -b)은 다른 교안이 쓰므로 남겨 두었다. 구급대원만 29장 복장의 조각(fig-medic.png · tools/iso-ref/medic.py).\n[쓰는 법] 그림 요소에 걷는 인물(walk)을 켜고 길 따라 움직이면, 움직이는 동안 다리를 번갈아 든다.\n[한계] 다리 관절까지 굽는 걸음은 아니다 — 옆모습 · 뒷모습 그림에는 어색하다(TAESTEP 스킬 문서).")
 D.add(grid("k-fig2", "07 조각 · 인물", "장면 속 인물 아홉 — 뒷모습 · 옆모습은 장면에서 오렸다",
     [(M + "s-cmdr-back-c-h.png", "지휘관 · 뒷모습", {}), (M + "s-cmdr-back2-e-h.png", "지휘관 · 무전", {}), (M + "s-rescue-back-e3.png", "구조대원 · 뒷모습", {}), (M + "fig-walk1-h.png", "대원 · 걷는 중 ①", {}), (M + "fig-walk2-h.png", "대원 · 걷는 중 ②", {}),
-     (M + "s-crew-back-c-h.png", "대원 · 뒷모습", {}), (M + "s-crew-front-c.png", "대원 · 관창 듦", {}), (M + "s-cmdr-front-c.png", "지휘관 · 앞모습", {}), (MM + "firstin-s-pilot.png", "드론 조종자", {})], 5,
+     (M + "s-crew-back-c-h.png", "대원 · 뒷모습", {}), (M + "s-crew-front-c-g.webp", "대원 · 관창 듦", {}), (M + "s-cmdr-front-c.png", "지휘관 · 앞모습", {}), (MM + "firstin-s-pilot.png", "드론 조종자", {})], 5,
     "장면 속 사람을 바꿀 때 — 같은 각도의 조각으로 바꿔야 발이 땅에 붙는다",
     FI + "\n[그림] 2026-12-26 에 온전한 원본에서 다시 오린 판(media/iso/s-*-c.png · tools/iso-ref/clean.py). 뒷모습은 임무 지시 · 도착 · 지휘 장면(firstin-g-assign · arrive · cmd)과 받은 구조대원 뒷모습 원본에서 왔다.\n[뺀 것] 예전 대원 뒷모습(firstin-s-ffs · ffs2 · ffs3)은 공기통이 찢기고 허리가 어긋나 뺐다. 지휘관 큰 판(firstin-fig-cmd)은 다리 사이에 도로 조각이 남아 뺐다. 파일은 남아 있다.\n[주의] 구조대원 뒷모습은 검정 공기통이다 — 그 원본이 은색으로 바뀌기 전 그림이다.", fit="contain",
     tip="<b>쓰는 법</b><br>장면 속 사람을 바꿀 때는 같은 각도의 조각을 쓴다. 두세 배로 키워도 가장자리가 깨끗하다."))
 D.add(grid("k-walk", "07 동작 · 걷기", "걷기는 여덟 걸음 — 선 자세에서 시작해 한 걸음씩",
-    [(M + "walk4-%d.png" % i, "선 자세" if i == 0 else "걸음 %d" % i, {}) for i in range(9)], 9,
+    [(M + "walk4-%d-g.webp" % i, "선 자세" if i == 0 else "걸음 %d" % i, {}) for i in range(9)], 9,
     "선 자세 1 + 걸음 8 = 한 줄 그림 한 장 — 차례로 넘기면 걷는다",
-    FI + "\n[그림] 한 줄 그림(iso/s-walk-crew-c.png, 9칸 × 380px)을 칸마다 나눠 보였다(media/iso/walk4-0~8.png). 받은 진압대원 원본의 다리를 허벅지 · 정강이로 나눠 걷게 했다(tools/iso-ref/clean.py, 2026-12-26).\n[뺀 것] 예전 뒷모습 걷기 세 판(ff · ff2 · ff3)은 공기통 · 허리 · 무릎이 깨져 뺐다. 파일은 남아 있다.", fit="contain"))
+    FI + "\n[그림] 한 줄 그림(iso/s-walk-crew-c.png, 9칸 × 380px)을 칸마다 나눠 보였다(media/iso/walk4-0~8-g.webp — 2026-12-29 팔 안쪽에 남은 하늘색 바탕을 지운 판, 지난 판 walk4-0~8.png). 받은 진압대원 원본의 다리를 허벅지 · 정강이로 나눠 걷게 했다(tools/iso-ref/clean.py, 2026-12-26).\n[뺀 것] 예전 뒷모습 걷기 세 판(ff · ff2 · ff3)은 공기통 · 허리 · 무릎이 깨져 뺐다. 파일은 남아 있다.", fit="contain"))
 ACT1 = [("dismount", "하차 · 운전석"), ("dismount-front", "하차 · 정면"), ("dismount-tank", "하차 · 물탱크차"), ("run", "뛰어서 이동"), ("sizeup", "상황 파악"),
         ("radio", "무전 보고"), ("standby", "차 옆 대기"), ("assign", "임무 지시"), ("door", "출입구 앞 대기"), ("hose-in", "호스 끌고 진입")]
 ACT2 = [("pump", "펌프 조작"), ("request", "구급차 유도"), ("rescue", "구조대상자 부축"), ("handover", "지휘권 인수인계"), ("roll", "호스 말기"),
@@ -738,6 +738,10 @@ g8("r-new13", "새 조각 ⑬", "새로 들어온 여덟 ⑬ — 새매 마크�
    more="[원본] 「실기평가표 해설」 17 · 44 · 49쪽. 마크는 media/ref-logo/fire-symbol.png 를 금속 부조로 만들어 입힌 것(firstin-deck/cut/r74_emblem.py). 뒷모습에는 넣지 않는다.\n[상징 그림] 두 지휘관이 무전기를 건네는 그림은 지휘권이 넘어간다는 뜻을 나타낸 상징 그림이다. 실제 이양 절차에 무전기를 건네는 순서가 있는지는 확인 필요.", fit="contain")
 g8("r-new14", "새 조각 ⑭", "새로 들어온 여덟 ⑭ — 직무마다 다른 헬멧과 손에 든 것", AP.NEW14, 4, "헬멧 색과 손에 든 것만 봐도 누구인지 읽힌다",
    more="[들어온 날] 2026-12-29 정기 8회차 — 「소방 그림 — 아이콘 50종」의 인물 26 · 27 · 28 · 30번과 「실기평가표 해설」의 교신 연습 · 지휘권 이양 · 구조 장이 지금 쓰는 판이다.\n[쓰는 법] 구급대원 얼굴만 네모 그림이고 나머지는 투명 조각이다. 교신 대원 셋은 양옆이 부드럽게 끝나므로 화면이나 칸의 가장자리에 붙이지 않는다. 온몸 지휘관 둘은 저녁 색이라 저녁 배경에 얹는다.\n[크기] 가리키는 지휘관은 원본이 212×325 로 작다 — 화면에서 300 높이를 넘기지 않는다.\n[색] 지휘관 파랑 · 진압대원 검정 · 구조대원 빨강 · 구급대원 흰 헬멧은 이 교안의 기준이다. 우리 지역 실물과의 대조는 확인 필요.", fit="contain")
+g8("r-new15", "장면 카드 ①", "장면 카드 여덟 ① — 진입 · 방수 · 대기", AP.NEW15, 4, "카드 한 장에는 행동 하나 — 멀리서도 무엇을 하는지 읽힌다",
+   more="[들어온 날] 2026-12-29 정기 9회차 — 「실기평가표 해설」의 25~59쪽이 칸마다 쓰는 장면 그림(firstin-s-dx-*) 가운데 여덟이다. 같은 장면이 칸 모양마다 따로 있다(이름 끝 -ia 는 가로로 넓은 칸, -ja · -ga 는 보통 칸, -kba 는 세로 칸).\n[쓰는 법] 크기에 맞는 판을 고르고, 작은 판을 늘려 쓰지 않는다. 문 여는 방법과 백드래프트는 해설집 28쪽의 가정(창이 닫힌 방)에서 그린 교육용 장면이다. 대기 1 · 2단계의 뜻은 해설집 35쪽과 같다(1단계 현장 100여 m 앞, 2단계 자원대기소).\n[주의] 실제 현장 사진이 아니고 축척도 맞지 않는다.")
+g8("r-new16", "장면 카드 ②", "장면 카드 여덟 ② — 위험 요소와 사람", AP.NEW16, 4, "위험은 물건을 크게, 구조는 사람을 크게 — 볼 것이 칸의 주인공이다",
+   more="[들어온 날] 2026-12-29 정기 9회차 — 「실기평가표 해설」의 위험성 평가 · 안전관리 · 인명구조 장이 쓰는 장면 그림이다.\n[쓰는 법] 위험 넷(차 · 벽 · 외장재 · 가스)은 한 줄에 나란히, 사람 셋은 따로 묶는다. 쓰러진 대원 · 옥상 구조대상자는 상황을 알리는 데만 쓰고 크게 키우지 않는다.\n[주의] 교육용 가상 장면이다.")
 @D.add
 def r_tall(n, total):      # 2026-12-28 사용자 요청 — 세로 배경 넷
     els = base(n, total, "08 세로 배경", "세로 배경 넷 — 화면 한쪽 절반을 그대로 채운다"); cw, g = 410, 20
@@ -746,7 +750,7 @@ def r_tall(n, total):      # 2026-12-28 사용자 요청 — 세로 배경 넷
         els += [D.S("cd", x, 232, cw, 630, WHITE, radius=18, stroke=LINE, sw=2, anim="rise"), D.I("im", x + 10, 242, cw - 20, 421, AP.t(s), fit="cover", radius=10, anim="zoom", dur=0.6),
                 D.T("nm", x + 10, 676, cw - 20, 52, nm, fs=34, color=NAVY, weight=800, align="center", valign="middle", lh=1.2), D.T("tx", x + 10, 736, cw - 20, 100, tx, fs=28, color=INK, align="center", lh=1.4)]
     els += D.band("b", "그림 반, 글 반 — 가로 그림을 억지로 자르지 말고 세로 판을 쓴다", 1)
-    return D.slide("r-tall", els, D.light_bg(n), "[클릭 1] 결론.\n" + org([x[:2] for x in AP.TALL]) + "\n[크기] 원본은 네 장 모두 2000×2160 — 발표 화면(1920×1080)의 오른쪽이나 왼쪽 절반(960×1080 안팎)에 맞는다. 다섯째 세로 배경 「인원점검」(firstin-g-ex-safety.jpg)은 「새 조각 ⑦」에 있다.\n[쓰인 곳] 「실기평가표 해설」의 예시 답안 장(2026-12-28 기준 36 · 38 · 40 · 47쪽).\n[주의] 저녁 장면이라 낮 배경 장과 섞지 않는다.")
+    return D.slide("r-tall", els, D.light_bg(n), "[클릭 1] 결론.\n" + org([x[:2] for x in AP.TALL]) + "\n[크기] 원본은 네 장 모두 2000×2160 — 발표 화면(1920×1080)의 오른쪽이나 왼쪽 절반(960×1080 안팎)에 맞는다. 다섯째 세로 배경 「인원점검」(firstin-g-ex-safety.jpg)은 「새 조각 ⑦」에 있다.\n[쓰인 곳] 「실기평가표 해설」의 예시 답안 장(2026-12-28 기준 36 · 38 · 40 · 47쪽).\n[지난 판] 방수 = firstin-g-ex-assign.jpg.\n[주의] 저녁 장면이라 낮 배경 장과 섞지 않는다.")
 @D.add
 def r_tall2(n, total):      # 정기 8회차(2026-12-29) — 세로 배경 셋 더
     els = base(n, total, "08 세로 배경 ②", "세로 배경 셋 더 — 층별 단면 · 2차 위험 · 인수인계"); cw, g = 553, 20
@@ -772,9 +776,9 @@ def r_door(n, total):      # 2026-12-27 「실기평가표 해설」 29 · 35 ·
     c = [("firstin-v-door5-c1.mp4", "문 옆에서 준비"), ("firstin-v-door5-c2-k.mp4", "조금 열고 쏘고 닫기"), ("firstin-v-door5-c3-k.mp4", "건너뛰면 — 폭발"), ("firstin-v-door5-c4-k.mp4", "RIT 가 끌어낸다")]
     for i, (s, nm) in enumerate(c): els += vid("v", 110 + (i % 3) * (cw + g), 232 + (i // 3) * (ch + g), cw, ch, s, nm, i)
     [e.update(py=62) for e in els if e.get("vsrc")]
-    els += pic("g", 110 + cw + g, 232 + ch + g, cw, ch, AP.t("iso/s-litter-medic-b.webp"), "들것째 구급대에 인계", fit="contain") + pic("g", 110 + 2 * (cw + g), 232 + ch + g, cw, ch, AP.t("iso/s-late-tank-e.png"), "후착 물탱크차", fit="contain")
+    els += pic("g", 110 + cw + g, 232 + ch + g, cw, ch, AP.t("iso/s-litter-medic-b.webp"), "들것째 구급대에 인계", fit="contain") + pic("g", 110 + 2 * (cw + g), 232 + ch + g, cw, ch, AP.t("firstin-s-late-tank-f.png"), "후착 물탱크차", fit="contain")
     els += D.band("b", "같은 방에서 지킨 결과와 건너뛴 결과를 나란히 보여 준다", 1)
-    return D.slide("r-door", els, D.light_bg(n), T8 + " · ".join("%s = %s" % (b, a) for a, b in c) + " · 들것째 인계 = iso/s-litter-medic-b.webp · 후착 물탱크차 = iso/s-late-tank-e.png(원본 firstin-s-late-tank-d.png 의 네모난 그림자 끝을 풂).\n[만든 법] 현관문 단면은 입체로 새로 지었고(tools/firstin-deck/town/door3d.py) 불 · 연기 · 대원 조각을 얹어 영상으로 묶었다(cut/r30_door.py). 들것째 인계는 cut/r51_litter.py(원본 그림은 사용자 PC 의 Codex).\n[지난 판] 문 개방 영상 firstin-v-door3-c1~c4.mp4(2026-12-28 에 해설집이 쓰는 door5 로 맞춤 — 방 안 불이 잦아든 상태, 찬 공기가 들어가고 뜨거운 가스가 나오는 순서, 끌어내는 동작이 더 들어 있다). 소리는 뺐다. 이름표 「뜨거운 가스 · 찬 공기」는 영상 안에 있다.\n[지난 판] 끌어내 들것에 옮기던 장면 firstin-s-drag.webp(2026-12-27 들것 인계로 바꿈).\n[쓰는 곳] 「실기평가표 해설」 29쪽(문 개방 지시) · 35쪽(후착대 대기) · 43쪽(구조 · 인계).\n[확인 필요] 문을 조금 열고 쏘고 닫는 순서는 가진 자료에 없어 교재 · 표준작전절차와 맞춰 본 뒤 쓴다.")
+    return D.slide("r-door", els, D.light_bg(n), T8 + " · ".join("%s = %s" % (b, a) for a, b in c) + " · 들것째 인계 = iso/s-litter-medic-b.webp · 후착 물탱크차 = firstin-s-late-tank-f.png(지난 판 iso/s-late-tank-e.png 은 119 글자가 뭉개져 2026-12-29 에 바꿈).\n[만든 법] 현관문 단면은 입체로 새로 지었고(tools/firstin-deck/town/door3d.py) 불 · 연기 · 대원 조각을 얹어 영상으로 묶었다(cut/r30_door.py). 들것째 인계는 cut/r51_litter.py(원본 그림은 사용자 PC 의 Codex).\n[지난 판] 문 개방 영상 firstin-v-door3-c1~c4.mp4(2026-12-28 에 해설집이 쓰는 door5 로 맞춤 — 방 안 불이 잦아든 상태, 찬 공기가 들어가고 뜨거운 가스가 나오는 순서, 끌어내는 동작이 더 들어 있다). 소리는 뺐다. 이름표 「뜨거운 가스 · 찬 공기」는 영상 안에 있다.\n[지난 판] 끌어내 들것에 옮기던 장면 firstin-s-drag.webp(2026-12-27 들것 인계로 바꿈).\n[쓰는 곳] 「실기평가표 해설」 29쪽(문 개방 지시) · 35쪽(후착대 대기) · 43쪽(구조 · 인계).\n[확인 필요] 문을 조금 열고 쏘고 닫는 순서는 가진 자료에 없어 교재 · 표준작전절차와 맞춰 본 뒤 쓴다.")
 D.add(grid("r-icon", "08 아이콘", "입체 아이콘 열둘 — 통제단 일곱 반 · 별 · 차량", [(a, b, {}) for a, b, _ in cells(AP.ICON)], 6, "조직도 칸 머리에 하나씩 — 반 이름을 읽기 전에 알아본다", org(AP.ICON) + "\n[그림] 「긴급구조통제단」 교안과 다수사상자 교안에서 만든 것.\n[새로 그림] 일곱 반 아이콘은 2026-12-28 에 「소방 그림 — 아이콘 50종」과 같은 그림체로 새로 그렸다(media/tongje-n-*.png, 480px) — 급수관리반은 물방울에서 소화전으로, 안전관리반은 방패 속 헬멧에서 체크 표시로 바뀌었다. 지난 판: tongje-icp-icon-1~7.png · iso/ic-amb-n.png.", fit="contain"))
 D.add(grid("r-menu", "08 메뉴 그림", "앱 메뉴 입체 그림 — 윗줄이 지금 판, 아랫줄이 처음 판", [("ts/art/mini-%s-r.webp" % k, nm, {}) for k, nm in AP.MENU] + [("ts/art/mini-%s-%s.webp" % (k, "b" if k in ("indoor", "note") else "a"), nm, {}) for k, nm in AP.MENU], 10,
     "색은 회색 · 흰색 · 주황 셋뿐 — 그래서 열 개가 한 세트로 보인다", "[그림] taestep/ts/art/mini-*-r.webp(지금 메뉴에 쓰는 판) · mini-*-a · -b.webp(처음 판). 돌아가는 판은 spin-*.webp(한 줄 그림 25칸)로 앱에서만 쓴다.", fit="contain"))

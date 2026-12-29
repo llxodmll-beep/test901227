@@ -15,7 +15,8 @@ DUSK3 = L(G, "front-d=표지 · 정면 / cmd-d=지휘 · 가까이 / entry-d=진
 EVE1 = L(G, "street-n-h=빈 거리 / arrive2-n-h=현장 도착 / cmd0-nw-h=지휘관 없는 판 / cmd-n-i=지휘 · 무전 / assign-nw-h=임무 지시 / request2-nw-h=추가 차량 도착 / deploy2-nw-h=차량 배치 / entry-n-i=호스 끌고 진입")
 EVE2 = L(G, "cutz2-n-h=건물 속이 보이는 판 / rescue-n-i=구조 뒤 / handover2-n-i=지휘권 이양 / after-n-i=진압 뒤 정리 / street-w-f-h=빈 거리 · 넓게 / cmd-w-f-i=지휘 · 넓게 / entry-w-f-i=진입 · 넓게 / entry-nw-h=진입 · 더 넓게")
 # 「실기평가표 해설」이 지금 쓰는 배경(2026-12-26 사용자 요청 「50페이지 · 지금 교안 배경처럼」) — 해설집 배경이 바뀌면 여기 이름부터 바꾼다
-CUR1 = L(G, "street-n-h-c6=빈 거리 / arrive2-n-h-c7h-u=현장 도착 / cmd0-nw-h-c9h=지휘관 없는 판 / cmd-n-i-c9h=지휘 · 무전 / assign-nw-h-c9h=임무 지시 / request3-nw-h-c9h=추가 차량 도착 / deploy2-nw-h-c9h=차량 배치 / entry-n-i-c9h=호스 끌고 진입")
+CUR1 = L(G, "street-n-h-c6=빈 거리 / arrive2-n-h-c7h-u=현장 도착 / cmd0-nw-h-c9h=지휘관 없는 판 / cmd-n-i-c9h=지휘 · 무전 / assign-nw-h-c10h-u-k=임무 지시 / request3-nw-h-c9h=추가 차량 도착 / deploy2-nw-h-c9h=차량 배치 / entry-n-i-c9h=호스 끌고 진입")
+CUR1 = [(s.replace("-k.jpg", "-k.webp"), k) for s, k in CUR1]
 CUR2 = L(G, "cutz2-n-h-c15h=세대마다 다른 집 안 / rescue-n-i-c12h=구조 뒤 / handover2-n-i-c14t=지휘권 이양 / entry-n-i-c12h=불 끈 뒤 · 출입구 / street-w-f-h-c6=빈 거리 · 넓게 / cmd-w-f-i-c9h=지휘 · 넓게 / entry-w-f-i-c9h=진입 · 넓게 / cmd-w-f-i-c12h=불 끈 뒤 · 넓게")
 CUR3 = L(G, "front-d-c3h=표지 · 정면 / entry-i-c9h=진입 · 가까이 / handover2-i-c9t=이양 · 가까이 / after-f-eh=정리 · 가까이 / enroute-f-g=출동 중 · 가까이")
 EVE3 = L(G, "cmd-i=지휘 · 가까이 / entry-i=진입 · 가까이 / handover2-i=이양 · 가까이 / after-f-e=정리 · 가까이 / enroute-f-e=출동 중 · 가까이")
@@ -60,11 +61,11 @@ NEW12 = [("firstin-s-ind-assess-b.webp", "상황평가 · 보고"), ("firstin-s-
          ("firstin-s-ind-ask-b.webp", "질의응답"), ("firstin-s-ind-claim-b.webp", "지휘권 선언"), ("firstin-s-ind-plan-b.webp", "전략 갈림길"), ("firstin-s-ind-more-b.webp", "소방 · 경찰 지원")]      # 2026-12-28 해설집 17쪽 지표 열세 개를 한 기준의 무대로 맞춘 것(cut/r67_stage.py)
 NEW11 = [("firstin-s-ind-info-b.webp", "정보수집 · 전파"), ("firstin-s-ind-water-b.webp", "소화전 → 물탱크차"), ("firstin-s-ind-risk-b.webp", "드론 · 영상 송출"), ("firstin-s-ind-radio-b.webp", "무전 교신"),
         ("firstin-s-ind-hand-b.webp", "상급지휘관 대면보고"), ("iso/s-term-a.webp", "차량 단말기"), ("iso/s-hydrant-a.webp", "소화전 · 수관"), ("firstin-v-arrloop-a.jpg", "도착 뒤 불타는 빌라")]      # 2026-12-28 해설집 17 · 22쪽
-TALL = [("firstin-g-ex-deploy.jpg", "차량 배치 · 급수", "펌프차와 물탱크차를<br>호스로 이은 장면"), ("firstin-g-ex-assign.jpg", "방수", "두 명이 호스를 잡고<br>물을 쏘는 장면"),      # 세로 배경 2000×2160(2026-12-28 사용자 요청)
+TALL = [("firstin-g-ex-deploy.jpg", "차량 배치 · 급수", "펌프차와 물탱크차를<br>호스로 이은 장면"), ("firstin-g-ex-assign-b-k.webp", "방수", "두 명이 호스를 잡고<br>물을 쏘는 장면"),      # 세로 배경 2000×2160(2026-12-28 사용자 요청)
         ("firstin-g-ex-radio.jpg", "지휘관 무전", "드론 영상 화면을 두고<br>무전하는 지휘관"), ("firstin-g-ex-request.jpg", "사다리차 도착", "추가로 부른 차가<br>골목에 들어온 장면")]
 ROOMD = [("firstin-g-evalroom3-nt2.jpg", "평가실 · 어두운 바탕"), ("firstin-g-control3-nt.jpg", "119종합상황실 · 어두운 바탕")]
 NEW4 = [("firstin-g-cmd-n-i-c12h.jpg", "불 끈 뒤 · 지휘"), ("firstin-g-entry-n-i-c11h.jpg", "진입 · 골목 어둡게"), ("firstin-g-deploy-nw-h-c9k.jpg", "차량 배치 · 넓게"), ("firstin-g-entry-nw-h-c9h.jpg", "진입 · 넓게"),      # 정기 5회차(2026-12-27)
-        ("iso/s-aerial-e.png", "고가사다리차 · 저녁"), ("firstin-s-late-pump-f.png", "후착 펌프차"), ("iso/mci-amb-mini.png", "구급차 · 새 판"), ("firstin-s-atk-b.webp", "진압 호스")]
+        ("iso/s-aerial-e.png", "고가사다리차 · 저녁"), ("firstin-s-late-pump-f.png", "후착 펌프차"), ("iso/mci-amb-mini.png", "구급차 · 새 판"), ("firstin-s-atk-c.webp", "진압 호스")]
 DOOR = [("iso/s-litter-medic-b.webp", "들것째 구급대에 인계"), ("firstin-s-late-tank-f.png", "후착 물탱크차")]      # 2026-12-27 해설집 28 · 34 · 42쪽
 ICON = [("tongje-n-%s.png" % "clip goal safe amb radio sup hyd-b".split()[i], n) for i, n in enumerate(["상황조사반", "현장지휘반", "안전관리반", "구급지휘반", "통신지원반", "자원지원반", "급수관리반"])] + [("tongje-icp-star.png", "별 · 노랑"), ("tongje-icp-star-b.png", "별 · 주황"), ("tongje-ic-30.png", "펌프차"), ("tongje-ic-29.png", "구급차"), ("iso/s-amb3d-e.png", "구급차 · 흰색")]
 MENU = [("deck", "교안"), ("drone", "드론"), ("doc", "문서"), ("indoor", "지도"), ("ictc", "센터"), ("send", "전송"), ("library", "자료실"), ("note", "회의"), ("skins", "스킨"), ("home", "홈")]
@@ -72,13 +73,19 @@ VID = [("firstin-v-door5-c1.mp4", 3.4), ("firstin-v-door5-c2-k.mp4", 2.7), ("fir
 # 대원이 서 있는 배경 — 작은 헬멧까지 새 헬멧으로 바꿔 싣는다(helm_bg.py, 2026-12-27 사용자 요청). 원본은 그대로
 HM = "arrive arrive2 cmd cmd0 assign request request2 request3 deploy deploy2 entry cutz2 cut1 rescue handover handover2 after front".split()
 def hm(src): b = os.path.basename(src); return b.startswith(G) and b.endswith(".jpg") and not __import__("re").search(r"(c\d+|f-e)[hkt]$", b[:-4]) and b[len(G):-4].split("-")[0] in HM
+NEW15 = [("firstin-s-dx-cut-ia.webp", "층마다 나눈 배치"), ("firstin-s-dx-act-ia.webp", "3층 진압"), ("firstin-s-dx-def-ia.webp", "바깥에서 방수"), ("firstin-s-dx-hyd-ga.webp", "소화전 연결"),
+         ("firstin-s-dx-enter-a.webp", "문 조금 열고 방수"), ("firstin-s-dx-bdraft-a.webp", "백드래프트"), ("firstin-s-dx-wait1-a.webp", "대기 1단계 · 현장 앞"), ("firstin-s-dx-wait2-a.webp", "대기 2단계 · 자원대기소")]      # 정기 9회차(2026-12-29)
+NEW16 = [("firstin-s-dx-ev-ia.webp", "불붙은 차"), ("firstin-s-dx-crack-ia.webp", "벽 균열"), ("firstin-s-dx-fall-ja.webp", "떨어진 외장재"), ("firstin-s-dx-gas2-ja.webp", "LP가스 용기"),
+         ("firstin-s-dx-hot-ga.webp", "발화점 · 전기히터"), ("firstin-s-dx-down-ga.webp", "쓰러진 대원"), ("firstin-s-dx-carry-jba.webp", "들것 운반"), ("firstin-s-dx-two-jba.webp", "옥상 구조대상자")]
+_NOGAP = {"iso/s-crew-front-c.png", "iso/s-crew-front-cd.png", "iso/s-nozzle-c.png", "iso/s-nozzle-cd.png", "iso/s-walk-crew-c.png", "iso/s-walk-crew-cd.png", "firstin-s-en02.png", "firstin-s-en0-d2.png", "firstin-s-team2.png", "firstin-s-team-d2.png", "firstin-s-radiocrew.webp"}      # 팔 안쪽 배경 조각을 비운 판(armgap.py)
+for _l in (FIG, FIGD, WALK, WALKD, NEW3): _l[:] = [((s[:s.rindex(".")] + "-g.webp") if s in _NOGAP else s, k) for s, k in _l]
 def t(src, ext=None):
     b = os.path.basename(src); n, e = b.rsplit(".", 1); n += ("-hm2" if "handover2" in b else "-hm") if hm(src) else ""; return "media/iso/t-" + n + "." + (ext or ("jpg" if e == "jpg" else "webp"))
 def one(a):
     src, w, h, fx, fy, *zm = a; o = "taestep/" + t(src)
     if os.path.exists(o): return
     im = Image.open(MM + src)
-    if src.endswith(".jpg"):
+    if src.endswith(".jpg") or src.startswith(G) and im.convert("RGBA").getchannel("A").getextrema()[0] > 250:      # 꽉 찬 장면은 webp 라도 칸에 맞춰 자름
         im = im.convert("RGB")
         if hm(src): import helm_bg, numpy as np; a, c = helm_bg.helm(np.array(im)[..., ::-1].copy(), os.path.basename(src)[len(G):-4]); im = Image.fromarray(a[..., ::-1]); print(src, "헬멧", c)
         W, H = im.size; k = max(w / W, h / H); cw, ch = w / k, h / k; x, y = (W - cw) * fx, (H - ch) * fy
@@ -100,7 +107,7 @@ def one(a):
 if __name__ == "__main__":
     J = [(s, 780, 464, .5, .5) for g in (DAY1, DAY2, DUSK1, DUSK2, DUSK3, WIDE1, WIDE2) for s, _ in g] + [(s, 1066, 464, .5, .62) for g in (CUR3, POV) for s, _ in g] + [(s, 1066, 464, .5, .5) for s, _ in W2]
     J += [(s, 780, 464, *((.33, .53) if "-nw-" in s else (.45, .48)), 1.35) if "-w-f-" not in s and "cutz" not in s else (s, 780, 464, .5, .5) for g in (CUR1, CUR2, NEW4[:4]) for s, _ in g]      # 작은 칸에서도 건물 앞이 보이게 당겨 자름
-    J += [(s, 700, 464, 0, 0) for g in (FIG, FIGD, CAR, MOVE, ICON, NEW, NEW2, NEW3, NEW4[4:], NEW5, NEW6, NEW7, NEW8, NEW9, NEW10, NEW11, NEW12, NEW13, NEW14, DOOR) for s, _ in g] + [(s, 608, 464, .5, .5) for s, _ in LENS] + [(s, 1500, 260, 0, 0) for g in (WALK, WALKD) for s, _ in g] + [(x[0], 780, 842, .5, .5) for x in TALL] + [(x[0], 1060, 842, .5, .5) for x in TALL2] + [(x[0], 1640, 952, .5, .5) for x in ROOMD] + [("firstin-g-control3.jpg", 1066, 618, .5, .5), ("firstin-g-evalroom3.jpg", 1920, 1080, .5, .5)] + [("firstin-o-cab.png", 1066, 700, 0, 0), ("firstin-s-view360-c.webp", 640, 430, 0, 0)]
+    J += [(s, 700, 464, 0, 0) for g in (FIG, FIGD, CAR, MOVE, ICON, NEW, NEW2, NEW3, NEW4[4:], NEW5, NEW6, NEW7, NEW8, NEW9, NEW10, NEW11, NEW12, NEW13, NEW14, NEW15, NEW16, DOOR) for s, _ in g] + [(s, 608, 464, .5, .5) for s, _ in LENS] + [(s, 1500, 260, 0, 0) for g in (WALK, WALKD) for s, _ in g] + [(x[0], 780, 842, .5, .5) for x in TALL] + [(x[0], 1060, 842, .5, .5) for x in TALL2] + [(x[0], 1640, 952, .5, .5) for x in ROOMD] + [("firstin-g-control3.jpg", 1066, 618, .5, .5), ("firstin-g-evalroom3.jpg", 1920, 1080, .5, .5)] + [("firstin-o-cab.png", 1066, 700, 0, 0), ("firstin-s-view360-c.webp", 640, 430, 0, 0)]
     with ProcessPoolExecutor() as ex: list(ex.map(one, J))
     for s, bx, o in (("firstin-g-qa-t.jpg", (700, 40, 1920, 1040), "qa-t"), ("firstin-g-qa-d-t.jpg", (700, 40, 1920, 1040), "qa-d-t"), ("iso/x-xvr-room.jpg", (601, 0, 1672, 941), "xvr-room")):   # 실내: 왼쪽 빈 바탕을 덜어 냄
         if not os.path.exists("taestep/media/iso/t-%s.jpg" % o): i = Image.open(MM + s).convert("RGB").crop(bx); i.resize((1066, round(1066 * i.height / i.width)), Image.LANCZOS).save("taestep/media/iso/t-%s.jpg" % o, quality=88, optimize=True)
