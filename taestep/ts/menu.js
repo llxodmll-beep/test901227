@@ -202,6 +202,12 @@ html nav.side .tsm-fold.here{color:#fff;box-shadow:inset 3px 0 0 #F0863A}
 .tsm-ls .tsm-gt[aria-expanded="false"]{background:rgba(255,255,255,.05)}.tsm-ls .tsm-gt.here{color:#fff;box-shadow:inset 3px 0 0 #F0863A}.tsm-ls .tsm-gt.solo{cursor:default;background:none;padding-left:10px}.tsm-gt.solo svg{display:none}.tsm-grp.shut .tsm-it{display:none!important}
 @media (pointer:coarse){.tsm-ls .tsm-gt:not(.solo){min-height:44px}}@media (max-height:820px) and (pointer:fine){.tsm-ls .tsm-gt{min-height:34px;margin:4px 0 1px}.tsm-ls .tsm-it{min-height:52px;padding-top:3px;padding-bottom:3px}}@media (prefers-reduced-motion:reduce){.tsm-gt svg{transition:none}}
 /* 그래도 다 안 들어가는 화면(휴대전화 가로 등): 아래에 더 있다는 것을 아래 줄에 알린다 */
+/* 칸 사이 간격 한 벌(2026-12-29 정기 9회차 · 고퀄리티): 메뉴끼리 · 접힌 묶음끼리 4px, 펼친 묶음 뒤에서는 넓게 — 올림 · 초점 · 흰 「지금 화면」 칸이 옆 칸에 붙지 않고, 묶음이 덩어리로 읽힌다 */
+html .tsm-ls .tsm-gt{margin:4px 0 0}html .tsm-ls .tsm-it{margin:4px 0 0}html .tsm-ls .tsm-grp:first-child>.tsm-it:first-child{margin-top:0}html .tsm-ls .tsm-grp:not(.shut)+.tsm-grp>.tsm-gt{margin-top:12px}
+@media (max-height:820px){html .tsm-ls .tsm-grp:not(.shut)+.tsm-grp>.tsm-gt{margin-top:8px}}
+/* 모두 펼쳤을 때 낮은 화면에서도 스크롤 없이 한눈에: 간격 2px · 칸 높이 2px 줄임 */
+@media (max-height:900px){html .tsm-ls:not(:has(.tsm-grp.shut)) .tsm-it{margin-top:2px;min-height:58px;padding-top:3px;padding-bottom:3px}html .tsm-ls:not(:has(.tsm-grp.shut)) .tsm-grp+.tsm-grp>.tsm-gt{margin-top:6px}}
+@media (max-height:820px){html .tsm-ls:not(:has(.tsm-grp.shut)) .tsm-it{min-height:48px;padding-top:2px;padding-bottom:2px}html .tsm-ls:not(:has(.tsm-grp.shut)) .tsm-grp+.tsm-grp>.tsm-gt{margin-top:4px}}
 .tsm-ls.more+.tsm-ft{display:block;border-top-color:rgba(221,221,219,.34)}.tsm-ls.more+.tsm-ft::before{content:'↓ 아래에 메뉴가 더 있습니다 · ';color:#F8F8F6;font-weight:700}
 @media (pointer:coarse){.tsm-ls.more+.tsm-ft{font-size:0}.tsm-ls.more+.tsm-ft::before{content:'↓ 아래에 메뉴가 더 있습니다';font-size:12.5px}}`; document.head.appendChild(st5);
   /* 메뉴 줄 자리 고정(2026-12-29 정기 8회차 · 보편적): 넓은 화면에서는 어느 화면이든 아래로 내려도 메뉴 줄이 위에 남고, 화면을 옮겨도 같은 자리에 있다.
