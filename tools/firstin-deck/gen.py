@@ -1984,7 +1984,7 @@ def whatif():
     """28쪽 클릭 2 ~ 4(2026-12-29 사용자 요청, 클릭 4 RIT 구조는 2026-12-30 사용자 지적 「RIT 진입해서 구조하는 파트는 빠져있네」): 공격전략과 방어전략 사이의 「만약」 — 올바른 진입(약 11초) → 백드래프트(약 9초). 영상은 부록 2와 같은 것(cut/r88_door7.py — 2026-12-30 사용자가 준 구도로 새로 만듦)"""
     e = [S(0, 0, 1920, 1080, '#3A3753', shape='rect', radius=0, anim='fade', dur=.5, step=2, exit=5)]
     for k, n, long in ((2, 2, 10.8), (3, 3, 8.6), (4, 4, 9.2)):
-        for a, x in (('c', dict(loop=False, dur=.6)), ('l', dict(dur=.35, delay=long))): e.append(img('v-door7-%s%d.webp' % (a, n), 0, 0, 1456, 1080, vsrc='media/firstin-v-door7-%s%d.mp4' % (a, n), anim='fade', step=k, exit=k + 1, **x))
+        for a, x in (('c', dict(loop=False, dur=.6)), ('l', dict(dur=.35, delay=long))): e.append(img('v-door8-%s%d.webp' % (a, n), 0, 0, 1456, 1080, vsrc='media/firstin-v-door8-%s%d.mp4' % (a, n), anim='fade', step=k, exit=k + 1, **x))
     for k, c, t, L in ((2, TEAL, '만약 — 닫힌 방의 문을 연다면?', [(1.1, '① 조금만 연다'), (1.9, '② 위쪽 뜨거운 연기에 쏜다'), (3.2, '③ 닫고 다시 본다'), (7.4, '④ 가라앉으면 낮게 들어간다')]),
                        (3, RED_, '만약 — 확인 없이 활짝 열면?', [(1.9, '① 찬 공기가 바닥으로 빨려 든다'), (3.6, '② 뜨거운 가스와 섞인다'), (4.5, '③ 안쪽 불씨에 불이 붙는다'), (5.7, '④ 문 밖으로 터진다')]),
                        (4, OR, '만약 — 대원이 쓰러지면?', [(.3, '① "긴급탈출" 3회'), (1.1, '② 다른 교신은 멈춘다'), (1.9, '③ RIT 투입'), (6.6, '④ 끌어내 구급대에 넘긴다')])):
@@ -2001,7 +2001,7 @@ def whatif():
 def door_slide():
     """27쪽 바로 뒤(2026-12-26 사용자 요청 「들어갈때 구체적 지시 예로 도어엔트리 … 하지 않을때 폭발 · 대원부상 → RIT」): 입체로 지은 현관문 단면 영상 네 토막(cut/r30_door.py · town/door3d.py)"""
     LONG = {1: 3.9, 2: 10.8, 3: 8.6, 4: 9.2}
-    v = lambda n, **k: img('v-door7-%s.webp' % n, 0, 0, 1456, 1080, vsrc='media/firstin-v-door7-%s.mp4' % n, **k)
+    v = lambda n, **k: img('v-door8-%s.webp' % n, 0, 0, 1456, 1080, vsrc='media/firstin-v-door8-%s.mp4' % n, **k)
     e = [v('l0', anim='none', exit=2)]
     for k in (1, 2, 3, 4):
         x = dict(step=k) if k == 4 else dict(step=k, exit=k + 1)
