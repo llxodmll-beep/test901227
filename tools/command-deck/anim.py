@@ -2,10 +2,29 @@
 go = 지휘차 · 구조공작차 · 구조버스가(사용자 결정 2026-12-29) 앞길을 달려오고 카메라가 뒤에서 떠올라 연기를 본다. def = 방어전략 — 불 · 연기 · 물줄기가 실제 계산대로 흐르고 카메라가 천천히 돈다.
 환경: F0 F1(그릴 장면 번호, 끝 포함) FS(간격) SIM(지붕 불 폴더) SIM0(첫 걸음) DSIM DSIM0(셔터 불) OUTD(나올 폴더). 24장 = 1초."""
 import numpy as np
-AN = E('ANIM'); NF = dict(orb=90, go=120, atk=96, crit=108, col=120, wan=96, mtg=72, **{'in': 96}).get(AN, 96); F0, F1, FST = int(E('F0', 0)), int(E('F1', NF - 1)), int(E('FS', 1)); OD = os.path.abspath(E('OUTD', 'fr')); os.makedirs(OD, exist_ok=True); FPS = 24
+AN = E('ANIM'); NF = dict(orb=90, go=120, atk=96, crit=108, col=120, wan=192, mtg=72, **{'in': 96}).get(AN, 96); F0, F1, FST = int(E('F0', 0)), int(E('F1', NF - 1)), int(E('FS', 1)); OD = os.path.abspath(E('OUTD', 'fr')); os.makedirs(OD, exist_ok=True); FPS = 24
 s.render.fps = FPS; s.render.use_persistent_data = True; s.render.use_motion_blur = True; s.render.motion_blur_shutter = .42; cy.seed = 0
 for o in bpy.data.objects: o.cycles.use_motion_blur = False
 ease = lambda t: t * t * (3 - 2 * t)
+def thermal():
+    """열화상 화면: 조명 · 그림자와 관계없이 물체마다 고른 온도로 보이게 모든 재질을 하나로 바꾼다. 뜨거운 곳은 없다(특이사항 없음)."""
+    if bpy.data.materials.get('THERM'): return
+    m = bpy.data.materials.new('THERM'); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; N.clear()
+    g, o, e = N.new('ShaderNodeNewGeometry'), N.new('ShaderNodeOutputMaterial'), N.new('ShaderNodeEmission'); s = N.new('ShaderNodeSeparateXYZ'); L.new(g.outputs['Position'], s.inputs[0]); lw = N.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = .35
+    nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = .55; L.new(g.outputs['Position'], nz.inputs['Vector'])
+    def mt(op, x, y):
+        q = N.new('ShaderNodeMath'); q.operation = op
+        for k, v in enumerate((x, y)):
+            if isinstance(v, (int, float)): q.inputs[k].default_value = v
+            else: L.new(v, q.inputs[k])
+        return q.outputs[0]
+    v = mt('ADD', mt('ADD', mt('MULTIPLY', g.outputs['Random Per Island'], .16), mt('MULTIPLY', s.outputs['Z'], .035)), mt('ADD', mt('MULTIPLY', nz.outputs[0], .16), mt('MULTIPLY', lw.outputs['Facing'], .10)))
+    L.new(v, e.inputs['Color']); L.new(e.outputs[0], o.inputs[0]); bpy.context.view_layer.material_override = m
+    for q in bpy.data.objects:
+        if q.type in ('VOLUME', 'LIGHT'): q.hide_render = True
+    bpy.context.scene.view_settings.view_transform = 'Raw'; bpy.context.scene.render.use_compositing = False
+
+
 def key(o, f, loc=None, rot=None):
     if loc is not None: o.location = loc; o.keyframe_insert('location', frame=f)
     if rot is not None: o.rotation_euler = rot; o.keyframe_insert('rotation_euler', frame=f)
@@ -32,6 +51,8 @@ if AN == 'go':
     CAMP = [Vector(p) for p in ((-166, -8.4, 2.5), (-160, -7.9, 3.4), (-153, -7.9, 6.2), (-145.5, -8.4, 11.0), (-138, -8.8, 15.5))]; CAMT = [Vector(p) for p in ((-132, -12.6, 1.9), (-112, -12.2, 3.4), (-92, -11.0, 4.6), (-68, -9.0, 5.6), (-42, -7.0, 7.5))]; LN = (30, 30)
 elif AN == 'orb':      # 방어전략 현장을 하늘에서 한 바퀴(A → B → C → D, 끌어 돌려 보기용. 한 장 = 4도)
     CAMP = [Vector((0, 0, 0))] * 3; CAMT = CAMP; LN = (30, 30)
+elif AN == 'wan':      # 뒤에서 따라 들어가 오른쪽 옆으로 돌아선다(열화상 화면이 보이는 쪽)
+    CAMP = [Vector(p) for p in ((6.6, -10.2, 3.2), (8.0, -6.9, 2.85), (10.0, -3.9, 2.6), (11.7, -1.5, 2.4), (12.7, 1.9, 2.2), (12.5, 5.4, 2.05), (11.8, 7.5, 1.95))]; CAMT = [Vector(p) for p in ((10.1, -3.0, 1.4), (10.5, -1.0, 1.4), (10.6, 1.2, 1.4), (10.2, 3.6, 1.4), (9.4, 5.5, 1.35), (8.5, 6.9, 1.32), (8.3, 6.9, 1.30))]; LN = (28, 30)
 elif 's_' + AN in VW:
     p_, t_, l_ = VW['s_' + AN]; d0, d1, e0, e1 = {'atk': ((2.5, .4, .5), (-2.5, -.4, -.3), (.4, 0, 0), (-.6, 0, 0)), 'in': ((-3, -3, 3), (1.5, 1.5, -2), (0, 0, 0), (-3.0, 1.0, 0)), 'crit': ((-1.5, 0, -.5), (.8, .3, .8), (-1, 0, 0), (1.5, 0, .6)), 'col': ((.6, .3, 0), (-1.8, -.5, .7), (-2.0, 0, -.6), (2.0, 0, 0)), 'def': ((7, 4, -6), (-6, -4, 3), (1, 0, 0), (-1, 0, .5)), 'cho': ((5, -1, 1), (-4, 1, 0), (0, 0, 0), (-1, 0, 0)), 'wan': ((-.8, -.8, .3), (1.2, .6, -.2), (0, 0, 0), (.6, 0, 0)), 'hand': ((-.5, -.2, .1), (.6, .3, 0), (0, 0, 0), (0, 0, 0)), 'rit': ((-1.5, -.5, .6), (1.8, .8, -.8), (0, 0, 0), (.6, 0, 0)), 'area': ((-6, -4, 5), (5, 6, -5), (0, 0, 0), (0, 0, 0)), 'chk': ((-.7, -.4, .3), (.8, .5, -.2), (0, 0, 0), (0, 0, 0)), 'mtg': ((-.7, -.3, .15), (.6, .3, -.05), (0, 0, 0), (0, 0, 0))}[AN]; CAMP = [Vector(p_) + Vector(d0), Vector(p_), Vector(p_) + Vector(d1)]; CAMT = [Vector(t_) + Vector(e0), Vector(t_), Vector(t_) + Vector(e1)]; LN = (l_, l_)
 elif AN == 'atk': CAMP = [Vector(p) for p in ((47, -15.8, 10.5), (42, -16.6, 10.2), (37, -17.2, 9.6))]; CAMT = [Vector(p) for p in ((15.5, -3.4, 3.4), (14.8, -3.6, 3.2), (14, -3.8, 2.9))]; LN = (28, 30)
@@ -56,7 +77,8 @@ if AN == 'col':      # 구조대가 작업자 두 명을 부축해 나오고, �
     walkers(RW, EXITP, [(12.6, .32, 0), (15.2, .32, .4), (9.8, 0, .7), (11.0, .5, .2)], 1.75); walkers(WW, EXITP, [(12.65, -.30, .06), (15.25, -.30, .46)], 1.75)
     walkers(RW, [(10.6, -9.5), (6.2, -11.4), (0, -12.1), (-40, -12.1)], [(0, -.35, .3), (.2, .55, .8), (1.3, -.3, .15), (1.5, .5, .55)], 1.75)
 if AN == 'wan':
-    walkers([person('cmdrM', 't%d' % i, 5) for i in range(10)], [(9.7, -5.6), (10.2, -1.0), (10.6, 9)], [(1.0, .35, 0)], .8); walkers([person('crewM', 't%d' % i, 6) for i in range(10)], [(9.7, -5.6), (10.2, -1.0), (10.6, 9)], [(.3, -.55, .4)], .8)
+    PW_ = [(9.6, -6.2), (10.9, -.6), (10.4, 3.6), (8.4, 7.2), (6.0, 9.6)]; STOP = 13.4
+    walkers([person('cmdrM', 't%d' % i, 5) for i in range(10)] + [person('cmdrM', 'therm', 5)], PW_, [(1.9, -.50, 0)], 1.75); walkers([person('invM', 'w%d' % i, 6) for i in range(10)] + [person('invM', 'point', 6)], PW_, [(1.4, .62, .4)], 1.75)
 if AN == 'atk':      # 뒤따라 온 구조대원이 걸어 들어온다
     WM = [person('resc', 'w%d' % i, 4) for i in range(10)]
     WM = [person('rescM', 'w%d' % i, 4) for i in range(10)]; walkers(WM, [(2.0, -11.6), (6.6, -10.6), (11.0, -3.4)], [(2.6, 0, 0), (1.2, -.5, .31), (0, .4, .62)], 1.4)
@@ -70,6 +92,7 @@ for f in range(-1, NF + 2):
     t = min(1, max(0, f / (NF - 1))); u = t if AN != 'go' else .5 * t + .5 * ease(t); p, q_ = cr(CAMP, u), cr(CAMT, u)
     if AN == 'orb': g_ = math.radians(-90 - 360 * f / NF); p, q_ = Vector((27 + 88 * math.cos(g_), 9 + 82 * math.sin(g_), 62)), Vector((26, 9, 3))
     if E('TOPV'): p, q_ = Vector((20, -16, 84)), Vector((20, 8.5, 0))      # 위에서 본 한 장(방면도 바탕)
+    if E('THERM'): p, q_ = Vector((9.6, 7.3, 1.55)), Vector((4.6, 8.6, 1.15))      # 지휘대장이 열화상카메라로 보는 쪽(사람 없이 한 장)
     rot = (q_ - p).to_track_quat('-Z', 'Y').to_euler(); key(co, f, p, rot); cam.lens = LN[0] + (LN[1] - LN[0]) * t
 for a in bpy.data.actions:
     try: cs = a.fcurves
@@ -106,7 +129,13 @@ for fr in range(F0, F1 + 1, FST):
     fp = '%s/a_%04d.png' % (OD, fr)
     t = fr / FPS; s.frame_set(fr); tm = time.time()
     for o, P_, s0, off, ph, v_, W_ in WK:
-        p_, n1 = along(P_, s0 + v_ * t); n2 = along(P_, s0 + v_ * t + .7)[1]; n_ = (n1 + n2).normalized(); o.location.x = p_.x - n_.y * off; o.location.y = p_.y + n_.x * off; o.location.z = gz(o.location.x, o.location.y); o.rotation_euler[2] = math.atan2(n_.y, n_.x) + math.pi; o.data = W_[int(((t * abs(v_) / 1.16 + ph) % 1) * 10)]
+        hold = len(W_) > 10 and s0 + v_ * t > STOP + (s0 - 1.9)
+        if hold: t_, t = t, (STOP - 1.9) / v_
+        p_, n1 = along(P_, s0 + v_ * t); n2 = along(P_, s0 + v_ * t + .7)[1]; n_ = (n1 + n2).normalized(); o.location.x = p_.x - n_.y * off; o.location.y = p_.y + n_.x * off; o.location.z = gz(o.location.x, o.location.y); o.rotation_euler[2] = math.atan2(n_.y, n_.x) + math.pi; o.data = W_[10 if hold else int(((t * abs(v_) / 1.16 + ph) % 1) * 10)]
+        if hold: t = t_; o.rotation_euler[2] += .22 * math.sin((t - (STOP - 1.9) / v_) * 1.1)      # 멈춰 서서 천천히 훑어본다
+    if E('THERM'):
+        for w_ in WK: w_[0].hide_render = True
+        thermal()
     if AN == 'col': fall(max(0, t - TC))
     if SAG is not None:      # 지붕이 내려앉고 앞벽이 바깥으로 배가 나온다(붕괴 직전)
         k = .35 + .65 * ease(min(1, t / 3.8)); W_ = V0.copy(); W_[:, 2] -= 1.9 * k * SAG; W_[:, 1] -= .55 * k * BOW; ff.vertices.foreach_set('co', W_.ravel()); ff.update()
