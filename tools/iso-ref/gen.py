@@ -575,10 +575,10 @@ def s_kfig(n, total):
     els += D.band("b", "정면으로 선 한 장이면 된다 — 걷는 인물 기능이 다리를 번갈아 든다", 1)
     return D.slide("k-fig", els, D.light_bg(n), "[그림] 02의 「복장 여덟」(obj-p-*)에서 받침을 지운 투명 조각(media/iso/fig-*-c.png). 2026-12-26 에 받은 원본에서 다시 오려 신발 밑창 · 공기통 · 몸 둘레의 하늘색 테를 고쳤다(tools/iso-ref/clean.py). 그전 판(fig-*.png · -b)은 다른 교안이 쓰므로 남겨 두었다. 구급대원만 29장 복장의 조각(fig-medic.png · tools/iso-ref/medic.py).\n[쓰는 법] 그림 요소에 걷는 인물(walk)을 켜고 길 따라 움직이면, 움직이는 동안 다리를 번갈아 든다.\n[한계] 다리 관절까지 굽는 걸음은 아니다 — 옆모습 · 뒷모습 그림에는 어색하다(TAESTEP 스킬 문서).")
 D.add(grid("k-fig2", "07 조각 · 인물", "장면 속 인물 아홉 — 뒷모습 · 옆모습은 장면에서 오렸다",
-    [(M + "s-cmdr-back-c-h.png", "지휘관 · 뒷모습", {}), (M + "s-cmdr-back2-e-h.png", "지휘관 · 무전", {}), (M + "s-rescue-back-e3.png", "구조대원 · 뒷모습", {}), (M + "fig-walk1-h.png", "대원 · 걷는 중 ①", {}), (M + "fig-walk2-h.png", "대원 · 걷는 중 ②", {}),
+    [(M + "s-cmdr-back-gl.webp", "지휘관 · 뒷모습", {}), (M + "s-cmdr-back2-e-h.png", "지휘관 · 무전", {}), (M + "s-rescue-back-e3.png", "구조대원 · 뒷모습", {}), (M + "fig-walk1-gl.webp", "대원 · 걷는 중 ①", {}), (M + "fig-walk2-gl.webp", "대원 · 걷는 중 ②", {}),
      (M + "s-crew-back-c-h.png", "대원 · 뒷모습", {}), (M + "s-crew-front-c-g.webp", "대원 · 관창 듦", {}), (M + "s-cmdr-front-c.png", "지휘관 · 앞모습", {}), (MM + "firstin-s-pilot.png", "드론 조종자", {})], 5,
     "장면 속 사람을 바꿀 때 — 같은 각도의 조각으로 바꿔야 발이 땅에 붙는다",
-    FI + "\n[그림] 2026-12-26 에 온전한 원본에서 다시 오린 판(media/iso/s-*-c.png · tools/iso-ref/clean.py). 뒷모습은 임무 지시 · 도착 · 지휘 장면(firstin-g-assign · arrive · cmd)과 받은 구조대원 뒷모습 원본에서 왔다.\n[뺀 것] 예전 대원 뒷모습(firstin-s-ffs · ffs2 · ffs3)은 공기통이 찢기고 허리가 어긋나 뺐다. 지휘관 큰 판(firstin-fig-cmd)은 다리 사이에 도로 조각이 남아 뺐다. 파일은 남아 있다.\n[주의] 구조대원 뒷모습은 검정 공기통이다 — 그 원본이 은색으로 바뀌기 전 그림이다.", fit="contain",
+    FI + "\n[그림] 2026-12-26 에 온전한 원본에서 다시 오린 판(media/iso/s-*-c.png · tools/iso-ref/clean.py). 뒷모습은 임무 지시 · 도착 · 지휘 장면(firstin-g-assign · arrive · cmd)과 받은 구조대원 뒷모습 원본에서 왔다.\n[뺀 것] 예전 대원 뒷모습(firstin-s-ffs · ffs2 · ffs3)은 공기통이 찢기고 허리가 어긋나 뺐다. 지휘관 큰 판(firstin-fig-cmd)은 다리 사이에 도로 조각이 남아 뺐다. 파일은 남아 있다.\n[장갑] 2026-12-29 지휘관 뒷모습 · 걷는 대원 둘을 장갑 낀 손으로 새로 그렸다(s-cmdr-back-gl · fig-walk1-gl · fig-walk2-gl, tools/iso-ref/gloves.py). 자세와 각도는 같다.\n[지난 판] 맨손으로 보이던 s-cmdr-back-c-h.png · fig-walk1-h.png · fig-walk2-h.png.\n[주의] 구조대원 뒷모습은 검정 공기통이다 — 그 원본이 은색으로 바뀌기 전 그림이다.", fit="contain",
     tip="<b>쓰는 법</b><br>장면 속 사람을 바꿀 때는 같은 각도의 조각을 쓴다. 두세 배로 키워도 가장자리가 깨끗하다."))
 D.add(grid("k-walk", "07 동작 · 걷기", "걷기는 여덟 걸음 — 선 자세에서 시작해 한 걸음씩",
     [(M + "walk4-%d-g.webp" % i, "선 자세" if i == 0 else "걸음 %d" % i, {}) for i in range(9)], 9,
