@@ -155,3 +155,10 @@
 @media (min-width: 1700px) and (min-height: 900px) { .jv-rt b { font-size: 19px; } }
 /* 열화상 렌즈(2026-12-30 사용자 요청, 동작은 jarvis-heat.js) */
 .jv-st .jv-ht { z-index: 52; }
+/* 장면 탐지(2026-12-30, 동작은 jarvis-eye.js) — 꺾쇠 + 이름표 */
+.jv-ey { position: absolute; z-index: 53; inset: 0; pointer-events: none; }
+.eb { position: absolute; opacity: 0; transform: scale(1.35); transition: opacity .22s ease, transform .34s cubic-bezier(.2, .9, .3, 1); } .eb.on { opacity: 1; transform: none; }
+.eb i { position: absolute; width: min(14px, 36%); height: min(14px, 36%); border: 2px solid var(--ink); filter: drop-shadow(0 0 1px #0E0F10); } .eb i:nth-child(1) { left: 0; top: 0; border-width: 2px 0 0 2px; } .eb i:nth-child(2) { right: 0; top: 0; border-width: 2px 2px 0 0; } .eb i:nth-child(3) { right: 0; bottom: 0; border-width: 0 2px 2px 0; } .eb i:nth-child(4) { left: 0; bottom: 0; border-width: 0 0 2px 2px; }
+.el { position: absolute; padding: 3px 9px; border-left: 2px solid var(--or); background: rgba(14, 15, 16, .88); color: var(--ink); white-space: nowrap; font-size: 15px; line-height: 1.4; opacity: 0; transition: opacity .2s ease .12s; } .el.on { opacity: 1; } .el b { font-weight: 700; } .el span { margin-left: 8px; font-size: 14px; color: #D0D0CC; } .el.me span { color: var(--or); font-weight: 700; }
+@media (min-width: 1700px) and (min-height: 900px) { .el { font-size: 18px; } .el span { font-size: 16px; } }
+.eb.me i { border-color: var(--or); }

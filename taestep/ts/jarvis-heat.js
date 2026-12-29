@@ -14,7 +14,7 @@ window.TSHeat = cv => {
       void main(){ vec2 p=v*S; vec2 w=vec2(n2(p/(R*.55)+vec2(0.,-T*.8)),n2(p/(R*.55)+vec2(7.,-T*.7)))-.5; float o=texture2D(X,v-(w*vec2(1.5,1.1)+vec2(0.,.42))*R*D*.95/S).r;
         o=max(0.,o*(1.-D*1.15)-D*.13); vec2 q=B-A; float k=clamp(dot(p-A,q)/max(dot(q,q),.001),0.,1.); float d=length(p-A-q*k)+(n2(p/(R*.34)+T*.9)-.5)*R*.34; gl_FragColor=vec4(max(o,P*smoothstep(R*1.12,R*.55,d)),0.,0.,1.); }`);
     fin = prog(`uniform sampler2D X,Y,Z; uniform vec2 S,C; uniform vec4 Ya,Za; uniform float T,K,Q,W,G,E,U; ${N}
-      vec2 tx(sampler2D s,vec4 r,vec2 p){ vec2 u=(p-r.xy)/r.zw; float o=smoothstep(0.,.02,u.x)*smoothstep(1.,.955,u.x)*smoothstep(0.,.02,u.y)*smoothstep(1.,.98,u.y); return texture2D(s,clamp(u,0.,1.)).rg*o; }
+      vec2 tx(sampler2D s,vec4 r,vec2 p){ vec2 u=(p-r.xy)/r.zw; vec3 c=texture2D(s,clamp(u,0.,1.)).rgb; float o=max(smoothstep(0.,.1,u.x)*smoothstep(1.,.8,u.x),c.b*step(u.x,1.))*step(0.,u.x)*smoothstep(0.,.02,u.y)*smoothstep(1.,.98,u.y); return c.rg*o; }
       vec3 ramp(float h){ vec3 c=mix(vec3(.050,.044,.044),vec3(.38,.105,.035),smoothstep(0.,.30,h)); c=mix(c,vec3(.93,.43,.12),smoothstep(.26,.58,h)); c=mix(c,vec3(1.,.77,.41),smoothstep(.55,.82,h)); return mix(c,vec3(1.,.965,.88),smoothstep(.80,1.,h)); }
       void main(){ vec2 p=vec2(v.x,1.-v.y)*S; float m=texture2D(X,vec2(v.x,v.y)).r; float a=smoothstep(.30,.42,m), rim=smoothstep(.29,.335,m)*smoothstep(.42,.35,m);
         /* 스캔 물결: 앞줄은 가는 빛, 뒤로 열화상이 남았다 사라진다 */
@@ -34,7 +34,8 @@ window.TSHeat = cv => {
     buf.forEach(b => { gl.deleteTexture(b.t); gl.deleteFramebuffer(b.f); }); buf = [0, 1].map(() => { const t = set(mw, mh), f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); return { t, f }; }); gl.bindFramebuffer(gl.FRAMEBUFFER, null); hot = 0; box = null; };
   /* 지금 마우스 자리(없으면 부르지 않는다) */
   const paint = (x, y) => { nx = x; ny = y; if (!put && !(hot > 0)) { ax = x; ay = y; } put = 1; };
-  const pulse = (x, y) => { q = { x, y, t: 0, m: Math.max(Math.hypot(x, y), Math.hypot(W - x, y), Math.hypot(x, H - y), Math.hypot(W - x, H - y)) }; };
+  /* o.w = 가는 줄만(저절로 바뀔 때) · o.h = 다 퍼진 뒤 열화상으로 머무는 초 · o.v = 빠르기 */
+  let no = 0; const pulse = (x, y, o = {}) => { q = { x, y, t: 0, id: ++no, w: o.w, h: o.h || 0, v: o.v || 1, r: 0, m: Math.max(Math.hypot(x, y), Math.hypot(W - x, y), Math.hypot(x, H - y), Math.hypot(W - x, H - y)) }; };
   const draw = (t, fig) => {
     const dt = Math.min(.05, Math.max(0, (t - last) / 1000)); last = t; if (lost || !W || !buf.length) return;
     if (fig && fig !== cur) { old = cur || fig; cur = fig; K = cur === old ? 1 : 0; } K = Math.min(1, K + dt / .5);
@@ -48,8 +49,8 @@ window.TSHeat = cv => {
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); if (!q && box) { const x0 = Math.max(0, box[0]), y0 = Math.max(0, box[1]), x1 = Math.min(W, box[2]), y1 = Math.min(H, box[3]); gl.enable(gl.SCISSOR_TEST); gl.scissor(x0 * dp | 0, (H - y1) * dp | 0, Math.max(0, Math.ceil((x1 - x0) * dp)), Math.max(0, Math.ceil((y1 - y0) * dp))); }
     gl.useProgram(fin.p); L = fin.L; [[buf[0].t, L.X], [y, L.Y], [z, L.Z]].forEach(([e, l], i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, e); gl.uniform1i(l, i); });
     gl.uniform2f(L.S, W, H); gl.uniform4f(L.Ya, ...rc[tex[old] ? old : cur]); gl.uniform4f(L.Za, ...rc[cur]); gl.uniform1f(L.T, T); gl.uniform1f(L.K, K); gl.uniform1f(L.G, W < 700 ? 20 : 28); gl.uniform1f(L.E, W < 1100 ? .8 : 1);
-    let r = 0, u = 0; if (q) { q.t += dt / 1.7; const e = 1 - Math.pow(1 - Math.min(1, q.t), 1.7); r = e * (q.m + H * .1); u = Math.min(1, q.t * 8) * Math.min(1, (1 - q.t) * 3.2); if (q.t >= 1) { q = null; r = 0; } else gl.uniform2f(L.C, q.x, q.y); } gl.uniform1f(L.Q, r); gl.uniform1f(L.W, H * .62); gl.uniform1f(L.U, Math.max(0, u));
+    let r = 0, u = 0; if (q) { q.t += dt / 1.7 * q.v; const e = 1 - Math.pow(1 - Math.min(1, q.t), 1.7); r = e * (q.m + H * .1); q.r = r; const z1 = q.h ? 1 + q.h * q.v / 1.7 : 1; u = Math.min(1, q.t * 8) * Math.min(1, (z1 - q.t) * 3.2) * (q.w ? .6 : 1); if (q.t >= z1) { q = null; r = 0; } else gl.uniform2f(L.C, q.x, q.y); } gl.uniform1f(L.Q, r); gl.uniform1f(L.W, q && q.h ? r * 4 : q && q.w ? 34 : H * .62); gl.uniform1f(L.U, Math.max(0, u));
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.disable(gl.SCISSOR_TEST); put = 0;
   };
-  return { size, load, paint, pulse, draw };
+  return { size, load, paint, pulse, draw, get wave() { return q; } };
 };

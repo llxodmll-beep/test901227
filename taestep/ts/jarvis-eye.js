@@ -1,0 +1,27 @@
+/* TAESTEP 메인의 장면 탐지(2026-12-30 사용자 요청 「활용 · 응용해서 누구도 따라올 수 없게」)
+   배경 그림 속 드론 · 지휘차 · 상황판 같은 것에 꺾쇠와 이름표를 붙인다. 스캔 물결이 지나가는 순간 차례로 잡히고, 마우스를 올리면 하나만 잡히며, 누르면 이어진 메뉴가 열린다(손가락은 한 번 눌러 보고, 한 번 더 눌러 연다).
+   T = 장면마다 [이름, 메뉴 번호(jarvis.js 의 M 차례), 자리들[x, y, 너비, 높이] — 배경 그림 1536×1024 기준]. 그림을 보고 미리 적어 둔 자리다(그때그때 알아보는 것이 아니다). 그림을 바꾸면 다시 잰다. 숫자 · 확률은 적지 않는다 */
+'use strict';
+window.TSEye = (g, st, menu) => {
+  const T = { 1: [['드론 편대', 1, [[1335, 46, 152, 76], [1166, 112, 112, 56], [1068, 152, 82, 46], [990, 192, 72, 34]]], ['이동 지휘차', 4, [[846, 318, 282, 300]]], ['드론 조종 인력', 1, [[540, 486, 60, 150], [608, 492, 66, 144]]]],
+    2: [['열화상 드론', 1, [[776, 62, 250, 164]]], ['소방 드론', 1, [[648, 200, 150, 92], [1078, 52, 78, 48]]], ['화재 건물', 4, [[1352, 60, 150, 300]]], ['무인 소방로봇', 2, [[652, 436, 376, 180]]]],
+    3: [['상황판 지도', 4, [[966, 84, 212, 276]]], ['현황 화면', 5, [[1282, 66, 226, 128]]], ['회의 참석자', 8, [[892, 262, 106, 128], [784, 330, 128, 150], [648, 364, 178, 200]]]] };
+  const w = document.createElement('div'); w.className = 'jv-ey'; w.setAttribute('aria-hidden', 'true'); st.appendChild(w);
+  let bx = [], fig = 0, cur = null, pin = null, till = 0, seen = null, quiet = false;
+  const clip = (r, W, H) => { const x = Math.max(6, r[0]), y = Math.max(6, r[1]), a = Math.min(W - 6, r[0] + r[2]), b = Math.min(H, r[1] + r[3]); return a - x > (r[2] > 150 ? .3 : .55) * r[2] && b - y > r[3] * .55 && a - x > 13 ? [x, y, a - x, b - y] : null; };
+  /* 장면 · 화면 크기가 바뀌면 자리를 다시 잡는다. bg = 배경 그림의 [x, y, 너비, 높이], keep = 글자 자리(이름표가 덮지 않는다) */
+  const lay = (f, bg, W, H) => { /* 답변 글은 나중에 길어지므로 네 줄 자리를 미리 비운다 */ fig = f; w.textContent = ''; bx = []; cur = pin = null; if (!bg || !T[f]) return; const G = g.getBoundingClientRect(), keep = ['.jv-tt', '#jv-ln', '.jv-hb', '#jv-sb', '#jv-td', '#jv-ck', '#jv-vo', '#jv-op', '#jv-ai'].map(q => g.querySelector(q)).filter(e => e && e.offsetWidth).map(e => { const r = e.getBoundingClientRect(); return [r.left - G.left - 6, r.top - G.top - 4, r.width + 12, r.height + 8]; }), ln = g.querySelector('#jv-ln').getBoundingClientRect(), used = [], cut = (a, b) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3];
+    let head; { const h = { 1: [1206, 190, 150, 190], 2: [1170, 96, 200, 240], 3: [1150, 160, 190, 230] }[f]; head = [bg[0] + h[0] / 1536 * bg[2], bg[1] + h[1] / 1024 * bg[3], h[2] / 1536 * bg[2], h[3] / 1024 * bg[3]]; } /* 얼굴은 이름표만 피한다 */
+    keep.push([ln.left - G.left - 6, ln.top - G.top - 4, g.querySelector('.jv-sy').offsetWidth + 10, parseFloat(getComputedStyle(g.querySelector('#jv-ln')).fontSize) * 5.4]);
+    T[f].forEach((t, n) => { const rs = t[2].map(r => clip([bg[0] + r[0] / 1536 * bg[2], bg[1] + r[1] / 1024 * bg[3], r[2] / 1536 * bg[2], r[3] / 1024 * bg[3]], W, H)).filter(r => r && !keep.some(k => cut(k, [r[0] + r[2] * .08, r[1] + r[3] * .08, r[2] * .84, r[3] * .84]))); if (!rs.length) return;
+      const o = { n, t, rs, el: rs.map(r => { const e = document.createElement('div'); e.className = 'eb'; e.innerHTML = '<i></i><i></i><i></i><i></i>'; e.style.cssText = `left:${r[0].toFixed(1)}px;top:${r[1].toFixed(1)}px;width:${r[2].toFixed(1)}px;height:${r[3].toFixed(1)}px`; w.appendChild(e); return e; }), on: false, off: 0 };
+      const l = o.lb = document.createElement('div'); l.className = 'el'; const a = document.createElement('b'), c = document.createElement('span'); a.textContent = t[0]; c.textContent = menu(t[1]); l.append(a, c); w.appendChild(l); const lw = l.offsetWidth, lh = l.offsetHeight, r = rs[0]; o.free = false;
+      for (const [x, y] of [[r[0], r[1] - lh - 6], [r[0], r[1] + r[3] + 6], [r[0] + r[2] - lw, r[1] + r[3] + 6], [r[0] - lw - 8, r[1]], [r[0] + r[2] + 8, r[1]]]) { const q = [Math.max(6, Math.min(W - lw - 6, x)), y, lw, lh]; if (y < 6 || y + lh > H || cut(head, q) || keep.some(k => cut(k, q)) || used.some(k => cut(k, q))) continue; used.push(q); o.q = q; l.style.left = q[0] + 'px'; l.style.top = q[1] + 'px'; o.free = true; break; }
+      if (!o.free) { l.style.left = Math.max(6, Math.min(W - lw - 6, r[0])) + 'px'; l.style.top = Math.max(6, r[1] + r[3] + 6) + 'px'; } bx.push(o); }); };
+  const lit = o => o.lb.classList.contains('on'), set = (o, k, v) => { o.el[k].classList.toggle('on', v); }, at = (x, y) => { let b = null, s = 1e9; for (const o of bx) for (const r of o.rs) if (x > r[0] - 6 && y > r[1] - 6 && x < r[0] + r[2] + 6 && y < r[1] + r[3] + 6 && r[2] * r[3] < s) { s = r[2] * r[3]; b = o; } if (!b) for (const o of bx) if (o.q && lit(o) && x > o.q[0] && y > o.q[1] && x < o.q[0] + o.q[2] && y < o.q[1] + o.q[3]) return o; return b; };
+  const hold = (o, t) => { pin = o; till = t + 4200; };
+  /* p = 마우스 자리(없으면 null), q = 스캔 물결 { id, x, y, r }(없으면 null) */
+  const step = (t, p, q) => { if (pin && t > till) pin = null; cur = (p && at(p[0], p[1])) || pin; if (q && seen !== q.id) { seen = q.id; quiet = !!q.w; bx.forEach(o => { o.hit = o.rs.map(() => 0); }); }
+    bx.forEach(o => { const me = o === cur; let any = false; o.rs.forEach((r, k) => { if (q && o.hit && !o.hit[k] && Math.hypot(r[0] + r[2] / 2 - q.x, r[1] + r[3] / 2 - q.y) < q.r) o.hit[k] = t; const h = o.hit && o.hit[k] && t - o.hit[k] < (q && q.h ? 4600 : 2000) && !(cur && !me); set(o, k, me || !!h); o.el[k].classList.toggle('me', me); any = any || h; }); o.lb.classList.toggle('on', me || !!(any && o.free && !quiet)); o.lb.classList.toggle('me', me); }); return cur; };
+  return { lay, step, at, hold, lit, get cur() { return cur; }, get pin() { return pin; }, names: () => bx.map(o => o.t[0]) };
+};
