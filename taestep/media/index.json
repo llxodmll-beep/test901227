@@ -7201,6 +7201,10 @@
    "name": "지휘대장 공장 화재 · 초진"
   },
   {
+   "src": "media/command-cover-a.webp",
+   "name": "지휘대장 공장 화재 · 표지(긴급탈출 지시)"
+  },
+  {
    "src": "media/command-v-wan-e-b.webp",
    "name": "지휘대장 공장 화재 · 완진 확인"
   },
