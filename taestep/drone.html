@@ -544,7 +544,7 @@ html body a.nav-ghost{display:flex;padding:7px 10px 7px 24px;font-size:16px;colo
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
-<script src="ts/menu.js" data-cur="drone"></script><script src="ts/drone-album.js"></script><link rel="stylesheet" href="ts/people-viz.css"><script src="ts/people-viz.js"></script><script src="ts/holo.js" defer></script>
+<script src="ts/menu.js" data-cur="drone"></script><script src="ts/drone-album.js"></script><link rel="stylesheet" href="ts/people-viz.css"><link rel="stylesheet" href="ts/dialogs.css"><script src="ts/people-viz.js"></script><script src="ts/holo.js" defer></script>
 </head>
 <body>
 <header class="top">
@@ -1072,8 +1072,8 @@ const orgKey=v=>orgNorm(v).replace(/[\s·.\-()（）]/g,'').replace(/^인천(광
 function orgList(){const m=new Map();for(const id of courseIds())for(const lk of ['trainees','assistants']){const L=store.courses[id][lk];if(!Array.isArray(L))continue;L.forEach(r=>{const k=orgNorm(r.org);if(k)m.set(k,(m.get(k)||0)+1)})}return [...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'ko'))}
 function orgGroups(L){const used=new Set(),out=[];L.forEach(([n])=>{if(used.has(n))return;const k=orgKey(n);if(k.length<2)return;const g=L.filter(([x])=>!used.has(x)&&(()=>{const y=orgKey(x);return y.length>=2&&(y===k||y.startsWith(k)||k.startsWith(y))})());if(g.length>1){g.forEach(x=>used.add(x[0]));out.push(g)}});return out}
 function orgTidy(){
-  let m=document.getElementById('orgModal');if(!m){m=document.createElement('div');m.id='orgModal';m.className='modal';document.body.appendChild(m);
-    m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-oc]'))return m.remove();const b=e.target.closest('[data-om]');if(!b)return;const box=b.closest('.ogrp'),to=orgNorm(box.querySelector('input[type=text]').value),from=[...box.querySelectorAll('input[type=checkbox]:checked')].map(x=>x.value);
+  let m=document.getElementById('orgModal');if(!m){m=document.createElement('dialog');m.id='orgModal';m.className='modal';m.setAttribute('aria-label','소속 이름 정리');document.body.appendChild(m);m.addEventListener('close',()=>m.remove());
+    m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-oc]'))return m.close();const b=e.target.closest('[data-om]');if(!b)return;const box=b.closest('.ogrp'),to=orgNorm(box.querySelector('input[type=text]').value),from=[...box.querySelectorAll('input[type=checkbox]:checked')].map(x=>x.value);
       const msg=box.querySelector('.omsg');if(!to){msg.textContent='묶을 이름을 적어 주세요.';return}if(from.filter(x=>x!==to).length<1){msg.textContent='바꿀 이름을 하나 이상 골라 주세요.';return}
       let n=0;for(const id of courseIds()){let ch=0;for(const lk of ['trainees','assistants']){const L=store.courses[id][lk];if(!Array.isArray(L))continue;L.forEach(r=>{const k=orgNorm(r.org);if(k&&k!==to&&from.includes(k)){r.org=to;ch++}})}if(ch){n+=ch;save('courses',id)}}
       const y=scrollY;render();scrollTo(0,y);orgTidy();const mm=document.getElementById('orgModal').querySelector('.odone');mm.textContent=`${n}건의 소속을 「${to}」(으)로 묶었습니다 — 오른쪽 위 [저장]을 눌러야 남습니다.`;mm.hidden=false})}
@@ -1084,6 +1084,7 @@ function orgTidy(){
    <h4>전체 소속 <small>${L.length}곳 · 묶을 것을 직접 고르기</small></h4>
    ${L.length?`<div class="ogrp"><div class="oall">${L.map(([n,c])=>row(n,c,false)).join('')}</div><div class="oact"><input type="text" placeholder="묶을 이름 (예: 계양소방서)" aria-label="묶을 이름"><button class="btn primary" data-om>고른 것을 이 이름으로 묶기</button></div><span class="omsg t-bad"></span></div>`:'<p class="muted">명단에 소속이 없습니다.</p>'}
    <div class="row" style="justify-content:flex-end"><button class="btn" data-oc>닫기</button></div></div>`;
+  if(!m.open)m.showModal();
 }
 
 /* ---------- 대시보드: 보조교관 현황 (2026-12-11) — 보조교관 명단(암호화 자료)을 화면에서만 센다 ---------- */
