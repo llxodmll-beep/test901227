@@ -1,0 +1,47 @@
+"""표지 그림(2쪽)을 살아 움직이게: 불길 · 연기는 바람 쪽으로 흐르고, 불티가 날고, 경광등이 돌고, 불빛이 땅에서 일렁인다. 사람 · 건물 · 차는 그대로.
+python3 cover_move.py <그림 1672x941> <나올 폴더> [미리보기 장 수]  → 8초(24장/초) 이음매 없는 반복"""
+import sys, os, math
+import numpy as np, cv2
+cv2.setNumThreads(2)
+SRC, OUT = sys.argv[1:3]; N = 192; W, H = 1920, 1080; os.makedirs(OUT, exist_ok=True); K = W / 1672
+im = cv2.resize(cv2.imread(SRC), (W, H), interpolation=cv2.INTER_LANCZOS4).astype(np.float32); Y, X = np.mgrid[0:H, 0:W].astype(np.float32)
+P = lambda L: np.array([[round(x * K), round(y * K)] for x, y in L], np.int32)
+def poly(L, bl): m = np.zeros((H, W), np.float32); cv2.fillPoly(m, [P(L)], 1); return cv2.GaussianBlur(m, (0, 0), bl) if bl else m
+def noise(s, seed): r = np.random.default_rng(seed); return cv2.resize(r.standard_normal((H // s + 3, W // s + 3)).astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC)
+B, G, R = im[..., 0], im[..., 1], im[..., 2]; hot = np.clip((R - B - 70) / 90, 0, 1) * np.clip((R - 120) / 70, 0, 1); hot = cv2.GaussianBlur(hot, (0, 0), 5)
+# 하늘(지붕선 위) — 지붕선에서 멀수록 많이 흐르고, 지붕을 끌어오지 않는다
+ROOF = [(600, 262), (625, 246), (788, 134), (985, 172), (1150, 196), (1200, 212), (1290, 232), (1370, 232), (1440, 205), (1480, 184), (1590, 170), (1680, 184)]
+sky = poly([(560, -10)] + [(560, 262)] + ROOF + [(1690, -10)], 0); d = cv2.distanceTransform((sky > .5).astype(np.uint8), cv2.DIST_L2, 5).astype(np.float32)
+ry = np.interp(X[0], [p[0] * K for p in ROOF], [p[1] * K for p in ROOF]); up = np.clip(ry[None, :] - Y, 0, 999)
+lum = im.mean(2); smoke = np.clip((X - 610 * K) / 60, 0, 1) * (sky > .5)
+sp = (46 + 92 * hot) * smoke; sp = np.minimum(sp, up * .62)      # 한 바퀴(2초)에 움직이는 거리
+ang = np.deg2rad(-52 + 9 * noise(170, 3)); fx, fy = np.cos(ang) * sp, np.sin(ang) * sp; fx, fy = cv2.GaussianBlur(fx, (0, 0), 4), cv2.GaussianBlur(fy, (0, 0), 4)
+n1, n2, n3, n4 = noise(34, 5), noise(34, 6), noise(60, 7), noise(60, 8)
+inner = poly([(1052, 322), (1200, 322), (1236, 262), (1395, 262), (1395, 300), (1330, 352), (1306, 440), (1306, 470), (1052, 470)], 5) + poly([(1434, 250), (1622, 224), (1622, 268), (1434, 296)], 3); inner = np.clip(inner, 0, 1) * hot      # 셔터문 · 창 안쪽 불
+crew = poly([(985, 420), (1460, 405), (1460, 710), (985, 710)], 3) + poly([(735, 262), (1090, 262), (1090, 400), (1020, 870), (735, 870)], 3); crew = np.clip(crew, 0, 1)
+ground = np.clip((Y / K - 585) / 40, 0, 1) * hot * (1 - .75 * crew)
+rng = np.random.default_rng(11); E = [(rng.uniform(1000, 1660), rng.uniform(150, 330), rng.uniform(150, 420), rng.uniform(-70, -28), rng.uniform(0, 1), rng.integers(1, 4), rng.uniform(.9, 2.3), rng.uniform(0, 6.28)) for _ in range(150)]
+def glow(cx, cy, rad): return np.exp(-(((X - cx * K) ** 2 + ((Y - cy * K) * 1.25) ** 2) / (2 * (rad * K) ** 2)))
+BC = [((702, 497), 17, 55, 0), ((1420, 394), 20, 70, .5), ((1470, 390), 20, 70, .0)]; BG = [(glow(*c, a), glow(*c, b), ph) for c, a, b, ph in BC]
+solid = ((sky < .5)).astype(np.float32)
+def rm(dx, dy): return cv2.remap(im, X + dx.astype(np.float32), Y + dy.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+sel = range(N) if len(sys.argv) < 4 else [round(i * N / int(sys.argv[3])) for i in range(int(sys.argv[3]))]
+for f in sel:
+    t = f / N; a = 2 * math.pi * t; o = np.zeros_like(im); ws = 0; C = 4      # 8초에 4바퀴
+    wob = (n1 * math.sin(a * 6) + n2 * math.cos(a * 6)) * 3.2 * hot * smoke + (n3 * math.sin(a * 2) + n4 * math.cos(a * 2)) * 2.2 * smoke; wob = np.clip(wob, -up * .3, up * .3)
+    for k in (0, .5):
+        p = (t * C + k) % 1; w = 1 - abs(2 * p - 1); o += w * rm(-fx * (p - .5) + wob, -fy * (p - .5) + wob * .6); ws += w
+    o /= ws; m = np.clip(up / 14, 0, 1)[..., None] * smoke[..., None]; o = im * (1 - m) + o * m
+    iw = (n1 * math.sin(a * 8) + n2 * math.cos(a * 8)) * 2.6 * inner; q = rm(iw, iw * .8 + inner * 2.4 * math.sin(a * 5)); o = o * (1 - inner[..., None]) + q * inner[..., None]
+    fl = .5 * math.sin(a * 9) * math.sin(a * 5 + 1) + .3 * math.sin(a * 14 + 2) + .2 * math.sin(a * 23)
+    o *= (1 + .15 * fl * np.clip(hot * smoke * .8 + inner * 1.2, 0, 1) + .16 * fl * ground * (1 + .5 * n1 * math.sin(a * 6) + .5 * n2 * math.cos(a * 6)))[..., None]
+    o[..., 2] += 9 * (fl + .4) * hot * crew * solid
+    for g1, g2, ph in BG:      # 경광등: 한 바퀴 1초, 번갈아
+        b = max(0, math.cos(2 * math.pi * (t * 8 + ph))) ** 3; o[..., 2] += (150 * g1 + 62 * g2) * b; o[..., 1] += (46 * g1 + 5 * g2) * b; o[..., 0] += (40 * g1 + 8 * g2) * b
+        o *= (1 - .22 * g1 * (1 - b))[..., None]
+    L = np.zeros((H, W), np.float32)
+    for x0, y0, dist, an, ph, cyc, r, tw in E:
+        u = (t * cyc * 2 + ph) % 1; an_ = math.radians(an); x = (x0 + math.cos(an_) * dist * u + 10 * math.sin(tw + u * 9)) * K; y = (y0 + math.sin(an_) * dist * u) * K; br = min(1, u * 8) * (1 - u) ** .7 * (.65 + .35 * math.sin(tw + a * 11 * cyc))
+        if 0 <= x < W and 0 <= y < H: vx, vy = math.cos(an_) * 5 * r, math.sin(an_) * 5 * r; cv2.line(L, (int((x - vx) * 8), int((y - vy) * 8)), (int(x * 8), int(y * 8)), float(br), max(1, round(r)), cv2.LINE_AA, 3)
+    L = np.clip(L + 1.1 * cv2.GaussianBlur(L, (0, 0), 3.5), 0, 1) * np.where(Y < ry[None, :] + 30, 1, .35) * (1 - crew); o += L[..., None] * np.array([40, 150, 255], np.float32)
+    cv2.imwrite('%s/c_%04d.png' % (OUT, f), np.clip(o, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])

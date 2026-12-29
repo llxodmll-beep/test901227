@@ -25,13 +25,14 @@ IT = [[('출동 중 정보수집·전파·지원', 5, 0), ('지휘권 인수 및
 # ===== 도입 =====
 slide('opening', copy.deepcopy(FD['opening']['els']), N('', 1, '''처음에는 마지막 장면이 멈춰 있다. (클릭) 음악과 함께 영상이 재생되고 같은 장면에서 멈춘다. 한 번 더 넘기면 표지가 나온다.
 시작 전에 강의실 스피커 소리를 확인한다.''', '이 영상은 120분에 넣지 않았다. 교육용 연출 장면이다.'), '', '도입')
-slide('cover', [S(0, 0, 1920, 1080, BG, anim='none'), I(110, -130, 2150, 1210, still('crit', 'e'), kb='zoom-in', kbSpeed=.5, kbAmt=.35), I(0, 0, 1180, 1080, 'firstin-shade-left.png', fit='fill'), I(0, 0, 900, 1080, 'firstin-shade-left.png', fit='fill'),
+slide('cover', [S(0, 0, 1920, 1080, BG, anim='none'), I(0, 0, 1920, 1080, 'command-cover-a.webp', vsrc='media/command-v-cover-a.mp4', loop=True), I(0, 0, 760, 1080, 'firstin-shade-left.png', fit='fill'),      # 그림체는 선착대장 표지와 한 벌(2026-12-30 사용자 요청), 움직임은 cover_move.py
   I(96, 62, 122, 124, 'mbrief/icc-patch-k.webp', fit='contain', anim='fade'), T(238, 62, 620, 76, '지휘역량강화센터', 63, INK, 800, lh=1.15, ls=.105, delay=.15), T(242, 143, 640, 36, 'INCIDENT COMMAND TRAINING CENTER', 25, '#D5DBEE', 600, ls=.005, delay=.3),
-  T(96, 286, 760, 50, '지휘대장 자격인증 교육', 38, '#FFA45C', 700, delay=.45), T(90, 340, 800, 350, '실기평가표<br>해설', 152, INK, 900, lh=1.105, ls=-.045, anim='rise', delay=.55),
+  T(96, 286, 760, 50, '지휘대장 자격인증 교육', 38, '#FFA45C', 700, delay=.45), T(90, 340, 800, 350, '실기평가표<br>해설', 144, INK, 900, lh=1.105, ls=-.045, anim='rise', delay=.55),
   T(96, 716, 800, 52, '공장 화재, 출동부터 완진까지', 38, INK, 700, delay=1.0), T(96, 772, 800, 46, '지표 %s개를 한 현장에서 따라간다' % '<b style="color:#FFA45C">14</b>', 32, INK, 600, delay=1.15),
   S(96, 926, 6, 74, '#D2591B', anim='wipe', delay=1.4), T(122, 916, 620, 48, '교수요원 &nbsp;<b style="color:#fff;font-weight:800;font-size:40px;letter-spacing:.06em">김태의</b>', 30, '#D5DBEE', 600, lh=1.1, delay=1.45), T(122, 966, 700, 40, '대상 지휘대장(소방령)　·　120분　·　2026. 12.', 28, '#D5DBEE', 600, delay=1.55), S(1590, 1030, 330, 50, 'rgba(9,14,29,.72)', '교육용 가상 장면', 24, SUB, anim='none', weight=600, rd=0)],
   N('1분', 0, '''"오늘은 실기평가표 14개 지표를 공장 화재 한 건으로 따라가 보겠습니다. 출동하는 순간부터 완진을 보고할 때까지입니다."
-화면은 불이 지붕을 뚫고 나온 공장이다. 오늘 교육은 끝까지 이 한 현장을 따라간다.''', VIR), '1분', '도입')
+화면은 지붕이 내려앉기 직전, 지휘대장이 긴급탈출을 지시한 순간이다. 구조대원이 작업자를 데리고 나오고 진압대원이 뒤따른다. 오늘 교육은 끝까지 이 한 현장을 따라간다.
+"여러분이라면 이 순간 무엇을 가장 먼저 말하겠습니까?" 답은 듣기만 하고 넘어간다.''', VIR), '1분', '도입')
 fl = copy.deepcopy(FD['floor']['els'])
 for e in fl:
     if e.get('html') == '13개 지표 · 100점': e['html'] = '14개 지표 · 100점'
