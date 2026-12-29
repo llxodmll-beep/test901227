@@ -193,6 +193,15 @@ html body a.nav-ghost{display:flex;align-items:center;box-sizing:border-box;padd
 }
 @media (min-width:901px) and (pointer:fine){html body nav.side a .ren{position:absolute;right:4px;top:4px;bottom:4px;width:30px;padding:0;font-size:14px;border-radius:6px}html body nav.side a:is(:hover,:focus-within) .ren{opacity:1}html body nav.side a:is(:hover,:focus-within) .ren+.n{visibility:hidden}html body nav.side a .ren:hover{background:rgba(125,125,125,.25)}html body nav.side a[aria-current="page"] .ren:hover{color:#121314}}
 @media (min-width:901px) and (pointer:coarse){html body nav.side a{min-height:44px}.shell{grid-template-columns:272px minmax(0,1fr)}}
+/* 문서 화면 오른쪽 칸(2026-12-30 정기 점검) — 묶음 16 굵게 > 칸 이름 · 단추 15 > 덧말 14, 적는 글 16, 누르는 높이 마우스 40 · 손가락 44 */
+html body .view>.side h5,html body .view>.side h5 .tsm-fold{font-size:16px;letter-spacing:0;color:#F2F2F0}html body .view>.side h5 span{font-size:inherit}html body .view>.side h5 span+span,html body .view>.side h5>span:last-child:not(:first-child){font-size:14px;font-weight:500;color:#B5B5B2}
+html body .view>.side :is(.btn,.btn.sm){min-height:40px;font-size:15px;padding-left:14px;padding-right:14px;display:inline-flex;align-items:center}
+html body .view>.side .form{gap:12px 10px;grid-template-columns:repeat(2,minmax(0,1fr))}html body .view>.side .form>*{min-width:0}html body .view>.side .form label{gap:6px;font-size:15px;font-weight:600;color:#D0D0CD}
+html body .view>.side .form :is(input,select,textarea){min-height:40px;font-size:16px;font-weight:400}html body .view>.side details.more>summary{font-size:15px;min-height:40px;padding:9px 0;box-sizing:border-box}
+html body .view>.side .ver{min-height:44px;font-size:15px}html body .view>.side .ver span,html body .view>.side .ver small{font-size:14px}html body .view>.side .ver .x{flex:none;min-height:40px;padding:0 10px;font-size:14px}
+html body .view>.side .muted{font-size:14px!important;line-height:1.5;text-wrap:pretty}
+@media (max-width:900px){html body .view>.side .form{grid-template-columns:minmax(0,1fr)}}
+@media (pointer:coarse){html body .view>.side :is(.btn,.btn.sm,.ver .x,.form input,.form select,details.more>summary){min-height:44px}html body .view>.side .ver{min-height:48px}}
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
