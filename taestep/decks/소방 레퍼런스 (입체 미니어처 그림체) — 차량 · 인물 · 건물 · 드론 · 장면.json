@@ -18606,7 +18606,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/s-cmdr-back-c-h-u-k.webp",
+     "src": "media/iso/s-cmdr-back-gl.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -18750,7 +18750,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/fig-walk1-h-k.webp",
+     "src": "media/iso/fig-walk1-gl.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -18798,7 +18798,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/fig-walk2-h-k.webp",
+     "src": "media/iso/fig-walk2-gl.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -19109,7 +19109,7 @@
      }
     ]
    },
-   "notes": "[그림] 「현장지휘관 실기평가표 해설」 교안을 만들며 받은 미니어처 그림(Codex $imagegen · 2026-12-25) — 그림 보관함에서 「실기평가표 해설」로 찾는다.\n[그림] 2026-12-26 에 온전한 원본에서 다시 오린 판(media/iso/s-*-c.png · tools/iso-ref/clean.py). 뒷모습은 임무 지시 · 도착 · 지휘 장면(firstin-g-assign · arrive · cmd)과 받은 구조대원 뒷모습 원본에서 왔다.\n[뺀 것] 예전 대원 뒷모습(firstin-s-ffs · ffs2 · ffs3)은 공기통이 찢기고 허리가 어긋나 뺐다. 지휘관 큰 판(firstin-fig-cmd)은 다리 사이에 도로 조각이 남아 뺐다. 파일은 남아 있다.\n[주의] 구조대원 뒷모습은 검정 공기통이다 — 그 원본이 은색으로 바뀌기 전 그림이다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/s-cmdr-back-c-h.png · iso/s-cmdr-back2-e-h.png · iso/s-cmdr-front-c.png.",
+   "notes": "[그림] 「현장지휘관 실기평가표 해설」 교안을 만들며 받은 미니어처 그림(Codex $imagegen · 2026-12-25) — 그림 보관함에서 「실기평가표 해설」로 찾는다.\n[그림] 2026-12-26 에 온전한 원본에서 다시 오린 판(media/iso/s-*-c.png · tools/iso-ref/clean.py). 뒷모습은 임무 지시 · 도착 · 지휘 장면(firstin-g-assign · arrive · cmd)과 받은 구조대원 뒷모습 원본에서 왔다.\n[뺀 것] 예전 대원 뒷모습(firstin-s-ffs · ffs2 · ffs3)은 공기통이 찢기고 허리가 어긋나 뺐다. 지휘관 큰 판(firstin-fig-cmd)은 다리 사이에 도로 조각이 남아 뺐다. 파일은 남아 있다.\n[장갑] 2026-12-29 지휘관 뒷모습 · 걷는 대원 둘을 장갑 낀 손으로 새로 그렸다(s-cmdr-back-gl · fig-walk1-gl · fig-walk2-gl, tools/iso-ref/gloves.py). 자세와 각도는 같다.\n[지난 판] 맨손으로 보이던 s-cmdr-back-c-h.png · fig-walk1-h.png · fig-walk2-h.png.\n[주의] 구조대원 뒷모습은 검정 공기통이다 — 그 원본이 은색으로 바뀌기 전 그림이다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/s-cmdr-back2-e-h.png · iso/s-cmdr-front-c.png.",
    "tr": "morph"
   },
   {
@@ -32509,7 +32509,7 @@
      "y": 568,
      "w": 246.66666666666669,
      "h": 232,
-     "src": "media/iso/t-s-cmdr-back-cd-h-u.webp",
+     "src": "media/iso/t-s-cmdr-back-gld.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -32691,7 +32691,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 지휘관 = iso/s-cmdr-front-cd.png · 진압대원 = iso/s-crew-front-cd-g.webp · 구조대원 = iso/s-rescue-front-cd.png · 구조 · 옆 = firstin-s-re0-d2.png · 구조 · 등 = iso/s-rescue-back-ed2.png · 진입 = firstin-s-en0-d2-g.webp · 방수조 = firstin-s-team-d2-g.webp · 방수조 · 섬 = iso/s-nozzle-cd-g.webp · 대원 · 등 = iso/s-crew-back-cd-h.png · 지휘관 · 등 = iso/s-cmdr-back-cd-h.png · 지휘 · 무전 = iso/s-cmdr-back2-ed-h.png · 드론 조종 = firstin-s-pilot-d.png\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-s-cmdr-back-cd-h.webp · iso/t-s-cmdr-back2-ed-h.webp · iso/t-s-cmdr-front-cd.webp.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 지휘관 = iso/s-cmdr-front-cd.png · 진압대원 = iso/s-crew-front-cd-g.webp · 구조대원 = iso/s-rescue-front-cd.png · 구조 · 옆 = firstin-s-re0-d2.png · 구조 · 등 = iso/s-rescue-back-ed2.png · 진입 = firstin-s-en0-d2-g.webp · 방수조 = firstin-s-team-d2-g.webp · 방수조 · 섬 = iso/s-nozzle-cd-g.webp · 대원 · 등 = iso/s-crew-back-cd-h.png · 지휘관 · 등 = iso/s-cmdr-back-gld.webp · 지휘 · 무전 = iso/s-cmdr-back2-ed-h.png · 드론 조종 = firstin-s-pilot-d.png\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-s-cmdr-back2-ed-h.webp · iso/t-s-cmdr-front-cd.webp.",
    "tr": "morph"
   },
   {
@@ -49180,5 +49180,5 @@
    "tr": "morph"
   }
  ],
- "modified": "2026-12-29T07:27:37.000Z"
+ "modified": "2026-12-29T10:48:33.000Z"
 }
