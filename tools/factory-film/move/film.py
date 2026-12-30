@@ -99,10 +99,15 @@ def place(I,sp,M,ph=0,sp_=1.):
         C=C.copy(); f=(NP if sp_>.45 else 0)+int(ph)%NP
         for wx,wy,F in sp['w']: q=F[f]; C[wy:wy+q.shape[0],wx:wx+q.shape[1]]=q
     R+=g(C)
-def cam(I,Q,F,t):   # 앞으로 나아가는 드론: 가까운 곳일수록 크게 벌어진다
-    g=1-t*Q; X=F[0]+(XX-F[0])*g; Y=F[1]+(YY-F[1])*g
-    if F[0]>W: o=X>W-2; X2=2*(W-2)-X; q=(F[0]-X2)/(F[0]-X); X=np.where(o,X2,X); Y=np.where(o,F[1]+(Y-F[1])*q,Y)   # 오른쪽 밖은 소실점 쪽 선을 따라 되비춰 차선이 꺾이지 않게
-    return cv2.remap(I,X.astype(f32),Y.astype(f32),cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
+HX,HY=[a.astype(f32) for a in np.meshgrid(np.arange(0,W,4)+1.5,np.arange(0,H,4)+1.5)]
+def cam(I,Q,F,t):   # 길 · 건물 앞면 · 먼 곳을 저마다 평평한 면으로 옮긴다(곧은 선은 곧게 남는다). Q(x,y)=1/거리, 이어진 1차식
+    u,v=HX-F[0],HY-F[1]; k=np.ones_like(u)
+    for _ in range(24): k=.35*k+.65*(1-t*Q(F[0]+u*k,F[1]+v*k))
+    X=F[0]+u*k; Y=F[1]+v*k
+    if F[0]>W: o=X>W-2; X2=2*(W-2)-X; q=(F[0]-X2)/(F[0]-X); Y=np.where(o,F[1]+(Y-F[1])*q,Y); X=np.where(o,X2,X)
+    M=np.array([[4,0,1.5],[0,4,1.5]],f32); up=lambda a:cv2.warpAffine(a.astype(f32),M,(W,H),flags=1,borderMode=cv2.BORDER_REPLICATE)
+    return cv2.remap(I,up(X),up(Y),cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
+def planes(yh,a,b,lo): return lambda x,y: np.maximum(np.where(y>a+b*x,(y-yh),(a+b*x-yh))/(1080-yh),lo)   # 닿는 선 y=a+bx 아래는 길, 위는 세운 면
 def zoom(I,z,cx,cy,rot=0,to=None):   # (cx,cy) 를 화면 to 로
     to=to or(cx,cy); M=cv2.getRotationMatrix2D((cx,cy),rot,z); M[0,2]+=to[0]-cx; M[1,2]+=to[1]-cy; return cv2.warpAffine(I,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
 def fit(z,cx,cy):   # 화면 밖이 드러나지 않게
@@ -116,9 +121,14 @@ def shot(k):
     return S[k]
 def bump(t,i): return np.sin(t*21+i*2)*.7+np.sin(t*33+i)*.4
 # 깊이(가까울수록 1)
-def depth(cx,cy,ry,k,off,p,far):   # 땅은 가까울수록 1, 세운 것은 닿은 땅과 같은 깊이, 지붕 너머는 멀리
-    base=np.clip((YY+off)/(1080+off),.05,1)**p; yc=np.interp(XX[0],cx,cy)[None]; yr=np.interp(XX[0],cx,ry)[None]
-    q=np.where(YY<yc,np.clip((yc+off)/(1080+off),.05,1)**p,base); q=np.where(YY<yr,far,q); return cv2.GaussianBlur(q.astype(f32),(0,0),9)
+QA=planes(20,824,-.303,.29); QB=planes(40,730,-.345,.04)
+import os
+def GRID(k,I):   # GRID=1 이면 곧은 줄을 그려 넣어 휘는지 본다
+    if not os.environ.get('GRID'): return I
+    I=I.copy()
+    for x in range(0,W,160): cv2.line(I,(x,0),(x,H),(255,255,0),2)
+    for y in range(0,H,120): cv2.line(I,(0,y),(W,y),(0,255,255),2)
+    return I
 DQ={}
 def sway(t,i,a=1.): return a*(np.sin(t*2.1+i*1.7)*.6+np.sin(t*3.7+i*2.9)*.4)
 def ride(t,i): return np.sin(t*9.6+i*2.1)*.55+np.sin(t*15.1+i*1.3)*.30+np.sin(t*4.3+i)*.5   # 차체 출렁임
@@ -128,8 +138,7 @@ def flash(I,P,t,a):   # 경광등 빛이 둘레를 물들인다
         if X1-X0>2 and Y1-Y0>2: d=((XX[Y0:Y1,X0:X1]-x)/R)**2+((YY[Y0:Y1,X0:X1]-y)/(R*.62))**2; I[Y0:Y1,X0:X1]+=(np.exp(-d*2.2)*f*a)[...,None]*np.array([10,12,52],f32)
 PA=np.array([(560,1098),(775,1000),(1207,772),(1487,620),(1704,490),(1785,430)],f32); LA=np.r_[0,np.cumsum(np.linalg.norm(np.diff(PA,axis=0),axis=1))]
 def shotA(t,d):
-    if 'A' not in DQ: DQ['A']=depth([-1,0,1000,1200,1300,1330,1420,1920],[832,825,522,458,430,270,285,345],[225,225,200,250,250,120,120,100],0,130,1.5,.035)
-    s=shot('A'); I=s.anim(t); p=t/d; ct=.50*(.80*p+.20*p*p); I=cam(I,DQ['A'],(2070,250),ct); P=[]
+    s=shot('A'); I=GRID('A',s.anim(t)); p=t/d; ct=.48*(.80*p+.20*p*p); I=cam(I,QA,(1921,335),ct); P=[]
     for i,n in enumerate(VEH['A']):
         c=np.array(CT['A'][n],f32); u=np.interp(c[0],PA[:,0],LA); sc=np.exp(-.00060*(u-LA[1])); du=(-46+120*ease(p)+[0,34,52,60][i]*(p-.35)+sway(t*.8,i,9))*sc
         k=np.exp(-.0006*du); pos=np.array([np.interp(u+du,LA,PA[:,0]),np.interp(u+du,LA,PA[:,1])]); pos=pos+np.array([.55,.84])*(sway(t,i,5)*k*sc)+np.array([0,ride(t,i)*1.5*sc]); P.append((n,k,pos,c))
@@ -143,13 +152,12 @@ def draw(I,s,P,t,v=1.,dist=None):
 def lane(k,n,du,vp,b,p=1.2):   # 차로를 따라 du 만큼 앞으로(카메라 쪽 +)
     c=np.array(CT[k][n],f32); v=np.array(vp,f32)-c; v/=np.linalg.norm(v); f=np.array(CT[k]['van'],f32); u=np.linalg.norm(c-f); sc=np.exp(-b*u); x=du*sc**p; return np.exp(b*x),c-v*x,c
 def shotB(t,d):
-    if 'B' not in DQ: DQ['B']=depth([-1,0,860,1400,1700,1920],[805,800,455,292,215,160],[60,60,40,60,50,60],0,160,1.35,.05)
-    s=shot('B'); I=s.anim(t); p=t/d; ct=.235*(1-p); I=cam(I,DQ['B'],(3662,-650),ct); P=[]; vp={'van':(1450,520),'pump':(1450,520),'res':(1740,398),'bus':(2100,250)}
+    s=shot('B'); I=GRID('B',s.anim(t)); p=t/d; ct=.29*(1-p); I=cam(I,QB,(2450,30),ct); P=[]; vp={'van':(1450,520),'pump':(1450,520),'res':(1740,398),'bus':(2100,250)}
     for i,n in enumerate(VEH['B']):
         k,pos,c=lane('B',n,-120+330*(.75*p+.25*p*p)+sway(t*.8,i,12)+[-26,-14,10,0][i]*(p-.5),vp[n],.0008); pos=pos+np.array([.8,.5])*(sway(t,i+1,6)*k)+np.array([0,ride(t,i)*1.8*k*[.5,.6,.8,1.3][i]]); P.append((n,k,pos,c))
     flash(I,P,t,1.); draw(I,s,P,t,1.)
     for i,(n,k,pos,c) in enumerate(P): spray(I,t+i*.31,pos[0]+[80,80,110,215][i]*k,pos[1]-[34,38,50,105][i]*k,k*[.5,.55,.75,1.2][i],.8)
-    return view(I,1.10-.03*p,950+20*p+10*np.sin(t*.9),552+6*np.sin(t*1.3),-.9+1.3*p)
+    return view(I,1.15-.08*p,935+35*p+10*np.sin(t*.9),552+6*np.sin(t*1.3),-.9+1.3*p)
 def shotE(t,d):
     s=shot('E'); I=s.anim(t); p=ease(t/d); return view(I,1.03+.17*p,960+60*p,540+10*p,-.6+1.1*p)
 def spray(I,t,x,y,k,a,dr=1):
