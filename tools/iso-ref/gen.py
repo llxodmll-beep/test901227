@@ -942,6 +942,12 @@ if __name__ == "__main__":
         for _e in _s["els"]:
             if _e.get("src") in _u5: _n.add(_e["src"].split("/")[-1]); _e["src"] = _u5[_e["src"]]
         if _n: _s["notes"] += "\n[지난 판] 2026-12-30 에 지휘관(파랑) · 구조대원(빨강) 헬멧의 옆면 반사 조각을 실물 사진 배치(앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘)로 고쳤다. 전에 쓰던 그림: " + " · ".join(sorted(_n))
+    for _s in _d["slides"]:      # 비스듬한 뒷모습 진압대원 헬멧을 완전한 검정으로 바꾼 판(helm_black.py, 2026-12-31)
+        _n = set()
+        for _e in _s["els"] + [v for v in _s.values() if isinstance(v, dict)]:      # 표지 그림은 요소 밖에 있다
+            _q = _e.get("src") or ""; _w = "-b8.".join(_q.rsplit(".", 1))
+            if _q.startswith("media/iso/") and "-b8." not in _q and os.path.exists("taestep/" + _w): _n.add(_q.split("/")[-1]); _e["src"] = _w
+        if _n: _s["notes"] += "\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: " + " · ".join(sorted(_n)[:9])
     json.dump(_d, open(_p, "w", encoding="utf-8"), ensure_ascii=False, indent=1); _t = open(_p, encoding="utf-8").read(); _m = sorted(x for x in set(re.findall(r"media/[\w./-]+?\.(?:webp|png|jpg|mp4|svg)", _t)) if not os.path.exists("taestep/" + x))      # 파일이 없는 그림 = 화면의 빈칸(2026-12-29)
     if _m: sys.exit("없는 그림 %d개 — python3 tools/iso-ref/allpics.py 를 먼저 돌린다: %s" % (len(_m), _m[:9]))
     codex_md()

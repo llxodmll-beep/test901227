@@ -1,6 +1,6 @@
 """40쪽 단면 그림 두 컷(유리벽 · 단면 확대)의 작은 대원 헬멧을 새 헬멧으로(2026-12-30 사용자 요청).
 옛 헬멧을 지우고 acts2 의 본(B 비스듬한 뒷모습 · K 정뒷모습 — 실물 사진 배치)을 얹는다. 원본 firstin-g-* 는 그대로 두고 칸용 판만 새 이름으로 만든다.
-  python3 tools/iso-ref/cuthelm.py → iso/s-k-cut-firstin-g-cut-hm.jpg · …-cutz-hm.jpg"""
+  python3 tools/iso-ref/cuthelm.py → iso/s-k-cut-firstin-g-cut-hm-b8.jpg · …-cutz-hm-b8.jpg(완전한 검정 판, 2026-12-31)"""
 import os, sys
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D); os.chdir(D + '/../..')
 import cv2, numpy as np
@@ -22,5 +22,5 @@ def fix(k):
     return im
 if __name__ == '__main__':
     for k in H:
-        a = fix(k)[..., ::-1]; whole.save(a[:, -round(a.shape[0] * 390 / 232):].copy(), 'k-cut', 'firstin-g-%s-hm' % k, (390, 232))      # 칸(390×232) 비율로 오른쪽을 살려 자른다 — 소방차와 펌프 조작 대원이 잘리지 않게
+        a = fix(k)[..., ::-1]; whole.save(a[:, -round(a.shape[0] * 390 / 232):].copy(), 'k-cut', 'firstin-g-%s-hm-b8' % k, (390, 232))      # 칸(390×232) 비율로 오른쪽을 살려 자른다 — 소방차와 펌프 조작 대원이 잘리지 않게
         if len(sys.argv) > 1: Image.fromarray(a.copy()).save(sys.argv[1] + '/%s.png' % k)
