@@ -30,7 +30,7 @@ def build(T, S, I):
     s(690, 654, 214, 36, 'rgba(10,17,38,.94)', '평가관 3명 이상', 25, INK, radius=18, step=2, delay=1.1, anim='rise', weight=700, ls=-.04)
     # 3 돌발: 절차대로 지휘하는 중에
     card(708, 172, '3', '돌발 상황', '지휘 중 갑자기', 380, 222, 3, 1)
-    i(128, 762, 112, 115.5, 'iso/fig-cmdr-point-l-u.webp', step=3, delay=.3, anim='rise', rd=0)
+    i(128, 762, 112, 115.5, 'iso/fig-cmdr-point-l-u5.webp', step=3, delay=.3, anim='rise', rd=0)
     t(262, 776, 330, 92, '절차대로 지휘하다가<br><b style="color:%s">붕괴 조짐</b>을 만난다' % ORL, 32, INK, 700, step=3, delay=.5, lh=1.34, anim='fade')
     i(694, 720, 236, 148, 'command-s-how-risk-a.webp', radius=10, step=3, delay=.9, anim='zoom', alt='지붕이 처지고 벽 패널이 밖으로 밀려 나온 공장', rd=0)
     s(694, 720, 236, 148, 'rgba(0,0,0,0)', radius=10, stroke=ORL, sw=2.5, step=3, delay=1.0, anim='fade', rd=0)
