@@ -5,7 +5,7 @@ import json, sys, os, copy, re
 H_ = os.path.dirname(os.path.abspath(__file__))
 BG, INK, SUB, MUTE, OR, ORL, RED, TEAL, BLUE, PAN = '#0B1121', '#FFFFFF', '#D3DCEC', '#AEBAD0', '#F0863A', '#FFB98A', '#E5484D', '#2EC4BE', '#5EA0FF', '#131C33'
 FD = {s.get('id'): s for s in json.load(open(sys.argv[1]))['slides']}
-VER = {'now': 'b', 'rit': 'b', 'atk': 'b', 'crit': 'b', 'col': 'b', 's-rit': 'b', 's-ladder': 'b', 's-line': 'b', 's-window': 'b', 's-inteam': 'b', 's-cmd': 'b', 's-tank': 'b', 's-roof': 'b', 's-order': 'b', 's-leave': 'b', 's-fall': 'b', 's-out': 'b', 'wan': 'c', 's-check': 'b', 'hand': 'b', 's-meet': 'b', 's-entry': 'b'}      # 컷 이름 → 판(기본 a)
+VER = {'now': 'b', 'go': 'b', 's-convoy': 'b', 's-smoke': 'b', 'rit': 'b', 'atk': 'b', 'crit': 'b', 'col': 'b', 's-rit': 'b', 's-ladder': 'b', 's-line': 'b', 's-window': 'b', 's-inteam': 'b', 's-cmd': 'b', 's-tank': 'b', 's-roof': 'b', 's-order': 'b', 's-leave': 'b', 's-fall': 'b', 's-out': 'b', 'wan': 'c', 's-check': 'b', 'hand': 'b', 's-meet': 'b', 's-entry': 'b'}      # 컷 이름 → 판(기본 a)
 n_ = [0]; SL = []; CUR = ['']
 def _id(p): n_[0] += 1; return '%s%04d' % (p, n_[0])
 def nl(s, fs, w):      # 이 글이 몇 줄이 되는가
@@ -51,7 +51,7 @@ def flow(items, arrow=1, hot=(), fs=30, wt=None):
             if arrow and i < n - 1: o.append(T(round(xx + tw, 1), y + h / 2 - 26, g, 52, '→', 36, OR, 800, 'center', step=st, delay=i * .14 + .1, ls=0, rd=0))
         return o
     f.wt = wt or (1.22 if any(isinstance(i, tuple) for i in items) else .9); return f
-TALL = dict(convoy=('go', .585), meet=('hand', .43), inteam=('atk', .46), rescuers=('in', .37), line=('rit', .74), roof=('crit', .47), out=('col', .57, 'm'), fall=('col', .62, 'm'), tank=('chk', .72), ladtruck=('def', .55), staging=('area', .22), hot=('area', .72), cmd=('atk', .17), board=('mtg', .42))
+TALL = dict(convoy=('go', .765), meet=('hand', .43), inteam=('atk', .46), rescuers=('in', .37), line=('rit', .74), roof=('crit', .47), out=('col', .57, 'm'), fall=('col', .62, 'm'), tank=('chk', .72), ladtruck=('def', .55), staging=('area', .22), hot=('area', .72), cmd=('atk', .17), board=('mtg', .42))
 def ex(sid, no, title, p, star, img, inds, rows, core, source, notes, time, sec, px=50):
     """해설 한 장: 왼쪽 = 현장 그림과 평가표 문구(원문), 오른쪽 = 줄 두세 개(클릭마다 하나) + 핵심"""
     L = []; LW = 540
@@ -69,11 +69,11 @@ def ex(sid, no, title, p, star, img, inds, rows, core, source, notes, time, sec,
 # ---------- 장면 장: 왼쪽 영상, 오른쪽 안내판 ----------
 VW = 1456; ASKD = 4.2
 def nl_w(t, fs): return round(sum(fs * (.88 if ord(c) > 255 else .3 if c in ' ,.?' else .55) for c in t))
-def scene(sid, cut, px, title, sec, labels, words, notes, time, kick='', p=0, star=0, inds=(), on=None, extra=(), video=None, ask=''):
+def scene(sid, cut, px, title, sec, labels, words, notes, time, kick='', p=0, star=0, inds=(), on=None, extra=(), video=None, ask='', live=0):
     E = [video or vid(0, 0, VW, 1080, cut, px), S(0, 1030, 330, 50, 'rgba(9,14,29,.72)', '교육용 가상 장면', 24, SUB, anim='none', weight=600, rd=0)]
     if ask:      # 영상이 멈춘 뒤 교육생이 먼저 판단해 보는 질문. 첫 클릭에 사라진다
         w = nl_w(ask, 48) + 120; E += [S(round((VW - w) / 2), 876, w, 108, '#C8500F', ask, 48, '#FFFFFF', 14, exit=1, delay=ASKD, anim='rise', weight=800, ls=-.03, stroke='rgba(255,255,255,.45)', sw=2, rk=99)]
-    if labels: E.append(I(0, 0, VW, 1080, still(cut), px=px, step=1, anim='fade', dur=.35, rd=0))
+    if labels and not live: E.append(I(0, 0, VW, 1080, still(cut), px=px, step=1, anim='fade', dur=.35, rd=0))
     for i, (t, fx, fy, dx, dy, *hot) in enumerate(labels):      # fx,fy = 그림 속 자리(0~1), dx,dy = 이름표를 띄우는 거리
         x, y = fx * 1920 - px / 100 * (1920 - VW), fy * 1080; w = 34 + sum(33 if ord(c) > 255 else 17 for c in t); bx, by = min(max(16, x + dx - w / 2), VW - w - 16), max(14, y + dy - 28); d = i * .16 + .05; h_ = OR if hot else '#FFFFFF'
         up = by + 56 < y; E += [S(round(x - 1.5, 1), round(by + 56 if up else y, 1), 3, round(max(4, y - by - 56 if up else by - y), 1), h_, step=1, delay=d, rd=0) if abs(dx) < w / 2 else None, S(round(x - 8, 1), round(y - 8, 1), 16, 16, h_, shape='ellipse', radius=8, step=1, delay=d, rd=0, anim='pop'), S(round(bx, 1), round(by, 1), w, 56, '#C8500F' if hot else 'rgba(9,14,29,.92)', t, 32, radius=8, step=1, delay=d, stroke='rgba(255,255,255,.35)', sw=1.5, anim='rise', ls=-.02, rd='t')]
@@ -95,7 +95,7 @@ def scene(sid, cut, px, title, sec, labels, words, notes, time, kick='', p=0, st
 
 PH = ['출동과 지휘권 인수', '공격전략', '전환과 긴급탈출', '방어전략', '무전 소통', '초진에서 완진까지']
 def divider(k, cut, px, items, notes, end='e'):
-    P = PH[k]; CUR[0] = '3부 국면 %d. %s' % (k + 1, P); E = [I(0, 0, 1920, 1080, still(cut, end), px=px, kb='zoom-in', kbSpeed=.6, kbAmt=.4), I(0, 0, 1100, 1080, 'firstin-shade-left.png', fit='fill'), S(0, 0, 900, 1080, 'rgba(9,14,29,.60)', anim='none'), S(0, 940, 1920, 140, 'rgba(9,14,29,.86)', anim='none')]
+    P = PH[k]; CUR[0] = '3부 국면 %d. %s' % (k + 1, P); E = [I(0, 0, 1920, 1080, still(cut, end), px=px, kb='zoom-in', kbSpeed=.6, kbAmt=.4), I(0, 0, 1100, 1080, 'firstin-shade-left.png', fit='fill'), I(0, 0, 1420, 1080, 'firstin-shade-left.png', fit='fill'), S(0, 940, 1920, 140, 'rgba(9,14,29,.86)', anim='none')]
     E += [T(96, 176, 700, 50, '3부　국면 %d / 6' % (k + 1), 34, OR, 700), T(96, 230, 800, 110, P, 76, INK, 800, lh=1.25, anim='rise'), S(96, 352, 84, 6, '#D2591B', anim='wipe')]
     for i, (t, p, st) in enumerate(items): y = 400 + i * 92; E += [S(96, y, 760, 78, 'rgba(255,255,255,.09)', radius=10, stroke=OR if st else 'rgba(255,255,255,.2)', sw=2 if st else 1.5, delay=.2 + i * .12, anim='rise', rd=0), T(122, y, 620, 78, ('<b style="color:%s">★</b> ' % OR if st else '') + t, 32, INK, 700, lh=78 / 32, delay=.25 + i * .12), T(740, y, 94, 78, p, 32, ORL, 800, 'right', lh=78 / 32, delay=.25 + i * .12)]
     for i, q in enumerate(PH): x = 96 + i * 291; E += [S(x, 964, 279, 8, OR if i <= k else 'rgba(255,255,255,.25)', anim='none', rd=0), T(x, 982, 285, 40, q, 25, INK if i == k else MUTE, 800 if i == k else 500, anim='none', rd=0, ls=-.03)]
