@@ -2641,9 +2641,9 @@ I50 = {'ex-enroute': '17s 47s 19s', 'ex-declare': '1s 15s 1t 21t 25t 18t 18s 21s
 for _q in deck['slides']:
     if _q['id'] in I50:
         _e = [e for e in _q['els'] if 's-dx-' in (e.get('src') or '') and not e.get('exit')]; _n = I50[_q['id']].split(); assert len(_e) == len(_n), (_q['id'], len(_e)); _w = {}
-        for e, n in zip(_e, _n): assert ('-%sa.' % n[-1]) in e['src'], (_q['id'], e['src'], n); _o_ = e['src']; e['src'] = _w[_o_] = 'media/firstin-s-i50-%02d-%s%s.webp' % (int(n[:-1]), n[-1], 'b' if n[:-1] == '25' else 'a' if n[:-1] in ('1', '21') else 'n')
+        for e, n in zip(_e, _n): assert re.search('-%sa(-u5)?[.]' % n[-1], e['src']), (_q['id'], e['src'], n); _o_ = e['src']; e['src'] = _w[_o_] = 'media/firstin-s-i50-%02d-%s%s.webp' % (int(n[:-1]), n[-1], 'b' if n[:-1] == '25' else 'a' if n[:-1] in ('1', '21') else 'n')
         for e in _q['els']:
-            if e.get('exit') and re.search(r's-dx-.*-[st]a[.]', e.get('src') or ''): e['src'] = _w[e['src']]      # 큰 그림이 나오는 동안 비켰다 돌아오는 줄(52쪽)도 같은 아이콘으로
+            if e.get('exit') and re.search(r's-dx-.*-[st]a(-u5)?[.]', e.get('src') or ''): e['src'] = _w[e['src']]      # 큰 그림이 나오는 동안 비켰다 돌아오는 줄(52쪽)도 같은 아이콘으로
         if _q['id'] in ('ex-radio', 'ex-enroute'):
             for e in _q['els']:
                 for a, n in (('s-radio-b.', 15), ('s-side-pump-a.', 1), ('s-side-tank-a.', 2), ('s-side-amb-a.', 6)):
@@ -2669,6 +2669,10 @@ for _s in deck['slides']:
             if 's-dx-ctl-la' in _e['src']: _e.update(px=50, py=12)
             if 'v-dx-size-' in _e['src']: _e.update(px=50, py=0)      # 26쪽: 옥상 구조대상자의 머리가 잘리지 않게(2026-12-29)
             if 's-dx-resc-ia' in _e['src']: _e.update(px=0, py=50)
+for _s in deck['slides']:      # 21쪽 「중요정보 전파」 칸: 짙은 연기가 창 위쪽에서 뿜어 오르는 판(2026-12-30 사용자 요청, town/winfire*.py HEAVY=1)
+    if _s['id'] == 'sc-enroute':
+        for _e in _s['els']:
+            if 'v-dx-fire-b' in (_e.get('src') or ''): _e.update(src='media/firstin-v-dx-smoke-a.jpg', vsrc='media/firstin-v-dx-smoke-a.mp4', py=50)
 # 번호 동그라미: 글자를 도형 한가운데에(2026-12-28 사용자 요청). 도형 안 글은 안쪽 여백 때문에 오른쪽으로 밀렸다 → 글을 따로 떼어 글꼴에서 잰 글자의 실제 한가운데를 동그라미 한가운데에 맞춘다
 def center_marks(S_):
     from PIL import ImageFont
@@ -2701,6 +2705,8 @@ for _s in deck['slides']:
             if 'tent4' in str(_e.get('src')) or 'amb4' in str(_e.get('src')): _e['exit'] = 4
         _i = next(i for i, e in enumerate(_s['els']) if e['y'] >= 200 and e.get('step')); _src = [e for e in _s['els'] if '출처' in str(e.get('html'))]
         _s['els'] = _s['els'][:_i] + passcard.build(4, '70점 이상이어도 <span style="color:#FFA45C">주요행동지표 하나</span>로 불합격') + _src
+for _a, _b in json.load(open(os.path.join(ROOT, 'tools', 'firstin-deck', 'cut', 'lite.json'))).items():      # 지휘관 헬멧 새 판(-u5)은 뒤에서 넣은 그림에도 맨 끝에 한 번 더(2026-12-30 — 빠지면 일곱 곳이 옛 헬멧으로 되돌아간다)
+    if '-u5.' in _b: deck['slides'] = json.loads(json.dumps(deck['slides'], ensure_ascii=False).replace('"media/%s"' % _a, '"media/%s"' % _b))
 import notes as NOTES; NOTES.apply(deck['slides'])      # 노트 · 시간은 notes.py 한 곳에서(2026-12-28)
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 tot = 0
