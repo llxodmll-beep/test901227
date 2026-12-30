@@ -40,7 +40,7 @@ const ICTCPics=(()=>{
   document.addEventListener('click',async e=>{const t=e.target.closest('[data-pic-open],[data-pic-add],[data-pic-x],[data-pic-go],[data-pic-dl],[data-pic-del]');if(!t)return;const s=t.dataset;
     if('picOpen'in s)open(+s.picOpen);else if('picAdd'in s){into=s.picAdd;document.getElementById('pickImg').click()}else if('picX'in s)document.getElementById('imV').close();else if('picGo'in s)step(+s.picGo);
     else if('picDl'in s){const x=one||L()[cur];try{const a=document.createElement('a');a.href=await src(x);a.download=(x.t||'사진').replace(/[\\/:*?"<>|]/g,' ')+'.jpg';a.click()}catch(r){toast(r.message)}}
-    else if('picDel'in s&&confirm('이 사진을 뺄까요?\n[저장]을 눌러야 저장된 내용에서도 빠집니다.')){L().splice(cur,1);touch();if(!L().length)document.getElementById('imV').close();else{cur=Math.min(cur,L().length-1);show()}}});
+    else if('picDel'in s&&await TSAsk.ok('이 사진을 뺄까요?\n[저장]을 눌러야 저장된 내용에서도 빠집니다.',{ok:'빼기',danger:true})){L().splice(cur,1);touch();if(!L().length)document.getElementById('imV').close();else{cur=Math.min(cur,L().length-1);show()}}});
   document.addEventListener('change',e=>{if(e.target.id==='imT'){const x=L()[cur];if(x){x.t=e.target.value.trim();touch()}}else if(e.target.id==='imR'){const x=L()[cur];if(x){if(e.target.value)x.room=e.target.value;else delete x.room;touch()}}
     else if(e.target.id==='pickImg'){const f=[...e.target.files],y=scrollY,r=into;e.target.value='';importFiles(f).then(()=>{if(r)scrollTo(0,y)}).finally(()=>into='')}});
   for(const t of ['cancel','drop','change'])document.addEventListener(t,e=>{if(t!=='change'||e.target.id==='pick')into=''},true); /* 방에서 고르다 그만두면 다음 사진이 그 방에 붙지 않게 */
