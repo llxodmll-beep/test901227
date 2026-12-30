@@ -29,7 +29,7 @@ def depth(cam, polys, k=1.):
         if q[:, 0].max() < 0 or q[:, 0].min() > w or q[:, 1].max() < 0 or q[:, 1].min() > h: continue
         PL.append((*n, n @ V[0])); cv2.fillPoly(ID, [np.int32(np.clip(q, -30000, 30000) * 16)], len(PL) - 1, cv2.LINE_8, 4)
     P = F(PL)[ID]; y, x = np.mgrid[0:h, 0:w].astype(F); r = P[..., 0] * (x + .5 - w / 2) / f - P[..., 1] * (y + .5 - h / 2) / f + P[..., 2]; r = np.where(np.abs(r) < 1e-6, 1e-6, r); z = P[..., 3] / r; z[ID == 0] = 0; z[(z < 0) | (z > 5000)] = 4000; return z
-PT = {'m0': 0., 'c1': .3, 'm1': 1.3, 'm2': 2.3, 'm3': 3.4, 'c2': 4.5, 'm4': 5.9, 'c3': 7.2, 'm5': 8.2}; PLT = {}
+PT = {'m0': 0., 'c1': .3, 'm1': 1.3, 'm2': 2.3, 'm3': 3.4, 'c2': 4.5, 'm4': 5.9, 'm6': 7.1, 'm5': 8.2}; PLT = {}
 def plates():
     if PLT: return PLT
     for k, t in PT.items():
@@ -64,7 +64,7 @@ def ground(t):
         d = X - np.where(sky[..., None], 0, F(pc.C)); vz = d @ F(pc.f); ok = vz > .4; q = np.where(ok, vz, 1.); mx, my = pc.w / 2 + pc.F * (d @ F(pc.rt)) / q - .5, pc.h / 2 - pc.F * (d @ F(pc.up)) / q - .5
         col = cv2.remap(im, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(F); edge = np.clip(np.minimum(np.minimum(mx, pc.w - mx), np.minimum(my, pc.h - my)) / 60, 0, 1) * ok
         dd = cv2.remap(dz, mx * .5, my * .5, cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE); vis = np.where(sky, dd < .5, (np.abs(dd - vz) < .35 + .03 * vz)).astype(F); vis = cv2.GaussianBlur(vis, (0, 0), 1.2)
-        sharp = np.clip(np.where(sky, 1, z / q), .15, 1.3) ** 2.5; near = math.exp(-((abs(tp - t)) ** 2 - dm ** 2) / .30 ** 2) if abs(tp - t) < 3 else 0; wt = edge * vis * sharp * near + 1e-9 * edge * max(near, 1e-9) + 1e-22 * max(near, 1e-9); acc += col * wt[..., None]; ws += wt
+        sharp = np.clip(np.where(sky, 1, z / q), .15, 1.3) ** 2.5; near = math.exp(-((abs(tp - t)) ** 2 - dm ** 2) / .22 ** 2) if abs(tp - t) < 3 else 0; wt = edge * vis * sharp * near + 1e-9 * edge * max(near, 1e-9) + 1e-22 * max(near, 1e-9); acc += col * wt[..., None]; ws += wt
     I = F(acc / ws[..., None]); s = cv2.GaussianBlur(sky.astype(F), (0, 0), .7)[..., None]; return cam, I * (1 - s) + sky_(rx, ry, cam) * s if sky.any() else I, z
 # ── 조각 ──
 def spr(n, box=None):
@@ -215,7 +215,8 @@ def COVQ():      # 기둥에서 비치는 곳이 하나도 없는 가장 큰 네
         w, h, y, x = best; _CQ.append(sprites()['col'][y:y + h, x:x + w]); print('덮개', best, flush=True)
     return _CQ[0]
 def cover(I, t):      # 연기 속을 지나는 순간: 연기 기둥 속살이 다가오며 화면을 덮었다가 흩어진다
-    C = D.CUT; o = E(t, C - .75, C - .02) * (1 - E(t, C + .02, C + .85))
+    if t < D.CUT: k = np.clip(1 - np.arange(H, dtype=F) / (H * .46), 0, 1)[:, None, None] * .38; g = I.mean(2, keepdims=True); I = I * (1 - k) + (g * F([1.16, 1.02, .92]) + 14) * k      # 하늘 파랑을 눌러 준다
+    C = D.CUT; o = E(t, C - .95, C - .10) * (1 - E(t, C + .02, C + .85))
     if o <= 0: return I
     q = COVQ(); s = 0; ws = 0
     for j in range(2):

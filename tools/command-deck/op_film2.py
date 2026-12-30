@@ -11,9 +11,9 @@ class V:
     def __init__(s, t): s.cx, s.cy, s.S, s.X = cam(t)
     def __call__(s, u, v, z=0.): x, y = prj(u, v, z); return s.X + (x - s.cx) * s.S, Y0 + (y - s.cy) * s.S
 # ── 밑판: 'out' 좌표(2560×1440, 11.3초 카메라)로 모두 맞춘다 ──
-REF = {'out': 11.3, 'cut': 11.3, 'near': 22., 'close': 28., 'cutn': 15.5}; PL = {}
+REF = {'out': 11.3, 'out0': 8.9, 'cut': 11.3, 'near': 22., 'close': 28., 'cutn': 15.5}; PL = {}
 def pcam(t):      # 밑판을 뽑을 때의 카메라(글 상자 자리 없이)
-    K = {11.3: (18.038522807621803, -9.47982863133262, 21.01535675543073)}; return K.get(t) or D.cam(t)
+    K = {11.3: (18.038522807621803, -9.47982863133262, 21.01535675543073), 8.9: (33.44726766118923, -8.933096638743168, 23.270175542642896)}; return K.get(t) or D.cam(t)
 def rel(k):      # 밑판 k 의 점 → out 판의 점
     a, b = pcam(REF[k]), pcam(11.3); s = b[2] / a[2]; X, Y = 1280., 1440 * .52; return np.float64([[s, 0, (a[0] - X / (a[2] * 2) - b[0]) * b[2] * 2 + X], [0, s, (a[1] - Y / (a[2] * 2) - b[1]) * b[2] * 2 + Y]])
 def plates():
@@ -26,8 +26,9 @@ def plates():
             except cv2.error: cc = 0
             Ri = cv2.invertAffineTransform(R); sc = w / 2560.; M = np.float64([[Ri[0, 0] * sc, Ri[0, 1] * sc, Ri[0, 2] + x], [Ri[1, 0] * sc, Ri[1, 1] * sc, Ri[1, 2] + y]]); m0, m1 = base[y:y + h, x:x + w].reshape(-1, 3).mean(0), a.reshape(-1, 3).mean(0); a = np.clip(a * (m0 / m1) ** .8, 0, 255).astype(np.uint8)
             if os.environ.get('SAY'): print(k, '맞음', round(cc, 3), np.round(R, 3).tolist())
+        if k == 'out0': m0 = PL['out'][0][900:1300, 1800:2500].reshape(-1, 3).mean(0); m1 = a[900:1300, 1200:1900].reshape(-1, 3).mean(0); a = np.clip(a * (m0 / m1) ** .8, 0, 255).astype(np.uint8)
         if k == 'close': m0 = PL['near'][0][760:1200, 600:1900].reshape(-1, 3).mean(0); m1 = a[500:1200].reshape(-1, 3).mean(0); a = np.clip(a * (m0 / m1) ** .8, 0, 255).astype(np.uint8)
-        f = np.zeros((1440, 2560), np.uint8); f[60:-60, 60:-60] = 255; PL[k] = (a, M, cv2.GaussianBlur(f, (0, 0), 28))
+        f = np.zeros((1440, 2560), np.uint8); f[60:-60, 60:-60] = 255; f = f if k != 'out0' else f * 0 + 255; f[:, :] = f if k != 'out0' else np.where(np.arange(2560) > 1700, 255, 0).astype(np.uint8); PL[k] = (a, M, cv2.GaussianBlur(f, (0, 0), 28))
     return PL
 def lay(v, k, inter=cv2.INTER_CUBIC, mask=False):
     a, M, f = PL[k]; b = pcam(11.3); s = v.S / (b[2] * 2); S2 = np.float64([[s, 0, v.X + ((-1280.) / (b[2] * 2) + b[0] - v.cx) * v.S], [0, s, Y0 + ((-1440 * .52) / (b[2] * 2) + b[1] - v.cy) * v.S], [0, 0, 1]]); Q = (S2 @ np.vstack([M, [0, 0, 1]]))[:2]
@@ -37,6 +38,7 @@ def ground(t, v):
     plates(); op = E(t, 11.3, 13.1) * (1 - E(t, 17.4, 19.2)); I = 0
     def stack(a, b, k):
         q = lay(v, a)
+        if a == 'out' and v.S < 60: m = lay(v, 'out0', mask=True); q = q * (1 - m) + lay(v, 'out0') * m
         for n, s0, s1 in (b if isinstance(b, list) else [b]):
             w = E(v.S, s0 * 1.5, s1 * 1.5)
             if w > 0: m = lay(v, n, mask=True) * w; q = q * (1 - m) + lay(v, n) * m
@@ -172,7 +174,7 @@ def frame(t):
         if t < D_.BOSS.T: q = D_.BOSS.at(t); return put(I, v, S['boss'][int(round((q[3] % 1) * 16)) % 16], q[0], q[1])
         if t < 31.2: k = [2, 2, 3, 3, 2, 4, 4, 4, 3, 2, 5, 5, 3, 2]; return put(I, v, S['listen'][k[min(len(k) - 1, int((t - D_.BOSS.T) / (31.2 - D_.BOSS.T) * len(k)))]], 16.9, 11.65)
         if t < 32.3: k = 7 - min(7, int((t - 31.2) / 1.1 * 8)); return put(I, v, S['rturn'][k], 16.9, 11.65, HM * (.95 if k < 3 else 1))
-        k = [0, 1, 2, 3, 4, 4, 5, 6, 6, 6, 1, 0]; return put(I, v, S['watch'][k[min(len(k) - 1, int((t - 32.3) / .48))]], 16.9, 11.65)
+        k = [0, 1, 2, 3, 4, 4, 5, 6, 6, 6, 1, 0, 0, 1, 6, 6, 6, 1, 0]; return put(I, v, S['watch'][k[min(len(k) - 1, int((t - 32.3) / .48))]], 16.9, 11.65)
     ou = D_.OFF1.at(t)[:2] if t < 31.45 else D_.OFF2.at(t)[:2]; add(*ou, offi); bu = D_.BOSS.at(t)[:2]; add(*bu, boss)
     for n in D.STOP: u = D.travel(t, D.STOP[n], D.LAG[n]); add(u + SZ[n][0] / 2, D.lane(u) + 1.2, lambda n=n, u=u: car(I, v, t, n, u, D.lane(u)))
     tube(I, v, [(5.6, 5.95, .75), (6.0, 6.8, .06), (7.6, 7.2, .05), (9.1, 6.8, .06), (9.45, 5.95, .8)], .115)
