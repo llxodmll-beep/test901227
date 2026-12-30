@@ -7,7 +7,7 @@
  "transition": "fade",
  "from": "dpv",
  "created": "2026-11-18T22:18:05.000Z",
- "modified": "2026-12-30T07:59:18.000Z",
+ "modified": "2026-12-30T12:31:24.325Z",
  "slides": [
   {
    "id": "cpr01",
@@ -20200,5 +20200,5 @@
    "tr": "fade"
   }
  ],
- "folder": "게스트 공유"
+ "folder": "구급(다수,CPR 등)"
 }
