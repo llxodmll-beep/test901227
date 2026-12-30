@@ -46,6 +46,10 @@ def pumppanel(q, x0, x1, y, s, z0, z1):
     for i in range(4): x, z = P(.16 + .227 * i, .665); q.tube((x, y, z), (x, y + s * .085, z), .012, 'chr', 8); q.ball(x, y + s * .095, z, .024, ('redP', 'yelP', 'redP', 'blk')[i], n=14, k=8)
     x, z = P(.5, .52); q.box(x, y + s * .018, z, w * .7, .012, h * .09, 'blk'); [q.tube((x + (i - 2) * w * .13, y + s * .02, z), (x + (i - 2) * w * .13, y + s * .032, z), .014, ('ledG', 'ledR', 'amb', 'ledG', 'whiteP')[i], 12) for i in range(5)]
     for u, v, r in ((.27, .335, .075), (.73, .335, .075), (.5, .125, .115)): x, z = P(u, v); q.tube((x, y, z), (x, y + s * .11, z), r * .78, 'chr', 26); q.tube((x, y + s * .085, z), (x, y + s * .17, z), r, 'chr', 26); q.tube((x, y + s * .17, z), (x, y + s * .195, z), r * .92, 'redP' if r < .1 else 'blk', 26); [q.box(x + r * 1.05 * math.cos(t), y + s * .13, z + r * 1.05 * math.sin(t), .035, .04, .035, 'chr', (0, -math.degrees(t), 0)) for t in (0, 2.09, 4.19)]
+def coup(q, p, d, r=.075, m='fend'):
+    """수관 연결 쇠: 판에서 나온 관 → 고리(돌기 셋) → 수관 끝 물림쇠. p 에서 d 쪽으로 .26"""
+    p, d = Vector(p), Vector(d).normalized(); u = d.orthogonal().normalized(); v = d.cross(u); at = lambda k: p + d * k
+    q.tube(at(-.02), at(.012), r * 1.7, 'alu', 30); q.tube(at(0), at(.09), r * .82, m, 28); q.tube(at(.08), at(.135), r * 1.12, 'chr', 30); [q.tube(at(.108) + (u * math.cos(t) + v * math.sin(t)) * r, at(.108) + (u * math.cos(t) + v * math.sin(t)) * r * 1.42, .017, 'chr', 10) for t in (.3, 2.4, 4.5)]; q.tube(at(.135), at(.20), r * 1.0, 'blk', 28); q.tube(at(.20), at(.26), r * .90, 'chr', 28)
 BAY = (-.90, .44, .66, 2.06, .42)      # 펌프차 조작반 칸(차 좌표): 앞 · 뒤 · 아래 · 위 · 깊이
 def pumpbay(q, u0, u1, y, s, z0, z1, D):
     """셔터를 올린 조작반 칸(사용자 실물 사진 2026-12-30): 말려 올라간 셔터 · 안쪽 스테인리스 판 · 압력계 둘 · 방수구와 손잡이 · 굽은 관 + 빨간 분기관 · 말아 둔 수관 · 내린 발판"""
