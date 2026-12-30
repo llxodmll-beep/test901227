@@ -458,7 +458,9 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 .ts-el[data-idle]::after { content: ''; position: absolute; inset: 0; border-radius: var(--ir, 0); pointer-events: none; opacity: 0; }
 .ts-live .ts-slide.is-active .ts-el[data-idle="shine"].in::after, .ts-live .ts-slide.is-active .ts-el[data-idle="shine"].on::after { opacity: 1; background: linear-gradient(105deg, rgba(var(--ic), 0) 38%, rgba(var(--ic), var(--ia, .5)) 50%, rgba(var(--ic), 0) 62%) no-repeat; background-size: 260% 100%; background-position: 160% 0; animation: idle-shine var(--idp) cubic-bezier(.5, 0, .3, 1) var(--idd) infinite; }
 .ts-live .ts-slide.is-active .ts-el[data-idle="ripple"].in::after, .ts-live .ts-slide.is-active .ts-el[data-idle="ripple"].on::after { border: 2px solid rgba(var(--ic), var(--ia, .9)); animation: idle-ripple calc(var(--idp) / 3) ease-out var(--idd) infinite; }
-.ts-live .ts-slide.is-active .ts-el[data-idle="glow"].in::after, .ts-live .ts-slide.is-active .ts-el[data-idle="glow"].on::after { opacity: 1; animation: idle-glow calc(var(--idp) / 2.5) ease-in-out var(--idd) infinite; }
+/* glow(2026-12-30): 그림자 크기를 매 장면 다시 그리면(box-shadow 애니메이션) 휴대전화 고화질 화면에서 끊겼다 — 다 그린 그림자를 두고 투명도만 바꾼다(모습은 거의 같음) */
+.ts-live .ts-slide.is-active .ts-el[data-idle="glow"].in::after, .ts-live .ts-slide.is-active .ts-el[data-idle="glow"].on::after { opacity: 0; box-shadow: 0 0 24px 5px rgba(var(--ic), var(--ia, .45)); will-change: opacity; animation: idle-glow-o calc(var(--idp) / 2.5) ease-in-out var(--idd) infinite; }
+@keyframes idle-glow-o { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
 .ts-bg-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .ts-el[data-idle="travel"]::after { inset: -10px 0; border-radius: 0; }
 .ts-el-line[data-idle="travel"]::after { display: none; }
