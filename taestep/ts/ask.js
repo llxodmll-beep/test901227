@@ -1,4 +1,4 @@
-/* 앱 확인 창 — 브라우저 기본 창(confirm · prompt) 대신 쓴다(2026-12-30). 전송함 · 지도에서 사용.
+/* 앱 확인 창 — 브라우저 기본 창(confirm · prompt) 대신 쓴다(2026-12-30). 전송함 · 지도 · 교안 목록 · 편집에서 사용.
    await TSAsk.ok('첫 줄은 제목\n나머지는 설명', { ok: '지우기', danger: true }) → true/false
    await TSAsk.text('제목\n설명', { val, ok, type: 'number', min, max }) → 글 또는 null(취소)
    지우는 창은 [취소]에 초점을 둬서 Enter 를 잘못 눌러도 지워지지 않는다. Esc = 취소 */
@@ -21,7 +21,7 @@ dialog.ts-ask button:focus-visible{outline:2px solid #F8F8F6;outline-offset:2px}
     d.innerHTML = `<form method="dialog"><h3 id="${id}"></h3>${rest.length ? `<p id="${id}p"></p>` : ''}<div class="ta-r"><button type="button" class="no">취소</button><button type="submit" class="${o.danger ? 'del' : 'go'}"></button></div></form>`;
     d.querySelector('h3').textContent = head; if (rest.length) { d.querySelector('p').textContent = rest.join('\n'); d.setAttribute('aria-describedby', id + 'p'); }
     const go = d.querySelector('[type=submit]'), no = d.querySelector('.no'); go.textContent = o.ok || '확인';
-    let inp = null, yes = false;
+    let inp = null, yes = false; if (o.no) no.textContent = o.no; /* 취소가 「그만두기」가 아닐 때 하는 일을 적는다 */
     if (input) { inp = document.createElement('input'); inp.type = o.type || 'text'; inp.value = o.val ?? ''; inp.setAttribute('aria-labelledby', id); if (o.min != null) inp.min = o.min; if (o.max != null) inp.max = o.max; if (o.len) inp.maxLength = o.len; if (inp.type === 'number') inp.inputMode = 'numeric'; d.querySelector('.ta-r').before(inp); }
     no.onclick = () => d.close();
     d.querySelector('form').onsubmit = () => { yes = true; };

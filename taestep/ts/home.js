@@ -232,7 +232,7 @@
   }
   document.addEventListener('click', e => { const m = e.target.closest('[data-more]'); document.querySelectorAll('.hm-pop').forEach(p => { if (!m || p !== m.nextElementSibling) p.hidden = true; }); if (m) { const p = m.nextElementSibling; p.hidden = !p.hidden;
     /* 메뉴가 화면 밖(머리줄 뒤 · 아래 끝 밖)으로 나가지 않게: 위에 자리가 모자라면 아래로 열고, 그래도 길면 안에서 굴린다 */
-    if (!p.hidden) { p.classList.remove('down'); p.style.maxHeight = ''; const top = ((document.querySelector('.hm-top') || {}).getBoundingClientRect ? document.querySelector('.hm-top').getBoundingClientRect().bottom : 0) + 6; const mr = m.getBoundingClientRect(); let r = p.getBoundingClientRect();
+    if (!p.hidden) { p.classList.remove('down'); p.style.maxHeight = ''; /* 좁은 화면은 머리줄이 함께 올라가 자리가 음수가 된다 — 화면 위 끝과 붙어 있는 폴더 줄도 함께 본다 */ const top = Math.max(0, ...[...document.querySelectorAll('.hm-top, .hm-side')].map(x => { const q = x.getBoundingClientRect(); return q.width > innerWidth * .7 && q.top < 90 ? q.bottom : 0; })) + 6; const mr = m.getBoundingClientRect(); let r = p.getBoundingClientRect();
       if (r.top < top) { const above = mr.top - top - 8, below = innerHeight - mr.bottom - 14; if (below > above) { p.classList.add('down'); p.style.maxHeight = Math.max(120, below) + 'px'; } else p.style.maxHeight = Math.max(120, above) + 'px'; }
       r = p.getBoundingClientRect(); if (r.left < 8) p.style.right = (r.left - 8) + 'px'; else p.style.right = ''; } } });
   $('decks').addEventListener('click', async e => {
@@ -241,7 +241,7 @@
       const sh = modal(`<h3>내보내기 — ${E(d.title || id)}</h3><div class="xlist">${TSExport.ITEMS.map(([k, t, s]) => `<button data-x="${k}"><b>${t}</b><small>${s}</small></button>`).join('')}</div><div class="xlist" style="margin-top:8px"><button id="xImport"><b>Claude 수정본 가져오기</b><small>Claude 가 돌려준 파일로 이 교안의 내용을 바꿉니다. 편집 화면에서 확인한 뒤 저장합니다(지금 모습은 보관함에 30일).</small></button></div><p class="muted small">이 기기에 저장 안 한 작업본이 있으면 그 내용으로 내보냅니다.</p><div class="row end"><button class="btn ghost" id="mClose">닫기</button></div>`);
       sh.querySelector('#mClose').onclick = close;
       sh.querySelector('#xImport').onclick = () => { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json'; inp.onchange = async () => { const f = inp.files[0]; if (!f) return;
-        try { const r = await TSExport.readFile(f); if (r.handoff && r.handoff.id && r.handoff.id !== id && !confirm(`이 파일은 다른 교안(「${r.handoff.id}」)을 맡겼던 수정본입니다.\n그래도 이 교안의 내용을 바꿀까요?`)) return;
+        try { const r = await TSExport.readFile(f); if (r.handoff && r.handoff.id && r.handoff.id !== id && !await TSAsk.ok(`다른 교안의 수정본입니다. 그래도 바꿀까요?\n이 파일은 「${r.handoff.id}」 교안을 맡겼던 수정본입니다.\n바꾸면 지금 이 교안의 내용이 파일 내용으로 바뀝니다. 지금 모습은 보관함에 30일 남습니다.`, { ok: '이 교안에 넣기' })) return;
           await TSStore.keepPut(d, 'Claude 수정본을 가져오기 전 모습'); const n = r.deck; n.id = id; if (d.folder && !n.folder) n.folder = d.folder; n._base = d._base !== undefined ? d._base : d.modified; n.modified = new Date().toISOString(); await TSStore.draftPut(n); location.href = 'studio.html?deck=' + encodeURIComponent(id); } catch (err) { toast(err.message || '가져오지 못했습니다', true, 7000); } }; inp.click(); };
       sh.querySelector('.xlist').onclick = async ev => { const x = ev.target.closest('[data-x]'); if (!x) return; close(); const k = x.dataset.x; try { toast(TSExport.ITEMS.find(i => i[0] === k)[1] + ' 만드는 중…', false, 120000); await TSExport.run(k, d, t => toast(t, false, 120000)); toast(TSExport.DONE[k], false, 6000); } catch (err) { toast('내보내지 못했습니다: ' + (err.message || err), true, 9000); } };
       return; }
@@ -249,7 +249,7 @@
     if (b.dataset.act === 'move') return pickFolder(id);
     if (b.dataset.act === 'copy') { const d = await TSStore.load(id); if (!d) return; const c = JSON.parse(JSON.stringify(d)); c.title = d.title + ' 사본'; c.id = await freeId(c.title); c.modified = new Date().toISOString(); delete c._synced; delete c._base; await TSStore.draftPut(c); location.href = 'studio.html?deck=' + encodeURIComponent(c.id); }
     else if (b.dataset.act === 'del') { const it = (await listNow()).find(x => x.id === id);
-      if (it && it.where === 'device') { if (!confirm('이 기기에만 있는 교안입니다. 지우면 되살릴 수 없습니다. 지울까요?')) return; await TSStore.draftDel(id); return draw(); }
+      if (it && it.where === 'device') { if (!await TSAsk.ok(`「${it.title || id}」 교안을 지울까요?\n이 기기에만 있는 교안이라 지우면 되살릴 수 없습니다.`, { ok: '지우기', danger: true })) return; await TSStore.draftDel(id); return draw(); }
       return delDeck(id, it); }
   });
   /* ---------- 폴더 옮기기 (끌어다 놓기 · 메뉴 · 게스트 폴더) ----------
@@ -258,7 +258,7 @@
      저장소의 교안 파일과 목록 항목을 지운다. 배포본에는 몇 분 뒤에 반영되므로 그동안은 이 기기의 taestep:gone 으로 목록에서 가린다 */
   async function delDeck(id, it) {
     if (!it) return; if (!needRepo()) return; const t = it.title || id;
-    if (!confirm(`「${t}」 교안을 지울까요?\n\n· 교안 목록과 저장소에서 지워집니다${it.where !== 'repo' ? '(이 기기에 저장 안 한 작업본도 함께).' : '.'}\n· 교안에 쓰인 그림 · 영상 파일은 그대로 남습니다.\n· 저장 이력에는 남아 있어, 필요하면 Claude 에게 되살려 달라고 할 수 있습니다.${it.folder === A.GUEST ? '\n· 게스트 화면에서는 몇 분 뒤에 사라집니다.' : ''}`)) return;
+    if (!await TSAsk.ok(`「${t}」 교안을 지울까요?\n· 교안 목록과 저장소에서 지워집니다${it.where !== 'repo' ? '(이 기기에 저장 안 한 작업본도 함께).' : '.'}\n· 교안에 쓰인 그림 · 영상 파일은 그대로 남습니다.\n· 저장 이력에는 남아 있어, 필요하면 Claude 에게 되살려 달라고 할 수 있습니다.${it.folder === A.GUEST ? '\n· 게스트 화면에서는 몇 분 뒤에 사라집니다.' : ''}`, { ok: '지우기', danger: true })) return;
     try { toast('지우는 중…', false, 60000); await TSStore.remove(id, t);
       const g = lsj('taestep:gone', {}); g[id] = Date.now(); lss('taestep:gone', g);
       toast(`「${t}」 교안을 지웠습니다`, false, 4500); draw();
@@ -273,8 +273,8 @@
     if (it.where !== 'repo') return toast('저장 안 한 변경이 있는 교안입니다 — 편집 화면에서 먼저 저장한 뒤 옮겨 주세요', true, 7000);
     if (!needRepo()) return;
     const wasLocked = A.isLocked(from), toLocked = to !== null && A.isLocked(to);
-    if (to === GF) { if (!confirm(`「${it.title}」을(를) 게스트 폴더로 옮길까요?\n\n· 비밀번호 없이 들어온 사람(게스트)도 이 교안을 보고 발표할 수 있게 됩니다.${from ? `\n· 지금 폴더 「${from}」에서는 빠집니다(뺄 때 되돌아갑니다).` : ''}${wasLocked ? '\n· 잠근 폴더의 교안이라, 옮기면 암호화가 풀린 내용으로 저장됩니다.' : ''}`)) return; }
-    else if (wasLocked && !toLocked && to !== null) { if (!confirm(`「${it.title}」은(는) 잠근 폴더 「${from}」의 교안입니다.\n${to ? `「${to}」` : '폴더 없음'}(으)로 옮기면 암호화가 풀린 내용으로 저장됩니다. 옮길까요?`)) return; }
+    if (to === GF) { if (!await TSAsk.ok(`「${it.title}」을(를) 게스트 폴더로 옮길까요?\n· 비밀번호 없이 들어온 사람(게스트)도 이 교안을 보고 발표할 수 있게 됩니다.${from ? `\n· 지금 폴더 「${from}」에서는 빠집니다(뺄 때 되돌아갑니다).` : ''}${wasLocked ? '\n· 잠근 폴더의 교안이라, 옮기면 암호화가 풀린 내용으로 저장됩니다.' : ''}`, { ok: '게스트에게 공개' })) return; }
+    else if (wasLocked && !toLocked && to !== null) { if (!await TSAsk.ok(`잠근 폴더에서 꺼낼까요?\n「${it.title}」은(는) 잠근 폴더 「${from}」의 교안입니다.\n${to ? `「${to}」` : '폴더 없음'}(으)로 옮기면 암호화가 풀린 내용으로 저장됩니다.`, { ok: '잠금 풀고 옮기기' })) return; }
     try { toast('옮기는 중…', false, 60000);
       const cur = await TSStore.remote(id); if (!cur || !cur.deck) throw new Error('저장소에서 교안을 읽지 못했습니다'); if (cur.deck.locked) throw new Error('암호화된 교안이라 열 수 없습니다 — 관리자로 다시 들어가 주세요');
       const d = cur.deck; let dest = to;
@@ -316,7 +316,7 @@
     sh.querySelector('#mClose').onclick = close; inp.focus(); inp.select(); inp.onkeydown = e => { if (e.key === 'Enter') ok.click(); };
     ok.onclick = async () => {
       const nw = cleanName(inp.value); if (!nw) return msg('이름을 넣어 주세요', true); if (nw === old) return close(); if (nw === GF) return msg(`「${GF}」는 게스트 폴더 이름이라 쓸 수 없습니다`, true);
-      if (names.has(nw) && !confirm(`「${nw}」 폴더가 이미 있습니다. 두 폴더를 하나로 합칠까요?`)) return; if (names.has(nw) && A.isLocked(nw) !== lockedF) return msg('잠근 폴더와 잠그지 않은 폴더는 합칠 수 없습니다 — 먼저 잠금 상태를 같게 맞춰 주세요', true);
+      if (names.has(nw) && !await TSAsk.ok(`두 폴더를 하나로 합칠까요?\n「${nw}」 폴더가 이미 있습니다. 합치면 「${old}」의 교안 ${inF.length}개가 그 폴더로 들어갑니다.`, { ok: '합치기' })) return; if (names.has(nw) && A.isLocked(nw) !== lockedF) return msg('잠근 폴더와 잠그지 않은 폴더는 합칠 수 없습니다 — 먼저 잠금 상태를 같게 맞춰 주세요', true);
       const draftsOnly = inF.filter(x => x.where === 'device'), repoDecks = inF.filter(x => x.where !== 'device'); if (repoDecks.length && !needRepo()) return;
       ok.disabled = true; let done = 0; const bad = [];
       try {

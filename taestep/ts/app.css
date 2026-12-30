@@ -1167,6 +1167,7 @@ body.home .deck .pic { position: relative; } .pic > .thm { position: absolute; i
 .deck-table .pic > .thm:not(.solo) { width: 200%; height: 200%; max-width: none; } .deck-table .pic { overflow: hidden; }
 .pic .ts-slide { transition: opacity .2s; } .pic.making .ts-slide { opacity: 0; }
 body.home .deck-grid .deck { content-visibility: auto; contain-intrinsic-size: auto 340px; }
+/* [⋯] 메뉴를 연 카드: 위 설정은 카드 밖을 잘라서, 아래로 열린 메뉴가 안 보이고 눌리지 않았다(2026-12-30 정기 점검) */ body.home .deck-grid .deck:has(.hm-pop:not([hidden])) { content-visibility: visible; position: relative; z-index: 6; }
 .deck.sk { pointer-events: none; } .deck.sk .info { min-height: 118px; } .deck.sk .pic { background: #1B1C1D; }
 .ts-stage.opening { visibility: hidden; } .ts-stage.opening .ts-slide:not(.near) :is(.ts-bg-img, .ts-bg-zoom) { background-image: none !important; }
 .play-open { position: fixed; inset: 0; z-index: 5; display: grid; place-content: center; justify-items: center; gap: 14px; background: #000; color: #C9C9C6; font-size: 15px; pointer-events: none; animation: opTxt .3s .5s ease both; } @keyframes opTxt { from { color: transparent; } } .play-open.ready > i { visibility: hidden; } .play-open.ready { color: transparent; animation: none; opacity: .99; transition: opacity .28s ease; } .play-open.out { opacity: 0; }
