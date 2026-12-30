@@ -202,10 +202,10 @@ def star5():
     o = []
     for i, (im, t, no, c, alt) in enumerate(ST):
         x = 96 + i * 349; s_ = i or None
-        o += [S(x, 226, 333, 668, 'rgba(13,20,39,.94)', radius=12, stroke=OR, sw=2, step=s_, anim='rise', rd=0), I(x + 2, 228, 329, 400, 'command-s5-%s-a.webp' % im, mask='round', radius=11, step=s_, delay=.1, anim='zoom', alt=alt),
+        o += [S(x, 226, 333, 668, 'rgba(13,20,39,.94)', radius=12, stroke=OR, sw=2, step=s_, anim='rise', rd=0), I(x + 2, 228, 329, 400, 'command-s5-%s-b.webp' % im, mask='round', radius=11, step=s_, delay=.1, anim='zoom', alt=alt),
               T(x + 20, 644, 300, 44, '<b style="color:%s">★</b> 지표 %s' % (OR, no), 30, ORL, 700, step=s_, delay=.2), T(x + 20, 690, 308, 108, t, 38, INK, 800, step=s_, delay=.25, lh=1.35, ls=-.04), S(x + 20, 812, 293, 2, 'rgba(255,255,255,.25)', step=s_, delay=.3, rd=0), T(x + 20, 826, 306, 48, c, 29, SUB, 600, step=s_, delay=.3, lh=1.4, ls=-.045)]
     return o
-slide('star5', back('command-who-b.webp', .86) + head(P2_, '별표 다섯은 하나도 놓칠 수 없다', '주요행동지표 · 각 10점') + star5() + band('다섯 가운데 하나라도 과반수 최저점이면 %s' % B('불합격'), 5) + src(MAN + ' · ' + HB + ' · 그림: 교육용 가상 장면'),
+slide('star5', back('command-who-b.webp', .91) + head(P2_, '별표 다섯은 하나도 놓칠 수 없다', '주요행동지표 · 각 10점') + star5() + band('다섯 가운데 하나라도 과반수 최저점이면 %s' % B('불합격'), 5) + src(MAN + ' · ' + HB + ' · 그림: 교육용 가상 장면'),
   N('2분', 5, '''클릭할 때마다 하나씩 나온다. 이름만 읽고 넘어가고, 자세한 것은 3부 장면에서 다룬다.
 하나, 최초 상황평가 및 보고. (클릭) 둘, 전술 우선순위 관리 및 대응. (클릭) 셋, 소방력 배치 및 급수체계 운영. (클릭) 넷, 대응조직 구축 및 진행상황 관리. (클릭) 다섯, 인명구조 적절성 및 대원 안전관리.
 띠를 함께 읽는다.''', '', MAN + ' — 합격기준 · 평가세부지표'), '2분', P2_)

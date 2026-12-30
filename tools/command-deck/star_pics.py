@@ -6,9 +6,9 @@ CUT = dict(report=(.20, .16, .74), rescue=(.06, .06, .90), water=(.0, .0, 1), or
 SIX = dict(go=(0, 0), attack=(.5, .6), escape=(.5, .3), defense=(.5, .3), radio=(.3, .2), finish=(.4, .5))      # 14쪽 여섯 국면: 273:212 로 자를 때 남는 쪽을 어디에서 뺄지(왼쪽 · 위 비율)
 if __name__ == '__main__':
     for k, (x, y, w) in CUT.items():
-        a = Image.open('%s/%s/out.png' % (sys.argv[1], k)).convert('RGB'); W, H = a.size; cw = w * W; ch = cw * 404 / 333
+        a = Image.open('%s/r_%s/out.png' % (sys.argv[1], k)).convert('RGB'); W, H = a.size; cw = w * W; ch = cw * 404 / 333
         if y * H + ch > H: ch = H - y * H; cw = ch * 333 / 404
-        l = x * W + (w * W - cw) / 2; a.crop((round(l), round(y * H), round(l + cw), round(y * H + ch))).resize((832, 1010), 1).save('%s/command-s5-%s-a.webp' % (sys.argv[2], k), quality=84, method=5)
+        l = x * W + (w * W - cw) / 2; a.crop((round(l), round(y * H), round(l + cw), round(y * H + ch))).resize((832, 1010), 1).save('%s/command-s5-%s-b.webp' % (sys.argv[2], k), quality=84, method=5)
     # 14쪽: 빛을 국면마다 다르게 다시 칠한 판(r_<이름>, 2026-12-30 「색상이 편향되지 않았어?」). DUSK = 한낮처럼 밝은 두 장을 해 질 녘으로(빨강 · 초록 · 파랑 곱)
     DUSK = dict(escape=(.80, .82, .90), radio=(.76, .80, .90))
     for k, (px, py) in SIX.items():
