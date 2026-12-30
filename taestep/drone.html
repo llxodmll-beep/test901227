@@ -543,7 +543,7 @@ html body a.nav-ghost{display:flex;padding:7px 10px 7px 24px;font-size:16px;colo
 @media (min-width:861px) and (pointer:coarse){html body nav.side a,html body nav.side .add{min-height:44px}}
 </style>
 <script src="ts/store.js"></script>
-<script src="ts/access.js"></script>
+<script src="ts/access.js"></script><script src="ts/ask.js"></script>
 <script src="ts/menu.js" data-cur="drone"></script><script src="ts/drone-album.js"></script><link rel="stylesheet" href="ts/people-viz.css"><link rel="stylesheet" href="ts/dialogs.css"><script src="ts/people-viz.js"></script><script src="ts/holo.js" defer></script>
 </head>
 <body>
@@ -777,7 +777,7 @@ async function refresh(){ // 보는 사람은 1분마다 새 내용을 받는다
 }
 async function boot(){
   await TSAccess.ready;EDIT=TSAccess.isAdmin;
-  TSAccess.modeSwitch($('#modeSw'),{say:t=>setSave(t),toGuest:()=>{if(dirty.size&&!confirm('저장하지 않은 변경이 있습니다. 게스트로 바꾸면 이 기기에 남겨 두고 보기 전용이 됩니다.\n바꿀까요?'))return;TSAccess.lock();location.reload()}});
+  TSAccess.modeSwitch($('#modeSw'),{say:t=>setSave(t),toGuest:async()=>{if(dirty.size&&!await TSAsk.ok('게스트로 바꿀까요?\n저장하지 않은 변경은 이 기기에 남겨 두고, 화면은 보기 전용이 됩니다.',{ok:'바꾸기'}))return;TSAccess.lock();location.reload()}});
   /* 게스트에게는 DRONE MASTER 를 보여 주지 않는다(2026-12 사용자 결정: "아직은"). 내용을 받지도 않고 안내만 한다 — 관리자로 들어가면 열린다 */
   if(TSAccess.isGuest){const nv=$('#nav');if(nv)nv.hidden=true;document.querySelectorAll('header.top .tools > :not(#modeSw)').forEach(x=>x.hidden=true);
     $('#main').style.gridColumn='1/-1';$('#main').innerHTML='<section class="card empty-state ts-notice"><h3>관리자만 볼 수 있습니다</h3><p class="muted">DRONE MASTER 는 아직 준비 중이라 관리자에게만 열려 있습니다.</p><div class="row"><button class="btn primary" id="dmIn">관리자로 들어가기</button><a class="btn" href="./">TAESTEP 메인으로</a></div></section>';
@@ -1640,7 +1640,7 @@ document.addEventListener('click',async e=>{
     case 'toalerts':{const c=document.getElementById('alertsCard');if(c)TSCards.show(c).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}break;
     case 'toalbum':DAlbum.pick(d.id);location.hash='album';break;
     case 'media-add':addMedia(d.id,b);break;
-    case 'copylink':{const t=d.link;try{await navigator.clipboard.writeText(t);b.textContent='복사됨'}catch{prompt('공유 링크를 복사하세요',t)}setTimeout(()=>b.textContent='공유 링크 복사',2000);break}
+    case 'copylink':{const t=d.link;try{await navigator.clipboard.writeText(t);b.textContent='복사됨'}catch{TSAsk.text('자동으로 복사하지 못했습니다\n아래 링크를 길게 누르거나 Ctrl+C 로 복사하세요.',{val:t,ok:'닫기',no:'취소'});break}setTimeout(()=>b.textContent='공유 링크 복사',2000);break}
     case 'add':{const R=resolveList(d.path);const extra=d.path.includes(':checklist')?{phase:'교육 전'}:{};R.list.push(newRow(R.cols,extra));R.save();render();
       const rows=document.querySelectorAll(`table[data-path="${d.path}"] tbody tr`);const last=rows[rows.length-1];last&&last.querySelector('input,textarea,select')?.focus();break}
     case 'del':{if(!armed(b))return;const R=resolveList(d.path);R.list.splice(+d.i,1);R.save();if($('#dlg').open)$('#dlg').close();else render();break}

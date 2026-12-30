@@ -379,7 +379,7 @@
     if (document.hidden) op.remove(); else requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(off, 60))); } }
 
   /* 도구 · 목록 · 노트 */
-  const full = () => { const d = document, el = d.documentElement; try { if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else if (el.requestFullscreen) el.requestFullscreen().catch(() => { }); else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen(); else alert('이 기기의 브라우저는 전체 화면을 지원하지 않습니다.\n아이폰은 공유 → "홈 화면에 추가"로 앱처럼 열면 주소창 없이 볼 수 있습니다.'); } catch (e) { } };
+  const full = () => { const d = document, el = d.documentElement; try { if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else if (el.requestFullscreen) el.requestFullscreen().catch(() => { }); else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen(); else toast('이 브라우저는 전체 화면이 안 됩니다. 아이폰은 공유 → 「홈 화면에 추가」로 열면 주소창 없이 볼 수 있습니다.', 7000); } catch (e) { } };
   /* 구역이 둘 이상이면 구역 제목을 눌러 접는다. 40장이 넘는 교안은 지금 구역만 펼친 채 연다(이 화면을 연 동안만 기억) */
   let ovSec = [], ovOpen = []; const ovAt = i => ovSec.reduce((a, x, k) => x <= i ? k : a, -1);
   const ovFold = () => { const o = $('overview'); if (!ovSec.length) return; o.querySelectorAll('.ov-item').forEach((b, i) => { const k = ovAt(i); b.hidden = k >= 0 && !ovOpen[k]; }); o.querySelectorAll('.ov-sec.fd').forEach(h => h.setAttribute('aria-expanded', !!ovOpen[+h.dataset.s])); $('ovAll').textContent = ovOpen.some(x => !x) ? '모두 펼치기' : '모두 접기'; };
@@ -418,7 +418,7 @@
   const notes = () => { $('notes').hidden = !$('notes').hidden; push(); };
   const presenter = () => window.open(`play.html?deck=${encodeURIComponent(id)}&view=presenter`, 'taestep-presenter', 'width=1100,height=720');
   /* 모드 스위치: 발표 화면에서는 그 자리에서 바뀐다(잠긴 폴더의 교안이면 게스트로 바꿀 때 다시 연다) */
-  let toastT = 0; const toast = t => { let o = document.getElementById('toast'); if (!o) { o = document.createElement('div'); o.id = 'toast'; o.className = 'toast'; document.body.appendChild(o); } o.textContent = t; o.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { o.hidden = true; }, 2600); };
+  let toastT = 0; const toast = (t, ms) => { let o = document.getElementById('toast'); if (!o) { o = document.createElement('div'); o.id = 'toast'; o.className = 'toast'; document.body.appendChild(o); } o.textContent = t; o.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { o.hidden = true; }, ms || 2600); };
   /* 발표하다가 보고 있던 장을 바로 편집(2026-12-27 사용자 요청). 관리자에게만 — 갈림길 결과 장은 그 장 그대로 연다 */
   const canEdit = () => !ALONE && !EMBED && !!$('btEdit') && typeof TSAccess !== 'undefined' && !TSAccess.isGuest, edit = () => { if (canEdit()) location.href = `studio.html?deck=${encodeURIComponent(id)}#${cur + 1}`; };
   const editOn = () => { if ($('btEdit')) $('btEdit').hidden = !canEdit(); }; if ($('btEdit')) $('btEdit').onclick = edit;

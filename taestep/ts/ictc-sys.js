@@ -162,7 +162,7 @@ const ICTCSys=(()=>{
       case 'ck':tick(v);break;
       case 'ckedit':ckEdit=!ckEdit;render();break;
       case 'ckdel':{const c=chkW();for(const g of c.g)g.items=g.items.filter(i=>i.id!==v);delete c.done[v];touch();render()}break;
-      case 'cknew':if(confirm('확인 표시를 모두 지우고 처음부터 할까요?')){const c=chkW();c.done={};c.at='';touch();render()}break;
+      case 'cknew':if(await TSAsk.ok('확인 표시를 모두 지우고 처음부터 할까요?',{ok:'처음부터',danger:true})){const c=chkW();c.done={};c.at='';touch();render()}break;
       case 'cklog':{const c=chk(),L=c.g.flatMap(g=>[...(g.booth||[]).map(b=>['b'+b,b+'번 부스']),...g.items.map(i=>[i.id,i.t])]),no=L.filter(([i])=>!c.done[i]);x.log=x.log||[];x.log.push({d:today(),st:no.length?ST[0]:ST[2],w:'평가 전 점검',t:`${L.length}개 중 ${L.length-no.length}개 확인`+(no.length?'\n남은 것: '+no.map(a=>a[1]).join(', '):'')});touch();sub='log';edit=-1;render();top0();toast('기록에 넣었습니다. [저장]을 눌러야 다른 기기에서도 보입니다')}break;
       case 'rack':sub='rack';rack=v;unit=t.dataset.u?+t.dataset.u:-1;render();top0();break;
       case 'unit':rack=rack||x.racks[0].id;unit=+v;render();show('syUnit',1);break;
@@ -173,8 +173,8 @@ const ICTCSys=(()=>{
       case 'tolog':x.draft={t:x.fix[+v].t};sub='log';edit=-1;render();delete x.draft;show('syForm',1);top0();$('#syF [name=w]').focus();break;
       case 'ledit':edit=+v;render();show('syForm',1);$('#syF').scrollIntoView({block:'center'});break;
       case 'noedit':edit=-1;render();break;
-      case 'ldel':if(confirm('이 기록을 지울까요?\n[저장]을 눌러야 저장된 내용에서도 지워집니다.')){x.log.splice(+v,1);edit=-1;touch();render()}break;
-      case 'del':if(confirm('훈련 시스템 안내와 유지보수 기록을 모두 뺄까요?\n[저장]을 눌러야 저장된 내용에서도 빠집니다. 이미 올린 원본 파일은 암호화된 채 저장소에 남습니다.')){S.sys=null;touch();render()}break;
+      case 'ldel':if(await TSAsk.ok('이 기록을 지울까요?\n[저장]을 눌러야 저장된 내용에서도 지워집니다.',{ok:'지우기',danger:true})){x.log.splice(+v,1);edit=-1;touch();render()}break;
+      case 'del':if(await TSAsk.ok('훈련 시스템 안내와 유지보수 기록을 모두 뺄까요?\n[저장]을 눌러야 저장된 내용에서도 빠집니다. 이미 올린 원본 파일은 암호화된 채 저장소에 남습니다.',{ok:'모두 빼기',danger:true})){S.sys=null;touch();render()}break;
       case 'down':{const f=x.files.find(f=>f.id===v);t.disabled=true;try{const u=await bytes(f),l=document.createElement('a');l.href=URL.createObjectURL(new Blob([u],{type:'application/pdf'}));l.download=f.name;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),3e4)}catch(e){toast(e.message)}t.disabled=false}break;
       case 'vx':$('#syV').close();break;case 'vp':turn(-1);break;case 'vn':turn(1);break;case 'vz':zoom(1.6);break;case 'vm':zoom(1/1.6);break;case 'v0':V.z=1;paint();break;
     }}
