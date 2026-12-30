@@ -2693,6 +2693,14 @@ for _s in deck['slides']:      # 새 장 셋은 만든 순서 = 읽는 순서(�
     if _s['id'] in ('goals', 'practice', 'quiz'):
         for _i, _e in enumerate(_s['els']): _e['rk'] = _i + 1
 import fine as FINE; FINE.polish(deck['slides'])      # 마감 다듬기는 fine.py 한 곳에서(2026-12-29)
+# 12쪽 왼쪽 판은 passcard.py 한 곳에서(2026-12-30 사용자 요청 — 지휘대장 10쪽과 같은 모양). 의료소 · 구급차는 「평가 뒤」 판이 나올 때 물러난다
+import passcard
+for _s in deck['slides']:
+    if _s['id'] == 'pass':
+        for _e in _s['els']:
+            if 'tent4' in str(_e.get('src')) or 'amb4' in str(_e.get('src')): _e['exit'] = 4
+        _i = next(i for i, e in enumerate(_s['els']) if e['y'] >= 200 and e.get('step')); _src = [e for e in _s['els'] if '출처' in str(e.get('html'))]
+        _s['els'] = _s['els'][:_i] + passcard.build(4, '70점 이상이어도 <span style="color:#FFA45C">주요행동지표 하나</span>로 불합격') + _src
 import notes as NOTES; NOTES.apply(deck['slides'])      # 노트 · 시간은 notes.py 한 곳에서(2026-12-28)
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 tot = 0

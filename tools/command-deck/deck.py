@@ -21,7 +21,7 @@ def still(c, a='e'): return 'command-v-%s-%s-%s.webp' % (c, a, VER.get(c, 'a'))
 def vid(x, y, w, h, c, px=50, **k): return I(x, y, w, h, still(c, 'p'), vsrc='media/command-v-%s-%s.mp4' % (c, VER.get(c, 'a')), loop=False, px=px, **k)
 def slide(sid, els, notes, time='', section='', tr='fade', **k):
     section = CUR[0] or section
-    if sid in ('pass', 'ex-size', 'practice', 'flow'):      # 휴대폰 세로 읽기: 쓴 차례대로
+    if sid in ('ex-size', 'practice', 'flow'):      # 휴대폰 세로 읽기: 쓴 차례대로
         for n, e in enumerate(e for e in els if e and e.get('html')): e['rk'] = round(n * .01, 2)
     SL.append(dict(dict(id=sid, layout='free', bare=True, bg=dict(fill=BG, off=True), section=section, tr=tr, time=time, els=[e for e in els if e], notes=notes.strip()), **k))
 def back(src, dim=.80, **k):      # 전면 그림 + 어두운 면
