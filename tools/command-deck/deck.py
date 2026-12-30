@@ -5,7 +5,7 @@ import json, sys, os, copy, re
 H_ = os.path.dirname(os.path.abspath(__file__))
 BG, INK, SUB, MUTE, OR, ORL, RED, TEAL, BLUE, PAN = '#0B1121', '#FFFFFF', '#D3DCEC', '#AEBAD0', '#F0863A', '#FFB98A', '#E5484D', '#2EC4BE', '#5EA0FF', '#131C33'
 FD = {s.get('id'): s for s in json.load(open(sys.argv[1]))['slides']}
-VER = {'wan': 'c', 's-check': 'b', 'hand': 'b', 's-meet': 'b', 's-entry': 'b'}      # 컷 이름 → 판(기본 a)
+VER = {'rit': 'b', 'atk': 'b', 'crit': 'b', 'col': 'b', 's-rit': 'b', 's-ladder': 'b', 's-line': 'b', 's-window': 'b', 's-inteam': 'b', 's-cmd': 'b', 's-tank': 'b', 's-roof': 'b', 's-order': 'b', 's-leave': 'b', 's-fall': 'b', 's-out': 'b', 'wan': 'c', 's-check': 'b', 'hand': 'b', 's-meet': 'b', 's-entry': 'b'}      # 컷 이름 → 판(기본 a)
 n_ = [0]; SL = []; CUR = ['']
 def _id(p): n_[0] += 1; return '%s%04d' % (p, n_[0])
 def nl(s, fs, w):      # 이 글이 몇 줄이 되는가
