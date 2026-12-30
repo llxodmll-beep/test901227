@@ -24,6 +24,9 @@ namespace TaeTools
         Point mainLoc;                           // 로고 단추의 화면 위치(왼쪽 위)
         bool expanded;                           // 펼친 상태(목표)
         float t;                                 // 펼침 정도 0~1(그리는 중)
+        int ringStart = -1;                      // 빛 고리를 시작한 시각(TickCount) — -1 = 없음(3.20 · 펼칠 때 한 번만)
+        const int RingMs = 460;                  // 빛 고리가 퍼지며 사라지는 시간
+        static readonly int RingFreeze = ParseFreeze();   // 시험용: 이 시각(ms)에서 고리를 멈춰 화면을 찍음(TAETOOLS_RING_FREEZE)
         int hover = -1;                          // 0 = 로고, 1 = 파일 찾기, 2 = 업무 달력, 3 = 파일 주고받기, 4 = 법령 찾기
         bool pressed, dragging, ignoreUp;
         int downHit = -1, downTick, lastToggleTick = -100000, lastClickToggleTick = -100000;
@@ -90,7 +93,7 @@ namespace TaeTools
                 // 매번 읽어서 「지난번 뒤에 눌림」 표시를 비운다(단추 위에서 누른 것으로 나중에 접히지 않게).
                 bool btn = MouseDownSinceLast();
                 var c = Cursor.Position; bool inWin = win.Contains(c) && HitAt(new Point(c.X - win.X, c.Y - win.Y)) != -1;
-                if (inWin || pressed) { idleSince = Environment.TickCount; return; }
+                if (inWin || pressed || RingFreeze > 0) { idleSince = Environment.TickCount; return; }   // 시험 화면(고리 멈춤)에서는 저절로 접지 않음
                 if (btn || Environment.TickCount - idleSince > 6000) { Trace("outside " + (btn ? "click" : "idle") + " collapse"); outside.Stop(); SetExpanded(false); }
             };
             topTimer.Tick += (s, e) => Heal("timer");
@@ -149,6 +152,8 @@ namespace TaeTools
         {
             using (var s = Assembly.GetExecutingAssembly().GetManifestResourceStream(name)) return new Bitmap(s);
         }
+
+        static int ParseFreeze() { int v; return int.TryParse(Environment.GetEnvironmentVariable("TAETOOLS_RING_FREEZE"), out v) && v > 0 && v < RingMs ? v : -1; }
 
         static int SizeFor(string s) { return s == "small" ? 56 : s == "large" ? 88 : 68; }
         public static int Scale(int v) { using (var g = Graphics.FromHwnd(IntPtr.Zero)) return (int)Math.Round(v * g.DpiX / 96f); }
@@ -364,7 +369,9 @@ namespace TaeTools
                 outside.Start();
                 Activate();
                 TraceLayout();
+                ringStart = Environment.TickCount;
             }
+            else ringStart = -1;               // 접을 때는 고리 없음
             Trace(on ? "expand" : "collapse");
             anim.Start();
         }
@@ -379,11 +386,72 @@ namespace TaeTools
         void Step()
         {
             float target = expanded ? 1f : 0f;
-            float speed = 0.11f;
-            t += expanded ? speed : -speed * 1.3f;
-            if ((expanded && t >= 1) || (!expanded && t <= 0)) { t = target; anim.Stop(); Trace("anim done t=" + t + " win=" + WinRect()); }
-            if (!expanded && t <= 0) { win = new Rectangle(mainLoc, new Size(px, px)); itemR[0] = new Rectangle(0, 0, px, px); }
+            float speed = 0.085f;             // 3.20: 0.11 → 0.085 — 단추가 고리를 따라 나오도록 조금 천천히(누를 수 있게 되는 때 t ≥ 0.3 은 약 60ms 그대로 빠름)
+            bool was = t == target;
+            if (!was)
+            {
+                t += expanded ? speed : -speed * 1.6f;     // 접기는 지금처럼 빠르게
+                if ((expanded && t >= 1) || (!expanded && t <= 0)) { t = target; Trace("anim done t=" + t + " win=" + WinRect()); }
+            }
+            if (!expanded && t <= 0) { win = new Rectangle(mainLoc, new Size(px, px)); itemR[0] = new Rectangle(0, 0, px, px); ringStart = -1; }
+            if (t == target && RingP() < 0) { anim.Stop(); if (expanded) Trace("ring done"); }
+            else if (RingFreeze > 0 && expanded && ringStart != -1 && Environment.TickCount - ringStart >= RingFreeze) { anim.Stop(); Trace("ring frozen t=" + t); }   // 시험 화면용: 중간에서 멈춤
             Render();
+        }
+
+        /// <summary>빛 고리의 진행 0~1(없거나 끝났으면 -1)</summary>
+        float RingP()
+        {
+            if (ringStart == -1 || !expanded) return -1;
+            int e = Environment.TickCount - ringStart;
+            if (RingFreeze > 0 && e >= RingFreeze) return RingFreeze / (float)RingMs;
+            if (e < 0 || e >= RingMs) { ringStart = -1; return -1; }
+            return e / (float)RingMs;
+        }
+
+        /// <summary>펼칠 때 한 번: 로고 둘레에서 가는 하늘색 고리가 바깥으로 퍼지며 옅어진다.
+        /// 그리기만 한다(누르는 자리 · 창 크기는 그대로). 창 끝에 닿는 쪽은 잘리지 않고 부드럽게 사라지게 조각마다 옅게 한다.</summary>
+        void DrawRing(Graphics g)
+        {
+            float p = RingP();
+            if (p < 0) return;
+            try
+            {
+                var m = itemR[0];
+                float cx = m.X + m.Width / 2f, cy = m.Y + m.Height / 2f;
+                float r0 = m.Width * 0.40f;
+                float far = 0;
+                for (int i = 1; i <= N; i++)
+                {
+                    float dx = itemR[i].X + itemR[i].Width / 2f - cx, dy = itemR[i].Y + itemR[i].Height / 2f - cy;
+                    far = Math.Max(far, (float)Math.Sqrt(dx * dx + dy * dy));
+                }
+                float r1 = far + Sat * 0.62f;                     // 단추 바깥까지 지나가 사라짐
+                float rad = r0 + (r1 - r0) * Ease(p);
+                float fade = (float)Math.Pow(1 - p, 1.4);
+                float w = Math.Max(1.2f, px * 0.028f * (1 - 0.5f * p));
+                float margin = w + Scale(2), soft = Scale(14);
+                const int SEG = 90;
+                float stepDeg = 360f / SEG;
+                using (var pen = new Pen(Color.Transparent, w))
+                    for (int k = 0; k < SEG; k++)
+                    {
+                        double a = (k + 0.5) * stepDeg * Math.PI / 180;
+                        double ca = Math.Cos(a), sa = Math.Sin(a);
+                        // 이 방향으로 창 끝까지의 거리
+                        double edge = double.MaxValue;
+                        if (ca > 1e-6) edge = Math.Min(edge, (win.Width - cx) / ca); else if (ca < -1e-6) edge = Math.Min(edge, -cx / ca);
+                        if (sa > 1e-6) edge = Math.Min(edge, (win.Height - cy) / sa); else if (sa < -1e-6) edge = Math.Min(edge, -cy / sa);
+                        double room = edge - rad - margin;
+                        if (room <= 0) continue;
+                        float f = (float)Math.Min(1, room / soft);
+                        int alpha = (int)(210 * fade * f);
+                        if (alpha < 3) continue;
+                        pen.Color = Color.FromArgb(alpha, Theme.Cyan);
+                        g.DrawArc(pen, cx - rad, cy - rad, rad * 2, rad * 2, k * stepDeg - 0.35f, stepDeg + 0.7f);
+                    }
+            }
+            catch (Exception ex) { ringStart = -1; try { Program.LogError(ex, false); } catch { } }
         }
 
         // ── 그리기 ───────────────────────────────────────
@@ -409,6 +477,7 @@ namespace TaeTools
                         if (t > 0) g.FillRectangle(pad, 0, 0, win.Width, win.Height);
                         else g.FillEllipse(pad, itemR[0].X - 1, itemR[0].Y - 1, itemR[0].Width + 2, itemR[0].Height + 2);
                     }
+                    if (t > 0) DrawRing(g);
                     if (t > 0) DrawItems(g);
                     DrawMain(g, itemR[0]);
                 }
@@ -424,7 +493,7 @@ namespace TaeTools
             for (int i = N; i >= 1; i--)
             {
                 // 하나씩 차례로(주르륵)
-                float local = Ease((t - (i - 1) * 0.09f) / 0.64f);
+                float local = Ease((t - (i - 1) * 0.12f) / 0.64f);   // 3.20: 0.09 → 0.12 — 고리를 따라 하나씩 조금 늦게
                 if (local <= 0) continue;
                 var r = itemR[i];
                 var c = new PointF(r.X + r.Width / 2f, r.Y + r.Height / 2f);

@@ -86,6 +86,15 @@ jobs:
             Get-Process TaeTools, msedge, chrome -ErrorAction SilentlyContinue | Stop-Process -Force
             Start-Sleep 2
           }
+          # 3.20 빛 고리: 펼치는 중간(0.12 · 0.25초)에서 멈춰 찍기
+          foreach ($ms in 120, 250) {
+            $env:TAETOOLS_RING_FREEZE = "$ms"
+            Start-Process $exe -ArgumentList @('--demo', '--expand')
+            Start-Sleep 10; Shot "2f-ring-$ms"
+            Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process -Force
+            Start-Sleep 2
+          }
+          $env:TAETOOLS_RING_FREEZE = $null
           # 자주 연 파일 별 표시(세 번째 결과를 연 것으로 친 뒤)
           $env:TAETOOLS_DEMO_USED = '1'
           Start-Process $exe -ArgumentList @('--demo', '--search', 'ㄷㄹ')
