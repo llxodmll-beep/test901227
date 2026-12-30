@@ -27,13 +27,29 @@ E=dict(win=[[(1398,366),(1498,337),(1498,403),(1398,434)],[(1516,332),(1609,310)
 F=dict(win=[[(1383,297),(1534,297),(1534,365),(1383,365)],[(1565,295),(1721,295),(1721,364),(1565,364)]],smoke=dict(p=[(1470,120),(1350,60),(1270,-20),(1640,-20),(1580,50),(1550,120)],src=(1510,114),v=(-20,-70)),
  jet=[((1014,524),(1130,415),42,'in'),((1570,490),(1475,352),30,'win')],vp=None,bc=dict(fix=[(222,452),(275,456)])))
 VEH=dict(A=['van','pump','res','bus'],B=['bus','res','pump','van'],C=['bus','res','pump','van'],D=['bus','res','pump','van'])
+import re as _re
+_t=open('plate.py').read(); _g={}; exec(_t[_t.index('cfg=dict('):_t.index('def poly(')],_g); CFG=_g['cfg']; NP=8
+def wheels(img,a,ws,x0,y0):   # 바퀴 살을 돌린 조각을 미리 만든다(빠를 때 · 느릴 때)
+    out=[]; I=img.astype(f32)
+    for x,y,ra,rb in ws:
+        if rb<ra*1.25: continue
+        ra2,rb2=ra*.74,rb*.74; X0,X1,Y0,Y1=int(x-ra),int(x+ra)+1,int(y-rb),int(y+rb)+1; X,Y=XX[Y0:Y1,X0:X1],YY[Y0:Y1,X0:X1]; u,v=(X-x)/ra,(Y-y)/rb; rr=np.hypot(u,v)
+        m=np.clip((.76-rr)/.10,0,1)[...,None]; al=a[Y0:Y1,X0:X1].astype(f32)[...,None]; o=I[Y0:Y1,X0:X1]; F=[]
+        for fast in(0,1):
+            for i in range(NP):
+                acc=0; n=9 if fast else 2
+                for j in range(n):
+                    th=2*np.pi*(i/NP/5)+(j/n)*(.95 if fast else .10); c,s_=np.cos(th),np.sin(th); uu,vv=u*c-v*s_,u*s_+v*c; acc=acc+cv2.remap(I,(x+uu*ra).astype(f32),(y+vv*rb).astype(f32),1)
+                F.append((o*(1-m)+acc/n*m)*al)
+        out.append((X0-x0,Y0-y0,F))
+    return out
 class Shot:
     def __init__(s,k):
         s.k=k; s.fx=FX[k]; s.img=cv2.imread(f'{"p_" if k in VEH else ""}{k}.png').astype(f32); s.sp={}
         for n in VEH.get(k,[]):
             z=np.load(f's_{k}_{n}.npz'); a=z['a'].astype(f32); d=z['d'].astype(f32); m=(a>.01)|(np.abs(d).max(2)>1)
             ys,xs=np.nonzero(m); y0,y1,x0,x1=ys.min(),ys.max()+1,xs.min(),xs.max()+1
-            s.sp[n]=dict(o=(x0,y0),a=a[y0:y1,x0:x1],c=z['c'][y0:y1,x0:x1].astype(f32)*a[y0:y1,x0:x1,None],d=d[y0:y1,x0:x1])
+            s.sp[n]=dict(w=wheels(z['c'],z['a'],CFG[k]['w'][n],x0,y0),o=(x0,y0),a=a[y0:y1,x0:x1],c=z['c'][y0:y1,x0:x1].astype(f32)*a[y0:y1,x0:x1,None],d=d[y0:y1,x0:x1])
         s.wm=[poly(np.array(q)*.95+np.mean(q,0)*.05,2.2) for q in s.fx['win']]; s.wg=sum(poly(q,38) for q in s.fx['win'])
         s.sm=poly(s.fx['smoke']['p'],14); x,y=s.fx['smoke']['src']; s.sm*=np.clip((y+4-YY)/10,0,1)
         # 연기 밝기만 고른다(하늘은 덜 흔들리게)
@@ -73,14 +89,20 @@ def glow(I,x,y,R,t,i,k=1.):
     on=max(0,np.sin(t*2*np.pi*2.1+i*np.pi))**.6; on=.12+.95*on; r=int(R*3.4); X0,X1,Y0,Y1=max(0,int(x-r)),min(W,int(x+r)),max(0,int(y-r)),min(H,int(y+r))
     if X1<=X0 or Y1<=Y0: return
     d=((XX[Y0:Y1,X0:X1]-x)**2+(YY[Y0:Y1,X0:X1]-y)**2)/(R*R); g=(np.exp(-d*3.2)*.95+.26*np.exp(-d*.55))*on*k; I[Y0:Y1,X0:X1]+=g[...,None]*np.array([48,52,235],f32)
-def place(I,sp,M):
+def place(I,sp,M,ph=0,sp_=1.):
     x0,y0=sp['o']; h,w=sp['a'].shape; m=M@np.array([[1,0,x0],[0,1,y0],[0,0,1]],np.float64); c=m@np.array([[0,w,0,w],[0,0,h,h],[1,1,1,1]],np.float64)
     X0,X1=int(max(0,np.floor(c[0].min()))),int(min(W,np.ceil(c[0].max())+1)); Y0,Y1=int(max(0,np.floor(c[1].min()))),int(min(H,np.ceil(c[1].max())+1))
     if X1-X0<2 or Y1-Y0<2: return
     m=m.copy(); m[0,2]-=X0; m[1,2]-=Y0; z=(X1-X0,Y1-Y0); g=lambda v:cv2.warpAffine(v,m[:2],z,flags=cv2.INTER_LINEAR)
-    R=I[Y0:Y1,X0:X1]; R+=g(sp['d']); np.clip(R,0,255,out=R); R*=1-g(sp['a'])[...,None]; R+=g(sp['c'])
+    R=I[Y0:Y1,X0:X1]; R+=g(sp['d']); np.clip(R,0,255,out=R); R*=1-g(sp['a'])[...,None]; C=sp['c']
+    if sp['w'] and sp_>.02:
+        C=C.copy(); f=(NP if sp_>.45 else 0)+int(ph)%NP
+        for wx,wy,F in sp['w']: q=F[f]; C[wy:wy+q.shape[0],wx:wx+q.shape[1]]=q
+    R+=g(C)
 def cam(I,Q,F,t):   # 앞으로 나아가는 드론: 가까운 곳일수록 크게 벌어진다
-    g=1-t*Q; return cv2.remap(I,(F[0]+(XX-F[0])*g).astype(f32),(F[1]+(YY-F[1])*g).astype(f32),cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
+    g=1-t*Q; X=F[0]+(XX-F[0])*g; Y=F[1]+(YY-F[1])*g
+    if F[0]>W: o=X>W-2; X2=2*(W-2)-X; q=(F[0]-X2)/(F[0]-X); X=np.where(o,X2,X); Y=np.where(o,F[1]+(Y-F[1])*q,Y)   # 오른쪽 밖은 소실점 쪽 선을 따라 되비춰 차선이 꺾이지 않게
+    return cv2.remap(I,X.astype(f32),Y.astype(f32),cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
 def zoom(I,z,cx,cy,rot=0,to=None):   # (cx,cy) 를 화면 to 로
     to=to or(cx,cy); M=cv2.getRotationMatrix2D((cx,cy),rot,z); M[0,2]+=to[0]-cx; M[1,2]+=to[1]-cy; return cv2.warpAffine(I,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
 def fit(z,cx,cy):   # 화면 밖이 드러나지 않게
@@ -94,51 +116,59 @@ def shot(k):
     return S[k]
 def bump(t,i): return np.sin(t*21+i*2)*.7+np.sin(t*33+i)*.4
 # 깊이(가까울수록 1)
-def qA():
-    base=np.clip((YY+120)/1200,.12,1)**1.5; cx=np.array([-1,0,1000,1200,1300,1330,1920]); cy=np.array([825,825,520,455,430,280,280]); yc=np.interp(XX[0],cx,cy)[None]
-    q=np.where(YY<yc,np.clip((yc+120)/1200,.12,1)**1.5*np.clip(.35+.65*(YY/yc)**.7,0,1),base); return cv2.GaussianBlur(q.astype(f32),(0,0),22)
-QA=None
-def shotA(t,d):
-    global QA
-    if QA is None: QA=qA()
-    s=shot('A'); I=s.anim(t); p=t/d; ct=.27*(p*.85+.15*ease(p)); F=(1640,215); path=np.array([(775,1000),(1207,772),(1487,620),(1704,490),(1790,425),(1815,370)],f32); L=np.r_[0,np.cumsum(np.linalg.norm(np.diff(path,axis=0),axis=1))]
-    # 바탕이 먼저 움직이고, 차는 카메라보다 조금 앞서 간다
-    I=cam(I,QA,F,ct); P=[]
-    for i,n in enumerate(VEH['A']):
-        c=np.array(CT['A'][n],f32); u=np.interp(c[0],path[:4,0],L[:4]); sc=np.exp(-.00060*u); du=(46+265*p)*sc**1.3-46*sc**1.3; e=np.exp(-.0006*du)
-        c2=np.array([np.interp(u+du,L,path[:,0]),np.interp(u+du,L,path[:,1])]); q=np.clip((c2[1]+120)/1200,.12,1)**1.5; g=1/(1-ct*q); pos=np.array(F)+(c2-np.array(F))*g; k=e*(1+(g-1)*.62)
-        P.append((n,k,pos+np.array([0,bump(t,i)*k*.8]),c))
-    draw(I,s,P,t); return view(I,1.035,970,535,.25*np.sin(t*.9))
-def draw(I,s,P,t):
+def depth(cx,cy,ry,k,off,p,far):   # 땅은 가까울수록 1, 세운 것은 닿은 땅과 같은 깊이, 지붕 너머는 멀리
+    base=np.clip((YY+off)/(1080+off),.05,1)**p; yc=np.interp(XX[0],cx,cy)[None]; yr=np.interp(XX[0],cx,ry)[None]
+    q=np.where(YY<yc,np.clip((yc+off)/(1080+off),.05,1)**p,base); q=np.where(YY<yr,far,q); return cv2.GaussianBlur(q.astype(f32),(0,0),9)
+DQ={}
+def sway(t,i,a=1.): return a*(np.sin(t*2.1+i*1.7)*.6+np.sin(t*3.7+i*2.9)*.4)
+def ride(t,i): return np.sin(t*9.6+i*2.1)*.55+np.sin(t*15.1+i*1.3)*.30+np.sin(t*4.3+i)*.5   # 차체 출렁임
+def flash(I,P,t,a):   # 경광등 빛이 둘레를 물들인다
     for i,(n,k,pos,c) in enumerate(P):
-        M=np.array([[k,0,pos[0]-k*c[0]],[0,k,pos[1]-k*c[1]],[0,0,1]],np.float64); place(I,s.sp[n],M)
+        f=max(0,np.sin(t*2*np.pi*2.1+i*.8))**2; R=330*k; x,y=pos[0]-20*k,pos[1]-150*k; X0,X1,Y0,Y1=[int(np.clip(v,0,l)) for v,l in((x-R*1.6,W),(x+R*1.6,W),(y-R,H),(y+R,H))]
+        if X1-X0>2 and Y1-Y0>2: d=((XX[Y0:Y1,X0:X1]-x)/R)**2+((YY[Y0:Y1,X0:X1]-y)/(R*.62))**2; I[Y0:Y1,X0:X1]+=(np.exp(-d*2.2)*f*a)[...,None]*np.array([10,12,52],f32)
+PA=np.array([(560,1098),(775,1000),(1207,772),(1487,620),(1704,490),(1785,430)],f32); LA=np.r_[0,np.cumsum(np.linalg.norm(np.diff(PA,axis=0),axis=1))]
+def shotA(t,d):
+    if 'A' not in DQ: DQ['A']=depth([-1,0,1000,1200,1300,1330,1420,1920],[832,825,522,458,430,270,285,345],[225,225,200,250,250,120,120,100],0,130,1.5,.035)
+    s=shot('A'); I=s.anim(t); p=t/d; ct=.50*(.80*p+.20*p*p); I=cam(I,DQ['A'],(2070,250),ct); P=[]
+    for i,n in enumerate(VEH['A']):
+        c=np.array(CT['A'][n],f32); u=np.interp(c[0],PA[:,0],LA); sc=np.exp(-.00060*(u-LA[1])); du=(-46+120*ease(p)+[0,34,52,60][i]*(p-.35)+sway(t*.8,i,9))*sc
+        k=np.exp(-.0006*du); pos=np.array([np.interp(u+du,LA,PA[:,0]),np.interp(u+du,LA,PA[:,1])]); pos=pos+np.array([.55,.84])*(sway(t,i,5)*k*sc)+np.array([0,ride(t,i)*1.5*sc]); P.append((n,k,pos,c))
+    flash(I,P,t,1.); draw(I,s,P,t,1.); 
+    for i,(n,k,pos,c) in enumerate(P): spray(I,t+i*.37,pos[0]-[10,40,70,120][i]*k,pos[1]+[2,6,8,10][i]*k,k*[.42,.6,.8,1.1][i],.8,-1)
+    return view(I,1.05+.03*p,965+14*np.sin(t*.7),548+6*np.sin(t*1.1),.8*np.sin(t*.95-.6))
+def draw(I,s,P,t,v=1.,dist=None):
+    for i,(n,k,pos,c) in enumerate(P):
+        M=np.array([[k,0,pos[0]-k*c[0]],[0,k,pos[1]-k*c[1]],[0,0,1]],np.float64); place(I,s.sp[n],M,(t*30*3+i*3 if dist is None else dist*40),v)
         for j,(x,y) in enumerate(s.fx['bc'][n]): R=26*k*np.exp(0)*np.clip((c[1]+100)/900,.45,1.2); glow(I,M[0,0]*x+M[0,2],M[1,1]*y+M[1,2],R,t+i*.13,j,.8)
 def lane(k,n,du,vp,b,p=1.2):   # 차로를 따라 du 만큼 앞으로(카메라 쪽 +)
     c=np.array(CT[k][n],f32); v=np.array(vp,f32)-c; v/=np.linalg.norm(v); f=np.array(CT[k]['van'],f32); u=np.linalg.norm(c-f); sc=np.exp(-b*u); x=du*sc**p; return np.exp(b*x),c-v*x,c
 def shotB(t,d):
-    s=shot('B'); I=s.anim(t); p=t/d; P=[]; vp={'van':(1450,520),'pump':(1450,520),'res':(1740,398),'bus':(2100,250)}
+    if 'B' not in DQ: DQ['B']=depth([-1,0,860,1400,1700,1920],[805,800,455,292,215,160],[60,60,40,60,50,60],0,160,1.35,.05)
+    s=shot('B'); I=s.anim(t); p=t/d; ct=.235*(1-p); I=cam(I,DQ['B'],(3662,-650),ct); P=[]; vp={'van':(1450,520),'pump':(1450,520),'res':(1740,398),'bus':(2100,250)}
     for i,n in enumerate(VEH['B']):
-        k,pos,c=lane('B',n,-50+330*p,vp[n],.0008); P.append((n,k,pos+np.array([0,bump(t,i)*k]),c))
-    draw(I,s,P,t); return view(I,1.10-.05*p,930+30*p,560-25*p,-.4+.6*p)
+        k,pos,c=lane('B',n,-120+330*(.75*p+.25*p*p)+sway(t*.8,i,12)+[-26,-14,10,0][i]*(p-.5),vp[n],.0008); pos=pos+np.array([.8,.5])*(sway(t,i+1,6)*k)+np.array([0,ride(t,i)*1.8*k*[.5,.6,.8,1.3][i]]); P.append((n,k,pos,c))
+    flash(I,P,t,1.); draw(I,s,P,t,1.)
+    for i,(n,k,pos,c) in enumerate(P): spray(I,t+i*.31,pos[0]+[80,80,110,215][i]*k,pos[1]-[34,38,50,105][i]*k,k*[.5,.55,.75,1.2][i],.8)
+    return view(I,1.10-.03*p,950+20*p+10*np.sin(t*.9),552+6*np.sin(t*1.3),-.9+1.3*p)
 def shotE(t,d):
     s=shot('E'); I=s.anim(t); p=ease(t/d); return view(I,1.03+.17*p,960+60*p,540+10*p,-.6+1.1*p)
-def spray(I,t,x,y,k,a):
+def spray(I,t,x,y,k,a,dr=1):
     if a<=.02: return
     for r in range(4):
-        q=(t*3.1+r/4)%1; R=k*(18+70*q); cx,cy=x+k*(30+150*q),y-k*(6+26*q); X0,X1,Y0,Y1=[int(np.clip(v,0,l)) for v,l in((cx-3*R,W),(cx+3*R,W),(cy-2*R,H),(cy+1.2*R,H))]
+        q=(t*3.1+r/4)%1; R=k*(18+70*q); cx,cy=x+dr*k*(30+150*q),y-k*(6+26*q); X0,X1,Y0,Y1=[int(np.clip(v,0,l)) for v,l in((cx-3*R,W),(cx+3*R,W),(cy-2*R,H),(cy+1.2*R,H))]
         if X1-X0>2 and Y1-Y0>2:
-            X,Y=XX[Y0:Y1,X0:X1],YY[Y0:Y1,X0:X1]; g=np.exp(-(((X-cx)/R)**2+((Y-cy)/(R*.45))**2))*a*.34*(1-q)*np.clip(1+.7*nz(N3,X*1.6-t*300,Y*1.6),0,2); g=np.clip(g,0,.7)[...,None]; I[Y0:Y1,X0:X1]=I[Y0:Y1,X0:X1]*(1-g)+np.array([225,212,205],f32)*g
+            X,Y=XX[Y0:Y1,X0:X1],YY[Y0:Y1,X0:X1]; g=np.exp(-(((X-cx)/R)**2+((Y-cy)/(R*.45))**2))*a*.34*(1-q)*np.clip(1+.7*nz(N3,X*1.6-dr*t*300,Y*1.6),0,2); g=np.clip(g,0,.7)[...,None]; I[Y0:Y1,X0:X1]=I[Y0:Y1,X0:X1]*(1-g)+np.array([225,212,205],f32)*g
 def shotC(t,d):
     s=shot('C'); I=s.anim(t); p=t/d; e=out(p/.86,2.3); dd=.52*(1-e); sp=(1-np.clip(p/.86,0,1))**1.3; V=np.array((1987,377),f32); P=[]
     for i,n in enumerate(VEH['C']):
         c=np.array(CT['C'][n],f32); Z=1000/np.linalg.norm(c-V); r=Z/(Z+dd); P.append((n,r,V+(c-V)*r+np.array([0,bump(t,i)*r*min(1,sp*2+.12)]),c))
-    draw(I,s,P,t); k=P[-1][1]; x,y=P[-1][2]; spray(I,t,x+14*k,y,k,min(1,sp*1.6)); spray(I,t+.4,x+175*k,y-60*k,k*.7,min(1,sp*1.4))
+    flash(I,P,t,.8); draw(I,s,P,t,float(min(1,sp*1.5)),dd*-1); k=P[-1][1]; x,y=P[-1][2]; spray(I,t,x+14*k,y,k,min(1,sp*1.6)); spray(I,t+.4,x+175*k,y-60*k,k*.7,min(1,sp*1.4))
     sh=6*np.exp(-((p-.80)/.05)**2)*np.sin(t*60); return view(I,1.05+.06*ease(p),1010-40*p,560+sh,.3-.3*p)
 def baseD(t,te): # te: 도착 뒤 정지
     s=shot('D'); I=s.anim(t+20); p=out(te,2.2); P=[]
     for i,n in enumerate(VEH['D']):
         k,pos,c=lane('D',n,-560*(1-p),(1748+300,586-122),.0005,.8); P.append((n,k,pos+np.array([0,bump(t,i)*k*.8*(1-p)]),c))
-    draw(I,s,P,t); return I
+    flash(I,P,t,.7); draw(I,s,P,t,float((1-np.clip(te,0,1))**1.2),p*3); return I
 DOOR_D,DOOR_F=(1072,425),(1062,445)
 def shotD(t,d):
     p=ease(t/d); return view(baseD(t,t/(d*.8)),1.16-.13*p,1010-40*p,570-25*p,.8*(1-p))
@@ -178,7 +208,7 @@ def scene(n,t):
     if n=='H': return door(t+10.7,0.)
 VIG=(1-.30*np.clip((((XX-960)/1150)**2+((YY-540)/690)**2)-.35,0,1))[...,None].astype(f32)
 def frame(i):
-    t=i/FPS; n=[k for k in T0 if T0[k][0]<=t+1e-6][-1]; t0,d=T0[n]; u=t-t0; R=scene(n,u); x=.2
+    t=i/FPS; n=[k for k in T0 if T0[k][0]<=t+1e-6][-1]; t0,d=T0[n]; u=t-t0; x=.2; R=scene(n,u) if n not in 'AB' else sum(scene(n,min(d-1e-3,u+o/FPS)) for o in(0,.18,.36))/3
     names=list(T0); j=names.index(n)
     if n in('B','E','C','D') and u<x:   # 짧은 겹침
         w=ease((u+.5/FPS)/x); p=names[j-1]; R=R*w+scene(p,T0[p][1]-1/FPS)*(1-w)

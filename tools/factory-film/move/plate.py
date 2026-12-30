@@ -56,7 +56,8 @@ def main(k):
     keep=cv2.dilate(keep.astype(np.uint8),np.ones((5,5)))>0; keep&=~allb
     Z={n:poly(p) for n,p in c['z'].items()}; todo=((np.max(list(Z.values()),0)>0)|allb)&~keep
     if k=='C': todo|=poly([(1070,226),(1090,226),(1125,335),(1105,340)])>0
-    if k=='C': todo[400:560,890:900]|=False
+    KP=poly([(880,300),(1000,300),(988,400),(958,424),(930,482),(916,512),(880,512)])>0
+    if k=='C': todo&=~KP
     ok=~cv2.dilate((todo|keep).astype(np.uint8),np.ones((9,9))).astype(bool)
     soft=cv2.bilateralFilter(img,0,30,4); f=march(soft,ok,c['vp'],todo)
     if k=='C':   # 도로 위쪽(하늘 · 산 · 창고 벽)은 가로로 잇는다
@@ -82,12 +83,24 @@ def main(k):
     if k=='C':
         q=cv2.GaussianBlur(road,(0,0),14,sigmaY=1.2); w=np.zeros((1080,1920,1),np.float32); w[335:425,1089:]=1; w[425:512,935:1089]=1; road=road*(1-w)+q*w
     p=np.where(todo[...,None],road,img)
+    if k=='C':   # 도로 이음매를 넓게 푼다
+        wd=cv2.GaussianBlur(cv2.dilate(todo.astype(np.uint8),np.ones((1,121),np.uint8)).astype(np.float32),(0,0),38,sigmaY=6); wd*=np.clip((np.arange(1080)-545)/70,0,1)[:,None]*~keep*(poly(c['rd'])>0); wd=wd[...,None]; p=np.where(todo[...,None],road,img*(1-wd)+road*wd)
     yy=np.zeros((1080,1920),np.uint8); cv2.polylines(yy,[np.array(c['yl'],np.int32)],False,255,dict(A=10,B=14,C=26,D=11)[k],cv2.LINE_AA)
     if k=='A': 
         ym=(cv2.GaussianBlur(yy,(0,0),1)/255.*todo)[...,None]; yc=np.median(img[near(c['yl'],8)&(hsv[...,0]>16)&(hsv[...,0]<32)&(hsv[...,1]>150)&(hsv[...,2]>150)&~allb],0); p=p*(1-ym)+yc*.9*ym
     sm=cv2.GaussianBlur(p,(0,0),1); e=cv2.GaussianBlur(cv2.morphologyEx(todo.astype(np.uint8),cv2.MORPH_GRADIENT,np.ones((5,5))).astype(np.float32),(0,0),2)[...,None]; p=p*(1-e)+sm*e
+    if k=='C':   # 가려졌던 창고 오른쪽 끝: 문 옆 벽 · 화단을 옮겨 심는다
+        src=img[300:520,742:880].copy(); st=cv2.resize(img[356:436,766:802],(36,142)); src[:142]=np.concatenate([st,st[:,::-1]]*2,1)[:,:138]; st=img[442:520,846:864]; src[142:220,112:]=np.concatenate([st[:,::-1],st],1)[:,:26]
+        dst=p[293:513,948:1086]; t=todo[293:513,948:1086].astype(np.float32); w=cv2.GaussianBlur(t,(0,0),1.5)[...,None]; g=np.linspace(.92,.78,138)[None,:,None]; dst[:]=dst*(1-w)+src*g*w
+        p[384:482,994:1005]=cv2.GaussianBlur(np.repeat(img[376:377,994:1005],98,0),(3,3),0)*.95   # 가로등 기둥
+        yy2=np.arange(1080)[:,None]; m=(todo&(yy2>326)&(yy2<436)&(np.arange(1920)[None]>1086)).astype(np.float32); m=cv2.GaussianBlur(m,(0,0),2)[...,None]   # 먼 산 아래 = 어둑한 공단
+        G=np.array([70,40,30],np.float32)*(1-np.clip((yy2-326)/110,0,1)[...,None]*.45)*np.ones((1080,1920,1),np.float32); lt=np.zeros((1080,1920),np.float32); rg=np.random.default_rng(5)
+        for q in range(46): cv2.circle(lt,(int(rg.uniform(1100,1910)),int(rg.uniform(352,408))),int(rg.integers(1,4)),float(rg.uniform(.4,1)),-1)
+        G+=cv2.GaussianBlur(lt,(0,0),1.8)[...,None]*np.array([70,130,200],np.float32); p=p*(1-m)+G*m
     cv2.imwrite(f'p_{k}.png',np.clip(p,0,255)); prio=np.zeros((1080,1920),bool)
     for n in c['z']:
+        if k=='B': Z[n]&=poly([(0,835),(860,485),(1500,300),(1920,170),(1920,1085),(0,1085)])
+        if k=='C': Z[n][:545 if n=='van' else 420]=0
         a=cv2.GaussianBlur(B[n].astype(np.float32)/255,(0,0),.9); z=cv2.GaussianBlur(cv2.erode(Z[n],np.ones((15,15)),borderValue=255).astype(np.float32)/255,(0,0),9)
         oth=np.zeros_like(allb)
         for q in B:
