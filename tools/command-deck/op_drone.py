@@ -1,7 +1,7 @@
 """15쪽 3판 카메라 콘티(2026-12-30 사용자 지시: 드론이 따라가며 찍는 출동 → 지붕을 뚫고 안을 보여 줌 → 스윽 옮겨 지휘권 이양).
 멀리서 비스듬히 내려다보는 한 가지 각도(축측)로 처음부터 끝까지 찍는다: 화면을 밀고 당기는 것 = 카메라가 움직이는 것이라 어디서도 끊기지 않는다.
 바닥 좌표(m) u = 길을 따라 오른쪽, v = 공장 벽(0)에서 앞쪽, z = 높이.   python op_drone.py <mp4> | python op_drone.py still <초…>"""
-import math, os, sys, subprocess
+import os, math, os, sys, subprocess
 from PIL import Image, ImageDraw, ImageFont
 from concurrent.futures import ProcessPoolExecutor
 A, B = math.radians(25), math.radians(36); ca, sa, cp, sp = math.cos(A), math.sin(A), math.cos(B), math.sin(B); W, H, SS, FPS = 1280, 720, 2, 20
@@ -9,16 +9,17 @@ prj = lambda u, v, z=0.: (u * ca + v * sa, (v * ca - u * sa) * sp - z * cp)
 E = lambda t, a, b: (lambda x: x * x * x * (x * (6 * x - 15) + 10))(min(1, max(0, (t - a) / (b - a))))
 FT = lambda z: ImageFont.truetype('/home/user/test901227/.claude/skills/bookforge/assets/fonts/Pretendard-Bold.ttf', z)
 TS, END = 11., 38.      # 지휘차가 서는 때
+PATH = __import__('os').environ.get('CAMP', 'd'); VEL = dict(c=14., d=11.5)
 def travel(t, u1, lag=0.):      # 서는 자리까지 남은 거리: 9 m/s 로 오다가 4초 동안 일정하게 줄여 선다
-    q = TS + lag - t; return u1 + (0 if q <= 0 else 14 / 8 * q * q if q < 4 else 28 + 14 * (q - 4))
+    q = TS + lag - t; v_ = VEL[PATH]; return u1 + (0 if q <= 0 else v_ / 8 * q * q if q < 4 else v_ * (q - 2))
 LV = 11.6; NO = set(os.environ.get('NO', '').split(',')); LAG = dict(cmd=0, res=.2, bus=.4); STOP = dict(cmd=23., res=31., bus=41.5)
 import os, numpy as np, cv2; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import op_gait as GT
 FIRE = math.atan2(-9, 5); OFF1 = GT.Walk([(14.2, 8.3), (14.35, 9.5), (15.3, 10.9)], 21.4, face0=FIRE, face1=math.atan2(.75, 1.6)); BOSS = GT.Walk([(23.9, 14.3), (21.7, 14.1), (18.9, 13.), (16.9, 11.65)], 18.6, face0=math.atan2(1, -1.2), face1=math.atan2(-.75, -1.6)); OFF2 = GT.Walk([(15.3, 10.9), (15.4, 9.6), (16.3, 8.6), (17.6, 8.1)], 31.5, face0=math.atan2(.75, 1.6), face1=math.atan2(-6, 4))
 az_ = lambda h: math.degrees(math.atan2(math.cos(h) * ca + math.sin(h) * sa, math.sin(h) * ca - math.cos(h) * sa))
 # 주정차 차량(2026-12-30 사용자 지시 「출동로에 주정차들 트럭도 있고」): (종류, u 시작, v 시작, 앞 방향 +1=우리 쪽 · -1=현장 쪽, 비상등)
 KIND = dict(cargo=(5.1, 1.75, 1.95, (46, 96, 176)), cargo2=(7.6, 2.2, 2.5, (232, 232, 226)), boxt=(7.2, 2.2, 3.1, (236, 236, 230)), wing=(9.6, 2.4, 3.6, (206, 214, 222)), trail=(13.4, 2.4, 3.7, (176, 74, 52)), van=(5., 1.8, 2., (66, 72, 82)), sedan=(4.6, 1.75, 1.4, (196, 200, 206)), suv=(4.7, 1.85, 1.7, (52, 60, 74)), taxi=(4.6, 1.75, 1.45, (238, 146, 40)), fork=(2.6, 1.2, 2.1, (240, 182, 36)))
-PARK = [('sedan', 197, 2.7, -1, 0), ('wing', 184, 2.7, -1, 0), ('boxt', 160, 2.7, -1, 0), ('cargo', 152, 2.7, -1, 0), ('trail', 119, 2.7, -1, 1), ('fork', 114.6, 3., -1, 0), ('van', 98, 2.7, -1, 0), ('suv', 91, 2.7, -1, 0), ('boxt', 63, 2.7, -1, 0), ('sedan', 56, 2.7, -1, 0), ('cargo', -21, 2.7, -1, 0), ('sedan', -30, 2.7, -1, 0), ('wing', -46, 2.7, -1, 0), ('van', -64, 2.7, -1, 0),
-        ('suv', 203, 12.2, 1, 0), ('cargo', 195, 12.3, 1, 0), ('sedan', 187.5, 12.3, 1, 0), ('taxi', 176, 12.3, 1, 0), ('cargo', 162, 12.3, 1, 0), ('van', 153.5, 12.25, 1, 0), ('cargo2', 140, 11.95, 1, 1), ('sedan', 132, 12.3, 1, 0), ('cargo', 124, 12.3, 1, 1), ('taxi', 116, 12.3, 1, 0), ('suv', 107.5, 12.2, 1, 0), ('cargo', -40, 12.3, 1, 0), ('boxt', -52, 11.9, 1, 0), ('sedan', -62, 12.3, 1, 0)]      # 카메라 쪽(왼쪽)에는 낮은 차만 — 출동대를 가리지 않게
+PARK = [('sedan', 197, 2.7, -1, 0), ('wing', 184, 2.7, -1, 0), ('boxt', 160, 2.7, -1, 0), ('cargo', 152, 2.7, -1, 0), ('boxt', 125, 2.7, -1, 1), ('cargo', 118.4, 2.7, -1, 0), ('fork', 114.6, 3., -1, 0), ('van', 98, 2.7, -1, 0), ('suv', 91, 2.7, -1, 0), ('boxt', 63, 2.7, -1, 0), ('sedan', 56, 2.7, -1, 0), ('cargo', -21, 2.7, -1, 0), ('sedan', -30, 2.7, -1, 0), ('wing', -46, 2.7, -1, 0), ('van', -64, 2.7, -1, 0),
+        ('suv', 203, 12.2, 1, 0), ('cargo', 195, 12.3, 1, 0), ('sedan', 187.5, 12.3, 1, 0), ('taxi', 176, 12.3, 1, 0), ('cargo', 162, 12.3, 1, 0), ('cargo2', 140, 11.95, 1, 1), ('sedan', 132, 12.3, 1, 0), ('cargo', 124, 12.3, 1, 1), ('taxi', 116, 12.3, 1, 0), ('suv', 107.5, 12.2, 1, 0), ('cargo', -40, 12.3, 1, 0), ('boxt', -52, 11.9, 1, 0), ('sedan', -62, 12.3, 1, 0)]      # 카메라 쪽(왼쪽)에는 낮은 차만 — 출동대를 가리지 않게
 def parked(box, g, t):      # 두 화면이 함께 쓴다: box(u0,u1,v0,v1,z0,z1,색)
     def one(n, u, v, d, hz):
         l, w_, z, c = KIND[n]; U = lambda a: u + a if d < 0 else u + l - a; bx = lambda a, b, z0, z1, k, i=0.: box(min(U(a), U(b)), max(U(a), U(b)), v + i, v + w_ - i, z0, z1, k); G = (30, 36, 48); W_ = [(30, 30, 32)]
@@ -53,14 +54,20 @@ LEFT = [('hall', u, u + l, v, v + d, z, c) for u, l, v, d, z, c in ((60, 62, 58,
 YARD = [('box', u, u + 12.2, v, v + 2.4, z, c) for u, v, z, c in ((150, 22, 2.6, 0), (150, 25, 2.6, 1), (136, 22, 2.6, 2), (92, 23, 2.6, 3), (92, 26, 5.2, 0), (78, 23, 2.6, 1), (78, 26, 2.6, 2), (30, 24, 5.2, 1), (30, 27, 5.2, 3), (16, 24, 2.6, 0), (-60, 22, 5.2, 2), (-60, 25, 5.2, 0), (-74, 22, 5.2, 1))] + [('silo', u, v, 5.5, 4.5) for u, v in ((-16, 32), (-28, 32), (-16, 43), (-28, 43), (-110, 30), (-122, 30))] + [('box', u, u + 4.6, v, v + 1.8, 1.5, 4 + (k + j) % 4) for j, v in enumerate((20.5, 27.5)) for k, u in enumerate((104, 109.5, 115, 120.5)) for u in [u]]
 HC = ((158, 164, 170), (176, 168, 152), (146, 158, 172), (166, 160, 154)); HR = ((92, 104, 120), (86, 108, 132), (112, 96, 88), (98, 104, 108)); BC = ((176, 74, 52), (58, 98, 150), (84, 120, 92), (196, 146, 60), (206, 210, 214), (54, 62, 76), (150, 40, 44), (236, 236, 232))
 GEO = None      # 목록을 넣으면 그리지 않고 카메라와 면(세계 좌표)만 담는다: op_film.py 가 쓴다
+OVR = None      # 길 카메라: c = 3판(멀리), d = 4판(가까이) · OVR = (눈, 보는 곳, 화각)이면 그 자리에서 본다
+def _c(t):
+    k = E(t, 5.8, CUT + .5); cu = travel(t, STOP['cmd']); lp = lambda a, b: a + (b - a) * k; lo = 1 - E(t, .2, 3.4)
+    C = np.array([lp(cu + 56 - .3 * t - 13 * lo, 47), lp(38 - 13 * lo, -4), lp(17.5 + .2 * t - 8.5 * lo, 21)]); L = np.array([lp(cu - 26, 24), lp(-6, -11), lp(2.2 + 1.2 * lo, 17)])
+    return C, L, .78
+def _d(t):      # 출동대 바로 뒤 옆 위에 붙어 가며 앞의 불난 공장을 함께 담는다
+    k = E(t, 5.6, CUT + .5); cu = travel(t, STOP['cmd']); lp = lambda a, b: a + (b - a) * k; lo = 1 - E(t, .3, 4.2)
+    return np.array([lp(cu + 43 - 7 * lo, 47), lp(27 - 5 * lo, -4), lp(11.5 - 5. * lo, 21)]), np.array([lp(cu - 26, 24), lp(-6.5 + 1.5 * lo, -11), lp(3.4 + 1.4 * lo, 17)]), .80
 def chase(t):
     """출동대 뒤쪽 위에서 앞(불 난 공장)을 보며 따라가는 드론. 끝에는 앞질러 연기 속으로 들어간다."""
-    w, h = W * SS, H * SS; k = E(t, 5.8, CUT + .5); cu = travel(t, STOP['cmd']); lp = lambda a, b: a + (b - a) * k
-    lo = 1 - E(t, .2, 3.4)      # 낮게 바짝 붙어 있다가 솟아오른다
-    C = np.array([lp(cu + 56 - .3 * t - 13 * lo, 47), lp(38 - 13 * lo, -4), lp(17.5 + .2 * t - 8.5 * lo, 21)]); L = np.array([lp(cu - 26, 24), lp(-6, -11), lp(2.2 + 1.2 * lo, 17)]); f = L - C; f /= np.linalg.norm(f); rt = np.cross(f, [0, 0, 1.]); rt *= -1 if np.dot(rt, [0, -1, 0]) < 0 else 1; rt /= np.linalg.norm(rt); up = np.array([0, 0, 1.]) - f * f[2]; up /= np.linalg.norm(up); Fo = w * .78; X0, Y0 = w * .5, h * .5
+    w, h = W * SS, H * SS; C, L, FO_ = (OVR if OVR is not None else (_c if PATH == 'c' else _d)(t)); f = L - C; f /= np.linalg.norm(f); rt = -np.cross(f, [0, 0, 1.]); rt /= np.linalg.norm(rt); up = np.array([0, 0, 1.]) - f * f[2]; up /= np.linalg.norm(up); Fo = w * FO_; X0, Y0 = w * .5, h * .5
     I = Image.new('RGB', (w, h)); a = np.array(I); hz = Y0 + Fo * f[2] / math.hypot(f[0], f[1]); y = np.arange(h); q = np.clip(y / max(hz, 1), 0, 1)[:, None]; sky = np.array([58, 92, 156]) * (1 - q) + np.array([236, 184, 150]) * q; a[:] = np.where(y[:, None] < hz, sky, np.array([112, 116, 112]))[:, None]; I = Image.fromarray(a.astype(np.uint8)); D = ImageDraw.Draw(I, 'RGBA')
     vw = lambda p: (lambda d: (float(d @ rt), float(d @ up), float(d @ f)))(np.array(p, float) - C); sc = lambda v: (X0 + Fo * v[0] / v[2], Y0 - Fo * v[1] / v[2])
-    if GEO is not None: GEO.append((C, rt, up, f, .78))
+    if GEO is not None: GEO.append((C, rt, up, f, FO_))
     def g(Q, c):
         if GEO is not None: GEO.append([tuple(map(float, (*q, 0)[:3])) for q in Q]); return
         V = [vw((*q, 0)[:3]) for q in Q]; o = []
@@ -79,7 +86,9 @@ def chase(t):
         for n, Q, m in (((1, 0, 0), [(u1, v0, z0), (u1, v1, z0), (u1, v1, z1), (u1, v0, z1)], .78), ((-1, 0, 0), [(u0, v0, z0), (u0, v1, z0), (u0, v1, z1), (u0, v0, z1)], .7), ((0, 1, 0), [(u0, v1, z0), (u1, v1, z0), (u1, v1, z1), (u0, v1, z1)], 1.), ((0, -1, 0), [(u0, v0, z0), (u1, v0, z0), (u1, v0, z1), (u0, v0, z1)], .85), ((0, 0, 1), [(u0, v0, z1), (u1, v0, z1), (u1, v1, z1), (u0, v1, z1)], 1.12)):
             if np.dot(n, C - np.array(Q[0], float)) > 0: g(Q, tuple(min(255, x) for x in dim(c, m)))
     def hall(u0, u1, d, z, c, rc, fire):
-        box(u0, u1, -d, 0, 0, z, c); g([(u1, 0, z), (u1, -d / 2, z + 2.6), (u1, -d, z)], dim(c, .78)); g([(u0, -d, z), (u1, -d, z), (u1, -d / 2, z + 2.6), (u0, -d / 2, z + 2.6)], dim(rc, .8)); g([(u0, 0, z), (u1, 0, z), (u1, -d / 2, z + 2.6), (u0, -d / 2, z + 2.6)], rc)
+        box(u0, u1, -d, 0, 0, z, c); C[0] > u1 and g([(u1, 0, z), (u1, -d / 2, z + 2.6), (u1, -d, z)], dim(c, .78)); C[2] > z and (g([(u0, -d, z), (u1, -d, z), (u1, -d / 2, z + 2.6), (u0, -d / 2, z + 2.6)], dim(rc, .8)), g([(u0, 0, z), (u1, 0, z), (u1, -d / 2, z + 2.6), (u0, -d / 2, z + 2.6)], rc))
+        if fire and C[2] < z:      # 눈높이에서 본 불 난 공장: 공장 위 장면과 같은 창 · 입구
+            [g([(a_, .02, 4.7), (a_ + 3.4, .02, 4.7), (a_ + 3.4, .02, 6.2), (a_, .02, 6.2)], (54, 60, 72)) for a_ in (1.5, 6.2, 10.9, 15.6, 20.3, 25., 29.7, 34.4, 39.1)]; g([(20.4, .02, 0), (27.2, .02, 0), (27.2, .02, 4), (20.4, .02, 4)], (30, 30, 34)); g([(20.4, .02, 3.5), (27.2, .02, 3.5), (27.2, .02, 4), (20.4, .02, 4)], (120, 124, 130)); return
         for a_ in range(int(u0) + 2, int(u1) - 4, 5): hot = fire and a_ > 18 and 'fire' not in NO; g([(a_, .02, z - 2.5), (a_ + 3.2, .02, z - 2.5), (a_ + 3.2, .02, z - 1), (a_, .02, z - 1)], (255, 146, 36) if hot else (54, 60, 72))
     def smoke():
         if 'smoke' in NO: return
@@ -95,7 +104,7 @@ def chase(t):
         for y_ in (LV + .1, LV - .25 + w_): g([(u + l + .02, y_, .8), (u + l + .02, y_ + .25, .8), (u + l + .02, y_ + .25, 1.1), (u + l + .02, y_, 1.1)], (255, 50, 40))
         box(u + .5, u + .9, LV + .2, LV - .2 + w_, z, z + .32, (255, 70, 70) if on else (150, 20, 20))
         if n == 'res': box(u + l - 3.4, u + l - .6, LV + .9, LV + 1.5, z, z + .8, (244, 132, 30))
-    O = [((a_ + b_) / 2, (lambda q=q, i=i: hall(*q, i == 5))) for i, q in enumerate(HALLS) for a_, b_ in [q[:2]]] + [(33.5, smoke)] + [(u + 6e4, lambda u=u: tree(u, 15.6)) for u in range(-90, int(travel(t, STOP['cmd'])) + 34, 13)] + [] if 'cast' in NO else [((a_ + b_) / 2, (lambda q=q, i=i: hall(*q, i == 5))) for i, q in enumerate(HALLS) for a_, b_ in [q[:2]]] + [(33.5, smoke)] + [(u + 6e4, lambda u=u: tree(u, 15.6)) for u in range(-90, int(travel(t, STOP['cmd'])) + 34, 13)] + [(travel(t, STOP[n], LAG[n]) + 3 + 4e4, lambda n=n: car(n)) for n in STOP] + [(10 + 3e4, lambda: (box(-1.4, 6.2, 3.5, 5.9, .35, 3., (226, 92, 24)), box(7.7, 14.7, 3.5, 5.9, .35, 3., (236, 106, 26))))]
+    O = [((a_ + b_) / 2 if C[2] > 4 else -abs((a_ + b_) / 2 - 22), (lambda q=q, i=i: hall(*q, i == 5))) for i, q in enumerate(HALLS) for a_, b_ in [q[:2]]] + [(33.5, smoke)] + [(u + 6e4, lambda u=u: tree(u, 15.6)) for u in range(-90, int(travel(t, STOP['cmd'])) + 34, 13)] + [] if 'cast' in NO else [((a_ + b_) / 2, (lambda q=q, i=i: hall(*q, i == 5))) for i, q in enumerate(HALLS) for a_, b_ in [q[:2]]] + [(33.5, smoke)] + [(u + 6e4, lambda u=u: tree(u, 15.6)) for u in range(-90, int(travel(t, STOP['cmd'])) + 34, 13)] + [(travel(t, STOP[n], LAG[n]) + 3 + 4e4, lambda n=n: car(n)) for n in STOP] + [(10 + 3e4, lambda: (box(-1.4, 6.2, 3.5, 5.9, .35, 3., (226, 92, 24)), box(7.7, 14.7, 3.5, 5.9, .35, 3., (236, 106, 26))))]
     def cyl(u, v, z, R_, c, band=0):
         A_ = [2 * math.pi * k / 14 for k in range(15)]
         for a_, b_ in zip(A_, A_[1:]):

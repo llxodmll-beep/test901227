@@ -296,7 +296,7 @@
     if (old) { if (te) old.dataset.leaveEase = te; else delete old.dataset.leaveEase; } if (te) el.dataset.trEase = te; else delete el.dataset.trEase;
     if (old) { old.classList.remove('is-active', 'morphing'); old.dataset.leave = tr; old.classList.toggle('back', !!fromBack); old.classList.add('is-leaving'); clearTimeout(old._lt); old._lt = setTimeout(() => old.classList.remove('is-leaving'), 920); old.querySelectorAll('.ts-bg video, video.ts-vid').forEach(v => v.pause()); }
     el.classList.remove('is-leaving'); clearTimeout(el._lt); el.dataset.tr = tr; el.classList.toggle('back', !!fromBack);
-    const c = TS.live(el); c.reset(!!fromBack); cur = n; step = c.step;
+    const c = TS.live(el); c.reset(!!fromBack); cur = n; step = c.step; sndGo(n, fromBack);
     TS.morphClear(el); const mo = tr === 'morph' && old ? TS.morph(old, el) : null; // 같은 요소의 자리를 재 둔다 (장을 바꾸기 전에)
     el.classList.toggle('morphing', !!mo); void el.offsetWidth; el.classList.add('is-active'); if (mo) mo.run(0, late);
     VW.enter(n);
@@ -344,6 +344,12 @@
     go(); ['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, go, true));
     musicCtl = { apply(v, off) { musicOff = off || v <= 0; if (musicOff) fade(0, .5, () => music.pause()); else if (music.paused) music.play().then(() => fade(VOL * v, .6)).catch(() => { }); else fade(VOL * v, .3); }, target: () => VOL * vol.v };
   }
+  /* 장의 효과음: 장의 snd = { src, vol } — 앞으로 넘겨 그 장이 나올 때 한 번만 난다(출동 사이렌 등). 음량 · 음소거를 따르고, 장을 떠나거나 다음 클릭을 누르면 짧게 줄여 끈다. 브라우저가 막으면(주소로 바로 열어 아직 아무것도 누르지 않은 때) 소리 없이 지나간다(2026-12-30) */
+  let sfx = null; const SND = new Map(), sndOf = i => S[i] && S[i].snd && S[i].snd.src && !EMBED ? S[i].snd : null;
+  const sndGet = o => { let a = SND.get(o.src); if (!a) { a = new Audio(o.src); a.preload = 'auto'; SND.set(o.src, a); } return a; };
+  const sndVol = () => { if (sfx) { try { sfx.a.volume = Math.max(0, Math.min(1, sfx.k * sfx.v * vol.v)); } catch (e) { } sfx.a.muted = vol.off || vol.v <= 0; } };
+  function sndStop() { const o = sfx; if (!o || o.out) return; o.out = setInterval(() => { o.k -= .12; if (o.k <= 0) { clearInterval(o.out); o.a.pause(); if (sfx === o) sfx = null; } else if (sfx === o) sndVol(); }, 30); }
+  function sndGo(n, back) { sndStop(); const o = sndOf(n); if (o && !back) { if (sfx) { clearInterval(sfx.out); sfx.a.pause(); } const a = sndGet(o); sfx = { a, k: 1, v: Math.min(1, +o.vol || .8), out: 0 }; sndVol(); try { a.currentTime = 0; } catch (e) { } const p = a.play(); if (p && p.catch) p.catch(() => { }); } const m = sndOf(n + 1); if (m) sndGet(m); }
   /* 저절로 나오는 클릭: 장의 autoSteps = [초, 초, …] — 앞 단계가 나온 뒤 그 시간이 지나면 다음 클릭이 저절로 나온다. 먼저 누르면 그 자리에서 다시 잰다. 마지막 단계에서 멈추고 다음 장으로는 넘어가지 않는다(2026-12-27) */
   let stepT = 0;
   function armStep(n) { clearTimeout(stepT); const a = S[n] && S[n].autoSteps; if (!a || EMBED || stage.classList.contains('no-motion')) return; const sec = +a[step]; if (sec > 0) stepT = setTimeout(() => { if (cur === n && !ended && TS.live(els[n]).step === step) next(); }, sec * 1000); }
@@ -359,7 +365,7 @@
     }
     const sec = +a; if (sec > 0) autoT = setTimeout(go, sec * 1000);
   }
-  function next() { if (ended) return; const c = TS.live(els[cur]); if (c.next()) { step = c.step; tell(); armStep(cur); els[cur].querySelectorAll(`[data-step="${step}"] video.ts-vid:not([loop])`).forEach(v => { try { v.currentTime = 0; const pl = v.play(); if (pl && pl.catch) pl.catch(() => { }); } catch (e) { } }); /* 한 번만 도는 영상은 클릭으로 나타날 때 처음부터 */ oncePlay(els[cur], `[data-step="${step}"]`); clickPlay(els[cur], step); stepPause(els[cur], step); } else if (S[cur].then) follow(S[cur].then); /* 갈림길의 결과 장(숨긴 장): 다 보면 정해 둔 장으로 돌아간다 */ else { const n = seek(cur, 1); if (n >= 0) show(n); else endOpen(); } }
+  function next() { if (ended) return; const c = TS.live(els[cur]); if (c.next()) { sndStop(); step = c.step; tell(); armStep(cur); els[cur].querySelectorAll(`[data-step="${step}"] video.ts-vid:not([loop])`).forEach(v => { try { v.currentTime = 0; const pl = v.play(); if (pl && pl.catch) pl.catch(() => { }); } catch (e) { } }); /* 한 번만 도는 영상은 클릭으로 나타날 때 처음부터 */ oncePlay(els[cur], `[data-step="${step}"]`); clickPlay(els[cur], step); stepPause(els[cur], step); } else if (S[cur].then) follow(S[cur].then); /* 갈림길의 결과 장(숨긴 장): 다 보면 정해 둔 장으로 돌아간다 */ else { const n = seek(cur, 1); if (n >= 0) show(n); else endOpen(); } }
   /* 한 번만 도는 움직이는 그림(webp · 반복 횟수 1 이상): 브라우저는 다시 와도 마지막 장면에 멈춰 둔다 → 나타날 때마다 새 주소로 바꿔 처음부터 돌린다 (2026-12-26) */
   const ONCE = new Map();
   function onceLoad(src) { /* → 한 번만 도는 그림이면 Blob, 아니면 null */
@@ -522,13 +528,13 @@
   const level = () => vol.off || vol.v <= 0 ? 0 : vol.v < .5 ? 1 : 2;
   const vids = () => [...stage.querySelectorAll('.ts-slide.is-active video')], frames = () => stage.querySelectorAll('.ts-slide.is-active .ts-embed iframe').length;
   function applyVol() { // 배경 음악 + 지금 장의 영상. 일부러 소리를 끈 영상(교안 설정 · 음악과 겹치는 자동 영상)은 그대로 둔다
-    if (musicCtl) musicCtl.apply(vol.v, vol.off);
+    if (musicCtl) musicCtl.apply(vol.v, vol.off); sndVol();
     vids().forEach(v => { if (!v.dataset.vi) { v.dataset.vi = '1'; v.dataset.dm = v.muted ? '1' : ''; } try { v.volume = vol.v; } catch (e) { } v.muted = v.dataset.dm === '1' || vol.off || vol.v <= 0; });
   }
   function paintVol() {
     const n = level(); btVol.classList.toggle('mute', !n); btVol.innerHTML = SPK(n) + '<span>소리</span>'; pop.querySelector('#vMute').innerHTML = SPK(n) + `<span>${vol.off ? '음소거 풀기' : '음소거'}</span>`; pop.querySelector('#vMute').classList.toggle('on', vol.off);
     const r = pop.querySelector('#vRange'); r.value = Math.round(vol.v * 100); r.style.setProperty('--p', Math.round(vol.v * 100) + '%'); pop.querySelector('#vNum').textContent = vol.off ? '꺼짐' : Math.round(vol.v * 100) + '%';
-    const live = vids().filter(v => v.dataset.dm !== '1').length, what = [music ? '배경 음악' : '', live ? '이 장의 영상' : ''].filter(Boolean);
+    const live = vids().filter(v => v.dataset.dm !== '1').length, what = [music ? '배경 음악' : '', live ? '이 장의 영상' : '', sndOf(cur) ? '이 장의 효과음' : ''].filter(Boolean);
     pop.querySelector('#vWhat').innerHTML = (what.length ? '조절 대상: <b>' + what.join(' · ') + '</b>' : '지금 장에는 소리 나는 것이 없습니다. 정해 둔 음량은 다음 영상 · 음악에 쓰입니다.') + (frames() ? '<br>유튜브 등 바깥 영상은 영상 안의 소리 단추로 조절합니다.' : '') + (IOS ? '<br>아이폰 · 아이패드는 브라우저가 음량 변경을 막습니다. 크기는 기기 옆 버튼으로, 음소거는 여기서 됩니다.' : '');
   }
   const setVol = (v, off, quiet) => { vol.v = Math.max(0, Math.min(1, v)); vol.off = !!off; LSS('taestep:vol', JSON.stringify(vol)); applyVol(); paintVol(); if (!quiet && pop.hidden) tipSay(vol.off ? '소리 꺼짐' : '소리 ' + Math.round(vol.v * 100) + '%'); };
