@@ -15,7 +15,7 @@
  "footer": "실기평가표 해설",
  "folder": "I.C.T.C 교육안",
  "created": "2026-12-24T00:00:00.000Z",
- "modified": "2026-12-30T03:12:49.000Z",
+ "modified": "2026-12-30T06:42:43.000Z",
  "slides": [
   {
    "id": "opening",
@@ -518,7 +518,7 @@
      "y": 718,
      "w": 282,
      "h": 350,
-     "src": "media/firstin-s-cmdr-listen4-l-u-k.webp",
+     "src": "media/firstin-s-cmdr-listen4-l-u-k-u5.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -700,7 +700,7 @@
        "y": 72.96,
        "r": 7.43,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d-u-k.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u-k-u5.webp"
       }
      ],
      "alt": "3층에 불이 난 4층 빌라 앞에 현장지휘관이 혼자 서 있다. 뒤에 펌프차가 있다."
@@ -1346,7 +1346,7 @@
      "y": 676,
      "w": 242,
      "h": 232,
-     "src": "media/firstin-s-key-do-v.webp",
+     "src": "media/firstin-s-key-do-v-u5.webp",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -4036,7 +4036,7 @@
      "y": 238,
      "w": 274,
      "h": 250,
-     "src": "media/firstin-g-meet-ag-b.webp",
+     "src": "media/firstin-g-meet-ag-b-u5.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -7173,7 +7173,7 @@
        "y": 70.47,
        "r": 7.03,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d-u-k.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u-k-u5.webp"
       }
      ]
     },
@@ -8040,7 +8040,7 @@
        "y": 72.96,
        "r": 7.43,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d-u-k.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u-k-u5.webp"
       }
      ],
      "alt": "불이 난 빌라 앞에서 현장지휘관이 무전으로 지휘한다."
@@ -8947,7 +8947,7 @@
      "y": 758,
      "w": 106,
      "h": 109.3,
-     "src": "media/iso/fig-cmdr-point-l-u.webp",
+     "src": "media/iso/fig-cmdr-point-l-u5.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -11181,7 +11181,7 @@
        "y": 72.96,
        "r": 7.43,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d-u-k.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u-k-u5.webp"
       }
      ],
      "alt": "밤 주택가를 위에서 내려다본 모습. 가운데 빌라 3층에 불이 났고, 그 앞에 펌프차와 현장지휘관, 왼쪽에 구급차와 임시의료소가 있다."
@@ -13336,7 +13336,7 @@
        "y": 70.47,
        "r": 7.03,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d-u-k.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u-k-u5.webp"
       }
      ]
     },
@@ -15660,7 +15660,7 @@
        "y": 72.96,
        "r": 7.43,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d-u-k.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u-k-u5.webp"
       }
      ],
      "alt": "불이 난 빌라에서 주요행동지표 4개가 드러나는 자리를 짚은 그림. 4층 창가는 구조, 3층은 전술 우선순위, 현장지휘관은 상황보고, 펌프차 쪽은 임무 지시다."
@@ -25222,7 +25222,7 @@
        "y": 72.96,
        "r": 7.43,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d-u-k.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u-k-u5.webp"
       }
      ],
      "alt": "현장지휘관이 불이 난 빌라 전체가 보이는 앞 도로에 섰다. 옆에 펌프차와 진압대원, 왼쪽에 임시의료소가 있다."
@@ -26313,7 +26313,7 @@
      "y": 639.5,
      "w": 86.4,
      "h": 169.0,
-     "src": "media/firstin-s-cmdr-hd3-d-u.webp",
+     "src": "media/firstin-s-cmdr-hd3-d-u-u5.webp",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -26695,7 +26695,7 @@
        "y": 72.96,
        "r": 7.43,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d-u-k.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u-k-u5.webp"
       }
      ],
      "dur": 1.2,
@@ -27465,7 +27465,7 @@
        "y": 72.59,
        "r": 26.69,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d-u-k.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u-k-u5.webp"
       }
      ],
      "alt": "빌라 출입구 앞 도로에서 현장지휘관이 펌프차 쪽으로 팔을 뻗어 지시한다."
@@ -27715,7 +27715,7 @@
      "y": 320,
      "w": 314.7,
      "h": 660.0,
-     "src": "media/firstin-s-dx-arr-kba.webp",
+     "src": "media/firstin-s-dx-arr-kba-u5.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -28549,7 +28549,7 @@
      "y": 320,
      "w": 528.0,
      "h": 322.0,
-     "src": "media/firstin-s-dx-do-iba.webp",
+     "src": "media/firstin-s-dx-do-iba-u5.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -28815,7 +28815,7 @@
      "y": 658.0,
      "w": 528.0,
      "h": 322.0,
-     "src": "media/firstin-s-dx-pin-ic.webp",
+     "src": "media/firstin-s-dx-pin-ic-u5.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -29718,7 +29718,7 @@
      "y": 320,
      "w": 314.7,
      "h": 660.0,
-     "src": "media/firstin-s-dx-pin-kba.webp",
+     "src": "media/firstin-s-dx-pin-kba-u5.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -29934,7 +29934,7 @@
      "y": 320,
      "w": 314.7,
      "h": 660.0,
-     "src": "media/firstin-s-dx-do-kba.webp",
+     "src": "media/firstin-s-dx-do-kba-u5.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -30713,7 +30713,7 @@
      "y": 655.8,
      "w": 124.8,
      "h": 154.9,
-     "src": "media/firstin-s-cmdr-act3-d-u-k.webp",
+     "src": "media/firstin-s-cmdr-act3-d-u-k-u5.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -31856,7 +31856,7 @@
      "y": 489.0,
      "w": 388,
      "h": 253,
-     "src": "media/firstin-s-dx-do-iba.webp",
+     "src": "media/firstin-s-dx-do-iba-u5.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -32301,7 +32301,7 @@
        "y": 114.38,
        "r": 26.69,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d-u-k.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u-k-u5.webp"
       }
      ],
      "alt": "빌라 정면을 가까이 본 모습. 3층 창에서 불길이 나오고 바로 위 4층 창가에 구조대상자가 있다."
@@ -35346,7 +35346,7 @@
      "y": 320,
      "w": 346.7,
      "h": 660.0,
-     "src": "media/firstin-s-dx-pin-ka.webp",
+     "src": "media/firstin-s-dx-pin-ka-u5.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -35433,7 +35433,7 @@
      "y": 320,
      "w": 346.7,
      "h": 660.0,
-     "src": "media/firstin-s-dx-run-ka.webp",
+     "src": "media/firstin-s-dx-run-ka-u5.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -35779,7 +35779,7 @@
      "y": 750,
      "w": 204.0,
      "h": 132,
-     "src": "media/firstin-s-dx-run-ta.webp",
+     "src": "media/firstin-s-dx-run-ta-u5.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -36356,7 +36356,7 @@
        "y": 72.96,
        "r": 7.43,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d-u-k.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u-k-u5.webp"
       }
      ],
      "dur": 1.2,
@@ -36658,7 +36658,7 @@
      "y": 663.5,
      "w": 86.4,
      "h": 169.0,
-     "src": "media/firstin-s-cmdr-hd3-d-u.webp",
+     "src": "media/firstin-s-cmdr-hd3-d-u-u5.webp",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -46004,7 +46004,7 @@
      "y": 663.5,
      "w": 86.4,
      "h": 169.0,
-     "src": "media/firstin-s-cmdr-hd3-d-u.webp",
+     "src": "media/firstin-s-cmdr-hd3-d-u-u5.webp",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -53058,7 +53058,7 @@
      "y": 96,
      "w": 470,
      "h": 438,
-     "src": "media/firstin-s-lens-atk-w-u-h5.webp",
+     "src": "media/firstin-s-lens-atk-w-u-h5-u5.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -58957,7 +58957,7 @@
      "y": 610.0,
      "w": 388,
      "h": 132,
-     "src": "media/firstin-s-dx-do-wa.webp",
+     "src": "media/firstin-s-dx-do-wa-u5.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -63274,7 +63274,7 @@
      "y": 692.7,
      "w": 72.4,
      "h": 141.5,
-     "src": "media/firstin-s-cmdr-hd3-d-u.webp",
+     "src": "media/firstin-s-cmdr-hd3-d-u-u5.webp",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -66256,7 +66256,7 @@
      "y": 320,
      "w": 314.7,
      "h": 660.0,
-     "src": "media/firstin-s-dx-do-kba.webp",
+     "src": "media/firstin-s-dx-do-kba-u5.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -67310,7 +67310,7 @@
      "y": 320,
      "w": 314.7,
      "h": 660.0,
-     "src": "media/firstin-s-dx-icp-kca.webp",
+     "src": "media/firstin-s-dx-icp-kca-u5.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -68470,7 +68470,7 @@
      "y": 687.8,
      "w": 79.9,
      "h": 156.3,
-     "src": "media/firstin-s-cmdr-hd3-d-u.webp",
+     "src": "media/firstin-s-cmdr-hd3-d-u-u5.webp",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -71845,7 +71845,7 @@
      "y": 456.0,
      "w": 388,
      "h": 262,
-     "src": "media/firstin-s-dx-do-iba.webp",
+     "src": "media/firstin-s-dx-do-iba-u5.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -74023,7 +74023,7 @@
      "y": 758,
      "w": 120,
      "h": 120,
-     "src": "media/firstin-s-dx-do-sa.webp",
+     "src": "media/firstin-s-dx-do-sa-u5.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -74683,7 +74683,7 @@
      "y": 700.8,
      "w": 81.6,
      "h": 160.0,
-     "src": "media/firstin-s-cmdr-hd3-d-u.webp",
+     "src": "media/firstin-s-cmdr-hd3-d-u-u5.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -75566,7 +75566,7 @@
      "y": 700.8,
      "w": 81.6,
      "h": 160.0,
-     "src": "media/firstin-s-cmdr-hd3-d-u.webp",
+     "src": "media/firstin-s-cmdr-hd3-d-u-u5.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -83240,7 +83240,7 @@
        "y": 70.46,
        "r": 7.03,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d-u-k.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u-k-u5.webp"
       }
      ]
     },
@@ -83326,7 +83326,7 @@
        "y": 72.96,
        "r": 7.43,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d-u-k.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u-k-u5.webp"
       }
      ],
      "dur": 1.2,
@@ -88494,7 +88494,7 @@
        "y": 70.47,
        "r": 7.03,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d-u-k.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u-k-u5.webp"
       }
      ],
      "rk": 1
@@ -90286,7 +90286,7 @@
      "y": 721.6,
      "w": 75.9,
      "h": 148.8,
-     "src": "media/firstin-s-cmdr-hd3-d-u.webp",
+     "src": "media/firstin-s-cmdr-hd3-d-u-u5.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -90304,7 +90304,7 @@
      "y": 738,
      "w": 77.5,
      "h": 162,
-     "src": "media/firstin-s-meet-r-c.webp",
+     "src": "media/firstin-s-meet-r-c-u5.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -90325,7 +90325,7 @@
      "y": 724,
      "w": 105.7,
      "h": 162,
-     "src": "media/firstin-s-meet-l-a.webp",
+     "src": "media/firstin-s-meet-l-a-u5.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -91602,7 +91602,7 @@
      "y": 0,
      "w": 1000,
      "h": 1080,
-     "src": "media/firstin-g-ex-handover-b.webp",
+     "src": "media/firstin-g-ex-handover-b-u5.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -92232,7 +92232,7 @@
      "y": 302,
      "w": 120,
      "h": 120,
-     "src": "media/firstin-s-dx-pair-sc.webp",
+     "src": "media/firstin-s-dx-pair-sc-u5.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -97303,7 +97303,7 @@
        "y": 72.96,
        "r": 7.43,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d-u-k.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u-k-u5.webp"
       }
      ],
      "dur": 0.9,
@@ -99785,7 +99785,7 @@
        "y": 68.76,
        "r": 15.78,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d-u-k.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u-k-u5.webp"
       }
      ]
     },
@@ -100471,7 +100471,7 @@
      "y": 186,
      "w": 296,
      "h": 190,
-     "src": "media/firstin-g-meet-th-b.webp",
+     "src": "media/firstin-g-meet-th-b-u5.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -102086,7 +102086,7 @@
        "y": 72.96,
        "r": 7.43,
        "a": 1,
-       "src": "media/firstin-s-cmdr-act3-d-u-k.webp"
+       "src": "media/firstin-s-cmdr-act3-d-u-k-u5.webp"
       }
      ],
      "dur": 0.9,
@@ -108518,7 +108518,7 @@
      "y": 687.8,
      "w": 79.9,
      "h": 156.3,
-     "src": "media/firstin-s-cmdr-hd3-d-u.webp",
+     "src": "media/firstin-s-cmdr-hd3-d-u-u5.webp",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -109650,7 +109650,7 @@
      "y": 456.0,
      "w": 388,
      "h": 262,
-     "src": "media/firstin-s-dx-do-iba.webp",
+     "src": "media/firstin-s-dx-do-iba-u5.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -110427,7 +110427,7 @@
      "y": 687.8,
      "w": 79.9,
      "h": 156.3,
-     "src": "media/firstin-s-cmdr-hd3-d-u.webp",
+     "src": "media/firstin-s-cmdr-hd3-d-u-u5.webp",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -112415,7 +112415,7 @@
      "y": 456.0,
      "w": 388,
      "h": 262,
-     "src": "media/firstin-s-dx-do-iba.webp",
+     "src": "media/firstin-s-dx-do-iba-u5.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,

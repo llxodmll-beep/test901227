@@ -6,7 +6,7 @@ M = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'taeste
 N = 1024
 # 이름: (띠 가운데 왼쪽 y, 띠 오른쪽 끝 x, y, 앞 조각 끝 x)
 SIDE = {'cmdr-leap': (478, 435, 522, 508), 'cmdr-point-l': (482, 450, 497, 520), 'cmdr-point': (474, 520, 498, 588), 'cmdr-rise': (481, 525, 496, 590),
-        'cmdr-run1': (475, 435, 520, 500), 'cmdr-run2': (482, 430, 533, 490), 'cmdr-run3': (472, 430, 518, 508), 'cmdr-run4': (477, 445, 520, 508)}
+        'cmdr-run1': (475, 435, 520, 500), 'cmdr-run2': (482, 430, 533, 490), 'cmdr-run3': (472, 430, 518, 508), 'cmdr-run4': (477, 445, 520, 508), 'officer': (497, 482, 455, 522)}      # officer = 상급지휘관(firstin-s-meet-r-c, 왼쪽을 봐서 뒤집어 고친다)
 LAND = [[(150, 440), (330, 498), (326, 520), (240, 572), (150, 560)], [(850, 452), (742, 508), (746, 528), (795, 572), (850, 562)]]
 LANDBOX = [(170, 440, 335, 580), (735, 440, 830, 590)]
 
@@ -57,14 +57,14 @@ def paint(c, P, base=(203, 232, 14), rim=True, edge=.45):
 
 def side(k, c, al):
     yl, xr, yr, x1 = SIDE[k]; E = lambda y: np.argmax(al[int(y)] > 128); e = E(yl); s = (yr - yl) / (xr - e); W = x1 - e
-    c = erase(c, al, (e, int(yl - 48), xr + 6, int(yr + 40)))
+    c = erase(c, al, (e, int(min(yl - 48, yr - 60)), xr + 6, int(max(yl + 60, yr + 40)) if yr < yl - 20 else int(yr + 40)))
     def pt(u, v): x = e + u * W; return x, yl + s * (x - e) + v * 45
     for P in ([(.075, -1), (.215, -1), (.15, .92), (.02, .85)], [(.32, -1), (.49, -.98), (.385, .97), (.215, .95)], [(.70, -.92), (1.0, -.80), (.985, -.28), (.66, .98), (.575, .98)]):
-        c = paint(c, [pt(*p) for p in P])
+        c = paint(c, [pt(*p) for p in P], *([(192, 204, 16)] if k == 'officer' else []))
     return c
 
 def run(k, out=None):
-    f = M + f'iso/fig-{k}-u.webp'; a = np.array(Image.open(f).convert('RGBA')); x, y, w, h = shell(a); s = int(w * 1.7); X, Y = x + w // 2 - s // 2, y + int(h * .62) - s // 2
+    of = k == 'officer'; f = M + ('firstin-s-meet-r-c.webp' if of else f'iso/fig-{k}-u.webp'); a = np.array(Image.open(f).convert('RGBA')); a = a[:, ::-1].copy() if of else a; x, y, w, h = shell(a); s = int(w * 1.7); X, Y = x + w // 2 - s // 2, y + int(h * .62) - s // 2
     p = s; A = cv2.copyMakeBorder(a, p, p, p, p, cv2.BORDER_CONSTANT, value=(0, 0, 0, 0)); cr = A[Y + p:Y + p + s, X + p:X + p + s]
     # 투명한 바깥으로 색이 새지 않게 가장자리 색을 밖으로 늘려 둔다
     B = cv2.inpaint(cr[..., :3].copy(), (cr[..., 3] < 200).astype(np.uint8), 5, cv2.INPAINT_TELEA) if (cr[..., 3] < 200).any() else cr[..., :3]
@@ -77,10 +77,11 @@ def run(k, out=None):
         for P in LAND: c = paint(c, P)
     else: c = side(k, c0, al)
     d = cv2.resize(np.clip(c, 0, 255).astype(np.float32), (s, s), interpolation=cv2.INTER_AREA); m = (np.abs(c - c0).max(2) > 2).astype(np.float32); m = np.clip(cv2.resize(cv2.GaussianBlur(cv2.dilate(m, np.ones((5, 5))), (0, 0), 2), (s, s), interpolation=cv2.INTER_AREA), 0, 1)[..., None]
-    n = cr.copy().astype(np.float32); n[..., :3] = n[..., :3] * (1 - m) + d * m; A[Y + p:Y + p + s, X + p:X + p + s] = np.round(n); r = A[p:-p, p:-p]; Image.fromarray(r).save(M + f'iso/fig-{k}-u5.webp', quality=92, method=6, alpha_quality=100); return r, (X, Y, s)
+    n = cr.copy().astype(np.float32); n[..., :3] = n[..., :3] * (1 - m) + d * m; A[Y + p:Y + p + s, X + p:X + p + s] = np.round(n); r = A[p:-p, p:-p]; r = r[:, ::-1] if of else r; Image.fromarray(r).save(M + ('firstin-s-meet-r-c-u5.webp' if of else f'iso/fig-{k}-u5.webp'), quality=92, method=6, alpha_quality=100); return r, (X, Y, s)
 
 # 저녁 무전 뒷모습(정지 1 · 움직임 2) — 뒤쪽 기운 조각 둘과 뒷면 띠를 더한다. 좌표는 헬멧 껍데기 네모 안의 비율(hd3 그림에서 잼)
-BACK = {'t-firstin-s-cmdr-hd3-d-u.webp': 90, 't-firstin-s-cmdr-act3-d-u-k.webp': 80, 't-firstin-s-cmdr-listen4-u-k.webp': 80}
+BACK = {'t-firstin-s-cmdr-hd3-d-u.webp': 90, 't-firstin-s-cmdr-act3-d-u-k.webp': 80, 't-firstin-s-cmdr-listen4-u-k.webp': 80,
+        '../firstin-s-cmdr-hd3-d-u.webp': 92, '../firstin-s-cmdr-act3-d-u-k.webp': 80, '../firstin-s-cmdr-listen4-l-u-k.webp': 80}   # 아래 셋은 「실기평가표 해설」 두 교안이 쓴다
 BX = [[(420, 425), (468, 433), (482, 505), (440, 500)], [(490, 437), (545, 442), (553, 512), (504, 508)], [(612, 444), (742, 428), (742, 490), (614, 514)]]
 def back_frame(a, ref):
     x, y, w, h = ref; Z = 6; pad = 10; X, Y = max(0, x - pad), max(0, y - pad); c = a[Y:y + h + pad, X:x + w + pad]; big = cv2.resize(c[..., :3], None, fx=Z, fy=Z, interpolation=cv2.INTER_CUBIC).astype(np.float32); H, W = big.shape[:2]
