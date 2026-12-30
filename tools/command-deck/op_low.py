@@ -1,13 +1,15 @@
 """15쪽 4판 눈높이 장면(26초~): 길 위 1 m 높이에서 두 지휘관을 가까이 · 뒤에 불타는 공장. 대면보고 → 지휘권 이양 → 지휘대장이 지휘, 선착대장은 단위지휘관으로 진압대 쪽.
   python op_low.py still <초…>"""
 import os, sys, math, numpy as np, cv2
-import op_film as A, op_film2 as B
+import op_film as A, op_film2 as B, op_fx as X
 from op_film import D, F, W, H, FPS, G, SP, E, over, glow, on, Cam, depth, quad, f4, winq
 sys.path.insert(0, SP); C0, L0, K0 = np.array((13.6, 15.3, 1.0)), np.array((29., -3.1, 4.)), .72
 TC = 26.; S_ = {}; yy, xx = np.mgrid[0:H, 0:W].astype(F); HP = 1.86      # 서 있는 사람 키(m, 헬멧 · 신발 포함)
 def view(t):
-    k = E(t, TC - .5, 31.); g = E(t, 32., 39.); C = C0 + np.array((.42, -.55, .02)) * k + np.array((.10, -.12, 0)) * g + np.array((.03 * math.sin(t * .9), .02 * math.sin(t * .7 + 1), .012 * math.sin(t * 1.3))); L = L0 + np.array((0, 0, -.75)) * k + np.array((0, 0, .1)) * g
+    k = E(t, TC - .5, 31.); o = 1 - E(t, TC, 31.4); g = E(t, 32., 39.); C = C0 + np.array((.42, -.55, .02)) * k + np.array((.10, -.12, 0)) * g + np.array((.03 * math.sin(t * .9), .02 * math.sin(t * .7 + 1), .012 * math.sin(t * 1.3))); L = L0 + np.array((0, 0, -.75)) * k + np.array((0, 0, .1)) * g
     th = .185 * E(t, 33., 36.); d = L - C; L = C + np.array((d[0] * math.cos(th) - d[1] * math.sin(th), d[1] * math.cos(th) + d[0] * math.sin(th), d[2])); return C, L, K0 * 1.03      # 지시할 때: 모여 선 대원 쪽으로 천천히 돌린다
+TB = 35.5; BP = lambda t, d=0: X.burst(t - TB - d, .10, .22, .85) * (1 - E(t, 36.3, 36.68))      # 불길이 확 터지는 순간: 되풀이가 시작되기 전에 잦아든다
+TH = 29.5      # 「지휘권」 표찰이 넘어가는 때
 LP, PER = 413 / 24 + 20, 584 / 24 - 20      # 되풀이 시작 · 한 바퀴: 이 뒤의 자세는 모두 이 박자로 돌아 이음매가 없다
 def cyc(c, seq, t, t0=LP, f=.11):      # seq = [(칸, 초), …] 합이 한 바퀴
     x = (t - t0) % PER; a = 0
@@ -94,6 +96,7 @@ def frame(t):
     for i, u in enumerate((22., 25.8)): vs = v.at(u, .3); x, y = sc(u, .3, 3.9); smoke(I, t * 1.2 + 3 + i * 1.9, x, y, 7 * vs.S, 1.1, .5, (.7, .68, .7))      # 입구 위로 새어 오르는 연기
     # 창불: 먼 창부터
     for i, (a0, ht, al) in enumerate(((39.1, 1.1, 1.), (34.4, 1.25, 1.), (29.7, 1.35, 1.), (25., 1.05, 1.), (20.3, .8, .9))):
+        ht = ht * (1 + BP(t, .06 * i) * (.55, .75, .95, .75, .5)[i])
         q = f4(int(t * 25 + i * 37)); q = q[:, ::-1] if i % 2 else q; vs = v.at(a0 + 1.7, 0); x, y = sc(a0 + 1.7, .2, 5.3); Q = [(2 * a0 + 3.4 - p[0], *p[1:]) if i % 2 else p for p in winq(a0, 3.4, 4.7, ht)]; Q = [Q[1], Q[0], Q[3], Q[2]] if i % 2 else Q; quad(I, q, [sc(*p) for p in Q], al); glow(I, x, y, 2.4 * vs.S, (.02, .20, .62), .34 * fl); xg, yg = sc(a0 + 1.7, 3.2, 0); glow(I, xg, yg, 1.7 * vs.S, (.02, .16, .46), .16 * fl)
         x, y = sc(a0 + 1.9, .4, 4.7 + 3.6 * ht); smoke(I, t * 1.15 + i * 1.3, x, y, 12 * vs.S, 1.0, .80 * al, (.66, .63, .66))
     # 길에 번지는 불빛
@@ -124,6 +127,7 @@ def frame(t):
         if q > 0:      # 급히 뛰어와 멈춘다
             d = 2.9 * (q - .15) if q > .3 else 2.9 * q * q / .6; c = S['lfj'][int(math.floor(-(q - .3) * 2.9 / 1.75 * 8)) % 8 if q > .3 else (0 if q > .2 else 1)]      # 마지막 한 걸음: 발을 디디며 속도를 줄인다
             return put(I, v, [(c, 1.)] if q > .09 else [(c, q / .09), (S[n][4 * r], 1 - q / .09)], u + d * .93, w_ + d * .36, t, ph, .96)
+        if TB + .12 + .1 * (ph % 1) < t < 36.62: return put(I, v, [(S[n][4 * r + 2], 1.)], u, w_, t, ph, .96)      # 터지는 소리에 모두 올려다본다
         put(I, v, cyc(S[n][4 * r:4 * r + 4], [(0, .9), (3, .8), (0, .5), (2, .9), (0, .4), (1, .35), (0, .45)], t, LP + ph), u, w_, t, ph, .96)
     if t > 32.2: [add(m[0], m[1], lambda m=m: man(*m)) for m in MEN]
     ou = O2.at(t)[:2] if t > O2.t0 else (15.3, 10.9); add(*ou, lambda: TG.update(o=offi())); add(16.9, 11.65, lambda: TG.update(b=boss()))
@@ -131,11 +135,20 @@ def frame(t):
     # 얼굴 · 옷에 번지는 불빛(화면 전체에 옅게), 불티 · 재
     I = I + (I * F([.0, .05, .16]) * fl * np.clip(1.2 - np.hypot((xx - W * .5) / (W * .5), (yy - H * .35) / (H * .7)), 0, 1)[..., None]); R = np.random.RandomState(5)
     for i in range(80): a, b, c_, s = R.rand(4); x = ((a * 1.3 + .05 * math.sin(t * (1 + c_) + i) + t * (.02 + .05 * s)) % 1.3 - .15) * W; y = ((b - t * (.05 + .12 * c_)) % 1.) * H; r = .9 + 2.6 * s ** 3; glow(I, x, y, r, (.08, .45, 1.), .9 * (.5 + .5 * math.sin(t * 9 + i))) if i % 5 < 3 else A.shade2(I, x, y, r, .45)
-    I = tags(I, TG, t); g = 1 - .20 * np.clip(np.hypot((xx - W * .33) / (W * .62), (yy - H / 2) / (H * .74)) - .55, 0, 1); return np.clip(A.cover(I * g[..., None], t, TC), 0, 255).astype(np.uint8)
+    b = BP(t)
+    if b > .01:
+        x, y = sc(30.5, .3, 5.6); vs = v.at(30.5, .3); I = X.lit(I, (x, y), 12 * vs.S, b * .8); R2 = np.random.RandomState(21); q = t - TB
+        for i in range(90): a, c_, e_, s = R2.rand(4); an = -math.pi / 2 + (a - .5) * 2.6; d = (4 + 15 * c_) * vs.S * (1 - math.exp(-q * 1.7)); xx_ = x + (e_ - .5) * 17 * vs.S + math.cos(an) * d; yy_ = y + math.sin(an) * d * .8 + 3.2 * vs.S * q * q; X.spark(I, xx_, yy_, math.cos(an) * d * .05, math.sin(an) * d * .04 + 3.2 * vs.S * q * .10, max(1., .030 * (.5 + s) * vs.S), min(1, b * 2.2) * (.5 + .5 * c_))
+    I = tags(I, TG, t); g = 1 - .20 * np.clip(np.hypot((xx - W * .33) / (W * .62), (yy - H / 2) / (H * .74)) - .55, 0, 1); return fin(I * g[..., None], t, v)
 from PIL import Image, ImageDraw
 def tags(I, TG, t):
     f = D.FT(34); im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); o = min(1, max(0, (t - TC - .3) / .5)); k = E(t, 31.6, 32.1)
     for q, s, c, a in ((TG['b'], '지휘대장', (178, 62, 12), 1), (TG['o'], '선착대장', (40, 58, 92), 1 - k), (TG['o'], '단위지휘관(선착대장)', (40, 58, 92), k)):
         if a * o <= .01: continue
         x, y = q[0], q[1] - 30; l = f.getlength(s) / 2 + 20; x = max(x, l + 12); k_ = int(240 * a * o); d.rounded_rectangle((x - l, y - 28, x + l, y + 24), 8, fill=(*c, k_)); d.text((x, y - 2), s, font=f, fill=(255, 255, 255, int(255 * a * o)), anchor='mm')
+    # 「지휘권」 표찰: 선착대장 머리 위에서 지휘대장에게 넘어간다
+    k = E(t, TH, TH + .95); p, q = TG['o'], TG['b']; a = np.array((p[0], p[1] - 92)); b = np.array((q[0], q[1] - 92)); c = a + (b - a) * k + np.array((0, -110 * math.sin(math.pi * k))); z = t - TH - .95; X.chip(d, *c, '지휘권', o, 1 + .22 * math.sin(math.pi * k) + (.20 * math.exp(-z * 5) * math.cos(z * 16) if z > 0 else 0))
     m = np.asarray(im, F); a = m[..., 3:] / 255; return I * (1 - a) + m[..., 2::-1] * a
+def fin(I, t, v):
+    if t < TC + .7: k = 1 - min(1, (t - TC) / .7); I = X.zoomblur(I, v(16.1, 11.3, 1.3), 1 + .55 * k ** 2.2, .13 * k ** 2)      # 파고든 끝: 제 크기로 또렷해진다
+    return np.clip(X.shake(I, t, TB + .04, 13, .8), 0, 255).astype(np.uint8)

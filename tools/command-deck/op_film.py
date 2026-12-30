@@ -4,7 +4,7 @@ import os, sys, math, numpy as np, cv2
 os.environ['NO'] = 'cast,fire,smoke'
 from concurrent.futures import ProcessPoolExecutor
 import op_drone as D
-from op_pose import key
+from op_pose import key; import op_fx as X, op_yard as YD
 cv2.setNumThreads(1); F = np.float32; W, H, FPS = 1920, 1080, 24; SP = '/tmp/claude-0/s/181949613437/scratchpad/'; G = SP + 'op4/'; E = D.E
 def geom(t, path=None):
     o = D.PATH; D.PATH = path or o; D.GEO = []; D.chase(t); q = D.GEO; D.GEO = None; D.PATH = o; return q[0], q[1:]
@@ -33,19 +33,19 @@ def depth(cam, polys, k=1.):
         if q[:, 0].max() < 0 or q[:, 0].min() > w or q[:, 1].max() < 0 or q[:, 1].min() > h: continue
         PL.append((*n, n @ V[0])); cv2.fillPoly(ID, [np.int32(np.clip(q, -30000, 30000) * 16)], len(PL) - 1, cv2.LINE_8, 4)
     P = F(PL)[ID]; y, x = np.mgrid[0:h, 0:w].astype(F); r = P[..., 0] * (x + .5 - w / 2) / f - P[..., 1] * (y + .5 - h / 2) / f + P[..., 2]; r = np.where(np.abs(r) < 1e-6, 1e-6, r); z = P[..., 3] / r; z[ID == 0] = 0; z[(z < 0) | (z > 5000)] = 4000; return z
-PT = {'n0': (0., 'd'), 'n1': (1.5, 'd'), 'n2': (3., 'd'), 'n3': (4.5, 'd'), 'n4': (6., 'd'), 'n5': (7.1, 'd'), 'm0': 0., 'c1': .3, 'm1': 1.3, 'm2': 2.3, 'm3': 3.4, 'c2': 4.5, 'm4': 5.9, 'm6': 7.1, 'm5': 8.2}; PLT = {}; SKIP = set(os.environ.get('SKIP', '').split(','))
+PT = {'n0': (0., 'd'), 'n1': (1.5, 'd'), 'n2': (3., 'd'), 'n3': (4.5, 'd'), 'n4': (6., 'd'), 'n5': (7.1, 'd'), 'm0': 0., 'c1': .3, 'm1': 1.3, 'm2': 2.3, 'm3': 3.4, 'c2': 4.5, 'm4': 5.9, 'm6': 7.1, 'm5': 8.2}; PLT = {}; NB = {}; SKIP = set(os.environ.get('SKIP', '').split(','))
 def plates():
     if PLT: return PLT
     for k, t in PT.items():
         t, pth = t if isinstance(t, tuple) else (t, 'c')
         if not os.path.exists(G + k + '/out.png') or k in SKIP: continue
-        a = cv2.imread(G + k + '/out.png'); a = cv2.resize(a, (2560, 1440), interpolation=cv2.INTER_LANCZOS4); b = cv2.GaussianBlur(a, (0, 0), 1.6); a = cv2.addWeighted(a, 1.35, b, -.35, 0); c, p = geom(t, pth); cam = Cam(c, 2560, 1440); PLT[k] = (t if pth == 'd' else t + (0 if t > 8 else 30), cam, a, cv2.dilate(depth(cam, p, .5), np.ones((3, 3))))
+        a = cv2.imread(G + k + '/out.png'); a = cv2.resize(a, (2560, 1440), interpolation=cv2.INTER_LANCZOS4); b = cv2.GaussianBlur(a, (0, 0), 1.6); a = cv2.addWeighted(a, 1.35, b, -.35, 0); c, p = geom(t, pth); cam = Cam(c, 2560, 1440); PLT[k] = (t if pth == 'd' else t + (0 if t > 8 else 30), cam, a, cv2.dilate(depth(cam, p, .5), np.ones((3, 3)))); NB[k] = YD.near(cam, PLT[k][3]); PLT[k] += (k,)
     return PLT
 SKY = []
 def sky_(rx, ry, cam):
     """하늘: 높이에 따른 색(첫 밑판) + 지평선의 산 · 먼 공장 띠(둘째 밑판) — 가까운 굴뚝이 겹쳐 비치지 않게 따로 만든다"""
     if not SKY:
-        t, pc, im, dz = plates()['c1' if 'c2' not in PLT else 'c2']; ok = cv2.erode((cv2.resize(dz, (pc.w, pc.h), interpolation=cv2.INTER_NEAREST) == 0).astype(np.uint8), np.ones((9, 25)))
+        t, pc, im, dz, *_ = plates()['c1' if 'c2' not in PLT else 'c2']; ok = cv2.erode((cv2.resize(dz, (pc.w, pc.h), interpolation=cv2.INTER_NEAREST) == 0).astype(np.uint8), np.ones((9, 25)))
         AZ = np.linspace(-60, 60, 3000); EL = np.linspace(-1.5, 40, 1660); a_, e_ = np.meshgrid(np.radians(AZ), np.radians(EL)); h0 = math.atan2(pc.f[1], pc.f[0]); s_ = 1 if np.dot(pc.rt, [-math.sin(h0), math.cos(h0), 0]) > 0 else -1; d = np.stack([np.cos(e_) * np.cos(h0 + s_ * a_), np.cos(e_) * np.sin(h0 + s_ * a_), np.sin(e_)], 2)
         z = d @ pc.f; mx, my = F(pc.w / 2 + pc.F * (d @ pc.rt) / np.maximum(z, .05)), F(pc.h / 2 - pc.F * (d @ pc.up) / np.maximum(z, .05)); inn = (z > .3) & (mx > 2) & (mx < pc.w - 3) & (my > 2) & (my < pc.h - 3); P = cv2.remap(im, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(F); m = (cv2.remap(ok, mx, my, cv2.INTER_NEAREST) > 0) & inn
         g = np.zeros((len(EL), 3)); n = np.zeros(len(EL)); up = EL > 4.2
@@ -65,13 +65,14 @@ def ground(t):
     c, polys = geom(t); cam = Cam(c); z = depth(cam, polys); y, x = np.mgrid[0:H, 0:W].astype(F); rx, ry = (x + .5 - W / 2) / cam.F, -(y + .5 - H / 2) / cam.F; sky = z == 0; Z = np.where(sky, 1., z)[..., None]
     ray = rx[..., None] * F(cam.rt) + ry[..., None] * F(cam.up) + F(cam.f); X = ray * Z + np.where(sky[..., None], 0, F(cam.C)); acc, ws = np.zeros((H, W, 3)), np.zeros((H, W)); last = None
     dm = min(abs(q[0] - t) for q in plates().values()); P = sorted(plates().values(), key=lambda q: abs(q[0] - t), reverse=True)
-    for tp, pc, im, dz in P:
+    yd = (np.abs(X[..., 2]) < .05) & (X[..., 1] > 17.6) & (X[..., 1] < 46) & ~sky; bad = np.zeros((H, W), F)
+    for tp, pc, im, dz, kn in P:
         if (abs(tp - t) < 3 and math.exp(-((abs(tp - t)) ** 2 - dm ** 2) / .22 ** 2) < 1e-14) or (tp > 15 and np.linalg.norm(pc.C - cam.C) > 26) or (3 <= abs(tp - t) and tp < 15): continue
         d = X - np.where(sky[..., None], 0, F(pc.C)); vz = d @ F(pc.f); ok = vz > .4; q = np.where(ok, vz, 1.); mx, my = pc.w / 2 + pc.F * (d @ F(pc.rt)) / q - .5, pc.h / 2 - pc.F * (d @ F(pc.up)) / q - .5
         col = cv2.remap(im, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(F); edge = np.clip(np.minimum(np.minimum(mx, pc.w - mx), np.minimum(my, pc.h - my)) / 60, 0, 1) * ok
         dd = cv2.remap(dz, mx * .5, my * .5, cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE); vis = np.where(sky, dd < .5, (np.abs(dd - vz) < .35 + .03 * vz)).astype(F); vis = cv2.GaussianBlur(vis, (0, 0), 1.2)
-        sharp = np.clip(np.where(sky, 1, z / q), .15, 1.3) ** 2.5; near = math.exp(-((abs(tp - t)) ** 2 - dm ** 2) / .22 ** 2) if abs(tp - t) < 3 else 2e-4 * (math.exp(-(np.linalg.norm(pc.C - cam.C) / 14) ** 2) + .02) if tp > 15 else 0; wt = edge * vis * sharp * near + 1e-9 * edge * max(near, 1e-9) + 1e-22 * max(near, 1e-9); acc += col * wt[..., None]; ws += wt
-    I = F(acc / ws[..., None]); s = cv2.GaussianBlur(sky.astype(F), (0, 0), .7)[..., None]; return cam, I * (1 - s) + sky_(rx, ry, cam) * s if sky.any() else I, z
+        sharp = np.clip(np.where(sky, 1, z / q), .15, 1.3) ** 2.5; near = math.exp(-((abs(tp - t)) ** 2 - dm ** 2) / .22 ** 2) if abs(tp - t) < 3 else 2e-4 * (math.exp(-(np.linalg.norm(pc.C - cam.C) / 14) ** 2) + .02) if tp > 15 else 0; wt = edge * vis * sharp * near + 1e-9 * edge * max(near, 1e-9) + 1e-22 * max(near, 1e-9); bb = cv2.remap(NB[kn], mx * .5, my * .5, cv2.INTER_NEAREST) > 0; b2 = yd & bb; bad += np.where(b2, wt, 0); wt = np.where(b2, wt * 1e-7, wt); acc += col * wt[..., None]; ws += wt
+    I = F(acc / ws[..., None]); k = np.where(yd, bad / (bad + ws), 0); k = cv2.GaussianBlur(F(k), (0, 0), 7)[..., None] * yd[..., None]; I = I * (1 - k) + YD.floor(X, {q[-1]: q[:4] for q in PLT.values()}) * k; I *= np.where(yd, YD.contact(X), 1)[..., None]; I = F(YD.boxes(I, X, cam)); s = cv2.GaussianBlur(sky.astype(F), (0, 0), .7)[..., None]; return cam, I * (1 - s) + sky_(rx, ry, cam) * s if sky.any() else I, z
 # ── 조각 ──
 def spr(n, box=None):
     a = cv2.imread(G + n + '/out.png'); a = cv2.resize(a, (1672, 941)) if a.shape[1] > 1500 else a; c, al = key(a); al = cv2.erode(al.astype(F), np.ones((2, 2))); q = np.dstack([c * al[..., None], al * 255]).astype(F)
@@ -162,6 +163,7 @@ def HOLE(I, cam, t):      # 지붕을 뚫고 나온 자리: 그을음 → 검은
     for i in range(5): d, _ = cam.sc([(27 + 2 * i, -9.2 + .8 * math.sin(i * 2.), 9.6)]); glow(I, *d[0], (1.0 + .25 * math.sin(t * 13 + i * 2.2)) * u, (.10, .50, 1.), .75)
 def on(t, k): p = (t * 2.2 + k) % 1; return max(0., 1 - abs(p - .15) / .13) + max(0., 1 - abs(p - .42) / .13)
 LAMP = dict(cmd=((480, 122), (700, 100)), res=((330, 55), (480, 45)), bus=((255, 60), (400, 45)))
+TF = 3.9      # 달리는 동안 앞 공장 지붕으로 불기둥이 솟는 때
 def frame(t):
     S = sprites(); cam, I, z = ground(t); I = I * F([.97, .95, .97]); LD = sorted(((D.travel(t, D.STOP[n], D.LAG[n]), n) for n in D.STOP)); I0 = None
     # 연기 기둥: 앞 건물 뒤로
@@ -184,6 +186,7 @@ def frame(t):
         for sd, ph in ((-1, 0), (1, .5)): c0, zc = cam.sc([(u + 1, v + w_ / 2 + sd * 2.6, 0)]); zc[0] > 3 and glow(I, *c0[0], 1.5 * cam.F / zc[0], (.05, .04, .62), .30 * on(t + .1 * len(n), ph))
         c0, zc = cam.sc([(u - 6, v + w_ / 2, 0)]); zc[0] > 3 and glow(I, *c0[0], 2.4 * cam.F / zc[0], (.45, .62, .7), .16)      # 앞을 비추는 전조등
     # 조각: 오른쪽 길가 → 전봇대 → 출동대 → 왼쪽 길가 → 나무 (같은 줄에서는 먼 것부터)
+    I = X.fireball(I, t, t - TF, base[0, 0], base[0, 1] - .3 * cam.F / zz[0], cam.F / zz[0]) if t > TF else I
     J = []
     for l, w_, n, u, v, d, hz_ in cars:
         k = n + ('-' if d < 0 else '+'); k = k if k in S else SUB.get(k)
@@ -221,6 +224,8 @@ def frame(t):
     if 'pump-' in S:
         for k, u, l in (('tank-', -1.4, 7.6), ('pump-', 7.7, 7.)): J.append((2.5, u, lambda k=k, u=u, l=l: (lambda M: None if M is None else over(I, S[k][0], M))(fit(cam, S[k][1], u, l, 3.5, 2.4, -1))))
     for *_, f in sorted(J, key=lambda q: q[:2]): f()
+    if t > TF: gb = X.burst(t - TF, .1, .3, 1.2); I = I * (1 + F([.0, .05, .11]) * gb)      # 번쩍: 길과 차가 함께 밝아진다
+    dv = np.array([-1., 0, 0]); zc = float(dv @ cam.f); c = (W / 2 + cam.F * float(dv @ cam.rt) / zc, H / 2 - cam.F * float(dv @ cam.up) / zc) if zc > .2 else (W / 2, H * .4); I = X.speed(I, c, .015 * (1 - E(t, 5.6, 7.2)) + .05 * E(t, 6.6, 7.6)); I = cv2.warpAffine(F(I), np.float64([[1.008, 0, 2.6 * math.sin(t * 9.1) * math.sin(t * 3.7) - .004 * W], [0, 1.008, 2.4 * math.sin(t * 11.3 + 1) * math.sin(t * 4.9) - .004 * H]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); I = X.shake(I, t, TF + .25, 15, 1.)
     return finish(I, t, cam)
 def finish(I, t, cam=None):
     R = np.random.RandomState(11)      # 재 · 불티: 화면 앞을 스친다
