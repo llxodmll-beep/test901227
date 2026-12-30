@@ -7577,7 +7577,7 @@
      "y": 568,
      "w": 526,
      "h": 232,
-     "src": "media/iso/act2-handover-u-k.webp",
+     "src": "media/iso/act2-handover-u-k-gl.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -7713,7 +7713,7 @@
      }
     ]
    },
-   "notes": "[그림] 07 장면 열 컷에서 오려 낸 선명한 판(act2-*.jpg)이다. 2026-12-26: 대원 · 지휘관의 헬멧을 챙 달린 옛 모양에서 16 · 17장과 같은 챙 없는 둥근 헬멧(형광 반사 조각 · 목 가리개)으로 바꿨다(tools/iso-ref/acts2.py). 동작 하나씩은 07 동작 ① · ②.\n[말할 것] 하차 → 이동 → 진입 · 펌프 조작 → 인수인계 → 정리. 6컷 장면의 순서와 같다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/act2-handover.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: act2-dismount.jpg · act2-hose-in.jpg · act2-pump.jpg · act2-run-k.webp",
+   "notes": "[그림] 07 장면 열 컷에서 오려 낸 선명한 판(act2-*.jpg)이다. 2026-12-26: 대원 · 지휘관의 헬멧을 챙 달린 옛 모양에서 16 · 17장과 같은 챙 없는 둥근 헬멧(형광 반사 조각 · 목 가리개)으로 바꿨다(tools/iso-ref/acts2.py). 동작 하나씩은 07 동작 ① · ②.\n[말할 것] 하차 → 이동 → 진입 · 펌프 조작 → 인수인계 → 정리. 6컷 장면의 순서와 같다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/act2-handover.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: act2-dismount.jpg · act2-hose-in.jpg · act2-pump.jpg · act2-run-k.webp\n[지난 판] 2026-12-31 에 맨손이던 지휘관 손을 검은 장갑으로 바꿨다. 전에 쓰던 그림: act2-handover-u-k.webp",
    "tr": "morph"
   },
   {
@@ -14545,7 +14545,7 @@
      "y": 242,
      "w": 830,
      "h": 620,
-     "src": "media/iso/scene-handover-h-u-k-b8.webp",
+     "src": "media/iso/scene-handover-h-u-k-b8-gl.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -14578,7 +14578,7 @@
      }
     ]
    },
-   "notes": "\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/scene-handover-h.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: scene-handover-h-u-k.webp",
+   "notes": "\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/scene-handover-h.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: scene-handover-h-u-k.webp\n[지난 판] 2026-12-31 에 맨손이던 지휘관 손을 검은 장갑으로 바꿨다. 전에 쓰던 그림: scene-handover-h-u-k-b8.webp",
    "tr": "zoom"
   },
   {
@@ -14979,7 +14979,7 @@
      "y": 568,
      "w": 320,
      "h": 286,
-     "src": "media/iso/scene-handover-h-u-k-b8.webp",
+     "src": "media/iso/scene-handover-h-u-k-b8-gl.webp",
      "fit": "cover",
      "radius": 10,
      "px": 100,
@@ -15154,7 +15154,7 @@
      }
     ]
    },
-   "notes": "[클릭 1] 4~6컷 [클릭 2] 결론.\n[그림] Codex $imagegen 으로 받은 장면(2026-12-24). 칸에는 왼쪽 빈 곳만 덜어 내고 장면은 위아래를 자르지 않았다 — 원본은 왼쪽 40%가 비어 있다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/scene-dismount-h.jpg · iso/scene-handover-h.jpg · iso/scene-overhaul-h.jpg · iso/scene-sizeup-h.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: scene-dismount-h-u-k.webp · scene-entry-h-k.webp · scene-handover-h-u-k.webp · scene-sizeup-h-u-k.webp",
+   "notes": "[클릭 1] 4~6컷 [클릭 2] 결론.\n[그림] Codex $imagegen 으로 받은 장면(2026-12-24). 칸에는 왼쪽 빈 곳만 덜어 내고 장면은 위아래를 자르지 않았다 — 원본은 왼쪽 40%가 비어 있다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/scene-dismount-h.jpg · iso/scene-handover-h.jpg · iso/scene-overhaul-h.jpg · iso/scene-sizeup-h.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: scene-dismount-h-u-k.webp · scene-entry-h-k.webp · scene-handover-h-u-k.webp · scene-sizeup-h-u-k.webp\n[지난 판] 2026-12-31 에 맨손이던 지휘관 손을 검은 장갑으로 바꿨다. 전에 쓰던 그림: scene-handover-h-u-k-b8.webp",
    "tr": "morph"
   },
   {
@@ -15408,7 +15408,7 @@
      "y": 242,
      "w": 346,
      "h": 310,
-     "src": "media/iso/scene-handover-h-u-k-b8.webp",
+     "src": "media/iso/scene-handover-h-u-k-b8-gl.webp",
      "fit": "cover",
      "radius": 10,
      "px": 100,
@@ -15548,7 +15548,7 @@
      }
     ]
    },
-   "notes": "[클릭 1] 지시문 [클릭 2] 결론.\n[주의] 받은 7장 가운데 1번(표지용 도착 장면)은 건물 · 카메라가 다른 컷과 다르다. 그래서 6컷 흐름에는 7번(하차)을 넣고 1번은 표지에만 썼다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/scene-handover-h.jpg · iso/scene-sizeup-h.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: scene-entry-h-k.webp · scene-handover-h-u-k.webp · scene-sizeup-h-u-k.webp",
+   "notes": "[클릭 1] 지시문 [클릭 2] 결론.\n[주의] 받은 7장 가운데 1번(표지용 도착 장면)은 건물 · 카메라가 다른 컷과 다르다. 그래서 6컷 흐름에는 7번(하차)을 넣고 1번은 표지에만 썼다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/scene-handover-h.jpg · iso/scene-sizeup-h.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: scene-entry-h-k.webp · scene-handover-h-u-k.webp · scene-sizeup-h-u-k.webp\n[지난 판] 2026-12-31 에 맨손이던 지휘관 손을 검은 장갑으로 바꿨다. 전에 쓰던 그림: scene-handover-h-u-k-b8.webp",
    "tr": "morph"
   },
   {
@@ -15702,7 +15702,7 @@
      "y": 242,
      "w": 830,
      "h": 620,
-     "src": "media/iso/g-assign-h-u-k.webp",
+     "src": "media/iso/g-assign-h-u-k-gl.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -15735,7 +15735,7 @@
      }
     ]
    },
-   "notes": "\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/g-assign-h.jpg.",
+   "notes": "\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/g-assign-h.jpg.\n[지난 판] 2026-12-31 에 맨손이던 지휘관 손을 검은 장갑으로 바꿨다. 전에 쓰던 그림: g-assign-h-u-k.webp",
    "tr": "zoom"
   },
   {
@@ -17013,7 +17013,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/g-assign-h-u-k.webp",
+     "src": "media/iso/g-assign-h-u-k-gl.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -17268,7 +17268,7 @@
      "y": 568,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/g-handover-h-u-k-b8.webp",
+     "src": "media/iso/g-handover-h-u-k-b8-gl.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -17408,7 +17408,7 @@
      }
     ]
    },
-   "notes": "[그림] 「현장지휘관 실기평가표 해설」 교안을 만들며 받은 미니어처 그림(Codex $imagegen · 2026-12-25) — 그림 보관함에서 「실기평가표 해설」로 찾는다.\n[말할 것] 06의 여섯 컷과 같은 건물 · 같은 카메라다. 임무 지시 · 소방력 배치 · 추가 소방력 요청 · 구조 후가 더해졌다.\n[확인 필요] 컷 이름은 그림 보관함의 이름을 줄인 것이다 — 평가표의 항목 이름과 글자까지 같은지는 대조하지 않았다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/g-after-h2.jpg · iso/g-arrive-h.jpg · iso/g-assign-h.jpg · iso/g-cmd-h.jpg · iso/g-deploy-h.jpg · iso/g-handover-h.jpg · iso/g-request-h.jpg · iso/g-rescue-h.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: g-arrive-h-u-k.webp · g-cmd-h-u-k.webp · g-entry-h-k.webp · g-handover-h-u-k.webp · g-request-h-u-k.webp · g-rescue-h-u-k.webp",
+   "notes": "[그림] 「현장지휘관 실기평가표 해설」 교안을 만들며 받은 미니어처 그림(Codex $imagegen · 2026-12-25) — 그림 보관함에서 「실기평가표 해설」로 찾는다.\n[말할 것] 06의 여섯 컷과 같은 건물 · 같은 카메라다. 임무 지시 · 소방력 배치 · 추가 소방력 요청 · 구조 후가 더해졌다.\n[확인 필요] 컷 이름은 그림 보관함의 이름을 줄인 것이다 — 평가표의 항목 이름과 글자까지 같은지는 대조하지 않았다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/g-after-h2.jpg · iso/g-arrive-h.jpg · iso/g-assign-h.jpg · iso/g-cmd-h.jpg · iso/g-deploy-h.jpg · iso/g-handover-h.jpg · iso/g-request-h.jpg · iso/g-rescue-h.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: g-arrive-h-u-k.webp · g-cmd-h-u-k.webp · g-entry-h-k.webp · g-handover-h-u-k.webp · g-request-h-u-k.webp · g-rescue-h-u-k.webp\n[지난 판] 2026-12-31 에 맨손이던 지휘관 손을 검은 장갑으로 바꿨다. 전에 쓰던 그림: g-assign-h-u-k.webp · g-handover-h-u-k-b8.webp",
    "tr": "morph"
   },
   {
@@ -20019,7 +20019,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/act2-sizeup-u.jpg",
+     "src": "media/iso/act2-sizeup-u-gl.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -20163,7 +20163,7 @@
      "y": 568,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/act2-assign-u-k.webp",
+     "src": "media/iso/act2-assign-u-k-gl.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -20345,7 +20345,7 @@
      }
     ]
    },
-   "notes": "[그림] 07 장면의 열 컷과 평가실 그림에서 동작 하나씩 오려 냄(media/iso/act2-*.jpg · 평가관 셋은 act-eval-*.jpg, 원본 좌표는 tools/iso-ref/acts2.py). 헬멧은 16 · 17장의 챙 없는 둥근 헬멧으로 바꿨다(2026-12-26).\n[쓰는 법] 새 그림을 받을 때 이 칸을 참고 그림으로 붙이고 「이 동작 그대로」라고 적는다.\n[판단] 동작 이름은 그림을 보고 붙인 것이다 — 규정의 용어가 아니다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/act2-assign.jpg · iso/act2-radio.jpg · iso/act2-sizeup.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: act2-dismount-tank.jpg · act2-dismount.jpg · act2-hose-in.jpg · act2-run-k.webp · act2-standby-k.webp",
+   "notes": "[그림] 07 장면의 열 컷과 평가실 그림에서 동작 하나씩 오려 냄(media/iso/act2-*.jpg · 평가관 셋은 act-eval-*.jpg, 원본 좌표는 tools/iso-ref/acts2.py). 헬멧은 16 · 17장의 챙 없는 둥근 헬멧으로 바꿨다(2026-12-26).\n[쓰는 법] 새 그림을 받을 때 이 칸을 참고 그림으로 붙이고 「이 동작 그대로」라고 적는다.\n[판단] 동작 이름은 그림을 보고 붙인 것이다 — 규정의 용어가 아니다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/act2-assign.jpg · iso/act2-radio.jpg · iso/act2-sizeup.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: act2-dismount-tank.jpg · act2-dismount.jpg · act2-hose-in.jpg · act2-run-k.webp · act2-standby-k.webp\n[지난 판] 2026-12-31 에 맨손이던 지휘관 손을 검은 장갑으로 바꿨다. 전에 쓰던 그림: act2-assign-u-k.webp · act2-sizeup-u.jpg",
    "tr": "morph"
   },
   {
@@ -20613,7 +20613,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/act2-handover-u-k.webp",
+     "src": "media/iso/act2-handover-u-k-gl.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -20757,7 +20757,7 @@
      "y": 568,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/act2-check-u.jpg",
+     "src": "media/iso/act2-check-u-gl.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -20988,7 +20988,7 @@
      }
     ]
    },
-   "notes": "[그림] 07 장면의 열 컷과 평가실 그림에서 동작 하나씩 오려 냄(media/iso/act2-*.jpg · 평가관 셋은 act-eval-*.jpg, 원본 좌표는 tools/iso-ref/acts2.py). 헬멧은 16 · 17장의 챙 없는 둥근 헬멧으로 바꿨다(2026-12-26).\n[쓰는 법] 새 그림을 받을 때 이 칸을 참고 그림으로 붙이고 「이 동작 그대로」라고 적는다.\n[판단] 동작 이름은 그림을 보고 붙인 것이다 — 규정의 용어가 아니다.\n[주의] 평가실 세 칸은 기동복(주황 + 남색 · 등에 「소방 119」)이다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/act2-check.jpg · iso/act2-handover.jpg · iso/act2-request.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: act2-pump.jpg",
+   "notes": "[그림] 07 장면의 열 컷과 평가실 그림에서 동작 하나씩 오려 냄(media/iso/act2-*.jpg · 평가관 셋은 act-eval-*.jpg, 원본 좌표는 tools/iso-ref/acts2.py). 헬멧은 16 · 17장의 챙 없는 둥근 헬멧으로 바꿨다(2026-12-26).\n[쓰는 법] 새 그림을 받을 때 이 칸을 참고 그림으로 붙이고 「이 동작 그대로」라고 적는다.\n[판단] 동작 이름은 그림을 보고 붙인 것이다 — 규정의 용어가 아니다.\n[주의] 평가실 세 칸은 기동복(주황 + 남색 · 등에 「소방 119」)이다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/act2-check.jpg · iso/act2-handover.jpg · iso/act2-request.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: act2-pump.jpg\n[지난 판] 2026-12-31 에 맨손이던 지휘관 손을 검은 장갑으로 바꿨다. 전에 쓰던 그림: act2-check-u.jpg · act2-handover-u-k.webp",
    "tr": "morph"
   },
   {
@@ -50818,5 +50818,5 @@
    "tr": "morph"
   }
  ],
- "modified": "2026-12-30T22:51:16.000Z"
+ "modified": "2026-12-30T23:08:57.000Z"
 }
