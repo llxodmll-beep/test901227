@@ -1,0 +1,9 @@
+$imagegen
+Attached images, in order: 1) style.png = target render quality and lighting mood (premium 3D miniature figure look, crisp micro detail, cinematic rim light, warm fire glow on dark cool shadows). 2) car1 = Korean fire COMMAND van (red with white side band). 3) car2 = PUMP engine (orange). 4) car3 = RESCUE truck (orange, folded crane at the rear). 5) car4 = RESCUE BUS (red with white band). 6) place.jpg = Korean factory district building types.
+Use the vehicles exactly as shown: same shapes, colours, checker stripes, red "119" marks. No manufacturer logos, unreadable plates. Do not copy the display bases.
+Create ONE cinematic 16:9 frame, premium high-detail 3D miniature diorama render (not flat illustration, no black outlines), shot by a DRONE.
+Scene: early evening blue hour with a thin orange horizon, a dense Korean industrial complex: long corrugated-metal factories with blue roofs, warehouses, storage tanks, containers, utility poles, street lights just turned on.
+MAIN SUBJECT, large and sharp: a convoy of exactly four Korean fire vehicles driving on the right-hand side of a wide two-way factory road, in this order from the front: 1 command van, 2 pump engine, 3 rescue truck, 4 rescue bus. Even spacing, all wheels on the asphalt, all facing the same travel direction, red emergency lights glowing and reflecting on the slightly wet road, headlights on. Civilian cars have pulled over to the side.
+SECONDARY, partly visible: ahead along the road, one factory with an early-stage fire - dark smoke rising from one roof ventilator and orange glow in only two or three windows. Not engulfed, the roof is intact.
+No people, no text other than 119, no watermark, no UI.
+Camera: drone flying low and close behind-and-beside the convoy, about 12 m high, three-quarter rear view, the rescue bus is nearest and the command van leads toward the burning factory in the upper part of the frame. Save it as out.png in this folder, do not draw it with code.

@@ -1,0 +1,6 @@
+$imagegen
+Edit the FIRST attached image (in.png). The second image (front.png) is the same scene from the front and is the reference for firefighters and light. Keep camera, building, vehicle, hoses, poses and composition exactly. Change only:
+1) The four firefighters look exactly like in front.png: matte black dome helmets WITHOUT brim, two horizontal yellow-green reflective bars on the back of the helmet, tan cloth neck cover, beige suits with yellow-green/silver bands, silver cylinders.
+2) Thin grey smoke drifts out of the top edge of the open loading door and there is a dim orange glow deep inside; racks faintly visible.
+3) Sky and colour grade like front.png: deep blue dusk clouds with only a thin orange-pink band at the horizon, no visible sun disc; less saturated yellow.
+Output the full 16:9 image, save it as out.png in this folder. Do one generation pass. Do not draw it with code.

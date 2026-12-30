@@ -1,0 +1,7 @@
+$imagegen
+Edit the FIRST attached image (in.png). Second image (van.jpg) is only the reference for the leading command van. Keep the premium 3D miniature render look, dusk lighting, wet road, all four fire vehicles, their order and their three-quarter rear view. Change ONLY:
+1) Road markings, Korean right-hand traffic: the convoy travels away from the camera on the right half of the road. The single solid YELLOW centre line must run along the LEFT side of the convoy; the oncoming half of the road lies further left and is empty; the right side of the convoy has a white dashed lane line, then one lane, then the white edge line and the kerb. No yellow line beside the left kerb.
+2) Camera a little higher and wider, like a drone at 20 m following from behind, so more of the industrial complex (many blue corrugated roofs) is visible.
+3) The factory far ahead at the upper right: early-stage fire, flames visible in two windows with light soot, dark smoke rising from one round roof ventilator (not a chimney). Roof intact.
+4) No manufacturer badges, unreadable plates.
+Output the full 16:9 image. Save it as out.png in this folder. Do not draw it with code.

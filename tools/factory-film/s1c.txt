@@ -1,0 +1,6 @@
+$imagegen
+Edit the FIRST attached image (in.png). Keep camera, composition, lighting, colours, buildings and all vehicles exactly the same, changing ONLY these points:
+1) The rescue bus at the back (red/white): the side we see is the driver's LEFT side. Korean buses have no passenger door there. Replace the folding door with the same row of curtained windows and continuous red/white stripes. Keep "119".
+2) Remove every manufacturer badge from the front grilles of all fire trucks and civilian cars (plain grille).
+3) The burning factory on the left: keep it an early-stage fire, but make the smoke from the roof ventilator denser and taller, and flames visible in just the two windows with light soot above them; faint warm glow on the wall.
+Output the full 16:9 image. Save it as out.png in this folder. Do not draw it with code.
