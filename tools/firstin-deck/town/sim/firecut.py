@@ -9,7 +9,7 @@ F = np.float32; LOOP, XF, SS = 120, 24, 2; cv2.setNumThreads(1); c_ = lambda a: 
 SC = dict(win=dict(k='win', q=[(1186, 418), (1300, 405), (1300, 480), (1186, 490)], b=(1090, -170, 1770, 510), dep=(-13, 16), lean=.60, up=1.62, S=13, e=15, w=680),
           big=dict(k='win', q=[(1186, 418), (1300, 405), (1300, 480), (1186, 490)], b=(1090, -170, 1770, 510), dep=(-13, 16), lean=.60, up=1.62, S=13, e=11, w=680),      # 위층으로 번지는 큰 불(firesim BIG=1)
           front=dict(k='win', q=[(1191, 283), (1306, 284), (1306, 381), (1191, 379)], b=(1080, -330, 1780, 400), dep=(0, 14), lean=.60, up=1.62, S=13, e=15, w=680),
-          room=dict(k='room', q=None, b=(776, 370, 1256, 645), S=13, e=10.5, w=560), mini=dict(k='room', q=None, b=(0, 0, 420, 420), S=2, e=11, w=300), evf=dict(k='ev', q=None, b=(0, 0, 640, 560), S=2.4, e=26, w=560), evb=dict(k='ev', q=None, b=(0, 0, 640, 560), S=13, e=0, w=560))
+          room=dict(k='room', q=None, b=(776, 370, 1256, 645), S=13, e=10.5, w=560), full=dict(k='room', q=None, b=(776, 370, 1316, 645), S=11, e=8, w=1080), mini=dict(k='room', q=None, b=(0, 0, 420, 420), S=2, e=11, w=300), evf=dict(k='ev', q=None, b=(0, 0, 640, 560), S=2.4, e=26, w=560), evb=dict(k='ev', q=None, b=(0, 0, 640, 560), S=13, e=0, w=560))
 def layers(K, C, i):
     q = np.load(L_[i]); X0, X1, Y0, Y1, Z0, Z1 = BOX[C['k']]; Y, D = q['Y'].astype(F) / 255, q['S'].astype(F) / 255 * 1.6; nz, ny, nx = Y.shape; h = (X1 - X0) / nx; xs, ys, zs = X0 + h * (np.arange(nx) + .5), Y0 + h * (np.arange(ny) + .5), Z0 + h * (np.arange(nz) + .5); t = 2 * np.pi * i / LOOP; ZZ, XX = np.meshgrid(zs, xs, indexing='ij')
     if C['k'] == 'win':
@@ -18,6 +18,7 @@ def layers(K, C, i):
         m = (ed * top)[:, None] * np.where((ys < .02)[None, :, None], vic[:, None], 1).astype(F); Y, D = Y * np.where((ys < .02)[None, :, None], vic[:, None], 1).astype(F), D * m
     if K in ('room', 'mini'): Y = Y * (1 - .55 * np.exp(-(ZZ / .30) ** 2) * (.75 + .25 * np.sin(XX * 6 + 3 * t)))[:, None]
     if K == 'room': D = D * (c_((X1 - .1 - XX) / 1.3) * c_((ZZ - .35 - .10 * np.sin(XX * 2.3 + t) - .07 * np.sin(XX * 5 - 2 * t)) / 1.25) ** 1.3)[:, None] * 1.5; Y = Y * c_(ZZ / .10 + .15)[:, None]
+    if K == 'full': g = c_((3.38 - XX) / .45)[:, None]; Y = Y * g * c_(ZZ / .10 + .1)[:, None]; D = D * g * (c_((ZZ - .3) / 1.2))[:, None]; Y = np.clip((Y - .13) / .76, 0, 1) ** 1.2      # 방 전체 연소
     if K == 'mini': g = (c_(1 - (abs(XX + .55) / 1.05) ** 4) * c_((2.35 - ZZ) / .9))[:, None]; g = g * c_((ZZ - .02 - .34 * (abs(XX + .55) / 1.0) ** 2.2) / .60)[:, None]; Y, D = Y * g, D * g * c_((ZZ - .5) / 1.)[:, None]
     if C['k'] == 'ev': g = (c_(np.minimum(XX - X0, X1 - XX) / .8) * c_((5.3 - ZZ + .25 * np.sin(XX * 3 + t)) / 2.4))[:, None]; D = D * g; Y = Y * c_(ZZ / .10 + .15)[:, None] * (1 - .35 * np.exp(-(ZZ / .3) ** 2))[:, None]
     q2 = D.copy()
@@ -44,12 +45,13 @@ def draw(K, C, i):
             r = cv2.remap(g, ((x - X0) / h - .5).astype(F), ((z - Z0) / h - .5).astype(F), cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT)
             if y >= 0: r = r * hole
         else:
-            if K == 'room': A = F([[h * 78.5, 0, 781], [h * -4.5, -h * 90, 635 - 22 * y]])      # 뒤로 갈수록 위로
+            if K in ('room', 'full'): qx = 88. if K == 'full' else 78.5; A = F([[h * qx, 0, 781], [h * -4.5 * (1.27 if K == 'full' else 1), -h * 90, 635 - 22 * y]])      # 뒤로 갈수록 위로
             if K == 'mini': A = F([[h * 175, 0, (2.6 - .55 + .0) * 0 - (-.55 - X0) * 175 + 210], [0, -h * 170, 412 - 6 * y]])
             if C['k'] == 'ev': A = F([[h * 100, 0, 0], [0, -h * 100, 556 + 14 * y]])
             A = A.copy(); A[:, 2] = (A[:, 2] - F(b[:2])) * s; A[:, :2] *= s; r = cv2.warpAffine(g, A, (W, H), flags=cv2.INTER_CUBIC)
         r = np.maximum(r, 0); c = c * (1 - np.minimum(r[..., 3:], 1)) + r
-    if K == 'room': v, u = np.mgrid[0:H, 0:W].astype(F); px, py = (u + .5) / s + b[0], (v + .5) / s + b[1]; c = c * (c_((py - (411 - .061 * (px - 787))) / 1.5) * c_((px - 782) / 1.5) * c_((637 - .057 * (px - 787) - py) / 1.5))[..., None].astype(F)      # 천장 · 왼쪽 벽 · 바닥 앞선 안쪽만
+    if K == 'full': L = cv2.GaussianBlur(c[..., :3], (0, 0), 45 * s); k_ = c_((1307 - (np.arange(W) + .5) / s - b[0]) / 14)[None, :, None] * .80; c = np.dstack([F([.006, .007, .010]) * k_ + L * .10 * k_, np.full((H, W, 1), 1., F) * k_]) * (1 - np.minimum(c[..., 3:], 1)) + c      # 그을린 방
+    if K in ('room', 'full'): v, u = np.mgrid[0:H, 0:W].astype(F); px, py = (u + .5) / s + b[0], (v + .5) / s + b[1]; c = c * (c_((py - (411 - .061 * (px - 787))) / 1.5) * c_((px - 782) / 1.5) * c_((((634 - .072 * (px - 787)) if K == 'full' else 637 - .057 * (px - 787)) - py) / 1.5))[..., None].astype(F)      # 천장 · 왼쪽 벽 · 바닥 앞선 안쪽만
     return c
 def out(q, C):
     c, a = q[..., :3], q[..., 3:]; c = np.where(c > .6, .6 + .4 * (1 - np.exp(-(c - .6) / .4)), c); g = c.mean(2, keepdims=True); c = np.clip(g + (c - g) * 1.12, 0, None); a = np.clip(np.maximum(a, np.clip(c.max(2, keepdims=True) * 1.5, 0, 1)), 0, 1); c = np.clip(c / np.maximum(a, 1e-3), 0, 1) ** (1 / 2.2) * a
