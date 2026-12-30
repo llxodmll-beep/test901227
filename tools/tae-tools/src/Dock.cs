@@ -93,7 +93,7 @@ namespace TaeTools
                 // 매번 읽어서 「지난번 뒤에 눌림」 표시를 비운다(단추 위에서 누른 것으로 나중에 접히지 않게).
                 bool btn = MouseDownSinceLast();
                 var c = Cursor.Position; bool inWin = win.Contains(c) && HitAt(new Point(c.X - win.X, c.Y - win.Y)) != -1;
-                if (inWin || pressed) { idleSince = Environment.TickCount; return; }
+                if (inWin || pressed || RingFreeze > 0) { idleSince = Environment.TickCount; return; }   // 시험 화면(고리 멈춤)에서는 저절로 접지 않음
                 if (btn || Environment.TickCount - idleSince > 6000) { Trace("outside " + (btn ? "click" : "idle") + " collapse"); outside.Stop(); SetExpanded(false); }
             };
             topTimer.Tick += (s, e) => Heal("timer");
