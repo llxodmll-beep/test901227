@@ -1,0 +1,97 @@
+# 차량과 반사광을 뺀 바탕(plate) + 차량별 조각(sprite) 만들기
+import cv2,numpy as np,sys
+cfg=dict(
+A=dict(ts=.55,rd=[(0,840),(1000,530),(1330,430),(1500,300),(1920,520),(1470,1085),(0,1085)],vp=(2080,250),yl=[(40,1080),(540,870),(990,690),(1360,555),(1615,457)],wl=[(870,1085),(1390,735),(1810,470)],
+  w=dict(bus=[(775,975,34,44),(978,888,22,34),(1033,775,9,20)],res=[(1207,752,20,34),(1310,712,17,30),(1337,624,8,23)],pump=[(1569,503,7,15),(1488,605,14,24),(1550,572,13,22)],van=[(1704,482,9,14),(1745,460,7,14)]),
+  z=dict(bus=[(500,800),(620,690),(900,660),(1050,740),(1120,820),(1110,1000),(1000,1085),(470,1085),(480,900)],
+         res=[(1020,640),(1040,560),(1320,560),(1370,620),(1400,700),(1340,780),(1240,900),(1030,900),(1020,790)],
+         pump=[(1345,520),(1400,450),(1560,440),(1600,490),(1625,560),(1590,620),(1500,740),(1350,740)],
+         van=[(1595,430),(1640,360),(1730,380),(1775,430),(1800,470),(1730,560),(1610,620)])),
+B=dict(ts=.8,rd=[(0,828),(860,482),(1920,150),(1920,1085),(0,1085)],vp=(3662,-650),yl=[(720,1085),(1150,830),(1500,625),(1920,378)],wl=[(1200,1065),(1540,790),(1680,670),(1865,515)],
+  w=dict(van=[(577,945,40,62),(810,840,30,56)],pump=[(1106,657,22,38),(1230,602,18,34)],res=[(1450,494,18,28),(1545,460,14,26)],bus=[(1740,378,12,22),(1834,345,12,22)]),
+  z=dict(van=[(180,1085),(230,800),(330,640),(430,520),(620,490),(850,530),(900,700),(910,880),(760,1085)],
+         pump=[(880,500),(960,420),(1200,350),(1300,400),(1310,600),(1300,700),(1130,830),(880,880),(870,650)],
+         res=[(1290,360),(1420,300),(1560,250),(1600,300),(1595,460),(1520,560),(1470,650),(1300,690)],
+         bus=[(1585,230),(1750,180),(1885,200),(1885,330),(1850,400),(1760,470),(1590,540)])),
+C=dict(rd=[(0,560),(925,508),(1088,492),(1090,418),(1920,418),(1920,1085),(0,1085)],st=[([(0,742),(840,593),(1987,392)],40)],vp=(1987,377),yl=[(1335,1085),(1650,690),(1920,440)],wl=None,
+  w=dict(van=[(1190,740,34,74),(1362,692,24,66),(868,790,46,26)],pump=[(1527,532,15,34),(1584,515,12,30),(1420,540,16,10)],res=[(1690,486,10,18),(1727,474,8,17)],bus=[(1822,460,8,14),(1863,448,7,14)]),
+  z=dict(van=[(760,1085),(790,800),(800,620),(890,500),(1000,400),(1012,362),(1095,352),(1150,285),(1205,280),(1350,340),(1410,420),(1420,650),(1480,720),(1420,950),(1370,1085)],
+         pump=[(1375,390),(1430,330),(1600,325),(1615,540),(1600,640),(1580,780),(1460,790),(1385,600)],
+         res=[(1612,370),(1720,340),(1745,360),(1748,500),(1720,600),(1640,640),(1612,500)],
+         bus=[(1742,360),(1810,345),(1890,360),(1890,470),(1860,540),(1770,600),(1745,480)])),
+D=dict(ts=.6,rd=[(0,1012),(500,858),(960,722),(1920,398),(1920,1085),(0,1085)],vp=(3278,-42),yl=[(740,1085),(1130,908),(1920,560)],wl=[(1190,1030),(1540,865),(1700,785),(1915,660)],
+  w=dict(van=[(635,992,24,36),(808,932,20,34)],pump=[(1089,830,15,28),(1210,785,14,26)],res=[(1441,692,13,24),(1535,655,12,22)],bus=[(1748,565,10,22),(1847,523,10,22)]),
+  z=dict(van=[(330,1085),(420,950),(500,830),(590,710),(850,730),(880,800),(880,960),(820,1085)],
+         pump=[(915,760),(970,660),(1190,605),(1270,640),(1275,800),(1240,900),(1100,960),(910,1000)],
+         res=[(1300,620),(1370,540),(1560,490),(1600,520),(1590,680),(1540,740),(1430,800),(1310,810)],
+         bus=[(1600,460),(1700,390),(1880,380),(1900,430),(1895,540),(1830,590),(1760,660),(1610,680)])))
+def poly(p,b=0):
+    m=np.zeros((1080,1920),np.uint8); cv2.fillPoly(m,[np.array(p,np.int32)],255)
+    return cv2.GaussianBlur(m,(0,0),b) if b else m
+def near(p,d):
+    m=np.zeros((1080,1920),np.uint8); cv2.polylines(m,[np.array(p,np.int32)],False,255,d); return m>0
+def body(k,n,c):
+    m=cv2.imread(f'm_{k}_{n}.png',0)
+    for x,y,a,b in c['w'][n]: cv2.ellipse(m,(x,y),(a,b),0,0,360,255,-1)
+    if k=='C' and n=='van': m[:353,:1090]=0; m[:335,:1135]=0
+    m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,cv2.getStructuringElement(2,(13,13)))
+    return cv2.dilate(m,cv2.getStructuringElement(2,(3,3)))
+def march(img,ok,vp,todo):
+    ys,xs=np.nonzero(todo); d=np.stack([vp[0]-xs,vp[1]-ys],1).astype(np.float32); d/=np.linalg.norm(d,axis=1)[:,None]
+    out=[];W=[]
+    for s in(1,-1):
+        col=np.zeros((len(xs),3),np.float32); dist=np.full(len(xs),1e9,np.float32); left=np.ones(len(xs),bool)
+        for t in range(6,1500,6):
+            X=np.round(xs+d[:,0]*t*s).astype(int); Y=np.round(ys+d[:,1]*t*s).astype(int)
+            g=left&(X>=0)&(X<1920)&(Y>=0)&(Y<1080); q=np.nonzero(g)[0]; h=q[ok[Y[q],X[q]]]
+            col[h]=img[Y[h],X[h]]; dist[h]=t; left[h]=False
+            if not left.any(): break
+        out.append(col); W.append(1/dist**1.3)
+    w=(W[0]+W[1])[:,None]; r=img.copy(); r[ys,xs]=(out[0]*W[0][:,None]+out[1]*W[1][:,None])/w; return r
+def main(k):
+    c=cfg[k]; img=cv2.imread(f'{k}.png').astype(np.float32); hsv=cv2.cvtColor(img.astype(np.uint8),cv2.COLOR_BGR2HSV)
+    B={n:body(k,n,c) for n in c['z']}; allb=np.max(list(B.values()),0)>0
+    keep=near(c['yl'],80 if k=='C' else 22)&(hsv[...,0]>16)&(hsv[...,0]<32)&(hsv[...,1]>120)&(hsv[...,2]>130)&~allb
+    if c['wl']: keep|=near(c['wl'],60)&(hsv[...,1]<70)&(hsv[...,2]>120)&~allb
+    keep=cv2.dilate(keep.astype(np.uint8),np.ones((5,5)))>0; keep&=~allb
+    Z={n:poly(p) for n,p in c['z'].items()}; todo=((np.max(list(Z.values()),0)>0)|allb)&~keep
+    if k=='C': todo|=poly([(1070,226),(1090,226),(1125,335),(1105,340)])>0
+    if k=='C': todo[400:560,890:900]|=False
+    ok=~cv2.dilate((todo|keep).astype(np.uint8),np.ones((9,9))).astype(bool)
+    soft=cv2.bilateralFilter(img,0,30,4); f=march(soft,ok,c['vp'],todo)
+    if k=='C':   # 도로 위쪽(하늘 · 산 · 창고 벽)은 가로로 잇는다
+        up=todo.copy(); up[415:]=False; h=march(soft,ok,(99999,300),up); f[up]=h[up]
+        L=np.arange(1920)[None].repeat(1080,0); r2=up&(L>1088); o2=ok.copy(); o2[:,:1092]=False; h=march(soft,o2,(99999,300),r2); f[r2]=h[r2]
+        wl=todo&(L<=1088)&(L>880); wl[:290]=False; wl[510:]=False; o3=ok.copy(); o3[:,985:]=False; h=march(soft,o3,(99999,400),wl); f[wl]=h[wl]; vv=np.sin(np.arange(1920)*.9)[None,:,None]*3; f[wl]+=np.broadcast_to(vv,f.shape)[wl]; f[290:510,1080:1089]*=.6
+    rng=np.random.default_rng(3); n2=cv2.GaussianBlur(rng.normal(0,1,(1080,1920)).astype(np.float32),(0,0),40,sigmaY=14)*600
+    # 도로 면: C 장면의 깨끗한 젖은 도로 결을 옮겨 심는다
+    C=cv2.imread('C.png').astype(np.float32); X,Y=np.meshgrid(np.arange(1920,dtype=np.float32),np.arange(1080,dtype=np.float32))
+    okr=ok&(poly(c['rd'])>0)&(hsv[...,2]<105); med=np.median(img[okr],0)
+    if k=='C':
+        tx=np.abs((X-770)%1040-520)+235; ty=778+(Y-430)*298/650; T=cv2.remap(C,tx.astype(np.float32),ty.astype(np.float32),3)
+        g=np.clip((Y-430)/300,0,1)[...,None]; road=T*(.75+.25*g)
+    else:
+        q=c['ts']; tx=np.abs((X/q+Y/q*.37)%170-85)+505; ty=np.abs((Y/q)%230-115)+905
+        T=cv2.remap(C,tx.astype(np.float32),ty.astype(np.float32),3); T=cv2.GaussianBlur(T,(0,0),.7)
+        det=T-cv2.GaussianBlur(T,(0,0),14); det=det*.55+det.mean(2,keepdims=True)*.45
+        v=okr.astype(np.float32); num=cv2.GaussianBlur(img*v[...,None],(0,0),110); den=cv2.GaussianBlur(v,(0,0),110)[...,None]
+        base=(num+med*.02)/(den+.02); road=base*.97+det*1.15+(n2*.12)[...,None]
+    on=cv2.GaussianBlur((poly(c['rd'])).astype(np.float32)/255,(0,0),2)[...,None]; road=f*(1-on)+road*on
+    for q,d in c.get('st',[]):
+        st=cv2.GaussianBlur(near(q,d).astype(np.float32),(0,0),2)[...,None]; road=road*(1-st)+f*st
+    if k=='C':
+        q=cv2.GaussianBlur(road,(0,0),14,sigmaY=1.2); w=np.zeros((1080,1920,1),np.float32); w[335:425,1089:]=1; w[425:512,935:1089]=1; road=road*(1-w)+q*w
+    p=np.where(todo[...,None],road,img)
+    yy=np.zeros((1080,1920),np.uint8); cv2.polylines(yy,[np.array(c['yl'],np.int32)],False,255,dict(A=10,B=14,C=26,D=11)[k],cv2.LINE_AA)
+    if k=='A': 
+        ym=(cv2.GaussianBlur(yy,(0,0),1)/255.*todo)[...,None]; yc=np.median(img[near(c['yl'],8)&(hsv[...,0]>16)&(hsv[...,0]<32)&(hsv[...,1]>150)&(hsv[...,2]>150)&~allb],0); p=p*(1-ym)+yc*.9*ym
+    sm=cv2.GaussianBlur(p,(0,0),1); e=cv2.GaussianBlur(cv2.morphologyEx(todo.astype(np.uint8),cv2.MORPH_GRADIENT,np.ones((5,5))).astype(np.float32),(0,0),2)[...,None]; p=p*(1-e)+sm*e
+    cv2.imwrite(f'p_{k}.png',np.clip(p,0,255)); prio=np.zeros((1080,1920),bool)
+    for n in c['z']:
+        a=cv2.GaussianBlur(B[n].astype(np.float32)/255,(0,0),.9); z=cv2.GaussianBlur(cv2.erode(Z[n],np.ones((15,15)),borderValue=255).astype(np.float32)/255,(0,0),9)
+        oth=np.zeros_like(allb)
+        for q in B:
+            if q!=n: oth|=cv2.dilate(B[q],np.ones((5,5)))>0
+        z*=(~oth)*(~keep)*(1 if k=='C' else ~near(c['yl'],20)); z*=np.clip((1079-np.arange(1080))/150,0,1)[:,None]**.8 if k!='A' else 1; diff=(img-p)*z[...,None]
+        np.savez_compressed(f's_{k}_{n}.npz',a=a.astype(np.float16),c=img.astype(np.uint8),d=diff.astype(np.float16))
+main(sys.argv[1])
