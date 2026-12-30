@@ -1000,6 +1000,7 @@ $('#fRestore').onchange = e => { const f = e.target.files[0]; e.target.value = '
 async function restoreFile(f){
   try {
     const o = JSON.parse(await f.text());
+    if (o.kind === 'taestep-indoor-iso' && Array.isArray(o.floors)) { putIso(o); return; }
     if (o.kind !== 'taestep-indoor' || !Array.isArray(o.floors)) throw new Error('실내 드론 백업 파일이 아닙니다');
     if (o.plans) { await putPlans(o); return; }
     if (P.points.length && !P.sample && !await TSAsk.ok('백업 파일을 불러올까요?\n백업의 도면과 기록이 들어옵니다. 다른 기기에 저장된 기록은 지우지 않고 합칩니다.', { ok: '불러오기' })) return;
@@ -1007,6 +1008,14 @@ async function restoreFile(f){
   } catch (err) { toast('불러오지 못했습니다: ' + err.message); }
 }
 
+/* 입체 그림만 바꾸는 파일: 이름이 같은 층의 입체 그림만 바꾼다. 도면 · 축척 · 지점은 건드리지 않는다 */
+function putIso(o){
+  const hit = o.floors.filter(n => typeof n.iso === 'string' && /^data:image\//.test(n.iso)).map(n => [P.floors.find(f => f.name === n.name), n.iso]).filter(x => x[0]);
+  if (P.sample || !hit.length) throw new Error('이름이 같은 층이 없습니다. 학교 도면이 보이는 상태에서 넣어 주세요');
+  hit.forEach(([f, v]) => { f.iso = v; }); ui.floor = hit[0][0].id; ui.sel = null; ui.mode = 'off'; ui.view = '2d';
+  const k = planOpts(hit[0][0]).findIndex(x => x[2]); ui.alt = k > 0 ? k : false; save(); renderAll();
+  toast(`${hit.map(x => x[0].name).join(' · ')} 입체 그림을 바꿨습니다. 도면과 기록은 그대로입니다`);
+}
 /* 도면 묶음 파일(plans: true): 도면만 넣는다. 측정 기록이 있는 층 · 내가 넣은 다른 층은 지우지 않고 둔다 */
 const firstFloor = () => (P.floors.find(f => f.main) || P.floors[0]).id;
 async function putPlans(o){
