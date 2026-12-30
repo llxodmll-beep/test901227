@@ -76,7 +76,7 @@ def flow(img, m, dx, dy, ph, cyc=3):      # 그림 속 불길을 끊김 없이 �
     o = 0; w_ = 0; m = m.astype(F); img = img.astype(F)
     for k in (0, .5): u = (ph * cyc + k) % 1; w = 1 - abs(2 * u - 1); wob = 7 * np.sin((yy[:m.shape[0], :m.shape[1]] / 46 + xx[:m.shape[0], :m.shape[1]] / 80 + 2 * math.pi * ph * 2)); o = o + w * cv2.remap(img, (xx[:m.shape[0], :m.shape[1]] - (dx * (u - .5) + wob) * m).astype(F), (yy[:m.shape[0], :m.shape[1]] - (dy * (u - .5)) * m).astype(F), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); w_ += w
     return o / w_
-os.environ.setdefault('D6', SRC); sys.path.append(HERE + '/../town/sim'); import flashcut as X; JET = pl('fjet')
+import flashcut as X; JET = pl('fjet')
 def raw(i): return X.draw(X.load(i), 3.2 + 2.8 * min(1, max(0, (i - 20) / 30)), min(1, max(0, (i - 14) / 36)), i)
 def fire(id_, t):      # 계산 장 번호: c3 = 터진 뒤 0~84(처음은 빠르게), l3 = 85~145 되풀이, c4 = 85~314, l4 = 315~375 되풀이
     k = int(round(t * FPS))
@@ -87,11 +87,14 @@ def fire(id_, t):      # 계산 장 번호: c3 = 터진 뒤 0~84(처음은 빠�
     u = (k - LN + 19) / 19; u = u * u * (3 - 2 * u); C = raw(B + k - LN); return tuple(p * (1 - u) + q * u for p, q in zip(A, C))
 NOW = [0]
 _fl = BLAZE[640:900, 60:620]; _cut = lambda x0, y0, x1, y1: BLAZE[y0:y1, x0:x1].copy()
-FLM = JET[:, :560]      # 작은 불꽃은 불길 그림을 세워서 쓴다
-_v = cv2.rotate(cv2.resize(JET, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA), cv2.ROTATE_90_COUNTERCLOCKWISE); _v = _v * np.clip((_v.shape[0] - np.arange(_v.shape[0]))[:, None, None] / 46, 0, 1)      # 540×360, 밑이 뿌리
+def _anim(p):
+    from PIL import ImageSequence
+    return [pre(np.asarray(q.convert('RGBA'))) for q in ImageSequence.Iterator(Image.open(p))]
+FLH, FLB = 385., 450.
+FL60 = _anim(SRC + 'flame60.webp')      # 계산한 작은 불(town/sim: firecut mini → detail.py), 60장 이음매 없음 — 처음 거실 불도 터진 뒤와 같은 결로(2026-12-30)
 def flame(f, x, y, h, ph, i=0, a=1., mask=None):      # (x, y) = 뿌리
     if h < 6 or a <= 0: return
-    q = flow(_v, np.ones(_v.shape[:2], F) * np.clip((_v.shape[0] - np.arange(_v.shape[0]))[:, None] / 160, .1, 1), 0, -90, (ph + i * .17) % 1, 3); k = h / 520 * (1 + .07 * math.sin(2 * math.pi * (ph * 4 + i * .3))); q = cv2.resize(q[:, ::-1] if i % 2 else q, None, fx=k * 1.35, fy=k, interpolation=cv2.INTER_AREA); screen(f, q, x - q.shape[1] * .5, y - q.shape[0], a, mask)
+    u = (ph + i * .21) % 1 * 60; n = int(u); v = u - n; q = FL60[n % 60] * (1 - v) + FL60[(n + 1) % 60] * v; q = q[:, ::-1] if i % 2 else q; k = h / FLH * (1 + .05 * math.sin(2 * math.pi * (ph * 3 + i * .3))); q = cv2.resize(q, None, fx=k * 1.05, fy=k, interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC); q = np.clip(q, 0, 255); blit(f, q, x - q.shape[1] * .5, y - FLB * k, a, mask)
 def ember(f, ph, k):      # 히터 둘레와 소파의 불씨 · 작은 불꽃. k = 0(꺼짐) ~ 1(평소) ~ 3(번짐)
     glow(f, 230, 660, 210 + 60 * k, (255, 120, 36), (.30 + .18 * min(k, 2)) * (1 + .1 * math.sin(2 * math.pi * ph * 5)), LIV)
     for i, (x, y, h, a) in enumerate(((276, 730, 190, 1), (338, 706, 130, .95), (206, 742, 116, .9), (430, 650, 120, .85), (530, 700, 100, .8))): flame(f, x, y, h * min(1.9, k) * (1 if i < 3 else max(0, k - .7) * 1.2), ph, i, a, LIV)
@@ -276,7 +279,7 @@ if __name__ == '__main__':
     if TS:
         for t in TS: Image.fromarray(frame(ID, int(round(t * FPS))).clip(0, 255).astype(np.uint8)).save(OUT + '/%s-%05.2f.jpg' % (ID, t), quality=90)
         sys.exit()
-    n = int(round(DUR[ID] * FPS)) if ID[0] == 'c' else LN; o = OUT + '/firstin-v-door12-' + ID
+    n = int(round(DUR[ID] * FPS)) if ID[0] == 'c' else LN; o = OUT + '/firstin-v-door13-' + ID
     p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-maxrate', '3000k', '-bufsize', '6000k', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', o + '.mp4'], stdin=subprocess.PIPE)
     from multiprocessing import Pool
     global_ = Pool(int(os.environ.get('P', 4)))

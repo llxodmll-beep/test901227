@@ -11,6 +11,7 @@ def reg(a, base, mk=None):      # 바탕 그림 → 카드 의 자리 맞춤
     if len(m) < 8: return None, 0
     A, i = cv2.estimateAffinePartial2D(F([P[x.trainIdx].pt for x in m]), F([p[x.queryIdx].pt for x in m]), ransacReprojThreshold=3); return (A / s, int(i.sum())) if A is not None else (None, 0)
 def sprite(K, D, z, n=66):      # 그 확대에 맞는 선명도로 한 장
+    if K == 'room' and os.environ.get('FINE'): q = cv2.imread('%s/%03d.png' % (os.environ['FINE'], n // 2), -1).astype(F) / 255; return q, firecut.SC[K]['b']      # 잔 불꽃 결을 넣은 조각(detail.py) → 이름 끝 -x
     firecut.L_ = sorted(glob.glob(D + '/f*.npz')); C = dict(firecut.SC[K]); b = C['b']; C['w'] = int(min(1700, max(300, (b[2] - b[0]) * z))); q = firecut.out(firecut.draw(K, C, n), C).astype(F) / 255; return q, b
 def one(j):
     (n, bn), K = j; a = np.asarray(Image.open(M_ + n + '.webp').convert('RGBA')); al = a[..., 3]; a = a[..., 2::-1].copy(); base = np.asarray(Image.open(M_ + 'g-' + bn + '.webp').convert('RGB'))[..., ::-1].copy(); mk = None
@@ -36,7 +37,7 @@ def one(j):
         ppl = c_((bx - 1085) / 25)[..., None]; r = r * (1 - ppl * .85); im = im * (1 - r[..., 3:]) + r[..., :3]; wat = wat[..., None] * .92; im = im * (1 - wat) + src * wat
         if 'adj' in n or 'both' in n:      # 비스듬히 나눈 두 장: 오른쪽 반은 그대로
             k = np.asarray(json.loads(os.environ['CUT_' + n[5:8]]) if 'CUT_' + n[5:8] in os.environ else SPL[n], F); mm = c_((k[0] + (k[1] - k[0]) * Y / H - X) / 1.2)[..., None]; im = im * mm + (a.astype(F) / 255) * (1 - mm)
-    out = np.dstack([(c_(im) * 255).round().astype(np.uint8)[..., ::-1], al]); i = Image.fromarray(out) if al.min() < 255 else Image.fromarray(out[..., :3]); i.save('%s/firstin-%s-w.webp' % (sys.argv[3], n), quality=88, method=6); return n, cnt, round(float(z), 2), i.size
+    out = np.dstack([(c_(im) * 255).round().astype(np.uint8)[..., ::-1], al]); i = Image.fromarray(out) if al.min() < 255 else Image.fromarray(out[..., :3]); i.save('%s/firstin-%s-%s.webp' % (sys.argv[3], n, 'x' if os.environ.get('FINE') else 'w'), quality=88, method=6); return n, cnt, round(float(z), 2), i.size
 VIA = {'s-dx-both-ta-h5': 's-dx-act-ta-h5', 's-dx-crack-ga': 's-dx-crack-ia', 's-dx-pin-kba-u5': 's-dx-pin-ka-u5'}
 SPL = {'s-dx-adj-wa-h5': (684, 586), 's-dx-both-ba-h5': (526, 201), 's-dx-both-ta-h5': (330, 259)}      # 비스듬히 나눈 선(위 · 아래 x)
 if __name__ == '__main__':
