@@ -1,6 +1,34 @@
 {
  "items": [
   {
+   "src": "media/iso/act2-handover-u-k-gl.webp",
+   "name": "입체 미니어처 · act2-handover-u-k · 장갑"
+  },
+  {
+   "src": "media/iso/act2-assign-u-k-gl.webp",
+   "name": "입체 미니어처 · act2-assign-u-k · 장갑"
+  },
+  {
+   "src": "media/iso/act2-check-u-gl.jpg",
+   "name": "입체 미니어처 · act2-check-u · 장갑"
+  },
+  {
+   "src": "media/iso/act2-sizeup-u-gl.jpg",
+   "name": "입체 미니어처 · act2-sizeup-u · 장갑"
+  },
+  {
+   "src": "media/iso/scene-handover-h-u-k-b8-gl.webp",
+   "name": "입체 미니어처 · scene-handover-h-u-k · 검정 헬멧 · 장갑"
+  },
+  {
+   "src": "media/iso/g-handover-h-u-k-b8-gl.webp",
+   "name": "입체 미니어처 · g-handover-h-u-k · 검정 헬멧 · 장갑"
+  },
+  {
+   "src": "media/iso/g-assign-h-u-k-gl.webp",
+   "name": "입체 미니어처 · g-assign-h-u-k · 장갑"
+  },
+  {
    "src": "media/iso/act2-dismount-b8.jpg",
    "name": "입체 미니어처 · 동작 · dismount(새 헬멧) · 검정 헬멧"
   },

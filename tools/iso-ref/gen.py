@@ -948,6 +948,12 @@ if __name__ == "__main__":
             _q = _e.get("src") or ""; _w = "-b8.".join(_q.rsplit(".", 1))
             if _q.startswith("media/iso/") and "-b8." not in _q and os.path.exists("taestep/" + _w): _n.add(_q.split("/")[-1]); _e["src"] = _w
         if _n: _s["notes"] += "\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: " + " · ".join(sorted(_n)[:9])
+    _gl = {"media/iso/" + k for k in ("act2-handover-u-k.webp", "act2-assign-u-k.webp", "act2-check-u.jpg", "act2-sizeup-u.jpg", "scene-handover-h-u-k-b8.webp", "g-handover-h-u-k-b8.webp", "g-assign-h-u-k.webp")}      # 지휘관 맨손 → 검은 장갑(gloves2.py, 2026-12-31)
+    for _s in _d["slides"]:
+        _n = set()
+        for _e in _s["els"]:
+            if _e.get("src") in _gl: _n.add(_e["src"].split("/")[-1]); _e["src"] = "-gl.".join(_e["src"].rsplit(".", 1))
+        if _n: _s["notes"] += "\n[지난 판] 2026-12-31 에 맨손이던 지휘관 손을 검은 장갑으로 바꿨다. 전에 쓰던 그림: " + " · ".join(sorted(_n))
     json.dump(_d, open(_p, "w", encoding="utf-8"), ensure_ascii=False, indent=1); _t = open(_p, encoding="utf-8").read(); _m = sorted(x for x in set(re.findall(r"media/[\w./-]+?\.(?:webp|png|jpg|mp4|svg)", _t)) if not os.path.exists("taestep/" + x))      # 파일이 없는 그림 = 화면의 빈칸(2026-12-29)
     if _m: sys.exit("없는 그림 %d개 — python3 tools/iso-ref/allpics.py 를 먼저 돌린다: %s" % (len(_m), _m[:9]))
     codex_md()
