@@ -157,7 +157,7 @@ html body :is(.modal .sheet,dialog) .pf+:not(.pf){margin-top:14px}
     for (let i = 0; i < 60; i++) if (i < k) on += tick(i, 37, 48); else off += tick(i, i % 15 ? 41 : 37, 48);
     return `<svg class="ts-dial" viewBox="0 0 100 100" aria-hidden="true"><path class="t" d="${off}"/><circle class="r" cx="50" cy="50" r="30"/>${on ? `<path class="${wait ? 'o s' : 'o'}" d="${on}"/>` : ''}</svg>`; };
   /* 메뉴 상징 = 메인과 같은 입체 미니어처(tools/hub-mini/make.py). 그림을 고치면 판 이름(-b, -c)을 올리고 index.html · sw.js 도 함께 바꾼다 */
-  const MINI = { home: 'home-s', deck: 'deck-s', drone: 'drone-s', library: 'library-s', skin: 'skins-s', indoor: 'indoor-s', ictc: 'ictc-s', doc: 'doc-s', send: 'send-s', meet: 'note-s' };
+  const MINI = { home: 'home-t', deck: 'deck-t', drone: 'drone-t', library: 'library-t', skin: 'skins-t', indoor: 'indoor-t', ictc: 'ictc-t', doc: 'doc-t', send: 'send-t', meet: 'note-t' };
   const mini = (k, lazy) => `<img src="ts/art/mini-${MINI[k]}.webp" alt="" width="224" height="224" decoding="async" draggable="false"${lazy ? ' loading="lazy"' : ''}>`;
   /* 누르는 순간의 반응(4회차): 살짝 눌리고 한 단계 밝아진다. 지금 화면 · 고른 칸(흰 바탕)은 한 단계 어두워진다 */
   const st7 = document.createElement('style'); st7.textContent = `.tsm a,.tsm button,.tsm-it,.tsm-x{-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,scale .16s cubic-bezier(.2,.8,.2,1)}
