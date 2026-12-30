@@ -4,6 +4,8 @@ import sys, os, glob, numpy as np, cv2; sys.path.insert(0, os.path.dirname(os.pa
 from winfire3d import X0, X1, Y0, Y1, Z0, Z1, WT, HX, HZ
 CAM, AIM, LENS = np.array((-1.9, -9.0, .75)), np.array((.12, 0, 1.42)), 72.0; HEAVY = os.environ.get('HEAVY'); LOOP, XF = int(os.environ.get('LOOP', 120)), 24
 if HEAVY: AIM, LENS = np.array((.10, 0, 1.50)), 63.0
+FAR = os.environ.get('FAR')
+if FAR: AIM, LENS = np.array((.10, 0, 1.78)), 51.0
 cv2.setNumThreads(1)
 A_, W_, O_ = sys.argv[1:4]; L = sorted(glob.glob(A_ + '/f*.npz')); os.makedirs(O_, exist_ok=True)
 lin = lambda n: (cv2.imread(W_ + '/' + n + '.png').astype(np.float32) / 255) ** 2.2; AMB, LIT = lin('amb'), lin('lit'); H, W = AMB.shape[:2]; F = LENS / 36 * W
@@ -21,12 +23,14 @@ def soot():      # 창 윗변에서 시작해 위로 퍼지며 옅어지는 그�
     n = 600; rs = np.random.RandomState(8); v, u = np.mgrid[0:n, 0:n].astype(np.float32) / n; x, z = X0 + (X1 - X0) * u, Z0 + (Z1 - Z0) * v; f = noise(n, 9, rs) * .5 + noise(n, 26, rs) * .3 + noise(n, 70, rs) * .2; t = z - HZ; wd = 1.25 + .30 * np.clip(t, 0, 3) + (f - .5) * .9
     a = 1 / (1 + np.exp((np.abs(x - .06 * t) - wd + .12) / .13)) * np.exp(-np.clip(t, 0, 9) / 2.1) * np.clip((t + .10) / .12, 0, 1); s = np.exp(-((np.abs(x) - HX) / .16) ** 2) * np.clip((z - .35) / 1.1, 0, 1) * (z <= HZ + .05) * .75      # 옆 창틀 위쪽도
     if HEAVY: a = np.maximum(a, .98 / (1 + np.exp((np.abs(x - .05 * t) - wd - .88 + .5 * f) / .24)) * np.exp(-np.clip(t, 0, 9) / 6.0) * np.clip((t + .55) / .5, 0, 1)); s = np.maximum(s, .85 * np.exp(-((np.abs(x) - HX - .06) / (.13 + .30 * np.clip(z / HZ, 0, 1) ** 2)) ** 2) * np.clip((z - .55) / .9, 0, 1) * (z <= HZ + .05))      # 연기가 비킨 자리에서도 보이게 넓게
+    if FAR: a = a * np.clip(np.minimum(x - X0, X1 - x) / 1.1, 0, 1) * np.clip((Z1 - z) / .8, 0, 1)
     return cv2.warpPerspective(np.clip(np.maximum(a, s) * (.72 + .7 * f), 0, .93), homo(0, [(0, 0), (n, 0), (n, n), (0, n)]), (W, H))
 SOOT = soot()[..., None]; WALL = SOOT * (1 - HOLE[..., None])
 OUT0 = 1.
 if HEAVY and L: OUT0 = np.mean([float((np.load(f)['Y'][:, :int(-Y0 / (X1 - X0) * np.load(f)['Y'].shape[2])] / 255.).sum()) * ((X1 - X0) / np.load(f)['Y'].shape[2]) ** 3 for f in L[::12]]) + 1e-6
 def frame(i):
     q = np.load(L[i]); Y, S = q['Y'].astype(np.float32) / 255, q['S'].astype(np.float32) / 255 * 1.6; nz, ny, nx = Y.shape; h = (X1 - X0) / nx; ys = Y0 + h * (np.arange(ny) + .5)
+    if FAR: xs = X0 + h * (np.arange(nx) + .5); zs = Z0 + h * (np.arange(nz) + .5); ed = np.clip(np.minimum(xs - X0, X1 - xs) / .8, 0, 1)[None, None] * np.clip((Z1 - zs) / .5, 0, 1)[:, None, None]; S = S * ed; Y = Y * ed      # 계산한 칸의 끝이 잘려 보이지 않게
     fire = np.clip(Y - .03, 0, 1); g = cv2.resize(fire.sum(1), (W // 8, H // 8)); pw = float(fire.sum()) * h ** 3; out = float(fire[:, ys < 0].sum()) * h ** 3; fl = .80 + .20 * np.sin(i * .9) * np.sin(i * .37 + 1) + min(.35, out * .25)
     if HEAVY: fl = .55 + 1.15 * min(1.4, out / OUT0) + .16 * np.sin(i * .9) * np.sin(i * .37 + 1)      # 창밖 불길이 커지면 벽이 밝아지고 줄면 어두워진다
     c = AMB * (1 - .93 * WALL) + LIT * (1 - .80 * WALL) * fl * np.float32((.8, .95, 1.05)); bg = c.copy()
