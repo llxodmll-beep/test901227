@@ -1,7 +1,7 @@
 """교안의 불 · 연기를 22쪽과 같은 결로(2026-12-30 사용자 요청 「불, 연기가 보이는거는 22페이지 화염과 연기 흡사하게 … 불의 양 크기에 따라 조절」).
 gen.py 의 맨 끝에서 옛 조각(winfire · plume · roomfire · smokev · flamev · evfire)을 계산한 불(town/firesim.py → town/firecut.py)로 바꿔 단다. 옛 그림 파일은 그대로 둔다."""
 import os, re, json
-NEW = dict(big='firstin-s-simbig-a.webp', win='firstin-s-simwin-a.webp', front='firstin-s-simfront-a.webp', room='firstin-s-simroom-a.webp', mini='firstin-s-simmini-a.webp', ev='firstin-s-simev-a.webp', lens='firstin-s-lens-simev-a.webp', card='firstin-s-simevcard-a.webp')
+NEW = dict(full='firstin-s-simfull-a.webp', big='firstin-s-simbig-a.webp', win='firstin-s-simwin-a.webp', front='firstin-s-simfront-a.webp', room='firstin-s-simroom-a.webp', mini='firstin-s-simmini-a.webp', ev='firstin-s-simev-a.webp', lens='firstin-s-lens-simev-a.webp', card='firstin-s-simevcard-a.webp')
 VID = {'v-judges-k': 'v-judges-sim', 'v-dx-size-b': 'v-dx-size-sim', 'v-arrloop-a': 'v-arrloop-sim', 'v-follow-arr-e': 'v-follow-arr-sim', 'v-orbit-g-k': 'v-orbit-sim', 'orbit-g': 'orbit-sim-g', 'orbit-i': 'orbit-sim-i'}
 def fx(e):
     F = e.get('fx') or []; W, H = e['w'], e['h']; o = []; has = lambda f, n: n in str(f.get('src'))
@@ -22,8 +22,8 @@ def apply(SL, root):
         if isinstance(s.get('bg'), dict) and s['bg'].get('fx'): print('배경 fx 확인', s['id'])
         big = [e for e in s['els'] if 's-roomfire' in str(e.get('src'))]; drop = []
         if big:      # 28 · 42쪽 확대 단면: 화세가 커진 만큼 불꽃을 더 세운다
-            for n, e in enumerate(big):
-                cx, by = e['x'] + e['w'] / 2, e['y'] + e['h']; h = e['h'] * (1.02 if n == 0 else 1.2); e.update(src='media/' + NEW['mini'], w=round(h * 1.05, 1), h=round(h, 1), x=round(cx - h * .525, 1), y=round(by - h * .985, 1), fit='fill')
+            b = [e for e in s['els'][:s['els'].index(big[0])] if 'cutz2' in str(e.get('src'))][-1]; k = b['w'] / 2660      # 불덩이 둘 → 거실 전체가 타는 불 한 조각(town/sim/firecut.py full, 바탕 그림 px 776,370 ~ 1316,645)
+            big[0].update(src='media/' + NEW['full'], x=round(b['x'] + 776 * k, 1), y=round(b['y'] + 370 * k, 1), w=round(540 * k, 1), h=round(275 * k, 1), fit='fill'); s['els'].remove(big[1])
             drop = [e for e in s['els'] if 's-smokev' in str(e.get('src'))]
         if s['id'] and any('evfire' in str(e.get('src')) for e in s['els']): drop += [e for e in s['els'] if 's-smokev' in str(e.get('src'))]
         s['els'] = [e for e in s['els'] if e not in drop]
