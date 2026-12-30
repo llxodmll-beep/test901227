@@ -218,7 +218,8 @@ html.tsm-pg :is(#alertsCard,#pointCard){scroll-margin-top:0}
 html.tsm-pg nav.tabs,html.tsm-pg[data-tsm=drone] nav.side,html.tsm-pg .stdbar{top:var(--tsmh,65px)}html.tsm-pg[data-tsm=drone] nav.side{min-height:calc(100vh - var(--tsmh,65px))}}
 /* 좁은 · 낮은 화면(2026-12-30 정기 11회차 · 완성도): 메뉴 줄이 화면마다 왼쪽 16~20 · 위 2~12px 로 달라 메뉴를 옮길 때 흔들리고, 다음 줄의 제목이 메뉴에 붙었다. 일곱 화면 모두 왼쪽 16 · 위 8px, 다음 줄과 10px */
 @media screen and (max-width:900px),screen and (max-height:520px){html.tsm-pg:not(.field) header.top{padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));row-gap:10px}html.tsm-pg:not(.field) header.top>:has(>.tsm){row-gap:10px}html.tsm-pg:not(.field) header.top .tsm{margin:0}html.tsm-pg header.top>.sp:last-child{display:none}}`; document.head.appendChild(st8); R.dataset.tsm = cur;
-    if (H && window.ResizeObserver) new ResizeObserver(() => R.style.setProperty('--tsmh', H.offsetHeight + 'px')).observe(H); }
+    /* 이 파일을 <head> 에서 부르는 화면은 아직 머리줄이 없다 — 놓일 때(put) 잰다 */
+    let seen0 = 0; const watch = h => { if (seen0 || !h || !window.ResizeObserver) return; seen0 = 1; new ResizeObserver(() => R.style.setProperty('--tsmh', h.offsetHeight + 'px')).observe(h); }; watch(H); window.TSMenuWatch = watch; }
   const nav = document.createElement('nav'); nav.className = 'tsm'; nav.setAttribute('aria-label', 'TAESTEP 메뉴');
   nav.innerHTML = '<button type="button" class="tsm-all" aria-haspopup="dialog" aria-expanded="false" aria-controls="tsmSide" title="전체 메뉴 — 묶음별로 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>메뉴</span></button>'
     + ['home', 'deck', 'drone', 'doc', 'indoor', 'ictc', 'send', 'library', 'skin'].map(k => groups.flatMap(g => g[1]).find(x => x[0] === k)).map(([k, t, h, adm, nm, ds]) => `<a href="${h}" title="${nm} — ${ds}"${k === cur ? ' class="on" aria-current="page"' : ''}${adm ? ' data-adm' : ''}><i>${mini(k)}</i>${t}</a>`).join('');
@@ -253,7 +254,7 @@ html.tsm-pg nav.tabs,html.tsm-pg[data-tsm=drone] nav.side,html.tsm-pg .stdbar{to
     if (!r || r.width < 4 || N.bottom < H.bottom - 26) { m.style.width = '0'; return; } /* 게스트에게 없는 메뉴이거나, 메뉴 줄이 머리줄 맨 아래에 있지 않으면(휴대전화의 여러 줄 머리) 표시하지 않는다 */
     const l = Math.max(r.left, N.left), w = Math.min(r.right, N.right) - l; m.style.width = Math.max(0, w).toFixed(0) + 'px'; m.style.transform = `translateX(${(l - H.left).toFixed(0)}px)`; };
   nav.addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); addEventListener('load', () => { mark(); setTimeout(mark, 700); }); if (window.ResizeObserver) new ResizeObserver(mark).observe(nav);
-  const dress = () => { const h = nav.closest('header'); if (h && !rule.isConnected) { if (getComputedStyle(h).position === 'static') h.style.position = 'relative'; h.appendChild(rule); mark(); }
+  const dress = () => { const h = nav.closest('header'); if (window.TSMenuWatch) TSMenuWatch(h); if (h && !rule.isConnected) { if (getComputedStyle(h).position === 'static') h.style.position = 'relative'; h.appendChild(rule); mark(); }
     const w = document.querySelector('main > p:only-child, #decks > p:only-child'); if (w && /^불러오는 중/.test(w.textContent)) { w.classList.add('ts-wait'); w.insertAdjacentHTML('afterbegin', TSDial(null)); } };
   /* 휴대전화의 뒤로 가기 = 메뉴 판만 닫기(브라우저가 지원할 때. 방문 기록은 건드리지 않는다) */
   let cw = null; const unwatch = () => { const w = cw; cw = null; if (w) w.destroy(); };
@@ -318,5 +319,7 @@ html.tsm-pg nav.tabs,html.tsm-pg[data-tsm=drone] nav.side,html.tsm-pg .stdbar{to
     let was = ''; addEventListener('resize', () => { const f = String(oneRow()); if (f !== was) { was = f; paint(); } });
     new MutationObserver(paint).observe(nv, { childList: true }); paint(); };
   let laned = 0; const go = () => { put(); dress(); if (!laned) { laned = 1; lane(); const nv = document.querySelector('nav.side, nav.tabs'); if (nv) fold(nv); } }; window.TSMenuPut = go; /* access.js 의 gate 가 먼저 부를 수 있다(두 번 불러도 같다) */
-  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', go); else go();
+  /* 머리줄이 읽히는 순간 메뉴를 먼저 놓는다(2026-12-31 정기 21회차). 전에는 화면을 다 읽은 뒤에 끼워 넣어, 열 때마다 아래 내용이 휴대폰은 60~70px · PC 는 6~8px 밀려 내려갔다 */
+  const early = () => { const h = document.querySelector('header.top'); if (!h || !h.nextElementSibling) return false; put(); dress(); return true; };
+  if (document.readyState !== 'loading') go(); else { addEventListener('DOMContentLoaded', go); if (!early() && window.MutationObserver) { const mo = new MutationObserver(() => { if (early()) mo.disconnect(); }); mo.observe(document.documentElement, { childList: true, subtree: true }); addEventListener('DOMContentLoaded', () => mo.disconnect()); } }
 })();

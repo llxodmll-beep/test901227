@@ -215,6 +215,7 @@ html body .btn,html body .lnk{font-size:16px}html body .btn.sm{min-height:40px;f
 #in-toks i{width:18px;height:18px;border-radius:5px;border:1px solid rgba(255,255,255,.28)}
 .dr .in-b{padding:2px 0 16px}.dr h4:has(.fd[aria-expanded=false])+.in-b{display:none}.dr .in-all{display:flex;justify-content:flex-end;margin:-6px 0 0}
 @media (max-width:560px){.dr .toks{grid-template-columns:1fr 1fr}.tok{padding:8px}.tok:last-child:nth-child(odd){grid-column:1/-1}}
+html.sk-wait main>:not(.hero){visibility:hidden}
 </style>
 <script src="ts/access.js"></script>
 <script src="ts/menu.js" data-cur="skin"></script><script src="ts/holo.js" defer></script>
@@ -222,6 +223,7 @@ html body .btn,html body .lnk{font-size:16px}html body .btn.sm{min-height:40px;f
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="cvd"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0"/></filter></svg>
 <header class="top"><a class="back" href="./">TAESTEP 홈</a><span class="sp"></span></header>
+<script>/* 카드 · 고른 조건을 그리기 전의 빈 틀이 먼저 보였다가 밀리지 않게, 첫 그리기까지 아래쪽만 감춘다(잘못돼도 2.5초 뒤에는 보인다) */document.documentElement.classList.add("sk-wait");setTimeout(function(){document.documentElement.classList.remove("sk-wait")},2500)</script>
 <main>
   <div class="hero">
     <div>
@@ -470,6 +472,8 @@ html body .btn,html body .lnk{font-size:16px}html body .btn.sm{min-height:40px;f
   const fromHash = () => { const id = decodeURIComponent(location.hash.slice(1)); if (id && byId(id) && !(cur && cur.id === id && $('#dlg').open)) open(id); };
   addEventListener('hashchange', fromHash);
   paint(); fromHash();
+  const show1 = () => requestAnimationFrame(() => document.documentElement.classList.remove('sk-wait'));
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', show1); else show1();
 })();
 </script>
 </body>
