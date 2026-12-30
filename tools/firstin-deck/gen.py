@@ -1613,17 +1613,10 @@ for k, (p, a, b, m) in enumerate(AG):
     els.append(T(x + 18, 506, w - 28, 44, AGT[k][0], 29, '#FFFFFF', 800, ls=-0.05, **kw))
     els.append(T(x + 18, 552, w - 28, 76, AGT[k][1], 25, '#C9D3E6', 600, lh=1.42, ls=-0.03, **kw))
     els.append(T(x + 18, 634, w - 34, 60, '<span data-count="%s">%s</span><span style="font-size:27px">분</span>' % (m[:-1], m[:-1]), 48, '#FF9A4D', 800, 'right', lh=1.15, **kw))
-SEG = [('도입', 6, '#5C7CA8'), ('1부', 12, '#5C8FD6'), ('2부', 11, '#5C8FD6'), ('3부 ① ②', 22, OR), ('쉼', 10, '#6B7690'), ('3부 ③ ④ ⑤', 52, OR), ('정리', 7, '#2FA4B0')]
-x, acc = 96.0, 0
-els.append(S(96, 776, 1728, 64, 'rgba(255,255,255,.12)', shape='rect', radius=0, anim='fade'))
-for k, (a, n, col) in enumerate(SEG):
-    w = 1728 * n / 120.; d = round(2.3 + acc / 120. * 2.4, 2)
-    els.append(S(round(x, 1), 776, round(w - 4, 1), 64, col, a if n > 7 else '', 26, '#FFFFFF', shape='rect', radius=0, anim='wipe', ease='linear', dur=round(n / 120. * 2.4 + .05, 2), delay=d))
-    if n <= 7: els.append(T(round(x - 20, 1), 738, round(w + 40, 1), 36, a or '정리', 24, '#D3DCEC', 700, 'center', anim='fade', delay=d))
-    x += w; acc += n
-for t_ in (0, 29, 51, 61, 113):
-    els.append(T(96 + 1728 * t_ / 120. - (0 if t_ == 0 else 60), 848, 120, 36, '%d분' % t_, 24, '#A9B7D0', 700, 'left' if t_ == 0 else 'center', anim='fade', delay=round(2.3 + t_ / 120. * 2.4, 2)))
-els.append(T(96, 926, 1728, 56, '3부가 본론' + ARW + HL('한 화재 현장') + '을 출동부터 지휘권 이양까지 끝까지 따라갑니다', 36, '#FFFFFF', 800, 'center', ls=-0.02, anim='chars', delay=4.6))
+# 시간 띠: 카드마다 색 띠가 실제 길이의 칸으로 이어진다(2026-12-30 사용자 요청 「더 퀄리티 있는 레퍼런스를 찾아서」). 지휘대장 교안 6쪽과 같은 timebar.py
+import timebar
+els += timebar.bar(S, T, lambda x, y, w, h, f, **k: img(f[8:], x, y, w, h, **k), 'firstin-ag', os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../taestep/media'), [('도입', 6, '#5C7CA8', None, 0), ('1부', 12, '#5C8FD6', 0, 0), ('2부', 11, '#5C8FD6', 1, 0), ('3부 ① ②', 22, OR, 2, 1), ('쉼', 10, '#6B7690', 3, 0), ('3부 ③ ④ ⑤', 52, OR, 4, 1), ('정리', 7, '#2FA4B0', 5, 0)])
+els.append(T(96, 932, 1728, 56, '3부가 본론' + ARW + HL('한 화재 현장') + '을 출동부터 지휘권 이양까지 끝까지 따라갑니다', 36, '#FFFFFF', 800, 'center', ls=-0.02, anim='chars', delay=4.6))
 SL.append(slide('agenda', els, '[시간] 1분 · 클릭 없음(장이 열리면 그림 카드 여섯 장이 차례로 넘어오고, 아래 띠가 120분을 길이로 채운다 — 약 6초)\n도입 5분 + 1부 12분 + 2부 13분 + 3부 앞 26분 + 쉬는 시간 10분 + 3부 뒤 50분 + 정리 4분 = 120분.\n쉬는 시간 10분은 교육 운영에 맞춰 넣은 가정이다 — 필요 없으면 이 줄과 쉬는 시간 장을 빼고 3부 시간을 늘린다.\n"3부가 오늘의 본론입니다. 한 현장을 처음부터 끝까지 따라갑니다."', '1분', '도입'))
 
 # ── 1부 평가 방법 ──

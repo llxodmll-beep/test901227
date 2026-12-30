@@ -47,7 +47,7 @@ CMX, CMY = 356, 11
 ak = copy.deepcopy(FD['ask']['els'])
 for e in ak:
     if e['id'] == 'i0017': bg_ = e
-    if e.get('src') == 'media/firstin-v-judges-k.webp': e.update(src='media/command-judges-c.webp', vsrc='media/command-v-judges-c.mp4', alt='평가관 3명이 나란히 앉아 공장 화재 현장 화면 3개를 보며 평가표를 적는다.')
+    if e.get('src') == 'media/firstin-v-judges-k.webp': e.update(src='media/command-judges-d.webp', vsrc='media/command-v-judges-d.mp4', alt='평가관 3명이 나란히 앉아 공장 화재 현장 화면 3개를 보며 평가표를 적는다.')
     if e.get('html') == '<span data-count="13">13</span>': e['html'] = '<span data-count="14">14</span>'
     if e.get('html') == '선착대장': e['html'] = '지휘대장'
     if e.get('html') in ('출동', '지휘', '대응', '소통'): e['html'] = {'출동': '지휘', '지휘': '대응', '대응': '소통', '소통': '안전'}[e['html']]      # 지휘대장 평가표의 다섯 항목 차례
@@ -55,7 +55,7 @@ for e in ak:
     if e['id'] in ('s0030', 's0031', 't0032'): e['x'] += 60
     if e.get('src') == 'media/firstin-s-radio3.svg': e.update(src='media/command-s-radio-a.svg', x=904, y=780, w=780, h=270)
     if e.get('html') == '무전 음성': e['x'], e['y'] = 1287, 971
-ak[ak.index(bg_)] = I(0, 0, 1920, 1080, 'command-ask-c.webp', vsrc='media/command-v-ask-c.mp4', loop=True)
+ak[ak.index(bg_)] = I(0, 0, 1920, 1080, 'command-ask-d.webp', vsrc='media/command-v-ask-d.mp4', loop=True)
 slide('ask', ak + [S(1590, 1030, 330, 50, 'rgba(9,14,29,.72)', '교육용 가상 장면', 24, SUB, anim='none', weight=600, rd=0)], N('1분', 1, '''"공장 화재 현장에 지휘대장으로 도착했다고 생각해 보십시오. 평가관은 무엇을 볼까요?" 잠깐 답을 들어 본다.
 위쪽 세 칸은 지휘관이 따라야 할 기준이다: 표준작전절차(SOP) 가운데 지휘통제절차, 긴급구조현장지휘규칙, 무전교신 원칙.
 (클릭) 평가표에 정해진 지표 14개를 무전 지시와 현장 지휘로 보여 주는지를 본다. 불을 얼마나 빨리 껐는지를 겨루는 평가가 아니다.
@@ -67,24 +67,30 @@ def cards3(items, y=250, h=600, step0=0):
     return o
 # 5쪽 「학습목표」: 선착대장 5쪽과 같은 짜임 · 등장 차례(2026-12-30 사용자 요청). 배경과 칸 그림은 공장 화재 반복 영상(goals_pics.py), 글은 지휘대장 것
 GP = {'media/firstin-g-evalroom3-nt2-k.webp': ('room', '평가장. 왼쪽에서 응시자가 공장 화재 화면을 보며 무전하고 오른쪽에서 평가관 3명이 채점한다.'), 'media/firstin-s-dx-size-kba.webp': ('fire', '불타는 공장. 창문과 처마에서 불길이 나오고 대원들이 물을 뿌린다.'), 'media/firstin-s-dx-say-iba.webp': ('say', '파란 헬멧을 쓴 지휘대장이 불빛 앞에서 무전기로 말한다.')}
-gl = copy.deepcopy(FD['goals']['els']); gl[0] = I(0, 0, 1920, 1080, 'command-ask-c.webp', vsrc='media/command-v-ask-c.mp4', loop=True, rk=1)
+gl = copy.deepcopy(FD['goals']['els']); gl[0] = I(0, 0, 1920, 1080, 'command-ask-d.webp', vsrc='media/command-v-ask-d.mp4', loop=True, rk=1)
 for e in gl[1:]:
-    if e.get('src') in GP: gn, ga = GP[e['src']]; e.update(src='media/command-s-goal-%s-a.webp' % gn, vsrc='media/command-v-goal-%s-a.mp4' % gn, loop=True, alt=ga)
+    if e.get('src') in GP: gn, ga = GP[e['src']]; e.update(src='media/command-s-goal-%s-b.webp' % gn, vsrc='media/command-v-goal-%s-b.mp4' % gn, loop=True, alt=ga)
     if e.get('html') == '지표 13개를 출동부터<br>이양까지 현장 순서에': e['html'] = '지표 14개를 출동부터<br>완진까지 현장 순서에'
     if e.get('html') == '핵심 단어를 넣어<br>무전으로 지시하고 보고': e['html'] = '핵심 낱말을 넣어<br>무전으로 지시하고 보고'
 slide('goals', gl,
   N('1분', 1, '''"오늘 교육이 끝나면 세 가지를 할 수 있어야 합니다."
 하나, 평가가 어떻게 진행되고 합격 조건 두 가지가 무엇인지 말한다. 둘, 지표 14개를 출동부터 완진까지 현장 순서에 연결한다. 셋, 핵심 낱말을 넣어 무전으로 지시하고 보고한다.
 (클릭) 끝나기 전에 말하기 연습 5분과 확인 문제 3개가 있다.''', '교육 목표는 평가표의 항목을 바탕으로 이 교안에서 정한 것이다.'), '1분', '도입')
-AG = [('도입', 5, '#5C6A86'), ('1부', 8, '#3E6FB5'), ('2부', 7, '#3E6FB5'), ('3부 국면 1~3', 40, '#C8500F'), ('쉼', 10, '#5C6A86'), ('3부 국면 4~6', 41, '#C8500F'), ('정리', 9, '#23877F')]
-def agenda():
-    o, x, t = [], 96, 0
-    for i, (a, m, c) in enumerate(AG):
-        w = 1728 * m / 120; o += [S(round(x, 1), 742, round(w - 4, 1), 78, c, a if m > 6 else '', 28, delay=.3 + i * .08, anim='wipe', ls=-.04, rd=0), T(round(x - 40, 1), 826, 80, 36, str(t), 26, MUTE, 600, 'center', ls=0, rd=0)]; x += w; t += m
-    return o + [T(1764, 826, 120, 36, '120분', 26, MUTE, 600, 'center', ls=0, rd=0)]
-ag4 = [('cmd', '1부', '평가 방법', '어떻게 평가받는가', '8분'), ('board', '2부', '세부지표', '5개 항목 · 14개 지표 · ★ 5개', '7분'), ('window', '3부', '국면 1~3', '인수 · 공격 · 전환과 탈출', '40분'), ('hot', '3부', '국면 4~6', '방어 · 소통 · 초진과 완진', '41분')]
-slide('agenda', back(still('go'), .82) + head('도입', '오늘의 진행 순서', '120분 · 강의와 연습') + sum([[I(96 + i * 438, 240, 414, 236, crop(im), mask='round', radius=12, anim='fade', delay=i * .12), S(96 + i * 438, 476, 414, 220, 'rgba(13,20,39,.9)', radius=10, delay=i * .12, rd=0), T(120 + i * 438, 492, 200, 44, a, 30, OR, 800, delay=i * .12), T(300 + i * 438, 492, 188, 44, m, 32, ORL, 800, 'right', delay=i * .12), T(120 + i * 438, 540, 380, 60, b_, 42, INK, 800, delay=i * .12), T(120 + i * 438, 616, 384, 48, c, 28, SUB, 600, delay=i * .12, ls=-.045)] for i, (im, a, b_, c, m) in enumerate(ag4)], []) + agenda() + band('3부가 본론이다. %s을 처음부터 끝까지 따라간다' % B('공장 화재 한 건'), 1),
-  N('1분', 1, '''"3부가 오늘의 본론입니다. 공장 화재 한 건을 처음부터 끝까지 따라갑니다."
+# 6쪽 「오늘의 진행 순서」: 선착대장 6쪽과 같은 짜임(2026-12-30 사용자 요청). 아래 시간 띠는 두 교안이 함께 쓰는 firstin-deck/timebar.py
+sys.path.insert(0, os.path.join(H_, '..', 'firstin-deck')); import timebar
+AGP = [('command-s-goal-room-b.webp', 40, 50, 1.0, '1부', '평가 방법', '어떻게<br>평가받는가', 8), ('command-ag-judges-a.webp', 50, 50, 1.0, '2부', '세부지표', '5항목 · 14지표<br>★ 5', 7), ('command-ag-attack-a.webp', 50, 50, 1.0, '3부', '국면 1 · 2 · 3', '인수 · 공격전략<br>전환과 탈출', 40),
+       ('command-ag-rest-a.webp', 50, 50, 1.0, '', '쉬는 시간', '물 한 잔,<br>질문 받기', 10), ('command-ag-defense-a.webp', 50, 50, 1.0, '3부', '국면 4 · 5 · 6', '방어전략 · 소통<br>초진과 완진', 41), ('command-ag-meeting-a.webp', 50, 50, 1.0, '', '확인 · 정리', '확인 문제 셋<br>가져갈 셋', 9)]
+ag = [e for e in copy.deepcopy(FD['agenda']['els']) if e['y'] < 730 and not (e['type'] == 'text' and e['w'] == 10)]; ag[0] = I(0, 0, 1920, 1080, 'command-who-b.webp', kb='zoom-in', kbSpeed=.5, kbAmt=.4)
+for k, (f_, px_, py_, z_, p_, a_, b__, m_) in enumerate(AGP):
+    x_ = 96 + 290 * k; g_ = [e for e in ag if x_ <= e['x'] < x_ + 278 and e['y'] >= 236]; tx = [e for e in g_ if e['type'] == 'text']; assert len(tx) == 3, len(tx)
+    for e in g_:
+        if e['type'] == 'image': e.update(src='media/' + f_, px=px_, py=py_, zoom=z_); e.pop('fx', None); e.pop('vsrc', None)
+    tx[0]['html'], tx[1]['html'], tx[2]['html'] = a_, b__, '<span data-count="%d">%d</span><span style="font-size:27px">분</span>' % (m_, m_)
+ag += timebar.bar(S, T, I, 'command-ag', os.path.join(H_, '../../taestep/media'), [('도입', 5, '#5C7CA8', None, 0), ('1부', 8, '#5C8FD6', 0, 0), ('2부', 7, '#5C8FD6', 1, 0), ('3부 국면 1 · 2 · 3', 40, '#D2591B', 2, 1), ('쉼', 10, '#6B7690', 3, 0), ('3부 국면 4 · 5 · 6', 41, '#D2591B', 4, 1), ('정리', 9, '#2FA4B0', 5, 0)])
+ag.append(T(96, 932, 1728, 56, '3부가 본론 %s %s을 출동부터 완진까지 끝까지 따라갑니다' % (B('→'), B('공장 화재 한 건')), 36, INK, 800, 'center', anim='chars', delay=4.8))
+slide('agenda', ag,
+  N('1분', 0, '''"3부가 오늘의 본론입니다. 공장 화재 한 건을 처음부터 끝까지 따라갑니다."
+카드 여섯 장이 차례로 넘어오고, 아래 띠가 120분을 실제 길이로 채운다(약 6초). 카드에서 내려온 색 띠를 따라가면 그 부분이 몇 분부터 몇 분까지인지 보인다.
 도입 5분, 1부 8분, 2부 7분, 3부 앞 40분, 쉬는 시간 10분, 3부 뒤 41분, 정리 9분, 모두 120분이다. 쉬는 시간은 시작 60분 뒤다.''', '교시 시간이 다르면 쉬는 시간의 위치를 학교 기준에 맞춘다.'), '1분', '도입')
 
 # ===== 1부 =====
@@ -93,9 +99,9 @@ def wide(img, items, x=96, w=900, px=50):      # 왼쪽 안내 칸 여러 개 + 
     h = 640 // len(items); o = [I(0, 0, 1920, 1080, img, px=px, kb='zoom-in', kbSpeed=.5, kbAmt=.3), I(0, 0, 1300, 1080, 'firstin-shade-left.png', fit='fill'), S(0, 0, 1040, 1080, 'rgba(9,14,29,.66)', anim='none')]
     for i, (a, b_, hot) in enumerate(items): y = 240 + i * h; o += [S(x, y, w, h - 18, 'rgba(240,134,58,.22)' if hot else 'rgba(13,20,39,.9)', radius=10, stroke=OR if hot else 'rgba(255,255,255,.18)', sw=2.5 if hot else 1.5, step=i, anim='rise', rd=0), S(x, y, 7, h - 18, OR if hot else TEAL, step=i, rd=0), T(x + 32, y + 14, w - 50, 40, a, 28, ORL if hot else '#7ADCE6', 700, step=i), T(x + 32, y + 56, w - 50, h - 80, b_, 38, INK, 700, step=i, lh=1.35)]
     return o
-# 7쪽: 선착대장 8쪽과 같은 짜임(2026-12-30 사용자 요청). 그림 = 위에서 내려다본 공장 화재 현장(command-who-a.webp), 움직임 = cover_move.py who. 글은 지휘대장 것
+# 7쪽: 선착대장 8쪽과 같은 짜임(2026-12-30 사용자 요청). 그림 = 위에서 내려다본 공장 화재 현장(command-who-b.webp), 움직임 = cover_move.py who. 글은 지휘대장 것
 wh = copy.deepcopy(FD['who']['els']); wh = [e for e in wh if not (e['x'] > 900 and e['type'] != 'image')]
-wh[0] = I(0, 0, 1920, 1080, 'command-who-a.webp', vsrc='media/command-v-who-a.mp4', loop=True, alt='불타는 공장 앞 도로. 파란 헬멧을 쓴 지휘대장이 무전기를 들고 불을 가리키고, 옆에서 선착대장이 상황판을 들고 있다. 뒤에 지휘차와 구조공작차가 서 있다.')
+wh[0] = I(0, 0, 1920, 1080, 'command-who-b.webp', vsrc='media/command-v-who-b.mp4', loop=True, alt='불타는 공장 앞 도로. 파란 헬멧을 쓴 지휘대장이 무전기를 들고 불을 가리키고, 옆에서 선착대장이 상황판을 들고 있다. 뒤에 지휘차와 구조공작차가 서 있다.')
 wh[1].update(w=1010)      # 그늘은 글 칸까지만 — 지휘대장이 어두워지지 않게
 WX = {'선착대장은 가장 먼저 도착한 지휘관이다': '지휘대장은 전략을 다시 짜는 지휘관이다', '선착대장': '지휘대장', '신속한 상황대처 · 초기현장 장악 및 보고': '지휘권 확립 · 직관적 의사결정 · 전략의 재구성', '팀장, 단일 출동대의 장으로서 직무수행능력을 높인다': '소방서의 지휘대장으로서 직무수행능력을 높인다', '출처: 현장지휘관 자격인증제 운영매뉴얼(개정안)': '출처: ' + MAN}; wx_ = set()
 for e in wh:
@@ -117,15 +123,15 @@ slide('who', wh,
 (클릭) 면접 없이 실기평가만 한다.
 (클릭) "선착대장과 다른 점은 이미 시작된 현장을 넘겨받는다는 것입니다."''', '', MAN + ' — 평가과정 설계(긴급구조현장지휘대장)'), '2분', P1_)
 # 8쪽 「인증은 3단계」: 선착대장 계단 장과 같은 짜임(2026-12-30 사용자 요청). 지휘대장이 세 단계를 뛰어오르는 영상 = stairs_comp.py(공장 화재 배경 · 「현장지휘관 Ⅱ」 표지). 글 · 숫자는 지휘대장 것
-st = copy.deepcopy(FD['stage3']['els']); del st[1]; st[0] = I(0, 0, 1920, 1080, 'command-climb-bg-a.webp')
+st = copy.deepcopy(FD['stage3']['els']); del st[1]; st[0] = I(0, 0, 1920, 1080, 'command-climb-bg-b.webp')
 SW = {'35시간 이상': '70시간 이상', '나라배움터': '각 과목 40점 이상', '출처: 현장지휘관 자격인증제 운영매뉴얼(개정안)': '출처: ' + MAN}; sw_ = set()
 for e in st:
-    if 'run2' in (e.get('src') or ''): e.update(src='media/command-v-climb-p-a.webp', vsrc='media/command-v-climb-a.mp4', alt='파란 헬멧을 쓴 지휘대장이 불타는 공장 앞 계단 세 구간을 뛰어올라 앞을 가리킨다.')
+    if 'run2' in (e.get('src') or ''): e.update(src='media/command-v-climb-p-b.webp', vsrc='media/command-v-climb-b.mp4', alt='파란 헬멧을 쓴 지휘대장이 불타는 공장 앞 계단 세 구간을 뛰어올라 앞을 가리킨다.')
     if e.get('html') in SW: sw_.add(e['html']); e['html'] = SW[e['html']]
     if e.get('html') == '각 과목 40점 이상': e['fs'] = 26
     if e.get('delay') == 3.57 and e.get('html') == '60점 이상': e.update(html='평균 60점 이상', x=e['x'] - 90, w=300); st[st.index(e) + 1]['x'] -= 90
     if e['y'] > 200 and e['y'] + e['h'] < 656 and e['type'] != 'image': e['y'] = round(e['y'] - 10, 1)      # 영상 속 계단이 10 위에 있다
-st.insert(2, I(0, 0, 1920, 640, 'command-v-climb-lp-a.webp', vsrc='media/command-v-climb-l-a.mp4', loop=True, anim='fade', delay=11.5, dur=.6, rd=0))      # 다 오른 뒤에도 불 · 연기가 이어진다
+st.insert(2, I(0, 0, 1920, 640, 'command-v-climb-lp-b.webp', vsrc='media/command-v-climb-l-b.mp4', loop=True, anim='fade', delay=11.5, dur=.6, rd=0))      # 다 오른 뒤에도 불 · 연기가 이어진다
 assert sw_ == set(SW), set(SW) - sw_
 RKS = ['1부 평가 방법', '인증은 3단계, 마지막이 실기평가다', '1단계', '사이버교육', '각 과목 40점 이상', '평균 60점 이상', '2단계', '집합교육', '70시간 이상', '60점 이상', '3단계', '실기평가', 'VR 현장지휘', '70점 이상', '자격인증']      # 휴대폰 세로: 단계마다 묶어 읽는다
 for e in st:
@@ -134,15 +140,27 @@ slide('stage3', st,
   N('2분', 1, '''장이 열리면 지휘대장이 세 단계를 뛰어오른다(약 12초). 멈출 때까지 보게 한 뒤 설명한다.
 1단계 사이버교육: 각 과목 40점 이상, 전 과목 평균 60점 이상. 2단계 집합교육: 70시간 이상, 60점 이상. 3단계 실기평가: 가상재난(VR) 현장지휘, 70점 이상.
 (클릭) "오늘 다루는 것은 3단계 실기평가입니다. 70점 이상이어야 합니다."''', '교육을 들으면 인증을 받는다는 뜻으로 말하지 않는다. 계단 끝의 「현장지휘관 Ⅱ」는 향하는 자리를 보인 그림이다. 집합교육 70시간은 원격교육 35시간 이내를 함께 할 수 있다.', MAN + ' — 지휘대장 자격인증 과정'), '2분', P1_)
-def t35():
-    o = []; x = 96
-    for i, (a, m, b_, c, col) in enumerate([('평가 안내', 5, '가상환경 추첨', '', '#5C6A86'), ('가상재난(VR) 현장지휘', 25, '화면을 보고 무전으로 지휘한다', '①~④ 항목 · 지표 13개 · 90점', '#C8500F'), ('질의응답', 5, '못 본 역량을 묻는다', '⑤ 항목 · 10점', '#23877F')]):
-        w = [330, 1020, 330][i]; o += [S(x, 300, w, 150, col, '<span style="font-size:76px;font-weight:800">%d</span>분' % m, 40, radius=10, step=i, anim='wipe', dur=.7 if i != 1 else 1.4), T(x, 474, w, 56, a, 40, INK, 800, 'center', step=i), T(x - 10, 536, w + 20, 46, b_, 30, SUB, 600, 'center', step=i), T(x, 584, w, 46, c, 30, ORL, 700, 'center', step=i)]; x += w + 24
-    return o + [T(96, 690, 1728, 130, '지표 13개 ÷ 25분 %s <span style="font-size:76px;color:#FFB98A">하나에 2분이 안 된다</span>' % B('→'), 46, INK, 800, 'center', step=3, anim='rise')]
-slide('time35', back(still('rit'), .86) + head(P1_, '25분 동안 지휘하고 5분 동안 답한다', '1인당 약 35분') + t35() + band('순서가 몸에 익어 있어야 %s에 쓸 시간이 남는다' % B('판단'), 4) + src(MAN),
-  N('2분', 4, '''평가 안내 5분: 가상환경을 추첨한다. (클릭) 현장지휘 25분: 평가표 ①~④ 항목, 90점이다. (클릭) 질의응답 5분: 훈련에서 확인하지 못한 역량을 묻는다. 10점이다.
-(클릭) "25분에 지표 13개입니다. 하나에 2분이 채 안 됩니다."
-(클릭) 띠를 함께 읽는다.''', '「하나에 2분이 안 된다」는 25분을 13으로 나눈 강사 계산이다. 실제 평가가 지표마다 시간을 나누지는 않는다.', MAN + ' — 지휘대장 자격인증 평가방법'), '2분', P1_)
+# 9쪽: 선착대장 10쪽과 같은 짜임(2026-12-30 사용자 요청). 길이는 35분 기준, 글 · 숫자는 지휘대장 것
+t9 = copy.deepcopy(FD['time30']['els']); assert len(t9) == 40, len(t9)
+t9[0] = I(0, 0, 1920, 1080, 'command-who-b.webp', anim='none')
+M9 = 1728 / 35.; X1, X2 = round(96 + 5 * M9, 1), round(96 + 30 * M9, 1); W1, W2 = round(5 * M9, 1), round(25 * M9, 1)
+def u9(i, was, **k): assert was in (t9[i].get('html') or t9[i].get('src') or ''), (i, was, t9[i].get('html')); t9[i].update(k)
+u9(3, '실기평가는', html='25분 동안 지휘하고 5분 동안 답한다'); t9[6]['x'], t9[7]['x'] = X1 - 1, X2 - 1; u9(8, '약 30분', html='약 35분')
+u9(9, 'room-one', src='media/command-s-one-a.webp', w=W1 - 12, px=50, py=50, zoom=1); u9(10, 'room-three', src='media/command-judges-d.webp', x=X2 + 12, w=W1 - 12, px=50, py=22, zoom=1); u9(11, 'alone', src='media/command-s-lead-a.webp', x=X1 + 10, w=W2 - 20, px=50, py=50, zoom=1)
+for i in (12, 13, 14): t9[i]['x'] += X1 - 374
+u9(14, '혼자', html='무전으로 지휘하는 <span style="color:#FFA45C">25분</span>'); t9[12]['w'] = 400; t9[14]['w'] = 366
+t9[15]['w'] = W1 + 26; t9[16]['w'] = t9[17]['w'] = W1; t9[18].update(x=X1, w=W2 + 26); u9(19, '20', x=X1, w=W2, html='<span data-count="25">25</span>분'); u9(20, '가상', x=X1, w=W2); t9[21].update(x=X2, w=W1); t9[22].update(x=X2, w=W1 - 26); u9(23, '질의', x=X2, w=W1)
+for i, h_, x_ in ((25, '5분', X1), (26, '30분', X2), (27, '35분', 1824)): t9[i].update(html=h_, x=x_ - 60)
+u9(33, '가상 현장지휘 20분', html=t9[33]['html'].replace('20분', '25분'))
+K9 = next(i for i, e in enumerate(t9) if '지표 12개' in (e.get('html') or ''))
+u9(K9, '지표 12개', html='25분에 <span style="color:#FFA45C">지표 13개</span>, 하나에 2분이 안 된다', w=770); t9[K9 + 1]['x'] = 930; t9[K9 + 2].update(x=1030, w=770); u9(K9 + 3, '출처', html='출처: ' + MAN)
+t9.append(T(1224, 62, 600, 60, '1인당 약 35분', 32, SUB, 700, 'right'))
+R9 = ''.join('<path d="M%.1f 124v-24" stroke="#fff" stroke-width="3" stroke-opacity=".8"/>' % (W2 * k / 13) for k in range(1, 13)); timebar._w(os.path.join(H_, '../../taestep/media'), 'command-t35-rule-a.svg', W2, 124, R9)
+t9.append(I(X1, 440, W2, 124, 'command-t35-rule-a.svg', fit='fill', step=5, anim='wipe', dur=1.0, delay=.3, rd=0))      # 25분을 지표 13개로 나눈 눈금
+slide('time35', t9,
+  N('2분', 5, '''(클릭) 평가 안내 5분: 가상환경을 추첨한다. (클릭) 가상(VR) 현장지휘 25분: 화면을 보고 무전으로 지휘한다. (클릭) 질의응답 5분: 훈련에서 확인하지 못한 역량을 묻는다.
+(클릭) 평가표로 보면 현장지휘 25분이 ①~④ 항목 90점, 질의응답 5분이 ⑤ 항목 10점이다.
+(클릭) 막대에 눈금 13칸이 생긴다. "25분에 지표 13개입니다. 하나에 2분이 채 안 됩니다. 순서가 몸에 익어 있어야 판단에 쓸 시간이 남습니다."''', '「하나에 2분이 안 된다」는 25분을 13으로 나눈 강사 계산이다. 실제 평가가 지표마다 시간을 나누지는 않는다. 「약 35분」은 5 + 25 + 5분을 더한 값이다.', MAN + ' — 지휘대장 자격인증 평가방법'), '2분', P1_)
 slide('pass', back(still('col'), .84) + head(P1_, '합격은 두 조건을 모두 채워야 한다') + [S(96, 240, 1728, 290, 'rgba(13,20,39,.92)', radius=12, stroke='rgba(255,255,255,.2)', sw=1.5, rd=0), S(136, 276, 130, 50, '#23877F', '조건 1', 30, radius=8), T(290, 264, 700, 80, '70점 이상', 60, INK, 800), T(1300, 280, 484, 50, '100점 만점', 34, SUB, 600, 'right'), S(136, 400, 1648, 26, 'rgba(255,255,255,.16)', radius=13, rd=0), S(136 + 1154, 400, 494, 26, TEAL, radius=13, anim='wipe', delay=.4, rd=0), S(1287, 382, 5, 62, OR, delay=.4, rd=0), T(1210, 450, 160, 48, '70', 36, ORL, 800, 'center', rd=0), T(120, 450, 80, 48, '0', 30, MUTE, 600, rd=0), T(1710, 450, 90, 48, '100', 30, MUTE, 600, 'right', rd=0),
   S(96, 556, 1728, 320, 'rgba(240,134,58,.20)', radius=12, stroke=OR, sw=2.5, step=1, anim='rise', rd=0), S(136, 592, 130, 50, OR, '조건 2', 30, '#0B1121', 8, step=1), T(290, 580, 1000, 80, '최저점 없음', 60, INK, 800, step=1), T(1300, 596, 484, 50, '주요행동지표 5개', 34, ORL, 700, 'right', step=1)] + [S(136 + i * 118, 700, 100, 100, 'rgba(229,72,77,.9)' if i == 4 else 'rgba(255,255,255,.12)', '★' if i < 4 else '✕', 52, ORL if i < 4 else INK, 12, step=2 if i == 4 else 1, delay=i * .08, anim='pop', rd=0) for i in range(5)] + [T(760, 690, 1040, 120, '하나라도 평가관 <b>과반수</b>가 최저점을 주면<br><b style="color:#FF9C9F">총점과 상관없이 불합격</b>', 40, INK, 700, step=2, lh=1.45)] + band('총점을 챙기면서 %s을 하나도 놓치지 않는다' % B('별표 다섯'), 3) + src(MAN),
   N('2분', 3, '''"합격 조건은 두 가지입니다. 첫째, 70점 이상입니다."
