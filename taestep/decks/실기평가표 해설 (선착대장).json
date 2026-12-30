@@ -15,7 +15,7 @@
  "footer": "실기평가표 해설",
  "folder": "I.C.T.C 교육안",
  "created": "2026-12-24T00:00:00.000Z",
- "modified": "2026-12-30T07:25:03.000Z",
+ "modified": "2026-12-30T10:47:22.000Z",
  "slides": [
   {
    "id": "opening",
@@ -108,14 +108,6 @@
      "kbSpeed": 0.55,
      "kbAmt": 0.45,
      "fx": [
-      {
-       "t": "flame",
-       "x": 78.12,
-       "y": 31.02,
-       "r": 27.08,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
       {
        "t": "glow",
        "x": 64.9,
@@ -268,11 +260,11 @@
       },
       {
        "t": "flame",
-       "x": 65.1,
-       "y": 35.74,
-       "r": 9.38,
+       "x": 74.48,
+       "y": 37.04,
+       "r": 36.48,
        "a": 1,
-       "src": "media/firstin-s-winfire2f-l-k.webp"
+       "src": "media/firstin-s-simfront-a.webp"
       }
      ],
      "alt": "해 질 녘 4층 빌라 3층 창에서 불길과 검은 연기가 나오고, 4층 창가에 구조대상자가 있다. 건물 앞에 펌프차와 물탱크차가 서 있다."
@@ -589,14 +581,6 @@
      "anim": "fade",
      "fx": [
       {
-       "t": "flame",
-       "x": 54.7,
-       "y": 33.46,
-       "r": 17.67,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
        "t": "glow",
        "x": 46.77,
        "y": 33.32,
@@ -688,11 +672,11 @@
       },
       {
        "t": "flame",
-       "x": 46.8,
-       "y": 36.69,
-       "r": 6.39,
+       "x": 53.75,
+       "y": 37.5,
+       "r": 25.56,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       },
       {
        "t": "flame",
@@ -989,7 +973,7 @@
      "y": 304,
      "w": 800,
      "h": 280,
-     "src": "media/firstin-v-judges-k.webp",
+     "src": "media/firstin-v-judges-sim.webp",
      "fit": "cover",
      "px": 50,
      "py": 0,
@@ -997,7 +981,7 @@
      "mask": "none",
      "radius": 0,
      "anim": "fade",
-     "vsrc": "media/firstin-v-judges-k.mp4",
+     "vsrc": "media/firstin-v-judges-sim.mp4",
      "delay": 0.5,
      "alt": "평가관 3명이 나란히 앉아 화재 현장 화면 3개를 보며 평가표를 적는다."
     },
@@ -2423,19 +2407,11 @@
       },
       {
        "t": "flame",
-       "x": 47.64,
-       "y": 36.51,
-       "r": 16.72,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
-       "t": "flame",
-       "x": 40.17,
-       "y": 39.3,
-       "r": 6.05,
+       "x": 46.75,
+       "y": 40.0,
+       "r": 24.2,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       }
      ],
      "rk": 1
@@ -2710,7 +2686,7 @@
      "y": 250,
      "w": 532,
      "h": 270,
-     "src": "media/firstin-s-dx-size-kba.webp",
+     "src": "media/firstin-s-dx-size-kba-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -3543,19 +3519,11 @@
       },
       {
        "t": "flame",
-       "x": 31.7,
-       "y": 26.5,
-       "r": 35.3,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
-       "t": "flame",
-       "x": 16.0,
-       "y": 30.1,
-       "r": 12.8,
+       "x": 29.93,
+       "y": 31.01,
+       "r": 51.2,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       }
      ]
     },
@@ -3869,27 +3837,11 @@
      "fx": [
       {
        "t": "flame",
-       "x": 35.0,
-       "y": 47.5,
-       "r": 13.9,
-       "a": 0.85,
-       "src": "media/firstin-s-smokev-k.webp"
-      },
-      {
-       "t": "flame",
-       "x": 46.3,
-       "y": 46.4,
-       "r": 12.7,
-       "a": 0.75,
-       "src": "media/firstin-s-smokev-k.webp"
-      },
-      {
-       "t": "flame",
-       "x": 31.6,
-       "y": 49.3,
-       "r": 27.7,
+       "x": 38.4,
+       "y": 51.78,
+       "r": 40.29,
        "a": 1,
-       "src": "media/firstin-s-roomfire-l-k.webp"
+       "src": "media/firstin-s-simroom-a.webp"
       }
      ]
     },
@@ -4852,14 +4804,6 @@
      "anim": "fade",
      "fx": [
       {
-       "t": "flame",
-       "x": 54.7,
-       "y": 33.46,
-       "r": 17.67,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
        "t": "glow",
        "x": 46.77,
        "y": 32.53,
@@ -5011,11 +4955,11 @@
       },
       {
        "t": "flame",
-       "x": 46.8,
-       "y": 36.69,
-       "r": 6.39,
+       "x": 53.75,
+       "y": 37.5,
+       "r": 25.56,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       }
      ],
      "alt": "펌프차와 물탱크차가 3층에 불이 난 4층 빌라 앞에 막 도착했다. 4층 창가에 구조대상자가 있다."
@@ -5406,14 +5350,6 @@
      "anim": "fade",
      "fx": [
       {
-       "t": "flame",
-       "x": 54.7,
-       "y": 33.46,
-       "r": 17.67,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
        "t": "glow",
        "x": 46.77,
        "y": 32.53,
@@ -5565,11 +5501,11 @@
       },
       {
        "t": "flame",
-       "x": 46.8,
-       "y": 36.69,
-       "r": 6.39,
+       "x": 53.75,
+       "y": 37.5,
+       "r": 25.56,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       }
      ],
      "alt": "가장 먼저 도착한 펌프차 옆에 파란 헬멧을 쓴 선착대장이 서서 불이 난 빌라를 마주한다."
@@ -6400,19 +6336,11 @@
       },
       {
        "t": "flame",
-       "x": 47.64,
-       "y": 36.51,
-       "r": 16.72,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
-       "t": "flame",
-       "x": 40.17,
-       "y": 39.3,
-       "r": 6.05,
+       "x": 46.75,
+       "y": 40.0,
+       "r": 24.2,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       }
      ]
     },
@@ -7153,19 +7081,11 @@
       },
       {
        "t": "flame",
-       "x": 47.64,
-       "y": 36.51,
-       "r": 16.72,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
-       "t": "flame",
-       "x": 40.17,
-       "y": 39.3,
-       "r": 6.05,
+       "x": 46.75,
+       "y": 40.0,
+       "r": 24.2,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       },
       {
        "t": "flame",
@@ -7929,14 +7849,6 @@
      "anim": "fade",
      "fx": [
       {
-       "t": "flame",
-       "x": 54.7,
-       "y": 33.46,
-       "r": 17.67,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
        "t": "glow",
        "x": 46.77,
        "y": 33.32,
@@ -8028,11 +7940,11 @@
       },
       {
        "t": "flame",
-       "x": 46.8,
-       "y": 36.69,
-       "r": 6.39,
+       "x": 53.75,
+       "y": 37.5,
+       "r": 25.56,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       },
       {
        "t": "flame",
@@ -8609,7 +8521,7 @@
      "y": 303,
      "w": 103,
      "h": 105,
-     "src": "media/firstin-s-how-villa.webp",
+     "src": "media/firstin-s-how-villa-w.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -9001,7 +8913,7 @@
      "y": 706,
      "w": 188,
      "h": 161.7,
-     "src": "media/firstin-s-evcard-a-l-k.webp",
+     "src": "media/firstin-s-simevcard-a.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -11070,14 +10982,6 @@
      "anim": "fade",
      "fx": [
       {
-       "t": "flame",
-       "x": 54.7,
-       "y": 33.46,
-       "r": 17.67,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
        "t": "glow",
        "x": 46.77,
        "y": 33.32,
@@ -11169,11 +11073,11 @@
       },
       {
        "t": "flame",
-       "x": 46.8,
-       "y": 36.69,
-       "r": 6.39,
+       "x": 53.75,
+       "y": 37.5,
+       "r": 25.56,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       },
       {
        "t": "flame",
@@ -11627,19 +11531,11 @@
       },
       {
        "t": "flame",
-       "x": 47.64,
-       "y": 36.51,
-       "r": 16.72,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
-       "t": "flame",
-       "x": 40.17,
-       "y": 39.3,
-       "r": 6.05,
+       "x": 46.75,
+       "y": 40.0,
+       "r": 24.2,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       }
      ]
     },
@@ -13316,19 +13212,11 @@
       },
       {
        "t": "flame",
-       "x": 47.64,
-       "y": 36.51,
-       "r": 16.72,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
-       "t": "flame",
-       "x": 40.17,
-       "y": 39.3,
-       "r": 6.05,
+       "x": 46.75,
+       "y": 40.0,
+       "r": 24.2,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       },
       {
        "t": "flame",
@@ -15396,7 +15284,7 @@
      "y": 781,
      "w": 336,
      "h": 120,
-     "src": "media/firstin-s-ind-assess-q.webp",
+     "src": "media/firstin-s-ind-assess-q-w.webp",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -15549,14 +15437,6 @@
      "anim": "fade",
      "fx": [
       {
-       "t": "flame",
-       "x": 54.7,
-       "y": 33.46,
-       "r": 17.67,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
        "t": "glow",
        "x": 46.77,
        "y": 33.32,
@@ -15648,11 +15528,11 @@
       },
       {
        "t": "flame",
-       "x": 46.8,
-       "y": 36.69,
-       "r": 6.39,
+       "x": 53.75,
+       "y": 37.5,
+       "r": 25.56,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       },
       {
        "t": "flame",
@@ -17236,19 +17116,11 @@
       },
       {
        "t": "flame",
-       "x": 47.64,
-       "y": 36.51,
-       "r": 16.72,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
-       "t": "flame",
-       "x": 40.17,
-       "y": 39.3,
-       "r": 6.05,
+       "x": 46.75,
+       "y": 40.0,
+       "r": 24.2,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       }
      ]
     },
@@ -17465,7 +17337,7 @@
      "y": 404.0,
      "w": 230,
      "h": 82,
-     "src": "media/firstin-s-ind-assess-q.webp",
+     "src": "media/firstin-s-ind-assess-q-w.webp",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -18457,7 +18329,7 @@
      "y": 647.3,
      "w": 231,
      "h": 70,
-     "src": "media/firstin-s-ind-plan-q.webp",
+     "src": "media/firstin-s-ind-plan-q-w.webp",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -18730,14 +18602,6 @@
      "anim": "fade",
      "fx": [
       {
-       "t": "flame",
-       "x": 54.7,
-       "y": 33.46,
-       "r": 17.67,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
        "t": "glow",
        "x": 46.77,
        "y": 33.32,
@@ -18829,11 +18693,11 @@
       },
       {
        "t": "flame",
-       "x": 46.8,
-       "y": 36.69,
-       "r": 6.39,
+       "x": 53.75,
+       "y": 37.5,
+       "r": 25.56,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       }
      ],
      "alt": "불이 난 빌라 출입구에서 진압대원 2명이 펌프차에 이은 호스를 잡고 진입을 준비한다."
@@ -18989,14 +18853,6 @@
      "anim": "none",
      "fx": [
       {
-       "t": "flame",
-       "x": 54.7,
-       "y": 33.46,
-       "r": 17.67,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
        "t": "glow",
        "x": 46.77,
        "y": 32.53,
@@ -19148,11 +19004,11 @@
       },
       {
        "t": "flame",
-       "x": 46.8,
-       "y": 36.69,
-       "r": 6.39,
+       "x": 53.75,
+       "y": 37.5,
+       "r": 25.56,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       }
      ],
      "dur": 1.2,
@@ -20656,7 +20512,7 @@
      "y": 0,
      "w": 1920,
      "h": 1080,
-     "src": "media/firstin-v-follow-arr-e-k.webp",
+     "src": "media/firstin-v-follow-arr-sim.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -20664,7 +20520,7 @@
      "mask": "none",
      "radius": 0,
      "anim": "fade",
-     "vsrc": "media/firstin-v-follow-arr-e.mp4",
+     "vsrc": "media/firstin-v-follow-arr-sim.mp4",
      "loop": false,
      "step": 3,
      "dur": 0.5,
@@ -21647,7 +21503,7 @@
      "y": -64.8,
      "w": 2035.2,
      "h": 1144.8,
-     "src": "media/firstin-v-arrloop-a.jpg",
+     "src": "media/firstin-v-arrloop-sim.jpg",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -21655,7 +21511,7 @@
      "mask": "none",
      "radius": 0,
      "anim": "none",
-     "vsrc": "media/firstin-v-arrloop-a.mp4",
+     "vsrc": "media/firstin-v-arrloop-sim.mp4",
      "loop": true,
      "fx": [
       {
@@ -22318,7 +22174,7 @@
      "y": 320,
      "w": 308.0,
      "h": 322.0,
-     "src": "media/firstin-v-dx-size-b.jpg",
+     "src": "media/firstin-v-dx-size-sim.jpg",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -22331,7 +22187,7 @@
      "step": 1,
      "exit": 2,
      "rd": 0,
-     "vsrc": "media/firstin-v-dx-size-b.mp4"
+     "vsrc": "media/firstin-v-dx-size-sim.mp4"
     },
     {
      "delay": 0.53,
@@ -22606,7 +22462,7 @@
      "y": 658.0,
      "w": 227.0,
      "h": 322.0,
-     "src": "media/firstin-s-dx-sky2-la.webp",
+     "src": "media/firstin-s-dx-sky2-la-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -23455,7 +23311,7 @@
      "y": 320,
      "w": 314.7,
      "h": 660.0,
-     "src": "media/firstin-s-dx-size-kba.webp",
+     "src": "media/firstin-s-dx-size-kba-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -23924,7 +23780,7 @@
      "y": 530,
      "w": 120,
      "h": 120,
-     "src": "media/firstin-s-i50-47-sn.webp",
+     "src": "media/firstin-s-i50-47-sn-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -25111,14 +24967,6 @@
      "anim": "fade",
      "fx": [
       {
-       "t": "flame",
-       "x": 54.7,
-       "y": 33.46,
-       "r": 17.67,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
        "t": "glow",
        "x": 46.77,
        "y": 33.32,
@@ -25210,11 +25058,11 @@
       },
       {
        "t": "flame",
-       "x": 46.8,
-       "y": 36.69,
-       "r": 6.39,
+       "x": 53.75,
+       "y": 37.5,
+       "r": 25.56,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       },
       {
        "t": "flame",
@@ -25459,7 +25307,7 @@
      "y": 603.0,
      "w": 246.8,
      "h": 88,
-     "src": "media/firstin-s-ind-assess-q.webp",
+     "src": "media/firstin-s-ind-assess-q-w.webp",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -25566,7 +25414,7 @@
      "y": 747.0,
      "w": 246.8,
      "h": 88,
-     "src": "media/firstin-s-ind-plan-q.webp",
+     "src": "media/firstin-s-ind-plan-q-w.webp",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -25874,19 +25722,11 @@
       },
       {
        "t": "flame",
-       "x": 47.64,
-       "y": 36.51,
-       "r": 16.72,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
-       "t": "flame",
-       "x": 40.17,
-       "y": 39.3,
-       "r": 6.05,
+       "x": 46.75,
+       "y": 40.0,
+       "r": 24.2,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       }
      ]
     },
@@ -25906,14 +25746,6 @@
      "radius": 0,
      "anim": "fade",
      "fx": [
-      {
-       "t": "flame",
-       "x": 54.7,
-       "y": 33.46,
-       "r": 17.67,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
       {
        "t": "glow",
        "x": 46.77,
@@ -25946,11 +25778,11 @@
       },
       {
        "t": "flame",
-       "x": 46.8,
-       "y": 36.69,
-       "r": 6.39,
+       "x": 53.75,
+       "y": 37.5,
+       "r": 25.56,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       }
      ],
      "dur": 1.2,
@@ -26584,14 +26416,6 @@
      "anim": "fade",
      "fx": [
       {
-       "t": "flame",
-       "x": 54.7,
-       "y": 33.46,
-       "r": 17.67,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
        "t": "glow",
        "x": 46.77,
        "y": 33.32,
@@ -26683,11 +26507,11 @@
       },
       {
        "t": "flame",
-       "x": 46.8,
-       "y": 36.69,
-       "r": 6.39,
+       "x": 53.75,
+       "y": 37.5,
+       "r": 25.56,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       },
       {
        "t": "flame",
@@ -27354,14 +27178,6 @@
      "kbAmt": 0.25,
      "fx": [
       {
-       "t": "flame",
-       "x": 54.4,
-       "y": 5.4,
-       "r": 63.5,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
        "t": "glow",
        "x": 26.0,
        "y": 5.2,
@@ -27453,11 +27269,11 @@
       },
       {
        "t": "flame",
-       "x": 26.1,
-       "y": 10.9,
-       "r": 22.9,
+       "x": 51.02,
+       "y": 12.27,
+       "r": 91.6,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       },
       {
        "t": "flame",
@@ -27715,7 +27531,7 @@
      "y": 320,
      "w": 314.7,
      "h": 660.0,
-     "src": "media/firstin-s-dx-arr-kba-u5.webp",
+     "src": "media/firstin-s-dx-arr-kba-u5-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -29718,7 +29534,7 @@
      "y": 320,
      "w": 314.7,
      "h": 660.0,
-     "src": "media/firstin-s-dx-pin-kba-u5.webp",
+     "src": "media/firstin-s-dx-pin-kba-u5-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -30478,14 +30294,6 @@
      "anim": "none",
      "fx": [
       {
-       "t": "flame",
-       "x": 37.22,
-       "y": 37.11,
-       "r": 15.02,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
        "t": "glow",
        "x": 30.48,
        "y": 37.01,
@@ -30577,11 +30385,11 @@
       },
       {
        "t": "flame",
-       "x": 30.51,
-       "y": 39.6,
-       "r": 5.43,
+       "x": 36.42,
+       "y": 40.22,
+       "r": 21.72,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       }
      ],
      "dur": 1.2,
@@ -31411,7 +31219,7 @@
      "y": 489.0,
      "w": 388,
      "h": 253,
-     "src": "media/firstin-v-dx-size-b.jpg",
+     "src": "media/firstin-v-dx-size-sim.jpg",
      "fit": "cover",
      "px": 50,
      "py": 0,
@@ -31424,7 +31232,7 @@
      "rd": 0,
      "step": 1,
      "exit": 2,
-     "vsrc": "media/firstin-v-dx-size-b.mp4"
+     "vsrc": "media/firstin-v-dx-size-sim.mp4"
     },
     {
      "id": "s1367",
@@ -31666,7 +31474,7 @@
      "y": 489.0,
      "w": 388,
      "h": 253,
-     "src": "media/firstin-s-dx-sideA-ia.webp",
+     "src": "media/firstin-s-dx-sideA-ia-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -32037,7 +31845,7 @@
      "y": 0,
      "w": 1920,
      "h": 1080,
-     "src": "media/firstin-v-orbit-g-k.webp",
+     "src": "media/firstin-v-orbit-sim.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -32045,7 +31853,7 @@
      "mask": "none",
      "radius": 0,
      "anim": "zoom",
-     "vsrc": "media/firstin-v-orbit-g-k.mp4",
+     "vsrc": "media/firstin-v-orbit-sim.mp4",
      "orbit": [
       0,
       1.561,
@@ -32190,14 +31998,6 @@
      "kbAmt": 0.25,
      "fx": [
       {
-       "t": "flame",
-       "x": 64.8,
-       "y": 47.2,
-       "r": 63.5,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
        "t": "glow",
        "x": 36.3,
        "y": 47.0,
@@ -32289,11 +32089,11 @@
       },
       {
        "t": "flame",
-       "x": 36.4,
-       "y": 52.7,
-       "r": 22.9,
+       "x": 61.32,
+       "y": 54.07,
+       "r": 91.6,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       },
       {
        "t": "flame",
@@ -32625,7 +32425,7 @@
      "y": 320,
      "w": 256.0,
      "h": 322.0,
-     "src": "media/firstin-s-dx-bld2-sa.webp",
+     "src": "media/firstin-s-dx-bld2-sa-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -32799,7 +32599,7 @@
      "y": 320,
      "w": 256.0,
      "h": 322.0,
-     "src": "media/firstin-s-dx-lay2-sa.webp",
+     "src": "media/firstin-s-dx-lay2-sa-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -32973,7 +32773,7 @@
      "y": 658.0,
      "w": 256.0,
      "h": 322.0,
-     "src": "media/firstin-s-dx-fire-sb.webp",
+     "src": "media/firstin-s-dx-fire-sb-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -33147,7 +32947,7 @@
      "y": 658.0,
      "w": 256.0,
      "h": 322.0,
-     "src": "media/firstin-s-dx-act-sa-h5.webp",
+     "src": "media/firstin-s-dx-act-sa-h5-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -33387,7 +33187,7 @@
      "y": 294,
      "w": 123.2,
      "h": 132,
-     "src": "media/firstin-s-dx-bld2-sa.webp",
+     "src": "media/firstin-s-dx-bld2-sa-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -33599,7 +33399,7 @@
      "y": 294,
      "w": 123.2,
      "h": 132,
-     "src": "media/firstin-s-dx-lay2-sa.webp",
+     "src": "media/firstin-s-dx-lay2-sa-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -33705,7 +33505,7 @@
      "y": 294,
      "w": 123.2,
      "h": 132,
-     "src": "media/firstin-s-dx-vic-sa.webp",
+     "src": "media/firstin-s-dx-vic-sa-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -33811,7 +33611,7 @@
      "y": 294,
      "w": 123.2,
      "h": 132,
-     "src": "media/firstin-s-dx-fire-sa.webp",
+     "src": "media/firstin-s-dx-fire-sa-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -34023,7 +33823,7 @@
      "y": 294,
      "w": 123.2,
      "h": 132,
-     "src": "media/firstin-s-dx-act-sa-h5.webp",
+     "src": "media/firstin-s-dx-act-sa-h5-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -34361,7 +34161,7 @@
      "y": 320,
      "w": 528.0,
      "h": 322.0,
-     "src": "media/firstin-s-dx-sideA-ia.webp",
+     "src": "media/firstin-s-dx-sideA-ia-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -34448,7 +34248,7 @@
      "y": 320,
      "w": 528.0,
      "h": 322.0,
-     "src": "media/firstin-s-dx-sideB-ia.webp",
+     "src": "media/firstin-s-dx-sideB-ia-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -34796,7 +34596,7 @@
      "y": 476,
      "w": 154.0,
      "h": 178,
-     "src": "media/firstin-s-dx-sideA-ta.webp",
+     "src": "media/firstin-s-dx-sideA-ta-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -34902,7 +34702,7 @@
      "y": 476,
      "w": 154.0,
      "h": 178,
-     "src": "media/firstin-s-dx-sideB-ta.webp",
+     "src": "media/firstin-s-dx-sideB-ta-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -35346,7 +35146,7 @@
      "y": 320,
      "w": 346.7,
      "h": 660.0,
-     "src": "media/firstin-s-dx-pin-ka-u5.webp",
+     "src": "media/firstin-s-dx-pin-ka-u5-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -36245,14 +36045,6 @@
      "anim": "none",
      "fx": [
       {
-       "t": "flame",
-       "x": 54.7,
-       "y": 33.46,
-       "r": 17.67,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
        "t": "glow",
        "x": 46.77,
        "y": 33.32,
@@ -36344,11 +36136,11 @@
       },
       {
        "t": "flame",
-       "x": 46.8,
-       "y": 36.69,
-       "r": 6.39,
+       "x": 53.75,
+       "y": 37.5,
+       "r": 25.56,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       },
       {
        "t": "flame",
@@ -36541,14 +36333,6 @@
      "anim": "fade",
      "fx": [
       {
-       "t": "flame",
-       "x": 54.7,
-       "y": 33.46,
-       "r": 17.67,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
        "t": "glow",
        "x": 46.77,
        "y": 33.32,
@@ -36640,11 +36424,11 @@
       },
       {
        "t": "flame",
-       "x": 46.8,
-       "y": 36.69,
-       "r": 6.39,
+       "x": 53.75,
+       "y": 37.5,
+       "r": 25.56,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       }
      ],
      "dur": 1.2,
@@ -36689,14 +36473,6 @@
      "radius": 0,
      "anim": "fade",
      "fx": [
-      {
-       "t": "flame",
-       "x": 36.65,
-       "y": 43.97,
-       "r": 6.24,
-       "a": 0.85,
-       "src": "media/firstin-s-smokev-k.webp"
-      },
       {
        "t": "glow",
        "x": 36.96,
@@ -36789,19 +36565,11 @@
       },
       {
        "t": "flame",
-       "x": 41.73,
-       "y": 43.09,
-       "r": 5.71,
-       "a": 0.75,
-       "src": "media/firstin-s-smokev-k.webp"
-      },
-      {
-       "t": "flame",
-       "x": 35.15,
-       "y": 45.44,
-       "r": 12.41,
+       "x": 38.2,
+       "y": 47.43,
+       "r": 18.05,
        "a": 1,
-       "src": "media/firstin-s-roomfire-l-k.webp"
+       "src": "media/firstin-s-simroom-a.webp"
       }
      ],
      "dur": 1.2,
@@ -36887,14 +36655,6 @@
      "anim": "fade",
      "fx": [
       {
-       "t": "flame",
-       "x": 36.65,
-       "y": 43.97,
-       "r": 6.24,
-       "a": 0.85,
-       "src": "media/firstin-s-smokev-k.webp"
-      },
-      {
        "t": "glow",
        "x": 36.96,
        "y": 39.04,
@@ -36986,19 +36746,11 @@
       },
       {
        "t": "flame",
-       "x": 41.73,
-       "y": 43.09,
-       "r": 5.71,
-       "a": 0.75,
-       "src": "media/firstin-s-smokev-k.webp"
-      },
-      {
-       "t": "flame",
-       "x": 35.15,
-       "y": 45.44,
-       "r": 12.41,
+       "x": 38.2,
+       "y": 47.43,
+       "r": 18.05,
        "a": 1,
-       "src": "media/firstin-s-roomfire-l-k.webp"
+       "src": "media/firstin-s-simroom-a.webp"
       }
      ],
      "dur": 0.4,
@@ -38410,14 +38162,6 @@
      "anim": "fade",
      "fx": [
       {
-       "t": "flame",
-       "x": 36.65,
-       "y": 43.97,
-       "r": 6.24,
-       "a": 0.85,
-       "src": "media/firstin-s-smokev-k.webp"
-      },
-      {
        "t": "glow",
        "x": 36.96,
        "y": 39.04,
@@ -38509,50 +38253,24 @@
       },
       {
        "t": "flame",
-       "x": 41.73,
-       "y": 43.09,
-       "r": 5.71,
-       "a": 0.75,
-       "src": "media/firstin-s-smokev-k.webp"
-      },
-      {
-       "t": "flame",
-       "x": 35.15,
-       "y": 45.44,
-       "r": 12.41,
+       "x": 38.2,
+       "y": 47.43,
+       "r": 18.05,
        "a": 1,
-       "src": "media/firstin-s-roomfire-l-k.webp"
+       "src": "media/firstin-s-simroom-a.webp"
       }
      ],
      "dur": 1.2,
      "step": 5
     },
     {
-     "id": "i1635",
-     "type": "image",
-     "x": 680.6,
-     "y": 269.2,
-     "w": 179.4,
-     "h": 200.1,
-     "src": "media/firstin-s-smokev-k.webp",
-     "fit": "fill",
-     "px": 50,
-     "py": 50,
-     "zoom": 1,
-     "mask": "none",
-     "radius": 0,
-     "anim": "fade",
-     "step": 5,
-     "delay": 0.0
-    },
-    {
      "id": "i1636",
      "type": "image",
-     "x": 554.1,
-     "y": 284.5,
-     "w": 230.0,
-     "h": 203.2,
-     "src": "media/firstin-s-roomfire-l-k.webp",
+     "x": 560.3,
+     "y": 283.5,
+     "w": 217.6,
+     "h": 207.3,
+     "src": "media/firstin-s-simmini-a.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -38562,33 +38280,15 @@
      "anim": "fade",
      "step": 5,
      "delay": 0.0
-    },
-    {
-     "id": "i1637",
-     "type": "image",
-     "x": 759.4,
-     "y": 300.1,
-     "w": 150.7,
-     "h": 168.1,
-     "src": "media/firstin-s-smokev-k.webp",
-     "fit": "fill",
-     "px": 50,
-     "py": 50,
-     "zoom": 1,
-     "mask": "none",
-     "radius": 0,
-     "anim": "fade",
-     "step": 5,
-     "delay": 0.7
     },
     {
      "id": "i1638",
      "type": "image",
-     "x": 653.1,
-     "y": 341.4,
-     "w": 193.2,
-     "h": 142.2,
-     "src": "media/firstin-s-roomfire-l-k.webp",
+     "x": 660.1,
+     "y": 315.5,
+     "w": 179.2,
+     "h": 170.6,
+     "src": "media/firstin-s-simmini-a.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -39096,7 +38796,7 @@
      "y": 456.0,
      "w": 388,
      "h": 262,
-     "src": "media/firstin-s-dx-act-ia-h5.webp",
+     "src": "media/firstin-s-dx-act-ia-h5-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -40402,14 +40102,6 @@
      "kbAmt": 0.25,
      "fx": [
       {
-       "t": "flame",
-       "x": 41.4,
-       "y": 10.9,
-       "r": 65.8,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
        "t": "glow",
        "x": 11.8,
        "y": 10.7,
@@ -40501,11 +40193,11 @@
       },
       {
        "t": "flame",
-       "x": 11.9,
-       "y": 16.6,
-       "r": 23.8,
+       "x": 37.8,
+       "y": 18.03,
+       "r": 95.2,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       }
      ],
      "alt": "빌라 출입구 앞에서 진압대원 2명이 호스를 잡고 진입을 준비한다. 옆에 펌프차가 있다."
@@ -40814,7 +40506,7 @@
      "y": 320,
      "w": 346.7,
      "h": 660.0,
-     "src": "media/firstin-s-dx-act-ba-h5.webp",
+     "src": "media/firstin-s-dx-act-ba-h5-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -40988,7 +40680,7 @@
      "y": 320,
      "w": 346.7,
      "h": 660.0,
-     "src": "media/firstin-s-dx-both-ba-h5.webp",
+     "src": "media/firstin-s-dx-both-ba-h5-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -41141,7 +40833,7 @@
      "y": 294,
      "w": 207.3,
      "h": 132,
-     "src": "media/firstin-s-dx-act-ta-h5.webp",
+     "src": "media/firstin-s-dx-act-ta-h5-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -41353,7 +41045,7 @@
      "y": 294,
      "w": 207.3,
      "h": 132,
-     "src": "media/firstin-s-dx-both-ta-h5.webp",
+     "src": "media/firstin-s-dx-both-ta-h5-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -41584,7 +41276,7 @@
      "y": 320,
      "w": 346.7,
      "h": 322.0,
-     "src": "media/firstin-s-dx-ball-ga.webp",
+     "src": "media/firstin-s-dx-ball-ga-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -41717,7 +41409,7 @@
      "y": 320,
      "w": 346.7,
      "h": 322.0,
-     "src": "media/firstin-s-dx-crack-ga.webp",
+     "src": "media/firstin-s-dx-crack-ga-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -41850,7 +41542,7 @@
      "y": 320,
      "w": 346.7,
      "h": 322.0,
-     "src": "media/firstin-s-dx-hot-ga.webp",
+     "src": "media/firstin-s-dx-hot-ga-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -42402,7 +42094,7 @@
      "y": 522,
      "w": 170.4,
      "h": 132,
-     "src": "media/firstin-s-dx-ball-ta.webp",
+     "src": "media/firstin-s-dx-ball-ta-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -42702,7 +42394,7 @@
      "y": 522,
      "w": 170.4,
      "h": 132,
-     "src": "media/firstin-s-dx-hot-ta.webp",
+     "src": "media/firstin-s-dx-hot-ta-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -44635,19 +44327,11 @@
       },
       {
        "t": "flame",
-       "x": 47.64,
-       "y": 36.51,
-       "r": 16.72,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
-       "t": "flame",
-       "x": 40.17,
-       "y": 39.3,
-       "r": 6.05,
+       "x": 46.75,
+       "y": 40.0,
+       "r": 24.2,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       }
      ]
     },
@@ -44745,14 +44429,6 @@
      "anim": "fade",
      "fx": [
       {
-       "t": "flame",
-       "x": 54.7,
-       "y": 33.46,
-       "r": 17.67,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
        "t": "glow",
        "x": 46.77,
        "y": 33.32,
@@ -44844,11 +44520,11 @@
       },
       {
        "t": "flame",
-       "x": 46.8,
-       "y": 36.69,
-       "r": 6.39,
+       "x": 53.75,
+       "y": 37.5,
+       "r": 25.56,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       }
      ],
      "alt": "3층에 불이 난 빌라에서 진압대원 2명이 출입구로 호스를 끌고 간다. 4층 창가에 구조대상자가 있다."
@@ -45719,19 +45395,11 @@
       },
       {
        "t": "flame",
-       "x": 47.64,
-       "y": 36.51,
-       "r": 16.72,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
-       "t": "flame",
-       "x": 40.17,
-       "y": 39.3,
-       "r": 6.05,
+       "x": 46.75,
+       "y": 40.0,
+       "r": 24.2,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       }
      ]
     },
@@ -45751,14 +45419,6 @@
      "radius": 0,
      "anim": "fade",
      "fx": [
-      {
-       "t": "flame",
-       "x": 54.7,
-       "y": 33.46,
-       "r": 17.67,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
       {
        "t": "glow",
        "x": 46.77,
@@ -45851,11 +45511,11 @@
       },
       {
        "t": "flame",
-       "x": 46.8,
-       "y": 36.69,
-       "r": 6.39,
+       "x": 53.75,
+       "y": 37.5,
+       "r": 25.56,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       }
      ],
      "dur": 1.2,
@@ -45878,14 +45538,6 @@
      "radius": 0,
      "anim": "fade",
      "fx": [
-      {
-       "t": "flame",
-       "x": 36.65,
-       "y": 43.97,
-       "r": 6.24,
-       "a": 0.85,
-       "src": "media/firstin-s-smokev-k.webp"
-      },
       {
        "t": "glow",
        "x": 36.96,
@@ -45978,19 +45630,11 @@
       },
       {
        "t": "flame",
-       "x": 41.73,
-       "y": 43.09,
-       "r": 5.71,
-       "a": 0.75,
-       "src": "media/firstin-s-smokev-k.webp"
-      },
-      {
-       "t": "flame",
-       "x": 35.15,
-       "y": 45.44,
-       "r": 12.41,
+       "x": 38.2,
+       "y": 47.43,
+       "r": 18.05,
        "a": 1,
-       "src": "media/firstin-s-roomfire-l-k.webp"
+       "src": "media/firstin-s-simroom-a.webp"
       }
      ],
      "dur": 1.2,
@@ -46409,14 +46053,6 @@
      "anim": "fade",
      "fx": [
       {
-       "t": "flame",
-       "x": 36.65,
-       "y": 43.97,
-       "r": 6.24,
-       "a": 0.85,
-       "src": "media/firstin-s-smokev-k.webp"
-      },
-      {
        "t": "glow",
        "x": 36.96,
        "y": 39.04,
@@ -46508,19 +46144,11 @@
       },
       {
        "t": "flame",
-       "x": 41.73,
-       "y": 43.09,
-       "r": 5.71,
-       "a": 0.75,
-       "src": "media/firstin-s-smokev-k.webp"
-      },
-      {
-       "t": "flame",
-       "x": 35.15,
-       "y": 45.44,
-       "r": 12.41,
+       "x": 38.2,
+       "y": 47.43,
+       "r": 18.05,
        "a": 1,
-       "src": "media/firstin-s-roomfire-l-k.webp"
+       "src": "media/firstin-s-simroom-a.webp"
       }
      ],
      "dur": 0.4,
@@ -47525,7 +47153,7 @@
      "y": 511.0,
      "w": 388,
      "h": 231,
-     "src": "media/firstin-s-dx-act-ia-h5.webp",
+     "src": "media/firstin-s-dx-act-ia-h5-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -47739,7 +47367,7 @@
      "y": 0,
      "w": 1000,
      "h": 1080,
-     "src": "media/firstin-g-ex-priority-k-h5.webp",
+     "src": "media/firstin-g-ex-priority-k-h5-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -50324,14 +49952,6 @@
      "anim": "none",
      "fx": [
       {
-       "t": "flame",
-       "x": 37.22,
-       "y": 37.11,
-       "r": 15.02,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
        "t": "glow",
        "x": 30.48,
        "y": 37.01,
@@ -50483,11 +50103,11 @@
       },
       {
        "t": "flame",
-       "x": 30.51,
-       "y": 39.6,
-       "r": 5.43,
+       "x": 36.42,
+       "y": 40.22,
+       "r": 21.72,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       }
      ],
      "dur": 1.2,
@@ -51808,14 +51428,6 @@
      "anim": "fade",
      "fx": [
       {
-       "t": "flame",
-       "x": 37.22,
-       "y": 37.11,
-       "r": 15.02,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
        "t": "glow",
        "x": 30.48,
        "y": 37.01,
@@ -51967,11 +51579,11 @@
       },
       {
        "t": "flame",
-       "x": 30.51,
-       "y": 39.6,
-       "r": 5.43,
+       "x": 36.42,
+       "y": 40.22,
+       "r": 21.72,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       }
      ],
      "dur": 1.2,
@@ -55117,7 +54729,7 @@
      "y": 320,
      "w": 528.0,
      "h": 322.0,
-     "src": "media/firstin-s-dx-cut-ia-h5.webp",
+     "src": "media/firstin-s-dx-cut-ia-h5-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -55528,7 +55140,7 @@
      "y": 294,
      "w": 233.5,
      "h": 132,
-     "src": "media/firstin-s-dx-cut-ta-h5.webp",
+     "src": "media/firstin-s-dx-cut-ta-h5-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -57792,14 +57404,6 @@
      "anim": "none",
      "fx": [
       {
-       "t": "flame",
-       "x": 37.22,
-       "y": 37.11,
-       "r": 15.02,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
        "t": "glow",
        "x": 30.48,
        "y": 37.01,
@@ -57891,11 +57495,11 @@
       },
       {
        "t": "flame",
-       "x": 30.51,
-       "y": 39.6,
-       "r": 5.43,
+       "x": 36.42,
+       "y": 40.22,
+       "r": 21.72,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       }
      ],
      "dur": 1.2,
@@ -59211,7 +58815,7 @@
      "y": 610.0,
      "w": 388,
      "h": 132,
-     "src": "media/firstin-s-dx-adj-wa-h5.webp",
+     "src": "media/firstin-s-dx-adj-wa-h5-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -60113,7 +59717,7 @@
      "y": 658.0,
      "w": 346.7,
      "h": 322.0,
-     "src": "media/firstin-s-dx-act-ja-h5.webp",
+     "src": "media/firstin-s-dx-act-ja-h5-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -60744,7 +60348,7 @@
      "y": 294,
      "w": 192.4,
      "h": 132,
-     "src": "media/firstin-s-dx-act-ta-h5.webp",
+     "src": "media/firstin-s-dx-act-ta-h5-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -61505,7 +61109,7 @@
      "y": 320,
      "w": 528.0,
      "h": 322.0,
-     "src": "media/firstin-s-dx-face-ib.webp",
+     "src": "media/firstin-s-dx-face-ib-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -61638,7 +61242,7 @@
      "y": 658.0,
      "w": 528.0,
      "h": 322.0,
-     "src": "media/firstin-s-dx-act-ia-h5.webp",
+     "src": "media/firstin-s-dx-act-ia-h5-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -62111,7 +61715,7 @@
      "y": 522,
      "w": 250.0,
      "h": 132,
-     "src": "media/firstin-s-dx-face-tb.webp",
+     "src": "media/firstin-s-dx-face-tb-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -62255,7 +61859,7 @@
      "y": 522,
      "w": 250.0,
      "h": 132,
-     "src": "media/firstin-s-dx-act-ta-h5.webp",
+     "src": "media/firstin-s-dx-act-ta-h5-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -63039,14 +62643,6 @@
      "anim": "none",
      "fx": [
       {
-       "t": "flame",
-       "x": 37.22,
-       "y": 37.11,
-       "r": 15.02,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
        "t": "glow",
        "x": 30.48,
        "y": 37.01,
@@ -63138,11 +62734,11 @@
       },
       {
        "t": "flame",
-       "x": 30.51,
-       "y": 39.6,
-       "r": 5.43,
+       "x": 36.42,
+       "y": 40.22,
+       "r": 21.72,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       }
      ],
      "dur": 1.2,
@@ -63425,14 +63021,6 @@
      "anim": "fade",
      "fx": [
       {
-       "t": "flame",
-       "x": 37.22,
-       "y": 37.11,
-       "r": 15.02,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
        "t": "glow",
        "x": 30.48,
        "y": 37.01,
@@ -63584,11 +63172,11 @@
       },
       {
        "t": "flame",
-       "x": 30.51,
-       "y": 39.6,
-       "r": 5.43,
+       "x": 36.42,
+       "y": 40.22,
+       "r": 21.72,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       }
      ],
      "dur": 1.2,
@@ -67872,14 +67460,6 @@
      "anim": "none",
      "fx": [
       {
-       "t": "flame",
-       "x": 37.22,
-       "y": 37.11,
-       "r": 15.02,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
        "t": "glow",
        "x": 30.48,
        "y": 37.01,
@@ -67971,11 +67551,11 @@
       },
       {
        "t": "flame",
-       "x": 30.51,
-       "y": 39.6,
-       "r": 5.43,
+       "x": 36.42,
+       "y": 40.22,
+       "r": 21.72,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       }
      ],
      "dur": 1.2,
@@ -69368,7 +68948,7 @@
      "y": 398.0,
      "w": 217.6,
      "h": 241.2,
-     "src": "media/firstin-s-evfire-l-k.webp",
+     "src": "media/firstin-s-simev-a.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -69521,7 +69101,7 @@
      "y": 40,
      "w": 470,
      "h": 395,
-     "src": "media/firstin-s-lens-ev.webp",
+     "src": "media/firstin-s-lens-simev-a.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -69881,7 +69461,7 @@
      "y": 894,
      "w": 106,
      "h": 106,
-     "src": "media/firstin-s-ch-a3-k.webp",
+     "src": "media/firstin-s-ch-a3-sim.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -70033,7 +69613,7 @@
      "y": 694,
      "w": 172,
      "h": 180,
-     "src": "media/firstin-s-ch-ev4-k.webp",
+     "src": "media/firstin-s-ch-ev4-sim.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -70096,7 +69676,7 @@
      "y": 694,
      "w": 172,
      "h": 180,
-     "src": "media/firstin-s-ch-ev5.webp",
+     "src": "media/firstin-s-ch-ev5-sim.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -70326,7 +69906,7 @@
      "y": 894,
      "w": 106,
      "h": 106,
-     "src": "media/firstin-s-ch-b3-k.webp",
+     "src": "media/firstin-s-ch-b3-sim.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -71445,7 +71025,7 @@
      "y": 456.0,
      "w": 388,
      "h": 262,
-     "src": "media/firstin-s-dx-ev-ia.webp",
+     "src": "media/firstin-s-dx-ev-ia-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -72120,7 +71700,7 @@
      "y": 0,
      "w": 1000,
      "h": 1080,
-     "src": "media/firstin-g-ex-risk-k.webp",
+     "src": "media/firstin-g-ex-risk-k-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -72436,7 +72016,7 @@
      "y": 320,
      "w": 528.0,
      "h": 322.0,
-     "src": "media/firstin-s-dx-ball-ia.webp",
+     "src": "media/firstin-s-dx-ball-ia-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -72523,7 +72103,7 @@
      "y": 320,
      "w": 528.0,
      "h": 322.0,
-     "src": "media/firstin-s-dx-crack-ia.webp",
+     "src": "media/firstin-s-dx-crack-ia-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -72934,7 +72514,7 @@
      "y": 294,
      "w": 213.0,
      "h": 132,
-     "src": "media/firstin-s-dx-ball-ta.webp",
+     "src": "media/firstin-s-dx-ball-ta-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -73138,7 +72718,7 @@
      "y": 294,
      "w": 183.3,
      "h": 132,
-     "src": "media/firstin-s-dx-fall-ta.webp",
+     "src": "media/firstin-s-dx-fall-ta-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -74259,14 +73839,6 @@
      "anim": "none",
      "fx": [
       {
-       "t": "flame",
-       "x": 54.7,
-       "y": 33.46,
-       "r": 17.67,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
        "t": "glow",
        "x": 46.77,
        "y": 33.32,
@@ -74358,11 +73930,11 @@
       },
       {
        "t": "flame",
-       "x": 46.8,
-       "y": 36.69,
-       "r": 6.39,
+       "x": 53.75,
+       "y": 37.5,
+       "r": 25.56,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       }
      ],
      "dur": 1.2,
@@ -74711,14 +74283,6 @@
      "anim": "fade",
      "fx": [
       {
-       "t": "flame",
-       "x": 36.65,
-       "y": 43.97,
-       "r": 6.24,
-       "a": 0.85,
-       "src": "media/firstin-s-smokev-k.webp"
-      },
-      {
        "t": "glow",
        "x": 36.96,
        "y": 39.04,
@@ -74810,19 +74374,11 @@
       },
       {
        "t": "flame",
-       "x": 41.73,
-       "y": 43.09,
-       "r": 5.71,
-       "a": 0.75,
-       "src": "media/firstin-s-smokev-k.webp"
-      },
-      {
-       "t": "flame",
-       "x": 35.15,
-       "y": 45.44,
-       "r": 12.41,
+       "x": 38.2,
+       "y": 47.43,
+       "r": 18.05,
        "a": 1,
-       "src": "media/firstin-s-roomfire-l-k.webp"
+       "src": "media/firstin-s-simroom-a.webp"
       }
      ],
      "dur": 1.2,
@@ -75065,14 +74621,6 @@
      "anim": "fade",
      "fx": [
       {
-       "t": "flame",
-       "x": 54.7,
-       "y": 33.46,
-       "r": 17.67,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
        "t": "glow",
        "x": 46.77,
        "y": 33.32,
@@ -75164,11 +74712,11 @@
       },
       {
        "t": "flame",
-       "x": 46.8,
-       "y": 36.69,
-       "r": 6.39,
+       "x": 53.75,
+       "y": 37.5,
+       "r": 25.56,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       }
      ],
      "dur": 1.2,
@@ -76082,19 +75630,11 @@
       },
       {
        "t": "flame",
-       "x": 42.3,
-       "y": 37.9,
-       "r": 13.2,
-       "a": 0.62,
-       "src": "media/firstin-s-smokev-k.webp"
-      },
-      {
-       "t": "flame",
-       "x": 36.74,
-       "y": 41.8,
-       "r": 7.3,
+       "x": 38.58,
+       "y": 45.2,
+       "r": 11.92,
        "a": 1,
-       "src": "media/firstin-s-flamev-k.webp"
+       "src": "media/firstin-s-simroom-a.webp"
       },
       {
        "t": "glow",
@@ -76191,31 +75731,13 @@
      "alt": "3층 불이 커지자 진압대원 2명과 구조대원 2명이 계단으로 빠져나온다."
     },
     {
-     "id": "i3396",
-     "type": "image",
-     "x": 680.6,
-     "y": 269.2,
-     "w": 179.4,
-     "h": 200.1,
-     "src": "media/firstin-s-smokev-k.webp",
-     "fit": "fill",
-     "px": 50,
-     "py": 50,
-     "zoom": 1,
-     "mask": "none",
-     "radius": 0,
-     "anim": "fade",
-     "step": 3,
-     "delay": 0.6
-    },
-    {
      "id": "i3397",
      "type": "image",
-     "x": 554.1,
-     "y": 284.5,
-     "w": 230.0,
-     "h": 203.2,
-     "src": "media/firstin-s-roomfire-l-k.webp",
+     "x": 560.3,
+     "y": 283.5,
+     "w": 217.6,
+     "h": 207.3,
+     "src": "media/firstin-s-simmini-a.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -76225,33 +75747,15 @@
      "anim": "fade",
      "step": 3,
      "delay": 0.6
-    },
-    {
-     "id": "i3398",
-     "type": "image",
-     "x": 759.4,
-     "y": 300.1,
-     "w": 150.7,
-     "h": 168.1,
-     "src": "media/firstin-s-smokev-k.webp",
-     "fit": "fill",
-     "px": 50,
-     "py": 50,
-     "zoom": 1,
-     "mask": "none",
-     "radius": 0,
-     "anim": "fade",
-     "step": 3,
-     "delay": 1.3
     },
     {
      "id": "i3399",
      "type": "image",
-     "x": 653.1,
-     "y": 341.4,
-     "w": 193.2,
-     "h": 142.2,
-     "src": "media/firstin-s-roomfire-l-k.webp",
+     "x": 660.1,
+     "y": 315.5,
+     "w": 179.2,
+     "h": 170.6,
+     "src": "media/firstin-s-simmini-a.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -88474,19 +87978,11 @@
       },
       {
        "t": "flame",
-       "x": 47.64,
-       "y": 36.51,
-       "r": 16.72,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
-       "t": "flame",
-       "x": 40.17,
-       "y": 39.3,
-       "r": 6.05,
+       "x": 46.75,
+       "y": 40.0,
+       "r": 24.2,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       },
       {
        "t": "flame",
@@ -92950,7 +92446,7 @@
      "y": 658.0,
      "w": 528.0,
      "h": 322.0,
-     "src": "media/firstin-s-dx-ev-ia.webp",
+     "src": "media/firstin-s-dx-ev-ia-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -93146,7 +92642,7 @@
      "y": 522,
      "w": 210.5,
      "h": 132,
-     "src": "media/firstin-s-dx-vic-ta.webp",
+     "src": "media/firstin-s-dx-vic-ta-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -93578,7 +93074,7 @@
      "y": 522,
      "w": 210.5,
      "h": 132,
-     "src": "media/firstin-s-dx-ev-ta.webp",
+     "src": "media/firstin-s-dx-ev-ta-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -97192,14 +96688,6 @@
      "anim": "fade",
      "fx": [
       {
-       "t": "flame",
-       "x": 54.7,
-       "y": 33.46,
-       "r": 17.67,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
        "t": "glow",
        "x": 46.77,
        "y": 33.32,
@@ -97291,11 +96779,11 @@
       },
       {
        "t": "flame",
-       "x": 46.8,
-       "y": 36.69,
-       "r": 6.39,
+       "x": 53.75,
+       "y": 37.5,
+       "r": 25.56,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       },
       {
        "t": "flame",
@@ -97327,14 +96815,6 @@
      "anim": "fade",
      "fx": [
       {
-       "t": "flame",
-       "x": 54.7,
-       "y": 33.46,
-       "r": 17.67,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
        "t": "glow",
        "x": 46.77,
        "y": 33.32,
@@ -97426,11 +96906,11 @@
       },
       {
        "t": "flame",
-       "x": 46.8,
-       "y": 36.69,
-       "r": 6.39,
+       "x": 53.75,
+       "y": 37.5,
+       "r": 25.56,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       }
      ],
      "dur": 0.9,
@@ -99933,7 +99413,7 @@
      "y": 620.7,
      "w": 196,
      "h": 69.9,
-     "src": "media/firstin-s-ind-assess-q.webp",
+     "src": "media/firstin-s-ind-assess-q-w.webp",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -99993,7 +99473,7 @@
      "y": 773.3,
      "w": 196,
      "h": 69.9,
-     "src": "media/firstin-s-ind-plan-q.webp",
+     "src": "media/firstin-s-ind-plan-q-w.webp",
      "fit": "contain",
      "px": 50,
      "py": 50,
@@ -100935,19 +100415,11 @@
       },
       {
        "t": "flame",
-       "x": 47.64,
-       "y": 36.51,
-       "r": 16.72,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
-       "t": "flame",
-       "x": 40.17,
-       "y": 39.3,
-       "r": 6.05,
+       "x": 46.75,
+       "y": 40.0,
+       "r": 24.2,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       }
      ],
      "rk": 1
@@ -101975,14 +101447,6 @@
      "anim": "fade",
      "fx": [
       {
-       "t": "flame",
-       "x": 54.7,
-       "y": 33.46,
-       "r": 17.67,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
        "t": "glow",
        "x": 46.77,
        "y": 33.32,
@@ -102074,11 +101538,11 @@
       },
       {
        "t": "flame",
-       "x": 46.8,
-       "y": 36.69,
-       "r": 6.39,
+       "x": 53.75,
+       "y": 37.5,
+       "r": 25.56,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       },
       {
        "t": "flame",
@@ -103927,7 +103391,7 @@
      "y": 186,
      "w": 560,
      "h": 300,
-     "src": "media/firstin-g-keep-fire-a.webp",
+     "src": "media/firstin-g-keep-fire-a-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -104389,19 +103853,11 @@
       },
       {
        "t": "flame",
-       "x": 47.64,
-       "y": 36.51,
-       "r": 16.72,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
-       "t": "flame",
-       "x": 40.17,
-       "y": 39.3,
-       "r": 6.05,
+       "x": 46.75,
+       "y": 40.0,
+       "r": 24.2,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       }
      ]
     },
@@ -107943,14 +107399,6 @@
      "anim": "none",
      "fx": [
       {
-       "t": "flame",
-       "x": 37.22,
-       "y": 37.11,
-       "r": 15.02,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
        "t": "glow",
        "x": 30.48,
        "y": 37.01,
@@ -108042,11 +107490,11 @@
       },
       {
        "t": "flame",
-       "x": 30.51,
-       "y": 39.6,
-       "r": 5.43,
+       "x": 36.42,
+       "y": 40.22,
+       "r": 21.72,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       }
      ],
      "dur": 1.2,
@@ -108574,7 +108022,7 @@
      "y": 398.0,
      "w": 217.6,
      "h": 241.2,
-     "src": "media/firstin-s-evfire-l-k.webp",
+     "src": "media/firstin-s-simev-a.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -108591,7 +108039,7 @@
      "y": 346.3,
      "w": 304.9,
      "h": 338.2,
-     "src": "media/firstin-s-evfire-l-k.webp",
+     "src": "media/firstin-s-simev-a.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -108610,7 +108058,7 @@
      "y": 398.0,
      "w": 217.6,
      "h": 241.2,
-     "src": "media/firstin-s-evfire-l-k.webp",
+     "src": "media/firstin-s-simev-a.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -108624,11 +108072,11 @@
     {
      "id": "i3039",
      "type": "image",
-     "x": 251.6,
-     "y": 555.0,
-     "w": 125.8,
-     "h": 155.4,
-     "src": "media/firstin-s-flamev-k.webp",
+     "x": 225.1,
+     "y": 534.4,
+     "w": 178.7,
+     "h": 178.7,
+     "src": "media/firstin-s-simmini-a.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -109460,7 +108908,7 @@
      "y": 456.0,
      "w": 388,
      "h": 262,
-     "src": "media/firstin-s-dx-ev-ia.webp",
+     "src": "media/firstin-s-dx-ev-ia-w.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -109920,14 +109368,6 @@
      "anim": "none",
      "fx": [
       {
-       "t": "flame",
-       "x": 37.22,
-       "y": 37.11,
-       "r": 15.02,
-       "a": 0.96,
-       "src": "media/firstin-s-plume-k.webp"
-      },
-      {
        "t": "glow",
        "x": 30.48,
        "y": 37.01,
@@ -110019,11 +109459,11 @@
       },
       {
        "t": "flame",
-       "x": 30.51,
-       "y": 39.6,
-       "r": 5.43,
+       "x": 36.42,
+       "y": 40.22,
+       "r": 21.72,
        "a": 1,
-       "src": "media/firstin-s-winfire2-l-k.webp"
+       "src": "media/firstin-s-simwin-a.webp"
       }
      ],
      "dur": 1.2,
@@ -110482,7 +109922,7 @@
      "y": 398.0,
      "w": 217.6,
      "h": 241.2,
-     "src": "media/firstin-s-evfire-l-k.webp",
+     "src": "media/firstin-s-simev-a.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -110490,25 +109930,6 @@
      "mask": "none",
      "radius": 0,
      "anim": "fade",
-     "exit": 1
-    },
-    {
-     "id": "i3126",
-     "type": "image",
-     "x": 214.6,
-     "y": 355.2,
-     "w": 177.6,
-     "h": 236.8,
-     "src": "media/firstin-s-smokev-k.webp",
-     "fit": "fill",
-     "px": 50,
-     "py": 50,
-     "zoom": 1,
-     "mask": "none",
-     "radius": 0,
-     "anim": "fade",
-     "dur": 1.6,
-     "delay": 2.6,
      "exit": 1
     },
     {
@@ -110595,11 +110016,11 @@
     {
      "id": "i3131",
      "type": "image",
-     "x": 575.7,
-     "y": 262.7,
-     "w": 111.0,
-     "h": 133.2,
-     "src": "media/firstin-s-flamev-k.webp",
+     "x": 510.6,
+     "y": -18.5,
+     "w": 503.1,
+     "h": 503.1,
+     "src": "media/firstin-s-simbig-a.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -110609,25 +110030,6 @@
      "anim": "fade",
      "dur": 2.0,
      "delay": 3.0,
-     "exit": 4
-    },
-    {
-     "id": "i3132",
-     "type": "image",
-     "x": 555.0,
-     "y": 333.0,
-     "w": 162.8,
-     "h": 185.0,
-     "src": "media/firstin-s-flamev-k.webp",
-     "fit": "fill",
-     "px": 50,
-     "py": 50,
-     "zoom": 1,
-     "mask": "none",
-     "radius": 0,
-     "anim": "fade",
-     "dur": 2.0,
-     "delay": 2.0,
      "exit": 4
     },
     {

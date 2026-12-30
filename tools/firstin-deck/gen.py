@@ -2708,6 +2708,7 @@ for _s in deck['slides']:
         _s['els'] = _s['els'][:_i] + passcard.build(4, '70점 이상이어도 <span style="color:#FFA45C">주요행동지표 하나</span>로 불합격') + _src
 for _a, _b in json.load(open(os.path.join(ROOT, 'tools', 'firstin-deck', 'cut', 'lite.json'))).items():      # 지휘관 헬멧 새 판(-u5)은 뒤에서 넣은 그림에도 맨 끝에 한 번 더(2026-12-30 — 빠지면 일곱 곳이 옛 헬멧으로 되돌아간다)
     if '-u5.' in _b: deck['slides'] = json.loads(json.dumps(deck['slides'], ensure_ascii=False).replace('"media/%s"' % _a, '"media/%s"' % _b))
+import simfire; deck['slides'] = simfire.apply(deck['slides'], ROOT)      # 불 · 연기는 simfire.py 한 곳에서(2026-12-30)
 import notes as NOTES; NOTES.apply(deck['slides'])      # 노트 · 시간은 notes.py 한 곳에서(2026-12-28)
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 tot = 0
