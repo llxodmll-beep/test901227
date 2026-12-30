@@ -28,10 +28,10 @@ def layers(K, C, i):
     for j in range(ny - 1, -1, -1):
         e = Y[:, j]; y = ys[j]; ins = C['k'] == 'win' and y > 0; k = np.clip((e - .04) / .5, 0, 1) ** 1.25; hot = np.clip((e - .22) / .5, 0, 1); em = np.dstack([.02 + .06 * hot, .20 + .34 * hot, 1. + .15 * hot]) * (k * h * C['e'])[..., None]
         a = 1 - np.exp(-(D[:, j] * C['S'] + e * 2.2) * h); gl = np.clip(G[:, j] * 2.2, 0, 1.2); sc = F((.014, .011, .012)) + lt[:, j][..., None] * F((.086, .074, .077)) * (.10 if ins else 1.35 if K == 'evb' else 1) + gl[..., None] * F((.006, .05, .22)); o.append((y, np.dstack([sc * a[..., None] + em, a]).astype(F)))
-    r = []
-    for n in range(0, len(o), 3):
-        g = np.zeros_like(o[0][1]); y = np.mean([q[0] for q in o[n:n + 3]])
-        for _, p in o[n:n + 3]: g = g * (1 - p[..., 3:]) + p
+    r = []; G_ = C.get('grp', 3)      # 비스듬히 내려다보는 장면은 켜를 잘게(1) — 빗금이 생기지 않게
+    for n in range(0, len(o), G_):
+        g = np.zeros_like(o[0][1]); y = np.mean([q[0] for q in o[n:n + G_]])
+        for _, p in o[n:n + G_]: g = g * (1 - p[..., 3:]) + p
         r.append((y, g))
     return r, h
 def draw(K, C, i):
