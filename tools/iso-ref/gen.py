@@ -544,7 +544,7 @@ D.add(grid("k-cut", "07 배경 · 단면", "건물 속을 보여 줄 때는 단�
      (MM + "firstin-g-entry-top.png", "건물 윗부분(덮개)", dict(fit="contain")), (M + "g-front-h.jpg", "정면 판(표지)", {}), (MM + "firstin-g-qa-t.jpg", "평가실", dict(px=85, zoom=1.5, py=60)),
      (M + "g-cut2-c.jpg", "단면 · 방수 중", SC), (M + "g-cut3-c.jpg", "단면 · 구조 완료", SC)], 4,
     "속을 보여 주는 장은 단면 판으로 바꾸고 — 드론이 건물 뒤로 돌 때는 윗부분 덮개를 얹는다",
-    FI + "\n[쓰는 법] 「건물 윗부분」은 투명 배경 조각이다 — 진입 그림 위에 겹쳐, 드론 조각이 건물 뒤로 지나갈 때 가린다.\n[주의] 단면 속 방 배치 · 계단 위치는 그린 것이지 실제 도면이 아니다.\n[색 고침] 「방수 중」 · 「구조 완료」(media/iso/g-cut2-c.jpg · g-cut3-c.jpg)는 받은 그림의 빨간 호스를 크림색으로 바꾼 판이다(tools/iso-ref/cuttint.py, 2026-12-27).\n[지난 판] 평가실 firstin-g-qa.jpg."))
+    FI + "\n[쓰는 법] 「건물 윗부분」은 투명 배경 조각이다 — 진입 그림 위에 겹쳐, 드론 조각이 건물 뒤로 지나갈 때 가린다.\n[주의] 단면 속 방 배치 · 계단 위치는 그린 것이지 실제 도면이 아니다.\n[색 고침] 「방수 중」 · 「구조 완료」(media/iso/g-cut2-c.jpg · g-cut3-c.jpg)는 받은 그림의 빨간 호스를 크림색으로 바꾼 판이다(tools/iso-ref/cuttint.py, 2026-12-27).\n[지난 판] 평가실 firstin-g-qa.jpg.\n[헬멧] 「유리벽」 · 「단면 확대」의 작은 대원은 2026-12-30 에 새 헬멧으로 바꾼 판이다(tools/iso-ref/cuthelm.py). 지난 판: iso/s-k-cut-firstin-g-cut.jpg · iso/s-k-cut-firstin-g-cutz.jpg."))
 D.add(grid("k-scene", "07 장면", "장면 열 컷 — 출동부터 정리까지 한 건물로 잇는다",
     [((MM + "firstin-g-%s.jpg" if k == "enroute" else M + "g-%s-h2.jpg" if k == "after" else M + "g-%s-h.jpg") % k, nm, SC) for k, nm in [("enroute", "1 출동"), ("arrive", "2 도착 · 하차"), ("cmd", "3 지휘권 확립"), ("assign", "4 임무 지시"), ("deploy", "5 소방력 배치"),
      ("entry", "6 진입 · 방수"), ("request", "7 추가 소방력"), ("rescue", "8 구조 후"), ("handover", "9 지휘권 이양"), ("after", "10 정리")]], 5,
@@ -914,7 +914,7 @@ def codex_v2_md():
 _slide = D.slide
 def slide(sid, els, *a, **k):
     for e in els:
-        s = e.get("src") or ""; n = M + "s-%s-%s.jpg" % (sid, os.path.basename(s).rsplit(".", 1)[0])
+        s = e.get("src") or ""; n = M + "s-%s-%s.jpg" % (sid, os.path.basename(s).rsplit(".", 1)[0]); h_ = n[:-4] + "-hm.jpg"; n = h_ if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "taestep", h_)) else n      # 새 헬멧 판(cuthelm.py)이 있으면 그것
         if s.startswith("media/") and os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "taestep", n)): 
             e["src"] = n; e["fit"] = "cover"; [e.pop(z, 0) for z in ("zoom", "px", "py")]                          # 칸에 맞춰 만든 그림이라 확대하지 않는다
         elif sid in ("d-use", "e-wait", "k-scene") and ("-s-" in s or "firstin-g-" in s): e.pop("zoom", 0); e["px"] = 100        # 장면은 오른쪽 60% — 오른쪽이 잘리지 않게

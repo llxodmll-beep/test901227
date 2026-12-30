@@ -16309,7 +16309,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/s-k-cut-firstin-g-cut.jpg",
+     "src": "media/iso/s-k-cut-firstin-g-cut-hm.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -16357,7 +16357,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/s-k-cut-firstin-g-cutz.jpg",
+     "src": "media/iso/s-k-cut-firstin-g-cutz-hm.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -16737,7 +16737,7 @@
      }
     ]
    },
-   "notes": "[그림] 「현장지휘관 실기평가표 해설」 교안을 만들며 받은 미니어처 그림(Codex $imagegen · 2026-12-25) — 그림 보관함에서 「실기평가표 해설」로 찾는다.\n[쓰는 법] 「건물 윗부분」은 투명 배경 조각이다 — 진입 그림 위에 겹쳐, 드론 조각이 건물 뒤로 지나갈 때 가린다.\n[주의] 단면 속 방 배치 · 계단 위치는 그린 것이지 실제 도면이 아니다.\n[색 고침] 「방수 중」 · 「구조 완료」(media/iso/g-cut2-c.jpg · g-cut3-c.jpg)는 받은 그림의 빨간 호스를 크림색으로 바꾼 판이다(tools/iso-ref/cuttint.py, 2026-12-27).\n[지난 판] 평가실 firstin-g-qa.jpg.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/g-cut2-c.jpg · iso/g-cut3-c.jpg · iso/g-front-h.jpg · iso/s-k-cut-firstin-g-qa-t.jpg.",
+   "notes": "[그림] 「현장지휘관 실기평가표 해설」 교안을 만들며 받은 미니어처 그림(Codex $imagegen · 2026-12-25) — 그림 보관함에서 「실기평가표 해설」로 찾는다.\n[쓰는 법] 「건물 윗부분」은 투명 배경 조각이다 — 진입 그림 위에 겹쳐, 드론 조각이 건물 뒤로 지나갈 때 가린다.\n[주의] 단면 속 방 배치 · 계단 위치는 그린 것이지 실제 도면이 아니다.\n[색 고침] 「방수 중」 · 「구조 완료」(media/iso/g-cut2-c.jpg · g-cut3-c.jpg)는 받은 그림의 빨간 호스를 크림색으로 바꾼 판이다(tools/iso-ref/cuttint.py, 2026-12-27).\n[지난 판] 평가실 firstin-g-qa.jpg.\n[헬멧] 「유리벽」 · 「단면 확대」의 작은 대원은 2026-12-30 에 새 헬멧으로 바꾼 판이다(tools/iso-ref/cuthelm.py). 지난 판: iso/s-k-cut-firstin-g-cut.jpg · iso/s-k-cut-firstin-g-cutz.jpg.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/g-cut2-c.jpg · iso/g-cut3-c.jpg · iso/g-front-h.jpg · iso/s-k-cut-firstin-g-qa-t.jpg.",
    "tr": "morph"
   },
   {
@@ -50818,5 +50818,5 @@
    "tr": "morph"
   }
  ],
- "modified": "2026-12-30T08:29:08.000Z"
+ "modified": "2026-12-30T22:05:45.000Z"
 }
