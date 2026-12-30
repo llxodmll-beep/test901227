@@ -211,20 +211,22 @@ slide('star5', back('command-who-b.webp', .86) + head(P2_, '별표 다섯은 하
 띠를 함께 읽는다.''', '', MAN + ' — 합격기준 · 평가세부지표'), '2분', P2_)
 # 14쪽 여섯 국면: 13쪽과 같은 그림체로 새로 그림(2026-12-30 사용자 요청) — star_pics.py
 MP = [('go', 0, ['①-1', '①-2', '①-3 ★'], '지휘차가 앞장서고 구조공작차와 구조버스가 뒤따른다'), ('attack', 1, ['①-4', '②-1 ★', '④-3'], '진압대가 수관 두 줄을 들고 공장 안으로 들어간다'), ('escape', 2, ['④-1', '④-2 ★'], '한쪽이 무너지는 공장에서 대원들이 빠져나온다'), ('defense', 3, ['②-2', '②-3 ★', '②-4'], '사다리차와 방수포가 통제선 밖에서 물을 쏜다'), ('radio', 4, ['③-1'], '지휘대장과 단위지휘관이 무전으로 주고받는다'), ('finish', 5, ['②-5 ★', '⑤-1'], '불이 꺼진 공장 안을 열화상카메라로 확인한다')]
+MC = [('#34507E', '#8FB3E8'), ('#813A36', '#EBA097'), ('#665A50', '#CDBBA8'), ('#23407A', '#86A6EC'), ('#53467E', '#B9A6F0'), ('#1D6660', '#6FD0C6')]      # 국면마다 제 색(선착대장 15쪽 방식): 이름 칸, 왼쪽 선. 주황은 별표에만
 def mapp(st=0):
     o = []
     for i, (im, k, L, alt) in enumerate(MP):
-        x = 96 + i * 291; d = i * .28; nmk = PH[k].replace('초진에서 완진까지', '초진에서<br>완진까지').replace('출동과 지휘권 인수', '출동과<br>지휘권 인수').replace('전환과 긴급탈출', '전환과<br>긴급탈출')
-        o += [I(x, 210, 273, 212, 'command-s6-%s-a.webp' % im, mask='round', radius=12, delay=d, anim='zoom', alt=alt), S(x, 210, 273, 212, 'rgba(0,0,0,0)', radius=12, stroke='rgba(255,255,255,.3)', sw=1.5, delay=d, anim='fade', rd=0),
-              S(x, 434, 273, 86, '#B8480E', radius=9, delay=d + .1, rd=0), T(x + 14, 434, 48, 86, str(i + 1), 50, '#FFD9BD', 900, delay=d + .15, lh=86 / 50, rd=0), T(x + 60, 434, 206, 86, nmk, 30, INK, 800, delay=d + .15, valign='middle', lh=1.2, ls=-.04)]
-        if i: o.append(S(x - 25, 460, 32, 34, '#FFA45C', shape='chevron', delay=d, anim='left', rd=0))
+        x = 96 + i * 291; d = i * .28; c1, c2 = MC[i]; nmk = PH[k].replace('초진에서 완진까지', '초진에서<br>완진까지').replace('출동과 지휘권 인수', '출동과<br>지휘권 인수').replace('전환과 긴급탈출', '전환과<br>긴급탈출')
+        o += [I(x, 210, 273, 212, 'command-s6-%s-b.webp' % im, mask='round', radius=12, delay=d, anim='zoom', alt=alt), S(x, 210, 273, 212, 'rgba(0,0,0,0)', radius=12, stroke='rgba(255,255,255,.3)', sw=1.5, delay=d, anim='fade', rd=0),
+              S(x, 434, 273, 86, c1, radius=9, delay=d + .1, rd=0), T(x + 14, 434, 48, 86, str(i + 1), 50, c2, 900, delay=d + .15, lh=86 / 50, rd=0), T(x + 60, 434, 206, 86, nmk, 30, INK, 800, delay=d + .15, valign='middle', lh=1.2, ls=-.04)]
+        if i: o.append(S(x - 25, 460, 32, 34, '#DCE4F2', shape='chevron', delay=d, anim='left', rd=0))
         for j, t in enumerate(L):
-            nm = IT['①②③④⑤'.index(t[0])][int(t[2]) - 1][0]; h_ = '★' in t; y = 534 + j * 122; e = d + .25 + j * .08
-            o += [S(x, y, 273, 112, 'rgba(66,36,26,.94)' if h_ else 'rgba(13,20,39,.94)', radius=9, stroke=OR if h_ else 'rgba(255,255,255,.22)', sw=3 if h_ else 1.5, delay=e, rd=0), T(x + 16, y + 8, 240, 36, t.replace('★', '<b style="color:%s">★</b>' % OR), 27, ORL, 800, delay=e), T(x + 16, y + 42, 254, 66, bones.BR.get(nm, nm), 26, INK, 700, delay=e, lh=1.2, ls=-.06)]
+            nm, pt, _ = IT['①②③④⑤'.index(t[0])][int(t[2]) - 1]; h_ = '★' in t; y = 534 + j * 122; e = d + .25 + j * .08
+            o += [S(x, y, 273, 112, 'rgba(66,36,26,.94)' if h_ else 'rgba(13,20,39,.94)', radius=9, stroke=OR if h_ else 'rgba(255,255,255,.2)', sw=3 if h_ else 1.5, delay=e, rd=0)] + ([] if h_ else [S(x + 6, y + 14, 5, 84, c2, radius=3, delay=e, rd=0)])
+            o += [T(x + 20, y + 8, 160, 36, t.replace('★', '<b style="color:%s">★</b>' % OR), 27, ORL if h_ else c2, 800, delay=e), S(x + 207, y + 9, 56, 36, '#D2591B' if h_ else 'rgba(255,255,255,.13)', '', 26, INK, 18, delay=e, rd=0), T(x + 207, y + 9, 56, 36, str(pt), 26, INK, 800, 'center', lh=36 / 26, delay=e, rd=0), T(x + 20, y + 44, 250, 64, bones.BR.get(nm, nm), 26, INK, 700, delay=e, lh=1.2, ls=-.065)]
     return o
-slide('map', back('command-ask-d.webp', .86) + head(P2_, '14개 지표를 현장 순서로 다시 놓는다', '3부 여섯 국면') + mapp() + band('평가표 순서가 아니라 %s로 익힌다' % B('현장에서 일어나는 순서'), 1) + src('국면 나누기는 강사 정리 · 지표는 ' + HB + ' · 그림: 교육용 가상 장면'),
+slide('map', back('command-ask-d.webp', .91) + head(P2_, '14개 지표를 현장 순서로 다시 놓는다', '왼쪽에서 오른쪽 = 현장 순서') + mapp() + band('평가표 순서가 아니라 %s로 익힌다' % B('현장에서 일어나는 순서'), 1) + src('국면 나누기는 강사 정리 · 지표는 ' + HB + ' · 그림: 교육용 가상 장면'),
   N('2분', 1, '''"평가표는 항목별로 묶여 있지만 현장은 시간 순서로 흐릅니다. 그래서 여섯 국면으로 다시 놓았습니다."
-왼쪽부터 훑는다. 주황 테두리가 주요행동지표다.
+왼쪽부터 훑는다. 주황 테두리가 주요행동지표다. 칸 오른쪽 숫자는 배점이다.
 (클릭) 띠를 읽고 3부로 넘어간다.''', '여섯 국면은 이 교안에서 설명하기 쉽게 나눈 것이며 평가표에 있는 구분이 아니다. 전략 전환(①-4)은 국면 2와 4에서 두 번 다룬다.', HB), '2분', P2_)
 
 # ===== 3부 =====

@@ -9,9 +9,9 @@ if __name__ == '__main__':
         a = Image.open('%s/%s/out.png' % (sys.argv[1], k)).convert('RGB'); W, H = a.size; cw = w * W; ch = cw * 404 / 333
         if y * H + ch > H: ch = H - y * H; cw = ch * 333 / 404
         l = x * W + (w * W - cw) / 2; a.crop((round(l), round(y * H), round(l + cw), round(y * H + ch))).resize((832, 1010), 1).save('%s/command-s5-%s-a.webp' % (sys.argv[2], k), quality=84, method=5)
-    import os
+    # 14쪽: 빛을 국면마다 다르게 다시 칠한 판(r_<이름>, 2026-12-30 「색상이 편향되지 않았어?」). DUSK = 한낮처럼 밝은 두 장을 해 질 녘으로(빨강 · 초록 · 파랑 곱)
+    DUSK = dict(escape=(.80, .82, .90), radio=(.76, .80, .90))
     for k, (px, py) in SIX.items():
-        f = '%s/%s/out.png' % (sys.argv[1], k)
-        if not os.path.exists(f): print('없음', k); continue
-        a = Image.open(f).convert('RGB'); W, H = a.size; cw, ch = (W, W * 212 / 273) if W * 212 / 273 <= H else (H * 273 / 212, H); l, u = (W - cw) * px, (H - ch) * py
-        a.crop((round(l), round(u), round(l + cw), round(u + ch))).resize((819, 636), 1).save('%s/command-s6-%s-a.webp' % (sys.argv[2], k), quality=85, method=5)
+        a = Image.open('%s/r_%s/out.png' % (sys.argv[1], k)).convert('RGB'); W, H = a.size; cw, ch = (W, W * 212 / 273) if W * 212 / 273 <= H else (H * 273 / 212, H); l, u = (W - cw) * px, (H - ch) * py
+        if k in DUSK: a = Image.merge('RGB', [c.point(lambda v, m=m: round(255 * (v / 255) ** 1.12 * (m + (1 - m) * (v / 255) ** 3))) for c, m in zip(a.split(), DUSK[k])])
+        a.crop((round(l), round(u), round(l + cw), round(u + ch))).resize((819, 636), 1).save('%s/command-s6-%s-b.webp' % (sys.argv[2], k), quality=85, method=5)
