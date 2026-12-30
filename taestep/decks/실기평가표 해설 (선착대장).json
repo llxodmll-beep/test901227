@@ -15,7 +15,7 @@
  "footer": "실기평가표 해설",
  "folder": "I.C.T.C 교육안",
  "created": "2026-12-24T00:00:00.000Z",
- "modified": "2026-12-30T22:45:51.000Z",
+ "modified": "2026-12-30T23:56:18.000Z",
  "slides": [
   {
    "id": "opening",
@@ -20489,7 +20489,7 @@
      "y": 0,
      "w": 1920,
      "h": 1080,
-     "src": "media/firstin-v-povgo-f-k.webp",
+     "src": "media/firstin-v-povgo-g.webp",
      "fit": "fill",
      "px": 50,
      "py": 50,
@@ -20497,7 +20497,7 @@
      "mask": "none",
      "radius": 0,
      "anim": "fade",
-     "vsrc": "media/firstin-v-povgo-f.mp4",
+     "vsrc": "media/firstin-v-povgo-g.mp4",
      "step": 2,
      "dur": 0.6,
      "sfx": "siren",
@@ -68593,7 +68593,7 @@
      "y": 34,
      "w": 552,
      "h": 371,
-     "src": "media/firstin-v-view360-d.jpg",
+     "src": "media/firstin-v-view360-e.webp",
      "fit": "cover",
      "px": 50,
      "py": 50,
@@ -68610,7 +68610,7 @@
       679
      ],
      "alt": "드론이 떠올라 건물을 한 바퀴 돌며 보낸 영상. 도로의 소방차 · 임시의료소 · 대기 대원과 화면을 보는 지휘관이 내려다보이고, B방면 전기차와 C방면 LPG 용기를 지나 옥상의 구조대상자 1명을 비춘다",
-     "vsrc": "media/firstin-v-view360-k.mp4",
+     "vsrc": "media/firstin-v-view360-e.mp4",
      "loop": false
     },
     {

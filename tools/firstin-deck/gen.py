@@ -864,7 +864,7 @@ def _plates_move(shot, n):
         # 드론이 뒤따르며 찍은 출동(2026-12-26 사용자 요청): 펌프차 · 물탱크차 · 구급차가 함께 달리고 가는 길이 주황 띠로 보인다(town/town.py loop) → 클릭 2 = 펌프차 운전실 시점(좁은 길) → 마지막 클릭 = 네거리를 돌아 불난 빌라 앞에 섬(town.py arr)
         FX0 = -232
         e = [img('v-follow-e.jpg', FX0, 0, 1920, 1080, vsrc='media/firstin-v-follow-e.mp4', anim='none', sfx='siren', sfxVol=.5, sfxDur=8),
-             img('v-povgo-f.jpg', -205, 0, 1920, 1080, vsrc='media/firstin-v-povgo-f.mp4', step=2, anim='fade', dur=.6, sfx='siren', sfxVol=.4, sfxDur=6),
+             img('v-povgo-g.webp', -205, 0, 1920, 1080, vsrc='media/firstin-v-povgo-g.mp4', step=2, anim='fade', dur=.6, sfx='siren', sfxVol=.4, sfxDur=6),
              dict(img('v-follow-arr-e.jpg', FX0, 0, 1920, 1080, vsrc='media/firstin-v-follow-arr-e.mp4', loop=False, step=n, anim='fade', dur=.5, sfx='siren', sfxVol=.5, sfxDur=11), loopAt=13.3)]
         e.append(S(1456, 0, 464, 1080, '#14161D', shape='rect', radius=0, anim='none'))      # 평가표 판 뒤
         e += [S(60, 64, 210, 70, NAVY, '출동중', 32, '#FFFFFF', radius=8, rd='t', exit=2, delay=.6, anim='wipe'), S(60, 64, 10, 70, TEAL, shape='rect', radius=0, exit=2, delay=.6, anim='fade')]
@@ -2602,7 +2602,7 @@ for _q in deck['slides']:
 # 가볍게 다시 구운 판(cut/r57_light.py · 2026-12-28 「렉 걸리지 않게」): …-l.webp 가 있으면 그것을 쓴다. 옥상 드론 360도 화면은 영상으로
 def _light(o):
     if isinstance(o, dict):
-        if str(o.get('src', '')) == 'media/firstin-s-view360-c.webp': o.update(src='media/firstin-v-view360-d.jpg', vsrc='media/firstin-v-view360-d.mp4', loop=False)
+        if str(o.get('src', '')) == 'media/firstin-s-view360-c.webp': o.update(src='media/firstin-v-view360-e.webp', vsrc='media/firstin-v-view360-e.mp4', loop=False)
         elif str(o.get('src', '')).endswith('.webp') and os.path.exists(os.path.join(ROOT, 'taestep', o['src'][:-5] + '-l.webp')): o['src'] = o['src'][:-5] + '-l.webp'
         for v in o.values(): _light(v)
     elif isinstance(o, list):
