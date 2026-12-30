@@ -932,6 +932,14 @@ if __name__ == "__main__":
             if _b and _b[1] in _h: _n.add(_e["src"].split("/")[-1]); _e["src"] = "media/iso/%s-h5.webp" % _b[1]
         _u = {(_e.get("src") or "").split("/")[-1] for _e in _s["els"]}; _n |= {k.split("/")[-1] for k, v in AP._H5.items() if AP.t(v).split("/")[-1] in _u}
         if _n: _s["notes"] += "\n[지난 판] 2026-12-30 에 해설집과 같은 새 판으로 맞췄다(진압대원 헬멧은 실물 사진 기준 — 옆면 반사 조각이 앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘). 전에 쓰던 그림: " + " · ".join(sorted(_n)[:9])
+    _u5 = {"media/iso/fig-cmdr-%s-u.webp" % k: "media/iso/fig-cmdr-%s-u5.webp" % k for k in "land leap point-l point rise run1 run2 run3 run4".split()}      # 지휘관 · 구조대원 헬멧 실물 기준 판(helm_blue.py, 2026-12-30)
+    _u5.update({"media/iso/t-fig-cmdr-point-l-u.webp": "media/iso/t-fig-cmdr-point-l-u5.webp", "media/iso/t-firstin-s-re02.webp": "media/iso/t-firstin-s-re03.webp", "media/iso/t-firstin-s-re0-d2.webp": "media/iso/t-firstin-s-re0-d3.webp"})
+    _u5.update({"media/iso/t-firstin-s-%s.webp" % k: "media/iso/t-firstin-s-%s-u5.webp" % k for k in ("climb-u", "cmdr-hd3-d-u", "cmdr-act3-d-u-k", "cmdr-listen4-u-k")})
+    for _s in _d["slides"]:
+        _n = set()
+        for _e in _s["els"]:
+            if _e.get("src") in _u5: _n.add(_e["src"].split("/")[-1]); _e["src"] = _u5[_e["src"]]
+        if _n: _s["notes"] += "\n[지난 판] 2026-12-30 에 지휘관(파랑) · 구조대원(빨강) 헬멧의 옆면 반사 조각을 실물 사진 배치(앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘)로 고쳤다. 전에 쓰던 그림: " + " · ".join(sorted(_n))
     json.dump(_d, open(_p, "w", encoding="utf-8"), ensure_ascii=False, indent=1); _t = open(_p, encoding="utf-8").read(); _m = sorted(x for x in set(re.findall(r"media/[\w./-]+?\.(?:webp|png|jpg|mp4|svg)", _t)) if not os.path.exists("taestep/" + x))      # 파일이 없는 그림 = 화면의 빈칸(2026-12-29)
     if _m: sys.exit("없는 그림 %d개 — python3 tools/iso-ref/allpics.py 를 먼저 돌린다: %s" % (len(_m), _m[:9]))
     codex_md()

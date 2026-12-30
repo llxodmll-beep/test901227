@@ -21112,7 +21112,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/fig-cmdr-run1-u.webp",
+     "src": "media/iso/fig-cmdr-run1-u5.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -21160,7 +21160,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/fig-cmdr-run2-u.webp",
+     "src": "media/iso/fig-cmdr-run2-u5.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -21208,7 +21208,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/fig-cmdr-run3-u.webp",
+     "src": "media/iso/fig-cmdr-run3-u5.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -21256,7 +21256,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/fig-cmdr-run4-u.webp",
+     "src": "media/iso/fig-cmdr-run4-u5.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -21304,7 +21304,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/fig-cmdr-leap-u.webp",
+     "src": "media/iso/fig-cmdr-leap-u5.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -21352,7 +21352,7 @@
      "y": 568,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/fig-cmdr-land-u.webp",
+     "src": "media/iso/fig-cmdr-land-u5.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -21400,7 +21400,7 @@
      "y": 568,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/fig-cmdr-rise-u.webp",
+     "src": "media/iso/fig-cmdr-rise-u5.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -21448,7 +21448,7 @@
      "y": 568,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/fig-cmdr-point-u.webp",
+     "src": "media/iso/fig-cmdr-point-u5.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -21496,7 +21496,7 @@
      "y": 568,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/fig-cmdr-point-l-u.webp",
+     "src": "media/iso/fig-cmdr-point-l-u5.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -21615,7 +21615,7 @@
      }
     ]
    },
-   "notes": "[그림] 초록 배경으로 받은 현장지휘관 아홉 컷의 배경을 지운 투명 조각(media/iso/fig-cmdr-*.webp, 높이 1,230~1,395px, tools/iso-ref/cmdract.py).\n[주의] 눈높이에서 본 그림이다 — 위에서 내려다본 07 · 08 장면 속에 같은 크기로 넣으면 각도가 어긋난다. 표지 · 설명 장에 크게 쓴다.\n[판단] 동작 이름은 그림과 파일 이름을 보고 붙인 것이다 — 규정의 용어가 아니다.\n[왼팔] 2026-12-26 사용자 요청으로 반대손 판을 더했다 — 좌우로 뒤집은 그림이 아니라 따로 받은 그림이라 패치 · 글자가 바르다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/fig-cmdr-land.webp · iso/fig-cmdr-leap.webp · iso/fig-cmdr-point-l.webp · iso/fig-cmdr-point.webp · iso/fig-cmdr-rise.webp · iso/fig-cmdr-run1.webp · iso/fig-cmdr-run2.webp · iso/fig-cmdr-run3.webp · iso/fig-cmdr-run4.webp.",
+   "notes": "[그림] 초록 배경으로 받은 현장지휘관 아홉 컷의 배경을 지운 투명 조각(media/iso/fig-cmdr-*.webp, 높이 1,230~1,395px, tools/iso-ref/cmdract.py).\n[주의] 눈높이에서 본 그림이다 — 위에서 내려다본 07 · 08 장면 속에 같은 크기로 넣으면 각도가 어긋난다. 표지 · 설명 장에 크게 쓴다.\n[판단] 동작 이름은 그림과 파일 이름을 보고 붙인 것이다 — 규정의 용어가 아니다.\n[왼팔] 2026-12-26 사용자 요청으로 반대손 판을 더했다 — 좌우로 뒤집은 그림이 아니라 따로 받은 그림이라 패치 · 글자가 바르다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/fig-cmdr-land.webp · iso/fig-cmdr-leap.webp · iso/fig-cmdr-point-l.webp · iso/fig-cmdr-point.webp · iso/fig-cmdr-rise.webp · iso/fig-cmdr-run1.webp · iso/fig-cmdr-run2.webp · iso/fig-cmdr-run3.webp · iso/fig-cmdr-run4.webp.\n[지난 판] 2026-12-30 에 지휘관(파랑) · 구조대원(빨강) 헬멧의 옆면 반사 조각을 실물 사진 배치(앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘)로 고쳤다. 전에 쓰던 그림: fig-cmdr-land-u.webp · fig-cmdr-leap-u.webp · fig-cmdr-point-l-u.webp · fig-cmdr-point-u.webp · fig-cmdr-rise-u.webp · fig-cmdr-run1-u.webp · fig-cmdr-run2-u.webp · fig-cmdr-run3-u.webp · fig-cmdr-run4-u.webp",
    "tr": "morph"
   },
   {
@@ -31675,7 +31675,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-s-re02.webp",
+     "src": "media/iso/t-firstin-s-re03.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -31953,7 +31953,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 현장지휘관 = iso/s-cmdr-front-c.png · 진압대원 = iso/s-crew-front-c-g-h5.webp · 구조대원 = iso/s-rescue-front-c.png · 구조대원 · 옆 = firstin-s-re02.png · 진입 자세 = iso/firstin-s-en02-g-h5.webp · 방수조 2명 = iso/firstin-s-team2-g-h5.webp · 방수조 · 선 자세 = iso/s-nozzle-c-g-h5.webp · 옥상 구조대상자 = firstin-s-roofman2.png\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-s-cmdr-front-c.webp.\n[지난 판] 2026-12-30 에 해설집과 같은 새 판으로 맞췄다(진압대원 헬멧은 실물 사진 기준 — 옆면 반사 조각이 앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘). 전에 쓰던 그림: firstin-s-en02-g.webp · firstin-s-team2-g.webp · s-crew-front-c-g.webp · s-nozzle-c-g.webp",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 현장지휘관 = iso/s-cmdr-front-c.png · 진압대원 = iso/s-crew-front-c-g-h5.webp · 구조대원 = iso/s-rescue-front-c.png · 구조대원 · 옆 = firstin-s-re02.png · 진입 자세 = iso/firstin-s-en02-g-h5.webp · 방수조 2명 = iso/firstin-s-team2-g-h5.webp · 방수조 · 선 자세 = iso/s-nozzle-c-g-h5.webp · 옥상 구조대상자 = firstin-s-roofman2.png\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-s-cmdr-front-c.webp.\n[지난 판] 2026-12-30 에 해설집과 같은 새 판으로 맞췄다(진압대원 헬멧은 실물 사진 기준 — 옆면 반사 조각이 앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘). 전에 쓰던 그림: firstin-s-en02-g.webp · firstin-s-team2-g.webp · s-crew-front-c-g.webp · s-nozzle-c-g.webp\n[지난 판] 2026-12-30 에 지휘관(파랑) · 구조대원(빨강) 헬멧의 옆면 반사 조각을 실물 사진 배치(앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘)로 고쳤다. 전에 쓰던 그림: t-firstin-s-re02.webp",
    "tr": "morph"
   },
   {
@@ -32221,7 +32221,7 @@
      "y": 242,
      "w": 246.66666666666669,
      "h": 232,
-     "src": "media/iso/t-firstin-s-re0-d2.webp",
+     "src": "media/iso/t-firstin-s-re0-d3.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -32691,7 +32691,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 지휘관 = iso/s-cmdr-front-cd.png · 진압대원 = iso/s-crew-front-cd-g-h5.webp · 구조대원 = iso/s-rescue-front-cd.png · 구조 · 옆 = firstin-s-re0-d2.png · 구조 · 등 = iso/s-rescue-back-ed2.png · 진입 = iso/firstin-s-en0-d2-g-h5.webp · 방수조 = iso/firstin-s-team-d2-g-h5.webp · 방수조 · 섬 = iso/s-nozzle-cd-g-h5.webp · 대원 · 등 = iso/s-crew-back-cd-h.png · 지휘관 · 등 = iso/s-cmdr-back-gld.webp · 지휘 · 무전 = iso/s-cmdr-back2-ed-h.png · 드론 조종 = firstin-s-pilot-d.png\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-s-cmdr-back2-ed-h.webp · iso/t-s-cmdr-front-cd.webp.\n[지난 판] 2026-12-30 에 해설집과 같은 새 판으로 맞췄다(진압대원 헬멧은 실물 사진 기준 — 옆면 반사 조각이 앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘). 전에 쓰던 그림: firstin-s-en0-d2-g.webp · firstin-s-team-d2-g.webp · s-crew-front-cd-g.webp · s-nozzle-cd-g.webp",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 지휘관 = iso/s-cmdr-front-cd.png · 진압대원 = iso/s-crew-front-cd-g-h5.webp · 구조대원 = iso/s-rescue-front-cd.png · 구조 · 옆 = firstin-s-re0-d2.png · 구조 · 등 = iso/s-rescue-back-ed2.png · 진입 = iso/firstin-s-en0-d2-g-h5.webp · 방수조 = iso/firstin-s-team-d2-g-h5.webp · 방수조 · 섬 = iso/s-nozzle-cd-g-h5.webp · 대원 · 등 = iso/s-crew-back-cd-h.png · 지휘관 · 등 = iso/s-cmdr-back-gld.webp · 지휘 · 무전 = iso/s-cmdr-back2-ed-h.png · 드론 조종 = firstin-s-pilot-d.png\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-s-cmdr-back2-ed-h.webp · iso/t-s-cmdr-front-cd.webp.\n[지난 판] 2026-12-30 에 해설집과 같은 새 판으로 맞췄다(진압대원 헬멧은 실물 사진 기준 — 옆면 반사 조각이 앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘). 전에 쓰던 그림: firstin-s-en0-d2-g.webp · firstin-s-team-d2-g.webp · s-crew-front-cd-g.webp · s-nozzle-cd-g.webp\n[지난 판] 2026-12-30 에 지휘관(파랑) · 구조대원(빨강) 헬멧의 옆면 반사 조각을 실물 사진 배치(앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘)로 고쳤다. 전에 쓰던 그림: t-firstin-s-re0-d2.webp",
    "tr": "morph"
   },
   {
@@ -33072,7 +33072,7 @@
      "y": 666.6666666666667,
      "w": 612,
      "h": 183.33333333333334,
-     "src": "media/iso/t-firstin-s-climb-u.webp",
+     "src": "media/iso/t-firstin-s-climb-u-u5.webp",
      "fit": "contain",
      "radius": 0,
      "anim": "wipe",
@@ -33141,7 +33141,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 지휘관 = iso/s-walk-cmdr-c.png · 진압대원 = iso/s-walk-crew-c-g-h5.webp · 구조대원 = iso/s-walk-rescue-c.png · 구조 · 옆 = iso/s-re24-hf.webp · 진입 · 옆 = firstin-s-en24-v-h5.webp · 계단 오르기 = firstin-s-climb.png\n[쓰는 법] 한 줄 그림 한 장을 이미지 요소에 넣고 걷기(walk · sheet)를 켜면 길을 따라 걷는다. 칸 수 - 1 이 sheet 값이다(9칸 → 8, 25칸 → 24). 「구조 · 옆」과 「진입 · 옆」은 원본이 25칸이라 화면에는 아홉 칸만 뽑아 보였다.\n[그림] 「구조 · 옆」은 공기용기의 밝은 자리가 뚫려 있던 것을 메운 판이다(tools/iso-ref/piecefix5.py).\n[지난 판] 5칸 띠 firstin-s-re2 · en2 · re-d2 · en-d2.png.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-s-climb.webp · iso/t-s-walk-cmdr-c.webp.\n[지난 판] 2026-12-30 에 해설집과 같은 새 판으로 맞췄다(진압대원 헬멧은 실물 사진 기준 — 옆면 반사 조각이 앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘). 전에 쓰던 그림: firstin-s-en24-v.webp · s-walk-crew-c-g.webp",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 지휘관 = iso/s-walk-cmdr-c.png · 진압대원 = iso/s-walk-crew-c-g-h5.webp · 구조대원 = iso/s-walk-rescue-c.png · 구조 · 옆 = iso/s-re24-hf.webp · 진입 · 옆 = firstin-s-en24-v-h5.webp · 계단 오르기 = firstin-s-climb.png\n[쓰는 법] 한 줄 그림 한 장을 이미지 요소에 넣고 걷기(walk · sheet)를 켜면 길을 따라 걷는다. 칸 수 - 1 이 sheet 값이다(9칸 → 8, 25칸 → 24). 「구조 · 옆」과 「진입 · 옆」은 원본이 25칸이라 화면에는 아홉 칸만 뽑아 보였다.\n[그림] 「구조 · 옆」은 공기용기의 밝은 자리가 뚫려 있던 것을 메운 판이다(tools/iso-ref/piecefix5.py).\n[지난 판] 5칸 띠 firstin-s-re2 · en2 · re-d2 · en-d2.png.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-s-climb.webp · iso/t-s-walk-cmdr-c.webp.\n[지난 판] 2026-12-30 에 해설집과 같은 새 판으로 맞췄다(진압대원 헬멧은 실물 사진 기준 — 옆면 반사 조각이 앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘). 전에 쓰던 그림: firstin-s-en24-v.webp · s-walk-crew-c-g.webp\n[지난 판] 2026-12-30 에 지휘관(파랑) · 구조대원(빨강) 헬멧의 옆면 반사 조각을 실물 사진 배치(앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘)로 고쳤다. 전에 쓰던 그림: t-firstin-s-climb-u.webp",
    "tr": "morph"
   },
   {
@@ -36262,7 +36262,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-s-cmdr-hd3-d-u.webp",
+     "src": "media/iso/t-firstin-s-cmdr-hd3-d-u-u5.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -36310,7 +36310,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-fig-cmdr-point-l-u.webp",
+     "src": "media/iso/t-fig-cmdr-point-l-u5.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -36636,7 +36636,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 펌프차 · 작은 판 = firstin-s-dia-pump.png · 지휘관 · 뒷모습 = firstin-s-cmdr-hd3-d.webp · 지휘관 · 왼팔 가리키기 = iso/fig-cmdr-point-l.webp · 도착 마지막 장면 = firstin-g-arrend-c.jpg · 건물 속 · 4층 구조대상자 = firstin-g-cutz2-n-h-c17h.jpg · 버스 사고 · 부드러운 끝 = iso/mci-place-soft.webp · 차량 도착 · 따라가기 = firstin-v-follow-arr-e.jpg · 방면 돌아보기 · A방면 = firstin-v-orbit-h.jpg\n[들어온 날] 2026-12-26 — 「실기평가표 해설」과 다수사상자 교안(미니어처)에서 새로 만든 것.\n[영상] 차량 도착 · 방면 돌아보기는 영상 firstin-v-follow-arr-e.mp4 · firstin-v-orbit-h.mp4 의 그림이다.\n[지난 판] 건물 속 firstin-g-cutz2-n-h-c16h.jpg · 차량 도착 firstin-v-follow-arr.jpg · -b.jpg · 드론 한 바퀴 firstin-v-orbit.jpg · 부축 iso/s-aid-1.png · 들것 iso/s-carry-1.png(움직이는 판이 다음 장에 있다).\n[함께 들어온 것] 진입 · 구조 걷기 12컷 띠(firstin-s-en12 · re12.webp).\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-fig-cmdr-point-l.webp · iso/t-firstin-s-cmdr-hd3-d.webp.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 펌프차 · 작은 판 = firstin-s-dia-pump.png · 지휘관 · 뒷모습 = firstin-s-cmdr-hd3-d.webp · 지휘관 · 왼팔 가리키기 = iso/fig-cmdr-point-l.webp · 도착 마지막 장면 = firstin-g-arrend-c.jpg · 건물 속 · 4층 구조대상자 = firstin-g-cutz2-n-h-c17h.jpg · 버스 사고 · 부드러운 끝 = iso/mci-place-soft.webp · 차량 도착 · 따라가기 = firstin-v-follow-arr-e.jpg · 방면 돌아보기 · A방면 = firstin-v-orbit-h.jpg\n[들어온 날] 2026-12-26 — 「실기평가표 해설」과 다수사상자 교안(미니어처)에서 새로 만든 것.\n[영상] 차량 도착 · 방면 돌아보기는 영상 firstin-v-follow-arr-e.mp4 · firstin-v-orbit-h.mp4 의 그림이다.\n[지난 판] 건물 속 firstin-g-cutz2-n-h-c16h.jpg · 차량 도착 firstin-v-follow-arr.jpg · -b.jpg · 드론 한 바퀴 firstin-v-orbit.jpg · 부축 iso/s-aid-1.png · 들것 iso/s-carry-1.png(움직이는 판이 다음 장에 있다).\n[함께 들어온 것] 진입 · 구조 걷기 12컷 띠(firstin-s-en12 · re12.webp).\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-fig-cmdr-point-l.webp · iso/t-firstin-s-cmdr-hd3-d.webp.\n[지난 판] 2026-12-30 에 지휘관(파랑) · 구조대원(빨강) 헬멧의 옆면 반사 조각을 실물 사진 배치(앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘)로 고쳤다. 전에 쓰던 그림: t-fig-cmdr-point-l-u.webp · t-firstin-s-cmdr-hd3-d-u.webp",
    "tr": "morph"
   },
   {
@@ -36760,7 +36760,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-s-cmdr-act3-d-u-k.webp",
+     "src": "media/iso/t-firstin-s-cmdr-act3-d-u-k-u5.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -36808,7 +36808,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-s-cmdr-listen4-u-k.webp",
+     "src": "media/iso/t-firstin-s-cmdr-listen4-u-k-u5.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -37182,7 +37182,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 지휘관 · 가리키며 지시 = firstin-s-cmdr-act3-d.webp · 지휘관 · 무전 듣기 = firstin-s-cmdr-listen4.webp · 구조대원 · 무전 뒤 출발 = iso/s-retalk3-hf.webp · 사다리 옮겨 세우기 = firstin-s-rit-ladder.webp · 부축해 걷기 = iso/s-aid-w.webp · 들것 나르기 = iso/s-carry-w.webp · 방수조 · 호스 끌고 대기 = firstin-s-radiocrew-g.webp · 드론 · 떠 있기 = firstin-s-hover.webp\n[들어온 날] 2026-12-27 — 「실기평가표 해설」에서 새로 만든 것.\n[움직임] 방수조만 멈춘 그림이고 나머지 일곱은 저절로 움직인다. 부축 · 들것은 걷기 띠(firstin-s-aid24-h · firstin-s-carry20.webp)를 제자리에서 걷게 만든 판이다 — 길을 따라 걷게 하려면 띠 원본에 걷기(walk · sheet 24 · 20)를 켠다.\n[그림] 구조대원은 공기용기의 밝은 자리가 뚫려 있던 것을 메운 판이다(tools/iso-ref/piecefix5.py).\n[판단] 「한 장에 한 팀만」은 눈이 흩어지지 않게 하려는 내 의견이다.\n[싣지 않은 것] 전기차 불(firstin-s-evfire.webp)은 가로등 자리를 세로로 비워 둔 판이라 그 장면에서만 맞는다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-s-cmdr-act3-d.webp · iso/t-firstin-s-cmdr-listen4.webp.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 지휘관 · 가리키며 지시 = firstin-s-cmdr-act3-d.webp · 지휘관 · 무전 듣기 = firstin-s-cmdr-listen4.webp · 구조대원 · 무전 뒤 출발 = iso/s-retalk3-hf.webp · 사다리 옮겨 세우기 = firstin-s-rit-ladder.webp · 부축해 걷기 = iso/s-aid-w.webp · 들것 나르기 = iso/s-carry-w.webp · 방수조 · 호스 끌고 대기 = firstin-s-radiocrew-g.webp · 드론 · 떠 있기 = firstin-s-hover.webp\n[들어온 날] 2026-12-27 — 「실기평가표 해설」에서 새로 만든 것.\n[움직임] 방수조만 멈춘 그림이고 나머지 일곱은 저절로 움직인다. 부축 · 들것은 걷기 띠(firstin-s-aid24-h · firstin-s-carry20.webp)를 제자리에서 걷게 만든 판이다 — 길을 따라 걷게 하려면 띠 원본에 걷기(walk · sheet 24 · 20)를 켠다.\n[그림] 구조대원은 공기용기의 밝은 자리가 뚫려 있던 것을 메운 판이다(tools/iso-ref/piecefix5.py).\n[판단] 「한 장에 한 팀만」은 눈이 흩어지지 않게 하려는 내 의견이다.\n[싣지 않은 것] 전기차 불(firstin-s-evfire.webp)은 가로등 자리를 세로로 비워 둔 판이라 그 장면에서만 맞는다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-s-cmdr-act3-d.webp · iso/t-firstin-s-cmdr-listen4.webp.\n[지난 판] 2026-12-30 에 지휘관(파랑) · 구조대원(빨강) 헬멧의 옆면 반사 조각을 실물 사진 배치(앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘)로 고쳤다. 전에 쓰던 그림: t-firstin-s-cmdr-act3-d-u-k.webp · t-firstin-s-cmdr-listen4-u-k.webp",
    "tr": "morph"
   },
   {
@@ -50272,5 +50272,5 @@
    "tr": "morph"
   }
  ],
- "modified": "2026-12-30T01:29:52.000Z"
+ "modified": "2026-12-30T06:20:34.000Z"
 }
