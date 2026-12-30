@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 """5쪽 「학습목표」 세 칸의 움직이는 그림(8초 반복).  python3 goals_pics.py <작업 폴더>
-바탕 = 4쪽 현장 영상 command-v-ask-c.mp4. room 평가장(앞 화면 · 모니터 세 대에 현장 영상) / fire 불타는 공장 / say 불빛을 받으며 무전하는 지휘관.
+바탕 = 4쪽 현장 영상 command-v-ask-d.mp4. room 평가장(앞 화면 · 모니터 세 대에 현장 영상) / fire 불타는 공장 / say 불빛을 받으며 무전하는 지휘관.
 선착대장 5쪽과 같은 짜임(평가장 · 불난 건물 · 무전하는 지휘관)을 공장 화재로 바꾼 것."""
 import sys, os, subprocess, glob
 import numpy as np, cv2
 from PIL import Image, ImageFilter, ImageEnhance
 W_ = sys.argv[1]; os.makedirs(W_, exist_ok=True); H = os.path.dirname(os.path.abspath(__file__)); M = H + '/../../taestep/media/'
-OW, OH = 1064, 540; N = 192; V = 'a'
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', M + 'command-v-ask-c.mp4', W_ + '/f%03d.jpg', '-q:v', '2'], check=True) if not os.path.exists(W_ + '/f192.jpg') else 0
+OW, OH = 1064, 540; N = 192; V = 'b'
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', M + 'command-v-ask-d.mp4', W_ + '/f%03d.jpg', '-q:v', '2'], check=True) if not os.path.exists(W_ + '/f192.jpg') else 0
 # ---- 평가장: 앞사람을 떼어 화면 위에 다시 얹는다
 R0 = np.array(Image.open(M + 'firstin-g-evalroom3-nt2-k.webp').convert('RGB')); rh, rw = R0.shape[:2]
 def person():
