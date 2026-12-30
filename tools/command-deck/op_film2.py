@@ -60,7 +60,7 @@ BIG = 1.24      # 사람을 조금 크게(2026-12-30 사용자 요청). 걸음�
 class Wk:
     def __init__(s, P, t0, v, **k): s.w = GT.Walk([(a / BIG, b / BIG) for a, b in P], t0, v / BIG, **k); s.t0, s.T = s.w.t0, s.w.T
     def at(s, t): q = np.array(s.w.at(t), float); q[:2] *= BIG; return q
-FR = math.atan2(-9, 5); D.OFF1 = Wk([(14.2, 8.3), (14.35, 9.5), (15.3, 10.9)], 21.2, 1.35, face0=FR, face1=math.atan2(.75, 1.6)); D.BOSS = Wk([(23.9, 14.3), (21.7, 14.1), (18.9, 13.), (16.9, 11.65)], 18.5, 1.35, face0=math.atan2(1, -1.2), face1=math.atan2(-.75, -1.6)); D.OFF2 = OF2 = Wk([(15.3, 10.9), (15.5, 9.8), (15.8, 8.6), (16.4, 7.5)], 31.6, 1.35, face0=math.atan2(.75, 1.6), face1=math.atan2(-6, 4))
+FR = math.atan2(-9, 5); D.OFF1 = Wk([(14.2, 8.3), (14.35, 9.5), (15.3, 10.9)], 21.2, 1.35, face0=FR, face1=math.atan2(.75, 1.6)); D.BOSS = Wk([(23.9, 14.3), (21.7, 14.1), (18.9, 13.), (16.9, 11.65)], 18.5, 1.35, face0=math.atan2(1, -1.2), face1=math.atan2(-.75, -1.6)); D.OFF2 = OF2 = Wk([(15.3, 10.9), (15.5, 9.8), (15.9, 8.4), (16.9, 7.0)], 31.6, 1.35, face0=math.atan2(.75, 1.6), face1=math.atan2(-6, 4))
 S_ = {}
 def fig(n, flip=False):
     """8칸 자세: 조각 · 발 자리 · 키(점)"""
