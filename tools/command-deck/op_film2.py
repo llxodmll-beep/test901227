@@ -56,6 +56,11 @@ LM = {'cmd': ('x_cmd', None, [(583, 924, .95, 0, 0), (1252, 709, 4.1, 0, 0), (50
       'tank': ('x_pump', (0, 0, 830, 941), [(276, 768, 1.3, 0, 0), (687, 595, 5.9, 0, 0), (180, 743, 0, .05, .4), (92, 650, 0, 2.35, .5), (760, 222, 7.5, .2, 2.9), (281, 373, 2.3, .2, 2.9)]),
       'pump': ('x_pump', (860, 0, 1672, 941), [(1118, 756, 1.3, 0, 0), (1469, 629, 5.2, 0, 0), (1012, 734, 0, .05, .4), (923, 642, 0, 2.35, .5), (1588, 297, 6.9, 0, 2.75), (1208, 398, 2.3, 0, 2.75)])}
 SZ = dict(cmd=(5.1, 1.9), res=(7.9, 2.4), bus=(7.4, 2.3), tank=(7.6, 2.4), pump=(7., 2.4)); LAMP = dict(cmd=((565, 280), (720, 345)), res=((365, 290), (490, 365)), bus=((270, 275), (405, 340)), tank=((165, 330), (215, 400)), pump=((995, 320), (1045, 395)))
+BIG = 1.24      # 사람을 조금 크게(2026-12-30 사용자 요청). 걸음은 줄인 길을 걷게 한 뒤 늘려서 디딘 발이 미끄러지지 않게
+class Wk:
+    def __init__(s, P, t0, v, **k): s.w = GT.Walk([(a / BIG, b / BIG) for a, b in P], t0, v / BIG, **k); s.t0, s.T = s.w.t0, s.w.T
+    def at(s, t): q = np.array(s.w.at(t), float); q[:2] *= BIG; return q
+FR = math.atan2(-9, 5); D.OFF1 = Wk([(14.2, 8.3), (14.35, 9.5), (15.3, 10.9)], 21.2, 1.35, face0=FR, face1=math.atan2(.75, 1.6)); D.BOSS = Wk([(23.9, 14.3), (21.7, 14.1), (18.9, 13.), (16.9, 11.65)], 18.5, 1.35, face0=math.atan2(1, -1.2), face1=math.atan2(-.75, -1.6)); D.OFF2 = OF2 = Wk([(15.3, 10.9), (15.5, 9.8), (15.8, 8.6), (16.4, 7.5)], 31.6, 1.35, face0=math.atan2(.75, 1.6), face1=math.atan2(-6, 4))
 S_ = {}
 def fig(n, flip=False):
     """8칸 자세: 조각 · 발 자리 · 키(점)"""
@@ -81,16 +86,20 @@ def load():
             for i, c in enumerate(C_):
                 r = gm[512 * (i // 4):512 * (i // 4) + 512, 384 * (i % 4):384 * (i % 4) + 384]; Y, X = np.nonzero(r); gb = np.array([X.min() + 384 * (i % 4), Y.min() + 512 * (i // 4), X.max() + 384 * (i % 4), Y.max() + 512 * (i // 4)]) * k; qh, qw = c['q'].shape[:2]; x0, y0 = c['org']; pb = np.array([x0 + 3, y0 + 3, x0 + qw - 4, y0 + qh - 4], float)
                 hy = slice(0, max(4, int(.16 * qh))); hx = np.nonzero(c['q'][hy, :, 3].max(0) > 128)[0].mean() + x0; r2 = r[Y.min():Y.min() + max(4, int(.16 * (Y.max() - Y.min())))]; ghx = (np.nonzero(r2.any(0))[0].mean() + 384 * (i % 4)) * k; sy = (pb[3] - pb[1]) / (gb[3] - gb[1]); gx, gy = (192 + 384 * (i % 4)) * k, (482 - 23 * 1.9 + 512 * (i // 4)) * k
-                o.append((2 * i + s, dict(q=c['q'], a=(hx + (gx - ghx) * sy - x0, pb[3] - (gb[3] - gy) * sy - y0), pm=220. * k * sy)))
+                o.append((2 * i + s, dict(q=c['q'], a=(hx + (gx - ghx) * sy - x0, pb[3] - (gb[3] - gy) * sy - y0), pm=220. * k * sy / BIG)))
         S_[n] = [c for _, c in sorted(o, key=lambda q: q[0])]
+    for n, k_ in (('turn', .24), ('rturn', .24), ('watch', .24), ('report', .24), ('listen', .24), ('boss', .24), ('offi', .24), ('offb', .24), ('work', .2)):
+        for c in S_[n]: c['q'] = A.relief(c['q'], .5, -.8, k_, .45)
+    S_['oper']['q'] = A.relief(S_['oper']['q'], .5, -.8, .24, .45)
+    for k in LM: S_[k] = (A.relief(S_[k][0], .35, -1., .13, .22, .06), S_[k][1])
     return S_
-HM = 1.62      # 서 있는 사람이 이 각도에서 화면에 보이는 높이(m)
+HM = 1.62 * BIG      # 서 있는 사람이 이 각도에서 화면에 보이는 높이(m)
 def shadow(I, v, u, w_, r=.42, a=.45):
     x, y = v(u, w_); R = r * v.S; x0, y0, x1, y1 = max(0, int(x - 3 * R)), max(0, int(y - 2 * R)), min(W, int(x + 3 * R)), min(H, int(y + 2 * R))
     if x1 - x0 < 2 or y1 - y0 < 2: return
     b = I[y0:y1, x0:x1]; Yg, Xg = np.mgrid[y0:y1, x0:x1].astype(F); g = np.exp(-(((Xg - x - .12 * R) / R) ** 2 + ((Yg - y) / (R * .5)) ** 2)) * a; b *= 1 - g[..., None]
 def put(I, v, c, u, w_, hm=HM, dim=1., sh=.42):
-    s = (hm * v.S / c['h']) if 'pm' not in c else v.S / c['pm']; x, y = v(u, w_); sh and shadow(I, v, u, w_, sh); over(I, c['q'], np.float64([[s, 0, x - c['a'][0] * s], [0, s, y - c['a'][1] * s]]), dim); return s, x, y
+    s = (hm * v.S / c['h']) if 'pm' not in c else v.S / c['pm']; x, y = v(u, w_); M_ = np.float64([[s, 0, x - c['a'][0] * s], [0, s, y - c['a'][1] * s]]); sh and (A.cast(I, c['q'], M_, (x, y), -.42, .26, .42, .035 * v.S), shadow(I, v, u, w_, sh)); over(I, c['q'], M_, dim); return s, x, y
 def poly(I, v, Q, a, blur):
     s = np.array([v(*q) for q in Q]); x0, y0 = np.floor(s.min(0) - 3 * blur - 2).astype(int); x1, y1 = np.ceil(s.max(0) + 3 * blur + 2).astype(int); x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1)
     if x1 - x0 < 2 or y1 - y0 < 2: return
@@ -128,36 +137,43 @@ def steam(I, x, y, r, a, c=(214, 206, 202)):
     if x1 - x0 < 2 or y1 - y0 < 2: return
     Yg, Xg = np.mgrid[y0:y1, x0:x1].astype(F); g = np.exp(-((Xg - x) ** 2 + (Yg - y) ** 2) / (r * r)) * a; b = I[y0:y1, x0:x1]; b[:] = b * (1 - g[..., None]) + F(c) * g[..., None]
 def flame(I, k, x, y, w, h, al=1.):
-    """계산한 불 k 장을 (가운데 x, 밑 y, 폭, 높이)에"""
-    g = np.asarray(A.sprites()['fire'][k % 150], F)[::-1]; c = np.clip(g[..., :3], 0, None); a = np.clip(np.maximum(g[..., 3], c.max(2) * 1.3), 0, 1); c = np.clip(c / np.maximum(a, 1e-3)[..., None], 0, 1) ** (1 / 2.2) * a[..., None]; q = F(np.dstack([c, a]) * 255); hh, ww = q.shape[:2]; Y, X = np.mgrid[0:hh, 0:ww].astype(F); d = np.abs(X / ww - .474) / .26; b = .925 - .11 * d ** 2 + .012 * np.sin(X / ww * 60 + k * .6); q *= (np.clip((b - Y / hh) / .055, 0, 1) * np.clip((1.5 - d) / .5, 0, 1))[..., None]; glow(I, x, y - .04 * h, .30 * w, (.03, .30, .85), .5 * al); over(I, q, np.float64([[w / ww, 0, x - w * .474], [0, h / hh, y - h * .917]]), al=al)
+    """계산한 불꽃 k 장을 (가운데 x, 밑 y, 폭, 높이)에: 연기 · 창 모서리를 뺀 불꽃만"""
+    q = A.f4(k, True); hh, ww = q.shape[:2]; glow(I, x, y - .10 * h, .30 * w, (.03, .30, .85), .42 * al); over(I, q, np.float64([[w / ww, 0, x - w * .474], [0, h / hh, y - h * .917]]), al=al)
 def plume(I, t, x, y, h, al, k=.985):
     q = A.plume(t + 5); hh, ww = q.shape[:2]; m = h / hh; over(I, q, np.float64([[m, 0, x - m * ww * .315], [0, m, y - m * hh * k]]), F([1.0, .97, .99]), al)
 ped = lambda c: c
 def step(c, t, t0, T, n): return c[min(n - 1, max(0, int((t - t0) / T * n)))]
 def frame(t):
+    if t >= 26.:
+        import op_low; return op_low.frame(t)
     S = load(); v = V(t); I, op = ground(t, v); I = I.astype(F); m = v.S; fl = .85 + .15 * math.sin(t * 17) * math.sin(t * 11 + 1); wall = 1 - op; RO = op * 52; OUT = lambda u, w_, z=0: 1. if op <= 0 else float(np.clip((math.hypot(u - z / cp * 0 - 23.5, (w_ + 4 - z * .9) * 1.6) - RO) / 3, 0, 1)) if op < 1 else 0.
     # 공장 안(열렸을 때): 안쪽 불 · 연기
     if op > .02:
-        for i, (u, w_, z) in enumerate(((39, -15, 3.4), (33, -15.5, 3.), (36, -10.5, 3.8), (30.5, -12, 2.8), (27.3, -8.2, 1.9), (28.9, -8.9, 2.4), (18.9, -9.0, 1.7), (20.6, -9.9, 2.2))): x, y = v(u, w_); oi = 1 - OUT(u, w_); glow(I, x, y, 3.0 * m, (.03, .24, .66), .34 * fl * oi); flame(I, int(t * 25 + i * 41), x, y, z * m * 1.1, z * m * 1.15, oi)
+        for i, (u, w_, z) in enumerate(((39, -15, 3.4), (33, -15.5, 3.), (36, -10.5, 3.8), (30.5, -12, 2.8), (27.3, -8.2, 1.9), (28.9, -8.9, 2.4), (18.9, -9.0, 1.7), (20.6, -9.9, 2.2))): x, y = v(u, w_); oi = 1 - OUT(u, w_); glow(I, x, y, 3.0 * m, (.03, .24, .66), .34 * fl * oi); flame(I, int(t * 25 + i * 41), x, y, z * m * 2.3, z * m * 1.5, oi); flame(I, int(t * 25 + i * 41 + 63), x + .45 * z * m, y + .12 * m, z * m * 1.7, z * m * 1.05, oi)
         for i, (u, w_) in enumerate(((38, -14), (33, -13))): x, y = v(u, w_, 2.); plume(I, t + i * 1.3, x, y, 15 * m, .80 * op)
         for i, (u, w_, z) in enumerate(((28.4, -8.9, 1.2), (19.6, -9.6, 1.1))): x, y = v(u, w_, z); plume(I, t * 1.0 + 2 + i * 1.7, x, y, (8.5 + i) * m, .8 * op * (1 - OUT(u, w_)))
         hz = cv2.warpAffine(HAZE(), np.float64([[3.2, 0, -300 - 34 * t], [0, 3.2, -260 - 9 * t]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)[..., None] * op * np.clip(1.15 - yy[..., None] / H * 1.1, 0, 1); I = I * (1 - .72 * hz) + F([58, 60, 68]) * .72 * hz
         x, y = v(23.5, -5.4); glow(I, x + 2 * m, y - .5 * m, 3.2 * m, (.02, .16, .5), .16 * fl * op)
         WK = [3, 1, 2, 1, 3, 7, 0, 7]; c = S['work'][WK[int(t * 6.5) % 8]]; c = dict(c, h=c['q'].shape[0] * .0 + S['work'][2]['q'].shape[0] * .86); q = c['q']
-        k = 1.44 * m / (S['work'][6]['q'].shape[0] * .90); x, y = v(23.7, -5.5); x += .02 * m * math.sin(t * 3); [shadow(I, v, 23.7 + d, -5.5, .42, .5 * op) for d in (-.55, .55)]; over(I, q, np.float64([[k, 0, x - c['a'][0] * k], [0, k, y - c['a'][1] * k]]), .95, op)
-        for i, a in enumerate((21.3, 23.0, 24.6, 26.2)): x, y = v(a, -2.35, .45); flame(I, int(t * 25 + i * 33), x, y, (1.15 + .2 * (i % 2)) * m, (1.35 + .3 * (i % 3 == 1)) * m, op); glow(I, x, y, .8 * m, (.03, .25, .7), .30 * fl * op)
+        k = 1.44 * BIG * m / (S['work'][6]['q'].shape[0] * .90); x, y = v(23.7, -5.5); x += .02 * m * math.sin(t * 3); [shadow(I, v, 23.7 + d, -5.5, .42, .5 * op) for d in (-.55, .55)]; over(I, q, np.float64([[k, 0, x - c['a'][0] * k], [0, k, y - c['a'][1] * k]]), .95, op)
+        for i, a in enumerate((20.9, 21.8, 22.7, 23.6, 24.6, 25.5, 26.4)): x, y = v(a, -2.35 - .25 * (i % 2), .42 - .25 * (i % 3 == 1)); flame(I, int(t * 25 + i * 33), x, y, (2.5 + .8 * (i % 3 == 1)) * m, (1.35 + .55 * (i % 3 == 1) + .2 * math.sin(i * 2.1)) * m, op); glow(I, x, y, .8 * m, (.03, .25, .7), .30 * fl * op)
     if wall > .02:
         # 입구 안 장애물의 약한 불, 창불, 지붕 구멍과 연기 기둥
         x, y = v(23.8, -3.5, 1.); glow(I, x, y, 1.6 * m, (.02, .22, .62), .42 * fl * wall)
-        for i, a in enumerate((21.6, 23.4, 25.2, 26.4)): x, y = v(a, -2.3, .55); flame(I, int(t * 25 + i * 33), x + .1 * m, y + .95 * m, (1.0 + .2 * (i % 2)) * m, (1.15 + .25 * (i % 3 == 1)) * m, wall)
+        for i, a in enumerate((21.9, 22.6, 23.3, 24., 24.8, 25.6, 26.3)): x, y = v(a, -2.3 - .3 * (i % 2), .55); flame(I, int(t * 25 + i * 33), x + .1 * m, y + (.95 - .3 * (i % 2)) * m, (2.2 + .6 * (i % 3 == 1)) * m, (1.2 + .35 * (i % 3 == 1)) * m, wall)
         for i, a0 in enumerate((20.3, 25., 29.7, 34.4, 39.1)): x, y = v(a0 + 1.7, .2, 4.75); wo = OUT(a0 + 1.7, 0, 4.7); glow(I, x, y - .6 * m, 1.9 * m, (.03, .28, .75), .42 * fl * wo); a = math.atan2(-sa * sp, ca); SK(I, t, i, v, a0, wo)
         x, y = v(31, -9.4, 9.7); A.HOLE.__code__; hole(I, v, t, wall); plume(I, t, x, y, 66 * cp * m * .92, .985 * wall)
     # 차 · 사람
     J = []; add = lambda u, w_, f: J.append((w_ * ca - u * sa, f))
     add(-1.4 + 3.8, 5.6, lambda: car(I, v, t, 'tank', -1.4, 3.5, False)); add(7.7 + 3.5, 5.6, lambda: car(I, v, t, 'pump', 7.7, 3.5, False))
-    team = (19.9, 5.6); c = S['jet'][[0, 1, 2, 3, 4, 5, 6, 7, 6, 5, 4, 3, 2, 1][int(t * 6) % 14]]; ks = 1.36 * m / JH(); jx, jy = v(*team); jx += .012 * m * math.sin(t * 19); org = (jx - S['jet'][0]['a'][0] * ks, jy - S['jet'][0]['a'][1] * ks); hx = org[0] + c['hose'][0] * ks if 'hose' in c else jx
-    def jet(): shadow(I, v, team[0] - .1, team[1], .5); shadow(I, v, team[0] + .5, team[1] - .55, .5); over(I, c['q'], np.float64([[ks, 0, org[0]], [0, ks, org[1]]])); n = NZ(); water(I, v, t, (org[0] + n[0] * ks, org[1] + n[1] * ks), (31.3, .1, 5.5))
-    add(*team, jet); add(10.0, 7.2, lambda: put(I, v, S['oper'], 9.95, 7.0, HM * .97))
+    ks = 1.36 * BIG * m / JH(); JP = []
+    def crew(team, ph, tgt, hose, k=1.):      # 2인 1조 진압대(관창수 + 보조): 도착할 때 두 조가 함께 방수
+        c = S['jet'][[0, 1, 2, 3, 4, 5, 6, 7, 6, 5, 4, 3, 2, 1][int(t * 6 + ph) % 14]]; jx, jy = v(*team); jx += .012 * m * math.sin(t * 19 + ph); o = (jx - S['jet'][0]['a'][0] * ks, jy - S['jet'][0]['a'][1] * ks); M = np.float64([[ks, 0, o[0]], [0, ks, o[1]]]); e = HE(); tube(I, v, hose, .095, (o[0] + e[0] * ks, o[1] + e[1] * ks))
+        def f(): A.cast(I, c['q'], M, (jx, jy), -.42, .24, .40, .035 * m); shadow(I, v, team[0] - .1, team[1], .5); shadow(I, v, team[0] + .5, team[1] - .55, .5); over(I, c['q'], M, k); n = NZ(); water(I, v, t + ph * .13, (o[0] + n[0] * ks, o[1] + n[1] * ks), tgt)
+        add(*team, f)
+    tube(I, v, [(5.6, 5.95, .75), (6.0, 6.8, .06), (7.6, 7.2, .05), (9.1, 6.8, .06), (9.45, 5.95, .8)], .115)
+    crew((23.0, 3.7), 5, (36.1, .1, 5.5), [(11.4, 5.95, .95), (11.9, 6.3, .3), (13.2, 6.7, .06), (16.4, 5.4, .05), (19.4, 4.6, .05), (22.0, 4.4, .06)], .95)
+    crew((19.2, 5.6), 0, (31.3, .1, 5.5), [(10.6, 5.95, .95), (11.0, 6.7, .3), (12.0, 7.6, .06), (14.2, 7.35, .05), (16.6, 6.9, .05), (18.3, 6.3, .06)]); add(10.0, 7.2, lambda: put(I, v, S['oper'], 9.95, 7.0, HM * .97))
     TW = 30.6
     def offi():
         wt = S['watch']; sw = lambda k: wt[k]
@@ -177,14 +193,12 @@ def frame(t):
         k = [0, 1, 2, 3, 4, 4, 5, 6, 6, 6, 1, 0, 0, 1, 6, 6, 6, 1, 0]; return put(I, v, S['watch'][k[min(len(k) - 1, int((t - 32.3) / .48))]], 16.9, 11.65)
     ou = D_.OFF1.at(t)[:2] if t < 31.45 else D_.OFF2.at(t)[:2]; add(*ou, offi); bu = D_.BOSS.at(t)[:2]; add(*bu, boss)
     for n in D.STOP: u = D.travel(t, D.STOP[n], D.LAG[n]); add(u + SZ[n][0] / 2, D.lane(u) + 1.2, lambda n=n, u=u: car(I, v, t, n, u, D.lane(u)))
-    tube(I, v, [(5.6, 5.95, .75), (6.0, 6.8, .06), (7.6, 7.2, .05), (9.1, 6.8, .06), (9.45, 5.95, .8)], .115)
-    e = HE(); tube(I, v, [(10.6, 5.95, .95), (11.0, 6.7, .3), (12.0, 7.6, .06), (14.6, 7.35, .05), (17.2, 6.9, .05), (19.0, 6.3, .06)], .095, (org[0] + e[0] * ks, org[1] + e[1] * ks))
     for _, f in sorted(J, key=lambda q: q[0]): f()
     I = tags(I, v, t)
     # 재 · 불티
     R = np.random.RandomState(11)
     for i in range(46): a, b, c_, s = R.rand(4); x = ((a * 1.3 + t * (.05 + .10 * s)) % 1.3 - .15) * W; y = ((b - t * (.02 + .05 * c_)) % 1.) * H; r = .8 + 1.9 * s * s; (glow(I, x, y, r * .8, (.10, .50, 1.), .85) if i % 4 == 0 else A.shade2(I, x, y, r, .45))
-    g = 1 - .16 * np.clip(np.hypot((xx - v.X) / (W * .58), (yy - H / 2) / (H * .72)) - .55, 0, 1); I = I * g[..., None] * F([.98, .97, 1.0]); return np.clip(A.cover(I, t), 0, 255).astype(np.uint8)
+    g = 1 - .16 * np.clip(np.hypot((xx - v.X) / (W * .58), (yy - H / 2) / (H * .72)) - .55, 0, 1); I = I * g[..., None] * F([.98, .97, 1.0]); return np.clip(A.cover(A.cover(I, t), t, 26.), 0, 255).astype(np.uint8)
 D_ = D
 from PIL import Image, ImageDraw
 def tags(I, v, t):      # 이름표: 만나는 순간부터 머리 위에 따라다닌다
@@ -193,13 +207,13 @@ def tags(I, v, t):      # 이름표: 만나는 순간부터 머리 위에 따라
     q = D.OFF1.at(t) if t < 31.45 else D.OFF2.at(t); b = D.BOSS.at(t); f = D.FT(30); im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); L = [(b, '지휘대장', (178, 62, 12), 1., .55), (q, '선착대장', (40, 58, 92), 1 - E(t, 31.6, 32.1), -.55), (q, '단위지휘관(선착대장)', (40, 58, 92), E(t, 31.6, 32.1), -.9)]
     for p, s, c, a, ox in L:
         if a * o <= .01: continue
-        x, y = v(p[0], p[1]); k = E(t, 33, 35); x += ox * v.S * (1 - .55 * k) + (1.35 * v.S * k if s == '지휘대장' else 0); y -= 1.62 * v.S + 34 - (.75 * v.S * k if s == '지휘대장' else 0); l = f.getlength(s) / 2 + 18; k = int(240 * a * o); d.rounded_rectangle((x - l, y - 25, x + l, y + 21), 8, fill=(*c, k)); d.text((x, y - 2), s, font=f, fill=(255, 255, 255, int(255 * a * o)), anchor='mm')
+        x, y = v(p[0], p[1]); k = E(t, 33, 35); x += ox * v.S * (1 - .55 * k) + (1.35 * v.S * k if s == '지휘대장' else 0); y -= HM * v.S + 34 - (.75 * v.S * k if s == '지휘대장' else 0); l = f.getlength(s) / 2 + 18; k = int(240 * a * o); d.rounded_rectangle((x - l, y - 25, x + l, y + 21), 8, fill=(*c, k)); d.text((x, y - 2), s, font=f, fill=(255, 255, 255, int(255 * a * o)), anchor='mm')
     m = np.asarray(im, F); a = m[..., 3:] / 255; return I * (1 - a) + m[..., 2::-1] * a
 def HAZE():      # 바닥에 옅게 흐르는 연기 결
     if 'hz' not in S_: s = np.random.RandomState(8); n = sum(cv2.resize(F(s.rand(9 * k, 16 * k)), (960, 540), interpolation=cv2.INTER_CUBIC) / k ** .8 for k in (1, 2, 4, 9)); n = cv2.GaussianBlur(n, (0, 0), 5); lo, hi = np.percentile(n, 30), np.percentile(n, 97); S_['hz'] = F(np.clip((n - lo) / (hi - lo), 0, 1))
     return S_['hz']
-def SK(I, t, i, v, a0, al):      # 벽면을 따라 기운 창불
-    g = np.asarray(A.sprites()['fire'][int(t * 25 + i * 37) % 150], F)[::-1]; c = np.clip(g[..., :3], 0, None); a = np.clip(np.maximum(g[..., 3], c.max(2) * 1.3), 0, 1); c = np.clip(c / np.maximum(a, 1e-3)[..., None], 0, 1) ** (1 / 2.2) * a[..., None]; q = F(np.dstack([c, a]) * 255); hh, ww = q.shape[:2]; k = 1.7 / 1.2; u = a0 + 1.7; P = F([v(u - 2.7 * k, .15, 4.7 + 5. * .9), v(u + 3. * k, .15, 4.7 + 5. * .9), v(u - 2.7 * k, .15, 4.7 - .45 * .9)]); over(I, q, cv2.getAffineTransform(F([(0, 0), (ww, 0), (0, hh)]), P).astype(float), al=al)
+def SK(I, t, i, v, a0, al):      # 벽면을 따라 기운 창불과 그 연기
+    q = A.f4(int(t * 25 + i * 37)); A.quad(I, q, [v(*p) for p in A.winq(a0, 3.4, 4.7, (1.05, 1.15, 1.3, 1.25, 1.1)[i % 5])], al)
 def hole(I, v, t, al):
     A_ = np.linspace(0, 2 * math.pi, 48)[:-1]; q = lambda k: [(31 + 4.6 * k * math.cos(a) * (1 + .16 * math.sin(3 * a + 1) + .07 * math.sin(9 * a)), y, 9.8 - abs(y + 10) * .26) for a in A_ for y in [-9.3 + 3. * k * math.sin(a) * (1 + .2 * math.sin(5 * a))]]; poly(I, v, q(1.7), .60 * al, .9 * v.S); poly(I, v, q(.9), .92 * al, .10 * v.S)
     for i in range(5): x, y = v(28.4 + 1.3 * i, -9.2 + .8 * math.sin(i * 2.), 9.6); glow(I, x, y, (.8 + .2 * math.sin(t * 13 + i * 2.2)) * v.S, (.04, .30, .85), .42 * al)
@@ -213,7 +227,7 @@ def HE():      # 수관이 땅에 닿는 끝
     if 'HE' not in S_: q = S_['jet'][0]['q']; m = (q[..., 3] > 200) & (q[..., :3].min(2) > 150); Y, X = np.nonzero(m); k = Y > np.percentile(Y, 97); S_['HE'] = (float(X[k].mean()), float(Y[k].max()))
     return S_['HE']
 if __name__ == '__main__':
-    a = sys.argv[1:]; load(); plates(); A.sprites()
+    a = sys.argv[1:]; load(); plates(); A.sprites(); A.f4(0); import op_low; op_low.load()
     if a[0] == 'still':
         T = list(map(float, a[1:]))
         with ProcessPoolExecutor(4) as e: R_ = list(e.map(frame, T))
