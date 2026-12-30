@@ -7508,6 +7508,13 @@
    "src": "media/tongje-q3-d.jpg",
    "name": "통제단 상황판 앞 지휘관 · 파란 지휘관 헬멧 (원본 크기)"
   },
-  {"src": "media/profile-koica-a.webp", "name": "김태의 프로필 · 18장 코이카 연수 사진 (얼굴 · 명찰 흐림)"}
-]
+  {
+   "src": "media/profile-koica-a.webp",
+   "name": "김태의 프로필 · 18장 코이카 연수 사진 (얼굴 · 명찰 흐림)"
+  },
+  {
+   "src": "media/profile-bg-graphite-a.jpg",
+   "name": "김태의 프로필 · 기본 배경 (먹색 · 2026-12-30)"
+  }
+ ]
 }
