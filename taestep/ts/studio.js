@@ -597,7 +597,7 @@
     const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
     inp.onchange = async () => { const f = inp.files[0]; if (!f) return; try { const r = await TSExport.readFile(f); const d = r.deck, h = r.handoff;
         if (r.patch) { /* 장 바꿔 끼우기: 파일에 든 장만 같은 id 의 장과 바꾼다 (나머지 장은 그대로) */
-          const P = r.patch; if (P.title && P.title !== deck.title && !confirm(`이 파일은 「${P.title}」 교안의 장입니다.\n지금 교안(「${deck.title || ''}」)에 넣을까요?`)) return;
+          const P = r.patch; if (P.title && P.title !== deck.title && !await TSAsk.ok(`다른 교안의 장입니다. 그래도 넣을까요?\n이 파일은 「${P.title}」 교안의 장입니다.\n지금 교안은 「${deck.title || ''}」입니다.`, { ok: '지금 교안에 넣기' })) return;
           const hit = [], miss = []; await TSStore.keepPut(deck, '장 바꿔 끼우기 전 모습');
           d.slides.forEach(ns => { const after = ns._after; delete ns._after; const k = deck.slides.findIndex(x => x.id === ns.id);
             if (k >= 0) { deck.slides[k] = ns; hit.push(k + 1); return; }
@@ -617,8 +617,8 @@
             deck.slides.forEach((s, k) => (s.els || []).forEach(e => { if (e.id === 'fp' && /^\s*\d+\s*\/\s*\d+\s*$/.test(String(e.html || '').replace(/<[^>]*>/g, ''))) e.html = `${k + 1} / ${N}`; if (e.id === 'fb' && +P.renumber > 0) e.w = Math.round(+P.renumber * (k + 1) / N); })); }
           TSEdit.select([]); changed(true); snapshot(); panel();
           toast(`${hit.length ? hit.join(' · ') + '장을 바꿨습니다' : ''}${nrep ? `${hit.length ? ' · ' : ''}${nbg ? `배경 ${nbg}장` : ''}${nrep > nbg + ntx ? `${nbg ? ' · ' : ''}그림 ${nrep - nbg - ntx}곳` : ''}${ntx ? `${nrep > ntx ? ' · ' : ''}글 ${ntx}곳` : ''}을 바꿨습니다` : ''}${miss.length ? ` (못 찾은 장 ${miss.length}개)` : ''}. 확인한 뒤 [저장] 을 눌러 주세요. 직전 모습은 보관함에 30일 남고 [되돌리기] 로도 돌아갑니다`, false, 10000); return; }
-        if (h && h.id && h.id !== id && !confirm(`이 파일은 다른 교안(「${h.id}」)을 맡겼던 수정본입니다.\n그래도 지금 교안의 내용을 이 파일로 바꿀까요?`)) return;
-        if (h && h.base && deck._base && h.base !== deck._base && !confirm('Claude 에게 맡긴 뒤에 이 교안이 저장소에서 바뀌었습니다.\n수정본으로 바꾸면 그 사이에 고친 내용은 들어 있지 않습니다. 계속할까요?\n(지금 모습은 보관함에 30일 남습니다.)')) return;
+        if (h && h.id && h.id !== id && !await TSAsk.ok(`다른 교안의 수정본입니다. 그래도 바꿀까요?\n이 파일은 「${h.id}」 교안을 맡겼던 수정본입니다.\n바꾸면 지금 교안의 내용이 파일 내용으로 바뀝니다. 지금 모습은 보관함에 30일 남습니다.`, { ok: '이 교안에 넣기' })) return;
+        if (h && h.base && deck._base && h.base !== deck._base && !await TSAsk.ok('맡긴 뒤에 고친 내용이 있습니다. 수정본으로 바꿀까요?\n그 사이에 저장소에서 고친 내용은 수정본에 들어 있지 않습니다.\n지금 모습은 보관함에 30일 남습니다.', { ok: '수정본으로 바꾸기' })) return;
         const n = TSStore.diff(deck, d); await TSStore.keepPut(deck, h ? 'Claude 수정본을 가져오기 전 모습' : '파일에서 가져오기 전 모습'); const base = deck._base; d.id = id; if (deck.folder && !d.folder) d.folder = deck.folder; deck = d; if (base !== undefined) deck._base = base; cur = Math.min(cur, deck.slides.length - 1); $('deckTitle').value = deck.title || ''; TSEdit.select([]); changed(true); snapshot(); panel();
         toast(`${h ? 'Claude 수정본을' : '파일을'} 가져왔습니다 — ${n}장이 달라졌습니다. 확인한 뒤 [저장] 을 눌러 주세요. 직전 모습은 보관함에 30일 남고 [되돌리기] 로도 돌아갑니다`, false, 10000); } catch (err) { toast(err && err.message ? err.message : 'TAESTEP 교안 파일이 아닙니다', true); } };
     inp.click();
@@ -653,7 +653,7 @@
     const kept = await TSStore.keepList(id); const kb = sh.querySelector('#hKept'); if (!kb) return;
     kb.innerHTML = kept.length ? kept.map((k, i) => `<div class="hrow" data-i="${i}"><div><b>${whenFull(k.at)}</b><small>${k.slides}장 · ${E(k.why || '')}</small></div><button class="tb" data-a="pv">미리 보기</button><button class="tb" data-a="use">되살리기</button><button class="tb danger" data-a="del">지우기</button></div>`).join('') : '<p class="muted small">보관된 작업본이 없습니다.</p>';
     kb.onclick = async e => { const b = e.target.closest('button'); if (!b) return; const k = kept[+b.closest('.hrow').dataset.i]; const label = whenFull(k.at) + ' 작업본';
-      if (b.dataset.a === 'pv') preview(k.deck, label, () => useDeck(k.deck, label)); else if (b.dataset.a === 'use') useDeck(k.deck, label); else if (confirm('이 보관본을 지울까요? 지우면 되살릴 수 없습니다.')) { await TSStore.keepDel(k.key); historyModal(); } };
+      if (b.dataset.a === 'pv') preview(k.deck, label, () => useDeck(k.deck, label)); else if (b.dataset.a === 'use') useDeck(k.deck, label); else if (await TSAsk.ok(`이 보관본을 지울까요?\n${label}입니다. 지우면 되살릴 수 없습니다.`, { ok: '지우기', danger: true })) { await TSStore.keepDel(k.key); historyModal(); } };
     const vb = sh.querySelector('#hVer');
     try { const vs = await TSStore.history(id); if (!sh.isConnected) return;
       vb.innerHTML = vs.length ? vs.map((v, i) => `<div class="hrow" data-i="${i}"><div><b>${whenFull(v.at)}</b><small>${i === 0 ? '가장 최근 저장 · ' : ''}${E(/^TAESTEP 교안 저장:/.test(v.msg) ? '앱에서 저장' : v.msg)}</small></div><button class="tb" data-a="pv">미리 보기</button><button class="tb" data-a="use">이 판으로 되돌리기</button></div>`).join('') : '<p class="muted small">아직 저장한 적이 없습니다.</p>';
@@ -699,8 +699,8 @@
       <p class="muted small">내보내기(PPTX · PDF · 단독 HTML · 교안 파일)는 위쪽 [내보내기] 단추에 있습니다.</p>
       <div class="row end"><button class="btn pri" id="mOk">확인</button></div>`);
     const set = (k, v) => { if ((deck[k] || '') !== v) { if (v === '' || v === 0) delete deck[k]; else deck[k] = v; changed(true); } };
-    sh.querySelector('#sTheme').onchange = e => { const now = TS.isLight({ theme: e.target.value });
-      if (hasDpv() && confirm(`옮겨 온 장은 색이 박혀 있어 테마만 바꾸면 그대로입니다.\n옮겨 온 장도 모두 ${now ? '밝은' : '어두운'} 바탕으로 맞출까요?\n(바탕 · 글자 · 선의 밝기를 뒤집습니다. 강조색과 사진은 그대로 둡니다. 사진 위에 놓인 글자는 바꾼 뒤 확인해 주세요. Ctrl+Z 로 되돌릴 수 있습니다.)`)) flipTone(now ? 'light' : 'dark');
+    sh.querySelector('#sTheme').onchange = async e => { const now = TS.isLight({ theme: e.target.value });
+      if (hasDpv() && await TSAsk.ok(`옮겨 온 장도 모두 ${now ? '밝은' : '어두운'} 바탕으로 맞출까요?\n옮겨 온 장은 색이 박혀 있어 테마만 바꾸면 그대로입니다.\n맞추면 바탕 · 글자 · 선의 밝기를 뒤집고, 강조색과 사진은 그대로 둡니다. 사진 위에 놓인 글자는 바꾼 뒤 확인해 주세요. Ctrl+Z 로 되돌릴 수 있습니다.`, { ok: '함께 맞추기', no: '테마만 바꾸기' })) flipTone(now ? 'light' : 'dark');
       set('theme', e.target.value); changed(true); snapshot(); panel(); }; sh.querySelector('#sTr').onchange = e => set('transition', e.target.value); sh.querySelector('#sTrEase').onchange = e => set('transitionEase', e.target.value);
     sh.querySelector('#mOk').onclick = () => {
       const a = sh.querySelector('#sAccent').value.trim(); set('accent', /^#[0-9a-f]{3,8}$/i.test(a) ? a : '');
@@ -768,7 +768,7 @@
       else if (k === 'go') go(url); };
   }
   /* 모드 스위치: 편집 화면은 관리자만 쓰므로, 게스트로 바꾸면 (저장 여부를 물은 뒤) 목록으로 나간다 */
-  if (typeof TSAccess !== 'undefined') TSAccess.modeSwitch($('modeSw'), { say: t => toast(t, false, 2500), toGuest: async () => { if (!confirm('게스트(보기 전용)로 바꾸면 편집 화면을 닫고 목록으로 돌아갑니다.\n바꿀까요?')) return; lockOnGo = true; await leave('./#slides'); if (!leaving) { const m = $('modal'); const off = () => { if (m.hidden && !leaving) lockOnGo = false; else if (!leaving) setTimeout(off, 400); }; setTimeout(off, 400); } } });
+  if (typeof TSAccess !== 'undefined') TSAccess.modeSwitch($('modeSw'), { say: t => toast(t, false, 2500), toGuest: async () => { if (!await TSAsk.ok('게스트(보기 전용)로 바꿀까요?\n편집 화면을 닫고 목록으로 돌아갑니다.', { ok: '게스트로 바꾸기' })) return; lockOnGo = true; await leave('./#slides'); if (!leaving) { const m = $('modal'); const off = () => { if (m.hidden && !leaving) lockOnGo = false; else if (!leaving) setTimeout(off, 400); }; setTimeout(off, 400); } } });
   document.querySelectorAll('a.brand, #btHome').forEach(a => a.addEventListener('click', e => { e.preventDefault(); leave('./#slides'); }));
   addEventListener('beforeunload', e => { if (dirty && !leaving) { putDraft(); e.preventDefault(); e.returnValue = ''; } }); // 창 닫기 · 새로고침 · 뒤로가기 · 주소 입력
   document.addEventListener('visibilitychange', () => { if (document.hidden && dirty) putDraft(); });
