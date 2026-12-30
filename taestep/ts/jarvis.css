@@ -164,3 +164,5 @@
 .eb.me i { border-color: var(--or); }
 
 .gate.jv.lens .jv-rt:not(.lk):not(.bx) svg { opacity: 0; } /* 렌즈의 테두리가 조준 고리를 대신한다 */
+/* 안개 · 기운(jarvis-mist.js) — 인물(50) 위, 열화상(52) · 앞쪽 물건(62~) 아래 */
+.jv-st .jv-ms { z-index: 51; }
