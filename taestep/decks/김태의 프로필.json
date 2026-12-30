@@ -16559,10 +16559,10 @@
    "bare": true,
    "tr": "fade",
    "time": "20초",
-   "notes": "[시간] 20초\n현장에서 시작해 정책과 교육을 거쳐 드론까지 왔습니다. 계양에서 반복한 훈련이 맨홀 사고 현장에서 그대로 작동했던 것처럼, 현장에서 배운 것을 다음 현장에 돌려주겠습니다. 감사합니다.\n[화면] 아래 네 칸(현장 → 정책 → 교육 → 드론)을 첫 문장에서 손으로 짚음. 계양 맨홀 사고는 8장과 같은 사례.\n[사진] 정복 사진 — 심폐소생술 · 드론 교안 소개 장과 같은 사진(assets/cpr-intro-uniform2.jpg).",
+   "notes": "[시간] 20초\n현장에서 시작해 정책과 교육을 거쳐 드론까지 왔습니다. 계양에서 반복한 훈련이 맨홀 사고 현장에서 그대로 작동했던 것처럼, 현장에서 배운 것을 다음 현장에 돌려주겠습니다. 감사합니다.\n[화면] 아래 네 칸(현장 → 정책 → 교육 → 드론)을 첫 문장에서 손으로 짚음. 계양 맨홀 사고는 8장과 같은 사례.\n[사진] 정복 사진 — 심폐소생술 · 드론 교안 소개 장과 같은 사진(assets/cpr-intro-uniform2.jpg).\n[그림] 2026-12-30: 증명사진의 파란 배경을 먹색으로 바꾼 판 `assets/profile-close-photo-g.webp`(원본 `cpr-intro-uniform2.jpg` 에서 인물만 오려 냄 — 원본 · 다른 교안이 쓰는 `-k` 판은 그대로).",
    "bg": {
     "off": true,
-    "fill": "linear-gradient(90deg, #0d0d0f 0%, #141517 55%, #18191b 62%, #18191b 100%)",
+    "fill": "linear-gradient(90deg, #0d0d0f 0%, #131416 40%, #161719 57.8%, #161719 100%)",
     "fx": [
      {
       "t": "aura",
@@ -16602,7 +16602,7 @@
      "y": 0,
      "w": 730,
      "h": 1080,
-     "src": "../assets/cpr-intro-uniform2-k.webp",
+     "src": "../assets/profile-close-photo-g.webp",
      "fit": "cover",
      "px": 50,
      "py": 20,
@@ -16622,7 +16622,7 @@
      "h": 1080,
      "bw": 810,
      "bh": 1080,
-     "html": "<svg width=\"810\" height=\"1080\" viewBox=\"0 0 810 1080\"><defs><linearGradient id=\"clL\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\"0\"><stop offset=\"0\" stop-color=\"#1B1C1F\"/><stop offset=\".2\" stop-color=\"#1B1C1F\"/><stop offset=\".5\" stop-color=\"#1B1C1F\" stop-opacity=\".75\"/><stop offset=\"1\" stop-color=\"#1B1C1F\" stop-opacity=\"0\"/></linearGradient><linearGradient id=\"clB\" x1=\"0\" x2=\"0\" y1=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#1B1C1F\" stop-opacity=\"0\"/><stop offset=\".55\" stop-color=\"#1B1C1F\" stop-opacity=\".85\"/><stop offset=\"1\" stop-color=\"#1B1C1F\"/></linearGradient></defs><rect x=\"0\" y=\"0\" width=\"420\" height=\"1080\" fill=\"url(#clL)\"/><rect x=\"0\" y=\"700\" width=\"810\" height=\"380\" fill=\"url(#clB)\"/></svg>",
+     "html": "<svg width=\"810\" height=\"1080\" viewBox=\"0 0 810 1080\"><defs><linearGradient id=\"clL\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\"0\"><stop offset=\"0\" stop-color=\"#161719\"/><stop offset=\".2\" stop-color=\"#161719\"/><stop offset=\".5\" stop-color=\"#161719\" stop-opacity=\".75\"/><stop offset=\"1\" stop-color=\"#161719\" stop-opacity=\"0\"/></linearGradient><linearGradient id=\"clB\" x1=\"0\" x2=\"0\" y1=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#161719\" stop-opacity=\"0\"/><stop offset=\".55\" stop-color=\"#161719\" stop-opacity=\".85\"/><stop offset=\"1\" stop-color=\"#161719\"/></linearGradient></defs><rect x=\"0\" y=\"0\" width=\"420\" height=\"1080\" fill=\"url(#clL)\"/><rect x=\"0\" y=\"700\" width=\"810\" height=\"380\" fill=\"url(#clB)\"/></svg>",
      "anim": "fade",
      "dur": 1.4,
      "delay": 0.2
