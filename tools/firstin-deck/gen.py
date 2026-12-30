@@ -279,6 +279,7 @@ def panel(i):
             tx = sb.replace('<br>', ' ')
             if tx.endswith('(대원안전 – 인명구조 – 재산보호 – 사고안정화 – 환경보호)') and i['shot'] == 'priority': tx = '전술 우선순위에 따른 대응<br>(대원안전 – 인명구조 –<br>재산보호 – 사고안정화 –<br>환경보호)'      # 잡아 둔 네 줄에 맞춰 끊는다(강조 칸 아래가 한 줄 비던 것)
             n = lines_(tx, sf, tw - 20)
+            if tx == '화재현장주요요소 활용 상황평가': n, tx = 1, '<span style="white-space:nowrap">%s</span>' % tx      # 한 줄에 꼭 맞는다 — 두 줄로 어림해 아래가 비었다
             subs.append((y, n * lh_ + 4, tx)); y += n * lh_ + 15
         if y + 10 + 52 + nk * 74 < 1046: break
     for k, (si, lab, ws) in enumerate(i['keys']):                 # 지금 말하는 세부지표를 밝힌다
@@ -2183,7 +2184,7 @@ for _q in SL:      # 1 · 2부는 화면에도 근거를 적는다
 
 # ───────────────────────── 저장 ─────────────────────────
 now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
-deck = {'app': 'taestep', 'v': 1, 'id': NAME, 'title': '실기평가표 해설', 'subtitle': '선착대장 자격인증 — 출동부터 지휘권 이양까지 13개 지표',
+deck = {'app': 'taestep', 'v': 1, 'id': NAME, 'title': '실기평가표 해설 (선착대장)', 'subtitle': '선착대장 자격인증 — 출동부터 지휘권 이양까지 13개 지표',
         'audience': '선착대장(소방위)', 'minutes': 120, 'theme': 'paper', 'transition': 'fade', 'fxLite': True, 'stagger': 0, 'accent': OR,
         'org': '인천소방학교 지휘역량강화센터', 'footer': '실기평가표 해설', 'folder': 'I.C.T.C 교육안', 'created': '2026-12-24T00:00:00.000Z', 'modified': now,
         'slides': SL}
