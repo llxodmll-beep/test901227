@@ -39,7 +39,7 @@ NEW = [("iso/mci-goal-02.webp", "지휘소 · 상황판"), ("iso/mci-goal-01.web
 NEW2 = [("firstin-s-dia-pump.png", "펌프차 · 작은 판"), ("firstin-s-cmdr-hd3-d.webp", "지휘관 · 뒷모습"), ("iso/fig-cmdr-point-l.webp", "지휘관 · 왼팔 가리키기"), ("firstin-g-arrend-c.jpg", "도착 마지막 장면"),      # 정기 3회차(2026-12-26)
         ("firstin-g-cutz2-n-h-c17h.jpg", "건물 속 · 4층 구조대상자"), ("iso/mci-place-soft.webp", "버스 사고 · 부드러운 끝"), ("firstin-v-follow-arr-e.jpg", "차량 도착 · 따라가기"), ("firstin-v-orbit-h.jpg", "방면 돌아보기 · A방면")]
 NEW3 = [("firstin-s-cmdr-act3-d.webp", "지휘관 · 가리키며 지시"), ("firstin-s-cmdr-listen4.webp", "지휘관 · 무전 듣기"), ("iso/s-retalk3-hf.webp", "구조대원 · 무전 뒤 출발"), ("firstin-s-rit-ladder.webp", "사다리 옮겨 세우기"),      # 정기 4회차(2026-12-27)
-        ("iso/s-aid-w.webp", "부축해 걷기"), ("iso/s-carry-w.webp", "들것 나르기"), ("firstin-s-radiocrew.webp", "방수조 · 호스 끌고 대기"), ("firstin-s-hover.webp", "드론 · 떠 있기")]
+        ("iso/s-aid-n.webp", "부축해 걷기"), ("iso/s-carry-w.webp", "들것 나르기"), ("firstin-s-radiocrew.webp", "방수조 · 호스 끌고 대기"), ("firstin-s-hover.webp", "드론 · 떠 있기")]
 NEW5 = [("firstin-s-st-cyber-a.webp", "사이버교육 · 온라인 강의"), ("firstin-s-st-class-a.webp", "집합교육"), ("firstin-s-st-exam-a.webp", "실기평가 · 응시자"), ("firstin-s-how-room-a.webp", "평가자 · 평가관실"),      # 해설집 7 · 9쪽(2026-12-27)
         ("firstin-s-evcard-a.webp", "전기차 화재"), ("firstin-s-how-radio-a.webp", "무전기 · 옛 판"), ("firstin-s-how-villa.webp", "빌라"), ("firstin-s-how-gosi.webp", "고시원")]
 NEW6 = [("firstin-s-lens-cover2.webp", "질식소화덮개"), ("firstin-s-lens-pool2.webp", "이동식 소화수조"), ("firstin-s-ch-ev4.webp", "전기차 방수"), ("firstin-s-ch-a3.webp", "번지는 불 · 의료소"),      # 해설집 40 · 47쪽(2026-12-27)
