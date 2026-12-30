@@ -79,7 +79,7 @@ slide('goals', gl,
 # 6쪽 「오늘의 진행 순서」: 선착대장 6쪽과 같은 짜임(2026-12-30 사용자 요청). 아래 시간 띠는 두 교안이 함께 쓰는 firstin-deck/timebar.py
 sys.path.insert(0, os.path.join(H_, '..', 'firstin-deck')); import timebar
 AGP = [('command-s-goal-room-b.webp', 40, 50, 1.0, '1부', '평가 방법', '어떻게<br>평가받는가', 8), ('command-ag-judges-a.webp', 50, 50, 1.0, '2부', '세부지표', '5항목 · 14지표<br>★ 5', 7), ('command-ag-attack-a.webp', 50, 50, 1.0, '3부', '국면 1 · 2 · 3', '인수 · 공격전략<br>전환과 탈출', 40),
-       ('command-ag-rest-a.webp', 50, 50, 1.0, '', '쉬는 시간', '물 한 잔,<br>질문 받기', 10), ('command-ag-defense-a.webp', 50, 50, 1.0, '3부', '국면 4 · 5 · 6', '방어전략 · 소통<br>초진과 완진', 41), ('command-ag-meeting-a.webp', 50, 50, 1.0, '', '확인 · 정리', '확인 문제 셋<br>가져갈 셋', 9)]
+       ('command-ag-rest-b.webp', 50, 50, 1.0, '', '쉬는 시간', '물 한 잔,<br>질문 받기', 10), ('command-ag-defense-b.webp', 50, 50, 1.0, '3부', '국면 4 · 5 · 6', '방어전략 · 소통<br>초진과 완진', 41), ('command-ag-meeting-b.webp', 50, 50, 1.0, '', '확인 · 정리', '확인 문제 셋<br>가져갈 셋', 9)]
 ag = [e for e in copy.deepcopy(FD['agenda']['els']) if e['y'] < 730 and not (e['type'] == 'text' and e['w'] == 10)]; ag[0] = I(0, 0, 1920, 1080, 'command-who-b.webp', kb='zoom-in', kbSpeed=.5, kbAmt=.4)
 for k, (f_, px_, py_, z_, p_, a_, b__, m_) in enumerate(AGP):
     x_ = 96 + 290 * k; g_ = [e for e in ag if x_ <= e['x'] < x_ + 278 and e['y'] >= 236]; tx = [e for e in g_ if e['type'] == 'text']; assert len(tx) == 3, len(tx)
