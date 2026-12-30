@@ -3,7 +3,7 @@
 import bpy, sys, os, math, random
 from mathutils import Vector
 O = sys.argv[1]; WD = int(sys.argv[2]) if len(sys.argv) > 2 else 1200; SP = int(sys.argv[3]) if len(sys.argv) > 3 else 64; os.makedirs(O, exist_ok=True)
-CAM, AIM, LENS = (-1.9, -9.0, .75), (.12, 0, 1.42), 72.0      # winfire_comp.py 와 같은 값
+CAM, AIM, LENS = ((-1.9, -9.0, .75), (.10, 0, 1.50), 63.0) if os.environ.get('HEAVY') else ((-1.9, -9.0, .75), (.12, 0, 1.42), 72.0)      # winfire_comp.py 와 같은 값
 bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; random.seed(3)
 def mat(n, c, r=.7, e=0, m=0):
     q = bpy.data.materials.new(n); q.use_nodes = True; b = q.node_tree.nodes['Principled BSDF']; k = [(int(c[i:i + 2], 16) / 255) ** 2.2 for i in (0, 2, 4)] + [1]; b.inputs['Base Color'].default_value = k; b.inputs['Roughness'].default_value = r; b.inputs['Metallic'].default_value = m; b.inputs['Emission Color'].default_value = k; b.inputs['Emission Strength'].default_value = e; return q
@@ -33,7 +33,7 @@ GL = mat('gl', '2B3038', .15, 0, .3)
 for p in (((-1.135, .085), (-.93, .085), (-1.0, .22), (-1.135, .47)), ((-.33, .085), (-.52, .085), (-.33, .36)), ((1.135, 1.595), (1.135, 1.18), (1.04, 1.40), (.86, 1.595)), ((1.135, .085), (1.135, .30), (.98, .085)), ((-1.135, 1.595), (-1.135, 1.36), (-.98, 1.595))): shard(p)
 box(-2.0, 2.0, 1.42, 1.5, -.4, 2, IN); box(-2.0, 2.0, W, 1.5, 1.9, 2, IN); box(-2.0, 2.0, W, 1.5, -.42, -.35, CH); box(-2.05, -1.97, W, 1.5, -.4, 2, IN); box(1.97, 2.05, W, 1.5, -.4, 2, IN)
 c = bpy.data.objects.new('c', bpy.data.cameras.new('c')); S.collection.objects.link(c); c.location = CAM; c.rotation_euler = (Vector(AIM) - Vector(CAM)).to_track_quat('-Z', 'Y').to_euler(); c.data.lens = LENS; c.data.sensor_width = 36; S.camera = c
-S.render.engine = 'CYCLES'; S.cycles.samples = SP; S.cycles.use_denoising = True; S.render.resolution_x, S.render.resolution_y = WD, round(WD * .782); S.view_settings.view_transform = 'Standard'; S.render.image_settings.file_format = 'PNG'
+S.render.engine = 'CYCLES'; S.cycles.samples = SP; S.cycles.use_denoising = True; S.render.resolution_x, S.render.resolution_y = WD, round(WD * (262 / 388 if os.environ.get('HEAVY') else .782) / 2) * 2; S.view_settings.view_transform = 'Standard'; S.render.image_settings.file_format = 'PNG'
 S.world = bpy.data.worlds.new('w'); S.world.use_nodes = True; bg = S.world.node_tree.nodes['Background']; bg.inputs[0].default_value = (.50, .44, .66, 1)
 def light(n, k, loc, aim, e, col, sz): d = bpy.data.lights.new(n, k); d.energy = e; d.color = col; o = bpy.data.objects.new(n, d); S.collection.objects.link(o); o.location = loc; o.rotation_euler = (Vector(aim) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); setattr(d, 'angle' if k == 'SUN' else 'shadow_soft_size' if k == 'POINT' else 'size', sz); return o
 A = [light('sun', 'SUN', (-6, -7, 8), (0, 0, 1), 1.5, (1, .74, .70), .25)]
