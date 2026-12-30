@@ -2669,10 +2669,11 @@ for _s in deck['slides']:
             if 's-dx-ctl-la' in _e['src']: _e.update(px=50, py=12)
             if 'v-dx-size-' in _e['src']: _e.update(px=50, py=0)      # 26쪽: 옥상 구조대상자의 머리가 잘리지 않게(2026-12-29)
             if 's-dx-resc-ia' in _e['src']: _e.update(px=0, py=50)
-for _s in deck['slides']:      # 21쪽 「중요정보 전파」 칸: 짙은 연기가 창 위쪽에서 뿜어 오르는 판(2026-12-30 사용자 요청, town/winfire*.py HEAVY=1)
-    if _s['id'] == 'sc-enroute':
-        for _e in _s['els']:
-            if 'v-dx-fire-b' in (_e.get('src') or ''): _e.update(src='media/firstin-v-dx-smoke-a.jpg', vsrc='media/firstin-v-dx-smoke-a.mp4', py=50)
+for _s in deck['slides']:      # 불 난 창: 짙은 연기가 창 위쪽에서 뿜어 오르는 판(2026-12-30 사용자 요청, town/winfire*.py HEAVY=1). 이름표가 붙는 칸 · 세로로 긴 칸(22 · 35 · 37 · 49쪽, 「나머지 불도 맞추기」)은 물러난 구도(FAR=1)
+    for _e in _s['els']:
+        if 'v-dx-fire-b' in (_e.get('src') or ''):
+            _v = 'smoke-a' if _s['id'] == 'sc-enroute' else 'smoke-far-a'; _e.update(src='media/firstin-v-dx-%s.jpg' % _v, vsrc='media/firstin-v-dx-%s.mp4' % _v, px=50 if _v == 'smoke-a' else 46, py=50 if _v == 'smoke-a' else 100)
+        if 's-dx-fire-ta' in (_e.get('src') or ''): _e.update(src='media/firstin-s-dx-smoke-ta.webp')      # 큰 칸이 작은 칸으로 줄어들 때도 같은 불(37 · 49쪽)
 # 번호 동그라미: 글자를 도형 한가운데에(2026-12-28 사용자 요청). 도형 안 글은 안쪽 여백 때문에 오른쪽으로 밀렸다 → 글을 따로 떼어 글꼴에서 잰 글자의 실제 한가운데를 동그라미 한가운데에 맞춘다
 def center_marks(S_):
     from PIL import ImageFont
