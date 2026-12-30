@@ -178,7 +178,7 @@ slide('how', [I(0, 0, 1920, 1080, 'command-how-a.webp', vsrc='media/command-v-ho
 import passcard
 ps_ = copy.deepcopy(FD['pass']['els']); hd_ = [e for e in ps_ if e['y'] < 200 and e['type'] != 'image']; sh_ = next(e for e in ps_ if 'shade-left' in str(e.get('src')))
 bc = lambda x, y, d: [dict(t='beacon', x=x, y=y, r=14, c='red', a=.7, s=1, d=d), dict(t='beacon', x=x, y=y, r=4.2, c='red', a=1, s=1, d=d), dict(t='beacon', x=x, y=y, r=1.5, c='white', a=1, s=1, d=d)]
-slide('pass', [I(0, 0, 1920, 1080, 'command-rest-c.webp', alt='불을 끈 공장 앞. 창과 처마에 그을음이 남았고, 펌프차 옆에서 대원 네 명이 헬멧과 공기호흡기를 내려놓고 물을 마시며 쉰다. 방화복에 그을음이 옅게 묻었다. 구조대원 두 명은 수관을 감고, 지휘대장이 지휘차 옆에서 살핀다.',
+slide('pass', [I(0, 0, 1920, 1080, 'command-rest-d.webp', alt='불을 끈 공장 앞. 창과 처마에 그을음이 남았고, 펌프차 옆에서 대원 네 명이 헬멧과 공기호흡기를 내려놓고 물을 마시며 쉰다. 얼굴과 방화복 군데군데 그을음이 묻었다. 구조대원 두 명은 수관을 감고, 지휘대장이 지휘차 옆에서 살핀다.',
     fx=[dict(t='smoke', x=x, y=y, r=r, a=.26, s=.5, d=d) for x, y, r, d in ((81.8, 17.5, 2.6, 0), (87.6, 17, 2.8, 1.4), (94.3, 16, 2.6, .7))] + bc(65.8, 37.3, 0) + bc(68.2, 40.2, .62) + bc(56.8, 80.3, .31) + bc(58.8, 82, .93)), sh_] + hd_
   + passcard.build(5, '총점을 챙기면서 <span style="color:#FFA45C">별표 다섯</span>을 하나도 놓치지 않는다') + [dict(next(e for e in ps_ if '출처' in str(e.get('html'))), html='출처: ' + MAN)],
   N('1분 30초', 5, '''"합격 조건은 두 가지입니다." (클릭) 첫째, 총점 70점 이상이다.
