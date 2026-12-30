@@ -6,7 +6,17 @@ from op_film import D, F, W, H, FPS, G, SP, E, over, glow, on, Cam, depth, quad,
 sys.path.insert(0, SP); C0, L0, K0 = np.array((13.6, 15.3, 1.0)), np.array((29., -3.1, 4.)), .72
 TC = 26.; S_ = {}; yy, xx = np.mgrid[0:H, 0:W].astype(F); HP = 1.86      # 서 있는 사람 키(m, 헬멧 · 신발 포함)
 def view(t):
-    k = E(t, TC - .5, 31.); g = E(t, 32., 39.); C = C0 + np.array((.42, -.55, .02)) * k + np.array((.10, -.12, 0)) * g + np.array((.03 * math.sin(t * .9), .02 * math.sin(t * .7 + 1), .012 * math.sin(t * 1.3))); L = L0 + np.array((0, 0, -.75)) * k + np.array((0, 0, .1)) * g; return C, L, K0 * 1.03
+    k = E(t, TC - .5, 31.); g = E(t, 32., 39.); C = C0 + np.array((.42, -.55, .02)) * k + np.array((.10, -.12, 0)) * g + np.array((.03 * math.sin(t * .9), .02 * math.sin(t * .7 + 1), .012 * math.sin(t * 1.3))); L = L0 + np.array((0, 0, -.75)) * k + np.array((0, 0, .1)) * g
+    th = .185 * E(t, 33., 36.); d = L - C; L = C + np.array((d[0] * math.cos(th) - d[1] * math.sin(th), d[1] * math.cos(th) + d[0] * math.sin(th), d[2])); return C, L, K0 * 1.03      # 지시할 때: 모여 선 대원 쪽으로 천천히 돌린다
+LP, PER = 413 / 24 + 20, 584 / 24 - 20      # 되풀이 시작 · 한 바퀴: 이 뒤의 자세는 모두 이 박자로 돌아 이음매가 없다
+def cyc(c, seq, t, t0=LP, f=.11):      # seq = [(칸, 초), …] 합이 한 바퀴
+    x = (t - t0) % PER; a = 0
+    for i, (k, d) in enumerate(seq):
+        if x < a + d: b = seq[i - 1][0]; u = (x - a) / f; return [(c[k], 1.)] if u >= 1 or b == k else [(c[b], 1 - u), (c[k], u)]
+        a += d
+    return [(c[seq[-1][0]], 1.)]
+# 지시를 듣는 진압대원 여섯: (자리 u, v, 도착 시각, 그림, 줄, 박자 어긋남)
+MEN = [(21.28, 8.29, 34.3, 'lfa', 0, 0.0), (21.8, 8.93, 34.8, 'lfb', 1, 1.8), (22.33, 9.57, 35.3, 'lfc', 0, 3.2), (22.54, 7.81, 34.55, 'lfb', 0, 1.1), (23.13, 8.52, 35.05, 'lfc', 1, 2.6), (23.65, 9.15, 35.6, 'lfa', 1, 0.4)]
 def billow(t, cut=.42):      # 연기 기둥에서 좁은 밑동을 지운 것: 넓게 뭉게뭉게 오르는 몸통만
     q = A.plume(t); hh = q.shape[0]; y = np.arange(hh) / hh; w = np.clip((1 - y) / cut, 0, 1); w = w * w * (3 - 2 * w) * np.clip(y / .30, 0, 1); return F(q * w[:, None, None])
 def smoke(I, t, x, y, h, wd, al, dim, m=None):
@@ -37,11 +47,18 @@ def load():
     for n in ('lrep', 'llis', 'lcmd', 'ltrn', 'lwlb', 'ljet'):
         S_[n] = B.fig(n); w = cv2.imread(G + n + '/out.png').shape[1]; hs = np.median([c['h'] for c in S_[n]])
         for c in S_[n]: c['pm'] = hs / HP if n != 'ljet' else .1435 * w; c['q'] = orange(c['q']) if n != 'ljet' else c['q']
+    for n in ('lfa', 'lfb', 'lfc', 'lfj', 'lord'):
+        S_[n] = B.fig(n); r = [S_[n][:4], S_[n][4:]] if n in ('lfa', 'lfb', 'lfc') else [S_[n]]
+        for g in r:
+            hs = np.median([c['h'] for c in g])
+            for c in g: c['pm'] = hs / HP * (1.03 if n == 'lfj' else 1)
+            n != 'lfj' and reg(g)
+    for c in S_['lord']: c['q'] = orange(c['q'])
     S_['rtrn'] = B.fig('ltrn', True); hs = np.median([c['h'] for c in S_['rtrn']])
     for c in S_['rtrn']: c['pm'] = hs / HP; c['q'] = orange(c['q'])
-    [reg(S_[n]) for n in ('lrep', 'llis', 'lcmd', 'ljet')]; q = S_['lrep'][0]['q']; h = q.shape[0]; q = q[int(h * .55):int(h * .75)]; ref = q[q[..., 3] > 250][:, :3].mean(0); [tone(S_[n], ref) for n in ('llis', 'lcmd', 'ltrn', 'lwlb', 'rtrn')]
+    [reg(S_[n]) for n in ('lrep', 'llis', 'lcmd', 'ljet')]; q = S_['lrep'][0]['q']; h = q.shape[0]; q = q[int(h * .55):int(h * .75)]; ref = q[q[..., 3] > 250][:, :3].mean(0); [tone(S_[n], ref) for n in ('llis', 'lcmd', 'ltrn', 'lwlb', 'rtrn', 'lord')]; [tone(g, ref) for n in ('lfa', 'lfb', 'lfc') for g in (S_[n][:4], S_[n][4:])]; tone(S_['lfj'], ref)
     q = S_['ljet'][0]['q'].copy(); al = q[..., 3] > 128; Y, X = np.nonzero(al); R_ = X > X.max() - 4; S_['nz'] = (float(X[R_].mean()) - 3, float(Y[X > X.max() - 14].min()) + 5); hose = al & (q[..., :3].min(2) > 135); Y, X = np.nonzero(hose); k = X < X.min() + 6; S_['he'] = (float(X[k].mean()), float(Y[k].mean()))
-    for n, lx in (('lrep', 1.), ('llis', .55), ('lcmd', .55), ('ltrn', .55), ('rtrn', 1.), ('lwlb', .9), ('ljet', .7)):
+    for n, lx in (('lrep', 1.), ('llis', .55), ('lcmd', .55), ('ltrn', .55), ('rtrn', 1.), ('lwlb', .9), ('ljet', .7), ('lord', .55), ('lfa', -.3), ('lfb', -.3), ('lfc', -.3), ('lfj', -.3)):
         for c in S_[n]: c['q'] = A.relief(c['q'], lx, -.75, .24, .62)
     return S_
 def ground(cam):
@@ -95,11 +112,20 @@ def frame(t):
         if t < T1: p = [1, 2, 1, 2, 3, 4, 5, 4, 5, 2, 1, 6, 6, 7, 0]; return put(I, v, pose(S['lrep'], p, t, T0 - .3, (T1 - T0 + .3) / len(p)), 15.3, 10.9, t)
         if t < O2.t0 + .1: return put(I, v, pose(S['rtrn'], [1, 2, 3, 4, 5], t, T1, (O2.t0 + .1 - T1) / 5, .08), 15.3, 10.9, t)
         if t < O2.T: q = O2.at(t); ph = (q[3] % 1) * 8; return put(I, v, [(S['lwlb'][int(ph) % 8], 1.)], q[0], q[1], t)
-        return put(I, v, pose(S['lcmd'], [0, 0, 1, 1, 0, 0, 4, 5, 6, 1, 1], t, O2.T, .62), *O2.at(O2.T)[:2], t)
+        return put(I, v, pose(S['lcmd'], [0, 0, 0], t, O2.T, .5) if t < LP else cyc(S['lcmd'], [(0, .9), (4, .12), (5, 1.0), (6, .3), (0, 1.0), (7, .68), (0, .3)], t), *O2.at(O2.T)[:2], t)
     def boss():
         if t < 31.4: p = [0, 1, 0, 3, 3, 4, 3, 5, 2, 5, 2, 6]; return put(I, v, pose(S['llis'], p, t, T0 - .3, (31.4 - T0 + .3) / len(p)), 16.9, 11.65, t, 2)
         if t < 32.6: return put(I, v, pose(S['ltrn'], list(range(8)), t, 31.4, .15, .07), 16.9, 11.65, t, 2)
-        p = [0, 1, 2, 3, 3, 2, 4, 5, 5, 5, 6, 2, 3, 2, 4, 5]; return put(I, v, pose(S['lcmd'], p, t, 32.6, .56), 16.9, 11.65, t, 2)      # 끝 자세 = 되풀이로 돌아갈 자리의 자세
+        if t < 34.6: return put(I, v, pose(S['lcmd'], [0, 1, 2, 3], t, 32.6, .5), 16.9, 11.65, t, 2)
+        if t < LP: return put(I, v, pose(S['lord'], [0, 0, 1, 1, 0, 0], t, 34.6, .43), 16.9, 11.65, t, 2)
+        return put(I, v, cyc(S['lord'], [(0, .25), (1, .10), (2, .10), (3, .10), (4, 1.05), (5, .65), (4, .45), (3, .10), (2, .10), (6, .75), (7, .40), (0, .25)], t), 16.9, 11.65, t, 2)
+    def man(u, w_, ta, n, r, ph):
+        q = ta - t
+        if q > 0:      # 급히 뛰어와 멈춘다
+            d = 2.9 * (q - .15) if q > .3 else 2.9 * q * q / .6; c = S['lfj'][int(math.floor(-(q - .3) * 2.9 / 1.75 * 8)) % 8 if q > .3 else (0 if q > .2 else 1)]      # 마지막 한 걸음: 발을 디디며 속도를 줄인다
+            return put(I, v, [(c, 1.)] if q > .09 else [(c, q / .09), (S[n][4 * r], 1 - q / .09)], u + d * .93, w_ + d * .36, t, ph, .96)
+        put(I, v, cyc(S[n][4 * r:4 * r + 4], [(0, .9), (3, .8), (0, .5), (2, .9), (0, .4), (1, .35), (0, .45)], t, LP + ph), u, w_, t, ph, .96)
+    if t > 32.2: [add(m[0], m[1], lambda m=m: man(*m)) for m in MEN]
     ou = O2.at(t)[:2] if t > O2.t0 else (15.3, 10.9); add(*ou, lambda: TG.update(o=offi())); add(16.9, 11.65, lambda: TG.update(b=boss()))
     for _, f in sorted(J, key=lambda q: q[0]): f()
     # 얼굴 · 옷에 번지는 불빛(화면 전체에 옅게), 불티 · 재
@@ -111,5 +137,5 @@ def tags(I, TG, t):
     f = D.FT(34); im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); o = min(1, max(0, (t - TC - .3) / .5)); k = E(t, 31.6, 32.1)
     for q, s, c, a in ((TG['b'], '지휘대장', (178, 62, 12), 1), (TG['o'], '선착대장', (40, 58, 92), 1 - k), (TG['o'], '단위지휘관(선착대장)', (40, 58, 92), k)):
         if a * o <= .01: continue
-        x, y = q[0], q[1] - 30; l = f.getlength(s) / 2 + 20; k_ = int(240 * a * o); d.rounded_rectangle((x - l, y - 28, x + l, y + 24), 8, fill=(*c, k_)); d.text((x, y - 2), s, font=f, fill=(255, 255, 255, int(255 * a * o)), anchor='mm')
+        x, y = q[0], q[1] - 30; l = f.getlength(s) / 2 + 20; x = max(x, l + 12); k_ = int(240 * a * o); d.rounded_rectangle((x - l, y - 28, x + l, y + 24), 8, fill=(*c, k_)); d.text((x, y - 2), s, font=f, fill=(255, 255, 255, int(255 * a * o)), anchor='mm')
     m = np.asarray(im, F); a = m[..., 3:] / 255; return I * (1 - a) + m[..., 2::-1] * a
