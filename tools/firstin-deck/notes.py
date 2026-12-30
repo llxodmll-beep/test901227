@@ -7,6 +7,7 @@ SOP = lambda no, p: ' / 재난현장 표준작전절차 SOP %s(소방청, 2026. 
 FT = '중앙소방학교 공통교재(2026) 제1편 화재진압 및 현장활동'
 VIR = '교육용 가상 장면이며 축척이 아니다. 차량 · 인원 편성도 설명을 위한 예시다.'
 SYM = '\n[상징 그림] 두 지휘관이 무전기를 건네는 그림은 지휘권이 넘어간다는 뜻을 나타낸 상징 그림이다. 실제 이양 절차에 무전기를 건네는 순서가 있는지는 확인 필요.'      # 2026-12-28 사용자 요청
+AID = '\n[그림] 부축해 걷기 = media/firstin-s-aid12-n.webp(2026-12-30 크게 새로 그림 — 입체 미니어처 교안 78쪽과 같은 걸음에 면체를 씌운 판). 지난 판 media/firstin-s-aid24-m2.webp.'      # sc-risk · sc-risk-a
 N = {}
 def n(i, time, clk, body, warn='', src=''): N[i] = (time, clk, body.strip(), warn, src)
 
@@ -201,5 +202,6 @@ def apply(slides):
         t, c, b, w, r = N[s['id']]; s.pop('time', None)
         if t and not s.get('hidden'): s['time'] = t
         s['notes'] = '[시간] %s · %s\n%s' % (t or '11.5초(120분에 넣지 않음)' if s['id'] == 'opening' else t or '「위험성 평가」 시간에 포함', '클릭 %d번' % c if c else '클릭 없음', b) + ('\n[주의] ' + w if w else '') + (SYM if s['id'] in ('tier', 'div4', 'sc-handover', 'ex-handover', 'flow') else '') + ('\n[출처] ' + r if r else '')
+        if s['id'] in ('sc-risk', 'sc-risk-a'): s['notes'] = s['notes'].rstrip() + AID
         k = max((e.get('step') or 0) for e in s['els']); assert s['id'] in ('sc-qa',) or k == c, ('노트의 클릭 수', s['id'], c, k)
         assert not __import__('re').search(r'사용자|코덱스|firstin-|\.py|생성 그림|레퍼런스', s['notes']), s['id']
