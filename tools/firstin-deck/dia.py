@@ -197,7 +197,7 @@ def draw(shot, k, T, S, img, x, y):
             g = 20; ww = (W - 80) / 5
             for i in range(5):
                 xx = X + i * (ww + g); D.cell(xx + 8, y + 70, 50, 50, 'RECEO'[i], 36, OR, .55 + i * .28)
-                if i < 4: D.bar(xx + ww + 3, y + 106, g - 6, 4, 'rgba(255,255,255,.6)', .6 + i * .28, .2)
+                if i < 4: D.txt(xx + ww - 10, y + 78, g + 20, '›', 40, '#FF9A4D', .6 + i * .28, 'center', 54, 800); D.o[-1]['rd'] = 0      # 짧은 줄은 빼기표로 읽혔다
         if k == 1: D.tops([('fire', '목표'), ('face', '위치'), ('act', '수행 임무'), ('lead', '단위지휘관(지정 시)')], num=BL, fs=34)
         if k == 2: D.loop(['임무 지시', '효과가 있는가 평가', '없으면 조정'])
     if shot == 'request':
@@ -215,7 +215,7 @@ def draw(shot, k, T, S, img, x, y):
             D.box(X + 612, y + 74, 430, 54, '대응단계 발령', 32, on=OR, d=e + .3, anim='left'); D.box(X + 612, y + 138, 430, 54, '통제단 가동', 32, on=OR, d=e + .55, anim='left')
     if shot == 'risk':
         if k == 0:
-            D.tops([('ball', '급격한 연소 확대'), ('crack', '붕괴 징후')], w=440, fs=29); D.tops([('fall', '낙하물'), ('pole2', '전기'), ('gas2', '가스')], x=X + 464, w=W - 464, d=.8, fs=32)
+            D.tops([('ball', '급격한 연소 확대'), ('crack', '붕괴 징후')], w=440, fs=29); D.tops([('fallg', '낙하물'), ('pole2', '전기'), ('gas2', '가스')], x=X + 464, w=W - 464, d=.8, fs=32)
             D.bar(X + 452, y + 62, 2, 132, 'rgba(255,255,255,.3)', .7, .4)
             for xx, t, c, q in ((X + 8, '내부', RD, .5), (X + 472, '외부', BL, 1.0)): D.cell(xx, y + 70, 72, 40, t, 27, c, q)
         if k == 1:      # 위험을 감수하는 기준 셋(현장지휘론 p.302, 2026-12-28)
