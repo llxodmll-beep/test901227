@@ -58,6 +58,45 @@ def fire(img, t, sm=1., fl=1., front=9999):
         c, a = flame(t, fl); f = f * (1 - a[..., None]) + c
         w = 1 + .22 * np.sin(2 * np.pi * (t * 9)) * .5 + .12 * np.sin(2 * np.pi * (t * 14 + .3)); r = np.exp(-(((xx - 545) / 170) ** 2 + ((yy - 215) / 62) ** 2)); f = 255 - (255 - f) * (1 - (r * .17 * w * fl)[..., None] * F([40, 120, 255]) / 255)
     img[:Y1] = f; return img
+# ── 2판: 선착대장 불 난 창의 기체 계산(op_simfire.py)을 쓴 불 · 연기. t 0~1 = 6초 되풀이 ──
+BARS = np.zeros((Y1, W), np.uint8)
+for w in WIN:
+    a, b, c, e = [F(q) for q in w]; line = lambda p, q: cv2.line(BARS, tuple(int(v * 8) for v in p), tuple(int(v * 8) for v in q), 255, 1, cv2.LINE_AA, 3)
+    for u in (1 / 3, 2 / 3): line(a + (b - a) * u, e + (c - e) * u)
+    line((a + e) / 2, (b + c) / 2)
+    for p, q in ((a, b), (b, c), (c, e), (e, a)): line(p, q)
+BARS = (BARS.astype(F) / 255 * .8)[..., None]; SOOTW = cv2.GaussianBlur(poly([(420, 208), (644, 238), (650, 262), (424, 236)], 3), (0, 0), 9) * .75
+_q = {}
+def sim(n, k):
+    if (n, k) not in _q:
+        if len(_q) > 24: _q.clear()
+        _q[(n, k)] = {a: pcut(b.astype(F), k) if a == 'p' else b.astype(F) for a, b in np.load(S + ('sim/p%03d.npz' if n == 'p' else 'sim/%03d.npz') % k).items()}
+    return _q[(n, k)]
+def pcut(s, k):      # 창틀 높이에서 생기는 계단을 물결진 경계로 푼다
+    y, x = np.mgrid[0:s.shape[0], 0:s.shape[1]].astype(F); w = 10 * np.sin(x * .045 + k * 2 * np.pi / 150) + 6 * np.sin(x * .11 - k * 4 * np.pi / 150); m = np.clip((212 + w - y) / 95, 0, 1) * np.clip(np.minimum(x - 30, 385 - x) / 70, 0, 1); return s * (m * m * (3 - 2 * m))[..., None]
+def puffs(f, t, a=1., grow=1.):
+    for x, y, sc, ang, ph, al in ((505, 262, .66, 16, 70, .9), (600, 262, .74, 30, 0, .9), (650, 175, .95, 50, 110, .75), (800, 95, .92, 66, 35, .7)):
+        s = sim('p', (int(round(t * 150)) + ph) % 150)['p']; h, w = s.shape[:2]; g = min(1., grow * 1.3); c, n = np.cos(np.radians(ang)) * sc * g, np.sin(np.radians(ang)) * sc * g
+        M = F([[c, -n, x - c * w / 2 + n * h], [n, c, y - n * w / 2 - c * h]]); r = cv2.warpAffine(s, M, (W, Y1), flags=cv2.INTER_LINEAR) * (al * a); r[..., :3] *= F([1.04, .90, .86]); f = f * (1 - r[..., 3:] / 255) + r[..., :3]
+    return f
+def fire2(img, t, sm=1., fl=1., front=9999, wet=0.):
+    """wet 0~1: 물을 맞은 가운데 창의 불길이 줄고 흰 김이 난다"""
+    f = img[:Y1].copy(); k = int(round(t * 150)) % 150
+    c1, a1 = smoke((t * 2) % 1)
+    if front < 9000: r = np.hypot(xx - 545, (yy - 240) * 1.25); m = np.clip((front - r + 34 * n1) / 70, 0, 1); c1, a1 = c1 * m[..., None], a1 * m
+    f = f * (1 - (SOOTW * min(1, fl * 1.5))[..., None]) + F([26, 24, 24]) * (SOOTW * min(1, fl * 1.5))[..., None]
+    f = f * (1 - a1[..., None] * sm) + c1 * sm
+    if fl > 0:
+        f = puffs(f, t, min(1, fl * 1.2) * sm, min(1., fl)); q = sim('o', k); g = GL[..., None]; lit = min(1, fl * 2.2); f = f * (1 - g * lit) + F([20, 24, 34]) * g * lit; x0, x1 = 330, 860; dim = np.ones((Y1, x1 - x0), F)
+        if wet > 0: dim = 1 - .72 * wet * np.exp(-((xx[:, x0:x1] - 536) / 44) ** 2)
+        for n in 'io':
+            r = q[n] * F([fl] * 3 + [fl]) if n == 'i' else q[n] * min(1, fl)
+            if n == 'o' and fl < 1: M = F([[1, 0, 0], [0, fl, 262 * (1 - fl)]]); r = cv2.warpAffine(r, M, (x1 - x0, Y1))
+            if n == 'o': cool = 1 - np.clip((r[..., 2] - r[..., 0]) / 30, 0, 1)[..., None]; r[..., :3] *= 1 - cool * F([-.02, .10, .14])
+            warm = np.clip((r[..., 2] - r[..., 0]) / 60, 0, 1) * (1 - dim); r = r * (1 - warm)[..., None]; b = f[:, x0:x1]; f[:, x0:x1] = b * (1 - r[..., 3:] / 255) + r[..., :3]
+            if n == 'i': f = f * (1 - BARS * lit) + F([26, 30, 38]) * BARS * lit
+        w = 1 + .16 * np.sin(2 * np.pi * t * 13) + .10 * np.sin(2 * np.pi * (t * 21 + .3)); gl = np.exp(-(((xx - 540) / 165) ** 2 + ((yy - 285) / 46) ** 2)) * .20 + np.exp(-(((xx - 545) / 150) ** 2 + ((yy - 205) / 50) ** 2)) * .10; f = 255 - (255 - f) * (1 - (gl * w * fl)[..., None] * F([30, 110, 255]) / 255)
+    img[:Y1] = f; return img
 if __name__ == '__main__':
     import sys; from concurrent.futures import ProcessPoolExecutor
     o = S + 'ft/'; os.makedirs(o, exist_ok=True); cv2.setNumThreads(1)
