@@ -587,7 +587,7 @@ function blank(){
 }
 let saveT = null;
 function save(){ if (P && !P.sample) P.chgAt = Date.now(); renderBk(); clearTimeout(saveT); saveT = setTimeout(() => DB.set('project', P).catch(e => toast('저장하지 못했습니다: ' + e.message)), 250); ISync.touch(); }
-function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2200); }
+function toast(t, ms = 2200){ const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), ms); }
 
 /* ---------------- 예시 도면(가상) ---------------- */
 function planSvg(kind, label){
@@ -1000,7 +1000,7 @@ $('#fRestore').onchange = e => { const f = e.target.files[0]; e.target.value = '
 async function restoreFile(f){
   try {
     const o = JSON.parse(await f.text());
-    if (o.kind === 'taestep-indoor-iso' && Array.isArray(o.floors)) { putIso(o); return; }
+    if (o.kind === 'taestep-indoor-iso' && Array.isArray(o.floors)) { await putIso(o); return; }
     if (o.kind !== 'taestep-indoor' || !Array.isArray(o.floors)) throw new Error('실내 드론 백업 파일이 아닙니다');
     if (o.plans) { await putPlans(o); return; }
     if (P.points.length && !P.sample && !await TSAsk.ok('백업 파일을 불러올까요?\n백업의 도면과 기록이 들어옵니다. 다른 기기에 저장된 기록은 지우지 않고 합칩니다.', { ok: '불러오기' })) return;
@@ -1008,13 +1008,20 @@ async function restoreFile(f){
   } catch (err) { toast('불러오지 못했습니다: ' + err.message); }
 }
 
-/* 입체 그림만 바꾸는 파일: 이름이 같은 층의 입체 그림만 바꾼다. 도면 · 축척 · 지점은 건드리지 않는다 */
-function putIso(o){
-  const hit = o.floors.filter(n => typeof n.iso === 'string' && /^data:image\//.test(n.iso)).map(n => [P.floors.find(f => f.name === n.name), n.iso]).filter(x => x[0]);
+/* 그림만 바꾸는 파일(방 이름을 고친 도면 등): 이름이 같은 층의 입체 · 도면 그림만 바꾼다. 축척 · 지점은 건드리지 않는다.
+   도면은 `was`(바꾸기 전 그림의 지문)가 지금 도면과 같을 때만 바꾼다 — 자르거나 새로 넣은 도면은 그대로 둔다 */
+async function putIso(o){
+  const pic = v => typeof v === 'string' && /^data:image\//.test(v), hit = o.floors.map(n => [P.floors.find(f => f.name === n.name), n]).filter(([f, n]) => f && (pic(n.iso) || pic(n.img)));
   if (P.sample || !hit.length) throw new Error('이름이 같은 층이 없습니다. 학교 도면이 보이는 상태에서 넣어 주세요');
-  hit.forEach(([f, v]) => { f.iso = v; }); ui.floor = hit[0][0].id; ui.sel = null; ui.mode = 'off'; ui.view = '2d';
-  const k = planOpts(hit[0][0]).findIndex(x => x[2]); ui.alt = k > 0 ? k : false; save(); renderAll();
-  toast(`${hit.map(x => x[0].name).join(' · ')} 입체 그림을 바꿨습니다. 도면과 기록은 그대로입니다`);
+  const sha = async t => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t))), b => b.toString(16).padStart(2, '0')).join('');
+  const did = new Set(), left = [];
+  for (const [f, n] of hit) {
+    if (pic(n.iso)) { f.iso = n.iso; did.add('입체'); }
+    if (pic(n.img) && f.img !== n.img) { if (f.img && n.was === await sha(f.img)) { f.img = n.img; did.add('도면'); } else left.push(f.name); } else if (pic(n.img)) did.add('도면');
+  }
+  const f0 = hit[0][0]; tool.undo = null; ui.floor = f0.id; ui.sel = null; ui.mode = 'off'; ui.view = '2d';
+  const k = did.has('도면') ? 0 : planOpts(f0).findIndex(x => x[2]); ui.alt = k > 0 ? k : false; save(); renderAll();
+  toast((did.size ? `${hit.map(x => x[0].name).join(' · ')} ${[...did].join(' · ')} 그림을 바꿨습니다. 축척과 기록은 그대로입니다` : '바꾼 그림이 없습니다') + (left.length ? ` · ${left.join(', ')} 도면은 손본 도면이라 그대로 두었습니다` : ''), 7000);
 }
 /* 도면 묶음 파일(plans: true): 도면만 넣는다. 측정 기록이 있는 층 · 내가 넣은 다른 층은 지우지 않고 둔다 */
 const firstFloor = () => (P.floors.find(f => f.main) || P.floors[0]).id;
