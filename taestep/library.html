@@ -133,7 +133,7 @@ h1{margin:0;font-size:34px;line-height:1.25;letter-spacing:-.01em}
       ? `<a class="btn pri" href="${esc(href)}" download="${esc(it.file || '')}">내려받기</a>`
       : `<a class="btn pri" href="${esc(href)}" target="_blank" rel="noopener noreferrer">열기</a>`;
     const k = '자료:' + (it.id || it.title), can = it.desc && !q, op = !can || isOpen(k);
-    return `<article class="card${op ? '' : ' shut'}"><span class="tag${isFile ? ' file' : ''}">${isFile ? esc((it.file || '').split('.').pop().toUpperCase() || '파일') : '링크'}</span>`
+    return `<article class="card${op ? '' : ' shut'}"><span class="tag${isFile ? ' file' : ''}">${isFile ? esc((it.file || '').split('.').pop().toUpperCase() || '파일') : host === 'TAESTEP 안의 화면' ? '바로 보기' : '바깥 사이트'}</span>`
       + `<h3>${can ? `<button type="button" class="fd" data-k="${esc(k)}" aria-expanded="${op}"><span>${esc(it.title)}</span>${CH}</button>` : esc(it.title)}</h3>${it.desc && op ? `<p>${esc(it.desc)}</p>` : ''}${meta ? `<div class="meta">${esc(meta)}</div>` : ''}${act ? `<div class="go">${act}</div>` : ''}</article>`;
   }
 

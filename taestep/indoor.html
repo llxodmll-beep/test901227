@@ -375,6 +375,8 @@ table.list .gh td{padding:2px 6px}table.list tr.gh{cursor:default}.gh .fd{margin
 @media screen{aside.panel .scroll:has(.gh){max-height:430px}}
 @media (pointer:coarse){.cmp .fl.fd,.in-fd,.gh .fd{min-height:44px}}
 </style>
+<script src="ts/access.js"></script>
+<script src="ts/menu.js" data-cur="indoor"></script><script src="ts/holo.js" defer></script><!-- 메뉴 줄이 처음부터 제자리에 놓이게 머리에서 부른다 -->
 </head>
 <body>
 <header class="top">
@@ -549,10 +551,8 @@ dialog{color-scheme:dark}html body dialog .note{font-size:15px;line-height:1.55;
 <div class="toast" id="toast"></div>
 
 <script src="ts/store.js"></script>
-<script src="ts/access.js"></script>
 <script src="ts/ask.js"></script><script src="ts/indoor-sync.js"></script>
 <script src="ts/indoor-touch.js"></script>
-<script src="ts/menu.js" data-cur="indoor"></script><script src="ts/holo.js" defer></script>
 <script src="ts/hwpx-report.js"></script>
 <script>
 'use strict';
@@ -732,6 +732,8 @@ function renderTabs(){
 function setPressed(seg, v){ seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); }
 function renderHint(){
   const m = ui.mode;
+  /* 지금 보일 그림이 입체인지 직접 따진다. 화면(#map)의 표시를 읽으면 안내가 한 박자 늦는다(새 도면인데 「입체 그림은 보기용입니다」) */
+  const pl = curF() ? planOpts(curF()) : [], isoOn = !!(pl[+ui.alt] || pl[0] || [])[2];
   const t = P.sample ? '<span class="sample">예시</span> 가상 자료입니다. 실제 실증 기록이 아닙니다. ' : '';
   const h = m === 'pre' ? '<b>전(동글 끔)</b> 측정 지점을 도면에서 누르세요. 누른 자리에 번호가 생기고 「지점」 칸에서 판정을 넣습니다.'
     : m === 'post' ? '<b>후(동글 켬)</b> 측정 지점을 도면에서 누르세요. 누른 자리에 번호가 생기고 「지점」 칸에서 판정을 넣습니다.'
@@ -739,7 +741,7 @@ function renderHint(){
     : m === 'scale' ? (tool.pts.length ? '<b>두 번째 점</b>을 누르세요.' : '<b>축척 맞추기</b>: 길이를 아는 두 곳(벽 끝과 끝, 도면 치수선의 양 끝 등)을 차례로 누르세요.')
     : m === 'crop' ? (tool.crop && !tool.crop.drag ? '이 범위만 남길까요?<button class="btn pri sm" id="hCropOk">이 범위로 자르기</button><button class="btn sm" id="hCropNo">다시 그리기</button>' : '<b>자르기</b>: 남길 범위를 도면 위에서 끌어 그리세요(여백 · 범례 · 표제란 잘라 내기).')
     : m === 'warp' ? warpHint()
-    : $('#map').classList.contains('iso') && ui.view === '2d' ? '입체 그림은 보기용입니다. 지점은 <b>새 도면</b>에서 찍습니다.'
+    : isoOn && ui.view === '2d' ? '입체 그림은 보기용입니다. 지점은 <b>새 도면</b>에서 찍습니다.'
     : '점을 누르면 기록을 볼 수 있습니다. 기록하려면 위 「기록」에서 <b>전</b> 또는 <b>후</b>를 고르세요.';
   const f = curF();
   const sc = m === 'crop' || m === 'warp' ? '' : f && f.wm ? `<span class="scaleinfo">축척: 도면 가로 ${f.wm} m · 층 높이 ${floorH()} m</span>` : '<span class="scaleinfo no">축척 없음 → 「도면 손질 → 축척 맞추기」</span>';
@@ -1721,7 +1723,8 @@ $('#bRepOk').onclick = async () => {
     document.documentElement.classList.add('ready');
     return;
   }
-  document.documentElement.classList.add('ready');
+  /* 도면을 그린 뒤에 보인다 — 빈 틀이 먼저 떴다가 도면이 밀고 들어오지 않게(잘못돼도 2.5초 뒤에는 보인다) */
+  const show1 = () => document.documentElement.classList.add('ready'); setTimeout(show1, 2500);
   try { P = await DB.get('project'); } catch (e) { P = null; }
   /* 처음 여는 기기에 가상 예시를 저절로 띄우지 않는다(내 도면과 섞이던 일, 2026-12-29). 예시는 [예시 자료 보기]로만 */
   if (P && P.sample) { try { P = await DB.get('mine'); } catch (e) { P = null; } }
@@ -1731,7 +1734,7 @@ $('#bRepOk').onclick = async () => {
   ui.floor = firstFloor();
   let f0 = ''; try { f0 = localStorage.getItem('taestep:indoor:field'); } catch (e) { }
   if (f0 && !P.sample) setField(true); else renderAll();
-  ISync.start();
+  show1(); ISync.start();
 })();
 </script>
 </body>
