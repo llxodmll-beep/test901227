@@ -100,7 +100,7 @@
     }
    ],
    "bg": {
-    "src": "media/iso/scene-arrive-h-u-k.webp",
+    "src": "media/iso/scene-arrive-h-u-k-b8.webp",
     "dim": 0,
     "tone": "none",
     "motion": "zoom-in",
@@ -141,7 +141,7 @@
      }
     ]
    },
-   "notes": "[표지] 정지 표지(그림 1번 · 도착 장면). 왼쪽 40%가 비어 있는 그림이라 제목을 그대로 얹었다.\n[그림] Codex $imagegen 으로 받은 7장 가운데 1번(2026-12-24).\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/scene-arrive-h.jpg.",
+   "notes": "[표지] 정지 표지(그림 1번 · 도착 장면). 왼쪽 40%가 비어 있는 그림이라 제목을 그대로 얹었다.\n[그림] Codex $imagegen 으로 받은 7장 가운데 1번(2026-12-24).\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/scene-arrive-h.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: scene-arrive-h-u-k.webp",
    "tr": "fade"
   },
   {
@@ -563,7 +563,7 @@
      "y": 242,
      "w": 880,
      "h": 470,
-     "src": "media/iso/scene-sizeup-h-u-k.webp",
+     "src": "media/iso/scene-sizeup-h-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -901,7 +901,7 @@
      }
     ]
    },
-   "notes": "[클릭 1] 공통 문장 [클릭 2] 결론.\n[판단] 각도 35°는 그림을 보고 잡은 어림값이다(측정값 아님).\n[공통 문장 전문]\nIsometric 3D miniature diorama illustration, high three-quarter view from above (about 35 degrees), clean detailed clay-like 3D render, soft daylight, soft contact shadows, pastel sky-blue to pale lavender gradient background, no outlines, no photo realism, no text except the red italic number 119 on vehicles.\nKorean fire service: vehicles are safety-orange with a yellow-and-red checker reflective band, silver roll-up shutters, red light bar. Firefighters wear tan/khaki turnout gear with fluorescent yellow-green reflective stripes, a round brimless glossy helmet (black for crew), black SCBA air cylinder on the back. The incident commander wears a blue (#2B7FC9) helmet and fluorescent orange stripes. Never: American brimmed helmet, red American fire engine, diagonal chevrons, the word FIRE.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/scene-sizeup-h.jpg.",
+   "notes": "[클릭 1] 공통 문장 [클릭 2] 결론.\n[판단] 각도 35°는 그림을 보고 잡은 어림값이다(측정값 아님).\n[공통 문장 전문]\nIsometric 3D miniature diorama illustration, high three-quarter view from above (about 35 degrees), clean detailed clay-like 3D render, soft daylight, soft contact shadows, pastel sky-blue to pale lavender gradient background, no outlines, no photo realism, no text except the red italic number 119 on vehicles.\nKorean fire service: vehicles are safety-orange with a yellow-and-red checker reflective band, silver roll-up shutters, red light bar. Firefighters wear tan/khaki turnout gear with fluorescent yellow-green reflective stripes, a round brimless glossy helmet (black for crew), black SCBA air cylinder on the back. The incident commander wears a blue (#2B7FC9) helmet and fluorescent orange stripes. Never: American brimmed helmet, red American fire engine, diagonal chevrons, the word FIRE.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/scene-sizeup-h.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: scene-sizeup-h-u-k.webp",
    "tr": "morph"
   },
   {
@@ -1024,7 +1024,7 @@
      "y": 242,
      "w": 1120,
      "h": 620,
-     "src": "media/iso/scene-entry-h-k.webp",
+     "src": "media/iso/scene-entry-h-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -1305,7 +1305,7 @@
      }
     ]
    },
-   "notes": "[클릭 1] 40% 표시 [클릭 2] 결론.\n[근거] CLAUDE.md 「기기별 시인성 점검」 — 전면 그림 장은 글의 줄바꿈 · 폭 · 위치를 먼저 고치고 그림은 받은 구도 그대로.",
+   "notes": "[클릭 1] 40% 표시 [클릭 2] 결론.\n[근거] CLAUDE.md 「기기별 시인성 점검」 — 전면 그림 장은 글의 줄바꿈 · 폭 · 위치를 먼저 고치고 그림은 받은 구도 그대로.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: scene-entry-h-k.webp",
    "tr": "morph"
   },
   {
@@ -7381,7 +7381,7 @@
      "y": 242,
      "w": 526,
      "h": 232,
-     "src": "media/iso/act2-dismount.jpg",
+     "src": "media/iso/act2-dismount-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -7430,7 +7430,7 @@
      "y": 242,
      "w": 526,
      "h": 232,
-     "src": "media/iso/act2-run-k.webp",
+     "src": "media/iso/act2-run-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -7479,7 +7479,7 @@
      "y": 242,
      "w": 526,
      "h": 232,
-     "src": "media/iso/act2-hose-in.jpg",
+     "src": "media/iso/act2-hose-in-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -7528,7 +7528,7 @@
      "y": 568,
      "w": 526,
      "h": 232,
-     "src": "media/iso/act2-pump.jpg",
+     "src": "media/iso/act2-pump-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -7713,7 +7713,7 @@
      }
     ]
    },
-   "notes": "[그림] 07 장면 열 컷에서 오려 낸 선명한 판(act2-*.jpg)이다. 2026-12-26: 대원 · 지휘관의 헬멧을 챙 달린 옛 모양에서 16 · 17장과 같은 챙 없는 둥근 헬멧(형광 반사 조각 · 목 가리개)으로 바꿨다(tools/iso-ref/acts2.py). 동작 하나씩은 07 동작 ① · ②.\n[말할 것] 하차 → 이동 → 진입 · 펌프 조작 → 인수인계 → 정리. 6컷 장면의 순서와 같다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/act2-handover.jpg.",
+   "notes": "[그림] 07 장면 열 컷에서 오려 낸 선명한 판(act2-*.jpg)이다. 2026-12-26: 대원 · 지휘관의 헬멧을 챙 달린 옛 모양에서 16 · 17장과 같은 챙 없는 둥근 헬멧(형광 반사 조각 · 목 가리개)으로 바꿨다(tools/iso-ref/acts2.py). 동작 하나씩은 07 동작 ① · ②.\n[말할 것] 하차 → 이동 → 진입 · 펌프 조작 → 인수인계 → 정리. 6컷 장면의 순서와 같다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/act2-handover.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: act2-dismount.jpg · act2-hose-in.jpg · act2-pump.jpg · act2-run-k.webp",
    "tr": "morph"
   },
   {
@@ -9209,7 +9209,7 @@
      "y": 242,
      "w": 526,
      "h": 366,
-     "src": "media/iso/c-hose-c-k.webp",
+     "src": "media/iso/c-hose-c-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -9311,7 +9311,7 @@
      }
     ]
    },
-   "notes": "[그림] 건물은 생성 그림 6번에서, 호스는 진입 장면(firstin-g-entry.jpg)에서 방수구부터 출입구까지 다 보이게 오려 냄(2026-12-25). 구조 대상자는 Codex $imagegen 으로 새로 받은 컷(2026-12-25 — 그전의 오린 컷은 가로 130px 이라 흐렸다).\n[말할 것] 건물은 층수가 읽혀야 '3층 화재 · 4층 구조 대상자'라는 상황 설명이 된다.",
+   "notes": "[그림] 건물은 생성 그림 6번에서, 호스는 진입 장면(firstin-g-entry.jpg)에서 방수구부터 출입구까지 다 보이게 오려 냄(2026-12-25). 구조 대상자는 Codex $imagegen 으로 새로 받은 컷(2026-12-25 — 그전의 오린 컷은 가로 130px 이라 흐렸다).\n[말할 것] 건물은 층수가 읽혀야 '3층 화재 · 4층 구조 대상자'라는 상황 설명이 된다.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: c-hose-c-k.webp",
    "tr": "morph"
   },
   {
@@ -9465,7 +9465,7 @@
      "y": 242,
      "w": 830,
      "h": 620,
-     "src": "media/iso/scene-sizeup-h-u-k.webp",
+     "src": "media/iso/scene-sizeup-h-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -9498,7 +9498,7 @@
      }
     ]
    },
-   "notes": "[기준] 「현장지휘관의 두 번째 눈 드론 활용 전략」 교안 2 · 3 · 4장(보유 기종 · 임무장비 · 활용 · 이착륙 장소).\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/scene-sizeup-h.jpg.",
+   "notes": "[기준] 「현장지휘관의 두 번째 눈 드론 활용 전략」 교안 2 · 3 · 4장(보유 기종 · 임무장비 · 활용 · 이착륙 장소).\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/scene-sizeup-h.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: scene-sizeup-h-u-k.webp",
    "tr": "zoom"
   },
   {
@@ -14545,7 +14545,7 @@
      "y": 242,
      "w": 830,
      "h": 620,
-     "src": "media/iso/scene-handover-h-u-k.webp",
+     "src": "media/iso/scene-handover-h-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -14578,7 +14578,7 @@
      }
     ]
    },
-   "notes": "\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/scene-handover-h.jpg.",
+   "notes": "\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/scene-handover-h.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: scene-handover-h-u-k.webp",
    "tr": "zoom"
   },
   {
@@ -14772,7 +14772,7 @@
      "y": 242,
      "w": 320,
      "h": 286,
-     "src": "media/iso/scene-dismount-h-u-k.webp",
+     "src": "media/iso/scene-dismount-h-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "px": 100,
@@ -14841,7 +14841,7 @@
      "y": 242,
      "w": 320,
      "h": 286,
-     "src": "media/iso/scene-sizeup-h-u-k.webp",
+     "src": "media/iso/scene-sizeup-h-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "px": 100,
@@ -14910,7 +14910,7 @@
      "y": 568,
      "w": 320,
      "h": 286,
-     "src": "media/iso/scene-entry-h-k.webp",
+     "src": "media/iso/scene-entry-h-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "px": 100,
@@ -14979,7 +14979,7 @@
      "y": 568,
      "w": 320,
      "h": 286,
-     "src": "media/iso/scene-handover-h-u-k.webp",
+     "src": "media/iso/scene-handover-h-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "px": 100,
@@ -15154,7 +15154,7 @@
      }
     ]
    },
-   "notes": "[클릭 1] 4~6컷 [클릭 2] 결론.\n[그림] Codex $imagegen 으로 받은 장면(2026-12-24). 칸에는 왼쪽 빈 곳만 덜어 내고 장면은 위아래를 자르지 않았다 — 원본은 왼쪽 40%가 비어 있다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/scene-dismount-h.jpg · iso/scene-handover-h.jpg · iso/scene-overhaul-h.jpg · iso/scene-sizeup-h.jpg.",
+   "notes": "[클릭 1] 4~6컷 [클릭 2] 결론.\n[그림] Codex $imagegen 으로 받은 장면(2026-12-24). 칸에는 왼쪽 빈 곳만 덜어 내고 장면은 위아래를 자르지 않았다 — 원본은 왼쪽 40%가 비어 있다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/scene-dismount-h.jpg · iso/scene-handover-h.jpg · iso/scene-overhaul-h.jpg · iso/scene-sizeup-h.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: scene-dismount-h-u-k.webp · scene-entry-h-k.webp · scene-handover-h-u-k.webp · scene-sizeup-h-u-k.webp",
    "tr": "morph"
   },
   {
@@ -15278,7 +15278,7 @@
      "y": 242,
      "w": 346,
      "h": 310,
-     "src": "media/iso/scene-sizeup-h-u-k.webp",
+     "src": "media/iso/scene-sizeup-h-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "px": 100,
@@ -15343,7 +15343,7 @@
      "y": 242,
      "w": 346,
      "h": 310,
-     "src": "media/iso/scene-entry-h-k.webp",
+     "src": "media/iso/scene-entry-h-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "px": 100,
@@ -15408,7 +15408,7 @@
      "y": 242,
      "w": 346,
      "h": 310,
-     "src": "media/iso/scene-handover-h-u-k.webp",
+     "src": "media/iso/scene-handover-h-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "px": 100,
@@ -15548,7 +15548,7 @@
      }
     ]
    },
-   "notes": "[클릭 1] 지시문 [클릭 2] 결론.\n[주의] 받은 7장 가운데 1번(표지용 도착 장면)은 건물 · 카메라가 다른 컷과 다르다. 그래서 6컷 흐름에는 7번(하차)을 넣고 1번은 표지에만 썼다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/scene-handover-h.jpg · iso/scene-sizeup-h.jpg.",
+   "notes": "[클릭 1] 지시문 [클릭 2] 결론.\n[주의] 받은 7장 가운데 1번(표지용 도착 장면)은 건물 · 카메라가 다른 컷과 다르다. 그래서 6컷 흐름에는 7번(하차)을 넣고 1번은 표지에만 썼다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/scene-handover-h.jpg · iso/scene-sizeup-h.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: scene-entry-h-k.webp · scene-handover-h-u-k.webp · scene-sizeup-h-u-k.webp",
    "tr": "morph"
   },
   {
@@ -16309,7 +16309,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/s-k-cut-firstin-g-cut-hm.jpg",
+     "src": "media/iso/s-k-cut-firstin-g-cut-hm-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -16357,7 +16357,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/s-k-cut-firstin-g-cutz-hm.jpg",
+     "src": "media/iso/s-k-cut-firstin-g-cutz-hm-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -16501,7 +16501,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/g-front-h-u-k.webp",
+     "src": "media/iso/g-front-h-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -16737,7 +16737,7 @@
      }
     ]
    },
-   "notes": "[그림] 「현장지휘관 실기평가표 해설」 교안을 만들며 받은 미니어처 그림(Codex $imagegen · 2026-12-25) — 그림 보관함에서 「실기평가표 해설」로 찾는다.\n[쓰는 법] 「건물 윗부분」은 투명 배경 조각이다 — 진입 그림 위에 겹쳐, 드론 조각이 건물 뒤로 지나갈 때 가린다.\n[주의] 단면 속 방 배치 · 계단 위치는 그린 것이지 실제 도면이 아니다.\n[색 고침] 「방수 중」 · 「구조 완료」(media/iso/g-cut2-c.jpg · g-cut3-c.jpg)는 받은 그림의 빨간 호스를 크림색으로 바꾼 판이다(tools/iso-ref/cuttint.py, 2026-12-27).\n[지난 판] 평가실 firstin-g-qa.jpg.\n[헬멧] 「유리벽」 · 「단면 확대」의 작은 대원은 2026-12-30 에 새 헬멧으로 바꾼 판이다(tools/iso-ref/cuthelm.py). 지난 판: iso/s-k-cut-firstin-g-cut.jpg · iso/s-k-cut-firstin-g-cutz.jpg.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/g-cut2-c.jpg · iso/g-cut3-c.jpg · iso/g-front-h.jpg · iso/s-k-cut-firstin-g-qa-t.jpg.",
+   "notes": "[그림] 「현장지휘관 실기평가표 해설」 교안을 만들며 받은 미니어처 그림(Codex $imagegen · 2026-12-25) — 그림 보관함에서 「실기평가표 해설」로 찾는다.\n[쓰는 법] 「건물 윗부분」은 투명 배경 조각이다 — 진입 그림 위에 겹쳐, 드론 조각이 건물 뒤로 지나갈 때 가린다.\n[주의] 단면 속 방 배치 · 계단 위치는 그린 것이지 실제 도면이 아니다.\n[색 고침] 「방수 중」 · 「구조 완료」(media/iso/g-cut2-c.jpg · g-cut3-c.jpg)는 받은 그림의 빨간 호스를 크림색으로 바꾼 판이다(tools/iso-ref/cuttint.py, 2026-12-27).\n[지난 판] 평가실 firstin-g-qa.jpg.\n[헬멧] 「유리벽」 · 「단면 확대」의 작은 대원은 2026-12-30 에 새 헬멧으로 바꾼 판이다(tools/iso-ref/cuthelm.py). 지난 판: iso/s-k-cut-firstin-g-cut.jpg · iso/s-k-cut-firstin-g-cutz.jpg.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/g-cut2-c.jpg · iso/g-cut3-c.jpg · iso/g-front-h.jpg · iso/s-k-cut-firstin-g-qa-t.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: g-front-h-u-k.webp · s-k-cut-firstin-g-cut-hm.jpg · s-k-cut-firstin-g-cutz-hm.jpg",
    "tr": "morph"
   },
   {
@@ -16911,7 +16911,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/g-arrive-h-u-k.webp",
+     "src": "media/iso/g-arrive-h-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -16962,7 +16962,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/g-cmd-h-u-k.webp",
+     "src": "media/iso/g-cmd-h-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -17115,7 +17115,7 @@
      "y": 568,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/g-entry-h-k.webp",
+     "src": "media/iso/g-entry-h-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -17166,7 +17166,7 @@
      "y": 568,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/g-request-h-u-k.webp",
+     "src": "media/iso/g-request-h-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -17217,7 +17217,7 @@
      "y": 568,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/g-rescue-h-u-k.webp",
+     "src": "media/iso/g-rescue-h-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -17268,7 +17268,7 @@
      "y": 568,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/g-handover-h-u-k.webp",
+     "src": "media/iso/g-handover-h-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -17408,7 +17408,7 @@
      }
     ]
    },
-   "notes": "[그림] 「현장지휘관 실기평가표 해설」 교안을 만들며 받은 미니어처 그림(Codex $imagegen · 2026-12-25) — 그림 보관함에서 「실기평가표 해설」로 찾는다.\n[말할 것] 06의 여섯 컷과 같은 건물 · 같은 카메라다. 임무 지시 · 소방력 배치 · 추가 소방력 요청 · 구조 후가 더해졌다.\n[확인 필요] 컷 이름은 그림 보관함의 이름을 줄인 것이다 — 평가표의 항목 이름과 글자까지 같은지는 대조하지 않았다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/g-after-h2.jpg · iso/g-arrive-h.jpg · iso/g-assign-h.jpg · iso/g-cmd-h.jpg · iso/g-deploy-h.jpg · iso/g-handover-h.jpg · iso/g-request-h.jpg · iso/g-rescue-h.jpg.",
+   "notes": "[그림] 「현장지휘관 실기평가표 해설」 교안을 만들며 받은 미니어처 그림(Codex $imagegen · 2026-12-25) — 그림 보관함에서 「실기평가표 해설」로 찾는다.\n[말할 것] 06의 여섯 컷과 같은 건물 · 같은 카메라다. 임무 지시 · 소방력 배치 · 추가 소방력 요청 · 구조 후가 더해졌다.\n[확인 필요] 컷 이름은 그림 보관함의 이름을 줄인 것이다 — 평가표의 항목 이름과 글자까지 같은지는 대조하지 않았다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/g-after-h2.jpg · iso/g-arrive-h.jpg · iso/g-assign-h.jpg · iso/g-cmd-h.jpg · iso/g-deploy-h.jpg · iso/g-handover-h.jpg · iso/g-request-h.jpg · iso/g-rescue-h.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: g-arrive-h-u-k.webp · g-cmd-h-u-k.webp · g-entry-h-k.webp · g-handover-h-u-k.webp · g-request-h-u-k.webp · g-rescue-h-u-k.webp",
    "tr": "morph"
   },
   {
@@ -19827,7 +19827,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/act2-dismount.jpg",
+     "src": "media/iso/act2-dismount-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -19923,7 +19923,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/act2-dismount-tank.jpg",
+     "src": "media/iso/act2-dismount-tank-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -19971,7 +19971,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/act2-run-k.webp",
+     "src": "media/iso/act2-run-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -20115,7 +20115,7 @@
      "y": 568,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/act2-standby-k.webp",
+     "src": "media/iso/act2-standby-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -20259,7 +20259,7 @@
      "y": 568,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/act2-hose-in.jpg",
+     "src": "media/iso/act2-hose-in-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -20345,7 +20345,7 @@
      }
     ]
    },
-   "notes": "[그림] 07 장면의 열 컷과 평가실 그림에서 동작 하나씩 오려 냄(media/iso/act2-*.jpg · 평가관 셋은 act-eval-*.jpg, 원본 좌표는 tools/iso-ref/acts2.py). 헬멧은 16 · 17장의 챙 없는 둥근 헬멧으로 바꿨다(2026-12-26).\n[쓰는 법] 새 그림을 받을 때 이 칸을 참고 그림으로 붙이고 「이 동작 그대로」라고 적는다.\n[판단] 동작 이름은 그림을 보고 붙인 것이다 — 규정의 용어가 아니다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/act2-assign.jpg · iso/act2-radio.jpg · iso/act2-sizeup.jpg.",
+   "notes": "[그림] 07 장면의 열 컷과 평가실 그림에서 동작 하나씩 오려 냄(media/iso/act2-*.jpg · 평가관 셋은 act-eval-*.jpg, 원본 좌표는 tools/iso-ref/acts2.py). 헬멧은 16 · 17장의 챙 없는 둥근 헬멧으로 바꿨다(2026-12-26).\n[쓰는 법] 새 그림을 받을 때 이 칸을 참고 그림으로 붙이고 「이 동작 그대로」라고 적는다.\n[판단] 동작 이름은 그림을 보고 붙인 것이다 — 규정의 용어가 아니다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/act2-assign.jpg · iso/act2-radio.jpg · iso/act2-sizeup.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: act2-dismount-tank.jpg · act2-dismount.jpg · act2-hose-in.jpg · act2-run-k.webp · act2-standby-k.webp",
    "tr": "morph"
   },
   {
@@ -20469,7 +20469,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/act2-pump.jpg",
+     "src": "media/iso/act2-pump-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -20988,7 +20988,7 @@
      }
     ]
    },
-   "notes": "[그림] 07 장면의 열 컷과 평가실 그림에서 동작 하나씩 오려 냄(media/iso/act2-*.jpg · 평가관 셋은 act-eval-*.jpg, 원본 좌표는 tools/iso-ref/acts2.py). 헬멧은 16 · 17장의 챙 없는 둥근 헬멧으로 바꿨다(2026-12-26).\n[쓰는 법] 새 그림을 받을 때 이 칸을 참고 그림으로 붙이고 「이 동작 그대로」라고 적는다.\n[판단] 동작 이름은 그림을 보고 붙인 것이다 — 규정의 용어가 아니다.\n[주의] 평가실 세 칸은 기동복(주황 + 남색 · 등에 「소방 119」)이다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/act2-check.jpg · iso/act2-handover.jpg · iso/act2-request.jpg.",
+   "notes": "[그림] 07 장면의 열 컷과 평가실 그림에서 동작 하나씩 오려 냄(media/iso/act2-*.jpg · 평가관 셋은 act-eval-*.jpg, 원본 좌표는 tools/iso-ref/acts2.py). 헬멧은 16 · 17장의 챙 없는 둥근 헬멧으로 바꿨다(2026-12-26).\n[쓰는 법] 새 그림을 받을 때 이 칸을 참고 그림으로 붙이고 「이 동작 그대로」라고 적는다.\n[판단] 동작 이름은 그림을 보고 붙인 것이다 — 규정의 용어가 아니다.\n[주의] 평가실 세 칸은 기동복(주황 + 남색 · 등에 「소방 119」)이다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/act2-check.jpg · iso/act2-handover.jpg · iso/act2-request.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: act2-pump.jpg",
    "tr": "morph"
   },
   {
@@ -22462,7 +22462,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/s-k-more-c-pump-b-h.jpg",
+     "src": "media/iso/s-k-more-c-pump-b-h-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -22884,7 +22884,7 @@
      }
     ]
    },
-   "notes": "[그림] 06 장면 6컷과 05 버스 사고 4컷에서 오려 낸 것 가운데 앞 장에 쓰지 않은 것(media/iso/c-*.jpg · e-*.jpg).\n[기준일] 2026-12-25 그림 보관함 기준 — 그 뒤 들어온 그림은 정기 보완 때 더한다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/s-k-more-c-cmdr-radio-h.jpg.",
+   "notes": "[그림] 06 장면 6컷과 05 버스 사고 4컷에서 오려 낸 것 가운데 앞 장에 쓰지 않은 것(media/iso/c-*.jpg · e-*.jpg).\n[기준일] 2026-12-25 그림 보관함 기준 — 그 뒤 들어온 그림은 정기 보완 때 더한다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/s-k-more-c-cmdr-radio-h.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: s-k-more-c-pump-b-h.jpg",
    "tr": "morph"
   },
   {
@@ -24100,7 +24100,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-arrive2-n-h-c7h-u-hm.jpg",
+     "src": "media/iso/t-firstin-g-arrive2-n-h-c7h-u-hm-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -24148,7 +24148,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-cmd0-nw-h-c9h.jpg",
+     "src": "media/iso/t-firstin-g-cmd0-nw-h-c9h-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -24196,7 +24196,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-cmd-n-i-c9h.jpg",
+     "src": "media/iso/t-firstin-g-cmd-n-i-c9h-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -24244,7 +24244,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-assign-nw-h-c10h-u-k.webp",
+     "src": "media/iso/t-firstin-g-assign-nw-h-c10h-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -24292,7 +24292,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-request3-nw-h-c9h-u-k.webp",
+     "src": "media/iso/t-firstin-g-request3-nw-h-c9h-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -24388,7 +24388,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-entry-n-i-c9h.jpg",
+     "src": "media/iso/t-firstin-g-entry-n-i-c9h-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -24474,7 +24474,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 빈 거리 = firstin-g-street-n-h-c6.jpg · 현장 도착 = firstin-g-arrive2-n-h-c7h-u.jpg · 지휘관 없는 판 = firstin-g-cmd0-nw-h-c9h.jpg · 지휘 · 무전 = firstin-g-cmd-n-i-c9h.jpg · 임무 지시 = firstin-g-assign-nw-h-c10h-u-k.webp · 추가 차량 도착 = firstin-g-request3-nw-h-c9h.jpg · 차량 배치 = firstin-g-deploy2-nw-h-c9h.jpg · 호스 끌고 진입 = firstin-g-entry-n-i-c9h.jpg\n[배경] 「실기평가표 해설」이 지금 쓰는 판이다(2026-12-26 대조). 불꽃 · 연기 · 지휘관은 배경에 없다 — 75장 「움직이는 조각」과 인물 조각을 위에 얹는다.\n[그을음] 이름 끝 -c6 · -c9 = 불타는 중(창 둘레 그을음), -c12 = 불 끈 뒤(위층까지 번진 그을음).\n[앞 판] 그을음 · 의료소를 더하기 전 판(-h · -i)은 그림 보관함에 남아 있다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-deploy2-nw-h-c9h.jpg · iso/t-firstin-g-request3-nw-h-c9h.jpg.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 빈 거리 = firstin-g-street-n-h-c6.jpg · 현장 도착 = firstin-g-arrive2-n-h-c7h-u.jpg · 지휘관 없는 판 = firstin-g-cmd0-nw-h-c9h.jpg · 지휘 · 무전 = firstin-g-cmd-n-i-c9h.jpg · 임무 지시 = firstin-g-assign-nw-h-c10h-u-k.webp · 추가 차량 도착 = firstin-g-request3-nw-h-c9h.jpg · 차량 배치 = firstin-g-deploy2-nw-h-c9h.jpg · 호스 끌고 진입 = firstin-g-entry-n-i-c9h.jpg\n[배경] 「실기평가표 해설」이 지금 쓰는 판이다(2026-12-26 대조). 불꽃 · 연기 · 지휘관은 배경에 없다 — 75장 「움직이는 조각」과 인물 조각을 위에 얹는다.\n[그을음] 이름 끝 -c6 · -c9 = 불타는 중(창 둘레 그을음), -c12 = 불 끈 뒤(위층까지 번진 그을음).\n[앞 판] 그을음 · 의료소를 더하기 전 판(-h · -i)은 그림 보관함에 남아 있다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-deploy2-nw-h-c9h.jpg · iso/t-firstin-g-request3-nw-h-c9h.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-arrive2-n-h-c7h-u-hm.jpg · t-firstin-g-assign-nw-h-c10h-u-k.webp · t-firstin-g-cmd-n-i-c9h.jpg · t-firstin-g-cmd0-nw-h-c9h.jpg · t-firstin-g-entry-n-i-c9h.jpg · t-firstin-g-request3-nw-h-c9h-u-k.webp",
    "tr": "morph"
   },
   {
@@ -24598,7 +24598,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-cutz2-n-h-c15h.jpg",
+     "src": "media/iso/t-firstin-g-cutz2-n-h-c15h-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -24646,7 +24646,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-rescue-n-i-c12h-u.jpg",
+     "src": "media/iso/t-firstin-g-rescue-n-i-c12h-u-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -24694,7 +24694,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-handover2-n-i-c14t-u-k.webp",
+     "src": "media/iso/t-firstin-g-handover2-n-i-c14t-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -24742,7 +24742,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-entry-n-i-c12h.jpg",
+     "src": "media/iso/t-firstin-g-entry-n-i-c12h-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -24838,7 +24838,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-cmd-w-f-i-c9h.jpg",
+     "src": "media/iso/t-firstin-g-cmd-w-f-i-c9h-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -24886,7 +24886,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-entry-w-f-i-c9h.jpg",
+     "src": "media/iso/t-firstin-g-entry-w-f-i-c9h-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -24934,7 +24934,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-cmd-w-f-i-c12h.jpg",
+     "src": "media/iso/t-firstin-g-cmd-w-f-i-c12h-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -25020,7 +25020,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 세대마다 다른 집 안 = firstin-g-cutz2-n-h-c15h.jpg · 구조 뒤 = firstin-g-rescue-n-i-c12h.jpg · 지휘권 이양 = firstin-g-handover2-n-i-c14t.jpg · 불 끈 뒤 · 출입구 = firstin-g-entry-n-i-c12h.jpg · 빈 거리 · 넓게 = firstin-g-street-w-f-h-c6.jpg · 지휘 · 넓게 = firstin-g-cmd-w-f-i-c9h.jpg · 진입 · 넓게 = firstin-g-entry-w-f-i-c9h.jpg · 불 끈 뒤 · 넓게 = firstin-g-cmd-w-f-i-c12h.jpg\n[배경] 「실기평가표 해설」이 지금 쓰는 판이다(2026-12-26 대조). 불꽃 · 연기 · 지휘관은 배경에 없다 — 75장 「움직이는 조각」과 인물 조각을 위에 얹는다.\n[그을음] 이름 끝 -c6 · -c9 = 불타는 중(창 둘레 그을음), -c12 = 불 끈 뒤(위층까지 번진 그을음).\n[앞 판] 그을음 · 의료소를 더하기 전 판(-h · -i)은 그림 보관함에 남아 있다.\n[지난 판] 지휘권 이양 firstin-g-handover2-n-i-c12h.jpg(지휘팀장 빨간 헬멧).\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-handover2-n-i-c14t.jpg · iso/t-firstin-g-rescue-n-i-c12h.jpg.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 세대마다 다른 집 안 = firstin-g-cutz2-n-h-c15h.jpg · 구조 뒤 = firstin-g-rescue-n-i-c12h.jpg · 지휘권 이양 = firstin-g-handover2-n-i-c14t.jpg · 불 끈 뒤 · 출입구 = firstin-g-entry-n-i-c12h.jpg · 빈 거리 · 넓게 = firstin-g-street-w-f-h-c6.jpg · 지휘 · 넓게 = firstin-g-cmd-w-f-i-c9h.jpg · 진입 · 넓게 = firstin-g-entry-w-f-i-c9h.jpg · 불 끈 뒤 · 넓게 = firstin-g-cmd-w-f-i-c12h.jpg\n[배경] 「실기평가표 해설」이 지금 쓰는 판이다(2026-12-26 대조). 불꽃 · 연기 · 지휘관은 배경에 없다 — 75장 「움직이는 조각」과 인물 조각을 위에 얹는다.\n[그을음] 이름 끝 -c6 · -c9 = 불타는 중(창 둘레 그을음), -c12 = 불 끈 뒤(위층까지 번진 그을음).\n[앞 판] 그을음 · 의료소를 더하기 전 판(-h · -i)은 그림 보관함에 남아 있다.\n[지난 판] 지휘권 이양 firstin-g-handover2-n-i-c12h.jpg(지휘팀장 빨간 헬멧).\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-handover2-n-i-c14t.jpg · iso/t-firstin-g-rescue-n-i-c12h.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-cmd-w-f-i-c12h.jpg · t-firstin-g-cmd-w-f-i-c9h.jpg · t-firstin-g-cutz2-n-h-c15h.jpg · t-firstin-g-entry-n-i-c12h.jpg · t-firstin-g-entry-w-f-i-c9h.jpg · t-firstin-g-handover2-n-i-c14t-u-k.webp · t-firstin-g-rescue-n-i-c12h-u.jpg",
    "tr": "morph"
   },
   {
@@ -25144,7 +25144,7 @@
      "y": 242,
      "w": 533.3333333333334,
      "h": 232,
-     "src": "media/iso/t-firstin-g-front-d-c3h.jpg",
+     "src": "media/iso/t-firstin-g-front-d-c3h-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -25192,7 +25192,7 @@
      "y": 242,
      "w": 533.3333333333334,
      "h": 232,
-     "src": "media/iso/t-firstin-g-entry-i-c9h.jpg",
+     "src": "media/iso/t-firstin-g-entry-i-c9h-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -25240,7 +25240,7 @@
      "y": 242,
      "w": 533.3333333333334,
      "h": 232,
-     "src": "media/iso/t-firstin-g-handover2-i-c9t-u-k.webp",
+     "src": "media/iso/t-firstin-g-handover2-i-c9t-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -25455,7 +25455,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 표지 · 정면 = firstin-g-front-d-c3h.jpg · 진입 · 가까이 = firstin-g-entry-i-c9h.jpg · 이양 · 가까이 = firstin-g-handover2-i-c9t.jpg · 정리 · 가까이 = firstin-g-after-f-eh.jpg · 출동 중 · 가까이 = firstin-g-enroute-f-g.jpg\n[배경] 「실기평가표 해설」이 지금 쓰는 판이다(2026-12-26 대조). 불꽃 · 연기 · 지휘관은 배경에 없다 — 75장 「움직이는 조각」과 인물 조각을 위에 얹는다.\n[그을음] 이름 끝 -c6 · -c9 = 불타는 중(창 둘레 그을음), -c12 = 불 끈 뒤(위층까지 번진 그을음).\n[앞 판] 그을음 · 의료소를 더하기 전 판(-h · -i)은 그림 보관함에 남아 있다.\n[지난 판] 이양 firstin-g-handover2-i-c9h.jpg(지휘팀장 빨간 헬멧).\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-after-f-eh.jpg · iso/t-firstin-g-handover2-i-c9t.jpg.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 표지 · 정면 = firstin-g-front-d-c3h.jpg · 진입 · 가까이 = firstin-g-entry-i-c9h.jpg · 이양 · 가까이 = firstin-g-handover2-i-c9t.jpg · 정리 · 가까이 = firstin-g-after-f-eh.jpg · 출동 중 · 가까이 = firstin-g-enroute-f-g.jpg\n[배경] 「실기평가표 해설」이 지금 쓰는 판이다(2026-12-26 대조). 불꽃 · 연기 · 지휘관은 배경에 없다 — 75장 「움직이는 조각」과 인물 조각을 위에 얹는다.\n[그을음] 이름 끝 -c6 · -c9 = 불타는 중(창 둘레 그을음), -c12 = 불 끈 뒤(위층까지 번진 그을음).\n[앞 판] 그을음 · 의료소를 더하기 전 판(-h · -i)은 그림 보관함에 남아 있다.\n[지난 판] 이양 firstin-g-handover2-i-c9h.jpg(지휘팀장 빨간 헬멧).\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-after-f-eh.jpg · iso/t-firstin-g-handover2-i-c9t.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-entry-i-c9h.jpg · t-firstin-g-front-d-c3h.jpg · t-firstin-g-handover2-i-c9t-u-k.webp",
    "tr": "morph"
   },
   {
@@ -26029,7 +26029,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-arrive-n-hm-u-k.webp",
+     "src": "media/iso/t-firstin-g-arrive-n-hm-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -26077,7 +26077,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-arrive2-n-hm-u-k.webp",
+     "src": "media/iso/t-firstin-g-arrive2-n-hm-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -26125,7 +26125,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-cmd0-n-hm.jpg",
+     "src": "media/iso/t-firstin-g-cmd0-n-hm-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -26173,7 +26173,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-cmd-n-hm-u-k.webp",
+     "src": "media/iso/t-firstin-g-cmd-n-hm-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -26307,7 +26307,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 빈 거리 = firstin-g-street-n.jpg · 출동 길 = firstin-g-road2.jpg · 출동 중 = firstin-g-enroute2.jpg · 현장 도착 = firstin-g-arrive-n.jpg · 도착 · 지휘관 하차 = firstin-g-arrive2-n.jpg · 지휘관 없는 판 = firstin-g-cmd0-n.jpg · 지휘 · 무전 = firstin-g-cmd-n.jpg · 임무 지시 = firstin-g-assign-n.jpg\n[판] 같은 장면을 시간대별로 만들었다: 낮(-n) → 해 질 녘(-d) → 저녁 · 구급차와 임시의료소까지(-e → -h → -i). 넓게 본 판은 -nw · -w-f.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-arrive-n-hm.jpg · iso/t-firstin-g-arrive2-n-hm.jpg · iso/t-firstin-g-assign-n-hm.jpg · iso/t-firstin-g-cmd-n-hm.jpg.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 빈 거리 = firstin-g-street-n.jpg · 출동 길 = firstin-g-road2.jpg · 출동 중 = firstin-g-enroute2.jpg · 현장 도착 = firstin-g-arrive-n.jpg · 도착 · 지휘관 하차 = firstin-g-arrive2-n.jpg · 지휘관 없는 판 = firstin-g-cmd0-n.jpg · 지휘 · 무전 = firstin-g-cmd-n.jpg · 임무 지시 = firstin-g-assign-n.jpg\n[판] 같은 장면을 시간대별로 만들었다: 낮(-n) → 해 질 녘(-d) → 저녁 · 구급차와 임시의료소까지(-e → -h → -i). 넓게 본 판은 -nw · -w-f.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-arrive-n-hm.jpg · iso/t-firstin-g-arrive2-n-hm.jpg · iso/t-firstin-g-assign-n-hm.jpg · iso/t-firstin-g-cmd-n-hm.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-arrive-n-hm-u-k.webp · t-firstin-g-arrive2-n-hm-u-k.webp · t-firstin-g-cmd-n-hm-u-k.webp · t-firstin-g-cmd0-n-hm.jpg",
    "tr": "morph"
   },
   {
@@ -26431,7 +26431,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-request-n-hm-u-k.webp",
+     "src": "media/iso/t-firstin-g-request-n-hm-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -26527,7 +26527,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-entry-n-hm.jpg",
+     "src": "media/iso/t-firstin-g-entry-n-hm-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -26575,7 +26575,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-cutz2-n-hm.jpg",
+     "src": "media/iso/t-firstin-g-cutz2-n-hm-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -26623,7 +26623,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-rescue-n-hm-u-k.webp",
+     "src": "media/iso/t-firstin-g-rescue-n-hm-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -26671,7 +26671,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-handover-n-hm-u-k.webp",
+     "src": "media/iso/t-firstin-g-handover-n-hm-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -26719,7 +26719,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-handover2-n-hm2-u-k.webp",
+     "src": "media/iso/t-firstin-g-handover2-n-hm2-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -26853,7 +26853,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 추가 차량 도착 = firstin-g-request-n.jpg · 차량 배치 = firstin-g-deploy-n.jpg · 호스 끌고 진입 = firstin-g-entry-n.jpg · 건물 속이 보이는 판 = firstin-g-cutz2-n.jpg · 구조 뒤 = firstin-g-rescue-n.jpg · 지휘권 이양 ① = firstin-g-handover-n.jpg · 지휘권 이양 ② = firstin-g-handover2-n.jpg · 진압 뒤 정리 = firstin-g-after-n.jpg\n[판] 같은 장면을 시간대별로 만들었다: 낮(-n) → 해 질 녘(-d) → 저녁 · 구급차와 임시의료소까지(-e → -h → -i). 넓게 본 판은 -nw · -w-f.\n[지난 판] 지휘권 이양 ② iso/t-firstin-g-handover2-n-hm.jpg(지휘팀장 빨간 헬멧).\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-after-n-hm.jpg · iso/t-firstin-g-deploy-n-hm.jpg · iso/t-firstin-g-handover-n-hm.jpg · iso/t-firstin-g-handover2-n-hm2.jpg · iso/t-firstin-g-request-n-hm.jpg · iso/t-firstin-g-rescue-n-hm.jpg.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 추가 차량 도착 = firstin-g-request-n.jpg · 차량 배치 = firstin-g-deploy-n.jpg · 호스 끌고 진입 = firstin-g-entry-n.jpg · 건물 속이 보이는 판 = firstin-g-cutz2-n.jpg · 구조 뒤 = firstin-g-rescue-n.jpg · 지휘권 이양 ① = firstin-g-handover-n.jpg · 지휘권 이양 ② = firstin-g-handover2-n.jpg · 진압 뒤 정리 = firstin-g-after-n.jpg\n[판] 같은 장면을 시간대별로 만들었다: 낮(-n) → 해 질 녘(-d) → 저녁 · 구급차와 임시의료소까지(-e → -h → -i). 넓게 본 판은 -nw · -w-f.\n[지난 판] 지휘권 이양 ② iso/t-firstin-g-handover2-n-hm.jpg(지휘팀장 빨간 헬멧).\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-after-n-hm.jpg · iso/t-firstin-g-deploy-n-hm.jpg · iso/t-firstin-g-handover-n-hm.jpg · iso/t-firstin-g-handover2-n-hm2.jpg · iso/t-firstin-g-request-n-hm.jpg · iso/t-firstin-g-rescue-n-hm.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-cutz2-n-hm.jpg · t-firstin-g-entry-n-hm.jpg · t-firstin-g-handover-n-hm-u-k.webp · t-firstin-g-handover2-n-hm2-u-k.webp · t-firstin-g-request-n-hm-u-k.webp · t-firstin-g-rescue-n-hm-u-k.webp",
    "tr": "morph"
   },
   {
@@ -26977,7 +26977,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-cmd0-nw-hm.jpg",
+     "src": "media/iso/t-firstin-g-cmd0-nw-hm-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -27025,7 +27025,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-cmd-nw-hm-u-k.webp",
+     "src": "media/iso/t-firstin-g-cmd-nw-hm-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -27121,7 +27121,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-request-nw-hm-u-k.webp",
+     "src": "media/iso/t-firstin-g-request-nw-hm-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -27217,7 +27217,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-entry-nw-hm.jpg",
+     "src": "media/iso/t-firstin-g-entry-nw-hm-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -27313,7 +27313,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-cmd-w-f-hm-u-k.webp",
+     "src": "media/iso/t-firstin-g-cmd-w-f-hm-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -27399,7 +27399,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 지휘관 없는 판 = firstin-g-cmd0-nw.jpg · 지휘 = firstin-g-cmd-nw.jpg · 임무 지시 = firstin-g-assign-nw.jpg · 추가 차량 도착 = firstin-g-request-nw.jpg · 차량 배치 = firstin-g-deploy-nw.jpg · 진입 = firstin-g-entry-nw.jpg · 빈 거리 · 옆길까지 = firstin-g-street-w-f.jpg · 지휘 · 옆길까지 = firstin-g-cmd-w-f.jpg\n[판] 같은 장면을 시간대별로 만들었다: 낮(-n) → 해 질 녘(-d) → 저녁 · 구급차와 임시의료소까지(-e → -h → -i). 넓게 본 판은 -nw · -w-f.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-assign-nw-hm.jpg · iso/t-firstin-g-cmd-nw-hm.jpg · iso/t-firstin-g-cmd-w-f-hm.jpg · iso/t-firstin-g-deploy-nw-hm.jpg · iso/t-firstin-g-request-nw-hm.jpg.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 지휘관 없는 판 = firstin-g-cmd0-nw.jpg · 지휘 = firstin-g-cmd-nw.jpg · 임무 지시 = firstin-g-assign-nw.jpg · 추가 차량 도착 = firstin-g-request-nw.jpg · 차량 배치 = firstin-g-deploy-nw.jpg · 진입 = firstin-g-entry-nw.jpg · 빈 거리 · 옆길까지 = firstin-g-street-w-f.jpg · 지휘 · 옆길까지 = firstin-g-cmd-w-f.jpg\n[판] 같은 장면을 시간대별로 만들었다: 낮(-n) → 해 질 녘(-d) → 저녁 · 구급차와 임시의료소까지(-e → -h → -i). 넓게 본 판은 -nw · -w-f.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-assign-nw-hm.jpg · iso/t-firstin-g-cmd-nw-hm.jpg · iso/t-firstin-g-cmd-w-f-hm.jpg · iso/t-firstin-g-deploy-nw-hm.jpg · iso/t-firstin-g-request-nw-hm.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-cmd-nw-hm-u-k.webp · t-firstin-g-cmd-w-f-hm-u-k.webp · t-firstin-g-cmd0-nw-hm.jpg · t-firstin-g-entry-nw-hm.jpg · t-firstin-g-request-nw-hm-u-k.webp",
    "tr": "morph"
   },
   {
@@ -27523,7 +27523,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-entry-w-f-hm.jpg",
+     "src": "media/iso/t-firstin-g-entry-w-f-hm-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -27571,7 +27571,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-cmd0-w-hm.jpg",
+     "src": "media/iso/t-firstin-g-cmd0-w-hm-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -27715,7 +27715,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-cut1-w-hm-u.jpg",
+     "src": "media/iso/t-firstin-g-cut1-w-hm-u-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -27763,7 +27763,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-entry-w-r-hm.jpg",
+     "src": "media/iso/t-firstin-g-entry-w-r-hm-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -27811,7 +27811,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-cmd-wr-hm-u.jpg",
+     "src": "media/iso/t-firstin-g-cmd-wr-hm-u-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -27945,7 +27945,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 진입 · 옆길까지 = firstin-g-entry-w-f.jpg · 받침 · 지휘관 없음 = firstin-g-cmd0-w.jpg · 받침 · 임무 지시 = firstin-g-assign-w.jpg · 받침 · 배치 = firstin-g-deploy-w.jpg · 받침 · 단면 = firstin-g-cut1-w.jpg · 받침 · 옥상 사람 = firstin-g-entry-w-r.jpg · 받침 · 왼쪽 비움 = firstin-g-cmd-wr.jpg · 옥상 가까이 = firstin-g-roof-r.jpg\n[판] 같은 장면을 시간대별로 만들었다: 낮(-n) → 해 질 녘(-d) → 저녁 · 구급차와 임시의료소까지(-e → -h → -i). 넓게 본 판은 -nw · -w-f.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-assign-w-hm.jpg · iso/t-firstin-g-cmd-wr-hm.jpg · iso/t-firstin-g-cut1-w-hm.jpg · iso/t-firstin-g-deploy-w-hm.jpg.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 진입 · 옆길까지 = firstin-g-entry-w-f.jpg · 받침 · 지휘관 없음 = firstin-g-cmd0-w.jpg · 받침 · 임무 지시 = firstin-g-assign-w.jpg · 받침 · 배치 = firstin-g-deploy-w.jpg · 받침 · 단면 = firstin-g-cut1-w.jpg · 받침 · 옥상 사람 = firstin-g-entry-w-r.jpg · 받침 · 왼쪽 비움 = firstin-g-cmd-wr.jpg · 옥상 가까이 = firstin-g-roof-r.jpg\n[판] 같은 장면을 시간대별로 만들었다: 낮(-n) → 해 질 녘(-d) → 저녁 · 구급차와 임시의료소까지(-e → -h → -i). 넓게 본 판은 -nw · -w-f.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-assign-w-hm.jpg · iso/t-firstin-g-cmd-wr-hm.jpg · iso/t-firstin-g-cut1-w-hm.jpg · iso/t-firstin-g-deploy-w-hm.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-cmd-wr-hm-u.jpg · t-firstin-g-cmd0-w-hm.jpg · t-firstin-g-cut1-w-hm-u.jpg · t-firstin-g-entry-w-f-hm.jpg · t-firstin-g-entry-w-r-hm.jpg",
    "tr": "morph"
   },
   {
@@ -28117,7 +28117,7 @@
      "y": 242,
      "w": 820.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-cmd-w2-hm-u-k.webp",
+     "src": "media/iso/t-firstin-g-cmd-w2-hm-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -28165,7 +28165,7 @@
      "y": 568,
      "w": 820.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-entry-w2-hm.jpg",
+     "src": "media/iso/t-firstin-g-entry-w2-hm-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -28213,7 +28213,7 @@
      "y": 568,
      "w": 820.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-handover-w2-hm-u-k.webp",
+     "src": "media/iso/t-firstin-g-handover-w2-hm-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -28299,7 +28299,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 동네 · 빈 거리 = firstin-g-street-w2.jpg · 동네 · 지휘 = firstin-g-cmd-w2.jpg · 동네 · 진입 = firstin-g-entry-w2.jpg · 동네 · 이양 = firstin-g-handover-w2.jpg\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-cmd-w2-hm.jpg · iso/t-firstin-g-handover-w2-hm.jpg.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 동네 · 빈 거리 = firstin-g-street-w2.jpg · 동네 · 지휘 = firstin-g-cmd-w2.jpg · 동네 · 진입 = firstin-g-entry-w2.jpg · 동네 · 이양 = firstin-g-handover-w2.jpg\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-cmd-w2-hm.jpg · iso/t-firstin-g-handover-w2-hm.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-cmd-w2-hm-u-k.webp · t-firstin-g-entry-w2-hm.jpg · t-firstin-g-handover-w2-hm-u-k.webp",
    "tr": "morph"
   },
   {
@@ -28615,7 +28615,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-arrive2-n-d-hm-u-k.webp",
+     "src": "media/iso/t-firstin-g-arrive2-n-d-hm-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -28663,7 +28663,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-cmd0-nw-d-hm.jpg",
+     "src": "media/iso/t-firstin-g-cmd0-nw-d-hm-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -28711,7 +28711,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-cmd-n-d-hm-u-k.webp",
+     "src": "media/iso/t-firstin-g-cmd-n-d-hm-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -28845,7 +28845,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 빈 거리 = firstin-g-street-n-d.jpg · 출동 길 = firstin-g-road2-d.jpg · 출동 중 ① = firstin-g-enroute2-d.jpg · 출동 중 ② = firstin-g-enroute3-e.jpg · 현장 도착 = firstin-g-arrive2-n-d.jpg · 지휘관 없는 판 = firstin-g-cmd0-nw-d.jpg · 지휘 · 무전 = firstin-g-cmd-n-d.jpg · 임무 지시 = firstin-g-assign-nw-d.jpg\n[판] 같은 장면을 시간대별로 만들었다: 낮(-n) → 해 질 녘(-d) → 저녁 · 구급차와 임시의료소까지(-e → -h → -i). 넓게 본 판은 -nw · -w-f.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-arrive2-n-d-hm.jpg · iso/t-firstin-g-assign-nw-d-hm.jpg · iso/t-firstin-g-cmd-n-d-hm.jpg.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 빈 거리 = firstin-g-street-n-d.jpg · 출동 길 = firstin-g-road2-d.jpg · 출동 중 ① = firstin-g-enroute2-d.jpg · 출동 중 ② = firstin-g-enroute3-e.jpg · 현장 도착 = firstin-g-arrive2-n-d.jpg · 지휘관 없는 판 = firstin-g-cmd0-nw-d.jpg · 지휘 · 무전 = firstin-g-cmd-n-d.jpg · 임무 지시 = firstin-g-assign-nw-d.jpg\n[판] 같은 장면을 시간대별로 만들었다: 낮(-n) → 해 질 녘(-d) → 저녁 · 구급차와 임시의료소까지(-e → -h → -i). 넓게 본 판은 -nw · -w-f.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-arrive2-n-d-hm.jpg · iso/t-firstin-g-assign-nw-d-hm.jpg · iso/t-firstin-g-cmd-n-d-hm.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-arrive2-n-d-hm-u-k.webp · t-firstin-g-cmd-n-d-hm-u-k.webp · t-firstin-g-cmd0-nw-d-hm.jpg",
    "tr": "morph"
   },
   {
@@ -28969,7 +28969,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-request-nw-d-hm-u-k.webp",
+     "src": "media/iso/t-firstin-g-request-nw-d-hm-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -29065,7 +29065,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-entry-n-d-hm.jpg",
+     "src": "media/iso/t-firstin-g-entry-n-d-hm-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -29113,7 +29113,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-cutz2-n-d-hm.jpg",
+     "src": "media/iso/t-firstin-g-cutz2-n-d-hm-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -29161,7 +29161,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-rescue-n-d-hm-u-k.webp",
+     "src": "media/iso/t-firstin-g-rescue-n-d-hm-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -29209,7 +29209,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-handover-n-d-hm-u-k.webp",
+     "src": "media/iso/t-firstin-g-handover-n-d-hm-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -29391,7 +29391,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 추가 차량 도착 = firstin-g-request-nw-d.jpg · 차량 배치 = firstin-g-deploy-nw-d.jpg · 호스 끌고 진입 = firstin-g-entry-n-d.jpg · 건물 속이 보이는 판 = firstin-g-cutz2-n-d.jpg · 구조 뒤 = firstin-g-rescue-n-d.jpg · 지휘권 이양 = firstin-g-handover-n-d.jpg · 진압 뒤 정리 = firstin-g-after-n-d.jpg · 옥상 구조대상자 = firstin-g-roof-r-d.jpg\n[판] 같은 장면을 시간대별로 만들었다: 낮(-n) → 해 질 녘(-d) → 저녁 · 구급차와 임시의료소까지(-e → -h → -i). 넓게 본 판은 -nw · -w-f.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-after-n-d-hm.jpg · iso/t-firstin-g-deploy-nw-d-hm.jpg · iso/t-firstin-g-handover-n-d-hm.jpg · iso/t-firstin-g-request-nw-d-hm.jpg · iso/t-firstin-g-rescue-n-d-hm.jpg.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 추가 차량 도착 = firstin-g-request-nw-d.jpg · 차량 배치 = firstin-g-deploy-nw-d.jpg · 호스 끌고 진입 = firstin-g-entry-n-d.jpg · 건물 속이 보이는 판 = firstin-g-cutz2-n-d.jpg · 구조 뒤 = firstin-g-rescue-n-d.jpg · 지휘권 이양 = firstin-g-handover-n-d.jpg · 진압 뒤 정리 = firstin-g-after-n-d.jpg · 옥상 구조대상자 = firstin-g-roof-r-d.jpg\n[판] 같은 장면을 시간대별로 만들었다: 낮(-n) → 해 질 녘(-d) → 저녁 · 구급차와 임시의료소까지(-e → -h → -i). 넓게 본 판은 -nw · -w-f.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-after-n-d-hm.jpg · iso/t-firstin-g-deploy-nw-d-hm.jpg · iso/t-firstin-g-handover-n-d-hm.jpg · iso/t-firstin-g-request-nw-d-hm.jpg · iso/t-firstin-g-rescue-n-d-hm.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-cutz2-n-d-hm.jpg · t-firstin-g-entry-n-d-hm.jpg · t-firstin-g-handover-n-d-hm-u-k.webp · t-firstin-g-request-nw-d-hm-u-k.webp · t-firstin-g-rescue-n-d-hm-u-k.webp",
    "tr": "morph"
   },
   {
@@ -29515,7 +29515,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-front-d-hm-u.jpg",
+     "src": "media/iso/t-firstin-g-front-d-hm-u-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -29563,7 +29563,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-cmd-d-hm-u-k.webp",
+     "src": "media/iso/t-firstin-g-cmd-d-hm-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -29611,7 +29611,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-entry-d-hm.jpg",
+     "src": "media/iso/t-firstin-g-entry-d-hm-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -29659,7 +29659,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-handover-d-hm-u-k.webp",
+     "src": "media/iso/t-firstin-g-handover-d-hm-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -29707,7 +29707,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-entry-nw-d-hm.jpg",
+     "src": "media/iso/t-firstin-g-entry-nw-d-hm-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -29803,7 +29803,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-cmd-w-f-d-hm-u-k.webp",
+     "src": "media/iso/t-firstin-g-cmd-w-f-d-hm-u-k-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -29851,7 +29851,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-entry-w-f-d-hm.jpg",
+     "src": "media/iso/t-firstin-g-entry-w-f-d-hm-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -29937,7 +29937,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 표지 · 정면 = firstin-g-front-d.jpg · 지휘 · 가까이 = firstin-g-cmd-d.jpg · 진입 · 가까이 = firstin-g-entry-d.jpg · 이양 · 가까이 = firstin-g-handover-d.jpg · 진입 · 넓게 = firstin-g-entry-nw-d.jpg · 빈 거리 · 넓게 = firstin-g-street-w-f-d.jpg · 지휘 · 넓게 = firstin-g-cmd-w-f-d.jpg · 진입 · 옆길까지 = firstin-g-entry-w-f-d.jpg\n[판] 같은 장면을 시간대별로 만들었다: 낮(-n) → 해 질 녘(-d) → 저녁 · 구급차와 임시의료소까지(-e → -h → -i). 넓게 본 판은 -nw · -w-f.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-cmd-d-hm.jpg · iso/t-firstin-g-cmd-w-f-d-hm.jpg · iso/t-firstin-g-front-d-hm.jpg · iso/t-firstin-g-handover-d-hm.jpg.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 표지 · 정면 = firstin-g-front-d.jpg · 지휘 · 가까이 = firstin-g-cmd-d.jpg · 진입 · 가까이 = firstin-g-entry-d.jpg · 이양 · 가까이 = firstin-g-handover-d.jpg · 진입 · 넓게 = firstin-g-entry-nw-d.jpg · 빈 거리 · 넓게 = firstin-g-street-w-f-d.jpg · 지휘 · 넓게 = firstin-g-cmd-w-f-d.jpg · 진입 · 옆길까지 = firstin-g-entry-w-f-d.jpg\n[판] 같은 장면을 시간대별로 만들었다: 낮(-n) → 해 질 녘(-d) → 저녁 · 구급차와 임시의료소까지(-e → -h → -i). 넓게 본 판은 -nw · -w-f.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-cmd-d-hm.jpg · iso/t-firstin-g-cmd-w-f-d-hm.jpg · iso/t-firstin-g-front-d-hm.jpg · iso/t-firstin-g-handover-d-hm.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-cmd-d-hm-u-k.webp · t-firstin-g-cmd-w-f-d-hm-u-k.webp · t-firstin-g-entry-d-hm.jpg · t-firstin-g-entry-nw-d-hm.jpg · t-firstin-g-entry-w-f-d-hm.jpg · t-firstin-g-front-d-hm-u.jpg · t-firstin-g-handover-d-hm-u-k.webp",
    "tr": "morph"
   },
   {
@@ -34501,7 +34501,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/t-s-lit-cmd-h-u.webp",
+     "src": "media/iso/t-s-lit-cmd-h-u-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -34549,7 +34549,7 @@
      "y": 568,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/t-s-lit-entry-h.webp",
+     "src": "media/iso/t-s-lit-entry-h-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -34645,7 +34645,7 @@
      "y": 568,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/t-s-lit-resc-h-u.webp",
+     "src": "media/iso/t-s-lit-resc-h-u-b8.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -34827,7 +34827,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 전기차 확대 = firstin-s-lens-ev.jpg · 사다리 확대 = firstin-s-lens-ladder3.jpg · 방수구 확대 = iso/s-lens-pump-h.webp · 급수 확대 = firstin-s-lens-tank2.webp · 조명 · 지휘관 = iso/s-lit-cmd-h.webp · 조명 · 출입구 = iso/s-lit-entry-h.webp · 조명 · 이양 = firstin-s-lit-hand-w.webp · 조명 · 구조 = iso/s-lit-resc-h.webp · 조명 · 옥상 = firstin-s-lit-roof.webp · 건물 윗부분 = firstin-g-entry-top-n.png\n[쓰는 법] 「조명」 다섯은 저녁 장면 위 같은 자리에 겹치면 그곳만 밝아진다. 건물 윗부분은 드론을 가리는 덮개다.\n[지난 판] 급수 확대 firstin-s-lens-tank.webp(차 몸체가 잘려 물탱크차로 읽히지 않았다) · 사다리 확대 firstin-s-lens-ladder2.jpg · 조명 · 이양 iso/s-lit-hand-h.webp(지휘팀장 빨간 헬멧).\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-s-lit-hand-w.webp · iso/t-s-lit-cmd-h.webp · iso/t-s-lit-resc-h.webp.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 전기차 확대 = firstin-s-lens-ev.jpg · 사다리 확대 = firstin-s-lens-ladder3.jpg · 방수구 확대 = iso/s-lens-pump-h.webp · 급수 확대 = firstin-s-lens-tank2.webp · 조명 · 지휘관 = iso/s-lit-cmd-h.webp · 조명 · 출입구 = iso/s-lit-entry-h.webp · 조명 · 이양 = firstin-s-lit-hand-w.webp · 조명 · 구조 = iso/s-lit-resc-h.webp · 조명 · 옥상 = firstin-s-lit-roof.webp · 건물 윗부분 = firstin-g-entry-top-n.png\n[쓰는 법] 「조명」 다섯은 저녁 장면 위 같은 자리에 겹치면 그곳만 밝아진다. 건물 윗부분은 드론을 가리는 덮개다.\n[지난 판] 급수 확대 firstin-s-lens-tank.webp(차 몸체가 잘려 물탱크차로 읽히지 않았다) · 사다리 확대 firstin-s-lens-ladder2.jpg · 조명 · 이양 iso/s-lit-hand-h.webp(지휘팀장 빨간 헬멧).\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-s-lit-hand-w.webp · iso/t-s-lit-cmd-h.webp · iso/t-s-lit-resc-h.webp.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-s-lit-cmd-h-u.webp · t-s-lit-entry-h.webp · t-s-lit-resc-h-u.webp",
    "tr": "morph"
   },
   {
@@ -36406,7 +36406,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-cutz2-n-h-c17h.jpg",
+     "src": "media/iso/t-firstin-g-cutz2-n-h-c17h-b8.jpg",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -36636,7 +36636,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 펌프차 · 작은 판 = firstin-s-dia-pump.png · 지휘관 · 뒷모습 = firstin-s-cmdr-hd3-d.webp · 지휘관 · 왼팔 가리키기 = iso/fig-cmdr-point-l.webp · 도착 마지막 장면 = firstin-g-arrend-c.jpg · 건물 속 · 4층 구조대상자 = firstin-g-cutz2-n-h-c17h.jpg · 버스 사고 · 부드러운 끝 = iso/mci-place-soft.webp · 차량 도착 · 따라가기 = firstin-v-follow-arr-e.jpg · 방면 돌아보기 · A방면 = firstin-v-orbit-h.jpg\n[들어온 날] 2026-12-26 — 「실기평가표 해설」과 다수사상자 교안(미니어처)에서 새로 만든 것.\n[영상] 차량 도착 · 방면 돌아보기는 영상 firstin-v-follow-arr-e.mp4 · firstin-v-orbit-h.mp4 의 그림이다.\n[지난 판] 건물 속 firstin-g-cutz2-n-h-c16h.jpg · 차량 도착 firstin-v-follow-arr.jpg · -b.jpg · 드론 한 바퀴 firstin-v-orbit.jpg · 부축 iso/s-aid-1.png · 들것 iso/s-carry-1.png(움직이는 판이 다음 장에 있다).\n[함께 들어온 것] 진입 · 구조 걷기 12컷 띠(firstin-s-en12 · re12.webp).\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-fig-cmdr-point-l.webp · iso/t-firstin-s-cmdr-hd3-d.webp.\n[지난 판] 2026-12-30 에 지휘관(파랑) · 구조대원(빨강) 헬멧의 옆면 반사 조각을 실물 사진 배치(앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘)로 고쳤다. 전에 쓰던 그림: t-fig-cmdr-point-l-u.webp · t-firstin-s-cmdr-hd3-d-u.webp",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 펌프차 · 작은 판 = firstin-s-dia-pump.png · 지휘관 · 뒷모습 = firstin-s-cmdr-hd3-d.webp · 지휘관 · 왼팔 가리키기 = iso/fig-cmdr-point-l.webp · 도착 마지막 장면 = firstin-g-arrend-c.jpg · 건물 속 · 4층 구조대상자 = firstin-g-cutz2-n-h-c17h.jpg · 버스 사고 · 부드러운 끝 = iso/mci-place-soft.webp · 차량 도착 · 따라가기 = firstin-v-follow-arr-e.jpg · 방면 돌아보기 · A방면 = firstin-v-orbit-h.jpg\n[들어온 날] 2026-12-26 — 「실기평가표 해설」과 다수사상자 교안(미니어처)에서 새로 만든 것.\n[영상] 차량 도착 · 방면 돌아보기는 영상 firstin-v-follow-arr-e.mp4 · firstin-v-orbit-h.mp4 의 그림이다.\n[지난 판] 건물 속 firstin-g-cutz2-n-h-c16h.jpg · 차량 도착 firstin-v-follow-arr.jpg · -b.jpg · 드론 한 바퀴 firstin-v-orbit.jpg · 부축 iso/s-aid-1.png · 들것 iso/s-carry-1.png(움직이는 판이 다음 장에 있다).\n[함께 들어온 것] 진입 · 구조 걷기 12컷 띠(firstin-s-en12 · re12.webp).\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-fig-cmdr-point-l.webp · iso/t-firstin-s-cmdr-hd3-d.webp.\n[지난 판] 2026-12-30 에 지휘관(파랑) · 구조대원(빨강) 헬멧의 옆면 반사 조각을 실물 사진 배치(앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘)로 고쳤다. 전에 쓰던 그림: t-fig-cmdr-point-l-u.webp · t-firstin-s-cmdr-hd3-d-u.webp\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-cutz2-n-h-c17h.jpg",
    "tr": "morph"
   },
   {
@@ -37306,7 +37306,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-cmd-n-i-c12h.jpg",
+     "src": "media/iso/t-firstin-g-cmd-n-i-c12h-b8.jpg",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -37354,7 +37354,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-entry-n-i-c11h.jpg",
+     "src": "media/iso/t-firstin-g-entry-n-i-c11h-b8.jpg",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -37450,7 +37450,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-entry-nw-h-c9h.jpg",
+     "src": "media/iso/t-firstin-g-entry-nw-h-c9h-b8.jpg",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -37728,7 +37728,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 불 끈 뒤 · 지휘 = firstin-g-cmd-n-i-c12h.jpg · 진입 · 골목 어둡게 = firstin-g-entry-n-i-c11h.jpg · 차량 배치 · 넓게 = firstin-g-deploy-nw-h-c9k.jpg · 진입 · 넓게 = firstin-g-entry-nw-h-c9h.jpg · 고가사다리차 · 저녁 = iso/s-aerial-e.png · 후착 펌프차 = firstin-s-late-pump-f.png · 구급차 · 새 판 = iso/mci-amb-mini.png · 진압 호스 = firstin-s-atk-c.webp\n[들어온 날] 2026-12-27 — 「실기평가표 해설」(배경 넷 · 사다리차 · 펌프차 · 호스)과 다수사상자 교안(구급차)이 지금 쓰는 판.\n[그림] 배경 넷은 건물 앞이 보이게 당겨 자른 작은 판이다. 원본은 동네 전체가 보인다. 「골목 어둡게」는 왼쪽 골목 전기차를 어둡게 한 판으로, 전기차 조명을 따로 얹을 때 쓴다.\n[고친 것] 고가사다리차는 바구니 둘레의 나뭇잎 조각과 바퀴 밑 도로 조각을 지운 판이다(tools/iso-ref/piecefix7.py, 원본 firstin-s-aerial.png). 후착 펌프차는 네모나게 잘려 보이던 그림자 끝을 풀었다(원본 firstin-s-late-pump-d.png).\n[확인 필요] 구급차 새 판의 도색이 인천 현행 구급차와 같은지 확인하지 못했다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-deploy-nw-h-c9k.jpg.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 불 끈 뒤 · 지휘 = firstin-g-cmd-n-i-c12h.jpg · 진입 · 골목 어둡게 = firstin-g-entry-n-i-c11h.jpg · 차량 배치 · 넓게 = firstin-g-deploy-nw-h-c9k.jpg · 진입 · 넓게 = firstin-g-entry-nw-h-c9h.jpg · 고가사다리차 · 저녁 = iso/s-aerial-e.png · 후착 펌프차 = firstin-s-late-pump-f.png · 구급차 · 새 판 = iso/mci-amb-mini.png · 진압 호스 = firstin-s-atk-c.webp\n[들어온 날] 2026-12-27 — 「실기평가표 해설」(배경 넷 · 사다리차 · 펌프차 · 호스)과 다수사상자 교안(구급차)이 지금 쓰는 판.\n[그림] 배경 넷은 건물 앞이 보이게 당겨 자른 작은 판이다. 원본은 동네 전체가 보인다. 「골목 어둡게」는 왼쪽 골목 전기차를 어둡게 한 판으로, 전기차 조명을 따로 얹을 때 쓴다.\n[고친 것] 고가사다리차는 바구니 둘레의 나뭇잎 조각과 바퀴 밑 도로 조각을 지운 판이다(tools/iso-ref/piecefix7.py, 원본 firstin-s-aerial.png). 후착 펌프차는 네모나게 잘려 보이던 그림자 끝을 풀었다(원본 firstin-s-late-pump-d.png).\n[확인 필요] 구급차 새 판의 도색이 인천 현행 구급차와 같은지 확인하지 못했다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-deploy-nw-h-c9k.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-cmd-n-i-c12h.jpg · t-firstin-g-entry-n-i-c11h.jpg · t-firstin-g-entry-nw-h-c9h.jpg",
    "tr": "morph"
   },
   {
@@ -39040,7 +39040,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-ex-safety-k-h5.webp",
+     "src": "media/iso/t-firstin-g-ex-safety-k-h5-b8.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -39366,7 +39366,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 지휘관 가까이 · 지시 = firstin-s-key-do-v-u5.webp · 지휘관 가까이 · 무전 = firstin-s-key-say-v.webp · 인원점검 · 세로 배경 = firstin-g-ex-safety-k-h5.webp · 통제석 네 자리 = firstin-floor3d-still-d2.jpg · 훈련장 한 층 배치 = firstin-floor3d-still-d4.jpg · 아파트 = firstin-s-how-apt.webp · 노래방 = firstin-s-how-sing.webp · 공사장 = firstin-s-how-site.webp\n[들어온 날] 2026-12-28 — 「실기평가표 해설」이 지금 쓰는 판.\n[쓰는 법] 지휘관 가까이 두 컷은 허리 아래가 부드럽게 끝난다 — 화면 아래나 칸 아래에 붙여 쓴다. 세로 배경은 원본이 2000×2160 이라 화면 한쪽 절반을 채울 때 맞고, 여기서는 가운데만 잘라 보였다.\n[추첨 건물] 빌라 · 고시원은 「새 조각 ⑤」에 있어 이것으로 다섯 채가 모두 실렸다.\n[층 배치] 입체 모형 화면에서 멈춘 그림이고 방 이름표가 그림에 박혀 있다. 방 배치 · 자리 수가 실제 건물과 같은지는 이 교안에서 확인하지 않았다(확인 필요).\n[노래방 글자] 간판 글자는 추첨 건물을 알아보게 하려고 남긴 것이다 — 새로 그리는 장면에는 119 말고 글자를 넣지 않는다.\n[지난 판] 통제석 firstin-floor3d-still-a2 · -b2.jpg, 층 배치 firstin-floor3d-still-a4 · -b4 · -c4.jpg(사람이 뒷모습 그림이던 판).\n[지난 판] 2026-12-30 에 해설집과 같은 새 판으로 맞췄다(진압대원 헬멧은 실물 사진 기준 — 옆면 반사 조각이 앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘). 전에 쓰던 그림: firstin-g-ex-safety.jpg",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 지휘관 가까이 · 지시 = firstin-s-key-do-v-u5.webp · 지휘관 가까이 · 무전 = firstin-s-key-say-v.webp · 인원점검 · 세로 배경 = firstin-g-ex-safety-k-h5.webp · 통제석 네 자리 = firstin-floor3d-still-d2.jpg · 훈련장 한 층 배치 = firstin-floor3d-still-d4.jpg · 아파트 = firstin-s-how-apt.webp · 노래방 = firstin-s-how-sing.webp · 공사장 = firstin-s-how-site.webp\n[들어온 날] 2026-12-28 — 「실기평가표 해설」이 지금 쓰는 판.\n[쓰는 법] 지휘관 가까이 두 컷은 허리 아래가 부드럽게 끝난다 — 화면 아래나 칸 아래에 붙여 쓴다. 세로 배경은 원본이 2000×2160 이라 화면 한쪽 절반을 채울 때 맞고, 여기서는 가운데만 잘라 보였다.\n[추첨 건물] 빌라 · 고시원은 「새 조각 ⑤」에 있어 이것으로 다섯 채가 모두 실렸다.\n[층 배치] 입체 모형 화면에서 멈춘 그림이고 방 이름표가 그림에 박혀 있다. 방 배치 · 자리 수가 실제 건물과 같은지는 이 교안에서 확인하지 않았다(확인 필요).\n[노래방 글자] 간판 글자는 추첨 건물을 알아보게 하려고 남긴 것이다 — 새로 그리는 장면에는 119 말고 글자를 넣지 않는다.\n[지난 판] 통제석 firstin-floor3d-still-a2 · -b2.jpg, 층 배치 firstin-floor3d-still-a4 · -b4 · -c4.jpg(사람이 뒷모습 그림이던 판).\n[지난 판] 2026-12-30 에 해설집과 같은 새 판으로 맞췄다(진압대원 헬멧은 실물 사진 기준 — 옆면 반사 조각이 앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘). 전에 쓰던 그림: firstin-g-ex-safety.jpg\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-ex-safety-k-h5.webp",
    "tr": "morph"
   },
   {
@@ -46160,7 +46160,7 @@
      "y": 242,
      "w": 390,
      "h": 421,
-     "src": "media/iso/t-firstin-g-ex-radio.jpg",
+     "src": "media/iso/t-firstin-g-ex-radio-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -46316,7 +46316,7 @@
      }
     ]
    },
-   "notes": "[클릭 1] 결론.\n[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 차량 배치 · 급수 = firstin-g-ex-deploy-k-h5.webp · 방수 = firstin-g-ex-assign-b-k-h5.webp · 지휘관 무전 = firstin-g-ex-radio.jpg · 사다리차 도착 = firstin-g-ex-request.jpg\n[크기] 원본은 네 장 모두 2000×2160 — 발표 화면(1920×1080)의 오른쪽이나 왼쪽 절반(960×1080 안팎)에 맞는다. 다섯째 세로 배경 「인원점검」(firstin-g-ex-safety.jpg)은 「새 조각 ⑦」에 있다.\n[쓰인 곳] 「실기평가표 해설」의 예시 답안 장(2026-12-28 기준 36 · 38 · 40 · 47쪽).\n[지난 판] 방수 = firstin-g-ex-assign.jpg.\n[주의] 저녁 장면이라 낮 배경 장과 섞지 않는다.\n[지난 판] 2026-12-30 에 해설집과 같은 새 판으로 맞췄다(진압대원 헬멧은 실물 사진 기준 — 옆면 반사 조각이 앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘). 전에 쓰던 그림: firstin-g-ex-assign-b-k.webp · firstin-g-ex-deploy.jpg",
+   "notes": "[클릭 1] 결론.\n[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 차량 배치 · 급수 = firstin-g-ex-deploy-k-h5.webp · 방수 = firstin-g-ex-assign-b-k-h5.webp · 지휘관 무전 = firstin-g-ex-radio.jpg · 사다리차 도착 = firstin-g-ex-request.jpg\n[크기] 원본은 네 장 모두 2000×2160 — 발표 화면(1920×1080)의 오른쪽이나 왼쪽 절반(960×1080 안팎)에 맞는다. 다섯째 세로 배경 「인원점검」(firstin-g-ex-safety.jpg)은 「새 조각 ⑦」에 있다.\n[쓰인 곳] 「실기평가표 해설」의 예시 답안 장(2026-12-28 기준 36 · 38 · 40 · 47쪽).\n[지난 판] 방수 = firstin-g-ex-assign.jpg.\n[주의] 저녁 장면이라 낮 배경 장과 섞지 않는다.\n[지난 판] 2026-12-30 에 해설집과 같은 새 판으로 맞췄다(진압대원 헬멧은 실물 사진 기준 — 옆면 반사 조각이 앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘). 전에 쓰던 그림: firstin-g-ex-assign-b-k.webp · firstin-g-ex-deploy.jpg\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-ex-radio.jpg",
    "tr": "morph"
   },
   {
@@ -46499,7 +46499,7 @@
      "y": 242,
      "w": 533,
      "h": 421,
-     "src": "media/iso/t-firstin-g-ex-risk.jpg",
+     "src": "media/iso/t-firstin-g-ex-risk-b8.jpg",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -46655,7 +46655,7 @@
      }
     ]
    },
-   "notes": "[클릭 1] 결론.\n[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 층별 단면 = firstin-g-ex-priority-k-h5.webp · 2차 위험 = firstin-g-ex-risk.jpg · 지휘권 인수인계 = firstin-g-ex-handover-b-u5.webp\n[크기] 층별 단면 · 2차 위험은 2000×2160, 인수인계는 1600×1727. 여기서는 가운데만 잘라 보였다 — 원본은 위아래가 더 있다.\n[쓰인 곳] 「실기평가표 해설」의 전술 우선순위 · 위험성 평가 · 지휘권 이양 장.\n[주의] 저녁 장면이라 낮 배경 장과 섞지 않는다. 층마다 벌어지는 일은 교육용 가상 장면이다.\n[지난 판] 2026-12-30 에 해설집과 같은 새 판으로 맞췄다(진압대원 헬멧은 실물 사진 기준 — 옆면 반사 조각이 앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘). 전에 쓰던 그림: firstin-g-ex-priority.jpg",
+   "notes": "[클릭 1] 결론.\n[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 층별 단면 = firstin-g-ex-priority-k-h5.webp · 2차 위험 = firstin-g-ex-risk.jpg · 지휘권 인수인계 = firstin-g-ex-handover-b-u5.webp\n[크기] 층별 단면 · 2차 위험은 2000×2160, 인수인계는 1600×1727. 여기서는 가운데만 잘라 보였다 — 원본은 위아래가 더 있다.\n[쓰인 곳] 「실기평가표 해설」의 전술 우선순위 · 위험성 평가 · 지휘권 이양 장.\n[주의] 저녁 장면이라 낮 배경 장과 섞지 않는다. 층마다 벌어지는 일은 교육용 가상 장면이다.\n[지난 판] 2026-12-30 에 해설집과 같은 새 판으로 맞췄다(진압대원 헬멧은 실물 사진 기준 — 옆면 반사 조각이 앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘). 전에 쓰던 그림: firstin-g-ex-priority.jpg\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-ex-risk.jpg",
    "tr": "morph"
   },
   {
@@ -50818,5 +50818,5 @@
    "tr": "morph"
   }
  ],
- "modified": "2026-12-30T22:05:45.000Z"
+ "modified": "2026-12-30T22:51:16.000Z"
 }

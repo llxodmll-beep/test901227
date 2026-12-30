@@ -21,10 +21,16 @@ KP = [(135, 300), (145, 190), (170, 120), (230, 60), (320, 25), (380, 10), (440,
 BP = [(108, 64), (107, 50), (110, 38), (117, 26), (127, 16), (138, 9), (152, 4), (172, 5), (192, 14), (204, 26), (210, 40), (215, 60), (216, 84), (206, 92), (209, 99), (219, 112), (214, 120), (195, 122.5), (184, 126), (145, 127.5), (138, 121), (139.5, 111), (146, 93), (138, 87), (130, 79), (120, 72.5), (111, 69)]
 FP = [(77, 83), (80, 60), (82, 44), (91, 28), (104, 13), (120, 4), (140, -2), (161, 3), (177, 13), (189, 27), (196, 47), (198.5, 60), (193, 67), (180, 68), (150, 73), (125, 79), (117, 83), (116, 100), (110, 130), (100, 138), (81, 136), (75, 122), (83, 105), (87, 92), (79, 90)]
 def cutp(p, P): a = cv2.imread(M + p, -1); q = a.copy(); q[..., 3] = (a[..., 3] * poly(a.shape[:2], P)).astype(np.uint8); return q
+def strip(q): h = cv2.cvtColor(q[..., :3].astype(np.uint8), cv2.COLOR_BGR2HSV); return (h[..., 1] > 120) & (h[..., 2] > 90)      # 반사 조각 · 목 덮개(색이 있는 곳)
+def jet(q):      # BGRA → 껍데기만 무채색 검정으로(정뒷모습 본과 같은 색, 2026-12-31 사용자 요청)
+    f = q.astype(np.float32); y = f[..., :3] @ np.float32([.114, .587, .299]); n = np.interp(y, [0, 40, 70, 100, 150, 200, 255], [0, 12, 27, 52, 118, 185, 240]).astype(np.float32)
+    c = strip(q).astype(np.uint8); c = cv2.morphologyEx(c, cv2.MORPH_OPEN, np.ones((3, 3))); c = cv2.GaussianBlur(cv2.dilate(c, np.ones((2, 2))).astype(np.float32), (0, 0), .6)[..., None]
+    yy, xx = np.mgrid[:q.shape[0], :q.shape[1]]; low = np.interp(xx, [138, 150, 170, 190, 206], [88, 93.5, 95.5, 94.5, 90.5]); c = np.maximum(c, np.clip(yy - low + .5, 0, 1)[..., None].astype(np.float32))      # 테 아래 목 덮개는 그대로
+    f[..., :3] = f[..., :3] * c + n[..., None] * (1 - c); return f
 _c = {}
 def piece(k, c):      # (조각, 헬멧 가운데 x, y, 헬멧 너비) — k: B 뒤 비스듬(왼쪽 봄) · S 옆(왼쪽 봄) · K 뒤 · F 앞 비스듬(오른쪽 봄)
     if (k, c) in _c: return _c[k, c]
-    if k == 'B': q = cutp('iso/s-rescue-back-e3.png', BP); q[..., :3] = tint(q[..., :3], c); r = (q, 161, 49, 103)
+    if k == 'B': q = cutp('iso/s-rescue-back-e3.png', BP); q[..., :3] = tint(q[..., :3], 'black' if c == 'black_old' else c); q = jet(q) if c == 'black' else q; r = (q, 161, 49, 103)
     elif k == 'S': r = (photo('right', SR, c), 322, 205, 535)
     elif k == 'K': r = (photo('back', KP, c), 375, 215, 470)
     else: q = cutp('iso/fig-%s-c.png' % {'black': 'crew', 'teal': 'cmdr', 'red': 'rescue'}[c], FP); r = (q, 139, 45, 119)

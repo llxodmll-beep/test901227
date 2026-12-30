@@ -1,6 +1,94 @@
 {
  "items": [
   {
+   "src": "media/iso/act2-dismount-b8.jpg",
+   "name": "입체 미니어처 · 동작 · dismount(새 헬멧) · 검정 헬멧"
+  },
+  {
+   "src": "media/iso/act2-dismount-tank-b8.jpg",
+   "name": "입체 미니어처 · 동작 · dismount-tank(새 헬멧) · 검정 헬멧"
+  },
+  {
+   "src": "media/iso/act2-hose-in-b8.jpg",
+   "name": "입체 미니어처 · 동작 · hose-in(새 헬멧) · 검정 헬멧"
+  },
+  {
+   "src": "media/iso/act2-pump-b8.jpg",
+   "name": "입체 미니어처 · 동작 · pump(새 헬멧) · 검정 헬멧"
+  },
+  {
+   "src": "media/iso/act2-run-k-b8.webp",
+   "name": "입체 미니어처 · act2-run-k · 검정 헬멧"
+  },
+  {
+   "src": "media/iso/act2-standby-k-b8.webp",
+   "name": "입체 미니어처 · act2-standby-k · 검정 헬멧"
+  },
+  {
+   "src": "media/iso/c-hose-c-k-b8.webp",
+   "name": "입체 미니어처 · c-hose-c-k · 검정 헬멧"
+  },
+  {
+   "src": "media/iso/g-arrive-h-u-k-b8.webp",
+   "name": "입체 미니어처 · g-arrive-h-u-k · 검정 헬멧"
+  },
+  {
+   "src": "media/iso/g-cmd-h-u-k-b8.webp",
+   "name": "입체 미니어처 · g-cmd-h-u-k · 검정 헬멧"
+  },
+  {
+   "src": "media/iso/g-entry-h-k-b8.webp",
+   "name": "입체 미니어처 · g-entry-h-k · 검정 헬멧"
+  },
+  {
+   "src": "media/iso/g-front-h-u-k-b8.webp",
+   "name": "입체 미니어처 · g-front-h-u-k · 검정 헬멧"
+  },
+  {
+   "src": "media/iso/g-handover-h-u-k-b8.webp",
+   "name": "입체 미니어처 · g-handover-h-u-k · 검정 헬멧"
+  },
+  {
+   "src": "media/iso/g-request-h-u-k-b8.webp",
+   "name": "입체 미니어처 · g-request-h-u-k · 검정 헬멧"
+  },
+  {
+   "src": "media/iso/g-rescue-h-u-k-b8.webp",
+   "name": "입체 미니어처 · g-rescue-h-u-k · 검정 헬멧"
+  },
+  {
+   "src": "media/iso/s-k-cut-firstin-g-cut-hm-b8.jpg",
+   "name": "입체 미니어처 · 단면 · 유리벽(새 헬멧) · 검정 헬멧"
+  },
+  {
+   "src": "media/iso/s-k-cut-firstin-g-cutz-hm-b8.jpg",
+   "name": "입체 미니어처 · 단면 확대(새 헬멧) · 검정 헬멧"
+  },
+  {
+   "src": "media/iso/s-k-more-c-pump-b-h-b8.jpg",
+   "name": "입체 미니어처 · 조각 · s-k-more-c-pump-b(새 헬멧) · 검정 헬멧"
+  },
+  {
+   "src": "media/iso/scene-arrive-h-u-k-b8.webp",
+   "name": "입체 미니어처 · scene-arrive-h-u-k · 검정 헬멧"
+  },
+  {
+   "src": "media/iso/scene-dismount-h-u-k-b8.webp",
+   "name": "입체 미니어처 · scene-dismount-h-u-k · 검정 헬멧"
+  },
+  {
+   "src": "media/iso/scene-entry-h-k-b8.webp",
+   "name": "입체 미니어처 · scene-entry-h-k · 검정 헬멧"
+  },
+  {
+   "src": "media/iso/scene-handover-h-u-k-b8.webp",
+   "name": "입체 미니어처 · scene-handover-h-u-k · 검정 헬멧"
+  },
+  {
+   "src": "media/iso/scene-sizeup-h-u-k-b8.webp",
+   "name": "입체 미니어처 · scene-sizeup-h-u-k · 검정 헬멧"
+  },
+  {
    "src": "media/iso/s-k-cut-firstin-g-cut-hm.jpg",
    "name": "입체 미니어처 · 단면 · 유리벽(새 헬멧)"
   },
