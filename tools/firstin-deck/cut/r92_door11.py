@@ -1,4 +1,4 @@
-"""문 개방 영상 11판(2026-12-30 사용자 「백드레프트 나오고나서 거실 화재가 부자연스러워 … 고퀄리티 화재로」): 터진 뒤의 불(거실 · 문 · 복도)을 그림에서 유체 계산(flashsim.py → flashcut.py)으로 바꿈. 터짐 → 방 전체 연소 → 구조가 한 번의 계산으로 이어진다. 바뀐 토막 = c3 · l3 · c4 · l4. FLASH = 계산 폴더. firstin-v-door11-*
+"""문 개방 영상 11판(2026-12-30 사용자 「백드레프트 나오고나서 거실 화재가 부자연스러워 … 고퀄리티 화재로」): 터진 뒤의 불(거실 · 문 · 복도)을 그림에서 유체 계산(flashsim.py → flashcut.py)으로 바꿈. 터짐 → 방 전체 연소 → 구조가 한 번의 계산으로 이어진다. 바뀐 토막 = c3 · l3 · c4 · l4. FLASH = 계산 폴더. firstin-v-door12-*(11판 = 결을 살리기 전)
 r89_door9.py 의 다듬은 판(2026-12-30 사용자 「조금만 더 디테일 신경쓰고 보완해서 마무리해」): 팔이 어깨를 축으로 손잡이까지 내려감, 앉고 설 때 두 자세의 머리 · 발을 맞춰 이음(morph), 호스가 관창 뒤에서 꺾이지 않음(trail), 쓰러진 대원 용기 은색. firstin-v-door10-*
 r87_door6.py 의 헬멧 고침판(2026-12-30 사용자 지시 「헬멧 디테일 레퍼런스 참고해서 보강 보완해」): 대원 그림만 cut/door7/(레퍼런스 교안 ref-008 의 실물 헬멧 사진 기준), 바탕 · 불은 door6/ 를 함께 쓴다.
   옆면 반사 조각 = 앞쪽 사다리꼴 1 + 뒤쪽 기울어진 2, 정수리 능선, 옆 세모 부착대, 새매는 이마 앞쪽 끝에만
@@ -77,7 +77,7 @@ def flow(img, m, dx, dy, ph, cyc=3):      # 그림 속 불길을 끊김 없이 �
     for k in (0, .5): u = (ph * cyc + k) % 1; w = 1 - abs(2 * u - 1); wob = 7 * np.sin((yy[:m.shape[0], :m.shape[1]] / 46 + xx[:m.shape[0], :m.shape[1]] / 80 + 2 * math.pi * ph * 2)); o = o + w * cv2.remap(img, (xx[:m.shape[0], :m.shape[1]] - (dx * (u - .5) + wob) * m).astype(F), (yy[:m.shape[0], :m.shape[1]] - (dy * (u - .5)) * m).astype(F), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); w_ += w
     return o / w_
 os.environ.setdefault('D6', SRC); sys.path.append(HERE + '/../town/sim'); import flashcut as X; JET = pl('fjet')
-def raw(i): return X.draw(X.load(i), 3.2 + 2.8 * min(1, max(0, (i - 20) / 30)), min(1, max(0, (i - 14) / 36)))
+def raw(i): return X.draw(X.load(i), 3.2 + 2.8 * min(1, max(0, (i - 20) / 30)), min(1, max(0, (i - 14) / 36)), i)
 def fire(id_, t):      # 계산 장 번호: c3 = 터진 뒤 0~84(처음은 빠르게), l3 = 85~145 되풀이, c4 = 85~314, l4 = 315~375 되풀이
     k = int(round(t * FPS))
     if id_ == 'c3': k = max(0, k - 140); return raw(k + int(round(10 * (1 - math.exp(-k / 5)))))
@@ -218,7 +218,7 @@ def scene(id_, t, ph):      # t = 토막 안의 초, ph = 되풀이 위상(토�
         band = np.clip((yy - 780) / 90, 0, 1) * np.clip((xx - (930 - 930 * fr)) / 120, 0, 1) * np.clip((980 - xx) / 200, 0, 1) * np.maximum(LIV, through(840) * (xx > 600)) * (yy < 984); a = (cv2.GaussianBlur(L, (0, 0), 1.1).astype(F) / 255 * .8 + .20 * band * (.6 + .8 * noise(ph, 2))) * air * np.maximum(LIV, through(840)); f[:] = f * (1 - a[..., None]) + F([176, 214, 240]) * a[..., None]
     FR = None
     if hot > 0:
-        c_, FR, lum = fire(id_, t); b = X.tone(c_)[..., ::-1] * 255; m = (LIV * hot)[..., None]; f[:] = f * (1 - m) + b * m; d_ = np.zeros_like(f); d_[320:860, 688:744] = cv2.resize(b[250:790, 480:600], (56, 540), interpolation=cv2.INTER_AREA); f[:] = f * (1 - OPN[..., None] * hot) + d_ * OPN[..., None] * hot
+        c_, FR, lum = fire(id_, t); b = X.tone(c_); g_ = lambda s: cv2.GaussianBlur(b, (0, 0), s); b = X.c_(b + .55 * (b - g_(3)) + .40 * (b - g_(24))); b = b * (1 - .30 * (1 - b.max(2, keepdims=True))) - .035; b = X.c_(b)[..., ::-1] * 255; m = (LIV * hot)[..., None]; f[:] = f * (1 - m) + b * m; d_ = np.zeros_like(f); d_[320:860, 688:744] = cv2.resize(b[250:790, 480:600], (56, 540), interpolation=cv2.INTER_AREA); f[:] = f * (1 - OPN[..., None] * hot) + d_ * OPN[..., None] * hot
         glow(f, 760, 430, 700, (255, 146, 58), min(.62, .17 * lum) * hot, HALL)
     elif op > 2: f[:] = f * (1 - .6 * OPN[..., None]) + F([60 + 150 * grow, 30 + 66 * grow, 14 + 8 * grow]) * .6 * OPN[..., None]; smoke(f, OPN, 700, .75 * (1 - .6 * grow), ph)
     out = ramp(tt, 1.4, 3.2)
@@ -276,8 +276,8 @@ if __name__ == '__main__':
     if TS:
         for t in TS: Image.fromarray(frame(ID, int(round(t * FPS))).clip(0, 255).astype(np.uint8)).save(OUT + '/%s-%05.2f.jpg' % (ID, t), quality=90)
         sys.exit()
-    n = int(round(DUR[ID] * FPS)) if ID[0] == 'c' else LN; o = OUT + '/firstin-v-door11-' + ID
-    p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-maxrate', '2600k', '-bufsize', '5200k', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', o + '.mp4'], stdin=subprocess.PIPE)
+    n = int(round(DUR[ID] * FPS)) if ID[0] == 'c' else LN; o = OUT + '/firstin-v-door12-' + ID
+    p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-maxrate', '3000k', '-bufsize', '6000k', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', o + '.mp4'], stdin=subprocess.PIPE)
     from multiprocessing import Pool
     global_ = Pool(int(os.environ.get('P', 4)))
     for i, q in enumerate(global_.imap(one_, range(n))):

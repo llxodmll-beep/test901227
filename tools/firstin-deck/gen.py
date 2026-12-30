@@ -237,7 +237,7 @@ KEY = dict(
     handover=[(0, '이양 준비', ['지휘팀장 도착', '대면']), (0, '브리핑 네 가지', ['구조대상자', '화재상황', '대응활동 · 소방력', '위험요소']), (0, '모두에게 알림', ['지휘권 인수', '전 대원 전파'])],
     qa=[(0, '답하는 순서(강사 의견)', ['결론 먼저', '판단 근거', '절차 용어'])])
 # 클릭마다 판 가운데에 뜨는 그림(2026-12-28 — 21쪽에만 그림이 있고 나머지 장면 쪽은 가운데가 비어 있던 것을 통일). 해설 쪽 큰 그림(s-dx-…)을 함께 쓴다
-KPIC = {'enroute': ['say-iba', 'fire-ia'], 'declare': ['say-iba'], 'sizeup': ['size-jba', 'sideA-ia', 'do-iba'], 'strategy': ['act-ia', 'enter-d', 'bdraft-d', 'rescue-d', 'def-ia'], 'priority': ['crew-ha', 'resc-ia', 'act-ia'],
+KPIC = {'enroute': ['say-iba', 'fire-ia'], 'declare': ['say-iba'], 'sizeup': ['size-jba', 'sideA-ia', 'do-iba'], 'strategy': ['act-ia', 'enter-d', 'bdraft-e', 'rescue-e', 'def-ia'], 'priority': ['crew-ha', 'resc-ia', 'act-ia'],
         'deploy': ['cut-ia', 'door-ib', 'near-ia', 'pump-iba', 'hyd-ga', 'pcrew-jba'], 'assign': ['do-wa', 'adj-wa'], 'request': ['amb-jba', 'ctl-la'], 'risk': ['two-jba', 'fall-ja', 'ev-ia', '', 'do-iba'],
         'risk-a': ['ev-ia', 'do-iba'], 'risk-b': ['', '', 'vic-ia', 'do-iba'], 'safety': ['vic-jba', 'rit-kba', 'all-ha'], 'radio': ['sayh-ha', 'dead-wn', 'urgent-wa'], 'handover': ['pass-wn', 'mon-iba', 'all-ha'], 'qa': ['']}
 CLICKS = dict(enroute=2, declare=1, sizeup=3, strategy=5, priority=3, deploy=6, assign=2, request=2, risk=5, safety=3, radio=3, handover=3, qa=1)
@@ -300,7 +300,7 @@ def panel(i):
         pic = (KPIC.get(i['shot']) or [''] * 9)[k:k + 1]
         if ph >= 120 and pic and pic[0]:
             q = dict(kw, exit=3) if i['shot'] == 'enroute' and k == 1 else kw
-            late_ = 6.3 if pic[0] == 'bdraft-d' else 0      # 백드래프트는 터진 뒤에 결과를 보인다
+            late_ = 6.3 if pic[0] == 'bdraft-e' else 0      # 백드래프트는 터진 뒤에 결과를 보인다
             out += [dict(img('s-dx-%s.webp' % pic[0], L, py + (ky - y - 26 - ph) / 2, tw, ph, fit='cover', anim='zoom', dur=.55, delay=.1 + late_, rd=0, **q), radius=10), S(L, py + (ky - y - 26 - ph) / 2, tw, ph, 'rgba(0,0,0,0)', shape='round', radius=10, stroke='rgba(255,255,255,.24)', sw=2, anim='fade', delay=.35 + late_, rd=0, **q)]
         out.append(T(L, ky, tw, 36, '핵심 단어　<span style="color:#FFFFFF">%s</span>' % lab, 27, '#FF9A4D', 800, ls=-0.03, anim='fade', **kw))
         for j, w in enumerate(ws):
@@ -1978,7 +1978,7 @@ def whatif():
     """28쪽 클릭 2 ~ 4(2026-12-29 사용자 요청, 클릭 4 RIT 구조는 2026-12-30 사용자 지적 「RIT 진입해서 구조하는 파트는 빠져있네」): 공격전략과 방어전략 사이의 「만약」 — 올바른 진입(약 11초) → 백드래프트(약 9초). 영상은 부록 2와 같은 것(cut/r88_door7.py — 2026-12-30 사용자가 준 구도로 새로 만듦)"""
     e = [S(0, 0, 1920, 1080, '#3A3753', shape='rect', radius=0, anim='fade', dur=.5, step=2, exit=5)]
     for k, n, long in ((2, 2, 10.8), (3, 3, 8.6), (4, 4, 9.2)):
-        for a, x in (('c', dict(loop=False, dur=.6)), ('l', dict(dur=.35, delay=long))): e.append(img('v-door%d-%s%d.webp' % (10 + (n > 2), a, n), 0, 0, 1456, 1080, vsrc='media/firstin-v-door%d-%s%d.mp4' % (10 + (n > 2), a, n), anim='fade', step=k, exit=k + 1, **x))
+        for a, x in (('c', dict(loop=False, dur=.6)), ('l', dict(dur=.35, delay=long))): e.append(img('v-door%d-%s%d.webp' % (10 + 2 * (n > 2), a, n), 0, 0, 1456, 1080, vsrc='media/firstin-v-door%d-%s%d.mp4' % (10 + 2 * (n > 2), a, n), anim='fade', step=k, exit=k + 1, **x))
     for k, c, t, L in ((2, TEAL, '만약 — 닫힌 방의 문을 연다면?', [(1.1, '① 조금만 연다'), (1.9, '② 위쪽 뜨거운 연기에 쏜다'), (3.2, '③ 닫고 다시 본다'), (7.4, '④ 가라앉으면 낮게 들어간다')]),
                        (3, RED_, '만약 — 확인 없이 활짝 열면?', [(1.9, '① 찬 공기가 바닥으로 빨려 든다'), (3.6, '② 뜨거운 가스와 섞인다'), (4.5, '③ 안쪽 불씨에 불이 붙는다'), (5.7, '④ 문 밖으로 터진다')]),
                        (4, OR, '만약 — 대원이 쓰러지면?', [(.3, '① "긴급탈출" 3회'), (1.1, '② 다른 교신은 멈춘다'), (1.9, '③ RIT 투입'), (6.6, '④ 끌어내 구급대에 넘긴다')])):
@@ -1995,7 +1995,7 @@ def whatif():
 def door_slide():
     """27쪽 바로 뒤(2026-12-26 사용자 요청 「들어갈때 구체적 지시 예로 도어엔트리 … 하지 않을때 폭발 · 대원부상 → RIT」): 입체로 지은 현관문 단면 영상 네 토막(cut/r30_door.py · town/door3d.py)"""
     LONG = {1: 3.9, 2: 10.8, 3: 8.6, 4: 9.2}
-    D = lambda n: 'v-door%d-%s' % (10 + (n[1] in '34'), n)      # 11판 = 터진 뒤의 불을 계산한 불로(cut/r92_door11.py)
+    D = lambda n: 'v-door%d-%s' % (10 + 2 * (n[1] in '34'), n)      # 12판 = 터진 뒤의 불을 계산한 불로(cut/r92_door11.py)
     v = lambda n, **k: img(D(n) + '.webp', 0, 0, 1456, 1080, vsrc='media/firstin-%s.mp4' % D(n), **k)
     e = [v('l0', anim='none', exit=2)]
     for k in (1, 2, 3, 4):
