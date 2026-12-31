@@ -1332,3 +1332,22 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .pkg-rd .pkg-h { text-align: center; } .pkg-rd .pkg-h b { font-size: 15px; } .pkg-rd .pkg-h small { font-size: 14px; } .pkg-rd .pkg-b.pkg-b { font-size: 21px; border-width: 2px; border-radius: 8px; } .pkg-rd .pkg-on .pkg-b.sel { border-width: 4px; } .pkg-rd .pkg-b::after { width: 7px; height: 7px; right: 7px; bottom: 7px; }
 .pkg-rd .pkg-n { font-size: 15px; } .pkg-rd .pkg-x { height: auto; min-height: 104px; } .pkg-rd .pkg-hint { font-size: 17px; padding: 10px 14px; } .pkg-rd .pkg-a { width: 76px; font-size: 25px; } .pkg-rd .pkg-w { padding: 12px 14px; gap: 6px; } .pkg-rd .pkg-w p { font-size: 18px; } .pkg-rd .pkg-w span { font-size: 16px; } .pkg-rd .pkg-w em { margin-right: 7px; }
 @media (prefers-reduced-motion: reduce) { .pkg-b, .pkg-h { transition: none !important; } }
+
+/* ── 손글씨 표시(도형 penO · penX · penV · penArrow) · 사진 비교 밀기(장치 compare) — 2026-12-31 ── */
+.ts-pen { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.ts-live .ts-slide.is-active .ts-el:is(.in, .on):not(.quick) .ts-pen path { stroke-dasharray: 1; animation: c-draw .55s cubic-bezier(.45, 0, .25, 1) backwards; }
+.ts-live .ts-slide.is-active .ts-el.in:not(.quick) .ts-pen path { animation-delay: calc(var(--i, 0) * var(--stg, 95ms) + 220ms + var(--delay, 0s) + .12s + var(--k, 0) * .42s); }
+.ts-live .ts-slide.is-active .ts-el.on:not(.quick) .ts-pen path { animation-delay: calc(var(--delay, 0s) + .12s + var(--k, 0) * .42s); }
+.ts-live.no-motion .ts-pen path { animation: none !important; }
+.wcp { position: absolute; inset: 0; overflow: hidden; background: #1B1D21; touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: ew-resize; }
+.wcp img, .wcp .wcp-ph { position: absolute; inset: 0; width: 100%; height: 100%; display: block; -webkit-user-drag: none; }
+.wcp .wcp-ph { display: grid; place-items: center; font-size: 26px; color: #9AA3B2; }
+.wcp-a { position: absolute; inset: 0; -webkit-clip-path: inset(0 calc(100% - var(--p, 50%)) 0 0); clip-path: inset(0 calc(100% - var(--p, 50%)) 0 0); }
+.wcp-l { position: absolute; top: 18px; padding: 8px 16px; border-radius: 8px; background: rgba(11, 27, 51, .78); color: #fff; font-size: 26px; font-weight: 700; line-height: 1.2; pointer-events: none; }
+.wcp-la { left: 18px; } .wcp-lb { right: 18px; }
+.wcp-h { position: absolute; top: 0; bottom: 0; left: var(--p, 50%); width: 0; outline: none; }
+.wcp-h i { position: absolute; top: 0; bottom: 0; left: -2px; width: 4px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .28); }
+.wcp-h b { position: absolute; top: 50%; left: 0; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: #fff; color: #0B1B33; display: grid; place-items: center; box-shadow: 0 2px 10px rgba(0, 0, 0, .35); }
+.wcp-h b svg { width: 46px; height: 23px; }
+.wcp-h:focus-visible b { outline: 4px solid #F0863A; outline-offset: 3px; }
+.wcp.gl .wcp-a { transition: clip-path .9s cubic-bezier(.45, 0, .2, 1), -webkit-clip-path .9s cubic-bezier(.45, 0, .2, 1); } .wcp.gl .wcp-h { transition: left .9s cubic-bezier(.45, 0, .2, 1); }
