@@ -104,7 +104,7 @@
 
   /* ---------- 발표 ---------- */
   const noteShow = t => { const b = $('notesText'); b.textContent = ''; b.parentNode.scrollTop = 0; noteCut(t || '(노트 없음)').forEach(g => { const x = g.L.join('\n'); if (!g.src) { const d = document.createElement('div'); d.textContent = x; b.append(d); } else { const f = noteFold(g.L, () => push()), d = document.createElement('div'); d.textContent = x; f.append(d); b.append(f); } }); };
-  const stage = $('stage'), wrap = $('wrap'); if (deck.fxLite) stage.classList.add('fx-lite'); // 가벼운 효과(교안 설정 fxLite): 불빛 · 경광등을 화면과 섞지 않고 위에 얹어 그린다
+  const stage = $('stage'), wrap = $('wrap'); if (deck.fxLite) stage.classList.add('fx-lite'); if (deck.lite) stage.classList.add('lite'); /* 가볍게 보기(교안 설정 lite · 2026-12-31): 카드 뒤 흐림을 빼고, 큰 빛 번짐 · 글자 숨쉬기를 멈춘 채 둔다 — 느린 컴퓨터에서 끊기던 것 */ // 가벼운 효과(교안 설정 fxLite): 불빛 · 경광등을 화면과 섞지 않고 위에 얹어 그린다
   stage.addEventListener('error', ({target: media}) => {
     if (media.matches('video.ts-vid:not([loop])[poster]')) {
       const img = new Image();
