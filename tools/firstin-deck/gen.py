@@ -1482,7 +1482,7 @@ SL.append(slide('cover', [
     T(410, 606, 480, 50, '지표 <b style="color:#FFA45C">13</b>개를 현장 순서대로', 32, '#FFFFFF', 600, lh=1.2, anim='fade', delay=1.15),
     S(96, 926, 6, 74, OR, shape='rect', radius=0, anim='wipe', delay=2.8),      # 뛰어 들어오는 구조대원이 지나간 뒤에 나온다
     T(122, 918, 520, 44, '교수요원 &nbsp;<b style="color:#FFFFFF;font-weight:800;font-size:40px;letter-spacing:.06em">김태의</b>', 30, '#D5DBEE', 600, lh=1.1, anim='fade', delay=2.85),
-    T(122, 968, 620, 38, '대상 선착대장(소방위)　·　120분　·　2026. 12.', 27, '#D5DBEE', 500, lh=1.2, anim='fade', delay=3.0),
+    T(122, 968, 620, 38, '대상 선착대장(소방위)　·　120분　·　2027. 2.', 27, '#D5DBEE', 500, lh=1.2, anim='fade', delay=3.0),
     dict(img('s-cmdr-listen3.webp', 1181, 718, 282, 350, fit='fill', anim='fade', dur=.5, delay=.1), id='covercmdr'),      # 보고를 듣고 건물을 가리키는 지휘관(고화질 뒷모습, cut/r16_cmdr.py · r17_talk.py)
     # 들것 운반(2026-12-26 사용자 요청 · 미니어처 레퍼런스): 구급대원 2명이 오른쪽에서 걸어 들어와 선다. 환자 발이 가는 쪽(평지 이송). 띠 = cut/r7_carry.py
     dict(img('s-carry8.webp', 1368, 716, 546, 316, fit='fill', anim='path'), path='M 2231.0 874.0 L 1641.0 874.0', ease='linear', walk=True, sheet=8, walkT=.55, delay=.8, dur=4.8),
