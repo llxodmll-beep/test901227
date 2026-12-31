@@ -565,8 +565,8 @@ body.studio .canvas { background: linear-gradient(rgba(211, 211, 209, .035) 1px,
 body.studio .view { box-shadow: 0 0 0 1px rgba(221, 221, 219, .22); }
 body.studio .rail-item { box-shadow: 0 0 0 1px rgba(221, 221, 219, .2); } body.studio .rail-item.cur { border-color: #E2E2E0; box-shadow: 0 0 0 3px rgba(226, 226, 224, .22); }
 body.studio .tabs button.on { color: #fff; } body.studio .tools button, body.studio .tb { color: #F0F0EE; } body.studio .tools button.on, body.studio .tb.on { color: #E2E2E0; }
-body.studio .hm-mode { background: rgba(23, 22, 23, .55); border-color: rgba(221, 221, 219, .28); } body.studio .hm-mode button { color: #B0B0B0; } body.studio .hm-mode button:hover { color: #fff; }
-body.studio .hm-mode.is-gst button.on { background: #F8F8F6; color: #121314; } body.studio .hm-mode.is-adm button.on { background: #FF8A3D; color: #1B0E02; }
+body.studio .hm-mode, body.play header.top .hm-mode { background: rgba(23, 22, 23, .55); border-color: rgba(221, 221, 219, .28); } body.studio .hm-mode button, body.play header.top .hm-mode button { color: #B0B0B0; } body.studio .hm-mode button:hover, body.play header.top .hm-mode button:hover { color: #fff; }
+body.studio .hm-mode.is-gst button.on, body.play header.top .hm-mode.is-gst button.on { background: #F8F8F6; color: #121314; } body.studio .hm-mode.is-adm button.on { background: #FF8A3D; color: #1B0E02; }
 body.studio .sheet, body.studio .menu { background: #282728; border: 1px solid rgba(221, 221, 219, .2); color: var(--a-fg); }
 body.studio .toast { background: #282728; border: 1px solid rgba(226, 226, 224, .4); } body.studio .toast.bad { background: #3D1422; border-color: rgba(255, 138, 128, .6); }
 body.studio select option { background: #282728; color: #F8F8F6; }
@@ -1445,3 +1445,5 @@ body.home .deck .pic.wait { background: #232324; } body.home .pic.wait .q { back
 
 /* 발표에서 나가는 순간(2026-12-31): 누르자마자 어두워져 눌린 것을 알 수 있게 */
 .play-leave { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; gap: 12px; background: #121314; color: #C9C9C6; font-size: 16px; animation: plLeave .14s ease-out both; } .play-leave i { width: 20px; height: 20px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .22); border-top-color: #F0863A; animation: plSpin .8s linear infinite; } @keyframes plLeave { from { opacity: 0; } } @keyframes plSpin { to { rotate: 360deg; } } @media (prefers-reduced-motion: reduce) { .play-leave, .play-leave i { animation: none; } }
+/* 휴대전화에서 교안 목록을 열 때 밀리지 않게(2027-01-01 정기 24회차): 폴더 줄의 높이를 처음부터 비워 둔다 */
+@media (max-width: 860px) { body.home .hm-nav { min-height: 46px; box-sizing: border-box; } }
