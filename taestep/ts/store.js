@@ -151,5 +151,16 @@ const TSStore = (() => {
   const filePut = (name, text, message) => put(ROOT + name, b64(text), message);
   /* 보기 전용(게스트)에서는 저장소에 쓰지 않는다 (화면에서 단추를 감추는 것과 따로, 한 번 더 막는다) */
   const guard = () => { if (typeof TSAccess !== 'undefined' && TSAccess.isGuest) throw err('보기 전용(게스트)이라 저장할 수 없습니다 — 관리자로 들어가 주세요', { code: 'guest' }); };
-  return { listFailed: () => ixFail, folderOrder: () => ixFold, remove, indexPatch, recrypt, filePut, fileId, thumbs, thumbUrl, list, load, open, repoDeck, draftGet, draftPut, draftDel, keepPut, keepList, keepDel, save, remote, history, version, repo, setToken, media, meta, same, diff, pending };
+  /* 주소의 교안이 없을 때 보이는 화면(발표 · 편집 공통, 2026-12-31 정기 점검). 연결 문제와 「이름이 바뀌었거나 지워짐」을 나눠 알리고, 이름이 비슷한 교안을 찾아 준다. 게스트에게는 게스트 폴더의 교안만 보인다 */
+  async function lost(id, page) {
+    const A = typeof TSAccess === 'undefined' ? null : TSAccess /* const 라 window 에는 없다 */, H = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); let L = [];
+    try { if (A) await A.ready; L = await list(); } catch (e) { }
+    const net = !navigator.onLine || ixFail || !L.length || L.some(x => x.id === id), g = A && A.isGuest;
+    const cut = t => { const s = String(t || '').toLowerCase().replace(/[^0-9a-z가-힣]/g, ''), o = new Set(); for (let i = 0; i < s.length - 1; i++) o.add(s.slice(i, i + 2)); return o; }, me = cut(id);
+    const near = t => { const o = cut(t); let n = 0; me.forEach(k => { if (o.has(k)) n++; }); return me.size && o.size ? 2 * n / (me.size + o.size) : 0; };
+    const like = net || !id ? [] : L.filter(x => !g || A.guestCan(x.folder)).map(x => ({ x, s: Math.max(near(x.title), near(x.id)) })).filter(o => o.s >= .4).sort((a, b) => b.s - a.s).slice(0, 3);
+    document.body.innerHTML = `<div class="empty-page lost"><h1>${net ? '교안을 불러오지 못했습니다' : '교안을 찾지 못했습니다'}</h1><p>${net ? '인터넷 연결을 확인한 뒤 다시 시도하세요.' : id ? `「${H(id)}」 교안이 없습니다. 이름이 바뀌었거나 지워진 것 같습니다.` : '주소에 교안 이름이 없습니다.'}</p>${like.length ? `<p class="lost-t">혹시 이 교안인가요?</p><ul>${like.map(({ x }) => `<li><a href="${page}?deck=${encodeURIComponent(x.id)}"><b>${H(x.title || x.id)}</b><span>${x.slides ? x.slides + '장' : ''}</span></a></li>`).join('')}</ul>` : ''}<p class="lost-b">${net ? '<button class="btn pri" id="lostRe">다시 시도</button>' : ''}<a class="btn ${net ? 'ghost' : 'pri'}" href="./#slides">교안 목록</a></p></div>`;
+    const b = document.getElementById('lostRe'); if (b) b.onclick = () => location.reload();
+  }
+  return { lost, listFailed: () => ixFail, folderOrder: () => ixFold, remove, indexPatch, recrypt, filePut, fileId, thumbs, thumbUrl, list, load, open, repoDeck, draftGet, draftPut, draftDel, keepPut, keepList, keepDel, save, remote, history, version, repo, setToken, media, meta, same, diff, pending };
 })();
