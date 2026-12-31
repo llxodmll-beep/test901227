@@ -15,7 +15,10 @@ FOC = OP.LENS / 36 * NW; YY, XX = np.mgrid[0:NH, 0:NW].astype(F32); RX, RY = (XX
 def key(k):
     k %= NK
     if k not in _c:
-        q = np.load(D + 'f/orb_%04d.npz' % k); z = np.minimum(q['z'].astype(F32), 900); c = np.nan_to_num(q['c'].astype(F32)); c = c / (1 + np.maximum(0, c.max(2, keepdims=True) - 1.5) / 2.2); l, r = camera(k * STEP); _c[k] = (c, z, l, r)
+        q = np.load(D + 'f/orb_%04d.npz' % k); z = np.minimum(q['z'].astype(F32), 900); c = np.nan_to_num(q['c'].astype(F32)); f2 = D + 'dr/orb_%04d.npz' % k
+        if os.path.exists(f2):
+            q = np.load(f2); b = json.load(open(f2[:-3] + 'json'))['box']; x0, x1, y0, y1 = (int(round(v)) for v in (b[0] * NW, b[1] * NW, (1 - b[3]) * NH, (1 - b[2]) * NH)); m = np.zeros((NH, NW), F32); m[y0 + 1:y1 - 1, x0 + 1:x1 - 1] = 1; e = 22; M_ = np.minimum(1, np.minimum(np.where(x0 > 1, np.arange(NW) - x0, 99)[None], np.minimum(np.where(x1 < NW - 1, x1 - 1 - np.arange(NW), 99)[None], np.minimum(np.where(y0 > 1, np.arange(NH) - y0, 99)[:, None], np.where(y1 < NH - 1, y1 - 1 - np.arange(NH), 99)[:, None]))) / e).clip(0, 1) * m; M_ = M_[..., None].astype(F32); c = c * (1 - M_) + np.nan_to_num(q['c'].astype(F32)) * M_; z = np.where(M_[..., 0] > .5, np.minimum(q['z'].astype(F32), 900), z)
+        c = c / (1 + np.maximum(0, c.max(2, keepdims=True) - 1.5) / 2.2); l, r = camera(k * STEP); _c[k] = (c, z, l, r)
         while len(_c) > 4: _c.pop(next(iter(_c)))
     return _c[k]
 def world(z, l, r): return np.stack([RX * z, RY * z, -z], -1).reshape(-1, 3) @ r.T.astype(F32) + l.astype(F32)
@@ -61,7 +64,13 @@ def fire(im, z, l, r, t, G):
 EM = [      # 연기: 자리 · 초당 덩어리 · 수명 · 길 · 짙기 · 불빛. 바람은 동쪽(D방면)으로
     dict(p=(15.4, 0, 11.0), rate=9., life=9.5, path=lambda a: ((.9 * a + .055 * a * a, .10 * a, 3.0 * a - .10 * a * a), .75 + .78 * a ** .88), al=.93, warm=.25),
     dict(p=(9.8, -12.5, 6.1), rate=8., life=3.4, path=lambda a: ((.30 * a + .1 * a * a, -.55 * (1 - math.exp(-a / .4)) + .15 * a, 2.1 * a), .40 + .52 * a), al=.62, warm=1.), dict(p=(14.6, -12.5, 6.1), rate=8., life=3.4, path=lambda a: ((.30 * a + .1 * a * a, -.55 * (1 - math.exp(-a / .4)) + .15 * a, 2.1 * a), .40 + .52 * a), al=.62, warm=1.),
-    dict(p=(-4, -12.4, 4.2), rate=7., life=3.8, path=lambda a: ((.25 * a + .1 * a * a, -2.2 * (1 - math.exp(-a / .5)), .25 + 1.75 * a), .55 + .55 * a), al=.50, warm=.35, sx=2.6)]
+    dict(p=(-4, -12.4, 4.2), rate=7., life=3.8, path=lambda a: ((.25 * a + .1 * a * a, -2.2 * (1 - math.exp(-a / .5)), .25 + 1.75 * a), .55 + .55 * a), al=.36, warm=.35, sx=2.6),
+    dict(p=(-3.7, -10.35, .75), rate=16., life=.75, path=lambda a: ((.10 * a, .05 * a, 1.25 * a), .24 - .08 * a), al=.40, warm=5., sx=1.3)]      # 문 안 무너진 상자에 붙은 작은 불
+def inglow(z, l, r, t, G):
+    """문 안 불빛: 문이 보이는 각도에서만"""
+    if l[1] > -12.6: return
+    X, Y, d = proj((-3.7, -10.6, 1.0), l, r); fl = 1 + .20 * math.sin(t * 9.3) + .15 * math.sin(t * 21.1)
+    if 0 < X < W and 0 < Y < H and z[int(Y), int(X)] > d - 1.6: G.append((X, Y, 70, F32([10, 70, 170]) * .42 * fl))
 def smoke(im, z, l, r, t):
     sp = puff.sprites(); fo = OP.LENS / 36 * W; L = []; t += 20
     for ei, e in enumerate(EM):
@@ -74,7 +83,7 @@ def smoke(im, z, l, r, t):
         if x1 - x0 < 2 or y1 - y0 < 2: continue
         s = sp[i % len(sp)]; n = s.shape[0]; M = cv2.getRotationMatrix2D((n / 2, n / 2), 38 * j[6] + 9 * j[7] * a, 2 * Rr / n); M[0, 2] += X - n / 2 - x0; M[1, 2] += Y - n / 2 - y0; q = cv2.warpAffine(s, M, (x1 - x0, y1 - y0)); g = Rr / 1.28 / fo * d; k = al * np.clip((z[y0:y1, x0:x1] - d + .30 * g) / (.75 * g), 0, 1); o = q[..., 0:1] * k[..., None]
         warm = math.exp(-a / .7) * wm; c = (q[..., 0:1] * F32((26, 21, 22)) + q[..., 1:2] * F32((74, 58, 60)) + q[..., 2:3] * F32((14, 62, 150)) * (warm + .04)) * k[..., None]; im[y0:y1, x0:x1] = im[y0:y1, x0:x1] * (1 - o) + c
-JET = (((-3.05, -15.75, 1.62), (-4.5, -11.6, 2.9), .75), ((9.95, -15.95, 1.62), (9.7, -12.35, 4.9), .55))
+JET = (((-3.05, -15.75, 1.62), (-3.9, -10.75, .75), .55), ((9.95, -15.95, 1.62), (9.7, -12.35, 4.9), .55))
 def water(im, z, l, r, t):
     """관창에서 목표까지 흩어지는 물줄기"""
     A = np.zeros((H, W), F32); k0 = OP.LENS / 36 * W
@@ -102,7 +111,7 @@ def glow(im, G):
 VY, VX = np.mgrid[-1:1:H * 1j, -1:1:W * 1j].astype(F32); VIG = (1 - .30 * np.clip(VX * VX * .8 + VY * VY - .55, 0, 1))[..., None]
 def scene(g, t, fx=1):
     c, z, l, r = base(g); im = cv2.resize(tone(c)[..., ::-1].astype(F32), (W, H), interpolation=cv2.INTER_LANCZOS4); im = im * 1.32 - cv2.GaussianBlur(im, (0, 0), 1.4) * .32; z = cv2.resize(z, (W, H), interpolation=cv2.INTER_NEAREST); G = []
-    if fx: fire(im, z, l, r, t, G); smoke(im, z, l, r, t); water(im, z, l, r, t); beacon(im, z, l, r, t, G)
+    if fx: fire(im, z, l, r, t, G); inglow(z, l, r, t, G); smoke(im, z, l, r, t); water(im, z, l, r, t); beacon(im, z, l, r, t, G)
     glow(im, G); return Image.fromarray(np.clip(im * VIG, 0, 255).astype(np.uint8)[..., ::-1]).convert('RGBA'), z, l, r
 # ── 이름표(선착대장 해설집 21쪽과 같은 결) ──
 K = 'ABCD'; COL = dict(A=(255, 106, 26), B=(63, 160, 224), C=(178, 132, 240), D=(38, 178, 160)); SUB = dict(A='주출입구 · 주도로 쪽', B='왼쪽 옆면 · 옆 공장', C='뒷면', D='오른쪽 옆면 · 빈터')

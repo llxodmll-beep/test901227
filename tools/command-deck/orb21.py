@@ -25,14 +25,11 @@ def wet(m, h, lo=.10, hi=.55, sc=.16):
 wet('asph', '2B2F3A', .07, .42); wet('asph2', '2E323D', .08, .45); wet('cyard', '3A3E48', .10, .5); wet('pave', '6A6870', .2, .6, .3)
 col('rBlue', '1657BE', .24, .35); col('wGray', '8B909A', .45, .2); col('rGray', '44506A', .35, .3); col('trim', '1C3F7E', .4); col('drumb', '1B57A8', .30, .35); col('drumr', 'B5231B', .32, .35); col('galv', 'AEB4BC', .28, .75)
 for k, c, e in (('lit', 'FFB45A', 3.2), ('lit2', 'FFCF8A', 1.6), ('bulb', 'FFC27A', 26), ('firew', 'FF6A14', 5)): M[k] = mat(k, c, .4, 0, 0, e)
-M['inside'] = mat('inside', '050505', .9); nt0 = M['inside'].node_tree; im_ = nt0.nodes.new('ShaderNodeTexImage'); im_.image = bpy.data.images.load(E('TEX') + '/in.png'); im_.extension = 'EXTEND'; g0 = nt0.nodes.new('ShaderNodeNewGeometry'); mp0 = nt0.nodes.new('ShaderNodeMapping'); mp0.vector_type = 'POINT'; mp0.inputs['Rotation'].default_value = (-math.pi / 2, 0, 0); mp0.inputs['Scale'].default_value = (1 / 7.4, 1 / 4.24, 1 / 4.24); mp0.inputs['Location'].default_value = (7.7 / 7.4, 0, 0); cb = nt0.nodes.new('ShaderNodeCombineXYZ'); sx = nt0.nodes.new('ShaderNodeSeparateXYZ'); L0 = nt0.links; L0.new(g0.outputs['Position'], sx.inputs[0])
-for a_, b_, i_ in ((1 / 7.4, 7.7 / 7.4, 0), (1 / 4.24, 0, 1)): q_ = nt0.nodes.new('ShaderNodeMath'); q_.operation = 'MULTIPLY_ADD'; q_.inputs[1].default_value = a_; q_.inputs[2].default_value = b_; L0.new(sx.outputs[0 if i_ == 0 else 2], q_.inputs[0]); L0.new(q_.outputs[0], cb.inputs[i_])
-nt0.nodes.remove(mp0); L0.new(cb.outputs[0], im_.inputs['Vector']); b0 = nt0.nodes['Principled BSDF']; L0.new(im_.outputs[0], b0.inputs['Emission Color']); b0.inputs['Emission Strength'].default_value = 1.1
 def win2(q, x, z, w, h, n=3, lit=None): win(q, x, z, w, h, n); q.box(x, -.158, z, w - .06, .012, h - .06, lit) if lit else None; [q.box(x - w / 2 + w * i / n, -.17, z, .05, .03, h, 'sash') for i in range(1, n)] if lit else None
 LAMPS = []      # (x, y, z, 밖으로 dx, dy, 세기)
 def wl(q, x, z=4.6, e=120): q.box(x, -.16, z, .42, .3, .16, 'trimg'); q.box(x, -.2, z - .10, .34, .22, .05, 'bulb'); p = q.T @ Vector((x, -.75, z - .25)); LAMPS.append((p, e))
 def side_a(q):
-    shut(q, -4, 7.4, 4.7, 'galv', .9); q.box(-4, -.03, 2.12, 7.4, .02, 4.24, 'inside'); pdoor(q, 3.2); [win2(q, x, 5.3, 4.2, .9, 4, 'lit2') for x in (-16.4, -11.4)]; pdoor(q, -14.0, 'trimg'); [wl(q, x, 4.5) for x in (-18.6, -9.2, 1.2, 6.0, 18.4)]
+    shut(q, -4, 7.4, 4.7, 'galv', .9); pdoor(q, 3.2); [win2(q, x, 5.3, 4.2, .9, 4, 'lit2') for x in (-16.4, -11.4)]; pdoor(q, -14.0, 'trimg'); [wl(q, x, 4.5) for x in (-18.6, -9.2, 1.2, 6.0, 18.4)]
     for x in (9.6, 14.4): q.box(x, -.06, 5.1, 3.7, .2, 2.2, 'sash'); q.box(x, -.14, 5.1, 3.4, .1, 1.9, 'firew'); q.box(x, -.3, 6.32, 4.0, .5, .06, 'trimg')
     [aircon(q, x, -.45, 0) for x in (-17.4, -15.9)]; q.pipe([(-8.6, .1, 3.8), (-8.6, -.7, 3.8), (-8.6, -.7, 9.0)], .24, 'galv')
 def side_b(q): pdoor(q, -6.5); [win2(q, x, 5.2, 3.0, .9, 4, l) for x, l in ((-8, None), (0, 'lit2'), (7.6, None))]; [wl(q, x, 4.4) for x in (-9.6, 3.4)]; aircon(q, 8.6, -.45, 0); aircon(q, 7.2, -.45, 0); q.pipe([(4.8, .1, 3.4), (4.8, -.7, 3.4), (4.8, -.7, 9.4)], .24, 'galv')
@@ -49,6 +46,39 @@ def soot(p):
         s = max(s, max(0, 1 - abs(p.x + 4) / 4.2) * min(1, max(0, (p.z - 4.2) / 1.2)) * .9)
     return min(1, s)
 main = put(q.mesh('main', soot=soot))
+# ── A방면 문 안: 벽을 실제로 뚫고 안을 세운다(2026-12-31 사용자 「입구 쪽이 사진 같다, 실제 내부 느낌 나게 입체감 있게」). 문 = x -7.7 ~ -.3 · 높이 4.24 ──
+import bmesh
+def hole(me, x0, x1, z1, y0=-12.55, y1=-11.3):
+    b = bmesh.new(); b.from_mesh(me); inb = lambda f, e=0: y0 < f.calc_center_median().y < y1 and any(True for v in f.verts) and max(v.co.x for v in f.verts) > x0 + e and min(v.co.x for v in f.verts) < x1 - e and min(v.co.z for v in f.verts) < z1 - e
+    for co, no in (((x0, 0, 0), (1, 0, 0)), ((x1, 0, 0), (1, 0, 0)), ((0, 0, z1), (0, 0, 1))):
+        F_ = [f for f in b.faces if inb(f)]; bmesh.ops.bisect_plane(b, geom=F_ + list({e for f in F_ for e in f.edges}) + list({v for f in F_ for v in f.verts}), plane_co=co, plane_no=no)
+    D_ = [f for f in b.faces if y0 < (c := f.calc_center_median()).y < y1 and x0 < c.x < x1 and c.z < z1]; D_ += [f for f in b.faces if f.calc_area() > 500 and f.calc_center_median().z < 1.5]; print('뚫은 면', len(D_)); bmesh.ops.delete(b, geom=D_, context='FACES'); b.to_mesh(me); b.free()
+hole(main.data, -7.68, -.32, 4.2)
+for k, c, ro, me_ in (('inFl', '6E6A66', .28, 0), ('rkB', '1D4FA0', .4, .3), ('rkO', 'E8641A', .42, .1), ('inW', '6B6A70', .7, 0)): M[k] = mat(k, c, ro, me_)
+def rack(L, lv=(1.75, 3.45, 5.0)):
+    """중량 선반 한 줄: 파란 기둥 · 주황 가로대. 길이는 +y 로"""
+    q = MB(); n = max(1, round(L / 2.7)); p = L / n
+    for i in range(n + 1):
+        for s_ in (-.5, .5): q.box(s_, i * p, 2.8, .10, .09, 5.6, 'rkB'); q.box(s_, i * p, .02, .18, .18, .04, 'galvd')
+        for z in range(5): q.box(0, i * p, .5 + z * 1.1, 1.0, .04, .05, 'rkB', None); q.pipe([(-.5, i * p, .5 + z * 1.1), (.5, i * p, 1.55 + z * 1.1)], .02, 'rkB', 6)
+    for z in lv:
+        for i in range(n):
+            for s_ in (-.5, .5): q.box(s_, (i + .5) * p, z, .06, p - .09, .13, 'rkO')
+            q.box(0, (i + .5) * p, z + .05, .98, p - .1, .02, 'galvd')
+    return q.mesh('rack', .006, 1), n, p
+q = MB(); q.box(-3, -1.8, .012, 21.6, 20.2, .02, 'inFl'); [q.box(x, -1.8, .026, .11, 20, .006, 'lineY') for x in (-5.95, -2.05)]; q.box(-13.9, -1.8, 3.4, .1, 20.2, 6.8, 'inW'); q.box(7.9, -1.8, 3.4, .1, 20.2, 6.8, 'inW'); q.box(-3, 8.3, 3.4, 21.8, .1, 6.8, 'inW'); put(q.mesh('inroom'))
+LB = [load('box', i) for i in (11, 12, 13)] + [load('sack', 14)]; ri = random.Random(8); rk, rn_, rp = rack(16.2)
+for x in (-7.05, -.95, -9.0, 1.0):
+    put(rk, x, -11.0)
+    for i in range(rn_):
+        for z in (0, 1.82, 3.52):
+            for d_ in (-.62, .62):
+                if ri.random() < .90: put(ri.choice(LB), x + ri.uniform(-.04, .04), -11.0 + (i + .5) * rp + d_, z + .01, ri.choice((0, 90, 180, 270)) + ri.uniform(-4, 4), .92)
+q = MB()      # 문 앞을 막은 무너진 상자 · 팔레트(작업자 2명이 이 뒤에 갇혔다)
+for x, y, z, sx, sy, sz, a, b_ in ((-4.9, -10.75, .28, .62, .5, .5, 20, 6), (-4.2, -10.55, .30, .7, .55, .55, -14, 0), (-3.45, -10.8, .27, .6, .6, .5, 40, -8), (-2.8, -10.5, .29, .66, .5, .55, 8, 0), (-4.5, -10.55, .78, .6, .5, .46, 33, 14), (-3.6, -10.5, .80, .64, .52, .48, -22, -10), (-3.0, -11.2, .2, .5, .42, .38, 62, 0), (-5.5, -10.4, .24, .55, .5, .45, 75, 0)):
+    o_ = q.T.copy(); q.T = o_ @ Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(a), 4, 'Z') @ Matrix.Rotation(math.radians(b_), 4, 'Y'); q.box(0, 0, 0, sx, sy, sz, 'boxB'); q.box(0, 0, 0, sx * 1.004, .07, sz * 1.004, 'tapeB'); q.T = o_
+o_ = q.T.copy(); q.T = o_ @ Matrix.Translation((-2.35, -10.9, .55)) @ Matrix.Rotation(math.radians(58), 4, 'Y') @ Matrix.Rotation(.4, 4, 'Z'); pallet(q, 0, 0, 0); q.T = o_
+M['boxB'] = mat('boxB', 'A8733F', .75); M['tapeB'] = mat('tapeB', 'D9B98A', .4); put(q.mesh('fallen', .008, 1)); put(forklift(), -5.0, -6.4, .02, 70)
 t = text('화기엄금', 10.0, 12.35, 3.0, .74, M['whiteP'], (90, 0, 180), 0, .01)
 # ── 둘레 공장(멀리까지) ──
 FM = []
@@ -105,8 +135,10 @@ fnR = next((globals()[n] for n in ('rescueT', 'resT', 'rescT', 'wreckerT') if n 
 def car(fn, x, y, rot=0): return put(fn(), x, y, 0, rot)
 car = lambda fn, x, y, rot=0, k=1.12: put(fn(), x, y, 0, rot, k)
 car(pumpT, -16.0, -16.6); car(cmdT, -12.5, -23.9); car(rescT, -2.6, -23.9); car(busT, 8.6, -23.9)
-at_ = lambda o, x, y, rot, k=1.22: put(o, x, y, 0, rot, k); nz = person('crewM', 'noz', 1); c1 = person('cmdr', 'stand', 3)
-at_(nz, -3.0, -16.6, 96); at_(nz, -3.5, -18.0, 92); at_(nz, 9.9, -16.8, 84); at_(nz, 9.5, -18.2, 86); at_(c1, 1.7, -18.6, 20); at_(c1, 3.5, -18.0, 200)      # 문 앞 1개 조 · 불난 창 앞 1개 조 · 선착대장과 지휘대장
+at_ = lambda o, x, y, rot, k=1.22: put(o, x, y, 0, rot + 180, k);      # 대원 모형의 앞은 -x 라 180도 돌려야 rot 쪽을 본다(2026-12-31 크게 확대해 확인)
+nz = person('crewM', 'noz', 1); br = person('crewM', 'brace', 4); c1 = person('cmdr', 'stand', 3)
+at_(nz, -3.0, -16.6, 96); at_(br, -3.5, -18.0, 88); at_(nz, 9.9, -16.8, 84); at_(br, 9.55, -18.2, 84); at_(c1, 1.7, -18.6, 20); at_(c1, 3.5, -18.0, 200)      # 문 앞 1개 조 · 불난 창 앞 1개 조 · 선착대장과 지휘대장
+POSE['wave'] = ((.10, .13), (-.05, -.13), (.06, .40, 1.60), (.14, .40, 1.84), (.05, -.33, 1.20), (.20, -.22, 1.08), .04); at_(person('work', 'wave', 21), -4.35, -9.15, -86); at_(person('work', 'help', 22), -3.35, -9.0, -98)      # 문 안에 갇힌 작업자 2명
 cr, rs = person('crew', 'stand', 5), person('resc', 'stand', 6); [at_(rs if i > 1 else cr, -6.6 + i * 1.5, -21.2 + (i % 2) * .5, 80 + i * 14) for i in range(4)]      # 차에서 내려 대기하는 출동대
 q = MB(); q.pipe([(-13.6, -15.1, .9), (-12.2, -14.7, .1), (-9, -16.0, .05), (-6, -19.4, .05), (-4.0, -19.7, .06), (-3.7, -18.4, 1.0), (-3.0, -17.0, 1.25)], .06, 'hose', 10); q.pipe([(-13.2, -15.1, .9), (-12, -15.2, .1), (-7, -17.6, .05), (0, -19.6, .05), (6, -19.8, .05), (9.0, -19.6, .06), (9.4, -18.4, 1.0), (9.9, -17.2, 1.25)], .06, 'hose', 10); put(q.mesh('hoses'))
 # ── 빛: 해 질 녘 ──
@@ -124,7 +156,8 @@ lt('SUN', (-40, 50, 60), 1.15, (.62, .72, 1), .25, .5, (0, 0, 0)); lt('SUN', (-6
 for p, en in LAMPS:
     if en and abs(p.x) < 60 and abs(p.y) < 40: lt('POINT', p, en * 1.0, (1, .66, .34), .16, .8)
 for x in (9.6, 14.4): lt('POINT', (x, -13.6, 5.2), 420, (1, .40, .10), .9, 1.)
-lt('POINT', (-4, -9, 3.0), 500, (1, .58, .26), .8, .8); lt('SPOT', (-4, -5, 4.2), 900, (1, .62, .3), .5, .6, (-4, -20, 0), 100)
+for y, en in ((-9.6, 260), (-5.2, 230), (-.4, 200), (4.6, 160)): lt('POINT', (-4, y, 5.4), en, (1, .74, .46), .5, .12)      # 문 안 천장등
+lt('POINT', (-3.7, -10.2, 1.3), 90, (1, .42, .12), .35, .1); [lt('POINT', (x, -11.55, 2.6), 55, (1, .72, .44), .3, .2) for x in (-7.2, -.8)]; lt('POINT', (-3.6, -3.0, 1.6), 420, (1, .34, .08), 1.0, .5); lt('POINT', (5.0, -4.5, 3.4), 520, (1, .36, .10), 1.2, .6); lt('SPOT', (-4, -9.5, 4.0), 420, (1, .60, .28), .8, .12, (-4, -19, 0), 95)
 # ── 찍기 ──
 sys.path.insert(0, H_); import orb21_path as OP
 s.render.engine = 'CYCLES'; cy = s.cycles; cy.device = 'CPU'; cy.samples = int(E('SPP', 24)); cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.max_bounces = 3; cy.diffuse_bounces = 1; cy.glossy_bounces = 2; cy.transparent_max_bounces = 6; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .06; cy.caustics_reflective = cy.caustics_refractive = False; cy.sample_clamp_indirect = 3; s.render.use_persistent_data = True
