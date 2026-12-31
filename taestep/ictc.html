@@ -174,6 +174,10 @@ html body nav.tabs button .cnt{font-size:14px}
 .er-s{margin:4px 0 12px;font-size:14px;color:var(--mut);line-height:1.5}
 .er-c{position:relative}.er-c .cvc.er{min-height:220px;grid-template-columns:repeat(var(--n),minmax(0,64px));justify-content:start}.er-c .cvb em{white-space:normal}.er-c .cvb em small{display:block;font-size:14px;color:var(--dim,#8E8E8C)}
 @media (max-width:760px){.er-row{gap:30px}.er-p{flex-basis:100%!important}.er-c .cvb em{white-space:nowrap}.er-p.many .g{display:none}.er-p.many .er-tn{display:inline}.er-c .cvc.er{grid-template-columns:repeat(var(--n),minmax(0,1fr))}.er-c .cvb em small{display:none}}
+.er-more{margin:18px 0 0;text-align:right}.er-s{min-height:3em}@media (max-width:760px){.er-s{min-height:0}}
+.cvb[data-set]{cursor:pointer;border-radius:6px;outline-offset:3px}.cvb[data-set]:hover .cvf,.cvb[data-set]:focus-visible .cvf{filter:brightness(1.12)}.cvb[data-set]:hover em,.cvb[data-set]:focus-visible em{color:#fff}.cvb[data-set]:active{transform:translateY(1px)}
+.setbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0 0 14px;padding:12px 14px;border:1px solid #F0863A;border-radius:8px;font-size:15px}.setbar>span{flex:1 1 260px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.setbar i{width:12px;height:12px;border-radius:3px;display:inline-block}.setbar b{color:#fff}
+@media (pointer:coarse){.setbar .btn{min-height:40px}}
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script><script src="ts/ask.js"></script>
@@ -207,7 +211,7 @@ const DATA='ictc/data.json', LSS='ictc:saved', LEVELS=['초급','중급','고급
 const LVC={초급:'#F8DCBC',중급:'#EE8F49',고급:'#A3420E',선착대장:'#F8DCBC',지휘대장:'#EE8F49'}, lvc=l=>LVC[l]||'#8A8A88';
 const lsget=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}, lsset=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
 let S={sets:[],plan:null,rule:null,sys:null,imgs:[],same:[]}, D=null, dirty=false, baseRev='', lockedOut=false, tab='home', toastT=0;
-let pf={q:'',f:'all',lv:'',org:'',lim:60};
+let pf={q:'',f:'all',lv:'',org:'',set:'',lim:60};
 const fmt=n=>(n==null||isNaN(n))?'–':Number(n).toLocaleString('ko-KR'), pct=(a,b)=>b&&a!=null?(a/b*100).toFixed(1)+'%':'–';
 const lvi=l=>{const i=LEVELS.indexOf(l);return i<0?9:i}, ord=s=>(s.year||0)*100+(s.month||0);
 const setKey=s=>s.kind==='post'?'post':[s.kind,s.level,s.no].join('|');
@@ -302,7 +306,7 @@ const TGRP={edu:'교육 · 평가',people:'인원',plan:'운영 · 자료'};
 function drawTabs(){const t=$('#tabs');t.hidden=false;t.innerHTML=TABS.map(([k,l])=>(TGRP[k]?`<div class="grp">${TGRP[k]}</div>`:'')+`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${l}${k==='data'&&D&&D.warn.length?`<span class="cnt">${D.warn.length}</span>`:''}</button>`).join('');tabSee();requestAnimationFrame(tabSee)}
 /* 고른 탭을 보이는 자리로. 묶음 제목은 menu.js 가 그린 뒤에 단추로 바꾸어 폭이 달라지므로, 다 바뀐 다음 한 번 더 맞춘다(휴대전화에서 「훈련 시스템 · 자료」를 누르면 화면 밖으로 밀렸다) */
 function tabSee(){const t=$('#tabs'),on=t.querySelector('[aria-selected="true"]');if(!on||!on.offsetWidth)return;const a=t.getBoundingClientRect(),b=on.getBoundingClientRect();if(b.left<a.left+12||b.right>a.right-12)t.scrollLeft+=b.left-a.left-(a.width-b.width)/2}
-function go(t,o){if(t!==tab)pf.lim=60;tab=t;CV.play=true;ICTCYear.fresh();if(o)Object.assign(pf,{q:'',f:'all',lv:'',org:'',lim:60},o);render();scrollTo(0,0)}
+function go(t,o){if(t!==tab)pf.lim=60;tab=t;CV.play=true;ICTCYear.fresh();if(o)Object.assign(pf,{q:'',f:'all',lv:'',org:'',set:'',lim:60},o);render();scrollTo(0,0)}
 PV.onList=o=>go('people',{org:o==='(소속 없음)'?'':o});
 function render(){calc();PV.clear();drawTabs();$('#saveBtn').disabled=!dirty||lockedOut;const m=$('#main');
   if(lockedOut){m.innerHTML=`<section class="card empty"><h3>저장된 자료를 열 수 없습니다</h3><p>이 기기의 관리자 열쇠가 자료를 잠근 열쇠와 다릅니다. TAESTEP 메인에서 관리자로 다시 들어가거나 복구 키로 열쇠를 맞춘 뒤 새로 고쳐 주세요. 덮어쓰지 않도록 저장은 막아 두었습니다.</p></section>`;return}
@@ -328,7 +332,7 @@ const CV=(()=>{
   /* 이름 아래 얇은 막대 — rows: {k 이름, v 오른쪽 값(HTML), tip, s:[[값, 색 · 클래스]], t:[[값, 색]] 아래 가는 줄} */
   const list=(rows,m)=>`<ol class="cvli an">${rows.map((r,i)=>`<li data-tip="${esc(r.tip)}" style="--i:${Math.min(i,14)}"><span class="cvk">${esc(r.k)}</span><span class="cvv">${r.v}</span><span class="cvw">${r.s.map(([v,c])=>seg(v,m,c)).join('')}</span>${r.t?`<span class="cvw th">${r.t.map(([v,c])=>seg(v,m,c)).join('')}</span>`:''}</li>`).join('')}</ol>`;
   /* 세로 기둥 — cols: {k 아래 이름, n 위 숫자, sub, tip, s:[[값, 클래스]] 아래 → 위} */
-  const cols=(a,m,cls)=>`<div class="cvc an ${cls||''}" style="--n:${a.length}">${a.map((c,i)=>`<div class="cvb" data-tip="${esc(c.tip)}" style="--i:${i}"><b>${c.n}</b><span class="cvt"><span class="cvf" style="height:${c.h?Math.max(c.h/m*100,2).toFixed(2):0}%">${c.s.slice().reverse().map(([v,k])=>v>0?`<i class="${k[0]==='#'?'':k}" style="flex:${v}${k[0]==='#'?`;background:${k}`:''}"></i>`:'').join('')}</span></span><em>${c.k}</em></div>`).join('')}</div>`;
+  const cols=(a,m,cls)=>`<div class="cvc an ${cls||''}" style="--n:${a.length}">${a.map((c,i)=>`<div class="cvb" data-tip="${esc(c.tip)}" style="--i:${i}"${c.go?` role="button" tabindex="0" data-set="${esc(c.go)}" aria-label="${esc(c.tip)} — 명단 보기"`:''}><b>${c.n}</b><span class="cvt"><span class="cvf" style="height:${c.h?Math.max(c.h/m*100,2).toFixed(2):0}%">${c.s.slice().reverse().map(([v,k])=>v>0?`<i class="${k[0]==='#'?'':k}" style="flex:${v}${k[0]==='#'?`;background:${k}`:''}"></i>`:'').join('')}</span></span><em>${c.k}</em></div>`).join('')}</div>`;
   const mini=(ok,no,rest)=>{const n=ok+no+(rest||0);return n?`<span class="cvm" aria-hidden="true">${seg(ok,n,'ud')}${seg(no,n,'uf')}${seg(rest||0,n,'ug')}</span>`:''};
   const lg=a=>`<div class="lg cvlg">${a.map(([c,t])=>`<span><i${c[0]==='#'?` style="background:${c}"`:` class="${c}"`}></i>${esc(t)}</span>`).join('')}</div>`;
   const seen=()=>{const L=[...document.querySelectorAll('.an:not(.seen)')];if(!L.length)return;if(!CV.play||!window.IntersectionObserver||matchMedia('(prefers-reduced-motion: reduce)').matches)return L.forEach(e=>e.classList.add('seen','still'));CV.play=false;const io=new IntersectionObserver(E=>E.forEach(x=>{if(x.isIntersecting){x.target.classList.add('seen');io.unobserve(x.target)}}),{rootMargin:'0px 0px -6% 0px'});L.forEach(e=>io.observe(e))};
@@ -357,7 +361,7 @@ function vHome(){const t=D.tot,lv=D.levels;
   const rd=`<section class="card c7"><h2>회차별 평가 결과</h2><div class="tw">${roundTable()}</div></section>`;
   const nx=`<section class="card c5"><h2>다가오는 일정 <small>${S.plan?S.plan.year+'년 운영계획':''}</small></h2>${nextList(5)}</section>`;
   const og=`<section class="card c12"><h2>소속별 현황 <small>가장 최근 명단의 소속 기준 · 실인원</small></h2>${orgBars()}</section>`;
-  return k+`<div class="grid">${ICTCRule.home()}${fn}${td}${rd}${nx}${og}</div><p class="note" style="text-align:right;margin-top:12px"><button class="btn sm" data-act="copy">현황 글로 복사</button></p>`;
+  return k+`<div class="grid">${ICTCRule.home()}${eduRuns(D.eduSets,lv.filter(l=>l.eduN),1)}${fn}${td}${rd}${nx}${og}</div><p class="note" style="text-align:right;margin-top:12px"><button class="btn sm" data-act="copy">현황 글로 복사</button></p>`;
 }
 function roundTable(){if(!D.rounds.length)return '<p class="mut">넣은 평가 자료가 없습니다.</p>';const t=D.tot;
   return `<table class="rt"><thead><tr><th>과정</th><th>회차</th><th>시기</th><th class="r">접수</th><th class="r">응시</th><th class="r">결시</th><th class="r">합격</th><th class="r">불합격</th><th class="r">합격률</th><th style="min-width:110px"></th></tr></thead><tbody>${D.rounds.map(r=>`<tr><td>${esc(r.level)}</td><td>제${r.no}회</td><td class="num">${r.year?`${r.year}. ${r.month}.`:''}</td><td class="r" data-l="접수">${fmt(r.applied)}</td><td class="r" data-l="응시">${fmt(r.sat)}</td><td class="r" data-l="결시">${fmt(r.absent)}</td><td class="r" data-l="합격"><b>${fmt(r.pass)}</b></td><td class="r" data-l="불합격">${fmt(r.fail)}</td><td class="r rate">${r.sat==null?'결과 전':pct(r.pass,r.sat)}</td><td class="bar">${r.sat&&r.pass!=null?`${CV.mini(r.pass,r.fail)}`:''}</td></tr>`).join('')}
@@ -366,15 +370,15 @@ function orgBars(){const o=D.orgs.filter(x=>x.edu||x.pass);if(!o.length)return '
   return CV.lg([...lv.map(l=>[lvc(l),l+' 자격']),['ug','교육 수료(아래 가는 줄)']])+CV.list(o.map(x=>({k:x.org,v:`자격 <b>${x.pass}</b><small>/ 수료 ${x.edu}명</small>`,tip:`${x.org} · 교육 수료 ${x.edu}명 · ${lv.map(l=>`${l} 자격 ${x.pl[l]||0}명`).join(' · ')||'자격 0명'}`,s:lv.map(l=>[x.pl[l]||0,lvc(l)]),t:[[x.edu,'ug']]})),max)}
 
 /* 과정별 · 기수별 수료 인원(2026-12-31 사용자 요청 「초 · 중 · 고 교육 운영 현황을 그래프로 한눈에」) — 기둥 하나 = 기수 하나, 모든 과정이 같은 눈금 */
-function eduRuns(es,lv){if(!lv.length)return '';const m=Math.max(1,...es.map(s=>s.rows.length)),tot=Math.max(1,lv.reduce((a,l)=>a+l.eduN,0));
+function eduRuns(es,lv,home){if(!lv.length)return '';const m=Math.max(1,...es.map(s=>s.rows.length)),tot=Math.max(1,lv.reduce((a,l)=>a+l.eduN,0));
   const ym=s=>s.year?`${String(s.year).slice(2)}.${s.month||''}`:'';
   const share=`<div class="er-share" role="img" aria-label="${esc(lv.map(l=>`${l.level} ${l.eduN}명`).join(', '))}">${lv.map(l=>`<i style="flex:${l.eduN};background:${lvc(l.level)}" data-tip="${esc(`${l.level} · ${l.eduSets}개 기수 · 수료 ${fmt(l.eduN)}명 (${pct(l.eduN,tot)})`)}"></i>`).join('')}</div><div class="er-key">${lv.map(l=>`<span><i style="background:${lvc(l.level)}"></i>${esc(l.level)} <b>${fmt(l.eduN)}</b>명 <small>${pct(l.eduN,tot)}</small></span>`).join('')}</div>`;
   const panel=l=>{const ss=es.filter(s=>s.level===l.level),n=ss.length,av=n?Math.round(l.eduN/n):0,last=ss[ss.length-1],big=ss.reduce((a,s)=>s.rows.length>a.rows.length?s:a,ss[0]);
-    const cols=ss.map(s=>({k:`${s.no}<span class="g">기</span>${ym(s)?`<small>${ym(s)}</small>`:''}`,n:s.rows.length,h:s.rows.length,tip:`${l.level} 제${s.no}기 · ${periodShort(s.period)||`${s.year}. ${s.month}.`} · 수료 ${s.rows.length}명`,s:[[s.rows.length,lvc(l.level)]]}));
+    const cols=ss.map(s=>({k:`${s.no}<span class="g">기</span>${ym(s)?`<small>${ym(s)}</small>`:''}`,n:s.rows.length,h:s.rows.length,tip:`${l.level} 제${s.no}기 · ${periodShort(s.period)||`${s.year}. ${s.month}.`} · 수료 ${s.rows.length}명 · 누르면 명단`,go:`${l.level}|${s.no}`,s:[[s.rows.length,lvc(l.level)]]}));
     return `<div class="er-p${n>8?' many':''}" style="flex:${Math.max(n,3)} 1 ${Math.max(n,3)*64}px"><div class="er-h"><h4><i style="background:${lvc(l.level)}"></i>${esc(l.level)}</h4><div class="er-n"><b class="num">${fmt(l.eduN)}</b>명 수료</div></div>
       <p class="er-s">${n}개 기수 · 기수 평균 ${av}명${big?` · 가장 많은 기수 제${big.no}기 ${big.rows.length}명`:''}${last&&n>1?` · 최근 제${last.no}기 ${last.rows.length}명`:''}<span class="er-tn"> · 기둥 아래 숫자 = 기수</span></p>
       <div class="er-c" style="--m:${m}">${CV.cols(cols,m,'er')}</div></div>`};
-  return `<section class="card c12"><h2>과정별 · 기수별 수료 인원 <small>기둥 하나 = 기수 하나 · 모든 과정이 같은 눈금 · 기둥 위 숫자 = 수료 인원</small></h2>${share}<div class="er-row">${lv.map(panel).join('')}</div></section>`}
+  return `<section class="card c12"><h2>과정별 · 기수별 수료 인원 <small>기둥 하나 = 기수 하나 · 모든 과정이 같은 눈금 · 기둥을 누르면 그 기수 명단</small></h2>${share}<div class="er-row">${lv.map(panel).join('')}</div>${home?'<p class="er-more"><button class="btn sm" data-tab="edu">교육 화면에서 자세히 보기</button></p>':''}</section>`}
 function vEdu(){const es=D.eduSets;if(!es.length)return '<section class="card empty"><h3>넣은 교육 수료자 명단이 없습니다</h3><button class="btn primary" data-act="pick">파일 고르기</button></section>';
   const row=s=>{const ps=D.people.filter(p=>p.edu.some(e=>e.level===s.level&&e.no===s.no));const ap=ps.filter(p=>p.apply.some(e=>e.level===s.level)||p.pass.some(e=>e.level===s.level)).length,ok=ps.filter(p=>p.pass.some(e=>e.level===s.level)).length;const ex=D.rounds.some(r=>r.level===s.level);
     return `<tr><td>${esc(s.level)}</td><td>제${s.no}기</td><td class="num">${esc(periodShort(s.period)||`${s.year}. ${s.month}.`)}</td><td class="r" data-l="수료"><b>${s.rows.length}</b></td><td class="r" data-l="접수">${ex?ap:'–'}</td><td class="r" data-l="합격">${ex?ok:'–'}</td><td class="r rate">${ex?pct(ok,s.rows.length):'–'}</td><td class="bar" style="min-width:120px">${ex?`${CV.mini(ok,ap-ok,Math.max(0,s.rows.length-ap))}`:''}</td></tr>`};
@@ -406,7 +410,8 @@ function vExam(){if(!D.rounds.length)return '<section class="card empty"><h3>넣
 const FL=[['all','전체'],['pass','자격 보유'],['noApply','수료 · 평가 접수 없음'],['noPass','접수 · 합격 기록 없음'],['noEdu','수료 기록 없이 접수'],['unk','접수 여부 알 수 없음',1],['wait','평가 기다림',1],['pend','결과 기다림',1],['dup','같은 사람인지 확인',1]];
 function vPeople(){const q=pf.q.trim().toLowerCase();const orgs=[...new Set(D.people.map(p=>p.org).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko'));const lvs=D.levels.map(l=>l.level);
   const inLv=p=>!pf.lv||p.edu.some(e=>e.level===pf.lv)||p.apply.some(e=>e.level===pf.lv)||p.pass.some(e=>e.level===pf.lv);
-  const base=D.people.filter(p=>inLv(p)&&(!pf.org||p.org===pf.org)&&(!q||(p.name+' '+p.org+' '+p.dept+' '+p.rank+' '+p.pass.map(x=>x.cert).join(' ')).toLowerCase().includes(q)));
+  const inSet=p=>!pf.set||p.edu.some(e=>e.level+'|'+e.no===pf.set);
+  const base=D.people.filter(p=>inLv(p)&&inSet(p)&&(!pf.org||p.org===pf.org)&&(!q||(p.name+' '+p.org+' '+p.dept+' '+p.rank+' '+p.pass.map(x=>x.cert).join(' ')).toLowerCase().includes(q)));
   const hit=(p,f)=>f==='all'||(pf.lv&&f!=='dup'?p.f[f].includes(pf.lv):p.f[f].length>0),cn=f=>base.filter(p=>hit(p,f)).length;const list=base.filter(p=>hit(p,pf.f)).sort((a,b)=>a.name.localeCompare(b.name,'ko'));
   const eduT=p=>p.edu.slice().sort((a,b)=>lvi(a.level)-lvi(b.level)||a.no-b.no).map(e=>`<span class="tag">${esc(e.level)} ${e.no}기</span>`).concat(p.f.noEdu.map(l=>`<span class="tag no">${esc(l)} 수료 기록 없음</span>`)).join(' ');
   const exT=p=>{const ks=new Map();for(const a of p.apply)ks.set(a.level+'|'+a.no,{level:a.level,no:a.no,ok:false});for(const a of p.pass)ks.set(a.level+'|'+a.no,{level:a.level,no:a.no,ok:true});return [...ks.values()].sort((a,b)=>lvi(a.level)-lvi(b.level)||a.no-b.no).map(e=>`<span class="tag ${e.ok?'ok':'no'}">${esc(e.level)} ${e.no}회 ${e.ok?'합격':D.rounds.some(r=>r.level===e.level&&r.no===e.no&&!r.result)?'결과 전':'합격 기록 없음'}</span>`).concat([['noApply','접수 기록 없음'],['unk','접수 확인 안 됨'],['wait','평가 전']].flatMap(([k,t])=>p.f[k].map(l=>`<span class="tag no">${esc(l)} ${t}</span>`))).join(' ')};
@@ -416,7 +421,9 @@ function vPeople(){const q=pf.q.trim().toLowerCase();const orgs=[...new Set(D.pe
     row=(x,m,h)=>`<div class="dupq"><p><b>${esc(x.n)}</b> · 생년월일 ${x.k?`<b>${esc(x.k)}</b>`:x.b.map(esc).join(' / ')}<small>${m}</small></p><div>${h}</div>${x.v===0?'':days(x)}</div>`;
   const dupBox=pf.f==='dup'?D.dups.map(x=>row(x,'같은 사람이면 기록을 하나로 묶어 다시 셉니다. 명단 원본은 그대로 둡니다.',sb(x,1,'','날짜는 나중에 · 같은 사람으로만 저장')+sb(x,0,'','다른 사람으로 저장'))).join('')+(S.same||[]).map(x=>row(x,`지금 <b>${x.v?'같은 사람':'다른 사람'}</b>으로 정해져 있습니다${dirty?' (아직 저장 전)':''}.${x.v&&x.k&&x.b.length>1?` 명단에는 ${x.b.filter(v=>v!==x.k).map(esc).join(' · ')} 로도 적혀 있습니다(원본은 그대로 둠).`:''}`,(dirty?sb(x,x.v,x.v?' primary':'',`${x.v?'같은':'다른'} 사람으로 저장`,x.v?x.k:''):'')+sb(x,x.v?0:1,x.v?'':' primary',`${x.v?'다른':'같은'} 사람으로 바꿔 저장`))).join(''):'';
   const mg=(S.same||[]).length&&pf.f!=='dup'?`직접 정한 이름 ${S.same.length}건 <button class="btn sm" data-go="dup">보기 · 바꾸기</button>`:'';
-  return `<div class="filters"><input type="search" id="pq" placeholder="이름 · 소속 · 인증번호로 찾기" value="${esc(pf.q)}" aria-label="찾기"><select id="plv" aria-label="과정"><option value="">과정 전체</option>${lvs.map(l=>`<option${pf.lv===l?' selected':''}>${esc(l)}</option>`).join('')}</select><select id="porg" aria-label="소속"><option value="">소속 전체</option>${orgs.map(o=>`<option${pf.org===o?' selected':''}>${esc(o)}</option>`).join('')}</select></div>
+  const [sl,sn]=pf.set.split('|'),ss=pf.set&&D.eduSets.find(x=>x.level===sl&&String(x.no)===sn);
+  const setBar=pf.set?`<p class="setbar"><span><i style="background:${lvc(sl)}"></i><b>${esc(sl)} 제${esc(sn)}기</b> 수료자만 보는 중${ss?` · ${esc(periodShort(ss.period)||`${ss.year}. ${ss.month}.`)} · 명단 ${ss.rows.length}명`:''}</span><button class="btn sm" data-unset="1">모든 사람 보기</button><button class="btn sm" data-tab="edu">교육 그래프로</button></p>`:'';
+  return `${setBar}<div class="filters"><input type="search" id="pq" placeholder="이름 · 소속 · 인증번호로 찾기" value="${esc(pf.q)}" aria-label="찾기"><select id="plv" aria-label="과정"><option value="">과정 전체</option>${lvs.map(l=>`<option${pf.lv===l?' selected':''}>${esc(l)}</option>`).join('')}</select><select id="porg" aria-label="소속"><option value="">소속 전체</option>${orgs.map(o=>`<option${pf.org===o?' selected':''}>${esc(o)}</option>`).join('')}</select></div>
   <div class="chips" style="margin-bottom:12px">${FL.filter(([k,,o])=>!o||pf.f===k||D.people.some(p=>p.f[k].length)||k==='dup'&&(S.same||[]).length).map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${pf.f===k}">${l}<span class="n">${cn(k)}</span></button>`).join('')}</div>
   <section class="card"><h2>${esc((FL.find(x=>x[0]===pf.f)||[])[1])} <small>${pf.f==='dup'?`확인할 것 ${D.dups.length}건`:list.length+'명'}</small></h2>${dupBox}${list.length?`<div class="tw"><table class="plist"><thead><tr><th>성명</th><th>소속</th><th>계급</th><th>교육 수료</th><th>평가</th><th>인증번호</th></tr></thead><tbody>${list.slice(0,pf.lim).map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.org)}<span class="sub">${esc(p.dept)}</span></td><td>${esc(p.rank)}</td><td data-l="교육">${eduT(p)}</td><td data-l="평가">${exT(p)}</td><td data-l="인증번호" class="num">${esc(p.pass.map(x=>x.cert).filter(Boolean).join(', '))}</td></tr>`).join('')}</tbody></table></div>${list.length>pf.lim?`<p style="text-align:center;margin-top:12px"><button class="btn" data-act="more">더 보기 (${list.length-pf.lim}명 남음)</button></p>`:''}`:dupBox?'':'<p class="mut" style="padding:20px 0">조건에 맞는 사람이 없습니다.</p>'}
   ${mg?`<p class="note">${mg}</p>`:''}<p class="note">소속 · 계급은 그 사람이 나온 가장 최근 명단의 값입니다(지금 근무지와 다를 수 있습니다). 같은 사람은 성명 + 생년월일로 잇습니다.${D.partial.length?` ${D.partial.map(r=>`${esc(r.level)} 제${r.no}회`).join(' · ')}는 접수 명단이 일부만 있어, 그 평가를 볼 수 있던 사람은 「접수 여부 알 수 없음」으로 따로 셉니다.`:''}</p></section>`;
@@ -517,9 +524,12 @@ function saveBox(why,tok){let d=$('#svBox');if(!d){d=document.createElement('dia
     :`<h2>저장했습니다</h2><p><b>${new Date().toTimeString().slice(0,5)} 저장</b> · ${savedWhat()}</p><p>GitHub 에 올라간 것까지 확인했습니다. 다른 기기에서는 2~5분 뒤 보입니다.</p><div class="row"><button class="btn primary" data-act="svclose">확인</button></div>`;
   if(!d.open)d.showModal()}
 
-document.addEventListener('click',async e=>{const t=e.target.closest('[data-tab],[data-act],[data-go],[data-f],[data-del],[data-same]');if(!t)return;
+document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('[data-set]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go('people',{set:t.dataset.set})}});
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-tab],[data-act],[data-go],[data-f],[data-del],[data-same],[data-set],[data-unset]');if(!t)return;
   if(t.dataset.same){const n=t.dataset.n,b=t.dataset.b.split(',');S.same=(S.same||[]).filter(x=>x.n!==n||!x.b.some(v=>b.includes(v)));S.same.push({n,b,v:+t.dataset.same,...(t.dataset.k?{k:t.dataset.k}:{})});dirty=true;setSave('저장하지 않은 변경이 있습니다',true);render();return saveNow()}
   if(t.dataset.tab)return go(t.dataset.tab);
+  if(t.dataset.unset){pf.set='';pf.lim=60;render();return}
+  if(t.dataset.set)return go('people',{set:t.dataset.set});
   if(t.dataset.go)return go('people',{f:t.dataset.go});
   if(t.dataset.f){pf.f=t.dataset.f;pf.lim=60;return render()}
   if(t.dataset.del){const k=t.dataset.del;if(!await TSAsk.ok('이 자료를 화면에서 뺄까요?\n[저장]을 눌러야 저장된 내용에서도 빠집니다.',{ok:'빼기',danger:true}))return;if(k==='plan')S.plan=null;else S.sets=S.sets.filter(s=>setKey(s)!==k);dirty=true;setSave('저장하지 않은 변경이 있습니다',true);return render()}
