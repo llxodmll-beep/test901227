@@ -57,7 +57,7 @@ html.field .tsm-side{display:none}@media print{.tsm-side{display:none!important}
   const groups = [
     ['', [['home', '홈', './', 0, 'TAESTEP 홈', '첫 화면으로', '']]],
     ['훈련 · 교육', [['deck', '교안', './#slides', 0, 'COMMAND DECK', '교안 만들기 · 고치기 · 발표', '1'], ['drone', '드론', 'drone.html', 1, 'DRONE MASTER', '드론교육 운영 · 지정 준비', '2'], ['library', '자료실', 'library.html', 0, '자료실', '교육 자료 보기 · 내려받기', '3'], ['skin', '스킨', 'skins.html', 0, '스킨 레퍼런스', '교안 색 한 벌 고르기 · 대비 확인', '9']]],
-    ['현장지휘', [['indoor', '지도', 'indoor.html', 1, 'INDOOR MAP', '실내 드론 투입 지도', '4'], ['ictc', '센터', 'ictc.html', 1, 'ICTC BOARD', '자격인증 교육 · 평가 현황', '5'], ['manual', '매뉴얼', 'manual.html', 0, '자격인증제 매뉴얼', '현장지휘관 자격인증제 운영매뉴얼 보기', '']]],
+    ['현장지휘', [['indoor', '지도', 'indoor.html', 1, 'INDOOR MAP', '실내 드론 투입 지도', '4'], ['ictc', '센터', 'ictc.html', 1, 'ICTC BOARD', '자격인증 교육 · 평가 현황', '5'], ['manual', '매뉴얼', 'manual.html', 0, '자격인증제 매뉴얼', '소방청 운영매뉴얼 보기 · 찾기', '']]],
     ['업무', [['doc', '문서', 'doc.html', 1, 'DOC MASTER', '보고서 · 계획서 보관 · 찾기', '6'], ['send', '전송', 'send.html', 1, 'FILE SEND', '업무 PC ↔ 휴대폰 파일', '7'], ['meet', '회의록', 'https://claude.ai/artifact/T8c6XeZWqZsXo98U24Lv8P', 1, 'MEETING NOTE', '회의 받아쓰기 · 회의록(새 창)', '8']]]
   ];
   /* 각 화면 안쪽 메뉴(교안 목록 왼쪽 · 드론 왼쪽 · 문서함 · 센터 탭)를 전체 메뉴 판과 같은 형식으로:
@@ -217,7 +217,9 @@ html .tsm-ls .tsm-gt{margin:4px 0 0}html .tsm-ls .tsm-it{margin:4px 0 0}html .ts
 html.tsm-pg :is(#alertsCard,#pointCard){scroll-margin-top:0}
 html.tsm-pg nav.tabs,html.tsm-pg[data-tsm=drone] nav.side,html.tsm-pg .stdbar{top:var(--tsmh,65px)}html.tsm-pg[data-tsm=drone] nav.side{min-height:calc(100vh - var(--tsmh,65px))}}
 /* 좁은 · 낮은 화면(2026-12-30 정기 11회차 · 완성도): 메뉴 줄이 화면마다 왼쪽 16~20 · 위 2~12px 로 달라 메뉴를 옮길 때 흔들리고, 다음 줄의 제목이 메뉴에 붙었다. 일곱 화면 모두 왼쪽 16 · 위 8px, 다음 줄과 10px */
-@media screen and (max-width:900px),screen and (max-height:520px){html.tsm-pg:not(.field) header.top{padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));row-gap:10px}html.tsm-pg:not(.field) header.top>:has(>.tsm){row-gap:10px}html.tsm-pg:not(.field) header.top .tsm{margin:0}html.tsm-pg header.top>.sp:last-child{display:none}}`; document.head.appendChild(st8); R.dataset.tsm = cur;
+@media screen and (max-width:900px),screen and (max-height:520px){html.tsm-pg:not(.field) header.top{padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));row-gap:10px}html.tsm-pg:not(.field) header.top>:has(>.tsm){row-gap:10px}html.tsm-pg:not(.field) header.top .tsm{margin:0}html.tsm-pg header.top>.sp:last-child{display:none}}
+/* 메뉴 줄에 칸이 없는 화면(매뉴얼)에서는 [메뉴] 단추가 「지금 여기」(2026-12-31 정기 13회차 · 보편적 — 휴대폰 앱의 「더보기」와 같은 방식) */
+html .tsm .tsm-all.on.on{background:#F8F8F6;color:#121314}html .tsm .tsm-all.on.on:hover,html .tsm .tsm-all.on.on[aria-expanded="true"]{background:#E6E6E2}html .tsm .tsm-all.on.on:active{background:#D6D6D2}`; document.head.appendChild(st8); R.dataset.tsm = cur;
     /* 이 파일을 <head> 에서 부르는 화면은 아직 머리줄이 없다 — 놓일 때(put) 잰다 */
     let seen0 = 0; const watch = h => { if (seen0 || !h || !window.ResizeObserver) return; seen0 = 1; new ResizeObserver(() => R.style.setProperty('--tsmh', h.offsetHeight + 'px')).observe(h); }; watch(H); window.TSMenuWatch = watch; }
   const nav = document.createElement('nav'); nav.className = 'tsm'; nav.setAttribute('aria-label', 'TAESTEP 메뉴');
@@ -229,7 +231,8 @@ html.tsm-pg nav.tabs,html.tsm-pg[data-tsm=drone] nav.side,html.tsm-pg .stdbar{to
     + groups.map(([g, l]) => `<div class="tsm-grp"${l.every(x => x[3]) ? ' data-adm' : ''}>${g ? `<button type="button" class="tsm-gt" data-g="${g}" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span>${g}</span><small></small></button>` : ''}`
       + l.map(([k, t, h, adm, nm, ds, n]) => `<a class="tsm-it${k === cur ? ' on' : ''}" href="${h}"${k === cur ? ' aria-current="page"' : ''}${adm ? ' data-adm' : ''}${n ? ` data-n="${n}"` : ''} data-t="${t || nm}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}><span class="tsm-n">${mini(k, 1)}</span><span class="tsm-tx"><b>${nm}${t && !nm.includes(t) ? ` <i class="tsm-sn">${t}</i>` : ''}</b><small>${ds}</small></span>${k === cur ? '<em>지금 화면</em>' : ''}${n ? `<span class="tsm-k" aria-hidden="true">${n}</span>` : ''}</a>`).join('') + '</div>').join('')
     + '</div><p class="tsm-ft">글쇠 M 열기·닫기 · 숫자 1~9 바로 가기</p></div>';
-  const bt = nav.querySelector('.tsm-all');
+  const bt = nav.querySelector('.tsm-all'), only = !nav.querySelector('a.on') && groups.flatMap(g => g[1]).find(x => x[0] === cur);
+  if (only) { bt.classList.add('on'); bt.title = `지금 화면: ${only[4]} — 전체 메뉴에 있습니다 (글쇠 M)`; bt.setAttribute('aria-label', `메뉴 — 지금 화면: ${only[4]}`); }
   /* 전체 메뉴 판: 목록이 판보다 길면 아래 줄에 알린다 */
   const ls = side.querySelector('.tsm-ls'), more = () => { ls.classList.toggle('more', ls.scrollHeight - ls.scrollTop - ls.clientHeight > 8); ls.classList.toggle('long', ls.scrollHeight > ls.clientHeight + 1); };
   /* 묶음 접었다 펼치기(2026-12-28): 처음에는 지금 화면이 든 묶음만 펼친다(없으면 첫 묶음). 누른 것은 이 기기에 기억한다. 쓸 수 있는 묶음이 하나뿐이면(게스트) 접지 않는다 */
@@ -250,7 +253,7 @@ html.tsm-pg nav.tabs,html.tsm-pg[data-tsm=drone] nav.side,html.tsm-pg .stdbar{to
   nav.addEventListener('scroll', edge, { passive: true }); addEventListener('resize', aim); addEventListener('load', () => { aim(); setTimeout(aim, 600); });
   if (window.ResizeObserver) new ResizeObserver(aim).observe(nav);
   const rule = document.createElement('i'); rule.className = 'ts-rule'; rule.setAttribute('aria-hidden', 'true'); rule.appendChild(document.createElement('i'));
-  const mark = () => { const h = rule.parentElement; if (!h) return; const on = nav.querySelector('a.on'), m = rule.firstChild, H = h.getBoundingClientRect(), N = nav.getBoundingClientRect(), r = on && on.getBoundingClientRect();
+  const mark = () => { const h = rule.parentElement; if (!h) return; const on = nav.querySelector('.on'), m = rule.firstChild, H = h.getBoundingClientRect(), N = nav.getBoundingClientRect(), r = on && on.getBoundingClientRect();
     if (!r || r.width < 4 || N.bottom < H.bottom - 26) { m.style.width = '0'; return; } /* 게스트에게 없는 메뉴이거나, 메뉴 줄이 머리줄 맨 아래에 있지 않으면(휴대전화의 여러 줄 머리) 표시하지 않는다 */
     const l = Math.max(r.left, N.left), w = Math.min(r.right, N.right) - l; m.style.width = Math.max(0, w).toFixed(0) + 'px'; m.style.transform = `translateX(${(l - H.left).toFixed(0)}px)`; };
   nav.addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); addEventListener('load', () => { mark(); setTimeout(mark, 700); }); if (window.ResizeObserver) new ResizeObserver(mark).observe(nav);
