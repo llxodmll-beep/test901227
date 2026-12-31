@@ -18,4 +18,8 @@ if __name__=='__main__':
         B=lambda i: C.bus(C.src(i),i); w4=(1140,616); t3=(744,1280)
         W(B(960),(280,440,1190,932),'command-s-uvq1-a',w4); W(B(1120),(230,60,1860,941),'command-s-uvq2-a',w4); W(C.make(('s',1204)),(100,0,1920,983),'command-s-uvq3-a',w4); W(B(1190),(1040,60,1900,525),'command-s-uvq4-a',w4)
         for n,i,x in (('m',1120,330),('s',1690,1000),('o',1560,700),('d',1190,1262),('c',1480,520),('r',1020,270)): W(B(i),(x,97,x+571,1080),f'command-s-uvt{n}-a',t3)
+        # 22쪽: 여섯 가지(건물 · 배치 · 구조대상자 · 화재 · 자원 · 대응활동)
+        a=B(1020); k=np.vstack([cv2.resize(a[0:46],(1920,150),interpolation=cv2.INTER_CUBIC),a])[:1080,1280:1920]; P(k).resize((960,1620),Image.LANCZOS).save(M+'command-s-uvlook-a.webp',quality=90)
+        for n,a,(x,y,w) in ((1,B(250),(1010,0,560)),(2,B(1770),(1170,30,540)),(3,C.src(635),(705,300,452)),(4,C.src(635),(1400,40,460)),(5,B(150),(925,50,480)),(6,C.make(('s',1360)),(150,97,571))): W(a,(x,y,x+w,y+round(w*1280/744)),f'command-s-uve{n}-a',t3)
+        for n,a,(x,y,w) in ((1,B(250),(760,40,1020)),(2,B(1770),(700,30,1100)),(3,C.src(635),(640,470,600)),(4,C.src(635),(1330,150,560)),(5,B(150),(860,290,700)),(6,C.make(('s',1360)),(60,190,660))): W(a,(x,y,x+w,y+round(w*750/1080)),f'command-s-uvf{n}-a',(1080,750))      # 마지막 클릭의 작은 칸(가로)
     elif c!='plan': a,b=int(c),int(sys.argv[2]); os.makedirs('o_take',exist_ok=True); [cv2.imwrite(f'o_take/{j:04d}.jpg',C.make(('s',S[j])),[1,97]) for j in range(a*len(S)//b,(a+1)*len(S)//b)]
