@@ -1,0 +1,6 @@
+$imagegen
+Edit the FIRST image in.png. Keep composition, camera, the commander in the centre with his pointing hand and radio, all seven crew members in the foreground, the warehouse, the fire, the parked engine, sky and reflections exactly as they are. Change only these things in the background (second image shows how the working pairs should look):
+1) Small group at the open door: the blue-helmet man now stands at the LEFT, behind the pair, near the yellow-black post. The two black-helmet firefighters stand to the RIGHT of him; the right-hand one of the pair holds the nozzle, and the white water jet into the dark door starts exactly at his nozzle. The jet does not touch the commander's pointing hand.
+2) At the windows: there is only ONE water jet, from the nozzle of the left man of that pair up to the left window. Remove completely the second loose jet below the right window that belongs to nobody; show plain grey wall there.
+3) Two separate beige hoses come out of the parked engine: hose one goes to the pair at the door; hose two runs along the ground further in front, passes behind the commander's legs, and leads to the pair at the windows, reaching them from the LEFT side, not from the right edge.
+Total people stay exactly thirteen. No new text. Do one generation pass. Output 16:9, save it as out.png in this folder. Do not draw it with code.
