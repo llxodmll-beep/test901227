@@ -613,7 +613,7 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .ts-live .ts-slide.is-active .ts-el[data-anim="chars"].in, .ts-live .ts-slide.is-active .ts-el[data-anim="chars"].on { animation-name: a-fade; animation-duration: .05s; }
 .ts-live .ts-slide.is-active .ts-el[data-anim="chars"].in { --d0: calc(var(--i, 0) * var(--stg, 95ms) + 220ms + var(--delay, 0s)); }
 .ts-live .ts-slide.is-active .ts-el[data-anim="chars"].on { --d0: var(--delay, 0s); }
-.ts-live .ts-slide.is-active .ts-el[data-anim="chars"]:is(.in, .on) .ch { animation: ch-in 1s cubic-bezier(.2, .75, .2, 1) backwards; animation-delay: calc(var(--d0, 0s) + var(--ci, 0) * 42ms); transform-origin: 50% 80%; }
+.ts-live .ts-slide.is-active .ts-el[data-anim="chars"]:is(.in, .on) .ch { animation: ch-in 1s cubic-bezier(.2, .75, .2, 1) backwards; animation-delay: calc(var(--d0, 0s) + var(--ci, 0) * var(--cs, 1) * 42ms); transform-origin: 50% 80%; }
 @keyframes ch-in { 0% { opacity: 0; transform: translate3d(0, .45em, 0) rotateX(-60deg); } 60% { opacity: 1; } 100% { opacity: 1; transform: none; } } /* 2026-12-14: 번짐 · 주황 빛(반짝임) 뺌 */
 .ts-live .ts-slide .ts-el.quick .ch, .ts-live.no-motion .ts-el .ch { animation: none !important; opacity: 1; }
 
@@ -865,7 +865,7 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .ts-live .ts-slide.is-active .ts-el[data-anim="type"]:is(.in, .on), .ts-live .ts-slide.is-active .ts-el[data-anim="scramble"]:is(.in, .on) { animation-name: a-fade; animation-duration: .05s; }
 .ts-live .ts-slide.is-active .ts-el[data-anim="type"].in { --d0: calc(var(--i, 0) * var(--stg, 95ms) + 220ms + var(--delay, 0s)); }
 .ts-live .ts-slide.is-active .ts-el[data-anim="type"].on { --d0: var(--delay, 0s); }
-.ts-live .ts-slide.is-active .ts-el[data-anim="type"]:is(.in, .on) .ch { animation: ch-type 140ms linear backwards; animation-delay: calc(var(--d0, 0s) + var(--ci, 0) * 62ms); }
+.ts-live .ts-slide.is-active .ts-el[data-anim="type"]:is(.in, .on) .ch { animation: ch-type 140ms linear backwards; animation-delay: calc(var(--d0, 0s) + var(--ci, 0) * var(--cs, 1) * 62ms); }
 @keyframes ch-type { 0% { opacity: 0; box-shadow: none; } .1% { opacity: 1; box-shadow: .07em 0 0 0 var(--accent); } 100% { opacity: 1; box-shadow: .07em 0 0 0 var(--accent); } }
 /* 글자 해독(scramble): 풀리기 전 글자는 강조색으로 옅게 — 글자 바꾸기는 engine.js 의 scramble() */
 .ts-el .ch.sc { color: var(--accent) !important; -webkit-text-fill-color: var(--accent); opacity: .72; text-align: center; }
@@ -1228,7 +1228,7 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .ts-live .ts-slide.is-active .ts-el[data-anim="flap"]:is(.in, .on) { animation-name: a-fade; animation-duration: .05s; }
 .ts-live .ts-slide.is-active .ts-el[data-anim="flap"].in { --d0: calc(var(--i, 0) * var(--stg, 95ms) + 220ms + var(--delay, 0s)); }
 .ts-live .ts-slide.is-active .ts-el[data-anim="flap"].on { --d0: var(--delay, 0s); }
-.ts-live .ts-slide.is-active .ts-el[data-anim="flap"]:is(.in, .on) .ch { animation: ch-flap .85s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--d0, 0s) + var(--ci, 0) * 40ms); transform-origin: 50% 55%; }
+.ts-live .ts-slide.is-active .ts-el[data-anim="flap"]:is(.in, .on) .ch { animation: ch-flap .85s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--d0, 0s) + var(--ci, 0) * var(--cs, 1) * 40ms); transform-origin: 50% 55%; }
 @keyframes ch-flap { from { opacity: 0; transform: perspective(520px) rotateY(-96deg) translateZ(26px); } 55% { opacity: 1; } to { opacity: 1; transform: perspective(520px) rotateY(0) translateZ(0); } }
 @media (prefers-reduced-motion: reduce) { .ts-live .ts-slide.is-active .ts-el:is([data-anim="swing"], [data-anim="swingr"], [data-anim="fold"]) { animation-name: a-fade !important; } .ts-live .ts-slide.is-active .ts-el[data-anim="flap"] .ch { animation: none !important; } }
 
