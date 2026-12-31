@@ -1,5 +1,5 @@
 /* TAESTEP 서비스 워커 — 인터넷이 될 때는 늘 최신 화면, 끊겼을 때만 받아 둔 사본으로 연다 (교안·그림·GitHub 요청은 건드리지 않음) */
-const CACHE = 'taestep-v460';
+const CACHE = 'taestep-v461';
 const safe = p => { try { return decodeURIComponent(p); } catch (e) { return p; } };
 const DCACHE = 'tsdata-v1'; // 교안 · 그림 보관 (앱 판이 바뀌어도 지우지 않는다)
 const DATA = /\/taestep\/(decks\/[^/]+\.json|decks-thumb\/index\.json|media\/.+\.(json|png|jpe?g|webp|gif|svg))$|\/assets\/.+\.(png|jpe?g|webp|gif|svg)$/i;
@@ -14,6 +14,7 @@ let fontJob = null;
 self.addEventListener('fetch', e => { if (!fontJob && self.registration.active && self.registration.active.state === 'activated') { fontJob = new Promise(r => setTimeout(r, 8000)).then(extras); e.waitUntil(fontJob); } });
 /* 뺀 영상: 사이트에 없으면 저장소에서 통째로 받아 요청한 구간만 잘라 보낸다(재생기는 구간으로 나눠 부른다) */
 try { importScripts('ts/gone.js'); } catch (err) { }
+const quick = new Set(); /* 받아 둔 것으로 바로 연 화면들 */
 const goneVid = {}; const spareVid = (u, req) => { const p = safe(u.pathname).replace(/^.*?(?=taestep\/media\/)/, '');
   const job = goneVid[p] || (goneVid[p] = fetch('https://raw.githubusercontent.com/llxodmll-beep/test901227/main/' + encodeURI(p)).then(x => { if (!x.ok) throw new Error('none'); return x.blob(); }));
   return job.then(b => { const m = /^bytes=(\d+)-(\d*)$/.exec(req.headers.get('range') || ''), h = { 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes' }; if (!m) return new Response(b, { headers: h });
@@ -71,6 +72,12 @@ self.addEventListener('fetch', e => {
     const job = caches.match(e.request, { ignoreSearch: true }).then(m => { if (!m) return fresh(); e.waitUntil(new Promise(r => setTimeout(r, 3000)).then(fresh).catch(() => { })); return m; }); e.respondWith(job); return; }
   /* 화면 파일: 새것을 먼저 받되, 회선이 느려 정한 시간 안에 안 오면 이 기기에 받아 둔 것으로 바로 연다(메뉴를 눌러도 몇 초씩 안 넘어가던 것). 늦게 온 새것은 다음을 위해 받아 둔다 */
   const kept = () => caches.match(e.request, { ignoreSearch: true });
+  /* 앱 안에서 화면을 옮길 때(메뉴 · 발표에서 ESC)는 기다리지 않는다(2026-12-31): 받아 둔 화면을 바로 열고 새것은 잠시 뒤에 받아 둔다. 전에는 서버 답을 1.5초까지 기다려, 누른 뒤 옛 화면이 멈춰 있었다.
+     주소를 직접 열거나 새로고침하면 전처럼 새것을 먼저 받는다. 바로 연 화면이 부르는 파일도 같은 판이 되도록 함께 받아 둔 것을 쓴다 */
+  const nav = e.request.mode === 'navigate', scope = self.registration.scope, inApp = nav ? e.request.cache === 'default' && (e.request.referrer || '').startsWith(scope) : quick.has(e.clientId);
+  if (inApp) { if (nav && e.resultingClientId) { quick.add(e.resultingClientId); if (quick.size > 40) quick.delete(quick.values().next().value); }
+    const get = () => fetch(new Request(u.href, { cache: 'no-cache', credentials: 'same-origin' })).then(r => { if (r.ok) { const c = r.clone(); return caches.open(CACHE).then(k => k.put(u.origin + u.pathname, c)).then(() => r, () => r); } return r; });
+    const has = kept(); e.waitUntil(has.then(m => m ? new Promise(r => setTimeout(r, 4000)).then(get) : 0).catch(() => { })); e.respondWith(has.then(m => m || get())); return; }
   const net = fetch(e.request, { cache: 'no-cache' }).then(r => { if (r.ok) { const c = r.clone(); e.waitUntil(caches.open(CACHE).then(k => k.put(e.request, c)).catch(() => { })); } return r; });
   const slow = new Promise(res => setTimeout(res, e.request.mode === 'navigate' ? 1500 : 2500)).then(kept).then(m => m || net);
   e.waitUntil(net.catch(() => { }));

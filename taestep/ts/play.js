@@ -29,7 +29,7 @@
   /* 갈림길의 결과 장(of = 갈라져 나온 장의 id · 2026-12-27): 쪽 번호는 갈라진 장의 번호를 그대로 쓰고 전체 쪽수에 넣지 않는다 — 고른 자리에서 상황이 이어지는 것으로 보이게 */
   const OF = i => S[i].of ? S.findIndex(x => x.id === S[i].of) : -1, AX = S.map((s, i) => i).filter(i => S[i].apx), NO = i => S[i].apx ? '부록 ' + (AX.indexOf(i) + 1) : (OF(i) >= 0 ? OF(i) : i) + 1, NT = S.filter((s, i) => OF(i) < 0 && !s.apx).length; // apx = 맨 뒤에 숨겨 둔 부록(2026-12-28): 쪽수에 넣지 않고 「부록 1」로 부른다
   const ch = 'BroadcastChannel' in window && !ALONE ? new BroadcastChannel('taestep:' + id) : null;
-  const back = () => { if (ALONE) return; if (EMBED) return parent.postMessage({ type: 'taestep-play-close', slide: cur + 1 }, location.origin); location.href = q.get('from') === 'studio' ? `studio.html?deck=${encodeURIComponent(id)}${location.hash}` : './#slides'; };
+  const back = () => { if (ALONE) return; if (EMBED) return parent.postMessage({ type: 'taestep-play-close', slide: cur + 1 }, location.origin); const u = q.get('from') === 'studio' ? `studio.html?deck=${encodeURIComponent(id)}${location.hash}` : './#slides'; if (window.TSLeave) TSLeave(u); else location.href = u; };
   let cur = -1, step = 0, ended = false;
 
   /* ---------- PDF 인쇄 ---------- */
@@ -388,7 +388,10 @@
     if (document.hidden) op.remove(); else requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(off, 60))); } }
 
   /* 도구 · 목록 · 노트 */
-  const full = () => { const d = document, el = d.documentElement; try { if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else if (el.requestFullscreen) el.requestFullscreen().catch(() => { }); else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen(); else toast('이 브라우저는 전체 화면이 안 됩니다. 아이폰은 공유 → 「홈 화면에 추가」로 열면 주소창 없이 볼 수 있습니다.', 7000); } catch (e) { } };
+  /* 전체 화면에서도 ESC 한 번에 나가기(2026-12-31): 브라우저가 첫 ESC 를 「전체 화면 끄기」에 써 버려 두 번 눌러야 했다. 크롬 · 엣지는 글쇠를 넘겨받아 바로 나가고, 안 되는 브라우저는 한 번 더 누르라고 알린다 */
+  let escOn = false, escAt = 0; const escLock = () => { if (navigator.keyboard && navigator.keyboard.lock) navigator.keyboard.lock(['Escape']).then(() => { escOn = true; }, () => { }); };
+  document.addEventListener('fullscreenchange', () => { if (document.fullscreenElement) return; const was = escOn; escOn = false; try { navigator.keyboard.unlock(); } catch (e) { } if (!was && !ALONE && !EMBED && performance.now() - escAt > 800 && !window.TSGone) toast('ESC 를 한 번 더 누르면 교안 목록으로 나갑니다.', 2500); });
+  const full = () => { escAt = performance.now(); const d = document, el = d.documentElement; try { if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else if (el.requestFullscreen) el.requestFullscreen().then(escLock).catch(() => { }); else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen(); else toast('이 브라우저는 전체 화면이 안 됩니다. 아이폰은 공유 → 「홈 화면에 추가」로 열면 주소창 없이 볼 수 있습니다.', 7000); } catch (e) { } };
   /* 구역이 둘 이상이면 구역 제목을 눌러 접는다. 40장이 넘는 교안은 지금 구역만 펼친 채 연다(이 화면을 연 동안만 기억) */
   let ovSec = [], ovOpen = []; const ovAt = i => ovSec.reduce((a, x, k) => x <= i ? k : a, -1);
   const ovFold = () => { const o = $('overview'); if (!ovSec.length) return; o.querySelectorAll('.ov-item').forEach((b, i) => { const k = ovAt(i); b.hidden = k >= 0 && !ovOpen[k]; }); o.querySelectorAll('.ov-sec.fd').forEach(h => h.setAttribute('aria-expanded', !!ovOpen[+h.dataset.s])); $('ovAll').textContent = ovOpen.some(x => !x) ? '모두 펼치기' : '모두 접기'; };
@@ -436,7 +439,7 @@
   $('ovClose').onclick = () => overview(false);
   if (ch) ch.onmessage = e => { const m = e.data || {}; if (m.type === 'hello') tell(); else if (m.type === 'cmd') { if (m.cmd === 'next') next(); else if (m.cmd === 'prev') prev(); } };
 
-  let typed = '';
+  let typed = ''; window.TSPlayOn = 1;
   addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key; if (keyFold(e)) return;
@@ -451,7 +454,7 @@
     else if (k === 'f' || k === 'F') full(); else if (k === 'g' || k === 'G') overview(); else if (k === 'n' || k === 'N') notes(); else if ((k === 'e' || k === 'E') && !e.ctrlKey && !e.metaKey && !e.altKey) edit();
     else if (k === 'p' || k === 'P') presenter(); else if (k === 'b' || k === 'B' || k === '.') document.body.classList.toggle('blackout');
     else if (k === 'Escape' && ended) endClose();
-    else if (k === 'Escape') { if (!$('notes').hidden) notes(); else if (!document.fullscreenElement || EMBED) back(); }
+    else if (k === 'Escape') { if (!$('notes').hidden) notes(); else if (!document.fullscreenElement || EMBED || escOn) back(); }
   });
   /* ---------- 메뉴 막대: 기본은 숨김 ----------
      장을 넘기는 동작으로는 뜨지 않는다. 꺼내는 길: 아래 손잡이 누르기 · 아래 가장자리에서 밀어 올리기 · 길게 누르기(터치), 마우스를 맨 아래로(PC).
