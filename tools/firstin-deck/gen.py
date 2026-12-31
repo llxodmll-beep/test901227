@@ -2717,6 +2717,7 @@ for _a, _b in json.load(open(os.path.join(ROOT, 'tools', 'firstin-deck', 'cut', 
 import simfire; deck['slides'] = simfire.apply(deck['slides'], ROOT)      # 불 · 연기는 simfire.py 한 곳에서(2026-12-30)
 import notes as NOTES; NOTES.apply(deck['slides'])      # 노트 · 시간은 notes.py 한 곳에서(2026-12-28)
 for _a, _b in json.load(open(os.path.join(ROOT, 'tools', 'firstin-deck', 'cut', 'helm_black.json'))).items(): deck['slides'] = json.loads(json.dumps(deck['slides'], ensure_ascii=False).replace('"media/%s"' % _a, '"media/%s"' % _b))      # 비스듬한 뒷모습 헬멧은 완전한 검정(-b8), 맨손은 검은 장갑(-gl) — 미니어처 레퍼런스와 같게(2026-12-31 사용자 요청, tools/iso-ref/helm_black.py · gloves_deck.py)
+import under; under.apply(deck['slides'])      # 다 덮인 밑장은 내린다(2026-12-31)
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 tot = 0
 for s in deck['slides']:

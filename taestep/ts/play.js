@@ -191,7 +191,7 @@
   const RD = (() => {
     if (deck.portrait === 'off' || EMBED) return { on: () => false, paint() { }, k: () => 0 };
     const mq = matchMedia('(orientation: portrait) and (max-width: 760px)'); let box = null, list = null, sig = '';
-    const seen = e => !e.hide && e.rd !== 0 && (+e.step || 0) <= step && !(+e.exit && step >= +e.exit) && !(+e.rdx && step >= +e.rdx);
+    const seen = e => !e.hide && e.rd !== 0 && (+e.step || 0) <= step && !(+e.exit && e.exitAnim !== 'under' && step >= +e.exit) && !(+e.rdx && step >= +e.rdx);
     const SCORE = deck.portrait === 'read', frag = h => { const t = document.createElement('template'); t.innerHTML = String(h || ''); t.content.querySelectorAll('svg, style, script').forEach(x => x.remove()); return t.content; };
     const plain = h => frag(String(h || '').replace(/<br\b[^>]*>/gi, ' ').replace(/<\/(div|p|li|tr|td|th)>/gi, ' $&')).textContent.replace(/\s+/g, ' ').trim();
     /* 표: 한 줄 = 한 묶음. 첫 칸을 굵게, 나머지는 머리글과 함께 */

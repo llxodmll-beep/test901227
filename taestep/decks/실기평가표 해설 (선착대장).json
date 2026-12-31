@@ -15,7 +15,7 @@
  "footer": "실기평가표 해설",
  "folder": "I.C.T.C 교육안",
  "created": "2026-12-24T00:00:00.000Z",
- "modified": "2026-12-31T21:23:54.000Z",
+ "modified": "2026-12-31T22:02:00.000Z",
  "slides": [
   {
    "id": "opening",
@@ -25705,7 +25705,10 @@
        "a": 1,
        "src": "media/firstin-s-simwin-a.webp"
       }
-     ]
+     ],
+     "exit": 2,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "i1155",
@@ -25764,7 +25767,10 @@
      ],
      "dur": 1.2,
      "delay": 3.9,
-     "alt": "불이 난 빌라 앞으로 펌프차, 물탱크차, 구급차가 차례로 들어와 선다."
+     "alt": "불이 난 빌라 앞으로 펌프차, 물탱크차, 구급차가 차례로 들어와 선다.",
+     "exit": 2,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "i1156",
@@ -25847,7 +25853,10 @@
      "delay": 5.3,
      "dur": 4.4,
      "ease": "out",
-     "car": 1
+     "car": 1,
+     "exit": 2,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "i1157",
@@ -25933,7 +25942,10 @@
      "sfx": "siren",
      "sfxVol": 0.45,
      "sfxDur": 8,
-     "car": 1
+     "car": 1,
+     "exit": 2,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "i1158",
@@ -26056,7 +26068,10 @@
        "d": 1.24
       }
      ],
-     "car": 1
+     "car": 1,
+     "exit": 2,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "i1159",
@@ -26073,7 +26088,10 @@
      "mask": "none",
      "radius": 0,
      "anim": "fade",
-     "delay": 3.9
+     "delay": 3.9,
+     "exit": 2,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "i1160",
@@ -26137,7 +26155,10 @@
      "idle": "breathe",
      "idleP": 4.04,
      "idleAt": 1.54,
-     "alt": "차에서 내린 현장지휘관이 불이 난 건물을 바라보고 선다. 진압대원 2명도 함께 내렸고, 구급차 옆에 임시의료소가 자리 잡았다."
+     "alt": "차에서 내린 현장지휘관이 불이 난 건물을 바라보고 선다. 진압대원 2명도 함께 내렸고, 구급차 옆에 임시의료소가 자리 잡았다.",
+     "exit": 2,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "i1163",
@@ -36129,7 +36150,10 @@
       }
      ],
      "dur": 1.2,
-     "alt": "진입하기 전, 현장지휘관이 3층에 불이 난 빌라 앞에 서 있다."
+     "alt": "진입하기 전, 현장지휘관이 3층에 불이 난 빌라 앞에 서 있다.",
+     "exit": 1,
+     "exitHold": 3.2,
+     "exitAnim": "under"
     },
     {
      "id": "s1561",
@@ -36262,7 +36286,10 @@
      "gait": 1,
      "idle": "breathe",
      "idleP": 4.41,
-     "idleAt": 0.21
+     "idleAt": 0.21,
+     "exit": 2,
+     "exitHold": 0.1,
+     "exitAnim": "under"
     },
     {
      "id": "i1552",
@@ -36291,7 +36318,10 @@
      "gait": 1,
      "idle": "breathe",
      "idleP": 3.48,
-     "idleAt": 0.98
+     "idleAt": 0.98,
+     "exit": 2,
+     "exitHold": 0.1,
+     "exitAnim": "under"
     },
     {
      "id": "i1553",
@@ -36410,7 +36440,10 @@
      ],
      "dur": 1.2,
      "step": 1,
-     "delay": 1.6
+     "delay": 1.6,
+     "exit": 2,
+     "exitHold": 0.1,
+     "exitAnim": "under"
     },
     {
      "id": "i1566",
@@ -36432,7 +36465,10 @@
      "delay": 1.6,
      "idle": "breathe",
      "idleP": 3.85,
-     "idleAt": 1.75
+     "idleAt": 1.75,
+     "exit": 2,
+     "exitHold": 0.1,
+     "exitAnim": "under"
     },
     {
      "id": "i1554",
@@ -36551,7 +36587,10 @@
      ],
      "dur": 1.2,
      "step": 1,
-     "delay": 3.2
+     "delay": 3.2,
+     "exit": 2,
+     "exitHold": 0.1,
+     "exitAnim": "under"
     },
     {
      "id": "i1555",
@@ -36733,7 +36772,10 @@
      "dur": 0.4,
      "step": 1,
      "delay": 6.79,
-     "alt": "건물 안을 잘라 보인 그림. 진압대원 2명이 계단으로 3층까지 올라가 불이 난 거실에 물을 뿌린다. 4층에는 구조대상자가 있다."
+     "alt": "건물 안을 잘라 보인 그림. 진압대원 2명이 계단으로 3층까지 올라가 불이 난 거실에 물을 뿌린다. 4층에는 구조대상자가 있다.",
+     "exit": 5,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "i1567",
@@ -45360,7 +45402,10 @@
        "a": 1,
        "src": "media/firstin-s-simwin-a.webp"
       }
-     ]
+     ],
+     "exit": 2,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "i1930",
@@ -45479,7 +45524,10 @@
      ],
      "dur": 1.2,
      "delay": 3.9,
-     "alt": "빌라 출입구에 진압대원 2명이 한 조로 서 있고, 현장지휘관이 도로에서 지시한다. 3층은 불, 4층 창가는 구조대상자다."
+     "alt": "빌라 출입구에 진압대원 2명이 한 조로 서 있고, 현장지휘관이 도로에서 지시한다. 3층은 불, 4층 창가는 구조대상자다.",
+     "exit": 2,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "i1931",
@@ -45598,7 +45646,10 @@
      ],
      "dur": 1.2,
      "step": 2,
-     "alt": "건물 안을 잘라 보인 그림. 구조대원 2명이 계단으로 4층까지 올라가 구조대상자에게 간다. 3층은 아직 불타고 있다."
+     "alt": "건물 안을 잘라 보인 그림. 구조대원 2명이 계단으로 4층까지 올라가 구조대상자에게 간다. 3층은 아직 불타고 있다.",
+     "exit": 3,
+     "exitHold": 3.29,
+     "exitAnim": "under"
     },
     {
      "id": "i1932",
@@ -45877,7 +45928,10 @@
      "anim": "fade",
      "dur": 1.0,
      "step": 2,
-     "delay": 2.0
+     "delay": 2.0,
+     "exit": 3,
+     "exitHold": 3.29,
+     "exitAnim": "under"
     },
     {
      "id": "i1925",
@@ -45906,7 +45960,10 @@
      "gait": 1,
      "idle": "breathe",
      "idleP": 3.84,
-     "idleAt": 0.84
+     "idleAt": 0.84,
+     "exit": 3,
+     "exitHold": 3.29,
+     "exitAnim": "under"
     },
     {
      "id": "i1926",
@@ -45935,7 +45992,10 @@
      "gait": 1,
      "idle": "breathe",
      "idleP": 4.21,
-     "idleAt": 1.61
+     "idleAt": 1.61,
+     "exit": 3,
+     "exitHold": 3.29,
+     "exitAnim": "under"
     },
     {
      "id": "i1927",
@@ -50070,7 +50130,10 @@
       }
      ],
      "dur": 1.2,
-     "alt": "빌라 앞 도로에 펌프차와 물탱크차가 앞뒤로 서 있고, 왼쪽에 현장지휘관과 임시의료소가 있다. 오른쪽 옆길에 소화전이 있다."
+     "alt": "빌라 앞 도로에 펌프차와 물탱크차가 앞뒤로 서 있고, 왼쪽에 현장지휘관과 임시의료소가 있다. 오른쪽 옆길에 소화전이 있다.",
+     "exit": 5,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "i2212",
@@ -50189,7 +50252,10 @@
        "s": 1,
        "d": 1.24
       }
-     ]
+     ],
+     "exit": 5,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "i2111",
@@ -50292,7 +50358,10 @@
      "zoom": 1,
      "mask": "none",
      "radius": 0,
-     "anim": "none"
+     "anim": "none",
+     "exit": 5,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "s2122",
@@ -62697,7 +62766,10 @@
       }
      ],
      "dur": 1.2,
-     "alt": "현장지휘관이 불이 난 빌라 앞에서 무전으로 추가 자원을 요청한다."
+     "alt": "현장지휘관이 불이 난 빌라 앞에서 무전으로 추가 자원을 요청한다.",
+     "exit": 2,
+     "exitHold": 4.0,
+     "exitAnim": "under"
     },
     {
      "id": "i2678",
@@ -62816,7 +62888,10 @@
        "s": 1,
        "d": 1.24
       }
-     ]
+     ],
+     "exit": 2,
+     "exitHold": 4.0,
+     "exitAnim": "under"
     },
     {
      "id": "i2641",
@@ -73893,7 +73968,10 @@
       }
      ],
      "dur": 1.2,
-     "alt": "현장지휘관이 모니터로 드론 영상을 확인한다. 옥상과 4층 창가에 구조대상자가 1명씩 있고, 3층은 아직 불타고 있다."
+     "alt": "현장지휘관이 모니터로 드론 영상을 확인한다. 옥상과 4층 창가에 구조대상자가 1명씩 있고, 3층은 아직 불타고 있다.",
+     "exit": 1,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "i3336",
@@ -73926,7 +74004,10 @@
      "zoom": 1,
      "mask": "none",
      "radius": 0,
-     "anim": "none"
+     "anim": "none",
+     "exit": 1,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "i3338",
@@ -73942,7 +74023,10 @@
      "zoom": 1,
      "mask": "none",
      "radius": 0,
-     "anim": "fade"
+     "anim": "fade",
+     "exit": 1,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "i3339",
@@ -73958,7 +74042,10 @@
      "zoom": 1,
      "mask": "none",
      "radius": 0,
-     "anim": "fade"
+     "anim": "fade",
+     "exit": 1,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "i3340",
@@ -73974,7 +74061,10 @@
      "zoom": 1,
      "mask": "none",
      "radius": 0,
-     "anim": "none"
+     "anim": "none",
+     "exit": 1,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "i3342",
@@ -74068,7 +74158,10 @@
        "s": 1,
        "d": 0.78
       }
-     ]
+     ],
+     "exit": 1,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "i3344",
@@ -74084,7 +74177,10 @@
      "zoom": 1,
      "mask": "none",
      "radius": 0,
-     "anim": "fade"
+     "anim": "fade",
+     "exit": 1,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "i3345",
@@ -74100,7 +74196,10 @@
      "zoom": 1,
      "mask": "none",
      "radius": 0,
-     "anim": "none"
+     "anim": "none",
+     "exit": 1,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "i3346",
@@ -74116,7 +74215,10 @@
      "zoom": 1,
      "mask": "none",
      "radius": 0,
-     "anim": "fade"
+     "anim": "fade",
+     "exit": 1,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "i3343l",
@@ -74165,7 +74267,10 @@
      "zoom": 1,
      "mask": "none",
      "radius": 0,
-     "anim": "fade"
+     "anim": "fade",
+     "exit": 1,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "i3349",
@@ -74184,7 +74289,10 @@
      "anim": "fade",
      "idle": "breathe",
      "idleP": 3.45,
-     "idleAt": 0.35
+     "idleAt": 0.35,
+     "exit": 1,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "i3350",
@@ -74339,7 +74447,9 @@
      "dur": 1.2,
      "step": 1,
      "exit": 2,
-     "alt": "건물 안을 잘라 보인 그림. 4층에서 구조대원 2명이 구조대상자 곁에 있고, 3층에서 진압대원 2명이 불에 물을 뿌린다."
+     "alt": "건물 안을 잘라 보인 그림. 4층에서 구조대원 2명이 구조대상자 곁에 있고, 3층에서 진압대원 2명이 불에 물을 뿌린다.",
+     "exitAnim": "under",
+     "exitHold": 1.6
     },
     {
      "id": "i3322",
@@ -74676,7 +74786,10 @@
      ],
      "dur": 1.2,
      "step": 2,
-     "alt": "건물 밖에서 3층 창에 사다리를 걸어 비상탈출로를 하나 더 만들고, 구조대원 2명이 그 앞에서 대기한다."
+     "alt": "건물 밖에서 3층 창에 사다리를 걸어 비상탈출로를 하나 더 만들고, 구조대원 2명이 그 앞에서 대기한다.",
+     "exit": 3,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "i3358",
@@ -74712,7 +74825,10 @@
      "mask": "none",
      "radius": 0,
      "anim": "none",
-     "step": 2
+     "step": 2,
+     "exit": 3,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "i3360",
@@ -74729,7 +74845,10 @@
      "mask": "none",
      "radius": 0,
      "anim": "none",
-     "step": 2
+     "step": 2,
+     "exit": 3,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "i3361",
@@ -74746,7 +74865,10 @@
      "mask": "none",
      "radius": 0,
      "anim": "none",
-     "step": 2
+     "step": 2,
+     "exit": 3,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "i3362",
@@ -74763,7 +74885,10 @@
      "mask": "none",
      "radius": 0,
      "anim": "none",
-     "step": 2
+     "step": 2,
+     "exit": 3,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "i3364",
@@ -74859,7 +74984,10 @@
        "s": 1,
        "d": 0.78
       }
-     ]
+     ],
+     "exit": 3,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "i3366",
@@ -74876,7 +75004,10 @@
      "mask": "none",
      "radius": 0,
      "anim": "none",
-     "step": 2
+     "step": 2,
+     "exit": 3,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "i3367",
@@ -74893,7 +75024,10 @@
      "mask": "none",
      "radius": 0,
      "anim": "none",
-     "step": 2
+     "step": 2,
+     "exit": 3,
+     "exitHold": 1.6,
+     "exitAnim": "under"
     },
     {
      "id": "i3368",
@@ -96733,7 +96867,10 @@
      ],
      "dur": 0.9,
      "step": 2,
-     "alt": "불이 난 빌라 앞에 도착한 현장지휘관이 지휘권을 선언한다."
+     "alt": "불이 난 빌라 앞에 도착한 현장지휘관이 지휘권을 선언한다.",
+     "exit": 3,
+     "exitHold": 1.3,
+     "exitAnim": "under"
     },
     {
      "id": "i4308",
@@ -96852,7 +96989,10 @@
      ],
      "dur": 0.9,
      "step": 3,
-     "alt": "진압대원 2명이 호스를 잡고 불이 난 빌라 출입구로 들어갈 준비를 한다."
+     "alt": "진압대원 2명이 호스를 잡고 불이 난 빌라 출입구로 들어갈 준비를 한다.",
+     "exit": 4,
+     "exitHold": 1.3,
+     "exitAnim": "under"
     },
     {
      "id": "i4309",

@@ -308,9 +308,10 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 @keyframes e-shake { 0%, 100% { transform: none; } 20%, 60% { transform: translate3d(-14px, 0, 0); } 40%, 80% { transform: translate3d(14px, 0, 0); } }
 @keyframes e-glow { 0%, 100% { filter: none; } 50% { filter: drop-shadow(0 0 26px var(--accent)) brightness(1.25); } }
 @keyframes e-blink { 0%, 100% { opacity: 1; } 50% { opacity: .15; } }
-@keyframes x-fade { from { opacity: 1; } to { opacity: 0; } }
-@keyframes x-fall { from { opacity: 1; transform: none; } to { opacity: 0; transform: translate3d(0, 90px, 0) rotate(4deg); } }
-@keyframes x-zoom { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(.6); } }
+/* 끝에 visibility: hidden — 투명해지기만 하면 물러난 장면이 층으로 남아 계속 합쳐 그려진다(2026-12-31) */
+@keyframes x-fade { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+@keyframes x-fall { from { opacity: 1; transform: none; } to { opacity: 0; visibility: hidden; transform: translate3d(0, 90px, 0) rotate(4deg); } }
+@keyframes x-zoom { from { opacity: 1; transform: none; } to { opacity: 0; visibility: hidden; transform: scale(.6); } }
 
 /* 발표 화면: 지금 장만 보이고, 들어올 때 요소가 차례로 올라온다 */
 .ts-live .ts-slide { visibility: hidden; opacity: 0; }
@@ -389,8 +390,10 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 .ts-live .ts-slide.is-active .ts-el.ts-el.done.em[data-emph][data-emph-ease="out"] { animation-timing-function: cubic-bezier(.1, .7, .2, 1); }
 .ts-live .ts-slide.is-active .ts-el.ts-el.done.em[data-emph][data-emph-ease="inout"] { animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
 .ts-live .ts-slide.is-active .ts-el.ts-el.done.em[data-emph][data-emph-ease="back"] { animation-timing-function: cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes x-under { from { opacity: 1; } 50%, to { opacity: 0; visibility: hidden; } }
 /* 사라짐은 등장 · 강조 효과보다 앞선다 (선택자 무게를 올림 — 강조가 걸린 요소도 제때 사라지게) */
 .ts-live .ts-slide.is-active .ts-el.ts-el.out[data-exit][data-exit-anim] { animation: x-fade .5s ease both; }
+.ts-live .ts-slide.is-active .ts-el.ts-el.out[data-exit][data-exit-anim="under"] { animation: x-under .01s linear var(--xh, 1.6s) both; } /* 전체 장면이 위를 다 덮은 뒤에 밑장을 내린다(2026-12-31) — 보이는 모습은 같고, 안 보이는 장면을 계속 그리지 않는다 */
 .ts-live .ts-slide.is-active .ts-el.ts-el.out[data-exit][data-exit-anim="fall"] { animation: x-fall .6s ease-in both; }
 .ts-live .ts-slide.is-active .ts-el.ts-el.out[data-exit][data-exit-anim="zoom"] { animation: x-zoom .5s ease-in both; }
 /* 사라질 때의 가속 곡선(요소의 exitEase, 2026-12-25) — 없으면 효과 기본(서서히 = ease, 떨어지기 · 작아지기 = ease-in) */
@@ -399,7 +402,7 @@ video.ts-bg-img { width: 100%; height: 100%; object-fit: cover; }
 .ts-live .ts-slide.is-active .ts-el.ts-el.out[data-exit][data-exit-anim][data-exit-ease="out"] { animation-timing-function: cubic-bezier(.1, .7, .2, 1); }
 .ts-live .ts-slide.is-active .ts-el.ts-el.out[data-exit][data-exit-anim][data-exit-ease="inout"] { animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
 .ts-live .ts-slide.is-active .ts-el.ts-el.out[data-exit][data-exit-anim][data-exit-ease="back"] { animation-timing-function: cubic-bezier(.5, 0, .7, -.5); }
-.ts-live .ts-slide.is-active .ts-el.ts-el.out[data-exit][data-exit-anim="none"], .ts-live .ts-slide.is-active .ts-el.ts-el.out.quick[data-exit][data-exit-anim] { animation: none; opacity: 0; }
+.ts-live .ts-slide.is-active .ts-el.ts-el.out[data-exit][data-exit-anim="none"], .ts-live .ts-slide.is-active .ts-el.ts-el.out.quick[data-exit][data-exit-anim] { animation: none; opacity: 0; visibility: hidden; }
 .ts-live .ts-slide.is-active [data-step].on { animation: ts-pop .7s cubic-bezier(.2, .7, .2, 1) both; }
 .ts-live .ts-slide.is-active [data-step].on.quick { animation: none; opacity: 1; }
 /* 장 유형 항목의 가속 곡선(장의 itemEase, 2026-12-25) — 없으면 기본 곡선 */
@@ -1308,3 +1311,11 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .wg-floor3d .f3-t { position: absolute; right: 60px; top: 60px; display: flex; align-items: center; gap: 14px; padding: 13px 22px; border-radius: 8px; background: rgba(11, 17, 33, .88); color: #F8F8F6; font-size: 26px; font-weight: 600; opacity: 0; transition: opacity .5s; pointer-events: none; }
 .wg-floor3d .f3-t svg { width: 42px; height: 21px; color: #F0863A; }
 .wg-floor3d.tip .f3-t { opacity: 1; }
+/* 끊김 줄이기(2026-12-31) — 불티는 자리(bottom) 대신 위치 이동(transform)으로 올려 매 순간 배치를 다시 재지 않게, 아직 안 나왔거나 물러난 장면의 불빛은 그리지 않게 한다. 모습과 때는 전과 같다 */
+@supports (width: 1cqh) {
+  .ts-fx-embers { container-type: size; }
+  .ts-live .ts-slide.is-active .ts-fx-embers > b { animation-name: fx-ember-fly; }
+}
+@keyframes fx-ember-fly { 0% { opacity: 0; transform: none; } 12% { opacity: 1; } 70% { opacity: .7; } 100% { opacity: 0; transform: translate(var(--wq, 0px), -100cqh); } }
+.ts-live .ts-el[data-step]:not(.on) .ts-fxl { visibility: hidden; }
+.ts-live .ts-el.out:not([data-exit-anim="under"]) .ts-fxl { visibility: hidden; transition: visibility 0s .7s; }
