@@ -1,7 +1,7 @@
 /* TAESTEP 메인 — 홀로그램 원판(2026-12-25 사용자 결정: 시험판을 메인으로). 동작은 ts/jarvis.js.
    먹색 + 주황 하나. 화면에 나오는 숫자는 모두 실제 값(시각 · 교안 목록)이다. */
 .gate.jv { --or: #F0863A; --ink: #F8F8F6; --mu: #B4B4B0; display: block; padding: 0; overflow: hidden; isolation: isolate; font-size: 16px; line-height: 1.5; color: var(--ink); background: radial-gradient(ellipse 70% 60% at 50% 58%, #25211D, #151516 55%, #0E0F10); }
-.gate.jv[hidden] { display: none; }
+.gate.jv[hidden] { display: none; } .gate.jv:not(.rdy) :is(.jv-st, .jv-st *, .jv-dk, .jv-dk *, .jv-ai, .jv-ai *) { visibility: hidden; } /* 자리를 잡은 뒤(jarvis.js 의 rdy) 한 번에 보인다 — 구석의 작은 그림판이 제자리로 뛰지 않게(2026-12-31) */
 .jv *, .jv *::before { box-sizing: border-box; } .jv button, .jv input { font: inherit; color: inherit; }
 .jv-st { position: absolute; inset: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
 .jv-st canvas { position: absolute; left: 0; top: 0; pointer-events: none; } #jv-tb { z-index: 10; } #jv-ob { z-index: 45; }
@@ -166,3 +166,4 @@
 .gate.jv.lens .jv-rt:not(.lk):not(.bx) svg { opacity: 0; } /* 렌즈의 테두리가 조준 고리를 대신한다 */
 /* 안개 · 기운(jarvis-mist.js) — 인물(50) 위, 열화상(52) · 앞쪽 물건(62~) 아래 */
 .jv-st .jv-ms { z-index: 51; }
+.jv-sy.hint:not(.ls) p { min-height: 2.76em; } /* 인사말은 두 줄이 된다 — 첫 줄만 나온 동안에도 두 줄 자리를 둔다(2026-12-31) */

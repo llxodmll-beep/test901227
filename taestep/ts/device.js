@@ -52,5 +52,5 @@
   document.getElementById('copy').value = `TAESTEP 기기 점검 ${new Date().toLocaleString('ko-KR')}\n${navigator.userAgent}\n화면 ${innerWidth}×${innerHeight} · 배율 ${devicePixelRatio}\n` + rows.map(r => `[${r.state === 'ok' ? '정상' : r.state === 'warn' ? '다름' : '안 됨'}] ${r.name}${r.note ? ' — ' + r.note : ''}`).join('\n');
   const cb = document.getElementById('copyBtn');
   if (cb) cb.onclick = () => { const t = document.getElementById('copy'), done = ok => { cb.textContent = ok ? '복사했습니다' : '글을 골랐습니다. 길게 눌러 복사하세요'; setTimeout(() => { cb.textContent = '결과 복사'; }, 1800); }, fb = () => { if (cf) put(cf, true); /* 접힌 글은 고를 수 없다 */ t.focus(); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} done(ok); }; try { navigator.clipboard.writeText(t.value).then(() => done(true), fb); } catch (e) { fb(); } };
-  window.__deviceRows = rows;
+  document.querySelector('.dev').classList.remove('wait'); window.__deviceRows = rows;
 })();

@@ -396,7 +396,7 @@ body.home .acc-note.mode.gst { border-left: 4px solid #A1A1A1; }
 
 /* 첫 화면 갈림길 (슬라이드 교안 · DRONE MASTER) */
 /* ---------- 메인 화면(갈림길) — 어두운 바탕 + 오른쪽 그림. 이 한 장만 어둡다 ---------- */
-html.at-gate, html.at-gate body.home { background: #121314; height: 100%; overflow: hidden; }
+html.at-gate, html.at-gate body.home { background: #121314; height: 100%; overflow: hidden; } html.at-gate :is(.hm-top, .hm-wrap) { display: none !important; } /* 메인을 여는 순간 교안 목록의 머리줄이 비쳤다 사라지지 않게(2026-12-31) */
 .gate { --g-base: #121314; --g-cy: #E2E2E0; --g-or: #FF8A3D; position: fixed; inset: 0; z-index: 5; overflow: hidden auto; display: flex; flex-direction: column; justify-content: center; color: #F8F8F6; background: var(--g-base); padding: 48px max(24px, env(safe-area-inset-right)) 72px max(24px, env(safe-area-inset-left)); transition: opacity .22s ease, transform .22s ease; }
 .gate[hidden] { display: none; } .gate.leaving { opacity: 0; transform: scale(1.012); }
 .gate-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
@@ -1441,3 +1441,4 @@ body.home .deck .pic.wait { background: #232324; } body.home .pic.wait .q { back
 .hm-pop button { flex: none; } @media (max-height: 520px) and (min-width: 560px) { .hm-pop:not([hidden]) { display: grid; grid-template-columns: repeat(2, max-content); padding: 4px; width: max-content; max-width: calc(100vw - 16px); box-sizing: border-box; } }
 @media (max-height: 520px) { body .empty-page.lost { gap: 4px; padding: 10px 16px; justify-content: safe center; } .lost h1 { font-size: 22px; } .lost .lost-t { margin-top: 6px; } .lost li a { min-height: 44px; padding: 4px 10px; } .lost .lost-b { margin-top: 10px; } }
 .dev small { font-size: 14px; line-height: 1.5; } .dev .btn { min-height: 40px; font-size: 15px; } .dev textarea { font-size: 14px; } @media (pointer: coarse) { .dev .btn { min-height: 44px; } }
+.dev.wait :is(.cnt, .dlab, #rows) { display: none; } /* 점검이 끝난 뒤 한 번에 보인다 — 표가 아래로 밀며 자라지 않게(2026-12-31) */
