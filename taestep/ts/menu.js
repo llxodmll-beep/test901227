@@ -221,14 +221,14 @@ html.tsm-pg nav.tabs,html.tsm-pg[data-tsm=drone] nav.side,html.tsm-pg .stdbar{to
     /* 이 파일을 <head> 에서 부르는 화면은 아직 머리줄이 없다 — 놓일 때(put) 잰다 */
     let seen0 = 0; const watch = h => { if (seen0 || !h || !window.ResizeObserver) return; seen0 = 1; new ResizeObserver(() => R.style.setProperty('--tsmh', h.offsetHeight + 'px')).observe(h); }; watch(H); window.TSMenuWatch = watch; }
   const nav = document.createElement('nav'); nav.className = 'tsm'; nav.setAttribute('aria-label', 'TAESTEP 메뉴');
-  nav.innerHTML = '<button type="button" class="tsm-all" aria-haspopup="dialog" aria-expanded="false" aria-controls="tsmSide" title="전체 메뉴 — 묶음별로 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>메뉴</span></button>'
+  nav.innerHTML = '<button type="button" class="tsm-all" aria-haspopup="dialog" aria-expanded="false" aria-controls="tsmSide" title="전체 메뉴 — 묶음별로 보기 (글쇠 M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>메뉴</span></button>'
     + ['home', 'deck', 'drone', 'doc', 'indoor', 'ictc', 'send', 'library', 'skin'].map(k => groups.flatMap(g => g[1]).find(x => x[0] === k)).map(([k, t, h, adm, nm, ds]) => `<a href="${h}" title="${nm} — ${ds}"${k === cur ? ' class="on" aria-current="page"' : ''}${adm ? ' data-adm' : ''}><i>${mini(k)}</i>${t}</a>`).join('');
   /* 전체 메뉴(왼쪽에서 나오는 판) — 묶음 제목 · 숫자 · 정식 이름 · 하는 일 · 지금 있는 곳 */
   const side = document.createElement('div'); side.className = 'tsm-side'; side.id = 'tsmSide'; side.hidden = true;
   side.innerHTML = '<button type="button" class="tsm-dim" tabindex="-1" aria-label="메뉴 닫기"></button><div class="tsm-pan" role="dialog" aria-modal="true" aria-label="TAESTEP 전체 메뉴"><div class="tsm-hd"><b>TAESTEP</b><button type="button" class="tsm-x" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="tsm-ls">'
     + groups.map(([g, l]) => `<div class="tsm-grp"${l.every(x => x[3]) ? ' data-adm' : ''}>${g ? `<button type="button" class="tsm-gt" data-g="${g}" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span>${g}</span><small></small></button>` : ''}`
       + l.map(([k, t, h, adm, nm, ds, n]) => `<a class="tsm-it${k === cur ? ' on' : ''}" href="${h}"${k === cur ? ' aria-current="page"' : ''}${adm ? ' data-adm' : ''}${n ? ` data-n="${n}"` : ''} data-t="${t || nm}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}><span class="tsm-n">${mini(k, 1)}</span><span class="tsm-tx"><b>${nm}${t && !nm.includes(t) ? ` <i class="tsm-sn">${t}</i>` : ''}</b><small>${ds}</small></span>${k === cur ? '<em>지금 화면</em>' : ''}${n ? `<span class="tsm-k" aria-hidden="true">${n}</span>` : ''}</a>`).join('') + '</div>').join('')
-    + '</div><p class="tsm-ft">숫자 글쇠 1~9 로 바로 갑니다 · Esc 닫기</p></div>';
+    + '</div><p class="tsm-ft">글쇠 M 열기·닫기 · 숫자 1~9 바로 가기</p></div>';
   const bt = nav.querySelector('.tsm-all');
   /* 전체 메뉴 판: 목록이 판보다 길면 아래 줄에 알린다 */
   const ls = side.querySelector('.tsm-ls'), more = () => { ls.classList.toggle('more', ls.scrollHeight - ls.scrollTop - ls.clientHeight > 8); ls.classList.toggle('long', ls.scrollHeight > ls.clientHeight + 1); };
@@ -281,6 +281,12 @@ html.tsm-pg nav.tabs,html.tsm-pg[data-tsm=drone] nav.side,html.tsm-pg .stdbar{to
     else if (e.key === 'Tab') { const all = [x, ...l], j = all.indexOf(document.activeElement); if (e.shiftKey ? j <= 0 : j === all.length - 1) { e.preventDefault(); all[e.shiftKey ? all.length - 1 : 0].focus(); } }
     else if (/^[1-9]$/.test(e.key)) { const a = [...side.querySelectorAll('a.tsm-it')].filter(can).find(a => a.dataset.n === e.key); if (a) { e.preventDefault(); a.parentNode.classList.remove('shut'); /* 접힌 묶음의 메뉴도 바로 가고 「여는 중」이 보이게 */ a.click(); } }
   });
+  /* 글쇠 M(한글 상태의 ㅡ 도 같은 자리) = 전체 메뉴 열기 · 닫기(2026-12-31 정기 12회차 · 효율적). M 다음 숫자면 어느 화면에서든 두 번에 간다. 글을 쓰는 중 · 팝업이 떠 있을 때 · 현장 기록 모드 · 발표 화면(M = 소리 끄기)에서는 듣지 않는다 */
+  document.addEventListener('keydown', e => { if (e.code !== 'KeyM' || e.defaultPrevented || e.isComposing || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || document.body.classList.contains('play')) return;
+    if (side.classList.contains('open')) { e.preventDefault(); shut(); return; }
+    const t = e.target; if (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || '') && !/^(checkbox|radio|button|range|color)$/.test(t.type)) return;
+    if (!bt.getClientRects().length || document.documentElement.classList.contains('field') || document.querySelector('dialog[open], .modal:not([hidden]), #demo:not([hidden])')) return;
+    e.preventDefault(); open(); });
   /* 열린 동안 뒤 화면은 움직이지 않는다(목록이 길 때 목록만 구른다). 왼쪽으로 밀면 닫힌다 */
   side.addEventListener('wheel', e => { if (!e.ctrlKey && !(ls.contains(e.target) && ls.scrollHeight > ls.clientHeight + 1)) e.preventDefault(); }, { passive: false });
   const pan = side.querySelector('.tsm-pan'); let t0 = null;
