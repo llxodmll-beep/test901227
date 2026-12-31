@@ -613,7 +613,7 @@ D.add(grid("k-more", "07 조각 · 그 밖", "오려 두고 아직 안 쓴 열 �
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import allpics as AP
 T8 = "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] "
-def cells(g): return [(AP.t(s), nm, dict(fit='contain') if re.search(r's-side-|s-radio-b|s-prop-', s) else dict(fit='contain', dark=1) if re.search(r's-sim(win|big|room|full|mini|evcard)-', s) else dict(px=50, py=12) if 'dx-enter-d' in s else {}) for s, nm in g]      # 투명 조각은 잘리지 않게 통째로
+def cells(g): return [(AP.t(s), nm, dict(fx=AP.fire(s)) if g in (AP.CUR1, AP.CUR2, AP.CUR3) and AP.fire(s) else dict(fit='contain') if re.search(r's-side-|s-radio-b|s-prop-', s) else dict(fit='contain', dark=1) if re.search(r's-sim(win|big|room|full|mini|evcard)-', s) else dict(px=50, py=12) if 'dx-enter-d' in s else {}) for s, nm in g]      # 투명 조각은 잘리지 않게 통째로
 def org(*gs): return T8 + " · ".join("%s = %s" % (nm, s) for g in gs for s, nm in g)
 def g8(sid, k, title, g, cols, band, more="", **kw): D.add(grid(sid, "08 " + k, title, cells(g), cols, band, org(g) + ("\n" + more if more else ""), **kw))
 D.add(section("sec-r", "08", "평가실 · 저녁 · 움직임", "평가실 두 칸 — 평가받는 사람과 평가관<br>주택가 낮 · 저녁, 운전실 시점, 움직이는 조각", AP.t("firstin-g-evalroom3.jpg"), fit="contain"))
@@ -643,7 +643,7 @@ def r_rooms(n, total):
     return sl
 NN = "[판] 같은 장면을 시간대별로 만들었다: 낮(-n) → 해 질 녘(-d) → 저녁 · 구급차와 임시의료소까지(-e → -h → -i). 넓게 본 판은 -nw · -w-f."
 FACN = "[그림] media/iso/factory-day.jpg · factory-fire-day.jpg · factory-fire-eve.jpg — Codex $imagegen 으로 받았다(2026-12-26 사용자 요청 「밀집공장화재 배경」).\n[쓰는 법] 세 장의 건물 · 길 위치가 같아 겹쳐 바꾸면 불이 번지는 장면이 된다.\n[주의] 실제 공장 · 지역을 그린 것이 아니다."
-CN = "[배경] 「실기평가표 해설」이 지금 쓰는 판이다(2026-12-26 대조). 불꽃 · 연기 · 지휘관은 배경에 없다 — 75장 「움직이는 조각」과 인물 조각을 위에 얹는다.\n[그을음] 이름 끝 -c6 · -c9 = 불타는 중(창 둘레 그을음), -c12 = 불 끈 뒤(위층까지 번진 그을음).\n[앞 판] 그을음 · 의료소를 더하기 전 판(-h · -i)은 그림 보관함에 남아 있다."
+CN = "[배경] 「실기평가표 해설」이 지금 쓰는 판이다(2026-12-26 대조). 배경 그림에는 그을음과 붉은 빛만 있고 불꽃 · 연기는 없다. 불타는 중인 칸에는 해설집과 같은 자리에 움직이는 불 · 연기(「움직이는 불 · 연기」 장의 창 불 · 거실 불)를 위에 얹어 보인다(2026-12-31 사용자 요청). 배경만 가져다 쓸 때는 불도 따로 얹는다.\n[그을음] 이름 끝 -c6 · -c9 = 불타는 중(창 둘레 그을음), -c12 = 불 끈 뒤(위층까지 번진 그을음).\n[앞 판] 그을음 · 의료소를 더하기 전 판(-h · -i)은 그림 보관함에 남아 있다."
 g8("r-cur1", "주택가 배경 · 지금 판 ①", "주택가 배경 ① — 해설집이 지금 쓰는 저녁 판, 도착에서 진입까지", AP.CUR1, 4, "불난 창의 그을음 · 구급차 · 임시의료소까지 들어간 최신 판 — 새 장은 여기서 고른다", CN)
 g8("r-cur2", "주택가 배경 · 지금 판 ②", "주택가 배경 ② — 불을 끈 뒤에는 그을음이 위층까지 번진다", AP.CUR2, 4, "불타는 중과 불 끈 뒤는 그을음으로 가른다 — 한 장면 안에서 섞지 않는다", CN + "\n[지난 판] 지휘권 이양 firstin-g-handover2-n-i-c12h.jpg(지휘팀장 빨간 헬멧).")
 g8("r-cur3", "주택가 배경 · 지금 판 ③", "주택가 배경 ③ — 가까이 본 다섯 컷", AP.CUR3, 3, "글을 얹는 전면 장에는 가까운 판이 맞다", CN + "\n[지난 판] 이양 firstin-g-handover2-i-c9h.jpg(지휘팀장 빨간 헬멧).", tip="<b>고르는 순서</b><br>① 지금 판 ② 해 질 녘 ③ 낮.<br>한 교안 안에서는 시간대를 섞지 않는다.")

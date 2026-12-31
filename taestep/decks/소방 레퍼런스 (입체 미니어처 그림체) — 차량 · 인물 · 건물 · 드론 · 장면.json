@@ -24057,7 +24057,17 @@
      "radius": 10,
      "anim": "zoom",
      "dur": 0.6,
-     "delay": 0.0
+     "delay": 0.0,
+     "fx": [
+      {
+       "t": "flame",
+       "x": 63.74,
+       "y": 35.83,
+       "r": 40.15,
+       "a": 1,
+       "src": "media/iso/f-simwin-a.webp"
+      }
+     ]
     },
     {
      "id": "g-1101",
@@ -24105,7 +24115,17 @@
      "radius": 10,
      "anim": "zoom",
      "dur": 0.6,
-     "delay": 0.05
+     "delay": 0.05,
+     "fx": [
+      {
+       "t": "flame",
+       "x": 63.74,
+       "y": 35.83,
+       "r": 40.15,
+       "a": 1,
+       "src": "media/iso/f-simwin-a.webp"
+      }
+     ]
     },
     {
      "id": "g-1104",
@@ -24153,7 +24173,17 @@
      "radius": 10,
      "anim": "zoom",
      "dur": 0.6,
-     "delay": 0.1
+     "delay": 0.1,
+     "fx": [
+      {
+       "t": "flame",
+       "x": 51.86,
+       "y": 32.75,
+       "r": 30.93,
+       "a": 1,
+       "src": "media/iso/f-simwin-a.webp"
+      }
+     ]
     },
     {
      "id": "g-1107",
@@ -24201,7 +24231,17 @@
      "radius": 10,
      "anim": "zoom",
      "dur": 0.6,
-     "delay": 0.15000000000000002
+     "delay": 0.15000000000000002,
+     "fx": [
+      {
+       "t": "flame",
+       "x": 63.74,
+       "y": 35.83,
+       "r": 40.15,
+       "a": 1,
+       "src": "media/iso/f-simwin-a.webp"
+      }
+     ]
     },
     {
      "id": "g-1110",
@@ -24249,7 +24289,17 @@
      "radius": 10,
      "anim": "zoom",
      "dur": 0.6,
-     "delay": 0.2
+     "delay": 0.2,
+     "fx": [
+      {
+       "t": "flame",
+       "x": 51.86,
+       "y": 32.75,
+       "r": 30.93,
+       "a": 1,
+       "src": "media/iso/f-simwin-a.webp"
+      }
+     ]
     },
     {
      "id": "g-1113",
@@ -24297,7 +24347,17 @@
      "radius": 10,
      "anim": "zoom",
      "dur": 0.6,
-     "delay": 0.25
+     "delay": 0.25,
+     "fx": [
+      {
+       "t": "flame",
+       "x": 51.86,
+       "y": 32.75,
+       "r": 30.93,
+       "a": 1,
+       "src": "media/iso/f-simwin-a.webp"
+      }
+     ]
     },
     {
      "id": "g-1116",
@@ -24345,7 +24405,17 @@
      "radius": 10,
      "anim": "zoom",
      "dur": 0.6,
-     "delay": 0.30000000000000004
+     "delay": 0.30000000000000004,
+     "fx": [
+      {
+       "t": "flame",
+       "x": 51.86,
+       "y": 32.75,
+       "r": 30.93,
+       "a": 1,
+       "src": "media/iso/f-simwin-a.webp"
+      }
+     ]
     },
     {
      "id": "g-1119",
@@ -24393,7 +24463,17 @@
      "radius": 10,
      "anim": "zoom",
      "dur": 0.6,
-     "delay": 0.35000000000000003
+     "delay": 0.35000000000000003,
+     "fx": [
+      {
+       "t": "flame",
+       "x": 63.74,
+       "y": 35.83,
+       "r": 40.15,
+       "a": 1,
+       "src": "media/iso/f-simwin-a.webp"
+      }
+     ]
     },
     {
      "id": "g-1122",
@@ -24474,7 +24554,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 빈 거리 = firstin-g-street-n-h-c6.jpg · 현장 도착 = firstin-g-arrive2-n-h-c7h-u.jpg · 지휘관 없는 판 = firstin-g-cmd0-nw-h-c9h.jpg · 지휘 · 무전 = firstin-g-cmd-n-i-c9h.jpg · 임무 지시 = firstin-g-assign-nw-h-c10h-u-k.webp · 추가 차량 도착 = firstin-g-request3-nw-h-c9h.jpg · 차량 배치 = firstin-g-deploy2-nw-h-c9h.jpg · 호스 끌고 진입 = firstin-g-entry-n-i-c9h.jpg\n[배경] 「실기평가표 해설」이 지금 쓰는 판이다(2026-12-26 대조). 불꽃 · 연기 · 지휘관은 배경에 없다 — 75장 「움직이는 조각」과 인물 조각을 위에 얹는다.\n[그을음] 이름 끝 -c6 · -c9 = 불타는 중(창 둘레 그을음), -c12 = 불 끈 뒤(위층까지 번진 그을음).\n[앞 판] 그을음 · 의료소를 더하기 전 판(-h · -i)은 그림 보관함에 남아 있다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-deploy2-nw-h-c9h.jpg · iso/t-firstin-g-request3-nw-h-c9h.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-arrive2-n-h-c7h-u-hm.jpg · t-firstin-g-assign-nw-h-c10h-u-k.webp · t-firstin-g-cmd-n-i-c9h.jpg · t-firstin-g-cmd0-nw-h-c9h.jpg · t-firstin-g-entry-n-i-c9h.jpg · t-firstin-g-request3-nw-h-c9h-u-k.webp",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 빈 거리 = firstin-g-street-n-h-c6.jpg · 현장 도착 = firstin-g-arrive2-n-h-c7h-u.jpg · 지휘관 없는 판 = firstin-g-cmd0-nw-h-c9h.jpg · 지휘 · 무전 = firstin-g-cmd-n-i-c9h.jpg · 임무 지시 = firstin-g-assign-nw-h-c10h-u-k.webp · 추가 차량 도착 = firstin-g-request3-nw-h-c9h.jpg · 차량 배치 = firstin-g-deploy2-nw-h-c9h.jpg · 호스 끌고 진입 = firstin-g-entry-n-i-c9h.jpg\n[배경] 「실기평가표 해설」이 지금 쓰는 판이다(2026-12-26 대조). 배경 그림에는 그을음과 붉은 빛만 있고 불꽃 · 연기는 없다. 불타는 중인 칸에는 해설집과 같은 자리에 움직이는 불 · 연기(「움직이는 불 · 연기」 장의 창 불 · 거실 불)를 위에 얹어 보인다(2026-12-31 사용자 요청). 배경만 가져다 쓸 때는 불도 따로 얹는다.\n[그을음] 이름 끝 -c6 · -c9 = 불타는 중(창 둘레 그을음), -c12 = 불 끈 뒤(위층까지 번진 그을음).\n[앞 판] 그을음 · 의료소를 더하기 전 판(-h · -i)은 그림 보관함에 남아 있다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-deploy2-nw-h-c9h.jpg · iso/t-firstin-g-request3-nw-h-c9h.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-arrive2-n-h-c7h-u-hm.jpg · t-firstin-g-assign-nw-h-c10h-u-k.webp · t-firstin-g-cmd-n-i-c9h.jpg · t-firstin-g-cmd0-nw-h-c9h.jpg · t-firstin-g-entry-n-i-c9h.jpg · t-firstin-g-request3-nw-h-c9h-u-k.webp",
    "tr": "morph"
   },
   {
@@ -24603,7 +24683,17 @@
      "radius": 10,
      "anim": "zoom",
      "dur": 0.6,
-     "delay": 0.0
+     "delay": 0.0,
+     "fx": [
+      {
+       "t": "flame",
+       "x": 36.71,
+       "y": 45.2,
+       "r": 13.87,
+       "a": 1,
+       "src": "media/iso/f-simroom-b.webp"
+      }
+     ]
     },
     {
      "id": "g-1128",
@@ -24795,7 +24885,17 @@
      "radius": 10,
      "anim": "zoom",
      "dur": 0.6,
-     "delay": 0.2
+     "delay": 0.2,
+     "fx": [
+      {
+       "t": "flame",
+       "x": 46.56,
+       "y": 40.0,
+       "r": 25.58,
+       "a": 1,
+       "src": "media/iso/f-simwin-a.webp"
+      }
+     ]
     },
     {
      "id": "g-1140",
@@ -24843,7 +24943,17 @@
      "radius": 10,
      "anim": "zoom",
      "dur": 0.6,
-     "delay": 0.25
+     "delay": 0.25,
+     "fx": [
+      {
+       "t": "flame",
+       "x": 46.56,
+       "y": 40.0,
+       "r": 25.58,
+       "a": 1,
+       "src": "media/iso/f-simwin-a.webp"
+      }
+     ]
     },
     {
      "id": "g-1143",
@@ -24891,7 +25001,17 @@
      "radius": 10,
      "anim": "zoom",
      "dur": 0.6,
-     "delay": 0.30000000000000004
+     "delay": 0.30000000000000004,
+     "fx": [
+      {
+       "t": "flame",
+       "x": 46.56,
+       "y": 40.0,
+       "r": 25.58,
+       "a": 1,
+       "src": "media/iso/f-simwin-a.webp"
+      }
+     ]
     },
     {
      "id": "g-1146",
@@ -25020,7 +25140,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 세대마다 다른 집 안 = firstin-g-cutz2-n-h-c15h.jpg · 구조 뒤 = firstin-g-rescue-n-i-c12h.jpg · 지휘권 이양 = firstin-g-handover2-n-i-c14t.jpg · 불 끈 뒤 · 출입구 = firstin-g-entry-n-i-c12h.jpg · 빈 거리 · 넓게 = firstin-g-street-w-f-h-c6.jpg · 지휘 · 넓게 = firstin-g-cmd-w-f-i-c9h.jpg · 진입 · 넓게 = firstin-g-entry-w-f-i-c9h.jpg · 불 끈 뒤 · 넓게 = firstin-g-cmd-w-f-i-c12h.jpg\n[배경] 「실기평가표 해설」이 지금 쓰는 판이다(2026-12-26 대조). 불꽃 · 연기 · 지휘관은 배경에 없다 — 75장 「움직이는 조각」과 인물 조각을 위에 얹는다.\n[그을음] 이름 끝 -c6 · -c9 = 불타는 중(창 둘레 그을음), -c12 = 불 끈 뒤(위층까지 번진 그을음).\n[앞 판] 그을음 · 의료소를 더하기 전 판(-h · -i)은 그림 보관함에 남아 있다.\n[지난 판] 지휘권 이양 firstin-g-handover2-n-i-c12h.jpg(지휘팀장 빨간 헬멧).\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-handover2-n-i-c14t.jpg · iso/t-firstin-g-rescue-n-i-c12h.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-cmd-w-f-i-c12h.jpg · t-firstin-g-cmd-w-f-i-c9h.jpg · t-firstin-g-cutz2-n-h-c15h.jpg · t-firstin-g-entry-n-i-c12h.jpg · t-firstin-g-entry-w-f-i-c9h.jpg · t-firstin-g-handover2-n-i-c14t-u-k.webp · t-firstin-g-rescue-n-i-c12h-u.jpg",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 세대마다 다른 집 안 = firstin-g-cutz2-n-h-c15h.jpg · 구조 뒤 = firstin-g-rescue-n-i-c12h.jpg · 지휘권 이양 = firstin-g-handover2-n-i-c14t.jpg · 불 끈 뒤 · 출입구 = firstin-g-entry-n-i-c12h.jpg · 빈 거리 · 넓게 = firstin-g-street-w-f-h-c6.jpg · 지휘 · 넓게 = firstin-g-cmd-w-f-i-c9h.jpg · 진입 · 넓게 = firstin-g-entry-w-f-i-c9h.jpg · 불 끈 뒤 · 넓게 = firstin-g-cmd-w-f-i-c12h.jpg\n[배경] 「실기평가표 해설」이 지금 쓰는 판이다(2026-12-26 대조). 배경 그림에는 그을음과 붉은 빛만 있고 불꽃 · 연기는 없다. 불타는 중인 칸에는 해설집과 같은 자리에 움직이는 불 · 연기(「움직이는 불 · 연기」 장의 창 불 · 거실 불)를 위에 얹어 보인다(2026-12-31 사용자 요청). 배경만 가져다 쓸 때는 불도 따로 얹는다.\n[그을음] 이름 끝 -c6 · -c9 = 불타는 중(창 둘레 그을음), -c12 = 불 끈 뒤(위층까지 번진 그을음).\n[앞 판] 그을음 · 의료소를 더하기 전 판(-h · -i)은 그림 보관함에 남아 있다.\n[지난 판] 지휘권 이양 firstin-g-handover2-n-i-c12h.jpg(지휘팀장 빨간 헬멧).\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-handover2-n-i-c14t.jpg · iso/t-firstin-g-rescue-n-i-c12h.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-cmd-w-f-i-c12h.jpg · t-firstin-g-cmd-w-f-i-c9h.jpg · t-firstin-g-cutz2-n-h-c15h.jpg · t-firstin-g-entry-n-i-c12h.jpg · t-firstin-g-entry-w-f-i-c9h.jpg · t-firstin-g-handover2-n-i-c14t-u-k.webp · t-firstin-g-rescue-n-i-c12h-u.jpg",
    "tr": "morph"
   },
   {
@@ -25149,7 +25269,17 @@
      "radius": 10,
      "anim": "zoom",
      "dur": 0.6,
-     "delay": 0.0
+     "delay": 0.0,
+     "fx": [
+      {
+       "t": "flame",
+       "x": 74.48,
+       "y": 29.74,
+       "r": 36.48,
+       "a": 1,
+       "src": "media/iso/f-simfront-a.webp"
+      }
+     ]
     },
     {
      "id": "g-1155",
@@ -25197,7 +25327,17 @@
      "radius": 10,
      "anim": "zoom",
      "dur": 0.6,
-     "delay": 0.05
+     "delay": 0.05,
+     "fx": [
+      {
+       "t": "flame",
+       "x": 74.47,
+       "y": 42.31,
+       "r": 35.41,
+       "a": 1,
+       "src": "media/iso/f-simwin-a.webp"
+      }
+     ]
     },
     {
      "id": "g-1158",
@@ -25245,7 +25385,17 @@
      "radius": 10,
      "anim": "zoom",
      "dur": 0.6,
-     "delay": 0.1
+     "delay": 0.1,
+     "fx": [
+      {
+       "t": "flame",
+       "x": 74.47,
+       "y": 42.31,
+       "r": 35.41,
+       "a": 1,
+       "src": "media/iso/f-simwin-a.webp"
+      }
+     ]
     },
     {
      "id": "g-1161",
@@ -25455,7 +25605,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 표지 · 정면 = firstin-g-front-d-c3h.jpg · 진입 · 가까이 = firstin-g-entry-i-c9h.jpg · 이양 · 가까이 = firstin-g-handover2-i-c9t.jpg · 정리 · 가까이 = firstin-g-after-f-eh.jpg · 출동 중 · 가까이 = firstin-g-enroute-f-g.jpg\n[배경] 「실기평가표 해설」이 지금 쓰는 판이다(2026-12-26 대조). 불꽃 · 연기 · 지휘관은 배경에 없다 — 75장 「움직이는 조각」과 인물 조각을 위에 얹는다.\n[그을음] 이름 끝 -c6 · -c9 = 불타는 중(창 둘레 그을음), -c12 = 불 끈 뒤(위층까지 번진 그을음).\n[앞 판] 그을음 · 의료소를 더하기 전 판(-h · -i)은 그림 보관함에 남아 있다.\n[지난 판] 이양 firstin-g-handover2-i-c9h.jpg(지휘팀장 빨간 헬멧).\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-after-f-eh.jpg · iso/t-firstin-g-handover2-i-c9t.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-entry-i-c9h.jpg · t-firstin-g-front-d-c3h.jpg · t-firstin-g-handover2-i-c9t-u-k.webp",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 표지 · 정면 = firstin-g-front-d-c3h.jpg · 진입 · 가까이 = firstin-g-entry-i-c9h.jpg · 이양 · 가까이 = firstin-g-handover2-i-c9t.jpg · 정리 · 가까이 = firstin-g-after-f-eh.jpg · 출동 중 · 가까이 = firstin-g-enroute-f-g.jpg\n[배경] 「실기평가표 해설」이 지금 쓰는 판이다(2026-12-26 대조). 배경 그림에는 그을음과 붉은 빛만 있고 불꽃 · 연기는 없다. 불타는 중인 칸에는 해설집과 같은 자리에 움직이는 불 · 연기(「움직이는 불 · 연기」 장의 창 불 · 거실 불)를 위에 얹어 보인다(2026-12-31 사용자 요청). 배경만 가져다 쓸 때는 불도 따로 얹는다.\n[그을음] 이름 끝 -c6 · -c9 = 불타는 중(창 둘레 그을음), -c12 = 불 끈 뒤(위층까지 번진 그을음).\n[앞 판] 그을음 · 의료소를 더하기 전 판(-h · -i)은 그림 보관함에 남아 있다.\n[지난 판] 이양 firstin-g-handover2-i-c9h.jpg(지휘팀장 빨간 헬멧).\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-after-f-eh.jpg · iso/t-firstin-g-handover2-i-c9t.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-entry-i-c9h.jpg · t-firstin-g-front-d-c3h.jpg · t-firstin-g-handover2-i-c9t-u-k.webp",
    "tr": "morph"
   },
   {
@@ -52002,5 +52152,5 @@
    "tr": "morph"
   }
  ],
- "modified": "2026-12-31T01:27:11.000Z"
+ "modified": "2026-12-31T04:33:30.000Z"
 }
