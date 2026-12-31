@@ -1442,3 +1442,6 @@ body.home .deck .pic.wait { background: #232324; } body.home .pic.wait .q { back
 @media (max-height: 520px) { body .empty-page.lost { gap: 4px; padding: 10px 16px; justify-content: safe center; } .lost h1 { font-size: 22px; } .lost .lost-t { margin-top: 6px; } .lost li a { min-height: 44px; padding: 4px 10px; } .lost .lost-b { margin-top: 10px; } }
 .dev small { font-size: 14px; line-height: 1.5; } .dev .btn { min-height: 40px; font-size: 15px; } .dev textarea { font-size: 14px; } @media (pointer: coarse) { .dev .btn { min-height: 44px; } }
 .dev.wait :is(.cnt, .dlab, #rows) { display: none; } /* 점검이 끝난 뒤 한 번에 보인다 — 표가 아래로 밀며 자라지 않게(2026-12-31) */
+
+/* 발표에서 나가는 순간(2026-12-31): 누르자마자 어두워져 눌린 것을 알 수 있게 */
+.play-leave { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; gap: 12px; background: #121314; color: #C9C9C6; font-size: 16px; animation: plLeave .14s ease-out both; } .play-leave i { width: 20px; height: 20px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .22); border-top-color: #F0863A; animation: plSpin .8s linear infinite; } @keyframes plLeave { from { opacity: 0; } } @keyframes plSpin { to { rotate: 360deg; } } @media (prefers-reduced-motion: reduce) { .play-leave, .play-leave i { animation: none; } }
