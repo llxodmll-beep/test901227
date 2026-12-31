@@ -207,6 +207,50 @@ D.zoomdolly = function () {
   } };
 };
 
+/* 6) 넣는다 ↔ 뺀다 — 왼쪽은 말하는 항목만 클릭마다, 오른쪽은 열리자마자 전부 날아오고 장식이 계속 돈다(002 · 8장) */
+D.where = function () {
+  size(1700, 300); st.style.background = '#fff';
+  var PW = 838, PH = 300, P = 10;
+  function pane(x, bg, lab) {
+    var o = {}; o.el = box(st, x, 0, PW, PH, 'overflow:hidden;border-radius:12px;background:' + bg + ';');
+    o.sl = box(o.el, 22, 22, 500, 256, 'background:#fff;border-radius:10px;overflow:hidden;');
+    box(o.sl, 28, 24, 250, 22, 'background:' + NAVY + ';border-radius:5px;');
+    o.rows = [0, 1, 2].map(function (i) { var r = box(o.sl, 28, 66 + i * 44, 444, 34, 'background:' + PANEL + ';border-radius:6px;'); r.bar = box(r, 0, 0, 6, 34, 'background:' + OR + ';border-radius:3px;'); box(r, 20, 11, [300, 230, 340][i], 12, 'background:#8FA0BA;border-radius:6px;'); return r; });
+    o.band = box(o.sl, 28, 204, 444, 32, 'background:' + OR + ';border-radius:6px;'); box(o.band, 16, 11, 260, 10, 'background:#fff;border-radius:5px;opacity:.9;');
+    txt(o.el, 548, 26, 270, 44, lab, 26, 'font-weight:800;color:#fff;');
+    o.msg = txt(o.el, 548, 78, 270, 40, '', 24, 'font-weight:600;color:#C9D3E3;');
+    o.msg2 = txt(o.el, 548, 116, 270, 40, '', 24, 'font-weight:600;color:#C9D3E3;');
+    return o;
+  }
+  var a = pane(0, '#12294C', '말하는 것만'), b = pane(PW + 24, '#2A1620', '한꺼번에 · 계속');
+  var dots = [0, 1, 2, 3].map(function (i) { return txt(a.el, 548 + i * 62, 200, 52, 52, ['1', '2', '3', '띠'][i], 24, 'text-align:center;font-weight:800;border-radius:26px;border:2px solid #5A6F92;color:#8FA0BA;'); });
+  txt(a.el, 548, 160, 270, 36, '클릭', 24, 'font-weight:600;color:#8FA0BA;');
+  var star = box(b.el, 440, 34, 56, 56, 'background:#F5D36B;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);');
+  var blink = box(b.el, 548, 208, 150, 40, 'background:#E24B4B;border-radius:20px;');
+  var FROM = [[-520, -40, -18], [520, 30, 14], [-60, 260, 22], [0, -300, -10]];
+  var T = [0.6, 2.4, 4.2, 6.0];
+  function ob(x) { var c = 1.70158 * 1.6, k = x - 1; return 1 + (c + 1) * k * k * k + c * k * k; }
+  return { dur: P, rest: 7.4, draw: function (t) {
+    var s = t % P, out = 1 - sg(s, 9.3, 9.8);
+    a.sl.style.opacity = b.sl.style.opacity = out;
+    var cur = -1;
+    [a.rows[0], a.rows[1], a.rows[2], a.band].forEach(function (r, i) {
+      var k = eo(sg(s, T[i], T[i] + 0.6)); if (s >= T[i]) cur = i;
+      r.style.opacity = k; r.style.transform = i < 3 ? 'translateY(' + (1 - k) * 14 + 'px)' : ''; if (i === 3) r.style.clipPath = 'inset(0 ' + (1 - k) * 100 + '% 0 0)';
+    });
+    a.rows.forEach(function (r, i) { r.bar.style.opacity = cur === i ? 1 : 0; r.style.background = cur === i ? SOFT : PANEL; });
+    dots.forEach(function (d, i) { var on = cur >= i; d.style.borderColor = cur === i ? OR : on ? '#C9D3E3' : '#5A6F92'; d.style.color = cur === i ? '#fff' : on ? '#C9D3E3' : '#8FA0BA'; d.style.background = cur === i ? OR : 'transparent'; });
+    a.msg.textContent = cur < 0 ? '아직 아무것도' : cur < 3 ? (cur + 1) + '번 항목을 말할 때' : '끝에 결론 띠'; a.msg2.textContent = cur < 0 ? '' : cur < 3 ? '그 줄만 나타난다' : '마지막 클릭에';
+    [b.rows[0], b.rows[1], b.rows[2], b.band].forEach(function (r, i) {
+      var u = sg(s, 0.6 + i * 0.05, 2.3), k = u <= 0 ? 0 : ob(u), f = FROM[i];
+      if (r.bar) r.bar.style.opacity = 0; r.style.opacity = u > 0 ? 1 : 0; r.style.transform = 'translate(' + (1 - k) * f[0] + 'px,' + (1 - k) * f[1] + 'px) rotate(' + (1 - k) * f[2] * 6 + 'deg)';
+    });
+    star.style.transform = 'rotate(' + s * 150 + 'deg) scale(' + (1 + 0.12 * Math.sin(s * 5)) + ')'; star.style.opacity = out;
+    blink.style.opacity = (0.35 + 0.65 * (0.5 + 0.5 * Math.sin(s * 5.2))) * out;
+    b.msg.textContent = s < 0.6 ? '열리자마자' : s < 2.4 ? '전부 따로따로 날아온다' : '다 나온 뒤에도'; b.msg2.textContent = s < 2.4 ? '' : '장식이 계속 돈다';
+  } };
+};
+
 var d = (D[name] || D.menu3)(), t0 = null;
 window.setup = function () { return { w: W, h: H, dur: d.dur, rest: d.rest }; };
 window.seek = function (t) { d.draw(t); };
