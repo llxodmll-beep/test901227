@@ -1,4 +1,4 @@
-# 「예시 붙이기」(docs/레퍼런스-공통.md 3-1) 공통 도구 — 올라가 있는 교안 JSON 을 그 자리에서 고친다(생성기는 다시 돌리지 않는다).
+# 「예시 붙이기」(docs/레퍼런스-공통.md 3-1) — 움직이는 예시(되풀이 영상)를 붙일 때 쓰는 도구. 글 · 도형 견본은 ex.py.
 # 편마다 e<번호>.py 가 이 도구로 한 번만 고친다. 다시 돌리면 같은 요소를 또 넣지 않도록 id 로 확인한다.
 import json, os, datetime
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
