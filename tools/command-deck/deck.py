@@ -69,10 +69,10 @@ def ex(sid, no, title, p, star, img, inds, rows, core, source, notes, time, sec,
 # ---------- 장면 장: 왼쪽 영상, 오른쪽 안내판 ----------
 VW = 1456; ASKD = 4.2
 def nl_w(t, fs): return round(sum(fs * (.88 if ord(c) > 255 else .3 if c in ' ,.?' else .55) for c in t))
-def scene(sid, cut, px, title, sec, labels, words, notes, time, kick='', p=0, star=0, inds=(), on=None, extra=(), video=None, ask='', live=0):
+def scene(sid, cut, px, title, sec, labels, words, notes, time, kick='', p=0, star=0, inds=(), on=None, extra=(), video=None, ask='', live=0, askd=None):
     E = [video or vid(0, 0, VW, 1080, cut, px), S(0, 1030, 330, 50, 'rgba(9,14,29,.72)', '교육용 가상 장면', 24, SUB, anim='none', weight=600, rd=0)]
     if ask:      # 영상이 멈춘 뒤 교육생이 먼저 판단해 보는 질문. 첫 클릭에 사라진다
-        w = nl_w(ask, 48) + 120; E += [S(round((VW - w) / 2), 876, w, 108, '#C8500F', ask, 48, '#FFFFFF', 14, exit=1, delay=ASKD, anim='rise', weight=800, ls=-.03, stroke='rgba(255,255,255,.45)', sw=2, rk=99)]
+        w = nl_w(ask, 48) + 120; E += [S(round((VW - w) / 2), 876, w, 108, '#C8500F', ask, 48, '#FFFFFF', 14, exit=1, delay=askd or ASKD, anim='rise', weight=800, ls=-.03, stroke='rgba(255,255,255,.45)', sw=2, rk=99)]
     if labels and not live: E.append(I(0, 0, VW, 1080, still(cut), px=px, step=1, anim='fade', dur=.35, rd=0))
     for i, (t, fx, fy, dx, dy, *hot) in enumerate(labels):      # fx,fy = 그림 속 자리(0~1), dx,dy = 이름표를 띄우는 거리
         x, y = fx * 1920 - px / 100 * (1920 - VW), fy * 1080; w = 34 + sum(33 if ord(c) > 255 else 17 for c in t); bx, by = min(max(16, x + dx - w / 2), VW - w - 16), max(14, y + dy - 28); d = i * .16 + .05; h_ = OR if hot else '#FFFFFF'
