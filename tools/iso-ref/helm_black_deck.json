@@ -1,0 +1,370 @@
+{
+"media/firstin-s-dx-all-ha-h5.webp": [
+[
+0,
+54.64,
+1059.25,
+37.0
+]
+],
+"media/firstin-s-lit-cmd2-rh-u.webp": [
+[
+0,
+22.99,
+803.75,
+144.0
+]
+],
+"media/firstin-s-lit-entry-rh.webp": [
+[
+0,
+20.64,
+488.5,
+65.75
+],
+[
+0,
+20.95,
+803.5,
+122.75
+]
+],
+"media/firstin-s-lit-entry2-rh.webp": [
+[
+0,
+20.64,
+488.5,
+65.75
+],
+[
+0,
+21.01,
+803.5,
+122.75
+]
+],
+"media/firstin-s-lit-resc2-rh-u.webp": [
+[
+0,
+22.99,
+803.75,
+144.0
+]
+],
+"media/firstin-g-arrive2-n-h-c7h-u-k.webp": [
+[
+0,
+24.71,
+1078.5,
+876.75
+],
+[
+0,
+23.41,
+1577.5,
+775.75
+],
+[
+1,
+26.44,
+1367.25,
+878.75
+],
+[
+0,
+26.01,
+1186.5,
+905.5
+]
+],
+"media/firstin-g-assign-nw-h-c10h-u-k.webp": [
+[
+0,
+19.55,
+879.0,
+727.25
+],
+[
+0,
+18.52,
+1129.5,
+773.0
+]
+],
+"media/firstin-g-cmd-n-i-c12h-k.webp": [
+[
+0,
+24.71,
+1703.5,
+787.75
+]
+],
+"media/firstin-g-cmd-n-i-c9h-k.webp": [
+[
+0,
+24.71,
+1703.5,
+787.75
+]
+],
+"media/firstin-g-cmd-w-f-i-c12h-k.webp": [
+[
+0,
+15.47,
+948.75,
+543.0
+]
+],
+"media/firstin-g-cmd-w-f-i-c9h-k.webp": [
+[
+0,
+16.02,
+949.0,
+542.5
+]
+],
+"media/firstin-g-cmd0-nw-h-c9h-k.webp": [
+[
+0,
+22.14,
+1128.0,
+789.75
+]
+],
+"media/firstin-g-cutz2-n-h-c15h-k.webp": [
+[
+0,
+42.37,
+1828.75,
+1098.75
+]
+],
+"media/firstin-g-cutz2-n-h-c16h-k.webp": [
+[
+0,
+42.37,
+1828.75,
+1098.75
+]
+],
+"media/firstin-g-cutz2-n-h-c17h-k.webp": [
+[
+0,
+42.37,
+1828.75,
+1098.75
+]
+],
+"media/firstin-g-entry-n-i-c11h-k.webp": [
+[
+0,
+22.89,
+1389.75,
+708.5
+],
+[
+0,
+23.39,
+1703.5,
+766.75
+]
+],
+"media/firstin-g-entry-n-i-c12h-k.webp": [
+[
+0,
+22.51,
+1389.75,
+708.75
+],
+[
+0,
+23.39,
+1703.5,
+766.75
+]
+],
+"media/firstin-g-entry-n-i-c9h-k.webp": [
+[
+0,
+22.51,
+1389.75,
+708.75
+],
+[
+0,
+22.18,
+1703.5,
+766.75
+]
+],
+"media/firstin-g-entry-nw-h-c9h-k.webp": [
+[
+0,
+19.55,
+879.0,
+727.25
+],
+[
+0,
+17.87,
+1129.25,
+772.75
+]
+],
+"media/firstin-g-ex-assign-b-k.webp": [
+[
+0,
+43.09,
+352.5,
+1327.0
+]
+],
+"media/firstin-g-ex-radio-k.webp": [
+[
+0,
+56.55,
+1763.5,
+754.75
+]
+],
+"media/firstin-g-ex-risk-k-w.webp": [
+[
+0,
+38.09,
+1911.5,
+1189.25
+],
+[
+0,
+40.5,
+1331,
+1083
+]
+],
+"media/firstin-g-ex-safety-k-h5.webp": [
+[
+0,
+56.55,
+1837.0,
+866.25
+]
+],
+"media/firstin-g-front-d-c3h-k.webp": [
+[
+0,
+30.14,
+1527.75,
+744.5
+]
+],
+"media/firstin-g-handover2-n-i-c13t-w.webp": [
+[
+0,
+22.89,
+1381.75,
+684.5
+]
+],
+"media/firstin-g-meet-b.webp": [
+[
+0,
+21.76,
+1543.75,
+813.5
+],
+[
+0,
+24,
+1209.6,
+751.8
+]
+],
+"media/firstin-g-request3-nw-h-c9h-u-k.webp": [
+[
+0,
+22.14,
+1128.0,
+789.75
+]
+],
+"media/firstin-g-rescue-n-i-c12h-u-k.webp": [
+[
+0,
+24.71,
+1703.5,
+787.75
+]
+],
+"media/firstin-g-ex-handover-b-u5.webp": [
+[
+0,
+51,
+988.8,
+15.2
+]
+],
+"media/firstin-g-meet-ag-b-u5.webp": [
+[
+0,
+26,
+593.8,
+7.0
+]
+],
+"media/firstin-g-ex-deploy-k-h5.webp": [
+[
+0,
+38.71,
+611.5,
+1093.5
+]
+],
+"media/firstin-g-deploy2-nw-h-c9k-u-k.webp": [
+[
+0,
+17.93,
+1134.0,
+804.75
+]
+],
+"media/firstin-g-keep-fire-a-w.webp": [
+[
+0,
+14.2,
+892.5,
+472.0
+]
+],
+"media/firstin-s-dx-res-ia.webp": [
+[
+0,
+25.1,
+465.25,
+427.75
+]
+],
+"media/firstin-s-dx-res-sa.webp": [
+[
+0,
+5.92,
+126.88,
+194.62
+]
+],
+"media/firstin-g-entry-w-f-i-c9h-k.webp": [
+[
+0,
+14.75,
+943.5,
+529.62
+]
+],
+"media/firstin-s-dx-res-ta.webp": [
+[
+0,
+13.6,
+257.2,
+201
+]
+]
+}
