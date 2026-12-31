@@ -398,6 +398,16 @@ details.more .in{padding:2px 14px 14px}
  .pager{padding-top:6px;padding-bottom:max(6px,env(safe-area-inset-bottom))}
  .pager .btn{min-height:40px}
 }
+
+/* 휴대폰 표 카드: 칸 글을 한 덩어리로(줄바꿈 · 작은 글이 옆으로 흩어지지 않게), 카드 제목 칸을 맨 위에 크게 (2026-12-31) */
+@media (max-width:720px){
+ .rt tr{display:flex;flex-direction:column}
+ .rt td .v{min-width:0;flex:1}
+ .rt td.lead{order:-1;padding:0 0 6px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+ .rt td.lead::before{display:none}
+ .rt td.lead .v{font-size:17.5px;font-weight:800;color:var(--ink);line-height:1.4}
+ .rt td.lead .v small{display:block;font-size:14px;font-weight:600;color:var(--mut)}
+}
 </style>
 <script src="ts/access.js"></script>
 <script src="ts/menu.js" data-cur="manual"></script>
@@ -489,7 +499,7 @@ const S = [
     ['전북소방본부', '인증교육 · 인증평가', '(소방위~소방경) 전북', '565'],
     ['현원 합계', '', '(소방위~소방준감)', '27,517']], notes: ['[2026년 통계연보 현원 기준]', '※ 필요시 운영기관별 소관 권역 외 지휘관 교육 가능(이 경우, 해당 운영기관과 사전 협의)', '※ 운영기관에서는 교육 및 인증평가에 소요되는 실비 범위에서 수탁교육비 징수', '서울은 서울소방재난본부가 인증평가, 서울소방학교가 인증교육을 맡는다(원문 표의 한 칸).'] }] },
  { id: 'sys', g: '제1장 총칙', nav: '자격체계 · 3단계 과정', kick: '제1장 총칙 · ③', h: '자격은 보직을 따라 세 단계로 나뉜다', gist: '직무(보직) 중심으로 선착대장 · 긴급구조현장지휘대장 · 긴급구조통제단장의 3단계 자격을 두고, 교육 · 인증은 지휘역량교육과 인증평가로 나눠 총 3단계로 진행합니다.', b: [
-  { t: 'tbl', h: '현장지휘관 자격인증제 자격체계', p: 2, head: ['단계', '자격체계', '계급', '지휘관 구분(해당 보직)'], rows: [
+  { t: 'tbl', h: '현장지휘관 자격인증제 자격체계', p: 2, lead: 1, head: ['단계', '자격체계', '계급', '지휘관 구분(해당 보직)'], rows: [
     ['1', '선착대장<br><small>(Initial Incident Commander)</small>', '소방위', '119안전센터·119구조대·119지역대의 출동대를 지휘하는 팀장 보직'],
     ['2', '긴급구조현장지휘대장<br><small>(Advanced Incident Commander)</small>', '소방경 · 소방령', '긴급구조현장지휘대장·지휘팀장·센터장·구조대장 등으로서 출동대를 지휘하는 보직'],
     ['3', '긴급구조통제단장<br><small>(Strategic Incident Commander)</small>', '소방정 이상', '지역긴급구조통제단장(소방서장) 및 그 직무를 대행하는 보직']], notes: ['* 이 규정에서 명칭 여하를 불문하고 시도별 직제에 따라 같은 기능을 하는 보직을 포함한다.'] },
@@ -583,7 +593,7 @@ const R = {
   steps: b => `${H3(b)}<div class="steps" style="--n:${b.steps.length}">${b.steps.map(s => `<div class="stp ${r()}"><div class="no">${s[0]}</div><div class="nm">${s[1]}</div><div class="ds">${s[2]}</div>${s[3] ? `<span class="gt">${s[3]}</span>` : ''}</div>`).join('')}</div>`,
   pts: b => `${H3(b)}<ul class="pts">${b.items.map(x => `<li class="${r()}"><b>${x[0]}</b> — ${x[1]}</li>`).join('')}</ul>`,
   kv: b => `${H3(b)}<dl class="kv">${b.items.map(x => `<dt class="${r()}">${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>`,
-  tbl: b => `${H3(b)}<table class="rt"><thead><tr>${b.head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${b.rows.map((row, i) => `<tr class="${i === b.hi ? 'hi' : ''}${row[0] === '현원 합계' ? ' tot' : ''}">${row.map((c, j) => `<td data-l="${b.head[j]}"${(b.num || []).includes(j) ? ' class="n"' : ''}>${c || '—'}</td>`).join('')}</tr>`).join('')}</tbody></table>${b.notes ? `<ul class="notes">${b.notes.map(n => `<li>${n}</li>`).join('')}</ul>` : ''}`,
+  tbl: b => `${H3(b)}<table class="rt"><thead><tr>${b.head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${b.rows.map((row, i) => `<tr class="${i === b.hi ? 'hi' : ''}${row[0] === '현원 합계' ? ' tot' : ''}">${row.map((c, j) => `<td data-l="${b.head[j]}" class="${(b.num || []).includes(j) ? 'n' : ''}${j === (b.lead ?? 0) ? ' lead' : ''}"><span class="v">${c || '—'}</span></td>`).join('')}</tr>`).join('')}</tbody></table>${b.notes ? `<ul class="notes">${b.notes.map(n => `<li>${n}</li>`).join('')}</ul>` : ''}`,
   orgbars: b => { const L = [['중앙소방학교', 14160, '전국 · 소방위~소방준감'], ['경기소방학교', 2210, '경기'], ['부산소방학교', 2198, '부산, 울산, 경남, 창원'], ['충청소방학교', 1989, '대전, 세종, 충남, 충북'], ['경북소방학교', 1732, '경북, 대구'], ['광주소방학교', 1739, '323(소방령) + 1,416(소방위~소방경)'], ['서울소방재난본부 · 서울소방학교', 1219, '서울'], ['강원소방학교', 933, '강원'], ['인천소방학교', 772, '인천 · 소방위~소방령', 1], ['전북소방본부', 565, '전북 · 소방위~소방경']];
     return `${H3(b)}<div class="bars">${L.map((x, i) => `<div class="bar r${x[3] ? ' hi' : ''}" style="--i:${ri++}"><div class="nm">${x[0]}<small>${x[2]}</small></div><div class="tr"><i style="--w:${(x[1] / 14160 * 100).toFixed(2)}%"></i></div><div class="v"><span data-count="${x[1]}">${x[1].toLocaleString('ko-KR')}</span>명</div></div>`).join('')}</div><ul class="notes"><li>광주소방학교 1,739명은 원문 표의 두 줄(323명 · 1,416명)을 더해 한 막대로 그린 것입니다. 나머지는 원문 숫자 그대로입니다.</li><li>현원 합계 27,517명(소방위~소방준감) · [2026년 통계연보 현원 기준]</li></ul>`; },
   bars: b => { const mx = Math.max(...b.items.map(x => x[1])); return `${H3(b)}<div class="bars">${b.items.map((x, i) => `<div class="bar r${x[3] ? ' hi' : ''}" style="--i:${ri++}"><div class="nm">${x[0]}${x[2] ? `<small>${x[2]}</small>` : ''}</div><div class="tr"><i style="--w:${(x[1] / mx * 100).toFixed(1)}%"></i></div><div class="v"><span data-count="${x[1]}">${x[1]}</span>${b.unit}</div></div>`).join('')}</div>`; },
