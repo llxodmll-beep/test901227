@@ -206,6 +206,8 @@ html body .view>.side .muted{font-size:14px!important;line-height:1.5;text-wrap:
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
 <script src="ts/menu.js" data-cur="doc"></script><script src="ts/holo.js" defer></script>
+<script>/* 자료를 읽는 동안 빈 틀이 먼저 보였다가 내용이 밀고 들어오지 않게, 첫 그리기까지 아래쪽을 감춘다(2026-12-31 사용자 요청). 0.4초 넘게 걸리면 가운데에 「불러오는 중」, 잘못돼도 6초 뒤에는 보인다 */document.documentElement.classList.add('bt-wait');window.TSShow=function(){requestAnimationFrame(function(){document.documentElement.classList.remove('bt-wait')})};setTimeout(TSShow,6000)</script>
+<style>html.bt-wait :is(.shell,.banner,header.top .tools,header.top #q,header.top .ts-rule){visibility:hidden}html.bt-wait body::after{content:'불러오는 중…';position:fixed;left:0;right:0;top:45%;text-align:center;font-size:16px;color:#B0B0B0;opacity:0;animation:btw .2s .4s forwards}@keyframes btw{to{opacity:1}}@media print{html.bt-wait .shell{visibility:visible}}</style>
 </head>
 <body>
 <header class="top">
@@ -960,7 +962,7 @@ $('#palBtn').addEventListener('click',()=>palOpen());
   const dr=lsget('doc:draft');if(dr&&dr.S&&dr.S.docs&&(!f||new Date(f.modified||0).getTime()<dr.at)){S=Object.assign({snips:[],trash:[]},dr.S);dirtyIdx=true;setTimeout(flush,600)}
   ready=true;render();setSave(S.docs.length?`문서 ${S.docs.length}건 · 암호화 저장`:TOUCH?'비어 있습니다':'비어 있습니다 · 파일을 끌어다 놓으세요');
   loadArrivals();if(S.docs.length)setTimeout(loadTexts,400);
-})();
+})().finally(TSShow);
 </script>
 <script>
 /* 옆으로 넘기는 줄(탭 · 좁은 화면의 메뉴): 고른 칸을 보이는 곳으로 옮기고, 더 있는 쪽 끝을 흐리게 */

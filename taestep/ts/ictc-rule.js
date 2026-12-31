@@ -1,0 +1,39 @@
+'use strict';
+/* 센터 「제도 안내」 — 현장지휘관 자격인증제 운영매뉴얼을 자격 하나씩 골라 보는 화면(2026-12-31 사용자 요청).
+   이 파일에는 그리는 틀만 있다. 매뉴얼 내용은 가져오기 파일(kind: ictc-rule)로 받아 관리자 열쇠로 암호화해 저장한다(S.rule) — 저장소에 평문으로 넣지 않는다. */
+const ICTCRule=(()=>{
+  let at=0;const nm=l=>l.s||l.k,sum=(a,f)=>a.reduce((p,x)=>p+f(x),0);
+  const ok=r=>r&&Array.isArray(r.levels)&&r.levels.length&&r.levels.every(l=>l.k&&Array.isArray(l.items)&&Array.isArray(l.parts)&&Array.isArray(l.steps)&&Array.isArray(l.cyber))&&r.cyber&&r.class&&r.exam&&r.renew;
+  function take(o){if(!o||!ok(o.rule))throw new Error('제도 안내 파일이 아닙니다');if(S.rule&&(S.rule.ver||0)>(o.rule.ver||0))throw new Error(`지금 들어 있는 ${S.rule.ver}차 개정보다 예전 파일입니다`);S.rule=o.rule;at=0}
+  /* 자격 고르는 칸 — 종합 화면과 제도 안내가 같이 쓴다. 높이가 다른 계단 = 1 → 3단계 */
+  const pick=(r,home)=>`<div class="rlv" role="group" aria-label="자격 고르기">${r.levels.map((l,i)=>`<button data-rule="${i}"${home?'':` aria-pressed="${i===at}"`} style="--i:${i}"><span class="rst">${i+1}단계</span><b>${esc(nm(l))}</b><span class="rrk">${esc(l.rank)}</span><span class="rnm"><i>교육 <strong>${l.h}</strong>시간<em> 이상</em></i><i>평가 <strong>${l.min}</strong>분</i></span></button>`).join('')}</div>`;
+  const home=()=>{const r=S.rule;if(!r)return '';return `<section class="card c12"><h2>자격인증제 한눈에 <small>${esc(r.ver)}차 개정 · ${esc(r.date)}</small></h2><p class="desc">자격을 누르면 교육 시간 · 평가 배점 · 합격 기준이 나옵니다.</p>${pick(r,1)}</section>`};
+  const path=(r,l)=>{const c=sum(l.cyber,x=>x[1]);const st=(n,t,v,u,p,d)=>`<li><span class="rpn">${n}</span><div><h4>${t}</h4><p class="rpv num">${v}<small>${u}</small></p><p class="rpp">${p}</p><p class="rpd">${d}</p></div></li>`;
+    return `<section class="card c12"><h2>${esc(nm(l))} 자격을 따는 길 <small>앞 단계를 마쳐야 다음으로 갑니다</small></h2><ol class="rpath">
+    ${st(1,'사이버교육',c,'차시',esc(r.cyber.pass),l.cyber.map(x=>`${esc(x[0])} ${x[1]}`).join(' · '))}
+    ${st(2,'집합교육',l.h,'시간 이상',`수료 ${esc(r.class.pass)}`,l.online?`이론 가운데 ${l.online}시간까지 원격교육 가능`:'원격교육 대체 기준 없음')}
+    ${st(3,l.iv?'실기 · 면접 평가':'실기 평가',l.min,'분',`합격 ${esc(r.exam.pass)}`,l.iv?`실기 ${100-l.iv}점 + 면접 ${l.iv}점`:'면접 없음')}
+    ${st('↻','보수교육',r.renew.n,'차시',esc(r.renew.pass),esc(r.renew.when))}</ol></section>`};
+  const G=['#EE8F49','#C9C9C6','#9B9B99','#7A7A7C','#5E5E61'];
+  const edu=l=>{const P=l.parts.map((p,i)=>({...p,i})),mx=Math.max(...P.map(p=>p.h)),big=P.find(p=>p.h===mx);
+    return `<section class="card c6"><h2>집합교육 ${l.h}시간 <small>${esc(big.k)}이 ${Math.round(big.h/l.h*100)}%</small></h2><p class="desc">과목을 누르면 세부 내용이 나옵니다.</p><div class="rls">${P.map(p=>`<details><summary><span class="rk">${esc(p.k)}</span><b class="num">${p.h}<small>시간</small></b><span class="rb"><i class="${p===big?'on':''}" style="width:${p.h/mx*100}%"></i></span></summary><ul>${p.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')}</div></section>`};
+  const time=(r,l)=>{const m=Math.max(...l.steps.map(s=>s[1]));return `<section class="card c6"><h2>평가 ${l.min}분 <small>한 사람 기준</small></h2><p class="desc">중점: ${esc(l.focus)}</p>
+    <div class="rtm" aria-hidden="true">${l.steps.map(s=>`<i class="${s[1]===m?'on':''}" style="flex:${s[1]}">${s[1]}</i>`).join('')}</div>
+    <ol class="rts">${l.steps.map(s=>`<li class="${s[1]===m?'on':''}"><span>${esc(s[0])}</span><b class="num">${s[1]}<small>분</small></b></li>`).join('')}</ol>
+    <div class="rok"><h4>합격하려면 두 가지를 모두 채워야 합니다</h4><p><b class="num">1</b><span>100점 만점에 <strong>${r.cut}점 이상</strong></span></p><p><b class="num">2</b><span>주요행동지표(★) ${sum(l.items,i=>i.i.filter(x=>x.s).length)}개 가운데 하나라도 <strong>평가관 과반수가 최저점</strong>을 주면 불합격</span></p></div></section>`};
+  const score=l=>{const mx=Math.max(...l.items.flatMap(i=>i.i.map(x=>x.p))),n=sum(l.items,i=>i.i.length),st=l.items.flatMap(i=>i.i).filter(x=>x.s);
+    return `<section class="card c12"><h2>100점은 어디서 나오나 <small>${l.items.length}개 항목 · ${n}개 지표 · ★ ${st.length}개가 ${sum(st,x=>x.p)}점</small></h2><p class="desc">주황 = 주요행동지표(★).${l.items.some(i=>i.i.some(x=>x.d.length))?' 지표를 누르면 평가관이 보는 세부지표가 나옵니다.':' 이 자격은 매뉴얼에 세부지표 해설이 없습니다.'}</p>
+    <div class="rsb" aria-hidden="true">${l.items.map(i=>`<div style="flex:${i.p}"><span>${i.i.map(x=>`<i class="${x.s?'on':''}" style="flex:${x.p}"></i>`).join('')}</span><em>${esc(i.k)}</em><b class="num">${i.p}</b></div>`).join('')}</div>
+    <div class="rsc">${l.items.map(i=>`<div class="rg"><h4><span>${esc(i.k)}</span><b class="num">${i.p}<small>점</small></b></h4><div class="rls">${i.i.map(x=>{const h=`<span class="rk">${x.s?'<em class="star" title="주요행동지표">★</em>':''}${esc(x.t)}</span><b class="num">${x.p}<small>점</small></b><span class="rb"><i class="${x.s?'on':''}" style="width:${x.p/mx*100}%"></i></span>`;return x.d.length?`<details><summary>${h}</summary><ul>${x.d.map(d=>`<li>${esc(d)}</li>`).join('')}</ul></details>`:`<div class="rno">${h}</div>`}).join('')}</div></div>`).join('')}</div></section>`};
+  const cmp=r=>{const T=[['대상 계급',l=>esc(l.rank)],['맡는 자리',l=>esc(l.who)],['집합교육',l=>`<b>${l.h}시간 이상</b>${l.online?`<br>원격 ${l.online}시간까지`:''}`],['평가 시간',l=>`<b>${l.min}분</b>`],['평가 방식',l=>l.iv?'실기 + 면접':'실기'],['지표',l=>`${sum(l.items,i=>i.i.length)}개 · ★ ${sum(l.items,i=>i.i.filter(x=>x.s).length)}개`],['인증번호 등급',l=>esc(l.code)],['우리 학교 관할',l=>l.here?'해당':'해당 없음']];
+    return `<section class="card c12"><h2>세 자격 나란히 보기</h2><div class="tw"><table class="rt rcmp"><thead><tr><th></th>${r.levels.map(l=>`<th>${esc(nm(l))}</th>`).join('')}</tr></thead><tbody>${T.map(([k,f])=>`<tr><th scope="row">${k}</th>${r.levels.map(l=>`<td data-n="${esc(nm(l))}"><span>${f(l)}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`};
+  const notes=r=>`<section class="card c7"><h2>운영할 때 지킬 것</h2><dl class="rdl">${(r.notes||[]).map(([k,d])=>`<div><dt>${esc(k)}</dt><dd>${esc(d)}</dd></div>`).join('')}<div><dt>보수교육</dt><dd>${esc(r.renew.how)}. ${esc(r.renew.miss)}</dd></div></dl></section>`;
+  const appeal=r=>`<section class="card c5"><h2>결과에 이의가 있을 때 <small>기한 순서</small></h2><ol class="rap">${(r.appeal||[]).map(([d,t,s])=>`<li><b>${esc(d)}</b><div><h4>${esc(t)}</h4><p>${esc(s)}</p></div></li>`).join('')}</ol></section>`;
+  const orgs=r=>{const m=Math.max(...r.orgs.map(o=>o[2]));return `<section class="card c7"><h2>운영기관과 관할 인원 <small>합계 ${fmt(r.total)}명</small></h2><p class="desc">${esc(r.orgNote||'')}</p><ol class="rog">${r.orgs.map(o=>`<li class="${o[0]===r.me?'me':''}"><span class="rk">${esc(o[0])}<small>${esc(o[1])}</small></span><b class="num">${fmt(o[2])}<small>명</small></b><span class="rb"><i class="${o[0]===r.me?'on':''}" style="width:${Math.max(.6,o[2]/m*100)}%"></i></span></li>`).join('')}</ol></section>`};
+  const chk=r=>`<section class="card c5"><h2>확인 필요 <small>${r.check.length}건</small></h2><p class="desc">매뉴얼 안에서 서로 다르거나 적혀 있지 않은 것입니다.</p><ul class="rck">${r.check.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`;
+  const none=()=>`<section class="card empty"><h3>제도 안내가 아직 없습니다</h3><p>받은 제도 안내 파일(ictc-rule)을 넣으면 자격별 교육 시간 · 평가 배점 · 합격 기준이 정리되어 나옵니다.</p><button class="btn primary" data-act="pick">파일 고르기</button></section>`;
+  const view=()=>{const r=S.rule;if(!r)return none();if(at>=r.levels.length)at=0;const l=r.levels[at];
+    return `<div class="rhd"><h2>${esc(r.title)}</h2><p>${esc(r.ver)}차 개정 · ${esc(r.date)} 시행 · ${esc(r.change||'')}<span> · 관련문서 ${esc(r.no)}</span></p></div>${pick(r)}<p class="rwho"><b>${esc(l.k)}</b> ${esc(l.who)}</p>
+    <div class="grid">${path(r,l)}${edu(l)}${time(r,l)}${score(l)}</div><h3 class="rsec">세 자격에 함께 적용되는 것</h3><div class="grid">${cmp(r)}${notes(r)}${appeal(r)}${orgs(r)}${r.check&&r.check.length?chk(r):''}</div>`};
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rule]');if(!b)return;const i=+b.dataset.rule;if(tab!=='rule'){at=i;return go('rule')}if(i===at)return;at=i;const y=scrollY;render();scrollTo(0,y);const n=document.querySelector(`[data-rule="${i}"]`);if(n)n.focus({preventScroll:true})});
+  return {view,home,take}})();
