@@ -30,11 +30,11 @@ window.TSPre=(()=>{const m={},at=Date.now();['admin.json','decks/index.json','de
 <script>/* 첫 화면: 주소 끝이 #slides 면 교안 목록, 아니면 메인 화면(동작은 ts/jarvis.js) */
 (function(){const g=document.getElementById('gate'),H=document.documentElement;
 const f=()=>{const on=location.hash!=='#slides';g.hidden=!on;g.classList.remove('leaving');H.classList.toggle('at-gate',on);document.querySelectorAll('.hm-top,.hm-wrap').forEach(e=>e.hidden=on)};f();addEventListener('hashchange',()=>{if(document.startViewTransition&&!document.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const t=document.startViewTransition(f);[t.ready,t.finished,t.updateCallbackDone].forEach(p=>p.catch(()=>{}))}else f()});addEventListener('pageshow',f);
-if(!g.hidden)['-core','-day','-focus','-heat','-mist','-eye',''].forEach(n=>{const l=document.createElement('link');l.rel='preload';l.as='script';l.href='ts/jarvis'+n+'.js';document.head.appendChild(l)}); /* 메인이면 자비스를 미리 받아 둔다 */
+if(!g.hidden)['-core','-day','-focus','-heat','-mist','-holo','-eye',''].forEach(n=>{const l=document.createElement('link');l.rel='preload';l.as='script';l.href='ts/jarvis'+n+'.js';document.head.appendChild(l)}); /* 메인이면 자비스를 미리 받아 둔다 */
 addEventListener('DOMContentLoaded',()=>{f();if(window.TSAccess||typeof TSAccess!=='undefined')TSAccess.modeSwitch(document.getElementById('gateSw'),{cls:'gate-sw'})})})();
 </script>
 <script>/* 메인 화면의 자비스는 메인 화면을 볼 때만 부른다 — 교안 목록(#slides)으로 바로 들어오면 목록이 회선과 계산을 먼저 쓴다 */
-(function(){let done=0;const go=()=>{if(done||location.hash==='#slides')return;done=1;['ts/jarvis-core.js','ts/jarvis-day.js','ts/jarvis-focus.js','ts/jarvis-heat.js','ts/jarvis-mist.js','ts/jarvis-eye.js','ts/jarvis.js'].forEach(u=>{const s=document.createElement('script');s.src=u;s.async=false;document.head.appendChild(s)})};
+(function(){let done=0;const go=()=>{if(done||location.hash==='#slides')return;done=1;['ts/jarvis-core.js','ts/jarvis-day.js','ts/jarvis-focus.js','ts/jarvis-heat.js','ts/jarvis-mist.js','ts/jarvis-holo.js','ts/jarvis-eye.js','ts/jarvis.js'].forEach(u=>{const s=document.createElement('script');s.src=u;s.async=false;document.head.appendChild(s)})};
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',go);else go();addEventListener('hashchange',go);addEventListener('pageshow',go)})();
 </script><script src="ts/holo.js" defer></script>
 <header class="top hm-top">
