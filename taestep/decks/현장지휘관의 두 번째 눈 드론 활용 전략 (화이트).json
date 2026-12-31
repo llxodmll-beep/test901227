@@ -7,7 +7,7 @@
  "transition": "fade",
  "from": "dpv",
  "created": "2026-11-30T10:00:00.000Z",
- "modified": "2026-12-31T08:52:46.000Z",
+ "modified": "2026-12-31T13:06:25.000Z",
  "slides": [
   {
    "id": "zib2omm0k",
@@ -40388,7 +40388,7 @@
    "id": "29gxsp1k8",
    "layout": "free",
    "bare": true,
-   "notes": "[5가지 기준] 시야 확보 / 거리 적절성 / 지자계 오류(철구조물·고압선) / 안전지대 최소 5m / 수직 장애물. 지휘관은 드론 부서위치를 차량 부서처럼 지정해 주십시오.\n[원래 결론] 안전하고 효율적인 드론 운용을 위해 위 5가지 기준을 반드시 확보해야 합니다.\n[디자인] 이착륙장을 내려다본 그림 위에 지시선으로 5가지 기준을 그 위치에 표시(클릭 1~5): ① 패드→화재 건물 시선 ② 화재 건물 거리 ③ 송전탑·철구조물 ✕ ④ 콘 안전지대 5m 고리 ⑤ 패드 위 상공 확보 ✓ · 전신주/나무 ✕. 클릭 6 결론(노트 문장을 화면으로).\n[그림] 강사가 ChatGPT로 만든 그림(assets/drone2nd-lz-map.jpg). 원래 그림(assets/drone2nd-lz.jpg)은 그대로 둠.\n[2026. 12. 29. 수정] 어두운 배경에 묻히던 오른쪽 위 센터 이름을 흰색으로.",
+   "notes": "[5가지 기준] 시야 확보 / 거리 적절성 / 지자계 오류(철구조물·고압선) / 안전지대 최소 5m / 수직 장애물. 지휘관은 드론 부서위치를 차량 부서처럼 지정해 주십시오.\n[원래 결론] 안전하고 효율적인 드론 운용을 위해 위 5가지 기준을 반드시 확보해야 합니다.\n[디자인] 이착륙장을 내려다본 그림 위에 지시선으로 5가지 기준을 그 위치에 표시(클릭 1~5): ① 패드→화재 건물 시선 ② 화재 건물 거리 ③ 송전탑·철구조물 ✕ ④ 콘 안전지대 5m 고리 ⑤ 패드 위 상공 확보 ✓ · 전신주/나무 ✕. 클릭 6 결론(노트 문장을 화면으로).\n[그림] 강사가 ChatGPT로 만든 그림(assets/drone2nd-lz-map.jpg). 원래 그림(assets/drone2nd-lz.jpg)은 그대로 둠.\n[2026. 12. 29. 수정] 어두운 배경에 묻히던 오른쪽 위 센터 이름을 흰색으로.\n[2026. 12. 31. 수정] 기본 · 화이트 · 결재 남색 판을 V2 내용으로 맞춤(머리 '4장 안전관리 · 이착륙 장소', 제목 '이착륙 장소는 다섯 가지로 고른다', 카드 다섯 문장을 지휘관이 묻는 말로). 화이트 판 작은 글씨 19 · 20 → 24.\n[용어] '지자계' = 지자기(나침반) 센서. 철구조물 · 고압선 · 큰 전류가 흐르는 선 가까이에서는 자기장이 나침반 값을 흔든다(PX4 문서 '나침반 전력 보정' — 거리의 제곱에 반비례해 줄어 떨어지는 것이 가장 효과적). [확인 필요] 우리 교재가 '지자계'와 '지자기' 중 어느 말을 쓰는지.\n[확인 필요 · 예상 질문] 농촌진흥청 농업용 드론 안전수칙 영상(농사로)은 이착륙장 둘레 최소 20m 를 안내함 — 방제용 대형 기체 기준. '5m'의 근거(운용규정인지 내부 기준인지)를 확인하기 전에는 '최소한 이만큼은 비운다'로만 말하고, 큰 기체 · 바람이 센 날은 더 넓힌다.\n[그림 주의] 54장과 같은 설명용 생성 그림 — 흰 헬멧 · 형광 연두 승합차는 레퍼런스 기준과 다름. 실제 장면처럼 말하지 않는다.\n[말할 내용] \"펌프차 부서위치를 정할 때 물 · 진입로 · 붕괴 범위를 보죠. 드론도 다섯 가지를 봅니다. 불이 보이나, 너무 멀거나 가깝지 않나, 철탑 · 고압선 옆은 아닌가, 둘레가 비었나, 머리 위가 트였나.\"\n[세로 읽기] 휴대폰 세로 읽기 글을 1 → 5 차례로(rk). 그전에는 화면 위치 차례라 3 · 5 · 1 · 2 · 4 로 읽혔음.",
    "els": [
     {
      "id": "s51img",
@@ -40460,7 +40460,7 @@
      "kind": "text",
      "bw": 1500,
      "bh": 32,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:1500px;height:32px;color:rgb(255, 106, 19);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', sans-serif;font-size:20px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1;letter-spacing:4px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;tab-size:4;width:100%;min-height:20px;box-sizing:border-box\">CH.04 // LANDING ZONE</div></div>",
+     "html": "<div style=\"position:absolute;left:0;top:0;width:1500px;height:32px;color:rgb(255, 106, 19);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', sans-serif;font-size:24px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1;letter-spacing:4px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;tab-size:4;width:100%;min-height:24px;box-sizing:border-box\">4장 안전관리 · 이착륙 장소</div></div>",
      "dur": 0.6
     },
     {
@@ -40474,7 +40474,7 @@
      "kind": "text",
      "bw": 1700,
      "bh": 84,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:1700px;height:84px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:54px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.25;letter-spacing:-1.5px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:54px;box-sizing:border-box\">이착륙 장소 선정 5가지 기준</div></div>",
+     "html": "<div style=\"position:absolute;left:0;top:0;width:1700px;height:84px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:54px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.25;letter-spacing:-1.5px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:54px;box-sizing:border-box\">이착륙 장소는 다섯 가지로 고른다</div></div>",
      "dur": 0.75,
      "delay": 0.1
     },
@@ -40575,7 +40575,8 @@
       730,
       292
      ],
-     "dur": 0.95
+     "dur": 0.95,
+     "rk": 13
     },
     {
      "id": "s51at",
@@ -40594,7 +40595,8 @@
       730,
       292
      ],
-     "dur": 0.95
+     "dur": 0.95,
+     "rk": 14
     },
     {
      "id": "s51as",
@@ -40608,12 +40610,13 @@
      "kind": "text",
      "bw": 360,
      "bh": 48,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:48px;color:rgb(195, 205, 218);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:19px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:19px;box-sizing:border-box\">드론 기체의 시야 확보 가능 여부</div></div>",
+     "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:48px;color:rgb(195, 205, 218);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">화재 건물이 곧바로 보이는가?</div></div>",
      "ao": [
       730,
       292
      ],
-     "dur": 0.95
+     "dur": 0.95,
+     "rk": 15
     },
     {
      "id": "s51bl",
@@ -40696,7 +40699,8 @@
       1810,
       292
      ],
-     "dur": 0.95
+     "dur": 0.95,
+     "rk": 16
     },
     {
      "id": "s51bt",
@@ -40715,7 +40719,8 @@
       1810,
       292
      ],
-     "dur": 0.95
+     "dur": 0.95,
+     "rk": 17
     },
     {
      "id": "s51bs",
@@ -40729,12 +40734,13 @@
      "kind": "text",
      "bw": 360,
      "bh": 48,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:48px;color:rgb(195, 205, 218);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:19px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:19px;box-sizing:border-box\">화재현장과 이륙장소의 거리 적절 여부</div></div>",
+     "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:48px;color:rgb(195, 205, 218);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">현장에서 너무 멀거나 가깝지 않은가?</div></div>",
      "ao": [
       1810,
       292
      ],
-     "dur": 0.95
+     "dur": 0.95,
+     "rk": 18
     },
     {
      "id": "s51cl",
@@ -40817,7 +40823,8 @@
       220,
       292
      ],
-     "dur": 0.95
+     "dur": 0.95,
+     "rk": 19
     },
     {
      "id": "s51ct",
@@ -40836,7 +40843,8 @@
       220,
       292
      ],
-     "dur": 0.95
+     "dur": 0.95,
+     "rk": 20
     },
     {
      "id": "s51cs",
@@ -40850,12 +40858,13 @@
      "kind": "text",
      "bw": 360,
      "bh": 48,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:48px;color:rgb(195, 205, 218);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:19px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:19px;box-sizing:border-box\">철구조물 · 고압선 → 지자계 센서 오류</div></div>",
+     "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:48px;color:rgb(195, 205, 218);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">철구조물 · 고압선에서 떨어져 있는가?</div></div>",
      "ao": [
       220,
       292
      ],
-     "dur": 0.95
+     "dur": 0.95,
+     "rk": 21
     },
     {
      "id": "s51x1b",
@@ -41011,7 +41020,8 @@
       1810,
       856
      ],
-     "dur": 0.95
+     "dur": 0.95,
+     "rk": 22
     },
     {
      "id": "s51dt",
@@ -41030,7 +41040,8 @@
       1810,
       856
      ],
-     "dur": 0.95
+     "dur": 0.95,
+     "rk": 23
     },
     {
      "id": "s51ds",
@@ -41044,12 +41055,13 @@
      "kind": "text",
      "bw": 360,
      "bh": 48,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:48px;color:rgb(195, 205, 218);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:19px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:19px;box-sizing:border-box\">원활한 통제 — 안전지대 최소 5m</div></div>",
+     "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:48px;color:rgb(195, 205, 218);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">최소 5m 안에 사람 · 차량이 없는가?</div></div>",
      "ao": [
       1810,
       856
      ],
-     "dur": 0.95
+     "dur": 0.95,
+     "rk": 24
     },
     {
      "id": "s51up",
@@ -41072,14 +41084,15 @@
      "x": 1039,
      "y": 548,
      "w": 220,
-     "h": 30,
+     "h": 32,
      "step": 5,
      "anim": "rise",
      "type": "dpv",
      "kind": "text",
      "bw": 220,
      "bh": 30,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:220px;height:30px;color:rgb(63, 211, 242);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:20px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:rgba(0, 0, 0, 0.45) 0px 4px 18px;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:20px;box-sizing:border-box\">상공 확보 ✓</div></div>"
+     "html": "<div style=\"position:absolute;left:0;top:0;width:220px;height:30px;color:rgb(63, 211, 242);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:rgba(0, 0, 0, 0.45) 0px 4px 18px;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">상공 확보 ✓</div></div>",
+     "rk": 28
     },
     {
      "id": "s51el",
@@ -41162,7 +41175,8 @@
       110,
       656
      ],
-     "dur": 0.95
+     "dur": 0.95,
+     "rk": 25
     },
     {
      "id": "s51et",
@@ -41181,7 +41195,8 @@
       110,
       656
      ],
-     "dur": 0.95
+     "dur": 0.95,
+     "rk": 26
     },
     {
      "id": "s51es",
@@ -41195,12 +41210,13 @@
      "kind": "text",
      "bw": 360,
      "bh": 48,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:48px;color:rgb(195, 205, 218);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:19px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:19px;box-sizing:border-box\">이륙장소 수직 상공 장애물 여부</div></div>",
+     "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:48px;color:rgb(195, 205, 218);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">머리 위에 전선 · 나무가 없는가?</div></div>",
      "ao": [
       110,
       656
      ],
-     "dur": 0.95
+     "dur": 0.95,
+     "rk": 27
     },
     {
      "id": "s51x3b",
@@ -41262,7 +41278,8 @@
       110,
       950
      ],
-     "dur": 0.95
+     "dur": 0.95,
+     "rk": 40
     },
     {
      "id": "centerSeal",
