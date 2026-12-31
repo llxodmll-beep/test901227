@@ -34747,7 +34747,7 @@
      "y": 568,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/t-firstin-s-lit-hand-w-u.webp",
+     "src": "media/iso/t-firstin-s-lit-hand-w-u-gl.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -34977,7 +34977,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 전기차 확대 = firstin-s-lens-ev.jpg · 사다리 확대 = firstin-s-lens-ladder3.jpg · 방수구 확대 = iso/s-lens-pump-h.webp · 급수 확대 = firstin-s-lens-tank2.webp · 조명 · 지휘관 = iso/s-lit-cmd-h.webp · 조명 · 출입구 = iso/s-lit-entry-h.webp · 조명 · 이양 = firstin-s-lit-hand-w.webp · 조명 · 구조 = iso/s-lit-resc-h.webp · 조명 · 옥상 = firstin-s-lit-roof.webp · 건물 윗부분 = firstin-g-entry-top-n.png\n[쓰는 법] 「조명」 다섯은 저녁 장면 위 같은 자리에 겹치면 그곳만 밝아진다. 건물 윗부분은 드론을 가리는 덮개다.\n[지난 판] 급수 확대 firstin-s-lens-tank.webp(차 몸체가 잘려 물탱크차로 읽히지 않았다) · 사다리 확대 firstin-s-lens-ladder2.jpg · 조명 · 이양 iso/s-lit-hand-h.webp(지휘팀장 빨간 헬멧).\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-s-lit-hand-w.webp · iso/t-s-lit-cmd-h.webp · iso/t-s-lit-resc-h.webp.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-s-lens-pump-h.webp · t-s-lit-cmd-h-u.webp · t-s-lit-entry-h.webp · t-s-lit-resc-h-u.webp",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 전기차 확대 = firstin-s-lens-ev.jpg · 사다리 확대 = firstin-s-lens-ladder3.jpg · 방수구 확대 = iso/s-lens-pump-h.webp · 급수 확대 = firstin-s-lens-tank2.webp · 조명 · 지휘관 = iso/s-lit-cmd-h.webp · 조명 · 출입구 = iso/s-lit-entry-h.webp · 조명 · 이양 = firstin-s-lit-hand-w.webp · 조명 · 구조 = iso/s-lit-resc-h.webp · 조명 · 옥상 = firstin-s-lit-roof.webp · 건물 윗부분 = firstin-g-entry-top-n.png\n[쓰는 법] 「조명」 다섯은 저녁 장면 위 같은 자리에 겹치면 그곳만 밝아진다. 건물 윗부분은 드론을 가리는 덮개다.\n[지난 판] 급수 확대 firstin-s-lens-tank.webp(차 몸체가 잘려 물탱크차로 읽히지 않았다) · 사다리 확대 firstin-s-lens-ladder2.jpg · 조명 · 이양 iso/s-lit-hand-h.webp(지휘팀장 빨간 헬멧).\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-s-lit-hand-w.webp · iso/t-s-lit-cmd-h.webp · iso/t-s-lit-resc-h.webp.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-s-lens-pump-h.webp · t-s-lit-cmd-h-u.webp · t-s-lit-entry-h.webp · t-s-lit-resc-h-u.webp\n[지난 판] 2026-12-31 에 맨손이던 지휘관 손을 검은 장갑으로 바꿨다. 전에 쓰던 그림: t-firstin-s-lit-hand-w-u.webp",
    "tr": "morph"
   },
   {
@@ -52192,5 +52192,5 @@
    "tr": "morph"
   }
  ],
- "modified": "2026-12-31T07:25:23.000Z"
+ "modified": "2026-12-31T08:00:07.000Z"
 }

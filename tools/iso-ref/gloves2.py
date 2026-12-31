@@ -34,3 +34,11 @@ if __name__ == '__main__':
         if v < .8: continue
         for q in P[s]: f = glove(f, mask(f.shape, q, A), .55)
         save(f, n)
+    # 74쪽 「조명 · 이양」 두 지휘관(2026-12-31 사용자 요청): 원본에서 손만 칠하고, 보기용 판에는 손 둘레만 옮긴다
+    LIT = [[(576.5, 153), (579, 151), (583, 148.3), (587, 145.4), (590, 144.8), (591.3, 147.3), (588.3, 150.6), (585.3, 153), (587.8, 154.4), (588, 158), (586.4, 160.8), (583, 161.4), (580, 162.8), (577, 160.5), (576, 157)],
+           [(601.6, 252.3), (607, 254), (612.8, 251.6), (613.4, 257), (611, 261), (607, 263.8), (603, 262.2), (600.8, 257)]]
+    z = 4; b = Image.open(M + '../firstin-s-lit-hand-w-u.webp').convert('RGBA'); b = b.crop(b.getchannel('A').point(lambda v: 255 if v > 12 else 0).getbbox()); o = Image.open(M + 't-firstin-s-lit-hand-w-u.webp').convert('RGBA'); f = np.asarray(o).astype(np.float32).copy()
+    for q in LIT:
+        q = np.float32(q); x0, y0 = (q.min(0) - 9).astype(int); x1, y1 = (q.max(0) + 9).astype(int); c = np.asarray(b.convert('RGB').crop((x0, y0, x1, y1)).resize(((x1 - x0) * z, (y1 - y0) * z), Image.BICUBIC)).astype(np.float32); g_ = glove(c, mask(c.shape, (q - (x0, y0)) * z))
+        d = np.zeros((b.height, b.width, 3), np.float32); d[y0:y1, x0:x1] = cv2.resize(g_ - c, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA); f[..., :3] += cv2.resize(d, o.size, interpolation=cv2.INTER_AREA)
+    Image.fromarray(f.clip(0, 255).round().astype(np.uint8)).save(M + 't-firstin-s-lit-hand-w-u-gl.webp', quality=94, method=6, exact=True)
