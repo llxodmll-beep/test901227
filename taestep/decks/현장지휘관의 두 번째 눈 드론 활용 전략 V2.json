@@ -7,7 +7,7 @@
  "transition": "fade",
  "from": "dpv",
  "created": "2026-12-25T02:39:52.000Z",
- "modified": "2026-12-31T21:36:04.000Z",
+ "modified": "2026-12-31T22:30:13.000Z",
  "slides": [
   {
    "id": "zib2omm0k",
@@ -42502,7 +42502,7 @@
    "id": "aqx7jtips",
    "layout": "free",
    "bare": true,
-   "notes": "[사고 4 · 2025.8.15 인천 서구] 우리 본부 실제 사례. 배터리 교체 하강 = 가장 위험한 순간. 야간 조명·경광등이 0.3mm 조가선을 가림.\n[디자인] 사고 조사 보고서형 — CASE 번호 · 심각도 표지 · 핵심 피해 크게 · 경위(상황 → 원인 → 결과) · 현장 체크리스트 교훈. 클릭: 경위 → 교훈 3개.\n[공통 교훈 · 클릭 5] 사고는 '확인하지 않은 것'(트림 설정 · 기체 점검 · 조가선)과 '통제하지 않은 곳'(근접 인원 · 군중 상공 · 이착륙 구역)에서 난다 — 비행 전 점검 · 접근 통제 · 장애물 확인.\n[V2 — 지휘관 지시형] 큰 글자 '0.3mm'(원인) → '기체 파손'(피해). 장소는 동 이름까지만, 기종은 이름만(업체 이름 · 구입일은 공개 파일에서 뺌). '교훈 · 지휘관 지시': 야간 하강 전 전선 · 조가선을 먼저 확인시킨다 / 배터리 교체 하강이 가장 위험하다 — 교대 계획에 넣는다(36p) / 이착륙장 조명 · 경광등이 조종자 눈을 가리지 않게 한다. 공통 교훈(클릭 5)은 그대로.\n[내부 판단] 셋째 지시는 원인 칸의 '차량 조명 · 경광등 → 조가선을 발견하지 못함'을 지시로 옮긴 것.\n[확인 필요] '0.3mm 조가선' 수치 — 조가선으로는 매우 가늘다. 사고 보고서 원문과 대조 필요.\n[V2 — 작은 글씨] 20 미만 글씨를 20으로 키움(문장 그대로, 자리만 조정).",
+   "notes": "[사고 4 · 2025.8.15 인천 서구] 우리 본부 실제 사례. 배터리 교체 하강 = 가장 위험한 순간. 야간 조명·경광등이 0.3mm 조가선을 가림.\n[디자인] 사고 조사 보고서형 — CASE 번호 · 심각도 표지 · 핵심 피해 크게 · 경위(상황 → 원인 → 결과) · 현장 체크리스트 교훈. 클릭: 경위 → 교훈 3개.\n[공통 교훈 · 클릭 5] 사고는 '확인하지 않은 것'(트림 설정 · 기체 점검 · 조가선)과 '통제하지 않은 곳'(근접 인원 · 군중 상공 · 이착륙 구역)에서 난다 — 비행 전 점검 · 접근 통제 · 장애물 확인.\n[V2 — 지휘관 지시형] 큰 글자 '0.3mm'(원인) → '기체 파손'(피해). 장소는 동 이름까지만, 기종은 이름만(업체 이름 · 구입일은 공개 파일에서 뺌). '교훈 · 지휘관 지시': 야간 하강 전 전선 · 조가선을 먼저 확인시킨다 / 배터리 교체 하강이 가장 위험하다 — 교대 계획에 넣는다(36p) / 이착륙장 조명 · 경광등이 조종자 눈을 가리지 않게 한다. 공통 교훈(클릭 5)은 그대로.\n[내부 판단] 셋째 지시는 원인 칸의 '차량 조명 · 경광등 → 조가선을 발견하지 못함'을 지시로 옮긴 것.\n[확인 필요] '0.3mm 조가선' 수치 — 조가선으로는 매우 가늘다. 사고 보고서 원문과 대조 필요.\n[V2 — 작은 글씨] 20 미만 글씨를 20으로 키움(문장 그대로, 자리만 조정).\n[2026. 12. 31. 수정] 화면의 '0.3mm' 를 '가는 조가선'으로 바꿈(숫자는 아래 확인 필요). 조가선 설명 '통신선 보호용 철선' → '통신선을 매다는 철선'(조가선은 가공 통신 케이블을 매달아 지지하는 강선). 기본 · 화이트 · 결재 남색 판을 V2 와 같게: 장소의 업체 이름 · 기종의 구입일을 화면에서 뺌, 제목 · 피해 · 교훈(지휘관 지시) 문구. 화이트 · 결재 남색 17 ~ 22 → 24.\n[확인 필요] '0.3mm' — 조가선은 보통 수 mm 굵기의 강선이라 0.3mm 는 너무 가늘다(단위 · 오타 의심). 사고 보고서 원문과 대조해 확인되면 화면에 숫자를 다시 넣는다.\n[말할 내용] \"우리 본부에서 실제로 있었던 일입니다. 밤에 배터리를 바꾸려고 내려오다 통신선 철선에 걸렸습니다. 차량 경광등 불빛 때문에 가는 선이 안 보였습니다. 그래서 야간에 하강하기 전에는 '전선 확인했나'를 먼저 묻습니다.\"",
    "els": [
     {
      "id": "mup5d5vbp",
@@ -42622,7 +42622,7 @@
      "kind": "text",
      "bw": 750,
      "bh": 32,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:750px;height:32px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:21px;box-sizing:border-box\">0.3mm 조가선(통신선 보호용 철선) — 야간에 보이지 않았다</div></div>"
+     "html": "<div style=\"position:absolute;left:0;top:0;width:750px;height:32px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:21px;box-sizing:border-box\">가는 조가선(통신선을 매다는 철선) — 야간에 보이지 않았다</div></div>"
     },
     {
      "id": "c4ir",
@@ -42823,7 +42823,7 @@
      "kind": "text",
      "bw": 644,
      "bh": 84,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:644px;height:84px;color:rgb(195, 205, 218);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.42;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:21px;box-sizing:border-box\">어두운 환경 + 차량 조명 · 경광등 → <b style=\"color:#C6D0DB;font-weight:800;box-sizing:border-box\">0.3mm 조가선</b>을 발견하지 못함</div></div>",
+     "html": "<div style=\"position:absolute;left:0;top:0;width:644px;height:84px;color:rgb(195, 205, 218);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.42;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:21px;box-sizing:border-box\">어두운 환경 + 차량 조명 · 경광등 → <b style=\"color:#C6D0DB;font-weight:800;box-sizing:border-box\">가는 조가선</b>을 발견하지 못함</div></div>",
      "dur": 0.6,
      "ao": [
       246,
