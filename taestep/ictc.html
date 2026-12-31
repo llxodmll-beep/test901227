@@ -81,7 +81,7 @@ tr.sum td{font-weight:700;border-top:1px solid var(--line2);border-bottom:0}
 .todo{display:grid;gap:8px}
 .todo button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--s2);cursor:pointer}
 .todo button:hover{border-color:var(--line2)}.todo button b{font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}.todo button span small{display:block;color:var(--mut);font-size:14px}
-.dupq{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;margin:10px 0;border:1px solid var(--line2);border-radius:8px}.dupq p{margin:0;font-size:16px;flex:1 1 300px}.dupq small{display:block;margin-top:3px;font-size:14px;color:var(--mut)}.dupq>div{display:flex;gap:8px}.dupq .btn{min-height:44px}
+.dupq{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;margin:10px 0;border:1px solid var(--line2);border-radius:8px}.dupq p{margin:0;font-size:16px;flex:1 1 300px}.dupq small{display:block;margin-top:3px;font-size:14px;color:var(--mut)}.dupq>div{display:flex;flex-wrap:wrap;gap:8px}.dupq .dk{flex:1 1 100%;align-items:center;padding-top:12px;border-top:1px solid var(--line2)}.dupq .dk span{flex:1 1 100%;font-size:14px;color:var(--mut)}.dupq .btn{min-height:44px}
 .note{font-size:14px;color:var(--mut);margin-top:10px}.note.w{color:#F0C08A}
 .note ul{margin:4px 0 0;padding-left:18px}
 .empty{padding:36px 16px;text-align:center}.empty h3{font-size:17px;margin-bottom:6px}.empty p{color:var(--mut);max-width:560px;margin:0 auto 14px}
@@ -224,9 +224,10 @@ function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeou
 function calc(){
   const sets=S.sets.filter(s=>/^(edu|apply|result)$/.test(s.kind)).slice().sort((a,b)=>ord(a)-ord(b));
   const P=new Map(), byName=new Map(), amb=new Set();
-  const mk=(k,r)=>{const p={k,name:r.name,birth:r.birth||'',org:'',dept:'',rank:'',t:-1,edu:[],apply:[],pass:[]};P.set(k,p);(byName.get(r.name)||byName.set(r.name,[]).get(r.name)).push(p);return p};
-  /* S.same = [{n 이름, b [생년월일…], v 1 같은 사람 · 0 다른 사람}] — 사용자가 화면에서 정한 것만. 명단 원본은 고치지 않는다 */
+  const mk=(k,r)=>{const p={k,name:r.name,birth:fix.get(k)||r.birth||'',org:'',dept:'',rank:'',t:-1,edu:[],apply:[],pass:[]};P.set(k,p);(byName.get(r.name)||byName.set(r.name,[]).get(r.name)).push(p);return p};
+  /* S.same = [{n 이름, b [생년월일…], v 1 같은 사람 · 0 다른 사람, k 맞는 생년월일(고른 때만)}] — 사용자가 화면에서 정한 것만. 명단 원본은 고치지 않는다 */
   const as=new Map();for(const x of S.same||[])if(x.v)for(const b of x.b)as.set(x.n+'|'+b,x.n+'|'+x.b[0]);
+  const fix=new Map();for(const x of S.same||[])if(x.v&&x.k)fix.set(x.n+'|'+x.b[0],x.k);
   const link=new Map();
   for(const s of sets)for(const r of s.rows)if(r.birth){const k0=r.name+'|'+r.birth,k=as.get(k0)||k0,p=P.get(k)||mk(k,r);link.set(r,p);(p.births||(p.births=new Set())).add(r.birth);(p.orgs||(p.orgs=new Set())).add(r.org)}
   for(const s of sets)for(const r of s.rows)if(!r.birth){let c=byName.get(r.name)||[];if(c.length>1){const o=c.filter(p=>p.orgs&&p.orgs.has(r.org));if(o.length===1)c=o}
@@ -391,8 +392,10 @@ function vPeople(){const q=pf.q.trim().toLowerCase();const orgs=[...new Set(D.pe
   const eduT=p=>p.edu.slice().sort((a,b)=>lvi(a.level)-lvi(b.level)||a.no-b.no).map(e=>`<span class="tag">${esc(e.level)} ${e.no}기</span>`).concat(p.f.noEdu.map(l=>`<span class="tag no">${esc(l)} 수료 기록 없음</span>`)).join(' ');
   const exT=p=>{const ks=new Map();for(const a of p.apply)ks.set(a.level+'|'+a.no,{level:a.level,no:a.no,ok:false});for(const a of p.pass)ks.set(a.level+'|'+a.no,{level:a.level,no:a.no,ok:true});return [...ks.values()].sort((a,b)=>lvi(a.level)-lvi(b.level)||a.no-b.no).map(e=>`<span class="tag ${e.ok?'ok':'no'}">${esc(e.level)} ${e.no}회 ${e.ok?'합격':D.rounds.some(r=>r.level===e.level&&r.no===e.no&&!r.result)?'결과 전':'합격 기록 없음'}</span>`).concat([['noApply','접수 기록 없음'],['unk','접수 확인 안 됨'],['wait','평가 전']].flatMap(([k,t])=>p.f[k].map(l=>`<span class="tag no">${esc(l)} ${t}</span>`))).join(' ')};
   /* 고른 뒤에도 같은 자리에서 바꾼다. 단추 하나로 저장까지(2026-12-30 — 잘못 누른 뒤 되돌리기가 어려웠다) */
-  const sb=(x,v,c,t)=>`<button class="btn${c}" data-same="${v}" data-n="${esc(x.n)}" data-b="${esc(x.b.join(','))}">${t}</button>`,row=(x,m,h)=>`<div class="dupq"><p><b>${esc(x.n)}</b> · 생년월일 ${x.b.map(esc).join(' / ')}<small>${m}</small></p><div>${h}</div></div>`;
-  const dupBox=pf.f==='dup'?D.dups.map(x=>row(x,'같은 사람이면 기록을 하나로 묶어 다시 셉니다. 명단 원본은 그대로 둡니다.',sb(x,1,' primary','같은 사람으로 저장')+sb(x,0,'','다른 사람으로 저장'))).join('')+(S.same||[]).map(x=>row(x,`지금 <b>${x.v?'같은 사람':'다른 사람'}</b>으로 정해져 있습니다${dirty?' (아직 저장 전)':''}.`,(dirty?sb(x,x.v,x.v?' primary':'',`${x.v?'같은':'다른'} 사람으로 저장`):'')+sb(x,x.v?0:1,x.v?'':' primary',`${x.v?'다른':'같은'} 사람으로 바꿔 저장`))).join(''):'';
+  const sb=(x,v,c,t,k)=>`<button class="btn${c}" data-same="${v}" data-n="${esc(x.n)}" data-b="${esc(x.b.join(','))}"${k?` data-k="${esc(k)}" aria-pressed="${x.k===k}"`:''}>${t}</button>`,
+    days=x=>`<div class="dk"><span>${x.k?'맞는 생년월일':'같은 사람이면 맞는 생년월일을 누르세요 — 저장까지 됩니다'}</span>${x.b.map(k=>sb(x,1,x.k===k?' primary':'',esc(k),k)).join('')}</div>`,
+    row=(x,m,h)=>`<div class="dupq"><p><b>${esc(x.n)}</b> · 생년월일 ${x.k?`<b>${esc(x.k)}</b>`:x.b.map(esc).join(' / ')}<small>${m}</small></p><div>${h}</div>${x.v===0?'':days(x)}</div>`;
+  const dupBox=pf.f==='dup'?D.dups.map(x=>row(x,'같은 사람이면 기록을 하나로 묶어 다시 셉니다. 명단 원본은 그대로 둡니다.',sb(x,1,'','날짜는 나중에 · 같은 사람으로만 저장')+sb(x,0,'','다른 사람으로 저장'))).join('')+(S.same||[]).map(x=>row(x,`지금 <b>${x.v?'같은 사람':'다른 사람'}</b>으로 정해져 있습니다${dirty?' (아직 저장 전)':''}.${x.v&&x.k&&x.b.length>1?` 명단에는 ${x.b.filter(v=>v!==x.k).map(esc).join(' · ')} 로도 적혀 있습니다(원본은 그대로 둠).`:''}`,(dirty?sb(x,x.v,x.v?' primary':'',`${x.v?'같은':'다른'} 사람으로 저장`,x.v?x.k:''):'')+sb(x,x.v?0:1,x.v?'':' primary',`${x.v?'다른':'같은'} 사람으로 바꿔 저장`))).join(''):'';
   const mg=(S.same||[]).length&&pf.f!=='dup'?`직접 정한 이름 ${S.same.length}건 <button class="btn sm" data-go="dup">보기 · 바꾸기</button>`:'';
   return `<div class="filters"><input type="search" id="pq" placeholder="이름 · 소속 · 인증번호로 찾기" value="${esc(pf.q)}" aria-label="찾기"><select id="plv" aria-label="과정"><option value="">과정 전체</option>${lvs.map(l=>`<option${pf.lv===l?' selected':''}>${esc(l)}</option>`).join('')}</select><select id="porg" aria-label="소속"><option value="">소속 전체</option>${orgs.map(o=>`<option${pf.org===o?' selected':''}>${esc(o)}</option>`).join('')}</select></div>
   <div class="chips" style="margin-bottom:12px">${FL.filter(([k,,o])=>!o||pf.f===k||D.people.some(p=>p.f[k].length)||k==='dup'&&(S.same||[]).length).map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${pf.f===k}">${l}<span class="n">${cn(k)}</span></button>`).join('')}</div>
@@ -496,7 +499,7 @@ function saveBox(why,tok){let d=$('#svBox');if(!d){d=document.createElement('dia
   if(!d.open)d.showModal()}
 
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-tab],[data-act],[data-go],[data-f],[data-del],[data-same]');if(!t)return;
-  if(t.dataset.same){const n=t.dataset.n,b=t.dataset.b.split(',');S.same=(S.same||[]).filter(x=>x.n!==n||!x.b.some(v=>b.includes(v)));S.same.push({n,b,v:+t.dataset.same});dirty=true;setSave('저장하지 않은 변경이 있습니다',true);render();return saveNow()}
+  if(t.dataset.same){const n=t.dataset.n,b=t.dataset.b.split(',');S.same=(S.same||[]).filter(x=>x.n!==n||!x.b.some(v=>b.includes(v)));S.same.push({n,b,v:+t.dataset.same,...(t.dataset.k?{k:t.dataset.k}:{})});dirty=true;setSave('저장하지 않은 변경이 있습니다',true);render();return saveNow()}
   if(t.dataset.tab)return go(t.dataset.tab);
   if(t.dataset.go)return go('people',{f:t.dataset.go});
   if(t.dataset.f){pf.f=t.dataset.f;pf.lim=60;return render()}
