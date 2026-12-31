@@ -15,7 +15,7 @@ a = Image.open(S + 'usr/fr/1200.jpg').convert('RGB') if 0 else Image.open(S + 'm
 if os.path.exists(S + 'x3/r6/out.png'): a = Image.open(S + 'x3/r6/out.png').convert('RGB'); w = a.height * 1.12; x = max(0, (a.width - w) * .55); a.crop((int(x), 0, int(x + w), int(w * .828))).resize((896, 742), Image.LANCZOS).save(O + 'r5l-a.webp', quality=88)
 def shot(n, gain): q = np.load(P.D + n + '/orb_0000.npz'); j = json.load(open(P.D + n + '/orb_0000.json')); return np.clip(P.tone(np.nan_to_num(q['c'].astype(F)) * gain), 0, 255), np.array(j['loc']), np.array(j['rot']), j['lens']
 def pj(p, l, r, f, W, H): v = (np.array(p, float) - l) @ r; k = f / 36 * W; return round(float(W / 2 + v[0] / -v[2] * k), 1), round(float(H / 2 - v[1] / -v[2] * k), 1)
-a, l, r, f = shot('zw', 1.45); Image.fromarray(a.astype(np.uint8)).save(O + 'zone-a.webp', quality=88)
+a, l, r, f = shot('zw', 1.45); Image.fromarray(a.astype(np.uint8)).save(O + 'zone-b.webp', quality=88)
 print('zone', {n: pj(p, l, r, f, 1920, 1080) for n, p in dict(d0=(-29, 20.5, 0), d1=(29, -20.8, 0), s0=(-50, 31, 0), s1=(50, -35, 0), cp=(27, -27, 0), out=(-60, -27, 0), mid=(0, 0, 9)).items()})
 a, l, r, f = shot('zs', .62); h, w = a.shape[:2]; a *= F(np.linspace(.62, 1, h))[:, None, None] ** 1.2; I = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)); I.save(O + 'side-a.webp', quality=88)
 Q = {n: pj(p, l, r, f, w, h) for n, p in dict(g=(20, -12, 0), top=(20, -12, 10.4), ridge=(20, 0, 10.4), h1=(20, -22.4, 0), h15=(20, -27.6, 0), far=(20, 12, 0)).items()}; print('side', w, h, Q)

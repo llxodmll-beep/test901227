@@ -262,7 +262,7 @@
         if (at.length && lo && two && new Set(v).size === v.length && Math.max(...v) - lo === v.length - 1) { const L = at.length > 1 ? Math.max(...at.slice(1).map((n, i) => n - at[i])) : 2, ch = at.map((n, i) => a.slice(n, i < at.length - 1 ? at[i + 1] : Math.min(a.length, n + L)));
           if (ch.every(c => c[1] && !c[1].pre && /\p{L}/u.test(c[1].t) && c.slice(1).every(o => o.fs <= c[1].fs))) { const tail = a.slice(at[at.length - 1] + ch[ch.length - 1].length); a = [...a.slice(0, at[0]), ...ch.map((c, i) => [v[i], c]).sort((p, q2) => p[0] - q2[0]).flatMap(([, c]) => { c[1].pre = c[0]; if (c[1].fs < 33) c[1].fs = 33; return c.slice(1); }), ...tail]; } } }
       const G = {}; a.forEach(o => { const l = o.e.link; if (l && o.e.id && (!G[l] || o.fs > G[l].fs)) G[l] = o; }); Object.values(G).forEach(o => { o.go = 1; }); // 그림 속 이동 단추는 휴대폰에서 너무 작다 → 아래 글에서도 누르는 단추로(같은 곳으로 가는 것은 제목 하나만)
-      list.replaceChildren(...a.map(line)); if (!list.querySelector('.rd-l:not(.now)')) list.querySelectorAll('.now').forEach(x => x.classList.remove('now')); if (!same) list.scrollTop = 0;
+      list.replaceChildren(...a.map(line)); (S[cur].els || []).filter(e => e.type === 'widget' && seen(e)).forEach(e => { const w = TS.wgRead && TS.wgRead(e); if (w) list.append(w); }); if (!list.querySelector('.rd-l:not(.now)')) list.querySelectorAll('.now').forEach(x => x.classList.remove('now')); if (!same) list.scrollTop = 0;
       const n1 = list.querySelector('.now'); if (n1) requestAnimationFrame(() => list.scrollTo({ top: Math.max(0, n1.offsetTop - list.offsetTop - 14), behavior: motion ? 'smooth' : 'auto' }));
       scale();
     }

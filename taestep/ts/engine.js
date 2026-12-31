@@ -1062,6 +1062,23 @@ const TS = (() => {
     init(n, c) { const go = () => { if (n.isConnected) { n._f3 = window.TSFloor3d.make(n, c, [...n.querySelectorAll('.f3-p')]); n._f3.step(n._f3s || 0); } }; if (window.TSFloor3d) return go(); const s = document.createElement('script'); s.src = 'ts/floor3d.js?v=4'; s.onload = go; s.onerror = () => { s.remove(); setTimeout(() => WG.floor3d.init(n, c), 1200); }; document.head.appendChild(s); },
     sync(n, c, step) { n._f3s = Math.max(0, Math.round(step) || 0); if (n._f3) n._f3.step(n._f3s); }
   };
+  /* 눌러 보는 판단 표(pickgrid · 2026-12-31 사용자 요청 「네모칸을 누르면 하나하나 설명이 나오게」): 칸을 누르면 그 칸과 같은 줄 · 같은 열 이름이 밝아지고, 정해진 자리에 답 · 까닭 · 예가 나온다.
+     cols · rows(머리글, [이름, 작은 글]도 됨) · cells(줄 순서, [답, 까닭, 예, 색]) · hint(누르기 전 안내, 줄바꿈 \n) · exl(예 앞에 붙는 말). 칸을 눌러도 장은 넘어가지 않고, 같은 칸 · Esc 는 닫기 */
+  WG.pickgrid = {
+    html(e) { const C = e.cols || [], R = e.rows || [], hd = v => Array.isArray(v) ? `<b>${E(v[0])}</b><small>${E(v[1])}</small>` : `<b>${E(v)}</b>`;
+      return `<div class="pkg" style="--pkgc:${C.length}"><div class="pkg-t"><i></i>${C.map((c, j) => `<div class="pkg-h pkg-ch" data-c="${j}">${hd(c)}</div>`).join('')}${R.map((r, i) => `<div class="pkg-h pkg-rh" data-r="${i}">${hd(r)}</div>` + C.map((c, j) => { const k = i * C.length + j, x = (e.cells || [])[k] || [], nm = v => Array.isArray(v) ? v[0] : v; return `<button type="button" class="pkg-b" data-k="${k}" data-r="${i}" data-c="${j}" style="--pkgk:${E(x[3] || '#2F5F9E')};--pkgd:${k * .05}s" aria-pressed="false" aria-label="${E(nm(r))}, ${E(nm(c))}: ${E(x[0] || '')}. 까닭 보기">${E(x[0] || '')}</button>`; }).join('')).join('')}</div>${e.note ? `<div class="pkg-n">${E(e.note)}</div>` : ''}<div class="pkg-x" aria-live="polite"><div class="pkg-hint">${E(e.hint || '칸을 누르면 까닭이 나옵니다').replace(/\n/g, '<br>')}</div></div></div>`; },
+    pick(n, c, k) { const bs = [...n.querySelectorAll('.pkg-b')], b = bs[k], x = (c.cells || [])[k]; n._pk = b && x ? k : -1; n.classList.toggle('pkg-on', n._pk >= 0); bs.forEach((q, i) => { q.classList.toggle('sel', i === n._pk); q.setAttribute('aria-pressed', i === n._pk); q.classList.toggle('ln', !!b && i !== k && (q.dataset.r === b.dataset.r || q.dataset.c === b.dataset.c)); });
+      n.querySelectorAll('.pkg-h').forEach(h => h.classList.toggle('sel', n._pk >= 0 && (h.dataset.r === b.dataset.r || h.dataset.c === b.dataset.c)));
+      const o = n.querySelector('.pkg-x'); if (n._pk < 0) { o.innerHTML = n._pgh; return; } b.classList.add('seen'); o.innerHTML = `<div class="pkg-a" style="background:${E(x[3] || '#2F5F9E')}">${E(x[0])}</div><div class="pkg-w"><p>${E(x[1])}</p><span><em>${E(c.exl || '예')}</em>${E(x[2] || '')}</span></div>`; },
+    init(n, c) { const P = k => WG.pickgrid.pick(n, c, k); n._pgh = n.querySelector('.pkg-x').innerHTML; n._pk = -1;
+      n.addEventListener('click', ev => { const b = ev.target.closest('.pkg-b'); if (!b) { if (ev.target.closest('.pkg-x')) ev.stopPropagation(); return; } ev.stopPropagation(); P(+b.dataset.k === n._pk ? -1 : +b.dataset.k); if (ev.detail) b.blur(); });
+      n.addEventListener('keydown', ev => { if (ev.target.closest('.pkg-b') && (ev.key === 'Enter' || ev.key === ' ')) ev.stopPropagation(); });
+      addEventListener('keydown', ev => { if (ev.key !== 'Escape' || n._pk < 0 || n.inert || !n.isConnected || !(n.closest('.is-active') || n.closest('.play-read'))) return; ev.preventDefault(); ev.stopImmediatePropagation(); P(-1); }, true); },
+    sync(n, c, step) { const on = step >= (+c.step || 0) && !(+c.exit && step >= +c.exit); n.inert = !on && !!n.closest('.ts-live'); if (!on && n._pk >= 0) WG.pickgrid.pick(n, c, -1); },
+    read: 1
+  };
+  /* 휴대폰 세로 읽기 보기: 누르는 장치(read)를 손가락 크기로 따로 만들어 준다 */
+  function wgRead(e) { const k = WG[e && e.kind]; if (!k || !k.read) return null; const d = document.createElement('div'); d.className = 'pkg-rd'; d.innerHTML = wgHtml(e); const n = d.firstChild; n._init = 1; k.init(n, wgCfg(n)); return d; }
   function wgHtml(e) { const k = WG[e.kind]; const cfg = Object.assign({}, e); delete cfg.html; const h = k ? k.html(e) : '', a = altOf(e); return `<div class="ts-wg wg-${E(e.kind || '')}" data-kind="${E(e.kind || '')}" data-cfg="${E(JSON.stringify(cfg))}"${a ? ` role="${/<(button|input|select|a)\b/.test(h) ? 'group' : 'img'}" aria-label="${E(a)}"` : ''}>${h}</div>`; }   // 설명 글: 누르는 단추가 든 장치는 단추까지 읽히게 group
   function wgWarm(el) { if (!el || el._warm) return; el._warm = 1; el.querySelectorAll('.ts-wg').forEach(n => { const k = WG[n.dataset.kind]; if (k && k.init && !n._init) { n._init = 1; k.init(n, wgCfg(n)); } }); }
   function wgSync(el, step, total) { el.querySelectorAll('.ts-wg').forEach(n => { const k = WG[n.dataset.kind]; if (!k) return; const c = wgCfg(n); if (!n._init && k.init && el.closest && el.closest('.ts-live')) { n._init = 1; k.init(n, c); } if (k.sync) k.sync(n, c, step, true, total); }); }
@@ -1472,5 +1489,5 @@ const TS = (() => {
     visit(el.querySelector('.ts-body')); host.remove();
     return out;
   }
-  return { cleanRaw, embedKind, embedPlayer, E, F, pad, MARK, LAYOUTS, FIELD_LABEL, ITEM_LABEL, MOTIONS, TONES, THEMES, themeOf, isLight, ANIMS, EMPHS, EXITS, EASES, CHSPD, chGap, chTime, scTime, morphClear, TRANSITIONS, SFX, sfx, trOf, trEaseOf, live, morph, PALETTE, palette, TOKENS, col, SHAPES, MASKS, CHARTS, FONTS, slideEl, fit, thumb, pick4, settled, countUp, countPrime, uid, blank, isVideo, wgWarm, newEl, elInner, elStyle, elHtml, clean, explode, bgOf, cssUrl };
+  return { cleanRaw, embedKind, embedPlayer, E, F, pad, MARK, LAYOUTS, FIELD_LABEL, ITEM_LABEL, MOTIONS, TONES, THEMES, themeOf, isLight, ANIMS, EMPHS, EXITS, EASES, CHSPD, chGap, chTime, scTime, morphClear, TRANSITIONS, SFX, sfx, trOf, trEaseOf, live, morph, PALETTE, palette, TOKENS, col, SHAPES, MASKS, CHARTS, FONTS, slideEl, fit, thumb, pick4, settled, countUp, countPrime, uid, blank, isVideo, wgRead, wgWarm, newEl, elInner, elStyle, elHtml, clean, explode, bgOf, cssUrl };
 })();
