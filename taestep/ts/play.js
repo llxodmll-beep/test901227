@@ -104,7 +104,7 @@
 
   /* ---------- 발표 ---------- */
   const noteShow = t => { const b = $('notesText'); b.textContent = ''; b.parentNode.scrollTop = 0; noteCut(t || '(노트 없음)').forEach(g => { const x = g.L.join('\n'); if (!g.src) { const d = document.createElement('div'); d.textContent = x; b.append(d); } else { const f = noteFold(g.L, () => push()), d = document.createElement('div'); d.textContent = x; f.append(d); b.append(f); } }); };
-  const stage = $('stage'), wrap = $('wrap'); if (deck.fxLite) stage.classList.add('fx-lite'); // 가벼운 효과(교안 설정 fxLite): 불빛 · 경광등을 화면과 섞지 않고 위에 얹어 그린다
+  const stage = $('stage'), wrap = $('wrap'); if (deck.fxLite) stage.classList.add('fx-lite'); if (deck.lite) stage.classList.add('lite'); /* 가볍게 보기(교안 설정 lite · 2026-12-31): 카드 뒤 흐림을 빼고, 큰 빛 번짐 · 글자 숨쉬기를 멈춘 채 둔다 — 느린 컴퓨터에서 끊기던 것 */ // 가벼운 효과(교안 설정 fxLite): 불빛 · 경광등을 화면과 섞지 않고 위에 얹어 그린다
   stage.addEventListener('error', ({target: media}) => {
     if (media.matches('video.ts-vid:not([loop])[poster]')) {
       const img = new Image();
@@ -262,7 +262,7 @@
         if (at.length && lo && two && new Set(v).size === v.length && Math.max(...v) - lo === v.length - 1) { const L = at.length > 1 ? Math.max(...at.slice(1).map((n, i) => n - at[i])) : 2, ch = at.map((n, i) => a.slice(n, i < at.length - 1 ? at[i + 1] : Math.min(a.length, n + L)));
           if (ch.every(c => c[1] && !c[1].pre && /\p{L}/u.test(c[1].t) && c.slice(1).every(o => o.fs <= c[1].fs))) { const tail = a.slice(at[at.length - 1] + ch[ch.length - 1].length); a = [...a.slice(0, at[0]), ...ch.map((c, i) => [v[i], c]).sort((p, q2) => p[0] - q2[0]).flatMap(([, c]) => { c[1].pre = c[0]; if (c[1].fs < 33) c[1].fs = 33; return c.slice(1); }), ...tail]; } } }
       const G = {}; a.forEach(o => { const l = o.e.link; if (l && o.e.id && (!G[l] || o.fs > G[l].fs)) G[l] = o; }); Object.values(G).forEach(o => { o.go = 1; }); // 그림 속 이동 단추는 휴대폰에서 너무 작다 → 아래 글에서도 누르는 단추로(같은 곳으로 가는 것은 제목 하나만)
-      list.replaceChildren(...a.map(line)); if (!list.querySelector('.rd-l:not(.now)')) list.querySelectorAll('.now').forEach(x => x.classList.remove('now')); if (!same) list.scrollTop = 0;
+      list.replaceChildren(...a.map(line)); (S[cur].els || []).filter(e => e.type === 'widget' && seen(e)).forEach(e => { const w = TS.wgRead && TS.wgRead(e); if (w) list.append(w); }); if (!list.querySelector('.rd-l:not(.now)')) list.querySelectorAll('.now').forEach(x => x.classList.remove('now')); if (!same) list.scrollTop = 0;
       const n1 = list.querySelector('.now'); if (n1) requestAnimationFrame(() => list.scrollTo({ top: Math.max(0, n1.offsetTop - list.offsetTop - 14), behavior: motion ? 'smooth' : 'auto' }));
       scale();
     }

@@ -165,6 +165,15 @@ html body nav.tabs button[aria-selected="true"]{font-weight:700;color:#121314}
 html body nav.tabs button[aria-selected="true"]::after{content:'';position:absolute;left:12px;right:12px;bottom:0;height:4px;border-radius:3px 3px 0 0;background:#F0863A}
 html body nav.tabs button .cnt{font-size:14px}
 @media (max-width:1100px){html body nav.tabs{gap:2px}html body nav.tabs button{padding:0 10px}}
+
+/* 과정별 · 기수별 수료 인원 (eduRuns · 2026-12-31) */
+.er-share{display:flex;height:14px;border-radius:4px;overflow:hidden;gap:2px;margin:6px 0 10px}.er-share i{display:block;min-width:4px}
+.er-key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;color:var(--mut);margin-bottom:18px}.er-key span{display:inline-flex;align-items:center;gap:7px}.er-key i,.er-h h4 i{display:inline-block;width:12px;height:12px;border-radius:3px}.er-key b{color:#fff;font-variant-numeric:tabular-nums}.er-key small{font-size:14px}
+.er-row{display:flex;flex-wrap:wrap;gap:30px 44px}.er-p{min-width:0}.er-tn{display:none}
+.er-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}.er-h h4{margin:0;font-size:17px;display:flex;align-items:center;gap:8px}.er-n{font-size:15px;color:var(--mut)}.er-n b{font-size:26px;color:#fff;margin-right:2px}
+.er-s{margin:4px 0 12px;font-size:14px;color:var(--mut);line-height:1.5}
+.er-c{position:relative}.er-c .cvc.er{min-height:220px;grid-template-columns:repeat(var(--n),minmax(0,64px));justify-content:start}.er-c .cvb em{white-space:normal}.er-c .cvb em small{display:block;font-size:14px;color:var(--dim,#8E8E8C)}
+@media (max-width:760px){.er-row{gap:30px}.er-p{flex-basis:100%!important}.er-c .cvb em{white-space:nowrap}.er-p.many .g{display:none}.er-p.many .er-tn{display:inline}.er-c .cvc.er{grid-template-columns:repeat(var(--n),minmax(0,1fr))}.er-c .cvb em small{display:none}}
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script><script src="ts/ask.js"></script>
@@ -195,7 +204,7 @@ html body nav.tabs button .cnt{font-size:14px}
 const $=s=>document.querySelector(s), esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DATA='ictc/data.json', LSS='ictc:saved', LEVELS=['초급','중급','고급','선착대장','지휘대장'];
 /* 과정은 차례가 있으므로 옅은 주황 → 짙은 주황(높은 과정일수록 짙다) */
-const LVC={초급:'#F7C9A0',중급:'#EE8F49',고급:'#B95A17',선착대장:'#F7C9A0',지휘대장:'#EE8F49'}, lvc=l=>LVC[l]||'#8A8A88';
+const LVC={초급:'#F8DCBC',중급:'#EE8F49',고급:'#A3420E',선착대장:'#F8DCBC',지휘대장:'#EE8F49'}, lvc=l=>LVC[l]||'#8A8A88';
 const lsget=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}, lsset=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
 let S={sets:[],plan:null,rule:null,sys:null,imgs:[],same:[]}, D=null, dirty=false, baseRev='', lockedOut=false, tab='home', toastT=0;
 let pf={q:'',f:'all',lv:'',org:'',lim:60};
@@ -356,6 +365,16 @@ function roundTable(){if(!D.rounds.length)return '<p class="mut">넣은 평가 �
 function orgBars(){const o=D.orgs.filter(x=>x.edu||x.pass);if(!o.length)return '<p class="mut">자료가 없습니다.</p>';const max=Math.max(1,...o.map(x=>Math.max(x.edu,x.pass)));const lv=D.levels.filter(l=>l.passP).map(l=>l.level);
   return CV.lg([...lv.map(l=>[lvc(l),l+' 자격']),['ug','교육 수료(아래 가는 줄)']])+CV.list(o.map(x=>({k:x.org,v:`자격 <b>${x.pass}</b><small>/ 수료 ${x.edu}명</small>`,tip:`${x.org} · 교육 수료 ${x.edu}명 · ${lv.map(l=>`${l} 자격 ${x.pl[l]||0}명`).join(' · ')||'자격 0명'}`,s:lv.map(l=>[x.pl[l]||0,lvc(l)]),t:[[x.edu,'ug']]})),max)}
 
+/* 과정별 · 기수별 수료 인원(2026-12-31 사용자 요청 「초 · 중 · 고 교육 운영 현황을 그래프로 한눈에」) — 기둥 하나 = 기수 하나, 모든 과정이 같은 눈금 */
+function eduRuns(es,lv){if(!lv.length)return '';const m=Math.max(1,...es.map(s=>s.rows.length)),tot=Math.max(1,lv.reduce((a,l)=>a+l.eduN,0));
+  const ym=s=>s.year?`${String(s.year).slice(2)}.${s.month||''}`:'';
+  const share=`<div class="er-share" role="img" aria-label="${esc(lv.map(l=>`${l.level} ${l.eduN}명`).join(', '))}">${lv.map(l=>`<i style="flex:${l.eduN};background:${lvc(l.level)}" data-tip="${esc(`${l.level} · ${l.eduSets}개 기수 · 수료 ${fmt(l.eduN)}명 (${pct(l.eduN,tot)})`)}"></i>`).join('')}</div><div class="er-key">${lv.map(l=>`<span><i style="background:${lvc(l.level)}"></i>${esc(l.level)} <b>${fmt(l.eduN)}</b>명 <small>${pct(l.eduN,tot)}</small></span>`).join('')}</div>`;
+  const panel=l=>{const ss=es.filter(s=>s.level===l.level),n=ss.length,av=n?Math.round(l.eduN/n):0,last=ss[ss.length-1],big=ss.reduce((a,s)=>s.rows.length>a.rows.length?s:a,ss[0]);
+    const cols=ss.map(s=>({k:`${s.no}<span class="g">기</span>${ym(s)?`<small>${ym(s)}</small>`:''}`,n:s.rows.length,h:s.rows.length,tip:`${l.level} 제${s.no}기 · ${periodShort(s.period)||`${s.year}. ${s.month}.`} · 수료 ${s.rows.length}명`,s:[[s.rows.length,lvc(l.level)]]}));
+    return `<div class="er-p${n>8?' many':''}" style="flex:${Math.max(n,3)} 1 ${Math.max(n,3)*64}px"><div class="er-h"><h4><i style="background:${lvc(l.level)}"></i>${esc(l.level)}</h4><div class="er-n"><b class="num">${fmt(l.eduN)}</b>명 수료</div></div>
+      <p class="er-s">${n}개 기수 · 기수 평균 ${av}명${big?` · 가장 많은 기수 제${big.no}기 ${big.rows.length}명`:''}${last&&n>1?` · 최근 제${last.no}기 ${last.rows.length}명`:''}<span class="er-tn"> · 기둥 아래 숫자 = 기수</span></p>
+      <div class="er-c" style="--m:${m}">${CV.cols(cols,m,'er')}</div></div>`};
+  return `<section class="card c12"><h2>과정별 · 기수별 수료 인원 <small>기둥 하나 = 기수 하나 · 모든 과정이 같은 눈금 · 기둥 위 숫자 = 수료 인원</small></h2>${share}<div class="er-row">${lv.map(panel).join('')}</div></section>`}
 function vEdu(){const es=D.eduSets;if(!es.length)return '<section class="card empty"><h3>넣은 교육 수료자 명단이 없습니다</h3><button class="btn primary" data-act="pick">파일 고르기</button></section>';
   const row=s=>{const ps=D.people.filter(p=>p.edu.some(e=>e.level===s.level&&e.no===s.no));const ap=ps.filter(p=>p.apply.some(e=>e.level===s.level)||p.pass.some(e=>e.level===s.level)).length,ok=ps.filter(p=>p.pass.some(e=>e.level===s.level)).length;const ex=D.rounds.some(r=>r.level===s.level);
     return `<tr><td>${esc(s.level)}</td><td>제${s.no}기</td><td class="num">${esc(periodShort(s.period)||`${s.year}. ${s.month}.`)}</td><td class="r" data-l="수료"><b>${s.rows.length}</b></td><td class="r" data-l="접수">${ex?ap:'–'}</td><td class="r" data-l="합격">${ex?ok:'–'}</td><td class="r rate">${ex?pct(ok,s.rows.length):'–'}</td><td class="bar" style="min-width:120px">${ex?`${CV.mini(ok,ap-ok,Math.max(0,s.rows.length-ap))}`:''}</td></tr>`};
@@ -367,7 +386,7 @@ function vEdu(){const es=D.eduSets;if(!es.length)return '<section class="card em
   for(const p of D.people){if(!p.edu.length)continue;const r=p.rank||'미입력',o=p.org||'(소속 없음)';for(const l of lv){const k=p.edu.filter(e=>e.level===l.level).length;if(!k)continue;const i=lv.indexOf(l);(rk.get(r)||rk.set(r,lv.map(()=>0)).get(r))[i]+=k;(og.get(o)||og.set(o,lv.map(()=>0)).get(o))[i]+=k}}
   const sum=a=>a.reduce((x,y)=>x+y,0),om=[...og].sort((a,b)=>sum(b[1])-sum(a[1])||a[0].localeCompare(b[0],'ko')),rows=[...rk].sort((a,b)=>PV.rankAt(a[0])-PV.rankAt(b[0])||a[0].localeCompare(b[0],'ko'));
   PV.names={d:'합격',f:'합격 기록 없음',p:'접수 기록 없음',x:'평가 자료 없음'};
-  return `<div class="grid"><section class="card c12"><h2>현장지휘관 교육 현황 <small>사람 하나 = 수료 한 명 · 접수와 합격은 같은 과정 평가 기준</small></h2><div class="pvst">
+  return `<div class="grid">${eduRuns(es,lv)}<section class="card c12"><h2>현장지휘관 교육 현황 <small>사람 하나 = 수료 한 명 · 접수와 합격은 같은 과정 평가 기준</small></h2><div class="pvst">
   ${PV.hero({n:fmt(D.tot.eduN),u:'명 수료',say:`${D.tot.eduSets}개 기수에서 연인원 <b>${fmt(D.tot.eduN)}명</b>이 수료했습니다.${exN?` 평가가 있는 과정의 수료자 ${fmt(exN)}명 가운데 <b>${fmt(N.d)}명</b>이 합격했습니다.`:''}`,segs:[{k:'합격',n:N.d,c:'d'},{k:'접수했지만 합격 기록 없음',n:N.f,c:'f'},{k:'접수 기록 없음',n:N.p,c:'p'},{k:'평가 자료가 없는 과정',n:N.x,c:'x'}],stats:[{l:'실인원',v:fmt(D.tot.eduP),u:'명',s:'같은 사람은 한 번만'},{l:'수료자 합격 비율',v:exN?(N.d/exN*100).toFixed(1):'–',u:exN?'%':'',s:exN?`합격 ${N.d} ÷ 수료 ${exN}`:'평가 자료 없음'},{l:'과정',v:lv.length,u:'개',s:`${D.tot.eduSets}개 기수`},{l:'소속',v:om.filter(x=>x[0]!=='(소속 없음)').length,u:'곳',s:'최근 명단 기준'}]})}
   ${PV.field(lanes,'sm')}</div>${D.partial.length?`<p class="note w">${D.partial.map(r=>`${esc(r.level)} 제${r.no}회`).join(' · ')}는 접수 명단이 일부만 들어 있어 「접수 기록 없음」이 실제보다 많게 나올 수 있습니다(합격 인원은 합격자 명단 기준이라 맞습니다).</p>`:''}
   <details class="pvtb"><summary>표로 보기 — 기수별 수료 · 접수 · 합격</summary><div class="tw"><table class="rt"><thead><tr><th>과정</th><th>기수</th><th>교육기간</th><th class="r">수료</th><th class="r">평가 접수</th><th class="r">합격</th><th class="r">수료자 합격 비율</th><th></th></tr></thead><tbody>${es.map(row).join('')}</tbody></table></div></details></section>

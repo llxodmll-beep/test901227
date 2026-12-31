@@ -19,7 +19,7 @@
    "minutes": 0,
    "slides": 46,
    "theme": "midnight",
-   "modified": "2026-12-31T21:13:43.000Z",
+   "modified": "2026-12-31T21:38:47.000Z",
    "folder": "구급(다수,CPR 등)"
   },
   {
@@ -96,7 +96,7 @@
    "minutes": 0,
    "slides": 16,
    "theme": "paper",
-   "modified": "2026-12-28T12:43:00.000Z",
+   "modified": "2026-12-31T21:57:26.000Z",
    "folder": "레퍼런스"
   },
   {
@@ -306,7 +306,7 @@
    "minutes": 0,
    "slides": 79,
    "theme": "paper",
-   "modified": "2026-12-14T21:21:40.000Z",
+   "modified": "2026-12-31T22:21:48.000Z",
    "folder": "레퍼런스"
   },
   {
@@ -504,7 +504,7 @@
    "minutes": 0,
    "slides": 13,
    "theme": "paper",
-   "modified": "2026-12-24T09:41:24.000Z",
+   "modified": "2026-12-31T21:58:35.000Z",
    "folder": "레퍼런스"
   },
   {
@@ -515,7 +515,7 @@
    "minutes": 0,
    "slides": 11,
    "theme": "paper",
-   "modified": "2026-12-24T11:40:01.000Z",
+   "modified": "2026-12-31T22:02:59.000Z",
    "folder": "레퍼런스"
   },
   {
@@ -537,7 +537,7 @@
    "minutes": 0,
    "slides": 17,
    "theme": "paper",
-   "modified": "2026-12-24T21:44:46.000Z",
+   "modified": "2026-12-31T21:50:37.000Z",
    "folder": "레퍼런스"
   },
   {
@@ -548,7 +548,7 @@
    "minutes": 0,
    "slides": 21,
    "theme": "paper",
-   "modified": "2026-12-24T22:07:45.000Z",
+   "modified": "2026-12-31T21:49:07.000Z",
    "folder": "레퍼런스"
   },
   {
@@ -592,7 +592,7 @@
    "minutes": 0,
    "slides": 23,
    "theme": "paper",
-   "modified": "2026-12-25T02:40:27.000Z",
+   "modified": "2026-12-31T21:42:13.000Z",
    "folder": "레퍼런스"
   },
   {
@@ -603,7 +603,7 @@
    "minutes": 0,
    "slides": 110,
    "theme": "paper",
-   "modified": "2026-12-24T23:08:29.000Z",
+   "modified": "2026-12-31T22:08:10.000Z",
    "folder": "레퍼런스"
   },
   {
@@ -612,9 +612,9 @@
    "subtitle": "기본 용어집 · 레퍼런스 009 다음 단계 · 심화 용어 48개와 그대로 쓰는 요청 문장",
    "audience": "교안 · 발표 자료 제작(본인 · 팀 참고)",
    "minutes": 0,
-   "slides": 21,
+   "slides": 22,
    "theme": "paper",
-   "modified": "2026-12-24T22:28:12.000Z",
+   "modified": "2026-12-31T23:00:00.000Z",
    "folder": "레퍼런스"
   },
   {
@@ -645,9 +645,9 @@
    "subtitle": "구글 제미나이 노트북(구 NotebookLM)에 붙여 넣는 서식 33 · 기능별 8 · 그림 조합 192 · 검증 6",
    "audience": "교안 · 보고 자료 제작(본인 · 팀 참고)",
    "minutes": 0,
-   "slides": 20,
+   "slides": 22,
    "theme": "paper",
-   "modified": "2026-12-25T01:35:32.000Z",
+   "modified": "2026-12-31T22:40:00.000Z",
    "folder": "레퍼런스"
   },
   {
@@ -658,7 +658,7 @@
    "minutes": 0,
    "slides": 38,
    "theme": "paper",
-   "modified": "2026-12-24T22:46:46.000Z",
+   "modified": "2026-12-31T21:56:14.000Z",
    "folder": "레퍼런스"
   },
   {
@@ -713,7 +713,7 @@
    "minutes": 0,
    "slides": 18,
    "theme": "paper",
-   "modified": "2026-12-25T08:23:09.000Z",
+   "modified": "2026-12-31T22:09:09.000Z",
    "folder": "레퍼런스"
   },
   {
@@ -779,7 +779,7 @@
    "minutes": 0,
    "slides": 12,
    "theme": "paper",
-   "modified": "2026-12-25T11:32:15.000Z",
+   "modified": "2026-12-31T21:40:06.000Z",
    "folder": "레퍼런스"
   },
   {
@@ -856,7 +856,7 @@
    "minutes": 0,
    "slides": 16,
    "theme": "paper",
-   "modified": "2026-12-27T06:59:26.000Z",
+   "modified": "2026-12-31T21:37:39.000Z",
    "folder": "레퍼런스"
   },
   {
@@ -900,7 +900,7 @@
    "minutes": 0,
    "slides": 19,
    "theme": "paper",
-   "modified": "2026-12-28T00:19:14.000Z",
+   "modified": "2026-12-31T22:00:00.000Z",
    "folder": "레퍼런스"
   },
   {
@@ -955,7 +955,7 @@
    "minutes": 0,
    "slides": 16,
    "theme": "paper",
-   "modified": "2026-12-28T02:31:41.000Z",
+   "modified": "2026-12-31T21:43:16.000Z",
    "folder": "레퍼런스"
   },
   {
@@ -1027,12 +1027,12 @@
   {
    "id": "레퍼런스 049 · 수업 효과 45가지 — 되는 것, 비슷한 것, 없는 것",
    "title": "움직임 — 수업 효과 45가지, TAESTEP 에서 되는 것 (049)",
-   "subtitle": "받은 효과 견본 45가지를 TAESTEP 효과와 견줌 · 되는 것은 직접 움직이는 시연과 시킬 말 · 없는 것은 쓰임만",
+   "subtitle": "받은 효과 견본 45가지를 TAESTEP 효과와 견줌 · 되는 것은 직접 움직이는 시연과 시킬 말 · 없는 것은 정지 견본",
    "audience": "교안 · 발표 자료 제작(본인 · 팀 참고)",
    "minutes": 0,
-   "slides": 16,
+   "slides": 33,
    "theme": "paper",
-   "modified": "2026-12-29T05:44:06.000Z",
+   "modified": "2026-12-31T22:09:53.000Z",
    "folder": "레퍼런스"
   },
   {
@@ -1043,7 +1043,7 @@
    "minutes": 0,
    "slides": 17,
    "theme": "paper",
-   "modified": "2026-12-29T06:42:41.000Z",
+   "modified": "2026-12-31T22:20:20.000Z",
    "folder": "레퍼런스"
   },
   {
@@ -1054,7 +1054,7 @@
    "minutes": 0,
    "slides": 17,
    "theme": "paper",
-   "modified": "2026-12-29T06:46:41.000Z",
+   "modified": "2026-12-31T21:45:32.000Z",
    "folder": "레퍼런스"
   },
   {
@@ -1098,7 +1098,7 @@
    "minutes": 0,
    "slides": 18,
    "theme": "paper",
-   "modified": "2026-12-29T07:03:26.000Z",
+   "modified": "2026-12-31T22:09:54.000Z",
    "folder": "레퍼런스"
   },
   {
@@ -1109,7 +1109,7 @@
    "minutes": 0,
    "slides": 18,
    "theme": "paper",
-   "modified": "2026-12-29T07:07:52.000Z",
+   "modified": "2026-12-31T22:03:30.000Z",
    "folder": "레퍼런스"
   },
   {
@@ -1120,7 +1120,7 @@
    "minutes": 0,
    "slides": 19,
    "theme": "paper",
-   "modified": "2026-12-29T07:12:00.000Z",
+   "modified": "2026-12-31T22:14:53.000Z",
    "folder": "레퍼런스"
   },
   {
@@ -1208,7 +1208,7 @@
    "minutes": 0,
    "slides": 13,
    "theme": "paper",
-   "modified": "2026-12-29T07:45:24.000Z",
+   "modified": "2026-12-31T21:58:00.000Z",
    "folder": "레퍼런스"
   },
   {
@@ -1230,7 +1230,7 @@
    "minutes": 120,
    "slides": 59,
    "theme": "paper",
-   "modified": "2026-12-31T20:54:09Z",
+   "modified": "2026-12-31T22:12:41Z",
    "folder": "I.C.T.C 교육안"
   },
   {
@@ -1274,7 +1274,7 @@
    "minutes": 0,
    "slides": 14,
    "theme": "paper",
-   "modified": "2026-12-30T11:35:08.000Z",
+   "modified": "2026-12-31T22:15:41.000Z",
    "folder": "레퍼런스"
   },
   {
@@ -1329,7 +1329,7 @@
    "minutes": 120,
    "slides": 59,
    "theme": "paper",
-   "modified": "2026-12-31T22:02:00.000Z",
+   "modified": "2026-12-31T22:29:01.000Z",
    "folder": "I.C.T.C 교육안"
   }
  ],

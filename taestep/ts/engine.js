@@ -245,7 +245,7 @@ const TS = (() => {
     f.src = p.kind === 'youtube' ? `https://www.youtube-nocookie.com/embed/${p.id}?rel=0&modestbranding=1&playsinline=1${st ? '&start=' + st : ''}${en ? '&end=' + en : ''}${autoplay ? '&autoplay=1' : ''}${e.muted ? '&mute=1' : ''}${e.loop ? '&loop=1&playlist=' + p.id : ''}` : p.kind === 'vimeo' ? `https://player.vimeo.com/video/${p.id}${autoplay ? '?autoplay=1' : ''}` : p.src;
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; return f;
   }
-  const SHAPES = { rect: '사각형', round: '둥근 사각형', ellipse: '원', card: '카드(유리)', triangle: '삼각형', diamond: '마름모', hexagon: '육각형', pentagon: '오각형', star: '별', arrow: '화살 블록', chevron: '갈매기', speech: '말풍선', block: '입체 블록' };
+  const SHAPES = { rect: '사각형', round: '둥근 사각형', ellipse: '원', card: '카드(유리)', triangle: '삼각형', diamond: '마름모', hexagon: '육각형', pentagon: '오각형', star: '별', arrow: '화살 블록', chevron: '갈매기', speech: '말풍선', block: '입체 블록', penO: '손글씨 동그라미', penX: '손글씨 가위표', penV: '손글씨 체크', penArrow: '손글씨 화살표' };
   const POLY = {
     triangle: '50,0 100,100 0,100', diamond: '50,0 100,50 50,100 0,50', hexagon: '25,0 75,0 100,50 75,100 25,100 0,50', pentagon: '50,0 100,38 81,100 19,100 0,38',
     star: '50,0 61,35 98,35 68,57 79,91 50,70 21,91 32,57 2,35 39,35', arrow: '0,28 60,28 60,0 100,50 60,100 60,72 0,72', chevron: '0,0 72,0 100,50 72,100 0,100 28,50', speech: '0,0 100,0 100,74 46,74 24,100 26,74 0,74',
@@ -402,6 +402,25 @@ const TS = (() => {
   };
   /* 메트로놈(metronome · 2026-12-21): bpm 박자로 원이 뛰고 점이 차례로 켜진다(발표 화면에서 늘 움직임). 🔊 를 누르면 같은 박자로 딸깍 소리 — 다시 누르면 멈춤.
      설정 bpm(기본 110) · cap(아래 작은 글) · compact(한 줄 모양). 장을 넘기면 소리는 저절로 멈춘다 */
+  /* 사진 비교 밀기(compare — 2026-12-31 사용자 결정 「두 효과 넣기」): 같은 자리의 그림 두 장(a = 왼쪽 · 전, b = 오른쪽 · 후)을 가운데 손잡이로 밀어 견준다.
+     a · b(그림 주소) · la · lb(꼬리표) · pos(처음 자리 0~100, 기본 50) · posAt({ 클릭 번호: 자리 } — 그 클릭에 손잡이가 저절로 그 자리로) · fit('contain' 이면 잘리지 않게) · focus('70% 40%' — 잘릴 때 보일 자리) · radius.
+     손잡이를 끌거나 ← → 글쇠로 움직인다. 이 장치 위에서 누르고 끄는 것은 장을 넘기지 않는다. */
+  WG.compare = {
+    P: v => Math.max(0, Math.min(100, isFinite(+v) ? +v : 50)),
+    html(e) { const p = WG.compare.P(e.pos == null ? 50 : e.pos), ft = e.fit === 'contain' ? 'contain' : 'cover', im = (src, cls) => src ? `<img class="${cls}" src="${E(src)}" alt="" draggable="false" style="object-fit:${ft}${/^\d{1,3}% \d{1,3}%$/.test(e.focus || '') ? ';object-position:' + e.focus : ''}">` : `<span class="${cls} wcp-ph">그림 주소(${cls === 'wcp-b' ? 'b' : 'a'})를 넣으세요</span>`;
+      return `<div class="wcp" style="--p:${p}%;border-radius:${+e.radius || 0}px">${im(e.b, 'wcp-b')}<div class="wcp-a">${im(e.a, 'wcp-ai')}</div>${e.la ? `<span class="wcp-l wcp-la">${E(e.la)}</span>` : ''}${e.lb ? `<span class="wcp-l wcp-lb">${E(e.lb)}</span>` : ''}<div class="wcp-h" role="slider" tabindex="0" aria-label="${E((e.la || '왼쪽 그림') + ' · ' + (e.lb || '오른쪽 그림') + ' 견주기')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(p)}"><i></i><b><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M17 5 9 12l8 7M31 5l8 7-8 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></b></div></div>`; },
+    set(n, p, glide) { const b = n.querySelector('.wcp'); if (!b) return; p = WG.compare.P(p); n._cp = p; b.classList.toggle('gl', !!glide); b.style.setProperty('--p', p + '%'); const h = n.querySelector('.wcp-h'); if (h) h.setAttribute('aria-valuenow', Math.round(p)); },
+    init(n, c) { const W = WG.compare, b = n.querySelector('.wcp'), h = n.querySelector('.wcp-h'); if (!b || !h) return; n._cp = W.P(c.pos == null ? 50 : c.pos); let drag = false;
+      const at = ev => { const r = b.getBoundingClientRect(); if (r.width > 0) W.set(n, (ev.clientX - r.left) / r.width * 100, false); };
+      b.addEventListener('pointerdown', ev => { if (ev.button) return; ev.stopPropagation(); drag = true; n._cu = 1; try { b.setPointerCapture(ev.pointerId); } catch (x) {} at(ev); });
+      b.addEventListener('pointermove', ev => { if (drag) at(ev); });
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(k => b.addEventListener(k, () => { drag = false; }));
+      ['click', 'touchstart', 'touchmove', 'touchend', 'mousedown'].forEach(k => b.addEventListener(k, ev => ev.stopPropagation(), k === 'click' || k === 'mousedown' ? false : { passive: true }));
+      h.addEventListener('keydown', ev => { const d = { ArrowLeft: -2, ArrowRight: 2, Home: -200, End: 200 }[ev.key]; if (!d) return; ev.preventDefault(); ev.stopPropagation(); n._cu = 1; W.set(n, n._cp + (ev.shiftKey ? d * 5 : d), false); }); },
+    sync(n, c, step) { const W = WG.compare, on = step >= (+c.step || 0); let t = c.pos == null ? 50 : c.pos, key = -1; if (c.posAt && typeof c.posAt === 'object') Object.keys(c.posAt).forEach(k => { if (+k <= step && +k > key) { key = +k; t = c.posAt[k]; } });
+      if (!on) { n._cu = 0; n._ck = null; W.set(n, c.pos == null ? 50 : c.pos, false); return; }
+      if (n._ck !== key) { const first = n._ck == null; n._ck = key; n._cu = 0; W.set(n, t, !first && !!n.closest('.ts-live') && !n.closest('.no-motion')); } }
+  };
   WG.metronome = {
     html(e) { const b = Math.max(40, Math.min(220, Math.round(+e.bpm || 110))), d = (60 / b).toFixed(4);
       return `<div class="wm${e.compact ? ' wm-c' : ''}" style="--beat:${d}s"><div class="wm-o"><i class="wm-ring"></i><i class="wm-core"></i></div><div class="wm-t"><b>${b}</b><span>회/분</span></div><div class="wm-dots">${[0, 1, 2, 3].map(i => `<i style="animation-delay:${(i * 60 / b).toFixed(4)}s"></i>`).join('')}</div>${!e.compact && e.cap ? `<div class="wm-cap">${E(e.cap)}</div>` : ''}<button type="button" class="wm-snd" title="박자 소리 켜기/끄기">🔊 소리</button></div>`; },
@@ -1062,6 +1081,23 @@ const TS = (() => {
     init(n, c) { const go = () => { if (n.isConnected) { n._f3 = window.TSFloor3d.make(n, c, [...n.querySelectorAll('.f3-p')]); n._f3.step(n._f3s || 0); } }; if (window.TSFloor3d) return go(); const s = document.createElement('script'); s.src = 'ts/floor3d.js?v=4'; s.onload = go; s.onerror = () => { s.remove(); setTimeout(() => WG.floor3d.init(n, c), 1200); }; document.head.appendChild(s); },
     sync(n, c, step) { n._f3s = Math.max(0, Math.round(step) || 0); if (n._f3) n._f3.step(n._f3s); }
   };
+  /* 눌러 보는 판단 표(pickgrid · 2026-12-31 사용자 요청 「네모칸을 누르면 하나하나 설명이 나오게」): 칸을 누르면 그 칸과 같은 줄 · 같은 열 이름이 밝아지고, 정해진 자리에 답 · 까닭 · 예가 나온다.
+     cols · rows(머리글, [이름, 작은 글]도 됨) · cells(줄 순서, [답, 까닭, 예, 색]) · hint(누르기 전 안내, 줄바꿈 \n) · exl(예 앞에 붙는 말). 칸을 눌러도 장은 넘어가지 않고, 같은 칸 · Esc 는 닫기 */
+  WG.pickgrid = {
+    html(e) { const C = e.cols || [], R = e.rows || [], hd = v => Array.isArray(v) ? `<b>${E(v[0])}</b><small>${E(v[1])}</small>` : `<b>${E(v)}</b>`;
+      return `<div class="pkg" style="--pkgc:${C.length}"><div class="pkg-t"><i></i>${C.map((c, j) => `<div class="pkg-h pkg-ch" data-c="${j}">${hd(c)}</div>`).join('')}${R.map((r, i) => `<div class="pkg-h pkg-rh" data-r="${i}">${hd(r)}</div>` + C.map((c, j) => { const k = i * C.length + j, x = (e.cells || [])[k] || [], nm = v => Array.isArray(v) ? v[0] : v; return `<button type="button" class="pkg-b" data-k="${k}" data-r="${i}" data-c="${j}" style="--pkgk:${E(x[3] || '#2F5F9E')};--pkgd:${k * .05}s" aria-pressed="false" aria-label="${E(nm(r))}, ${E(nm(c))}: ${E(x[0] || '')}. 까닭 보기">${E(x[0] || '')}</button>`; }).join('')).join('')}</div>${e.note ? `<div class="pkg-n">${E(e.note)}</div>` : ''}<div class="pkg-x" aria-live="polite"><div class="pkg-hint">${E(e.hint || '칸을 누르면 까닭이 나옵니다').replace(/\n/g, '<br>')}</div></div></div>`; },
+    pick(n, c, k) { const bs = [...n.querySelectorAll('.pkg-b')], b = bs[k], x = (c.cells || [])[k]; n._pk = b && x ? k : -1; n.classList.toggle('pkg-on', n._pk >= 0); bs.forEach((q, i) => { q.classList.toggle('sel', i === n._pk); q.setAttribute('aria-pressed', i === n._pk); q.classList.toggle('ln', !!b && i !== k && (q.dataset.r === b.dataset.r || q.dataset.c === b.dataset.c)); });
+      n.querySelectorAll('.pkg-h').forEach(h => h.classList.toggle('sel', n._pk >= 0 && (h.dataset.r === b.dataset.r || h.dataset.c === b.dataset.c)));
+      const o = n.querySelector('.pkg-x'); if (n._pk < 0) { o.innerHTML = n._pgh; return; } b.classList.add('seen'); o.innerHTML = `<div class="pkg-a" style="background:${E(x[3] || '#2F5F9E')}">${E(x[0])}</div><div class="pkg-w"><p>${E(x[1])}</p><span><em>${E(c.exl || '예')}</em>${E(x[2] || '')}</span></div>`; },
+    init(n, c) { const P = k => WG.pickgrid.pick(n, c, k); n._pgh = n.querySelector('.pkg-x').innerHTML; n._pk = -1;
+      n.addEventListener('click', ev => { const b = ev.target.closest('.pkg-b'); if (!b) { if (ev.target.closest('.pkg-x')) ev.stopPropagation(); return; } ev.stopPropagation(); P(+b.dataset.k === n._pk ? -1 : +b.dataset.k); if (ev.detail) b.blur(); });
+      n.addEventListener('keydown', ev => { if (ev.target.closest('.pkg-b') && (ev.key === 'Enter' || ev.key === ' ')) ev.stopPropagation(); });
+      addEventListener('keydown', ev => { if (ev.key !== 'Escape' || n._pk < 0 || n.inert || !n.isConnected || !(n.closest('.is-active') || n.closest('.play-read'))) return; ev.preventDefault(); ev.stopImmediatePropagation(); P(-1); }, true); },
+    sync(n, c, step) { const on = step >= (+c.step || 0) && !(+c.exit && step >= +c.exit); n.inert = !on && !!n.closest('.ts-live'); if (!on && n._pk >= 0) WG.pickgrid.pick(n, c, -1); },
+    read: 1
+  };
+  /* 휴대폰 세로 읽기 보기: 누르는 장치(read)를 손가락 크기로 따로 만들어 준다 */
+  function wgRead(e) { const k = WG[e && e.kind]; if (!k || !k.read) return null; const d = document.createElement('div'); d.className = 'pkg-rd'; d.innerHTML = wgHtml(e); const n = d.firstChild; n._init = 1; k.init(n, wgCfg(n)); return d; }
   function wgHtml(e) { const k = WG[e.kind]; const cfg = Object.assign({}, e); delete cfg.html; const h = k ? k.html(e) : '', a = altOf(e); return `<div class="ts-wg wg-${E(e.kind || '')}" data-kind="${E(e.kind || '')}" data-cfg="${E(JSON.stringify(cfg))}"${a ? ` role="${/<(button|input|select|a)\b/.test(h) ? 'group' : 'img'}" aria-label="${E(a)}"` : ''}>${h}</div>`; }   // 설명 글: 누르는 단추가 든 장치는 단추까지 읽히게 group
   function wgWarm(el) { if (!el || el._warm) return; el._warm = 1; el.querySelectorAll('.ts-wg').forEach(n => { const k = WG[n.dataset.kind]; if (k && k.init && !n._init) { n._init = 1; k.init(n, wgCfg(n)); } }); }
   function wgSync(el, step, total) { el.querySelectorAll('.ts-wg').forEach(n => { const k = WG[n.dataset.kind]; if (!k) return; const c = wgCfg(n); if (!n._init && k.init && el.closest && el.closest('.ts-live')) { n._init = 1; k.init(n, c); } if (k.sync) k.sync(n, c, step, true, total); }); }
@@ -1089,6 +1125,7 @@ const TS = (() => {
         const W = Math.max(8, +e.w || 100), H = Math.max(8, +e.h || 100), d = Math.max(2, Math.min(+e.depth || 16, W / 2, H / 2)), f = col(e.fill || 'accent');
         return `<svg class="ts-shp ts-blk" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"${e.op != null ? ` opacity="${+e.op}"` : ''}><polygon points="0,${d} ${d},0 ${W},0 ${W - d},${d}" fill="${f}"/><polygon points="0,${d} ${d},0 ${W},0 ${W - d},${d}" fill="#fff" opacity=".26"/><polygon points="${W - d},${d} ${W},0 ${W},${H - d} ${W - d},${H}" fill="${f}"/><polygon points="${W - d},${d} ${W},0 ${W},${H - d} ${W - d},${H}" fill="#000" opacity=".34"/><rect x="0" y="${d}" width="${W - d}" height="${H - d}" fill="${f}"/></svg><div class="tx sh-tx" style="inset:${d}px ${d}px 0 0;font-size:${+e.fs || 30}px;color:${col(e.color || 'title')};text-align:${E(e.align || 'center')};font-weight:${+e.weight || 600};line-height:${+e.lh || 1.35}"><div class="tx-in"${wrapSt(e)}>${clean(e.html)}</div></div>`;
       }
+      if (PEN[sh]) return penSvg(e, sh) + tx;
       if (POLY[sh]) return `<svg class="ts-shp" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="${POLY[sh]}" fill="${col(e.fill || 'accent')}" stroke="${col(e.stroke)}" stroke-width="${+e.sw || 0}" vector-effect="non-scaling-stroke" stroke-linejoin="round"${e.op != null ? ` opacity="${+e.op}"` : ''}/></svg>${tx}`;
       const rad = sh === 'ellipse' ? '50%' : sh === 'rect' ? '0' : `${e.radius == null ? 22 : +e.radius}px`;
       return `<div class="ts-shp${sh === 'card' ? ' ts-card' : ''}${e.look ? ' lk-' + String(e.look).replace(/[^a-z]/g, '') : ''}" style="border-radius:${rad};${sh === 'card' ? '' : `background:${col(e.fill || 'accent')};`}${e.stroke && +e.sw ? `border:${+e.sw}px ${e.dash ? 'dashed' : 'solid'} ${col(e.stroke)};` : sh === 'card' ? '' : 'border:0;'}${e.op != null ? `opacity:${+e.op};` : ''}${+e.spot > 0 ? `box-shadow:0 0 0 6000px rgba(4,10,22,${Math.min(.95, +e.spot)});` : ''}"></div>${tx}`;   /* spot(0~0.95): 도형 바깥을 어둡게 덮는 스포트라이트 — 도형 자리만 밝게 남는다 */
@@ -1114,6 +1151,21 @@ const TS = (() => {
       return `<div class="ts-embed" style="border-radius:${+e.radius || 0}px;${poster ? `background-image:url('${cssUrl(poster)}')` : ''}" data-kind="${p.kind}"><div class="ts-embed-ph"><b>${p.kind === 'web' ? '◎' : '▶'}</b><span>${{ youtube: 'YouTube', vimeo: 'Vimeo', video: '동영상', web: '웹 페이지', none: '영상 · 웹 주소를 넣으세요' }[p.kind]}${p.kind === 'web' ? '<br><small>' + E(String(e.url).slice(0, 60)) + '</small>' : ''}</span></div></div>`; }
     return '';
   }
+  /* 손글씨 표시(penO · penX · penV · penArrow — 2026-12-31 사용자 결정 「두 효과 넣기」): 손으로 그은 듯 살짝 흔들리는 선. 나타날 때 한 획씩 그어진다.
+     색 = stroke(없으면 fill, 없으면 강조색), 굵기 sw(기본 8). 화살표는 왼쪽 → 오른쪽으로 그리므로 방향은 rot 로 돌린다. 흔들림은 요소 id 로 정해져 다시 그려도 같다. */
+  const PEN = { penO: 1, penX: 1, penV: 1, penArrow: 1 };
+  const penSvg = (e, sh) => {
+    const W = Math.max(12, +e.w || 100), H = Math.max(12, +e.h || 100), sw = Math.max(2, +e.sw || 8), m = sw / 2 + 2, w = W - m * 2, h = H - m * 2;
+    let sd = 7; String(e.id || '').split('').forEach(ch => { sd = (sd * 31 + ch.charCodeAt(0)) % 2147483647; }); const rnd = () => { sd = (sd * 48271) % 2147483647; return sd / 2147483647 - .5; };
+    const f = v => Math.round(v * 10) / 10, X = u => f(m + u * w), Y = v => f(m + v * h), j = k => rnd() * k; let ps = [];
+    if (sh === 'penO') { const N = 30, a0 = -1.9 + j(.3), T = Math.PI * 2 * 1.09; const pt = []; for (let i = 0; i <= N; i++) { const t = i / N, a = a0 + T * t, r = .47 + (t - .5) * .05 + j(.014); pt.push([X(.5 + Math.cos(a) * r), Y(.5 + Math.sin(a) * r)]); }
+      let d = `M${pt[0][0]} ${pt[0][1]}`; for (let i = 1; i < pt.length - 1; i++) d += `Q${pt[i][0]} ${pt[i][1]} ${f((pt[i][0] + pt[i + 1][0]) / 2)} ${f((pt[i][1] + pt[i + 1][1]) / 2)}`; ps = [d + `L${pt[N][0]} ${pt[N][1]}`]; }
+    else if (sh === 'penX') ps = [`M${X(.06 + j(.04))} ${Y(.07 + j(.04))}Q${X(.55 + j(.06))} ${Y(.44 + j(.06))} ${X(.94 + j(.04))} ${Y(.93 + j(.04))}`, `M${X(.93 + j(.04))} ${Y(.06 + j(.04))}Q${X(.45 + j(.06))} ${Y(.56 + j(.06))} ${X(.07 + j(.04))} ${Y(.94 + j(.04))}`];
+    else if (sh === 'penV') ps = [`M${X(.05 + j(.03))} ${Y(.55 + j(.04))}Q${X(.2 + j(.03))} ${Y(.66 + j(.04))} ${X(.36 + j(.03))} ${Y(.93)}Q${X(.56 + j(.04))} ${Y(.42 + j(.05))} ${X(.95 + j(.03))} ${Y(.07 + j(.04))}`];
+    else { const x1 = X(.03), y1 = Y(.62 + j(.08)), cx = X(.48 + j(.08)), cy = Y(.22 + j(.1)), x2 = X(.95), y2 = Y(.5 + j(.06)), ang = Math.atan2(y2 - cy, x2 - cx), L = Math.max(sw * 2.6, Math.min(W * .24, H * .62, 90)), tip = t => `${f(x2 - L * Math.cos(ang + t))} ${f(y2 - L * Math.sin(ang + t))}`;
+      ps = [`M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}`, `M${tip(.5 + j(.08))}L${x2} ${y2}L${tip(-.5 + j(.08))}`]; }
+    return `<svg class="ts-shp ts-pen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"${e.op != null ? ` opacity="${+e.op}"` : ''}>${ps.map((d, k) => `<path d="${d}" pathLength="1" style="--k:${k}" fill="none" stroke="${col(e.stroke || e.fill || 'accent')}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</svg>`;
+  };
   const traceSvg = e => {   /* 빛나는 선: 테두리를 한 번 쭉 긋고(t1), 빛 머리(t2)가 계속 돈다 — 상자 크기 그대로(1920 기준 px) */
     const w = Math.max(2, +e.w || 0), h = Math.max(2, +e.h || 0);
     const r = Math.min(w / 2, h / 2, Math.max(0, +(e.idleR != null ? e.idleR : e.type === 'shape' ? (e.shape === 'ellipse' ? 9999 : e.shape === 'rect' ? 0 : (e.radius == null ? 22 : e.radius)) : e.radius || 0)));
@@ -1472,5 +1524,5 @@ const TS = (() => {
     visit(el.querySelector('.ts-body')); host.remove();
     return out;
   }
-  return { cleanRaw, embedKind, embedPlayer, E, F, pad, MARK, LAYOUTS, FIELD_LABEL, ITEM_LABEL, MOTIONS, TONES, THEMES, themeOf, isLight, ANIMS, EMPHS, EXITS, EASES, CHSPD, chGap, chTime, scTime, morphClear, TRANSITIONS, SFX, sfx, trOf, trEaseOf, live, morph, PALETTE, palette, TOKENS, col, SHAPES, MASKS, CHARTS, FONTS, slideEl, fit, thumb, pick4, settled, countUp, countPrime, uid, blank, isVideo, wgWarm, newEl, elInner, elStyle, elHtml, clean, explode, bgOf, cssUrl };
+  return { cleanRaw, embedKind, embedPlayer, E, F, pad, MARK, LAYOUTS, FIELD_LABEL, ITEM_LABEL, MOTIONS, TONES, THEMES, themeOf, isLight, ANIMS, EMPHS, EXITS, EASES, CHSPD, chGap, chTime, scTime, morphClear, TRANSITIONS, SFX, sfx, trOf, trEaseOf, live, morph, PALETTE, palette, TOKENS, col, SHAPES, MASKS, CHARTS, FONTS, slideEl, fit, thumb, pick4, settled, countUp, countPrime, uid, blank, isVideo, wgRead, wgWarm, newEl, elInner, elStyle, elHtml, clean, explode, bgOf, cssUrl };
 })();
