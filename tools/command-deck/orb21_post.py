@@ -147,7 +147,17 @@ def label(im, l, r, g, t, drag=0):
 def frame(t): g = OP.deg(t); im, z, l, r = scene(g, t); return inset(label(im, l, r, g, t), g, t, l, r).convert('RGB')
 if __name__ == '__main__':
     m = sys.argv[1]
-    if m == 'fx':      # 발표 화면용 불 그림 60장 · 끝 확대 창 · 이름 줄 폭
+    if m == 'top':      # 21쪽 첫 화면: 위에서 본 공장 8초(이음매 없이 되풀이). top <몇째> <갈래> → o21/t
+        q_ = np.load(D + 'zu/orb_0000.npz'); j = json.load(open(D + 'zu/orb_0000.json')); l, r = np.array(j['loc']), np.array(j['rot']); B0 = cv2.resize(tone(np.nan_to_num(q_['c'].astype(F32)) * 1.08)[..., ::-1].astype(F32), (W, H)); z = cv2.resize(np.minimum(q_['z'].astype(F32), 900), (W, H), interpolation=cv2.INTER_NEAREST)
+        os.makedirs(D + 't', exist_ok=True); k, n = int(sys.argv[2]), int(sys.argv[3]); LN = 240; X_ = 36
+        def one(t):
+            im = B0.copy(); G = []; smoke(im, z, l, r, t); water(im, z, l, r, t); beacon(im, z, l, r, t, G); [G.append((*proj((x, -14.2, 0), l, r)[:2], 60, F32([8, 70, 190]) * (.62 + .13 * math.sin(t * 11 + x) + .08 * math.sin(t * 23.7 + x)))) for x in (9.6, 14.4)]; glow(im, G); return np.clip(im * 1.06, 0, 255)
+        if not k: print({n_: [round(float(v)) for v in proj(p, l, r)[:2]] for n_, p in dict(A=(2.6, -14.6, 0), B=(-24.5, 0, 0), C=(-1.4, 15.2, 0), D=(25, -3, 0), door=(-4, -13.6, 0), drum0=(7.6, 12.8, 0), drum1=(15.4, 16, 0), road=(16, -27, 0), roof0=(-20, -12, 7), roof1=(20, 12, 7)).items()})
+        for q in range(k * LN // n, (k + 1) * LN // n):
+            im = one(q / R + 6)
+            if q >= LN - X_: a = (q - LN + X_ + 1) / (X_ + 1); im = im * (1 - a) + one((q - LN) / R + 6) * a
+            cv2.imwrite(D + 't/%05d.jpg' % q, im.astype(np.uint8), [1, 95])
+    elif m == 'fx':      # 발표 화면용 불 그림 60장 · 끝 확대 창 · 이름 줄 폭
         A = Image.new('RGB', (1600, 896))
         for i in range(60): a = fires()[i * 2].copy(); h, w = a.shape[:2]; [cv2.rectangle(a, (int(w * k / 4) - 2, 0), (int(w * k / 4) + 2, h), (26, 26, 34), -1) for k in (1, 2, 3)]; cv2.rectangle(a, (0, h // 2 - 2), (w, h // 2 + 2), (26, 26, 34), -1); A.paste(Image.fromarray(a[..., ::-1].astype(np.uint8)).resize((200, 112), Image.LANCZOS), (i % 8 * 200, i // 8 * 112))
         A.save(SP + 'med/command-fx21-fire-a.webp', quality=86, method=6); t = (N - 1) / R; g = OP.deg(t); inset(Image.new('RGBA', (W, H)), g, t, *camera(g)).save(SP + 'med/command-s-orbend21-a.webp', quality=88, method=6); print([round(268 + F(40, 'Bold').getlength(SUB[c]) + 36 - 60) for c in K])
