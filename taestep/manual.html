@@ -367,6 +367,37 @@ details.more .in{padding:2px 14px 14px}
  .fn .wire i{display:none}.fn .bx,.ev,.cq{transition:none}
 }
 @media print{header.top,nav.toc,.tool,.pager,.swipehint{display:none!important}.wrap{display:block}.r{opacity:1;transform:none}}
+
+/* 기기별 보완 (2026-12-31) */
+.revf,.revt{display:none}
+.revf i,.revt i{width:8px;height:8px;border-radius:50%;background:var(--or);flex:none}
+@media (pointer:coarse){.src{min-height:40px;padding:0 14px}.rev{min-height:40px}.hits a,.hits button{min-height:44px}}
+@media (max-width:860px){
+ .stage{padding-bottom:28px}
+ .pager{position:sticky;bottom:0;z-index:20;margin:28px calc(-1 * clamp(18px,3.2vw,48px)) 0;padding:10px clamp(18px,3.2vw,48px) max(10px,env(safe-area-inset-bottom));background:var(--bg)}
+ .revt{display:flex;align-items:center;gap:8px;min-height:44px;margin:0 0 10px;padding:0 10px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;border:1px solid var(--line2);border-radius:8px}
+}
+@media (max-width:640px){
+ .pager .btn{max-width:none}
+ #next{flex:0 1 auto;min-width:0;max-width:64%}
+ #next span{display:inline;overflow:hidden;text-overflow:ellipsis}
+ #prev{flex:none;width:48px;padding:0}
+ .pager .no{margin:0 auto 0 4px}
+ .swipehint{margin-top:4px}
+}
+@media (max-width:600px){
+ header.top .rev{display:none}
+ .tool{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:8px;margin-bottom:14px}
+ .tool .tocbtn{min-width:0;justify-content:flex-start}
+ .tool .tocbtn span{overflow:hidden;text-overflow:ellipsis}
+ .tool .find{grid-column:1/-1;grid-row:2;max-width:none}
+ .pdfb{width:48px;padding:0}.pdfb span{display:none}
+ .revf{display:flex;align-items:center;gap:8px;margin-top:28px;font-size:14px;color:var(--mut);text-decoration:none;min-height:40px}
+}
+@media (max-height:480px) and (orientation:landscape){
+ .pager{padding-top:6px;padding-bottom:max(6px,env(safe-area-inset-bottom))}
+ .pager .btn{min-height:40px}
+}
 </style>
 <script src="ts/access.js"></script>
 <script src="ts/menu.js" data-cur="manual"></script>
@@ -387,9 +418,10 @@ details.more .in{padding:2px 14px 14px}
         <input id="q" type="search" placeholder="찾기 — 예: 이의제기 · 보수교육 · 합격" autocomplete="off" aria-label="매뉴얼에서 찾기" aria-controls="hits">
         <div class="hits" id="hits" hidden></div>
       </div>
-      <a class="btn" href="manual/cmd-cert-manual-2026-12-30.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg>원본 PDF</a>
+      <a class="btn pdfb" href="manual/cmd-cert-manual-2026-12-30.pdf" target="_blank" rel="noopener" aria-label="원본 PDF 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg><span>원본 PDF</span></a>
     </div>
     <div id="pgs"></div>
+    <a class="revf" href="manual/cmd-cert-manual-2026-12-30.pdf" target="_blank" rel="noopener"><i></i>개정 7 · 2026.12.30. 시행 · 소방청 — 원본 PDF 28쪽</a>
     <nav class="pager" aria-label="장 넘기기">
       <button class="btn" id="prev" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span></span></button>
       <span class="no" id="pno"></span>
@@ -597,7 +629,7 @@ const R = {
 
 /* ───────── 목차 · 넘기기 · 찾기 ───────── */
 const toc = $('#toc'), pgs = $('#pgs');
-toc.innerHTML = S.map((s, i) => (i === 0 || S[i - 1].g !== s.g ? `<h6>${s.g}</h6>` : '') + `<a href="#${s.id}" data-i="${i}"><b>${String(i + 1).padStart(2, '0')}</b><span>${s.nav}</span></a>`).join('');
+toc.innerHTML = '<a class="revt" href="manual/cmd-cert-manual-2026-12-30.pdf" target="_blank" rel="noopener"><i></i>개정 7 · 2026.12.30. 시행 · 소방청</a>' + S.map((s, i) => (i === 0 || S[i - 1].g !== s.g ? `<h6>${s.g}</h6>` : '') + `<a href="#${s.id}" data-i="${i}"><b>${String(i + 1).padStart(2, '0')}</b><span>${s.nav}</span></a>`).join('');
 let cur = -1, was = -1, tmr = [];
 const clearT = () => { tmr.forEach(clearTimeout); tmr = []; document.querySelectorAll('[data-play].on,[data-run].on,[data-step].on,[data-draw].on').forEach(b => { b.classList.remove('on'); if (b.dataset.lab) { b.querySelector('span').textContent = b.dataset.lab; b.firstChild.outerHTML = IC.play; } }); };
 const later = (f, ms) => tmr.push(setTimeout(f, ms));
@@ -605,7 +637,7 @@ function show(i, opt = {}) {
   i = Math.max(0, Math.min(S.length - 1, i)); const s = S[i], dir = i < cur ? ' back' : ''; was = cur; clearT(); cur = i; ri = 0;
   pgs.innerHTML = `<article class="pg${dir}" id="pg-${s.id}" aria-labelledby="h-${s.id}"><p class="kick">${s.kick}</p><h2 id="h-${s.id}" tabindex="-1">${s.h}</h2><p class="gist">${s.gist}</p>${s.b.map((b, k) => `<section class="blk" data-b="${k}">${R[b.t](b)}</section>`).join('')}</article>`;
   const pg = pgs.firstChild; let si = 0; pg.querySelectorAll('.r').forEach(el => { if (!el.style.getPropertyValue('--i')) el.style.setProperty('--i', Math.min(si++, 14)); }); requestAnimationFrame(() => requestAnimationFrame(() => pg.classList.add('in')));
-  toc.querySelectorAll('a').forEach((a, k) => a.setAttribute('aria-current', k === i ? 'true' : 'false'));
+  toc.querySelectorAll('a[data-i]').forEach((a, k) => a.setAttribute('aria-current', k === i ? 'true' : 'false'));
   const ta = toc.querySelector(`a[data-i="${i}"]`); if (ta && innerWidth > 860) { const tr = ta.getBoundingClientRect(), nr = toc.getBoundingClientRect(); if (tr.top < nr.top + 40 || tr.bottom > nr.bottom - 20) toc.scrollTop += tr.top - nr.top - nr.height / 3; }
   $('#tocCur').textContent = `${String(i + 1).padStart(2, '0')} ${s.nav}`;
   $('#pno').textContent = `${i + 1} / ${S.length}`;
@@ -654,7 +686,7 @@ function wire(pg) {
 }
 
 /* 찾기: 모든 장을 미리 글로 만들어 둔다 */
-const IDX = []; { const box = document.createElement('div'); S.forEach((s, i) => { ri = 0; box.innerHTML = s.b.map((b, k) => `<section data-b="${k}">${R[b.t](b)}</section>`).join(''); IDX.push({ i, k: -1, t: `${s.nav} ${s.h} ${s.gist}` }); box.querySelectorAll('section').forEach(sec => { sec.querySelectorAll('.src,button,.prog').forEach(x => x.remove()); const t = sec.textContent.replace(/\s+/g, ' ').trim(); IDX.push({ i, k: +sec.dataset.b, t, h: s.b[+sec.dataset.b].h.replace(/<[^>]+>/g, '') }); }); }); }
+const IDX = []; { const box = document.createElement('div'); S.forEach((s, i) => { ri = 0; box.innerHTML = s.b.map((b, k) => `<section data-b="${k}">${R[b.t](b)}</section>`).join(''); IDX.push({ i, k: -1, t: `${s.nav} ${s.h} ${s.gist}` }); box.querySelectorAll('section').forEach(sec => { sec.querySelectorAll('.src,button,.prog').forEach(x => x.remove()); sec.querySelectorAll('div,p,li,h3,h4,h5,dt,dd,td,th,small,span').forEach(x => x.append(' ')); const t = sec.textContent.replace(/\s+/g, ' ').trim(); IDX.push({ i, k: +sec.dataset.b, t, h: s.b[+sec.dataset.b].h.replace(/<[^>]+>/g, '') }); }); }); }
 const q = $('#q'), hits = $('#hits'); let hi = -1;
 const norm = s => s.replace(/\s+/g, '').toLowerCase();
 function find() { const v = q.value.trim(); if (!v) { hits.hidden = true; return; } const nv = norm(v), out = [];
