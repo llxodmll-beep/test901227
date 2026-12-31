@@ -1290,6 +1290,9 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 @media (prefers-reduced-motion: reduce) { .ts-live .ts-slide .ts-el[data-par] { translate: 0 0; transition: none; } .ts-live .ts-slide.is-active .ts-el[data-anim="track"] .tx { animation: none !important; } }
 /* 가벼운 효과(2026-12-27 · 교안의 fxLite): 불빛을 화면과 섞으면(screen) 매 순간 장 전체를 다시 그려 느린 컴퓨터에서 끊긴다 — 그냥 위에 얹는다 */
 .ts-stage.fx-lite .ts-fxl, .ts-stage.fx-lite .ts-fxl > * { mix-blend-mode: normal; }
+/* 가볍게 보기(2026-12-31 · 교안의 lite): 색 · 테두리 · 그림자 · 빛 번짐 자리는 그대로, 카드 뒤 흐림을 빼고 큰 번짐(aura) · 글자 숨쉬기는 멈춘 채 둔다 */
+.ts-stage.lite .ts-card, .ts-stage.lite .ts-shp { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.ts-stage.lite .ts-fx-aura, .ts-stage.lite .tx span { animation: none !important; }
 /* 실시간 입체 평면도(floor3d · 2026-12-28) — 그리기는 ts/floor3d.js */
 .wg-floor3d .f3-s, .wg-floor3d .f3-c, .wg-floor3d .f3-o { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .wg-floor3d .f3-s { object-fit: cover; }
