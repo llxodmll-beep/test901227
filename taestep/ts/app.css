@@ -1013,7 +1013,7 @@ body.home .dev .sum b.bad { color: #FF9B8A; }
 .dev .cnt span { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid rgba(221, 221, 219, .18); border-radius: 8px; background: #1C1D1F; font-size: 14.5px; font-weight: 700; color: #C7C7C7; }
 .dev .cnt i { display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 8px; border-radius: 15px; border: 1px solid rgba(221, 221, 219, .34); font-style: normal; font-size: 15px; font-variant-numeric: tabular-nums; color: #F8F8F6; }
 .dev .cnt .warn:not(.z) i { border-color: #F0863A; color: #F0863A; } .dev .cnt .no:not(.z) i { border-color: #FF9B8A; color: #FF9B8A; } .dev .cnt .z { color: #8A8A8A; } .dev .cnt .z i { color: #8A8A8A; }
-.dev .dlab { display: flex; align-items: center; gap: 10px; margin: 26px 0 10px; font-size: 12.5px; font-weight: 700; letter-spacing: .04em; color: #9A9A9A; }
+.dev .dlab { display: flex; align-items: center; gap: 10px; margin: 26px 0 10px; font-size: 15px; font-weight: 700; letter-spacing: .04em; color: #9A9A9A; }
 .dev .dlab i { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 13px; border: 1px solid rgba(221, 221, 219, .34); font-style: normal; letter-spacing: 0; font-variant-numeric: tabular-nums; color: #C2C2C2; }
 .dev .dlab i:empty { display: none; } .dev .dlab .btn { margin-left: auto; letter-spacing: 0; }
 body.home .dev td:first-child { width: 76px; white-space: nowrap; }
@@ -1328,7 +1328,7 @@ body.play .play-bar .pf svg { width: 14px; height: 14px; flex: none; fill: none;
 .dev .dgh, .dev .dfold { display: flex; align-items: center; gap: 8px; border: 0; background: none; color: #E8E8E5; font: inherit; font-weight: 700; text-align: left; cursor: pointer; border-radius: 8px; -webkit-tap-highlight-color: transparent; } .dev .dgh { width: 100%; min-height: 48px; padding: 0 14px 0 10px; font-size: 15px; } .dev .dfold { min-height: 44px; padding: 0 10px 0 4px; margin-left: -4px; color: inherit; }
 .dev .dgh:hover, .dev .dfold:hover { background: rgba(221, 221, 219, .09); color: #fff; } .dev .dgh:active, .dev .dfold:active { background: rgba(221, 221, 219, .22); } .dev .dgh:focus-visible, .dev .dfold:focus-visible { outline: 2px solid #E2E2E0; outline-offset: -2px; }
 .dev .dgh svg, .dev .dfold svg { width: 16px; height: 16px; flex: none; fill: none; stroke: #A9A9A5; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .16s; } .dev .dgh[aria-expanded=true] svg, .dev .dfold[aria-expanded=true] svg { transform: rotate(90deg); }
-.dev .dgh em { margin-left: 4px; font-style: normal; font-size: 13px; font-weight: 600; color: #A9A9A5; white-space: nowrap; } .dev .dgh em.warn { color: #F0863A; } .dev .dgh em.no { color: #FF8A80; } .dev .dgh small { margin: 0 0 0 auto; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: #A9A9A5; }
+.dev .dgh em { margin-left: 4px; font-style: normal; font-size: 14px; font-weight: 600; color: #A9A9A5; white-space: nowrap; } .dev .dgh em.warn { color: #F0863A; } .dev .dgh em.no { color: #FF8A80; } .dev .dgh small { margin: 0 0 0 auto; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; color: #A9A9A5; }
 @media (prefers-reduced-motion: reduce) { .dev .dgh svg, .dev .dfold svg { transition: none; } }
 .dev #rows tbody.dg:not(:first-child) th { border-top: 1px solid rgba(221, 221, 219, .18); } .dev #rows tbody.dg th { background: rgba(255, 255, 255, .03); }
 /* ===== 팝업 창 안 접기(2026-12-28) — ts/menu.js popCss 의 .pf 와 같은 내용. 고치면 둘 다 고친다 ===== */
@@ -1430,3 +1430,14 @@ svg.fv { width: 15px; height: 15px; flex: none; fill: none; stroke: #A9A9A5; str
 body.home .deck .pic.pre { background-size: 100% 100%; } body.home .pic.pre .q { background: none; } .deck-table .pic.pre:not(.one) { background-size: 200% 200%; }
 body.home .deck .pic.wait { background: #232324; } body.home .pic.wait .q { background: none; } .pic.wait .q::after { display: none; }
 .deck-grid .pic.wait::before { content: attr(data-t); position: absolute; z-index: 0; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0 12%; font-size: 17px; font-weight: 700; line-height: 1.45; text-align: center; word-break: keep-all; color: #A9A9A5; }
+
+/* ===== 22회차(2026-12-31): 교안이 없을 때의 화면 · 가로 휴대전화의 카드 메뉴 · 기기 점검 글자 ===== */
+.empty-page.lost { box-sizing: border-box; min-height: 100%; height: auto; overflow: auto; } html:has(.empty-page.lost), body:has(> .empty-page.lost) { height: 100%; } body.studio:has(> .empty-page.lost) { display: block; overflow: auto; }
+.lost h1 { margin: 0; font-size: 28px; line-height: 1.35; } .lost p { margin: 0; max-width: 560px; font-size: 16px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; } .lost .lost-t { margin-top: 20px; font-size: 15px; }
+.lost ul { width: min(100%, 520px); margin: 4px 0 0; padding: 0; list-style: none; border-top: 1px solid rgba(221, 221, 219, .2); }
+.lost li a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; padding: 8px 10px; box-sizing: border-box; border-bottom: 1px solid rgba(221, 221, 219, .2); color: #F8F8F6; text-align: left; text-decoration: none; } .lost li b { font-size: 16px; line-height: 1.45; word-break: keep-all; } .lost li span { flex: none; font-size: 14px; color: #B0B0B0; }
+.lost li a:hover { background: rgba(221, 221, 219, .09); } .lost li a:focus-visible { outline: 2px solid #F8F8F6; outline-offset: -2px; }
+.lost .lost-b { display: flex; gap: 10px; margin-top: 22px; } .lost .btn { min-height: 44px; font-size: 16px; } body.studio .lost .btn.pri { background: #DEDEDC; border-color: transparent; color: #121314; }
+.hm-pop button { flex: none; } @media (max-height: 520px) and (min-width: 560px) { .hm-pop:not([hidden]) { display: grid; grid-template-columns: repeat(2, max-content); padding: 4px; width: max-content; max-width: calc(100vw - 16px); box-sizing: border-box; } }
+@media (max-height: 520px) { body .empty-page.lost { gap: 4px; padding: 10px 16px; justify-content: safe center; } .lost h1 { font-size: 22px; } .lost .lost-t { margin-top: 6px; } .lost li a { min-height: 44px; padding: 4px 10px; } .lost .lost-b { margin-top: 10px; } }
+.dev small { font-size: 14px; line-height: 1.5; } .dev .btn { min-height: 40px; font-size: 15px; } .dev textarea { font-size: 14px; } @media (pointer: coarse) { .dev .btn { min-height: 44px; } }

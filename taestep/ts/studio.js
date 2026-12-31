@@ -23,7 +23,7 @@
   if (id && (opened.repo || opened.draft)) { try { const r = JSON.parse(localStorage.getItem('taestep:recent') || '[]').filter(x => x !== id); r.unshift(id); localStorage.setItem('taestep:recent', JSON.stringify(r.slice(0, 12))); } catch (e) { } }
   if (opened.repo && opened.repo.locked && !opened.draft) { document.body.innerHTML = '<div class="empty-page"><h1>암호화된 교안을 열 수 없습니다</h1><p>이 교안은 잠근 폴더에 있어 암호화되어 있는데, 이 기기에 열쇠가 없습니다.</p><p>첫 화면에서 [관리자 ✓ → 잠그기] 뒤 다시 들어가거나, 비밀번호를 다시 정했다면 복구 키가 필요합니다.</p><p><a href="./#slides">목록으로 돌아가기</a></p></div>'; return; }
   if (opened.repo && opened.repo.locked) opened.repo = null;
-  if (!opened.repo && !opened.draft) { document.body.innerHTML = '<div class="empty-page"><h1>교안을 찾지 못했습니다</h1><p><a href="./#slides">목록으로 돌아가기</a></p></div>'; return; }
+  if (!opened.repo && !opened.draft) { return TSStore.lost(id, 'studio.html'); }
   const chooseCopy = (repo, draft) => new Promise(done => {
     const newer = (draft.modified || '') > (repo.modified || ''); const n = TSStore.diff(repo, draft); const foreign = draft._base !== undefined && (draft._base || '') !== (repo.modified || '');
     const card = (k, name, sub, lab, t, cnt, btn, rec) => `<div class="cp-card${rec ? ' rec' : ''}"><div class="cp-name">${name}${rec ? '<span>더 최근</span>' : ''}</div><div class="cp-sub">${sub}</div><div class="cp-row"><span>${lab}</span><b>${whenFull(t)}</b></div><div class="cp-row"><span>장 수</span><b>${cnt}장</b></div><div class="cp-pic" data-pic="${k}"></div><button class="btn ${rec ? 'pri' : 'ghost'} wide" data-pick="${k}">${btn}</button></div>`;

@@ -18,7 +18,7 @@
     return;
   }
   if (deck && deck.locked) { document.body.innerHTML = '<div class="empty-page"><h1>잠긴 폴더의 교안입니다</h1><p>내용이 암호화되어 있어 관리자만 열 수 있습니다.</p><p class="row" style="justify-content:center;gap:10px"><button class="btn pri" id="gIn">관리자로 들어가기</button><a class="btn ghost" href="./#slides">목록으로</a></p></div>'; document.getElementById('gIn').onclick = () => TSAccess.askLogin(() => location.reload()); menuBar(); return; }
-  if (!deck || !Array.isArray(deck.slides) || !deck.slides.length) { document.body.innerHTML = '<div class="empty-page"><h1>교안을 찾지 못했습니다</h1><p><a href="./#slides">목록으로 돌아가기</a></p></div>'; menuBar(); return; }
+  if (!deck || !Array.isArray(deck.slides) || !deck.slides.length) { await TSStore.lost(id, 'play.html'); menuBar(); return; }
   /* 보기 전용(게스트): 발표만. 잠근 폴더의 교안과 인쇄(PDF · 유인물)는 관리자만 */
   if (!ALONE && typeof TSAccess !== 'undefined') { await TSAccess.ready; if (TSAccess.isGuest && (!TSAccess.guestCan(deck.folder) || q.get('print'))) { const why = TSAccess.isLocked(deck.folder) ? '잠긴 폴더의 교안입니다' : !TSAccess.guestCan(deck.folder) ? '게스트에게 공유되지 않은 교안입니다' : '인쇄 · PDF 내보내기는 관리자만 할 수 있습니다';
     document.body.innerHTML = `<div class="empty-page"><h1>${why}</h1><p>지금은 보기 전용(게스트)입니다.</p><p class="row" style="justify-content:center;gap:10px"><button class="btn pri" id="gIn">관리자로 들어가기</button><a class="btn ghost" href="./#slides">목록으로</a></p></div>`; document.getElementById('gIn').onclick = () => TSAccess.askLogin(() => location.reload()); menuBar(); return; } }
