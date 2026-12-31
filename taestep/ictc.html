@@ -169,8 +169,10 @@ html body nav.tabs button .cnt{font-size:14px}
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script><script src="ts/ask.js"></script>
 <script src="ts/menu.js" data-cur="ictc"></script><script src="ts/holo.js" defer></script>
-<link rel="stylesheet" href="ts/ictc-sys.css"><link rel="stylesheet" href="ts/ictc-year.css"><link rel="stylesheet" href="ts/people-viz.css"><link rel="stylesheet" href="ts/dialogs.css"><script src="ts/people-viz.js"></script>
+<link rel="stylesheet" href="ts/ictc-sys.css"><link rel="stylesheet" href="ts/ictc-year.css"><link rel="stylesheet" href="ts/ictc-rule.css"><link rel="stylesheet" href="ts/people-viz.css"><link rel="stylesheet" href="ts/dialogs.css"><script src="ts/people-viz.js"></script>
 <script src="ts/ictc-parse.js"></script>
+<script>/* 자료를 읽는 동안 빈 틀이 먼저 보였다가 내용이 밀고 들어오지 않게, 첫 그리기까지 아래쪽을 감춘다(2026-12-31 사용자 요청). 0.4초 넘게 걸리면 가운데에 「불러오는 중」, 잘못돼도 6초 뒤에는 보인다 */document.documentElement.classList.add('bt-wait');window.TSShow=function(){requestAnimationFrame(function(){document.documentElement.classList.remove('bt-wait')})};setTimeout(TSShow,6000)</script>
+<style>html.bt-wait :is(main,nav.tabs,.banner,header.top .tools,header.top #q,header.top .ts-rule){visibility:hidden}html.bt-wait body::after{content:'불러오는 중…';position:fixed;left:0;right:0;top:45%;text-align:center;font-size:16px;color:#B0B0B0;opacity:0;animation:btw .2s .4s forwards}@keyframes btw{to{opacity:1}}@media print{html.bt-wait main{visibility:visible}}</style>
 </head>
 <body>
 <header class="top">
@@ -185,7 +187,7 @@ html body nav.tabs button .cnt{font-size:14px}
 <input type="file" id="pickImg" accept="image/*" multiple hidden>
 <div id="drop" hidden>여기에 놓으면 읽어 들입니다</div>
 <div id="toast" role="status" hidden></div>
-<script src="ts/ictc-year.js"></script>
+<script src="ts/ictc-year.js"></script><script src="ts/ictc-rule.js"></script>
 <script src="ts/ictc-sys.js"></script>
 <script src="ts/ictc-pics.js"></script>
 <script>
@@ -195,7 +197,7 @@ const DATA='ictc/data.json', LSS='ictc:saved', LEVELS=['초급','중급','고급
 /* 과정은 차례가 있으므로 옅은 주황 → 짙은 주황(높은 과정일수록 짙다) */
 const LVC={초급:'#F7C9A0',중급:'#EE8F49',고급:'#B95A17',선착대장:'#F7C9A0',지휘대장:'#EE8F49'}, lvc=l=>LVC[l]||'#8A8A88';
 const lsget=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}, lsset=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
-let S={sets:[],plan:null,sys:null,imgs:[],same:[]}, D=null, dirty=false, baseRev='', lockedOut=false, tab='home', toastT=0;
+let S={sets:[],plan:null,rule:null,sys:null,imgs:[],same:[]}, D=null, dirty=false, baseRev='', lockedOut=false, tab='home', toastT=0;
 let pf={q:'',f:'all',lv:'',org:'',lim:60};
 const fmt=n=>(n==null||isNaN(n))?'–':Number(n).toLocaleString('ko-KR'), pct=(a,b)=>b&&a!=null?(a/b*100).toFixed(1)+'%':'–';
 const lvi=l=>{const i=LEVELS.indexOf(l);return i<0?9:i}, ord=s=>(s.year||0)*100+(s.month||0);
@@ -204,11 +206,11 @@ const setKey=s=>s.kind==='post'?'post':[s.kind,s.level,s.no].join('|');
    열쇠가 없으면 두지 않는다. 도면 · 사진은 파일이 아직 올라가지 않았을 수 있어 담지 않는다. [저장]하거나 [버리기]를 누르면 지운다 */
 const Draft=(()=>{let last='',q=Promise.resolve();const db=()=>new Promise((ok,no)=>{const r=indexedDB.open('taestep-ictc-draft',1);r.onupgradeneeded=()=>r.result.createObjectStore('d');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
   const run=async(m,f)=>{const d=await db();try{return await new Promise((ok,no)=>{const t=d.transaction('d',m),r=f(t.objectStore('d'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)})}finally{d.close()}};
-  const body=()=>({sets:S.sets,plan:S.plan,same:S.same||[]}),mark=()=>{last=JSON.stringify(body())};
+  const body=()=>({sets:S.sets,plan:S.plan,rule:S.rule||null,same:S.same||[]}),mark=()=>{last=JSON.stringify(body())};
   const keep=()=>{q=q.then(async()=>{if(!dirty||lockedOut||!TSAccess.hasKey)return;const j=JSON.stringify(body());if(j===last)return;const base=baseRev,secret=await TSAccess.encryptJson(body());if(!dirty)return;await run('readwrite',o=>o.put({base,at:Date.now(),secret},'x'));last=j}).catch(()=>{});return q};
   const drop=()=>{q=q.then(()=>run('readwrite',o=>o.delete('x'))).catch(()=>{});return q};
   const read=async()=>{try{if(lockedOut||!TSAccess.hasKey)return null;const r=await run('readonly',o=>o.get('x'));if(!r)return null;const v=await TSAccess.decryptJson(r.secret);return v&&Array.isArray(v.sets)?{...r,v}:null}catch{return null}};
-  const put=d=>{S.sets=d.v.sets;S.plan=d.v.plan||null;S.same=d.v.same||[];dirty=true;mark();render();setSave('저장하지 않은 변경이 있습니다',true)};
+  const put=d=>{S.sets=d.v.sets;S.plan=d.v.plan||null;if('rule' in d.v)S.rule=d.v.rule;S.same=d.v.same||[];dirty=true;mark();render();setSave('저장하지 않은 변경이 있습니다',true)};
   /* 화면을 열 때: 그 뒤 다른 기기에서 저장한 것이 없으면 바로 되살리고, 있으면 묻는다 */
   const open=async()=>{mark();const d=await read();if(!d)return;const w=new Date(d.at),t=`${w.getMonth()+1}월 ${w.getDate()}일 ${w.toTimeString().slice(0,5)}`;Draft.wait=d;
     if(d.base===baseRev){put(d);banner(`저장하지 않고 닫은 내용(${t})을 되살렸습니다. 다른 기기에서도 보려면 <b>[저장]</b>을 눌러 주세요. <button class="btn sm" data-act="draftdrop">버리기</button>`)}
@@ -284,7 +286,7 @@ function label(s){return s.kind==='post'?'보직자 근무 현황':`${s.level||'
 const periodShort=p=>{const m=String(p||'').match(/'?\d{2}\.\s*\d{1,2}\.\s*\d{1,2}\.?\s*~\s*(?:'?\d{2}\.\s*)?\d{1,2}\.\s*\d{1,2}\.?/);return m?m[0].replace(/\s+/g,' '):''};
 
 /* ── 화면 ── */
-const TABS=[['home','종합'],['edu','교육'],['exam','평가'],['people','인원 찾기'],['post','보직 현황'],['plan','연간 일정'],['sys','훈련 시스템'],['data','자료']];
+const TABS=[['home','종합'],['edu','교육'],['exam','평가'],['rule','제도 안내'],['people','인원 찾기'],['post','보직 현황'],['plan','연간 일정'],['sys','훈련 시스템'],['data','자료']];
 /* 탭 묶음 — 제목을 누르면 접고 펼친다(ts/menu.js 의 fold) */
 const TGRP={edu:'교육 · 평가',people:'인원',plan:'운영 · 자료'};
 function drawTabs(){const t=$('#tabs');t.hidden=false;t.innerHTML=TABS.map(([k,l])=>(TGRP[k]?`<div class="grp">${TGRP[k]}</div>`:'')+`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${l}${k==='data'&&D&&D.warn.length?`<span class="cnt">${D.warn.length}</span>`:''}</button>`).join('');tabSee();requestAnimationFrame(tabSee)}
@@ -295,6 +297,7 @@ PV.onList=o=>go('people',{org:o==='(소속 없음)'?'':o});
 function render(){calc();PV.clear();drawTabs();$('#saveBtn').disabled=!dirty||lockedOut;const m=$('#main');
   if(lockedOut){m.innerHTML=`<section class="card empty"><h3>저장된 자료를 열 수 없습니다</h3><p>이 기기의 관리자 열쇠가 자료를 잠근 열쇠와 다릅니다. TAESTEP 메인에서 관리자로 다시 들어가거나 복구 키로 열쇠를 맞춘 뒤 새로 고쳐 주세요. 덮어쓰지 않도록 저장은 막아 두었습니다.</p></section>`;return}
   if(tab==='sys'){m.innerHTML=ICTCSys.view();foldIn();return}
+  if(tab==='rule'){m.innerHTML=ICTCRule.view();foldIn();return}
   const has=S.sets.length||S.plan;
   if(!has&&tab!=='data'){m.innerHTML=emptyAll();return}
   m.innerHTML=({home:vHome,edu:vEdu,exam:vExam,people:vPeople,post:vPost,plan:vPlan,data:vData}[tab]||vHome)();foldIn();CV.seen();
@@ -344,7 +347,7 @@ function vHome(){const t=D.tot,lv=D.levels;
   const rd=`<section class="card c7"><h2>회차별 평가 결과</h2><div class="tw">${roundTable()}</div></section>`;
   const nx=`<section class="card c5"><h2>다가오는 일정 <small>${S.plan?S.plan.year+'년 운영계획':''}</small></h2>${nextList(5)}</section>`;
   const og=`<section class="card c12"><h2>소속별 현황 <small>가장 최근 명단의 소속 기준 · 실인원</small></h2>${orgBars()}</section>`;
-  return k+`<div class="grid">${fn}${td}${rd}${nx}${og}</div><p class="note" style="text-align:right;margin-top:12px"><button class="btn sm" data-act="copy">현황 글로 복사</button></p>`;
+  return k+`<div class="grid">${ICTCRule.home()}${fn}${td}${rd}${nx}${og}</div><p class="note" style="text-align:right;margin-top:12px"><button class="btn sm" data-act="copy">현황 글로 복사</button></p>`;
 }
 function roundTable(){if(!D.rounds.length)return '<p class="mut">넣은 평가 자료가 없습니다.</p>';const t=D.tot;
   return `<table class="rt"><thead><tr><th>과정</th><th>회차</th><th>시기</th><th class="r">접수</th><th class="r">응시</th><th class="r">결시</th><th class="r">합격</th><th class="r">불합격</th><th class="r">합격률</th><th style="min-width:110px"></th></tr></thead><tbody>${D.rounds.map(r=>`<tr><td>${esc(r.level)}</td><td>제${r.no}회</td><td class="num">${r.year?`${r.year}. ${r.month}.`:''}</td><td class="r" data-l="접수">${fmt(r.applied)}</td><td class="r" data-l="응시">${fmt(r.sat)}</td><td class="r" data-l="결시">${fmt(r.absent)}</td><td class="r" data-l="합격"><b>${fmt(r.pass)}</b></td><td class="r" data-l="불합격">${fmt(r.fail)}</td><td class="r rate">${r.sat==null?'결과 전':pct(r.pass,r.sat)}</td><td class="bar">${r.sat&&r.pass!=null?`${CV.mini(r.pass,r.fail)}`:''}</td></tr>`).join('')}
@@ -449,9 +452,9 @@ function summaryText(){const t=D.tot,L=[];L.push(`지휘역량강화센터 현�
 
 /* ── 자료 넣기 ── */
 let xlsxP=null;const loadXLSX=()=>xlsxP||(xlsxP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='ts/vendor/sheetjs/xlsx.full.min.js';s.onload=()=>ok(window.XLSX);s.onerror=()=>{xlsxP=null;no(new Error('엑셀 읽기 도구를 받지 못했습니다(인터넷 연결 확인)'))};document.head.appendChild(s)}));
-async function importFiles(files){if(!files.length)return;setSave('읽는 중…');const rep={add:0,rep:0,same:0,plan:0,sys:0,pic:0,bad:[]};
+async function importFiles(files){if(!files.length)return;setSave('읽는 중…');const rep={add:0,rep:0,same:0,plan:0,rule:0,sys:0,pic:0,bad:[]};
   const one=async(name,buf)=>{try{if(ICTCPics.is(name,buf)){if(await ICTCPics.add(name,buf))rep.pic++;else rep.same++;return}
-      if(/\.json/i.test(name)||new Uint8Array(buf,0,Math.min(1,buf.byteLength))[0]===123){const j=JSON.parse(new TextDecoder().decode(buf));if(j&&j.kind==='ictc-plan'){takePlan(j.plan);rep.plan++;return}await ICTCSys.take(j);rep.sys++;return}
+      if(/\.json/i.test(name)||new Uint8Array(buf,0,Math.min(1,buf.byteLength))[0]===123){const j=JSON.parse(new TextDecoder().decode(buf));if(j&&j.kind==='ictc-plan'){takePlan(j.plan);rep.plan++;return}if(j&&j.kind==='ictc-rule'){ICTCRule.take(j);rep.rule++;return}await ICTCSys.take(j);rep.sys++;return}
       if(/\.hwpx$/i.test(name)){const p=await ICTCParse.parsePlan(name,buf);if(!p.items.length)return rep.bad.push(name+' (일정표를 찾지 못함)');takePlan(p,true);rep.plan++;return}
       if(/\.zip$/i.test(name)){const fl=await ICTCParse.unzip(buf);for(const f of fl)if(/\.(xlsx|xls|hwpx|jpe?g|png|webp)$/i.test(f.name))await one(f.name,f.data.buffer.slice(f.data.byteOffset,f.data.byteOffset+f.data.byteLength));return}
       if(!/\.(xlsx|xls)$/i.test(name))return rep.bad.push(name+' (지원하지 않는 형식)');
@@ -460,10 +463,10 @@ async function importFiles(files){if(!files.length)return;setSave('읽는 중…
       for(const s of sets){delete s.title;delete s.sheet;const k=setKey(s),i=S.sets.findIndex(x=>setKey(x)===k);if(i<0){S.sets.push(s);rep.add++}else if(JSON.stringify(S.sets[i].rows)===JSON.stringify(s.rows)&&JSON.stringify(S.sets[i].summary||null)===JSON.stringify(s.summary||null))rep.same++;else{S.sets[i]=s;rep.rep++}}
     }catch(e){rep.bad.push(name+' ('+(e&&e.message||'읽지 못함')+')')}};
   for(const [i,f] of files.entries()){if(files.length>1)setSave(`읽는 중 ${i+1}/${files.length}…`);await one(f.name,await f.arrayBuffer())}
-  if(rep.add||rep.rep||rep.plan||rep.sys||rep.pic){dirty=true;setSave('저장하지 않은 변경이 있습니다',true)}else setSave(dirty?'저장하지 않은 변경이 있습니다':'바뀐 것이 없습니다',dirty);
-  const msg=[rep.add?`새 명단 ${rep.add}개`:'',rep.rep?`바뀐 명단 ${rep.rep}개`:'',rep.same?`같은 내용 ${rep.same}개 건너뜀`:'',rep.plan?'연간 일정 1개':'',rep.sys?'훈련 시스템 안내 1개':'',rep.pic?`사진 ${rep.pic}장`:'',rep.bad.length?`못 읽은 파일 ${rep.bad.length}개`:''].filter(Boolean).join(' · ');
-  toast(msg||'읽을 수 있는 자료가 없습니다');if(rep.bad.length)banner('읽지 못한 파일: '+rep.bad.map(esc).join(' / ')+' <button class="btn sm" data-act="hide-banner">닫기</button>');
-  if(rep.sys)go('sys');else if(rep.pic&&ICTCPics.into)render();else if(rep.pic&&!rep.add&&!rep.rep&&!rep.plan){go('data');TSCards.show($('#pics')).scrollIntoView({block:'center'})}else if(tab==='data'||(!rep.add&&!rep.rep&&!rep.plan))render();else go(tab==='home'||tab==='data'?'home':tab);
+  if(rep.add||rep.rep||rep.plan||rep.rule||rep.sys||rep.pic){dirty=true;setSave('저장하지 않은 변경이 있습니다',true)}else setSave(dirty?'저장하지 않은 변경이 있습니다':'바뀐 것이 없습니다',dirty);
+  const msg=[rep.add?`새 명단 ${rep.add}개`:'',rep.rep?`바뀐 명단 ${rep.rep}개`:'',rep.same?`같은 내용 ${rep.same}개 건너뜀`:'',rep.plan?'연간 일정 1개':'',rep.rule?'제도 안내 1개':'',rep.sys?'훈련 시스템 안내 1개':'',rep.pic?`사진 ${rep.pic}장`:'',rep.bad.length?`못 읽은 파일 ${rep.bad.length}개`:''].filter(Boolean).join(' · ');
+  toast(rep.rule?msg.replace('제도 안내 1개','제도 안내를 넣었습니다')+' · [저장]을 눌러야 남습니다':msg||'읽을 수 있는 자료가 없습니다');if(rep.bad.length)banner('읽지 못한 파일: '+rep.bad.map(esc).join(' / ')+' <button class="btn sm" data-act="hide-banner">닫기</button>');
+  if(rep.rule)go('rule');else if(rep.sys)go('sys');else if(rep.pic&&ICTCPics.into)render();else if(rep.pic&&!rep.add&&!rep.rep&&!rep.plan){go('data');TSCards.show($('#pics')).scrollIntoView({block:'center'})}else if(tab==='data'||(!rep.add&&!rep.rep&&!rep.plan))render();else go(tab==='home'||tab==='data'?'home':tab);
 }
 
 /* ── 저장 · 불러오기 ── */
@@ -471,22 +474,22 @@ async function fetchPublic(){try{const r=await fetch(DATA+'?t='+Date.now(),{cach
 async function loadFile(){let f=await fetchPublic();const mine=lsget(LSS);if(mine&&mine.file&&Date.now()-mine.at<20*60000&&(!f||(mine.file.modified||'')>(f.modified||'')))f=mine.file;return f}
 async function remoteFile(){const c=TSStore.repo();let r;try{r=await fetch(`https://api.github.com/repos/${c.owner}/${c.repo}/contents/taestep/${DATA}?ref=${encodeURIComponent(c.branch)}&t=${Date.now()}`,{headers:Object.assign({Accept:'application/vnd.github.raw+json'},c.token?{Authorization:'Bearer '+c.token}:{})})}catch{throw Object.assign(new Error('인터넷 연결을 확인해 주세요'),{code:'offline'})}
   if(r.status===404)return null;if(!r.ok)throw Object.assign(new Error(r.status===401?'GitHub 토큰이 만료되었거나 틀렸습니다':'GitHub 에서 최신 내용을 읽지 못했습니다'),{code:r.status===401?'notoken':'net'});return r.json()}
-async function applyFile(f){baseRev=f?(f.modified||''):'';if(!f||!f.secret){S={sets:[],plan:null,sys:null,imgs:[],same:[]};return}
-  const o=await TSAccess.decryptJson(f.secret);if(!o){lockedOut=true;return}S={sets:Array.isArray(o.sets)?o.sets:[],plan:o.plan||null,sys:o.sys||null,imgs:Array.isArray(o.imgs)?o.imgs:[],same:Array.isArray(o.same)?o.same:[]}}
+async function applyFile(f){baseRev=f?(f.modified||''):'';if(!f||!f.secret){S={sets:[],plan:null,rule:null,sys:null,imgs:[],same:[]};return}
+  const o=await TSAccess.decryptJson(f.secret);if(!o){lockedOut=true;return}S={sets:Array.isArray(o.sets)?o.sets:[],plan:o.plan||null,rule:o.rule||null,sys:o.sys||null,imgs:Array.isArray(o.imgs)?o.imgs:[],same:Array.isArray(o.same)?o.same:[]}}
 async function ensureKey(){if(TSAccess.hasKey)return;await TSAccess.setLocked(TSAccess.locked());await new Promise(r=>TSAccess.showKey(r))}
 async function saveNow(){if(!dirty||lockedOut)return;const btn=$('#saveBtn');btn.disabled=true;setSave('저장 중…');
   try{if(!TSStore.repo().token)throw Object.assign(new Error('GitHub 연결이 필요합니다'),{code:'notoken'});
     const remote=await remoteFile();
     if(remote&&(remote.modified||'')!==baseRev&&!await TSAsk.ok('다른 기기에서 먼저 저장한 내용이 있습니다\n덮어쓰면 그쪽에서 저장한 내용이 지금 화면의 내용으로 바뀝니다.\n저장하지 않고 새로 고치면 그쪽 내용을 받습니다.',{ok:'덮어쓰기',no:'저장하지 않기',danger:true})){setSave('저장하지 않았습니다',true);btn.disabled=false;return}
     await ensureKey();await ICTCSys.upload();setSave('저장 중…');
-    const file={app:'taestep-ictc',v:1,modified:new Date().toISOString(),n:S.sets.length,secret:await TSAccess.encryptJson({sets:S.sets,plan:S.plan,sys:S.sys,imgs:S.imgs,same:S.same||[]})};
+    const file={app:'taestep-ictc',v:1,modified:new Date().toISOString(),n:S.sets.length,secret:await TSAccess.encryptJson({sets:S.sets,plan:S.plan,rule:S.rule||null,sys:S.sys,imgs:S.imgs,same:S.same||[]})};
     await TSStore.filePut(DATA,JSON.stringify(file)+'\n','ICTC BOARD 저장');
     baseRev=file.modified;const back=await remoteFile().catch(()=>null);if(!back||back.modified!==file.modified)throw new Error('올린 뒤 확인하지 못했습니다. 잠시 뒤 다시 저장해 주세요');
     lsset(LSS,{at:Date.now(),file});baseRev=file.modified;dirty=false;Draft.drop();banner('');render();setSave('저장됨 '+new Date().toTimeString().slice(0,5)+' · 다른 기기에는 2~5분 뒤 보입니다');saveBox();
   }catch(e){btn.disabled=false;const m=e&&e.message||'잠시 후 다시 해 주세요';setSave('저장 실패: '+m,true);saveBox(m,!!e&&(e.code==='notoken'||/토큰/.test(m)))}}
 /* 저장 결과는 가운데 창으로 알린다(머리줄의 작은 글자만으로는 실패를 놓친다) */
 /* 창이 언제 것인지, 무엇이 담겼는지 보이게 한다(예전 창을 새 저장으로 잘못 보는 일을 막음) */
-function savedWhat(){const y=S.sys,L=[`교육 · 평가 자료 ${S.sets.length}개`];if(S.plan)L.push('연간 일정');if(y)L.push(`훈련 시스템 도면 ${(y.files||[]).length}개 · 그림 ${(y.pics||[]).length}장`);if((S.imgs||[]).length)L.push(`사진 ${S.imgs.length}장`);return L.join(' / ')}
+function savedWhat(){const y=S.sys,L=[`교육 · 평가 자료 ${S.sets.length}개`];if(S.plan)L.push('연간 일정');if(S.rule)L.push('제도 안내');if(y)L.push(`훈련 시스템 도면 ${(y.files||[]).length}개 · 그림 ${(y.pics||[]).length}장`);if((S.imgs||[]).length)L.push(`사진 ${S.imgs.length}장`);return L.join(' / ')}
 function saveBox(why,tok){let d=$('#svBox');if(!d){d=document.createElement('dialog');d.id='svBox';document.body.append(d)}
   d.innerHTML=why?`<h2>저장되지 않았습니다</h2><p>${esc(why)}</p>${tok?`<ol><li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 토큰 만들기</a>를 엽니다.</li><li>Repository access 에서 <b>Only select repositories → ${esc(TSStore.repo().repo)}</b> 를 고릅니다.</li><li>Permissions 에서 <b>Contents → Read and write</b> 로 하고 만듭니다.</li><li>나온 글자를 아래에 붙여 넣습니다.</li></ol><input id="tkIn" type="text" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore aria-label="GitHub 토큰">`:''}<p class="mut">이 창을 닫아도 넣은 자료는 화면에 남아 있습니다. 새로 고치면 사라집니다.</p><div class="row"><button class="btn primary" data-act="${tok?'settoken':'resave'}">${tok?'연결하고 저장':'다시 저장'}</button><button class="btn" data-act="svclose">닫기</button></div>`
     :`<h2>저장했습니다</h2><p><b>${new Date().toTimeString().slice(0,5)} 저장</b> · ${savedWhat()}</p><p>GitHub 에 올라간 것까지 확인했습니다. 다른 기기에서는 2~5분 뒤 보입니다.</p><div class="row"><button class="btn primary" data-act="svclose">확인</button></div>`;
@@ -501,7 +504,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-tab]
   switch(t.dataset.act){
     case 'pick':$('#pick').click();break;
     case 'more':pf.lim+=100;render();break;
-    case 'clear':if(await TSAsk.ok('넣은 명단과 연간 일정을 모두 뺄까요?\n[저장]을 눌러야 저장된 내용에서도 빠집니다.',{ok:'모두 빼기',danger:true})){S={sets:[],plan:null,sys:S.sys,imgs:S.imgs,same:[]};dirty=true;setSave('저장하지 않은 변경이 있습니다',true);render()}break;
+    case 'clear':if(await TSAsk.ok('넣은 명단과 연간 일정을 모두 뺄까요?\n[저장]을 눌러야 저장된 내용에서도 빠집니다.',{ok:'모두 빼기',danger:true})){S={sets:[],plan:null,rule:S.rule,sys:S.sys,imgs:S.imgs,same:[]};dirty=true;setSave('저장하지 않은 변경이 있습니다',true);render()}break;
     case 'copy':navigator.clipboard.writeText(summaryText()).then(()=>toast('현황을 복사했습니다(이름 없이 숫자만)'),()=>toast('복사하지 못했습니다'));break;
     case 'hide-banner':banner('');break;
     case 'draftput':Draft.put(Draft.wait);banner('');break;
@@ -534,7 +537,7 @@ async function boot(){
   addEventListener('drop',e=>{if(!hasF(e)||lockedOut)return;e.preventDefault();dragN=0;$('#drop').hidden=true;importFiles([...e.dataTransfer.files])});
   addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 }
-boot();
+boot().finally(TSShow);
 </script>
 </body>
 </html>
