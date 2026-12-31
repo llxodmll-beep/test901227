@@ -168,3 +168,9 @@
 .jv-st .jv-ms { z-index: 51; }
 .jv-sy p { min-height: max(1.4em, var(--ln, 0px)); } .jv-sy.hint:not(.ls) p { min-height: max(2.76em, var(--ln, 0px)); } /* 인사말은 두 줄이 된다 — 첫 줄만 나온 동안에도 두 줄 자리를 둔다(2026-12-31) */
 .gate.jv.opn #jv-core { -webkit-mask-image: radial-gradient(closest-side, #000 80%, transparent 99%); mask-image: radial-gradient(closest-side, #000 80%, transparent 99%); } /* 불꽃 고리가 펼쳐지는 처음 2초: 흩어진 선이 그림판 네모 끝에서 잘려 보이지 않게(2026-12-31) */
+
+/* AI 대화 연결(2026-12-31) — 단추는 「목소리」 옆, 휴대전화는 자리가 좁아 「AI」만. 연결되면 주황 테두리 */
+.jv-ga[hidden] { display: none; } .jv-ga.on { border-color: #F0863A; } @media (max-width: 700px) { .jv-ga { right: 77px; padding: 0; width: 44px; } .jv-ga b { display: none; } } 
+.jv-ga b { font: inherit; } .jv-op .gs i { width: auto; padding: 0 8px; font-size: 14px; }
+.ai-set { max-width: 520px; line-height: 1.6; } .ai-set h2 { margin: 0 0 12px; font-size: 20px; } .ai-set p, .ai-set li { margin: 0 0 10px; font-size: 16px; } .ai-set ol { margin: 0 0 12px; padding-left: 22px; } .ai-set a { color: #F8F8F6; text-decoration: underline; text-underline-offset: 3px; } .ai-set .ai-w { padding-left: 12px; border-left: 3px solid #F0863A; } .ai-set .ai-s { font-size: 14px; color: #B9B9B5; }
+.ai-set #aiK { width: 100%; box-sizing: border-box; min-height: 44px; font-size: 16px; } .ai-ck { display: flex; gap: 10px; align-items: center; min-height: 44px; font-size: 16px; cursor: pointer; } .ai-ck input { flex: none; width: 22px; height: 22px; accent-color: #F0863A; } .ai-set .btn { min-height: 44px; font-size: 16px; }
