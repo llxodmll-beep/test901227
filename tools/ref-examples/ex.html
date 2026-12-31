@@ -275,6 +275,39 @@ D.center = function () {
   } };
 };
 
+/* 8) 계속 도는 것 ↔ 한 번만 가는 것 — 같은 5초를 되풀이하면 왼쪽은 티가 안 나고 오른쪽은 차가 처음으로 튄다(069 · 4장) */
+D.loopsort = function () {
+  size(1700, 290); st.style.background = '#fff';
+  var PW = 838, PH = 290, L = 5, GY = 214;
+  var ENGH = '<div style="left:0;top:14%;width:100%;height:68%;background:#C8322B;border-radius:5%"></div><div style="left:0;top:14%;width:26%;height:40%;background:#DCE6F2;border:4px solid #C8322B;border-radius:6%"></div><div style="left:30%;top:46%;width:66%;height:8%;background:#F4F1EA"></div><div style="left:10%;top:68%;width:18%;height:32%;background:#1B2B44;border-radius:50%"></div><div style="left:70%;top:68%;width:18%;height:32%;background:#1B2B44;border-radius:50%"></div>';
+  function pane(x, lab, tag, tc) {
+    var o = {}; o.el = box(st, x, 0, PW, PH, 'overflow:hidden;border-radius:12px;background:#DCE6F2;');
+    box(o.el, 0, GY, PW, PH - GY, 'background:#C9CFD8;');
+    var b = box(o.el, 560, 96, 230, GY - 96, 'background:#5A6A84;background-image:repeating-linear-gradient(0deg,rgba(90,106,132,0) 0 26px,#5A6A84 26px 44px),repeating-linear-gradient(90deg,#9FB0C8 0 30px,#5A6A84 30px 46px);');
+    box(o.el, 606, 122, 30, 26, 'background:' + OR + ';');
+    o.puff = [0, 1, 2, 3, 4, 5].map(function () { return box(o.el, 0, 0, 10, 10, 'background:#55606F;border-radius:50%;'); });
+    o.eng = box(o.el, 0, GY - 92, 230, 100, ''); o.eng.innerHTML = ENGH;
+    o.bea = box(o.eng, 96, 0, 40, 14, 'background:#E24B4B;border-radius:4px 4px 0 0;');
+    txt(o.el, 16, 14, 400, 44, lab, 26, 'font-weight:800;color:#fff;background:rgba(11,27,51,.86);border-radius:8px;text-align:center;');
+    o.tag = txt(o.el, 16, 222, 300, 40, tag, 25, 'font-weight:800;color:#fff;background:' + tc + ';border-radius:8px;text-align:center;');
+    box(o.el, 16, PH - 22, PW - 32, 6, 'background:rgba(11,27,51,.18);border-radius:3px;');
+    o.bar = box(o.el, 16, PH - 22, 10, 6, 'background:' + NAVY + ';border-radius:3px;'); o.hd = box(o.el, 0, PH - 27, 16, 16, 'background:' + OR + ';border-radius:8px;');
+    return o;
+  }
+  var a = pane(0, '계속 도는 것 · 연기와 경광등', '이음매가 안 보인다', '#1F7A4D'), b = pane(PW + 24, '한 번만 가는 것 · 달려오는 차', '처음으로 튄다', '#C8322B');
+  function common(o, s) {
+    o.puff.forEach(function (p, i) { var u = (s / 2.5 + i / 6) % 1, r = 18 + 34 * u; p.style.left = (621 + 46 * u + 10 * Math.sin(u * 6 + i) - r / 2) + 'px'; p.style.top = (122 - 104 * u - r / 2) + 'px'; p.style.width = p.style.height = r + 'px'; p.style.opacity = 0.75 * Math.sin(Math.PI * u); });
+    o.bea.style.background = Math.floor(s * 2) % 2 ? '#3D7BE0' : '#E24B4B';
+    var k = s / L; o.bar.style.width = (PW - 32) * k + 'px'; o.hd.style.left = (16 + (PW - 32) * k - 8) + 'px';
+  }
+  return { dur: L * 2, rest: 0.6, draw: function (t) {
+    var s = t % L; common(a, s); common(b, s);
+    a.eng.style.left = '300px'; b.eng.style.left = lerp(-250, 300, eo(sg(s, 0.2, 3.4))) + 'px';
+    var j = 1 - sg(s, 0.9, 1.3); a.tag.style.opacity = b.tag.style.opacity = j;
+    b.el.style.boxShadow = 'inset 0 0 0 ' + (s < 0.5 ? 5 : 0) + 'px #C8322B';
+  } };
+};
+
 var d = (D[name] || D.menu3)(), t0 = null;
 window.setup = function () { return { w: W, h: H, dur: d.dur, rest: d.rest }; };
 window.seek = function (t) { d.draw(t); };
