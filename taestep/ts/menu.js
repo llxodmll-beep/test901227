@@ -57,7 +57,7 @@ html.field .tsm-side{display:none}@media print{.tsm-side{display:none!important}
   const groups = [
     ['', [['home', '홈', './', 0, 'TAESTEP 홈', '첫 화면으로', '']]],
     ['훈련 · 교육', [['deck', '교안', './#slides', 0, 'COMMAND DECK', '교안 만들기 · 고치기 · 발표', '1'], ['drone', '드론', 'drone.html', 1, 'DRONE MASTER', '드론교육 운영 · 지정 준비', '2'], ['library', '자료실', 'library.html', 0, '자료실', '교육 자료 보기 · 내려받기', '3'], ['skin', '스킨', 'skins.html', 0, '스킨 레퍼런스', '교안 색 한 벌 고르기 · 대비 확인', '9']]],
-    ['현장지휘', [['indoor', '지도', 'indoor.html', 1, 'INDOOR MAP', '실내 드론 투입 지도', '4'], ['ictc', '센터', 'ictc.html', 1, 'ICTC BOARD', '자격인증 교육 · 평가 현황', '5']]],
+    ['현장지휘', [['indoor', '지도', 'indoor.html', 1, 'INDOOR MAP', '실내 드론 투입 지도', '4'], ['ictc', '센터', 'ictc.html', 1, 'ICTC BOARD', '자격인증 교육 · 평가 현황', '5'], ['manual', '매뉴얼', 'manual.html', 0, '자격인증제 매뉴얼', '현장지휘관 자격인증제 운영매뉴얼 보기', '']]],
     ['업무', [['doc', '문서', 'doc.html', 1, 'DOC MASTER', '보고서 · 계획서 보관 · 찾기', '6'], ['send', '전송', 'send.html', 1, 'FILE SEND', '업무 PC ↔ 휴대폰 파일', '7'], ['meet', '회의록', 'https://claude.ai/artifact/T8c6XeZWqZsXo98U24Lv8P', 1, 'MEETING NOTE', '회의 받아쓰기 · 회의록(새 창)', '8']]]
   ];
   /* 각 화면 안쪽 메뉴(교안 목록 왼쪽 · 드론 왼쪽 · 문서함 · 센터 탭)를 전체 메뉴 판과 같은 형식으로:
@@ -157,7 +157,7 @@ html body :is(.modal .sheet,dialog) .pf+:not(.pf){margin-top:14px}
     for (let i = 0; i < 60; i++) if (i < k) on += tick(i, 37, 48); else off += tick(i, i % 15 ? 41 : 37, 48);
     return `<svg class="ts-dial" viewBox="0 0 100 100" aria-hidden="true"><path class="t" d="${off}"/><circle class="r" cx="50" cy="50" r="30"/>${on ? `<path class="${wait ? 'o s' : 'o'}" d="${on}"/>` : ''}</svg>`; };
   /* 메뉴 상징 = 메인과 같은 입체 미니어처(tools/hub-mini/make.py). 그림을 고치면 판 이름(-b, -c)을 올리고 index.html · sw.js 도 함께 바꾼다 */
-  const MINI = { home: 'home-t', deck: 'deck-t', drone: 'drone-t', library: 'library-t', skin: 'skins-t', indoor: 'indoor-t', ictc: 'ictc-t', doc: 'doc-t', send: 'send-t', meet: 'note-t' };
+  const MINI = { home: 'home-t', deck: 'deck-t', drone: 'drone-t', library: 'library-t', skin: 'skins-t', indoor: 'indoor-t', ictc: 'ictc-t', manual: 'manual-a', doc: 'doc-t', send: 'send-t', meet: 'note-t' };
   const mini = (k, lazy) => `<img src="ts/art/mini-${MINI[k]}.webp" alt="" width="224" height="224" decoding="async" draggable="false"${lazy ? ' loading="lazy"' : ''}>`;
   /* 누르는 순간의 반응(4회차): 살짝 눌리고 한 단계 밝아진다. 지금 화면 · 고른 칸(흰 바탕)은 한 단계 어두워진다 */
   const st7 = document.createElement('style'); st7.textContent = `.tsm a,.tsm button,.tsm-it,.tsm-x{-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,scale .16s cubic-bezier(.2,.8,.2,1)}
@@ -213,7 +213,7 @@ html .tsm-ls .tsm-gt{margin:4px 0 0}html .tsm-ls .tsm-it{margin:4px 0 0}html .ts
 @media (pointer:coarse){.tsm-ls.more+.tsm-ft{font-size:0}.tsm-ls.more+.tsm-ft::before{content:'↓ 아래에 메뉴가 더 있습니다';font-size:12.5px}}`; document.head.appendChild(st5);
   /* 메뉴 줄 자리 고정(2026-12-29 정기 8회차 · 보편적): 넓은 화면에서는 어느 화면이든 아래로 내려도 메뉴 줄이 위에 남고, 화면을 옮겨도 같은 자리에 있다.
      전에는 드론 · 지도 · 센터만 메뉴가 함께 사라졌다. 위에 붙는 다른 줄(센터 탭 · 드론 왼쪽 메뉴 등)은 머리줄 높이(--tsmh)만큼 아래에 붙는다. 휴대폰 · 낮은 화면은 자리가 아까워 전처럼 함께 올라간다 */
-  if (/^(drone|doc|indoor|ictc|send|library|skin)$/.test(cur)) { const R = document.documentElement, H = document.querySelector('header.top'), st8 = document.createElement('style'); R.classList.add('tsm-pg'); st8.textContent = `@media screen and (min-width:901px) and (min-height:521px){html.tsm-pg{scroll-padding-top:calc(var(--tsmh,65px) + 10px)}html.tsm-pg:not(.field) header.top{position:sticky;top:0;z-index:20;padding:10px max(18px,env(safe-area-inset-right,0px)) 10px max(18px,env(safe-area-inset-left,0px))}
+  if (/^(drone|doc|indoor|ictc|send|library|skin|manual)$/.test(cur)) { const R = document.documentElement, H = document.querySelector('header.top'), st8 = document.createElement('style'); R.classList.add('tsm-pg'); st8.textContent = `@media screen and (min-width:901px) and (min-height:521px){html.tsm-pg{scroll-padding-top:calc(var(--tsmh,65px) + 10px)}html.tsm-pg:not(.field) header.top{position:sticky;top:0;z-index:20;padding:10px max(18px,env(safe-area-inset-right,0px)) 10px max(18px,env(safe-area-inset-left,0px))}
 html.tsm-pg :is(#alertsCard,#pointCard){scroll-margin-top:0}
 html.tsm-pg nav.tabs,html.tsm-pg[data-tsm=drone] nav.side,html.tsm-pg .stdbar{top:var(--tsmh,65px)}html.tsm-pg[data-tsm=drone] nav.side{min-height:calc(100vh - var(--tsmh,65px))}}
 /* 좁은 · 낮은 화면(2026-12-30 정기 11회차 · 완성도): 메뉴 줄이 화면마다 왼쪽 16~20 · 위 2~12px 로 달라 메뉴를 옮길 때 흔들리고, 다음 줄의 제목이 메뉴에 붙었다. 일곱 화면 모두 왼쪽 16 · 위 8px, 다음 줄과 10px */
