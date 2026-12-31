@@ -1,0 +1,2 @@
+$imagegen
+Edit the FIRST image in.png: the near hand no longer holds a radio. Remove the radio and antenna; that gloved hand hangs relaxed and empty beside his hip, thumb towards the front, five fingers. A radio is clipped to his chest strap instead. Everything else of the man stays pixel-identical: same place, same size, same stretched other arm, same face, helmet, single silver cylinder, boots. Background stays one flat pure chroma green #00FF00, no shadow. No text. Do one generation pass. Output 16:9, save it as out.png in this folder. Do not draw it with code.

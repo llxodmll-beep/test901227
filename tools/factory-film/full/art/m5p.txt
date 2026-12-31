@@ -1,0 +1,2 @@
+$imagegen
+Edit the FIRST image in.png: remove ONLY the two blue-helmet men in the foreground and their reflections. Fill their places with the wet reflective asphalt, the kerb line and lamp reflections continuing naturally. Everything else (warehouse, fire, smoke, five vehicles, the four small firefighters, hoses, sky, yellow line) stays pixel-identical in place. No text except existing "119". Do one generation pass. Output 16:9, save it as out.png in this folder. Do not draw it with code.

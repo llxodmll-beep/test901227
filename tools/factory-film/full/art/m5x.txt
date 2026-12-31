@@ -1,0 +1,5 @@
+$imagegen
+Edit the FIRST image in.png (an 8-frame walk cycle sprite sheet, 4 columns x 2 rows). Change ONLY the two figures in the 4th column. They currently march with the knee lifted too high. Redraw them as the natural late-swing phase of a relaxed brisk walk, between the passing pose of column 3 and the heel-strike pose of column 1 of the other row:
+- top row, 4th figure: standing on the leg he stands on now, the other leg swings forward LOW, knee only slightly bent, the boot about 8 centimetres above the ground, toe slightly up, well below the standing knee.
+- bottom row, 4th figure: the same with the legs swapped, exactly as its standing leg is now.
+Same head, helmet, torso, radio hand, free arm, size, position in the cell and foot baseline as before. All six other figures stay pixel-identical. Background one flat pure chroma green #00FF00, no shadow. No text. Do one generation pass. Output 16:9, save it as out.png in this folder. Do not draw it with code.

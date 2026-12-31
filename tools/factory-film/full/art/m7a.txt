@@ -1,0 +1,2 @@
+$imagegen
+Edit the FIRST image in.png: keep the seven running crew members exactly as they are, same positions, sizes, poses, faces, and gear. Remove the commander, vehicles, road, sky and splashes. Every pixel that is not one of these people is one flat pure chroma green #00FF00: no shadow, no floor, no splash, no glow, no gradient, crisp clean outlines, and nothing green on the people. Hidden parts of feet or hands are completed. No text except existing "119". Do one generation pass. Output 16:9, save it as out.png in this folder. Do not draw it with code.

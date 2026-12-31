@@ -1,0 +1,2 @@
+$imagegen
+Edit the FIRST image in.png. It is the next animation key frame of the same shot, about half a second later, so changes are SMALL. Right man: his mouth is closed between two words, chin a little lower. Left man (from behind): his head is tilted down very slightly in a nod. Everything else in the picture stays pixel-identical in place, same framing, same light, same render. Hands stay anatomically correct with five fingers. No new text. Do one generation pass. Output 16:9, save it as out.png in this folder. Do not draw it with code.

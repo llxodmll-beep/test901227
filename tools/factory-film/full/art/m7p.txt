@@ -1,0 +1,2 @@
+$imagegen
+Edit the FIRST image in.png: remove ONLY the seven running crew members, their water splashes and their reflections. Fill their places with the wet reflective road, lamp and red-light reflections and the lower parts of the vehicles continuing naturally. The four vehicles, sky, and the blue-helmet commander in the right foreground stay pixel-identical in place. No text except existing "119". Do one generation pass. Output 16:9, save it as out.png in this folder. Do not draw it with code.
