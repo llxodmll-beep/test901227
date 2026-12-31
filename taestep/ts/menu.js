@@ -227,7 +227,9 @@ html .tsm .tsm-all.on.on{background:#F8F8F6;color:#121314}html .tsm .tsm-all.on.
      · 휴대전화 = [≡ 지금 화면] 단추 하나. 옆으로 밀어 찾지 않고, 눌러서 전체 메뉴를 한눈에 본다. 같은 말이던 화면 제목 줄을 없앴다
      · 전체 메뉴 = 넓은 화면은 위에서 내려오는 한 장(묶음 = 세로 칸), 휴대전화는 왼쪽 판. 접지 않는다. 우리말 이름 먼저, 정식 이름은 작게
      · 순서 · 칸 수 · 주소는 그대로 */
-  const st9 = document.createElement('style'); st9.textContent = `html .ts-rule.ts-rule{display:none}
+  /* 이 기기에 관리자로 들어온 기록이 있으면 확인을 기다리지 않고 관리자 메뉴 모양으로 먼저 그린다(2027-01-01 정기 24회차) — 전에는 네 칸이었다가 아홉 칸으로 늘며 밀렸다. 보이는 것만 먼저일 뿐, 화면을 여는 권한은 각 화면의 access.js 가 전처럼 확인한다 */
+  try { if (localStorage.getItem('taestep:admin')) document.documentElement.classList.add('tsm-adm'); } catch (e) { }
+  const st9 = document.createElement('style'); st9.textContent = `html .ts-rule.ts-rule{display:none}html.tsm-adm:not(.is-guest) .tsm a[data-adm]{display:inline-flex}
 html .tsm.t2.t2{align-items:center;gap:2px;margin:0;padding:0;border:0;border-radius:0;background:none}
 html .tsm.t2.t2 a,html .tsm.t2.t2 .tsm-all{position:relative;flex:none;flex-direction:row;justify-content:center;gap:0;box-sizing:border-box;min-width:40px;min-height:44px;padding:0 11px;border-radius:8px;background:none;color:#BDBDB9;font-size:15px;font-weight:600;line-height:1}
 html .tsm.t2.t2 .tsm-all{gap:8px;margin-right:6px;padding:0 12px;color:#F2F2F0;background:rgba(255,255,255,.07)}html .tsm.t2.t2 .tsm-all svg{width:18px;height:18px}html .tsm.t2.t2 .tsm-all span,html .tsm.t2.t2 .tsm-now{display:none}
@@ -238,16 +240,19 @@ html .tsm.t2.t2 .tsm-all.on.on .tsm-now{display:inline;font-weight:700}
 @media (max-width:1599px){html .hm-top .tsm.t2.t2 a{padding:0 8px;font-size:15px}html .hm-top .tsm.t2.t2 a.on::after{left:8px;right:8px}}
 @media (min-width:901px) and (max-width:1365px){html[data-tsm=drone] header.top h1 .sub{display:none}}@media (min-width:901px) and (max-width:1200px){html[data-tsm=drone] header.top h1{display:none}}
 @media (min-width:701px) and (max-width:1080px){html .tsm.t2.t2 a{padding:0 8px}html .tsm.t2.t2 a.on::after{left:8px;right:8px}}
-@media (max-width:700px){html.is-admin .tsm.t2.t2{display:inline-flex;flex:none;width:auto;max-width:none;overflow:visible;-webkit-mask-image:none;mask-image:none}html.is-admin .tsm.t2.t2 a{display:none}html.is-admin .tsm.t2.t2 .tsm-all{position:relative;margin:0;box-shadow:none;background:rgba(255,255,255,.08)}html.is-admin .tsm.t2.t2 .tsm-now{display:inline;font-size:17px;font-weight:700;color:#fff}html.is-admin .tsm.t2.t2 .tsm-all.on::after{display:none}
+@media (max-width:700px){html:is(.is-admin,.tsm-adm:not(.is-guest)) .tsm.t2.t2{display:inline-flex;flex:none;width:auto;max-width:none;overflow:visible;-webkit-mask-image:none;mask-image:none}html:is(.is-admin,.tsm-adm:not(.is-guest)) .tsm.t2.t2 a{display:none}html:is(.is-admin,.tsm-adm:not(.is-guest)) .tsm.t2.t2 .tsm-all{position:relative;margin:0;box-shadow:none;background:rgba(255,255,255,.08)}html:is(.is-admin,.tsm-adm:not(.is-guest)) .tsm.t2.t2 .tsm-now{display:inline;font-size:17px;font-weight:700;color:#fff}html:is(.is-admin,.tsm-adm:not(.is-guest)) .tsm.t2.t2 .tsm-all.on::after{display:none}
 html.is-guest .tsm.t2.t2 .tsm-all{padding:0 11px}html.is-guest .tsm.t2.t2 a{padding:0 9px}
-html.tsm-pg.is-admin:not(.field) header.top>:has(>.tsm){flex:0 0 auto;width:auto;max-width:none}html.tsm-pg.is-admin:not(.field) header.top :has(>.tsm)>:is(h1,.tag){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-html.is-admin .hm-top.hm-top .tsm.t2.t2{order:-1}html.is-admin .hm-top.hm-top .brand{display:none}}
+html.tsm-pg:is(.is-admin,.tsm-adm:not(.is-guest)):not(.field) header.top>:has(>.tsm){flex:0 0 auto;width:auto;max-width:none}html.tsm-pg:is(.is-admin,.tsm-adm:not(.is-guest)):not(.field) header.top :has(>.tsm)>:is(h1,.tag){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html:is(.is-admin,.tsm-adm:not(.is-guest)) .hm-top.hm-top .tsm.t2.t2{order:-1}html:is(.is-admin,.tsm-adm:not(.is-guest)) .hm-top.hm-top .brand{display:none}}
 /* 휴대전화 머리줄: [≡ 지금 화면] 옆에 그 화면의 단추를 바로 붙여 한 줄을 아낀다 */
-@media (max-width:700px){html.tsm-pg.is-admin:not(.field) header.top{gap:8px;justify-content:flex-start}html[data-tsm=drone].is-admin header.top .tools,html[data-tsm=indoor].is-admin:not(.field) header.top .htools{display:contents}
-html[data-tsm=drone].is-admin header.top #saveState{order:1;flex:1 1 90px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}html[data-tsm=drone].is-admin header.top #saveBtn{order:2;min-height:44px;padding:0 16px}html[data-tsm=drone].is-admin header.top :is(.switch,#xlsxBtn,#modeSw){order:3}
-html[data-tsm=ictc].is-admin header.top .tools,html[data-tsm=send].is-admin header.top .dev{margin-left:auto}
-html[data-tsm=doc].is-admin:not(.field) header.top .tsm.t2{grid-column:1;grid-row:1}html[data-tsm=doc].is-admin header.top :is(#palBtn,label.btn){grid-row:1}
-html[data-tsm=library].is-admin header.top .btn{flex:1 1 90px;padding:0 6px;white-space:nowrap}}
+@media (max-width:700px){html.tsm-pg:is(.is-admin,.tsm-adm:not(.is-guest)):not(.field) header.top{gap:8px;justify-content:flex-start}html[data-tsm=drone]:is(.is-admin,.tsm-adm:not(.is-guest)) header.top .tools,html[data-tsm=indoor]:is(.is-admin,.tsm-adm:not(.is-guest)):not(.field) header.top .htools{display:contents}
+html[data-tsm=drone]:is(.is-admin,.tsm-adm:not(.is-guest)) header.top #saveState{order:1;flex:1 1 90px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}html[data-tsm=drone]:is(.is-admin,.tsm-adm:not(.is-guest)) header.top #saveBtn{order:2;min-height:44px;padding:0 16px}html[data-tsm=drone]:is(.is-admin,.tsm-adm:not(.is-guest)) header.top :is(.switch,#xlsxBtn,#modeSw){order:3}
+html[data-tsm=ictc]:is(.is-admin,.tsm-adm:not(.is-guest)) header.top .tools,html[data-tsm=send]:is(.is-admin,.tsm-adm:not(.is-guest)) header.top .dev{margin-left:auto}
+html[data-tsm=doc]:is(.is-admin,.tsm-adm:not(.is-guest)):not(.field) header.top .tsm.t2{grid-column:1;grid-row:1}html[data-tsm=doc]:is(.is-admin,.tsm-adm:not(.is-guest)) header.top :is(#palBtn,label.btn){grid-row:1}
+html[data-tsm=library]:is(.is-admin,.tsm-adm:not(.is-guest)) header.top .btn{flex:1 1 90px;padding:0 6px;white-space:nowrap}}
+/* 화면 이름이 메뉴 글자 바로 옆에 붙어 메뉴의 한 칸처럼 보이지 않게(2027-01-01 정기 24회차): 사이에 세로선 하나. 휴대전화 게스트는 메뉴 줄에 지금 화면이 이미 표시되므로 이름을 뺀다 */
+@media (min-width:901px){html .tsm.t2.t2+h1{margin-left:8px;padding-left:18px;box-shadow:inset 1px 0 0 rgba(255,255,255,.22)}}@media (min-width:701px) and (max-width:900px){html.is-guest:not([data-tsm=doc],[data-tsm=send]) .tsm.t2.t2+h1{margin-left:8px;padding-left:16px;box-shadow:inset 1px 0 0 rgba(255,255,255,.22)}}
+@media (max-width:700px){html.is-guest header.top .tsm.t2.t2+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 /* 안쪽 메뉴(센터 탭)가 한 줄에 다 들어갈 때 */
 nav.tabs.tsm-flat>.tsm-fold{display:none!important}nav.tabs.tsm-flat>.tsm-fold+button{margin-left:17px!important}nav.tabs.tsm-flat>.tsm-fold+button::before{content:'';position:absolute;left:-10px;top:12px;bottom:12px;width:1px;background:rgba(255,255,255,.18)}
 /* 전체 메뉴 */
@@ -300,7 +305,7 @@ html.is-guest .t2 .tsm-ls.tsm-ls{grid-template-columns:minmax(150px,.5fr) repeat
     const l = Math.max(r.left, N.left), w = Math.min(r.right, N.right) - l; m.style.width = Math.max(0, w).toFixed(0) + 'px'; m.style.transform = `translateX(${(l - H.left).toFixed(0)}px)`; };
   nav.addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); addEventListener('load', () => { mark(); setTimeout(mark, 700); }); if (window.ResizeObserver) new ResizeObserver(mark).observe(nav);
   const dress = () => { const h = nav.closest('header'); if (window.TSMenuWatch) TSMenuWatch(h); if (h && !rule.isConnected) { if (getComputedStyle(h).position === 'static') h.style.position = 'relative'; h.appendChild(rule); mark(); }
-    const w = document.querySelector('main > p:only-child, #decks > p:only-child'); if (w && /^불러오는 중/.test(w.textContent)) { w.classList.add('ts-wait'); w.insertAdjacentHTML('afterbegin', TSDial(null)); } };
+    const w = document.querySelector('main > p:only-child, #decks > p:only-child'); if (w && !w.classList.contains('ts-wait') && /^불러오는 중/.test(w.textContent)) { w.classList.add('ts-wait'); w.insertAdjacentHTML('afterbegin', TSDial(null)); } };
   /* 휴대전화의 뒤로 가기 = 메뉴 판만 닫기(브라우저가 지원할 때. 방문 기록은 건드리지 않는다) */
   let cw = null; const unwatch = () => { const w = cw; cw = null; if (w) w.destroy(); };
   const watch = () => { unwatch(); if (!window.CloseWatcher) return; try { cw = new CloseWatcher(); cw.onclose = () => { cw = null; shut(); }; } catch (e) { cw = null; } };
