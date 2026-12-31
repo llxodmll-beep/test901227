@@ -1,0 +1,6 @@
+$imagegen
+Edit the FIRST image in.png. Keep composition, camera, all eight people, their faces, poses, hands, clothing, water splashes, sky, road and reflections exactly as they are. Change only these things on the vehicles in the background:
+1) Red/white rescue bus at the right: the visible side is the driver's LEFT side, which has NO passenger door. Replace the open door with a closed red/white body and dark curtained windows, exactly like the bus in the second image; keep the red "119".
+2) Red/white command van at the left: remove the round maker emblem from the grille (plain dark grille, blank number plate) and close the sliding side door: plain red/white side with dark window and the red "119".
+3) Orange rescue tool in the front man's hands: remove the small lettering, plain orange.
+Do one generation pass. Output 16:9, save it as out.png in this folder. Do not draw it with code.
