@@ -166,4 +166,5 @@
 .gate.jv.lens .jv-rt:not(.lk):not(.bx) svg { opacity: 0; } /* 렌즈의 테두리가 조준 고리를 대신한다 */
 /* 안개 · 기운(jarvis-mist.js) — 인물(50) 위, 열화상(52) · 앞쪽 물건(62~) 아래 */
 .jv-st .jv-ms { z-index: 51; }
-.jv-sy.hint:not(.ls) p { min-height: 2.76em; } /* 인사말은 두 줄이 된다 — 첫 줄만 나온 동안에도 두 줄 자리를 둔다(2026-12-31) */
+.jv-sy p { min-height: max(1.4em, var(--ln, 0px)); } .jv-sy.hint:not(.ls) p { min-height: max(2.76em, var(--ln, 0px)); } /* 인사말은 두 줄이 된다 — 첫 줄만 나온 동안에도 두 줄 자리를 둔다(2026-12-31) */
+.gate.jv.opn #jv-core { -webkit-mask-image: radial-gradient(closest-side, #000 80%, transparent 99%); mask-image: radial-gradient(closest-side, #000 80%, transparent 99%); } /* 불꽃 고리가 펼쳐지는 처음 2초: 흩어진 선이 그림판 네모 끝에서 잘려 보이지 않게(2026-12-31) */
