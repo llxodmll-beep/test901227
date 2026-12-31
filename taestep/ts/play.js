@@ -349,7 +349,10 @@
   const sndGet = o => { let a = SND.get(o.src); if (!a) { a = new Audio(o.src); a.preload = 'auto'; SND.set(o.src, a); } return a; };
   const sndVol = () => { if (sfx) { try { sfx.a.volume = Math.max(0, Math.min(1, sfx.k * sfx.v * vol.v)); } catch (e) { } sfx.a.muted = vol.off || vol.v <= 0; } };
   function sndStop() { const o = sfx; if (!o || o.out) return; o.out = setInterval(() => { o.k -= .12; if (o.k <= 0) { clearInterval(o.out); o.a.pause(); if (sfx === o) sfx = null; } else if (sfx === o) sndVol(); }, 30); }
-  function sndGo(n, back) { sndStop(); const o = sndOf(n); if (o && !back) { if (sfx) { clearInterval(sfx.out); sfx.a.pause(); } const a = sndGet(o); sfx = { a, k: 1, v: Math.min(1, +o.vol || .8), out: 0 }; sndVol(); try { a.currentTime = 0; } catch (e) { } const p = a.play(); if (p && p.catch) p.catch(() => { }); } const m = sndOf(n + 1); if (m) sndGet(m); }
+  /* snd.then = { 클릭 수: { src, vol } } — 그 클릭에서 이어서 날 소리(2026-12-31) */
+  function sndPlay(o) { if (sfx) { clearInterval(sfx.out); sfx.a.pause(); } const a = sndGet(o); sfx = { a, k: 1, v: Math.min(1, +o.vol || .8), out: 0 }; sndVol(); try { a.currentTime = 0; } catch (e) { } const p = a.play(); if (p && p.catch) p.catch(() => { }); }
+  const sndThen = () => { const o = sndOf(cur), q = o && o.then && o.then[step]; if (q && q.src) sndPlay(q); };
+  function sndGo(n, back) { sndStop(); const o = sndOf(n); if (o && !back) sndPlay(o); if (o && o.then) Object.values(o.then).forEach(q => q && q.src && sndGet(q)); const m = sndOf(n + 1); if (m) sndGet(m); }
   /* 저절로 나오는 클릭: 장의 autoSteps = [초, 초, …] — 앞 단계가 나온 뒤 그 시간이 지나면 다음 클릭이 저절로 나온다. 먼저 누르면 그 자리에서 다시 잰다. 마지막 단계에서 멈추고 다음 장으로는 넘어가지 않는다(2026-12-27) */
   let stepT = 0;
   function armStep(n) { clearTimeout(stepT); const a = S[n] && S[n].autoSteps; if (!a || EMBED || stage.classList.contains('no-motion')) return; const sec = +a[step]; if (sec > 0) stepT = setTimeout(() => { if (cur === n && !ended && TS.live(els[n]).step === step) next(); }, sec * 1000); }
@@ -365,7 +368,7 @@
     }
     const sec = +a; if (sec > 0) autoT = setTimeout(go, sec * 1000);
   }
-  function next() { if (ended) return; const c = TS.live(els[cur]); if (c.next()) { sndStop(); step = c.step; tell(); armStep(cur); els[cur].querySelectorAll(`[data-step="${step}"] video.ts-vid:not([loop])`).forEach(v => { try { v.currentTime = 0; const pl = v.play(); if (pl && pl.catch) pl.catch(() => { }); } catch (e) { } }); /* 한 번만 도는 영상은 클릭으로 나타날 때 처음부터 */ oncePlay(els[cur], `[data-step="${step}"]`); clickPlay(els[cur], step); stepPause(els[cur], step); } else if (S[cur].then) follow(S[cur].then); /* 갈림길의 결과 장(숨긴 장): 다 보면 정해 둔 장으로 돌아간다 */ else { const n = seek(cur, 1); if (n >= 0) show(n); else endOpen(); } }
+  function next() { if (ended) return; const c = TS.live(els[cur]); if (c.next()) { sndStop(); step = c.step; sndThen(); tell(); armStep(cur); els[cur].querySelectorAll(`[data-step="${step}"] video.ts-vid:not([loop])`).forEach(v => { try { v.currentTime = 0; const pl = v.play(); if (pl && pl.catch) pl.catch(() => { }); } catch (e) { } }); /* 한 번만 도는 영상은 클릭으로 나타날 때 처음부터 */ oncePlay(els[cur], `[data-step="${step}"]`); clickPlay(els[cur], step); stepPause(els[cur], step); } else if (S[cur].then) follow(S[cur].then); /* 갈림길의 결과 장(숨긴 장): 다 보면 정해 둔 장으로 돌아간다 */ else { const n = seek(cur, 1); if (n >= 0) show(n); else endOpen(); } }
   /* 한 번만 도는 움직이는 그림(webp · 반복 횟수 1 이상): 브라우저는 다시 와도 마지막 장면에 멈춰 둔다 → 나타날 때마다 새 주소로 바꿔 처음부터 돌린다 (2026-12-26) */
   const ONCE = new Map();
   function onceLoad(src) { /* → 한 번만 도는 그림이면 Blob, 아니면 null */
