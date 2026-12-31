@@ -408,6 +408,12 @@ details.more .in{padding:2px 14px 14px}
  .rt td.lead .v{font-size:17.5px;font-weight:800;color:var(--ink);line-height:1.4}
  .rt td.lead .v small{display:block;font-size:14px;font-weight:600;color:var(--mut)}
 }
+
+/* 정기 개선 2회 (2026-12-31): 넓은 화면 흐름도 3칸 · 끝 장 단추 · 목차 개정 줄 */
+@media (min-width:641px) and (max-width:1600px){.flow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}.fn:nth-child(3n) .wire{display:none}}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.pri:disabled{background:transparent;color:var(--ink);border-color:var(--line2)}
+@media (min-width:861px){.toc a.revt{display:none}}
 </style>
 <script src="ts/access.js"></script>
 <script src="ts/menu.js" data-cur="manual"></script>
@@ -651,9 +657,9 @@ function show(i, opt = {}) {
   const ta = toc.querySelector(`a[data-i="${i}"]`); if (ta && innerWidth > 860) { const tr = ta.getBoundingClientRect(), nr = toc.getBoundingClientRect(); if (tr.top < nr.top + 40 || tr.bottom > nr.bottom - 20) toc.scrollTop += tr.top - nr.top - nr.height / 3; }
   $('#tocCur').textContent = `${String(i + 1).padStart(2, '0')} ${s.nav}`;
   $('#pno').textContent = `${i + 1} / ${S.length}`;
-  const pv = S[i - 1], nx = S[i + 1]; $('#prev').disabled = !pv; $('#next').disabled = !nx;
-  $('#prev span').textContent = pv ? pv.nav : '처음'; $('#next span').textContent = nx ? nx.nav : '끝';
-  $('#prev').setAttribute('aria-label', pv ? `이전 장: ${pv.nav}` : '이전 장 없음'); $('#next').setAttribute('aria-label', nx ? `다음 장: ${nx.nav}` : '다음 장 없음');
+  const pv = S[i - 1], nx = S[i + 1]; $('#prev').disabled = !pv; $('#next').disabled = false;
+  $('#prev span').textContent = pv ? pv.nav : '처음'; $('#next span').textContent = nx ? nx.nav : '처음으로';
+  $('#prev').setAttribute('aria-label', pv ? `이전 장: ${pv.nav}` : '이전 장 없음'); $('#next').setAttribute('aria-label', nx ? `다음 장: ${nx.nav}` : '처음 장으로 돌아가기');
   /* 장을 옮길 때마다 기록에 남긴다 — [뒤로]가 앞서 보던 장으로 간다(처음 열 때만 기록 없이) */
   if (location.hash.slice(1) !== s.id) history[was < 0 ? 'replaceState' : 'pushState'](null, '', '#' + s.id);
   document.title = `${s.nav} · 자격인증제 운영 매뉴얼 · TAESTEP`;
@@ -716,7 +722,7 @@ toc.addEventListener('click', e => { const a = e.target.closest('a[data-i]'); if
 const tb = $('#tocBtn'); const tocOpen = (o, back) => { const had = toc.classList.contains('open'); toc.classList.toggle('open', o); tb.setAttribute('aria-expanded', o); if (o) { const a = toc.querySelector('[aria-current="true"]'); if (a) { a.scrollIntoView({ block: 'center' }); a.focus({ preventScroll: true }); } } else if (had && back) tb.focus({ preventScroll: true }); };
 tb.onclick = e => { e.stopPropagation(); tocOpen(!toc.classList.contains('open'), 1); };
 document.addEventListener('click', e => { if (toc.classList.contains('open') && !e.target.closest('#toc') && !e.target.closest('#tocBtn')) tocOpen(false); });
-$('#prev').onclick = () => show(cur - 1); $('#next').onclick = () => show(cur + 1);
+$('#prev').onclick = () => show(cur - 1); $('#next').onclick = () => show(cur === S.length - 1 ? 0 : cur + 1);
 addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return; const t = e.target; if (/INPUT|TEXTAREA|SELECT/.test(t.tagName || '') || document.querySelector('.tsm-side:not([hidden])')) return;
   if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); show(cur + 1); } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(cur - 1); } else if (e.key === 'Home' && t === document.body) show(0); else if (e.key === 'End' && t === document.body) show(S.length - 1); else if (e.key === '/' ) { e.preventDefault(); q.focus(); } else if (e.key === 'Escape') tocOpen(false, 1); });
 { let sx = 0, sy = 0, st = 0; const stg = $('#stage'); stg.addEventListener('touchstart', e => { if (e.touches.length !== 1) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); }, { passive: true });
