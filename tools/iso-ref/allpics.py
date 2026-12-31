@@ -33,15 +33,15 @@ WALKD = L(C, "walk-cmdr-cd=지휘관 / walk-crew-cd=진압대원 / walk-rescue-c
 CAR = L(P, "ev=전기차 / amb4-dl=구급차 · 저녁", ".png") + L(C, "pump-ed=펌프차 · 저녁 / tank-ed=물탱크 · 저녁", ".png") + L(P, "van-dl=지휘차 · 저녁 / tent4-dl=임시의료소", ".png") + L(C, "lz-ed=드론 이착륙장", ".png") + L(P, "ladder=복식사다리", ".png") + [("firstin-o-amb.png", "구급차 · 받침"), ("iso/s-drone2-e.png", "조명 드론")]
 LENS = [(a if "/" in a else P + a, b) for a, b in [("lens-ev.jpg", "전기차 확대"), ("lens-ladder3.jpg", "사다리 확대"), ("iso/s-lens-pump-h.webp", "방수구 확대"), ("lens-tank2.webp", "급수 확대"), ("iso/s-lit-cmd-h.webp", "조명 · 지휘관"),
         ("iso/s-lit-entry-h.webp", "조명 · 출입구"), ("lit-hand-w.webp", "조명 · 이양"), ("iso/s-lit-resc-h.webp", "조명 · 구조"), ("lit-roof.webp", "조명 · 옥상")]] + [("firstin-g-entry-top-n.png", "건물 윗부분")]
-MOVE = L(P, "flamev=큰 불꽃 / smokev=검은 연기 / waterb=굵은 물줄기 / water=가는 물줄기", ".webp") + [("iso/s-sup2-e.webp", "급수 호스 ①")] + L(P, "sup3=급수 호스 ② / debris=떨어지는 물체 / spot=드론 조명 / orbit6=드론 한 바퀴", ".webp") + [("firstin-s-monl-d.webp", "드론 영상 화면")]
+MOVE = L(P, "flamev=큰 불꽃 · 앞 판 / smokev=검은 연기 · 앞 판 / waterb=굵은 물줄기 / water=가는 물줄기", ".webp") + [("iso/s-sup2-e.webp", "급수 호스 ①")] + L(P, "sup3=급수 호스 ② / debris=떨어지는 물체 / spot=드론 조명 / orbit6=드론 한 바퀴", ".webp") + [("firstin-s-monl-d.webp", "드론 영상 화면")]
 NEW = [("iso/mci-goal-02.webp", "지휘소 · 상황판"), ("iso/mci-goal-01.webp", "의료소 · 부드러운 끝"), ("iso/mci-goal-03.webp", "분류 구역 · 부드러운 끝"), ("firstin-s-lens-atk-w.webp", "방수조 확대"),      # 2026-12-26 에 들어온 것
-       ("firstin-s-roomfire.webp", "방 전체 불길"), ("firstin-s-winfire2f.webp", "창문 불길"), ("firstin-s-plume.webp", "굵은 연기 기둥"), ("firstin-v-follow-e.jpg", "출동 차량 줄 · 따라가기")]
+       ("firstin-s-roomfire.webp", "방 전체 불길 · 앞 판"), ("firstin-s-winfire2f.webp", "창문 불길 · 앞 판"), ("firstin-s-plume.webp", "굵은 연기 기둥 · 앞 판"), ("firstin-v-follow-e.jpg", "출동 차량 줄 · 따라가기")]
 NEW2 = [("firstin-s-dia-pump.png", "펌프차 · 작은 판"), ("firstin-s-cmdr-hd3-d.webp", "지휘관 · 뒷모습"), ("iso/fig-cmdr-point-l.webp", "지휘관 · 왼팔 가리키기"), ("firstin-g-arrend-c.jpg", "도착 마지막 장면"),      # 정기 3회차(2026-12-26)
         ("firstin-g-cutz2-n-h-c17h.jpg", "건물 속 · 4층 구조대상자"), ("iso/mci-place-soft.webp", "버스 사고 · 부드러운 끝"), ("firstin-v-follow-arr-sim.webp", "차량 도착 · 따라가기"), ("firstin-v-orbit-sim.webp", "방면 돌아보기 · A방면")]
 NEW3 = [("firstin-s-cmdr-act3-d.webp", "지휘관 · 가리키며 지시"), ("firstin-s-cmdr-listen4.webp", "지휘관 · 무전 듣기"), ("iso/s-retalk3-hf.webp", "구조대원 · 무전 뒤 출발"), ("firstin-s-rit-ladder.webp", "사다리 옮겨 세우기"),      # 정기 4회차(2026-12-27)
         ("iso/s-aid-n.webp", "부축해 걷기"), ("iso/s-carry-w.webp", "들것 나르기"), ("firstin-s-radiocrew.webp", "방수조 · 호스 끌고 대기"), ("firstin-s-hover.webp", "드론 · 떠 있기")]
 NEW5 = [("firstin-s-st-cyber-a.webp", "사이버교육 · 온라인 강의"), ("firstin-s-st-class-a.webp", "집합교육"), ("firstin-s-st-exam-a.webp", "실기평가 · 응시자"), ("firstin-s-how-room-a.webp", "평가자 · 평가관실"),      # 해설집 7 · 9쪽(2026-12-27)
-        ("firstin-s-evcard-a.webp", "전기차 화재"), ("firstin-s-how-radio-a.webp", "무전기 · 옛 판"), ("firstin-s-how-villa.webp", "빌라"), ("firstin-s-how-gosi.webp", "고시원")]
+        ("firstin-s-evcard-a.webp", "전기차 화재 · 앞 판"), ("firstin-s-how-radio-a.webp", "무전기 · 옛 판"), ("firstin-s-how-villa.webp", "빌라"), ("firstin-s-how-gosi.webp", "고시원")]
 NEW6 = [("firstin-s-lens-cover2.webp", "질식소화덮개"), ("firstin-s-lens-pool2.webp", "이동식 소화수조"), ("firstin-s-ch-ev4.webp", "전기차 방수"), ("firstin-s-ch-a3.webp", "번지는 불 · 의료소"),      # 해설집 40 · 47쪽(2026-12-27)
         ("firstin-s-ch-b3.webp", "창으로 나오는 불"), ("iso/s-hose-supply-a.webp", "급수 수관 · 새 판"), ("firstin-s-scar-b.webp", "외장재 빠진 벽"), ("firstin-s-prone-a.webp", "쓰러진 대원")]
 NEW7 = [("firstin-s-key-do-v-u5.webp", "지휘관 가까이 · 지시"), ("firstin-s-key-say-v.webp", "지휘관 가까이 · 무전"), ("firstin-g-ex-safety.jpg", "인원점검 · 세로 배경"), ("firstin-floor3d-still-d2.jpg", "통제석 네 자리"),      # 정기 6회차(2026-12-28)
@@ -107,15 +107,17 @@ for _k, _l in list(globals().items()):
 # 배경에는 그을음만 있고 불은 없다 — 해설집처럼 새 불 · 연기를 위에 얹는다(2026-12-31 사용자 요청). (조각, 아래 가운데 x%, y%, 너비%) = 원본 그림 기준, 해설집 요소의 fx 값 그대로. -i- 두 장은 -n-i- 판과 맞대어 옮긴 값
 _N, _NW, _WF, _I = ("simwin-a", 53.75, 37.5, 25.56), ("simwin-a", 36.42, 40.22, 21.72), ("simwin-a", 46.75, 40.0, 24.2), ("simwin-a", 74.47, 46.76, 35.41)
 FIRE = {"street-n-h-c6": _N, "arrive2-n-h-c7h": _N, "cmd-n-i-c9h": _N, "entry-n-i-c9h": _N, "cmd0-nw-h-c9h": _NW, "assign-nw-h-c10h": _NW, "request3-nw-h-c9h": _NW, "deploy2-nw-h-c9h": _NW, "street-w-f-h-c6": _WF, "cmd-w-f-i-c9h": _WF, "entry-w-f-i-c9h": _WF,
-        "entry-i-c9h": _I, "handover2-i-c9t": _I, "front-d-c3h": ("simfront-a", 74.48, 37.04, 36.48), "cutz2-n-h-c15h": ("simroom-b", 38.58, 45.2, 11.92)}
+        "entry-i-c9h": _I, "handover2-i-c9t": _I, "front-d-c3h": ("simfront-a", 74.48, 37.04, 36.48), "cutz2-n-h-c15h": ("simroom-b", 38.58, 45.2, 11.92),
+        "cutz2-n-h-c17h": ("simroom-b", 38.2, 47.43, 18.05), "entry-n-i-c11h": _N, "deploy-nw-h-c9k": _NW, "entry-nw-h-c9h": _NW}      # 아랫줄은 77 · 79쪽(정기 13회차)
 def fire(src):
     """칸에 맞춰 자른 판(t-) 위에서 불이 놓일 자리 → 요소의 fx"""
     m = re.match(r"firstin-g-(.+?)(?:-u|-k|-hm|-h5)*\.\w+$", src); f = m and FIRE.get(m[1])
     if not f: return None
-    W, H = Image.open(MM + src).size; w, h, fx, fy, z = (1066, 464, .5, .62, 1) if src in [x[0] for x in CUR3] else (780, 464, .5, .5, 1) if "-w-f-" in src or "cutz" in src else (780, 464, *((.33, .53) if "-nw-" in src else (.45, .48)), 1.35)
+    W, H = Image.open(MM + src).size; w, h, fx, fy, z = (1066, 464, .5, .62, 1) if src in [x[0] for x in CUR3] else (700, 464, 0, 0, 1) if src in [x[0] for x in NEW2] else (780, 464, .5, .5, 1) if "-w-f-" in src or "cutz" in src else (780, 464, *((.33, .53) if "-nw-" in src else (.45, .48)), 1.35)
     k = max(w / W, h / H) * z; cw, ch = w / k, h / k; x, y = (W - cw) * fx, (H - ch) * fy
     if z > 1: x, y = min(max(W * fx - cw / 2, 0), W - cw), min(max(H * fy - ch / 2, 0), H - ch)
-    return [dict(t="flame", x=round((f[1] / 100 * W - x) / cw * 100, 2), y=round((f[2] / 100 * H - y) / ch * 100, 2), r=round(f[3] * W / cw, 2), a=1, src="media/iso/f-%s.webp" % f[0])]
+    q = min(1, (w / h) / (390 / 232)) if w == 700 else 1      # 칸보다 좁은 그림은 양옆이 비므로 그만큼 가운데로
+    return [dict(t="flame", x=round(50 + ((f[1] / 100 * W - x) / cw * 100 - 50) * q, 2), y=round((f[2] / 100 * H - y) / ch * 100, 2), r=round(f[3] * W / cw * q, 2), a=1, src="media/iso/f-%s.webp" % f[0])]
 def t(src, ext=None):
     b = os.path.basename(src); n, e = b.rsplit(".", 1); n += ("-hm2" if "handover2" in b else "-hm") if hm(src) else ""; return "media/iso/t-" + n + "." + (ext or ("jpg" if e == "jpg" else "webp"))
 def one(a):

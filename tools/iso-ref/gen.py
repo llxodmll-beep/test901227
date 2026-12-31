@@ -613,7 +613,7 @@ D.add(grid("k-more", "07 조각 · 그 밖", "오려 두고 아직 안 쓴 열 �
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import allpics as AP
 T8 = "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] "
-def cells(g): return [(AP.t(s), nm, dict(fx=AP.fire(s)) if g in (AP.CUR1, AP.CUR2, AP.CUR3) and AP.fire(s) else dict(fit='contain') if re.search(r's-side-|s-radio-b|s-prop-', s) else dict(fit='contain', dark=1) if re.search(r's-sim(win|big|room|full|mini|evcard)-', s) else dict(px=50, py=12) if 'dx-enter-d' in s else {}) for s, nm in g]      # 투명 조각은 잘리지 않게 통째로
+def cells(g): return [(AP.t(s), nm, dict(fx=AP.fire(s)) if g in (AP.CUR1, AP.CUR2, AP.CUR3, AP.NEW2, AP.NEW4) and AP.fire(s) else dict(fit='contain') if re.search(r's-side-|s-radio-b|s-prop-', s) else dict(fit='contain', dark=1) if re.search(r's-sim(win|big|room|full|mini|evcard)-', s) else dict(px=50, py=12) if 'dx-enter-d' in s else {}) for s, nm in g]      # 투명 조각은 잘리지 않게 통째로
 def org(*gs): return T8 + " · ".join("%s = %s" % (nm, s) for g in gs for s, nm in g)
 def g8(sid, k, title, g, cols, band, more="", **kw): D.add(grid(sid, "08 " + k, title, cells(g), cols, band, org(g) + ("\n" + more if more else ""), **kw))
 D.add(section("sec-r", "08", "평가실 · 저녁 · 움직임", "평가실 두 칸 — 평가받는 사람과 평가관<br>주택가 낮 · 저녁, 운전실 시점, 움직이는 조각", AP.t("firstin-g-evalroom3.jpg"), fit="contain"))
@@ -941,6 +941,8 @@ if __name__ == "__main__":
     for _s in _d["slides"]:      # 해설집이 새 불 · 연기로 바꾼 판(allpics _FR, 2026-12-31)
         _u = {(_e.get("src") or "").split("/")[-1] for _e in _s["els"]}; _n = {k.split("/")[-1] for k, v in AP._FR.items() if AP.t(v).split("/")[-1] in _u}
         if _n: _s["notes"] += "\n[지난 판] 2026-12-31 에 불 · 연기를 해설집과 같은 새 판으로 맞췄다. 전에 쓰던 그림: " + " · ".join(sorted(_n))
+        if any("· 앞 판" in str(_e.get("html") or _e.get("text") or "") for _e in _s["els"]): _s["notes"] += "\n[앞 판] 이름에 「앞 판」이 붙은 불 · 연기는 해설집이 2026-12-31 에 새 판으로 바꾸기 전의 것이다. 새로 만들 때는 「움직이는 불 · 연기 여덟」 장의 판을 쓰고, 한 장면에 두 판을 섞지 않는다."
+        if _s["id"] in ("r-new2", "r-new4"): _s["notes"] += "\n[불] 거리 · 단면 배경 그림에는 그을음과 붉은 빛만 있다. 불타는 중인 칸에는 해설집과 같은 자리에 움직이는 불 · 연기를 위에 얹었다(2026-12-31)."
     _u5 = {"media/iso/fig-cmdr-%s-u.webp" % k: "media/iso/fig-cmdr-%s-u5.webp" % k for k in "land leap point-l point rise run1 run2 run3 run4".split()}      # 지휘관 · 구조대원 헬멧 실물 기준 판(helm_blue.py, 2026-12-30)
     _u5.update({"media/iso/t-fig-cmdr-point-l-u.webp": "media/iso/t-fig-cmdr-point-l-u5.webp", "media/iso/t-firstin-s-re02.webp": "media/iso/t-firstin-s-re03.webp", "media/iso/t-firstin-s-re0-d2.webp": "media/iso/t-firstin-s-re0-d3.webp"})
     _u5.update({"media/iso/t-firstin-s-%s.webp" % k: "media/iso/t-firstin-s-%s-u5.webp" % k for k in ("climb-u", "cmdr-hd3-d-u", "cmdr-act3-d-u-k", "cmdr-listen4-u-k")})
