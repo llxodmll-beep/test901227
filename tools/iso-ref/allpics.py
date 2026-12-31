@@ -1,7 +1,7 @@
 """08 구획(빠진 미니어처 모두)의 목록과 보기용 작은 판(media/iso/t-*). 2026-12-25 사용자 요청 "모든 결과물은 담아".
 원본(한 장 1~2MB)을 그대로 실으면 교안이 무거워 칸 크기의 두 배로 줄인 판을 쓴다. 원본 이름은 장마다 노트에 적는다.
 쓰기: python3 tools/iso-ref/allpics.py (이미 있는 판은 건너뜀) → gen.py"""
-import os, subprocess, sys
+import re, os, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image, ImageSequence
 MM = "taestep/media/"; OUT = MM + "iso/t-"
@@ -104,6 +104,18 @@ _FR.update({"iso/firstin-s-dx-enter-a-h5.webp": "firstin-s-dx-enter-d.webp", "fi
             "firstin-v-arrloop-a.jpg": "firstin-v-arrloop-sim.jpg", "command-s6-go-b.webp": "command-s6-go-c.webp"})      # 해설집이 불 · 연기를 새 판으로 바꾼 것(2026-12-31)
 for _k, _l in list(globals().items()):
     if _k.isupper() and isinstance(_l, list): _l[:] = [(_FR.get(x[0], x[0]),) + tuple(x[1:]) if isinstance(x, tuple) else x for x in _l]
+# 배경에는 그을음만 있고 불은 없다 — 해설집처럼 새 불 · 연기를 위에 얹는다(2026-12-31 사용자 요청). (조각, 아래 가운데 x%, y%, 너비%) = 원본 그림 기준, 해설집 요소의 fx 값 그대로. -i- 두 장은 -n-i- 판과 맞대어 옮긴 값
+_N, _NW, _WF, _I = ("simwin-a", 53.75, 37.5, 25.56), ("simwin-a", 36.42, 40.22, 21.72), ("simwin-a", 46.75, 40.0, 24.2), ("simwin-a", 74.47, 46.76, 35.41)
+FIRE = {"street-n-h-c6": _N, "arrive2-n-h-c7h": _N, "cmd-n-i-c9h": _N, "entry-n-i-c9h": _N, "cmd0-nw-h-c9h": _NW, "assign-nw-h-c10h": _NW, "request3-nw-h-c9h": _NW, "deploy2-nw-h-c9h": _NW, "street-w-f-h-c6": _WF, "cmd-w-f-i-c9h": _WF, "entry-w-f-i-c9h": _WF,
+        "entry-i-c9h": _I, "handover2-i-c9t": _I, "front-d-c3h": ("simfront-a", 74.48, 37.04, 36.48), "cutz2-n-h-c15h": ("simroom-b", 38.58, 45.2, 11.92)}
+def fire(src):
+    """칸에 맞춰 자른 판(t-) 위에서 불이 놓일 자리 → 요소의 fx"""
+    m = re.match(r"firstin-g-(.+?)(?:-u|-k|-hm|-h5)*\.\w+$", src); f = m and FIRE.get(m[1])
+    if not f: return None
+    W, H = Image.open(MM + src).size; w, h, fx, fy, z = (1066, 464, .5, .62, 1) if src in [x[0] for x in CUR3] else (780, 464, .5, .5, 1) if "-w-f-" in src or "cutz" in src else (780, 464, *((.33, .53) if "-nw-" in src else (.45, .48)), 1.35)
+    k = max(w / W, h / H) * z; cw, ch = w / k, h / k; x, y = (W - cw) * fx, (H - ch) * fy
+    if z > 1: x, y = min(max(W * fx - cw / 2, 0), W - cw), min(max(H * fy - ch / 2, 0), H - ch)
+    return [dict(t="flame", x=round((f[1] / 100 * W - x) / cw * 100, 2), y=round((f[2] / 100 * H - y) / ch * 100, 2), r=round(f[3] * W / cw, 2), a=1, src="media/iso/f-%s.webp" % f[0])]
 def t(src, ext=None):
     b = os.path.basename(src); n, e = b.rsplit(".", 1); n += ("-hm2" if "handover2" in b else "-hm") if hm(src) else ""; return "media/iso/t-" + n + "." + (ext or ("jpg" if e == "jpg" else "webp"))
 def one(a):
@@ -136,6 +148,12 @@ if __name__ == "__main__":
     with ProcessPoolExecutor() as ex: list(ex.map(one, J))
     for s, bx, o in (("firstin-g-qa-t.jpg", (700, 40, 1920, 1040), "qa-t"), ("firstin-g-qa-d-t.jpg", (700, 40, 1920, 1040), "qa-d-t"), ("iso/x-xvr-room.jpg", (601, 0, 1672, 941), "xvr-room")):   # 실내: 왼쪽 빈 바탕을 덜어 냄
         if not os.path.exists("taestep/media/iso/t-%s.jpg" % o): i = Image.open(MM + s).convert("RGB").crop(bx); i.resize((1066, round(1066 * i.height / i.width)), Image.LANCZOS).save("taestep/media/iso/t-%s.jpg" % o, quality=88, optimize=True)
+    for n in ("simwin-a", "simfront-a", "simroom-b"):      # 배경 위에 얹는 불: 자리 맞춤이 틀어지지 않게 자르지 않고 줄이기만
+        o = "taestep/media/iso/f-%s.webp" % n
+        if os.path.exists(o): continue
+        i = Image.open(MM + "firstin-s-%s.webp" % n); z = 380 / i.width; fr = []; du = []
+        for f in ImageSequence.Iterator(i): fr.append(f.convert("RGBA").resize((380, round(i.height * z)), Image.LANCZOS)); du.append(f.info.get("duration", 60))
+        du = [sum(du[j:j + 2]) for j in range(0, len(du), 2)]; fr = fr[::2]; fr[0].save(o, save_all=True, append_images=fr[1:], duration=du, loop=0, quality=62, method=4)
     for s, at in VID:
         o = "taestep/" + t(s, "mp4")
         if os.path.exists(o): continue
