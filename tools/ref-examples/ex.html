@@ -171,6 +171,42 @@ D.dup = function () {
   } };
 };
 
+/* 5) zoom in 과 dolly in — 같은 장면, 왼쪽은 화면만 키우고 오른쪽은 카메라가 걸어 들어간다(001 · 7장) */
+D.zoomdolly = function () {
+  size(1700, 290); st.style.background = '#fff';
+  var PW = 838, PH = 290, F = 645, HY = 150, EH = 1.6, DM = 4, ZS = 16;
+  function pane(x, lab, sub) {
+    var o = {}; o.el = box(st, x, 0, PW, PH, 'overflow:hidden;border-radius:12px;background:#DCE6F2;');
+    o.w = box(o.el, 0, 0, PW, PH, 'transform-origin:' + PW / 2 + 'px ' + HY + 'px;');
+    box(o.w, -900, HY, PW + 1800, 900, 'background:#C9CFD8;');
+    o.bld = box(o.w, 0, 0, 10, 10, 'background-color:#5A6A84;background-image:linear-gradient(#5A6A84 0 0),repeating-linear-gradient(90deg,#8FA0BA 0 6%,#5A6A84 6% 10%),repeating-linear-gradient(0deg,transparent 0 9%,#5A6A84 9% 16%);background-size:100% 100%;');
+    o.bld.style.backgroundImage = 'repeating-linear-gradient(0deg,rgba(90,106,132,0) 0 9%,#5A6A84 9% 16%),repeating-linear-gradient(90deg,#9FB0C8 0 6%,#5A6A84 6% 10%)';
+    o.fire = box(o.w, 0, 0, 10, 10, 'background:' + OR + ';');
+    o.man = box(o.w, 0, 0, 10, 10, '');
+    o.man.innerHTML = '<div style="left:22%;top:0;width:56%;height:20%;background:#1B2B44;border-radius:50% 50% 30% 30%"></div><div style="left:10%;top:21%;width:80%;height:46%;background:#E8590C;border-radius:14%"></div><div style="left:18%;top:66%;width:28%;height:34%;background:#1B2B44"></div><div style="left:54%;top:66%;width:28%;height:34%;background:#1B2B44"></div><div style="left:10%;top:40%;width:80%;height:6%;background:#F5D36B"></div>';
+    o.eng = box(o.w, 0, 0, 10, 10, '');
+    o.eng.innerHTML = '<div style="left:0;top:14%;width:100%;height:68%;background:#C8322B;border-radius:5%"></div><div style="left:0;top:14%;width:26%;height:40%;background:#DCE6F2;border:0.3em solid #C8322B;border-radius:6%"></div><div style="left:30%;top:46%;width:66%;height:8%;background:#F4F1EA"></div><div style="left:34%;top:0;width:52%;height:12%;background:#8A93A3;border-radius:3px"></div><div style="left:10%;top:68%;width:18%;height:32%;background:#1B2B44;border-radius:50%"></div><div style="left:70%;top:68%;width:18%;height:32%;background:#1B2B44;border-radius:50%"></div>';
+    o.pil = box(o.w, 0, 0, 10, 10, 'background:#7B8698;border-left:10px solid #96A0B0;');
+    o.cone = box(o.w, 0, 0, 10, 10, 'background:' + OR + ';clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);');
+    txt(o.el, 16, 14, 330, 44, lab, 26, 'font-weight:800;color:#fff;background:rgba(11,27,51,.86);border-radius:8px;text-align:center;');
+    o.tag = txt(o.el, PW - 16 - 350, 14, 350, 44, sub, 25, 'font-weight:800;color:#fff;background:' + OR + ';border-radius:8px;text-align:center;');
+    return o;
+  }
+  var a = pane(0, 'zoom in · 렌즈만 당김', '크기만 커진다 · 가린 건 그대로'), b = pane(PW + 24, 'dolly in · 카메라가 이동', '기둥 뒤 대원이 드러난다');
+  function at(e, X, Y, w, h, Z, d) { var k = F / (Z - d); e.style.left = (PW / 2 + (X - w / 2) * k) + 'px'; e.style.top = (HY + (EH - Y - h) * k) + 'px'; e.style.width = w * k + 'px'; e.style.height = h * k + 'px'; e.style.display = Z - d > 0.6 ? '' : 'none'; }
+  function lay(o, d) {
+    at(o.bld, 0, 0, 46, 16, 30, d); at(o.fire, -0.4, 4.3, 2.0, 1.6, 30, d);
+    at(o.man, -4.8, 0, 0.8, 1.75, 14, d); at(o.eng, 4.2, 0, 6.2, 2.9, ZS, d);
+    at(o.pil, -2.4, 0, 1.3, 9, 7, d); at(o.cone, 1.2, 0, 0.5, 0.75, 9, d);
+  }
+  var P = 8;
+  return { dur: P, rest: 5.2, draw: function (t) {
+    var s = t % P, k = eio(sg(s, 0.9, 4.3)) * (1 - eio(sg(s, 6.9, 7.8))), d = DM * k;
+    lay(a, 0); a.w.style.transform = 'scale(' + (ZS / (ZS - d)) + ')'; lay(b, d);
+    var on = sg(s, 4.3, 4.7) * (1 - sg(s, 6.7, 6.9)); a.tag.style.opacity = b.tag.style.opacity = on;
+  } };
+};
+
 var d = (D[name] || D.menu3)(), t0 = null;
 window.setup = function () { return { w: W, h: H, dur: d.dur, rest: d.rest }; };
 window.seek = function (t) { d.draw(t); };
