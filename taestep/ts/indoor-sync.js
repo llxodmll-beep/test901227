@@ -96,19 +96,27 @@ const ISync = (() => {
   /* ---------- 예시(가상) 자료 걷어내기 ----------
      예전 판에서 예시 지도가 실제 기록처럼 남아 있는 기기가 있었다(2026-12-29: 1~3층 도면 자리를 차지함).
      예시 그림 · 예시 지점만 골라 지우고, 그 층의 진짜 도면은 저장 이력에서 되살린다 */
-  const fake = s => typeof s === 'string' && s.startsWith('data:image/svg') && s.includes(encodeURIComponent('예시 도면(가상)'));
+  const like = new Map(); // 사진 꼴 그림 → 예시 도면과 같은 그림인가
+  const fake = s => typeof s === 'string' && (s.startsWith('data:image/svg') ? s.includes(encodeURIComponent('예시 도면(가상)')) : like.get(s) === true);
+  /* 예시 도면이 돌리기 등을 거쳐 사진(jpg · png)으로 바뀌면 글로는 알 수 없다(2027-01-01 3층이 그렇게 남아 있었음) → 줄여서 그림끼리 견준다 */
+  const gray = s => new Promise(ok => { const i = new Image(); i.onerror = () => ok(null); i.onload = () => { if (Math.abs(i.naturalHeight / i.naturalWidth - .5) > .02) return ok(null); const c = document.createElement('canvas'); c.width = 200; c.height = 100; const x = c.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#fff'; x.fillRect(0, 0, 200, 100); x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, 200, 100); const d = x.getImageData(0, 0, 200, 100).data, a = new Float32Array(20000); for (let k = 0; k < 20000; k++) a[k] = 255 - (d[k * 4] * .3 + d[k * 4 + 1] * .59 + d[k * 4 + 2] * .11); ok(a); }; i.src = s; });
+  const corr = (a, b) => { const n = a.length; let ma = 0, mb = 0, ab = 0, aa = 0, bb = 0; for (let i = 0; i < n; i++) { ma += a[i] / n; mb += b[i] / n; } for (let i = 0; i < n; i++) { const p = a[i] - ma, q = b[i] - mb; ab += p * q; aa += p * p; bb += q * q; } return aa && bb ? ab / Math.sqrt(aa * bb) : 0; };
+  async function look(s) { if (!s || s.startsWith('data:image/svg') || like.has(s)) return; const a = await gray(s); let hit = false; if (a) for (const n of [1, 2, 3]) { const b = await gray(planSvg(n, n + '층')); if (b && corr(a, b) > .85) { hit = true; break; } } like.set(s, hit); }
+  const lookAll = async o => { if (o && !o.sample) for (const f of o.floors) if (/^[123]층/.test(f.name || '')) await look(f.img); };
   const dirty = o => !!o && !o.sample && o.floors.some(f => fake(f.img));
   async function clean() {
     const want = P.floors.filter(f => fake(f.img)).map(f => ({ id: f.id, name: f.name })), got = {};
     if (P.syn || base) { const c = TSStore.repo(), r = await call(`${root()}commits?path=${DATA}&sha=${encodeURIComponent(c.branch)}&per_page=20&t=${Date.now()}`); if (!r.ok) throw fail('요청이 많아 잠시 뒤에 다시 합니다', 'wait');
       for (const k of await r.json()) { if (want.every(w => got[w.id])) break; const t = await readData(k.sha); if (!t) continue; const o = await TSAccess.decryptJson(JSON.parse(t).secret); if (!o) continue;
-        for (const w of want) { if (got[w.id]) continue; const f = o.p.floors.find(q => q.id === w.id) || o.p.floors.find(q => q.name === w.name); if (!f || !f.img) continue; for (const id of [f.img, f.alt && f.alt.img, f.iso].filter(Boolean).map(x => x.slice(1))) { if (!back.has(id)) await readImg(id); if (!hs[id]) hs[id] = o.hs[id]; } if (!fake(back.get(f.img.slice(1)))) got[w.id] = f; } } }
+        for (const w of want) { if (got[w.id]) continue; for (const f of o.p.floors.filter(q => q.img && (q.id === w.id || q.name === w.name))) { const id0 = f.img.slice(1); if (!back.has(id0)) await readImg(id0); await look(back.get(id0)); if (fake(back.get(id0))) continue; for (const id of [f.img, f.alt && f.alt.img, f.iso].filter(Boolean).map(x => x.slice(1))) { if (!back.has(id)) await readImg(id); if (!hs[id]) hs[id] = o.hs[id]; } got[w.id] = f; break; } } } }
     if (!calm()) throw fail('작업이 끝나면 맞춥니다', 'wait');
-    const key = p => [p.mode, p.x, p.y, p.video, p.ctrl, p.walls].join(), S = sampleProject(), ex = new Set(S.points.map(key)), bad = new Set(P.floors.filter(f => fake(f.img)).map(f => f.id));
+    const key = p => [p.mode, Math.round(p.x * 200), Math.round(p.y * 200), p.video, p.ctrl, p.walls].join(), S = sampleProject(), ex = new Set(S.points.map(key)), bad = new Set(P.floors.filter(f => fake(f.img)).map(f => f.id)), back2 = [];
     P.points = P.points.filter(p => !(bad.has(p.floor) && !p.c && !p.t && ex.has(key(p)))); if (P.base && bad.has(P.base.floor) && P.base.x === S.base.x && P.base.y === S.base.y) P.base = null;
-    P.floors = P.floors.map(f => { if (!fake(f.img)) return f; if (got[f.id]) { const q = { floors: [cp(got[f.id])] }; slots(q, x => back.get(x.slice(1)) || null); const g = q.floors[0]; g.id = f.id; g.name = f.name; if (!g.iso && f.iso) g.iso = f.iso; return g; } const g = Object.assign({}, f, { img: null, wm: null }); delete g.scale; delete g._ar; return g; });
+    P.floors = P.floors.map(f => { if (!fake(f.img)) return f; if (got[f.id]) { const q = { floors: [cp(got[f.id])] }; slots(q, x => back.get(x.slice(1)) || null); const g = q.floors[0]; g.id = f.id; g.name = f.name; if (f.iso) g.iso = f.iso; back2.push(f.name); return g; }
+      const o = P.floors.find(q => q.name === f.name + ' 원본' && q.img && !fake(q.img)); if (o) { back2.push(f.name); const g = Object.assign({}, f, { img: o.img, wm: o.wm, imgName: '평면도' }); if (o.scale) g.scale = o.scale; else delete g.scale; if (o._ar) g._ar = o._ar; else delete g._ar; return g; } // 이력에 없으면 내가 넣은 「○층 원본」을 쓴다
+      const g = Object.assign({}, f, { img: null, wm: null }); delete g.scale; delete g._ar; return g; });
     if (P.name === '예시 자료(가상)') P.name = '실내 드론 실증';
-    hist = []; tool.undo = null; if (!P.points.some(p => p.id === ui.sel)) ui.sel = null; await DB.set('project', P).catch(() => { }); renderAll(); }
+    hist = []; tool.undo = null; if (!P.points.some(p => p.id === ui.sel)) ui.sel = null; await DB.set('project', P).catch(() => { }); renderAll(); if (back2.length) toast(`${back2.join(' · ')} 예시 도면을 빼고 내가 넣은 도면으로 되돌렸습니다`, 6000); }
 
   /* 지금 화면을 바꿔도 되는 때인가(그리는 중 · 창을 연 때 · 글을 치는 중에는 미룬다) */
   const calm = () => { const a = document.activeElement; return !drag && !/^(scale|crop|warp)$/.test(ui.mode) && !document.querySelector('dialog[open]:not(#dlgTok)') && !($('#demo') && !$('#demo').hidden) && !(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'range' && !a.closest('#dlgTok')); };
@@ -121,8 +129,8 @@ const ISync = (() => {
     if (P.sample && P.pick) { show('sample', '예시를 보는 중 · 내 도면은 그대로 있습니다'); return; }
     if (!TSAccess.hasKey) { show('key', '관리자 비밀번호로 다시 들어가면 다른 기기와 맞춰집니다'); return; }
     if (st.k !== 'ok') show('up', '다른 기기와 맞추는 중');
-    if (dirty(P)) await clean();
-    let stash = P.sample ? null : await DB.get('mine').catch(() => null); if (dirty(stash)) stash = null;
+    await lookAll(P); if (dirty(P)) await clean();
+    let stash = P.sample ? null : await DB.get('mine').catch(() => null); await lookAll(stash); if (dirty(stash)) stash = null;
     const txt = await readData(); let R = null, rAt = 0;
     if (txt === lastR && lastR != null && run.R) { R = run.R; rAt = run.at; }
     else if (txt) { const f = JSON.parse(txt), o = await TSAccess.decryptJson(f.secret); if (!o) { show('key', '관리자 비밀번호로 다시 들어가면 다른 기기와 맞춰집니다'); return; } R = o.p; rAt = Date.parse(f.modified) || 0; const mineHs = hs; hs = Object.assign({}, mineHs, o.hs); const inv = {}; Object.keys(o.hs).forEach(id => { inv[o.hs[id]] = id; }); [...tag].forEach(([s, id]) => { const to = inv[hs[id]]; if (to && to !== id) keep(s, to); }); run.R = R; run.have = new Set(Object.keys(o.hs)); run.at = rAt; lastR = txt; }
@@ -136,7 +144,7 @@ const ISync = (() => {
       let l = L, b = P.syn ? base : null; if (stash) { const s = light(stash); if (s) { l = P.syn ? L : join(L, s, false); if (!P.syn && stash.syn) b = base; } }
       M = R ? merge(b, l, R, (P.chgAt || 0) > rAt) : l; }
     const change = !L || !same(M, L); if (change && !calm()) { later(3000); show('up', '작업이 끝나면 맞춥니다'); return; }
-    if (change) { apply(M); if (dirty(P)) { base = R; await saveMeta(); again = true; return; } } else if (!P.syn) { P.syn = 1; DB.set('project', P).catch(() => { }); }
+    if (change) { apply(M); await lookAll(P); if (dirty(P)) { base = R; await saveMeta(); again = true; return; } } else if (!P.syn) { P.syn = 1; DB.set('project', P).catch(() => { }); }
     if (stash) DB.set('mine', null).catch(() => { });
     const send = !R || !same(M, R); base = R || (send ? null : M); if (!base) P.syn = 0; await saveMeta();
     if (send) {
