@@ -28,7 +28,7 @@ namespace TaePlan
 
         class Hit { public RectangleF R; public Ev E; public DateTime Day; public bool AllDay; }
         readonly List<Hit> hits = new List<Hit>();
-        Hit downHit; Point downPt; bool dragging; DateTime? dropAt; int grabOffsetMin;
+        Hit downHit; Point downPt; bool dragging; int grabOffsetMin;
         // 끌기 종류: 옮기기 · 아래 끝 끌어 길이 · 빈 칸 그어 새로 · 밖에서 글 놓기
         enum Mode { None, Move, Resize, Create, Drop }
         Mode mode; DateTime createAt;
@@ -253,7 +253,16 @@ namespace TaePlan
                     string tm = gAll ? "종일" : gS.ToString("H:mm") + "–" + (gE == gS.Date.AddDays(1) ? "24:00" : gE.ToString("H:mm"));
                     string lab = gLabel == null ? tm : tm + "  " + gLabel;
                     var lr = new Rectangle((int)gr.X + S(6), (int)gr.Y + (gAll ? 0 : S(3)), (int)gr.Width - S(8), gAll ? (int)gr.Height : Math.Max(S(18), (int)gr.Height - S(5)));
-                    TextRenderer.DrawText(g, lab, fChip, lr, Theme.Cyan, TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis | (gAll ? TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine : TextFormatFlags.WordBreak));
+                    if (mode == Mode.Resize && dragging)
+                    {
+                        // 길이 바꾸기: 원래 일정 글씨와 겹치지 않게 새 끝 시각을 아래 끝에
+                        lab = "~" + (gE == gS.Date.AddDays(1) ? "24:00" : gE.ToString("H:mm"));
+                        int ly = (int)gr.Bottom - S(19);
+                        var lb = new Rectangle((int)gr.X + S(3), ly, Math.Min((int)gr.Width - S(6), S(64)), S(17));
+                        using (var p = Theme.Round(lb, S(4))) using (var b = new SolidBrush(Theme.Bg2)) { g.SmoothingMode = SmoothingMode.AntiAlias; g.FillPath(b, p); g.SmoothingMode = SmoothingMode.Default; }
+                        lr = new Rectangle(lb.X + S(4), lb.Y, lb.Width - S(6), lb.Height);
+                    }
+                    TextRenderer.DrawText(g, lab, fChip, lr, Theme.Cyan, TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis | (gAll || mode == Mode.Resize ? TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine : TextFormatFlags.WordBreak));
                 }
             }
         }
