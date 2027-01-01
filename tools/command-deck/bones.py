@@ -43,6 +43,9 @@ def build(T, S, I, C, CP, IT):
     t(X0 + 456, y5 + 10, 900, 56, '주황 테두리 ★ = 주요행동지표', 30, ORL, 700, step=4, delay=.9, rd=0, lh=56 / 30)
     # 가운데 지휘대장이 흩어진 칸을 보다가 사라진다
     q = dict(anim='path', rd=0); o.append(dict(I(868, 470, 184, 420, 'iso/fig-cmdr-b-u-k.webp', delay=0, dur=2.7), fit='fill', path='M 960 680 L 960 680', tidy='0 0 0 0 0 0 2 0.7 out', **q))
+    # 머리 둘레 물음표 셋: 선착대장 14쪽과 같은 자리 · 시간(2027-01-02 사용자 요청). 칸이 정리될 때 위로 떠오르며 사라진다
+    for x, y, td, dl, du in ((800, 400, '0 10 -14 0 -14 14 1.7 0.5 out', 0, 2.2), (1060, 380, '0 10 12 0 -14 -12 1.8 0.5 out', .15, 2.3), (930, 330, '0 10 4 0 -14 -4 1.9 0.5 out', .3, 2.4)):
+        o.append(dict(type='text', x=x, y=y, w=80, h=110, html='?', fs=84, color='#FF9A4D', weight=800, align='center', lh=1.2, path='M %d %d L %d %d' % (x + 40, y + 41, x + 40, y + 55), tidy=td, delay=dl, dur=du, **q))
     # 현장대응관리만 밝게
     for r in (0, 2, 3, 4): s(80, Y0 + r * PI - 4, 1760, PI + (0 if r != 4 else -3), 'rgba(11,17,33,.74)', step=5, exit=6, delay=r * .04, anim='fade', rd=0)
     s(84, Y0 + PI - 6, 1748, H + 12, 'rgba(0,0,0,0)', radius=14, stroke='#FFFFFF', sw=3, step=5, exit=6, delay=.2, anim='fade', rd=0)
