@@ -1,5 +1,5 @@
 /* TAESTEP 서비스 워커 — 인터넷이 될 때는 늘 최신 화면, 끊겼을 때만 받아 둔 사본으로 연다 (교안·그림·GitHub 요청은 건드리지 않음) */
-const CACHE = 'taestep-v463';
+const CACHE = 'taestep-v464';
 const safe = p => { try { return decodeURIComponent(p); } catch (e) { return p; } };
 const DCACHE = 'tsdata-v1'; // 교안 · 그림 보관 (앱 판이 바뀌어도 지우지 않는다)
 const DATA = /\/taestep\/(decks\/[^/]+\.json|decks-thumb\/index\.json|media\/.+\.(json|png|jpe?g|webp|gif|svg))$|\/assets\/.+\.(png|jpe?g|webp|gif|svg)$/i;
@@ -20,7 +20,9 @@ const goneVid = {}; const spareVid = (u, req) => { const p = safe(u.pathname).re
   return job.then(b => { const m = /^bytes=(\d+)-(\d*)$/.exec(req.headers.get('range') || ''), h = { 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes' }; if (!m) return new Response(b, { headers: h });
     const a = +m[1], z = Math.min(b.size - 1, m[2] ? +m[2] : b.size - 1); return new Response(b.slice(a, z + 1), { status: 206, headers: Object.assign({ 'Content-Range': `bytes ${a}-${z}/${b.size}`, 'Content-Length': String(z - a + 1) }, h) }); }).catch(() => { delete goneVid[p]; return new Response('', { status: 404 }); }); };
 self.addEventListener('fetch', e => { const u = new URL(e.request.url), m = u.origin === location.origin && /\/taestep\/media\/(?:.*\/)?([^\/]+\.(?:mp4|webm))$/.exec(safe(u.pathname)); if (m && e.request.method === 'GET' && self.TS_GONE && self.TS_GONE.has(m[1])) e.respondWith(fetch(e.request).then(r => r.status === 404 ? spareVid(u, e.request) : r, () => spareVid(u, e.request))); });
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => fetch(u, { cache: 'reload' }).then(r => r.ok ? c.put(u, r) : null).catch(() => null))))); });
+self.addEventListener('install', e => { self.skipWaiting(); /* 새 판을 담다가 한 파일이라도 못 받으면 한 번 더 받고, 그래도 안 되면 지난 판의 것을 옮겨 둔다(2027-01-01). 전에는 빠진 채 지난 판을 지워, 회선이 흔들리면 꾸밈 파일이 없어 화면이 하얗게 나왔다 */
+  const put = (c, u) => fetch(u, { cache: 'reload' }).then(r => { if (!r.ok) throw new Error(r.status); return c.put(u, r); });
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => put(c, u).catch(() => put(c, u)).catch(() => caches.match(u, { ignoreSearch: true }).then(m => m ? c.put(u, m) : null)).catch(() => null))))); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('taestep-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 /* 휴대폰 [공유] → TAESTEP: 공유한 파일 · 글을 이 기기(IndexedDB 'taestep-share')에 잠깐 담고 전송함을 연다 — 전송함이 꺼내서 암호화해 보낸 뒤 지운다 */
 const shareDb = () => new Promise((res, rej) => { const r = indexedDB.open('taestep-share', 1); r.onupgradeneeded = () => r.result.createObjectStore('q', { keyPath: 'k', autoIncrement: true }); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
@@ -65,7 +67,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(e.request.cache === 'reload' ? net() : caches.open(DCACHE).then(k => k.match(key)).then(m => m || net(), net)); return; }
   /* 교안 · 그림: 인터넷이 되면 늘 새것을 받고(브라우저가 붙들고 있는 사본을 쓰지 않고 서버에 물어본다) 받아 둔다. 끊겼을 때만 받아 둔 것으로 (인터넷 없이 발표) — 영상은 담지 않는다 */
   if (e.request.method === 'GET' && u.origin === location.origin && !e.request.headers.get('range') && DATA.test(safe(u.pathname))) { const key = u.origin + u.pathname;
-    e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(r => r.status === 404 ? spare(u, r) : r).then(r => { if (r.ok && r.status === 200) { const c = r.clone(); caches.open(DCACHE).then(k => k.put(key, c)).catch(() => { }); } return r; }).catch(() => caches.open(DCACHE).then(k => k.match(key)).then(m => m || Response.error()))); return; }
+    e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(r => r.status === 404 ? spare(u, r) : r).then(r => { if (r.status >= 500) throw new Error(r.status); if (r.ok && r.status === 200) { const c = r.clone(); caches.open(DCACHE).then(k => k.put(key, c)).catch(() => { }); } return r; }).catch(() => caches.open(DCACHE).then(k => k.match(key)).then(m => m || Response.error()))); return; }
   if (e.request.method !== 'GET' || u.origin !== location.origin || !/(\/|\.(html|js|css|svg|png|woff2|webmanifest))$/i.test(u.pathname)) return;
   /* 글꼴 · 메뉴 그림: 받아 둔 것을 바로 쓰고 새것은 뒤에서 받아 둔다(새로고침할 때마다 글자와 그림이 늦게 나오던 것) */
   if (/\/taestep\/ts\/(fonts|art)\/.+\.(woff2|png|webp|jpg|svg)$/i.test(u.pathname)) { const fresh = () => fetch(e.request, { cache: 'no-cache' }).then(r => { if (r.ok) { const c = r.clone(); return caches.open(CACHE).then(k => k.put(e.request, c)).then(() => r, () => r); } return r; });
@@ -78,7 +80,7 @@ self.addEventListener('fetch', e => {
   if (inApp) { if (nav && e.resultingClientId) { quick.add(e.resultingClientId); if (quick.size > 40) quick.delete(quick.values().next().value); }
     const get = () => fetch(new Request(u.href, { cache: 'no-cache', credentials: 'same-origin' })).then(r => { if (r.ok) { const c = r.clone(); return caches.open(CACHE).then(k => k.put(u.origin + u.pathname, c)).then(() => r, () => r); } return r; });
     const has = kept(); e.waitUntil(has.then(m => m ? new Promise(r => setTimeout(r, 4000)).then(get) : 0).catch(() => { })); e.respondWith(has.then(m => m || get())); return; }
-  const net = fetch(e.request, { cache: 'no-cache' }).then(r => { if (r.ok) { const c = r.clone(); e.waitUntil(caches.open(CACHE).then(k => k.put(e.request, c)).catch(() => { })); } return r; });
+  const net = fetch(e.request, { cache: 'no-cache' }).then(r => { if (r.ok) { const c = r.clone(); e.waitUntil(caches.open(CACHE).then(k => k.put(e.request, c)).catch(() => { })); } return r.ok ? r : kept().then(m => m || r); }); /* 서버가 잠깐 오류를 내면 받아 둔 것으로 */
   const slow = new Promise(res => setTimeout(res, e.request.mode === 'navigate' ? 1500 : 2500)).then(kept).then(m => m || net);
   e.waitUntil(net.catch(() => { }));
   e.respondWith(Promise.race([net, slow]).catch(() => kept().then(m => m || Response.error())));
