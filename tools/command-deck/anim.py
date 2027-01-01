@@ -149,6 +149,7 @@ def fall(t):
 VU = bpy.data.volumes.get('dust'); LMP = [(o, o.data.energy) for o in bpy.data.objects if o.type == 'LIGHT' and o.name.startswith(('lamp', 'work')) and 8 < o.location.x < 62 and -24 < o.location.y < 20]      # 무너지는 쪽 가로등: 전기가 끊겨 꺼진다
 print('가로등', [(o.name, *[round(v, 1) for v in o.location]) for o, e_ in LMP], flush=True)
 from bpy_extras.object_utils import world_to_camera_view as w2c
+if E('HOOK'): exec(open(E('HOOK'), encoding='utf8').read())
 if E('LOGO'): exec(open(E('LOGO3D', H_ + '/logo3d.py'), encoding='utf8').read())
 JS = open('%s/label_%04d.jsonl' % (OD, F0), 'w')
 for fr in range(F0, F1 + 1, FST):

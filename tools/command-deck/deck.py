@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """「실기평가표 해설 (지휘대장)」 교안 만들기 — 화면 틀.  python3 deck.py <선착대장 교안 JSON> <나올 JSON>
 내용(장 · 노트)은 deck_body.py 에 있다. 영상 = media/command-v-<컷>-a.mp4, 작은 그림 = media/command-s-<이름>-a.webp(crops.py)."""
-import json, sys, os, copy, re
+import json, sys, os, copy, re, math
 H_ = os.path.dirname(os.path.abspath(__file__))
 BG, INK, SUB, MUTE, OR, ORL, RED, TEAL, BLUE, PAN = '#0B1121', '#FFFFFF', '#D3DCEC', '#AEBAD0', '#F0863A', '#FFB98A', '#E5484D', '#2EC4BE', '#5EA0FF', '#131C33'
 FD = {s.get('id'): s for s in json.load(open(sys.argv[1]))['slides']}
