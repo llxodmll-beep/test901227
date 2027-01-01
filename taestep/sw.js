@@ -1,5 +1,5 @@
 /* TAESTEP 서비스 워커 — 인터넷이 될 때는 늘 최신 화면, 끊겼을 때만 받아 둔 사본으로 연다 (교안·그림·GitHub 요청은 건드리지 않음) */
-const CACHE = 'taestep-v465';
+const CACHE = 'taestep-v466';
 /* 받아 둔 사본은 이 앱의 지금 저장함에서만 꺼낸다(2027-01-01). caches.match 는 같은 주소의 모든 저장함을 만든 차례로 뒤져서, 예전 앱(DPV)이 11월에 담아 둔 옛 TAESTEP 화면(흰 바탕)이 먼저 나왔다 */
 const mine = q => caches.open(CACHE).then(c => c.match(q, { ignoreSearch: true }));
 /* 지난 판의 저장함에서(가장 최근 것부터) — 새 판을 담다가 못 받은 파일을 채울 때만 */
@@ -26,7 +26,7 @@ const goneVid = {}; const spareVid = (u, req) => { const p = safe(u.pathname).re
   return job.then(b => { const m = /^bytes=(\d+)-(\d*)$/.exec(req.headers.get('range') || ''), h = { 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes' }; if (!m) return new Response(b, { headers: h });
     const a = +m[1], z = Math.min(b.size - 1, m[2] ? +m[2] : b.size - 1); return new Response(b.slice(a, z + 1), { status: 206, headers: Object.assign({ 'Content-Range': `bytes ${a}-${z}/${b.size}`, 'Content-Length': String(z - a + 1) }, h) }); }).catch(() => { delete goneVid[p]; return new Response('', { status: 404 }); }); };
 self.addEventListener('fetch', e => { const u = new URL(e.request.url), m = u.origin === location.origin && /\/taestep\/media\/(?:.*\/)?([^\/]+\.(?:mp4|webm))$/.exec(safe(u.pathname)); if (m && e.request.method === 'GET' && self.TS_GONE && self.TS_GONE.has(m[1])) e.respondWith(fetch(e.request).then(r => r.status === 404 ? spareVid(u, e.request) : r, () => spareVid(u, e.request))); });
-self.addEventListener('install', e => { self.skipWaiting(); /* 새 판을 담다가 한 파일이라도 못 받으면 한 번 더 받고, 그래도 안 되면 지난 판의 것을 옮겨 둔다(2027-01-01). 전에는 빠진 채 지난 판을 지워, 회선이 흔들리면 꾸밈 파일이 없어 화면이 하얗게 나왔다 */
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(sweep()); /* 옛 사본은 새 판이 켜지기를 기다리지 않고 바로 치운다 — 지난 판이 하던 일을 마칠 때까지 몇 초씩 옛 화면이 더 나왔다 */ /* 새 판을 담다가 한 파일이라도 못 받으면 한 번 더 받고, 그래도 안 되면 지난 판의 것을 옮겨 둔다(2027-01-01). 전에는 빠진 채 지난 판을 지워, 회선이 흔들리면 꾸밈 파일이 없어 화면이 하얗게 나왔다 */
   const put = (c, u) => fetch(u, { cache: 'reload' }).then(r => { if (!r.ok) throw new Error(r.status); return c.put(u, r); });
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => put(c, u).catch(() => put(c, u)).catch(() => past(u).then(m => m ? c.put(u, m) : null)).catch(() => null))))); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('taestep-') && k !== CACHE).map(k => caches.delete(k)))).then(sweep).then(() => self.clients.claim())); });
