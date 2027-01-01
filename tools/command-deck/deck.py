@@ -110,4 +110,5 @@ NEWB = 'uvcar uvmeet uvsky uvorder uvtake uvlook uvq1 uvq2 uvq3 uvq4 uvtm uvts u
 _j = json.dumps(D, ensure_ascii=False)
 for _n in NEWB: _j = _j.replace('command-s-%s-a.webp' % _n, 'command-s-%s-b.webp' % _n)
 D = json.loads(_j)
+sys.path.insert(0, os.path.join(H_, '..', 'ktu')); import ktu; ktu.apply(D['slides'])      # 로고 + KTU 서명(2027-01-02)
 json.dump(D, open(sys.argv[2], 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))

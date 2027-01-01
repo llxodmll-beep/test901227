@@ -7891,6 +7891,14 @@
   {
    "src": "media/fsm-cover-bangjaesil-3d.jpg",
    "name": "소방교육훈련과 소방계획서 표지 — 새벽 방재실(영상 마지막 장)"
+  },
+  {
+   "src": "media/ktu-mark-dark.webp",
+   "name": "센터 로고 + KTU 서명 (어두운 바탕용)"
+  },
+  {
+   "src": "media/ktu-mark-light.webp",
+   "name": "센터 로고 + KTU 서명 (밝은 바탕용)"
   }
  ]
 }
