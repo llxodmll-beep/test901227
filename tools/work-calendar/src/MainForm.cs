@@ -193,7 +193,7 @@ namespace TaePlan
             evMenu.Font = dayMenu.Font = Font;
             LayoutHeader();
 
-            app.Store.Changed += () => { month.Invalidate(); week.Invalidate(); side.Invalidate(); header.Invalidate(); AfterSync(); };
+            app.Store.Changed += () => { if (DemoTrace.On && !app.Store.Busy) DemoTrace.T("day " + month.Selected.ToString("yyyy-MM-dd") + " " + string.Join(",", app.Store.OnDay(month.Selected).Where(x => !x.Holiday).Select(x => x.CleanTitle))); month.Invalidate(); week.Invalidate(); side.Invalidate(); header.Invalidate(); AfterSync(); };
             spinTimer.Tick += (s, e) => { spin = (spin + 14) % 360; header.Invalidate(refreshR); };
             SetWeekMode(weekMode, false);
             UpdatePreview();

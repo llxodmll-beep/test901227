@@ -155,7 +155,11 @@ $ds = if ($l) { @(($l -split ' ')[-1] -split ',') } else { @() }
 $chu = [datetime]::Today; $want = @()
 Check ($ds.Count -eq 10) "quick: 10 yearly events (got «$l»)"
 Check ($ds.Count -gt 1 -and $ds[0] -eq '2027-09-15' -and $ds[1] -eq '2028-10-03') "quick: first = 2027 추석 9/15, next = 2028-10-03 (got «$($ds -join ',')»)"
-Start-Sleep 2; Shot 'lunar-2-added'
+$l = WaitFor '^\d+ day 2027-09-15 .*큰집 제사' 8000
+Start-Sleep 1
+$last = Last '^\d+ day '
+Check ($null -ne $l -and $last -match '큰집 제사') "quick: calendar moves to 9/15 and shows it after refresh (last «$last»)"
+Shot 'lunar-2-added'
 Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2
 # 2) 새 일정 창: 반복 → 「매년 음력 같은 날」
 Mark

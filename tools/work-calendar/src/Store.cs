@@ -203,6 +203,7 @@ namespace TaePlan
         {
             if (Backend == null || !Backend.Ready) return;
             int my = Interlocked.Increment(ref seq);
+            wantFrom = from; wantTo = to;
             Busy = true; Fire();
             Task.Factory.StartNew(() =>
             {
@@ -224,7 +225,9 @@ namespace TaePlan
             });
         }
 
-        public void RefreshAgain() { if (From != DateTime.MinValue) Refresh(From, To); }
+        // 마지막으로 달라고 한 범위(받는 중이어도). 다른 달로 넘어가며 저장하면 그 달을 다시 받아야 한다 — 3.24 전에는 받아 둔 옛 범위를 받아 새 달 일정이 안 보였다
+        DateTime wantFrom = DateTime.MinValue, wantTo;
+        public void RefreshAgain() { if (wantFrom != DateTime.MinValue) Refresh(wantFrom, wantTo); else if (From != DateTime.MinValue) Refresh(From, To); }
 
         /// <summary>저장(새로 만들기 · 고치기). 화면에는 바로 반영하고 구글에 보낸 뒤 다시 받는다.</summary>
         public void Save(Ev e, string repeat, Action<string> done)
