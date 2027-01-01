@@ -1452,3 +1452,9 @@ body.play.rd-on :is(.play-tip, .toast) { top: calc(env(safe-area-inset-top, 0px)
 
 /* 앱 화면의 글자는 14px 이상(2027-01-01 사용자 요청) — 크기를 정하지 않은 small 이 12px 대로 줄던 것 */
 .pe-row small { font-size: 14px; }
+
+/* 팝업의 체크칸 · 고르기 줄: 손가락으로 누르는 높이 44px(21px 줄이 붙어 있어 「전체를 바꾸기」를 잘못 누르기 쉬웠다 · 2027-01-02) */
+@media (pointer: coarse) { .modal .sheet .chk, .modal .sheet .lockrows label { min-height: 44px; margin-bottom: 4px; } .modal .sheet :is(.chk, .lockrows label) input { flex: none; width: 22px; height: 22px; } }
+.modal .sheet .chk input { flex: none; } .modal .sheet .btn[disabled] { opacity: .45; cursor: default; }
+body.studio .menu button:focus-visible { outline: 2px solid #F8F8F6; outline-offset: -2px; }
+html body.studio .modal .sheet #fAll.danger { background: none; border: 1px solid #C9655B; color: #FF9A8F; } html body.studio .modal .sheet #fAll.danger:hover { background: rgba(201, 101, 91, .16); }

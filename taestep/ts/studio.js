@@ -548,13 +548,16 @@
       <div class="row"><label class="chk" style="margin:0"><input type="checkbox" id="fCase"> 대소문자 구분</label><span class="sp"></span><span id="fCount" class="muted small"></span></div>
       <div id="fList" class="flist"></div><div class="row end"><button class="btn ghost" id="mClose">닫기</button><button class="btn ghost" id="fOne">이 장에서만 바꾸기</button><button class="btn pri" id="fAll">모두 바꾸기</button></div>`, 'wide');
     const q = sh.querySelector('#fq'), r = sh.querySelector('#fr'); const reOf = () => { const v = q.value; if (!v) return null; return new RegExp(v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), sh.querySelector('#fCase').checked ? 'g' : 'gi'); };
-    const scan = () => { const re = reOf(); const box = sh.querySelector('#fList'); if (!re) { box.innerHTML = ''; sh.querySelector('#fCount').textContent = ''; return; } const hits = []; let total = 0;
-      eachText((txt, _, where, i) => { const m = txt.match(re); if (!m) return; total += m.length; const at = txt.search(re); const a = Math.max(0, at - 18); hits.push({ i, where, snip: (a ? '…' : '') + E(txt.slice(a, at)) + '<mark>' + E(txt.slice(at, at + m[0].length)) + '</mark>' + E(txt.slice(at + m[0].length, at + m[0].length + 30)).replace(/\n/g, ' ') }); });
-      sh.querySelector('#fCount').textContent = total ? `${total}곳 (${new Set(hits.map(h => h.i)).size}장)` : '찾는 말이 없습니다';
+    /* 바꿀 말이 비어 있으면 찾은 글이 지워진다 — 단추에 그렇게 적고, 할 것이 없으면 꺼 둔다(2027-01-02) */
+    const face = (all, here) => { const w = r.value ? '바꾸기' : '지우기', A = sh.querySelector('#fAll'), O = sh.querySelector('#fOne'); A.disabled = !all; O.disabled = !here; A.textContent = all ? `모두 ${w} (${all}곳)` : '모두 바꾸기'; O.textContent = here ? `이 장에서만 ${w} (${here}곳)` : '이 장에서만 바꾸기'; A.classList.toggle('pri', !!r.value || !all); A.classList.toggle('danger', !r.value && !!all); };
+    const scan = () => { const re = reOf(); const box = sh.querySelector('#fList'); if (!re) { box.innerHTML = ''; sh.querySelector('#fCount').textContent = ''; face(0, 0); return; } const hits = []; let total = 0, here = 0;
+      eachText((txt, _, where, i) => { const m = txt.match(re); if (!m) return; total += m.length; if (i === cur) here += m.length; const at = txt.search(re); const a = Math.max(0, at - 18); hits.push({ i, where, snip: (a ? '…' : '') + E(txt.slice(a, at)) + '<mark>' + E(txt.slice(at, at + m[0].length)) + '</mark>' + E(txt.slice(at + m[0].length, at + m[0].length + 30)).replace(/\n/g, ' ') }); });
+      face(total, here); sh.querySelector('#fCount').textContent = total ? `${total}곳 (${new Set(hits.map(h => h.i)).size}장)` : '찾는 말이 없습니다';
       box.innerHTML = hits.slice(0, 200).map(h => `<button class="frow" data-i="${h.i}"><b>${h.i + 1}장</b><small>${h.where}</small><span>${h.snip}</span></button>`).join(''); };
-    q.oninput = scan; sh.querySelector('#fCase').onchange = scan; sh.querySelector('#mClose').onclick = closeModal;
+    q.oninput = r.oninput = scan; sh.querySelector('#fCase').onchange = scan; scan();
+    q.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); const b = sh.querySelector('.frow'); if (b) b.click(); } }; sh.querySelector('#mClose').onclick = closeModal;
     sh.querySelector('#fList').onclick = e => { const b = e.target.closest('.frow'); if (b) { closeModal(); select(+b.dataset.i); } };
-    const doRep = only => { const re = reOf(); if (!re) return; let n = 0; const to = r.value.replace(/\$/g, '$$$$'); eachText((txt, repl, where, i) => { if (only != null && i !== only) return; const m = txt.match(re); if (!m) return; n += m.length; repl(re, to); }); if (!n) { toast('바꿀 곳이 없습니다'); return; } $('deckTitle').value = deck.title || ''; changed(true); snapshot(); panel(); scan(); toast(`${n}곳을 바꿨습니다 — [되돌리기] 로 되돌릴 수 있습니다`, false, 6000); };
+    const doRep = only => { const re = reOf(); if (!re) return; let n = 0; const to = r.value.replace(/\$/g, '$$$$'); eachText((txt, repl, where, i) => { if (only != null && i !== only) return; const m = txt.match(re); if (!m) return; n += m.length; repl(re, to); }); if (!n) { toast('바꿀 곳이 없습니다'); return; } $('deckTitle').value = deck.title || ''; changed(true); snapshot(); panel(); scan(); toast(`${n}곳을 ${to ? '바꿨습니다' : '지웠습니다'} — [되돌리기] 로 되돌릴 수 있습니다`, false, 6000); };
     sh.querySelector('#fAll').onclick = () => doRep(null); sh.querySelector('#fOne').onclick = () => doRep(cur);
     setTimeout(() => (withReplace && q.value ? r : q).focus(), 50);
   }
@@ -627,11 +630,12 @@
     inp.click();
   }
   /* [내보내기] 메뉴 */
-  const closeMenu = () => { $('menu').hidden = true; };
+  const closeMenu = back => { $('menu').hidden = true; $('btExport').setAttribute('aria-expanded', 'false'); if (back === true) $('btExport').focus({ preventScroll: true }); };
+  $('btExport').setAttribute('aria-haspopup', 'true'); $('btExport').setAttribute('aria-expanded', 'false');
   $('btExport').onclick = e => {
     e.stopPropagation(); const m = $('menu'); if (!m.hidden) return closeMenu();
     m.innerHTML = TSExport.ITEMS.map(([k, t, d]) => `<button data-x="${k}"><b>${t}</b><small>${d}</small></button>`).join('') + `<hr><button data-x="import"><b>Claude 수정본 · 파일에서 가져오기</b><small>내려받아 둔 교안 파일(.taestep.json)로 이 교안의 내용을 바꿉니다. Claude 가 준 장 파일(.slides.taestep.json)이면 그 장만 바꿔 끼웁니다. 지금 모습은 보관함에 남습니다.</small></button><button data-x="history"><b>저장 이력 · 보관된 작업본</b><small>저장할 때마다 남은 이전 판을 미리 보고 되돌리기 · 고르지 않은 작업본 되살리기(30일)</small></button>`;
-    const r = $('btExport').getBoundingClientRect(); m.style.top = r.bottom + 6 + 'px'; m.hidden = false; m.style.right = Math.max(8, Math.min(innerWidth - r.right, innerWidth - m.offsetWidth - 8)) + 'px'; // 좁은 화면에서 줄이 밀려 있어도 판이 왼쪽 밖으로 나가지 않게
+    const r = $('btExport').getBoundingClientRect(); m.style.top = r.bottom + 6 + 'px'; m.hidden = false; m.style.right = Math.max(8, Math.min(innerWidth - r.right, innerWidth - m.offsetWidth - 8)) + 'px'; $('btExport').setAttribute('aria-expanded', 'true'); m.scrollTop = 0; if (!e.detail) m.querySelector('button').focus(); /* 글쇠로 열었을 때만 첫 항목으로 */ // 좁은 화면에서 줄이 밀려 있어도 판이 왼쪽 밖으로 나가지 않게
   };
   $('menu').onclick = e => { const b = e.target.closest('button'); if (!b) return; closeMenu(); const k = b.dataset.x; if (k === 'import') importFile(); else if (k === 'history') historyModal(); else doExport(k, preWin(k)); };
   addEventListener('click', e => { if (!$('menu').hidden && !e.target.closest('#menu')) closeMenu(); });
@@ -791,7 +795,12 @@
   addEventListener('keydown', e => {
     const c = e.ctrlKey || e.metaKey, k = e.key.toLowerCase(), ty = typing(e);
     if (document.querySelector('.play-frame')) return;
-    if (!$('menu').hidden && e.key === 'Escape') return closeMenu();
+    if (!$('menu').hidden) {
+      if (e.key === 'Escape') return closeMenu(true);
+      const B = [...$('menu').querySelectorAll('button')], i = B.indexOf(document.activeElement), n = { ArrowDown: i + 1, ArrowUp: i < 0 ? B.length - 1 : i - 1, Home: 0, End: B.length - 1 }[e.key];
+      if (n !== undefined) { e.preventDefault(); return B[(n + B.length) % B.length].focus(); } // 판이 열린 동안에는 화살표가 뒤의 요소를 옮기지 않는다
+      if (e.key === 'Tab') closeMenu(true);
+    }
     if (!$('modal').hidden) { if (e.key === 'Escape' && !sticky) closeModal(); return; }
     if (c && k === 's') { e.preventDefault(); return save(); }
     if (c && k === 'p') { e.preventDefault(); return printPdf(); }
@@ -810,7 +819,7 @@
     if (e.key === 'PageDown') { e.preventDefault(); select(cur + 1); } else if (e.key === 'PageUp') { e.preventDefault(); select(cur - 1); }
   });
   dirty = startDirty; if (dirty) putDraft();
-  state(); rail(); view(); panel(); markTools(); if (openNote) toast(openNote, false, 9000);
+  state(); rail(); view(); panel(); markTools(); if (window.TSShow) TSShow(); if (openNote) toast(openNote, false, 9000);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { rail(); view(); });
   /* 좁은 화면에서 옆으로 미는 도구 줄: 뒤에 더 있으면 끝을 흐린다 */
   document.querySelectorAll('.tools, .canvas-bar, .top').forEach(e => { const edge = () => e.classList.toggle('more', e.scrollWidth - e.clientWidth - e.scrollLeft > 6); e.addEventListener('scroll', edge, { passive: true }); addEventListener('resize', edge); setTimeout(edge, 400); edge(); });
