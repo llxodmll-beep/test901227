@@ -1,5 +1,5 @@
 /* TAESTEP 서비스 워커 — 인터넷이 될 때는 늘 최신 화면, 끊겼을 때만 받아 둔 사본으로 연다 (교안·그림·GitHub 요청은 건드리지 않음) */
-const CACHE = 'taestep-v473';
+const CACHE = 'taestep-v474';
 /* 받아 둔 사본은 이 앱의 지금 저장함에서만 꺼낸다(2027-01-01). caches.match 는 같은 주소의 모든 저장함을 만든 차례로 뒤져서, 예전 앱(DPV)이 11월에 담아 둔 옛 TAESTEP 화면(흰 바탕)이 먼저 나왔다 */
 const mine = q => caches.open(CACHE).then(c => c.match(q, { ignoreSearch: true }));
 /* 지난 판의 저장함에서(가장 최근 것부터) — 새 판을 담다가 못 받은 파일을 채울 때만 */

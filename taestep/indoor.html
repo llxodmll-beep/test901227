@@ -36,18 +36,18 @@ header.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-
 @media (max-width:760px){.brand{flex-wrap:wrap;gap:8px 12px}}
 .brand a.back{color:var(--muted);text-decoration:none;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:4px 10px}
 .brand h1{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
-.brand .tag{font-size:12px;font-weight:700;color:#1a1a1a;background:var(--accent);border-radius:99px;padding:2px 9px}
+.brand .tag{font-size:14px;font-weight:700;color:#1a1a1a;background:var(--accent);border-radius:99px;padding:2px 9px}
 .htools{display:flex;flex-wrap:wrap;gap:8px}
 .btn{white-space:nowrap;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:7px 12px;font-weight:600;font-size:14px}
 .btn:hover{background:var(--card2)}
 .btn.pri{background:var(--accent);border-color:var(--accent);color:#1a1206}
 .btn.danger{border-color:#7a2a35;color:#ffb3b8}
-.btn.sm{padding:4px 9px;font-size:13px}
+.btn.sm{padding:4px 9px;font-size:14px}
 
 .bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));
   background:var(--bg2);border-bottom:1px solid var(--line)}
 .grp{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.grp > .lab{font-size:13px;color:var(--muted);font-weight:700;margin-right:2px}
+.grp > .lab{font-size:14px;color:var(--muted);font-weight:700;margin-right:2px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .seg button{border:0;background:transparent;padding:7px 12px;font-weight:600;font-size:14px;color:var(--muted)}
 .seg button[aria-pressed="true"]{background:var(--card2);color:var(--ink);box-shadow:inset 0 -3px 0 var(--sky)}
@@ -98,7 +98,7 @@ main.wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:0;min-heigh
 aside.panel{border-left:1px solid var(--line);background:var(--bg2);padding:16px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
 .card h2{margin:0 0 10px;font-size:16px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.card h2 small{font-weight:600;color:var(--muted);font-size:13px}
+.card h2 small{font-weight:600;color:var(--muted);font-size:14px}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center}
 .kv label{font-size:14px;color:var(--muted);font-weight:600}
 .kv input,.kv select,.kv textarea{width:100%;background:#1D1C1D;border:1px solid var(--line);border-radius:8px;padding:7px 9px;min-width:0}
@@ -121,10 +121,10 @@ aside.panel{border-left:1px solid var(--line);background:var(--bg2);padding:16px
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
 .stats div{background:#1D1C1D;border-radius:10px;padding:8px 4px}
 .stats b{display:block;font-size:22px;font-family:var(--mono)}
-.stats span{font-size:13px;color:var(--muted)}
+.stats span{font-size:14px;color:var(--muted)}
 table.list{width:100%;border-collapse:collapse;font-size:14px}
 table.list th,table.list td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:center;white-space:nowrap}
-table.list th{color:var(--muted);font-weight:700;font-size:13px}
+table.list th{color:var(--muted);font-weight:700;font-size:14px}
 table.list tr{cursor:pointer}
 table.list tr.sel td{background:var(--card2)}
 table.list tr[data-id]:hover td{background:rgba(221,221,219,.09)} table.list tr[data-id]:focus-visible{outline:2px solid #E2E2E0;outline-offset:-2px}
@@ -132,7 +132,7 @@ table.list tr[data-id]:hover td{background:rgba(221,221,219,.09)} table.list tr[
 #pointCard{scroll-margin-top:10px} #pointCard .row:has(#bDel){flex-wrap:wrap} #pointCard .row .btn{flex:none;white-space:nowrap} #bToMap{display:none} @media (max-width:1100px){#bToMap{display:inline-block}}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%}
 .scroll{overflow:auto;max-height:340px}
-.note{font-size:13px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
 .empty{color:var(--muted);font-size:14px;padding:6px 0}
 .toast{width:max-content;max-width:calc(100vw - 32px);position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:#1D1C1D;border:1px solid var(--line);
   color:var(--ink);padding:10px 16px;border-radius:10px;transition:.3s;z-index:50;pointer-events:none;font-weight:600}
@@ -140,7 +140,7 @@ table.list tr[data-id]:hover td{background:rgba(221,221,219,.09)} table.list tr[
 dialog{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:18px;max-width:min(560px,92vw)}
 dialog::backdrop{background:rgba(13,12,13,.6)}
 dialog h3{margin:0 0 12px;font-size:18px}
-.sample{display:inline-block;font-size:12px;font-weight:800;color:#1a1206;background:var(--warn);border-radius:6px;padding:1px 7px;margin-left:6px}
+.sample{display:inline-block;font-size:14px;font-weight:800;color:#1a1206;background:var(--warn);border-radius:6px;padding:1px 7px;margin-left:6px}
 
 /* 관리자 전용(2026-12-13 사용자 결정): 게스트는 안내만 본다. 관리자 창 · 모드 스위치는 TAESTEP access.js 가 그린다 */
 html:not(.ready) main.wrap, html:not(.ready) .bar{visibility:hidden}
@@ -156,7 +156,7 @@ html:not(.ready) main.wrap, html:not(.ready) .bar{visibility:hidden}
 a.btn{text-decoration:none;display:inline-block;color:var(--ink)}
 .hi{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .hm-mode{display:inline-flex;flex:none;padding:3px;gap:2px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
-.hm-mode button{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border:0;border-radius:999px;background:none;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+.hm-mode button{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border:0;border-radius:999px;background:none;font-size:14px;font-weight:700;color:var(--muted);white-space:nowrap}
 .hm-mode button:hover{color:#fff}
 .hm-mode.is-gst button.on{background:#eef3ff;color:#121314}
 .hm-mode.is-adm button.on{background:var(--accent);color:#1a1206}
@@ -164,20 +164,20 @@ a.btn{text-decoration:none;display:inline-block;color:var(--ink)}
 .modal[hidden]{display:none}
 .sheet{width:min(520px,100%);max-height:calc(100vh - 40px);overflow:auto;padding:24px;border-radius:12px;background:var(--bg2);color:var(--ink);border:1px solid var(--line);box-shadow:0 24px 60px rgba(6,5,6,.6)}
 .sheet h3{margin:0 0 14px;font-size:19px} .sheet p{margin:0 0 12px}
-.f{display:flex;flex-direction:column;gap:6px;margin-bottom:12px} .f>span{font-size:13px;font-weight:700;color:var(--muted)} .f small{font-weight:400}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:12px} .f>span{font-size:14px;font-weight:700;color:var(--muted)} .f small{font-weight:400}
 .f input{padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:#1D1C1D}
-.row.end{justify-content:flex-end;margin-top:16px} .small{font-size:13px}
+.row.end{justify-content:flex-end;margin-top:16px} .small{font-size:14px}
 .btn.pri:hover{filter:brightness(1.08)} .btn.ghost{background:transparent}
 .acc-msg{margin:6px 0 0;font-size:14px;color:var(--muted)} .acc-msg.bad{color:var(--bad)}
 .acc-key{margin:12px 0;padding:14px 16px;border-radius:8px;background:#1D1C1D;font-family:var(--mono);font-size:15px;line-height:1.7;word-break:break-all;user-select:all}
 
 /* 도면 맞추기 도구(2026-12-13) */
-.dim{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);font-weight:600}
+.dim{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);font-weight:600}
 .dim input{width:90px;accent-color:var(--sky)}
 .btn[aria-pressed="true"]{background:var(--card2);box-shadow:inset 0 -3px 0 var(--sky)}
 .hint .btn{margin-left:6px;vertical-align:middle}
 #iScale,#iFloorH,#iWarpW,#iWarpH{background:#1D1C1D;border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:140px;font-size:18px}
-.scaleinfo{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:6px;background:#1D1C1D;border:1px solid var(--line);color:var(--ink);font-size:13px}
+.scaleinfo{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:6px;background:#1D1C1D;border:1px solid var(--line);color:var(--ink);font-size:14px}
 .scaleinfo.no{color:var(--warn)}
 
 /* ---- 현장 기록 모드(v0.3): 태블릿 · 휴대폰으로 실증 당일 기록 ---- */
@@ -197,7 +197,7 @@ html.field .toast{bottom:auto;top:14px;transform:translateX(-50%) translateY(-20
   html.field #segMode button{padding:11px 6px;font-size:15px;white-space:nowrap}
 }
 html.field .legend{display:none}
-#bBackup .bk{display:inline-block;margin-left:6px;min-width:22px;padding:0 6px;border-radius:99px;background:var(--bad);color:#fff;font-size:12px;line-height:20px;text-align:center}
+#bBackup .bk{display:inline-block;margin-left:6px;min-width:22px;padding:0 6px;border-radius:99px;background:var(--bad);color:#fff;font-size:14px;line-height:20px;text-align:center}
 #bBackup .bk[hidden]{display:none}
 #dlgReport{width:min(680px,94vw)} #dlgReport .kv.rp{grid-template-columns:96px 1fr} #dlgReport textarea{min-height:52px} #dlgReport .rp-end{position:sticky;bottom:-18px;z-index:2;justify-content:flex-end;margin:14px -18px -18px;padding:12px 18px;background:var(--bg2);border-top:1px solid var(--line)}
 @media (max-width:640px){ #dlgReport .kv.rp{grid-template-columns:1fr} }
@@ -283,7 +283,7 @@ html.field aside.panel{position:sticky;top:0;align-self:start;max-height:100vh;o
 /* 휴대폰 가로처럼 낮은 화면: 판을 오른쪽에 세운다 */
 @media (max-width:1100px) and (max-height:560px) and (orientation:landscape){
   html.field header.top{display:none}
-  .fstat span{font-size:13px;padding:2px 9px}
+  .fstat span{font-size:14px;padding:2px 9px}
   html.field .brand h1{font-size:15px} html.field .brand .tag,html.field .brand a.back{display:none}
   html.field .bar{padding-top:4px;padding-bottom:4px;gap:6px 10px}
   html.field .bar .seg button,html.field .floors button{padding:6px 10px;font-size:14px}
@@ -299,7 +299,7 @@ html.field aside.panel{position:sticky;top:0;align-self:start;max-height:100vh;o
 @media (max-width:640px){
   .brand h1{font-size:17px}
   .bar{gap:8px}
-  .seg button,.floors button{padding:6px 9px;font-size:13px}
+  .seg button,.floors button{padding:6px 9px;font-size:14px}
   .stage{padding:10px}
   .v3d{height:58vh}
 }
@@ -312,7 +312,7 @@ html.field aside.panel{position:sticky;top:0;align-self:start;max-height:100vh;o
   #dlgWarp .wl{display:block;margin:14px 0 6px;font-weight:700}
 /* 도구 줄 정리(2026-12-25) — 전체 메뉴 판과 같은 형식: 묶음 제목 · 지금 고른 것 = 흰 바탕. 색 뜻(전 = 파랑 밑줄 · 후 = 주황 밑줄)은 그대로 */
 .htools{align-items:center;gap:8px 6px}
-.hlab,.grp > .lab{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#9A9A9A}
+.hlab,.grp > .lab{font-size:14px;font-weight:700;letter-spacing:.04em;color:#9A9A9A}
 /* 접고 펼치기(2026-12-28 사용자 요청) — 둘째 줄의 묶음은 접으면 지금 고른 것만 남고, 오른쪽 판의 칸은 제목만 남는다. 현장 기록 모드에서는 접지 않는다. 기기마다 기억 */
 .fd{display:inline-flex;align-items:center;gap:3px;border:0;border-radius:8px;background:none;cursor:pointer;text-align:left}
 .grp > .lab.fd{min-height:34px;padding:0 4px 0 6px;margin:0 0 0 -6px;color:#B4B4B2}.fd:hover{background:rgba(221,221,219,.09)}.fd:focus-visible{outline:2px solid #E2E2E0;outline-offset:-2px}
@@ -334,7 +334,7 @@ aside.panel h2 .fd{display:flex;width:calc(100% + 16px);margin:-6px -8px;padding
 html.field .hlab{display:none}
 /* PC · 태블릿도 자주 안 쓰는 도구(자료 · 내보내기 · 백업)는 접어 도면을 크게 본다(휴대전화와 같은 방식). 백업할 것이 있으면 단추에 표시 */
 @media (min-width:701px){html.is-admin:not(.field) #bMore{display:inline-flex;align-items:center} html:not(.field) .htools:not(.open) :is(#bSample,#bFloor,#bReport,#bCsv,#bBackup,#bRestore,#bMore~.hlab){display:none}}
-.htools:not(.open) #bMore.need::after{content:'백업 필요';margin-left:8px;padding:0 8px;border-radius:99px;background:var(--bad);color:#fff;font-size:12px;line-height:20px}
+.htools:not(.open) #bMore.need::after{content:'백업 필요';margin-left:8px;padding:0 8px;border-radius:99px;background:var(--bad);color:#fff;font-size:14px;line-height:20px}
 @media (max-width:600px){.hlab{display:none}}
 /* 도면 손질(축척 · 자르기 · 펴기 · 돌리기 · 흐리게)은 단추 하나로 묶어 도구를 한 줄에 둔다. 창은 도면 위에 떠서 도면을 밀지 않는다 */
 .tgrp{position:relative}
@@ -369,7 +369,7 @@ html body .bar .grp>:is(.seg,.floors) button{white-space:nowrap}
 aside.panel h2 .fd small.fo{display:none}@media screen{html:not(.field) .card.shut h2 .fd small.fs{display:none}html:not(.field) .card.shut h2 .fd small.fo{display:inline}}
 .cmp .fl.fd,.in-fd,.gh .fd{display:flex;align-items:center;gap:8px;width:calc(100% + 16px);min-height:40px;margin:-6px -8px;padding:4px 8px;border-radius:8px;color:inherit;font:inherit;font-weight:800;text-align:left}
 .cmp .fl.fd .plus{margin-left:auto}.cmp .fl.fd svg,.in-fd svg,.gh .fd svg{width:16px;height:16px}
-.in-fd{margin:8px -8px 0;font-size:14px;font-weight:700;color:#C9C9C6}.in-fd svg,.gh .fd svg{margin-left:auto}.in-fd small,.gh .fd small{font-size:13px;font-weight:500;color:var(--muted)}
+.in-fd{margin:8px -8px 0;font-size:14px;font-weight:700;color:#C9C9C6}.in-fd svg,.gh .fd svg{margin-left:auto}.in-fd small,.gh .fd small{font-size:14px;font-weight:500;color:var(--muted)}
 table.list .gh td{padding:2px 6px}table.list tr.gh{cursor:default}.gh .fd{margin:0 -6px;padding:0 6px;width:calc(100% + 12px);font-size:14px;font-weight:700}
 @media screen{.cmp .fl.fd[aria-expanded="false"]~.tr,.in-fd[aria-expanded="false"]+.in-b{display:none}}
 @media print{table.list tr[hidden]{display:table-row}.cmp .fl.fd svg,.in-fd svg,.gh .fd svg{display:none}}
@@ -379,6 +379,8 @@ table.list .gh td{padding:2px 6px}table.list tr.gh{cursor:default}.gh .fd{margin
 html body header.top{background:#121314}html body{word-break:keep-all;overflow-wrap:anywhere}html body .tag{font-size:14px}html body :is(.fs,.scaleinfo,.hlab){font-size:14px}
 @media (min-width:1280px){header.top{flex-wrap:nowrap}header.top>div:first-child{min-width:0;flex:1 1 auto;flex-wrap:nowrap}header.top .tsm,header.top .htools{flex:none}header.top h1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 @media screen{html.fw body{visibility:hidden}}
+/* 작은 글자 기준: 앱 화면의 글자는 14px 이상(2027-01-01 사용자 요청). small 은 부모 크기에 따라 11px 대로 줄어 따로 정해 둔다 */
+@media screen{small{font-size:max(14px,.83em)}}
 </style>
 <script src="ts/access.js"></script>
 <script src="ts/menu.js" data-cur="indoor"></script><script src="ts/holo.js" defer></script><!-- 메뉴 줄이 처음부터 제자리에 놓이게 머리에서 부른다 -->
@@ -631,11 +633,12 @@ function planSvg(kind, label){
 }
 
 function planBlank(label){
+  const big = innerWidth < 700; // 휴대폰에서는 도면이 1/3 로 줄어 보여 글자를 키운다
   const s = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="2000" height="1000">',
     '<defs><pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#E4E4E2" stroke-width="1.5"/></pattern></defs>',
     '<rect width="1000" height="500" fill="#fff"/><rect width="1000" height="500" fill="url(#g)"/>',
-    `<text x="500" y="46" font-size="26" font-weight="700" text-anchor="middle" fill="#3A3A3A" font-family="sans-serif">${esc(label)} · 도면이 아직 없습니다</text>`,
-    '<text x="500" y="78" font-size="20" text-anchor="middle" fill="#5A5A5A" font-family="sans-serif">위쪽 [도면 넣기]로 그림이나 PDF 를 넣습니다 · 격자 위에 바로 찍어도 됩니다</text></svg>'];
+    `<text x="500" y="${big ? 84 : 46}" font-size="${big ? 46 : 26}" font-weight="700" text-anchor="middle" fill="#3A3A3A" font-family="sans-serif">${esc(label)} · 도면이 아직 없습니다</text>`,
+    ...(big ? ['위쪽 [도면 넣기]로 그림 · PDF 를 넣습니다', '격자 위에 바로 찍어도 됩니다'] : ['위쪽 [도면 넣기]로 그림이나 PDF 를 넣습니다 · 격자 위에 바로 찍어도 됩니다']).map((t, i) => `<text x="500" y="${big ? 148 + i * 56 : 78}" font-size="${big ? 42 : 20}" text-anchor="middle" fill="#5A5A5A" font-family="sans-serif">${t}</text>`), '</svg>'];
   return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s.join(''));
 }
 /* 예시(가상) 자료에서 실제 기록으로: 예시 지점 · 이륙 지점 · 예시 도면을 지운다(층 이름은 둔다) */
