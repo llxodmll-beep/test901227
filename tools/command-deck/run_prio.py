@@ -3,7 +3,7 @@
   python run_prio.py still 초 초 … | <몇째> <갈래 수>     (낱장 x5/o/)"""
 import sys, os, cv2, numpy as np
 cv2.setNumThreads(1); S = '/tmp/claude-0/s/181949613437/scratchpad/'; HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(S + 'x4'); F = np.float32; W, H = 1456, 1080; K = 1456 / 1448
-TA, TB, FPS = 3.4, 7.4, 30; T0 = TA + TB; NF = int(round((T0 + 8) * FPS)); ss = lambda x: (lambda u: u * u * (3 - 2 * u))(np.clip(x, 0, 1)); E = lambda t, a, b: float(ss((t - a) / (b - a)))
+TA, TB, FPS = 3.4, 7.4, 30; SK = 37 / 30; T0 = TA + TB - SK; NF = int(round((T0 + 8) * FPS)); ss = lambda x: (lambda u: u * u * (3 - 2 * u))(np.clip(x, 0, 1)); E = lambda t, a, b: float(ss((t - a) / (b - a)))
 def live(f, img, jet):      # 불 · 연기 · 바닥 빛이 흐르는 도구를 다른 그림으로 돌린다
     t = open(os.path.join(HERE, f), encoding='utf8').read().split("if __name__")[0]; base = {'live_prio.py': "'e1/out.png'", 'live_strat.py': "'s3/out.png'"}[f]; assert base in t; t = t.replace(base, repr(img)).replace('[:1080]', '')
     if not jet: t = t.replace("rs = np.random.RandomState(4)", "MJ = MJ * 0; rs = np.random.RandomState(4)", 1)
@@ -33,13 +33,15 @@ def cut(n):
     for i in I:
         x, y, w, h = st[i][:4]; q = cv2.dilate(np.uint8(L == i), np.ones((7, 7))); col = L[y + int(h * .08):y + int(h * .42), x:x + w] == i; x0 = x + int(np.average(np.arange(w), weights=col.sum(0))) - 240; c = np.zeros((Bt - T + 12, 480, 4), F); s0, s1 = max(0, x0), min(a.shape[1], x0 + 480); m = (al * q)[..., None]; z = np.dstack([np.clip(a, 0, 255) * m, 255 * m])[T - 4:Bt + 8, s0:s1]; c[:z.shape[0], s0 - x0:s0 - x0 + z.shape[1]] = z; out.append(c)
     return out
-def cycle(n, w=.50):
-    P = cut(n); h = P[0].shape[0]; Y, X = np.mgrid[0:h, 0:480].astype(F); o = []; rope = n in ('res1', 'rback', 'tra')
+def cycle(n, w=.50):      # 네 자세 + 반대쪽 발 네 자세. 로프를 든 대원은 뒤집으면 로프 · 다리가 찢겨 반대쪽을 따로 그렸다(<이름>m)
+    P = cut(n)
+    if os.path.exists('../x5/%sm/out.png' % n): M = cut(n + 'm'); h = max(P[0].shape[0], M[0].shape[0]); return [np.vstack([a, np.zeros((h - a.shape[0], 480, 4), F)]) for a in P + M]
+    w = dict(rback=.535, tra=.515).get(n, w); h = P[0].shape[0]; Y, X = np.mgrid[0:h, 0:480].astype(F); o = []
     for A in P:
-        row = A[int(h * (w - .02)):int(h * (w + .02)), 90:390, 3].sum(0); c = 90 + (np.arange(300) * row).sum() / row.sum(); R = np.zeros((h, 480), F)
-        if rope: al = np.maximum(A[..., 3], 1) / 255; r, g, b = A[..., 2] / al, A[..., 1] / al, A[..., 0] / al; q = np.uint8((r > 150) & (r - g > 85) & (r - b > 110) & (Y > .42 * h) & (np.abs(X - 240) > 45) & (Y < .80 * h)); q = cv2.morphologyEx(q, cv2.MORPH_OPEN, np.ones((3, 3))); R = np.clip(bl(cv2.dilate(q, np.ones((9, 9))), 1), 0, 1)
-        leg = A * (1 - R)[..., None]; side = np.clip((np.abs(X - c) - 78) / 8, 0, 1) if rope else 0; cutY = h * (w + .12 * side); m = np.clip((Y - cutY) / 10 + .5, 0, 1)[..., None]; B = cv2.warpAffine(leg, np.float64([[-1, 0, 2 * c], [0, 1, 0]]), (480, h)); B = B * np.clip((92 - np.abs(X - c)) / 6, 0, 1)[..., None] if rope else B
-        q = leg * (1 - m) + B * m; rp = (A * R[..., None]); o.append(rp + q * (1 - R[..., None] * np.clip(A[..., 3:] / 255, 0, 1)) if rope else q)
+        row = A[int(h * (w - .02)):int(h * (w + .02)), 90:390, 3].sum(0); RP = np.zeros((h, 480, 1), F)
+        if n in ('rback', 'tra'):      # 로프는 오른손에 그대로 두고 다리만 뒤집는다. 로프 = 초록이 빨강의 절반 아래(방화복은 0.6쯤)
+            al = np.maximum(A[..., 3], 1) / 255; q = np.uint8((A[..., 2] / al > 130) & (A[..., 1] < .50 * A[..., 2]) & (Y > .42 * h) & (Y < .80 * h) & (X > 285) & (A[..., 3] > 60)); q = cv2.morphologyEx(cv2.morphologyEx(q, cv2.MORPH_OPEN, np.ones((3, 3))), cv2.MORPH_CLOSE, np.ones((11, 11))); nn, LL, ss_, _ = cv2.connectedComponentsWithStats(q); q = np.isin(LL, [i for i in range(1, nn) if ss_[i][4] > 300]); RP = np.clip(bl(cv2.dilate(np.uint8(q), np.ones((5, 5))), 1), 0, 1)[..., None]
+        leg = A * (1 - RP); nn, LL, ss_, _ = cv2.connectedComponentsWithStats(np.uint8((leg[..., 3] > 25) & (Y > h * (w - .01)))); leg = leg * np.where((LL > 0) & (ss_[LL, 4] < 1500), 0, 1)[..., None]; row = leg[int(h * (w + .0)):int(h * (w + .04)), 90:390, 3].sum(0); c = 90 + (np.arange(300) * row).sum() / row.sum(); m = np.clip((Y - h * w) / 8 + .5, 0, 1)[..., None]; q = A * (1 - m) + cv2.warpAffine(leg, np.float64([[-1, 0, 2 * c], [0, 1, 0]]), (480, h)) * m; rp = A * RP * m; o.append(q * (1 - rp[..., 3:] / 255) + rp)
     return P + o
 SP = {n: cycle(n) for n in ('hose1', 'hose2', 'res1', 'res2', 'bback', 'rback')}; HG = {n: np.where(SP[n][0][..., 3].max(1) > 128)[0].ptp() if hasattr(np.ndarray, 'ptp') else np.ptp(np.where(SP[n][0][..., 3].max(1) > 128)[0]) for n in SP}
 def put(o, n, ph, x, y, h, al=1., dim=1., sq=1.):      # 발 (x, y), 선 키 h. 젖은 바닥에 비친 모습과 그림자
@@ -60,9 +62,9 @@ def smoke(o, k, t):      # 문 안 연기를 지나는 순간
     z = 1 + .8 * t; n = cv2.warpAffine(SM, np.float64([[z, 0, (1 - z) * W / 2], [0, z, (1 - z) * H / 2]]), (W, H), borderMode=cv2.BORDER_REFLECT); a = np.clip(k * 1.75 - n * .75, 0, 1)[..., None]; return o * (1 - a) + (F([26, 24, 27]) + F([22, 30, 52]) * n[..., None]) * a
 CX, HZ = 775 * K, 455 * K
 def shotA(t):      # 바깥: 대원들을 뒤따라 셔터로
-    i = int(round(t * FPS)); b = OUT['frame'](i % 240).astype(F); z = 1.0 + .10 * E(t, 0, 1.4) + 2.7 * max(0, (t - .9) / (TA - .9)) ** 2.3; cx, cy = 728 + (CX - 10 - 728) * E(t, .3, 2.2), 540 + (468 * K - 540) * E(t, .3, 2.2); jy = 3.2 * np.sin(t * 2 * np.pi * 2.6) * min(1, t * 2); M = np.float64([[z, 0, 728 - z * cx], [0, z, 540 - z * cy + jy]]); o = cv2.warpAffine(b, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT); Q = lambda x, y: (z * x + M[0, 2], z * y + M[1, 2]); L = []
+    i = int(round(t * FPS)); b = OUT['frame'](i % 240).astype(F); z = 1.0 + .46 * t + 1.5 * max(0, (t - 2.1) / (TA - 2.1)) ** 2; cx, cy = 728 + (CX - 10 - 728) * E(t, 0, 1.9), 540 + (468 * K - 540) * E(t, 0, 1.9); jy = 3.2 * np.sin(t * 2 * np.pi * 2.6) * min(1, t * 2); M = np.float64([[z, 0, 728 - z * cx], [0, z, 540 - z * cy + jy]]); o = cv2.warpAffine(b, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT); Q = lambda x, y: (z * x + M[0, 2], z * y + M[1, 2]); L = []
     C_ = 525 * K; G = lambda Z, X: Q(X * C_ / Z + CX, HZ + C_ / Z)
-    for n, Z0, X, ph, v in (('bback', 1.95, -.10, 0, 1.58), ('bback', 1.50, -.42, .37, 1.60), ('rback', 1.34, .36, .62, 1.78), ('rback', 1.10, .62, .15, 1.84)): Z = Z0 + v * t; q = C_ / Z; L.append((Z, n, X * (1 - .35 * E(t, .8, 2.6)), 1.66 * q * z, ph + t * 1.55))
+    for n, Z0, X, ph, v in (('bback', 2.44, -.10, 0, 1.06), ('bback', 2.20, -.66, .37, 1.00), ('rback', 2.30, .52, .62, 1.06), ('rback', 2.02, 1.02, .15, .96)): Z = Z0 + v * t; q = C_ / Z; L.append((Z, n, X * (1 - .35 * E(t, .8, 2.6)), 1.66 * q * z, ph + t * 1.55))
     L.sort(reverse=True); man = [l for l in L if l[1] == 'bback']; hip = lambda l: (lambda p: (p[0] + .13 * l[3], p[1] - .44 * l[3]))(G(l[0], l[2])); wd = lambda Z: .062 * 1.66 * C_ / Z * z; far, near = man
     for l in L:
         Z, n, x, h, ph = l
@@ -71,18 +73,18 @@ def shotA(t):      # 바깥: 대원들을 뒤따라 셔터로
         if l is near: zs = list(np.geomspace(Z * .9, .42, 6)); tube(o, [hip(near)] + [G(q, x + .10 + .10 * np.sin(q * 2.2)) for q in zs], [wd(Z)] + [wd(q) for q in zs])      # 뒤로는 바닥에 끌려 펌프차 쪽(화면 밖)으로
     return smoke(o * (1 - .35 * E(t, 2.5, TA)), E(t, 2.55, TA), t - 2.5)
 HB = 432 * K; FD = 507 * K; DX = 712 * K      # 안쪽: 눈높이, 문턱
-RUN = (('hose1', .10, 3.55, 212, 690, 0.), ('hose2', .42, 3.75, 384, 697, .4), ('res2', 1.45, 5.0, 578, 695, .15), ('res1', 1.15, 4.85, 800, 722, .6))
+RUN = (('hose1', -.25, 3.55, 212, 690, 0.), ('hose2', .0, 3.75, 384, 697, .4), ('res2', .45, 4.9, 578, 695, .15), ('res1', .20, 4.75, 800, 722, .6))
 def pos(t, a, b, fx, fy):      # 깊이로 고르게 달려와 끝에서 멈춘다
-    u = np.clip((t - a) / (b - a), 0, 1); u = u if u < .8 else .8 + .2 * (1 - (1 - (u - .8) / .2) ** 1.6); q0, q1 = FD - HB, fy * K - HB; q = 1 / ((1 - u) / q0 + u / q1); s = ss(u * 1.05); return DX + (fx * K - DX) * (q - q0) / (q1 - q0) * (.55 + .45 * s), HB + q, 1.79 * q
+    u = np.clip((t - a) / (b - a), 0, 1); u = u if u < .8 else .8 + .2 * (1 - (1 - (u - .8) / .2) ** 1.6); q0, q1 = 118 * K, fy * K - HB; q = 1 / ((1 - u) / q0 + u / q1); s = ss(u * 1.05); return DX + (fx * K - DX) * (q - q0) / (q1 - q0) * (.55 + .45 * s), HB + q, 1.68 * q
 def shotB(t, i0):
-    i = int(round((t - TB) * FPS)) % 240; z = .555 + .06 * E(t, 0, 3.) + .385 * E(t, 2.6, 6.9); cy = 470 + 70 * E(t, 1.5, 6.9); k = 1 - E(t, 4.5, 6.8); jx, jy = 2.4 * k * np.sin(t * 5.1), 2.4 * k * np.sin(t * 6.7 + 1); M = np.float64([[z, 0, 728 - z * 728 + jx], [0, z, 540 - z * cy + jy]]); f = cv2.INTER_AREA if z < .98 else cv2.INTER_LINEAR; wa = lambda a, bm=cv2.BORDER_CONSTANT: cv2.warpAffine(a, M, (W, H), flags=f, borderMode=bm); Q = lambda x, y: (z * x + M[0, 2], z * y + M[1, 2])
+    i = int(round((t - TB) * FPS)) % 240; z = .74 + .26 * E(t, 1.5, 6.9); cy = 470 + 70 * E(t, 1.5, 6.9); k = 1 - E(t, 4.5, 6.8); jx, jy = 2.4 * k * np.sin(t * 5.1), 2.4 * k * np.sin(t * 6.7 + 1); M = np.float64([[z, 0, 728 - z * 728 + jx], [0, z, 540 - z * cy + jy]]); f = cv2.INTER_AREA if z < .98 else cv2.INTER_LINEAR; wa = lambda a, bm=cv2.BORDER_CONSTANT: cv2.warpAffine(a, M, (W, H), flags=f, borderMode=bm); Q = lambda x, y: (z * x + M[0, 2], z * y + M[1, 2])
     pl, el = PL['frame'](i).astype(F), EL['frame'](i).astype(F); hs = E(t, 3.62, 3.78); rs_ = E(t, 4.95, 5.11); al_ = E(t, 5.25, 5.7); fr = np.clip((E(t, 4.05, 4.5) * 1.25 * EL['Ln'] - EL['U']) / 40, 0, 1) * (t > 4.05); m = MH * E(t, 3.60, 3.68) * (1 - np.clip(MJ * 2.2, 0, 1) * (1 - fr))      # 물이 나오기 전에는 관창 끝 물줄기를 감춘다
     m = np.float32(m); mj = np.clip(MJ * fr, 0, 1); m = np.maximum(np.maximum(m, mj), np.maximum(DF * (XX >= 469 * K) * E(t, 4.93, 5.01), al_))[..., None]; c = pl * (1 - m) + el * m
     if z < .999: MM = M @ np.vstack([WM, [0, 0, 1]]); g = E(t, 6.3, 6.9); w = cv2.warpAffine(wide(t, E(t, 4.42, 4.75)), MM, (W, H), flags=cv2.INTER_AREA if MM[0, 0] < 1 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT); a = wa(FE)[..., None]; o = w * (1 - a) + wa(c, cv2.BORDER_REPLICATE) * a
     else: o = c[:H].copy()
     X = {n: pos(t, a, b, fx, fy) for n, a, b, fx, fy, ph in RUN}
     if t > RUN[0][1] and rs_ < 1:      # 호스: 뛰는 동안은 손에서 문까지, 자리 잡으면 그림 속 길 그대로
-        d = Q(DX + 12, 512 * K); hw = lambda y: max(1.2, .062 * 1.79 * (y - HB) * z)
+        d = Q(DX + 12, 512 * K); hw = lambda y: max(1.2, .062 * 1.68 * (y - HB) * z)
         if hs < .5:
             x1, y1, h1 = X['hose1']; x2, y2, h2 = X['hose2']; r2 = t > RUN[1][1]; P = [(x1 - .08 * h1, y1 - .47 * h1)] + ([(x2 - .10 * h2, y2 - .47 * h2), (x2 + .16 * h2, y2 - .05 * h2)] if r2 else [(x1 + .2 * h1, y1 - .04 * h1)]); e = P[-1]; P += [(e[0] * .5 + DX * .5 + 22, e[1] * .55 + FD * .45), (DX + 12, 512 * K)]; T_ = [Q(*p) for p in P]; late = ('hose', T_, [.058 * h1 * z] + ([.058 * h2 * z, .062 * h2 * z] if r2 else [.06 * h1 * z]) + [hw(P[-2][1]), hw(514 * K)])
         else: P = [(466, 703), (520, 712), (600, 703), (672, 664), (722, 612), (708, 560), (692, 536), (724, 514)]; late = ('hose', [Q(x * K, y * K) for x, y in P], [21 * z, 21 * z, 20 * z, 16 * z, 12 * z, 9 * z, 7 * z, 4 * z])
@@ -94,11 +96,11 @@ def shotB(t, i0):
     if t > RUN[0][1] and hs < .5: tube(o, late[1], late[2])
     if 4.2 < t < 6.2:      # 물이 닿는 순간의 김
         for j in range(6): p = (t * 1.3 + j / 6) % 1; x, y = Q((20 + 45 * j % 110) * K, (235 - 120 * p) * K); r = (30 + 70 * p) * z; gy, gx = np.mgrid[0:H, 0:int(460 * z) + 60].astype(F); o[:, :gx.shape[1]] += (F([225, 220, 216]) - o[:, :gx.shape[1]]) * (np.exp(-((gx - x) ** 2 + (gy - y) ** 2) / r ** 2) * .30 * (1 - p) * min(1, (t - 4.2) * 3) * (1 - E(t, 5.6, 6.2)))[..., None]
-    return smoke(o, 1 - E(t, 0, .75), .9 - t) if t < .75 else o
+    t -= SK; return smoke(o, 1 - E(t, 0, .7), .9 - t) if t < .7 else o
 def frame(n):
     t = n / FPS
     if t < TA: o = shotA(t)
-    elif t < T0: o = shotB(t - TA, n)
+    elif t < T0: o = shotB(t - TA + SK, n)      # 안쪽 장면은 앞 1.2초를 건너뛰어 대원이 이미 가까이 와 있는 때부터
     else: return EL['frame'](n - int(round(T0 * FPS)))[:H]
     return np.uint8(np.clip(o, 0, 255))
 if __name__ == '__main__':
@@ -107,7 +109,8 @@ if __name__ == '__main__':
         q = [cv2.resize(frame(int(float(t) * FPS)), (728, 540), interpolation=cv2.INTER_AREA) for t in sys.argv[2:]]; q += [q[0] * 0] * (-len(q) % 3); cv2.imwrite('../out/k.jpg', np.vstack([np.hstack(q[k:k + 3]) for k in range(0, len(q), 3)]), [1, 92]); print('맞춤', A2.round(3).tolist(), int(inl.sum()), NF)
     else:
         a, b = map(int, sys.argv[1:3])
-        for n in range(a, NF, b):
+        for n in range(a, NF, b):      # 셋째 값이 있으면 그 장부터
+            if len(sys.argv) > 3 and n < int(sys.argv[3]): continue
             if os.path.exists(f'../x5/o/{n:04d}.png'): continue
             if n >= round(T0 * FPS): import shutil; shutil.copy('r/%04d.png' % (n - round(T0 * FPS)), f'../x5/o/{n:04d}.png')      # 되풀이 구간은 live_prio.py 낱장 그대로
             else: cv2.imwrite(f'../x5/o/{n:04d}.png', frame(n), [16, 1])
