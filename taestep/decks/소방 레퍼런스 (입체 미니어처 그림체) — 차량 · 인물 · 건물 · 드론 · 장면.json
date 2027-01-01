@@ -310,7 +310,7 @@
      "y": 260,
      "w": 800,
      "h": 396,
-     "src": "media/iso/s-v-pump-c-pump-h-k.webp",
+     "src": "media/iso/s-v-pump-c-pump-h-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -440,7 +440,7 @@
      }
     ]
    },
-   "notes": "[말할 것] 두 교안은 짝이다. 색 · 표기가 헷갈리면 「소방 그림 — 차량 · 복장 · 헬멧 네 방향 도감」을 먼저 본다.\n[그림] 왼쪽 = 블로그 FIRE ALARM 사진(기존 교안 5장), 오른쪽 = 생성 그림 1번에서 오려 냄.",
+   "notes": "[말할 것] 두 교안은 짝이다. 색 · 표기가 헷갈리면 「소방 그림 — 차량 · 복장 · 헬멧 네 방향 도감」을 먼저 본다.\n[그림] 왼쪽 = 블로그 FIRE ALARM 사진(기존 교안 5장), 오른쪽 = 생성 그림 1번에서 오려 냄.\n[인천소방 로고] 2027-01-01 차량의 보이는 앞문에 인천소방 로고를 넣은 판으로 바꿨다(tools/iso-ref/inclogo.py · 로고 원본 media/ref-logo/incheon-119.png). 그 자리의 바둑 띠만 비우고 흰 띠는 그대로다. 구급차 · 헬기 · 보트 · 오토바이 · 사륜차에는 넣지 않았다. 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다(확인 필요). 전에 쓰던 그림: s-v-pump-c-pump-h-k.webp",
    "tr": "morph"
   },
   {
@@ -2221,7 +2221,7 @@
      "y": 242,
      "w": 830,
      "h": 620,
-     "src": "media/iso/s-sec-v-c-pump-run-k.webp",
+     "src": "media/iso/s-sec-v-c-pump-run-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -2254,7 +2254,7 @@
      }
     ]
    },
-   "notes": "",
+   "notes": "\n[인천소방 로고] 2027-01-01 차량의 보이는 앞문에 인천소방 로고를 넣은 판으로 바꿨다(tools/iso-ref/inclogo.py · 로고 원본 media/ref-logo/incheon-119.png). 그 자리의 바둑 띠만 비우고 흰 띠는 그대로다. 구급차 · 헬기 · 보트 · 오토바이 · 사륜차에는 넣지 않았다. 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다(확인 필요). 전에 쓰던 그림: s-sec-v-c-pump-run-k.webp",
    "tr": "zoom"
   },
   {
@@ -2377,7 +2377,7 @@
      "y": 242,
      "w": 740,
      "h": 620,
-     "src": "media/iso/s-v-pump-c-pump-h-k.webp",
+     "src": "media/iso/s-v-pump-c-pump-h-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -2652,7 +2652,7 @@
      }
     ]
    },
-   "notes": "[그림] 생성 그림 1번에서 오려 냄.\n[기준] 사진 레퍼런스 5장: 2019년부터 새 차는 소방주황 바탕 + 형광 반사 데칼(그 전 차량은 짙은 적색).\n[확인 필요] 체크 띠의 실제 무늬 · 색(그림은 노랑 · 빨강 체크) — KFS-1-0006 과 실차 사진으로 대조.",
+   "notes": "[그림] 생성 그림 1번에서 오려 냄.\n[기준] 사진 레퍼런스 5장: 2019년부터 새 차는 소방주황 바탕 + 형광 반사 데칼(그 전 차량은 짙은 적색).\n[확인 필요] 체크 띠의 실제 무늬 · 색(그림은 노랑 · 빨강 체크) — KFS-1-0006 과 실차 사진으로 대조.\n[인천소방 로고] 2027-01-01 차량의 보이는 앞문에 인천소방 로고를 넣은 판으로 바꿨다(tools/iso-ref/inclogo.py · 로고 원본 media/ref-logo/incheon-119.png). 그 자리의 바둑 띠만 비우고 흰 띠는 그대로다. 구급차 · 헬기 · 보트 · 오토바이 · 사륜차에는 넣지 않았다. 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다(확인 필요). 전에 쓰던 그림: s-v-pump-c-pump-h-k.webp",
    "tr": "morph"
   },
   {
@@ -2775,7 +2775,7 @@
      "y": 242,
      "w": 740,
      "h": 620,
-     "src": "media/iso/s-v-tank-c-tank-run.jpg",
+     "src": "media/iso/s-v-tank-c-tank-run-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -3050,7 +3050,7 @@
      }
     ]
    },
-   "notes": "[그림] 생성 그림 2번(출동 중)에서 오려 냄.\n[기준] 사진 레퍼런스 8장: 펌프차보다 길고 장비함이 적음, 큰 탱크 몸체(추정 표시).\n[확인 필요] 탱크 용량 · 축 수는 보유 차량 제원 확인.",
+   "notes": "[그림] 생성 그림 2번(출동 중)에서 오려 냄.\n[기준] 사진 레퍼런스 8장: 펌프차보다 길고 장비함이 적음, 큰 탱크 몸체(추정 표시).\n[확인 필요] 탱크 용량 · 축 수는 보유 차량 제원 확인.\n[인천소방 로고] 2027-01-01 차량의 보이는 앞문에 인천소방 로고를 넣은 판으로 바꿨다(tools/iso-ref/inclogo.py · 로고 원본 media/ref-logo/incheon-119.png). 그 자리의 바둑 띠만 비우고 흰 띠는 그대로다. 구급차 · 헬기 · 보트 · 오토바이 · 사륜차에는 넣지 않았다. 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다(확인 필요). 전에 쓰던 그림: s-v-tank-c-tank-run.jpg",
    "tr": "morph"
   },
   {
@@ -3573,7 +3573,7 @@
      "y": 242,
      "w": 382,
      "h": 234,
-     "src": "media/iso/objz-aerial-k.webp",
+     "src": "media/iso/objz-aerial-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -3621,7 +3621,7 @@
      "y": 242,
      "w": 382,
      "h": 234,
-     "src": "media/iso/objz-snorkel-k.webp",
+     "src": "media/iso/objz-snorkel-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -3669,7 +3669,7 @@
      "y": 242,
      "w": 382,
      "h": 234,
-     "src": "media/iso/objz-rescue-k.webp",
+     "src": "media/iso/objz-rescue-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -3765,7 +3765,7 @@
      "y": 574,
      "w": 382,
      "h": 234,
-     "src": "media/iso/objz-chem-k.webp",
+     "src": "media/iso/objz-chem-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -3813,7 +3813,7 @@
      "y": 574,
      "w": 382,
      "h": 234,
-     "src": "media/iso/objz-cmdbus.jpg",
+     "src": "media/iso/objz-cmdbus-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -3994,7 +3994,7 @@
      }
     ]
    },
-   "notes": "[말할 것] 사진 레퍼런스의 기준 사진을 Codex 에 참고로 붙여 같은 그림체로 받았다. 새 차종도 같은 방법으로 받는다. 재난지휘차(소형)는 승합형이다(기준 사진 = 사진 레퍼런스 30장의 충북소방 차량). 버스형 현장지휘차 그림은 아직 없다.\n[사진] 블로그 FIRE ALARM 「소방차의 종류 (한국 2)」(기존 교안에 실린 것).\n[상태] 이 장의 8칸 모두 이 그림체 그림.",
+   "notes": "[말할 것] 사진 레퍼런스의 기준 사진을 Codex 에 참고로 붙여 같은 그림체로 받았다. 새 차종도 같은 방법으로 받는다. 재난지휘차(소형)는 승합형이다(기준 사진 = 사진 레퍼런스 30장의 충북소방 차량). 버스형 현장지휘차 그림은 아직 없다.\n[사진] 블로그 FIRE ALARM 「소방차의 종류 (한국 2)」(기존 교안에 실린 것).\n[상태] 이 장의 8칸 모두 이 그림체 그림.\n[인천소방 로고] 2027-01-01 차량의 보이는 앞문에 인천소방 로고를 넣은 판으로 바꿨다(tools/iso-ref/inclogo.py · 로고 원본 media/ref-logo/incheon-119.png). 그 자리의 바둑 띠만 비우고 흰 띠는 그대로다. 구급차 · 헬기 · 보트 · 오토바이 · 사륜차에는 넣지 않았다. 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다(확인 필요). 전에 쓰던 그림: objz-aerial-k.webp · objz-chem-k.webp · objz-cmdbus.jpg · objz-rescue-k.webp · objz-snorkel-k.webp",
    "tr": "morph"
   },
   {
@@ -4119,7 +4119,7 @@
      "y": 242,
      "w": 382,
      "h": 234,
-     "src": "media/iso/objz-v2-wildfire-k.webp",
+     "src": "media/iso/objz-v2-wildfire-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -4167,7 +4167,7 @@
      "y": 242,
      "w": 382,
      "h": 234,
-     "src": "media/iso/objz-v2-chem-hp-k.webp",
+     "src": "media/iso/objz-v2-chem-hp-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -4215,7 +4215,7 @@
      "y": 242,
      "w": 382,
      "h": 234,
-     "src": "media/iso/objz-v2-chem-bp-k.webp",
+     "src": "media/iso/objz-v2-chem-bp-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -4263,7 +4263,7 @@
      "y": 242,
      "w": 382,
      "h": 234,
-     "src": "media/iso/objz-v2-agent-k.webp",
+     "src": "media/iso/objz-v2-agent-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -4311,7 +4311,7 @@
      "y": 574,
      "w": 382,
      "h": 234,
-     "src": "media/iso/objz-v2-u-break-k.webp",
+     "src": "media/iso/objz-v2-u-break-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -4359,7 +4359,7 @@
      "y": 574,
      "w": 382,
      "h": 234,
-     "src": "media/iso/objz-v2-u-water-k.webp",
+     "src": "media/iso/objz-v2-u-water-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -4407,7 +4407,7 @@
      "y": 574,
      "w": 382,
      "h": 234,
-     "src": "media/iso/objz-v2-mini-ladder-k.webp",
+     "src": "media/iso/objz-v2-mini-ladder-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -4455,7 +4455,7 @@
      "y": 574,
      "w": 382,
      "h": 234,
-     "src": "media/iso/objz-v2-mini-knuckle-k.webp",
+     "src": "media/iso/objz-v2-mini-knuckle-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -4540,7 +4540,7 @@
      }
     ]
    },
-   "notes": "[말할 것] 사진 레퍼런스 교안의 차량을 같은 그림체로 옮겼다. 실물 사진은 그 교안에서 같은 이름으로 찾는다.\n[그림] Codex $imagegen 생성(2026-12-27, 클라우드 세션) — 기준 사진 1장 + 그림체 기준 scene-sizeup.jpg. 기관 이름 · 제조사 로고 · 번호판 글자는 뺐다.\n[사진] 블로그 FIRE ALARM 「소방차의 종류」(사진 레퍼런스 교안에 실린 것).\n[확인 필요] 색 · 모양은 사진 한 대를 따른 것이다. 시도 · 제작 연도마다 다르고, 인천 보유 차량과 같은지는 확인하지 못했다.\n[상태] 이 장의 8칸 모두 이 그림체 그림.",
+   "notes": "[말할 것] 사진 레퍼런스 교안의 차량을 같은 그림체로 옮겼다. 실물 사진은 그 교안에서 같은 이름으로 찾는다.\n[그림] Codex $imagegen 생성(2026-12-27, 클라우드 세션) — 기준 사진 1장 + 그림체 기준 scene-sizeup.jpg. 기관 이름 · 제조사 로고 · 번호판 글자는 뺐다.\n[사진] 블로그 FIRE ALARM 「소방차의 종류」(사진 레퍼런스 교안에 실린 것).\n[확인 필요] 색 · 모양은 사진 한 대를 따른 것이다. 시도 · 제작 연도마다 다르고, 인천 보유 차량과 같은지는 확인하지 못했다.\n[상태] 이 장의 8칸 모두 이 그림체 그림.\n[인천소방 로고] 2027-01-01 차량의 보이는 앞문에 인천소방 로고를 넣은 판으로 바꿨다(tools/iso-ref/inclogo.py · 로고 원본 media/ref-logo/incheon-119.png). 그 자리의 바둑 띠만 비우고 흰 띠는 그대로다. 구급차 · 헬기 · 보트 · 오토바이 · 사륜차에는 넣지 않았다. 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다(확인 필요). 전에 쓰던 그림: objz-v2-agent-k.webp · objz-v2-chem-bp-k.webp · objz-v2-chem-hp-k.webp · objz-v2-mini-knuckle-k.webp · objz-v2-mini-ladder-k.webp · objz-v2-u-break-k.webp · objz-v2-u-water-k.webp · objz-v2-wildfire-k.webp",
    "tr": "morph"
   },
   {
@@ -4665,7 +4665,7 @@
      "y": 242,
      "w": 382,
      "h": 234,
-     "src": "media/iso/objz-v2-r-bus-k.webp",
+     "src": "media/iso/objz-v2-r-bus-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -4713,7 +4713,7 @@
      "y": 242,
      "w": 382,
      "h": 234,
-     "src": "media/iso/objz-v2-r-mtn-k.webp",
+     "src": "media/iso/objz-v2-r-mtn-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -4761,7 +4761,7 @@
      "y": 242,
      "w": 382,
      "h": 234,
-     "src": "media/iso/objz-v2-r-dog-k.webp",
+     "src": "media/iso/objz-v2-r-dog-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -4809,7 +4809,7 @@
      "y": 242,
      "w": 382,
      "h": 234,
-     "src": "media/iso/objz-v2-r-life-k.webp",
+     "src": "media/iso/objz-v2-r-life-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -4905,7 +4905,7 @@
      "y": 574,
      "w": 382,
      "h": 234,
-     "src": "media/iso/objz-v2-cbr-k.webp",
+     "src": "media/iso/objz-v2-cbr-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -4953,7 +4953,7 @@
      "y": 574,
      "w": 382,
      "h": 234,
-     "src": "media/iso/objz-v2-cbr-decon-k.webp",
+     "src": "media/iso/objz-v2-cbr-decon-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -5001,7 +5001,7 @@
      "y": 574,
      "w": 382,
      "h": 234,
-     "src": "media/iso/objz-v2-cbr-cargo-k.webp",
+     "src": "media/iso/objz-v2-cbr-cargo-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -5086,7 +5086,7 @@
      }
     ]
    },
-   "notes": "[말할 것] 사진 레퍼런스 교안의 차량을 같은 그림체로 옮겼다. 실물 사진은 그 교안에서 같은 이름으로 찾는다.\n[그림] Codex $imagegen 생성(2026-12-27, 클라우드 세션) — 기준 사진 1장 + 그림체 기준 scene-sizeup.jpg. 기관 이름 · 제조사 로고 · 번호판 글자는 뺐다.\n[사진] 블로그 FIRE ALARM 「소방차의 종류」(사진 레퍼런스 교안에 실린 것).\n[확인 필요] 색 · 모양은 사진 한 대를 따른 것이다. 시도 · 제작 연도마다 다르고, 인천 보유 차량과 같은지는 확인하지 못했다.\n[상태] 이 장의 8칸 모두 이 그림체 그림.",
+   "notes": "[말할 것] 사진 레퍼런스 교안의 차량을 같은 그림체로 옮겼다. 실물 사진은 그 교안에서 같은 이름으로 찾는다.\n[그림] Codex $imagegen 생성(2026-12-27, 클라우드 세션) — 기준 사진 1장 + 그림체 기준 scene-sizeup.jpg. 기관 이름 · 제조사 로고 · 번호판 글자는 뺐다.\n[사진] 블로그 FIRE ALARM 「소방차의 종류」(사진 레퍼런스 교안에 실린 것).\n[확인 필요] 색 · 모양은 사진 한 대를 따른 것이다. 시도 · 제작 연도마다 다르고, 인천 보유 차량과 같은지는 확인하지 못했다.\n[상태] 이 장의 8칸 모두 이 그림체 그림.\n[인천소방 로고] 2027-01-01 차량의 보이는 앞문에 인천소방 로고를 넣은 판으로 바꿨다(tools/iso-ref/inclogo.py · 로고 원본 media/ref-logo/incheon-119.png). 그 자리의 바둑 띠만 비우고 흰 띠는 그대로다. 구급차 · 헬기 · 보트 · 오토바이 · 사륜차에는 넣지 않았다. 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다(확인 필요). 전에 쓰던 그림: objz-v2-cbr-cargo-k.webp · objz-v2-cbr-decon-k.webp · objz-v2-cbr-k.webp · objz-v2-r-bus-k.webp · objz-v2-r-dog-k.webp · objz-v2-r-life-k.webp · objz-v2-r-mtn-k.webp",
    "tr": "morph"
   },
   {
@@ -5211,7 +5211,7 @@
      "y": 242,
      "w": 296,
      "h": 234,
-     "src": "media/iso/objz-v2-invest-k.webp",
+     "src": "media/iso/objz-v2-invest-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -5259,7 +5259,7 @@
      "y": 242,
      "w": 296,
      "h": 234,
-     "src": "media/iso/objz-v2-invest-fsi-k.webp",
+     "src": "media/iso/objz-v2-invest-fsi-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -5307,7 +5307,7 @@
      "y": 242,
      "w": 296,
      "h": 234,
-     "src": "media/iso/objz-v2-light-k.webp",
+     "src": "media/iso/objz-v2-light-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -5355,7 +5355,7 @@
      "y": 242,
      "w": 296,
      "h": 234,
-     "src": "media/iso/objz-v2-smoke-k.webp",
+     "src": "media/iso/objz-v2-smoke-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -5403,7 +5403,7 @@
      "y": 242,
      "w": 296,
      "h": 234,
-     "src": "media/iso/objz-v2-sat-k.webp",
+     "src": "media/iso/objz-v2-sat-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -5451,7 +5451,7 @@
      "y": 574,
      "w": 296,
      "h": 234,
-     "src": "media/iso/objz-v2-gen-k.webp",
+     "src": "media/iso/objz-v2-gen-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -5499,7 +5499,7 @@
      "y": 574,
      "w": 296,
      "h": 234,
-     "src": "media/iso/objz-v2-repair-k.webp",
+     "src": "media/iso/objz-v2-repair-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -5547,7 +5547,7 @@
      "y": 574,
      "w": 296,
      "h": 234,
-     "src": "media/iso/objz-v2-tow-k.webp",
+     "src": "media/iso/objz-v2-tow-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -5595,7 +5595,7 @@
      "y": 574,
      "w": 296,
      "h": 234,
-     "src": "media/iso/objz-v2-cargo-k.webp",
+     "src": "media/iso/objz-v2-cargo-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -5680,7 +5680,7 @@
      }
     ]
    },
-   "notes": "[말할 것] 사진 레퍼런스 교안의 차량을 같은 그림체로 옮겼다. 실물 사진은 그 교안에서 같은 이름으로 찾는다.\n[그림] Codex $imagegen 생성(2026-12-27, 클라우드 세션) — 기준 사진 1장 + 그림체 기준 scene-sizeup.jpg. 기관 이름 · 제조사 로고 · 번호판 글자는 뺐다.\n[사진] 블로그 FIRE ALARM 「소방차의 종류」(사진 레퍼런스 교안에 실린 것).\n[확인 필요] 색 · 모양은 사진 한 대를 따른 것이다. 시도 · 제작 연도마다 다르고, 인천 보유 차량과 같은지는 확인하지 못했다.\n[기준] 견인차 사진에는 무인 방수 로봇이 실려 있다. 그림은 짐칸을 비운다.\n[확인 필요] 노란색이 지원 차량의 정해진 색이라는 규정은 확인하지 못했다. 기준 사진의 색일 뿐이다.\n[상태] 이 장의 9칸 모두 이 그림체 그림.",
+   "notes": "[말할 것] 사진 레퍼런스 교안의 차량을 같은 그림체로 옮겼다. 실물 사진은 그 교안에서 같은 이름으로 찾는다.\n[그림] Codex $imagegen 생성(2026-12-27, 클라우드 세션) — 기준 사진 1장 + 그림체 기준 scene-sizeup.jpg. 기관 이름 · 제조사 로고 · 번호판 글자는 뺐다.\n[사진] 블로그 FIRE ALARM 「소방차의 종류」(사진 레퍼런스 교안에 실린 것).\n[확인 필요] 색 · 모양은 사진 한 대를 따른 것이다. 시도 · 제작 연도마다 다르고, 인천 보유 차량과 같은지는 확인하지 못했다.\n[기준] 견인차 사진에는 무인 방수 로봇이 실려 있다. 그림은 짐칸을 비운다.\n[확인 필요] 노란색이 지원 차량의 정해진 색이라는 규정은 확인하지 못했다. 기준 사진의 색일 뿐이다.\n[상태] 이 장의 9칸 모두 이 그림체 그림.\n[인천소방 로고] 2027-01-01 차량의 보이는 앞문에 인천소방 로고를 넣은 판으로 바꿨다(tools/iso-ref/inclogo.py · 로고 원본 media/ref-logo/incheon-119.png). 그 자리의 바둑 띠만 비우고 흰 띠는 그대로다. 구급차 · 헬기 · 보트 · 오토바이 · 사륜차에는 넣지 않았다. 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다(확인 필요). 전에 쓰던 그림: objz-v2-cargo-k.webp · objz-v2-gen-k.webp · objz-v2-invest-fsi-k.webp · objz-v2-invest-k.webp · objz-v2-light-k.webp · objz-v2-repair-k.webp · objz-v2-sat-k.webp · objz-v2-smoke-k.webp · objz-v2-tow-k.webp",
    "tr": "morph"
   },
   {
@@ -5805,7 +5805,7 @@
      "y": 242,
      "w": 296,
      "h": 234,
-     "src": "media/iso/objz-v2-food-k.webp",
+     "src": "media/iso/objz-v2-food-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -5853,7 +5853,7 @@
      "y": 242,
      "w": 296,
      "h": 234,
-     "src": "media/iso/objz-v2-recover-k.webp",
+     "src": "media/iso/objz-v2-recover-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -5901,7 +5901,7 @@
      "y": 242,
      "w": 296,
      "h": 234,
-     "src": "media/iso/objz-v2-laundry-k.webp",
+     "src": "media/iso/objz-v2-laundry-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -5949,7 +5949,7 @@
      "y": 242,
      "w": 296,
      "h": 234,
-     "src": "media/iso/objz-v2-fuel-k.webp",
+     "src": "media/iso/objz-v2-fuel-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -6093,7 +6093,7 @@
      "y": 574,
      "w": 296,
      "h": 234,
-     "src": "media/iso/objz-v2-patrol-k.webp",
+     "src": "media/iso/objz-v2-patrol-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -6141,7 +6141,7 @@
      "y": 574,
      "w": 296,
      "h": 234,
-     "src": "media/iso/objz-v2-kids-k.webp",
+     "src": "media/iso/objz-v2-kids-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -6189,7 +6189,7 @@
      "y": 574,
      "w": 296,
      "h": 234,
-     "src": "media/iso/objz-v2-promo-k.webp",
+     "src": "media/iso/objz-v2-promo-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -6274,7 +6274,7 @@
      }
     ]
    },
-   "notes": "[말할 것] 사진 레퍼런스 교안의 차량을 같은 그림체로 옮겼다. 실물 사진은 그 교안에서 같은 이름으로 찾는다.\n[그림] Codex $imagegen 생성(2026-12-27, 클라우드 세션) — 기준 사진 1장 + 그림체 기준 scene-sizeup.jpg. 기관 이름 · 제조사 로고 · 번호판 글자는 뺐다.\n[사진] 블로그 FIRE ALARM 「소방차의 종류」(사진 레퍼런스 교안에 실린 것).\n[확인 필요] 색 · 모양은 사진 한 대를 따른 것이다. 시도 · 제작 연도마다 다르고, 인천 보유 차량과 같은지는 확인하지 못했다.\n[기준] 회복지원차 사진은 뒤가 잘려 있다. 뒤쪽 모양은 추정이라 실차 사진으로 확인해야 한다.\n[상태] 이 장의 9칸 모두 이 그림체 그림.",
+   "notes": "[말할 것] 사진 레퍼런스 교안의 차량을 같은 그림체로 옮겼다. 실물 사진은 그 교안에서 같은 이름으로 찾는다.\n[그림] Codex $imagegen 생성(2026-12-27, 클라우드 세션) — 기준 사진 1장 + 그림체 기준 scene-sizeup.jpg. 기관 이름 · 제조사 로고 · 번호판 글자는 뺐다.\n[사진] 블로그 FIRE ALARM 「소방차의 종류」(사진 레퍼런스 교안에 실린 것).\n[확인 필요] 색 · 모양은 사진 한 대를 따른 것이다. 시도 · 제작 연도마다 다르고, 인천 보유 차량과 같은지는 확인하지 못했다.\n[기준] 회복지원차 사진은 뒤가 잘려 있다. 뒤쪽 모양은 추정이라 실차 사진으로 확인해야 한다.\n[상태] 이 장의 9칸 모두 이 그림체 그림.\n[인천소방 로고] 2027-01-01 차량의 보이는 앞문에 인천소방 로고를 넣은 판으로 바꿨다(tools/iso-ref/inclogo.py · 로고 원본 media/ref-logo/incheon-119.png). 그 자리의 바둑 띠만 비우고 흰 띠는 그대로다. 구급차 · 헬기 · 보트 · 오토바이 · 사륜차에는 넣지 않았다. 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다(확인 필요). 전에 쓰던 그림: objz-v2-food-k.webp · objz-v2-fuel-k.webp · objz-v2-kids-k.webp · objz-v2-laundry-k.webp · objz-v2-patrol-k.webp · objz-v2-promo-k.webp · objz-v2-recover-k.webp",
    "tr": "morph"
   },
   {
@@ -54178,5 +54178,5 @@
    "tr": "morph"
   }
  ],
- "modified": "2027-01-01T07:26:01.000Z"
+ "modified": "2027-01-01T22:16:03.000Z"
 }
