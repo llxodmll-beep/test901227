@@ -149,6 +149,7 @@ def fall(t):
 VU = bpy.data.volumes.get('dust'); LMP = [(o, o.data.energy) for o in bpy.data.objects if o.type == 'LIGHT' and o.name.startswith(('lamp', 'work')) and 8 < o.location.x < 62 and -24 < o.location.y < 20]      # 무너지는 쪽 가로등: 전기가 끊겨 꺼진다
 print('가로등', [(o.name, *[round(v, 1) for v in o.location]) for o, e_ in LMP], flush=True)
 from bpy_extras.object_utils import world_to_camera_view as w2c
+if E('LOGO'): exec(open(E('LOGO3D', H_ + '/logo3d.py'), encoding='utf8').read())
 JS = open('%s/label_%04d.jsonl' % (OD, F0), 'w')
 for fr in range(F0, F1 + 1, FST):
     fp = '%s/a_%04d.png' % (OD, fr)
@@ -182,4 +183,5 @@ for fr in range(F0, F1 + 1, FST):
         JS.write(json.dumps([fr, L], ensure_ascii=False) + '\n'); JS.flush()
     if SPOT: JS.write(json.dumps([fr, [[k_, round(v_.x, 5), round(v_.y, 5), round(v_.z, 2)] for k_, p_ in SPOT.items() for v_ in [w2c(s, co, Vector(p_))]]], ensure_ascii=False) + '\n'); JS.flush()
     if os.path.exists(fp) and not E('REDO'): continue
+    if E('LOGO'): logo_render(fr); [os.remove(v.filepath) for v in VJ if OD in v.filepath]; print('장', fr, round(time.time() - tm, 1), 's', flush=True); continue
     s.render.filepath = fp; bpy.ops.render.render(write_still=True); [os.remove(v.filepath) for v in VJ if OD in v.filepath]; print('장', fr, round(time.time() - tm, 1), 's', flush=True)
