@@ -19,6 +19,7 @@ public static class DM {
 $trace = Join-Path $env:TEMP 'taeplan-demo-trace.log'
 Remove-Item $trace -ErrorAction SilentlyContinue
 $script:pass = 0; $script:fail = 0; $script:mark = 0
+$env:TAEPLAN_NOBRIEF = '1'   # 3.25: 아침 알림 창이 D-day 칸을 가렸다
 function Lines { if (Test-Path $trace) { @(Get-Content $trace -Encoding UTF8) } else { @() } }
 function Mark { $script:mark = (Lines).Count }
 function WaitFor([string]$re, [int]$ms = 5000) {
@@ -196,10 +197,10 @@ Start-Sleep 12
 $h = [DM]::FindWindow([NullString]::Value, '태데스크 · 업무 달력')
 [DM]::SetForegroundWindow($h) | Out-Null; Start-Sleep 1
 Shot 'lunar-1-hint'
+[DM]::SetForegroundWindow($h) | Out-Null; Start-Sleep -Milliseconds 500
 [System.Windows.Forms.SendKeys]::SendWait('{ENTER}')
 $l = WaitFor '^\d+ lunar 큰집 제사 ' 8000
 $ds = if ($l) { @(($l -split ' ')[-1] -split ',') } else { @() }
-$chu = [datetime]::Today; $want = @()
 Check ($ds.Count -eq 10) "quick: 10 yearly events (got «$l»)"
 Check ($ds.Count -gt 1 -and $ds[0] -eq '2027-09-15' -and $ds[1] -eq '2028-10-03') "quick: first = 2027 추석 9/15, next = 2028-10-03 (got «$($ds -join ',')»)"
 $l = WaitFor '^\d+ day 2027-09-15 .*큰집 제사' 8000

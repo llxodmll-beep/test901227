@@ -246,7 +246,8 @@ namespace TaePlan
                     Toast.Show(this, "곧 시작 · " + e.Start.ToString("tt h:mm"), e.CleanTitle + (string.IsNullOrEmpty(e.Loc) ? "" : "\n@ " + e.Loc), Cat.ColorOf(e), () => ShowMain());
             }
             string today = DateTime.Today.ToString("yyyy-MM-dd");
-            if (Cfg.Get("brief", "") != today && Store.LastSync.Date == DateTime.Today)
+            // 시험(TAEPLAN_NOBRIEF=1)에서는 아침 알림이 단추 · 칸을 가려 마우스 시험을 막으므로 띄우지 않는다
+            if (Cfg.Get("brief", "") != today && Store.LastSync.Date == DateTime.Today && Environment.GetEnvironmentVariable("TAEPLAN_NOBRIEF") != "1")
             {
                 Cfg.Set("brief", today);
                 var list = TodayList().Where(e => !e.Done).ToList();
