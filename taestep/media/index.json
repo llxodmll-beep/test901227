@@ -1,6 +1,50 @@
 {
  "items": [
   {
+   "src": "media/tongje-ln-clip.svg",
+   "name": "통제단 선 아이콘 · 상황조사반"
+  },
+  {
+   "src": "media/tongje-ln-goal.svg",
+   "name": "통제단 선 아이콘 · 현장지휘반"
+  },
+  {
+   "src": "media/tongje-ln-safe.svg",
+   "name": "통제단 선 아이콘 · 안전관리반"
+  },
+  {
+   "src": "media/tongje-ln-amb.svg",
+   "name": "통제단 선 아이콘 · 구급"
+  },
+  {
+   "src": "media/tongje-ln-radio.svg",
+   "name": "통제단 선 아이콘 · 통신지원반"
+  },
+  {
+   "src": "media/tongje-ln-sup.svg",
+   "name": "통제단 선 아이콘 · 자원지원반"
+  },
+  {
+   "src": "media/tongje-ln-hyd.svg",
+   "name": "통제단 선 아이콘 · 급수관리반"
+  },
+  {
+   "src": "media/tongje-ln-cmdr.svg",
+   "name": "통제단 선 아이콘 · 지휘구역"
+  },
+  {
+   "src": "media/tongje-ln-board.svg",
+   "name": "통제단 선 아이콘 · 상황관리"
+  },
+  {
+   "src": "media/tongje-ln-pump.svg",
+   "name": "통제단 선 아이콘 · 자원관리(펌프차)"
+  },
+  {
+   "src": "media/tongje-ln-vest.svg",
+   "name": "통제단 선 아이콘 · 유관기관(조끼)"
+  },
+  {
    "src": "media/firstin-g-after-f-eh-u-k-gl.webp",
    "name": "실기평가표 해설 · g-after-f-eh-u-k-gl · 장갑"
   },
