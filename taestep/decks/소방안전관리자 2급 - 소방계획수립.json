@@ -7,7 +7,7 @@
  "transition": "fade",
  "from": "dpv",
  "created": "2026-11-17T12:46:19.000Z",
- "modified": "2026-12-25T00:35:10.000Z",
+ "modified": "2027-01-01T08:05:30.000Z",
  "slides": [
   {
    "id": "kq-cover",
@@ -42886,5 +42886,6 @@
    },
    "tr": "fade"
   }
- ]
+ ],
+ "folder": "소방안전관리자 교육"
 }
