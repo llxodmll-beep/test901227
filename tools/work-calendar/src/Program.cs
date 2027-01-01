@@ -326,6 +326,46 @@ namespace TaePlan
                 check(r3.Repeat == "monthly" && r3.Ev.Start == new DateTime(2026, 12, 25) && r3.Ev.Title == "예산 집행 보고", "매월 25일");
                 check(R("매주 수업 준비").Ev.Title == "수업 준비" && R("매주 수업 준비").Repeat == "weekly", "매주 수업 → 「수」를 요일로 읽지 않음");
                 check(R("매일 9시 점호").Error != null, "매일 반복은 안 된다고 알림");
+                // 3.24 음력: 공휴일 표(우주항공청 월력요항)의 설날(1/1) · 추석(8/15) · 부처님오신날(4/8)과 맞는지
+                Func<int, int, int, DateTime?> LS = (y2, mo, da) => Lunar.ToSolar(y2, mo, da, false);
+                check(LS(2025, 1, 1) == new DateTime(2025, 1, 29) && LS(2026, 1, 1) == new DateTime(2026, 2, 17) && LS(2027, 1, 1) == new DateTime(2027, 2, 7), "음력: 설날 2025~2027 이 공휴일 표와 같음");
+                check(LS(2025, 8, 15) == new DateTime(2025, 10, 6) && LS(2026, 8, 15) == new DateTime(2026, 9, 25) && LS(2027, 8, 15) == new DateTime(2027, 9, 15), "음력: 추석 2025~2027 이 공휴일 표와 같음");
+                check(LS(2026, 4, 8) == new DateTime(2026, 5, 24) && LS(2027, 4, 8) == new DateTime(2027, 5, 13), "음력: 부처님오신날 2026 · 2027 이 공휴일 표와 같음");
+                // 2024~2049 설날 · 추석: 한국천문연구원 음양력 자료로 만든 파이썬 korean-lunar-calendar 0.4.0 값(2027-01-01 뽑음)과 견줌
+                string bad = "";
+                foreach (var kv in "20240101=20240210 20240815=20240917 20250101=20250129 20250815=20251006 20260101=20260217 20260815=20260925 20270101=20270207 20270815=20270915 20280101=20280127 20280815=20281003 20290101=20290213 20290815=20290922 20300101=20300203 20300815=20300912 20310101=20310123 20310815=20311001 20320101=20320211 20320815=20320919 20330101=20330131 20330815=20330908 20340101=20340219 20340815=20340927 20350101=20350208 20350815=20350916 20360101=20360128 20360815=20361004 20370101=20370215 20370815=20370924 20380101=20380204 20380815=20380913 20390101=20390124 20390815=20391002 20400101=20400212 20400815=20400921 20410101=20410201 20410815=20410910 20420101=20420122 20420815=20420928 20430101=20430210 20430815=20430917 20440101=20440130 20440815=20441005 20450101=20450217 20450815=20450925 20460101=20460206 20460815=20460915 20470101=20470126 20470815=20471004 20480101=20480214 20480815=20480922 20490101=20490202 20490815=20490911".Split(' '))
+                {
+                    var p2 = kv.Split('='); int y2 = int.Parse(p2[0].Substring(0, 4)), mo2 = int.Parse(p2[0].Substring(4, 2)), da2 = int.Parse(p2[0].Substring(6, 2));
+                    var want = DateTime.ParseExact(p2[1], "yyyyMMdd", null);
+                    if (Lunar.ToSolar(y2, mo2, da2, false) != want) bad += kv + " ";
+                }
+                check(bad == "", "음력: 2024~2049 설날 · 추석 52건이 천문연구원 자료와 같음 " + bad);
+                bool rt = true;
+                for (var dd = new DateTime(2024, 1, 1); dd < new DateTime(2031, 1, 1); dd = dd.AddDays(1)) { var l = Lunar.Of(dd).Value; if (Lunar.ToSolar(l.Year, l.Month, l.Day, l.Leap) != dd) { rt = false; break; } }
+                check(rt, "음력: 2024~2030 날마다 양력 → 음력 → 양력이 제자리");
+                var lp = Lunar.Of(new DateTime(2025, 7, 25)).Value;
+                check(lp.Leap && lp.Month == 6 && lp.Day == 1 && Lunar.ToSolar(2026, 6, 1, true) == Lunar.ToSolar(2026, 6, 1, false), "음력: 2025 윤6월 알아봄 · 윤달 없는 해는 평달로");
+                check(Lunar.ToSolar(2027, 1, 30, false).HasValue, "음력: 30일이 없는 달은 말일로");
+                var ls = Lunar.Series(new Ev { Title = "제사", Start = new DateTime(2026, 9, 25), End = new DateTime(2026, 9, 26), AllDay = true, Desc = "큰집" }, Lunar.Years);
+                check(ls.Count == 10 && ls[0].Start == new DateTime(2026, 9, 25) && ls[1].Start == new DateTime(2027, 9, 15) && ls.All(x => Lunar.MarkerOf(x.Desc) == "음력 반복: 매년 음력 8월 15일" && x.Desc.StartsWith("큰집") && x.End == x.Start.AddDays(1)), "음력 반복: 10년 치 · 해마다 음력 8월 15일 · 설명 끝에 표시");
+                check(Lunar.SeriesDays(ls[5]).Contains(ls[0].Start) && Lunar.SeriesDays(ls[5]).Contains(ls[9].Start), "음력 반복: 지울 때 묶음 전체를 찾아봄");
+                var q1 = R("매년 음력 8월 15일 큰집 제사 #개인");
+                check(q1.Error == null && q1.Repeat == "lunar" && q1.Ev.Start == LS(today.Year + (LS(today.Year, 8, 15) < today ? 1 : 0), 8, 15) && q1.Ev.Title == "큰집 제사" && q1.Ev.AllDay, "한 줄 입력: 매년 음력 8월 15일 → 다가오는 추석, 매년 음력 반복 (got " + q1.Ev.Start.ToString("yyyy-MM-dd") + " " + q1.Error + ")");
+                var q2 = R("음력 3/2 어머니 생신");
+                check(q2.Error == null && q2.Repeat == null && q2.Ev.Start >= today && Lunar.Of(q2.Ev.Start).Value.Month == 3 && Lunar.Of(q2.Ev.Start).Value.Day == 2 && q2.Note.StartsWith("음력 3월 2일"), "한 줄 입력: 음력 3/2 → 한 번만(반복 아님)");
+                check(R("매년 생일 파티").Error != null, "한 줄 입력: 양력 매년은 아직 안 된다고 알림");
+                {
+                    var db = new DemoBackend(new DateTime(2026, 12, 10));
+                    var lst = new Store(db, null, act => act());
+                    string se = "wait"; int rn = -1; string re = "wait";
+                    lst.Save(new Ev { Title = "큰집 제사", Start = new DateTime(2026, 9, 25, 19, 0, 0), End = new DateTime(2026, 9, 25, 21, 0, 0), Color = "2" }, "lunar", er => se = er);
+                    for (int i = 0; i < 100 && se == "wait"; i++) System.Threading.Thread.Sleep(50);
+                    var saved = db.List(new DateTime(2026, 1, 1), new DateTime(2037, 1, 1)).Where(x => x.Title == "큰집 제사").OrderBy(x => x.Start).ToList();
+                    check(se == null && saved.Count == 10 && saved[1].Start == new DateTime(2027, 9, 15, 19, 0, 0) && saved[9].End == saved[9].Start.AddHours(2), "음력 반복 저장: 한 건씩 10년 치, 시각 · 길이 그대로 (got " + saved.Count + " " + se + ")");
+                    lst.RemoveLunar(saved[4], (n2, er2) => { rn = n2; re = er2; });
+                    for (int i = 0; i < 100 && re == "wait"; i++) System.Threading.Thread.Sleep(50);
+                    check(re == null && rn == 10 && !db.List(new DateTime(2020, 1, 1), new DateTime(2040, 1, 1)).Any(x => x.Title == "큰집 제사"), "음력 반복 지우기: 가운데 한 건에서 「모두」 → 10건 모두 지움 (got " + rn + " " + re + ")");
+                }
                 var m1 = R("말일 실적 보고");
                 check(m1.Ev.Start == new DateTime(2026, 12, 31) && m1.Ev.Title == "실적 보고", "말일 → 12/31");
                 var m2 = R("다음 달 말 정산");
