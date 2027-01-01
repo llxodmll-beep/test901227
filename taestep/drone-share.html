@@ -18,7 +18,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 "Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
 header{background:#0b0b0b;color:#f6f5f2;border-top:4px solid var(--fire);padding:22px max(18px,env(safe-area-inset-left))}
-header small{color:#b9b9ba;font-size:12px;letter-spacing:.04em}
+header small{color:#b9b9ba;font-size:14px;letter-spacing:.04em}
 header h1{margin:4px 0 2px;font-size:24px;font-weight:900;letter-spacing:-.01em}
 header p{margin:0;color:#b9b9ba}
 main{max-width:1100px;margin:0 auto;padding:24px max(18px,env(safe-area-inset-right)) 56px max(18px,env(safe-area-inset-left))}
@@ -27,11 +27,11 @@ main{max-width:1100px;margin:0 auto;padding:24px max(18px,env(safe-area-inset-ri
 .frame{aspect-ratio:16/9;background:var(--s2);display:grid;place-items:center}
 .frame{position:relative;overflow:hidden}
 .frame img,.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
-.frame span{color:var(--muted);font-size:13px;padding:12px;text-align:center}
+.frame span{color:var(--muted);font-size:14px;padding:12px;text-align:center}
 .copy{padding:12px 14px}
 .copy b{display:block;font-size:16px}
 .copy p{margin:4px 0 8px;white-space:pre-wrap;color:var(--muted);font-size:14px}
-.copy a{color:var(--ink);font-weight:700;font-size:13px}
+.copy a{color:var(--ink);font-weight:700;font-size:14px}
 .empty{padding:48px 16px;text-align:center;color:var(--muted)}
 
 /* TAESTEP 메인 · DRONE MASTER 와 같은 결: 남색 바탕 · 유리 카드 · 청록/주황 */
@@ -48,12 +48,12 @@ header small,header p{color:#B0B0B0}
 /* 같은 형식으로 정리(2026-12-25): 먹색 단색 바탕 · 그림자 없는 카드 · 모서리 8px · 묶음 제목 + 둥근 건수 · 종류 표시 · 상태 안내 */
 body{background:#121314}
 header::before{display:none}
-header small{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#9A9A9A}
+header small{font-size:14px;font-weight:700;letter-spacing:.04em;color:#9A9A9A}
 header h1{font-weight:800}
 .card{border-radius:8px;box-shadow:none;background:#1C1D1F}
-.sec{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#9A9A9A}
+.sec{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:14px;font-weight:700;letter-spacing:.04em;color:#9A9A9A}
 .sec+.grid{margin-bottom:32px}
-.sec i{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:13px;border:1px solid rgba(221,221,219,.34);font-style:normal;font-size:12.5px;font-variant-numeric:tabular-nums;letter-spacing:0;color:#C2C2C2}
+.sec i{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:13px;border:1px solid rgba(221,221,219,.34);font-style:normal;font-size:14px;font-variant-numeric:tabular-nums;letter-spacing:0;color:#C2C2C2}
 /* 묶음 접었다 펼치기(2026-12-28) */
 .sec button{display:flex;align-items:center;gap:8px;min-height:44px;margin-left:-6px;padding:0 12px 0 6px;border:0;border-radius:8px;background:none;color:#E8E8E5;font:inherit;font-size:16px;letter-spacing:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .sec button:hover{background:rgba(221,221,219,.09);color:#fff}.sec button:active{background:rgba(221,221,219,.22)}.sec button:focus-visible{outline:2px solid #F8F8F6;outline-offset:-2px}

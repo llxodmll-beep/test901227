@@ -457,7 +457,7 @@ const TS = (() => {
       /* 글 줄을 누르면 빈칸으로 간다(칸을 살짝 빗나가도 장이 넘어가지 않게). 다 맞혔거나 정답이 나온 뒤에는 전처럼 다음으로 */
       n.querySelector('.wfb-q').addEventListener('click', ev => { const x = ev.target.closest('input'); if (x && !x.readOnly) { ev.stopPropagation(); return; } const j = left(-1); if (open() || j == null) { if (x) { ev.stopPropagation(); } return; } ev.stopPropagation(); go(j); });
       F.draw(s); },
-    sync(n, c, step) { const s = n._fb; if (!s) return; const at = +c.ans > 0 && step >= +c.ans; if (s.at !== at) { s.at = at; if (!at) s.show = false; } if (step < (+c.step || 0) && n.contains(document.activeElement)) document.activeElement.blur(); WG.fill.draw(s); }
+    sync(n, c, step) { const s = n._fb; if (!s) return; const at = +c.ans > 0 && step >= +c.ans; if (s.at !== at) { s.at = at; if (!at) s.show = false; } if ((step < (+c.step || 0) || (+c.exit > 0 && step >= +c.exit)) && n.contains(document.activeElement)) document.activeElement.blur(); WG.fill.draw(s); }
   };
   WG.metronome = {
     html(e) { const b = Math.max(40, Math.min(220, Math.round(+e.bpm || 110))), d = (60 / b).toFixed(4);
@@ -1247,8 +1247,10 @@ const TS = (() => {
     if (deck.accent) el.style.setProperty('--accent', deck.accent);
     const stg = s.stagger != null ? s.stagger : deck.stagger; if (stg != null && isFinite(+stg)) el.style.setProperty('--stg', Math.max(0, Math.min(400, +stg)) + 'ms'); // 장이 열릴 때 요소 순서마다 늦추는 시간(장의 stagger 가 교안 것보다 우선)
     const c = { i: 0 };
-    el.innerHTML = bgHtml(s, L, deck) + `<div class="ts-body">${R[lay](s, c, deck, L)}</div>`
-      + `<div class="ts-els">${(Array.isArray(s.els) ? s.els : []).map(e => elHtml(e, c, opts)).join('')}</div>`
+    const bodyH = R[lay](s, c, deck, L), parts = (Array.isArray(s.els) ? s.els : []).map(e => [!!e.under, elHtml(e, c, opts)]);   // 만드는 순서는 전과 같게(c 번호)
+    const under = parts.filter(x => x[0]).map(x => x[1]).join('');   /* under(2026-12-31): 장 유형의 글(제목 등) 밑에 까는 요소 — 장 표지 위 영상처럼 글을 가리면 안 되는 것 */
+    el.innerHTML = bgHtml(s, L, deck) + (under ? `<div class="ts-els ts-els-under">${under}</div>` : '') + `<div class="ts-body">${bodyH}</div>`
+      + `<div class="ts-els">${parts.filter(x => !x[0]).map(x => x[1]).join('')}</div>`
       + (s.source ? `<div class="ts-source"${A('source')}>${F(s.source)}</div>` : '')
       + `<footer class="ts-foot"><span class="ts-mark">${MARK}</span><span class="ts-foot-t">${E(deck.footer || deck.title || '')}</span><span class="ts-foot-n">${pad(i + 1)}<b>/</b>${pad(total)}</span></footer><div class="ts-prog" style="width:${(i + 1) / total * 100}%"></div>`;
     el.querySelectorAll('[data-pg]').forEach(n => { n.textContent = n.dataset.pg === 'n' ? i + 1 : total; });

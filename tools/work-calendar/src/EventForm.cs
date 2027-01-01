@@ -17,6 +17,7 @@ namespace TaePlan
         readonly float k;
         readonly TextBox title = new TextBox(), loc = new TextBox(), memo = new TextBox();
         readonly DateTimePicker d1 = new DateTimePicker(), d2 = new DateTimePicker();
+        readonly Label lunarHint = new Label();
         readonly ComboBox t1 = new ComboBox(), t2 = new ComboBox(), repeat = new ComboBox();
         readonly CheckBox allDay = new CheckBox(), done = new CheckBox();
         readonly List<Chip> chips = new List<Chip>();
@@ -128,10 +129,25 @@ namespace TaePlan
             {
                 label("반복", y);
                 repeat.DropDownStyle = ComboBoxStyle.DropDownList;
-                repeat.Items.AddRange(new object[] { "반복 안 함", "매주 같은 요일", "매월 같은 날" });
+                repeat.Items.AddRange(new object[] { "반복 안 함", "매주 같은 요일", "매월 같은 날", "매년 음력 같은 날" });
                 repeat.SelectedIndex = 0; repeat.Width = S(160); repeat.Location = new Point(x + S(76), y);
                 repeat.BackColor = Theme.Surface; repeat.ForeColor = Theme.Text; repeat.FlatStyle = FlatStyle.Flat;
                 Controls.Add(repeat);
+                // 음력: 고른 날짜의 음력과 넣을 해를 바로 보여 줌
+                lunarHint.ForeColor = Theme.Muted; lunarHint.AutoSize = true; lunarHint.Location = new Point(repeat.Right + S(12), y + S(4));
+                Controls.Add(lunarHint);
+                Action hint = () =>
+                {
+                    var l = Lunar.Of(d1.Value.Date);
+                    if (repeat.SelectedIndex != 3) { lunarHint.Text = l == null ? "" : Lunar.Label(l.Value); lunarHint.ForeColor = Theme.Dim; return; }
+                    var ser = Lunar.Series(new Ev { Start = d1.Value.Date, End = d1.Value.Date.AddDays(1) }, Lunar.Years);
+                    lunarHint.ForeColor = Theme.Cyan;
+                    lunarHint.Text = l == null || ser.Count == 0 ? "음력으로 바꿀 수 없는 날짜" : Lunar.Label(l.Value) + " · " + ser[0].Start.Year + "~" + ser[ser.Count - 1].Start.Year + "년 " + ser.Count + "건";
+                };
+                repeat.SelectedIndexChanged += (s2, e2) => { hint(); DemoTrace.T("lunarhint " + repeat.SelectedIndex + " " + lunarHint.Text); };
+                Shown += (s2, e2) => { if (DemoTrace.On) { var rr = repeat.RectangleToScreen(repeat.ClientRectangle); DemoTrace.T("formgeo repeat=" + rr.X + "," + rr.Y + "," + rr.Width + "," + rr.Height); } };
+                d1.ValueChanged += (s2, e2) => hint();
+                hint();
                 y += S(40);
             }
             else
@@ -139,7 +155,7 @@ namespace TaePlan
                 done.Text = "끝낸 일로 표시 (제목 앞에 ✓)"; done.ForeColor = Theme.Text; done.AutoSize = true;
                 done.Location = new Point(x + S(76), y); done.Checked = e.Done;
                 Controls.Add(done);
-                string info = (e.Series ? "반복 일정 · " : "") + (string.IsNullOrEmpty(e.CalName) ? "" : e.CalName);
+                string info = (e.Series ? "반복 일정 · " : Lunar.IsSeries(e.Desc) ? Lunar.MarkerOf(e.Desc).Replace("음력 반복: ", "") + " · " : "") + (string.IsNullOrEmpty(e.CalName) ? "" : e.CalName);
                 if (info != "")
                     Controls.Add(new Label { Text = info, ForeColor = Theme.Dim, AutoSize = true, Location = new Point(x + S(330), y + S(3)) });
                 y += S(40);
@@ -221,7 +237,7 @@ namespace TaePlan
                 e.Start = a.Add(ta.TimeOfDay); e.End = b.Add(tb.TimeOfDay);
                 if (e.End <= e.Start) e.End = e.Start.AddHours(1);
             }
-            if (src.Id == null && repeat.SelectedIndex > 0) Repeat = repeat.SelectedIndex == 1 ? "weekly" : "monthly";
+            if (src.Id == null && repeat.SelectedIndex > 0) Repeat = repeat.SelectedIndex == 1 ? "weekly" : repeat.SelectedIndex == 2 ? "monthly" : "lunar";
             Result = e;
             DialogResult = DialogResult.OK;
             Close();
@@ -229,7 +245,13 @@ namespace TaePlan
 
         void DoDelete()
         {
-            if (src.Series)
+            if (!src.Series && Lunar.IsSeries(src.Desc))
+            {
+                var r = MessageBox.Show("매년 음력으로 넣은 일정입니다(" + Lunar.MarkerOf(src.Desc).Replace("음력 반복: ", "") + ").\n\n[예] 이 해 것만 지우기\n[아니요] 해마다 넣은 것 모두 지우기", "삭제", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+                if (r == DialogResult.Cancel) return;
+                if (r == DialogResult.Yes) DeleteThis = true; else DeleteAll = true;
+            }
+            else if (src.Series)
             {
                 var r = MessageBox.Show("반복 일정입니다.\n\n[예] 이 날 것만 지우기\n[아니요] 반복 전체 지우기", "삭제", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
                 if (r == DialogResult.Cancel) return;

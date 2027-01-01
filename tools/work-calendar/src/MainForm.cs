@@ -193,7 +193,7 @@ namespace TaePlan
             evMenu.Font = dayMenu.Font = Font;
             LayoutHeader();
 
-            app.Store.Changed += () => { month.Invalidate(); week.Invalidate(); side.Invalidate(); header.Invalidate(); AfterSync(); };
+            app.Store.Changed += () => { if (DemoTrace.On && !app.Store.Busy) DemoTrace.T("day " + month.Selected.ToString("yyyy-MM-dd") + " " + string.Join(",", app.Store.OnDay(month.Selected).Where(x => !x.Holiday).Select(x => x.CleanTitle))); month.Invalidate(); week.Invalidate(); side.Invalidate(); header.Invalidate(); AfterSync(); };
             spinTimer.Tick += (s, e) => { spin = (spin + 14) % 360; header.Invalidate(refreshR); };
             SetWeekMode(weekMode, false);
             UpdatePreview();
@@ -671,7 +671,7 @@ namespace TaePlan
             if (r.Error != null) { quick.SetHint(r.Error, Theme.Orange, false); return; }
             var e = r.Ev;
             string when = e.Start.ToString("M/d") + "(" + Quick.WdName(e.Start) + ") " + (e.AllDay ? "종일" : e.Start.ToString("H:mm"));
-            string rep = r.Repeat == "weekly" ? " · 매주" : r.Repeat == "monthly" ? " · 매월" : "";
+            string rep = r.Repeat == "weekly" ? " · 매주" : r.Repeat == "monthly" ? " · 매월" : r.Repeat == "lunar" ? " · 매년 음력(" + Lunar.Years + "년 치)" : "";
             quick.SetHint(when + rep + (r.Note != null ? " · " + r.Note : " · " + Cat.Names[Cat.Of(e)]) + "  ↵", r.Note != null && r.Note.Contains("쉬는 날") ? Theme.Orange : Theme.Cyan, true);
         }
 
@@ -686,7 +686,7 @@ namespace TaePlan
             if (!app.EnsureConnected()) return;
             quick.Box.Text = "";
             Select(r.Ev.Start.Date);
-            app.Store.Save(r.Ev, r.Repeat, err => { if (err != null) MessageBox.Show("구글 캘린더에 넣지 못했습니다.\n\n" + err, "일정 넣기"); else Note("넣었습니다: " + r.Ev.Title + " · " + r.Ev.Start.ToString("M/d") + "(" + Quick.WdName(r.Ev.Start) + ")" + (r.Repeat == "weekly" ? " 매주" : r.Repeat == "monthly" ? " 매월" : "")); });
+            app.Store.Save(r.Ev, r.Repeat, err => { if (err != null) MessageBox.Show("구글 캘린더에 넣지 못했습니다.\n\n" + err, "일정 넣기"); else Note("넣었습니다: " + r.Ev.Title + " · " + r.Ev.Start.ToString("M/d") + "(" + Quick.WdName(r.Ev.Start) + ")" + (r.Repeat == "weekly" ? " 매주" : r.Repeat == "monthly" ? " 매월" : r.Repeat == "lunar" ? " · 매년 음력 " + Lunar.Years + "년 치" : "")); });
         }
 
         // ── 일정 넣기 · 고치기 · 옮기기 · 지우기 ───────────
@@ -751,6 +751,12 @@ namespace TaePlan
                     if (!app.EnsureConnected()) return;
                     app.Store.Save(f.Result, f.Repeat, err => { if (err != null) MessageBox.Show("저장하지 못했습니다.\n\n" + err, "일정"); });
                     Select(f.Result.Start.Date);
+                }
+                else if (r == DialogResult.Abort && f.DeleteAll && !e.Series && Lunar.IsSeries(e.Desc))
+                {
+                    if (!app.EnsureConnected()) return;
+                    Note("해마다 넣은 「" + e.CleanTitle + "」을(를) 찾아 지우는 중…");
+                    app.Store.RemoveLunar(e, (n, err) => Note(err != null ? "다 지우지 못했습니다(" + n + "건 지움): " + err : "해마다 넣은 「" + e.CleanTitle + "」 " + n + "건을 지웠습니다"));
                 }
                 else if (r == DialogResult.Abort && (f.DeleteThis || f.DeleteAll))
                 {

@@ -139,6 +139,43 @@ if ($mg) {
   Check ($memo -like '*☐ 드론 교육장 후보지*') 'memo text unchanged after drag'
 }
 Start-Sleep 1; Shot 'drag-7-final'
+
+# ── 3.24 음력 반복 ─────────────────────────────
+Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2
+# 1) 한 줄 입력: 매년 음력 8월 15일
+Mark
+Start-Process $Exe -ArgumentList @('--demo', '--quick', '"매년 음력 8월 15일 큰집 제사 #개인"')
+Start-Sleep 12
+$h = [DM]::FindWindow([NullString]::Value, '태데스크 · 업무 달력')
+[DM]::SetForegroundWindow($h) | Out-Null; Start-Sleep 1
+Shot 'lunar-1-hint'
+[System.Windows.Forms.SendKeys]::SendWait('{ENTER}')
+$l = WaitFor '^\d+ lunar 큰집 제사 ' 8000
+$ds = if ($l) { @(($l -split ' ')[-1] -split ',') } else { @() }
+$chu = [datetime]::Today; $want = @()
+Check ($ds.Count -eq 10) "quick: 10 yearly events (got «$l»)"
+Check ($ds.Count -gt 1 -and $ds[0] -eq '2027-09-15' -and $ds[1] -eq '2028-10-03') "quick: first = 2027 추석 9/15, next = 2028-10-03 (got «$($ds -join ',')»)"
+$l = WaitFor '^\d+ day 2027-09-15 .*큰집 제사' 8000
+Start-Sleep 1
+$last = Last '^\d+ day '
+Check ($null -ne $l -and $last -match '큰집 제사') "quick: calendar moves to 9/15 and shows it after refresh (last «$last»)"
+Shot 'lunar-2-added'
+Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2
+# 2) 새 일정 창: 반복 → 「매년 음력 같은 날」
+Mark
+Start-Process $Exe -ArgumentList @('--demo', '--edit')
+$g = WaitFor '^\d+ formgeo ' 20000
+Check ($null -ne $g) "event form opened (got «$g»)"
+if ($g) {
+  $v = @(([regex]::Match($g, 'repeat=(\S+)').Groups[1].Value -split ',') | ForEach-Object { [int]$_ })
+  [void][DM]::SetCursorPos($v[0] + [int]($v[2] / 2), $v[1] + [int]($v[3] / 2)); Start-Sleep -Milliseconds 200
+  [DM]::Down(); Start-Sleep -Milliseconds 60; [DM]::Up(); Start-Sleep -Milliseconds 600
+  [System.Windows.Forms.SendKeys]::SendWait('{DOWN}{DOWN}{DOWN}{ENTER}'); Start-Sleep 1
+  $l = WaitFor '^\d+ lunarhint 3 ' 4000
+  Check ($l -match 'lunarhint 3 음력 \d+월 \d+일 · \d{4}~\d{4}년 10건') "form: lunar repeat hint (got «$l»)"
+  Shot 'lunar-3-form'
+  [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep 1
+}
 "DRAGTEST pass=$($script:pass) fail=$($script:fail)"
 "--- trace ---"; Lines | Where-Object { $_ -notmatch 'weekgeo' }
 Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process -Force

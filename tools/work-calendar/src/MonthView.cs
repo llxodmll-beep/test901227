@@ -196,6 +196,13 @@ namespace TaePlan
                     nc = Theme.Bg2;
                 }
                 TextRenderer.DrawText(g, num, fNum, nr.Location, nc, TextFormatFlags.NoPadding);
+                if (hol == null && inMonth)
+                {
+                    // 음력 초하루 · 보름만 작게(네이버 캘린더처럼 칸 오른쪽 위)
+                    var lu = Lunar.Of(d);
+                    if (lu != null && (lu.Value.Day == 1 || lu.Value.Day == 15))
+                        TextRenderer.DrawText(g, Lunar.Short(d), fSmall, new Rectangle(nr.Right + S(6), nr.Y, r.Right - nr.Right - S(12), ns.Height), Theme.Dim, TextFormatFlags.Right | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
+                }
                 if (hol != null)
                     TextRenderer.DrawText(g, hol, fSmall, new Rectangle(nr.Right + S(8), nr.Y, r.Right - nr.Right - S(12), ns.Height),
                         Color.FromArgb(inMonth ? 255 : 110, Sun), TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding);
