@@ -229,6 +229,7 @@ namespace TaePlan
         /// <summary>저장(새로 만들기 · 고치기). 화면에는 바로 반영하고 구글에 보낸 뒤 다시 받는다.</summary>
         public void Save(Ev e, string repeat, Action<string> done)
         {
+            if (repeat == "lunar" && e.Id == null) { SaveLunar(e, done); return; }
             var old = e.Id == null ? null : Events.FirstOrDefault(x => x.Key == e.Key);
             var shown = e.Clone();
             if (old != null) Events.Remove(old);
@@ -251,6 +252,55 @@ namespace TaePlan
                         if (done != null) done(ex.Message);
                     });
                 }
+            });
+        }
+
+        /// <summary>매년 음력 같은 날: 해마다 한 건씩 넣는다(구글 캘린더에는 음력 반복이 없음)</summary>
+        void SaveLunar(Ev e, Action<string> done)
+        {
+            var list = Lunar.Series(e, Lunar.Years);
+            if (list.Count == 0) { if (done != null) done("음력으로 바꿀 수 없는 날짜입니다"); return; }
+            var shown = list.Select((x, i) => { var c = x.Clone(); c.Id = "new" + DateTime.Now.Ticks + "_" + i; return c; }).ToList();
+            Events.AddRange(shown); Fire();
+            DemoTrace.T("lunar " + e.CleanTitle + " " + string.Join(",", list.Select(x => x.Start.ToString("yyyy-MM-dd"))));
+            Task.Factory.StartNew(() =>
+            {
+                int bad = 0; string msg = null;
+                foreach (var x in list) { try { Backend.Save(x, null); } catch (Exception ex) { bad++; msg = ex.Message; } }
+                post(() =>
+                {
+                    if (bad == list.Count) { foreach (var s in shown) Events.Remove(s); var h = Changed; if (h != null) h(); }
+                    if (done != null) done(bad == 0 ? null : bad + "건을 넣지 못했습니다: " + msg);
+                    RefreshAgain();
+                });
+            });
+        }
+
+        /// <summary>음력 반복 묶음 모두 지우기: 같은 제목 · 같은 「음력 반복」 줄을 가진 일정</summary>
+        public void RemoveLunar(Ev e, Action<int, string> done)
+        {
+            string mk = Lunar.MarkerOf(e.Desc), title = e.Title;
+            Func<Ev, bool> same = x => x.Title == title && Lunar.MarkerOf(x.Desc) == mk && x.Editable;
+            var removed = Events.Where(same).ToList();
+            foreach (var x in removed) Events.Remove(x);
+            Fire();
+            var days = Lunar.SeriesDays(e);
+            Task.Factory.StartNew(() =>
+            {
+                int n = 0; string err = null;
+                try
+                {
+                    var seen = new HashSet<string>();
+                    foreach (var d in days)
+                        foreach (var x in Backend.List(d, d.AddDays(1)).Where(same))
+                        {
+                            if (!seen.Add(x.Key + "|" + x.Start.Ticks)) continue;
+                            Backend.Remove(x, false); n++;
+                        }
+                }
+                catch (Exception ex) { err = ex.Message; }
+                DemoTrace.T("lunar-remove " + title + " n=" + n);
+                post(() => { if (done != null) done(n, err); RefreshAgain(); });
             });
         }
 

@@ -255,10 +255,25 @@ namespace TaePlan
             s = Regex.Replace(s, @"(?<=\d|\.|\)|오늘|내일|모레)(부터|에서|기준으로|기준|까지)(?=\s)", " ");
             s = Regex.Replace(s, @"(?<=(?:\d|\.|\)|오늘|내일|모레)\s+)(기준으로|기준|부터)(?=\s)", " ");
 
+            // 음력: 음력 8월 15일 · 음력 8/15 · 음력 윤4월 3일 (+ 매년 · 해마다 = 해마다 음력 같은 날)
+            if ((m = Regex.Match(s, @"(?<=\s)음력\s*(윤\s*)?(\d{1,2})\s*(?:월\s*(\d{1,2})\s*일|[./]\s*(\d{1,2})\.?)(?=\s)")).Success)
+            {
+                int lm = int.Parse(m.Groups[2].Value), ld = int.Parse(m.Groups[3].Success ? m.Groups[3].Value : m.Groups[4].Value);
+                bool leap = m.Groups[1].Success;
+                cut(m);
+                date = Lunar.Next(today, lm, ld, leap);
+                if (date == null) r.Error = "음력 날짜를 양력으로 바꾸지 못했습니다";
+                else r.Note = Lunar.Label(lm, ld, leap) + (leap && Lunar.Of(date.Value).Value.Leap == false ? "(올해는 윤달 없어 평달)" : "");
+                var yr = Regex.Match(s, @"(?<=\s)(매년|해마다)(?=\s)");
+                if (yr.Success) { r.Repeat = "lunar"; cut(yr); }
+            }
+            else if (Regex.IsMatch(s, @"(?<=\s)(매년|해마다)(?=\s)"))
+            { r.Error = "매년 반복은 음력만 됩니다(예: 매년 음력 8월 15일)"; }
+
             // 반복: 매주 (월) · 매월/매달
             int repWd = -1;
-            if (Regex.IsMatch(s, @"(?<=\s)(매일|날마다|격주|평일마다|매년|해마다)(?=\s)"))
-            { r.Error = "반복은 매주 · 매월만 됩니다"; }
+            if (Regex.IsMatch(s, @"(?<=\s)(매일|날마다|격주|평일마다)(?=\s)"))
+            { r.Error = "반복은 매주 · 매월 · 매년 음력만 됩니다"; }
             if ((m = Regex.Match(s, @"(?<=\s)매주\s*(?:([일월화수목금토])(?:요일)?(?=\s|\d|오전|오후|아침|저녁))?")).Success)
             { r.Repeat = "weekly"; if (m.Groups[1].Success) repWd = Array.IndexOf(Wd, m.Groups[1].Value); cut(m); }
             else if ((m = Regex.Match(s, @"(?<=\s)(매월|매달)(?=\s)")).Success)
