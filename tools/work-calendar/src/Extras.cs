@@ -115,6 +115,17 @@ namespace TaePlan
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
         }
         protected override void OnHandleCreated(EventArgs e) { base.OnHandleCreated(e); Theme.DarkFrame(Handle); }
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+            // 창 · 도구 창을 달력 창 가운데에(Show(owner) 는 CenterParent 를 따르지 않는다)
+            if (Owner != null)
+            {
+                var o = Owner.Bounds; var wa = Screen.FromRectangle(o).WorkingArea;
+                int x = o.Left + (o.Width - Width) / 2, y = o.Top + (o.Height - Height) / 2;
+                Location = new Point(Math.Max(wa.Left, Math.Min(wa.Right - Width, x)), Math.Max(wa.Top, Math.Min(wa.Bottom - Height, y)));
+            }
+        }
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
             if (keyData == Keys.Escape) { Close(); return true; }
@@ -323,7 +334,7 @@ namespace TaePlan
             var hit = all.Where(e => Norm(e.CleanTitle).Contains(q) || Norm(e.Loc).Contains(q) || Norm(e.Desc).Contains(q)).ToList();
             var next = hit.Where(e => e.End > t).OrderBy(e => e.Start).Take(200).ToList();
             var past = hit.Where(e => e.End <= t).OrderByDescending(e => e.Start).Take(200).ToList();
-            if (next.Count > 0) { list.Rows.Add(new RowList.Row { Head = "다가오는 일정 " + next.Count + "건" }); foreach (var e in next) list.Rows.Add(RowOf(e, false)); }
+            if (next.Count > 0) { list.Rows.Add(new RowList.Row { Head = "오늘 이후 일정 " + next.Count + "건" }); foreach (var e in next) list.Rows.Add(RowOf(e, false)); }
             if (past.Count > 0) { list.Rows.Add(new RowList.Row { Head = "지난 일정 " + past.Count + "건" }); foreach (var e in past) list.Rows.Add(RowOf(e, true)); }
             list.Empty = "「" + box.Text.Trim() + "」이(가) 든 일정이 없습니다.";
             stat.Text = hit.Count == 0 ? "찾은 일정 없음" : "찾은 일정 " + hit.Count + "건 · 누르거나 Enter 로 그 날로 갑니다" + (wide ? "" : " (받아 둔 범위에서만)");
@@ -471,7 +482,7 @@ namespace TaePlan
                 var wk = cur.GroupBy(ev => WeekReport.Monday(ev.Start)).OrderByDescending(gr => gr.Count()).First();
                 TextRenderer.DrawText(g, "가장 많은 요일: " + "일월화수목금토"[wd.Key] + "요일(" + wd.Count() + "건)", fBody, new Point(x, y), Theme.Text, TextFormatFlags.NoPadding);
                 y += S(26);
-                TextRenderer.DrawText(g, "가장 바쁜 주: " + Fetch.Day(wk.Key) + " 주(" + wk.Count() + "건)", fBody, new Point(x, y), Theme.Text, TextFormatFlags.NoPadding);
+                TextRenderer.DrawText(g, "이 달에서 가장 바쁜 주: " + Fetch.Day(wk.Key) + " 주(" + wk.Count() + "건)", fBody, new Point(x, y), Theme.Text, TextFormatFlags.NoPadding);
                 y += S(26);
             }
             string foot = loading ? "구글 캘린더에서 받아 오는 중…" : err != null ? "받지 못해 받아 둔 일정으로만 셈했습니다." : "시간은 시작 · 끝 시각을 정한 일정만 더합니다. 종일 일정은 날수로 셉니다.";
