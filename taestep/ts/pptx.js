@@ -157,6 +157,7 @@ const TSPptx = (() => {
     };
     if (e.type === 'widget' && e.kind === 'countdown') { const ac = colorOf('accent', pal) || { c: 'FF7A29', t: 0 }; sl.addShape(p.ShapeType.ellipse, Object.assign({}, box, { fill: { type: 'none' }, line: { color: ac.c, width: 3 } }));
       return text(`<b>${Math.max(1, Math.round(+e.sec || 10))}</b> ${TS.E(e.unit || '초')}`, { fs: Math.round(Math.min(e.w, e.h) * .34), color: 'title', align: 'center', valign: 'middle', weight: 800, lh: 1 }); } /* 초시계: 파워포인트에서는 움직이지 않는 숫자 */
+    if (e.type === 'widget' && e.kind === 'fill') return text(TS.E(String(e.q || '').replace(/\[[^\[\]\n]*[^\[\]\s][^\[\]\n]*\]/g, '(            )')).replace(/\n/g, '<br>'), { fs: +e.fs || 48, color: 'title', align: e.align === 'center' ? 'center' : 'left', valign: 'middle', weight: 800, lh: 1.5 }); /* 빈칸 채우기: 파워포인트에서는 괄호 빈칸 */
     if (e.type === 'text') return text(e.html, Object.assign({}, e, { fillc: colorOf(e.fill, pal) }));
     if (e.type === 'dpv') return addDpv(sl, e, box, i, N);
     if (e.type === 'embed') { const k = TS.embedKind(e.url); const poster = k.kind === 'youtube' ? '' : e.poster || ''; const d = poster ? await rasterImage({ src: poster, w: e.w, h: e.h }, pal) : null;

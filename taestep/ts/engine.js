@@ -421,6 +421,44 @@ const TS = (() => {
       if (!on) { n._cu = 0; n._ck = null; W.set(n, c.pos == null ? 50 : c.pos, false); return; }
       if (n._ck !== key) { const first = n._ck == null; n._ck = key; n._cu = 0; W.set(n, t, !first && !!n.closest('.ts-live') && !n.closest('.no-motion')); } }
   };
+  /* 빈칸 채우기(fill — 2027-01-01 사용자 요청 「빈칸에 직접 써 넣고 맞추는 기능」): 글 안의 [정답] 이 발표 화면에서 글자를 써 넣는 칸이 된다.
+     q(글 — 줄마다 한 줄, 정답은 대괄호. 여러 정답은 [하나|둘]) · fs(글자 크기, 기본 48) · align · ans(이 클릭에 정답이 모두 나옴) · snd(맞으면 딩 · 틀리면 삑).
+     Enter = 그 칸 맞추고 다음 칸으로. 띄어쓰기 · 쉼표 · 대소문자는 따지지 않고, 숫자는 값이 같으면(25.5 = 25.50) 맞다. 뒤에 적힌 단위까지 써도 맞다.
+     쓴 글은 화면을 닫을 때까지만 남는다(저장소 · 기기에 저장하지 않음). 휴대전화 세로의 읽는 글에도 같은 칸이 나오고 쓴 글을 함께 쓴다. */
+  WG.fill = {
+    read: 1, MEM: new Map(),
+    cut: q => String(q || '').split('\n').map(l => l.split(/(\[[^\[\]\n]*[^\[\]\s][^\[\]\n]*\])/).map((t, i) => i % 2 ? { a: t.slice(1, -1).split('|').map(x => x.trim()).filter(Boolean) } : { t }).filter(p => p.t !== '' && (!p.a || p.a.length))),
+    blanks(q) { const r = []; WG.fill.cut(q).forEach(l => l.forEach((p, i) => { if (p.a) r.push({ a: p.a, after: (l[i + 1] && l[i + 1].t) || '' }); })); return r; },
+    norm: s => String(s).normalize('NFKC').toLowerCase().replace(/\s+/g, '').replace(/(\d),(?=\d{3})/g, '$1').replace(/[.。]$/, ''),
+    ok(b, v) { const N = WG.fill.norm, x = N(v); if (!x) return false; const num = /^[-+]?\d+(\.\d+)?/, af = N(b.after);
+      return b.a.some(k => { const y = N(k); if (x === y) return true; const m = x.match(num), n = y.match(num); if (!m || !n || n[0] !== y) return false; const u = x.slice(m[0].length); return +m[0] === +y && (!u || af.startsWith(u)); }); },
+    html(e) { let k = 0; const wid = a => Math.min(16, Math.max(3.2, 1.5 + Math.max(...a.map(s => [...s].reduce((w, c) => w + (/[\u1100-\uffff]/.test(c) ? 1 : .62), 0))))).toFixed(2);
+      const rows = WG.fill.cut(e.q).map(l => `<div class="wfb-l">${l.map(p => p.a ? `<span class="wfb-b" data-b="${k}"><input type="text" readonly tabindex="-1" style="width:${wid(p.a)}em" aria-label="빈칸 ${++k}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next"></span>` : `<span>${E(p.t)}</span>`).join('') || '&nbsp;'}</div>`).join('');
+      return `<div class="wfb" style="--fs:${Math.max(24, Math.min(160, +e.fs || 48))}px;--al:${{ left: 'flex-start', center: 'center' }[e.align] || 'flex-start'}"><div class="wfb-q">${rows}</div><div class="wfb-ui"><button type="button" data-k="chk" tabindex="-1">맞추기</button><button type="button" data-k="ans" tabindex="-1">정답 보기</button><button type="button" data-k="re" tabindex="-1">다시</button><span class="wfb-s" role="status"></span></div>${+e.ans > 0 ? `<i data-step="${Math.round(+e.ans)}" hidden></i>` : ''}</div>`; },
+    st(c) { const F = WG.fill, key = (c.id || '') + '|' + c.q; let s = F.MEM.get(key); if (!s) F.MEM.set(key, s = { B: F.blanks(c.q), v: [], r: [], show: false, at: false, ns: new Set() }); return s; },   // r: 1 맞음 · 0 틀림 · 없음 = 아직
+    draw(s) { const open = s.show || s.at, done = s.B.length && s.B.every((b, i) => s.r[i] === 1), good = s.B.filter((b, i) => s.r[i] === 1).length, seen = s.B.some((b, i) => s.r[i] != null);
+      s.ns.forEach(n => { if (!n.isConnected && n._seen) { s.ns.delete(n); return; } if (n.isConnected) n._seen = 1;
+        n.querySelectorAll('.wfb-b').forEach(w => { const i = +w.dataset.b, x = w.firstChild, give = open && s.r[i] !== 1, v = give ? s.B[i].a[0] : s.v[i] || ''; if (x.value !== v) x.value = v; x.readOnly = give || s.r[i] === 1; if (x.readOnly && x === document.activeElement) x.blur();
+          w.classList.toggle('ok', s.r[i] === 1); w.classList.toggle('no', !give && s.r[i] === 0); w.classList.toggle('give', give); x.setAttribute('aria-invalid', !give && s.r[i] === 0 ? 'true' : 'false'); });
+        const t = done ? '모두 맞았습니다' : open ? '정답을 보여 주고 있습니다' : seen ? `${s.B.length}칸 중 ${good}칸 맞음` : '', o = n.querySelector('.wfb-s'); if (o.textContent !== t) o.textContent = t;
+        n.querySelector('[data-k="chk"]').disabled = open || done; const a = n.querySelector('[data-k="ans"]'); a.disabled = done || s.at; a.textContent = s.show ? '정답 가리기' : '정답 보기'; }); },
+    check(s, i, c) { const v = (s.v[i] || '').trim(); if (!v) { s.r[i] = null; return null; } s.r[i] = WG.fill.ok(s.B[i], v) ? 1 : 0; if (s.r[i]) { const m = v.match(/^([-+]?[\d,]+(?:\.\d+)?)\s*\D+$/); if (m && !s.B[i].a.some(k => WG.fill.norm(k) === WG.fill.norm(v))) s.v[i] = m[1]; } return s.r[i]; },   // 단위까지 쓴 답은 숫자만 남긴다(「34분 분」으로 겹치지 않게)
+    init(n, c) { const F = WG.fill, s = F.st(c), ins = [...n.querySelectorAll('.wfb-b input')]; n._fb = s; s.ns.add(n); [...ins, ...n.querySelectorAll('.wfb-ui button')].forEach(x => { x.removeAttribute('tabindex'); x.readOnly = false; });
+      const open = () => s.show || s.at, snd = g => { if (c.snd) sfx(g ? 'ding' : 'buzz', .5); }, left = from => { const L = ins.map((x, i) => i).filter(i => s.r[i] !== 1); return L.find(i => i > from) ?? L[0]; }, go = i => { const x = ins[i]; if (x) { x.focus({ preventScroll: true }); x.select(); } };
+      ins.forEach((x, i) => {
+        x.addEventListener('input', () => { s.v[i] = x.value; s.r[i] = null; F.draw(s); });
+        x.addEventListener('keydown', ev => { if (x.readOnly || /^(PageDown|PageUp|F\d+)$/.test(ev.key) || ev.ctrlKey || ev.metaKey || ev.altKey) return; ev.stopPropagation();   /* 발표 리모컨(PageDown · PageUp)은 쓰는 중에도 장을 넘긴다 */
+          if (ev.isComposing || ev.keyCode === 229) return; if (ev.key === 'Escape') { ev.preventDefault(); x.blur(); return; } if (ev.key !== 'Enter') return; ev.preventDefault();
+          const r = F.check(s, i, c); F.draw(s); if (r == null) return; snd(r); if (r) { const j = left(i); j == null ? x.blur() : go(j); } else x.select(); });
+        ['pointerdown', 'touchstart'].forEach(k => x.addEventListener(k, ev => ev.stopPropagation(), { passive: true })); });
+      n.querySelector('.wfb-ui').addEventListener('click', ev => { ev.stopPropagation(); const b = ev.target.closest('button'); if (!b || b.disabled) return; const k = b.dataset.k;
+        if (k === 'chk') { const R = s.B.map((_, i) => F.check(s, i, c)); F.draw(s); if (R.some(r => r != null)) snd(R.every(r => r === 1)); const j = s.r.findIndex(r => r === 0), e = R.findIndex(r => r == null); if (j >= 0 || e >= 0) go(j >= 0 ? j : e); else b.blur(); }
+        else if (k === 'ans') { s.show = !s.show; F.draw(s); b.blur(); } else { s.v = []; s.r = []; s.show = false; F.draw(s); s.at ? b.blur() : go(0); } });
+      /* 글 줄을 누르면 빈칸으로 간다(칸을 살짝 빗나가도 장이 넘어가지 않게). 다 맞혔거나 정답이 나온 뒤에는 전처럼 다음으로 */
+      n.querySelector('.wfb-q').addEventListener('click', ev => { const x = ev.target.closest('input'); if (x && !x.readOnly) { ev.stopPropagation(); return; } const j = left(-1); if (open() || j == null) { if (x) { ev.stopPropagation(); } return; } ev.stopPropagation(); go(j); });
+      F.draw(s); },
+    sync(n, c, step) { const s = n._fb; if (!s) return; const at = +c.ans > 0 && step >= +c.ans; if (s.at !== at) { s.at = at; if (!at) s.show = false; } if (step < (+c.step || 0) && n.contains(document.activeElement)) document.activeElement.blur(); WG.fill.draw(s); }
+  };
   WG.metronome = {
     html(e) { const b = Math.max(40, Math.min(220, Math.round(+e.bpm || 110))), d = (60 / b).toFixed(4);
       return `<div class="wm${e.compact ? ' wm-c' : ''}" style="--beat:${d}s"><div class="wm-o"><i class="wm-ring"></i><i class="wm-core"></i></div><div class="wm-t"><b>${b}</b><span>회/분</span></div><div class="wm-dots">${[0, 1, 2, 3].map(i => `<i style="animation-delay:${(i * 60 / b).toFixed(4)}s"></i>`).join('')}</div>${!e.compact && e.cap ? `<div class="wm-cap">${E(e.cap)}</div>` : ''}<button type="button" class="wm-snd" title="박자 소리 켜기/끄기">🔊 소리</button></div>`; },
@@ -1473,7 +1511,7 @@ const TS = (() => {
       embed: { w: 960, h: 540, url: '', radius: 16 },
       widget: { w: 230, h: 230, kind: 'countdown', sec: 10, unit: '초' },
     }[type] || {};
-    const e = Object.assign({ id: uid(), type }, D, more || {}); if (w > 12 || h > 12) { e.w = Math.round(w); e.h = Math.round(h); }
+    const e = Object.assign({ id: uid(), type }, D, more || {}); if (w > 12 || h > 12) { e.w = Math.round(w); e.h = Math.round(h); } if (e.kind === 'fill') { x = Math.max(0, Math.min(x, 1860 - e.w)); y = Math.max(0, Math.min(y, 1040 - e.h)); }
     e.x = Math.round(x); e.y = Math.round(y); return e;
   }
 
