@@ -19,10 +19,17 @@ def box(k,i):
     q=T[k]; r=q.get(str(i))
     if r is None and not k.startswith('bus'): j=min(q,key=lambda n:abs(int(n)-i)); r=q[j] if abs(int(j)-i)<=6 else None      # 추적 끝에서 몇 장 모자랄 때
     return r
-def bus(I,i):      # 구조버스: 빨강 → 우리 기준 주황
+BDG=os.environ.get('BADGE')      # 1: 차량 로고 · 헬멧 새매(uv_badge.py)까지
+def bus(I,i):
+    I=bus_(I,i)
+    if BDG:
+        import uv_badge; I=uv_badge.badge(I,i)
+        if i in HEAD: import uv_walk; h=uv_walk.where(i)[2]; x,y=HEAD[i]; uv_badge.deep(I,*[int(v) for v in (x-.11*h,y-.06*h,x+.13*h,y+.13*h)])      # 걸어오는 지휘대장 헬멧도 같은 파랑
+    return I
+def bus_(I,i):      # 구조버스: 빨강 → 우리 기준 주황
     for k in T:
         if not k.startswith('bus') or not box(k,i): continue
-        x0,y0,x1,y1=[int(round(v)) for v in box(k,i)]; x0,y0,x1,y1=max(0,x0-3),max(0,y0-3),min(W,x1+3),min(H,y1+3)
+        x0,y0,x1,y1=[int(round(v)) for v in box(k,i)]; y0+=int(.17*(y1-y0)) if k=='busL' else 0; x0,y0,x1,y1=max(0,x0-3),max(0,y0-3),min(W,x1+3),min(H,y1+3)
         if x1-x0<8 or y1-y0<8: continue
         b=I[y0:y1,x0:x1]; h=cv2.cvtColor(F(b)/255,cv2.COLOR_BGR2HSV); hh,s,v=h[...,0],h[...,1],h[...,2]; d=np.where(hh>180,hh-360,hh); m=np.clip((d+38)/14,0,1)*np.clip((13-d)/5,0,1)*np.clip((s-.42)/.16,0,1)*np.clip((v-.10)/.12,0,1)
         n=h.copy(); n[...,0]=np.clip(20+d*.25,8,28); n[...,1]=np.clip(s*1.0,0,1); n[...,2]=np.clip(v*1.10+.02,0,1); n=cv2.cvtColor(n,cv2.COLOR_HSV2BGR)*255; e=np.ones(m.shape,F); q=6
