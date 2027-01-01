@@ -274,7 +274,7 @@ slide('scenario', [nowv('d1', 0, 26.25), nowv('d2', 1, 0)] + off([I(0, 0, 1920, 
 # 16쪽: 15쪽처럼 장면이 이어진다(2026-12-31 사용자 요청, uv_ph1.py). 영상에서 출동 → 인수 → 상황평가로 바뀔 때 왼쪽 지표가 하나씩 켜진다
 CUR[0] = '3부 국면 1. ' + PH[0]
 def ph1():
-    n = 'command-v-ph1-b'; o = [I(250, 0, 1670, 940, n + '.webp', vsrc='media/' + n + '.mp4', loop=False, loopAt=20.3, anim='none'), I(249, 0, 400, 940, 'firstin-shade-left.png', fit='fill', anim='none'), S(0, 0, 252, 1080, BG, anim='none'), S(0, 940, 1920, 140, '#090E1D', anim='none'), S(1590, 890, 330, 50, 'rgba(9,14,29,.72)', '교육용 가상 장면', 24, SUB, anim='none', weight=600, rd=0)]
+    n = 'command-v-ph1-c'; o = [I(250, 0, 1670, 940, n + '.webp', vsrc='media/' + n + '.mp4', loop=False, loopAt=20.3, anim='none'), I(249, 0, 400, 940, 'firstin-shade-left.png', fit='fill', anim='none'), S(0, 0, 252, 1080, BG, anim='none'), S(0, 940, 1920, 140, '#090E1D', anim='none'), S(1590, 890, 330, 50, 'rgba(9,14,29,.72)', '교육용 가상 장면', 24, SUB, anim='none', weight=600, rd=0)]
     o += [T(70, 96, 460, 46, '3부　국면 1 / 6', 32, OR, 700), T(70, 146, 480, 170, '출동과<br>지휘권 인수', 64, INK, 800, lh=1.25, anim='rise'), S(70, 326, 84, 6, '#D2591B', anim='wipe')]
     for i, (t, p, st, d) in enumerate([('출동 중 정보수집·<br>전파·지원', 5, 0, .5), ('지휘권 인수 및 선언', 5, 0, 7.9), ('최초 상황평가<br>및 보고', 10, 1, 18.1)]):
         y = 384 + i * 142; o += [S(70, y, 470, 124, 'rgba(21,29,52,.92)', radius=10, stroke='rgba(255,255,255,.22)', sw=1.5, delay=.15, anim='fade', rd=0), S(70, y, 470, 124, '#5A2C16', radius=10, stroke=OR, sw=3, delay=d, dur=.4, anim='fade', rd=0), S(70, y, 8, 124, OR, radius=4, delay=d, anim='wipe', rd=0)]
@@ -290,7 +290,7 @@ slide('ph1', ph1(), N('30초', 0, '''[소리] 장을 넘겨 올 때 현장 소�
 scene('sc-enroute', 'go', 0, IT[0][0][0], C[0], [('앞 공장 불 · 연기', 1320 / 1920, 150 / 1080, -40, -76), ('지휘차', 1345 / 1920, 345 / 1080, 0, -92, 1), ('펌프차', 1105 / 1920, 435 / 1080, -20, -100), ('구조공작차', 790 / 1920, 560 / 1080, -30, -110), ('구조버스', 330 / 1920, 715 / 1080, -40, -100)], ['정보를 모은다', '바로 나눈다', '선착대장을 돕는다'], N('1분 30초', 2, '''지휘차가 앞장서 달려오고, 이어 출동대를 뒤따라가는 장면이 계속된다. 앞 공장 창으로 불길이 보인다.
 묻기: "차 안에서 무엇부터 하겠습니까?" 한 사람에게 답을 듣는다.
 (클릭 1) 불난 공장과 차 이름이 나온다. "불과 연기가 이미 보입니다. 차 안에서 할 일이 있습니다."
-(클릭 2) 모으고, 나누고, 돕는다. 세 가지를 짚는다.''', VIR, HB), '1분 30초', p=5, inds=I1, ask='차 안에서 무엇부터 하겠습니까?', video=I(0, 0, VW, 1080, 'command-v-enroute-a.webp', vsrc='media/command-v-enroute-a.mp4', loop=False, loopAt=2.95), live=1)
+(클릭 2) 모으고, 나누고, 돕는다. 세 가지를 짚는다.''', VIR, HB), '1분 30초', p=5, inds=I1, ask='차 안에서 무엇부터 하겠습니까?', video=I(0, 0, VW, 1080, 'command-v-enroute-b.webp', vsrc='media/command-v-enroute-b.mp4', loop=False, loopAt=2.95), live=1)
       # 17쪽: 사용자 영상의 출동 장면(uv_go.py)
 for e_ in SL[-1]['els']:
     if e_.get('html') == '차 안에서 무엇부터 하겠습니까?': e_['x'] = VW - e_['w'] - 24      # 구조버스를 가리지 않게
