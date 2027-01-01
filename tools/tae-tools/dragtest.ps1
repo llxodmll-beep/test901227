@@ -40,10 +40,10 @@ function Shot($name) {
 }
 # 누른 채 천천히 옮기기(끌기). $shot 이 있으면 놓기 직전에 찍는다
 function Drag([int]$x1, [int]$y1, [int]$x2, [int]$y2, [string]$shot = '') {
-  [DM]::SetCursorPos($x1, $y1); Start-Sleep -Milliseconds 250
+  [void][DM]::SetCursorPos($x1, $y1); Start-Sleep -Milliseconds 250
   [DM]::Down(); Start-Sleep -Milliseconds 150
   $n = 14
-  for ($i = 1; $i -le $n; $i++) { [DM]::SetCursorPos([int]($x1 + ($x2 - $x1) * $i / $n), [int]($y1 + ($y2 - $y1) * $i / $n)); Start-Sleep -Milliseconds 45 }
+  for ($i = 1; $i -le $n; $i++) { [void][DM]::SetCursorPos([int]($x1 + ($x2 - $x1) * $i / $n), [int]($y1 + ($y2 - $y1) * $i / $n)); Start-Sleep -Milliseconds 45 }
   Start-Sleep -Milliseconds 400
   if ($shot) { Shot $shot }
   [DM]::Up(); Start-Sleep -Milliseconds 700
@@ -70,7 +70,7 @@ function Geo {
   return $o
 }
 $G = Geo
-Check ($G -ne $null) 'week geometry traced'
+Check ($null -ne $G) 'week geometry traced'
 if (-not $G) { return }
 function X([int]$c) { $G.ox + [int](($G.cols[$c] + $G.cols[$c + 1]) / 2) }
 function Y([double]$hour) { $G.oy + [int]($G.gridtop + ($hour - $G.h0) * $G.hourh) }
@@ -88,7 +88,7 @@ Start-Sleep 1; Shot 'drag-1b-form'
 
 # 2) 「XVR 퍼실리테이터 교육」(9~12시) 아래 끝을 끌어 13시까지
 $G = Geo; $x = HitOf 'XVR 퍼실리테이터 교육'
-Check ($x -ne $null) 'XVR event drawn'
+Check ($null -ne $x) 'XVR event drawn'
 if ($x) {
   $c = 0; for ($i = 0; $i -lt 7; $i++) { if ($x[1] -ge $G.cols[$i] -and $x[1] -lt $G.cols[$i + 1]) { $c = $i } }
   Mark
@@ -99,7 +99,7 @@ if ($x) {
 
 # 3) 종일 「2027 운영계획(안) 학교장 보고」를 같은 날 15시 칸으로
 Start-Sleep 1; $G = Geo; $a = HitOf '2027 운영계획(안) 학교장 보고'
-Check ($a -ne $null -and $a[0] -eq 1) 'all-day report drawn'
+Check ($null -ne $a -and $a[0] -eq 1) 'all-day report drawn'
 if ($a) {
   $c = 0; for ($i = 0; $i -lt 7; $i++) { if ($a[1] + 8 -ge $G.cols[$i] -and $a[1] + 8 -lt $G.cols[$i + 1]) { $c = $i } }
   Mark
@@ -110,7 +110,7 @@ if ($a) {
 
 # 4) 「드론 TF 회의」(14시)를 종일 줄로
 Start-Sleep 1; $G = Geo; $t = HitOf '드론 TF 회의'
-Check ($t -ne $null -and $t[0] -eq 0) 'timed TF meeting drawn'
+Check ($null -ne $t -and $t[0] -eq 0) 'timed TF meeting drawn'
 if ($t) {
   $c = 0; for ($i = 0; $i -lt 7; $i++) { if ($t[1] -ge $G.cols[$i] -and $t[1] -lt $G.cols[$i + 1]) { $c = $i } }
   Mark
@@ -121,7 +121,7 @@ if ($t) {
 
 # 5) 메모 둘째 줄을 잡아 토요일 15시 칸으로
 $mg = Last '^\d+ memogeo line=1'
-Check ($mg -ne $null -and $mg -match 'text=☐_드론_교육장') "memo line 2 found (got «$mg»)"
+Check ($null -ne $mg -and $mg -match 'text=☐_드론_교육장') "memo line 2 found (got «$mg»)"
 if ($mg) {
   $mx = [int]([regex]::Match($mg, ' x=(-?\d+)').Groups[1].Value); $my = [int]([regex]::Match($mg, ' y=(-?\d+)').Groups[1].Value); $mh = [int]([regex]::Match($mg, ' h=(\d+)').Groups[1].Value)
   $G = Geo
