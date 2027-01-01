@@ -354,6 +354,27 @@ namespace TaePlan
                 var q2 = R("음력 3/2 어머니 생신");
                 check(q2.Error == null && q2.Repeat == null && q2.Ev.Start >= today && Lunar.Of(q2.Ev.Start).Value.Month == 3 && Lunar.Of(q2.Ev.Start).Value.Day == 2 && q2.Note.StartsWith("음력 3월 2일"), "한 줄 입력: 음력 3/2 → 한 번만(반복 아님)");
                 check(R("매년 생일 파티").Error != null, "한 줄 입력: 양력 매년은 아직 안 된다고 알림");
+                // 3.25 D-day 고정
+                {
+                    var td = new DateTime(2027, 1, 4);
+                    check(Pins.DText(td, td) == "D-day" && Pins.DText(td.AddDays(12), td) == "D-12" && Pins.DText(td.AddDays(-3), td) == "D+3", "D-day: D-day · D-12 · D+3 표기");
+                    string pf = Path.Combine(Path.GetTempPath(), "taeplan-pin-test.ini"); try { File.Delete(pf); } catch { }
+                    var pn = new Pins(new Settings(pf));
+                    var evA = new Ev { Id = "a", Title = "지정 신청 마감", Start = td.AddDays(20), End = td.AddDays(21), AllDay = true, Color = "11" };
+                    check(pn.Toggle(evA) && pn.Has(evA) && pn.Items.Count == 1, "D-day: 고정하면 칸에 들어감");
+                    for (int i = 0; i < 6; i++) pn.Toggle(new Ev { Id = "x" + i, Title = "t" + i, Start = td.AddDays(i + 1), End = td.AddDays(i + 2) });
+                    check(pn.Items.Count == Pins.Max && !pn.Toggle(new Ev { Id = "y", Title = "넘침", Start = td, End = td.AddDays(1) }), "D-day: " + Pins.Max + "개까지만, 넘치면 안 넣음");
+                    var again = new Pins(new Settings(pf));
+                    check(again.Items.Count == Pins.Max && again.Items.Any(x => x.Title == "지정 신청 마감" && x.Start == evA.Start && x.AllDay), "D-day: 껐다 켜도 그대로(설정 파일)");
+                    var moved = evA.Clone(); moved.Start = td.AddDays(25); moved.End = td.AddDays(26); moved.Title = "✓ 지정 신청 마감";
+                    again.Sync(new[] { moved }, td);
+                    check(again.Items.First(x => x.Key == evA.Key).Start == td.AddDays(25) && again.Items.First(x => x.Key == evA.Key).Title == "지정 신청 마감", "D-day: 일정을 옮기면 고정 칸 날짜도 따라감");
+                    again.Sync(new Ev[0], td.AddDays(40));
+                    check(again.Items.All(x => (td.AddDays(40) - x.Start.Date).Days <= 30), "D-day: 지난 지 30일 넘은 것은 저절로 빠짐");
+                    var so = new Pins(null); so.Toggle(new Ev { Id = "p", Title = "지난 것", Start = td.AddDays(-2), End = td.AddDays(-1) }); so.Toggle(new Ev { Id = "q", Title = "먼 것", Start = td.AddDays(50), End = td.AddDays(51) }); so.Toggle(new Ev { Id = "r", Title = "가까운 것", Start = td.AddDays(3), End = td.AddDays(4) });
+                    check(string.Join(",", so.Sorted(td).Select(x => x.Title)) == "가까운 것,먼 것,지난 것", "D-day: 가까운 순, 지난 것은 맨 아래");
+                    try { File.Delete(pf); } catch { }
+                }
                 {
                     var db = new DemoBackend(new DateTime(2026, 12, 10));
                     var lst = new Store(db, null, act => act());

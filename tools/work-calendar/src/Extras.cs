@@ -96,6 +96,63 @@ namespace TaePlan
         }
     }
 
+    /// <summary>D-day 고정 칸(3.25): 고른 일정을 오른쪽 칸 맨 위에 늘 띄운다. 이 PC 의 설정 파일에 기억(구글 일정은 고치지 않음)</summary>
+    class Pins
+    {
+        public class Pin { public string Key, Title, Color; public DateTime Start; public bool AllDay; }
+        public const int Max = 5;
+        public readonly List<Pin> Items = new List<Pin>();
+        readonly Settings cfg;
+        const char RS = '\u001e', FS = '\u001f';
+
+        public Pins(Settings cfg)
+        {
+            this.cfg = cfg;
+            foreach (var row in (cfg == null ? "" : cfg.Get("pins", "")).Split(RS))
+            {
+                var f = row.Split(FS); long t;
+                if (f.Length < 5 || !long.TryParse(f[1], out t)) continue;
+                Items.Add(new Pin { Key = f[0], Start = new DateTime(t), AllDay = f[2] == "1", Color = f[3], Title = f[4] });
+            }
+        }
+        void Save() { if (cfg != null) cfg.Set("pins", string.Join(RS.ToString(), Items.Select(p => p.Key + FS + p.Start.Ticks + FS + (p.AllDay ? "1" : "0") + FS + (p.Color ?? "") + FS + (p.Title ?? "").Replace(FS, ' ').Replace(RS, ' ')))); }
+
+        public bool Has(Ev e) { return e != null && Items.Any(p => p.Key == e.Key); }
+        /// <summary>고정 ↔ 풀기. 꽉 찼으면 false</summary>
+        public bool Toggle(Ev e)
+        {
+            var old = Items.FirstOrDefault(p => p.Key == e.Key);
+            if (old != null) { Items.Remove(old); Save(); return true; }
+            if (Items.Count >= Max) return false;
+            Items.Add(new Pin { Key = e.Key, Title = e.CleanTitle, Color = e.Color, Start = e.Start, AllDay = e.AllDay });
+            Save(); return true;
+        }
+        public void Remove(Pin p) { Items.Remove(p); Save(); }
+
+        /// <summary>받은 일정에 같은 것이 있으면 제목 · 날짜를 맞추고, 지난 지 30일 넘은 것은 뺀다</summary>
+        public bool Sync(IEnumerable<Ev> evs, DateTime today)
+        {
+            bool ch = false;
+            foreach (var p in Items)
+            {
+                var e = evs.FirstOrDefault(x => x.Key == p.Key);
+                if (e == null) continue;
+                if (e.Start != p.Start || e.CleanTitle != p.Title || e.Color != p.Color) { p.Start = e.Start; p.Title = e.CleanTitle; p.Color = e.Color; p.AllDay = e.AllDay; ch = true; }
+            }
+            if (Items.RemoveAll(p => (today - p.Start.Date).Days > 30) > 0) ch = true;
+            if (ch) Save();
+            return ch;
+        }
+
+        public List<Pin> Sorted(DateTime today) { return Items.OrderBy(p => p.Start.Date < today ? 1 : 0).ThenBy(p => p.Start).ToList(); }
+
+        public static string DText(DateTime d, DateTime today)
+        {
+            int n = (d.Date - today.Date).Days;
+            return n == 0 ? "D-day" : n > 0 ? "D-" + n : "D+" + (-n);
+        }
+    }
+
     /// <summary>체험판(--demo) 시험 기록: %TEMP%\taeplan-demo-trace.log</summary>
     static class DemoTrace
     {
