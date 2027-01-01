@@ -297,6 +297,8 @@ def panel(i):
         kw = dict(step=k + 1) if i['shot'] != 'qa' else {}
         if k + 1 < len(i['keys']): kw['exit'] = k + 2
         h = 64
+        if i['shot'] == 'radio':      # 클릭 1 은 낱말이 넷이라 그림 자리가 없고, 둘뿐인 클릭 2 · 3 은 낱말을 아래로 내려 그림 자리를 만든다(2027-01-02)
+            ky = max(y + 10, 1036 - 52 - len(ws) * 74); ph = min(ky - y - 26, 262)
         pic = (KPIC.get(i['shot']) or [''] * 9)[k:k + 1]
         if ph >= 120 and pic and pic[0]:
             q = dict(kw, exit=3) if i['shot'] == 'enroute' and k == 1 else kw
@@ -1010,6 +1012,7 @@ def _plates_move(shot, n):
         return ([splate('cmd'), scar()] + late(lad=True, hose='r') + spot('cmd') + [monitor(1108, 975, live=True)] + ptag(*CMD, '현장지휘관', exit=1)
                 + [img('s-radiocrew.webp', 744, 504, 240, 148, step=1, anim='fade', dur=.5)]
                 + [sig(a, b, c, step=1, dur=.7, delay=round(.1 + 1.7 * n, 2), exit=2, exitAnim='fade') for n, (a, b, c) in enumerate(((C0, RT, '#2FB4C2'), (RT, C0, OR)) * 2)]
+                + [S(PX0 + q_[0] * PSC - 14, PY0 + q_[1] * PSC - 14, 28, 28, c_, shape='ellipse', radius=14, stroke='#FFFFFF', sw=3, step=1, exit=2, anim='pop', dur=.4, delay=6.1) for q_, c_ in ((C0, '#2FB4C2'), (RT, OR))]      # 주고받기가 끝나면 점 색 = 그 사람 말풍선 색(신호가 도착한 색으로 남아 거꾸로 보이던 것, 2027-01-02)
                 + say(938, 742, '호출', '진압1조, 여기 현장지휘관', TEAL, 0) + say(938, 812, '송신', '3층 잔불 정리, 2인 1조로 진입하라', TEAL, 2) + say(250, 470, '응답', '여기 진압1조', OR, 1) + say(250, 540, '복창', '3층 잔불 정리, 2인 1조 진입', OR, 3)
                 + [ring(C0[0], C0[1], TEALC, r=70, step=2, exit=3)] + tagat(908, 752, '무전 통제 — 지휘관 중심', TEAL, side='r', step=2, exit=3)
                 + [ring(1255, 325, REDC, step=3), sig((1255, 325), C0, '#FF5A4A', step=3, dur=1.1, delay=.4), ring(C0[0], C0[1], REDC, r=60, step=3, delay=1.5)]
