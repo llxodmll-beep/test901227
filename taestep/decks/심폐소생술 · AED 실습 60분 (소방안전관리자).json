@@ -7,7 +7,7 @@
  "transition": "fade",
  "from": "dpv",
  "created": "2026-11-18T22:18:05.000Z",
- "modified": "2027-01-01T00:24:08.000Z",
+ "modified": "2027-01-01T00:27:09.000Z",
  "slides": [
   {
    "id": "cpr01",
@@ -16289,7 +16289,7 @@
    "id": "cprpd3",
    "layout": "free",
    "bare": true,
-   "notes": "[보충 · 소아] 120분 본 강의 시간표 밖의 보충 장입니다. 이 교안의 실습 범위는 성인 심정지이므로, 질의응답이나 시간 여유가 있을 때 1~2분씩 활용하세요. 2022 일반인 표준 교육 프로그램은 소방안전관리자처럼 안전관리 역할을 맡는 일반인에게 소아·영아 심폐소생술을 포함한 심화 과정(180분)을 안내합니다(2025 가이드라인 470쪽).\n[멘트] 아이들 질식 사고는 정말 흔합니다. 이물로 숨져 가는 아이의 90% 이상이 5세 미만이고, 그중 3분의 2가 돌 전 아기입니다. (클릭) 돌 전 아기는 등을 5번 두드리고, 가슴을 한 손 손꿈치로 5번 밀어내기 — 이걸 번갈아 합니다. 아기에게 배를 밀어 올리는 하임리히는 하지 않습니다 — 간이 크고 갈비뼈가 배를 못 지켜서 다칩니다. 돌이 지난 아이는 기침을 할 수 있으면 기침하게 두고, 말도 기침 소리도 안 나면 등을 두드립니다. (클릭) 의식을 잃으면 바로 심폐소생술. 입안에 보이는 이물만 꺼내고, 안 보이는데 손가락을 넣지 마세요.\n[성인과 비교] 성인(본편 · 교재 요약)은 심한 기도폐쇄에 등 두드리기 5회 → 효과 없으면 복부 밀어내기 5회(56 · 86쪽). 소아(1세 이상) 원문은 '등 두드리기를 이물이 나오거나 의식이 없어질 때까지'라고 적고, 심한 경우 복부 압박 등 구조자의 도움이 필요할 수 있다고만 합니다(297~298쪽) — 소아에게 복부 밀어내기를 단정해 가르치지 않았습니다.\n[그림] 왼쪽: 2025 가이드라인 [그림 6-6] 영아 가슴 밀어내기 — 아기를 위로 눕혀 구조자의 팔·허벅지에 얹고 머리를 몸보다 낮게, 한 손 손꿈치로 가슴을 밀어냄. 오른쪽: 가이드라인 등 두드리기 그림 — 앞으로 숙이게 받치고 어깨뼈 사이를 손꿈치로(1세 이상 · 성인 공통 동작). 강사 제공 원문 그림.\n[질문 대응] '아기 등은 어떻게 두드리나요?' → 원문 글과 받은 그림에는 영아 등 두드리기 자세 그림이 없습니다. 횟수(5회)와 순서만 원문대로 말하고, 자세는 대한심폐소생협회 표준 교육 영상으로 보여 주세요. / '거꾸로 들고 흔들면 되나요?' → 원문에 없는 방법입니다. 화면의 방법만 안내하세요. / '손가락으로 훑어 내면?' → 보이는 이물만, 안 보이면 넣지 않습니다(298쪽).\n[근거 · 「2025년 한국 심폐소생술 가이드라인」(질병관리청·대한심폐소생협회)] 282 · 298쪽 — 영아 기도이물: 등 두드리기 5회와 가슴 밀어내기 5회를 이물이 나오거나 의식이 없어질 때까지 교대로 반복, 가슴 밀어내기는 한 손 손꿈치(전문가합의), 영아 복부 밀어내기 시행하지 않음(장기 손상 위험). 297쪽 — 이물 흡인 사망의 90% 이상이 5세 미만, 그중 65%가 영아; 심한 폐쇄 의심 징후(말 못 함, 소리 없는 기침, 숨을 못 쉼, 청색증, 의식 감소). 298쪽 — 대부분 스스로 기침으로 해결, 1세 이상 소아는 심하면 등 두드리기를 이물이 나오거나 의식이 없어질 때까지; 반응이 없어지면 맥박과 상관없이 심폐소생술, 인공호흡 전 입안에 보이는 이물만 손가락으로 제거, 보이지 않으면 손가락을 넣지 않음.\n[배경 영상] assets/cpr-bgp-4min.mp4 — 이 교안의 장면 영상(cpr-bgv-4min)을 아주 옅게 깐 반복 배경. 영상이 안 되는 기기는 같은 옅은 그림이 보임\n[디자인 손질 2026.12.27] 머리말 아기 이모지를 뺌.\n[장 넘김 2026.12.27] 앞 장에서 모핑(morph)으로 넘어옴 — 기관 로고 · 바닥 줄이 제자리에 남고, 시간 표시가 미끄러지며, 맨 아래 빨간 진행 막대가 늘어난다.",
+   "notes": "[보충 · 소아] 120분 본 강의 시간표 밖의 보충 장입니다. 이 교안의 실습 범위는 성인 심정지이므로, 질의응답이나 시간 여유가 있을 때 1~2분씩 활용하세요. 2022 일반인 표준 교육 프로그램은 소방안전관리자처럼 안전관리 역할을 맡는 일반인에게 소아·영아 심폐소생술을 포함한 심화 과정(180분)을 안내합니다(2025 가이드라인 470쪽).\n[멘트] 아이들 질식 사고는 정말 흔합니다. 이물로 숨져 가는 아이의 90% 이상이 5세 미만이고, 그중 3분의 2가 돌 전 아기입니다. (클릭) 돌 전 아기는 등을 5번 두드리고, 가슴을 한 손 손꿈치로 5번 밀어내기 — 이걸 번갈아 합니다. 아기에게 배를 밀어 올리는 하임리히는 하지 않습니다 — 간이 크고 갈비뼈가 배를 못 지켜서 다칩니다. 돌이 지난 아이는 기침을 할 수 있으면 기침하게 두고, 말도 기침 소리도 안 나면 등을 두드립니다. (클릭) 의식을 잃으면 바로 심폐소생술. 입안에 보이는 이물만 꺼내고, 안 보이는데 손가락을 넣지 마세요.\n[성인과 비교] 성인(본편 · 교재 요약)은 심한 기도폐쇄에 등 두드리기 5회 → 효과 없으면 복부 밀어내기 5회(56 · 86쪽). 소아(1세 이상) 원문은 '등 두드리기를 이물이 나오거나 의식이 없어질 때까지'라고 적고, 심한 경우 복부 압박 등 구조자의 도움이 필요할 수 있다고만 합니다(297~298쪽) — 소아에게 복부 밀어내기를 단정해 가르치지 않았습니다.\n[그림] 왼쪽: 2025 가이드라인 [그림 6-6] 영아 가슴 밀어내기 — 아기를 위로 눕혀 구조자의 팔·허벅지에 얹고 머리를 몸보다 낮게, 한 손 손꿈치로 가슴을 밀어냄. 오른쪽: 가이드라인 등 두드리기 그림 — 앞으로 숙이게 받치고 어깨뼈 사이를 손꿈치로(1세 이상 · 성인 공통 동작). 강사 제공 원문 그림.\n[질문 대응] '아기 등은 어떻게 두드리나요?' → 원문 글과 받은 그림에는 영아 등 두드리기 자세 그림이 없습니다. 횟수(5회)와 순서만 원문대로 말하고, 자세는 대한심폐소생협회 표준 교육 영상으로 보여 주세요. / '거꾸로 들고 흔들면 되나요?' → 원문에 없는 방법입니다. 화면의 방법만 안내하세요. / '손가락으로 훑어 내면?' → 보이는 이물만, 안 보이면 넣지 않습니다(298쪽).\n[근거 · 「2025년 한국 심폐소생술 가이드라인」(질병관리청·대한심폐소생협회)] 282 · 298쪽 — 영아 기도이물: 등 두드리기 5회와 가슴 밀어내기 5회를 이물이 나오거나 의식이 없어질 때까지 교대로 반복, 가슴 밀어내기는 한 손 손꿈치(전문가합의), 영아 복부 밀어내기 시행하지 않음(장기 손상 위험). 297쪽 — 이물 흡인 사망의 90% 이상이 5세 미만, 그중 65%가 영아; 심한 폐쇄 의심 징후(말 못 함, 소리 없는 기침, 숨을 못 쉼, 청색증, 의식 감소). 298쪽 — 대부분 스스로 기침으로 해결, 1세 이상 소아는 심하면 등 두드리기를 이물이 나오거나 의식이 없어질 때까지; 반응이 없어지면 맥박과 상관없이 심폐소생술, 인공호흡 전 입안에 보이는 이물만 손가락으로 제거, 보이지 않으면 손가락을 넣지 않음.\n[배경 영상] assets/cpr-bgp-4min.mp4 — 이 교안의 장면 영상(cpr-bgv-4min)을 아주 옅게 깐 반복 배경. 영상이 안 되는 기기는 같은 옅은 그림이 보임\n[디자인 손질 2026.12.27] 머리말 아기 이모지를 뺌.\n[장 넘김 2026.12.27] 앞 장에서 모핑(morph)으로 넘어옴 — 기관 로고 · 바닥 줄이 제자리에 남고, 시간 표시가 미끄러지며, 맨 아래 빨간 진행 막대가 늘어난다.\n[디자인 손질 2027.01.01] 양쪽 카드 설명을 글머리 점 + 내어쓰기 목록(27 → 28)으로 바꿈 — 둘째 줄이 맨 앞으로 붙어 어느 항목인지 헷갈리던 것. 문구는 그대로(강조한 말은 줄 중간에서 끊기지 않게 묶음).",
    "els": [
     {
      "id": "pd3c",
@@ -16419,16 +16419,16 @@
     {
      "id": "pd3ab",
      "x": 156,
-     "y": 430,
+     "y": 425,
      "w": 470,
-     "h": 340,
+     "h": 330,
      "step": 1,
      "anim": "swing",
      "type": "dpv",
      "kind": "text",
      "bw": 470,
-     "bh": 340,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:470px;height:340px;color:rgb(51, 65, 85);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:27px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.6;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:27px;box-sizing:border-box\">· <b style=\"font-weight:800;box-sizing:border-box\">등 두드리기 5회</b><br style=\"box-sizing:border-box\">· <b style=\"font-weight:800;box-sizing:border-box\">가슴 밀어내기 5회</b> — 한 손 손꿈치<br style=\"box-sizing:border-box\">· 이물이 나오거나 의식을 잃을 때까지 <div style=\"box-sizing:border-box\"><b style=\"font-weight:800;box-sizing:border-box\">  번갈아 반복</b><br style=\"box-sizing:border-box\">· <b style=\"color:rgb(215, 38, 61);font-weight:800;box-sizing:border-box\">배(복부) 밀어내기는 하지 않음</b> </div><div style=\"box-sizing:border-box\">  간 등 장기 손상</div></div></div>",
+     "bh": 330,
+     "html": "<div style=\"position:absolute;left:0;top:0;width:470px;height:330px;font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;word-break:keep-all;overflow-wrap:anywhere;box-sizing:border-box\"><div style=\"display:flex;gap:14px;align-items:flex-start;padding:7px 0\"><div style=\"flex:0 0 10px;height:10px;margin-top:16px;border-radius:5px;background:#1F3864\"></div><div data-edit=\"1\" style=\"font-size:28px;line-height:1.42;color:#1E293B\"><b style=\"color:#0F172A;font-weight:800;white-space:nowrap\">등 두드리기 5회</b></div></div><div style=\"display:flex;gap:14px;align-items:flex-start;padding:7px 0\"><div style=\"flex:0 0 10px;height:10px;margin-top:16px;border-radius:5px;background:#1F3864\"></div><div data-edit=\"1\" style=\"font-size:28px;line-height:1.42;color:#1E293B\"><b style=\"color:#0F172A;font-weight:800;white-space:nowrap\">가슴 밀어내기 5회</b> — 한 손 손꿈치</div></div><div style=\"display:flex;gap:14px;align-items:flex-start;padding:7px 0\"><div style=\"flex:0 0 10px;height:10px;margin-top:16px;border-radius:5px;background:#1F3864\"></div><div data-edit=\"1\" style=\"font-size:28px;line-height:1.42;color:#1E293B\">이물이 나오거나 의식을 잃을 때까지 <b style=\"color:#0F172A;font-weight:800;white-space:nowrap\">번갈아 반복</b></div></div><div style=\"display:flex;gap:14px;align-items:flex-start;padding:7px 0\"><div style=\"flex:0 0 10px;height:10px;margin-top:16px;border-radius:5px;background:#1F3864\"></div><div data-edit=\"1\" style=\"font-size:28px;line-height:1.42;color:#1E293B\"><b style=\"color:rgb(215, 38, 61);font-weight:800;white-space:nowrap\">배(복부) 밀어내기는 하지 않음</b><br><span style=\"color:#475569\">간 등 장기 손상</span></div></div></div>",
      "ao": [
       120,
       510
@@ -16495,16 +16495,16 @@
     {
      "id": "pd3bb",
      "x": 1016,
-     "y": 430,
+     "y": 425,
      "w": 470,
-     "h": 340,
+     "h": 330,
      "step": 1,
      "anim": "swingr",
      "type": "dpv",
      "kind": "text",
      "bw": 470,
-     "bh": 340,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:470px;height:340px;color:rgb(51, 65, 85);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:27px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.6;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:27px;box-sizing:border-box\">· 기침·소리를 낼 수 있으면 <b style=\"font-weight:800;box-sizing:border-box\">스스로 기침하게</b><br style=\"box-sizing:border-box\">· 말을 못 함 · 소리 없는 기침 · 숨을 못 쉼 · 입술이 파래짐 → <b style=\"color:rgb(215, 38, 61);font-weight:800;box-sizing:border-box\">심한 기도폐쇄</b><br style=\"box-sizing:border-box\">· 이물이 나오거나 의식을 잃을 때까지 <div style=\"box-sizing:border-box\"><b style=\"font-weight:800;box-sizing:border-box\">  등 두드리기</b></div></div></div>",
+     "bh": 330,
+     "html": "<div style=\"position:absolute;left:0;top:0;width:470px;height:330px;font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;word-break:keep-all;overflow-wrap:anywhere;box-sizing:border-box\"><div style=\"display:flex;gap:14px;align-items:flex-start;padding:7px 0\"><div style=\"flex:0 0 10px;height:10px;margin-top:16px;border-radius:5px;background:#1F3864\"></div><div data-edit=\"1\" style=\"font-size:28px;line-height:1.42;color:#1E293B\">기침 · 소리를 낼 수 있으면 <b style=\"color:#0F172A;font-weight:800;white-space:nowrap\">스스로 기침하게</b></div></div><div style=\"display:flex;gap:14px;align-items:flex-start;padding:7px 0\"><div style=\"flex:0 0 10px;height:10px;margin-top:16px;border-radius:5px;background:#1F3864\"></div><div data-edit=\"1\" style=\"font-size:28px;line-height:1.42;color:#1E293B\">말을 못 함 · 소리 없는 기침 · 숨을 못 쉼 · 입술이 파래짐 → <b style=\"color:rgb(215, 38, 61);font-weight:800;white-space:nowrap\">심한 기도폐쇄</b></div></div><div style=\"display:flex;gap:14px;align-items:flex-start;padding:7px 0\"><div style=\"flex:0 0 10px;height:10px;margin-top:16px;border-radius:5px;background:#1F3864\"></div><div data-edit=\"1\" style=\"font-size:28px;line-height:1.42;color:#1E293B\">이물이 나오거나 의식을 잃을 때까지 <b style=\"color:#0F172A;font-weight:800;white-space:nowrap\">등 두드리기</b></div></div></div>",
      "ao": [
       1800,
       510
