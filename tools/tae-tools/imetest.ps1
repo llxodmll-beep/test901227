@@ -77,7 +77,9 @@ $cases = @(
 
 
 if ($Mode -ne 'memo') {
-  $title = if ($Mode -eq 'find') { 'TAE FIND · 빠른 파일 찾기' } elseif ($Mode -eq 'law' -or $Mode -eq 'lawfind') { 'TAE LAW · 법령 찾기' } else { 'TAE PLAN · 업무 달력' }
+  # 3.21~ 은 우리말 창 이름, 견주는 예전 판은 영어 이름
+  $title = if ($Mode -eq 'find') { '태데스크 · 파일 찾기' } elseif ($Mode -eq 'law' -or $Mode -eq 'lawfind') { '태데스크 · 법령 찾기' } else { '태데스크 · 업무 달력' }
+  $oldTitle = if ($Mode -eq 'find') { 'TAE FIND · 빠른 파일 찾기' } elseif ($Mode -eq 'law' -or $Mode -eq 'lawfind') { 'TAE LAW · 법령 찾기' } else { 'TAE PLAN · 업무 달력' }
   for ($round = 1; $round -le $Rounds; $round++) {
     Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2
     if ($Mode -eq 'find') { Start-Process $Exe -ArgumentList @('--demo'); Start-Sleep 8; [K]::Key(0x11,$false); [K]::Key(0x12,$false); Tap 0x46 50; [K]::Key(0x12,$true); [K]::Key(0x11,$true); Start-Sleep 3 }
@@ -85,6 +87,7 @@ if ($Mode -ne 'memo') {
     elseif ($Mode -eq 'lawfind') { Start-Process $Exe -ArgumentList @('--demo', '--law', '"청탁금지법 10조"'); Start-Sleep 8 }
     else { Start-Process $Exe -ArgumentList @('--demo', '--cal'); Start-Sleep 9 }
     $h = [K]::FindWindow([NullString]::Value, $title)
+    if ($h -eq [IntPtr]::Zero) { $h = [K]::FindWindow([NullString]::Value, $oldTitle) }
     if ($h -eq [IntPtr]::Zero) { Check $false "round $round window «$title»"; Shot "ime-$Mode-$Tag-nowin"; continue }
     [K]::SetForegroundWindow($h) | Out-Null; Start-Sleep -Milliseconds 600
     if ($Mode -eq 'lawfind') {
@@ -128,7 +131,8 @@ for ($round = 1; $round -le $Rounds; $round++) {
   Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2
   Remove-Item $memoFile -ErrorAction SilentlyContinue
   Start-Process $Exe -ArgumentList @('--demo', '--cal'); Start-Sleep 9
-  $h = [K]::FindWindow([NullString]::Value, 'TAE PLAN · 업무 달력')
+  $h = [K]::FindWindow([NullString]::Value, '태데스크 · 업무 달력')
+  if ($h -eq [IntPtr]::Zero) { $h = [K]::FindWindow([NullString]::Value, 'TAE PLAN · 업무 달력') }
   if ($h -eq [IntPtr]::Zero) { Check $false "round $round window"; continue }
   [K]::SetForegroundWindow($h) | Out-Null; Start-Sleep -Milliseconds 600
   $r = New-Object K+RECT; [K]::GetClientRect($h, [ref]$r) | Out-Null

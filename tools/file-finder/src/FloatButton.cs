@@ -170,7 +170,7 @@ namespace QuickFind
         void UpdateTip()
         {
             var x = app.Index;
-            string s = "TAE FIND · " + App.Title + "\n";
+            string s = "태데스크 · 파일 찾기\n";
             if (app.Scanning) s += "파일 목록을 만드는 중… (" + app.ScanCount.ToString("N0") + "개)\n";
             else s += "파일 " + x.FileCount.ToString("N0") + "개 · 폴더 " + x.DirCount.ToString("N0") + "개\n";
             s += "누르기: 검색창 · 끌기: 옮기기 · 오른쪽 단추: 메뉴";

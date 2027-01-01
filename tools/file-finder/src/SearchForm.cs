@@ -56,14 +56,14 @@ namespace QuickFind
         public SearchForm(App app)
         {
             this.app = app;
-            Text = "TAE FIND · " + App.Title;
+            Text = "태데스크 · 파일 찾기";   // 3.21: 영어 이름(TAE FIND) 대신
             Font = new Font("Malgun Gothic", 10f);
             fName = new Font("Malgun Gothic", 10.5f);
             fSmall = new Font("Malgun Gothic", 9f);
             fTag = new Font("Malgun Gothic", 7.5f, FontStyle.Bold);
             fStar = new Font("Segoe UI Symbol", 6.5f, FontStyle.Bold);
             fHead = new Font("Malgun Gothic", 9f, FontStyle.Bold);
-            fBrand = new Font("Segoe UI Semibold", 14f);
+            fBrand = new Font("Malgun Gothic", 13f, FontStyle.Bold);
             fBrandSub = new Font("Malgun Gothic", 9f);
             BackColor = Theme.Bg;
             ForeColor = Theme.Text;
@@ -241,14 +241,13 @@ namespace QuickFind
             var mr = new RectangleF(S(16), (header.Height - m) / 2f + S(2), m, m);
             Theme.DrawLogo(g, mr);
             int x = (int)mr.Right + S(10);
-            var bs = TextRenderer.MeasureText(g, "TAE FIND", fBrand, Size.Empty, TextFormatFlags.NoPadding);
+            // 3.21: 「TAE FIND」 영어 글씨 대신 우리말 이름 + 흐린 「태데스크」
+            var bs = TextRenderer.MeasureText(g, "파일 찾기", fBrand, Size.Empty, TextFormatFlags.NoPadding);
             int by = (header.Height - bs.Height) / 2 + S(2);
-            TextRenderer.DrawText(g, "TAE", fBrand, new Point(x, by), Theme.Text, TextFormatFlags.NoPadding);
-            int tw = TextRenderer.MeasureText(g, "TAE", fBrand, Size.Empty, TextFormatFlags.NoPadding).Width;
-            TextRenderer.DrawText(g, "FIND", fBrand, new Point(x + tw + S(4), by), Theme.Cyan, TextFormatFlags.NoPadding);
+            TextRenderer.DrawText(g, "파일 찾기", fBrand, new Point(x, by), Theme.Text, TextFormatFlags.NoPadding);
             int fx = x + bs.Width + S(14);
             using (var p = new Pen(Theme.Line)) g.DrawLine(p, fx - S(6), header.Height / 2 - S(7), fx - S(6), header.Height / 2 + S(9));
-            TextRenderer.DrawText(g, "빠른 파일 찾기", fBrandSub, new Point(fx + S(2), header.Height / 2 - fBrandSub.Height / 2 + S(2)), Theme.Muted, TextFormatFlags.NoPadding);
+            TextRenderer.DrawText(g, "태데스크", fBrandSub, new Point(fx + S(2), header.Height / 2 - fBrandSub.Height / 2 + S(2)), Theme.Muted, TextFormatFlags.NoPadding);
 
             // 오른쪽: 목록 상태
             var xi = app.Index;
@@ -787,11 +786,11 @@ namespace QuickFind
                 {
                     if (File.Exists(p) || Directory.Exists(p)) Usage.Hit(new[] { p });
                     if (folder) Process.Start("explorer.exe", "/select,\"" + p + "\"");
-                    else if (!File.Exists(p) && !Directory.Exists(p)) MessageBox.Show("파일이 없습니다. 옮겨졌거나 지워졌을 수 있습니다.\n\n" + p, App.Title);
+                    else if (!File.Exists(p) && !Directory.Exists(p)) Note("파일이 없습니다(옮겨졌거나 지워졌을 수 있음): " + Path.GetFileName(p));   // 3.21: [확인] 창 대신 아래 띠
                     else if (OpenHook != null) OpenHook(p);
                     else Process.Start(new ProcessStartInfo(p) { UseShellExecute = true });
                 }
-                catch (Exception ex) { MessageBox.Show("열지 못했습니다.\n" + p + "\n\n" + ex.Message, App.Title); }
+                catch (Exception ex) { Bg.Tell("파일 열기", ex); Note("열지 못했습니다: " + Path.GetFileName(p) + " (기록: error.log)"); }
             }
         }
 

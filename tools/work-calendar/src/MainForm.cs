@@ -45,7 +45,7 @@ namespace TaePlan
         {
             this.app = app;
             using (var g = Graphics.FromHwnd(IntPtr.Zero)) k = g.DpiX / 96f;
-            Text = "TAE PLAN · 업무 달력";
+            Text = "태데스크 · 업무 달력";   // 3.21: 영어 이름(TAE PLAN) 대신
             Font = new Font("Malgun Gothic", 10f);
             fYear = new Font("Segoe UI", 11f);
             fMonth = new Font("Malgun Gothic", 17f, FontStyle.Bold);

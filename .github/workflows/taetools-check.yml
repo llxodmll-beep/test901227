@@ -191,7 +191,7 @@ jobs:
           $exe = (Resolve-Path install\TaeTools.exe).Path
           Start-Process $exe -ArgumentList @('--demo', '--cal')
           Start-Sleep 10
-          $h = [W]::FindWindow([NullString]::Value, 'TAE PLAN · 업무 달력')
+          $h = [W]::FindWindow([NullString]::Value, '태데스크 · 업무 달력')
           Check ($h -ne [IntPtr]::Zero) 'calendar window found'
           [W]::SetForegroundWindow($h) | Out-Null; Start-Sleep 1
           Shot '3d-memo'
@@ -311,6 +311,69 @@ jobs:
           $total += $fails
           "LATESTTEST TOTAL fails=$total"
           if ($total -gt 0) { exit 1 }
+      - name: Big screen shots (1920x1080 · 1366x768)
+        # 3.21: 기본 시험 화면(1024x768) 말고 큰 모니터 · 노트북 크기에서도 글자 넘침 · 겹침을 눈으로 본다
+        if: ${{ !inputs.only_latest }}
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          Add-Type @"
+          using System; using System.Runtime.InteropServices;
+          public static class Res {
+            [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+            public struct DM {
+              [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string dmDeviceName;
+              public short dmSpecVersion, dmDriverVersion, dmSize, dmDriverExtra; public int dmFields;
+              public int dmPositionX, dmPositionY, dmDisplayOrientation, dmDisplayFixedOutput;
+              public short dmColor, dmDuplex, dmYResolution, dmTTOption, dmCollate;
+              [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string dmFormName;
+              public short dmLogPixels; public int dmBitsPerPel, dmPelsWidth, dmPelsHeight, dmDisplayFlags, dmDisplayFrequency;
+              public int dmICMMethod, dmICMIntent, dmMediaType, dmDitherType, dmReserved1, dmReserved2, dmPanningWidth, dmPanningHeight;
+            }
+            [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern bool EnumDisplaySettings(string d, int m, ref DM dm);
+            [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int ChangeDisplaySettings(ref DM dm, int f);
+            [DllImport("user32.dll")] public static extern int GetSystemMetrics(int i);
+            public static int Set(int w, int h) {
+              var dm = new DM(); dm.dmSize = (short)Marshal.SizeOf(typeof(DM));
+              if (!EnumDisplaySettings(null, -1, ref dm)) return -99;
+              dm.dmPelsWidth = w; dm.dmPelsHeight = h; dm.dmFields = 0x80000 | 0x100000;
+              return ChangeDisplaySettings(ref dm, 0);
+            }
+          }
+          "@
+          function Shot($name) {
+            $w = [Res]::GetSystemMetrics(0); $h = [Res]::GetSystemMetrics(1)
+            $bmp = New-Object System.Drawing.Bitmap $w, $h
+            $g = [System.Drawing.Graphics]::FromImage($bmp)
+            $g.CopyFromScreen(0, 0, 0, 0, (New-Object System.Drawing.Size $w, $h))
+            New-Item -ItemType Directory -Force shots | Out-Null
+            $bmp.Save("shots\$name.png"); $g.Dispose(); $bmp.Dispose()
+          }
+          $exe = (Resolve-Path install\TaeTools.exe).Path
+          foreach ($sz in @(@(1920, 1080), @(1366, 768))) {
+            $w = $sz[0]; $h = $sz[1]
+            $rc = [Res]::Set($w, $h); Start-Sleep 3
+            $gw = [Res]::GetSystemMetrics(0); $gh = [Res]::GetSystemMetrics(1)
+            if ($gw -eq $w -and $gh -eq $h) { "BIGRES ok ${w}x${h}" } else { "BIGRES FAIL want ${w}x${h} got ${gw}x${gh} rc=$rc"; continue }
+            $runs = @(
+              @("big-$w-search", @('--demo', '--search', '비행승인'), '0', 30),
+              @("big-$w-calendar", @('--demo', '--cal'), $null, 10),
+              @("big-$w-expanded", @('--demo', '--expand'), $null, 10),
+              @("big-$w-law", @('--demo', '--law', '"소방시설법 12조"'), $null, 12)
+            )
+            foreach ($r in $runs) {
+              $env:TAETOOLS_DEMO_PICK = $r[2]
+              Start-Process $exe -ArgumentList $r[1]
+              Start-Sleep $r[3]; Shot $r[0]
+              Get-Process TaeTools, msedge, chrome -ErrorAction SilentlyContinue | Stop-Process -Force
+              Start-Sleep 2
+            }
+            $env:TAETOOLS_DEMO_PICK = $null
+          }
+          [Res]::Set(1024, 768) | Out-Null
+          "--- error.log ---"
+          Get-Content "$env:LOCALAPPDATA\TaeTools\error.log" -ErrorAction SilentlyContinue
       - name: Print screenshots (base64 jpg)
         if: ${{ always() && !inputs.only_latest }}
         shell: pwsh
