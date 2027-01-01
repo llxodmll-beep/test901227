@@ -30659,10 +30659,10 @@
      "y": 242,
      "w": 533.3,
      "h": 232,
-     "src": "media/iso/t-opening-icc-action-j-p-u.jpg",
+     "src": "media/iso/t-opening-icc-action-k-p.jpg",
      "fit": "cover",
      "radius": 10,
-     "vsrc": "media/iso/t-opening-icc-action-j-u.mp4",
+     "vsrc": "media/iso/t-opening-icc-action-k.mp4",
      "anim": "fade",
      "py": 12
     },
