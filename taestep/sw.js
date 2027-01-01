@@ -1,5 +1,11 @@
 /* TAESTEP 서비스 워커 — 인터넷이 될 때는 늘 최신 화면, 끊겼을 때만 받아 둔 사본으로 연다 (교안·그림·GitHub 요청은 건드리지 않음) */
-const CACHE = 'taestep-v464';
+const CACHE = 'taestep-v465';
+/* 받아 둔 사본은 이 앱의 지금 저장함에서만 꺼낸다(2027-01-01). caches.match 는 같은 주소의 모든 저장함을 만든 차례로 뒤져서, 예전 앱(DPV)이 11월에 담아 둔 옛 TAESTEP 화면(흰 바탕)이 먼저 나왔다 */
+const mine = q => caches.open(CACHE).then(c => c.match(q, { ignoreSearch: true }));
+/* 지난 판의 저장함에서(가장 최근 것부터) — 새 판을 담다가 못 받은 파일을 채울 때만 */
+const past = q => caches.keys().then(ks => ks.filter(k => /^taestep-v\d+$/.test(k) && k !== CACHE).sort((a, b) => b.slice(9) - a.slice(9)).reduce((p, k) => p.then(m => m || caches.open(k).then(c => c.match(q, { ignoreSearch: true }))), Promise.resolve()));
+/* 예전 앱의 저장함에 남은 TAESTEP 화면 사본을 치운다(그 앱 자신의 파일은 건드리지 않는다) */
+const sweep = () => caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('ws-app-')).map(k => caches.open(k).then(c => c.keys().then(qs => Promise.all(qs.filter(q => q.url.startsWith(self.registration.scope)).map(q => c.delete(q)))))))).catch(() => null);
 const safe = p => { try { return decodeURIComponent(p); } catch (e) { return p; } };
 const DCACHE = 'tsdata-v1'; // 교안 · 그림 보관 (앱 판이 바뀌어도 지우지 않는다)
 const DATA = /\/taestep\/(decks\/[^/]+\.json|decks-thumb\/index\.json|media\/.+\.(json|png|jpe?g|webp|gif|svg))$|\/assets\/.+\.(png|jpe?g|webp|gif|svg)$/i;
@@ -22,8 +28,8 @@ const goneVid = {}; const spareVid = (u, req) => { const p = safe(u.pathname).re
 self.addEventListener('fetch', e => { const u = new URL(e.request.url), m = u.origin === location.origin && /\/taestep\/media\/(?:.*\/)?([^\/]+\.(?:mp4|webm))$/.exec(safe(u.pathname)); if (m && e.request.method === 'GET' && self.TS_GONE && self.TS_GONE.has(m[1])) e.respondWith(fetch(e.request).then(r => r.status === 404 ? spareVid(u, e.request) : r, () => spareVid(u, e.request))); });
 self.addEventListener('install', e => { self.skipWaiting(); /* 새 판을 담다가 한 파일이라도 못 받으면 한 번 더 받고, 그래도 안 되면 지난 판의 것을 옮겨 둔다(2027-01-01). 전에는 빠진 채 지난 판을 지워, 회선이 흔들리면 꾸밈 파일이 없어 화면이 하얗게 나왔다 */
   const put = (c, u) => fetch(u, { cache: 'reload' }).then(r => { if (!r.ok) throw new Error(r.status); return c.put(u, r); });
-  e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => put(c, u).catch(() => put(c, u)).catch(() => caches.match(u, { ignoreSearch: true }).then(m => m ? c.put(u, m) : null)).catch(() => null))))); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('taestep-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => put(c, u).catch(() => put(c, u)).catch(() => past(u).then(m => m ? c.put(u, m) : null)).catch(() => null))))); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('taestep-') && k !== CACHE).map(k => caches.delete(k)))).then(sweep).then(() => self.clients.claim())); });
 /* 휴대폰 [공유] → TAESTEP: 공유한 파일 · 글을 이 기기(IndexedDB 'taestep-share')에 잠깐 담고 전송함을 연다 — 전송함이 꺼내서 암호화해 보낸 뒤 지운다 */
 const shareDb = () => new Promise((res, rej) => { const r = indexedDB.open('taestep-share', 1); r.onupgradeneeded = () => r.result.createObjectStore('q', { keyPath: 'k', autoIncrement: true }); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
 async function shareIn(req) {
@@ -71,9 +77,9 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || u.origin !== location.origin || !/(\/|\.(html|js|css|svg|png|woff2|webmanifest))$/i.test(u.pathname)) return;
   /* 글꼴 · 메뉴 그림: 받아 둔 것을 바로 쓰고 새것은 뒤에서 받아 둔다(새로고침할 때마다 글자와 그림이 늦게 나오던 것) */
   if (/\/taestep\/ts\/(fonts|art)\/.+\.(woff2|png|webp|jpg|svg)$/i.test(u.pathname)) { const fresh = () => fetch(e.request, { cache: 'no-cache' }).then(r => { if (r.ok) { const c = r.clone(); return caches.open(CACHE).then(k => k.put(e.request, c)).then(() => r, () => r); } return r; });
-    const job = caches.match(e.request, { ignoreSearch: true }).then(m => { if (!m) return fresh(); e.waitUntil(new Promise(r => setTimeout(r, 3000)).then(fresh).catch(() => { })); return m; }); e.respondWith(job); return; }
+    const job = mine(e.request).then(m => { if (!m) return fresh(); e.waitUntil(new Promise(r => setTimeout(r, 3000)).then(fresh).catch(() => { })); return m; }); e.respondWith(job); return; }
   /* 화면 파일: 새것을 먼저 받되, 회선이 느려 정한 시간 안에 안 오면 이 기기에 받아 둔 것으로 바로 연다(메뉴를 눌러도 몇 초씩 안 넘어가던 것). 늦게 온 새것은 다음을 위해 받아 둔다 */
-  const kept = () => caches.match(e.request, { ignoreSearch: true });
+  const kept = () => mine(e.request);
   /* 앱 안에서 화면을 옮길 때(메뉴 · 발표에서 ESC)는 기다리지 않는다(2026-12-31): 받아 둔 화면을 바로 열고 새것은 잠시 뒤에 받아 둔다. 전에는 서버 답을 1.5초까지 기다려, 누른 뒤 옛 화면이 멈춰 있었다.
      주소를 직접 열거나 새로고침하면 전처럼 새것을 먼저 받는다. 바로 연 화면이 부르는 파일도 같은 판이 되도록 함께 받아 둔 것을 쓴다 */
   const nav = e.request.mode === 'navigate', scope = self.registration.scope, inApp = nav ? e.request.cache === 'default' && (e.request.referrer || '').startsWith(scope) : quick.has(e.clientId);
