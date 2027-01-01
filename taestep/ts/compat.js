@@ -28,6 +28,29 @@
     if (/\bstudio\b/.test(b.className) && c.indexOf('pg-studio') < 0) c += ' pg-studio';
     h.className = c;
   }
+  // ── 꾸밈 파일(css)을 못 받았을 때(2027-01-01): 하얀 맨 화면을 보이지 않고 어두운 바탕에서 다시 받는다. 세 번 안 되면 안내 + [다시 열기]
+  //    프로그램 파일(js)은 차례가 있어 따로 끼울 수 없다 → 여는 중에 빠지면 화면을 한 번만 새로 연다
+  var wait = 0, root = d.documentElement;
+  function hold(n) { wait += n; root.style.visibility = wait > 0 ? 'hidden' : ''; root.style.background = wait > 0 ? '#121314' : ''; }
+  function again(el, n) {
+    setTimeout(function () {
+      var l = d.createElement('link'); l.rel = 'stylesheet'; l.setAttribute('data-re', n);
+      l.href = el.getAttribute('data-src0') || el.href; l.setAttribute('data-src0', l.href); l.href += (l.href.indexOf('?') < 0 ? '?' : '&') + 're=' + n;
+      l.onload = function () { hold(-1); };
+      l.onerror = function () { if (n < 3) again(l, n + 1); else { hold(-1); lost(); } };
+      el.parentNode.replaceChild(l, el);   // 꾸밈은 순서가 뜻이 있으므로 같은 자리에 끼운다
+    }, n === 1 ? 150 : n * 700);
+  }
+  function lost() { bar('화면 꾸밈을 받지 못했습니다. 인터넷 연결을 확인해 주세요.', true); var x = d.getElementById('ts-compat'); if (!x || x.getAttribute('data-go')) return; x.setAttribute('data-go', '1');
+    var c = d.createElement('button'); c.type = 'button'; c.appendChild(d.createTextNode('다시 열기')); c.style.cssText = 'margin-left:12px;min-height:44px;padding:0 16px;border:1px solid #121314;border-radius:8px;background:#121314;color:#fff;font:inherit;cursor:pointer'; c.onclick = function () { location.reload(); }; x.appendChild(c); }
+  d.addEventListener('error', function (e) {
+    var t = e.target; if (!t || !t.tagName) return;
+    if (t.tagName === 'LINK' && /(^|\s)stylesheet(\s|$)/.test(t.rel) && !t.getAttribute('data-re') && t.href.indexOf(location.origin) === 0) { hold(1); again(t, 1); }
+    else if (t.tagName === 'SCRIPT' && t.src && t.src.indexOf(location.origin) === 0 && d.readyState !== 'complete' && navigator.onLine !== false) {
+      var k = 'ts-reopen', at = 0; try { at = +sessionStorage.getItem(k) || 0; if (Date.now() - at < 60000) return; sessionStorage.setItem(k, String(Date.now())); } catch (x) { return; }
+      hold(1); setTimeout(function () { location.reload(); }, 300);
+    }
+  }, true);
   // ── 안내 띠
   function bar(txt, hard) {
     if (d.getElementById('ts-compat')) return;
