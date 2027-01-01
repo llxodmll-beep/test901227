@@ -142,7 +142,7 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
 .thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
 .thumbs button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:4px;overflow:hidden;display:block}
 .thumbs button[aria-pressed=true]{border-color:var(--sky);outline:1px solid var(--sky)}
-.thumbs span{display:block;text-align:center;font-size:13px;color:var(--muted);padding:3px 0;background:var(--s1)}
+.thumbs span{display:block;text-align:center;font-size:14px;color:var(--muted);padding:3px 0;background:var(--s1)}
 .thumbs button[aria-pressed=true] span{color:var(--ink);font-weight:700}
 .simnote{font-size:14px;color:var(--muted);margin-top:8px;min-height:22px}
 h4.t{margin:22px 0 8px;font-size:15px;color:var(--muted);font-weight:700}
@@ -151,14 +151,14 @@ h4.t:first-child{margin-top:0}
 .tok{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--s1);cursor:pointer;text-align:left;min-height:48px}
 .tok:hover{border-color:var(--sky)}
 .tok i{width:28px;height:28px;border-radius:6px;border:1px solid rgba(255,255,255,.28);flex:none}
-.tok b{font-size:14.5px;display:block;line-height:1.2}.tok code{font:13px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--muted)}
+.tok b{font-size:14.5px;display:block;line-height:1.2}.tok code{font:14px/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--muted)}
 .ratio{display:flex;height:26px;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
 .ratio i{display:block}
 .cap{font-size:14px;color:var(--muted);margin-top:6px}
 table.ck{width:100%;border-collapse:collapse;font-size:14.5px}
 table.ck td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
 table.ck td:nth-child(2){width:74px}
-table.ck .sw{display:inline-block;padding:2px 9px;border-radius:4px;font-weight:700;font-size:13.5px;border:1px solid rgba(255,255,255,.2)}
+table.ck .sw{display:inline-block;padding:2px 9px;border-radius:4px;font-weight:700;font-size:14px;border:1px solid rgba(255,255,255,.2)}
 table.ck .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .g-ok{color:var(--ok);font-weight:700}.g-warn{color:var(--or);font-weight:700}.g-bad{color:var(--bad);font-weight:700}
 dl.rx{margin:0;display:grid;grid-template-columns:76px 1fr;gap:8px 12px;font-size:15px}
@@ -184,7 +184,7 @@ input.t{min-height:42px;padding:0 12px;border-radius:8px;border:1px solid var(--
 .fd svg{width:16px;height:16px;flex:none;fill:none;stroke:#A9A9A5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .16s}.fd[aria-expanded=true] svg{rotate:90deg}
 .gh{grid-column:1/-1;margin:0;border-top:1px solid var(--line);padding-top:8px;scroll-margin-top:84px}.gh:first-child{border-top:0;padding-top:0}.gh+.card{margin-top:0}
 .gh .fd{width:calc(100% + 16px);margin:0 -8px;padding:0 8px;min-height:48px;gap:10px;font-size:19px;color:var(--ink);text-align:left}
-.gh .n{display:grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:999px;border:1px solid rgba(221,221,219,.34);font-size:12.5px;font-variant-numeric:tabular-nums;color:#C2C2C2}
+.gh .n{display:grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:999px;border:1px solid rgba(221,221,219,.34);font-size:14px;font-variant-numeric:tabular-nums;color:#C2C2C2}
 .gh .sw{margin-left:auto;display:flex;gap:4px}.gh .sw i{width:20px;height:20px;border-radius:4px;border:1px solid rgba(248,248,246,.28)}
 .cbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;margin:8px 0}.cbar .count{margin:0}
 .lnk{min-height:40px;padding:0 10px;margin-right:-10px;border:0;border-radius:8px;background:none;color:#C9C9C6;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;flex:none}.lnk:hover{background:rgba(221,221,219,.09);color:#fff}
@@ -195,7 +195,7 @@ input.t{min-height:42px;padding:0 12px;border-radius:8px;border:1px solid var(--
 .chip[aria-pressed=true],.chip[aria-pressed=true]:hover,.seg button[aria-pressed=true]{background:#F8F8F6;border-color:#F8F8F6;color:#121314;font-weight:700}
 .chip .n{font-variant-numeric:tabular-nums}
 .facts{counter-reset:fact}.facts div{counter-increment:fact;position:relative;padding-left:54px}
-.facts div::before{content:counter(fact);position:absolute;left:16px;top:14px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid rgba(221,221,219,.34);font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;color:#C2C2C2}
+.facts div::before{content:counter(fact);position:absolute;left:16px;top:14px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid rgba(221,221,219,.34);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;color:#C2C2C2}
 @media (max-width:560px){.chips::before{flex:none!important;width:auto!important;white-space:nowrap!important}}
 /* 묶음 줄 위계 · 글자 크기(2026-12-28 사용자 요청, 교안 목록 · 드론 · 문서 · 센터 · 지도 · 전송 · 자료실과 같은 기준) — 묶음 제목 16 굵게 밝게 > 칸 16 옅게, 고른 칸 = 흰 바탕 + 주황 막대. 누르는 높이는 마우스 40 · 손가락 44 */
 .fd,.chip,.btn,.lnk,.seg button,.card .open,.card .acts button{-webkit-tap-highlight-color:transparent}
