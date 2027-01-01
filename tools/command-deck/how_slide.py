@@ -25,7 +25,7 @@ def build(T, S, I):
     # 2 관찰: 두 방, 화면 + 무전
     card(450, 246, '2', '관찰 방식', '화면 + 무전', 118, 218, 2); o[-1]['y'] = 520
     t(118, 576, 240, 100, '서로 얼굴은<br>안 보인다', 34, INK, 800, step=2, delay=.45, lh=1.3, anim='fade')
-    i(436, 454, 490, 239, 'command-s-how-room-a.webp', step=2, delay=.4, anim='zoom', alt='왼쪽 방에서 응시자가 공장 화재 화면을 보며 무전하고, 오른쪽 방에서 평가관 3명이 같은 화면을 보며 적는다.', rd=0)
+    i(436, 454, 490, 239, 'command-s-how-room-b.webp', step=2, delay=.4, anim='zoom', alt='왼쪽 방에서 응시자가 공장 화재 화면을 보며 무전하고, 오른쪽 방에서 평가관 3명이 같은 화면을 보며 적는다.', rd=0)
     s(500, 654, 124, 36, 'rgba(10,17,38,.94)', '응시자', 25, INK, radius=18, step=2, delay=.9, anim='rise', weight=700)
     s(690, 654, 214, 36, 'rgba(10,17,38,.94)', '평가관 3명 이상', 25, INK, radius=18, step=2, delay=1.1, anim='rise', weight=700, ls=-.04)
     # 3 돌발: 절차대로 지휘하는 중에
