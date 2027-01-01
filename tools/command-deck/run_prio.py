@@ -34,7 +34,7 @@ def cut(n):
         x, y, w, h = st[i][:4]; q = cv2.dilate(np.uint8(L == i), np.ones((7, 7))); col = L[y + int(h * .08):y + int(h * .42), x:x + w] == i; x0 = x + int(np.average(np.arange(w), weights=col.sum(0))) - 240; c = np.zeros((Bt - T + 12, 480, 4), F); s0, s1 = max(0, x0), min(a.shape[1], x0 + 480); m = (al * q)[..., None]; z = np.dstack([np.clip(a, 0, 255) * m, 255 * m])[T - 4:Bt + 8, s0:s1]; c[:z.shape[0], s0 - x0:s0 - x0 + z.shape[1]] = z; out.append(c)
     return out
 def cycle(n, w=.50):
-    P = cut(n); h = P[0].shape[0]; Y, X = np.mgrid[0:h, 0:480].astype(F); o = []; rope = n in ('res1', 'rback')
+    P = cut(n); h = P[0].shape[0]; Y, X = np.mgrid[0:h, 0:480].astype(F); o = []; rope = n in ('res1', 'rback', 'tra')
     for A in P:
         row = A[int(h * (w - .02)):int(h * (w + .02)), 90:390, 3].sum(0); c = 90 + (np.arange(300) * row).sum() / row.sum(); R = np.zeros((h, 480), F)
         if rope: al = np.maximum(A[..., 3], 1) / 255; r, g, b = A[..., 2] / al, A[..., 1] / al, A[..., 0] / al; q = np.uint8((r > 150) & (r - g > 85) & (r - b > 110) & (Y > .42 * h) & (np.abs(X - 240) > 45) & (Y < .80 * h)); q = cv2.morphologyEx(q, cv2.MORPH_OPEN, np.ones((3, 3))); R = np.clip(bl(cv2.dilate(q, np.ones((9, 9))), 1), 0, 1)
