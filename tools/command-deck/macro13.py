@@ -15,7 +15,9 @@ def plate():      # 크게 다시 그린 조각을 제자리에 넣은 2.5배 �
         if b_[2] == 1920: m[:, -34:] = m[:, -35:-34]
         if k == 'c1': m[q(497 - 320):, q(1425 - 1020):] = 0      # 물탱크차는 이 조각에서 뺀다(문의 119 첫 글자가 지워졌다)
         if k == 't': m[34:-34, 11:] = 1      # 예전 거울이 비치지 않게 왼쪽 끝까지
-        m = cv2.GaussianBlur(m, (0, 0), 5 if k == 't' else 14)[..., None]; a[y0:y1, x0:x1] = b * (1 - m) + np.clip(c, 0, 255) * m
+        m = cv2.GaussianBlur(m, (0, 0), 5 if k == 't' else 14)
+        if k == 'c3': z = np.ones((h, w), F); cv2.fillPoly(z, [np.int32([(q(u - 1140), q(v - 680)) for u, v in ((1430, 600), (1630, 600), (1630, 768), (1601, 768), (1596, 752), (1564, 705), (1438, 680))])], 0.); m *= cv2.GaussianBlur(z, (0, 0), 1.5)      # 천막 지붕 위쪽(물탱크차 앞바퀴 · 범퍼)은 덮지 않는다
+        m = m[..., None]; a[y0:y1, x0:x1] = b * (1 - m) + np.clip(c, 0, 255) * m
     cv2.imwrite(S + 'plate4.png', a, [16, 1]); cv2.imwrite(S + 'plate.png', cv2.resize(a, (W, H), interpolation=cv2.INTER_AREA))
 def reg(Ps, b): m = np.zeros((H, W), F); [cv2.fillPoly(m, [np.int32(P)], 1.) for P in Ps]; return bl(m, b) if b else m
 box = lambda a, b, c, d: [(a, b), (c, b), (c, d), (a, d)]; rs = np.random.RandomState(5)
@@ -33,7 +35,7 @@ class Live:
         body = reg([box(745, 480, 1030, 685), box(725, 655, 1060, 770), box(1150, 470, 1290, 705), box(1140, 650, 1610, 1060), box(1440, 480, 1900, 725), box(1400, 342, 1815, 505), box(1640, 715, 1870, 940), box(1060, 330, 1275, 495), box(1330, 360, 1470, 490)], 8); s.MR = np.clip(warm, 0, 1) * gr * (1 - body)
         f2 = bl(np.clip((G - 80) / 60, 0, 1) * np.clip((R - 190) / 40, 0, 1), .8)[..., None]; s.IF = I * f2 + F([12, 40, 130]) * (1 - f2)
         (x0, y0), (x1, y1) = (1349, 383), (1262, 327); d = np.hypot(x1 - x0, y1 - y0); s.d = ((x1 - x0) / d, (y1 - y0) / d); U = (X - x0) * s.d[0] + (Y - y0) * s.d[1]; V = -(X - x0) * s.d[1] + (Y - y0) * s.d[0]; s.MJ = np.clip(U / 6, 0, 1) * np.clip((d + 12 - U) / 24, 0, 1) * np.clip(1.2 - np.abs(V) / (3 + .25 * np.maximum(U, 0)), 0, 1)
-        s.L = [(1572, 374, 27, 9, 0, 12), (1532, 531, 31, 10, 2.2, 12)]
+        s.L = [(1572, 374, 27, 9, 0, 12), (1530, 518, 28, 7, 2.2, -9)]
     def flow(s, src, m, vx, vy, n, t, jt=0, a=0, b=0):
         o = 0
         for q in (0, .5): p = (t * n / 8 + q) % 1; d = p - .5; o = o + (1 - abs(2 * p - 1)) * cv2.remap(src, F(X - m * (vx * d + jt * a)), F(Y - m * (vy * d + jt * b)), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
@@ -63,7 +65,7 @@ def cam(k, t):      # k 번째 지표로 가는 길: 앞 자리에서 물러났�
 LEAD = {0: 2.3, 1: 1.6, 6: 1.6}; lead = lambda k: LEAD.get(k, 2.4)
 def dim(k):      # 그 자리만 남기고 어둡게 · 둘레에 얇은 빛
     x, y, a, b = SP[k]; d = (np.abs((X - x) / a) ** 2.6 + np.abs((Y - y) / b) ** 2.6) ** (1 / 2.6); al = np.clip((d - .98) / .42, 0, 1); al = al * al * (3 - 2 * al)
-    if k == 3: al = 1 - reg([[(1330, 345), (1930, 330), (1930, 960), (1650, 965), (1622, 742), (1560, 715), (1425, 655), (1430, 505), (1330, 490)]], 16)      # 천막은 어둡게 두고 차 · 수관 · 소화전만
+    if k == 3: al = 1 - reg([[(1330, 345), (1930, 330), (1930, 960), (1650, 965), (1622, 765), (1598, 752), (1564, 704), (1425, 676), (1430, 505), (1330, 490)]], 16)      # 천막은 어둡게 두고 차 · 수관 · 소화전만
     if k == 1: al = np.maximum(al, reg([[(1135, 722), (1381, 664), (1625, 722), (1625, 1090), (1135, 1090)]], 7))      # 아래 천막은 어둡게
     return al * .66
 def drone(k, t):      # 드론답게: 날아가는 동안 진행 쪽으로 기울고(요 · 피치), 도착하면 아주 작게 떠서 흔들린다(8초 주기라 되풀이 이음이 없다). 그림 좌표 → 화면 좌표 3×3
@@ -100,7 +102,7 @@ if __name__ == '__main__':
     elif A[1] == 'clip':      # clip <번호> … : 영상까지 바로 묶는다
         import subprocess
         for k in map(int, A[2:]):
-            N = int(round((lead(k) + 8) * FPS)); f = S + f'../med/command-v-macro{k}-b'; p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-threads', '1', '-preset', 'medium', '-crf', '22', '-maxrate', '2800k', '-bufsize', '5600k', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', f + '.mp4'], stdin=subprocess.PIPE)
+            N = int(round((lead(k) + 8) * FPS)); f = S + f'../med/command-v-macro{k}-c'; p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-threads', '1', '-preset', 'medium', '-crf', '22', '-maxrate', '2800k', '-bufsize', '5600k', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', f + '.mp4'], stdin=subprocess.PIPE)
             for n in range(N):
                 o = clip(k, n); p.stdin.write(o.tobytes())
                 if n == 0: cv2.imwrite(f + '.webp', o, [cv2.IMWRITE_WEBP_QUALITY, 86])
