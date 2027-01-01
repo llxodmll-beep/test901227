@@ -2,7 +2,7 @@
   python macro13.py plate | still | <몇째> <갈래 수>   → z13/o/, 자리만 밝히는 덮개 = spot()"""
 import sys, os, cv2, math, numpy as np
 cv2.setNumThreads(1); S = '/tmp/claude-0/s/181949613437/scratchpad/z13/'; F = np.float32; W, H, FPS = 1920, 1080, 30; NF = 240; TP = 6.2832; w8 = TP / 8; Y, X = np.mgrid[0:H, 0:W].astype(F); bl = lambda m, s: cv2.GaussianBlur(F(m), (0, 0), s)
-BX = {'c6': (1340, 0, 1900, 420), 'c4': (1420, 330, 1900, 690), 'c5': (1420, 650, 1900, 1010), 'c1': (1020, 320, 1500, 680), 'c2': (700, 470, 1084, 758), 'c3': (1140, 680, 1620, 1040)}; UP = 2.5      # 확대해도 선명하게 2.5배 바탕
+BX = {'c6': (1340, 0, 1900, 420), 't': (1440, 320, 1920, 960), 'c1': (1020, 320, 1500, 680), 'c2': (700, 470, 1084, 758), 'c3': (1140, 680, 1620, 1040)}; UP = 2.5      # 확대해도 선명하게 2.5배 바탕
 def plate():      # 크게 다시 그린 조각을 제자리에 넣은 2.5배 바탕(plate4.png)과 그 축소판(plate.png)
     a = cv2.resize(F(cv2.imread(S + 'scene1.png')), None, fx=UP, fy=UP, interpolation=cv2.INTER_LANCZOS4); a = np.clip(a + (a - cv2.GaussianBlur(a, (0, 0), 1.6)) * .5, 0, 255); q = lambda v: int(round(v * UP))
     for k, b_ in BX.items():
@@ -12,8 +12,10 @@ def plate():      # 크게 다시 그린 조각을 제자리에 넣은 2.5배 �
         except cv2.error: print(k, '맞춤 실패')
         print(k, np.round(M[:, 2], 2).tolist()); lo = lambda z: cv2.GaussianBlur(z, (0, 0), 70); c = c + (lo(b) - lo(c)) * .8; m = np.zeros((h, w), F); m[34:-34, 34:-34] = 1
         if b_[1] == 0: m[:34] = m[34]
+        if b_[2] == 1920: m[:, -34:] = m[:, -35:-34]
         if k == 'c1': m[q(497 - 320):, q(1425 - 1020):] = 0      # 물탱크차는 이 조각에서 뺀다(문의 119 첫 글자가 지워졌다)
-        m = cv2.GaussianBlur(m, (0, 0), 14)[..., None]; a[y0:y1, x0:x1] = b * (1 - m) + np.clip(c, 0, 255) * m
+        if k == 't': m[34:-34, 11:] = 1      # 예전 거울이 비치지 않게 왼쪽 끝까지
+        m = cv2.GaussianBlur(m, (0, 0), 5 if k == 't' else 14)[..., None]; a[y0:y1, x0:x1] = b * (1 - m) + np.clip(c, 0, 255) * m
     cv2.imwrite(S + 'plate4.png', a, [16, 1]); cv2.imwrite(S + 'plate.png', cv2.resize(a, (W, H), interpolation=cv2.INTER_AREA))
 def reg(Ps, b): m = np.zeros((H, W), F); [cv2.fillPoly(m, [np.int32(P)], 1.) for P in Ps]; return bl(m, b) if b else m
 box = lambda a, b, c, d: [(a, b), (c, b), (c, d), (a, d)]; rs = np.random.RandomState(5)
@@ -28,10 +30,10 @@ class Live:
         fr = reg([[(1345, 190), (1400, 110), (1580, 60), (1730, 15), (1800, 20), (1760, 110), (1690, 195), (1560, 196), (1480, 186)], box(1112, 194, 1202, 228), box(1250, 192, 1370, 228), box(1424, 194, 1512, 228), box(1548, 194, 1672, 228), box(1738, 190, 1876, 228)], 4); s.MF = np.clip(fr * np.clip(bl(hot, 4) * 2, 0, 1), 0, 1); s.top = np.clip((196 - Y) / 30, 0, 1)
         dk = np.clip((105 - (R + G + B) / 3) / 40, 0, 1); s.MS = np.clip(bl(dk, 8) * 1.6, 0, 1) * reg([[(1450, 90), (1500, -20), (1930, -20), (1930, 130), (1800, 150), (1740, 120), (1640, 60), (1520, 110)]], 10) * (1 - s.MF)
         warm = bl(np.clip((R - B - 12) / 60, 0, 1), 3) + bl(np.clip((R - G - 40) / 60, 0, 1), 3) * .5; gr = reg([[(600, 440), (1060, 462), (1360, 470), (1520, 505), (1930, 470), (1930, 850), (1700, 850), (1560, 1090), (600, 1090)]], 6)
-        body = reg([box(745, 480, 1030, 685), box(725, 655, 1060, 770), box(1150, 470, 1290, 705), box(1140, 650, 1610, 1060), box(1440, 480, 1900, 725), box(1400, 360, 1810, 500), box(1640, 715, 1870, 940), box(1060, 330, 1275, 495), box(1330, 360, 1470, 490)], 8); s.MR = np.clip(warm, 0, 1) * gr * (1 - body)
+        body = reg([box(745, 480, 1030, 685), box(725, 655, 1060, 770), box(1150, 470, 1290, 705), box(1140, 650, 1610, 1060), box(1440, 480, 1900, 725), box(1400, 342, 1815, 505), box(1640, 715, 1870, 940), box(1060, 330, 1275, 495), box(1330, 360, 1470, 490)], 8); s.MR = np.clip(warm, 0, 1) * gr * (1 - body)
         f2 = bl(np.clip((G - 80) / 60, 0, 1) * np.clip((R - 190) / 40, 0, 1), .8)[..., None]; s.IF = I * f2 + F([12, 40, 130]) * (1 - f2)
         (x0, y0), (x1, y1) = (1349, 383), (1262, 327); d = np.hypot(x1 - x0, y1 - y0); s.d = ((x1 - x0) / d, (y1 - y0) / d); U = (X - x0) * s.d[0] + (Y - y0) * s.d[1]; V = -(X - x0) * s.d[1] + (Y - y0) * s.d[0]; s.MJ = np.clip(U / 6, 0, 1) * np.clip((d + 12 - U) / 24, 0, 1) * np.clip(1.2 - np.abs(V) / (3 + .25 * np.maximum(U, 0)), 0, 1)
-        s.L = [(1570, 360, 22, 7, 0, 12), (1525, 513, 26, 7, 2.2, 12)]
+        s.L = [(1572, 374, 27, 9, 0, 12), (1532, 531, 31, 10, 2.2, 12)]
     def flow(s, src, m, vx, vy, n, t, jt=0, a=0, b=0):
         o = 0
         for q in (0, .5): p = (t * n / 8 + q) % 1; d = p - .5; o = o + (1 - abs(2 * p - 1)) * cv2.remap(src, F(X - m * (vx * d + jt * a)), F(Y - m * (vy * d + jt * b)), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
@@ -98,7 +100,7 @@ if __name__ == '__main__':
     elif A[1] == 'clip':      # clip <번호> … : 영상까지 바로 묶는다
         import subprocess
         for k in map(int, A[2:]):
-            N = int(round((lead(k) + 8) * FPS)); f = S + f'../med/command-v-macro{k}-a'; p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-threads', '1', '-preset', 'medium', '-crf', '22', '-maxrate', '2800k', '-bufsize', '5600k', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', f + '.mp4'], stdin=subprocess.PIPE)
+            N = int(round((lead(k) + 8) * FPS)); f = S + f'../med/command-v-macro{k}-b'; p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-threads', '1', '-preset', 'medium', '-crf', '22', '-maxrate', '2800k', '-bufsize', '5600k', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', f + '.mp4'], stdin=subprocess.PIPE)
             for n in range(N):
                 o = clip(k, n); p.stdin.write(o.tobytes())
                 if n == 0: cv2.imwrite(f + '.webp', o, [cv2.IMWRITE_WEBP_QUALITY, 86])

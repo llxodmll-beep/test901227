@@ -210,7 +210,7 @@ MQ = [('①-3', '최초 상황평가 및 보고', '본 것을 틀에 맞춰 보�
 LD = [2.3, 1.6, 2.4, 2.4, 2.4, 2.4, 1.6]; ALTM = ['위에서 내려다본 불난 공장. 지휘대장, 구조 중인 대원, 소방차와 소화전, 지휘소 천막, 대기 중인 신속동료구조팀이 한눈에 보인다', '지휘대장이 불난 공장을 가리키며 무전으로 보고한다', '구조대가 작업자 두 명을 부축해 나오고 진압대가 물을 쏜다', '소화전에서 물탱크차, 펌프차, 진압대로 수관이 이어진다', '천막 아래 상황판 앞에 단위지휘관 세 명이 모여 있다', '신속동료구조팀 네 명이 장비를 펼쳐 놓고 대기한다', '다섯 장면이 모두 보이는 현장 전체']
 def macro():
     nm_ = lambda x, y, d, k, fs, c, **q: [S(x, y, d, d, c, shape='ellipse', radius=d // 2, anim='pop', rd=0, **q), T(x - 10, y, d + 20, d, str(k), fs, '#0B1121', 900, 'center', lh=d / fs, rd=0, **q)]
-    o = [I(0, 0, 1920, 1080, 'command-v-macro6-e-a.webp', anim='none', alt=ALTM[0], rd=0)] + [I(0, 0, 1920, 1080, 'command-v-macro%d-a.webp' % k, vsrc='media/command-v-macro%d-a.mp4' % k, loop=False, loopAt=LD[k], anim='fade' if k else 'none', dur=.3, alt=ALTM[k], **(dict(step=k) if k else {}), **(dict(exit=k + 1, exitAnim='under', exitHold=.6) if k < 6 else {})) for k in range(7)]
+    o = [I(0, 0, 1920, 1080, 'command-v-macro6-e-b.webp', anim='none', alt=ALTM[0], rd=0)] + [I(0, 0, 1920, 1080, 'command-v-macro%d-b.webp' % k, vsrc='media/command-v-macro%d-b.mp4' % k, loop=False, loopAt=LD[k], anim='fade' if k else 'none', dur=.3, alt=ALTM[k], **(dict(step=k) if k else {}), **(dict(exit=k + 1, exitAnim='under', exitHold=.6) if k < 6 else {})) for k in range(7)]
     o += [I(0, 0, 900, 1080, 'firstin-shade-left.png', fit='fill'), I(0, 0, 760, 1080, 'firstin-shade-left.png', fit='fill')]
     for i, (no, nm, q, tg, c, (bx, by), (ox, oy)) in enumerate(MQ):
         k = i + 1; y = 212 + i * 136; on = dict(step=k, rk=100 + i * 10)
