@@ -42,7 +42,7 @@ page = f'''<!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
-<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../icon-gate.svg" type="image/svg+xml">
 <title>{html.escape(title)}</title>
 <link rel="stylesheet" href="../ts/fonts.css">
 <style>
