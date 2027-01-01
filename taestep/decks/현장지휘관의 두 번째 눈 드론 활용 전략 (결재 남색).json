@@ -7,7 +7,7 @@
  "transition": "fade",
  "from": "dpv",
  "created": "2026-12-24T23:50:09.000Z",
- "modified": "2027-01-01T08:05:39.000Z",
+ "modified": "2027-01-01T13:25:09.000Z",
  "slides": [
   {
    "id": "zib2omm0k",
@@ -43459,7 +43459,7 @@
    "id": "pd8xc76vd",
    "layout": "free",
    "bare": true,
-   "notes": "[왜 위험한가 · 1분] 산림청 공문: 최근 5년간 산불 진화의 80%가 헬기, 드론 출몰도 늘어 산불현장 공역 내 공중충돌 등 안전사고 위험 증가.\n클릭① 80% → 클릭②~⑤ 충돌하면 멈추는 것 4가지: 헬기 운항 불가·진화 활동 중단 / 조종사·인명 사상 위험 / 산불 확산·대응 지연 / 장비 손상·재산 피해.\n[디자인] 56~60 겹침 정리 — 58 '왜 위험한가'(원래 59의 위험 4가지를 옮김), 59 '산림청 기준', 60 '현장지휘관이 할 일'.\n[2026. 12. 29. 수정] 어두운 배경에 묻히던 오른쪽 위 센터 이름을 흰색으로.\n[2027. 1. 1. 수정] 기본 · 화이트 · 결재 남색을 V2 와 같게(머리 · 제목 · 숫자 아래 문장 · 01~04 두 개씩 클릭 · 결론 띠 · 충돌 그림 표시 '예시 그림 (생성 이미지)'). 화이트 · 결재 남색 작은 글씨(14 ~ 22) → 24. 네 판 오른쪽 위에 배경 그림 표시 '배경 · 예시 그림 (생성 이미지)'.\n[숫자 구분] 80% = 산림청 공문 「산불현장 공역 내 무인비행장치(드론) 운용 통제 알림」의 '최근 5년간 산불 진화의 80%가 헬기'. 산림청 보도자료에는 '지난해 산불의 75%를 헬기로 초기 진화'라는 다른 숫자가 있음(기간 · 기준이 다름 — 정책브리핑 korea.kr newsId=156769706, 검색 요약). 질문이 나오면 '공문 기준 5년 80%, 보도 기준 지난해 초기 진화 75%'로 답한다.\n[그림 주의] 배경 그림은 생성 이미지 — 대원 헬멧이 빨강(우리 레퍼런스에서 빨강 = 구조대원, 진압대원 = 검정). 실제 현장 사진처럼 말하지 않는다. 그림을 바꾸려면 헬멧 색을 정한 뒤 새 이름으로.\n[말할 내용] \"산불 진화의 80%를 헬기가 합니다. 그 하늘에 드론이 하나 끼어들면 헬기는 멈춥니다. 헬기가 멈추면 진화가 멈추고, 그 사이 불은 번집니다. 그래서 산불현장에서 드론은 띄우기 전에 승인부터 받습니다.\"",
+   "notes": "[왜 위험한가 · 1분] 산림청 공문: 최근 5년간 산불 진화의 80%가 헬기, 드론 출몰도 늘어 산불현장 공역 내 공중충돌 등 안전사고 위험 증가.\n클릭① 80% → 클릭②~⑤ 충돌하면 멈추는 것 4가지: 헬기 운항 불가·진화 활동 중단 / 조종사·인명 사상 위험 / 산불 확산·대응 지연 / 장비 손상·재산 피해.\n[디자인] 56~60 겹침 정리 — 58 '왜 위험한가'(원래 59의 위험 4가지를 옮김), 59 '산림청 기준', 60 '현장지휘관이 할 일'.\n[2026. 12. 29. 수정] 어두운 배경에 묻히던 오른쪽 위 센터 이름을 흰색으로.\n[2027. 1. 1. 수정] 기본 · 화이트 · 결재 남색을 V2 와 같게(머리 · 제목 · 숫자 아래 문장 · 01~04 두 개씩 클릭 · 결론 띠 · 충돌 그림 표시 '예시 그림 (생성 이미지)'). 화이트 · 결재 남색 작은 글씨(14 ~ 22) → 24. 네 판 오른쪽 위에 배경 그림 표시 '배경 · 예시 그림 (생성 이미지)'.\n[숫자 구분] 80% = 산림청 공문 「산불현장 공역 내 무인비행장치(드론) 운용 통제 알림」의 '최근 5년간 산불 진화의 80%가 헬기'. 산림청 보도자료에는 '지난해 산불의 75%를 헬기로 초기 진화'라는 다른 숫자가 있음(기간 · 기준이 다름 — 정책브리핑 korea.kr newsId=156769706, 검색 요약). 질문이 나오면 '공문 기준 5년 80%, 보도 기준 지난해 초기 진화 75%'로 답한다.\n[그림 주의] 배경 그림은 생성 이미지 — 대원 헬멧이 빨강(우리 레퍼런스에서 빨강 = 구조대원, 진압대원 = 검정). 실제 현장 사진처럼 말하지 않는다. 그림을 바꾸려면 헬멧 색을 정한 뒤 새 이름으로.\n[말할 내용] \"산불 진화의 80%를 헬기가 합니다. 그 하늘에 드론이 하나 끼어들면 헬기는 멈춥니다. 헬기가 멈추면 진화가 멈추고, 그 사이 불은 번집니다. 그래서 산불현장에서 드론은 띄우기 전에 승인부터 받습니다.\"\n[2027. 1. 1. 공문 대조] 80% = 산림청 공문 2항 '최근 5년간 산불 발생 시 헬기에 의한 산불진화가 80%' — 확인(63장 그림 drone2nd-doc1.jpg 판독). 01~04(헬기 운항 불가 · 조종사 인명 · 산불 확산 · 장비 손상)는 공문에 없음 → 강사 정리로 말한다(공문은 '공중충돌 등 안전사고의 위험성이 증가'까지).",
    "els": [
     {
      "id": "w8img",
@@ -44121,7 +44121,7 @@
    "id": "eh4f1w1do",
    "layout": "free",
    "bare": true,
-   "notes": "[산림청 기준 · 1분] 산불현장 공역 내 산불 진화헬기 운항 시 드론 운용 금지(클릭①). 진화헬기 미운항 시 운용 가능(클릭②): (주간) 산불피해지 조사 및 감시 / (야간) 야간 산불 현장상황 파악 / (주·야간) 열화상카메라 드론 잔불 감시, 소화탄 투하 및 소화약제 살수 — 반드시 해당 산불현장통합지휘본부 승인 후. 클릭③ 결론.\n[참고] '24.10.25. 09시경 소방헬기↔드론 충돌 위험상황(화재진압 중 소방헬기가 방수 후 이탈 과정, 고도 150m) — 57페이지에서 다룸.\n[그림] 원래 59의 충돌 그림(drone2nd-collide.jpg)과 위험 4가지는 58로 옮김.",
+   "notes": "[산림청 기준 · 1분] 산불현장 공역 내 산불 진화헬기 운항 시 드론 운용 금지(클릭①). 진화헬기 미운항 시 운용 가능(클릭②): (주간) 산불피해지 조사 및 감시 / (야간) 야간 산불 현장상황 파악 / (주·야간) 열화상카메라 드론 잔불 감시, 소화탄 투하 및 소화약제 살수 — 반드시 해당 산불현장통합지휘본부 승인 후. 클릭③ 결론.\n[참고] '24.10.25. 09시경 소방헬기↔드론 충돌 위험상황(화재진압 중 소방헬기가 방수 후 이탈 과정, 고도 150m) — 57페이지에서 다룸.\n[그림] 원래 59의 충돌 그림(drone2nd-collide.jpg)과 위험 4가지는 58로 옮김.\n[2027. 1. 1. 수정] 기본 · 화이트 · 결재 남색을 V2 와 같게(머리 · 제목 · '드론 운용 금지'(절대 · 어떤 임무라도 삭제 — 공문 문장) · 지휘관 확인 두 줄 · 결론 띠). 글씨 24(V2 '지휘관 확인' 20 · '단, … 승인 후 운용' 22, 화이트 · 결재 남색 14 ~ 22).\n[공문 판독 2027. 1. 1. — 장 안 그림 drone2nd-doc1.jpg 를 확대해 읽음] 산림청 「산불현장 공역 내 무인비행장치(드론) 운용 통제 알림」 2항: '최근 5년간 산불 발생 시 헬기에 의한 산불진화가 80%를 차지하고 있을 뿐만 아니라 드론의 출몰도 증가하고 있어 산불현장 공역 내 공중충돌 등 안전사고의 위험성이 증가'. 3항: '산불현장에서 드론을 운용하고자 할 경우 … 산불현장 공역 내 산불진화헬기 운항 시에는 드론 운용을 금지하는 등 반드시 해당 산불현장통합지휘본부의 승인을 받고 운용'. 드론 운용 통제: 금지 = 산불현장 공역 내 산불 진화헬기 운항 시 / 가능(진화헬기 미운항 시) = (주간) 산불피해지 조사 및 감시 등, (야간) 야간 산불 현장상황 파악 등, (주 · 야간) 열화상카메라 장착 드론 활용 잔불 감시, 소화탄 투하 및 소화약제 살수 등. 그림 화질이 낮아 몇 글자는 흐림 — 문서 번호 · 시행일은 읽지 못함(확인 필요).\n[말할 내용] \"산림청 공문은 딱 두 줄입니다. 진화헬기가 떠 있으면 드론은 금지. 헬기가 없을 때도 통합지휘본부 승인을 받고 띄운다. 그래서 지휘관은 두 가지만 물으면 됩니다. 헬기 떠 있나, 승인 받았나.\"",
    "els": [
     {
      "id": "gszxa8lqk",
@@ -44162,7 +44162,7 @@
      "kind": "text",
      "bw": 1500,
      "bh": 32,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:1500px;height:32px;color:rgb(31, 78, 156);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', sans-serif;font-size:20px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1;letter-spacing:4px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;tab-size:4;width:100%;min-height:20px;box-sizing:border-box\">CH.04 // WILDFIRE  ·  RULE</div></div>",
+     "html": "<div style=\"position:absolute;left:0;top:0;width:1500px;height:32px;color:rgb(31, 78, 156);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', sans-serif;font-size:24px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1;letter-spacing:4px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;tab-size:4;width:100%;min-height:24px;box-sizing:border-box\">4장 안전관리 · 산불 현장 · 기준</div></div>",
      "dur": 0.6
     },
     {
@@ -44176,7 +44176,7 @@
      "kind": "text",
      "bw": 1700,
      "bh": 84,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:1700px;height:84px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:50px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.25;letter-spacing:-1.5px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:50px;box-sizing:border-box\">산불현장 드론 운용 통제 — 선택이 아닌 필수</div></div>",
+     "html": "<div style=\"position:absolute;left:0;top:0;width:1700px;height:84px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:50px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.25;letter-spacing:-1.5px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:50px;box-sizing:border-box\">산불현장 드론은 진화헬기 운항 여부로 갈린다</div></div>",
      "dur": 0.75,
      "delay": 0.1
     },
@@ -44191,7 +44191,7 @@
      "kind": "text",
      "bw": 1300,
      "bh": 34,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:1300px;height:34px;color:rgb(31, 45, 61);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:20px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:20px;box-sizing:border-box\">기준 · 산림청 「산불현장 공역 내 무인비행장치(드론) 운용 통제 알림」</div></div>"
+     "html": "<div style=\"position:absolute;left:0;top:0;width:1300px;height:34px;color:rgb(31, 45, 61);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">기준 · 산림청 「산불현장 공역 내 무인비행장치(드론) 운용 통제 알림」</div></div>"
     },
     {
      "id": "n9a",
@@ -44247,7 +44247,7 @@
      "kind": "text",
      "bw": 580,
      "bh": 180,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:580px;height:180px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:72px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.15;letter-spacing:-2px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:72px;box-sizing:border-box\">드론 운용<br style=\"box-sizing:border-box\">절대 금지</div></div>"
+     "html": "<div style=\"position:absolute;left:0;top:0;width:580px;height:180px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:72px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.15;letter-spacing:-2px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:72px;box-sizing:border-box\">드론 운용<br style=\"box-sizing:border-box\">금지</div></div>"
     },
     {
      "id": "n9as",
@@ -44261,7 +44261,56 @@
      "kind": "text",
      "bw": 560,
      "bh": 90,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:560px;height:90px;color:rgb(31, 45, 61);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.5;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">산불현장 공역 안에 <b style=\"color:rgb(0, 0, 0);font-weight:800;box-sizing:border-box\">진화헬기가 운항 중</b>이면 어떤 임무라도 드론은 뜨지 않는다</div></div>"
+     "html": "<div style=\"position:absolute;left:0;top:0;width:560px;height:90px;color:rgb(31, 45, 61);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.5;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">산불현장 공역 안에 <b style=\"color:rgb(0, 0, 0);font-weight:800;box-sizing:border-box\">진화헬기가 운항 중</b>이면<br style=\"box-sizing:border-box\">드론은 뜨지 않는다</div></div>"
+    },
+    {
+     "id": "v2-63d",
+     "type": "shape",
+     "shape": "rect",
+     "x": 150,
+     "y": 742,
+     "w": 560,
+     "h": 1,
+     "fill": "rgba(0,0,0,0.12)",
+     "step": 1,
+     "anim": "fade",
+     "dur": 0.6
+    },
+    {
+     "id": "v2-63l",
+     "type": "text",
+     "x": 150,
+     "y": 756,
+     "w": 560,
+     "h": 34,
+     "html": "지휘관 확인",
+     "fs": 24,
+     "color": "#1F4E9C",
+     "weight": 800,
+     "align": "left",
+     "lh": 1.4,
+     "step": 1,
+     "anim": "rise",
+     "dur": 0.6,
+     "delay": 0.15
+    },
+    {
+     "id": "v2-63c",
+     "type": "text",
+     "x": 150,
+     "y": 794,
+     "w": 570,
+     "h": 80,
+     "html": "<span style=\"color:#5A6778\">①</span> 진화헬기가 운항 중인가<br><span style=\"color:#5A6778\">②</span> 통합지휘본부 승인을 받았는가",
+     "fs": 24,
+     "color": "#1F2D3D",
+     "weight": 700,
+     "align": "left",
+     "lh": 1.6,
+     "step": 1,
+     "anim": "rise",
+     "dur": 0.6,
+     "delay": 0.15
     },
     {
      "id": "n9b",
@@ -44324,14 +44373,14 @@
      "x": 820,
      "y": 552,
      "w": 120,
-     "h": 30,
+     "h": 32,
      "step": 2,
      "anim": "rise",
      "type": "dpv",
      "kind": "text",
      "bw": 120,
-     "bh": 30,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:120px;height:30px;color:rgb(180, 83, 10);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:19px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:19px;box-sizing:border-box\">주간</div></div>"
+     "bh": 32,
+     "html": "<div style=\"position:absolute;left:0;top:0;width:120px;height:32px;color:rgb(180, 83, 10);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">주간</div></div>"
     },
     {
      "id": "n9b0v",
@@ -44345,21 +44394,21 @@
      "kind": "text",
      "bw": 460,
      "bh": 60,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:460px;height:60px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:21px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:21px;box-sizing:border-box\">산불피해지 조사 · 감시</div></div>"
+     "html": "<div style=\"position:absolute;left:0;top:0;width:460px;height:60px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">산불피해지 조사 · 감시</div></div>"
     },
     {
      "id": "n9b1t",
      "x": 820,
      "y": 614,
      "w": 120,
-     "h": 30,
+     "h": 32,
      "step": 2,
      "anim": "rise",
      "type": "dpv",
      "kind": "text",
      "bw": 120,
-     "bh": 30,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:120px;height:30px;color:rgb(180, 83, 10);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:19px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:19px;box-sizing:border-box\">야간</div></div>"
+     "bh": 32,
+     "html": "<div style=\"position:absolute;left:0;top:0;width:120px;height:32px;color:rgb(180, 83, 10);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">야간</div></div>"
     },
     {
      "id": "n9b1v",
@@ -44373,21 +44422,21 @@
      "kind": "text",
      "bw": 460,
      "bh": 60,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:460px;height:60px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:21px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:21px;box-sizing:border-box\">야간 산불 현장상황 파악</div></div>"
+     "html": "<div style=\"position:absolute;left:0;top:0;width:460px;height:60px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">야간 산불 현장상황 파악</div></div>"
     },
     {
      "id": "n9b2t",
      "x": 820,
      "y": 676,
      "w": 120,
-     "h": 30,
+     "h": 32,
      "step": 2,
      "anim": "rise",
      "type": "dpv",
      "kind": "text",
      "bw": 120,
-     "bh": 30,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:120px;height:30px;color:rgb(180, 83, 10);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:19px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:19px;box-sizing:border-box\">주 · 야간</div></div>"
+     "bh": 32,
+     "html": "<div style=\"position:absolute;left:0;top:0;width:120px;height:32px;color:rgb(180, 83, 10);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">주 · 야간</div></div>"
     },
     {
      "id": "n9b2v",
@@ -44401,7 +44450,7 @@
      "kind": "text",
      "bw": 460,
      "bh": 60,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:460px;height:60px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:21px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:21px;box-sizing:border-box\">열화상 잔불 감시 · 소화탄 투하 · 소화약제 살수</div></div>"
+     "html": "<div style=\"position:absolute;left:0;top:0;width:460px;height:60px;color:rgb(0, 0, 0);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">열화상 잔불 감시 · 소화탄 투하 · 소화약제 살수</div></div>"
     },
     {
      "id": "n9bw",
@@ -44415,20 +44464,20 @@
      "kind": "shape",
      "bw": 560,
      "bh": 64,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:560px;height:64px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"560\" height=\"64\" viewBox=\"0 0 560 64\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0.5\" y=\"0.5\" width=\"559\" height=\"63\" rx=\"12\" fill=\"#0E2230\" stroke=\"#B4530A\" stroke-width=\"1\" style=\"fill:rgb(207, 227, 241);stroke:rgb(180, 83, 10);width:559px;height:63px;box-sizing:border-box\"/></svg><div style=\"color:rgb(0, 0, 0);font-size:22px;font-weight:700;line-height:1.3;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:flex;position:absolute;left:0px;top:0px;right:0px;bottom:0px;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:22px;box-sizing:border-box\">단, <b style=\"font-weight:800;box-sizing:border-box\">산불현장통합지휘본부 승인</b> 후 운용</div></div></div>"
+     "html": "<div style=\"position:absolute;left:0;top:0;width:560px;height:64px;color:rgb(255, 255, 255);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:16px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:normal;letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;text-indent:0px;white-space:normal;word-break:normal;overflow-wrap:normal;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;position:absolute;box-sizing:border-box\"><svg width=\"560\" height=\"64\" viewBox=\"0 0 560 64\" xmlns=\"http://www.w3.org/2000/svg\" style=\"display:block;position:absolute;left:0px;top:0px;width:100%;height:100%;box-sizing:border-box;overflow-x:visible;overflow-y:visible\"><rect x=\"0.5\" y=\"0.5\" width=\"559\" height=\"63\" rx=\"12\" fill=\"#0E2230\" stroke=\"#B4530A\" stroke-width=\"1\" style=\"fill:rgb(207, 227, 241);stroke:rgb(180, 83, 10);width:559px;height:63px;box-sizing:border-box\"/></svg><div style=\"color:rgb(0, 0, 0);font-size:24px;font-weight:700;line-height:1.3;text-align:center;word-break:keep-all;overflow-wrap:anywhere;display:flex;position:absolute;left:0px;top:0px;right:0px;bottom:0px;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">단, <b style=\"font-weight:800;box-sizing:border-box\">산불현장통합지휘본부 승인</b> 후 운용</div></div></div>"
     },
     {
      "id": "n9dl",
      "x": 1450,
-     "y": 222,
+     "y": 206,
      "w": 360,
-     "h": 24,
+     "h": 32,
      "anim": "none",
      "type": "dpv",
      "kind": "text",
      "bw": 360,
-     "bh": 24,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:24px;color:rgb(31, 45, 61);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:15px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:3px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:15px;box-sizing:border-box\">근거 문서</div></div>"
+     "bh": 32,
+     "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:32px;color:rgb(31, 45, 61);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:3px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">근거 문서</div></div>"
     },
     {
      "id": "3ai7n25df",
@@ -44467,13 +44516,13 @@
      "x": 1450,
      "y": 462,
      "w": 360,
-     "h": 80,
+     "h": 200,
      "anim": "none",
      "type": "dpv",
      "kind": "text",
      "bw": 360,
-     "bh": 80,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:80px;color:rgb(31, 45, 61);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:14px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.5;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:14px;box-sizing:border-box\">좌) 산림청 「산불현장 공역 내 드론 운용 통제 알림」<br style=\"box-sizing:border-box\">우) 「소방헬기↔드론 충돌 위험상황」 재발방지 대책</div></div>"
+     "bh": 200,
+     "html": "<div style=\"position:absolute;left:0;top:0;width:360px;height:200px;color:rgb(31, 45, 61);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.5;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">좌) 산림청 「산불현장 공역 내 드론 운용 통제 알림」<br style=\"box-sizing:border-box\">우) 「소방헬기↔드론 충돌 위험상황」 재발방지 대책</div></div>"
     },
     {
      "id": "n9kb",
@@ -44501,7 +44550,7 @@
      "kind": "text",
      "bw": 1700,
      "bh": 100,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:1700px;height:100px;color:rgb(235, 239, 246);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:36px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:-1px;word-spacing:0px;text-align:center;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:36px;box-sizing:border-box\">모든 산불현장 — <b style=\"font-weight:800;box-sizing:border-box\">통합지휘본부의 사전 승인 없이는</b> 드론 운용 불가</div></div>"
+     "html": "<div style=\"position:absolute;left:0;top:0;width:1700px;height:100px;color:rgb(235, 239, 246);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:36px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:-1px;word-spacing:0px;text-align:center;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:center;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:36px;box-sizing:border-box\">헬기가 뜨면 금지 — <b style=\"font-weight:800;box-sizing:border-box\">헬기가 없어도 통합지휘본부 승인 후에만</b></div></div>"
     },
     {
      "id": "centerSeal",
