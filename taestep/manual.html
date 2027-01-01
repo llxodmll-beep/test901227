@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="dark"><style>@media screen{html{background:#121314}}</style><script src="ts/compat.js"></script><link rel="preload" href="ts/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="color-scheme" content="dark"><style>@media screen{html{background:#121314}}
+/* 정기 개선 3회 (2027-01-02): 키보드 — 본문 건너뛰기 · 초점이 아래 고정 줄에 가리지 않게 */
+.skip{position:fixed;left:12px;top:12px;z-index:200;padding:12px 18px;border-radius:8px;background:#F8F8F6;color:#121314;font-size:16px;font-weight:800;text-decoration:none;transform:translateY(-160%)}
+.skip:focus{transform:none;outline:2px solid #F0863A;outline-offset:2px}
+.stage:focus{outline:none}
+html{scroll-padding-top:calc(var(--tsmh, 0px) + 12px)}
+@media (max-width:860px){html{scroll-padding-bottom:96px}}
+</style><script src="ts/compat.js"></script><link rel="preload" href="ts/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#121314">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-gate.svg" type="image/svg+xml">
 <title>자격인증제 운영 매뉴얼 · TAESTEP</title>
@@ -422,6 +429,7 @@ details.more .in{padding:2px 14px 14px}
 <script src="ts/menu.js" data-cur="manual"></script>
 </head>
 <body>
+<a class="skip" href="#stage">본문으로 건너뛰기</a>
 <header class="top">
   <a class="back" href="./">TAESTEP 홈</a>
   <span class="sp"></span>
@@ -429,7 +437,7 @@ details.more .in{padding:2px 14px 14px}
 </header>
 <div class="wrap">
   <nav class="toc" id="toc" aria-label="매뉴얼 목차"></nav>
-  <main class="stage" id="stage">
+  <main class="stage" id="stage" tabindex="-1">
     <div class="tool">
       <button class="btn tocbtn" id="tocBtn" type="button" aria-controls="toc" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span id="tocCur">목차</span></button>
       <div class="find" role="search">
@@ -725,6 +733,7 @@ toc.addEventListener('click', e => { const a = e.target.closest('a[data-i]'); if
 const tb = $('#tocBtn'); const tocOpen = (o, back) => { const had = toc.classList.contains('open'); toc.classList.toggle('open', o); tb.setAttribute('aria-expanded', o); if (o) { const a = toc.querySelector('[aria-current="true"]'); if (a) { a.scrollIntoView({ block: 'center' }); a.focus({ preventScroll: true }); } } else if (had && back) tb.focus({ preventScroll: true }); };
 tb.onclick = e => { e.stopPropagation(); tocOpen(!toc.classList.contains('open'), 1); };
 document.addEventListener('click', e => { if (toc.classList.contains('open') && !e.target.closest('#toc') && !e.target.closest('#tocBtn')) tocOpen(false); });
+document.querySelector('.skip').onclick = e => { e.preventDefault(); const st = $('#stage'), h = st.querySelector('h2'); st.focus({ preventScroll: true }); (h || st).scrollIntoView({ block: 'start' }); };
 $('#prev').onclick = () => show(cur - 1); $('#next').onclick = () => show(cur === S.length - 1 ? 0 : cur + 1);
 addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return; const t = e.target; if (/INPUT|TEXTAREA|SELECT/.test(t.tagName || '') || document.querySelector('.tsm-side:not([hidden])')) return;
   if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); show(cur + 1); } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(cur - 1); } else if (e.key === 'Home' && t === document.body) show(0); else if (e.key === 'End' && t === document.body) show(S.length - 1); else if (e.key === '/' ) { e.preventDefault(); q.focus(); } else if (e.key === 'Escape') tocOpen(false, 1); });
