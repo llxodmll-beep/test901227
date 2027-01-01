@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="dark"><style>@media screen{html{background:#121314}}</style><script src="ts/compat.js"></script>
+<meta name="color-scheme" content="dark"><style>@media screen{html{background:#121314}}</style><script src="ts/compat.js"></script><link rel="preload" href="ts/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#121314">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>자격인증제 운영 매뉴얼 · TAESTEP</title>
@@ -27,6 +27,9 @@ header.top .back{font-size:14px;color:var(--mut);text-decoration:none;padding:6p
 .rev{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 12px;border:1px solid var(--line2);border-radius:999px;font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap;text-decoration:none}
 .rev i{width:8px;height:8px;border-radius:50%;background:var(--or);flex:none}
 @media (max-width:700px),(max-height:480px){header.top{position:static}}
+/* 글꼴이 늦게 와도 머리줄이 두 줄로 늘었다 줄며 화면을 밀지 않게(2027-01-01 정기 25회차): 한 줄로 두고 모자라면 개정 표시가 줄어든다 */
+@media (min-width:701px){header.top{flex-wrap:nowrap}header.top .rev{min-width:0;overflow:hidden;text-overflow:ellipsis}}
+@media (pointer:fine){.src{min-height:34px;padding-block:6px}}
 
 /* 틀: 왼쪽 목차 + 오른쪽 화면 */
 .wrap{display:grid;grid-template-columns:300px minmax(0,1fr);max-width:1500px;margin:0 auto}
