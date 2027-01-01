@@ -20,7 +20,7 @@ Match the art style of the first attached image exactly (same rendering, same pa
 
 ## [한국 기준]
 ```
-Korean fire service: vehicles are safety-orange with a yellow-and-red checker reflective band, silver roll-up shutters, red light bar. Firefighters wear tan/khaki turnout gear with fluorescent yellow-green reflective stripes, a round brimless glossy helmet (black for crew), black SCBA air cylinder on the back. The incident commander wears a blue (#2B7FC9) helmet and fluorescent orange stripes. Never: American brimmed helmet, red American fire engine, diagonal chevrons, the word FIRE.
+Korean fire service: vehicles are safety-orange with a yellow-and-red checker reflective band, silver roll-up shutters, red light bar. Firefighters wear tan/khaki turnout gear with fluorescent yellow-green reflective stripes, a round brimless glossy helmet (black for crew), black SCBA harness with a silver air cylinder on the back. The incident commander wears a blue (#2B7FC9) helmet and fluorescent orange stripes. Never: American brimmed helmet, red American fire engine, diagonal chevrons, the word FIRE.
 ```
 
 ## [구도] — 품목 그림(장면 컷(key 가 d-s- 로 시작) 제외)

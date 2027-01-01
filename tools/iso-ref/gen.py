@@ -31,7 +31,7 @@ STYLE = ("Isometric 3D miniature diorama illustration, high three-quarter view f
          "no outlines, no photo realism, no text except the red italic number 119 on vehicles.")
 KOREA = ("Korean fire service: vehicles are safety-orange with a yellow-and-red checker reflective band, silver roll-up shutters, red light bar. "
          "Firefighters wear tan/khaki turnout gear with fluorescent yellow-green reflective stripes, a round brimless glossy helmet (black for crew), "
-         "black SCBA air cylinder on the back. The incident commander wears a blue (#2B7FC9) helmet and fluorescent orange stripes. "
+         "black SCBA harness with a silver air cylinder on the back. The incident commander wears a blue (#2B7FC9) helmet and fluorescent orange stripes. "
          "Never: American brimmed helmet, red American fire engine, diagonal chevrons, the word FIRE.")
 
 # ───────── 아직 그리지 않은 것(= Codex 로 받을 그림 목록) ─────────
