@@ -9,7 +9,12 @@ def FT(s,w='Bold'):
     return FT_[s,w]
 FP={'Bold':os.environ.get('FB') or open('font.txt').read().strip()}
 E=lambda t,a,b:(lambda x:x*x*(3-2*x))(min(1,max(0,(t-a)/(b-a))))
-src=lambda i: cv2.imread(f'fr/{min(1823,max(0,i))+1:04d}.jpg')
+raw=lambda i: cv2.imread(f'fr/{min(1823,max(0,i))+1:04d}.jpg'); NEW=os.environ.get('NEW'); HEAD={}
+def src(i):      # NEW=1: 이웃 공장을 다르게 칠하고(uv_town) 지휘대장 걸음을 바꾼(uv_walk) 낱장
+    i=min(1823,max(0,i))
+    if NEW and (i<=566 or 1619<=i<=1787): import uv_town; return uv_town.town(i)
+    if NEW and 832<=i<=985: import uv_walk; I,HEAD[i]=uv_walk.comp(i); return I
+    return raw(i)
 def box(k,i):
     q=T[k]; r=q.get(str(i))
     if r is None and not k.startswith('bus'): j=min(q,key=lambda n:abs(int(n)-i)); r=q[j] if abs(int(j)-i)<=6 else None      # 추적 끝에서 몇 장 모자랄 때
@@ -61,7 +66,7 @@ def shot(I,i,cap=True):
         a=E(i,690,694)*(1-E(i,782,786)); lab(d,CX,CY,'공장 안에 고립된 작업자 2명',(20,22,28),a,w=CW,h=CH)
     if 850<=i<=985:
         a=E(i,850,858); x,y=their(i,'gO'); x=max(x,122); lab(d,x,y,'선착대장',NV,a,w=216); chip(d,x,y-82,a)
-        a=E(i,864,872); x,y=their(i,'gB'); lab(d,x,y,'지휘대장',OR,a,w=216)
+        a=E(i,864,872); x,y=their(i,'gB'); x,y=(HEAD[i][0],HEAD[i][1]-62) if i in HEAD else (x,y); lab(d,x,y,'지휘대장',OR,a,w=216)
     if 988<=i<=1052: a=E(i,988,996)*(1-E(i,1044,1052)); x,y=top('hO1',i); lab(d,x,y-52,'선착대장',NV,a); chip(d,x+196,y-52,a); x,y=top('hB1',i); lab(d,x,y-52,'지휘대장',OR,a)
     if 1082<=i<=1183:
         a=E(i,1082,1090); x,y=top('hO2',i); lab(d,max(x,200),max(y-52,48),'선착대장',NV,a); chip(d,max(x,200)+196,max(y-52,48),a)
@@ -114,5 +119,5 @@ if __name__=='__main__':
         cv2.imwrite(os.environ.get('OUT','st.jpg'),np.vstack([np.hstack(q[i:i+2]) for i in range(0,len(q),2)]),[1,90])
     else:
         n,a,b=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]); S=seq(n); os.makedirs('o_'+n,exist_ok=True)
-        for j in range(a*len(S)//b,(a+1)*len(S)//b): cv2.imwrite(f'o_{n}/{j:04d}.png',make(S[j]),[cv2.IMWRITE_PNG_COMPRESSION,1]) if not os.path.exists(f'o_{n}/{j:04d}.png') else 0
+        for j in range(a*len(S)//b,(a+1)*len(S)//b): cv2.imwrite(f'o_{n}/{j:04d}.jpg',make(S[j]),[1,97]) if not os.path.exists(f'o_{n}/{j:04d}.jpg') else 0
         print(n,len(S),'끝',a)
