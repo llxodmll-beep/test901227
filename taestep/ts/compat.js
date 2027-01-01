@@ -51,6 +51,13 @@
       hold(1); setTimeout(function () { location.reload(); }, 300);
     }
   }, true);
+  // ── 예전 앱의 저장함에 남은 TAESTEP 화면 사본을 치운다(2027-01-01) — 가끔 11월의 흰 화면이 나오던 것. 서비스 워커가 새 판으로 바뀌기 전에도 먹게 화면에서도 한다
+  try {
+    if (w.caches && /\/taestep\//.test(location.pathname)) caches.keys().then(function (ks) {
+      var base = location.origin + location.pathname.replace(/\/taestep\/.*$/, '/taestep/');
+      ks.forEach(function (k) { if (k.indexOf('ws-app-') === 0) caches.open(k).then(function (c) { return c.keys().then(function (qs) { qs.forEach(function (q) { if (q.url.indexOf(base) === 0) c['delete'](q); }); }); })['catch'](function () { }); });
+    })['catch'](function () { });
+  } catch (e) { }
   // ── 안내 띠
   function bar(txt, hard) {
     if (d.getElementById('ts-compat')) return;
