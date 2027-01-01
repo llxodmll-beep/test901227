@@ -42,16 +42,17 @@ TPL = {
  'rtank': ('firstin-s-dx-wait1-a.webp', (365, 230, 470, 390), [(366, 282), (400, 299), (445, 327), (445, 352), (410, 337), (366, 307)], None, (430, 335), (18, 9), (0, 21), NIGHT, False),
  'pump': ('firstin-s-dx-pump-iba.webp', (325, 300, 500, 470), [(337, 402), (392, 388), (469, 368), (469, 402), (400, 430), (337, 444)], None, (384, 413), (44, -12), (0, 46), NIGHT, False),
  'tank': ('firstin-s-keytank3-k.webp', (225, 300, 325, 440), [(231, 360), (262, 350), (309, 334), (309, 358), (262, 376), (231, 391)], None, (251, 374), (27, -10), (0, 29), NIGHT, False),
- 'pump24': ('firstin-s-pump-e-dl-k.webp', None, [(271, 386), (300, 372), (334, 358), (334, 376), (300, 392), (271, 404)], None, (287, 389), (25, -8), (0, 27), NIGHT, False),
- 'tank24': ('firstin-s-tank-e-dl-k.webp', None, [(256, 353), (285, 340), (311, 328), (311, 346), (285, 358), (256, 370)], None, (271, 356), (23, -8), (0, 25), NIGHT, False),
+ 'pump24': ('firstin-s-pump-e-dl-k.webp', (262, 325, 345, 430), [(271, 386), (300, 372), (334, 358), (334, 376), (300, 392), (271, 404)], None, (287, 389), (25, -8), (0, 27), NIGHT, False),
+ 'tank24': ('firstin-s-tank-e-dl-k.webp', (246, 295, 325, 400), [(256, 353), (285, 340), (311, 328), (311, 346), (285, 358), (256, 370)], None, (271, 356), (23, -8), (0, 25), NIGHT, False),
  'van': ('firstin-s-van-dl-k.webp', None, None, None, (325, 276), (29, -4), (0, 31), NIGHT, False),
+ 'vanb': ('firstin-s-van-dl-k.webp', (290, 225, 400, 345), None, None, (325, 276), (29, -4), (0, 31), NIGHT, False),
  'latep': ('firstin-s-late-pump-f-k.webp', None, [(597, 490), (647, 518), (647, 540), (597, 510)], None, (625.5, 524.5), (22, 10), (0, 25), NIGHT, False),
  'latet': ('firstin-s-late-tank-f-k.webp', None, [(318, 284), (367, 314), (367, 339), (318, 308)], None, (346, 323.5), (22, 10), (0, 24), NIGHT, False),
- 'sidep': ('firstin-s-side-pump-a.webp', None, [(664, 250), (839, 256), (839, 302), (664, 294)], None, (771, 276), (54, 1), (0, 56), (1, 1, 1), False),
- 'sidet': ('firstin-s-side-tank-a.webp', None, [(754, 188), (901, 194), (901, 238), (754, 230)], None, (842, 212), (47, 1), (0, 49), (1, 1, 1), False),
+ 'sidep': ('firstin-s-side-pump-a.webp', (655, 130, 880, 350), [(664, 250), (839, 256), (839, 302), (664, 294)], None, (771, 276), (54, 1), (0, 56), (1, 1, 1), False),
+ 'sidet': ('firstin-s-side-tank-a.webp', (695, 50, 915, 270), [(754, 188), (901, 194), (901, 238), (754, 230)], None, (842, 212), (47, 1), (0, 49), (1, 1, 1), False),
  'icon': ('firstin-s-i50-01-sa.webp', (60, 100, 160, 200), [(101, 151), (147, 150), (147, 169), (101, 173)], None, (118, 162), (20, -1), (0, 22), (1, 1, 1), True),
  'resq': ('firstin-s-dx-resq-jba.webp', None, [(237, 347), (313, 326), (313, 366), (237, 385)], None, (270, 363), (32, -8), (0, 34), (.97, .93, .94), True),
- 'aerial': ('firstin-s-aerial-e-k.webp', None, [(151, 250), (197, 234), (197, 252), (151, 272)], None, (165, 260), (17, -5), (0, 19), NIGHT, True)}
+ 'aerial': ('firstin-s-aerial-e-k.webp', (140, 185, 215, 305), [(151, 250), (197, 234), (197, 252), (151, 272)], None, (165, 260), (17, -5), (0, 19), NIGHT, True)}
 def draw(I, k, s=1., o=(0, 0), **kw):
     """본 k 를 배율 s 로, 본 상자의 왼쪽 위가 o 인 자리에"""
     _, bx, poly, keep, c, u, v, tint, rc = TPL[k]; b = np.float64(bx[:2] if bx and (s != 1 or tuple(o) != (0, 0)) else (0, 0)); f = lambda p: (np.float64(p) - b) * s + o; REDCHK[0] = rc; TINT[0] = kw.pop('tint', tint)
@@ -63,13 +64,13 @@ def one(a):
             k, s, o = q[1:]; bx = TPL[k][1]; o = o if o else (bx[:2] if bx else (0, 0)); I = draw(I, k, s, o); b = np.float64(bx[:2] if bx else (0, 0)) if s != 1 or bx else np.zeros(2); C.append([*((np.float64(TPL[k][4]) - b) * s + o), TPL[k][6][1] * s])
         else:
             poly, c, u, v, t, rc = q[1:7]; REDCHK[0] = bool(rc); TINT[0] = NIGHT if t == 'N' else tuple(t); I = put(I, c, u, v, poly, hide=q[7] if len(q) > 7 else None); C.append([*c, v[1]])
-    o = n[:-5] + '-in.webp'; cv2.imwrite(os.path.join(out, o), I, [cv2.IMWRITE_WEBP_QUALITY, 94]); return n, o, C, I0, I
-if __name__ == '__main__':      # python logo_incheon.py <나갈 폴더> [확대표.jpg]
+    o = n.rsplit('.', 1)[0] + '-in.webp'; os.makedirs(os.path.dirname(os.path.join(out, o)), exist_ok=True); cv2.imwrite(os.path.join(out, o), I, [cv2.IMWRITE_WEBP_QUALITY, 94]); return n, o, C, I0, I
+if __name__ == '__main__':      # python logo_incheon.py <나갈 폴더> [확대표.jpg] [자리 표.json — 레퍼런스 교안은 logo_incheon_iso.json]
     import json, sys; from multiprocessing import Pool
-    P = json.load(open(os.path.splitext(os.path.abspath(__file__))[0] + '.json')); os.makedirs(sys.argv[1], exist_ok=True); Z = []
+    P = json.load(open(sys.argv[3] if len(sys.argv) > 3 else os.path.splitext(os.path.abspath(__file__))[0] + '.json')); os.makedirs(sys.argv[1], exist_ok=True); Z = []
     for n, o, C, a, b in Pool(4).imap(one, [(n, l, sys.argv[1]) for n, l in P.items()], 1):
         for x, y, d in C:
-            r = max(14, int(d * 1.5)); y0, x0 = max(0, int(y - r)), max(0, int(x - r)); f = lambda i: (lambda q: q[..., :3] if q.shape[2] == 3 else np.uint8(q[..., :3] * (q[..., 3:] / 255.) + 130 * (1 - q[..., 3:] / 255.)))(i[y0:y0 + 2 * r, x0:x0 + 2 * r]); q = np.vstack([cv2.resize(f(i), (190, 190), interpolation=3) for i in (a, b)]); cv2.putText(q, '%s %d' % (n[8:24], d), (2, 12), 0, .38, (0, 255, 255)); Z.append(q)
+            r = max(14, int(d * 1.5)); y0, x0 = max(0, int(y - r)), max(0, int(x - r)); f = lambda i: (lambda q: q[..., :3] if q.shape[2] == 3 else np.uint8(q[..., :3] * (q[..., 3:] / 255.) + 130 * (1 - q[..., 3:] / 255.)))(i[y0:y0 + 2 * r, x0:x0 + 2 * r]); q = np.vstack([cv2.resize(f(i), (190, 190), interpolation=3) for i in (a, b)]); cv2.putText(q, '%s %d' % (n.replace('iso/', '').replace('t-firstin-', '')[:20], d), (2, 12), 0, .38, (0, 255, 255)); Z.append(q)
     print(len(P), len(Z))
     if len(sys.argv) > 2:
         while len(Z) % 10: Z.append(Z[0] * 0)
