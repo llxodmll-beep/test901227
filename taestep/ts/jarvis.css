@@ -174,3 +174,15 @@
 .jv-ga b { font: inherit; } .jv-op .gs i { width: auto; padding: 0 8px; font-size: 14px; }
 .ai-set { max-width: 520px; line-height: 1.6; } .ai-set h2 { margin: 0 0 12px; font-size: 20px; } .ai-set p, .ai-set li { margin: 0 0 10px; font-size: 16px; } .ai-set ol { margin: 0 0 12px; padding-left: 22px; } .ai-set a { color: #F8F8F6; text-decoration: underline; text-underline-offset: 3px; } .ai-set .ai-w { padding-left: 12px; border-left: 3px solid #F0863A; } .ai-set .ai-s { font-size: 14px; color: #B9B9B5; }
 .ai-set #aiK { width: 100%; box-sizing: border-box; min-height: 44px; font-size: 16px; } .ai-ck { display: flex; gap: 10px; align-items: center; min-height: 44px; font-size: 16px; cursor: pointer; } .ai-ck input { flex: none; width: 22px; height: 22px; accent-color: #F0863A; } .ai-set .btn { min-height: 44px; font-size: 16px; }
+
+/* 깊이(2027-01-01 사용자 결정): 불꽃 빛이 닿은 인물 윤곽(.jv-rm) · 인물 뒤 먼 연무(.jv-hz). 연무는 그림을 옮기기만 한다(다시 칠하지 않음). 얼굴 · 글자 위에는 올리지 않는다 */
+.jv-fg.jv-rm { transition: none; opacity: 0; }
+.jv-hz { position: absolute; z-index: 2; left: 0; right: 0; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 3s ease; -webkit-mask-image: linear-gradient(90deg, transparent 16%, #000 44%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent 16%, #000 44%, #000 92%, transparent); } .jv-hz.on { opacity: 1; }
+.jv-hz div { position: absolute; inset: 0; }
+.jv-hz i { --t: calc(var(--h) * 2.1333); position: absolute; left: 0; bottom: 0; width: calc(100% + var(--t)); height: 80%; opacity: .34; background: url('art/hub-hz-a.webp') 0 0 / var(--t) 100% repeat-x; will-change: transform; animation: jvHz 150s linear infinite; }
+.jv-hz i + i { --t: calc(var(--h) * 3.2); height: 100%; opacity: .26; animation-duration: 110s; animation-direction: reverse; }
+.jv-hz div i { --t: calc(var(--h) * 2.6667); height: 100%; opacity: .5; background-image: url('art/hub-hw-a.webp'); animation-duration: 130s; animation-direction: reverse; }
+.jv-hz.lo i + i, .jv-hz.lo div { display: none; }
+@keyframes jvHz { to { transform: translate3d(calc(var(--t) * -1), 0, 0); } }
+@media (max-width: 700px) { .jv-hz i { opacity: .24; } .jv-hz i + i { opacity: .18; } .jv-hz div i { opacity: .34; } }
+@media (prefers-reduced-motion: reduce) { .jv-hz i { animation: none; } }
