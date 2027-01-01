@@ -136,7 +136,7 @@ def why(n, N):
     for k, (a, v, c) in enumerate([("늘 훑었다", 79, ORG), ("낱말마다<br>읽었다", 16, BLU2)]):
         y = 320 + k * 124; W = 560
         els += [T(p, 136, y, 190, 84, a, fs=31, color=NAVY, weight=800, valign="middle", lh=1.2, anim="fade", rk=1 + k * 2), S(p, 336, y + 8, W, 68, PALE, shape="rect", radius=4, rd=0, anim="fade"), S(p, 336, y + 8, int(W * v / 100), 68, c, shape="rect", radius=4, rd=0, anim="wipe", dur=0.6, delay=k * 0.1),
-                T(p, 352 if k == 0 else 336 + int(W * v / 100) + 14, y, 200, 84, f"{v}%", fs=34, color=WHITE if k == 0 else SLT, weight=900, valign="middle", lh=1.0, anim="fade", delay=0.4, rk=2 + k * 2)]
+                T(p, 352 if k == 0 else 336 + int(W * v / 100) + 14, y, 230, 84, f"전체의 {v}%", fs=34, color=WHITE if k == 0 else SLT, weight=900, valign="middle", lh=1.0, anim="fade", delay=0.4, rk=2 + k * 2)]
     els += [T(p, 136, 566, 808, 52, "오래된 조사이고 영어 웹 화면입니다", fs=26, color=SLT, weight=600, valign="middle", lh=1.0, anim="fade", rk=5),
             T(p, 136, 640, 808, 92, B("읽을 시간이 절반일 때 훑은 사람은<br><b>중요한 내용</b>을 더 기억했고"), fs=29, color=NAVY, weight=700, align="center", valign="middle", fill=MINT, radius=12, pad=0, lh=1.4, step=1, anim="fade", rk=6),
             T(p, 136, 748, 808, 92, B("<b>자잘한 내용</b>은 더 기억하지 못했습니다"), fs=31, color=NAVY, weight=700, align="center", valign="middle", fill=PINK, radius=12, pad=0, lh=1.0, step=1, anim="fade", delay=0.1, rk=7)]
@@ -243,7 +243,7 @@ def bold(n, N):
 def cut(n, N):
     p = "ct"; els = D.chrome(n, N, "절반으로 줄이기") + [D.H1(p, "꾸미기 전에 먼저 절반으로 줄입니다")] + mock(p, "자랑하는 말투의 글보다 얼마나 쓰기 좋아졌나(1997)")
     for k, (a, v, c) in enumerate([("담백하게", 27, BLU2), ("훑기 좋게", 47, BLU2), ("절반으로", 58, NAVY), ("셋을 함께", 124, ORG)]):
-        y = 312 + k * 100; els += bar(p, y, a, f"{v}%", int(430 * v / 124), c, 88, delay=round(k * 0.12, 2), rk=1 + k)
+        y = 312 + k * 100; els += bar(p, y, a, f"{v}% 더", int(390 * v / 124), c, 88, delay=round(k * 0.12, 2), rk=1 + k)
     els += msg(p, 136, 730, 808, 122, "교육 진행에 <s>있어서의 원활한 운영을 위하여</s> 도움이 되도록 <b>10분 먼저 와 주십시오</b>", None, 30, step=1, rk=8)
     els += panel(p, "다 쓴 뒤 한 번. 꾸밈말, 되풀이, 누구나 아는 말부터 지웁니다", "근거 법령, 날짜, 금액, 조건. 짧게 하려다 빼면 다시 묻는 전화가 옵니다", "이 글을 절반으로 줄여 줘. 날짜, 시각, 장소, 금액, 근거, 조건은 그대로 두고, 지운 말을 표로 보여 줘. 내가 되살릴 것을 고를게")
     els += last(D.band(p, "줄이고 나면 굵게 칠할 곳도 저절로 줄어듭니다", 3))
