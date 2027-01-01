@@ -18,6 +18,9 @@ namespace TaePlan
         public event Action<Ev, DateTime> EventMovedTo;            // 새 시작 시각(하루 종일이면 날짜)
         public event Action<Ev, Point> EventMenu;
         public event Action<DateTime, Point> DayMenu;
+        public event Action<Ev, DateTime, DateTime, bool> EventRetimed;  // 3.22+: 길이 바꾸기 · 종일 ↔ 시간(새 시작 · 끝 · 종일)
+        public event Action<DateTime, DateTime> RangeCreated;            // 빈 칸을 끌어 그은 시간 → 새 일정
+        public event Action<string, DateTime, DateTime, bool> TextDropped; // 메모 줄 · 다른 프로그램 글을 놓음
 
         readonly float k;
         readonly Font fDay, fNum, fChip, fTime, fHour, fSmall;
@@ -26,13 +29,17 @@ namespace TaePlan
         class Hit { public RectangleF R; public Ev E; public DateTime Day; public bool AllDay; }
         readonly List<Hit> hits = new List<Hit>();
         Hit downHit; Point downPt; bool dragging; DateTime? dropAt; int grabOffsetMin;
+        // 끌기 종류: 옮기기 · 아래 끝 끌어 길이 · 빈 칸 그어 새로 · 밖에서 글 놓기
+        enum Mode { None, Move, Resize, Create, Drop }
+        Mode mode; DateTime createAt;
+        bool gOn, gAll; DateTime gS, gE; string gLabel;   // 놓일 자리(미리 보기)
         DateTime? hoverDay;
 
         public WeekView(float scale)
         {
             k = scale;
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw | ControlStyles.Selectable, true);
-            BackColor = Theme.Bg;
+            BackColor = Theme.Bg; AllowDrop = true;
             fDay = new Font("Malgun Gothic", 9f, FontStyle.Bold);
             fNum = new Font("Segoe UI Semibold", 13f);
             fChip = new Font("Malgun Gothic", 9f, FontStyle.Bold);
@@ -215,29 +222,54 @@ namespace TaePlan
                 g.SmoothingMode = SmoothingMode.Default;
             }
 
-            // 끄는 중: 놓일 자리
-            if (dragging && downHit != null && dropAt.HasValue)
+            if (DemoTrace.On) TraceGeo();
+
+            // 끄는 중 · 놓는 중: 놓일 자리
+            if (gOn)
             {
-                var ev = downHit.E;
-                int c = (dropAt.Value.Date - ws).Days;
-                RectangleF gr;
-                if (ev.AllDay) gr = new RectangleF(ColX(c) + S(5), adTop, ColW - S(10), S(21));
-                else
+                int c = (gS.Date - ws).Days;
+                if (gAll && c < 0) c = 0;
+                if (c >= 0 && c < 7)
                 {
-                    var dur = ev.End - ev.Start; if (dur.TotalMinutes < 30) dur = TimeSpan.FromMinutes(30);
-                    float y0 = YOf(dropAt.Value, dropAt.Value.Date);
-                    gr = new RectangleF(ColX(c) + S(4), y0, ColW - S(8), Math.Max(S(20), (float)dur.TotalHours * HourH));
+                    RectangleF gr;
+                    if (gAll)
+                    {
+                        int c1 = Math.Min(6, Math.Max(c, (gE.Date.AddDays(-1) - ws).Days));
+                        gr = new RectangleF(ColX(c) + S(5), adTop, ColX(c1 + 1) - ColX(c) - S(10), S(21));
+                    }
+                    else
+                    {
+                        float y0 = YOf(gS, gS.Date), y1 = YOf(gE, gS.Date);
+                        gr = new RectangleF(ColX(c) + S(4), y0, ColW - S(8), Math.Max(S(20), y1 - y0));
+                    }
+                    var col = downHit != null ? Cat.ColorOf(downHit.E) : Theme.Cyan;
+                    g.SmoothingMode = SmoothingMode.AntiAlias;
+                    using (var p = Theme.Round(gr, S(6)))
+                    {
+                        using (var b = new SolidBrush(Color.FromArgb(60, col))) g.FillPath(b, p);
+                        using (var pen = new Pen(Theme.Cyan, Math.Max(1f, k)) { DashStyle = DashStyle.Dash }) g.DrawPath(pen, p);
+                    }
+                    g.SmoothingMode = SmoothingMode.Default;
+                    string tm = gAll ? "종일" : gS.ToString("H:mm") + "–" + (gE == gS.Date.AddDays(1) ? "24:00" : gE.ToString("H:mm"));
+                    string lab = gLabel == null ? tm : tm + "  " + gLabel;
+                    var lr = new Rectangle((int)gr.X + S(6), (int)gr.Y + (gAll ? 0 : S(3)), (int)gr.Width - S(8), gAll ? (int)gr.Height : Math.Max(S(18), (int)gr.Height - S(5)));
+                    TextRenderer.DrawText(g, lab, fChip, lr, Theme.Cyan, TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis | (gAll ? TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine : TextFormatFlags.WordBreak));
                 }
-                g.SmoothingMode = SmoothingMode.AntiAlias;
-                using (var p = Theme.Round(gr, S(6)))
-                {
-                    using (var b = new SolidBrush(Color.FromArgb(60, Cat.ColorOf(ev)))) g.FillPath(b, p);
-                    using (var pen = new Pen(Theme.Cyan, Math.Max(1f, k)) { DashStyle = DashStyle.Dash }) g.DrawPath(pen, p);
-                }
-                g.SmoothingMode = SmoothingMode.Default;
-                if (!ev.AllDay)
-                    TextRenderer.DrawText(g, dropAt.Value.ToString("H:mm") + " 로", fChip, new Rectangle((int)gr.X + S(6), (int)gr.Y + S(3), (int)gr.Width - S(8), S(18)), Theme.Cyan, TextFormatFlags.NoPadding | TextFormatFlags.EndEllipsis);
             }
+        }
+
+        string lastGeo;
+        /// <summary>체험판 시험용: 칸 자리 · 일정 자리를 화면 좌표로 기록(바뀔 때만)</summary>
+        void TraceGeo()
+        {
+            var o = PointToScreen(Point.Empty);
+            var sb = new System.Text.StringBuilder();
+            sb.Append("weekgeo ox=" + o.X + " oy=" + o.Y + " ws=" + WeekStart.ToString("yyyy-MM-dd") + " gridtop=" + GridTop + " adtop=" + (HeadH + S(6)) + " h0=" + h0 + " hourh=" + HourH.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + " cols=");
+            for (int c = 0; c <= 7; c++) sb.Append((c > 0 ? ";" : "") + (int)ColX(c));
+            foreach (var h in hits) sb.Append(" | hit=" + h.E.CleanTitle.Replace(" ", "_") + "," + (h.AllDay ? 1 : 0) + "," + (int)h.R.X + "," + (int)h.R.Y + "," + (int)h.R.Width + "," + (int)h.R.Height);
+            var s = sb.ToString();
+            if (s == lastGeo || dragging || gOn) return;
+            lastGeo = s; DemoTrace.T(s);
         }
 
         static DateTime Clip(DateTime t, DateTime d) { return t < d ? d : t; }
@@ -314,40 +346,112 @@ namespace TaePlan
         }
         Hit HitAt(Point p) { return hits.LastOrDefault(h => h.R.Contains(p)); }
 
+        bool NearBottom(Hit h, Point p)
+        {
+            if (h == null || h.AllDay || h.E.AllDay || !h.E.Editable || h.R.Height < S(22)) return false;
+            if (h.E.End > h.Day.AddDays(1)) return false;                 // 다음 날로 이어지는 일정은 끝을 못 잡음
+            return p.Y >= h.R.Bottom - S(7) && p.Y <= h.R.Bottom + S(2);
+        }
+        bool InAllDayRow(Point p) { return p.Y >= HeadH && p.Y < GridTop - S(2) && DayAt(p) != null; }
+        static DateTime Cap(DateTime t, DateTime day) { var m = day.Date.AddDays(1); return t > m ? m : t; }
+
+        void SetGhost(bool on, DateTime s0 = default(DateTime), DateTime e0 = default(DateTime), bool all = false, string label = null)
+        {
+            if (on == gOn && (!on || (s0 == gS && e0 == gE && all == gAll && label == gLabel))) return;
+            gOn = on; gS = s0; gE = e0; gAll = all; gLabel = label; Invalidate();
+        }
+
         protected override void OnMouseDown(MouseEventArgs e)
         {
             Focus();
-            downPt = e.Location; dragging = false;
+            downPt = e.Location; dragging = false; mode = Mode.None;
             downHit = e.Button == MouseButtons.Left ? HitAt(e.Location) : null;
-            if (downHit != null && !downHit.AllDay)
+            if (downHit != null && NearBottom(downHit, e.Location)) mode = Mode.Resize;
+            else if (downHit != null)
             {
-                // 일정 안 어디를 잡았는지 기억(잡은 자리 그대로 따라오게)
-                var at = h0 + (e.Y - GridTop) / HourH;
-                grabOffsetMin = (int)Math.Max(0, (at - (downHit.E.Start - downHit.Day).TotalHours) * 60);
-                if (downHit.E.Start < downHit.Day) grabOffsetMin = 0;
+                mode = Mode.Move;
+                if (!downHit.AllDay)
+                {
+                    // 일정 안 어디를 잡았는지 기억(잡은 자리 그대로 따라오게)
+                    var at = h0 + (e.Y - GridTop) / HourH;
+                    grabOffsetMin = (int)Math.Max(0, (at - (downHit.E.Start - downHit.Day).TotalHours) * 60);
+                    if (downHit.E.Start < downHit.Day) grabOffsetMin = 0;
+                }
+            }
+            else if (e.Button == MouseButtons.Left)
+            {
+                var t = TimeAt(e.Location);
+                if (t.HasValue) { mode = Mode.Create; createAt = t.Value.AddMinutes(-(t.Value.Minute % 30)); }
             }
             base.OnMouseDown(e);
         }
 
         protected override void OnMouseMove(MouseEventArgs e)
         {
-            if (downHit != null && e.Button == MouseButtons.Left && downHit.E.Editable)
+            bool canDrag = e.Button == MouseButtons.Left && (mode == Mode.Create || (downHit != null && downHit.E.Editable));
+            if (canDrag)
             {
-                if (!dragging && (Math.Abs(e.X - downPt.X) > S(10) || Math.Abs(e.Y - downPt.Y) > S(10))) { dragging = true; Cursor = Cursors.SizeAll; }
-                if (dragging)
+                if (!dragging && (Math.Abs(e.X - downPt.X) > S(8) || Math.Abs(e.Y - downPt.Y) > S(8)))
                 {
-                    DateTime? to = downHit.AllDay || downHit.E.AllDay ? DayAt(e.Location) : TimeAt(e.Location, grabOffsetMin);
-                    if (to != dropAt) { dropAt = to; Invalidate(); }
+                    dragging = true;
+                    Cursor = mode == Mode.Resize ? Cursors.SizeNS : mode == Mode.Create ? Cursors.Cross : Cursors.SizeAll;
                 }
+                if (dragging) Track(e.Location);
             }
-            else
+            else if (e.Button == MouseButtons.None)
             {
-                Cursor = HitAt(e.Location) != null ? Cursors.Hand : Cursors.Default;
+                var h = HitAt(e.Location);
+                Cursor = NearBottom(h, e.Location) ? Cursors.SizeNS : h != null ? Cursors.Hand : Cursors.Default;
                 var hd = DayAt(e.Location);
                 if (hd != hoverDay) { hoverDay = hd; Invalidate(); }
             }
             base.OnMouseMove(e);
         }
+
+        /// <summary>끄는 동안 놓일 자리 계산</summary>
+        void Track(Point p)
+        {
+            if (mode == Mode.Create)
+            {
+                var t = TimeAt(p); if (t == null) return;
+                var day = createAt.Date; var tt = day.Add(t.Value - t.Value.Date);      // 그은 날(옆 칸으로 가도 그날)
+                DateTime a = tt < createAt ? tt : createAt, b = tt < createAt ? createAt : tt;
+                b = Cap(b.AddMinutes(30), day);
+                SetGhost(true, a, b, false, null);
+                return;
+            }
+            var ev = downHit.E;
+            if (mode == Mode.Resize)
+            {
+                var t = TimeAt(p); if (t == null) return;
+                var day = downHit.Day; var end = day.Add(t.Value - t.Value.Date);
+                if (end < ev.Start.AddMinutes(30)) end = ev.Start.AddMinutes(30);
+                SetGhost(true, ev.Start, Cap(end, day), false, null);
+                return;
+            }
+            // 옮기기: 종일 줄 ↔ 시간 칸을 넘나들면 종일 ↔ 시간 일정으로 바뀜
+            if (InAllDayRow(p) || p.Y < HeadH)
+            {
+                var d = DayAt(p); if (d == null) return;
+                if (ev.AllDay) { var nd = ev.Start.Date.AddDays((d.Value - downHit.Day).Days); SetGhost(true, nd, nd.Add(ev.End - ev.Start), true, null); }
+                else SetGhost(true, d.Value, d.Value.AddDays(1), true, null);
+            }
+            else
+            {
+                if (ev.AllDay || downHit.AllDay)
+                {
+                    var t = TimeAt(p); if (t == null) return;
+                    SetGhost(true, t.Value, Cap(t.Value.AddHours(1), t.Value.Date), false, null);
+                }
+                else
+                {
+                    var t = TimeAt(p, grabOffsetMin); if (t == null) return;
+                    var dur = ev.End - ev.Start; if (dur.TotalMinutes < 30) dur = TimeSpan.FromMinutes(30);
+                    SetGhost(true, t.Value, t.Value + dur, false, null);
+                }
+            }
+        }
+
         protected override void OnMouseLeave(EventArgs e) { if (hoverDay != null) { hoverDay = null; Invalidate(); } base.OnMouseLeave(e); }
 
         protected override void OnMouseUp(MouseEventArgs e)
@@ -356,14 +460,15 @@ namespace TaePlan
             {
                 if (dragging)
                 {
-                    var h = downHit; var to = dropAt;
-                    dragging = false; downHit = null; dropAt = null; Cursor = Cursors.Default; Invalidate();
-                    if (to.HasValue)
-                    {
-                        if (h.E.AllDay) { var nd = h.E.Start.Date.AddDays((to.Value.Date - h.Day).Days); if (nd != h.E.Start.Date && EventMovedTo != null) EventMovedTo(h.E, nd); else if (EventClicked != null) EventClicked(h.E); }
-                        else if (to.Value != h.E.Start && EventMovedTo != null) EventMovedTo(h.E, to.Value);
-                        else if (EventClicked != null) EventClicked(h.E);
-                    }
+                    var h = downHit; var m = mode; bool on = gOn; DateTime s0 = gS, e0 = gE; bool all = gAll;
+                    dragging = false; downHit = null; mode = Mode.None; Cursor = Cursors.Default; SetGhost(false);
+                    if (!on) { }
+                    else if (m == Mode.Create) { if (RangeCreated != null) RangeCreated(s0, e0); }
+                    else if (m == Mode.Resize) { if (e0 != h.E.End && EventRetimed != null) EventRetimed(h.E, h.E.Start, e0, false); }
+                    else if (all != h.E.AllDay) { if (EventRetimed != null) EventRetimed(h.E, s0, e0, all); }
+                    else if (h.E.AllDay) { if (s0.Date != h.E.Start.Date && EventMovedTo != null) EventMovedTo(h.E, s0.Date); else if (EventClicked != null) EventClicked(h.E); }
+                    else if (s0 != h.E.Start && EventMovedTo != null) EventMovedTo(h.E, s0);
+                    else if (EventClicked != null) EventClicked(h.E);
                 }
                 else
                 {
@@ -372,7 +477,7 @@ namespace TaePlan
                     if (day.HasValue) { Selected = day.Value; Invalidate(); if (DayClicked != null) DayClicked(day.Value); }
                     if (h != null && EventClicked != null) EventClicked(h.E);
                 }
-                downHit = null;
+                downHit = null; mode = Mode.None;
             }
             else if (e.Button == MouseButtons.Right)
             {
@@ -382,6 +487,29 @@ namespace TaePlan
                 else if (day.HasValue && DayMenu != null) { Selected = day.Value; Invalidate(); if (DayClicked != null) DayClicked(day.Value); DayMenu(day.Value, e.Location); }
             }
             base.OnMouseUp(e);
+        }
+
+        // ── 밖에서 끌어 놓기(메모 줄 · 다른 프로그램의 글) ─────
+        protected override void OnDragEnter(DragEventArgs e) { OnDragOver(e); base.OnDragEnter(e); }
+        protected override void OnDragOver(DragEventArgs e)
+        {
+            string t = DropText.From(e.Data);
+            var p = PointToClient(new Point(e.X, e.Y));
+            if (t == null || DayAt(p) == null) { e.Effect = DragDropEffects.None; SetGhost(false); return; }
+            e.Effect = DragDropEffects.Copy; mode = Mode.Drop;
+            string title = DropText.Title(t);
+            if (InAllDayRow(p) || p.Y < HeadH) { var d = DayAt(p).Value; SetGhost(true, d, d.AddDays(1), true, title); }
+            else { var s0 = TimeAt(p); if (s0 == null) return; var a = s0.Value.AddMinutes(-(s0.Value.Minute % 30)); SetGhost(true, a, Cap(a.AddHours(1), a.Date), false, title); }
+        }
+        protected override void OnDragLeave(EventArgs e) { mode = Mode.None; SetGhost(false); base.OnDragLeave(e); }
+        protected override void OnDragDrop(DragEventArgs e)
+        {
+            OnDragOver(e);
+            string t = DropText.From(e.Data);
+            bool on = gOn; DateTime s0 = gS, e0 = gE; bool all = gAll;
+            mode = Mode.None; SetGhost(false);
+            if (on && t != null && TextDropped != null) TextDropped(t, s0, e0, all);
+            base.OnDragDrop(e);
         }
 
         protected override void OnMouseDoubleClick(MouseEventArgs e)

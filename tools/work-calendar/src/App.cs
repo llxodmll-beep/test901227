@@ -37,7 +37,7 @@ namespace TaePlan
 
         public App(bool demo)
         {
-            Demo = demo;
+            Demo = demo; DemoTrace.On = demo;
             ui = new Control(); ui.CreateControl();
             Directory.CreateDirectory(DataDir);
             IBackend b;

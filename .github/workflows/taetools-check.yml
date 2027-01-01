@@ -243,6 +243,14 @@ jobs:
           Get-Content "$env:LOCALAPPDATA\TaePlan\error.log" -ErrorAction SilentlyContinue
           "MEMOTEST fails=$fails"
           if ($fails -gt 0) { exit 1 }
+      - name: Week drag test (calendar, real mouse)
+        if: ${{ !inputs.only_latest }}
+        shell: pwsh
+        run: |
+          . ./tools/tae-tools/dragtest.ps1 -Exe (Resolve-Path install\TaeTools.exe).Path -ShotDir shots
+          "--- error.log ---"
+          Get-Content "$env:LOCALAPPDATA\TaeTools\error.log" -ErrorAction SilentlyContinue
+          if ($script:fail -gt 0) { exit 1 }
       - name: Law find test (keyboard, mouse, favorites)
         if: ${{ !inputs.only_latest }}
         shell: pwsh

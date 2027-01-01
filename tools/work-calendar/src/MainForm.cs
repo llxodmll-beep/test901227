@@ -126,6 +126,11 @@ namespace TaePlan
             week.SlotDoubleClicked += t => NewEventAt(t);
             week.EventClicked += e => Edit(e);
             week.EventMovedTo += MoveEvTo;
+            week.EventRetimed += Retime;
+            week.RangeCreated += (a, b) => { DemoTrace.T("range " + a.ToString("yyyy-MM-dd HH:mm") + " " + b.ToString("HH:mm")); Edit(new Ev { AllDay = false, Start = a, End = b, Color = Cat.GColor[Cat.OTHER] }); };
+            week.TextDropped += (t, a, b, all) => AddDropped(t, a, b, all);
+            month.TextDropped += (t, d) => AddDropped(t, d, d.AddDays(1), true);
+            memoPanel.DragOut += () => Note(weekMode ? "달력의 시간 칸에 놓으면 1시간 일정, 맨 위 「종일」 줄에 놓으면 하루 종일 일정이 됩니다" : "날짜 칸에 놓으면 그 날 일정이 됩니다(주간 보기에서는 시간 칸에)");
             week.EventMenu += (e, p) => { menuEv = e; ShowEvMenu(week, p); };
             week.DayMenu += (d, p) => { menuDay = d; dayMenu.Show(week, p); };
             week.MouseWheel += (s, e) => GoMonth(e.Delta > 0 ? -1 : 1);
@@ -165,7 +170,12 @@ namespace TaePlan
                 "· 장소: @3층   · 분류: #교육 #회의 #보고 #출장 #개인\n\n" +
                 "예)  내일 14시 드론 TF 회의 @3층\n      12/18부터 5근무일 결과보고 마감\n      매주 월 10시 팀 회의\n\n" +
                 "Enter 전에 칸 오른쪽에 들어갈 날짜가 미리 보입니다. 쉬는 날이면 주황으로 알려 줍니다.\n" +
-                "날짜를 안 쓰면 달력에서 고른 날에 넣습니다.", "업무 달력"));
+                "날짜를 안 쓰면 달력에서 고른 날에 넣습니다.\n\n" +
+                "[끌어서 넣기 · 주간 보기]\n" +
+                "· 메모의 한 줄을 잡고 달력으로 끌어 놓으면 그 시각에 1시간 일정이 됩니다(맨 위 「종일」 줄 = 하루 종일).\n" +
+                "· 빈 시간 칸을 누른 채 아래로 그으면 그 시간만큼 새 일정을 만듭니다.\n" +
+                "· 일정의 아래 끝을 잡고 끌면 끝나는 시각이 바뀝니다.\n" +
+                "· 일정을 「종일」 줄 ↔ 시간 칸으로 옮기면 하루 종일 ↔ 시간 일정으로 바뀝니다.", "업무 달력"));
             Theme.DarkMenu(moreMenu);
             moreMenu.Font = Font;
 
@@ -317,7 +327,13 @@ namespace TaePlan
         int headLeft;                        // 달 제목 · 넘기기 단추가 끝나는 곳
         Rectangle titleHitR; bool hotTitle;
 
-        public void DemoWeek() { SetWeekMode(true, false); }
+        public void DemoWeek()
+        {
+            SetWeekMode(true, false);
+            var t = new Timer { Interval = 1500 };
+            t.Tick += (s, e) => { t.Stop(); t.Dispose(); DemoTrace.T(memoPanel.Geo(1)); week.Invalidate(); };
+            t.Start();
+        }
         public void DemoQuick(string t) { quick.Box.Text = t; quick.Box.Focus(); quick.Box.SelectionStart = t.Length; UpdatePreview(); }
 
         public void OpenJump()
@@ -679,6 +695,33 @@ namespace TaePlan
             var e = new Ev { AllDay = false, Start = t, End = t.AddHours(1), Color = Cat.GColor[Cat.OTHER] };
             Edit(e);
         }
+        /// <summary>주간 보기: 아래 끝을 끌어 길이 바꾸기 · 종일 줄 ↔ 시간 칸으로 옮기기</summary>
+        void Retime(Ev e, DateTime s, DateTime en, bool all)
+        {
+            if (e == null || !e.Editable || !app.EnsureConnected()) return;
+            var c = e.Clone();
+            c.Start = s; c.End = en; c.AllDay = all;
+            DemoTrace.T("retime " + c.CleanTitle + " " + (all ? "all " + s.ToString("yyyy-MM-dd") : s.ToString("yyyy-MM-dd HH:mm") + " " + en.ToString("HH:mm")));
+            app.Store.Save(c, null, err =>
+            {
+                if (err != null) { Note("바꾸지 못했습니다: " + err); return; }
+                Note(c.CleanTitle + " → " + c.Start.ToString("M/d") + "(" + Quick.WdName(c.Start) + ") " + (all ? "종일" : c.Start.ToString("H:mm") + "–" + c.End.ToString("H:mm")));
+            });
+        }
+
+        /// <summary>메모 줄 · 다른 프로그램 글을 달력에 놓음 → 바로 일정(고치려면 일정을 누름)</summary>
+        void AddDropped(string text, DateTime s, DateTime en, bool all)
+        {
+            if (!app.EnsureConnected()) return;
+            var ev = DropText.ToEv(text, s, en, all);
+            DemoTrace.T("drop " + ev.Title + " | " + (all ? "all " + ev.Start.ToString("yyyy-MM-dd") : ev.Start.ToString("yyyy-MM-dd HH:mm") + " " + ev.End.ToString("HH:mm")) + (ev.Loc != "" ? " @" + ev.Loc : ""));
+            app.Store.Save(ev, null, err =>
+            {
+                if (err != null) { Note("넣지 못했습니다: " + err); return; }
+                Note("「" + ev.Title + "」 → " + ev.Start.ToString("M/d") + "(" + Quick.WdName(ev.Start) + ") " + (all ? "종일" : ev.Start.ToString("H:mm") + "–" + ev.End.ToString("H:mm")) + " · 고치려면 일정을 누르세요");
+            });
+        }
+
         /// <summary>주간 보기에서 끌어 옮김: 시간 일정은 새 시작 시각으로(길이 그대로), 하루 종일은 새 날짜로</summary>
         void MoveEvTo(Ev e, DateTime to)
         {

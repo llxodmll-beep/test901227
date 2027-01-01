@@ -233,6 +233,13 @@ namespace TaePlan
                 check(rp.Contains("3. 다가오는 마감") && rp.Contains("지정 신청 마감 (D-10)") && !rp.Contains("결과보고 마감 (D"), "주간 정리: 다가오는 마감 D-day");
                 var od = OverdueWin.Pick(evs, td);
                 check(od.Count == 1 && od[0].Title == "결과보고 마감", "기한 지난 마감: 끝낸 것 · 마감 아닌 것 · 아직 안 온 것은 뺌");
+                // 3.23: 끌어 넣은 글 → 일정
+                check(DropText.Title("  ☐ 결과보고서 검토\n둘째 줄") == "결과보고서 검토" && DropText.Title("- [ ] 공문 회신") == "공문 회신" && DropText.Title("! 외부강의 신고") == "외부강의 신고" && DropText.Title("1. 예산 정리") == "예산 정리", "끌어 넣기: 체크 표시 · 글머리 · 느낌표를 떼고 첫 줄만 제목으로");
+                check(DropText.Title("   \n  ") == "" && DropText.Title("☐ ") == "", "끌어 넣기: 빈 줄은 넣지 않음");
+                var dv = DropText.ToEv("☐ 드론 TF 회의 @3층 #회의", mon.AddHours(14), mon.AddHours(15), false);
+                check(dv.Title == "드론 TF 회의" && dv.Loc == "3층" && dv.Color == Cat.GColor[1] && dv.Start == mon.AddHours(14) && !dv.AllDay, "끌어 넣기: @장소 · #분류를 읽음, 시각은 놓은 자리");
+                var da = DropText.ToEv("12/20 외부강의 신고", mon.AddHours(9), mon.AddHours(10), true);
+                check(da.AllDay && da.Start == mon && da.End == mon.AddDays(1) && da.Title == "12/20 외부강의 신고", "끌어 넣기: 종일 줄에 놓으면 하루 종일, 글 속 날짜는 제목에 그대로");
                 check(GlanceWin.Hours(evs[0]) == 1 && GlanceWin.Days(evs[3]) == 3 && GlanceWin.Hours(evs[3]) == 0, "한 달 한눈에: 시간 · 날수 셈");
             }
 

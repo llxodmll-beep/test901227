@@ -78,6 +78,8 @@ namespace TaePlan
         public bool Folded;
         public int OpenHeight;
         public event Action FoldChanged;
+        public event Action DragOut;                 // 메모 줄을 달력 쪽으로 끌어 내기 시작함
+        string dragLine; Point dragDown; int dragCaret;
 
         int S(float v) { return (int)Math.Round(v * k); }
         const int HEAD = 44;
@@ -129,6 +131,30 @@ namespace TaePlan
             Box.KeyPress += (s, e) => lastKey = DateTime.Now;
             Box.KeyUp += (s, e) => lastKey = DateTime.Now;
             Box.MouseDown += OnBoxMouse;
+            // 3.23: 한 줄을 잡고 메모 칸 밖(달력)으로 끌어 내면 그 줄이 일정이 된다
+            Box.MouseDown += (s, e) =>
+            {
+                dragLine = null;
+                if (e.Button != MouseButtons.Left || Box.TextLength == 0 || Composing()) return;
+                int idx = Box.GetCharIndexFromPosition(e.Location);
+                int ls = LineStart(idx); string line = LineFrom(ls);
+                var lp = Box.GetPositionFromCharIndex(ls);
+                if (e.Y < lp.Y - S(4) || DropText.Title(line) == "") return;
+                dragLine = line; dragDown = e.Location; dragCaret = Box.SelectionStart;
+            };
+            Box.MouseMove += (s, e) =>
+            {
+                if (dragLine == null || e.Button != MouseButtons.Left) return;
+                if (Box.ClientRectangle.Contains(e.Location)) return;          // 칸 안에서는 글 고르기 그대로
+                var line = dragLine; dragLine = null;
+                Box.Capture = false; Box.Select(dragCaret, 0);
+                var d = new DataObject();
+                d.SetData(DropText.Format, line);
+                d.SetData(DataFormats.UnicodeText, DropText.Title(line));
+                if (DragOut != null) DragOut();
+                Box.DoDragDrop(d, DragDropEffects.Copy);
+            };
+            Box.MouseUp += (s, e) => dragLine = null;
             Box.LostFocus += (s, e) => { Flush(); if (memo.Pending) memo.Sync(); Invalidate(); };
             Box.GotFocus += (s, e) => Invalidate();
             Box.Cmd = keys =>
@@ -308,6 +334,16 @@ namespace TaePlan
                 if (line.Substring(ind + 1).Trim() == "") { ReplaceLine(li, line.Substring(0, ind)); return; }
                 Box.SelectedText = "\n" + line.Substring(0, ind) + MemoText.Box + " ";
             }
+        }
+
+        /// <summary>체험판 시험용: n 번째 줄(0부터) 글자 자리를 화면 좌표로</summary>
+        public string Geo(int n)
+        {
+            var t = Box.Text; int ls = 0;
+            for (int i = 0; i < n && ls >= 0; i++) { ls = t.IndexOf('\n', ls); if (ls >= 0) ls++; }
+            if (ls < 0) return "memogeo none";
+            var p = Box.PointToScreen(Box.GetPositionFromCharIndex(ls));
+            return "memogeo line=" + n + " x=" + p.X + " y=" + p.Y + " h=" + Box.Font.Height + " text=" + LineFrom(ls).Replace(" ", "_");
         }
 
         void OnBoxMouse(object sender, MouseEventArgs e)
