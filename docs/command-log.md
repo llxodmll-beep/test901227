@@ -530,3 +530,4 @@
 - 로고: 펌프차 · 구조공작차 · 지휘차 · 사다리차 앞문 한 자리, 그 문의 노란 칸은 뗌(`logo_door.py` 의 `door`).
 - 도구: `scene_live.py`(세 장면 움직임 — 지붕 위 불과 연기, 창과 문 안 불, 물줄기, 불티, 김. 멈춘 곳은 정지 그림으로 고정) · `judge_screens.py` · `goals_pics.py` · `stairs_comp.py` · `fire11_cards.py` · `fire11_room.py`.
 - 1 · 3쪽에는 현장 화재 그림이 없어 그대로 둠.
+- 12쪽(합격 조건) 펌프차 · 지휘차 앞문에도 로고(사용자 요청 「12쪽에도 로고 넣기」): `command-rest-e.webp`, 도구 `logo_p12.py`.
