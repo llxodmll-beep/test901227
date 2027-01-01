@@ -12,5 +12,5 @@ while True:
     b = cv2.imread(L[i % len(L)]); g = f.astype(np.float32).copy()
     for (x, y, w, h), (cx, cy, cw) in zip(SC, CR):
         ch = cw * h / w; p = cv2.warpAffine(b, np.float32([[w / cw, 0, -cx * w / cw], [0, h / ch, -cy * h / ch]]), (w, h), flags=cv2.INTER_AREA).astype(np.float32) * 1.06 + 4; g[y:y + h, x:x + w] = p
-    cv2.imwrite('%s/j_%04d.png' % (OUT, i), np.clip(f * hm + g * (1 - hm), 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1]); i += 1
+    cv2.imwrite('%s/j_%04d.jpg' % (OUT, i), np.clip(f * hm + g * (1 - hm), 0, 255).astype(np.uint8), [1, 96]); i += 1
 print(i, '장')

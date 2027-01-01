@@ -16,7 +16,7 @@ def door(I, wipe, keep, c, u, v, lit=.93, blur=.5):
         ups, dns = sm(ups), sm(dns); P = O.copy(); M = np.zeros((H, W), F)
         for j, x in enumerate(range(x0, x1 + 1)):
             a, b = cols[j][:2]; t = np.linspace(0, 1, b - a + 1)[:, None]; P[a:b + 1, x] = ups[j] * (1 - t) + dns[j] * t; M[a:b + 1, x] = 1
-        if keep: M[keep[1]:keep[3], keep[0]:keep[2]] = 0
+        for q in (keep if keep and isinstance(keep[0], tuple) else [keep] if keep else []): M[q[1]:q[3], q[0]:q[2]] = 0
         M = cv2.GaussianBlur(M, (0, 0), .6)[..., None]; I = np.uint8(np.clip(O * (1 - M) + P * M, 0, 255))
     S = 4; h, w = INC.shape[:2]; c, u, v = map(np.float64, (c, u, v)); r = int(max(np.abs(u).sum(), np.abs(v).sum())) + 4; X0, Y0 = int(c[0]) - r, int(c[1]) - r; n = 2 * r
     o = (c - u / 2 - v / 2 - (X0, Y0)) * S; A = np.float64([[u[0] / w * S, v[0] / h * S, o[0]], [u[1] / w * S, v[1] / h * S, o[1]]]); al = INC[..., 3:] / 255
