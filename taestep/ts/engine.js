@@ -457,7 +457,7 @@ const TS = (() => {
       /* 글 줄을 누르면 빈칸으로 간다(칸을 살짝 빗나가도 장이 넘어가지 않게). 다 맞혔거나 정답이 나온 뒤에는 전처럼 다음으로 */
       n.querySelector('.wfb-q').addEventListener('click', ev => { const x = ev.target.closest('input'); if (x && !x.readOnly) { ev.stopPropagation(); return; } const j = left(-1); if (open() || j == null) { if (x) { ev.stopPropagation(); } return; } ev.stopPropagation(); go(j); });
       F.draw(s); },
-    sync(n, c, step) { const s = n._fb; if (!s) return; const at = +c.ans > 0 && step >= +c.ans; if (s.at !== at) { s.at = at; if (!at) s.show = false; } if (step < (+c.step || 0) && n.contains(document.activeElement)) document.activeElement.blur(); WG.fill.draw(s); }
+    sync(n, c, step) { const s = n._fb; if (!s) return; const at = +c.ans > 0 && step >= +c.ans; if (s.at !== at) { s.at = at; if (!at) s.show = false; } if ((step < (+c.step || 0) || (+c.exit > 0 && step >= +c.exit)) && n.contains(document.activeElement)) document.activeElement.blur(); WG.fill.draw(s); }
   };
   WG.metronome = {
     html(e) { const b = Math.max(40, Math.min(220, Math.round(+e.bpm || 110))), d = (60 / b).toFixed(4);

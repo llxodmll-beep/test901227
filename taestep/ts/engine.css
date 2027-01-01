@@ -1380,3 +1380,7 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .wfb-s { margin-left: 10px; font-weight: 700; color: var(--title); }
 .pkg-rd .wfb { position: static; font-size: 22px; gap: 14px; } .pkg-rd .wfb-ui { font-size: 17px; gap: 8px; } .pkg-rd .wfb-ui button { min-height: 46px; padding: 0 16px; } .pkg-rd .wfb-b input { height: 46px; } .pkg-rd .wfb-s { margin-left: 4px; }
 .wfb.noui .wfb-ui { display: none; } .wfb-h { display: none; } .pkg-rd .wfb-h { display: block; font-size: 18px; font-weight: 700; opacity: .85; }
+.ts-live .ts-el.out .wfb { visibility: hidden; transition: visibility 0s .5s; } /* 사라진 빈칸이 눌리거나 커서를 받지 않게 */
+/* 나중에 사라지는 빈칸은 정답과 같은 자리에 겹쳐 둔다 — 인쇄 · 작은 그림에서는 빼고, 편집 화면에서는 흐리게 */
+.ts-slide:not(.ts-live .ts-slide) .ts-el[data-exit] .wfb { display: none; }
+#view:not(.ts-live) .ts-slide .ts-el.ts-el[data-exit] .wfb { display: flex; opacity: .22; }
