@@ -19,7 +19,7 @@ def box(k,i):
     q=T[k]; r=q.get(str(i))
     if r is None and not k.startswith('bus'): j=min(q,key=lambda n:abs(int(n)-i)); r=q[j] if abs(int(j)-i)<=6 else None      # 추적 끝에서 몇 장 모자랄 때
     return r
-BDG=os.environ.get('BADGE')      # 1: 차량 로고 · 헬멧 새매(uv_badge.py)까지
+MT=None; BDG=os.environ.get('BADGE')      # 1: 차량 로고 · 헬멧 새매(uv_badge.py)까지
 def bus(I,i):
     I=bus_(I,i)
     if BDG:
@@ -68,7 +68,9 @@ if os.path.exists('lab.json'): LB={n:{int(j):v for j,v in P.items()} for n,P in 
 top=lambda k,i:(lambda q:((q[0]+q[2])/2,q[1]))(box(k,i))
 def shot(I,i,cap=True):
     """원본 i 번째 낱장(0부터)에 표시를 얹는다"""
-    I=face(bus(I,i),i); t=i/30; im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im)
+    I=face(bus(I,i),i); t=i/30
+    if BDG and 1187<=i<=1290: import uv_mouth; I=uv_mouth.put(I,i,i-uv_mouth.SAY if MT is None else MT)      # 말하는 입(uv_mouth.py)
+    im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im)
     if 693<=i<=786:      # 자막: 창고 · 노동자 → 공장 · 작업자
         a=E(i,690,694)*(1-E(i,782,786)); lab(d,CX,CY,'공장 안에 고립된 작업자 2명',(20,22,28),a,w=CW,h=CH)
     if 850<=i<=985:
