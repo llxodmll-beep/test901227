@@ -2,13 +2,14 @@
   불은 노란 불꽃 자리만 흘리고 주황 선반 가로대는 그대로 둔다(가로대도 주황이라 색만으로 고르면 함께 출렁인다).   python live_prio.py still | <몇째> <갈래 수>  (낱장 x4/r/)"""
 import sys, os, cv2, numpy as np
 cv2.setNumThreads(1); os.chdir('/tmp/claude-0/s/181949613437/scratchpad/x4'); F = np.float32; W, H, N = 1456, 1092, 240; K = W / 1448; TP = 6.2832
-I = F(cv2.resize(cv2.imread('e1/out.png'), (W, H), interpolation=cv2.INTER_LANCZOS4)); Y, X = np.mgrid[0:H, 0:W].astype(F); B, G, R = I[..., 0], I[..., 1], I[..., 2]
+I = F(cv2.resize(cv2.imread('../x7/h1/out.png'), (W, H), interpolation=cv2.INTER_LANCZOS4)); Y, X = np.mgrid[0:H, 0:W].astype(F); B, G, R = I[..., 0], I[..., 1], I[..., 2]
 bl = lambda m, s: cv2.GaussianBlur(F(m), (0, 0), s)
 def reg(P, b): m = np.zeros((H, W), F); cv2.fillPoly(m, [np.int32(np.array(P) * K)], 1.); return bl(m, b) if b else m
 u8 = lambda a: np.uint8(np.clip(a, 0, 255))
 # 손 흔드는 팔: 따로 떼어 어깨를 축으로 돌린다
 PV = (1088 * K, 428 * K); bx = np.s_[int(290 * K):int(480 * K), int(945 * K):int(1125 * K)]
-g = np.full((H, W), cv2.GC_BGD, np.uint8); g[reg([(962, 306), (1012, 306), (1022, 362), (1062, 385), (1098, 400), (1100, 455), (1070, 452), (1015, 405), (975, 372)], 0) > .5] = cv2.GC_PR_FGD
+g = np.full((H, W), cv2.GC_BGD, np.uint8); g[reg([(950, 300), (1016, 300), (1024, 362), (1062, 385), (1098, 400), (1100, 455), (1070, 452), (1015, 405), (980, 378), (952, 366)], 0) > .5] = cv2.GC_PR_FGD
+for p, q in (((966, 352), (984, 357)), ((968, 331), (986, 345)), ((975, 319), (991, 340)), ((988, 314), (998, 340)), ((1007, 333), (1006, 352))): cv2.line(g, tuple(int(v * K) for v in p), tuple(int(v * K) for v in q), cv2.GC_FGD, 3)      # 손가락 다섯을 빠뜨리지 않는다
 g[reg([(985, 335), (1008, 335), (1016, 372), (1090, 415), (1085, 432), (1012, 385), (985, 360)], 0) > .5] = cv2.GC_FGD; m1, m2 = np.zeros((1, 65)), np.zeros((1, 65)); gb = g[bx].copy(); cv2.grabCut(u8(I)[bx].copy(), gb, None, m1, m2, 6, cv2.GC_INIT_WITH_MASK)
 ARM = np.zeros((H, W), F); ARM[bx] = np.isin(gb, (1, 3)); ARM = bl(ARM, .9); hole = np.uint8((cv2.dilate(ARM, np.ones((5, 5))) > .1) & (X < 1078 * K)) * 255; BG = F(cv2.inpaint(u8(I), hole, 5, cv2.INPAINT_TELEA)); PRE = I * ARM[..., None]
 def wave(o, t):
