@@ -22,7 +22,7 @@ def soft(x0,y0,x1,y1,b=16):
     m=np.zeros((H,W),f32); m[int(y0+b):int(y1-b),int(x0+b):int(x1-b)]=1; return cv2.GaussianBlur(m,(0,0),b*.45)
 class Pair:   # A(기준) ↔ B(반 초 뒤). R=[(상자1664, 곡선이름)]
     def __init__(s,A,Bp,R,mt=None):
-        s.A=A; B=cv2.imread(f'../ct/{Bp}/out.png'); B=cv2.resize(B,(W,H),interpolation=4).astype(f32); b=cv2.GaussianBlur(B,(0,0),1.3); B=np.clip(B*1.35-b*.35,0,255); s.R=[]; s.mt=mt
+        s.A=A; B=cv2.imread(f'../ct3/{Bp}/out.png'); B=cv2.resize(B,(W,H),interpolation=4).astype(f32); b=cv2.GaussianBlur(B,(0,0),1.3); B=np.clip(B*1.35-b*.35,0,255); s.R=[]; s.mt=mt
         for (x0,y0,x1,y1),c in R:
             x0,y0,x1,y1=[int(v*K) for v in(x0,y0,x1,y1)]; x1=min(x1,W); y1=min(y1,H); a=A[y0:y1,x0:x1]; bb=B[y0:y1,x0:x1]; g=lambda q:cv2.cvtColor(np.clip(q,0,255).astype(np.uint8),6)
             d=cv2.DISOpticalFlow_create(2); d.setFinestScale(0); ab=d.calc(g(a),g(bb),None); ba=d.calc(g(bb),g(a),None); ab=cv2.GaussianBlur(ab,(0,0),2.5); ba=cv2.GaussianBlur(ba,(0,0),2.5)
@@ -60,7 +60,7 @@ def bend(I,a,Z):   # Z=[(zone, 각도(도), dx, dy)]
         a2=cv2.remap(a,SX.astype(f32),SY.astype(f32),1); i2=cv2.remap(I*a[...,None],SX.astype(f32),SY.astype(f32),2)/np.maximum(cv2.remap(a,SX.astype(f32),SY.astype(f32),2),.05)[...,None]; q=(a2>.02)[...,None]; I[y0:y1,x0:x1]=np.where(q,np.clip(i2,0,255),I[y0:y1,x0:x1]); a[y0:y1,x0:x1]=a2
     return I,a
 def nodc(t,a,d=.35,h=.15): return float(ease((t-a)/d)*(1-ease((t-a-d-h)/(d+.1))))
-ADD=dict(s6a={0:[[(740,372),(772,350),(805,343),(842,342),(847,350),(840,357),(808,366),(780,392)]]},s5b={1:[[(1400,170),(1470,146),(1512,172),(1536,215),(1541,262),(1400,262)]]})
+ADD=dict(s8a={2:[[(944,352),(938,372),(938,345),(944,326),(955,312),(970,305),(1000,306),(1020,318),(1032,338),(1037,360),(1039,372),(960,372)]]},s6a={0:[[(740,372),(772,350),(805,343),(842,342),(847,350),(840,357),(808,366),(780,392)]]},s5b={1:[[(1400,170),(1470,146),(1512,172),(1536,215),(1541,262),(1400,262)]]})
 def matte(k,no=()):
     z=np.load(f'mt_{k}.npz'); L=[]
     for j,f in enumerate(z.files):
@@ -129,7 +129,7 @@ def w1(t,z,al=0.):   # al=1 이면 4나 와 같은 자리
     I,m=get('W1',W1); I=burn(I,m,t); I=haze(I,t,470,.42); cx,cy=824*K,547*K; M=Mv(z,960+(cx-960)*ease((z-1)/1.1),540+(cy-540)*ease((z-1)/1.1)); return wp(I,M)
 # 4가의 두 사람 자리(1664): 왼 (725,540) 오른 (850,500) ↔ 4나 (555,?) — 확대가 이어지게 비율만 맞춘다
 def arm4(A,P):   # 흔드는 팔을 떼고, 팔 뒤는 팔이 비켜난 그림(v4b)에서 가져온다
-    B=np.clip(cv2.resize(cv2.imread('../ct/v4b/out.png'),(W,H),interpolation=4).astype(f32),0,255); x0,y0,x1,y1=1150,0,1540,440; c=A[y0:y1,x0:x1].astype(np.uint8); m=np.full(c.shape[:2],3,np.uint8); near_=np.zeros(m.shape,np.uint8)
+    B=np.clip(cv2.resize(cv2.imread('../ct3/v4b/out.png'),(W,H),interpolation=4).astype(f32),0,255); x0,y0,x1,y1=1150,0,1540,440; c=A[y0:y1,x0:x1].astype(np.uint8); m=np.full(c.shape[:2],3,np.uint8); near_=np.zeros(m.shape,np.uint8)
     for q in [[(1428,30),(1428,140)],[(1396,40),(1410,100)],[(1458,40),(1445,100)],[(1486,60),(1460,100)],[(1360,104),(1410,135)],[(1440,130),(1440,200),(1400,240),(1330,320),(1270,380)],[(1430,230),(1370,320),(1300,400)],[(1390,190),(1300,290),(1220,330)]]:
         p=[np.array([(x-x0,y-y0) for x,y in q],np.int32)]; cv2.polylines(m,p,False,1,8); cv2.polylines(near_,p,False,1,96)
     m[(near_==0)&(m!=1)]=0; cv2.setRNGSeed(1); cv2.grabCut(c,m,None,np.zeros((1,65)),np.zeros((1,65)),6,cv2.GC_INIT_WITH_MASK); f=((m==1)|(m==3)).astype(np.uint8); f=cv2.morphologyEx(f,cv2.MORPH_OPEN,np.ones((3,3),np.uint8)); n,l,st,_=cv2.connectedComponentsWithStats(f); f=(l==1+np.argmax(st[1:,4])).astype(np.uint8); a=np.zeros((H,W),f32); a[y0:y1,x0:x1]=f
@@ -152,7 +152,7 @@ def scN(t,d):
     e=1-(1-min(1,t/.7))**3; I,_=w2(t,1.0+.13*e+.05*t/d); I=rush(I,.10*(1-min(1,t/.35))**2); I=embers(I,t+5,54,5,1.1); return sub(I,'창고 안에 고립된 노동자 2명',fade(t,.35,d-.05))
 # ── 5장면
 def walker():
-    i,a=key('m5x/out.png' if os.path.exists('../ct/m5x/out.png') else 'm5w/out.png'); n=nd_label(a>.5); L=[]
+    i,a=key('m5x/out.png' if os.path.exists('../ct3/m5x/out.png') else 'm5w/out.png'); n=nd_label(a>.5); L=[]
     for sl in n: y,x=sl; q=cut_(i,a,x.start-6,y.start-6,x.stop+6,y.stop+6); L.append(q)
     L.sort(key=lambda q:(q['y']>400,q['x'])); return align(L)
 def nd_label(m):
@@ -181,7 +181,7 @@ def stamp(I,q,M,refl=0.,foot=None):   # 조각을 M(2x3) 으로 찍는다. refl:
         R=np.array([[1,0,0],[0,-.55,foot*1.55]],np.float64); R=(np.vstack([M,[0,0,1]])@np.vstack([R,[0,0,1]]))[:2]; a=cv2.GaussianBlur(cv2.warpAffine(q[1],R,(W,H),flags=1),(0,0),5)[...,None]; c=cv2.GaussianBlur(cv2.warpAffine(q[0],R,(W,H),flags=1),(0,0),5); I*=1-a*refl; I+=c*refl*.55
     a=np.clip(cv2.warpAffine(q[1],M,(W,H),flags=1),0,1)[...,None]; I*=1-a; I+=np.clip(cv2.warpAffine(q[0],M,(W,H),flags=1),0,255); return I
 def capt5():
-    p='m5r/out.png' if os.path.exists('../ct/m5r/out.png') else 'm5o/out.png'; i,a=key(p); return i*a[...,None],a.astype(f32)
+    p='m5r/out.png' if os.path.exists('../ct3/m5r/out.png') else 'm5o/out.png'; i,a=key(p); return i*a[...,None],a.astype(f32)
 def p5(t,wt):   # wt: 걷기 시작 뒤 시간
     I=shot('P5').anim(t); c=get('c5',capt5); r=.35*np.sin(t*2.2)*np.pi/180; M=np.array([[1,r,-r*1040],[0,1+.003*np.sin(t*2.6),-1040*.003*np.sin(t*2.6)]],np.float64); stamp(I,c,M,.32,1046)
     L=get('walk',walker); T=3.5; u=float(np.clip(wt/T,0,1)); u=u-.12*np.sin(np.pi*2*u)/6; Z=9.6+(5.05-9.6)*u; yf=400+3020/Z; q=(yf-400)/580; s=490*q/508; x=1290-300*u-20*np.sin(np.pi*u); dist=(9.6-Z)*1.22; ph=dist/1.40*8
@@ -198,12 +198,22 @@ def scO(t,d):   # 4나 → 4가 → 문 → 5가 로 빠져나온다
     q=(p-.5)/.5; z=float(np.exp(np.log(7.)*(1-q))); I,_,_=p5(t+20,0.); I=wp(I,Mv(max(z,1.02),565*K+(960-565*K)*ease((q-.35)/.65),262*K+(540-262*K)*ease((q-.35)/.65))); dk=1-float(ease(q/.3)); return I*(1-dk)+inside(t+9)*dk
 def scP(t,d):
     I,a,b=p5(t+20+T0['O'][1],t+.05); z=1.02+.07*float(ease(t/d)); M=Mv(z,960-50*ease(t/d),540+30*ease(t/d)); I=wp(I,M); m=lambda q:M@np.array([q[0],q[1],1.]); x,y=m(b); I=tag(I,x,y-6,'선착대장',fade(t,.35,d+1)); x,y=m(a); return tag(I,x,y-6,'지휘대장',fade(t,.9,d+1))
-def two(k,mk,no,vb,R):   # 앞사람 떼어 놓은 장면 한 벌
-    A=shot_img(k); L=matte(mk,no); m=np.max(L,0); return dict(P=Pair(A,vb,R),L=L,m=m,bg=plate(A,m))
+def clean(A,m,d):   # 사람을 뺀 그림(Codex)을 자리 · 밝기 맞춰 앞사람 뒤에만 넣는다
+    B=cv2.resize(cv2.imread(f'../ct3/{d}/out.png'),(W,H),interpolation=4).astype(f32); g=lambda q:cv2.GaussianBlur(cv2.cvtColor(np.clip(q,0,255).astype(np.uint8),6),(0,0),1.5); hole=cv2.dilate((m>.02).astype(np.uint8),np.ones((31,31)))
+    Mx=np.eye(2,3,dtype=f32)
+    try: _,Mx=cv2.findTransformECC(g(A),g(B),Mx,cv2.MOTION_AFFINE,(3,80,1e-5),(1-hole)*255,5)
+    except cv2.error: pass
+    print('자리 맞춤',d,np.round(Mx,3).tolist(),flush=True); B=cv2.warpAffine(B,Mx,(W,H),flags=cv2.INTER_CUBIC|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REFLECT); b=cv2.GaussianBlur(B,(0,0),1.3); B=np.clip(B*1.35-b*.35,0,255)
+    o=(1-hole).astype(f32)[...,None]; lo=lambda q:cv2.GaussianBlur(q,(0,0),40); B=B+np.clip(lo((A-B)*o)/np.maximum(lo(np.repeat(o,3,2)),.02),-5,5)
+    df=cv2.GaussianBlur(np.abs(A-B).max(2),(0,0),1.5)>16; df=cv2.dilate(df.astype(np.uint8),np.ones((13,13)))*cv2.dilate((m>.02).astype(np.uint8),np.ones((171,171)))
+    if d=='b7': df[262:365,575:702]=0; df[:,:560]=0      # 뒤돌아보는 대원의 헬멧은 그대로
+    w=cv2.GaussianBlur((cv2.dilate((m>.02).astype(np.uint8),np.ones((15,15)))|df).astype(f32),(0,0),3)[...,None]; return np.clip(A*(1-w)+B*w,0,255).astype(f32)
+def two(k,mk,no,vb,R,cl=None):   # 앞사람 떼어 놓은 장면 한 벌
+    A=shot_img(k); L=matte(mk,no); m=np.max(L,0); return dict(P=Pair(A,vb,R),L=L,m=m,bg=clean(A,m,cl) if cl else plate(A,m))
 def lay(k,o,t,Cv,z,cx,cy,rot,par=1.03,dx=0,Z=()):   # 바탕(불 · 연기) + 앞사람(조금 더 크게)
     fg,m=bend(o['P'].at(Cv),o['m'],Z); B=anim_on(k,o['bg'],t); M0=Mv(z,cx,cy,rot); I=wp(B,M0); M1=Mv(z,cx,cy,rot,par,cx,1080,dx); return over(I,fg,m,M1),M1
 def scQ(t,d):
-    o=get('Q5',lambda:two('Q5','s5b',(),'v5b',[((520,262,590,345),'mouth')])); p=ease(t/d); nod=nodc(t,1.5); h1=get('h5a',lambda:head(330,588,265,335,(440,360))); h2=get('h5b',lambda:head(1090,1480,255,335,(1260,350))); sp=np.sin(t*4.1)*.6+np.sin(t*7.3)*.4
+    o=get('Q5',lambda:two('Q5','s5b',(),'v5b',[((520,262,590,345),'mouth')],'b5')); p=ease(t/d); nod=nodc(t,1.5); h1=get('h5a',lambda:head(330,588,265,335,(440,360))); h2=get('h5b',lambda:head(1090,1480,255,335,(1260,350))); sp=np.sin(t*4.1)*.6+np.sin(t*7.3)*.4
     I,M=lay('Q5',o,t+30,dict(mouth=talk(t,2)),1.05+.13*p,900-60*p,500-10*p,.4-.6*p,1.0+.035*p,-6*p,[(h1,.9*sp,0,1.5*sp),(h2,-3.2*nod-.3*np.sin(t*2),0,3*nod)]); return I
 def scR(t,d):
     o=get('R6',lambda:two('R6','s6a',(),'v6a',[])); p=ease(t/d); arm=float(ease((t-.12)/.38)); arm=15*(1-arm)+2.6*arm*np.sin(max(0,t-.9)*6.4)*(1-float(ease((t-2.4)/.5))); az=get('a6',lambda:zone([(500,335),(560,300),(640,280),(760,270),(770,340),(655,385),(560,470),(490,470)],(505,390),10,120)); h1=get('h6a',lambda:head(330,560,235,300,(430,330))); h2=get('h6b',lambda:head(1090,1500,250,330,(1290,350))); nod=nodc(t,2.55); sp=np.sin(t*4.3)*.6+np.sin(t*7.1)*.4
@@ -215,8 +225,8 @@ def scT(t,d):
     for i,(x,y) in enumerate([(610,362),(700,366),(850,316),(960,318),(1040,342),(1110,342),(1200,322),(1290,322)]): glow(B,x,y,34,t,i,.8)
     cx,cy=960+300*zz,540-190*zz; rot=.3-.5*zz; I=wp(B,Mv(z,cx,cy,rot)); M1=Mv(z,cx,cy,rot,1+.05*zz,1500,900); I=over(I,fg,m,M1); x,y=M1@np.array([1530,80,1.]); I=tag(I,x+250,max(y+40,130),'지휘대장',fade(t,.3,1.55)); return sub(I,'“지금부터 내가 지휘한다”',fade(t,1.5,d-.05))
 def scU(t,d):
-    o=get('U7',lambda:two('U7','s7a',(),'v7a',[((935,215,1010,262),'mouth')])); p=ease(t/d)
-    if 'hp' not in o: o['hp']=Pair(o['bg'],'v7a',[((235,240,905,790),'lean')])
+    o=get('U7',lambda:two('U7','s7a',(),'v7a',[((935,215,1010,262),'mouth')],'b7')); p=ease(t/d)
+    if 'hp' not in o: o['hp']=Pair(o['bg'],'v7a',[((235,240,712,790),'lean')])
     az=get('a7',lambda:zone([(590,130),(730,140),(800,180),(900,215),(905,330),(840,350),(700,285),(590,260)],(900,275),18,130)); h1=get('h9',lambda:head(880,1065,185,238,(975,250))); sp=np.sin(t*4.1)*.6+np.sin(t*6.9)*.4; arm=-7*(.5-.5*np.cos(max(0,t-.3)*5.0))*(1-float(ease((t-2.7)/.4))); fg,m=bend(o['P'].at(dict(mouth=talk(t,5))),o['m'],[(az,arm,0,0),(h1,.9*sp,0,1.*sp)]); hb=o['hp'].at(dict(lean=.12+.10*np.sin(t*7.1)+.05*np.sin(t*12.7))); B=anim_on('U7',hb,t+50); z=1.05+.08*p; cx,cy=900+60*p,560-20*p; I=wp(B,Mv(z,cx,cy,-.4+.7*p)); M1=Mv(z,cx,cy,-.4+.7*p,1+.045*p,1090,1080,8*p); I=over(I,fg,m,M1); x,y=M1@np.array([1215,190,1.]); return tag(I,x+180,y+20,'단위지휘관',fade(t,.35,d+1),'선착대장이 맡음')
 # ── 7나: 달려온다
 def runners():
@@ -244,8 +254,8 @@ def scV(t,d):
             for sg in(-1,1): spray(I,(u/.55+.02)/3.1,fx,fy,s*.55,.8*(1-u/.55),sg)
     e=ease(p); z=1.03+.06*e; sh=1.6*np.sin(t*19)*min(1,p*1.4); cx,cy=930+20*e,560+10*e; J=wp(I,Mv(z,cx,cy,.3-.5*e,1,960,1080,0,sh)); r=.25*np.sin(t*2.3)*np.pi/180; M1=Mv(z,cx,cy,.3-.5*e,1.03+.02*e,1920,1080); M1=(np.vstack([M1,[0,0,1]])@np.array([[1,r,-r*1080],[0,1,0],[0,0,1]]))[:2]; return over(J,A,m,M1)
 def scX(t,d):
-    o=get('X8',lambda:two('X8','s8a',[[(215,470),(400,560),(440,600),(330,600),(255,560)]] if 0 else [],'v8a',[((805,340,875,388),'mouth')])); p=ease(t/d); n=lambda a:nodc(t,a,.25,.1); az=get('a8',lambda:zone([(570,320),(700,325),(800,365),(815,470),(760,460),(660,405),(570,385)],(812,412),12,105)); H8=get('h8s',lambda:[head(0,226,480,545,(110,570)),head(232,425,505,568,(340,600)),head(428,672,505,568,(565,600)),head(985,1130,495,550,(1050,580)),head(1165,1310,488,540,(1240,570)),head(1330,1450,470,525,(1390,560)),head(805,905,335,385,(850,400))]); sp=np.sin(t*4.1)*.6+np.sin(t*6.9)*.4
-    arm=-24*float(1-ease((t-.25)/.35))-2.6*np.sin(max(0,t-.7)*6.); I,M=lay('X8',o,t+60,dict(mouth=talk(t,6)),1.04+.20*float(io(t/d,2.)),960+30*p,560-70*p,-.3+.5*p,1+.03*p,0,[(az,arm,0,0),(H8[6],.8*sp,0,sp)]+[(H8[k],[2.2,2,1.8,-2,-2.2,-2.2][k]*n(a),0,3*n(a)) for k,a in enumerate([2.12,2.05,2.2,2.1,2.28,2.16])]); return I
+    o=get('X8',lambda:two('X8','s8a',[[(215,470),(400,560),(440,600),(330,600),(255,560)]] if 0 else [],'v8a',[((805,340,875,388),'mouth')],'b8')); p=ease(t/d); n=lambda a:nodc(t,a,.25,.1); az=get('a8',lambda:zone([(570,320),(700,325),(800,365),(815,470),(760,460),(660,405),(570,385)],(812,412),12,105)); H8=get('h8s',lambda:[head(0,226,480,545,(110,570)),head(232,425,505,568,(340,600)),head(428,672,505,568,(565,600)),head(985,1130,495,550,(1050,580)),head(1165,1310,488,540,(1240,570)),head(1330,1450,470,525,(1390,560)),head(805,905,335,385,(850,400))]); sp=np.sin(t*4.1)*.6+np.sin(t*6.9)*.4
+    arm=-7*float(1-ease((t-.25)/.35))-2.6*np.sin(max(0,t-.7)*6.); I,M=lay('X8',o,t+60,dict(mouth=talk(t,6)),1.04+.20*float(io(t/d,2.)),960+30*p,560-70*p,-.3+.5*p,1+.03*p,0,[(az,arm,0,0),(H8[6],.8*sp,0,sp)]+[(H8[k],[2.2,2,1.8,-2,-2.2,-2.2][k]*n(a),0,3*n(a)) for k,a in enumerate([2.12,2.05,2.2,2.1,2.28,2.16])]); return I
 # ── 8나: 솟아오르며 마무리
 def tiny():
     L=[key(f'm8{k}/out.png') for k in 'ab']; n=[sorted(nd_small(a),key=lambda s:s[1].start) for i,a in L]; R=[]
