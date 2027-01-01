@@ -106,6 +106,10 @@ namespace TaePlan
         public void NewEventToday() { ShowMain(); main.NewEvent(DateTime.Today); }
         public void OpenJump() { ShowMain(); main.OpenJump(); }
         public void DemoWeek() { ShowMain(); main.DemoWeek(); }
+        public void OpenFind(string q) { ShowMain(); main.OpenFind(q); }
+        public void OpenOverdue() { ShowMain(); main.OpenOverdue(); }
+        public void OpenGlance() { ShowMain(); main.OpenGlance(); }
+        public string WeekReportText() { return WeekReport.Build(Store.Events, WeekReport.Monday(DateTime.Today), DateTime.Today); }
         /// <summary>시험 화면용: 한 줄 입력칸에 글을 넣고 미리보기를 띄운다</summary>
         public void DemoQuick(string t) { ShowMain(); main.DemoQuick(t); }
 

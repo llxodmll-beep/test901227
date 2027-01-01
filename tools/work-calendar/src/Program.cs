@@ -216,6 +216,25 @@ namespace TaePlan
             var m = MemoStore.MergeText("a\n☑ b\nc", "a\n☐ b\nd");
             check(m.StartsWith("a\n☑ b\nc") && m.EndsWith("\nd") && m.Split('\n').Count(l => l.Contains("b")) == 1, "메모: 두 PC 에서 함께 고친 글은 없는 줄만 이어 붙임 (체크만 다른 줄은 같은 줄)");
             check(MemoStore.MergeText("a\nb", "a") == "a\nb" && MemoStore.MergeText("", "x") == "x", "메모: 이어 붙일 것이 없으면 그대로");
+            // 3.22: 주간 업무 정리 · 기한 지난 마감 · 한 달 한눈에
+            {
+                var mon = new DateTime(2027, 1, 4); var td = mon.AddDays(2);   // 월요일 · 오늘 = 수요일
+                Func<string, DateTime, DateTime, bool, string, Ev> ev = (t, a1, b1, all, col) => new Ev { Id = t, Title = t, Start = a1, End = b1, AllDay = all, Color = col };
+                var evs = new List<Ev> {
+                    ev("TF 회의", mon.AddHours(14), mon.AddHours(15), false, "9"),
+                    ev("✓ 품의 올림", mon.AddDays(1), mon.AddDays(2), true, "11"),
+                    ev("결과보고 마감", mon.AddDays(1), mon.AddDays(2), true, "11"),
+                    ev("교육과정 운영", mon.AddDays(3), mon.AddDays(6), true, "7"),
+                    ev("다음주 강의", mon.AddDays(8).AddHours(10), mon.AddDays(8).AddHours(12), false, "7"),
+                    ev("지정 신청 마감", mon.AddDays(12), mon.AddDays(13), true, "11") };
+                string rp = WeekReport.Build(evs, mon, td);
+                check(rp.Contains("1. 금주 실적") && rp.Contains("1/4(월) 14:00 TF 회의") && rp.Contains("품의 올림 (완료)") && rp.Contains("결과보고 마감 (미완료)"), "주간 정리: 금주 실적 · 완료 · 미완료 표시");
+                check(rp.Contains("2. 차주 계획") && rp.Contains("1/12(화) 10:00 다음주 강의") && rp.Split('\n').Count(l => l.Contains("교육과정 운영")) == 1, "주간 정리: 차주 계획 · 여러 날 일정은 한 번만");
+                check(rp.Contains("3. 다가오는 마감") && rp.Contains("지정 신청 마감 (D-10)") && !rp.Contains("결과보고 마감 (D"), "주간 정리: 다가오는 마감 D-day");
+                var od = OverdueWin.Pick(evs, td);
+                check(od.Count == 1 && od[0].Title == "결과보고 마감", "기한 지난 마감: 끝낸 것 · 마감 아닌 것 · 아직 안 온 것은 뺌");
+                check(GlanceWin.Hours(evs[0]) == 1 && GlanceWin.Days(evs[3]) == 3 && GlanceWin.Hours(evs[3]) == 0, "한 달 한눈에: 시간 · 날수 셈");
+            }
 
             // 두 PC 맞추기(가짜 구글)
             var dir = Path.Combine(Path.GetTempPath(), "taeplan-memotest-" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(dir);

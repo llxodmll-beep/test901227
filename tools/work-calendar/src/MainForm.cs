@@ -137,6 +137,12 @@ namespace TaePlan
             Controls.Add(header);
 
             moreMenu.Items.Add("새 일정 넣기        Ctrl + N", null, (s, e) => NewEvent(month.Selected));
+            moreMenu.Items.Add("일정 찾기        Ctrl + F", null, (s, e) => OpenFind(null));
+            moreMenu.Items.Add(new ToolStripSeparator());
+            moreMenu.Items.Add("주간 업무 정리 복사 (금주 실적 · 차주 계획)", null, (s, e) => CopyWeekReport(DateTime.Today));
+            moreMenu.Items.Add("기한 지난 마감 정리…", null, (s, e) => OpenOverdue());
+            moreMenu.Items.Add("이 달 한눈에 (분류별 건수 · 시간)", null, (s, e) => OpenGlance());
+            moreMenu.Items.Add(new ToolStripSeparator());
             moreMenu.Items.Add("이번 주 일정 글로 복사 (단톡방용)", null, (s, e) => { var mon = DateTime.Today.AddDays(-(((int)DateTime.Today.DayOfWeek + 6) % 7)); CopyText(mon, mon.AddDays(6)); });
             moreMenu.Items.Add("다음 주 일정 글로 복사", null, (s, e) => { var mon = DateTime.Today.AddDays(7 - (((int)DateTime.Today.DayOfWeek + 6) % 7)); CopyText(mon, mon.AddDays(6)); });
             moreMenu.Items.Add(new ToolStripSeparator());
@@ -172,6 +178,7 @@ namespace TaePlan
             Theme.DarkMenu(evMenu);
             dayMenu.Items.Add("이 날 일정 넣기", null, (s, e) => NewEvent(menuDay));
             dayMenu.Items.Add("이 날 일정 글로 복사", null, (s, e) => CopyText(menuDay, menuDay));
+            dayMenu.Items.Add("이 주 업무 정리 복사 (실적 · 계획)", null, (s, e) => CopyWeekReport(menuDay));
             Theme.DarkMenu(dayMenu);
             evMenu.Font = dayMenu.Font = Font;
             LayoutHeader();
@@ -207,6 +214,7 @@ namespace TaePlan
         {
             if (keyData == Keys.Escape) { Hide(); return true; }
             if (keyData == (Keys.Control | Keys.N)) { NewEvent(month.Selected); return true; }
+            if (keyData == (Keys.Control | Keys.F)) { OpenFind(null); return true; }
             if (keyData == (Keys.Control | Keys.L)) { quick.Box.Focus(); return true; }
             if (keyData == (Keys.Control | Keys.T)) { GoToday(); return true; }
             if (keyData == Keys.F5) { ManualRefresh(); return true; }
@@ -532,6 +540,20 @@ namespace TaePlan
             TextRenderer.DrawText(g, "다가오는 마감", fSideHead, new Point(pad, y), Theme.Text, TextFormatFlags.NoPadding);
             TextRenderer.DrawText(g, "45일 안", fSmall, new Rectangle(pad, y + S(2), side.Width - pad * 2, S(20)), Theme.Dim, TextFormatFlags.Right | TextFormatFlags.NoPadding);
             y += S(30);
+            // 3.22: 기한이 지났는데 끝낸 일로 표시하지 않은 마감(받아 둔 범위)
+            int over = OverdueWin.Pick(app.Store.Events, DateTime.Today).Count;
+            if (over > 0)
+            {
+                var orr = new Rectangle(pad, y, w, S(34));
+                using (var p = Theme.Round(orr, S(8)))
+                {
+                    using (var b = new SolidBrush(Color.FromArgb(28, Theme.Orange))) g.FillPath(b, p);
+                    using (var pen = new Pen(Color.FromArgb(110, Theme.Orange))) g.DrawPath(pen, p);
+                }
+                TextRenderer.DrawText(g, "기한 지난 마감 " + over + "건 · 정리하기 ›", fSmall, Rectangle.Inflate(orr, -S(12), 0), Theme.Orange, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+                sideBtns.Add(new KeyValuePair<Rectangle, Action>(orr, OpenOverdue));
+                y += orr.Height + S(10);
+            }
             if (dl.Count == 0) { TextRenderer.DrawText(g, "가까운 마감이 없습니다", fSmall, new Point(pad, y), Theme.Dim, TextFormatFlags.NoPadding); y += S(26); }
             foreach (var ev in dl)
             {
@@ -729,6 +751,31 @@ namespace TaePlan
         }
 
         // ── 단톡방용 글 ──────────────────────────────────
+        // ── 3.22 찾기 · 주간 정리 · 기한 지난 마감 · 한 달 한눈에 ─────
+        public void OpenFind(string q)
+        {
+            var f = new FindWin(app, k, d => { if (weekMode) SetWeekMode(false, false); Select(d); }, q);
+            f.Show(this);
+        }
+        public void OpenOverdue()
+        {
+            var f = new OverdueWin(app, k, ev => { if (!ev.Done) ToggleDone(ev); }, ev => MoveEv(ev, DateTime.Today));
+            f.FormClosed += (s, e) => side.Invalidate();
+            f.Show(this);
+        }
+        public void OpenGlance() { new GlanceWin(app, k, month.Month).Show(this); }
+        public void CopyWeekReport(DateTime anyDay)
+        {
+            var mon = WeekReport.Monday(anyDay);
+            Note("주간 업무 정리를 만드는 중…");
+            Fetch.Range(app.Store, mon.AddDays(-1), mon.AddDays(22), this, (evs, err) =>
+            {
+                string t = WeekReport.Build(evs, mon, DateTime.Today);
+                try { Clipboard.SetText(t); Note("주간 업무 정리를 복사했습니다" + (err != null ? "(받아 둔 일정으로만)" : "") + ". 한글 · 메일 · 단톡방에 Ctrl + V"); }
+                catch { Note("복사하지 못했습니다. 다시 눌러 보세요."); }
+            });
+        }
+
         void CopyText(DateTime a, DateTime b)
         {
             var sb = new StringBuilder();
