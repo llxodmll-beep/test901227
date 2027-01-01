@@ -15,25 +15,25 @@
   "lang": "ko",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "icon-gate-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "icon-512.png",
+      "src": "icon-gate-512.png",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "icon-maskable-512.png",
+      "src": "icon-gate-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
+      "src": "icon-gate-96.webp",
+      "sizes": "96x96",
+      "type": "image/webp"
     }
   ],
   "share_target": {
