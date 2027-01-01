@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="dark"><style>@media screen{html{background:#121314}}</style><script src="ts/compat.js"></script><link rel="preload" href="ts/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="color-scheme" content="dark"><style>@media screen{html{background:#121314}}</style><script src="ts/compat.js"></script><script>/* 글꼴이 오기 전(html.fw)에는 안내 줄을 한 줄로 붙들어 둔다 — 넓은 임시 글꼴 때문에 두 줄이 됐다가 한 줄로 줄며 도면 전체가 오르내렸다(2027-01-01, 태블릿 세로). 늦어도 4초 뒤에는 푼다 */
+(function(){var h=document.documentElement,f=document.fonts;if(!f||!f.load)return;h.classList.add('fw');var off=function(){h.classList.remove('fw')};setTimeout(off,4000);addEventListener('DOMContentLoaded',function(){f.load('14px "Pretendard Variable"','가').then(off,off)})})();</script><link rel="preload" href="ts/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#121314">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>INDOOR MAP · TAESTEP</title>
@@ -376,7 +377,8 @@ table.list .gh td{padding:2px 6px}table.list tr.gh{cursor:default}.gh .fd{margin
 @media (pointer:coarse){.cmp .fl.fd,.in-fd,.gh .fd{min-height:44px}}
 /* 정기 26회차(2027-01-01): 머리줄은 다른 화면처럼 단색 · 글꼴이 늦게 와도 한 줄 · 낱말 가운데서 줄이 끊기지 않게 */
 html body header.top{background:#121314}html body{word-break:keep-all;overflow-wrap:anywhere}html body .tag{font-size:14px}html body :is(.fs,.scaleinfo,.hlab){font-size:14px}
-@media (min-width:1281px){header.top{flex-wrap:nowrap}header.top>div:first-child{min-width:0;flex:1 1 auto;flex-wrap:nowrap}header.top .tsm,header.top .htools{flex:none}header.top h1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media (min-width:1280px){header.top{flex-wrap:nowrap}header.top>div:first-child{min-width:0;flex:1 1 auto;flex-wrap:nowrap}header.top .tsm,header.top .htools{flex:none}header.top h1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media (min-width:760px){html.fw .hint{white-space:nowrap;overflow:hidden}}
 </style>
 <script src="ts/access.js"></script>
 <script src="ts/menu.js" data-cur="indoor"></script><script src="ts/holo.js" defer></script><!-- 메뉴 줄이 처음부터 제자리에 놓이게 머리에서 부른다 -->

@@ -543,14 +543,14 @@ html body a.nav-ghost{display:flex;padding:7px 10px 7px 24px;font-size:16px;colo
 @media (min-width:861px) and (pointer:coarse){html body nav.side a,html body nav.side .add{min-height:44px}}
 /* 오른쪽 위 [저장] · [엑셀로 내보내기]가 높이 26 · 글자 12 로 작아 누르기 어려웠다(2027-01-01 정기 26회차) — 다른 화면의 머리줄 단추와 같은 크기로. 글꼴이 늦게 와도 머리줄은 한 줄 */
 @media (pointer:fine){html body header.top .btn.btn{min-height:36px;padding:6px 12px;font-size:14px;white-space:nowrap}}html body header.top .btn.btn{font-size:14px}
-@media (min-width:1281px){header.top{flex-wrap:nowrap}header.top .tools{flex:none}header.top>div:first-child{min-width:0;flex:1 1 auto}header.top h1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media (min-width:1280px){header.top{flex-wrap:nowrap}header.top .tools{flex:none}header.top>div:first-child{min-width:0;flex:1 1 auto}header.top h1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script><script src="ts/ask.js"></script>
 <script src="ts/menu.js" data-cur="drone"></script><script src="ts/drone-album.js"></script><link rel="stylesheet" href="ts/people-viz.css"><link rel="stylesheet" href="ts/dialogs.css"><script src="ts/people-viz.js"></script><script src="ts/holo.js" defer></script>
 <script>/* 자료를 읽는 동안 빈 틀이 먼저 보였다가 내용이 밀고 들어오지 않게, 첫 그리기까지 아래쪽을 감춘다(2026-12-31 사용자 요청). 0.4초 넘게 걸리면 가운데에 「불러오는 중」, 잘못돼도 6초 뒤에는 보인다 */document.documentElement.classList.add('bt-wait');window.TSShow=function(){requestAnimationFrame(function(){document.documentElement.classList.remove('bt-wait')})};setTimeout(TSShow,6000)</script>
 <style>html.bt-wait :is(.shell,.banner,header.top .tools,header.top #q,header.top .ts-rule){visibility:hidden}html.bt-wait body::after{content:'불러오는 중…';position:fixed;left:0;right:0;top:45%;text-align:center;font-size:16px;color:#B0B0B0;opacity:0;animation:btw .2s .4s forwards}@keyframes btw{to{opacity:1}}@media print{html.bt-wait .shell{visibility:visible}}/* 글꼴이 늦게 와도 메뉴와 이름이 한 줄에 머물게 · 낱말 가운데서 줄이 끊기지 않게(정기 26회차) */
-@media (min-width:1281px){header.top>div:first-child{display:flex;flex-wrap:nowrap}header.top .tsm{flex:none}}
+@media (min-width:1280px){header.top>div:first-child{display:flex;flex-wrap:nowrap}header.top .tsm{flex:none}}
 html body{word-break:keep-all;overflow-wrap:anywhere}html body nav.side .btn.btn{font-size:14px}
 </style>
 </head>
