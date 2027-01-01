@@ -55,7 +55,10 @@ namespace TaeTools
             string lawText = null;
             int li = Array.IndexOf(args, "--law");
             if (li >= 0) lawText = li + 1 < args.Length && !args[li + 1].StartsWith("--") ? args[li + 1] : "";
-            string open = lawText != null ? "law" : quickText != null ? "quick" : args.Contains("--expand") ? "expand" : args.Contains("--send") ? "send" : args.Contains("--week") ? "week" : args.Contains("--cal") ? "cal" : args.Contains("--edit") ? "edit" : args.Contains("--setup") ? "setup" : args.Contains("--jump") ? "jump" : null;
+            string findText = null;
+            int fi = Array.IndexOf(args, "--find");
+            if (fi >= 0) findText = fi + 1 < args.Length && !args[fi + 1].StartsWith("--") ? args[fi + 1] : "";
+            string open = lawText != null ? "law" : quickText != null ? "quick" : findText != null ? "find" : args.Contains("--overdue") ? "overdue" : args.Contains("--glance") ? "glance" : args.Contains("--expand") ? "expand" : args.Contains("--send") ? "send" : args.Contains("--week") ? "week" : args.Contains("--cal") ? "cal" : args.Contains("--edit") ? "edit" : args.Contains("--setup") ? "setup" : args.Contains("--jump") ? "jump" : null;
 
             int lvi = Array.IndexOf(args, "--lawlive");     // 점검용: 국가법령정보센터 이름 검색을 실제로 돌려 결과를 찍음
             if (lvi >= 0 && lvi + 1 < args.Length)
@@ -192,6 +195,9 @@ namespace TaeTools
                             if (open == "jump") host.Plan.OpenJump();
                             if (open == "week") host.Plan.DemoWeek();
                             if (open == "quick") host.Plan.DemoQuick(quickText);
+                            if (open == "find") host.Plan.OpenFind(findText);
+                            if (open == "overdue") host.Plan.OpenOverdue();
+                            if (open == "glance") host.Plan.OpenGlance();
                             if (open == "setup") { float k; using (var g = System.Drawing.Graphics.FromHwnd(IntPtr.Zero)) k = g.DpiX / 96f; using (var f = new TaePlan.SetupForm(host.Plan, k)) f.ShowDialog(); }
                         }
                     };

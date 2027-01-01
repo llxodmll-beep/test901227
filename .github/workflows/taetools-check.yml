@@ -77,7 +77,10 @@ jobs:
             @('6-calendar-local', @('--portable', '--cal')),
             @('7-quick-work', @('--demo', '--quick', '"12/18부터 5근무일 결과보고 마감"')),
             @('7b-quick-weekly', @('--demo', '--quick', '"매주 월 10시 팀 회의"')),
-            @('7c-quick-off', @('--demo', '--quick', '"2주 뒤 결과 보고"'))
+            @('7c-quick-off', @('--demo', '--quick', '"2주 뒤 결과 보고"')),
+            @('8a-find', @('--demo', '--find', '드론')),
+            @('8b-overdue', @('--demo', '--overdue')),
+            @('8c-glance', @('--demo', '--glance'))
           )
           $env:TAETOOLS_DEMO_USED = $null
           foreach ($r in $runs) {
@@ -360,7 +363,9 @@ jobs:
               @("big-$w-search", @('--demo', '--search', '비행승인'), '0', 30),
               @("big-$w-calendar", @('--demo', '--cal'), $null, 10),
               @("big-$w-expanded", @('--demo', '--expand'), $null, 10),
-              @("big-$w-law", @('--demo', '--law', '"소방시설법 12조"'), $null, 12)
+              @("big-$w-law", @('--demo', '--law', '"소방시설법 12조"'), $null, 12),
+              @("big-$w-find", @('--demo', '--find', '회의'), $null, 10),
+              @("big-$w-glance", @('--demo', '--glance'), $null, 10)
             )
             foreach ($r in $runs) {
               $env:TAETOOLS_DEMO_PICK = $r[2]

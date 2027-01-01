@@ -136,6 +136,7 @@ namespace TaePlan
             Add("실기교육장 후보지 답사", mon.AddDays(8).AddHours(13), mon.AddDays(8).AddHours(17), false, "6", "");
             Add("심폐소생술 강의", mon.AddDays(10).AddHours(10), mon.AddDays(10).AddHours(12), false, "7", "");
             Add("예산 집행 현황 제출", mon.AddDays(12), mon.AddDays(13), true, "11", "");
+            Add("소방 장비 점검 결과 제출", today.AddDays(-3), today.AddDays(-2), true, "11", "");   // 3.22 시험: 기한 지난 마감
             Add("전문교육기관 지정 신청 마감", mon.AddDays(20), mon.AddDays(21), true, "11", "");
             Add("연가", mon.AddDays(15), mon.AddDays(17), true, "2", "");
             Add("현장지휘관 평가", mon.AddDays(4).AddHours(13), mon.AddDays(4).AddHours(18), false, "7", "");
