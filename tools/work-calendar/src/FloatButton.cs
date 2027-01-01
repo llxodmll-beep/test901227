@@ -168,7 +168,7 @@ namespace TaePlan
 
         void UpdateTip(int n)
         {
-            string s = "TAE PLAN · 업무 달력\n";
+            string s = "태데스크 · 업무 달력\n";
             if (!app.Connected) s += "이 PC 에만 저장 중 · 오늘 남은 일정 " + n + "건\n";
             else if (app.Store.LastError != null) s += "연결 안 됨 — 마지막으로 받은 일정을 보여 줍니다\n";
             else s += "오늘 남은 일정 " + n + "건\n";
@@ -254,7 +254,7 @@ namespace TaePlan
             });
             menu.Items.Add(new ToolStripSeparator());
             menu.Items.Add("정보 (판 " + App.Version + ")", null, (s, e) => MessageBox.Show(
-                "TAE PLAN · " + App.Title + " 판 " + App.Version + "\n\n· 일정은 구글 캘린더에 저장됩니다. 휴대폰 · 네이버 캘린더 · 다른 PC 에서 같은 일정을 봅니다.\n· 단추는 끌어서 어디로든 옮길 수 있습니다.\n· 한 줄 입력 예: 12/15 14시 드론 TF 회의 @3층\n\n설정 위치: " + App.DataDir, App.Title));
+                "태데스크 · " + App.Title + " 판 " + App.Version + "\n\n· 일정은 구글 캘린더에 저장됩니다. 휴대폰 · 네이버 캘린더 · 다른 PC 에서 같은 일정을 봅니다.\n· 단추는 끌어서 어디로든 옮길 수 있습니다.\n· 한 줄 입력 예: 12/15 14시 드론 TF 회의 @3층\n\n설정 위치: " + App.DataDir, App.Title));
             menu.Items.Add("끝내기", null, (s, e) => app.Quit());
             Theme.DarkMenu(menu);
         }

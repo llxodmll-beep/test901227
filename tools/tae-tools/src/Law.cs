@@ -337,7 +337,7 @@ namespace TaeTools
         {
             this.host = host;
             using (var g = Graphics.FromHwnd(IntPtr.Zero)) k = g.DpiX / 96f;
-            Text = "TAE LAW · 법령 찾기";
+            Text = "태데스크 · 법령 찾기";   // 3.21: 영어 이름(TAE LAW) 대신
             Font = new Font("Malgun Gothic", 10f);
             fTitle = new Font("Malgun Gothic", 10.5f);
             fSub = new Font("Malgun Gothic", 8.5f);

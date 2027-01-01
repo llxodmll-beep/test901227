@@ -42,7 +42,7 @@ function ClickAt($x, $y) { [L]::SetCursorPos($x, $y); Start-Sleep -Milliseconds 
 
 Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2
 Remove-Item $trace, (Join-Path $data 'law-fav.txt'), (Join-Path $data 'law-recent.txt') -ErrorAction SilentlyContinue
-$title = 'TAE LAW · 법령 찾기'
+$title = '태데스크 · 법령 찾기'
 Start-Process $Exe -ArgumentList @('--demo', '--law', '"소방시설법 12조"')
 $h = [IntPtr]::Zero
 for ($i = 0; $i -lt 40 -and $h -eq [IntPtr]::Zero; $i++) { Start-Sleep -Milliseconds 300; $h = [L]::FindWindow([NullString]::Value, $title) }
