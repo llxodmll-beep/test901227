@@ -1379,3 +1379,4 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .wfb-ui button:disabled { opacity: .45; cursor: default; } .wfb-ui button:focus-visible { outline: 4px solid #E8590C; outline-offset: 2px; }
 .wfb-s { margin-left: 10px; font-weight: 700; color: var(--title); }
 .pkg-rd .wfb { position: static; font-size: 22px; gap: 14px; } .pkg-rd .wfb-ui { font-size: 17px; gap: 8px; } .pkg-rd .wfb-ui button { min-height: 46px; padding: 0 16px; } .pkg-rd .wfb-b input { height: 46px; } .pkg-rd .wfb-s { margin-left: 4px; }
+.wfb.noui .wfb-ui { display: none; } .wfb-h { display: none; } .pkg-rd .wfb-h { display: block; font-size: 18px; font-weight: 700; opacity: .85; }

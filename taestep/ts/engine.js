@@ -422,7 +422,7 @@ const TS = (() => {
       if (n._ck !== key) { const first = n._ck == null; n._ck = key; n._cu = 0; W.set(n, t, !first && !!n.closest('.ts-live') && !n.closest('.no-motion')); } }
   };
   /* 빈칸 채우기(fill — 2027-01-01 사용자 요청 「빈칸에 직접 써 넣고 맞추는 기능」): 글 안의 [정답] 이 발표 화면에서 글자를 써 넣는 칸이 된다.
-     q(글 — 줄마다 한 줄, 정답은 대괄호. 여러 정답은 [하나|둘]) · fs(글자 크기, 기본 48) · align · ans(이 클릭에 정답이 모두 나옴) · snd(맞으면 딩 · 틀리면 삑).
+     q(글 — 줄마다 한 줄, 정답은 대괄호. 여러 정답은 [하나|둘]) · fs(글자 크기, 기본 48) · align · ans(이 클릭에 정답이 모두 나옴) · snd(맞으면 딩 · 틀리면 삑) · noui(아래 단추 숨기기 — 표의 칸처럼 작게 놓을 때) · lab(휴대전화 세로의 읽는 글에서만 앞에 붙는 이름).
      Enter = 그 칸 맞추고 다음 칸으로. 띄어쓰기 · 쉼표 · 대소문자는 따지지 않고, 숫자는 값이 같으면(25.5 = 25.50) 맞다. 뒤에 적힌 단위까지 써도 맞다.
      쓴 글은 화면을 닫을 때까지만 남는다(저장소 · 기기에 저장하지 않음). 휴대전화 세로의 읽는 글에도 같은 칸이 나오고 쓴 글을 함께 쓴다. */
   WG.fill = {
@@ -433,8 +433,8 @@ const TS = (() => {
     ok(b, v) { const N = WG.fill.norm, x = N(v); if (!x) return false; const num = /^[-+]?\d+(\.\d+)?/, af = N(b.after);
       return b.a.some(k => { const y = N(k); if (x === y) return true; const m = x.match(num), n = y.match(num); if (!m || !n || n[0] !== y) return false; const u = x.slice(m[0].length); return +m[0] === +y && (!u || af.startsWith(u)); }); },
     html(e) { let k = 0; const wid = a => Math.min(16, Math.max(3.2, 1.5 + Math.max(...a.map(s => [...s].reduce((w, c) => w + (/[\u1100-\uffff]/.test(c) ? 1 : .62), 0))))).toFixed(2);
-      const rows = WG.fill.cut(e.q).map(l => `<div class="wfb-l">${l.map(p => p.a ? `<span class="wfb-b" data-b="${k}"><input type="text" readonly tabindex="-1" style="width:${wid(p.a)}em" aria-label="빈칸 ${++k}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next"></span>` : `<span>${E(p.t)}</span>`).join('') || '&nbsp;'}</div>`).join('');
-      return `<div class="wfb" style="--fs:${Math.max(24, Math.min(160, +e.fs || 48))}px;--al:${{ left: 'flex-start', center: 'center' }[e.align] || 'flex-start'}"><div class="wfb-q">${rows}</div><div class="wfb-ui"><button type="button" data-k="chk" tabindex="-1">맞추기</button><button type="button" data-k="ans" tabindex="-1">정답 보기</button><button type="button" data-k="re" tabindex="-1">다시</button><span class="wfb-s" role="status"></span></div>${+e.ans > 0 ? `<i data-step="${Math.round(+e.ans)}" hidden></i>` : ''}</div>`; },
+      const rows = WG.fill.cut(e.q).map(l => `<div class="wfb-l">${l.map(p => p.a ? `<span class="wfb-b" data-b="${k}"><input type="text" readonly tabindex="-1" style="width:${wid(p.a)}em" aria-label="${e.lab ? E(e.lab) + ' ' : ''}빈칸 ${++k}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next"></span>` : `<span>${E(p.t)}</span>`).join('') || '&nbsp;'}</div>`).join('');
+      return `<div class="wfb${e.noui ? ' noui' : ''}" style="--fs:${Math.max(24, Math.min(160, +e.fs || 48))}px;--al:${{ left: 'flex-start', center: 'center' }[e.align] || 'flex-start'}">${e.lab ? `<div class="wfb-h">${E(e.lab)}</div>` : ''}<div class="wfb-q">${rows}</div><div class="wfb-ui"><button type="button" data-k="chk" tabindex="-1">맞추기</button><button type="button" data-k="ans" tabindex="-1">정답 보기</button><button type="button" data-k="re" tabindex="-1">다시</button><span class="wfb-s" role="status"></span></div>${+e.ans > 0 ? `<i data-step="${Math.round(+e.ans)}" hidden></i>` : ''}</div>`; },
     st(c) { const F = WG.fill, key = (c.id || '') + '|' + c.q; let s = F.MEM.get(key); if (!s) F.MEM.set(key, s = { B: F.blanks(c.q), v: [], r: [], show: false, at: false, ns: new Set() }); return s; },   // r: 1 맞음 · 0 틀림 · 없음 = 아직
     draw(s) { const open = s.show || s.at, done = s.B.length && s.B.every((b, i) => s.r[i] === 1), good = s.B.filter((b, i) => s.r[i] === 1).length, seen = s.B.some((b, i) => s.r[i] != null);
       s.ns.forEach(n => { if (!n.isConnected && n._seen) { s.ns.delete(n); return; } if (n.isConnected) n._seen = 1;
@@ -449,7 +449,7 @@ const TS = (() => {
         x.addEventListener('input', () => { s.v[i] = x.value; s.r[i] = null; F.draw(s); });
         x.addEventListener('keydown', ev => { if (x.readOnly || /^(PageDown|PageUp|F\d+)$/.test(ev.key) || ev.ctrlKey || ev.metaKey || ev.altKey) return; ev.stopPropagation();   /* 발표 리모컨(PageDown · PageUp)은 쓰는 중에도 장을 넘긴다 */
           if (ev.isComposing || ev.keyCode === 229) return; if (ev.key === 'Escape') { ev.preventDefault(); x.blur(); return; } if (ev.key !== 'Enter') return; ev.preventDefault();
-          const r = F.check(s, i, c); F.draw(s); if (r == null) return; snd(r); if (r) { const j = left(i); j == null ? x.blur() : go(j); } else x.select(); });
+          const r = F.check(s, i, c); F.draw(s); if (r == null) return; snd(r); if (r) { const j = left(i); if (j != null) return go(j); /* 이 장치를 다 맞혔으면 같은 장의 다음 빈칸 장치로 */ const A = [...(n.closest('.ts-slide') || n.parentNode.parentNode).querySelectorAll('.wfb-b:not(.ok):not(.give) input')].filter(y => getComputedStyle(y).visibility !== 'hidden'), y = A.find(y => x.compareDocumentPosition(y) & 4); y ? y.focus({ preventScroll: !y.closest('.pkg-rd') }) : x.blur(); } else x.select(); });
         ['pointerdown', 'touchstart'].forEach(k => x.addEventListener(k, ev => ev.stopPropagation(), { passive: true })); });
       n.querySelector('.wfb-ui').addEventListener('click', ev => { ev.stopPropagation(); const b = ev.target.closest('button'); if (!b || b.disabled) return; const k = b.dataset.k;
         if (k === 'chk') { const R = s.B.map((_, i) => F.check(s, i, c)); F.draw(s); if (R.some(r => r != null)) snd(R.every(r => r === 1)); const j = s.r.findIndex(r => r === 0), e = R.findIndex(r => r == null); if (j >= 0 || e >= 0) go(j >= 0 ? j : e); else b.blur(); }
