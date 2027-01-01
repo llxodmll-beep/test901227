@@ -1,0 +1,42 @@
+# 업무 달력 주간 보기 끌기 시험만 빨리(실제 마우스). 전체 점검은 taetools-check.yml
+name: TaePlan drag check
+
+on:
+  push:
+    paths:
+      - 'install/TaeTools.exe'
+      - 'tools/tae-tools/dragtest.ps1'
+      - '.github/workflows/taeplan-drag.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  drag:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Week drag test (calendar, real mouse)
+        shell: pwsh
+        run: |
+          . ./tools/tae-tools/dragtest.ps1 -Exe (Resolve-Path install\TaeTools.exe).Path -ShotDir shots
+          "--- error.log ---"
+          Get-Content "$env:LOCALAPPDATA\TaeTools\error.log" -ErrorAction SilentlyContinue
+          if ($script:fail -gt 0) { exit 1 }
+      - name: Print screenshots (base64 jpg)
+        if: always()
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Drawing
+          $enc = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | ? { $_.MimeType -eq 'image/jpeg' }
+          $ps = New-Object System.Drawing.Imaging.EncoderParameters 1
+          $ps.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([System.Drawing.Imaging.Encoder]::Quality), 85L
+          foreach ($f in Get-ChildItem shots\*.png) {
+            $img = [System.Drawing.Image]::FromFile($f.FullName)
+            $ms = New-Object IO.MemoryStream; $img.Save($ms, $enc, $ps); $img.Dispose()
+            $b = [Convert]::ToBase64String($ms.ToArray())
+            "SHOTBEGIN $($f.BaseName)"
+            for ($i = 0; $i -lt $b.Length; $i += 4000) { "SHOT " + $b.Substring($i, [Math]::Min(4000, $b.Length - $i)) }
+            "SHOTEND"
+          }

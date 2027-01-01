@@ -1,0 +1,144 @@
+# 업무 달력 주간 보기 끌기 시험(3.23) — 실제 마우스로
+#  1) 빈 시간 칸을 그어 새 일정  2) 일정 아래 끝을 끌어 길이 바꾸기  3) 종일 → 시간 칸  4) 시간 → 종일 줄  5) 메모 줄을 달력으로 끌어 넣기
+param([string]$Exe, [string]$ShotDir = 'shots')
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+Add-Type @"
+using System; using System.Runtime.InteropServices;
+public static class DM {
+  [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
+  [DllImport("user32.dll")] public static extern void mouse_event(uint f, int dx, int dy, uint d, IntPtr e);
+  [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindow(string c, string t);
+  [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+  public static void Down() { mouse_event(0x2, 0, 0, 0, IntPtr.Zero); }
+  public static void Up() { mouse_event(0x4, 0, 0, 0, IntPtr.Zero); }
+}
+"@
+$trace = Join-Path $env:TEMP 'taeplan-demo-trace.log'
+Remove-Item $trace -ErrorAction SilentlyContinue
+$script:pass = 0; $script:fail = 0; $script:mark = 0
+function Lines { if (Test-Path $trace) { @(Get-Content $trace -Encoding UTF8) } else { @() } }
+function Mark { $script:mark = (Lines).Count }
+function WaitFor([string]$re, [int]$ms = 5000) {
+  $sw = [Diagnostics.Stopwatch]::StartNew()
+  while ($sw.ElapsedMilliseconds -lt $ms) {
+    $all = @(Lines)
+    if ($all.Count -gt $script:mark) { $hit = @($all[$script:mark..($all.Count - 1)] | Where-Object { $_ -match $re }); if ($hit.Count) { return $hit[-1] } }
+    Start-Sleep -Milliseconds 80
+  }
+  return $null
+}
+function Last([string]$re) { $h = @(Lines | Where-Object { $_ -match $re }); if ($h.Count) { $h[-1] } else { $null } }
+function Check([bool]$ok, [string]$what) { if ($ok) { " PASS $what"; $script:pass++ } else { " FAIL $what"; $script:fail++ } }
+function Shot($name) {
+  $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+  $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+  $g = [System.Drawing.Graphics]::FromImage($bmp)
+  $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+  New-Item -ItemType Directory -Force $ShotDir | Out-Null
+  $bmp.Save("$ShotDir\$name.png"); $g.Dispose(); $bmp.Dispose()
+}
+# 누른 채 천천히 옮기기(끌기). $shot 이 있으면 놓기 직전에 찍는다
+function Drag([int]$x1, [int]$y1, [int]$x2, [int]$y2, [string]$shot = '') {
+  [void][DM]::SetCursorPos($x1, $y1); Start-Sleep -Milliseconds 250
+  [DM]::Down(); Start-Sleep -Milliseconds 150
+  $n = 14
+  for ($i = 1; $i -le $n; $i++) { [void][DM]::SetCursorPos([int]($x1 + ($x2 - $x1) * $i / $n), [int]($y1 + ($y2 - $y1) * $i / $n)); Start-Sleep -Milliseconds 45 }
+  Start-Sleep -Milliseconds 400
+  if ($shot) { Shot $shot }
+  [DM]::Up(); Start-Sleep -Milliseconds 700
+}
+
+Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2
+Start-Process $Exe -ArgumentList @('--demo', '--week')
+$null = WaitFor 'memogeo' 20000
+Start-Sleep 1
+$h = [DM]::FindWindow([NullString]::Value, '태데스크 · 업무 달력')
+Check ($h -ne [IntPtr]::Zero) 'calendar window found'
+[DM]::SetForegroundWindow($h) | Out-Null; Start-Sleep 1
+
+function Geo {
+  $g = Last '^\d+ weekgeo '
+  if (-not $g) { return $null }
+  $o = @{}
+  foreach ($k in 'ox', 'oy', 'gridtop', 'adtop', 'h0') { $o[$k] = [int]([regex]::Match($g, " $k=(-?\d+)").Groups[1].Value) }
+  $o.hourh = [double]::Parse([regex]::Match($g, ' hourh=([\d.]+)').Groups[1].Value, [Globalization.CultureInfo]::InvariantCulture)
+  $o.ws = [datetime]::ParseExact([regex]::Match($g, ' ws=(\S+)').Groups[1].Value, 'yyyy-MM-dd', $null)
+  $o.cols = @([regex]::Match($g, ' cols=(\S+)').Groups[1].Value -split ';' | ForEach-Object { [int]$_ })
+  $o.hits = @{}
+  foreach ($m in [regex]::Matches($g, '\| hit=([^,]+),(\d),(-?\d+),(-?\d+),(\d+),(\d+)')) { $o.hits[$m.Groups[1].Value] = @([int]$m.Groups[2].Value, [int]$m.Groups[3].Value, [int]$m.Groups[4].Value, [int]$m.Groups[5].Value, [int]$m.Groups[6].Value) }
+  return $o
+}
+$G = Geo
+Check ($null -ne $G) 'week geometry traced'
+if (-not $G) { return }
+function X([int]$c) { $G.ox + [int](($G.cols[$c] + $G.cols[$c + 1]) / 2) }
+function Y([double]$hour) { $G.oy + [int]($G.gridtop + ($hour - $G.h0) * $G.hourh) }
+function Day([int]$c) { $G.ws.AddDays($c).ToString('yyyy-MM-dd') }
+function HitOf([string]$title) { $G.hits[$title.Replace(' ', '_')] }
+"week starts $($G.ws.ToString('yyyy-MM-dd')) h0=$($G.h0) hourh=$($G.hourh) hits=$($G.hits.Keys -join ', ')"
+
+# 1) 토요일(6번 칸) 10:00 ~ 12:00 를 그어 새 일정
+Mark
+Drag (X 6) ((Y 10) + 4) (X 6) ((Y 11.5) + 4) 'drag-1-create'
+$l = WaitFor '^\d+ range '
+Check ($l -match ("range " + (Day 6) + " 10:00 12:00")) "drag empty slot 10~12 opens new event (got «$l»)"
+Start-Sleep 1; Shot 'drag-1b-form'
+[System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep 1
+
+# 2) 「XVR 퍼실리테이터 교육」(9~12시) 아래 끝을 끌어 13시까지
+$G = Geo; $x = HitOf 'XVR 퍼실리테이터 교육'
+Check ($null -ne $x) 'XVR event drawn'
+if ($x) {
+  $c = 0; for ($i = 0; $i -lt 7; $i++) { if ($x[1] -ge $G.cols[$i] -and $x[1] -lt $G.cols[$i + 1]) { $c = $i } }
+  Mark
+  Drag ($G.ox + $x[1] + [int]($x[3] / 2)) ($G.oy + $x[2] + $x[4] - 3) ($G.ox + $x[1] + [int]($x[3] / 2)) ((Y 13) + 2) 'drag-2-resize'
+  $l = WaitFor '^\d+ retime '
+  Check ($l -match ("retime XVR 퍼실리테이터 교육 " + (Day $c) + " 09:00 13:00")) "drag bottom edge 12 → 13 (got «$l»)"
+}
+
+# 3) 종일 「2027 운영계획(안) 학교장 보고」를 같은 날 15시 칸으로
+Start-Sleep 1; $G = Geo; $a = HitOf '2027 운영계획(안) 학교장 보고'
+Check ($null -ne $a -and $a[0] -eq 1) 'all-day report drawn'
+if ($a) {
+  $c = 0; for ($i = 0; $i -lt 7; $i++) { if ($a[1] + 8 -ge $G.cols[$i] -and $a[1] + 8 -lt $G.cols[$i + 1]) { $c = $i } }
+  Mark
+  Drag ($G.ox + $a[1] + 20) ($G.oy + $a[2] + [int]($a[4] / 2)) (X $c) ((Y 15) + 3) 'drag-3-to-time'
+  $l = WaitFor '^\d+ retime '
+  Check ($l -match ("retime 2027 운영계획\(안\) 학교장 보고 " + (Day $c) + " 15:00 16:00")) "all-day → 15:00 timed (got «$l»)"
+}
+
+# 4) 「드론 TF 회의」(14시)를 종일 줄로
+Start-Sleep 1; $G = Geo; $t = HitOf '드론 TF 회의'
+Check ($null -ne $t -and $t[0] -eq 0) 'timed TF meeting drawn'
+if ($t) {
+  $c = 0; for ($i = 0; $i -lt 7; $i++) { if ($t[1] -ge $G.cols[$i] -and $t[1] -lt $G.cols[$i + 1]) { $c = $i } }
+  Mark
+  Drag ($G.ox + $t[1] + 20) ($G.oy + $t[2] + 8) ($G.ox + $t[1] + 20) ($G.oy + $G.adtop + 8) 'drag-4-to-allday'
+  $l = WaitFor '^\d+ retime '
+  Check ($l -match ("retime 드론 TF 회의 all " + (Day $c))) "timed → all-day row (got «$l»)"
+}
+
+# 5) 메모 둘째 줄을 잡아 토요일 15시 칸으로
+$mg = Last '^\d+ memogeo line=1'
+Check ($null -ne $mg -and $mg -match 'text=☐_드론_교육장') "memo line 2 found (got «$mg»)"
+if ($mg) {
+  $mx = [int]([regex]::Match($mg, ' x=(-?\d+)').Groups[1].Value); $my = [int]([regex]::Match($mg, ' y=(-?\d+)').Groups[1].Value); $mh = [int]([regex]::Match($mg, ' h=(\d+)').Groups[1].Value)
+  $G = Geo
+  Mark
+  Drag ($mx + 80) ($my + [int]($mh / 2)) (X 6) ((Y 15) + 3) 'drag-5-memo'
+  $l = WaitFor '^\d+ drop '
+  Check ($l -match ("drop 드론 교육장 후보지 공문 회신 확인 \| " + (Day 6) + " 15:00 16:00")) "memo line → Sat 15:00 (got «$l»)"
+  Start-Sleep 1; Shot 'drag-5b-after'
+  # 6) 종일 줄에 놓으면 하루 종일
+  Mark
+  Drag ($mx + 80) ($my + [int]($mh / 2)) (X 5) ($G.oy + $G.adtop + 10) 'drag-6-memo-allday'
+  $l = WaitFor '^\d+ drop '
+  Check ($l -match ("\| all " + (Day 5))) "memo line → all-day row (got «$l»)"
+  $memo = try { (Get-Content (Join-Path $env:TEMP 'taeplan-demo-memo.json') -Raw -Encoding utf8 | ConvertFrom-Json).text } catch { '' }
+  Check ($memo -like '*☐ 드론 교육장 후보지*') 'memo text unchanged after drag'
+}
+Start-Sleep 1; Shot 'drag-7-final'
+"DRAGTEST pass=$($script:pass) fail=$($script:fail)"
+"--- trace ---"; Lines | Where-Object { $_ -notmatch 'weekgeo' }
+Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process -Force

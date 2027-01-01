@@ -49,6 +49,8 @@ namespace TaePlan
         public event Action<Ev, DateTime> EventMoved;
         public event Action<Ev, Point> EventMenu;
         public event Action<DateTime, Point> DayMenu;
+        public event Action<string, DateTime> TextDropped;   // 메모 줄 · 다른 프로그램 글을 그 날(종일)로
+        bool extDrop;
 
         class Hit { public Rectangle R; public Ev E; public DateTime Day; }
         readonly List<Hit> hits = new List<Hit>();
@@ -66,7 +68,7 @@ namespace TaePlan
         {
             k = scale;
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw | ControlStyles.Selectable, true);
-            BackColor = Theme.Bg;
+            BackColor = Theme.Bg; AllowDrop = true;
             fNum = new Font("Segoe UI Semibold", 10.5f);
             fChip = new Font("Malgun Gothic", 9.5f);
             fHead = new Font("Malgun Gothic", 9f, FontStyle.Bold);
@@ -162,7 +164,7 @@ namespace TaePlan
                 var card = new Rectangle(r.X + S(3), r.Y + S(3), r.Width - S(6), r.Height - S(6));
                 Color? fill = null;
                 if (d == Selected.Date) fill = Theme.Hex("10224D");
-                else if (dragging && dropDay == d) fill = Theme.Hex("163463");
+                else if ((dragging || extDrop) && dropDay == d) fill = Theme.Hex("163463");
                 else if (hoverDay == d) fill = Theme.Hex("0D1B3E");
                 else if (d == today) fill = Theme.Hex("0C1A3C");
                 if (fill != null)
@@ -319,6 +321,23 @@ namespace TaePlan
             if (left > 0) p.AddArc(r.X, r.Bottom - left * 2, left * 2, left * 2, 90, 90); else p.AddLine(r.X, r.Bottom, r.X, r.Bottom);
             p.CloseFigure();
             return p;
+        }
+
+        // ── 밖에서 끌어 놓기 ───────────────────────────────
+        protected override void OnDragEnter(DragEventArgs e) { OnDragOver(e); base.OnDragEnter(e); }
+        protected override void OnDragOver(DragEventArgs e)
+        {
+            var d = DropText.From(e.Data) == null ? null : DayAt(PointToClient(new Point(e.X, e.Y)));
+            e.Effect = d == null ? DragDropEffects.None : DragDropEffects.Copy;
+            if (d != dropDay || extDrop != (d != null)) { dropDay = d; extDrop = d != null; Invalidate(); }
+        }
+        protected override void OnDragLeave(EventArgs e) { extDrop = false; dropDay = null; Invalidate(); base.OnDragLeave(e); }
+        protected override void OnDragDrop(DragEventArgs e)
+        {
+            var t = DropText.From(e.Data); var d = DayAt(PointToClient(new Point(e.X, e.Y)));
+            extDrop = false; dropDay = null; Invalidate();
+            if (t != null && d.HasValue && TextDropped != null) TextDropped(t, d.Value);
+            base.OnDragDrop(e);
         }
 
         // ── 마우스 ───────────────────────────────────────

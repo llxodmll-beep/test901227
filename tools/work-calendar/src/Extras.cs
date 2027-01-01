@@ -46,6 +46,67 @@ namespace TaePlan
         public static string Day(DateTime d) { return d.ToString("M/d") + "(" + Quick.WdName(d) + ")"; }
     }
 
+    /// <summary>끌어 놓은 글(메모 줄 · 다른 프로그램의 글) → 일정 제목 · 장소 · 분류</summary>
+    static class DropText
+    {
+        public const string Format = "TaePlan.MemoLine";
+
+        public static string From(IDataObject d)
+        {
+            if (d == null) return null;
+            string t = null;
+            try
+            {
+                if (d.GetDataPresent(Format)) t = d.GetData(Format) as string;
+                if (t == null && d.GetDataPresent(DataFormats.UnicodeText)) t = d.GetData(DataFormats.UnicodeText) as string;
+                if (t == null && d.GetDataPresent(DataFormats.Text)) t = d.GetData(DataFormats.Text) as string;
+            }
+            catch { return null; }
+            return t == null || Title(t) == "" ? null : t;
+        }
+
+        /// <summary>첫 줄에서 체크 표시 · 글머리 · 느낌표를 떼고 한 줄로</summary>
+        public static string Title(string t)
+        {
+            if (t == null) return "";
+            string line = t.Replace("\r", "").Split('\n').Select(l => l.Trim()).FirstOrDefault(l => l.Length > 0) ?? "";
+            line = System.Text.RegularExpressions.Regex.Replace(line, @"^(?:[☐☑□■✓✔•·\-\*!]+\s*|\d{1,2}[.)]\s+|\[[ xX]?\]\s*)+", "");
+            line = System.Text.RegularExpressions.Regex.Replace(line, @"\s+", " ").Trim();
+            if (line.Length > 80) line = line.Substring(0, 79) + "…";
+            return line;
+        }
+
+        /// <summary>새 일정 만들기: 제목 속 @장소 · #분류는 읽어 칸으로 옮김(날짜 · 시간 글은 그대로 둠 — 놓은 자리가 날짜)</summary>
+        public static Ev ToEv(string text, DateTime s, DateTime e, bool all)
+        {
+            string t = " " + Title(text) + " ", loc = ""; int cat = -1;
+            var m = System.Text.RegularExpressions.Regex.Match(t, @"\s@(\S+)");
+            if (m.Success) { loc = m.Groups[1].Value; t = t.Remove(m.Index, m.Length).Insert(m.Index, " "); }
+            m = System.Text.RegularExpressions.Regex.Match(t, @"\s#(\S+)");
+            if (m.Success)
+            {
+                string c = m.Groups[1].Value;
+                for (int i = 0; i < Cat.Names.Length; i++) if (Cat.Names[i].StartsWith(c) || (c == "보고" || c == "마감") && i == Cat.DEADLINE) cat = i;
+                t = t.Remove(m.Index, m.Length).Insert(m.Index, " ");
+            }
+            t = System.Text.RegularExpressions.Regex.Replace(t, @"\s+", " ").Trim();
+            if (t == "") t = Title(text);
+            if (all) { s = s.Date; e = e.Date > s ? e.Date : s.AddDays(1); }
+            return new Ev { Title = t, Loc = loc, AllDay = all, Start = s, End = e, Color = Cat.GColor[cat >= 0 ? cat : Cat.OTHER] };
+        }
+    }
+
+    /// <summary>체험판(--demo) 시험 기록: %TEMP%\taeplan-demo-trace.log</summary>
+    static class DemoTrace
+    {
+        public static bool On;
+        public static void T(string s)
+        {
+            if (!On) return;
+            try { System.IO.File.AppendAllText(System.IO.Path.Combine(System.IO.Path.GetTempPath(), "taeplan-demo-trace.log"), Environment.TickCount + " " + s + "\r\n", Encoding.UTF8); } catch { }
+        }
+    }
+
     /// <summary>주간 업무 정리: 금주 실적 · 차주 계획 · 다가오는 마감(개조식)</summary>
     static class WeekReport
     {
