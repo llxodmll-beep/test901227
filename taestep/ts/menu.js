@@ -9,7 +9,7 @@ document.addEventListener('click', e => { const a = e.target.closest && e.target
 (() => {
   const cur = (document.currentScript && document.currentScript.dataset.cur) || '';
   const css = `.tsm{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(221,221,219,.08);border:1px solid rgba(221,221,219,.16);flex:none;white-space:nowrap}
-.tsm a{display:inline-flex;align-items:center;min-height:28px;padding:0 11px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:0;color:#C2C2C2;text-decoration:none}
+.tsm a{display:inline-flex;align-items:center;min-height:28px;padding:0 11px;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:0;color:#C2C2C2;text-decoration:none}
 @media (pointer:coarse){.tsm a{min-height:38px;padding:0 13px}}
 .tsm a:hover{color:#fff;background:rgba(221,221,219,.14)}.tsm a.on{color:#121314;background:#F8F8F6}
 .tsm a[data-adm]{display:none}html.is-admin .tsm a[data-adm]{display:inline-flex}
@@ -21,7 +21,7 @@ html.is-guest .tsm{flex:0 0 auto;width:auto;max-width:max-content}html.is-guest 
 html.field .tsm{display:none}
 @media print{.tsm{display:none!important}}
 .tsm a{transition:background .15s,color .15s}.tsm a:focus-visible{outline:2px solid #E2E2E0;outline-offset:2px}
-.tsm-all{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 11px 0 9px;margin:0;border:0;border-radius:999px;background:none;color:#E2E2E0;font:inherit;font-size:13px;font-weight:700;letter-spacing:0;cursor:pointer;flex:none}
+.tsm-all{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 11px 0 9px;margin:0;border:0;border-radius:999px;background:none;color:#E2E2E0;font:inherit;font-size:14px;font-weight:700;letter-spacing:0;cursor:pointer;flex:none}
 .tsm-all svg,.tsm-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .tsm-all:hover,.tsm-all[aria-expanded="true"]{color:#fff;background:rgba(221,221,219,.14)}.tsm-all:focus-visible,.tsm-x:focus-visible,.tsm-it:focus-visible{outline:2px solid #E2E2E0;outline-offset:2px}
 .tsm-sep{flex:none;width:1px;height:16px;margin:0 5px;background:rgba(221,221,219,.24)}.tsm-sep[data-adm]{display:none}html.is-admin .tsm-sep[data-adm]{display:block}
@@ -37,15 +37,15 @@ html.field .tsm{display:none}
 .tsm-x{display:grid;place-items:center;width:40px;height:40px;margin:0;padding:0;border:0;border-radius:8px;background:none;color:#C2C2C2;cursor:pointer}.tsm-x:hover{color:#fff;background:rgba(221,221,219,.12)}
 .tsm-ls{flex:1;min-height:0;overflow-y:auto;padding:10px 10px 14px}
 .tsm-grp[data-adm],.tsm-it[data-adm]{display:none}html.is-admin .tsm-grp[data-adm]{display:block}html.is-admin .tsm-it[data-adm]{display:flex}
-.tsm-gt{margin:16px 10px 6px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#9A9A9A}
+.tsm-gt{margin:16px 10px 6px;font-size:14px;font-weight:700;letter-spacing:.04em;color:#9A9A9A}
 .tsm-it{display:flex;align-items:center;gap:12px;min-height:52px;padding:7px 10px;border-radius:8px;color:#E2E2E0;text-decoration:none;transition:background .15s}
 .tsm-it:hover{background:rgba(221,221,219,.09);color:#fff}
-.tsm-n{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;border:1px solid rgba(221,221,219,.34);font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;color:#C2C2C2}
+.tsm-n{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;border:1px solid rgba(221,221,219,.34);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;color:#C2C2C2}
 .tsm-n svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
-.tsm-tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.tsm-tx b{font-size:15px;font-weight:700;letter-spacing:.01em;line-height:1.25}.tsm-tx small{font-size:12.5px;line-height:1.35;color:#9A9A9A}
-.tsm-it em{flex:none;font-style:normal;font-size:11.5px;font-weight:700;color:#5A5A5A}
+.tsm-tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.tsm-tx b{font-size:15px;font-weight:700;letter-spacing:.01em;line-height:1.25}.tsm-tx small{font-size:14px;line-height:1.35;color:#9A9A9A}
+.tsm-it em{flex:none;font-style:normal;font-size:14px;font-weight:700;color:#5A5A5A}
 .tsm-it.on{background:#F8F8F6;color:#121314}.tsm-it.on .tsm-n{background:#F0863A;border-color:#F0863A;color:#121314}.tsm-it.on small{color:#5A5A5A}
-.tsm-ft{flex:none;margin:0;padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid rgba(221,221,219,.14);font-size:12.5px;color:#8A8A8A}
+.tsm-ft{flex:none;margin:0;padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid rgba(221,221,219,.14);font-size:14px;color:#8A8A8A}
 @media (pointer:coarse){.tsm-ft{display:none}}
 html.is-guest .tsm-ft{display:none}
 @media (prefers-reduced-motion:reduce){.tsm-pan,.tsm-dim{transition:none}}
@@ -62,7 +62,7 @@ html.field .tsm-side{display:none}@media print{.tsm-side{display:none!important}
   ];
   /* 각 화면 안쪽 메뉴(교안 목록 왼쪽 · 드론 왼쪽 · 문서함 · 센터 탭)를 전체 메뉴 판과 같은 형식으로:
      묶음 제목 · 둥근 표시 · 지금 있는 곳 = 흰 바탕 + 주황 표시. 화면마다 따로 두지 않고 여기 한 곳에서 맞춘다. */
-  const inCss = `html body.home .hm-nav h6,html nav.side .grp{margin:0;padding:16px 10px 6px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#9A9A9A}
+  const inCss = `html body.home .hm-nav h6,html nav.side .grp{margin:0;padding:16px 10px 6px;font-size:14px;font-weight:700;letter-spacing:.04em;color:#9A9A9A}
 html body.home .hm-nav .hm-row>svg:first-child{box-sizing:content-box;flex:none;width:14px;height:14px;padding:5px;border:1px solid transparent;border-radius:50%;color:#B4B4B2}
 html body.home .hm-row small,html nav.side a .n{font-variant-numeric:tabular-nums}
 html body.home .hm-row.on,html body.home .chip.hm-row.on,html body.home .hm-row.on:hover{background:#F8F8F6;color:#121314;box-shadow:none;font-weight:700}
@@ -91,7 +91,7 @@ html body dialog::backdrop{background:rgba(12,12,13,.74)}
 html body .modal .sheet{border-radius:8px}
 @media (min-width:561px) and (min-height:481px){html body dialog{border-radius:8px}}
 html body .modal .sheet h3,html body dialog h3{font-size:19px;font-weight:800;letter-spacing:-.01em}
-html body dialog .f>span{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#9A9A9A}
+html body dialog .f>span{font-size:14px;font-weight:700;letter-spacing:.04em;color:#9A9A9A}
 html body .modal .sheet .f>span{font-size:15px;font-weight:700;letter-spacing:0;color:#B9B9B5}
 html body .modal .sheet .f>span small{margin-left:8px;font-size:14px}
 html body .modal .sheet .muted.small,html body .modal .sheet .xlist small,html body .modal .sheet .pf>summary>small{font-size:14px}
@@ -117,7 +117,7 @@ html body :is(.modal .sheet,dialog) .pf+:not(.pf){margin-top:14px}
   const cardCss = `.tsm-ch>.tsm-cf{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:calc(100% + 16px);min-height:40px;margin:-8px;padding:6px 8px 6px 6px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;word-break:keep-all;cursor:pointer}
 .tsm-ch>.tsm-cf:hover{background:rgba(221,221,219,.08)}.tsm-ch>.tsm-cf:focus-visible{outline:2px solid #F8F8F6;outline-offset:-2px}
 .tsm-cf>svg{width:16px;height:16px;flex:none;fill:none;stroke:#A9A9A5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .16s}.tsm-cf[aria-expanded="true"]>svg{rotate:90deg}
-.tsm-cf>span:first-of-type{min-width:0}.tsm-cf>span:not(:first-of-type),.tsm-cf>small{margin-left:auto;text-align:right}
+.tsm-cf>span:first-of-type{min-width:0}.tsm-cf>span:first-of-type:not(:last-child){flex:none;max-width:70%}.tsm-cf>span:not(:first-of-type),.tsm-cf>small{flex-shrink:99;min-width:0}.tsm-cf>span:not(:first-of-type),.tsm-cf>small{margin-left:auto;text-align:right}
 @media screen{.tsm-cs>:not(.tsm-ch){display:none!important}}.tsm-cs>.tsm-ch{margin-bottom:0!important}main>.tsm-cs+.tsm-cs,#stdBody>.tsm-cs+.tsm-cs{margin-top:-12px}.cols2:has(>.tsm-cs){grid-template-columns:minmax(0,1fr)}
 .tsm-ca{display:flex;justify-content:flex-end;margin:-8px 0 -14px}.side>.tsm-ca{margin:0 0 6px}.tsm-ca button{min-height:36px;padding:0 10px;border:0;border-radius:8px;background:none;color:#C9C9C6;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.tsm-ca button:hover{background:rgba(221,221,219,.09);color:#fff}.tsm-ca button:focus-visible{outline:2px solid #F8F8F6;outline-offset:-2px}
 @media (pointer:coarse){.tsm-ch>.tsm-cf,.tsm-ca button{min-height:44px}}@media print{.tsm-ca,.tsm-cf>svg{display:none}}@media (prefers-reduced-motion:reduce){.tsm-cf>svg{transition:none}}`;
@@ -167,23 +167,23 @@ html .tsm .tsm-all.tsm-all:active{background:#565655}
 .tsm a.on:active,.tsm-side .tsm-it.on:active{background:#D6D6D2;color:#121314}
 html body .hm-row:not(.on):active,html nav.side a:not([aria-current="page"]):active,html nav.side button:not(.on):active,html nav.tabs button:not(.on):not([aria-selected=true]):active{background:rgba(221,221,219,.22);transition-duration:.05s}
 @media (prefers-reduced-motion:reduce){.tsm a:active,.tsm button:active,.tsm-side .tsm-it:active,.tsm-side .tsm-x:active{scale:none}}`;
-  const st6 = document.createElement('style'); st6.textContent = `.tsm-w{margin-left:auto;flex:none;font-size:12.5px;font-weight:700;color:#FFA35F;white-space:nowrap}.tsm-it.tsm-go{background:rgba(255,138,61,.14)}.tsm-it.on.tsm-go{background:#F8F8F6}.tsm-it.on .tsm-w{color:#A84A08}.tsm-go em,.tsm-go .tsm-k{display:none}.tsm a.tsm-go{animation:tsmGo .8s ease-in-out infinite alternate}@keyframes tsmGo{to{opacity:.45}}@media (prefers-reduced-motion:reduce){.tsm a.tsm-go{animation:none;opacity:.6}}`; document.head.appendChild(st6); document.head.appendChild(st7);
+  const st6 = document.createElement('style'); st6.textContent = `.tsm-w{margin-left:auto;flex:none;font-size:14px;font-weight:700;color:#FFA35F;white-space:nowrap}.tsm-it.tsm-go{background:rgba(255,138,61,.14)}.tsm-it.on.tsm-go{background:#F8F8F6}.tsm-it.on .tsm-w{color:#A84A08}.tsm-go em,.tsm-go .tsm-k{display:none}.tsm a.tsm-go{animation:tsmGo .8s ease-in-out infinite alternate}@keyframes tsmGo{to{opacity:.45}}@media (prefers-reduced-motion:reduce){.tsm a.tsm-go{animation:none;opacity:.6}}`; document.head.appendChild(st6); document.head.appendChild(st7);
   /* 지금 칸의 그림 뒤에는 어느 화면 크기든 먹색 판(#1D1E20)을 둔다(2026-12-30 정기 10회차): 그림에 흰 부분이 많아 흰 칸에 바로 얹으면 묻힌다 */
   const st5 = document.createElement('style'); st5.textContent = `.tsm img,.tsm-n img{display:block;height:auto;pointer-events:none;-webkit-user-drag:none;user-select:none}
 .tsm a{gap:5px;min-height:32px;padding:0 10px 0 6px}.tsm a i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%}.tsm a i img{width:25px}.tsm a.on i{background:#1D1E20}.tsm a.on i img{width:22px}.tsm-all{min-height:32px}
 .tsm-it{min-height:58px;gap:14px}.tsm-n{position:relative;width:46px;height:46px;border:1px solid rgba(255,255,255,.16);background:radial-gradient(circle at 50% 30%,#34363A,#17181A 72%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}.tsm-n img{width:50px;max-width:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5));transition:scale .2s cubic-bezier(.2,.8,.2,1)}
 .tsm-it.on .tsm-n{background:radial-gradient(circle at 50% 30%,#34363A,#17181A 72%);border:2px solid #F0863A}@media (hover:hover){.tsm-it:hover .tsm-n img{scale:1.12}}.tsm-it:focus-visible .tsm-n img{scale:1.12}
-.tsm-k{flex:none;min-width:22px;height:22px;box-sizing:border-box;display:grid;place-items:center;border:1px solid rgba(221,221,219,.26);border-radius:5px;font-size:12.5px;font-weight:700;color:#9A9A9A}.tsm-it.on .tsm-k{display:none}@media (pointer:coarse){.tsm-k{display:none}.tsm a,.tsm-all{min-height:40px}}
-@media (min-width:600px) and (max-width:1679px){.tsm{padding:2px;border-radius:14px;align-items:stretch;gap:1px}.tsm a,html.is-guest .tsm a{flex-direction:column;justify-content:center;gap:0;min-width:46px;min-height:46px;box-sizing:border-box;padding:1px 6px 3px;border-radius:12px;font-size:12.5px;line-height:1.2}.tsm a i{width:27px;height:27px}.tsm a i img{width:28px}.tsm a.on i{width:36px;height:25px;margin:2px -5px 0;border-radius:8px}.tsm a.on i img{width:25px}.tsm .tsm-all{min-width:42px;min-height:46px;padding:0 9px;justify-content:center;border-radius:12px}.tsm .tsm-all span{display:none}header.top .tsm{margin:-4px 0}.hm-top .tsm a,html.is-guest .hm-top .tsm a,.hm-top .tsm .tsm-all{min-height:42px;padding-top:0;padding-bottom:1px}.hm-top .tsm a i{height:25px}.hm-top .tsm a i img{width:26px}.hm-top .tsm a.on i{height:23px}.hm-top .tsm a.on i img{width:23px}.hm-top .btn{flex:none}}
+.tsm-k{flex:none;min-width:22px;height:22px;box-sizing:border-box;display:grid;place-items:center;border:1px solid rgba(221,221,219,.26);border-radius:5px;font-size:14px;font-weight:700;color:#9A9A9A}.tsm-it.on .tsm-k{display:none}@media (pointer:coarse){.tsm-k{display:none}.tsm a,.tsm-all{min-height:40px}}
+@media (min-width:600px) and (max-width:1679px){.tsm{padding:2px;border-radius:14px;align-items:stretch;gap:1px}.tsm a,html.is-guest .tsm a{flex-direction:column;justify-content:center;gap:0;min-width:46px;min-height:46px;box-sizing:border-box;padding:1px 6px 3px;border-radius:12px;font-size:14px;line-height:1.2}.tsm a i{width:27px;height:27px}.tsm a i img{width:28px}.tsm a.on i{width:36px;height:25px;margin:2px -5px 0;border-radius:8px}.tsm a.on i img{width:25px}.tsm .tsm-all{min-width:42px;min-height:46px;padding:0 9px;justify-content:center;border-radius:12px}.tsm .tsm-all span{display:none}header.top .tsm{margin:-4px 0}.hm-top .tsm a,html.is-guest .hm-top .tsm a,.hm-top .tsm .tsm-all{min-height:42px;padding-top:0;padding-bottom:1px}.hm-top .tsm a i{height:25px}.hm-top .tsm a i img{width:26px}.hm-top .tsm a.on i{height:23px}.hm-top .tsm a.on i img{width:23px}.hm-top .btn{flex:none}}
 @media (min-width:981px) and (max-width:1200px){html .hm-top .hm-search{flex:1 1 90px;min-width:90px;width:auto}html .hm-top .hm-search .kb,html .hm-top .hm-search kbd{display:none}html .hm-top{gap:8px}}
-@media (max-width:599px){.tsm{border-radius:16px;align-items:stretch}html .tsm a,html.is-admin .tsm a,html.is-guest .tsm a{flex:none;flex-direction:column;justify-content:center;gap:1px;min-width:52px;min-height:54px;padding:3px 6px 4px;border-radius:12px;font-size:12.5px;line-height:1.25}.tsm a i{width:32px;height:32px}.tsm a i img{width:32px}.tsm a.on i{width:42px;margin:0 -5px;border-radius:8px}.tsm a.on i img{width:30px}html .tsm .tsm-all{min-height:54px;border-radius:12px}}
+@media (max-width:599px){.tsm{border-radius:16px;align-items:stretch}html .tsm a,html.is-admin .tsm a,html.is-guest .tsm a{flex:none;flex-direction:column;justify-content:center;gap:1px;min-width:52px;min-height:54px;padding:3px 6px 4px;border-radius:12px;font-size:14px;line-height:1.25}.tsm a i{width:32px;height:32px}.tsm a i img{width:32px}.tsm a.on i{width:42px;margin:0 -5px;border-radius:8px}.tsm a.on i img{width:30px}html .tsm .tsm-all{min-height:54px;border-radius:12px}}
 @media (prefers-reduced-motion:reduce){.tsm-n img{transition:none}}
 /* 접히는 묶음 제목 */
 nav.side [data-folded]{display:none!important}nav.side.tsm-drag a[data-box][data-folded]{display:flex!important}
 html nav.side .tsm-fold{display:flex;align-items:center;gap:6px;width:100%;min-height:38px;margin:8px 0 0;padding:0 10px;border:0;border-radius:8px;background:none;color:#C9C9C6;font-family:inherit;font-size:14px;font-weight:700;letter-spacing:.02em;text-align:left;cursor:pointer;flex:none}
 html nav.side .tsm-fold:hover{background:rgba(221,221,219,.09);color:#fff}html nav.side .tsm-fold:focus-visible{outline:2px solid #E2E2E0;outline-offset:-2px}
 .tsm-fold svg{width:16px;height:16px;flex:none;fill:none;stroke:#A9A9A5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .16s}.tsm-fold[aria-expanded="true"] svg{rotate:90deg}
-.tsm-fold small{margin-left:auto;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:#A9A9A5}.tsm-fold small.bad{min-width:22px;box-sizing:border-box;padding:1px 7px;border-radius:999px;text-align:center;background:rgba(255,122,112,.16);color:#FFA79F}.tsm-fold small:empty{display:none}
+.tsm-fold small{margin-left:auto;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;color:#A9A9A5}.tsm-fold small.bad{min-width:22px;box-sizing:border-box;padding:1px 7px;border-radius:999px;text-align:center;background:rgba(255,122,112,.16);color:#FFA79F}.tsm-fold small:empty{display:none}
 html nav.side .tsm-fold.here{color:#fff;box-shadow:inset 3px 0 0 #F0863A}
 @media (pointer:coarse){html nav.side .tsm-fold{min-height:44px}}
 @media (max-width:860px){html nav.side .tsm-fold{width:auto;margin:0;min-height:40px;background:rgba(255,255,255,.06)}html nav.side .tsm-fold.first,html nav.side .tsm-fold.none{display:none}}
@@ -192,14 +192,14 @@ html nav.side .tsm-fold.here{color:#fff;box-shadow:inset 3px 0 0 #F0863A}
 /* 6회차: 가로 안쪽 메뉴의 끝 흐림 */
 .tsm-or{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}.tsm-ol{-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(270deg,#000 calc(100% - 40px),transparent)}.tsm-ol.tsm-or{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 /* 5회차: 위쪽 줄의 짧은 이름(교안 · 센터 …)을 정식 이름 옆에 나란히 — 같은 메뉴인 것을 이름으로 알 수 있게 */
-.tsm-sn{margin-left:5px;font-style:normal;font-size:13px;font-weight:600;letter-spacing:0;color:#C2C2C2;white-space:nowrap}.tsm-it.on .tsm-sn{color:#4A4A48}@media (max-width:389px){.tsm-go .tsm-sn{display:none}}
+.tsm-sn{margin-left:5px;font-style:normal;font-size:14px;font-weight:600;letter-spacing:0;color:#C2C2C2;white-space:nowrap}.tsm-it.on .tsm-sn{color:#4A4A48}@media (max-width:389px){.tsm-go .tsm-sn{display:none}}
 .tsm-dim,.tsm-pan{touch-action:none}.tsm-ls{touch-action:pan-y;overscroll-behavior:contain}.tsm-ls:not(.long){touch-action:none}
 /* 낮은 화면(노트북 1366×768 · 1280×800 등): 전체 메뉴 판의 줄 높이를 줄여 메뉴가 스크롤 없이 다 보이게 한다(2026-12-25 — 768 높이에서 FILE SEND · MEETING NOTE 가 아래로 숨었다) */
 @media (max-height:820px){.tsm-ls{padding:6px 10px 8px}.tsm-gt{margin:10px 10px 3px}.tsm-it{min-height:54px;padding:4px 10px}.tsm-n{width:44px;height:44px}.tsm-n img{width:48px}}
 @media (max-height:740px){.tsm-it{min-height:50px;padding:3px 10px}.tsm-n{width:42px;height:42px}.tsm-n img{width:46px}.tsm-tx small{line-height:1.3}}
 /* 묶음 접었다 펼치기 */
 .tsm-ls .tsm-gt{display:flex;align-items:center;gap:6px;width:100%;min-height:40px;box-sizing:border-box;margin:6px 0 2px;padding:0 10px 0 6px;border:0;border-radius:8px;background:none;color:#C9C9C6;font-family:inherit;font-size:14px;font-weight:700;letter-spacing:.02em;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}.tsm-ls .tsm-gt:hover{background:rgba(221,221,219,.09);color:#fff}.tsm-ls .tsm-gt:active{background:rgba(221,221,219,.22)}.tsm-ls .tsm-gt:focus-visible{outline:2px solid #E2E2E0;outline-offset:-2px}
-.tsm-gt svg{width:16px;height:16px;flex:none;fill:none;stroke:#A9A9A5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .16s}.tsm-gt[aria-expanded="true"] svg{rotate:90deg}.tsm-gt span{flex:none}.tsm-gt small{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:500;letter-spacing:0;color:#B0B0B0}.tsm-gt small:empty{display:none}
+.tsm-gt svg{width:16px;height:16px;flex:none;fill:none;stroke:#A9A9A5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .16s}.tsm-gt[aria-expanded="true"] svg{rotate:90deg}.tsm-gt span{flex:none}.tsm-gt small{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:500;letter-spacing:0;color:#B0B0B0}.tsm-gt small:empty{display:none}
 .tsm-ls .tsm-gt[aria-expanded="false"]{background:rgba(255,255,255,.05)}.tsm-ls .tsm-gt.here{color:#fff;box-shadow:inset 3px 0 0 #F0863A}.tsm-ls .tsm-gt.solo{cursor:default;background:none;padding-left:10px}.tsm-gt.solo svg{display:none}.tsm-grp.shut .tsm-it{display:none!important}
 @media (pointer:coarse){.tsm-ls .tsm-gt:not(.solo){min-height:44px}}@media (max-height:820px) and (pointer:fine){.tsm-ls .tsm-gt{min-height:34px;margin:4px 0 1px}.tsm-ls .tsm-it{min-height:52px;padding-top:3px;padding-bottom:3px}}@media (prefers-reduced-motion:reduce){.tsm-gt svg{transition:none}}
 /* 그래도 다 안 들어가는 화면(휴대전화 가로 등): 아래에 더 있다는 것을 아래 줄에 알린다 */
@@ -210,7 +210,7 @@ html .tsm-ls .tsm-gt{margin:4px 0 0}html .tsm-ls .tsm-it{margin:4px 0 0}html .ts
 @media (max-height:900px){html .tsm-ls:not(:has(.tsm-grp.shut)) .tsm-it{margin-top:2px;min-height:58px;padding-top:3px;padding-bottom:3px}html .tsm-ls:not(:has(.tsm-grp.shut)) .tsm-grp+.tsm-grp>.tsm-gt{margin-top:6px}}
 @media (max-height:820px){html .tsm-ls:not(:has(.tsm-grp.shut)) .tsm-it{min-height:48px;padding-top:2px;padding-bottom:2px}html .tsm-ls:not(:has(.tsm-grp.shut)) .tsm-grp+.tsm-grp>.tsm-gt{margin-top:4px}}
 .tsm-ls.more+.tsm-ft{display:block;border-top-color:rgba(221,221,219,.34)}.tsm-ls.more+.tsm-ft::before{content:'↓ 아래에 메뉴가 더 있습니다 · ';color:#F8F8F6;font-weight:700}
-@media (pointer:coarse){.tsm-ls.more+.tsm-ft{font-size:0}.tsm-ls.more+.tsm-ft::before{content:'↓ 아래에 메뉴가 더 있습니다';font-size:12.5px}}`; document.head.appendChild(st5);
+@media (pointer:coarse){.tsm-ls.more+.tsm-ft{font-size:0}.tsm-ls.more+.tsm-ft::before{content:'↓ 아래에 메뉴가 더 있습니다';font-size:14px}}`; document.head.appendChild(st5);
   /* 메뉴 줄 자리 고정(2026-12-29 정기 8회차 · 보편적): 넓은 화면에서는 어느 화면이든 아래로 내려도 메뉴 줄이 위에 남고, 화면을 옮겨도 같은 자리에 있다.
      전에는 드론 · 지도 · 센터만 메뉴가 함께 사라졌다. 위에 붙는 다른 줄(센터 탭 · 드론 왼쪽 메뉴 등)은 머리줄 높이(--tsmh)만큼 아래에 붙는다. 휴대폰 · 낮은 화면은 자리가 아까워 전처럼 함께 올라간다 */
   if (/^(drone|doc|indoor|ictc|send|library|skin|manual)$/.test(cur)) { const R = document.documentElement, H = document.querySelector('header.top'), st8 = document.createElement('style'); R.classList.add('tsm-pg'); st8.textContent = `@media screen and (min-width:901px) and (min-height:521px){html.tsm-pg{scroll-padding-top:calc(var(--tsmh,65px) + 10px)}html.tsm-pg:not(.field) header.top{position:sticky;top:0;z-index:20;padding:10px max(18px,env(safe-area-inset-right,0px)) 10px max(18px,env(safe-area-inset-left,0px))}
@@ -259,7 +259,7 @@ nav.tabs.tsm-flat>.tsm-fold{display:none!important}nav.tabs.tsm-flat>.tsm-fold+b
 html .tsm-side.t2 .tsm-pan{background:#18191A;border-color:rgba(255,255,255,.12)}html .t2 .tsm-hd{height:60px;border-bottom-color:rgba(255,255,255,.1)}html .t2 .tsm-hd b{font-size:18px;font-weight:700;letter-spacing:0}html .t2 .tsm-x{width:44px;height:44px}html .t2 .tsm-x svg{width:20px;height:20px}
 html .t2 .tsm-ls .tsm-gt.tsm-gt{display:block;min-height:0;margin:0;padding:18px 12px 6px;font-size:14px;font-weight:600;letter-spacing:0;color:#A9A9A5;background:none;cursor:default}
 html .t2 .tsm-ls .tsm-it.tsm-it{position:relative;min-height:58px;margin:0;padding:4px 12px;gap:14px;border-radius:10px;color:#F2F2F0}html .t2 .tsm-it.on.on{background:rgba(255,255,255,.08);color:#fff}html .t2 .tsm-it.on.on::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:2px;background:#F0863A}
-html .t2 .tsm-it .tsm-n.tsm-n{width:46px;height:46px;border:0;background:none;box-shadow:none}html .t2 .tsm-n.tsm-n img{width:50px}html .t2 .tsm-tx b{font-size:17px;font-weight:700;letter-spacing:0}html .t2 .tsm-tx small,html .t2 .tsm-it.on small{font-size:14px;color:#A9A9A5}html .t2 .tsm-sn.tsm-sn,html .t2 .tsm-it.on .tsm-sn.tsm-sn{margin-left:4px;font-size:12px;font-weight:600;letter-spacing:.02em;color:#8E8E8A}
+html .t2 .tsm-it .tsm-n.tsm-n{width:46px;height:46px;border:0;background:none;box-shadow:none}html .t2 .tsm-n.tsm-n img{width:50px}html .t2 .tsm-tx b{font-size:17px;font-weight:700;letter-spacing:0}html .t2 .tsm-tx small,html .t2 .tsm-it.on small{font-size:14px;color:#A9A9A5}html .t2 .tsm-sn.tsm-sn,html .t2 .tsm-it.on .tsm-sn.tsm-sn{margin-left:4px;font-size:14px;font-weight:600;letter-spacing:.02em;color:#8E8E8A}
 html .t2 .tsm-it em{font-size:14px;font-weight:600;color:#F0A067}html .t2 .tsm-k.tsm-k{min-width:0;height:auto;border:0;font-size:14px;font-weight:600;color:#7E7E7A}html .t2 .tsm-ft.tsm-ft{font-size:14px;color:#A9A9A5}
 @media (max-width:700px){html .tsm-side.t2 .tsm-pan{width:min(360px,92vw)}html .t2 .tsm-ls.tsm-ls{padding:8px 8px 16px}html .t2 .tsm-sn.tsm-sn,html .t2 .tsm-it em{display:none}html .t2 .tsm-ls .tsm-it.tsm-it{min-height:52px;padding:2px 12px}html .t2 .tsm-ls .tsm-gt.tsm-gt{padding:12px 12px 4px}}
 @media (max-width:700px) and (max-height:799px){html .t2 .tsm-ls .tsm-it.tsm-it{min-height:44px;padding:0 12px}html .t2 .tsm-it .tsm-n.tsm-n{width:38px;height:38px}html .t2 .tsm-n.tsm-n img{width:42px}html .t2 .tsm-tx small{display:none}html .t2 .tsm-ls .tsm-gt.tsm-gt{padding:10px 12px 2px}html .t2 .tsm-hd{height:50px}html .t2 .tsm-ls.tsm-ls{padding:4px 8px 6px}}

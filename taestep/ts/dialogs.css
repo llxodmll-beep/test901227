@@ -9,7 +9,7 @@ html body .sheet .orow{font-size:16px}html body .sheet .orow b{font-size:14.5px}
 html body dialog .dlg .fr{font-size:15px;gap:12px;padding:10px 12px}html body dialog .dlg .fr small,html body dialog .dlg .vnote,html body dialog .dlg .muted{font-size:14px!important;line-height:1.5}
 html body dialog .dlg .pill{font-size:14px;padding:2px 10px}html body dialog .dlg .fr.go>.pill{padding:7px 12px}
 html body dialog .dlg .chip{min-height:40px;font-size:15px}
-html body dialog#pal :is(small,.it i){font-size:14px}html body dialog#pal .kbd{font-size:13px}
+html body dialog#pal :is(small,.it i){font-size:14px}html body dialog#pal .kbd{font-size:14px}
 /* 필수 표시(*)를 칸 이름 바로 옆에 — 오른쪽 끝에 떨어져 있어 어느 칸의 표시인지 안 보였다 */
 html body dialog .form label{display:block}html body dialog .form label>:is(input,select,textarea){display:block;width:100%;margin-top:6px}html body dialog .form label .req{position:static;display:inline;margin:0 0 0 4px}
 html body dialog:not(.al-box) .form textarea:not([type=file]){min-height:92px}html body dialog:not(.al-box) h3:focus,html body dialog .sheet:focus{outline:none}html body dialog :is(.mut,.muted,.vnote,.al-tip),html body .sheet p{text-wrap:pretty}html body #svBox .mut,html body dialog .al-tip{font-size:14px}
