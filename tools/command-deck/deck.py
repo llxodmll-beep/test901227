@@ -95,9 +95,9 @@ def scene(sid, cut, px, title, sec, labels, words, notes, time, kick='', p=0, st
 
 PH = ['출동과 지휘권 인수', '공격전략', '전환과 긴급탈출', '방어전략', '무전 소통', '초진에서 완진까지']
 def divider(k, cut, px, items, notes, end='e', v=None):      # v = (영상 이름, 되풀이 시작 초, 소리): 배경을 영상으로
-    P = PH[k]; CUR[0] = '3부 국면 %d. %s' % (k + 1, P); E = [I(0, 0, 1920, 1080, still(cut, end), px=px, kb='zoom-in', kbSpeed=.6, kbAmt=.4), I(0, 0, 1100, 1080, 'firstin-shade-left.png', fit='fill'), I(0, 0, 1420, 1080, 'firstin-shade-left.png', fit='fill'), S(0, 940, 1920, 140, 'rgba(9,14,29,.86)', anim='none')]
+    P = PH[k]; CUR[0] = '3부 %d단계. %s' % (k + 1, P); E = [I(0, 0, 1920, 1080, still(cut, end), px=px, kb='zoom-in', kbSpeed=.6, kbAmt=.4), I(0, 0, 1100, 1080, 'firstin-shade-left.png', fit='fill'), I(0, 0, 1420, 1080, 'firstin-shade-left.png', fit='fill'), S(0, 940, 1920, 140, 'rgba(9,14,29,.86)', anim='none')]
     if v: E[0] = I(0, 0, 1920, 1080, v[0] + '.webp', vsrc='media/' + v[0] + '.mp4', loop=False, loopAt=v[1], anim='none')
-    E += [T(96, 176, 700, 50, '3부　국면 %d / 6' % (k + 1), 34, OR, 700), T(96, 230, 800, 110, P, 76, INK, 800, lh=1.25, anim='rise'), S(96, 352, 84, 6, '#D2591B', anim='wipe')]
+    E += [T(96, 176, 700, 50, '3부　%d단계 / 6' % (k + 1), 34, OR, 700), T(96, 230, 800, 110, P, 76, INK, 800, lh=1.25, anim='rise'), S(96, 352, 84, 6, '#D2591B', anim='wipe')]
     for i, (t, p, st) in enumerate(items): y = 400 + i * 92; E += [S(96, y, 760, 78, 'rgba(255,255,255,.09)', radius=10, stroke=OR if st else 'rgba(255,255,255,.2)', sw=2 if st else 1.5, delay=.2 + i * .12, anim='rise', rd=0), T(122, y, 620, 78, ('<b style="color:%s">★</b> ' % OR if st else '') + t, 32, INK, 700, lh=78 / 32, delay=.25 + i * .12), T(740, y, 94, 78, p, 32, ORL, 800, 'right', lh=78 / 32, delay=.25 + i * .12)]
     for i, q in enumerate(PH): x = 96 + i * 291; E += [S(x, 964, 279, 8, OR if i <= k else 'rgba(255,255,255,.25)', anim='none', rd=0), T(x, 982, 285, 40, q, 25, INK if i == k else MUTE, 800 if i == k else 500, anim='none', rd=0, ls=-.03)]
     slide('ph%d' % (k + 1), E, notes, '30초', P, 'zoom', **(dict(snd=dict(src='media/' + v[2], vol=.45)) if v else {}))
