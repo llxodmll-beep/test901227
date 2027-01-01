@@ -340,7 +340,12 @@ namespace TaePlan
             t.Tick += (s, e) => { t.Stop(); t.Dispose(); DemoTrace.T(memoPanel.Geo(1)); week.Invalidate(); };
             t.Start();
         }
-        public void DemoQuick(string t) { quick.Box.Text = t; quick.Box.Focus(); quick.Box.SelectionStart = t.Length; UpdatePreview(); }
+        public void DemoQuick(string t)
+        {
+            quick.Box.Text = t; quick.Box.Focus(); quick.Box.SelectionStart = t.Length; UpdatePreview();
+            var c = quick.Box.PointToScreen(new Point(Math.Min(S(40), quick.Box.Width / 4), quick.Box.Height / 2));
+            DemoTrace.T("quickgeo " + c.X + "," + c.Y);                 // 시험이 입력 칸을 눌러 초점을 확실히 준다
+        }
 
         public void OpenJump()
         {

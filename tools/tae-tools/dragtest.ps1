@@ -197,7 +197,9 @@ Start-Sleep 12
 $h = [DM]::FindWindow([NullString]::Value, '태데스크 · 업무 달력')
 [DM]::SetForegroundWindow($h) | Out-Null; Start-Sleep 1
 Shot 'lunar-1-hint'
-[DM]::SetForegroundWindow($h) | Out-Null; Start-Sleep -Milliseconds 500
+$q = Last '^\d+ quickgeo '
+if ($q) { $v = @((($q -split ' ')[-1]) -split ','); LClick ([int]$v[0]) ([int]$v[1]); [System.Windows.Forms.SendKeys]::SendWait('{END}') }
+Start-Sleep -Milliseconds 500
 [System.Windows.Forms.SendKeys]::SendWait('{ENTER}')
 $l = WaitFor '^\d+ lunar 큰집 제사 ' 8000
 $ds = if ($l) { @(($l -split ' ')[-1] -split ',') } else { @() }
