@@ -549,7 +549,7 @@ ex('ex-zone', '④-3', IT[3][2][0], 3, 0, 'line', I13, [('구역을 나눈다　
 (클릭 3) "주민에게 알리는 것도 평가표에 있습니다. 재난 문자를 요청합니다."
 (클릭 4) 띠를 함께 읽는다.''', 'SOP 205는 외부 위험반경을 발화층 높이의 1/2로 하되 상황을 고려해 건물 높이만큼 안전구역을 설정한다고 적는다. 대피 안내 · 교통 통제는 「주민 안전 조치」의 예로 든 강사 정리다.', HB + ' / ' + SOPB + ' SOP 104 p.14 · SOP 205 p.47'), '2분', C[3])
 
-SL[-1]['els'][1].update(src='media/command-s-nz1t-a.webp', px=50)
+SL[-1]['els'][1].update(src='media/command-s-nz1t-b.webp', px=50)
 stage([], 4)
 def big(k, title, im, h):      # 큰 그림 한 장(29쪽)
     on = dict(step=k, exit=k + 1, rdx=k + 1); return on, [S(660, 244, 6, 40, OR, anim='wipe', rd=0, **on), T(682, 238, 1140, 52, title, 38, INK, 800, anim='rise', lh=52 / 38, rk=300, **on), I(660, 308, 1164, h, im, mask='round', radius=12, anim='zoom', dur=.5, **on), S(660, 308, 1164, h, 'rgba(0,0,0,0)', radius=12, stroke='rgba(255,255,255,.24)', sw=1.5, rd=0, anim='fade', **on)]
@@ -563,7 +563,7 @@ E_ += [S(sx(x2), sy(yt), round((g - x2) * .7275, 1), round((y0 - yt) * .7275, 1)
        S(sx(x1), sy(y0) + 6, round((g - x1) * .7275, 1), 10, '#F0863A', delay=.8, anim='wipe', rd=0, **on), S(sx(x1) - 3, sy(y0) - 16, 6, 54, '#F0863A', delay=.8, rd=0, **on), S(sx(x1) + 6, sy(y0) + 28, 440, 62, 'rgba(200,80,15,.96)', '떨어지는 것 : 건물 높이만큼', 33, '#FFFFFF', 8, delay=1, ls=-.04, rk=302, **on),
        S(sx(x2), sy(y0) + 112, round((g - x2) * .7275, 1), 10, '#FF5A3C', delay=1.5, anim='wipe', rd=0, **on), S(sx(x2) - 3, sy(y0) - 16, 6, 160, '#FF5A3C', delay=1.5, rd=0, **on), S(sx(x2) - 20, sy(y0) + 134, 520, 56, 'rgba(178,38,20,.96)', '붕괴 우려 : 높이의 1.5배 이상', 33, '#FFFFFF', 8, delay=1.7, ls=-.04, rk=303, **on)]
 SL[-1]['els'] += E_
-stage([], 0); _q = SL[-1]['els']; _n = len(_q); stage([('', []), ('', []), ('시민에게 알린다', [('command-s-ns1p-a.webp', '재난 문자', '', 1), ('command-s-ns2p-a.webp', '대피 안내', '', 0), ('command-s-ns3p-a.webp', '교통 통제', '', 0)])], 0); SL[-1]['els'] = [e for i, e in enumerate(_q) if i < _n or e.get('step') == 3]
+stage([], 0); _q = SL[-1]['els']; _n = len(_q); stage([('', []), ('', []), ('시민에게 알린다', [('command-s-ns1p-a.webp', '재난 문자', '', 1), ('command-s-ns2p-b.webp', '대피 안내', '', 0), ('command-s-ns3p-b.webp', '교통 통제', '', 0)])], 0); SL[-1]['els'] = [e for i, e in enumerate(_q) if i < _n or e.get('step') == 3]
 scene('sc-safe', 'rit', 62, '들어가기 전에 나올 길부터', C[3], [('RIT(신속동료구조팀)', .665, .72, -60, -190, 1), ('탈출용 사다리', .285, .48, 60, -200), ('지휘대장', .79, .60, 0, -170)], ['RIT는 다른 일을 안 한다', '무전을 들으며 기다린다', '사다리는 미리 놓는다'], N('1분 30초', 2, '''같은 장면을 이번에는 대원의 안전으로 본다. 들어가기 전에 준비한 것이 있다.
 (클릭 1) RIT와 사다리를 짚는다.
 (클릭 2) "RIT로 지정하면 동료구조 말고 다른 임무를 주지 않습니다. 지휘부에서 무전을 들으며 기다립니다. 사다리는 탈출이 예상되는 곳에 미리 놓습니다."''', VIR, SOPB + ' 안전지침 9 p.264~265'), '1분 30초', p=10, star=1, inds=I12, on=(1,))
