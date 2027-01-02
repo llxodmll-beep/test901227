@@ -13123,7 +13123,7 @@
      "y": 242,
      "w": 420,
      "h": 286,
-     "src": "media/iso/mci-1-arrive-u-k-in.webp",
+     "src": "media/iso/mci-1-arrive-u-k-in-i.webp",
      "fit": "cover",
      "radius": 10,
      "px": 100,
@@ -13188,7 +13188,7 @@
      "y": 242,
      "w": 420,
      "h": 286,
-     "src": "media/iso/mci-2-setup-u-k-in.webp",
+     "src": "media/iso/mci-2-setup-u-k-in-i.webp",
      "fit": "cover",
      "radius": 10,
      "px": 100,
@@ -13253,7 +13253,7 @@
      "y": 568,
      "w": 420,
      "h": 286,
-     "src": "media/iso/mci-3-triage-u-k-in.webp",
+     "src": "media/iso/mci-3-triage-u-k-in-i.webp",
      "fit": "cover",
      "radius": 10,
      "px": 100,
@@ -13318,7 +13318,7 @@
      "y": 568,
      "w": 420,
      "h": 286,
-     "src": "media/iso/mci-4-transport-u-k-in.webp",
+     "src": "media/iso/mci-4-transport-u-k-in-i.webp",
      "fit": "cover",
      "radius": 10,
      "px": 100,
@@ -13787,7 +13787,7 @@
      "y": 574,
      "w": 382,
      "h": 234,
-     "src": "media/iso/obj-e-s-queue-k.webp",
+     "src": "media/iso/obj-e-s-queue-k-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -13836,7 +13836,7 @@
      "y": 574,
      "w": 382,
      "h": 234,
-     "src": "media/iso/obj-e-s-heli-k.webp",
+     "src": "media/iso/obj-e-s-heli-k-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -13971,7 +13971,7 @@
      }
     ]
    },
-   "notes": "[판단] 받은 4장에 없는 것 가운데 구급 교안에서 자주 쓰일 것을 골랐다(주들것 · 장비 세트 · 분류표 · 특수구급차 · 의료소 안 · 구급차 대기 · 헬기 이송 · 병원 인계).\n[주의] 분류표(태그)는 글자 없이 색만. 병원 간판은 녹십자 표시만.\n[확인 필요] 음압 · 특수구급차의 겉모습 구분(사진 레퍼런스 27 · 28장에서도 확인 필요).\n[상태] 이 장의 8칸 모두 이 그림체 그림.\n[인천소방 로고] 2027-01-01 차량의 보이는 앞문에 인천소방 로고를 넣은 판으로 바꿨다(tools/iso-ref/inclogo.py · 로고 원본 media/ref-logo/incheon-119.png). 그 자리의 바둑 띠만 비우고 흰 띠는 그대로다. 헬기 · 보트 · 오토바이 · 사륜차에는 넣지 않았다. 구급차는 2027-01-02 에 넣었다(tools/iso-ref/amb_inc.py — 소방새매가 있던 차는 그 자리에). 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다(확인 필요). 전에 쓰던 그림: objz-e-ambnp-k.webp",
+   "notes": "[판단] 받은 4장에 없는 것 가운데 구급 교안에서 자주 쓰일 것을 골랐다(주들것 · 장비 세트 · 분류표 · 특수구급차 · 의료소 안 · 구급차 대기 · 헬기 이송 · 병원 인계).\n[주의] 분류표(태그)는 글자 없이 색만. 병원 간판은 녹십자 표시만.\n[확인 필요] 음압 · 특수구급차의 겉모습 구분(사진 레퍼런스 27 · 28장에서도 확인 필요).\n[상태] 이 장의 8칸 모두 이 그림체 그림.\n[인천소방 로고] 2027-01-01 차량의 보이는 앞문에 인천소방 로고를 넣은 판으로 바꿨다(tools/iso-ref/inclogo.py · 로고 원본 media/ref-logo/incheon-119.png). 그 자리의 바둑 띠만 비우고 흰 띠는 그대로다. 헬기 · 보트 · 오토바이 · 사륜차에는 넣지 않았다. 구급차는 2027-01-02 에 넣었다(tools/iso-ref/amb_inc.py — 소방새매가 있던 차는 그 자리에). 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다(확인 필요). 전에 쓰던 그림: objz-e-ambnp-k.webp\n[지난 판] 2027-01-01 에 소방차 앞문에 인천소방 로고를 넣은 그림으로 바꿨다(사용자 지시 「레퍼런스에도 로고 넣기」). 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다. 로고 없는 그림: obj-e-s-heli-k.webp · obj-e-s-queue-k.webp",
    "tr": "morph"
   },
   {
@@ -14094,7 +14094,7 @@
      "y": 242,
      "w": 527,
      "h": 232,
-     "src": "media/iso/s-extra-mci-5-handover-u.jpg",
+     "src": "media/iso/s-extra-mci-5-handover-u-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -14184,7 +14184,7 @@
      "y": 242,
      "w": 527,
      "h": 232,
-     "src": "media/iso/s-extra-x-terminal-u.jpg",
+     "src": "media/iso/s-extra-x-terminal-u-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -14391,7 +14391,7 @@
      }
     ]
    },
-   "notes": "[그림] 버스 전복 5컷째 · XVR 훈련실 · 터미널 대피는 「다수사상자 교육」 그림 세션(ChatGPT), 드론 2컷은 Codex $imagegen (2026-12-25).\n[확인 필요] 조명 · 유선 드론은 기종 사진 없이 그린 일반형이다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/s-extra-mci-5-handover.jpg · iso/s-extra-x-terminal.jpg.",
+   "notes": "[그림] 버스 전복 5컷째 · XVR 훈련실 · 터미널 대피는 「다수사상자 교육」 그림 세션(ChatGPT), 드론 2컷은 Codex $imagegen (2026-12-25).\n[확인 필요] 조명 · 유선 드론은 기종 사진 없이 그린 일반형이다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/s-extra-mci-5-handover.jpg · iso/s-extra-x-terminal.jpg.\n[지난 판] 2027-01-01 에 소방차 앞문에 인천소방 로고를 넣은 그림으로 바꿨다(사용자 지시 「레퍼런스에도 로고 넣기」). 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다. 로고 없는 그림: s-extra-mci-5-handover-u.jpg · s-extra-x-terminal-u.jpg",
    "tr": "morph"
   },
   {
@@ -17166,7 +17166,7 @@
      "y": 568,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/g-request-h-u-k-b8-in.webp",
+     "src": "media/iso/g-request-h-u-k-b8-in-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -20517,7 +20517,7 @@
      "y": 242,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/act2-request-u-k.webp",
+     "src": "media/iso/act2-request-u-k-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -20988,7 +20988,7 @@
      }
     ]
    },
-   "notes": "[그림] 07 장면의 열 컷과 평가실 그림에서 동작 하나씩 오려 냄(media/iso/act2-*.jpg · 평가관 셋은 act-eval-*.jpg, 원본 좌표는 tools/iso-ref/acts2.py). 헬멧은 16 · 17장의 챙 없는 둥근 헬멧으로 바꿨다(2026-12-26).\n[쓰는 법] 새 그림을 받을 때 이 칸을 참고 그림으로 붙이고 「이 동작 그대로」라고 적는다.\n[판단] 동작 이름은 그림을 보고 붙인 것이다 — 규정의 용어가 아니다.\n[주의] 평가실 세 칸은 기동복(주황 + 남색 · 등에 「소방 119」)이다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/act2-check.jpg · iso/act2-handover.jpg · iso/act2-request.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: act2-pump.jpg\n[지난 판] 2026-12-31 에 맨손이던 지휘관 손을 검은 장갑으로 바꿨다. 전에 쓰던 그림: act2-check-u.jpg · act2-handover-u-k.webp",
+   "notes": "[그림] 07 장면의 열 컷과 평가실 그림에서 동작 하나씩 오려 냄(media/iso/act2-*.jpg · 평가관 셋은 act-eval-*.jpg, 원본 좌표는 tools/iso-ref/acts2.py). 헬멧은 16 · 17장의 챙 없는 둥근 헬멧으로 바꿨다(2026-12-26).\n[쓰는 법] 새 그림을 받을 때 이 칸을 참고 그림으로 붙이고 「이 동작 그대로」라고 적는다.\n[판단] 동작 이름은 그림을 보고 붙인 것이다 — 규정의 용어가 아니다.\n[주의] 평가실 세 칸은 기동복(주황 + 남색 · 등에 「소방 119」)이다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/act2-check.jpg · iso/act2-handover.jpg · iso/act2-request.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: act2-pump.jpg\n[지난 판] 2026-12-31 에 맨손이던 지휘관 손을 검은 장갑으로 바꿨다. 전에 쓰던 그림: act2-check-u.jpg · act2-handover-u-k.webp\n[지난 판] 2027-01-01 에 소방차 앞문에 인천소방 로고를 넣은 그림으로 바꿨다(사용자 지시 「레퍼런스에도 로고 넣기」). 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다. 로고 없는 그림: act2-request-u-k.webp",
    "tr": "morph"
   },
   {
@@ -22798,7 +22798,7 @@
      "y": 568,
      "w": 304.0,
      "h": 232,
-     "src": "media/iso/s-k-more-e-walk.jpg",
+     "src": "media/iso/s-k-more-e-walk-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -22884,7 +22884,7 @@
      }
     ]
    },
-   "notes": "[그림] 06 장면 6컷과 05 버스 사고 4컷에서 오려 낸 것 가운데 앞 장에 쓰지 않은 것(media/iso/c-*.jpg · e-*.jpg).\n[기준일] 2026-12-25 그림 보관함 기준 — 그 뒤 들어온 그림은 정기 보완 때 더한다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/s-k-more-c-cmdr-radio-h.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: s-k-more-c-pump-b-h.jpg\n[지난 판] 2027-01-01 에 소방차 앞문에 인천소방 로고를 넣은 그림으로 바꿨다(사용자 지시 「레퍼런스에도 로고 넣기」). 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다. 로고 없는 그림: e-ambrow.jpg · s-k-more-c-pump-b-h-b8.jpg",
+   "notes": "[그림] 06 장면 6컷과 05 버스 사고 4컷에서 오려 낸 것 가운데 앞 장에 쓰지 않은 것(media/iso/c-*.jpg · e-*.jpg).\n[기준일] 2026-12-25 그림 보관함 기준 — 그 뒤 들어온 그림은 정기 보완 때 더한다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/s-k-more-c-cmdr-radio-h.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: s-k-more-c-pump-b-h.jpg\n[지난 판] 2027-01-01 에 소방차 앞문에 인천소방 로고를 넣은 그림으로 바꿨다(사용자 지시 「레퍼런스에도 로고 넣기」). 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다. 로고 없는 그림: e-ambrow.jpg · s-k-more-c-pump-b-h-b8.jpg · s-k-more-e-walk.jpg",
    "tr": "morph"
   },
   {
@@ -26581,7 +26581,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-request-n-hm-u-k-b8.webp",
+     "src": "media/iso/t-firstin-g-request-n-hm-u-k-b8-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -27003,7 +27003,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 추가 차량 도착 = firstin-g-request-n.jpg · 차량 배치 = firstin-g-deploy-n.jpg · 호스 끌고 진입 = firstin-g-entry-n.jpg · 건물 속이 보이는 판 = firstin-g-cutz2-n.jpg · 구조 뒤 = firstin-g-rescue-n.jpg · 지휘권 이양 ① = firstin-g-handover-n.jpg · 지휘권 이양 ② = firstin-g-handover2-n.jpg · 진압 뒤 정리 = firstin-g-after-n.jpg\n[판] 같은 장면을 시간대별로 만들었다: 낮(-n) → 해 질 녘(-d) → 저녁 · 구급차와 임시의료소까지(-e → -h → -i). 넓게 본 판은 -nw · -w-f.\n[지난 판] 지휘권 이양 ② iso/t-firstin-g-handover2-n-hm.jpg(지휘팀장 빨간 헬멧).\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-after-n-hm.jpg · iso/t-firstin-g-deploy-n-hm.jpg · iso/t-firstin-g-handover-n-hm.jpg · iso/t-firstin-g-handover2-n-hm2.jpg · iso/t-firstin-g-request-n-hm.jpg · iso/t-firstin-g-rescue-n-hm.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-cutz2-n-hm.jpg · t-firstin-g-entry-n-hm.jpg · t-firstin-g-handover-n-hm-u-k.webp · t-firstin-g-handover2-n-hm2-u-k.webp · t-firstin-g-request-n-hm-u-k.webp · t-firstin-g-rescue-n-hm-u-k.webp\n[지난 판] 2027-01-01 에 소방차 앞문에 인천소방 로고를 넣은 그림으로 바꿨다(사용자 지시 「레퍼런스에도 로고 넣기」). 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다. 로고 없는 그림: t-firstin-g-cutz2-n-hm-b8.jpg",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 추가 차량 도착 = firstin-g-request-n.jpg · 차량 배치 = firstin-g-deploy-n.jpg · 호스 끌고 진입 = firstin-g-entry-n.jpg · 건물 속이 보이는 판 = firstin-g-cutz2-n.jpg · 구조 뒤 = firstin-g-rescue-n.jpg · 지휘권 이양 ① = firstin-g-handover-n.jpg · 지휘권 이양 ② = firstin-g-handover2-n.jpg · 진압 뒤 정리 = firstin-g-after-n.jpg\n[판] 같은 장면을 시간대별로 만들었다: 낮(-n) → 해 질 녘(-d) → 저녁 · 구급차와 임시의료소까지(-e → -h → -i). 넓게 본 판은 -nw · -w-f.\n[지난 판] 지휘권 이양 ② iso/t-firstin-g-handover2-n-hm.jpg(지휘팀장 빨간 헬멧).\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-after-n-hm.jpg · iso/t-firstin-g-deploy-n-hm.jpg · iso/t-firstin-g-handover-n-hm.jpg · iso/t-firstin-g-handover2-n-hm2.jpg · iso/t-firstin-g-request-n-hm.jpg · iso/t-firstin-g-rescue-n-hm.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-cutz2-n-hm.jpg · t-firstin-g-entry-n-hm.jpg · t-firstin-g-handover-n-hm-u-k.webp · t-firstin-g-handover2-n-hm2-u-k.webp · t-firstin-g-request-n-hm-u-k.webp · t-firstin-g-rescue-n-hm-u-k.webp\n[지난 판] 2027-01-01 에 소방차 앞문에 인천소방 로고를 넣은 그림으로 바꿨다(사용자 지시 「레퍼런스에도 로고 넣기」). 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다. 로고 없는 그림: t-firstin-g-cutz2-n-hm-b8.jpg · t-firstin-g-request-n-hm-u-k-b8.webp",
    "tr": "morph"
   },
   {
@@ -27271,7 +27271,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-request-nw-hm-u-k-b8.webp",
+     "src": "media/iso/t-firstin-g-request-nw-hm-u-k-b8-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -27549,7 +27549,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 지휘관 없는 판 = firstin-g-cmd0-nw.jpg · 지휘 = firstin-g-cmd-nw.jpg · 임무 지시 = firstin-g-assign-nw.jpg · 추가 차량 도착 = firstin-g-request-nw.jpg · 차량 배치 = firstin-g-deploy-nw.jpg · 진입 = firstin-g-entry-nw.jpg · 빈 거리 · 옆길까지 = firstin-g-street-w-f.jpg · 지휘 · 옆길까지 = firstin-g-cmd-w-f.jpg\n[판] 같은 장면을 시간대별로 만들었다: 낮(-n) → 해 질 녘(-d) → 저녁 · 구급차와 임시의료소까지(-e → -h → -i). 넓게 본 판은 -nw · -w-f.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-assign-nw-hm.jpg · iso/t-firstin-g-cmd-nw-hm.jpg · iso/t-firstin-g-cmd-w-f-hm.jpg · iso/t-firstin-g-deploy-nw-hm.jpg · iso/t-firstin-g-request-nw-hm.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-cmd-nw-hm-u-k.webp · t-firstin-g-cmd-w-f-hm-u-k.webp · t-firstin-g-cmd0-nw-hm.jpg · t-firstin-g-entry-nw-hm.jpg · t-firstin-g-request-nw-hm-u-k.webp",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 지휘관 없는 판 = firstin-g-cmd0-nw.jpg · 지휘 = firstin-g-cmd-nw.jpg · 임무 지시 = firstin-g-assign-nw.jpg · 추가 차량 도착 = firstin-g-request-nw.jpg · 차량 배치 = firstin-g-deploy-nw.jpg · 진입 = firstin-g-entry-nw.jpg · 빈 거리 · 옆길까지 = firstin-g-street-w-f.jpg · 지휘 · 옆길까지 = firstin-g-cmd-w-f.jpg\n[판] 같은 장면을 시간대별로 만들었다: 낮(-n) → 해 질 녘(-d) → 저녁 · 구급차와 임시의료소까지(-e → -h → -i). 넓게 본 판은 -nw · -w-f.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-assign-nw-hm.jpg · iso/t-firstin-g-cmd-nw-hm.jpg · iso/t-firstin-g-cmd-w-f-hm.jpg · iso/t-firstin-g-deploy-nw-hm.jpg · iso/t-firstin-g-request-nw-hm.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-cmd-nw-hm-u-k.webp · t-firstin-g-cmd-w-f-hm-u-k.webp · t-firstin-g-cmd0-nw-hm.jpg · t-firstin-g-entry-nw-hm.jpg · t-firstin-g-request-nw-hm-u-k.webp\n[지난 판] 2027-01-01 에 소방차 앞문에 인천소방 로고를 넣은 그림으로 바꿨다(사용자 지시 「레퍼런스에도 로고 넣기」). 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다. 로고 없는 그림: t-firstin-g-request-nw-hm-u-k-b8.webp",
    "tr": "morph"
   },
   {
@@ -29119,7 +29119,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-request-nw-d-hm-u-k-b8.webp",
+     "src": "media/iso/t-firstin-g-request-nw-d-hm-u-k-b8-i.webp",
      "fit": "cover",
      "radius": 10,
      "anim": "zoom",
@@ -29541,7 +29541,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 추가 차량 도착 = firstin-g-request-nw-d.jpg · 차량 배치 = firstin-g-deploy-nw-d.jpg · 호스 끌고 진입 = firstin-g-entry-n-d.jpg · 건물 속이 보이는 판 = firstin-g-cutz2-n-d.jpg · 구조 뒤 = firstin-g-rescue-n-d.jpg · 지휘권 이양 = firstin-g-handover-n-d.jpg · 진압 뒤 정리 = firstin-g-after-n-d.jpg · 옥상 구조대상자 = firstin-g-roof-r-d.jpg\n[판] 같은 장면을 시간대별로 만들었다: 낮(-n) → 해 질 녘(-d) → 저녁 · 구급차와 임시의료소까지(-e → -h → -i). 넓게 본 판은 -nw · -w-f.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-after-n-d-hm.jpg · iso/t-firstin-g-deploy-nw-d-hm.jpg · iso/t-firstin-g-handover-n-d-hm.jpg · iso/t-firstin-g-request-nw-d-hm.jpg · iso/t-firstin-g-rescue-n-d-hm.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-cutz2-n-d-hm.jpg · t-firstin-g-entry-n-d-hm.jpg · t-firstin-g-handover-n-d-hm-u-k.webp · t-firstin-g-request-nw-d-hm-u-k.webp · t-firstin-g-rescue-n-d-hm-u-k.webp\n[지난 판] 2027-01-01 에 소방차 앞문에 인천소방 로고를 넣은 그림으로 바꿨다(사용자 지시 「레퍼런스에도 로고 넣기」). 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다. 로고 없는 그림: t-firstin-g-cutz2-n-d-hm-b8.jpg",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 추가 차량 도착 = firstin-g-request-nw-d.jpg · 차량 배치 = firstin-g-deploy-nw-d.jpg · 호스 끌고 진입 = firstin-g-entry-n-d.jpg · 건물 속이 보이는 판 = firstin-g-cutz2-n-d.jpg · 구조 뒤 = firstin-g-rescue-n-d.jpg · 지휘권 이양 = firstin-g-handover-n-d.jpg · 진압 뒤 정리 = firstin-g-after-n-d.jpg · 옥상 구조대상자 = firstin-g-roof-r-d.jpg\n[판] 같은 장면을 시간대별로 만들었다: 낮(-n) → 해 질 녘(-d) → 저녁 · 구급차와 임시의료소까지(-e → -h → -i). 넓게 본 판은 -nw · -w-f.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-firstin-g-after-n-d-hm.jpg · iso/t-firstin-g-deploy-nw-d-hm.jpg · iso/t-firstin-g-handover-n-d-hm.jpg · iso/t-firstin-g-request-nw-d-hm.jpg · iso/t-firstin-g-rescue-n-d-hm.jpg.\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-cutz2-n-d-hm.jpg · t-firstin-g-entry-n-d-hm.jpg · t-firstin-g-handover-n-d-hm-u-k.webp · t-firstin-g-request-nw-d-hm-u-k.webp · t-firstin-g-rescue-n-d-hm-u-k.webp\n[지난 판] 2027-01-01 에 소방차 앞문에 인천소방 로고를 넣은 그림으로 바꿨다(사용자 지시 「레퍼런스에도 로고 넣기」). 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다. 로고 없는 그림: t-firstin-g-cutz2-n-d-hm-b8.jpg · t-firstin-g-request-nw-d-hm-u-k-b8.webp",
    "tr": "morph"
   },
   {
@@ -35869,7 +35869,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-mci-goal-01.webp",
+     "src": "media/iso/t-mci-goal-01-i.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -36243,7 +36243,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 지휘소 · 상황판 = iso/mci-goal-02.webp · 의료소 · 부드러운 끝 = iso/mci-goal-01.webp · 분류 구역 · 부드러운 끝 = iso/mci-goal-03.webp · 방수조 확대 = firstin-s-lens-atk-w-u-h5-u5.webp · 방 전체 불길 · 앞 판 = firstin-s-roomfire.webp · 창문 불길 · 앞 판 = firstin-s-winfire2f.webp · 굵은 연기 기둥 · 앞 판 = firstin-s-plume.webp · 출동 차량 줄 · 따라가기 = firstin-v-follow-e.jpg\n[들어온 날] 2026-12-26 — 다수사상자 교안(미니어처)과 「실기평가표 해설」에서 새로 만든 것.\n[움직임] 방수조 확대 · 방 전체 불길 · 창문 불길 · 굵은 연기 기둥은 저절로 움직인다. 출동 차량 줄은 영상 firstin-v-follow-b.mp4 의 그림이다.\n[지난 판] 방수조 확대 firstin-s-lens-atk-b.webp(검은 용기) · -v.webp(테 둘린 옛 헬멧) · 출동 차량 줄 firstin-v-follow.jpg.\n[싣지 않은 것] 시민 다섯(iso/mci-civ-*.png)은 가로 82px 로 작아 키우면 흐리다. 저녁 장면의 -c2 판은 63 · 64장과 같은 장면의 색 보정 판이다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-mci-goal-02.webp.\n[지난 판] 2026-12-30 에 해설집과 같은 새 판으로 맞췄다(진압대원 헬멧은 실물 사진 기준 — 옆면 반사 조각이 앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘). 전에 쓰던 그림: firstin-s-lens-atk-w.webp\n[앞 판] 이름에 「앞 판」이 붙은 불 · 연기는 해설집이 2026-12-31 에 새 판으로 바꾸기 전의 것이다. 새로 만들 때는 「움직이는 불 · 연기 여덟」 장의 판을 쓰고, 한 장면에 두 판을 섞지 않는다.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 지휘소 · 상황판 = iso/mci-goal-02.webp · 의료소 · 부드러운 끝 = iso/mci-goal-01.webp · 분류 구역 · 부드러운 끝 = iso/mci-goal-03.webp · 방수조 확대 = firstin-s-lens-atk-w-u-h5-u5.webp · 방 전체 불길 · 앞 판 = firstin-s-roomfire.webp · 창문 불길 · 앞 판 = firstin-s-winfire2f.webp · 굵은 연기 기둥 · 앞 판 = firstin-s-plume.webp · 출동 차량 줄 · 따라가기 = firstin-v-follow-e.jpg\n[들어온 날] 2026-12-26 — 다수사상자 교안(미니어처)과 「실기평가표 해설」에서 새로 만든 것.\n[움직임] 방수조 확대 · 방 전체 불길 · 창문 불길 · 굵은 연기 기둥은 저절로 움직인다. 출동 차량 줄은 영상 firstin-v-follow-b.mp4 의 그림이다.\n[지난 판] 방수조 확대 firstin-s-lens-atk-b.webp(검은 용기) · -v.webp(테 둘린 옛 헬멧) · 출동 차량 줄 firstin-v-follow.jpg.\n[싣지 않은 것] 시민 다섯(iso/mci-civ-*.png)은 가로 82px 로 작아 키우면 흐리다. 저녁 장면의 -c2 판은 63 · 64장과 같은 장면의 색 보정 판이다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-mci-goal-02.webp.\n[지난 판] 2026-12-30 에 해설집과 같은 새 판으로 맞췄다(진압대원 헬멧은 실물 사진 기준 — 옆면 반사 조각이 앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘). 전에 쓰던 그림: firstin-s-lens-atk-w.webp\n[앞 판] 이름에 「앞 판」이 붙은 불 · 연기는 해설집이 2026-12-31 에 새 판으로 바꾸기 전의 것이다. 새로 만들 때는 「움직이는 불 · 연기 여덟」 장의 판을 쓰고, 한 장면에 두 판을 섞지 않는다.\n[지난 판] 2027-01-01 에 소방차 앞문에 인천소방 로고를 넣은 그림으로 바꿨다(사용자 지시 「레퍼런스에도 로고 넣기」). 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다. 로고 없는 그림: t-mci-goal-01.webp",
    "tr": "morph"
   },
   {
@@ -36617,7 +36617,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-mci-place-soft.webp",
+     "src": "media/iso/t-mci-place-soft-i.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -36799,7 +36799,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 펌프차 · 작은 판 = firstin-s-dia-pump.png · 지휘관 · 뒷모습 = firstin-s-cmdr-hd3-d.webp · 지휘관 · 왼팔 가리키기 = iso/fig-cmdr-point-l.webp · 도착 마지막 장면 = firstin-g-arrend-c.jpg · 건물 속 · 4층 구조대상자 = firstin-g-cutz2-n-h-c17h.jpg · 버스 사고 · 부드러운 끝 = iso/mci-place-soft.webp · 차량 도착 · 따라가기 = firstin-v-follow-arr-sim.webp · 방면 돌아보기 · A방면 = firstin-v-orbit-sim.webp\n[들어온 날] 2026-12-26 — 「실기평가표 해설」과 다수사상자 교안(미니어처)에서 새로 만든 것.\n[영상] 차량 도착 · 방면 돌아보기는 영상 firstin-v-follow-arr-sim.mp4 · firstin-v-orbit-sim.mp4 의 그림이다.\n[지난 판] 건물 속 firstin-g-cutz2-n-h-c16h.jpg · 차량 도착 firstin-v-follow-arr.jpg · -b.jpg · 드론 한 바퀴 firstin-v-orbit.jpg · 부축 iso/s-aid-1.png · 들것 iso/s-carry-1.png(움직이는 판이 다음 장에 있다).\n[함께 들어온 것] 진입 · 구조 걷기 12컷 띠(firstin-s-en12 · re12.webp).\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-fig-cmdr-point-l.webp · iso/t-firstin-s-cmdr-hd3-d.webp.\n[불] 거리 · 단면 배경 그림에는 그을음과 붉은 빛만 있다. 불타는 중인 칸에는 해설집과 같은 자리에 움직이는 불 · 연기를 위에 얹었다(2026-12-31).\n[지난 판] 2026-12-30 에 지휘관(파랑) · 구조대원(빨강) 헬멧의 옆면 반사 조각을 실물 사진 배치(앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘)로 고쳤다. 전에 쓰던 그림: t-fig-cmdr-point-l-u.webp · t-firstin-s-cmdr-hd3-d-u.webp\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-cutz2-n-h-c17h.jpg\n[지난 판] 2027-01-01 에 소방차 앞문에 인천소방 로고를 넣은 그림으로 바꿨다(사용자 지시 「레퍼런스에도 로고 넣기」). 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다. 로고 없는 그림: t-firstin-g-cutz2-n-h-c17h-b8.jpg · t-firstin-s-dia-pump.webp",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 펌프차 · 작은 판 = firstin-s-dia-pump.png · 지휘관 · 뒷모습 = firstin-s-cmdr-hd3-d.webp · 지휘관 · 왼팔 가리키기 = iso/fig-cmdr-point-l.webp · 도착 마지막 장면 = firstin-g-arrend-c.jpg · 건물 속 · 4층 구조대상자 = firstin-g-cutz2-n-h-c17h.jpg · 버스 사고 · 부드러운 끝 = iso/mci-place-soft.webp · 차량 도착 · 따라가기 = firstin-v-follow-arr-sim.webp · 방면 돌아보기 · A방면 = firstin-v-orbit-sim.webp\n[들어온 날] 2026-12-26 — 「실기평가표 해설」과 다수사상자 교안(미니어처)에서 새로 만든 것.\n[영상] 차량 도착 · 방면 돌아보기는 영상 firstin-v-follow-arr-sim.mp4 · firstin-v-orbit-sim.mp4 의 그림이다.\n[지난 판] 건물 속 firstin-g-cutz2-n-h-c16h.jpg · 차량 도착 firstin-v-follow-arr.jpg · -b.jpg · 드론 한 바퀴 firstin-v-orbit.jpg · 부축 iso/s-aid-1.png · 들것 iso/s-carry-1.png(움직이는 판이 다음 장에 있다).\n[함께 들어온 것] 진입 · 구조 걷기 12컷 띠(firstin-s-en12 · re12.webp).\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-fig-cmdr-point-l.webp · iso/t-firstin-s-cmdr-hd3-d.webp.\n[불] 거리 · 단면 배경 그림에는 그을음과 붉은 빛만 있다. 불타는 중인 칸에는 해설집과 같은 자리에 움직이는 불 · 연기를 위에 얹었다(2026-12-31).\n[지난 판] 2026-12-30 에 지휘관(파랑) · 구조대원(빨강) 헬멧의 옆면 반사 조각을 실물 사진 배치(앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘)로 고쳤다. 전에 쓰던 그림: t-fig-cmdr-point-l-u.webp · t-firstin-s-cmdr-hd3-d-u.webp\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-cutz2-n-h-c17h.jpg\n[지난 판] 2027-01-01 에 소방차 앞문에 인천소방 로고를 넣은 그림으로 바꿨다(사용자 지시 「레퍼런스에도 로고 넣기」). 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다. 로고 없는 그림: t-firstin-g-cutz2-n-h-c17h-b8.jpg · t-firstin-s-dia-pump.webp · t-mci-place-soft.webp",
    "tr": "morph"
   },
   {
@@ -54625,5 +54625,5 @@
    "tr": "morph"
   }
  ],
- "modified": "2027-01-02T07:58:22.000Z"
+ "modified": "2027-01-02T09:39:16.000Z"
 }
