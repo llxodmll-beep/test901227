@@ -1163,6 +1163,12 @@ const TS = (() => {
       addEventListener('keydown', ev => { if (ev.key !== 'Escape' || n._pk < 0 || n.inert || !n.isConnected || !n.closest('.is-active')) return; ev.preventDefault(); ev.stopImmediatePropagation(); P(-1); }, true); },
     sync(n, c, step) { const on = step >= (+c.step || 0) && !(+c.exit && step >= +c.exit); n.inert = !on && !!n.closest('.ts-live'); if (n._pk >= 0 && n._ps !== step) WG.spot.pick(n, c, -1); n._ps = step; }
   };
+  /* 전체 지도에서 그 단계 그림 속으로 들어가기(dive · 2027-01-02 사용자 요청 「단계별로 진입할 때마다 그 이미지로 흡수되면서」): 장이 열릴 때 한 번만 지나가고 비켜난다.
+     src(지도 그림) · img(들어갈 그림) · r = [x, y, w, h](지도에서 그 그림의 자리) · done = [[x, y, w, h] …](마친 단계 = 어둡게 + 「완료」) · rest = 아직 안 간 단계. 앞으로 넘겨 올 때만 움직이고, 되돌아올 때 · 움직임 줄이기 · 인쇄 · 편집에서는 보이지 않는다 */
+  WG.dive = {
+    html(e) { const r = (e.r || [0, 0, 1920, 1080]).map(Number), s = Math.max(1920 / r[2], 1080 / r[3]) * 1.01, bx = (q, c, h) => `<i class="${c}" style="left:${+q[0]}px;top:${+q[1]}px;width:${+q[2]}px;height:${+q[3]}px">${h || ''}</i>`;
+      return `<div class="dv" aria-hidden="true"><div class="dv-w" style="--dx:${(960 - s * (r[0] + r[2] / 2)).toFixed(1)}px;--dy:${(540 - s * (r[1] + r[3] / 2)).toFixed(1)}px;--ds:${s.toFixed(3)}"><img src="${E(e.src)}" alt="">${(e.rest || []).map(q => bx(q, 'dv-r')).join('')}${(e.done || []).map(q => bx(q, 'dv-d', '<b>완료</b>')).join('')}<img class="dv-i" src="${E(e.img)}" alt="" style="left:${r[0]}px;top:${r[1]}px;width:${r[2]}px;height:${r[3]}px">${bx(r, 'dv-o')}</div></div>`; }
+  };
   /* 휴대폰 세로 읽기 보기: 누르는 장치(read)를 손가락 크기로 따로 만들어 준다 */
   function wgRead(e) { const k = WG[e && e.kind]; if (!k || !k.read) return null; const d = document.createElement('div'); d.className = 'pkg-rd'; d.innerHTML = wgHtml(e); const n = d.firstChild; n._init = 1; k.init(n, wgCfg(n)); return d; }
   function wgHtml(e) { const k = WG[e.kind]; const cfg = Object.assign({}, e); delete cfg.html; const h = k ? k.html(e) : '', a = altOf(e); return `<div class="ts-wg wg-${E(e.kind || '')}" data-kind="${E(e.kind || '')}" data-cfg="${E(JSON.stringify(cfg))}"${a ? ` role="${/<(button|input|select|a)\b/.test(h) ? 'group' : 'img'}" aria-label="${E(a)}"` : ''}>${h}</div>`; }   // 설명 글: 누르는 단추가 든 장치는 단추까지 읽히게 group
