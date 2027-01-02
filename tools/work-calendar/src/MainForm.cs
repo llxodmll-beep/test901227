@@ -107,6 +107,7 @@ namespace TaePlan
             rightCol.Controls.Add(side); rightCol.Controls.Add(memoSplit); rightCol.Controls.Add(memoPanel);
             side.Paint += PaintSide;
             side.MouseUp += SideClick;
+            pins = new Pins(app.Demo ? null : app.Cfg);                // 체험판은 설정 파일에 남기지 않음
             side.MouseMove += (s, e) => side.Cursor = sideHits.Any(h => h.Key.Contains(e.Location)) || sideBtns.Any(h => h.Key.Contains(e.Location)) ? Cursors.Hand : Cursors.Default;
             side.MouseWheel += (s, e) => { sideScroll = Math.Max(0, sideScroll - e.Delta / 120 * S(40)); side.Invalidate(); };
             side.MouseEnter += (s, e) => side.Focus();
@@ -175,7 +176,10 @@ namespace TaePlan
                 "· 메모의 한 줄을 잡고 달력으로 끌어 놓으면 그 시각에 1시간 일정이 됩니다(맨 위 「종일」 줄 = 하루 종일).\n" +
                 "· 빈 시간 칸을 누른 채 아래로 그으면 그 시간만큼 새 일정을 만듭니다.\n" +
                 "· 일정의 아래 끝을 잡고 끌면 끝나는 시각이 바뀝니다.\n" +
-                "· 일정을 「종일」 줄 ↔ 시간 칸으로 옮기면 하루 종일 ↔ 시간 일정으로 바뀝니다.", "업무 달력"));
+                "· 일정을 「종일」 줄 ↔ 시간 칸으로 옮기면 하루 종일 ↔ 시간 일정으로 바뀝니다.\n\n" +
+                "[D-day 고정]\n" +
+                "· 일정을 마우스 오른쪽 단추로 눌러 「D-day 칸에 고정」을 고르면 오른쪽 칸 맨 위에 늘 보입니다(5개까지).\n" +
+                "· 줄을 누르면 그 날로 가고, × 를 누르면 고정이 풀립니다. 지난 지 30일이 넘으면 저절로 빠집니다.", "업무 달력"));
             Theme.DarkMenu(moreMenu);
             moreMenu.Font = Font;
 
@@ -183,6 +187,8 @@ namespace TaePlan
             evMenu.Items.Add("끝낸 일로 표시 / 되돌리기", null, (s, e) => ToggleDone(menuEv));
             evMenu.Items.Add("다음 날로 미루기", null, (s, e) => MoveEv(menuEv, menuEv.Start.Date.AddDays(1)));
             evMenu.Items.Add("복사해서 같은 일정 만들기", null, (s, e) => { var c = menuEv.Clone(); c.Id = null; c.Series = false; c.Title = c.CleanTitle; Edit(c); });
+            evMenu.Items.Add(pinItem);
+            pinItem.Click += (s, e) => TogglePin(menuEv);
             evMenu.Items.Add(new ToolStripSeparator());
             evMenu.Items.Add("지우기", null, (s, e) => Delete(menuEv));
             Theme.DarkMenu(evMenu);
@@ -193,7 +199,7 @@ namespace TaePlan
             evMenu.Font = dayMenu.Font = Font;
             LayoutHeader();
 
-            app.Store.Changed += () => { if (DemoTrace.On && !app.Store.Busy) DemoTrace.T("day " + month.Selected.ToString("yyyy-MM-dd") + " " + string.Join(",", app.Store.OnDay(month.Selected).Where(x => !x.Holiday).Select(x => x.CleanTitle))); month.Invalidate(); week.Invalidate(); side.Invalidate(); header.Invalidate(); AfterSync(); };
+            app.Store.Changed += () => { if (!app.Store.Busy) pins.Sync(app.Store.Events, DateTime.Today); if (DemoTrace.On && !app.Store.Busy) DemoTrace.T("day " + month.Selected.ToString("yyyy-MM-dd") + " " + string.Join(",", app.Store.OnDay(month.Selected).Where(x => !x.Holiday).Select(x => x.CleanTitle))); month.Invalidate(); week.Invalidate(); side.Invalidate(); header.Invalidate(); AfterSync(); };
             spinTimer.Tick += (s, e) => { spin = (spin + 14) % 360; header.Invalidate(refreshR); };
             SetWeekMode(weekMode, false);
             UpdatePreview();
@@ -334,7 +340,12 @@ namespace TaePlan
             t.Tick += (s, e) => { t.Stop(); t.Dispose(); DemoTrace.T(memoPanel.Geo(1)); week.Invalidate(); };
             t.Start();
         }
-        public void DemoQuick(string t) { quick.Box.Text = t; quick.Box.Focus(); quick.Box.SelectionStart = t.Length; UpdatePreview(); }
+        public void DemoQuick(string t)
+        {
+            quick.Box.Text = t; quick.Box.Focus(); quick.Box.SelectionStart = t.Length; UpdatePreview();
+            var c = quick.Box.PointToScreen(new Point(Math.Min(S(40), quick.Box.Width / 4), quick.Box.Height / 2));
+            DemoTrace.T("quickgeo " + c.X + "," + c.Y);                 // 시험이 입력 칸을 눌러 초점을 확실히 준다
+        }
 
         public void OpenJump()
         {
@@ -514,6 +525,7 @@ namespace TaePlan
             g.SmoothingMode = SmoothingMode.AntiAlias;
             int pad = S(20), w = side.Width - pad * 2;
             int y = S(18) - sideScroll;
+            y = DrawPins(g, pad, y, w);
             DateTime d = month.Selected;
             bool isToday = d == DateTime.Today;
             // 고른 날: 큰 숫자 + 요일
@@ -635,6 +647,46 @@ namespace TaePlan
             return y + h + S(8);
         }
 
+        /// <summary>고정한 D-day: 오른쪽 칸 맨 위. 누르면 그 날로, × 는 고정 풀기</summary>
+        int DrawPins(Graphics g, int pad, int y, int w)
+        {
+            if (pins == null || pins.Items.Count == 0) return y;
+            var today = DateTime.Today;
+            TextRenderer.DrawText(g, "D-day", fSideHead, new Point(pad, y), Theme.Text, TextFormatFlags.NoPadding);
+            TextRenderer.DrawText(g, "고정 " + pins.Items.Count + "/" + Pins.Max, fSmall, new Rectangle(pad, y + S(2), w, S(20)), Theme.Dim, TextFormatFlags.Right | TextFormatFlags.NoPadding);
+            y += S(28);
+            var geo = new System.Text.StringBuilder("pingeo");
+            foreach (var p in pins.Sorted(today))
+            {
+                int n = (p.Start.Date - today).Days;
+                Color dc = n < 0 ? Theme.Dim : n == 0 ? Theme.Hex("FF6B6B") : n <= 3 ? Theme.Orange : Theme.Cyan;
+                var r = new Rectangle(pad, y, w, S(44));
+                using (var path = Theme.Round(r, S(10))) using (var b = new SolidBrush(Theme.Surface)) g.FillPath(b, path);
+                using (var path = Theme.Round(new RectangleF(r.X + S(6), r.Y + S(10), S(4), r.Height - S(20)), S(2))) using (var b = new SolidBrush(Cat.ColorOf(new Ev { Color = p.Color, Title = p.Title }))) g.FillPath(b, path);
+                string dt = Pins.DText(p.Start, today);
+                var dr = new Rectangle(r.X + S(16), r.Y, S(64), r.Height);
+                TextRenderer.DrawText(g, dt, fBold, dr, dc, TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
+                var xr = new Rectangle(r.Right - S(32), r.Y + S(10), S(24), S(24));
+                int tx = dr.Right + S(4), tw = xr.Left - tx - S(4);
+                TextRenderer.DrawText(g, p.Title, fBody, new Rectangle(tx, r.Y + S(4), tw, S(20)), n < 0 ? Theme.Muted : Theme.Text, TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix | TextFormatFlags.NoPadding | TextFormatFlags.SingleLine);
+                TextRenderer.DrawText(g, p.Start.ToString("yyyy. M. d.") + " (" + Quick.WdName(p.Start) + ")" + (p.AllDay ? "" : " " + p.Start.ToString("H:mm")), fSmall, new Rectangle(tx, r.Y + S(24), tw, S(16)), Theme.Dim, TextFormatFlags.EndEllipsis | TextFormatFlags.NoPadding | TextFormatFlags.SingleLine);
+                using (var pen = new Pen(Theme.Dim, Math.Max(1f, k * 1.4f)) { StartCap = LineCap.Round, EndCap = LineCap.Round })
+                {
+                    int c = S(5);
+                    g.DrawLine(pen, xr.X + xr.Width / 2 - c, xr.Y + xr.Height / 2 - c, xr.X + xr.Width / 2 + c, xr.Y + xr.Height / 2 + c);
+                    g.DrawLine(pen, xr.X + xr.Width / 2 + c, xr.Y + xr.Height / 2 - c, xr.X + xr.Width / 2 - c, xr.Y + xr.Height / 2 + c);
+                }
+                var pp = p;
+                sideBtns.Add(new KeyValuePair<Rectangle, Action>(xr, () => { pins.Remove(pp); DemoTrace.T("pin x " + pp.Title + " n=" + pins.Items.Count); Note("D-day 칸에서 뺐습니다: " + pp.Title); side.Invalidate(); }));
+                sideBtns.Add(new KeyValuePair<Rectangle, Action>(r, () => { Select(pp.Start.Date); DemoTrace.T("pin go " + month.Selected.ToString("yyyy-MM-dd")); }));
+                if (DemoTrace.On) { var o = side.PointToScreen(Point.Empty); geo.Append(" " + p.Title.Replace(" ", "_") + "=" + (o.X + r.X + r.Width / 3) + "," + (o.Y + r.Y + r.Height / 2) + "," + (o.X + xr.X + xr.Width / 2) + "," + (o.Y + xr.Y + xr.Height / 2) + "," + dt + "," + p.Start.ToString("yyyy-MM-dd")); }
+                y += r.Height + S(6);
+            }
+            if (DemoTrace.On) { var s = geo.ToString(); if (s != lastPinGeo) { lastPinGeo = s; DemoTrace.T(s); } }
+            return y + S(14);
+        }
+        string lastPinGeo;
+
         void DrawWideBtn(Graphics g, Rectangle r, string t)
         {
             using (var p = Theme.Round(r, S(10)))
@@ -655,10 +707,24 @@ namespace TaePlan
             else Edit(h.Value);
         }
 
+        // ── 3.25 D-day 고정 칸 ───────────────────────────
+        Pins pins;
+        readonly ToolStripMenuItem pinItem = new ToolStripMenuItem("D-day 칸에 고정");
+        void TogglePin(Ev e)
+        {
+            if (e == null) return;
+            bool had = pins.Has(e);
+            if (!pins.Toggle(e)) { Note("D-day 칸은 " + Pins.Max + "개까지입니다. 하나를 풀고 다시 고정하세요(오른쪽 칸 맨 위 ×)"); return; }
+            DemoTrace.T("pin " + (had ? "off " : "on ") + e.CleanTitle + " n=" + pins.Items.Count);
+            Note(had ? "D-day 칸에서 뺐습니다: " + e.CleanTitle : "D-day 칸에 고정했습니다: " + e.CleanTitle + " (" + Pins.DText(e.Start, DateTime.Today) + ")");
+            sideScroll = 0; side.Invalidate();
+        }
+
         void ShowEvMenu(Control c, Point p)
         {
             bool ed = menuEv != null && menuEv.Editable;
-            foreach (ToolStripItem it in evMenu.Items) if (!(it is ToolStripSeparator) && it.Text != "열기 · 고치기" && !it.Text.StartsWith("복사")) it.Enabled = ed;
+            pinItem.Text = pins.Has(menuEv) ? "D-day 칸에서 빼기" : "D-day 칸에 고정";
+            foreach (ToolStripItem it in evMenu.Items) if (!(it is ToolStripSeparator) && it != pinItem && it.Text != "열기 · 고치기" && !it.Text.StartsWith("복사")) it.Enabled = ed;
             evMenu.Show(c, p);
         }
 

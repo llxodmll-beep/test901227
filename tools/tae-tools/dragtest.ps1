@@ -12,11 +12,14 @@ public static class DM {
   [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
   public static void Down() { mouse_event(0x2, 0, 0, 0, IntPtr.Zero); }
   public static void Up() { mouse_event(0x4, 0, 0, 0, IntPtr.Zero); }
+  public static void RDown() { mouse_event(0x8, 0, 0, 0, IntPtr.Zero); }
+  public static void RUp() { mouse_event(0x10, 0, 0, 0, IntPtr.Zero); }
 }
 "@
 $trace = Join-Path $env:TEMP 'taeplan-demo-trace.log'
 Remove-Item $trace -ErrorAction SilentlyContinue
 $script:pass = 0; $script:fail = 0; $script:mark = 0
+$env:TAEPLAN_NOBRIEF = '1'   # 3.25: 아침 알림 창이 D-day 칸을 가렸다
 function Lines { if (Test-Path $trace) { @(Get-Content $trace -Encoding UTF8) } else { @() } }
 function Mark { $script:mark = (Lines).Count }
 function WaitFor([string]$re, [int]$ms = 5000) {
@@ -140,6 +143,51 @@ if ($mg) {
 }
 Start-Sleep 1; Shot 'drag-7-final'
 
+# ── 3.25 D-day 고정 ─────────────────────────────
+function RClick([int]$x, [int]$y) { [void][DM]::SetCursorPos($x, $y); Start-Sleep -Milliseconds 200; [DM]::RDown(); Start-Sleep -Milliseconds 60; [DM]::RUp(); Start-Sleep -Milliseconds 700 }
+function LClick([int]$x, [int]$y) { [void][DM]::SetCursorPos($x, $y); Start-Sleep -Milliseconds 200; [DM]::Down(); Start-Sleep -Milliseconds 60; [DM]::Up(); Start-Sleep -Milliseconds 700 }
+function PinMenu { [System.Windows.Forms.SendKeys]::SendWait('{DOWN}{DOWN}{DOWN}{DOWN}{DOWN}{ENTER}'); Start-Sleep 1 }
+$G = Geo
+$x = HitOf 'XVR 퍼실리테이터 교육'; $a = HitOf '주간 업무회의'
+Check ($null -ne $x -and $null -ne $a) 'pin: two events found'
+if ($x -and $a) {
+  Mark; RClick ($G.ox + $x[1] + 20) ($G.oy + $x[2] + 20); Shot 'pin-0-menu'; PinMenu
+  $l = WaitFor '^\d+ pin on XVR 퍼실리테이터 교육 n=1'
+  Check ($null -ne $l) "pin: right-click → D-day 칸에 고정 (got «$l»)"
+  Mark; RClick ($G.ox + $a[1] + 10) ($G.oy + $a[2] + 8); PinMenu
+  $l = WaitFor '^\d+ pin on 주간 업무회의 n=2'
+  Check ($null -ne $l) "pin: second event pinned (got «$l»)"
+  $pg = WaitFor '^\d+ pingeo .*XVR' 4000
+  if (-not $pg) { $pg = Last '^\d+ pingeo ' }
+  $ok = $true
+  foreach ($t in 'XVR_퍼실리테이터_교육', '주간_업무회의') {
+    $v = @(([regex]::Match($pg, "$t=(\S+)").Groups[1].Value -split ','))
+    if ($v.Count -lt 6) { $ok = $false; continue }
+    $n = ([datetime]::ParseExact($v[5], 'yyyy-MM-dd', $null) - (Get-Date).Date).Days
+    $want = if ($n -eq 0) { 'D-day' } elseif ($n -gt 0) { "D-$n" } else { "D+$(-$n)" }
+    if ($v[4] -ne $want) { $ok = $false }
+  }
+  Check $ok "pin: side shows the right D-n / D+n for both (got «$pg»)"
+  Shot 'pin-1-side'
+  # 줄 누르기 → 그 날로
+  $v = @(([regex]::Match($pg, 'XVR_퍼실리테이터_교육=(\S+)').Groups[1].Value -split ','))
+  Mark; LClick ([int]$v[0]) ([int]$v[1])
+  $l = WaitFor ('^\d+ pin go ' + $v[5]) 4000
+  Check ($null -ne $l) "pin: click row → goes to that day (got «$l»)"
+  # 다시 오른쪽 단추 → 「D-day 칸에서 빼기」
+  $G = Geo; $x = HitOf 'XVR 퍼실리테이터 교육'
+  Mark; RClick ($G.ox + $x[1] + 20) ($G.oy + $x[2] + 20); PinMenu
+  $l = WaitFor '^\d+ pin off XVR 퍼실리테이터 교육 n=1'
+  Check ($null -ne $l) "pin: right-click again → 빼기 (got «$l»)"
+  # × 로 풀기
+  Start-Sleep 1; $pg = Last '^\d+ pingeo '
+  $v = @(([regex]::Match($pg, '주간_업무회의=(\S+)').Groups[1].Value -split ','))
+  if ($v.Count -ge 4) { Mark; LClick ([int]$v[2]) ([int]$v[3]) }
+  $l = WaitFor '^\d+ pin x 주간 업무회의 n=0'
+  Check ($null -ne $l) "pin: × removes it (got «$l»)"
+  Shot 'pin-2-empty'
+}
+
 # ── 3.24 음력 반복 ─────────────────────────────
 Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2
 # 1) 한 줄 입력: 매년 음력 8월 15일
@@ -149,10 +197,12 @@ Start-Sleep 12
 $h = [DM]::FindWindow([NullString]::Value, '태데스크 · 업무 달력')
 [DM]::SetForegroundWindow($h) | Out-Null; Start-Sleep 1
 Shot 'lunar-1-hint'
+$q = Last '^\d+ quickgeo '
+if ($q) { $v = @((($q -split ' ')[-1]) -split ','); LClick ([int]$v[0]) ([int]$v[1]); [System.Windows.Forms.SendKeys]::SendWait('{END}') }
+Start-Sleep -Milliseconds 500
 [System.Windows.Forms.SendKeys]::SendWait('{ENTER}')
 $l = WaitFor '^\d+ lunar 큰집 제사 ' 8000
 $ds = if ($l) { @(($l -split ' ')[-1] -split ',') } else { @() }
-$chu = [datetime]::Today; $want = @()
 Check ($ds.Count -eq 10) "quick: 10 yearly events (got «$l»)"
 Check ($ds.Count -gt 1 -and $ds[0] -eq '2027-09-15' -and $ds[1] -eq '2028-10-03') "quick: first = 2027 추석 9/15, next = 2028-10-03 (got «$($ds -join ',')»)"
 $l = WaitFor '^\d+ day 2027-09-15 .*큰집 제사' 8000
