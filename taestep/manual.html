@@ -14,6 +14,41 @@ html{scroll-padding-top:calc(var(--tsmh, 0px) + 12px)}
 /* 정기 개선 4회 (2027-01-02): 장 넘기기 줄이 아래에 붙는 태블릿 · 휴대폰 가로에서, 내려 읽는 중에도 지금 장 이름이 보이게 */
 .pager .no{display:flex;align-items:baseline;gap:10px;min-width:0}.pager .pnm{display:none}
 @media (max-width:860px) and (min-width:600px){.pager .no{flex:1 1 auto;justify-content:center;margin:0 auto}.pager .pnm{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;font-weight:800;color:var(--ink)}.pager .no span{flex:none}}
+
+/* 합격 판정 흉내 */
+.sim{border:1px solid var(--line2);border-radius:8px;background:var(--s1)}
+.sm-ctl{padding:12px 18px 4px}.sm-ctl>div:first-child{margin-top:0}
+.sm-top{position:sticky;top:calc(var(--tsmh,0px) + 8px);z-index:3;background:var(--s1);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 18px 14px;margin-top:10px}
+.sm-v{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.sm-j{font-size:28px;font-weight:800;padding:2px 14px;border-radius:8px;background:var(--or);color:#121314}
+.sim.no .sm-j{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.sm-t{font-size:18px;color:var(--mut)} .sm-t b{font-size:34px;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:2px}
+.sm-bar{position:relative;height:10px;margin:14px 0 8px;border-radius:99px;background:var(--s3)}
+.sm-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--or);transition:width .25s}
+.sim.no .sm-bar i{background:#8E8E8C}
+.sm-70{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink);font-size:14px;font-weight:700}
+.sm-70::after{content:'70점';position:absolute;top:22px;left:50%;translate:-50% 0;color:var(--mut);font-size:14px;white-space:nowrap}
+.sm-why{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:6px;font-size:16px;line-height:1.45}
+.sm-why li b{display:inline-block;min-width:3.6em;margin-right:8px;padding:0 8px;border-radius:6px;font-size:14px;text-align:center;background:var(--s3);color:var(--ink)}
+.sm-why li.x b{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink)} .sm-why li.x{color:var(--ink)} .sm-why li.ok{color:var(--mut)}
+.sm-ps,.sm-n{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.sm-ps>span,.sm-n>span{font-size:14px;font-weight:700;color:var(--mut);margin-right:4px}
+.sm-n small{font-size:14px;color:var(--dim);margin-left:6px}
+.sm-ps .btn,.sm-n .btn{min-height:36px;font-size:15px}
+.sm-n .btn.on{background:#F8F8F6;color:#121314;border-color:#F8F8F6}
+.sm-rows{padding:6px 18px 14px}
+.sg-h{display:flex;justify-content:space-between;margin:14px 0 4px;font-size:15px;font-weight:700;color:var(--mut)} .sg-h small{font-size:14px;font-weight:600}
+.sr{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,300px);gap:6px 16px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.sn{font-size:16px;line-height:1.45} .sn em{font-style:normal;font-size:14px;font-weight:800;color:var(--or);margin-right:8px}
+.sv{display:flex;align-items:center;gap:10px} .sv input{flex:1;min-width:0;accent-color:#F0863A;height:28px} .sv output{min-width:4.6em;text-align:right;font-size:15px;color:var(--mut);font-variant-numeric:tabular-nums} .sv output b{font-size:18px;color:var(--ink)}
+.se{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px} .se>span:first-child{font-size:14px;color:var(--mut);margin-right:4px}
+.ej{display:flex;gap:6px} .ch{min-width:40px;height:36px;border-radius:8px;border:1px solid var(--line2);background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.ch[aria-pressed="true"]{background:#F8F8F6;color:#121314;border-color:#F8F8F6}
+.sr.fail .sn{text-decoration:underline 2px var(--or);text-underline-offset:4px}
+@media (max-width:700px){.sr{grid-template-columns:1fr}.sm-top{padding:10px 14px}.sm-ctl{padding:10px 14px 2px}.sm-why{font-size:15px;margin-top:22px}.sm-v{gap:10px}.sm-rows{padding:4px 14px 12px}.sm-j{font-size:24px}.sm-t b{font-size:28px}}
+@media (max-height:500px){.sm-top{position:static}}
+@media (pointer:coarse){.sm-ps .btn,.sm-n .btn{min-height:40px}.ch{min-height:40px;min-width:44px}.sv input{height:40px}}
+@media (prefers-reduced-motion:reduce){.sm-bar i{transition:none}}
 </style><script src="ts/compat.js"></script><link rel="preload" href="ts/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#121314">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-gate.svg" type="image/svg+xml">
@@ -569,10 +604,12 @@ const S = [
   { t: 'pts', h: '합격자 관리 · 응시제한', p: 9, items: [['합격여부통보', '평가 기간 종료 후 10일 이내에 합격여부 등 개별통보'], ['보수교육', '인증을 받은 다음 연도부터 2년마다 이수'], ['응시제한', '2회 연속하여 불합격(미응시 포함) 한 경우, 바로 다음 회차에 응시 불가<small>(다만, 질병 등 정당한 사유로 응시하지 못한 경우 제외)</small>']] }] },
  { id: 'l1', g: '제5장 인증평가', nav: '선착대장 평가', kick: '제5장 인증평가 · ② · L1', h: '선착대장: 5개 항목 · 13개 행동지표 · 주요 4개', gist: '면접 없이 실기평가만 봅니다. 배점 띠의 칸을 누르면 그 평가항목의 행동지표와 세부지표(표준해설서)가 펼쳐집니다.', b: [
   { t: 'time', h: '평가방법 — 실기평가(면접평가 제외)', p: 10, segs: [['평가안내 · 가상환경 추첨', 5], ['가상재난(VR) 현장지휘', 20, 1], ['질의응답', 5]], tot: '1인당 약 30분', note: '1) 현장지휘 : 상황관리, 대응활동, 인명구조 및 대원 안전 등 평가 · 2) 질의응답 : VR훈련 중 미확인 된 역량에 대한 추가 평가' },
-  { t: 'score', h: '평가지표 — 5개 평가항목 13개 행동지표(주요행동지표 4개)', p: 10, src2: [19, 22], items: L1IND, pass: '<b>합격기준</b> 100점 만점의 70점 이상 득점하고, 주요행동지표 중 어느 하나라도 평가관 과반수의 ‘최저점’ 평정이 없는 자' }] },
+  { t: 'score', h: '평가지표 — 5개 평가항목 13개 행동지표(주요행동지표 4개)', p: 10, src2: [19, 22], items: L1IND, pass: '<b>합격기준</b> 100점 만점의 70점 이상 득점하고, 주요행동지표 중 어느 하나라도 평가관 과반수의 ‘최저점’ 평정이 없는 자' },
+  { t: 'sim', h: '합격 판정 흉내 — 점수를 바꿔 보기', p: 9, src2: [2], lv: 'L1', items: L1IND }] },
  { id: 'l2', g: '제5장 인증평가', nav: '긴급구조현장지휘대장 평가', kick: '제5장 인증평가 · ③ · L2', h: '지휘대장: 5개 항목 · 14개 행동지표 · 주요 5개', gist: '현장지휘가 25분으로 선착대장보다 5분 깁니다. 지휘권 인수, 대응조직 구축, 소방활동구역 통제가 새로 들어갑니다.', b: [
   { t: 'time', h: '평가방법 — 실기평가(면접평가 제외)', p: 11, segs: [['평가안내 · 가상환경 추첨', 5], ['가상재난(VR) 현장지휘', 25, 1], ['질의응답', 5]], tot: '1인당 약 35분', note: '1) 현장지휘 : 지휘권 확립, 현장대응관리, 인명구조 및 대원 안전 등 평가 · 2) 질의응답 : VR훈련 중 미확인 된 역량에 대한 추가 평가' },
-  { t: 'score', h: '평가지표 — 5개 평가항목 14개 행동지표(주요행동지표 5개)', p: 11, src2: [20, 23], items: L2IND, pass: '<b>합격기준</b> 100점 만점의 70점 이상 득점하고, 주요행동지표 중 어느 하나라도 평가관 과반수의 ‘최저점’ 평정이 없는 자', chk: '11쪽 표 머리글은 「평가항목(6개)」로 적혀 있으나, 본문(「5개 평가항목」)과 표의 항목은 5개입니다. 또 11쪽 「3. 의사 교환」 행동지표에는 배점 괄호가 없고, 20쪽 실기 평가표에는 7점입니다.' }] },
+  { t: 'score', h: '평가지표 — 5개 평가항목 14개 행동지표(주요행동지표 5개)', p: 11, src2: [20, 23], items: L2IND, pass: '<b>합격기준</b> 100점 만점의 70점 이상 득점하고, 주요행동지표 중 어느 하나라도 평가관 과반수의 ‘최저점’ 평정이 없는 자', chk: '11쪽 표 머리글은 「평가항목(6개)」로 적혀 있으나, 본문(「5개 평가항목」)과 표의 항목은 5개입니다. 또 11쪽 「3. 의사 교환」 행동지표에는 배점 괄호가 없고, 20쪽 실기 평가표에는 7점입니다.' },
+  { t: 'sim', h: '합격 판정 흉내 — 점수를 바꿔 보기', p: 9, src2: [2], lv: 'L2', items: L2IND }] },
  { id: 'l3', g: '제5장 인증평가', nav: '긴급구조통제단장 평가', kick: '제5장 인증평가 · ④ · L3', h: '통제단장: 실기 90 + 면접 10, 주요 3개', gist: '다섯 단계를 이어서 치르며, 질의응답 직후 면접을 이어 봅니다. 상황판단회의 운영과 대외협력의 배점이 가장 큽니다.', b: [
   { t: 'time', h: '평가방법 — 실기 + 면접평가', p: 12, segs: [['평가안내 · 가상환경 추첨', 5], ['상황부여 및 동원 자원 검토', 10], ['통제단 가동 및 현장 대응', 20, 1], ['언론브리핑 자료 검토·승인', 10], ['질의응답 및 면접', 10]], tot: '1인당 약 55분' },
   { t: 'pts', h: '단계별 내용', p: 12, items: [
@@ -580,7 +617,8 @@ const S = [
     ['2) 현장 대응', '진행요원은 응시자의 통제단 구성에 따라 참모 및 유관기관 역할 수행<small>※ 상황별 표준 질의응답을 기준으로 하되, 응시자의 판단 및 대응에 따른 가변적 상황전개</small>상황판단회의를 개최·운영* 적절성 등 통제단장으로서 임무 수행 평가<small>* 대응계획의 타당성 검토·승인, 재난안전대책본부 협력, 재난현장 안전관리 등</small>'],
     ['3) 언론브리핑 자료 검토·승인', '진행요원이 제공한 언론브리핑(안)의 내용 및 문구의 적절성 등을 검토하고, 필요한 사항을 조치(수정 또는 보완) 후 최종 승인된 자료를 제출하며, 평가관은 이를 바탕으로 해당지표 평가'],
     ['4) 질의응답 및 면접', '평가과정에서 미수행되었거나 수행 여부가 불명확한 행동지표에 대해 추가 질의를 통한 보완평가(5분)<br>위기관리 능력, 커뮤니케이션 능력 등 질의 응답을 통한 면접평가(5분)<small>※ 면접평가는 실기평가 질의응답 직후 별도의 구분 없이 연속하여 실시하며 별도의 면접평가표에 따라 평가한 후 평가관 별 점수의 평균을 반영비율에 따라 환산하여 최종점수에 반영</small>']] },
-  { t: 'score', h: '평가지표 — 3개 평가항목 14개 행동지표(주요행동지표 3개)', p: 13, src2: [21, 24], items: L3IND, ptsNote: '행동지표별 배점은 붙임 2 실기평가표(21쪽) · 붙임 4 면접평가표(24쪽) 기준', pass: '<b>합격기준</b> 100점(실기평가 90, 면접평가 10) 만점의 70점 이상 득점하고, 주요행동지표 중 어느 하나라도 평가관 과반수의 ‘최저점’ 평정이 없는 자', chk: '2번 항목의 여섯째 지표는 13쪽 「회의결과 도출 및 지시의 정확성」, 21쪽 실기 평가표 「회의결과 도출 및 지시의 명확성」으로 서로 다르게 적혀 있습니다.' }] },
+  { t: 'score', h: '평가지표 — 3개 평가항목 14개 행동지표(주요행동지표 3개)', p: 13, src2: [21, 24], items: L3IND, ptsNote: '행동지표별 배점은 붙임 2 실기평가표(21쪽) · 붙임 4 면접평가표(24쪽) 기준', pass: '<b>합격기준</b> 100점(실기평가 90, 면접평가 10) 만점의 70점 이상 득점하고, 주요행동지표 중 어느 하나라도 평가관 과반수의 ‘최저점’ 평정이 없는 자', chk: '2번 항목의 여섯째 지표는 13쪽 「회의결과 도출 및 지시의 정확성」, 21쪽 실기 평가표 「회의결과 도출 및 지시의 명확성」으로 서로 다르게 적혀 있습니다.' },
+  { t: 'sim', h: '합격 판정 흉내 — 점수를 바꿔 보기', p: 9, src2: [2], lv: 'L3', items: L3IND }] },
  { id: 'appeal', g: '제5장 인증평가', nav: '이의제기 처리절차', kick: '제5장 인증평가 · ⑤', h: '이의 신청은 결과 통보일로부터 30일 이내', gist: '점수 공개 → 이의 신청 → 내부 검토 → 결과 통보까지가 운영기관 단계이고, 그래도 인정하지 않으면 재신청해 역량평가 전문위원회가 검토합니다. ▶ 단추로 단계를 따라가 보세요.', b: [
   { t: 'appeal', h: '인증평가 결과 이의제기 처리절차', p: 14 },
   { t: 'steps', h: '신청서 처리절차(현장지휘관 자격인증제 평가결과 이의제기 신청서)', p: 15, steps: [['①', '신청서 작성', '신청인', '(□1차 □2차) 표시'], ['②', '접수', '운영기관의 장', ''], ['③', '검토', '(1차) 운영기관의 장 · (2차) 운영위원회', ''], ['④', '결과통보', '(1차) 운영기관의 장 · (2차) 운영위원회', '']] },
@@ -647,6 +685,15 @@ const R = {
       <div class="legend"><span>주요행동지표 ${stars}개 — 하나라도 평가관 과반수가 최저점이면 불합격</span>${b.ptsNote ? `<em style="font-style:normal">${b.ptsNote}</em>` : ''}</div>
       <div class="items">${items.map((x, i) => `<div class="it ${r()}${i === 0 ? ' open' : ''}" data-k="${i}"><button class="hd" type="button" aria-expanded="${i === 0}"><b>${i + 1}. ${x.n}</b><span class="pt">${x.p}점<small>지표 ${x.ind.length}개</small></span></button><div class="bd">${x.ind.map((d, j) => `<div class="ind${d.s ? ' star' : ''}"><span class="k">${'❶❷❸❹❺❻'[j]}</span><span class="t">${d.s ? '★ ' : ''}${d.t}</span><span class="p">${d.p}</span>${d.d ? `<ul>${d.d.map(z => `<li>${z}</li>`).join('')}</ul>` : ''}</div>`).join('')}</div></div>`).join('')}</div>
       <div class="passbox">${b.pass}</div>${b.chk ? `<div class="chk"><b>확인 필요</b> — ${b.chk}</div>` : ''}<p class="sub" style="margin-top:10px">${b.src2 ? `행동지표 배점은 붙임 2 실기평가표(${b.src2[0]}쪽), ${b.src2[1] === 24 ? '면접 배점은 붙임 4 면접평가표(24쪽)' : `세부지표(□)는 붙임 3 표준해설서(${b.src2[1]}쪽)`}에서 옮겼습니다.` : ''}</p>`; },
+  /* 합격 판정 흉내 (2027-01-02 사용자 요청 「신박하게」): 행동지표 득점과 ★ 지표의 평가관 최저점을 바꿔 보며 두 합격 조건을 익힌다 */
+  sim: b => { let k = 0; const rows = b.items.map(x => `<div class="sg-h">${x.n}<small>${x.p}점</small></div>` + x.ind.map(d => { const j = k++; return `<div class="sr${d.s ? ' star' : ''}" data-j="${j}" data-max="${d.p}"><div class="sn">${d.s ? '<em>★ 주요</em>' : ''}${d.t}</div><div class="sv"><input type="range" min="0" max="${d.p}" step="1" value="${d.p}" aria-label="${d.t} 득점 (배점 ${d.p})"><output><b>${d.p}</b> / ${d.p}</output></div>${d.s ? `<div class="se" role="group" aria-label="${d.t} — 최저점을 준 평가관"><span>최저점 준 평가관</span><span class="ej"></span></div>` : ''}</div>`; }).join('')).join('');
+    return `${H3(b)}<p class="sub" style="margin:0 0 12px">아래 막대로 행동지표 득점을, ★ 주요행동지표는 최저점을 준 평가관을 눌러 보세요. 판정이 바로 바뀝니다.</p>
+      <div class="sim ${r()}" data-lv="${b.lv}"><div class="sm-ctl"><div class="sm-ps" role="group" aria-label="예시 고르기"><span>예시</span><button type="button" class="btn" data-ps="full">모두 만점</button><button type="button" class="btn" data-ps="70">70점 턱걸이</button><button type="button" class="btn" data-ps="69">69점</button><button type="button" class="btn" data-ps="trap">90점인데 불합격</button></div>
+        <div class="sm-n"><span>평가관</span>${[3, 4, 5].map(n => `<button type="button" class="btn${n === 3 ? ' on' : ''}" data-n="${n}" aria-pressed="${n === 3}">${n}명</button>`).join('')}<small>실기평가관 3명 이상(매뉴얼 9쪽)</small></div></div><div class="sm-top"><div class="sm-v" aria-live="polite"><b class="sm-j">합격</b><span class="sm-t"><b>100</b>점</span></div><div class="sm-bar"><i></i><span class="sm-70" style="left:70%"></span></div>
+        <ul class="sm-why"><li data-c="a"></li><li data-c="b"></li></ul>
+</div>
+        <div class="sm-rows">${rows}</div>
+        <div class="chk"><b>확인 필요</b> — 이 화면은 두 합격 조건(70점 이상 · 주요행동지표 과반수 최저점 없음)을 익히기 위한 흉내입니다. 매뉴얼은 평가지표별 1~10점 정수 채점(9쪽)과 평가표의 배점 · 평점 · 합계(100점)를 적고 있지만, 1~10점을 배점으로 바꾸는 방법과 평가관 여러 명의 점수를 합치는 방법(실기)은 적혀 있지 않습니다. 그래서 막대는 행동지표별 최종 득점(0~배점)으로, 최저점은 평가관마다 따로 누르게 했습니다. 실제 채점과 다를 수 있습니다.</div>`; },
   appeal: b => { const A = [['평가결과 공지', '인증시험 합격/불합격 결과 통보', '※ 운영기관의 운영 여건에 따라 개인 점수 및 평가 의견을 안내할 수 있음', ''], ['점수 공개', '응시자 공개 요청 시 평가점수 공개', '- 개인 점수 공개 (전자메일 통보)', '응시자 요청 시'], ['내부 검토', '이의 신청 시 채점 오류 등 검토', '- 운영기관에서 접수 건에 대한 채점 등 평가상 오류사항 확인', '신청서 접수'], ['결과 통보', '검토 결과를 신청자에게 개별(전자메일) 통보', '※ 평가결과가 번복될 만한 <b>명백한 사유(조건)가 확인된 경우에만 합격</b>으로 조치', '필요시 유선으로 상세 설명 포함'], ['불복 재신청', '통보일로부터 30일 이내 이의제기 재신청', '- 응시자 신청서 작성 → 운영기관 접수 → 소방청 통보<br>※ 이의제기 사유를 구체적으로 작성 제출', '신청서 서식 제공'], ['외부 검토(위원회)', '재신청일로부터 30일 이내 역량평가 전문위원회 구성하여 이의 신청 사항 검토', '〈장소〉 중앙소방학교<br>〈참석〉 전문위원회 위원(내외부 10인 내외), 해당 운영기관, 응시자 등<br>〈절차〉 이의신청사유서 검토 및 응시자 진술 → 운영기관 의견 및 필요시 평가기록(영상 포함) 확인 → 위원회 결정', '전문위원회 구성(소방청)'], ['결과 통보(종결)', '검토 결과 서면으로 통보(종결)', '', '']];
     const G = [['', '〈점수 공개 요청〉'], ['30일 이내', '〈이의 신청〉 ※ 평가결과 통보일로부터 30일 이내'], ['14일 이내', '〈결과 통보〉 ※ 이의신청 접수일로부터 14일 이내'], ['gap', '운영기관의 상기 조치에도 결과에 대해 인정하지 않고 계속해서 이의를 제기하는 부득이한 경우'], ['', ''], ['', '']];
     return `${H3(b)}<div class="ctl"><button class="btn pri" type="button" data-step>${IC.play}<span>단계 따라가기</span></button><span class="sub" id="apCap" aria-live="polite" style="margin:0">각 단계 상자를 눌러도 됩니다.</span></div><div class="ap">${A.map((a, i) => `<div class="an ${r()}" data-a="${i}"><span class="no">${i + 1}</span><div><h4>${a[0]}</h4><p><b>▸ ${a[1]}</b>${a[2] ? `<br><small>${a[2]}</small>` : ''}</p></div><div class="bi">${a[3]}</div></div>${i < A.length - 1 ? (G[i][0] === 'gap' ? `<div class="ag gap"><span>${G[i][1]}</span></div>` : `<div class="ag">${G[i][1] ? `<span>${G[i][0] ? `<b>${G[i][0]}</b>` : ''}${G[i][1]}</span>` : ''}</div>`) : ''}`).join('')}</div>`; },
@@ -687,7 +734,21 @@ function show(i, opt = {}) {
 /* 숫자 세기 */
 function count(root) { root.querySelectorAll('[data-count]').forEach(el => { const to = +el.dataset.count, fmt = n => n.toLocaleString('ko-KR'); if (still.matches) { el.textContent = fmt(to); return; } const t0 = performance.now() + 200, d = 1100; el.textContent = '0'; const f = t => { const k = Math.min(1, Math.max(0, (t - t0) / d)), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(to * e)); if (k < 1 && el.isConnected) requestAnimationFrame(f); }; requestAnimationFrame(f); }); }
 /* 장 안의 움직임 */
-function wire(pg) {
+function simWire(pg) { pg.querySelectorAll('.sim').forEach(sm => { const rows = [...sm.querySelectorAll('.sr')], stars = rows.filter(x => x.classList.contains('star')), bar = sm.querySelector('.sm-bar i'); let N = 3;
+    const maj = () => Math.floor(N / 2) + 1;
+    const chips = () => stars.forEach(r => { const ej = r.querySelector('.ej'), was = [...ej.querySelectorAll('button')].map(x => x.getAttribute('aria-pressed') === 'true'); ej.innerHTML = Array.from({ length: N }, (_, i) => `<button type="button" class="ch" aria-pressed="${!!was[i]}" aria-label="평가관 ${i + 1} 최저점">${i + 1}</button>`).join(''); ej.querySelectorAll('button').forEach(bt => bt.onclick = () => { bt.setAttribute('aria-pressed', bt.getAttribute('aria-pressed') !== 'true'); calc(); }); });
+    const calc = () => { let t = 0; rows.forEach(r => { const v = +r.querySelector('input').value; t += v; r.querySelector('output').innerHTML = `<b>${v}</b> / ${r.dataset.max}`; });
+      const bad = stars.filter(r => r.querySelectorAll('.ch[aria-pressed="true"]').length >= maj()); stars.forEach(r => r.classList.toggle('fail', bad.includes(r)));
+      const okA = t >= 70, okB = !bad.length, ok = okA && okB; sm.classList.toggle('no', !ok);
+      sm.querySelector('.sm-j').textContent = ok ? '합격' : '불합격'; sm.querySelector('.sm-t').innerHTML = `<b>${t}</b>점`; bar.style.width = Math.min(100, t) + '%';
+      sm.querySelector('[data-c="a"]').className = okA ? 'ok' : 'x'; sm.querySelector('[data-c="a"]').innerHTML = `<b>${okA ? '충족' : '미충족'}</b> 100점 만점의 70점 이상 — 지금 ${t}점`;
+      sm.querySelector('[data-c="b"]').className = okB ? 'ok' : 'x'; sm.querySelector('[data-c="b"]').innerHTML = okB ? `<b>충족</b> 주요행동지표에 평가관 과반수(${N}명 중 ${maj()}명 이상)의 최저점 없음` : `<b>미충족</b> ${bad.map(r => '「' + r.querySelector('.sn').textContent.replace('★ 주요', '').trim() + '」').join(' · ')}에 평가관 ${N}명 중 ${maj()}명 이상이 최저점 — 점수와 상관없이 불합격`; };
+    const setTo = T => { const mx = rows.map(r => +r.dataset.max), S0 = mx.reduce((a, x) => a + x, 0), v = mx.map(m => Math.floor(m * T / S0)); let d = T - v.reduce((a, x) => a + x, 0); for (let i = 0; d > 0 && i < 999; i++) { const j = i % v.length; if (v[j] < mx[j]) { v[j]++; d--; } } rows.forEach((r, j) => r.querySelector('input').value = v[j]); };
+    const clearCh = () => sm.querySelectorAll('.ch').forEach(c => c.setAttribute('aria-pressed', 'false'));
+    sm.querySelectorAll('[data-ps]').forEach(bt => bt.onclick = () => { const k = bt.dataset.ps; clearCh(); setTo(k === 'full' ? 100 : k === '70' ? 70 : k === '69' ? 69 : 90); if (k === 'trap' && stars[0]) stars[0].querySelectorAll('.ch').forEach((c, i) => { if (i < maj()) c.setAttribute('aria-pressed', 'true'); }); calc(); if (k === 'trap' && stars[0]) stars[0].scrollIntoView({ block: 'center', behavior: still.matches ? 'auto' : 'smooth' }); });
+    sm.querySelectorAll('[data-n]').forEach(bt => bt.onclick = () => { N = +bt.dataset.n; sm.querySelectorAll('[data-n]').forEach(x => { x.classList.toggle('on', x === bt); x.setAttribute('aria-pressed', x === bt); }); chips(); calc(); });
+    rows.forEach(r => r.querySelector('input').addEventListener('input', calc)); chips(); calc(); }); }
+function wire(pg) { simWire(pg);
   /* 흐름 따라가기 */
   pg.querySelectorAll('[data-play]').forEach(btn => { const blk = btn.closest('.blk'), ns = [...blk.querySelectorAll('.fn')], cap = blk.querySelector('.cap span'), bar = blk.querySelector('.prog i'), b = S[cur].b[+blk.dataset.b];
     const say = j => { ns.forEach((n, k) => n.classList.toggle('on', k === j)); const s = b.steps[j]; cap.innerHTML = `<b>${s[0]} · ${s[1]}</b>${s[2]}`; bar.style.transition = 'none'; bar.style.width = (j / ns.length * 100) + '%'; requestAnimationFrame(() => { bar.style.transition = still.matches ? 'none' : 'width 3.4s linear'; bar.style.width = ((j + 1) / ns.length * 100) + '%'; }); };
