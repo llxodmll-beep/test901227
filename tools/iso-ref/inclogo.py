@@ -1,6 +1,6 @@
 """차량 그림 앞문에 인천소방 로고를 넣은 판을 만든다(2027-01-01 사용자 지시 「차량 전부 적용」).
 기준은 「실기평가표 해설 (지휘대장)」과 같다: 로고 = media/ref-logo/incheon-119.png 원본 그대로, 보이는 앞문에 하나,
-그 자리의 바둑 띠만 비우고 흰 띠는 둔다. 문에 띠가 없는 차는 빈 자리에 얹는다. 구급차 · 헬기 · 보트 · 오토바이 · 사륜차는 넣지 않는다.
+그 자리의 바둑 띠만 비우고 흰 띠는 둔다. 문에 띠가 없는 차는 빈 자리에 얹는다. 헬기 · 보트 · 오토바이 · 사륜차는 넣지 않는다. 구급차는 amb_inc.py 가 만든다(2027-01-02 사용자 요청).
 만드는 것(원본은 그대로 둔다): obj-<key>-i.webp(전체) · objz-<key>-i.webp(칸용, crop.py 와 같은 자르기) · s-v-…-i.webp(펌프차 · 물탱크차 · 01 표지).
 쓰기: python3 tools/iso-ref/inclogo.py [key …]  → gen.py 가 -i 판이 있으면 그것을 쓴다(apply).
 자리 숫자(SPEC)는 그림을 확대해 눈으로 잡은 것이다. 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다."""
@@ -110,7 +110,7 @@ def apply(slides):
         for e in s["els"]+[v for v in s.values() if isinstance(v,dict)]:
             q=e.get("src") or ""; b=re.match(r"(media/iso/(?:objz-|s-v-|s-sec-v-)[\w-]+?)(?:-k)?\.(?:jpg|webp)$",q)
             if b and not b[1].endswith("-i") and os.path.exists(os.path.join(ISO,"..","..",b[1]+"-i.webp")): n.add(q.split("/")[-1]); e["src"]=b[1]+"-i.webp"
-        if n and "[인천소방 로고]" not in s.get("notes",""): s["notes"]=s.get("notes","")+"\n[인천소방 로고] 2027-01-01 차량의 보이는 앞문에 인천소방 로고를 넣은 판으로 바꿨다(tools/iso-ref/inclogo.py · 로고 원본 media/ref-logo/incheon-119.png). 그 자리의 바둑 띠만 비우고 흰 띠는 그대로다. 구급차 · 헬기 · 보트 · 오토바이 · 사륜차에는 넣지 않았다. 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다(확인 필요). 전에 쓰던 그림: "+" · ".join(sorted(n)[:9])
+        if n and "[인천소방 로고]" not in s.get("notes",""): s["notes"]=s.get("notes","")+"\n[인천소방 로고] 2027-01-01 차량의 보이는 앞문에 인천소방 로고를 넣은 판으로 바꿨다(tools/iso-ref/inclogo.py · 로고 원본 media/ref-logo/incheon-119.png). 그 자리의 바둑 띠만 비우고 흰 띠는 그대로다. 헬기 · 보트 · 오토바이 · 사륜차에는 넣지 않았다. 구급차는 2027-01-02 에 넣었다(tools/iso-ref/amb_inc.py — 소방새매가 있던 차는 그 자리에). 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다(확인 필요). 전에 쓰던 그림: "+" · ".join(sorted(n)[:9])
 if __name__=="__main__":
     ns={"__file__":os.path.join(HERE,"crop.py")}; exec(open(os.path.join(HERE,"crop.py"),encoding="utf-8").read().split("for f in sorted")[0],ns)      # crop.py 의 자르기 그대로
     from PIL import Image
