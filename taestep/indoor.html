@@ -14,7 +14,7 @@
    - 실증 측정 지점을 층별 도면 위에 기록하고, 동글 사용 전·후 도달 범위를 색으로 비교한다.
    - 자료는 이 기기의 브라우저(IndexedDB)에 저장하고, 관리자 열쇠로 암호화해 저장소에 올려 다른 기기와 맞춘다(ts/indoor-sync.js). 평문은 올리지 않는다. */
 :root{
-  --bg:#121314; --bg2:#222122; --card:#272627; --card2:#2F2E2E; --line:#434343; --ink:#eef3ff; --muted:#B6B6B6;
+  --bg:#121314; --bg2:#222122; --card:#272627; --card2:#2F2E2E; --line:#434343; --ink:#F2F2F0; --muted:#B6B6B6;
   --accent:#ff8a2a; --sky:#E2E2E0;
   --ok:#22b573; --warn:#f2b01e; --bad:#e5484d; --pre:#9fb3e0; --post:#4cc3ff;
   --sans:"Pretendard Variable","Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
@@ -478,7 +478,10 @@ html body header.top{background:#121314}html body{word-break:keep-all;overflow-w
 <div class="dropz" id="dropz" hidden><div><b>여기에 놓으세요</b><span>도면 사진 · PDF · 도면 묶음 파일(.json) · 여러 개도 됩니다</span></div></div>
 <link rel="stylesheet" href="ts/dialogs.css"><style>/* 창(2026-12-30 정기 점검): 크기는 드론 · 문서 · 센터와 같은 ts/dialogs.css. 숫자 칸의 화살표가 하얗게 뜨지 않게 어두운 바탕용으로 */
 dialog{color-scheme:dark}html body dialog .note{font-size:15px;line-height:1.55;text-wrap:pretty}html body dialog label.note{display:inline-flex;align-items:center;gap:8px;min-height:40px;color:var(--ink)}html body dialog label.note input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:#F0863A}html body dialog#dlgTok ol a{display:inline-block;padding:6px 0}
-@media (pointer:coarse){html body dialog label.note{min-height:44px}}</style>
+@media (pointer:coarse){html body dialog label.note{min-height:44px}}
+/* 화면 통일 (2027-01-02 「더 멋지게」): 주 단추는 다른 화면처럼 밝은 무채색 — 주황은 주의 · 관리자 표시에만. 글자색도 푸른 흰색 → 무채색 */
+.btn.pri{background:#DEDEDC;border-color:#DEDEDC;color:#121314}.btn.pri:hover{background:#EDEDEB;filter:none}.btn.pri:disabled{background:#3A3A3B;border-color:#3A3A3B;color:#9C9C99}
+</style>
 <dialog id="dlgTok" aria-labelledby="tokH"><h3 id="tokH">이 기기를 GitHub에 연결하기</h3>
   <p class="note">보는 것은 연결 없이도 됩니다. 이 기기에서 넣은 도면과 기록을 다른 기기에도 보이게 하려면 한 번만 연결하세요. </p>
   <p class="note"><b>쉬운 방법</b> — 이미 연결된 컴퓨터에서 지도를 열고 <b>[폰 · 탭 연결]</b>을 누른 다음, 나온 QR 을 이 기기의 카메라로 찍으세요. 글자를 넣을 필요가 없습니다.</p>
