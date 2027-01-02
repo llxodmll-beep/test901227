@@ -2732,6 +2732,7 @@ for _a, _b in json.load(open(os.path.join(ROOT, 'tools', 'firstin-deck', 'cut', 
 for _a, _b in json.load(open(os.path.join(ROOT, 'tools', 'firstin-deck', 'cut', 'logo_incheon.json'))).items(): deck['slides'] = json.loads(json.dumps(deck['slides'], ensure_ascii=False).replace('"media/%s"' % _a, '"media/%s"' % _b))      # 차량 앞문 인천소방 로고(2027-01-01 사용자 승인, tools/iso-ref/logo_incheon.py)
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'ktu')); import ktu; ktu.apply(deck['slides'])      # 로고 + KTU 서명(2027-01-02)
 import under; under.apply(deck['slides'])      # 다 덮인 밑장은 내린다(2026-12-31)
+import srcline; srcline.apply(deck['slides'])      # 화면 아래 출처: 문서 이름과 쪽수, 지휘대장과 같은 형식(2027-01-02)
 json.dump(deck, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 tot = 0
 for s in deck['slides']:

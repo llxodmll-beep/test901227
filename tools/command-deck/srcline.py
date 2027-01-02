@@ -33,6 +33,7 @@ def apply(S):
         if old:
             for e in old:
                 tail = [x.strip() for x in re.split(r'\s*[·　]\s*(?=그림:|질문 넷|칸 안|상황은|셋째 줄|둘째 줄|단계 순서|단계 나누기)', re.sub(r'<[^>]+>', '', e['html'])[4:]) if re.match('그림:|질문 넷|칸 안|상황은|셋째 줄|둘째 줄|단계 순서|단계 나누기', x.strip())]; tail = [re.sub(r' · 지표는.*', '', x).replace('강사 정리', '교육용 예시') for x in tail]; h = '출처: ' + fit(L + tail, e['w'] - 100); e['html'] = h
+                if e['x'] < 120 and e['w'] < 1300: e['w'] = 1400
                 if W_(h) > e['w']: e.update(y=1014, h=62, lh=1.26)      # 두 줄
         elif tag and s['id'] not in ('ask', 'cover'):
             e = tag[0]; b = next((x for x in s['els'] if x is not e and x.get('y', 0) >= 1025 and x.get('h', 99) <= 60 and x.get('x', 0) > 0 and x['x'] < 1456), None); k = 'html' if e.get('html') else 'text'; w = 1440 - e['x']; h = '교육용 가상 장면 · 출처: ' + fit(L, w - 330)

@@ -178,6 +178,7 @@ for o in keep | {ROOT}:
     if o.type == 'MESH': o.pass_index = 99 if o.name.startswith(('hill', 'far', 'grove')) or o.parent and o.parent.name.startswith('grove') else 30
 for o in bpy.data.objects:
     if o.type == 'MESH' and not o.pass_index: o.pass_index = 30
+if E('TR3'): glow3(); [setattr(o, 'pass_index', 30) for o in bpy.data.objects if o.type == 'FONT']
 bpy.utils.expose_bundled_modules(); import OpenImageIO as oiio; s.render.image_settings.media_type = 'MULTI_LAYER_IMAGE'; s.render.image_settings.file_format = 'OPEN_EXR_MULTILAYER'
 def save_(p_, a_):
     a_ = np.ascontiguousarray(a_); o_ = oiio.ImageOutput.create(p_); ok = o_.open(p_, oiio.ImageSpec(a_.shape[1], a_.shape[0], a_.shape[2], 'uint8')) and o_.write_image(a_); ok or print('저장 오류', o_.geterror(), flush=True); o_.close()
@@ -185,6 +186,21 @@ SV = [save_]
 BL = [o for o in bpy.data.objects if o.name.startswith('beac')]
 print('거리 준비', round(time.time() - t0), 's · 물체', len(bpy.data.objects), flush=True)
 c_y = s.cycles; c_y.denoising_quality = 'BALANCED'; c_y.denoising_prefilter = 'ACCURATE'; c_y.max_bounces = 2; c_y.diffuse_bounces = 1; c_y.glossy_bounces = 2      # 반사 횟수만 줄여 빠르게
+def fleet_box():      # PATCH=<원래 낱장 폴더>: 출동차가 있는 네모만 다시 그려 끼운다(2027-01-02, 차량 모형만 바뀌었을 때)
+    from bpy_extras.object_utils import world_to_camera_view as wc
+    bpy.context.view_layer.update(); W_, H_y = s.render.resolution_x, s.render.resolution_y; X0, Y0, X1, Y1 = 9e9, 9e9, -9e9, -9e9
+    for b, g in fl_:
+        q = [wc(s, co, o.matrix_world @ Vector(c)) for o in (b, *b.children_recursive) if o.type == 'MESH' for c in o.bound_box]
+        if max(p.z for p in q) < .3: continue
+        v = [p for p in q if p.z > .3]; x = [p.x * W_ for p in v]; y = [(1 - p.y) * H_y for p in v]; x0, x1, y0, y1 = min(x), max(x), min(y), max(y)
+        if len(v) < len(q): x0, x1, y1 = min(x0, 0), max(x1, W_), H_y
+        if x1 < 0 or x0 > W_ or y0 > H_y or y1 < 0: continue
+        w, h = x1 - x0, y1 - y0; X0, Y0, X1, Y1 = min(X0, x0 - .10 * w - 18), min(Y0, y0 - .08 * h - 18), max(X1, x1 + .10 * w + 18), max(Y1, y1 + .22 * h + 18)
+    return None if X1 < X0 else (max(0, int(X0)), max(0, int(Y0)), min(W_, int(X1)), min(H_y, int(Y1)))
+def patch_in(fp, px, k_, B):
+    a, b, c, e = B; import shutil; nm = os.path.basename(fp)[:-4]; rd = lambda p: (lambda i: np.asarray(i.read_image(0, 0, 0, i.spec().nchannels, 'uint8')).reshape(i.spec().height, i.spec().width, -1).copy())(oiio.ImageInput.open(p))
+    I, K = rd(E('PATCH') + '/' + nm + '.png'), rd(E('PATCH') + '/' + nm + '_m.png'); H_y, W_ = I.shape[:2]; yy, xx = np.mgrid[b:e, a:c]; d = np.minimum(np.minimum(xx - a if a else xx + 99, c - 1 - xx if c < W_ else xx * 0 + 99), np.minimum(yy - b if b else yy + 99, e - 1 - yy if e < H_y else yy * 0 + 99)); m = np.clip(d / 12., 0, 1)[..., None]
+    o = I[b:e, a:c].astype(np.float32); df = np.abs(px.astype(np.float32) - o)[(d < 12)]; I[b:e, a:c] = (o * (1 - m) + px * m + .5).astype(np.uint8); K[b:e, a:c] = np.where(m > .5, k_, K[b:e, a:c]); SV[0](fp, I); SV[0](fp[:-4] + '_m.png', K); shutil.copy(E('PATCH') + '/' + nm + '.json', fp[:-3] + 'json'); return round(float(df.mean()), 2) if df.size else 0
 for f in range(fA, fB + 1, fS):
     if E('ONLY') and str(f) not in E('ONLY').split(','): continue
     fp = '%s/%s_%04d.png' % (OD, SH, f)
@@ -194,13 +210,19 @@ for f in range(fA, fB + 1, fS):
     X = co.matrix_world.translation.x
     for o, x in zip(HILLS, HX): o.location.x = x + V_ * (f + OFF) / 24
     if CH: CH.location.x = -((V_ * (f + OFF) / 24) % 4.1) + 4.1      # 화살표는 길에 붙어 있다
+    if E('PATCH'):
+        PB = fleet_box(); W_, H_y = s.render.resolution_x, s.render.resolution_y
+        if not PB: import shutil; [shutil.copy(E('PATCH') + '/' + os.path.basename(fp)[:-4] + u_, fp[:-4] + u_) for u_ in ('.png', '_m.png', '.json')]; print('장', f, '차 없음', flush=True); continue
+        s.render.use_border = s.render.use_crop_to_border = True; s.render.border_min_x, s.render.border_max_x, s.render.border_min_y, s.render.border_max_y = (PB[0] + .2) / W_, (PB[2] + .2) / W_, (H_y - PB[3] + .2) / H_y, (H_y - PB[1] + .2) / H_y
     ex = fp[:-3] + 'exr'; s.render.filepath = ex; bpy.ops.render.render(write_still=True)
     im = oiio.ImageInput.open(ex); CHN, PXS, n_ = [], [], 0
     while im.seek_subimage(n_, 0): CHN += ['%d.%s.%s' % (n_, im.spec().getattribute('name') or '', c_) for c_ in im.spec().channelnames]; PXS.append(np.asarray(im.read_image(n_, 0, 0, im.spec().nchannels, 'float'))); n_ += 1
     im.close(); px = np.concatenate(PXS, -1); ix = []
     for K_ in 'RGB': ix.append([i for i, c_ in enumerate(CHN) if 'Combined' in c_ and c_.endswith('.' + K_)][0])
     io_ = [i for i, c_ in enumerate(CHN) if 'Index' in c_ or 'IndexOB' in c_]; io_ = io_[0] if io_ else print('채널', CHN, flush=True); os.remove(ex)
-    v = np.clip(px[..., ix] * 2 ** .42, 0, 1); v = np.where(v <= .0031308, v * 12.92, 1.055 * v ** (1 / 2.4) - .055); SV[0](fp, (v * 255 + .5).astype(np.uint8)); k_ = np.rint(px[..., io_:io_ + 1]); SV[0](fp[:-4] + '_m.png', (((k_ == 0) | (k_ == 99)) * 255).astype(np.uint8))
+    v = np.clip(px[..., ix] * 2 ** .42, 0, 1); v = np.where(v <= .0031308, v * 12.92, 1.055 * v ** (1 / 2.4) - .055); k_ = np.rint(px[..., io_:io_ + 1])
+    if E('PATCH'): print('장', f, PB, '이음', patch_in(fp, (v * 255 + .5).astype(np.uint8), ((k_ == 0) | (k_ == 99)) * 255, PB), round(time.time() - tm, 1), flush=True); continue
+    SV[0](fp, (v * 255 + .5).astype(np.uint8)); SV[0](fp[:-4] + '_m.png', (((k_ == 0) | (k_ == 99)) * 255).astype(np.uint8))
     J = dict(rot=[list(r_) for r_ in co.matrix_world.to_3x3()], lens=cam.lens, sh=cam.shift_y, L={n_: [round(v, 4) for v in w2c(s, co, b.matrix_world.translation + Vector((0, 0, h_)))] for n_, h_, (b, g) in zip(('지휘차', '펌프차', '구조공작차', '구조버스'), (2.6, 3.4, 3.4, 3.2), fl_)})
     json.dump(J, open(fp[:-3] + 'json', 'w'), ensure_ascii=False); print('장', f, round(time.time() - tm, 1), flush=True)
 os._exit(0)

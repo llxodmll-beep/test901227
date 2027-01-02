@@ -49,6 +49,9 @@ _d = _sub(_d, ("s * (W + .008), .915, .40, M['redP']", "s * (W + .008), .905, .5
     ("((.68, .775, .068, 'hlam'), (.87, .800, .060, 'hlam'), (1.06, .845, .038, 'amb'))", "((.70, .770, .060, 'hlam'), (.865, .805, .050, 'hlam'), (1.06, .855, .034, 'amb'))"),
     ("_rr(p[1], p[2], 0, .745, .395, .110, .04), np.minimum(np.abs((p[2] - .745) % .072 - .036) - .011, -_rr(p[1], p[2], 0, .745, .368, .085, .03)))", "_rr(p[1], p[2], 0, .755, .450, .135, .06), np.minimum(np.abs((p[2] - .755) % .066 - .033) - .010, -_rr(p[1], p[2], 0, .755, .420, .106, .045)))"),
     ("_rr(Y, Z, 0, .745, .40, .115, .05)", "_rr(Y, Z, 0, .755, .455, .140, .06)"), ("(-2.66, -.45, .60), (-2.2, .45, .90)", "(-2.66, -.50, .58), (-2.2, .50, .93)"), ("[(.47, .66), (.52, .83), (.80, .915)", "[(.50, .655), (.545, .84), (.80, .925)"))
+# 지휘차 뒤: 흰 띠가 뒷문까지 이어지고 붉은 119, 세 칸 등(붉은 · 호박 · 흰), 손잡이 · 닦개 · 높은 정지등
+_d = _sub(_d, ("(np.abs(Y) > W - .20) & (X < 2.44)", "(np.abs(Y) > W - .20) | (X > 2.30)"), ("    lightbar(q, -.05, 1.915, 1.30, .26);", "    _patch(fn, lambda p: _rr(np.abs(p[1]), p[2], .83, 1.215, .068, .032, .02), .013, 'amb', (2.30, -1.0, 1.16), (2.62, 1.0, 1.28)); _patch(fn, lambda p: _rr(np.abs(p[1]), p[2], .83, .845, .068, .032, .02), .013, 'whiteP', (2.30, -1.0, .79), (2.62, 1.0, .90)); q.box(2.515, 0, .705, .03, .46, .034, 'chr'); q.box(2.44, 0, 1.765, .03, .34, .035, 'redP'); q.tube((2.53, .05, 1.20), (2.475, .42, 1.34), .010, 'blk', 8); q.box(2.52, 0, 1.19, .03, .07, .05, 'blk'); [q.box(2.505, e * .62, .43, .02, .16, .05, 'redP') for e in (-1, 1)]; lightbar(q, -.05, 1.915, 1.30, .26);"))
+i0 = _d.index("s * (W + .008), .905, .56, M['redP']"); i1 = _d.index("))", i0) + 1; i1 = _d.index(")", i0 + 30) ; j = _d.index("\n", i0); _d = _d[:j] + "\n    o.append(text('119', 2.512, 0, .935, .36, M['redP'], (90, 0, 90), .28, .004))" + _d[j:]
 exec(_d)
 # ── 구조공작차: 한 줄 반 운전실(앞 바둑 띠 없음) · 셔터 세 칸 · 뒤 크레인은 위로 접혀 뒤로 뻗는다
 def rescT():
@@ -62,4 +65,18 @@ def rescT():
     arm((3.94, 0, 3.74), (4.34, 0, 3.66), .12, .13, .10, 'fend'); arm((4.32, 0, 3.72), (4.36, 0, 3.26), .11, .10, .08, 'blk'); [q.pipe([(2.60, e * .10, 3.06), (2.42, e * .12, 3.30), (2.56, e * .12, 3.52), (2.84, e * .10, 3.44)], .028, 'blk', 10) for e in (-1, 1)]; q.tube((4.36, 0, 3.26), (4.36, 0, 3.06), .016, 'chr', 8); q.pipe([(4.36, 0, 3.06), (4.44, 0, 2.98), (4.42, 0, 2.86), (4.33, 0, 2.84), (4.28, 0, 2.90)], .034, 'redP', 10)
     return fin_(q, sh, T, 'resc', ((4.075, 0, 1.66, .55, (90, 0, 90), 'redP'),))
 def lineup3():
-    k = E('ONE', 'pump'); me = dict(pump=pumpT, resc=rescT, tank=tankT, bus=busT, cmd=cmdT)[k](); put(me, 0, 0, 0, 0); L = dict(cmd=5.1, bus=7, pump=8.4, resc=8.6, tank=10)[k]; D = L / 8.4; return (-10.8 * D, -11.6 * D, 6.6 * D), (-.1, 0, 1.25), 40
+    k = E('ONE', 'pump'); me = dict(pump=pumpT, resc=rescT, tank=tankT, bus=busT, cmd=cmdT)[k](); put(me, 0, 0, 0, 0); L = dict(cmd=5.1, bus=7, pump=8.4, resc=8.6, tank=10)[k]; D = L / 8.4; return ((11.5 if E('REAR') else -10.8) * D, (-7.6 if E('REAR') else -11.6) * D, (4.6 if E('REAR') else 6.6) * D), (-.1, 0, 1.25), 40
+
+def glow3(k=.11):      # 해 진 뒤 그늘에서도 주황 · 빨강이 죽지 않게 도장면만 살짝 밝힌다(레퍼런스 차체색에 맞춤)
+    n_ = []
+    for o in bpy.data.objects:
+        if o.type != 'MESH' or not __import__('re').match(r'(pump|resc|bus|tank|cmd)', o.data.name): continue
+        for m in o.data.materials:
+            p = m and m.use_nodes and m.node_tree.nodes.get('Principled BSDF')
+            if not p or m.name in n_ or not m.name.startswith(('orB', 'orD', 'cab', 'rdB', 'rdD', 'redP', 'whiteP', 'yelP', 'shu', 'cmd')): continue
+            n_.append(m.name); b, e = p.inputs['Base Color'], p.inputs['Emission Color']
+            if p.inputs['Emission Strength'].default_value > .01: continue
+            if b.is_linked: m.node_tree.links.new(b.links[0].from_socket, e)
+            else: e.default_value = b.default_value
+            p.inputs['Emission Strength'].default_value = k
+    print('도장', n_, sorted({m.name for o in bpy.data.objects if o.type == 'MESH' and o.data.name.startswith(('cmd', 'pump')) for m in o.data.materials if m}), flush=True)
