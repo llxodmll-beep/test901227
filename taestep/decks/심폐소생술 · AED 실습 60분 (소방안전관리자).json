@@ -7,7 +7,7 @@
  "transition": "fade",
  "from": "dpv",
  "created": "2026-11-18T22:18:05.000Z",
- "modified": "2027-01-02T10:40:51.000Z",
+ "modified": "2027-01-02T10:55:03.000Z",
  "slides": [
   {
    "id": "cpr01",
@@ -7890,7 +7890,7 @@
    "id": "cpr15",
    "layout": "free",
    "bare": true,
-   "notes": "[19:30 – 20:30]\n[멘트] 인공호흡 때문에 망설이는 분이 많습니다. 모르는 사람 입에 숨을 불어넣는 게 부담스럽죠. 배운 적이 없거나 꺼려지면, 가슴압박만 멈추지 말고 계속하세요. 그것만으로도 충분히 의미가 있습니다. (클릭) 인공호흡을 제대로 배웠고 할 마음이 있는 분은 30번 누르고 2번 불어넣는 30대 2. 오늘 실습은 가슴압박 소생술로 진행합니다. (클릭) 물에 빠진 경우에도 일반인은 가슴압박부터 시작합니다. 다만 교육받은 일차반응자나 의료종사자는 인공호흡부터 시작하도록 바뀌었습니다.\n[강사용 참고] 원본 PPT 28장의 인공호흡 방법(머리 젖히고 턱 들기, 1초에 걸쳐 불어넣기, 가슴 상승 확인)은 30:2를 배우는 대상에게만 해당합니다. 2025 원문도 '1초에 걸쳐(보통 호흡을 1초 동안)' 불어넣고 가슴 상승을 눈으로 확인하며, 과도한 인공호흡은 해롭다고 명시합니다(74~75쪽).\n[근거 · 「2025년 한국 심폐소생술 가이드라인」(질병관리청·대한심폐소생협회)] 54쪽 — 인공호흡을 교육받고 의지가 있는 일반인·응급의료종사자는 표준심폐소생술, 교육받지 않았거나 꺼리는 일반인은 가슴압박소생술(2020 유지). 66~67쪽 — 같은 내용, 질식성 심장정지·오래 경과한 경우는 인공호흡 필요. 56쪽 — 익수: 일반인은 가슴압박부터, 교육받은 일차반응자·의료종사자는 인공호흡부터(보편타당한 권고). 74~75쪽 — 1초에 걸쳐, 가슴 상승 확인, 과환기 금지.\n[2025 교육 장 확인] 451쪽 — 지역사회 일반인 성인 교육은 가슴압박소생술을 권장하지만, 소아 심장정지·익수 같은 비심인성 심장정지·발생 후 시간이 지난 경우는 인공호흡이 필수이므로 '다른 사람의 안전을 담당하는 일차 반응자'나 보건의료인 교육에는 인공호흡을 포함하도록 합니다. 소방안전관리자는 이에 가까운 대상입니다 — 오늘 실습은 가슴압박소생술로 하되, 인공호흡 포함 과정(일반인 심화 과정 180분, 470쪽) 수강을 권해 주세요. 소아는 30:2 병행이 예후가 좋음(288 · 290쪽, 보충 38장).\n[교재와 다른 점] 교재 365쪽은 30:2(인공호흡 포함)를 기본으로 설명하고, 모르거나 꺼려지면 가슴압박만 하라고 합니다. 오늘 실습은 가슴압박 소생술 — 서로 어긋나는 내용은 아닙니다.\n[디자인 · 모션 2026-12] 상위 버전(표준 모션) — 공통 배경 A, 효과 3가지 이내.\n[배경 영상] assets/cpr-bgp-again.mp4 — 이 교안의 장면 영상(cpr-bgv-again)을 아주 옅게 깐 반복 배경. 영상이 안 되는 기기는 같은 옅은 그림이 보임\n[보완 2026-12-21] 겹치던 ※ 두 줄(30:2 칸 안 익수 줄 + 아래 줄)을 아래 한 줄로 합침.\n[장 넘김 2026.12.27] 앞 장에서 모핑(morph)으로 넘어옴 — 기관 로고 · 바닥 줄이 제자리에 남고, 시간 표시가 미끄러지며, 맨 아래 빨간 진행 막대가 늘어난다.\n[디자인 손질 2026.12.28] 오른쪽 카드의 인공호흡 그림을 키워(190→250) 빈칸을 줄임.",
+   "notes": "[19:30 – 20:30]\n[멘트] 인공호흡 때문에 망설이는 분이 많습니다. 모르는 사람 입에 숨을 불어넣는 게 부담스럽죠. 배운 적이 없거나 꺼려지면, 가슴압박만 멈추지 말고 계속하세요. 그것만으로도 충분히 의미가 있습니다. (클릭) 인공호흡을 제대로 배웠고 할 마음이 있는 분은 30번 누르고 2번 불어넣는 30대 2. 오늘 실습은 가슴압박 소생술로 진행합니다. (클릭) 물에 빠진 경우에도 일반인은 가슴압박부터 시작합니다. 다만 교육받은 일차반응자나 의료종사자는 인공호흡부터 시작하도록 바뀌었습니다.\n[강사용 참고] 원본 PPT 28장의 인공호흡 방법(머리 젖히고 턱 들기, 1초에 걸쳐 불어넣기, 가슴 상승 확인)은 30:2를 배우는 대상에게만 해당합니다. 2025 원문도 '1초에 걸쳐(보통 호흡을 1초 동안)' 불어넣고 가슴 상승을 눈으로 확인하며, 과도한 인공호흡은 해롭다고 명시합니다(74~75쪽).\n[근거 · 「2025년 한국 심폐소생술 가이드라인」(질병관리청·대한심폐소생협회)] 54쪽 — 인공호흡을 교육받고 의지가 있는 일반인·응급의료종사자는 표준심폐소생술, 교육받지 않았거나 꺼리는 일반인은 가슴압박소생술(2020 유지). 66~67쪽 — 같은 내용, 질식성 심장정지·오래 경과한 경우는 인공호흡 필요. 56쪽 — 익수: 일반인은 가슴압박부터, 교육받은 일차반응자·의료종사자는 인공호흡부터(보편타당한 권고). 74~75쪽 — 1초에 걸쳐, 가슴 상승 확인, 과환기 금지.\n[2025 교육 장 확인] 451쪽 — 지역사회 일반인 성인 교육은 가슴압박소생술을 권장하지만, 소아 심장정지·익수 같은 비심인성 심장정지·발생 후 시간이 지난 경우는 인공호흡이 필수이므로 '다른 사람의 안전을 담당하는 일차 반응자'나 보건의료인 교육에는 인공호흡을 포함하도록 합니다. 소방안전관리자는 이에 가까운 대상입니다 — 오늘 실습은 가슴압박소생술로 하되, 인공호흡 포함 과정(일반인 심화 과정 180분, 470쪽) 수강을 권해 주세요. 소아는 30:2 병행이 예후가 좋음(288 · 290쪽, 보충 38장).\n[교재와 다른 점] 교재 365쪽은 30:2(인공호흡 포함)를 기본으로 설명하고, 모르거나 꺼려지면 가슴압박만 하라고 합니다. 오늘 실습은 가슴압박 소생술 — 서로 어긋나는 내용은 아닙니다.\n[디자인 · 모션 2026-12] 상위 버전(표준 모션) — 공통 배경 A, 효과 3가지 이내.\n[배경 영상] assets/cpr-bgp-again.mp4 — 이 교안의 장면 영상(cpr-bgv-again)을 아주 옅게 깐 반복 배경. 영상이 안 되는 기기는 같은 옅은 그림이 보임\n[보완 2026-12-21] 겹치던 ※ 두 줄(30:2 칸 안 익수 줄 + 아래 줄)을 아래 한 줄로 합침.\n[장 넘김 2026.12.27] 앞 장에서 모핑(morph)으로 넘어옴 — 기관 로고 · 바닥 줄이 제자리에 남고, 시간 표시가 미끄러지며, 맨 아래 빨간 진행 막대가 늘어난다.\n[디자인 손질 2026.12.28] 오른쪽 카드의 인공호흡 그림을 키워(190→250) 빈칸을 줄임.\n[디자인 손질 2027.01.02] 오른쪽 30:2 카드 아래 빈칸에 인공호흡 요령 두 줄을 더함 — 「1초에 걸쳐 불어넣고 가슴 상승 확인 · 과도한 인공호흡은 해롭다」(2025 가이드라인 74~75쪽, 위 [강사용 참고]와 같은 근거). 30:2를 고른 사람에게만 해당.",
    "els": [
     {
      "id": "cp0262",
@@ -8100,6 +8100,20 @@
      "bw": 640,
      "bh": 140,
      "html": "<div style=\"position:absolute;left:0;top:0;width:640px;height:140px;color:rgb(31, 56, 100);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:40px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.35;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:40px;box-sizing:border-box\">인공호흡을 교육받았고<br style=\"box-sizing:border-box\">할 의지가 있는 경우</div></div>"
+    },
+    {
+     "id": "cp0275t",
+     "x": 1110,
+     "y": 756,
+     "w": 640,
+     "h": 130,
+     "step": 1,
+     "anim": "rise",
+     "type": "dpv",
+     "kind": "text",
+     "bw": 640,
+     "bh": 130,
+     "html": "<div style=\"position:absolute;left:0;top:0;width:640px;height:130px;color:rgb(51, 65, 85);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:28px;font-weight:400;font-style:normal;font-variant-numeric:normal;line-height:1.4;letter-spacing:normal;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:32px;box-sizing:border-box\"><div style=\"border-top:2px solid rgb(203, 213, 225);padding-top:18px;box-sizing:border-box\"><div style=\"display:flex;gap:14px;margin:0 0 8px;box-sizing:border-box\"><span style=\"flex:0 0 10px;width:10px;height:10px;border-radius:50%;background:#1F3864;margin-top:15px;box-sizing:border-box\"></span><span style=\"display:block;flex:1;box-sizing:border-box\">한 번에 <b style=\"font-weight:800;box-sizing:border-box\">1초</b>에 걸쳐 불어넣고, 가슴이 오르는지 확인</span></div><div style=\"display:flex;gap:14px;box-sizing:border-box\"><span style=\"flex:0 0 10px;width:10px;height:10px;border-radius:50%;background:#D7263D;margin-top:15px;box-sizing:border-box\"></span><span style=\"display:block;flex:1;box-sizing:border-box\">세게 · 많이 불지 않기 — <b style=\"color:rgb(215, 38, 61);font-weight:800;box-sizing:border-box\">과하면 해롭다</b></span></div></div></div></div>"
     },
     {
      "id": "cp0276b",
@@ -11607,7 +11621,7 @@
    "id": "cprbreak",
    "layout": "free",
    "bare": true,
-   "notes": "[55:00 – 65:00]\n[강사 준비] 쉬는 동안 마네킹 · 교육용 AED를 2인 1조 수만큼 배치(부족하면 AED 스테이션), 메트로놈, 확인표(30장) 인쇄본, 소독 물티슈. 홀수 인원이면 3인 1조 1개(3번 = 확인표 관찰).\n[다시 시작] '자, 짝과 마네킹 앞에 앉으셨나요? 앞에서 함께 익힌 그대로 하겠습니다.' → 29장.\n[디자인 메모 · 실습에서 할 일] 강사 지정 문구로 교체 — 1번: 안전 확인 · 반응 확인 · 119 신고 · AED 요청 · 가슴압박 실시 / 2번: AED 가져오기 · 1번 지시에 따라 가슴압박 교대 / 종료 후 임무 교대. 1번 · 2번 카드에 단계 번호(01~04)를 붙이고 가운데 ⇄, 아래 흰 띠로 임무 교대 강조.\n[배경 영상 2026-12] Higgsfield(seedance) 5초 영상을 앞뒤로 이어 10초 무한 반복 · 소리 없음. 이전 그림: (그림 없음 — 남색 바탕) (파일은 그대로 둠).",
+   "notes": "[55:00 – 65:00]\n[강사 준비] 쉬는 동안 마네킹 · 교육용 AED를 2인 1조 수만큼 배치(부족하면 AED 스테이션), 메트로놈, 확인표(30장) 인쇄본, 소독 물티슈. 홀수 인원이면 3인 1조 1개(3번 = 확인표 관찰).\n[다시 시작] '자, 짝과 마네킹 앞에 앉으셨나요? 앞에서 함께 익힌 그대로 하겠습니다.' → 29장.\n[디자인 메모 · 실습에서 할 일] 강사 지정 문구로 교체 — 1번: 안전 확인 · 반응 확인 · 119 신고 · AED 요청 · 가슴압박 실시 / 2번: AED 가져오기 · 1번 지시에 따라 가슴압박 교대 / 종료 후 임무 교대. 1번 · 2번 카드에 단계 번호(01~04)를 붙이고 가운데 ⇄, 아래 흰 띠로 임무 교대 강조.\n[배경 영상 2026-12] Higgsfield(seedance) 5초 영상을 앞뒤로 이어 10초 무한 반복 · 소리 없음. 이전 그림: (그림 없음 — 남색 바탕) (파일은 그대로 둠).\n[디자인 손질 2027.01.02] 「실습에서 할 일」 글자 사이 벌림(3px)을 줄여 낱말로 읽히게.",
    "els": [
     {
      "id": "prog_cprbreak",
@@ -11701,7 +11715,7 @@
      "kind": "text",
      "bw": 800,
      "bh": 34,
-     "html": "<div style=\"position:absolute;left:0;top:0;width:800px;height:34px;color:rgb(147, 197, 253);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.2;letter-spacing:3px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">실습에서 할 일</div></div>"
+     "html": "<div style=\"position:absolute;left:0;top:0;width:800px;height:34px;color:rgb(147, 197, 253);font-family:'Pretendard Variable', Pretendard, 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;font-size:24px;font-weight:700;font-style:normal;font-variant-numeric:normal;line-height:1.2;letter-spacing:0.5px;word-spacing:0px;text-align:left;text-transform:none;text-indent:0px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-shadow:none;list-style-type:disc;list-style-position:outside;writing-mode:horizontal-tb;-webkit-text-stroke-width:0px;fill:rgb(0, 0, 0);stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:none;text-anchor:start;dominant-baseline:auto;border-collapse:separate;border-spacing:0px;direction:ltr;tab-size:8;display:flex;position:absolute;box-sizing:border-box;flex-direction:column;justify-content:flow-start;overflow-x:hidden;overflow-y:hidden\"><div data-edit=\"1\" style=\"white-space:pre-wrap;width:100%;min-height:24px;box-sizing:border-box\">실습에서 할 일</div></div>"
     },
     {
      "id": "br1c",
