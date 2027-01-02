@@ -46,13 +46,14 @@ const TS = (() => {
   const EASE_CSS = { linear: 'linear', in: 'cubic-bezier(.55, 0, .9, .4)', out: 'cubic-bezier(.1, .7, .2, 1)', inout: 'cubic-bezier(.65, 0, .35, 1)', back: 'cubic-bezier(.3, 1.5, .5, 1)', walk: 'cubic-bezier(.3, .13, .7, .87)' };   /* walk = 천천히 발을 떼고 천천히 멈춤 */
   const TRANSITIONS = { fade: '부드럽게 겹치기', slide: '옆으로 밀어내기', up: '위로 밀어 올리기', cover: '옆에서 덮기', wipe: '닦아내기', zoom: '다가오며 나타나기', blur: '흐려졌다 선명하게', morph: '모핑 (같은 요소가 이동 · 변형)', iris: '원형으로 열기', none: '효과 없음' };
   const TONES = { left: '왼쪽을 어둡게', right: '오른쪽을 어둡게', bottom: '아래를 어둡게', full: '전체를 고르게', none: '덮지 않음' };
-  const THEMES = { paper: '페이퍼 (흰색 · 남색) — 기본', midnight: '미드나잇 (남색 · 청록)', ember: '엠버 (검정 · 주황)', band: '밴드 (흰 바탕 · 평평한 파란 띠)', warm: '웜 (따뜻한 회색 · 숯색)', blue: '블루 리포트 (하늘색 바탕 · 둥근 흰 카드)' };
+  const THEMES = { paper: '페이퍼 (흰색 · 남색) — 기본', midnight: '미드나잇 (남색 · 청록)', ember: '엠버 (검정 · 주황)', cocoa: '코코아 (짙은 초콜릿 · 금빛)', band: '밴드 (흰 바탕 · 평평한 파란 띠)', warm: '웜 (따뜻한 회색 · 숯색)', blue: '블루 리포트 (하늘색 바탕 · 둥근 흰 카드)' };
   const LIGHT = ['paper', 'band', 'warm', 'blue'];
   const isLight = deck => LIGHT.includes(themeOf(deck)); /* 밝은 테마: paper · band · warm · blue(밝은 규칙 T-paper 를 함께 씀) */
   const themeOf = deck => THEMES[deck && deck.theme] ? deck.theme : 'paper'; // 테마를 정하지 않은 교안은 밝은 테마
   /* 테마 색(engine.css 와 같은 값) — PPTX 내보내기처럼 CSS 를 못 쓰는 곳에서 쓴다 */
   const PALETTE = {
     midnight: { title: '#FFFFFF', fg: '#EAF0F8', muted: '#93A4BC', accent: '#4DEBFF', ink: '#04121F', bg: '#06101E', bg2: '#0B1B33', shade: [6, 16, 30] },
+    cocoa: { title: '#FFF9F2', fg: '#F3EAE0', muted: '#B9A796', accent: '#E3B877', ink: '#1A110D', bg: '#1A110D', bg2: '#2A1C15', shade: [26, 17, 13] },
     ember: { title: '#FFFFFF', fg: '#F2ECE6', muted: '#A99C92', accent: '#FF7A29', ink: '#1A0B02', bg: '#0A0A0D', bg2: '#18110E', shade: [10, 10, 13] },
     paper: { title: '#0B1B33', fg: '#1B2A41', muted: '#5C6C84', accent: '#0E5FD8', ink: '#FFFFFF', bg: '#F4F6FA', bg2: '#FFFFFF', shade: [244, 246, 250] },
     warm: { title: '#1F1B17', fg: '#3A342E', muted: '#776D63', accent: '#2F2A25', ink: '#FFFFFF', bg: '#FAF8F5', bg2: '#F1ECE5', shade: [250, 248, 245] },

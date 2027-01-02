@@ -12,7 +12,7 @@ H, W = 1080, 1920; yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 # 표지 장의 왼쪽 그늘(engine.css .ts-bg-shade.tone-left, 어두운 판 --shade 6,16,30 · dim .62)을 영상에 미리 넣는다 — 영상은 그늘 위에 깔리므로
 xs = np.linspace(0, 1, W, dtype=np.float32)
 al = np.interp(xs, [0, .38, .72, 1], [.87, .62, .155, 0]).astype(np.float32)[None, :, None]
-SH = np.array([6, 16, 30], np.float32) / 255
+SH = np.array([int(x) for x in os.environ.get('SHADE', '6,16,30').split(',')], np.float32) / 255   # 그늘 색 = 테마 --shade(남색 6,16,30 · 코코아 26,17,13)
 def shade(a): return a * (1 - al) + SH * al
 Image.fromarray((np.clip(shade(cov), 0, 1) * 255 + .5).astype(np.uint8)).save(os.path.join(OUT, 'poster.jpg'), quality=92)
 def blob(cx, cy, r): return np.exp(-((xx - cx) ** 2 + (yy - cy) ** 2) / (2 * r * r))

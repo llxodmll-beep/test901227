@@ -8,7 +8,7 @@ R, PHOTO, DIM, OUT = sys.argv[1], sys.argv[2], float(sys.argv[3]), sys.argv[4]; 
 ph = np.asarray(Image.open(PHOTO).convert('RGB').resize((1920, 1080)), np.float32) / 255
 xs = np.linspace(0, 1, 1920, dtype=np.float32)   # engine.css .ts-bg-shade.tone-left (어두운 판 --shade 6,16,30)
 al = np.interp(xs, [0, .38, .72, 1], [min(1, DIM + .25), DIM, DIM * .25, 0]).astype(np.float32)[None, :, None]
-SH = np.array([6, 16, 30], np.float32) / 255
+SH = np.array([int(x) for x in os.environ.get('SHADE', '6,16,30').split(',')], np.float32) / 255   # 그늘 색 = 테마 --shade(남색 6,16,30 · 코코아 26,17,13)
 def shade(a): return a * (1 - al) + SH * al
 def sm(a, b, t): t = min(1, max(0, (t - a) / (b - a))); return t * t * (3 - 2 * t)
 def save(a, p, **k): Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)).save(p, **k)
