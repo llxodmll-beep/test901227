@@ -48372,10 +48372,10 @@
      "y": 242,
      "w": 533.3,
      "h": 232,
-     "src": "media/iso/t-command-v-orb21-b-p.jpg",
+     "src": "media/iso/t-command-v-orb21-c-p.jpg",
      "fit": "cover",
      "radius": 10,
-     "vsrc": "media/iso/t-command-v-orb21-b.mp4",
+     "vsrc": "media/iso/t-command-v-orb21-c.mp4",
      "anim": "fade"
     },
     {
@@ -48645,7 +48645,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 도착 · 지휘권 인수 = command-v-take-a.mp4 · 드론으로 네 방면 돌기 = command-v-orb21-b.mp4 · 전략을 정하는 자리 = command-v-strat-b.mp4 · 진입 · 방수 · 구조 = command-v-prio-f.mp4 · 작업자를 데리고 나오기 = iso/command-v-pass-d-r.mp4 · 통제선과 시민 안내 = command-v-zone-a.mp4\n[쓰는 곳] 「실기평가표 해설 (지휘대장)」의 도착 · 전략 · 우선순위 · 통제선 장. 「작업자를 데리고 나오기」는 12쪽 바탕 영상(원래 파일 command-v-pass-d.mp4, 왼쪽 절반은 글 자리로 비어 있음)에서 사람 둘레만 오린 것이다.\n[지난 판] 「출동 행렬」(command-v-enroute-a)은 2027-01-02 정기 17회차에 뺐다 — 출동 장면은 다음 장에서 고른다.\n[들어온 날] 2027-01-01 정기 15회차. 이 장은 보기용이라 작게 줄인 판이 처음부터 끝까지 되풀이된다. 교안에 쓸 때는 media 의 원래 파일을 쓴다(앞부분은 한 번, 마지막 장면만 되풀이하는 것이 있다).\n[주의] 드론 한 바퀴는 방면을 이해시키려는 설명 화면이다. 통제선의 크기와 거리는 보기 쉽게 그린 예이며 규정 거리가 아니다. 모두 교육용 가상 장면이다. 소리 없음.\n[지난 판] 2027-01-01 에 소방차 앞문에 인천소방 로고를 넣은 그림으로 바꿨다(사용자 지시 「레퍼런스에도 로고 넣기」). 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다. 로고 없는 그림: t-command-v-prio-f-p.jpg · t-command-v-prio-f.mp4 · t-command-v-take-a-p.jpg · t-command-v-take-a.mp4 · t-command-v-zone-a-p.jpg · t-command-v-zone-a.mp4",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 도착 · 지휘권 인수 = command-v-take-a.mp4 · 드론으로 네 방면 돌기 = command-v-orb21-c.mp4 · 전략을 정하는 자리 = command-v-strat-b.mp4 · 진입 · 방수 · 구조 = command-v-prio-f.mp4 · 작업자를 데리고 나오기 = iso/command-v-pass-d-r.mp4 · 통제선과 시민 안내 = command-v-zone-a.mp4\n[쓰는 곳] 「실기평가표 해설 (지휘대장)」의 도착 · 전략 · 우선순위 · 통제선 장. 「작업자를 데리고 나오기」는 12쪽 바탕 영상(원래 파일 command-v-pass-d.mp4, 왼쪽 절반은 글 자리로 비어 있음)에서 사람 둘레만 오린 것이다.\n[지난 판] 「출동 행렬」(command-v-enroute-a)은 2027-01-02 정기 17회차에 뺐다 — 출동 장면은 다음 장에서 고른다.\n[들어온 날] 2027-01-01 정기 15회차. 이 장은 보기용이라 작게 줄인 판이 처음부터 끝까지 되풀이된다. 교안에 쓸 때는 media 의 원래 파일을 쓴다(앞부분은 한 번, 마지막 장면만 되풀이하는 것이 있다).\n[주의] 드론 한 바퀴는 방면을 이해시키려는 설명 화면이다. 통제선의 크기와 거리는 보기 쉽게 그린 예이며 규정 거리가 아니다. 모두 교육용 가상 장면이다. 소리 없음.\n[지난 판] 2027-01-01 에 소방차 앞문에 인천소방 로고를 넣은 그림으로 바꿨다(사용자 지시 「레퍼런스에도 로고 넣기」). 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다. 로고 없는 그림: t-command-v-prio-f-p.jpg · t-command-v-prio-f.mp4 · t-command-v-take-a-p.jpg · t-command-v-take-a.mp4 · t-command-v-zone-a-p.jpg · t-command-v-zone-a.mp4",
    "tr": "morph"
   },
   {
@@ -54625,5 +54625,5 @@
    "tr": "morph"
   }
  ],
- "modified": "2027-01-02T13:23:07.000Z"
+ "modified": "2027-01-02T13:52:22.000Z"
 }
