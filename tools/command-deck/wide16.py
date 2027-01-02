@@ -17,6 +17,8 @@ else:
 TM = np.array([[SC, 0, 640], [0, SC, 180], [0, 0, 1.]]) @ M2; CB = F(cv2.resize(cv2.warpPerspective(c, np.diag([2, 2, 1.]) @ TM, (BW * 2, BH * 2), flags=cv2.INTER_CUBIC), (BW, BH), interpolation=cv2.INTER_AREA))
 roof = pg([(262, 452), (1060, 370), (1400, 350), (1630, 520), (1060, 700), (975, 700), (960, 655), (370, 770)], 1.6); win = pg([(1060, 560), (1350, 540), (1350, 690), (1180, 745), (1060, 760)], 3); RW = np.maximum(roof, win)
 df = FX - P0; SA = np.clip((bl(-df.mean(2), 5) - 6) / 30, 0, 1); SA = np.clip(np.maximum(SA, bl(np.abs(df).max(2) > 26, 6) * 1.1), 0, 1) * pg([(930, -360), (2300, -360), (2300, 60), (1560, 300), (1420, 470), (1000, 470), (960, 300)], 22); SA = np.maximum(SA, pg([(1090, 60), (1260, 60), (1330, 330), (1250, 430), (1050, 420), (1040, 250)], 20))
+# 연기는 공장 한 동 화재만큼만(2027-01-03 사용자 「저 정도면 국가소방동원령 수준」): 환풍기에서 한 줄기로 올라가 오른쪽으로 누우며 위로 갈수록 옅다
+_u = np.clip((350 - Y) / 300, 0, 1); _n = cv2.resize(cv2.GaussianBlur(F(np.random.RandomState(5).rand(68, 120)), (0, 0), 1.2), (BW, BH), interpolation=cv2.INTER_CUBIC); _n = (_n - _n.mean()) / _n.std(); _d = np.abs(X + 16 * _n - (1205 + 150 * _u + 130 * _u * _u)) / (46 + 74 * _u); THN = np.clip(1.5 - _d, 0, 1); THN = THN * THN * (3 - 2 * THN) * (.9 - .55 * _u) * np.clip((Y + 24 * _n - 75) / 110, 0, 1); _k = bl(np.maximum(THN, np.clip((Y - 372) / 40, 0, 1)), 4); _r = np.clip(SA * 2.2, 0, 1) * (1 - _k); _r = np.maximum(_r, np.clip(1 - _k, 0, 1) * pg([(930, -400), (2700, -400), (2700, 120), (1500, 330), (1060, 330), (980, 200)], 26)); FX = FX * (1 - _r[..., None]) + P0 * _r[..., None]; SA = SA * _k
 NW = FX * (1 - ew[..., None]) + ON * ew[..., None]; NW = NW * (1 - SA[..., None]) + FX * SA[..., None]; NW = NW * (1 - RW[..., None]) + CB * RW[..., None]
 TOP = np.maximum(RW, SA)
 # 움직임

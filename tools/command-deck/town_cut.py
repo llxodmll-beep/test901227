@@ -69,23 +69,31 @@ def vol(t):
             _V[n] = im(A + 'vol_%04d.png' % n)
         r.append(_V[n])
     u = (t - a) / 2; return r[0] * (1 - u) + r[1] * u
+TH = None
+def thin(v):      # 지붕 위 연기를 공장 한 동 화재만큼만 남긴다: 불난 자리에서 한 줄기로 올라가 오른쪽으로 눕고, 위로 갈수록 옅다
+    global TH
+    if TH is None:
+        p = im(A + 'plain_0000.png'); h, w = p.shape[:2]; y, x = np.mgrid[0:h, 0:w].astype(np.float32); x = x * 1456 / w; y = y * 1080 / h; u = np.clip((500 - y) / 470, 0, 1); n = cv2.remap(T.NZ, x % 1023, (y * .8) % 511, cv2.INTER_LINEAR) - .5; d = np.abs(x + 90 * n - (800 + 95 * u + 60 * u * u)) / (62 + 95 * u); k = np.clip(1.5 - d, 0, 1); k = k * k * (3 - 2 * k) * (.95 - .62 * u) * np.clip((y + 60 * n - 70) / 170, 0, 1)
+        TH = (p, np.maximum(cv2.GaussianBlur(k, (0, 0), 3), np.clip((y - 505) / 30, 0, 1))[..., None])
+    p, k = TH; return v * k + p * (1 - k)
 def arrive(f):
     P, X, S0 = 72, 26, 44; t = f % P; v = vol(S0 + t)      # 연기가 다 피어오른 44~142 걸음만 쓴다(처음 걸음은 연기가 작아 되풀이할 때마다 줄어 보였다)
     if t < X and f >= P: k = t / X; k = k * k * (3 - 2 * k); v = v * k + vol(S0 + t + P) * (1 - k)
+    v = thin(v)
     c = f if f < 120 else 120 + (f - 120) % 24; c_ = im(A + 'car_%04d.png' % c); p = im(A + 'plain_0000.png'); m = cv2.GaussianBlur(cv2.imread(A + 'car_%04d_m.png' % c, 0).astype(np.float32) / 255, (0, 0), .8)[..., None]; r = cv2.GaussianBlur((c_ + 6) / (p + 6), (0, 0), 1.2).clip(.35, 2.6); o = v * r * (1 - m) + c_ * m
     o = up(T.grade(o), 1456, 1080); z = 1 + .05 * min(1, f / 110) * (2 - min(1, f / 110)); M = np.float32([[z, 0, 860 * (1 - z)], [0, z, 560 * (1 - z)]]); return cv2.warpAffine(o, M, (1456, 1080), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
-WB = dict(g=.62, base=(95, 14, -8))
+WB = dict(g=.36, base=(95, 14, -8))
 def frame(n, f):
     if n == 'wide':      # 왼쪽은 장 바탕색(#0B1121)으로 풀린다(글 자리)
         o = town('wide', f % 144, 1670, 940, loop(f), **WB); k = np.clip((np.arange(1670) - 60) / 400, 0, 1); k = (k * k * (3 - 2 * k))[None, :, None]; return o * k + np.float32([11, 17, 33]) * (1 - k) + np.random.RandomState(f).uniform(-.5, .5, o.shape[:2] + (1,)) * (1 - k)
-    if n == 'desc': u = min(1, max(0, f / 84)); u = u * u * (3 - 2 * u); return town('desc', f if f < 228 else f - 144, 1456, 1080, loop(f), .62 + .38 * u, tuple(a + (b - a) * u for a, b in zip((95, 14, -8), (150, 10, 0))))
+    if n == 'desc': u = min(1, max(0, f / 84)); u = u * u * (3 - 2 * u); return town('desc', f if f < 228 else f - 144, 1456, 1080, loop(f), .36 + .2 * u, tuple(a + (b - a) * u for a, b in zip((95, 14, -8), (150, 10, 0))))
     if n == 'pov1':      # 지휘차 지붕을 넘어 차 안으로 → 달리는 운전석
         if f < 34:
-            o = town('swoop', f, 1456, 1080, loop(f + 84)); o = unstrip(o, min(1, max(0, (f - 16) / 17)), o.shape[0] * .383 + 40); a = min(1, max(0, (f - 22) / 12)); return inside(o, f, 'card', a * a * (3 - 2 * a)) if a > 0 else o
+            o = town("swoop", f, 1456, 1080, loop(f + 84), .56); o = unstrip(o, min(1, max(0, (f - 16) / 17)), o.shape[0] * .383 + 40); a = min(1, max(0, (f - 22) / 12)); return inside(o, f, 'card', a * a * (3 - 2 * a)) if a > 0 else o
         if f < 60:      # 막 들어온 1초는 카메라가 미끄러져 오는 낱장(GLIDE)
-            o = np.zeros((1080, 1456, 3), np.float32); o[:620] = up(T.comp(S + 'c16/gl/pov_%04d.png' % (f - 34), loop(f + 84), 1.0, (150, 10, 0))[0], 1456, 620); return inside(o, f - 34, 'card')
-        return inside(pane(f - 34, loop(f + 84), 1), f - 34, 'card')
-    if n == 'pov2': u = min(1, f / 130); u = u * u * (3 - 2 * u); return inside(pane(f, loop(f + 118), 1 + .75 * u), f, 'map')      # 6초 동안 연기가 가까워진다
+            o = np.zeros((1080, 1456, 3), np.float32); o[:620] = up(T.comp(S + 'c16/gl/pov_%04d.png' % (f - 34), loop(f + 84), .56, (150, 10, 0))[0], 1456, 620); return inside(o, f - 34, 'card')
+        return inside(pane(f - 34, loop(f + 84), .56), f - 34, 'card')
+    if n == 'pov2': u = min(1, f / 130); u = u * u * (3 - 2 * u); return inside(pane(f, loop(f + 118), .56 + .3 * u), f, 'map')      # 6초 동안 연기가 가까워진다
     if n == 'radio':
         o = town('radio', f % 144, 1456, 1080, None); J = json.load(open(F + 'radio_%04d.json' % (f % 144))); p = J['L']['지휘차']; return waves(o, f, p[0] * 1456, (1 - p[1]) * 1080 + 20)
     return arrive(f)
