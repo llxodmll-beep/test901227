@@ -1818,6 +1818,15 @@ for k, (pt, lab) in enumerate(((5, '5점'), (7, '7점'), (10, '10점'))):
 els.append(S(896, 858, 36, 32, 'rgba(0,0,0,0)', shape='round', radius=8, stroke=OR, sw=5, step=4, anim='fade'))
 els.append(T(944, 856, 400, 36, '주황 테두리 ★ = 주요행동지표', 24, OR, 800, step=4, anim='fade'))
 els.append(band('5개 항목 안에 13개 지표, 그 가운데 4개는 합격 조건이다', 5))
+# 2027-01-02 사용자 요청: 행동지표가 나온 뒤(클릭 3) 칸을 누르면 그 지표의 이름 · 배점 · 세부지표(표준해설서 문구 그대로)가 펼쳐진다. 위 세 줄 = 칸 아래에, 아래 두 줄 = 칸 위에
+PK = []
+for gi, (g, gname, gpt) in enumerate(GROUPS):
+    y = GY + gi * RH
+    for n, i in enumerate([i for i in IND if i['g'] == g]):
+        PK.append(dict(b=[440 + n * (CW + 8), y, CW, RH - 12], no='%s-%d' % (CIRC[gi], n + 1), t=i['name'], tag='%d점' % i['pt'], L=[v.replace('<br>', ' ') for v in i['sub']], p=[440, y + RH if gi < 3 else y - 12, 1384], **({'hot': 1} if i['star'] else {}), **({'up': 1} if gi > 2 else {})))
+assert len(PK) == 13 and all(k['L'] for k in PK)
+els.append(dict(T(644, GY + 12, 700, 50, '칸을 누르면 <b style="color:%s">세부지표</b>가 나온다' % OR, 28, SUB, 700, step=3, anim='fade', delay=.5), exit=4, rd=0))
+els.append(dict(id='pk14', type='widget', kind='pickcard', x=0, y=0, w=1920, h=1080, step=3, anim='none', alt='행동지표 13개. 누르면 세부지표가 펼쳐진다', head='평가표 세부지표', cells=PK))
 SL.append(slide('four', els, '[시간] 2분 · 클릭 5번\n아래 색 격자: 줄 = 평가항목, 칸 = 지표, 칸의 색 = 배점(5 · 7 · 10점, 밝을수록 큼).\n장에 들어오면 저절로 시작한다(약 4초): 지휘관 머리 둘레에 흩어져 떠다니던 13칸이 하나씩 제자리를 찾고, 다 맞는 순간 색이 켜진다 — "어지럽던 머릿속이 이렇게 정리됩니다." 멈출 때까지 보게 둔다.\n(클릭) 평가항목 5개 — 다섯 줄의 이름. (클릭) 100점 만점 — 줄 끝에 항목 점수(7 · 20 · 49 · 14 · 10). (클릭) 행동지표 13개 — 줄마다 지표 수(1 · 3 · 6 · 2 · 1). (클릭) 주요행동지표 4개 — 주황 테두리. (클릭) 띠.\n[출처] 현장지휘관 자격인증 운영매뉴얼(2026. 12. 30. 시행) — 선착대장 자격인증 평가세부지표(5개 평가항목 13개 행동지표, 주요행동지표 4개).', '2분', SEC2))
 
 els = head('2부 평가 세부지표', '100점 가운데 49점이 대응활동이다')
