@@ -39,7 +39,7 @@ header.top .back{font-size:14px;color:var(--mut);text-decoration:none;padding:6p
 .rev i{width:8px;height:8px;border-radius:50%;background:var(--or);flex:none}
 @media (max-width:700px),(max-height:480px){header.top{position:static}}
 /* 글꼴이 늦게 와도 머리줄이 두 줄로 늘었다 줄며 화면을 밀지 않게(2027-01-01 정기 25회차): 한 줄로 두고 모자라면 개정 표시가 줄어든다 */
-@media (min-width:701px){header.top{flex-wrap:nowrap}header.top .rev{min-width:0;overflow:hidden;text-overflow:ellipsis}}
+@media (min-width:701px){header.top{flex-wrap:nowrap}header.top .rev{min-width:0;overflow:hidden;text-overflow:ellipsis}}@media (min-width:701px) and (max-width:900px){header.top .rv2{display:none}}@media (min-width:701px) and (max-width:780px){header.top .rv1{display:none}}
 @media (pointer:fine){.src{min-height:34px;padding-block:6px}}
 
 /* 틀: 왼쪽 목차 + 오른쪽 화면 */
@@ -439,7 +439,7 @@ details.more .in{padding:2px 14px 14px}
 <header class="top">
   <a class="back" href="./">TAESTEP 홈</a>
   <span class="sp"></span>
-  <a class="rev" id="rev" href="manual/cmd-cert-manual-2026-12-30.pdf" target="_blank" rel="noopener" title="원본 PDF 열기(28쪽)"><i></i>개정 7 · 2026.12.30. 시행 · 소방청</a>
+  <a class="rev" id="rev" href="manual/cmd-cert-manual-2026-12-30.pdf" target="_blank" rel="noopener" title="원본 PDF 열기(28쪽)"><i></i><span>개정 7<span class="rv1"> · 2026.12.30. 시행</span><span class="rv2"> · 소방청</span></span></a>
 </header>
 <div class="wrap">
   <nav class="toc" id="toc" aria-label="매뉴얼 목차"></nav>
