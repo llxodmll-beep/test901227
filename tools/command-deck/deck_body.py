@@ -184,11 +184,11 @@ slide('how', [I(0, 0, 1920, 1080, 'command-how-b.webp', vsrc='media/command-v-ho
 (클릭) 절차대로 지휘하는 중에 위기 상황이 갑자기 주어진다. 그림의 붕괴 조짐은 이 교안의 예다. "지붕이 처지고 벽이 부풀었습니다. 지금 무엇을 말하겠습니까?" 답은 듣기만 하고 넘어간다.
 (클릭) "머릿속으로만 판단하면 평가관은 알 수 없습니다. 무전과 행동으로 보여야 합니다."''', '공장이 추첨 목록에 있다고 말하지 않는다. 매뉴얼의 예시 다섯 곳에는 공장이 없다. 실제 평가의 가상환경과 돌발 상황은 당일 운영에 따른다. 평가관은 3명 이상이고 운영기관 밖의 평가관이 1명 이상 들어간다.', MAN + ' — 인증평가 공통사항(가상재난 시뮬레이션 평가방법, 평가관 구성)'), '1분 30초', P1_)
 
-# 11쪽: 왼쪽 판은 선착대장 12쪽과 함께 쓰는 firstin-deck/passcard.py, 오른쪽은 공장에서 작업자를 부축해 나오는 구조 장면(2027-01-02 사용자 결정 D안, rescue12_walk.py — 처음 8초는 두 조가 걸어 나와 멈추고, 뒤 8초를 되풀이). 앞 그림 command-rest-e 는 남겨 둠
+# 11쪽: 왼쪽 판은 선착대장 12쪽과 함께 쓰는 firstin-deck/passcard.py, 오른쪽은 공장에서 작업자를 부축해 나오는 구조 장면(2027-01-02 사용자 결정 D안, rescue12_rig.py — 처음 8초는 두 조가 걸어 나와 멈추고, 뒤 8초를 되풀이). 앞 그림 command-rest-e 는 남겨 둠
 import passcard
 ps_ = copy.deepcopy(FD['pass']['els']); hd_ = [e for e in ps_ if e['y'] < 200 and e['type'] != 'image']; sh_ = next(e for e in ps_ if 'shade-left' in str(e.get('src')))
 bc = lambda x, y, d: [dict(t='beacon', x=x, y=y, r=14, c='red', a=.7, s=1, d=d), dict(t='beacon', x=x, y=y, r=4.2, c='red', a=1, s=1, d=d), dict(t='beacon', x=x, y=y, r=1.5, c='white', a=1, s=1, d=d)]
-slide('pass', [I(0, 0, 1920, 1080, 'command-pass-c.webp', vsrc='media/command-v-pass-c.mp4', loop=False, loopAt=8, alt='불타는 공장 출입구. 구조대원이 수건으로 입을 막은 작업자를 부축해 연기 속 출입구에서 젖은 마당으로 걸어 나오고, 뒤에서 한 조가 더 따라 나온다. 왼쪽에서 지휘대장이 무전하며 나갈 길을 가리키고, 오른쪽 안쪽에서 진압대원 두 명이 무릎을 꿇고 불에 물을 쏜다.'), sh_] + hd_
+slide('pass', [I(0, 0, 1920, 1080, 'command-pass-d.webp', vsrc='media/command-v-pass-d.mp4', loop=False, loopAt=8, alt='불타는 공장 출입구. 구조대원이 수건으로 입을 막은 작업자를 부축해 연기 속 출입구에서 젖은 마당으로 걸어 나오고, 뒤에서 한 조가 더 따라 나온다. 왼쪽에서 지휘대장이 무전하며 나갈 길을 가리키고, 오른쪽 안쪽에서 진압대원 두 명이 무릎을 꿇고 불에 물을 쏜다.'), sh_] + hd_
   + passcard.build(5, '총점을 챙기면서 <span style="color:#FFA45C">별표 다섯</span>을 하나도 놓치지 않는다') + [dict(next(e for e in ps_ if '출처' in str(e.get('html'))), html='출처: ' + MAN + ' · 그림: 교육용 가상 장면')],
   N('1분 30초', 5, '''"합격 조건은 두 가지입니다." (클릭) 첫째, 총점 70점 이상이다.
 (클릭) 둘째, 주요행동지표 5개에 최저점이 없어야 한다. (클릭) 하나라도 평가관 과반수가 최저점을 주면 총점이 70점을 넘어도 불합격이다.
