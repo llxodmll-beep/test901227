@@ -101,16 +101,26 @@ def call(I,t):
 DROP=set(range(1183,1187))|set(range(1512,1518))|set(range(1614,1619))
 def seq(n):
     if n=='d1': return [('s',i) for i in range(0,SL0)]+[('z',j) for j in range(NS)]+[('s',i) for i in range(SL1,780)]+[('s',i) for i in range(778,727,-1)]
-    if n=='d2': return [('s',i) for i in range(780,1788) if i not in DROP]
+    if n=='d2':      # 2027-01-03: 207~402장(지휘권을 넘기기 전 두 장면)은 얼룩 연기로 덮던 전환과 옛 헬멧이 남은 낱장을 빼고, 깨끗한 구간만 조금 느리게 늘려 바로 잇는다(길이는 그대로라 소리와 맞는다)
+        L=[('s',i) for i in range(780,1788) if i not in DROP]; L[207:290]=[('r',989+62*j/82) for j in range(83)]; L[290:403]=[('r',1089+93*j/112) for j in range(113)]; return L
     return [('p',i/2) for i in range(330*2,392*2)]+[('q',i) for i in range(1221,1290)]+[('q',i) for i in range(1288,1222,-1)]
 CP=[]
-HD={319:318,320:318,321:323,322:323,418:417,419:417,420:422,421:422,127:126,128:126,129:131,130:131,223:222,224:222,225:226,985:984,986:984,987:988,1291:1290,1292:1290,1293:1294}      # 겹쳐 바뀌던 장 → 깨끗한 이웃 장(바로 넘어가게)
+HD={319:318,320:318,321:323,322:323,418:417,419:417,420:422,421:422,127:126,128:126,129:131,130:131,223:222,224:222,225:227,226:227,568:567,569:567,570:572,571:572,985:984,986:984,987:988,1291:1290,1292:1290,1293:1295,1294:1295}      # 겹쳐 바뀌던 장 → 깨끗한 이웃 장(바로 넘어가게)
+SHK={391:-1.5,392:.8,393:2.4,394:-3.8,395:.7,396:6.1,397:-4.4,398:-.4,399:6.9,400:-1.5,401:-.2,402:4.3,403:1.1,404:1.,405:.6,406:.3}      # 지휘차가 설 때 화면이 위아래로 튀던 만큼(잰 값)
+def rush(I,i):      # 공장 문으로 다가가는 장면의 이음: 문을 향한 빠른 움직임 흐림으로 잇는다
+    s=max(0,1-abs(i-569.5)/4.5)*.075
+    if s<=0: return I
+    o=np.zeros_like(I,F)
+    for q in np.linspace(-s,s,13): z=1+q; o+=cv2.warpAffine(I,np.float32([[z,0,960*(1-z)],[0,z,560*(1-z)]]),(W,H),flags=1,borderMode=cv2.BORDER_REFLECT_101)
+    return np.uint8(o/13)
 def make(x):
     k,i=x
+    if k=='r': a=int(i); q=i-a; A=make(('s',a)); return A if q<.02 else flow(A,make(('s',a+1)),q)
     if k=='s':
         i=HD.get(i,i)
-        I=shot(src(i),i); 
-        return I
+        j=i; I=shot(src(i),i)
+        if x[1] in SHK: I=cv2.warpAffine(I,np.float32([[1,0,0],[0,1,-SHK[x[1]]]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT_101)
+        return rush(I,x[1])
     if k=='z': q=SL0+(SL1-SL0)*i/NS; a=int(q); return call(flow(src(a),src(a+1),q-a),i/30+.0)
     if k=='p': a=int(i); I=flow(bus(src(a),a),bus(src(a+1),a+1),i-a) if i>a else bus(src(a),a); u=E(i,386,392); return I if u<=0 else cv2.addWeighted(I,1-u,make(('q',1221)),u,0)
     I=src(i)      # 16쪽: 자막 자리를 자막이 사라진 뒤의 장으로 메운다

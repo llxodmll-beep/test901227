@@ -5,7 +5,7 @@ import json, sys, os, copy, re, math
 H_ = os.path.dirname(os.path.abspath(__file__))
 BG, INK, SUB, MUTE, OR, ORL, RED, TEAL, BLUE, PAN = '#0B1121', '#FFFFFF', '#D3DCEC', '#AEBAD0', '#F0863A', '#FFB98A', '#E5484D', '#2EC4BE', '#5EA0FF', '#131C33'
 FD = {s.get('id'): s for s in json.load(open(sys.argv[1]))['slides']}
-VER = {'now': 'i', 'nowd2': 'j', 'go': 'c', 's-convoy': 'c', 's-smoke': 'b', 'rit': 'b', 'atk': 'c', 'crit': 'c', 'col': 'c', 'chk': 'b', 'def': 'b', 'orb': 'b', 'area': 'b', 'cho': 'b', 'mtg': 'b', 's-rit': 'b', 's-ladder': 'b', 's-line': 'b', 's-window': 'b', 's-inteam': 'b', 's-cmd': 'b', 's-tank': 'c', 's-report': 'b', 's-board': 'b', 's-staging': 'b', 's-ready': 'b', 's-roof': 'b', 's-order': 'b', 's-leave': 'b', 's-fall': 'b', 's-out': 'b', 'wan': 'c', 's-check': 'b', 'hand': 'b', 's-meet': 'b', 's-entry': 'b'}      # 컷 이름 → 판(기본 a)
+VER = {'now': 'j', 'nowd2': 'k', 's-na1l': 'b', 's-na2l': 'b', 's-na3l': 'b', 'go': 'c', 's-convoy': 'c', 's-smoke': 'b', 'rit': 'b', 'atk': 'c', 'crit': 'c', 'col': 'c', 'chk': 'b', 'def': 'b', 'orb': 'b', 'area': 'b', 'cho': 'b', 'mtg': 'b', 's-rit': 'b', 's-ladder': 'b', 's-line': 'b', 's-window': 'b', 's-inteam': 'b', 's-cmd': 'b', 's-tank': 'c', 's-report': 'b', 's-board': 'b', 's-staging': 'b', 's-ready': 'b', 's-roof': 'b', 's-order': 'b', 's-leave': 'b', 's-fall': 'b', 's-out': 'b', 'wan': 'c', 's-check': 'b', 'hand': 'b', 's-meet': 'b', 's-entry': 'b'}      # 컷 이름 → 판(기본 a)
 n_ = [0]; SL = []; CUR = ['']
 def _id(p): n_[0] += 1; return '%s%04d' % (p, n_[0])
 def nl(s, fs, w):      # 이 글이 몇 줄이 되는가
@@ -107,6 +107,9 @@ D = dict(app='taestep', v=1, id='실기평가표 해설 (지휘대장)', title='
 def mins(t): return sum(float(a or 0) * (1 if u == '분' else 1 / 60) for a, u in re.findall(r'([\d.]+)(분|초)', t or ''))
 print('장', len(SL), '· 시간', round(sum(mins(s['time']) for s in SL), 2), '분 · 24 미만', [(s['id'], e['fs']) for s in SL for e in s['els'] if e.get('html') and e.get('fs', 99) < 24])
 NEWB = 'uvcar uvmeet uvsky uvorder uvtake uvlook uvq1 uvq2 uvq3 uvq4 uvtm uvts uvto uvtd uvtc uvtr uve1 uve2 uve5 uve6 uvf1 uvf2 uvf5 uvf6 np4l'.split()      # 15쪽과 같은 로고 · 헬멧으로 다시 자른 작은 그림(2027-01-01)
+for s_ in D['slides']:      # 어느 시각부터 되풀이하는 영상은 loop 를 끈다: 켜 두면 클릭할 때 처음부터 돌지 않고, 끝나면 맨 앞으로 돌아가 이름표와 화면이 어긋난다(2027-01-03 16쪽)
+    for e_ in s_['els']:
+        if e_.get('vsrc') and e_.get('loopAt'): e_['loop'] = False
 _j = json.dumps(D, ensure_ascii=False)
 for _n in NEWB: _j = _j.replace('command-s-%s-a.webp' % _n, 'command-s-%s-b.webp' % _n)
 D = json.loads(_j)
