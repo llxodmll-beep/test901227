@@ -10,6 +10,10 @@
 .stage:focus{outline:none}
 html{scroll-padding-top:calc(var(--tsmh, 0px) + 12px)}
 @media (max-width:860px){html{scroll-padding-bottom:96px}}
+
+/* 정기 개선 4회 (2027-01-02): 장 넘기기 줄이 아래에 붙는 태블릿 · 휴대폰 가로에서, 내려 읽는 중에도 지금 장 이름이 보이게 */
+.pager .no{display:flex;align-items:baseline;gap:10px;min-width:0}.pager .pnm{display:none}
+@media (max-width:860px) and (min-width:600px){.pager .no{flex:1 1 auto;justify-content:center;margin:0 auto}.pager .pnm{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;font-weight:800;color:var(--ink)}.pager .no span{flex:none}}
 </style><script src="ts/compat.js"></script><link rel="preload" href="ts/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#121314">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-gate.svg" type="image/svg+xml">
@@ -667,7 +671,7 @@ function show(i, opt = {}) {
   toc.querySelectorAll('a[data-i]').forEach((a, k) => a.setAttribute('aria-current', k === i ? 'true' : 'false'));
   const ta = toc.querySelector(`a[data-i="${i}"]`); if (ta && innerWidth > 860) { const tr = ta.getBoundingClientRect(), nr = toc.getBoundingClientRect(); if (tr.top < nr.top + 40 || tr.bottom > nr.bottom - 20) toc.scrollTop += tr.top - nr.top - nr.height / 3; }
   $('#tocCur').textContent = `${String(i + 1).padStart(2, '0')} ${s.nav}`;
-  $('#pno').textContent = `${i + 1} / ${S.length}`;
+  $('#pno').innerHTML = `<b class="pnm">${S[i].nav}</b><span>${i + 1} / ${S.length}</span>`;
   const pv = S[i - 1], nx = S[i + 1]; $('#prev').disabled = !pv; $('#next').disabled = false;
   $('#prev span').textContent = pv ? pv.nav : '처음'; $('#next span').textContent = nx ? nx.nav : '처음으로';
   $('#prev').setAttribute('aria-label', pv ? `이전 장: ${pv.nav}` : '이전 장 없음'); $('#next').setAttribute('aria-label', nx ? `다음 장: ${nx.nav}` : '처음 장으로 돌아가기');
