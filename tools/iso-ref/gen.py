@@ -678,12 +678,11 @@ def r_pov(n, total):
 @D.add
 def r_vid(n, total):      # 2026-12-27 사용자 요청: 「실기평가표 해설」이 지금 쓰는 최신판으로 모두 바꿈
     els = base(n, total, "08 영상", "움직이는 장면 여섯 — 지금 교안에서 쓰는 최신판이다"); cw, ch, g = 553.3, 306, 20
-    c = [("mbrief/opening-icc-action-j.mp4", "화염 속 지휘관"), ("firstin-cover-g.mp4", "표지 · 투입 직전"), ("firstin-v-follow-e.mp4", "출동 행렬 · 뒤따르기"), ("firstin-v-follow-arr-sim.mp4", "현장 도착"), ("firstin-v-orbit-sim.mp4", "방면 돌아보기")]
+    c = [("mbrief/opening-icc-action-j.mp4", "화염 속 지휘관"), ("iso/firstin-cover-i.mp4", "표지 · 투입 직전"), ("firstin-v-follow-e.mp4", "출동 행렬 · 뒤따르기"), ("firstin-v-follow-arr-sim.mp4", "현장 도착"), ("firstin-v-orbit-sim.mp4", "방면 돌아보기"), ("firstin-v-view360-e.mp4", "드론 영상 화면")]
     for i, (s, nm) in enumerate(c): els += vid("v", 110 + (i % 3) * (cw + g), 232 + (i // 3) * (ch + g), cw, ch, s, nm, i)
-    [e.update(py=(12 if "opening" in e.get("vsrc", "") else 88 if "cover-g" in e.get("vsrc", "") else 50)) for e in els if e.get("vsrc")]      # 머리 · 발이 잘리지 않게
-    els += pic("g", 110 + 2 * (cw + g), 232 + ch + g, cw, ch, AP.t("firstin-s-view360-c.webp"), "드론 영상 화면", fit="cover")
+    [e.update(py=(12 if "opening" in e.get("vsrc", "") else 88 if "cover-i" in e.get("vsrc", "") else 50)) for e in els if e.get("vsrc")]      # 머리 · 발이 잘리지 않게
     els += D.band("b", "사람이 뛰어들고, 차가 줄지어 서고, 드론이 돈다 — 움직임마다 보여 줄 것은 하나", 1)
-    return D.slide("r-vid", els, D.light_bg(n), T8 + " · ".join("%s = %s" % (b, a) for a, b in c) + " · 드론 영상 화면 = firstin-s-view360-c.webp.\n[쓰는 곳] 「실기평가표 해설」 1쪽(화염 속 지휘관) · 2쪽(표지 — 이 영상은 2쪽 화면을 찍은 뒤 지휘관 헬멧 색만 맞춘 것) · 21쪽(출동 행렬 · 현장 도착) · 26쪽(방면 돌아보기) · 40쪽(드론 영상 화면).\n[지난 판] 표지 · 처음 판 firstin-cover.mp4 · 보강판 firstin-cover-c.mp4 · 글 자리 비움 firstin-cover-d.mp4 · 처음 색 firstin-cover-f.mp4 · 화염 속 지휘관 mbrief/opening-icc-fire.mp4 · 표지 정지 그림 firstin-cover-b.jpg · 방면 돌아보기 firstin-v-orbit-d.mp4 — 파일은 그림 보관함에 그대로 있다.\n[화면] 이 장은 보기용이라 영상이 모두 반복된다. 소리 없음.")
+    return D.slide("r-vid", els, D.light_bg(n), T8 + " · ".join("%s = %s" % (b, a) for a, b in c) + ".\n[쓰는 곳] 「실기평가표 해설」 1쪽(화염 속 지휘관) · 2쪽(표지 — 2쪽 화면을 2027-01-02 에 다시 찍은 것, 글자도 그 교안 그대로) · 21쪽(출동 행렬 · 현장 도착) · 26쪽(방면 돌아보기) · 40쪽(드론 영상 화면).\n[지난 판] 표지 · 헬멧이 옛 모양인 판 firstin-cover-g.mp4 · 드론 영상 화면 firstin-s-view360-c.webp · 표지 · 처음 판 firstin-cover.mp4 · 보강판 firstin-cover-c.mp4 · 글 자리 비움 firstin-cover-d.mp4 · 처음 색 firstin-cover-f.mp4 · 화염 속 지휘관 mbrief/opening-icc-fire.mp4 · 표지 정지 그림 firstin-cover-b.jpg · 방면 돌아보기 firstin-v-orbit-d.mp4 — 파일은 그림 보관함에 그대로 있다.\n[화면] 이 장은 보기용이라 영상이 모두 반복된다. 소리 없음.")
 CARS8 = [("firstin-s-car-cargo.webp", "1톤 화물차"), ("firstin-s-car-boxt.webp", "탑차"), ("firstin-s-car-van.webp", "승합차"), ("firstin-s-car-suv.webp", "SUV"), ("firstin-s-car-taxi.webp", "택시"), ("firstin-s-car-sedan.webp", "승용차"), ("firstin-s-car-hatch.webp", "해치백 · 빨강"), ("firstin-s-car-kei.webp", "해치백 · 민트")]
 @D.add
 def r_drive(n, total):      # 2026-12-27 사용자 요청: "출동 달리는 길 디테일 살려주고 주변 주차 차량이 너무비슷해 트럭이랑 등등 다르게"
@@ -762,16 +761,16 @@ def r_fac7(n, total):      # 정기 15회차(2027-01-01)
     return D.slide("r-fac7", els, D.light_bg(n), org(AP.FAC7) + "\n[들어온 날] 2027-01-01 정기 15회차 — 「실기평가표 해설 (지휘대장)」 13쪽이 지표 다섯을 한 현장에 모아 놓고 클릭마다 한 자리로 들어가는 그림이다.\n[움직이는 판] 같은 이름의 mp4 가 있다. 전체에서 그 자리로 들어갔다가 다음 클릭에 물러난다.\n[말] 칸 이름은 지표 이름을 짧게 줄인 말이다. 정식 이름은 그 교안 13쪽 노트를 따른다.\n[주의] 교육용 가상 장면이다. 천막 · 상황판 · 장비 깔개의 모양은 예시이고 실제 보유품과의 대조는 확인 필요.")
 @D.add
 def r_facv(n, total):      # 정기 15회차(2027-01-01)
-    els = base(n, total, "08 공장 화재 영상", "공장 화재 영상 여섯 — 출동에서 통제까지 이어진다"); cw, ch, g = 553.3, 306, 20
+    els = base(n, total, "08 공장 화재 영상", "공장 화재 영상 여섯 — 도착에서 통제까지 이어진다"); cw, ch, g = 553.3, 306, 20
     for i, (s, nm) in enumerate(AP.FACV): els += vid("v", 110 + (i % 3) * (cw + g), 232 + (i // 3) * (ch + g), cw, ch, s, nm, i)
     els += D.band("b", "넓게 보여 준 뒤 사람 곁으로 들어간다 — 어디인지 알고 나서 무엇을 하는지 본다", 1)
-    return D.slide("r-facv", els, D.light_bg(n), T8 + " · ".join("%s = %s" % (b, a) for a, b in AP.FACV) + "\n[쓰는 곳] 「실기평가표 해설 (지휘대장)」 17 · 19 · 21 · 24 · 26 · 28쪽.\n[들어온 날] 2027-01-01 정기 15회차. 이 장은 보기용이라 작게 줄인 판이 처음부터 끝까지 되풀이된다. 교안에 쓸 때는 media 의 원래 파일을 쓴다(앞부분은 한 번, 마지막 장면만 되풀이하는 것이 있다).\n[주의] 드론 한 바퀴는 방면을 이해시키려는 설명 화면이다. 통제선의 크기와 거리는 보기 쉽게 그린 예이며 규정 거리가 아니다. 모두 교육용 가상 장면이다. 소리 없음.")
+    return D.slide("r-facv", els, D.light_bg(n), T8 + " · ".join("%s = %s" % (b, a) for a, b in AP.FACV) + "\n[쓰는 곳] 「실기평가표 해설 (지휘대장)」의 도착 · 전략 · 우선순위 · 통제선 장. 「작업자를 데리고 나오기」는 12쪽 바탕 영상(원래 파일 command-v-pass-d.mp4, 왼쪽 절반은 글 자리로 비어 있음)에서 사람 둘레만 오린 것이다.\n[지난 판] 「출동 행렬」(command-v-enroute-a)은 2027-01-02 정기 17회차에 뺐다 — 출동 장면은 다음 장에서 고른다.\n[들어온 날] 2027-01-01 정기 15회차. 이 장은 보기용이라 작게 줄인 판이 처음부터 끝까지 되풀이된다. 교안에 쓸 때는 media 의 원래 파일을 쓴다(앞부분은 한 번, 마지막 장면만 되풀이하는 것이 있다).\n[주의] 드론 한 바퀴는 방면을 이해시키려는 설명 화면이다. 통제선의 크기와 거리는 보기 쉽게 그린 예이며 규정 거리가 아니다. 모두 교육용 가상 장면이다. 소리 없음.")
 @D.add
 def r_town(n, total):      # 정기 16회차(2027-01-02)
     els = base(n, total, "08 공장 화재 출동 길", "출동 길 여섯 — 하늘에서 시작해 차 안을 거쳐 현장에 닿는다"); cw, ch, g = 553.3, 306, 20
     for i, (s, nm) in enumerate(AP.TOWN): els += vid("v", 110 + (i % 3) * (cw + g), 232 + (i // 3) * (ch + g), cw, ch, s, nm, i)
     els += D.band("b", "연기 기둥을 길 끝에 계속 둔다 — 화면이 바뀌어도 어디로 가는지 잊지 않는다", 1)
-    return D.slide("r-town", els, D.light_bg(n), T8 + " · ".join("%s = %s" % (b, a) for a, b in AP.TOWN) + "\n[쓰는 곳] 「실기평가표 해설 (지휘대장)」 17 · 18쪽. 앞 장 「공장 화재 영상」의 「출동 행렬」(command-v-enroute-a)은 그 교안이 이제 쓰지 않는 지난 판이다 — 출동 장면은 이 장에서 고른다.\n[들어온 날] 2027-01-02 정기 16회차. 이 장은 보기용이라 작게 줄인 판이 되풀이된다. 교안에 쓸 때는 media 의 원래 파일을 쓴다. 같은 이름의 webp 는 멈춘 그림이다.\n[그림 속 표시] 길 위의 주황 띠는 가는 길을 알려 주는 표시이고 실제 도로에는 없다.\n[주의] 교육용 가상 동네다. 계기판 · 무전기 · 단말기의 모양은 예시이고 실제 지휘차와의 대조는 확인 필요. 소리 없음.")
+    return D.slide("r-town", els, D.light_bg(n), T8 + " · ".join("%s = %s" % (b, a) for a, b in AP.TOWN) + "\n[쓰는 곳] 「실기평가표 해설 (지휘대장)」 17 · 18쪽. 지난 판 출동 행렬(command-v-enroute-a)은 그 교안이 이제 쓰지 않는다 — 출동 장면은 이 장에서 고른다.\n[들어온 날] 2027-01-02 정기 16회차. 이 장은 보기용이라 작게 줄인 판이 되풀이된다. 교안에 쓸 때는 media 의 원래 파일을 쓴다. 같은 이름의 webp 는 멈춘 그림이다.\n[그림 속 표시] 길 위의 주황 띠는 가는 길을 알려 주는 표시이고 실제 도로에는 없다.\n[주의] 교육용 가상 동네다. 계기판 · 무전기 · 단말기의 모양은 예시이고 실제 지휘차와의 대조는 확인 필요. 소리 없음.")
 g8("r-sim", "움직이는 불 · 연기", "움직이는 불 · 연기 여덟 — 배경 위에 얹어 쓴다", AP.SIM, 4, "불은 크기로 가른다 — 작은 불, 거실 불, 방 전체 차례로 놓으면 번진 것이 읽힌다",
    more="[들어온 날] 2026-12-31 정기 12회차 — 「실기평가표 해설 (선착대장)」이 오늘 불 · 연기를 모두 이 판으로 바꿨다.\n[쓰는 법] 앞의 다섯은 투명 조각이다. 「전기차 불」은 차까지 든 투명 조각, 「확대」와 「창 불 · 가까이」는 배경까지 든 그림이다. 거실 불 · 방 전체는 단면 그림의 3층 방 모양에 맞춘 기울기라 다른 방에는 그대로 맞지 않는다. 「창 불 · 가까이」만 멈춘 그림이다.\n[주의] 불의 세기나 연기 색으로 연소 단계를 판단하는 자료로 쓰지 않는다 — 교육용 그림이다.")
 @D.add
@@ -847,15 +846,15 @@ def s_dont(n, total):
 @D.add
 def s_check(n, total):
     els = base(n, total, "점검표", "넣기 전 여섯 가지 — 하나라도 아니면 넣지 않는다")
-    qs = ["차체가 주황인가 — 체크 띠 · 은색 셔터 · 119", "대원: 황갈색 방화복 + 형광연두 띠 + 검정 헬멧 + 공기통", "지휘관: 파란 헬멧 + 형광주황 띠 — 한 명(인수인계 컷만 두 명)",
-          "119 말고 읽히는 글자가 없는가", "왼쪽 40% 가 비어 있는가", "앞 컷과 건물 · 카메라 · 그림체가 같은가"]
+    qs = ["차체가 주황인가 — 체크 띠 · 은색 셔터 · 119 · 앞문 로고", "대원: 황갈색 방화복 + 형광연두 띠 + 검정 헬멧 + 공기통", "지휘관: 파란 헬멧 + 형광주황 띠<br>— 한 명, 인수인계 컷만 두 명",
+          "119 · 인천소방 로고 말고 읽히는 글자가 없는가", "왼쪽 40% 가 비어 있는가", "앞 컷과 건물 · 카메라 · 그림체가 같은가"]
     for i, q in enumerate(qs):
         x = 110 + (i % 2) * 865; y = 240 + (i // 2) * 208
         els += [D.S("q", x, y, 835, 180, WHITE, radius=18, stroke=LINE, sw=2, anim="rise", delay=0.07 * i),
                 D.T("qn", x + 28, y + 30, 110, 120, "%d" % (i + 1), fs=84, color=ORG, weight=800, lh=1.0, valign="middle", anim="fade", delay=0.07 * i),
                 D.T("qt", x + 140, y + 20, 670, 140, q, fs=30, color=NAVY, weight=700, lh=1.3, valign="middle", anim="fade", delay=0.07 * i)]
     els += D.band("b", "점검은 100% 로 확대해서 — 헬멧 색 · 띠 색 · 글자는 줄여 보면 놓친다", 1)
-    return D.slide("check", els, D.light_bg(n), "[근거] codex-image 스킬 3장 품질 점검표 + 사진 레퍼런스의 그림 기준.")
+    return D.slide("check", els, D.light_bg(n), "[근거] codex-image 스킬 3장 품질 점검표 + 사진 레퍼런스의 그림 기준.\n[로고] 그림을 받을 때는 119 말고 글자가 없어야 한다. 인천소방 로고는 받은 뒤 앞문에 얹는다(3쪽 글자 기준, 2027-01-01 사용자 지시).")
 
 @D.add
 def s_next(n, total):
