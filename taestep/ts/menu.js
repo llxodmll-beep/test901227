@@ -275,6 +275,8 @@ html.is-guest .t2 .tsm-ls.tsm-ls{grid-template-columns:minmax(150px,.5fr) repeat
 @media (min-width:701px) and (max-width:780px) and (min-height:521px){html .t2 .tsm-ls .tsm-it.tsm-it{min-height:76px}html .t2 .tsm-ls .tsm-grp:first-child .tsm-it{min-height:60px}}
 @media (min-width:701px) and (max-height:520px){html .t2 .tsm-hd{height:48px}html .t2 .tsm-ls.tsm-ls{padding:0 12px 8px}html .t2 .tsm-ls .tsm-it.tsm-it{min-height:54px}html .t2 .tsm-ls .tsm-gt.tsm-gt{height:37px;margin:0 0 4px!important;padding:8px 12px 6px}html .t2 .tsm-ls .tsm-grp:first-child{padding-top:41px}}
 @media (pointer:coarse){html .t2 .tsm-ls.tsm-ls.more+.tsm-ft{font-size:0}html .t2 .tsm-ls.tsm-ls.more+.tsm-ft::before{font-size:14px;font-weight:600}}
+/* 글쇠 초점 테두리는 칸 안쪽에 — 칸 사이에 틈이 없어 밖으로 그리면 위아래 칸을 덮는다(16회차) */
+html .tsm-side.t2 .tsm-ls .tsm-it.tsm-it:focus-visible{outline-offset:-2px}@media (max-width:700px){html .t2 .tsm-ar{display:none}}
 @media (prefers-reduced-motion:reduce){html .tsm-side.t2 .tsm-pan{transition:none}}`; document.head.appendChild(st9);
   const here = groups.flatMap(g => g[1]).find(x => x[0] === cur), nav = document.createElement('nav'); nav.className = 'tsm t2'; nav.setAttribute('aria-label', 'TAESTEP 메뉴');
   nav.innerHTML = '<button type="button" class="tsm-all" aria-haspopup="dialog" aria-expanded="false" aria-controls="tsmSide" title="전체 메뉴 — 묶음별로 보기 (글쇠 M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>메뉴</span>' + (here ? `<b class="tsm-now">${here[1] || here[4]}</b>` : '') + '</button>'
@@ -284,7 +286,7 @@ html.is-guest .t2 .tsm-ls.tsm-ls{grid-template-columns:minmax(150px,.5fr) repeat
   side.innerHTML = '<button type="button" class="tsm-dim" tabindex="-1" aria-label="메뉴 닫기"></button><div class="tsm-pan" role="dialog" aria-modal="true" aria-label="TAESTEP 전체 메뉴"><div class="tsm-hd"><b>전체 메뉴</b><button type="button" class="tsm-x" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="tsm-ls">'
     + groups.map(([g, l]) => `<div class="tsm-grp"${l.every(x => x[3]) ? ' data-adm' : ''}>${g ? `<h2 class="tsm-gt">${g}</h2>` : ''}`
       + l.map(([k, t, h, adm, nm, ds, n]) => `<a class="tsm-it${k === cur ? ' on' : ''}" href="${h}"${k === cur ? ' aria-current="page"' : ''}${adm ? ' data-adm' : ''}${n ? ` data-n="${n}"` : ''} data-t="${t || nm}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}><span class="tsm-n">${mini(k, 1)}</span><span class="tsm-tx"><b>${k === 'home' ? '홈' : t && !nm.includes(t) ? `${t} <i class="tsm-sn">${nm}</i>` : nm}</b><small>${ds.replace(/ · /g, '\u00a0· ')}</small></span>${k === cur ? '<em>지금 화면</em>' : ''}${n ? `<span class="tsm-k" aria-hidden="true">${n}</span>` : ''}</a>`).join('') + '</div>').join('')
-    + '</div><p class="tsm-ft">글쇠 M 열기·닫기 · 숫자 1~9 바로 가기</p></div>';
+    + '</div><p class="tsm-ft">글쇠 M 열기·닫기 · <span class="tsm-ar">화살표 옮기기 · </span>숫자 1~9 바로 가기</p></div>';
   const bt = nav.querySelector('.tsm-all'), only = !nav.querySelector('a.on') && groups.flatMap(g => g[1]).find(x => x[0] === cur);
   if (here) bt.setAttribute('aria-label', `전체 메뉴 — 지금 화면: ${here[1] || here[4]}`);
   if (only) { bt.classList.add('on'); bt.title = `지금 화면: ${only[4]} — 전체 메뉴에 있습니다 (글쇠 M)`; bt.setAttribute('aria-label', `메뉴 — 지금 화면: ${only[4]}`); }
@@ -330,6 +332,8 @@ html.is-guest .t2 .tsm-ls.tsm-ls{grid-template-columns:minmax(150px,.5fr) repeat
     if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); shut(); return; }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const l = shown(), i = l.indexOf(document.activeElement), x = side.querySelector('.tsm-x');
+    /* 16회차: 묶음이 옆으로 나란할 때 ←→ 는 옆 묶음의 같은 높이 칸으로(끝에서는 그대로). 한 줄로 선 휴대전화 판에서는 옆 칸이 없어 아무 일도 없다 */
+    if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && i >= 0 && !e.altKey && !e.ctrlKey && !e.metaKey) { e.preventDefault(); const c = l[i].getBoundingClientRect(), d = e.key === 'ArrowRight' ? 1 : -1, t = l.map(a => [a, a.getBoundingClientRect()]).filter(([, r]) => d > 0 ? r.left >= c.right - 1 : r.right <= c.left + 1).map(([a, r]) => [a, d > 0 ? r.left - c.right : c.left - r.right, Math.abs(r.top - c.top)]).sort((x, y) => Math.abs(x[1] - y[1]) > 2 ? x[1] - y[1] : x[2] - y[2])[0]; if (t) t[0].focus(); }
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); l[(i + (e.key === 'ArrowDown' ? 1 : l.length - 1)) % l.length].focus(); }
     else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); l[e.key === 'Home' ? 0 : l.length - 1].focus(); } /* 맨 위 · 맨 아래 메뉴로 한 번에 */
     else if (e.key === 'Tab') { const all = [x, ...l], j = all.indexOf(document.activeElement); if (e.shiftKey ? j <= 0 : j === all.length - 1) { e.preventDefault(); all[e.shiftKey ? all.length - 1 : 0].focus(); } }
