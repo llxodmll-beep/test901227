@@ -73,7 +73,7 @@ main{max-width:980px;margin:0 auto;padding:22px max(18px,env(safe-area-inset-rig
 .note{font-size:14px;color:var(--muted);line-height:1.6}.note b{color:#EBEBE9}
 .banner{padding:12px 16px;border-radius:8px;background:#3A2E08;border:1px solid #6B5512;font-size:14.5px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.banner input{flex:1 1 260px;min-height:40px;padding:0 12px;border:1px solid var(--ls);border-radius:9px;background:var(--s1)}
 .state{font-size:14px;color:var(--muted)}.state.err{color:var(--bad)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;max-width:min(560px,92vw);padding:12px 18px;border-radius:8px;background:#F8F8F6;color:#121314;font-weight:700;box-shadow:0 14px 40px rgba(12,11,12,.5)}
+.toast{width:max-content;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;max-width:min(560px,92vw);padding:12px 18px;border-radius:8px;background:#F8F8F6;color:#121314;font-weight:700;box-shadow:0 14px 40px rgba(12,11,12,.5)}
 .lockbox{text-align:center;padding:44px 20px}
 @media (max-width:700px){
   .card h2 .sp{flex-basis:100%;height:0}.card h2 .state{margin-right:auto}
@@ -113,6 +113,7 @@ main{max-width:980px;margin:0 auto;padding:22px max(18px,env(safe-area-inset-rig
 .fd.long{display:inline-flex;align-items:center;gap:4px;min-height:40px;margin:2px 0 -6px -8px;padding:0 8px;border:0;border-radius:8px;background:none;color:#C9C9C6;font:inherit;font-size:14px;font-weight:700;cursor:pointer}@media (pointer:coarse){.fd.long{min-height:44px}}
 .it .body.cut{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-height:none}.it .body.all{max-height:none;overflow:visible}
 html body{word-break:keep-all;overflow-wrap:anywhere}
+.sendnote.bad{border-color:#E06C5F}.sendnote.bad .t2{white-space:normal}.sendnote.bad .tx{flex:1;min-width:0}.it.bad{border-color:rgba(224,108,95,.6)}.it.bad .sub{color:#FF9A8F}@media (max-width:560px){.sendnote.bad{flex-wrap:wrap}.sendnote.bad .tx{flex:1 1 60%}.sendnote.bad .btn{width:100%}}
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
@@ -185,14 +186,19 @@ async function mutate(fn){for(let k=0;k<4;k++){const cur=await readBox();const n
 const fresh=items=>items.filter(it=>Date.now()-new Date(it.at).getTime()<KEEP);
 
 /* ---------- 보내기 ---------- */
-const queue=[];let busy=false;
+const queue=[],failed=[];let busy=false;   // failed = 보내지 못한 파일(이 창을 닫을 때까지 남겨 두고 다시 보낼 수 있게)
+function again(id){const L=failed.filter(q=>!id||q.id===id);if(!L.length)return;for(const q of L){failed.splice(failed.indexOf(q),1);q.done=0;q.state='기다리는 중';delete q.err;queue.push(q)}
+  const q=L[L.length-1],[k,c]=kind({name:q.file.name});showNote({t1:L.length>1?`${L.length}개 다시 보내는 중…`:'다시 보내는 중…',t2:q.file.name,thumb:thumbs[q.id],k,c,p:0});paint();run()}
+function failNote(){if(!failed.length){if(note&&note.bad)showNote(null);return}const q=failed[failed.length-1],[k,c]=kind({name:q.file.name});foldTmp.out=1;foldPaint();showNote({bad:1,t1:failed.length>1?`${failed.length}개를 보내지 못했습니다`:'보내지 못했습니다',t2:`${q.file.name}${failed.length>1?' 등':''} — ${q.err}`,thumb:thumbs[q.id],k,c})}
+addEventListener('beforeunload',e=>{if(busy||failed.length){e.preventDefault();e.returnValue=''}});   // 보내는 중 · 못 보낸 파일이 있을 때 창을 닫으면 한 번 묻는다
+addEventListener('online',()=>{if(failed.some(q=>q.code==='offline')&&$('#main').dataset.ready){failed.filter(q=>q.code==='offline').map(q=>q.id).forEach(again)}});
 const thumbs={};let note=null,noteT=0;   // 이 기기에서 보낸 그림의 작은 미리보기(메모리에만) · 알림 판 상태
 const isImg=f=>/^image\//.test(f.type||'')||/\.(png|jpe?g|gif|webp|bmp)$/i.test(f.name||'');
 function showNote(n){note=n;clearTimeout(noteT);if(n&&n.ok)noteT=setTimeout(()=>{note=null;paintNote()},7000);paintNote();
   const d=$('#drop');if(d&&n&&!n.ok){d.classList.remove('flash');void d.offsetWidth;d.classList.add('flash')}}
-function paintNote(){const o=$('#note');if(!o)return;if(!note){o.hidden=true;return}if(!foldTmp.send){foldTmp.send=1;foldPaint()}o.hidden=false;o.className='sendnote'+(note.ok?' ok':'');
+function paintNote(){const o=$('#note');if(!o)return;if(!note){o.hidden=true;return}if(!foldTmp.send){foldTmp.send=1;foldPaint()}o.hidden=false;o.className='sendnote'+(note.ok?' ok':note.bad?' bad':'');
   const th=note.thumb?`<span class="th" style="background-image:url('${note.thumb}')"></span>`:`<span class="th" style="background:${note.c||'#606060'}">${esc(note.k||'파일')}</span>`;
-  o.innerHTML=th+`<div class="tx"><div class="t1">${esc(note.t1)}</div><div class="t2">${esc(note.t2||'')}</div>${note.p!=null?`<div class="bar"><i style="width:${Math.round(note.p*100)}%"></i></div>`:''}</div>`}
+  o.innerHTML=th+`<div class="tx"><div class="t1">${esc(note.t1)}</div><div class="t2">${esc(note.t2||'')}</div>${note.p!=null?`<div class="bar"><i style="width:${Math.round(note.p*100)}%"></i></div>`:''}</div>${note.bad?'<button class="btn sm" type="button" data-again="">다시 보내기</button>':''}`}
 function addFiles(list){const fs=[...list].filter(f=>f&&f.size!=null);if(!fs.length)return;
   for(const f of fs){if(f.size>MAXF){toast(`${f.name} — ${fsize(f.size)} 는 너무 큽니다(한 파일 100MB 까지)`);continue}if(f.size===0){toast(`${f.name} — 빈 파일은 보낼 수 없습니다`);continue}const id=uid();if(isImg(f)&&f.size<30*1024*1024)try{thumbs[id]=URL.createObjectURL(f)}catch(e){}queue.push({id,file:f,done:0,state:'기다리는 중'})}
   if(queue.length){const q=queue[queue.length-1],[k,c]=kind({name:q.file.name});showNote({t1:fs.length>1?`${fs.length}개 보내는 중…`:(fromPaste?'붙여 넣었습니다 — 보내는 중…':'보내는 중…'),t2:q.file.name,thumb:thumbs[q.id],k,c,p:0})}
@@ -214,8 +220,8 @@ async function run(){if(busy)return;busy=true;
         await mutate(items=>fresh(items).concat(it));toast(`보냈습니다 — ${it.name}`);
         justSent.add(it.id);setTimeout(()=>{justSent.delete(it.id);paint()},8000);
         if(queue.length<=1){const [k,c]=kind(it);showNote({ok:1,t1:'✓ 보냈습니다',t2:`${it.name} — 다른 기기의 「받을 것」에 떴습니다`,thumb:thumbs[it.id],k,c})}}
-      catch(e){toast(`${q.file.name} — ${e.message||e}`);showNote(null)}
-      queue.shift();paint()}}
+      catch(e){q.err=e.message||String(e);q.code=e.code||'';failed.push(q);toast(`보내지 못했습니다 — ${q.file.name}`);if(e.status===401)tokenBanner(1)}
+      queue.shift();paint();if(!queue.length)failNote()}}
   finally{busy=false;paint()}}
 async function sendText(){const ta=$('#txt');const v=ta.value.trim();if(!v)return;if(v.length>20000)return toast('글은 2만 자까지 보낼 수 있습니다');
   const b=$('#txtGo');b.disabled=true;try{await mutate(items=>fresh(items).concat({id:uid(),text:v,name:'글',size:v.length,at:new Date().toISOString(),from:DEV.id,fromName:DEV.name}));ta.value='';toast('글을 보냈습니다');paint()}catch(e){toast(e.message||String(e))}finally{b.disabled=false}}
@@ -301,8 +307,8 @@ function paint(){const m=$('#main');if(!m.dataset.ready)return;paintNote();queue
   const kept=done.filter(x=>fresh0.has(x.id)),old=done.filter(x=>!fresh0.has(x.id)),outNew=out.filter(x=>fresh0.has(x.id)),outOld=out.filter(x=>!fresh0.has(x.id));
   $('#inc').innerHTML=inc.length?todo.slice().reverse().concat(kept.slice().reverse()).map(it=>row(it,false)).join('')+inner('got','이미 받은 것',old.slice().reverse(),false,todo.length+kept.length):'<div class="empty">받을 것이 없습니다. 다른 기기에서 보내면 여기에 나타납니다.</div>';
   $('#incN').textContent=todo.length?'새로 '+todo.length+'개':inc.length?'모두 받음':'';$('#allGo').hidden=todo.filter(x=>x.text==null).length<2;$('#doneGo').hidden=!done.length;
-  $('#out').innerHTML=queue.map(q=>`<div class="it">${thumbs[q.id]?`<span class="tag img" style="background-image:url('${thumbs[q.id]}')"></span>`:`<span class="tag" style="--c:${kind({name:q.file.name})[1]}">${esc(kind({name:q.file.name})[0])}</span>`}<div class="meta"><div class="nm">${esc(q.file.name)}</div><div class="sub">${fsize(q.file.size)} · ${esc(q.state)}</div><div class="bar"><i style="width:${Math.round(q.done*100)}%"></i></div></div></div>`).join('')+outNew.slice().reverse().map(it=>row(it,true)).join('')+inner('took','다른 기기가 받아 간 것',outOld.slice().reverse(),true,queue.length+outNew.length);
-  $('#outCard').hidden=!(queue.length||out.length);$('#outN').textContent=(queue.length+out.length)+'개';$('#incN').classList.toggle('new',!!todo.length);if(queue.length&&!foldTmp.out){foldTmp.out=1;foldPaint()}
+  $('#out').innerHTML=failed.slice().reverse().map(q=>`<div class="it bad"><span class="tag" style="--c:${kind({name:q.file.name})[1]}">${esc(kind({name:q.file.name})[0])}</span><div class="meta"><div class="nm">${esc(q.file.name)}</div><div class="sub">못 보냄 · ${fsize(q.file.size)} · ${esc(q.err)}</div></div><div class="acts"><button class="btn sm pri" type="button" data-again="${q.id}">다시 보내기</button><button class="x" type="button" data-drop="${q.id}">빼기</button></div></div>`).join('')+queue.map(q=>`<div class="it">${thumbs[q.id]?`<span class="tag img" style="background-image:url('${thumbs[q.id]}')"></span>`:`<span class="tag" style="--c:${kind({name:q.file.name})[1]}">${esc(kind({name:q.file.name})[0])}</span>`}<div class="meta"><div class="nm">${esc(q.file.name)}</div><div class="sub">${fsize(q.file.size)} · ${esc(q.state)}</div><div class="bar"><i style="width:${Math.round(q.done*100)}%"></i></div></div></div>`).join('')+outNew.slice().reverse().map(it=>row(it,true)).join('')+inner('took','다른 기기가 받아 간 것',outOld.slice().reverse(),true,queue.length+outNew.length);
+  $('#outCard').hidden=!(queue.length||out.length||failed.length);$('#outN').textContent=(queue.length+out.length)+'개'+(failed.length?` · 못 보냄 ${failed.length}개`:'');$('#incN').classList.toggle('new',!!todo.length);if(queue.length&&!foldTmp.out){foldTmp.out=1;foldPaint()}
   document.title=(todo.length?`(${todo.length}) `:'')+'전송함 · TAESTEP';
   const fresh=todo.filter(x=>!seen.has(x.id));
   if(fresh.length&&document.hidden&&window.Notification&&Notification.permission==='granted'){try{const n=new Notification('전송함에 새로 도착 '+fresh.length+'개',{body:fresh.map(x=>x.text!=null?'글: '+x.text.slice(0,40):x.name).slice(0,3).join('\n'),tag:'taestep-send'});n.onclick=()=>{window.focus();n.close()}}catch(e){}}
@@ -335,7 +341,8 @@ function shell(){const m=$('#main');m.dataset.ready='1';
     m.addEventListener('mouseout',e=>{const t=e.target.closest('[data-pv]');if(t&&!(e.relatedTarget&&t.contains(e.relatedTarget)))pvHide()})}
   else addEventListener('click',e=>{const t=e.target.closest('[data-pv]');if(t){e.stopPropagation();if(pvId===t.dataset.pv)pvHide();else pvShow(t);return}if(pvId){if(e.target.closest('#pvpop')){e.preventDefault();e.stopPropagation()}pvHide()}},true);
   addEventListener('scroll',()=>{if(!touchUI)pvHide();else pvPlace()},{passive:true});addEventListener('resize',pvPlace);addEventListener('keydown',e=>{if(e.key==='Escape')pvHide()});
-  m.addEventListener('click',e=>{const g=e.target.closest('[data-get]');if(g)return receive(g.dataset.get);const c=e.target.closest('[data-cancel]');if(c)return cancel(c.dataset.cancel)});
+  m.addEventListener('click',e=>{const a=e.target.closest('[data-again]');if(a)return again(a.dataset.again);const dr=e.target.closest('[data-drop]');if(dr){const i=failed.findIndex(q=>q.id===dr.dataset.drop);if(i>=0)failed.splice(i,1);failNote();paint();return}
+    const g=e.target.closest('[data-get]');if(g)return receive(g.dataset.get);const c=e.target.closest('[data-cancel]');if(c)return cancel(c.dataset.cancel)});
   const d=$('#drop');let n=0;
   addEventListener('dragenter',e=>{if([...(e.dataTransfer||{}).types||[]].includes('Files')){e.preventDefault();n++;if(!foldTmp.send){foldTmp.send=1;foldPaint()}d.classList.add('on')}});
   addEventListener('dragleave',()=>{if(--n<=0){n=0;d.classList.remove('on')}});
@@ -344,17 +351,17 @@ function shell(){const m=$('#main');m.dataset.ready='1';
   addEventListener('paste',e=>{if(e.target&&e.target.id==='txt')return;const fs=[...(e.clipboardData||{}).files||[]];if(!fs.length)return;e.preventDefault();fromPaste=true;
     addFiles(fs.map((f,i)=>f.name&&f.name!=='image.png'?f:new File([f],`붙여넣은 그림 ${new Date().toISOString().slice(0,19).replace(/[T:]/g,'-')}${i?'-'+i:''}.${(f.type.split('/')[1]||'png').replace('jpeg','jpg')}`,{type:f.type})))});
   paint()}
-function tokenBanner(){const b=$('#tok');const c=TSStore.repo();if(c.token){b.hidden=true;return true}
-  b.hidden=false;b.innerHTML=`<span>이 기기는 GitHub 에 연결되어 있지 않습니다. TAESTEP 의 GitHub 토큰을 넣어 주세요(다른 기기와 같은 토큰).</span><input id="tkIn" type="text" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore><button class="btn pri sm" id="tkGo">연결</button>`;
-  $('#tkGo').onclick=()=>{const v=$('#tkIn').value.trim();if(!v)return;TSStore.setToken(v);refresh(true)};return false}
+function tokenBanner(old){const b=$('#tok');const c=TSStore.repo();if(c.token&&!old){if(!b.dataset.old)b.hidden=true;return true}if(old&&b.dataset.old&&!b.hidden)return false;if(old)b.dataset.old=1;   // old = 연결 글자가 만료됨(401): 그때도 새로 넣을 칸을 보여 준다
+  b.hidden=false;b.innerHTML=`<span>${old?'이 기기의 GitHub 토큰이 만료되었거나 틀렸습니다. 새 토큰을 넣어 주세요.':'이 기기는 GitHub 에 연결되어 있지 않습니다. TAESTEP 의 GitHub 토큰을 넣어 주세요(다른 기기와 같은 토큰).'}</span><input id="tkIn" type="text" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore><button class="btn pri sm" id="tkGo">연결</button>`;
+  $('#tkGo').onclick=()=>{const v=$('#tkIn').value.trim();if(!v)return;TSStore.setToken(v);delete b.dataset.old;refresh(true)};return false}
 
 /* ---------- 새로 받기 (15초마다 확인) ---------- */
 let loading=false;
 async function refresh(force){if(loading)return;if(!tokenBanner()){setState('GitHub 연결이 필요합니다',true);return}
   loading=true;try{const sha=await headSha();if(force||sha!==BOX.sha){BOX=sha?await readBox():{sha:null,items:[]};
       if(BOX.items.some(it=>Date.now()-new Date(it.at).getTime()>=KEEP))BOX=await mutate(items=>{const f=fresh(items);return f.length===items.length?null:f})}
-    setState(`확인 ${when(new Date())}`);paint()}
-  catch(e){setState(e.message||String(e),true);if(e.code==='nokey'){}}
+    setState(`확인 ${when(new Date())}`);const tk=$('#tok');if(tk.dataset.old){delete tk.dataset.old;tk.hidden=true}paint()}
+  catch(e){setState(e.message||String(e),true);if(e.status===401)tokenBanner(1)}
   finally{loading=false}}
 setInterval(()=>{if(document.visibilityState==='visible'&&$('#main').dataset.ready&&!busy)refresh()},POLL);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&$('#main').dataset.ready)refresh()});
