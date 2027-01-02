@@ -271,11 +271,18 @@ slide('map', back('command-ask-e.webp', .91) + head(P2_, '14개 지표를 현장
 P3_ = '3부 표준 해설'
 def nowv(k, st, at):      # 15쪽: 사용자가 준 60초 영상에 이름표 · 「지휘권」 표찰 · 지시선을 얹은 두 토막(uv_comp.py). 앞 토막은 작업자 장면에서 기다린다(at 초부터 되풀이)
     n = 'command-v-now-%s-%s' % (k, VER.get('now' + k, VER.get('now', 'a'))); return I(0, 0, 1920, 1080, n + '.webp', vsrc='media/' + n + '.mp4', step=st, **({} if st else {'exit': 2}), **({'loopAt': at} if at else {}), anim='fade' if st else 'none', dur=.35, loop=False)
-def nowp():      # 오른쪽 설명: 영상이 다 끝난 뒤 마지막 클릭에서만 나온다(영상 속 사람 · 차를 가리지 않게)
-    R = [('건물', '공장지대 안 샌드위치패널 공장<br>해 질 녘, 옆 공장과 가까움'), ('불', '창으로 불길, 지붕으로 검은 연기<br>벽은 아직 버티고 있음'), ('사람', '안에 작업자 2명 고립<br>불길에 막혀 못 나옴'), ('먼저 온 출동대', '선착대장 · 펌프차<br>2인 1조 두 개 조가 방수 중'), ('나', '지휘대장 = 넘겨받을 현장지휘관<br>지휘차가 선두, 뒤에 구조대')]
-    o = [S(1250, 0, 670, 1080, '#0B1020', anim='fade', step=2, dur=.6, rd=0), S(1250, 0, 5, 1080, OR, anim='wipe', step=2, delay=.2, rd=0)]
-    for i, (a, b_) in enumerate(R): d = .3 + i * .18; o += [T(1290, 60 + i * 162, 590, 40, a, 28, ORL, 700, step=2, delay=d), T(1290, 100 + i * 162, 600, 110, b_, 35, INK, 700, step=2, delay=d, lh=1.38, ls=-.035), S(1290, 206 + i * 162, 590, 1.5, 'rgba(255,255,255,.2)', step=2, delay=d, rd=0)]
-    return o + [T(1290, 880, 600, 130, '보는 법　파란 헬멧 = 현장지휘관<br>빨간 헬멧 = 구조대원, 검은 헬멧 = 진압대원', 28, SUB, 600, step=2, delay=1.3, lh=1.5, ls=-.04)]
+def lab(x, y, dx, dy, t, hot=0, **k):      # 가리키는 점 + 선 + 이름표. (x, y) = 가리키는 곳, (dx, dy) = 이름표 가운데까지
+    w = 36 + sum(33 if ord(c) > 255 else 17 for c in t); c = OR if hot else '#FFFFFF'; L_ = math.hypot(dx, dy); a = math.degrees(math.atan2(dy, dx)); d = k.pop('delay', .2)
+    return [S(round(x + dx / 2 - L_ / 2, 1), round(y + dy / 2 - 1.5, 1), round(L_, 1), 3, c, rot=round(a, 1), anim='fade', delay=d, rd=0, **k), S(x - 8, y - 8, 16, 16, c, shape='ellipse', radius=8, anim='pop', delay=d, rd=0, **k), S(round(x + dx - w / 2, 1), round(y + dy - 28, 1), w, 56, '#C8500F' if hot else 'rgba(9,14,29,.92)', t, 32, radius=8, stroke='rgba(255,255,255,.35)', sw=1.5, anim='rise', delay=d + .1, ls=-.02, rd='t', **k)]
+def nowp():      # 마지막 구간(2027-01-02 사용자 요청 「선착대장 19쪽처럼, 그 이상으로」): 앞 영상의 끝 화면에서 뒤로 빠지며 공장 안이 드러나고(wide16.py, 3초 뒤 되풀이) 이름표 · 가상 시나리오 판이 나온다. 판의 줄을 누르면 현장의 그 자리만 밝아진다(장치 spot)
+    R = [('건물', '공장지대 안 샌드위치패널 공장<br>해 질 녘, 옆 공장과 가까움', [[100, 262, 1130, 330]]), ('불', '창으로 불길, 지붕으로 검은 연기<br>벽은 아직 버티고 있음', [[960, 20, 480, 300], [940, 300, 350, 200]]), ('사람', '안에 작업자 2명 고립<br>불길에 막혀 못 나옴', [[628, 222, 400, 268]]), ('먼저 온 출동대', '선착대장 · 펌프차<br>2인 1조 두 개 조가 방수 중', [[285, 448, 350, 270], [560, 512, 580, 220]]), ('나', '지휘대장 = 넘겨받을 현장지휘관<br>지휘차가 선두, 뒤에 구조대', [[82, 580, 260, 222], [315, 745, 300, 280], [675, 680, 235, 280], [990, 600, 240, 272], [1222, 436, 245, 246]])]
+    n = 'command-v-wide16-a'; k = dict(step=2); D = 2.6; o = [I(0, 0, 1920, 1080, n + '.webp', vsrc='media/' + n + '.mp4', loop=True, loopAt=3, anim='fade', dur=.3, alt='위에서 내려다본 불난 공장. 열린 지붕 안에 작업자 2명이 불길에 막혀 있고, 먼저 온 두 개 조가 물을 쏜다. 길에는 지휘차와 뒤따라온 차량이 서 있다.', **k)]
+    o += [S(40, 32, 620, 76, 'rgba(11,17,33,.93)', radius=9, anim='wipe', delay=.5, rd=0, **k), S(54, 53, 5, 34, OR, radius=2, anim='fade', delay=.6, rd=0, **k), T(74, 32, 580, 76, '오늘의 현장 <span style="color:%s">›</span> 샌드위치패널 공장 화재' % ORL, 40, INK, 800, anim='fade', delay=.6, lh=76 / 40, ls=-.045, rk=-5, **k)]
+    for i, (x, y, dx, dy, t, h) in enumerate([(852, 385, -50, -126, '작업자 2명 고립', 1), (1040, 438, 172, -92, '불난 곳', 1), (505, 585, -100, -96, '먼저 온 펌프차', 0), (826, 612, -166, 78, '선착대장', 0), (292, 706, -82, -84, '지휘대장(나)', 1), (470, 800, -76, 186, '지휘차', 0), (800, 760, 20, 158, '펌프차', 0), (1092, 676, 36, 156, '구조공작차', 0), (1346, 560, -6, -86, '구조버스', 0)]): o += lab(x, y, dx, dy, t, h, delay=D + i * .16, **k)
+    o += [S(1474, 24, 430, 1032, 'rgba(11,17,33,.95)', radius=12, anim='left' if 0 else 'fade', delay=D - .3, rd=0, **k), T(1502, 38, 380, 62, '가상 시나리오', 38, ORL, 800, anim='fade', delay=D, lh=62 / 38, **k)]
+    for i, (a, b_, _) in enumerate(R): d = D + .25 + i * .16; y = 106 + i * 148; o += [T(1504, y + 6, 380, 40, a, 28, ORL, 800, delay=d, anim='fade', lh=40 / 28, **k), T(1504, y + 46, 400, 86, b_, 29, INK, 700, delay=d, anim='fade', lh=1.36, ls=-.055, **k)]
+    o += [S(1490, 866, 398, 174, '#3A2016', radius=9, delay=D + 1.1, anim='fade', rd=0, **k), T(1508, 876, 370, 158, '<b style="color:%s">보는 법</b><br>파란 헬멧 = 현장지휘관<br>빨간 헬멧 = 구조대원<br>검은 헬멧 = 진압대원' % ORL, 26, INK, 600, delay=D + 1.1, anim='fade', lh=1.44, **k)]
+    return o + [dict(id='sp16', type='widget', kind='spot', x=0, y=0, w=1920, h=1080, step=2, anim='none', alt='가상 시나리오 다섯 줄. 누르면 현장의 그 자리만 밝아진다', keep=[1474, 24, 430, 1032], cells=[dict(t=a, b=[1488, 106 + i * 148, 402, 142], s=s_) for i, (a, _, s_) in enumerate(R)])]
 def off(L):      # 첫 클릭에서 사라짐
     for e_ in L: e_['exit'] = 1
     return L
@@ -287,25 +294,35 @@ slide('scenario', [nowv('d1', 0, 26.25), nowv('d2', 1, 0)] + off([I(0, 0, 1920, 
 묻기: "여러분이 지휘대장이면 내려서 누구에게 먼저 갑니까?"
 (클릭 1) 33초 동안 이어진다. 선착대장이 지휘대장을 맞이하고 현장을 가리키며 보고한다. 「지휘권」 표찰이 누구에게 있는지 보게 한다. 표찰이 넘어가면 "지금부터 내가 지휘한다"가 나온다.
 "선착대장은 이제 단위지휘관입니다. 현장으로 가서 진압을 맡습니다." 지휘대장은 달려온 대원에게 임무를 준다.
-(클릭 2) 오른쪽 설명으로 현장을 다시 정리한다. 건물, 불, 사람, 먼저 온 출동대, 나.''', VIR, '사고특성 참고: ' + SOPB + ' SOP 240 p.104'), '1분 30초', P3_, snd=dict(src='media/command-snd-now1-a.m4a', vol=.6, then={'1': dict(src='media/command-snd-now2-a.m4a', vol=.6)}))
+(클릭 2) 화면이 뒤로 빠지며 공장 전체가 보이고, 열린 지붕 안에 작업자 두 사람이 나타난다. 오른쪽 가상 시나리오로 현장을 다시 정리한다. 건물, 불, 사람, 먼저 온 출동대, 나.\n줄을 누르면 현장의 그 자리만 밝아진다. 말하는 순서대로 하나씩 누르고, 같은 줄이나 빈 곳을 누르면 되돌아온다.''', VIR, '사고특성 참고: ' + SOPB + ' SOP 240 p.104'), '1분 30초', P3_, snd=dict(src='media/command-snd-now1-a.m4a', vol=.6, then={'1': dict(src='media/command-snd-now2-a.m4a', vol=.6)}))
 
 # --- 1단계
 # 16 · 17쪽: 선착대장 21쪽과 같은 그림체의 출동 장면(2027-01-01 사용자 승인 콘티, town_street · town_arrive · town_cut.py)
 CUR[0] = '3부 1단계. ' + PH[0]
-def lab(x, y, dx, dy, t, hot=0, **k):      # 가리키는 점 + 선 + 이름표. (x, y) = 가리키는 곳, (dx, dy) = 이름표 가운데까지
-    w = 36 + sum(33 if ord(c) > 255 else 17 for c in t); c = OR if hot else '#FFFFFF'; L_ = math.hypot(dx, dy); a = math.degrees(math.atan2(dy, dx)); d = k.pop('delay', .2)
-    return [S(round(x + dx / 2 - L_ / 2, 1), round(y + dy / 2 - 1.5, 1), round(L_, 1), 3, c, rot=round(a, 1), anim='fade', delay=d, rd=0, **k), S(x - 8, y - 8, 16, 16, c, shape='ellipse', radius=8, anim='pop', delay=d, rd=0, **k), S(round(x + dx - w / 2, 1), round(y + dy - 28, 1), w, 56, '#C8500F' if hot else 'rgba(9,14,29,.92)', t, 32, radius=8, stroke='rgba(255,255,255,.35)', sw=1.5, anim='rise', delay=d + .1, ls=-.02, rd='t', **k)]
 def card(x, y, w, t, **k): return S(x, y, w, 68, 'rgba(9,14,29,.94)', t, 33, radius=8, stroke=OR, sw=2, anim='rise', weight=700, ls=-.03, rd='t', **k)
 def tv(n, at, x=0, y=0, w=VW, h=1080, **k): return I(x, y, w, h, 'command-v-town-%s.webp' % n, vsrc='media/command-v-town-%s.mp4' % n, loop=False, loopAt=at, **k)
+PT = [20, 16, 17, 20, 7, 20]      # 단계 점수(합 100). 4단계의 전략 전환 3점은 2단계 ①-4 에 이미 든 점수라 더하지 않는다
+def stcov(k, els, cards, sub, name=None):      # 단계 표지 한 틀(2027-01-02 사용자 승인 「16쪽 넣고 표지도 진행」): 번호 · 단계 이름 · 배점과 지표 수 · 지표 그림 칸 + 아래 100점 띠 위로 지휘차가 지금 단계까지 온다
+    CUR[0] = '3부 %d단계. %s' % (k + 1, PH[k]); n = len(cards); P = name or PH[k]; o = list(els) + [I(0, 0, 860, 1080, 'firstin-shade-left.png', fit='fill', anim='none'), I(0, 0, 700, 1080, 'firstin-shade-left.png', fit='fill', anim='none'), S(0, 868, 1920, 212, '#090E1D', anim='none'), S(1590, 818, 330, 50, 'rgba(9,14,29,.72)', '교육용 가상 장면', 24, SUB, anim='none', weight=600, rd=0)]
+    o += [S(70, 50, 84, 84, '#C8500F', str(k + 1), 50, '#FFFFFF', shape='ellipse', radius=42, weight=800, anim='pop', rd=0), T(172, 46, 480, 42, '3부　%d단계 / 6' % (k + 1), 28, ORL, 700, rk=-3), T(172, 82, 700, 72, P, 50, INK, 800, lh=72 / 50, ls=-.045, anim='rise', rk=-2), T(70, 146, 800, 48, sub, 29, '#D3DCEC', 650, lh=48 / 29, anim='fade', rk=-1)]
+    w2 = n == 4; W_ = 352 if w2 else 520; H_ = 300 if w2 else 420 if n == 1 else 300 if n == 2 else 202; W_ = 640 if n == 1 else W_; g = 14
+    for i, (a, t, p, st) in enumerate(cards):
+        x = 70 + (i % 2) * (W_ + g) if w2 else 70; y = 212 + (i // 2 if w2 else i) * (H_ + g); h = 86 if '<br>' in t else 62; z = .12 + i * .1; d = .8 + i * 1.5
+        o += [I(x, y, W_, H_, a if '.' in a else 'command-s-%s.webp' % a, mask='round', radius=12, anim='fade', delay=z, alt='', rd=0, **(dict(px=CP_[a][0], py=CP_[a][1]) if a in CP_ else {})), S(x, y + H_ - h, W_, h, 'rgba(168,66,14,.95)' if st else 'rgba(12,18,38,.92)', radius=12, anim='fade', delay=z, rd=0), S(x, y, W_, H_, 'rgba(0,0,0,0)', radius=12, stroke='rgba(255,255,255,.28)', sw=1.5, anim='fade', delay=z, rd=0), S(x, y, W_, H_, 'rgba(0,0,0,0)', radius=12, stroke=OR, sw=4, anim='fade', delay=d, dur=.4, rd=0)]
+        o += [T(x + 18, y + H_ - h, W_ - 118, h, ('<b style="color:#FFD9B8">★</b> ' if st else '') + t, 27 if w2 else 29, INK, 750, valign='middle', lh=1.3, ls=-.05, delay=z + .05), T(x + W_ - 104, y + H_ - h, 88, h, '<b style="font-size:38px">%s</b>점' % p, 26, INK if st else ORL, 800, 'right', valign='middle', delay=z + .05)]
+    u = (1728 - 5 * 6) / 100; x = 96.; X = []
+    for i, p in enumerate(PT): X.append((x, p * u)); x += p * u + 6
+    for i, (q, p) in enumerate(zip(PH, PT)): x, w = X[i]; on = i == k; o += [S(round(x, 1), 956, round(w, 1), 52, '#D2591B' if on else 'rgba(232,112,58,.34)' if i < k else 'rgba(255,255,255,.10)', str(p), 30, '#FFFFFF', radius=9, weight=800, anim='wipe' if on else 'none', delay=.3 if on else 0, rd=0)]
+    for i, q in enumerate(SH_): x, w = X[i]; o += [T(round(x + w / 2 - 190, 1), 1014, 380, 40, q, 25 if i == k else 24, INK if i == k else MUTE, 800 if i == k else 500, 'center', anim='none', rd=0, ls=-.045, lh=40 / 25)]
+    c = X[k][0] + X[k][1] / 2; c0 = X[k - 1][0] + X[k - 1][1] / 2 if k else 120.; o += [dict(I(round(c - 62, 1), 883, 124, 73, 'command-s-side-cmd-a.webp', fit='fill', anim='path', dur=1.8, delay=.5, ease='inout', rd=0, alt=''), path='M %.1f 919.5 L %.1f 919.5' % (c0, c), car=1, wheels=[[.1786, .874, .078], [.8087, .874, .078]])]
+    return o + [T(96, 888, 620, 40, '100점 가운데 이 단계의 자리', 26, '#D3DCEC', 600, anim='fade', lh=40 / 26, rd=0)] * (k > 2) + [T(1204, 888, 620, 40, '100점 가운데 이 단계의 자리', 26, '#D3DCEC', 600, 'right', anim='fade', lh=40 / 26, rd=0)] * (k <= 2)
+SH_ = ['출동 · 지휘권 인수', '공격전략', '전환 · 긴급탈출', '방어전략', '무전 소통', '초진에서 완진까지']
+CP_ = {'np2l-a': (50, 9), 'nr2l-a': (50, 8), 'nz1l-b': (50, 6)}
+def bgv(n, alt, at=None, **k): return I(0, 0, 1920, 1080, n + '.webp', vsrc='media/' + n + '.mp4', loop=True, anim='none', alt=alt, **(dict(loopAt=at) if at else {}), **k)
 def ph1():
-    o = [tv('wide-a', .04, 250, 0, 1670, 940, anim='none'), S(0, 0, 252, 1080, BG, anim='none'), S(0, 940, 1920, 140, '#090E1D', anim='none'), S(1590, 890, 330, 50, 'rgba(9,14,29,.72)', '교육용 가상 장면', 24, SUB, anim='none', weight=600, rd=0)]
-    o += [T(70, 96, 460, 46, '3부　1단계 / 6', 32, OR, 700), T(70, 146, 480, 170, '출동과<br>지휘권 인수', 64, INK, 800, lh=1.25, anim='rise'), S(70, 326, 84, 6, '#D2591B', anim='wipe')]
-    o += lab(1000, 150, 250, -50, '불난 공장', 1, delay=1.0) + lab(1103, 587, -190, -74, '지휘차', 1, delay=1.5) + lab(1090, 628, 262, -40, '펌프차', delay=1.8) + lab(1064, 702, -234, -30, '구조공작차', delay=2.1) + lab(1031, 806, 300, 0, '구조버스', delay=2.4)
-    for i, (t, p, st, d) in enumerate([('출동 중 정보수집·<br>전파·지원', 5, 0, .6), ('지휘권 인수 및 선언', 5, 0, 3.6), ('최초 상황평가<br>및 보고', 10, 1, 6.6)]):
-        y = 384 + i * 142; o += [S(70, y, 470, 124, 'rgba(21,29,52,.92)', radius=10, stroke='rgba(255,255,255,.22)', sw=1.5, delay=.15, anim='fade', rd=0), S(70, y, 470, 124, '#5A2C16', radius=10, stroke=OR, sw=3, delay=d, dur=.4, anim='fade', rd=0), S(70, y, 8, 124, OR, radius=4, delay=d, anim='wipe', rd=0)]
-        o += [T(98, y, 330, 124, ('<b style="color:%s">★</b> ' % ORL if st else '') + t, 31, INK, 700, valign='middle', lh=1.3, ls=-.04, delay=.2), T(430, y, 92, 124, '<b style="font-size:42px">%d</b>점' % p, 28, ORL, 800, 'right', valign='middle', delay=.2)]
-    for i, q in enumerate(PH): x = 96 + i * 291; o += [S(x, 964, 279, 8, OR if i <= 0 else 'rgba(255,255,255,.25)', anim='none', rd=0), T(x, 982, 285, 40, q, 25, INK if i == 0 else MUTE, 800 if i == 0 else 500, anim='none', rd=0, ls=-.03)]
-    return o
+    o = [tv('wide-a', .04, 250, 0, 1670, 940, anim='none'), S(0, 0, 252, 1080, BG, anim='none')]
+    o = stcov(0, o, [('st-car-a', '출동 중 정보수집 · 전파 · 지원', 5, 0), ('st-hand-a', '지휘권 인수 및 선언', 5, 0), ('st-size-a', '최초 상황평가 및 보고', 10, 1)], '배점 20점 · 행동지표 3개 · <b style="color:%s">★ 주요행동지표</b>' % ORL)
+    return o + lab(1000, 150, 250, -50, '불난 공장', 1, delay=1.0) + lab(1103, 587, -190, -74, '지휘차', 1, delay=1.5) + lab(1090, 628, 262, -40, '펌프차', delay=1.8) + lab(1064, 702, -234, -30, '구조공작차', delay=2.1) + lab(1031, 806, 300, -20, '구조버스', delay=2.4)
 slide('ph1', ph1(), N('30초', 0, '''[소리] 장을 넘겨 올 때 현장 소리가 난다. 끄려면 M 글쇠를 누른다.
 출동대 네 대가 불난 공장으로 달려가는 장면이 계속된다. 지휘차가 맨 앞이다.
 "첫 단계입니다. 차 안에서 시작해 지휘권을 넘겨받고, 현장을 다시 봅니다."
@@ -420,25 +437,17 @@ SL[-1]['els'][1].update(src='media/command-s-uvlook-a.webp', px=50); SL[-1]['els
 stage([(('현장을 본다', '불과 대응을 본다')[r // 3], [('command-s-uve%d-a.webp' % (i + 1), SIX[i][0], SIX[i][1], 0) for i in range(r, r + 3)], r + 1) for r in (0, 3)], 3)
 
 # --- 2단계
-def ph2():      # 20쪽처럼: 새로 그린 큰 장면(불 · 연기 · 물줄기가 흐른다) + 그림 카드 세 장
-    n = 'command-v-ph2-b'; CUR[0] = '3부 2단계. 공격전략'
-    o = [I(0, 0, 1920, 1080, n + '.webp', vsrc='media/' + n + '.mp4', loop=True, anim='none', alt='진압대가 셔터 앞에서 물을 쏘고 구조대가 낮은 자세로 들어간다. 지휘대장은 밖에서 무전기를 들고 지켜본다.'), I(0, 0, 860, 1080, 'firstin-shade-left.png', fit='fill', anim='none'), I(0, 0, 700, 1080, 'firstin-shade-left.png', fit='fill', anim='none'), S(0, 940, 1920, 140, '#090E1D', anim='none'), S(1590, 890, 330, 50, 'rgba(9,14,29,.72)', '교육용 가상 장면', 24, SUB, anim='none', weight=600, rd=0)]
-    o += [T(70, 60, 460, 46, '3부　2단계 / 6', 32, OR, 700), T(70, 106, 560, 100, '공격전략', 72, INK, 800, lh=1.3, anim='rise'), S(70, 214, 84, 6, '#D2591B', anim='wipe')]
-    for i, (a, t, p, st, px, py, d) in enumerate([('np2l', '상황평가에 따른 전략 결정', 3, 0, 50, 9, .6), ('nr2l', '전술 우선순위 관리 및 대응', 10, 1, 50, 8, 2.2), ('nz1l', '소방활동구역 통제 및<br>시민보호 조치', 3, 0, 50, 6, 3.8)]):
-        y = 246 + i * 226; h = 88 if '<br>' in t else 64; W_, H_ = 520, 212
-        o += [I(70, y, W_, H_, 'command-s-%s-a.webp' % a, px=px, py=py, mask='round', radius=12, anim='fade', delay=.15 + i * .1, alt=''), S(70, y + H_ - h, W_, h, 'rgba(168,66,14,.94)' if st else 'rgba(12,18,38,.88)', radius=12, anim='fade', delay=.15 + i * .1, rd=0), S(70, y, W_, H_, 'rgba(0,0,0,0)', radius=12, stroke='rgba(255,255,255,.28)', sw=1.5, anim='fade', delay=.15 + i * .1, rd=0), S(70, y, W_, H_, 'rgba(0,0,0,0)', radius=12, stroke=OR, sw=4, anim='fade', delay=d, dur=.4, rd=0)]
-        o += [T(90, y + H_ - h, 400, h, ('<b style="color:#FFD9B8">★</b> ' if st else '') + t, 29, INK, 750, valign='middle', lh=1.3, ls=-.045, delay=.2 + i * .1), T(480, y + H_ - h, 94, h, '<b style="font-size:40px">%d</b>점' % p, 27, INK if st else ORL, 800, 'right', valign='middle', delay=.2 + i * .1)]
-    for x, y, w, t, c, d in ((790, 772, 230, '진압대 : 엄호 방수', 'rgba(12,18,38,.88)', 1.), (1330, 752, 210, '구조대 : 진입', 'rgba(12,18,38,.88)', 1.4), (1668, 812, 180, '지휘대장', '#B4530A', 1.8)): o += [S(x, y, w, 46, c, t, 26, INK, radius=8, weight=750, anim='fade', delay=d, rd='t')]
-    o += [S(650, 866, 900, 60, 'rgba(12,18,38,.90)', radius=10, stroke=OR, sw=2, anim='fade', delay=4.6, rd=0), T(660, 866, 880, 60, '건물이 버티고, 안에 <b style="color:%s">작업자 2명</b>이 있다 → 들어간다' % ORL, 31, INK, 750, 'center', valign='middle', anim='fade', delay=4.7)]
-    for i, q in enumerate(PH): x = 96 + i * 291; o += [S(x, 964, 279, 8, OR if i <= 1 else 'rgba(255,255,255,.25)', anim='none', rd=0), T(x, 982, 285, 40, q, 25, INK if i == 1 else MUTE, 800 if i == 1 else 500, anim='none', rd=0, ls=-.03)]
-    return o
+def ph2():
+    o = stcov(1, [bgv('command-v-ph2-b', '진압대가 셔터 앞에서 물을 쏘고 구조대가 낮은 자세로 들어간다. 지휘대장은 밖에서 무전기를 들고 지켜본다.')], [('np2l-a', '상황평가에 따른 전략 결정', 3, 0), ('nr2l-a', '전술 우선순위 관리 및 대응', 10, 1), ('nz1l-b', '소방활동구역 통제 및<br>시민보호 조치', 3, 0)], '배점 16점 · 행동지표 3개')
+    for x, y, w, t, c, d in ((790, 706, 230, '진압대 : 엄호 방수', 'rgba(12,18,38,.88)', 1.), (1330, 700, 210, '구조대 : 진입', 'rgba(12,18,38,.88)', 1.4), (1668, 752, 180, '지휘대장', '#B4530A', 1.8)): o += [S(x, y, w, 46, c, t, 26, INK, radius=8, weight=750, anim='fade', delay=d, rd='t')]
+    return o + [S(650, 796, 900, 60, 'rgba(12,18,38,.90)', radius=10, stroke=OR, sw=2, anim='fade', delay=4.6, rd=0), T(660, 796, 880, 60, '건물이 버티고, 안에 <b style="color:%s">작업자 2명</b>이 있다 → 들어간다' % ORL, 31, INK, 750, 'center', valign='middle', anim='fade', delay=4.7)]
 slide('ph2', ph2(), N('30초', 0, '''"건물이 아직 버티고 있습니다. 안에 두 사람이 있습니다. 들어가는 판단을 합니다."
 왼쪽 카드가 위에서부터 차례로 켜진다. "먼저 전략을 정하고, 무엇부터 할지 순서를 세우고, 구역을 통제합니다. 가운데가 10점, 주요행동지표입니다."
 장면을 짚으며: "진압대가 물로 막아 주는 동안 구조대가 들어갑니다. 지휘대장은 따라 들어가지 않고 밖에서 전체를 봅니다."'''), '30초', PH[1], 'zoom')
 scene('sc-strat', 'atk', 0, IT[0][3][0], C[0], [('창밖으로 나온 불길', 1180 / 1920, 232 / 1080, -90, -150), ('셔터로 진입', 940 / 1920, 600 / 1080, -85, 105), ('지휘대장', 212 / 1920, 312 / 1080, 0, -90, 1), ('통제선', 1190 / 1920, 660 / 1080, 60, 130)], ['벽과 지붕이 버틴다', '구할 사람이 있다', '그래서 공격전략'], N('1분 30초', 2, '''불길은 보이지만 벽과 지붕은 멀쩡하다. 구조대가 셔터로 들어간다. 지휘대장이 서 있는 자리에서 본 모습이다.
 묻기: "들어가겠습니까, 밖에서 막겠습니까?" 손을 들게 한 뒤 까닭을 한 사람에게 묻는다.
 (클릭 1) 이름표를 본다.
-(클릭 2) "세 가지가 갖춰졌습니다. 건물이 버티고, 구할 사람이 있고, 들어갈 길이 있습니다. 그래서 공격전략입니다."''', VIR, HB), '1분 30초', p=3, inds=I4, on=(0,), ask='들어가겠습니까, 밖에서 막겠습니까?', live=1, video=I(0, 0, VW, 1080, 'command-v-strat-b.webp', vsrc='media/command-v-strat-b.mp4', loop=True, anim='none', alt='지휘대장 어깨너머로 본 공장. 창밖으로 불길이 나오지만 벽과 지붕은 곧다. 구조대가 셔터로 들어간다.'), extra=[S(400, 872, 1026, 104, 'rgba(9,14,29,.92)', radius=14, stroke=OR, sw=2.5, step=2, delay=.5, anim='rise', rd=0), T(410, 872, 1006, 104, '버티는 건물 + 구할 사람 + 들어갈 길 → <b style="color:%s">공격전략</b>' % ORL, 40, INK, 800, 'center', valign='middle', step=2, delay=.55, anim='rise', ls=-.03)])
+(클릭 2) "세 가지가 갖춰졌습니다. 건물이 버티고, 구할 사람이 있고, 들어갈 길이 있습니다. 그래서 공격전략입니다."''', VIR, HB), '1분 30초', p=3, inds=I4, on=(0,), ask='들어가겠습니까, 밖에서 막겠습니까?', live=1, video=I(0, 0, VW, 1080, 'command-v-strat-c.webp', vsrc='media/command-v-strat-c.mp4', loop=True, anim='none', alt='지휘대장 어깨너머로 본 공장. 창밖으로 불길이 나오지만 벽과 지붕은 곧다. 구조대가 셔터로 들어간다.'), extra=[S(400, 872, 1026, 104, 'rgba(9,14,29,.92)', radius=14, stroke=OR, sw=2.5, step=2, delay=.5, anim='rise', rd=0), T(410, 872, 1006, 104, '버티는 건물 + 구할 사람 + 들어갈 길 → <b style="color:%s">공격전략</b>' % ORL, 40, INK, 800, 'center', valign='middle', step=2, delay=.55, anim='rise', ls=-.03)])
 def matrix(x, y, w, h, st, k=1):
     o = []; lw = 210 * k; hh = 50 * k; cw = (w - lw) / 3; rh = (h - hh) / 3; V_ = [['공격', '공격', '공격'], ['공격', '공격', '방어'], ['공격 *', '방어', '방어']]
     o += [T(x + lw + j * cw, y, cw, hh, '성공 가능성 ' + t, 26 * k, SUB, 700, 'center', step=st, lh=hh / 26 / k) for j, t in enumerate(('높음', '중간', '낮음'))]
@@ -514,7 +523,7 @@ scene('sc-safe', 'rit', 62, '들어가기 전에 나올 길부터', C[3], [('RIT
 (클릭 2) "RIT로 지정하면 동료구조 말고 다른 임무를 주지 않습니다. 지휘부에서 무전을 들으며 기다립니다. 사다리는 탈출이 예상되는 곳에 미리 놓습니다."''', VIR, SOPB + ' 안전지침 9 p.264~265'), '1분 30초', p=10, star=1, inds=I12, on=(1,))
 
 # --- 3단계
-divider(2, 'crit', 50, [('위험성 평가 및 조치', '7점', 0), ('인명구조 적절성 및 대원 안전관리', '10점', 1)], N('30초', 0, '"상황이 바뀝니다. 불이 지붕을 뚫었습니다."'))
+slide('ph3', stcov(2, [bgv('command-v-st-bg3-a', '지붕이 무너져 내리는 공장 앞으로 대원들이 뛰어나오고 지휘대장이 손을 들어 부른다.')], [('st-risk-a', '위험성 평가 및 조치', 7, 0), ('st-safe-a', '인명구조 적절성 및<br>대원 안전관리', 10, 1)], '배점 17점 · 행동지표 2개'), N('30초', 0, '"상황이 바뀝니다. 불이 지붕을 뚫었습니다."\n왼쪽 칸을 위에서부터 짚는다. "위험을 먼저 보고, 사람을 먼저 빼냅니다. 아래가 10점, 주요행동지표입니다." 아래 띠에서 지휘차가 옮겨 온 자리가 이 단계의 점수다.'), '30초', PH[2], 'zoom')
 scene('sc-risk', 'crit', 45, IT[3][0][0], C[3], [('지붕이 뚫렸다', .46, .32, 160, -40, 1), ('옆 공장에도 불', .13, .29, 70, -130), ('지휘대장 「긴급탈출」', .60, .93, -40, -140, 1), ('빠져나오는 대원', .57, .72, -300, 10)], ['징후를 먼저 본 사람이 말한다', '지휘관은 바로 지시한다'], N('1분 30초', 2, '''불이 지붕을 뚫고 나온다. 지휘대장이 팔을 들고 대원들이 나오기 시작한다.
 묻기: "지금 무엇을 지시하겠습니까?" 열을 세는 동안 기다렸다가 답을 듣는다.
 (클릭 1) "지붕이 뚫렸습니다. 뒤 공장에도 불이 붙었습니다."
@@ -543,7 +552,7 @@ slide('break', [I(0, 0, 1920, 1080, still('mtg'), kb='zoom-in', kbSpeed=.4, kbAm
   N('10분', 0, '장을 열면 10분 시계가 저절로 돈다. 돌아와서 "지금까지 별표 다섯 가운데 셋을 봤습니다. 무엇이었습니까?"라고 묻고 시작한다. 답: 최초 상황평가, 전술 우선순위, 인명구조와 대원 안전.'), '10분', '쉬는 시간')
 
 # --- 4단계
-divider(3, 'area', 60, [('전략 전환 (①-4)', '3점', 0), ('출동대 임무 지시 및 조정', '5점', 0), ('소방력 배치 및 급수체계 운영', '10점', 1), ('필요자원 판단 및 요청', '5점', 0)], N('30초', 0, '"이제 안에는 아무도 없습니다. 밖에서 막습니다."'))
+slide('ph4', stcov(3, [I(0, 0, 1920, 1080, 'command-cover-c.webp', vsrc='media/command-v-cover-c.mp4', loop=True, anim='none', alt='대원이 모두 밖으로 나온 공장을 여러 방면에서 물로 막고, 지휘대장이 드론 영상을 보며 지휘한다.')], [('na2l-a', '전략 전환', 3, 0), ('np3l-a', '출동대 임무 지시<br>및 조정', 5, 0), ('st-water4-a', '소방력 배치 및<br>급수체계 운영', 10, 1), ('st-more4-a', '필요자원 판단<br>및 요청', 5, 0)], '배점 20점 · 행동지표 3개 + 전략 전환(①-4, 2단계에서 센 3점)'), N('30초', 0, '"이제 안에는 아무도 없습니다. 밖에서 막습니다."\n왼쪽 네 칸을 차례로 짚는다. "전략을 바꾸고, 임무를 다시 주고, 물을 대고, 모자란 것을 부릅니다. 전략 전환 3점은 앞의 2단계 점수에 이미 들어 있습니다." 아래 띠에서 지휘차가 옮겨 온 자리가 이 단계의 점수다.'), '30초', PH[3], 'zoom')
 scene('sc-shift', 'def', 40, '공격에서 방어로', C[0], [('세 방면에서 방수', .53, .40, -240, -110, 1), ('번지는 옆 공장', .70, .40, 60, -190), ('무너진 쪽은 비워 둔다', .46, .68, -330, 70)], ['내부 대원은 모두 밖', '목표는 번지는 것 막기', '모두에게 전파했다'], N('1분 30초', 2, '''특수차가 세 방면에서 물을 쏜다. 연기가 바람을 타고 한쪽으로 흐른다.
 묻기: "이제 무엇을 지키겠습니까?" "이 공장"이라는 답이 나오면 까닭을 되묻는다.
 (클릭 1) 방수 방면과 옆 공장을 짚는다.
@@ -613,7 +622,7 @@ ex('ex-request', '②-4', IT[1][3][0], 5, 0, 'tank', I8, [('모자란 것을 먼
 (클릭 4) 띠를 함께 읽는다.''', '발령기준은 2026년 인천광역시 긴급구조대응계획의 예시 기준이며, 실제 발령은 화재 규모와 특성을 보고 현장지휘관이 판단한다. 대응단계와 통제단 가동은 반드시 함께 가지 않는다(같은 계획 p.16). 새 연도 계획이 나오면 기준을 다시 대조한다. 오늘 상황을 2단계로 본 것과 유관기관 역할은 강사 정리다.', HB + ' / ' + SOPB + ' SOP 103 p.12 · SOP 240 p.105 (굴삭기) / 2026년 인천광역시 긴급구조대응계획 p.16~17'), '2분 30초', C[1])
 
 # --- 5단계
-divider(4, 'hand', 45, [('효율적 의사 소통 및 무전통제', '7점', 0)], N('30초', 0, '"지금까지 한 모든 지시가 무전으로 나갔습니다. 이제 그 무전만 따로 봅니다."'))
+slide('ph5', stcov(4, [bgv('command-v-st-bg5-a', '지휘대장이 무전기를 들고 지시한다. 뒤에 대원 두 명이 듣고 있다.')], [('np4l-b', '효율적 의사 소통 및 무전통제', 7, 0)], '배점 7점 · 행동지표 1개'), N('30초', 0, '"지금까지 한 모든 지시가 무전으로 나갔습니다. 이제 그 무전만 따로 봅니다." 아래 띠에서 지휘차가 옮겨 온 자리가 이 단계의 점수다.'), '30초', PH[4], 'zoom')
 ex('ex-radio', '③-1', IT[2][0][0], 7, 0, 'cmd', I10, [('네 박자 : 복창이 있어야 전달된 것이다', flow(['호출', '응답', '송신', '복창'], 1, (3,), 42)), ('급한 순서', flow([('leave', '1 대원 안전'), ('workers', '2 구조대상자'), ('roof', '3 현장 주요요소'), ('board', '4 전략 · 계획')], 1, (0,), 28)), ('무전망을 나눈다', flow([('order', '지휘망'), ('entry', '작전망'), ('staging', '지원망')], 0))], '짧게 말하고 %s, 급한 보고는 먼저 받는다' % B('되받아 확인하고'), HB + ' · SOP 107 (무선 통신)',
   N('2분', 4, '''(클릭 1) "부르고, 대답을 듣고, 보내고, 되받습니다. 중요한 내용일수록 복명복창합니다."
 (클릭 2) "무선 통신에도 우선순위가 있습니다. 대원 안전이 첫째입니다. 위험지역 대원의 긴급 보고가 오면 다른 무전을 멈춥니다."
@@ -634,7 +643,7 @@ slide('practice', back(still('hand'), .87) + head(C[2], '짝과 함께, 무전�
 끝나면 한 조만 앞에서 해 보게 하고 잘된 점 하나를 짚어 준다.''', '정해진 모범 문장은 없다. 점수를 매기지 않는 연습이다. 4번은 다음 단계의 내용을 미리 말해 보는 것이다.', HB + ' — 무선교신원칙 및 절차'), '5분', C[2])
 
 # --- 6단계
-divider(5, 'cho', 50, [('대응조직 구축 및 진행상황 관리', '10점', 1), ('평가 전반에 관한 사항(질의응답)', '10점', 0)], N('30초', 0, '"불길이 잡혔습니다. 여기서 서두르면 다시 위험해집니다."'))
+slide('ph6', stcov(5, [bgv('command-v-st-bg6-a', '불이 꺼진 공장을 지휘대장과 대원이 열화상카메라로 살피고, 두 대원이 잔불에 물을 쏜다.')], [('st-done-a', '대응조직 구축 및<br>진행상황 관리', 10, 1), ('one-b', '평가 전반에 관한 사항<br>(질의응답)', 10, 0)], '배점 20점 · 행동지표 1개 + 질의응답'), N('30초', 0, '"불길이 잡혔습니다. 여기서 서두르면 다시 위험해집니다."\n"위는 주요행동지표, 아래는 평가관의 질문에 답하는 자리입니다." 아래 띠에서 지휘차가 옮겨 온 자리가 이 단계의 점수다.'), '30초', PH[5], 'zoom')
 scene('sc-under', 'cho', 45, '초진 : 보고하고 바로 지시한다', C[1], [('불길이 잡힌 구역', .60, .40, 90, -180, 1), ('무너진 구역은 밖에서', .62, .62, 60, 170), ('방수를 줄이지 않고 지켜본다', .29, .50, -40, -210)], ['상황실에 초진 보고', '2차 인명검색', '잔불정리', '배연'], N('1분 30초', 2, '''불길이 잡히고 연기가 옅어졌다.
 묻기: "불길이 잡혔다. 끝난 것입니까?" 답을 듣고 넘긴다.
 (클릭 1) 불길이 잡힌 구역과 무너진 구역을 나눠 짚는다.

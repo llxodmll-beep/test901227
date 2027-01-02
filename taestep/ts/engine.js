@@ -1150,6 +1150,19 @@ const TS = (() => {
     sync(n, c, step) { const on = step >= (+c.step || 0) && !(+c.exit && step >= +c.exit); n.inert = !on && !!n.closest('.ts-live'); if (n._pk >= 0 && n._ps !== step) WG.pickcard.pick(n, c, -1); n._ps = step; },
     read: 1
   };
+  /* 누르면 현장의 그 자리만 밝게(spot · 2027-01-02 사용자 요청 16쪽): 설명 줄(b)을 누르면 s 의 네모들만 남고 나머지가 어두워진다.
+     cells = { b: [x, y, w, h], t(이름), s: [[x, y, w, h] …] } · keep = [x, y, w, h](늘 밝게 둘 설명 판). 같은 줄 · 바깥 · Esc · 다음 단계 = 되돌림 */
+  let spN = 0;
+  WG.spot = {
+    html(e) { const id = 'ts-sp' + (++spN), q = e.keep; return `<div class="pcd spt"><svg viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="${id}b"><feGaussianBlur stdDeviation="14"/></filter><mask id="${id}"><rect width="1920" height="1080" fill="#fff"/><g class="spt-h" fill="#000" filter="url(#${id}b)"></g>${q ? `<rect x="${+q[0]}" y="${+q[1]}" width="${+q[2]}" height="${+q[3]}" rx="12" fill="#000"/>` : ''}</mask></defs><rect class="spt-d" width="1920" height="1080" fill="#060A16" mask="url(#${id})"/></svg>${(e.cells || []).map((x, k) => { const b = x.b || [0, 0, 0, 0]; return `<button type="button" class="pcd-b" data-k="${k}" aria-pressed="false" style="left:${+b[0]}px;top:${+b[1]}px;width:${+b[2]}px;height:${+b[3]}px"><span>${E(x.t)}</span></button>`; }).join('')}</div>`; },
+    pick(n, c, k) { const x = (c.cells || [])[k]; n._pk = x ? k : -1; n.classList.toggle('spt-on', !!x); n.querySelectorAll('.pcd-b').forEach((b, i) => { b.classList.toggle('sel', i === n._pk); b.setAttribute('aria-pressed', i === n._pk); });
+      if (x) n.querySelector('.spt-h').innerHTML = (x.s || []).map(r => `<rect x="${+r[0]}" y="${+r[1]}" width="${+r[2]}" height="${+r[3]}" rx="26"/>`).join(''); },
+    init(n, c) { const P = k => WG.spot.pick(n, c, k); n._pk = -1;
+      n.addEventListener('click', ev => { const b = ev.target.closest('.pcd-b'); if (b) { ev.stopPropagation(); P(+b.dataset.k === n._pk ? -1 : +b.dataset.k); if (ev.detail) b.blur(); } else if (n._pk >= 0) { ev.stopPropagation(); P(-1); } });
+      n.addEventListener('keydown', ev => { if (ev.target.closest('.pcd-b') && (ev.key === 'Enter' || ev.key === ' ')) ev.stopPropagation(); });
+      addEventListener('keydown', ev => { if (ev.key !== 'Escape' || n._pk < 0 || n.inert || !n.isConnected || !n.closest('.is-active')) return; ev.preventDefault(); ev.stopImmediatePropagation(); P(-1); }, true); },
+    sync(n, c, step) { const on = step >= (+c.step || 0) && !(+c.exit && step >= +c.exit); n.inert = !on && !!n.closest('.ts-live'); if (n._pk >= 0 && n._ps !== step) WG.spot.pick(n, c, -1); n._ps = step; }
+  };
   /* 휴대폰 세로 읽기 보기: 누르는 장치(read)를 손가락 크기로 따로 만들어 준다 */
   function wgRead(e) { const k = WG[e && e.kind]; if (!k || !k.read) return null; const d = document.createElement('div'); d.className = 'pkg-rd'; d.innerHTML = wgHtml(e); const n = d.firstChild; n._init = 1; k.init(n, wgCfg(n)); return d; }
   function wgHtml(e) { const k = WG[e.kind]; const cfg = Object.assign({}, e); delete cfg.html; const h = k ? k.html(e) : '', a = altOf(e); return `<div class="ts-wg wg-${E(e.kind || '')}" data-kind="${E(e.kind || '')}" data-cfg="${E(JSON.stringify(cfg))}"${a ? ` role="${/<(button|input|select|a)\b/.test(h) ? 'group' : 'img'}" aria-label="${E(a)}"` : ''}>${h}</div>`; }   // 설명 글: 누르는 단추가 든 장치는 단추까지 읽히게 group
