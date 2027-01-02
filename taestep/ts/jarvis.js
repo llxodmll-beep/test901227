@@ -184,7 +184,7 @@
   /* ── 교안 목록(실제 값) ── */
   let decks = [], picks = [], last = null; const mine = () => decks.filter(x => !guest() || (window.TSAccess || TSAccess).guestCan(x.folder));
   const got = fetch('decks/index.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => { decks = j.items || []; }).catch(() => { });
-  const play = x => { last = x; byVoice = false; reply(`${x.title}, 발표 화면을 엽니다.`, '', null, () => { location.href = 'play.html?deck=' + encodeURIComponent(x.id); }); };
+  const play = x => { last = x; byVoice = false; reply(`${x.title}, 발표 화면을 엽니다.`, '', null, () => { location.href = 'play.html?deck=' + encodeURIComponent(x.id) + '&back=./'; }); }; /* 메인에서 연 발표는 메인으로 돌아온다(play.html 의 TSBack) */
   const flat = s => s.replace(/[\s·「」()\[\]?!.,~-]/g, '').toLowerCase(), DROP = /^(교안|교안을|교안좀|교육안|슬라이드|발표|발표해|발표하자|시작|시작해|시작하자|틀어|틀어줘|열어|열어줘|열어봐|찾아|찾아줘|찾아봐|검색|검색해|보여|보여줘|줘|좀|해줘|해|관련|있어|있나|뭐|있는|화면|화면으로)$/;
   const seek = t => { const w = t.split(/\s+/).map(x => x.replace(/[?!.,]/g, '')).filter(x => x && !DROP.test(x)).map(x => x.length > 2 ? x.replace(/(을|를|은|는|이|가|의|으로|로)$/, '') : x); if (!w.length) return null; const l = mine().map(x => [x, w.filter(k => flat(x.title).includes(flat(k))).length]).filter(x => x[1] === w.length).map(x => x[0]); return { w: w.join(' '), l }; };
   const day = m => { const d = new Date(m); return m && !isNaN(d) ? `${d.getMonth() + 1}월 ${d.getDate()}일` : ''; }, newest = () => mine().slice().sort((a, b) => (b.modified || '').localeCompare(a.modified || ''));
