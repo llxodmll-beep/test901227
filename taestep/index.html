@@ -18,7 +18,7 @@ window.TSPre=(()=>{const m={},at=Date.now();['admin.json','decks/index.json','de
     <div class="jv-nm" id="jv-nm" aria-hidden="true"><b></b><span></span></div>
   </div>
   <button type="button" class="jv-ai" id="jv-ai" aria-label="말로 시키기" title="눌러서 말하기 (V)"><canvas id="jv-core" aria-hidden="true"></canvas><span id="jv-as">눌러서 말하기</span></button>
-  <header class="jv-hd"><img src="icon-gate-96.webp" alt=""><b>TAESTEP</b><i class="sp"></i><button type="button" class="jv-vo jv-ga" id="jv-ga" hidden>AI 연결</button><button type="button" class="jv-vo" id="jv-vo">목소리 켬</button><div id="gateSw" class="hm-mode gate-sw" hidden></div></header>
+  <header class="jv-hd"><img src="icon-gate-96.webp" alt=""><b>TAESTEP</b><i class="sp"></i><button type="button" class="jv-vo jv-fd" data-find aria-haspopup="dialog" aria-label="바로 찾기" title="바로 찾기 — 교안 · 메뉴 (Ctrl K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>바로 찾기</span><kbd>Ctrl K</kbd></button><button type="button" class="jv-vo jv-ga" id="jv-ga" hidden>AI 연결</button><button type="button" class="jv-vo" id="jv-vo">목소리 켬</button><div id="gateSw" class="hm-mode gate-sw" hidden></div></header>
   <h1 class="jv-tt">현장을 지휘하는 힘, <span>한 걸음씩</span></h1>
   <div class="jv-ck" id="jv-ck" aria-hidden="true"></div>
   <section class="jv-sy"><p id="jv-ln" aria-live="polite"></p><small id="jv-sb"></small><div class="jv-td" id="jv-td" hidden></div><a id="gateResume" class="gate-resume" hidden></a><div class="jv-op" id="jv-op"></div></section>
@@ -55,7 +55,7 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',go);else 
     <div class="hm-foot"><a href="device.html">이 기기 점검</a> · <a href="#" id="lnInstall">앱 설치 안내</a></div>
   </aside>
   <main class="hm-main">
-    <div class="hm-head"><h1 id="viewTitle">전체 교안</h1><span id="count" class="muted"></span><span class="sp"></span>
+    <div class="hm-head"><i class="tf-rl tf-sp" aria-hidden="true" style="background-image:url(ts/art/spin-deck-t.webp)"></i><h1 id="viewTitle">전체 교안</h1><span id="count" class="muted"></span><span class="sp"></span>
       <span class="hm-lab" aria-hidden="true">정렬</span><select id="sort" class="hm-sel" aria-label="정렬"><option value="new">최근 수정순</option><option value="name">이름순</option><option value="big">장 수 많은 순</option></select>
       <span class="hm-lab" aria-hidden="true">보기</span><span class="hm-seg" role="group" aria-label="보기"><button id="vCard" title="카드 보기"><svg class="hi" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button id="vTable" title="표 보기"><svg class="hi" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></span></div>
     <div id="accNote" class="acc-note" hidden></div>
@@ -74,6 +74,6 @@ const sc=v.sc.map(([i,t,l])=>[i<0?o:o.querySelectorAll('*')[i],t,l]);let first=1
 const hold=()=>{if(!o.isConnected)return;put();requestAnimationFrame(hold)};requestAnimationFrame(hold); /* 글꼴이 들어와 줄이 바뀌어도 같은 자리 */
 const off=()=>{o.remove();window.TSSnap=null};window.TSSnap={el:o,off};addEventListener('hashchange',off,{once:true});setTimeout(off,6000)})();
 </script><i id="hmParsed" hidden></i>
-<script src="ts/icons.js"></script><script src="ts/engine.js"></script><script src="ts/store.js"></script><script src="ts/access.js"></script><script src="ts/ask.js"></script><script src="ts/export.js"></script><script src="ts/home.js"></script><script src="ts/menu.js" data-cur="deck"></script>
+<script src="ts/icons.js"></script><script src="ts/engine.js"></script><script src="ts/store.js"></script><script src="ts/access.js"></script><script src="ts/ask.js"></script><script src="ts/export.js"></script><script src="ts/home.js"></script><script src="ts/menu.js" data-cur="deck"></script><script src="ts/find.js"></script>
 </body>
 </html>

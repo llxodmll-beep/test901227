@@ -186,3 +186,11 @@
 @keyframes jvHz { to { transform: translate3d(calc(var(--t) * -1), 0, 0); } }
 @media (max-width: 700px) { .jv-hz i { opacity: .24; } .jv-hz i + i { opacity: .18; } .jv-hz div i { opacity: .34; } }
 @media (prefers-reduced-motion: reduce) { .jv-hz i { animation: none; } }
+
+/* 머리줄 「바로 찾기」 · 최근에 고친 교안의 표지(2027-01-02 사용자 요청 「인터페이스를 좀 더 멋지면서 효율적으로」) */
+.jv-fd { display: inline-flex; align-items: center; gap: 8px; } .jv-fd svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; } .jv-fd kbd { font: inherit; font-size: 14px; font-weight: 600; color: #A9A9A5; }
+.jv-hp button.im { position: relative; box-sizing: border-box; height: 48px; padding: 0 0 0 70px; font-size: 15px; line-height: 1.3; white-space: normal; word-break: keep-all; } .jv-hp button.im small { display: none; } .jv-hp button.im .pv { position: absolute; left: 0; top: 50%; width: 60px; height: 34px; margin-top: -17px; object-fit: cover; border-radius: 4px; transition: scale .18s; } .jv-hp button.im:hover .pv { scale: 1.08; }
+@media (min-width: 1700px) and (min-height: 900px) { .jv-hp button.im { height: 64px; padding-left: 96px; font-size: 18px; white-space: nowrap; } .jv-hp button.im small { display: block; } .jv-hp button.im .pv { width: 84px; height: 47px; margin-top: -24px; } }
+@media (max-width: 900px), (max-height: 520px) { .jv-fd kbd { display: none; } } @media (pointer: coarse) { .jv-fd kbd { display: none; } }
+@media (max-width: 700px) { .jv-hd .jv-fd { position: static; padding: 0; width: 44px; justify-content: center; } .jv-fd span { display: none; } }
+@media (prefers-reduced-motion: reduce) { .jv-hp button.im .pv { transition: none; } }

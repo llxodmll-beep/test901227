@@ -183,7 +183,7 @@ html body nav.tabs button .cnt{font-size:14px}
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script><script src="ts/ask.js"></script>
-<script src="ts/menu.js" data-cur="ictc"></script><script src="ts/holo.js" defer></script>
+<script src="ts/menu.js" data-cur="ictc"></script><script src="ts/find.js"></script><script src="ts/holo.js" defer></script>
 <link rel="stylesheet" href="ts/ictc-sys.css"><link rel="stylesheet" href="ts/ictc-year.css"><link rel="stylesheet" href="ts/ictc-rule.css"><link rel="stylesheet" href="ts/people-viz.css"><link rel="stylesheet" href="ts/dialogs.css"><script src="ts/people-viz.js"></script>
 <script src="ts/ictc-parse.js"></script>
 <script>/* 자료를 읽는 동안 빈 틀이 먼저 보였다가 내용이 밀고 들어오지 않게, 첫 그리기까지 아래쪽을 감춘다(2026-12-31 사용자 요청). 0.4초 넘게 걸리면 가운데에 「불러오는 중」, 잘못돼도 6초 뒤에는 보인다 */document.documentElement.classList.add('bt-wait');window.TSShow=function(){requestAnimationFrame(function(){document.documentElement.classList.remove('bt-wait')})};setTimeout(TSShow,6000)</script>
@@ -365,7 +365,8 @@ function vHome(){const t=D.tot,lv=D.levels;
   const rd=`<section class="card c7"><h2>회차별 평가 결과</h2><div class="tw">${roundTable()}</div></section>`;
   const nx=`<section class="card c5"><h2>다가오는 일정 <small>${S.plan?S.plan.year+'년 운영계획':''}</small></h2>${nextList(5)}</section>`;
   const og=`<section class="card c12"><h2>소속별 현황 <small>가장 최근 명단의 소속 기준 · 실인원</small></h2>${orgBars()}</section>`;
-  return k+`<div class="grid">${ICTCRule.home()}${eduRuns(D.eduSets,lv.filter(l=>l.eduN),1)}${fn}${td}${rd}${nx}${og}</div><p class="note" style="text-align:right;margin-top:12px"><button class="btn sm" data-act="copy">현황 글로 복사</button></p>`;
+  const nt=today(),n1=S.plan&&S.plan.items.find(x=>x.e>=nt),hl=n1?(n1.s<=nt?`<b>지금 진행 중</b> · ${esc(itName(n1))}`:`다음 일정 <b>D-${Math.round((Date.parse(n1.s)-Date.parse(nt))/864e5)}</b> · ${esc(itName(n1))}`):'현장지휘관 자격인증 교육 · 평가 현황';
+  return TSHead('ictc','현장지휘관 자격인증',hl,'<button class="p" type="button" data-tab="people">인원 찾기</button><button type="button" data-tab="plan">연간 일정</button>')+k+`<div class="grid">${ICTCRule.home()}${eduRuns(D.eduSets,lv.filter(l=>l.eduN),1)}${fn}${td}${rd}${nx}${og}</div><p class="note" style="text-align:right;margin-top:12px"><button class="btn sm" data-act="copy">현황 글로 복사</button></p>`;
 }
 function roundTable(){if(!D.rounds.length)return '<p class="mut">넣은 평가 자료가 없습니다.</p>';const t=D.tot;
   return `<table class="rt"><thead><tr><th>과정</th><th>회차</th><th>시기</th><th class="r">접수</th><th class="r">응시</th><th class="r">결시</th><th class="r">합격</th><th class="r">불합격</th><th class="r">합격률</th><th style="min-width:110px"></th></tr></thead><tbody>${D.rounds.map(r=>`<tr><td>${esc(r.level)}</td><td>제${r.no}회</td><td class="num">${r.year?`${r.year}. ${r.month}.`:''}</td><td class="r" data-l="접수">${fmt(r.applied)}</td><td class="r" data-l="응시">${fmt(r.sat)}</td><td class="r" data-l="결시">${fmt(r.absent)}</td><td class="r" data-l="합격">${r.pass?`<button class="lnk" data-set="r:${esc(r.level)}|${r.no}" aria-label="${esc(r.level)} 제${r.no}회 합격자 ${r.pass}명 명단 보기"><b>${fmt(r.pass)}</b></button>`:`<b>${fmt(r.pass)}</b>`}</td><td class="r" data-l="불합격">${fmt(r.fail)}</td><td class="r rate">${r.sat==null?'결과 전':pct(r.pass,r.sat)}</td><td class="bar">${r.sat&&r.pass!=null?`${CV.mini(r.pass,r.fail)}`:''}</td></tr>`).join('')}
@@ -567,6 +568,7 @@ async function boot(){
   if(f===undefined){$('#main').innerHTML='<section class="card empty"><h3>내용을 불러오지 못했습니다</h3><p>인터넷 연결을 확인한 뒤 새로 고쳐 주세요.</p></section>';setSave('연결 실패',true);return}
   await applyFile(f);render();setSave(lockedOut?'열쇠가 맞지 않습니다':(S.sets.length||S.plan||S.sys||S.imgs.length?'관리자 · 자료를 넣은 뒤 [저장]':'자료를 넣어 주세요'),lockedOut);
   if(!lockedOut)await Draft.open();
+  const byHash=()=>{const t=(location.hash.match(/^#tab-(\w+)$/)||[])[1];if(t&&TABS.some(x=>x[0]===t)&&!lockedOut)go(t)};byHash();addEventListener('hashchange',byHash);
   if(location.hash==='#plan'&&D)go('plan');
   if(location.hash==='#same'&&D&&(D.dups.length||S.same.length))go('people',{f:'dup'});
   let dragN=0;const hasF=e=>e.dataTransfer&&[...e.dataTransfer.types].includes('Files');

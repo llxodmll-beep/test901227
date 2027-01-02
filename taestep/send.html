@@ -117,7 +117,7 @@ html body{word-break:keep-all;overflow-wrap:anywhere}
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
-<script src="ts/menu.js" data-cur="send"></script><script src="ts/holo.js" defer></script>
+<script src="ts/menu.js" data-cur="send"></script><script src="ts/find.js"></script><script src="ts/holo.js" defer></script>
 <script src="ts/send-preview.js"></script><script src="ts/ask.js"></script>
 </head>
 <body>
@@ -309,6 +309,7 @@ function paint(){const m=$('#main');if(!m.dataset.ready)return;paintNote();queue
   $('#incN').textContent=todo.length?'새로 '+todo.length+'개':inc.length?'모두 받음':'';$('#allGo').hidden=todo.filter(x=>x.text==null).length<2;$('#doneGo').hidden=!done.length;
   $('#out').innerHTML=failed.slice().reverse().map(q=>`<div class="it bad"><span class="tag" style="--c:${kind({name:q.file.name})[1]}">${esc(kind({name:q.file.name})[0])}</span><div class="meta"><div class="nm">${esc(q.file.name)}</div><div class="sub">못 보냄 · ${fsize(q.file.size)} · ${esc(q.err)}</div></div><div class="acts"><button class="btn sm pri" type="button" data-again="${q.id}">다시 보내기</button><button class="x" type="button" data-drop="${q.id}">빼기</button></div></div>`).join('')+queue.map(q=>`<div class="it">${thumbs[q.id]?`<span class="tag img" style="background-image:url('${thumbs[q.id]}')"></span>`:`<span class="tag" style="--c:${kind({name:q.file.name})[1]}">${esc(kind({name:q.file.name})[0])}</span>`}<div class="meta"><div class="nm">${esc(q.file.name)}</div><div class="sub">${fsize(q.file.size)} · ${esc(q.state)}</div><div class="bar"><i style="width:${Math.round(q.done*100)}%"></i></div></div></div>`).join('')+outNew.slice().reverse().map(it=>row(it,true)).join('')+inner('took','다른 기기가 받아 간 것',outOld.slice().reverse(),true,queue.length+outNew.length);
   $('#outCard').hidden=!(queue.length||out.length||failed.length);$('#outN').textContent=(queue.length+out.length)+'개'+(failed.length?` · 못 보냄 ${failed.length}개`:'');$('#incN').classList.toggle('new',!!todo.length);if(queue.length&&!foldTmp.out){foldTmp.out=1;foldPaint()}
+  {const h=$('#hdLine'),s=!BOX.sha&&!inc.length&&!out.length?'다른 기기로 파일 · 그림 · 글을 보냅니다':todo.length?`<b>새로 받을 것 ${todo.length}개</b> · ${esc(todo[todo.length-1].text!=null?'글':todo[todo.length-1].name)}`:'새로 받을 것이 없습니다';if(h&&h.innerHTML!==s)h.innerHTML=s}
   document.title=(todo.length?`(${todo.length}) `:'')+'전송함 · TAESTEP';
   const fresh=todo.filter(x=>!seen.has(x.id));
   if(fresh.length&&document.hidden&&window.Notification&&Notification.permission==='granted'){try{const n=new Notification('전송함에 새로 도착 '+fresh.length+'개',{body:fresh.map(x=>x.text!=null?'글: '+x.text.slice(0,40):x.name).slice(0,3).join('\n'),tag:'taestep-send'});n.onclick=()=>{window.focus();n.close()}}catch(e){}}
@@ -322,7 +323,7 @@ function foldPaint(){const m=foldGet();document.querySelectorAll('.card[data-fk]
 function foldInit(){document.querySelectorAll('.card[data-fk]').forEach(c=>{const h=c.querySelector('h2'),b=document.createElement('button');b.type='button';b.className='fd';b.append(h.childNodes[0]);const tt=document.createElement('span');tt.textContent=h.childNodes[0].textContent.trim();h.childNodes[0].remove();b.append(tt);b.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>');h.prepend(b);
   b.onclick=()=>{const k=c.dataset.fk,m=foldGet();m[k]=c.classList.contains('shut')?1:0;foldTmp[k]=0;try{localStorage.setItem(FK,JSON.stringify(m))}catch(e){}foldPaint()}});foldPaint()}
 function shell(){const m=$('#main');m.dataset.ready='1';
-  m.innerHTML=`<div class="banner" id="tok" hidden></div>
+  m.innerHTML=`${TSHead('send','전송함','<span id="hdLine">확인하는 중…</span>')}<div class="banner" id="tok" hidden></div>
   <section class="card" data-fk="send"><h2><i class="no">1</i>보내기 <span class="n">파일 · 그림 · 글</span></h2><div class="drop" id="drop"><div class="sendnote" id="note" hidden></div><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0-5 5m5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
     <div class="big">보낼 파일<span class="pc">을 여기로 끌어다 놓기</span></div><div class="muted pc">또는 Ctrl+V 로 붙여 넣기 (캡처한 그림도 됩니다)</div>
     <div class="row"><button class="btn pri" id="pickGo" type="button">파일 고르기</button></div>
