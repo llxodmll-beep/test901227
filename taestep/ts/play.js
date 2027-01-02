@@ -29,7 +29,7 @@
   /* 갈림길의 결과 장(of = 갈라져 나온 장의 id · 2026-12-27): 쪽 번호는 갈라진 장의 번호를 그대로 쓰고 전체 쪽수에 넣지 않는다 — 고른 자리에서 상황이 이어지는 것으로 보이게 */
   const OF = i => S[i].of ? S.findIndex(x => x.id === S[i].of) : -1, AX = S.map((s, i) => i).filter(i => S[i].apx), NO = i => S[i].apx ? '부록 ' + (AX.indexOf(i) + 1) : (OF(i) >= 0 ? OF(i) : i) + 1, NT = S.filter((s, i) => OF(i) < 0 && !s.apx).length; // apx = 맨 뒤에 숨겨 둔 부록(2026-12-28): 쪽수에 넣지 않고 「부록 1」로 부른다
   const ch = 'BroadcastChannel' in window && !ALONE ? new BroadcastChannel('taestep:' + id) : null;
-  const back = () => { if (ALONE) return; if (EMBED) return parent.postMessage({ type: 'taestep-play-close', slide: cur + 1 }, location.origin); const u = q.get('from') === 'studio' ? `studio.html?deck=${encodeURIComponent(id)}${location.hash}` : './#slides'; if (window.TSLeave) TSLeave(u); else location.href = u; };
+  const back = () => { if (ALONE) return; if (EMBED) return parent.postMessage({ type: 'taestep-play-close', slide: cur + 1 }, location.origin); const u = window.TSBack ? TSBack(q) : './#slides'; if (window.TSLeave) TSLeave(u); else location.href = u; };
   let cur = -1, step = 0, ended = false;
 
   /* ---------- PDF 인쇄 ---------- */

@@ -5,11 +5,13 @@
 <meta name="color-scheme" content="dark"><style>@media screen{html{background:#121314}}</style><script src="ts/compat.js"></script><meta name="theme-color" content="#0B1B33"><link rel="icon" href="icon-gate.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-gate-apple-180.png"><link rel="manifest" href="manifest.webmanifest"><link rel="preload" href="ts/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="ts/fonts.css"><link rel="stylesheet" href="ts/engine.css"><link rel="stylesheet" href="ts/app.css?v=68">
 <title>TAESTEP 발표</title>
 <script>/* 교안을 여는 중에도 ESC 가 바로 듣게(2026-12-31): play.js 가 준비되면(TSPlayOn) 그쪽이 맡는다 */
+/* 「바로 찾기」로 연 발표는 찾던 화면으로 돌아간다(play.html?…&back=). 우리 화면 주소만 받는다 */
+window.TSBack=function(q){if(q.get('from')==='studio')return 'studio.html?deck='+encodeURIComponent(q.get('deck')||'')+location.hash;var b=q.get('back')||'';return /^(\.\/|(drone|doc|ictc|indoor|send|library|skins|manual)\.html)(#[\w-]*)?$/.test(b)?b:'./#slides'};
 window.TSLeave=function(u){if(window.TSGone)return;window.TSGone=1;var d=document,o=d.createElement('div');o.className='play-leave';o.setAttribute('role','status');o.innerHTML='<i></i>나가는 중';(d.body||d.documentElement).appendChild(o);
 [].forEach.call(d.querySelectorAll('video,audio'),function(v){try{v.pause()}catch(e){}});try{window.stop()}catch(e){} /* 받고 있던 그림 · 영상이 다음 화면을 늦추지 않게 */
 var k=0,f=function(){if(!k){k=1;location.href=u}};requestAnimationFrame(function(){setTimeout(f,0)});setTimeout(f,120)}; /* 어두워진 화면을 한 번 그린 뒤에 옮긴다 */
 addEventListener('pageshow',function(e){if(!e.persisted)return;window.TSGone=0;var o=document.querySelector('.play-leave');if(o)o.remove()});
-addEventListener('keydown',function(e){if(window.TSPlayOn||e.key!=='Escape'||e.isComposing||parent!==window||document.querySelector('.modal:not([hidden])'))return;e.preventDefault();var q=new URLSearchParams(location.search);TSLeave(q.get('from')==='studio'?'studio.html?deck='+encodeURIComponent(q.get('deck')||'')+location.hash:'./#slides')});</script>
+addEventListener('keydown',function(e){if(window.TSPlayOn||e.key!=='Escape'||e.isComposing||parent!==window||document.querySelector('.modal:not([hidden])'))return;e.preventDefault();var q=new URLSearchParams(location.search);TSLeave(TSBack(q))});</script>
 </head>
 <body class="play">
 <div id="wrap"><div id="stage" class="ts-stage ts-live"></div></div>
