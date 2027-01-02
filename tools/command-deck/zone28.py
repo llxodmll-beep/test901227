@@ -3,7 +3,7 @@
 import sys, os, cv2, math, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); from zone_tape import Tape, knot
-cv2.setNumThreads(1); S = '/tmp/claude-0/s/181949613437/scratchpad/z8/'; F = np.float32; W, H, H2, FPS = 1456, 1080, 1092, 30; K = W / 1448; TP = 6.2832; w8 = TP / 8
+cv2.setNumThreads(1); S = '/tmp/claude-0/s/181949613437/scratchpad/z29/s/'; F = np.float32; W, H, H2, FPS = 1456, 1080, 1092, 30; K = W / 1448; TP = 6.2832; w8 = TP / 8
 TA, XF, T0 = 6.4, .4, 9.4; NF = int(round((T0 + 8) * FPS)); ss = lambda u: u * u * (3 - 2 * u); E = lambda t, a, b: float(ss(min(1, max(0, (t - a) / (b - a)))))
 rd = lambda f: F(cv2.resize(cv2.imread(S + f), (W, H2), interpolation=cv2.INTER_LANCZOS4)); Y, X = np.mgrid[0:H2, 0:W].astype(F); bl = lambda m, s: cv2.GaussianBlur(F(m), (0, 0), s)
 def reg(Ps, b): m = np.zeros((H2, W), F); [cv2.fillPoly(m, [np.int32(np.array(P) * K)], 1.) for P in Ps]; return bl(m, b) if b else m
@@ -71,7 +71,7 @@ TO = Live(P0, [[(926, 338), (926, 270), (950, 240), (1002, 240), (992, 338)], [(
 IN = [(275, 324), (76, 714), (1373, 714), (1159, 316)]; OU = [(0, 760), (8, 882), (1446, 882), (1449, 760)]
 def along(P, n=500): P = np.array(P, float); d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; u = np.linspace(0, d[-1], n); return np.c_[np.interp(u, d, P[:, 0]), np.interp(u, d, P[:, 1])] * K
 DF = np.clip(bl(np.abs(P1 - P0).max(2), .8) / 14 - .5, 0, 1); DG = bl(np.abs(P1 - P0).max(2), .8); DG = cv2.morphologyEx(np.uint8(DG > 30), cv2.MORPH_CLOSE, np.ones((5, 5))); grp = lambda b: np.clip(bl(DG * reg([b], 0), .9) * 1.15, 0, 1)[..., None]
-CP, OF, CZ, PC = grp(box(350, 740, 635, 846)), grp(box(975, 765, 1085, 866)), grp(box(1185, 901, 1350, 1002)), grp(box(66, 985, 285, 1082))
+CP, OF, CZ, PC = grp(box(350, 740, 635, 846)), grp(box(975, 765, 1130, 870)), grp(box(1185, 901, 1350, 1002)), grp(box(66, 985, 285, 1082))
 def conesmask(P): m = np.zeros((H2, W), np.uint8); cv2.polylines(m, [np.int32(along(P))], False, 255, 34); return m
 CM = [np.clip(bl(DF * (conesmask(P) > 0), .8) * 1.3, 0, 1) for P in (IN, OU)]
 def rope(o, Q, hh):      # 옆으로 뻗은 띠: 바닥 그림자 · 노란 띠 · 눌려 보이는 글자, 멀수록 가늘게
@@ -121,10 +121,12 @@ def top(t):
         for j in range(int((y1 - y0) / 20)): d.line((x0, y0 + 20 * j, x0, y0 + 20 * j + 12), fill=c, width=4)
         d.polygon([(x0, y0 - 8), (x0 - 10, y0 + 10), (x0 + 10, y0 + 10)], fill=c); d.polygon([(x0, y1 + 8), (x0 - 10, y1 - 10), (x0 + 10, y1 - 10)], fill=c)
         tag(im, *w(1068, 585), '무너져도 닿지 않게', E(t, 1.9, 2.3), NV, 32)
-    tag(im, *w(560, 585), '위험구역', E(t, 1.6, 2.0), RD_, 36); tag(im, *w(190, 656), '제1통제선', E(t, 1.2, 1.5), OG, 34); tag(im, *w(150, 826), '제2통제선', E(t, 2.8, 3.1), OG, 34); tag(im, *w(735, 800), '현장지휘소', E(t, 3.5, 3.8), NV, 34); tag(im, *w(1052, 948), '시민은 선 밖', E(t, 4.3, 4.6), NV, 34); tag(im, 128, 48, '한눈에 보기', E(t, .1, .4), NV, 36)
+    tag(im, *w(560, 585), '위험구역', E(t, 1.6, 2.0), RD_, 36); tag(im, *w(190, 656), '제1통제선', E(t, 1.2, 1.5), OG, 34); tag(im, *w(150, 826), '제2통제선', E(t, 2.8, 3.1), OG, 34); tag(im, *w(735, 800), '현장지휘소', E(t, 3.5, 3.8), NV, 34); tag(im, *w(1236, 815), '제2통제선은 경찰', E(t, 4.3, 4.6), NV, 32); tag(im, *w(1052, 948), '시민은 선 밖', E(t, 4.6, 4.9), NV, 34); tag(im, 128, 48, '한눈에 보기', E(t, .1, .4), NV, 36)
     return F(np.array(im)[..., ::-1])
-def frame(n):
+TS_ = 5.5      # 위에서 본 장면은 여기서 멈춰 되풀이하고, 눈높이 장면은 둘째 영상(2027-01-02 사용자 요청 「통제선 이미지 나올 때 멈추고 클릭하면 질문」)
+def frame(n, a=False):
     t = n / FPS
+    if a: return np.uint8(np.clip(top(t)[:H], 0, 255))
     if t < TA - XF: o = top(t)
     elif t < TA:      # 아래로 내려가듯 번지며 바뀐다
         k = E(t, TA - XF, TA); b = lambda a, q: cv2.blur(cv2.blur(F(a), (1, q)), (1, q)); q = lambda s: 1 + 2 * int(60 * s); o = b(top(t), q(k)) * (1 - k) + b(np.clip(ground(t - TA + XF), 0, 255), q(1 - k)) * k
@@ -133,8 +135,8 @@ def frame(n):
 if __name__ == '__main__':
     os.makedirs(S + 'o', exist_ok=True)
     if sys.argv[1] == 'still': q = [cv2.resize(frame(int(float(t) * FPS)), (936, 694), interpolation=cv2.INTER_AREA) for t in sys.argv[2:]]; q += [q[0] * 0] * (-len(q) % 2); cv2.imwrite(S + '../out/k.jpg', np.vstack([np.hstack(q[k:k + 2]) for k in range(0, len(q), 2)]), [1, 92]); print(NF, T0)
-    else:
-        a, b = map(int, sys.argv[1:3])
-        for n in range(a, NF, b):
-            f = S + f'o/{n:04d}.png'
-            if not os.path.exists(f): cv2.imwrite(f + '.tmp.png', frame(n), [16, 1]); os.replace(f + '.tmp.png', f)
+    else:      # python zone28.py <A|B> <몇째> <갈래 수>
+        A_ = sys.argv[1] == 'A'; a, b = map(int, sys.argv[2:4]); n0, n1 = (0, int((TS_ + 8) * FPS)) if A_ else (int(round((TA - XF) * FPS)), NF); D_ = S + '../o%s/' % sys.argv[1]; os.makedirs(D_, exist_ok=True)
+        for n in range(n0 + a, n1, b):
+            f = D_ + f'{n - n0:04d}.jpg'
+            if not os.path.exists(f): cv2.imwrite(D_ + f'tmp{a}.jpg', frame(n, A_), [1, 97]); os.replace(D_ + f'tmp{a}.jpg', f)

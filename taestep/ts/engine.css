@@ -1367,6 +1367,11 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .pkg-rd .pcd-p { position: static; width: auto !important; padding: 10px 14px 12px; border-width: 2px; border-radius: 8px; } .pkg-rd .pcd-h { display: none; } .pkg-rd .pcd-p ul { margin: 0; padding: 0; border: 0; } .pkg-rd .pcd-p li { font-size: 17px; padding: 4px 0 4px 16px; letter-spacing: -.02em; } .pkg-rd .pcd-p li::before { left: 1px; top: 13px; width: 6px; height: 6px; }
 @media (prefers-reduced-motion: reduce) { .pcd-p, .pcd-p li { animation: none; } .pcd-b { transition: none !important; } }
 
+/* 누르면 그 자리만 밝게(spot · 2027-01-02) */
+.spt svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .spt-d { opacity: 0; transition: opacity .35s; } .spt-on .spt-d { opacity: .8; }
+.spt .pcd-b.pcd-b { border-width: 2px; } .spt .pcd-b.sel { border: 3px solid #F0863A; background: rgba(240, 134, 58, .2); box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .spt-d { transition: none; } }
+
 /* ── 손글씨 표시(도형 penO · penX · penV · penArrow) · 사진 비교 밀기(장치 compare) — 2026-12-31 ── */
 .ts-pen { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .ts-live .ts-slide.is-active .ts-el:is(.in, .on):not(.quick) .ts-pen path { stroke-dasharray: 1; animation: c-draw .55s cubic-bezier(.45, 0, .25, 1) backwards; }
