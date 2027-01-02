@@ -1484,3 +1484,6 @@ body.home .deck-grid .deck .row .btn.pri { padding: 0 16px; }
 @media (min-width: 761px) and (max-width: 1340px) { body.studio .tools > button[data-fg] { padding: 0 4px; } }
 @media (min-width: 1800px) { body.studio .tools { gap: 2px; } body.studio .tools > button[data-fg] { padding-left: 8px; padding-right: 8px; } }
 @media (min-width: 1800px) and (max-width: 1999px) { body.studio .tools > button[data-fg] { padding-left: 5px; padding-right: 5px; } }
+
+/* 화면 통일 (2027-01-02): 교안 목록 카드에 남아 있던 그림자를 뺀다(카드는 그림자 없이 — 앱 화면 꾸밈 기준 3) */
+body.home .deck-grid .deck, body.home .deck-grid .deck:hover { box-shadow: none; }

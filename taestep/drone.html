@@ -554,6 +554,9 @@ html body a.nav-ghost{display:flex;padding:7px 10px 7px 24px;font-size:16px;colo
 html body{word-break:keep-all;overflow-wrap:anywhere}html body nav.side .btn.btn{font-size:14px}
 /* 작은 글자 기준: 앱 화면의 글자는 14px 이상(2027-01-01 사용자 요청). small 은 부모 크기에 따라 11px 대로 줄어 따로 정해 둔다 */
 @media screen{small{font-size:max(14px,.83em)}}
+
+/* 화면 통일 (2027-01-02 「더 멋지게」): 머리줄 [저장]을 문서 · 센터처럼 밝은 무채색으로(주황은 주의 · 관리자 표시에만) */
+header.top .btn.primary{background:#DEDEDC;border-color:#DEDEDC;color:#121314}header.top .btn.primary:hover{background:#EDEDEB}header.top .btn.primary:disabled{background:#3A3A3B;border-color:#3A3A3B;color:#9C9C99}
 </style>
 </head>
 <body>
