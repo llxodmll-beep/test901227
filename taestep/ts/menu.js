@@ -278,8 +278,9 @@ html.is-guest .t2 .tsm-ls.tsm-ls{grid-template-columns:minmax(150px,.5fr) repeat
 /* 글쇠 초점 테두리는 칸 안쪽에 — 칸 사이에 틈이 없어 밖으로 그리면 위아래 칸을 덮는다(16회차) */
 html .tsm-side.t2 .tsm-ls .tsm-it.tsm-it:focus-visible{outline-offset:-2px}@media (max-width:700px){html .t2 .tsm-ar{display:none}}
 @media (prefers-reduced-motion:reduce){html .tsm-side.t2 .tsm-pan{transition:none}}`; document.head.appendChild(st9);
+  window.TSMenuList = groups.flatMap(g => g[1]); window.TSMenuCur = cur; window.TSMini = k => mini(k); /* 바로 찾기(ts/find.js)가 쓴다 */
   const here = groups.flatMap(g => g[1]).find(x => x[0] === cur), nav = document.createElement('nav'); nav.className = 'tsm t2'; nav.setAttribute('aria-label', 'TAESTEP 메뉴');
-  nav.innerHTML = '<button type="button" class="tsm-all" aria-haspopup="dialog" aria-expanded="false" aria-controls="tsmSide" title="전체 메뉴 — 묶음별로 보기 (글쇠 M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>메뉴</span>' + (here ? `<b class="tsm-now">${here[1] || here[4]}</b>` : '') + '</button>'
+  nav.innerHTML = '<button type="button" class="tsm-all" aria-haspopup="dialog" aria-expanded="false" aria-controls="tsmSide" title="전체 메뉴 — 묶음별로 보기 (글쇠 M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>메뉴</span>' + (here ? `<b class="tsm-now">${here[1] || here[4]}</b>` : '') + '</button><button type="button" class="tf-go" data-find aria-haspopup="dialog" aria-label="바로 찾기" title="바로 찾기 — 교안 · 메뉴 (Ctrl K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>'
     + ['home', 'deck', 'drone', 'doc', 'indoor', 'ictc', 'send', 'library', 'skin'].map(k => groups.flatMap(g => g[1]).find(x => x[0] === k)).map(([k, t, h, adm, nm, ds]) => `<a href="${h}" title="${nm} — ${ds}"${k === cur ? ' class="on" aria-current="page"' : ''}${adm ? ' data-adm' : ''}>${t}</a>`).join('');
   /* 전체 메뉴(왼쪽에서 나오는 판) — 묶음 제목 · 숫자 · 정식 이름 · 하는 일 · 지금 있는 곳 */
   const side = document.createElement('div'); side.className = 'tsm-side t2'; side.id = 'tsmSide'; side.hidden = true;

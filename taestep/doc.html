@@ -176,6 +176,7 @@ details.vnote[open]>summary{margin-bottom:6px;font-weight:700}
 #dueCard{scroll-margin-top:80px}
 @media (max-width:640px){.wip{grid-template-columns:minmax(0,1fr);gap:6px}.wip>.pill:last-child{justify-self:start}}
 @media (min-width:901px) and (max-width:1500px){header.top{flex-wrap:nowrap}#palBtn,header.top .brand h1 span{display:none}#q{flex-basis:160px;min-width:160px}header.top .tools{flex-wrap:nowrap}header.top .tools .btn{white-space:nowrap}#saveState:not(.err){max-width:15em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media (min-width:901px) and (max-width:1100px){header.top .brand h1{display:none}header.top .brand{flex:none}header.top #q.q,header.top #q{min-width:120px;flex-basis:120px}header.top #saveState:not(.err){max-width:9em}}
 /* 왼쪽 메뉴 위계 · 누르는 높이(2026-12-28 사용자 요청, 교안 목록 · 드론 왼쪽 메뉴와 같은 기준) — 묶음 제목 = 항목과 같은 16px 굵게, 항목은 들여 씀 · 동그라미는 빼고 지금 있는 곳만 주황 막대 · 연필은 숫자 자리에 · 길어지면 메뉴 안에서 스크롤 */
 html body nav.side a{position:relative;font-size:16px}html body nav.side .tsm-fold{font-size:16px}html body nav.side a .n{font-size:14px;color:#A9A9A5}html body nav.side a[aria-current="page"] .n{color:#121314}
 html body nav.side a[data-go]::before{content:none}html body nav.side a.addb,html body nav.side a.tool{font-size:16px;color:#B5B5B2}html body nav.side a:is(.addb,.tool):hover{color:#fff}
@@ -205,7 +206,7 @@ html body .view>.side .muted{font-size:14px!important;line-height:1.5;text-wrap:
 </style>
 <script src="ts/store.js"></script>
 <script src="ts/access.js"></script>
-<script src="ts/menu.js" data-cur="doc"></script><script src="ts/holo.js" defer></script>
+<script src="ts/menu.js" data-cur="doc"></script><script src="ts/find.js"></script><script src="ts/holo.js" defer></script>
 <script>/* 자료를 읽는 동안 빈 틀이 먼저 보였다가 내용이 밀고 들어오지 않게, 첫 그리기까지 아래쪽을 감춘다(2026-12-31 사용자 요청). 0.4초 넘게 걸리면 가운데에 「불러오는 중」, 잘못돼도 6초 뒤에는 보인다 */document.documentElement.classList.add('bt-wait');window.TSShow=function(){requestAnimationFrame(function(){document.documentElement.classList.remove('bt-wait')})};setTimeout(TSShow,6000)</script>
 <style>html.bt-wait :is(.shell,.banner,header.top .tools,header.top #q,header.top .ts-rule){visibility:hidden}html.bt-wait body::after{content:'불러오는 중…';position:fixed;left:0;right:0;top:45%;text-align:center;font-size:16px;color:#B0B0B0;opacity:0;animation:btw .2s .4s forwards}@keyframes btw{to{opacity:1}}@media print{html.bt-wait .shell{visibility:visible}}/* 작은 글자 기준: 앱 화면의 글자는 14px 이상(2027-01-01 사용자 요청). small 은 부모 크기에 따라 11px 대로 줄어 따로 정해 둔다 */
 @media screen{small{font-size:max(14px,.83em)}.drop.slim small{font-size:14px}.htile em{white-space:normal}html body{word-break:keep-all;overflow-wrap:anywhere}@media (max-width:760px){.pgc .pg>i{display:none}}}
@@ -217,7 +218,7 @@ html body .view>.side .muted{font-size:14px!important;line-height:1.5;text-wrap:
   <input type="search" id="q" placeholder="제목 · 본문에서 찾기 (예: 소화전 급수, 지정요건)" autocomplete="off" data-admin>
   <div class="tools">
     <span id="saveState" role="status">불러오는 중…</span>
-    <button class="btn" id="palBtn" type="button" data-admin title="문서 · 문서함 · 동작을 이름으로 바로 엽니다">빠른 열기 <span class="kbd">Ctrl K</span></button>
+    <button class="btn" id="palBtn" type="button" hidden data-admin title="문서 · 문서함 · 동작을 이름으로 바로 엽니다">빠른 열기 <span class="kbd">Ctrl K</span></button>
     <label class="btn" data-admin>파일 가져오기<input type="file" id="pick" hidden multiple></label>
     <div id="modeSw" class="hm-mode" hidden></div>
   </div>
@@ -566,7 +567,8 @@ function homeView(){
   const row=d=>`<a class="wip" data-go="d-${d.id}"><div><b>${esc(d.title)}</b><div class="s">${esc(boxName(d.box))} · ${esc(d.kind||'미분류')} · ${d.vers.length}판 · ${day(d.at)} 고침</div></div><div class="steps">${STAGES.map((s,i)=>`<i class="${i<=STAGES.indexOf(d.stage)?'on':''}"></i>`).join('')}</div><span class="pill p-c stg">${esc(d.stage||'초안')}</span>${dday(d)}</a>`;
   const tile=(go,l,v,u,n,c)=>`<a class="htile${c?' '+c:''}" ${go}><span>${l}</span><b>${v}<small>${u}</small></b><em>${n}</em></a>`;
   const shown=new Set(DUE.map(d=>d.id)),W2=W.filter(d=>!shown.has(d.id));
-  return `<div class="htiles">${tile('data-go="find"','전체 문서',S.docs.length,'건',`문서함 ${S.boxes.length}개`)}${tile('data-go="box-wip"','작성 중',W.length,'건',W.length?'기한이 가까운 순으로 아래에':'문서함을 「작성 중」으로 바꾸면 여기에')}${tile(DUE.length?'data-act="todue"':'data-go="box-wip"','기한 임박',DUE.length,'건',DUE.length?(late?`지난 것 ${late}건 포함 · 14일 안`:'14일 안에 기한이 오는 문서'):'14일 안에 기한이 오는 문서 없음',late?'warn':'')}${tile('data-go="box-best"','베스트',B.length,'건',B.length?'다음 문서의 본보기':'문서를 열어 [베스트로]')}</div>
+  const nx=DUE[0],hl=nx?(left(nx)<0?`<b>기한이 지난 문서 ${late}건</b> · ${esc(nx.title)}`:`가장 가까운 기한 <b>${left(nx)?'D-'+left(nx):'오늘'}</b> · ${esc(nx.title)}`):S.docs.length?'14일 안에 기한이 오는 문서가 없습니다':'보고서 · 계획서를 넣으면 본문까지 찾을 수 있습니다';
+  return `${TSHead('doc','문서함',hl,`<button class="p" type="button" data-find>문서 찾기</button><a href="#box-wip">작성 중</a>`)}<div class="htiles">${tile('data-go="find"','전체 문서',S.docs.length,'건',`문서함 ${S.boxes.length}개`)}${tile('data-go="box-wip"','작성 중',W.length,'건',W.length?'기한이 가까운 순으로 아래에':'문서함을 「작성 중」으로 바꾸면 여기에')}${tile(DUE.length?'data-act="todue"':'data-go="box-wip"','기한 임박',DUE.length,'건',DUE.length?(late?`지난 것 ${late}건 포함 · 14일 안`:'14일 안에 기한이 오는 문서'):'14일 안에 기한이 오는 문서 없음',late?'warn':'')}${tile('data-go="box-best"','베스트',B.length,'건',B.length?'다음 문서의 본보기':'문서를 열어 [베스트로]')}</div>
   <label class="drop slim"><input type="file" hidden multiple data-pick><b>파일 · 폴더를 끌어다 놓거나 눌러서 넣기</b><small>hwpx · hwp · docx · pdf · xlsx · pptx · 그림 · txt · 암호화해서 저장 · 파일 하나 20MB 까지</small></label>
   ${A.length?`<section class="card arrive"><h3>${S.docs.length?'새로 도착한 문서':'DPV 문서함의 문서를 옮겨 옵니다'} <small>${A.length}개 파일 · Claude 가 써 준 문서도 여기로 도착합니다</small></h3><p class="muted" style="margin:0 0 12px;font-size:14px">${S.docs.length?'가져오면 「작성 중」에 들어갑니다. 같은 문서의 새 판은 원래 문서에 판으로 붙습니다.':'판(v2 · v4 …)은 한 문서로 묶고, 양식 · 골격은 「양식」에, 나머지는 「보관」에 넣습니다. 베스트와 작성 중은 직접 고르세요. DPV 쪽 원본은 그대로 둡니다.'}</p><div class="row"><button class="btn pri" data-act="arrive">${A.length}개 가져오기</button><span class="muted" style="font-size:14px">${A.slice(0,3).map(x=>esc(x.name)).join(' · ')}${A.length>3?' …':''}</span></div></section>`:''}
   ${(n=>n?`<section class="card"><h3>hwp 문서 ${n}건 <small>화면에서 볼 수 없는 예전 한글 형식</small></h3><div class="row"><button class="btn pri" data-act="tohwpxall">모두 HWPX 로 바꾸기</button><span class="muted" style="font-size:14px">바꾸면 화면에서 보고 찾을 수 있습니다. 원본 hwp 는 함께 보관합니다.</span></div></section>`:'')(S.docs.filter(d=>cur(d).ext==='hwp').length)}
@@ -784,7 +786,9 @@ function palPaint(){const q=$('#palIn').value.trim();let L;
   pal.show=L.slice(0,40);pal.i=Math.min(pal.i,Math.max(0,pal.show.length-1));
   $('#palLs').innerHTML=pal.show.length?pal.show.map((x,i)=>`<div class="it" role="option" data-i="${i}" aria-selected="${i===pal.i}"><i>${x.k}</i><b>${esc(x.t)}</b><small>${esc(x.s||'')}</small></div>`).join(''):'<div class="empty" style="border:0">맞는 것이 없습니다</div>';
   const c=$('#palLs [aria-selected=true]');if(c)c.scrollIntoView({block:'nearest'})}
-function palOpen(pick){if(!ready||!EDIT)return;const p=$('#pal');if($('#dlg').open)return;pal.pick=pick||null;pal.items=palItems();pal.i=0;
+/* 이름으로 바로 가기는 모든 화면이 같은 「바로 찾기」(ts/find.js)를 쓴다. 이 화면에서는 문서 · 문서함 · 동작이 함께 나온다. 이 창(#pal)은 관련 자료를 이을 문서를 고를 때만 쓴다 */
+window.TSFindExtra=()=>{if(!ready||!EDIT)return [];pal.pick=null;return palItems()};
+function palOpen(pick){if(!pick)return TSFind.open();if(!ready||!EDIT)return;const p=$('#pal');if($('#dlg').open)return;pal.pick=pick||null;pal.items=palItems();pal.i=0;
   p.innerHTML=`<div class="pal"><input id="palIn" type="text" placeholder="${pick?esc(pick.ph||'이을 문서 찾기'):'문서 · 문서함 · 동작 찾기 (초성도 됩니다: ㄷㄹ → 드론)'}" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="true"><div class="ls" id="palLs" role="listbox"></div><div class="ft"><span><span class="kbd">↑↓</span> 고르기</span><span><span class="kbd">Enter</span> 열기</span><span><span class="kbd">Esc</span> 닫기</span></div></div>`;
   if(!p.open)p.showModal();palPaint();$('#palIn').focus()}
 function palRun(i){const x=pal.show[i];if(!x)return;$('#pal').close();pal.pick=null;x.run()}
