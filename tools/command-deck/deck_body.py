@@ -35,8 +35,6 @@ slide('cover', [S(0, 0, 1920, 1080, BG, anim='none'), I(0, 0, 1920, 1080, 'comma
 드론이 공장을 한 바퀴 돌고, 지휘대장 옆 모니터에는 그 드론이 보는 화면이 그대로 나온다. 둘레는 산업단지다. 왼쪽은 드론을 조종하는 구조대원과 이륙장이다.
 "여러분이라면 이 순간 무엇을 가장 먼저 말하겠습니까?" 답은 듣기만 하고 넘어간다.''', VIR), '30초', '도입')
 fl = copy.deepcopy(FD['floor']['els'])
-for e_ in fl:
-    if e_.get('screen') == 'media/firstin-v-floor-screens-a.mp4': e_['screen'] = 'media/firstin-v-floor-screens-b.mp4'      # 훈련실 화면 속 차량에 인천소방 로고(orb21_logo.py)
 for e in fl:
     if e.get('html') == '13개 지표 · 100점': e['html'] = '14개 지표 · 100점'
 slide('floor', fl, N('1분 30초', 4, '''"여러분이 평가받을 곳입니다. 세 곳이 동시에 움직입니다."
@@ -283,7 +281,7 @@ def pair(P, cx, cy, t, sub, delay=0, **k):      # 두 대를 묶는 이름표: �
     return o + [S(x0 - 1.5, yb - 1.5, x1 - x0 + 3, 3, '#FFFFFF', anim='fade', delay=delay + .05, rd=0, **k), S(cx - 1.5, yb, 3, 24, '#FFFFFF', anim='fade', delay=delay + .05, rd=0, **k), S(cx - 150, yb + 22, 300, 92, 'rgba(9,14,29,.92)', '<b>%s</b><br><span style="font-size:.78em;font-weight:600">%s</span>' % (t, sub), 32, radius=8, stroke='rgba(255,255,255,.35)', sw=1.5, anim='rise', delay=delay + .12, ls=-.02, lh=1.22, rd='t', **k)]
 def nowp():      # 마지막 구간(2027-01-02 사용자 요청 「선착대장 19쪽처럼, 그 이상으로」): 앞 영상의 끝 화면에서 뒤로 빠지며 공장 안이 드러나고(wide16.py, 3초 뒤 되풀이) 이름표 · 가상 시나리오 판이 나온다. 판의 줄을 누르면 현장의 그 자리만 밝아진다(장치 spot)
     R = [('건물', '공장지대 안 샌드위치패널 공장<br>해 질 녘, 옆 공장과 가까움', [[100, 262, 1130, 330]]), ('불', '창으로 불길, 지붕으로 검은 연기<br>벽은 아직 버티고 있음', [[960, 20, 480, 300], [940, 300, 350, 200]]), ('사람', '안에 작업자 2명 고립<br>불길에 막혀 못 나옴', [[628, 222, 400, 268]]), ('먼저 온 출동대', '선착대장 · 진압1대 펌프차<br>2인 1조 두 개 조가 방수 중', [[285, 448, 350, 270], [560, 512, 580, 220]]), ('나', '지휘대장 = 넘겨받을 현장지휘관<br>지휘차 뒤로 진압2대 · 구조1대', [[82, 580, 260, 222], [315, 745, 300, 280], [675, 680, 235, 280], [990, 600, 240, 272], [1222, 436, 245, 246]])]
-    n = 'command-v-wide16-b'; k = dict(step=2); D = 3.1; o = [I(0, 0, 1920, 1080, n + '.webp', vsrc='media/' + n + '.mp4', loop=False, loopAt=3, anim='none', alt='위에서 내려다본 불난 공장. 열린 지붕 안에 작업자 2명이 불길에 막혀 있고, 먼저 온 두 개 조가 물을 쏜다. 길에는 지휘차와 뒤따라온 차량이 서 있다.', **k)]
+    n = 'command-v-wide16-c'; k = dict(step=2); D = 3.1; o = [I(0, 0, 1920, 1080, n + '.webp', vsrc='media/' + n + '.mp4', loop=False, loopAt=3, anim='none', alt='위에서 내려다본 불난 공장. 열린 지붕 안에 작업자 2명이 불길에 막혀 있고, 먼저 온 두 개 조가 물을 쏜다. 길에는 지휘차와 뒤따라온 차량이 서 있다.', **k)]
     o += [S(40, 32, 620, 76, 'rgba(11,17,33,.93)', radius=9, anim='wipe', delay=.5, rd=0, **k), S(54, 53, 5, 34, OR, radius=2, anim='fade', delay=.6, rd=0, **k), T(74, 32, 580, 76, '오늘의 현장 <span style="color:%s">›</span> 샌드위치패널 공장 화재' % ORL, 40, INK, 800, anim='fade', delay=.6, lh=76 / 40, ls=-.045, rk=-5, **k)]
     for i, (x, y, dx, dy, t, h) in enumerate([(852, 385, -50, -126, '작업자 2명 고립', 1), (1040, 438, 172, -92, '불난 곳', 1), (505, 585, -100, -96, '진압1대 펌프차', 0), (826, 612, -166, 78, '선착대장', 0), (292, 706, -82, -84, '지휘대장(나)', 1), (470, 800, -76, 186, '지휘차', 0), (800, 760, 20, 158, '진압2대 펌프차', 0)]): o += lab(x, y, dx, dy, t, h, delay=D + i * .16, **k)
     o += pair([(1098, 700), (1340, 618)], 1232, 838, '구조1대', '구조공작차 + 구조버스', delay=D + 1.28, **k)      # 두 대를 한 대(隊)로 묶는다(2027-01-02 사용자 요청)
@@ -367,7 +365,7 @@ def enroute():      # 클릭마다 장면이 바뀐다: 차 안 → 무전 → �
     for e in [E[0]] + [e for e in v if e.get('vsrc') and e.get('exit')]: e.update(exitAnim='under', exitHold=.6)      # 새 영상이 다 뜬 뒤 밑의 영상을 치운다(번쩍임 · 끊김 막기, 선착대장 under.py 방식)
     k = next(i for i, e in enumerate(E) if e['x'] == VW); E[k:k] = v; tag_ = E.pop(1); E.insert(next(i for i, e in enumerate(E) if e['x'] == VW), tag_)      # 「교육용 가상 장면」은 영상 위에
 enroute()
-H19 = [(330, 470, 190, -150, '작업자 2명 고립'), (470, 330, 60, -96, '공장 화재')]      # 왼쪽 그림에서 가리키는 자리(x, y)와 이름표까지의 거리
+H19 = [(268, 392, 20, -112, '작업자 2명 고립'), (606, 356, -36, -112, '공장 화재')]      # 왼쪽 그림에서 가리키는 자리(x, y)와 이름표까지의 거리
 def enr19(notes):      # 19쪽(2027-01-02 사용자 요청): 왼쪽은 불난 공장과 갇힌 작업자가 먼저, 오른쪽은 선착대장 22쪽처럼 클릭마다 사진 카드 → 마지막에 한 장으로 모음
     X, W, Y = 690, 1134, 232; FD = 'firstin-s-fade-0c1326-17.svg'; K = lambda n: 'command-s-e19-%s-a.webp' % n; A_, B_, C_ = '#16756A', '#C8500F', '#234A85'
     PIC = {'상황실': ('firstin-s-dx-ctl-kba.webp', 50, 40), '선착대장': (crop('uvtr'), 50, 25), '지령서': (K('order'), 50, 50), '정보카드': (K('card'), 50, 50), '구조대상자': (crop('uvwork'), 50, 50), '위험요인': (crop('how-risk'), 60, 50), '진압대': (crop('uve5'), 50, 72), '구조대': (crop('uvtc'), 50, 30), '용수': (K('water'), 50, 50), '건물정보': (K('plan'), 50, 50), '위험 요인': (crop('how-risk'), 62, 50)}
@@ -375,7 +373,7 @@ def enr19(notes):      # 19쪽(2027-01-02 사용자 요청): 왼쪽은 불난 �
     def panel(k, title, right=''):
         a = dict(step=k, exit=k + 1, rdx=k + 1); return a, [S(X, Y, W, 768, 'rgba(14,21,42,.92)', radius=12, stroke='rgba(255,255,255,.16)', sw=1.5, anim='fade', rd=0, **a), S(X + 20, Y + 28, 6, 32, OR, radius=3, rd=0, **a), T(X + 40, Y + 14, 640, 60, title, 40, INK, 800, lh=1.45, ls=-.03, **a)] + ([T(X + W - 560, Y + 20, 536, 50, right, 28, ORL, 700, 'right', lh=1.7, ls=-.03, **a)] if right else [])
     tag = lambda y, h, t, c, a: [S(X + 20, y, 104, h, c, t, 30, radius=10, weight=800, anim='fade', ls=-.03, **a)]
-    E = [S(0, 0, 1920, 1080, BG, anim='none'), I(0, 0, 700, 1080, 'command-v-hero19-a.webp', vsrc='media/command-v-hero19-a.mp4', loop=True, anim='none', alt='불난 공장 안에 작업자 2명이 갇혀 있고 지휘차가 도착하고 있다'), I(420, 0, 284, 1080, 'firstin-shade-right.png', fit='fill'), I(0, 560, 704, 520, 'firstin-shade-bottom.png', fit='fill'), I(0, 0, 704, 250, 'firstin-shade-top.png', fit='fill')]
+    E = [S(0, 0, 1920, 1080, BG, anim='none'), I(0, 0, 700, 1080, 'command-v-hero19-a.webp', vsrc='media/command-v-hero19-a.mp4', loop=True, anim='none', alt='불난 공장 안에 작업자 2명이 갇혀 있고 지휘차가 도착하고 있다'), I(640, 0, 64, 1080, 'firstin-shade-right.png', fit='fill'), I(0, 760, 704, 320, 'firstin-shade-bottom.png', fit='fill'), I(0, 0, 704, 250, 'firstin-shade-top.png', fit='fill')]
     E += head('%s　·　지표 %s' % (C[0], '①-1'), IT[0][0][0], pts(5, 0), 1200)
     for n, (x, y, dx, dy, s_) in enumerate(H19): E += lab(x, y, dx, dy, s_, 1, delay=.5 + n * .25)
     lines = [(s_, 1) for s_ in I1]; hh = [n * 38 + 14 for _, n in lines]; y = 1044 - sum(hh); E += [S(56, y - 50, 540, 40, 'rgba(0,0,0,0)', '평가표 세부지표', 28, ORL, align='left', rk=-1)]
@@ -393,13 +391,11 @@ def enr19(notes):      # 19쪽(2027-01-02 사용자 요청): 왼쪽은 불난 �
             x = round(X + 20 + n * (w + 14), 1); im, px, py = PIC[q]; iw = 108 if n_ == 4 else 200 if n_ == 2 else 140
             E += [S(x, y + 70, round(w, 1), 122, 'rgba(255,255,255,.07)', radius=10, stroke=c, sw=2, delay=d + .1, rd=0, **a), I(x + 5, y + 75, iw, 112, im, px=px, py=py, mask='round', radius=8, delay=d + .1, anim='fade', **a), T(x + iw + 12, y + 70, round(w - iw - 16, 1), 122, q.replace('위험 요인', '위험요인'), 32, INK, 800, 'center', delay=d + .15, lh=122 / 32, ls=-.05, **a)]
     slide('ex-enroute', E + band('도착 전부터 %s은 시작된다' % B('지휘대장의 일'), 4, X, W) + src(HB + ' · SOP 103 (자원 요청)　·　그림: 교육용 가상 장면', X, W), notes, '2분', C[0])
-ex('ex-enroute', '①-1', IT[0][0][0], 5, 0, 'convoy', I1, [('어디서 모으나', flow(['상황실', '선착대장', '지령서', '정보카드'], 0)), ('무엇을 전하나', flow([('uvwork', '구조대상자'), ('uvrack', '위험요인')], 0)), ('무엇을 돕나 : 먼저 싸우는 선착대장', flow(['용수', '건물정보', '위험요인'], 0, (0,)))], '도착 전부터 %s은 시작된다' % B('지휘대장의 일'), HB + ' · SOP 103 (자원 요청)',
-  N('2분', 4, '''(클릭 1) "정보는 네 곳에서 옵니다. 상황실, 선착대장, 지령서, 정보카드입니다."
+enr19(N('2분', 4, '''(클릭 1) "정보는 네 곳에서 옵니다. 상황실, 선착대장, 지령서, 정보카드입니다."
 (클릭 2) "모은 것은 바로 나눕니다. 갇힌 사람과 위험요인이 먼저입니다."
 (클릭 3) "선착대장은 이미 바쁩니다. 묻기만 하지 말고 용수, 건물정보, 위험요인을 알려 줍니다."
 "출동대 규모가 모자라 보이면 출동 접수 즉시 상황실에 추가자원을 요청합니다."
-(클릭 4) 띠를 함께 읽는다.''', '', HB + ' / ' + SOPB + ' SOP 103 p.12 (추가자원 요청) · SOP 240 p.104 (출동 단계 정보 전파)'), '2분', C[0])
-SL[-1]['els'][1].update(src='media/command-s-uvcar-a.webp', px=50)      # 18쪽 왼쪽 그림: 사용자 영상의 지휘차 도착(uv_still.py)
+(클릭 4) 띠를 함께 읽는다.''', '', HB + ' / ' + SOPB + ' SOP 103 p.12 (추가자원 요청) · SOP 240 p.104 (출동 단계 정보 전파)'))
 def steps4():      # 19쪽 아래 네 칸: 평가표 순서 그대로. 영상(uv_take.py)에서 그 장면이 나올 때 하나씩 켜진다
     o = [S(0, 819, VW, 211, '#0D1428', anim='none', rd=0)]
     for i, (a_, b_, d) in enumerate([('도착보고', '지휘대장 도착', .4), ('상황평가', '선착대장 보고 듣기', 6.4), ('지휘권<br>이양', '선착대장 → 지휘대장', 11.6), ('지휘권<br>선언', '모두 듣게 무전으로', 13.0)]):
@@ -447,11 +443,11 @@ def top21(dx, st, **k):      # 21쪽 방면도: 드론 영상과 같은 장면(o
     o = [P_(951, 396, 210, '불난 공장'), P_(812, 716, 172, '주출입구', '#0B1121', '#FFB98A'), P_(1420, 990, 150, '주도로')]
     for i, (n, px_, py_, c) in enumerate([('A', 1010, 752, '#FF6A1A'), ('B', 384, 412, '#3FA0E0'), ('C', 900, 88, '#B284F0'), ('D', 1510, 479, '#26B2A0')]): o += [S(px_ - dx - 62, py_ - 62, 124, 124, c, n, 72, '#FFFFFF', 62, shape='ellipse', ls=0, rd=0, stroke='#FFFFFF', sw=4, **dict(k, **(dict(step=st, delay=.15 + i * .4, anim='pop') if st else dict(anim='none'))))]
     return o
-O21 = dict(orbit=[0.0, 1.9, 2.5, 2.97, 3.43, 4.03, 5.27, 6.5, 7.1, 7.57, 8.03, 8.63, 9.87, 11.1, 11.7, 12.17, 12.63, 13.23, 14.47, 15.7, 16.3, 16.77, 17.23, 17.83, 19.93], orbitPack='media/command-orbit21-c.bin', orbitFine='media/command-orbit21-fine-c.bin', orbitSmoke='media/command-s-orbend21-a.webp', orbitFx='ts/orbit-fx21.js')
+O21 = dict(orbit=[0.0, 1.9, 2.5, 2.97, 3.43, 4.03, 5.27, 6.5, 7.1, 7.57, 8.03, 8.63, 9.87, 11.1, 11.7, 12.17, 12.63, 13.23, 14.47, 15.7, 16.3, 16.77, 17.23, 17.83, 19.93], orbitPack='media/command-orbit21-b.bin', orbitFine='media/command-orbit21-fine-b.bin', orbitSmoke='media/command-s-orbend21-a.webp', orbitFx='ts/orbit-fx21.js')
 _c21 = [('방면지정(예시: A·B·C·D)', '주도로에 접하거나 주출입구가 있는 면이 A<br>모두가 같은 이름으로 같은 곳을 말한다'), ('화재현장 주요요소 활용 상세 상황평가', '건물 · 배치 · 구조대상자<br>화재 · 자원 · 대응활동'), ('지휘형태(고정, 이동, 전진)', '규모가 크거나 빨리 번질 수 있으면<br>처음부터 <b style="color:#FFB98A">고정지휘</b>')]
 slide('sc-size', [I(0, 0, 1920, 1080, 'command-v-top21-p-b.webp', vsrc='media/command-v-top21-b.mp4', loop=True, exit=2, anim='fade', rdx=2), S(60, 44, 640, 146, 'rgba(9,14,29,.90)', radius=12, anim='none', exit=2, rd=0), S(60, 44, 7, 146, OR, radius=3, anim='none', exit=2, rd=0), T(92, 58, 590, 44, '%s　·　지표 ①-3' % C[0], 30, ORL, 700, exit=2, anim='none', rk=-9), T(92, 102, 590, 76, IT[0][2][0], 52, INK, 800, exit=2, anim='none', lh=76 / 52, rk=-8), S(60, 206, 400, 62, 'rgba(9,14,29,.90)', pts(10, 1), 30, ORL, 10, exit=2, anim='none', rk=-7)] + top21(0, 1, exit=2)
   + [S(60, 976, 430, 62, 'rgba(9,14,29,.90)', 'A에서 시계 방향으로 B · C · D', 32, INK, 8, step=1, exit=2, delay=1.8, ls=-.03, anim='rise')]
-  + [I(0, 0, 1920, 1080, 'command-v-orb21-p-c.webp', vsrc='media/command-v-orb21-c.mp4', loop=False, step=2, exit=3, anim='zoom', rdx=3, **O21), S(60, 56, 470, 78, 'rgba(9,14,29,.90)', radius=10, step=2, exit=3, delay=.5, anim='wipe', rd=0), S(66, 78, 4, 34, OR, step=2, exit=3, delay=.5, rd=0), T(88, 66, 440, 58, '방면 지정 › 드론으로 한 바퀴', 34, INK, 800, step=2, exit=3, delay=.6, lh=58 / 34, ls=-.03, rdx=3)]
+  + [I(0, 0, 1920, 1080, 'command-v-orb21-p-b.webp', vsrc='media/command-v-orb21-b.mp4', loop=False, step=2, exit=3, anim='zoom', rdx=3, **O21), S(60, 56, 470, 78, 'rgba(9,14,29,.90)', radius=10, step=2, exit=3, delay=.5, anim='wipe', rd=0), S(66, 78, 4, 34, OR, step=2, exit=3, delay=.5, rd=0), T(88, 66, 440, 58, '방면 지정 › 드론으로 한 바퀴', 34, INK, 800, step=2, exit=3, delay=.6, lh=58 / 34, ls=-.03, rdx=3)]
   + [I(0, 0, 1320, 1080, 'command-v-top21-p-b.webp', vsrc='media/command-v-top21-b.mp4', loop=True, step=3, anim='fade')] + top21(300, 0, step=3) + [S(796, 32, 212, 62, 'rgba(0,0,0,0)', radius=10, stroke='#FF5A3C', sw=5, step=3, delay=.7, anim='pop', rd=0), S(1022, 33, 284, 60, '#D63A1E', '위험요소 드럼통', 34, '#FFFFFF', 8, step=3, delay=.9, anim='rise', ls=-.03, rd='t'),
      S(0, 1030, 1320, 50, 'rgba(9,14,29,.86)', step=3, anim='none', rd=0), T(24, 1036, 1290, 38, '출처: ' + HB + ' · SOP 101 (지휘형태) · 105 (방면) · 용어 정리(주요요소)　·　그림: 교육용 가상 장면, 축척 아님', 24, SUB, 500, step=3, anim='none', ls=-.05, rk=99),
      S(1320, 0, 600, 1080, '#0D1428', step=3, anim='none', rd=0), S(1320, 0, 5, 1080, OR, step=3, anim='none', rd=0), T(1352, 34, 540, 40, '%s　·　지표 ①-3' % C[0], 28, ORL, 700, step=3, anim='none', rk=-9, rdx=9), T(1352, 76, 540, 64, IT[0][2][0], 46, INK, 800, step=3, anim='none', lh=64 / 46, rk=-8), T(1352, 144, 540, 60, pts(10, 1), 30, ORL, 700, step=3, anim='none', rk=-7), S(1352, 210, 536, 2, 'rgba(255,255,255,.22)', step=3, anim='none', rd=0), T(1352, 222, 536, 40, '평가표 세부지표', 28, '#7ADCE6', 800, step=3, anim='none', rk=-6)]
