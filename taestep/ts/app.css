@@ -1478,3 +1478,9 @@ body.home .deck-grid .deck .row { margin-top: auto; padding-top: 12px; gap: 4px;
 body.home .deck-grid .deck .row .btn.ghost { background: transparent; border-color: transparent; color: #C9C9C6; }
 body.home .deck-grid .deck .row .btn.ghost:hover, body.home .deck-grid .deck .row .btn.ghost:focus-visible { background: rgba(226, 226, 224, .10); color: #F8F8F6; }
 body.home .deck-grid .deck .row .btn.pri { padding: 0 16px; }
+
+/* ── 편집 도구 줄 한 줄로 (2027-01-02 · 「더 멋지게」 차분한 고급감) — 넣기에 초시계 · 빈칸 채우기가 더해진 뒤 1280 · 1366 에서 맞춤 · 자석이 둘째 줄로 밀려 도구 줄이 두 줄이 됐다. 칸 사이 여백만 줄여 다시 한 줄(글자 크기 · 누르는 높이는 그대로) */
+@media (min-width: 761px) and (max-width: 1500px) { body.studio .tools > button[data-fg] { padding: 0 5px; } body.studio .tools .tfd { padding-right: 6px; } }
+@media (min-width: 761px) and (max-width: 1340px) { body.studio .tools > button[data-fg] { padding: 0 4px; } }
+@media (min-width: 1800px) { body.studio .tools { gap: 2px; } body.studio .tools > button[data-fg] { padding-left: 8px; padding-right: 8px; } }
+@media (min-width: 1800px) and (max-width: 1999px) { body.studio .tools > button[data-fg] { padding-left: 5px; padding-right: 5px; } }

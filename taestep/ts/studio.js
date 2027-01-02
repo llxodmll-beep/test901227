@@ -91,9 +91,11 @@
     railIO = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; railIO.unobserve(e.target); if (!e.target.dataset.on) railOne(+e.target.dataset.i); }), { root: r, rootMargin: '600px' }); L.forEach(d => { if (!d.dataset.on) railIO.observe(d); });
   }
   function rail() {
-    const r = $('rail'); r.innerHTML = ''; let sec = null;
+    const r = $('rail'); r.innerHTML = ''; let sec = null, secName = null;
+    /* 이름이 같은 구역이 잇달아 있으면(옮긴 교안에 흔함) 제목을 한 번만 보이고 하나로 접는다(2027-01-02 · 발표 화면 전체 장 보기와 같은 규칙). 교안의 section 값은 그대로 */
+    const same = (k, nm) => deck.slides[k].section && deck.slides[k].section !== nm;
     deck.slides.forEach((s, i) => {
-      if (s.section) { sec = s.id; const h = document.createElement('button'); h.className = 'rail-sec' + (folded.has(sec) ? ' folded' : ''); const cnt = (() => { let n = 1; for (let k = i + 1; k < deck.slides.length && !deck.slides[k].section; k++) n++; return n; })(); h.innerHTML = `<span>${FV}${E(s.section)}</span><small>${cnt}장</small>`; h.title = '눌러서 접기 · 펴기'; h.setAttribute('aria-expanded', !folded.has(sec)); const key = sec; h.onclick = () => { if (folded.has(key)) folded.delete(key); else folded.add(key); rail(); }; r.appendChild(h); }
+      if (s.section && s.section !== secName) { sec = s.id; secName = s.section; const h = document.createElement('button'); h.className = 'rail-sec' + (folded.has(sec) ? ' folded' : ''); const cnt = (() => { let n = 1; for (let k = i + 1; k < deck.slides.length && !same(k, secName); k++) n++; return n; })(); h.innerHTML = `<span>${FV}${E(s.section)}</span><small>${cnt}장</small>`; h.title = '눌러서 접기 · 펴기'; h.setAttribute('aria-expanded', !folded.has(sec)); const key = sec; h.onclick = () => { if (folded.has(key)) folded.delete(key); else folded.add(key); rail(); }; r.appendChild(h); }
       const d = document.createElement('div'); d.className = 'rail-item' + (i === cur ? ' cur' : ''); d.draggable = true; d.dataset.i = i; if (sec && folded.has(sec) && i !== cur) d.hidden = true;
       d.innerHTML = `<span class="no">${i + 1}</span><div class="pic"></div><span class="flags"></span><span class="lay"></span>`;
       d.onclick = () => select(i);
