@@ -171,7 +171,7 @@ namespace TaePlan
             pick.SelectedIndexChanged += (s, e) => Recalc();
             day.ValueChanged += (s, e) => Recalc();
             prefix.TextChanged += (s, e) => Recalc();
-            list.ItemCheck += (s, e) => BeginInvoke(new Action(Count));
+            list.ItemCheck += (s, e) => { if (IsHandleCreated) BeginInvoke(new Action(Count)); };   // 창이 뜨기 전(처음 채울 때)은 Recalc 가 센다
             edit.Click += (s, e) => ToggleEdit();
             reset.Click += (s, e) => { editor.Text = Kits.Default.Replace("\n", "\r\n"); };
             go.Click += (s, e) => Insert();
