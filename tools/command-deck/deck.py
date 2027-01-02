@@ -110,6 +110,7 @@ NEWB = 'uvcar uvmeet uvsky uvorder uvtake uvlook uvq1 uvq2 uvq3 uvq4 uvtm uvts u
 for s_ in D['slides']:      # 어느 시각부터 되풀이하는 영상은 loop 를 끈다: 켜 두면 클릭할 때 처음부터 돌지 않고, 끝나면 맨 앞으로 돌아가 이름표와 화면이 어긋난다(2027-01-03 16쪽)
     for e_ in s_['els']:
         if e_.get('vsrc') and e_.get('loopAt'): e_['loop'] = False
+import srcline; srcline.apply(D['slides'])      # 화면 아래 출처: 문서 이름과 쪽수(2027-01-02)
 _j = json.dumps(D, ensure_ascii=False)
 for _n in NEWB: _j = _j.replace('command-s-%s-a.webp' % _n, 'command-s-%s-b.webp' % _n)
 D = json.loads(_j)
