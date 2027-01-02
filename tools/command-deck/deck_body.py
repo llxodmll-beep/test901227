@@ -199,9 +199,19 @@ slide('pass', [I(0, 0, 1920, 1080, 'command-pass-d.webp', vsrc='media/command-v-
 P2_ = '2부 평가 세부지표'
 # 12쪽 「5 · 100 · 14 · 5 › 평가표의 뼈대」: 선착대장 14쪽을 바탕으로(2026-12-30 사용자 요청) — bones.py. 그전 「14개 지표를 한 장으로 본다」의 항목 · 지표 이름 · 배점을 모두 옮겨 담음
 import bones
-slide('table14', back('command-ask-e.webp', .84) + head(P2_, '5 · 100 · 14 · 5 <span style="color:#FFA45C;font-weight:900">›</span> 평가표의 뼈대', '칸의 길이가 배점이다') + bones.build(T, S, I, C, CP_, IT) + band('별표 다섯이 <b style="color:%s">50점, 평가표의 절반</b>이고 합격 조건이다' % ORL, 6, y=916, h=84, fs=38) + src(MAN + ' · ' + HB),
+_IL = [I1, I2, I3, I4, I5, I6, I7, I8, I9, I10, I11, I12, I13, I14]      # 지표 차례대로(①-1 … ⑤-1)
+def picks():      # 13쪽(2027-01-02 사용자 요청): 이름이 나온 뒤 칸을 누르면 그 지표의 세부지표(표준해설서 문구 그대로)가 펼쳐진다. 위 세 줄 = 칸 아래에, 아래 두 줄 = 칸 위에
+    o = []; n = 0
+    for r, L in enumerate(IT):
+        x = bones.X0; y = bones.Y0 + r * bones.PI
+        for k, (name, q, st) in enumerate(L):
+            w = q * bones.U - 6; o.append(dict(b=[x, y, w + (nl_w(name, 28) + 24 if q == 3 else 0), bones.H], no='%s-%d' % (C[r][0], k + 1), t=name, tag='%d점' % q, L=_IL[n], p=[424, bones.Y0 + (r + 1) * bones.PI + 6, 1400] if r < 3 else [424, y - 14, 1400], **(dict(hot=1) if st else {}), **(dict(up=1) if r > 2 else {}))); x += q * bones.U; n += 1
+    assert n == 14
+    return [T(690, bones.Y0 + 2 * bones.PI, 900, bones.H, '칸을 누르면 <b style="color:%s">세부지표</b>가 나온다' % ORL, 30, SUB, 700, step=3, exit=4, delay=1.1, anim='fade', valign='middle', rd=0), dict(id='pk13', type='widget', kind='pickcard', x=0, y=0, w=1920, h=1080, step=3, anim='none', alt='행동지표 14개. 누르면 세부지표가 펼쳐진다', head='평가표 세부지표', cells=o)]
+slide('table14', back('command-ask-e.webp', .84) + head(P2_, '5 · 100 · 14 · 5 <span style="color:#FFA45C;font-weight:900">›</span> 평가표의 뼈대', '칸의 길이가 배점이다') + bones.build(T, S, I, C, CP_, IT) + band('별표 다섯이 <b style="color:%s">50점, 평가표의 절반</b>이고 합격 조건이다' % ORL, 6, y=916, h=84, fs=38) + src(MAN + ' · ' + HB) + picks(),
   N('3분', 6, '''흩어져 있던 14칸이 제자리를 찾는다(약 3초). 멈춘 뒤 시작한다.
 (클릭) 평가항목 5개. (클릭) 100점 만점. 항목 점수는 23 · 40 · 7 · 20 · 10점이고, 칸이 길수록 배점이 크다. (클릭) 행동지표 14개의 이름이 칸 안에 나온다. 다 읽지 말고 줄마다 하나씩만 짚는다.
+이때부터 칸을 누르면 그 지표의 세부지표가 펼쳐진다. 다른 칸을 누르면 바뀌고, 같은 칸을 다시 누르거나 빈 곳을 누르면 닫힌다. 모두 열지 말고 질문이 나온 칸이나 ★ 한두 칸만 연다. 자세한 것은 3부에서 다룬다.
 (클릭) 주요행동지표 5개, 주황 테두리.
 (클릭) 현장대응관리만 밝게 남는다. "40점으로 가장 크고, 별표 다섯 가운데 셋이 여기 있습니다."
 (클릭) "별표 하나가 10점, 다섯이면 50점입니다. 평가표의 절반이면서, 하나라도 평가관 과반수가 최저점을 주면 불합격입니다."''', '「평가표의 절반」은 별표 다섯의 배점(각 10점)을 더한 강사 계산이다. 질의응답도 10점이지만 주요행동지표가 아니다.', MAN + ' — 평가세부지표 / ' + HB), '3분', P2_)
