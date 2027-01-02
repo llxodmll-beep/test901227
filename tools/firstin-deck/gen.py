@@ -177,7 +177,7 @@ IND = [
          sub=['추가소방력·유관기관 지원요청 및 활용', '필요 시 대응단계 발령 및 통제단 가동 건의'],
          cards=[('모자라면 일찍 요청한다', '추가 소방력 판단은 선착대장의 역할이다. 요청한 자원이 도착하기까지 시간이 걸린다.'),
                 ('유관기관도 자원이다', '현장에 필요한 유관기관을 상황실을 통해 요청한다.'),
-                ('단계 발령은 건의한다', '필요하면 대응단계 발령과 통제단 가동을 건의한다. 대응단계는 차례대로가 아니라 알맞은 단계를 바로 요청한다.<br>1단계 소방서 1개 · 2단계 2~4개 · 3단계 5개 이상')],
+                ('단계 발령은 건의한다', '필요하면 대응단계 발령과 통제단 가동을 건의한다. 대응단계는 차례대로가 아니라 알맞은 단계를 바로 요청한다.<br>인천 기준: 1단계 소방서 1개 · 2단계 2~4개 · 3단계 5개 이상')],
          band='요청은 빠를수록 좋다⟶판단의 근거를 붙여 말한다', src='현장지휘론 p.272 (추가 소방력 판단 · 대응단계 요청) · 인천 긴급구조대응계획(2026) p.17 (발령기준)',
          say='"무엇이 모자란지, 왜 필요한지를 붙여 요청하는지 봅니다."'),
     dict(g=3, n=5, name='위험성 평가 및 조치', pt=7, star=0, shot='risk',
@@ -1140,7 +1140,7 @@ STAGE = {'strategy': [
  'request': [
     (3, [('lead-kba', '추가 소방력 판단', _T), ('say-kba', '일찍 요청', None), ('come-kba', '자원 도착', _O)], '도착까지 시간이 걸린다', _T, dict(link='>>')),
     (3, [('do-kba', '선착대장', None), ('ctl-kba', '상황실', _B), ('pol-kba', '현장에 필요한 유관기관', None)], '상황실을 통해 요청한다', _B, dict(link='>>')),
-    (3, [('say-kba', '선착대장이 건의', None), ('gather-kca', '대응단계 발령', _O), ('icp-kca', '통제단 가동', _O)], '1단계 소방서 1개 · 2단계 2~4개 · 3단계 5개 이상', None, dict(link='> '))],
+    (3, [('say-kba', '선착대장이 건의', None), ('gather-kca', '대응단계 발령', _O), ('icp-kca', '통제단 가동', _O)], '인천 기준 소방서 수 : 1단계 1 · 2단계 2~4 · 3단계 5 이상', None, dict(link='> '))],
  'safety': [
     ((3, 3), [('vic-jba', '위치', _T), ('two-jba', '인원', _T), ('carry-jba', '상태', _T), ('pcrew-jba', '진압대원', None), ('presc-jba', '구조대원', None), ('pems-jba', '구급대원', None)], '모든 출동대에 공유 · 전파', None, dict(rows=[('공유<br>정보', _T), ('받는<br>사람', '#33415F')])),
     (3, [('lad-kba', '비상탈출로 확보', _B), ('rit-kba', '신속동료구조팀(RIT)', _B), ('go-ka', '그다음 진입', None)], '', _B, dict(link='>>')),
@@ -1157,7 +1157,7 @@ def stage(shot, k, head_, X=706, Y=232, W=1118, H=768):
     n, its, note, num, *ex = STAGE[shot][k]; op = ex[0] if ex else {}; q = dict(step=k + 1, exit=k + 2, rd=0); ng = dict(nogrow=1, **q)
     e = [S(X, Y, W, H, CARD, shape='round', radius=16, stroke=LINE, sw=2, anim='fade', dur=.35, **q), S(X, Y, 10, H, [TEAL, BLU, OR][k], shape='rect', radius=0, anim='fade', dur=.35, **q),
          T(X + 40, Y + 16, 700 if note else 1040, 58, head_, 42, INK, 800, lh=1.36, ls=-0.03, anim='fade', delay=.1, **ng)]
-    if note: e.append(T(X + W - (28 + (640 if len(note) > 26 else 512)), Y + 24, 640 if len(note) > 26 else 512, 46, note, 31, '#FFC9A6', 700, 'right', lh=1.4, ls=-0.03, anim='fade', delay=.5, **ng))
+    if note: e.append(T(X + W - (28 + (704 if len(note) > 36 else 640 if len(note) > 26 else 512)), Y + 24, 704 if len(note) > 36 else 640 if len(note) > 26 else 512, 46, note, 31, '#FFC9A6', 700, 'right', lh=1.4, ls=-0.03, anim='fade', delay=.5, **ng))
     if op.get('fn'): return e + {'escape': big_escape, 'urgent': big_urgent, 'standby': big_standby}[op['fn']](X, Y, W, H, q, ng)
     m = len(its); grid = list(n) if isinstance(n, tuple) else [n] * ((m + n - 1) // n); gap = 16; st = .16 if m > 6 else .28; link = op.get('link', ''); gx = 64 if link else 16; rl = 116 if op.get('rows') else 0
     hs = op.get('hs') or [1] * len(grid); HS = [(H - 88 - 20 - gap * (len(grid) - 1)) * v / sum(hs) for v in hs]; Yr = [Y + 88 + sum(HS[:r]) + gap * r for r in range(len(grid))]; lb = 62 if len(grid) == 1 else 54; j = 0

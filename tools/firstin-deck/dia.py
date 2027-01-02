@@ -211,7 +211,7 @@ def draw(shot, k, T, S, img, x, y):
         if k == 1: D.sides([('say', '선착대장'), ('ctl', '상황실'), (None, '현장에 필요한<br>유관기관')], c=BL, on=(1,), fs=36)
         if k == 2:
             e = D.sides([(None, '알맞은<br>단계를 바로'), ('say', '선착대장이<br><b style="color:#FFC9A6">건의</b>')], w=540, fs=34); D.arr(X + 550, Y + 52, e + .1, 48)
-            D.txt(X + 402, y + 17, 640, '1단계 소방서 1개 · 2단계 2~4개 · 3단계 5개 이상', 28, '#FFC9A6', e + .3, 'right')
+            D.txt(X + 362, y + 17, 680, '인천 기준 소방서 수 : 1단계 1 · 2단계 2~4 · 3단계 5 이상', 28, '#FFC9A6', e + .3, 'right')
             D.box(X + 612, y + 74, 430, 54, '대응단계 발령', 32, on=OR, d=e + .3, anim='left'); D.box(X + 612, y + 138, 430, 54, '통제단 가동', 32, on=OR, d=e + .55, anim='left')
     if shot == 'risk':
         if k == 0:
