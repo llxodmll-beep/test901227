@@ -4,12 +4,15 @@
 import sys, os, json, math, glob
 import numpy as np, cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import orb21_post as P; from PIL import Image, ImageDraw
-F32 = np.float32; W, H, NW, NH = P.W, P.H, P.NW, P.NH; D = P.SP + 'r33/'; os.makedirs(D + 'a', exist_ok=True); os.makedirs(D + 'b', exist_ok=True); CW = 1456; G1 = 320.; LA, LAH = 11., 5.; NA, NB, R = int((LA + 6.5) * 30), 330, 30      # 12.5초(다가서기가 끝난 뒤)부터 5초를 되풀이
+F32 = np.float32; W, H, NW, NH = P.W, P.H, P.NW, P.NH; D = P.SP + 'r33/'; 1; CW = 1456; G1 = 320.; LA, LAH = 11., 5.; NA, NB, R = int((LA + 6.5) * 30), 330, 30      # 12.5초(다가서기가 끝난 뒤)부터 5초를 되풀이
 AV = sorted(int(os.path.basename(f)[4:8]) for f in glob.glob(D + 'f/orb_*.npz')); _k0 = P.key; _kk = {}
 def key(k):
     if k not in _kk:
         c, z, l, r = _k0(k); q = np.load(D + 'f/orb_%04d.npz' % k); b = json.load(open(D + 'f/orb_%04d.json' % k))['box']; x0, x1, y0, y1 = (int(round(v)) for v in (b[0] * NW, b[1] * NW, (1 - b[3]) * NH, (1 - b[2]) * NH)); m = np.zeros((NH, NW), F32); m[y0 + 2:y1 - 2, x0 + 2:x1 - 2] = 1; m = np.where(m > 0, np.clip(cv2.distanceTransform(np.uint8(np.pad(m, 1, mode='edge')), cv2.DIST_L2, 3)[1:-1, 1:-1] / 10, 0, 1), 0)[..., None].astype(F32); n = np.nan_to_num(q['c'].astype(F32)); n = n / (1 + np.maximum(0, n.max(2, keepdims=True) - 1.5) / 2.2)
-        _kk[k] = (c * (1 - m) + n * m, np.where(m[..., 0] > .5, np.minimum(q['z'].astype(F32), 900), z), l, r)
+        c, z = c * (1 - m) + n * m, np.where(m[..., 0] > .5, np.minimum(q['z'].astype(F32), 900), z)
+        if os.path.exists(D + 'l/orb_%04d.npz' % k):      # 사다리차 · 복식사다리 둘레(risk33_shot.py LAD=1)
+            q = np.load(D + 'l/orb_%04d.npz' % k); b = json.load(open(D + 'l/orb_%04d.json' % k))['box']; x0, x1, y0, y1 = (int(round(v)) for v in (b[0] * NW, b[1] * NW, (1 - b[3]) * NH, (1 - b[2]) * NH)); m = np.zeros((NH, NW), F32); m[y0 + 2:y1 - 2, x0 + 2:x1 - 2] = 1; m = np.where(m > 0, np.clip(cv2.distanceTransform(np.uint8(np.pad(m, 1, mode='edge')), cv2.DIST_L2, 3)[1:-1, 1:-1] / 6, 0, 1), 0)[..., None].astype(F32); n = np.nan_to_num(q['c'].astype(F32)); n = n / (1 + np.maximum(0, n.max(2, keepdims=True) - 1.5) / 2.2); c, z = c * (1 - m) + n * m, np.where(m[..., 0] > .5, np.minimum(q['z'].astype(F32), 900), z)
+        _kk[k] = (c, z, l, r)
         while len(_kk) > 3: _kk.pop(next(iter(_kk)))
     return _kk[k]
 P.key = key; _g = P.glob.glob
@@ -45,6 +48,7 @@ def doors():
     if not DOORS:
         c, z, l, r = P.base(0.); im = cv2.resize(P.tone(c)[..., ::-1].astype(F32), (W, H)); z = cv2.resize(z, (W, H), interpolation=cv2.INTER_NEAREST); q = wpos(z, l, r)
         for (x, y), rad, bc in (((283, 776), .33, (262, 790)), ((450, 954), .25, None), ((690, 954), .34, (262, 790)), ((1199, 954), .34, (262, 790))): DOORS.append((q[y, x].astype(float), rad, None if bc is None else np.median(im[bc[1] - 1:bc[1] + 2, bc[0] - 1:bc[0] + 2].reshape(-1, 3), 0)))
+        DOORS.append((np.array((-30.35, -25.80, 1.62)), .36, DOORS[0][2]))      # 사다리차
     return DOORS
 def logos(im, z, l, r):
     for p, rad, col in doors():
@@ -61,7 +65,7 @@ def logos(im, z, l, r):
 # ── 열화상: 화소마다 실제 자리(깊이)로 온도를 정한다. 색은 높고 낮음만 보이고 숫자는 쓰지 않는다
 PAL = np.array([(6, 4, 20), (34, 10, 76), (92, 20, 120), (164, 34, 104), (220, 66, 54), (246, 122, 22), (253, 190, 40), (255, 240, 150), (255, 255, 246)], float)[:, ::-1]; PX = np.linspace(0, 1, len(PAL))
 MAN = ((1.6, -18.6), (3.6, -18.), (-6.6, -21.2), (-5.1, -20.7), (-3.5, -17.9), (9.5, -18.1), (-3., -16.5), (9.95, -16.7), (-3.6, -21.3), (-2.1, -20.7))
-CAR = ((-20.9, -18.3, -14., -14.9), (-13.2, -26.6, -10.4, -23.), (-6.8, -26.6, -2.6, -22.6), (5.2, -26.6, 8.6, -22.6))
+CAR = ((-32.2, -25.9, -18.1, -23.1), (-20.9, -18.3, -14., -14.9), (-13.2, -26.6, -10.4, -23.), (-6.8, -26.6, -2.6, -22.6), (5.2, -26.6, 8.6, -22.6))
 def heat(im, z, l, r, t):
     q = wpos(z, l, r); x, y, h = q[..., 0], q[..., 1], q[..., 2]; g = cv2.GaussianBlur(cv2.cvtColor(np.uint8(np.clip(im, 0, 255)), cv2.COLOR_BGR2GRAY).astype(F32), (0, 0), 1.2) / 255; T = .10 + .10 * g; n = nz(x, y); roof = (h > 6.0) & (np.abs(y) < 14.4) & (np.abs(x) < 21.5); wall = (np.abs(x) < 21.4) & (np.abs(y) < 14.2) & (h > .05) & ~roof
     d = np.hypot((x - 12.4) / 6.0, (y + .4) / 7.2); w_ = .03 * math.sin(t * 2.1) ; a = np.exp(-(d * 1.25) ** 2) * (.92 + .07 * n * np.clip(1 - d, 0, 1)) + .24 * np.exp(-((x - 7) / 11) ** 2); T = np.where(roof, .20 + .80 * a + w_ * a + .5 * (g - cv2.GaussianBlur(g, (0, 0), 6)), T)
@@ -76,7 +80,7 @@ def heat(im, z, l, r, t):
     e = np.clip(np.abs(cv2.Laplacian(cv2.GaussianBlur(g, (0, 0), 1.4), -1, ksize=3)) * 1.6, 0, .11); T = np.clip(T + e * (T < .7), 0, 1); o = np.stack([np.interp(T, PX, PAL[:, c]) for c in range(3)], -1).astype(F32); return o
 def crop(im, s=1., fx=.5, fy=.5):
     w, h = CW / s, H / s; x = np.clip(W * fx - w / 2, 0, W - w); y = np.clip(H * fy - h / 2, 0, H - h); return cv2.warpAffine(im, np.float32([[s, 0, -x * s], [0, s, -y * s]]), (CW, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE), (x, y, s)
-ZM = (1.16, .497, .47)      # 멈춰 서서 들여다보는 크기
+ZM = (1.16, .452, .47)      # 멈춰 서서 들여다보는 크기
 def hud(im, g, t, mode):
     L = Image.fromarray(np.uint8(np.clip(im, 0, 255))[..., ::-1]).convert('RGBA'); q = Image.new('RGBA', L.size); d = ImageDraw.Draw(q); wh = (255, 255, 255, 190)
     for sx, sy in ((0, 0), (1, 0), (0, 1), (1, 1)): cx, cy = 34 + sx * (CW - 68), 34 + sy * (H - 68); d.line((cx, cy, cx + (60 if not sx else -60), cy), fill=wh, width=4); d.line((cx, cy, cx, cy + (60 if not sy else -60)), fill=wh, width=4)
@@ -103,7 +107,7 @@ def fb(i):      # 일반 화면 위로 열화상이 왼쪽에서 오른쪽으로
 # ── 탈출: 마당이 빈 바탕(go/bgs) 위에 뛰는 사람(go/%04d − go/bg)을 얹는다. 물줄기는 멈추고 지붕 불은 조금 커진다
 NC, LC, RC = 346, 214, 24            # 장 수 · 되풀이 시작 · 초당
 def setc():
-    doors(); q = np.load(D + 'go/bgs.npz');      # 로고 자리는 바탕을 바꾸기 전에 A방면 그림에서 잰다
+    doors(); q = np.load(D + 'go4/bgs.npz');      # 로고 자리는 바탕을 바꾸기 전에 A방면 그림에서 잰다
     c = np.nan_to_num(q['c'].astype(F32)); c = c / (1 + np.maximum(0, c.max(2, keepdims=True) - 1.5) / 2.2); l, r = P.camera(G1); P.base = lambda g, _b=(c, np.minimum(q['z'].astype(F32), 900), l, r): _b; P.JET = ()
     P.EM.append(dict(p=(12.5, .2, 8.5), rate=34., life=.9, path=lambda a: ((.25 * a, .05 * a, 2.1 * a), .55 - .30 * a), al=.55, warm=6., sx=2.0)); P.EM.append(dict(p=(12.0, -2.4, 8.3), rate=16., life=.7, path=lambda a: ((.2 * a, 0, 1.7 * a), .42 - .25 * a), al=.5, warm=6., sx=1.2))
 def tn(c): c = np.nan_to_num(c.astype(F32)); c = c / (1 + np.maximum(0, c.max(2, keepdims=True) - 1.5) / 2.2); return P.tone(c)[..., ::-1].astype(F32) * 1.0
@@ -112,15 +116,15 @@ def fc(i):
     t = T0 + LA + LAH + 11 + i / RC; im, *_ = shot(G1, t); e = NC - 18
     if i >= e: a = (i - e + 1) / 19; im = im * (1 - a) + shot(G1, t - (NC - LC) / RC)[0] * a
     v, (x, y, s) = crop(im, *view(99)); j = i if i < LC else LC + (i - LC) % 26
-    if not _bg: _bg.extend((tn(np.load(D + 'go/bg.npz')['c']), np.load(D + 'go/bg.npz')['box']))
-    q = np.load(D + 'go/%04d.npz' % j); b = q['box']; B_ = _bg[1]; d = cv2.GaussianBlur(tn(q['c']) - _bg[0][b[1] - B_[1]:b[3] - B_[1], b[0] - B_[0]:b[2] - B_[0]], (0, 0), .5); d *= np.clip((np.abs(d).max(2, keepdims=True) - 3) / 5, 0, 1); e_ = np.minimum(np.minimum(np.arange(d.shape[1]), np.arange(d.shape[1])[::-1])[None], np.minimum(np.arange(d.shape[0]), np.arange(d.shape[0])[::-1])[:, None]).clip(0, 8) / 8; d = d * 1.12 * F32(e_)[..., None]; ox, oy = b[0] - x * s, b[1] - y * s; M = np.float32([[1, 0, ox], [0, 1, oy]]); return hud(v + cv2.warpAffine(d, M, (CW, H)), G1, t, 0)
+    if not _bg: _bg.extend((tn(np.load(D + 'go4/bg.npz')['c']), np.load(D + 'go4/bg.npz')['box']))
+    q = np.load(D + 'go4/%04d.npz' % j); b = q['box']; B_ = _bg[1]; d = cv2.GaussianBlur(tn(q['c']) - _bg[0][b[1] - B_[1]:b[3] - B_[1], b[0] - B_[0]:b[2] - B_[0]], (0, 0), .5); d *= np.clip((np.abs(d).max(2, keepdims=True) - 3) / 5, 0, 1); e_ = np.minimum(np.minimum(np.arange(d.shape[1]), np.arange(d.shape[1])[::-1])[None], np.minimum(np.arange(d.shape[0]), np.arange(d.shape[0])[::-1])[:, None]).clip(0, 8) / 8; d = d * 1.12 * F32(e_)[..., None]; ox, oy = b[0] - x * s, b[1] - y * s; M = np.float32([[1, 0, ox], [0, 1, oy]]); return hud(v + cv2.warpAffine(d, M, (CW, H)), G1, t, 0)
 if __name__ == '__main__':
     if 'c' in sys.argv[1:4]: setc()
     if sys.argv[1] == 'still':
         for m, t in zip(sys.argv[2::2], sys.argv[3::2]): cv2.imwrite(D + 'st_%s_%s.jpg' % (m, t), fc(int(float(t) * RC)) if m == 'c' else (fa if m == 'a' else fb)(int(float(t) * R)), [1, 94])
     elif sys.argv[1] == 'plate': im, z, l, r = shot(G1, 30.); cv2.imwrite(D + 'plate.png', crop(im, *view(99))[0]); print({k: [round(float((a - o) * ZM[0])) for a, o in zip(P.proj(p, l, r)[:2], crop(im, *view(99))[1][:2])] for k, p in dict(sag=(12.5, 0, 8.3), wall=(12, -13.2, 7.), win=(9.6, -12.8, 5.1), edge=(12.5, -6, 7.9), door=(-4, -12.4, 3), cmdr=(3.6, -18, 2.3), crew=(-3.2, -17, 2)).items()})
     else:
-        m, k, n = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); N = dict(a=NA, b=NB, c=NC)[m]; os.makedirs(D + m, exist_ok=True)
+        m, k, n = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); N = dict(a=NA, b=NB, c=NC)[m]; os.makedirs(D + m + '4', exist_ok=True)
         for i in range(k, N, n):
-            o = D + '%s/%04d.jpg' % (m, i)
+            o = D + '%s4/%04d.jpg' % (m, i)
             if not os.path.exists(o): cv2.imwrite(o, dict(a=fa, b=fb, c=fc)[m](i), [1, 96])
