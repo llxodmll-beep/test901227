@@ -31,6 +31,7 @@ html body dialog.tf .tf-in input{flex:1;min-width:0;height:64px;min-height:64px;
 @media (max-height:520px) and (min-width:761px){dialog.tf{height:calc(100dvh - 16px);margin-top:8px}html body dialog.tf .tf-in input{height:50px;min-height:50px}.tf-ft{display:none}.tf-pv{padding:12px 16px}.tf-pv .big{aspect-ratio:auto;flex:1;min-height:70px;background-size:contain;background-repeat:no-repeat}.tf-pv .rl{height:110px}.tf-pv .tf-rl{--z:110px}.tf-pv h3{margin:8px 0 2px;font-size:17px}.tf-pv .ac{padding-top:8px}.ts-hero{min-height:72px}.ts-hero .tf-rl{--z:72px}.ts-hero h2,.ts-hero h1{font-size:24px}}
 body.home .hm-head{min-height:60px}.hm-head .tf-rl{--z:68px;margin:-6px -2px -6px -6px}@media (max-width:860px){body.home .hm-head{min-height:0}.hm-head .tf-rl{display:none}}
 .ts-hero+.kpis{margin-top:16px}html body.home .hm-top .hm-search{flex-shrink:1;min-width:120px}
+@media (max-width:600px){html.is-admin body.home .hm-top .hm-search{flex:1 1 calc(100% - 60px)}body.home .hm-top #btNew{order:6}}@media (max-width:389px){body.home .hm-top{gap:6px 4px;padding-left:8px;padding-right:8px}html body.home .hm-top .hm-pill{min-width:40px;padding:0 8px}html.is-admin .hm-top .tsm.t2 .tf-go{margin-left:4px}}
 @media print{.ts-hero .tf-rl,.ts-hero .ha,.tf-go{display:none!important}}@media (prefers-reduced-motion:reduce){dialog.tf[open],.tf-rl.tf-sp{animation:none!important}}`;
   const st = D.createElement('style'); st.textContent = css; D.head.appendChild(st);
 
