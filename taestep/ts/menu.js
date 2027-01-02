@@ -275,6 +275,9 @@ html.is-guest .t2 .tsm-ls.tsm-ls{grid-template-columns:minmax(150px,.5fr) repeat
 @media (min-width:701px) and (max-width:780px) and (min-height:521px){html .t2 .tsm-ls .tsm-it.tsm-it{min-height:76px}html .t2 .tsm-ls .tsm-grp:first-child .tsm-it{min-height:60px}}
 @media (min-width:701px) and (max-height:520px){html .t2 .tsm-hd{height:48px}html .t2 .tsm-ls.tsm-ls{padding:0 12px 8px}html .t2 .tsm-ls .tsm-it.tsm-it{min-height:54px}html .t2 .tsm-ls .tsm-gt.tsm-gt{height:37px;margin:0 0 4px!important;padding:8px 12px 6px}html .t2 .tsm-ls .tsm-grp:first-child{padding-top:41px}}
 @media (pointer:coarse){html .t2 .tsm-ls.tsm-ls.more+.tsm-ft{font-size:0}html .t2 .tsm-ls.tsm-ls.more+.tsm-ft::before{font-size:14px;font-weight:600}}
+/* 17회차: 돋보기 단추가 들어온 뒤 좁아진 머리줄 — 교안 목록은 로고 칸의 빈자리를 검색 칸에 주고(친 글이 안 보였다), 태블릿 자료실은 바로 옆 메뉴에 있는 「스킨」과 겹치는 단추를 빼 [이 주소 복사]가 화면 밖으로 나가지 않게 */
+@media (min-width:861px){html body.home .hm-top .hm-search{flex-grow:999}}@media (min-width:861px) and (max-width:1599px){html body.home .hm-top.hm-top .brand{width:auto;margin-right:4px}html body.home .hm-top .hm-search kbd{display:none}}@media (min-width:861px) and (max-width:1199px){html body.home .hm-top.hm-top .brand b{display:none}}
+@media (min-width:1280px) and (max-width:1365px){html[data-tsm=indoor]:not(.field) header.top .tag{display:none}}@media (min-width:701px) and (max-width:860px){html[data-tsm=library] header.top a.btn[href="skins.html"]{display:none}}
 /* 글쇠 초점 테두리는 칸 안쪽에 — 칸 사이에 틈이 없어 밖으로 그리면 위아래 칸을 덮는다(16회차) */
 html .tsm-side.t2 .tsm-ls .tsm-it.tsm-it:focus-visible{outline-offset:-2px}@media (max-width:700px){html .t2 .tsm-ar{display:none}}
 @media (prefers-reduced-motion:reduce){html .tsm-side.t2 .tsm-pan{transition:none}}`; document.head.appendChild(st9);
