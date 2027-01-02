@@ -329,13 +329,19 @@ def ph1():
     o = [tv('wide-c', .04, 250, 0, 1670, 940, anim='none'), S(0, 0, 252, 1080, BG, anim='none')]
     o = stcov(0, o, [('st-car-a', '출동 중 정보수집 · 전파 · 지원', 5, 0), ('st-hand-a', '지휘권 인수 및 선언', 5, 0), ('st-size-a', '최초 상황평가 및 보고', 10, 1)], '배점 20점 · 행동지표 3개 · <b style="color:%s">★ 주요행동지표</b>' % ORL)
     return o + lab(1040, 214, 236, -62, '불난 공장', 1, delay=1.0) + lab(1103, 587, -190, -74, '지휘차', 1, delay=1.5) + lab(1090, 628, 262, -40, '펌프차', delay=1.8) + lab(1064, 702, -234, -30, '구조공작차', delay=2.1) + lab(1031, 806, 300, -20, '구조버스', delay=2.4)
-slide('ph1', ph1(), N('30초', 0, '''[소리] 장을 넘겨 올 때 현장 소리가 난다. 끄려면 M 글쇠를 누른다.
+DV_ = [[96 + i * 291, 210, 273, h] for i, h in enumerate((680, 680, 558, 680, 436, 558))]; DI_ = ['go', 'attack', 'escape', 'defense', 'radio', 'finish']
+def dive(k, els, late=1.5):      # 단계 진입(2027-01-02 사용자 요청): 15쪽 지도에서 그 단계 그림 속으로 들어간 뒤 이 장이 열린다. 지도 그림은 15쪽을 그대로 찍은 것이라 15쪽이 바뀌면 다시 찍는다
+    for e in els:
+        if e and e.get('anim') != 'none' and not e.get('step'): e['delay'] = round((e.get('delay') or 0) + late, 2)
+    return els + [dict(type='widget', kind='dive', x=0, y=0, w=1920, h=1080, src='media/command-s-map15-a.webp', img='media/' + crop6(k), r=[96 + k * 291, 210, 273, 212], done=DV_[:k], rest=DV_[k + 1:], anim='none', rd=0)]
+def crop6(k): return 'command-s6-%s-%s.webp' % (DI_[k], 'd' if k == 0 else 'b')
+slide('ph1', dive(0, ph1()), N('30초', 0, '''[소리] 장을 넘겨 올 때 현장 소리가 난다. 끄려면 M 글쇠를 누른다.
 출동대 네 대가 불난 공장으로 달려가는 장면이 계속된다. 지휘차가 맨 앞이다.
 "첫 단계입니다. 차 안에서 시작해 지휘권을 넘겨받고, 현장을 다시 봅니다."
 왼쪽 지표가 차례로 켜진다. 켜질 때마다 한 줄씩 말한다.
 "차 안에서 정보를 모으고 나눕니다."
 "선착대장의 보고를 듣고 지휘권을 넘겨받아 선언합니다."
-"불, 연기, 진압 상황을 다시 평가해 보고합니다. 배점이 가장 큰 주요행동지표입니다."'''), '30초', P3_, 'zoom', snd=dict(src='media/command-snd-ph1-b.m4a', vol=.5))
+"불, 연기, 진압 상황을 다시 평가해 보고합니다. 배점이 가장 큰 주요행동지표입니다."'''), '30초', P3_, 'fade', snd=dict(src='media/command-snd-ph1-b.m4a', vol=.5))
 scene('sc-enroute', 'go', 0, IT[0][0][0], C[0], [], ['정보를 모은다', '바로 나눈다', '선착대장을 돕는다'], N('1분 30초', 4, '''하늘에서 뒤따르던 화면이 지휘차 바로 뒤로 내려온다. 멀리 검은 연기가 보인다.
 묻기: "차 안에서 무엇부터 하겠습니까?" 한 사람에게 답을 듣는다.
 (클릭 1) 지휘차 안으로 들어간다. "지령서와 정보카드를 펴고, 상황실과 선착대장에게 묻습니다. 앞에 보이는 검은 연기도 정보입니다."
@@ -359,6 +365,32 @@ def enroute():      # 클릭마다 장면이 바뀐다: 차 안 → 무전 → �
     for e in [E[0]] + [e for e in v if e.get('vsrc') and e.get('exit')]: e.update(exitAnim='under', exitHold=.6)      # 새 영상이 다 뜬 뒤 밑의 영상을 치운다(번쩍임 · 끊김 막기, 선착대장 under.py 방식)
     k = next(i for i, e in enumerate(E) if e['x'] == VW); E[k:k] = v; tag_ = E.pop(1); E.insert(next(i for i, e in enumerate(E) if e['x'] == VW), tag_)      # 「교육용 가상 장면」은 영상 위에
 enroute()
+H19 = [(330, 470, 190, -150, '작업자 2명 고립'), (470, 330, 60, -96, '공장 화재')]      # 왼쪽 그림에서 가리키는 자리(x, y)와 이름표까지의 거리
+def enr19(notes):      # 19쪽(2027-01-02 사용자 요청): 왼쪽은 불난 공장과 갇힌 작업자가 먼저, 오른쪽은 선착대장 22쪽처럼 클릭마다 사진 카드 → 마지막에 한 장으로 모음
+    X, W, Y = 690, 1134, 232; FD = 'firstin-s-fade-0c1326-17.svg'; K = lambda n: 'command-s-e19-%s-a.webp' % n; A_, B_, C_ = '#16756A', '#C8500F', '#234A85'
+    PIC = {'상황실': ('firstin-s-dx-ctl-kba.webp', 50, 40), '선착대장': (crop('uvtr'), 50, 25), '지령서': (K('order'), 50, 50), '정보카드': (K('card'), 50, 50), '구조대상자': (crop('uvwork'), 50, 50), '위험요인': (crop('how-risk'), 60, 50), '진압대': (crop('uve5'), 50, 72), '구조대': (crop('uvtc'), 50, 30), '용수': (K('water'), 50, 50), '건물정보': (K('plan'), 50, 50), '위험 요인': (crop('how-risk'), 62, 50)}
+    def pic(x, y, w, h, t, c, d, a, bh=62, fs=34): im, px, py = PIC[t]; return [I(x, y, w, h, im, px=px, py=py, mask='round', radius=10, delay=d, anim='zoom', dur=.5, **a), S(x, y + h - bh, w, bh, c, t.replace('위험 요인', '위험요인'), fs, radius=10, delay=d + .1, weight=800, ls=-.03, **a), S(x, y, w, h, 'rgba(0,0,0,0)', radius=10, stroke=c, sw=2.5, delay=d, rd=0, **a)]
+    def panel(k, title, right=''):
+        a = dict(step=k, exit=k + 1, rdx=k + 1); return a, [S(X, Y, W, 768, 'rgba(14,21,42,.92)', radius=12, stroke='rgba(255,255,255,.16)', sw=1.5, anim='fade', rd=0, **a), S(X + 20, Y + 28, 6, 32, OR, radius=3, rd=0, **a), T(X + 40, Y + 14, 640, 60, title, 40, INK, 800, lh=1.45, ls=-.03, **a)] + ([T(X + W - 560, Y + 20, 536, 50, right, 28, ORL, 700, 'right', lh=1.7, ls=-.03, **a)] if right else [])
+    tag = lambda y, h, t, c, a: [S(X + 20, y, 104, h, c, t, 30, radius=10, weight=800, anim='fade', ls=-.03, **a)]
+    E = [S(0, 0, 1920, 1080, BG, anim='none'), I(0, 0, 700, 1080, 'command-v-hero19-a.webp', vsrc='media/command-v-hero19-a.mp4', loop=True, anim='none', alt='불난 공장 안에 작업자 2명이 갇혀 있고 지휘차가 도착하고 있다'), I(420, 0, 284, 1080, 'firstin-shade-right.png', fit='fill'), I(0, 560, 704, 520, 'firstin-shade-bottom.png', fit='fill'), I(0, 0, 704, 250, 'firstin-shade-top.png', fit='fill')]
+    E += head('%s　·　지표 %s' % (C[0], '①-1'), IT[0][0][0], pts(5, 0), 1200)
+    for n, (x, y, dx, dy, s_) in enumerate(H19): E += lab(x, y, dx, dy, s_, 1, delay=.5 + n * .25)
+    lines = [(s_, 1) for s_ in I1]; hh = [n * 38 + 14 for _, n in lines]; y = 1044 - sum(hh); E += [S(56, y - 50, 540, 40, 'rgba(0,0,0,0)', '평가표 세부지표', 28, ORL, align='left', rk=-1)]
+    for (s_, n), h in zip(lines, hh): E += [S(58, y + 15, 9, 9, OR, shape='ellipse', radius=5, rk=-1), T(82, y, 520, h, s_, 28, INK, 600, lh=1.34, ls=-.035, rk=-1)]; y += h
+    a, e = panel(1, '어디서 모으나', '네 곳에 묻고 확인한다'); E += e; w = (W - 40 - 42) / 4
+    for n, s_ in enumerate(('상황실', '선착대장', '지령서', '정보카드')): E += pic(round(X + 20 + n * (w + 14), 1), Y + 92, round(w, 1), 656, s_, A_, .1 + n * .16, a)
+    a, e = panel(2, '무엇을 전하나', '함께 출동하는 대 전체에 무전으로'); E += e + tag(Y + 92, 346, '중요<br>정보', B_, a) + tag(Y + 454, 294, '함께<br>출동', C_, a); w = (W - 40 - 118 - 14) / 2
+    for n, s_ in enumerate(('구조대상자', '위험요인')): E += pic(round(X + 138 + n * (w + 14), 1), Y + 92, round(w, 1), 346, s_, B_, .1 + n * .16, a)
+    for n, s_ in enumerate(('진압대', '구조대')): E += pic(round(X + 138 + n * (w + 14), 1), Y + 454, round(w, 1), 294, s_, C_, .5 + n * .16, a)
+    a, e = panel(3, '무엇을 돕나', '선착대장은 이미 싸우고 있다'); E += e; w = (W - 40 - 28) / 3
+    for n, s_ in enumerate(('용수', '건물정보', '위험 요인')): E += pic(round(X + 20 + n * (w + 14), 1), Y + 92, round(w, 1), 656, s_, B_ if n == 0 else C_, .1 + n * .18, a)
+    for r, (s_, L, c) in enumerate((('어디서 모으나', ('상황실', '선착대장', '지령서', '정보카드'), A_), ('무엇을 전하나', ('구조대상자', '위험요인'), B_), ('무엇을 돕나', ('용수', '건물정보', '위험 요인'), C_))):
+        y = Y + r * 224; a = dict(step=4); d = r * .15; n_ = len(L); w = (W - 40 - 14 * (n_ - 1)) / n_; E += [S(X, y, W, 210, 'rgba(14,21,42,.92)', radius=12, stroke='rgba(255,255,255,.16)', sw=1.5, delay=d, anim='fade', rd=0, **a), S(X + 20, y + 18, 6, 32, OR, radius=3, delay=d, rd=0, **a), T(X + 40, y + 6, 700, 56, s_, 36, INK, 800, delay=d, lh=1.5, ls=-.03, **a)]
+        for n, q in enumerate(L):
+            x = round(X + 20 + n * (w + 14), 1); im, px, py = PIC[q]; iw = 108 if n_ == 4 else 200 if n_ == 2 else 140
+            E += [S(x, y + 70, round(w, 1), 122, 'rgba(255,255,255,.07)', radius=10, stroke=c, sw=2, delay=d + .1, rd=0, **a), I(x + 5, y + 75, iw, 112, im, px=px, py=py, mask='round', radius=8, delay=d + .1, anim='fade', **a), T(x + iw + 12, y + 70, round(w - iw - 16, 1), 122, q.replace('위험 요인', '위험요인'), 32, INK, 800, 'center', delay=d + .15, lh=122 / 32, ls=-.05, **a)]
+    slide('ex-enroute', E + band('도착 전부터 %s은 시작된다' % B('지휘대장의 일'), 4, X, W) + src(HB + ' · SOP 103 (자원 요청)　·　그림: 교육용 가상 장면', X, W), notes, '2분', C[0])
 ex('ex-enroute', '①-1', IT[0][0][0], 5, 0, 'convoy', I1, [('어디서 모으나', flow(['상황실', '선착대장', '지령서', '정보카드'], 0)), ('무엇을 전하나', flow([('uvwork', '구조대상자'), ('uvrack', '위험요인')], 0)), ('무엇을 돕나 : 먼저 싸우는 선착대장', flow(['용수', '건물정보', '위험요인'], 0, (0,)))], '도착 전부터 %s은 시작된다' % B('지휘대장의 일'), HB + ' · SOP 103 (자원 요청)',
   N('2분', 4, '''(클릭 1) "정보는 네 곳에서 옵니다. 상황실, 선착대장, 지령서, 정보카드입니다."
 (클릭 2) "모은 것은 바로 나눕니다. 갇힌 사람과 위험요인이 먼저입니다."

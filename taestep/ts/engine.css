@@ -1372,6 +1372,15 @@ body.ts-handout { margin: 0; background: #fff; color: #111; font-family: 'Preten
 .spt .pcd-b.pcd-b { border-width: 2px; } .spt .pcd-b.sel { border: 3px solid #F0863A; background: rgba(240, 134, 58, .2); box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .spt-d { transition: none; } }
 
+/* 전체 지도에서 그 단계 그림 속으로(dive · 2027-01-02) */
+.dv { display: none; position: absolute; inset: 0; overflow: hidden; pointer-events: none; background: #0B1121; } .dv-w { position: absolute; inset: 0; transform-origin: 0 0; } .dv-w > img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; max-width: none; } .dv-w > .dv-i { object-fit: cover; border-radius: 10px; } .dv-w > i { position: absolute; box-sizing: border-box; border-radius: 10px; font-style: normal; }
+.dv-o { border: 4px solid #F0863A; } .dv-r, .dv-d { background: rgba(9, 14, 29, .62); } .dv-d { background: rgba(9, 14, 29, .78); display: grid; place-items: center; } .dv-d b { padding: 6px 18px; border-radius: 8px; background: #16756A; color: #fff; font-size: 30px; font-weight: 800; line-height: 1.3; }
+.ts-live:not(.no-motion) .ts-slide.is-active .ts-el:is(.in, .on):not(.quick) .dv { display: block; animation: dv-out .42s 1.52s linear forwards; }
+.ts-live .ts-slide.is-active .ts-el:not(.quick) .dv-w { animation: dv-in .95s .6s cubic-bezier(.62, .02, .3, 1) forwards; } .ts-live .ts-slide.is-active .ts-el:not(.quick) .dv-w > .dv-o { animation: dv-o .35s .3s ease-out backwards, dv-x .25s .9s linear forwards; } .ts-live .ts-slide.is-active .ts-el:not(.quick) .dv-r { animation: dv-o .35s .3s ease-out backwards; }
+.ts-live .ts-slide.back .ts-el .dv.dv { display: none !important; } .ts-live .ts-slide.is-active.back:has(.dv) .ts-el.ts-el.ts-el { animation-delay: 0s !important; }   /* 되돌아올 때: 지나가지 않고 내용도 바로 */
+@keyframes dv-in { to { transform: translate(var(--dx), var(--dy)) scale(var(--ds)); } } @keyframes dv-out { to { opacity: 0; visibility: hidden; } } @keyframes dv-o { from { opacity: 0; } } @keyframes dv-x { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ts-live .ts-slide .ts-el .dv.dv { display: none !important; } .ts-live .ts-slide.is-active:has(.dv) .ts-el.ts-el.ts-el { animation-delay: 0s !important; } } @media print { .dv.dv { display: none !important; } }
+
 /* ── 손글씨 표시(도형 penO · penX · penV · penArrow) · 사진 비교 밀기(장치 compare) — 2026-12-31 ── */
 .ts-pen { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .ts-live .ts-slide.is-active .ts-el:is(.in, .on):not(.quick) .ts-pen path { stroke-dasharray: 1; animation: c-draw .55s cubic-bezier(.45, 0, .25, 1) backwards; }
