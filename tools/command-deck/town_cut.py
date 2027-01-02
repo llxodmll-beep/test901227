@@ -2,7 +2,7 @@
 python town_cut.py <wide|desc|pov1|pov2|radio|arrive> [still 장번호 …]     24장/초 · 반복 구간은 loopAt 부터"""
 import sys, os, json, math, subprocess; import cv2, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import town_post as T
-S = '/tmp/claude-0/s/181949613437/scratchpad/'; F = S + 'c16/fr/'; A = S + 'c16/ar/'; cv2.setNumThreads(1)
+S = '/tmp/claude-0/s/181949613437/scratchpad/'; F = S + os.environ.get('FDIR', 'c16/fr/'); A = S + os.environ.get('ADIR', 'c16/ar/'); cv2.setNumThreads(1)
 _P = {}
 def pl(n):
     if n not in _P:
