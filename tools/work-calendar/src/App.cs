@@ -103,6 +103,7 @@ namespace TaePlan
         public void ShowMain() { Main.ShowWindow(); }
         public bool MainActive { get { return MainVisible && Native.GetForegroundWindow() == main.Handle; } }
         public void ToggleMain(bool wasActive) { if (wasActive && MainVisible) main.Hide(); else ShowMain(); }
+        public void DemoKit(DateTime d) { ShowMain(); main.OpenKit(d); }
         public void NewEventToday() { ShowMain(); main.NewEvent(DateTime.Today); }
         public void OpenJump() { ShowMain(); main.OpenJump(); }
         public void DemoWeek() { ShowMain(); main.DemoWeek(); }

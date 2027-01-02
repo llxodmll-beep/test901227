@@ -81,13 +81,24 @@ function Day([int]$c) { $G.ws.AddDays($c).ToString('yyyy-MM-dd') }
 function HitOf([string]$title) { $G.hits[$title.Replace(' ', '_')] }
 "week starts $($G.ws.ToString('yyyy-MM-dd')) h0=$($G.h0) hourh=$($G.hourh) hits=$($G.hits.Keys -join ', ')"
 
-# 1) 토요일(6번 칸) 10:00 ~ 12:00 를 그어 새 일정
+# 3.26: 시간 일정이 없는 칸을 고른다(오늘이 토요일이면 「오늘」 예시 일정이 토요일 칸에 놓여 빈 칸이 아니게 된다)
+function FreeCol {
+  foreach ($c in 6, 0, 5, 4, 3, 2, 1) {
+    $busy = $false
+    foreach ($h in $G.hits.Values) { if ($h[0] -eq 0 -and $h[1] + 2 -ge $G.cols[$c] -and $h[1] + 2 -lt $G.cols[$c + 1]) { $busy = $true } }
+    if (-not $busy) { return $c }
+  }
+  return 6
+}
+$FC = FreeCol
+"  free column $FC ($(Day $FC))"
+# 1) 빈 칸 10:00 ~ 12:00 를 그어 새 일정
 Mark
-Drag (X 6) ((Y 10) + 4) (X 6) ((Y 11.5) + 4) 'drag-1-create'
+Drag (X $FC) ((Y 10) + 4) (X $FC) ((Y 11.5) + 4) 'drag-1-create'
 $l = WaitFor '^\d+ range '
-Check ($l -match ("range " + (Day 6) + " 10:00 12:00")) "drag empty slot 10~12 opens new event (got «$l»)"
+Check ($l -match ("range " + (Day $FC) + " 10:00 12:00")) "drag empty slot 10~12 opens new event (got «$l»)"
 Start-Sleep 1; Shot 'drag-1b-form'
-[System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep 1
+if ($l) { [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep 1 }   # 새 일정 창이 없으면 Esc 가 달력을 닫는다
 
 # 2) 「XVR 퍼실리테이터 교육」(9~12시) 아래 끝을 끌어 13시까지
 $G = Geo; $x = HitOf 'XVR 퍼실리테이터 교육'
@@ -129,9 +140,9 @@ if ($mg) {
   $mx = [int]([regex]::Match($mg, ' x=(-?\d+)').Groups[1].Value); $my = [int]([regex]::Match($mg, ' y=(-?\d+)').Groups[1].Value); $mh = [int]([regex]::Match($mg, ' h=(\d+)').Groups[1].Value)
   $G = Geo
   Mark
-  Drag ($mx + 80) ($my + [int]($mh / 2)) (X 6) ((Y 15) + 3) 'drag-5-memo'
+  Drag ($mx + 80) ($my + [int]($mh / 2)) (X $FC) ((Y 15) + 3) 'drag-5-memo'
   $l = WaitFor '^\d+ drop '
-  Check ($l -match ("drop 드론 교육장 후보지 공문 회신 확인 \| " + (Day 6) + " 15:00 16:00")) "memo line → Sat 15:00 (got «$l»)"
+  Check ($l -match ("drop 드론 교육장 후보지 공문 회신 확인 \| " + (Day $FC) + " 15:00 16:00")) "memo line → Sat 15:00 (got «$l»)"
   Start-Sleep 1; Shot 'drag-5b-after'
   # 6) 종일 줄에 놓으면 하루 종일
   Mark
@@ -225,6 +236,27 @@ if ($g) {
   Check ($l -match 'lunarhint 3 음력 \d+월 \d+일 · \d{4}~\d{4}년 10건') "form: lunar repeat hint (got «$l»)"
   Shot 'lunar-3-form'
   [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep 1
+}
+# ── 3.26 업무 꾸러미 ─────────────────────────────
+Get-Process TaeTools -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2
+Mark
+Start-Process $Exe -ArgumentList @('--demo', '--kit')
+$kg = WaitFor '^\d+ kitgeo ' 15000
+Check ($null -ne $kg) "kit: window opened (got «$kg»)"
+if (-not $kg) { "  kit trace: " + ((Lines | Select-Object -Last 6) -join ' / '); "  procs: " + ((Get-Process Tae* -ErrorAction SilentlyContinue | ForEach-Object { $_.ProcessName + ':' + $_.Id }) -join ' '); Shot 'kit-0-fail' }
+$kp = Last '^\d+ kitplan '
+Check ($kp -match 'kitplan 교육과정_운영 2027-03-02 2027-01-28 2027-02-04 2027-02-18 2027-02-24 2027-03-02 2027-03-09$') "kit: 3/2 기준 날짜 = 1/28 · 2/4 · 2/18 · 2/24 · 3/2 · 3/9 (got «$kp»)"
+if ($kg) {
+  $pv = @(([regex]::Match($kg, 'prefix=(\S+)').Groups[1].Value -split ','))
+  $gv = @(([regex]::Match($kg, 'go=(\S+)').Groups[1].Value -split ','))
+  LClick ([int]$pv[0]) ([int]$pv[1]); [System.Windows.Forms.SendKeys]::SendWait('D3'); Start-Sleep 1
+  Shot 'kit-1-plan'
+  Mark; LClick ([int]$gv[0]) ([int]$gv[1])
+  $l = WaitFor '^\d+ kit 교육과정_운영 ' 8000
+  Check ($l -match 'kit 교육과정_운영 2027-01-28,2027-02-04,2027-02-18,2027-02-24,2027-03-02,2027-03-09') "kit: [달력에 넣기] → 6건 저장 (got «$l»)"
+  $d = WaitFor '^\d+ day 2027-01-28 .*D3 교육 운영계획' 8000
+  Check ($null -ne $d) "kit: calendar goes to first day and shows 「D3 교육 운영계획(안) 결재」 (got «$d»)"
+  Start-Sleep 1; Shot 'kit-2-added'
 }
 "DRAGTEST pass=$($script:pass) fail=$($script:fail)"
 "--- trace ---"; Lines | Where-Object { $_ -notmatch 'weekgeo' }

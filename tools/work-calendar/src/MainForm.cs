@@ -148,6 +148,7 @@ namespace TaePlan
             moreMenu.Items.Add("주간 업무 정리 복사 (금주 실적 · 차주 계획)", null, (s, e) => CopyWeekReport(DateTime.Today));
             moreMenu.Items.Add("기한 지난 마감 정리…", null, (s, e) => OpenOverdue());
             moreMenu.Items.Add("이 달 한눈에 (분류별 건수 · 시간)", null, (s, e) => OpenGlance());
+            moreMenu.Items.Add("업무 꾸러미로 한꺼번에 넣기…", null, (s, e) => OpenKit(month.Selected));
             moreMenu.Items.Add(new ToolStripSeparator());
             moreMenu.Items.Add("이번 주 일정 글로 복사 (단톡방용)", null, (s, e) => { var mon = DateTime.Today.AddDays(-(((int)DateTime.Today.DayOfWeek + 6) % 7)); CopyText(mon, mon.AddDays(6)); });
             moreMenu.Items.Add("다음 주 일정 글로 복사", null, (s, e) => { var mon = DateTime.Today.AddDays(7 - (((int)DateTime.Today.DayOfWeek + 6) % 7)); CopyText(mon, mon.AddDays(6)); });
@@ -179,7 +180,11 @@ namespace TaePlan
                 "· 일정을 「종일」 줄 ↔ 시간 칸으로 옮기면 하루 종일 ↔ 시간 일정으로 바뀝니다.\n\n" +
                 "[D-day 고정]\n" +
                 "· 일정을 마우스 오른쪽 단추로 눌러 「D-day 칸에 고정」을 고르면 오른쪽 칸 맨 위에 늘 보입니다(5개까지).\n" +
-                "· 줄을 누르면 그 날로 가고, × 를 누르면 고정이 풀립니다. 지난 지 30일이 넘으면 저절로 빠집니다.", "업무 달력"));
+                "· 줄을 누르면 그 날로 가고, × 를 누르면 고정이 풀립니다. 지난 지 30일이 넘으면 저절로 빠집니다.\n\n" +
+                "[업무 꾸러미]\n" +
+                "· [⋯] → 「업무 꾸러미로 한꺼번에 넣기」 또는 날짜를 마우스 오른쪽 단추로 눌러 고릅니다.\n" +
+                "· 기준일(교육 시작 · 회의 · 훈련 날)을 고르면 결재 · 공문 · 점검 · 결과보고 날짜를 근무일로 세어 한꺼번에 넣습니다.\n" +
+                "· [꾸러미 고치기]로 할 일 · 날짜를 기관 일정에 맞게 바꿀 수 있습니다.", "업무 달력"));
             Theme.DarkMenu(moreMenu);
             moreMenu.Font = Font;
 
@@ -193,6 +198,7 @@ namespace TaePlan
             evMenu.Items.Add("지우기", null, (s, e) => Delete(menuEv));
             Theme.DarkMenu(evMenu);
             dayMenu.Items.Add("이 날 일정 넣기", null, (s, e) => NewEvent(menuDay));
+            dayMenu.Items.Add("이 날을 기준일로 업무 꾸러미 넣기…", null, (s, e) => OpenKit(menuDay));
             dayMenu.Items.Add("이 날 일정 글로 복사", null, (s, e) => CopyText(menuDay, menuDay));
             dayMenu.Items.Add("이 주 업무 정리 복사 (실적 · 계획)", null, (s, e) => CopyWeekReport(menuDay));
             Theme.DarkMenu(dayMenu);
@@ -877,6 +883,23 @@ namespace TaePlan
             var f = new OverdueWin(app, k, ev => { if (!ev.Done) ToggleDone(ev); }, ev => MoveEv(ev, DateTime.Today));
             f.FormClosed += (s, e) => side.Invalidate();
             f.Show(this);
+        }
+        public void OpenKit(DateTime baseDay)
+        {
+            DemoTrace.T("kit open " + baseDay.ToString("yyyy-MM-dd"));
+            KitWin w;
+            try { w = MakeKit(baseDay); }
+            catch (Exception ex) { DemoTrace.T("kit error " + ex.GetType().Name + " " + ex.Message.Replace("\n", " ")); Program.LogError(ex); Note("업무 꾸러미 창을 열지 못했습니다: " + ex.Message); return; }
+            w.Show(this);
+        }
+        KitWin MakeKit(DateTime baseDay)
+        {
+            return new KitWin(app, k, baseDay, (evs, name) =>
+            {
+                Note(name + " " + evs.Count + "건을 넣는 중…");
+                app.Store.SaveMany(evs, "kit " + name.Replace(" ", "_"), err => Note(err ?? (name + " " + evs.Count + "건을 넣었습니다(" + evs.Min(x => x.Start).ToString("M/d") + " ~ " + evs.Max(x => x.Start).ToString("M/d") + ")")));
+                Select(evs.Min(x => x.Start).Date);
+            });
         }
         public void OpenGlance() { new GlanceWin(app, k, month.Month).Show(this); }
         public void CopyWeekReport(DateTime anyDay)

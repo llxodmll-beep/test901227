@@ -258,6 +258,26 @@ namespace TaePlan
             });
         }
 
+        /// <summary>여러 건을 한꺼번에 넣는다(업무 꾸러미). 화면에는 바로 보이고, 구글에는 뒤에서 한 건씩</summary>
+        public void SaveMany(List<Ev> list, string trace, Action<string> done)
+        {
+            if (list == null || list.Count == 0) return;
+            var shown = list.Select((x, i) => { var c = x.Clone(); c.Id = "new" + DateTime.Now.Ticks + "_" + i; return c; }).ToList();
+            Events.AddRange(shown); Fire();
+            DemoTrace.T(trace + " " + string.Join(",", list.Select(x => x.Start.ToString("yyyy-MM-dd"))));
+            Task.Factory.StartNew(() =>
+            {
+                int bad = 0; string msg = null;
+                foreach (var x in list) { try { Backend.Save(x, null); } catch (Exception ex) { bad++; msg = ex.Message; } }
+                post(() =>
+                {
+                    if (bad == list.Count) { foreach (var s in shown) Events.Remove(s); var h = Changed; if (h != null) h(); }
+                    if (done != null) done(bad == 0 ? null : bad + "건을 넣지 못했습니다: " + msg);
+                    RefreshAgain();
+                });
+            });
+        }
+
         /// <summary>매년 음력 같은 날: 해마다 한 건씩 넣는다(구글 캘린더에는 음력 반복이 없음)</summary>
         void SaveLunar(Ev e, Action<string> done)
         {
