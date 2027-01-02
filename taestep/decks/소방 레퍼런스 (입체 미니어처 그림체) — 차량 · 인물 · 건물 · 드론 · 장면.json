@@ -30755,10 +30755,10 @@
      "y": 242,
      "w": 533.3,
      "h": 232,
-     "src": "media/iso/t-firstin-v-follow-e-p.jpg",
+     "src": "media/iso/t-firstin-v-follow-e-i-p.jpg",
      "fit": "cover",
      "radius": 10,
-     "vsrc": "media/iso/t-firstin-v-follow-e.mp4",
+     "vsrc": "media/iso/t-firstin-v-follow-e-i.mp4",
      "anim": "fade",
      "py": 50
     },
@@ -30803,10 +30803,10 @@
      "y": 568,
      "w": 533.3,
      "h": 232,
-     "src": "media/iso/t-firstin-v-follow-arr-sim-p.jpg",
+     "src": "media/iso/t-firstin-v-follow-arr-sim-i-p.jpg",
      "fit": "cover",
      "radius": 10,
-     "vsrc": "media/iso/t-firstin-v-follow-arr-sim.mp4",
+     "vsrc": "media/iso/t-firstin-v-follow-arr-sim-i.mp4",
      "anim": "fade",
      "py": 50
     },
@@ -30851,10 +30851,10 @@
      "y": 568,
      "w": 533.3,
      "h": 232,
-     "src": "media/iso/t-firstin-v-orbit-sim-p.jpg",
+     "src": "media/iso/t-firstin-v-orbit-sim-i-p.jpg",
      "fit": "cover",
      "radius": 10,
-     "vsrc": "media/iso/t-firstin-v-orbit-sim.mp4",
+     "vsrc": "media/iso/t-firstin-v-orbit-sim-i.mp4",
      "anim": "fade",
      "py": 50
     },
@@ -30899,10 +30899,10 @@
      "y": 568,
      "w": 533.3,
      "h": 232,
-     "src": "media/iso/t-firstin-v-view360-e-p.jpg",
+     "src": "media/iso/t-firstin-v-view360-e-i-p.jpg",
      "fit": "cover",
      "radius": 10,
-     "vsrc": "media/iso/t-firstin-v-view360-e.mp4",
+     "vsrc": "media/iso/t-firstin-v-view360-e-i.mp4",
      "anim": "fade",
      "py": 50
     },
@@ -30985,7 +30985,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 화염 속 지휘관 = mbrief/opening-icc-action-j.mp4 · 표지 · 투입 직전 = iso/firstin-cover-i.mp4 · 출동 행렬 · 뒤따르기 = firstin-v-follow-e.mp4 · 현장 도착 = firstin-v-follow-arr-sim.mp4 · 방면 돌아보기 = firstin-v-orbit-sim.mp4 · 드론 영상 화면 = firstin-v-view360-e.mp4.\n[쓰는 곳] 「실기평가표 해설」 1쪽(화염 속 지휘관) · 2쪽(표지 — 2쪽 화면을 2027-01-02 에 다시 찍은 것, 글자도 그 교안 그대로) · 21쪽(출동 행렬 · 현장 도착) · 26쪽(방면 돌아보기) · 40쪽(드론 영상 화면).\n[지난 판] 표지 · 헬멧이 옛 모양인 판 firstin-cover-g.mp4 · 드론 영상 화면 firstin-s-view360-c.webp · 표지 · 처음 판 firstin-cover.mp4 · 보강판 firstin-cover-c.mp4 · 글 자리 비움 firstin-cover-d.mp4 · 처음 색 firstin-cover-f.mp4 · 화염 속 지휘관 mbrief/opening-icc-fire.mp4 · 표지 정지 그림 firstin-cover-b.jpg · 방면 돌아보기 firstin-v-orbit-d.mp4 — 파일은 그림 보관함에 그대로 있다.\n[화면] 이 장은 보기용이라 영상이 모두 반복된다. 소리 없음.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-opening-icc-action-j-p.jpg · iso/t-opening-icc-action-j.mp4.",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 화염 속 지휘관 = mbrief/opening-icc-action-j.mp4 · 표지 · 투입 직전 = iso/firstin-cover-i.mp4 · 출동 행렬 · 뒤따르기 = firstin-v-follow-e.mp4 · 현장 도착 = firstin-v-follow-arr-sim.mp4 · 방면 돌아보기 = firstin-v-orbit-sim.mp4 · 드론 영상 화면 = firstin-v-view360-e.mp4.\n[쓰는 곳] 「실기평가표 해설」 1쪽(화염 속 지휘관) · 2쪽(표지 — 2쪽 화면을 2027-01-02 에 다시 찍은 것, 글자도 그 교안 그대로) · 21쪽(출동 행렬 · 현장 도착) · 26쪽(방면 돌아보기) · 40쪽(드론 영상 화면).\n[지난 판] 표지 · 헬멧이 옛 모양인 판 firstin-cover-g.mp4 · 드론 영상 화면 firstin-s-view360-c.webp · 표지 · 처음 판 firstin-cover.mp4 · 보강판 firstin-cover-c.mp4 · 글 자리 비움 firstin-cover-d.mp4 · 처음 색 firstin-cover-f.mp4 · 화염 속 지휘관 mbrief/opening-icc-fire.mp4 · 표지 정지 그림 firstin-cover-b.jpg · 방면 돌아보기 firstin-v-orbit-d.mp4 — 파일은 그림 보관함에 그대로 있다.\n[화면] 이 장은 보기용이라 영상이 모두 반복된다. 소리 없음.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-opening-icc-action-j-p.jpg · iso/t-opening-icc-action-j.mp4.\n[지난 판] 2027-01-01 에 소방차 앞문에 인천소방 로고를 넣은 그림으로 바꿨다(사용자 지시 「레퍼런스에도 로고 넣기」). 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다. 로고 없는 그림: t-firstin-v-follow-arr-sim-p.jpg · t-firstin-v-follow-arr-sim.mp4 · t-firstin-v-follow-e-p.jpg · t-firstin-v-follow-e.mp4 · t-firstin-v-orbit-sim-p.jpg · t-firstin-v-orbit-sim.mp4 · t-firstin-v-view360-e-p.jpg · t-firstin-v-view360-e.mp4",
    "tr": "morph"
   },
   {
@@ -36157,7 +36157,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-v-follow-e.jpg",
+     "src": "media/iso/t-firstin-v-follow-e-i.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -36243,7 +36243,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 지휘소 · 상황판 = iso/mci-goal-02.webp · 의료소 · 부드러운 끝 = iso/mci-goal-01.webp · 분류 구역 · 부드러운 끝 = iso/mci-goal-03.webp · 방수조 확대 = firstin-s-lens-atk-w-u-h5-u5.webp · 방 전체 불길 · 앞 판 = firstin-s-roomfire.webp · 창문 불길 · 앞 판 = firstin-s-winfire2f.webp · 굵은 연기 기둥 · 앞 판 = firstin-s-plume.webp · 출동 차량 줄 · 따라가기 = firstin-v-follow-e.jpg\n[들어온 날] 2026-12-26 — 다수사상자 교안(미니어처)과 「실기평가표 해설」에서 새로 만든 것.\n[움직임] 방수조 확대 · 방 전체 불길 · 창문 불길 · 굵은 연기 기둥은 저절로 움직인다. 출동 차량 줄은 영상 firstin-v-follow-b.mp4 의 그림이다.\n[지난 판] 방수조 확대 firstin-s-lens-atk-b.webp(검은 용기) · -v.webp(테 둘린 옛 헬멧) · 출동 차량 줄 firstin-v-follow.jpg.\n[싣지 않은 것] 시민 다섯(iso/mci-civ-*.png)은 가로 82px 로 작아 키우면 흐리다. 저녁 장면의 -c2 판은 63 · 64장과 같은 장면의 색 보정 판이다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-mci-goal-02.webp.\n[지난 판] 2026-12-30 에 해설집과 같은 새 판으로 맞췄다(진압대원 헬멧은 실물 사진 기준 — 옆면 반사 조각이 앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘). 전에 쓰던 그림: firstin-s-lens-atk-w.webp\n[앞 판] 이름에 「앞 판」이 붙은 불 · 연기는 해설집이 2026-12-31 에 새 판으로 바꾸기 전의 것이다. 새로 만들 때는 「움직이는 불 · 연기 여덟」 장의 판을 쓰고, 한 장면에 두 판을 섞지 않는다.\n[지난 판] 2027-01-01 에 소방차 앞문에 인천소방 로고를 넣은 그림으로 바꿨다(사용자 지시 「레퍼런스에도 로고 넣기」). 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다. 로고 없는 그림: t-mci-goal-01.webp",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 지휘소 · 상황판 = iso/mci-goal-02.webp · 의료소 · 부드러운 끝 = iso/mci-goal-01.webp · 분류 구역 · 부드러운 끝 = iso/mci-goal-03.webp · 방수조 확대 = firstin-s-lens-atk-w-u-h5-u5.webp · 방 전체 불길 · 앞 판 = firstin-s-roomfire.webp · 창문 불길 · 앞 판 = firstin-s-winfire2f.webp · 굵은 연기 기둥 · 앞 판 = firstin-s-plume.webp · 출동 차량 줄 · 따라가기 = firstin-v-follow-e.jpg\n[들어온 날] 2026-12-26 — 다수사상자 교안(미니어처)과 「실기평가표 해설」에서 새로 만든 것.\n[움직임] 방수조 확대 · 방 전체 불길 · 창문 불길 · 굵은 연기 기둥은 저절로 움직인다. 출동 차량 줄은 영상 firstin-v-follow-b.mp4 의 그림이다.\n[지난 판] 방수조 확대 firstin-s-lens-atk-b.webp(검은 용기) · -v.webp(테 둘린 옛 헬멧) · 출동 차량 줄 firstin-v-follow.jpg.\n[싣지 않은 것] 시민 다섯(iso/mci-civ-*.png)은 가로 82px 로 작아 키우면 흐리다. 저녁 장면의 -c2 판은 63 · 64장과 같은 장면의 색 보정 판이다.\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-mci-goal-02.webp.\n[지난 판] 2026-12-30 에 해설집과 같은 새 판으로 맞췄다(진압대원 헬멧은 실물 사진 기준 — 옆면 반사 조각이 앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘). 전에 쓰던 그림: firstin-s-lens-atk-w.webp\n[앞 판] 이름에 「앞 판」이 붙은 불 · 연기는 해설집이 2026-12-31 에 새 판으로 바꾸기 전의 것이다. 새로 만들 때는 「움직이는 불 · 연기 여덟」 장의 판을 쓰고, 한 장면에 두 판을 섞지 않는다.\n[지난 판] 2027-01-01 에 소방차 앞문에 인천소방 로고를 넣은 그림으로 바꿨다(사용자 지시 「레퍼런스에도 로고 넣기」). 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다. 로고 없는 그림: t-firstin-v-follow-e.jpg · t-mci-goal-01.webp",
    "tr": "morph"
   },
   {
@@ -36511,7 +36511,7 @@
      "y": 242,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-g-arrend-c.jpg",
+     "src": "media/iso/t-firstin-g-arrend-c-i.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -36665,7 +36665,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-v-follow-arr-sim.webp",
+     "src": "media/iso/t-firstin-v-follow-arr-sim-i.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -36713,7 +36713,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-v-orbit-sim.webp",
+     "src": "media/iso/t-firstin-v-orbit-sim-i.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -36799,7 +36799,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 펌프차 · 작은 판 = firstin-s-dia-pump.png · 지휘관 · 뒷모습 = firstin-s-cmdr-hd3-d.webp · 지휘관 · 왼팔 가리키기 = iso/fig-cmdr-point-l.webp · 도착 마지막 장면 = firstin-g-arrend-c.jpg · 건물 속 · 4층 구조대상자 = firstin-g-cutz2-n-h-c17h.jpg · 버스 사고 · 부드러운 끝 = iso/mci-place-soft.webp · 차량 도착 · 따라가기 = firstin-v-follow-arr-sim.webp · 방면 돌아보기 · A방면 = firstin-v-orbit-sim.webp\n[들어온 날] 2026-12-26 — 「실기평가표 해설」과 다수사상자 교안(미니어처)에서 새로 만든 것.\n[영상] 차량 도착 · 방면 돌아보기는 영상 firstin-v-follow-arr-sim.mp4 · firstin-v-orbit-sim.mp4 의 그림이다.\n[지난 판] 건물 속 firstin-g-cutz2-n-h-c16h.jpg · 차량 도착 firstin-v-follow-arr.jpg · -b.jpg · 드론 한 바퀴 firstin-v-orbit.jpg · 부축 iso/s-aid-1.png · 들것 iso/s-carry-1.png(움직이는 판이 다음 장에 있다).\n[함께 들어온 것] 진입 · 구조 걷기 12컷 띠(firstin-s-en12 · re12.webp).\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-fig-cmdr-point-l.webp · iso/t-firstin-s-cmdr-hd3-d.webp.\n[불] 거리 · 단면 배경 그림에는 그을음과 붉은 빛만 있다. 불타는 중인 칸에는 해설집과 같은 자리에 움직이는 불 · 연기를 위에 얹었다(2026-12-31).\n[지난 판] 2026-12-30 에 지휘관(파랑) · 구조대원(빨강) 헬멧의 옆면 반사 조각을 실물 사진 배치(앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘)로 고쳤다. 전에 쓰던 그림: t-fig-cmdr-point-l-u.webp · t-firstin-s-cmdr-hd3-d-u.webp\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-cutz2-n-h-c17h.jpg\n[지난 판] 2027-01-01 에 소방차 앞문에 인천소방 로고를 넣은 그림으로 바꿨다(사용자 지시 「레퍼런스에도 로고 넣기」). 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다. 로고 없는 그림: t-firstin-g-cutz2-n-h-c17h-b8.jpg · t-firstin-s-dia-pump.webp · t-mci-place-soft.webp",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 펌프차 · 작은 판 = firstin-s-dia-pump.png · 지휘관 · 뒷모습 = firstin-s-cmdr-hd3-d.webp · 지휘관 · 왼팔 가리키기 = iso/fig-cmdr-point-l.webp · 도착 마지막 장면 = firstin-g-arrend-c.jpg · 건물 속 · 4층 구조대상자 = firstin-g-cutz2-n-h-c17h.jpg · 버스 사고 · 부드러운 끝 = iso/mci-place-soft.webp · 차량 도착 · 따라가기 = firstin-v-follow-arr-sim.webp · 방면 돌아보기 · A방면 = firstin-v-orbit-sim.webp\n[들어온 날] 2026-12-26 — 「실기평가표 해설」과 다수사상자 교안(미니어처)에서 새로 만든 것.\n[영상] 차량 도착 · 방면 돌아보기는 영상 firstin-v-follow-arr-sim.mp4 · firstin-v-orbit-sim.mp4 의 그림이다.\n[지난 판] 건물 속 firstin-g-cutz2-n-h-c16h.jpg · 차량 도착 firstin-v-follow-arr.jpg · -b.jpg · 드론 한 바퀴 firstin-v-orbit.jpg · 부축 iso/s-aid-1.png · 들것 iso/s-carry-1.png(움직이는 판이 다음 장에 있다).\n[함께 들어온 것] 진입 · 구조 걷기 12컷 띠(firstin-s-en12 · re12.webp).\n[헬멧 색] 2026-12-28 지휘관 헬멧을 파랑으로 통일(tools/cmdr-blue). 청록이던 지난 판: iso/t-fig-cmdr-point-l.webp · iso/t-firstin-s-cmdr-hd3-d.webp.\n[불] 거리 · 단면 배경 그림에는 그을음과 붉은 빛만 있다. 불타는 중인 칸에는 해설집과 같은 자리에 움직이는 불 · 연기를 위에 얹었다(2026-12-31).\n[지난 판] 2026-12-30 에 지휘관(파랑) · 구조대원(빨강) 헬멧의 옆면 반사 조각을 실물 사진 배치(앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘)로 고쳤다. 전에 쓰던 그림: t-fig-cmdr-point-l-u.webp · t-firstin-s-cmdr-hd3-d-u.webp\n[지난 판] 2026-12-31 에 비스듬한 뒷모습 진압대원 헬멧을 정뒷모습과 같은 완전한 검정으로 맞췄다. 전에 쓰던 그림: t-firstin-g-cutz2-n-h-c17h.jpg\n[지난 판] 2027-01-01 에 소방차 앞문에 인천소방 로고를 넣은 그림으로 바꿨다(사용자 지시 「레퍼런스에도 로고 넣기」). 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다. 로고 없는 그림: t-firstin-g-arrend-c.jpg · t-firstin-g-cutz2-n-h-c17h-b8.jpg · t-firstin-s-dia-pump.webp · t-firstin-v-follow-arr-sim.webp · t-firstin-v-orbit-sim.webp · t-mci-place-soft.webp",
    "tr": "morph"
   },
   {
@@ -41657,7 +41657,7 @@
      "y": 568,
      "w": 390.0,
      "h": 232,
-     "src": "media/iso/t-firstin-v-arrloop-sim.jpg",
+     "src": "media/iso/t-firstin-v-arrloop-sim-i.webp",
      "fit": "contain",
      "radius": 10,
      "anim": "zoom",
@@ -41743,7 +41743,7 @@
      }
     ]
    },
-   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 정보수집 · 전파 = firstin-s-ind-info-q.webp · 소화전 → 물탱크차 = firstin-s-ind-water-q.webp · 드론 · 영상 송출 = firstin-s-ind-risk-q.webp · 무전 교신 = firstin-s-ind-radio-q.webp · 상급지휘관 대면보고 = firstin-s-ind-hand-q.webp · 차량 단말기 = iso/s-term-a.webp · 소화전 · 수관 = iso/s-hydrant-a.webp · 도착 뒤 불타는 빌라 = firstin-v-arrloop-sim.jpg\n[들어온 날] 2026-12-28 — 「실기평가표 해설」 7점 지표를 장면으로 만든 다섯(17쪽에는 지금 아이콘 50종을 쓴다)과 22쪽(도착한 뒤 불 · 연기가 도는 장면).\n[쓰는 법] 앞의 다섯은 690×246 무대 그림이라 가로로 긴 낮은 칸(화면에서 230×82)에 맞는다. 도착 장면은 영상 firstin-v-arrloop-sim.mp4(6초 되풀이, 이름표 없음)의 그림이다.\n[만든 도구] 단말기 · 소화전 · 무전기 tools/firstin-deck/town/indic3d.py(입체 모형, 크레딧 없음), 조합 cut/r67_stage.py(지난 판 -a 는 r66_indic.py), 도착 되풀이 town/arr_post.py(NOTAG=1, 399~579).\n[주의] 단말기 지도와 드론 화면은 꾸민 그림이다(실제 프로그램 화면이 아님).\n[지난 판] 2026-12-30 에 해설집과 같은 새 판으로 맞췄다(진압대원 헬멧은 실물 사진 기준 — 옆면 반사 조각이 앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘). 전에 쓰던 그림: firstin-s-ind-hand-b.webp · firstin-s-ind-info-b.webp · firstin-s-ind-radio-b.webp · firstin-s-ind-risk-b.webp · firstin-s-ind-water-b.webp\n[지난 판] 2026-12-31 에 불 · 연기를 해설집과 같은 새 판으로 맞췄다. 전에 쓰던 그림: firstin-v-arrloop-a.jpg",
+   "notes": "[그림] 화면에는 칸 크기로 줄인 판(media/iso/t-*, tools/iso-ref/allpics.py)을 썼다. 원본은 그림 보관함에 있다.\n[원본] 정보수집 · 전파 = firstin-s-ind-info-q.webp · 소화전 → 물탱크차 = firstin-s-ind-water-q.webp · 드론 · 영상 송출 = firstin-s-ind-risk-q.webp · 무전 교신 = firstin-s-ind-radio-q.webp · 상급지휘관 대면보고 = firstin-s-ind-hand-q.webp · 차량 단말기 = iso/s-term-a.webp · 소화전 · 수관 = iso/s-hydrant-a.webp · 도착 뒤 불타는 빌라 = firstin-v-arrloop-sim.jpg\n[들어온 날] 2026-12-28 — 「실기평가표 해설」 7점 지표를 장면으로 만든 다섯(17쪽에는 지금 아이콘 50종을 쓴다)과 22쪽(도착한 뒤 불 · 연기가 도는 장면).\n[쓰는 법] 앞의 다섯은 690×246 무대 그림이라 가로로 긴 낮은 칸(화면에서 230×82)에 맞는다. 도착 장면은 영상 firstin-v-arrloop-sim.mp4(6초 되풀이, 이름표 없음)의 그림이다.\n[만든 도구] 단말기 · 소화전 · 무전기 tools/firstin-deck/town/indic3d.py(입체 모형, 크레딧 없음), 조합 cut/r67_stage.py(지난 판 -a 는 r66_indic.py), 도착 되풀이 town/arr_post.py(NOTAG=1, 399~579).\n[주의] 단말기 지도와 드론 화면은 꾸민 그림이다(실제 프로그램 화면이 아님).\n[지난 판] 2026-12-30 에 해설집과 같은 새 판으로 맞췄다(진압대원 헬멧은 실물 사진 기준 — 옆면 반사 조각이 앞쪽 사다리꼴 하나 + 뒤쪽 기운 조각 둘). 전에 쓰던 그림: firstin-s-ind-hand-b.webp · firstin-s-ind-info-b.webp · firstin-s-ind-radio-b.webp · firstin-s-ind-risk-b.webp · firstin-s-ind-water-b.webp\n[지난 판] 2026-12-31 에 불 · 연기를 해설집과 같은 새 판으로 맞췄다. 전에 쓰던 그림: firstin-v-arrloop-a.jpg\n[지난 판] 2027-01-01 에 소방차 앞문에 인천소방 로고를 넣은 그림으로 바꿨다(사용자 지시 「레퍼런스에도 로고 넣기」). 실제 인천 차량의 로고 위치 · 크기와는 대조하지 못했다. 로고 없는 그림: t-firstin-v-arrloop-sim.jpg",
    "tr": "morph"
   },
   {
@@ -54625,5 +54625,5 @@
    "tr": "morph"
   }
  ],
- "modified": "2027-01-02T09:39:16.000Z"
+ "modified": "2027-01-02T11:02:13.000Z"
 }
