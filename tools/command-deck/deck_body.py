@@ -571,26 +571,42 @@ scene('sc-safe', 'rit', 62, '들어가기 전에 나올 길부터', C[3], [('RIT
 # --- 3단계
 slide('ph3', stcov(2, [bgv('command-v-st-bg3-a', '지붕이 무너져 내리는 공장 앞으로 대원들이 뛰어나오고 지휘대장이 손을 들어 부른다.')], [('st-risk-a', '위험성 평가 및 조치', 7, 0), ('st-safe-a', '인명구조 적절성 및<br>대원 안전관리', 10, 1)], '배점 17점 · 행동지표 2개'), N('30초', 0, '"상황이 바뀝니다. 불이 지붕을 뚫었습니다."\n왼쪽 칸을 위에서부터 짚는다. "위험을 먼저 보고, 사람을 먼저 빼냅니다. 아래가 10점, 주요행동지표입니다." 아래 띠에서 지휘차가 옮겨 온 자리가 이 단계의 점수다.'), '30초', PH[2], 'zoom')
 # 33쪽(2027-01-03 사용자 승인 「드론으로 돌리면서 위험성 평가, 열화상으로 열과 붕괴 징조, 긴급탈출」): 드론 한 바퀴 → 열화상 → 질문 → 탈출. 영상 도구 risk33_*.py
-def rv(n, at, **k): return I(0, 0, VW, 1080, 'command-v-risk-%s-a.webp' % n, vsrc='media/command-v-risk-%s-a.mp4' % n, loop=False, loopAt=at, anim='none', **k)
+def rv(n, at, v_='b', **k): return I(0, 0, VW, 1080, 'command-v-risk-%s-%s.webp' % (n, v_), vsrc='media/command-v-risk-%s-%s.mp4' % (n, v_), loop=False, loopAt=at, anim='none', **k)
 def chip(t, hot, **k): return [S(52, 52, 74 + nl_w(re.sub(r'<[^>]+>', '', t), 36), 66, 'rgba(9,14,29,.90)', radius=9, anim='fade', rd=0, **k), S(72, 76, 18, 18, hot, shape='ellipse', radius=9, anim='fade', rd=0, **k), T(104, 52, 20 + nl_w(re.sub(r'<[^>]+>', '', t), 36), 66, t, 34, INK, 750, anim='fade', lh=66 / 34, ls=-.03, rk=1, **k)]
-scene('sc-risk', 'crit', 0, IT[3][0][0], C[3], [], ['전체를 먼저 본다', '열과 모양을 함께 본다', '지휘관은 바로 지시한다'], N('1분 30초', 3, '''드론이 A방면에서 출발해 B, C, D방면을 돌아 불난 쪽 지붕 앞에서 멈춘다(약 11초). 도는 동안 말한다. "한 면만 보고 판단하지 않습니다. 건물을 한 바퀴 돌아 전체를 먼저 봅니다."
-멈추면 묻기: "처음과 무엇이 달라졌습니까?" 지붕 선을 눈으로 따라가게 한다.
-(클릭 1) 같은 자리에서 열화상으로 바뀐다. "열이 지붕 한가운데로 몰렸습니다. 그 자리의 지붕이 처졌고, 앞벽은 밖으로 밀려나고 있습니다."
+scene('sc-risk', 'crit', 0, IT[3][0][0], C[3], [], [], N('1분 30초', 4, '''조종 대원이 드론을 띄운다. 드론이 눈높이에서 잠깐 멈췄다가 공장 위로 올라가고, 지휘대장 옆 모니터가 켜진다(약 6초). "지휘대장은 한 자리에 서 있습니다. 그래서 눈을 하나 더 띄웁니다."
+불에서 먼 왼쪽 창 두 곳을 짚는다. "사다리차와 복식사다리를 미리 대 두었습니다. 안에 있는 대원이 나올 길입니다."
+(클릭 1) 모니터 속으로 들어가 드론 영상이 된다. A방면에서 출발해 B, C, D방면을 돌아 불난 쪽 지붕 앞에서 멈춘다(약 11초). "한 면만 보고 판단하지 않습니다. 전체를 먼저 봅니다." 멈추면 묻기: "처음과 무엇이 달라졌습니까?"
+(클릭 2) 같은 자리에서 열화상으로 바뀐다. 오른쪽에 드론이 보내온 정보가 하나씩 쌓인다. "열이 지붕 한가운데로 몰렸고, 그 자리의 지붕이 처졌고, 앞벽은 밖으로 밀려나고 있습니다."
 "열화상은 겉면의 온도만 보여 줍니다. 색만으로 무너진다고 말하지 않습니다. 열과 모양의 변화를 함께 봅니다."
-(클릭 2) 묻기: "지금 무엇을 지시하겠습니까?" 열을 세는 동안 기다렸다가 답을 듣는다.
-(클릭 3) 지휘대장이 팔을 들어 부르고, 대원과 구조대가 작업자를 부축해 빠져나온다. "붕괴, 폭발, 급격한 연소확대의 징후가 보이면 현장지휘관은 즉시 긴급탈출을 지시해야 합니다. 진입 금지도 함께 지시합니다."
-[주의] 드론과 열화상은 위험을 찾는 수단의 예시다. 드론이 없으면 네 방면에 사람을 보내 같은 것을 확인한다.''', VIR, HB + ' / ' + SOPB + ' 안전지침 9 p.265'), '1분 30초', p=7, inds=I11, ask='처음과 무엇이 달라졌습니까?', askd=11.4, video=rv('orbit', 12.5, alt='드론이 불난 공장을 한 바퀴 돌아 처진 지붕 앞에서 멈춘다'), live=1)
-def risk_go(): return lab(150, 632, 120, -140, '지휘대장', 1, delay=.6, step=3)
+(클릭 3) "지금 무엇을 지시하겠습니까?" 15초 동안 하나를 고르고 이유를 말하게 한다.
+(클릭 4) 지휘대장이 팔을 들어 부르고, 대원과 구조대가 작업자를 부축해 빠져나온다. "붕괴, 폭발, 급격한 연소확대의 징후가 보이면 현장지휘관은 즉시 긴급탈출을 지시해야 합니다. 진입 금지도 함께 지시합니다."
+[주의] 드론과 열화상은 위험을 찾는 수단의 예시이고, 판단은 지휘대장이 한다. 드론이 없으면 네 방면에 사람을 보내 같은 것을 확인한다. 얻는 것과 감수할 것은 이 장면의 예시이며 평가표 문구가 아니다.''', VIR, HB + ' / ' + SOPB + ' 안전지침 9 p.265'), '1분 30초', p=7, inds=I11, ask='처음과 무엇이 달라졌습니까?', askd=12.4, video=rv('launch', 6, 'a', exit=1, alt='조종 대원이 드론을 띄우고, 지휘대장이 모니터로 드론 영상을 본다. 왼쪽 창에는 사다리차와 복식사다리가 닿아 있다'), live=1)
+def risk_go(): return lab(253, 622, 170, -96, '지휘대장', 1, delay=.6, step=4)
+def pickc(x, c, k, t, im, g, l, d):      # 판단 카드: 그림 + 얻는 것 · 감수할 것
+    q = dict(step=3, exit=4); R = 200 + d * 100; return [S(x, 604, 560, 420, '#14203C', radius=12, stroke=c, sw=3, anim='rise', delay=d, rd=0, **q), S(x + 20, 620, 62, 62, c, k, 38, '#FFFFFF', 10, anim='rise', delay=d, rk=R, **q), T(x + 98, 622, 446, 58, t, 38, INK, 800, anim='rise', delay=d, lh=58 / 38, ls=-.04, rk=R + 1, **q), I(x + 20, 694, 520, 176, im, step=3, exit=4, anim='fade', delay=d + .2, radius=8, mask='round', rd=0)] + [e for m, (h, cc, v) in enumerate((('얻는 것', '#7ADCE6', g), ('감수할 것', '#FF9A8A', l))) for e in (S(x + 20 + m * 264, 882, 256, 126, 'rgba(255,255,255,.07)', radius=10, anim='fade', delay=d + .5 + m * .3, rd=0, **q), T(x + 36 + m * 264, 888, 232, 36, h, 26, cc, 750, anim='fade', delay=d + .5 + m * .3, rk=R + 2 + m * 2, **q), T(x + 36 + m * 264, 926, 232, 76, v, 29, INK, 750, anim='fade', delay=d + .6 + m * .3, lh=1.3, ls=-.05, rk=R + 3 + m * 2, **q))]
 def risk():
-    E = SL[-1]['els']; n = 0
-    for e in E:
-        if e.get('step') == 1 and e['y'] >= 760 and e['x'] > VW: n += 1; e['step'] = (1, 1, 3)[(max(n, 2) - 2) // 3] if n > 1 else 1; e['delay'] = (.3, 1.9, .5)[(max(n, 2) - 2) // 3]
-    i = next(k for k, e in enumerate(E) if e.get('exit') == 1); o = chip('드론 영상 <span style="color:%s">›</span> 전체 한 바퀴' % ORL, '#FF5A3C', exit=1)
-    o += [rv('heat', 3, step=1, exit=3, alt='같은 자리의 열화상. 열이 지붕 한가운데와 창에 몰려 있다')] + chip('드론 영상 <span style="color:%s">›</span> 열화상' % ORL, '#FFC23C', step=1, exit=3)
-    for x, y, dx, dy, s, d in ((1092, 505, 60, 176, '열이 몰린 곳', 2.0), (985, 440, -270, -196, '지붕이 처졌다', 2.5), (790, 764, 90, 64, '앞벽이 밀려난다', 3.0)): o += lab(x, y, dx, dy, s, 1, delay=d, step=1, exit=3)
-    q = '지금 무엇을 지시하겠습니까?'; w = nl_w(q, 48) + 120; o += [S(round((VW - w) / 2), 880, w, 104, '#C8500F', q, 48, '#FFFFFF', 14, step=2, exit=3, anim='rise', weight=800, ls=-.03, stroke='rgba(255,255,255,.45)', sw=2, rk=99)]
-    o += [rv('go', 8.93, step=3, alt='지휘대장이 팔을 들어 부르고 대원과 구조대가 작업자를 부축해 공장에서 빠져나온다')] + chip('지휘대장 지시 <span style="color:%s">›</span> 긴급탈출 · 진입 금지' % ORL, '#FF5A3C', step=3) + risk_go()
-    E[i:i] = o; c = next(k for k, e in enumerate(E) if e.get('html') == '교육용 가상 장면'); E.insert(i + len(o) - 1, E.pop(c))
+    E = SL[-1]['els']; E[:] = [e for e in E if e.get('html') != '이 장면에서 볼 것']; A = [e for e in E if e.get('exit') == 1 and e.get('fs') == 48]
+    for e in A: E.remove(e); e.update(step=1, exit=2)
+    g = '<span style="color:%s">›</span>' % ORL
+    o = chip('밖에서 전체를 본다 %s 드론 이륙' % g, '#FF5A3C', exit=1) + lab(325, 600, 0, -96, '드론 조종 대원', 0, delay=.5, exit=1) + lab(830, 520, -40, -150, '지휘대장', 1, delay=.9, exit=1)
+    o += lab(300, 392, -40, -150, '비상탈출로 › 사다리차', 0, delay=6.4, exit=1) + lab(530, 365, 190, -128, '비상탈출로 › 복식사다리', 0, delay=6.9, exit=1)
+    o += [rv('orbit', 13.5, step=1, exit=2, alt='드론이 불난 공장을 한 바퀴 돌아 처진 지붕 앞에서 멈춘다')] + chip('드론 영상 %s 전체 한 바퀴' % g, '#FF5A3C', step=1, exit=2, delay=1.) + A
+    o += [rv('heat', 3, step=2, exit=4, alt='같은 자리의 열화상. 열이 지붕 한가운데와 창에 몰려 있다')] + chip('드론 영상 %s 열화상' % g, '#FFC23C', step=2, exit=3)
+    L = (((1172, 510), (30, 176), '열이 몰린 곳', 2.0, 'hot'), ((1060, 445), (-290, -190), '지붕이 처졌다', 2.8, 'sag'), ((868, 768), (-40, 110), '앞벽이 밀려난다', 3.6, 'wall'))
+    for (x, y), (dx, dy), s, d, n in L: o += lab(x, y, dx, dy, s, 1, delay=d, step=2, exit=3)
+    x = VW + 32; o2 = [T(x, 420, 404, 40, '드론이 보내온 정보', 27, OR, 800, step=2, delay=1.6, anim='fade', rk=40)]
+    o2 += [T(x, 420, 404, 40, '판단까지 가는 순서', 27, OR, 800, exit=2, delay=.3, anim='fade', rd=0)]      # 드론 정보가 쌓이기 전: 지금 어느 단계인지
+    for m, s in enumerate(('드론을 띄운다', '한 바퀴 돌며 본다', '열화상으로 확인한다', '지휘대장이 판단한다')):
+        y = 468 + m * 92; o2 += [S(x, y, 404, 80, 'rgba(255,255,255,.07)', radius=9, exit=2, delay=.4 + m * .12, anim='left', rd=0), T(x + 84, y, 314, 80, s, 31, SUB, 700, exit=2, delay=.45 + m * .12, anim='left', lh=80 / 31, ls=-.04, rd=0), S(x + 16, y + 14, 52, 52, 'rgba(255,255,255,.14)', str(m + 1), 29, INK, 8, exit=2, delay=.45 + m * .12, anim='left', weight=800, rd=0)]
+        if m < 2: q = dict(exit=1, delay=1.) if m == 0 else dict(step=1, exit=2, delay=.9); o2 += [S(x, y, 404, 80, '#3A2A2B', radius=9, stroke=OR, sw=2, anim='fade', rd=0, **q), S(x + 16, y + 14, 52, 52, '#C8500F', str(m + 1), 29, '#FFFFFF', 8, anim='fade', weight=800, rd=0, **q), T(x + 84, y, 314, 80, s, 31, INK, 750, anim='fade', lh=80 / 31, ls=-.04, rd=0, **q)]
+    for m, (_, _, s, d, n) in enumerate(L): y = 468 + m * 110; q = dict(step=2, delay=d + .3); o2 += [S(x, y, 404, 100, 'rgba(255,255,255,.09)', radius=9, anim='left', rd=0, **q), I(x + 6, y + 6, 132, 88, 'command-s-risk33-%s-a.webp' % n, radius=6, mask='round', anim='left', rd=0, **q), T(x + 152, y, 250, 100, s, 31, INK, 750, anim='left', lh=100 / 31, ls=-.04, rk=41 + m, **q)]
+    o2 += [S(x + 190, 800, 24, 24, OR, shape='triangle', rot=180, step=3, anim='fade', rd=0), T(x, 832, 404, 40, '지휘대장의 판단', 27, OR, 800, step=3, delay=.3, anim='fade', rk=50), S(x, 878, 404, 160, 'rgba(210,89,27,.16)', radius=10, stroke=OR, sw=2, dash=1, step=3, exit=4, delay=.3, anim='fade', rd=0), T(x, 924, 404, 66, '무엇을 지시할까?', 34, ORL, 750, 'center', step=3, exit=4, delay=.4, anim='fade', rk=51)]
+    o2 += [S(x, 878, 404, 160, '#C8500F', radius=10, step=4, anim='pop', rd=0), T(x + 14, 890, 376, 68, '긴급탈출', 44, '#FFFFFF', 800, 'center', step=4, delay=.15, anim='rise', lh=68 / 44, rk=52), T(x + 14, 962, 376, 60, '진입 금지', 38, '#FFFFFF', 750, 'center', step=4, delay=.35, anim='rise', lh=60 / 38, rk=53)]
+    o += [S(0, 508, VW, 572, 'rgba(8,13,28,.88)', step=3, exit=4, anim='fade', rd=0), S(0, 508, VW, 5, OR, step=3, exit=4, anim='wipe', rd=0), T(48, 528, 1000, 62, '지금 무엇을 지시하겠습니까?', 44, INK, 800, step=3, exit=4, delay=.2, anim='rise', lh=62 / 44, ls=-.04, rk=99)]
+    o += pickc(48, '#2F86D6', 'A', '안에서 계속 진압한다', 'command-s-na1l-b.webp', '불길을<br>가까이서 막음', '대원 · 작업자가<br>갇힐 위험', .5) + pickc(628, OR, 'B', '모두 바로 내보낸다', 'command-s-risk33-out-a.webp', '대원 · 작업자의<br>안전', '불이 더<br>번질 수 있음', 1.1)
+    o += [dict(type='widget', kind='countdown', x=1220, y=640, w=200, h=200, sec=15, unit='초', look='dark', step=3, exit=4, anim='fade', delay=1.6), T(1206, 856, 232, 130, '하나를 고르고<br>이유를 말한다', 30, INK, 700, 'center', step=3, exit=4, delay=1.8, anim='fade', lh=1.42, ls=-.04, rk=120)]
+    o += [rv('go', 8.93, step=4, alt='지휘대장이 팔을 들어 부르고 대원과 구조대가 작업자를 부축해 공장에서 빠져나온다')] + chip('지휘대장 지시 %s 긴급탈출 · 진입 금지' % g, '#FF5A3C', step=4) + risk_go()
+    i = next(k for k, e in enumerate(E) if e['x'] >= VW); c = [e for e in E[:i] if (e.get('html') or '').startswith('교육용 가상')]; [E.remove(e) for e in c]; i -= len(c); E[i:i] = o + c; E += o2
 
 risk()
 def gauge(x, y, w, h, st):

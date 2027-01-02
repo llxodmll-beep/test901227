@@ -4,7 +4,7 @@ import sys, os, json, time, math, bpy, numpy as np
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view as w2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import orb21_path as OP, OpenEXR
-CHK = 'chk' in sys.argv; SD = sys.argv[2] + '/'; os.makedirs(SD + 'go', exist_ok=True); bpy.ops.wm.open_mainfile(filepath=sys.argv[1]); SC = None
+CHK = 'chk' in sys.argv; SD = sys.argv[2] + '/'; GO = os.environ.get('GO', 'go') + '/'; os.makedirs(SD + GO, exist_ok=True); bpy.ops.wm.open_mainfile(filepath=sys.argv[1]); SC = None
 for o in list(bpy.data.objects):
     if o.type == 'MESH' and o.name.startswith('man2_'): SC = SC or o.scale.x; bpy.data.objects.remove(o)
 hm = bpy.data.objects['hoses'].data.materials[0]; bpy.data.objects.remove(bpy.data.objects['hoses']); print('배율', SC)
@@ -26,7 +26,7 @@ def along(P, d):
         d -= L
 def soft(P, d):      # 꺾이는 곳을 둥글게: 앞뒤 1.2 m 를 고르게 섞는다
     q = [along(P, max(0, d + e))[0] for e in np.linspace(-1.2, 1.2, 9)]; p = sum(q, Vector((0, 0))) / 9; return p, (q[-1] - q[0]).normalized()
-NL, SL = [(-11.6, -19.7), (-36, -19.7)], [(-11.6, -21.5), (-36, -21.5)]; DO = [(-5.7, -6.5), (-5.7, -12.2)]      # 부축한 조는 펌프차 쪽 줄, 나머지는 길 쪽 줄. 문 안 무너진 상자(x -4.8 ~ -2.4)를 비켜 나온다
+NL, SL = [(-11.6, -19.5), (-36, -19.5)], [(-11.6, -20.9), (-36, -20.8)]; DO = [(-5.7, -6.5), (-5.7, -12.2)]      # 부축한 조는 펌프차 쪽 줄, 나머지는 길 쪽 줄. 문 안 무너진 상자(x -4.8 ~ -2.4)를 비켜 나온다
 # (종류, 길, 처음 간 거리 m, 빠르기 m/s, 걸음 어긋남)
 W_ = [('crew', [(-3.4, -16.4), (-5.6, -20.6)] + SL, .4, 3.0, .1), ('crew', [(-1.6, -17.2), (-4.2, -21.2)] + SL, 0, 2.9, .55), ('crew', [(9.6, -16.6), (3, -18.6), (-3.4, -21.0)] + SL, .6, 3.2, .3), ('crew', [(10.9, -17.9), (4.0, -20.0), (-2.4, -21.5)] + SL, 0, 3.1, .8), ('crew', DO + [(-5.3, -15.6), (-7.0, -18.9)] + NL, 2.0, 2.4, .2)]
 PAIR = [(DO + [(-5.3, -15.6), (-7.2, -18.8)] + NL, 8.3, 2.1, 0.), (DO + [(-5.3, -15.6), (-7.0, -18.9)] + NL, 4.9, 2.1, .45)]
@@ -44,7 +44,7 @@ loc, tgt = OP.cam_deg(320.); cam.location = loc; cam.rotation_euler = (Vector(tg
 P = [w2(S, cam, Vector(p)) for p in ((-1.4, -12.5, 0), (-1.4, -12.5, 3), (-7, -12.5, 3), (11.6, -16, 2.4), (11.6, -18.8, 0), (-4, -21.6, 0), (-14, -21.6, 2.5), (-14, -16, 2.5), (-14, -21.6, 0))]; BX = [max(0, min(p.x for p in P)), min(1, max(p.x for p in P)), max(0, min(p.y for p in P)), min(1, max(p.y for p in P))]
 FAR = [o for o in bpy.data.objects if o.type == 'MESH' and o not in OB and min((o.matrix_world @ Vector(c) - Vector((-2, -14, 2))).length for c in o.bound_box) > 26 and max(o.dimensions) < 90]; print('먼 것', len(FAR), flush=True)
 if CHK:      # 사람끼리 · 사람과 차가 겹치는 순간 찾기
-    m = {}; names = ['대원%d' % i for i in range(len(W_))] + ['구1', '작1', '구2', '작2', '지휘대장']; car = ((-20.9, -18.3, -11., -14.9), (-13.2, -26.6, -2.6, -22.5), (5.2, -26.6, 13.6, -22.5))
+    m = {}; names = ['대원%d' % i for i in range(len(W_))] + ['구1', '작1', '구2', '작2', '지휘대장']; car = ((-20.9, -18.3, -11., -14.9), (-32., -27.5, -18.6, -21.8),  (-13.2, -26.6, -2.6, -22.5), (5.2, -26.6, 13.6, -22.5))
     for f in range(0, 214):
         pose(f / 24); q = [o.location.copy() for o in OB]
         for i in range(len(q)):
@@ -53,7 +53,7 @@ if CHK:      # 사람끼리 · 사람과 차가 겹치는 순간 찾기
     bpy.context.view_layer.update(); print('끝 화면 x(<379 면 밖)', [round(w2(S, cam, p + Vector((0, 0, 1))).x * 2228) for p in q[:-1]]); print('가까운 순간', sorted((v, k) for k, v in m.items())[:9], '\n끝 자리', [(n, round(p.x, 1)) for n, p in zip(names, q)]); sys.exit()
 for a in sys.argv[3:]:
     [setattr(o, 'hide_render', a != 'bgs') for o in FAR]
-    f = SD + 'go/' + (a if a == 'bg' or a == 'bgs' else '%04d' % int(a)); t0 = time.time()
+    f = SD + GO + (a if a == 'bg' or a == 'bgs' else '%04d' % int(a)); t0 = time.time()
     if os.path.exists(f + '.npz'): continue
     if a in ('bg', 'bgs'): [setattr(o, 'hide_render', True) for o in OB]
     else: pose(int(a) / 24); [setattr(o, 'hide_render', False) for o in OB[-1:]]

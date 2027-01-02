@@ -10,6 +10,9 @@ for f in map(int, sys.argv[3:]):
     t0 = time.time(); loc, tgt = OP.cam_deg(2.5 * f); cam.location = loc; cam.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); bpy.context.view_layer.update(); bx = [0, 1, 0, 1]
     if not os.environ.get('FULL'):
         P = [w2(s, cam, Vector((x, y, z))) for x in (-1., 21.6) for y, z in ((-14.6, 7.4), (-14.2, 3.), (0, 11.4), (14.6, 7.6), (14.3, 6.2))]; bx = [max(0, min(p.x for p in P)), min(1, max(p.x for p in P)), max(0, min(p.y for p in P)), min(1, max(p.y for p in P))]
+        if os.environ.get('LAD'):      # 사다리차 · 복식사다리 둘레만
+            P = [w2(s, cam, Vector(p)) for p in [(x, y, z) for x in (-32.6, -17.6) for y in (-28, -20.6) for z in (0, 3.6)] + [(x, y, z) for x in (-22, -14.6) for y in (-21, -13) for z in (3, 7.4)] + [(x, y, z) for x in (-11.4, -9.2) for y in (-15.2, -12.3) for z in (0, 6.3)]]; bx = [max(0, min(p.x for p in P)), min(1, max(p.x for p in P)), max(0, min(p.y for p in P)), min(1, max(p.y for p in P))]
+            if bx[1] - bx[0] < .01 or bx[3] - bx[2] < .01: print('밖', f); continue
         r.use_border = True; r.use_crop_to_border = False; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = bx
     r.filepath = b + '.exr'; bpy.ops.render.render(write_still=True); Z = C = None
     for p in OpenEXR.File(b + '.exr').parts:
