@@ -251,7 +251,7 @@ namespace TaePlan
             int n = list.CheckedIndices.Count, past = items.Count(i => i.Day < DateTime.Today);
             go.Text = "달력에 넣기 (" + n + "건)"; go.Enabled = n > 0 && !editing;
             stat.Text = "넣을 것에 체크하세요. 지난 날짜" + (past > 0 ? " " + past + "건" : "") + "는 처음에 빼 두었습니다." +
-                        "\n근무일은 주말 · 공휴일을 빼고 셉니다(기준일은 세지 않음). 기관 일정에 맞게 [꾸러미 고치기]로 바꿔 쓰세요.";
+                        "\n근무일은 주말 · 공휴일을 빼고 셉니다(기준일은 세지 않음). 할 일은 [꾸러미 고치기]로.";
         }
 
         void Insert()

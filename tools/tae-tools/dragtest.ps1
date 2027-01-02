@@ -245,7 +245,7 @@ $kg = WaitFor '^\d+ kitgeo ' 15000
 Check ($null -ne $kg) "kit: window opened (got «$kg»)"
 if (-not $kg) { "  kit trace: " + ((Lines | Select-Object -Last 6) -join ' / '); "  procs: " + ((Get-Process Tae* -ErrorAction SilentlyContinue | ForEach-Object { $_.ProcessName + ':' + $_.Id }) -join ' '); Shot 'kit-0-fail' }
 $kp = Last '^\d+ kitplan '
-Check ($kp -match 'kitplan 교육과정_운영 2027-03-02 2027-01-27 2027-02-03 2027-02-19 2027-02-24 2027-03-02 2027-03-09$') "kit: 3/2 기준 날짜 = 1/27 · 2/3 · 2/19 · 2/24 · 3/2 · 3/9 (got «$kp»)"
+Check ($kp -match 'kitplan 교육과정_운영 2027-03-02 2027-01-28 2027-02-04 2027-02-18 2027-02-24 2027-03-02 2027-03-09$') "kit: 3/2 기준 날짜 = 1/28 · 2/4 · 2/18 · 2/24 · 3/2 · 3/9 (got «$kp»)"
 if ($kg) {
   $pv = @(([regex]::Match($kg, 'prefix=(\S+)').Groups[1].Value -split ','))
   $gv = @(([regex]::Match($kg, 'go=(\S+)').Groups[1].Value -split ','))
@@ -253,8 +253,8 @@ if ($kg) {
   Shot 'kit-1-plan'
   Mark; LClick ([int]$gv[0]) ([int]$gv[1])
   $l = WaitFor '^\d+ kit 교육과정_운영 ' 8000
-  Check ($l -match 'kit 교육과정_운영 2027-01-27,2027-02-03,2027-02-19,2027-02-24,2027-03-02,2027-03-09') "kit: [달력에 넣기] → 6건 저장 (got «$l»)"
-  $d = WaitFor '^\d+ day 2027-01-27 .*D3 교육 운영계획' 8000
+  Check ($l -match 'kit 교육과정_운영 2027-01-28,2027-02-04,2027-02-18,2027-02-24,2027-03-02,2027-03-09') "kit: [달력에 넣기] → 6건 저장 (got «$l»)"
+  $d = WaitFor '^\d+ day 2027-01-28 .*D3 교육 운영계획' 8000
   Check ($null -ne $d) "kit: calendar goes to first day and shows 「D3 교육 운영계획(안) 결재」 (got «$d»)"
   Start-Sleep 1; Shot 'kit-2-added'
 }
