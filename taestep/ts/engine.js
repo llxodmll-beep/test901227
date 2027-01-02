@@ -1135,6 +1135,21 @@ const TS = (() => {
     sync(n, c, step) { const on = step >= (+c.step || 0) && !(+c.exit && step >= +c.exit); n.inert = !on && !!n.closest('.ts-live'); if (!on && n._pk >= 0) WG.pickgrid.pick(n, c, -1); },
     read: 1
   };
+  /* 누르면 펼쳐지는 칸(pickcard · 2027-01-02 사용자 요청 「행동지표를 하나씩 누를 때마다 세부지표가 나오게」): 이미 그려진 칸 위에 보이지 않는 단추를 얹는다. 누르면 정해진 자리에 목록이 펼쳐지고, 다른 칸을 누르면 바뀐다.
+     cells = { b: [x, y, w, h](장 좌표), no, t(이름), tag(배점), hot(★), L: [글 …], p: [x, y, w](목록 자리), up(1 = 아래끝 기준) } · head(목록 머리말). 같은 칸 · 바깥 · Esc · 다음 단계 = 닫기. 장은 넘어가지 않는다 */
+  const pcd = (e, x) => `<div class="pcd-h"><span>${x.hot ? '<i>★</i> ' : ''}${E(x.no)}</span><b>${E(x.t)}</b><em>${E(x.tag)}</em></div><small>${E(e.head || '')}</small><ul>${(x.L || []).map((v, i) => `<li style="--k:${i}">${E(v)}</li>`).join('')}</ul>`;
+  WG.pickcard = {
+    html: e => `<div class="pcd">${(e.cells || []).map((x, k) => { const b = x.b || [0, 0, 0, 0]; return `<button type="button" class="pcd-b${x.hot ? ' hot' : ''}" data-k="${k}" aria-expanded="false" style="left:${+b[0]}px;top:${+b[1]}px;width:${+b[2]}px;height:${+b[3]}px"><span><i>${x.hot ? '★ ' : ''}${E(x.no)}</i> ${E(x.t)} <em>${E(x.tag)}</em></span></button>`; }).join('')}<div class="pcd-p" aria-live="polite" hidden></div></div>`,
+    pick(n, c, k) { const x = (c.cells || [])[k], p = n.querySelector('.pcd-p'), bs = [...n.querySelectorAll('.pcd-b')]; n._pk = x ? k : -1; n.classList.toggle('pcd-on', !!x); bs.forEach((b, i) => { b.classList.toggle('sel', i === n._pk); b.setAttribute('aria-expanded', i === n._pk); }); if (!x) { p.hidden = true; return; }
+      bs[k].classList.add('seen'); p.className = 'pcd-p' + (x.hot ? ' hot' : ''); p.innerHTML = pcd(c, x); p.hidden = false; if (n.closest('.pkg-rd')) { bs[k].after(p); return; }
+      const q = x.p || [0, 0, 900]; p.style.left = q[0] + 'px'; p.style.width = q[2] + 'px'; p.style.top = x.up ? 'auto' : q[1] + 'px'; p.style.bottom = x.up ? `calc(100% - ${q[1]}px)` : 'auto'; },
+    init(n, c) { const P = k => WG.pickcard.pick(n, c, k); n._pk = -1;
+      n.addEventListener('click', ev => { const b = ev.target.closest('.pcd-b'); if (b) { ev.stopPropagation(); P(+b.dataset.k === n._pk ? -1 : +b.dataset.k); if (ev.detail) b.blur(); } else if (n._pk >= 0) { ev.stopPropagation(); if (!ev.target.closest('.pcd-p')) P(-1); } });
+      n.addEventListener('keydown', ev => { if (ev.target.closest('.pcd-b') && (ev.key === 'Enter' || ev.key === ' ')) ev.stopPropagation(); });
+      addEventListener('keydown', ev => { if (ev.key !== 'Escape' || n._pk < 0 || n.inert || !n.isConnected || !(n.closest('.is-active') || n.closest('.play-read'))) return; ev.preventDefault(); ev.stopImmediatePropagation(); P(-1); }, true); },
+    sync(n, c, step) { const on = step >= (+c.step || 0) && !(+c.exit && step >= +c.exit); n.inert = !on && !!n.closest('.ts-live'); if (n._pk >= 0 && n._ps !== step) WG.pickcard.pick(n, c, -1); n._ps = step; },
+    read: 1
+  };
   /* 휴대폰 세로 읽기 보기: 누르는 장치(read)를 손가락 크기로 따로 만들어 준다 */
   function wgRead(e) { const k = WG[e && e.kind]; if (!k || !k.read) return null; const d = document.createElement('div'); d.className = 'pkg-rd'; d.innerHTML = wgHtml(e); const n = d.firstChild; n._init = 1; k.init(n, wgCfg(n)); return d; }
   function wgHtml(e) { const k = WG[e.kind]; const cfg = Object.assign({}, e); delete cfg.html; const h = k ? k.html(e) : '', a = altOf(e); return `<div class="ts-wg wg-${E(e.kind || '')}" data-kind="${E(e.kind || '')}" data-cfg="${E(JSON.stringify(cfg))}"${a ? ` role="${/<(button|input|select|a)\b/.test(h) ? 'group' : 'img'}" aria-label="${E(a)}"` : ''}>${h}</div>`; }   // 설명 글: 누르는 단추가 든 장치는 단추까지 읽히게 group
@@ -1301,10 +1316,16 @@ const TS = (() => {
   /* 경로 따라 움직이기(path): 요소 가운데가 장 기준 좌표의 SVG 경로를 따라가고 끝점에 머문다. 빠르게 지나간 단계 · 움직임 끈 화면은 바로 끝점 */
   let PSVG = null;
   /* 흩어졌다가 제자리로(tidy · 2026-12-27): "x0 y0 각0 x1 y1 각1 떠다니는초 맞춰지는초 [out]" — 제자리에서 벗어난 거리(px)와 기울기. 떠다니다가 제자리에 맞춰 들어간다. out = 들어가면서 사라진다 */
+  /* 장이 열리는 순간(2027-01-02 사용자 요청 「처음부터 퍼진 상태에서 정렬」): 제자리에 놓인 모습이 잠깐 비치지 않게 처음부터 흩어진 자리에 둔다. 지연이 있는 것은 제 차례까지 숨긴다 */
+  function tidyPrime(x) {
+    if (!x.animate || x.dataset.step || x.classList.contains('quick')) return; const [x0, y0, r0] = x.dataset.tidy.split(' ').map(Number), late = (parseFloat(x.style.getPropertyValue('--delay')) || 0) > 0, k = { transform: `translate(${x0}px, ${y0}px) rotate(${r0}deg)`, opacity: late ? 0 : 1 };
+    if (x._pa) x._pa.cancel(); x._pa = x.animate([k, k], { duration: 1, fill: 'both' }); x._tp = !late;
+  }
   function tidyRun(x) {
+    const seen = x._tp; x._tp = 0;
     const v = x.dataset.tidy.split(' '), [x0, y0, r0, x1, y1, r1, hold, fly] = v.map(Number), out = v[8] === 'out', T = hold + fly, kf = [], fast = x.classList.contains('quick') || x.closest('.no-motion');
     const f = (t, X, Y, r, s, o) => kf.push({ offset: Math.min(1, t / T), transform: `translate(${X.toFixed(1)}px, ${Y.toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${s.toFixed(3)})`, opacity: o });
-    for (let i = 0; i <= 20 && hold > 0; i++) { const u = i / 20, e = u * u * (3 - 2 * u), w = Math.sin(u * 6.28) * (1 - u) * 14; f(u * hold, x0 + (x1 - x0) * e + (x0 || x1 ? w : 0), y0 + (y1 - y0) * e - (y0 || y1 ? w : 0), r0 + (r1 - r0) * e, .9 + .1 * Math.min(1, u * 5), Math.min(1, u * 6)); }
+    for (let i = 0; i <= 20 && hold > 0; i++) { const u = i / 20, e = u * u * (3 - 2 * u), w = Math.sin(u * 6.28) * (1 - u) * 14; f(u * hold, x0 + (x1 - x0) * e + (x0 || x1 ? w : 0), y0 + (y1 - y0) * e - (y0 || y1 ? w : 0), r0 + (r1 - r0) * e, seen ? 1 : .9 + .1 * Math.min(1, u * 5), seen ? 1 : Math.min(1, u * 6)); }
     for (let i = 1; i <= 24; i++) { const u = i / 24, k = u - 1, e = 1 + 1.9 * k * k * k + .9 * k * k; f(hold + u * fly, x1 * (1 - e), y1 * (1 - e), r1 * (1 - e), 1, out ? 1 - u : 1); }
     x._pa = x.animate(fast ? [kf[kf.length - 1], kf[kf.length - 1]].map(q => ({ ...q, offset: null })) : kf, { duration: fast ? 1 : T * 1000, delay: fast ? 0 : (parseFloat(x.style.getPropertyValue('--delay')) || 0) * 1000, fill: 'both' });
   }
@@ -1411,7 +1432,7 @@ const TS = (() => {
     setTimeout(() => requestAnimationFrame(() => { if (!ok || ok()) strips.forEach(st => st.classList.add('go')); }), wait + 120);
   }
   /* 장이 열리는 순간: 저절로 세는 숫자를 0 에 맞춰 둔다 — 세기 전에 끝 숫자가 잠깐 비치지 않게 (2026-12-28) */
-  function countPrime(el) { if (el.closest('.no-motion')) return; el.querySelectorAll('.ts-el.in [data-count]').forEach(n => { if (n.closest('[data-step]')) return; if (!n._raw) { const t = n.textContent.trim(); n._raw = /^[\d,]+(\.\d+)?$/.test(t) ? t : n.dataset.count; } if (!isFinite(parseFloat(n._raw.replace(/,/g, '')))) return; if (n.closest('.ts-el').dataset.cnt === 'odo') odometer(n, n._raw, Infinity); else n.textContent = (0).toFixed((n._raw.split('.')[1] || '').length); }); }
+  function countPrime(el) { if (el.closest('.no-motion')) return; el.querySelectorAll('.ts-el.in[data-tidy]').forEach(tidyPrime); el.querySelectorAll('.ts-el.in [data-count]').forEach(n => { if (n.closest('[data-step]')) return; if (!n._raw) { const t = n.textContent.trim(); n._raw = /^[\d,]+(\.\d+)?$/.test(t) ? t : n.dataset.count; } if (!isFinite(parseFloat(n._raw.replace(/,/g, '')))) return; if (n.closest('.ts-el').dataset.cnt === 'odo') odometer(n, n._raw, Infinity); else n.textContent = (0).toFixed((n._raw.split('.')[1] || '').length); }); }
   function countUp(root) {
     const back = !!(root.classList && root.classList.contains('ts-slide')); /* 뒤로 넘어와 다 보인 채 열린 장: 경로는 끝점, 소리 없음 */
     [...(root.matches && root.matches('.ts-el[data-path]') ? [root] : []), ...root.querySelectorAll('.ts-el[data-path]')].forEach(x => { if (back) x.classList.add('quick'); pathRun(x); });
