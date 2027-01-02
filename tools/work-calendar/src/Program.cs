@@ -32,7 +32,7 @@ namespace TaePlan
             if (args.Length >= 2 && args[0] == "--selftest") return SelfTest(args[1]);
             bool portable = args.Contains("--portable");
             bool demo = args.Contains("--demo");
-            string open = args.Contains("--edit") ? "edit" : args.Contains("--setup") ? "setup" : args.Contains("--toast") ? "toast" : args.Contains("--open") ? "open" : null;
+            string open = args.Contains("--edit") ? "edit" : args.Contains("--setup") ? "setup" : args.Contains("--toast") ? "toast" : args.Contains("--kit") ? "kit" : args.Contains("--open") ? "open" : null;
 
             try { Native.SetProcessDPIAware(); } catch { }
             Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
@@ -79,6 +79,7 @@ namespace TaePlan
                         if (open == "toast") { app.Cfg.Set("brief", ""); Toast.Show(app, "오늘 일정 3건 · 다가오는 마감 1건", "09:30  드론 TF 회의\n14:00  XVR 퍼실리테이터 교육\nD-2  운영계획 결재", Theme.Cyan, null); return; }
                         app.ShowMain();
                         if (open == "edit") app.NewEventToday();
+                        if (open == "kit") app.DemoKit(new DateTime(2027, 3, 2));
                         if (open == "setup") { float k; using (var g = System.Drawing.Graphics.FromHwnd(IntPtr.Zero)) k = g.DpiX / 96f; using (var f = new SetupForm(app, k)) f.ShowDialog(); }
                     };
                     t.Start();
@@ -354,6 +355,31 @@ namespace TaePlan
                 var q2 = R("음력 3/2 어머니 생신");
                 check(q2.Error == null && q2.Repeat == null && q2.Ev.Start >= today && Lunar.Of(q2.Ev.Start).Value.Month == 3 && Lunar.Of(q2.Ev.Start).Value.Day == 2 && q2.Note.StartsWith("음력 3월 2일"), "한 줄 입력: 음력 3/2 → 한 번만(반복 아님)");
                 check(R("매년 생일 파티").Error != null, "한 줄 입력: 양력 매년은 아직 안 된다고 알림");
+                // 3.26 업무 꾸러미
+                {
+                    var kbad = new List<string>();
+                    var ks = Kits.Parse(Kits.Default, kbad);
+                    check(ks.Count == 3 && kbad.Count == 0 && ks[0].Name == "교육과정 운영" && ks[0].Steps.Count == 6, "꾸러미: 처음 꾸러미 3개 · 교육과정 6단계 읽음");
+                    check(ks[0].Steps[0].N == -20 && ks[0].Steps[0].Work && ks[0].Steps[0].Cat == Cat.DEADLINE && ks[0].Steps[4].N == 0 && ks[0].Steps[4].Cat == 0, "꾸러미: -20근무일 · 보고·마감 / 0 · 교육");
+                    var k2 = Kits.Parse("## 시험\n-3근무일 | 점검\n+5근무일 | 결과보고 | 보고·마감\n-14일 | 계획 수립\n-1주 | 공문\n이상한 줄\n", kbad)[0];
+                    check(kbad.Count == 1 && k2.Steps.Count == 4 && k2.Steps[3].N == -7 && !k2.Steps[3].Work, "꾸러미: 분류 없는 줄 · 주 단위 · 못 읽은 줄 알림");
+                    var p = Kits.Plan(k2, new DateTime(2026, 12, 28));
+                    Func<string, DateTime> at = kt => p.First(x => x.Step.Title == kt).Day;
+                    check(at("점검") == new DateTime(2026, 12, 22), "꾸러미: 12/28 기준 -3근무일 → 12/22(성탄절 · 주말 뺌)");
+                    check(at("결과보고") == new DateTime(2027, 1, 5), "꾸러미: 12/28 기준 +5근무일 → 1/5(신정 · 주말 뺌)");
+                    check(at("계획 수립") == new DateTime(2026, 12, 14), "꾸러미: -14일 → 12/14(달력 일수)");
+                    var p2 = Kits.Plan(Kits.Parse("## t\n-7일 | 공문\n", null)[0], new DateTime(2027, 1, 1));
+                    check(p2[0].Day == new DateTime(2026, 12, 24) && p2[0].Note != null, "꾸러미: 달력 일수가 쉬는 날(12/25)이면 앞 근무일(12/24)로");
+                    check(p.Select(x => x.Day).SequenceEqual(p.Select(x => x.Day).OrderBy(x => x)), "꾸러미: 날짜 순으로 놓임");
+                    var ev = Kits.ToEv(p.First(x => x.Step.Title == "결과보고"), "드론 3기", "시험", new DateTime(2026, 12, 28));
+                    check(ev.Title == "드론 3기 결과보고" && ev.AllDay && Cat.Of(ev) == Cat.DEADLINE && ev.Desc.Contains("기준일 2026. 12. 28.") && ev.Desc.Contains("D+5근무일"), "꾸러미: 제목 앞말 · 하루 종일 · 분류 · 설명");
+                    var dbk = new DemoBackend(new DateTime(2026, 12, 10)); var stk = new Store(dbk, null, act => act());
+                    string errk = "wait";
+                    stk.SaveMany(Kits.Plan(ks[0], new DateTime(2027, 3, 2)).Select(x => Kits.ToEv(x, "드론 3기", ks[0].Name, new DateTime(2027, 3, 2))).ToList(), "kit", ek => errk = ek);
+                    for (int i = 0; i < 100 && errk == "wait"; i++) System.Threading.Thread.Sleep(50);
+                    int nk = dbk.List(new DateTime(2026, 1, 1), new DateTime(2028, 1, 1)).Count(x => x.Title.StartsWith("드론 3기 "));
+                    check(errk == null && nk == 6, "꾸러미: 한꺼번에 6건 저장 (got " + nk + " " + errk + ")");
+                }
                 // 3.25 D-day 고정
                 {
                     var td = new DateTime(2027, 1, 4);
