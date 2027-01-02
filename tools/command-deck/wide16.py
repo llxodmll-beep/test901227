@@ -4,7 +4,15 @@
 import sys, os, math, cv2, numpy as np
 cv2.setNumThreads(1); os.chdir('/tmp/claude-0/s/181949613437/scratchpad/'); F = np.float32; BW, BH, N0, N = 2400, 1350, 72, 264
 Y, X = np.mgrid[0:BH, 0:BW].astype(F); up = lambda im: F(cv2.resize(im, (BW, BH), interpolation=cv2.INTER_CUBIC)); bl = lambda m, s: cv2.GaussianBlur(F(m), (0, 0), s)
-OG = cv2.imread('out/end16.png'); FX = up(cv2.imread('s16/fx1/out.png')); P0 = up(cv2.imread('s16/P0.png')); SC = 920 / 1672.; q = lambda x, y: (640 + x * SC, 180 + y * SC)
+def heal(I):      # 넓힌 그림에 남아 있던 네모 이음(오른쪽 x 1920 · 아래 y 1200)을 잇는다: 오른쪽은 다시 그린 띠(s16/fix), 하늘과 아래는 밝기 차이를 펴서
+    p = F(cv2.resize(cv2.imread('s16/fix/out.png'), (1050, 1050), interpolation=cv2.INTER_AREA)); w = np.clip((34 - np.abs(X[300:, 1350:] - 1922)) / 14, 0, 1) * np.clip((Y[300:, 1350:] - 310) / 30, 0, 1); I = I.copy(); I[300:, 1350:] = I[300:, 1350:] * (1 - w[..., None]) + p * w[..., None]
+    for ax, c, r in ((1, 1920, slice(0, 345)), (0, 1200, slice(0, 2400))):
+        J = I if ax == 0 else I.transpose(1, 0, 2); d = cv2.GaussianBlur(J[c + 2:c + 8].mean(0, keepdims=True) - J[c - 8:c - 2].mean(0, keepdims=True), (0, 1) if False else (41, 1), 9); d = np.clip(d, -40, 40); s = np.arange(J.shape[0]) - c + .5; g = F(np.where(s < 0, .5, -.5) * np.clip(1 - np.abs(s) / 90, 0, 1) ** 2)[:, None, None]; q = g * d; q[:, r.stop:] = 0
+        if ax: q[:, 300:345] *= F(np.linspace(1, 0, 45))[None, :, None]
+        J = J + q; I = J if ax == 0 else J.transpose(1, 0, 2)
+    return np.ascontiguousarray(np.clip(I, 0, 255))
+LAST = cv2.imread('usr/o_d2m/0992.jpg'); A0 = np.vstack([np.load('s16/A0.npy'), [0, 0, 1]]); OG = cv2.warpAffine(LAST, A0[:2], (1920, 1080), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REFLECT_101); AI = np.linalg.inv(A0)      # 앞 영상의 진짜 마지막 장(넓힌 그림보다 0.6% 작게 잡힘)을 이어받는다
+FX = up(cv2.imread('s16/fx1/out.png')); P0 = up(cv2.imread('s16/P0.png')); FX, P0 = heal(FX), heal(P0); SC = 920 / 1672.; q = lambda x, y: (640 + x * SC, 180 + y * SC)
 def pg(p, b, tr=q): m = np.zeros((BH, BW), np.uint8); cv2.fillPoly(m, [np.int32([tr(*a) for a in p])], 255, cv2.LINE_AA); return bl(F(m) / 255, b)
 ON = np.zeros((BH, BW, 3), F); ON[120:1200, :1920] = OG      # 끝 화면을 원래 크기 그대로
 IN = (X < 1920) * (Y >= 120) * (Y < 1200); OLD = np.where(IN[..., None], ON, P0)
@@ -70,8 +78,26 @@ def fires(t):
         if k != 'c': l = l * RIN[..., None]
         O = O * (1 - l[..., 3:]) + l
     return O
+# 3판(같은 날): 계산한 불은 납작하고 작업자를 가려서 버리고, 그려 둔 불꽃 네 가지(cut1 · q1~q3)의 세밀한 결을 흘려 쓴다. 창고 · 작업자는 불을 뺀 바탕 그대로
+def lay(p):
+    q = cv2.resize(cv2.imread(p), (c.shape[1], c.shape[0]), interpolation=cv2.INTER_AREA); q = F(cv2.resize(cv2.warpPerspective(q, np.diag([2, 2, 1.]) @ TM, (BW * 2, BH * 2), flags=cv2.INTER_CUBIC), (BW, BH), interpolation=cv2.INTER_AREA))[FB]
+    d = (q - CB[FB]); m = np.clip((d.max(2) - 12) / 36, 0, 1) * np.clip((q[..., 2] - q[..., 0] - 34) / 50, 0, 1) * np.maximum(RIN, WN) * (1 - MAN); m = np.clip(cv2.GaussianBlur(m, (0, 0), .8) * 1.3, 0, 1); k = cv2.dilate(m, np.ones((9, 9))) > .25; h = np.zeros(m.shape, F)
+    for y in range(m.shape[0] - 2, -1, -1): h[y] = np.where(k[y], h[y + 1] + 1, 0)      # 불꽃 밑동에서 잰 높이
+    return q, m, np.minimum(cv2.GaussianBlur(h, (0, 0), 5), 90)
+WN = pg([(1040, 430), (1400, 400), (1440, 560), (1360, 690), (1180, 745), (1050, 740)], 3)[FB]
+TQ = lambda x, y: tuple(cv2.perspectiveTransform(F([[[x, y]]]), TM)[0, 0]); MAN = pg([(648, 640), (668, 580), (690, 560), (745, 560), (762, 545), (835, 505), (850, 520), (815, 610), (840, 694), (742, 698), (735, 700), (655, 700)], 2, TQ)[FB]      # 작업자 몸에는 불을 얹지 않는다(그린 원본 좌표)
+LY = [lay('s16/%s/out.png' % k) for k in os.environ.get('FL', 'cut1,q1,q4,q5').split(',')] if sys.argv[1:] else []; SEQ = ((0, 2, 1, 3, 0, 1, 2, 3), (1, 3, 0, 2, 3, 2, 0, 1)); YF, XF = np.mgrid[0:FH, 0:FW].astype(F)
+def tongues(t):      # 1초마다 다른 불꽃으로 갈아타는 두 겹. 밑동은 붙어 있고 위로 갈수록 빨리 오르며 좌우로 흔들린다
+    C = np.zeros((FH, FW, 3), F); A = np.zeros((FH, FW), F)
+    for s in (0, 1):      # 사그라질 때는 어두운 노랑(풀빛)이 아니라 붉게 식는다
+        v = t + s * .5; n = int(math.floor(v)) % 8; f = v - math.floor(v); w = 1 - abs(2 * f - 1); w = w * w * (3 - 2 * w)
+        if w < .004: continue
+        q, m, h = LY[SEQ[s][n]]; hh = h / 40; up = (f - .5) * (8 + 34 * hh); sway = (smp(T1, XF * 1.1 + 90 * s, YF + 75 * t, 150.) * 2.6 + smp(T3, XF + 40 * s, YF + 75 * t, 75.) * 1.0) * np.clip(hh, .12, 1.6)
+        mx, my = F(XF + sway), F(YF + up); r = lambda a: cv2.remap(a, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT); gr = np.clip(.5 + 1.2 * (f - .1) , 0, 1)
+        e = smp(T2, XF * 1.3 + 60 * s, YF + 75 * t, 150.); a = np.clip(r(m), 0, 1) * np.clip(1.35 + .32 * e - hh * .16 * (1.4 - gr), 0, 1) * w; a = np.clip(a, 0, 1); C += np.clip(r(q), 0, 255) * np.dstack([a ** 1.8, a ** 1.35, a ** .6]); A += a
+    return C, np.clip(A, 0, 1)
 def burn(Z, t, g):
-    L = fires(t); R_ = Z[FB]; lum = cv2.GaussianBlur(L[..., :3], (0, 0), 26) * .9 + cv2.GaussianBlur(L[..., :3], (0, 0), 7) * .35; c = 255 * (1 - np.exp(-L[..., :3] * 2.0)) ** .62; k = np.clip(L[..., 2:3] * 1.6, 0, 1); o = R_ * (1 - .55 * L[..., 3:]) ; o = o + (o + 14) * lum * F([.25, .9, 2.1]); o = o * (1 - k * .8) + c * (1 - .15 * (1 - k)); Z[FB] = R_ * (1 - g) + np.clip(o, 0, 255) * g
+    q, m = tongues(t); R_ = Z[FB]; pw = .86 + .07 * math.sin(6.2832 * t * 1.25) + .05 * math.sin(6.2832 * t * 2.875 + 1); gl = (cv2.GaussianBlur(q, (0, 0), 30) * .75 + cv2.GaussianBlur(q, (0, 0), 9) * .3) / 255 * pw; o = (R_ + (R_ + 10) * gl * F([.25, .8, 1.9])) * (1 - .72 * m[..., None]); o = 255 - (255 - np.clip(o, 0, 255)) * (255 - np.clip(q, 0, 255)) / 255; Z[FB] = R_ * (1 - g) + np.clip(o, 0, 255) * g
 def big(t, a):
     Z = NW.copy(); s = flow(NW, RS, t, 4., [(T2, 240., 5, 30.), (T1, 120., 2, 15.)], (15, -13), 8); m = SMV[RS][..., None]; Z[RS] = Z[RS] * (1 - m) + s * m
     burn(Z, t, 1.)
@@ -81,7 +107,7 @@ def big(t, a):
     return Z
 def frame(i):
     t = (i - N0) / 24. % 8; u = min(1, i / (N0 - 4.)); e = u * u * u * (u * (6 * u - 15) + 10); a = np.clip((i / 24. - .7) / 1.7, 0, 1); a = a * a * (3 - 2 * a)
-    Z = big(t, a) if i else OLD; w = 1920 + 480 * e; s = w / 1920; return np.uint8(np.clip(cv2.warpAffine(Z if s < 1.02 else bl(Z, .32 * (s - 1) * 4), F([[s, 0, 0], [0, s, 120 * (1 - e)]]), (1920, 1080), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE), 0, 255))
+    Z = big(t, a) if i else OLD; s = 1 + .25 * e; M = (1 - e) * np.float64([[AI[0, 0], AI[0, 1], AI[0, 2]], [AI[1, 0], AI[1, 1], AI[1, 2] + 120]]) + e * np.float64([[1.25, 0, 0], [0, 1.25, 0]]); return LAST if i == 0 else np.uint8(np.clip(cv2.warpAffine(Z if s < 1.02 else bl(Z, .32 * (s - 1) * 4), M, (1920, 1080), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE), 0, 255))
 if __name__ == '__main__':
     st = sys.argv[1] == 'still'; os.makedirs('s16/o', exist_ok=True)
     for i in ([int(k) for k in sys.argv[2:]] if st else range(int(sys.argv[1]), N, int(sys.argv[2]))): cv2.imwrite(('s16/st_%03d.png' if st else 's16/o/%04d.jpg') % i, frame(i), [] if st else [1, 97])
