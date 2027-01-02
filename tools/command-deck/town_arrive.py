@@ -27,6 +27,7 @@ for o in bpy.data.objects:
 h = bpy.data.lights.new('hd', 'SPOT'); h.energy = 430; h.color = (1, .9, .72); h.spot_size = R(62); h.spot_blend = .8; o = bpy.data.objects.new('hd', h); s.collection.objects.link(o); o.parent = car; o.location = (-3.6, 0, 1.0); o.rotation_euler = (R(78), 0, R(90)); o.visible_camera = o.visible_glossy = False
 bpy.context.view_layer.update(); exec(open(H_ + '/logo3d.py', encoding='utf8').read())
 for o in [car, *car.children_recursive]: o.pass_index = 7
+if E('TR3'): glow3()
 # 연기: 창의 불(SIM) + 지붕 위 기둥(SIM2)
 lk_ = open(H_ + '/town_look.py', encoding='utf8').read(); os.environ.setdefault('DK', '2.5'); os.environ.setdefault('FK', '.3'); exec(lk_[lk_.index('if VS and bpy.data.materials'):lk_.index('RT_ = []')])
 v2 = bpy.data.volumes.get('smoke2')
