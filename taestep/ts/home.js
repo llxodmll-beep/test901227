@@ -417,4 +417,6 @@
   $('btInstall').onclick = install; $('lnInstall').onclick = install;
   /* 인터넷이 끊겼을 때의 안내 */
   const net = () => { const o = $('offNote'); o.hidden = navigator.onLine !== false; o.textContent = '인터넷에 연결되어 있지 않습니다 — 이 기기에 담아 둔 교안만 발표할 수 있고, 저장은 연결된 뒤에 됩니다.'; }; addEventListener('online', net); addEventListener('offline', net); net();
+  /* 다른 화면의 「바로 찾기 → 새 교안」으로 왔을 때 창을 바로 연다 */
+  if (/[?&]new=1\b/.test(location.search)) { history.replaceState(null, '', './#slides'); Promise.resolve(TSAccess.ready).then(() => { if (!TSAccess.isGuest) setTimeout(() => $('btNew').click(), 60); }); }
 })();
