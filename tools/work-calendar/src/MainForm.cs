@@ -886,12 +886,20 @@ namespace TaePlan
         }
         public void OpenKit(DateTime baseDay)
         {
-            new KitWin(app, k, baseDay, (evs, name) =>
+            DemoTrace.T("kit open " + baseDay.ToString("yyyy-MM-dd"));
+            KitWin w;
+            try { w = MakeKit(baseDay); }
+            catch (Exception ex) { DemoTrace.T("kit error " + ex.GetType().Name + " " + ex.Message.Replace("\n", " ")); Program.LogError(ex); Note("업무 꾸러미 창을 열지 못했습니다: " + ex.Message); return; }
+            w.Show(this);
+        }
+        KitWin MakeKit(DateTime baseDay)
+        {
+            return new KitWin(app, k, baseDay, (evs, name) =>
             {
                 Note(name + " " + evs.Count + "건을 넣는 중…");
                 app.Store.SaveMany(evs, "kit " + name.Replace(" ", "_"), err => Note(err ?? (name + " " + evs.Count + "건을 넣었습니다(" + evs.Min(x => x.Start).ToString("M/d") + " ~ " + evs.Max(x => x.Start).ToString("M/d") + ")")));
                 Select(evs.Min(x => x.Start).Date);
-            }).Show(this);
+            });
         }
         public void OpenGlance() { new GlanceWin(app, k, month.Month).Show(this); }
         public void CopyWeekReport(DateTime anyDay)

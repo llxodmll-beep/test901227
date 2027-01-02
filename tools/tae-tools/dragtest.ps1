@@ -243,6 +243,7 @@ Mark
 Start-Process $Exe -ArgumentList @('--demo', '--kit')
 $kg = WaitFor '^\d+ kitgeo ' 15000
 Check ($null -ne $kg) "kit: window opened (got «$kg»)"
+if (-not $kg) { "  kit trace: " + ((Lines | Select-Object -Last 6) -join ' / '); "  procs: " + ((Get-Process Tae* -ErrorAction SilentlyContinue | ForEach-Object { $_.ProcessName + ':' + $_.Id }) -join ' '); Shot 'kit-0-fail' }
 $kp = Last '^\d+ kitplan '
 Check ($kp -match 'kitplan 교육과정_운영 2027-03-02 2027-01-27 2027-02-03 2027-02-19 2027-02-24 2027-03-02 2027-03-09$') "kit: 3/2 기준 날짜 = 1/27 · 2/3 · 2/19 · 2/24 · 3/2 · 3/9 (got «$kp»)"
 if ($kg) {
